@@ -53,6 +53,12 @@ const V6_FOOT := Vector2(64, 126)  # v6: podstawa w płótnie 128×128 (paczka: 
 const V6_FRAME := 128.0  # v6: płótno pliku (obrys ma margines (rozmiar − płótno) / 2)
 const IDLE_BLINK_S := 0.5  # puls bezczynności v6: obrys miga co tyle (zamiast taśmy idle_pulse v3)
 const TEMPER_PIP := 8  # romb 8×8 px ekranu (schodki 2 px), odstęp 2
+## Sprzątanie ekranu (autor 19.12.2026: „pułapki bez statusów waiting itd.”): bez napisów stanu nad/pod Maszyną –
+## `PULL!`, Seria `2/3 · WAITING 0:05`, `STALLED m:ss` / `DOOMED` – i bez migania obrysu po bezczynności.
+## Zostają: bryła, animacje, obrys celu/zaznaczenia, kryształ, romby Hartowania, łup `+N` i odbicie `−m:ss`.
+const SHOW_STATUS := false
+## Pasek cyklu pracy (`progress` w stanie `active`) – też stan „pracuje”, ukryty razem ze statusami.
+const SHOW_CYCLE_BAR := false
 
 var machine_id := -1
 var machine: Dictionary = {}
@@ -67,6 +73,8 @@ var selected := false:
 		if _outline != null:
 			_outline.visible = highlighted or selected
 
+## Trwa przywołanie (MachineSummonFx) – bez dymka `PULL!` nad promieniem.
+var summoning := false
 var _sprite: TextureRect
 var _anim := UiAnim.new()
 var _outline: TextureRect
@@ -216,11 +224,11 @@ func sync(m: Dictionary) -> void:
 	machine = m
 	var state := str(m.get("state", "idle"))
 	var active := state == "active"
-	_bar.visible = active
+	_bar.visible = SHOW_CYCLE_BAR and active
 	if active:
 		_bar.value = float(m.get("progress", 0.0))
-	_pull.visible = bool(m.get("pull", false)) and not highlighted
-	var pulsing := bool(m.get("idle_long", false)) and state == "idle"
+	_pull.visible = SHOW_STATUS and bool(m.get("pull", false)) and not highlighted and not summoning
+	var pulsing := SHOW_STATUS and bool(m.get("idle_long", false)) and state == "idle"
 	if pulsing != _pulse.visible:
 		_pulse.visible = pulsing
 		_blink_t = 0.0
@@ -261,7 +269,9 @@ func _draw_temper() -> void:
 func _sync_curse(m: Dictionary) -> void:
 	var stall := float(m.get("stalled_s", 0.0))
 	var text := ""
-	if bool(m.get("doomed", false)):
+	if not SHOW_STATUS:
+		pass
+	elif bool(m.get("doomed", false)):
 		text = tr("UI_MACHINE_DOOMED")
 	elif stall > 0.0:
 		text = tr("UI_MACHINE_STALLED_FMT").format({"t": RoomBits.mmss(stall)})
@@ -275,7 +285,7 @@ func _sync_curse(m: Dictionary) -> void:
 ## Seria czeka na komplet: `2/3 · WAITING 0:05` (tylko `occupied` przy series_size > 1).
 func _sync_series(m: Dictionary, state: String) -> void:
 	var size_n := int(m.get("series_size", 1))
-	var on := size_n > 1 and state == "occupied"
+	var on := SHOW_STATUS and size_n > 1 and state == "occupied"
 	if on:
 		_series_l.text = tr("UI_SERIES_WAIT_FMT").format({"n": int(m.get("victims_count", 0)), "size": size_n,
 			"t": RoomBits.mmss(float(m.get("series_wait_left_s", 0.0)))})
@@ -329,7 +339,7 @@ func set_target(preview: Dictionary) -> void:
 	highlighted = not preview.is_empty()
 	_outline.visible = highlighted or selected
 	_hint.visible = false
-	_pull.visible = bool(machine.get("pull", false)) and not highlighted
+	_pull.visible = SHOW_STATUS and bool(machine.get("pull", false)) and not highlighted and not summoning
 
 
 static func _tr(key: String) -> String:
@@ -441,6 +451,11 @@ func hint_rect_at(below: bool, lift := 0) -> Rect2:
 	var x := roundf((SIZE.x - _hint.size.x) * 0.5)
 	var y := SIZE.y + HINT_BELOW_GAP if below else PULL_Y - maxf(0.0, _hint.size.y - 30.0) - lift
 	return Rect2(position + Vector2(x, y), _hint.size)
+
+
+## Grafika Maszyny (MachineSummonFx kładzie na niej na chwilę materiał przywołania).
+func art_node() -> TextureRect:
+	return _sprite
 
 
 ## Punkt bazy (środek dolnej krawędzi) w układzie rodzica.

@@ -5,7 +5,9 @@
 #   --fixed-fps 5 --quit-after 14 -- --state=<stan> [--locale=pl] [--motion=reduced]
 # Stany: warning, warning_pick (wybrana krew ograniczona), intro, intro3 (plansza 3), menu, menu_save (zapisane
 #   życie, 3 Kręgi), confirm (BEGIN przy zapisie), settings_game|video|audio|controls, pause, pause_decision
-#   (otwarta Budowa – MAIN MENU zablokowane), credits, hint (podświetlenie celu `hourglass`), hint_chute.
+#   (otwarta Budowa – MAIN MENU zablokowane), corner (menu w rogu: najechanie, klik, góra/dół, Esc), center (menu na
+#   środku: najechanie, klik w ikonę, najechanie po pozycjach, klik w ikonę),
+#   credits, hint (podświetlenie celu `hourglass`), hint_chute.
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -65,6 +67,44 @@ func _after() -> void:
 			await _start_life()
 			await _wait(1.0)
 			GameAPI.decide({"id": "open_menu"})
+		"corner":  # 18.12.2026: menu w rogu (HudMenuCorner) – najechanie, klik, nawigacja, Esc
+			Settings.tutorial_skip = true
+			await _start_life()
+			await _wait(1.0)
+			var c := get_tree().get_first_node_in_group(HudMenuCorner.GROUP) as Control
+			var at := c.get_global_rect().get_center() if c != null else Vector2(1888, 34)
+			_mouse(at - Vector2(120, 0))
+			await _wait(0.6)
+			_mouse(at)
+			await _wait(1.4)
+			_click(at)
+			await _wait(1.4)
+			for k: Key in [KEY_DOWN, KEY_DOWN, KEY_DOWN, KEY_UP]:
+				_key(k)
+				await _wait(0.8)
+			_key(KEY_ESCAPE)
+		"center":  # 19.12.2026: menu na środku – najechanie na ikonę, klik, najechanie po pozycjach, klik w ikonę
+			Settings.tutorial_skip = true
+			await _start_life()
+			await _wait(1.0)
+			var c := get_tree().get_first_node_in_group(HudMenuCorner.GROUP) as Control
+			var at := c.get_global_rect().get_center() if c != null else Vector2(1888, 34)
+			_mouse(at - Vector2(160, 40))
+			await _wait(0.6)
+			_mouse(at)
+			await _wait(1.2)
+			_click(at)
+			await _wait(1.2)
+			var p := _find(PauseMenuScreen) as PauseMenuScreen
+			if p != null:
+				for r: Button in p.rows():
+					_mouse(r.get_global_rect().get_center())
+					await _wait(0.9)
+			_mouse(at)
+			await _wait(0.8)
+			_click(at)
+			await _wait(0.6)
+			_mouse(at - Vector2(160, 40))
 		"pause_decision":
 			await _start_life()
 			await _wait(0.5)
@@ -96,6 +136,23 @@ func _key(code: Key) -> void:
 	e.physical_keycode = code
 	e.pressed = true
 	Input.parse_input_event(e)
+
+
+func _mouse(at: Vector2) -> void:
+	var e := InputEventMouseMotion.new()
+	e.position = at
+	e.global_position = at
+	get_viewport().push_input(e)
+
+
+func _click(at: Vector2) -> void:
+	for down: bool in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.position = at
+		e.global_position = at
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.pressed = down
+		get_viewport().push_input(e)
 
 
 func _wait(s: float) -> void:

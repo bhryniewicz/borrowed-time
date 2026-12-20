@@ -9,6 +9,11 @@
 # Dane: akcje `build_machine` z available_actions (cost, enabled, why_disabled, preview), definicje z DB (karty bez
 # schematu), `run.machines` (liczniki). D237: ekran nie pauzuje piasku – licznik `m:ss` odświeżany w `_process`;
 # ekran tylko pokazuje i woła decide. Nic nie liczy.
+# Schematy (17.12.2026, „po coś te schematy są”): linia rodziny eksponuje postęp `SCHEMATICS n/m` + odnośnik
+# `DRAFTING TABLE ›`; karta Maszyny bez schematu – stan schematu (`SchemBits.status_text` z `run.schematics.nodes[]`)
+# i `GET SCHEMATIC ›`; panel szczegółu – cena schematu i przycisk `GET SCHEMATIC ›`. Przejście: `decide(close_screen)`
+# → `decide(open_drafting {schematic})` (open_drafting wymaga pustego stosu ekranów); węzeł Maszyny zaznaczony na Stole
+# z `screen_opened.schematic`.
 class_name BuildScreen
 extends Control
 
@@ -17,8 +22,6 @@ signal close_requested
 const FAMS: Array[StringName] = [&"verdict", &"trial", &"penance"]
 ## Miniatura zakładki rodziny (jak wzorzec v3: Żelazna Dziewica, Obroża Zegarowa, Klatka Hańby).
 const TAB_ART := {&"verdict": &"iron_maiden", &"trial": &"clock_collar", &"penance": &"cage_of_shame"}
-const SCREEN := Vector2(1920, 1080)
-const TOP_H := 84
 const LEFT := Rect2(30, 116, 780, 936)
 const TABS := Rect2(838, 110, 1052, 106)
 const LINE_Y := 236
@@ -33,16 +36,16 @@ var focus := &""
 var _family := &""
 var _root: Control
 var _scene: TextureRect
-var _top: HBoxContainer
+var _bar: TabTopBar
 var _tabs: HBoxContainer
 var _line: HBoxContainer
 var _list: VBoxContainer
 var _detail: PanelContainer
 var _smith_text: Label
 var _slots_tag: Label
-var _time_l: Label  # D237: piasek płynie – licznik `m:ss` w górnym pasku
 var _built: Dictionary = {}
 var _acts: Dictionary = {}  # machine id → akcja build_machine
+var _schem: Dictionary = {}  # machine id → węzeł schematu (`run.schematics.nodes[]`)
 
 
 func setup(args: Dictionary) -> void:
@@ -68,7 +71,9 @@ func _ready() -> void:
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	full.add_child(_root)
-	_root.add_child(_top_bar())
+	_bar = TabTopBar.new(12)  # D237: piasek płynie – licznik `m:ss` w pasku odświeża się sam
+	_bar.back_pressed.connect(func() -> void: close_requested.emit())
+	_root.add_child(_bar)
 	_root.add_child(_left_panel())
 	_tabs = UiBits.hbox(16)
 	_tabs.position = TABS.position
@@ -108,8 +113,13 @@ func _on_any(_p: Dictionary) -> void:
 
 func _read() -> void:
 	_built.clear()
-	for m: Dictionary in Run.snapshot().get("machines", []):
+	var snap := Run.snapshot() if Run.is_alive else {}
+	for m: Dictionary in snap.get("machines", []):
 		_built[str(m["def"])] = int(_built.get(str(m["def"]), 0)) + 1
+	_schem.clear()
+	for n: Dictionary in (snap.get("schematics", {}) as Dictionary).get("nodes", []):
+		if str(n.get("machine", "")) != "":
+			_schem[StringName(str(n["machine"]))] = n
 	_acts.clear()
 	for a: Dictionary in GameAPI.available_actions():
 		if a["id"] == &"build_machine":
@@ -163,13 +173,6 @@ func refresh() -> void:
 	_smith_text.text = _smith_line()
 
 
-func _process(_delta: float) -> void:
-	if is_instance_valid(_time_l):
-		var t := Hourglass.format_mmss(Run.sand_ticks)
-		if _time_l.text != t:
-			_time_l.text = t
-
-
 func _fam_has_action(f: StringName) -> bool:
 	for id: StringName in _acts:
 		var d := DB.machine(id) as MachineDef
@@ -178,55 +181,19 @@ func _fam_has_action(f: StringName) -> bool:
 	return false
 
 
-# --- górny pasek --------------------------------------------------------------------------------------------------
-
-func _top_bar() -> Control:
-	var bar := PanelContainer.new()
-	bar.size = Vector2(SCREEN.x, TOP_H)
-	bar.mouse_filter = Control.MOUSE_FILTER_STOP
-	var sb := SchemBits.flat(Pal.VOID_2, 0, Vector4(24, 12, 24, 12))
-	sb.border_width_bottom = 4
-	sb.border_color = Pal.INK
-	bar.add_theme_stylebox_override(&"panel", sb)
-	_top = UiBits.hbox(16)
-	_top.alignment = BoxContainer.ALIGNMENT_BEGIN
-	bar.add_child(_top)
-	return bar
-
+# --- górny pasek (TabTopBar) ---------------------------------------------------------------------------------------
 
 func _fill_top() -> void:
-	UiBits.clear(_top)
-	var back := PlaqueButton.make("‹ " + tr("UI_BACK"), Vector2(0, 64))
-	back.tooltip_text = tr("UI_BACK_TO_CELLAR") + " · " + tr("UI_ESC")
-	back.focus_mode = Control.FOCUS_NONE
-	back.pressed.connect(func() -> void: close_requested.emit())
-	_top.add_child(back)
-	var crumb := UiBits.label(tr("UI_BUILD_CRUMB_FMT").format({"fam": tr("UI_FAMILY_%s" % String(_family).to_upper())}),
-		&"LabelLabel", Pal.FLESH)
-	crumb.uppercase = true
-	_top.add_child(crumb)
-	var sp := Control.new()
-	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_top.add_child(sp)
+	_bar.begin()
+	_bar.note(tr("UI_BUILD_CRUMB_FMT").format({"fam": tr("UI_FAMILY_%s" % String(_family).to_upper())}), Pal.FLESH,
+		true)
+	_bar.spacer()
 	var snap := Run.snapshot()
-	_top.add_child(SchemBits.res_box(&"icon_blood", str(int(snap.get("blood", 0)))))
-	_top.add_child(SchemBits.res_box(&"icon_soul", str(int(snap.get("souls", 0)))))
-	_top.add_child(SchemBits.res_box(&"icon_scrap", str(int(snap.get("scrap", 0)))))
-	var slots := SchemBits.box(Pal.VOID_2, 3, Vector4(14, 6, 14, 6))
-	var sr := UiBits.hbox(10)
-	sr.add_child(UiBits.icon(&"icon_slot", 2))
-	sr.add_child(UiBits.label("%d/%d" % [Run.slots_used, Run.slots_total], &"LabelTitle"))
-	sr.add_child(UiBits.label(tr("UI_BUILD_SLOTS_WORD"), &"LabelLabel", Pal.FLESH))
-	slots.add_child(sr)
-	_top.add_child(slots)
-	var pill := SchemBits.box(Pal.VOID, 3, Vector4(14, 6, 14, 6), Pal.BONE)
-	var pr := UiBits.hbox(10)
-	pr.add_child(UiBits.icon(&"ui_hourglass_small", 2))
-	_time_l = UiBits.label(Hourglass.format_mmss(Run.sand_ticks), &"LabelTitle")
-	pr.add_child(_time_l)
-	pill.add_child(pr)
-	_top.add_child(pill)
+	_bar.res(&"icon_blood", int(snap.get("blood", 0)))
+	_bar.res(&"icon_soul", int(snap.get("souls", 0)))
+	_bar.res(&"icon_scrap", int(snap.get("scrap", 0)))
+	_bar.slots(true)
+	_bar.time_pill()
 
 
 # --- lewy panel: kuźnia + Kowal -----------------------------------------------------------------------------------
@@ -389,8 +356,42 @@ func _fill_line(defs: Array) -> void:
 	for d: MachineDef in defs:
 		if _acts.has(d.id):
 			have += 1
-	_line.add_child(UiBits.label(tr("UI_BUILD_FAM_STATS_FMT").format({"have": have, "total": defs.size(),
-		"built": _fam_built(_family)}), &"LabelLabel", Pal.FLESH))
+	# postęp schematów wyeksponowany: plakietka `SCHEMATICS n/m` (liczba 24 px), obok `· n BUILT` i odnośnik do Stołu
+	var sb := SchemBits.box(Pal.VOID, 2, Vector4(10, 0, 10, 0), Pal.BONE_SHADE)
+	var sr := UiBits.hbox(10)
+	sr.add_child(UiBits.label(tr("UI_BUILD_SCHEM_WORD"), &"LabelLabel", Pal.FLESH))
+	sr.add_child(UiBits.label("%d/%d" % [have, defs.size()], &"LabelTitle", Pal.BONE))
+	sb.add_child(sr)
+	sb.tooltip_text = tr("UI_BUILD_TO_DRAFTING_TIP")
+	sb.mouse_filter = Control.MOUSE_FILTER_PASS
+	_line.add_child(sb)
+	_line.add_child(UiBits.label(tr("UI_BUILD_BUILT_FMT").format({"n": _fam_built(_family)}), &"LabelLabel",
+		Pal.FLESH))
+	_line.add_child(_link(tr("UI_BUILD_TO_DRAFTING"), {}))
+
+
+## Odnośnik do Stołu kreślarskiego (plakietka `void`, ramka `bone-shade`, tekst `bone`); `n` – węzeł do zaznaczenia.
+func _link(text: String, n: Dictionary) -> PanelContainer:
+	var c := SchemBits.box(Pal.VOID, 2, Vector4(10, 2, 10, 2), Pal.BONE_SHADE)
+	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	c.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	c.add_child(UiBits.label(text, &"LabelLabel", Pal.BONE))
+	c.tooltip_text = tr("UI_BUILD_TO_DRAFTING_TIP")
+	RoomBits.clickable(c, _go_schematic.bind(n))
+	return c
+
+
+## Węzeł schematu da się zdobyć na Stole (jest, niekupiony, nie legendarny).
+func _can_get(n: Dictionary) -> bool:
+	var st := str(n.get("state", ""))
+	return not n.is_empty() and st != "bought" and st != "legendary_locked" and not bool(n.get("legendary", false))
+
+
+## Warsztat → Stół kreślarski: zamknięcie Warsztatu i otwarcie Stołu akcjami gry (open_drafting wymaga pustego stosu).
+func _go_schematic(n: Dictionary) -> void:
+	var r := GameAPI.decide({"id": "close_screen", "params": {}})
+	if bool(r.get("ok", false)):
+		GameAPI.decide({"id": "open_drafting", "params": {"schematic": str(n.get("id", ""))}})
 
 
 # --- karty Maszyn -------------------------------------------------------------------------------------------------
@@ -437,7 +438,7 @@ func _card(d: MachineDef) -> Control:
 	col.add_child(head)
 	col.add_child(UiBits.label(tr(d.name_key), &"LabelTitle", Pal.FLESH_DARK if locked else Pal.BONE))
 	var why := str(a.get("why_disabled", ""))
-	var bits: Array[String] = [tr("UI_CYCLE_FMT").format({"s": MachinePopup._num(d.work_time_s)}),
+	var bits: Array[String] = [tr("UI_CYCLE_FMT").format({"s": TextFmt.fmt(d.work_time_s, "num")}),
 		SchemBits.slots_text(d.slot_size)]
 	if d.series_size > 1:
 		bits.append(tr("UI_SCHEM_SERIES_FMT").format({"n": d.series_size}))
@@ -451,14 +452,13 @@ func _card(d: MachineDef) -> Control:
 	sp2.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sp2.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(sp2)
-	if locked:
-		var lk := SchemBits.box(Pal.VOID, 2, Vector4(10, 4, 10, 4), Pal.PANEL)
-		var lr := UiBits.hbox(8)
-		lr.add_child(UiBits.icon(&"ui_lock", 1) if UiAssets.has(&"ui_lock") else Control.new())
-		lr.add_child(UiBits.label(tr("UI_NO_SCHEMATIC"), &"LabelLabel", Pal.FLESH))
-		lk.add_child(lr)
-		lk.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		col.add_child(lk)
+	if locked:  # bez schematu: stan schematu ze Stołu + odnośnik `GET SCHEMATIC ›`
+		var n: Dictionary = _schem.get(d.id, {})
+		var st := tr("UI_NO_SCHEMATIC") if n.is_empty() \
+			else tr("UI_BUILD_SCHEM_STATUS_FMT").format({"st": SchemBits.status_text(n)})
+		col.add_child(UiBits.label(st, &"LabelLabel", Pal.FLESH))
+		if _can_get(n):
+			col.add_child(_link(tr("UI_BUILD_GET_SCHEM"), n))
 	else:
 		col.add_child(_cost_chips(a))
 	row.add_child(col)
@@ -490,30 +490,9 @@ func _rhombs(n: int, dim: bool) -> Control:
 	return row
 
 
-## Koszt na karcie: piasek (klepsydra + m:ss), Krew, Dusze, Złom, kryształ – plakietki; brak środków → ramka i liczba
-## `alarm` (F9).
+## Koszt na karcie: plakietki `SchemBits.cost_chips` (małe – ikona ×1, Silkscreen 16; brak środków → `alarm`, F9).
 func _cost_chips(a: Dictionary) -> HBoxContainer:
-	var cost: Dictionary = a.get("cost", {})
-	var why := str(a.get("why_disabled", ""))
-	var row := UiBits.hbox(6)
-	row.alignment = BoxContainer.ALIGNMENT_BEGIN
-	if float(cost.get("sand_s", 0.0)) > 0.0:
-		row.add_child(_chip(&"ui_hourglass_small", Hourglass.format_seconds(ceili(float(cost["sand_s"]))),
-			why == "no_sand"))
-	for k: Array in [["blood", &"icon_blood", "no_blood"], ["souls", &"icon_soul", "no_souls"],
-			["scrap", &"icon_scrap", "no_scrap"], ["crystal_any", &"icon_crystal_quartz", "no_crystal"]]:
-		if int(cost.get(k[0], 0)) > 0:
-			row.add_child(_chip(k[1], str(int(cost[k[0]])), why == k[2]))
-	return row
-
-
-func _chip(icon_id: StringName, text: String, poor: bool) -> PanelContainer:
-	var c := SchemBits.box(Pal.VOID, 2, Vector4(6, 2, 8, 2), Pal.ALARM if poor else Pal.PANEL)
-	var r := UiBits.hbox(6)
-	r.add_child(UiBits.icon(icon_id, 1))
-	r.add_child(UiBits.label(text, &"LabelLabel", Pal.ALARM if poor else Pal.BONE))
-	c.add_child(r)
-	return c
+	return SchemBits.cost_chips(a.get("cost", {}), str(a.get("why_disabled", "")), false)
 
 
 # --- panel szczegółu ----------------------------------------------------------------------------------------------
@@ -562,11 +541,12 @@ func _fill_detail(d: MachineDef) -> void:
 	var chips := HFlowContainer.new()
 	chips.add_theme_constant_override(&"h_separation", 8)
 	chips.add_theme_constant_override(&"v_separation", 8)
-	chips.add_child(_text_chip(tr("UI_BUILD_FAM_SUB_%s" % String(d.family).to_upper()), fam_col))
-	chips.add_child(_text_chip(tr("UI_CYCLE_FMT").format({"s": MachinePopup._num(d.work_time_s)}), Pal.PANEL))
-	chips.add_child(_text_chip(SchemBits.slots_text(d.slot_size), Pal.PANEL))
+	chips.add_child(SchemBits.text_chip(tr("UI_BUILD_FAM_SUB_%s" % String(d.family).to_upper()), fam_col, null))
+	chips.add_child(SchemBits.text_chip(tr("UI_CYCLE_FMT").format({"s": TextFmt.fmt(d.work_time_s, "num")}),
+		Pal.PANEL, null))
+	chips.add_child(SchemBits.text_chip(SchemBits.slots_text(d.slot_size), Pal.PANEL, null))
 	if d.series_size > 1:
-		chips.add_child(_text_chip(tr("UI_SCHEM_SERIES_FMT").format({"n": d.series_size}), Pal.PANEL))
+		chips.add_child(SchemBits.text_chip(tr("UI_SCHEM_SERIES_FMT").format({"n": d.series_size}), Pal.PANEL, null))
 	col.add_child(chips)
 	var sock := UiBits.hbox(10)
 	sock.alignment = BoxContainer.ALIGNMENT_BEGIN
@@ -574,10 +554,11 @@ func _fill_detail(d: MachineDef) -> void:
 		sock.add_child(UiBits.label(tr("UI_BUILD_SOCKETS_FMT").format({"n": d.crystal_slots}), &"LabelLabel", Pal.FLESH))
 		sock.add_child(_rhombs(d.crystal_slots, a.is_empty()))
 		col.add_child(sock)
-		var hint := UiBits.label(tr("UI_BUILD_SOCKET_HINT"), &"LabelLabel", Pal.FLESH_DARK)
-		hint.autowrap_mode = TextServer.AUTOWRAP_WORD
-		hint.custom_minimum_size = Vector2(DETAIL.size.x - 40, 0)
-		col.add_child(hint)
+		if not a.is_empty():  # bez schematu miejsce na cenę schematu i `GET SCHEMATIC ›` (po co schemat – mówi Kowal)
+			var hint := UiBits.label(tr("UI_BUILD_SOCKET_HINT"), &"LabelLabel", Pal.FLESH_DARK)
+			hint.autowrap_mode = TextServer.AUTOWRAP_WORD
+			hint.custom_minimum_size = Vector2(DETAIL.size.x - 40, 0)
+			col.add_child(hint)
 	else:
 		sock.add_child(UiBits.label(tr("UI_NO_CRYSTAL_SLOT"), &"LabelLabel", Pal.FLESH_DARK))
 		col.add_child(sock)
@@ -585,7 +566,7 @@ func _fill_detail(d: MachineDef) -> void:
 	sp.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(sp)
-	col.add_child(_buy_row(a))
+	col.add_child(_buy_row(a, _schem.get(d.id, {})))
 
 
 ## Ilustracja w panelu: HD 576 (`machine_hd_<id>`, gdy jest) albo `machine_*` w kadrze 288 px.
@@ -596,13 +577,9 @@ func _hd_art(d: MachineDef) -> TextureRect:
 	return UiAssets.boxed(d.art_id, Vector2(HD_ART, HD_ART))
 
 
-func _text_chip(text: String, edge: Color) -> PanelContainer:
-	var c := SchemBits.box(Pal.VOID, 2, Vector4(10, 4, 10, 4), edge)
-	c.add_child(UiBits.label(text, &"LabelLabel"))
-	return c
-
-
-func _buy_row(a: Dictionary) -> Control:
+func _buy_row(a: Dictionary, n: Dictionary = {}) -> Control:
+	if a.is_empty():
+		return _schem_row(n)
 	var row := UiBits.hbox(16)
 	var box := SchemBits.box(Pal.VOID, 3, Vector4(10, 10, 10, 10), Pal.INK)
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -634,9 +611,41 @@ func _buy_row(a: Dictionary) -> Control:
 	return row
 
 
+## Maszyna bez schematu: `SCHEMATIC COST` (cena węzła – liczby ze snapshotu, F9; poza tierem I – stan: cel / zamknięty)
+## i `GET SCHEMATIC ›` → Stół kreślarski z zaznaczonym węzłem.
+func _schem_row(n: Dictionary) -> Control:
+	var out := UiBits.vbox(10)
+	var box := SchemBits.box(Pal.VOID, 3, Vector4(10, 6, 10, 6), Pal.INK)
+	var bc := UiBits.hbox(12)
+	bc.alignment = BoxContainer.ALIGNMENT_BEGIN
+	var avail := str(n.get("state", "")) == "available"
+	bc.add_child(UiBits.label(tr("UI_SCHEM_COST" if avail else "UI_SCHEM_SCHEMATIC"), &"LabelLabel", Pal.FLESH))
+	if avail:
+		var price: Dictionary = (n.get("price", {}) as Dictionary).duplicate()
+		price["crystal_any"] = int(price.get("crystals", 0))
+		var chips := _cost_chips({"cost": price, "why_disabled": str(n.get("why", ""))})
+		if chips.get_child_count() == 0:
+			chips.add_child(SchemBits.text_chip(tr("UI_PRICE_FREE"), Pal.PANEL, null))
+		bc.add_child(chips)
+	else:
+		bc.add_child(UiBits.label(tr("UI_NO_SCHEMATIC") if n.is_empty() else SchemBits.status_text(n), &"LabelLabel",
+			Pal.BONE_SHADE))
+	box.add_child(bc)
+	out.add_child(box)
+	TutorialHint.tag(box, "build_cost")  # samouczek modalny (D250)
+	var ok := _can_get(n)
+	var b := PlaqueButton.make(tr("UI_BUILD_GET_SCHEM") if ok else tr("UI_NO_SCHEMATIC_SHORT"), Vector2(0, 64), ok)
+	TutorialHint.tag(b, "build_confirm")
+	b.focus_mode = Control.FOCUS_NONE
+	b.disabled = not ok
+	b.tooltip_text = tr("UI_BUILD_TO_DRAFTING_TIP")
+	b.pressed.connect(_go_schematic.bind(n))
+	out.add_child(b)
+	return out
+
+
 func _on_build(a: Dictionary) -> void:
-	var r := GameAPI.decide({"id": "build_machine", "params": a["params"]})
-	if bool(r.get("ok", false)):
+	if SchemBits.build_machine(a):
 		close_requested.emit()
 	else:
 		refresh()

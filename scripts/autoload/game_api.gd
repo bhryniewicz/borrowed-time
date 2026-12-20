@@ -201,6 +201,7 @@ func end_life(reason: StringName = &"sand_out") -> Dictionary:
 		GameMenu.close_pause(true)
 	Run.is_alive = false
 	Run.end_reason = reason
+	ReelPause.release()  # pauzy logiki automatu (bonus / Ocalony) nie przechodza za smierc
 	Save.clear_run(&"life_ended")
 	EventBus.emit(&"life_ended", {
 		"life": Run.life_index, "reason": String(reason), "ticks": Run.tick_count,
@@ -290,7 +291,7 @@ func available_actions() -> Array[Dictionary]:
 		_m8_actions(out)
 		_m9_actions(out)
 		_upgrade_actions(out)
-		out.append_array(Run.trough.actions())  # P-100 A Koryto (API.md §2.8)
+		out.append_array(Run.trough.actions() + Run.reels.actions())  # P-100 A Koryto (API.md §2.8); automat pull_lever
 	if not alive:
 		_between_actions(out)
 		GameMenu.common_actions(out, true)
@@ -612,6 +613,7 @@ func _schematic_actions(out: Array[Dictionary]) -> void:
 		"ACTION_REROLL_OFFER")
 	ar["preview"] = {"rerolls": sch.rerolls, "price": sch.reroll_price()}
 	out.append(ar)
+	out.append(sch.mark_seen_action())  # schematics_mark_seen {} (+ ids w decide) – zakladka Maszyn: nowe schematy
 
 
 ## M5, miedzy zyciami: wybor opcji perka (Remembered Drawing – rodzina, gdy efekt schematic_goal_met bez family).
@@ -776,8 +778,9 @@ func decide(action: Dictionary) -> Dictionary:
 				if not d.legendary:
 					Run.schematics.grant(d.id, SchematicSystem.SOURCE_DEBUG)
 			result = {"bought": Run.schematics.bought.size()}
-		&"open_drafting":
-			result = _open_screen(SCREEN_DRAFTING, "")
+		&"open_drafting":  # params.schematic (opcjonalnie) – wezel do zaznaczenia; nieznany -> "" (screen_opened)
+			var sch := str(params.get("schematic", ""))
+			result = _open_screen(SCREEN_DRAFTING, "", {"schematic": sch if SchematicSystem.def_of(sch) != null else ""})
 		&"open_offer":
 			if Run.envelopes != null and Run.envelopes.fine_print_active():
 				result = Run.envelopes.open_fine_print()
@@ -795,6 +798,8 @@ func decide(action: Dictionary) -> Dictionary:
 		&"decline_offer":
 			Run.schematics.decline_offer()
 			_close_offer_screen()
+		&"schematics_mark_seen":
+			result = Run.schematics.mark_seen(params.get("ids", null))
 		&"choose_perk_option":
 			var perk_id := str(listed["params"]["perk"])
 			Meta.perk_choices[perk_id] = str(listed["params"]["option"])
@@ -820,8 +825,7 @@ func decide(action: Dictionary) -> Dictionary:
 			result = Run.survivors.buy_seat()
 		&"alembic_buy_cauldron":
 			result = Run.survivors.buy_cauldron()
-		&"alembic_collect":
-			result = Run.survivors.collect(int(listed["params"]["cauldron"]))
+		&"alembic_collect", &"alembic_insert": result = AlembicChambers.decide(Run.survivors, id, listed["params"])
 		&"helper_assign":
 			var hp: Dictionary = listed["params"]
 			Run.helpers.assign(Run.helpers.get_helper(int(hp["helper"])), int(hp["machine"]), false)
@@ -896,8 +900,8 @@ func decide(action: Dictionary) -> Dictionary:
 			result = _open_screen(SCREEN_UPGRADE_TREE, str(params.get("machine", "")))
 		&"buy_upgrade":
 			result = Run.upgrades.buy(StringName(str(listed["params"]["node"])))
-		&"trough_pick", &"trough_deepen":
-			result = Run.trough.decide(id, listed["params"])
+		&"trough_pick", &"trough_deepen": result = Run.trough.decide(id, listed["params"])
+		&"pull_lever", &"reels_survivor_pick", &"reels_class_power": result = Run.reels.decide(id, listed["params"])
 		&"open_menu", &"resume", &"main_menu", &"quit", &"continue_run", &"select_circle", &"skip_tutorial", \
 				&"reset_tutorial":
 			var m := GameMenu.decide(id, listed)
@@ -914,7 +918,7 @@ func decide(action: Dictionary) -> Dictionary:
 
 
 ## M6: Ocaleni na karcie i na Progu (survivor_choir / survivor_alembic / survivor_recruit × klasa), Chor
-## (choir_recruit per czlonek × klasa, choir_buy_seat), Alembik (alembic_buy_cauldron, alembic_collect per kociol).
+## (choir_recruit per czlonek × klasa, choir_buy_seat), Alembik (alembic_buy_cauldron; reszta – AlembicChambers).
 ## Bez otwartego ekranu (Zaplecze nie pauzuje; boty go nie otwieraja).
 func _survivor_actions(out: Array[Dictionary]) -> void:
 	var sv := Run.survivors
@@ -968,10 +972,7 @@ func _survivor_actions(out: Array[Dictionary]) -> void:
 		bool(cb["ok"]), cb["why"], "ACTION_ALEMBIC_BUY_CAULDRON")
 	a3["preview"] = {"next": sv.cauldrons.size() + 1, "max": sv.cauldrons_max()}
 	out.append(a3)
-	for i in sv.cauldrons.size():
-		var ck := sv.can_collect(i)
-		out.append(_action(&"alembic_collect", KIND_SURVIVOR, {"cauldron": i}, {}, bool(ck["ok"]), ck["why"],
-			"ACTION_ALEMBIC_COLLECT"))
+	out.append_array(AlembicChambers.actions(sv))  # alembic_collect + alembic_insert (3 komory, 17.12.2026)
 
 
 func _recruit_preview(cls: StringName) -> Dictionary:
@@ -1144,11 +1145,11 @@ func _close_offer_screen() -> void:
 		EventBus.emit(&"screen_closed", {"id": String(SCREEN_OFFER)})
 
 
-## Otwiera ekran zycia (stos Run.screens) bez pauzy (D237) -> screen_opened.
-func _open_screen(id: StringName, focus: String) -> Dictionary:
+## Otwiera ekran zycia (stos Run.screens) bez pauzy (D237) -> screen_opened {id, machine} + extra.
+func _open_screen(id: StringName, focus: String, extra: Dictionary = {}) -> Dictionary:
 	Run.screens.append(id)
-	EventBus.emit(&"screen_opened", {"id": String(id), "machine": focus})
-	return {"screen": String(id)}
+	EventBus.emit(&"screen_opened", {"id": String(id), "machine": focus}.merged(extra))
+	return {"screen": String(id)}.merged(extra)
 
 
 ## M9: nakladka Lat – wybor Kajdan (pick_shackle per karta; seal_pick per karta, gdy Pieczec na etapie z 2 Kajdanami),
@@ -1456,14 +1457,10 @@ func _settle_m4(summary: Dictionary) -> void:
 	summary["crystals_inserted"] = inserted
 
 
-func _action(
-	id: StringName, kind: StringName, params: Dictionary, cost: Dictionary,
-	enabled: bool, why_disabled: StringName, label_key: String
-) -> Dictionary:
-	return {
-		"id": id, "kind": kind, "params": params, "cost": cost,
-		"enabled": enabled, "why_disabled": why_disabled, "label_key": label_key,
-	}
+func _action(id: StringName, kind: StringName, params: Dictionary, cost: Dictionary, enabled: bool,
+		why_disabled: StringName, label_key: String) -> Dictionary:
+	return {"id": id, "kind": kind, "params": params, "cost": cost, "enabled": enabled, "why_disabled": why_disabled,
+		"label_key": label_key}
 
 
 ## Pierwsza akcja z listy o tym id, ktorej params sa podzbiorem podanych; D256: najpierw dokladne dopasowanie

@@ -1,0 +1,27 @@
+---
+name: project-badanie-rola-gracza-sklep-akty-17-12
+description: Badanie 2026-12-17 – rola gracza zamiast ręcznego przekładania ofiar (5 wariantów pętli + zakłady jako pytanie), sklep (9 kategorii, 22 pozycje, rotacja), podział życia na akty (3 × 3 Noce); tylko odpowiedź przez SubagentHandback, bez plików w repo
+metadata:
+  type: project
+---
+
+Zlecenie Reżysera 17.12 po słowach autora: „przekładanie ofiar przez gracza nie ma sensu – trzeba zrobić coś innego”, „co by można było kupić”, „jak grę podzielić na części”. Raport **tylko w odpowiedzi** (`docs/research/` nie istnieje od 14.12 – nie tworzyć).
+
+**Stan kodu 17.12 (ważne przy kolejnych zleceniach):** automat 3×3 w prawym panelu (`ReelSystem`, `pull_lever` 5 s piasku, 8 symboli-zasobów: blood/soul/skull/key/crown/hourglass/seal/survivor, 5 linii, Wielki Strzał = tier 3 → bonus 3 bębny, linia Ocalonego → `reels_survivor_pick` Kat/Spowiednik/Alembik) działa **obok** starej Piwnicy czasu rzeczywistego (fale co 12 s, `place_victim`, pomocnicy tą samą ścieżką `placed_by`) – dwie równoległe ekonomie; automat płaci sam, bez udziału Maszyn. Zakładki: MASZYNY (`machines_screen.gd`), SKLEP (`shop_screen.gd`: schematy/maszyny/towary Lady z `data/counter_items.json` – 20 pozycji), ALEMBIK (`alembic_chambers.gd`, 3 komory, `alembic_insert` ofiary z pierścienia). Danina co 90 s (kwota = 30 s dochodu), start 600 s, Kajdany 20/40/55/70/80/90 % Progu 100 (Krąg I). Boty pomijają wajchę (`BotBase.allow_reels`).
+
+**Diagnoza:** przekładanie = obowiązek bez decyzji (najlepsza Maszyna oczywista, pomocnicy to automatyzują, automat płaci bez tego). W zbadanych grach czynność „z ręki” to albo sam hazard (spin/strzał/ręka), albo sąd z ceną (Reigns, Death and Taxes, Papers Please); noszenie jednostek do stanowisk jest automatyzowane albo krytykowane (Hell Architect – mikrozarządzanie, Graveyard Keeper – „feels like a job”).
+
+**Warianty roli (pkt 1):** W1 „Wajcha otwiera Zsyp” (pociągnięcie = fala + Rozkaz z linii; Maszyny biorą same; Próba tylko z ręki jako PODWÓJ; papirusy tylko dla wyjątków) – **rekomendacja**; W2 „Fabryka + Rozkazy” (fale na zegarze, auto-przydział, symbole = zrywy przez istniejące `machine_boost_timed`/`timed_stat_mod`) – alternatywa i tani pierwszy krok; W3 „Wokanda” (1 papirus na transport); W4 „Zlecenia demona” (kontrakt 1 z 3 na Noc – moduł); W5 „Rozdzielnik / Dieta Maszyn” (stały przydział – ryzyko „zero interakcji”); W6 licytacja/zakłady – tylko pytanie (D2 wycofane; w gatunku brak roguelike'a z licytacją vs NPC).
+
+**Sklep (pkt 2):** Lada po spłaconej Daninie, 3 półki: stałe usługi (ceny rosnące), rotacja 4 pozycji (tiery stałe 70/25/5, Demoniczny tylko od demona), 1 slot demona (Koperta/Drobny Druk/oferta za Lata); odświeżenie darmowe z Daniną + płatne rosnące z resetem co Noc; zamrożenie 1 pozycji. 22 pozycje (Dolewka, Stryczek, Niewinny/Naznaczony/Oko jako symbole, Linia pionowa, Zatrzymaj bęben, Stawka, Pary płacą, 6 Relikwii, Dieta Maszyny, Bat, Odśwież, Drugie pociągnięcie, Drugi Los…). Alternatywa: stały katalog z cenami ×1,15^n (Cookie Clicker).
+
+**Akty (pkt 3):** rekomendacja 3 Akty × 3 Noce (Wyrok → Pokuta → Próba), Noc ≈ 2,5–3 min = 1 Danina + Lada, co 3. Noc = Noc Demona (Kaprys telegrafowany o Ladę wcześniej), finał Scena Demona; oś postępu = Noce, Lata = dług/żar (zmiana wobec L1 – pytanie do autora). Alternatywa: akty po progach Lat 40/70/100 % (kanon, tanie). AUTOMAT.md §2 ma 8 Nocy z Nocą Demona co 4.
+
+**Nowe fakty (17.12, fragmenty wyszukiwarki):** PEGI od VI 2026: płatne losowe przedmioty = 16 (18 dla social casino), reklasyfikacja starych gier od 1.10.2026 (jedno źródło); po sprawie Balatro/LBAL 2025 PEGI zapowiedziało dokładniejsze kryteria hazardu. Against the Storm: Niecierpliwość 0,255/min, max 14, zlecenie = 1 Reputacja, rok = Mżawka 4:00 / Przejaśnienie 4:00 / Burza 2:00 (4:00 od Prestiżu 2). Kingdom Rush: wcześniejsze wezwanie fali = złoto + skrócone cooldowny. Slots & Daggers: power-upy płatne przy użyciu krytykowane (TheSixthAxis), meta wyczerpana po 7–8 h (TheXboxHub). Nowe tytuły: Steam 4842900 („Vampire Survivors meets Clover Pit” – spin zamiast level-upu, nazwa niepotwierdzona), DUNSPIN (5449860 / 5469960 – armia z automatu, autobattler), Slot Machine Gun (2027), Nubby's Number Factory (3191030, plinko, kwoty, 60+ poziomów).
+
+**Why:** autor chce interakcji, „myśleć, co kupić”, prostoty i nie chce autobattlera; ręczne noszenie ofiar było jedyną stałą czynnością, a nie niosło decyzji.
+**How to apply:** przy dalszych pytaniach o pętlę zaczynać od W1/W2 i pytania „Noce czy Lata jako oś postępu”; nie proponować wyboru po każdym spinie (LBAL męczy), bonus buy, pity, power-upów płatnych przy użyciu, mocy w mecie, zegara na ofercie sklepu; zakłady tylko jako pytanie (D2). Liczby (koszt pociągnięcia, tempo Nocy, ceny) → Analityk; nowa metryka: odsetek martwych pociągnięć ≤ 30 %, udział wajchy w dochodzie.
+
+**Ograniczenia sesji:** WebFetch zablokowany (ENOTFOUND – hosty poza dozwolonymi domenami sesji chmurowej: en.wikipedia.org, cloverpit.wiki.gg) – tylko WebSearch; brak powłoki → `git show backup/...:docs/DECYZJE.md` nieprzeczytane (kanon z pamięci i AUTOMAT.md).
+
+Powiązane: [[project-badanie-slot-rdzen-14-12]], [[project-badanie-sklep-tiery-14-12]], [[project-badanie-dlugosc-runu-28-11]], [[project-badanie-symbole-zdarzenia-15-12]], [[project-badanie-maszyny-profile-15-12]], [[project-badanie-czas-przeciwnik-14-12]], [[project-badanie-demon-wierzyciel-30-11]], [[project-badanie-regrywalnosc]], [[reference-zrodla-gier]], [[user-autor]].

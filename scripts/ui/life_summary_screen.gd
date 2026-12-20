@@ -410,12 +410,9 @@ func _foot(page: Control) -> void:
 func _sync_spend() -> void:
 	if _spend == null:
 		return
+	# Szerokość tabliczki dopasowuje PlaqueButton.with_content (minimum_size_changed treści); dziecko 0 to
+	# CenterContainer na cały przycisk – ręczne size dawało ostrzeżenie „non-equal opposite anchors”.
 	_spend.text = tr("UI_TO_SPEND_FMT").format({"n": Meta.scars})
-	var tb := _tree_btn.get_child(0) as Control
-	tb.reset_size()
-	_tree_btn.custom_minimum_size.x = tb.get_combined_minimum_size().x + 64
-	tb.position = Vector2(32, 0)
-	tb.size = Vector2(tb.get_combined_minimum_size().x, 76)
 
 
 func _sep(h: int) -> Control:

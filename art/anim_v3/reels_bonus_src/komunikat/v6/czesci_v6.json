@@ -1,0 +1,613 @@
+{
+ "_contract": {
+  "C": "(field_right / 2, 470)",
+  "card": [
+   0,
+   -174
+  ],
+  "small": [
+   0,
+   38
+  ],
+  "big": [
+   0,
+   152
+  ],
+  "sub": [
+   0,
+   276
+  ],
+  "title_rot": -5,
+  "crack": [
+   0,
+   -134
+  ],
+  "ready_s": 1.4,
+  "snd_at": 1.1,
+  "exit_s": 0.6,
+  "readme": "art/anim_v3/reels_bonus_src/komunikat/README.md#v6"
+ },
+ "card_back": {
+  "file": "card_back.png",
+  "size": [
+   260,
+   380
+  ],
+  "anchor": [
+   130.0,
+   190.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "rewers karty (kratka, medalion z klepsydrą, rama bordo); spadek i drżenie"
+ },
+ "card_front": {
+  "file": "card_front.png",
+  "size": [
+   260,
+   380
+  ],
+  "anchor": [
+   130.0,
+   190.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "awers karty XIII: mroczna czaszka (pęknięcia, krew z oczodołów i spod zębów, żar w głębi) na klepsydrze"
+ },
+ "card_eyes": {
+  "file": "card_eyes.png",
+  "size": [
+   260,
+   380
+  ],
+  "anchor": [
+   130.0,
+   190.0
+  ],
+  "blend": "add",
+  "display_scale": 1,
+  "note": "żar oczu (ten sam kadr co awers, ta sama transformacja); alfa = pulse 0.55 + 0.3·sin(2π(t−1.3)/0.75)",
+  "eyes": [
+   [
+    -25.6,
+    18.2
+   ],
+   [
+    25.6,
+    18.2
+   ]
+  ]
+ },
+ "card_glow": {
+  "file": "card_glow.png",
+  "size": [
+   360,
+   480
+  ],
+  "anchor": [
+   180.0,
+   240.0
+  ],
+  "blend": "add",
+  "display_scale": 1,
+  "note": "miękka poświata wokół karty (biała maska, tylko na zewnątrz)",
+  "tint": "blood"
+ },
+ "chain": {
+  "file": "chain.png",
+  "size": [
+   600,
+   48
+  ],
+  "anchor": [
+   300.0,
+   24.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "łańcuch napięty wzdłuż X (ogniwa naprzemiennie owal / bokiem); 2 sztuki po przekątnych karty, ±50.9°"
+ },
+ "link_a": {
+  "file": "link_a.png",
+  "size": [
+   46,
+   46
+  ],
+  "anchor": [
+   23.0,
+   23.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "ogniwo owalne – powielanie i lot po pęknięciu"
+ },
+ "link_b": {
+  "file": "link_b.png",
+  "size": [
+   46,
+   46
+  ],
+  "anchor": [
+   23.0,
+   23.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "ogniwo bokiem – powielanie i lot po pęknięciu"
+ },
+ "shard_0": {
+  "file": "shard_0.png",
+  "size": [
+   34,
+   34
+  ],
+  "anchor": [
+   17.0,
+   17.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "odłamek pękniętego ogniwa"
+ },
+ "shard_1": {
+  "file": "shard_1.png",
+  "size": [
+   34,
+   34
+  ],
+  "anchor": [
+   17.0,
+   17.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "odłamek pękniętego ogniwa"
+ },
+ "shard_2": {
+  "file": "shard_2.png",
+  "size": [
+   34,
+   34
+  ],
+  "anchor": [
+   17.0,
+   17.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "odłamek pękniętego ogniwa"
+ },
+ "shard_3": {
+  "file": "shard_3.png",
+  "size": [
+   34,
+   34
+  ],
+  "anchor": [
+   17.0,
+   17.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "odłamek pękniętego ogniwa"
+ },
+ "title_small_pl": {
+  "file": "title_small_pl.png",
+  "size": [
+   454,
+   90
+  ],
+  "anchor": [
+   227.0,
+   45.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "„OSTATECZNA” – wjazd z lewej (−280 px) po uderzeniu dużego słowa",
+  "lang": "pl"
+ },
+ "title_big_pl": {
+  "file": "title_big_pl.png",
+  "size": [
+   594,
+   222
+  ],
+  "anchor": [
+   297.0,
+   111.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "„PRÓBA” – nalot z 2.7× i punch (T 1.10 s)",
+  "lang": "pl"
+ },
+ "title_echo_pl": {
+  "file": "title_echo_pl.png",
+  "size": [
+   594,
+   222
+  ],
+  "anchor": [
+   297.0,
+   111.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "kontur-echo „PRÓBA” (biała maska)",
+  "tint": "blood",
+  "lang": "pl"
+ },
+ "title_face_pl": {
+  "file": "title_face_pl.png",
+  "size": [
+   594,
+   222
+  ],
+  "anchor": [
+   297.0,
+   111.0
+  ],
+  "blend": "add",
+  "display_scale": 1,
+  "note": "lico liter „PRÓBA” – maska przelotu światła (add bone)",
+  "tint": "bone",
+  "lang": "pl"
+ },
+ "plaque_pl": {
+  "file": "plaque_pl.png",
+  "size": [
+   381,
+   88
+  ],
+  "anchor": [
+   190.5,
+   44.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "tabliczka „CIĄGNIJ WAJCHĘ” bez strzałek; strzałki od x = SUB.x + chevron_dx",
+  "lang": "pl",
+  "chevron_dx": 170.5
+ },
+ "title_small_en": {
+  "file": "title_small_en.png",
+  "size": [
+   220,
+   90
+  ],
+  "anchor": [
+   110.0,
+   45.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "„FINAL” – wjazd z lewej (−280 px) po uderzeniu dużego słowa",
+  "lang": "en"
+ },
+ "title_big_en": {
+  "file": "title_big_en.png",
+  "size": [
+   505,
+   187
+  ],
+  "anchor": [
+   252.5,
+   93.5
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "„TRIAL” – nalot z 2.7× i punch (T 1.10 s)",
+  "lang": "en"
+ },
+ "title_echo_en": {
+  "file": "title_echo_en.png",
+  "size": [
+   505,
+   187
+  ],
+  "anchor": [
+   252.5,
+   93.5
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "kontur-echo „TRIAL” (biała maska)",
+  "tint": "blood",
+  "lang": "en"
+ },
+ "title_face_en": {
+  "file": "title_face_en.png",
+  "size": [
+   505,
+   187
+  ],
+  "anchor": [
+   252.5,
+   93.5
+  ],
+  "blend": "add",
+  "display_scale": 1,
+  "note": "lico liter „TRIAL” – maska przelotu światła (add bone)",
+  "tint": "bone",
+  "lang": "en"
+ },
+ "plaque_en": {
+  "file": "plaque_en.png",
+  "size": [
+   364,
+   88
+  ],
+  "anchor": [
+   182.0,
+   44.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "tabliczka „PULL THE LEVER” bez strzałek; strzałki od x = SUB.x + chevron_dx",
+  "lang": "en",
+  "chevron_dx": 162.0
+ },
+ "chevron": {
+  "file": "chevron.png",
+  "size": [
+   44,
+   44
+  ],
+  "anchor": [
+   22.0,
+   22.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "strzałka ku wajsze (×3, biegną w prawo)"
+ },
+ "fx_rays": {
+  "file": "fx_rays.png",
+  "size": [
+   480,
+   480
+  ],
+  "anchor": [
+   240.0,
+   240.0
+  ],
+  "blend": "mix",
+  "display_scale": 2,
+  "note": "wachlarz 16+16 promieni (scab szerokie, blood wąskie), promień 460 px ekranu; obrót 14°/s"
+ },
+ "fx_glow": {
+  "file": "fx_glow.png",
+  "size": [
+   256,
+   256
+  ],
+  "anchor": [
+   128.0,
+   128.0
+  ],
+  "blend": "add",
+  "display_scale": 1,
+  "note": "miękka poświata radialna (biała maska); skala = R / 128",
+  "tint": "blood / scab / bone / bone-shade"
+ },
+ "fx_ring": {
+  "file": "fx_ring.png",
+  "size": [
+   512,
+   512
+  ],
+  "anchor": [
+   256.0,
+   256.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "pierścień fali (biała maska, promień 240, grubość ~22); skala = R / 240",
+  "tint": "flesh-dark / blood / scab"
+ },
+ "fx_crack_0": {
+  "file": "fx_crack_0.png",
+  "size": [
+   760,
+   760
+  ],
+  "anchor": [
+   380.0,
+   380.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "pęknięcia ekranu, wariant 0 (rosną skalą 0.15 → 1 od środka)"
+ },
+ "fx_crack_glow_0": {
+  "file": "fx_crack_glow_0.png",
+  "size": [
+   760,
+   760
+  ],
+  "anchor": [
+   380.0,
+   380.0
+  ],
+  "blend": "add",
+  "display_scale": 1,
+  "note": "żar w pęknięciach, wariant 0 (biała maska)",
+  "tint": "blood"
+ },
+ "fx_crack_1": {
+  "file": "fx_crack_1.png",
+  "size": [
+   760,
+   760
+  ],
+  "anchor": [
+   380.0,
+   380.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "pęknięcia ekranu, wariant 1 (rosną skalą 0.15 → 1 od środka)"
+ },
+ "fx_crack_glow_1": {
+  "file": "fx_crack_glow_1.png",
+  "size": [
+   760,
+   760
+  ],
+  "anchor": [
+   380.0,
+   380.0
+  ],
+  "blend": "add",
+  "display_scale": 1,
+  "note": "żar w pęknięciach, wariant 1 (biała maska)",
+  "tint": "blood"
+ },
+ "fx_crack_2": {
+  "file": "fx_crack_2.png",
+  "size": [
+   760,
+   760
+  ],
+  "anchor": [
+   380.0,
+   380.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "pęknięcia ekranu, wariant 2 (rosną skalą 0.15 → 1 od środka)"
+ },
+ "fx_crack_glow_2": {
+  "file": "fx_crack_glow_2.png",
+  "size": [
+   760,
+   760
+  ],
+  "anchor": [
+   380.0,
+   380.0
+  ],
+  "blend": "add",
+  "display_scale": 1,
+  "note": "żar w pęknięciach, wariant 2 (biała maska)",
+  "tint": "blood"
+ },
+ "fx_smoke": {
+  "file": "fx_smoke.png",
+  "size": [
+   256,
+   256
+  ],
+  "anchor": [
+   128.0,
+   128.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "kłąb dymu (biała maska); 2 kłęby rozciągnięte na kompozycję",
+  "tint": "scab-deep / void-deep"
+ },
+ "p_ember": {
+  "file": "p_ember.png",
+  "size": [
+   24,
+   24
+  ],
+  "anchor": [
+   12.0,
+   12.0
+  ],
+  "blend": "add",
+  "display_scale": 1,
+  "note": "iskra żaru (rdzeń bone-shade, aureola krwi)"
+ },
+ "p_ash": {
+  "file": "p_ash.png",
+  "size": [
+   14,
+   10
+  ],
+  "anchor": [
+   7.0,
+   5.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "płatek popiołu (biała maska)",
+  "tint": "ash-light / flesh-dark"
+ },
+ "p_chip": {
+  "file": "p_chip.png",
+  "size": [
+   14,
+   14
+  ],
+  "anchor": [
+   7.0,
+   7.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "odłamek tynku (biała maska)",
+  "tint": "flesh-dark"
+ },
+ "p_drop": {
+  "file": "p_drop.png",
+  "size": [
+   14,
+   30
+  ],
+  "anchor": [
+   7.0,
+   22.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "kropla krwi ze smugą (obrót do kierunku ruchu, rozciąganie Y wg prędkości); zaczep = środek kropli"
+ },
+ "drip": {
+  "file": "drip.png",
+  "size": [
+   24,
+   48
+  ],
+  "anchor": [
+   12.0,
+   0.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "sopel krwi z krawędzi napisu (zaczep = góra; skala Y rośnie 0.15 → 1)"
+ },
+ "static_pl": {
+  "file": "static_pl.png",
+  "size": [
+   960,
+   1000
+  ],
+  "anchor": [
+   480.0,
+   650.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "Ogranicz ruch: cała kompozycja w spoczynku; zaczep = punkt C",
+  "lang": "pl"
+ },
+ "static_en": {
+  "file": "static_en.png",
+  "size": [
+   960,
+   1000
+  ],
+  "anchor": [
+   480.0,
+   650.0
+  ],
+  "blend": "mix",
+  "display_scale": 1,
+  "note": "Ogranicz ruch: cała kompozycja w spoczynku; zaczep = punkt C",
+  "lang": "en"
+ }
+}

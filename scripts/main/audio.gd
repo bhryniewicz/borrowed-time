@@ -145,8 +145,7 @@ func play_sound(id: String, opts: Dictionary = {}) -> bool:
 		silent += 1
 		return false
 	_last_ms[id] = now
-	var p := _pool[_next_player]
-	_next_player = (_next_player + 1) % _pool.size()
+	var p := _pool[_free_player()]
 	p.stop()
 	p.stream = stream
 	p.bus = StringName(str((snd as Dictionary).get("bus", "SFX")))
@@ -160,6 +159,20 @@ func play_sound(id: String, opts: Dictionary = {}) -> bool:
 	if last_ids.size() > _pool.size():
 		last_ids.remove_at(0)
 	return true
+
+
+## Indeks odtwarzacza z puli: pierwszy wolny od _next_player (dlugie dzwieki automatu, 3–12 s, nie sa ucinane
+## przez krotkie klikniecia); wszystkie zajete -> najstarszy wg kolejki (jak dawniej).
+func _free_player() -> int:
+	var n := _pool.size()
+	var idx := _next_player
+	for k in n:
+		var i := (_next_player + k) % n
+		if not _pool[i].playing:
+			idx = i
+			break
+	_next_player = (idx + 1) % n
+	return idx
 
 
 ## Petla muzyki (id z audio.json -> music). Ta sama = nic; "" = cisza. Przejscie: stara cichnie, nowa rosnie

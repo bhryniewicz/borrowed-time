@@ -1,0 +1,3095 @@
+{
+ "shout_1_blood_pl": {
+  "file": "shout/pl/1_blood.png",
+  "size": [
+   197,
+   66
+  ],
+  "anchor": [
+   98.5,
+   33.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „CIACH!” (poz. 1, blood): kość, obrys void + obwódka krwi",
+  "lang": "pl",
+  "word": "CIACH!"
+ },
+ "shout_1_blood_pl_face": {
+  "file": "shout/pl/1_blood_face.png",
+  "size": [
+   197,
+   66
+  ],
+  "anchor": [
+   98.5,
+   33.0
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „CIACH!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "pl"
+ },
+ "shout_1_blood_en": {
+  "file": "shout/en/1_blood.png",
+  "size": [
+   190,
+   61
+  ],
+  "anchor": [
+   95.0,
+   30.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „SLICE!” (poz. 1, blood): kość, obrys void + obwódka krwi",
+  "lang": "en",
+  "word": "SLICE!"
+ },
+ "shout_1_blood_en_face": {
+  "file": "shout/en/1_blood_face.png",
+  "size": [
+   190,
+   61
+  ],
+  "anchor": [
+   95.0,
+   30.5
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „SLICE!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "en"
+ },
+ "shout_1_souls_pl": {
+  "file": "shout/pl/1_souls.png",
+  "size": [
+   123,
+   67
+  ],
+  "anchor": [
+   61.5,
+   33.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „JĘK” (poz. 1, souls): kość, obrys void + obwódka zieleni łaski",
+  "lang": "pl",
+  "word": "JĘK"
+ },
+ "shout_1_souls_pl_face": {
+  "file": "shout/pl/1_souls_face.png",
+  "size": [
+   123,
+   67
+  ],
+  "anchor": [
+   61.5,
+   33.5
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „JĘK” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "pl"
+ },
+ "shout_1_souls_en": {
+  "file": "shout/en/1_souls.png",
+  "size": [
+   200,
+   67
+  ],
+  "anchor": [
+   100.0,
+   33.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „GROAN” (poz. 1, souls): kość, obrys void + obwódka zieleni łaski",
+  "lang": "en",
+  "word": "GROAN"
+ },
+ "shout_1_souls_en_face": {
+  "file": "shout/en/1_souls_face.png",
+  "size": [
+   200,
+   67
+  ],
+  "anchor": [
+   100.0,
+   33.5
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „GROAN” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "en"
+ },
+ "shout_1_sand_pl": {
+  "file": "shout/pl/1_sand.png",
+  "size": [
+   254,
+   67
+  ],
+  "anchor": [
+   127.0,
+   33.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „ZIARNKO” (poz. 1, sand): kość, obrys void + obwódka krwi",
+  "lang": "pl",
+  "word": "ZIARNKO"
+ },
+ "shout_1_sand_pl_face": {
+  "file": "shout/pl/1_sand_face.png",
+  "size": [
+   254,
+   67
+  ],
+  "anchor": [
+   127.0,
+   33.5
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „ZIARNKO” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "pl"
+ },
+ "shout_1_sand_en": {
+  "file": "shout/en/1_sand.png",
+  "size": [
+   238,
+   66
+  ],
+  "anchor": [
+   119.0,
+   33.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „A GRAIN” (poz. 1, sand): kość, obrys void + obwódka krwi",
+  "lang": "en",
+  "word": "A GRAIN"
+ },
+ "shout_1_sand_en_face": {
+  "file": "shout/en/1_sand_face.png",
+  "size": [
+   238,
+   66
+  ],
+  "anchor": [
+   119.0,
+   33.0
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „A GRAIN” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "en"
+ },
+ "shout_2_blood_pl": {
+  "file": "shout/pl/2_blood.png",
+  "size": [
+   285,
+   73
+  ],
+  "anchor": [
+   142.5,
+   36.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „CHLUST!” (poz. 2, blood): kość, obrys void + obwódka krwi",
+  "lang": "pl",
+  "word": "CHLUST!"
+ },
+ "shout_2_blood_pl_face": {
+  "file": "shout/pl/2_blood_face.png",
+  "size": [
+   285,
+   73
+  ],
+  "anchor": [
+   142.5,
+   36.5
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „CHLUST!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "pl"
+ },
+ "shout_2_blood_en": {
+  "file": "shout/en/2_blood.png",
+  "size": [
+   207,
+   72
+  ],
+  "anchor": [
+   103.5,
+   36.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „GUSH!” (poz. 2, blood): kość, obrys void + obwódka krwi",
+  "lang": "en",
+  "word": "GUSH!"
+ },
+ "shout_2_blood_en_face": {
+  "file": "shout/en/2_blood_face.png",
+  "size": [
+   207,
+   72
+  ],
+  "anchor": [
+   103.5,
+   36.0
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „GUSH!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "en"
+ },
+ "shout_2_souls_pl": {
+  "file": "shout/pl/2_souls.png",
+  "size": [
+   269,
+   75
+  ],
+  "anchor": [
+   134.5,
+   37.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „LAMENT” (poz. 2, souls): kość, obrys void + obwódka zieleni łaski",
+  "lang": "pl",
+  "word": "LAMENT"
+ },
+ "shout_2_souls_pl_face": {
+  "file": "shout/pl/2_souls_face.png",
+  "size": [
+   269,
+   75
+  ],
+  "anchor": [
+   134.5,
+   37.5
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „LAMENT” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "pl"
+ },
+ "shout_2_souls_en": {
+  "file": "shout/en/2_souls.png",
+  "size": [
+   269,
+   75
+  ],
+  "anchor": [
+   134.5,
+   37.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „LAMENT” (poz. 2, souls): kość, obrys void + obwódka zieleni łaski",
+  "lang": "en",
+  "word": "LAMENT"
+ },
+ "shout_2_souls_en_face": {
+  "file": "shout/en/2_souls_face.png",
+  "size": [
+   269,
+   75
+  ],
+  "anchor": [
+   134.5,
+   37.5
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „LAMENT” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "en"
+ },
+ "shout_2_sand_pl": {
+  "file": "shout/pl/2_sand.png",
+  "size": [
+   267,
+   76
+  ],
+  "anchor": [
+   133.5,
+   38.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „ODDECH” (poz. 2, sand): kość, obrys void + obwódka krwi",
+  "lang": "pl",
+  "word": "ODDECH"
+ },
+ "shout_2_sand_pl_face": {
+  "file": "shout/pl/2_sand_face.png",
+  "size": [
+   267,
+   76
+  ],
+  "anchor": [
+   133.5,
+   38.0
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „ODDECH” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "pl"
+ },
+ "shout_2_sand_en": {
+  "file": "shout/en/2_sand.png",
+  "size": [
+   343,
+   75
+  ],
+  "anchor": [
+   171.5,
+   37.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „BREATHER” (poz. 2, sand): kość, obrys void + obwódka krwi",
+  "lang": "en",
+  "word": "BREATHER"
+ },
+ "shout_2_sand_en_face": {
+  "file": "shout/en/2_sand_face.png",
+  "size": [
+   343,
+   75
+  ],
+  "anchor": [
+   171.5,
+   37.5
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „BREATHER” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "en"
+ },
+ "shout_3_blood_pl": {
+  "file": "shout/pl/3_blood.png",
+  "size": [
+   257,
+   109
+  ],
+  "anchor": [
+   128.5,
+   54.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „RZEŹ!” (poz. 3, blood): kość, obrys void + obwódka krwi",
+  "lang": "pl",
+  "word": "RZEŹ!"
+ },
+ "shout_3_blood_pl_face": {
+  "file": "shout/pl/3_blood_face.png",
+  "size": [
+   257,
+   109
+  ],
+  "anchor": [
+   128.5,
+   54.5
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „RZEŹ!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "pl"
+ },
+ "shout_3_blood_en": {
+  "file": "shout/en/3_blood.png",
+  "size": [
+   412,
+   93
+  ],
+  "anchor": [
+   206.0,
+   46.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „CARNAGE!” (poz. 3, blood): kość, obrys void + obwódka krwi",
+  "lang": "en",
+  "word": "CARNAGE!"
+ },
+ "shout_3_blood_en_face": {
+  "file": "shout/en/3_blood_face.png",
+  "size": [
+   412,
+   93
+  ],
+  "anchor": [
+   206.0,
+   46.5
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „CARNAGE!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "en"
+ },
+ "shout_3_souls_pl": {
+  "file": "shout/pl/3_souls.png",
+  "size": [
+   390,
+   96
+  ],
+  "anchor": [
+   195.0,
+   48.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „SKOWYT!” (poz. 3, souls): kość, obrys void + obwódka zieleni łaski",
+  "lang": "pl",
+  "word": "SKOWYT!"
+ },
+ "shout_3_souls_pl_face": {
+  "file": "shout/pl/3_souls_face.png",
+  "size": [
+   390,
+   96
+  ],
+  "anchor": [
+   195.0,
+   48.0
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „SKOWYT!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "pl"
+ },
+ "shout_3_souls_en": {
+  "file": "shout/en/3_souls.png",
+  "size": [
+   278,
+   95
+  ],
+  "anchor": [
+   139.0,
+   47.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „HOWL!” (poz. 3, souls): kość, obrys void + obwódka zieleni łaski",
+  "lang": "en",
+  "word": "HOWL!"
+ },
+ "shout_3_souls_en_face": {
+  "file": "shout/en/3_souls_face.png",
+  "size": [
+   278,
+   95
+  ],
+  "anchor": [
+   139.0,
+   47.5
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „HOWL!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "en"
+ },
+ "shout_3_sand_pl": {
+  "file": "shout/pl/3_sand.png",
+  "size": [
+   390,
+   96
+  ],
+  "anchor": [
+   195.0,
+   48.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „ZWŁOKA!” (poz. 3, sand): kość, obrys void + obwódka krwi",
+  "lang": "pl",
+  "word": "ZWŁOKA!"
+ },
+ "shout_3_sand_pl_face": {
+  "file": "shout/pl/3_sand_face.png",
+  "size": [
+   390,
+   96
+  ],
+  "anchor": [
+   195.0,
+   48.0
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „ZWŁOKA!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "pl"
+ },
+ "shout_3_sand_en": {
+  "file": "shout/en/3_sand.png",
+  "size": [
+   428,
+   89
+  ],
+  "anchor": [
+   214.0,
+   44.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „REPRIEVE!” (poz. 3, sand): kość, obrys void + obwódka krwi",
+  "lang": "en",
+  "word": "REPRIEVE!"
+ },
+ "shout_3_sand_en_face": {
+  "file": "shout/en/3_sand_face.png",
+  "size": [
+   428,
+   89
+  ],
+  "anchor": [
+   214.0,
+   44.5
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „REPRIEVE!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "en"
+ },
+ "shout_3_seal_pl": {
+  "file": "shout/pl/3_seal.png",
+  "size": [
+   210,
+   100
+  ],
+  "anchor": [
+   105.0,
+   50.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „SĄD!” (poz. 3, seal): kość, obrys void + obwódka krwi",
+  "lang": "pl",
+  "word": "SĄD!"
+ },
+ "shout_3_seal_pl_face": {
+  "file": "shout/pl/3_seal_face.png",
+  "size": [
+   210,
+   100
+  ],
+  "anchor": [
+   105.0,
+   50.0
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „SĄD!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "pl"
+ },
+ "shout_3_seal_en": {
+  "file": "shout/en/3_seal.png",
+  "size": [
+   516,
+   91
+  ],
+  "anchor": [
+   258.0,
+   45.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „JUDGEMENT!” (poz. 3, seal): kość, obrys void + obwódka krwi",
+  "lang": "en",
+  "word": "JUDGEMENT!"
+ },
+ "shout_3_seal_en_face": {
+  "file": "shout/en/3_seal_face.png",
+  "size": [
+   516,
+   91
+  ],
+  "anchor": [
+   258.0,
+   45.5
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „JUDGEMENT!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "en"
+ },
+ "shout_3_survivor_pl": {
+  "file": "shout/pl/3_survivor.png",
+  "size": [
+   412,
+   96
+  ],
+  "anchor": [
+   206.0,
+   48.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „OCALONY!” (poz. 3, survivor): kość, obrys void + obwódka zieleni łaski",
+  "lang": "pl",
+  "word": "OCALONY!"
+ },
+ "shout_3_survivor_pl_face": {
+  "file": "shout/pl/3_survivor_face.png",
+  "size": [
+   412,
+   96
+  ],
+  "anchor": [
+   206.0,
+   48.0
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „OCALONY!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "pl"
+ },
+ "shout_3_survivor_en": {
+  "file": "shout/en/3_survivor.png",
+  "size": [
+   311,
+   93
+  ],
+  "anchor": [
+   155.5,
+   46.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „SAVED!” (poz. 3, survivor): kość, obrys void + obwódka zieleni łaski",
+  "lang": "en",
+  "word": "SAVED!"
+ },
+ "shout_3_survivor_en_face": {
+  "file": "shout/en/3_survivor_face.png",
+  "size": [
+   311,
+   93
+  ],
+  "anchor": [
+   155.5,
+   46.5
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „SAVED!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "en"
+ },
+ "shout_4_blood_pl": {
+  "file": "shout/pl/4_blood.png",
+  "size": [
+   489,
+   106
+  ],
+  "anchor": [
+   244.5,
+   53.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „MASAKRA!” (poz. 4, blood): kość, obrys void + obwódka krwi",
+  "lang": "pl",
+  "word": "MASAKRA!"
+ },
+ "shout_4_blood_pl_face": {
+  "file": "shout/pl/4_blood_face.png",
+  "size": [
+   489,
+   106
+  ],
+  "anchor": [
+   244.5,
+   53.0
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „MASAKRA!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "pl"
+ },
+ "shout_4_blood_en": {
+  "file": "shout/en/4_blood.png",
+  "size": [
+   540,
+   106
+  ],
+  "anchor": [
+   270.0,
+   53.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „MASSACRE!” (poz. 4, blood): kość, obrys void + obwódka krwi",
+  "lang": "en",
+  "word": "MASSACRE!"
+ },
+ "shout_4_blood_en_face": {
+  "file": "shout/en/4_blood_face.png",
+  "size": [
+   540,
+   106
+  ],
+  "anchor": [
+   270.0,
+   53.0
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „MASSACRE!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "en"
+ },
+ "shout_4_souls_pl": {
+  "file": "shout/pl/4_souls.png",
+  "size": [
+   304,
+   114
+  ],
+  "anchor": [
+   152.0,
+   57.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „MĘKA!” (poz. 4, souls): kość, obrys void + obwódka zieleni łaski",
+  "lang": "pl",
+  "word": "MĘKA!"
+ },
+ "shout_4_souls_pl_face": {
+  "file": "shout/pl/4_souls_face.png",
+  "size": [
+   304,
+   114
+  ],
+  "anchor": [
+   152.0,
+   57.0
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „MĘKA!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "pl"
+ },
+ "shout_4_souls_en": {
+  "file": "shout/en/4_souls.png",
+  "size": [
+   358,
+   108
+  ],
+  "anchor": [
+   179.0,
+   54.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „AGONY!” (poz. 4, souls): kość, obrys void + obwódka zieleni łaski",
+  "lang": "en",
+  "word": "AGONY!"
+ },
+ "shout_4_souls_en_face": {
+  "file": "shout/en/4_souls_face.png",
+  "size": [
+   358,
+   108
+  ],
+  "anchor": [
+   179.0,
+   54.0
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „AGONY!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "en"
+ },
+ "shout_4_sand_pl": {
+  "file": "shout/pl/4_sand.png",
+  "size": [
+   307,
+   101
+  ],
+  "anchor": [
+   153.5,
+   50.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „WIEKI!” (poz. 4, sand): kość, obrys void + obwódka krwi",
+  "lang": "pl",
+  "word": "WIEKI!"
+ },
+ "shout_4_sand_pl_face": {
+  "file": "shout/pl/4_sand_face.png",
+  "size": [
+   307,
+   101
+  ],
+  "anchor": [
+   153.5,
+   50.5
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „WIEKI!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "pl"
+ },
+ "shout_4_sand_en": {
+  "file": "shout/en/4_sand.png",
+  "size": [
+   291,
+   106
+  ],
+  "anchor": [
+   145.5,
+   53.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „AGES!” (poz. 4, sand): kość, obrys void + obwódka krwi",
+  "lang": "en",
+  "word": "AGES!"
+ },
+ "shout_4_sand_en_face": {
+  "file": "shout/en/4_sand_face.png",
+  "size": [
+   291,
+   106
+  ],
+  "anchor": [
+   145.5,
+   53.0
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „AGES!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "en"
+ },
+ "shout_4_seal_pl": {
+  "file": "shout/pl/4_seal.png",
+  "size": [
+   383,
+   108
+  ],
+  "anchor": [
+   191.5,
+   54.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „WYROK!” (poz. 4, seal): kość, obrys void + obwódka krwi",
+  "lang": "pl",
+  "word": "WYROK!"
+ },
+ "shout_4_seal_pl_face": {
+  "file": "shout/pl/4_seal_face.png",
+  "size": [
+   383,
+   108
+  ],
+  "anchor": [
+   191.5,
+   54.0
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „WYROK!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "pl"
+ },
+ "shout_4_seal_en": {
+  "file": "shout/en/4_seal.png",
+  "size": [
+   426,
+   103
+  ],
+  "anchor": [
+   213.0,
+   51.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „VERDICT!” (poz. 4, seal): kość, obrys void + obwódka krwi",
+  "lang": "en",
+  "word": "VERDICT!"
+ },
+ "shout_4_seal_en_face": {
+  "file": "shout/en/4_seal_face.png",
+  "size": [
+   426,
+   103
+  ],
+  "anchor": [
+   213.0,
+   51.5
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „VERDICT!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "en"
+ },
+ "shout_4_survivor_pl": {
+  "file": "shout/pl/4_survivor.png",
+  "size": [
+   236,
+   96
+  ],
+  "anchor": [
+   118.0,
+   48.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „CUD!” (poz. 4, survivor): kość, obrys void + obwódka zieleni łaski",
+  "lang": "pl",
+  "word": "CUD!"
+ },
+ "shout_4_survivor_pl_face": {
+  "file": "shout/pl/4_survivor_face.png",
+  "size": [
+   236,
+   96
+  ],
+  "anchor": [
+   118.0,
+   48.0
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „CUD!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "pl"
+ },
+ "shout_4_survivor_en": {
+  "file": "shout/en/4_survivor.png",
+  "size": [
+   441,
+   106
+  ],
+  "anchor": [
+   220.5,
+   53.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „MIRACLE!” (poz. 4, survivor): kość, obrys void + obwódka zieleni łaski",
+  "lang": "en",
+  "word": "MIRACLE!"
+ },
+ "shout_4_survivor_en_face": {
+  "file": "shout/en/4_survivor_face.png",
+  "size": [
+   441,
+   106
+  ],
+  "anchor": [
+   220.5,
+   53.0
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „MIRACLE!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "en"
+ },
+ "shout_streak_blood_pl": {
+  "file": "shout/pl/streak_blood.png",
+  "size": [
+   223,
+   75
+  ],
+  "anchor": [
+   111.5,
+   37.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „SERIA!” (poz. streak, blood): kość, obrys void + obwódka krwi",
+  "lang": "pl",
+  "word": "SERIA!"
+ },
+ "shout_streak_blood_pl_face": {
+  "file": "shout/pl/streak_blood_face.png",
+  "size": [
+   223,
+   75
+  ],
+  "anchor": [
+   111.5,
+   37.5
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „SERIA!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "pl"
+ },
+ "shout_streak_blood_en": {
+  "file": "shout/en/streak_blood.png",
+  "size": [
+   288,
+   75
+  ],
+  "anchor": [
+   144.0,
+   37.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "okrzyk „STREAK!” (poz. streak, blood): kość, obrys void + obwódka krwi",
+  "lang": "en",
+  "word": "STREAK!"
+ },
+ "shout_streak_blood_en_face": {
+  "file": "shout/en/streak_blood_face.png",
+  "size": [
+   288,
+   75
+  ],
+  "anchor": [
+   144.0,
+   37.5
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „STREAK!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)",
+  "lang": "en"
+ },
+ "glyphs_s": {
+  "file": "glyphs_s.png",
+  "size": [
+   572,
+   46
+  ],
+  "anchor": [
+   0.0,
+   0.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "glify małe (wersalik 28 px): cyfry, + × . k : – kość; pole glyphs: [x, y, w, h, ox, oy, adv]",
+  "glyphs": {
+   "0": [
+    2,
+    2,
+    40,
+    42,
+    5.2,
+    33.9,
+    25.03
+   ],
+   "1": [
+    44,
+    2,
+    33,
+    42,
+    6.2,
+    33.9,
+    21.53
+   ],
+   "2": [
+    79,
+    2,
+    41,
+    42,
+    6.2,
+    33.9,
+    25.03
+   ],
+   "3": [
+    122,
+    2,
+    41,
+    42,
+    6.2,
+    33.9,
+    25.03
+   ],
+   "4": [
+    165,
+    2,
+    37,
+    42,
+    4.2,
+    33.9,
+    26.43
+   ],
+   "5": [
+    204,
+    2,
+    41,
+    42,
+    6.2,
+    33.9,
+    25.03
+   ],
+   "6": [
+    247,
+    2,
+    39,
+    42,
+    5.2,
+    33.9,
+    25.03
+   ],
+   "7": [
+    288,
+    2,
+    36,
+    42,
+    1.2,
+    33.9,
+    25.03
+   ],
+   "8": [
+    326,
+    2,
+    40,
+    42,
+    5.2,
+    33.9,
+    25.03
+   ],
+   "9": [
+    368,
+    2,
+    39,
+    42,
+    4.2,
+    33.9,
+    25.03
+   ],
+   "+": [
+    409,
+    2,
+    33,
+    32,
+    2.2,
+    28.9,
+    25.03
+   ],
+   "×": [
+    444,
+    2,
+    34,
+    32,
+    2.2,
+    28.9,
+    25.03
+   ],
+   ".": [
+    480,
+    2,
+    22,
+    21,
+    6.2,
+    12.9,
+    11.03
+   ],
+   "k": [
+    504,
+    2,
+    38,
+    42,
+    6.2,
+    33.9,
+    23.62
+   ],
+   ":": [
+    544,
+    2,
+    26,
+    36,
+    6.2,
+    27.9,
+    11.03
+   ]
+  }
+ },
+ "glyphs_s_face": {
+  "file": "glyphs_s_face.png",
+  "size": [
+   572,
+   46
+  ],
+  "anchor": [
+   0.0,
+   0.0
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "glify małe (wersalik 28 px): cyfry, + × . k : – lico (rozżarzenie przy nabijaniu); prostokąty jak glyphs_s",
+  "glyphs": {
+   "0": [
+    2,
+    2,
+    40,
+    42,
+    5.2,
+    33.9,
+    25.03
+   ],
+   "1": [
+    44,
+    2,
+    33,
+    42,
+    6.2,
+    33.9,
+    21.53
+   ],
+   "2": [
+    79,
+    2,
+    41,
+    42,
+    6.2,
+    33.9,
+    25.03
+   ],
+   "3": [
+    122,
+    2,
+    41,
+    42,
+    6.2,
+    33.9,
+    25.03
+   ],
+   "4": [
+    165,
+    2,
+    37,
+    42,
+    4.2,
+    33.9,
+    26.43
+   ],
+   "5": [
+    204,
+    2,
+    41,
+    42,
+    6.2,
+    33.9,
+    25.03
+   ],
+   "6": [
+    247,
+    2,
+    39,
+    42,
+    5.2,
+    33.9,
+    25.03
+   ],
+   "7": [
+    288,
+    2,
+    36,
+    42,
+    1.2,
+    33.9,
+    25.03
+   ],
+   "8": [
+    326,
+    2,
+    40,
+    42,
+    5.2,
+    33.9,
+    25.03
+   ],
+   "9": [
+    368,
+    2,
+    39,
+    42,
+    4.2,
+    33.9,
+    25.03
+   ],
+   "+": [
+    409,
+    2,
+    33,
+    32,
+    2.2,
+    28.9,
+    25.03
+   ],
+   "×": [
+    444,
+    2,
+    34,
+    32,
+    2.2,
+    28.9,
+    25.03
+   ],
+   ".": [
+    480,
+    2,
+    22,
+    21,
+    6.2,
+    12.9,
+    11.03
+   ],
+   "k": [
+    504,
+    2,
+    38,
+    42,
+    6.2,
+    33.9,
+    23.62
+   ],
+   ":": [
+    544,
+    2,
+    26,
+    36,
+    6.2,
+    27.9,
+    11.03
+   ]
+  }
+ },
+ "glyphs_l": {
+  "file": "glyphs_l.png",
+  "size": [
+   1214,
+   96
+  ],
+  "anchor": [
+   0.0,
+   0.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "glify duże (wersalik 66 px): cyfry, + × . k : – kość; pole glyphs: [x, y, w, h, ox, oy, adv]",
+  "glyphs": {
+   "0": [
+    2,
+    2,
+    88,
+    92,
+    8.4,
+    76.55,
+    58.99
+   ],
+   "1": [
+    92,
+    2,
+    71,
+    92,
+    10.4,
+    76.55,
+    50.74
+   ],
+   "2": [
+    165,
+    2,
+    90,
+    92,
+    10.4,
+    76.55,
+    58.99
+   ],
+   "3": [
+    257,
+    2,
+    90,
+    92,
+    10.4,
+    76.55,
+    58.99
+   ],
+   "4": [
+    349,
+    2,
+    82,
+    92,
+    6.4,
+    76.55,
+    62.29
+   ],
+   "5": [
+    433,
+    2,
+    91,
+    92,
+    10.4,
+    76.55,
+    58.99
+   ],
+   "6": [
+    526,
+    2,
+    86,
+    92,
+    8.4,
+    76.55,
+    58.99
+   ],
+   "7": [
+    614,
+    2,
+    79,
+    92,
+    -1.6,
+    76.55,
+    58.99
+   ],
+   "8": [
+    695,
+    2,
+    88,
+    92,
+    8.4,
+    76.55,
+    58.99
+   ],
+   "9": [
+    785,
+    2,
+    87,
+    92,
+    7.4,
+    76.55,
+    58.99
+   ],
+   "+": [
+    874,
+    2,
+    72,
+    67,
+    0.4,
+    63.55,
+    58.99
+   ],
+   "×": [
+    948,
+    2,
+    76,
+    69,
+    2.4,
+    64.55,
+    58.99
+   ],
+   ".": [
+    1026,
+    2,
+    46,
+    42,
+    10.4,
+    26.55,
+    25.99
+   ],
+   "k": [
+    1074,
+    2,
+    82,
+    92,
+    10.4,
+    76.55,
+    55.69
+   ],
+   ":": [
+    1158,
+    2,
+    54,
+    77,
+    10.4,
+    61.55,
+    25.99
+   ]
+  }
+ },
+ "glyphs_l_face": {
+  "file": "glyphs_l_face.png",
+  "size": [
+   1214,
+   96
+  ],
+  "anchor": [
+   0.0,
+   0.0
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "glify duże (wersalik 66 px): cyfry, + × . k : – lico (rozżarzenie przy nabijaniu); prostokąty jak glyphs_l",
+  "glyphs": {
+   "0": [
+    2,
+    2,
+    88,
+    92,
+    8.4,
+    76.55,
+    58.99
+   ],
+   "1": [
+    92,
+    2,
+    71,
+    92,
+    10.4,
+    76.55,
+    50.74
+   ],
+   "2": [
+    165,
+    2,
+    90,
+    92,
+    10.4,
+    76.55,
+    58.99
+   ],
+   "3": [
+    257,
+    2,
+    90,
+    92,
+    10.4,
+    76.55,
+    58.99
+   ],
+   "4": [
+    349,
+    2,
+    82,
+    92,
+    6.4,
+    76.55,
+    62.29
+   ],
+   "5": [
+    433,
+    2,
+    91,
+    92,
+    10.4,
+    76.55,
+    58.99
+   ],
+   "6": [
+    526,
+    2,
+    86,
+    92,
+    8.4,
+    76.55,
+    58.99
+   ],
+   "7": [
+    614,
+    2,
+    79,
+    92,
+    -1.6,
+    76.55,
+    58.99
+   ],
+   "8": [
+    695,
+    2,
+    88,
+    92,
+    8.4,
+    76.55,
+    58.99
+   ],
+   "9": [
+    785,
+    2,
+    87,
+    92,
+    7.4,
+    76.55,
+    58.99
+   ],
+   "+": [
+    874,
+    2,
+    72,
+    67,
+    0.4,
+    63.55,
+    58.99
+   ],
+   "×": [
+    948,
+    2,
+    76,
+    69,
+    2.4,
+    64.55,
+    58.99
+   ],
+   ".": [
+    1026,
+    2,
+    46,
+    42,
+    10.4,
+    26.55,
+    25.99
+   ],
+   "k": [
+    1074,
+    2,
+    82,
+    92,
+    10.4,
+    76.55,
+    55.69
+   ],
+   ":": [
+    1158,
+    2,
+    54,
+    77,
+    10.4,
+    61.55,
+    25.99
+   ]
+  }
+ },
+ "unit_blood_pl": {
+  "file": "unit_blood_pl.png",
+  "size": [
+   63,
+   27
+  ],
+  "anchor": [
+   31.5,
+   13.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "podpis waluty „KRWI” (wersalik 15 px)",
+  "lang": "pl"
+ },
+ "unit_blood_pl_l": {
+  "file": "unit_blood_pl_l.png",
+  "size": [
+   138,
+   54
+  ],
+  "anchor": [
+   69.0,
+   27.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "podpis waluty „KRWI” (wersalik 34 px)",
+  "lang": "pl"
+ },
+ "unit_blood_en": {
+  "file": "unit_blood_en.png",
+  "size": [
+   76,
+   28
+  ],
+  "anchor": [
+   38.0,
+   14.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "podpis waluty „BLOOD” (wersalik 15 px)",
+  "lang": "en"
+ },
+ "unit_blood_en_l": {
+  "file": "unit_blood_en_l.png",
+  "size": [
+   166,
+   57
+  ],
+  "anchor": [
+   83.0,
+   28.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "podpis waluty „BLOOD” (wersalik 34 px)",
+  "lang": "en"
+ },
+ "unit_souls_pl": {
+  "file": "unit_souls_pl.png",
+  "size": [
+   65,
+   26
+  ],
+  "anchor": [
+   32.5,
+   13.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "podpis waluty „DUSZ” (wersalik 15 px)",
+  "lang": "pl"
+ },
+ "unit_souls_pl_l": {
+  "file": "unit_souls_pl_l.png",
+  "size": [
+   143,
+   53
+  ],
+  "anchor": [
+   71.5,
+   26.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "podpis waluty „DUSZ” (wersalik 34 px)",
+  "lang": "pl"
+ },
+ "unit_souls_en": {
+  "file": "unit_souls_en.png",
+  "size": [
+   76,
+   28
+  ],
+  "anchor": [
+   38.0,
+   14.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "podpis waluty „SOULS” (wersalik 15 px)",
+  "lang": "en"
+ },
+ "unit_souls_en_l": {
+  "file": "unit_souls_en_l.png",
+  "size": [
+   168,
+   57
+  ],
+  "anchor": [
+   84.0,
+   28.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "podpis waluty „SOULS” (wersalik 34 px)",
+  "lang": "en"
+ },
+ "unit_seal_pl": {
+  "file": "unit_seal_pl.png",
+  "size": [
+   95,
+   32
+  ],
+  "anchor": [
+   47.5,
+   16.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "podpis waluty „PIECZĘĆ” (wersalik 15 px)",
+  "lang": "pl"
+ },
+ "unit_seal_pl_l": {
+  "file": "unit_seal_pl_l.png",
+  "size": [
+   210,
+   68
+  ],
+  "anchor": [
+   105.0,
+   34.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "podpis waluty „PIECZĘĆ” (wersalik 34 px)",
+  "lang": "pl"
+ },
+ "unit_seal_en": {
+  "file": "unit_seal_en.png",
+  "size": [
+   59,
+   28
+  ],
+  "anchor": [
+   29.5,
+   14.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "podpis waluty „SEAL” (wersalik 15 px)",
+  "lang": "en"
+ },
+ "unit_seal_en_l": {
+  "file": "unit_seal_en_l.png",
+  "size": [
+   128,
+   56
+  ],
+  "anchor": [
+   64.0,
+   28.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "podpis waluty „SEAL” (wersalik 34 px)",
+  "lang": "en"
+ },
+ "unit_survivor_pl": {
+  "file": "unit_survivor_pl.png",
+  "size": [
+   103,
+   28
+  ],
+  "anchor": [
+   51.5,
+   14.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "podpis waluty „OCALONY” (wersalik 15 px)",
+  "lang": "pl"
+ },
+ "unit_survivor_pl_l": {
+  "file": "unit_survivor_pl_l.png",
+  "size": [
+   228,
+   57
+  ],
+  "anchor": [
+   114.0,
+   28.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "podpis waluty „OCALONY” (wersalik 34 px)",
+  "lang": "pl"
+ },
+ "unit_survivor_en": {
+  "file": "unit_survivor_en.png",
+  "size": [
+   112,
+   28
+  ],
+  "anchor": [
+   56.0,
+   14.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "podpis waluty „SURVIVOR” (wersalik 15 px)",
+  "lang": "en"
+ },
+ "unit_survivor_en_l": {
+  "file": "unit_survivor_en_l.png",
+  "size": [
+   248,
+   57
+  ],
+  "anchor": [
+   124.0,
+   28.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "podpis waluty „SURVIVOR” (wersalik 34 px)",
+  "lang": "en"
+ },
+ "icon_blood": {
+  "file": "icon_blood.png",
+  "size": [
+   40,
+   40
+  ],
+  "anchor": [
+   20.0,
+   20.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "ikonka waluty blood (gładka, przy kwocie)"
+ },
+ "icon_souls": {
+  "file": "icon_souls.png",
+  "size": [
+   40,
+   40
+  ],
+  "anchor": [
+   20.0,
+   20.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "ikonka waluty souls (gładka, przy kwocie)"
+ },
+ "icon_sand": {
+  "file": "icon_sand.png",
+  "size": [
+   40,
+   40
+  ],
+  "anchor": [
+   20.0,
+   20.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "ikonka waluty sand (gładka, przy kwocie)"
+ },
+ "icon_seal": {
+  "file": "icon_seal.png",
+  "size": [
+   40,
+   40
+  ],
+  "anchor": [
+   20.0,
+   20.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "ikonka waluty seal (gładka, przy kwocie)"
+ },
+ "icon_survivor": {
+  "file": "icon_survivor.png",
+  "size": [
+   40,
+   40
+  ],
+  "anchor": [
+   20.0,
+   20.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "ikonka waluty survivor (gładka, przy kwocie)"
+ },
+ "ws_title_pl": {
+  "file": "ws_title_pl.png",
+  "size": [
+   981,
+   369
+  ],
+  "anchor": [
+   490.5,
+   184.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "napis Wielkiego Strzału „WIELKI / STRZAŁ!” (mały wiersz kość→ciało, duży kość z krwią)",
+  "lang": "pl"
+ },
+ "ws_title_pl_echo": {
+  "file": "ws_title_pl_echo.png",
+  "size": [
+   981,
+   369
+  ],
+  "anchor": [
+   490.5,
+   184.5
+  ],
+  "blend": "mix",
+  "tint": "scab / bone / void-deep",
+  "display_scale": 1,
+  "note": "echo obrysu „WIELKI / STRZAŁ!” – smuga wjazdu (scab), klatki uderzeniowe (bone / void-deep)",
+  "lang": "pl"
+ },
+ "ws_title_pl_face": {
+  "file": "ws_title_pl_face.png",
+  "size": [
+   981,
+   369
+  ],
+  "anchor": [
+   490.5,
+   184.5
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „WIELKI / STRZAŁ!” – połysk, rozżarzenie, brzeg rozpadu (alarm)",
+  "lang": "pl"
+ },
+ "ws_title_en": {
+  "file": "ws_title_en.png",
+  "size": [
+   717,
+   370
+  ],
+  "anchor": [
+   358.5,
+   185.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "napis Wielkiego Strzału „BIG / SHOT!” (mały wiersz kość→ciało, duży kość z krwią)",
+  "lang": "en"
+ },
+ "ws_title_en_echo": {
+  "file": "ws_title_en_echo.png",
+  "size": [
+   717,
+   370
+  ],
+  "anchor": [
+   358.5,
+   185.0
+  ],
+  "blend": "mix",
+  "tint": "scab / bone / void-deep",
+  "display_scale": 1,
+  "note": "echo obrysu „BIG / SHOT!” – smuga wjazdu (scab), klatki uderzeniowe (bone / void-deep)",
+  "lang": "en"
+ },
+ "ws_title_en_face": {
+  "file": "ws_title_en_face.png",
+  "size": [
+   717,
+   370
+  ],
+  "anchor": [
+   358.5,
+   185.0
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "lico liter „BIG / SHOT!” – połysk, rozżarzenie, brzeg rozpadu (alarm)",
+  "lang": "en"
+ },
+ "ws_sub_pl": {
+  "file": "ws_sub_pl.png",
+  "size": [
+   251,
+   47
+  ],
+  "anchor": [
+   0.0,
+   23.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "podpis „LINIE NARAZ” po liczbie linii (N z glyphs_s, odstęp 10 px); zaczep lewy-środek",
+  "lang": "pl",
+  "word": "LINIE NARAZ"
+ },
+ "ws_sub_many_pl": {
+  "file": "ws_sub_many_pl.png",
+  "size": [
+   239,
+   47
+  ],
+  "anchor": [
+   0.0,
+   23.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "podpis „LINII NARAZ” po liczbie linii (N z glyphs_s, odstęp 10 px); zaczep lewy-środek",
+  "lang": "pl",
+  "word": "LINII NARAZ"
+ },
+ "ws_sub_en": {
+  "file": "ws_sub_en.png",
+  "size": [
+   300,
+   49
+  ],
+  "anchor": [
+   0.0,
+   24.5
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "podpis „LINES AT ONCE” po liczbie linii (N z glyphs_s, odstęp 10 px); zaczep lewy-środek",
+  "lang": "en",
+  "word": "LINES AT ONCE"
+ },
+ "plaque_sum": {
+  "file": "plaque_sum.png",
+  "size": [
+   534,
+   112
+  ],
+  "anchor": [
+   267.0,
+   56.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "tabliczka sumy Wielkiego Strzału (równoległobok, ostrza po bokach, obwódka krew→strup); 9-slice: patch_margin [l, t, r, b]",
+  "patch_margin": [
+   38,
+   0,
+   62,
+   0
+  ]
+ },
+ "plaque_line": {
+  "file": "plaque_line.png",
+  "size": [
+   216,
+   54
+  ],
+  "anchor": [
+   108.0,
+   27.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "plakietka kwoty linii (równoległobok, ostrza po bokach, obwódka krew→strup); 9-slice: patch_margin [l, t, r, b]",
+  "patch_margin": [
+   24,
+   0,
+   34,
+   0
+  ]
+ },
+ "chain_tile": {
+  "file": "chain_tile.png",
+  "size": [
+   48,
+   52
+  ],
+  "anchor": [
+   24.0,
+   0.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "kafel pionowy łańcucha (2 ogniwa, okres 52 px) – powtarzaj w pionie"
+ },
+ "chain_link": {
+  "file": "chain_link.png",
+  "size": [
+   48,
+   48
+  ],
+  "anchor": [
+   24.0,
+   24.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "pojedyncze ogniwo owalne (lot po zerwaniu)"
+ },
+ "fx_crack_0": {
+  "file": "fx_crack_0.png",
+  "size": [
+   1000,
+   540
+  ],
+  "anchor": [
+   500.0,
+   30.0
+  ],
+  "blend": "mix",
+  "tint": "ink",
+  "display_scale": 1,
+  "note": "pęknięcia posadzki pod napisem Wielkiego Strzału – wachlarz w dół od zaczepu; R = kolejność odsłaniania 0..1 (odległość wzdłuż szczeliny od źródła), G = gałąź (1 główna / 0,5 boczna), A = pokrycie; RGB nie jest kolorem – barwi tint",
+  "channels": "R=order G=branch A=coverage"
+ },
+ "fx_crack_0_ember": {
+  "file": "fx_crack_0_ember.png",
+  "size": [
+   1000,
+   540
+  ],
+  "anchor": [
+   500.0,
+   30.0
+  ],
+  "blend": "add",
+  "tint": "blood → alarm",
+  "display_scale": 1,
+  "note": "żar w szczelinach pęknięcia 0: R = kolejność (jak fx_crack_0), A = rozmyta poświata (σ 4); RGB nie jest kolorem",
+  "channels": "R=order A=glow"
+ },
+ "fx_crack_1": {
+  "file": "fx_crack_1.png",
+  "size": [
+   760,
+   420
+  ],
+  "anchor": [
+   380.0,
+   30.0
+  ],
+  "blend": "mix",
+  "tint": "ink",
+  "display_scale": 1,
+  "note": "pęknięcia pod tabliczką sumy – wachlarz w dół od zaczepu; R = kolejność odsłaniania 0..1 (odległość wzdłuż szczeliny od źródła), G = gałąź (1 główna / 0,5 boczna), A = pokrycie; RGB nie jest kolorem – barwi tint",
+  "channels": "R=order G=branch A=coverage"
+ },
+ "fx_crack_1_ember": {
+  "file": "fx_crack_1_ember.png",
+  "size": [
+   760,
+   420
+  ],
+  "anchor": [
+   380.0,
+   30.0
+  ],
+  "blend": "add",
+  "tint": "blood → alarm",
+  "display_scale": 1,
+  "note": "żar w szczelinach pęknięcia 1: R = kolejność (jak fx_crack_1), A = rozmyta poświata (σ 4); RGB nie jest kolorem",
+  "channels": "R=order A=glow"
+ },
+ "fx_crack_2": {
+  "file": "fx_crack_2.png",
+  "size": [
+   240,
+   240
+  ],
+  "anchor": [
+   120.0,
+   120.0
+  ],
+  "blend": "mix",
+  "tint": "ink",
+  "display_scale": 1,
+  "note": "gwiazda pęknięć (końce i środki linii poz. 3–4), obracaj o kąt linii; R = kolejność odsłaniania 0..1 (odległość wzdłuż szczeliny od źródła), G = gałąź (1 główna / 0,5 boczna), A = pokrycie; RGB nie jest kolorem – barwi tint",
+  "channels": "R=order G=branch A=coverage"
+ },
+ "fx_crack_2_ember": {
+  "file": "fx_crack_2_ember.png",
+  "size": [
+   240,
+   240
+  ],
+  "anchor": [
+   120.0,
+   120.0
+  ],
+  "blend": "add",
+  "tint": "blood → alarm",
+  "display_scale": 1,
+  "note": "żar w szczelinach pęknięcia 2: R = kolejność (jak fx_crack_2), A = rozmyta poświata (σ 4); RGB nie jest kolorem",
+  "channels": "R=order A=glow"
+ },
+ "fx_glow": {
+  "file": "fx_glow.png",
+  "size": [
+   256,
+   256
+  ],
+  "anchor": [
+   128.0,
+   128.0
+  ],
+  "blend": "add",
+  "tint": "blood / bone / scab",
+  "display_scale": 1,
+  "note": "miękka poświata radialna (σ 40); skala = promień / 128"
+ },
+ "fx_cellglow": {
+  "file": "fx_cellglow.png",
+  "size": [
+   150,
+   162
+  ],
+  "anchor": [
+   75.0,
+   81.0
+  ],
+  "blend": "add",
+  "tint": "blood",
+  "display_scale": 1,
+  "note": "poświata pola bębna (pole 90×102 w środku, rozmycie σ 14)"
+ },
+ "fx_ring": {
+  "file": "fx_ring.png",
+  "size": [
+   512,
+   512
+  ],
+  "anchor": [
+   256.0,
+   256.0
+  ],
+  "blend": "add",
+  "tint": "blood / bone-shade",
+  "display_scale": 1,
+  "note": "pierścień fali (promień 240, grubość ~14, miękki); fala po posadzce: skala X r/240, Y 0,22·r/240"
+ },
+ "fx_noise": {
+  "file": "fx_noise.png",
+  "size": [
+   256,
+   256
+  ],
+  "anchor": [
+   0.0,
+   0.0
+  ],
+  "blend": "none",
+  "tint": null,
+  "display_scale": 1,
+  "note": "kafel szumu bezszwowy (L = szum 0..1, A = 255) – dane dla shaderów: rozpad w popiół, ruch dymu; nie rysować wprost",
+  "repeat": true
+ },
+ "fx_smoke": {
+  "file": "fx_smoke.png",
+  "size": [
+   256,
+   256
+  ],
+  "anchor": [
+   128.0,
+   128.0
+  ],
+  "blend": "mix",
+  "tint": "ash-light / scab-dark",
+  "display_scale": 1,
+  "note": "kłąb dymu (szum w kole, alfa ≤ 0,8); kod mnoży alfę ×0,45 i rozciąga r·(1 + 0,5 t)"
+ },
+ "fx_blade": {
+  "file": "fx_blade.png",
+  "size": [
+   512,
+   32
+  ],
+  "anchor": [
+   0.0,
+   16.0
+  ],
+  "blend": "mix",
+  "tint": "bone",
+  "display_scale": 1,
+  "note": "ostrze cięcia – zwężony pasek (sin^0,45, szer. 28 px w środku); rozciągaj X na odcinek ogon→głowica, Y na szerokość/28"
+ },
+ "fx_wound": {
+  "file": "fx_wound.png",
+  "size": [
+   512,
+   32
+  ],
+  "anchor": [
+   0.0,
+   16.0
+  ],
+  "blend": "mix",
+  "tint": "ink (szczelina) / alarm → blood → scab (rdzeń)",
+  "display_scale": 1,
+  "note": "rana po cięciu (sin^0,5, ostrzejsze brzegi); rdzeń = ta sama tekstura, Y × 0,29; poświata = ta sama w blood add, skala Y × 3"
+ },
+ "fx_flash": {
+  "file": "fx_flash.png",
+  "size": [
+   256,
+   128
+  ],
+  "anchor": [
+   171.0,
+   64.0
+  ],
+  "blend": "mix",
+  "tint": "bone (+ blood add pod spodem)",
+  "display_scale": 1,
+  "note": "błysk głowicy cięcia: soczewka wzdłuż cięcia (170 px w tył, 85 w przód) + krzyż ±56; obracaj o kąt cięcia; skala X = długość/170"
+ },
+ "fx_speed": {
+  "file": "fx_speed.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "anchor": [
+   512.0,
+   512.0
+  ],
+  "blend": "mix",
+  "tint": "bone / void-deep / blood",
+  "display_scale": 1,
+  "note": "linie pędu promieniste (90 klinów od r 118–173 px); klatki uderzeniowe: skala (3,3, 2,2) wokół S; linie uderzenia okrzyku: skala ≈ (0,9, 0,35), alfa przez promień"
+ },
+ "p_ember": {
+  "file": "p_ember.png",
+  "size": [
+   16,
+   16
+  ],
+  "anchor": [
+   8.0,
+   8.0
+  ],
+  "blend": "add",
+  "tint": "alarm → blood → scab",
+  "display_scale": 1,
+  "note": "żar: miękki punkt (σ 2,6)"
+ },
+ "p_ash": {
+  "file": "p_ash.png",
+  "size": [
+   12,
+   8
+  ],
+  "anchor": [
+   6.0,
+   4.0
+  ],
+  "blend": "mix",
+  "tint": "ash-light / flesh-dark",
+  "display_scale": 1,
+  "note": "płatek popiołu (nieregularny)"
+ },
+ "p_drop": {
+  "file": "p_drop.png",
+  "size": [
+   12,
+   24
+  ],
+  "anchor": [
+   6.0,
+   17.0
+  ],
+  "blend": "mix",
+  "tint": "blood → scab",
+  "display_scale": 1,
+  "note": "kropla krwi z ogonkiem (ogon w górę = przeciwnie do ruchu); obróć do kierunku ruchu, Y × (1 + |v|/800); zaczep = środek kropli"
+ },
+ "p_spark": {
+  "file": "p_spark.png",
+  "size": [
+   32,
+   6
+  ],
+  "anchor": [
+   30.0,
+   3.0
+  ],
+  "blend": "add",
+  "tint": "bone → alarm → blood",
+  "display_scale": 1,
+  "note": "smuga iskry (głowica po prawej, zaczep); obróć do kierunku ruchu, skala X = |v|·0,03/30"
+ },
+ "p_shard": {
+  "file": "p_shard.png",
+  "size": [
+   14,
+   14
+  ],
+  "anchor": [
+   7.0,
+   7.0
+  ],
+  "blend": "mix",
+  "tint": "flesh-dark / ink",
+  "display_scale": 1,
+  "note": "odłamek posadzki (ostry wielokąt)"
+ },
+ "sym_blood_corona": {
+  "file": "sym/blood_corona.png",
+  "size": [
+   140,
+   90
+  ],
+  "anchor": [
+   70.0,
+   70.0
+  ],
+  "blend": "mix",
+  "tint": "blood → scab",
+  "display_scale": 1,
+  "note": "korona rozbryzgu (wachlarz kolców w górę od środka kropli); rośnie skalą 0,3 → 1; zaczep = środek pola bębna",
+  "symbol": "blood"
+ },
+ "sym_blood_drips": {
+  "file": "sym/blood_drips.png",
+  "size": [
+   90,
+   150
+  ],
+  "anchor": [
+   45.0,
+   20.0
+  ],
+  "blend": "mix",
+  "tint": "blood → scab",
+  "display_scale": 1,
+  "note": "zacieki spływające po polu w dół (5 strug); odsłaniaj z góry: shader `uv.y < progress` albo region; zaczep = środek pola bębna",
+  "symbol": "blood"
+ },
+ "sym_soul_trail": {
+  "file": "sym/soul_trail.png",
+  "size": [
+   90,
+   190
+  ],
+  "anchor": [
+   45.0,
+   150.0
+  ],
+  "blend": "mix",
+  "tint": "grace / grace-dark",
+  "display_scale": 1,
+  "note": "smuga ducha (falujący ogon w górę); przesuwaj UV fx_noise, alfa ≤ 0,6; zaczep = środek pola bębna",
+  "symbol": "soul"
+ },
+ "sym_soul_wail": {
+  "file": "sym/soul_wail.png",
+  "size": [
+   40,
+   46
+  ],
+  "anchor": [
+   20.0,
+   23.0
+  ],
+  "blend": "mix",
+  "tint": "grace-dark",
+  "display_scale": 1,
+  "note": "maska „krzyczącej twarzy” – echo wyrwane z ducha (skala 1 → 2,2, zanik); zaczep = środek pola bębna",
+  "symbol": "soul"
+ },
+ "sym_skull_eyes": {
+  "file": "sym/skull_eyes.png",
+  "size": [
+   80,
+   60
+  ],
+  "anchor": [
+   40.0,
+   30.0
+  ],
+  "blend": "mix",
+  "tint": "alarm (rdzeń) / blood (poświata add)",
+  "display_scale": 1,
+  "note": "oczodoły czaszki – rozpalenie (rdzeń mix alarm → bone-shade, poświata tej samej maski rozmyta add); zaczep = środek pola bębna",
+  "symbol": "skull"
+ },
+ "sym_skull_crack": {
+  "file": "sym/skull_crack.png",
+  "size": [
+   80,
+   80
+  ],
+  "anchor": [
+   40.0,
+   44.0
+  ],
+  "blend": "mix",
+  "tint": "ink (szczelina) / alarm (żar)",
+  "display_scale": 1,
+  "note": "pęknięcie czaszki od czoła ku oczodołowi; R = kolejność odsłaniania 0..1, A = pokrycie (RGB to dane); zaczep = środek pola bębna",
+  "sym": "skull",
+  "channels": "R=order A=coverage"
+ },
+ "sym_key_hole": {
+  "file": "sym/key_hole.png",
+  "size": [
+   70,
+   90
+  ],
+  "anchor": [
+   35.0,
+   40.0
+  ],
+  "blend": "mix",
+  "tint": "void-deep",
+  "display_scale": 1,
+  "note": "sylwetka dziurki od klucza za symbolem (otchłań); zaczep = środek pola bębna",
+  "symbol": "key"
+ },
+ "sym_key_hole_rim": {
+  "file": "sym/key_hole_rim.png",
+  "size": [
+   70,
+   90
+  ],
+  "anchor": [
+   35.0,
+   40.0
+  ],
+  "blend": "add",
+  "tint": "blood → alarm",
+  "display_scale": 1,
+  "note": "żarząca się krawędź dziurki (add); zaczep = środek pola bębna",
+  "symbol": "key"
+ },
+ "sym_crown_drips": {
+  "file": "sym/crown_drips.png",
+  "size": [
+   90,
+   130
+  ],
+  "anchor": [
+   45.0,
+   40.0
+  ],
+  "blend": "mix",
+  "tint": "blood → scab",
+  "display_scale": 1,
+  "note": "krew spływa z 5 ostrzy korony (odsłanianie z góry); zaczep = środek pola bębna",
+  "symbol": "crown"
+ },
+ "sym_crown_thorns": {
+  "file": "sym/crown_thorns.png",
+  "size": [
+   140,
+   140
+  ],
+  "anchor": [
+   70.0,
+   70.0
+  ],
+  "blend": "mix",
+  "tint": "scab / scab-dark",
+  "display_scale": 1,
+  "note": "cierniowa aureola za koroną (obrót 20°/s, skala 0,7 → 1); zaczep = środek pola bębna",
+  "symbol": "crown"
+ },
+ "sym_hourglass_stream": {
+  "file": "sym/hourglass_stream.png",
+  "size": [
+   12,
+   64
+  ],
+  "anchor": [
+   6.0,
+   0.0
+  ],
+  "blend": "add",
+  "tint": "alarm → blood",
+  "display_scale": 1,
+  "note": "strużka żaru (kafel pionowy, przesuwaj UV w dół 120 px/s), od szyjki w dół; zaczep = środek pola bębna",
+  "symbol": "hourglass"
+ },
+ "sym_hourglass_heap": {
+  "file": "sym/hourglass_heap.png",
+  "size": [
+   50,
+   20
+  ],
+  "anchor": [
+   25.0,
+   15.0
+  ],
+  "blend": "add",
+  "tint": "alarm → blood → scab",
+  "display_scale": 1,
+  "note": "kopczyk żaru w dolnej bańce (skala Y 0 → 1), zaczep = podstawa kopczyka (0, +24); zaczep = środek pola bębna",
+  "symbol": "hourglass"
+ },
+ "sym_seal_melt": {
+  "file": "sym/seal_melt.png",
+  "size": [
+   80,
+   100
+  ],
+  "anchor": [
+   40.0,
+   28.0
+  ],
+  "blend": "mix",
+  "tint": "blood → scab",
+  "display_scale": 1,
+  "note": "topiący się lak spływa spod pieczęci (zaczep = środek pola; lak od y +28); zaczep = środek pola bębna",
+  "symbol": "seal"
+ },
+ "sym_seal_sigil": {
+  "file": "sym/seal_sigil.png",
+  "size": [
+   100,
+   100
+  ],
+  "anchor": [
+   50.0,
+   50.0
+  ],
+  "blend": "mix",
+  "tint": "scab / blood",
+  "display_scale": 1,
+  "note": "odcisk pieczęci (pierścień z karbami) – uderzenie: skala 1,6 → 1, potem fala jak fx_ring; zaczep = środek pola bębna",
+  "symbol": "seal"
+ },
+ "sym_survivor_halo": {
+  "file": "sym/survivor_halo.png",
+  "size": [
+   70,
+   70
+  ],
+  "anchor": [
+   35.0,
+   71.0
+  ],
+  "blend": "add",
+  "tint": "grace (łaska)",
+  "display_scale": 1,
+  "note": "rozbłysk aureoli nad głową (add, skala 1 → 1,3); zaczep = środek pola bębna",
+  "symbol": "survivor"
+ },
+ "sym_survivor_rays": {
+  "file": "sym/survivor_rays.png",
+  "size": [
+   180,
+   140
+  ],
+  "anchor": [
+   90.0,
+   136.0
+  ],
+  "blend": "mix",
+  "tint": "grace / bone-shade",
+  "display_scale": 1,
+  "note": "promienie łaski w górę z aureoli (alfa ≤ 0,5); zaczep = środek pola bębna",
+  "symbol": "survivor"
+ },
+ "sym_big_blood_overflow": {
+  "file": "sym/big_blood_overflow.png",
+  "size": [
+   70,
+   110
+  ],
+  "anchor": [
+   35.0,
+   40.0
+  ],
+  "blend": "mix",
+  "tint": "blood → scab",
+  "display_scale": 1,
+  "note": "krew przelewa się przez krawędź kielicha (od y −22) i spływa po czaszy; zaczep = środek pola bębna",
+  "symbol": "big_blood"
+ },
+ "sym_big_souls_flame": {
+  "file": "sym/big_souls_flame.png",
+  "size": [
+   40,
+   90
+  ],
+  "anchor": [
+   20.0,
+   50.0
+  ],
+  "blend": "mix",
+  "tint": "grace → grace-dark",
+  "display_scale": 1,
+  "note": "jęzor płomienia z daszka latarni (od y −30): skala Y 0 → 1,2 → 1, falowanie fx_noise; zaczep = środek pola bębna",
+  "symbol": "big_souls"
+ },
+ "sym_big_sand_tear": {
+  "file": "sym/big_sand_tear.png",
+  "size": [
+   60,
+   40
+  ],
+  "anchor": [
+   30.0,
+   20.0
+  ],
+  "blend": "mix",
+  "tint": "void-deep / scab",
+  "display_scale": 1,
+  "note": "rozprucie worka (zygzak w poprzek, od lewej); R = kolejność odsłaniania 0..1, A = pokrycie (RGB to dane); zaczep = środek pola bębna",
+  "sym": "big_sand",
+  "channels": "R=order A=coverage"
+ },
+ "sym_big_sand_pour": {
+  "file": "sym/big_sand_pour.png",
+  "size": [
+   50,
+   80
+  ],
+  "anchor": [
+   25.0,
+   -14.0
+  ],
+  "blend": "mix",
+  "tint": "flesh / bone-shade",
+  "display_scale": 1,
+  "note": "struga piasku z rozprucia (od y +14), alfa × fx_noise przesuwany w dół; zaczep = środek pola bębna",
+  "symbol": "big_sand"
+ },
+ "sym_schematic_lines": {
+  "file": "sym/schematic_lines.png",
+  "size": [
+   70,
+   64
+  ],
+  "anchor": [
+   35.0,
+   32.0
+  ],
+  "blend": "add",
+  "tint": "alarm → blood (żar, add)",
+  "display_scale": 1,
+  "note": "linie planu wypalane w pergaminie (koło zębate, prowadnice); R = kolejność odsłaniania 0..1, A = pokrycie (RGB to dane); zaczep = środek pola bębna",
+  "sym": "schematic",
+  "channels": "R=order A=coverage"
+ },
+ "sym_schematic_burn": {
+  "file": "sym/schematic_burn.png",
+  "size": [
+   80,
+   72
+  ],
+  "anchor": [
+   40.0,
+   36.0
+  ],
+  "blend": "mix",
+  "tint": "scab-dark → alarm (brzeg)",
+  "display_scale": 1,
+  "note": "tlący się brzeg pergaminu (maska ramki; brzeg × fx_noise); zaczep = środek pola bębna",
+  "symbol": "schematic"
+ },
+ "sym_jackpot_eyes": {
+  "file": "sym/jackpot_eyes.png",
+  "size": [
+   60,
+   60
+  ],
+  "anchor": [
+   30.0,
+   40.0
+  ],
+  "blend": "add",
+  "tint": "alarm → blood",
+  "display_scale": 1,
+  "note": "płomienie z oczodołów (w górę, falowanie fx_noise); zaczep = środek pola bębna",
+  "symbol": "jackpot"
+ },
+ "sym_jackpot_rays": {
+  "file": "sym/jackpot_rays.png",
+  "size": [
+   220,
+   220
+  ],
+  "anchor": [
+   110.0,
+   110.0
+  ],
+  "blend": "mix",
+  "tint": "scab / blood",
+  "display_scale": 1,
+  "note": "wachlarz 16 promieni za czaszką (obrót 14°/s; alfa × radialny zanik w shaderze); zaczep = środek pola bębna",
+  "symbol": "jackpot"
+ },
+ "sym_scar_open": {
+  "file": "sym/scar_open.png",
+  "size": [
+   100,
+   100
+  ],
+  "anchor": [
+   50.0,
+   50.0
+  ],
+  "blend": "mix",
+  "tint": "ink (szczelina) / blood (brzegi)",
+  "display_scale": 1,
+  "note": "rozchodząca się blizna po przekątnej (od dołu-lewej); R = kolejność odsłaniania 0..1, A = pokrycie (RGB to dane); zaczep = środek pola bębna",
+  "sym": "scar",
+  "channels": "R=order A=coverage"
+ },
+ "sym_scar_stitch": {
+  "file": "sym/scar_stitch.png",
+  "size": [
+   12,
+   6
+  ],
+  "anchor": [
+   6.0,
+   3.0
+  ],
+  "blend": "mix",
+  "tint": "bone-shade / flesh-dark",
+  "display_scale": 1,
+  "note": "pęknięty szew – cząsteczka (odpryskuje w bok od szczeliny); zaczep = środek pola bębna",
+  "symbol": "scar"
+ },
+ "board": {
+  "file": "board.png",
+  "size": [
+   760,
+   170
+  ],
+  "anchor": [
+   380.0,
+   0.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "pole wygranych u góry ekranu – nisza w kamieniu, rama bordo, nity; tabliczka 720×150 w teksturze 760×170 (margines na ostrza i cień); zaczep środek-góra; slots: środek okrzyku i kwoty (px tekstury)",
+  "slots": {
+   "shout": [
+    380,
+    62
+   ],
+   "amount": [
+    380,
+    124
+   ],
+   "size": [
+    720,
+    150
+   ],
+   "anchor_top": [
+    380,
+    0
+   ]
+  }
+ },
+ "board_strong": {
+  "file": "board_strong.png",
+  "size": [
+   760,
+   170
+  ],
+  "anchor": [
+   380.0,
+   0.0
+  ],
+  "blend": "mix",
+  "tint": null,
+  "display_scale": 1,
+  "note": "pole wygranych, wersja mocna („2 linie naraz”): krew spływa z ramy, żar w rysach, jaśniejsza krawędź; tabliczka 720×150 w teksturze 760×170 (margines na ostrza i cień); zaczep środek-góra; slots: środek okrzyku i kwoty (px tekstury)",
+  "slots": {
+   "shout": [
+    380,
+    62
+   ],
+   "amount": [
+    380,
+    124
+   ],
+   "size": [
+    720,
+    150
+   ],
+   "anchor_top": [
+    380,
+    0
+   ]
+  }
+ },
+ "_contract": {
+  "readme": "art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+  "shout_c": [
+   1660,
+   166
+  ],
+  "plaque_c": [
+   1660,
+   222
+  ],
+  "ws_S": [
+   699,
+   350
+  ],
+  "ws_sub_y": 540,
+  "ws_plq": [
+   699,
+   640
+  ]
+ }
+}

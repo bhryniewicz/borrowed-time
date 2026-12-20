@@ -22,6 +22,9 @@ var allow_menu: bool = false
 ## D249: true = legal() zwraca tez sacrifice Glowy (preview.head, Rzeznia). Domyslnie bot NIGDY nie oddaje Glowy
 ## (zamyka reszte czesci albo – jako ostatnia – konczy zycie body_gone); strategia, ktora tego chce, ustawia true.
 var allow_head: bool = false
+## Automat 3×3: true = legal() zwraca tez akcje kind "reels" (pull_lever). Domyslnie bot jej nie widzi – automat nie
+## zmienia gry, a losowanie bota po liscie akcji zmienialoby przebiegi regresji.
+var allow_reels: bool = false
 ## M3: kolejnosc zakupu perkow w on_life_settled (id perkow). Pusta = pole `perk_priority` z `params` profilu
 ## (boty strategii: sim/boty/<profil>.json), a gdy i tego brak – bot nic nie kupuje.
 var perk_priority: Array = []
@@ -214,6 +217,7 @@ func legal() -> Array[Dictionary]:
 	return all_actions().filter(func(a: Dictionary) -> bool:
 		return bool(a["enabled"]) and (allow_debug or a["kind"] != GameAPI.KIND_DEBUG) \
 			and (allow_screens or a["kind"] != GameAPI.KIND_SCREEN) and (allow_menu or a["kind"] != GameAPI.KIND_MENU) \
+			and (allow_reels or a["kind"] != ReelSystem.KIND) \
 			and (allow_head or a["id"] != &"sacrifice" or not bool((a.get("preview", {}) as Dictionary).get("head", false))))
 
 

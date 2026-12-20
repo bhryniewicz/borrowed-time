@@ -28,6 +28,9 @@
 # BACKROOM i zamknięte schody LEVEL 2 na polu, `PAUSED` na polu zamiast pasków; dolny pas (0,968): wachlarz Ręki,
 # demon z dymkiem (klik = Lada), przyciski ofert (OfferSlot); prawy panel SidePanelJ4 (1548…1920); Ręka otwarta =
 # pełnoekranowa nakładka YOUR HAND nad panelem. Stary panel, rury, okno Ręki i dolny pasek v4 odpięte.
+# 17.12.2026 (decyzja autora): wachlarz Ręki i nakładka YOUR HAND zdjęte z Piwnicy (system kart w logice bez zmian) –
+# w ich miejscu na dole pola rząd kamiennych płytek ogólnych perków (PerkStrip: perki Blizn + Kajdany; pusto → zestaw
+# demonstracyjny). 18.12: pasek stoi zawsze, dymek demona nad nim (PERK_STRIP_DIP – dawne zjeżdżanie).
 # Piwnica v4 (przegląd 13.11 – Z05, Z06, Z10, Z14, Z22; Z07/Z09 – UI; D222, makieta ScreenCellar-v4 1:1): pole gry
 # do dołu ekranu (0,0) 1532×1080 w ramie 4 px `ink`, bez dolnego paska, schodów `LEVEL 2` i tablicy strefy; tło świata
 # `cellar_floor_v4` (skala świata ≈ 1 – pokrycie pola); timer fali czerwony nad Zsypem + `−N` straconych
@@ -58,6 +61,13 @@ const SCHEM_SCREENS := {
 }
 ## v4 (Z05): tło świata = `cellar_floor_v4` 1548×1080 px pliku (× display_scale w układzie świata), lewy górny róg
 ## tła w ekranie (0,0) jak w makiecie – FieldClip leży w (FIELD_IN, FIELD_IN) pola, stąd przesunięcie.
+## Układ paska ogólnych perków (17.12): `&"bottom"` – rząd na dole pola, `&"side"` – kolumna przy prawej krawędzi
+## pola (obok automatu). Przełącznik do porównania wersji – zmiana tej stałej wystarcza.
+const PERK_STRIP_LAYOUT := &"bottom"
+## 18.12.2026 (decyzja autora: perki na dole HUD-u – wersja docelowa): pasek stoi zawsze, dymek demona nad nim
+## (o tyle px nad górną krawędzią płytek – z zapasem na uniesienie płytki pod myszą). true – dawne zjeżdżanie paska.
+const PERK_STRIP_DIP := false
+const DEMON_ABOVE_STRIP := 18.0
 const WORLD_BG := Vector2(1548, 1080)
 const FIELD_IN := 4.0
 ## Poprawka autora 19.11: lewy brzeg ramy panelu (od chipów w dół) jest przezroczysty – tło świata sięga tyle px
@@ -73,7 +83,6 @@ const YEARS_SCREENS := {
 }
 const YEARS_TOAST_Y := 80  # pod tablicą stanu J4 (PlayField), wyśrodkowany na polu
 const YEARS_TOAST_S := 3.0
-const PLAYED_TOAST_AT := Vector2(24, 860)  # nad wachlarzem Ręki (PlayField; v4: tarcza od y 912)
 const PLAY_H := 1080.0  # Z01/Z05: wysokość PlayField w projekcie 1920×1080 (pole do dołu; rośnie przy wyższym ekranie)
 ## Z09: łup zabitej ofiary wylatuje do licznika w panelu – kroki całymi pikselami (ruch klatkami, bez interpolacji)
 const FLY_STEPS := 8
@@ -94,6 +103,13 @@ const TROPHY_POP := preload("res://scenes/ui/components/trophy_pop.tscn")
 const TROPHY_POP_S := 3.0  # plakietka `+1 TROPHY` nad Maszyną (s; klik → Hakownia)
 const TROPHY_POP_GAP := 12  # obok Maszyny z prawej (nad nią stoją dymki wyniku i plakietki ofiar)
 const TROPHY_POP_Y := 24
+## Sprzątanie ekranu głównego (autor 19.12.2026): licznik do następnej fali nad Zsypem (bramą ofiar) ukryty –
+## czas gry (klepsydra w prawym panelu) zostaje. Licznik straconych `−N` pod nim zostaje.
+const SHOW_WAVE_TIMER := false
+## Danina (TRIBUTE) zniknęła z ekranu głównego (autor 19.12.2026: „useless – z ekranu, nie z kodu”); kod Daniny
+## zostaje – true przywraca plakietkę `TRIBUTE 1:27` w rogu pola. Okno żądania z PAY w dymku demona (J4DemonBar)
+## zostaje, dopóki Danina jest włączona w logice (`tribute.enabled`) – inaczej kara za brak spłaty byłaby niewidoczna.
+const SHOW_TRIBUTE := false
 
 @onready var _play: Control = $PlayField
 @onready var _world: Control = %World
@@ -124,12 +140,11 @@ var _top_layer: Control  # M5: Stół kreślarski nad prawym panelem
 var _helper_popup: HelperPopup = null  # M6
 var _tray_full_msg := ""  # M7: auto-spalenie (przed `trophy_added` tego samego Trofeum) – dymek przy plakietce
 var _rosary: RosaryPanel  # M7: wybór Różańca (członek Chóru + klasa)
-@onready var _hand_fan: J4HandFan = %HandFan  # M8 → v3 J4
-@onready var _hand_win: J4HandOverlay = %HandOverlay
 @onready var _demon_bar: J4DemonBar = %DemonBar
 @onready var _wave: J4WaveBadge = %WaveBadge
 @onready var _tribute_badge: J4TributeBadge = %TributeBadge  # D246: licznik Daniny stale na polu
-var _hand_sig := ""
+var _perk_strip: PerkStrip
+var _perk_sig := ""
 var _room_frame_shown := false
 var _envelope: Control = null
 var _years_screens: Dictionary = {}  # M9: id → węzeł nakładki Lat
@@ -148,6 +163,10 @@ func _ready() -> void:
 	_top_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_top_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_top_layer)
+	var board := ReelWinBoard.new()  # wygrane automatu v2 – pole u góry, na środku pola gry (pod TopLayer)
+	board.panel = %SidePanel
+	add_child(board)
+	move_child(board, _top_layer.get_index())
 	add_child(DebugKeys.new())  # M9: F10 +lata, Shift+F10 Krąg (tylko build debug)
 	_rosary = RosaryPanel.new()
 	_play.add_child(_rosary)
@@ -158,21 +177,21 @@ func _ready() -> void:
 	fp.live = true
 	%OfferSlot.add_child(fp)
 	fp.position = Vector2.ZERO
-	_hand_fan.pressed.connect(func() -> void:
-		var h: Dictionary = SurvivorBits.state().get("hand", {})
-		var open := bool(h.get("open", false))
-		if not open and (h.get("cards", []) as Array).is_empty():
-			_hand_fan.shake()  # Z10: pustej Ręki nie da się otworzyć – tylko potrząśnięcie
-			return
-		GameAPI.decide({"id": "close_hand" if open else "open_hand"}))
-	_hand_win.visible = false
-	_hand_win.closed.connect(func() -> void: GameAPI.decide({"id": "close_hand"}))
-	EventBus.card_played.connect(_on_card_played)
+	_wave.show_timer = SHOW_WAVE_TIMER
+	_tribute_badge.visible = SHOW_TRIBUTE
+	_perk_strip = PerkStrip.new()
+	_perk_strip.layout = PERK_STRIP_LAYOUT
+	var bottom := $BottomLayer as Control
+	bottom.add_child(_perk_strip)
+	bottom.move_child(_perk_strip, _demon_bar.get_index())  # dymek demona nad paskiem
+	_place_perk_strip()
+	bottom.resized.connect(_place_perk_strip)
 	EventBus.machine_backfired.connect(func(p: Dictionary) -> void:
 		var v := _floor.view(int(p.get("machine", -1)))
 		if v != null:
 			v.show_backfire(float(p.get("removed_s", 0.0))))
 	_floor.walk_layer = _walkers
+	MachineSummonFx.attach(_world, _floor)  # 18.12: promień przywołania kupionej Maszyny (nad ścianą)
 	_floor.card_layer = _walkers
 	_floor.helper_pressed.connect(_open_helper_popup)
 	_wall.victim_pressed.connect(_on_victim_pressed)
@@ -239,9 +258,10 @@ func _process(delta: float) -> void:
 		_wall.sync(snap.get("chute", {}), delta)
 		_wave.anchor = _play.get_global_transform().affine_inverse() * _wall.chute_center_global()
 		_wave.sync(snap, delta)
-		_tribute_badge.sync(snap, delta)
+		if SHOW_TRIBUTE:
+			_tribute_badge.sync(snap, delta)
 		_demon_bar.sync(snap, delta)
-		_sync_hand(snap.get("hand", {}))
+		_sync_perks(snap)
 		_sync_room_frame()
 		if _selected >= 0 and _wall.victim_feet(_selected) == Vector2.INF:
 			_cancel()
@@ -558,23 +578,36 @@ func _on_scar_found(p: Dictionary) -> void:
 		pop.position = _overlay.get_global_transform().affine_inverse() * SCAR_POP_AT
 
 
-# --- M8: Ręka ------------------------------------------------------------------------------------------------------
+# --- pasek ogólnych perków (17.12.2026, zamiast Ręki) -------------------------------------------------------------
 
-## Wachlarz `HAND n` i nakładka YOUR HAND ze snapshotu `run.hand` (`open` ustawiają akcje `open_hand`/`close_hand`/
-## `play_card`); przy otwartej Ręce wachlarz znika (karta z X w nakładce).
-func _sync_hand(h: Dictionary) -> void:
-	var sig := JSON.stringify(h) + TranslationServer.get_locale() \
-		+ str(Settings.reduce_motion) + str(_rooms.size())
-	if sig == _hand_sig:
+## Pasek na dole pola; dymek demona (v4) nad nim, gdy pasek nie zjeżdża (PERK_STRIP_DIP).
+func _place_perk_strip() -> void:
+	var bottom := $BottomLayer as Control
+	_perk_strip.place(bottom.size.x - SidePanelJ4.frame_width())
+	var top := _perk_strip.top_y()
+	if not PERK_STRIP_DIP and top > 0.0:
+		_demon_bar.v4_bottom = top - DEMON_ABOVE_STRIP
+		_demon_bar.v4_center_x = roundf((bottom.size.x - SidePanelJ4.frame_width()) * 0.5)
+
+## Płytki perków: perki Blizn (`Meta.perks_owned` → PerkDef) i noszone Kajdany (`run.years_state.shackles`); pusto →
+## zestaw demonstracyjny. Pasek tylko na samej Piwnicy (nakładki pola sięgają dołu); dymek demona stoi nad nim.
+func _sync_perks(snap: Dictionary) -> void:
+	_perk_strip.visible = _rooms.is_empty() and _envelope == null
+	_perk_strip.dip(PERK_STRIP_DIP and _demon_bar.visible and _demon_bar.speaking())
+	var shackles: Array = (snap.get("years_state", {}) as Dictionary).get("shackles", [])
+	var sig := str(Meta.perks_owned) + JSON.stringify(shackles) + TranslationServer.get_locale()
+	if sig == _perk_sig:
 		return
-	_hand_sig = sig
-	var cards: Array = h.get("cards", [])
-	_hand_fan.show_count(cards.size())
-	var open := bool(h.get("open", false)) and _envelope == null
-	if open:
-		_hand_win.show_hand(h)
-	_hand_win.visible = open
-	_hand_fan.visible = not open and _rooms.is_empty()  # v4: nakładka pola sięga dołu – Ręka pod nią schowana
+	_perk_sig = sig
+	var items: Array = []
+	for pid: StringName in Meta.perks_owned:
+		var d := DB.perk(pid)
+		if d != null and str(d.get(&"icon_id")) != "":
+			items.append(PerkStrip.perk_item(d))
+	for sh: Variant in shackles:
+		if sh is Dictionary:
+			items.append(PerkStrip.shackle_item(sh))
+	_perk_strip.set_items(items if not items.is_empty() else PerkStrip.demo_items())
 
 
 ## E3: rama Zaplecza (RoomFrameV3, `top_level`) ma własny dolny pas z demonem i przykrywa Piwnicę. Gdy widoczna:
@@ -606,24 +639,12 @@ func _sync_room_frame() -> void:
 	lc.top_level = shown
 	if shown:
 		lc.position = LAST_CHANCE_IN_ROOM + ex
-		if _hand_win.visible:
-			GameAPI.decide({"id": "close_hand"})
 	else:
 		lc.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 		lc.offset_left = -490.0
 		lc.offset_top = -230.0
 		lc.offset_right = -50.0
 		lc.offset_bottom = -144.0
-
-
-## Toast `NAME · PLAYED` nad przyciskiem Ręki (`card_played`; nazwa z klucza karty).
-func _on_card_played(p: Dictionary) -> void:
-	var pnl := UiBits.panel(&"PanelPull")
-	pnl.add_child(UiBits.label(tr("UI_PLAYED_FMT").format({"name": CardBits.card_name({"id": str(p.get("card", ""))})}),
-		&"LabelDark"))
-	_overlay.add_child(pnl)
-	pnl.position = PLAYED_TOAST_AT + Vector2(0, _play.size.y - PLAY_H)  # Z01: nad wachlarzem Ręki przy dole pola
-	_toasts.append({"node": pnl, "t": float(DB.balance.get_value("ui.loot_pop_s", 0.0)) * 2.0, "machine": -1, "slot": 0})
 
 
 # --- dymek Maszyny ------------------------------------------------------------------------------------------------
@@ -737,7 +758,7 @@ func _on_screen_opened(p: Dictionary) -> void:
 		_open_envelope()
 		return
 	if ROOM_SCREENS.has(sid) or SCHEM_SCREENS.has(sid):
-		_open_room_screen(sid)
+		_open_room_screen(sid, {"schematic": str(p["schematic"])} if p.has("schematic") else {})
 		return
 	if sid != "build":
 		return
@@ -771,13 +792,13 @@ func _on_screen_closed(p: Dictionary) -> void:
 
 
 ## Nakładka M4 na szczycie stosu; poprzednia (np. mapa pod Kaplicą) ukryta, Złomowisko-stub nad mapą.
-func _open_room_screen(sid: String) -> void:
+func _open_room_screen(sid: String, args: Dictionary = {}) -> void:
 	_cancel()
 	_close_popup()
 	var path: String = ROOM_SCREENS.get(sid, SCHEM_SCREENS.get(sid, ""))
 	var node := (load(path) as PackedScene).instantiate() as Control
 	if node.has_method(&"setup"):
-		node.call(&"setup", {"room": sid})
+		node.call(&"setup", {"room": sid}.merged(args))  # drafting: + schematic z screen_opened
 	if node.has_signal(&"close_requested"):
 		node.connect(&"close_requested", func() -> void: GameAPI.decide({"id": "close_screen"}))
 	if not _rooms.is_empty() and sid != "scrapyard":
@@ -853,14 +874,12 @@ func _open_envelope() -> void:
 	_close_envelope()
 	_envelope = (load(ENVELOPE_SCREEN) as PackedScene).instantiate() as Control
 	_top_layer.add_child(_envelope)
-	_hand_sig = ""
 
 
 func _close_envelope() -> void:
 	if _envelope != null:
 		_envelope.queue_free()
 		_envelope = null
-		_hand_sig = ""
 
 
 func _close_rooms() -> void:
@@ -959,8 +978,6 @@ func _unhandled_input(e: InputEvent) -> void:
 		var top: Node = _rooms.back()["node"] if not _rooms.is_empty() else null
 		if _envelope != null or not _years_screens.is_empty():
 			pass  # stół Koperty i nakładki Lat zamyka tylko ich własny wybór (bez `close_screen`)
-		elif _hand_win.visible:
-			GameAPI.decide({"id": "close_hand"})
 		elif top is BackroomScreen and (top as BackroomScreen).has_popup():
 			(top as BackroomScreen).close_key_popup()
 		elif top != null and top.has_method(&"has_popup") and bool(top.call(&"has_popup")):

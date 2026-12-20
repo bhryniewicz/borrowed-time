@@ -1,0 +1,1785 @@
+{
+ "pl/okrzyk_1_blood_ciach": {
+  "text": "CIACH!",
+  "level": 1,
+  "resource": "blood",
+  "frame_w": 124,
+  "frame_h": 64,
+  "frames": 27,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 19,
+  "static_frame": 6,
+  "duration": 0.9,
+  "loop": false,
+  "text_w_px": 69,
+  "cap_px": 16,
+  "anchor_in_frame": [
+   62,
+   32
+  ],
+  "file": "tasmy/pl/okrzyk_1_blood_ciach.png",
+  "static": "statyczne/pl/okrzyk_1_blood_ciach.png",
+  "grid": [
+   5,
+   6
+  ],
+  "lang": "pl",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   181
+  ],
+  "panel_anchor": [
+   259,
+   181
+  ],
+  "mem_mb": 0.91
+ },
+ "pl/okrzyk_1_souls_jek": {
+  "text": "JĘK",
+  "level": 1,
+  "resource": "souls",
+  "frame_w": 92,
+  "frame_h": 72,
+  "frames": 27,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 19,
+  "static_frame": 6,
+  "duration": 0.9,
+  "loop": false,
+  "text_w_px": 40,
+  "cap_px": 16,
+  "anchor_in_frame": [
+   46,
+   36
+  ],
+  "file": "tasmy/pl/okrzyk_1_souls_jek.png",
+  "static": "statyczne/pl/okrzyk_1_souls_jek.png",
+  "grid": [
+   6,
+   5
+  ],
+  "lang": "pl",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   181
+  ],
+  "panel_anchor": [
+   259,
+   181
+  ],
+  "mem_mb": 0.76
+ },
+ "pl/okrzyk_1_sand_ziarnko": {
+  "text": "ZIARNKO",
+  "level": 1,
+  "resource": "sand",
+  "frame_w": 150,
+  "frame_h": 66,
+  "frames": 27,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 19,
+  "static_frame": 6,
+  "duration": 0.9,
+  "loop": false,
+  "text_w_px": 91,
+  "cap_px": 16,
+  "anchor_in_frame": [
+   75,
+   33
+  ],
+  "file": "tasmy/pl/okrzyk_1_sand_ziarnko.png",
+  "static": "statyczne/pl/okrzyk_1_sand_ziarnko.png",
+  "grid": [
+   5,
+   6
+  ],
+  "lang": "pl",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   181
+  ],
+  "panel_anchor": [
+   259,
+   181
+  ],
+  "mem_mb": 1.13
+ },
+ "pl/okrzyk_2_blood_chlust": {
+  "text": "CHLUST!",
+  "level": 2,
+  "resource": "blood",
+  "frame_w": 212,
+  "frame_h": 92,
+  "frames": 36,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 27,
+  "static_frame": 11,
+  "duration": 1.2,
+  "loop": false,
+  "text_w_px": 122,
+  "cap_px": 22,
+  "anchor_in_frame": [
+   106,
+   46
+  ],
+  "file": "tasmy/pl/okrzyk_2_blood_chlust.png",
+  "static": "statyczne/pl/okrzyk_2_blood_chlust.png",
+  "grid": [
+   5,
+   8
+  ],
+  "lang": "pl",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   172
+  ],
+  "panel_anchor": [
+   259,
+   172
+  ],
+  "mem_mb": 2.98
+ },
+ "pl/okrzyk_2_souls_lament": {
+  "text": "LAMENT",
+  "level": 2,
+  "resource": "souls",
+  "frame_w": 208,
+  "frame_h": 92,
+  "frames": 36,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 27,
+  "static_frame": 11,
+  "duration": 1.2,
+  "loop": false,
+  "text_w_px": 117,
+  "cap_px": 22,
+  "anchor_in_frame": [
+   104,
+   46
+  ],
+  "file": "tasmy/pl/okrzyk_2_souls_lament.png",
+  "static": "statyczne/pl/okrzyk_2_souls_lament.png",
+  "grid": [
+   5,
+   8
+  ],
+  "lang": "pl",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   172
+  ],
+  "panel_anchor": [
+   259,
+   172
+  ],
+  "mem_mb": 2.92
+ },
+ "pl/okrzyk_2_sand_oddech": {
+  "text": "ODDECH",
+  "level": 2,
+  "resource": "sand",
+  "frame_w": 202,
+  "frame_h": 92,
+  "frames": 36,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 27,
+  "static_frame": 11,
+  "duration": 1.2,
+  "loop": false,
+  "text_w_px": 114,
+  "cap_px": 22,
+  "anchor_in_frame": [
+   101,
+   46
+  ],
+  "file": "tasmy/pl/okrzyk_2_sand_oddech.png",
+  "static": "statyczne/pl/okrzyk_2_sand_oddech.png",
+  "grid": [
+   6,
+   6
+  ],
+  "lang": "pl",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   172
+  ],
+  "panel_anchor": [
+   259,
+   172
+  ],
+  "mem_mb": 2.55
+ },
+ "pl/okrzyk_3_blood_rzez": {
+  "text": "RZEŹ!",
+  "level": 3,
+  "resource": "blood",
+  "frame_w": 270,
+  "frame_h": 136,
+  "frames": 48,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 38,
+  "static_frame": 32,
+  "duration": 1.6,
+  "loop": false,
+  "text_w_px": 108,
+  "cap_px": 28,
+  "anchor_in_frame": [
+   135,
+   68
+  ],
+  "file": "tasmy/pl/okrzyk_3_blood_rzez.png",
+  "static": "statyczne/pl/okrzyk_3_blood_rzez.png",
+  "grid": [
+   6,
+   8
+  ],
+  "lang": "pl",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   156
+  ],
+  "panel_anchor": [
+   259,
+   156
+  ],
+  "mem_mb": 6.72
+ },
+ "pl/okrzyk_3_souls_skowyt": {
+  "text": "SKOWYT!",
+  "level": 3,
+  "resource": "souls",
+  "frame_w": 342,
+  "frame_h": 130,
+  "frames": 48,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 38,
+  "static_frame": 32,
+  "duration": 1.6,
+  "loop": false,
+  "text_w_px": 163,
+  "cap_px": 28,
+  "anchor_in_frame": [
+   171,
+   65
+  ],
+  "file": "tasmy/pl/okrzyk_3_souls_skowyt.png",
+  "static": "statyczne/pl/okrzyk_3_souls_skowyt.png",
+  "grid": [
+   6,
+   8
+  ],
+  "lang": "pl",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   156
+  ],
+  "panel_anchor": [
+   259,
+   156
+  ],
+  "mem_mb": 8.14
+ },
+ "pl/okrzyk_3_sand_zwloka": {
+  "text": "ZWŁOKA!",
+  "level": 3,
+  "resource": "sand",
+  "frame_w": 342,
+  "frame_h": 130,
+  "frames": 48,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 38,
+  "static_frame": 32,
+  "duration": 1.6,
+  "loop": false,
+  "text_w_px": 164,
+  "cap_px": 28,
+  "anchor_in_frame": [
+   171,
+   65
+  ],
+  "file": "tasmy/pl/okrzyk_3_sand_zwloka.png",
+  "static": "statyczne/pl/okrzyk_3_sand_zwloka.png",
+  "grid": [
+   6,
+   8
+  ],
+  "lang": "pl",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   156
+  ],
+  "panel_anchor": [
+   259,
+   156
+  ],
+  "mem_mb": 8.14
+ },
+ "pl/okrzyk_3_seal_sad": {
+  "text": "SĄD!",
+  "level": 3,
+  "resource": "seal",
+  "frame_w": 242,
+  "frame_h": 136,
+  "frames": 48,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 38,
+  "static_frame": 32,
+  "duration": 1.6,
+  "loop": false,
+  "text_w_px": 86,
+  "cap_px": 28,
+  "anchor_in_frame": [
+   121,
+   68
+  ],
+  "file": "tasmy/pl/okrzyk_3_seal_sad.png",
+  "static": "statyczne/pl/okrzyk_3_seal_sad.png",
+  "grid": [
+   7,
+   7
+  ],
+  "lang": "pl",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   156
+  ],
+  "panel_anchor": [
+   259,
+   156
+  ],
+  "mem_mb": 6.15
+ },
+ "en/okrzyk_1_blood_slice": {
+  "text": "SLICE!",
+  "level": 1,
+  "resource": "blood",
+  "frame_w": 122,
+  "frame_h": 64,
+  "frames": 27,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 19,
+  "static_frame": 6,
+  "duration": 0.9,
+  "loop": false,
+  "text_w_px": 67,
+  "cap_px": 16,
+  "anchor_in_frame": [
+   61,
+   32
+  ],
+  "file": "tasmy/en/okrzyk_1_blood_slice.png",
+  "static": "statyczne/en/okrzyk_1_blood_slice.png",
+  "grid": [
+   5,
+   6
+  ],
+  "lang": "en",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   181
+  ],
+  "panel_anchor": [
+   259,
+   181
+  ],
+  "mem_mb": 0.89
+ },
+ "en/okrzyk_1_souls_groan": {
+  "text": "GROAN",
+  "level": 1,
+  "resource": "souls",
+  "frame_w": 126,
+  "frame_h": 64,
+  "frames": 27,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 19,
+  "static_frame": 6,
+  "duration": 0.9,
+  "loop": false,
+  "text_w_px": 71,
+  "cap_px": 16,
+  "anchor_in_frame": [
+   63,
+   32
+  ],
+  "file": "tasmy/en/okrzyk_1_souls_groan.png",
+  "static": "statyczne/en/okrzyk_1_souls_groan.png",
+  "grid": [
+   5,
+   6
+  ],
+  "lang": "en",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   181
+  ],
+  "panel_anchor": [
+   259,
+   181
+  ],
+  "mem_mb": 0.92
+ },
+ "en/okrzyk_1_sand_a_grain": {
+  "text": "A GRAIN",
+  "level": 1,
+  "resource": "sand",
+  "frame_w": 144,
+  "frame_h": 64,
+  "frames": 27,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 19,
+  "static_frame": 6,
+  "duration": 0.9,
+  "loop": false,
+  "text_w_px": 85,
+  "cap_px": 16,
+  "anchor_in_frame": [
+   72,
+   32
+  ],
+  "file": "tasmy/en/okrzyk_1_sand_a_grain.png",
+  "static": "statyczne/en/okrzyk_1_sand_a_grain.png",
+  "grid": [
+   5,
+   6
+  ],
+  "lang": "en",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   181
+  ],
+  "panel_anchor": [
+   259,
+   181
+  ],
+  "mem_mb": 1.05
+ },
+ "en/okrzyk_2_blood_gush": {
+  "text": "GUSH!",
+  "level": 2,
+  "resource": "blood",
+  "frame_w": 170,
+  "frame_h": 92,
+  "frames": 36,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 27,
+  "static_frame": 11,
+  "duration": 1.2,
+  "loop": false,
+  "text_w_px": 86,
+  "cap_px": 22,
+  "anchor_in_frame": [
+   85,
+   46
+  ],
+  "file": "tasmy/en/okrzyk_2_blood_gush.png",
+  "static": "statyczne/en/okrzyk_2_blood_gush.png",
+  "grid": [
+   6,
+   6
+  ],
+  "lang": "en",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   172
+  ],
+  "panel_anchor": [
+   259,
+   172
+  ],
+  "mem_mb": 2.15
+ },
+ "en/okrzyk_2_souls_lament": {
+  "text": "LAMENT",
+  "level": 2,
+  "resource": "souls",
+  "frame_w": 208,
+  "frame_h": 92,
+  "frames": 36,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 27,
+  "static_frame": 11,
+  "duration": 1.2,
+  "loop": false,
+  "text_w_px": 117,
+  "cap_px": 22,
+  "anchor_in_frame": [
+   104,
+   46
+  ],
+  "file": "tasmy/en/okrzyk_2_souls_lament.png",
+  "static": "statyczne/en/okrzyk_2_souls_lament.png",
+  "grid": [
+   5,
+   8
+  ],
+  "lang": "en",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   172
+  ],
+  "panel_anchor": [
+   259,
+   172
+  ],
+  "mem_mb": 2.92
+ },
+ "en/okrzyk_2_sand_breather": {
+  "text": "BREATHER",
+  "level": 2,
+  "resource": "sand",
+  "frame_w": 246,
+  "frame_h": 94,
+  "frames": 36,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 27,
+  "static_frame": 11,
+  "duration": 1.2,
+  "loop": false,
+  "text_w_px": 150,
+  "cap_px": 22,
+  "anchor_in_frame": [
+   123,
+   47
+  ],
+  "file": "tasmy/en/okrzyk_2_sand_breather.png",
+  "static": "statyczne/en/okrzyk_2_sand_breather.png",
+  "grid": [
+   5,
+   8
+  ],
+  "lang": "en",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   172
+  ],
+  "panel_anchor": [
+   259,
+   172
+  ],
+  "mem_mb": 3.53
+ },
+ "en/okrzyk_3_blood_carnage": {
+  "text": "CARNAGE!",
+  "level": 3,
+  "resource": "blood",
+  "frame_w": 364,
+  "frame_h": 132,
+  "frames": 48,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 38,
+  "static_frame": 32,
+  "duration": 1.6,
+  "loop": false,
+  "text_w_px": 181,
+  "cap_px": 28,
+  "anchor_in_frame": [
+   182,
+   66
+  ],
+  "file": "tasmy/en/okrzyk_3_blood_carnage.png",
+  "static": "statyczne/en/okrzyk_3_blood_carnage.png",
+  "grid": [
+   6,
+   8
+  ],
+  "lang": "en",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   156
+  ],
+  "panel_anchor": [
+   259,
+   156
+  ],
+  "mem_mb": 8.8
+ },
+ "en/okrzyk_3_souls_howl": {
+  "text": "HOWL!",
+  "level": 3,
+  "resource": "souls",
+  "frame_w": 278,
+  "frame_h": 128,
+  "frames": 48,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 38,
+  "static_frame": 32,
+  "duration": 1.6,
+  "loop": false,
+  "text_w_px": 114,
+  "cap_px": 28,
+  "anchor_in_frame": [
+   139,
+   64
+  ],
+  "file": "tasmy/en/okrzyk_3_souls_howl.png",
+  "static": "statyczne/en/okrzyk_3_souls_howl.png",
+  "grid": [
+   6,
+   8
+  ],
+  "lang": "en",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   156
+  ],
+  "panel_anchor": [
+   259,
+   156
+  ],
+  "mem_mb": 6.52
+ },
+ "en/okrzyk_3_sand_reprieve": {
+  "text": "REPRIEVE!",
+  "level": 3,
+  "resource": "sand",
+  "frame_w": 340,
+  "frame_h": 128,
+  "frames": 48,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 38,
+  "static_frame": 32,
+  "duration": 1.6,
+  "loop": false,
+  "text_w_px": 161,
+  "cap_px": 24,
+  "anchor_in_frame": [
+   170,
+   64
+  ],
+  "file": "tasmy/en/okrzyk_3_sand_reprieve.png",
+  "static": "statyczne/en/okrzyk_3_sand_reprieve.png",
+  "grid": [
+   6,
+   8
+  ],
+  "lang": "en",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   156
+  ],
+  "panel_anchor": [
+   259,
+   156
+  ],
+  "mem_mb": 7.97
+ },
+ "en/okrzyk_3_seal_judgement": {
+  "text": "JUDGEMENT!",
+  "level": 3,
+  "resource": "seal",
+  "frame_w": 386,
+  "frame_h": 130,
+  "frames": 48,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 38,
+  "static_frame": 32,
+  "duration": 1.6,
+  "loop": false,
+  "text_w_px": 197,
+  "cap_px": 24,
+  "anchor_in_frame": [
+   193,
+   65
+  ],
+  "file": "tasmy/en/okrzyk_3_seal_judgement.png",
+  "static": "statyczne/en/okrzyk_3_seal_judgement.png",
+  "grid": [
+   6,
+   8
+  ],
+  "lang": "en",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   156
+  ],
+  "panel_anchor": [
+   259,
+   156
+  ],
+  "mem_mb": 9.19
+ },
+ "pl/okrzyk_3_survivor_ocalony": {
+  "text": "OCALONY!",
+  "level": 3,
+  "resource": "survivor",
+  "frame_w": 364,
+  "frame_h": 132,
+  "frames": 48,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 38,
+  "static_frame": 32,
+  "duration": 1.6,
+  "loop": false,
+  "text_w_px": 181,
+  "cap_px": 28,
+  "anchor_in_frame": [
+   182,
+   66
+  ],
+  "file": "tasmy/pl/okrzyk_3_survivor_ocalony.png",
+  "static": "statyczne/pl/okrzyk_3_survivor_ocalony.png",
+  "grid": [
+   6,
+   8
+  ],
+  "lang": "pl",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   156
+  ],
+  "panel_anchor": [
+   259,
+   156
+  ],
+  "mem_mb": 8.8
+ },
+ "en/okrzyk_3_survivor_saved": {
+  "text": "SAVED!",
+  "level": 3,
+  "resource": "survivor",
+  "frame_w": 302,
+  "frame_h": 130,
+  "frames": 48,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 38,
+  "static_frame": 32,
+  "duration": 1.6,
+  "loop": false,
+  "text_w_px": 132,
+  "cap_px": 28,
+  "anchor_in_frame": [
+   151,
+   65
+  ],
+  "file": "tasmy/en/okrzyk_3_survivor_saved.png",
+  "static": "statyczne/en/okrzyk_3_survivor_saved.png",
+  "grid": [
+   6,
+   8
+  ],
+  "lang": "en",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   156
+  ],
+  "panel_anchor": [
+   259,
+   156
+  ],
+  "mem_mb": 7.19
+ },
+ "pl/okrzyk_4_blood_masakra": {
+  "text": "MASAKRA!",
+  "level": 4,
+  "resource": "blood",
+  "kind": "line",
+  "frame_w": 414,
+  "frame_h": 162,
+  "frames": 60,
+  "fps": 30,
+  "hit_frame": 2,
+  "hit2_frame": 12,
+  "exit_frame": 48,
+  "static_frame": 26,
+  "duration": 2.0,
+  "loop": false,
+  "text_w_px": 200,
+  "cap_px": 30,
+  "anchor_in_frame": [
+   207,
+   81
+  ],
+  "plate_w_px": 236,
+  "stamp_at": [
+   113,
+   -19
+  ],
+  "amount_at": [
+   0,
+   38
+  ],
+  "letter_frames": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "file": "tasmy/pl/okrzyk_4_blood_masakra.png",
+  "static": "statyczne/pl/okrzyk_4_blood_masakra.png",
+  "grid": [
+   6,
+   10
+  ],
+  "lang": "pl",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   150
+  ],
+  "panel_anchor": [
+   259,
+   150
+  ],
+  "mem_mb": 15.35
+ },
+ "pl/okrzyk_4_souls_meka": {
+  "text": "MĘKA!",
+  "level": 4,
+  "resource": "souls",
+  "kind": "line",
+  "frame_w": 312,
+  "frame_h": 166,
+  "frames": 60,
+  "fps": 30,
+  "hit_frame": 2,
+  "hit2_frame": 9,
+  "exit_frame": 48,
+  "static_frame": 23,
+  "duration": 2.0,
+  "loop": false,
+  "text_w_px": 121,
+  "cap_px": 30,
+  "anchor_in_frame": [
+   156,
+   83
+  ],
+  "plate_w_px": 156,
+  "stamp_at": [
+   73,
+   -17
+  ],
+  "amount_at": [
+   0,
+   36
+  ],
+  "letter_frames": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "file": "tasmy/pl/okrzyk_4_souls_meka.png",
+  "static": "statyczne/pl/okrzyk_4_souls_meka.png",
+  "grid": [
+   7,
+   9
+  ],
+  "lang": "pl",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   150
+  ],
+  "panel_anchor": [
+   259,
+   150
+  ],
+  "mem_mb": 12.45
+ },
+ "pl/okrzyk_4_sand_wieki": {
+  "text": "WIEKI!",
+  "level": 4,
+  "resource": "sand",
+  "kind": "line",
+  "frame_w": 312,
+  "frame_h": 160,
+  "frames": 60,
+  "fps": 30,
+  "hit_frame": 2,
+  "hit2_frame": 10,
+  "exit_frame": 48,
+  "static_frame": 24,
+  "duration": 2.0,
+  "loop": false,
+  "text_w_px": 121,
+  "cap_px": 30,
+  "anchor_in_frame": [
+   156,
+   80
+  ],
+  "plate_w_px": 156,
+  "stamp_at": [
+   73,
+   -18
+  ],
+  "amount_at": [
+   0,
+   37
+  ],
+  "letter_frames": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "file": "tasmy/pl/okrzyk_4_sand_wieki.png",
+  "static": "statyczne/pl/okrzyk_4_sand_wieki.png",
+  "grid": [
+   7,
+   9
+  ],
+  "lang": "pl",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   150
+  ],
+  "panel_anchor": [
+   259,
+   150
+  ],
+  "mem_mb": 12.0
+ },
+ "pl/okrzyk_4_seal_wyrok": {
+  "text": "WYROK!",
+  "level": 4,
+  "resource": "seal",
+  "kind": "line",
+  "frame_w": 348,
+  "frame_h": 160,
+  "frames": 60,
+  "fps": 30,
+  "hit_frame": 2,
+  "hit2_frame": 10,
+  "exit_frame": 48,
+  "static_frame": 24,
+  "duration": 2.0,
+  "loop": false,
+  "text_w_px": 149,
+  "cap_px": 30,
+  "anchor_in_frame": [
+   174,
+   80
+  ],
+  "plate_w_px": 184,
+  "stamp_at": [
+   87,
+   -18
+  ],
+  "amount_at": [
+   0,
+   36
+  ],
+  "letter_frames": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "file": "tasmy/pl/okrzyk_4_seal_wyrok.png",
+  "static": "statyczne/pl/okrzyk_4_seal_wyrok.png",
+  "grid": [
+   7,
+   9
+  ],
+  "lang": "pl",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   150
+  ],
+  "panel_anchor": [
+   259,
+   150
+  ],
+  "mem_mb": 13.38
+ },
+ "pl/okrzyk_4_survivor_cud": {
+  "text": "CUD!",
+  "level": 4,
+  "resource": "survivor",
+  "kind": "line",
+  "frame_w": 274,
+  "frame_h": 158,
+  "frames": 60,
+  "fps": 30,
+  "hit_frame": 2,
+  "hit2_frame": 8,
+  "exit_frame": 48,
+  "static_frame": 22,
+  "duration": 2.0,
+  "loop": false,
+  "text_w_px": 92,
+  "cap_px": 30,
+  "anchor_in_frame": [
+   137,
+   79
+  ],
+  "plate_w_px": 126,
+  "stamp_at": [
+   58,
+   -17
+  ],
+  "amount_at": [
+   0,
+   35
+  ],
+  "letter_frames": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "file": "tasmy/pl/okrzyk_4_survivor_cud.png",
+  "static": "statyczne/pl/okrzyk_4_survivor_cud.png",
+  "grid": [
+   7,
+   9
+  ],
+  "lang": "pl",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   150
+  ],
+  "panel_anchor": [
+   259,
+   150
+  ],
+  "mem_mb": 10.4
+ },
+ "pl/okrzyk_streak_seria": {
+  "text": "SERIA!",
+  "level": 0,
+  "resource": "streak",
+  "kind": "streak",
+  "frame_w": 326,
+  "frame_h": 96,
+  "frames": 36,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 27,
+  "static_frame": 11,
+  "duration": 1.2,
+  "loop": false,
+  "text_w_px": 119,
+  "cap_px": 28,
+  "anchor_in_frame": [
+   163,
+   48
+  ],
+  "stamp_at": [
+   105,
+   -5
+  ],
+  "file": "tasmy/pl/okrzyk_streak_seria.png",
+  "static": "statyczne/pl/okrzyk_streak_seria.png",
+  "grid": [
+   5,
+   8
+  ],
+  "lang": "pl",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   172
+  ],
+  "panel_anchor": [
+   259,
+   172
+  ],
+  "mem_mb": 4.78
+ },
+ "en/okrzyk_4_blood_massacre": {
+  "text": "MASSACRE!",
+  "level": 4,
+  "resource": "blood",
+  "kind": "line",
+  "frame_w": 406,
+  "frame_h": 158,
+  "frames": 60,
+  "fps": 30,
+  "hit_frame": 2,
+  "hit2_frame": 13,
+  "exit_frame": 48,
+  "static_frame": 27,
+  "duration": 2.0,
+  "loop": false,
+  "text_w_px": 194,
+  "cap_px": 26,
+  "anchor_in_frame": [
+   203,
+   79
+  ],
+  "plate_w_px": 226,
+  "stamp_at": [
+   108,
+   -17
+  ],
+  "amount_at": [
+   0,
+   34
+  ],
+  "letter_frames": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "file": "tasmy/en/okrzyk_4_blood_massacre.png",
+  "static": "statyczne/en/okrzyk_4_blood_massacre.png",
+  "grid": [
+   6,
+   10
+  ],
+  "lang": "en",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   150
+  ],
+  "panel_anchor": [
+   259,
+   150
+  ],
+  "mem_mb": 14.68
+ },
+ "en/okrzyk_4_souls_agony": {
+  "text": "AGONY!",
+  "level": 4,
+  "resource": "souls",
+  "kind": "line",
+  "frame_w": 342,
+  "frame_h": 160,
+  "frames": 60,
+  "fps": 30,
+  "hit_frame": 2,
+  "hit2_frame": 10,
+  "exit_frame": 48,
+  "static_frame": 24,
+  "duration": 2.0,
+  "loop": false,
+  "text_w_px": 144,
+  "cap_px": 30,
+  "anchor_in_frame": [
+   171,
+   80
+  ],
+  "plate_w_px": 180,
+  "stamp_at": [
+   85,
+   -18
+  ],
+  "amount_at": [
+   0,
+   37
+  ],
+  "letter_frames": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "file": "tasmy/en/okrzyk_4_souls_agony.png",
+  "static": "statyczne/en/okrzyk_4_souls_agony.png",
+  "grid": [
+   7,
+   9
+  ],
+  "lang": "en",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   150
+  ],
+  "panel_anchor": [
+   259,
+   150
+  ],
+  "mem_mb": 13.15
+ },
+ "en/okrzyk_4_sand_ages": {
+  "text": "AGES!",
+  "level": 4,
+  "resource": "sand",
+  "kind": "line",
+  "frame_w": 304,
+  "frame_h": 158,
+  "frames": 60,
+  "fps": 30,
+  "hit_frame": 2,
+  "hit2_frame": 9,
+  "exit_frame": 48,
+  "static_frame": 23,
+  "duration": 2.0,
+  "loop": false,
+  "text_w_px": 116,
+  "cap_px": 30,
+  "anchor_in_frame": [
+   152,
+   79
+  ],
+  "plate_w_px": 150,
+  "stamp_at": [
+   70,
+   -17
+  ],
+  "amount_at": [
+   0,
+   35
+  ],
+  "letter_frames": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "file": "tasmy/en/okrzyk_4_sand_ages.png",
+  "static": "statyczne/en/okrzyk_4_sand_ages.png",
+  "grid": [
+   7,
+   9
+  ],
+  "lang": "en",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   150
+  ],
+  "panel_anchor": [
+   259,
+   150
+  ],
+  "mem_mb": 11.54
+ },
+ "en/okrzyk_4_seal_verdict": {
+  "text": "VERDICT!",
+  "level": 4,
+  "resource": "seal",
+  "kind": "line",
+  "frame_w": 386,
+  "frame_h": 162,
+  "frames": 60,
+  "fps": 30,
+  "hit_frame": 2,
+  "hit2_frame": 12,
+  "exit_frame": 48,
+  "static_frame": 26,
+  "duration": 2.0,
+  "loop": false,
+  "text_w_px": 179,
+  "cap_px": 30,
+  "anchor_in_frame": [
+   193,
+   81
+  ],
+  "plate_w_px": 214,
+  "stamp_at": [
+   102,
+   -19
+  ],
+  "amount_at": [
+   0,
+   37
+  ],
+  "letter_frames": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "file": "tasmy/en/okrzyk_4_seal_verdict.png",
+  "static": "statyczne/en/okrzyk_4_seal_verdict.png",
+  "grid": [
+   7,
+   9
+  ],
+  "lang": "en",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   150
+  ],
+  "panel_anchor": [
+   259,
+   150
+  ],
+  "mem_mb": 15.03
+ },
+ "en/okrzyk_4_survivor_miracle": {
+  "text": "MIRACLE!",
+  "level": 4,
+  "resource": "survivor",
+  "kind": "line",
+  "frame_w": 390,
+  "frame_h": 162,
+  "frames": 60,
+  "fps": 30,
+  "hit_frame": 2,
+  "hit2_frame": 12,
+  "exit_frame": 48,
+  "static_frame": 26,
+  "duration": 2.0,
+  "loop": false,
+  "text_w_px": 183,
+  "cap_px": 30,
+  "anchor_in_frame": [
+   195,
+   81
+  ],
+  "plate_w_px": 218,
+  "stamp_at": [
+   104,
+   -19
+  ],
+  "amount_at": [
+   0,
+   38
+  ],
+  "letter_frames": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "file": "tasmy/en/okrzyk_4_survivor_miracle.png",
+  "static": "statyczne/en/okrzyk_4_survivor_miracle.png",
+  "grid": [
+   6,
+   10
+  ],
+  "lang": "en",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   150
+  ],
+  "panel_anchor": [
+   259,
+   150
+  ],
+  "mem_mb": 14.46
+ },
+ "en/okrzyk_streak_streak": {
+  "text": "STREAK!",
+  "level": 0,
+  "resource": "streak",
+  "kind": "streak",
+  "frame_w": 368,
+  "frame_h": 96,
+  "frames": 36,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 27,
+  "static_frame": 11,
+  "duration": 1.2,
+  "loop": false,
+  "text_w_px": 156,
+  "cap_px": 28,
+  "anchor_in_frame": [
+   184,
+   48
+  ],
+  "stamp_at": [
+   124,
+   -5
+  ],
+  "file": "tasmy/en/okrzyk_streak_streak.png",
+  "static": "statyczne/en/okrzyk_streak_streak.png",
+  "grid": [
+   5,
+   8
+  ],
+  "lang": "en",
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   172
+  ],
+  "panel_anchor": [
+   259,
+   172
+  ],
+  "mem_mb": 5.39
+ },
+ "mult/okrzyk_mult_x2": {
+  "text": "×2",
+  "level": 0,
+  "resource": "mult",
+  "kind": "mult",
+  "value": 2,
+  "frame_w": 184,
+  "frame_h": 140,
+  "frames": 45,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 36,
+  "static_frame": 12,
+  "duration": 1.5,
+  "loop": false,
+  "text_w_px": 63,
+  "cap_px": 36,
+  "anchor_in_frame": [
+   92,
+   70
+  ],
+  "badge_w_px": 89,
+  "file": "tasmy/mult/okrzyk_mult_x2.png",
+  "static": "statyczne/mult/okrzyk_mult_x2.png",
+  "grid": [
+   7,
+   7
+  ],
+  "lang": null,
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   150
+  ],
+  "panel_anchor": [
+   259,
+   150
+  ],
+  "mem_mb": 4.82
+ },
+ "mult/okrzyk_mult_x3": {
+  "text": "×3",
+  "level": 0,
+  "resource": "mult",
+  "kind": "mult",
+  "value": 3,
+  "frame_w": 184,
+  "frame_h": 140,
+  "frames": 45,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 36,
+  "static_frame": 12,
+  "duration": 1.5,
+  "loop": false,
+  "text_w_px": 63,
+  "cap_px": 36,
+  "anchor_in_frame": [
+   92,
+   70
+  ],
+  "badge_w_px": 89,
+  "file": "tasmy/mult/okrzyk_mult_x3.png",
+  "static": "statyczne/mult/okrzyk_mult_x3.png",
+  "grid": [
+   7,
+   7
+  ],
+  "lang": null,
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   150
+  ],
+  "panel_anchor": [
+   259,
+   150
+  ],
+  "mem_mb": 4.82
+ },
+ "mult/okrzyk_mult_x4": {
+  "text": "×4",
+  "level": 0,
+  "resource": "mult",
+  "kind": "mult",
+  "value": 4,
+  "frame_w": 184,
+  "frame_h": 140,
+  "frames": 45,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 36,
+  "static_frame": 12,
+  "duration": 1.5,
+  "loop": false,
+  "text_w_px": 63,
+  "cap_px": 36,
+  "anchor_in_frame": [
+   92,
+   70
+  ],
+  "badge_w_px": 89,
+  "file": "tasmy/mult/okrzyk_mult_x4.png",
+  "static": "statyczne/mult/okrzyk_mult_x4.png",
+  "grid": [
+   7,
+   7
+  ],
+  "lang": null,
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   150
+  ],
+  "panel_anchor": [
+   259,
+   150
+  ],
+  "mem_mb": 4.82
+ },
+ "mult/okrzyk_mult_x5": {
+  "text": "×5",
+  "level": 0,
+  "resource": "mult",
+  "kind": "mult",
+  "value": 5,
+  "frame_w": 184,
+  "frame_h": 140,
+  "frames": 45,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 36,
+  "static_frame": 12,
+  "duration": 1.5,
+  "loop": false,
+  "text_w_px": 63,
+  "cap_px": 36,
+  "anchor_in_frame": [
+   92,
+   70
+  ],
+  "badge_w_px": 89,
+  "file": "tasmy/mult/okrzyk_mult_x5.png",
+  "static": "statyczne/mult/okrzyk_mult_x5.png",
+  "grid": [
+   7,
+   7
+  ],
+  "lang": null,
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   150
+  ],
+  "panel_anchor": [
+   259,
+   150
+  ],
+  "mem_mb": 4.82
+ },
+ "mult/okrzyk_mult_x6": {
+  "text": "×6",
+  "level": 0,
+  "resource": "mult",
+  "kind": "mult",
+  "value": 6,
+  "frame_w": 184,
+  "frame_h": 140,
+  "frames": 45,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 36,
+  "static_frame": 12,
+  "duration": 1.5,
+  "loop": false,
+  "text_w_px": 63,
+  "cap_px": 36,
+  "anchor_in_frame": [
+   92,
+   70
+  ],
+  "badge_w_px": 89,
+  "file": "tasmy/mult/okrzyk_mult_x6.png",
+  "static": "statyczne/mult/okrzyk_mult_x6.png",
+  "grid": [
+   7,
+   7
+  ],
+  "lang": null,
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   150
+  ],
+  "panel_anchor": [
+   259,
+   150
+  ],
+  "mem_mb": 4.82
+ },
+ "mult/okrzyk_mult_x7": {
+  "text": "×7",
+  "level": 0,
+  "resource": "mult",
+  "kind": "mult",
+  "value": 7,
+  "frame_w": 184,
+  "frame_h": 140,
+  "frames": 45,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 36,
+  "static_frame": 12,
+  "duration": 1.5,
+  "loop": false,
+  "text_w_px": 63,
+  "cap_px": 36,
+  "anchor_in_frame": [
+   92,
+   70
+  ],
+  "badge_w_px": 89,
+  "file": "tasmy/mult/okrzyk_mult_x7.png",
+  "static": "statyczne/mult/okrzyk_mult_x7.png",
+  "grid": [
+   7,
+   7
+  ],
+  "lang": null,
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   150
+  ],
+  "panel_anchor": [
+   259,
+   150
+  ],
+  "mem_mb": 4.82
+ },
+ "mult/okrzyk_mult_x8": {
+  "text": "×8",
+  "level": 0,
+  "resource": "mult",
+  "kind": "mult",
+  "value": 8,
+  "frame_w": 184,
+  "frame_h": 140,
+  "frames": 45,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 36,
+  "static_frame": 12,
+  "duration": 1.5,
+  "loop": false,
+  "text_w_px": 63,
+  "cap_px": 36,
+  "anchor_in_frame": [
+   92,
+   70
+  ],
+  "badge_w_px": 89,
+  "file": "tasmy/mult/okrzyk_mult_x8.png",
+  "static": "statyczne/mult/okrzyk_mult_x8.png",
+  "grid": [
+   7,
+   7
+  ],
+  "lang": null,
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   150
+  ],
+  "panel_anchor": [
+   259,
+   150
+  ],
+  "mem_mb": 4.82
+ },
+ "mult/okrzyk_mult_x9": {
+  "text": "×9",
+  "level": 0,
+  "resource": "mult",
+  "kind": "mult",
+  "value": 9,
+  "frame_w": 184,
+  "frame_h": 140,
+  "frames": 45,
+  "fps": 30,
+  "hit_frame": 2,
+  "exit_frame": 36,
+  "static_frame": 12,
+  "duration": 1.5,
+  "loop": false,
+  "text_w_px": 63,
+  "cap_px": 36,
+  "anchor_in_frame": [
+   92,
+   70
+  ],
+  "badge_w_px": 89,
+  "file": "tasmy/mult/okrzyk_mult_x9.png",
+  "static": "statyczne/mult/okrzyk_mult_x9.png",
+  "grid": [
+   7,
+   7
+  ],
+  "lang": null,
+  "scale": 2,
+  "screen_anchor": [
+   1660,
+   150
+  ],
+  "panel_anchor": [
+   259,
+   150
+  ],
+  "mem_mb": 4.82
+ }
+}

@@ -98,10 +98,53 @@ signal trough_offered(payload: Dictionary)
 signal trough_picked(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal trough_deepened(payload: Dictionary)
+## Automat 3×3 (ReelSystem.spin, akcja pull_lever; po pobraniu kosztu, przed wyplata): {grid: [9 id], lines: [indeksy
+## reels.lines placacych], spin_n, wins: [{line (-1 scatter), sym, cells, res blood|souls|sand|bonus, amount,
+## grade 1–3 (poziom okrzyku nad maszyna: reels.symbols[].grade)}], total: {blood, souls, sand (s)}, tier 0–3,
+## cost: {sand (s)}, mode "normal", bonus_triggered (wyzwalacz reels.bonus.triggers: tier >= tier_min albo
+## linia sym_line -> tryb bonus), bonus_spins (darmowe spiny bonusu po tym spinie), survivor_pending (Ocaleni
+## z automatu czekajacy na wybor po tym spinie – linia res "survivor", amount = liczba), survivor_routed: [miejsce
+## choir|alembic|threshold] (Ocaleni skierowani domyslna trasa, gdy zadna z 3 opcji nie byla dostepna), trigger_sym,
+## streak, okrzyk: shout_tier 0–4, shout_mult (×N, 0 = brak), shout_mult_src ("streak" seria | "payout" wyplata linii
+## >= tier4_payout_x × baza | "seal" linia + pieczecie; "" gdy mult 0), shout_streak; respin: respin, respin_reel,
+## full_total, class_power}. Przy bonus_triggered / survivor_pending > 0 pauza logiki (Hourglass.PAUSE_REELS_BONUS /
+## PAUSE_REELS_SURVIVOR, pause_changed) jest juz wlozona, gdy przychodzi to zdarzenie.
+@warning_ignore("unused_signal")
+signal reels_spun(payload: Dictionary)
+## Wybor losu Ocalonego z automatu (akcja reels_survivor_pick; ReelSystem.pick_survivor): {target executioner|
+## confessor|alembic, ok, survivor (id SurvivorInst), helper (id pomocnika albo -1), cauldron (indeks kotla albo -1),
+## pending (pozostali po wyborze)}. pending 0 -> pauza PAUSE_REELS_SURVIVOR juz zdjeta. Przed nim w tym samym
+## wywolaniu: survivor_decided {from "reels"} + helper_added / helper_recruited {source "reels", free true} albo
+## alembic_started.
+@warning_ignore("unused_signal")
+signal reels_survivor_picked(payload: Dictionary)
+## Spin maszyny bonusowej (ReelSystem.spin_bonus, pull_lever w trybie bonus; przed wyplata; 3 bebny):
+## {grid: [3 id nagrod, beben 0..2], prizes: [{sym, reel (0..2), cells: [reel], res blood|souls|sand|schematic,
+## amount (po mult), mult (1 albo line_mult przy trojce), ids (schematy)}], total: {blood, souls, sand (s),
+## schematics: [id]}, triple (3 takie same), jackpot (trojka jackpot_sym), spins_left, spin_n, mode "bonus",
+## big (= jackpot, wielki pokaz)}. spins_left 0 -> tryb normal, pauza PAUSE_REELS_BONUS juz zdjeta (UI trzyma
+## wlasna PAUSE_REELS_BONUS_ANIM do konca powrotu).
+@warning_ignore("unused_signal")
+signal reels_bonus_spun(payload: Dictionary)
+## Moc klasy na automacie (ReelClassPower; czaszka nad bebnami). Zmiana ladunku (spin, uzycie -> 0):
+## {id (postac), charge, max, ready}.
+@warning_ignore("unused_signal")
+signal reels_class_power_charged(payload: Dictionary)
+## Uzycie mocy (akcja reels_class_power): {id, effect free_spin|blood_x2|respin|va_banque|refund, charge_used,
+## armed ("" albo uzbrojony efekt), reel (tylko respin)}.
+@warning_ignore("unused_signal")
+signal reels_class_power_used(payload: Dictionary)
+## Rozliczenie efektu mocy: {id, effect, result}. result: free_spin {saved: {sand}}, blood_x2 {mult, extra: {blood}},
+## refund {refunded: {sand}} (na nastepnym spinie, po reels_spun i wyplacie); respin {reel, grid, paid, full_total,
+## old_total}; va_banque {won, chance, amounts: {blood, souls, sand}} (od razu po used).
+@warning_ignore("unused_signal")
+signal reels_class_power_resolved(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal currency_changed(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal scales_changed(payload: Dictionary)
+## Ekran zycia otwarty: {id, machine (fokus Maszyny albo "")}; drafting (akcja open_drafting {schematic?}) +
+## schematic (id wezla do zaznaczenia na Stole; "" = brak / nieznany).
 @warning_ignore("unused_signal")
 signal screen_opened(payload: Dictionary)
 @warning_ignore("unused_signal")
@@ -167,6 +210,9 @@ signal schematic_offer_declined(payload: Dictionary)
 signal schematic_offer_expired(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal schematic_offer_skipped(payload: Dictionary)
+## Schematy oznaczone jako obejrzane (akcja schematics_mark_seen): {ids: [oznaczone], new_count (zostalo nowych)}.
+@warning_ignore("unused_signal")
+signal schematics_seen(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal crystal_spent(payload: Dictionary)
 @warning_ignore("unused_signal")
@@ -197,6 +243,11 @@ signal alembic_ready(payload: Dictionary)
 signal alembic_collected(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal cauldron_bought(payload: Dictionary)
+## Alembik – 3 komory (17.12.2026, AlembicChambers): kazde wlozenie Ocalonego do komory (alembic_insert,
+## survivor_alembic, trasa domyslna, automat) {chamber, kind "survivor", id (SurvivorInst), table (common|innocent|
+## special), time_s, from card|threshold|reels, weight, rare_kind}. Obok – jak dotad – alembic_started.
+@warning_ignore("unused_signal")
+signal alembic_inserted(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal helper_added(payload: Dictionary)
 @warning_ignore("unused_signal")

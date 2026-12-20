@@ -33,6 +33,7 @@ const V4_OFF := Vector2(66, 4)
 const SCALE := 3
 
 var _tiles: TextureRect
+var _decals: Control  # 18.12: znaki na posadzce (przywołanie Maszyny) – nad tłem, pod podestami i Maszynami
 var _plinth_layer: Control
 var _machines: Control
 ## Warstwa dla ofiar idących do Maszyny (nad ścianą); brak → własna warstwa.
@@ -56,6 +57,7 @@ func _ready() -> void:
 	_tiles = UiAssets.sprite(&"cellar_floor_v4")
 	_tiles.position = bg_origin()
 	add_child(_tiles)
+	_decals = _layer(&"Decals")
 	_plinth_layer = _layer(&"Plinths")
 	_machines = _layer(&"Machines")
 	_helpers = _layer(&"Helpers")
@@ -76,7 +78,7 @@ func _reset() -> void:
 	for w in _walks:
 		if is_instance_valid(w):
 			w.queue_free()
-	for layer in [_plinth_layer, _machines, _helpers, _fx]:
+	for layer in [_decals, _plinth_layer, _machines, _helpers, _fx]:
 		UiBits.clear(layer)
 	for c: Node in _cards.values():
 		c.queue_free()
@@ -307,6 +309,20 @@ func walk(victim: Dictionary, from: Vector2, machine_id: int) -> void:
 		if not is_instance_valid(_walks[i]):
 			_walks.remove_at(i)
 	_walks.append(d)
+
+
+## Warstwa znaków na posadzce: nad tłem, pod podestami, Maszynami i ich cieniem (MachineSummonFx).
+func decal_layer() -> Control:
+	return _decals
+
+
+## Tło posadzki (tekstura i prostokąt w układzie FloorView) – znak przywołania próbkuje z niego kamień.
+func bg_texture() -> Texture2D:
+	return _tiles.texture if _tiles != null else null
+
+
+func bg_rect() -> Rect2:
+	return Rect2(_tiles.position, _tiles.size) if _tiles != null else Rect2()
 
 
 ## Lewy górny róg tła v4 w układzie świata (cellar.gd dopasowuje skalę świata do pola gry).

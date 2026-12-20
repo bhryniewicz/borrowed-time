@@ -854,5 +854,174 @@
     "mutiny": {"upkeep_mult": 3},
     "cracked_hourglass": {"value": 1.5},
     "deaf_sinners": {"value": 0.4}
+  },
+  "reels": {
+    "_note": "Automat 3×3 w prawym panelu Piwnicy (decyzja autora 16.12.2026, docs/automat/AUTOMAT.md §3) · ROBOCZE całość. ReelSystem (Run.reels), akcja pull_lever: koszt cost_sand s piasku (akcja wyłączona no_sand, gdy piasku ≤ koszt), 9 pól losowanych niezależnie wagami (strumień Rng reels; wagi wzorem worka AUTOMAT §3.2), linia trafiona = 3 takie same symbole płacące: res blood|souls (Run.earn, źródło reels) albo sand (amount w s piasku, Hourglass.add_sand). Symbol scatter (seal): ≥ scatter_min gdziekolwiek = wygrana bonus (amount 0 – gra bonusowa później), linia z 3 pieczęciami nie płaci. tier: 0 brak, 3 gdy linii ≥ tier_huge_lines, 2 gdy wygrał symbol z tier_big_syms, inaczej 1. Grafika symbolu = reel_sym_<id> w data/assets.json, dźwięki reel_win_<id> w data/audio.json. lines: indeksy pól (siatka wierszami: 0–2 górny, 3–5 środkowy, 6–8 dolny) – 0–2 poziome, 3–4 ukośne, 5–7 pionowe (kolumna = jeden bęben; życzenie autora 19.12.2026 · ROBOCZE). Pionowa linia działa jak każda inna (wypłata, tier_huge_lines, moc klasy, okrzyki, Ocalony); bonus ma 1 rząd – linii tam nie ma (trójka). grade 1–3 symbolu = poziom okrzyku wygranej nad maszyną (reels_spun.wins[].grade, UI) · ROBOCZE.",
+    "enabled": true,
+    "cols": 3,
+    "rows": 3,
+    "cost_sand": 5,
+    "symbols": [
+      {
+        "id": "blood",
+        "weight": 4,
+        "res": "blood",
+        "amount": 6,
+        "grade": 1
+      },
+      {
+        "id": "soul",
+        "weight": 4,
+        "res": "souls",
+        "amount": 6,
+        "grade": 1
+      },
+      {
+        "id": "skull",
+        "weight": 3,
+        "res": "blood",
+        "amount": 9,
+        "grade": 2
+      },
+      {
+        "id": "key",
+        "weight": 3,
+        "res": "souls",
+        "amount": 9,
+        "grade": 2
+      },
+      {
+        "id": "crown",
+        "weight": 2,
+        "res": "blood",
+        "amount": 15,
+        "grade": 3
+      },
+      {
+        "id": "hourglass",
+        "weight": 2,
+        "res": "sand",
+        "amount": 30,
+        "grade": 3
+      },
+      {
+        "id": "seal",
+        "weight": 1,
+        "scatter": true,
+        "grade": 3
+      },
+      {
+        "id": "survivor",
+        "weight": 2,
+        "res": "survivor",
+        "amount": 1,
+        "grade": 3,
+        "note": "Ocalony (życzenie autora 17.12.2026): linia 3× = amount Ocalonych do wyboru (reels_survivor_pick: Kat / Spowiednik / Alembik), bez waluty · ROBOCZE"
+      }
+    ],
+    "survivor": {
+      "souls_value": 15,
+      "note": "wycena Dusz Ocalonego z automatu w Alembiku (souls_x3: × survivors.alembic_souls_mult) – jak ofiara light · ROBOCZE"
+    },
+    "scatter_min": 3,
+    "tier_big_syms": ["crown", "seal", "survivor"],
+    "tier_huge_lines": 2,
+    "shout": {
+      "_note": "Okrzyki nad automatem – eskalacja (Animator 17.12.2026, art/anim_v3/reels_bonus_src/okrzyki/README.md „Eskalacja”): reels_spun.streak / shout_tier / shout_mult / shout_streak. Poziom 4 gdy: linia + pieczęcie (mult seal_mult); streak >= tier4_streak i linia z grade >= tier4_grade (mult min(streak, mult_max)); wypłata linii >= tier4_payout_x × bazowa amount (mult floor(wypłata/baza)). Okrzyk serii od streak_min · ROBOCZE",
+      "streak_min": 2,
+      "tier4_streak": 3,
+      "tier4_grade": 3,
+      "tier4_payout_x": 2.0,
+      "seal_mult": 2,
+      "mult_max": 9
+    },
+    "lines": [
+      [0, 1, 2],
+      [3, 4, 5],
+      [6, 7, 8],
+      [0, 4, 8],
+      [6, 4, 2],
+      [0, 3, 6],
+      [1, 4, 7],
+      [2, 5, 8]
+    ],
+    "bonus": {
+      "_note": "Maszyna bonusowa (życzenie autora 16.12.2026; 3 bębny – życzenie autora 17.12.2026) · ROBOCZE całość. Wyzwalacz (triggers, życzenie autora 16.12.2026: bonus uruchamia wielka wygrana): zwykły spin z tier >= triggers.tier_min (0 = wyłączone) ALBO trafiona linia 3× triggers.sym_line (\"\" = wyłączone; np. \"skull\" = powrót do czaszek); wygrana płaci normalnie -> tryb bonus na `spins` darmowych spinów (0 = bonus wyłączony). Spin bonusowy: pull_lever bez kosztu, reel_count bębnów (3), po jednym symbolu z worka symbols (wagi weight, strumień Rng reels_bonus). Każdy bęben płaci swoją nagrodę (amount × 1); trójka (3 takie same) = każda nagroda × line_mult symbolu (domyślnie line_mult). res: blood|souls (Run.earn), sand (s piasku), schematic (amount = liczba darmowych odblokowań SchematicSystem.grant na bęben; brak kandydata -> fallback). Trójka jackpot_sym = jackpot.",
+      "triggers": {
+        "tier_min": 3,
+        "sym_line": ""
+      },
+      "spins": 1,
+      "reel_count": 3,
+      "line_mult": 3,
+      "jackpot_sym": "jackpot",
+      "symbols": [
+        {
+          "id": "big_blood",
+          "weight": 5,
+          "res": "blood",
+          "amount": 40
+        },
+        {
+          "id": "big_souls",
+          "weight": 5,
+          "res": "souls",
+          "amount": 40
+        },
+        {
+          "id": "big_sand",
+          "weight": 4,
+          "res": "sand",
+          "amount": 45
+        },
+        {
+          "id": "schematic",
+          "weight": 2,
+          "res": "schematic",
+          "amount": 1,
+          "fallback": {
+            "res": "blood",
+            "amount": 60
+          }
+        },
+        {
+          "id": "jackpot",
+          "weight": 1,
+          "res": "blood",
+          "amount": 100,
+          "line_mult": 10
+        }
+      ]
+    },
+    "class_power": {
+      "_note": "Moc klasy na automacie (czaszka nad bebnami; zatwierdzone przez autora 18.12.2026) · ReelClassPower, akcja reels_class_power. Wpis per postac (Run.character): charge_on = regula ladowania (empty_spin pusty spin, spin kazdy, win_spin spin z wygrana, blood_line / souls_line kazda wygrana linia Krwi / Dusz), max = liczba kropek, effect = free_spin | blood_x2 (blood_mult, dodaje) | respin | va_banque (chance – jawna szansa) | refund. Ladunek tylko na zwyklych spinach, nie przy uzbrojonym efekcie · ROBOCZE calosc",
+      "condemned": {
+        "charge_on": "empty_spin",
+        "max": 5,
+        "effect": "free_spin"
+      },
+      "butcher": {
+        "charge_on": "blood_line",
+        "max": 5,
+        "effect": "blood_x2",
+        "blood_mult": 2.0
+      },
+      "clockmaker": {
+        "charge_on": "spin",
+        "max": 8,
+        "effect": "respin"
+      },
+      "gambler": {
+        "charge_on": "win_spin",
+        "max": 5,
+        "effect": "va_banque",
+        "chance": 0.5
+      },
+      "penitent": {
+        "charge_on": "souls_line",
+        "max": 5,
+        "effect": "refund"
+      }
+    }
   }
 }

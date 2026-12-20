@@ -1,30 +1,46 @@
 # ResourceRowJ4 – waluty prawego panelu Piwnicy v5 (paczka autora `pakiet 2`, 27.11.2026, PANEL_BOCZNY_INSTRUKCJA §5).
 # Trzy równe kolumny w slotach ramy `cur_blood`, `cur_souls`, `cur_slots` (SidePanelSlots): ikona wyśrodkowana nad
-# liczbą Silkscreen 40 `bone-shade` (cień `ink` 2; najechanie – `bone`). Krew, Dusze, Gniazda `used/total` (zębatka;
-# w referencji `1/4` – rekomendacja Reżysera 27.11: liczba Maszyn / Gniazd, nie Złom). Podpowiedź z SAMĄ nazwą waluty
+# liczbą Silkscreen 24 `bone-shade` (cień `ink` 2; najechanie – `bone`); 18.12.2026: liczby ≥ 1000 skrócone
+# (UiBits.short_num: 1100 → „1.1k”), dokładna wartość w podpowiedzi; rozmiar 40 → 24 (do 5 znaków w slocie 94 px).
+# Krew, Dusze, Gniazda `used/total` (zębatka; w referencji `1/4` – rekomendacja Reżysera 27.11: liczba Maszyn /
+# Gniazd, nie Złom). Podpowiedź z SAMĄ nazwą waluty
 # (Z22) + szczegóły jak dotąd (Krew: Passa i Waga, Dusze: Chór). Lata – pasek YearsStripJ4 w gzymsie pod walutami
 # (slot `years_strip`); Blizny i Złom w podpowiedzi klepsydry (HourglassNiche). Pasek Krew/Dusze i rząd małych walut
 # z v4 usunięte (§6).
+# 18.12.2026 (decyzje autora): ikony walut nie są już wpieczone w ramę – malowane sprite'y 22×24 ×2 (Nearest, 21
+# tokenów, styl ikon zakładek; art/v3/gen_panel_cur_icons.py) nad slotem liczby, mniejsze niż dawne, z większym
+# odstępem od górnej krawędzi ramki (kolumna = slot poszerzony w górę o ikonę). Pasek Lat (YearsStripJ4) zdjęty
+# z widoku (`SHOW_YEARS_STRIP`; „inaczej go zrealizujemy później”) – węzeł zostaje (kotwica `+2 YEARS`, samouczek).
 # `blood_anchor` / `souls_anchor` – cel wylatujących liczb łupu (cellar.gd, Z09), `years_anchor` – Z24.
 # UI tylko czyta (Run, Meta, snapshot) – nic nie liczy.
 class_name ResourceRowJ4
 extends Control
 
-const NUM_SIZE := 40
+const NUM_SIZE := 24
 const NUM_SHADOW := 2
-const ICON_GAP := 6  # ikona → liczba
+const ICON_GAP_V6 := 6  # dół ikony → góra slotu liczby (ikony rysowane przez grę, v6)
+## 18.12.2026 (autor: „padding bottom na liczby minimalnie większy”): liczba o tyle px wyżej niż środek slotu
+const NUM_LIFT := 3
+## pasek Lat pod walutami – zdjęty z widoku 18.12.2026 (decyzja autora), komponent zostaje
+const SHOW_YEARS_STRIP := false
 const REFRESH_S := 0.5
 ## [klucz, id ikony, klucz nazwy w podpowiedzi, slot ramy, cele samouczka]
 const COLS := [
-	[&"blood", &"side_cur_blood", "HUD_BLOOD", "cur_blood", ["blood", "streak"]],
-	[&"souls", &"side_cur_soul", "HUD_SOULS", "cur_souls", ["souls"]],
-	[&"slots", &"side_cur_slots", "HUD_SLOTS_NAME", "cur_slots", ["slots"]],
+	[&"blood", &"side_cur_v6_blood", "HUD_BLOOD", "cur_blood", ["blood", "streak"]],
+	[&"souls", &"side_cur_v6_soul", "HUD_SOULS", "cur_souls", ["souls"]],
+	[&"slots", &"side_cur_v6_slots", "HUD_SLOTS_NAME", "cur_slots", ["slots"]],
 ]
+## ikony w ramie (v6 do 18.12.2026) – gra rysuje tylko liczby
+var _baked := bool(SidePanelSlots.meta("_baked_cur_icons", false))
 
 var _cols: Dictionary = {}  # klucz → {box: Control, icon: TextureRect, label: Label}
 var _strip: YearsStripJ4
 var _dirty := true
 var _t := 0.0
+## Automat v3: wygrana już w stanie, ale jeszcze niepokazana (ReelHud dolicza ją, gdy nagroda dolatuje) – prezentacja
+var _held: Dictionary = {&"blood": 0, &"souls": 0}
+var _bump: Dictionary = {}  # klucz → s od doliczenia
+const BUMP_S := 0.12
 
 
 func _init() -> void:
@@ -38,7 +54,10 @@ func _init() -> void:
 	custom_minimum_size = box.size
 	for c: Array in COLS:
 		var r := SidePanelSlots.rect(c[3])
-		_cols[c[0]] = _make_col(c[0], c[1], c[2], Rect2(r.position - box.position, r.size))
+		var top := 0.0 if _baked else UiAssets.screen_size(c[1]).y + ICON_GAP_V6  # kolumna z ikoną nad slotem
+		_cols[c[0]] = _make_col(c[0], c[1], c[2], Rect2(r.position - box.position - Vector2(0, top),
+			r.size + Vector2(0, top)))
+		_cols[c[0]]["num_h"] = r.size.y
 		for h: String in c[4]:
 			TutorialHint.tag(_cols[c[0]]["box"], h)
 	TutorialHint.tag(self, "currency")
@@ -53,7 +72,15 @@ func _init() -> void:
 	_strip.tooltip_text = tr("HUD_YEARS")
 	TutorialHint.tag(_strip, "years")
 	TutorialHint.tag(_strip, "shackles")
-	add_child(_strip)
+	if SHOW_YEARS_STRIP:
+		add_child(_strip)
+	else:  # pasek sam ustawia `visible` – ukryty rodzic zdejmuje go z widoku (pozycja dla kotwicy zostaje)
+		var hold := Control.new()
+		hold.name = "YearsStripHidden"
+		hold.visible = false
+		hold.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(hold)
+		hold.add_child(_strip)
 
 
 ## Kolumna: obszar slotu (podpowiedź, najechanie), ikona natywna (Nearest) wyśrodkowana nad liczbą.
@@ -67,11 +94,8 @@ func _make_col(key: StringName, icon: StringName, name_key: String, r: Rect2) ->
 	box.set_meta(&"name_key", name_key)
 	var ic := TextureRect.new()
 	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ic.stretch_mode = TextureRect.STRETCH_KEEP
-	ic.texture = UiAssets.texture(icon, Vector2i(28, 40))
-	UiAssets.apply_filter(ic, icon)  # ikony HD – filtr z manifestu
-	ic.size = ic.texture.get_size()
-	ic.visible = not bool(SidePanelSlots.meta("_baked_cur_icons", false))  # v6: ikony walut w ramie
+	UiAssets.set_sprite(ic, icon)  # pixel art ×2 (Nearest) – rozmiar i filtr z manifestu
+	ic.visible = not _baked  # v6 do 18.12: ikony walut w ramie
 	box.add_child(ic)
 	var l := UiBits.label("0", &"LabelTitle", Pal.BONE_SHADE)
 	l.add_theme_font_size_override(&"font_size", NUM_SIZE)
@@ -100,7 +124,31 @@ func _notification(what: int) -> void:
 		_dirty = true
 
 
+## Automat: `n` jednostek waluty `key` (&"blood" / &"souls") nie pokazuj, dopóki nie doleci (release).
+func hold(key: StringName, n: int) -> void:
+	_held[key] = int(_held.get(key, 0)) + maxi(0, n)
+	_dirty = true
+
+
+func release(key: StringName, n: int) -> void:
+	_held[key] = maxi(0, int(_held.get(key, 0)) - maxi(0, n))
+	if not Settings.reduce_motion:
+		_bump[key] = 0.0
+	_dirty = true
+
+
+func clear_held() -> void:
+	for k: StringName in _held:
+		_held[k] = 0
+	_dirty = true
+
+
 func _process(delta: float) -> void:
+	for k: StringName in _bump.keys():
+		_bump[k] = float(_bump[k]) + delta
+		if float(_bump[k]) >= BUMP_S:
+			_bump.erase(k)
+		_dirty = true
 	_t -= delta
 	if _t <= 0.0:  # Lata płyną strumieniami – odświeżenie co REFRESH_S także bez zdarzenia
 		_t = REFRESH_S
@@ -127,9 +175,11 @@ func years_anchor() -> Vector2:
 
 func refresh() -> void:
 	var snap := Run.snapshot() if Run.is_alive else {}
-	_set_col(&"blood", str(Run.blood))
-	_set_col(&"souls", str(Run.souls))
-	_set_col(&"slots", "%d/%d" % [Run.slots_used, Run.slots_total])
+	var blood := maxi(0, Run.blood - int(_held[&"blood"]))
+	var souls := maxi(0, Run.souls - int(_held[&"souls"]))
+	_set_col(&"blood", UiBits.short_num(blood))
+	_set_col(&"souls", UiBits.short_num(souls))
+	_set_col(&"slots", str(Run.slots_used))  # autor 18.12: sama liczba zajętych; limit w podpowiedzi
 	_strip.set_view(snap.get("years_state", {}))
 	var thr := int(float((snap.get("years_state", {}) as Dictionary).get("threshold", 0.0)))
 	var yrs := int(float(snap.get("years", 0.0)))
@@ -137,7 +187,7 @@ func refresh() -> void:
 	_place()
 	# Passa i strefa Wagi → podpowiedź Krwi (Q-037: mnożnik ze snapshotu)
 	var streak: Dictionary = snap.get("streak", {})
-	var bt := tr("HUD_BLOOD")
+	var bt := "%s %d" % [tr("HUD_BLOOD"), blood]
 	if int(streak.get("level", 0)) > 0:
 		bt += "\n" + tr("HUD_STREAK_FMT").format({"m": "%.2f" % float(streak.get("mult", 1.0))})
 		bt += " · %s" % Hourglass.format_seconds(ceili(float(streak.get("left_s", 0.0))))
@@ -153,11 +203,12 @@ func refresh() -> void:
 	(_cols[&"blood"]["box"] as Control).tooltip_text = bt
 	# Chór → podpowiedź Dusz (M6 `choir`)
 	var ch: Dictionary = snap.get("choir", {})
-	(_cols[&"souls"]["box"] as Control).tooltip_text = "%s\n%s · %s" % [tr("HUD_SOULS"),
+	(_cols[&"souls"]["box"] as Control).tooltip_text = "%s %d\n%s · %s" % [tr("HUD_SOULS"), souls,
 		tr("HUD_CHOIR_SEATS_FMT").format({"n": int(ch.get("count", ch.get("choir_count", 0))),
 			"seats": int(ch.get("seats", ch.get("choir_slots", 0))), "sp": int(ch.get("special_seats", 0))}),
 		tr("HUD_CHOIR_FMT").format({"n": int(ch.get("income", 0)), "s": int(ch.get("every_s", 0))})]
-	(_cols[&"slots"]["box"] as Control).tooltip_text = tr("HUD_SLOTS_NAME")
+	(_cols[&"slots"]["box"] as Control).tooltip_text = "%s · %d/%d" % [tr("HUD_SLOTS_NAME"), Run.slots_used,
+		Run.slots_total]
 
 
 func _set_col(key: StringName, text: String) -> void:
@@ -166,15 +217,19 @@ func _set_col(key: StringName, text: String) -> void:
 		l.text = text
 
 
-## Ikona przy górze slotu, liczba pod nią – obie wyśrodkowane w poziomie.
+## Ikona nad slotem liczby (dół ikony ICON_GAP_V6 nad slotem), liczba wyśrodkowana w slocie; obie wyśrodkowane
+## w poziomie. Ikony wpieczone w ramę – sama liczba na środku slotu.
 func _place() -> void:
 	for k: StringName in _cols:
 		var box: Control = _cols[k]["box"]
 		var ic: TextureRect = _cols[k]["icon"]
 		var l: Label = _cols[k]["label"]
 		l.reset_size()
-		var ih := ic.size.y + ICON_GAP if ic.visible else 0.0  # v6: ikona w ramie – sama liczba na środku
-		var total := ih + l.size.y
-		var y0 := roundf((box.size.y - total) / 2.0)
-		ic.position = Vector2(roundf((box.size.x - ic.size.x) / 2.0), y0)
-		l.position = Vector2(roundf((box.size.x - l.size.x) / 2.0), y0 + ih)
+		var num_h := float(_cols[k]["num_h"])
+		var ny := box.size.y - num_h + roundf((num_h - l.size.y) / 2.0) - NUM_LIFT
+		ic.position = Vector2(roundf((box.size.x - ic.size.x) / 2.0), box.size.y - num_h - ICON_GAP_V6 - ic.size.y)
+		l.position = Vector2(roundf((box.size.x - l.size.x) / 2.0), ny - (2.0 if _bump.has(k) else 0.0))
+		if _bump.has(k):
+			l.add_theme_color_override(&"font_color", Pal.BONE)
+		elif not (_cols[k]["box"] as Control).get_global_rect().has_point(get_global_mouse_position()):
+			l.add_theme_color_override(&"font_color", Pal.BONE_SHADE)

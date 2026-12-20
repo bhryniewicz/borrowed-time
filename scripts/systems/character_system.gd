@@ -213,6 +213,7 @@ static func character_json(def: CharacterDef) -> Dictionary:
 		"portrait_id": String(def.portrait_id), "silhouette_id": String(def.silhouette_id),
 		"background_id": String(def.background_id), "thumb_id": String(def.thumb_id),
 		"boon_icon": String(def.boon_icon), "bane_icon": String(def.bane_icon),
+		"class_power": ReelClassPower.info(String(def.id)),
 	}
 
 

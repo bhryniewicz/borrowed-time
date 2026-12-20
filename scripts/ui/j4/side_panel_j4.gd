@@ -32,11 +32,26 @@
 # z `layout/panel-pusty-layout.png` (art/v3/gen_side_panel_v5.py; 385 px przy prawej krawędzi, lewe 28 px puste),
 # waluty Krew · Dusze · Gniazda (ResourceRowJ4) + pasek Lat w gzymsie, 2×3 + 1 wnęk z samą ikoną (CategoryCard) –
 # bez napisów, linii stanu i pinezek; nazwa i stan tylko w podpowiedzi. BACKROOM = wnęka z latarnią.
+#
+# v6 automat (decyzja autora 16.12.2026): gdy sloty mają `_reels: true`, wnęki 3×3 należą na stałe do bębnów
+# (ReelGrid) – karty kategorii są ukryte (węzły istnieją: samouczek, linie stanu, open_category działają), a wajcha
+# (ReelLever) leży na ramie w miejscu wyciętym z grafiki. v3 (makieta automatu zatwierdzona 16.12.2026): pokaz
+# wygranej rysują ReelGrid (taśmy, efekty linii, ramki pól) i ReelHud (plakietki, baner, nagrody lecące do liczników,
+# reakcja maszyny, wstrząs panelu), dźwięki – ReelSfx. Wajcha zablokowana od pociągnięcia do końca pokazu
+# (`play_finished`). Gdzie trafią kategorie – decyzja autora później.
+# 17.12.2026 (prośba autora): trzy łuki pod licznikami = zakładki MACHINES · SHOP · SOON (PanelTabs, sloty `tab_*`);
+# trzymane przy dolnym kawałku ramy (łuki leżą głównie w nim), żeby na wyższym oknie nie rozjechały się z grafiką.
+# 18.12.2026 (punkt C makiety panelu, autor chce zobaczyć – `LAYOUT_C`): ikona zakładki wyżej w łuku, tabliczka
+# z napisem wpuszczona w podstawę łuku (PanelTabButton), pas ~42 px pod łukami wolny (rezerwa na rząd efektów),
+# koszt pociągnięcia wajchy jako druga linia tabliczki timera (HourglassNiche) zamiast napisu przy krawędzi ekranu.
 class_name SidePanelJ4
 extends Control
 
+## Układ C (18.12.2026): false – dawny układ (tabliczki pod łukami, koszt pod wajchą)
+const LAYOUT_C := true
+
 ## v6 (14.12): szerokość ramy z JSON slotów (`_width`; v5 – 413)
-var W := int(SidePanelSlots.meta("_width", 413))
+var panel_w := frame_width()
 ## ikony kategorii wpieczone w ramę (`_baked_cat_icons`) – karty bez własnej grafiki (podświetlenie rysuje CategoryCard)
 var _baked := bool(SidePanelSlots.meta("_baked_cat_icons", false))
 ## Rama na całą wysokość (poprawka autora 19.11, art/v3/gen_side_panel.py): góra (łuk, zasoby, karty, miejsce na
@@ -58,7 +73,7 @@ const POP_S := 1.4
 const POP_STEP_S := 0.2
 const POP_RISE := 2
 const STATUS_EVERY_S := 0.5  # odświeżanie linii stanu (liczniki m:ss)
-const MACHINE_TUT_FLAG := "FIRST_UPGRADE_TREE"
+const SURVIVOR_CHOICE_SCENE := preload("res://scenes/ui/reel_survivor_choice.tscn")
 
 ## [id, klucz nazwy (podpowiedź), id ikony (assets.json; `_alert` = stan „wymaga uwagi”), slot ramy] – wnęki v5
 ## w kolejności czytania: korona | kaptur, młot | zwój, zębatka | czaszka, latarnia (pakiet 2 §5; przypisanie korony,
@@ -101,7 +116,6 @@ var _frame: TextureRect  # góra ramy
 var _fill: TextureRect
 var _bottom: TextureRect
 var _backroom: CategoryCard
-var _backroom_n := -2
 var _pops: Array[Dictionary] = []  # Z24: {node, t, y}
 var _niche: HourglassNiche
 var _res: ResourceRowJ4
@@ -114,10 +128,19 @@ var _lists: Dictionary = {}  # kategoria → [Control]
 var _status_t := 0.0
 var _family_rows: Dictionary = {}
 var _family_sel: StringName = &"verdict"
+## v6 automat: wnęki = bębny (`_reels` w JSON slotów)
+var _reels_on := bool(SidePanelSlots.meta("_reels", false))
+var _reels: ReelGrid
+var _lever: ReelLever
+var _reel_hud: ReelHud
+var _survivor_choice: ReelSurvivorChoice
+var _tabs: PanelTabs  # 3 zakładki w łukach pod licznikami (null bez slotów `tab_*`)
+var _crest: PanelCrest  # czaszka ramy w łuku nad bębnami = przycisk mocy klasy (kropki ładunku)
+var _power_fx: ReelPowerFx  # efekty mocy klasy na maszynie
 
 
 func _init() -> void:
-	custom_minimum_size = Vector2(W, 0)
+	custom_minimum_size = Vector2(panel_w, 0)
 	mouse_filter = Control.MOUSE_FILTER_STOP  # panel nie przepuszcza kliknięć na pole
 
 
@@ -130,6 +153,10 @@ func _ready() -> void:
 	_niche.name = "HourglassNiche"
 	add_child(_niche)
 	var hg := SidePanelSlots.rect("hourglass")
+	_crest = PanelCrest.new()  # 18.12.2026: czaszka ramy = moc klasy (kropki ładunku, klik; PanelCrest)
+	_crest.name = "Crest"
+	add_child(_crest)
+	_crest.place(hg)
 	for k in 2:  # D249: kary części ciała – kolumna z prawej (pierwsze 3), potem z lewej strony klepsydry
 		var pen := PenaltyStack.new()
 		pen.first = k * PENALTY_PER_COL
@@ -160,6 +187,8 @@ func _ready() -> void:
 		TutorialHint.tag(card, "cat_%s" % String(c[0]))
 		for h: String in CAT_HINTS.get(c[0], []):
 			TutorialHint.tag(card, h)
+	if _reels_on:
+		_make_reels()
 	_stash = Control.new()
 	_stash.name = "Stash"
 	_stash.visible = false
@@ -180,6 +209,11 @@ func _ready() -> void:
 	_list.back_pressed.connect(func() -> void: open_category(&""))
 	add_child(_list)
 	_make_backroom()
+	if SidePanelSlots.has("tab_machines"):
+		_tabs = PanelTabs.new()
+		_tabs.name = "Tabs"
+		add_child(_tabs)
+	add_child(HudMenuCorner.new())  # 18.12.2026: menu w prawym górnym rogu (wariant R1) = ta sama pauza co Esc
 	resized.connect(_fit)
 	_fit()
 	EventBus.screen_opened.connect(func(p: Dictionary) -> void:
@@ -194,7 +228,8 @@ func _ready() -> void:
 		# nad prawym górnym rogiem slotu timera (obok klepsydry) – nie zasłania cyfr
 		var tr_rect := _niche.timer_rect
 		var at := _niche.position + Vector2(tr_rect.end.x - 34, tr_rect.position.y - 6)
-		_pop("−" + Hourglass.format_seconds(roundi(float(p.get("sand_lost", 0.0)))), Pal.ALARM, at))
+		_pop(tr("HUD_SAND_LOST_FMT").format({"t": Hourglass.format_seconds(roundi(float(p.get("sand_lost", 0.0))))}),
+			Pal.ALARM, at))
 	refresh_status()
 
 
@@ -207,6 +242,8 @@ func _fit() -> void:
 	var bg := area.grow(LIST_BG_OUT)
 	_list_bg.position = bg.position
 	_list_bg.size = bg.size
+	if _tabs != null:  # łuki zakładek w dolnym kawałku ramy – przesunięcie jak dół ramy
+		_tabs.position = Vector2(0, _bottom.position.y - _frame.size.y)
 	queue_redraw()
 
 
@@ -248,11 +285,105 @@ func open_category(id: StringName) -> void:
 	if id != &"" and not LIST_TITLE.has(id):
 		return
 	category = id
-	_grid.visible = id == &""
+	_grid.visible = id == &"" and not _reels_on
 	_list.visible = id != &""
 	_list_bg.visible = _list.visible
 	if id != &"":
 		_list.show_list(LIST_TITLE[id], _list_nodes(id), _stash)
+
+
+## Bębny we wnękach + wajcha na ramie + reżyseria wygranej; wajcha zablokowana od pociągnięcia do końca pokazu.
+func _make_reels() -> void:
+	_grid.visible = false
+	var sfx := ReelSfx.new()
+	add_child(sfx)
+	_reels = ReelGrid.new()
+	add_child(_reels)
+	_lever = ReelLever.new()
+	_lever.sfx = sfx
+	add_child(_lever)
+	_reel_hud = ReelHud.new()
+	_reel_hud.grid = _reels
+	_reel_hud.res_row = _res
+	_reel_hud.niche = _niche
+	_reel_hud.sfx = sfx
+	_reel_hud.shake_target = self
+	add_child(_reel_hud)
+	_power_fx = ReelPowerFx.new()  # moc klasy (czaszka ramy – PanelCrest): okrzyk i efekty na maszynie
+	_power_fx.grid = _reels
+	_power_fx.lever = _lever
+	_power_fx.niche = _niche
+	_power_fx.res_row = _res
+	_power_fx.crest = _crest
+	_power_fx.sfx = sfx
+	_power_fx.shake_target = self
+	add_child(_power_fx)
+	var big_shot := ReelBigShot.new()  # WIELKI STRZAŁ (tier 3) – warstwy nad bębnami i w Piwnicy wokół panelu
+	big_shot.grid = _reels
+	big_shot.sfx = sfx
+	big_shot.panel = self
+	add_child(big_shot)
+	if LAYOUT_C:  # koszt pociągnięcia na tabliczce timera – pod wajchą puste (węzeł zostaje, ReelLever bez zmian)
+		var cost := _lever.get_node_or_null(^"Cost")
+		if cost != null:
+			for c: Node in cost.get_children():
+				(c as CanvasItem).visible = false
+	_lever.pulled.connect(func() -> void: _lever.busy = _reels.busy())
+	_reels.spin_started.connect(func() -> void: _lever.busy = true)
+	_reels.play_finished.connect(func() -> void: _lever.busy = false)
+	# pomijanie pokazu zwykłej wygranej: wajcha czynna od pierwszego pokazu, pociągnięcie kończy pokaz (ReelGrid)
+	_reels.cue.connect(func(n: StringName, _d: Dictionary) -> void:
+		if n == &"show" and _reels.skippable():
+			_lever.busy = false)
+	_lever.pull_started.connect(func() -> void:
+		if _reels.skippable():
+			_reels.skip_play())
+	# maszyna bonusowa – po sygnałach; jej komunikat przejmuje przyciemnienie Wielkiego Strzału
+	big_shot.bonus = ReelBonus.attach(self, _reels, _lever, _reel_hud, sfx, _res, _niche)
+	# wybór losu Ocalonego (linia symboli `survivor`) – papirusy na środku pola gry, po pokazie i po bonusie
+	var choice_layer := CanvasLayer.new()
+	choice_layer.name = "SurvivorChoiceLayer"
+	choice_layer.layer = ReelSurvivorChoice.LAYER
+	add_child(choice_layer)
+	_survivor_choice = SURVIVOR_CHOICE_SCENE.instantiate() as ReelSurvivorChoice
+	_survivor_choice.grid = _reels
+	_survivor_choice.lever = _lever
+	_survivor_choice.bonus = big_shot.bonus
+	choice_layer.add_child(_survivor_choice)
+
+
+## Bębny (null bez `_reels`) – dla sond i testów.
+## Szerokość ramy panelu (px) z JSON slotów – dla testów i sond.
+static func frame_width() -> int:
+	return int(SidePanelSlots.meta("_width", 413))
+
+
+func reels() -> ReelGrid:
+	return _reels
+
+
+func lever() -> ReelLever:
+	return _lever
+
+
+## Wybór losu Ocalonego (null bez `_reels`) – dla sond i testów.
+func survivor_choice() -> ReelSurvivorChoice:
+	return _survivor_choice
+
+
+## Czaszka mocy klasy w łuku – dla sond i testów.
+func crest() -> PanelCrest:
+	return _crest
+
+
+## Efekty mocy klasy na maszynie (null bez `_reels`) – dla sond i testów.
+func power_fx() -> ReelPowerFx:
+	return _power_fx
+
+
+## Zakładki pod licznikami (null bez slotów `tab_*`) – dla sond i testów.
+func tabs() -> PanelTabs:
+	return _tabs
 
 
 func _on_card(id: StringName) -> void:
@@ -494,7 +625,7 @@ func _piece(n: String, id: StringName) -> TextureRect:
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	r.stretch_mode = TextureRect.STRETCH_KEEP
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	r.texture = UiAssets.texture(id, Vector2i(W, 24))
+	r.texture = UiAssets.texture(id, Vector2i(panel_w, 24))
 	UiAssets.apply_filter(r, id)  # 30.11: rama z layoutu autora (ilustracja, filtr liniowy z manifestu)
 	add_child(r)
 	return r
@@ -506,11 +637,11 @@ func _place_frame() -> void:
 	var bh := float(_bottom.texture.get_height())
 	var h := maxf(size.y, th + bh)
 	_frame.position = Vector2.ZERO
-	_frame.size = Vector2(W, th)
+	_frame.size = Vector2(panel_w, th)
 	_bottom.position = Vector2(0, h - bh)
-	_bottom.size = Vector2(W, bh)
+	_bottom.size = Vector2(panel_w, bh)
 	_fill.position = Vector2(0, th)
-	_fill.size = Vector2(W, maxf(0.0, h - bh - th))
+	_fill.size = Vector2(panel_w, maxf(0.0, h - bh - th))
 	_fill.visible = _fill.size.y > 0.0
 
 
@@ -532,7 +663,6 @@ func _refresh_backroom() -> void:
 	var br: Dictionary = ((Run.snapshot().get("cellar_panel", {}) as Dictionary).get("backroom", {})
 		if Run.is_alive else {})
 	var n := int(br.get("count", -1))
-	_backroom_n = n
 	_backroom.marked = n > 0
 	var a := _action(&"open_backroom")
 	var ok := not a.is_empty() and bool(a.get("enabled", false))

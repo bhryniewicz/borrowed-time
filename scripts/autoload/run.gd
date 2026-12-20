@@ -94,6 +94,8 @@ var upgrades: UpgradeTreeSystem = null
 var tribute: TributeSystem = null
 ## P-100 A: Koryto (trough.enabled, domyslnie wylaczone).
 var trough: TroughSystem = null
+## Automat 3×3 w prawym panelu (pull_lever; nie tickuje – poza systems, bez wplywu na gre).
+var reels: ReelSystem = null
 
 
 ## Zeruje stan zycia i buduje systemy. opts: seed, life_index, character, circle, demon_carry (dymki z poprzedniego).
@@ -136,6 +138,7 @@ func start(opts: Dictionary = {}) -> void:
 	chute = ChuteSystem.new(victims, effects)
 	streak = StreakSystem.new(effects)
 	trough = TroughSystem.new(effects)
+	reels = ReelSystem.new()
 	profile = RunProfile.new()
 	survivors = SurvivorSystem.new(effects)
 	helpers = HelperSystem.new(effects)
@@ -383,6 +386,7 @@ func snapshot() -> Dictionary:
 		"chute": chute.to_json() if chute != null else {},
 		"streak": streak.to_json() if streak != null else {},
 		"trough": trough.to_json() if trough != null else {},
+		"reels": reels.to_json() if reels != null else {},
 		"profile": profile.to_json() if profile != null else {},
 		"choir": survivors.to_json() if survivors != null else {},
 		"survivors": survivors.survivors_json() if survivors != null else {},

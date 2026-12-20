@@ -23,6 +23,8 @@ const AT_CARD: StringName = &"card"
 const AT_THRESHOLD: StringName = &"threshold"
 const AT_CHOIR: StringName = &"choir"
 const AT_ALEMBIC: StringName = &"alembic"
+## Ocalony z automatu 3×3 (spawn_external) – stan tylko na czas decyzji w tym samym wywolaniu.
+const AT_REELS: StringName = &"reels"
 const RECRUITED: StringName = &"recruited"
 const CHOICE_CHOIR: StringName = &"choir"
 const CHOICE_ALEMBIC: StringName = &"alembic"
@@ -97,7 +99,7 @@ class SurvivorInst:
 		}
 
 
-## Kociol Alembiku.
+## Kociol Alembiku (= komora; 17.12.2026 – 3 komory, wybor komory: AlembicChambers).
 class Cauldron:
 	extends RefCounted
 	var survivor: SurvivorInst = null
@@ -106,10 +108,22 @@ class Cauldron:
 	var result: StringName = &""
 	var ready: bool = false
 
+	func occupied() -> bool:
+		return survivor != null
+
+	## Rodzaj tabeli Alembiku: rodzaj Ocalonego (common/innocent/special); "" = pusty.
+	func table_kind() -> StringName:
+		return survivor.kind if survivor != null else &""
+
 	func state() -> StringName:
-		if survivor == null:
+		if not occupied():
 			return &"empty"
 		return &"ready" if ready else &"working"
+
+	func clear() -> void:
+		survivor = null
+		ready = false
+		result = &""
 
 
 var effects: EffectSystem
@@ -174,7 +188,7 @@ func tick(_ticks: int = 1) -> void:
 	_special_tick()
 	for i in cauldrons.size():
 		var c := cauldrons[i]
-		if c.survivor == null or c.ready:
+		if not c.occupied() or c.ready:
 			continue
 		c.left_ticks -= 1
 		if c.left_ticks <= 0:
@@ -215,12 +229,37 @@ func on_survivor(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst) -> Su
 	return s
 
 
+## Ocalony spoza Maszyny (automat 3×3 – linia ocalonych, ReelSystem.pick_survivor): zwykly, bez ofiary i Maszyny,
+## stan AT_REELS, wpiety na liste kart tylko na czas decyzji (pending() go widzi – decide() / HelperSystem.recruit()
+## kieruja go istniejaca sciezka w tym samym wywolaniu). auto_route = od razu domyslna trasa karty zwyklej (Chor →
+## wolny kociol → Prog; s.state = miejsce). Bez survivor_appeared (to nie lup Maszyny – cele schematow i karta przy
+## Maszynie go nie dotycza); liczy sie do survivors_total.
+func spawn_external(souls_value: int, auto_route: bool = false) -> SurvivorInst:
+	survivors_total += 1
+	var s := SurvivorInst.new()
+	s.id = next_id
+	next_id += 1
+	s.victim = -1
+	s.kind = KIND_COMMON
+	s.souls_value = maxi(0, souls_value)
+	s.machine = -1
+	s.state = AT_REELS
+	s.decide_total_ticks = 1
+	s.decide_left_ticks = 1
+	s.appeared_tick = Run.life_time_ticks
+	s.since_tick = Run.life_time_ticks
+	cards.append(s)
+	if auto_route:
+		_timeout(s)
+	return s
+
+
 func _timeout(s: SurvivorInst) -> void:
 	cards.erase(s)
 	if s.rare():
 		_to_threshold(s, REASON_RARE)
 		return
-	if can_join_choir(s):
+	if _can_join_choir(s):
 		choices["auto_choir"] = int(choices["auto_choir"]) + 1
 		EventBus.emit(&"survivor_auto_routed", {"survivor": s.id, "to": String(AT_CHOIR), "kind": String(s.kind)})
 		_join_choir(s)
@@ -289,7 +328,7 @@ func can_choir(s: SurvivorInst) -> Dictionary:
 	return _ok() if choir.size() < seats() else _no(WHY_CHOIR_FULL)
 
 
-func can_join_choir(s: SurvivorInst) -> bool:
+func _can_join_choir(s: SurvivorInst) -> bool:
 	return bool(can_choir(s)["ok"])
 
 
@@ -297,8 +336,8 @@ func can_alembic(_s: SurvivorInst) -> Dictionary:
 	return _ok() if free_cauldron() >= 0 else _no(WHY_NO_CAULDRON)
 
 
-## Decyzja gracza (akcja survivor_choir / survivor_alembic) – sprawdz can_* wczesniej.
-func decide(id: int, choice: StringName) -> Dictionary:
+## Decyzja gracza (akcja survivor_choir / survivor_alembic; alembic_insert – chamber >= 0) – sprawdz can_* wczesniej.
+func decide(id: int, choice: StringName, chamber: int = -1) -> Dictionary:
 	var s := pending(id)
 	if s == null:
 		return {}
@@ -315,7 +354,7 @@ func decide(id: int, choice: StringName) -> Dictionary:
 		CHOICE_CHOIR:
 			_join_choir(s)
 		CHOICE_ALEMBIC:
-			_put_alembic(s, free_cauldron())
+			_put_alembic(s, chamber if chamber >= 0 else free_cauldron())
 	return {"survivor": s.id, "choice": String(choice)}
 
 
@@ -406,7 +445,7 @@ func _join_choir(s: SurvivorInst) -> void:
 	s.state = AT_CHOIR
 	s.machine = -1
 	s.since_tick = Run.life_time_ticks
-	s.marked_left_ticks = marked_choir_every_ticks()
+	s.marked_left_ticks = _marked_choir_every_ticks()
 	var seat := SEAT_NORMAL
 	if s.kind == KIND_SPECIAL:
 		seat = SEAT_SPECIAL
@@ -484,20 +523,20 @@ func _choir_tick() -> void:
 
 ## Q-325 (P-103, P-099 D2 – przelacznik Analityka, ROBOCZE): okres Lat Naznaczonego w Chorze w tickach;
 ## 0 = wylaczone (victims.marked_choir_years_every_s 0 – kanon: raty przy ocaleniu).
-static func marked_choir_every_ticks() -> int:
+static func _marked_choir_every_ticks() -> int:
 	var every_s := float(DB.balance.get_value("victims.marked_choir_years_every_s", 0.0))
 	return DB.balance.s_to_ticks(every_s) if every_s > 0.0 else 0
 
 
 static func marked_choir_on() -> bool:
-	return marked_choir_every_ticks() > 0
+	return _marked_choir_every_ticks() > 0
 
 
 ## Kazdy Ocalony Naznaczony na miejscu Choru (zwyklym albo Szczegolnego) co every_s czasu zycia od wejscia:
 ## +victims.marked_choir_years Lat (zrodlo marked_choir), przyciete do years.source_cap_pct × Prog (L2). Wyjscie
 ## z Choru (rekrutacja, Zgaszona Swieca) konczy wyplaty.
 func _marked_choir_tick() -> void:
-	var every := marked_choir_every_ticks()
+	var every := _marked_choir_every_ticks()
 	if every <= 0 or Run.years_sys == null:
 		return
 	var members: Array[SurvivorInst] = choir.duplicate()
@@ -595,7 +634,7 @@ func buy_cauldron() -> Dictionary:
 ## Indeks pierwszego pustego kotla (−1 = brak).
 func free_cauldron() -> int:
 	for i in cauldrons.size():
-		if cauldrons[i].survivor == null:
+		if not cauldrons[i].occupied():
 			return i
 	return -1
 
@@ -610,9 +649,11 @@ func _put_alembic(s: SurvivorInst, index: int) -> void:
 		_to_threshold(s, REASON_FULL)
 		return
 	var c := cauldrons[index]
+	var from := String(s.state)
 	s.state = AT_ALEMBIC
 	s.machine = -1
 	s.since_tick = Run.life_time_ticks
+	c.clear()
 	c.survivor = s
 	c.total_ticks = alembic_ticks()
 	c.left_ticks = c.total_ticks
@@ -621,6 +662,7 @@ func _put_alembic(s: SurvivorInst, index: int) -> void:
 	EventBus.emit(&"alembic_started", {
 		"cauldron": index, "survivor": s.id, "kind": String(s.kind), "time_s": DB.balance.ticks_to_s(c.total_ticks),
 	})
+	AlembicChambers.emit_inserted(index, c, from)
 
 
 ## Tabela Alembiku rodzaju po statach (M10 CRUCIBLE): stopnie = crystal_find_mult − 1; kazdy przesuwa
@@ -646,7 +688,7 @@ func alembic_weights(kind: StringName) -> Dictionary:
 ## Koniec saczenia: wynik z tabeli rodzaju (strumien alembic) – kociol READY czeka na odbior.
 func _alembic_finish(index: int) -> void:
 	var c := cauldrons[index]
-	var w := alembic_weights(c.survivor.kind)
+	var w := alembic_weights(c.table_kind())
 	var result: Variant = Rng.pick_weighted(STREAM, w.keys(), w.values())
 	c.result = StringName(str(result)) if result != null else DB.ALEMBIC_SOULS
 	c.ready = true
@@ -657,7 +699,7 @@ func _alembic_finish(index: int) -> void:
 
 
 func can_collect(index: int) -> Dictionary:
-	if index < 0 or index >= cauldrons.size() or cauldrons[index].survivor == null:
+	if index < 0 or index >= cauldrons.size() or not cauldrons[index].occupied():
 		return _no(WHY_EMPTY)
 	if not cauldrons[index].ready:
 		return _no(WHY_NOT_READY)
@@ -670,17 +712,14 @@ func collect(index: int) -> Dictionary:
 	var souls := 0
 	var crystal := ""
 	if c.result == DB.ALEMBIC_SOULS:
-		souls = ResolveSystem.round_currency(c.survivor.souls_value
-			* float(DB.balance.get_value("survivors.alembic_souls_mult", 1)))
+		souls = AlembicChambers.souls_yield(c.survivor)
 		Run.earn(&"souls", souls, SOURCE_ALEMBIC)
 	else:
 		crystal = String(c.result)
 		Run.add_crystal(c.result, 1, SOURCE_ALEMBIC)
 	var p := {"cauldron": index, "kind": String(c.survivor.kind), "result": String(c.result), "souls": souls,
 		"crystal": crystal}
-	c.survivor = null
-	c.ready = false
-	c.result = &""
+	c.clear()
 	EventBus.emit(&"alembic_collected", p)
 	return p
 
@@ -708,7 +747,7 @@ func settle(summary: Dictionary) -> void:
 func route(s: SurvivorInst) -> StringName:
 	if s.state != AT_CARD or s.rare():
 		return AT_THRESHOLD
-	if can_join_choir(s):
+	if _can_join_choir(s):
 		return AT_CHOIR
 	if free_cauldron() >= 0:
 		return AT_ALEMBIC
@@ -771,10 +810,10 @@ func alembic_json() -> Dictionary:
 		var c := cauldrons[i]
 		var d := {
 			"index": i, "state": String(c.state()), "survivor": c.survivor.to_json() if c.survivor != null else {},
-			"kind": String(c.survivor.kind) if c.survivor != null else "",
-			"left_s": DB.balance.ticks_to_s(maxi(0, c.left_ticks)) if c.survivor != null else 0.0,
-			"total_s": DB.balance.ticks_to_s(c.total_ticks) if c.survivor != null else 0.0,
-			"progress": 1.0 - float(c.left_ticks) / float(c.total_ticks) if c.survivor != null and c.total_ticks > 0
+			"kind": String(c.table_kind()),
+			"left_s": DB.balance.ticks_to_s(maxi(0, c.left_ticks)) if c.occupied() else 0.0,
+			"total_s": DB.balance.ticks_to_s(c.total_ticks) if c.occupied() else 0.0,
+			"progress": 1.0 - float(c.left_ticks) / float(c.total_ticks) if c.occupied() and c.total_ticks > 0
 				else 0.0,
 		}
 		if c.ready:
@@ -787,6 +826,7 @@ func alembic_json() -> Dictionary:
 		"cauldrons": cs, "count": cauldrons.size(), "max": cauldrons_max(), "next_cost": next_cauldron_cost(),
 		"time_s": DB.balance.ticks_to_s(alembic_ticks()),
 		"souls_mult": float(DB.balance.get_value("survivors.alembic_souls_mult", 1)), "tables": tables,
+		"chambers": AlembicChambers.chambers_json(self), "candidates": AlembicChambers.candidates_json(self),
 	}
 
 

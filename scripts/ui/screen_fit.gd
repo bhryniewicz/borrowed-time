@@ -37,10 +37,14 @@ static func screen(ci: CanvasItem) -> Vector2:
 
 ## Podpina dopasowanie: liczy po zbudowaniu ekranu (deferred) i przy każdej zmianie rozmiaru okna.
 ## `design` – rozmiar sceny w projekcie, gdy to nie cały ekran (np. prawa połowa menu 960×1080).
+## Lambda trzyma WeakRef, nie węzeł: ekran zwolniony przed wywołaniem odroczonym (testy: autofree) albo przed
+## zmianą rozmiaru okna nie daje „Lambda capture at index 0 was freed”.
 static func attach(stage: Control, design := DESIGN) -> void:
+	var ref: WeakRef = weakref(stage)
 	var run := func() -> void:
-		if is_instance_valid(stage) and stage.is_inside_tree():
-			apply(stage, extra(stage), design)
+		var s := ref.get_ref() as Control
+		if s != null and s.is_inside_tree():
+			apply(s, extra(s), design)
 	run.call_deferred()
 	if stage.is_inside_tree():
 		stage.get_viewport().size_changed.connect(run)

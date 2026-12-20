@@ -6,28 +6,17 @@
 #            Kręgu, E7/D177 – bez zmian),
 #   SCAR TREE (`open_scar_tree`; runda 2 – decyzja autora 14.11, menu ma 5 tabliczek), SETTINGS
 #   (`show_screen settings`), QUIT (`quit`).
-# Tytuł „BORROWED TIME” na łuku wypukłym do góry (pół elipsy, litery obrócone wzdłuż łuku), Silkscreen Bold 96
-# (rodzina nagłówków systemu; blackletter – pytanie do autora Q51), „oddycha” jasnością ±5 % (BREATH_S);
-# w środku łuku puste miejsce na logo (`LogoSlot`, Z23). Tło: MenuBackdrop (rozmyta Piwnica, fad `blood`,
-# opadające klepsydry w 3 warstwach, poświata Dusz). Usunięte (D211): PEGI, numer buildu (jest na dole Ustawień),
-# CREDITS (zakładka Ustawień + napisy końcowe), podtytuł, ilustracja z demonem.
-# „Ogranicz ruch”: tytuł nie oddycha, tło stoi, tabliczki bez przesunięć.
+# Tytuł (18.12.2026, autor: „napis fancy jak przy animacjach wygranych”): MenuTitle – wypieczona tekstura `menu_title`
+# w kroju okrzyków wygranych (kość z zaciekami krwi) z ruchem kodem/shaderem: wbicie ze smugą przy wejściu, potem
+# rozżarzenie, połysk co kilka sekund, żar i popiół spod liter. Tło: MenuBackdrop (pętla cmentarza). Usunięte (D211):
+# PEGI, numer buildu (jest na dole Ustawień), CREDITS (zakładka Ustawień + napisy końcowe), podtytuł,
+# ilustracja z demonem.
+# „Ogranicz ruch”: tytuł statyczny z zanikiem, tło stoi, tabliczki bez przesunięć.
 class_name MainMenuScreen
 extends Control
 
-## Łuk tytułu (px ekranu 1920×1080): środek elipsy, promień pionowy, zapas promienia poziomego względem połowy
-## szerokości napisu (> 1 – końce łuku nie stają pionowo).
-const TITLE_TEXT := "BORROWED TIME"
-const TITLE_FONT := preload("res://assets/fonts/Silkscreen-Bold.ttf")
-const TITLE_SIZE := 96
-const ARC_CENTER := Vector2(960, 372)
-const ARC_RY := 250.0
-const ARC_RX_K := 1.14
-const TITLE_SHADOW := 6
-const TITLE_OUTLINE := 4
-const LOGO_SLOT := Vector2(176, 176)
-const BREATH_S := 4.0
-const BREATH_AMP := 0.05
+## Tytuł: środek napisu (px ekranu 1920×1080) – nad kolumną tabliczek. Nazwa gry robocza (tekstura `menu_title`).
+const TITLE_AT := Vector2(960, 226)
 ## Kolumna tabliczek (środek ekranu, wzór _incoming/screeny/menu-z-zapisem.png): tabliczka 560×75 (+ cień 6 w
 ## kontrolce), CONTINUE duża 580×124, odstęp 14 px między tabliczkami (cień wchodzi w odstęp), kolumna wyśrodkowana
 ## w pionie na BTN_MID.
@@ -50,7 +39,6 @@ var _confirm: Control = null
 var _circles: Control = null
 var _circles_col: VBoxContainer = null
 var _circles_first := 0  # indeks pierwszego widocznego Kręgu w menu.circles
-var _breath_t := 0.0
 
 
 func _ready() -> void:
@@ -86,74 +74,18 @@ func _on_settings(p: Dictionary) -> void:
 		_rebuild.call_deferred()
 
 
-func _process(delta: float) -> void:
-	if _title == null:
-		return
-	if Settings.reduce_motion:
-		_title.modulate = Color.WHITE
-		return
-	_breath_t = fmod(_breath_t + delta, BREATH_S)
-	var v := 1.0 + BREATH_AMP * sin(TAU * _breath_t / BREATH_S)
-	_title.modulate = Color(v, v, v, 1.0)
+# --- tytuł ----------------------------------------------------------------------------------------------------------
 
-
-# --- tytuł na łuku ----------------------------------------------------------------------------------------------
-
-## Litery jako osobne Label na górnej połowie elipsy: pozycja x proporcjonalna do szerokości napisu, y z elipsy,
-## obrót = nachylenie stycznej (napis „nad bramą”). Grubość: obrys w kolorze liter (TITLE_OUTLINE) + twardy cień
-## `scab` z obrysem `ink`. Kolor liter `bone` (tytuł nie jest zagrożeniem).
 func _build_title() -> void:
 	_title = Control.new()
 	_title.name = "Title"
 	_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_title.size = Vector2(1920, 420)
 	add_child(_title)
-	var widths: Array[float] = []
-	var total := 0.0
-	for ch in TITLE_TEXT:
-		var w := TITLE_FONT.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, TITLE_SIZE).x
-		widths.append(w)
-		total += w
-	var rx := total * 0.5 * ARC_RX_K
-	var x := ARC_CENTER.x - total * 0.5
-	var lh := TITLE_FONT.get_height(TITLE_SIZE)
-	for i in TITLE_TEXT.length():
-		var ch := TITLE_TEXT[i]
-		var cx := x + widths[i] * 0.5
-		x += widths[i]
-		if ch == " ":
-			continue
-		var dx := cx - ARC_CENTER.x
-		var q := clampf(dx / rx, -0.999, 0.999)
-		var root := sqrt(1.0 - q * q)
-		var y := ARC_CENTER.y - ARC_RY * root
-		var slope := ARC_RY * q / (rx * root)  # dy/dx górnej połowy elipsy (y w dół ekranu)
-		var l := Label.new()
-		l.text = ch
-		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		l.add_theme_font_override(&"font", TITLE_FONT)
-		l.add_theme_font_size_override(&"font_size", TITLE_SIZE)
-		l.add_theme_color_override(&"font_color", Pal.BONE)
-		l.add_theme_color_override(&"font_outline_color", Pal.BONE)
-		l.add_theme_constant_override(&"outline_size", TITLE_OUTLINE)
-		l.add_theme_color_override(&"font_shadow_color", Pal.SCAB)
-		l.add_theme_constant_override(&"shadow_offset_x", TITLE_SHADOW)
-		l.add_theme_constant_override(&"shadow_offset_y", TITLE_SHADOW)
-		l.add_theme_constant_override(&"shadow_outline_size", TITLE_OUTLINE)
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		l.size = Vector2(widths[i] + TITLE_OUTLINE * 2, lh)
-		l.pivot_offset = l.size * 0.5
-		l.position = (Vector2(cx, y) - l.size * 0.5).round()
-		l.rotation = atan(slope)
-		_title.add_child(l)
-	var slot := Control.new()
-	slot.name = "LogoSlot"  # Z23: logo w środku łuku – na razie puste (Q42)
-	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	slot.size = LOGO_SLOT
-	slot.position = (Vector2(ARC_CENTER.x, ARC_CENTER.y - ARC_RY + lh * 0.5 + 24.0 + LOGO_SLOT.y * 0.5)
-		- LOGO_SLOT * 0.5).round()
-	_title.add_child(slot)
+	var t := MenuTitle.new()
+	t.name = "MenuTitle"
+	t.position = TITLE_AT
+	_title.add_child(t)
 
 
 # --- tabliczki -----------------------------------------------------------------------------------------------------

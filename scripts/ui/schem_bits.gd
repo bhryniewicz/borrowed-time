@@ -302,6 +302,51 @@ static func res_box(icon_id: StringName, text: String, icon_scale := 2) -> Panel
 	return p
 
 
+## Koszt plakietkami (Warsztat, MASZYNY, Stół): piasek `m:ss`, Krew, Dusze, Złom, kryształ (`crystal_any`); brak
+## środków danej waluty (`why` = `no_sand` / `no_blood` / `no_souls` / `no_scrap` / `no_crystal`) – ramka i liczba
+## `alarm` (F9). `big` – ikona w kadrze 24×28 + Silkscreen 24, ramka `ink` (karta-pergamin MASZYN); inaczej
+## ikona ×1 + Silkscreen 16, ramka `panel` (Warsztat). Wspólne od 18.12.2026 (przegląd zakładek).
+const COST_CHIPS := [["blood", &"icon_blood", "no_blood"], ["souls", &"icon_soul", "no_souls"],
+	["scrap", &"icon_scrap", "no_scrap"], ["crystal_any", &"icon_crystal_quartz", "no_crystal"]]
+
+
+static func cost_chips(cost: Dictionary, why: String, big := true) -> HBoxContainer:
+	var row := UiBits.hbox(6)
+	row.alignment = BoxContainer.ALIGNMENT_BEGIN
+	if float(cost.get("sand_s", 0.0)) > 0.0:
+		row.add_child(cost_chip(&"ui_hourglass_small", Hourglass.format_seconds(ceili(float(cost["sand_s"]))),
+			why == "no_sand", big))
+	for k: Array in COST_CHIPS:
+		if int(cost.get(k[0], 0)) > 0:
+			row.add_child(cost_chip(k[1], str(int(cost[k[0]])), why == k[2], big))
+	return row
+
+
+static func cost_chip(icon_id: StringName, text: String, poor: bool, big := true) -> PanelContainer:
+	var c := box(Pal.VOID, 2, Vector4(6, 2, 8, 2), Pal.ALARM if poor else (Pal.INK if big else Pal.PANEL))
+	var r := UiBits.hbox(6)
+	r.add_child(UiAssets.boxed(icon_id, Vector2(24, 28)) if big else UiBits.icon(icon_id, 1))
+	r.add_child(UiBits.label(text, &"LabelTitle" if big else &"LabelLabel", Pal.ALARM if poor else Pal.BONE))
+	c.add_child(r)
+	return c
+
+
+## Plakietka z samym tekstem (FREE, cykl, rodzina…): tło `void`, krawędź `edge`, Silkscreen 16.
+static func text_chip(text: String, edge: Color = Pal.INK, color: Variant = Pal.BONE) -> PanelContainer:
+	var c := box(Pal.VOID, 2, Vector4(10, 4, 10, 4), edge)
+	c.add_child(UiBits.label(text, &"LabelLabel", color))
+	return c
+
+
+## Budowa Maszyny z akcji `build_machine` z available_actions (Warsztat, MASZYNY): tylko `GameAPI.decide`.
+## Zwraca, czy się udało.
+static func build_machine(a: Dictionary) -> bool:
+	if a.is_empty():
+		return false
+	var r := GameAPI.decide({"id": "build_machine", "params": a.get("params", {})})
+	return bool(r.get("ok", false))
+
+
 # --- v3 (G6) – ilustracje tuszem --------------------------------------------------------------------------------
 # Rozmiar na ekranie i filtr z UiAssets (display_scale / filter z data/assets.json); skala pixel artu `pixel_scale`
 # przeliczana przez UiAssets względem dawnej skali (`_old_scale` – np. rysunek tuszem ×3 na Stole, ×2 na karcie

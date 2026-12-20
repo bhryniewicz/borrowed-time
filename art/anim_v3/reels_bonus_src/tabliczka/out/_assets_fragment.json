@@ -1,0 +1,2643 @@
+[
+  {
+    "id": "reel_plaque_plate_narrow_in",
+    "file": "assets/anim/reels_plaque/plate_narrow_in.png",
+    "category": "Animacje",
+    "size": [
+      112,
+      80
+    ],
+    "anchor": [
+      56,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 18,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 6,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_plaque/reels_plaque.tres",
+    "animations": [
+      "plate_narrow_in"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        221
+      ],
+      "screen": [
+        1660,
+        221
+      ]
+    },
+    "layer": "plaque",
+    "text_rects": {
+      "line": [
+        21,
+        17,
+        70,
+        13
+      ]
+    },
+    "chain_anchors": [
+      [
+        31,
+        0
+      ],
+      [
+        80,
+        0
+      ]
+    ],
+    "plate_rect": [
+      14,
+      11,
+      84,
+      25
+    ],
+    "plate_offset": [
+      [
+        0,
+        -52
+      ],
+      [
+        0,
+        -49
+      ],
+      [
+        0,
+        -42
+      ],
+      [
+        0,
+        -29
+      ],
+      [
+        0,
+        -14
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        -1,
+        -1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "text_from": 5,
+    "next": "plate_narrow_loop",
+    "status": "placeholder",
+    "source": "v3: szkic tabliczki wygranej na maszynie bonusowej 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/tabliczka/README.md",
+    "note": "wejście: tabliczka opada spod nadproża (klatki 0–5), kl. 6 = brzdęk napiętych łańcuchów (hit: iskry przy uchach, krople, obręcz zapala się kością), odbicie kl. 7–11, spoczynek od kl. 11. Zaczepy, prostokąty tekstu i oś czasu: README tabliczka. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_plaque_plate_narrow_loop",
+    "file": "assets/anim/reels_plaque/plate_narrow_loop.png",
+    "category": "Animacje",
+    "size": [
+      112,
+      80
+    ],
+    "anchor": [
+      56,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 24,
+    "fps": 12,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_plaque/reels_plaque.tres",
+    "animations": [
+      "plate_narrow_loop"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        221
+      ],
+      "screen": [
+        1660,
+        221
+      ]
+    },
+    "layer": "plaque",
+    "text_rects": {
+      "line": [
+        21,
+        17,
+        70,
+        13
+      ]
+    },
+    "chain_anchors": [
+      [
+        31,
+        0
+      ],
+      [
+        80,
+        0
+      ]
+    ],
+    "plate_rect": [
+      14,
+      11,
+      84,
+      25
+    ],
+    "plate_offset": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic tabliczki wygranej na maszynie bonusowej 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/tabliczka/README.md",
+    "note": "pętla 2,0 s: kołysanie ±1 lp (tekst przesuwać o plate_offset), krew kapie z dwóch zgrubień dolnej krawędzi, błysk kropli po zaciekach spod uszu, nity żarzą się falą; klatka 0 = stan „ogranicz ruch”. Zaczepy, prostokąty tekstu i oś czasu: README tabliczka. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_plaque_plate_narrow_out",
+    "file": "assets/anim/reels_plaque/plate_narrow_out.png",
+    "category": "Animacje",
+    "size": [
+      112,
+      80
+    ],
+    "anchor": [
+      56,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 24,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 0,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_plaque/reels_plaque.tres",
+    "animations": [
+      "plate_narrow_out"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        221
+      ],
+      "screen": [
+        1660,
+        221
+      ]
+    },
+    "layer": "plaque",
+    "text_rects": {
+      "line": [
+        21,
+        17,
+        70,
+        13
+      ]
+    },
+    "chain_anchors": [
+      [
+        31,
+        0
+      ],
+      [
+        80,
+        0
+      ]
+    ],
+    "plate_rect": [
+      14,
+      11,
+      84,
+      25
+    ],
+    "plate_offset": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        15
+      ],
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "text_hide": 7,
+    "status": "placeholder",
+    "source": "v3: szkic tabliczki wygranej na maszynie bonusowej 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/tabliczka/README.md",
+    "note": "wyjście: kl. 0 = łańcuchy pękają (hit: iskry), tabliczka spada (kl. 2–6), pęka (kl. 4–6), od kl. 7 rozpada się na odłamki, które ciemnieją i rozsypują się w pył; kikuty łańcuchów chowają się w nadprożu; tekst chować od text_hide. Zaczepy, prostokąty tekstu i oś czasu: README tabliczka. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_plaque_flash_narrow",
+    "file": "assets/anim/reels_plaque/flash_narrow.png",
+    "category": "Animacje",
+    "size": [
+      112,
+      80
+    ],
+    "anchor": [
+      56,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 10,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 0,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_plaque/reels_plaque.tres",
+    "animations": [
+      "flash_narrow"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        221
+      ],
+      "screen": [
+        1660,
+        221
+      ]
+    },
+    "layer": "plaque_fx",
+    "text_rects": {
+      "line": [
+        21,
+        17,
+        70,
+        13
+      ]
+    },
+    "chain_anchors": [
+      [
+        31,
+        0
+      ],
+      [
+        80,
+        0
+      ]
+    ],
+    "plate_rect": [
+      14,
+      11,
+      84,
+      25
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic tabliczki wygranej na maszynie bonusowej 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/tabliczka/README.md",
+    "note": "błysk końca liczenia (nakładka NAD tekstem): kl. 0–1 obręcz i nity zapalają się kością, kl. 2–9 ukośny połysk przejeżdża przez płytę; przesuwać razem z plate_offset bieżącej klatki pętli. Zaczepy, prostokąty tekstu i oś czasu: README tabliczka. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_plaque_plate_wide_in",
+    "file": "assets/anim/reels_plaque/plate_wide_in.png",
+    "category": "Animacje",
+    "size": [
+      164,
+      96
+    ],
+    "anchor": [
+      82,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 18,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 6,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_plaque/reels_plaque.tres",
+    "animations": [
+      "plate_wide_in"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        221
+      ],
+      "screen": [
+        1660,
+        221
+      ]
+    },
+    "layer": "plaque",
+    "text_rects": {
+      "title": [
+        22,
+        16,
+        120,
+        14
+      ],
+      "line": [
+        22,
+        33,
+        120,
+        13
+      ]
+    },
+    "chain_anchors": [
+      [
+        41,
+        0
+      ],
+      [
+        122,
+        0
+      ]
+    ],
+    "plate_rect": [
+      14,
+      11,
+      136,
+      41
+    ],
+    "plate_offset": [
+      [
+        0,
+        -68
+      ],
+      [
+        0,
+        -65
+      ],
+      [
+        0,
+        -54
+      ],
+      [
+        0,
+        -38
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        -1,
+        -1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "text_from": 5,
+    "next": "plate_wide_loop",
+    "status": "placeholder",
+    "source": "v3: szkic tabliczki wygranej na maszynie bonusowej 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/tabliczka/README.md",
+    "note": "wejście: tabliczka opada spod nadproża (klatki 0–5), kl. 6 = brzdęk napiętych łańcuchów (hit: iskry przy uchach, krople, obręcz zapala się kością), odbicie kl. 7–11, spoczynek od kl. 11. Zaczepy, prostokąty tekstu i oś czasu: README tabliczka. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_plaque_plate_wide_loop",
+    "file": "assets/anim/reels_plaque/plate_wide_loop.png",
+    "category": "Animacje",
+    "size": [
+      164,
+      96
+    ],
+    "anchor": [
+      82,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 24,
+    "fps": 12,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_plaque/reels_plaque.tres",
+    "animations": [
+      "plate_wide_loop"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        221
+      ],
+      "screen": [
+        1660,
+        221
+      ]
+    },
+    "layer": "plaque",
+    "text_rects": {
+      "title": [
+        22,
+        16,
+        120,
+        14
+      ],
+      "line": [
+        22,
+        33,
+        120,
+        13
+      ]
+    },
+    "chain_anchors": [
+      [
+        41,
+        0
+      ],
+      [
+        122,
+        0
+      ]
+    ],
+    "plate_rect": [
+      14,
+      11,
+      136,
+      41
+    ],
+    "plate_offset": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic tabliczki wygranej na maszynie bonusowej 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/tabliczka/README.md",
+    "note": "pętla 2,0 s: kołysanie ±1 lp (tekst przesuwać o plate_offset), krew kapie z dwóch zgrubień dolnej krawędzi, błysk kropli po zaciekach spod uszu, nity żarzą się falą; klatka 0 = stan „ogranicz ruch”. Zaczepy, prostokąty tekstu i oś czasu: README tabliczka. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_plaque_plate_wide_out",
+    "file": "assets/anim/reels_plaque/plate_wide_out.png",
+    "category": "Animacje",
+    "size": [
+      164,
+      96
+    ],
+    "anchor": [
+      82,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 24,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 0,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_plaque/reels_plaque.tres",
+    "animations": [
+      "plate_wide_out"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        221
+      ],
+      "screen": [
+        1660,
+        221
+      ]
+    },
+    "layer": "plaque",
+    "text_rects": {
+      "title": [
+        22,
+        16,
+        120,
+        14
+      ],
+      "line": [
+        22,
+        33,
+        120,
+        13
+      ]
+    },
+    "chain_anchors": [
+      [
+        41,
+        0
+      ],
+      [
+        122,
+        0
+      ]
+    ],
+    "plate_rect": [
+      14,
+      11,
+      136,
+      41
+    ],
+    "plate_offset": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        15
+      ],
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "text_hide": 7,
+    "status": "placeholder",
+    "source": "v3: szkic tabliczki wygranej na maszynie bonusowej 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/tabliczka/README.md",
+    "note": "wyjście: kl. 0 = łańcuchy pękają (hit: iskry), tabliczka spada (kl. 2–6), pęka (kl. 4–6), od kl. 7 rozpada się na odłamki, które ciemnieją i rozsypują się w pył; kikuty łańcuchów chowają się w nadprożu; tekst chować od text_hide. Zaczepy, prostokąty tekstu i oś czasu: README tabliczka. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_plaque_flash_wide",
+    "file": "assets/anim/reels_plaque/flash_wide.png",
+    "category": "Animacje",
+    "size": [
+      164,
+      96
+    ],
+    "anchor": [
+      82,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 10,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 0,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_plaque/reels_plaque.tres",
+    "animations": [
+      "flash_wide"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        221
+      ],
+      "screen": [
+        1660,
+        221
+      ]
+    },
+    "layer": "plaque_fx",
+    "text_rects": {
+      "title": [
+        22,
+        16,
+        120,
+        14
+      ],
+      "line": [
+        22,
+        33,
+        120,
+        13
+      ]
+    },
+    "chain_anchors": [
+      [
+        41,
+        0
+      ],
+      [
+        122,
+        0
+      ]
+    ],
+    "plate_rect": [
+      14,
+      11,
+      136,
+      41
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic tabliczki wygranej na maszynie bonusowej 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/tabliczka/README.md",
+    "note": "błysk końca liczenia (nakładka NAD tekstem): kl. 0–1 obręcz i nity zapalają się kością, kl. 2–9 ukośny połysk przejeżdża przez płytę; przesuwać razem z plate_offset bieżącej klatki pętli. Zaczepy, prostokąty tekstu i oś czasu: README tabliczka. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_plaque_plate_triple_in",
+    "file": "assets/anim/reels_plaque/plate_triple_in.png",
+    "category": "Animacje",
+    "size": [
+      182,
+      99
+    ],
+    "anchor": [
+      91,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 18,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 6,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_plaque/reels_plaque.tres",
+    "animations": [
+      "plate_triple_in"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        221
+      ],
+      "screen": [
+        1660,
+        221
+      ]
+    },
+    "layer": "plaque",
+    "text_rects": {
+      "title": [
+        31,
+        18,
+        120,
+        14
+      ],
+      "line": [
+        31,
+        35,
+        120,
+        13
+      ]
+    },
+    "chain_anchors": [
+      [
+        48,
+        0
+      ],
+      [
+        133,
+        0
+      ]
+    ],
+    "plate_rect": [
+      19,
+      12,
+      144,
+      43
+    ],
+    "plate_offset": [
+      [
+        0,
+        -71
+      ],
+      [
+        0,
+        -67
+      ],
+      [
+        0,
+        -57
+      ],
+      [
+        0,
+        -40
+      ],
+      [
+        0,
+        -18
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        -1,
+        -1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "text_from": 5,
+    "next": "plate_triple_loop",
+    "status": "placeholder",
+    "source": "v3: szkic tabliczki wygranej na maszynie bonusowej 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/tabliczka/README.md",
+    "note": "wejście: tabliczka opada spod nadproża (klatki 0–5), kl. 6 = brzdęk napiętych łańcuchów (hit: iskry przy uchach, krople, obręcz zapala się kością), odbicie kl. 7–11, spoczynek od kl. 11. Zaczepy, prostokąty tekstu i oś czasu: README tabliczka. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_plaque_plate_triple_loop",
+    "file": "assets/anim/reels_plaque/plate_triple_loop.png",
+    "category": "Animacje",
+    "size": [
+      182,
+      99
+    ],
+    "anchor": [
+      91,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 24,
+    "fps": 12,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_plaque/reels_plaque.tres",
+    "animations": [
+      "plate_triple_loop"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        221
+      ],
+      "screen": [
+        1660,
+        221
+      ]
+    },
+    "layer": "plaque",
+    "text_rects": {
+      "title": [
+        31,
+        18,
+        120,
+        14
+      ],
+      "line": [
+        31,
+        35,
+        120,
+        13
+      ]
+    },
+    "chain_anchors": [
+      [
+        48,
+        0
+      ],
+      [
+        133,
+        0
+      ]
+    ],
+    "plate_rect": [
+      19,
+      12,
+      144,
+      43
+    ],
+    "plate_offset": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic tabliczki wygranej na maszynie bonusowej 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/tabliczka/README.md",
+    "note": "pętla 2,0 s: kołysanie ±1 lp (tekst przesuwać o plate_offset), krew kapie z dwóch zgrubień dolnej krawędzi, błysk kropli po zaciekach spod uszu, nity żarzą się falą; klatka 0 = stan „ogranicz ruch”. Zaczepy, prostokąty tekstu i oś czasu: README tabliczka. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_plaque_plate_triple_out",
+    "file": "assets/anim/reels_plaque/plate_triple_out.png",
+    "category": "Animacje",
+    "size": [
+      182,
+      99
+    ],
+    "anchor": [
+      91,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 24,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 0,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_plaque/reels_plaque.tres",
+    "animations": [
+      "plate_triple_out"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        221
+      ],
+      "screen": [
+        1660,
+        221
+      ]
+    },
+    "layer": "plaque",
+    "text_rects": {
+      "title": [
+        31,
+        18,
+        120,
+        14
+      ],
+      "line": [
+        31,
+        35,
+        120,
+        13
+      ]
+    },
+    "chain_anchors": [
+      [
+        48,
+        0
+      ],
+      [
+        133,
+        0
+      ]
+    ],
+    "plate_rect": [
+      19,
+      12,
+      144,
+      43
+    ],
+    "plate_offset": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        15
+      ],
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "text_hide": 7,
+    "status": "placeholder",
+    "source": "v3: szkic tabliczki wygranej na maszynie bonusowej 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/tabliczka/README.md",
+    "note": "wyjście: kl. 0 = łańcuchy pękają (hit: iskry), tabliczka spada (kl. 2–6), pęka (kl. 4–6), od kl. 7 rozpada się na odłamki, które ciemnieją i rozsypują się w pył; kikuty łańcuchów chowają się w nadprożu; tekst chować od text_hide. Zaczepy, prostokąty tekstu i oś czasu: README tabliczka. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_plaque_flash_triple",
+    "file": "assets/anim/reels_plaque/flash_triple.png",
+    "category": "Animacje",
+    "size": [
+      182,
+      99
+    ],
+    "anchor": [
+      91,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 10,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 0,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_plaque/reels_plaque.tres",
+    "animations": [
+      "flash_triple"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        221
+      ],
+      "screen": [
+        1660,
+        221
+      ]
+    },
+    "layer": "plaque_fx",
+    "text_rects": {
+      "title": [
+        31,
+        18,
+        120,
+        14
+      ],
+      "line": [
+        31,
+        35,
+        120,
+        13
+      ]
+    },
+    "chain_anchors": [
+      [
+        48,
+        0
+      ],
+      [
+        133,
+        0
+      ]
+    ],
+    "plate_rect": [
+      19,
+      12,
+      144,
+      43
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic tabliczki wygranej na maszynie bonusowej 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/tabliczka/README.md",
+    "note": "błysk końca liczenia (nakładka NAD tekstem): kl. 0–1 obręcz i nity zapalają się kością, kl. 2–9 ukośny połysk przejeżdża przez płytę; przesuwać razem z plate_offset bieżącej klatki pętli. Zaczepy, prostokąty tekstu i oś czasu: README tabliczka. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_plaque_plate_jackpot_in",
+    "file": "assets/anim/reels_plaque/plate_jackpot_in.png",
+    "category": "Animacje",
+    "size": [
+      190,
+      104
+    ],
+    "anchor": [
+      95,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 18,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 6,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_plaque/reels_plaque.tres",
+    "animations": [
+      "plate_jackpot_in"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        221
+      ],
+      "screen": [
+        1660,
+        221
+      ]
+    },
+    "layer": "plaque",
+    "text_rects": {
+      "title": [
+        35,
+        22,
+        120,
+        14
+      ],
+      "line": [
+        35,
+        39,
+        120,
+        13
+      ]
+    },
+    "chain_anchors": [
+      [
+        49,
+        0
+      ],
+      [
+        140,
+        0
+      ]
+    ],
+    "plate_rect": [
+      19,
+      15,
+      152,
+      45
+    ],
+    "plate_offset": [
+      [
+        0,
+        -76
+      ],
+      [
+        0,
+        -72
+      ],
+      [
+        0,
+        -61
+      ],
+      [
+        0,
+        -43
+      ],
+      [
+        0,
+        -20
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        -1,
+        -1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "text_from": 5,
+    "next": "plate_jackpot_loop",
+    "status": "placeholder",
+    "source": "v3: szkic tabliczki wygranej na maszynie bonusowej 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/tabliczka/README.md",
+    "note": "wejście: tabliczka opada spod nadproża (klatki 0–5), kl. 6 = brzdęk napiętych łańcuchów (hit: iskry przy uchach, krople, obręcz zapala się kością), odbicie kl. 7–11, spoczynek od kl. 11. Zaczepy, prostokąty tekstu i oś czasu: README tabliczka. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_plaque_plate_jackpot_loop",
+    "file": "assets/anim/reels_plaque/plate_jackpot_loop.png",
+    "category": "Animacje",
+    "size": [
+      190,
+      104
+    ],
+    "anchor": [
+      95,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 24,
+    "fps": 12,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_plaque/reels_plaque.tres",
+    "animations": [
+      "plate_jackpot_loop"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        221
+      ],
+      "screen": [
+        1660,
+        221
+      ]
+    },
+    "layer": "plaque",
+    "text_rects": {
+      "title": [
+        35,
+        22,
+        120,
+        14
+      ],
+      "line": [
+        35,
+        39,
+        120,
+        13
+      ]
+    },
+    "chain_anchors": [
+      [
+        49,
+        0
+      ],
+      [
+        140,
+        0
+      ]
+    ],
+    "plate_rect": [
+      19,
+      15,
+      152,
+      45
+    ],
+    "plate_offset": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic tabliczki wygranej na maszynie bonusowej 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/tabliczka/README.md",
+    "note": "pętla 2,0 s: kołysanie ±1 lp (tekst przesuwać o plate_offset), krew kapie z dwóch zgrubień dolnej krawędzi, błysk kropli po zaciekach spod uszu, nity żarzą się falą, oczy czaszki-zwieńczenia rozbłyskują; klatka 0 = stan „ogranicz ruch”. Zaczepy, prostokąty tekstu i oś czasu: README tabliczka. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_plaque_plate_jackpot_out",
+    "file": "assets/anim/reels_plaque/plate_jackpot_out.png",
+    "category": "Animacje",
+    "size": [
+      190,
+      104
+    ],
+    "anchor": [
+      95,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 24,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 0,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_plaque/reels_plaque.tres",
+    "animations": [
+      "plate_jackpot_out"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        221
+      ],
+      "screen": [
+        1660,
+        221
+      ]
+    },
+    "layer": "plaque",
+    "text_rects": {
+      "title": [
+        35,
+        22,
+        120,
+        14
+      ],
+      "line": [
+        35,
+        39,
+        120,
+        13
+      ]
+    },
+    "chain_anchors": [
+      [
+        49,
+        0
+      ],
+      [
+        140,
+        0
+      ]
+    ],
+    "plate_rect": [
+      19,
+      15,
+      152,
+      45
+    ],
+    "plate_offset": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        15
+      ],
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "text_hide": 7,
+    "status": "placeholder",
+    "source": "v3: szkic tabliczki wygranej na maszynie bonusowej 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/tabliczka/README.md",
+    "note": "wyjście: kl. 0 = łańcuchy pękają (hit: iskry), tabliczka spada (kl. 2–6), pęka (kl. 4–6), od kl. 7 rozpada się na odłamki, które ciemnieją i rozsypują się w pył; kikuty łańcuchów chowają się w nadprożu; tekst chować od text_hide. Zaczepy, prostokąty tekstu i oś czasu: README tabliczka. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_plaque_flash_jackpot",
+    "file": "assets/anim/reels_plaque/flash_jackpot.png",
+    "category": "Animacje",
+    "size": [
+      190,
+      104
+    ],
+    "anchor": [
+      95,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 10,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 0,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_plaque/reels_plaque.tres",
+    "animations": [
+      "flash_jackpot"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        221
+      ],
+      "screen": [
+        1660,
+        221
+      ]
+    },
+    "layer": "plaque_fx",
+    "text_rects": {
+      "title": [
+        35,
+        22,
+        120,
+        14
+      ],
+      "line": [
+        35,
+        39,
+        120,
+        13
+      ]
+    },
+    "chain_anchors": [
+      [
+        49,
+        0
+      ],
+      [
+        140,
+        0
+      ]
+    ],
+    "plate_rect": [
+      19,
+      15,
+      152,
+      45
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic tabliczki wygranej na maszynie bonusowej 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/tabliczka/README.md",
+    "note": "błysk końca liczenia (nakładka NAD tekstem): kl. 0–1 obręcz i nity zapalają się kością, kl. 2–9 ukośny połysk przejeżdża przez płytę; przesuwać razem z plate_offset bieżącej klatki pętli. Zaczepy, prostokąty tekstu i oś czasu: README tabliczka. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_plaque_glyph_pop",
+    "file": "assets/anim/reels_plaque/glyph_pop.png",
+    "category": "Animacje",
+    "size": [
+      20,
+      20
+    ],
+    "anchor": [
+      10,
+      10
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 7,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 0,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_plaque/reels_plaque.tres",
+    "animations": [
+      "glyph_pop"
+    ],
+    "place": {
+      "space": "glyph",
+      "pos": "środek rdzenia zmienionej cyfry"
+    },
+    "layer": "plaque_fx",
+    "status": "placeholder",
+    "source": "v3: szkic tabliczki wygranej na maszynie bonusowej 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/tabliczka/README.md",
+    "note": "iskry przy zmianie cyfry w trakcie liczenia (nakładka nad glifem; glif przez 2 tiki z wiersza hot). Zaczepy, prostokąty tekstu i oś czasu: README tabliczka. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_plaque_title_triple_pl",
+    "file": "assets/anim/reels_plaque/title_triple_pl.png",
+    "category": "Animacje",
+    "size": [
+      120,
+      14
+    ],
+    "anchor": [
+      60,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 2,
+    "fps": 2.5,
+    "loop": true,
+    "durations": [
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_plaque/reels_plaque_pl.tres",
+    "animations": [
+      "title_triple"
+    ],
+    "place": {
+      "space": "plaque",
+      "pos": "lewy-górny róg prostokąta title (+ plate_offset)"
+    },
+    "layer": "plaque_text",
+    "lang": "pl",
+    "ink_w": 50,
+    "status": "placeholder",
+    "source": "v3: szkic tabliczki wygranej na maszynie bonusowej 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/tabliczka/README.md",
+    "note": "tytuł na tabliczce trójki: kl. 0 zwykły, kl. 1 zapalony (mruganie co 0,4 s); 120×14 lp = prostokąt title; „ogranicz ruch”: kl. 0. Zaczepy, prostokąty tekstu i oś czasu: README tabliczka. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_plaque_title_triple_en",
+    "file": "assets/anim/reels_plaque/title_triple_en.png",
+    "category": "Animacje",
+    "size": [
+      120,
+      14
+    ],
+    "anchor": [
+      60,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 2,
+    "fps": 2.5,
+    "loop": true,
+    "durations": [
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_plaque/reels_plaque_en.tres",
+    "animations": [
+      "title_triple"
+    ],
+    "place": {
+      "space": "plaque",
+      "pos": "lewy-górny róg prostokąta title (+ plate_offset)"
+    },
+    "layer": "plaque_text",
+    "lang": "en",
+    "ink_w": 46,
+    "status": "placeholder",
+    "source": "v3: szkic tabliczki wygranej na maszynie bonusowej 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/tabliczka/README.md",
+    "note": "tytuł na tabliczce trójki: kl. 0 zwykły, kl. 1 zapalony (mruganie co 0,4 s); 120×14 lp = prostokąt title; „ogranicz ruch”: kl. 0. Zaczepy, prostokąty tekstu i oś czasu: README tabliczka. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_plaque_title_jackpot_pl",
+    "file": "assets/anim/reels_plaque/title_jackpot_pl.png",
+    "category": "Animacje",
+    "size": [
+      120,
+      14
+    ],
+    "anchor": [
+      60,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 2,
+    "fps": 2.5,
+    "loop": true,
+    "durations": [
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_plaque/reels_plaque_pl.tres",
+    "animations": [
+      "title_jackpot"
+    ],
+    "place": {
+      "space": "plaque",
+      "pos": "lewy-górny róg prostokąta title (+ plate_offset)"
+    },
+    "layer": "plaque_text",
+    "lang": "pl",
+    "ink_w": 66,
+    "status": "placeholder",
+    "source": "v3: szkic tabliczki wygranej na maszynie bonusowej 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/tabliczka/README.md",
+    "note": "tytuł na tabliczce jackpotu: kl. 0 zwykły, kl. 1 zapalony (mruganie co 0,4 s); 120×14 lp = prostokąt title; „ogranicz ruch”: kl. 0. Zaczepy, prostokąty tekstu i oś czasu: README tabliczka. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_plaque_title_jackpot_en",
+    "file": "assets/anim/reels_plaque/title_jackpot_en.png",
+    "category": "Animacje",
+    "size": [
+      120,
+      14
+    ],
+    "anchor": [
+      60,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 2,
+    "fps": 2.5,
+    "loop": true,
+    "durations": [
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_plaque/reels_plaque_en.tres",
+    "animations": [
+      "title_jackpot"
+    ],
+    "place": {
+      "space": "plaque",
+      "pos": "lewy-górny róg prostokąta title (+ plate_offset)"
+    },
+    "layer": "plaque_text",
+    "lang": "en",
+    "ink_w": 66,
+    "status": "placeholder",
+    "source": "v3: szkic tabliczki wygranej na maszynie bonusowej 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/tabliczka/README.md",
+    "note": "tytuł na tabliczce jackpotu: kl. 0 zwykły, kl. 1 zapalony (mruganie co 0,4 s); 120×14 lp = prostokąt title; „ogranicz ruch”: kl. 0. Zaczepy, prostokąty tekstu i oś czasu: README tabliczka. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_plaque_glyphs",
+    "file": "assets/anim/reels_plaque/glyphs.png",
+    "category": "Animacje",
+    "size": [
+      272,
+      48
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "plaque",
+      "pos": "prostokąt line/title (+ plate_offset)"
+    },
+    "layer": "plaque_text",
+    "cell": [
+      16,
+      16
+    ],
+    "baseline": 12,
+    "rows": {
+      "bone": 0,
+      "blood": 1,
+      "hot": 2
+    },
+    "glyphs": {
+      "0": {
+        "col": 0,
+        "advance": 7,
+        "ink_w": 8
+      },
+      "1": {
+        "col": 1,
+        "advance": 7,
+        "ink_w": 8
+      },
+      "2": {
+        "col": 2,
+        "advance": 7,
+        "ink_w": 8
+      },
+      "3": {
+        "col": 3,
+        "advance": 7,
+        "ink_w": 8
+      },
+      "4": {
+        "col": 4,
+        "advance": 7,
+        "ink_w": 8
+      },
+      "5": {
+        "col": 5,
+        "advance": 7,
+        "ink_w": 8
+      },
+      "6": {
+        "col": 6,
+        "advance": 7,
+        "ink_w": 8
+      },
+      "7": {
+        "col": 7,
+        "advance": 7,
+        "ink_w": 8
+      },
+      "8": {
+        "col": 8,
+        "advance": 7,
+        "ink_w": 8
+      },
+      "9": {
+        "col": 9,
+        "advance": 7,
+        "ink_w": 8
+      },
+      "+": {
+        "col": 10,
+        "advance": 7,
+        "ink_w": 8
+      },
+      "×": {
+        "col": 11,
+        "advance": 7,
+        "ink_w": 8
+      },
+      ":": {
+        "col": 12,
+        "advance": 3,
+        "ink_w": 4
+      },
+      "blood": {
+        "col": 13,
+        "advance": 12,
+        "ink_w": 13
+      },
+      "souls": {
+        "col": 14,
+        "advance": 12,
+        "ink_w": 13
+      },
+      "sand": {
+        "col": 15,
+        "advance": 12,
+        "ink_w": 13
+      },
+      "schematic": {
+        "col": 16,
+        "advance": 12,
+        "ink_w": 13
+      }
+    },
+    "space_advance": 4,
+    "status": "placeholder",
+    "source": "v3: szkic tabliczki wygranej na maszynie bonusowej 17.12.2026; art/anim_v3/reels_bonus_src/tabliczka/README.md",
+    "note": "arkusz glifów: komórki 16x16 lp, wiersze bone/blood/hot, linia bazowa y=12 w komórce; glif rysować w (pen_x - 1, baseline - 12), przesuwać pióro o advance. README tabliczka."
+  }
+]

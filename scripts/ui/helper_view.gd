@@ -28,6 +28,8 @@ const SIZE := Vector2(64, 96)
 const FIG_H := {&"executioner": 104.0, &"confessor": 95.0}
 const FIG_H_DEFAULT := 104.0
 const PLAQUE_GAP := 6
+## Sprzątanie ekranu (autor 19.12.2026): bez plakietek stanu `WAITING` / `UNPAID` nad pomocnikiem (true przywraca).
+const SHOW_STATUS := false
 const FLASH := preload("res://shaders/sprite_flash.gdshader")
 ## Akcja klasy przy Maszynie i wynik Próby, na którym ją gra.
 const ACTION := {&"executioner": &"execute", &"confessor": &"spare"}
@@ -89,8 +91,8 @@ func sync(h: Dictionary) -> void:
 		_cls = cls
 		_apply()
 	_sprite.tooltip_text = SurvivorBits.class_name_text(cls)
-	var unpaid := bool(h.get("unpaid", false)) or str(h.get("reason", "")) == "unpaid"
-	var waiting := str(h.get("state", "")) == "waiting"
+	var unpaid := SHOW_STATUS and (bool(h.get("unpaid", false)) or str(h.get("reason", "")) == "unpaid")
+	var waiting := SHOW_STATUS and str(h.get("state", "")) == "waiting"
 	var key := "unpaid" if unpaid else ("waiting" if waiting else "")
 	key += "|" + TranslationServer.get_locale()
 	if key == _plaque_key:

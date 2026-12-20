@@ -1,0 +1,4919 @@
+[
+  {
+    "id": "reel_winfx_shout_1_blood_pl",
+    "file": "assets/anim/reels_winfx/shout/pl/1_blood.png",
+    "category": "Animacje",
+    "size": [
+      197,
+      66
+    ],
+    "anchor": [
+      98.5,
+      33.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "word": "CIACH!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „CIACH!” (poz. 1, blood): kość, obrys void + obwódka krwi. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_1_blood_pl_face",
+    "file": "assets/anim/reels_winfx/shout/pl/1_blood_face.png",
+    "category": "Animacje",
+    "size": [
+      197,
+      66
+    ],
+    "anchor": [
+      98.5,
+      33.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „CIACH!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_1_blood_en",
+    "file": "assets/anim/reels_winfx/shout/en/1_blood.png",
+    "category": "Animacje",
+    "size": [
+      190,
+      61
+    ],
+    "anchor": [
+      95.0,
+      30.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "word": "SLICE!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „SLICE!” (poz. 1, blood): kość, obrys void + obwódka krwi. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_1_blood_en_face",
+    "file": "assets/anim/reels_winfx/shout/en/1_blood_face.png",
+    "category": "Animacje",
+    "size": [
+      190,
+      61
+    ],
+    "anchor": [
+      95.0,
+      30.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „SLICE!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_1_souls_pl",
+    "file": "assets/anim/reels_winfx/shout/pl/1_souls.png",
+    "category": "Animacje",
+    "size": [
+      123,
+      67
+    ],
+    "anchor": [
+      61.5,
+      33.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "word": "JĘK",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „JĘK” (poz. 1, souls): kość, obrys void + obwódka zieleni łaski. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_1_souls_pl_face",
+    "file": "assets/anim/reels_winfx/shout/pl/1_souls_face.png",
+    "category": "Animacje",
+    "size": [
+      123,
+      67
+    ],
+    "anchor": [
+      61.5,
+      33.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „JĘK” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_1_souls_en",
+    "file": "assets/anim/reels_winfx/shout/en/1_souls.png",
+    "category": "Animacje",
+    "size": [
+      200,
+      67
+    ],
+    "anchor": [
+      100.0,
+      33.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "word": "GROAN",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „GROAN” (poz. 1, souls): kość, obrys void + obwódka zieleni łaski. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_1_souls_en_face",
+    "file": "assets/anim/reels_winfx/shout/en/1_souls_face.png",
+    "category": "Animacje",
+    "size": [
+      200,
+      67
+    ],
+    "anchor": [
+      100.0,
+      33.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „GROAN” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_1_sand_pl",
+    "file": "assets/anim/reels_winfx/shout/pl/1_sand.png",
+    "category": "Animacje",
+    "size": [
+      254,
+      67
+    ],
+    "anchor": [
+      127.0,
+      33.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "word": "ZIARNKO",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „ZIARNKO” (poz. 1, sand): kość, obrys void + obwódka krwi. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_1_sand_pl_face",
+    "file": "assets/anim/reels_winfx/shout/pl/1_sand_face.png",
+    "category": "Animacje",
+    "size": [
+      254,
+      67
+    ],
+    "anchor": [
+      127.0,
+      33.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „ZIARNKO” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_1_sand_en",
+    "file": "assets/anim/reels_winfx/shout/en/1_sand.png",
+    "category": "Animacje",
+    "size": [
+      238,
+      66
+    ],
+    "anchor": [
+      119.0,
+      33.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "word": "A GRAIN",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „A GRAIN” (poz. 1, sand): kość, obrys void + obwódka krwi. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_1_sand_en_face",
+    "file": "assets/anim/reels_winfx/shout/en/1_sand_face.png",
+    "category": "Animacje",
+    "size": [
+      238,
+      66
+    ],
+    "anchor": [
+      119.0,
+      33.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „A GRAIN” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_2_blood_pl",
+    "file": "assets/anim/reels_winfx/shout/pl/2_blood.png",
+    "category": "Animacje",
+    "size": [
+      285,
+      73
+    ],
+    "anchor": [
+      142.5,
+      36.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "word": "CHLUST!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „CHLUST!” (poz. 2, blood): kość, obrys void + obwódka krwi. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_2_blood_pl_face",
+    "file": "assets/anim/reels_winfx/shout/pl/2_blood_face.png",
+    "category": "Animacje",
+    "size": [
+      285,
+      73
+    ],
+    "anchor": [
+      142.5,
+      36.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „CHLUST!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_2_blood_en",
+    "file": "assets/anim/reels_winfx/shout/en/2_blood.png",
+    "category": "Animacje",
+    "size": [
+      207,
+      72
+    ],
+    "anchor": [
+      103.5,
+      36.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "word": "GUSH!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „GUSH!” (poz. 2, blood): kość, obrys void + obwódka krwi. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_2_blood_en_face",
+    "file": "assets/anim/reels_winfx/shout/en/2_blood_face.png",
+    "category": "Animacje",
+    "size": [
+      207,
+      72
+    ],
+    "anchor": [
+      103.5,
+      36.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „GUSH!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_2_souls_pl",
+    "file": "assets/anim/reels_winfx/shout/pl/2_souls.png",
+    "category": "Animacje",
+    "size": [
+      269,
+      75
+    ],
+    "anchor": [
+      134.5,
+      37.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "word": "LAMENT",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „LAMENT” (poz. 2, souls): kość, obrys void + obwódka zieleni łaski. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_2_souls_pl_face",
+    "file": "assets/anim/reels_winfx/shout/pl/2_souls_face.png",
+    "category": "Animacje",
+    "size": [
+      269,
+      75
+    ],
+    "anchor": [
+      134.5,
+      37.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „LAMENT” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_2_souls_en",
+    "file": "assets/anim/reels_winfx/shout/en/2_souls.png",
+    "category": "Animacje",
+    "size": [
+      269,
+      75
+    ],
+    "anchor": [
+      134.5,
+      37.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "word": "LAMENT",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „LAMENT” (poz. 2, souls): kość, obrys void + obwódka zieleni łaski. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_2_souls_en_face",
+    "file": "assets/anim/reels_winfx/shout/en/2_souls_face.png",
+    "category": "Animacje",
+    "size": [
+      269,
+      75
+    ],
+    "anchor": [
+      134.5,
+      37.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „LAMENT” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_2_sand_pl",
+    "file": "assets/anim/reels_winfx/shout/pl/2_sand.png",
+    "category": "Animacje",
+    "size": [
+      267,
+      76
+    ],
+    "anchor": [
+      133.5,
+      38.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "word": "ODDECH",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „ODDECH” (poz. 2, sand): kość, obrys void + obwódka krwi. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_2_sand_pl_face",
+    "file": "assets/anim/reels_winfx/shout/pl/2_sand_face.png",
+    "category": "Animacje",
+    "size": [
+      267,
+      76
+    ],
+    "anchor": [
+      133.5,
+      38.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „ODDECH” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_2_sand_en",
+    "file": "assets/anim/reels_winfx/shout/en/2_sand.png",
+    "category": "Animacje",
+    "size": [
+      343,
+      75
+    ],
+    "anchor": [
+      171.5,
+      37.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "word": "BREATHER",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „BREATHER” (poz. 2, sand): kość, obrys void + obwódka krwi. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_2_sand_en_face",
+    "file": "assets/anim/reels_winfx/shout/en/2_sand_face.png",
+    "category": "Animacje",
+    "size": [
+      343,
+      75
+    ],
+    "anchor": [
+      171.5,
+      37.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „BREATHER” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_3_blood_pl",
+    "file": "assets/anim/reels_winfx/shout/pl/3_blood.png",
+    "category": "Animacje",
+    "size": [
+      257,
+      109
+    ],
+    "anchor": [
+      128.5,
+      54.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "word": "RZEŹ!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „RZEŹ!” (poz. 3, blood): kość, obrys void + obwódka krwi. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_3_blood_pl_face",
+    "file": "assets/anim/reels_winfx/shout/pl/3_blood_face.png",
+    "category": "Animacje",
+    "size": [
+      257,
+      109
+    ],
+    "anchor": [
+      128.5,
+      54.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „RZEŹ!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_3_blood_en",
+    "file": "assets/anim/reels_winfx/shout/en/3_blood.png",
+    "category": "Animacje",
+    "size": [
+      412,
+      93
+    ],
+    "anchor": [
+      206.0,
+      46.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "word": "CARNAGE!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „CARNAGE!” (poz. 3, blood): kość, obrys void + obwódka krwi. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_3_blood_en_face",
+    "file": "assets/anim/reels_winfx/shout/en/3_blood_face.png",
+    "category": "Animacje",
+    "size": [
+      412,
+      93
+    ],
+    "anchor": [
+      206.0,
+      46.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „CARNAGE!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_3_souls_pl",
+    "file": "assets/anim/reels_winfx/shout/pl/3_souls.png",
+    "category": "Animacje",
+    "size": [
+      390,
+      96
+    ],
+    "anchor": [
+      195.0,
+      48.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "word": "SKOWYT!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „SKOWYT!” (poz. 3, souls): kość, obrys void + obwódka zieleni łaski. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_3_souls_pl_face",
+    "file": "assets/anim/reels_winfx/shout/pl/3_souls_face.png",
+    "category": "Animacje",
+    "size": [
+      390,
+      96
+    ],
+    "anchor": [
+      195.0,
+      48.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „SKOWYT!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_3_souls_en",
+    "file": "assets/anim/reels_winfx/shout/en/3_souls.png",
+    "category": "Animacje",
+    "size": [
+      278,
+      95
+    ],
+    "anchor": [
+      139.0,
+      47.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "word": "HOWL!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „HOWL!” (poz. 3, souls): kość, obrys void + obwódka zieleni łaski. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_3_souls_en_face",
+    "file": "assets/anim/reels_winfx/shout/en/3_souls_face.png",
+    "category": "Animacje",
+    "size": [
+      278,
+      95
+    ],
+    "anchor": [
+      139.0,
+      47.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „HOWL!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_3_sand_pl",
+    "file": "assets/anim/reels_winfx/shout/pl/3_sand.png",
+    "category": "Animacje",
+    "size": [
+      390,
+      96
+    ],
+    "anchor": [
+      195.0,
+      48.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "word": "ZWŁOKA!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „ZWŁOKA!” (poz. 3, sand): kość, obrys void + obwódka krwi. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_3_sand_pl_face",
+    "file": "assets/anim/reels_winfx/shout/pl/3_sand_face.png",
+    "category": "Animacje",
+    "size": [
+      390,
+      96
+    ],
+    "anchor": [
+      195.0,
+      48.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „ZWŁOKA!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_3_sand_en",
+    "file": "assets/anim/reels_winfx/shout/en/3_sand.png",
+    "category": "Animacje",
+    "size": [
+      428,
+      89
+    ],
+    "anchor": [
+      214.0,
+      44.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "word": "REPRIEVE!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „REPRIEVE!” (poz. 3, sand): kość, obrys void + obwódka krwi. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_3_sand_en_face",
+    "file": "assets/anim/reels_winfx/shout/en/3_sand_face.png",
+    "category": "Animacje",
+    "size": [
+      428,
+      89
+    ],
+    "anchor": [
+      214.0,
+      44.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „REPRIEVE!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_3_seal_pl",
+    "file": "assets/anim/reels_winfx/shout/pl/3_seal.png",
+    "category": "Animacje",
+    "size": [
+      210,
+      100
+    ],
+    "anchor": [
+      105.0,
+      50.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "word": "SĄD!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „SĄD!” (poz. 3, seal): kość, obrys void + obwódka krwi. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_3_seal_pl_face",
+    "file": "assets/anim/reels_winfx/shout/pl/3_seal_face.png",
+    "category": "Animacje",
+    "size": [
+      210,
+      100
+    ],
+    "anchor": [
+      105.0,
+      50.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „SĄD!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_3_seal_en",
+    "file": "assets/anim/reels_winfx/shout/en/3_seal.png",
+    "category": "Animacje",
+    "size": [
+      516,
+      91
+    ],
+    "anchor": [
+      258.0,
+      45.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "word": "JUDGEMENT!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „JUDGEMENT!” (poz. 3, seal): kość, obrys void + obwódka krwi. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_3_seal_en_face",
+    "file": "assets/anim/reels_winfx/shout/en/3_seal_face.png",
+    "category": "Animacje",
+    "size": [
+      516,
+      91
+    ],
+    "anchor": [
+      258.0,
+      45.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „JUDGEMENT!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_3_survivor_pl",
+    "file": "assets/anim/reels_winfx/shout/pl/3_survivor.png",
+    "category": "Animacje",
+    "size": [
+      412,
+      96
+    ],
+    "anchor": [
+      206.0,
+      48.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "word": "OCALONY!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „OCALONY!” (poz. 3, survivor): kość, obrys void + obwódka zieleni łaski. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_3_survivor_pl_face",
+    "file": "assets/anim/reels_winfx/shout/pl/3_survivor_face.png",
+    "category": "Animacje",
+    "size": [
+      412,
+      96
+    ],
+    "anchor": [
+      206.0,
+      48.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „OCALONY!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_3_survivor_en",
+    "file": "assets/anim/reels_winfx/shout/en/3_survivor.png",
+    "category": "Animacje",
+    "size": [
+      311,
+      93
+    ],
+    "anchor": [
+      155.5,
+      46.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "word": "SAVED!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „SAVED!” (poz. 3, survivor): kość, obrys void + obwódka zieleni łaski. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_3_survivor_en_face",
+    "file": "assets/anim/reels_winfx/shout/en/3_survivor_face.png",
+    "category": "Animacje",
+    "size": [
+      311,
+      93
+    ],
+    "anchor": [
+      155.5,
+      46.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „SAVED!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_4_blood_pl",
+    "file": "assets/anim/reels_winfx/shout/pl/4_blood.png",
+    "category": "Animacje",
+    "size": [
+      489,
+      106
+    ],
+    "anchor": [
+      244.5,
+      53.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "word": "MASAKRA!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „MASAKRA!” (poz. 4, blood): kość, obrys void + obwódka krwi. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_4_blood_pl_face",
+    "file": "assets/anim/reels_winfx/shout/pl/4_blood_face.png",
+    "category": "Animacje",
+    "size": [
+      489,
+      106
+    ],
+    "anchor": [
+      244.5,
+      53.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „MASAKRA!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_4_blood_en",
+    "file": "assets/anim/reels_winfx/shout/en/4_blood.png",
+    "category": "Animacje",
+    "size": [
+      540,
+      106
+    ],
+    "anchor": [
+      270.0,
+      53.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "word": "MASSACRE!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „MASSACRE!” (poz. 4, blood): kość, obrys void + obwódka krwi. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_4_blood_en_face",
+    "file": "assets/anim/reels_winfx/shout/en/4_blood_face.png",
+    "category": "Animacje",
+    "size": [
+      540,
+      106
+    ],
+    "anchor": [
+      270.0,
+      53.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „MASSACRE!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_4_souls_pl",
+    "file": "assets/anim/reels_winfx/shout/pl/4_souls.png",
+    "category": "Animacje",
+    "size": [
+      304,
+      114
+    ],
+    "anchor": [
+      152.0,
+      57.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "word": "MĘKA!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „MĘKA!” (poz. 4, souls): kość, obrys void + obwódka zieleni łaski. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_4_souls_pl_face",
+    "file": "assets/anim/reels_winfx/shout/pl/4_souls_face.png",
+    "category": "Animacje",
+    "size": [
+      304,
+      114
+    ],
+    "anchor": [
+      152.0,
+      57.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „MĘKA!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_4_souls_en",
+    "file": "assets/anim/reels_winfx/shout/en/4_souls.png",
+    "category": "Animacje",
+    "size": [
+      358,
+      108
+    ],
+    "anchor": [
+      179.0,
+      54.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "word": "AGONY!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „AGONY!” (poz. 4, souls): kość, obrys void + obwódka zieleni łaski. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_4_souls_en_face",
+    "file": "assets/anim/reels_winfx/shout/en/4_souls_face.png",
+    "category": "Animacje",
+    "size": [
+      358,
+      108
+    ],
+    "anchor": [
+      179.0,
+      54.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „AGONY!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_4_sand_pl",
+    "file": "assets/anim/reels_winfx/shout/pl/4_sand.png",
+    "category": "Animacje",
+    "size": [
+      307,
+      101
+    ],
+    "anchor": [
+      153.5,
+      50.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "word": "WIEKI!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „WIEKI!” (poz. 4, sand): kość, obrys void + obwódka krwi. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_4_sand_pl_face",
+    "file": "assets/anim/reels_winfx/shout/pl/4_sand_face.png",
+    "category": "Animacje",
+    "size": [
+      307,
+      101
+    ],
+    "anchor": [
+      153.5,
+      50.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „WIEKI!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_4_sand_en",
+    "file": "assets/anim/reels_winfx/shout/en/4_sand.png",
+    "category": "Animacje",
+    "size": [
+      291,
+      106
+    ],
+    "anchor": [
+      145.5,
+      53.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "word": "AGES!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „AGES!” (poz. 4, sand): kość, obrys void + obwódka krwi. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_4_sand_en_face",
+    "file": "assets/anim/reels_winfx/shout/en/4_sand_face.png",
+    "category": "Animacje",
+    "size": [
+      291,
+      106
+    ],
+    "anchor": [
+      145.5,
+      53.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „AGES!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_4_seal_pl",
+    "file": "assets/anim/reels_winfx/shout/pl/4_seal.png",
+    "category": "Animacje",
+    "size": [
+      383,
+      108
+    ],
+    "anchor": [
+      191.5,
+      54.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "word": "WYROK!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „WYROK!” (poz. 4, seal): kość, obrys void + obwódka krwi. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_4_seal_pl_face",
+    "file": "assets/anim/reels_winfx/shout/pl/4_seal_face.png",
+    "category": "Animacje",
+    "size": [
+      383,
+      108
+    ],
+    "anchor": [
+      191.5,
+      54.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „WYROK!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_4_seal_en",
+    "file": "assets/anim/reels_winfx/shout/en/4_seal.png",
+    "category": "Animacje",
+    "size": [
+      426,
+      103
+    ],
+    "anchor": [
+      213.0,
+      51.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "word": "VERDICT!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „VERDICT!” (poz. 4, seal): kość, obrys void + obwódka krwi. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_4_seal_en_face",
+    "file": "assets/anim/reels_winfx/shout/en/4_seal_face.png",
+    "category": "Animacje",
+    "size": [
+      426,
+      103
+    ],
+    "anchor": [
+      213.0,
+      51.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „VERDICT!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_4_survivor_pl",
+    "file": "assets/anim/reels_winfx/shout/pl/4_survivor.png",
+    "category": "Animacje",
+    "size": [
+      236,
+      96
+    ],
+    "anchor": [
+      118.0,
+      48.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "word": "CUD!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „CUD!” (poz. 4, survivor): kość, obrys void + obwódka zieleni łaski. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_4_survivor_pl_face",
+    "file": "assets/anim/reels_winfx/shout/pl/4_survivor_face.png",
+    "category": "Animacje",
+    "size": [
+      236,
+      96
+    ],
+    "anchor": [
+      118.0,
+      48.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „CUD!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_4_survivor_en",
+    "file": "assets/anim/reels_winfx/shout/en/4_survivor.png",
+    "category": "Animacje",
+    "size": [
+      441,
+      106
+    ],
+    "anchor": [
+      220.5,
+      53.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "word": "MIRACLE!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „MIRACLE!” (poz. 4, survivor): kość, obrys void + obwódka zieleni łaski. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_4_survivor_en_face",
+    "file": "assets/anim/reels_winfx/shout/en/4_survivor_face.png",
+    "category": "Animacje",
+    "size": [
+      441,
+      106
+    ],
+    "anchor": [
+      220.5,
+      53.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „MIRACLE!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_streak_blood_pl",
+    "file": "assets/anim/reels_winfx/shout/pl/streak_blood.png",
+    "category": "Animacje",
+    "size": [
+      223,
+      75
+    ],
+    "anchor": [
+      111.5,
+      37.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "word": "SERIA!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „SERIA!” (poz. streak, blood): kość, obrys void + obwódka krwi. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_streak_blood_pl_face",
+    "file": "assets/anim/reels_winfx/shout/pl/streak_blood_face.png",
+    "category": "Animacje",
+    "size": [
+      223,
+      75
+    ],
+    "anchor": [
+      111.5,
+      37.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „SERIA!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_streak_blood_en",
+    "file": "assets/anim/reels_winfx/shout/en/streak_blood.png",
+    "category": "Animacje",
+    "size": [
+      288,
+      75
+    ],
+    "anchor": [
+      144.0,
+      37.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "word": "STREAK!",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "okrzyk „STREAK!” (poz. streak, blood): kość, obrys void + obwódka krwi. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_shout_streak_blood_en_face",
+    "file": "assets/anim/reels_winfx/shout/en/streak_blood_face.png",
+    "category": "Animacje",
+    "size": [
+      288,
+      75
+    ],
+    "anchor": [
+      144.0,
+      37.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „STREAK!” (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_glyphs_s",
+    "file": "assets/anim/reels_winfx/glyphs_s.png",
+    "category": "Animacje",
+    "size": [
+      572,
+      46
+    ],
+    "anchor": [
+      0.0,
+      0.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": null,
+    "glyphs": {
+      "0": [
+        2,
+        2,
+        40,
+        42,
+        5.2,
+        33.9,
+        25.03
+      ],
+      "1": [
+        44,
+        2,
+        33,
+        42,
+        6.2,
+        33.9,
+        21.53
+      ],
+      "2": [
+        79,
+        2,
+        41,
+        42,
+        6.2,
+        33.9,
+        25.03
+      ],
+      "3": [
+        122,
+        2,
+        41,
+        42,
+        6.2,
+        33.9,
+        25.03
+      ],
+      "4": [
+        165,
+        2,
+        37,
+        42,
+        4.2,
+        33.9,
+        26.43
+      ],
+      "5": [
+        204,
+        2,
+        41,
+        42,
+        6.2,
+        33.9,
+        25.03
+      ],
+      "6": [
+        247,
+        2,
+        39,
+        42,
+        5.2,
+        33.9,
+        25.03
+      ],
+      "7": [
+        288,
+        2,
+        36,
+        42,
+        1.2,
+        33.9,
+        25.03
+      ],
+      "8": [
+        326,
+        2,
+        40,
+        42,
+        5.2,
+        33.9,
+        25.03
+      ],
+      "9": [
+        368,
+        2,
+        39,
+        42,
+        4.2,
+        33.9,
+        25.03
+      ],
+      "+": [
+        409,
+        2,
+        33,
+        32,
+        2.2,
+        28.9,
+        25.03
+      ],
+      "×": [
+        444,
+        2,
+        34,
+        32,
+        2.2,
+        28.9,
+        25.03
+      ],
+      ".": [
+        480,
+        2,
+        22,
+        21,
+        6.2,
+        12.9,
+        11.03
+      ],
+      "k": [
+        504,
+        2,
+        38,
+        42,
+        6.2,
+        33.9,
+        23.62
+      ],
+      ":": [
+        544,
+        2,
+        26,
+        36,
+        6.2,
+        27.9,
+        11.03
+      ]
+    },
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "glify małe (wersalik 28 px): cyfry, + × . k : – kość; pole glyphs: [x, y, w, h, ox, oy, adv]. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_glyphs_s_face",
+    "file": "assets/anim/reels_winfx/glyphs_s_face.png",
+    "category": "Animacje",
+    "size": [
+      572,
+      46
+    ],
+    "anchor": [
+      0.0,
+      0.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "bone",
+    "glyphs": {
+      "0": [
+        2,
+        2,
+        40,
+        42,
+        5.2,
+        33.9,
+        25.03
+      ],
+      "1": [
+        44,
+        2,
+        33,
+        42,
+        6.2,
+        33.9,
+        21.53
+      ],
+      "2": [
+        79,
+        2,
+        41,
+        42,
+        6.2,
+        33.9,
+        25.03
+      ],
+      "3": [
+        122,
+        2,
+        41,
+        42,
+        6.2,
+        33.9,
+        25.03
+      ],
+      "4": [
+        165,
+        2,
+        37,
+        42,
+        4.2,
+        33.9,
+        26.43
+      ],
+      "5": [
+        204,
+        2,
+        41,
+        42,
+        6.2,
+        33.9,
+        25.03
+      ],
+      "6": [
+        247,
+        2,
+        39,
+        42,
+        5.2,
+        33.9,
+        25.03
+      ],
+      "7": [
+        288,
+        2,
+        36,
+        42,
+        1.2,
+        33.9,
+        25.03
+      ],
+      "8": [
+        326,
+        2,
+        40,
+        42,
+        5.2,
+        33.9,
+        25.03
+      ],
+      "9": [
+        368,
+        2,
+        39,
+        42,
+        4.2,
+        33.9,
+        25.03
+      ],
+      "+": [
+        409,
+        2,
+        33,
+        32,
+        2.2,
+        28.9,
+        25.03
+      ],
+      "×": [
+        444,
+        2,
+        34,
+        32,
+        2.2,
+        28.9,
+        25.03
+      ],
+      ".": [
+        480,
+        2,
+        22,
+        21,
+        6.2,
+        12.9,
+        11.03
+      ],
+      "k": [
+        504,
+        2,
+        38,
+        42,
+        6.2,
+        33.9,
+        23.62
+      ],
+      ":": [
+        544,
+        2,
+        26,
+        36,
+        6.2,
+        27.9,
+        11.03
+      ]
+    },
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "glify małe (wersalik 28 px): cyfry, + × . k : – lico (rozżarzenie przy nabijaniu); prostokąty jak glyphs_s. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_glyphs_l",
+    "file": "assets/anim/reels_winfx/glyphs_l.png",
+    "category": "Animacje",
+    "size": [
+      1214,
+      96
+    ],
+    "anchor": [
+      0.0,
+      0.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": null,
+    "glyphs": {
+      "0": [
+        2,
+        2,
+        88,
+        92,
+        8.4,
+        76.55,
+        58.99
+      ],
+      "1": [
+        92,
+        2,
+        71,
+        92,
+        10.4,
+        76.55,
+        50.74
+      ],
+      "2": [
+        165,
+        2,
+        90,
+        92,
+        10.4,
+        76.55,
+        58.99
+      ],
+      "3": [
+        257,
+        2,
+        90,
+        92,
+        10.4,
+        76.55,
+        58.99
+      ],
+      "4": [
+        349,
+        2,
+        82,
+        92,
+        6.4,
+        76.55,
+        62.29
+      ],
+      "5": [
+        433,
+        2,
+        91,
+        92,
+        10.4,
+        76.55,
+        58.99
+      ],
+      "6": [
+        526,
+        2,
+        86,
+        92,
+        8.4,
+        76.55,
+        58.99
+      ],
+      "7": [
+        614,
+        2,
+        79,
+        92,
+        -1.6,
+        76.55,
+        58.99
+      ],
+      "8": [
+        695,
+        2,
+        88,
+        92,
+        8.4,
+        76.55,
+        58.99
+      ],
+      "9": [
+        785,
+        2,
+        87,
+        92,
+        7.4,
+        76.55,
+        58.99
+      ],
+      "+": [
+        874,
+        2,
+        72,
+        67,
+        0.4,
+        63.55,
+        58.99
+      ],
+      "×": [
+        948,
+        2,
+        76,
+        69,
+        2.4,
+        64.55,
+        58.99
+      ],
+      ".": [
+        1026,
+        2,
+        46,
+        42,
+        10.4,
+        26.55,
+        25.99
+      ],
+      "k": [
+        1074,
+        2,
+        82,
+        92,
+        10.4,
+        76.55,
+        55.69
+      ],
+      ":": [
+        1158,
+        2,
+        54,
+        77,
+        10.4,
+        61.55,
+        25.99
+      ]
+    },
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "glify duże (wersalik 66 px): cyfry, + × . k : – kość; pole glyphs: [x, y, w, h, ox, oy, adv]. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_glyphs_l_face",
+    "file": "assets/anim/reels_winfx/glyphs_l_face.png",
+    "category": "Animacje",
+    "size": [
+      1214,
+      96
+    ],
+    "anchor": [
+      0.0,
+      0.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "bone",
+    "glyphs": {
+      "0": [
+        2,
+        2,
+        88,
+        92,
+        8.4,
+        76.55,
+        58.99
+      ],
+      "1": [
+        92,
+        2,
+        71,
+        92,
+        10.4,
+        76.55,
+        50.74
+      ],
+      "2": [
+        165,
+        2,
+        90,
+        92,
+        10.4,
+        76.55,
+        58.99
+      ],
+      "3": [
+        257,
+        2,
+        90,
+        92,
+        10.4,
+        76.55,
+        58.99
+      ],
+      "4": [
+        349,
+        2,
+        82,
+        92,
+        6.4,
+        76.55,
+        62.29
+      ],
+      "5": [
+        433,
+        2,
+        91,
+        92,
+        10.4,
+        76.55,
+        58.99
+      ],
+      "6": [
+        526,
+        2,
+        86,
+        92,
+        8.4,
+        76.55,
+        58.99
+      ],
+      "7": [
+        614,
+        2,
+        79,
+        92,
+        -1.6,
+        76.55,
+        58.99
+      ],
+      "8": [
+        695,
+        2,
+        88,
+        92,
+        8.4,
+        76.55,
+        58.99
+      ],
+      "9": [
+        785,
+        2,
+        87,
+        92,
+        7.4,
+        76.55,
+        58.99
+      ],
+      "+": [
+        874,
+        2,
+        72,
+        67,
+        0.4,
+        63.55,
+        58.99
+      ],
+      "×": [
+        948,
+        2,
+        76,
+        69,
+        2.4,
+        64.55,
+        58.99
+      ],
+      ".": [
+        1026,
+        2,
+        46,
+        42,
+        10.4,
+        26.55,
+        25.99
+      ],
+      "k": [
+        1074,
+        2,
+        82,
+        92,
+        10.4,
+        76.55,
+        55.69
+      ],
+      ":": [
+        1158,
+        2,
+        54,
+        77,
+        10.4,
+        61.55,
+        25.99
+      ]
+    },
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "glify duże (wersalik 66 px): cyfry, + × . k : – lico (rozżarzenie przy nabijaniu); prostokąty jak glyphs_l. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_unit_blood_pl",
+    "file": "assets/anim/reels_winfx/unit_blood_pl.png",
+    "category": "Animacje",
+    "size": [
+      63,
+      27
+    ],
+    "anchor": [
+      31.5,
+      13.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "podpis waluty „KRWI” (wersalik 15 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_unit_blood_pl_l",
+    "file": "assets/anim/reels_winfx/unit_blood_pl_l.png",
+    "category": "Animacje",
+    "size": [
+      138,
+      54
+    ],
+    "anchor": [
+      69.0,
+      27.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "podpis waluty „KRWI” (wersalik 34 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_unit_blood_en",
+    "file": "assets/anim/reels_winfx/unit_blood_en.png",
+    "category": "Animacje",
+    "size": [
+      76,
+      28
+    ],
+    "anchor": [
+      38.0,
+      14.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "podpis waluty „BLOOD” (wersalik 15 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_unit_blood_en_l",
+    "file": "assets/anim/reels_winfx/unit_blood_en_l.png",
+    "category": "Animacje",
+    "size": [
+      166,
+      57
+    ],
+    "anchor": [
+      83.0,
+      28.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "podpis waluty „BLOOD” (wersalik 34 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_unit_souls_pl",
+    "file": "assets/anim/reels_winfx/unit_souls_pl.png",
+    "category": "Animacje",
+    "size": [
+      65,
+      26
+    ],
+    "anchor": [
+      32.5,
+      13.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "podpis waluty „DUSZ” (wersalik 15 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_unit_souls_pl_l",
+    "file": "assets/anim/reels_winfx/unit_souls_pl_l.png",
+    "category": "Animacje",
+    "size": [
+      143,
+      53
+    ],
+    "anchor": [
+      71.5,
+      26.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "podpis waluty „DUSZ” (wersalik 34 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_unit_souls_en",
+    "file": "assets/anim/reels_winfx/unit_souls_en.png",
+    "category": "Animacje",
+    "size": [
+      76,
+      28
+    ],
+    "anchor": [
+      38.0,
+      14.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "podpis waluty „SOULS” (wersalik 15 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_unit_souls_en_l",
+    "file": "assets/anim/reels_winfx/unit_souls_en_l.png",
+    "category": "Animacje",
+    "size": [
+      168,
+      57
+    ],
+    "anchor": [
+      84.0,
+      28.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "podpis waluty „SOULS” (wersalik 34 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_unit_seal_pl",
+    "file": "assets/anim/reels_winfx/unit_seal_pl.png",
+    "category": "Animacje",
+    "size": [
+      95,
+      32
+    ],
+    "anchor": [
+      47.5,
+      16.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "podpis waluty „PIECZĘĆ” (wersalik 15 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_unit_seal_pl_l",
+    "file": "assets/anim/reels_winfx/unit_seal_pl_l.png",
+    "category": "Animacje",
+    "size": [
+      210,
+      68
+    ],
+    "anchor": [
+      105.0,
+      34.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "podpis waluty „PIECZĘĆ” (wersalik 34 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_unit_seal_en",
+    "file": "assets/anim/reels_winfx/unit_seal_en.png",
+    "category": "Animacje",
+    "size": [
+      59,
+      28
+    ],
+    "anchor": [
+      29.5,
+      14.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "podpis waluty „SEAL” (wersalik 15 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_unit_seal_en_l",
+    "file": "assets/anim/reels_winfx/unit_seal_en_l.png",
+    "category": "Animacje",
+    "size": [
+      128,
+      56
+    ],
+    "anchor": [
+      64.0,
+      28.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "podpis waluty „SEAL” (wersalik 34 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_unit_survivor_pl",
+    "file": "assets/anim/reels_winfx/unit_survivor_pl.png",
+    "category": "Animacje",
+    "size": [
+      103,
+      28
+    ],
+    "anchor": [
+      51.5,
+      14.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "podpis waluty „OCALONY” (wersalik 15 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_unit_survivor_pl_l",
+    "file": "assets/anim/reels_winfx/unit_survivor_pl_l.png",
+    "category": "Animacje",
+    "size": [
+      228,
+      57
+    ],
+    "anchor": [
+      114.0,
+      28.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "podpis waluty „OCALONY” (wersalik 34 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_unit_survivor_en",
+    "file": "assets/anim/reels_winfx/unit_survivor_en.png",
+    "category": "Animacje",
+    "size": [
+      112,
+      28
+    ],
+    "anchor": [
+      56.0,
+      14.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "podpis waluty „SURVIVOR” (wersalik 15 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_unit_survivor_en_l",
+    "file": "assets/anim/reels_winfx/unit_survivor_en_l.png",
+    "category": "Animacje",
+    "size": [
+      248,
+      57
+    ],
+    "anchor": [
+      124.0,
+      28.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "podpis waluty „SURVIVOR” (wersalik 34 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_icon_blood",
+    "file": "assets/anim/reels_winfx/icon_blood.png",
+    "category": "Animacje",
+    "size": [
+      40,
+      40
+    ],
+    "anchor": [
+      20.0,
+      20.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "ikonka waluty blood (gładka, przy kwocie). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_icon_souls",
+    "file": "assets/anim/reels_winfx/icon_souls.png",
+    "category": "Animacje",
+    "size": [
+      40,
+      40
+    ],
+    "anchor": [
+      20.0,
+      20.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "ikonka waluty souls (gładka, przy kwocie). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_icon_sand",
+    "file": "assets/anim/reels_winfx/icon_sand.png",
+    "category": "Animacje",
+    "size": [
+      40,
+      40
+    ],
+    "anchor": [
+      20.0,
+      20.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "ikonka waluty sand (gładka, przy kwocie). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_icon_seal",
+    "file": "assets/anim/reels_winfx/icon_seal.png",
+    "category": "Animacje",
+    "size": [
+      40,
+      40
+    ],
+    "anchor": [
+      20.0,
+      20.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "ikonka waluty seal (gładka, przy kwocie). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_icon_survivor",
+    "file": "assets/anim/reels_winfx/icon_survivor.png",
+    "category": "Animacje",
+    "size": [
+      40,
+      40
+    ],
+    "anchor": [
+      20.0,
+      20.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "ikonka waluty survivor (gładka, przy kwocie). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_ws_title_pl",
+    "file": "assets/anim/reels_winfx/ws_title_pl.png",
+    "category": "Animacje",
+    "size": [
+      981,
+      369
+    ],
+    "anchor": [
+      490.5,
+      184.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "napis Wielkiego Strzału „WIELKI / STRZAŁ!” (mały wiersz kość→ciało, duży kość z krwią). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_ws_title_pl_echo",
+    "file": "assets/anim/reels_winfx/ws_title_pl_echo.png",
+    "category": "Animacje",
+    "size": [
+      981,
+      369
+    ],
+    "anchor": [
+      490.5,
+      184.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": "scab / bone / void-deep",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "echo obrysu „WIELKI / STRZAŁ!” – smuga wjazdu (scab), klatki uderzeniowe (bone / void-deep). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_ws_title_pl_face",
+    "file": "assets/anim/reels_winfx/ws_title_pl_face.png",
+    "category": "Animacje",
+    "size": [
+      981,
+      369
+    ],
+    "anchor": [
+      490.5,
+      184.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „WIELKI / STRZAŁ!” – połysk, rozżarzenie, brzeg rozpadu (alarm). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_ws_title_en",
+    "file": "assets/anim/reels_winfx/ws_title_en.png",
+    "category": "Animacje",
+    "size": [
+      717,
+      370
+    ],
+    "anchor": [
+      358.5,
+      185.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "napis Wielkiego Strzału „BIG / SHOT!” (mały wiersz kość→ciało, duży kość z krwią). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_ws_title_en_echo",
+    "file": "assets/anim/reels_winfx/ws_title_en_echo.png",
+    "category": "Animacje",
+    "size": [
+      717,
+      370
+    ],
+    "anchor": [
+      358.5,
+      185.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": "scab / bone / void-deep",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "echo obrysu „BIG / SHOT!” – smuga wjazdu (scab), klatki uderzeniowe (bone / void-deep). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_ws_title_en_face",
+    "file": "assets/anim/reels_winfx/ws_title_en_face.png",
+    "category": "Animacje",
+    "size": [
+      717,
+      370
+    ],
+    "anchor": [
+      358.5,
+      185.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "lico liter „BIG / SHOT!” – połysk, rozżarzenie, brzeg rozpadu (alarm). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_ws_sub_pl",
+    "file": "assets/anim/reels_winfx/ws_sub_pl.png",
+    "category": "Animacje",
+    "size": [
+      251,
+      47
+    ],
+    "anchor": [
+      0.0,
+      23.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "word": "LINIE NARAZ",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "podpis „LINIE NARAZ” po liczbie linii (N z glyphs_s, odstęp 10 px); zaczep lewy-środek. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_ws_sub_many_pl",
+    "file": "assets/anim/reels_winfx/ws_sub_many_pl.png",
+    "category": "Animacje",
+    "size": [
+      239,
+      47
+    ],
+    "anchor": [
+      0.0,
+      23.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": null,
+    "word": "LINII NARAZ",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "podpis „LINII NARAZ” po liczbie linii (N z glyphs_s, odstęp 10 px); zaczep lewy-środek. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_ws_sub_en",
+    "file": "assets/anim/reels_winfx/ws_sub_en.png",
+    "category": "Animacje",
+    "size": [
+      300,
+      49
+    ],
+    "anchor": [
+      0.0,
+      24.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "lang": "en",
+    "blend": "mix",
+    "tint": null,
+    "word": "LINES AT ONCE",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "podpis „LINES AT ONCE” po liczbie linii (N z glyphs_s, odstęp 10 px); zaczep lewy-środek. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_plaque_sum",
+    "file": "assets/anim/reels_winfx/plaque_sum.png",
+    "category": "Animacje",
+    "size": [
+      534,
+      112
+    ],
+    "anchor": [
+      267.0,
+      56.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": null,
+    "patch_margin": [
+      38,
+      0,
+      62,
+      0
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "tabliczka sumy Wielkiego Strzału (równoległobok, ostrza po bokach, obwódka krew→strup); 9-slice: patch_margin [l, t, r, b]. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_plaque_line",
+    "file": "assets/anim/reels_winfx/plaque_line.png",
+    "category": "Animacje",
+    "size": [
+      216,
+      54
+    ],
+    "anchor": [
+      108.0,
+      27.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": null,
+    "patch_margin": [
+      24,
+      0,
+      34,
+      0
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "plakietka kwoty linii (równoległobok, ostrza po bokach, obwódka krew→strup); 9-slice: patch_margin [l, t, r, b]. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_chain_tile",
+    "file": "assets/anim/reels_winfx/chain_tile.png",
+    "category": "Animacje",
+    "size": [
+      48,
+      52
+    ],
+    "anchor": [
+      24.0,
+      0.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "kafel pionowy łańcucha (2 ogniwa, okres 52 px) – powtarzaj w pionie. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_chain_link",
+    "file": "assets/anim/reels_winfx/chain_link.png",
+    "category": "Animacje",
+    "size": [
+      48,
+      48
+    ],
+    "anchor": [
+      24.0,
+      24.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": null,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "pojedyncze ogniwo owalne (lot po zerwaniu). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_fx_crack_0",
+    "file": "assets/anim/reels_winfx/fx_crack_0.png",
+    "category": "Animacje",
+    "size": [
+      1000,
+      540
+    ],
+    "anchor": [
+      500.0,
+      30.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "ink",
+    "channels": "R=order G=branch A=coverage",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "pęknięcia posadzki pod napisem Wielkiego Strzału – wachlarz w dół od zaczepu; R = kolejność odsłaniania 0..1 (odległość wzdłuż szczeliny od źródła), G = gałąź (1 główna / 0,5 boczna), A = pokrycie; RGB nie jest kolorem – barwi tint. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_fx_crack_0_ember",
+    "file": "assets/anim/reels_winfx/fx_crack_0_ember.png",
+    "category": "Animacje",
+    "size": [
+      1000,
+      540
+    ],
+    "anchor": [
+      500.0,
+      30.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "add",
+    "tint": "blood → alarm",
+    "channels": "R=order A=glow",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "żar w szczelinach pęknięcia 0: R = kolejność (jak fx_crack_0), A = rozmyta poświata (σ 4); RGB nie jest kolorem. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_fx_crack_1",
+    "file": "assets/anim/reels_winfx/fx_crack_1.png",
+    "category": "Animacje",
+    "size": [
+      760,
+      420
+    ],
+    "anchor": [
+      380.0,
+      30.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "ink",
+    "channels": "R=order G=branch A=coverage",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "pęknięcia pod tabliczką sumy – wachlarz w dół od zaczepu; R = kolejność odsłaniania 0..1 (odległość wzdłuż szczeliny od źródła), G = gałąź (1 główna / 0,5 boczna), A = pokrycie; RGB nie jest kolorem – barwi tint. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_fx_crack_1_ember",
+    "file": "assets/anim/reels_winfx/fx_crack_1_ember.png",
+    "category": "Animacje",
+    "size": [
+      760,
+      420
+    ],
+    "anchor": [
+      380.0,
+      30.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "add",
+    "tint": "blood → alarm",
+    "channels": "R=order A=glow",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "żar w szczelinach pęknięcia 1: R = kolejność (jak fx_crack_1), A = rozmyta poświata (σ 4); RGB nie jest kolorem. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_fx_crack_2",
+    "file": "assets/anim/reels_winfx/fx_crack_2.png",
+    "category": "Animacje",
+    "size": [
+      240,
+      240
+    ],
+    "anchor": [
+      120.0,
+      120.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "ink",
+    "channels": "R=order G=branch A=coverage",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "gwiazda pęknięć (końce i środki linii poz. 3–4), obracaj o kąt linii; R = kolejność odsłaniania 0..1 (odległość wzdłuż szczeliny od źródła), G = gałąź (1 główna / 0,5 boczna), A = pokrycie; RGB nie jest kolorem – barwi tint. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_fx_crack_2_ember",
+    "file": "assets/anim/reels_winfx/fx_crack_2_ember.png",
+    "category": "Animacje",
+    "size": [
+      240,
+      240
+    ],
+    "anchor": [
+      120.0,
+      120.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "add",
+    "tint": "blood → alarm",
+    "channels": "R=order A=glow",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "żar w szczelinach pęknięcia 2: R = kolejność (jak fx_crack_2), A = rozmyta poświata (σ 4); RGB nie jest kolorem. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_fx_glow",
+    "file": "assets/anim/reels_winfx/fx_glow.png",
+    "category": "Animacje",
+    "size": [
+      256,
+      256
+    ],
+    "anchor": [
+      128.0,
+      128.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "add",
+    "tint": "blood / bone / scab",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "miękka poświata radialna (σ 40); skala = promień / 128. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_fx_cellglow",
+    "file": "assets/anim/reels_winfx/fx_cellglow.png",
+    "category": "Animacje",
+    "size": [
+      150,
+      162
+    ],
+    "anchor": [
+      75.0,
+      81.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "add",
+    "tint": "blood",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "poświata pola bębna (pole 90×102 w środku, rozmycie σ 14). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_fx_ring",
+    "file": "assets/anim/reels_winfx/fx_ring.png",
+    "category": "Animacje",
+    "size": [
+      512,
+      512
+    ],
+    "anchor": [
+      256.0,
+      256.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "add",
+    "tint": "blood / bone-shade",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "pierścień fali (promień 240, grubość ~14, miękki); fala po posadzce: skala X r/240, Y 0,22·r/240. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_fx_noise",
+    "file": "assets/anim/reels_winfx/fx_noise.png",
+    "category": "Animacje",
+    "size": [
+      256,
+      256
+    ],
+    "anchor": [
+      0.0,
+      0.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "none",
+    "tint": null,
+    "repeat": true,
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "kafel szumu bezszwowy (L = szum 0..1, A = 255) – dane dla shaderów: rozpad w popiół, ruch dymu; nie rysować wprost. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_fx_smoke",
+    "file": "assets/anim/reels_winfx/fx_smoke.png",
+    "category": "Animacje",
+    "size": [
+      256,
+      256
+    ],
+    "anchor": [
+      128.0,
+      128.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "ash-light / scab-dark",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "kłąb dymu (szum w kole, alfa ≤ 0,8); kod mnoży alfę ×0,45 i rozciąga r·(1 + 0,5 t). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_fx_blade",
+    "file": "assets/anim/reels_winfx/fx_blade.png",
+    "category": "Animacje",
+    "size": [
+      512,
+      32
+    ],
+    "anchor": [
+      0.0,
+      16.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "ostrze cięcia – zwężony pasek (sin^0,45, szer. 28 px w środku); rozciągaj X na odcinek ogon→głowica, Y na szerokość/28. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_fx_wound",
+    "file": "assets/anim/reels_winfx/fx_wound.png",
+    "category": "Animacje",
+    "size": [
+      512,
+      32
+    ],
+    "anchor": [
+      0.0,
+      16.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "ink (szczelina) / alarm → blood → scab (rdzeń)",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "rana po cięciu (sin^0,5, ostrzejsze brzegi); rdzeń = ta sama tekstura, Y × 0,29; poświata = ta sama w blood add, skala Y × 3. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_fx_flash",
+    "file": "assets/anim/reels_winfx/fx_flash.png",
+    "category": "Animacje",
+    "size": [
+      256,
+      128
+    ],
+    "anchor": [
+      171.0,
+      64.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "bone (+ blood add pod spodem)",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "błysk głowicy cięcia: soczewka wzdłuż cięcia (170 px w tył, 85 w przód) + krzyż ±56; obracaj o kąt cięcia; skala X = długość/170. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_fx_speed",
+    "file": "assets/anim/reels_winfx/fx_speed.png",
+    "category": "Animacje",
+    "size": [
+      1024,
+      1024
+    ],
+    "anchor": [
+      512.0,
+      512.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "bone / void-deep / blood",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "linie pędu promieniste (90 klinów od r 118–173 px); klatki uderzeniowe: skala (3,3, 2,2) wokół S; linie uderzenia okrzyku: skala ≈ (0,9, 0,35), alfa przez promień. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_p_ember",
+    "file": "assets/anim/reels_winfx/p_ember.png",
+    "category": "Animacje",
+    "size": [
+      16,
+      16
+    ],
+    "anchor": [
+      8.0,
+      8.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "add",
+    "tint": "alarm → blood → scab",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "żar: miękki punkt (σ 2,6). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_p_ash",
+    "file": "assets/anim/reels_winfx/p_ash.png",
+    "category": "Animacje",
+    "size": [
+      12,
+      8
+    ],
+    "anchor": [
+      6.0,
+      4.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "ash-light / flesh-dark",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "płatek popiołu (nieregularny). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_p_drop",
+    "file": "assets/anim/reels_winfx/p_drop.png",
+    "category": "Animacje",
+    "size": [
+      12,
+      24
+    ],
+    "anchor": [
+      6.0,
+      17.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "blood → scab",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "kropla krwi z ogonkiem (ogon w górę = przeciwnie do ruchu); obróć do kierunku ruchu, Y × (1 + |v|/800); zaczep = środek kropli. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_p_spark",
+    "file": "assets/anim/reels_winfx/p_spark.png",
+    "category": "Animacje",
+    "size": [
+      32,
+      6
+    ],
+    "anchor": [
+      30.0,
+      3.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "add",
+    "tint": "bone → alarm → blood",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "smuga iskry (głowica po prawej, zaczep); obróć do kierunku ruchu, skala X = |v|·0,03/30. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_p_shard",
+    "file": "assets/anim/reels_winfx/p_shard.png",
+    "category": "Animacje",
+    "size": [
+      14,
+      14
+    ],
+    "anchor": [
+      7.0,
+      7.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "flesh-dark / ink",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "odłamek posadzki (ostry wielokąt). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_blood_corona",
+    "file": "assets/anim/reels_winfx/sym/blood_corona.png",
+    "category": "Animacje",
+    "size": [
+      140,
+      90
+    ],
+    "anchor": [
+      70.0,
+      70.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "blood → scab",
+    "symbol": "blood",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "korona rozbryzgu (wachlarz kolców w górę od środka kropli); rośnie skalą 0,3 → 1; zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_blood_drips",
+    "file": "assets/anim/reels_winfx/sym/blood_drips.png",
+    "category": "Animacje",
+    "size": [
+      90,
+      150
+    ],
+    "anchor": [
+      45.0,
+      20.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "blood → scab",
+    "symbol": "blood",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "zacieki spływające po polu w dół (5 strug); odsłaniaj z góry: shader `uv.y < progress` albo region; zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_soul_trail",
+    "file": "assets/anim/reels_winfx/sym/soul_trail.png",
+    "category": "Animacje",
+    "size": [
+      90,
+      190
+    ],
+    "anchor": [
+      45.0,
+      150.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "grace / grace-dark",
+    "symbol": "soul",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "smuga ducha (falujący ogon w górę); przesuwaj UV fx_noise, alfa ≤ 0,6; zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_soul_wail",
+    "file": "assets/anim/reels_winfx/sym/soul_wail.png",
+    "category": "Animacje",
+    "size": [
+      40,
+      46
+    ],
+    "anchor": [
+      20.0,
+      23.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "grace-dark",
+    "symbol": "soul",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "maska „krzyczącej twarzy” – echo wyrwane z ducha (skala 1 → 2,2, zanik); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_skull_eyes",
+    "file": "assets/anim/reels_winfx/sym/skull_eyes.png",
+    "category": "Animacje",
+    "size": [
+      80,
+      60
+    ],
+    "anchor": [
+      40.0,
+      30.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "alarm (rdzeń) / blood (poświata add)",
+    "symbol": "skull",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "oczodoły czaszki – rozpalenie (rdzeń mix alarm → bone-shade, poświata tej samej maski rozmyta add); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_skull_crack",
+    "file": "assets/anim/reels_winfx/sym/skull_crack.png",
+    "category": "Animacje",
+    "size": [
+      80,
+      80
+    ],
+    "anchor": [
+      40.0,
+      44.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "ink (szczelina) / alarm (żar)",
+    "channels": "R=order A=coverage",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "pęknięcie czaszki od czoła ku oczodołowi; R = kolejność odsłaniania 0..1, A = pokrycie (RGB to dane); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_key_hole",
+    "file": "assets/anim/reels_winfx/sym/key_hole.png",
+    "category": "Animacje",
+    "size": [
+      70,
+      90
+    ],
+    "anchor": [
+      35.0,
+      40.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "void-deep",
+    "symbol": "key",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "sylwetka dziurki od klucza za symbolem (otchłań); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_key_hole_rim",
+    "file": "assets/anim/reels_winfx/sym/key_hole_rim.png",
+    "category": "Animacje",
+    "size": [
+      70,
+      90
+    ],
+    "anchor": [
+      35.0,
+      40.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "add",
+    "tint": "blood → alarm",
+    "symbol": "key",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "żarząca się krawędź dziurki (add); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_crown_drips",
+    "file": "assets/anim/reels_winfx/sym/crown_drips.png",
+    "category": "Animacje",
+    "size": [
+      90,
+      130
+    ],
+    "anchor": [
+      45.0,
+      40.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "blood → scab",
+    "symbol": "crown",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "krew spływa z 5 ostrzy korony (odsłanianie z góry); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_crown_thorns",
+    "file": "assets/anim/reels_winfx/sym/crown_thorns.png",
+    "category": "Animacje",
+    "size": [
+      140,
+      140
+    ],
+    "anchor": [
+      70.0,
+      70.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "scab / scab-dark",
+    "symbol": "crown",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "cierniowa aureola za koroną (obrót 20°/s, skala 0,7 → 1); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_hourglass_stream",
+    "file": "assets/anim/reels_winfx/sym/hourglass_stream.png",
+    "category": "Animacje",
+    "size": [
+      12,
+      64
+    ],
+    "anchor": [
+      6.0,
+      0.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "add",
+    "tint": "alarm → blood",
+    "symbol": "hourglass",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "strużka żaru (kafel pionowy, przesuwaj UV w dół 120 px/s), od szyjki w dół; zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_hourglass_heap",
+    "file": "assets/anim/reels_winfx/sym/hourglass_heap.png",
+    "category": "Animacje",
+    "size": [
+      50,
+      20
+    ],
+    "anchor": [
+      25.0,
+      15.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "add",
+    "tint": "alarm → blood → scab",
+    "symbol": "hourglass",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "kopczyk żaru w dolnej bańce (skala Y 0 → 1), zaczep = podstawa kopczyka (0, +24); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_seal_melt",
+    "file": "assets/anim/reels_winfx/sym/seal_melt.png",
+    "category": "Animacje",
+    "size": [
+      80,
+      100
+    ],
+    "anchor": [
+      40.0,
+      28.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "blood → scab",
+    "symbol": "seal",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "topiący się lak spływa spod pieczęci (zaczep = środek pola; lak od y +28); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_seal_sigil",
+    "file": "assets/anim/reels_winfx/sym/seal_sigil.png",
+    "category": "Animacje",
+    "size": [
+      100,
+      100
+    ],
+    "anchor": [
+      50.0,
+      50.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "scab / blood",
+    "symbol": "seal",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "odcisk pieczęci (pierścień z karbami) – uderzenie: skala 1,6 → 1, potem fala jak fx_ring; zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_survivor_halo",
+    "file": "assets/anim/reels_winfx/sym/survivor_halo.png",
+    "category": "Animacje",
+    "size": [
+      70,
+      70
+    ],
+    "anchor": [
+      35.0,
+      71.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "add",
+    "tint": "grace (łaska)",
+    "symbol": "survivor",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "rozbłysk aureoli nad głową (add, skala 1 → 1,3); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_survivor_rays",
+    "file": "assets/anim/reels_winfx/sym/survivor_rays.png",
+    "category": "Animacje",
+    "size": [
+      180,
+      140
+    ],
+    "anchor": [
+      90.0,
+      136.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "grace / bone-shade",
+    "symbol": "survivor",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "promienie łaski w górę z aureoli (alfa ≤ 0,5); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_big_blood_overflow",
+    "file": "assets/anim/reels_winfx/sym/big_blood_overflow.png",
+    "category": "Animacje",
+    "size": [
+      70,
+      110
+    ],
+    "anchor": [
+      35.0,
+      40.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "blood → scab",
+    "symbol": "big_blood",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "krew przelewa się przez krawędź kielicha (od y −22) i spływa po czaszy; zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_big_souls_flame",
+    "file": "assets/anim/reels_winfx/sym/big_souls_flame.png",
+    "category": "Animacje",
+    "size": [
+      40,
+      90
+    ],
+    "anchor": [
+      20.0,
+      50.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "grace → grace-dark",
+    "symbol": "big_souls",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "jęzor płomienia z daszka latarni (od y −30): skala Y 0 → 1,2 → 1, falowanie fx_noise; zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_big_sand_tear",
+    "file": "assets/anim/reels_winfx/sym/big_sand_tear.png",
+    "category": "Animacje",
+    "size": [
+      60,
+      40
+    ],
+    "anchor": [
+      30.0,
+      20.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "void-deep / scab",
+    "channels": "R=order A=coverage",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "rozprucie worka (zygzak w poprzek, od lewej); R = kolejność odsłaniania 0..1, A = pokrycie (RGB to dane); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_big_sand_pour",
+    "file": "assets/anim/reels_winfx/sym/big_sand_pour.png",
+    "category": "Animacje",
+    "size": [
+      50,
+      80
+    ],
+    "anchor": [
+      25.0,
+      -14.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "flesh / bone-shade",
+    "symbol": "big_sand",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "struga piasku z rozprucia (od y +14), alfa × fx_noise przesuwany w dół; zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_schematic_lines",
+    "file": "assets/anim/reels_winfx/sym/schematic_lines.png",
+    "category": "Animacje",
+    "size": [
+      70,
+      64
+    ],
+    "anchor": [
+      35.0,
+      32.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "add",
+    "tint": "alarm → blood (żar, add)",
+    "channels": "R=order A=coverage",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "linie planu wypalane w pergaminie (koło zębate, prowadnice); R = kolejność odsłaniania 0..1, A = pokrycie (RGB to dane); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_schematic_burn",
+    "file": "assets/anim/reels_winfx/sym/schematic_burn.png",
+    "category": "Animacje",
+    "size": [
+      80,
+      72
+    ],
+    "anchor": [
+      40.0,
+      36.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "scab-dark → alarm (brzeg)",
+    "symbol": "schematic",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "tlący się brzeg pergaminu (maska ramki; brzeg × fx_noise); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_jackpot_eyes",
+    "file": "assets/anim/reels_winfx/sym/jackpot_eyes.png",
+    "category": "Animacje",
+    "size": [
+      60,
+      60
+    ],
+    "anchor": [
+      30.0,
+      40.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "add",
+    "tint": "alarm → blood",
+    "symbol": "jackpot",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "płomienie z oczodołów (w górę, falowanie fx_noise); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_jackpot_rays",
+    "file": "assets/anim/reels_winfx/sym/jackpot_rays.png",
+    "category": "Animacje",
+    "size": [
+      220,
+      220
+    ],
+    "anchor": [
+      110.0,
+      110.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "scab / blood",
+    "symbol": "jackpot",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "wachlarz 16 promieni za czaszką (obrót 14°/s; alfa × radialny zanik w shaderze); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_scar_open",
+    "file": "assets/anim/reels_winfx/sym/scar_open.png",
+    "category": "Animacje",
+    "size": [
+      100,
+      100
+    ],
+    "anchor": [
+      50.0,
+      50.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "ink (szczelina) / blood (brzegi)",
+    "channels": "R=order A=coverage",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "rozchodząca się blizna po przekątnej (od dołu-lewej); R = kolejność odsłaniania 0..1, A = pokrycie (RGB to dane); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_sym_scar_stitch",
+    "file": "assets/anim/reels_winfx/sym/scar_stitch.png",
+    "category": "Animacje",
+    "size": [
+      12,
+      6
+    ],
+    "anchor": [
+      6.0,
+      3.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": "bone-shade / flesh-dark",
+    "symbol": "scar",
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "pęknięty szew – cząsteczka (odpryskuje w bok od szczeliny); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_board",
+    "file": "assets/anim/reels_winfx/board.png",
+    "category": "Animacje",
+    "size": [
+      760,
+      170
+    ],
+    "anchor": [
+      380.0,
+      0.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": null,
+    "slots": {
+      "shout": [
+        380,
+        62
+      ],
+      "amount": [
+        380,
+        124
+      ],
+      "size": [
+        720,
+        150
+      ],
+      "anchor_top": [
+        380,
+        0
+      ]
+    },
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "pole wygranych u góry ekranu – nisza w kamieniu, rama bordo, nity; tabliczka 720×150 w teksturze 760×170 (margines na ostrza i cień); zaczep środek-góra; slots: środek okrzyku i kwoty (px tekstury). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  },
+  {
+    "id": "reel_winfx_board_strong",
+    "file": "assets/anim/reels_winfx/board_strong.png",
+    "category": "Animacje",
+    "size": [
+      760,
+      170
+    ],
+    "anchor": [
+      380.0,
+      0.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "README wygrane_v2"
+    },
+    "layer": "winfx",
+    "blend": "mix",
+    "tint": null,
+    "slots": {
+      "shout": [
+        380,
+        62
+      ],
+      "amount": [
+        380,
+        124
+      ],
+      "size": [
+        720,
+        150
+      ],
+      "anchor_top": [
+        380,
+        0
+      ]
+    },
+    "status": "placeholder",
+    "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+    "note": "pole wygranych, wersja mocna („2 linie naraz”): krew spływa z ramy, żar w rysach, jaśniejsza krawędź; tabliczka 720×150 w teksturze 760×170 (margines na ostrza i cień); zaczep środek-góra; slots: środek okrzyku i kwoty (px tekstury). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+  }
+]

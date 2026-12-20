@@ -82,6 +82,16 @@ static func entry(id: StringName) -> Dictionary:
 	return _by_id.get(String(id), {})
 
 
+## Kolor z pola wpisu podanego nazwą tokena palety (np. `"accent": "blood"` → `Pal.BLOOD`);
+## brak pola / zła nazwa → `fallback`.
+static func token_color(id: StringName, key := "accent", fallback := Pal.BONE) -> Color:
+	var tok := String(entry(id).get(key, ""))
+	if tok == "":
+		return fallback
+	var v: Variant = Pal.get(StringName(tok.to_upper().replace("-", "_")))
+	return v if v is Color else fallback
+
+
 ## Ilustracja v3 (`filter: "linear"` – wygładzana; `filter: "nearest"` – ilustracja z ostrymi pikselami, np. tło
 ## Piwnicy od 15.11, rozmiar z `display_scale` jak v3); pixel art (brak pola) – Nearest z projektu.
 static func is_art(id: StringName) -> bool:

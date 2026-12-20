@@ -54,6 +54,14 @@ const V4_ICON_LIFT := 8.0
 @export var v4 := false
 ## v4: środek grupy ikona + dymek w poziomie (Piwnica – środek pola 766; rama pomieszczeń – środek ekranu 960).
 @export var v4_center_x := V4_CENTER_X
+## v4: dół grupy ikona + dymek (px rodzica). 18.12.2026: Piwnica stawia dymek nad paskiem perków (PerkStrip zostaje
+## widoczny, nie zjeżdża); rama pomieszczeń – domyślny V4_BOTTOM. Dłuższa kwestia / żądanie Daniny rośnie w górę.
+@export var v4_bottom := V4_BOTTOM:
+	set(v):
+		if v4_bottom != v:
+			v4_bottom = v
+			if _tail != null:
+				_place_bubble()
 
 var _avatar: J4Box
 var _portrait: TextureRect
@@ -350,6 +358,11 @@ func _on_bubble(e: InputEvent) -> void:
 		_bubble.accept_event()
 
 
+## Dymek widoczny (demon mówi albo stoi żądanie Daniny).
+func speaking() -> bool:
+	return _bubble != null and _bubble.visible
+
+
 func _set_shown(on: bool) -> void:
 	_bubble.visible = on
 	_tail.visible = on
@@ -387,7 +400,7 @@ func _place_bubble() -> void:
 	_bubble.position = Vector2(_bubble_x(), _bottom() - _bubble.size.y + slide)
 	if v4:  # ikona przy dole dymka, ogon 22 px nad dołem dymka (makieta `.say:before`)
 		var left := roundf(v4_center_x - (V4_ICON + V4_GAP + V4_BUBBLE_W) * 0.5)
-		_avatar.position = Vector2(left, V4_BOTTOM - V4_ICON_LIFT - V4_ICON + slide)
+		_avatar.position = Vector2(left, v4_bottom - V4_ICON_LIFT - V4_ICON + slide)
 		_tail.position = Vector2(_bubble_x() - 20, _bubble.position.y + _bubble.size.y - 22 - 24)
 	else:
 		_tail.position = Vector2(BUBBLE_X - 20, _bubble.position.y + 22)
@@ -412,7 +425,7 @@ func _bubble_x() -> float:
 
 
 func _bottom() -> float:
-	return V4_BOTTOM if v4 else BUBBLE_BOTTOM
+	return v4_bottom if v4 else BUBBLE_BOTTOM
 
 
 func _portrait_px() -> int:

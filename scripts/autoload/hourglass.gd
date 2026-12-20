@@ -9,8 +9,18 @@ extends Node
 ## D237 (14.11.2026): czas leci zawsze – ekrany decyzji (build, counter, drafting, offer, upgrade_tree, envelope)
 ## nie pauzuja; zostaja nakladki Lat, menu, modal samouczka i debug.
 const PAUSE_REASONS: Array[StringName] = [
-	&"shackles", &"demon_scene", &"game_end", &"menu", &"tutorial_modal", &"debug",
+	&"shackles", &"demon_scene", &"game_end", &"menu", &"tutorial_modal", &"debug", &"reels_bonus",
+	&"reels_survivor", &"reels_bonus_anim", &"reels_survivor_anim",
 ]
+## Pauza logiki automatu: tryb bonus (ReelSystem.mode == "bonus"). Wklada i zdejmuje ReelPause.sync (ReelSystem,
+## Save.apply_run_dict), zdejmuje tez GameAPI.end_life; nie trafia do zapisu zycia (wraca ze stanu po wczytaniu).
+const PAUSE_REELS_BONUS: StringName = &"reels_bonus"
+## Pauza logiki automatu: Ocalony czeka na wybor (ReelSystem.survivor_pending > 0) – jak PAUSE_REELS_BONUS.
+const PAUSE_REELS_SURVIVOR: StringName = &"reels_survivor"
+## Pauzy animacji UI automatu (scripts/ui/j4/reel_bonus.gd – do konca powrotu z bonusu; reel_survivor_choice.gd –
+## papirusy na ekranie, do konca wyjscia). Wklada i zdejmuje UI; nie trafiaja do zapisu zycia.
+const PAUSE_REELS_BONUS_ANIM: StringName = &"reels_bonus_anim"
+const PAUSE_REELS_SURVIVOR_ANIM: StringName = &"reels_survivor_anim"
 ## Zrodla odejmowania, ktore nie zabijaja (E2): piasek nie spada ponizej curse_floor_s.
 const SOURCE_CURSE: StringName = &"curse"
 ## Zrodlo bazowego dodatku za zabojstwo (C3).

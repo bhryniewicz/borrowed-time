@@ -31,6 +31,9 @@ const SOURCE_BUY: StringName = &"buy"
 const SOURCE_OFFER: StringName = &"offer"
 const SOURCE_PROGRESS: StringName = &"progress"
 const SOURCE_DEBUG: StringName = &"debug"
+## Akcja „obejrzane” (zakladka Maszyn: nowe schematy podswietlone, dopoki gracz ich nie obejrzy).
+const ACTION_MARK_SEEN: StringName = &"schematics_mark_seen"
+const WHY_NONE_NEW: StringName = &"none_new"
 const OFFERS_STREAM: StringName = &"offers"
 const FAMILIES: Array[StringName] = [&"verdict", &"penance", &"trial"]
 ## Proba placi po polowie Krwi i Dusz (mechaniki/09 §2.4) – stala techniczna podzialu.
@@ -46,6 +49,9 @@ var bought: Array[StringName] = []
 var bought_at: Dictionary = {}
 ## id -> zrodlo (start / buy / offer / debug).
 var bought_source: Dictionary = {}
+## Schematy zdobyte w zyciu (kazda droga poza Maszyna startowa), jeszcze nieobejrzane – kolejnosc zdobycia.
+## Zapis zycia bez pola (stary) = pusta lista = wszystko obejrzane.
+var new_ids: Array[StringName] = []
 ## rodzina -> {victims, loot}
 var progress: Dictionary = {}
 ## id -> zrodlo pominiecia celu (offer, perk:<id>).
@@ -92,6 +98,7 @@ func start_life() -> void:
 	bought = []
 	bought_at = {}
 	bought_source = {}
+	new_ids = []
 	goal_override = {}
 	goal_met_seen = {}
 	offer = {}
@@ -338,6 +345,8 @@ func _grant(id: StringName, source: StringName, cost: Dictionary, crystals: Arra
 	bought.append(id)
 	bought_at[id] = Run.life_time_ticks
 	bought_source[id] = source
+	if source != SOURCE_START and not new_ids.has(id):
+		new_ids.append(id)
 	if d.machine_id != &"" and not Meta.machines_known.has(d.machine_id):
 		Meta.machines_known.append(d.machine_id)
 	var cs: Array = []
@@ -350,6 +359,7 @@ func _grant(id: StringName, source: StringName, cost: Dictionary, crystals: Arra
 			maxf(0.0, DB.balance.resolve_num(d.cost.get("sand_s", 0)) - float(cost.get("sand_s", 0.0))),
 		"goal_override": String(goal_override.get(id, "")),
 		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks), "bought_count": bought.size(),
+		"new": new_ids.has(id), "new_count": new_ids.size(),
 	}
 	EventBus.emit(&"schematic_bought", payload)
 	return payload
@@ -597,7 +607,7 @@ func node_json(d: SchematicDef) -> Dictionary:
 		"state": String(state(d.id)), "legendary": d.legendary,
 		"known": d.machine_id != &"" and Meta.machines_known.has(d.machine_id),
 		"offered": String(goal_override.get(d.id, "")) == String(SOURCE_OFFER),
-		"start": String(bought_source.get(d.id, "")) == String(SOURCE_START),
+		"start": String(bought_source.get(d.id, "")) == String(SOURCE_START), "new": new_ids.has(d.id),
 		"goal": goal_info(d), "price": price(d.id), "can_buy": bool(can["ok"]), "why": String(can["why"]),
 		"built": built, "requires": d.requires.map(func(r: StringName) -> String: return String(r)),
 		"requires_any": d.requires_any, "pos": [d.pos.x, d.pos.y], "silhouette_id": String(d.silhouette_id),
@@ -623,6 +633,7 @@ func to_json() -> Dictionary:
 		"next_offer_s": DB.balance.ticks_to_s(maxi(0, next_offer_tick - Run.life_time_ticks)) if next_offer_tick > 0
 			else -1.0,
 		"offers_shown": offers_shown, "offers_picked": offers_picked, "rerolls": rerolls, "reroll_price": reroll_price(),
+		"new_count": new_ids.size(), "new_ids": new_ids.map(func(n: StringName) -> String: return String(n)),
 	}
 
 
@@ -643,3 +654,31 @@ func offer_busy_or_due(window_ticks: int) -> bool:
 	if has_offer():
 		return true
 	return next_offer_tick > 0 and next_offer_tick - Run.life_time_ticks <= window_ticks
+
+
+# --- nowe schematy (podswietlenie zakladki Maszyn) ----------------------------------------------------------
+
+## Akcja schematics_mark_seen (pelny ksztalt GameAPI): params {} = wszystkie nowe; decide moze dodac
+## {ids: [...]} (tylko te). enabled, gdy sa nowe; inaczej why none_new.
+func mark_seen_action() -> Dictionary:
+	var has := not new_ids.is_empty()
+	return {
+		"id": ACTION_MARK_SEEN, "kind": &"schematic", "params": {}, "cost": {}, "enabled": has,
+		"why_disabled": &"" if has else WHY_NONE_NEW, "label_key": "ACTION_SCHEMATICS_MARK_SEEN",
+		"preview": {"new_ids": new_ids.map(func(n: StringName) -> String: return String(n))},
+	}
+
+
+## Oznacza schematy jako obejrzane: ids (Array) – tylko te z listy nowych; null/pusty – wszystkie.
+## Zmiana -> schematics_seen {ids, new_count}. Zwraca {ids (oznaczone), new_count}.
+func mark_seen(ids: Variant = null) -> Dictionary:
+	var done: Array = []
+	for n in new_ids.duplicate():
+		if ids is Array and not (ids as Array).is_empty() and not (ids as Array).has(String(n)) \
+				and not (ids as Array).has(n):
+			continue
+		new_ids.erase(n)
+		done.append(String(n))
+	if not done.is_empty():
+		EventBus.emit(&"schematics_seen", {"ids": done, "new_count": new_ids.size()})
+	return {"ids": done, "new_count": new_ids.size()}

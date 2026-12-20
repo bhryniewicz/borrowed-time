@@ -1,0 +1,5707 @@
+[
+  {
+    "id": "reel_shout_1_blood_pl",
+    "file": "assets/anim/reels_shouts/pl/okrzyk_1_blood_ciach.png",
+    "category": "Animacje",
+    "size": [
+      124,
+      64
+    ],
+    "anchor": [
+      62,
+      32
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 27,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "full",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_pl.tres",
+    "animations": [
+      "shout_1_blood"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        181
+      ],
+      "screen": [
+        1660,
+        181
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 1,
+    "resource": "blood",
+    "text": "CIACH!",
+    "exit_frame": 19,
+    "static_frame": 6,
+    "text_w_px": 69,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „CIACH!” (poziom 1, blood): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 19. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki."
+  },
+  {
+    "id": "reel_shout_1_souls_pl",
+    "file": "assets/anim/reels_shouts/pl/okrzyk_1_souls_jek.png",
+    "category": "Animacje",
+    "size": [
+      92,
+      72
+    ],
+    "anchor": [
+      46,
+      36
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 27,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_pl.tres",
+    "animations": [
+      "shout_1_souls"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        181
+      ],
+      "screen": [
+        1660,
+        181
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 1,
+    "resource": "souls",
+    "text": "JĘK",
+    "exit_frame": 19,
+    "static_frame": 6,
+    "text_w_px": 40,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „JĘK” (poziom 1, souls): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 19. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki."
+  },
+  {
+    "id": "reel_shout_1_sand_pl",
+    "file": "assets/anim/reels_shouts/pl/okrzyk_1_sand_ziarnko.png",
+    "category": "Animacje",
+    "size": [
+      150,
+      66
+    ],
+    "anchor": [
+      75,
+      33
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 27,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_pl.tres",
+    "animations": [
+      "shout_1_sand"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        181
+      ],
+      "screen": [
+        1660,
+        181
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 1,
+    "resource": "sand",
+    "text": "ZIARNKO",
+    "exit_frame": 19,
+    "static_frame": 6,
+    "text_w_px": 91,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „ZIARNKO” (poziom 1, sand): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 19. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki."
+  },
+  {
+    "id": "reel_shout_2_blood_pl",
+    "file": "assets/anim/reels_shouts/pl/okrzyk_2_blood_chlust.png",
+    "category": "Animacje",
+    "size": [
+      212,
+      92
+    ],
+    "anchor": [
+      106,
+      46
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 36,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "full",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_pl.tres",
+    "animations": [
+      "shout_2_blood"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        172
+      ],
+      "screen": [
+        1660,
+        172
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 2,
+    "resource": "blood",
+    "text": "CHLUST!",
+    "exit_frame": 27,
+    "static_frame": 11,
+    "text_w_px": 122,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „CHLUST!” (poziom 2, blood): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 27. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki."
+  },
+  {
+    "id": "reel_shout_2_souls_pl",
+    "file": "assets/anim/reels_shouts/pl/okrzyk_2_souls_lament.png",
+    "category": "Animacje",
+    "size": [
+      208,
+      92
+    ],
+    "anchor": [
+      104,
+      46
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 36,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_pl.tres",
+    "animations": [
+      "shout_2_souls"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        172
+      ],
+      "screen": [
+        1660,
+        172
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 2,
+    "resource": "souls",
+    "text": "LAMENT",
+    "exit_frame": 27,
+    "static_frame": 11,
+    "text_w_px": 117,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „LAMENT” (poziom 2, souls): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 27. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki."
+  },
+  {
+    "id": "reel_shout_2_sand_pl",
+    "file": "assets/anim/reels_shouts/pl/okrzyk_2_sand_oddech.png",
+    "category": "Animacje",
+    "size": [
+      202,
+      92
+    ],
+    "anchor": [
+      101,
+      46
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 36,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_pl.tres",
+    "animations": [
+      "shout_2_sand"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        172
+      ],
+      "screen": [
+        1660,
+        172
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 2,
+    "resource": "sand",
+    "text": "ODDECH",
+    "exit_frame": 27,
+    "static_frame": 11,
+    "text_w_px": 114,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „ODDECH” (poziom 2, sand): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 27. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki."
+  },
+  {
+    "id": "reel_shout_3_blood_pl",
+    "file": "assets/anim/reels_shouts/pl/okrzyk_3_blood_rzez.png",
+    "category": "Animacje",
+    "size": [
+      270,
+      136
+    ],
+    "anchor": [
+      135,
+      68
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 48,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "full",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_pl.tres",
+    "animations": [
+      "shout_3_blood"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        156
+      ],
+      "screen": [
+        1660,
+        156
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 3,
+    "resource": "blood",
+    "text": "RZEŹ!",
+    "exit_frame": 38,
+    "static_frame": 32,
+    "text_w_px": 108,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „RZEŹ!” (poziom 3, blood): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 38. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki."
+  },
+  {
+    "id": "reel_shout_3_souls_pl",
+    "file": "assets/anim/reels_shouts/pl/okrzyk_3_souls_skowyt.png",
+    "category": "Animacje",
+    "size": [
+      342,
+      130
+    ],
+    "anchor": [
+      171,
+      65
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 48,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_pl.tres",
+    "animations": [
+      "shout_3_souls"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        156
+      ],
+      "screen": [
+        1660,
+        156
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 3,
+    "resource": "souls",
+    "text": "SKOWYT!",
+    "exit_frame": 38,
+    "static_frame": 32,
+    "text_w_px": 163,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „SKOWYT!” (poziom 3, souls): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 38. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki."
+  },
+  {
+    "id": "reel_shout_3_sand_pl",
+    "file": "assets/anim/reels_shouts/pl/okrzyk_3_sand_zwloka.png",
+    "category": "Animacje",
+    "size": [
+      342,
+      130
+    ],
+    "anchor": [
+      171,
+      65
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 48,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_pl.tres",
+    "animations": [
+      "shout_3_sand"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        156
+      ],
+      "screen": [
+        1660,
+        156
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 3,
+    "resource": "sand",
+    "text": "ZWŁOKA!",
+    "exit_frame": 38,
+    "static_frame": 32,
+    "text_w_px": 164,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „ZWŁOKA!” (poziom 3, sand): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 38. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki."
+  },
+  {
+    "id": "reel_shout_3_seal_pl",
+    "file": "assets/anim/reels_shouts/pl/okrzyk_3_seal_sad.png",
+    "category": "Animacje",
+    "size": [
+      242,
+      136
+    ],
+    "anchor": [
+      121,
+      68
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 48,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_pl.tres",
+    "animations": [
+      "shout_3_seal"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        156
+      ],
+      "screen": [
+        1660,
+        156
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 3,
+    "resource": "seal",
+    "text": "SĄD!",
+    "exit_frame": 38,
+    "static_frame": 32,
+    "text_w_px": 86,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „SĄD!” (poziom 3, seal): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 38. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki."
+  },
+  {
+    "id": "reel_shout_1_blood_en",
+    "file": "assets/anim/reels_shouts/en/okrzyk_1_blood_slice.png",
+    "category": "Animacje",
+    "size": [
+      122,
+      64
+    ],
+    "anchor": [
+      61,
+      32
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 27,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "full",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_en.tres",
+    "animations": [
+      "shout_1_blood"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        181
+      ],
+      "screen": [
+        1660,
+        181
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 1,
+    "resource": "blood",
+    "text": "SLICE!",
+    "exit_frame": 19,
+    "static_frame": 6,
+    "text_w_px": 67,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „SLICE!” (poziom 1, blood): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 19. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki."
+  },
+  {
+    "id": "reel_shout_1_souls_en",
+    "file": "assets/anim/reels_shouts/en/okrzyk_1_souls_groan.png",
+    "category": "Animacje",
+    "size": [
+      126,
+      64
+    ],
+    "anchor": [
+      63,
+      32
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 27,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_en.tres",
+    "animations": [
+      "shout_1_souls"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        181
+      ],
+      "screen": [
+        1660,
+        181
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 1,
+    "resource": "souls",
+    "text": "GROAN",
+    "exit_frame": 19,
+    "static_frame": 6,
+    "text_w_px": 71,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „GROAN” (poziom 1, souls): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 19. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki."
+  },
+  {
+    "id": "reel_shout_1_sand_en",
+    "file": "assets/anim/reels_shouts/en/okrzyk_1_sand_a_grain.png",
+    "category": "Animacje",
+    "size": [
+      144,
+      64
+    ],
+    "anchor": [
+      72,
+      32
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 27,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_en.tres",
+    "animations": [
+      "shout_1_sand"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        181
+      ],
+      "screen": [
+        1660,
+        181
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 1,
+    "resource": "sand",
+    "text": "A GRAIN",
+    "exit_frame": 19,
+    "static_frame": 6,
+    "text_w_px": 85,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „A GRAIN” (poziom 1, sand): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 19. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki."
+  },
+  {
+    "id": "reel_shout_2_blood_en",
+    "file": "assets/anim/reels_shouts/en/okrzyk_2_blood_gush.png",
+    "category": "Animacje",
+    "size": [
+      170,
+      92
+    ],
+    "anchor": [
+      85,
+      46
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 36,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "full",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_en.tres",
+    "animations": [
+      "shout_2_blood"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        172
+      ],
+      "screen": [
+        1660,
+        172
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 2,
+    "resource": "blood",
+    "text": "GUSH!",
+    "exit_frame": 27,
+    "static_frame": 11,
+    "text_w_px": 86,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „GUSH!” (poziom 2, blood): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 27. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki."
+  },
+  {
+    "id": "reel_shout_2_souls_en",
+    "file": "assets/anim/reels_shouts/en/okrzyk_2_souls_lament.png",
+    "category": "Animacje",
+    "size": [
+      208,
+      92
+    ],
+    "anchor": [
+      104,
+      46
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 36,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_en.tres",
+    "animations": [
+      "shout_2_souls"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        172
+      ],
+      "screen": [
+        1660,
+        172
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 2,
+    "resource": "souls",
+    "text": "LAMENT",
+    "exit_frame": 27,
+    "static_frame": 11,
+    "text_w_px": 117,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „LAMENT” (poziom 2, souls): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 27. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki."
+  },
+  {
+    "id": "reel_shout_2_sand_en",
+    "file": "assets/anim/reels_shouts/en/okrzyk_2_sand_breather.png",
+    "category": "Animacje",
+    "size": [
+      246,
+      94
+    ],
+    "anchor": [
+      123,
+      47
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 36,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_en.tres",
+    "animations": [
+      "shout_2_sand"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        172
+      ],
+      "screen": [
+        1660,
+        172
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 2,
+    "resource": "sand",
+    "text": "BREATHER",
+    "exit_frame": 27,
+    "static_frame": 11,
+    "text_w_px": 150,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „BREATHER” (poziom 2, sand): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 27. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki."
+  },
+  {
+    "id": "reel_shout_3_blood_en",
+    "file": "assets/anim/reels_shouts/en/okrzyk_3_blood_carnage.png",
+    "category": "Animacje",
+    "size": [
+      364,
+      132
+    ],
+    "anchor": [
+      182,
+      66
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 48,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "full",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_en.tres",
+    "animations": [
+      "shout_3_blood"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        156
+      ],
+      "screen": [
+        1660,
+        156
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 3,
+    "resource": "blood",
+    "text": "CARNAGE!",
+    "exit_frame": 38,
+    "static_frame": 32,
+    "text_w_px": 181,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „CARNAGE!” (poziom 3, blood): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 38. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki."
+  },
+  {
+    "id": "reel_shout_3_souls_en",
+    "file": "assets/anim/reels_shouts/en/okrzyk_3_souls_howl.png",
+    "category": "Animacje",
+    "size": [
+      278,
+      128
+    ],
+    "anchor": [
+      139,
+      64
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 48,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_en.tres",
+    "animations": [
+      "shout_3_souls"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        156
+      ],
+      "screen": [
+        1660,
+        156
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 3,
+    "resource": "souls",
+    "text": "HOWL!",
+    "exit_frame": 38,
+    "static_frame": 32,
+    "text_w_px": 114,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „HOWL!” (poziom 3, souls): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 38. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki."
+  },
+  {
+    "id": "reel_shout_3_sand_en",
+    "file": "assets/anim/reels_shouts/en/okrzyk_3_sand_reprieve.png",
+    "category": "Animacje",
+    "size": [
+      340,
+      128
+    ],
+    "anchor": [
+      170,
+      64
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 48,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_en.tres",
+    "animations": [
+      "shout_3_sand"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        156
+      ],
+      "screen": [
+        1660,
+        156
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 3,
+    "resource": "sand",
+    "text": "REPRIEVE!",
+    "exit_frame": 38,
+    "static_frame": 32,
+    "text_w_px": 161,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „REPRIEVE!” (poziom 3, sand): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 38. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki."
+  },
+  {
+    "id": "reel_shout_3_seal_en",
+    "file": "assets/anim/reels_shouts/en/okrzyk_3_seal_judgement.png",
+    "category": "Animacje",
+    "size": [
+      386,
+      130
+    ],
+    "anchor": [
+      193,
+      65
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 48,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_en.tres",
+    "animations": [
+      "shout_3_seal"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        156
+      ],
+      "screen": [
+        1660,
+        156
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 3,
+    "resource": "seal",
+    "text": "JUDGEMENT!",
+    "exit_frame": 38,
+    "static_frame": 32,
+    "text_w_px": 197,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „JUDGEMENT!” (poziom 3, seal): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 38. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki."
+  },
+  {
+    "id": "reel_shout_3_survivor_pl",
+    "file": "assets/anim/reels_shouts/pl/okrzyk_3_survivor_ocalony.png",
+    "category": "Animacje",
+    "size": [
+      364,
+      132
+    ],
+    "anchor": [
+      182,
+      66
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 48,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_pl.tres",
+    "animations": [
+      "shout_3_survivor"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        156
+      ],
+      "screen": [
+        1660,
+        156
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 3,
+    "resource": "survivor",
+    "text": "OCALONY!",
+    "exit_frame": 38,
+    "static_frame": 32,
+    "text_w_px": 181,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „OCALONY!” (poziom 3, survivor): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 38. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki."
+  },
+  {
+    "id": "reel_shout_3_survivor_en",
+    "file": "assets/anim/reels_shouts/en/okrzyk_3_survivor_saved.png",
+    "category": "Animacje",
+    "size": [
+      302,
+      130
+    ],
+    "anchor": [
+      151,
+      65
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 48,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_en.tres",
+    "animations": [
+      "shout_3_survivor"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        156
+      ],
+      "screen": [
+        1660,
+        156
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 3,
+    "resource": "survivor",
+    "text": "SAVED!",
+    "exit_frame": 38,
+    "static_frame": 32,
+    "text_w_px": 132,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „SAVED!” (poziom 3, survivor): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 38. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki."
+  },
+  {
+    "id": "reel_shout_4_blood_pl",
+    "file": "assets/anim/reels_shouts/pl/okrzyk_4_blood_masakra.png",
+    "category": "Animacje",
+    "size": [
+      414,
+      162
+    ],
+    "anchor": [
+      207,
+      81
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 60,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "full",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_pl.tres",
+    "animations": [
+      "shout_4_blood"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 4,
+    "resource": "blood",
+    "text": "MASAKRA!",
+    "exit_frame": 48,
+    "static_frame": 26,
+    "text_w_px": 200,
+    "hit2_frame": 12,
+    "stamp_at": [
+      113,
+      -19
+    ],
+    "amount_at": [
+      0,
+      38
+    ],
+    "plate_w_px": 236,
+    "letter_frames": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „MASAKRA!” (poziom 4, blood): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 48. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki. Poziom 4: hit_frame = uderzenie tabliczki, hit2_frame = wbicie ostatniej litery (biała klatka, rozbłysk, echo, wstrząs w taśmie); stamp_at = pieczęć ×N, amount_at = kwota (glify reel_plaque_glyphs)."
+  },
+  {
+    "id": "reel_shout_4_souls_pl",
+    "file": "assets/anim/reels_shouts/pl/okrzyk_4_souls_meka.png",
+    "category": "Animacje",
+    "size": [
+      312,
+      166
+    ],
+    "anchor": [
+      156,
+      83
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 60,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_pl.tres",
+    "animations": [
+      "shout_4_souls"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 4,
+    "resource": "souls",
+    "text": "MĘKA!",
+    "exit_frame": 48,
+    "static_frame": 23,
+    "text_w_px": 121,
+    "hit2_frame": 9,
+    "stamp_at": [
+      73,
+      -17
+    ],
+    "amount_at": [
+      0,
+      36
+    ],
+    "plate_w_px": 156,
+    "letter_frames": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „MĘKA!” (poziom 4, souls): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 48. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki. Poziom 4: hit_frame = uderzenie tabliczki, hit2_frame = wbicie ostatniej litery (biała klatka, rozbłysk, echo, wstrząs w taśmie); stamp_at = pieczęć ×N, amount_at = kwota (glify reel_plaque_glyphs)."
+  },
+  {
+    "id": "reel_shout_4_sand_pl",
+    "file": "assets/anim/reels_shouts/pl/okrzyk_4_sand_wieki.png",
+    "category": "Animacje",
+    "size": [
+      312,
+      160
+    ],
+    "anchor": [
+      156,
+      80
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 60,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_pl.tres",
+    "animations": [
+      "shout_4_sand"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 4,
+    "resource": "sand",
+    "text": "WIEKI!",
+    "exit_frame": 48,
+    "static_frame": 24,
+    "text_w_px": 121,
+    "hit2_frame": 10,
+    "stamp_at": [
+      73,
+      -18
+    ],
+    "amount_at": [
+      0,
+      37
+    ],
+    "plate_w_px": 156,
+    "letter_frames": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „WIEKI!” (poziom 4, sand): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 48. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki. Poziom 4: hit_frame = uderzenie tabliczki, hit2_frame = wbicie ostatniej litery (biała klatka, rozbłysk, echo, wstrząs w taśmie); stamp_at = pieczęć ×N, amount_at = kwota (glify reel_plaque_glyphs)."
+  },
+  {
+    "id": "reel_shout_4_seal_pl",
+    "file": "assets/anim/reels_shouts/pl/okrzyk_4_seal_wyrok.png",
+    "category": "Animacje",
+    "size": [
+      348,
+      160
+    ],
+    "anchor": [
+      174,
+      80
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 60,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_pl.tres",
+    "animations": [
+      "shout_4_seal"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 4,
+    "resource": "seal",
+    "text": "WYROK!",
+    "exit_frame": 48,
+    "static_frame": 24,
+    "text_w_px": 149,
+    "hit2_frame": 10,
+    "stamp_at": [
+      87,
+      -18
+    ],
+    "amount_at": [
+      0,
+      36
+    ],
+    "plate_w_px": 184,
+    "letter_frames": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „WYROK!” (poziom 4, seal): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 48. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki. Poziom 4: hit_frame = uderzenie tabliczki, hit2_frame = wbicie ostatniej litery (biała klatka, rozbłysk, echo, wstrząs w taśmie); stamp_at = pieczęć ×N, amount_at = kwota (glify reel_plaque_glyphs)."
+  },
+  {
+    "id": "reel_shout_4_survivor_pl",
+    "file": "assets/anim/reels_shouts/pl/okrzyk_4_survivor_cud.png",
+    "category": "Animacje",
+    "size": [
+      274,
+      158
+    ],
+    "anchor": [
+      137,
+      79
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 60,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_pl.tres",
+    "animations": [
+      "shout_4_survivor"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 4,
+    "resource": "survivor",
+    "text": "CUD!",
+    "exit_frame": 48,
+    "static_frame": 22,
+    "text_w_px": 92,
+    "hit2_frame": 8,
+    "stamp_at": [
+      58,
+      -17
+    ],
+    "amount_at": [
+      0,
+      35
+    ],
+    "plate_w_px": 126,
+    "letter_frames": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „CUD!” (poziom 4, survivor): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 48. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki. Poziom 4: hit_frame = uderzenie tabliczki, hit2_frame = wbicie ostatniej litery (biała klatka, rozbłysk, echo, wstrząs w taśmie); stamp_at = pieczęć ×N, amount_at = kwota (glify reel_plaque_glyphs)."
+  },
+  {
+    "id": "reel_shout_streak_pl",
+    "file": "assets/anim/reels_shouts/pl/okrzyk_streak_seria.png",
+    "category": "Animacje",
+    "size": [
+      326,
+      96
+    ],
+    "anchor": [
+      163,
+      48
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 36,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_pl.tres",
+    "animations": [
+      "shout_streak"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        172
+      ],
+      "screen": [
+        1660,
+        172
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 0,
+    "resource": "streak",
+    "text": "SERIA!",
+    "exit_frame": 27,
+    "static_frame": 11,
+    "text_w_px": 119,
+    "kind": "streak",
+    "stamp_at": [
+      105,
+      -5
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk serii „SERIA!” (kilka wygranych spinów pod rząd): łańcuchy dopinane po ogniwie, licznik = reel_shout_mult_<N> w stamp_at; zgniecenie od klatki 27. README okrzyki, sekcja Eskalacja."
+  },
+  {
+    "id": "reel_shout_4_blood_en",
+    "file": "assets/anim/reels_shouts/en/okrzyk_4_blood_massacre.png",
+    "category": "Animacje",
+    "size": [
+      406,
+      158
+    ],
+    "anchor": [
+      203,
+      79
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 60,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "full",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_en.tres",
+    "animations": [
+      "shout_4_blood"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 4,
+    "resource": "blood",
+    "text": "MASSACRE!",
+    "exit_frame": 48,
+    "static_frame": 27,
+    "text_w_px": 194,
+    "hit2_frame": 13,
+    "stamp_at": [
+      108,
+      -17
+    ],
+    "amount_at": [
+      0,
+      34
+    ],
+    "plate_w_px": 226,
+    "letter_frames": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „MASSACRE!” (poziom 4, blood): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 48. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki. Poziom 4: hit_frame = uderzenie tabliczki, hit2_frame = wbicie ostatniej litery (biała klatka, rozbłysk, echo, wstrząs w taśmie); stamp_at = pieczęć ×N, amount_at = kwota (glify reel_plaque_glyphs)."
+  },
+  {
+    "id": "reel_shout_4_souls_en",
+    "file": "assets/anim/reels_shouts/en/okrzyk_4_souls_agony.png",
+    "category": "Animacje",
+    "size": [
+      342,
+      160
+    ],
+    "anchor": [
+      171,
+      80
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 60,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_en.tres",
+    "animations": [
+      "shout_4_souls"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 4,
+    "resource": "souls",
+    "text": "AGONY!",
+    "exit_frame": 48,
+    "static_frame": 24,
+    "text_w_px": 144,
+    "hit2_frame": 10,
+    "stamp_at": [
+      85,
+      -18
+    ],
+    "amount_at": [
+      0,
+      37
+    ],
+    "plate_w_px": 180,
+    "letter_frames": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „AGONY!” (poziom 4, souls): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 48. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki. Poziom 4: hit_frame = uderzenie tabliczki, hit2_frame = wbicie ostatniej litery (biała klatka, rozbłysk, echo, wstrząs w taśmie); stamp_at = pieczęć ×N, amount_at = kwota (glify reel_plaque_glyphs)."
+  },
+  {
+    "id": "reel_shout_4_sand_en",
+    "file": "assets/anim/reels_shouts/en/okrzyk_4_sand_ages.png",
+    "category": "Animacje",
+    "size": [
+      304,
+      158
+    ],
+    "anchor": [
+      152,
+      79
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 60,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_en.tres",
+    "animations": [
+      "shout_4_sand"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 4,
+    "resource": "sand",
+    "text": "AGES!",
+    "exit_frame": 48,
+    "static_frame": 23,
+    "text_w_px": 116,
+    "hit2_frame": 9,
+    "stamp_at": [
+      70,
+      -17
+    ],
+    "amount_at": [
+      0,
+      35
+    ],
+    "plate_w_px": 150,
+    "letter_frames": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „AGES!” (poziom 4, sand): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 48. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki. Poziom 4: hit_frame = uderzenie tabliczki, hit2_frame = wbicie ostatniej litery (biała klatka, rozbłysk, echo, wstrząs w taśmie); stamp_at = pieczęć ×N, amount_at = kwota (glify reel_plaque_glyphs)."
+  },
+  {
+    "id": "reel_shout_4_seal_en",
+    "file": "assets/anim/reels_shouts/en/okrzyk_4_seal_verdict.png",
+    "category": "Animacje",
+    "size": [
+      386,
+      162
+    ],
+    "anchor": [
+      193,
+      81
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 60,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_en.tres",
+    "animations": [
+      "shout_4_seal"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 4,
+    "resource": "seal",
+    "text": "VERDICT!",
+    "exit_frame": 48,
+    "static_frame": 26,
+    "text_w_px": 179,
+    "hit2_frame": 12,
+    "stamp_at": [
+      102,
+      -19
+    ],
+    "amount_at": [
+      0,
+      37
+    ],
+    "plate_w_px": 214,
+    "letter_frames": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „VERDICT!” (poziom 4, seal): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 48. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki. Poziom 4: hit_frame = uderzenie tabliczki, hit2_frame = wbicie ostatniej litery (biała klatka, rozbłysk, echo, wstrząs w taśmie); stamp_at = pieczęć ×N, amount_at = kwota (glify reel_plaque_glyphs)."
+  },
+  {
+    "id": "reel_shout_4_survivor_en",
+    "file": "assets/anim/reels_shouts/en/okrzyk_4_survivor_miracle.png",
+    "category": "Animacje",
+    "size": [
+      390,
+      162
+    ],
+    "anchor": [
+      195,
+      81
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 60,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_en.tres",
+    "animations": [
+      "shout_4_survivor"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 4,
+    "resource": "survivor",
+    "text": "MIRACLE!",
+    "exit_frame": 48,
+    "static_frame": 26,
+    "text_w_px": 183,
+    "hit2_frame": 12,
+    "stamp_at": [
+      104,
+      -19
+    ],
+    "amount_at": [
+      0,
+      38
+    ],
+    "plate_w_px": 218,
+    "letter_frames": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „MIRACLE!” (poziom 4, survivor): wejście + trwanie + zniknięcie w jednej taśmie, bez pętli; uderzenie (dźwięk) na hit_frame, znikanie od klatki 48. Warstwa: nad panelem i animacjami pól, pod napisem Wielkiego Strzału; jeden okrzyk naraz, start 0,05 s po rozpoczęciu pokazu linii. Skala ×2 NEAREST. „Ogranicz ruch”: obraz statyczny tego samego rozmiaru i zaczepienia przez czas taśmy, zanik 0,1 s. README okrzyki. Poziom 4: hit_frame = uderzenie tabliczki, hit2_frame = wbicie ostatniej litery (biała klatka, rozbłysk, echo, wstrząs w taśmie); stamp_at = pieczęć ×N, amount_at = kwota (glify reel_plaque_glyphs)."
+  },
+  {
+    "id": "reel_shout_streak_en",
+    "file": "assets/anim/reels_shouts/en/okrzyk_streak_streak.png",
+    "category": "Animacje",
+    "size": [
+      368,
+      96
+    ],
+    "anchor": [
+      184,
+      48
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 36,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_en.tres",
+    "animations": [
+      "shout_streak"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        172
+      ],
+      "screen": [
+        1660,
+        172
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 0,
+    "resource": "streak",
+    "text": "STREAK!",
+    "exit_frame": 27,
+    "static_frame": 11,
+    "text_w_px": 156,
+    "kind": "streak",
+    "stamp_at": [
+      124,
+      -5
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk serii „STREAK!” (kilka wygranych spinów pod rząd): łańcuchy dopinane po ogniwie, licznik = reel_shout_mult_<N> w stamp_at; zgniecenie od klatki 27. README okrzyki, sekcja Eskalacja."
+  },
+  {
+    "id": "reel_shout_mult_2",
+    "file": "assets/anim/reels_shouts/mult/okrzyk_mult_x2.png",
+    "category": "Animacje",
+    "size": [
+      184,
+      140
+    ],
+    "anchor": [
+      92,
+      70
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 45,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_mult.tres",
+    "animations": [
+      "shout_mult_2"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "level": 0,
+    "resource": "mult",
+    "text": "×2",
+    "exit_frame": 36,
+    "static_frame": 12,
+    "text_w_px": 63,
+    "kind": "mult",
+    "value": 2,
+    "badge_w_px": 89,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Pieczęć licznika „×2” (eskalacja okrzyków, bez języka): wbijana w stamp_at okrzyku poziomu 4 albo serii; uderzenie na hit_frame, zgniecenie od klatki 36. README okrzyki, sekcja Eskalacja."
+  },
+  {
+    "id": "reel_shout_mult_3",
+    "file": "assets/anim/reels_shouts/mult/okrzyk_mult_x3.png",
+    "category": "Animacje",
+    "size": [
+      184,
+      140
+    ],
+    "anchor": [
+      92,
+      70
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 45,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_mult.tres",
+    "animations": [
+      "shout_mult_3"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "level": 0,
+    "resource": "mult",
+    "text": "×3",
+    "exit_frame": 36,
+    "static_frame": 12,
+    "text_w_px": 63,
+    "kind": "mult",
+    "value": 3,
+    "badge_w_px": 89,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Pieczęć licznika „×3” (eskalacja okrzyków, bez języka): wbijana w stamp_at okrzyku poziomu 4 albo serii; uderzenie na hit_frame, zgniecenie od klatki 36. README okrzyki, sekcja Eskalacja."
+  },
+  {
+    "id": "reel_shout_mult_4",
+    "file": "assets/anim/reels_shouts/mult/okrzyk_mult_x4.png",
+    "category": "Animacje",
+    "size": [
+      184,
+      140
+    ],
+    "anchor": [
+      92,
+      70
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 45,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_mult.tres",
+    "animations": [
+      "shout_mult_4"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "level": 0,
+    "resource": "mult",
+    "text": "×4",
+    "exit_frame": 36,
+    "static_frame": 12,
+    "text_w_px": 63,
+    "kind": "mult",
+    "value": 4,
+    "badge_w_px": 89,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Pieczęć licznika „×4” (eskalacja okrzyków, bez języka): wbijana w stamp_at okrzyku poziomu 4 albo serii; uderzenie na hit_frame, zgniecenie od klatki 36. README okrzyki, sekcja Eskalacja."
+  },
+  {
+    "id": "reel_shout_mult_5",
+    "file": "assets/anim/reels_shouts/mult/okrzyk_mult_x5.png",
+    "category": "Animacje",
+    "size": [
+      184,
+      140
+    ],
+    "anchor": [
+      92,
+      70
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 45,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_mult.tres",
+    "animations": [
+      "shout_mult_5"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "level": 0,
+    "resource": "mult",
+    "text": "×5",
+    "exit_frame": 36,
+    "static_frame": 12,
+    "text_w_px": 63,
+    "kind": "mult",
+    "value": 5,
+    "badge_w_px": 89,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Pieczęć licznika „×5” (eskalacja okrzyków, bez języka): wbijana w stamp_at okrzyku poziomu 4 albo serii; uderzenie na hit_frame, zgniecenie od klatki 36. README okrzyki, sekcja Eskalacja."
+  },
+  {
+    "id": "reel_shout_mult_6",
+    "file": "assets/anim/reels_shouts/mult/okrzyk_mult_x6.png",
+    "category": "Animacje",
+    "size": [
+      184,
+      140
+    ],
+    "anchor": [
+      92,
+      70
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 45,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_mult.tres",
+    "animations": [
+      "shout_mult_6"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "level": 0,
+    "resource": "mult",
+    "text": "×6",
+    "exit_frame": 36,
+    "static_frame": 12,
+    "text_w_px": 63,
+    "kind": "mult",
+    "value": 6,
+    "badge_w_px": 89,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Pieczęć licznika „×6” (eskalacja okrzyków, bez języka): wbijana w stamp_at okrzyku poziomu 4 albo serii; uderzenie na hit_frame, zgniecenie od klatki 36. README okrzyki, sekcja Eskalacja."
+  },
+  {
+    "id": "reel_shout_mult_7",
+    "file": "assets/anim/reels_shouts/mult/okrzyk_mult_x7.png",
+    "category": "Animacje",
+    "size": [
+      184,
+      140
+    ],
+    "anchor": [
+      92,
+      70
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 45,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_mult.tres",
+    "animations": [
+      "shout_mult_7"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "level": 0,
+    "resource": "mult",
+    "text": "×7",
+    "exit_frame": 36,
+    "static_frame": 12,
+    "text_w_px": 63,
+    "kind": "mult",
+    "value": 7,
+    "badge_w_px": 89,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Pieczęć licznika „×7” (eskalacja okrzyków, bez języka): wbijana w stamp_at okrzyku poziomu 4 albo serii; uderzenie na hit_frame, zgniecenie od klatki 36. README okrzyki, sekcja Eskalacja."
+  },
+  {
+    "id": "reel_shout_mult_8",
+    "file": "assets/anim/reels_shouts/mult/okrzyk_mult_x8.png",
+    "category": "Animacje",
+    "size": [
+      184,
+      140
+    ],
+    "anchor": [
+      92,
+      70
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 45,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_mult.tres",
+    "animations": [
+      "shout_mult_8"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "level": 0,
+    "resource": "mult",
+    "text": "×8",
+    "exit_frame": 36,
+    "static_frame": 12,
+    "text_w_px": 63,
+    "kind": "mult",
+    "value": 8,
+    "badge_w_px": 89,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Pieczęć licznika „×8” (eskalacja okrzyków, bez języka): wbijana w stamp_at okrzyku poziomu 4 albo serii; uderzenie na hit_frame, zgniecenie od klatki 36. README okrzyki, sekcja Eskalacja."
+  },
+  {
+    "id": "reel_shout_mult_9",
+    "file": "assets/anim/reels_shouts/mult/okrzyk_mult_x9.png",
+    "category": "Animacje",
+    "size": [
+      184,
+      140
+    ],
+    "anchor": [
+      92,
+      70
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 45,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_shouts/reels_shouts_mult.tres",
+    "animations": [
+      "shout_mult_9"
+    ],
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "level": 0,
+    "resource": "mult",
+    "text": "×9",
+    "exit_frame": 36,
+    "static_frame": 12,
+    "text_w_px": 63,
+    "kind": "mult",
+    "value": 9,
+    "badge_w_px": 89,
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Pieczęć licznika „×9” (eskalacja okrzyków, bez języka): wbijana w stamp_at okrzyku poziomu 4 albo serii; uderzenie na hit_frame, zgniecenie od klatki 36. README okrzyki, sekcja Eskalacja."
+  },
+  {
+    "id": "reel_shout_1_blood_pl_static",
+    "file": "assets/anim/reels_shouts/static/pl/okrzyk_1_blood_ciach.png",
+    "category": "Animacje",
+    "size": [
+      124,
+      64
+    ],
+    "anchor": [
+      62,
+      32
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        181
+      ],
+      "screen": [
+        1660,
+        181
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 1,
+    "resource": "blood",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „CIACH!” – wersja „ogranicz ruch” (= klatka 6 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_1_souls_pl_static",
+    "file": "assets/anim/reels_shouts/static/pl/okrzyk_1_souls_jek.png",
+    "category": "Animacje",
+    "size": [
+      92,
+      72
+    ],
+    "anchor": [
+      46,
+      36
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        181
+      ],
+      "screen": [
+        1660,
+        181
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 1,
+    "resource": "souls",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „JĘK” – wersja „ogranicz ruch” (= klatka 6 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_1_sand_pl_static",
+    "file": "assets/anim/reels_shouts/static/pl/okrzyk_1_sand_ziarnko.png",
+    "category": "Animacje",
+    "size": [
+      150,
+      66
+    ],
+    "anchor": [
+      75,
+      33
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        181
+      ],
+      "screen": [
+        1660,
+        181
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 1,
+    "resource": "sand",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „ZIARNKO” – wersja „ogranicz ruch” (= klatka 6 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_2_blood_pl_static",
+    "file": "assets/anim/reels_shouts/static/pl/okrzyk_2_blood_chlust.png",
+    "category": "Animacje",
+    "size": [
+      212,
+      92
+    ],
+    "anchor": [
+      106,
+      46
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        172
+      ],
+      "screen": [
+        1660,
+        172
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 2,
+    "resource": "blood",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „CHLUST!” – wersja „ogranicz ruch” (= klatka 11 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_2_souls_pl_static",
+    "file": "assets/anim/reels_shouts/static/pl/okrzyk_2_souls_lament.png",
+    "category": "Animacje",
+    "size": [
+      208,
+      92
+    ],
+    "anchor": [
+      104,
+      46
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        172
+      ],
+      "screen": [
+        1660,
+        172
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 2,
+    "resource": "souls",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „LAMENT” – wersja „ogranicz ruch” (= klatka 11 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_2_sand_pl_static",
+    "file": "assets/anim/reels_shouts/static/pl/okrzyk_2_sand_oddech.png",
+    "category": "Animacje",
+    "size": [
+      202,
+      92
+    ],
+    "anchor": [
+      101,
+      46
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        172
+      ],
+      "screen": [
+        1660,
+        172
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 2,
+    "resource": "sand",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „ODDECH” – wersja „ogranicz ruch” (= klatka 11 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_3_blood_pl_static",
+    "file": "assets/anim/reels_shouts/static/pl/okrzyk_3_blood_rzez.png",
+    "category": "Animacje",
+    "size": [
+      270,
+      136
+    ],
+    "anchor": [
+      135,
+      68
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        156
+      ],
+      "screen": [
+        1660,
+        156
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 3,
+    "resource": "blood",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „RZEŹ!” – wersja „ogranicz ruch” (= klatka 32 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_3_souls_pl_static",
+    "file": "assets/anim/reels_shouts/static/pl/okrzyk_3_souls_skowyt.png",
+    "category": "Animacje",
+    "size": [
+      342,
+      130
+    ],
+    "anchor": [
+      171,
+      65
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        156
+      ],
+      "screen": [
+        1660,
+        156
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 3,
+    "resource": "souls",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „SKOWYT!” – wersja „ogranicz ruch” (= klatka 32 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_3_sand_pl_static",
+    "file": "assets/anim/reels_shouts/static/pl/okrzyk_3_sand_zwloka.png",
+    "category": "Animacje",
+    "size": [
+      342,
+      130
+    ],
+    "anchor": [
+      171,
+      65
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        156
+      ],
+      "screen": [
+        1660,
+        156
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 3,
+    "resource": "sand",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „ZWŁOKA!” – wersja „ogranicz ruch” (= klatka 32 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_3_seal_pl_static",
+    "file": "assets/anim/reels_shouts/static/pl/okrzyk_3_seal_sad.png",
+    "category": "Animacje",
+    "size": [
+      242,
+      136
+    ],
+    "anchor": [
+      121,
+      68
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        156
+      ],
+      "screen": [
+        1660,
+        156
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 3,
+    "resource": "seal",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „SĄD!” – wersja „ogranicz ruch” (= klatka 32 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_1_blood_en_static",
+    "file": "assets/anim/reels_shouts/static/en/okrzyk_1_blood_slice.png",
+    "category": "Animacje",
+    "size": [
+      122,
+      64
+    ],
+    "anchor": [
+      61,
+      32
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        181
+      ],
+      "screen": [
+        1660,
+        181
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 1,
+    "resource": "blood",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „SLICE!” – wersja „ogranicz ruch” (= klatka 6 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_1_souls_en_static",
+    "file": "assets/anim/reels_shouts/static/en/okrzyk_1_souls_groan.png",
+    "category": "Animacje",
+    "size": [
+      126,
+      64
+    ],
+    "anchor": [
+      63,
+      32
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        181
+      ],
+      "screen": [
+        1660,
+        181
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 1,
+    "resource": "souls",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „GROAN” – wersja „ogranicz ruch” (= klatka 6 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_1_sand_en_static",
+    "file": "assets/anim/reels_shouts/static/en/okrzyk_1_sand_a_grain.png",
+    "category": "Animacje",
+    "size": [
+      144,
+      64
+    ],
+    "anchor": [
+      72,
+      32
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        181
+      ],
+      "screen": [
+        1660,
+        181
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 1,
+    "resource": "sand",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „A GRAIN” – wersja „ogranicz ruch” (= klatka 6 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_2_blood_en_static",
+    "file": "assets/anim/reels_shouts/static/en/okrzyk_2_blood_gush.png",
+    "category": "Animacje",
+    "size": [
+      170,
+      92
+    ],
+    "anchor": [
+      85,
+      46
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        172
+      ],
+      "screen": [
+        1660,
+        172
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 2,
+    "resource": "blood",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „GUSH!” – wersja „ogranicz ruch” (= klatka 11 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_2_souls_en_static",
+    "file": "assets/anim/reels_shouts/static/en/okrzyk_2_souls_lament.png",
+    "category": "Animacje",
+    "size": [
+      208,
+      92
+    ],
+    "anchor": [
+      104,
+      46
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        172
+      ],
+      "screen": [
+        1660,
+        172
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 2,
+    "resource": "souls",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „LAMENT” – wersja „ogranicz ruch” (= klatka 11 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_2_sand_en_static",
+    "file": "assets/anim/reels_shouts/static/en/okrzyk_2_sand_breather.png",
+    "category": "Animacje",
+    "size": [
+      246,
+      94
+    ],
+    "anchor": [
+      123,
+      47
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        172
+      ],
+      "screen": [
+        1660,
+        172
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 2,
+    "resource": "sand",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „BREATHER” – wersja „ogranicz ruch” (= klatka 11 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_3_blood_en_static",
+    "file": "assets/anim/reels_shouts/static/en/okrzyk_3_blood_carnage.png",
+    "category": "Animacje",
+    "size": [
+      364,
+      132
+    ],
+    "anchor": [
+      182,
+      66
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        156
+      ],
+      "screen": [
+        1660,
+        156
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 3,
+    "resource": "blood",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „CARNAGE!” – wersja „ogranicz ruch” (= klatka 32 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_3_souls_en_static",
+    "file": "assets/anim/reels_shouts/static/en/okrzyk_3_souls_howl.png",
+    "category": "Animacje",
+    "size": [
+      278,
+      128
+    ],
+    "anchor": [
+      139,
+      64
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        156
+      ],
+      "screen": [
+        1660,
+        156
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 3,
+    "resource": "souls",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „HOWL!” – wersja „ogranicz ruch” (= klatka 32 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_3_sand_en_static",
+    "file": "assets/anim/reels_shouts/static/en/okrzyk_3_sand_reprieve.png",
+    "category": "Animacje",
+    "size": [
+      340,
+      128
+    ],
+    "anchor": [
+      170,
+      64
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        156
+      ],
+      "screen": [
+        1660,
+        156
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 3,
+    "resource": "sand",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „REPRIEVE!” – wersja „ogranicz ruch” (= klatka 32 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_3_seal_en_static",
+    "file": "assets/anim/reels_shouts/static/en/okrzyk_3_seal_judgement.png",
+    "category": "Animacje",
+    "size": [
+      386,
+      130
+    ],
+    "anchor": [
+      193,
+      65
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        156
+      ],
+      "screen": [
+        1660,
+        156
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 3,
+    "resource": "seal",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „JUDGEMENT!” – wersja „ogranicz ruch” (= klatka 32 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_3_survivor_pl_static",
+    "file": "assets/anim/reels_shouts/static/pl/okrzyk_3_survivor_ocalony.png",
+    "category": "Animacje",
+    "size": [
+      364,
+      132
+    ],
+    "anchor": [
+      182,
+      66
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        156
+      ],
+      "screen": [
+        1660,
+        156
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 3,
+    "resource": "survivor",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „OCALONY!” – wersja „ogranicz ruch” (= klatka 32 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_3_survivor_en_static",
+    "file": "assets/anim/reels_shouts/static/en/okrzyk_3_survivor_saved.png",
+    "category": "Animacje",
+    "size": [
+      302,
+      130
+    ],
+    "anchor": [
+      151,
+      65
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        156
+      ],
+      "screen": [
+        1660,
+        156
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 3,
+    "resource": "survivor",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „SAVED!” – wersja „ogranicz ruch” (= klatka 32 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_4_blood_pl_static",
+    "file": "assets/anim/reels_shouts/static/pl/okrzyk_4_blood_masakra.png",
+    "category": "Animacje",
+    "size": [
+      414,
+      162
+    ],
+    "anchor": [
+      207,
+      81
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 4,
+    "resource": "blood",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „MASAKRA!” – wersja „ogranicz ruch” (= klatka 26 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_4_souls_pl_static",
+    "file": "assets/anim/reels_shouts/static/pl/okrzyk_4_souls_meka.png",
+    "category": "Animacje",
+    "size": [
+      312,
+      166
+    ],
+    "anchor": [
+      156,
+      83
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 4,
+    "resource": "souls",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „MĘKA!” – wersja „ogranicz ruch” (= klatka 23 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_4_sand_pl_static",
+    "file": "assets/anim/reels_shouts/static/pl/okrzyk_4_sand_wieki.png",
+    "category": "Animacje",
+    "size": [
+      312,
+      160
+    ],
+    "anchor": [
+      156,
+      80
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 4,
+    "resource": "sand",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „WIEKI!” – wersja „ogranicz ruch” (= klatka 24 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_4_seal_pl_static",
+    "file": "assets/anim/reels_shouts/static/pl/okrzyk_4_seal_wyrok.png",
+    "category": "Animacje",
+    "size": [
+      348,
+      160
+    ],
+    "anchor": [
+      174,
+      80
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 4,
+    "resource": "seal",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „WYROK!” – wersja „ogranicz ruch” (= klatka 24 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_4_survivor_pl_static",
+    "file": "assets/anim/reels_shouts/static/pl/okrzyk_4_survivor_cud.png",
+    "category": "Animacje",
+    "size": [
+      274,
+      158
+    ],
+    "anchor": [
+      137,
+      79
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 4,
+    "resource": "survivor",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „CUD!” – wersja „ogranicz ruch” (= klatka 22 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_streak_pl_static",
+    "file": "assets/anim/reels_shouts/static/pl/okrzyk_streak_seria.png",
+    "category": "Animacje",
+    "size": [
+      326,
+      96
+    ],
+    "anchor": [
+      163,
+      48
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        172
+      ],
+      "screen": [
+        1660,
+        172
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "pl",
+    "level": 0,
+    "resource": "streak",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „SERIA!” – wersja „ogranicz ruch” (= klatka 11 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_4_blood_en_static",
+    "file": "assets/anim/reels_shouts/static/en/okrzyk_4_blood_massacre.png",
+    "category": "Animacje",
+    "size": [
+      406,
+      158
+    ],
+    "anchor": [
+      203,
+      79
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 4,
+    "resource": "blood",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „MASSACRE!” – wersja „ogranicz ruch” (= klatka 27 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_4_souls_en_static",
+    "file": "assets/anim/reels_shouts/static/en/okrzyk_4_souls_agony.png",
+    "category": "Animacje",
+    "size": [
+      342,
+      160
+    ],
+    "anchor": [
+      171,
+      80
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 4,
+    "resource": "souls",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „AGONY!” – wersja „ogranicz ruch” (= klatka 24 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_4_sand_en_static",
+    "file": "assets/anim/reels_shouts/static/en/okrzyk_4_sand_ages.png",
+    "category": "Animacje",
+    "size": [
+      304,
+      158
+    ],
+    "anchor": [
+      152,
+      79
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 4,
+    "resource": "sand",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „AGES!” – wersja „ogranicz ruch” (= klatka 23 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_4_seal_en_static",
+    "file": "assets/anim/reels_shouts/static/en/okrzyk_4_seal_verdict.png",
+    "category": "Animacje",
+    "size": [
+      386,
+      162
+    ],
+    "anchor": [
+      193,
+      81
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 4,
+    "resource": "seal",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „VERDICT!” – wersja „ogranicz ruch” (= klatka 26 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_4_survivor_en_static",
+    "file": "assets/anim/reels_shouts/static/en/okrzyk_4_survivor_miracle.png",
+    "category": "Animacje",
+    "size": [
+      390,
+      162
+    ],
+    "anchor": [
+      195,
+      81
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 4,
+    "resource": "survivor",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „MIRACLE!” – wersja „ogranicz ruch” (= klatka 26 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_streak_en_static",
+    "file": "assets/anim/reels_shouts/static/en/okrzyk_streak_streak.png",
+    "category": "Animacje",
+    "size": [
+      368,
+      96
+    ],
+    "anchor": [
+      184,
+      48
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        172
+      ],
+      "screen": [
+        1660,
+        172
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "lang": "en",
+    "level": 0,
+    "resource": "streak",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „STREAK!” – wersja „ogranicz ruch” (= klatka 11 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_mult_2_static",
+    "file": "assets/anim/reels_shouts/static/mult/okrzyk_mult_x2.png",
+    "category": "Animacje",
+    "size": [
+      184,
+      140
+    ],
+    "anchor": [
+      92,
+      70
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "level": 0,
+    "resource": "mult",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „×2” – wersja „ogranicz ruch” (= klatka 12 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_mult_3_static",
+    "file": "assets/anim/reels_shouts/static/mult/okrzyk_mult_x3.png",
+    "category": "Animacje",
+    "size": [
+      184,
+      140
+    ],
+    "anchor": [
+      92,
+      70
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "level": 0,
+    "resource": "mult",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „×3” – wersja „ogranicz ruch” (= klatka 12 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_mult_4_static",
+    "file": "assets/anim/reels_shouts/static/mult/okrzyk_mult_x4.png",
+    "category": "Animacje",
+    "size": [
+      184,
+      140
+    ],
+    "anchor": [
+      92,
+      70
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "level": 0,
+    "resource": "mult",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „×4” – wersja „ogranicz ruch” (= klatka 12 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_mult_5_static",
+    "file": "assets/anim/reels_shouts/static/mult/okrzyk_mult_x5.png",
+    "category": "Animacje",
+    "size": [
+      184,
+      140
+    ],
+    "anchor": [
+      92,
+      70
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "level": 0,
+    "resource": "mult",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „×5” – wersja „ogranicz ruch” (= klatka 12 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_mult_6_static",
+    "file": "assets/anim/reels_shouts/static/mult/okrzyk_mult_x6.png",
+    "category": "Animacje",
+    "size": [
+      184,
+      140
+    ],
+    "anchor": [
+      92,
+      70
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "level": 0,
+    "resource": "mult",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „×6” – wersja „ogranicz ruch” (= klatka 12 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_mult_7_static",
+    "file": "assets/anim/reels_shouts/static/mult/okrzyk_mult_x7.png",
+    "category": "Animacje",
+    "size": [
+      184,
+      140
+    ],
+    "anchor": [
+      92,
+      70
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "level": 0,
+    "resource": "mult",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „×7” – wersja „ogranicz ruch” (= klatka 12 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_mult_8_static",
+    "file": "assets/anim/reels_shouts/static/mult/okrzyk_mult_x8.png",
+    "category": "Animacje",
+    "size": [
+      184,
+      140
+    ],
+    "anchor": [
+      92,
+      70
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "level": 0,
+    "resource": "mult",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „×8” – wersja „ogranicz ruch” (= klatka 12 taśmy). README okrzyki."
+  },
+  {
+    "id": "reel_shout_mult_9_static",
+    "file": "assets/anim/reels_shouts/static/mult/okrzyk_mult_x9.png",
+    "category": "Animacje",
+    "size": [
+      184,
+      140
+    ],
+    "anchor": [
+      92,
+      70
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "panel",
+      "pos": [
+        259,
+        150
+      ],
+      "screen": [
+        1660,
+        150
+      ],
+      "wide_rule": "x = min(1660, 1908 − połowa szerokości napisu na ekranie)"
+    },
+    "layer": "shout",
+    "level": 0,
+    "resource": "mult",
+    "status": "placeholder",
+    "source": "v3: szkic okrzyków nad maszyną 16.12.2026; art/anim_v3/reels_bonus_src/okrzyki/README.md",
+    "note": "Okrzyk „×9” – wersja „ogranicz ruch” (= klatka 12 taśmy). README okrzyki."
+  }
+]

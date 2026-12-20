@@ -1,35 +1,103 @@
 # Piwnica v4 (przegląd 13.11 – Z06, Z07-UI, Z09-UI, Z10, Z14, Z22): komponenty UI bez pełnej gry.
-# - J4HandFan: zawsze 3 rewersy, `shake()` rusza rewersami całymi pikselami, przy „Ogranicz ruch” stoi,
+# - PerkStrip (17.12 – zamiast wachlarza Ręki): płytki przy dole, najechanie unosi (bez – przy „Ogranicz ruch”), dip,
 # - J4WaveBadge: sam czas (bez `NEXT WAVE`), `−N` tylko przy `chute.lost` > 0,
 # - Damned: wycena tylko Krew/Dusze (bez plakietki Ciężaru i grzechu),
 # - BACKROOM: wnęka z latarnią w prawym panelu (v5, pakiet 2 27.11) woła open_backroom,
 # - ResourceRowJ4 v5: 3 kolumny (Krew, Dusze, Gniazda), podpowiedź zaczyna się od nazwy, pasek Lat w gzymsie,
-# - SidePanelJ4 v5: 413 px, rama `side_panel_v5_*`, wnęki z samą ikoną w slotach z v5/side-panel-slots.json.
+# - SidePanelJ4 v6 (automat, 14.12): szerokość ramy z v6/side-panel-slots.json (`_width`), rama `side_panel_v6_*`,
+#   bębny i wajcha w slotach; węzły wnęk kategorii zostają (samouczek) w swoich slotach.
 extends GutTest
 
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
+const CELLAR := "res://scenes/cellar/cellar.tscn"
+
+
+## Kopia flag samouczka sprzed pliku – test_bonus_trigger_starts_banner woła mark_all_seen().
+var _tutorial_flags: Dictionary = {}
+var _tutorial_skip: bool = false
 
 
 func before_all() -> void:
 	Settings.set(&"persist", false)
+	_tutorial_flags = Meta.tutorial_flags.duplicate(true)
+	_tutorial_skip = Settings.tutorial_skip
 
 
+## Stan globalny (Settings, Meta) nie przecieka do kolejnych plików testów: tutorial_skip=true wyłączał kwestie
+## samouczka w test_character_flow / test_pact_choice uruchamianych po tym pliku.
 func after_each() -> void:
 	Settings.set_value(&"reduce_motion", false)
+	Settings.set_value(&"tutorial_skip", _tutorial_skip)
 
 
-func test_hand_fan_always_three_backs_and_shakes() -> void:
-	var f := J4HandFan.new()
-	add_child_autofree(f)
-	f.show_count(0)
-	var cards := f.get_child(1) as Control
-	assert_eq(cards.get_child_count(), 3, "zawsze 3 rewersy (Z10)")
-	f.shake()
-	assert_ne(cards.position.x, 0.0, "potrząśnięcie przesuwa rewersy")
+func after_all() -> void:
+	Meta.tutorial_flags = _tutorial_flags
+
+
+func test_perk_strip_tiles_hover_and_reduce_motion() -> void:
+	var host := Control.new()
+	host.size = Vector2(1920, 1080)
+	add_child_autofree(host)
+	var strip := PerkStrip.new()
+	host.add_child(strip)
+	strip.place(1920 - SidePanelJ4.frame_width())
+	var demo := PerkStrip.demo_items(8)
+	assert_eq(demo.size(), 8, "zestaw demonstracyjny ma zadaną liczbę płytek")
+	for it: Dictionary in demo:
+		assert_true(UiAssets.has(StringName(str(it["icon_id"]))), "ikona z manifestu: %s" % it["icon_id"])
 	Settings.set_value(&"reduce_motion", true)
-	cards.position.x = 0
-	f.shake()
-	assert_eq(cards.position.x, 0.0, "Ogranicz ruch – bez potrząsania")
+	strip.set_items(demo)
+	assert_eq(strip.tiles().size(), 8)
+	var t0 := strip.tiles()[0]
+	var y := t0.position.y
+	assert_true(t0.position.y + t0.size.y <= 1080.0, "płytka przy dolnej krawędzi, w ekranie")
+	strip.hover_tile(0)
+	assert_eq(strip.hovered(), 0)
+	assert_eq(t0.position.y, y, "Ogranicz ruch – bez uniesienia")
+	Settings.set_value(&"reduce_motion", false)
+	strip.hover_tile(1)
+	assert_eq(strip.hovered(), 1, "najechanie przechodzi na drugą płytkę")
+	assert_lt(strip.tiles()[1].position.y, y, "uniesienie płytki")
+	strip.dip(true)
+	assert_eq(strip.hovered(), -1, "zjazd paska gasi najechanie")
+	assert_gt(strip.tiles()[0].position.y, y)
+
+
+func test_perk_strip_side_layout_and_levels() -> void:
+	var host := Control.new()
+	host.size = Vector2(1920, 1080)
+	add_child_autofree(host)
+	var strip := PerkStrip.new()
+	strip.layout = &"side"
+	host.add_child(strip)
+	var fw := 1920.0 - SidePanelJ4.frame_width()
+	strip.place(fw)
+	var demo := PerkStrip.demo_items(10)
+	var lv: Array[int] = []
+	for it: Dictionary in demo:
+		lv.append(int(it["level"]))
+	assert_true(lv.has(1) and lv.has(2) and lv.has(3), "zestaw demonstracyjny ma poziomy 1, 2 i 3")
+	Settings.set_value(&"reduce_motion", true)
+	strip.set_items(demo)
+	var t0 := strip.tiles()[0]
+	assert_lt(t0.position.x + t0.size.x, fw + 1.0, "kolumna w polu gry, przy prawej krawędzi")
+	assert_gt(t0.position.x, fw - 200.0)
+	assert_eq(strip.tiles()[1].position.x, t0.position.x, "kolejna płytka pod spodem")
+	assert_gt(strip.tiles()[1].position.y, t0.position.y)
+	assert_lt(strip.tiles()[9].position.x, t0.position.x, "za długa kolumna zawija się w lewo")
+	strip.dip(true)
+	assert_eq(strip.tiles()[0].position, t0.position, "boczna kolumna nie zjeżdża pod dymkiem")
+	var i1 := lv.find(1)
+	strip.set_level(i1, 2)
+	assert_eq(strip.level(i1), 2)
+	assert_false(strip.upgrading(i1), "Ogranicz ruch – ulepszenie bez animacji")
+	Settings.set_value(&"reduce_motion", false)
+	strip.set_level(i1, 3)
+	assert_true(strip.upgrading(i1), "animacja ulepszenia")
+	strip.set_level(i1, 9)
+	assert_eq(strip.level(i1), 3, "poziom ograniczony do 3")
+	strip.set_layout(&"bottom")
+	assert_eq(strip.tiles()[1].position.y, strip.tiles()[0].position.y, "przełączenie na rząd")
 
 
 func test_wave_badge_time_only_and_lost() -> void:
@@ -75,7 +143,7 @@ func test_backroom_niche_in_panel_opens_backroom() -> void:
 	Save.enabled = false
 	GameAPI.start_life({"seed": 3})
 	var p := SidePanelJ4.new()
-	p.size = Vector2(SidePanelJ4.W, 1080)
+	p.size = Vector2(SidePanelJ4.frame_width(), 1080)
 	add_child_autofree(p)
 	var b := p.find_child("Card_backroom", true, false) as CategoryCard
 	assert_not_null(b, "v5: wnęka BACKROOM (latarnia) w panelu")
@@ -104,34 +172,43 @@ func test_currencies_three_columns_tooltip_starts_with_name() -> void:
 	var i := 0
 	for slot: String in keys:
 		var box := boxes[i] as Control
-		assert_eq(box.position + r.position, SidePanelSlots.rect(slot).position, "%s w slocie" % slot)
+		# 18.12: kolumna = slot liczby poszerzony w górę o ikonę (ikony rysuje gra, nie rama)
+		var sr := SidePanelSlots.rect(slot)
+		assert_eq(Rect2(box.position + r.position, box.size).end, sr.end, "%s – dół i boki w slocie" % slot)
+		assert_eq(box.position.x + r.position.x, sr.position.x, "%s w slocie (x)" % slot)
 		assert_true(box.tooltip_text.begins_with(tr(keys[slot])), "podpowiedź zaczyna się od nazwy")
 		i += 1
-	assert_not_null(r.find_child("YearsStrip", false, false), "pasek Lat w gzymsie")
+	var strip := r.find_child("YearsStrip", true, false) as Control
+	assert_not_null(strip, "pasek Lat – węzeł zostaje (kotwica +2 YEARS)")
+	assert_eq(strip.is_visible_in_tree(), ResourceRowJ4.SHOW_YEARS_STRIP, "18.12: pasek Lat zdjęty z widoku")
 
 
 func test_side_panel_frame_and_slots() -> void:
 	var p := SidePanelJ4.new()
-	p.size = Vector2(SidePanelJ4.W, 1080)
+	p.size = Vector2(SidePanelJ4.frame_width(), 1080)
 	add_child_autofree(p)
-	assert_eq(SidePanelJ4.W, 413, "rama 413 px (ekran x 1507…1920)")
+	assert_eq(SidePanelJ4.frame_width(), int(SidePanelSlots.meta("_width", 0)), "szerokość ramy z JSON slotów")
+	assert_eq(p.panel_w, SidePanelJ4.frame_width())
 	var frame := p.get_node(^"Frame") as TextureRect
-	assert_eq(frame.texture, UiAssets.texture(&"side_panel_v5_top"), "v5: góra ramy z manifestu")
+	assert_eq(frame.texture, UiAssets.texture(SidePanelJ4.FRAME_TOP), "v6: góra ramy z manifestu")
 	assert_eq(frame.stretch_mode, TextureRect.STRETCH_KEEP, "bez skalowania")
-	assert_eq(frame.texture_filter, UiAssets.texture_filter(&"side_panel_v5_top"), "filtr z manifestu")
+	assert_eq(frame.texture_filter, UiAssets.texture_filter(SidePanelJ4.FRAME_TOP), "filtr z manifestu")
 	for id: StringName in [&"build", &"schematics", &"helpers", &"demon", &"envelopes", &"perk_tree"]:
 		var c := p.find_child("Card_%s" % String(id), true, false) as CategoryCard
 		assert_not_null(c, "wnęka %s" % id)
 		assert_eq(Rect2(c.global_position - p.global_position, c.size), SidePanelSlots.rect(String(id)),
 			"wnęka %s w slocie" % id)
 		assert_eq(c.find_children("*", "Label", true, false).size(), 0, "v5: pod kategoriami bez napisów")
-	var hg := p.find_child("Hourglass", true, false) as TextureRect
-	assert_eq(Rect2(hg.global_position - p.global_position, hg.size), SidePanelSlots.rect("hourglass"))
+	assert_not_null(p.reels(), "v6: bębny automatu w panelu")
+	assert_not_null(p.lever(), "v6: wajcha na ramie")
+	for i in 9:
+		assert_true(SidePanelSlots.rect("reel_%d" % i).has_area(), "slot pola bębna %d" % i)
 	var bottom := p.get_node(^"Bottom") as TextureRect
 	var fill := p.get_node(^"Fill") as TextureRect
 	assert_eq(frame.size.y + bottom.size.y, 1080.0, "przy 1080: góra + dół, bez pasa")
 	assert_false(fill.visible)
-	p.size = Vector2(SidePanelJ4.W, 1440)  # okno wyższe (aspect expand): dół przy dolnej krawędzi, pas pomiędzy
+	# okno wyższe (aspect expand): dół przy dolnej krawędzi, pas pomiędzy
+	p.size = Vector2(SidePanelJ4.frame_width(), 1440)
 	assert_eq(bottom.position.y + bottom.size.y, 1440.0, "dół przypięty do dołu")
 	assert_true(fill.visible)
 	assert_eq(fill.position.y, frame.size.y)
@@ -296,7 +373,7 @@ func test_tribute_click_calls_pay_tribute() -> void:
 func test_tab_toggles_backroom_even_with_focused_button() -> void:
 	Save.enabled = false
 	GameAPI.start_life({"seed": 3})
-	var cellar := (load("res://scenes/cellar/cellar.tscn") as PackedScene).instantiate() as Control
+	var cellar := (load(CELLAR) as PackedScene).instantiate() as Control
 	add_child_autofree(cellar)
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_ALL
@@ -315,4 +392,372 @@ func test_tab_toggles_backroom_even_with_focused_button() -> void:
 	get_viewport().push_input(up)
 	get_viewport().push_input(ev.duplicate())
 	assert_eq(Run.screen(), &"", "drugi Tab wraca do Piwnicy")
+	GameAPI.decide({"id": "debug_end_life"})
+
+
+## 17.12.2026: trzy zakładki w łukach pod licznikami – MACHINES = MachinesScreen (→ sklep), ALEMBIC (trzeci łuk,
+## slot ramy `tab_soon`; BACK zamyka).
+func test_panel_tabs_three_buttons_in_arches() -> void:
+	Save.enabled = false
+	GameAPI.start_life({"seed": 3})
+	var p := SidePanelJ4.new()
+	p.size = Vector2(SidePanelJ4.frame_width(), 1080)
+	add_child_autofree(p)
+	var tabs := p.tabs()
+	assert_not_null(tabs, "zakładki pod licznikami (sloty tab_*)")
+	for t: Array in PanelTabs.TABS:
+		var id: StringName = t[0]
+		var b := tabs.button(id)
+		assert_not_null(b, "przycisk %s" % id)
+		assert_ne(b.text, "", "napis z tr()")
+		var arch := SidePanelSlots.rect(str(t[3]))
+		assert_true(Rect2(b.position, b.size).encloses(arch), "przycisk obejmuje łuk %s" % id)
+		assert_true(b.position.x >= 0.0 and b.position.x + b.size.x <= p.panel_w, "w ramie panelu")
+	tabs.refresh()
+	assert_false(tabs.button(&"machines").disabled, "w życiu zakładka MASZYNY dostępna")
+	tabs.button(&"machines").pressed.emit()
+	assert_eq(tabs.open_tab, &"machines", "MACHINES otwiera ekran zakładki (MachinesScreen, nie open_build)")
+	var ms := tabs.find_child("MachinesScreen", true, false) as MachinesScreen
+	assert_not_null(ms, "MachinesScreen w warstwie zakładek")
+	ms.refresh()
+	assert_eq(ms.find_children("Hit_*", "", true, false).size(), DB.machines_by_family(&"verdict").size()
+		+ DB.machines_by_family(&"trial").size() + DB.machines_by_family(&"penance").size(), "wszystkie Maszyny na półkach")
+	ms.tab_requested.emit(&"shop", {"tab": "schematics"})
+	assert_eq(tabs.open_tab, &"shop", "ZDOBĄDŹ SCHEMAT → sklep")
+	tabs.close()
+	assert_not_null(tabs.button(&"alembic"), "trzecia zakładka = ALEMBIK")
+	tabs.open(&"alembic")
+	assert_eq(tabs.open_tab, &"alembic", "ALEMBIC otwiera ekran zakładki")
+	var al := tabs.find_child("AlembicTabScreen", true, false) as AlembicTabScreen
+	assert_not_null(al, "AlembicTabScreen w warstwie zakładek")
+	al.refresh()
+	assert_eq(al.find_children("Chamber_*", "", true, false).size(), AlembicTabScreen.CHAMBERS, "3 komory")
+	var back := tabs.find_child("Back", true, false) as Button
+	assert_not_null(back, "BACK na ekranie zakładki")
+	back.pressed.emit()
+	assert_eq(tabs.open_tab, &"", "BACK zamyka zakładkę")
+	GameAPI.decide({"id": "debug_end_life"})
+
+
+## 18.12.2026 (przegląd zakładek): zakładka nie otwiera się w trakcie wyboru w automacie (papirusy Ocalonego) i
+## zamyka się sama na `close_requested` (jeden kontrakt; ekran nie zwalnia się sam).
+func test_panel_tabs_blocked_by_reel_choice() -> void:
+	Save.enabled = false
+	GameAPI.start_life({"seed": 3})
+	var p := SidePanelJ4.new()
+	p.size = Vector2(SidePanelJ4.frame_width(), 1080)
+	add_child_autofree(p)
+	var tabs := p.tabs()
+	assert_eq(PanelTabs.blocked(), "", "w zwykłej grze zakładki dostępne")
+	Run.reels.survivor_pending = 1
+	assert_eq(PanelTabs.blocked(), "reels", "wybór Ocalonego w automacie blokuje zakładki")
+	tabs.open(&"shop")
+	assert_eq(tabs.open_tab, &"", "SKLEP nie otwiera się pod wyborem")
+	Run.reels.survivor_pending = 0
+	tabs.open(&"shop")
+	assert_eq(tabs.open_tab, &"shop", "po wyborze – otwiera się")
+	var shop := tabs.find_child("ShopScreen", true, false) as ShopScreen
+	assert_not_null(shop, "ShopScreen w warstwie zakładek")
+	assert_false(shop.has_signal(&"closed"), "jeden kontrakt zamykania: close_requested")
+	shop.close()
+	assert_eq(tabs.open_tab, &"", "close_requested zamyka zakładkę w hoście")
+	GameAPI.decide({"id": "debug_end_life"})
+
+
+## 18.12.2026: zaległy Ocalony bez żadnej dostępnej opcji (pomocnicy pełni, brak wolnego kotła) – papirusy się nie
+## otwierają z samymi wygaszonymi opcjami i nie blokują wajchy (logika odsyła go domyślną trasą przy spinie).
+func test_survivor_choice_without_options_keeps_lever_free() -> void:
+	Save.enabled = false
+	GameAPI.start_life({"seed": 3, "overrides": {"helpers.slots_block": true,
+		"survivors.alembic_cauldrons_start": 0}})
+	for i in Run.helpers.slots():  # miejsca pomocników zajęte (slots_block) – Kat i Spowiednik niedostępni
+		var h := HelperSystem.HelperInst.new()
+		h.def_id = &"executioner"
+		Run.helpers.list.append(h)
+	var p := SidePanelJ4.new()
+	p.size = Vector2(SidePanelJ4.frame_width(), 1080)
+	add_child_autofree(p)
+	var ch := p.survivor_choice()
+	assert_not_null(ch, "wybór Ocalonego w panelu")
+	Run.reels.survivor_pending = 1
+	var picks := GameAPI.available_actions().filter(func(a: Dictionary) -> bool:
+		return str(a.get("id", "")) == ReelSurvivorChoice.ACTION)
+	assert_eq(picks.size(), 3, "trzy opcje z akcji reels_survivor_pick")
+	assert_true(picks.all(func(a: Dictionary) -> bool: return not bool(a.get("enabled", true))),
+		"żadna opcja niedostępna (warunek testu)")
+	ch._refresh()
+	for i in 3:
+		ch._process(ReelSurvivorChoice.REOPEN_S)
+	assert_eq(ch.state, ReelSurvivorChoice.St.HIDDEN, "papirusy się nie otwierają")
+	assert_true(ch.stuck(), "stan: zaległy bez opcji")
+	assert_false(p.lever().busy, "wajcha czynna")
+	assert_false(Hourglass.is_paused_by(Hourglass.PAUSE_REELS_SURVIVOR_ANIM), "bez pauzy animacji wyboru")
+	Run.reels.survivor_pending = 0
+	ch._refresh()
+	ch._process(0.1)
+	assert_false(ch.stuck(), "po odesłaniu Ocalonego stan czysty")
+	GameAPI.decide({"id": "debug_end_life"})
+
+
+func test_class_power_crest_pips_click_and_power_fx() -> void:
+	Save.enabled = false
+	GameAPI.start_life({"seed": 3, "character": "gambler", "overrides": {"reels.class_power.gambler.max": 1}})
+	var p := SidePanelJ4.new()
+	p.size = Vector2(SidePanelJ4.frame_width(), 1080)
+	add_child_autofree(p)
+	var c := p.crest()
+	assert_false(PanelCrest.SHOW_EMBLEMS, "emblematy klas wyłączone – czaszka ramy")
+	c._sync_run()
+	var cp: Dictionary = (Run.snapshot()["reels"] as Dictionary)["class_power"]
+	assert_eq(c.segments, int(cp["max"]), "kropek = max ze snapshotu")
+	assert_eq(c.pip_centers().size(), int(cp["max"]))
+	assert_eq(c.mouse_default_cursor_shape, Control.CURSOR_POINTING_HAND, "czaszka klikalna z postacią")
+	assert_ne(c.tooltip_text, "", "podpowiedź z nazwą mocy")
+	c.press()  # nienaładowana – odmowa, bez decyzji
+	assert_eq(int(Run.snapshot()["reels"]["class_power"]["charge"]), 0)
+	assert_not_null(p.power_fx(), "efekty mocy na maszynie")
+	var guard := 0
+	var ready := false
+	while not ready and guard < 300:
+		guard += 1
+		for a: Dictionary in GameAPI.available_actions():
+			if a["id"] == &"pull_lever" and bool(a.get("enabled", false)):
+				GameAPI.decide({"id": "pull_lever", "params": {}})
+				break
+		ready = bool(GameAPI.available_actions().any(func(a: Dictionary) -> bool:
+			return a["id"] == &"reels_class_power" and bool(a.get("enabled", false))))
+	assert_true(ready, "czaszka naładowana spinami")
+	watch_signals(EventBus)
+	c._sync_run()
+	c.press()
+	assert_signal_emitted(EventBus, "reels_class_power_used", "klik w gotową czaszkę = reels_class_power")
+	GameAPI.decide({"id": "debug_end_life"})
+
+
+## 18.12.2026 (prośba autora): zakup Maszyny w zakładce MASZYNY zamyka zakładkę, na ekranie głównym startuje promień
+## przywołania (MachineSummonFx – materiał na grafice Maszyny); Maszyna startowa (darmowa) bez efektu.
+func test_machine_buy_closes_tab_and_starts_summon_fx() -> void:
+	Save.enabled = false
+	Settings.set_value(&"tutorial_skip", true)
+	GameAPI.start_life({"seed": 3})
+	Run.earn(&"blood", 2000, &"test")
+	Run.earn(&"souls", 2000, &"test")
+	Run.scrap = 60
+	Run.schematics.grant(&"iron_maiden", &"debug")
+	var cellar := (load(CELLAR) as PackedScene).instantiate() as Control
+	add_child_autofree(cellar)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var host := cellar.find_child("SummonFx", true, false)
+	assert_not_null(host, "warstwa przywołań w świecie Piwnicy")
+	assert_null(host.call(&"fx_for", Run.machines.instances[0].id), "Maszyna startowa – bez promienia")
+	var tabs := cellar.find_children("*", "PanelTabs", true, false)[0] as PanelTabs
+	tabs.open(&"machines", {"machine": "iron_maiden"})
+	assert_eq(tabs.open_tab, &"machines")
+	var ms := tabs.find_child("MachinesScreen", true, false) as MachinesScreen
+	ms.refresh()
+	var b := ms.find_child("Build", true, false) as Button
+	assert_not_null(b, "przycisk BUILD")
+	assert_false(b.disabled, "Maszyna do kupienia")
+	var n := Run.machines.instances.size()
+	b.pressed.emit()
+	assert_eq(Run.machines.instances.size(), n + 1, "Maszyna zbudowana (GameAPI.decide)")
+	assert_eq(tabs.open_tab, &"", "po zakupie zakładka się zamyka – ekran główny")
+	var mid: int = Run.machines.instances[-1].id
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var fx := host.call(&"fx_for", mid) as MachineSummonFx
+	assert_not_null(fx, "promień przywołania dla kupionej Maszyny")
+	var v := (cellar.find_child("Floor", true, false) as FloorView).view(mid)
+	assert_true(v.art_node().material is ShaderMaterial, "grafika Maszyny w materiale rozpuszczania")
+	assert_true(v.summoning, "bez dymka PULL! w trakcie")
+	fx.finish_fast()  # ofiara położona w trakcie → od razu wygaszenie
+	assert_true(fx.elapsed() >= MachineSummonFx.THREAD_S)
+	fx._process(MachineSummonFx.END_S)
+	assert_null(v.art_node().material, "po efekcie grafika bez materiału")
+	assert_false(v.summoning)
+	# Ogranicz ruch: sam zanik Maszyny – bez kolumny, znaku, iskier
+	Settings.set_value(&"reduce_motion", true)
+	var rm := MachineSummonFx.new()
+	host.add_child(rm)
+	rm.start(v, &"verdict", 0.0)
+	assert_true(rm.reduced)
+	assert_eq(rm.get_child_count(), 0, "bez promienia, błysku i iskier")
+	rm.queue_free()
+	GameAPI.decide({"id": "debug_end_life"})
+
+
+## 18.12.2026 (autor: „usuńmy animację wielkiego strzału”): wielka wygrana (tier 3) bez pełnego ekranu i bez mocnego
+## wariantu pola – linie po kolei, każda z okrzykiem poziomu 3; blokada wajchy krótsza niż z pokazem.
+func test_huge_win_plays_lines_without_big_shot() -> void:
+	var w := {"sym": "blood", "res": "blood", "amount": 10.0, "grade": 1, "cells": [0, 1, 2]}
+	var w2 := w.duplicate()
+	w2["line"] = 1
+	w2["cells"] = [3, 4, 5]
+	w["line"] = 0
+	var p := {"grid": [], "wins": [w, w2], "total": {"blood": 20.0}, "tier": 3, "mode": "normal",
+		"shout_tier": 0, "bonus_triggered": false}
+	assert_false(ReelBigShot._wants(p), "pełnoekranowy Wielki Strzał wyłączony")
+	var r := ReelPlay.from_payload(p)
+	assert_false(r.big_shot, "bez pokazu Wielkiego Strzału")
+	assert_false(r.board_big, "bez mocnego wariantu w polu wygranych")
+	assert_eq(r.shows.size(), 2, "dwie linie – dwa pokazy po kolei")
+	assert_lt(r.end_s, 4.8, "blokada wajchy krótsza niż z mocnym wariantem 2 linii (4,8 s)")
+	var plan := ReelShout.plan_for(p)
+	assert_eq(plan.size(), 2, "okrzyk na każdą linię")
+	assert_eq(int(plan[0]["lvl"]), 3, "wielka wygrana – okrzyk poziomu 3")
+	p["bonus_triggered"] = true
+	assert_eq(ReelShout.plan_for(p).size(), 0, "wejście w bonus – bez zmian (bez okrzyków poziomu spinu)")
+	# autor 18.12.2026: „jest wygrany bonus” – spin wyzwalający bonus dostaje pełny dawny pokaz (także przy 2 liniach)
+	assert_true(ReelBigShot._wants(p), "pokaz Wielkiego Strzału startuje tylko przy bonus_triggered")
+	var rb := ReelPlay.from_payload(p)
+	assert_true(rb.big_shot, "wejście w bonus – pokaz Wielkiego Strzału")
+	assert_false(ReelWinFx.owns(rb), "bez pokazów linii v2 (okrzyk na nadprożu, kwota w polu) – kwota na tabliczce")
+	var pb := p.duplicate()
+	pb["mode"] = "bonus"
+	assert_false(ReelBigShot._wants(pb), "spin bonusowy – bez pokazu")
+	var one := {"grid": [], "wins": [w], "total": {"blood": 10.0}, "tier": 2, "mode": "normal",
+		"shout_tier": 2, "bonus_triggered": false}
+	assert_false(ReelBigShot._wants(one), "zwykła wygrana – bez pokazu")
+
+
+## 18.12.2026 (autor: „można dalej kręcić wajchą, bo to gra o czasie”): w trakcie pokazu zwykłej wygranej wajcha jest
+## czynna – pociągnięcie kończy pokaz (liczniki od razu zgodne ze stanem gry, bez wstrzymanych nagród) i startuje spin.
+func test_lever_pull_skips_win_show() -> void:
+	Save.enabled = false
+	var rm := Settings.reduce_motion
+	Settings.reduce_motion = false
+	GameAPI.start_life({"seed": 42})
+	var p := SidePanelJ4.new()
+	p.size = Vector2(SidePanelJ4.frame_width(), 1080)
+	add_child_autofree(p)
+	var grid := p.reels()
+	var lever := p.lever()
+	var found := false
+	for _i in 80:
+		if not _pull_available():
+			break
+		GameAPI.decide({"id": "pull_lever"})
+		var pl := grid.play()
+		if pl == null or not pl.has_wins():
+			grid.skip_play()
+			continue
+		grid._process(float(pl.shows[0]["t0"]) + 0.05)  # bębny stoją, pierwszy pokaz trwa
+		if not grid.skippable():
+			grid.skip_play()
+			if Run.reels.survivor_pending > 0:
+				break
+			continue
+		found = true
+		break
+	assert_true(found, "seed 42: zwykła wygrana do pominięcia w 80 spinach")
+	if found:
+		var spins := int(Run.reels.spins)
+		assert_false(lever.busy, "wajcha czynna w trakcie pokazu zwykłej wygranej")
+		assert_true(lever.pull(), "pociągnięcie w trakcie pokazu")
+		assert_null(grid.play(), "pokaz zakończony od razu")
+		assert_eq(int(p._res._held[&"blood"]) + int(p._res._held[&"souls"]), 0, "Krew i Dusze bez wstrzymania")
+		assert_eq(int(p._niche._held_ticks), 0, "timer bez wstrzymanego piasku")
+		lever._process(ReelPlay.LEVER_DOWN_S + 0.01)
+		assert_eq(int(Run.reels.spins), spins + 1, "następny spin wystartował")
+		assert_not_null(grid.play(), "nowe pociągnięcie na bębnach")
+	Settings.reduce_motion = rm
+	GameAPI.decide({"id": "debug_end_life"})
+
+
+func _pull_available() -> bool:
+	for a: Dictionary in GameAPI.available_actions():
+		if str(a.get("id", "")) == "pull_lever":
+			return bool(a.get("enabled", false))
+	return false
+
+
+## 18.12.2026 (autor: „nie mamy aktywnego taba”): przycisk otwartej zakładki AKTYWNY (żar w łuku, ikona `_lit`),
+## pozostałe przygaszone; najechanie dalej `_lit`; klik w aktywną zakładkę ją zamyka; zablokowany – `_off`.
+func test_panel_tabs_active_state() -> void:
+	Save.enabled = false
+	GameAPI.start_life({"seed": 3})
+	var p := SidePanelJ4.new()
+	p.size = Vector2(SidePanelJ4.frame_width(), 1080)
+	add_child_autofree(p)
+	var tabs := p.tabs()
+	tabs.refresh()
+	for t: Array in PanelTabs.TABS:
+		var b := tabs.button(t[0])
+		assert_false(b.active, "bez otwartej zakładki nic nie jest aktywne (%s)" % t[0])
+		assert_false(b.dimmed, "bez otwartej zakładki nic nie jest przygaszone (%s)" % t[0])
+		assert_eq(b.tooltip_text, "", "bez podpowiedzi na zakładce (autor 19.12.2026) – %s" % t[0])
+		assert_false((b.get_node("Glow") as CanvasItem).visible, "światło tylko w aktywnej (%s)" % t[0])
+	tabs.button(&"shop").pressed.emit()
+	assert_eq(tabs.open_tab, &"shop")
+	assert_true(tabs.button(&"shop").active, "otwarta zakładka – stan aktywny")
+	assert_true((tabs.button(&"shop").get_node("Glow") as CanvasItem).visible, "aktywna – światło w łuku")
+	assert_false(tabs.button(&"shop").dimmed)
+	assert_eq(tabs.button(&"shop").icon_id(false), &"panel_tab_shop_lit", "aktywna – ikona `_lit` na stałe")
+	for id: StringName in [&"machines", &"alembic"]:
+		assert_false(tabs.button(id).active, "%s nieaktywna" % id)
+		assert_true(tabs.button(id).dimmed, "%s przygaszona, gdy inna zakładka otwarta" % id)
+	tabs.button(&"machines").pressed.emit()  # przełączenie
+	assert_eq(tabs.open_tab, &"machines")
+	assert_true(tabs.button(&"machines").active)
+	assert_false(tabs.button(&"shop").active, "poprzednia zakładka traci stan aktywny")
+	assert_true(tabs.button(&"shop").dimmed)
+	tabs.button(&"machines").pressed.emit()  # klik w aktywną – zamyka
+	assert_eq(tabs.open_tab, &"", "klik w aktywną zakładkę ją zamyka")
+	for t: Array in PanelTabs.TABS:
+		assert_false(tabs.button(t[0]).active)
+		assert_false(tabs.button(t[0]).dimmed)
+	Settings.set_value(&"reduce_motion", true)
+	tabs.open(&"alembic")
+	assert_false(tabs.button(&"alembic").is_processing(), "Ogranicz ruch – stan aktywny bez ruchu")
+	tabs.close()
+	tabs.button(&"shop").disabled = true
+	assert_eq(tabs.button(&"shop").icon_id(true), &"panel_tab_shop_off", "zablokowany – `_off`")
+	GameAPI.decide({"id": "debug_end_life"})
+
+
+## 18.12.2026 (autor: „na ostatecznej próbie była mega fajna animacja”): trafienie bonusu zawsze kończy się
+## komunikatem „Karta Wyroku” (ReelBonusBanner) – także przy wyłączonym WIELKIM STRZALE; wajcha zablokowana do
+## BANNER_READY_S komunikatu.
+func test_bonus_trigger_starts_banner() -> void:
+	Save.enabled = false
+	Settings.set_value(&"tutorial_skip", true)
+	TutorialSystem.mark_all_seen()
+	GameAPI.start_life({"seed": 3})
+	Run.sand_ticks = DB.balance.s_to_ticks(100000.0)
+	var p := SidePanelJ4.new()
+	p.size = Vector2(SidePanelJ4.frame_width(), 1080)
+	add_child_autofree(p)
+	var bonus := p.find_children("*", "ReelBonus", true, false)[0] as ReelBonus
+	assert_not_null(bonus, "reżyseria bonusu w panelu")
+	Rng.set_seed(3)
+	var hit := {}
+	for _i in 5000:
+		Run.reels.survivor_pending = 0
+		var r: Dictionary = GameAPI.decide({"id": "pull_lever"})["result"]
+		if bool(r.get("bonus_triggered", false)):
+			hit = r
+			break
+		p.reels().skip_play()
+	Run.reels.survivor_pending = 0
+	assert_false(hit.is_empty(), "bonus wyzwolony")
+	assert_true(ReelBigShot._wants(hit), "wejście w bonus – pełny pokaz Wielkiego Strzału")
+	assert_true(p.reels().play().big_shot, "pociągnięcie z bonusem gra pokaz")
+	assert_eq(bonus.state, ReelBonus.St.PENDING, "po trafieniu: pokaz linii, potem przemiana")
+	assert_false(p.reels().skippable(), "pokaz trafienia bonusu niepomijalny wajchą")
+	var rp := p.reels().play()
+	assert_true(rp.bonus_entry, "wejście w bonus – tylko wybuch 1 i 2, bez linii i podliczania")
+	assert_almost_eq(rp.end_s - rp.big_s, ReelBigShot.IMPACT_AT, 0.01, "koniec pociągnięcia = wybuch 2")
+	p.reels().skip_play()  # koniec pokazu (wybuch 2) → przemiana i Karta Wyroku z wybuchu
+	assert_eq(bonus.state, ReelBonus.St.MORPH, "po wybuchu 2 – przemiana maszyny")
+	assert_true(p.lever().busy, "wajcha zablokowana w przemianie")
+	assert_true(bonus.banner.active(), "Karta Wyroku wyłania się z wybuchu 2 (bez czekania w przemianie)")
+	assert_false(bonus.banner.ready_for_pull())
+	var t := 0.0
+	while t < (ReelBonusTime.MORPH_S - ReelBonusTime.ENTRY_MORPH_FROM) + 0.2:
+		bonus._process(1.0 / 30.0)
+		t += 1.0 / 30.0
+	assert_eq(bonus.state, ReelBonus.St.WAIT)
+	assert_true(bonus.banner.ready_for_pull(), "komunikat gotowy – można ciągnąć")
+	assert_false(p.lever().busy, "wajcha czynna po wejściu tabliczki")
 	GameAPI.decide({"id": "debug_end_life"})

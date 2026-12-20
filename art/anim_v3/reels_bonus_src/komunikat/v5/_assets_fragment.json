@@ -1,0 +1,4196 @@
+[
+  {
+    "id": "reel_banner_pas_in",
+    "file": "assets/anim/reels_banner/pas_in.png",
+    "category": "Animacje",
+    "size": [
+      480,
+      102
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 8,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner.tres",
+    "animations": [
+      "pas_in"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": [
+        -20,
+        369
+      ]
+    },
+    "layer": "banner",
+    "status": "placeholder",
+    "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "żelazna belka (ramka void + scab/scab-dark, nity) otwiera się od środka w pionie; wyjście = od tyłu. Skala ×3 NEAREST (1 lp = 3 px)."
+  },
+  {
+    "id": "reel_banner_napis_in_pl",
+    "file": "assets/anim/reels_banner/napis_in_pl.png",
+    "category": "Animacje",
+    "size": [
+      328,
+      102
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 50,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 24,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_pl.tres",
+    "animations": [
+      "napis_in"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": [
+        208,
+        357
+      ]
+    },
+    "layer": "banner",
+    "lang": "pl",
+    "hit_frames": [
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      24
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "litery BTSilkscreenPL (piksel 4 lp) spadają i uderzają grupami (błysk bone → blood), odłamki; kulminacja = błysk całego napisu, potem zacieki. Skala ×3 NEAREST (1 lp = 3 px). Uderzenia liter: [3, 5, 7, 9, 11, 13, 15, 17, 19, 24] (ostatnie = kulminacja)."
+  },
+  {
+    "id": "reel_banner_napis_loop_pl",
+    "file": "assets/anim/reels_banner/napis_loop_pl.png",
+    "category": "Animacje",
+    "size": [
+      328,
+      102
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 30,
+    "fps": 15,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_pl.tres",
+    "animations": [
+      "napis_loop"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": [
+        208,
+        357
+      ]
+    },
+    "layer": "banner",
+    "lang": "pl",
+    "status": "placeholder",
+    "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "kropla odrywa się z zacieku (kl. 6–12), połysk po literach (kl. 19–28). Skala ×3 NEAREST (1 lp = 3 px)."
+  },
+  {
+    "id": "reel_banner_napis_out_pl",
+    "file": "assets/anim/reels_banner/napis_out_pl.png",
+    "category": "Animacje",
+    "size": [
+      328,
+      102
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 15,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 0,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_pl.tres",
+    "animations": [
+      "napis_out"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": [
+        208,
+        357
+      ]
+    },
+    "layer": "banner",
+    "lang": "pl",
+    "status": "placeholder",
+    "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "błysk, potem kolumny liter spływają w dół; ostatnia klatka pusta. Skala ×3 NEAREST (1 lp = 3 px)."
+  },
+  {
+    "id": "reel_banner_podtytul_in_pl",
+    "file": "assets/anim/reels_banner/podtytul_in_pl.png",
+    "category": "Animacje",
+    "size": [
+      288,
+      36
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 6,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_pl.tres",
+    "animations": [
+      "podtytul_in"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": [
+        268,
+        543
+      ]
+    },
+    "layer": "banner",
+    "lang": "pl",
+    "status": "placeholder",
+    "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "odsłonięcie od środka z jasną krawędzią; wyjście = od tyłu. Skala ×3 NEAREST (1 lp = 3 px)."
+  },
+  {
+    "id": "reel_banner_podtytul_loop_pl",
+    "file": "assets/anim/reels_banner/podtytul_loop_pl.png",
+    "category": "Animacje",
+    "size": [
+      288,
+      36
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 30,
+    "fps": 15,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 4,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_pl.tres",
+    "animations": [
+      "podtytul_loop"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": [
+        268,
+        543
+      ]
+    },
+    "layer": "banner",
+    "lang": "pl",
+    "status": "placeholder",
+    "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "puls (obrys scab, światło bone) w kl. 4–5 i 19–20, potem strzałki biegną w prawo, ku wajsze. Skala ×3 NEAREST (1 lp = 3 px)."
+  },
+  {
+    "id": "reel_banner_napis_in_en",
+    "file": "assets/anim/reels_banner/napis_in_en.png",
+    "category": "Animacje",
+    "size": [
+      328,
+      102
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 50,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 24,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_en.tres",
+    "animations": [
+      "napis_in"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": [
+        208,
+        357
+      ]
+    },
+    "layer": "banner",
+    "lang": "en",
+    "hit_frames": [
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      24
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "litery BTSilkscreenPL (piksel 4 lp) spadają i uderzają grupami (błysk bone → blood), odłamki; kulminacja = błysk całego napisu, potem zacieki. Skala ×3 NEAREST (1 lp = 3 px). Uderzenia liter: [3, 5, 7, 9, 11, 13, 15, 17, 19, 24] (ostatnie = kulminacja)."
+  },
+  {
+    "id": "reel_banner_napis_loop_en",
+    "file": "assets/anim/reels_banner/napis_loop_en.png",
+    "category": "Animacje",
+    "size": [
+      328,
+      102
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 30,
+    "fps": 15,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_en.tres",
+    "animations": [
+      "napis_loop"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": [
+        208,
+        357
+      ]
+    },
+    "layer": "banner",
+    "lang": "en",
+    "status": "placeholder",
+    "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "kropla odrywa się z zacieku (kl. 6–12), połysk po literach (kl. 19–28). Skala ×3 NEAREST (1 lp = 3 px)."
+  },
+  {
+    "id": "reel_banner_napis_out_en",
+    "file": "assets/anim/reels_banner/napis_out_en.png",
+    "category": "Animacje",
+    "size": [
+      328,
+      102
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 15,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 0,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_en.tres",
+    "animations": [
+      "napis_out"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": [
+        208,
+        357
+      ]
+    },
+    "layer": "banner",
+    "lang": "en",
+    "status": "placeholder",
+    "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "błysk, potem kolumny liter spływają w dół; ostatnia klatka pusta. Skala ×3 NEAREST (1 lp = 3 px)."
+  },
+  {
+    "id": "reel_banner_podtytul_in_en",
+    "file": "assets/anim/reels_banner/podtytul_in_en.png",
+    "category": "Animacje",
+    "size": [
+      288,
+      36
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 6,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_en.tres",
+    "animations": [
+      "podtytul_in"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": [
+        268,
+        543
+      ]
+    },
+    "layer": "banner",
+    "lang": "en",
+    "status": "placeholder",
+    "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "odsłonięcie od środka z jasną krawędzią; wyjście = od tyłu. Skala ×3 NEAREST (1 lp = 3 px)."
+  },
+  {
+    "id": "reel_banner_podtytul_loop_en",
+    "file": "assets/anim/reels_banner/podtytul_loop_en.png",
+    "category": "Animacje",
+    "size": [
+      288,
+      36
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 30,
+    "fps": 15,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 4,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_en.tres",
+    "animations": [
+      "podtytul_loop"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": [
+        268,
+        543
+      ]
+    },
+    "layer": "banner",
+    "lang": "en",
+    "status": "placeholder",
+    "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "puls (obrys scab, światło bone) w kl. 4–5 i 19–20, potem strzałki biegną w prawo, ku wajsze. Skala ×3 NEAREST (1 lp = 3 px)."
+  },
+  {
+    "id": "reel_banner_ornament_l_in",
+    "file": "assets/anim/reels_banner/ornament_l_in.png",
+    "category": "Animacje",
+    "size": [
+      240,
+      153
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 30,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 22,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner.tres",
+    "animations": [
+      "ornament_l_in"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": [
+        -20,
+        297
+      ]
+    },
+    "layer": "banner",
+    "status": "placeholder",
+    "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "zakrwawione kolce wyrastają z krawędzi belki od środka na bok; wyjście = od tyłu, 2× szybciej. Skala ×3 NEAREST (1 lp = 3 px)."
+  },
+  {
+    "id": "reel_banner_ornament_l_loop",
+    "file": "assets/anim/reels_banner/ornament_l_loop.png",
+    "category": "Animacje",
+    "size": [
+      240,
+      153
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 30,
+    "fps": 15,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner.tres",
+    "animations": [
+      "ornament_l_loop"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": [
+        -20,
+        297
+      ]
+    },
+    "layer": "banner",
+    "status": "placeholder",
+    "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "błysk biegnie po kolcach od środka na bok (kl. 1–14), reszta spokojna. Skala ×3 NEAREST (1 lp = 3 px)."
+  },
+  {
+    "id": "reel_banner_ornament_r_in",
+    "file": "assets/anim/reels_banner/ornament_r_in.png",
+    "category": "Animacje",
+    "size": [
+      240,
+      153
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 30,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 22,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner.tres",
+    "animations": [
+      "ornament_r_in"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": [
+        700,
+        297
+      ]
+    },
+    "layer": "banner",
+    "status": "placeholder",
+    "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "zakrwawione kolce wyrastają z krawędzi belki od środka na bok; wyjście = od tyłu, 2× szybciej. Skala ×3 NEAREST (1 lp = 3 px)."
+  },
+  {
+    "id": "reel_banner_ornament_r_loop",
+    "file": "assets/anim/reels_banner/ornament_r_loop.png",
+    "category": "Animacje",
+    "size": [
+      240,
+      153
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 30,
+    "fps": 15,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner.tres",
+    "animations": [
+      "ornament_r_loop"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": [
+        700,
+        297
+      ]
+    },
+    "layer": "banner",
+    "status": "placeholder",
+    "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "błysk biegnie po kolcach od środka na bok (kl. 1–14), reszta spokojna. Skala ×3 NEAREST (1 lp = 3 px)."
+  },
+  {
+    "id": "reel_banner_czaszka_in",
+    "file": "assets/anim/reels_banner/czaszka_in.png",
+    "category": "Animacje",
+    "size": [
+      64,
+      80
+    ],
+    "anchor": [
+      32,
+      56
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 13,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 3,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner.tres",
+    "animations": [
+      "czaszka_in"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "ruchomy (silnik): cel lewa (205, 477), prawa (1195, 477) – flip_h"
+    },
+    "layer": "banner",
+    "status": "placeholder",
+    "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "pikselowa czaszka 14×12 (piksel 4 lp): zapłon oczu (kl. 3 = błysk), kłapnięcie; klatka 0 = zgaszona; prawa: flip_h. Skala ×3 NEAREST (1 lp = 3 px)."
+  },
+  {
+    "id": "reel_banner_czaszka_loop",
+    "file": "assets/anim/reels_banner/czaszka_loop.png",
+    "category": "Animacje",
+    "size": [
+      64,
+      80
+    ],
+    "anchor": [
+      32,
+      56
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 30,
+    "fps": 15,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner.tres",
+    "animations": [
+      "czaszka_loop"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "ruchomy (silnik): cel lewa (205, 477), prawa (1195, 477) – flip_h"
+    },
+    "layer": "banner",
+    "status": "placeholder",
+    "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "migotanie żaru w oczodołach, iskry nad czaszką, kłapnięcie w kl. 16–20. Skala ×3 NEAREST (1 lp = 3 px)."
+  },
+  {
+    "id": "reel_banner_uderzenie",
+    "file": "assets/anim/reels_banner/uderzenie.png",
+    "category": "Animacje",
+    "size": [
+      72,
+      72
+    ],
+    "anchor": [
+      36.0,
+      36.0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 10,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 0,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner.tres",
+    "animations": [
+      "uderzenie"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "punkt osadzenia czaszki (silnik)"
+    },
+    "layer": "banner",
+    "status": "placeholder",
+    "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "pikselowy rozbłysk (alarm tylko w kl. 0) i odłamki. Skala ×3 NEAREST (1 lp = 3 px)."
+  },
+  {
+    "id": "reel_banner_v4_in",
+    "file": "assets/anim/reels_banner/v4/in.png",
+    "category": "Animacje",
+    "size": [
+      520,
+      320
+    ],
+    "anchor": [
+      260,
+      160
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "linear",
+    "frames": 18,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 14,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v4.tres",
+    "animations": [
+      "in"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v4_kartusz",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "wejście: żarzący się punkt w głębi (0–3), kartusz nadlatuje z głębi (4–13), kl. 14 = uderzenie z błyskiem (hit), osiadanie 15–17; ostatnia klatka = spoczynek (potem obraz `kartusz` w pełnej rozdzielczości). Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
+  },
+  {
+    "id": "reel_banner_v4_fala",
+    "file": "assets/anim/reels_banner/v4/fala.png",
+    "category": "Animacje",
+    "size": [
+      400,
+      250
+    ],
+    "anchor": [
+      200,
+      125
+    ],
+    "scale": 1,
+    "display_scale": 4,
+    "filter": "linear",
+    "frames": 12,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 0,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v4.tres",
+    "animations": [
+      "fala"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v4_fala",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "fala uderzenia pod kartuszem: rozbłysk i eliptyczny pierścień światła z pyłem (start = hit wejścia). Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
+  },
+  {
+    "id": "reel_banner_v4_oczy_in",
+    "file": "assets/anim/reels_banner/v4/oczy_in.png",
+    "category": "Animacje",
+    "size": [
+      180,
+      210
+    ],
+    "anchor": [
+      90,
+      140
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 13,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v4.tres",
+    "animations": [
+      "oczy_in"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek czaszki: środek kartusza + [[-338, 2], [338, 2]]; prawa flip_h",
+      "flip_h_right": true
+    },
+    "layer": "banner_v4_oczy",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "zapłon oczu jednej czaszki (lewej; prawa = flip_h): iskra (1), błysk-gwiazda (2 = hit), płomienie wystrzelają i opadają do wysokości pętli; ostatnia ≈ klatka 0 pętli. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
+  },
+  {
+    "id": "reel_banner_v4_oczy_loop",
+    "file": "assets/anim/reels_banner/v4/oczy_loop.png",
+    "category": "Animacje",
+    "size": [
+      180,
+      210
+    ],
+    "anchor": [
+      90,
+      140
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 24,
+    "fps": 12,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v4.tres",
+    "animations": [
+      "oczy_loop"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek czaszki: środek kartusza + [[-338, 2], [338, 2]]; prawa flip_h",
+      "flip_h_right": true
+    },
+    "layer": "banner_v4_oczy",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "płomienie w oczodołach, iskry unoszą się (24 kl. @ 12 fps = 2,0 s); prawa czaszka: flip_h, start od kl. 12. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
+  },
+  {
+    "id": "reel_banner_v4_zar_loop",
+    "file": "assets/anim/reels_banner/v4/zar_loop.png",
+    "category": "Animacje",
+    "size": [
+      520,
+      320
+    ],
+    "anchor": [
+      260,
+      160
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "linear",
+    "frames": 20,
+    "fps": 10,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v4.tres",
+    "animations": [
+      "zar_loop"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v4_zar",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "żar run: fala światła biegnie od korony w dół po obu stronach ramy, pole tarczy „oddycha” czerwienią (20 kl. @ 10 fps = 2,0 s); klatka 0 = najciemniej. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
+  },
+  {
+    "id": "reel_banner_v4_krew_loop",
+    "file": "assets/anim/reels_banner/v4/krew_loop.png",
+    "category": "Animacje",
+    "size": [
+      1040,
+      640
+    ],
+    "anchor": [
+      520,
+      320
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 20,
+    "fps": 10,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v4.tres",
+    "animations": [
+      "krew_loop"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v4_krew",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "krople pęcznieją na końcach zacieków, odrywają się i spadają (20 kl. @ 10 fps = 2,0 s). Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
+  },
+  {
+    "id": "reel_banner_v4_napis_in_pl",
+    "file": "assets/anim/reels_banner/v4/napis_in_pl.png",
+    "category": "Animacje",
+    "size": [
+      1040,
+      640
+    ],
+    "anchor": [
+      520,
+      320
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 33,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 23,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v4_pl.tres",
+    "animations": [
+      "napis_in_pl"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v4_napis",
+    "lang": "pl",
+    "hit_frames": [
+      1,
+      3,
+      4,
+      6,
+      7,
+      9,
+      10,
+      12,
+      14,
+      15,
+      17,
+      18,
+      20,
+      21,
+      23
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "napis wypala się litera po literze (każda: rozżarzona → stygnie do laki krwi, iskry), przy ostatniej rozbłysk całości (hit); ostatnia = spoczynek. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
+  },
+  {
+    "id": "reel_banner_v4_napis_loop_pl",
+    "file": "assets/anim/reels_banner/v4/napis_loop_pl.png",
+    "category": "Animacje",
+    "size": [
+      1040,
+      640
+    ],
+    "anchor": [
+      520,
+      320
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 11,
+    "fps": 10,
+    "loop": true,
+    "durations": [
+      10,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v4_pl.tres",
+    "animations": [
+      "napis_loop_pl"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v4_napis",
+    "lang": "pl",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "spoczynek (kl. 0 trwa 10 tików = 1,0 s), potem połysk przebiega ukośnie po literach (kl. 1–10); 2,0 s. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
+  },
+  {
+    "id": "reel_banner_v4_podtytul_in_pl",
+    "file": "assets/anim/reels_banner/v4/podtytul_in_pl.png",
+    "category": "Animacje",
+    "size": [
+      1040,
+      640
+    ],
+    "anchor": [
+      520,
+      320
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 8,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v4_pl.tres",
+    "animations": [
+      "podtytul_in_pl"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v4_podtytul",
+    "lang": "pl",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "podtytuł wypala się na wstędze od lewej (gorąca krawędź); ostatnia = spoczynek. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
+  },
+  {
+    "id": "reel_banner_v4_podtytul_loop_pl",
+    "file": "assets/anim/reels_banner/v4/podtytul_loop_pl.png",
+    "category": "Animacje",
+    "size": [
+      1040,
+      640
+    ],
+    "anchor": [
+      520,
+      320
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 16,
+    "fps": 8,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 8,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v4_pl.tres",
+    "animations": [
+      "podtytul_loop_pl"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v4_podtytul",
+    "lang": "pl",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "puls podtytułu: atrament rozjaśnia się do krwi z poświatą (szczyt kl. 8) i gaśnie (16 kl. @ 8 fps = 2,0 s); klatka 0 = spokojny, czytelny. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
+  },
+  {
+    "id": "reel_banner_v4_out_pl",
+    "file": "assets/anim/reels_banner/v4/out_pl.png",
+    "category": "Animacje",
+    "size": [
+      520,
+      320
+    ],
+    "anchor": [
+      260,
+      160
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "linear",
+    "frames": 15,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 0,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v4_pl.tres",
+    "animations": [
+      "out_pl"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v4_out",
+    "lang": "pl",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "wyjście: błysk (0 = hit), kartusz rozsypuje się w żarzący popiół od krawędzi do środka i ciemnieje; ostatnia pusta. Na czas wyjścia silnik chowa wszystkie inne warstwy. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
+  },
+  {
+    "id": "reel_banner_v4_napis_in_en",
+    "file": "assets/anim/reels_banner/v4/napis_in_en.png",
+    "category": "Animacje",
+    "size": [
+      1040,
+      640
+    ],
+    "anchor": [
+      520,
+      320
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 33,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 23,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v4_en.tres",
+    "animations": [
+      "napis_in_en"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v4_napis",
+    "lang": "en",
+    "hit_frames": [
+      1,
+      3,
+      6,
+      8,
+      11,
+      13,
+      16,
+      18,
+      21,
+      23
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "napis wypala się litera po literze (każda: rozżarzona → stygnie do laki krwi, iskry), przy ostatniej rozbłysk całości (hit); ostatnia = spoczynek. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
+  },
+  {
+    "id": "reel_banner_v4_napis_loop_en",
+    "file": "assets/anim/reels_banner/v4/napis_loop_en.png",
+    "category": "Animacje",
+    "size": [
+      1040,
+      640
+    ],
+    "anchor": [
+      520,
+      320
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 11,
+    "fps": 10,
+    "loop": true,
+    "durations": [
+      10,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v4_en.tres",
+    "animations": [
+      "napis_loop_en"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v4_napis",
+    "lang": "en",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "spoczynek (kl. 0 trwa 10 tików = 1,0 s), potem połysk przebiega ukośnie po literach (kl. 1–10); 2,0 s. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
+  },
+  {
+    "id": "reel_banner_v4_podtytul_in_en",
+    "file": "assets/anim/reels_banner/v4/podtytul_in_en.png",
+    "category": "Animacje",
+    "size": [
+      1040,
+      640
+    ],
+    "anchor": [
+      520,
+      320
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 8,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v4_en.tres",
+    "animations": [
+      "podtytul_in_en"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v4_podtytul",
+    "lang": "en",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "podtytuł wypala się na wstędze od lewej (gorąca krawędź); ostatnia = spoczynek. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
+  },
+  {
+    "id": "reel_banner_v4_podtytul_loop_en",
+    "file": "assets/anim/reels_banner/v4/podtytul_loop_en.png",
+    "category": "Animacje",
+    "size": [
+      1040,
+      640
+    ],
+    "anchor": [
+      520,
+      320
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 16,
+    "fps": 8,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 8,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v4_en.tres",
+    "animations": [
+      "podtytul_loop_en"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v4_podtytul",
+    "lang": "en",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "puls podtytułu: atrament rozjaśnia się do krwi z poświatą (szczyt kl. 8) i gaśnie (16 kl. @ 8 fps = 2,0 s); klatka 0 = spokojny, czytelny. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
+  },
+  {
+    "id": "reel_banner_v4_out_en",
+    "file": "assets/anim/reels_banner/v4/out_en.png",
+    "category": "Animacje",
+    "size": [
+      520,
+      320
+    ],
+    "anchor": [
+      260,
+      160
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "linear",
+    "frames": 15,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 0,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v4_en.tres",
+    "animations": [
+      "out_en"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v4_out",
+    "lang": "en",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "wyjście: błysk (0 = hit), kartusz rozsypuje się w żarzący popiół od krawędzi do środka i ciemnieje; ostatnia pusta. Na czas wyjścia silnik chowa wszystkie inne warstwy. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
+  },
+  {
+    "id": "reel_banner_v5_in",
+    "file": "assets/anim/reels_banner/v5/in.png",
+    "category": "Animacje",
+    "size": [
+      1000,
+      540
+    ],
+    "anchor": [
+      500,
+      270
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "nearest",
+    "frames": 7,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      2,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2
+    ],
+    "hit_frame": 4,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v5.tres",
+    "animations": [
+      "in"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v5_kartusz",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "wejście: iskra i cięcie przez kadr (0–2), klin otwiera się w kości (3), kl. 4 = UDERZENIE (hit): klin w czerni z kościanym obrysem 116 %, potem kolory 105 % (5) → spoczynek (6). Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
+  },
+  {
+    "id": "reel_banner_v5_fala",
+    "file": "assets/anim/reels_banner/v5/fala.png",
+    "category": "Animacje",
+    "size": [
+      1000,
+      540
+    ],
+    "anchor": [
+      500,
+      270
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "nearest",
+    "frames": 3,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      2,
+      3,
+      1
+    ],
+    "hit_frame": 0,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v5.tres",
+    "animations": [
+      "fala"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v5_fala",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "błysk cięcia i wybuch linii pędu pod klinem (start = hit wejścia): soczewka cięcia z rdzeniem `alarm` (0), promienie kość (0) → krew (1), iskry i krople krwi; ostatnia pusta. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
+  },
+  {
+    "id": "reel_banner_v5_oczy_in",
+    "file": "assets/anim/reels_banner/v5/oczy_in.png",
+    "category": "Animacje",
+    "size": [
+      330,
+      270
+    ],
+    "anchor": [
+      215,
+      150
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "nearest",
+    "frames": 8,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      2
+    ],
+    "hit_frame": 2,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v5.tres",
+    "animations": [
+      "oczy_in"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek czaszki: C + [-321, 21] (lewa) / C + [322, -13] (prawa, flip_h)",
+      "flip_h_right": true
+    },
+    "layer": "banner_v5_oczy",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "wjazd czaszki (lewej; prawa = flip_h): czarna sylwetka ze smugami (0), kościana (1), kl. 2 = UDERZENIE (hit, spłaszczenie i wybuch promieni), odbicie (3), zapłon oczu z gwiazdą (4), płomienie opadają do pętli. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
+  },
+  {
+    "id": "reel_banner_v5_oczy_loop",
+    "file": "assets/anim/reels_banner/v5/oczy_loop.png",
+    "category": "Animacje",
+    "size": [
+      330,
+      270
+    ],
+    "anchor": [
+      215,
+      150
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "nearest",
+    "frames": 8,
+    "fps": 12,
+    "loop": true,
+    "durations": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v5.tres",
+    "animations": [
+      "oczy_loop"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek czaszki: C + [-321, 21] (lewa) / C + [322, -13] (prawa, flip_h)",
+      "flip_h_right": true
+    },
+    "layer": "banner_v5_oczy",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "płomienie w oczodołach i nad nimi drgają, iskry krwi (8 póz × 3 tiki @ 12 fps = 2,0 s); prawa: flip_h, start od kl. 4. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
+  },
+  {
+    "id": "reel_banner_v5_zar_loop",
+    "file": "assets/anim/reels_banner/v5/zar_loop.png",
+    "category": "Animacje",
+    "size": [
+      1000,
+      540
+    ],
+    "anchor": [
+      500,
+      270
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "nearest",
+    "frames": 6,
+    "fps": 15,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v5.tres",
+    "animations": [
+      "zar_loop"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v5_zar",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "linie pędu płyną przez czarny klin (raster z tokenów żelaza), iskrzenie krawędzi (6 kl. @ 15 fps = 0,4 s). Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
+  },
+  {
+    "id": "reel_banner_v5_krew_loop",
+    "file": "assets/anim/reels_banner/v5/krew_loop.png",
+    "category": "Animacje",
+    "size": [
+      1000,
+      540
+    ],
+    "anchor": [
+      500,
+      270
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "nearest",
+    "frames": 8,
+    "fps": 8,
+    "loop": true,
+    "durations": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v5.tres",
+    "animations": [
+      "krew_loop"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v5_krew",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "zacieki pęcznieją, krople odrywają się i spadają (8 póz × 2 tiki @ 8 fps = 2,0 s). Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
+  },
+  {
+    "id": "reel_banner_v5_napis_in_pl",
+    "file": "assets/anim/reels_banner/v5/napis_in_pl.png",
+    "category": "Animacje",
+    "size": [
+      1000,
+      540
+    ],
+    "anchor": [
+      500,
+      270
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "nearest",
+    "frames": 19,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "hit_frame": 15,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v5_pl.tres",
+    "animations": [
+      "napis_in_pl"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v5_napis",
+    "lang": "pl",
+    "hit_frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      15
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "napis wbijany litera po literze (anime „na dwójkach”: każda poza 2 tiki): mniejsze słowo – litery wpadają kościaną sylwetką z echem konturu, większe – wbicie (sylwetka 155 %) i lądowanie z echem; kulminacja = błysk całości w kości (hit), dwa echa konturu; ostatnia = spoczynek. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
+  },
+  {
+    "id": "reel_banner_v5_napis_loop_pl",
+    "file": "assets/anim/reels_banner/v5/napis_loop_pl.png",
+    "category": "Animacje",
+    "size": [
+      1000,
+      540
+    ],
+    "anchor": [
+      500,
+      270
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "nearest",
+    "frames": 7,
+    "fps": 30,
+    "loop": true,
+    "durations": [
+      48,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v5_pl.tres",
+    "animations": [
+      "napis_loop_pl"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v5_napis",
+    "lang": "pl",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "spoczynek (kl. 0 = 48 tików), potem ukośny połysk kości przez litery (kl. 1–6 po 2 tiki); 2,0 s. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
+  },
+  {
+    "id": "reel_banner_v5_podtytul_in_pl",
+    "file": "assets/anim/reels_banner/v5/podtytul_in_pl.png",
+    "category": "Animacje",
+    "size": [
+      1000,
+      540
+    ],
+    "anchor": [
+      500,
+      270
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "nearest",
+    "frames": 4,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v5_pl.tres",
+    "animations": [
+      "podtytul_in_pl"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v5_podtytul",
+    "lang": "pl",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "tabliczka podtytułu: kreska cięcia (0), sylwetka w kości (1), bordo (2), litery (3 = spoczynek). Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
+  },
+  {
+    "id": "reel_banner_v5_podtytul_loop_pl",
+    "file": "assets/anim/reels_banner/v5/podtytul_loop_pl.png",
+    "category": "Animacje",
+    "size": [
+      1000,
+      540
+    ],
+    "anchor": [
+      500,
+      270
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "nearest",
+    "frames": 8,
+    "fps": 8,
+    "loop": true,
+    "durations": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "hit_frame": 6,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v5_pl.tres",
+    "animations": [
+      "podtytul_loop_pl"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v5_podtytul",
+    "lang": "pl",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "strzałki biegną w prawo (ku wajsze), w kl. 6–7 obrys tabliczki błyska kością (hit 6); kl. 0 spokojna; 8 póz × 2 tiki @ 8 fps = 2,0 s. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
+  },
+  {
+    "id": "reel_banner_v5_out_pl",
+    "file": "assets/anim/reels_banner/v5/out_pl.png",
+    "category": "Animacje",
+    "size": [
+      1000,
+      540
+    ],
+    "anchor": [
+      500,
+      270
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "nearest",
+    "frames": 7,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      2
+    ],
+    "hit_frame": 0,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v5_pl.tres",
+    "animations": [
+      "out_pl"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v5_out",
+    "lang": "pl",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "wyjście: błysk cięcia na ukos przez całość (0 = hit), połówki rozjeżdżają się wzdłuż cięcia, od krawędzi kruszą się w odłamki spadające jako krew i rdza; ostatnia pusta. Na czas wyjścia silnik chowa inne warstwy. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
+  },
+  {
+    "id": "reel_banner_v5_napis_in_en",
+    "file": "assets/anim/reels_banner/v5/napis_in_en.png",
+    "category": "Animacje",
+    "size": [
+      1000,
+      540
+    ],
+    "anchor": [
+      500,
+      270
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "nearest",
+    "frames": 19,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "hit_frame": 15,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v5_en.tres",
+    "animations": [
+      "napis_in_en"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v5_napis",
+    "lang": "en",
+    "hit_frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      15
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "napis wbijany litera po literze (anime „na dwójkach”: każda poza 2 tiki): mniejsze słowo – litery wpadają kościaną sylwetką z echem konturu, większe – wbicie (sylwetka 155 %) i lądowanie z echem; kulminacja = błysk całości w kości (hit), dwa echa konturu; ostatnia = spoczynek. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
+  },
+  {
+    "id": "reel_banner_v5_napis_loop_en",
+    "file": "assets/anim/reels_banner/v5/napis_loop_en.png",
+    "category": "Animacje",
+    "size": [
+      1000,
+      540
+    ],
+    "anchor": [
+      500,
+      270
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "nearest",
+    "frames": 7,
+    "fps": 30,
+    "loop": true,
+    "durations": [
+      48,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v5_en.tres",
+    "animations": [
+      "napis_loop_en"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v5_napis",
+    "lang": "en",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "spoczynek (kl. 0 = 48 tików), potem ukośny połysk kości przez litery (kl. 1–6 po 2 tiki); 2,0 s. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
+  },
+  {
+    "id": "reel_banner_v5_podtytul_in_en",
+    "file": "assets/anim/reels_banner/v5/podtytul_in_en.png",
+    "category": "Animacje",
+    "size": [
+      1000,
+      540
+    ],
+    "anchor": [
+      500,
+      270
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "nearest",
+    "frames": 4,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v5_en.tres",
+    "animations": [
+      "podtytul_in_en"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v5_podtytul",
+    "lang": "en",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "tabliczka podtytułu: kreska cięcia (0), sylwetka w kości (1), bordo (2), litery (3 = spoczynek). Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
+  },
+  {
+    "id": "reel_banner_v5_podtytul_loop_en",
+    "file": "assets/anim/reels_banner/v5/podtytul_loop_en.png",
+    "category": "Animacje",
+    "size": [
+      1000,
+      540
+    ],
+    "anchor": [
+      500,
+      270
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "nearest",
+    "frames": 8,
+    "fps": 8,
+    "loop": true,
+    "durations": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "hit_frame": 6,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v5_en.tres",
+    "animations": [
+      "podtytul_loop_en"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v5_podtytul",
+    "lang": "en",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "strzałki biegną w prawo (ku wajsze), w kl. 6–7 obrys tabliczki błyska kością (hit 6); kl. 0 spokojna; 8 póz × 2 tiki @ 8 fps = 2,0 s. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
+  },
+  {
+    "id": "reel_banner_v5_out_en",
+    "file": "assets/anim/reels_banner/v5/out_en.png",
+    "category": "Animacje",
+    "size": [
+      1000,
+      540
+    ],
+    "anchor": [
+      500,
+      270
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "nearest",
+    "frames": 7,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      2
+    ],
+    "hit_frame": 0,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_banner/reels_banner_v5_en.tres",
+    "animations": [
+      "out_en"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v5_out",
+    "lang": "en",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "wyjście: błysk cięcia na ukos przez całość (0 = hit), połówki rozjeżdżają się wzdłuż cięcia, od krawędzi kruszą się w odłamki spadające jako krew i rdza; ostatnia pusta. Na czas wyjścia silnik chowa inne warstwy. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
+  },
+  {
+    "id": "reel_banner_static_pas",
+    "file": "assets/anim/reels_banner/static/pas.png",
+    "category": "Animacje",
+    "size": [
+      480,
+      102
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": [
+        -20,
+        369
+      ]
+    },
+    "layer": "banner",
+    "status": "placeholder",
+    "source": "v3: szkic 16.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "pas przyciemnienia (stan końcowy). Stan spoczynku / wariant „ogranicz ruch”."
+  },
+  {
+    "id": "reel_banner_static_napis_pl",
+    "file": "assets/anim/reels_banner/static/napis_pl.png",
+    "category": "Animacje",
+    "size": [
+      328,
+      102
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": [
+        208,
+        357
+      ]
+    },
+    "layer": "banner",
+    "lang": "pl",
+    "status": "placeholder",
+    "source": "v3: szkic 16.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "napis w spoczynku (wariant „ogranicz ruch\")"
+  },
+  {
+    "id": "reel_banner_static_podtytul_pl",
+    "file": "assets/anim/reels_banner/static/podtytul_pl.png",
+    "category": "Animacje",
+    "size": [
+      288,
+      36
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": [
+        268,
+        543
+      ]
+    },
+    "layer": "banner",
+    "lang": "pl",
+    "status": "placeholder",
+    "source": "v3: szkic 16.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "podtytuł w spoczynku. Stan spoczynku / wariant „ogranicz ruch”."
+  },
+  {
+    "id": "reel_banner_static_napis_en",
+    "file": "assets/anim/reels_banner/static/napis_en.png",
+    "category": "Animacje",
+    "size": [
+      328,
+      102
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": [
+        208,
+        357
+      ]
+    },
+    "layer": "banner",
+    "lang": "en",
+    "status": "placeholder",
+    "source": "v3: szkic 16.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "napis w spoczynku (wariant „ogranicz ruch\")"
+  },
+  {
+    "id": "reel_banner_static_podtytul_en",
+    "file": "assets/anim/reels_banner/static/podtytul_en.png",
+    "category": "Animacje",
+    "size": [
+      288,
+      36
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": [
+        268,
+        543
+      ]
+    },
+    "layer": "banner",
+    "lang": "en",
+    "status": "placeholder",
+    "source": "v3: szkic 16.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "podtytuł w spoczynku. Stan spoczynku / wariant „ogranicz ruch”."
+  },
+  {
+    "id": "reel_banner_static_ornament_l",
+    "file": "assets/anim/reels_banner/static/ornament_l.png",
+    "category": "Animacje",
+    "size": [
+      240,
+      153
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": [
+        -20,
+        297
+      ]
+    },
+    "layer": "banner",
+    "status": "placeholder",
+    "source": "v3: szkic 16.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "ornament w spoczynku. Stan spoczynku / wariant „ogranicz ruch”."
+  },
+  {
+    "id": "reel_banner_static_ornament_r",
+    "file": "assets/anim/reels_banner/static/ornament_r.png",
+    "category": "Animacje",
+    "size": [
+      240,
+      153
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": [
+        700,
+        297
+      ]
+    },
+    "layer": "banner",
+    "status": "placeholder",
+    "source": "v3: szkic 16.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "ornament w spoczynku. Stan spoczynku / wariant „ogranicz ruch”."
+  },
+  {
+    "id": "reel_banner_static_czaszka",
+    "file": "assets/anim/reels_banner/static/czaszka.png",
+    "category": "Animacje",
+    "size": [
+      64,
+      80
+    ],
+    "anchor": [
+      32,
+      56
+    ],
+    "scale": 1,
+    "display_scale": 3,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": [
+        [
+          205,
+          477
+        ],
+        [
+          1195,
+          477
+        ]
+      ],
+      "flip_h_right": true
+    },
+    "layer": "banner",
+    "status": "placeholder",
+    "source": "v3: szkic 16.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "czaszka z żarem (spoczynek); środek czaszki w klatce = (32, 56). Stan spoczynku / wariant „ogranicz ruch”."
+  },
+  {
+    "id": "reel_banner_v4_kartusz",
+    "file": "assets/anim/reels_banner/v4/kartusz.png",
+    "category": "Animacje",
+    "size": [
+      1040,
+      640
+    ],
+    "anchor": [
+      520,
+      320
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v4_kartusz",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "kartusz w spoczynku bez napisów, oczy czaszek zgaszone (nad nim taśmy: żar, krew, oczy, napis, podtytuł). Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
+  },
+  {
+    "id": "reel_banner_v4_static_pl",
+    "file": "assets/anim/reels_banner/v4/static_pl.png",
+    "category": "Animacje",
+    "size": [
+      1040,
+      640
+    ],
+    "anchor": [
+      520,
+      320
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v4_static",
+    "lang": "pl",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "„Ogranicz ruch”: całość w spoczynku (oczy płoną, napis, podtytuł) – jeden obraz, przenikanie 0,2 s. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
+  },
+  {
+    "id": "reel_banner_v4_static_en",
+    "file": "assets/anim/reels_banner/v4/static_en.png",
+    "category": "Animacje",
+    "size": [
+      1040,
+      640
+    ],
+    "anchor": [
+      520,
+      320
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v4_static",
+    "lang": "en",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "„Ogranicz ruch”: całość w spoczynku (oczy płoną, napis, podtytuł) – jeden obraz, przenikanie 0,2 s. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
+  },
+  {
+    "id": "reel_banner_v5_kartusz",
+    "file": "assets/anim/reels_banner/v5/kartusz.png",
+    "category": "Animacje",
+    "size": [
+      725,
+      283
+    ],
+    "anchor": [
+      348,
+      132
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v5_kartusz",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "klin cut-in w spoczynku: czarny klin z rastrem, bordo pod spodem, kolce aury, paski akcentu, zacieki krwi; bez czaszek i napisów (zastępuje `in` od t = 10). Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
+  },
+  {
+    "id": "reel_banner_v5_static_pl",
+    "file": "assets/anim/reels_banner/v5/static_pl.png",
+    "category": "Animacje",
+    "size": [
+      746,
+      285
+    ],
+    "anchor": [
+      369,
+      132
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v5_static",
+    "lang": "pl",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "„Ogranicz ruch”: całość w spoczynku (klin, czaszki z płonącymi oczami, napis, podtytuł) – jeden obraz. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
+  },
+  {
+    "id": "reel_banner_v5_static_en",
+    "file": "assets/anim/reels_banner/v5/static_en.png",
+    "category": "Animacje",
+    "size": [
+      746,
+      285
+    ],
+    "anchor": [
+      369,
+      132
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "nearest",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
+    },
+    "layer": "banner_v5_static",
+    "lang": "en",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "„Ogranicz ruch”: całość w spoczynku (klin, czaszki z płonącymi oczami, napis, podtytuł) – jeden obraz. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
+  },
+  {
+    "id": "reel_banner_v6_card_back",
+    "file": "assets/anim/reels_banner/v6/card_back.png",
+    "category": "Animacje",
+    "size": [
+      260,
+      380
+    ],
+    "anchor": [
+      130.0,
+      190.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "mix",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "rewers karty (kratka, medalion z klepsydrą, rama bordo); spadek i drżenie. Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_card_front",
+    "file": "assets/anim/reels_banner/v6/card_front.png",
+    "category": "Animacje",
+    "size": [
+      260,
+      380
+    ],
+    "anchor": [
+      130.0,
+      190.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "mix",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "awers karty XIII: mroczna czaszka (pęknięcia, krew z oczodołów i spod zębów, żar w głębi) na klepsydrze. Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_card_eyes",
+    "file": "assets/anim/reels_banner/v6/card_eyes.png",
+    "category": "Animacje",
+    "size": [
+      260,
+      380
+    ],
+    "anchor": [
+      130.0,
+      190.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "add",
+    "eyes": [
+      [
+        -25.6,
+        18.2
+      ],
+      [
+        25.6,
+        18.2
+      ]
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "żar oczu (ten sam kadr co awers, ta sama transformacja); alfa = pulse 0.55 + 0.3·sin(2π(t−1.3)/0.75). Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_card_glow",
+    "file": "assets/anim/reels_banner/v6/card_glow.png",
+    "category": "Animacje",
+    "size": [
+      360,
+      480
+    ],
+    "anchor": [
+      180.0,
+      240.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "add",
+    "tint": "blood",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "miękka poświata wokół karty (biała maska, tylko na zewnątrz). Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_chain",
+    "file": "assets/anim/reels_banner/v6/chain.png",
+    "category": "Animacje",
+    "size": [
+      600,
+      48
+    ],
+    "anchor": [
+      300.0,
+      24.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "mix",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "łańcuch napięty wzdłuż X (ogniwa naprzemiennie owal / bokiem); 2 sztuki po przekątnych karty, ±50.9°. Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_link_a",
+    "file": "assets/anim/reels_banner/v6/link_a.png",
+    "category": "Animacje",
+    "size": [
+      46,
+      46
+    ],
+    "anchor": [
+      23.0,
+      23.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "mix",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "ogniwo owalne – powielanie i lot po pęknięciu. Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_link_b",
+    "file": "assets/anim/reels_banner/v6/link_b.png",
+    "category": "Animacje",
+    "size": [
+      46,
+      46
+    ],
+    "anchor": [
+      23.0,
+      23.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "mix",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "ogniwo bokiem – powielanie i lot po pęknięciu. Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_shard_0",
+    "file": "assets/anim/reels_banner/v6/shard_0.png",
+    "category": "Animacje",
+    "size": [
+      34,
+      34
+    ],
+    "anchor": [
+      17.0,
+      17.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "mix",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "odłamek pękniętego ogniwa. Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_shard_1",
+    "file": "assets/anim/reels_banner/v6/shard_1.png",
+    "category": "Animacje",
+    "size": [
+      34,
+      34
+    ],
+    "anchor": [
+      17.0,
+      17.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "mix",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "odłamek pękniętego ogniwa. Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_shard_2",
+    "file": "assets/anim/reels_banner/v6/shard_2.png",
+    "category": "Animacje",
+    "size": [
+      34,
+      34
+    ],
+    "anchor": [
+      17.0,
+      17.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "mix",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "odłamek pękniętego ogniwa. Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_shard_3",
+    "file": "assets/anim/reels_banner/v6/shard_3.png",
+    "category": "Animacje",
+    "size": [
+      34,
+      34
+    ],
+    "anchor": [
+      17.0,
+      17.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "mix",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "odłamek pękniętego ogniwa. Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_title_small_pl",
+    "file": "assets/anim/reels_banner/v6/title_small_pl.png",
+    "category": "Animacje",
+    "size": [
+      454,
+      90
+    ],
+    "anchor": [
+      227.0,
+      45.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "lang": "pl",
+    "blend": "mix",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "„OSTATECZNA” – wjazd z lewej (−280 px) po uderzeniu dużego słowa. Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_title_big_pl",
+    "file": "assets/anim/reels_banner/v6/title_big_pl.png",
+    "category": "Animacje",
+    "size": [
+      594,
+      222
+    ],
+    "anchor": [
+      297.0,
+      111.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "lang": "pl",
+    "blend": "mix",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "„PRÓBA” – nalot z 2.7× i punch (T 1.10 s). Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_title_echo_pl",
+    "file": "assets/anim/reels_banner/v6/title_echo_pl.png",
+    "category": "Animacje",
+    "size": [
+      594,
+      222
+    ],
+    "anchor": [
+      297.0,
+      111.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "lang": "pl",
+    "blend": "mix",
+    "tint": "blood",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "kontur-echo „PRÓBA” (biała maska). Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_title_face_pl",
+    "file": "assets/anim/reels_banner/v6/title_face_pl.png",
+    "category": "Animacje",
+    "size": [
+      594,
+      222
+    ],
+    "anchor": [
+      297.0,
+      111.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "lang": "pl",
+    "blend": "add",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "lico liter „PRÓBA” – maska przelotu światła (add bone). Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_plaque_pl",
+    "file": "assets/anim/reels_banner/v6/plaque_pl.png",
+    "category": "Animacje",
+    "size": [
+      381,
+      88
+    ],
+    "anchor": [
+      190.5,
+      44.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "lang": "pl",
+    "blend": "mix",
+    "chevron_dx": 170.5,
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "tabliczka „CIĄGNIJ WAJCHĘ” bez strzałek; strzałki od x = SUB.x + chevron_dx. Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_title_small_en",
+    "file": "assets/anim/reels_banner/v6/title_small_en.png",
+    "category": "Animacje",
+    "size": [
+      220,
+      90
+    ],
+    "anchor": [
+      110.0,
+      45.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "lang": "en",
+    "blend": "mix",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "„FINAL” – wjazd z lewej (−280 px) po uderzeniu dużego słowa. Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_title_big_en",
+    "file": "assets/anim/reels_banner/v6/title_big_en.png",
+    "category": "Animacje",
+    "size": [
+      505,
+      187
+    ],
+    "anchor": [
+      252.5,
+      93.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "lang": "en",
+    "blend": "mix",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "„TRIAL” – nalot z 2.7× i punch (T 1.10 s). Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_title_echo_en",
+    "file": "assets/anim/reels_banner/v6/title_echo_en.png",
+    "category": "Animacje",
+    "size": [
+      505,
+      187
+    ],
+    "anchor": [
+      252.5,
+      93.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "lang": "en",
+    "blend": "mix",
+    "tint": "blood",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "kontur-echo „TRIAL” (biała maska). Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_title_face_en",
+    "file": "assets/anim/reels_banner/v6/title_face_en.png",
+    "category": "Animacje",
+    "size": [
+      505,
+      187
+    ],
+    "anchor": [
+      252.5,
+      93.5
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "lang": "en",
+    "blend": "add",
+    "tint": "bone",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "lico liter „TRIAL” – maska przelotu światła (add bone). Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_plaque_en",
+    "file": "assets/anim/reels_banner/v6/plaque_en.png",
+    "category": "Animacje",
+    "size": [
+      364,
+      88
+    ],
+    "anchor": [
+      182.0,
+      44.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "lang": "en",
+    "blend": "mix",
+    "chevron_dx": 162.0,
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "tabliczka „PULL THE LEVER” bez strzałek; strzałki od x = SUB.x + chevron_dx. Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_chevron",
+    "file": "assets/anim/reels_banner/v6/chevron.png",
+    "category": "Animacje",
+    "size": [
+      44,
+      44
+    ],
+    "anchor": [
+      22.0,
+      22.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "mix",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "strzałka ku wajsze (×3, biegną w prawo). Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_fx_rays",
+    "file": "assets/anim/reels_banner/v6/fx_rays.png",
+    "category": "Animacje",
+    "size": [
+      480,
+      480
+    ],
+    "anchor": [
+      240.0,
+      240.0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "mix",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "wachlarz 16+16 promieni (scab szerokie, blood wąskie), promień 460 px ekranu; obrót 14°/s. Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_fx_glow",
+    "file": "assets/anim/reels_banner/v6/fx_glow.png",
+    "category": "Animacje",
+    "size": [
+      256,
+      256
+    ],
+    "anchor": [
+      128.0,
+      128.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "add",
+    "tint": "blood / scab / bone / bone-shade",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "miękka poświata radialna (biała maska); skala = R / 128. Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_fx_ring",
+    "file": "assets/anim/reels_banner/v6/fx_ring.png",
+    "category": "Animacje",
+    "size": [
+      512,
+      512
+    ],
+    "anchor": [
+      256.0,
+      256.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "mix",
+    "tint": "flesh-dark / blood / scab",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "pierścień fali (biała maska, promień 240, grubość ~22); skala = R / 240. Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_fx_crack_0",
+    "file": "assets/anim/reels_banner/v6/fx_crack_0.png",
+    "category": "Animacje",
+    "size": [
+      760,
+      760
+    ],
+    "anchor": [
+      380.0,
+      380.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "mix",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "pęknięcia ekranu, wariant 0 (rosną skalą 0.15 → 1 od środka). Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_fx_crack_glow_0",
+    "file": "assets/anim/reels_banner/v6/fx_crack_glow_0.png",
+    "category": "Animacje",
+    "size": [
+      760,
+      760
+    ],
+    "anchor": [
+      380.0,
+      380.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "add",
+    "tint": "blood",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "żar w pęknięciach, wariant 0 (biała maska). Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_fx_crack_1",
+    "file": "assets/anim/reels_banner/v6/fx_crack_1.png",
+    "category": "Animacje",
+    "size": [
+      760,
+      760
+    ],
+    "anchor": [
+      380.0,
+      380.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "mix",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "pęknięcia ekranu, wariant 1 (rosną skalą 0.15 → 1 od środka). Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_fx_crack_glow_1",
+    "file": "assets/anim/reels_banner/v6/fx_crack_glow_1.png",
+    "category": "Animacje",
+    "size": [
+      760,
+      760
+    ],
+    "anchor": [
+      380.0,
+      380.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "add",
+    "tint": "blood",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "żar w pęknięciach, wariant 1 (biała maska). Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_fx_crack_2",
+    "file": "assets/anim/reels_banner/v6/fx_crack_2.png",
+    "category": "Animacje",
+    "size": [
+      760,
+      760
+    ],
+    "anchor": [
+      380.0,
+      380.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "mix",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "pęknięcia ekranu, wariant 2 (rosną skalą 0.15 → 1 od środka). Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_fx_crack_glow_2",
+    "file": "assets/anim/reels_banner/v6/fx_crack_glow_2.png",
+    "category": "Animacje",
+    "size": [
+      760,
+      760
+    ],
+    "anchor": [
+      380.0,
+      380.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "add",
+    "tint": "blood",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "żar w pęknięciach, wariant 2 (biała maska). Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_fx_smoke",
+    "file": "assets/anim/reels_banner/v6/fx_smoke.png",
+    "category": "Animacje",
+    "size": [
+      256,
+      256
+    ],
+    "anchor": [
+      128.0,
+      128.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "mix",
+    "tint": "scab-deep / void-deep",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "kłąb dymu (biała maska); 2 kłęby rozciągnięte na kompozycję. Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_p_ember",
+    "file": "assets/anim/reels_banner/v6/p_ember.png",
+    "category": "Animacje",
+    "size": [
+      24,
+      24
+    ],
+    "anchor": [
+      12.0,
+      12.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "add",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "iskra żaru (rdzeń bone-shade, aureola krwi). Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_p_ash",
+    "file": "assets/anim/reels_banner/v6/p_ash.png",
+    "category": "Animacje",
+    "size": [
+      14,
+      10
+    ],
+    "anchor": [
+      7.0,
+      5.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "mix",
+    "tint": "ash-light / flesh-dark",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "płatek popiołu (biała maska). Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_p_chip",
+    "file": "assets/anim/reels_banner/v6/p_chip.png",
+    "category": "Animacje",
+    "size": [
+      14,
+      14
+    ],
+    "anchor": [
+      7.0,
+      7.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "mix",
+    "tint": "flesh-dark",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "odłamek tynku (biała maska). Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_p_drop",
+    "file": "assets/anim/reels_banner/v6/p_drop.png",
+    "category": "Animacje",
+    "size": [
+      14,
+      30
+    ],
+    "anchor": [
+      7.0,
+      22.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "mix",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "kropla krwi ze smugą (obrót do kierunku ruchu, rozciąganie Y wg prędkości); zaczep = środek kropli. Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_drip",
+    "file": "assets/anim/reels_banner/v6/drip.png",
+    "category": "Animacje",
+    "size": [
+      24,
+      48
+    ],
+    "anchor": [
+      12.0,
+      0.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "blend": "mix",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "sopel krwi z krawędzi napisu (zaczep = góra; skala Y rośnie 0.15 → 1). Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_static_pl",
+    "file": "assets/anim/reels_banner/v6/static_pl.png",
+    "category": "Animacje",
+    "size": [
+      960,
+      1000
+    ],
+    "anchor": [
+      480.0,
+      650.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "lang": "pl",
+    "blend": "mix",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "Ogranicz ruch: cała kompozycja w spoczynku; zaczep = punkt C. Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  },
+  {
+    "id": "reel_banner_v6_static_en",
+    "file": "assets/anim/reels_banner/v6/static_en.png",
+    "category": "Animacje",
+    "size": [
+      960,
+      1000
+    ],
+    "anchor": [
+      480.0,
+      650.0
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "filter": "linear",
+    "frames": 1,
+    "place": {
+      "space": "screen",
+      "pos": "względem C = (field_right / 2, 470); pozycje części w README v6"
+    },
+    "layer": "banner_v6",
+    "lang": "en",
+    "blend": "mix",
+    "status": "placeholder",
+    "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v6 „Karta Wyroku” (części poruszane kodem) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
+    "note": "Ogranicz ruch: cała kompozycja w spoczynku; zaczep = punkt C. Ilustracja gładka w gamie palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt (punkt C, warstwy, oś czasu): README komunikat, sekcja v6."
+  }
+]

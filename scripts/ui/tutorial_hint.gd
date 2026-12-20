@@ -19,6 +19,7 @@ var _t := 0.0
 var _frame := 0
 var _bars: Array[ColorRect] = []
 var _pending: Dictionary = {}  # podpowiedź odłożona, bo cel był przykryty nakładką
+var _tab_open := false  # zakładka panelu (PanelTabs) nie emituje screen_opened – odczyt co klatkę
 
 
 ## Zapisuje węzeł jako cel podpowiedzi o id z tutorial.json (`hint_target`).
@@ -79,11 +80,11 @@ func _on_hint(p: Dictionary) -> void:
 ## Cel przykryty otwartym ekranem-nakładką: widoczny korzeń sceny z `scenes/screens/`, który nie jest przodkiem celu,
 ## a jego rysowany obszar (`_drawn_rect`) obejmuje środek celu. Tylko odczyt drzewa węzłów – nic nie liczy.
 func _is_covered(n: Node) -> bool:
-	if Run.screen() == &"" and GameAPI.overlay() == &"":
+	if Run.screen() == &"" and GameAPI.overlay() == &"" and not PanelTabs.is_open():
 		return false
 	var c := _rect_of(n).get_center()
 	for root: Control in _screen_roots(get_tree().root, []):
-		if root.is_ancestor_of(n) or not root.is_visible_in_tree():
+		if root.is_ancestor_of(n) or not root.is_visible_in_tree() or root.is_queued_for_deletion():
 			continue
 		if _drawn_rect(root).has_point(c):
 			return true
@@ -150,6 +151,13 @@ func _clear() -> void:
 
 
 func _process(delta: float) -> void:
+	var tab := PanelTabs.is_open()
+	if tab != _tab_open:  # zakładka SHOP/SOON otwarta → ramka chowa się (czeka); zamknięta → wraca
+		_tab_open = tab
+		if tab:
+			_recheck()
+		else:
+			_retry_pending.call_deferred()
 	if not visible:
 		return
 	if _target == null or not is_instance_valid(_target) or not (_target as CanvasItem).is_visible_in_tree():

@@ -39,6 +39,8 @@ const V3_RING_Y := 112  # 60 + 52·K
 ## Tło cellar4-bg (decyzja autora 15.11): na ścianie widać tylko tło – Zsyp, poświata i pierścienie to wycinki
 ## starego tła, więc są niewidoczne (zostają jako strefy: klik Zsypu, kotwica timera, pozycje ofiar, iskry kucia).
 const HIDE_WALL_PROPS := true
+## Sprzątanie ekranu (autor 19.12.2026): bez statusu `FREE` nad pustymi miejscami (true przywraca).
+const SHOW_FREE := false
 
 var _wall: TextureRect
 var _chute: TextureRect
@@ -142,7 +144,7 @@ func sync(chute: Dictionary, delta: float) -> void:
 	var seen := {}
 	for i in rings.size():
 		var v: Variant = rings[i]
-		_free[i].visible = v == null
+		_free[i].visible = SHOW_FREE and v == null
 		if v == null:
 			continue
 		var vid := int((v as Dictionary).get("id", -1))

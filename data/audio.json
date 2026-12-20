@@ -434,6 +434,89 @@
       "volume_db": -8,
       "pitch_var": 0.03,
       "status": "placeholder"
+    },
+    "reel_spin": {
+      "file": "res://assets/sfx/reels/reel_spin.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.0,
+      "status": "placeholder"
+    },
+    "reel_big_shot": {"file": "res://assets/sfx/reels/reel_big_shot.wav", "bus": "SFX", "volume_db": -4, "pitch_var": 0.0, "status": "placeholder", "note": "WIELKI STRZAŁ (zastępuje reel_big_win w grze): huk w 0,0 s – ReelBigShot gra go w chwili huku napisu"},
+    "reel_bonus_trigger": {"file": "res://assets/sfx/reels/reel_bonus_trigger.wav", "bus": "SFX", "volume_db": -4, "pitch_var": 0.0, "status": "placeholder"},
+    "reel_bonus_morph": {"file": "res://assets/sfx/reels/reel_bonus_morph.wav", "bus": "SFX", "volume_db": -4, "pitch_var": 0.0, "status": "placeholder"},
+    "reel_bonus_morph_back": {"file": "res://assets/sfx/reels/reel_bonus_morph_back.wav", "bus": "SFX", "volume_db": -5, "pitch_var": 0.0, "status": "placeholder"},
+    "reel_bonus_banner": {"file": "res://assets/sfx/reels/reel_bonus_banner.wav", "bus": "SFX", "volume_db": -4, "pitch_var": 0.0, "status": "placeholder"},
+    "reel_bonus_wait_loop": {"file": "res://assets/sfx/reels/reel_bonus_wait_loop.wav", "bus": "SFX", "volume_db": -14, "pitch_var": 0.0, "status": "placeholder", "note": "pętla oczekiwania na spin bonusowy – zapętla ReelBonus (UI, własny odtwarzacz; bez loop_triggers – brak zdarzenia stanu)"},
+    "reel_bonus_spin": {"file": "res://assets/sfx/reels/reel_bonus_spin.wav", "bus": "SFX", "volume_db": -6, "pitch_var": 0.0, "status": "placeholder"},
+    "reel_bonus_win_big_blood": {"file": "res://assets/sfx/reels/reel_bonus_win_big_blood.wav", "bus": "SFX", "volume_db": -4, "pitch_var": 0.0, "status": "placeholder"},
+    "reel_bonus_win_big_souls": {"file": "res://assets/sfx/reels/reel_bonus_win_big_souls.wav", "bus": "SFX", "volume_db": -4, "pitch_var": 0.0, "status": "placeholder"},
+    "reel_bonus_win_big_sand": {"file": "res://assets/sfx/reels/reel_bonus_win_big_sand.wav", "bus": "SFX", "volume_db": -4, "pitch_var": 0.0, "status": "placeholder"},
+    "reel_bonus_win_schematic": {"file": "res://assets/sfx/reels/reel_bonus_win_schematic.wav", "bus": "SFX", "volume_db": -4, "pitch_var": 0.0, "status": "placeholder"},
+    "reel_bonus_win_scar": {"file": "res://assets/sfx/reels/reel_bonus_win_scar.wav", "bus": "SFX", "volume_db": -4, "pitch_var": 0.0, "status": "placeholder"},
+    "reel_bonus_win_jackpot": {"file": "res://assets/sfx/reels/reel_bonus_win_jackpot.wav", "bus": "SFX", "volume_db": -3, "pitch_var": 0.0, "status": "placeholder"},
+    "reel_win_blood": {
+      "file": "res://assets/sfx/reels/reel_win_blood.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder"
+    },
+    "reel_win_soul": {
+      "file": "res://assets/sfx/reels/reel_win_soul.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder"
+    },
+    "reel_win_survivor": {
+      "file": "res://assets/sfx/reels/reel_win_soul.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder"
+    },
+    "reel_win_skull": {
+      "file": "res://assets/sfx/reels/reel_win_skull.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder"
+    },
+    "reel_win_key": {
+      "file": "res://assets/sfx/reels/reel_win_key.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder"
+    },
+    "reel_win_crown": {
+      "file": "res://assets/sfx/reels/reel_win_crown.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder"
+    },
+    "reel_win_hourglass": {
+      "file": "res://assets/sfx/reels/reel_win_hourglass.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder"
+    },
+    "reel_win_seal": {
+      "file": "res://assets/sfx/reels/reel_win_seal.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder"
+    },
+    "reel_big_win": {
+      "file": "res://assets/sfx/reels/reel_big_win.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.0,
+      "status": "placeholder"
     }
   },
   "music": {

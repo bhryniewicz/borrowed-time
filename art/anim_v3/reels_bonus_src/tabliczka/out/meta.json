@@ -1,0 +1,2642 @@
+{
+ "plate_narrow_in": {
+  "file": "plate_narrow_in.png",
+  "frame": [
+   112,
+   80
+  ],
+  "grid": [
+   18,
+   1
+  ],
+  "frames": 18,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 6,
+  "anchor": [
+   56,
+   0
+  ],
+  "display_scale": 2,
+  "pos": {
+   "space": "panel",
+   "pos": [
+    259,
+    221
+   ],
+   "screen": [
+    1660,
+    221
+   ]
+  },
+  "layer": "plaque",
+  "desc": "wejście: tabliczka opada spod nadproża (klatki 0–5), kl. 6 = brzdęk napiętych łańcuchów (hit: iskry przy uchach, krople, obręcz zapala się kością), odbicie kl. 7–11, spoczynek od kl. 11",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "text_rects": {
+   "line": [
+    21,
+    17,
+    70,
+    13
+   ]
+  },
+  "chain_anchors": [
+   [
+    31,
+    0
+   ],
+   [
+    80,
+    0
+   ]
+  ],
+  "plate_rect": [
+   14,
+   11,
+   84,
+   25
+  ],
+  "plate_offset": [
+   [
+    0,
+    -52
+   ],
+   [
+    0,
+    -49
+   ],
+   [
+    0,
+    -42
+   ],
+   [
+    0,
+    -29
+   ],
+   [
+    0,
+    -14
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    -2
+   ],
+   [
+    -1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "text_from": 5,
+  "next": "plate_narrow_loop"
+ },
+ "plate_narrow_loop": {
+  "file": "plate_narrow_loop.png",
+  "frame": [
+   112,
+   80
+  ],
+  "grid": [
+   24,
+   1
+  ],
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   56,
+   0
+  ],
+  "display_scale": 2,
+  "pos": {
+   "space": "panel",
+   "pos": [
+    259,
+    221
+   ],
+   "screen": [
+    1660,
+    221
+   ]
+  },
+  "layer": "plaque",
+  "desc": "pętla 2,0 s: kołysanie ±1 lp (tekst przesuwać o plate_offset), krew kapie z dwóch zgrubień dolnej krawędzi, błysk kropli po zaciekach spod uszu, nity żarzą się falą; klatka 0 = stan „ogranicz ruch”",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "text_rects": {
+   "line": [
+    21,
+    17,
+    70,
+    13
+   ]
+  },
+  "chain_anchors": [
+   [
+    31,
+    0
+   ],
+   [
+    80,
+    0
+   ]
+  ],
+  "plate_rect": [
+   14,
+   11,
+   84,
+   25
+  ],
+  "plate_offset": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ]
+ },
+ "plate_narrow_out": {
+  "file": "plate_narrow_out.png",
+  "frame": [
+   112,
+   80
+  ],
+  "grid": [
+   24,
+   1
+  ],
+  "frames": 24,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   56,
+   0
+  ],
+  "display_scale": 2,
+  "pos": {
+   "space": "panel",
+   "pos": [
+    259,
+    221
+   ],
+   "screen": [
+    1660,
+    221
+   ]
+  },
+  "layer": "plaque",
+  "desc": "wyjście: kl. 0 = łańcuchy pękają (hit: iskry), tabliczka spada (kl. 2–6), pęka (kl. 4–6), od kl. 7 rozpada się na odłamki, które ciemnieją i rozsypują się w pył; kikuty łańcuchów chowają się w nadprożu; tekst chować od text_hide",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "text_rects": {
+   "line": [
+    21,
+    17,
+    70,
+    13
+   ]
+  },
+  "chain_anchors": [
+   [
+    31,
+    0
+   ],
+   [
+    80,
+    0
+   ]
+  ],
+  "plate_rect": [
+   14,
+   11,
+   84,
+   25
+  ],
+  "plate_offset": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    0,
+    10
+   ],
+   [
+    0,
+    15
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "text_hide": 7
+ },
+ "flash_narrow": {
+  "file": "flash_narrow.png",
+  "frame": [
+   112,
+   80
+  ],
+  "grid": [
+   10,
+   1
+  ],
+  "frames": 10,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   56,
+   0
+  ],
+  "display_scale": 2,
+  "pos": {
+   "space": "panel",
+   "pos": [
+    259,
+    221
+   ],
+   "screen": [
+    1660,
+    221
+   ]
+  },
+  "layer": "plaque_fx",
+  "desc": "błysk końca liczenia (nakładka NAD tekstem): kl. 0–1 obręcz i nity zapalają się kością, kl. 2–9 ukośny połysk przejeżdża przez płytę; przesuwać razem z plate_offset bieżącej klatki pętli",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "text_rects": {
+   "line": [
+    21,
+    17,
+    70,
+    13
+   ]
+  },
+  "chain_anchors": [
+   [
+    31,
+    0
+   ],
+   [
+    80,
+    0
+   ]
+  ],
+  "plate_rect": [
+   14,
+   11,
+   84,
+   25
+  ]
+ },
+ "plate_wide_in": {
+  "file": "plate_wide_in.png",
+  "frame": [
+   164,
+   96
+  ],
+  "grid": [
+   18,
+   1
+  ],
+  "frames": 18,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 6,
+  "anchor": [
+   82,
+   0
+  ],
+  "display_scale": 2,
+  "pos": {
+   "space": "panel",
+   "pos": [
+    259,
+    221
+   ],
+   "screen": [
+    1660,
+    221
+   ]
+  },
+  "layer": "plaque",
+  "desc": "wejście: tabliczka opada spod nadproża (klatki 0–5), kl. 6 = brzdęk napiętych łańcuchów (hit: iskry przy uchach, krople, obręcz zapala się kością), odbicie kl. 7–11, spoczynek od kl. 11",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "text_rects": {
+   "title": [
+    22,
+    16,
+    120,
+    14
+   ],
+   "line": [
+    22,
+    33,
+    120,
+    13
+   ]
+  },
+  "chain_anchors": [
+   [
+    41,
+    0
+   ],
+   [
+    122,
+    0
+   ]
+  ],
+  "plate_rect": [
+   14,
+   11,
+   136,
+   41
+  ],
+  "plate_offset": [
+   [
+    0,
+    -68
+   ],
+   [
+    0,
+    -65
+   ],
+   [
+    0,
+    -54
+   ],
+   [
+    0,
+    -38
+   ],
+   [
+    0,
+    -18
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    -2
+   ],
+   [
+    -1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "text_from": 5,
+  "next": "plate_wide_loop"
+ },
+ "plate_wide_loop": {
+  "file": "plate_wide_loop.png",
+  "frame": [
+   164,
+   96
+  ],
+  "grid": [
+   24,
+   1
+  ],
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   82,
+   0
+  ],
+  "display_scale": 2,
+  "pos": {
+   "space": "panel",
+   "pos": [
+    259,
+    221
+   ],
+   "screen": [
+    1660,
+    221
+   ]
+  },
+  "layer": "plaque",
+  "desc": "pętla 2,0 s: kołysanie ±1 lp (tekst przesuwać o plate_offset), krew kapie z dwóch zgrubień dolnej krawędzi, błysk kropli po zaciekach spod uszu, nity żarzą się falą; klatka 0 = stan „ogranicz ruch”",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "text_rects": {
+   "title": [
+    22,
+    16,
+    120,
+    14
+   ],
+   "line": [
+    22,
+    33,
+    120,
+    13
+   ]
+  },
+  "chain_anchors": [
+   [
+    41,
+    0
+   ],
+   [
+    122,
+    0
+   ]
+  ],
+  "plate_rect": [
+   14,
+   11,
+   136,
+   41
+  ],
+  "plate_offset": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ]
+ },
+ "plate_wide_out": {
+  "file": "plate_wide_out.png",
+  "frame": [
+   164,
+   96
+  ],
+  "grid": [
+   24,
+   1
+  ],
+  "frames": 24,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   82,
+   0
+  ],
+  "display_scale": 2,
+  "pos": {
+   "space": "panel",
+   "pos": [
+    259,
+    221
+   ],
+   "screen": [
+    1660,
+    221
+   ]
+  },
+  "layer": "plaque",
+  "desc": "wyjście: kl. 0 = łańcuchy pękają (hit: iskry), tabliczka spada (kl. 2–6), pęka (kl. 4–6), od kl. 7 rozpada się na odłamki, które ciemnieją i rozsypują się w pył; kikuty łańcuchów chowają się w nadprożu; tekst chować od text_hide",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "text_rects": {
+   "title": [
+    22,
+    16,
+    120,
+    14
+   ],
+   "line": [
+    22,
+    33,
+    120,
+    13
+   ]
+  },
+  "chain_anchors": [
+   [
+    41,
+    0
+   ],
+   [
+    122,
+    0
+   ]
+  ],
+  "plate_rect": [
+   14,
+   11,
+   136,
+   41
+  ],
+  "plate_offset": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    0,
+    10
+   ],
+   [
+    0,
+    15
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "text_hide": 7
+ },
+ "flash_wide": {
+  "file": "flash_wide.png",
+  "frame": [
+   164,
+   96
+  ],
+  "grid": [
+   10,
+   1
+  ],
+  "frames": 10,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   82,
+   0
+  ],
+  "display_scale": 2,
+  "pos": {
+   "space": "panel",
+   "pos": [
+    259,
+    221
+   ],
+   "screen": [
+    1660,
+    221
+   ]
+  },
+  "layer": "plaque_fx",
+  "desc": "błysk końca liczenia (nakładka NAD tekstem): kl. 0–1 obręcz i nity zapalają się kością, kl. 2–9 ukośny połysk przejeżdża przez płytę; przesuwać razem z plate_offset bieżącej klatki pętli",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "text_rects": {
+   "title": [
+    22,
+    16,
+    120,
+    14
+   ],
+   "line": [
+    22,
+    33,
+    120,
+    13
+   ]
+  },
+  "chain_anchors": [
+   [
+    41,
+    0
+   ],
+   [
+    122,
+    0
+   ]
+  ],
+  "plate_rect": [
+   14,
+   11,
+   136,
+   41
+  ]
+ },
+ "plate_triple_in": {
+  "file": "plate_triple_in.png",
+  "frame": [
+   182,
+   99
+  ],
+  "grid": [
+   18,
+   1
+  ],
+  "frames": 18,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 6,
+  "anchor": [
+   91,
+   0
+  ],
+  "display_scale": 2,
+  "pos": {
+   "space": "panel",
+   "pos": [
+    259,
+    221
+   ],
+   "screen": [
+    1660,
+    221
+   ]
+  },
+  "layer": "plaque",
+  "desc": "wejście: tabliczka opada spod nadproża (klatki 0–5), kl. 6 = brzdęk napiętych łańcuchów (hit: iskry przy uchach, krople, obręcz zapala się kością), odbicie kl. 7–11, spoczynek od kl. 11",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "text_rects": {
+   "title": [
+    31,
+    18,
+    120,
+    14
+   ],
+   "line": [
+    31,
+    35,
+    120,
+    13
+   ]
+  },
+  "chain_anchors": [
+   [
+    48,
+    0
+   ],
+   [
+    133,
+    0
+   ]
+  ],
+  "plate_rect": [
+   19,
+   12,
+   144,
+   43
+  ],
+  "plate_offset": [
+   [
+    0,
+    -71
+   ],
+   [
+    0,
+    -67
+   ],
+   [
+    0,
+    -57
+   ],
+   [
+    0,
+    -40
+   ],
+   [
+    0,
+    -18
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    -2
+   ],
+   [
+    -1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "text_from": 5,
+  "next": "plate_triple_loop"
+ },
+ "plate_triple_loop": {
+  "file": "plate_triple_loop.png",
+  "frame": [
+   182,
+   99
+  ],
+  "grid": [
+   22,
+   2
+  ],
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   91,
+   0
+  ],
+  "display_scale": 2,
+  "pos": {
+   "space": "panel",
+   "pos": [
+    259,
+    221
+   ],
+   "screen": [
+    1660,
+    221
+   ]
+  },
+  "layer": "plaque",
+  "desc": "pętla 2,0 s: kołysanie ±1 lp (tekst przesuwać o plate_offset), krew kapie z dwóch zgrubień dolnej krawędzi, błysk kropli po zaciekach spod uszu, nity żarzą się falą; klatka 0 = stan „ogranicz ruch”",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "text_rects": {
+   "title": [
+    31,
+    18,
+    120,
+    14
+   ],
+   "line": [
+    31,
+    35,
+    120,
+    13
+   ]
+  },
+  "chain_anchors": [
+   [
+    48,
+    0
+   ],
+   [
+    133,
+    0
+   ]
+  ],
+  "plate_rect": [
+   19,
+   12,
+   144,
+   43
+  ],
+  "plate_offset": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ]
+ },
+ "plate_triple_out": {
+  "file": "plate_triple_out.png",
+  "frame": [
+   182,
+   99
+  ],
+  "grid": [
+   22,
+   2
+  ],
+  "frames": 24,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   91,
+   0
+  ],
+  "display_scale": 2,
+  "pos": {
+   "space": "panel",
+   "pos": [
+    259,
+    221
+   ],
+   "screen": [
+    1660,
+    221
+   ]
+  },
+  "layer": "plaque",
+  "desc": "wyjście: kl. 0 = łańcuchy pękają (hit: iskry), tabliczka spada (kl. 2–6), pęka (kl. 4–6), od kl. 7 rozpada się na odłamki, które ciemnieją i rozsypują się w pył; kikuty łańcuchów chowają się w nadprożu; tekst chować od text_hide",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "text_rects": {
+   "title": [
+    31,
+    18,
+    120,
+    14
+   ],
+   "line": [
+    31,
+    35,
+    120,
+    13
+   ]
+  },
+  "chain_anchors": [
+   [
+    48,
+    0
+   ],
+   [
+    133,
+    0
+   ]
+  ],
+  "plate_rect": [
+   19,
+   12,
+   144,
+   43
+  ],
+  "plate_offset": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    0,
+    10
+   ],
+   [
+    0,
+    15
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "text_hide": 7
+ },
+ "flash_triple": {
+  "file": "flash_triple.png",
+  "frame": [
+   182,
+   99
+  ],
+  "grid": [
+   10,
+   1
+  ],
+  "frames": 10,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   91,
+   0
+  ],
+  "display_scale": 2,
+  "pos": {
+   "space": "panel",
+   "pos": [
+    259,
+    221
+   ],
+   "screen": [
+    1660,
+    221
+   ]
+  },
+  "layer": "plaque_fx",
+  "desc": "błysk końca liczenia (nakładka NAD tekstem): kl. 0–1 obręcz i nity zapalają się kością, kl. 2–9 ukośny połysk przejeżdża przez płytę; przesuwać razem z plate_offset bieżącej klatki pętli",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "text_rects": {
+   "title": [
+    31,
+    18,
+    120,
+    14
+   ],
+   "line": [
+    31,
+    35,
+    120,
+    13
+   ]
+  },
+  "chain_anchors": [
+   [
+    48,
+    0
+   ],
+   [
+    133,
+    0
+   ]
+  ],
+  "plate_rect": [
+   19,
+   12,
+   144,
+   43
+  ]
+ },
+ "plate_jackpot_in": {
+  "file": "plate_jackpot_in.png",
+  "frame": [
+   190,
+   104
+  ],
+  "grid": [
+   18,
+   1
+  ],
+  "frames": 18,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 6,
+  "anchor": [
+   95,
+   0
+  ],
+  "display_scale": 2,
+  "pos": {
+   "space": "panel",
+   "pos": [
+    259,
+    221
+   ],
+   "screen": [
+    1660,
+    221
+   ]
+  },
+  "layer": "plaque",
+  "desc": "wejście: tabliczka opada spod nadproża (klatki 0–5), kl. 6 = brzdęk napiętych łańcuchów (hit: iskry przy uchach, krople, obręcz zapala się kością), odbicie kl. 7–11, spoczynek od kl. 11",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "text_rects": {
+   "title": [
+    35,
+    22,
+    120,
+    14
+   ],
+   "line": [
+    35,
+    39,
+    120,
+    13
+   ]
+  },
+  "chain_anchors": [
+   [
+    49,
+    0
+   ],
+   [
+    140,
+    0
+   ]
+  ],
+  "plate_rect": [
+   19,
+   15,
+   152,
+   45
+  ],
+  "plate_offset": [
+   [
+    0,
+    -76
+   ],
+   [
+    0,
+    -72
+   ],
+   [
+    0,
+    -61
+   ],
+   [
+    0,
+    -43
+   ],
+   [
+    0,
+    -20
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    -2
+   ],
+   [
+    -1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "text_from": 5,
+  "next": "plate_jackpot_loop"
+ },
+ "plate_jackpot_loop": {
+  "file": "plate_jackpot_loop.png",
+  "frame": [
+   190,
+   104
+  ],
+  "grid": [
+   21,
+   2
+  ],
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   95,
+   0
+  ],
+  "display_scale": 2,
+  "pos": {
+   "space": "panel",
+   "pos": [
+    259,
+    221
+   ],
+   "screen": [
+    1660,
+    221
+   ]
+  },
+  "layer": "plaque",
+  "desc": "pętla 2,0 s: kołysanie ±1 lp (tekst przesuwać o plate_offset), krew kapie z dwóch zgrubień dolnej krawędzi, błysk kropli po zaciekach spod uszu, nity żarzą się falą, oczy czaszki-zwieńczenia rozbłyskują; klatka 0 = stan „ogranicz ruch”",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "text_rects": {
+   "title": [
+    35,
+    22,
+    120,
+    14
+   ],
+   "line": [
+    35,
+    39,
+    120,
+    13
+   ]
+  },
+  "chain_anchors": [
+   [
+    49,
+    0
+   ],
+   [
+    140,
+    0
+   ]
+  ],
+  "plate_rect": [
+   19,
+   15,
+   152,
+   45
+  ],
+  "plate_offset": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ]
+ },
+ "plate_jackpot_out": {
+  "file": "plate_jackpot_out.png",
+  "frame": [
+   190,
+   104
+  ],
+  "grid": [
+   21,
+   2
+  ],
+  "frames": 24,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   95,
+   0
+  ],
+  "display_scale": 2,
+  "pos": {
+   "space": "panel",
+   "pos": [
+    259,
+    221
+   ],
+   "screen": [
+    1660,
+    221
+   ]
+  },
+  "layer": "plaque",
+  "desc": "wyjście: kl. 0 = łańcuchy pękają (hit: iskry), tabliczka spada (kl. 2–6), pęka (kl. 4–6), od kl. 7 rozpada się na odłamki, które ciemnieją i rozsypują się w pył; kikuty łańcuchów chowają się w nadprożu; tekst chować od text_hide",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "text_rects": {
+   "title": [
+    35,
+    22,
+    120,
+    14
+   ],
+   "line": [
+    35,
+    39,
+    120,
+    13
+   ]
+  },
+  "chain_anchors": [
+   [
+    49,
+    0
+   ],
+   [
+    140,
+    0
+   ]
+  ],
+  "plate_rect": [
+   19,
+   15,
+   152,
+   45
+  ],
+  "plate_offset": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    0,
+    10
+   ],
+   [
+    0,
+    15
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "text_hide": 7
+ },
+ "flash_jackpot": {
+  "file": "flash_jackpot.png",
+  "frame": [
+   190,
+   104
+  ],
+  "grid": [
+   10,
+   1
+  ],
+  "frames": 10,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   95,
+   0
+  ],
+  "display_scale": 2,
+  "pos": {
+   "space": "panel",
+   "pos": [
+    259,
+    221
+   ],
+   "screen": [
+    1660,
+    221
+   ]
+  },
+  "layer": "plaque_fx",
+  "desc": "błysk końca liczenia (nakładka NAD tekstem): kl. 0–1 obręcz i nity zapalają się kością, kl. 2–9 ukośny połysk przejeżdża przez płytę; przesuwać razem z plate_offset bieżącej klatki pętli",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "text_rects": {
+   "title": [
+    35,
+    22,
+    120,
+    14
+   ],
+   "line": [
+    35,
+    39,
+    120,
+    13
+   ]
+  },
+  "chain_anchors": [
+   [
+    49,
+    0
+   ],
+   [
+    140,
+    0
+   ]
+  ],
+  "plate_rect": [
+   19,
+   15,
+   152,
+   45
+  ]
+ },
+ "_glyphs": {
+  "file": "glyphs.png",
+  "cell": [
+   16,
+   16
+  ],
+  "baseline": 12,
+  "rows": {
+   "bone": 0,
+   "blood": 1,
+   "hot": 2
+  },
+  "glyphs": {
+   "0": {
+    "col": 0,
+    "advance": 7,
+    "ink_w": 8
+   },
+   "1": {
+    "col": 1,
+    "advance": 7,
+    "ink_w": 8
+   },
+   "2": {
+    "col": 2,
+    "advance": 7,
+    "ink_w": 8
+   },
+   "3": {
+    "col": 3,
+    "advance": 7,
+    "ink_w": 8
+   },
+   "4": {
+    "col": 4,
+    "advance": 7,
+    "ink_w": 8
+   },
+   "5": {
+    "col": 5,
+    "advance": 7,
+    "ink_w": 8
+   },
+   "6": {
+    "col": 6,
+    "advance": 7,
+    "ink_w": 8
+   },
+   "7": {
+    "col": 7,
+    "advance": 7,
+    "ink_w": 8
+   },
+   "8": {
+    "col": 8,
+    "advance": 7,
+    "ink_w": 8
+   },
+   "9": {
+    "col": 9,
+    "advance": 7,
+    "ink_w": 8
+   },
+   "+": {
+    "col": 10,
+    "advance": 7,
+    "ink_w": 8
+   },
+   "×": {
+    "col": 11,
+    "advance": 7,
+    "ink_w": 8
+   },
+   ":": {
+    "col": 12,
+    "advance": 3,
+    "ink_w": 4
+   },
+   "blood": {
+    "col": 13,
+    "advance": 12,
+    "ink_w": 13
+   },
+   "souls": {
+    "col": 14,
+    "advance": 12,
+    "ink_w": 13
+   },
+   "sand": {
+    "col": 15,
+    "advance": 12,
+    "ink_w": 13
+   },
+   "schematic": {
+    "col": 16,
+    "advance": 12,
+    "ink_w": 13
+   }
+  },
+  "space_advance": 4,
+  "height": 12,
+  "display_scale": 2
+ },
+ "glyph_pop": {
+  "file": "glyph_pop.png",
+  "frame": [
+   20,
+   20
+  ],
+  "grid": [
+   7,
+   1
+  ],
+  "frames": 7,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   10,
+   10
+  ],
+  "display_scale": 2,
+  "pos": {
+   "space": "glyph",
+   "pos": "środek rdzenia zmienionej cyfry"
+  },
+  "layer": "plaque_fx",
+  "desc": "iskry przy zmianie cyfry w trakcie liczenia (nakładka nad glifem; glif przez 2 tiki z wiersza hot)",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null
+ },
+ "title_triple_pl": {
+  "file": "title_triple_pl.png",
+  "frame": [
+   120,
+   14
+  ],
+  "grid": [
+   2,
+   1
+  ],
+  "frames": 2,
+  "fps": 2.5,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   60,
+   0
+  ],
+  "display_scale": 2,
+  "pos": {
+   "space": "plaque",
+   "pos": "lewy-górny róg prostokąta title (+ plate_offset)"
+  },
+  "layer": "plaque_text",
+  "desc": "tytuł na tabliczce trójki: kl. 0 zwykły, kl. 1 zapalony (mruganie co 0,4 s); 120×14 lp = prostokąt title; „ogranicz ruch”: kl. 0",
+  "durations": [
+   1,
+   1
+  ],
+  "lang": "pl",
+  "ink_w": 50
+ },
+ "title_triple_en": {
+  "file": "title_triple_en.png",
+  "frame": [
+   120,
+   14
+  ],
+  "grid": [
+   2,
+   1
+  ],
+  "frames": 2,
+  "fps": 2.5,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   60,
+   0
+  ],
+  "display_scale": 2,
+  "pos": {
+   "space": "plaque",
+   "pos": "lewy-górny róg prostokąta title (+ plate_offset)"
+  },
+  "layer": "plaque_text",
+  "desc": "tytuł na tabliczce trójki: kl. 0 zwykły, kl. 1 zapalony (mruganie co 0,4 s); 120×14 lp = prostokąt title; „ogranicz ruch”: kl. 0",
+  "durations": [
+   1,
+   1
+  ],
+  "lang": "en",
+  "ink_w": 46
+ },
+ "title_jackpot_pl": {
+  "file": "title_jackpot_pl.png",
+  "frame": [
+   120,
+   14
+  ],
+  "grid": [
+   2,
+   1
+  ],
+  "frames": 2,
+  "fps": 2.5,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   60,
+   0
+  ],
+  "display_scale": 2,
+  "pos": {
+   "space": "plaque",
+   "pos": "lewy-górny róg prostokąta title (+ plate_offset)"
+  },
+  "layer": "plaque_text",
+  "desc": "tytuł na tabliczce jackpotu: kl. 0 zwykły, kl. 1 zapalony (mruganie co 0,4 s); 120×14 lp = prostokąt title; „ogranicz ruch”: kl. 0",
+  "durations": [
+   1,
+   1
+  ],
+  "lang": "pl",
+  "ink_w": 66
+ },
+ "title_jackpot_en": {
+  "file": "title_jackpot_en.png",
+  "frame": [
+   120,
+   14
+  ],
+  "grid": [
+   2,
+   1
+  ],
+  "frames": 2,
+  "fps": 2.5,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   60,
+   0
+  ],
+  "display_scale": 2,
+  "pos": {
+   "space": "plaque",
+   "pos": "lewy-górny róg prostokąta title (+ plate_offset)"
+  },
+  "layer": "plaque_text",
+  "desc": "tytuł na tabliczce jackpotu: kl. 0 zwykły, kl. 1 zapalony (mruganie co 0,4 s); 120×14 lp = prostokąt title; „ogranicz ruch”: kl. 0",
+  "durations": [
+   1,
+   1
+  ],
+  "lang": "en",
+  "ink_w": 66
+ },
+ "_layout": {
+  "lintel_panel": [
+   259,
+   221
+  ],
+  "panel_x": 1401,
+  "display_scale": 2,
+  "kinds": {
+   "narrow": {
+    "canvas": [
+     112,
+     80
+    ],
+    "plate_rect": [
+     14,
+     11,
+     84,
+     25
+    ],
+    "chain_anchors": [
+     [
+      31,
+      0
+     ],
+     [
+      80,
+      0
+     ]
+    ],
+    "text_rects": {
+     "line": [
+      21,
+      17,
+      70,
+      13
+     ]
+    }
+   },
+   "wide": {
+    "canvas": [
+     164,
+     96
+    ],
+    "plate_rect": [
+     14,
+     11,
+     136,
+     41
+    ],
+    "chain_anchors": [
+     [
+      41,
+      0
+     ],
+     [
+      122,
+      0
+     ]
+    ],
+    "text_rects": {
+     "title": [
+      22,
+      16,
+      120,
+      14
+     ],
+     "line": [
+      22,
+      33,
+      120,
+      13
+     ]
+    }
+   },
+   "triple": {
+    "canvas": [
+     182,
+     99
+    ],
+    "plate_rect": [
+     19,
+     12,
+     144,
+     43
+    ],
+    "chain_anchors": [
+     [
+      48,
+      0
+     ],
+     [
+      133,
+      0
+     ]
+    ],
+    "text_rects": {
+     "title": [
+      31,
+      18,
+      120,
+      14
+     ],
+     "line": [
+      31,
+      35,
+      120,
+      13
+     ]
+    }
+   },
+   "jackpot": {
+    "canvas": [
+     190,
+     104
+    ],
+    "plate_rect": [
+     19,
+     15,
+     152,
+     45
+    ],
+    "chain_anchors": [
+     [
+      49,
+      0
+     ],
+     [
+      140,
+      0
+     ]
+    ],
+    "text_rects": {
+     "title": [
+      35,
+      22,
+      120,
+      14
+     ],
+     "line": [
+      35,
+      39,
+      120,
+      13
+     ]
+    }
+   }
+  },
+  "note": "płótno tabliczki: zaczep (szer/2, 0) = spód nadproża w środku (px panelu LINTEL); wszystkie prostokąty w lp płótna (×2 = px)"
+ }
+}

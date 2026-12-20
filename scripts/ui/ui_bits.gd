@@ -59,3 +59,30 @@ static func clear(n: Node) -> void:
 ## Wyrównanie do siatki skali (obiekty świata na pozycjach podzielnych przez swoją skalę).
 static func snap(v: Vector2, step := 3) -> Vector2:
 	return Vector2(floorf(v.x / step) * step, floorf(v.y / step) * step)
+
+
+## Krótka liczba do liczników (18.12.2026, prośba autora): < 1000 bez zmian, potem jedno miejsce po kropce
+## i przyrostek k / M / B (1100 → „1.1k”, 25400 → „25.4k”, 1 000 000 → „1M”); od 100 jednostek bez ułamka
+## („125k”), żeby zmieścić się w 5 znakach. Zawsze w dół (1199 → „1.1k” – nie więcej niż stan); ten sam zapis
+## w EN i PL (kropka). Czysta funkcja – sam format, nic nie liczy w regułach gry.
+const SHORT_SUFFIXES: Array[String] = ["k", "M", "B", "T"]
+const SHORT_STEP := 1000
+
+
+static func short_num(n: int) -> String:
+	if n < 0:
+		return "-" + short_num(-n)
+	if n < SHORT_STEP:
+		return str(n)
+	var unit := 1
+	var i := -1
+	while i + 1 < SHORT_SUFFIXES.size() and n >= unit * SHORT_STEP:
+		unit *= SHORT_STEP
+		i += 1
+	@warning_ignore("integer_division")
+	var whole := n / unit
+	if whole >= 100:
+		return "%d%s" % [whole, SHORT_SUFFIXES[i]]
+	@warning_ignore("integer_division")
+	var tenths := (n % unit) / (unit / 10)
+	return "%d%s" % [whole, SHORT_SUFFIXES[i]] if tenths == 0 else "%d.%d%s" % [whole, tenths, SHORT_SUFFIXES[i]]

@@ -406,7 +406,7 @@ func _open_session(e: EnvelopeDef, free: bool, cost: Dictionary, cards: Array[Di
 		_emit_revealed(0)
 
 
-func can_tear() -> bool:
+func _can_tear() -> bool:
 	return session.get("state", &"") == ST_CLOSED
 
 
@@ -434,18 +434,18 @@ func _log_cards() -> Array:
 	return out
 
 
-func card_at(index: int) -> Dictionary:
+func _card_at(index: int) -> Dictionary:
 	var cards: Array = session.get("cards", [])
 	return cards[index] if index >= 0 and index < cards.size() else {}
 
 
 func can_reveal(index: int) -> bool:
-	var w := card_at(index)
+	var w := _card_at(index)
 	return not w.is_empty() and session["state"] == ST_REVEAL and not bool(w["revealed"])
 
 
 func reveal(index: int) -> Dictionary:
-	var w := card_at(index)
+	var w := _card_at(index)
 	w["revealed"] = true
 	_emit_revealed(index)
 	_after_reveal()
@@ -456,7 +456,7 @@ func reveal_all() -> Array:
 	var out: Array = []
 	for i in (session["cards"] as Array).size():
 		if can_reveal(i):
-			var w := card_at(i)
+			var w := _card_at(i)
 			w["revealed"] = true
 			_emit_revealed(i)
 			out.append(_card_json(w))
@@ -465,7 +465,7 @@ func reveal_all() -> Array:
 
 
 func _emit_revealed(index: int) -> void:
-	var w := card_at(index)
+	var w := _card_at(index)
 	var d := card_def(w["card"])
 	EventBus.emit(&"card_revealed", {
 		"envelope": String(session["envelope"]), "index": index, "uid": w["uid"], "card": String(w["card"]),
@@ -482,18 +482,18 @@ func _after_reveal() -> void:
 
 
 func can_pick(index: int) -> bool:
-	return session.get("state", &"") == ST_PICK and not card_at(index).is_empty()
+	return session.get("state", &"") == ST_PICK and not _card_at(index).is_empty()
 
 
 ## Popielata: wybrana karta zostaje, reszta plonie (card_burned {reason: not_picked}).
 func pick(index: int) -> Dictionary:
 	for i in (session["cards"] as Array).size():
-		var w := card_at(i)
+		var w := _card_at(i)
 		w["chosen"] = i == index
 		if i != index:
 			w["burnt"] = true
 			_emit_burned(w, &"not_picked")
-	var c := card_at(index)
+	var c := _card_at(index)
 	EventBus.emit(&"card_picked", {"envelope": String(session["envelope"]), "index": index, "card": String(c["card"]),
 		"rarity": c["rarity"], "clause": c["clause"],
 		"options": (session["cards"] as Array).map(func(x: Dictionary) -> String: return String(x["card"]))})
@@ -730,7 +730,7 @@ func sign() -> Dictionary:
 	if session.is_empty():
 		open_fine_print()
 	for i in (session["cards"] as Array).size():
-		var w := card_at(i)
+		var w := _card_at(i)
 		if not bool(w["revealed"]):
 			w["revealed"] = true
 			_emit_revealed(i)
@@ -770,7 +770,7 @@ func _fp_close(reason: StringName) -> void:
 
 
 ## Drobny Druk w toku: oferta czeka albo stol Drobnego Druku otwarty i niepodpisany.
-func fine_print_pending() -> bool:
+func _fine_print_pending() -> bool:
 	return fine_print_active() or session.get("state", &"") == ST_SIGN
 
 
@@ -800,7 +800,7 @@ func _card_json(w: Dictionary) -> Dictionary:
 ## Sesja stolu (Q-151): mode = pick Koperty, state = closed|reveal|pick|ready|sign|hand_full (szczegolowy stan
 ## logiki), phase = closed|torn|hand_full (closed – Koperta zamknieta, akcja tear_envelope; v3 09.11.2026),
 ## picked = indeks wybranej (−1).
-func session_json() -> Dictionary:
+func _session_json() -> Dictionary:
 	if session.is_empty():
 		return {}
 	var cards: Array = []
@@ -863,7 +863,7 @@ func to_json() -> Dictionary:
 			"seals": int(fp_offer["seals"]), "n": int(fp_offer["n"]), "good": card_def(g["card"]).to_json()}
 	return {
 		"shop": shop, "free": Run.free_envelopes, "reroll_left": maxi(0, int(effects.stat(&"envelope_reroll_uses"))
-			- reroll_used), "session": session_json(), "fine_print": fp,
+			- reroll_used), "session": _session_json(), "fine_print": fp,
 		"fine_print_next_s": DB.balance.ticks_to_s(maxi(0, fp_next_tick - Run.life_time_ticks)) if fp_next_tick > 0
 			else -1.0,
 		"disabled": effects.has_flag(&"envelopes_disabled"), "blessings": _str_keys(blessings_taken),

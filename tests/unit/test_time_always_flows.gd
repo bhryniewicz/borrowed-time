@@ -76,7 +76,10 @@ func test_menu_still_pauses() -> void:
 
 
 func test_pause_reasons_only_overlays_menu_tutorial_debug() -> void:
-	var expected: Array[StringName] = [&"shackles", &"demon_scene", &"game_end", &"menu", &"tutorial_modal", &"debug"]
+	# reels_bonus / reels_survivor: tryb bonus i wybor losu Ocalonego z automatu (zyczenie autora 16–17.12.2026;
+	# logika ReelPause, nie w zapisie zycia); *_anim: pauzy animacji UI automatu (nie w zapisie zycia)
+	var expected: Array[StringName] = [&"shackles", &"demon_scene", &"game_end", &"menu", &"tutorial_modal", &"debug",
+		&"reels_bonus", &"reels_survivor", &"reels_bonus_anim", &"reels_survivor_anim"]
 	assert_eq(Hourglass.PAUSE_REASONS, expected)
 
 

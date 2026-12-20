@@ -14,6 +14,12 @@ const SHADOW := 3
 
 ## Środek górnej krawędzi Zsypu w układzie rodzica (PlayField).
 var anchor := Vector2(186, 4)
+## false = bez czasu do następnej fali (autor 19.12.2026 – Piwnica.SHOW_WAVE_TIMER); licznik `−N` zostaje.
+var show_timer := true:
+	set(v):
+		show_timer = v
+		if _time != null:
+			_time.visible = v
 
 var _time: Label
 var _lost: Label
@@ -24,6 +30,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_time = _label(&"LabelPlaque", Pal.ALARM, OUTLINE, SHADOW)
 	_time.tooltip_text = tr("UI_NEXT_WAVE")
+	_time.visible = show_timer
 	TutorialHint.tag(_time, "wave_timer")  # samouczek modalny (D250)
 	_lost = _label(&"LabelLabel", Pal.FLESH_DARK, 0, 2)
 	_lost.visible = false

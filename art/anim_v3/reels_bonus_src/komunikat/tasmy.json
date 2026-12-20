@@ -1,0 +1,775 @@
+{
+ "canvas_lp": [
+  480,
+  270
+ ],
+ "scale": 3,
+ "canvas_screen_px": [
+  -20,
+  105
+ ],
+ "skull_center_lp": {
+  "l": [
+   75,
+   124
+  ],
+  "r": [
+   405,
+   124
+  ]
+ },
+ "skull_center_in_frame": [
+  32,
+  56
+ ],
+ "hits": {
+  "pl": [
+   3,
+   5,
+   7,
+   9,
+   11,
+   13,
+   15,
+   17,
+   19,
+   24
+  ],
+  "en": [
+   3,
+   5,
+   7,
+   9,
+   11,
+   13,
+   15,
+   17,
+   19,
+   24
+  ]
+ },
+ "tapes": {
+  "pas_in": {
+   "file": "tasmy/pas_in.png",
+   "frame": [
+    480,
+    102
+   ],
+   "frames": 8,
+   "fps": 30,
+   "grid": [
+    8,
+    1
+   ],
+   "atlas": [
+    3840,
+    102
+   ],
+   "mb": 1.57,
+   "anchor_lp": [
+    0,
+    88
+   ],
+   "anchor_px": [
+    -20,
+    369
+   ],
+   "frame_px": [
+    1440,
+    306
+   ],
+   "dur": 0.267,
+   "loop": false,
+   "hit_frame": null,
+   "note": "żelazna belka (ramka void + scab/scab-dark, nity) otwiera się od środka w pionie; wyjście = od tyłu"
+  },
+  "static:pas": {
+   "file": "statyczne/pas.png",
+   "frame": [
+    480,
+    102
+   ],
+   "anchor_lp": [
+    0,
+    88
+   ],
+   "anchor_px": [
+    -20,
+    369
+   ],
+   "note": "pas przyciemnienia (stan końcowy)"
+  },
+  "napis_in_pl": {
+   "file": "tasmy/napis_in_pl.png",
+   "frame": [
+    328,
+    102
+   ],
+   "frames": 50,
+   "fps": 30,
+   "grid": [
+    12,
+    5
+   ],
+   "atlas": [
+    3936,
+    510
+   ],
+   "mb": 8.03,
+   "anchor_lp": [
+    76,
+    84
+   ],
+   "anchor_px": [
+    208,
+    357
+   ],
+   "frame_px": [
+    984,
+    306
+   ],
+   "dur": 1.667,
+   "loop": false,
+   "hit_frame": 24,
+   "note": "litery BTSilkscreenPL (piksel 4 lp) spadają i uderzają grupami (błysk bone → blood), odłamki; kulminacja = błysk całego napisu, potem zacieki"
+  },
+  "static:napis_pl": {
+   "file": "statyczne/napis_pl.png",
+   "frame": [
+    328,
+    102
+   ],
+   "anchor_lp": [
+    76,
+    84
+   ],
+   "anchor_px": [
+    208,
+    357
+   ],
+   "note": "napis w spoczynku (wariant „ogranicz ruch\")"
+  },
+  "napis_loop_pl": {
+   "file": "tasmy/napis_loop_pl.png",
+   "frame": [
+    328,
+    102
+   ],
+   "frames": 30,
+   "fps": 15,
+   "grid": [
+    12,
+    3
+   ],
+   "atlas": [
+    3936,
+    306
+   ],
+   "mb": 4.82,
+   "anchor_lp": [
+    76,
+    84
+   ],
+   "anchor_px": [
+    208,
+    357
+   ],
+   "frame_px": [
+    984,
+    306
+   ],
+   "dur": 2.0,
+   "loop": true,
+   "hit_frame": null,
+   "note": "kropla odrywa się z zacieku (kl. 6–12), połysk po literach (kl. 19–28)"
+  },
+  "napis_out_pl": {
+   "file": "tasmy/napis_out_pl.png",
+   "frame": [
+    328,
+    102
+   ],
+   "frames": 15,
+   "fps": 30,
+   "grid": [
+    12,
+    2
+   ],
+   "atlas": [
+    3936,
+    204
+   ],
+   "mb": 3.21,
+   "anchor_lp": [
+    76,
+    84
+   ],
+   "anchor_px": [
+    208,
+    357
+   ],
+   "frame_px": [
+    984,
+    306
+   ],
+   "dur": 0.5,
+   "loop": false,
+   "hit_frame": 0,
+   "note": "błysk, potem kolumny liter spływają w dół; ostatnia klatka pusta"
+  },
+  "podtytul_in_pl": {
+   "file": "tasmy/podtytul_in_pl.png",
+   "frame": [
+    288,
+    36
+   ],
+   "frames": 6,
+   "fps": 30,
+   "grid": [
+    6,
+    1
+   ],
+   "atlas": [
+    1728,
+    36
+   ],
+   "mb": 0.25,
+   "anchor_lp": [
+    96,
+    146
+   ],
+   "anchor_px": [
+    268,
+    543
+   ],
+   "frame_px": [
+    864,
+    108
+   ],
+   "dur": 0.2,
+   "loop": false,
+   "hit_frame": null,
+   "note": "odsłonięcie od środka z jasną krawędzią; wyjście = od tyłu"
+  },
+  "podtytul_loop_pl": {
+   "file": "tasmy/podtytul_loop_pl.png",
+   "frame": [
+    288,
+    36
+   ],
+   "frames": 30,
+   "fps": 15,
+   "grid": [
+    14,
+    3
+   ],
+   "atlas": [
+    4032,
+    108
+   ],
+   "mb": 1.74,
+   "anchor_lp": [
+    96,
+    146
+   ],
+   "anchor_px": [
+    268,
+    543
+   ],
+   "frame_px": [
+    864,
+    108
+   ],
+   "dur": 2.0,
+   "loop": true,
+   "hit_frame": 4,
+   "note": "puls (obrys scab, światło bone) w kl. 4–5 i 19–20, potem strzałki biegną w prawo, ku wajsze"
+  },
+  "static:podtytul_pl": {
+   "file": "statyczne/podtytul_pl.png",
+   "frame": [
+    288,
+    36
+   ],
+   "anchor_lp": [
+    96,
+    146
+   ],
+   "anchor_px": [
+    268,
+    543
+   ],
+   "note": "podtytuł w spoczynku"
+  },
+  "napis_in_en": {
+   "file": "tasmy/napis_in_en.png",
+   "frame": [
+    328,
+    102
+   ],
+   "frames": 50,
+   "fps": 30,
+   "grid": [
+    12,
+    5
+   ],
+   "atlas": [
+    3936,
+    510
+   ],
+   "mb": 8.03,
+   "anchor_lp": [
+    76,
+    84
+   ],
+   "anchor_px": [
+    208,
+    357
+   ],
+   "frame_px": [
+    984,
+    306
+   ],
+   "dur": 1.667,
+   "loop": false,
+   "hit_frame": 24,
+   "note": "litery BTSilkscreenPL (piksel 4 lp) spadają i uderzają grupami (błysk bone → blood), odłamki; kulminacja = błysk całego napisu, potem zacieki"
+  },
+  "static:napis_en": {
+   "file": "statyczne/napis_en.png",
+   "frame": [
+    328,
+    102
+   ],
+   "anchor_lp": [
+    76,
+    84
+   ],
+   "anchor_px": [
+    208,
+    357
+   ],
+   "note": "napis w spoczynku (wariant „ogranicz ruch\")"
+  },
+  "napis_loop_en": {
+   "file": "tasmy/napis_loop_en.png",
+   "frame": [
+    328,
+    102
+   ],
+   "frames": 30,
+   "fps": 15,
+   "grid": [
+    12,
+    3
+   ],
+   "atlas": [
+    3936,
+    306
+   ],
+   "mb": 4.82,
+   "anchor_lp": [
+    76,
+    84
+   ],
+   "anchor_px": [
+    208,
+    357
+   ],
+   "frame_px": [
+    984,
+    306
+   ],
+   "dur": 2.0,
+   "loop": true,
+   "hit_frame": null,
+   "note": "kropla odrywa się z zacieku (kl. 6–12), połysk po literach (kl. 19–28)"
+  },
+  "napis_out_en": {
+   "file": "tasmy/napis_out_en.png",
+   "frame": [
+    328,
+    102
+   ],
+   "frames": 15,
+   "fps": 30,
+   "grid": [
+    12,
+    2
+   ],
+   "atlas": [
+    3936,
+    204
+   ],
+   "mb": 3.21,
+   "anchor_lp": [
+    76,
+    84
+   ],
+   "anchor_px": [
+    208,
+    357
+   ],
+   "frame_px": [
+    984,
+    306
+   ],
+   "dur": 0.5,
+   "loop": false,
+   "hit_frame": 0,
+   "note": "błysk, potem kolumny liter spływają w dół; ostatnia klatka pusta"
+  },
+  "podtytul_in_en": {
+   "file": "tasmy/podtytul_in_en.png",
+   "frame": [
+    288,
+    36
+   ],
+   "frames": 6,
+   "fps": 30,
+   "grid": [
+    6,
+    1
+   ],
+   "atlas": [
+    1728,
+    36
+   ],
+   "mb": 0.25,
+   "anchor_lp": [
+    96,
+    146
+   ],
+   "anchor_px": [
+    268,
+    543
+   ],
+   "frame_px": [
+    864,
+    108
+   ],
+   "dur": 0.2,
+   "loop": false,
+   "hit_frame": null,
+   "note": "odsłonięcie od środka z jasną krawędzią; wyjście = od tyłu"
+  },
+  "podtytul_loop_en": {
+   "file": "tasmy/podtytul_loop_en.png",
+   "frame": [
+    288,
+    36
+   ],
+   "frames": 30,
+   "fps": 15,
+   "grid": [
+    14,
+    3
+   ],
+   "atlas": [
+    4032,
+    108
+   ],
+   "mb": 1.74,
+   "anchor_lp": [
+    96,
+    146
+   ],
+   "anchor_px": [
+    268,
+    543
+   ],
+   "frame_px": [
+    864,
+    108
+   ],
+   "dur": 2.0,
+   "loop": true,
+   "hit_frame": 4,
+   "note": "puls (obrys scab, światło bone) w kl. 4–5 i 19–20, potem strzałki biegną w prawo, ku wajsze"
+  },
+  "static:podtytul_en": {
+   "file": "statyczne/podtytul_en.png",
+   "frame": [
+    288,
+    36
+   ],
+   "anchor_lp": [
+    96,
+    146
+   ],
+   "anchor_px": [
+    268,
+    543
+   ],
+   "note": "podtytuł w spoczynku"
+  },
+  "ornament_l_in": {
+   "file": "tasmy/ornament_l_in.png",
+   "frame": [
+    240,
+    153
+   ],
+   "frames": 30,
+   "fps": 30,
+   "grid": [
+    17,
+    2
+   ],
+   "atlas": [
+    4080,
+    306
+   ],
+   "mb": 4.99,
+   "anchor_lp": [
+    0,
+    64
+   ],
+   "anchor_px": [
+    -20,
+    297
+   ],
+   "frame_px": [
+    720,
+    459
+   ],
+   "dur": 1.0,
+   "loop": false,
+   "hit_frame": 22,
+   "note": "zakrwawione kolce wyrastają z krawędzi belki od środka na bok; wyjście = od tyłu, 2× szybciej"
+  },
+  "ornament_l_loop": {
+   "file": "tasmy/ornament_l_loop.png",
+   "frame": [
+    240,
+    153
+   ],
+   "frames": 30,
+   "fps": 15,
+   "grid": [
+    17,
+    2
+   ],
+   "atlas": [
+    4080,
+    306
+   ],
+   "mb": 4.99,
+   "anchor_lp": [
+    0,
+    64
+   ],
+   "anchor_px": [
+    -20,
+    297
+   ],
+   "frame_px": [
+    720,
+    459
+   ],
+   "dur": 2.0,
+   "loop": true,
+   "hit_frame": null,
+   "note": "błysk biegnie po kolcach od środka na bok (kl. 1–14), reszta spokojna"
+  },
+  "static:ornament_l": {
+   "file": "statyczne/ornament_l.png",
+   "frame": [
+    240,
+    153
+   ],
+   "anchor_lp": [
+    0,
+    64
+   ],
+   "anchor_px": [
+    -20,
+    297
+   ],
+   "note": "ornament w spoczynku"
+  },
+  "ornament_r_in": {
+   "file": "tasmy/ornament_r_in.png",
+   "frame": [
+    240,
+    153
+   ],
+   "frames": 30,
+   "fps": 30,
+   "grid": [
+    17,
+    2
+   ],
+   "atlas": [
+    4080,
+    306
+   ],
+   "mb": 4.99,
+   "anchor_lp": [
+    240,
+    64
+   ],
+   "anchor_px": [
+    700,
+    297
+   ],
+   "frame_px": [
+    720,
+    459
+   ],
+   "dur": 1.0,
+   "loop": false,
+   "hit_frame": 22,
+   "note": "zakrwawione kolce wyrastają z krawędzi belki od środka na bok; wyjście = od tyłu, 2× szybciej"
+  },
+  "ornament_r_loop": {
+   "file": "tasmy/ornament_r_loop.png",
+   "frame": [
+    240,
+    153
+   ],
+   "frames": 30,
+   "fps": 15,
+   "grid": [
+    17,
+    2
+   ],
+   "atlas": [
+    4080,
+    306
+   ],
+   "mb": 4.99,
+   "anchor_lp": [
+    240,
+    64
+   ],
+   "anchor_px": [
+    700,
+    297
+   ],
+   "frame_px": [
+    720,
+    459
+   ],
+   "dur": 2.0,
+   "loop": true,
+   "hit_frame": null,
+   "note": "błysk biegnie po kolcach od środka na bok (kl. 1–14), reszta spokojna"
+  },
+  "static:ornament_r": {
+   "file": "statyczne/ornament_r.png",
+   "frame": [
+    240,
+    153
+   ],
+   "anchor_lp": [
+    240,
+    64
+   ],
+   "anchor_px": [
+    700,
+    297
+   ],
+   "note": "ornament w spoczynku"
+  },
+  "czaszka_in": {
+   "file": "tasmy/czaszka_in.png",
+   "frame": [
+    64,
+    80
+   ],
+   "frames": 13,
+   "fps": 30,
+   "grid": [
+    13,
+    1
+   ],
+   "atlas": [
+    832,
+    80
+   ],
+   "mb": 0.27,
+   "anchor_lp": null,
+   "anchor_px": null,
+   "frame_px": [
+    192,
+    240
+   ],
+   "dur": 0.433,
+   "loop": false,
+   "hit_frame": 3,
+   "note": "pikselowa czaszka 14×12 (piksel 4 lp): zapłon oczu (kl. 3 = błysk), kłapnięcie; klatka 0 = zgaszona; prawa: flip_h"
+  },
+  "czaszka_loop": {
+   "file": "tasmy/czaszka_loop.png",
+   "frame": [
+    64,
+    80
+   ],
+   "frames": 30,
+   "fps": 15,
+   "grid": [
+    30,
+    1
+   ],
+   "atlas": [
+    1920,
+    80
+   ],
+   "mb": 0.61,
+   "anchor_lp": null,
+   "anchor_px": null,
+   "frame_px": [
+    192,
+    240
+   ],
+   "dur": 2.0,
+   "loop": true,
+   "hit_frame": null,
+   "note": "migotanie żaru w oczodołach, iskry nad czaszką, kłapnięcie w kl. 16–20"
+  },
+  "static:czaszka": {
+   "file": "statyczne/czaszka.png",
+   "frame": [
+    64,
+    80
+   ],
+   "anchor_lp": [
+    0,
+    0
+   ],
+   "anchor_px": [
+    -20,
+    105
+   ],
+   "note": "czaszka z żarem (spoczynek); środek czaszki w klatce = (32, 56)"
+  },
+  "uderzenie": {
+   "file": "tasmy/uderzenie.png",
+   "frame": [
+    72,
+    72
+   ],
+   "frames": 10,
+   "fps": 30,
+   "grid": [
+    10,
+    1
+   ],
+   "atlas": [
+    720,
+    72
+   ],
+   "mb": 0.21,
+   "anchor_lp": null,
+   "anchor_px": null,
+   "frame_px": [
+    216,
+    216
+   ],
+   "dur": 0.333,
+   "loop": false,
+   "hit_frame": 0,
+   "note": "pikselowy rozbłysk (alarm tylko w kl. 0) i odłamki"
+  }
+ }
+}

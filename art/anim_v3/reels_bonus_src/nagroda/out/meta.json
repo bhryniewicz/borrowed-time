@@ -1,0 +1,2960 @@
+{
+ "impact_blood": {
+  "file": "impact_blood.png",
+  "frame": [
+   320,
+   180
+  ],
+  "grid": [
+   2,
+   1
+  ],
+  "frames": 2,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "display_scale": 6,
+  "pos": [
+   0,
+   0
+  ],
+  "layer": "prize_impact",
+  "desc": "2 klatki uderzeniowe na cały ekran (róg 0,0; pod spód ColorRect w kolorze tła klatki: bone, potem void-deep): kl. 0 tło kość + czarna sylwetka ikony ×2, kl. 1 tło czerń + ikona w kości, linie pędu, pierścień alarm",
+  "durations": [
+   1,
+   1
+  ],
+  "lang": null
+ },
+ "icon_blood_in": {
+  "file": "icon_blood_in.png",
+  "frame": [
+   128,
+   128
+  ],
+  "grid": [
+   18,
+   1
+  ],
+  "frames": 18,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   64,
+   71
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   318
+  ],
+  "layer": "prize_icon",
+  "desc": "wbicie ikony: kl. 0 sylwetka w kości + pierścień, kl. 1–4 zgniecenie/rozciągnięcie (spód stały), fala uderzeniowa, odłamki; po końcu icon_blood_loop od kl. 0",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "next": "icon_loop"
+ },
+ "icon_blood_loop": {
+  "file": "icon_blood_loop.png",
+  "frame": [
+   128,
+   128
+  ],
+  "grid": [
+   24,
+   1
+  ],
+  "frames": 24,
+  "fps": 10,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   64,
+   71
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   318
+  ],
+  "layer": "prize_icon",
+  "desc": "pętla: klatki idle symbolu (po 1 tiku), oddech poświaty, cząstki (blood); kl. 0 = stan „ogranicz ruch”",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null
+ },
+ "icon_blood_out": {
+  "file": "icon_blood_out.png",
+  "frame": [
+   128,
+   128
+  ],
+  "grid": [
+   14,
+   1
+  ],
+  "frames": 14,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   64,
+   71
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   318
+  ],
+  "layer": "prize_icon",
+  "desc": "wyjście: kl. 0 błysk (sylwetka w kości), kolumny ikony spływają i kruszą się w dół; ostatnia pusta",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null
+ },
+ "title_blood_in_pl": {
+  "file": "title_blood_in_pl.png",
+  "frame": [
+   172,
+   58
+  ],
+  "grid": [
+   16,
+   1
+  ],
+  "frames": 16,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 2,
+  "anchor": [
+   86,
+   24
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "wbicie napisu: kl. 0 sylwetka w kości ×1,55, kl. 1 rozżarzony ×1,22, kl. 2 uderzenie ×0,92 (hit), skok 1,07 → 1,0, drganie 2 liter kl. 6–11, odłamki, zacieki rosną od kl. 9; po końcu pętla od kl. 0",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "pl",
+  "next": "title_loop"
+ },
+ "title_blood_loop_pl": {
+  "file": "title_blood_loop_pl.png",
+  "frame": [
+   172,
+   58
+  ],
+  "grid": [
+   23,
+   2
+  ],
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   86,
+   24
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "pętla: litery falują o 1 piksel (fala od lewej), połysk przebiega kl. 0–9, poświata pulsuje, zacieki rosną i odrywają się krople; kl. 0 = stan „ogranicz ruch”",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "pl"
+ },
+ "title_blood_out_pl": {
+  "file": "title_blood_out_pl.png",
+  "frame": [
+   172,
+   58
+  ],
+  "grid": [
+   14,
+   1
+  ],
+  "frames": 14,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   86,
+   24
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "wyjście: kl. 0 błysk (sylwetka w kości), potem kolumny liter spływają w dół i kruszą się; ostatnia pusta",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "pl"
+ },
+ "title_blood_in_en": {
+  "file": "title_blood_in_en.png",
+  "frame": [
+   196,
+   58
+  ],
+  "grid": [
+   16,
+   1
+  ],
+  "frames": 16,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 2,
+  "anchor": [
+   98,
+   24
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "wbicie napisu: kl. 0 sylwetka w kości ×1,55, kl. 1 rozżarzony ×1,22, kl. 2 uderzenie ×0,92 (hit), skok 1,07 → 1,0, drganie 2 liter kl. 6–11, odłamki, zacieki rosną od kl. 9; po końcu pętla od kl. 0",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "en",
+  "next": "title_loop"
+ },
+ "title_blood_loop_en": {
+  "file": "title_blood_loop_en.png",
+  "frame": [
+   196,
+   58
+  ],
+  "grid": [
+   20,
+   2
+  ],
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   98,
+   24
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "pętla: litery falują o 1 piksel (fala od lewej), połysk przebiega kl. 0–9, poświata pulsuje, zacieki rosną i odrywają się krople; kl. 0 = stan „ogranicz ruch”",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "en"
+ },
+ "title_blood_out_en": {
+  "file": "title_blood_out_en.png",
+  "frame": [
+   196,
+   58
+  ],
+  "grid": [
+   14,
+   1
+  ],
+  "frames": 14,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   98,
+   24
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "wyjście: kl. 0 błysk (sylwetka w kości), potem kolumny liter spływają w dół i kruszą się; ostatnia pusta",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "en"
+ },
+ "impact_souls": {
+  "file": "impact_souls.png",
+  "frame": [
+   320,
+   180
+  ],
+  "grid": [
+   2,
+   1
+  ],
+  "frames": 2,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "display_scale": 6,
+  "pos": [
+   0,
+   0
+  ],
+  "layer": "prize_impact",
+  "desc": "2 klatki uderzeniowe na cały ekran (róg 0,0; pod spód ColorRect w kolorze tła klatki: bone, potem void-deep): kl. 0 tło kość + czarna sylwetka ikony ×2, kl. 1 tło czerń + ikona w kości, linie pędu, pierścień alarm",
+  "durations": [
+   1,
+   1
+  ],
+  "lang": null
+ },
+ "icon_souls_in": {
+  "file": "icon_souls_in.png",
+  "frame": [
+   128,
+   128
+  ],
+  "grid": [
+   18,
+   1
+  ],
+  "frames": 18,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   64,
+   73
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   318
+  ],
+  "layer": "prize_icon",
+  "desc": "wbicie ikony: kl. 0 sylwetka w kości + pierścień, kl. 1–4 zgniecenie/rozciągnięcie (spód stały), fala uderzeniowa, odłamki; po końcu icon_souls_loop od kl. 0",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "next": "icon_loop"
+ },
+ "icon_souls_loop": {
+  "file": "icon_souls_loop.png",
+  "frame": [
+   128,
+   128
+  ],
+  "grid": [
+   20,
+   1
+  ],
+  "frames": 20,
+  "fps": 10,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   64,
+   73
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   318
+  ],
+  "layer": "prize_icon",
+  "desc": "pętla: klatki idle symbolu (po 1 tiku), oddech poświaty, cząstki (souls); kl. 0 = stan „ogranicz ruch”",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null
+ },
+ "icon_souls_out": {
+  "file": "icon_souls_out.png",
+  "frame": [
+   128,
+   128
+  ],
+  "grid": [
+   14,
+   1
+  ],
+  "frames": 14,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   64,
+   73
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   318
+  ],
+  "layer": "prize_icon",
+  "desc": "wyjście: kl. 0 błysk (sylwetka w kości), kolumny ikony spływają i kruszą się w dół; ostatnia pusta",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null
+ },
+ "title_souls_in_pl": {
+  "file": "title_souls_in_pl.png",
+  "frame": [
+   196,
+   58
+  ],
+  "grid": [
+   16,
+   1
+  ],
+  "frames": 16,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 2,
+  "anchor": [
+   98,
+   24
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "wbicie napisu: kl. 0 sylwetka w kości ×1,55, kl. 1 rozżarzony ×1,22, kl. 2 uderzenie ×0,92 (hit), skok 1,07 → 1,0, drganie 2 liter kl. 6–11, odłamki, zacieki rosną od kl. 9; po końcu pętla od kl. 0",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "pl",
+  "next": "title_loop"
+ },
+ "title_souls_loop_pl": {
+  "file": "title_souls_loop_pl.png",
+  "frame": [
+   196,
+   58
+  ],
+  "grid": [
+   20,
+   2
+  ],
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   98,
+   24
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "pętla: litery falują o 1 piksel (fala od lewej), połysk przebiega kl. 0–9, poświata pulsuje, zacieki rosną i odrywają się krople; kl. 0 = stan „ogranicz ruch”",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "pl"
+ },
+ "title_souls_out_pl": {
+  "file": "title_souls_out_pl.png",
+  "frame": [
+   196,
+   58
+  ],
+  "grid": [
+   14,
+   1
+  ],
+  "frames": 14,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   98,
+   24
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "wyjście: kl. 0 błysk (sylwetka w kości), potem kolumny liter spływają w dół i kruszą się; ostatnia pusta",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "pl"
+ },
+ "title_souls_in_en": {
+  "file": "title_souls_in_en.png",
+  "frame": [
+   196,
+   58
+  ],
+  "grid": [
+   16,
+   1
+  ],
+  "frames": 16,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 2,
+  "anchor": [
+   98,
+   24
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "wbicie napisu: kl. 0 sylwetka w kości ×1,55, kl. 1 rozżarzony ×1,22, kl. 2 uderzenie ×0,92 (hit), skok 1,07 → 1,0, drganie 2 liter kl. 6–11, odłamki, zacieki rosną od kl. 9; po końcu pętla od kl. 0",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "en",
+  "next": "title_loop"
+ },
+ "title_souls_loop_en": {
+  "file": "title_souls_loop_en.png",
+  "frame": [
+   196,
+   58
+  ],
+  "grid": [
+   20,
+   2
+  ],
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   98,
+   24
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "pętla: litery falują o 1 piksel (fala od lewej), połysk przebiega kl. 0–9, poświata pulsuje, zacieki rosną i odrywają się krople; kl. 0 = stan „ogranicz ruch”",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "en"
+ },
+ "title_souls_out_en": {
+  "file": "title_souls_out_en.png",
+  "frame": [
+   196,
+   58
+  ],
+  "grid": [
+   14,
+   1
+  ],
+  "frames": 14,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   98,
+   24
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "wyjście: kl. 0 błysk (sylwetka w kości), potem kolumny liter spływają w dół i kruszą się; ostatnia pusta",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "en"
+ },
+ "impact_sand": {
+  "file": "impact_sand.png",
+  "frame": [
+   320,
+   180
+  ],
+  "grid": [
+   2,
+   1
+  ],
+  "frames": 2,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "display_scale": 6,
+  "pos": [
+   0,
+   0
+  ],
+  "layer": "prize_impact",
+  "desc": "2 klatki uderzeniowe na cały ekran (róg 0,0; pod spód ColorRect w kolorze tła klatki: bone, potem void-deep): kl. 0 tło kość + czarna sylwetka ikony ×2, kl. 1 tło czerń + ikona w kości, linie pędu, pierścień alarm",
+  "durations": [
+   1,
+   1
+  ],
+  "lang": null
+ },
+ "icon_sand_in": {
+  "file": "icon_sand_in.png",
+  "frame": [
+   128,
+   128
+  ],
+  "grid": [
+   18,
+   1
+  ],
+  "frames": 18,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   64,
+   77
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   318
+  ],
+  "layer": "prize_icon",
+  "desc": "wbicie ikony: kl. 0 sylwetka w kości + pierścień, kl. 1–4 zgniecenie/rozciągnięcie (spód stały), fala uderzeniowa, odłamki; po końcu icon_sand_loop od kl. 0",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "next": "icon_loop"
+ },
+ "icon_sand_loop": {
+  "file": "icon_sand_loop.png",
+  "frame": [
+   128,
+   128
+  ],
+  "grid": [
+   32,
+   1
+  ],
+  "frames": 32,
+  "fps": 10,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   64,
+   77
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   318
+  ],
+  "layer": "prize_icon",
+  "desc": "pętla: klatki idle symbolu (po 1 tiku), oddech poświaty, cząstki (sand); kl. 0 = stan „ogranicz ruch”",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null
+ },
+ "icon_sand_out": {
+  "file": "icon_sand_out.png",
+  "frame": [
+   128,
+   128
+  ],
+  "grid": [
+   14,
+   1
+  ],
+  "frames": 14,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   64,
+   77
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   318
+  ],
+  "layer": "prize_icon",
+  "desc": "wyjście: kl. 0 błysk (sylwetka w kości), kolumny ikony spływają i kruszą się w dół; ostatnia pusta",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null
+ },
+ "title_sand_in_pl": {
+  "file": "title_sand_in_pl.png",
+  "frame": [
+   212,
+   58
+  ],
+  "grid": [
+   16,
+   1
+  ],
+  "frames": 16,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 2,
+  "anchor": [
+   106,
+   24
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "wbicie napisu: kl. 0 sylwetka w kości ×1,55, kl. 1 rozżarzony ×1,22, kl. 2 uderzenie ×0,92 (hit), skok 1,07 → 1,0, drganie 2 liter kl. 6–11, odłamki, zacieki rosną od kl. 9; po końcu pętla od kl. 0",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "pl",
+  "next": "title_loop"
+ },
+ "title_sand_loop_pl": {
+  "file": "title_sand_loop_pl.png",
+  "frame": [
+   212,
+   58
+  ],
+  "grid": [
+   19,
+   2
+  ],
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   106,
+   24
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "pętla: litery falują o 1 piksel (fala od lewej), połysk przebiega kl. 0–9, poświata pulsuje, zacieki rosną i odrywają się krople; kl. 0 = stan „ogranicz ruch”",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "pl"
+ },
+ "title_sand_out_pl": {
+  "file": "title_sand_out_pl.png",
+  "frame": [
+   212,
+   58
+  ],
+  "grid": [
+   14,
+   1
+  ],
+  "frames": 14,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   106,
+   24
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "wyjście: kl. 0 błysk (sylwetka w kości), potem kolumny liter spływają w dół i kruszą się; ostatnia pusta",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "pl"
+ },
+ "title_sand_in_en": {
+  "file": "title_sand_in_en.png",
+  "frame": [
+   166,
+   58
+  ],
+  "grid": [
+   16,
+   1
+  ],
+  "frames": 16,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 2,
+  "anchor": [
+   83,
+   24
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "wbicie napisu: kl. 0 sylwetka w kości ×1,55, kl. 1 rozżarzony ×1,22, kl. 2 uderzenie ×0,92 (hit), skok 1,07 → 1,0, drganie 2 liter kl. 6–11, odłamki, zacieki rosną od kl. 9; po końcu pętla od kl. 0",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "en",
+  "next": "title_loop"
+ },
+ "title_sand_loop_en": {
+  "file": "title_sand_loop_en.png",
+  "frame": [
+   166,
+   58
+  ],
+  "grid": [
+   24,
+   1
+  ],
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   83,
+   24
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "pętla: litery falują o 1 piksel (fala od lewej), połysk przebiega kl. 0–9, poświata pulsuje, zacieki rosną i odrywają się krople; kl. 0 = stan „ogranicz ruch”",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "en"
+ },
+ "title_sand_out_en": {
+  "file": "title_sand_out_en.png",
+  "frame": [
+   166,
+   58
+  ],
+  "grid": [
+   14,
+   1
+  ],
+  "frames": 14,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   83,
+   24
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "wyjście: kl. 0 błysk (sylwetka w kości), potem kolumny liter spływają w dół i kruszą się; ostatnia pusta",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "en"
+ },
+ "impact_schematic": {
+  "file": "impact_schematic.png",
+  "frame": [
+   320,
+   180
+  ],
+  "grid": [
+   2,
+   1
+  ],
+  "frames": 2,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "display_scale": 6,
+  "pos": [
+   0,
+   0
+  ],
+  "layer": "prize_impact",
+  "desc": "2 klatki uderzeniowe na cały ekran (róg 0,0; pod spód ColorRect w kolorze tła klatki: bone, potem void-deep): kl. 0 tło kość + czarna sylwetka ikony ×2, kl. 1 tło czerń + ikona w kości, linie pędu, pierścień alarm",
+  "durations": [
+   1,
+   1
+  ],
+  "lang": null
+ },
+ "icon_schematic_in": {
+  "file": "icon_schematic_in.png",
+  "frame": [
+   128,
+   128
+  ],
+  "grid": [
+   18,
+   1
+  ],
+  "frames": 18,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   64,
+   75
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   318
+  ],
+  "layer": "prize_icon",
+  "desc": "wbicie ikony: kl. 0 sylwetka w kości + pierścień, kl. 1–4 zgniecenie/rozciągnięcie (spód stały), fala uderzeniowa, odłamki; po końcu icon_schematic_loop od kl. 0",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "next": "icon_loop"
+ },
+ "icon_schematic_loop": {
+  "file": "icon_schematic_loop.png",
+  "frame": [
+   128,
+   128
+  ],
+  "grid": [
+   32,
+   2
+  ],
+  "frames": 34,
+  "fps": 10,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   64,
+   75
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   318
+  ],
+  "layer": "prize_icon",
+  "desc": "pętla: klatki idle symbolu (po 1 tiku), oddech poświaty, cząstki (schematic); kl. 0 = stan „ogranicz ruch”",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null
+ },
+ "icon_schematic_out": {
+  "file": "icon_schematic_out.png",
+  "frame": [
+   128,
+   128
+  ],
+  "grid": [
+   14,
+   1
+  ],
+  "frames": 14,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   64,
+   75
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   318
+  ],
+  "layer": "prize_icon",
+  "desc": "wyjście: kl. 0 błysk (sylwetka w kości), kolumny ikony spływają i kruszą się w dół; ostatnia pusta",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null
+ },
+ "title_schematic_in_pl": {
+  "file": "title_schematic_in_pl.png",
+  "frame": [
+   268,
+   82
+  ],
+  "grid": [
+   15,
+   2
+  ],
+  "frames": 16,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 2,
+  "anchor": [
+   134,
+   36
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "wbicie napisu: kl. 0 sylwetka w kości ×1,55, kl. 1 rozżarzony ×1,22, kl. 2 uderzenie ×0,92 (hit), skok 1,07 → 1,0, drganie 2 liter kl. 6–11, odłamki, zacieki rosną od kl. 9; po końcu pętla od kl. 0",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "pl",
+  "next": "title_loop"
+ },
+ "title_schematic_loop_pl": {
+  "file": "title_schematic_loop_pl.png",
+  "frame": [
+   268,
+   82
+  ],
+  "grid": [
+   15,
+   2
+  ],
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   134,
+   36
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "pętla: litery falują o 1 piksel (fala od lewej), połysk przebiega kl. 0–9, poświata pulsuje, zacieki rosną i odrywają się krople; kl. 0 = stan „ogranicz ruch”",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "pl"
+ },
+ "title_schematic_out_pl": {
+  "file": "title_schematic_out_pl.png",
+  "frame": [
+   268,
+   82
+  ],
+  "grid": [
+   14,
+   1
+  ],
+  "frames": 14,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   134,
+   36
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "wyjście: kl. 0 błysk (sylwetka w kości), potem kolumny liter spływają w dół i kruszą się; ostatnia pusta",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "pl"
+ },
+ "title_schematic_in_en": {
+  "file": "title_schematic_in_en.png",
+  "frame": [
+   278,
+   78
+  ],
+  "grid": [
+   14,
+   2
+  ],
+  "frames": 16,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 2,
+  "anchor": [
+   139,
+   34
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "wbicie napisu: kl. 0 sylwetka w kości ×1,55, kl. 1 rozżarzony ×1,22, kl. 2 uderzenie ×0,92 (hit), skok 1,07 → 1,0, drganie 2 liter kl. 6–11, odłamki, zacieki rosną od kl. 9; po końcu pętla od kl. 0",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "en",
+  "next": "title_loop"
+ },
+ "title_schematic_loop_en": {
+  "file": "title_schematic_loop_en.png",
+  "frame": [
+   278,
+   78
+  ],
+  "grid": [
+   14,
+   2
+  ],
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   139,
+   34
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "pętla: litery falują o 1 piksel (fala od lewej), połysk przebiega kl. 0–9, poświata pulsuje, zacieki rosną i odrywają się krople; kl. 0 = stan „ogranicz ruch”",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "en"
+ },
+ "title_schematic_out_en": {
+  "file": "title_schematic_out_en.png",
+  "frame": [
+   278,
+   78
+  ],
+  "grid": [
+   14,
+   1
+  ],
+  "frames": 14,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   139,
+   34
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "wyjście: kl. 0 błysk (sylwetka w kości), potem kolumny liter spływają w dół i kruszą się; ostatnia pusta",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "en"
+ },
+ "impact_jackpot": {
+  "file": "impact_jackpot.png",
+  "frame": [
+   320,
+   180
+  ],
+  "grid": [
+   2,
+   1
+  ],
+  "frames": 2,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "display_scale": 6,
+  "pos": [
+   0,
+   0
+  ],
+  "layer": "prize_impact",
+  "desc": "2 klatki uderzeniowe na cały ekran (róg 0,0; pod spód ColorRect w kolorze tła klatki: bone, potem void-deep): kl. 0 tło kość + czarna sylwetka ikony ×2, kl. 1 tło czerń + ikona w kości, linie pędu, pierścień alarm",
+  "durations": [
+   1,
+   1
+  ],
+  "lang": null
+ },
+ "icon_jackpot_in": {
+  "file": "icon_jackpot_in.png",
+  "frame": [
+   128,
+   128
+  ],
+  "grid": [
+   18,
+   1
+  ],
+  "frames": 18,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   64,
+   72
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   318
+  ],
+  "layer": "prize_icon",
+  "desc": "wbicie ikony: kl. 0 sylwetka w kości + pierścień, kl. 1–4 zgniecenie/rozciągnięcie (spód stały), fala uderzeniowa, odłamki; po końcu icon_jackpot_loop od kl. 0",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "next": "icon_loop"
+ },
+ "icon_jackpot_loop": {
+  "file": "icon_jackpot_loop.png",
+  "frame": [
+   128,
+   128
+  ],
+  "grid": [
+   30,
+   1
+  ],
+  "frames": 30,
+  "fps": 10,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   64,
+   72
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   318
+  ],
+  "layer": "prize_icon",
+  "desc": "pętla: klatki idle symbolu (po 1 tiku), oddech poświaty, cząstki (jackpot); kl. 0 = stan „ogranicz ruch”",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null
+ },
+ "icon_jackpot_out": {
+  "file": "icon_jackpot_out.png",
+  "frame": [
+   128,
+   128
+  ],
+  "grid": [
+   14,
+   1
+  ],
+  "frames": 14,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   64,
+   72
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   318
+  ],
+  "layer": "prize_icon",
+  "desc": "wyjście: kl. 0 błysk (sylwetka w kości), kolumny ikony spływają i kruszą się w dół; ostatnia pusta",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null
+ },
+ "title_jackpot_in_pl": {
+  "file": "title_jackpot_in_pl.png",
+  "frame": [
+   322,
+   66
+  ],
+  "grid": [
+   12,
+   2
+  ],
+  "frames": 16,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 2,
+  "anchor": [
+   161,
+   28
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "wbicie napisu: kl. 0 sylwetka w kości ×1,55, kl. 1 rozżarzony ×1,22, kl. 2 uderzenie ×0,92 (hit), skok 1,07 → 1,0, drganie 2 liter kl. 6–11, odłamki, zacieki rosną od kl. 9; po końcu pętla od kl. 0",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "pl",
+  "next": "title_loop"
+ },
+ "title_jackpot_loop_pl": {
+  "file": "title_jackpot_loop_pl.png",
+  "frame": [
+   322,
+   66
+  ],
+  "grid": [
+   12,
+   2
+  ],
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   161,
+   28
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "pętla: litery falują o 1 piksel (fala od lewej), połysk przebiega kl. 0–9, poświata pulsuje, zacieki rosną i odrywają się krople; kl. 0 = stan „ogranicz ruch”",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "pl"
+ },
+ "title_jackpot_bump_pl": {
+  "file": "title_jackpot_bump_pl.png",
+  "frame": [
+   322,
+   66
+  ],
+  "grid": [
+   4,
+   1
+  ],
+  "frames": 4,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   161,
+   28
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "uderzenie napisu (zamiast pętli na 4 klatki, potem pętla od kl. 0): rozżarzony ×1,12 → 1,0",
+  "durations": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "pl"
+ },
+ "title_jackpot_out_pl": {
+  "file": "title_jackpot_out_pl.png",
+  "frame": [
+   322,
+   66
+  ],
+  "grid": [
+   12,
+   2
+  ],
+  "frames": 14,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   161,
+   28
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "wyjście: kl. 0 błysk (sylwetka w kości), potem kolumny liter spływają w dół i kruszą się; ostatnia pusta",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "pl"
+ },
+ "title_jackpot_in_en": {
+  "file": "title_jackpot_in_en.png",
+  "frame": [
+   322,
+   66
+  ],
+  "grid": [
+   12,
+   2
+  ],
+  "frames": 16,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 2,
+  "anchor": [
+   161,
+   28
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "wbicie napisu: kl. 0 sylwetka w kości ×1,55, kl. 1 rozżarzony ×1,22, kl. 2 uderzenie ×0,92 (hit), skok 1,07 → 1,0, drganie 2 liter kl. 6–11, odłamki, zacieki rosną od kl. 9; po końcu pętla od kl. 0",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "en",
+  "next": "title_loop"
+ },
+ "title_jackpot_loop_en": {
+  "file": "title_jackpot_loop_en.png",
+  "frame": [
+   322,
+   66
+  ],
+  "grid": [
+   12,
+   2
+  ],
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   161,
+   28
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "pętla: litery falują o 1 piksel (fala od lewej), połysk przebiega kl. 0–9, poświata pulsuje, zacieki rosną i odrywają się krople; kl. 0 = stan „ogranicz ruch”",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "en"
+ },
+ "title_jackpot_bump_en": {
+  "file": "title_jackpot_bump_en.png",
+  "frame": [
+   322,
+   66
+  ],
+  "grid": [
+   4,
+   1
+  ],
+  "frames": 4,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   161,
+   28
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "uderzenie napisu (zamiast pętli na 4 klatki, potem pętla od kl. 0): rozżarzony ×1,12 → 1,0",
+  "durations": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "en"
+ },
+ "title_jackpot_out_en": {
+  "file": "title_jackpot_out_en.png",
+  "frame": [
+   322,
+   66
+  ],
+  "grid": [
+   12,
+   2
+  ],
+  "frames": 14,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   161,
+   28
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   694
+  ],
+  "layer": "prize_title",
+  "desc": "wyjście: kl. 0 błysk (sylwetka w kości), potem kolumny liter spływają w dół i kruszą się; ostatnia pusta",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "en"
+ },
+ "rays_red_loop": {
+  "file": "rays_red_loop.png",
+  "frame": [
+   120,
+   120
+  ],
+  "grid": [
+   8,
+   2
+  ],
+  "frames": 16,
+  "fps": 12,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   60,
+   60
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   318
+  ],
+  "layer": "prize_rays",
+  "desc": "promienie za ikoną (12 snopów, obrót podmianą klatek: 1 odstęp snopów na pętlę), poświata w środku; kod: alfa węzła 0 → 0,8 w 0,2 s przy wejściu, → 0 w 0,3 s przy wyjściu",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null
+ },
+ "rays_souls_loop": {
+  "file": "rays_souls_loop.png",
+  "frame": [
+   120,
+   120
+  ],
+  "grid": [
+   8,
+   2
+  ],
+  "frames": 16,
+  "fps": 12,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   60,
+   60
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   318
+  ],
+  "layer": "prize_rays",
+  "desc": "promienie za ikoną (12 snopów, obrót podmianą klatek: 1 odstęp snopów na pętlę), poświata w środku; kod: alfa węzła 0 → 0,8 w 0,2 s przy wejściu, → 0 w 0,3 s przy wyjściu",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null
+ },
+ "ring_jackpot_loop": {
+  "file": "ring_jackpot_loop.png",
+  "frame": [
+   128,
+   128
+  ],
+  "grid": [
+   8,
+   2
+  ],
+  "frames": 16,
+  "fps": 12,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   64,
+   64
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   318
+  ],
+  "layer": "prize_ring",
+  "desc": "korona cierni wokół ikony jackpota, obraca się przeciwnie do promieni (1 odstęp kolców na pętlę)",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null
+ },
+ "ring_jackpot_in": {
+  "file": "ring_jackpot_in.png",
+  "frame": [
+   128,
+   128
+  ],
+  "grid": [
+   8,
+   1
+  ],
+  "frames": 8,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 3,
+  "anchor": [
+   64,
+   64
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   318
+  ],
+  "layer": "prize_ring",
+  "desc": "korona cierni rozrasta się z nadmiarem (kl. 3 = największa); wyjście = ta sama taśma od tyłu",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "next": "ring_jackpot_loop"
+ },
+ "plate_schematic_in": {
+  "file": "plate_schematic_in.png",
+  "frame": [
+   120,
+   108
+  ],
+  "grid": [
+   12,
+   1
+  ],
+  "frames": 12,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 7,
+  "anchor": [
+   60,
+   54
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   318
+  ],
+  "layer": "prize_plate",
+  "desc": "pergamin planu rozwija się od środka (kl. 7 = pełny), rysunek koła zębatego wyrysowuje się w bordo; wyjście = od tyłu",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null,
+  "next": "plate_schematic_loop"
+ },
+ "plate_schematic_loop": {
+  "file": "plate_schematic_loop.png",
+  "frame": [
+   120,
+   108
+  ],
+  "grid": [
+   8,
+   2
+  ],
+  "frames": 16,
+  "fps": 12,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   60,
+   54
+  ],
+  "display_scale": 6,
+  "pos": [
+   699,
+   318
+  ],
+  "layer": "prize_plate",
+  "desc": "pętla: rozżarzony odcinek (blood) biegnie po rysunku planu; kl. 0 = stan „ogranicz ruch”",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": null
+ },
+ "tag_triple_in_pl": {
+  "file": "tag_triple_in_pl.png",
+  "frame": [
+   140,
+   44
+  ],
+  "grid": [
+   16,
+   1
+  ],
+  "frames": 16,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 2,
+  "anchor": [
+   70,
+   17
+  ],
+  "display_scale": 6,
+  "pos": [
+   968,
+   118
+  ],
+  "layer": "prize_tag",
+  "desc": "wbicie napisu: kl. 0 sylwetka w kości ×1,55, kl. 1 rozżarzony ×1,22, kl. 2 uderzenie ×0,92 (hit), skok 1,07 → 1,0, drganie 2 liter kl. 6–11, odłamki, zacieki rosną od kl. 9; po końcu pętla od kl. 0",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "pl",
+  "next": "tag_loop"
+ },
+ "tag_triple_loop_pl": {
+  "file": "tag_triple_loop_pl.png",
+  "frame": [
+   140,
+   44
+  ],
+  "grid": [
+   12,
+   1
+  ],
+  "frames": 12,
+  "fps": 12,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   70,
+   17
+  ],
+  "display_scale": 6,
+  "pos": [
+   968,
+   118
+  ],
+  "layer": "prize_tag",
+  "desc": "pętla: litery falują o 1 piksel (fala od lewej), połysk przebiega kl. 0–9, poświata pulsuje, zacieki rosną i odrywają się krople; kl. 0 = stan „ogranicz ruch”",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "pl"
+ },
+ "tag_triple_out_pl": {
+  "file": "tag_triple_out_pl.png",
+  "frame": [
+   140,
+   44
+  ],
+  "grid": [
+   14,
+   1
+  ],
+  "frames": 14,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   70,
+   17
+  ],
+  "display_scale": 6,
+  "pos": [
+   968,
+   118
+  ],
+  "layer": "prize_tag",
+  "desc": "wyjście: kl. 0 błysk (sylwetka w kości), potem kolumny liter spływają w dół i kruszą się; ostatnia pusta",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "pl"
+ },
+ "tag_triple_in_en": {
+  "file": "tag_triple_in_en.png",
+  "frame": [
+   128,
+   44
+  ],
+  "grid": [
+   16,
+   1
+  ],
+  "frames": 16,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 2,
+  "anchor": [
+   64,
+   17
+  ],
+  "display_scale": 6,
+  "pos": [
+   968,
+   118
+  ],
+  "layer": "prize_tag",
+  "desc": "wbicie napisu: kl. 0 sylwetka w kości ×1,55, kl. 1 rozżarzony ×1,22, kl. 2 uderzenie ×0,92 (hit), skok 1,07 → 1,0, drganie 2 liter kl. 6–11, odłamki, zacieki rosną od kl. 9; po końcu pętla od kl. 0",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "en",
+  "next": "tag_loop"
+ },
+ "tag_triple_loop_en": {
+  "file": "tag_triple_loop_en.png",
+  "frame": [
+   128,
+   44
+  ],
+  "grid": [
+   12,
+   1
+  ],
+  "frames": 12,
+  "fps": 12,
+  "loop": true,
+  "hit_frame": null,
+  "anchor": [
+   64,
+   17
+  ],
+  "display_scale": 6,
+  "pos": [
+   968,
+   118
+  ],
+  "layer": "prize_tag",
+  "desc": "pętla: litery falują o 1 piksel (fala od lewej), połysk przebiega kl. 0–9, poświata pulsuje, zacieki rosną i odrywają się krople; kl. 0 = stan „ogranicz ruch”",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "en"
+ },
+ "tag_triple_out_en": {
+  "file": "tag_triple_out_en.png",
+  "frame": [
+   128,
+   44
+  ],
+  "grid": [
+   14,
+   1
+  ],
+  "frames": 14,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "anchor": [
+   64,
+   17
+  ],
+  "display_scale": 6,
+  "pos": [
+   968,
+   118
+  ],
+  "layer": "prize_tag",
+  "desc": "wyjście: kl. 0 błysk (sylwetka w kości), potem kolumny liter spływają w dół i kruszą się; ostatnia pusta",
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lang": "en"
+ },
+ "_anchors": {
+  "icon": [
+   699,
+   318
+  ],
+  "title": [
+   699,
+   694
+  ],
+  "tag": [
+   968,
+   118
+  ],
+  "number_center": {
+   "blood_pl": [
+    699,
+    820
+   ],
+   "blood_en": [
+    699,
+    826
+   ],
+   "souls_pl": [
+    699,
+    826
+   ],
+   "souls_en": [
+    699,
+    826
+   ],
+   "sand_pl": [
+    699,
+    826
+   ],
+   "sand_en": [
+    699,
+    820
+   ],
+   "schematic_pl": [
+    699,
+    880
+   ],
+   "schematic_en": [
+    699,
+    862
+   ],
+   "jackpot_pl": [
+    699,
+    856
+   ],
+   "jackpot_en": [
+    699,
+    856
+   ]
+  },
+  "number_note": "środek liczby „+N” (px ekranu; Label w BTSilkscreenPL, wys. wersalika ok. 48 px, kolor jak napis); dla schematu – nazwa Maszyny"
+ }
+}

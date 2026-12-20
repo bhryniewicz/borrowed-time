@@ -19,7 +19,9 @@ func test_floor_tiles_full_no_decals() -> void:
 	var tiles := f.get_child(0) as TextureRect
 	assert_eq(tiles.texture, UiAssets.texture(&"cellar_floor_v4"), "kafle zawsze pełne (D270)")
 	assert_true((f.get_node(^"Fx") as Control).visible)
-	assert_null(f.get_node_or_null(^"Decals"), "bez warstwy plam (D270)")
+	# 18.12.2026: warstwa `Decals` wróciła jako znaki przywołania Maszyny (MachineSummonFx) – plam krwi nie ma (D270).
+	var decals := f.get_node_or_null(^"Decals")
+	assert_true(decals == null or decals.get_child_count() == 0, "bez plam krwi na posadzce (D270)")
 
 
 func test_anim_loop_frozen_on_reduce_motion() -> void:

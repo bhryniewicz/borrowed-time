@@ -1,6 +1,6 @@
 # Plansza odblokowania postaci (ScreenCharacterUnlock, 03_ekrany §11; spec docs/grafika/ekrany/character_unlock.md;
 # H3). Pokazywana po rozliczeniu, przed podsumowaniem (kolejka `start_flow.unlocks_pending`). Bez demona.
-# v6 (15.11.2026, wygląd jak wybór postaci v6 – dziedziczy elementy CharacterSelectScreen): tło postaci na cały
+# v6 (15.11.2026, wygląd jak wybór postaci v6 – dziedziczy elementy CharacterUnlockBase): tło postaci na cały
 # ekran z winietą, tytuł `+ NEW CHARACTER UNLOCKED +` 48 na ścianie, postać v4d 448×700 na (421, 196) z wejściem
 # w kodzie (nowy styl 22.11: alfa, czerń → kolor, wjazd z lewej – `play_enter`), pasek głów 112×112 (nowa postać
 # w ramce `alarm`, bez klików, bez chevronów),
@@ -9,7 +9,7 @@
 # Akcje: `play_as {character}` / `continue_unlock` (Enter / Esc = CONTINUE).
 # Przy `Settings.reduce_motion` postać od razu w kolorze.
 class_name CharacterUnlockScreen
-extends CharacterSelectScreen
+extends CharacterUnlockBase
 
 const BTN_GAP := 16
 

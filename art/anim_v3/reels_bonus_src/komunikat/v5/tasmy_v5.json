@@ -1,0 +1,2482 @@
+{
+ "kartusz": {
+  "file": "tasmy/kartusz.png",
+  "frame": [
+   725,
+   283
+  ],
+  "frames": 1,
+  "static": true,
+  "anchor": [
+   348,
+   132
+  ],
+  "display_scale": 1,
+  "filter": "nearest",
+  "layer": "kartusz",
+  "note": "klin cut-in w spoczynku: czarny klin z rastrem, bordo pod spodem, kolce aury, paski akcentu, zacieki krwi; bez czaszek i napisów (zastępuje `in` od t = 10)",
+  "lang": null
+ },
+ "in": {
+  "file": "tasmy/in.png",
+  "frame": [
+   1000,
+   540
+  ],
+  "frames": 7,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 4,
+  "durations": [
+   2,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2
+  ],
+  "anchor": [
+   500,
+   270
+  ],
+  "display_scale": 1,
+  "filter": "nearest",
+  "layer": "kartusz",
+  "regions": [
+   [
+    [
+     932,
+     671,
+     240,
+     35
+    ],
+    [
+     28,
+     267,
+     760,
+     505
+    ]
+   ],
+   [
+    [
+     0,
+     671,
+     930,
+     68
+    ],
+    [
+     28,
+     231,
+     70,
+     472
+    ]
+   ],
+   [
+    [
+     0,
+     593,
+     969,
+     76
+    ],
+    [
+     28,
+     228,
+     31,
+     464
+    ]
+   ],
+   [
+    [
+     753,
+     346,
+     760,
+     125
+    ],
+    [
+     134,
+     214,
+     240,
+     415
+    ]
+   ],
+   [
+    [
+     0,
+     346,
+     751,
+     245
+    ],
+    [
+     139,
+     166,
+     249,
+     295
+    ]
+   ],
+   [
+    [
+     0,
+     2,
+     737,
+     342
+    ],
+    [
+     146,
+     114,
+     263,
+     198
+    ]
+   ],
+   [
+    [
+     739,
+     2,
+     725,
+     283
+    ],
+    [
+     152,
+     138,
+     275,
+     257
+    ]
+   ]
+  ],
+  "note": "wejście: iskra i cięcie przez kadr (0–2), klin otwiera się w kości (3), kl. 4 = UDERZENIE (hit): klin w czerni z kościanym obrysem 116 %, potem kolory 105 % (5) → spoczynek (6)",
+  "lang": null
+ },
+ "fala": {
+  "file": "tasmy/fala.png",
+  "frame": [
+   1000,
+   540
+  ],
+  "frames": 3,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "durations": [
+   2,
+   3,
+   1
+  ],
+  "anchor": [
+   500,
+   270
+  ],
+  "display_scale": 1,
+  "filter": "nearest",
+  "layer": "fala",
+  "regions": [
+   [
+    [
+     0,
+     395,
+     887,
+     377
+    ],
+    [
+     57,
+     90,
+     113,
+     163
+    ]
+   ],
+   [
+    [
+     0,
+     2,
+     887,
+     391
+    ],
+    [
+     57,
+     83,
+     113,
+     149
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     999,
+     539
+    ]
+   ]
+  ],
+  "note": "błysk cięcia i wybuch linii pędu pod klinem (start = hit wejścia): soczewka cięcia z rdzeniem `alarm` (0), promienie kość (0) → krew (1), iskry i krople krwi; ostatnia pusta",
+  "lang": null
+ },
+ "oczy_in": {
+  "file": "tasmy/oczy_in.png",
+  "frame": [
+   330,
+   270
+  ],
+  "frames": 8,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 2,
+  "durations": [
+   1,
+   1,
+   2,
+   1,
+   1,
+   1,
+   1,
+   2
+  ],
+  "anchor": [
+   215,
+   150
+  ],
+  "display_scale": 1,
+  "filter": "nearest",
+  "layer": "oczy",
+  "regions": [
+   [
+    [
+     320,
+     2,
+     115,
+     126
+    ],
+    [
+     0,
+     84,
+     215,
+     144
+    ]
+   ],
+   [
+    [
+     0,
+     223,
+     196,
+     124
+    ],
+    [
+     6,
+     85,
+     134,
+     146
+    ]
+   ],
+   [
+    [
+     0,
+     2,
+     223,
+     219
+    ],
+    [
+     104,
+     41,
+     107,
+     51
+    ]
+   ],
+   [
+    [
+     225,
+     2,
+     93,
+     128
+    ],
+    [
+     164,
+     83,
+     237,
+     142
+    ]
+   ],
+   [
+    [
+     198,
+     223,
+     97,
+     124
+    ],
+    [
+     167,
+     85,
+     233,
+     146
+    ]
+   ],
+   [
+    [
+     297,
+     223,
+     97,
+     124
+    ],
+    [
+     167,
+     85,
+     233,
+     146
+    ]
+   ],
+   [
+    [
+     396,
+     223,
+     97,
+     124
+    ],
+    [
+     167,
+     85,
+     233,
+     146
+    ]
+   ],
+   [
+    [
+     495,
+     223,
+     97,
+     124
+    ],
+    [
+     167,
+     85,
+     233,
+     146
+    ]
+   ]
+  ],
+  "note": "wjazd czaszki (lewej; prawa = flip_h): czarna sylwetka ze smugami (0), kościana (1), kl. 2 = UDERZENIE (hit, spłaszczenie i wybuch promieni), odbicie (3), zapłon oczu z gwiazdą (4), płomienie opadają do pętli",
+  "lang": null
+ },
+ "oczy_loop": {
+  "file": "tasmy/oczy_loop.png",
+  "frame": [
+   330,
+   270
+  ],
+  "frames": 8,
+  "fps": 12,
+  "loop": true,
+  "hit_frame": null,
+  "durations": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  "anchor": [
+   215,
+   150
+  ],
+  "display_scale": 1,
+  "filter": "nearest",
+  "layer": "oczy",
+  "regions": [
+   [
+    [
+     99,
+     2,
+     97,
+     124
+    ],
+    [
+     167,
+     85,
+     233,
+     146
+    ]
+   ],
+   [
+    [
+     198,
+     2,
+     97,
+     124
+    ],
+    [
+     167,
+     85,
+     233,
+     146
+    ]
+   ],
+   [
+    [
+     297,
+     2,
+     97,
+     124
+    ],
+    [
+     167,
+     85,
+     233,
+     146
+    ]
+   ],
+   [
+    [
+     396,
+     2,
+     97,
+     124
+    ],
+    [
+     167,
+     85,
+     233,
+     146
+    ]
+   ],
+   [
+    [
+     495,
+     2,
+     97,
+     124
+    ],
+    [
+     167,
+     85,
+     233,
+     146
+    ]
+   ],
+   [
+    [
+     0,
+     2,
+     97,
+     125
+    ],
+    [
+     167,
+     84,
+     233,
+     145
+    ]
+   ],
+   [
+    [
+     594,
+     2,
+     97,
+     124
+    ],
+    [
+     167,
+     85,
+     233,
+     146
+    ]
+   ],
+   [
+    [
+     693,
+     2,
+     97,
+     124
+    ],
+    [
+     167,
+     85,
+     233,
+     146
+    ]
+   ]
+  ],
+  "note": "płomienie w oczodołach i nad nimi drgają, iskry krwi (8 póz × 3 tiki @ 12 fps = 2,0 s); prawa: flip_h, start od kl. 4",
+  "lang": null
+ },
+ "zar_loop": {
+  "file": "tasmy/zar_loop.png",
+  "frame": [
+   1000,
+   540
+  ],
+  "frames": 6,
+  "fps": 15,
+  "loop": true,
+  "hit_frame": null,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "anchor": [
+   500,
+   270
+  ],
+  "display_scale": 1,
+  "filter": "nearest",
+  "layer": "zar",
+  "regions": [
+   [
+    [
+     0,
+     210,
+     642,
+     201
+    ],
+    [
+     168,
+     160,
+     358,
+     339
+    ]
+   ],
+   [
+    [
+     0,
+     2,
+     662,
+     206
+    ],
+    [
+     171,
+     170,
+     338,
+     334
+    ]
+   ],
+   [
+    [
+     0,
+     413,
+     647,
+     200
+    ],
+    [
+     168,
+     163,
+     353,
+     340
+    ]
+   ],
+   [
+    [
+     0,
+     615,
+     664,
+     195
+    ],
+    [
+     171,
+     161,
+     336,
+     345
+    ]
+   ],
+   [
+    [
+     0,
+     812,
+     642,
+     192
+    ],
+    [
+     168,
+     177,
+     358,
+     348
+    ]
+   ],
+   [
+    [
+     0,
+     1006,
+     603,
+     169
+    ],
+    [
+     171,
+     177,
+     397,
+     371
+    ]
+   ]
+  ],
+  "note": "linie pędu płyną przez czarny klin (raster z tokenów żelaza), iskrzenie krawędzi (6 kl. @ 15 fps = 0,4 s)",
+  "lang": null
+ },
+ "krew_loop": {
+  "file": "tasmy/krew_loop.png",
+  "frame": [
+   1000,
+   540
+  ],
+  "frames": 8,
+  "fps": 8,
+  "loop": true,
+  "hit_frame": null,
+  "durations": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "anchor": [
+   500,
+   270
+  ],
+  "display_scale": 1,
+  "filter": "nearest",
+  "layer": "krew",
+  "regions": [
+   [
+    [
+     0,
+     843,
+     443,
+     65
+    ],
+    [
+     280,
+     323,
+     557,
+     475
+    ]
+   ],
+   [
+    [
+     0,
+     662,
+     442,
+     92
+    ],
+    [
+     280,
+     323,
+     558,
+     448
+    ]
+   ],
+   [
+    [
+     0,
+     300,
+     442,
+     131
+    ],
+    [
+     280,
+     323,
+     558,
+     409
+    ]
+   ],
+   [
+    [
+     0,
+     756,
+     443,
+     85
+    ],
+    [
+     280,
+     323,
+     557,
+     455
+    ]
+   ],
+   [
+    [
+     0,
+     433,
+     445,
+     122
+    ],
+    [
+     280,
+     323,
+     555,
+     418
+    ]
+   ],
+   [
+    [
+     0,
+     2,
+     442,
+     152
+    ],
+    [
+     280,
+     323,
+     558,
+     388
+    ]
+   ],
+   [
+    [
+     0,
+     557,
+     442,
+     103
+    ],
+    [
+     280,
+     323,
+     558,
+     437
+    ]
+   ],
+   [
+    [
+     0,
+     156,
+     443,
+     142
+    ],
+    [
+     280,
+     323,
+     557,
+     398
+    ]
+   ]
+  ],
+  "note": "zacieki pęcznieją, krople odrywają się i spadają (8 póz × 2 tiki @ 8 fps = 2,0 s)",
+  "lang": null
+ },
+ "napis_in_pl": {
+  "file": "tasmy/napis_in_pl.png",
+  "frame": [
+   1000,
+   540
+  ],
+  "frames": 19,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 15,
+  "durations": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "anchor": [
+   500,
+   270
+  ],
+  "display_scale": 1,
+  "filter": "nearest",
+  "layer": "napis",
+  "regions": [
+   [
+    [
+     1029,
+     1099,
+     91,
+     71
+    ],
+    [
+     276,
+     169,
+     909,
+     469
+    ]
+   ],
+   [
+    [
+     867,
+     1099,
+     160,
+     81
+    ],
+    [
+     271,
+     164,
+     840,
+     459
+    ]
+   ],
+   [
+    [
+     645,
+     1099,
+     220,
+     83
+    ],
+    [
+     275,
+     162,
+     780,
+     457
+    ]
+   ],
+   [
+    [
+     353,
+     1099,
+     290,
+     84
+    ],
+    [
+     275,
+     161,
+     710,
+     456
+    ]
+   ],
+   [
+    [
+     0,
+     1099,
+     351,
+     91
+    ],
+    [
+     275,
+     154,
+     649,
+     449
+    ]
+   ],
+   [
+    [
+     483,
+     2,
+     360,
+     230
+    ],
+    [
+     272,
+     152,
+     640,
+     310
+    ]
+   ],
+   [
+    [
+     461,
+     469,
+     357,
+     207
+    ],
+    [
+     275,
+     156,
+     643,
+     333
+    ]
+   ],
+   [
+    [
+     0,
+     245,
+     357,
+     222
+    ],
+    [
+     275,
+     156,
+     643,
+     318
+    ]
+   ],
+   [
+    [
+     820,
+     469,
+     357,
+     207
+    ],
+    [
+     275,
+     156,
+     643,
+     333
+    ]
+   ],
+   [
+    [
+     845,
+     2,
+     357,
+     224
+    ],
+    [
+     275,
+     156,
+     643,
+     316
+    ]
+   ],
+   [
+    [
+     0,
+     681,
+     357,
+     207
+    ],
+    [
+     275,
+     156,
+     643,
+     333
+    ]
+   ],
+   [
+    [
+     818,
+     245,
+     382,
+     210
+    ],
+    [
+     275,
+     156,
+     618,
+     330
+    ]
+   ],
+   [
+    [
+     359,
+     681,
+     369,
+     207
+    ],
+    [
+     275,
+     156,
+     631,
+     333
+    ]
+   ],
+   [
+    [
+     0,
+     469,
+     459,
+     210
+    ],
+    [
+     275,
+     156,
+     541,
+     330
+    ]
+   ],
+   [
+    [
+     730,
+     681,
+     447,
+     207
+    ],
+    [
+     275,
+     156,
+     553,
+     333
+    ]
+   ],
+   [
+    [
+     0,
+     890,
+     447,
+     207
+    ],
+    [
+     275,
+     156,
+     553,
+     333
+    ]
+   ],
+   [
+    [
+     359,
+     245,
+     457,
+     217
+    ],
+    [
+     267,
+     148,
+     543,
+     323
+    ]
+   ],
+   [
+    [
+     0,
+     2,
+     481,
+     241
+    ],
+    [
+     255,
+     136,
+     519,
+     299
+    ]
+   ],
+   [
+    [
+     449,
+     890,
+     447,
+     207
+    ],
+    [
+     275,
+     156,
+     553,
+     333
+    ]
+   ]
+  ],
+  "note": "napis wbijany litera po literze (anime „na dwójkach”: każda poza 2 tiki): mniejsze słowo – litery wpadają kościaną sylwetką z echem konturu, większe – wbicie (sylwetka 155 %) i lądowanie z echem; kulminacja = błysk całości w kości (hit), dwa echa konturu; ostatnia = spoczynek",
+  "lang": "pl",
+  "hit_frames": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   15
+  ]
+ },
+ "napis_loop_pl": {
+  "file": "tasmy/napis_loop_pl.png",
+  "frame": [
+   1000,
+   540
+  ],
+  "frames": 7,
+  "fps": 30,
+  "loop": true,
+  "hit_frame": null,
+  "durations": [
+   48,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "anchor": [
+   500,
+   270
+  ],
+  "display_scale": 1,
+  "filter": "nearest",
+  "layer": "napis",
+  "regions": [
+   [
+    [
+     0,
+     2,
+     447,
+     207
+    ],
+    [
+     275,
+     156,
+     553,
+     333
+    ]
+   ],
+   [
+    [
+     0,
+     2,
+     447,
+     207
+    ],
+    [
+     275,
+     156,
+     553,
+     333
+    ]
+   ],
+   [
+    [
+     0,
+     211,
+     447,
+     207
+    ],
+    [
+     275,
+     156,
+     553,
+     333
+    ]
+   ],
+   [
+    [
+     0,
+     420,
+     447,
+     207
+    ],
+    [
+     275,
+     156,
+     553,
+     333
+    ]
+   ],
+   [
+    [
+     0,
+     629,
+     447,
+     207
+    ],
+    [
+     275,
+     156,
+     553,
+     333
+    ]
+   ],
+   [
+    [
+     0,
+     838,
+     447,
+     207
+    ],
+    [
+     275,
+     156,
+     553,
+     333
+    ]
+   ],
+   [
+    [
+     0,
+     2,
+     447,
+     207
+    ],
+    [
+     275,
+     156,
+     553,
+     333
+    ]
+   ]
+  ],
+  "note": "spoczynek (kl. 0 = 48 tików), potem ukośny połysk kości przez litery (kl. 1–6 po 2 tiki); 2,0 s",
+  "lang": "pl"
+ },
+ "podtytul_in_pl": {
+  "file": "tasmy/podtytul_in_pl.png",
+  "frame": [
+   1000,
+   540
+  ],
+  "frames": 4,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": null,
+  "durations": [
+   1,
+   1,
+   1,
+   2
+  ],
+  "anchor": [
+   500,
+   270
+  ],
+  "display_scale": 1,
+  "filter": "nearest",
+  "layer": "podtytul",
+  "regions": [
+   [
+    [
+     1042,
+     2,
+     147,
+     15
+    ],
+    [
+     413,
+     384,
+     853,
+     525
+    ]
+   ],
+   [
+    [
+     0,
+     2,
+     318,
+     67
+    ],
+    [
+     402,
+     356,
+     682,
+     473
+    ]
+   ],
+   [
+    [
+     320,
+     2,
+     359,
+     67
+    ],
+    [
+     402,
+     356,
+     641,
+     473
+    ]
+   ],
+   [
+    [
+     681,
+     2,
+     359,
+     67
+    ],
+    [
+     402,
+     356,
+     641,
+     473
+    ]
+   ]
+  ],
+  "note": "tabliczka podtytułu: kreska cięcia (0), sylwetka w kości (1), bordo (2), litery (3 = spoczynek)",
+  "lang": "pl"
+ },
+ "podtytul_loop_pl": {
+  "file": "tasmy/podtytul_loop_pl.png",
+  "frame": [
+   1000,
+   540
+  ],
+  "frames": 8,
+  "fps": 8,
+  "loop": true,
+  "hit_frame": 6,
+  "durations": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "anchor": [
+   500,
+   270
+  ],
+  "display_scale": 1,
+  "filter": "nearest",
+  "layer": "podtytul",
+  "regions": [
+   [
+    [
+     0,
+     2,
+     359,
+     67
+    ],
+    [
+     402,
+     356,
+     641,
+     473
+    ]
+   ],
+   [
+    [
+     0,
+     71,
+     359,
+     67
+    ],
+    [
+     402,
+     356,
+     641,
+     473
+    ]
+   ],
+   [
+    [
+     0,
+     140,
+     359,
+     67
+    ],
+    [
+     402,
+     356,
+     641,
+     473
+    ]
+   ],
+   [
+    [
+     0,
+     2,
+     359,
+     67
+    ],
+    [
+     402,
+     356,
+     641,
+     473
+    ]
+   ],
+   [
+    [
+     0,
+     71,
+     359,
+     67
+    ],
+    [
+     402,
+     356,
+     641,
+     473
+    ]
+   ],
+   [
+    [
+     0,
+     140,
+     359,
+     67
+    ],
+    [
+     402,
+     356,
+     641,
+     473
+    ]
+   ],
+   [
+    [
+     0,
+     209,
+     359,
+     67
+    ],
+    [
+     402,
+     356,
+     641,
+     473
+    ]
+   ],
+   [
+    [
+     0,
+     278,
+     359,
+     67
+    ],
+    [
+     402,
+     356,
+     641,
+     473
+    ]
+   ]
+  ],
+  "note": "strzałki biegną w prawo (ku wajsze), w kl. 6–7 obrys tabliczki błyska kością (hit 6); kl. 0 spokojna; 8 póz × 2 tiki @ 8 fps = 2,0 s",
+  "lang": "pl"
+ },
+ "static_pl": {
+  "file": "tasmy/static_pl.png",
+  "frame": [
+   746,
+   285
+  ],
+  "frames": 1,
+  "static": true,
+  "anchor": [
+   369,
+   132
+  ],
+  "display_scale": 1,
+  "filter": "nearest",
+  "layer": "static",
+  "note": "„Ogranicz ruch”: całość w spoczynku (klin, czaszki z płonącymi oczami, napis, podtytuł) – jeden obraz",
+  "lang": "pl"
+ },
+ "out_pl": {
+  "file": "tasmy/out_pl.png",
+  "frame": [
+   1000,
+   540
+  ],
+  "frames": 7,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "durations": [
+   1,
+   2,
+   2,
+   2,
+   3,
+   3,
+   2
+  ],
+  "anchor": [
+   500,
+   270
+  ],
+  "display_scale": 1,
+  "filter": "nearest",
+  "layer": "out",
+  "regions": [
+   [
+    [
+     0,
+     1571,
+     893,
+     285
+    ],
+    [
+     54,
+     138,
+     107,
+     255
+    ]
+   ],
+   [
+    [
+     0,
+     1278,
+     893,
+     291
+    ],
+    [
+     54,
+     135,
+     107,
+     249
+    ]
+   ],
+   [
+    [
+     0,
+     977,
+     893,
+     299
+    ],
+    [
+     54,
+     131,
+     107,
+     241
+    ]
+   ],
+   [
+    [
+     0,
+     671,
+     791,
+     304
+    ],
+    [
+     105,
+     131,
+     209,
+     236
+    ]
+   ],
+   [
+    [
+     0,
+     346,
+     806,
+     323
+    ],
+    [
+     97,
+     135,
+     194,
+     217
+    ]
+   ],
+   [
+    [
+     0,
+     2,
+     815,
+     342
+    ],
+    [
+     92,
+     157,
+     185,
+     198
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     999,
+     539
+    ]
+   ]
+  ],
+  "note": "wyjście: błysk cięcia na ukos przez całość (0 = hit), połówki rozjeżdżają się wzdłuż cięcia, od krawędzi kruszą się w odłamki spadające jako krew i rdza; ostatnia pusta. Na czas wyjścia silnik chowa inne warstwy",
+  "lang": "pl"
+ },
+ "napis_in_en": {
+  "file": "tasmy/napis_in_en.png",
+  "frame": [
+   1000,
+   540
+  ],
+  "frames": 19,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 15,
+  "durations": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "anchor": [
+   500,
+   270
+  ],
+  "display_scale": 1,
+  "filter": "nearest",
+  "layer": "napis",
+  "regions": [
+   [
+    [
+     614,
+     1265,
+     70,
+     84
+    ],
+    [
+     302,
+     170,
+     930,
+     456
+    ]
+   ],
+   [
+    [
+     523,
+     1265,
+     89,
+     90
+    ],
+    [
+     299,
+     169,
+     911,
+     450
+    ]
+   ],
+   [
+    [
+     387,
+     1265,
+     134,
+     92
+    ],
+    [
+     303,
+     167,
+     866,
+     448
+    ]
+   ],
+   [
+    [
+     209,
+     1265,
+     176,
+     98
+    ],
+    [
+     303,
+     161,
+     824,
+     442
+    ]
+   ],
+   [
+    [
+     0,
+     1265,
+     207,
+     100
+    ],
+    [
+     303,
+     159,
+     793,
+     440
+    ]
+   ],
+   [
+    [
+     417,
+     2,
+     215,
+     219
+    ],
+    [
+     303,
+     161,
+     785,
+     321
+    ]
+   ],
+   [
+    [
+     591,
+     452,
+     215,
+     199
+    ],
+    [
+     303,
+     163,
+     785,
+     341
+    ]
+   ],
+   [
+    [
+     0,
+     237,
+     226,
+     213
+    ],
+    [
+     303,
+     163,
+     774,
+     327
+    ]
+   ],
+   [
+    [
+     0,
+     662,
+     215,
+     199
+    ],
+    [
+     303,
+     163,
+     785,
+     341
+    ]
+   ],
+   [
+    [
+     337,
+     452,
+     252,
+     205
+    ],
+    [
+     303,
+     163,
+     748,
+     335
+    ]
+   ],
+   [
+    [
+     217,
+     662,
+     250,
+     199
+    ],
+    [
+     303,
+     163,
+     750,
+     341
+    ]
+   ],
+   [
+    [
+     0,
+     452,
+     335,
+     208
+    ],
+    [
+     303,
+     163,
+     665,
+     332
+    ]
+   ],
+   [
+    [
+     469,
+     662,
+     323,
+     199
+    ],
+    [
+     303,
+     163,
+     677,
+     341
+    ]
+   ],
+   [
+    [
+     0,
+     863,
+     385,
+     199
+    ],
+    [
+     303,
+     163,
+     615,
+     341
+    ]
+   ],
+   [
+    [
+     387,
+     863,
+     381,
+     199
+    ],
+    [
+     303,
+     163,
+     619,
+     341
+    ]
+   ],
+   [
+    [
+     0,
+     1064,
+     381,
+     199
+    ],
+    [
+     303,
+     163,
+     619,
+     341
+    ]
+   ],
+   [
+    [
+     228,
+     237,
+     391,
+     209
+    ],
+    [
+     295,
+     155,
+     609,
+     331
+    ]
+   ],
+   [
+    [
+     0,
+     2,
+     415,
+     233
+    ],
+    [
+     283,
+     143,
+     585,
+     307
+    ]
+   ],
+   [
+    [
+     383,
+     1064,
+     381,
+     199
+    ],
+    [
+     303,
+     163,
+     619,
+     341
+    ]
+   ]
+  ],
+  "note": "napis wbijany litera po literze (anime „na dwójkach”: każda poza 2 tiki): mniejsze słowo – litery wpadają kościaną sylwetką z echem konturu, większe – wbicie (sylwetka 155 %) i lądowanie z echem; kulminacja = błysk całości w kości (hit), dwa echa konturu; ostatnia = spoczynek",
+  "lang": "en",
+  "hit_frames": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   15
+  ]
+ },
+ "napis_loop_en": {
+  "file": "tasmy/napis_loop_en.png",
+  "frame": [
+   1000,
+   540
+  ],
+  "frames": 7,
+  "fps": 30,
+  "loop": true,
+  "hit_frame": null,
+  "durations": [
+   48,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "anchor": [
+   500,
+   270
+  ],
+  "display_scale": 1,
+  "filter": "nearest",
+  "layer": "napis",
+  "regions": [
+   [
+    [
+     0,
+     2,
+     381,
+     199
+    ],
+    [
+     303,
+     163,
+     619,
+     341
+    ]
+   ],
+   [
+    [
+     0,
+     2,
+     381,
+     199
+    ],
+    [
+     303,
+     163,
+     619,
+     341
+    ]
+   ],
+   [
+    [
+     0,
+     203,
+     381,
+     199
+    ],
+    [
+     303,
+     163,
+     619,
+     341
+    ]
+   ],
+   [
+    [
+     0,
+     404,
+     381,
+     199
+    ],
+    [
+     303,
+     163,
+     619,
+     341
+    ]
+   ],
+   [
+    [
+     0,
+     605,
+     381,
+     199
+    ],
+    [
+     303,
+     163,
+     619,
+     341
+    ]
+   ],
+   [
+    [
+     0,
+     2,
+     381,
+     199
+    ],
+    [
+     303,
+     163,
+     619,
+     341
+    ]
+   ],
+   [
+    [
+     0,
+     2,
+     381,
+     199
+    ],
+    [
+     303,
+     163,
+     619,
+     341
+    ]
+   ]
+  ],
+  "note": "spoczynek (kl. 0 = 48 tików), potem ukośny połysk kości przez litery (kl. 1–6 po 2 tiki); 2,0 s",
+  "lang": "en"
+ },
+ "podtytul_in_en": {
+  "file": "tasmy/podtytul_in_en.png",
+  "frame": [
+   1000,
+   540
+  ],
+  "frames": 4,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": null,
+  "durations": [
+   1,
+   1,
+   1,
+   2
+  ],
+  "anchor": [
+   500,
+   270
+  ],
+  "display_scale": 1,
+  "filter": "nearest",
+  "layer": "podtytul",
+  "regions": [
+   [
+    [
+     1042,
+     2,
+     146,
+     15
+    ],
+    [
+     414,
+     384,
+     854,
+     525
+    ]
+   ],
+   [
+    [
+     0,
+     2,
+     318,
+     67
+    ],
+    [
+     402,
+     356,
+     682,
+     473
+    ]
+   ],
+   [
+    [
+     320,
+     2,
+     359,
+     67
+    ],
+    [
+     402,
+     356,
+     641,
+     473
+    ]
+   ],
+   [
+    [
+     681,
+     2,
+     359,
+     67
+    ],
+    [
+     402,
+     356,
+     641,
+     473
+    ]
+   ]
+  ],
+  "note": "tabliczka podtytułu: kreska cięcia (0), sylwetka w kości (1), bordo (2), litery (3 = spoczynek)",
+  "lang": "en"
+ },
+ "podtytul_loop_en": {
+  "file": "tasmy/podtytul_loop_en.png",
+  "frame": [
+   1000,
+   540
+  ],
+  "frames": 8,
+  "fps": 8,
+  "loop": true,
+  "hit_frame": 6,
+  "durations": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "anchor": [
+   500,
+   270
+  ],
+  "display_scale": 1,
+  "filter": "nearest",
+  "layer": "podtytul",
+  "regions": [
+   [
+    [
+     0,
+     2,
+     359,
+     67
+    ],
+    [
+     402,
+     356,
+     641,
+     473
+    ]
+   ],
+   [
+    [
+     0,
+     71,
+     359,
+     67
+    ],
+    [
+     402,
+     356,
+     641,
+     473
+    ]
+   ],
+   [
+    [
+     0,
+     140,
+     359,
+     67
+    ],
+    [
+     402,
+     356,
+     641,
+     473
+    ]
+   ],
+   [
+    [
+     0,
+     2,
+     359,
+     67
+    ],
+    [
+     402,
+     356,
+     641,
+     473
+    ]
+   ],
+   [
+    [
+     0,
+     71,
+     359,
+     67
+    ],
+    [
+     402,
+     356,
+     641,
+     473
+    ]
+   ],
+   [
+    [
+     0,
+     140,
+     359,
+     67
+    ],
+    [
+     402,
+     356,
+     641,
+     473
+    ]
+   ],
+   [
+    [
+     0,
+     209,
+     359,
+     67
+    ],
+    [
+     402,
+     356,
+     641,
+     473
+    ]
+   ],
+   [
+    [
+     0,
+     278,
+     359,
+     67
+    ],
+    [
+     402,
+     356,
+     641,
+     473
+    ]
+   ]
+  ],
+  "note": "strzałki biegną w prawo (ku wajsze), w kl. 6–7 obrys tabliczki błyska kością (hit 6); kl. 0 spokojna; 8 póz × 2 tiki @ 8 fps = 2,0 s",
+  "lang": "en"
+ },
+ "static_en": {
+  "file": "tasmy/static_en.png",
+  "frame": [
+   746,
+   285
+  ],
+  "frames": 1,
+  "static": true,
+  "anchor": [
+   369,
+   132
+  ],
+  "display_scale": 1,
+  "filter": "nearest",
+  "layer": "static",
+  "note": "„Ogranicz ruch”: całość w spoczynku (klin, czaszki z płonącymi oczami, napis, podtytuł) – jeden obraz",
+  "lang": "en"
+ },
+ "out_en": {
+  "file": "tasmy/out_en.png",
+  "frame": [
+   1000,
+   540
+  ],
+  "frames": 7,
+  "fps": 30,
+  "loop": false,
+  "hit_frame": 0,
+  "durations": [
+   1,
+   2,
+   2,
+   2,
+   3,
+   3,
+   2
+  ],
+  "anchor": [
+   500,
+   270
+  ],
+  "display_scale": 1,
+  "filter": "nearest",
+  "layer": "out",
+  "regions": [
+   [
+    [
+     0,
+     1571,
+     893,
+     285
+    ],
+    [
+     54,
+     138,
+     107,
+     255
+    ]
+   ],
+   [
+    [
+     0,
+     1278,
+     893,
+     291
+    ],
+    [
+     54,
+     135,
+     107,
+     249
+    ]
+   ],
+   [
+    [
+     0,
+     977,
+     893,
+     299
+    ],
+    [
+     54,
+     131,
+     107,
+     241
+    ]
+   ],
+   [
+    [
+     0,
+     671,
+     791,
+     304
+    ],
+    [
+     105,
+     131,
+     209,
+     236
+    ]
+   ],
+   [
+    [
+     0,
+     346,
+     806,
+     323
+    ],
+    [
+     97,
+     135,
+     194,
+     217
+    ]
+   ],
+   [
+    [
+     0,
+     2,
+     815,
+     342
+    ],
+    [
+     92,
+     157,
+     185,
+     198
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     999,
+     539
+    ]
+   ]
+  ],
+  "note": "wyjście: błysk cięcia na ukos przez całość (0 = hit), połówki rozjeżdżają się wzdłuż cięcia, od krawędzi kruszą się w odłamki spadające jako krew i rdza; ostatnia pusta. Na czas wyjścia silnik chowa inne warstwy",
+  "lang": "en"
+ },
+ "_contract": {
+  "canvas": [
+   1000,
+   540
+  ],
+  "anchor_screen": [
+   700,
+   470
+  ],
+  "field_right_design": 1401,
+  "eyes_offset": [
+   [
+    -321,
+    21
+   ],
+   [
+    322,
+    -13
+   ]
+  ],
+  "eyes_canvas": [
+   330,
+   270
+  ],
+  "eyes_anchor": [
+   215,
+   150
+  ],
+  "timeline": {
+   "dim": [
+    0,
+    8
+   ],
+   "cut": 0,
+   "hit": 5,
+   "wave": 5,
+   "kartusz": 10,
+   "skulls": 7,
+   "skull_hit": 9,
+   "zar": 10,
+   "krew": 10,
+   "napis": 12,
+   "sub": 45,
+   "out_len": 15
+  },
+  "shake": [
+   [
+    0,
+    7
+   ],
+   [
+    -5,
+    -3
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    -1,
+    -1
+   ]
+  ],
+  "filter": "nearest",
+  "display_scale": 1
+ }
+}

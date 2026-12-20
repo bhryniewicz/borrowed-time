@@ -41,6 +41,10 @@ func _main() -> void:
 	if only != "":
 		opts["dirs"] = []
 		opts["tests"] = Array(only.split(","))
+	# Opcjonalnie jeden test (fragment nazwy): GUT_TEST_NAME="test_bonus_trigger".
+	var name_part := OS.get_environment("GUT_TEST_NAME")
+	if name_part != "":
+		opts["unit_test_name"] = name_part
 	var runner: Node = (load("res://addons/gut/gui/GutRunner.tscn") as PackedScene).instantiate()
 	runner.call(&"set_gut_config", config)
 	root.add_child(runner)

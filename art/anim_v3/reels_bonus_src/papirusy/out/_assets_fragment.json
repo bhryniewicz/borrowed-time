@@ -1,0 +1,1978 @@
+[
+  {
+    "id": "reel_scroll_in",
+    "file": "assets/anim/reels_scrolls/scroll_in.png",
+    "category": "Animacje",
+    "size": [
+      148,
+      256
+    ],
+    "anchor": [
+      74,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 20,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 4,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_scrolls/reels_scrolls.tres",
+    "animations": [
+      "scroll_in"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek górnej krawędzi płótna; zalecane x [600, 960, 1320], y 250"
+    },
+    "layer": "scroll",
+    "rects": {
+      "illustration": [
+        26,
+        26,
+        96,
+        104
+      ],
+      "title": [
+        22,
+        136,
+        104,
+        14
+      ],
+      "desc": [
+        22,
+        156,
+        104,
+        40
+      ]
+    },
+    "seal_center": [
+      74,
+      212
+    ],
+    "illustration_ids": {
+      "executioner": "helper_executioner_hd",
+      "confessor": "helper_confessor_hd",
+      "alembic": "alembic_idle"
+    },
+    "text_colors": {
+      "title": "void",
+      "desc": "scab-deep"
+    },
+    "stretch_y": 180,
+    "stretch_band": 16,
+    "full_len": 220,
+    "par_y0": 12,
+    "content_offset": [
+      [
+        0,
+        -40
+      ],
+      [
+        0,
+        -27
+      ],
+      [
+        0,
+        -14
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "content_clip": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      [
+        12,
+        34
+      ],
+      [
+        12,
+        64
+      ],
+      [
+        12,
+        100
+      ],
+      [
+        12,
+        134
+      ],
+      [
+        12,
+        164
+      ],
+      [
+        12,
+        188
+      ],
+      [
+        12,
+        208
+      ],
+      [
+        12,
+        222
+      ],
+      [
+        12,
+        230
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ]
+    ],
+    "next": "scroll_loop",
+    "roll_len": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      22,
+      52,
+      88,
+      122,
+      152,
+      176,
+      196,
+      210,
+      218,
+      222,
+      225,
+      223,
+      220,
+      221,
+      220
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic papirusów wyboru roli Ocalonego 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/papirusy/README.md",
+    "note": "rozwinięcie: zwinięty papirus spada (0–3), kl. 4 ląduje (hit: łoskot, kurz spod gałek), dolny wałek zjeżdża i rozwija pergamin (5–14), odbicie (15–19); treść odsłaniać wg content_clip. Prostokąty treści, zaczep, oś czasu i „ogranicz ruch”: README papirusy. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_scroll_loop",
+    "file": "assets/anim/reels_scrolls/scroll_loop.png",
+    "category": "Animacje",
+    "size": [
+      148,
+      256
+    ],
+    "anchor": [
+      74,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 16,
+    "fps": 12,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_scrolls/reels_scrolls.tres",
+    "animations": [
+      "scroll_loop"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek górnej krawędzi płótna; zalecane x [600, 960, 1320], y 250"
+    },
+    "layer": "scroll",
+    "rects": {
+      "illustration": [
+        26,
+        26,
+        96,
+        104
+      ],
+      "title": [
+        22,
+        136,
+        104,
+        14
+      ],
+      "desc": [
+        22,
+        156,
+        104,
+        40
+      ]
+    },
+    "seal_center": [
+      74,
+      212
+    ],
+    "illustration_ids": {
+      "executioner": "helper_executioner_hd",
+      "confessor": "helper_confessor_hd",
+      "alembic": "alembic_idle"
+    },
+    "text_colors": {
+      "title": "void",
+      "desc": "scab-deep"
+    },
+    "stretch_y": 180,
+    "stretch_band": 16,
+    "full_len": 220,
+    "par_y0": 12,
+    "content_offset": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "content_clip": [
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ]
+    ],
+    "roll_len": [
+      220,
+      220,
+      220,
+      220,
+      220,
+      220,
+      220,
+      220,
+      220,
+      220,
+      220,
+      220,
+      220,
+      220,
+      220,
+      220
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic papirusów wyboru roli Ocalonego 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/papirusy/README.md",
+    "note": "pętla: lekki wiatr – dół pergaminu i dolny wałek kołyszą się ±1 lp (treść stoi), wstążki trzepoczą, pieczęć żarzy się (rant i oczy znaku), kropla krwi zjeżdża po zacieku; kl. 0 = „ogranicz ruch”. Prostokąty treści, zaczep, oś czasu i „ogranicz ruch”: README papirusy. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_scroll_hover_in",
+    "file": "assets/anim/reels_scrolls/scroll_hover_in.png",
+    "category": "Animacje",
+    "size": [
+      148,
+      256
+    ],
+    "anchor": [
+      74,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 5,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_scrolls/reels_scrolls.tres",
+    "animations": [
+      "scroll_hover_in"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek górnej krawędzi płótna; zalecane x [600, 960, 1320], y 250"
+    },
+    "layer": "scroll",
+    "rects": {
+      "illustration": [
+        26,
+        26,
+        96,
+        104
+      ],
+      "title": [
+        22,
+        136,
+        104,
+        14
+      ],
+      "desc": [
+        22,
+        156,
+        104,
+        40
+      ]
+    },
+    "seal_center": [
+      74,
+      212
+    ],
+    "illustration_ids": {
+      "executioner": "helper_executioner_hd",
+      "confessor": "helper_confessor_hd",
+      "alembic": "alembic_idle"
+    },
+    "text_colors": {
+      "title": "void",
+      "desc": "scab-deep"
+    },
+    "stretch_y": 180,
+    "stretch_band": 16,
+    "full_len": 220,
+    "par_y0": 12,
+    "content_offset": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "content_clip": [
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ]
+    ],
+    "next": "scroll_hover",
+    "roll_len": [
+      220,
+      220,
+      220,
+      220,
+      220
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic papirusów wyboru roli Ocalonego 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/papirusy/README.md",
+    "note": "najechanie: papirus stoi (bez uniesienia – treść się nie rusza), bordowa obwódka (blood + dither scab), pieczęć rozpala się; next = scroll_hover; zjechanie = ta sama taśma od tyłu (scroll_hover_out). Prostokąty treści, zaczep, oś czasu i „ogranicz ruch”: README papirusy. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_scroll_hover_out",
+    "file": "assets/anim/reels_scrolls/scroll_hover_in.png",
+    "category": "Animacje",
+    "size": [
+      148,
+      256
+    ],
+    "anchor": [
+      74,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 5,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_scrolls/reels_scrolls.tres",
+    "animations": [
+      "scroll_hover_out"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek górnej krawędzi płótna; zalecane x [600, 960, 1320], y 250"
+    },
+    "layer": "scroll",
+    "rects": {
+      "illustration": [
+        26,
+        26,
+        96,
+        104
+      ],
+      "title": [
+        22,
+        136,
+        104,
+        14
+      ],
+      "desc": [
+        22,
+        156,
+        104,
+        40
+      ]
+    },
+    "seal_center": [
+      74,
+      212
+    ],
+    "illustration_ids": {
+      "executioner": "helper_executioner_hd",
+      "confessor": "helper_confessor_hd",
+      "alembic": "alembic_idle"
+    },
+    "text_colors": {
+      "title": "void",
+      "desc": "scab-deep"
+    },
+    "stretch_y": 180,
+    "stretch_band": 16,
+    "full_len": 220,
+    "par_y0": 12,
+    "content_offset": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "content_clip": [
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ]
+    ],
+    "next": "scroll_loop",
+    "roll_len": [
+      220,
+      220,
+      220,
+      220,
+      220
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic papirusów wyboru roli Ocalonego 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/papirusy/README.md",
+    "note": "zjechanie kursora: scroll_hover_in od tyłu, potem scroll_loop. Prostokąty treści, zaczep, oś czasu i „ogranicz ruch”: README papirusy. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_scroll_hover",
+    "file": "assets/anim/reels_scrolls/scroll_hover.png",
+    "category": "Animacje",
+    "size": [
+      148,
+      256
+    ],
+    "anchor": [
+      74,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 12,
+    "fps": 12,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_scrolls/reels_scrolls.tres",
+    "animations": [
+      "scroll_hover"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek górnej krawędzi płótna; zalecane x [600, 960, 1320], y 250"
+    },
+    "layer": "scroll",
+    "rects": {
+      "illustration": [
+        26,
+        26,
+        96,
+        104
+      ],
+      "title": [
+        22,
+        136,
+        104,
+        14
+      ],
+      "desc": [
+        22,
+        156,
+        104,
+        40
+      ]
+    },
+    "seal_center": [
+      74,
+      212
+    ],
+    "illustration_ids": {
+      "executioner": "helper_executioner_hd",
+      "confessor": "helper_confessor_hd",
+      "alembic": "alembic_idle"
+    },
+    "text_colors": {
+      "title": "void",
+      "desc": "scab-deep"
+    },
+    "stretch_y": 180,
+    "stretch_band": 16,
+    "full_len": 220,
+    "par_y0": 12,
+    "content_offset": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "content_clip": [
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ]
+    ],
+    "roll_len": [
+      220,
+      220,
+      220,
+      220,
+      220,
+      220,
+      220,
+      220,
+      220,
+      220,
+      220,
+      220
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic papirusów wyboru roli Ocalonego 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/papirusy/README.md",
+    "note": "najechany: w miejscu, obwódka pulsuje, pieczęć rozżarzona, wiatr jak w pętli. Prostokąty treści, zaczep, oś czasu i „ogranicz ruch”: README papirusy. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_scroll_pick",
+    "file": "assets/anim/reels_scrolls/scroll_pick.png",
+    "category": "Animacje",
+    "size": [
+      148,
+      256
+    ],
+    "anchor": [
+      74,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 30,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 3,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_scrolls/reels_scrolls.tres",
+    "animations": [
+      "scroll_pick"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek górnej krawędzi płótna; zalecane x [600, 960, 1320], y 250"
+    },
+    "layer": "scroll",
+    "rects": {
+      "illustration": [
+        26,
+        26,
+        96,
+        104
+      ],
+      "title": [
+        22,
+        136,
+        104,
+        14
+      ],
+      "desc": [
+        22,
+        156,
+        104,
+        40
+      ]
+    },
+    "seal_center": [
+      74,
+      212
+    ],
+    "illustration_ids": {
+      "executioner": "helper_executioner_hd",
+      "confessor": "helper_confessor_hd",
+      "alembic": "alembic_idle"
+    },
+    "text_colors": {
+      "title": "void",
+      "desc": "scab-deep"
+    },
+    "stretch_y": 180,
+    "stretch_band": 16,
+    "full_len": 220,
+    "par_y0": 12,
+    "content_offset": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "content_clip": [
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        234
+      ],
+      [
+        12,
+        221
+      ],
+      [
+        12,
+        208
+      ],
+      [
+        12,
+        195
+      ],
+      [
+        12,
+        182
+      ],
+      [
+        12,
+        169
+      ],
+      [
+        12,
+        156
+      ],
+      [
+        12,
+        143
+      ],
+      [
+        12,
+        130
+      ],
+      [
+        12,
+        117
+      ],
+      [
+        12,
+        104
+      ],
+      [
+        12,
+        91
+      ],
+      [
+        12,
+        78
+      ],
+      [
+        12,
+        65
+      ],
+      [
+        12,
+        52
+      ],
+      [
+        12,
+        39
+      ],
+      [
+        12,
+        26
+      ],
+      [
+        12,
+        13
+      ],
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "over": "scroll_pick_over",
+    "roll_len": [
+      220,
+      220,
+      220,
+      220,
+      220,
+      220,
+      220,
+      220,
+      213,
+      200,
+      187,
+      174,
+      161,
+      148,
+      135,
+      122,
+      109,
+      96,
+      83,
+      70,
+      57,
+      44,
+      31,
+      18,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic papirusów wyboru roli Ocalonego 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/papirusy/README.md",
+    "note": "wybór (pod treścią): stempel z zamachem (0–2) wbija pieczęć (kl. 3 = hit, biała obwódka), kl. 4 pęknięcia, rant w krwi (4–11), od kl. 7 pergamin spala się od dołu (pęknięcia zostają do spalenia), kl. 22–25 górny wałek w popiół, 26–28 popiół opada, kl. 29 pusta; content_clip = treść nad linią ognia. Prostokąty treści, zaczep, oś czasu i „ogranicz ruch”: README papirusy. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_scroll_pick_over",
+    "file": "assets/anim/reels_scrolls/scroll_pick_over.png",
+    "category": "Animacje",
+    "size": [
+      148,
+      256
+    ],
+    "anchor": [
+      74,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 30,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 3,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_scrolls/reels_scrolls.tres",
+    "animations": [
+      "scroll_pick_over"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek górnej krawędzi płótna; zalecane x [600, 960, 1320], y 250"
+    },
+    "layer": "scroll_over",
+    "rects": {
+      "illustration": [
+        26,
+        26,
+        96,
+        104
+      ],
+      "title": [
+        22,
+        136,
+        104,
+        14
+      ],
+      "desc": [
+        22,
+        156,
+        104,
+        40
+      ]
+    },
+    "seal_center": [
+      74,
+      212
+    ],
+    "illustration_ids": {
+      "executioner": "helper_executioner_hd",
+      "confessor": "helper_confessor_hd",
+      "alembic": "alembic_idle"
+    },
+    "text_colors": {
+      "title": "void",
+      "desc": "scab-deep"
+    },
+    "stretch_y": 180,
+    "stretch_band": 16,
+    "full_len": 220,
+    "par_y0": 12,
+    "content_offset": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "content_clip": [
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        234
+      ],
+      [
+        12,
+        221
+      ],
+      [
+        12,
+        208
+      ],
+      [
+        12,
+        195
+      ],
+      [
+        12,
+        182
+      ],
+      [
+        12,
+        169
+      ],
+      [
+        12,
+        156
+      ],
+      [
+        12,
+        143
+      ],
+      [
+        12,
+        130
+      ],
+      [
+        12,
+        117
+      ],
+      [
+        12,
+        104
+      ],
+      [
+        12,
+        91
+      ],
+      [
+        12,
+        78
+      ],
+      [
+        12,
+        65
+      ],
+      [
+        12,
+        52
+      ],
+      [
+        12,
+        39
+      ],
+      [
+        12,
+        26
+      ],
+      [
+        12,
+        13
+      ],
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "roll_len": [
+      220,
+      220,
+      220,
+      220,
+      220,
+      220,
+      220,
+      220,
+      213,
+      200,
+      187,
+      174,
+      161,
+      148,
+      135,
+      122,
+      109,
+      96,
+      83,
+      70,
+      57,
+      44,
+      31,
+      18,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "split_y": [
+      130,
+      130,
+      130,
+      130,
+      130,
+      130,
+      130,
+      180,
+      180,
+      180,
+      180,
+      180,
+      180,
+      180,
+      180,
+      180,
+      180,
+      180,
+      180,
+      180,
+      180,
+      180,
+      180,
+      180,
+      180,
+      180,
+      180,
+      180,
+      180,
+      180
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic papirusów wyboru roli Ocalonego 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/papirusy/README.md",
+    "note": "wybór (NAD treścią, start razem z scroll_pick): sygnet (0–4) i pieczęć, bryzg laku (3–5); kl. 5–6 pieczęć pęka na kliny i gaśnie, wstążki opadają z nią – od kl. 7 bez pieczęci; linia żaru i zwęglona krawędź, iskry (7–25), 26–28 popiół z wałka opada i rzednie, kl. 29 pusta. Prostokąty treści, zaczep, oś czasu i „ogranicz ruch”: README papirusy. Skala ×2 NEAREST."
+  },
+  {
+    "id": "reel_scroll_reject",
+    "file": "assets/anim/reels_scrolls/scroll_reject.png",
+    "category": "Animacje",
+    "size": [
+      148,
+      256
+    ],
+    "anchor": [
+      74,
+      0
+    ],
+    "scale": 1,
+    "display_scale": 2,
+    "filter": "nearest",
+    "frames": 22,
+    "fps": 30,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_scrolls/reels_scrolls.tres",
+    "animations": [
+      "scroll_reject"
+    ],
+    "place": {
+      "space": "screen",
+      "pos": "środek górnej krawędzi płótna; zalecane x [600, 960, 1320], y 250"
+    },
+    "layer": "scroll",
+    "rects": {
+      "illustration": [
+        26,
+        26,
+        96,
+        104
+      ],
+      "title": [
+        22,
+        136,
+        104,
+        14
+      ],
+      "desc": [
+        22,
+        156,
+        104,
+        40
+      ]
+    },
+    "seal_center": [
+      74,
+      212
+    ],
+    "illustration_ids": {
+      "executioner": "helper_executioner_hd",
+      "confessor": "helper_confessor_hd",
+      "alembic": "alembic_idle"
+    },
+    "text_colors": {
+      "title": "void",
+      "desc": "scab-deep"
+    },
+    "stretch_y": 180,
+    "stretch_band": 16,
+    "full_len": 220,
+    "par_y0": 12,
+    "content_offset": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        20
+      ],
+      [
+        0,
+        30
+      ],
+      [
+        0,
+        42
+      ],
+      [
+        0,
+        56
+      ],
+      [
+        0,
+        72
+      ],
+      [
+        0,
+        90
+      ],
+      [
+        0,
+        110
+      ],
+      [
+        0,
+        132
+      ]
+    ],
+    "content_clip": [
+      [
+        12,
+        232
+      ],
+      [
+        12,
+        226
+      ],
+      [
+        12,
+        212
+      ],
+      [
+        12,
+        190
+      ],
+      [
+        12,
+        160
+      ],
+      [
+        12,
+        124
+      ],
+      [
+        12,
+        88
+      ],
+      [
+        12,
+        56
+      ],
+      [
+        12,
+        30
+      ],
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "roll_len": [
+      220,
+      214,
+      200,
+      178,
+      148,
+      112,
+      76,
+      44,
+      18,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "placeholder",
+    "source": "v3: szkic papirusów wyboru roli Ocalonego 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/papirusy/README.md",
+    "note": "odrzucenie: zwija się do góry (0–9, treść wjeżdża pod dolny wałek stopniowo, pieczęć i wstążki znikają w kl. 2, gdy wałek dochodzi do laku), zwój spada (10–21) i rozsypuje się w ditherze (16–21); start 0, 0,1 s po hit scroll_pick. Prostokąty treści, zaczep, oś czasu i „ogranicz ruch”: README papirusy. Skala ×2 NEAREST."
+  }
+]

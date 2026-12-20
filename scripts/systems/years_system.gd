@@ -32,7 +32,7 @@ const SCREEN_END: StringName = &"game_end"
 const SCENE_STEPS := 3
 const END_LINES := 2
 ## Etapy Niepokoju (SLOWNIK §6 demon_unrest; indeks = unrest_stage 0–6 – decyzja autora 14.11.2026 (feedback):
-## 6 etapow, wczesniej 4; nowe tense, angry). Liczba etapow = dlugosc stage_pcts Kregu; etykieta – label_of().
+## 6 etapow, wczesniej 4; nowe tense, angry). Liczba etapow = dlugosc stage_pcts Kregu; etykieta – _label_of().
 const STAGE_LABELS: Array[StringName] = [&"calm", &"watchful", &"uneasy", &"tense", &"angry", &"wrathful",
 	&"furious"]
 ## Klucz tekstu etapu: UI_UNREST_<LABEL> (locale/strings.csv).
@@ -280,7 +280,7 @@ func pending_streams() -> float:
 
 ## Etykieta etapu 0..n (ostatni etap zawsze furious – Krag z mniejsza liczba etapow pomija srodkowe nazwy od konca:
 ## etap i z n -> STAGE_LABELS[i] gdy n = 6; przy innej liczbie etapow – proporcjonalnie, koniec = furious).
-func label_of(stage: int) -> StringName:
+func _label_of(stage: int) -> StringName:
 	var n := stage_pcts().size()
 	var last := STAGE_LABELS.size() - 1
 	if stage <= 0 or n <= 0:
@@ -291,7 +291,7 @@ func label_of(stage: int) -> StringName:
 
 
 func label_key(stage: int) -> String:
-	return LABEL_KEY_PREFIX + String(label_of(stage)).to_upper()
+	return LABEL_KEY_PREFIX + String(_label_of(stage)).to_upper()
 
 
 func stage_pcts() -> Array:
@@ -308,7 +308,7 @@ func stage_years(i: int) -> float:
 	return float(stage_pcts()[i]) * threshold
 
 
-func scene_cut() -> int:
+func _scene_cut() -> int:
 	return floori(float(circle.get("scene_pct", 0.0)) * threshold + EPS)
 
 
@@ -332,7 +332,7 @@ func _check() -> void:
 			else:
 				seal_choice = true
 		EventBus.emit(&"unrest_stage", {
-			"stage": unrest_stage, "label": String(label_of(unrest_stage)), "label_key": label_key(unrest_stage),
+			"stage": unrest_stage, "label": String(_label_of(unrest_stage)), "label_key": label_key(unrest_stage),
 			"stages": stage_pcts().size(), "years": Run.years, "peak": Run.years_peak, "threshold": threshold, "shackles": count,
 			"sealed": stages_sealed[i], "seal_choice": seal_choice,
 			"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks),
@@ -356,7 +356,7 @@ func overlay() -> StringName:
 
 
 ## Scena nalezna, ale jeszcze nie otwarta (LifeSystem przy 0 piasku – D25).
-func scene_due() -> bool:
+func _scene_due() -> bool:
 	return scene_state == SCENE_DUE
 
 
@@ -418,7 +418,7 @@ static func shackle(id: StringName) -> ShackleDef:
 	return DB.get_def(&"shackles", id) as ShackleDef
 
 
-func is_worn(id: StringName) -> bool:
+func _is_worn(id: StringName) -> bool:
 	return shackles.has(id) or finals.has(id)
 
 
@@ -444,7 +444,7 @@ func styles() -> Array[StringName]:
 func offer_shackles(choices: int) -> Array[StringName]:
 	var pool: Array[ShackleDef] = []
 	for d in all_shackles():
-		if not d.is_final and not is_worn(d.id):
+		if not d.is_final and not _is_worn(d.id):
 			pool.append(d)
 	var general: Array[StringName] = []
 	for t: Variant in DB.balance.get_value("years.general_tags", []):
@@ -619,7 +619,7 @@ func break_shackle(id: StringName, source: StringName) -> bool:
 
 func _start_scene(die_after: bool) -> void:
 	scene_state = SCENE_ACTIVE
-	scene = {"step": 1, "cut": scene_cut(), "years_before": Run.years, "die_after": die_after, "finals": []}
+	scene = {"step": 1, "cut": _scene_cut(), "years_before": Run.years, "die_after": die_after, "finals": []}
 	Hourglass.push_pause(OVERLAY_SCENE)
 	EventBus.emit(&"demon_scene_started", {
 		"years": Run.years, "peak": Run.years_peak, "threshold": threshold, "circle": Run.circle,
@@ -645,7 +645,7 @@ func continue_scene() -> Dictionary:
 			_wear(shackle(id))
 		scene["finals"] = ids.map(func(c: StringName) -> String: return String(c))
 		var p2 := {"step": SCENE_STEP_FINAL, "finals": (scene["finals"] as Array).duplicate(),
-			"top_tags": top_tags().map(func(t: StringName) -> String: return String(t))}
+			"top_tags": _top_tags().map(func(t: StringName) -> String: return String(t))}
 		EventBus.emit(&"demon_scene_step", p2)
 		return p2
 	scene_state = SCENE_DONE
@@ -660,7 +660,7 @@ func continue_scene() -> Dictionary:
 
 
 ## Tagi profilu >= style_min_share od najwiekszego udzialu (wszystkie 6 – Q-166 p. 10).
-func top_tags() -> Array[StringName]:
+func _top_tags() -> Array[StringName]:
 	var out: Array[StringName] = []
 	if Run.profile == null or Run.profile.total() <= 0.0:
 		return out
@@ -675,14 +675,14 @@ func top_tags() -> Array[StringName]:
 	return out
 
 
-## Ostatnie Kajdany: n roznych – kolejno wg top_tags (targets_profile == tag), brak -> years.final_default.
+## Ostatnie Kajdany: n roznych – kolejno wg _top_tags (targets_profile == tag), brak -> years.final_default.
 func pick_finals(n: int) -> Array[StringName]:
 	var out: Array[StringName] = []
 	var finals_defs: Array[ShackleDef] = []
 	for d in all_shackles():
-		if d.is_final and not is_worn(d.id):
+		if d.is_final and not _is_worn(d.id):
 			finals_defs.append(d)
-	for t in top_tags():
+	for t in _top_tags():
 		if out.size() >= n:
 			break
 		for d in finals_defs:
@@ -690,7 +690,7 @@ func pick_finals(n: int) -> Array[StringName]:
 				out.append(d.id)
 				break
 	var fallback := StringName(str(DB.balance.get_value("years.final_default", "")))
-	if out.size() < n and shackle(fallback) != null and not out.has(fallback) and not is_worn(fallback):
+	if out.size() < n and shackle(fallback) != null and not out.has(fallback) and not _is_worn(fallback):
 		out.append(fallback)
 	return out
 
@@ -719,7 +719,7 @@ func _win() -> void:
 		"shackles": shackles.size() + finals.size(),
 		# v3 (THE CIRCLE IS CLOSED + plansza Kregu): odczyty dla UI – bez nowych zasad.
 		"stage_reached": unrest_stage,
-		"stage_label": String(label_of(unrest_stage)),
+		"stage_label": String(_label_of(unrest_stage)),
 		"stage_pcts_next": next_pcts, "stage_counts_next": (nc.get("stage_counts", []) as Array).duplicate(),
 		"worn": shackles.map(func(x: StringName) -> String: return String(x)),
 		"finals": finals.map(func(x: StringName) -> String: return String(x)),
@@ -819,7 +819,7 @@ func to_json() -> Dictionary:
 		pcts.append(float(stage_pcts()[i]))
 		yrs.append(stage_years(i))
 		cnts.append(c)
-		stages.append({"stage": i + 1, "label": String(label_of(i + 1)), "label_key": label_key(i + 1),
+		stages.append({"stage": i + 1, "label": String(_label_of(i + 1)), "label_key": label_key(i + 1),
 			"pct": float(stage_pcts()[i]), "years": stage_years(i), "count": c, "done": stages_done[i],
 			"sealed": stages_sealed[i]})
 	var worn: Array = []
@@ -841,7 +841,7 @@ func to_json() -> Dictionary:
 	return {
 		"years": Run.years, "whole": whole_years(), "peak": Run.years_peak, "years_peak": Run.years_peak,
 		"threshold": threshold, "circle": Run.circle, "stage": unrest_stage,
-		"label": String(label_of(unrest_stage)), "label_key": label_key(unrest_stage),
+		"label": String(_label_of(unrest_stage)), "label_key": label_key(unrest_stage),
 		"stage_count": stage_pcts().size(),
 		"stage_pcts": pcts, "stage_years": yrs, "stage_counts": cnts, "stages_done": stages_done.duplicate(),
 		"stages": stages, "next_stage_years": stage_years(next) if next >= 0 else -1.0,
@@ -856,7 +856,7 @@ func to_json() -> Dictionary:
 			if not offer.is_empty() else {},
 		"say_key": "SHACKLE_SAY_%d" % int(offer["stage"]) if not offer.is_empty() else "",
 		"scene": _scene_json(),
-		"scene_done": scene_state == SCENE_DONE, "scene_cut": scene_cut(), "won": won,
+		"scene_done": scene_state == SCENE_DONE, "scene_cut": _scene_cut(), "won": won,
 		"end": _end_json(),
 		"time_rate": time_rate(DB.balance.ticks_to_s(Run.life_time_ticks)), "flowing": Hourglass.years_flowing(),
 		"last_chance": {"stock": last_chance_stock, "used": last_chance_used, "armed": last_chance_stock > 0,

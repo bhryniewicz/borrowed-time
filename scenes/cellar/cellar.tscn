@@ -9,8 +9,6 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/wave_badge_j4.tscn" id="13_wave"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/paused_field_j4.tscn" id="14_paused"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/demon_bar_j4.tscn" id="16_demon"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/hand_fan_j4.tscn" id="17_fan"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/hand_overlay_j4.tscn" id="18_hand"]
 [ext_resource type="Script" path="res://scripts/ui/j4f/tribute_badge_j4.gd" id="19_tribute"]
 
 [node name="Cellar" type="Control"]
@@ -185,15 +183,6 @@ offset_right = 1240.0
 offset_bottom = 984.0
 mouse_filter = 2
 
-[node name="HandFan" parent="BottomLayer" instance=ExtResource("17_fan")]
-unique_name_in_owner = true
-layout_mode = 0
-
 [node name="SidePanel" parent="." instance=ExtResource("4_panel")]
 unique_name_in_owner = true
-layout_mode = 1
-
-[node name="HandOverlay" parent="." instance=ExtResource("18_hand")]
-unique_name_in_owner = true
-visible = false
 layout_mode = 1

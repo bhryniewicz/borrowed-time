@@ -1,0 +1,569 @@
+{
+ "korona": {
+  "file": "tasmy/korona.png",
+  "frame": [
+   416,
+   192
+  ],
+  "frames": 39,
+  "grid": [
+   5,
+   8
+  ],
+  "atlas": [
+   2080,
+   1536
+  ],
+  "mb": 12.19,
+  "pos": [
+   52,
+   0
+  ],
+  "start_frame": 36,
+  "hit_frame": 12,
+  "opis": "iglice i zwornik stygną z białego żaru do złota, girlandy łańcuchów odlewają się ogniwo po ogniwie i opadają, kielich napełnia się krwią, zacieki, rubin, promienie",
+  "fps": 30,
+  "space": "gra",
+  "scale": 1,
+  "loop": false,
+  "parent": "BonusClip (przycinany do reveal_y)"
+ },
+ "krata": {
+  "file": "tasmy/krata.png",
+  "frame": [
+   318,
+   362
+  ],
+  "frames": 17,
+  "grid": [
+   5,
+   4
+  ],
+  "atlas": [
+   1590,
+   1448
+  ],
+  "mb": 8.78,
+  "pos": [
+   98,
+   218
+  ],
+  "start_frame": 42,
+  "fps": 15,
+  "space": "gra",
+  "scale": 1,
+  "loop": false,
+  "parent": "BonusClip (przycinany do reveal_y)",
+  "opis": "złota krata bębnów stygnie z żaru (fala z góry na dół), zacieki krwi wyciągają się spod belki"
+ },
+ "tabliczka": {
+  "file": "tasmy/tabliczka.png",
+  "frame": [
+   208,
+   72
+  ],
+  "frames": 14,
+  "grid": [
+   3,
+   5
+  ],
+  "atlas": [
+   624,
+   360
+  ],
+  "mb": 0.86,
+  "pos": [
+   154,
+   606
+  ],
+  "start_frame": 48,
+  "fps": 15,
+  "space": "gra",
+  "scale": 1,
+  "loop": false,
+  "parent": "BonusClip (przycinany do reveal_y)",
+  "opis": "ramka tabliczki czasu stygnie z żaru"
+ },
+ "lancuch_p": {
+  "file": "tasmy/lancuch_p.png",
+  "frame": [
+   40,
+   168
+  ],
+  "frames": 21,
+  "grid": [
+   10,
+   3
+  ],
+  "atlas": [
+   400,
+   504
+  ],
+  "mb": 0.77,
+  "pos": [
+   416,
+   222
+  ],
+  "start_frame": 45,
+  "hit_frame": 9,
+  "opis": "prawy stalowy łańcuch opada z haka i odbija",
+  "fps": 30,
+  "space": "gra",
+  "scale": 1,
+  "loop": false,
+  "parent": "BonusClip (przycinany do reveal_y)"
+ },
+ "lancuch_l": {
+  "file": "tasmy/lancuch_l.png",
+  "frame": [
+   28,
+   236
+  ],
+  "frames": 22,
+  "grid": [
+   14,
+   2
+  ],
+  "atlas": [
+   392,
+   472
+  ],
+  "mb": 0.71,
+  "pos": [
+   70,
+   426
+  ],
+  "start_frame": 48,
+  "hit_frame": 10,
+  "opis": "lewy stalowy łańcuch opada z haka i odbija",
+  "fps": 30,
+  "space": "gra",
+  "scale": 1,
+  "loop": false,
+  "parent": "BonusClip (przycinany do reveal_y)"
+ },
+ "idle_medalion": {
+  "file": "tasmy/idle_medalion.png",
+  "frame": [
+   134,
+   136
+  ],
+  "frames": 30,
+  "grid": [
+   6,
+   5
+  ],
+  "atlas": [
+   804,
+   680
+  ],
+  "mb": 2.09,
+  "pos": [
+   192,
+   54
+  ],
+  "fps": 15,
+  "space": "gra",
+  "scale": 1,
+  "loop": true,
+  "parent": "BonusClip",
+  "opis": "spoczynek: światło obiega 12 promieni medalionu, tafla krwi w kielichu migocze, z zacieku odrywa się kropla, rubin błyska"
+ },
+ "kurtyna_we": {
+  "file": "tasmy/kurtyna_we.png",
+  "frame": [
+   173,
+   360
+  ],
+  "frames": 40,
+  "grid": [
+   10,
+   4
+  ],
+  "atlas": [
+   1730,
+   1440
+  ],
+  "mb": 9.5,
+  "pos": [
+   0,
+   0
+  ],
+  "fps": 30,
+  "space": "c",
+  "scale": 3,
+  "loop": false,
+  "start_frame": 27,
+  "hit_frame": 1,
+  "reveal_y": [
+   0,
+   0,
+   0,
+   0,
+   9,
+   24,
+   42,
+   60,
+   81,
+   105,
+   135,
+   177,
+   228,
+   285,
+   345,
+   411,
+   480,
+   552,
+   627,
+   705,
+   786,
+   870,
+   942,
+   987,
+   1035,
+   1080,
+   1080,
+   1080,
+   1080,
+   1080,
+   1080,
+   1080,
+   1080,
+   1080,
+   1080,
+   1080,
+   1080,
+   1080,
+   1080,
+   1080
+  ],
+  "parent": "nad bębnami, wajchą i HUD panelu",
+  "opis": "krew bucha spod stropu i zalewa panel jak kurtyna; pod nią gra podmienia ramę (BonusClip.size.y = reveal_y)"
+ },
+ "kurtyna_wy": {
+  "file": "tasmy/kurtyna_wy.png",
+  "frame": [
+   173,
+   360
+  ],
+  "frames": 27,
+  "grid": [
+   8,
+   4
+  ],
+  "atlas": [
+   1384,
+   1440
+  ],
+  "mb": 7.6,
+  "pos": [
+   0,
+   0
+  ],
+  "fps": 30,
+  "space": "c",
+  "scale": 3,
+  "loop": false,
+  "start_frame": 8,
+  "hit_frame": 1,
+  "reveal_y": [
+   0,
+   0,
+   9,
+   24,
+   45,
+   78,
+   120,
+   165,
+   213,
+   267,
+   321,
+   381,
+   441,
+   504,
+   567,
+   633,
+   699,
+   768,
+   837,
+   906,
+   981,
+   1023,
+   1059,
+   1080,
+   1080,
+   1080,
+   1080
+  ],
+  "parent": "nad bębnami, wajchą i HUD panelu",
+  "opis": "powrót: wąska fala krwi spływa w dół i zabiera czerwień; nad nią wraca szary kamień (BonusClip przycinany OD GÓRY do reveal_y)"
+ },
+ "pekniecia": {
+  "file": "tasmy/pekniecia.png",
+  "frame": [
+   173,
+   360
+  ],
+  "frames": 19,
+  "grid": [
+   7,
+   3
+  ],
+  "atlas": [
+   1211,
+   1080
+  ],
+  "mb": 4.99,
+  "pos": [
+   0,
+   0
+  ],
+  "fps": 30,
+  "space": "c",
+  "scale": 3,
+  "loop": false,
+  "start_frame": 15,
+  "hit_frame": 0,
+  "loop_tail": [
+   15,
+   18
+  ],
+  "parent": "nad zwykłą ramą, POD BonusClip (kurtyna i odsłonięta rama je zakrywają)",
+  "opis": "szczeliny żaru rozchodzą się od czaszki w łuku po filarach i kracie, sypią się okruchy kamienia i iskry; klatki 0-14 raz, potem pętla 15-18 (migot) do t = 1.70 s"
+ },
+ "final": {
+  "file": "tasmy/final.png",
+  "frame": [
+   173,
+   360
+  ],
+  "frames": 36,
+  "grid": [
+   9,
+   4
+  ],
+  "atlas": [
+   1557,
+   1440
+  ],
+  "mb": 8.55,
+  "pos": [
+   0,
+   0
+  ],
+  "fps": 30,
+  "space": "c",
+  "scale": 3,
+  "loop": false,
+  "start_frame": 39,
+  "hit_frame": 25,
+  "parent": "na samym wierzchu panelu",
+  "opis": "iskry sypiące się ze stygnącego złota, potem BŁYSK z medalionu: jądro, 16 promieni, pierścień fali, gwiazdki na złocie"
+ },
+ "poswiata": {
+  "file": "tasmy/poswiata.png",
+  "frame": [
+   66,
+   360
+  ],
+  "frames": 1,
+  "grid": [
+   1,
+   1
+  ],
+  "atlas": [
+   66,
+   360
+  ],
+  "mb": 0.09,
+  "pos": [
+   -198,
+   0
+  ],
+  "fps": 0,
+  "space": "c",
+  "scale": 3,
+  "loop": false,
+  "parent": "ekran gry, tuż na lewo od panelu (x = 1401-198 .. 1401)",
+  "opis": "posteryzowana łuna bijąca od maszyny bonusowej na scenę; silnik pulsuje modulate.a"
+ },
+ "czaszka_oczy": {
+  "file": "tasmy/czaszka_oczy.png",
+  "frame": [
+   115,
+   115
+  ],
+  "frames": 22,
+  "grid": [
+   5,
+   5
+  ],
+  "atlas": [
+   575,
+   575
+  ],
+  "mb": 1.26,
+  "anchor": [
+   57,
+   57
+  ],
+  "pos": "środek pola z czaszką (reel_i: x+w/2, y+h/2)",
+  "fps": 30,
+  "space": "gra",
+  "scale": 1,
+  "loop": false,
+  "loop_tail": [
+   16,
+   21
+  ],
+  "hit_frame": 5,
+  "start_frame": 0,
+  "parent": "nad symbolem czaszki na bębnie, pod BonusClip",
+  "opis": "oczodoły czaszki-symbolu zapalają się: żar, rozbłysk krzyżem, potem płomienie z oczu i iskry; 3 czaszki odpalane co 0.08 s; klatki 0-15 raz, pętla 16-21 aż zakryje je kurtyna"
+ },
+ "luk_czaszka": {
+  "file": "tasmy/luk_czaszka.png",
+  "frame": [
+   168,
+   180
+  ],
+  "frames": 20,
+  "grid": [
+   5,
+   4
+  ],
+  "atlas": [
+   840,
+   720
+  ],
+  "mb": 2.31,
+  "pos": [
+   176,
+   56
+  ],
+  "fps": 30,
+  "space": "gra",
+  "scale": 1,
+  "loop": false,
+  "start_frame": 15,
+  "hit_frame": 1,
+  "loop_tail": [
+   18,
+   19
+  ],
+  "parent": "nad zwykłą ramą, pod BonusClip",
+  "opis": "czaszka w łuku: rozbłysk oczu krzyżem, ogień w oczodołach, potem krwawe łzy z oczu, nosa i zębów; ostatnie 2 klatki w pętli aż zakryje je kurtyna"
+ },
+ "zar_lot": {
+  "file": "tasmy/zar_lot.png",
+  "frame": [
+   27,
+   27
+  ],
+  "frames": 4,
+  "grid": [
+   2,
+   2
+  ],
+  "atlas": [
+   54,
+   54
+  ],
+  "mb": 0.01,
+  "anchor": [
+   13,
+   13
+  ],
+  "pos": "ruch w silniku",
+  "fps": 30,
+  "space": "gra",
+  "scale": 1,
+  "loop": true,
+  "parent": "nad panelem",
+  "opis": "żar lecący z każdej z 3 czaszek do czaszki w łuku (ruch i smuga w silniku)"
+ },
+ "idle_galka": {
+  "file": "tasmy/idle_galka.png",
+  "frame": [
+   108,
+   108
+  ],
+  "frames": 20,
+  "grid": [
+   5,
+   4
+  ],
+  "atlas": [
+   540,
+   432
+  ],
+  "mb": 0.89,
+  "anchor": [
+   54,
+   54
+  ],
+  "pos": "środek gałki (lever_knob_c = 491.7, 408.7); dziecko gałki – jedzie z wajchą",
+  "fps": 15,
+  "space": "gra",
+  "scale": 1,
+  "loop": true,
+  "parent": "nad gałką wajchy",
+  "opis": "spoczynek: dwa złote pierścienie rozchodzą się od gałki, łuna, iskierki, błysk na gałce – „pociągnij”"
+ },
+ "idle_blysk": {
+  "file": "tasmy/idle_blysk.png",
+  "frame": [
+   23,
+   23
+  ],
+  "frames": 8,
+  "grid": [
+   3,
+   3
+  ],
+  "atlas": [
+   69,
+   69
+  ],
+  "mb": 0.02,
+  "anchor": [
+   11,
+   11
+  ],
+  "pos": "lista punktów w README",
+  "fps": 15,
+  "space": "gra",
+  "scale": 1,
+  "loop": false,
+  "parent": "BonusClip, nad ramą",
+  "opis": "gwiazdka-błysk na złocie; silnik odpala ją losowo w punktach z listy"
+ },
+ "idle_kropla": {
+  "file": "tasmy/idle_kropla.png",
+  "frame": [
+   27,
+   20
+  ],
+  "frames": 15,
+  "grid": [
+   4,
+   4
+  ],
+  "atlas": [
+   108,
+   80
+  ],
+  "mb": 0.03,
+  "anchor": [
+   13,
+   0
+  ],
+  "pos": "czubki zacieków pod belką – lista w README",
+  "fps": 15,
+  "space": "gra",
+  "scale": 1,
+  "loop": false,
+  "parent": "BonusClip, nad ramą i bębnami",
+  "opis": "kapiąca krew: klatki 0-7 pęcznienie i oderwanie (kotwica góra-środek), klatka 8 kropla w locie (ruch w silniku), klatki 9-14 rozprysk (kotwica dół-środek)"
+ }
+}

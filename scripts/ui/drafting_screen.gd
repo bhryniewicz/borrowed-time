@@ -98,14 +98,14 @@ class Rivets:
 	func _draw() -> void:
 		for p: Vector2 in at:
 			draw_rect(Rect2(p - Vector2(15, 15), Vector2(30, 30)), Pal.VOID)
-			draw_circle(p, 11.0, Pal.VOID, true, -1.0, true)
-			draw_circle(p, 9.0, Pal.BONE_SHADE, true, -1.0, true)
-			draw_circle(p + Vector2(-2, -2), 4.0, Pal.BONE, true, -1.0, true)
-			draw_line(p - Vector2(6, 0), p + Vector2(6, 0), Pal.VOID, 3.0, true)
+			draw_circle(p, 11.0, Pal.VOID, true, -1.0, false)
+			draw_circle(p, 9.0, Pal.BONE_SHADE, true, -1.0, false)
+			draw_circle(p + Vector2(-2, -2), 4.0, Pal.BONE, true, -1.0, false)
+			draw_line(p - Vector2(6, 0), p + Vector2(6, 0), Pal.VOID, 3.0, false)
 
 
 func setup(args: Dictionary) -> void:
-	selected = str(args.get("schematic", ""))
+	selected = str(args.get("schematic", ""))  # z screen_opened {id drafting, schematic} (akcja open_drafting)
 
 
 func _ready() -> void:
@@ -493,6 +493,8 @@ func _build_side(snap: Dictionary) -> void:
 			tags.add_child(_tag(tr("UI_SCHEM_CRYSTAL_SLOT"), &"icon_crystal_quartz"))
 		if tags.get_child_count() > 0:
 			_side.add_child(tags)
+		else:
+			tags.free()  # pusty – poza drzewem nikt by go nie zwolnił (wyciek węzła i RID CanvasItem)
 	_side.add_child(_wrap(UiBits.label(tr("UI_SCHEM_UNKNOWN_DESC") if unk else SchemBits.desc_text(n), &"LabelBody")))
 	var act := _action(selected)
 	var cost := _cost_box(n, act, snap)

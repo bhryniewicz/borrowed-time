@@ -168,6 +168,12 @@ func run_to_dict() -> Dictionary:
 	# D250: okno samouczka sie nie zapisuje (TutorialSystem.after_load wklada kwestie z powrotem do kolejki).
 	pauses.erase(TutorialSystem.PAUSE_MODAL)
 	pauses.erase(String(TutorialSystem.PAUSE_MODAL))
+	# Pauzy automatu: logiki (wracaja ze stanu ReelSystem – ReelPause.sync po wczytaniu) i animacji UI (UI wklada je
+	# z powrotem po run_loaded) – w zapisie zostalyby wiszace albo podwojone.
+	for r: StringName in [Hourglass.PAUSE_REELS_BONUS, Hourglass.PAUSE_REELS_SURVIVOR, Hourglass.PAUSE_REELS_BONUS_ANIM,
+			Hourglass.PAUSE_REELS_SURVIVOR_ANIM]:
+		pauses.erase(r)
+		pauses.erase(String(r))
 	hg["_pauses"] = pauses
 	var systems := {}
 	for name: Variant in roots:
@@ -213,6 +219,7 @@ func apply_run_dict(d: Dictionary) -> String:
 	codec.finish()
 	Rng.restore(d.get("rng", {}))
 	EventBus.unmute()
+	ReelPause.sync(Run.reels)
 	for e in codec.errors:
 		push_warning("Save.apply_run_dict: " + e)
 	return "" if codec.errors.is_empty() else "codec"

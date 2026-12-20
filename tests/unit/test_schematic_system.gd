@@ -361,6 +361,24 @@ func test_open_drafting_does_not_pause() -> void:
 	assert_false(Hourglass.is_paused())
 
 
+func test_open_drafting_schematic_param() -> void:
+	var got: Array = []
+	var cb := func(p: Dictionary) -> void: got.append(p)
+	EventBus.screen_opened.connect(cb)
+	var r := GameAPI.decide({"id": "open_drafting", "params": {"schematic": "iron_maiden"}})
+	assert_true(r["ok"])
+	assert_eq(r["result"]["schematic"], "iron_maiden")
+	assert_true(GameAPI.decide({"id": "close_screen"})["ok"])
+	assert_true(GameAPI.decide({"id": "open_drafting", "params": {"schematic": "no_such_node"}})["ok"])
+	assert_true(GameAPI.decide({"id": "close_screen"})["ok"])
+	assert_true(GameAPI.decide({"id": "open_drafting"})["ok"])
+	EventBus.screen_opened.disconnect(cb)
+	assert_eq(got.size(), 3)
+	assert_eq(got[0], {"id": "drafting", "machine": "", "schematic": "iron_maiden"})
+	assert_eq(got[1]["schematic"], "", "nieznany wezel -> pusty")
+	assert_eq(got[2]["schematic"], "", "bez parametru")
+
+
 func test_snapshot_schematics() -> void:
 	var s: Dictionary = GameAPI.snapshot()["run"]["schematics"]
 	assert_eq((s["nodes"] as Array).size(), 15)
