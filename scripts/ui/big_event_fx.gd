@@ -12,6 +12,12 @@
 # echo konturu w krwi, przelot światła co 2 s; podpis wjeżdża z lewej ze smugą; wyjście – lekki wzrost i zanik.
 # Oś: wywołujący podaje czasy względem uderzenia tytułu i startu światła (`update`). Barwy tylko Pal.*.
 # „Ogranicz ruch”: bez nalotu, sprężyny, echa, smugi, przelotu i obrotu promieni – całość nieruchoma, tylko alfa.
+# v2 (20.12.2026, schemat – autor: „wybuch jak przy Ostatecznej Próbie, ale biały; napis cały biały z czarno-białą
+# ramką, lśniący; światło skupione”): styl napisu do wyboru (`title_style`, np. `white`), barwy akcentów napisu
+# (`accents` – echo, sylwetka nalotu, smuga), częstszy przelot + błyski-gwiazdki (`glints`), zestaw światła
+# (`light_set`: promienie, krycia, promień środka) i WYBUCH jak wybuch 2 wejścia Ostatecznej Próby (`blast`,
+# ReelBonusBanner._draw_blast + klatki uderzeniowe): 2 klatki na całe pole (`impact`, nad wszystkim), potem kolce
+# z obrysem, przerywany pierścień i odpryski (`blast`, pod przedmiotem) – barwy `blast_colors` (domyślnie białe).
 class_name BigEventFx
 extends RefCounted
 
@@ -47,6 +53,22 @@ const RM_LIGHT := 0.7
 const HIT_BOOST := 0.6
 const HIT_BOOST_S := 0.5
 const HIT_FLASH := Vector2(0.40, 0.13)  # krycie, s
+const ID_FOCUS := &"big_event_rays_focus"
+## wybuch (jak ReelBonusBanner BLAST_*): klatki uderzeniowe (s każda), czas, kolce, długość (długie, krótkie),
+## półszerokość, pierścień (r od, r do, spłaszczenie), odpryski
+const BLAST_FRAME_S := 1.0 / 30.0
+const BLAST_S := 0.50
+const BLAST_SPIKES := 16
+const BLAST_LEN := Vector2(520.0, 300.0)
+const BLAST_HW := Vector2(30.0, 16.0)
+const BLAST_RING := Vector3(120.0, 760.0, 0.62)
+const BLAST_CHIPS := 30
+const BLAST_LINES := 40
+## błyski-gwiazdki na napisie: liczba, okres (s), czas życia (s), długość ramion (px)
+const GLINTS := 3
+const GLINT_EVERY := 1.6
+const GLINT_S := 0.45
+const GLINT_LEN := 34.0
 
 ## środki (w układzie rodzica węzłów): światło, tytuł, podpis; promień światła; maks. szerokość tytułu/podpisu
 var light_at := Vector2.ZERO
@@ -59,9 +81,34 @@ var rot := -4.0
 ## barwy światła (tokeny Pal): domyślnie białe/kościane – jak promień przywołania Maszyn Próby
 var light_colors := {"halo": Pal.BONE_SHADE, "rays": Pal.BONE_SHADE, "dense": Pal.BONE, "core": Pal.BONE,
 	"spark": Pal.BONE_SHADE, "title": Pal.BONE_SHADE}
+## styl atlasu tytułu (`big` – jak „PRÓBA”, `white` – biały z czarno-białą ramką); ustaw przed set_texts
+var title_style := "big"
+## akcenty napisów: echo konturu po uderzeniu, ciemna sylwetka nalotu, smuga podpisu
+var accents := {"echo": Pal.BLOOD, "approach": Pal.SCAB_DARK, "ghost": Pal.BLOOD}
+## przelot światła po licu: okres (s), siła; błyski-gwiazdki (lśnienie)
+var sweep_every := SWEEP_EVERY
+var sweep_k := 0.85
+var glints := false
+## zestaw światła: tekstura gęstych promieni (id), [krycie, °/s, skala] gęstych i szerokich, [halo, środek, pod
+## tytułem], promień jasnego środka (część light_r), skala halo
+var dense_id := ID_DENSE
+var rays_dense := RAYS_DENSE
+var rays_wide := RAYS_WIDE
+var light_a := LIGHT_A
+var core_k := 0.5
+var halo_k := 1.05
+## wybuch: barwy (kolce – 2 na przemian, obrys, pierścień, odpryski – 2, tło klatek uderzeniowych 0/1, linie pędu)
+var blast_colors := {"spike": Pal.BONE, "spike2": Pal.BONE_SHADE, "outline": Pal.INK, "ring": Pal.BONE,
+	"chip": Pal.ASH_LIGHT, "chip2": Pal.INK, "bg0": Pal.BONE, "bg1": Pal.VOID_DEEP, "lines0": Pal.INK,
+	"lines1": Pal.BONE, "core": Pal.BONE}
+## środek wybuchu i prostokąt pola (klatki uderzeniowe) – w układzie rodzica węzłów
+var blast_at := Vector2.ZERO
+var field := Rect2()
 
 var light: Node2D
 var text: Node2D
+var blast: Node2D  # kolce/pierścień/odpryski – w light_parent nad światłem (zwykłe mieszanie)
+var impact: Node2D  # klatki uderzeniowe na całe pole – w text_parent pod napisami
 
 var _title: Text
 var _sub: Text
@@ -72,6 +119,7 @@ var _alpha := 1.0
 var _rays: Texture2D
 var _glow: Texture2D
 var _dense: Texture2D
+var _b := -1.0  # s od wybuchu (< 0 – brak)
 
 static var _meta: Dictionary = {}
 
@@ -101,13 +149,26 @@ func attach(light_parent: Node, text_parent: Node) -> void:
 	light.draw.connect(_draw_light)
 	light.visible = false
 	light_parent.add_child(light)
+	blast = Node2D.new()
+	blast.name = "BigEventBlast"
+	blast.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	blast.visible = false
+	blast.draw.connect(_draw_blast)
+	light_parent.add_child(blast)
+	impact = Node2D.new()
+	impact.name = "BigEventImpact"
+	impact.visible = false
+	impact.draw.connect(_draw_impact)
+	text_parent.add_child(impact)
 	text = Node2D.new()
 	text.name = "BigEventText"
 	text.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	text.visible = false
 	text_parent.add_child(text)
-	_title = Text.new("big")
+	_title = Text.new(title_style)
 	_sub = Text.new("small")
+	_title.fx = self
+	_sub.fx = self
 	text.add_child(_title)
 	text.add_child(_sub)
 
@@ -116,11 +177,12 @@ func attach(light_parent: Node, text_parent: Node) -> void:
 func set_texts(title: String, sub: String) -> void:
 	if _title == null:
 		return
+	_title.set_style(title_style)
 	_title.set_text(title.to_upper(), max_w.x)
 	_sub.set_text(sub.to_upper(), max_w.y)
 	_rays = UiAssets.texture(ID_RAYS) if UiAssets.has_file(ID_RAYS) else null
 	_glow = UiAssets.texture(ID_GLOW) if UiAssets.has_file(ID_GLOW) else null
-	_dense = UiAssets.texture(ID_DENSE) if UiAssets.has_file(ID_DENSE) else null
+	_dense = UiAssets.texture(dense_id) if UiAssets.has_file(dense_id) else null
 
 
 ## Chwila pokazu: `hit_dt` – s od uderzenia tytułu (ujemne – przed), `light_dt` – s od startu światła,
@@ -146,6 +208,28 @@ func hide() -> void:
 	if light != null:
 		light.visible = false
 		text.visible = false
+		blast.visible = false
+		impact.visible = false
+
+
+## Wybuch: `dt` – s od wybuchu (ujemne – przed). Klatki uderzeniowe 0…2·BLAST_FRAME_S, kolce do BLAST_S.
+## „Ogranicz ruch”: bez wybuchu.
+func update_blast(dt: float) -> void:
+	_b = dt
+	if blast == null:
+		return
+	var on := not Settings.reduce_motion and dt >= 0.0 and dt <= BLAST_S and _alpha > 0.0
+	blast.visible = on
+	impact.visible = on and dt < 2.0 * BLAST_FRAME_S
+	if blast.visible:
+		blast.queue_redraw()
+	if impact.visible:
+		impact.queue_redraw()
+
+
+## Czy klatki uderzeniowe zasłaniają teraz pole (przedmiot pod nimi można jeszcze ukryć).
+func impact_on() -> bool:
+	return impact != null and impact.visible
 
 
 # --- tytuł i podpis ---
@@ -164,10 +248,11 @@ func _place_title(rm: bool) -> void:
 	var s0 := APPROACH_K - (APPROACH_K - 1.0) * u * u * u
 	var sp := spring(t, SPRING.x, SPRING.y)
 	_title.scale = Vector2(s0 * (1.0 + 0.07 * sp), s0 * (1.0 - 0.11 * sp)) * ex
-	var su := seg(fposmod(t - SWEEP_AT, SWEEP_EVERY), 0.0, SWEEP_S) if t >= SWEEP_AT and _exit <= 0.0 else -1.0
+	var su := seg(fposmod(t - SWEEP_AT, sweep_every), 0.0, SWEEP_S) if t >= SWEEP_AT and _exit <= 0.0 else -1.0
+	_title.glint_t = t if glints and t >= 0.0 else -1.0
 	var echo := seg(t, 0.0, ECHO_S) if t >= 0.0 else -1.0
 	if t < 0.0:  # ciemna sylwetka pędząca w kamerę
-		_title.look(minf(1.0, u * 4.0) * fade, Pal.SCAB_DARK, 0.75 * (1.0 - u * 0.5), su, echo)
+		_title.look(minf(1.0, u * 4.0) * fade, accents["approach"], 0.75 * (1.0 - u * 0.5), su, echo)
 	else:  # uderzenie: krótki błysk kości
 		_title.look(fade, Pal.BONE, 0.9 * (1.0 - seg(t, 0.0, 0.07)), su, echo)
 
@@ -215,20 +300,20 @@ func _draw_light() -> void:
 	var col_r: Color = light_colors["rays"]
 	var col_d: Color = light_colors["dense"]
 	var col_c: Color = light_colors["core"]
-	_soft(c, Vector2.ONE * light_r * 1.05 * (1.0 + boost * 0.3), Color(col_a, (LIGHT_A.x + pulse) * k))
-	if _rays != null:
-		_spin(_rays, c, light_r * RAYS_WIDE.z * (1.0 + boost * 0.25), RAYS_WIDE.y * t + 11.0,
-			Color(col_r, minf(1.0, RAYS_WIDE.x * k * (1.0 + boost))))
+	_soft(c, Vector2.ONE * light_r * halo_k * (1.0 + boost * 0.3), Color(col_a, (light_a.x + pulse) * k))
+	if _rays != null and rays_wide.x > 0.0:
+		_spin(_rays, c, light_r * rays_wide.z * (1.0 + boost * 0.25), rays_wide.y * t + 11.0,
+			Color(col_r, minf(1.0, rays_wide.x * k * (1.0 + boost))))
 	if _dense != null:
-		_spin(_dense, c, light_r * RAYS_DENSE.z * (1.0 + boost * 0.35), RAYS_DENSE.y * t,
-			Color(col_d, minf(1.0, RAYS_DENSE.x * k * (1.0 + boost))))
-	_soft(c, Vector2.ONE * light_r * 0.5 * (1.0 + boost * 0.4), Color(col_c, (LIGHT_A.y + pulse) * k))
+		_spin(_dense, c, light_r * rays_dense.z * (1.0 + boost * 0.35), rays_dense.y * t,
+			Color(col_d, minf(1.0, rays_dense.x * k * (1.0 + boost))))
+	_soft(c, Vector2.ONE * light_r * core_k * (1.0 + boost * 0.4), Color(col_c, (light_a.y + pulse) * k))
 	if not rm:
 		_sparks(c, t, k)
 	# poświata pod tytułem
 	if rm or _hit >= 0.0:
 		var sz := _title.size_px() * Vector2(0.62, 0.55)
-		_soft(title_at, sz, Color(light_colors["title"], LIGHT_A.z * base * (1.0 if rm else seg(_hit, 0.0, 0.1))))
+		_soft(title_at, sz, Color(light_colors["title"], light_a.z * base * (1.0 if rm else seg(_hit, 0.0, 0.1))))
 	# rozbłysk uderzenia
 	if not rm and _hit >= 0.0:
 		var f := HIT_FLASH.x * (1.0 - seg(_hit, 0.03, HIT_FLASH.y))
@@ -250,6 +335,77 @@ func _sparks(c: Vector2, t: float, k: float) -> void:
 		var sz := 3.0 + 5.0 * hash01(i, 23)
 		_soft(p, Vector2.ONE * sz * 2.2, Color(col, a * 0.5))
 		_soft(p, Vector2.ONE * sz * 0.8, Color(Pal.BONE, a))
+
+
+# --- wybuch ---
+
+## Klatki uderzeniowe (jak `impact_*` i wybuch 2 Ostatecznej Próby): kl. 0 – tło bg0 z liniami pędu lines0 i ciemnym
+## środkiem, kl. 1 – tło bg1 z jasnymi liniami lines1 i pierścieniem.
+func _draw_impact() -> void:
+	var i := 0 if _b < BLAST_FRAME_S else 1
+	var bc := blast_colors
+	impact.draw_rect(field, bc["bg%d" % i])
+	var c := blast_at
+	var reach := field.size.length()
+	for j in BLAST_LINES:
+		var a := (float(j) + 0.7 * hash01(j, 41)) / BLAST_LINES * TAU
+		var d := Vector2.from_angle(a)
+		var n := d.orthogonal()
+		var r0 := 110.0 + 260.0 * hash01(j, 43) + (60.0 if i == 1 else 0.0)
+		var hw := 3.0 + 9.0 * hash01(j, 47)
+		impact.draw_colored_polygon(PackedVector2Array([c + d * r0 - n * hw * 0.2, c + d * reach - n * hw,
+			c + d * reach + n * hw, c + d * r0 + n * hw * 0.2]), bc["lines%d" % i])
+	if i == 0:
+		impact.draw_circle(c, 90.0, bc["bg1"])
+	else:
+		impact.draw_circle(c, 70.0, bc["core"])
+		impact.draw_arc(c, 150.0, 0.0, TAU, 48, bc["ring"], 10.0)
+
+
+## Kolce z obrysem, przerywany pierścień, odpryski i gasnący biały środek – od chwili wybuchu przez BLAST_S.
+func _draw_blast() -> void:
+	var b := _b
+	var bc := blast_colors
+	var c := blast_at
+	var g := out_cubic(seg(b, 0.0, 0.07))
+	var k := 1.0 - seg(b, 0.10, BLAST_S)
+	var drift := 1.0 + 0.3 * out_cubic(seg(b, 0.0, BLAST_S))
+	var core := 1.0 - seg(b, 0.0, 0.22)
+	if core > 0.0 and _glow != null:
+		var r := 320.0 * (0.6 + 0.4 * g)
+		blast.draw_texture_rect(_glow, Rect2(c - Vector2.ONE * r, Vector2.ONE * r * 2.0), false, Color(bc["core"],
+			core))
+	for i in BLAST_SPIKES:
+		var ang := (float(i) + 0.6 * hash01(i, 5)) / BLAST_SPIKES * TAU
+		var lg := i % 2 == 0
+		var ln := (BLAST_LEN.x if lg else BLAST_LEN.y) * (0.75 + 0.5 * hash01(i, 6)) * g * drift
+		var hw := (BLAST_HW.x if lg else BLAST_HW.y) * k
+		if hw <= 0.5 or ln <= 1.0:
+			continue
+		var d := Vector2.from_angle(ang)
+		var n := d.orthogonal()
+		var base := c + d * 70.0 * g
+		var tip := base + d * ln
+		blast.draw_colored_polygon(PackedVector2Array([base - n * (hw + 6.0), tip + d * 12.0,
+			base + n * (hw + 6.0)]), Color(bc["outline"], k))
+		blast.draw_colored_polygon(PackedVector2Array([base - n * hw, tip, base + n * hw]),
+			Color(bc["spike2"] if i % 3 == 1 else bc["spike"], k))
+	var u := out_cubic(seg(b, 0.0, 0.40))
+	if u < 1.0:
+		var r := BLAST_RING.x + (BLAST_RING.y - BLAST_RING.x) * u
+		blast.draw_set_transform(c, 0.0, Vector2(1.0, BLAST_RING.z))
+		for j in 28:
+			var a0 := float(j) / 28.0 * TAU
+			blast.draw_arc(Vector2.ZERO, r, a0, a0 + 0.6 * TAU / 28.0, 6, Color(bc["ring"], 0.9 * (1.0 - u)),
+				8.0 * (1.0 - u) + 2.0)
+		blast.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	var fly := out_cubic(seg(b, 0.0, 0.45))
+	var fa := 1.0 - seg(b, 0.2, BLAST_S)
+	for j in BLAST_CHIPS:
+		var d := Vector2.from_angle(hash01(j, 3) * TAU)
+		var r := (160.0 + 820.0 * hash01(j, 4)) * fly
+		var ln := 16.0 + 22.0 * hash01(j, 8)
+		blast.draw_line(c + d * r, c + d * (r + ln), Color(bc["chip2"] if j % 2 else bc["chip"], fa), 4.0)
 
 
 static func hash01(i: int, s: int) -> float:
@@ -299,6 +455,9 @@ class Text:
 	extends Node2D
 
 	var ghosts: Array = []  # [{dx, a}] – sylwetki krwi (smuga wjazdu)
+	var fx: BigEventFx  # właściciel (akcenty, przelot, błyski)
+	var glint_t := -1.0  # s od uderzenia dla błysków-gwiazdek (< 0 – brak)
+	var _glint: Node2D
 	var _style := ""
 	var _m: Dictionary = {}
 	var _atlas: Texture2D
@@ -322,6 +481,16 @@ class Text:
 		_sweep = _child("Sweep", _draw_sweep, BigEventFx.SWEEP_SHADER)
 		_body_mat = _body.material
 		_sweep_mat = _sweep.material
+		_glint = Node2D.new()
+		_glint.name = "Glint"
+		var add := CanvasItemMaterial.new()
+		add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		_glint.material = add
+		_glint.draw.connect(_draw_glint)
+		add_child(_glint)
+
+	func set_style(s: String) -> void:
+		_style = s
 
 	func _child(n: String, f: Callable, sh: Shader) -> Node2D:
 		var c := Node2D.new()
@@ -366,7 +535,7 @@ class Text:
 		var prev := ""
 		for ch in s:
 			if prev != "":
-				pen += float(kern.get(prev + ch, 0.0))
+				pen += float(kern.get(prev + ch, 0.0)) + float(_m.get("track", 0))
 			var g: Dictionary = gl[ch]
 			var r: Array = g["rect"]
 			if float(r[2]) > 0.0:
@@ -399,7 +568,10 @@ class Text:
 			_sweep_mat.set_shader_parameter(&"sweep_x", lerpf(-span, span, sweep_u) * _fit)
 			_sweep_mat.set_shader_parameter(&"sweep_w", _w * 0.12 * _fit)
 			_sweep_mat.set_shader_parameter(&"slope", 0.45)
-			_sweep_mat.set_shader_parameter(&"k", 0.85)
+			_sweep_mat.set_shader_parameter(&"k", fx.sweep_k if fx != null else 0.85)
+		_glint.visible = glint_t >= 0.0 and not _fallback
+		if _glint.visible:
+			_glint.queue_redraw()
 		_echo_v = echo_v
 		_echo.visible = (echo_v >= 0.0 and echo_v < 1.0 or not ghosts.is_empty()) and not _fallback
 		if _echo.visible:
@@ -434,16 +606,44 @@ class Text:
 		if _fallback or _text == "":
 			return
 		for g: Dictionary in ghosts:
-			_layer(_echo, 0, Vector2(float(g["dx"]), 0.0), _fit, Color(Pal.BLOOD, float(g["a"])))
+			_layer(_echo, 0, Vector2(float(g["dx"]), 0.0), _fit, Color(_acc("ghost"), float(g["a"])))
 		if _echo_v < 0.0 or _echo_v >= 1.0:
 			return
 		for kk: float in [0.0, 0.5]:
 			var vv := clampf(_echo_v * 1.4 - kk * 0.4, 0.0, 1.0)
 			var s0 := 1.0 + 0.32 * BigEventFx.out_cubic(vv)
-			_layer(_echo, 0, Vector2.ZERO, _fit * s0, Color(Pal.BLOOD, 0.55 * (1.0 - vv)))
+			_layer(_echo, 0, Vector2.ZERO, _fit * s0, Color(_acc("echo"), 0.55 * (1.0 - vv)))
+
+	func _acc(k: String) -> Color:
+		return fx.accents.get(k, Pal.BLOOD) if fx != null else Pal.BLOOD
+
+	## Błyski-gwiazdki (lśnienie): co GLINT_EVERY s kolejna czteroramienna gwiazdka na górnej krawędzi liter.
+	func _draw_glint() -> void:
+		var g: Texture2D = fx._glow if fx != null else null
+		if g == null or _runs.is_empty():
+			return
+		for i in BigEventFx.GLINTS:
+			var ph := glint_t - BigEventFx.GLINT_EVERY * float(i) / float(BigEventFx.GLINTS)
+			if ph < 0.0:
+				continue
+			var cyc := floori(ph / BigEventFx.GLINT_EVERY)
+			var u := (ph - float(cyc) * BigEventFx.GLINT_EVERY) / BigEventFx.GLINT_S
+			if u >= 1.0:
+				continue
+			var run: Array = _runs[int(BigEventFx.hash01(cyc * 7 + i, 61) * float(_runs.size())) % _runs.size()]
+			var r: Rect2 = run[1]
+			var p := ((run[0] as Vector2) + Vector2(r.size.x * (0.3 + 0.4 * BigEventFx.hash01(cyc, 67 + i)),
+				r.size.y * 0.22)) * _fit
+			var a := sin(PI * u)
+			var ln := BigEventFx.GLINT_LEN * (0.6 + 0.4 * a)
+			_glint.draw_set_transform(p, PI * 0.25 * u, Vector2.ONE)
+			for d: Vector2 in [Vector2(ln, 3.0), Vector2(3.0, ln)]:
+				_glint.draw_texture_rect(g, Rect2(-d, d * 2.0), false, Color(Pal.BONE, a))
+			_glint.draw_texture_rect(g, Rect2(-Vector2.ONE * 10.0, Vector2.ONE * 20.0), false, Color(Pal.BONE, a))
+			_glint.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 	func _fb_font() -> Font:
 		return ReelWinFxKit.font()
 
 	func _fb_size() -> int:
-		return 96 if _style == "big" else 48
+		return 96 if _style == "big" else (64 if _style == "white" else 48)

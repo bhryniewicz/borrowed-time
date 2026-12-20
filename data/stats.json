@@ -138,16 +138,6 @@
       "note": "M11 · M2 · perki/00 §4.2 · M10: drzewko TRIAL TIME (−2…−5%) – MachineSystem.work_ticks tylko dla rodziny trial"
     },
     {
-      "id": "machine_cooldown_s",
-      "default": 1.0,
-      "min": 0.25,
-      "max": 3,
-      "kind": "add",
-      "owner": "machine",
-      "balance": "machines.cooldown_s",
-      "note": "M11 (1 s) · M2 · drzewko COOLDOWN (M10)"
-    },
-    {
       "id": "salvage_return_pct",
       "default": 0.5,
       "min": 0,

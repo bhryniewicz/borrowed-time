@@ -209,7 +209,10 @@ static func action_cost(id: StringName) -> Dictionary:
 
 ## Glowna waluta ceny (UI: kolor ramki, chip): blood | souls | sand (tryb formula) | &"" (hub).
 static func price_currency(id: StringName) -> StringName:
-	var c := cost(id)
+	return _currency_of(cost(id))
+
+
+static func _currency_of(c: Dictionary) -> StringName:
 	if int(c["blood"]) > 0:
 		return CUR_BLOOD
 	if int(c["souls"]) > 0:
@@ -288,14 +291,18 @@ func requirements(d: MachineNodeDef) -> Array:
 ## installed | available (rura + stac: waluty >= cena, piasek > doplata) | poor (rura, brak waluty) | locked |
 ## planned (D269: rura jest, efekt zamowiony – niekupowalny).
 func state(id: StringName) -> StringName:
+	return _state_of(id, def_of(id), {})
+
+
+## state() z gotowa cena `c` (pusta = policz) – to_json liczy cene wezla raz.
+func _state_of(id: StringName, d: MachineNodeDef, c: Dictionary) -> StringName:
 	if installed.has(id):
 		return STATE_INSTALLED
-	var d := def_of(id)
 	if d == null or not reachable(d):
 		return STATE_LOCKED
 	if d.planned:
 		return STATE_PLANNED
-	return STATE_AVAILABLE if _poor_why(cost(id)) == &"" else STATE_POOR
+	return STATE_AVAILABLE if _poor_why(c if not c.is_empty() else cost(id)) == &"" else STATE_POOR
 
 
 ## Brakujaca waluta: need_blood, need_souls, need_sand (piasek musi zostac > doplata) albo &"".
@@ -518,8 +525,9 @@ func keystones() -> int:
 func to_json() -> Dictionary:
 	var nodes: Array = []
 	for d in all_defs():
-		nodes.append({"id": String(d.id), "state": String(state(d.id)), "price": price(d.id), "cost": cost(d.id),
-			"currency": String(price_currency(d.id)), "style": String(d.style), "planned": d.planned,
+		var c := cost(d.id)  # raz na wezel (snapshot co krok bota) – state, price, currency z tej samej ceny
+		nodes.append({"id": String(d.id), "state": String(_state_of(d.id, d, c)), "price": int(c["sand_s"]),
+			"cost": c, "currency": String(_currency_of(c)), "style": String(d.style), "planned": d.planned,
 			"active": active(d), "counter": counter(d)})
 	return {
 		"installed": installed.map(func(n: StringName) -> String: return String(n)),

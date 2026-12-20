@@ -17,6 +17,7 @@ const BAND_AT := {
 	&"victim_light": Vector2i(44, 93), &"victim_medium": Vector2i(26, 90), &"victim_heavy": Vector2i(23, 88),
 	&"victim_innocent": Vector2i(40, 93), &"victim_clockmaker": Vector2i(37, 86), &"victim_smith": Vector2i(27, 90),
 	&"victim_usurer": Vector2i(38, 88), &"victim_gambler": Vector2i(38, 83), &"victim_priest": Vector2i(38, 89),
+	&"victim_heretic": Vector2i(34, 90), &"victim_peddler": Vector2i(52, 92), &"victim_succubus": Vector2i(86, 92),
 }
 const BAND_AT_DEFAULT := Vector2i(34, 90)
 const VICTIM_SCALE := 3

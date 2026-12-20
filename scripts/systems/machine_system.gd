@@ -1,6 +1,7 @@
 # Maszyny na posadzce (M1–M5, M11, M12): budowa (koszt, Gniazda, miejsce), rozbiorka (zwrot Zlomu w dol), stany
-# idle -> occupied -> active -> cooldown -> idle, cykl w tickach (Run.life_time_ticks – stoi w pauzie),
-# bezczynnosc idle_pulse_after_s -> machine_idle_long. Wynik cyklu liczy ResolveSystem.
+# idle -> occupied -> active -> idle, cykl w tickach (Run.life_time_ticks – stoi w pauzie). Wynik cyklu liczy
+# ResolveSystem. Autor 19.12.2026: bez przerwy po cyklu (dawny stan cooldown, machines.cooldown_s) i bez licznika
+# bezczynnosci (idle_long / machine_idle_long) – stare zapisy: after_load mapuje cooldown -> idle.
 # M4: slot krysztalu (tier II+; tier I tylko w buildzie debug przy floor.debug_crystal_tier1), insert_crystal,
 # rozbiorka niszczy krysztal (crystal_destroyed), Kwarc w Wyroku (cycle_mult), Onyks w Pokucie (drugi cykl),
 # boosty Maszyny z EffectSystem (Szal: value ticków pracy na tick – akumulator, stoi w pauzie).
@@ -19,7 +20,8 @@ extends RefCounted
 const IDLE: StringName = &"idle"
 const OCCUPIED: StringName = &"occupied"
 const ACTIVE: StringName = &"active"
-const COOLDOWN: StringName = &"cooldown"
+## Stan usuniety 19.12.2026 – tylko mapowanie starych zapisow (after_load).
+const LEGACY_COOLDOWN: StringName = &"cooldown"
 const PLACED_BY_PLAYER: StringName = &"player"
 ## M6: pomocnik kladzie ofiare ta sama sciezka (place_from_ring) – victim_placed {by: helper}.
 const PLACED_BY_HELPER: StringName = &"helper"
@@ -46,9 +48,6 @@ class MachineInst:
 	var victims: Array = []
 	var work_total_ticks: int = 0
 	var work_left_ticks: int = 0
-	var cooldown_left_ticks: int = 0
-	var idle_ticks: int = 0
-	var idle_long: bool = false
 	var crystal: StringName = &""
 	var placed_by: StringName = &""
 	var built_tick: int = 0
@@ -82,11 +81,8 @@ class MachineInst:
 			"work_total_s": DB.balance.ticks_to_s(work_total_ticks),
 			"work_left_s": DB.balance.ticks_to_s(work_left_ticks),
 			"progress": 1.0 - float(work_left_ticks) / float(work_total_ticks) if work_total_ticks > 0 else 0.0,
-			"cooldown_left_s": DB.balance.ticks_to_s(cooldown_left_ticks),
-			"idle_s": DB.balance.ticks_to_s(idle_ticks), "idle_long": idle_long,
 			"crystal": String(crystal), "cycles": cycles, "last_loot": last_loot.duplicate(true), "free": is_free,
 			"repeating": repeating, "series_size": series_size, "victims_count": victims.size(),
-			"series_wait_left_s": DB.balance.ticks_to_s(series_wait_left_ticks) if state == &"occupied" else 0.0,
 			"doomed": doomed, "temper": temper,
 		}
 
@@ -140,17 +136,6 @@ func tick(_ticks: int = 1) -> void:
 				m.series_wait_left_ticks -= 1
 				if m.series_wait_left_ticks <= 0 and not m.victims.is_empty():
 					_start_cycle(m)
-			COOLDOWN:
-				m.cooldown_left_ticks -= 1
-				if m.cooldown_left_ticks <= 0:
-					_to_idle(m)
-			IDLE:
-				m.idle_ticks += 1
-				if not m.idle_long and m.idle_ticks >= _idle_long_ticks():
-					m.idle_long = true
-					EventBus.emit(&"machine_idle_long", {
-						"machine": m.id, "def": String(m.def_id), "idle_s": DB.balance.ticks_to_s(m.idle_ticks),
-					})
 
 
 # --- budowa ----------------------------------------------------------------------------------------------------
@@ -479,8 +464,6 @@ func place_from_ring(m: MachineInst, victim_id: int, by: StringName = PLACED_BY_
 func place_victim(m: MachineInst, v: VictimSystem.VictimInst, placed_by: StringName = PLACED_BY_PLAYER) -> void:
 	m.victims.append(v)
 	m.placed_by = placed_by
-	m.idle_ticks = 0
-	m.idle_long = false
 	if m.victims.size() < m.series_size:
 		if m.victims.size() == 1:
 			m.series_wait_total_ticks = maxi(1, DB.balance.s_to_ticks(
@@ -514,10 +497,8 @@ func _start_cycle(m: MachineInst) -> void:
 
 func to_json() -> Array:
 	var out: Array = []
-	var waiting := not Run.chute.waiting().is_empty() if Run.chute != null else false
 	for m in instances:
 		var d := m.to_json()
-		d["pull"] = m.state == IDLE and waiting
 		var def := DB.machine(m.def_id) as MachineDef
 		if def != null and def.family == &"trial":
 			d["p_survive"] = resolver.trial_chance(m, null)
@@ -547,7 +528,7 @@ func to_json() -> Array:
 func _finish_cycle(m: MachineInst) -> void:
 	var outcomes := resolver.resolve(m)
 	m.cycles += 1
-	# Onyks w Pokucie (M4): z szansa ofiary zostaja na drugi cykl (raz) – po przerwie Maszyna rusza bez nowej ofiary.
+	# Onyks w Pokucie (M4): z szansa ofiary zostaja na drugi cykl (raz) – Maszyna rusza od razu bez nowej ofiary.
 	var p_repeat := crystal_value(m, &"repeat_cycle_chance", 0.0)
 	if not m.repeating and p_repeat > 0.0 and Rng.roll(CRYSTALS_STREAM, p_repeat):
 		m.repeat_victims = m.victims.duplicate()
@@ -562,10 +543,7 @@ func _finish_cycle(m: MachineInst) -> void:
 		m.repeat_victims = []
 		dismantle(m.id, CAUSE_CURSE)
 		return
-	m.cooldown_left_ticks = _cooldown_ticks(m)
-	_set_state(m, COOLDOWN)
-	if m.cooldown_left_ticks <= 0:
-		_to_idle(m)
+	_to_idle(m)
 
 
 func _to_idle(m: MachineInst) -> void:
@@ -578,9 +556,18 @@ func _to_idle(m: MachineInst) -> void:
 		m.placed_by = PLACED_BY_CRYSTAL
 		_start_cycle(m)
 		return
-	m.idle_ticks = 0
-	m.idle_long = false
 	_set_state(m, IDLE)
+
+
+## Stary zapis zycia (przed 19.12.2026): Maszyna w przerwie po cyklu (cooldown) -> idle; Onyks z ofiarami na drugi
+## cykl rusza od razu. Pola idle_ticks / cooldown_left_ticks SaveCodec pomija sam (nie ma ich w klasie).
+func after_load() -> void:
+	for m in instances:
+		if m.state == LEGACY_COOLDOWN:
+			if m.repeat_victims.is_empty():
+				m.state = IDLE
+			else:
+				_to_idle(m)
 
 
 func _set_state(m: MachineInst, s: StringName) -> void:
@@ -591,16 +578,6 @@ func _set_state(m: MachineInst, s: StringName) -> void:
 	EventBus.emit(&"machine_state_changed", {
 		"machine": m.id, "def": String(m.def_id), "state": String(s), "prev": String(prev),
 	})
-
-
-func _cooldown_ticks(m: MachineInst) -> int:
-	var def := DB.machine(m.def_id) as MachineDef
-	var s := def.cooldown_s if def != null and def.cooldown_s >= 0.0 else effects.stat(&"machine_cooldown_s")
-	return DB.balance.s_to_ticks(s)
-
-
-func _idle_long_ticks() -> int:
-	return maxi(1, DB.balance.s_to_ticks(float(DB.balance.get_value("machines.idle_pulse_after_s", 0.0))))
 
 
 

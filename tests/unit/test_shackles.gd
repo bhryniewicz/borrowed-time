@@ -208,7 +208,7 @@ func test_helpers_disabled_flag_still_works() -> void:
 	var h: HelperSystem.HelperInst = Run.helpers.list[0]
 	var upkeep := h.upkeep_left_ticks
 	GameAPI.advance(DB.balance.s_to_ticks(5.0))
-	assert_eq(h.state, HelperSystem.WAITING)
+	assert_eq(h.state, HelperSystem.IDLE)
 	assert_eq(h.reason, HelperSystem.REASON_MUTINY)
 	assert_eq(h.upkeep_left_ticks, upkeep, "utrzymanie stoi")
 

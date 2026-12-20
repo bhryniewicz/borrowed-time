@@ -15,6 +15,7 @@ func before_each() -> void:
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true
 	Meta.reset()
+	DB.balance.override("tribute.enabled", true)  # 19.12.2026: Danina wylaczona w danych – test systemu ja wlacza
 	GameAPI.start_life({"seed": 31})
 	Run.tutorial.skip_all()
 	tr_sys = Run.tribute

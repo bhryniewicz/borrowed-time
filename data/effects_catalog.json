@@ -865,6 +865,33 @@
       "note": "Szczególny priest na miejscu Szczególnego w Chórze (P2): stat_mod recruit_cost_mult ×0 (rekrutacja FREE – D89) – data/choir_specials.json; do końca życia (ROBOCZE: Szczególny nie opuszcza Chóru) · test_choir_specials.gd"
     },
     {
+      "id": "choir_special:heretic",
+      "kind": "choir_special",
+      "params": [],
+      "status": "implemented",
+      "owner": "survivor",
+      "milestone": "M7",
+      "note": "Szczególny heretic na miejscu Szczególnego w Chórze (P2): add_blood 10 co 60 s – data/choir_specials.json; istniejący typ (20.12, autor: wartości dowolne – ROBOCZE) · test_rare_victims.gd"
+    },
+    {
+      "id": "choir_special:peddler",
+      "kind": "choir_special",
+      "params": [],
+      "status": "implemented",
+      "owner": "survivor",
+      "milestone": "M7",
+      "note": "Szczególny peddler na miejscu Szczególnego w Chórze (P2): add_souls 10 co 60 s – data/choir_specials.json; istniejący typ (20.12, autor: wartości dowolne – ROBOCZE) · test_rare_victims.gd"
+    },
+    {
+      "id": "choir_special:succubus",
+      "kind": "choir_special",
+      "params": [],
+      "status": "implemented",
+      "owner": "survivor",
+      "milestone": "M7",
+      "note": "Szczególny succubus na miejscu Szczególnego w Chórze (P2): add_blood 5 + add_souls 5 co 60 s – data/choir_specials.json; istniejące typy (20.12, autor: wartości dowolne – ROBOCZE) · test_new_specials.gd"
+    },
+    {
       "id": "add_key",
       "kind": "instant",
       "params": [

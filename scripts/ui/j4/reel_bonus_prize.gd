@@ -24,6 +24,17 @@
 # v5 (19.12.2026, makieta Ostatecznej Próby): światło mocne i BIAŁE (gęste promienie, jasny środek, iskry), zwój
 # po rozwinięciu przechylony jak kadr komiksowy (TILT_*), w środku okienko z grafiką schematu (WIN_*; grafika po id
 # schematu z data/assets.json – `schem_art_<id>`, na razie rysunek Maszyny `machine_<id>`), bez nazwy Maszyny.
+# v6 (20.12.2026, autor: „wybuch jak przy Ostatecznej Próbie, ale biały; napis cały biały, ramka czarno-biała;
+# bardziej na środku; schemat w normalnej osi; napis przy papirusie i lśniący; maszyna rysowana na papirusie jak
+# wcześniej, nie wklejony obrazek; w vibe papirusów wyboru Ocalonego”): zwój prosto (TILT_* = 0), z białego wybuchu
+# (BigEventFx.blast – klatki uderzeniowe + kolce/pierścień/odpryski, zero czerwieni) wyskakuje ze sprężyną
+# (SCROLL_POP*);
+# zwój i tytuł to jedna kompozycja na środku pola (COMP_DY), tytuł styl `white` (biały, czarno-biała ramka, przelot
+# + błyski-gwiazdki) nachodzi na dolną krawędź pergaminu; okienko usunięte – na pergaminie Maszyna rysowana tuszem
+# (`schem_ink_<id>`, duża jak postać na papirusie Ocalonego, mnożona w pergamin, rysuje się od podstawy w górę
+# z mokrym brzegiem pióra, cień tuszu pod spodem; shaders/schem_ink_reveal); światło skupione (jasny środek,
+# promienie różnej długości `big_event_rays_focus`); kratkowa mgiełka taśmy zwoju odfiltrowana przy rysowaniu
+# (shaders/scroll_dedither – taśmy animatora bez zmian).
 class_name ReelBonusPrize
 extends Node
 
@@ -109,24 +120,33 @@ const V2 := "reel_prize_v2_"
 const V2_CTRL_X := 0.35
 const V2_ARC := 220.0
 ## duże wydarzenie (schemat v5): środek tytułu (px szkicu), jego maks. szerokość, promień światła, wyjście napisów (s)
-const BIG_TITLE_POS := Vector2(738, 652)
-const BIG_TITLE_W := 820.0
-const BIG_LIGHT_R := 700.0
+const BIG_TITLE_W := 640.0
+const BIG_LIGHT_R := 820.0
 const BIG_EXIT_S := 0.2
+## v6: kompozycja zwój + tytuł na środku pola – przesunięcie w dół względem zaczepu taśm (px), tytuł względem
+## środka zwoju (nachodzi na dolną krawędź pergaminu)
+const COMP_DY := 196.0
+const BIG_TITLE_OFF := Vector2(0, 214)
+## v6: zwój wyskakuje z wybuchu (wybuch = chwila pierwszego uderzenia `impacts[0]`): skala startowa, czas (s)
+const SCROLL_POP0 := 0.35
+const SCROLL_POP_S := 0.30
+## v6: Maszyna tuszem na pergaminie (`schem_ink_<id>`): środek względem środka zwoju, wysokość (px), odsłanianie
+## (klatki taśmy rozwinięcia `ink_start` … `ink_end` przy 30 kl./s), cień tuszu (krycie, spłaszczenie), zanik przy
+## wyjściu (s)
+const INK_ID := "schem_ink_%s"
+const INK_OFF := Vector2(0, 14)
+const INK_H := 300.0
+const INK_SHADOW := Vector2(0.22, 0.16)
+const INK_OUT_S := 0.10
 ## przechył zwoju jak kadr komiksowy (v5, makieta Ostatecznej Próby; autor będzie stroił): kąt (°), ścięcie
 ## („trochę bokiem”), skrót w poziomie; narasta przy rozwijaniu (s od `open`: od, do), wraca przy wyjściu (s)
-const TILT_DEG := -8.0
-const TILT_SKEW := -0.10
-const TILT_SQUASH := 0.96
+const TILT_DEG := 0.0  # v6: prosto (autor 20.12.2026: „schemat jednak w normalnej osi”); było -8
+const TILT_SKEW := 0.0  # było -0.10
+const TILT_SQUASH := 1.0  # było 0.96
 const TILT_IN := Vector2(0.10, 0.55)
 const TILT_OUT_S := 0.25
-## okienko na grafikę schematu (kadr z ramką w środku zwoju): przesunięcie środka od środka zwoju i rozmiar (px
-## ekranu, przed przechyłem), wejście (klatka `ink_start` taśmy rozwinięcia), wbicie (s), grubości ramki (px)
-const WIN_OFF := Vector2(0, -34)
-const WIN_SIZE := Vector2(300, 226)
-const WIN_POP_S := 0.16
-const WIN_FRAME := Vector3(7, 5, 2)  # obrys ink, pas metalu ash-light, wewnętrzna linia ink
-const WIN_ART_IDS := ["schem_art_%s", "machine_%s"]  # grafika okienka po id schematu (pierwsza istniejąca)
+const INK_SHADER := preload("res://shaders/schem_ink_reveal.gdshader")
+const DEDITHER_SHADER := preload("res://shaders/scroll_dedither.gdshader")
 
 var panel: Control
 var sfx: ReelSfx
@@ -143,8 +163,10 @@ var _light_l: Control  # światło dużego wydarzenia (BigEventFx.light) – mi�
 var _big_l: Control  # napisy dużego wydarzenia (BigEventFx.text) – nad przedmiotem, pod panelem
 var _big := BigEventFx.new()
 var _big_on := false
-var _win: Node2D  # okienko z grafiką schematu (dziecko _under, Nearest – grafika Maszyny to pixel art)
-var _win_id := &""
+var _ink: Node2D  # Maszyna tuszem na pergaminie (dziecko _under, liniowo, mnożenie)
+var _ink_mat: ShaderMaterial
+var _ink_id := &""
+var _dedither: ShaderMaterial
 var _num: Label
 var _mult: Label
 var _title: Label  # napis zapasowy (tylko gdy brak taśmy title_*)
@@ -188,12 +210,17 @@ func _attach() -> void:
 		host.move_child(_over, _fly.get_index() + 1)
 		_shake_host = host
 	_big.attach(_light_l, _big_l)
-	_win = Node2D.new()
-	_win.name = "SchematicWindow"
-	_win.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_win.visible = false
-	_win.draw.connect(_draw_window)
-	_under.add_child(_win)
+	_ink = Node2D.new()
+	_ink.name = "SchematicInk"
+	_ink.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_ink.visible = false
+	_ink_mat = ShaderMaterial.new()
+	_ink_mat.shader = INK_SHADER
+	_ink.material = _ink_mat
+	_ink.draw.connect(_draw_ink)
+	_under.add_child(_ink)
+	_dedither = ShaderMaterial.new()
+	_dedither.shader = DEDITHER_SHADER
 	_title = _label(TITLE_FONT)
 	_num = _label(NUM_FONT)
 	_mult = _label(MULT_FONT)
@@ -311,17 +338,28 @@ func prepare(pr: Dictionary, names: Dictionary) -> void:
 			parts.append(str(names[str(id)]))
 	_p["text"] = " · ".join(parts)
 	_build_ids(str(pr["kind"]), ReelBonusBanner.lang_now())
-	_big_on = _v2 and _tl.has("big_hit") and BigEventFx.available()
-	_win_id = &""
+	_big_on = _v2 and _tl.has("big_hit") and BigEventFx.available() \
+		and UiAssets.has_file(StringName(BigEventFx.ID_GLYPHS % "white"))
+	_ink_id = &""
 	if _big_on:
-		# v5: bez nazwy Maszyny – grafika w okienku zwoju mówi, co zdobyto (autor 19.12.2026)
+		# v5/v6: bez nazwy Maszyny – rysunek na zwoju mówi, co zdobyto (autor 19.12.2026)
 		_big.max_w.x = BIG_TITLE_W
 		_big.rot = TILT_DEG
+		_big.title_style = "white"
+		_big.accents = {"echo": Pal.BONE, "approach": Pal.INK, "ghost": Pal.BONE_SHADE}
+		_big.sweep_every = 1.3
+		_big.sweep_k = 1.0
+		_big.glints = true
+		_big.dense_id = BigEventFx.ID_FOCUS
+		_big.rays_dense = Vector3(1.0, 4.0, 1.0)
+		_big.rays_wide = Vector3(0.35, -3.0, 0.75)
+		_big.light_a = Vector3(0.45, 1.0, 0.18)
+		_big.core_k = 0.52
+		_big.halo_k = 0.85
 		_big.set_texts(tr(str(TITLE_KEYS[str(pr["kind"])])), "")
 		for id: Variant in pr.get("ids", []):
-			for f: String in WIN_ART_IDS:
-				if _win_id == &"" and UiAssets.has_file(StringName(f % str(id))):
-					_win_id = StringName(f % str(id))
+			if _ink_id == &"" and UiAssets.has_file(StringName(INK_ID % str(id))):
+				_ink_id = StringName(INK_ID % str(id))
 	if not _v2:
 		_patch_hits()
 	_frames.request(_ids.values())
@@ -443,10 +481,13 @@ func _begin() -> void:
 	_dim_l.visible = true
 	_light_l.visible = _big_on
 	_big_l.visible = _big_on
+	_under.material = _dedither if _big_on else null
 	if _big_on:
 		_big.light_at = _pos("icon_loop")
 		_big.light_r = BIG_LIGHT_R
-		_big.title_at = _field(BIG_TITLE_POS)
+		_big.title_at = _pos("icon_loop") + BIG_TITLE_OFF
+		_big.blast_at = _pos("icon_loop")
+		_big.field = _screen_rect(_big.impact)
 
 
 func stop() -> void:
@@ -457,7 +498,7 @@ func stop() -> void:
 	if _shaking and _shake_host != null:
 		_shake_host.position = _shake_base
 		_shaking = false
-	for n: CanvasItem in [_under, _under_px, _fly, _over, _num, _mult, _title, _dim_l, _light_l, _big_l, _win]:
+	for n: CanvasItem in [_under, _under_px, _fly, _over, _num, _mult, _title, _dim_l, _light_l, _big_l, _ink]:
 		if n != null:
 			n.visible = false
 	_big.hide()
@@ -508,7 +549,7 @@ func _filt(key: String) -> CanvasItem.TextureFilter:
 func _pos(key: String) -> Vector2:
 	var pos: Variant = (UiAssets.entry(_id(key)).get("place", {}) as Dictionary).get("pos", [0, 0])
 	var a: Array = pos if pos is Array else [0, 0]
-	return _field(Vector2(float(a[0]), float(a[1])))
+	return _field(Vector2(float(a[0]), float(a[1]) + (COMP_DY if _big_on else 0.0)))
 
 
 func _field(v: Vector2) -> Vector2:
@@ -648,6 +689,12 @@ func _update_big(t: float) -> void:
 		return
 	var out := float(_tl["out"])
 	_big.update(t - float(_tl["big_hit"]), t - _rays_t0(), (t - out) / BIG_EXIT_S if t >= out else 0.0)
+	_big.update_blast(t - _blast_t())
+
+
+## v6: chwila białego wybuchu (pierwsze uderzenie osi) – z niego wyskakuje zwój.
+func _blast_t() -> float:
+	return float((_tl["impacts"] as Array)[0])
 
 
 ## Napis zapasowy (Label, `tr()`): tylko gdy brak taśmy `title_*` – skok TITLE_SLAM, na wyjściu opada i gaśnie.
@@ -724,24 +771,29 @@ func _seq(ci: CanvasItem, base: String, t0: float, t: float, al := 1.0) -> void:
 
 
 ## v2: przedmiot – wejście z głębi → [schemat: rozwinięcie + tusz Maszyny tą samą klatką] → pętla → wyjście w żeton.
+## v6 (duże wydarzenie): zwój wyskakuje z białego wybuchu (skala SCROLL_POP0 → 1 ze sprężyną), Maszyna tuszem – _ink.
 func _draw_item_v2(t: float) -> void:
-	var xf := _tilt_xf(_tilt_k(t))
+	var xf := _pop_xf(t) * _tilt_xf(_tilt_k(t))
 	_under.draw_set_transform_matrix(xf)
 	_draw_item_v2_frames(t)
 	_under.draw_set_transform_matrix(Transform2D.IDENTITY)
-	_update_window(t, xf)
+	_update_ink(t, xf)
 
 
 func _draw_item_v2_frames(t: float) -> void:
 	var t0 := float(_tl["icon"])
 	if t < t0:
 		return
+	# v6: do końca klatek uderzeniowych wybuchu zwoju nie widać – wyskakuje z wybuchu
+	if _big_on and t < _blast_t() + 2.0 * BigEventFx.BLAST_FRAME_S:
+		return
+	var tape_ink := _ids.has("ink_loop") and _ink_id == &""  # taśmy tuszu animatora – gdy brak rysunku schem_ink
 	var out := float(_tl["out"])
 	if t >= out:
 		var i := _frames.index_at(_id("icon_out"), t - out, false, true)
 		if i >= 0:
 			_blit(_under, "icon_out", _frames.frame_n(_id("icon_out"), i))
-			if _ids.has("ink_out") and _win_id == &"":
+			if tape_ink and _ids.has("ink_out"):
 				_blit(_under, "ink_out", _frames.frame_n(_id("ink_out"), i))
 		return
 	var len_in := _frames.length(_id("icon_in"))
@@ -752,17 +804,33 @@ func _draw_item_v2_frames(t: float) -> void:
 	elif _ids.has("open") and t < loop0:
 		var i := _frames.index_at(_id("open"), t - open0)
 		_blit(_under, "open", _frames.frame_n(_id("open"), i))
-		if _ids.has("ink_open") and _win_id == &"":
+		if tape_ink and _ids.has("ink_open"):
 			_blit(_under, "ink_open", _frames.frame_n(_id("ink_open"), i))
 	else:
 		_blit(_under, "icon_loop", _frames.frame(_id("icon_loop"), t - loop0, true))
-		if _ids.has("ink_loop") and _win_id == &"":
+		if tape_ink:
 			_blit(_under, "ink_loop", _frames.frame_n(_id("ink_loop"), 0))
 
 
+## v6: wyskok zwoju z wybuchu – skala wokół środka SCROLL_POP0 → 1 ze sprężyną, od końca klatek uderzeniowych.
+func _pop_xf(t: float) -> Transform2D:
+	if not _big_on or Settings.reduce_motion:
+		return Transform2D.IDENTITY
+	var b := t - _blast_t() - 2.0 * BigEventFx.BLAST_FRAME_S
+	if b < 0.0 or b >= SCROLL_POP_S:
+		return Transform2D.IDENTITY
+	var u := BigEventFx.seg(b, 0.0, SCROLL_POP_S)
+	var k := SCROLL_POP0 + (1.0 - SCROLL_POP0) * BigEventFx.back_out(u, 1.8)
+	var sp := BigEventFx.spring(b, 4.0, 9.0) * (1.0 - u)
+	var c := _pos("icon_loop")
+	return Transform2D(0.0, c) * Transform2D(0.0, Vector2(k * (1.0 + 0.10 * sp), k * (1.0 - 0.12 * sp)), 0.0,
+		Vector2.ZERO) * Transform2D(0.0, -c)
+
+
 ## Przechył zwoju 0…1: narasta przy rozwijaniu, wraca przy wyjściu („Ogranicz ruch” – od razu pełny).
+## v6: TILT_DEG/TILT_SKEW = 0 – zwój prosto (mechanizm zostaje do strojenia).
 func _tilt_k(t: float) -> float:
-	if not _big_on:
+	if not _big_on or (TILT_DEG == 0.0 and TILT_SKEW == 0.0 and TILT_SQUASH == 1.0):
 		return 0.0
 	if Settings.reduce_motion:
 		return 1.0
@@ -781,47 +849,41 @@ func _tilt_xf(k: float) -> Transform2D:
 	return Transform2D(0.0, c) * m * Transform2D(0.0, -c)
 
 
-## Okienko z grafiką schematu: wbija się od klatki `ink_start` rozwinięcia, gaśnie przy wyjściu.
-func _update_window(t: float, xf: Transform2D) -> void:
-	if _win == null:
+## v6: Maszyna tuszem – odsłania się od klatki `ink_start` do `ink_end` taśmy rozwinięcia (rysowanie od podstawy),
+## w pętli cała, przy wyjściu gaśnie w INK_OUT_S (zwój zwija się w żeton).
+func _update_ink(t: float, xf: Transform2D) -> void:
+	if _ink == null:
 		return
-	var on := _big_on and _win_id != &""
-	var t0 := float(_tl.get("open", 0.0)) + float((UiAssets.entry(_id("open")).get("events", {}) as Dictionary)
-		.get("ink_start", 10)) / 30.0
+	var on := _big_on and _ink_id != &""
+	var ev: Dictionary = UiAssets.entry(_id("open")).get("events", {})
+	var o := float(_tl.get("open", 0.0))
+	var t0 := o + float(ev.get("ink_start", 10)) / 30.0
+	var t1 := o + float(ev.get("ink_end", 21)) / 30.0
 	var out := float(_tl["out"])
-	_win.visible = on and (Settings.reduce_motion or (t >= t0 and t < out + 0.12))
-	if not _win.visible:
+	var rm := Settings.reduce_motion
+	_ink.visible = on and (rm or (t >= t0 and t < out + INK_OUT_S))
+	if not _ink.visible:
 		return
-	_win.transform = xf
-	_win.set_meta(&"pop", 1.0 if Settings.reduce_motion else clampf((t - t0) / WIN_POP_S, 0.0, 1.0))
-	_win.modulate.a = _fade() if Settings.reduce_motion else clampf(1.0 - (t - out) / 0.12, 0.0, 1.0)
-	_win.queue_redraw()
+	_ink.transform = xf
+	_ink_mat.set_shader_parameter(&"reveal", 1.0 if rm else BigEventFx.seg(t, t0, t1))
+	_ink.modulate.a = _fade() if rm else clampf(1.0 - (t - out) / INK_OUT_S, 0.0, 1.0)
+	_ink.queue_redraw()
 
 
-func _draw_window() -> void:
-	var tex := UiAssets.texture(_win_id)
-	var u := float(_win.get_meta(&"pop", 1.0))
-	var k := BigEventFx.back_out(u, 1.6) if u < 1.0 else 1.0
-	var c := _pos("icon_loop") + WIN_OFF
-	_win.draw_set_transform(c, 0.0, Vector2.ONE * maxf(0.01, 0.55 + 0.45 * k))
-	var r := Rect2(-WIN_SIZE * 0.5, WIN_SIZE)
-	var o := WIN_FRAME.x + WIN_FRAME.y + WIN_FRAME.z
-	_win.draw_rect(Rect2(r.position + Vector2(6, 8), r.size).grow(o), Color(Pal.INK, 0.45))  # cień
-	_win.draw_rect(r.grow(o), Pal.INK)
-	_win.draw_rect(r.grow(WIN_FRAME.y + WIN_FRAME.z), Pal.ASH_LIGHT)
-	var hi := r.grow(WIN_FRAME.y + WIN_FRAME.z)
-	_win.draw_rect(Rect2(hi.position, Vector2(hi.size.x, 2)), Pal.BONE_SHADE)  # blik metalu z góry
-	_win.draw_rect(Rect2(hi.position, Vector2(2, hi.size.y)), Pal.BONE_SHADE)
-	_win.draw_rect(r.grow(WIN_FRAME.z), Pal.INK)
-	_win.draw_rect(r, Pal.VOID_2)
-	if tex != null:
-		var ts := tex.get_size()
-		var f := minf((WIN_SIZE.x - 16.0) / ts.x, (WIN_SIZE.y - 16.0) / ts.y)
-		f = floorf(f * 2.0) / 2.0 if f >= 1.0 else f
-		_win.draw_texture_rect(tex, Rect2(-ts * f * 0.5, ts * f), false)
-	if u < 1.0:  # błysk wbicia
-		_win.draw_rect(r.grow(o), Color(Pal.BONE, 0.9 * (1.0 - u)))
-	_win.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+func _draw_ink() -> void:
+	var tex := UiAssets.texture(_ink_id)
+	if tex == null:
+		return
+	var ts := tex.get_size()
+	var sz := ts * (INK_H / maxf(1.0, ts.y))
+	var c := _pos("icon_loop") + INK_OFF
+	# cień tuszu pod podstawą (rozmyta plama mnożona – jak postać stojąca na papirusie Ocalonego)
+	var g := UiAssets.texture(BigEventFx.ID_GLOW) if UiAssets.has_file(BigEventFx.ID_GLOW) else null
+	if g != null:
+		var sh := Vector2(sz.x * 0.62, sz.x * INK_SHADOW.y)
+		_ink.draw_texture_rect(g, Rect2(c + Vector2(0, sz.y * 0.47) - sh, sh * 2.0), false,
+			Color(Pal.INK, INK_SHADOW.x))
+	_ink.draw_texture_rect(tex, Rect2(c - sz * 0.5, sz), false)
 
 
 ## Napis: wejście → pętla (jackpot: pulsy `bump`, po każdym pętla od kl. 0) → topnienie.
@@ -942,10 +1004,10 @@ func _draw_static() -> void:
 			_blit(_under, "static", UiAssets.texture(_id("static")), al)
 		else:
 			_blit(_under, "icon_loop", _frames.frame_n(_id("icon_loop"), 0), al)
-		if _ids.has("ink_loop") and _win_id == &"":
+		if _ids.has("ink_loop") and _ink_id == &"":
 			_blit(_under, "ink_loop", _frames.frame_n(_id("ink_loop"), 0), al)
 		_under.draw_set_transform_matrix(Transform2D.IDENTITY)
-		_update_window(0.0, xf)
+		_update_ink(0.0, xf)
 		return
 	for key: String in ["plate_loop", "ring_loop", "icon_loop"]:
 		if _ids.has(key):
@@ -961,7 +1023,7 @@ func _draw_over() -> void:
 	if fa >= 0.0 and _a - _real(_tl, float(fl[0])) < FLASH_OUT_S:
 		_over.draw_rect(_screen_rect(), Color(Pal.BONE, float(fl[1]) * (1.0 - (_a - _real(_tl, float(fl[0])))
 			/ FLASH_OUT_S)))
-	for imp: Variant in _tl["impacts"]:
+	for imp: Variant in ([] if _big_on else _tl["impacts"]):  # v6: zamiast taśmy uderzenia – biały wybuch BigEventFx
 		var a := t - float(imp)
 		if a < 0.0:
 			continue

@@ -18,6 +18,7 @@ const EVENTS: Array[StringName] = [
 	&"effect_added", &"effect_removed", &"upgrade_installed", &"alembic_started", &"alembic_inserted",
 	&"alembic_ready", &"alembic_collected", &"cauldron_bought", &"survivor_appeared", &"survivor_decided",
 	&"survivor_auto_routed", &"survivor_to_threshold", &"reels_survivor_picked", &"settings_changed",
+	&"schematics_seen",
 ]
 
 

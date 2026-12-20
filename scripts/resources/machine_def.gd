@@ -32,8 +32,6 @@ const RULES: Array[StringName] = [&"wheel_streak", &"cage_slow", &"breath_surviv
 @export var cost_crystal_any: int = 0
 ## Czas pracy od wejscia ofiary do wyniku (M11). ROBOCZE.
 @export var work_time_s: float = 5.0
-## Przerwa po cyklu; < 0 = stat machine_cooldown_s (balance machines.cooldown_s, M11: 1 s).
-@export var cooldown_s: float = -1.0
 @export_range(0, 1) var crystal_slots: int = 0
 ## Tagi M10: series (tier I – brak).
 @export var tags: Array[StringName] = []

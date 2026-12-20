@@ -30,6 +30,7 @@ const WOUND_OUT_S := 0.45
 const ENV_IN := Vector2(-0.02, 0.12)
 const ENV_OUT_S := 0.3
 const CELL_STEP_S := 0.05  # pola bez linii (pieczęcie): trafienia po kolei
+const ENTRY_STEP_S := 0.12  # wejście w bonus: kolejne linie od zatrzymania bębnów
 const SHAKE_LAST := [7.0, 0.25]
 const SMOKE_N := 6
 const ID_GLOW := &"reel_winfx_fx_cellglow"
@@ -45,7 +46,7 @@ var grid: ReelGrid
 var _play: ReelPlay
 var _t := 0.0
 var _lines: Array[Dictionary] = []  # {sh, strong, a, b, hits, slash, masks, t_last}
-var _cells: Dictionary = {}  # pole → {t, sym, strong}
+var _cells: Dictionary = {}  # pole → {ts: [chwile trafień], sym, strong}
 var _fired: Dictionary = {}
 var _masks: Dictionary = {}  # pole → [pęknięcie, żar] (czaszka)
 var _layers: Dictionary = {}  # warstwy wspólne: glow, frame, smoke
@@ -72,6 +73,15 @@ static func line_count(p: Dictionary) -> int:
 static func owns(p: ReelPlay) -> bool:
 	return WIN_FX_V2 and p != null and p.has_wins() and not p.big_shot \
 		and str(p.payload.get("mode", "normal")) != "bonus"
+
+
+## Pociągnięcie, którego trafione pola grają pokaz symboli: jak `owns` oraz wejście w bonus (ReelPlay.bonus_entry –
+## każdy spin z 2+ liniami; autor 19.12.2026: „nie animuje każdej wygranej linii”). Przy wejściu w bonus pola grają
+## od zatrzymania bębnów (big_s) linia po linii co ENTRY_STEP_S, aż do wybuchu – resztę (okrzyk, kwota) robi
+## ReelBigShot, dlatego `owns` (okrzyk, pole kwoty, ReelGrid) zostaje bez zmian.
+static func animates(p: ReelPlay) -> bool:
+	return owns(p) or (WIN_FX_V2 and p != null and p.has_wins() and p.bonus_entry
+		and str(p.payload.get("mode", "normal")) != "bonus")
 
 
 func _init() -> void:
@@ -183,8 +193,8 @@ func _build(p: ReelPlay) -> void:
 		var strong := p.board_big or (k < plan.size() and int(plan[k]["lvl"]) >= 3)
 		var lv := 1 if strong else 0
 		var cells: Array = sh["cells"]
-		var d := {"sh": sh, "strong": strong, "hits": [], "slash": null}
-		var t0 := float(sh["t0"])
+		var t0 := p.big_s + ENTRY_STEP_S * k if p.bonus_entry else float(sh["t0"])
+		var d := {"sh": sh, "strong": strong, "hits": [], "slash": null, "t0": t0}
 		if int(sh["line"]) >= 0 and cells.size() >= 2:
 			var c0 := grid.cell_center(int(cells[0]))
 			var c1 := grid.cell_center(int(cells[cells.size() - 1]))
@@ -211,9 +221,12 @@ func _build(p: ReelPlay) -> void:
 		_lines.append(d)
 		for i in cells.size():
 			var th: float = d["hits"][i]
-			var prev: Dictionary = _cells.get(int(cells[i]), {})
-			if prev.is_empty() or float(prev["t"]) < th:
-				_cells[int(cells[i])] = {"t": th, "sym": str(sh["sym"]), "strong": strong}
+			# pole wspólne kilku linii (np. środek: wiersz + ukos) gra pokaz przy KAŻDEJ swojej linii
+			var cs: Dictionary = _cells.get(int(cells[i]), {"ts": [], "sym": str(sh["sym"]), "strong": false})
+			(cs["ts"] as Array).append(th)
+			(cs["ts"] as Array).sort()
+			cs["strong"] = bool(cs["strong"]) or strong
+			_cells[int(cells[i])] = cs
 		if strong and not Settings.reduce_motion and Settings.screen_shake:
 			impact.emit(float(d["t_last"]), SHAKE_LAST[0], SHAKE_LAST[1])
 	_place_clips()
@@ -249,7 +262,7 @@ func _line_cracks(cells: Array, a: Vector2, b: Vector2, dir: Vector2) -> Array:
 
 func _process(_delta: float) -> void:
 	var p := grid.play() if grid != null else null
-	if not owns(p):
+	if not animates(p):
 		if _play != null:
 			_clear()
 		return
@@ -267,12 +280,12 @@ func _process(_delta: float) -> void:
 func _env() -> float:
 	if _play == null or _lines.is_empty():
 		return 0.0
-	var t0 := float(_lines[0]["sh"]["t0"])
+	var t0 := float(_lines[0]["t0"])
 	return K.seg(_t, t0 + ENV_IN.x, t0 + ENV_IN.y) * (1.0 - K.seg(_t, _play.end_s - ENV_OUT_S, _play.end_s))
 
 
 func _tick_line(d: Dictionary, env: float, rm: bool) -> void:
-	var t0 := float(d["sh"]["t0"])
+	var t0 := float(d["t0"])
 	var lv := 1 if d["strong"] else 0
 	var dr := DRAW_S[lv]
 	var fade := 1.0 - K.seg(_t, _play.end_s - WOUND_OUT_S, _play.end_s)
@@ -331,14 +344,14 @@ func _line_sparks(d: Dictionary, head: float, lv: int) -> void:
 func _tick_cells(rm: bool) -> void:
 	for cell: int in _cells:
 		var cs: Dictionary = _cells[cell]
-		var a := _t - float(cs["t"])
+		var a := _t - _hit_t(cs)
 		if a < 0.0:
 			continue
 		var sym := str(cs["sym"])
 		var c := grid.cell_center(cell)
 		if not rm and ReelWinFxSym.has_parts(sym):
 			for bu: Dictionary in ReelWinFxSym.bursts(sym, bool(cs["strong"])):
-				if a >= float(bu["at"]) and _once("sym_%d_%s_%s" % [cell, bu["kind"], bu["at"]]):
+				if a >= float(bu["at"]) and _once("sym_%d_%s_%s_%s" % [cell, bu["kind"], bu["at"], _hit_t(cs)]):
 					var cp := _cell_fx[cell]["parts"] as ReelWinFxParts  # współrzędne okna pola
 					cp.burst(bu["kind"], c - grid.cell_rect(cell).position + (bu["off"] as Vector2), int(bu["n"]),
 						bu["dir"], float(bu["spread"]), bu["vel"], bu["life"], bu["size"], bu["box"])
@@ -373,6 +386,16 @@ func _skull_crack(cell: int, c: Vector2, a: float, big: bool, rm: bool) -> void:
 	(ms[1] as ReelWinFxMask).alpha = env * float(st.get("crack_ember", 0.0))
 
 
+## Ostatnie trafienie pola do chwili `_t` (przed pierwszym – pierwsze).
+func _hit_t(cs: Dictionary) -> float:
+	var ts: Array = cs["ts"]
+	var out := float(ts[0])
+	for x: Variant in ts:
+		if float(x) <= _t:
+			out = float(x)
+	return out
+
+
 func _once(key: String) -> bool:
 	if _fired.has(key):
 		return false
@@ -397,7 +420,7 @@ func _draw_layer(n: String, l: Control) -> void:
 		return
 	for cell: int in _cells:
 		var cs: Dictionary = _cells[cell]
-		var a := _t - float(cs["t"])
+		var a := _t - _hit_t(cs)
 		if a < 0.0:
 			continue
 		var st := ReelWinFxSym.state(str(cs["sym"]), a, bool(cs["strong"]), rm)
@@ -417,7 +440,7 @@ func _draw_cell_layer(n: String, l: Control, cell: int) -> void:
 		return
 	var rm := Settings.reduce_motion
 	var cs: Dictionary = _cells[cell]
-	var a := _t - float(cs["t"])
+	var a := _t - _hit_t(cs)
 	var sym := str(cs["sym"])
 	var c := grid.cell_center(cell)
 	if n == "sym":

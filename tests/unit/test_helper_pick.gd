@@ -1,6 +1,6 @@
 extends GutTest
 # Wybor ofiary przez pomocnika (D205 – Z03, mechaniki/07 §2.4): DOWOLNA zwykla (nie rzadka), waluta zgodna z rodzina
-# Maszyny, bez wyboru „najlepszej” (najstarsza, potem nizszy pierscien), WAITING gdy brak; helpers.fetch_s 0 (Q50,
+# Maszyny, bez wyboru „najlepszej” (najstarsza, potem nizszy pierscien), idle+no_match gdy brak; fetch_s 0 (Q50,
 # ROBOCZE) – ofiara wchodzi w tym samym ticku, Maszyna rusza bez przestoju; fetch_s > 0 (--override) – droga,
 # pierwszenstwo gracza, rezerwacja; ta sama sciezka co gracz (by: helper). Test 10 min: Maszyna z pomocnikiem nie
 # stoi pusta, gdy przy pierscieniu jest zwykla ofiara.
@@ -18,7 +18,7 @@ func before_each() -> void:
 	GameAPI.sim_mode = true
 	Meta.reset()
 	GameAPI.start_life({"seed": 65})
-	rec = Recorder.new(["victim_placed", "helper_fetching", "helper_fetch_failed", "helper_waiting"])
+	rec = Recorder.new(["victim_placed", "helper_fetching", "helper_fetch_failed", "helper_state_changed"])
 	Run.machines.dismantle(Run.machines.instances[0].id)
 	cage = Run.machines.build(&"sand_cage", true)
 	kat = Run.helpers.add(&"executioner", HelperSystem.ORIGIN_HIRE)
@@ -85,9 +85,10 @@ func test_never_rare() -> void:
 func test_waits_when_none() -> void:
 	_ring(0, &"innocent")
 	GameAPI.advance(1)
-	assert_eq(kat.state, HelperSystem.WAITING)
+	assert_eq(kat.state, HelperSystem.IDLE, "autor 19.12.2026: bez stanu waiting – idle + reason")
 	assert_eq(kat.reason, HelperSystem.REASON_NO_MATCH)
-	assert_eq(rec.call(&"of", "helper_waiting")[0]["reason"], "no_match")
+	var ch: Array = rec.call(&"of", "helper_state_changed")
+	assert_eq(ch[ch.size() - 1]["reason"], "no_match")
 
 
 func test_immediate_place_same_tick() -> void:
@@ -156,7 +157,7 @@ func test_two_helpers_do_not_share_victim() -> void:
 	_ring(0, &"heavy")
 	GameAPI.advance(1)
 	assert_eq(rec.call(&"count", "helper_fetching"), 1, "rezerwacja – drugi czeka")
-	assert_eq(kat2.state, HelperSystem.WAITING)
+	assert_eq(kat2.state, HelperSystem.IDLE)
 
 
 func test_two_helpers_immediate_take_different_victims() -> void:

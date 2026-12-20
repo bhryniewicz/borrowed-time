@@ -593,7 +593,7 @@ func _make_room(st: Dictionary, below_tier: int) -> void:
 	var best: Dictionary = {}
 	for m: Variant in st.get("machines", []):
 		var md: Dictionary = m
-		if int(md.get("tier", 1)) >= below_tier or not str(md.get("state", "")) in ["idle", "cooldown"]:
+		if int(md.get("tier", 1)) >= below_tier or str(md.get("state", "")) != "idle":
 			continue
 		if best.is_empty() or int(md["tier"]) < int(best["tier"]) or (int(md["tier"]) == int(best["tier"])
 				and bool(md.get("free", false)) and not bool(best.get("free", false))):

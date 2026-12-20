@@ -259,10 +259,6 @@ func free_rings() -> int:
 	return rings.count(null)
 
 
-func next_wave_s() -> float:
-	return DB.balance.ticks_to_s(maxi(0, wave_left_ticks))
-
-
 ## M8 Wezwij Ciezkiego/Niewinnego: nastepna ofiara z Zsypu ma ten Ciezar (FIFO) -> victim_summoned.
 func summon(weight_id: StringName, value_mult: float, source: StringName) -> bool:
 	if DB.get_def(&"victims", weight_id) == null:
@@ -319,7 +315,7 @@ func to_json() -> Dictionary:
 		shares[String(k)] = float(table[k])
 	return {
 		"rings": r, "lost": lost_last_wave, "lost_total": lost_total, "free_rings": free_rings(),
-		"wave_left_s": next_wave_s(), "wave_interval_s": DB.balance.ticks_to_s(interval_ticks()),
+		"wave_interval_s": DB.balance.ticks_to_s(interval_ticks()),
 		"wave_size": wave_size(), "waves": waves, "progress_mult": victims.progress_mult(),
 		"dragnet_every": int(effects.stat(&"wave_size_every_nth")), "next_wave_size": wave_size_for(waves + 1),
 		"wave_extra_pct": wave_extra_pct() * VictimSystem.PCT,

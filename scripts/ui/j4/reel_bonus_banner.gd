@@ -40,11 +40,11 @@ const SWEEP_AT := 1.42  # przelot światła po napisie: od SWEEP_AT co SWEEP_EVE
 const SWEEP_EVERY := 2.0
 const SWEEP_S := 0.30
 ## punkty względem C (README v6): spoczynek karty, start lotu i punkt kontrolny krzywej, napisy, tabliczka
-const CARD_OFF := Vector2(0, -90)  # środek kadru (v7: kadr komiksowy; karta v6 była na −174)
+const CARD_OFF := Vector2(7, -95)  # środek wnętrza kadru względem C (v7, makieta; karta v6 była na (0, −174))
 const FALL_FROM := Vector2(560, -690)
 const FALL_CTRL := Vector2(380, -410)
-const SMALL_OFF := Vector2(0, 87)  # v7: napis nachodzi na dół kadru (makieta autora 19.12.2026)
-const BIG_OFF := Vector2(0, 227)
+const SMALL_OFF := Vector2(0, 102)  # v7: napis nachodzi na dół kadru (makieta autora 19.12.2026)
+const BIG_OFF := Vector2(0, 217)
 const CRACK_OFF := Vector2(0, -60)
 const TITLE_ROT := -5.0
 const CHAIN_END := Vector2(175, 215)  # końce łańcuchów w układzie karty (± narożniki)
@@ -64,17 +64,23 @@ const BLAST_LEN := Vector2(720, 430)
 const BLAST_HW := Vector2(34, 22)
 const BLAST_RING := Vector3(180, 740, 0.42)  # promień od, do, spłaszczenie
 const BLAST_CHIPS := 36
-## v7 „kadr komiksowy” (makieta autora 19.12.2026): zamiast pionowej karty XIII poziomy kadr – ilustracja po id
-## PANEL_ID (dowolny rozmiar, na ekranie ok. 600 × 354 przez display_scale) w stalowej, popękanej ramie rysowanej kodem,
-## przechył PANEL_ROT i lekka perspektywa „bokiem” (PANEL_SKEW); bez tabliczki „CIĄGNIJ WAJCHĘ”. Brak ilustracji →
-## dawna karta v6. Światło zza kadru (LIGHT_*): gęste promienie, jasny środek, wyładowania przy ramie, dym pod napisem.
+## v7 „kadr komiksowy” (makieta autora 19.12.2026, układ 1:1): zamiast pionowej karty XIII poziomy kadr – rama
+## PANEL_FRAME_ID (stal z makiety, alfa) rozpięta na czworokącie PANEL_QUAD (przechył i perspektywa z makiety), w jej
+## prostokąt `inner` (manifest) wpada ilustracja PANEL_ID (dowolny rozmiar, proporcje ok. 1,69:1); bez tabliczki
+## „CIĄGNIJ WAJCHĘ”. Brak ilustracji → dawna karta v6. Światło zza kadru (LIGHT_*): gęste promienie, jasny środek,
+## wyładowania przy ramie, dym pod napisem.
 const PANEL_ID := &"reels_bonus_panel_trial"
-const PANEL_ROT := -6.0
-const PANEL_SKEW := -0.06
-const FRAME_W := 22.0
-const LIGHT_RAYS := 96
-const LIGHT_LEN := Vector2(420, 900)
-const LIGHT_BOLTS := 7
+const PANEL_FRAME_ID := &"reels_bonus_panel_frame"
+## narożniki płótna ramy (LG, PG, PD, LD) w px ekranu względem C – zmierzone w makiecie (homografia ×1,4286)
+const PANEL_QUAD: Array[Vector2] = [Vector2(-294.0, -256.5), Vector2(347.4, -336.4), Vector2(314.2, 71.7),
+	Vector2(-337.1, 141.8)]
+const PANEL_ROT := 0.0  # przechył i perspektywa są w PANEL_QUAD
+const PANEL_SKEW := 0.0
+const PANEL_GRID := 8  # siatka odwzorowania tekstury na czworokąt (dwuliniowo)
+const LIGHT_RAYS := 72
+const LIGHT_LEN := Vector2(110, 400)  # długość promienia ponad krawędź kadru (zasięg ≈ 1,3–1,5 kadru)
+const LIGHT_DOWN := 0.45  # promienie w dół krótsze – dół ekranu (dymek demona, pasek kart) zostaje ciemny
+const LIGHT_BOLTS := 3
 ## przyciemnienie pola gry pod kartą (autor 19.12.2026: „przygaszony ekran z tyłu, czarne opacity jak przy schemacie”)
 ## – te same wartości co nagroda bonusu (ReelBonusPrize: `dim` 0,60 `void-deep` na polu gry na lewo od automatu
 ## + winieta schodkowa VIG_STEPS × VIG_W, alfa VIG_A); wchodzi ze startem komunikatu (wybuch 2), schodzi z jego wyjściem
@@ -97,6 +103,8 @@ var _root: Control
 var _dim_layer: Control
 var _panel_tex: Texture2D  # ilustracja kadru (null – karta v6)
 var _panel_ds := 1.0
+var _frame_tex: Texture2D
+var _frame_inner := Rect2(0, 0, 1, 1)  # prostokąt wnętrza w UV płótna ramy
 var _layers: Array[CanvasItem] = []
 var _card: Node2D
 var _title: Node2D
@@ -231,9 +239,36 @@ func time() -> float:
 ## Obrys kadru (z ramą) / karty w spoczynku we współrzędnych płótna – sylwetka w klatkach uderzeniowych wybuchu 2
 ## (ReelBigShot).
 func card_quad_canvas() -> PackedVector2Array:
-	var hs := _half_size() + (Vector2(FRAME_W, FRAME_W) if _panel_tex != null else Vector2.ZERO)
 	var xf := get_global_transform_with_canvas() * _rest_xf()
+	if _panel_tex != null:
+		return PackedVector2Array([xf * _qp(0, 0), xf * _qp(1, 0), xf * _qp(1, 1), xf * _qp(0, 1)])
+	var hs := _half_size()
 	return PackedVector2Array([xf * Vector2(-hs.x, -hs.y), xf * Vector2(hs.x, -hs.y), xf * hs, xf * Vector2(-hs.x, hs.y)])
+
+
+## Punkt płótna ramy (u, v ∈ 0…1) w układzie kadru (środek wnętrza = 0) – dwuliniowo na PANEL_QUAD.
+func _qp(u: float, v: float) -> Vector2:
+	var top := PANEL_QUAD[0].lerp(PANEL_QUAD[1], u)
+	var bot := PANEL_QUAD[3].lerp(PANEL_QUAD[2], u)
+	return top.lerp(bot, v) - CARD_OFF
+
+
+## Tekstura rozpięta na fragmencie płótna `r` (UV płótna) siatką PANEL_GRID × PANEL_GRID.
+func _draw_quad_tex(ci: CanvasItem, tex: Texture2D, r: Rect2, mod := Color.WHITE) -> void:
+	var n := PANEL_GRID
+	for i in n:
+		for j in n:
+			var u0 := r.position.x + r.size.x * float(i) / n
+			var u1 := r.position.x + r.size.x * float(i + 1) / n
+			var v0 := r.position.y + r.size.y * float(j) / n
+			var v1 := r.position.y + r.size.y * float(j + 1) / n
+			var tu0 := float(i) / n
+			var tu1 := float(i + 1) / n
+			var tv0 := float(j) / n
+			var tv1 := float(j + 1) / n
+			ci.draw_polygon(PackedVector2Array([_qp(u0, v0), _qp(u1, v0), _qp(u1, v1), _qp(u0, v1)]),
+					PackedColorArray([mod, mod, mod, mod]),
+					PackedVector2Array([Vector2(tu0, tv0), Vector2(tu1, tv0), Vector2(tu1, tv1), Vector2(tu0, tv1)]), tex)
 
 
 ## Połowa rozmiaru ilustracji kadru (albo karty v6) na ekranie.
@@ -361,6 +396,15 @@ func _load_parts() -> void:
 	_font = load("res://assets/fonts/silkscreen.tres") as Font
 	_panel_tex = UiAssets.texture(PANEL_ID) if UiAssets.has_file(PANEL_ID) else null
 	_panel_ds = UiAssets.display_scale(PANEL_ID)
+	_frame_tex = UiAssets.texture(PANEL_FRAME_ID) if UiAssets.has_file(PANEL_FRAME_ID) else null
+	var fi: Variant = UiAssets.entry(PANEL_FRAME_ID).get("inner", null)
+	if _frame_tex != null and fi is Array and (fi as Array).size() == 4:
+		var fs := _frame_tex.get_size()
+		_frame_inner = Rect2(float(fi[0]) / fs.x, float(fi[1]) / fs.y, (float(fi[2]) - float(fi[0])) / fs.x,
+				(float(fi[3]) - float(fi[1])) / fs.y)
+	else:
+		var m := Vector2(26.0 / 642.0, 26.0 / 402.0)
+		_frame_inner = Rect2(m, Vector2.ONE - m * 2.0)
 	_card.texture_filter = UiAssets.texture_filter(PANEL_ID) if _panel_tex != null \
 		else CanvasItem.TEXTURE_FILTER_PARENT_NODE
 
@@ -472,47 +516,32 @@ func _draw_card(ci: CanvasItem) -> void:
 ## Kadr komiksowy w układzie kadru (środek = 0): cień, stalowa rama z fazą i narożnikami z nitami, ilustracja,
 ## pęknięcia szkła. Barwy ramy z `Pal`.
 func _draw_panel(ci: CanvasItem) -> void:
-	var hs := _half_size()
-	var fw := FRAME_W
-	var outer := Rect2(-hs - Vector2(fw, fw), (hs + Vector2(fw, fw)) * 2.0)
-	ci.draw_rect(Rect2(outer.position + Vector2(12, 14), outer.size), Color(Pal.INK, 0.55))
-	ci.draw_rect(outer.grow(4.0), Pal.INK)
-	ci.draw_rect(outer, Pal.ASH_LIGHT)
-	ci.draw_rect(Rect2(outer.position, Vector2(outer.size.x, 5)), Pal.BONE_SHADE)
-	ci.draw_rect(Rect2(outer.position, Vector2(5, outer.size.y)), Color(Pal.BONE_SHADE, 0.8))
-	ci.draw_rect(Rect2(outer.position.x, outer.end.y - 6, outer.size.x, 6), Pal.IRON_SHADOW)
-	ci.draw_rect(Rect2(outer.end.x - 6, outer.position.y, 6, outer.size.y), Pal.IRON_SHADOW)
-	var inner := Rect2(-hs, hs * 2.0)
-	ci.draw_rect(inner.grow(5.0), Pal.FLESH_DARK)
-	ci.draw_rect(inner.grow(3.0), Pal.INK)
-	ci.draw_texture_rect(_panel_tex, inner, false)
-	# narożniki: płyty L z nitami
-	for sx: float in [-1.0, 1.0]:
-		for sy: float in [-1.0, 1.0]:
-			var cn := Vector2(sx * (hs.x + fw * 0.5), sy * (hs.y + fw * 0.5))
-			var arm := 44.0
-			var w := fw + 10.0
-			var r1 := Rect2(Vector2(minf(cn.x, cn.x - sx * arm), cn.y - w * 0.5), Vector2(arm, w)).expand(
-					cn + Vector2(sx * w * 0.5, sy * w * 0.5))
-			var r2 := Rect2(Vector2(cn.x - w * 0.5, minf(cn.y, cn.y - sy * arm)), Vector2(w, arm)).expand(
-					cn + Vector2(sx * w * 0.5, sy * w * 0.5))
-			for rr: Rect2 in [r1, r2]:
-				ci.draw_rect(rr.grow(3.0), Pal.INK)
-				ci.draw_rect(rr, Pal.PANEL)
-				ci.draw_rect(Rect2(rr.position, Vector2(rr.size.x, 3)), Pal.BONE_SHADE)
-			for k: float in [0.25, 0.75]:
-				ci.draw_rect(Rect2(cn + Vector2(-sx * arm * k, 0) - Vector2(3, 3), Vector2(6, 6)), Pal.BONE_SHADE)
-				ci.draw_rect(Rect2(cn + Vector2(0, -sy * arm * k) - Vector2(3, 3), Vector2(6, 6)), Pal.BONE_SHADE)
-	# pęknięcia szkła (stałe, z hasza) – prawy górny i lewy dolny róg
-	for j in 2:
-		var o := Vector2(hs.x - 30.0, -hs.y + 10.0) if j == 0 else Vector2(-hs.x + 24.0, hs.y - 60.0)
-		var pts := PackedVector2Array([o])
-		var p := o
-		for i in 6:
-			p += Vector2((_hf(j * 31 + i) - (0.8 if j == 0 else 0.2)) * 38.0, 22.0 + _hf(j * 31 + i + 9) * 16.0)
-			pts.append(p)
-		ci.draw_polyline(pts, Color(Pal.INK, 0.7), 4.0)
-		ci.draw_polyline(pts, Color(Pal.BONE_SHADE, 0.55), 2.0)
+	# cień pod kadrem, ilustracja we wnętrzu, rama (alfa) na całym płótnie
+	var sh := PackedVector2Array()
+	for q: Vector2 in [_qp(0, 0), _qp(1, 0), _qp(1, 1), _qp(0, 1)]:
+		sh.append(q + Vector2(12, 14))
+	ci.draw_colored_polygon(sh, Color(Pal.INK, 0.5))
+	if _frame_tex == null:
+		ci.draw_colored_polygon(PackedVector2Array([_qp(0, 0), _qp(1, 0), _qp(1, 1), _qp(0, 1)]), Pal.ASH_LIGHT)
+	var ins := _frame_inner.grow(-0.002)
+	var pi := Rect2(ins.position, ins.size)
+	_draw_quad_tex_sub(ci, _panel_tex, pi)
+	if _frame_tex != null:
+		_draw_quad_tex(ci, _frame_tex, Rect2(0, 0, 1, 1))
+
+
+## Ilustracja (cała tekstura) we fragmencie `r` płótna ramy.
+func _draw_quad_tex_sub(ci: CanvasItem, tex: Texture2D, r: Rect2) -> void:
+	var n := PANEL_GRID
+	for i in n:
+		for j in n:
+			var a := Vector2(float(i) / n, float(j) / n)
+			var b := Vector2(float(i + 1) / n, float(j + 1) / n)
+			var pa := r.position + r.size * a
+			var pb := r.position + r.size * b
+			ci.draw_polygon(PackedVector2Array([_qp(pa.x, pa.y), _qp(pb.x, pa.y), _qp(pb.x, pb.y), _qp(pa.x, pb.y)]),
+					PackedColorArray([Color.WHITE, Color.WHITE, Color.WHITE, Color.WHITE]),
+					PackedVector2Array([a, Vector2(b.x, a.y), b, Vector2(a.x, b.y)]), tex)
 
 
 ## Czerwień zza krawędzi (napięcie, potem awers) i żar oczu – w układzie karty, addytywnie.
@@ -680,8 +709,10 @@ func _draw_back(ci: CanvasItem) -> void:
 	_smoke(ci, c + Vector2(0, 50), Vector2(960, 600), Color(Pal.VOID_DEEP, 0.7 * dk), Vector2(-30, -12))
 	if _panel_tex != null:  # czerwony dym pod napisem (v7)
 		var sk := dk * _seg(t, T_BREAK, T_BREAK + 0.3) * _live()
-		_smoke(ci, c + BIG_OFF + Vector2(0, 40), Vector2(1100, 420), Color(Pal.BLOOD, 0.55 * sk), Vector2(-36, -10))
-		_smoke(ci, c + BIG_OFF + Vector2(-60, 90), Vector2(900, 300), Color(Pal.SCAB, 0.6 * sk), Vector2(28, -8))
+		_glow(ci, c + BIG_OFF + Vector2(0, 20), Vector2(620, 220), Color(Pal.SCAB, 0.7 * sk))
+		_smoke(ci, c + BIG_OFF + Vector2(0, 30), Vector2(1000, 380), Color(Pal.BLOOD, 0.95 * sk), Vector2(-36, -10))
+		_smoke(ci, c + BIG_OFF + Vector2(-60, 80), Vector2(820, 280), Color(Pal.BLOOD, 0.8 * sk), Vector2(28, -8))
+		_smoke(ci, c + SMALL_OFF + Vector2(80, 0), Vector2(760, 260), Color(Pal.SCAB, 0.8 * sk), Vector2(-20, -14))
 	var k1 := 0.55 * (_seg(t, 0.08, 0.2) - _seg(t, 0.42, 0.52))
 	_speed_lines(ci, cc, t, 46, Vector2(330, 900), Color(Pal.BONE_SHADE, k1), 1, Vector2(1, 3))
 	var k2 := 0.8 * (_seg(t, T_BREAK, T_BREAK + 0.02) - _seg(t, T_BREAK + 0.12, T_BREAK + 0.3))
@@ -739,42 +770,48 @@ func _draw_blast(ci: CanvasItem, cc: Vector2, t: float) -> void:
 ## Światło zza kadru v7 (warstwa addytywna): gęste promienie `alarm`/`blood` obracające się powoli, jasny środek,
 ## wyładowania przy krawędziach ramy (co 3 klatki nowe). `k` – siła (wejście/wyjście promieni).
 func _draw_light(ci: CanvasItem, cc: Vector2, t: float, k: float) -> void:
-	_glow(ci, cc, Vector2(900, 700) * k, Color(Pal.BLOOD, 0.55))
-	_glow(ci, cc, Vector2(560, 420) * k, Color(Pal.ALARM, 0.55))
-	_glow(ci, cc, Vector2(260, 200) * k, Color(Pal.BONE, 0.35))
-	var spin := t * 0.06
+	var puls := 0.92 + 0.08 * sin(t * 5.3)
+	_glow(ci, cc, Vector2(980, 700) * k, Color(Pal.BLOOD, 0.5))
+	_glow(ci, cc, Vector2(760, 520) * k, Color(Pal.ALARM, 0.6 * puls))
+	_glow(ci, cc, Vector2(520, 360) * k, Color(Pal.ALARM, 0.75 * puls))
+	_glow(ci, cc, Vector2(400, 260) * k, Color(Pal.ALARM, 0.6 * puls))
+	_glow(ci, cc, Vector2(330, 210) * k, Color(Pal.BONE, 0.55 * puls))
+	var spin := t * 0.05
 	for i in LIGHT_RAYS:
-		var a := (float(i) + 0.7 * _hf(i * 7 + 1)) / LIGHT_RAYS * TAU + spin * (1.0 if i % 2 else -0.6)
-		var ln := lerpf(LIGHT_LEN.x, LIGHT_LEN.y, _hf(i * 7 + 2)) * k
-		var w := lerpf(0.010, 0.032, _hf(i * 7 + 3))
-		var fl := 0.75 + 0.25 * sin(t * (2.0 + 3.0 * _hf(i * 7 + 4)) + float(i))
-		var col := Color(Pal.ALARM if i % 4 else Pal.BONE_SHADE, (0.75 if i % 4 else 0.40) * fl)
-		ci.draw_polygon(PackedVector2Array([cc + Vector2.from_angle(a) * 60.0,
-				cc + Vector2.from_angle(a - w) * ln, cc + Vector2.from_angle(a + w) * ln]),
-				PackedColorArray([col, Color(col, 0.0), Color(col, 0.0)]))
-	# wyładowania: od punktu na obwodzie ramy na zewnątrz, łamana; widoczne w części klatek
+		var a := (float(i) + 0.8 * _hf(i * 7 + 1)) / LIGHT_RAYS * TAU + spin * (1.0 if i % 2 else -0.7)
+		var r := _hf(i * 7 + 2)
+		# zasięg ponad krawędź kadru (elipsa opisana na kadrze), w dół krócej
+		var ex := LIGHT_LEN.x + (LIGHT_LEN.y - LIGHT_LEN.x) * r * r
+		if sin(a) > 0.0:
+			ex *= lerpf(1.0, LIGHT_DOWN, sin(a))
+		var ln := (1.0 / sqrt(pow(cos(a) / 340.0, 2.0) + pow(sin(a) / 205.0, 2.0)) + ex) * k
+		var w := lerpf(0.012, 0.075, pow(_hf(i * 7 + 3), 2.0))
+		var fl := 0.7 + 0.3 * sin(t * (2.0 + 4.0 * _hf(i * 7 + 4)) + float(i))
+		var hot := i % 5 == 0
+		var col := Color(Pal.BONE if hot else Pal.ALARM, (0.55 if hot else 0.85) * fl)
+		var r0 := 150.0
+		ci.draw_polygon(PackedVector2Array([cc + Vector2.from_angle(a - w * 0.4) * r0,
+				cc + Vector2.from_angle(a - w) * ln, cc + Vector2.from_angle(a + w) * ln,
+				cc + Vector2.from_angle(a + w * 0.4) * r0]),
+				PackedColorArray([col, Color(col, 0.0), Color(col, 0.0), col]))
+	# wyładowania: 2–3 czerwone błyskawice przy prawej (i górnej) krawędzi ramy, krótko migające
 	var xf := _rest_xf()
-	var hs := _half_size() + Vector2(FRAME_W, FRAME_W)
-	var fr := int(t * 20.0)
-	for b in LIGHT_BOLTS:
-		var hb := fr * 131 + b * 17
-		if _hf(hb) < 0.35:
+	var fr := int(t * 15.0)
+	for bi in LIGHT_BOLTS:
+		var hb := fr * 131 + bi * 17
+		if _hf(hb) < 0.25:
 			continue
-		var side := b % 4
-		var u := _hf(hb + 1) * 2.0 - 1.0
-		var lp: Vector2 = [Vector2(u * hs.x, -hs.y), Vector2(hs.x, u * hs.y), Vector2(u * hs.x, hs.y),
-				Vector2(-hs.x, u * hs.y)][side]
-		var out: Vector2 = [Vector2.UP, Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT][side]
-		var p := xf * lp
-		var dir := (xf.basis_xform(out)).normalized()
+		var sx := 1.0 if bi != 2 else -1.0  # dwie przy prawej krawędzi, jedna przy lewej
+		var v := 0.15 + 0.7 * _hf(hb + 1)
+		var p := xf * _qp(1.0 if sx > 0.0 else 0.0, v)
+		var dir := Vector2(sx, (_hf(hb + 2) - 0.5) * 1.4).normalized()
 		var pts := PackedVector2Array([p])
-		var n := 6
-		for j in n:
-			var jit := dir.orthogonal() * (_hf(hb + 3 + j) - 0.5) * 34.0
-			p += dir * (8.0 + 14.0 * _hf(hb + 20 + j)) + jit
+		for j in 6:
+			p += dir * (12.0 + 14.0 * _hf(hb + 20 + j)) + dir.orthogonal() * (_hf(hb + 3 + j) - 0.5) * 36.0
 			pts.append(p)
-		ci.draw_polyline(pts, Color(Pal.ALARM, 0.85 * k), 3.0)
-		ci.draw_polyline(pts, Color(Pal.BONE, 0.6 * k), 1.0)
+		ci.draw_polyline(pts, Color(Pal.ALARM, k), 5.0)
+		ci.draw_polyline(pts, Color(Pal.ALARM, k), 2.5)
+		ci.draw_polyline(pts, Color(Pal.BONE, 0.5 * k), 1.0)
 
 
 func _rays_k(t: float) -> float:
@@ -978,6 +1015,15 @@ func _build_fx() -> void:
 				"v": Vector2(_rf(-15, 15), _rf(-110, -50)), "life": life, "key": &"p_ember",
 				"col": Pal.BONE if i % 3 else Pal.BLOOD, "size": _rf(1.4, 2.6), "g": -10.0, "drag": 0.0, "rot": 0.0,
 				"vr": 0.0})
+	# v7: żar unosi się wokół kadru (~25/s, większy) – iskry jak w makiecie
+	for i in 48:
+		var life := _rf(1.0, 1.8)
+		var ang := _rf(0.0, TAU)
+		_parts.append({"t0": _rf(0.85, 2.85), "per": life + _rf(0.1, 0.5),
+				"p": CARD_OFF + Vector2(cos(ang) * _rf(260, 420), sin(ang) * _rf(150, 260)),
+				"v": Vector2(_rf(-30, 30), _rf(-170, -80)), "life": life, "key": &"p_ember",
+				"col": Pal.BONE if i % 4 == 0 else Pal.ALARM, "size": _rf(2.6, 4.6), "g": -20.0, "drag": 0.0,
+				"rot": 0.0, "vr": 0.0})
 	for i in 20:
 		var life := _rf(1.5, 2.4)
 		_parts.append({"t0": _rf(0.6, 2.8), "per": life + _rf(0.1, 0.4), "p": Vector2(_rf(-420, 420), _rf(-390, -170)),

@@ -1,4 +1,5 @@
-# Piwnica v3 J4 (autor 09.11.2026): linie stanu 6 kart kategorii prawego panelu, drzwi Zaplecza i NEXT WAVE.
+# Piwnica v3 J4 (autor 09.11.2026): linie stanu 6 kart kategorii prawego panelu i drzwi Zaplecza
+# (NEXT WAVE usuniete 19.12.2026 – autor: licznik fali bez sensu; zegar fal zostaje wewnetrzny w ChuteSystem).
 # Tylko odczyt z istniejacych systemow – bez nowych zasad, bez losowania, bez zdarzen. Snapshot: run.cellar_panel.
 # Specyfikacja: docs/mechaniki/API.md §4 (cellar_panel). UI (Grafik) niczego nie liczy – bierze gotowe pola.
 class_name CellarPanel
@@ -13,7 +14,6 @@ static func to_json() -> Dictionary:
 	return {
 		"build": build_json(), "schematics": schematics_json(), "helpers": helpers_json(), "demon": demon_json(),
 		"envelopes": envelopes_json(), "scar_tree": scar_tree_json(), "backroom": backroom_json(),
-		"next_wave": next_wave_json(),
 	}
 
 
@@ -144,10 +144,3 @@ static func backroom_json() -> Dictionary:
 			if c.has("result"):
 				alc += 1
 	return {"count": thr + tro + alc, "threshold": thr, "trophies": tro, "alembic_ready": alc}
-
-
-## NEXT WAVE: czas do nastepnej fali Zsypu i interwal (pasek).
-static func next_wave_json() -> Dictionary:
-	if Run.chute == null:
-		return {"left_s": 0.0, "interval_s": 0.0}
-	return {"left_s": Run.chute.next_wave_s(), "interval_s": DB.balance.ticks_to_s(Run.chute.interval_ticks())}

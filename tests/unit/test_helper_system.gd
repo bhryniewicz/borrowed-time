@@ -14,7 +14,7 @@ func before_each() -> void:
 	GameAPI.sim_mode = true
 	Meta.reset()
 	GameAPI.start_life({"seed": 64})
-	rec = Recorder.new(["helper_added", "helper_assigned", "helper_upkeep", "helper_waiting", "helper_hired",
+	rec = Recorder.new(["helper_added", "helper_assigned", "helper_upkeep", "helper_hired",
 		"helper_state_changed"])
 
 
@@ -170,8 +170,11 @@ func test_unpaid_blocks() -> void:
 	DB.balance.override("helpers.executioner_upkeep_blood", 1000000)
 	GameAPI.advance(DB.balance.s_to_ticks(float(_b("helpers.upkeep_every_s"))))
 	assert_true(e.unpaid)
-	assert_eq(e.state, HelperSystem.WAITING)
+	assert_eq(e.state, HelperSystem.IDLE)
 	assert_eq(e.reason, HelperSystem.REASON_UNPAID)
+	var unpaid_ev: Array = rec.call(&"of", "helper_state_changed").filter(func(p: Dictionary) -> bool:
+		return p["reason"] == "unpaid")
+	assert_eq(unpaid_ev.size(), 1, "samouczek FIRST_UNPAID: helper_state_changed {reason: unpaid}")
 	assert_eq(Run.resolve.helper_pts(cage), 0.0, "UNPAID – premie nie dzialaja")
 	DB.balance.override("helpers.executioner_upkeep_blood", 5)
 	Run.blood = 50
@@ -343,7 +346,9 @@ func test_helper_machine_speed_mult() -> void:
 	Run.machines.place_victim(cage, Run.victims.make_victim(&"heavy", &"plain"), MachineSystem.PLACED_BY_PLAYER)
 	var total := cage.work_total_ticks
 	var n := 0
-	while cage.state == MachineSystem.ACTIVE and n < total * 2:
+	var c0 := cage.cycles
+	# 19.12.2026: bez przerwy po cyklu pomocnik od razu kladzie nastepna ofiare – koniec = licznik cykli.
+	while cage.cycles == c0 and n < total * 2:
 		GameAPI.advance(1)
 		n += 1
 	assert_almost_eq(float(n), ceilf(total / 1.5), 2.0, "cykl ×1/1,5")

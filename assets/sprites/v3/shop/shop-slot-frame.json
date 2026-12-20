@@ -1,0 +1,35 @@
+{
+ "size": [
+  142,
+  166
+ ],
+ "window": [
+  21,
+  15,
+  101,
+  87
+ ],
+ "plaque": [
+  22,
+  114,
+  98,
+  37
+ ],
+ "pitch": 166,
+ "note": "zmierzone w \u017ar\u00f3dle 1329\u00d7954 (art/v3/src/sklep_tlo_zrodlo.png); pitch = odst\u0119p ramek",
+ "bg_scale": 1.1320754716981132,
+ "bg_crop_x_src": [
+  39,
+  1277
+ ],
+ "row_y_bg": 680,
+ "row_x_bg": [
+  212,
+  396,
+  584,
+  775,
+  962,
+  1154
+ ],
+ "row_cx_bg": 683
+}

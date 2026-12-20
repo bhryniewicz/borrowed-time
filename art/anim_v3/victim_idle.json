@@ -1,0 +1,148 @@
+{
+ "_doc": "Pętle stania (idle) postaci Piwnicy – opis dla art/anim_v3/src/victim_idle.py (generator proceduralny ze statycznego sprite'a). Ruch tylko przesunięciem całych pikseli (próbkowanie najbliższe, bez rozmycia); stopy nieruchome. Nowa postać = jeden wpis w `chars`: samo `id` z data/assets.json wystarczy (plik i display_scale z manifestu, grupa = prefiks id: victim_/fiend_ → `groups`); reszta opcjonalna. Pola: `src` (zamiast pliku z manifestu), `chest`/`hip` – linia barków / bioder w px pliku albo ułamek wysokości obrysu (≤1): powyżej `chest` całość jedzie w górę o `amp` px, pod `hip` nic się nie rusza, między – rozciągnięcie przez powielenie wierszy; `amp` (px pliku, 1 piksel logiczny ≈ 3 px), `fps`, `durations` (tiki na klatkę), `profile` (ułamek amp na klatkę; klatka 0 = spoczynek), `regions` – dodatkowe ruchy: `rect` [x0,y0,x1,y1] albo `mask` (PNG kadru, alfa = waga), `falloff` (px łagodnego brzegu), `anchor`+`reach` (waga rośnie od kotwicy do końcówki – skrzydła/ogon), `dx`/`dy` (lista px na klatkę albo {\"cos\": a, \"cycles\": c} – a·(1−cos)/2, 0 w kl. 0 / {\"sin\": a, \"cycles\": c}), `rects` – suma prostokątów zamiast `rect`, `wave` {amp, wavelength, y0, y1, fade_bottom} – falowanie poziome (szata).",
+ "groups": {
+  "victim": {"out_dir": "assets/anim/victim", "tres": "assets/anim/victim/victim.tres"},
+  "fiend": {"out_dir": "assets/anim/fiend", "tres": "assets/anim/fiend/fiend.tres",
+   "defaults": {"chest": 0.30, "hip": 0.62, "amp": 3, "fps": 6,
+    "profile": [0, 0.5, 1, 1, 0.5, 0, 0, 0.5, 1, 1, 0.5, 0],
+    "durations": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]}}
+ },
+ "defaults": {
+  "chest": 0.30,
+  "hip": 0.55,
+  "amp": 3,
+  "fps": 8,
+  "profile": [0, 0.34, 0.67, 1, 1, 0.67, 0.34, 0],
+  "durations": [3, 2, 2, 3, 2, 2, 2, 2],
+  "display_scale": 0.4
+ },
+ "chars": [
+  {"id": "victim_light", "fps": 8, "durations": [2, 2, 2, 3, 2, 2, 2, 2],
+   "note": "Lekki – płytki oddech (2,1 s)"},
+  {"id": "victim_medium", "fps": 8, "durations": [3, 2, 2, 3, 2, 2, 2, 2],
+   "note": "Średni – oddech 2,25 s"},
+  {"id": "victim_heavy", "fps": 6, "amp": 4, "chest": 0.32, "hip": 0.58,
+   "profile": [0, 0.25, 0.5, 0.75, 1, 1, 0.5, 0.25],
+   "durations": [2, 1, 1, 2, 2, 2, 1, 2],
+   "note": "Ciężki – wolniejszy (6 fps, 2,2 s) i głębszy oddech (4 px)"},
+  {"id": "victim_innocent", "fps": 7, "durations": [2, 2, 2, 2, 2, 2, 2, 2],
+   "note": "Niewinna – 2,3 s"},
+  {"id": "victim_clockmaker", "fps": 8, "durations": [2, 2, 2, 3, 3, 2, 2, 2],
+   "note": "Zegarmistrz – 2,25 s"},
+  {"id": "victim_smith", "fps": 7, "amp": 3, "chest": 0.30, "hip": 0.52,
+   "durations": [2, 2, 2, 2, 2, 2, 2, 2],
+   "note": "Kowal – 2,3 s; młot na ziemi stoi (pod linią bioder)"},
+  {"id": "victim_usurer", "fps": 8, "durations": [3, 2, 2, 2, 2, 2, 2, 2],
+   "note": "Lichwiarz – 2,1 s (cylinder 4 px pod górą kadru – amp 3 mieści się)"},
+  {"id": "victim_gambler", "fps": 8, "durations": [2, 2, 2, 3, 2, 2, 2, 2],
+   "regions": [
+    {"rect": [35, 56, 56, 80], "falloff": 4,
+     "dx": [0, 0, 0, 0, -1, 0, 0, 0],
+     "dy": [0, 0, 0, 0, -2, -1, 0, 0],
+     "note": "karta w uniesionej dłoni drgnie"}
+   ],
+   "note": "Hazardzista – 2,1 s + drgnięcie karty"},
+  {"id": "victim_priest", "fps": 7, "durations": [3, 2, 2, 2, 2, 2, 2, 1],
+   "note": "Ksiądz – 2,3 s"},
+  {"id": "victim_heretic", "fps": 7, "durations": [2, 2, 2, 2, 2, 2, 2, 2],
+   "regions": [
+    {"wave": {"amp": 2, "wavelength": 26, "y0": 158, "y1": 200, "fade_bottom": 205},
+     "note": "szata faluje u dołu"}
+   ],
+   "note": "Heretyk – 2,3 s + fala szaty"},
+  {"id": "victim_peddler", "fps": 8, "durations": [2, 2, 2, 3, 2, 2, 2, 2],
+   "regions": [
+    {"rect": [24, 52, 64, 124], "falloff": 5,
+     "dy": [0, 0, 0, 0, 1, 2, 2, 1],
+     "note": "worek na ramieniu lekko opada (spóźnia się za barkami)"}
+   ],
+   "note": "Handlarz – 2,1 s + opadający worek"},
+  {"id": "victim_succubus", "fps": 6, "amp": 4, "chest": 68, "hip": 135,
+   "profile": [0, 0.5, 1, 1, 0.5, 0, 0, 0.5, 1, 1, 0.5, 0],
+   "durations": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+   "regions": [
+    {"rect": [11, 15, 100, 125], "falloff": 3, "anchor": [100, 65], "reach": 85,
+     "dy": {"cos": -4}, "dx": {"cos": -2}, "note": "lewe skrzydło – wolne uniesienie końcówek (1 okres na pętlę)"},
+    {"rect": [140, 40, 191, 150], "falloff": 3, "anchor": [138, 70], "reach": 55,
+     "dy": {"cos": -3}, "dx": {"cos": 2}, "note": "prawe skrzydło"},
+    {"rect": [58, 140, 83, 201], "falloff": 3, "anchor": [83, 140], "reach": 60,
+     "dx": {"sin": 1.5, "cycles": 2}, "note": "ogon – kołysanie końcówki"}
+   ],
+   "note": "Sukkub – 4 s: 2 oddechy (4 px, piksel logiczny grubszy) + 1 wolny ruch skrzydeł, ogon"},
+  {"id": "fiend_whelp", "fps": 7, "amp": 3, "chest": 60, "hip": 100,
+   "regions": [
+    {"rect": [30, 12, 76, 66], "falloff": 3, "anchor": [76, 50], "reach": 45,
+     "dy": {"cos": -3}, "dx": {"cos": -1}, "note": "skrzydła"},
+    {"rect": [28, 80, 60, 121], "falloff": 3, "anchor": [60, 95], "reach": 35,
+     "dx": {"sin": 1.5, "cycles": 2}, "note": "ogon"}
+   ],
+   "note": "Szczenię – 3,4 s"},
+  {"id": "fiend_stalker", "fps": 6, "amp": 4, "chest": 78, "hip": 145,
+   "regions": [
+    {"rect": [8, 20, 91, 141], "falloff": 3, "anchor": [92, 70], "reach": 80,
+     "dy": {"cos": -4}, "dx": {"cos": -2}, "note": "lewe skrzydło"},
+    {"rect": [35, 160, 88, 216], "falloff": 3, "anchor": [88, 165], "reach": 55,
+     "dx": {"sin": 1.5, "cycles": 2}, "note": "ogon"}
+   ],
+   "note": "Tropiciel – 4 s"},
+  {"id": "fiend_brute", "fps": 5, "amp": 5, "chest": 95, "hip": 175,
+   "regions": [
+    {"rects": [[11, 9, 111, 118], [11, 118, 58, 176]], "falloff": 3, "anchor": [112, 75], "reach": 100,
+     "dy": {"cos": -4}, "dx": {"cos": -2}, "note": "lewe skrzydło (bez ramienia pod nim)"},
+    {"rect": [35, 175, 75, 251], "falloff": 3, "anchor": [75, 180], "reach": 60,
+     "dx": {"sin": 1.5, "cycles": 2}, "note": "ogon"}
+   ],
+   "note": "Osiłek – wolniej (5 fps, 4,8 s), głębszy oddech 5 px"},
+  {"id": "fiend_matron", "fps": 6, "amp": 4, "chest": 102, "hip": 185,
+   "regions": [
+    {"rects": [[11, 14, 76, 140], [11, 140, 62, 181]], "falloff": 3, "anchor": [78, 80], "reach": 90,
+     "dy": {"cos": -4}, "dx": {"cos": -2}, "note": "lewe skrzydło"},
+    {"rects": [[140, 25, 185, 110], [165, 110, 185, 171]], "falloff": 3, "anchor": [138, 85], "reach": 60,
+     "dy": {"cos": -3}, "dx": {"cos": 2}, "note": "prawe skrzydło"},
+    {"rect": [11, 210, 88, 276], "falloff": 3, "anchor": [88, 215], "reach": 70,
+     "dx": {"sin": 1.5, "cycles": 2}, "note": "ogon"}
+   ],
+   "note": "Matrona – 4 s"},
+  {"id": "fiend_imp_1", "fps": 7, "note": "chochlik"},
+  {"id": "fiend_imp_2", "fps": 6, "note": "chochlik"},
+  {"id": "fiend_imp_3", "fps": 7, "durations": [2, 2, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2], "note": "chochlik"},
+  {"id": "fiend_imp_4", "fps": 6, "durations": [2, 2, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2], "note": "chochlik"},
+  {"id": "fiend_demon_1", "fps": 6, "note": "demon"},
+  {"id": "fiend_demon_2", "fps": 7, "note": "demon"},
+  {"id": "fiend_demon_3", "fps": 6, "durations": [2, 2, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2],
+   "regions": [
+    {"rects": [[4, 40, 60, 140], [4, 140, 45, 175]], "falloff": 3, "anchor": [62, 75], "reach": 55,
+     "dy": {"cos": -3}, "dx": {"cos": -1}, "note": "lewe skrzydło"},
+    {"rects": [[122, 40, 178, 140], [140, 140, 178, 175]], "falloff": 3, "anchor": [120, 75], "reach": 55,
+     "dy": {"cos": -3}, "dx": {"cos": 1}, "note": "prawe skrzydło"}
+   ], "note": "demon ze skrzydłami"},
+  {"id": "fiend_devil_1", "fps": 7, "durations": [2, 2, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2], "note": "diabeł"},
+  {"id": "fiend_devil_2", "fps": 6, "amp": 4, "note": "diabeł (masywny)"},
+  {"id": "fiend_devil_3", "fps": 7,
+   "regions": [
+    {"rect": [6, 25, 58, 150], "falloff": 3, "anchor": [60, 60], "reach": 55,
+     "dy": {"cos": -3}, "dx": {"cos": -1}, "note": "lewe skrzydło"},
+    {"rect": [118, 25, 170, 150], "falloff": 3, "anchor": [116, 60], "reach": 55,
+     "dy": {"cos": -3}, "dx": {"cos": 1}, "note": "prawe skrzydło"}
+   ], "note": "diabeł ze skrzydłami"},
+  {"id": "fiend_archdevil_1", "fps": 6, "note": "arcydiabeł"},
+  {"id": "fiend_archdevil_2", "fps": 7, "note": "arcydiabeł z laską (laska rozciąga się z dłonią)"},
+  {"id": "fiend_archdevil_3", "fps": 6, "durations": [2, 2, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2],
+   "regions": [
+    {"rect": [7, 25, 52, 150], "falloff": 3, "anchor": [55, 60], "reach": 50,
+     "dy": {"cos": -3}, "dx": {"cos": -1}, "note": "lewe skrzydło"},
+    {"rect": [112, 25, 159, 150], "falloff": 3, "anchor": [110, 60], "reach": 50,
+     "dy": {"cos": -3}, "dx": {"cos": 1}, "note": "prawe skrzydło"}
+   ], "note": "arcydiabeł ze skrzydłami"},
+  {"id": "fiend_prince_1", "fps": 6, "note": "książę z berłem"},
+  {"id": "fiend_prince_2", "fps": 5, "amp": 4, "note": "książę (masywny, wolniej)"},
+  {"id": "fiend_prince_3", "fps": 6, "durations": [2, 2, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2], "note": "książę"},
+  {"id": "fiend_lucifer", "fps": 5, "amp": 4, "chest": 0.28, "hip": 0.6,
+   "regions": [
+    {"rect": [5, 6, 128, 222], "falloff": 4, "anchor": [140, 55], "reach": 130,
+     "dy": {"cos": -5}, "dx": {"cos": -3}, "note": "lewe skrzydło"},
+    {"rect": [248, 6, 372, 222], "falloff": 4, "anchor": [235, 55], "reach": 130,
+     "dy": {"cos": -5}, "dx": {"cos": 3}, "note": "prawe skrzydło"}
+   ], "note": "Lucyfer – 4,8 s, szerokie skrzydła"}
+ ]
+}

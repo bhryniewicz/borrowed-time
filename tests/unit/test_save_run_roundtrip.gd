@@ -311,7 +311,7 @@ func _to_tribute_demand() -> void:
 func test_tribute_demanded_roundtrip_identity() -> void:
 	DB.reset_overrides()
 	DB.balance.override("save.resume_greeting", false)
-	assert_true(bool(DB.balance.get_value("tribute.enabled", false)), "Danina wlaczona (bez LegacyBalance)")
+	DB.balance.override("tribute.enabled", true)  # 19.12.2026: Danina wylaczona w danych – test systemu wlacza ja
 	_to_tribute_demand()
 	assert_eq(Run.tribute.state, TributeSystem.DEMANDED)
 	var snap_before := JSON.stringify(Run.snapshot())
@@ -328,6 +328,7 @@ func test_tribute_demanded_roundtrip_identity() -> void:
 func test_tribute_continue_deterministic() -> void:
 	DB.reset_overrides()
 	DB.balance.override("save.resume_greeting", false)
+	DB.balance.override("tribute.enabled", true)
 	var a_path := dir + "/ta.jsonl"
 	var b_path := dir + "/tb.jsonl"
 	var tail := DB.balance.s_to_ticks(40.0)

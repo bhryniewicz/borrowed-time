@@ -43,6 +43,10 @@ STYLES = {
                 extrude=("scab-deep", 12)),
     "small": dict(size=60, face=("bone-shade", "flesh", "flesh-dark"), inner=("blood", 5), outer=("ink", 4),
                   extrude=("scab-deep", 7)),
+    # 20.12.2026 (autor: „napis cały biały, ramka czarno-biała” – schemat): lico kość, czarna obwódka, biały rant,
+    # zewnętrzny obrys ink (czytelny na białym świetle), wytłoczka void-2; bez czerwieni
+    "white": dict(size=84, face=("bone", "bone", "bone-shade"), inner=("void", 5, "void"), outer=("bone", 5),
+                  edge=("ink", 3), extrude=("void-2", 8), track=7),
 }
 ATLAS_W = 2048
 GAP = 2
@@ -103,7 +107,7 @@ def ramp_y(h, w, y0, y1, stops):
 def glyph_layers(ch, st, font, cap, asc):
     """3 warstwy glifu (back, inner, face) jako RGBA uint8 w jednym pudełku + przesunięcie względem pióra (linia bazowa)."""
     ir, orr, er = st["inner"][1], st["outer"][1], st["extrude"][1]
-    pad = ir + orr + er + 10
+    pad = ir + orr + er + st.get("edge", ("", 0))[1] + 10
     size = st["size"]
     W = int(font.getlength(ch) + size * 0.6) + 2 * pad
     H = int(size * 1.6) + 2 * pad
@@ -114,16 +118,22 @@ def glyph_layers(ch, st, font, cap, asc):
     o2 = grow(m, ir + orr)
     o1 = grow(m, ir)
     back = Layer(H, W)
+    if "edge" in st:  # obrys poza rantem (rant jasny – inaczej ginie na białym świetle)
+        o2 = grow(m, ir + orr + st["edge"][1])
+        back.over(o2, P[st["edge"][0]])
+        o2r = grow(m, ir + orr)
+    else:
+        o2r = o2
     if er > 0:
         ex = o2.copy()
         for k in range(1, er + 1):
             ex = np.maximum(ex, shift(o2, k * 0.35, k))
         back.over(ex, P["ink"])
         back.over(np.clip(ex - o2, 0, 1) * shrink(ex, 2), P[st["extrude"][0]])
-    back.over(o2, P[st["outer"][0]])
+    back.over(o2r, P[st["outer"][0]])
     y0, y1 = base - cap, base
     inner = Layer(H, W)
-    inner.over(o1, ramp_y(H, W, y0, y1, [(0.0, st["inner"][0]), (1.0, "scab")]))
+    inner.over(o1, ramp_y(H, W, y0, y1, [(0.0, st["inner"][0]), (1.0, st["inner"][2] if len(st["inner"]) > 2 else "scab")]))
     face = Layer(H, W)
     yy = (np.arange(H, dtype=np.float32) - y0) / (y1 - y0)
     u1 = smooth(0.44, 0.52, yy)[:, None, None]
@@ -188,13 +198,14 @@ def build_atlas(name, st):
     fn = "glyphs_%s.png" % name
     Image.fromarray(atlas, "RGBA").save(os.path.join(OUT, fn), optimize=True)
     meta = {"file": fn, "size": [ATLAS_W, H], "font_size": st["size"], "cap": round(cap, 1),
-            "ascent": asc, "descent": desc, "layers": ["back", "inner", "face"], "glyphs": glyphs,
+            "ascent": asc, "descent": desc, "track": st.get("track", 0), "layers": ["back", "inner", "face"], "glyphs": glyphs,
             "kern": kern_t}
     print("%s: %d glifów, atlas %dx%d" % (name, len(glyphs), ATLAS_W, H))
     return meta
 
 
-def rays_png(fn="rays.png", n=512, count=22, wd=(0.035, 0.11), ln=(0.62, 1.0), hole=(0.06, 0.26), blur=1.6, seed=7):
+def rays_png(fn="rays.png", n=512, count=22, wd=(0.035, 0.11), ln=(0.62, 1.0), hole=(0.06, 0.26), blur=1.6, seed=7,
+             fall_pow=1.3):
     """Promienie: białe, miękkie kliny od środka (różne szerokości i długości), zanik promieniowy, pusty środek."""
     rng = np.random.default_rng(seed)
     yy, xx = np.mgrid[0:n, 0:n].astype(np.float32) + 0.5
@@ -209,7 +220,7 @@ def rays_png(fn="rays.png", n=512, count=22, wd=(0.035, 0.11), ln=(0.62, 1.0), h
         L = rng.uniform(*ln)
         d = np.abs((ang - a0 + math.pi) % (2 * math.pi) - math.pi)
         wedge = np.clip(1 - d / w, 0, 1) ** 1.6
-        fall = np.clip(1 - r / L, 0, 1) ** 1.3
+        fall = np.clip(1 - r / L, 0, 1) ** fall_pow
         acc = np.maximum(acc, wedge * fall * rng.uniform(0.55, 1.0))
     acc *= smooth(hole[0], hole[1], r)
     acc = cv2.GaussianBlur(acc, (0, 0), blur)
@@ -260,17 +271,20 @@ def main():
     rays_png()
     # gęste, ostre promienie (makieta Ostatecznej Próby 19.12.2026: mocne światło z jasnym środkiem)
     rays_png("rays_dense.png", n=768, count=64, wd=(0.008, 0.035), ln=(0.55, 1.0), hole=(0.0, 0.12), blur=1.0, seed=11)
+    # skupione (schemat 20.12.2026: „jasny środek, promienie różnej długości szybko gasnące”)
+    rays_png("rays_focus.png", n=768, count=56, wd=(0.006, 0.03), ln=(0.3, 1.0), hole=(0.0, 0.05), blur=0.9, seed=23,
+             fall_pow=1.8)
     glow_png()
     if "--sheet" in sys.argv:
         out = sys.argv[sys.argv.index("--sheet") + 1]
-        bg = Image.new("RGBA", (1500, 760), tuple(int(v * 255) for v in P["void"]) + (255,))
+        bg = Image.new("RGBA", (1500, 1060), tuple(int(v * 255) for v in P["void"]) + (255,))
         y = 10
         for st, txt in (("big", "ZDOBYTO SCHEMAT!"), ("big", "SCHEMATIC FOUND!"), ("small", "KWASOWA KADŹ · ŻELAZNA PANNA"),
-                        ("small", "OBROŻA Z ZEGAREM")):
+                        ("small", "OBROŻA Z ZEGAREM"), ("white", "ZDOBYTO SCHEMAT!"), ("white", "SCHEMATIC FOUND!")):
             at = Image.open(os.path.join(OUT, meta[st]["file"]))
-            im = compose(meta[st], at, txt)
+            im = compose(meta[st], at, txt, meta[st]["track"])
             bg.alpha_composite(im, (10, y))
-            y += im.size[1] - (40 if st == "big" else 10)
+            y += im.size[1] - (40 if st != "small" else 10)
         r = Image.open(os.path.join(OUT, "rays.png"))
         bg.alpha_composite(r.resize((256, 256)), (1230, 10))
         bg.save(out)

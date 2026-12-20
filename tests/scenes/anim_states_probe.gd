@@ -117,7 +117,7 @@ func _build() -> void:
 			mv.position = Vector2(x + 27, 640 + row * 210)
 			root.add_child(mv)
 			mv.setup({"id": i, "def": String(def.id), "state": "active" if active else "idle",
-				"progress": 0.5, "idle_long": not active, "pull": false})
+				"progress": 0.5})
 			_cap(root, "%s\n%s" % [def.id, "work" if active else "idle+pulse"], Vector2(x, 640 + row * 210 + 100))
 			x += 156.0
 

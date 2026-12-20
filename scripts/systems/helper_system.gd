@@ -11,7 +11,8 @@
 # pasujaca wolna Maszyna (helpers.auto_assign_single – ROBOCZE).
 # Praca (tick, po SurvivorSystem): Maszyna przyjmuje ofiare (idle albo Seria niepelna) → wybor z pierscieni (D205,
 # Z03): DOWOLNA zwykla – nie rzadka, nie zarezerwowana przez innego pomocnika, waluta zgodna z rodzina (bez wyboru
-# „najlepszej”: najstarsza – arrived_tick, potem nizszy pierscien). Brak → waiting (no_match).
+# „najlepszej”: najstarsza – arrived_tick, potem nizszy pierscien). Brak → idle z reason no_match (autor 19.12.2026:
+# bez osobnego stanu waiting – powod postoju no_match / unpaid / mutiny zostaje w polu reason).
 # helpers.fetch_s = 0 (D224, Q50 – pomocnik stoi przy Maszynie): ofiara wchodzi w tym samym ticku, w ktorym
 # Maszyna zaczela przyjmowac (helper_fetching {fetch_s: 0} + victim_placed) – bez przestoju. fetch_s > 0
 # (--override): fetching fetch_s / stat helper_speed_mult (ofiara zostaje przy pierscieniu – gracz ma
@@ -27,7 +28,8 @@ extends RefCounted
 const UNASSIGNED: StringName = &"unassigned"
 const IDLE: StringName = &"idle"
 const FETCHING: StringName = &"fetching"
-const WAITING: StringName = &"waiting"
+## Stan usuniety 19.12.2026 (scalony z idle + reason) – tylko mapowanie starych zapisow (after_load).
+const LEGACY_WAITING: StringName = &"waiting"
 const REASON_NO_MATCH: StringName = &"no_match"
 const REASON_UNPAID: StringName = &"unpaid"
 ## M9: Ostatnie Kajdany Bunt.
@@ -72,7 +74,6 @@ class HelperInst:
 	var upkeep_left_ticks: int = 0
 	var placed: int = 0
 	var alive_ticks: int = 0
-	var waiting_ticks: int = 0
 
 
 var effects: EffectSystem
@@ -90,8 +91,7 @@ var hires: int = 0
 var recruits: int = 0
 ## Z11: darmowe najmy/rekrutacje zuzyte w zyciu (stat hire_free_first).
 var free_hires_used: int = 0
-## Pomocnicy usunieci w zyciu (zwolnieni) – ich czasy dla helper_waiting_share.
-var _gone_waiting_ticks: int = 0
+## Pomocnicy usunieci w zyciu (zwolnieni) – ich czas zycia dla helper_alive_s.
 var _gone_alive_ticks: int = 0
 
 
@@ -349,7 +349,6 @@ func unassign(h: HelperInst, reason: StringName) -> void:
 func dismiss(h: HelperInst) -> void:
 	var old := h.machine
 	list.erase(h)
-	_gone_waiting_ticks += h.waiting_ticks
 	_gone_alive_ticks += h.alive_ticks
 	EventBus.emit(&"helper_dismissed", {"helper": h.id, "class": String(h.def_id), "machine": old})
 
@@ -361,11 +360,10 @@ func tick(_ticks: int = 1) -> void:
 		if not Run.is_alive:
 			return
 		h.alive_ticks += 1
-		# M9: Bunt (helpers_disabled) – pomocnicy stoja WAITING, utrzymanie niepobierane (licznik stoi).
+		# M9: Bunt (helpers_disabled) – pomocnicy stoja (idle, reason mutiny), utrzymanie niepobierane (licznik stoi).
 		if effects.has_flag(&"helpers_disabled"):
 			_cancel_fetch(h)
-			_set_state(h, WAITING, REASON_MUTINY)
-			h.waiting_ticks += 1
+			_set_state(h, IDLE, REASON_MUTINY)
 			continue
 		h.upkeep_left_ticks -= 1
 		if h.upkeep_left_ticks <= 0:
@@ -373,8 +371,6 @@ func tick(_ticks: int = 1) -> void:
 		if h.unpaid:
 			unpaid_ticks += 1
 		_work(h)
-		if h.state == WAITING:
-			h.waiting_ticks += 1
 
 
 func _work(h: HelperInst) -> void:
@@ -387,7 +383,7 @@ func _work(h: HelperInst) -> void:
 		return
 	if h.unpaid and bool(DB.balance.get_value("helpers.unpaid_blocks_work", true)):
 		_cancel_fetch(h)
-		_set_state(h, WAITING, REASON_UNPAID)
+		_set_state(h, IDLE, REASON_UNPAID)
 		return
 	if h.state == FETCHING:
 		h.fetch_left_ticks -= 1
@@ -400,7 +396,7 @@ func _work(h: HelperInst) -> void:
 		return
 	var v := pick_victim(h, m)
 	if v == null:
-		_set_state(h, WAITING, REASON_NO_MATCH)
+		_set_state(h, IDLE, REASON_NO_MATCH)
 		return
 	h.fetch_victim = v.id
 	h.fetch_total_ticks = fetch_ticks(h.def_id)
@@ -491,10 +487,13 @@ func _set_state(h: HelperInst, s: StringName, reason: StringName) -> void:
 		"helper": h.id, "class": String(h.def_id), "machine": h.machine, "state": String(s), "prev": String(prev),
 		"reason": String(reason),
 	})
-	if s == WAITING:
-		EventBus.emit(&"helper_waiting", {
-			"helper": h.id, "class": String(h.def_id), "machine": h.machine, "reason": String(reason),
-		})
+
+
+## Stary zapis zycia (przed 19.12.2026): stan waiting -> idle (reason zostaje: no_match / unpaid / mutiny).
+func after_load() -> void:
+	for h in list:
+		if h.state == LEGACY_WAITING:
+			h.state = IDLE
 
 
 # --- utrzymanie ---------------------------------------------------------------------------------------------------
@@ -543,11 +542,9 @@ func _pay_upkeep(h: HelperInst) -> void:
 ## Pola podsumowania (API.md §4.5 M6) + One Stays: opcje i domyslny wybor (najstarszy pomocnik – ROBOCZE).
 func settle(summary: Dictionary) -> void:
 	var classes: Array = []
-	var waiting := _gone_waiting_ticks
 	var alive := _gone_alive_ticks
 	for h in list:
 		classes.append(String(h.def_id))
-		waiting += h.waiting_ticks
 		alive += h.alive_ticks
 	summary["helpers_end"] = classes
 	summary["helpers_max"] = max_count
@@ -559,7 +556,6 @@ func settle(summary: Dictionary) -> void:
 		summary["upkeep_souls"] = upkeep_souls
 	summary["upkeep_sand_s"] = DB.balance.ticks_to_s(upkeep_sand_ticks)
 	summary["unpaid_s"] = DB.balance.ticks_to_s(unpaid_ticks)
-	summary["helper_waiting_s"] = DB.balance.ticks_to_s(waiting)
 	summary["helper_alive_s"] = DB.balance.ticks_to_s(alive)
 	summary["hires"] = hires
 	summary["recruits"] = recruits

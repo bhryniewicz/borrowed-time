@@ -28,6 +28,9 @@
 # Najechana aktywna – światło mocniejsze. „Ogranicz ruch” – bez oddechu i ruchu smug.
 # `dimmed` (inna zakładka otwarta) zostaje jako stan (testy), ale ikona bez przyciemniania (modulate dawał kolory
 # spoza palety). Bez tooltipów (PanelTabs ich nie ustawia).
+# 20.12.2026 (nowy schemat): `fresh` – w zakładce czeka coś nowego (MASZYNY: zdobyty, nieobejrzany schemat) – to
+# samo światło z góry w łuku, ale BIAŁO-KOŚCIANE (barwy promienia Próby, MachineSummonFx.colors_for(&"trial")),
+# słabsze i z wyraźniejszym oddechem – inne niż czerwone światło AKTYWNEJ zakładki (aktywna ma pierwszeństwo).
 class_name PanelTabButton
 extends Button
 
@@ -54,6 +57,9 @@ const GLOW_POWER_HOVER := 1.35
 const GLOW_BREATH_S := 2.4
 const GLOW_BREATH := 0.12
 const GLOW_PAD := 3.0
+## światło „nowe” (fresh): jasność, oddech
+const FRESH_POWER := 0.75
+const FRESH_BREATH := 0.35
 
 var tab: StringName = &""
 ## łuk (wnętrze) w układzie przycisku – ustawia PanelTabs
@@ -70,6 +76,13 @@ var active := false:
 	set(v):
 		if active != v:
 			active = v
+			_update_glow()
+			queue_redraw()
+## w zakładce czeka coś nowego (białe światło w łuku) – ustawia PanelTabs
+var fresh := false:
+	set(v):
+		if fresh != v:
+			fresh = v
 			_update_glow()
 			queue_redraw()
 ## inna zakładka otwarta (stan bez osobnego wyglądu – patrz nagłówek)
@@ -132,7 +145,7 @@ func _process(delta: float) -> void:
 func _update_glow() -> void:
 	if _glow == null:
 		return
-	var on := active and not disabled
+	var on := (active or fresh) and not disabled
 	_glow.visible = on
 	var still := Settings.reduce_motion
 	set_process(on and not still)
@@ -145,14 +158,21 @@ func _update_glow() -> void:
 	_glow.position = Vector2(axis - hw - GLOW_PAD, arch.position.y)
 	_glow.size = Vector2((hw + GLOW_PAD) * 2.0, arch.size.y)
 	var m := _glow.material as ShaderMaterial
+	var c: Dictionary = MachineSummonFx.colors_for(&"verdict" if active else &"trial")
+	m.set_shader_parameter(&"mantle", c["mantle"])
+	m.set_shader_parameter(&"deep", c["deep"])
 	m.set_shader_parameter(&"px_size", _glow.size)
 	m.set_shader_parameter(&"axis_x", hw + GLOW_PAD)
 	m.set_shader_parameter(&"half_w", hw)
 	m.set_shader_parameter(&"apex_y", 0.0)
 	m.set_shader_parameter(&"spring_y", hw * 2.0 * 0.8660254)  # ostrołuk równoboczny (zmierzony z ramy)
 	m.set_shader_parameter(&"floor_y", arch.size.y - 2.0)
-	m.set_shader_parameter(&"power", GLOW_POWER_HOVER if hover else GLOW_POWER)
-	m.set_shader_parameter(&"breath", 0.0 if still else GLOW_BREATH)
+	if active:
+		m.set_shader_parameter(&"power", GLOW_POWER_HOVER if hover else GLOW_POWER)
+		m.set_shader_parameter(&"breath", 0.0 if still else GLOW_BREATH)
+	else:
+		m.set_shader_parameter(&"power", FRESH_POWER * (1.3 if hover else 1.0))
+		m.set_shader_parameter(&"breath", 0.0 if still else FRESH_BREATH)
 	if still:
 		_t = 0.0
 		m.set_shader_parameter(&"t", 0.0)

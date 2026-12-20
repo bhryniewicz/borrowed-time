@@ -178,8 +178,11 @@ func test_innocent_x2_sieve4() -> void:
 func test_base_shares() -> void:
 	var t := Run.victims.share_table()
 	assert_almost_eq(float(t[&"innocent"]), 0.03, 0.0001)
-	for id in [&"special_clockmaker", &"special_smith", &"special_usurer", &"special_gambler", &"special_priest"]:
-		assert_almost_eq(float(t[id]), 0.004, 0.0001)
+	# Szczegolni po rowno: 0.02 / liczba Szczegolnych (8 od 20.12 – Heretyk, Handlarz relikwii, Sukkub).
+	var specials: Array = DB.all(&"victims").filter(func(d: Resource) -> bool: return str(d.get(&"special_id")) != "")
+	assert_eq(specials.size(), 8)
+	for d: Resource in specials:
+		assert_almost_eq(float(t[StringName(str(d.get(&"id")))]), 0.02 / specials.size(), 0.0001)
 
 
 func test_override_level_field() -> void:

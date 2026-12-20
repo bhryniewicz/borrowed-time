@@ -12,7 +12,7 @@
 #     TOWARY   – pozycje Lady (bez celu) na deskach półek.
 #   Pod każdym towarem pikselowa metka (UI: nazwa + cena ikonami i liczbami – F9; brak środków – liczba `alarm`,
 #   zablokowane – kłódka, kupione – `OWNED`). Zakładki półek – trzy pikselowe szyldy na łańcuszkach spod paska.
-# - UI (pikselowe, tokeny Pal): górny pasek TabTopBar (‹ BACK, tytuł, Krew/Dusze/Złom, piasek `m:ss`), dymek demona
+# - UI (pikselowe, tokeny Pal): bez górnego paska (20.12.2026; zasoby w panelu bocznym), dymek demona
 #   nad Ladą (kwestia półki / „SPRZEDANE”), karta wybranego towaru na Ladzie (rodzina, nazwa, linia, opis,
 #   stan/cel, powód blokady `WHY_*`, cena, przycisk BUY / BUILD).
 # Klik w towar = wybór (karta), BUY na karcie = `GameAPI.decide` (`buy_schematic` z `preview.crystals_auto`,
@@ -20,7 +20,7 @@
 # liczy. Piasek płynie (D237). Bez efektów kasyna – zakup = ramka `bone` metki + kwestia demona.
 # Odświeżanie: zdarzenia EventBus (`TabBits.EVENTS`) + rzadki zegar RARE_S tylko, gdy na półce jest cena w piasku.
 # API (kontrakt zakładki PanelTabs): instancja `shop_screen.tscn` → add_child (pod CanvasLayer hosta);
-# `setup({"tab": "machines"})` przed dodaniem (opcjonalnie); ‹ BACK / Esc / `close()` → sygnał `close_requested`
+# `setup({"tab": "machines"})` przed dodaniem (opcjonalnie); Esc / `close()` → sygnał `close_requested`
 # (zwalnia host).
 class_name ShopScreen
 extends Control
@@ -29,11 +29,13 @@ signal close_requested
 
 const TABS: Array[StringName] = [&"schematics", &"machines", &"wares"]
 const FAM_ORDER: Array[String] = ["verdict", "trial", "penance"]
-const TOP_H := TabTopBar.H
+## Bez górnego paska (autor 20.12.2026: „górny pasek do usunięcia” – zasoby i piasek są w panelu bocznym; wyjście:
+## Esc albo ponowny klik w ikonę sklepu w panelu – PanelTabs zamyka aktywną zakładkę). Szyldy wiszą od górnej krawędzi.
+const TOP_H := 0
 const MARGIN := 24
 ## Lewa strefa: demon za Ladą, dymek nad nim, karta towaru na Ladzie.
 const LEFT_W := 520
-const SAY_Y := 104
+const SAY_Y := 40
 const SAY_H := 128
 const DEMON_FOOT := 716.0
 const DEMON_H := 520.0
@@ -42,7 +44,7 @@ const DESK_SIZE := Vector2(500, 118)
 const CARD_Y := 776
 ## Prawa strefa: szyldy-zakładki + regał 4×2.
 const SHELF_X := 552
-const SIGN_Y := 104
+const SIGN_Y := 40
 const SIGN_SIZE := Vector2(212, 56)
 const COLS := 4
 const ROWS := 2
@@ -69,7 +71,6 @@ var tab := &"schematics"
 var _full: Control
 var _bd: TabBackdrop
 var _ui: Control
-var _bar: TabTopBar
 var _signs: Control
 var _slots: Control
 var _say: J4Box
@@ -119,9 +120,6 @@ func _ready() -> void:
 	_card = J4Box.make([[Pal.INK, 3], [Pal.PANEL, 2]], Pal.VOID_2, 6, Vector4(18, 12, 18, 14))
 	_card.name = "Card"
 	_ui.add_child(_card)
-	_bar = TabTopBar.new()
-	_bar.back_pressed.connect(close)
-	_ui.add_child(_bar)
 	_full.resized.connect(func() -> void:
 		_sig = ""
 		refresh())
@@ -191,7 +189,6 @@ func refresh() -> void:
 	if sig == _sig:
 		return
 	_sig = sig
-	_fill_top(snap)
 	_fill_signs()
 	_fill_room()
 	_fill_card()
@@ -327,18 +324,6 @@ static func _find_in(list: Array[Dictionary], key: String) -> Dictionary:
 ## Ukryta cena (legendarne / nieznane – rzadkości nie widać przed odsłonięciem).
 static func _hidden(it: Dictionary) -> bool:
 	return bool(it["owned"]) or str(it["why"]) in ["legendary", "unknown"]
-
-
-# --- górny pasek (TabTopBar) ---------------------------------------------------------------------------------------
-
-func _fill_top(snap: Dictionary) -> void:
-	_bar.begin()
-	_bar.title(tr("UI_SHOP_TITLE"))
-	_bar.spacer()
-	_bar.res(&"icon_blood", int(snap.get("blood", 0)))
-	_bar.res(&"icon_soul", int(snap.get("souls", 0)))
-	_bar.res(&"icon_scrap", int(snap.get("scrap", 0)))
-	_bar.time_pill()
 
 
 # --- szyldy-zakładki i stronicowanie -----------------------------------------------------------------------------

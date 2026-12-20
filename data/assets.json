@@ -1101,7 +1101,7 @@
       "source": "art/anim_v3/reels_bonus_src/_wejscie/bonus_art/best/side-panel-top.png → art/v3/gen_reel_bonus_assets.py",
       "display_scale": 1,
       "filter": "linear",
-      "note": "maszyna bonusowa (wariant B „Krwawy ołtarz”, 16.12.2026): góra ramy – sloty v6, wnęki kolumny złączone w 3 wysokie bębny (17.12.2026, merge_reels w generatorze); podmieniana pod kurtyną przemiany (ReelBonus)"
+      "note": "maszyna bonusowa (wariant B „Krwawy ołtarz”, 16.12.2026): góra ramy – sloty v6, wnęki kolumny złączone w 3 wysokie bębny (17.12.2026, merge_reels w generatorze); podmieniana pod kurtyną przemiany (ReelBonus); 19.12.2026 retusz wg wzoru autora (art/v3/src/side_panel_bonus_retusz: bez łańcuchów po bokach i listwy z kroplami, jasne krzyże na proporcach)"
     },
     {
       "id": "side_panel_bonus_fill",
@@ -10503,6 +10503,843 @@
         36
       ],
       "_old_scale": 3
+    },
+    {
+      "id": "victim_heretic",
+      "file": "assets/sprites/v3/cellar/victim_heretic.png",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (19.12.2026) · art/v3/src/ofiary_19_12/heretic_src.png → art/v3/cut_victims_19_12.py",
+      "note": "Ofiara specjalna Heretyk (special_heretic): pixel art autora zredukowany do siatki logicznej, tło → alfa, paleta tokenów, zmiękczone jak ofiary v4; stopy y=211; bez animacji – ruch tweenami (Damned)",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "victim_heretic_glow_1",
+      "file": "assets/sprites/v3/cellar/victim_heretic_glow_1.png",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (19.12.2026) · art/v3/src/ofiary_19_12/heretic_src.png → art/v3/cut_victims_19_12.py",
+      "note": "Sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_heretic` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned); generowana z sylwetki (art/v3/cut_victims_19_12.py)",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "victim_heretic_glow_2",
+      "file": "assets/sprites/v3/cellar/victim_heretic_glow_2.png",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (19.12.2026) · art/v3/src/ofiary_19_12/heretic_src.png → art/v3/cut_victims_19_12.py",
+      "note": "Sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_heretic` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned); generowana z sylwetki (art/v3/cut_victims_19_12.py)",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "victim_peddler",
+      "file": "assets/sprites/v3/cellar/victim_peddler.png",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (19.12.2026) · art/v3/src/ofiary_19_12/peddler_src.png → art/v3/cut_victims_19_12.py",
+      "note": "Ofiara specjalna Handlarz (special_peddler): pixel art autora zredukowany do siatki logicznej, tło → alfa, paleta tokenów, zmiękczone jak ofiary v4; stopy y=211; bez animacji – ruch tweenami (Damned)",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "victim_peddler_glow_1",
+      "file": "assets/sprites/v3/cellar/victim_peddler_glow_1.png",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (19.12.2026) · art/v3/src/ofiary_19_12/peddler_src.png → art/v3/cut_victims_19_12.py",
+      "note": "Sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_peddler` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned); generowana z sylwetki (art/v3/cut_victims_19_12.py)",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "victim_peddler_glow_2",
+      "file": "assets/sprites/v3/cellar/victim_peddler_glow_2.png",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (19.12.2026) · art/v3/src/ofiary_19_12/peddler_src.png → art/v3/cut_victims_19_12.py",
+      "note": "Sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_peddler` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned); generowana z sylwetki (art/v3/cut_victims_19_12.py)",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "victim_succubus",
+      "file": "assets/sprites/v3/cellar/victim_succubus.png",
+      "size": [
+        224,
+        224
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_20_12/succubus_sheet_src.png → art/v3/cut_fiends_20_12.py",
+      "note": "Ofiara Sukkub (art_id dla danych Mechanika): pixel art autora zredukowany do siatki logicznej, tło → alfa, paleta wspólna ofiar (art/v3/victim_palette.json), światła i czerwienie dopasowane do ofiar v4, zmiękczone jak ofiary v4; stopy 4 px nad dołem płótna; bez animacji – ruch tweenami; skala piksela jak ofiary (ciało ≈ wzrost ofiar, skrzydła i rogi poza – płótno 224×224) (Damned)",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "victim_succubus_idle",
+      "file": "assets/anim/victim/victim_succubus_idle.png",
+      "category": "Animacje",
+      "size": [
+        224,
+        224
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/victim.tres",
+      "animations": [
+        "succubus_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z victim_succubus (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 6 fps · 4.00 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Sukkub – 4 s: 2 oddechy (4 px, piksel logiczny grubszy) + 1 wolny ruch skrzydeł, ogon"
+    },
+    {
+      "id": "victim_succubus_glow_1",
+      "file": "assets/sprites/v3/cellar/victim_succubus_glow_1.png",
+      "size": [
+        224,
+        224
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_20_12/succubus_sheet_src.png → art/v3/cut_fiends_20_12.py",
+      "note": "Sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_succubus` w tym samym kadrze; puls 2 kl. 2 fps (Damned); generowana z sylwetki (art/v3/cut_fiends_20_12.py)",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "victim_succubus_glow_2",
+      "file": "assets/sprites/v3/cellar/victim_succubus_glow_2.png",
+      "size": [
+        224,
+        224
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_20_12/succubus_sheet_src.png → art/v3/cut_fiends_20_12.py",
+      "note": "Sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_succubus` w tym samym kadrze; puls 2 kl. 2 fps (Damned); generowana z sylwetki (art/v3/cut_fiends_20_12.py)",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend_whelp",
+      "file": "assets/sprites/v3/cellar/fiend_whelp.png",
+      "size": [
+        152,
+        136
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_20_12/fiends4_src.png → art/v3/cut_fiends_20_12.py",
+      "note": "Demon – mały imp (arkusz 4 demonów autora): siatka logiczna, tło → alfa, paleta wspólna ofiar (art/v3/victim_palette.json), światła i czerwienie dopasowane do ofiar v4, zmiękczone jak ofiary v4; stopy 4 px nad dołem płótna; bez animacji – ruch tweenami; demony nieco ciemniejsze od ofiar (światła L* p97 ≈ 41 vs 48); wspólna skala demonów, wysokości wg źródła",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend_whelp_idle",
+      "file": "assets/anim/fiend/fiend_whelp_idle.png",
+      "category": "Animacje",
+      "size": [
+        152,
+        136
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 7,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/fiend/fiend.tres",
+      "animations": [
+        "whelp_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z fiend_whelp (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 7 fps · 3.43 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Szczenię – 3,4 s"
+    },
+    {
+      "id": "fiend_stalker",
+      "file": "assets/sprites/v3/cellar/fiend_stalker.png",
+      "size": [
+        208,
+        232
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_20_12/fiends4_src.png → art/v3/cut_fiends_20_12.py",
+      "note": "Demon – skrzydlaty demon (arkusz 4 demonów autora): siatka logiczna, tło → alfa, paleta wspólna ofiar (art/v3/victim_palette.json), światła i czerwienie dopasowane do ofiar v4, zmiękczone jak ofiary v4; stopy 4 px nad dołem płótna; bez animacji – ruch tweenami; demony nieco ciemniejsze od ofiar (światła L* p97 ≈ 41 vs 48); wspólna skala demonów, wysokości wg źródła",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend_stalker_idle",
+      "file": "assets/anim/fiend/fiend_stalker_idle.png",
+      "category": "Animacje",
+      "size": [
+        208,
+        232
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/fiend/fiend.tres",
+      "animations": [
+        "stalker_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z fiend_stalker (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 6 fps · 4.00 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Tropiciel – 4 s"
+    },
+    {
+      "id": "fiend_brute",
+      "file": "assets/sprites/v3/cellar/fiend_brute.png",
+      "size": [
+        272,
+        272
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_20_12/fiends4_src.png → art/v3/cut_fiends_20_12.py",
+      "note": "Demon – osiłek (arkusz 4 demonów autora): siatka logiczna, tło → alfa, paleta wspólna ofiar (art/v3/victim_palette.json), światła i czerwienie dopasowane do ofiar v4, zmiękczone jak ofiary v4; stopy 4 px nad dołem płótna; bez animacji – ruch tweenami; demony nieco ciemniejsze od ofiar (światła L* p97 ≈ 41 vs 48); wspólna skala demonów, wysokości wg źródła",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend_brute_idle",
+      "file": "assets/anim/fiend/fiend_brute_idle.png",
+      "category": "Animacje",
+      "size": [
+        272,
+        272
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/fiend/fiend.tres",
+      "animations": [
+        "brute_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z fiend_brute (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 5 fps · 4.80 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Osiłek – wolniej (5 fps, 4,8 s), głębszy oddech 5 px"
+    },
+    {
+      "id": "fiend_matron",
+      "file": "assets/sprites/v3/cellar/fiend_matron.png",
+      "size": [
+        192,
+        296
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_20_12/fiends4_src.png → art/v3/cut_fiends_20_12.py",
+      "note": "Demon – demonica (arkusz 4 demonów autora): siatka logiczna, tło → alfa, paleta wspólna ofiar (art/v3/victim_palette.json), światła i czerwienie dopasowane do ofiar v4, zmiękczone jak ofiary v4; stopy 4 px nad dołem płótna; bez animacji – ruch tweenami; demony nieco ciemniejsze od ofiar (światła L* p97 ≈ 41 vs 48); wspólna skala demonów, wysokości wg źródła",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend_matron_idle",
+      "file": "assets/anim/fiend/fiend_matron_idle.png",
+      "category": "Animacje",
+      "size": [
+        192,
+        296
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/fiend/fiend.tres",
+      "animations": [
+        "matron_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z fiend_matron (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 6 fps · 4.00 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Matrona – 4 s"
+    },
+    {
+      "id": "victim_light_idle",
+      "file": "assets/anim/victim/victim_light_idle.png",
+      "category": "Animacje",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 8,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/victim.tres",
+      "animations": [
+        "light_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z victim_light (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 8 kl. · 8 fps · 2.12 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Lekki – płytki oddech (2,1 s)"
+    },
+    {
+      "id": "victim_medium_idle",
+      "file": "assets/anim/victim/victim_medium_idle.png",
+      "category": "Animacje",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 8,
+      "loop": true,
+      "durations": [
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/victim.tres",
+      "animations": [
+        "medium_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z victim_medium (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 8 kl. · 8 fps · 2.25 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Średni – oddech 2,25 s"
+    },
+    {
+      "id": "victim_heavy_idle",
+      "file": "assets/anim/victim/victim_heavy_idle.png",
+      "category": "Animacje",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/victim.tres",
+      "animations": [
+        "heavy_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z victim_heavy (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 8 kl. · 6 fps · 2.17 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Ciężki – wolniejszy (6 fps, 2,2 s) i głębszy oddech (4 px)"
+    },
+    {
+      "id": "victim_innocent_idle",
+      "file": "assets/anim/victim/victim_innocent_idle.png",
+      "category": "Animacje",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 7,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/victim.tres",
+      "animations": [
+        "innocent_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z victim_innocent (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 8 kl. · 7 fps · 2.29 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Niewinna – 2,3 s"
+    },
+    {
+      "id": "victim_clockmaker_idle",
+      "file": "assets/anim/victim/victim_clockmaker_idle.png",
+      "category": "Animacje",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 8,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/victim.tres",
+      "animations": [
+        "clockmaker_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z victim_clockmaker (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 8 kl. · 8 fps · 2.25 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Zegarmistrz – 2,25 s"
+    },
+    {
+      "id": "victim_smith_idle",
+      "file": "assets/anim/victim/victim_smith_idle.png",
+      "category": "Animacje",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 7,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/victim.tres",
+      "animations": [
+        "smith_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z victim_smith (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 8 kl. · 7 fps · 2.29 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Kowal – 2,3 s; młot na ziemi stoi (pod linią bioder)"
+    },
+    {
+      "id": "victim_usurer_idle",
+      "file": "assets/anim/victim/victim_usurer_idle.png",
+      "category": "Animacje",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 8,
+      "loop": true,
+      "durations": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/victim.tres",
+      "animations": [
+        "usurer_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z victim_usurer (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 8 kl. · 8 fps · 2.12 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Lichwiarz – 2,1 s (cylinder 4 px pod górą kadru – amp 3 mieści się)"
+    },
+    {
+      "id": "victim_gambler_idle",
+      "file": "assets/anim/victim/victim_gambler_idle.png",
+      "category": "Animacje",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 8,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/victim.tres",
+      "animations": [
+        "gambler_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z victim_gambler (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 8 kl. · 8 fps · 2.12 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Hazardzista – 2,1 s + drgnięcie karty"
+    },
+    {
+      "id": "victim_priest_idle",
+      "file": "assets/anim/victim/victim_priest_idle.png",
+      "category": "Animacje",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 7,
+      "loop": true,
+      "durations": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/victim.tres",
+      "animations": [
+        "priest_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z victim_priest (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 8 kl. · 7 fps · 2.29 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Ksiądz – 2,3 s"
+    },
+    {
+      "id": "victim_heretic_idle",
+      "file": "assets/anim/victim/victim_heretic_idle.png",
+      "category": "Animacje",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 7,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/victim.tres",
+      "animations": [
+        "heretic_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z victim_heretic (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 8 kl. · 7 fps · 2.29 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Heretyk – 2,3 s + fala szaty"
+    },
+    {
+      "id": "victim_peddler_idle",
+      "file": "assets/anim/victim/victim_peddler_idle.png",
+      "category": "Animacje",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 8,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/victim.tres",
+      "animations": [
+        "peddler_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z victim_peddler (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 8 kl. · 8 fps · 2.12 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Handlarz – 2,1 s + opadający worek"
     },
     {
       "id": "hooks_hook",
@@ -31733,20 +32570,42 @@
       "file": "assets/sprites/reels_bonus/panel_trial.png",
       "category": "Ekrany",
       "size": [
-        600,
-        354
+        590,
+        350
       ],
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
       "frames": 1,
       "anchor": [
-        300,
-        177
+        295,
+        175
       ],
       "status": "placeholder",
-      "source": "robocze: wycięte i odprostowane z makiety autora 19.12.2026 (scratchpad wzorce/proba_kadr_makieta.jpg), spikselizowane do 200×118 i powiększone ×3 bez wygładzania do 600×354 (proporcje 1,69:1; ilustracja – filter linear, piksele zapisane w pliku); docelowa ilustracja z ComfyUI",
-      "note": "wnętrze kadru komiksowego „OSTATECZNA PRÓBA” (ReelBonusBanner – rama rysowana kodem, przechył i perspektywa w kodzie); dół przyciemniony – zasłania go napis. Podmiana: dowolny rozmiar o proporcjach ok. 1,69:1, display_scale tak, by szerokość na ekranie ≈ 600 px"
+      "source": "robocze: wycięte z makiety autora 19.12.2026 (scratchpad wzorce/proba_kadr_makieta.jpg) – odprostowane homografią wnętrza kadru do 590×350 (proporcje 1,69:1), umiarkowana pikselizacja 2 px, bez przyciemniania; litery napisu z dołu usunięte (inpaint); docelowa ilustracja z ComfyUI",
+      "note": "wnętrze kadru komiksowego „OSTATECZNA PRÓBA” (ReelBonusBanner): rysowane w czworokąt wnętrza z układu makiety (perspektywa i przechył w kodzie), rama – reels_bonus_panel_frame. Podmiana: proporcje ok. 1,69:1"
+    },
+    {
+      "id": "reels_bonus_panel_frame",
+      "file": "assets/sprites/reels_bonus/panel_frame.png",
+      "category": "Ekrany",
+      "size": [
+        642,
+        402
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "filter": "linear",
+      "frames": 1,
+      "inner": [
+        26,
+        26,
+        616,
+        376
+      ],
+      "status": "placeholder",
+      "source": "robocze: stalowa rama kadru wycięta z makiety autora 19.12.2026 tą samą homografią co ilustracja (margines 26 px), dolna listwa pod napisem uzupełniona odbitą górną; alfa poza ramą 0",
+      "note": "rama kadru „OSTATECZNA PRÓBA” (ReelBonusBanner); `inner` = prostokąt wnętrza (px pliku), w który wpada reels_bonus_panel_trial"
     },
     {
       "id": "reel_bigshot_banner_pl_static",
@@ -56267,6 +57126,20 @@
       "note": "lico liter tytułu (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)."
     },
     {
+      "id": "pause_parchment",
+      "file": "assets/ui/menu/pause_parchment.png",
+      "size": [
+        264,
+        260
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_pause_parchment.py (pixel art, tokeny palety; wzór: papirusy wyboru ofiar reels_scrolls)",
+      "note": "papirus menu pauzy na środku ekranu, NinePatch ×2 (patch: góra/dół 24, boki 18, środek TILE_FIT) – scripts/ui/pause_menu_screen.gd."
+    },
+    {
       "id": "hud_menu_button",
       "file": "assets/ui/menu/hud_menu_button.png",
       "size": [
@@ -56379,6 +57252,1074 @@
       "status": "placeholder",
       "source": "v3: art/v3/gen_big_event.py – wzorzec „duże wydarzenie” (BigEventFx, scripts/ui/big_event_fx.gd), 19.12.2026",
       "note": "gęste, ostre promienie (64) – mocne białe światło dużego wydarzenia (makieta Ostatecznej Próby)"
+    },
+    {
+      "id": "big_event_glyphs_white",
+      "file": "assets/ui/big_event/glyphs_white.png",
+      "category": "Interfejs",
+      "size": [
+        2048,
+        860
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "filter": "linear",
+      "frames": 1,
+      "meta": "assets/ui/big_event/glyphs.json",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_big_event.py – wzorzec „duże wydarzenie” (BigEventFx), 20.12.2026",
+      "note": "atlas glifów tytułu białego (lico kość, czarna obwódka, biały rant, obrys ink, bez czerwieni) – „ZDOBYTO SCHEMAT!”"
+    },
+    {
+      "id": "big_event_rays_focus",
+      "file": "assets/ui/big_event/rays_focus.png",
+      "category": "Interfejs",
+      "size": [
+        768,
+        768
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "filter": "linear",
+      "frames": 1,
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_big_event.py – wzorzec „duże wydarzenie” (BigEventFx), 20.12.2026",
+      "note": "skupione promienie (56, różnej długości, szybko gasnące) – białe światło zdobytego schematu"
+    },
+    {
+      "id": "shop_bg",
+      "file": "assets/sprites/v3/shop/shop-bg.png",
+      "size": [
+        1401,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/gen_shop_bg.py z art/v3/src/sklep_tlo_zrodlo.png (grafika autora, 20.12.2026)",
+      "note": "tło Sklepu Demona bez ramek slotów: całe pole gry sklepu 1920−519 × 1080 (bez górnego paska); pełna wysokość źródła, boki przycięte ~40 px źródła; podgląd tests/scenes/shop_bg_probe",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "shop_slot_frame",
+      "file": "assets/sprites/v3/shop/shop-slot-frame.png",
+      "size": [
+        142,
+        166
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/gen_shop_bg.py – ramka wycięta z art/v3/src/sklep_tlo_zrodlo.png",
+      "note": "kamienna ramka slotu (okno na ikonę + plakietka na cenę); geometria okna/plakietki/odstępu w shop-slot-frame.json; kod rozkłada N ramek w rzędzie",
+      "display_scale": 1.1321,
+      "filter": "linear"
+    },
+    {
+      "id": "fiend_imp_1",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_imp_1.png",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Ranga demonów: Imp (na później, bez danych .tres); paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy 211 (H−5), skala piksela jak ofiary",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend_imp_1_idle",
+      "file": "assets/anim/fiend/fiend_imp_1_idle.png",
+      "category": "Animacje",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 7,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/fiend/fiend.tres",
+      "animations": [
+        "imp_1_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z fiend_imp_1 (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 7 fps · 3.43 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). chochlik"
+    },
+    {
+      "id": "fiend_imp_2",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_imp_2.png",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Ranga demonów: Imp (na później, bez danych .tres); paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy 211 (H−5), skala piksela jak ofiary",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend_imp_2_idle",
+      "file": "assets/anim/fiend/fiend_imp_2_idle.png",
+      "category": "Animacje",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/fiend/fiend.tres",
+      "animations": [
+        "imp_2_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z fiend_imp_2 (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 6 fps · 4.00 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). chochlik"
+    },
+    {
+      "id": "fiend_imp_3",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_imp_3.png",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Ranga demonów: Imp (na później, bez danych .tres); paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy 211 (H−5), skala piksela jak ofiary",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend_imp_3_idle",
+      "file": "assets/anim/fiend/fiend_imp_3_idle.png",
+      "category": "Animacje",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 7,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/fiend/fiend.tres",
+      "animations": [
+        "imp_3_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z fiend_imp_3 (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 7 fps · 3.57 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). chochlik"
+    },
+    {
+      "id": "fiend_imp_4",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_imp_4.png",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Ranga demonów: Imp (na później, bez danych .tres); paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy 211 (H−5), skala piksela jak ofiary",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend_imp_4_idle",
+      "file": "assets/anim/fiend/fiend_imp_4_idle.png",
+      "category": "Animacje",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/fiend/fiend.tres",
+      "animations": [
+        "imp_4_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z fiend_imp_4 (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 6 fps · 4.17 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). chochlik"
+    },
+    {
+      "id": "fiend_demon_1",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_demon_1.png",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Ranga demonów: Demon (na później, bez danych .tres); paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy 211 (H−5), skala piksela jak ofiary",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend_demon_1_idle",
+      "file": "assets/anim/fiend/fiend_demon_1_idle.png",
+      "category": "Animacje",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/fiend/fiend.tres",
+      "animations": [
+        "demon_1_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z fiend_demon_1 (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 6 fps · 4.00 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). demon"
+    },
+    {
+      "id": "fiend_demon_2",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_demon_2.png",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Ranga demonów: Demon (na później, bez danych .tres); paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy 211 (H−5), skala piksela jak ofiary",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend_demon_2_idle",
+      "file": "assets/anim/fiend/fiend_demon_2_idle.png",
+      "category": "Animacje",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 7,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/fiend/fiend.tres",
+      "animations": [
+        "demon_2_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z fiend_demon_2 (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 7 fps · 3.43 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). demon"
+    },
+    {
+      "id": "fiend_demon_3",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_demon_3.png",
+      "size": [
+        184,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Ranga demonów: Demon (na później, bez danych .tres); paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy 211 (H−5), skala piksela jak ofiary",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend_demon_3_idle",
+      "file": "assets/anim/fiend/fiend_demon_3_idle.png",
+      "category": "Animacje",
+      "size": [
+        184,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/fiend/fiend.tres",
+      "animations": [
+        "demon_3_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z fiend_demon_3 (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 6 fps · 4.17 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). demon ze skrzydłami"
+    },
+    {
+      "id": "fiend_devil_1",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_devil_1.png",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Ranga demonów: Diabeł (na później, bez danych .tres); paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy 211 (H−5), skala piksela jak ofiary",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend_devil_1_idle",
+      "file": "assets/anim/fiend/fiend_devil_1_idle.png",
+      "category": "Animacje",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 7,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/fiend/fiend.tres",
+      "animations": [
+        "devil_1_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z fiend_devil_1 (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 7 fps · 3.57 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). diabeł"
+    },
+    {
+      "id": "fiend_devil_2",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_devil_2.png",
+      "size": [
+        168,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Ranga demonów: Diabeł (na później, bez danych .tres); paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy 211 (H−5), skala piksela jak ofiary",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend_devil_2_idle",
+      "file": "assets/anim/fiend/fiend_devil_2_idle.png",
+      "category": "Animacje",
+      "size": [
+        168,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/fiend/fiend.tres",
+      "animations": [
+        "devil_2_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z fiend_devil_2 (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 6 fps · 4.00 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). diabeł (masywny)"
+    },
+    {
+      "id": "fiend_devil_3",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_devil_3.png",
+      "size": [
+        174,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Ranga demonów: Diabeł (na później, bez danych .tres); paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy 211 (H−5), skala piksela jak ofiary",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend_devil_3_idle",
+      "file": "assets/anim/fiend/fiend_devil_3_idle.png",
+      "category": "Animacje",
+      "size": [
+        174,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 7,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/fiend/fiend.tres",
+      "animations": [
+        "devil_3_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z fiend_devil_3 (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 7 fps · 3.43 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). diabeł ze skrzydłami"
+    },
+    {
+      "id": "fiend_archdevil_1",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_archdevil_1.png",
+      "size": [
+        152,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Ranga demonów: Arcydiabeł (na później, bez danych .tres); paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy 211 (H−5), skala piksela jak ofiary",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend_archdevil_1_idle",
+      "file": "assets/anim/fiend/fiend_archdevil_1_idle.png",
+      "category": "Animacje",
+      "size": [
+        152,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/fiend/fiend.tres",
+      "animations": [
+        "archdevil_1_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z fiend_archdevil_1 (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 6 fps · 4.00 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). arcydiabeł"
+    },
+    {
+      "id": "fiend_archdevil_2",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_archdevil_2.png",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Ranga demonów: Arcydiabeł (na później, bez danych .tres); paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy 211 (H−5), skala piksela jak ofiary",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend_archdevil_2_idle",
+      "file": "assets/anim/fiend/fiend_archdevil_2_idle.png",
+      "category": "Animacje",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 7,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/fiend/fiend.tres",
+      "animations": [
+        "archdevil_2_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z fiend_archdevil_2 (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 7 fps · 3.43 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). arcydiabeł z laską (laska rozciąga się z dłonią)"
+    },
+    {
+      "id": "fiend_archdevil_3",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_archdevil_3.png",
+      "size": [
+        164,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Ranga demonów: Arcydiabeł (na później, bez danych .tres); paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy 211 (H−5), skala piksela jak ofiary",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend_archdevil_3_idle",
+      "file": "assets/anim/fiend/fiend_archdevil_3_idle.png",
+      "category": "Animacje",
+      "size": [
+        164,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/fiend/fiend.tres",
+      "animations": [
+        "archdevil_3_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z fiend_archdevil_3 (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 6 fps · 4.17 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). arcydiabeł ze skrzydłami"
+    },
+    {
+      "id": "fiend_prince_1",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_prince_1.png",
+      "size": [
+        162,
+        226
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Ranga demonów: Książę Otchłani (na później, bez danych .tres); paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy 221 (H−5), skala piksela jak ofiary",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend_prince_1_idle",
+      "file": "assets/anim/fiend/fiend_prince_1_idle.png",
+      "category": "Animacje",
+      "size": [
+        162,
+        226
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/fiend/fiend.tres",
+      "animations": [
+        "prince_1_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z fiend_prince_1 (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 6 fps · 4.00 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). książę z berłem"
+    },
+    {
+      "id": "fiend_prince_2",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_prince_2.png",
+      "size": [
+        152,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Ranga demonów: Książę Otchłani (na później, bez danych .tres); paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy 211 (H−5), skala piksela jak ofiary",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend_prince_2_idle",
+      "file": "assets/anim/fiend/fiend_prince_2_idle.png",
+      "category": "Animacje",
+      "size": [
+        152,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/fiend/fiend.tres",
+      "animations": [
+        "prince_2_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z fiend_prince_2 (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 5 fps · 4.80 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). książę (masywny, wolniej)"
+    },
+    {
+      "id": "fiend_prince_3",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_prince_3.png",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Ranga demonów: Książę Otchłani (na później, bez danych .tres); paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy 211 (H−5), skala piksela jak ofiary",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend_prince_3_idle",
+      "file": "assets/anim/fiend/fiend_prince_3_idle.png",
+      "category": "Animacje",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/fiend/fiend.tres",
+      "animations": [
+        "prince_3_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z fiend_prince_3 (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 6 fps · 4.17 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). książę"
+    },
+    {
+      "id": "fiend_lucifer",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_lucifer.png",
+      "size": [
+        376,
+        233
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Ranga demonów: Lucyfer (na później, bez danych .tres); paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy 228 (H−5), skala piksela jak ofiary",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend_lucifer_idle",
+      "file": "assets/anim/fiend/fiend_lucifer_idle.png",
+      "category": "Animacje",
+      "size": [
+        376,
+        233
+      ],
+      "scale": 1,
+      "display_scale": 0.4,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/fiend/fiend.tres",
+      "animations": [
+        "lucifer_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z fiend_lucifer (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 5 fps · 4.80 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Lucyfer – 4,8 s, szerokie skrzydła"
     }
   ]
 }

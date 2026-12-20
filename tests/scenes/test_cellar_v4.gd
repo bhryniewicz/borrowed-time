@@ -28,6 +28,7 @@ func before_all() -> void:
 func after_each() -> void:
 	Settings.set_value(&"reduce_motion", false)
 	Settings.set_value(&"tutorial_skip", _tutorial_skip)
+	DB.reset_overrides()
 
 
 func after_all() -> void:
@@ -353,9 +354,11 @@ func test_tribute_badge_always_counts_down() -> void:
 	assert_false(t.visible, "Danina wyłączona – bez licznika")
 
 
+## Danina jest wyłączona w danych (`tribute.enabled: false`, decyzja autora) – test włącza ją nadpisaniem w pamięci,
+## żeby sprawdzić samo podpięcie przycisku PAY pod `pay_tribute`.
 func test_tribute_click_calls_pay_tribute() -> void:
 	Save.enabled = false
-	GameAPI.start_life({"seed": 3})
+	GameAPI.start_life({"seed": 3, "overrides": {"tribute.enabled": true}})
 	Run.earn(&"blood", 500, &"test")
 	var every := float((Run.snapshot().get("tribute", {}) as Dictionary).get("interval_s", 90.0))
 	GameAPI.advance(DB.balance.s_to_ticks(every + 1.0))
@@ -613,6 +616,14 @@ func test_huge_win_plays_lines_without_big_shot() -> void:
 	var rb := ReelPlay.from_payload(p)
 	assert_true(rb.big_shot, "wejście w bonus – pokaz Wielkiego Strzału")
 	assert_false(ReelWinFx.owns(rb), "bez pokazów linii v2 (okrzyk na nadprożu, kwota w polu) – kwota na tabliczce")
+	# autor 19.12.2026 („nie animuje każdej wygranej linii”): pola linii grają pokaz symbolu także przy wejściu w bonus
+	assert_true(ReelWinFx.animates(rb), "wejście w bonus – trafione pola grają pokaz symbolu")
+	for li: Variant in DB.balance.get_value("reels.lines", []):
+		var wl := {"sym": "soul", "res": "souls", "amount": 6.0, "grade": 1, "line": 0, "cells": li}
+		var rl := ReelPlay.from_payload({"grid": [], "wins": [wl], "total": {}, "tier": 1, "mode": "normal"})
+		assert_true(ReelWinFx.animates(rl), "linia %s – pokaz symboli" % str(li))
+		assert_eq(Array(rl.shows[0]["cells"]), Array(li).map(func(c: Variant) -> int: return int(c)),
+			"linia %s – wszystkie 3 pola w pokazie" % str(li))
 	var pb := p.duplicate()
 	pb["mode"] = "bonus"
 	assert_false(ReelBigShot._wants(pb), "spin bonusowy – bez pokazu")
@@ -761,3 +772,69 @@ func test_bonus_trigger_starts_banner() -> void:
 	assert_true(bonus.banner.ready_for_pull(), "komunikat gotowy – można ciągnąć")
 	assert_false(p.lever().busy, "wajcha czynna po wejściu tabliczki")
 	GameAPI.decide({"id": "debug_end_life"})
+
+
+## 20.12.2026: nowy (nieobejrzany) schemat – białe światło w łuku zakładki MASZYNY, światło i romb przy pozycji na
+## ekranie Maszyn; obejrzane (schematics_mark_seen) dopiero po najechaniu / kliknięciu albo przy wyjściu z ekranu.
+func test_new_schematic_highlight_and_mark_seen() -> void:
+	Save.enabled = false
+	GameAPI.start_life({"seed": 3})
+	var id := &""
+	for n: Dictionary in (Run.snapshot().get("schematics", {}) as Dictionary).get("nodes", []):
+		if str(n.get("state", "")) != "bought" and not bool(n.get("legendary", false)) and str(n.get("machine", "")) != "":
+			id = StringName(str(n["id"]))
+			break
+	assert_ne(id, &"", "jest schemat do zdobycia")
+	Run.schematics.grant(id, SchematicSystem.SOURCE_DEBUG)
+	assert_true(Run.schematics.new_ids.has(id), "zdobyty schemat jest nowy")
+	var p := SidePanelJ4.new()
+	p.size = Vector2(SidePanelJ4.frame_width(), 1080)
+	add_child_autofree(p)
+	var tabs := p.tabs()
+	tabs.refresh()
+	var b := tabs.button(&"machines")
+	assert_true(b.fresh, "zakładka MASZYNY: sygnał „jest nowe”")
+	assert_false(b.active, "…i to nie jest stan aktywnej zakładki")
+	b.pressed.emit()
+	var ms := tabs.find_child("MachinesScreen", true, false) as MachinesScreen
+	ms.refresh()
+	var mid := &""
+	for n: Dictionary in (Run.snapshot().get("schematics", {}) as Dictionary).get("nodes", []):
+		if str(n.get("id", "")) == String(id):
+			mid = StringName(str(n["machine"]))
+	assert_true(ms._new.has(mid), "pozycja nowego schematu podświetlona na ekranie Maszyn")
+	assert_true(Run.schematics.new_ids.has(id), "samo wejście na ekran nie oznacza obejrzenia")
+	ms.mark_seen([mid])  # to samo, co najechanie / klik pozycji
+	assert_false(Run.schematics.new_ids.has(id), "po najechaniu: schematics_mark_seen")
+	assert_false(ms._new.has(mid), "światło gaśnie")
+	tabs.close()
+	tabs.refresh()
+	assert_false(tabs.button(&"machines").fresh, "zakładka bez sygnału po obejrzeniu")
+	GameAPI.decide({"id": "debug_end_life"})
+
+
+## Zdobyty schemat v6 (Grafik 20.12.2026; autor: „wybuch biały, napis biały, schemat prosto, Maszyna rysowana na
+## papirusie”): każdy zwykły schemat ma rysunek tuszem `schem_ink_<id>`, pokaz bierze go zamiast okienka,
+## tytuł w stylu `white`, zwój bez przechyłu, wybuch i akcenty napisu bez czerwieni.
+func test_schematic_prize_v6_ink_white_straight() -> void:
+	var red := [Pal.BLOOD, Pal.ALARM, Pal.SCAB, Pal.SCAB_DARK, Pal.SCAB_DEEP, Pal.FLESH, Pal.FLESH_DARK]
+	for f in DirAccess.get_files_at("res://data/schematics"):
+		if not f.ends_with(".tres"):
+			continue
+		var d := load("res://data/schematics/" + f)
+		if d == null or bool(d.get("legendary")):
+			continue
+		assert_true(UiAssets.has_file(StringName("schem_ink_%s" % str(d.get("id")))), "rysunek tuszem: %s" % f)
+	assert_eq(ReelBonusPrize.TILT_DEG, 0.0, "zwój prosto")
+	assert_eq(ReelBonusPrize.TILT_SKEW, 0.0, "bez ścięcia")
+	var pz := ReelBonusPrize.new()
+	var pr := ReelBonusPrize.pick({"prizes": [{"sym": "schematic", "res": "schematic", "amount": 0, "mult": 1.0,
+		"ids": ["iron_maiden"]}], "total": {"schematics": ["iron_maiden"]}})
+	pz.prepare(pr, {})
+	assert_true(pz._big_on, "duże wydarzenie")
+	assert_eq(pz._ink_id, &"schem_ink_iron_maiden", "Maszyna tuszem na pergaminie")
+	assert_eq(pz._big.title_style, "white", "napis biały")
+	for c: Color in pz._big.blast_colors.values() + pz._big.accents.values():
+		assert_false(c in red, "wybuch i napis bez czerwieni: %s" % c.to_html())
+	pz.stop()
+	pz.free()

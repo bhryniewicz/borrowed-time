@@ -6,7 +6,7 @@
 script = ExtResource("1")
 id = &"special_smith"
 name_key = "VICTIM_SPECIAL_SMITH_NAME"
-weight_share = 0.004
+weight_share = 0.0025
 blood = 30
 souls = 30
 only = &""

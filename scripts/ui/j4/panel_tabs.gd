@@ -223,6 +223,8 @@ func refresh() -> void:
 			&"machines":
 				b.disabled = block or not ResourceLoader.exists(SCREENS[&"machines"])
 				b.marked = alive and bool(CellarPanel.build_json().get("alert", false))
+				# nowy (nieobejrzany) schemat – białe światło w łuku (tylko odczyt stanu)
+				b.fresh = alive and Run.schematics != null and not Run.schematics.new_ids.is_empty()
 			&"alembic":  # znacznik = komora gotowa do zebrania
 				b.disabled = block or not ResourceLoader.exists(SCREENS[&"alembic"])
 				b.marked = alive and _any_enabled(&"alembic_collect")

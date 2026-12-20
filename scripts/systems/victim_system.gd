@@ -2,7 +2,7 @@
 # grzechow nie ma; Ciezar zostaje wewnetrznie (wycena Krew/Dusze, wyglad, Tlum/Sito, karty) – UI pokazuje tylko wycene.
 # Wycena = round_currency(def × 1.25^floor(life_time_s / 300) × valuation_mult × [valuation_mult_masked dla mask/sack]).
 # Plakietka pokazuje dokladnie to, co wyplaci Maszyna przed premiami (Passa, Haki, Kat…) – F9.
-# M7: rzadcy (Niewinny + 5 Szczegolnych) i przesuniecie Ciezarow wg Sita – share_table() (jeden pick_weighted
+# M7: rzadcy (Niewinny + Szczegolni z data/victims) i przesuniecie Ciezarow wg Sita – share_table() (jeden pick_weighted
 # strumienia victims, ta sama liczba losowan co w M2); Naznaczeni – osobny strumien "marked" (tylko zwykli; szansa
 # marked_base_pct + marked_pity_pp × ofiary bez Naznaczonego + stat marked_pct_add, reset po trafieniu);
 # wycena × value_mult Tlumu × value_mult Sita (warstwa – mnozniki sie mnoza, O2).

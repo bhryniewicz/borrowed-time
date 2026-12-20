@@ -7,6 +7,9 @@
 # (ease-in) + squash przy lądowaniu, oddech (skala Y, sinus), droga do Maszyny (FloorView, kołysanie ±°), znikanie
 # fade. Rzadcy (`VictimDef.glow`): klatki `<art>_glow_1/2` (sama poświata `alarm`, ten sam kadr co sprite) POD
 # sprite'em, puls 2 kl./s. Ogranicz ruch → bez spadku, oddechu i kołysania; poświata stoi na klatce 1.
+# 20.12 (Animator): jeśli manifest ma pętlę stania `<art>_idle` (taśma generatora art/anim_v3/src/victim_idle.py,
+# kadr 1:1 ze sprite'em), sprite podmienia klatki z jej SpriteFrames (faza wg id ofiary) zamiast oddechu skalą;
+# brak → jak wyżej. Ogranicz ruch → klatka 0 (= sprite statyczny).
 # Naznaczony – bez klepsydry przy wycenie (19.11, autor: nad ofiarą tylko Krew i Dusze).
 # Przegląd 13.11 (Z09, D206/D218, makieta ScreenCellar-v4 `.val`): nad ofiarą TYLKO Krew i Dusze – ok. 50 % większe
 # (Silkscreen 24, ikony 24), na ciemnym tle (`void`, obrys `ink` 3 + ramka `panel` 2, cień 3); wszyscy (zwykli,
@@ -51,6 +54,10 @@ var _glow_t := 0.0
 var _glow_frame := 1
 var _breath_t := 0.0
 var _move: Tween = null
+var _idle: SpriteFrames = null  # pętla stania `<art>_idle` (gdy jest w manifeście)
+var _idle_anim := &""
+var _idle_frame := 0
+var _idle_t := 0.0
 
 
 func _ready() -> void:
@@ -148,9 +155,13 @@ func _ui(key: StringName, fallback: float) -> float:
 
 
 func _process(delta: float) -> void:
-	if _figure == null or Settings.reduce_motion:
+	if _figure == null:
 		return
-	if _move == null or not _move.is_valid() or not _move.is_running():
+	if _idle != null:
+		_step_idle(delta)
+	if Settings.reduce_motion:
+		return
+	if _idle == null and (_move == null or not _move.is_valid() or not _move.is_running()):
 		_breath_t += delta
 		var period := maxf(0.1, _ui(&"victim_breath_s", 2.4))
 		_figure.scale.y = 1.0 + _ui(&"victim_breath_y", 0.015) * 0.5 * (1.0 - cos(TAU * _breath_t / period))
@@ -160,6 +171,46 @@ func _process(delta: float) -> void:
 		if _glow_t >= step:
 			_glow_t = fmod(_glow_t, step)
 			_set_glow_frame(2 if _glow_frame == 1 else 1)
+
+
+## Pętla stania z manifestu (`<art>_idle`); klatka startowa wg id ofiary, żeby rząd nie oddychał równo.
+func _play_idle() -> void:
+	var id := StringName("%s_idle" % _art)
+	_idle = UiAssets.sprite_frames(id)
+	_idle_anim = UiAssets.anim_name(id)
+	if _idle == null or not _idle.has_animation(_idle_anim) or _idle.get_frame_count(_idle_anim) == 0:
+		_idle = null
+		return
+	_figure.scale = Vector2.ONE
+	_idle_t = 0.0
+	_show_idle(0 if Settings.reduce_motion else posmod(victim_id * 3, _idle.get_frame_count(_idle_anim)))
+
+
+## Czas w tikach: klatka trwa duration / fps s; Ogranicz ruch → stoi na klatce 0.
+func _step_idle(delta: float) -> void:
+	if Settings.reduce_motion:
+		if _idle_frame != 0:
+			_show_idle(0)
+		return
+	var fps := _idle.get_animation_speed(_idle_anim)
+	var n := _idle.get_frame_count(_idle_anim)
+	if fps <= 0.0 or n <= 1:
+		return
+	_idle_t += delta
+	var step := _idle.get_frame_duration(_idle_anim, _idle_frame) / fps
+	if _idle_t < step:
+		return
+	var f := _idle_frame
+	while _idle_t >= step:
+		_idle_t -= step
+		f = (f + 1) % n
+		step = _idle.get_frame_duration(_idle_anim, f) / fps
+	_show_idle(f)
+
+
+func _show_idle(f: int) -> void:
+	_idle_frame = f
+	_sprite.texture = _idle.get_frame_texture(_idle_anim, f)
 
 
 func _set_glow_frame(i: int) -> void:
@@ -192,6 +243,7 @@ func _build() -> void:
 		_sprite.texture = UiAssets.texture(_art)
 		_set_glow_frame(1)
 		_fit()
+		_play_idle()
 	var key := "%s|%s|%s|%s|%s|%s|%s" % [weight, victim.get("blood", 0), victim.get("souls", 0),
 		victim.get("only", ""), victim.get("marked", false), victim.get("summoned", false), TranslationServer.get_locale()]
 	if key == _key:

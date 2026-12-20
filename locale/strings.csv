@@ -696,7 +696,6 @@ TUT_FIRST_ALEMBIC,"Do kotła. Za {t} odbierzesz na Zapleczu kryształ. Co skapni
 TUT_FIRST_ALEMBIC_READY,"Alembik przestał kapać. Wejdź na Zaplecze i odbierz, co z niego zostało.","Alembik przestał kapać. Wejdź na Zaplecze i odbierz, co z niego zostało."
 TUT_FIRST_RECRUIT,Pomocnik. Stoi przy Maszynie i sam kładzie na niej zwykłe ofiary. Rzadkich nie tknie – te są twoje.,Pomocnik. Stoi przy Maszynie i sam kładzie na niej zwykłe ofiary. Rzadkich nie tknie – te są twoje.
 TUT_FIRST_RECRUIT_2,"W „HELPERS” przestawisz go do innej Maszyny. Kat pije Krew, Spowiednik je piasek – płać, bo stanie.","W „HELPERS” przestawisz go do innej Maszyny. Kat pije Krew, Spowiednik je piasek – płać, bo stanie."
-TUT_FIRST_HELPER_WAITING,"Wybredny, co? Nic na ścianie mu nie pasuje. Zmień mu Maszynę albo poczekaj na innych.","Wybredny, co? Nic na ścianie mu nie pasuje. Zmień mu Maszynę albo poczekaj na innych."
 TUT_FIRST_UNPAID,"Nie masz czym mu zapłacić, więc stoi. Kat chce Krwi, Spowiednik – piasku. Za darmo nie pracuje nikt.","Nie masz czym mu zapłacić, więc stoi. Kat chce Krwi, Spowiednik – piasku. Za darmo nie pracuje nikt."
 TUT_FIRST_THRESHOLD,Rzadki Ocalony nie pójdzie sam do Chóru – czeka na Progu. Zdecyduj o nim na Zapleczu.,Rzadki Ocalony nie pójdzie sam do Chóru – czeka na Progu. Zdecyduj o nim na Zapleczu.
 TUT_FIRST_HIRE,"Kupiony, nie ocalony. Pracuje tak samo. Następny będzie droższy.","Kupiony, nie ocalony. Pracuje tak samo. Następny będzie droższy."
@@ -737,6 +736,9 @@ CHOIR_SPECIAL_SMITH_DESC,Hammers instead of singing: +{scrap} Scrap every {every
 CHOIR_SPECIAL_USURER_DESC,"Counts your Souls: +{pct}% of them every {every}, at most {cap} Souls.","Liczy twoje Dusze: +{pct}% z nich co {every}, najwyżej {cap} Dusz."
 CHOIR_SPECIAL_GAMBLER_DESC,"Whispers to the coin: +{pts} pts survival in every Trial, cap {cap}%.","Szepcze do monety: +{pts} pkt przeżycia w każdej Próbie, limit {cap}%."
 CHOIR_SPECIAL_PRIEST_DESC,Absolves your recruits: recruiting a Survivor costs no sand.,Rozgrzesza twoich rekrutów: rekrutacja Ocalonego nie kosztuje piasku.
+CHOIR_SPECIAL_HERETIC_DESC,Bleeds for the wrong god: +{blood} Blood every {every}.,Krwawi dla niewłaściwego boga: +{blood} Krwi co {every}.
+CHOIR_SPECIAL_PEDDLER_DESC,"Sells you back your own relics: +{souls} Souls every {every}.","Odsprzedaje ci twoje relikwie: +{souls} Dusz co {every}."
+CHOIR_SPECIAL_SUCCUBUS_DESC,"Takes her tithe in both coins: +{blood} Blood and +{souls} Souls every {every}.","Pobiera dziesięcinę w obu walutach: +{blood} Krwi i +{souls} Dusz co {every}."
 UI_ASSIGN_FMT,ASSIGN · {m},PRZYPISZ · {m}
 UI_UNASSIGN,UNASSIGN,ODWOŁAJ
 UI_DISMISS,DISMISS,ZWOLNIJ
@@ -787,6 +789,9 @@ VICTIM_SPECIAL_SMITH_NAME,SMITH,KOWAL
 VICTIM_SPECIAL_USURER_NAME,USURER,LICHWIARZ
 VICTIM_SPECIAL_GAMBLER_NAME,GAMBLER,HAZARDZISTA
 VICTIM_SPECIAL_PRIEST_NAME,PRIEST,KAPŁAN
+VICTIM_SPECIAL_HERETIC_NAME,HERETIC,HERETYK
+VICTIM_SPECIAL_PEDDLER_NAME,RELIC PEDDLER,HANDLARZ RELIKWII
+VICTIM_SPECIAL_SUCCUBUS_NAME,SUCCUBUS,SUKKUB
 TROPHY_COMMON_NAME,KEEPSAKE,PAMIĄTKA
 TROPHY_COMMON_EFFECT,+{sand} sand (kill limit),+{sand} piasku (limit zabójstw)
 TROPHY_CLOCK_NAME,THE WATCH,ZEGAR

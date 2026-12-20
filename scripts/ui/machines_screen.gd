@@ -24,6 +24,10 @@
 # któryś koszt jest w piasku (dostępność zmienia się z upływem czasu).
 # API (kontrakt zakładki PanelTabs): `setup({"machine": id})` (opcjonalnie, przed add_child), sygnał
 # `close_requested` (‹ BACK / Esc / `close()` – zwalnia host), `tab_requested(id, args)`.
+# 20.12.2026 (nowy schemat): Maszyna, której schemat jest NOWY (`schematics.nodes[].new`), stoi w biało-kościanym
+# świetle z góry (kolumna + plama, jak światło zdobytego schematu / promień przywołania Próby) z oddechem i rombem
+# `bone` nad eksponatem; „Ogranicz ruch” – bez oddechu. Obejrzane (`schematics_mark_seen` z ids) dopiero po najechaniu
+# albo kliknięciu pozycji, a pozostałe nowe – przy wyjściu z ekranu; po oznaczeniu światło gaśnie (NEW_FADE_S).
 class_name MachinesScreen
 extends Control
 
@@ -47,6 +51,11 @@ const CARD_Y := 432
 const CARD_PAD := Vector4(44, 34, 44, 30)
 const RARE_S := 1.0
 const FLASH_S := 2.5
+## światło nowego schematu: oddech (okres s, amplituda), gaśnięcie po obejrzeniu (s)
+const NEW_BREATH := Vector2(2.4, 0.22)
+const NEW_FADE_S := 0.6
+## najechanie zaraz po wejściu (kursor już nad pozycją) nie oznacza obejrzenia – gracz ma najpierw zobaczyć światło
+const NEW_GRACE_S := 1.0
 
 var focus := &""
 
@@ -69,6 +78,9 @@ var _dirty := false
 var _hover := &""
 var _flash_left := 0.0
 var _flash_id := &""
+var _new: Dictionary = {}  # machine id → schematic id (nowy, nieobejrzany)
+var _new_fade: Dictionary = {}  # machine id → s do zgaszenia światła (po oznaczeniu jako obejrzane)
+var _nt := 0.0
 
 
 func setup(args: Dictionary) -> void:
@@ -122,6 +134,13 @@ func _on_event(_p: Dictionary) -> void:
 
 
 func _process(delta: float) -> void:
+	_nt += delta
+	for id: StringName in _new_fade.keys():
+		_new_fade[id] = float(_new_fade[id]) - delta
+		if float(_new_fade[id]) <= 0.0:
+			_new_fade.erase(id)
+	if _glow != null and (not _new_fade.is_empty() or (not _new.is_empty() and not Settings.reduce_motion)):
+		_glow.queue_redraw()
 	if _flash_left > 0.0:
 		_flash_left -= delta
 		if _flash_left <= 0.0:
@@ -157,9 +176,12 @@ func _read() -> void:
 	for m: Dictionary in snap.get("machines", []):
 		_built[StringName(str(m["def"]))] = int(_built.get(StringName(str(m["def"])), 0)) + 1
 	_schem.clear()
+	_new.clear()
 	for n: Dictionary in (snap.get("schematics", {}) as Dictionary).get("nodes", []):
 		if str(n.get("machine", "")) != "":
 			_schem[StringName(str(n["machine"]))] = n
+			if bool(n.get("new", false)):
+				_new[StringName(str(n["machine"]))] = str(n.get("id", ""))
 	_acts.clear()
 	for a: Dictionary in GameAPI.available_actions():
 		if a["id"] == &"build_machine":
@@ -244,7 +266,31 @@ func _pick_default() -> void:
 	focus = (_defs(FAMS[0])[0] as MachineDef).id
 
 
+## Oznacza schematy Maszyn `machines` jako obejrzane (akcja GameAPI); światło gaśnie przez NEW_FADE_S.
+func mark_seen(machines: Array) -> void:
+	var ids: Array = []
+	for m: Variant in machines:
+		var mid := StringName(str(m))
+		if _new.has(mid):
+			ids.append(str(_new[mid]))
+			_new.erase(mid)
+			_new_fade[mid] = 0.0 if Settings.reduce_motion else NEW_FADE_S
+	if ids.is_empty() or not Run.is_alive:
+		return
+	GameAPI.decide({"id": "schematics_mark_seen", "params": {"ids": ids}})
+	if _glow != null:
+		_glow.queue_redraw()
+	if _marks != null:
+		_marks.queue_redraw()
+
+
+func _exit_tree() -> void:
+	if not _new.is_empty():
+		mark_seen(_new.keys())
+
+
 func _select(id: StringName) -> void:
+	mark_seen([id])
 	if focus == id:
 		return
 	focus = id
@@ -387,6 +433,8 @@ func _exhibit(d: MachineDef, feet: Vector2) -> void:
 	RoomBits.clickable(hit, _select.bind(d.id))
 	hit.mouse_entered.connect(func() -> void:
 		_hover = d.id
+		if _nt >= NEW_GRACE_S:
+			mark_seen([d.id])
 		_marks.queue_redraw())
 	hit.mouse_exited.connect(func() -> void:
 		if _hover == d.id:
@@ -702,6 +750,7 @@ class _Glow:
 
 	func _draw() -> void:
 		var disc := TabBackdrop.soft_disc()
+		_draw_new(disc)
 		if _s._hits.has(_s.focus):
 			var r: Rect2 = _s._hits[_s.focus]
 			var c := Pal.FLESH
@@ -713,6 +762,32 @@ class _Glow:
 		sc.a = 0.35
 		var cx := _s._detail_cx()
 		draw_texture_rect(disc, Rect2(Vector2(cx - 260, STAGE_FEET_Y - 300), Vector2(520, 380)), false, sc)
+
+	## Nowy schemat: kolumna światła z góry, plama za eksponatem i na półce (bone / bone-shade, addytywnie).
+	func _draw_new(disc: Texture2D) -> void:
+		var ids: Array = _s._new.keys()
+		for id: Variant in _s._new_fade.keys():
+			if not ids.has(id):
+				ids.append(id)
+		for id: Variant in ids:
+			if not _s._hits.has(id):
+				continue
+			var k := 1.0
+			if _s._new_fade.has(id):
+				k = clampf(float(_s._new_fade[id]) / NEW_FADE_S, 0.0, 1.0)
+			elif not Settings.reduce_motion:
+				k = 1.0 - NEW_BREATH.y * 0.5 + NEW_BREATH.y * 0.5 * sin(_s._nt * TAU / NEW_BREATH.x)
+			if k <= 0.0:
+				continue
+			var r: Rect2 = _s._hits[id]
+			var cx := r.get_center().x
+			var feet := r.position.y + EXHIBIT + 20.0
+			draw_texture_rect(disc, Rect2(Vector2(cx - 70, r.position.y - 150), Vector2(140, feet - r.position.y + 150)),
+				false, Color(Pal.BONE, 0.55 * k))
+			draw_texture_rect(disc, Rect2(Vector2(cx - 140, r.position.y - 20), Vector2(280, 230)), false,
+				Color(Pal.BONE_SHADE, 0.65 * k))
+			draw_texture_rect(disc, Rect2(Vector2(cx - 110, feet - 30), Vector2(220, 60)), false,
+				Color(Pal.BONE, 0.6 * k))
 
 
 ## Narożniki zaznaczenia (UI, płaskie): wybrana – `bone` 4 px, wskazana – `flesh-dark` 3 px.
@@ -727,6 +802,14 @@ class _Marks:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func _draw() -> void:
+		for id: Variant in _s._new.keys():  # romb „nowe” nad eksponatem
+			if _s._hits.has(id):
+				var r: Rect2 = _s._hits[id]
+				var c := Vector2(r.get_center().x, r.position.y + 2)
+				var big := PackedVector2Array([c + Vector2(0, -11), c + Vector2(11, 0), c + Vector2(0, 11), c + Vector2(-11, 0)])
+				var pts := PackedVector2Array([c + Vector2(0, -8), c + Vector2(8, 0), c + Vector2(0, 8), c + Vector2(-8, 0)])
+				draw_colored_polygon(big, Pal.INK)
+				draw_colored_polygon(pts, Pal.BONE)
 		if _s._hover != &"" and _s._hover != _s.focus and _s._hits.has(_s._hover):
 			TabBits.corners(self, _s._hits[_s._hover], Pal.FLESH_DARK, 3.0)
 		if _s._hits.has(_s.focus):

@@ -19,11 +19,16 @@ func _ready() -> void:
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: refresh())
 	EventBus.screen_opened.connect(func(_p: Dictionary) -> void: refresh())
 	EventBus.screen_closed.connect(func(_p: Dictionary) -> void: refresh())
+	EventBus.menu_opened.connect(func(_p: Dictionary) -> void: refresh.call_deferred())
+	EventBus.menu_closed.connect(func(_p: Dictionary) -> void: refresh.call_deferred())
 	refresh()
 
 
 func refresh() -> void:
-	# Nad otwartym ekranem (Lada, Koperta, Stół…) napis zasłaniałby jego treść – tylko na samym polu.
-	visible = Run.is_alive and Hourglass.is_paused() and Run.screen() == &""
+	# Nad otwartym ekranem (Lada, Koperta, Stół…) napis zasłaniałby jego treść – tylko na samym polu; przy menu pauzy
+	# (papirus na środku) też schowany – wystawał zza papirusu.
+	if not is_inside_tree():
+		return
+	visible = Run.is_alive and Hourglass.is_paused() and Run.screen() == &"" and not GameAPI.menu_open
 	_box.reset_size()
 	_box.position = Vector2(roundf(CENTER_X - _box.size.x * 0.5), TOP)

@@ -123,18 +123,14 @@ func test_fresh_account_life1_zero_scrap_two_tier1_builds_sand_only() -> void:
 	assert_eq(Run.machines.instances.size(), 3, "startowa + 2 budowy")
 
 
-func test_state_cycle_idle_active_cooldown_idle() -> void:
+## Autor 19.12.2026: bez przerwy po cyklu – active -> idle w tym samym ticku.
+func test_state_cycle_idle_active_idle() -> void:
 	var m := Run.machines.build(&"sand_cage", true)
 	Run.machines.place_victim(m, _medium())
 	assert_eq(m.state, MachineSystem.ACTIVE)
 	assert_eq(m.work_total_ticks, 120, "6 s = 120 tickow")
 	GameAPI.advance(119)
 	assert_eq(m.state, MachineSystem.ACTIVE)
-	GameAPI.advance(1)
-	assert_eq(m.state, MachineSystem.COOLDOWN)
-	assert_eq(m.cooldown_left_ticks, 20)
-	GameAPI.advance(19)
-	assert_eq(m.state, MachineSystem.COOLDOWN)
 	GameAPI.advance(1)
 	assert_eq(m.state, MachineSystem.IDLE)
 	assert_eq(m.cycles, 1)
@@ -149,7 +145,7 @@ func test_state_events_in_order() -> void:
 	for p: Dictionary in rec.call(&"of", "machine_state_changed"):
 		if int(p["machine"]) == m.id:
 			states.append(p["state"])
-	assert_eq(states, ["occupied", "active", "cooldown", "idle"])
+	assert_eq(states, ["occupied", "active", "idle"])
 	assert_eq(rec.call(&"count", "machine_cycle_finished"), 1)
 
 
@@ -197,17 +193,13 @@ func test_dismantle_blocked_when_active() -> void:
 	assert_false(GameAPI.decide({"id": "dismantle", "params": {"machine": m.id}})["ok"])
 
 
-func test_idle_long_signal_after_15s() -> void:
-	rec = Recorder.new(["machine_idle_long"])
-	GameAPI.advance(DB.balance.s_to_ticks(15.0) - 2)
-	assert_eq(rec.call(&"count", "machine_idle_long"), 0)
-	GameAPI.advance(2)
-	assert_eq(rec.call(&"count", "machine_idle_long"), 1, "Skrzynia Kluczy stoi 15 s")
-	GameAPI.advance(100)
-	assert_eq(rec.call(&"count", "machine_idle_long"), 1, "raz na okres bezczynnosci")
-	var snap: Dictionary = Run.snapshot()
-	assert_true(snap["machines"][0]["idle_long"])
-	assert_true(snap["machines"][0]["pull"], "PULL! – stoi, a ofiary czekaja")
+## Autor 19.12.2026: bez pol prezentacyjnych bezczynnosci i przerwy w snapshocie Maszyny.
+func test_snapshot_without_idle_cooldown_fields() -> void:
+	GameAPI.advance(DB.balance.s_to_ticks(20.0))
+	var d: Dictionary = Run.snapshot()["machines"][0]
+	for k: String in ["idle_s", "idle_long", "pull", "cooldown_left_s", "series_wait_left_s"]:
+		assert_false(d.has(k), k)
+	assert_eq(d["state"], "idle")
 
 
 func test_work_time_mult_innocent_1_5() -> void:

@@ -41,7 +41,7 @@ func test_series_waits_for_full_group() -> void:
 	assert_true(Run.machines.idle_machines().has(m), "niepelna Seria przyjmuje ofiare (place_victim)")
 	GameAPI.advance(floori(_wait_ticks() / 2.0))
 	assert_eq(m.state, MachineSystem.OCCUPIED)
-	assert_gt(float(m.to_json()["series_wait_left_s"]), 0.0)
+	assert_gt(m.series_wait_left_ticks, 0)
 	Run.machines.place_victim(m, _v())
 	assert_eq(m.state, MachineSystem.ACTIVE, "komplet – start")
 	assert_false(Run.machines.idle_machines().has(m))

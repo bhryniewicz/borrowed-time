@@ -40,9 +40,7 @@
     "scrap_start": 0
   },
   "machines": {
-    "_note": "M2 · mechaniki/03 §2.3, §2.8 · M5 (rozbiórka 50%), M11 (przerwa 1 s), M12 (idle 15 s). ROBOCZE: place_walk_s 1 (tylko UI – logicznie od razu), start_machine (H2 Skazaniec; M11 z postaci) · M5: series_wait_s 12 – Seria startuje z niepełną grupą po tylu sekundach od pierwszej ofiary (P-035, D83 2026-11-04: 8 → 12, Klatka pełna 43% → 68–75% cykli · ROBOCZE)",
-    "cooldown_s": 1.0,
-    "idle_pulse_after_s": 15,
+    "_note": "M2 · mechaniki/03 §2.3, §2.8 · M5 (rozbiórka 50%). Autor 19.12.2026: bez przerwy po cyklu (cooldown_s 1 s usunięte – active → idle od razu) i bez pulsu bezczynności (idle_pulse_after_s usunięte). ROBOCZE: place_walk_s 1 (tylko UI – logicznie od razu), start_machine (H2 Skazaniec; M11 z postaci) · M5: series_wait_s 12 – Seria startuje z niepełną grupą po tylu sekundach od pierwszej ofiary (P-035, D83 2026-11-04: 8 → 12, Klatka pełna 43% → 68–75% cykli · ROBOCZE)",
     "place_walk_s": 1.0,
     "dismantle_refund": 0.5,
     "start_machine": "key_chest",
@@ -682,7 +680,8 @@
   },
   "tribute": {
     "_note": "Z24 Danina (D214, D225, D227, D228 – liczby zatwierdzone przez autora 14.11.2026, robocze do M13): co every_s 90 s, −every_step_s 5 s co every_step_years 10 lat, min every_min_s 60; zapowiedź announce_s 10 s przed żądaniem, decide_s 15 s na decyzję, gra nie stoi (zegar Daniny = zegar piasku, stoi w pauzie); kwota = income_s 30 s dochodu (Krew + Dusze / souls_ratio 0,6; średnia z income_window_s 60 s, na starcie z czasu, który minął), bez wzrostu za kolejną, min_blood 25 / min_souls 15; Dusze = souls_ratio × Krew; spłata +paid_years 2 lata, mood_paid +1; brak spłaty – kara z _note_miss, mood_missed −1. ROBOCZE (Mechanik, nie z decyzji): miss_floor_s 5 – kara nie zbija piasku poniżej 0:05 (jak curse_floor_s, D83); nastrój demona = licznik mood (statu nastroju w grze nie ma); enabled – wyłącznik do testów i sweepów",
-    "enabled": true,
+    "enabled": false,
+    "_note_enabled": "Autor 19.12.2026: „nie ma na razie sensu tribute” – Danina wyłączona w danych (kod TributeSystem zostaje; testy daniny nadpisują enabled = true). Skutki: Lada credit_hour (sand_on_credit) zawsze why no_tribute, karta long_night bez efektu, samouczek FIRST_TRIBUTE nie startuje · ROBOCZE",
     "every_s": 90,
     "every_step_s": 5,
     "every_step_years": 10,

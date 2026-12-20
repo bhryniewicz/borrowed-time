@@ -45,6 +45,34 @@
         {"type": "stat_mod", "stat": "recruit_cost_mult", "op": "mult", "value": 0.0}
       ],
       "note": "Kapłan: rekrutacja darmowa (recruit_cost_mult ×0 → 0 piasku, UI FREE – D89)"
+    },
+    {
+      "special": "heretic",
+      "desc_key": "CHOIR_SPECIAL_HERETIC_DESC",
+      "desc_args": {"blood": ["@effects.0.value", "int"], "every": ["@effects.0.every_s", "mmss"]},
+      "effects": [
+        {"type": "add_blood", "value": 10, "every_s": 60}
+      ],
+      "note": "Heretyk: +10 Krwi co 60 s (ROBOCZE – autor 20.12: wartości dowolne)"
+    },
+    {
+      "special": "peddler",
+      "desc_key": "CHOIR_SPECIAL_PEDDLER_DESC",
+      "desc_args": {"souls": ["@effects.0.value", "int"], "every": ["@effects.0.every_s", "mmss"]},
+      "effects": [
+        {"type": "add_souls", "value": 10, "every_s": 60}
+      ],
+      "note": "Handlarz relikwii: +10 Dusz co 60 s (ROBOCZE – autor 20.12: wartości dowolne)"
+    },
+    {
+      "special": "succubus",
+      "desc_key": "CHOIR_SPECIAL_SUCCUBUS_DESC",
+      "desc_args": {"blood": ["@effects.0.value", "int"], "souls": ["@effects.1.value", "int"], "every": ["@effects.0.every_s", "mmss"]},
+      "effects": [
+        {"type": "add_blood", "value": 5, "every_s": 60},
+        {"type": "add_souls", "value": 5, "every_s": 60}
+      ],
+      "note": "Sukkub: +5 Krwi i +5 Dusz co 60 s (ROBOCZE – autor 20.12: wartości dowolne)"
     }
   ]
 }

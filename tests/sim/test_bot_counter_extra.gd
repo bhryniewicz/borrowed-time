@@ -110,6 +110,7 @@ func test_press_and_temper_after_unlock() -> void:
 
 func test_tribute_reserve_blocks_spending() -> void:
 	DB.balance.override("sim_bot.economy.tribute_reserve_s", RICH_SAND_S)
+	DB.balance.override("tribute.enabled", true)  # 19.12.2026: Danina wylaczona w danych
 	var bot := _bot()
 	bot.cache_reads = false  # test zmienia Run.blood wprost (bez zdarzenia)
 	_rich_life()

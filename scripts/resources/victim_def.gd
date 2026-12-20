@@ -9,7 +9,7 @@ const ONLY_VALUES: Array[StringName] = [&"", &"blood", &"souls"]
 @export var id: StringName = &""
 @export var name_key: String = ""
 ## Udzial w fali (Sito 0). Zwykli (is_rare false): waga wzgledna w puli zwyklych (O3; × (1 − udzial rzadkich)).
-## Rzadcy: udzial informacyjny przy Sicie 0 (Niewinny 0.03, Szczegolny 0.004 – ROBOCZE); prawdziwy podzial z
+## Rzadcy: udzial informacyjny przy Sicie 0 (Niewinny 0.03, Szczegolny 0.02 / ich liczba – ROBOCZE); podzial z
 ## balance.json → victims.rare_pct_base / innocent_share_of_rare i Sita (VictimSystem.share_table, DB.validate).
 @export var weight_share: float = 0.0
 ## Wycena bazowa (przed postepem zycia i mnoznikami Zsypu).
@@ -24,7 +24,7 @@ const ONLY_VALUES: Array[StringName] = [&"", &"blood", &"souls"]
 @export var trial_points_add: int = 0
 ## Poswiata rzadkich (M7, tylko UI).
 @export var glow: bool = false
-## Szczegolny Potepiony (M7): clockmaker/smith/usurer/gambler/priest; pusty = zwykly.
+## Szczegolny Potepiony (M7): clockmaker/smith/usurer/gambler/priest/heretic/peddler/succubus; pusty = zwykly.
 @export var special_id: StringName = &""
 ## M7: rodzaj specjalnego Trofeum zabitego Szczegolnego (data/trophies.json: clock/hammer/purse/deck/rosary).
 @export var trophy_special: StringName = &""

@@ -55,8 +55,8 @@ func _run() -> void:
 		_act(&"place_victim")
 	await _wait(1.0)
 	_shot("2_maszyny")
-	var chute: Dictionary = Run.snapshot().get("chute", {})
-	await _wait(maxf(0.0, float(chute.get("wave_left_s", 0.0))) + 0.4)
+	# 19.12.2026: chute.wave_left_s usuniete ze snapshotu – zegar fali czytany wprost (probka, nie UI).
+	await _wait(maxf(0.0, DB.balance.ticks_to_s(Run.chute.wave_left_ticks)) + 0.4)
 	_shot("3_fala")
 	Engine.time_scale = 8.0
 	for i in 200:

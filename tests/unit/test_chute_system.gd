@@ -30,7 +30,7 @@ func test_start_two_victims() -> void:
 	assert_eq(Run.chute.rings.size(), 4)
 	assert_eq(Run.chute.waiting().size(), 2)
 	assert_eq(Run.chute.lost_last_wave, 0)
-	assert_almost_eq(Run.chute.next_wave_s(), _interval_s(), 0.001, "NEXT WAVE = chute.wave_interval_s")
+	assert_eq(Run.chute.wave_left_ticks, DB.balance.s_to_ticks(_interval_s()), "zegar fali = chute.wave_interval_s")
 
 
 func test_victim_arrived_events() -> void:

@@ -957,31 +957,9 @@
       ]
     },
     {
-      "flag": "FIRST_HELPER_WAITING",
-      "key": "TUT_FIRST_HELPER_WAITING",
-      "event": "helper_waiting",
-      "delay_s": 10,
-      "milestone": "M6",
-      "match": {
-        "reason": "no_match"
-      },
-      "priority": 10,
-      "screen": "any",
-      "hint_target": "helper_card",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "steps": [
-        {
-          "key": "TUT_FIRST_HELPER_WAITING",
-          "hint_target": "helper_card"
-        }
-      ]
-    },
-    {
       "flag": "FIRST_UNPAID",
       "key": "TUT_FIRST_UNPAID",
-      "event": "helper_waiting",
+      "event": "helper_state_changed",
       "delay_s": 0,
       "milestone": "M6",
       "match": {

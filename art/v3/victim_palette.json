@@ -1,0 +1,315 @@
+{
+ "_comment": "Wspólna paleta ofiar v4 (20.12.2026): 28 barw z k-means (Lab) po pikselach kryjących (alfa>=250) wszystkich assets/sprites/v3/cellar/victim_*.png bez poświat; kolor = mediana klastra. Nowe postacie kwantyzuje się do niej PRZED zmiękczeniem (LANCZOS), jak ofiary. group: neutral = cienie/szarości ubrań, red = czerwienie krwi/szkarłat, skin = skóra/kość. share = udział w pikselach ofiar.",
+ "source": "assets/sprites/v3/cellar/victim_*.png (11 plików, bez _glow_*)",
+ "created_by": "art/v3/cut_fiend_ranks_20_12.py (Grafik)",
+ "colors": [
+  {
+   "hex": "#0d0d12",
+   "rgb": [
+    13,
+    13,
+    18
+   ],
+   "lum": 0.0524,
+   "group": "neutral",
+   "share": 0.118
+  },
+  {
+   "hex": "#13121b",
+   "rgb": [
+    19,
+    18,
+    27
+   ],
+   "lum": 0.074,
+   "group": "neutral",
+   "share": 0.061
+  },
+  {
+   "hex": "#291417",
+   "rgb": [
+    41,
+    20,
+    23
+   ],
+   "lum": 0.0968,
+   "group": "red",
+   "share": 0.011
+  },
+  {
+   "hex": "#1b1825",
+   "rgb": [
+    27,
+    24,
+    37
+   ],
+   "lum": 0.1003,
+   "group": "neutral",
+   "share": 0.068
+  },
+  {
+   "hex": "#3a1416",
+   "rgb": [
+    58,
+    20,
+    22
+   ],
+   "lum": 0.1107,
+   "group": "red",
+   "share": 0.02
+  },
+  {
+   "hex": "#1f1a2c",
+   "rgb": [
+    31,
+    26,
+    44
+   ],
+   "lum": 0.1112,
+   "group": "neutral",
+   "share": 0.191
+  },
+  {
+   "hex": "#3a1629",
+   "rgb": [
+    58,
+    22,
+    41
+   ],
+   "lum": 0.1217,
+   "group": "red",
+   "share": 0.014
+  },
+  {
+   "hex": "#471326",
+   "rgb": [
+    71,
+    19,
+    38
+   ],
+   "lum": 0.1232,
+   "group": "red",
+   "share": 0.018
+  },
+  {
+   "hex": "#2e1a2b",
+   "rgb": [
+    46,
+    26,
+    43
+   ],
+   "lum": 0.1234,
+   "group": "red",
+   "share": 0.016
+  },
+  {
+   "hex": "#4f1123",
+   "rgb": [
+    79,
+    17,
+    35
+   ],
+   "lum": 0.1235,
+   "group": "red",
+   "share": 0.038
+  },
+  {
+   "hex": "#241f31",
+   "rgb": [
+    36,
+    31,
+    49
+   ],
+   "lum": 0.1308,
+   "group": "neutral",
+   "share": 0.072
+  },
+  {
+   "hex": "#23222a",
+   "rgb": [
+    35,
+    34,
+    42
+   ],
+   "lum": 0.1364,
+   "group": "neutral",
+   "share": 0.062
+  },
+  {
+   "hex": "#6e1719",
+   "rgb": [
+    110,
+    23,
+    25
+   ],
+   "lum": 0.1633,
+   "group": "red",
+   "share": 0.005
+  },
+  {
+   "hex": "#2c2a36",
+   "rgb": [
+    44,
+    42,
+    54
+   ],
+   "lum": 0.1698,
+   "group": "neutral",
+   "share": 0.054
+  },
+  {
+   "hex": "#302a3b",
+   "rgb": [
+    48,
+    42,
+    59
+   ],
+   "lum": 0.1745,
+   "group": "neutral",
+   "share": 0.021
+  },
+  {
+   "hex": "#412f3e",
+   "rgb": [
+    65,
+    47,
+    62
+   ],
+   "lum": 0.2036,
+   "group": "neutral",
+   "share": 0.007
+  },
+  {
+   "hex": "#363340",
+   "rgb": [
+    54,
+    51,
+    64
+   ],
+   "lum": 0.2062,
+   "group": "neutral",
+   "share": 0.055
+  },
+  {
+   "hex": "#3f3a47",
+   "rgb": [
+    63,
+    58,
+    71
+   ],
+   "lum": 0.2353,
+   "group": "neutral",
+   "share": 0.034
+  },
+  {
+   "hex": "#4a4550",
+   "rgb": [
+    74,
+    69,
+    80
+   ],
+   "lum": 0.2779,
+   "group": "neutral",
+   "share": 0.03
+  },
+  {
+   "hex": "#5e444f",
+   "rgb": [
+    94,
+    68,
+    79
+   ],
+   "lum": 0.2915,
+   "group": "skin",
+   "share": 0.008
+  },
+  {
+   "hex": "#584f57",
+   "rgb": [
+    88,
+    79,
+    87
+   ],
+   "lum": 0.3196,
+   "group": "skin",
+   "share": 0.023
+  },
+  {
+   "hex": "#685a60",
+   "rgb": [
+    104,
+    90,
+    96
+   ],
+   "lum": 0.3663,
+   "group": "skin",
+   "share": 0.021
+  },
+  {
+   "hex": "#79666a",
+   "rgb": [
+    121,
+    102,
+    106
+   ],
+   "lum": 0.417,
+   "group": "skin",
+   "share": 0.013
+  },
+  {
+   "hex": "#8a6a6c",
+   "rgb": [
+    138,
+    106,
+    108
+   ],
+   "lum": 0.4429,
+   "group": "skin",
+   "share": 0.008
+  },
+  {
+   "hex": "#8e7673",
+   "rgb": [
+    142,
+    118,
+    115
+   ],
+   "lum": 0.4819,
+   "group": "skin",
+   "share": 0.016
+  },
+  {
+   "hex": "#987e7b",
+   "rgb": [
+    152,
+    126,
+    123
+   ],
+   "lum": 0.5149,
+   "group": "skin",
+   "share": 0.011
+  },
+  {
+   "hex": "#b08d8c",
+   "rgb": [
+    176,
+    141,
+    140
+   ],
+   "lum": 0.5818,
+   "group": "skin",
+   "share": 0.003
+  },
+  {
+   "hex": "#ddb9b8",
+   "rgb": [
+    221,
+    185,
+    184
+   ],
+   "lum": 0.7552,
+   "group": "skin",
+   "share": 0.002
+  }
+ ]
+}
