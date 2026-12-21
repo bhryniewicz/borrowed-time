@@ -1,6 +1,6 @@
 extends GutTest
 # Q-179 (M9): klucze polityki Lat BotBase – break_ids (Zerwanie po id), key_year (Klucz na +1 rok, gdy zaden cel
-# z economy.keys nie jest dostepny), reroll_offer_max (reroll oferty demona za Lata) – oraz bot chciwy (greedy).
+# z economy.keys nie jest dostepny) – oraz bot chciwy (greedy).
 # Bot dziala tylko przez available_actions()/decide() (wym. 4).
 
 const Fx := preload("res://tests/fixtures/shackle_fixtures.gd")
@@ -37,7 +37,6 @@ func test_greedy_defaults_spend_years() -> void:
 	assert_eq(b.bot_name, &"greedy")
 	var pol: Dictionary = b.years_policy()
 	assert_eq(int(pol.get("years_reserve", -1)), 0, "chciwy nic nie odklada")
-	assert_gt(int(pol.get("reroll_offer_max", 0)), 0)
 	assert_true(bool(pol.get("key_year", false)))
 
 
@@ -59,11 +58,3 @@ func test_key_year_only_when_no_economy_target() -> void:
 	bot.years_step()
 	assert_eq(Run.keys, 0)
 	assert_almost_eq(float(Run.years_sys.by_source.get("key", 0.0)), 1.0, 0.0001)
-
-
-## 21.12.2026: oferty schematu (i rerolla) nie ma – polityka reroll_offer_max nic nie robi.
-func test_reroll_offer_max_noop_without_offer() -> void:
-	Run.years = 100.0
-	bot.set(&"params", {"years": {"reroll_offer_max": 2}, "schematics": {"offer": ["no_such_family"]}})
-	bot.call(&"_reroll_offer", ["no_such_family"])
-	assert_eq(Run.years, 100.0, "lata bez zmian")
