@@ -1,19 +1,20 @@
 # Ekran Koniec życia (podsumowanie) – układ z 21.12.2026 (życzenie autora: „malowane jak reszta, podsumowanie na
 # papirusie”). Ilustracja na cały ekran (Piwnica po zgaszeniu świateł, przesypana klepsydra – id
-# `char_screen_life_summary`, ROBOCZA) malowana pędzlem jak plansza odblokowania (CharPaintStage – ten sam pędzel);
+# `char_screen_life_summary`, ROBOCZA) wyłania się z czerni (ART_FADE_S; decyzja autora 21.12: bez malowania pędzlem);
 # w lewym górnym rogu sztandar (ScreenBanner) z powodem końca życia, pod nim `+ LIFE n · ENDED +` i kwestia demona
 # (`summary.demon_key`); po prawej arkusz papirusu (SummarySheet) z rozliczeniem pisanym atramentem: czas (+ `NEW
-# BEST`), 4 liczniki, wiersze `summary.scar_rows`, suma, saldo Blizn `a > b` z paskiem, na końcu pieczątka Undevil Inc.
-# Dół: `MAIN MENU` z lewej, z prawej `SCAR TREE · n TO SPEND` i `BEGIN LIFE n`.
+# BEST`), 4 liczniki, wiersze `summary.scar_rows`, suma, saldo Blizn `a > b` z paskiem, po wygranej (`summary.won`)
+# na końcu pieczątka Undevil Inc.; po przegranej arkusz bez pieczątki, jej dźwięku i wstrząsu.
+# Dół: `MAIN MENU` z lewej, z prawej `SCAR TREE · n TO SPEND` i `BEGIN` (bez numeru życia).
 # Dane tylko z payloadu `life_settled` (= GameAPI.last_summary) i Meta – nic nie liczy.
-# Wejście: animacja śmierci `demon_death_beam` (D182) → płonący Stół (ParchmentBurn, M7) → malowanie → arkusz. Gdy
-# nad podsumowaniem stoi plansza odblokowania postaci, malowanie czeka na jej zamknięcie. Klik / Enter / Esc / Spacja
-# w trakcie – od razu gotowy ekran; tak samo „Ogranicz ruch” i otwarty krok samouczka (podświetla gotowe pola).
+# Wejście: czerń → tło → arkusz (bez animacji śmierci z demonem – decyzja autora 21.12). Gdy nad podsumowaniem stoi
+# plansza odblokowania postaci, wejście czeka na jej zamknięcie. Klik / Enter / Esc / Spacja w trakcie – od razu gotowy
+# ekran; tak samo „Ogranicz ruch” i otwarty krok samouczka (podświetla gotowe pola).
 class_name LifeSummaryScreen
 extends Control
 
-const ART_CHAR := "life_summary"  # CharPaintStage dokłada przedrostek `char_screen_`
-const DEATH_ANIM := &"demon_death_beam"
+const ART_ID := &"char_screen_life_summary"
+const ART_FADE_S := 0.6
 const MARGIN := 32
 const NOTE_POS := Vector2(32, 150)
 const NOTE_W := 600
@@ -53,22 +54,16 @@ const ROW_SUB := {"minutes": "UI_ROW_SUB_MINUTES", "years": "UI_ROW_SUB_YEARS", 
 const STATS := [["UI_STAT_KILLED", "kills", &"icon_kill"], ["UI_STAT_SPARED", "spared", &"icon_soul"],
 	["UI_STAT_SURVIVORS", "survivors", &"icon_helper"],
 	["UI_STAT_MACHINES", "machines_built", &"cog_gear_normal_installed"]]
-## Wstrząs przy klatce trafienia: przesunięcia w całych px (deterministycznie – kosmetyka, bez RNG)
-const SHAKE := [Vector2(2, 0), Vector2(-2, 1), Vector2(1, -2), Vector2(-1, 2), Vector2(2, -1), Vector2(-2, 0),
-	Vector2(1, 1), Vector2(0, 0)]
-const DEATH_HOLD_S := 0.5
-const DEATH_SOUND := "demon_scene"  # ROBOCZE: brak osobnego dźwięku śmierci (prośba do Reżysera – audio)
 
 var summary: Dictionary = {}
-## Sonda: `false` = bez animacji śmierci i płonącego Stołu (od razu malowanie).
-var play_intro := true
-var _art: CharPaintStage
+var _art: TextureRect
+var _art_tw: Tween
 var _sheet: SummarySheet
 var _ui: Array[CanvasItem] = []
 var _spend: Label
 var _tree_btn: PlaqueButton
 var _begin_btn: PlaqueButton
-var _waiting := false  # malowanie jeszcze nie ruszyło (intro / plansza odblokowania nad ekranem)
+var _waiting := true  # wejście jeszcze nie ruszyło (plansza odblokowania nad ekranem)
 var _done := false
 
 
@@ -90,10 +85,16 @@ func _ready() -> void:
 	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(page)
-	_art = CharPaintStage.new()
+	_art = TextureRect.new()
+	_art.name = "Art"
+	_art.texture = UiAssets.texture(ART_ID, Vector2i(1920, 1080))
+	_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_art.stretch_mode = TextureRect.STRETCH_SCALE
+	_art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_art.size = Vector2(1920, 1080)
+	_art.modulate.a = 0.0
 	page.add_child(_art)
-	_art.set_process(false)  # Godot włącza _process przy wejściu do drzewa – malowanie czeka na `paint()`
 	var note := _note()
 	page.add_child(note)
 	_build_sheet(page)
@@ -102,81 +103,64 @@ func _ready() -> void:
 	_ui.append_array(_buttons(page))
 	for c in _ui:
 		c.modulate.a = 0.0  # niewidoczne, ale na miejscu – cele samouczka mają prostokąty
-	_art.ui_cue.connect(_show_ui)
+	_set_buttons_active(false)
 	EventBus.scars_changed.connect(func(_p: Dictionary) -> void: _sync_spend())
 	EventBus.screen_closed.connect(func(_p: Dictionary) -> void:
 		_sync_spend()
-		_try_paint.call_deferred())
+		_try_enter.call_deferred())
 	EventBus.tutorial_shown.connect(func(_p: Dictionary) -> void: _finish_for_tutorial.call_deferred())
 	_sync_spend()
-	_intro()
+	_try_enter()
 	ScreenFit.attach(page)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
 
-## D182: animacja śmierci → płonący Stół (M7) → malowanie ekranu. reduce_motion / wygrana / brak taśmy – bez
-## animacji śmierci.
-func _intro() -> void:
-	_waiting = true
-	if not play_intro:
-		_try_paint()
-		return
-	var won := str(summary.get("reason", "")) == "game_won"
-	if Settings.reduce_motion or won or UiAssets.sprite_frames(DEATH_ANIM) == null:
-		_burn()
-		return
-	var death := DemonDeath.new()
-	death.done.connect(_burn)
-	add_child(death)
-
-
-func _burn() -> void:
-	var b := ParchmentBurn.new()
-	b.name = "Burn"
-	b.done.connect(func() -> void:
-		b.name = "BurnDone"
-		_try_paint())
-	add_child(b)
-
-
-## Malowanie rusza po intrze, gdy nad ekranem nie stoi plansza odblokowania postaci.
-func _try_paint() -> void:
-	if not _waiting or not is_inside_tree() or _intro_up():
+## Wejście rusza, gdy nad ekranem nie stoi plansza odblokowania postaci: tło wyłania się
+## z czerni, potem sztandar, notka, przyciski i arkusz.
+func _try_enter() -> void:
+	if not _waiting or not is_inside_tree():
 		return
 	if GameAPI.between_screen == GameAPI.SCREEN_CHARACTER_UNLOCK:
 		return
 	_waiting = false
-	_art.paint(ART_CHAR)
 	if Settings.reduce_motion or not GameAPI.tutorial_active().is_empty():
 		_finish_all()
+		return
+	_art_tw = create_tween()
+	_art_tw.tween_property(_art, "modulate:a", 1.0, ART_FADE_S)
+	_art_tw.tween_callback(_show_ui)
 
 
-func _intro_up() -> bool:
-	for c in get_children():
-		if c is DemonDeath or (c is ParchmentBurn and c.name == &"Burn"):
-			return true
-	return false
-
-
-## Pod koniec malowania: sztandar, notka i przyciski wyłaniają się, arkusz się rozwija.
+## Tło gotowe: sztandar, notka i przyciski wyłaniają się, arkusz się rozwija.
 func _show_ui() -> void:
 	if _done or _waiting:
 		return
 	for c in _ui:
 		create_tween().tween_property(c, "modulate:a", 1.0, UI_FADE_S)
+	create_tween().tween_callback(_set_buttons_active.bind(true)).set_delay(UI_FADE_S)
 	_sheet.play()
 
 
+## Przyciski łapią mysz dopiero, gdy je widać – klik pomijający wejście nie trafia w niewidoczny BEGIN.
+func _set_buttons_active(on: bool) -> void:
+	for c in _ui:
+		if c is BaseButton:
+			(c as BaseButton).mouse_filter = Control.MOUSE_FILTER_STOP if on else Control.MOUSE_FILTER_IGNORE
+
+
 func busy() -> bool:
-	return not _done and (_waiting or _art.busy() or _sheet.busy())
+	return not _done
 
 
 ## Od razu gotowy ekran.
 func _finish_all() -> void:
 	_done = true
-	_art.skip()
+	if _art_tw != null:
+		_art_tw.kill()
+	_art.modulate.a = 1.0
 	_sheet.finish()
 	for c in _ui:
 		c.modulate.a = 1.0
+	_set_buttons_active(true)
 
 
 func _finish_for_tutorial() -> void:
@@ -237,6 +221,7 @@ func _build_sheet(page: Control) -> void:
 	ScreenFit.mark(holder, &"end", &"center")
 	page.add_child(holder)
 	_sheet = SummarySheet.new()
+	_sheet.finished.connect(func() -> void: _done = true)
 	holder.add_child(_sheet)
 	var c := SummarySheet.content_rect()
 	var w := c.size.x
@@ -259,7 +244,8 @@ func _build_sheet(page: Control) -> void:
 	var foot := _ink(tr("UI_SUMMARY_FOOT"), &"LabelBody", Pal.SCAB_DARK)
 	foot.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_put(line.call(FOOT_Y, 56.0, WRITE_ROW_S, LEFT_W), foot, Rect2(0, 0, LEFT_W, 56))
-	_sheet.add_stamp(STAMP_AT)
+	if bool(summary.get("won", false)):  # pieczątka = poziom przejdzony (decyzja autora 21.12)
+		_sheet.add_stamp(STAMP_AT)
 	# samouczek modalny (D250): stałe pola (linie są przycinane w trakcie pisania)
 	_zone(Rect2(c.position + Vector2(-12, ROWS_HEAD_Y - 6), Vector2(w + 24, ROWS_END - ROWS_HEAD_Y + 12)),
 		["summary_scars", "scars"])
@@ -384,8 +370,7 @@ func _balance(n: Control) -> void:
 # --- przyciski ---
 
 func _buttons(page: Control) -> Array[CanvasItem]:
-	_begin_btn = PlaqueButton.make(tr("UI_BEGIN_LIFE_FMT").format({"n": Meta.lives_played + 1}), Vector2(BEGIN_W, BTN_H),
-		true)
+	_begin_btn = PlaqueButton.make(tr("UI_BEGIN"), Vector2(BEGIN_W, BTN_H), true)
 	_begin_btn.name = "Begin"
 	# M11 (Q-202): Pakt / wybór postaci
 	_begin_btn.pressed.connect(func() -> void: GameAPI.decide({"id": "next_life"}))
@@ -421,7 +406,7 @@ func _buttons(page: Control) -> Array[CanvasItem]:
 	return [mm, _tree_btn, _begin_btn]
 
 
-## Prawy dolny róg: `BEGIN LIFE` przy brzegu, na lewo od niego Drzewo Blizn (szerokość z treści – liczba Blizn).
+## Prawy dolny róg: `BEGIN` przy brzegu, na lewo od niego Drzewo Blizn (szerokość z treści – liczba Blizn).
 func _place_buttons() -> void:
 	if not is_inside_tree():
 		return
@@ -453,88 +438,9 @@ func _gui_input(e: InputEvent) -> void:
 
 
 func _unhandled_input(e: InputEvent) -> void:
+	var skip := e.is_action_pressed(&"ui_accept") or e.is_action_pressed(&"ui_cancel")
 	if e.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()  # koniec życia nie zamyka się Esc – tylko przyciski
-	var k := e as InputEventKey
-	if k != null and k.pressed and not k.echo and busy() and not _waiting \
-			and k.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE, KEY_ESCAPE]:
+	if skip and busy() and not _waiting:
 		get_viewport().set_input_as_handled()
 		_finish_all()
-
-
-## Animacja śmierci (D182): pełny ekran `ink`, taśma `demon_death_beam` (960×540 × display_scale 2 = 1920×1080,
-## filtr liniowy), w klatce `hit_frame` wstrząs (ScreenFX.enabled – ustawienie wstrząsu i „Ogranicz ruch”) i dźwięk;
-## po ostatniej klatce chwila postoju i `done`. Klik pomija. Nie liczy niczego – tylko obraz.
-class DemonDeath:
-	extends Control
-
-	signal done
-
-	var _anim := UiAnim.new()
-	var _art := TextureRect.new()
-	var _hit := false
-	var _shake := -1
-	var _hold := -1.0
-	var _age := 0.0
-	const MAX_S := 8.0
-
-	func _ready() -> void:
-		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		mouse_filter = Control.MOUSE_FILTER_STOP
-		var base := ColorRect.new()
-		base.color = Pal.INK
-		base.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		base.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(base)
-		_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_art.anchor_left = 0.5
-		_art.anchor_right = 0.5
-		_art.anchor_top = 0.5
-		_art.anchor_bottom = 0.5
-		add_child(_art)
-		_anim.target = _art
-		add_child(_anim)
-		var box := UiAssets.anim_box(LifeSummaryScreen.DEATH_ANIM, 1, UiAssets.display_scale(LifeSummaryScreen.DEATH_ANIM))
-		if not UiAssets.show_in(_art, _anim, LifeSummaryScreen.DEATH_ANIM, box):
-			_hold = 0.0
-		_art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-		_art.offset_left = -box.x / 2.0
-		_art.offset_top = -box.y / 2.0
-		_art.offset_right = box.x / 2.0
-		_art.offset_bottom = box.y / 2.0
-		_anim.finished.connect(func() -> void: _hold = LifeSummaryScreen.DEATH_HOLD_S)
-
-	func _process(delta: float) -> void:
-		_age += delta
-		if _age >= MAX_S:  # bezpiecznik: kurtyna (STOP) nie zostaje nad ekranem, gdy taśma nie da `finished`
-			_finish()
-			return
-		if not _hit and _anim.frame() >= _anim.hit_frame() and _anim.frame_count() > 0:
-			_hit = true
-			if AudioHub.instance != null:
-				AudioHub.play(LifeSummaryScreen.DEATH_SOUND)
-			if ScreenFX.enabled():
-				_shake = 0
-		if _shake >= 0:
-			var sh: Array = LifeSummaryScreen.SHAKE
-			position = sh[_shake]
-			_shake += 1
-			if _shake >= sh.size():
-				_shake = -1
-				position = Vector2.ZERO
-		if _hold >= 0.0:
-			_hold -= delta
-			if _hold <= 0.0:
-				_finish()
-
-	func _gui_input(e: InputEvent) -> void:
-		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
-			accept_event()
-			_finish()
-
-	func _finish() -> void:
-		if is_queued_for_deletion():
-			return
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		done.emit()
-		queue_free()

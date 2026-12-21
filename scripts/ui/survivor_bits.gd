@@ -142,6 +142,16 @@ static func kind_text(s: Dictionary) -> String:
 	return TranslationServer.translate("WEIGHT_%s" % String(weight_of(s)).to_upper())
 
 
+## Odliczanie karty: rzadki `DECIDE · 0:27`, zwykły – trasa po czasie (`surv.route`): `TO THE ALEMBIC IN 0:12`.
+static func route_text(s: Dictionary) -> String:
+	var key := "UI_DECIDE_IN"
+	if not is_rare(s):
+		var by_route := "UI_TO_%s_IN" % str(s.get("route", "threshold")).to_upper()
+		if TranslationServer.translate(by_route) != by_route:
+			key = by_route
+	return TranslationServer.translate(key).format({"t": mmss(float(s.get("left_s", 0.0)))})
+
+
 static func is_rare(s: Dictionary) -> bool:
 	return bool(s.get("rare", str(s.get("kind", "common")) != "common"))
 

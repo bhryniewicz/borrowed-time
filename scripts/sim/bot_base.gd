@@ -347,9 +347,6 @@ func economy_step() -> void:
 ##   w zyciu (snapshot backroom.bought_slots), true = do limitu posadzki (why floor_full).
 ## bloodletting: true|n – Upust Krwi, gdy Krew >= cena × bloodletting_mult (domyslnie 2); n = najwyzej tyle
 ##   poziomow (snapshot counter.items[].uses), true = do limitu pozycji.
-## press_when_blood_over: n – Prasa Krwi (Krew -> Dusze), gdy Krew >= n (i >= cena); jedna na krok.
-## temper: true|n – Hartowanie: Maszyna o najnizszym poziomie (remis: wyzszy tier, mniejsze id), gdy Krew >= cena ×
-##   temper_mult (domyslnie 2); n = najwyzszy poziom (machines[].temper), true = do konca listy cen; jedno na krok.
 ## fill_slots: [machine] – gdy jest wolne miejsce, zbuduj pierwsza dostepna Maszyne z listy (kolejnosc), gdy
 ##   piasek >= koszt + fill_reserve_sand_s (domyslnie 0); jedna budowa na krok (tak bot zajmuje miejsca z +1 SLOT).
 const UNLIMITED := 1 << 30
@@ -368,12 +365,6 @@ func counter_extra_step(eco: Dictionary) -> void:
 		if _counter_uses("bloodletting") < _cap_of(eco["bloodletting"]) \
 				and _blood_covers(bl, float(eco.get("bloodletting_mult", COUNTER_EXTRA_MULT))):
 			decide(bl)
-	if eco.has("press_when_blood_over") and Run.is_alive:
-		var pr := _counter_action("press")
-		if _blood_covers(pr, 1.0) and float(state().get("blood", 0)) >= float(eco["press_when_blood_over"]):
-			decide(pr)
-	if eco.has("temper") and Run.is_alive:
-		_temper_one(_cap_of(eco["temper"]), float(eco.get("temper_mult", COUNTER_EXTRA_MULT)))
 	if eco.get("fill_slots", null) is Array and Run.is_alive:
 		_fill_slots(eco["fill_slots"], float(eco.get("fill_reserve_sand_s", 0.0)))
 	# D256 (15.11.2026): czas za waluty – domyslnie WYLACZONE (brak klucza).
@@ -422,28 +413,6 @@ func _counter_uses(item: String) -> int:
 	return 0
 
 
-func _temper_one(max_level: int, mult: float) -> void:
-	var by_id := {}
-	for m: Variant in state().get("machines", []):
-		if m is Dictionary:
-			by_id[int((m as Dictionary)["id"])] = m
-	var best: Dictionary = {}
-	var best_m: Dictionary = {}
-	for a in legal_of(&"buy_counter"):
-		if String(a["params"].get("item", "")) != "temper":
-			continue
-		var m: Dictionary = by_id.get(int(a["params"].get("machine", -1)), {})
-		if m.is_empty() or int(m.get("temper", 0)) >= max_level or not _blood_covers(a, mult):
-			continue
-		if best.is_empty() or int(m.get("temper", 0)) < int(best_m.get("temper", 0)) \
-				or (int(m.get("temper", 0)) == int(best_m.get("temper", 0))
-					and (int(m.get("tier", 1)) > int(best_m.get("tier", 1))
-						or (int(m.get("tier", 1)) == int(best_m.get("tier", 1)) and int(m["id"]) < int(best_m["id"])))):
-			best = a
-			best_m = m
-	_try(best)
-
-
 func _fill_slots(ids: Array, reserve_s: float) -> void:
 	var builds := legal_of(&"build_machine")
 	for id: Variant in ids:
@@ -453,41 +422,6 @@ func _fill_slots(ids: Array, reserve_s: float) -> void:
 			if float(state().get("sand_s", 0.0)) >= float(a["cost"].get("sand_s", 0.0)) + reserve_s:
 				decide(a)
 				return
-
-
-## Q-295 (b): rezerwa na Danine – klucz economy `tribute_reserve_s: n` (domyslnie brak = wylaczone). Gdy Danina
-## wlaczona i do zadania zostalo <= n s (snapshot run.tribute.next_in_s) albo trwa zapowiedz/zadanie (announced,
-## demanded), bot nie wydaje Krwi ani Dusz ponizej kwoty Daniny × tribute_reserve_mult (domyslnie 1): akcja z kosztem
-## Krwi/Dusz jest odrzucona (reason bot_reserve), gdy po zaplacie ani Krew nie pokrywa kwoty Krwi, ani Dusze kwoty
-## Dusz. Kwota: run.tribute.blood/souls w trakcie zadania, inaczej run.tribute.quote (biezaca wycena). pay_tribute
-## nigdy nie jest blokowane.
-const WHY_BOT_RESERVE := "bot_reserve"
-
-
-func tribute_reserve_blocks(a: Dictionary) -> bool:
-	if not Run.is_alive or a.get("id", &"") == &"pay_tribute":
-		return false
-	var cost: Dictionary = a.get("cost", {})
-	var cb := float(cost.get("blood", 0))
-	var cs := float(cost.get("souls", 0))
-	if cb <= 0.0 and cs <= 0.0:
-		return false
-	var eco := economy()
-	if not eco.has("tribute_reserve_s"):
-		return false
-	var st := state()
-	var tr: Dictionary = st.get("tribute", {})
-	if not bool(tr.get("enabled", false)):
-		return false
-	var demanded := bool(tr.get("demanded", false))
-	if not demanded and not bool(tr.get("announced", false)) \
-			and float(tr.get("next_in_s", 0.0)) > float(eco["tribute_reserve_s"]):
-		return false
-	var q: Dictionary = tr if demanded else tr.get("quote", {})
-	var mult := float(eco.get("tribute_reserve_mult", 1.0))
-	var after_b := float(st.get("blood", 0)) - cb
-	var after_s := float(st.get("souls", 0)) - cs
-	return after_b < float(q.get("blood", 0)) * mult and after_s < float(q.get("souls", 0)) * mult
 
 
 ## Krok „schematow” (runner wola po economy_step): 21.12.2026 schematy wpadaja tylko z bonusu automatu, wiec krok =
@@ -815,75 +749,16 @@ func envelope_step() -> void:
 				return
 
 
-## Z24 (D225, D227): Danina – placi, gdy stac, waluta, ktorej ma wiecej (remis: Krew). Polityka Lat
-## {tribute: false} wylacza (bot nie placi, kara piaskiem). Tylko akcje pay_tribute z listy (wym. 4).
-func tribute_step() -> bool:
-	var best := {}
-	var best_have := -1
-	for a in legal_of(&"pay_tribute"):
-		if bool((a["params"] as Dictionary).get("overpay", false)):
-			continue
-		var cur := String(a["params"]["currency"])
-		var have := int(state().get(cur, 0))
-		if have > best_have:
-			best = a
-			best_have = have
-	if best.is_empty():
-		return false
-	var over := _overpay_of(best)
-	if not over.is_empty():
-		best = over
-	return bool(decide(best).get("ok", false))
-
-
-## D256 T3: klucz economy `overpay: true|n` (domyslnie brak = wylaczone) – zamiast zwyklej splaty Nadplata tej samej
-## waluty, gdy legalna, zakupow w zyciu < n (snapshot run.tribute.overpaid) i waluta >= koszt × overpay_cover
-## (domyslnie 1). {} = zwykla splata.
-func _overpay_of(normal: Dictionary) -> Dictionary:
-	var eco := economy()
-	if not eco.has("overpay"):
-		return {}
-	var trib: Dictionary = state().get("tribute", {})
-	if int(trib.get("overpaid", 0)) >= _cap_of(eco["overpay"]):
-		return {}
-	var cur := String(normal["params"]["currency"])
-	for a in legal_of(&"pay_tribute"):
-		if bool((a["params"] as Dictionary).get("overpay", false)) and String(a["params"]["currency"]) == cur \
-				and float(state().get(cur, 0)) >= float((a["cost"] as Dictionary).get(cur, 0)) \
-					* float(eco.get("overpay_cover", 1.0)):
-			return a
-	return {}
-
-
 ## M9: jeden krok Lat (runner wola go PIERWSZY po advance – nakladka Lat pauzuje gre i blokuje inne akcje):
-## domkniecie nakladek (Kajdany, Scena, koniec gry), potem Ostatnia Szansa, Danina, Pieczec, Zerwanie wg polityki.
+## domkniecie nakladek (Kajdany, Scena, koniec gry), potem Klucz na rok (key_year). Pozycje
+## za Lata (Pieczec, Zerwanie, Ostatnia Szansa) wypadly 21.12.2026 – ich klucze polityki sa ignorowane.
 func years_step() -> void:
 	var pol := years_policy()
 	for guard in 16:
 		if not Run.is_alive or not _overlay_step(pol):
 			break
-	if Run.is_alive and bool(pol.get("tribute", true)):
-		tribute_step()
 	if not Run.is_alive or pol.is_empty():
 		return
-	var ys: Dictionary = state().get("years_state", {})
-	if bool(pol.get("last_chance", false)):
-		_try(_first(legal_of(&"use_last_chance")))
-	# D223: pozycja Lady Danina (tribute) usunieta – klucz tribute_mult ignorowany (Danina cykliczna – Z24).
-	var reserve := float(pol.get("years_reserve", 0.0))
-	if pol.has("seal_from_stage") and not bool(ys.get("seal_armed", false)):
-		var next := int(ys.get("stage", 0)) + 1
-		var sa := _counter_action("seal")
-		if next >= int(pol["seal_from_stage"]) and not sa.is_empty() \
-				and float(state().get("years", 0.0)) >= float(sa["cost"].get("years", 0)) + reserve:
-			decide(sa)
-	# Q-179: Zerwanie po id (break_ids), potem po tagu (break_tags).
-	for sid: Variant in pol.get("break_ids", []):
-		_try_break(str(sid), reserve)
-	for t: Variant in pol.get("break_tags", []):
-		for w: Variant in (state().get("years_state", {}) as Dictionary).get("shackles", []):
-			if w is Dictionary and str(w.get("tag", "")) == str(t) and bool(w.get("breakable", false)):
-				_try_break(str(w.get("shackle", "")), reserve)
 	# Q-179: Klucz na rok – tylko gdy zaden cel z economy.keys nie jest dostepny (Zaplecze ma pierwszenstwo).
 	if bool(pol.get("key_year", false)):
 		for guard in 8:
@@ -894,15 +769,6 @@ func years_step() -> void:
 			var ky := _first(keys.filter(func(k: Dictionary) -> bool: return String(k["params"]["target"]) == "year"))
 			if ky.is_empty() or not bool(decide(ky).get("ok", false)):
 				break
-
-
-## Zerwanie noszonych Kajdan `shackle` na Ladzie, gdy akcja legalna i zostaje `reserve` lat.
-func _try_break(shackle_id: String, reserve: float) -> void:
-	for b in legal_of(&"buy_counter"):
-		if str(b["params"].get("item", "")) == "break_shackle" and str(b["params"].get("shackle", "")) == shackle_id \
-				and float(state().get("years", 0.0)) >= float(b["cost"].get("years", 0)) + reserve:
-			decide(b)
-			return
 
 
 ## M10: jeden krok drzewka Maszyny (runner wola po trophy_step) – tylko akcje buy_upgrade (wym. 4).
@@ -1269,11 +1135,7 @@ func _buy_action(perk: String) -> Dictionary:
 
 
 ## Wykonuje akcje przez GameAPI (tylko id + params).
-## Q-295 (b): przy wlaczonej rezerwie na Danine (economy.tribute_reserve_s) akcja z kosztem Krwi/Dusz ponizej
-## rezerwy nie trafia do gry – {ok: false, reason: bot_reserve}.
 func decide(a: Dictionary) -> Dictionary:
-	if tribute_reserve_blocks(a):
-		return {"ok": false, "reason": WHY_BOT_RESERVE}
 	var r := GameAPI.decide({"id": a["id"], "params": a.get("params", {})})
 	# D250: akcja odrzucona przez okno samouczka (np. drugi zakup perka po FIRST_PERK) – zamknij okno i powtorz raz.
 	if not bool(r.get("ok", false)) and str((r.get("result", {}) as Dictionary).get("why_disabled", "")) \

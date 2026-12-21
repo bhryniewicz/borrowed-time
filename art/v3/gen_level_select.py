@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ekran WYBORU POZIOMU – robocze tło Kręgu I i mapy światła trzech poziomów trudności (Grafik, 21.12.2026).
+"""Ekran WYBORU POZIOMU – robocze tło tablicy Kręgów (Grafik, 21.12.2026).
 
 ROBOCZE – szkic kompozycji, nie finał (docelową ilustrację robi autor). Konwencja ilustracji postaci
 (assets/sprites/characters/screen/): ciemny fiolet, mgła, jeden kolor akcentu, malowane „grube piksele”
@@ -10,15 +10,9 @@ brama (poziom trudności): G1 wysoko po lewej (blisko, duża), G2 niżej po praw
 we mgle). Schody zakosami łączą krawędź (lewy górny róg) z bramami. Pod G3 lej schodzi dalej – słabe pierścienie
 niższych Kręgów (zamknięte, tylko zasugerowane) gasną w czerni.
 
-Mapy światła (`level-glow-<n>.png`, RGB na czerni) gra dodaje (blend ADD) z kryciem 0…1: wnętrze bramy, poświata
-mgły, plama na półce, lekki akcent całego kadru; poziom 3 dodatkowo czerwień z dna leja. Akcent: 1 – blady fiolet
-(spokój), 2 – żar, 3 – krew. Prostokąty bram (px ekranu 1920×1080) w level-select.json – kod stawia na nich
-punkty kliknięcia (układ B) i kłódki.
-
 Uruchom: python3 art/v3/gen_level_select.py
-Wynik: assets/sprites/v3/level_select/{level-bg.png, level-glow-1..3.png, level-select.json}
+Wynik: assets/sprites/v3/level_select/level-bg.png (pod tablicą teczek)
 """
-import json
 import math
 import os
 
@@ -31,7 +25,6 @@ OUT = os.path.join(REPO, "assets", "sprites", "v3", "level_select")
 
 W, H = 480, 270  # płótno (1 px = 4 px ekranu)
 UP = 2           # zapis ×2 Nearest (960×540), w grze display_scale 2 liniowo
-SCREEN_K = 1920 / W
 
 # bramy: środek podstawy (x, y), szerokość, wysokość (px płótna)
 GATES = [
@@ -39,7 +32,6 @@ GATES = [
     {"cx": 330, "by": 172, "w": 32, "h": 50},
     {"cx": 238, "by": 214, "w": 20, "h": 32},
 ]
-ACCENT = [(0.74, 0.68, 0.86), (0.86, 0.46, 0.33), (0.90, 0.10, 0.09)]
 RNG = np.random.default_rng(21122026)
 
 
@@ -97,7 +89,7 @@ def gate_shapes(g: dict) -> tuple:
     ri = r - t
     inner = mask(lambda d: (d.rectangle((cx - ri, top, cx + ri, by), fill=255),
                             d.ellipse((cx - ri, top - ri, cx + ri, top + ri), fill=255)))
-    return outer, inner, (cx - ri, top - ri, 2 * ri, by - (top - ri))
+    return outer, inner
 
 
 def ledge(L: np.ndarray, x0: float, x1: float, y: float, depth: float, seed: int) -> np.ndarray:
@@ -138,10 +130,10 @@ def fog(L: np.ndarray, amount: np.ndarray, seed: int, light: float = 0.5) -> Non
 
 # --- tło ---
 
-def gate(L: np.ndarray, g: dict, seed: int) -> tuple:
+def gate(L: np.ndarray, g: dict, seed: int) -> None:
     """Kamienna brama: cokół, filary z głowicami, łuk z klińcami i zwornikiem, czarne wejście."""
     cx, by, w, h = g["cx"], g["by"], g["w"], g["h"]
-    outer, inner, irect = gate_shapes(g)
+    outer, inner = gate_shapes(g)
     n = fbm(4, seed)
     lay(L, outer, 0.34 + 0.2 * n)
     r = w / 2
@@ -170,7 +162,6 @@ def gate(L: np.ndarray, g: dict, seed: int) -> tuple:
     kw = max(2, w * 0.1)
     key = mask(lambda d: d.rectangle((cx - kw, top - r - 2, cx + kw, top - r + kw * 2), fill=255))
     lay(L, key, 0.6)
-    return outer, inner, irect
 
 
 def cable(L: np.ndarray, pts: list, bulbs: int) -> None:
@@ -190,7 +181,7 @@ def cable(L: np.ndarray, pts: list, bulbs: int) -> None:
 
 
 
-def build_bg() -> tuple:
+def build_bg() -> np.ndarray:
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
     yn = y / H
     L = 0.30 + 0.18 * np.exp(-((yn - 0.5) / 0.22) ** 2) - 0.25 * yn ** 2
@@ -217,7 +208,6 @@ def build_bg() -> tuple:
         edge = np.clip(m - np.roll(np.roll(m, 3, axis=1), -2, axis=0), 0, 1) * m
         edge = np.maximum(edge, np.clip(m - np.roll(np.roll(m, -3, axis=1), -2, axis=0), 0, 1) * m)
         lay(L, blur(edge, 1) * 0.8, 0.30 + 0.12 * rock)
-    gate_info = []
     order = [2, 1, 0]  # od najgłębszej
     ledges = {0: (112, 264, 7), 1: (290, 384, 5), 2: (212, 266, 3)}
     paths = {
@@ -233,8 +223,7 @@ def build_bg() -> tuple:
             lay(L, col, 0.12 + 0.1 * rock)
         stairs(L, paths[i], 9 - i * 2.2, 30 + i)
         ledge(L, x0, x1, g["by"], dep * 3, 40 + i)
-        outer, inner, irect = gate(L, g, 50 + i)
-        gate_info.append((i, outer, inner, irect))
+        gate(L, g, 50 + i)
         # mgła przed bramą – im głębiej, tym gęstsza
         if i > 0:
             fog(L, np.full((H, W), 0.12 * i, np.float32) * gauss(240, 205, 200, 80), 60 + i, 0.4)
@@ -246,8 +235,7 @@ def build_bg() -> tuple:
     vig = np.clip(1.0 - 0.75 * (((x - 240) / 300) ** 2 + ((y - 140) / 200) ** 2), 0.1, 1)
     L *= vig
     L += (RNG.random((H, W)).astype(np.float32) - 0.5) * 0.025
-    gate_info.sort()
-    return np.clip(L, 0, 1), gate_info, vig
+    return np.clip(L, 0, 1)
 
 
 def grade(L: np.ndarray) -> np.ndarray:
@@ -261,24 +249,6 @@ def grade(L: np.ndarray) -> np.ndarray:
     return out
 
 
-def build_glow(i: int, outer: np.ndarray, inner: np.ndarray, vig: np.ndarray) -> np.ndarray:
-    g = GATES[i]
-    acc = np.array(ACCENT[i], np.float32)
-    cx, by, w, h = g["cx"], g["by"], g["w"], g["h"]
-    y, _x = np.mgrid[0:H, 0:W].astype(np.float32)
-    f = fbm(24, 80 + i) * 0.7 + 0.3
-    door = inner * np.clip(0.55 + 0.6 * (y - (by - h)) / h, 0, 1.1)
-    halo = gauss(cx, by - h * 0.45, h * 1.5, h * 1.1) * 0.42 * f
-    spill = gauss(cx, by + 2, w * 1.3, w * 0.28) * 0.45
-    rim = np.clip(outer - inner, 0, 1) * gauss(cx, by - h * 0.5, w, h) * 0.35
-    amb = 0.06 * vig * f
-    k = door * 0.8 + halo + spill + rim + amb
-    if i == 2:  # poziom 3: czerwień z dna leja
-        k = k + gauss(240, 275, 150, 60) * 0.34 * f
-    out = k[..., None] * acc[None, None, :] * 255.0
-    return np.clip(out, 0, 255)
-
-
 def save(arr: np.ndarray, name: str) -> None:
     im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
     im = im.resize((W * UP, H * UP), Image.NEAREST)
@@ -287,24 +257,8 @@ def save(arr: np.ndarray, name: str) -> None:
 
 def main() -> None:
     os.makedirs(OUT, exist_ok=True)
-    L, info, vig = build_bg()
-    save(grade(L), "level-bg.png")
-    gates = []
-    for i, outer, inner, irect in info:
-        save(build_glow(i, outer, inner, vig), f"level-glow-{i + 1}.png")
-        g = GATES[i]
-        r = g["w"] / 2
-        gates.append({
-            "level": i + 1,
-            "gate": [round((g["cx"] - r) * SCREEN_K), round((g["by"] - g["h"] - 2) * SCREEN_K),
-                     round(g["w"] * SCREEN_K), round((g["h"] + 2) * SCREEN_K)],
-            "door": [round(v * SCREEN_K) for v in irect],
-        })
-    meta = {"_note": "ROBOCZE (gen_level_select.py): prostokąty bram w px ekranu 1920×1080 [x, y, w, h].",
-            "gates": gates}
-    with open(os.path.join(OUT, "level-select.json"), "w", encoding="utf-8") as fh:
-        json.dump(meta, fh, ensure_ascii=False, indent=1)
-    print("level_select:", OUT, gates)
+    save(grade(build_bg()), "level-bg.png")
+    print("level_select:", OUT)
 
 
 if __name__ == "__main__":

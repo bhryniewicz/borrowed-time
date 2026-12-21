@@ -5,7 +5,7 @@ Właściciel: Projektant perków. Kanon: `docs/DECYZJE.md`. Zasady i checklista:
 | Plik | Treść |
 | --- | --- |
 | `00_zasady_projektowania_perkow.md` | warstwy, zasady twarde, checklista §3, rejestr statów §4, typy efektów §5, wzór składania §5.3 |
-| `01_drzewo_blizn.md` | Drzewo Blizn (34 perki) |
+| `01_drzewo_blizn.md` | Drzewo Blizn (32 perki) |
 | `02_drzewko_maszyny.md` | drzewko Maszyny (70 zębatek) |
 | `03_laski_pakty_i_modyfikatory.md` | Łaski, Pakty z kart, Kajdany, modyfikatory postaci |
 | `klepsydra.md` | przegląd zawartości Klepsydry pod staty i efekty M1 (wyrażalne / brak typu / brak statu) |

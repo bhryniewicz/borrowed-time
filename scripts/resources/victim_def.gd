@@ -8,9 +8,9 @@ const ONLY_VALUES: Array[StringName] = [&"", &"blood", &"souls"]
 ## contrite / light / medium / heavy / hardened / innocent
 @export var id: StringName = &""
 @export var name_key: String = ""
-## Udzial w fali (Sito 0). Zwykli (is_rare false): waga wzgledna w puli zwyklych (O3; × (1 − udzial rzadkich)).
+## Udzial w fali (baza). Zwykli (is_rare false): waga wzgledna w puli zwyklych (O3; × (1 − udzial rzadkich)).
 ## Rzadcy: udzial informacyjny przy Sicie 0 (Niewinny 0.03, Szczegolny 0.02 / ich liczba – ROBOCZE); podzial z
-## balance.json → victims.rare_pct_base / innocent_share_of_rare i Sita (VictimSystem.share_table, DB.validate).
+## balance.json → victims.rare_pct_base / innocent_share_of_rare (VictimSystem.share_table, DB.validate).
 @export var weight_share: float = 0.0
 ## Wycena bazowa (przed postepem zycia i mnoznikami Zsypu).
 @export var blood: int = 0

@@ -1,116 +1,107 @@
-# Sonda ekranu wyboru poziomu (Grafik, 21.12.2026 – makieta do decyzji autora: jedno piętro, 3 poziomy trudności,
-# cztery układy wyboru). Ekran stawiany wprost, bez main.tscn i bez GameAPI (makieta niepodpięta).
+# Sonda ekranu wyboru poziomu (Grafik, 21.12.2026): teczki Kręgów → druki zleceń. Ekran stawiany wprost, bez main.tscn
+# i bez GameAPI (niepodpięty; liczby przykładowe).
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/level_select_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 8 -- \
-#   [--layout=a|b|c|d] [--level=1|2|3] [--locked=2,3] [--hover=N] [--tour=1] [--hold=<s>] [--locale=pl] \
-#   [--motion=reduced]
-#   --layout – a: kamienie na dole, b: klik w bramy na ilustracji, c: winda po prawej (domyślnie a),
-#              d: teczki Kręgów → druki zleceń
-#   --level  – poziom wybrany na starcie (domyślnie 1)
-#   --locked – zablokowane poziomy (numery po przecinku)
-#   --hover  – kursor nad elementem poziomu N
-#   układ d: [--step=1|2] [--circles-open=n] [--done=1,2] [--resume=1] [--hover-case=N]; bez --locked poziom
-#   otwiera się po zamknięciu poprzedniego; --tour=1 – teczka II i druk 3 (odmowy), teczka I, druki 1 i 2, DESCEND, BACK
-#   --tour=1 – po kolei klik w poziomy 2, 3, 1 co --hold s (film przejść), na końcu wyjście
+#   [--step=1|2] [--circle=N] [--level=1|2|3] [--circles-open=n] [--all-done=N] [--done=1,2] [--locked=2,3] \
+#   [--resume=1] [--hover-case=N] [--hover=N] [--tour=mouse|keys] [--hold=<s>] [--locale=pl] [--motion=reduced]
+#   --step, --circle, --level – krok startowy, Krąg kroku 2 i wybrany poziom
+#   --circles-open – ostatni otwarty Krąg; --all-done – Kręgi 1…N zrobione w całości (duża pieczątka)
+#   --done   – zamknięte poziomy ostatniego otwartego Kręgu; --locked – wymuszone zablokowane poziomy
+#   --hover-case / --hover – kursor nad teczką / drukiem N
+#   --tour   – mouse: teczka II i druk 3 (odmowy), teczka I, druki 1 i 2, DESCEND, BACK; keys: ta sama droga strzałkami,
+#              Enter i Esc; co --hold s, na końcu wyjście
 extends Node
 
 const SCREEN := preload("res://scenes/screens/level_select/level_select.tscn")
 
 var _hold := 1.4
-var _tour := false
+var _tour := ""
 var _hover := 0
 var _hover_case := 0
 var _screen: LevelSelectScreen
 
 
 func _ready() -> void:
-	var cfg := {"layout": "a", "locked": []}
+	var cfg := {}
 	for a in OS.get_cmdline_user_args():
 		var v := a.get_slice("=", 1)
-		if a.begins_with("--locale="):
-			TranslationServer.set_locale(v)
-		elif a == "--motion=reduced":
-			Settings.reduce_motion = true
-		elif a.begins_with("--layout="):
-			cfg["layout"] = v
-		elif a.begins_with("--level="):
-			cfg["selected"] = int(v)
-		elif a.begins_with("--locked="):
-			cfg["locked"] = _ints(v)
-		elif a.begins_with("--done="):
-			cfg["closed"] = _ints(v)
-		elif a.begins_with("--circles-open="):
-			cfg["circles_open"] = int(v)
-		elif a.begins_with("--step="):
-			cfg["step"] = int(v)
-		elif a == "--resume=1":
-			cfg["resume"] = true
-		elif a.begins_with("--hover-case="):
-			_hover_case = int(v)
-		elif a.begins_with("--hover="):
-			_hover = int(v)
-		elif a == "--tour=1":
-			_tour = true
-		elif a.begins_with("--hold="):
-			_hold = float(v)
+		match a.get_slice("=", 0):
+			"--locale":
+				TranslationServer.set_locale(v)
+			"--motion":
+				Settings.reduce_motion = v == "reduced"
+			"--level":
+				cfg["selected"] = int(v)
+			"--locked":
+				cfg["locked"] = _ints(v)
+			"--done":
+				cfg["closed"] = _ints(v)
+			"--circles-open":
+				cfg["circles_open"] = int(v)
+			"--all-done":
+				cfg["all_done"] = int(v)
+			"--step":
+				cfg["step"] = int(v)
+			"--circle":
+				cfg["circle"] = int(v)
+			"--resume":
+				cfg["resume"] = v == "1"
+			"--hover-case":
+				_hover_case = int(v)
+			"--hover":
+				_hover = int(v)
+			"--tour":
+				_tour = v
+			"--hold":
+				_hold = float(v)
 	Settings.persist = false
 	Save.enabled = false
 	_screen = SCREEN.instantiate() as LevelSelectScreen
 	_screen.setup(cfg)
 	add_child(_screen)
-	_screen.chosen.connect(func(n: int) -> void: print("probe level_select: chosen %d" % n))
+	_screen.chosen.connect(func(n: int) -> void: print("probe level_select: chosen %d-%d" % [_screen.circle, n]))
+	_screen.back_pressed.connect(func() -> void: print("probe level_select: back"))
 	_run.call_deferred()
 
 
 func _run() -> void:
 	await _wait(0.4)
 	if _hover > 0:
-		_move(_center(_hover))
+		_move(_center(_screen.form(_hover)))
 	if _hover_case > 0:
-		_move(_screen.case_target(_hover_case).get_global_rect().get_center())
-	if not _tour:
+		_move(_center(_screen.case_card(_hover_case)))
+	if _tour == "":
 		return
 	await _wait(_hold)
-	if _screen.layout == "d":
-		await _tour_orders()
-		return
-	for n in [2, 3, 1]:
-		var p := _center(n)
-		_move(p)
-		await _wait(0.25)
-		_click(p)
-		await _wait(_hold)
-	print("probe level_select: tour done, level=%d" % _screen.level())
+	if _tour == "keys":
+		await _tour_keys()
+	else:
+		await _tour_mouse()
+	print("probe level_select: tour done, circle=%d level=%d" % [_screen.circle, _screen.level])
 	get_tree().quit()
 
 
-func _tour_orders() -> void:
-	for step in 5:
-		var c: Control
-		match step:
-			0:
-				c = _screen.case_target(2)  # zaplombowana – odmowa
-			1:
-				c = _screen.case_target(1)
-			2:
-				c = _screen.target(3)  # zablokowany druk – odmowa
-			3:
-				c = _screen.target(1)
-			_:
-				c = _screen.target(2)
-		var p := c.get_global_rect().get_center()
+func _tour_mouse() -> void:
+	for c: Callable in [_screen.case_card.bind(2), _screen.case_card.bind(1), _screen.form.bind(3),
+			_screen.form.bind(1), _screen.form.bind(2), _screen.find_child.bind("Begin", true, false),
+			_screen.find_child.bind("Back", true, false)]:
+		var p := _center(c.call() as Control)
 		_move(p)
 		await _wait(0.45)
 		_click(p)
 		await _wait(_hold)
-	for b: String in ["Begin", "Back"]:  # zatwierdzenie (sygnał chosen), potem krok wstecz do teczek
-		var q := (_screen.find_child(b, true, false) as Control).get_global_rect().get_center()
-		_move(q)
-		await _wait(0.45)
-		_click(q)
+
+
+func _tour_keys() -> void:
+	for k: Key in [KEY_RIGHT, KEY_DOWN, KEY_LEFT, KEY_ENTER, KEY_UP, KEY_LEFT, KEY_ENTER, KEY_LEFT, KEY_RIGHT,
+			KEY_RIGHT, KEY_RIGHT, KEY_LEFT, KEY_ENTER, KEY_ESCAPE, KEY_ESCAPE]:
+		for pressed: bool in [true, false]:
+			var e := InputEventKey.new()
+			e.keycode = k
+			e.physical_keycode = k
+			e.pressed = pressed
+			Input.parse_input_event(e)
 		await _wait(_hold)
-	print("probe level_select: tour done, circle=%d level=%d" % [_screen.circle(), _screen.level()])
-	get_tree().quit()
 
 
 func _ints(csv: String) -> Array:
@@ -120,9 +111,8 @@ func _ints(csv: String) -> Array:
 	return arr
 
 
-func _center(n: int) -> Vector2:
-	var t := _screen.target(n)
-	return t.get_global_rect().get_center() if t != null else Vector2(960, 540)
+func _center(c: Control) -> Vector2:
+	return c.get_global_rect().get_center() if c != null else Vector2(960, 540)
 
 
 func _move(p: Vector2) -> void:
@@ -133,7 +123,7 @@ func _move(p: Vector2) -> void:
 
 
 func _click(p: Vector2) -> void:
-	for pressed in [true, false]:
+	for pressed: bool in [true, false]:
 		var e := InputEventMouseButton.new()
 		e.button_index = MOUSE_BUTTON_LEFT
 		e.position = p

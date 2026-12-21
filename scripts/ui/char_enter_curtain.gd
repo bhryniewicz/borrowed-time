@@ -28,8 +28,8 @@ func _init() -> void:
 
 
 func play(char_id: String) -> void:
-	CharEnterFx.apply_colors(_mat, char_id, false)
-	_mat.set_shader_parameter(&"mask", CharEnterFx.motif(char_id, false))
+	CharEnterFx.apply_colors(_mat, char_id)
+	_mat.set_shader_parameter(&"mask", CharEnterFx.motif(char_id))
 	_mat.set_shader_parameter(&"fade_only", Settings.reduce_motion)
 	_set_progress(0.0)
 	_tw = create_tween()

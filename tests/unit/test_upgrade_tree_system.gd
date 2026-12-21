@@ -325,78 +325,16 @@ func _stat_entry(id: String) -> Dictionary:
 	return {}
 
 
-## Wezly D145 z danych (DB): kazdy, ktorego mody (glowny + extra) dotykaja limitu C3 albo Okupu.
-func _d145_nodes() -> Array[StringName]:
-	var out: Array[StringName] = []
-	for d in UpgradeTreeSystem.all_defs():
-		for m in d.mods():
-			if StringName(str(m["stat"])) in [&"kill_bonus_cap_s_per_min", &"ransom_cap"]:
-				out.append(d.id)
-				break
-	return out
-
-
-## Oczekiwana wartosc statu add po zakupie wezlow D145 – baza + Σ wartosci z danych wezlow, clamp do stats.json.
-func _expected_after(stat: StringName, nodes: Array[StringName]) -> float:
-	var e := _stat_entry(String(stat))
-	var v := float(e["default"])
-	for id in nodes:
-		for m in UpgradeTreeSystem.def_of(id).mods():
-			if StringName(str(m["stat"])) == stat:
-				assert_eq(StringName(str(m["op"])), &"add", "%s: %s jako add" % [id, stat])
-				v += float(m["value"])
-	return clampf(v, float(e["min"]), float(e["max"]))
-
-
-## P-069 A: lista cen Okupu pokrywa maksimum ransom_cap (8 stopni × 0,05 = 0,40) – kazdy stopien do kupienia.
-func test_ransom_prices_cover_cap_max() -> void:
-	var step := float(_b("counter.ransom_step"))
-	var max_cap := float(_stat_entry("ransom_cap")["max"])
-	var prices: Array = _b("counter.ransom_prices")
-	assert_eq(prices.size(), roundi(max_cap / step), "stopnie Okupu = max ransom_cap / ransom_step")
-	for i in range(1, prices.size()):
-		assert_gt(int(prices[i]), int(prices[i - 1]), "ceny rosnace")
-
-
-## D145 (P-068 A / P-069 A): wezly z danych podnoszace kill_bonus_cap_s_per_min i ransom_cap (takze przez `extra`) –
-## Hourglass i Lada czytaja na zywo; przy max obu statow odplyw netto > 0 (brak nieskonczonego zycia).
-## Wartosci czytane z data/upgrade_nodes/ i stats.json – test nie zalezy od liczb Projektanta.
+## D145 (P-068 A): Hourglass czyta kill_bonus_cap_s_per_min na zywo; przy max statu odplyw netto > 0
+## (brak nieskonczonego zycia). Okup usuniety ze sklepu 21.12.2026.
 func test_d145_caps_live_and_net_drain() -> void:
 	_rich(5000.0)
-	var nodes := _d145_nodes()
-	assert_false(nodes.is_empty(), "drzewko ma wezly D145")
-	var step := float(_b("counter.ransom_step"))
-	var exp_kc := _expected_after(&"kill_bonus_cap_s_per_min", nodes)
-	var exp_rc := _expected_after(&"ransom_cap", nodes)
 	assert_almost_eq(Hourglass.kill_cap_s(), float(_b("hourglass.kill_bonus_cap_s_per_min")), 0.001)
-	Run.earn(&"souls", 10000, &"debug")
-	var base_steps := roundi(float(_b("counter.ransom_cap")) / step)
-	for i in base_steps:
-		assert_true(bool(GameAPI.decide({"id": "buy_counter", "params": {"item": "ransom"}})["ok"]))
-	assert_eq(Run.counter.can_buy(&"ransom")["why"], CounterSystem.WHY_LIMIT, "baza")
-	for id in nodes:
-		for n in Run.upgrades.path_from_hub(id):
-			# D269: wezly planowane na sciezce sa przelotowe (nie kupuje sie ich).
-			if not Run.upgrades.is_installed(n) and not UpgradeTreeSystem.def_of(n).planned:
-				assert_true(bool(_buy(String(n))["ok"]), String(n))
-	assert_almost_eq(Hourglass.kill_cap_s(), exp_kc, 0.001, "limit C3 na zywo po zakupie")
-	assert_almost_eq(Run.effects.stat(&"ransom_cap"), exp_rc, 0.0001)
-	var steps := floori(exp_rc / step + ResolveSystem.EPS)
-	for i in range(base_steps, steps):
-		assert_true(bool(GameAPI.decide({"id": "buy_counter", "params": {"item": "ransom"}})["ok"]), "Okup %d" % (i + 1))
-	assert_eq(Run.counter.can_buy(&"ransom")["why"], CounterSystem.WHY_LIMIT, "limit z wezlow")
-	assert_almost_eq(Hourglass.rate(), 1.0 - step * steps, 0.0001)
-	# Max obu statow (stats.json) – najgorszy przypadek: odplyw netto > 0.
+	# Max statu (stats.json) – najgorszy przypadek: odplyw netto > 0.
 	Run.effects.add_mod(&"kill_bonus_cap_s_per_min", &"add", 1000.0, &"node:test")
-	Run.effects.add_mod(&"ransom_cap", &"add", 1.0, &"node:test")
-	var max_steps := roundi(float(_stat_entry("ransom_cap")["max"]) / step)
-	for i in range(steps, max_steps):
-		assert_true(bool(GameAPI.decide({"id": "buy_counter", "params": {"item": "ransom"}})["ok"]), "Okup %d" % (i + 1))
-	assert_eq(Run.counter.can_buy(&"ransom")["why"], CounterSystem.WHY_LIMIT, "max ransom_cap")
 	assert_almost_eq(Hourglass.kill_cap_s(), float(_stat_entry("kill_bonus_cap_s_per_min")["max"]), 0.001)
 	var window_s := float(_b("hourglass.kill_bonus_window_s"))
-	var max_income := Hourglass.kill_cap_s() / window_s
-	var calc := Hourglass.rate() - max_income
+	var calc := Hourglass.rate() - Hourglass.kill_cap_s() / window_s
 	assert_gt(calc, 0.0, "odplyw netto %.3f s/s" % calc)
 	# Symulacja: zabojstwa co sekunde z max dodatkiem przez 2 okna.
 	var s0 := Hourglass.sand_s()

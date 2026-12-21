@@ -1,15 +1,10 @@
-# CharPaintStage – plansza odblokowania postaci: niewidzialna ręka maluje ilustrację (`char_screen_<id>`) pędzlem
-# (shaders/char_paint_reveal.gdshader). Mapa czasu pociągnięć i ścieżki pędzla: `char_paint_map_<v>` (data/assets.json,
-# pole `track` – JSON z art/v3/gen_char_paint_maps.py). Warianty (do wyboru przez autora): a – szeroki pędzel ~3 s,
-# b – podmalówka (monochrom) + drugie przejście ~3,9 s, b2 – jak b, ale oba przejścia od
-# razu w kolorze, bez laserunku ~3,8 s, c – suchy, szybki ~2,2 s,
-# f1–f3 (21.12.2026, do wyboru) – 5 bardzo grubych maźnięć z włosiem i rozbryzgiem, 2,0 s (f1 ukosy, f2 zamachy ręki,
-# f3 grube + 3 szybkie poprawki),
-# g1–g3 (decyzja autora 21.12.2026: „całość jest i potem kolor”) – 5 zamachów f2 kładzie cały obraz bez koloru,
-# drugie przejście kładzie kolor: g1 (domyślny) te same zamachy szybciej (2,4 s), g2 trzy bardzo szerokie
-# maźnięcia (2,1 s), g3 fiolet szeroko, a czerwienie i zielenie krótkimi dotknięciami po kolei (2,3 s; miejsca z
-# ilustracji – `_find_dabs`). `skip()` – od razu gotowy obraz.
-# „Ogranicz ruch” – zwykłe przenikanie z gruntu (FADE_S). Tylko wygląd.
+# CharPaintStage – wspólny efekt malowania w całej grze: niewidzialna ręka maluje ilustrację pędzlem
+# (shaders/char_paint_reveal.gdshader). Wariant h3 (wybór autora 21.12.2026): pionowe pasy wężykiem, na zmianę w dół
+# i w górę – najpierw cały obraz w szarościach, potem tak samo kolor (2,05 s). Mapa czasu pociągnięć i ścieżki pędzla:
+# wpis MAP_ID w data/assets.json (pole `track` – JSON z art/v3/gen_char_paint_maps.py).
+# `paint()` – ilustracja postaci (`char_screen_<id>`), `paint_art()` – dowolna ilustracja 16:9 z manifestu (np. mini
+# art Kręgu): mapa skaluje się do węzła (UV), więc proporcje pędzla i czas są te same przy każdym rozmiarze.
+# `skip()` – od razu gotowy obraz. „Ogranicz ruch” – zwykłe przenikanie z gruntu (FADE_S). Tylko wygląd.
 class_name CharPaintStage
 extends TextureRect
 
@@ -17,28 +12,17 @@ signal ui_cue  # pora na sztandar, napis i przycisk (pod koniec malowania)
 signal finished
 
 const SHADER := preload("res://shaders/char_paint_reveal.gdshader")
-const VARIANTS: PackedStringArray = ["a", "b", "b2", "c", "d1", "d2", "d3", "d4", "e2a", "e2b", "e4a", "e4b",
-	"f1", "f2", "f3", "g1", "g2", "g3"]
-## Propozycje bez wpisu w data/assets.json (ładowane z PAINT_DIR); po wpisie do manifestu przenieść do VARIANTS.
-const DRAFT_VARIANTS: PackedStringArray = []
-const PAINT_DIR := "res://assets/sprites/characters/paint/"
+const MAP_ID := &"char_paint_map_h3"
 const FADE_S := 0.35
-const DAB_MAX := 12  # jak DABS w shaderze
-const DAB_GRID := Vector2i(96, 54)  # siatka szukania akcentów (komórka 20 px)
-const UNDER_SIZE := Vector2i(96, 54)  # podmalówka: ilustracja zmniejszona (rozmycie przy filtrze liniowym)
-
-static var variant := "g1"
-static var show_tip := true
 
 var _mat: ShaderMaterial
-var _track: Dictionary = {}
 var _strokes: Array = []
 var _t := 0.0
 var _dur := 0.0
+var _color_at := 0.0  # początek pierwszego pociągnięcia koloru
 var _ui_at := 0.0
 var _cued := false
 var _running := false
-var _under_size := UNDER_SIZE
 
 
 func _init() -> void:
@@ -50,34 +34,49 @@ func _init() -> void:
 	_mat = ShaderMaterial.new()
 	_mat.shader = SHADER
 	_mat.set_shader_parameter(&"ground", Pal.VOID_DEEP)
-	_mat.set_shader_parameter(&"under_dark", Pal.IRON_SHADOW)
-	_mat.set_shader_parameter(&"under_mid", Pal.VOID_2)
-	_mat.set_shader_parameter(&"under_light", Pal.PANEL)
 	_mat.set_shader_parameter(&"tip_col", Pal.INK)
 	material = _mat
-	set_process(false)
+
+
+## Silnik sam włącza `_process` przy wejściu do drzewa – działa tylko w czasie malowania.
+func _ready() -> void:
+	set_process(_running)
 
 
 ## Zaczyna malować ilustrację postaci `char_id` od pustego gruntu.
 func paint(char_id: String) -> void:
-	texture = UiAssets.texture(CharArtStage.art_id(char_id), Vector2i(1920, 1080))
+	paint_art(CharArtStage.art_id(char_id), Vector2i(1920, 1080))
+
+
+## Zaczyna malować dowolną ilustrację 16:9 `art_id` (data/assets.json) o rozmiarze `art_size` px.
+func paint_art(art_id: StringName, art_size: Vector2i) -> void:
+	texture = UiAssets.texture(art_id, art_size)
 	_t = 0.0
 	_cued = false
 	_running = true
-	if Settings.reduce_motion or not _load_variant(variant):
+	var fade_only := Settings.reduce_motion or not _load_map()
+	if fade_only:
 		_dur = FADE_S
+		_color_at = 0.0
 		_ui_at = 0.0
-		_mat.set_shader_parameter(&"fade_only", true)
-		_mat.set_shader_parameter(&"fade", 0.0)
-	else:
-		_mat.set_shader_parameter(&"fade_only", false)
-		_set_under()
+		_strokes = []
+	_mat.set_shader_parameter(&"fade_only", fade_only)
 	set_process(true)
 	_apply()
 
 
 func busy() -> bool:
 	return _running
+
+
+## Postęp całości 0…1.
+func progress() -> float:
+	return clampf(_t / maxf(0.001, _dur), 0.0, 1.0)
+
+
+## Postęp koloru 0…1: 0 do pierwszego pociągnięcia koloru (przy „Ogranicz ruch” = `progress()`).
+func color_progress() -> float:
+	return clampf((_t - _color_at) / maxf(0.001, _dur - _color_at), 0.0, 1.0)
 
 
 ## Pominięcie: obraz od razu gotowy (sztandar i przycisk też).
@@ -106,134 +105,42 @@ func _apply() -> void:
 		finished.emit()
 
 
-func _load_variant(v: String) -> bool:
-	var id := StringName("char_paint_map_" + v)
-	var in_manifest := UiAssets.has(id)
-	var path := "res://" + str(UiAssets.entry(id).get("track", "")) if in_manifest \
-		else PAINT_DIR + "char_paint_track_%s.json" % v  # warianty robocze przed wyborem autora – bez wpisu
-	if not FileAccess.file_exists(path):
+## Mapa, ścieżki pędzla i rozmyta ilustracja do szkicu w szarościach; false = brak danych (zwykłe przenikanie).
+func _load_map() -> bool:
+	var path := "res://" + str(UiAssets.entry(MAP_ID).get("track", ""))
+	if not UiAssets.has_file(MAP_ID) or not FileAccess.file_exists(path):
 		return false
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
-	if not data is Dictionary:
+	var track: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not track is Dictionary:
 		return false
-	_track = data
-	_strokes = _track.get("strokes", [])
-	_dur = float(_track.get("duration", 3.0))
-	_ui_at = float(_track.get("ui_at", _dur * 0.85))
-	var map: Texture2D = UiAssets.texture(id, Vector2i(1920, 1080)) if in_manifest \
-		else load(PAINT_DIR + "%s.png" % id) as Texture2D
-	if map == null:
-		return false
+	_strokes = track["strokes"]
+	_dur = float(track["duration"])
+	_ui_at = float(track["ui_at"])
+	_color_at = _dur
+	for s: Dictionary in _strokes:
+		if int(s["pass"]) == 3:
+			_color_at = minf(_color_at, float(s["t0"]))
+	var map := UiAssets.texture(MAP_ID, Vector2i(1920, 1080))
 	_mat.set_shader_parameter(&"paint_map", map)
 	_mat.set_shader_parameter(&"map_size", Vector2(map.get_size()))
 	_mat.set_shader_parameter(&"duration", _dur)
-	_mat.set_shader_parameter(&"soft", float(_track.get("soft", 0.03)))
-	_mat.set_shader_parameter(&"wet_len", float(_track.get("wet", 0.38)))
-	_mat.set_shader_parameter(&"wet_gain", float(_track.get("wet_gain", 0.55)))
-	_mat.set_shader_parameter(&"tip_on", show_tip and bool(_track.get("tip", true)))
-	_mat.set_shader_parameter(&"tip_strength", float(_track.get("tip_strength", 1.0)))
-	var gl: Variant = _track.get("glaze", null)
-	_mat.set_shader_parameter(&"glaze_on", gl is Array)
-	if gl is Array:
-		_mat.set_shader_parameter(&"glaze", Vector2(float(gl[0]), float(gl[1])))
-	_mat.set_shader_parameter(&"under_color", str(_track.get("under", "mono")) == "color")
-	var upx := int(_track.get("under_px", UNDER_SIZE.x))
-	_under_size = Vector2i(upx, maxi(1, roundi(upx * 0.5625)))
-	_mat.set_shader_parameter(&"two_pass", bool(_track.get("two_pass", false)))
-	_mat.set_shader_parameter(&"dab_n", 0)
-	var under := false
-	for s: Dictionary in _strokes:
-		under = under or int(s.get("pass", 2)) == 1
-	_mat.set_shader_parameter(&"has_under", under)
+	_mat.set_shader_parameter(&"soft", float(track["soft"]))
+	_mat.set_shader_parameter(&"wet_len", float(track["wet"]))
+	_mat.set_shader_parameter(&"wet_gain", float(track["wet_gain"]))
+	_mat.set_shader_parameter(&"tip_strength", float(track["tip_strength"]))
+	_set_under(int(track["under_px"]))
 	return true
 
 
-## Podmalówka: ilustracja zmniejszona do UNDER_SIZE (przy filtrze liniowym – rozmyta plama tonów).
-func _set_under() -> void:
+## Ilustracja zmniejszona do `width` px (przy filtrze liniowym – rozmyta plama tonów).
+func _set_under(width: int) -> void:
 	var img := texture.get_image() if texture != null else null
 	if img == null or img.is_empty():
 		return
 	if img.is_compressed():
 		img.decompress()
-	if _track.has("dabs"):
-		_set_dabs(img)
-	img.resize(_under_size.x, _under_size.y, Image.INTERPOLATE_LANCZOS)
+	img.resize(width, roundi(width * 0.5625), Image.INTERPOLATE_LANCZOS)
 	_mat.set_shader_parameter(&"under_tex", ImageTexture.create_from_image(img))
-
-
-## g3: krótkie dotknięcia pędzla w miejscach akcentów ilustracji, od lewej do prawej, w oknie czasu `dabs`.
-func _set_dabs(full: Image) -> void:
-	var win: Array = _track["dabs"]
-	var found := _find_dabs(full)
-	var n := found.size()
-	if n == 0:
-		return
-	var from := float(win[0])
-	var to := float(win[1])
-	var dur := clampf((to - from) / float(n) * 1.5, 0.09, 0.16)
-	var step := (to - from - dur) / maxf(1.0, float(n - 1))
-	var pos := PackedVector4Array()
-	var dirs := PackedVector4Array()
-	var cols := PackedVector4Array()
-	for i in DAB_MAX:
-		if i >= n:
-			pos.append(Vector4.ZERO)
-			dirs.append(Vector4(1, 0, 1, 1))
-			cols.append(Vector4.ZERO)
-			continue
-		var c: Vector2 = found[i]["pos"]
-		var r: float = found[i]["r"]
-		var col: Color = found[i]["col"]
-		var t0 := from + step * float(i)
-		var dir := Vector2.from_angle(deg_to_rad(62.0 if i % 2 == 0 else -48.0))
-		pos.append(Vector4(c.x, c.y, r, t0))
-		dirs.append(Vector4(dir.x, dir.y, r * 1.35, dur))
-		cols.append(Vector4(col.r, col.g, col.b, 1.0))
-		var a := c - dir * r * 1.35
-		var b := c + dir * r * 1.35
-		_strokes.append({"t0": t0, "dur": dur, "a": 1.2, "pts": [[a.x, a.y, r * 1.6], [b.x, b.y, r * 1.6]]})
-	_mat.set_shader_parameter(&"dabs", pos)
-	_mat.set_shader_parameter(&"dab_dirs", dirs)
-	_mat.set_shader_parameter(&"dab_cols", cols)
-	_mat.set_shader_parameter(&"dab_end", to - 0.05)
-	_mat.set_shader_parameter(&"dab_n", n)
-
-
-## Skupiska czerwieni i zieleni: zachłannie od najmocniejszych, każde = środek, promień (px ilustracji) i kolor.
-static func _find_dabs(full: Image) -> Array[Dictionary]:
-	var img := full.duplicate() as Image
-	var cell := Vector2(img.get_size()) / Vector2(DAB_GRID)
-	img.resize(DAB_GRID.x, DAB_GRID.y, Image.INTERPOLATE_BILINEAR)
-	var left: Array[Dictionary] = []
-	for y in DAB_GRID.y:
-		for x in DAB_GRID.x:
-			var c := img.get_pixel(x, y)
-			var s := maxf(c.r - maxf(c.g, c.b), c.g - maxf(c.r, c.b))
-			if s > 0.03:
-				left.append({"p": Vector2(x + 0.5, y + 0.5), "s": s, "c": c})
-	left.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["s"]) > float(b["s"]))
-	var out: Array[Dictionary] = []
-	while not left.is_empty() and out.size() < DAB_MAX:
-		var head: Vector2 = left[0]["p"]
-		var sum := 0.0
-		var mid := Vector2.ZERO
-		for e in left:
-			if head.distance_to(e["p"]) < 7.0:
-				mid += (e["p"] as Vector2) * float(e["s"])
-				sum += float(e["s"])
-		mid /= sum
-		var r := 0.0
-		for e in left:
-			if head.distance_to(e["p"]) < 7.0:
-				r = maxf(r, mid.distance_to(e["p"]))
-		r = clampf(r + 2.0, 5.0, 8.5)
-		var col: Color = left[0]["c"]
-		left = left.filter(func(e: Dictionary) -> bool: return mid.distance_to(e["p"]) > r and e["p"] != head)
-		if sum > 0.12:
-			out.append({"pos": mid * cell, "r": r * cell.x, "col": col})
-	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
-		return (a["pos"] as Vector2).x < (b["pos"] as Vector2).x)
-	return out
 
 
 ## Końcówka pędzla na czole bieżącego pociągnięcia (ostatnio zaczętego).

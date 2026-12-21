@@ -4,7 +4,7 @@
 # piasek po starcie obcięty do --sand s. Zapis gracza chroni osobny XDG_DATA_HOME. Log kroków: linie `LEU t=…`.
 # Użycie: XDG_DATA_HOME=<pusty> xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/life_end_unlock_probe.tscn --write-movie X.avi --fixed-fps 30 \
-#   [-- --sand=9 --paint=e4a --locale=pl]
+#   [-- --sand=9 --locale=pl]
 extends Node
 
 const BOOT := "res://scenes/main/boot.tscn"
@@ -34,8 +34,6 @@ func _start() -> void:
 		var v := a.get_slice("=", 1)
 		if a.begins_with("--sand="):
 			_sand = float(v)
-		elif a.begins_with("--paint="):
-			CharPaintStage.variant = v
 		elif a.begins_with("--locale="):
 			Settings.locale = v
 	_make_cursor()
@@ -84,35 +82,18 @@ func _run() -> void:
 	var summ := await _wait_for(LifeSummaryScreen, 6.0) as LifeSummaryScreen
 	if summ != null:
 		_log("EKRAN podsumowania na wierzchu")
-		while _curtain(summ) != "":
-			var c := _curtain(summ)
-			_log("kurtyna: %s" % c)
-			while _curtain(summ) == c:
-				await _wait(0.05)
-		_log("podsumowanie widoczne")
+		while is_instance_valid(summ) and summ.busy():
+			await _wait(0.05)
+		_log("podsumowanie gotowe")
 		await _wait(4.0)
 		await _press(_begin_button(summ))
-		_log("klik BEGIN LIFE")
+		_log("klik BEGIN")
 	await _wait(4.0)
 	_log("KONIEC ekran=%s stan=%s" % [GameAPI.between_screen, GameAPI.state])
 	get_tree().quit()
 
 
-## Warstwa zasłaniająca podsumowanie (animacja śmierci / płonący Stół) albo "".
-func _curtain(summ: LifeSummaryScreen) -> String:
-	if not is_instance_valid(summ):
-		return ""
-	for c in summ.get_children():
-		if c.is_queued_for_deletion():
-			continue
-		if c is ParchmentBurn:
-			return "ParchmentBurn"
-		if c is LifeSummaryScreen.DemonDeath:
-			return "DemonDeath"
-	return ""
-
-
-## Główny przycisk ekranu (BEGIN LIFE n) – ostatnia tabliczka PlaqueButton.
+## Główny przycisk ekranu (BEGIN) – ostatnia tabliczka PlaqueButton.
 func _begin_button(root: Node) -> Control:
 	var out: Control = null
 	for n in root.find_children("*", "BaseButton", true, false):

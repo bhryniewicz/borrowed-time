@@ -1,11 +1,11 @@
 # Sonda ekranu wyboru postaci i planszy odblokowania (Grafik, 21.12.2026 – ilustracja na cały ekran, sztandar,
-# kamienie postaci, przejście czarną mgłą). Ekran stawiany wprost (bez main.tscn), Meta ustawiona z argumentów.
+# kamienie postaci, cięcie w motywie postaci). Ekran stawiany wprost (bez main.tscn), Meta ustawiona z argumentów.
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/character_select_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 8 -- \
 #   [--char=<id>] [--locked=<id,id>] [--unlock=<id>] [--tour=<id,id,…>] [--hold=<s>] [--hover=<id>] \
-#   [--locale=pl] [--motion=reduced] [--paint=a|b|c] [--tip=0|1]
-#   [--enter=fog|a|b|c] [--alive=0|1] [--confirm-fx=0|1] [--begin=1] [--press=<s>]
-#   --enter   – wariant wejścia postaci (CharEnterFx.variant), --alive=1 żywa ilustracja, --confirm-fx=1 zasłona
+#   [--locale=pl] [--motion=reduced]
+#   [--alive=0|1] [--confirm-fx=0|1] [--begin=1] [--press=<s>]
+#   --alive   – żywa ilustracja, --confirm-fx=1 zasłona
 #   --begin   – po trasie naciśnij start (film zatwierdzenia), wyjście 0,5 s po rozpoczęciu życia
 #   --press   – odstęp klików trasy (domyślnie jak --hold; mały = przerywanie wejść)
 #   --char    – postać wybrana na starcie (domyślnie condemned)
@@ -13,7 +13,6 @@
 #   --unlock  – zamiast wyboru plansza odblokowania tej postaci
 #   --tour    – po kolei klik w kamienie tych postaci co --hold s (film przejść), na końcu wyjście
 #   --hover   – kursor nad kamieniem tej postaci (stan najechania)
-#   --paint   – wariant malowania planszy odblokowania (CharPaintStage.variant), --tip=0 bez końcówki pędzla
 extends Node
 
 const SELECT := preload("res://scenes/screens/character_select/character_select.tscn")
@@ -51,10 +50,6 @@ func _ready() -> void:
 			_tour = v.split(",", false)
 		elif a.begins_with("--hover="):
 			_hover = v
-		elif a.begins_with("--paint="):
-			CharPaintStage.variant = v
-		elif a.begins_with("--enter="):
-			CharEnterFx.variant = StringName(v)
 		elif a.begins_with("--alive="):
 			CharEnterFx.alive = v != "0"
 		elif a.begins_with("--confirm-fx="):
@@ -63,8 +58,6 @@ func _ready() -> void:
 			_begin = v != "0"
 		elif a.begins_with("--press="):
 			_press = float(v)
-		elif a.begins_with("--tip="):
-			CharPaintStage.show_tip = v != "0"
 	Settings.persist = false
 	Settings.tutorial_skip = true
 	Save.enabled = false

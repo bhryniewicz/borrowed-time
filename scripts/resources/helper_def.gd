@@ -28,8 +28,6 @@ const SIGNS: Array[int] = [-1, 1]
 @export var upkeep_currency: StringName = &"blood"
 @export var upkeep_amount: String = ""
 @export var upkeep_every_s: String = "helpers.upkeep_every_s"
-## Pozycja Lady z najmem tej klasy (data/counter_items.json).
-@export var hire_item: StringName = &""
 ## Czas przyprowadzenia ofiary (s) przed helper_speed_mult (D205, D224: helpers.fetch_s 0 – od razu).
 @export var fetch_s: String = "helpers.fetch_s"
 ## Grafika (data/assets.json – Grafik): ikona 32 px i sprite/SpriteFrames na posadzce.
@@ -73,6 +71,4 @@ func _validate() -> PackedStringArray:
 		var path := str(get(field))
 		if path != "" and DB.balance != null and not DB.balance.has_value(path):
 			out.append("%s: brak sciezki '%s' w balance.json" % [field, path])
-	if hire_item != &"" and DB.counter_item(hire_item).is_empty():
-		out.append("hire_item '%s' – brak pozycji w counter_items.json" % hire_item)
 	return out

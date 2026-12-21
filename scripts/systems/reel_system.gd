@@ -3,7 +3,7 @@
 # (strumien Rng &"reels"), linia trafiona = wszystkie pola linii z tym samym symbolem placacym (res + amount z danych).
 # Linie (reels.lines, listy indeksow pol): 3 wiersze, 2 przekatne, 3 kolumny (kolumna = jeden beben; zyczenie autora
 # 19.12.2026) – wszystkie liczone tak samo (wyplata, tier_huge_lines, moc klasy, okrzyki, Ocalony, respin).
-# Symbol scatter (seal): >= reels.scatter_min gdziekolwiek = wygrana "bonus" (na razie bez wyplaty, line -1).
+# Pieczec (symbol z "scatter": true) nic nie daje – ani w linii, ani trzy na siatce (decyzja autora 21.12.2026).
 # Wyplaty: Krew/Dusze przez Run.earn (currency_changed), piasek przez Hourglass.add_sand (sand_added) – zrodlo "reels".
 # Moc klasy (czaszka; ReelClassPower w polu class_power, akcja reels_class_power): uzbrojone efekty rozlicza
 # spin_normal (_armed_effect), Cofnij beben – _respin. Opis regul: scripts/systems/reel_class_power.gd.
@@ -29,7 +29,7 @@
 # Ocalony (survivor_pending > 0) -> PAUSE_REELS_SURVIVOR; UI doklada tylko wlasne pauzy animacji (*_ANIM).
 # Okrzyki nad automatem (kontrakt art/anim_v3/reels_bonus_src/okrzyki/README.md „Eskalacja”; UI nie liczy regul):
 # streak = zwykle spiny z wygrana pod rzad (pusty zeruje, bonus nie rusza); shout_for() -> shout_tier 0–4,
-# shout_mult (pieczec ×N, 0 = brak), shout_mult_src (skad mult: streak|payout|seal, "" = brak), shout_streak.
+# shout_mult (pieczec ×N, 0 = brak), shout_mult_src (skad mult: streak|payout, "" = brak), shout_streak.
 # Liczby: reels.shout.* (ROBOCZE).
 class_name ReelSystem
 extends RefCounted
@@ -53,7 +53,6 @@ const SOURCE_COST: StringName = &"reels_spin"
 const RES_BLOOD := "blood"
 const RES_SOULS := "souls"
 const RES_SAND := "sand"
-const RES_BONUS := "bonus"
 ## Linia ocalonych (reels_spun.wins[].res; amount = liczba Ocalonych do wyboru).
 const RES_SURVIVOR := "survivor"
 ## Akcja wyboru losu Ocalonego z automatu i cele (params.target; snapshot reels.survivor_options[].id).
@@ -76,10 +75,9 @@ const GRADE_MAX := 3
 const SHOUT_NONE := 0
 const SHOUT_TOP := 3
 const SHOUT_ESCALATED := 4
-## Zrodlo mnoznika okrzyku (reels_spun.shout_mult_src): seria, wyplata linii ponad baze, linia + pieczecie.
+## Zrodlo mnoznika okrzyku (reels_spun.shout_mult_src): seria, wyplata linii ponad baze.
 const SHOUT_SRC_STREAK := "streak"
 const SHOUT_SRC_PAYOUT := "payout"
-const SHOUT_SRC_SEAL := "seal"
 
 ## Ostatnia siatka (id symboli wierszami; pusta przed pierwszym spinem) i trafione linie (indeksy reels.lines).
 var grid: Array[String] = []
@@ -121,10 +119,6 @@ static func rows() -> int:
 ## Koszt spinu w sekundach piasku.
 static func cost_sand_s() -> float:
 	return maxf(0.0, float(DB.balance.get_value("reels.cost_sand", 0.0)))
-
-
-static func scatter_min() -> int:
-	return int(DB.balance.get_value("reels.scatter_min", 0))
 
 
 ## Id symboli z reels.symbols (kolejnosc z danych).
@@ -181,10 +175,10 @@ static func hits(g: Array, lines: Array) -> Array[int]:
 	return out
 
 
-## Wygrane dla siatki w kolejnosci pokazu: linie placace wg indeksu, potem scatter.
+## Wygrane dla siatki w kolejnosci pokazu: linie placace wg indeksu.
 ## Element: {line, sym, cells, res, amount, grade, wild_cells}. sym = symbol linii (z wildami: symbol pozostalych
 ## pol; same wildy: reels.wild.all_wild_sym), wild_cells = pola tej wygranej zajete przez wild ([] bez wilda).
-## Linia symbolu scatter albo bez res nie placi. Scatter: wildy dobijaja do reels.scatter_min (ReelWild.scatter_wilds).
+## Linia symbolu scatter albo bez res nie placi.
 static func wins_for(g: Array) -> Array:
 	var out: Array = []
 	var lines := line_defs()
@@ -201,20 +195,6 @@ static func wins_for(g: Array) -> Array:
 			"line": i, "sym": sym, "cells": cells.duplicate(), "res": res, "amount": d.get("amount", 0),
 			"grade": grade_of(sym), "wild_cells": ReelWild.cells_in(g, cells),
 		})
-	var need := scatter_min()
-	for sym: String in symbol_ids():
-		if not is_scatter(sym) or need <= 0:
-			continue
-		var cells: Array[int] = []
-		for idx in g.size():
-			if str(g[idx]) == sym:
-				cells.append(idx)
-		var wilds := ReelWild.scatter_wilds(g, sym, cells.size())
-		if cells.size() + wilds.size() >= need:
-			cells.append_array(wilds)
-			cells.sort()
-			out.append({"line": -1, "sym": sym, "cells": cells, "res": RES_BONUS, "amount": 0, "grade": grade_of(sym),
-				"wild_cells": wilds})
 	return out
 
 
@@ -233,7 +213,7 @@ static func total_of(wins: Array) -> Dictionary:
 	return t
 
 
-## Poziom: 0 brak; 3 gdy linii >= reels.tier_huge_lines; 2 gdy symbol z reels.tier_big_syms (scatter po sym);
+## Poziom: 0 brak; 3 gdy linii >= reels.tier_huge_lines; 2 gdy symbol z reels.tier_big_syms;
 ## inaczej 1.
 static func tier_of(wins: Array) -> int:
 	if wins.is_empty():
@@ -498,12 +478,12 @@ static func _shout_cfg(key: String, default: Variant) -> Variant:
 
 ## Okrzyk zwyklego spinu: {shout_tier 0–4, shout_mult (pieczec ×N; 0 = brak), shout_mult_src, shout_streak}.
 ## 0: brak wygranej, Wielki Strzal (tier >= TIER_HUGE) albo spin wlaczajacy bonus (okrzyk = Wielki Strzal / bonus).
-## 1–3: najwyzszy poziom wygranej – tier >= TIER_BIG, pieczecie (bonus) i Ocalony = 3, inaczej grade symbolu.
-## 4 (mult = najwyzszy z pasujacych): linia + pieczecie (scatter) -> reels.shout.seal_mult; streak >= tier4_streak
+## 1–3: najwyzszy poziom wygranej – tier >= TIER_BIG i Ocalony = 3, inaczej grade symbolu.
+## 4 (mult = najwyzszy z pasujacych): streak >= tier4_streak
 ## i linia z grade >= tier4_grade -> min(streak, mult_max); wyplata linii >= tier4_payout_x × bazowa amount
 ## symbolu -> min(floor(wyplata / baza), mult_max).
-## shout_mult_src: regula, ktora dala mult (SHOUT_SRC_STREAK | SHOUT_SRC_PAYOUT | SHOUT_SRC_SEAL; "" gdy mult 0); przy
-## rownym mult wygrywa wczesniejsza w kolejnosci sprawdzania: per linia seria, potem wyplata; pieczecie na koncu.
+## shout_mult_src: regula, ktora dala mult (SHOUT_SRC_STREAK | SHOUT_SRC_PAYOUT; "" gdy mult 0); przy
+## rownym mult wygrywa wczesniejsza w kolejnosci sprawdzania: per linia seria, potem wyplata.
 ## shout_streak: wygrana i streak >= reels.shout.streak_min.
 static func shout_for(wins: Array, tier: int, triggered: bool, run_streak: int) -> Dictionary:
 	var out := _no_shout()
@@ -514,8 +494,6 @@ static func shout_for(wins: Array, tier: int, triggered: bool, run_streak: int) 
 	if tier >= TIER_HUGE or triggered:
 		return out
 	var lvl := SHOUT_NONE
-	var has_line := false
-	var has_scatter := false
 	var mult := 0
 	var src := ""
 	var mult_max := maxi(0, int(_shout_cfg("mult_max", 0)))
@@ -526,12 +504,8 @@ static func shout_for(wins: Array, tier: int, triggered: bool, run_streak: int) 
 		var d := w as Dictionary
 		var res := str(d["res"])
 		var g := int(d.get("grade", GRADE_MIN))
-		var top := tier >= TIER_BIG or res == RES_BONUS or res == RES_SURVIVOR
+		var top := tier >= TIER_BIG or res == RES_SURVIVOR
 		lvl = maxi(lvl, SHOUT_TOP if top else clampi(g, GRADE_MIN, GRADE_MAX))
-		if int(d["line"]) < 0:
-			has_scatter = true
-			continue
-		has_line = true
 		if s4 > 0 and run_streak >= s4 and g >= g4 and mini(run_streak, mult_max) > mult:
 			mult = mini(run_streak, mult_max)
 			src = SHOUT_SRC_STREAK
@@ -540,9 +514,6 @@ static func shout_for(wins: Array, tier: int, triggered: bool, run_streak: int) 
 				and mini(floori(float(d["amount"]) / base), mult_max) > mult:
 			mult = mini(floori(float(d["amount"]) / base), mult_max)
 			src = SHOUT_SRC_PAYOUT
-	if has_line and has_scatter and mini(int(_shout_cfg("seal_mult", 0)), mult_max) > mult:
-		mult = mini(int(_shout_cfg("seal_mult", 0)), mult_max)
-		src = SHOUT_SRC_SEAL
 	out["shout_tier"] = SHOUT_ESCALATED if mult > 0 else lvl
 	out["shout_mult"] = mult
 	out["shout_mult_src"] = src

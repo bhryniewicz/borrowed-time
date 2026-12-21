@@ -52,11 +52,9 @@ const WHY_ROOM_CLOSED: StringName = &"room_closed"
 ## M6: Ocaleni (karta, Prog, Chor, Alembik) i pomocnicy – akcje kind survivor / helper widza boty.
 const KIND_SURVIVOR: StringName = &"survivor"
 const KIND_HELPER: StringName = &"helper"
-## M7: Trofea, Haki, Rozaniec (kind trophy) i Tlum/Sito (kind chute) – widza je boty.
+## M7: Trofea, Haki, Rozaniec (kind trophy) i Tlum (kind chute) – widza je boty.
 const KIND_TROPHY: StringName = &"trophy"
 const KIND_CHUTE: StringName = &"chute"
-## Z24: Danina (pay_tribute).
-const KIND_TRIBUTE: StringName = &"tribute"
 ## M8: Koperty (kind envelope – zakup i sesja otwierania), Reka (kind hand), okno Reki (kind ui).
 const KIND_ENVELOPE: StringName = &"envelope"
 const KIND_HAND: StringName = &"hand"
@@ -68,7 +66,6 @@ const WHY_HAND_OPEN: StringName = &"hand_open"
 ## M9: Lata, Kajdany, Scena, koniec gry (kind years – widza je boty). Stan game_won: koniec gry trwa (continue_end).
 const KIND_YEARS: StringName = &"years"
 const STATE_GAME_WON: StringName = &"game_won"
-const WHY_NO_ALARM: StringName = &"no_alarm"
 ## M10: drzewko Maszyny (kind upgrade – widza je boty; zakup bez otwartego ekranu).
 const KIND_UPGRADE: StringName = &"upgrade"
 const SCREEN_UPGRADE_TREE: StringName = &"upgrade_tree"
@@ -277,8 +274,6 @@ func available_actions() -> Array[Dictionary]:
 		# M8: stol Koperty – tylko akcje sesji (kamien M8 §7 p. 11); od D237 piasek leci w trakcie sesji.
 		_session_actions(out)
 		return out
-	if alive and Run.tribute != null:
-		_tribute_actions(out)
 	if alive and Run.machines != null:
 		_floor_actions(out)
 		_m4_actions(out)
@@ -287,7 +282,6 @@ func available_actions() -> Array[Dictionary]:
 		_helper_actions(out)
 		_m7_actions(out)
 		_m8_actions(out)
-		_m9_actions(out)
 		_upgrade_actions(out)
 		out.append_array(Run.trough.actions() + Run.reels.actions())  # P-100 A Koryto (API.md §2.8); automat pull_lever
 	if not alive:
@@ -299,23 +293,6 @@ func available_actions() -> Array[Dictionary]:
 ## D250: otwarte okno samouczka (pola jak tutorial_step) albo {} – UI sprawdza po otwarciu ekranu.
 func tutorial_active() -> Dictionary:
 	return TutorialSystem.active_json()
-
-
-## Z24 (D225, D228): pay_tribute {currency: blood|souls} – tylko w oknie decyzji Daniny (stan demanded);
-## cost = kwota zadania; why no_currency. Poza oknem akcji nie ma na liscie.
-## D256 T3 Nadplata: pay_tribute {currency, overpay: true} (po zwyklych) – cost = kwota × tribute.overpay_mult, why
-## no_currency | limit (tribute.overpay_limit na zycie); preview.sand_s = +piasek (poza limitem zabojstw).
-func _tribute_actions(out: Array[Dictionary]) -> void:
-	if Run.tribute.state != TributeSystem.DEMANDED:
-		return
-	for overpay: bool in [false, true]:
-		for cur: StringName in TributeSystem.CURRENCIES:
-			var c := Run.tribute.can_pay(cur, overpay)
-			var a := _action(&"pay_tribute", KIND_TRIBUTE, TributeSystem.action_params(cur, overpay),
-				{String(cur): Run.tribute.price(cur, overpay)}, bool(c["ok"]), c["why"],
-				"ACTION_PAY_TRIBUTE_OVERPAY" if overpay else "ACTION_PAY_TRIBUTE")
-			a["preview"] = Run.tribute.action_preview(overpay)
-			out.append(a)
 
 
 ## M3, miedzy zyciami: begin_life, open/close_scar_tree, reset_tree, buy_perk (kazda definicja perka, takze
@@ -530,29 +507,23 @@ func _m4_actions(out: Array[Dictionary]) -> void:
 				and not Run.machines.instances.is_empty():
 			for m in Run.machines.instances:
 				var cm := Run.counter.can_buy(item, {"machine": m.id})
-				# Feedback 14.11.2026: cena zalezna od Maszyny (HARTOWANIE – machine_level).
-				var mp := Run.counter.price(item, {"machine": m.id})
-				out.append(_action(&"buy_counter", KIND_COUNTER, {"item": String(item), "machine": m.id},
-					{cur: mp} if mp >= 0 else {}, bool(cm["ok"]), cm["why"], "ACTION_BUY_COUNTER"))
-			continue
-		# M9: Zerwanie Kajdan – akcja per noszone (zwykle) Kajdany; bez Kajdan – jedna akcja z why.
-		if StringName(str((it as Dictionary).get("target", ""))) == CounterSystem.TARGET_SHACKLE \
-				and not Run.years_sys.shackles.is_empty():
-			for sh in Run.years_sys.shackles:
-				var csh := Run.counter.can_buy(item, {"shackle": String(sh)})
-				out.append(_action(&"buy_counter", KIND_COUNTER, {"item": String(item), "shackle": String(sh)}, cost,
-					bool(csh["ok"]), csh["why"], "ACTION_BUY_COUNTER"))
+				out.append(_action(&"buy_counter", KIND_COUNTER, {"item": String(item), "machine": m.id}, cost,
+					bool(cm["ok"]), cm["why"], "ACTION_BUY_COUNTER"))
 			continue
 		var c := Run.counter.can_buy(item)
 		var ca := _action(&"buy_counter", KIND_COUNTER, {"item": String(item)}, cost, bool(c["ok"]), c["why"],
 			"ACTION_BUY_COUNTER")
 		var eff: Dictionary = (it as Dictionary).get("effect", {})
 		if str(eff.get("type", "")) == "chute_upgrade":
-			# Z08: podglad poziomu Zsypu (Tlum: +pierscien, fala, interwal, wycena; Sito: wycena, rzadcy, Lekcy).
+			# Z08: podglad poziomu Zsypu (Tlum: +pierscien, fala, interwal, wycena).
 			var path := StringName(str(eff.get("path", "")))
 			ca["preview"] = {"path": String(path), "level": Run.chute.level_of(path),
 				"max": DB.chute_max_level(path), "next": Run.chute.next_level(path)}
 		out.append(ca)
+	# Reset sklepu (21.12.2026): platne odnowienie oferty; why nothing_to_reset | no_currency.
+	var rs := Run.counter.can_reset()
+	out.append(_action(&"counter_reset", KIND_COUNTER, {}, {
+		String(Run.counter.reset_currency()): Run.counter.reset_price()}, bool(rs["ok"]), rs["why"], "ACTION_COUNTER_RESET"))
 	var stock: Array[StringName] = []
 	for res2: Resource in DB.all(&"crystals"):
 		if Run.crystal_count(res2.get(&"id")) > 0:
@@ -583,7 +554,7 @@ func _schematic_actions(out: Array[Dictionary]) -> void:
 	out.append(Run.schematics.mark_seen_action())  # schematics_mark_seen {} (+ ids w decide)
 
 
-## M5, miedzy zyciami: wybor opcji perka (Remembered Drawing – rodzina, gdy efekt schematic_goal_met bez family).
+## M5, miedzy zyciami: wybor opcji perka (Pact of the Flock – klasa pomocnika).
 ## Jedna akcja na opcje; wybrana – disabled (chosen). Perk musi byc wyryty.
 func _perk_option_actions(out: Array[Dictionary]) -> void:
 	for def in ScarTreeSystem.all_defs():
@@ -600,21 +571,15 @@ func _perk_option_actions(out: Array[Dictionary]) -> void:
 				why = WHY_CHOSEN
 			var a := _action(&"choose_perk_option", KIND_META, {"perk": String(def.id), "option": o}, {}, why == &"",
 				why, "ACTION_CHOOSE_PERK_OPTION")
-			var fallback := String(SchematicSystem.perk_family_choice(def.id)) if opts[0] != String(HelperSystem.CLASSES[0]) \
-				else ""
-			a["preview"] = {"current": cur if cur != "" else fallback}
+			a["preview"] = {"current": cur}
 			out.append(a)
 
 
-## Opcje wyboru perka: efekt schematic_goal_met bez pola family → rodziny (M5); start_with_helper z class choice →
+## Opcje wyboru perka: start_with_helper z class choice →
 ## klasy pomocnika (M6, Pact of the Flock). Pusta = perk bez wyboru.
 static func perk_options(def: PerkDef) -> Array[String]:
 	var out: Array[String] = []
 	for e in def.effects:
-		if str(e.get("type", "")) == "schematic_goal_met" and str(e.get("family", "")) == "":
-			for f in SchematicSystem.FAMILIES:
-				out.append(String(f))
-			break
 		if str(e.get("type", "")) == "start_with_helper" and str(e.get("class", "")) == String(HelperSystem.CLASS_CHOICE):
 			for c in HelperSystem.CLASSES:
 				out.append(String(c))
@@ -644,9 +609,6 @@ func decide(action: Dictionary) -> Dictionary:
 			result = {"dismissed": Run.demon.dismiss()}
 		&"tutorial_next":
 			result = TutorialSystem.next()
-		&"pay_tribute":
-			result = Run.tribute.pay(StringName(str(listed["params"]["currency"])),
-				bool(listed["params"].get("overpay", false)))
 		&"debug_add_sand":
 			Hourglass.add_sand(DB.balance.s_to_ticks(float(listed["params"]["s"])), &"debug")
 			result = {"sand_s": Hourglass.sand_s()}
@@ -722,6 +684,8 @@ func decide(action: Dictionary) -> Dictionary:
 		&"buy_counter":
 			var bp: Dictionary = listed["params"]
 			result = Run.counter.buy(StringName(str(bp["item"])), bp)
+		&"counter_reset":
+			result = Run.counter.reset_offer()
 		&"insert_crystal":
 			result = Run.machines.insert_crystal(int(listed["params"]["machine"]),
 				StringName(str(listed["params"]["crystal"])))
@@ -832,8 +796,6 @@ func decide(action: Dictionary) -> Dictionary:
 		&"continue_end":
 			Run.years_sys.close_end()
 			result = end_life(&"game_won")
-		&"use_last_chance":
-			result = Run.counter.buy(&"last_chance", {})
 		&"debug_add_years":
 			Run.years_sys.add_years(float(listed["params"]["n"]), &"debug")
 			result = {"years": Run.years}
@@ -875,14 +837,8 @@ func _survivor_actions(out: Array[Dictionary]) -> void:
 	for s in sv.pending_all():
 		var sj := s.to_json()
 		var where := String(s.state)
-		var cc := sv.can_choir(s)
-		var a := _action(&"survivor_choir", KIND_SURVIVOR, {"survivor": s.id}, {}, bool(cc["ok"]), cc["why"],
-			"ACTION_SURVIVOR_CHOIR")
-		var inc_key := "survivors.choir_income_innocent" if s.kind == SurvivorSystem.KIND_INNOCENT \
-			else "survivors.choir_income"
-		a["preview"] = {"survivor": sj, "where": where, "income": int(DB.balance.get_value(inc_key, 0)),
-			"every_s": float(DB.balance.get_value("survivors.choir_every_s", 0.0))}
-		out.append(a)
+		if sv.choir_enabled:
+			out.append(_choir_action(sv, s))
 		var ca := sv.can_alembic(s)
 		var b := _action(&"survivor_alembic", KIND_SURVIVOR, {"survivor": s.id}, {}, bool(ca["ok"]), ca["why"],
 			"ACTION_SURVIVOR_ALEMBIC")
@@ -905,12 +861,13 @@ func _survivor_actions(out: Array[Dictionary]) -> void:
 				bool(can_rec[cls]["ok"]), can_rec[cls]["why"], "ACTION_CHOIR_RECRUIT")
 			r2["preview"] = _recruit_preview(cls)
 			out.append(r2)
-	var seat := sv.next_seat_cost()
-	var cs := sv.can_buy_seat()
-	var a2 := _action(&"choir_buy_seat", KIND_SURVIVOR, {}, {"souls": seat} if seat >= 0 else {}, bool(cs["ok"]),
-		cs["why"], "ACTION_CHOIR_BUY_SEAT")
-	a2["preview"] = {"next": sv.seats() + 1, "max": int(DB.balance.get_value("survivors.choir_slots_max", 0))}
-	out.append(a2)
+	if sv.choir_enabled:
+		var seat := sv.next_seat_cost()
+		var cs := sv.can_buy_seat()
+		var a2 := _action(&"choir_buy_seat", KIND_SURVIVOR, {}, {"souls": seat} if seat >= 0 else {}, bool(cs["ok"]),
+			cs["why"], "ACTION_CHOIR_BUY_SEAT")
+		a2["preview"] = {"next": sv.seats() + 1, "max": int(DB.balance.get_value("survivors.choir_slots_max", 0))}
+		out.append(a2)
 	var cauldron := sv.next_cauldron_cost()
 	var cb := sv.can_buy_cauldron()
 	var a3 := _action(&"alembic_buy_cauldron", KIND_SURVIVOR, {}, {"souls": cauldron} if cauldron >= 0 else {},
@@ -918,6 +875,18 @@ func _survivor_actions(out: Array[Dictionary]) -> void:
 	a3["preview"] = {"next": sv.cauldrons.size() + 1, "max": sv.cauldrons_max()}
 	out.append(a3)
 	out.append_array(AlembicChambers.actions(sv))  # alembic_collect + alembic_insert (3 komory, 17.12.2026)
+
+
+## Chor jako 4. opcja (tylko survivors.choir_enabled).
+func _choir_action(sv: SurvivorSystem, s: SurvivorSystem.SurvivorInst) -> Dictionary:
+	var cc := sv.can_choir(s)
+	var a := _action(&"survivor_choir", KIND_SURVIVOR, {"survivor": s.id}, {}, bool(cc["ok"]), cc["why"],
+		"ACTION_SURVIVOR_CHOIR")
+	var inc_key := "survivors.choir_income_innocent" if s.kind == SurvivorSystem.KIND_INNOCENT \
+		else "survivors.choir_income"
+	a["preview"] = {"survivor": s.to_json(), "where": String(s.state), "income": int(DB.balance.get_value(inc_key, 0)),
+		"every_s": float(DB.balance.get_value("survivors.choir_every_s", 0.0))}
+	return a
 
 
 func _recruit_preview(cls: StringName) -> Dictionary:
@@ -951,8 +920,8 @@ func _burn_sand_preview(kind: StringName, unhung: bool) -> Dictionary:
 
 
 ## M7: Trofea (trophy_hang / trophy_burn per Trofeum na tacy, trophy_unhang_burn per powieszone, buy_hook),
-## Rozaniec (rosary_pick per czlonek Choru × klasa – tylko gdy czeka wybor). Z08 (D220): Tlum/Sito/kucie
-## pierscieni – tylko Lada (buy_counter crowd/sieve); buy_crowd/buy_sieve usuniete.
+## Rozaniec (rosary_pick per czlonek Choru × klasa – tylko gdy czeka wybor). Z08 (D220): Tlum/kucie
+## pierscieni – tylko Lada (buy_counter crowd); buy_crowd usuniete.
 ## Bez otwartego ekranu (Hakownia nie pauzuje; boty go nie otwieraja).
 func _m7_actions(out: Array[Dictionary]) -> void:
 	var tsys := Run.trophies
@@ -1114,24 +1083,6 @@ func _overlay_actions(out: Array[Dictionary]) -> void:
 			out.append(sc)
 		YearsSystem.OVERLAY_END:
 			out.append(_action(&"continue_end", KIND_YEARS, {}, {}, true, &"", "ACTION_CONTINUE_END"))
-
-
-## M9: przycisk Ostatniej Szansy przy alarmie (use_last_chance = zakup last_chance z Lady – uzbrojenie, Q-166 p. 3):
-## why armed (zapas jest), no_alarm, limit, no_currency.
-func _m9_actions(out: Array[Dictionary]) -> void:
-	var ys := Run.years_sys
-	var price := Run.counter.price(&"last_chance")
-	var c := Run.counter.can_buy(&"last_chance")
-	var why: StringName = c["why"]
-	if ys.last_chance_stock > 0:
-		why = YearsSystem.WHY_ARMED
-	elif why == &"" and not Hourglass.alarm:
-		why = WHY_NO_ALARM
-	var a := _action(&"use_last_chance", KIND_YEARS, {}, {"years": price} if price >= 0 else {}, why == &"", why,
-		"ACTION_USE_LAST_CHANCE")
-	a["preview"] = {"armed": ys.last_chance_stock > 0, "used": ys.last_chance_used,
-		"limit": Run.counter.limit_of(&"last_chance"), "sand_s": Run.effects.stat(&"last_chance_sand_s")}
-	out.append(a)
 
 
 ## M10: drzewko Maszyny – open_upgrade_tree (ekran bez pauzy – D237; close_screen wspolne) i buy_upgrade per
@@ -1324,8 +1275,6 @@ func _settle() -> Dictionary:
 		Run.hand.settle(summary)
 	if Run.upgrades != null:
 		Run.upgrades.settle(summary)
-	if Run.tribute != null:
-		Run.tribute.settle(summary)
 	# M3: Blizny, liczniki, premie, Meta (scars, lives_played, totals, best_life_s, machines_known) – LifeSystem.
 	if Run.life != null:
 		summary = Run.life.settle(summary)
@@ -1349,7 +1298,6 @@ func _settle_m7(summary: Dictionary) -> void:
 		Run.years_sys.settle(summary)
 	if Run.chute != null:
 		summary["crowd_level"] = Run.chute.crowd_level
-		summary["sieve_level"] = Run.chute.sieve_level
 	if Run.victims != null:
 		summary["victims_rolled"] = Run.victims.rolled_total
 		summary["rare_victims"] = Run.victims.rare_total.duplicate()
@@ -1365,7 +1313,7 @@ func _settle_m4(summary: Dictionary) -> void:
 		for k: Variant in Run.counter.uses:
 			uses[String(k)] = int(Run.counter.uses[k])
 		summary["counter_uses"] = uses
-		summary["ransom_level"] = Run.counter.ransom_level
+		summary["counter_resets"] = Run.counter.resets
 		summary["sand_bought_s"] = DB.balance.ticks_to_s(Run.counter.sand_bought_ticks)
 	if Run.backroom != null:
 		summary["keys_used"] = Run.backroom.keys_used.duplicate()
@@ -1401,8 +1349,8 @@ func _action(id: StringName, kind: StringName, params: Dictionary, cost: Diction
 		"label_key": label_key}
 
 
-## Pierwsza akcja z listy o tym id, ktorej params sa podzbiorem podanych; D256: najpierw dokladne dopasowanie
-## kluczy (pay_tribute {currency} vs {currency, overpay: true}).
+## Pierwsza akcja z listy o tym id, ktorej params sa podzbiorem podanych; najpierw dokladne dopasowanie
+## kluczy.
 func _find_listed(id: StringName, params: Dictionary) -> Dictionary:
 	var first := {}
 	for a in available_actions():

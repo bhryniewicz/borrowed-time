@@ -1,6 +1,6 @@
 # Zrzuty kontrolne feedbacku 14.11 (Grafik, Q-292; D241, D243, D244, D246, Z14): prawdziwa gra (main.tscn), stan
 # przez GameAPI. Stany:
-#   cellar         – Piwnica z licznikiem Daniny (zwykły stan) i Maszyną po 2× Hartowaniu (romby w rogu płyty)
+#   cellar         – Piwnica z Maszyną po 2× Hartowaniu (romby w rogu płyty)
 #   tree           – drzewko Maszyny (D269): środek `floor_hk_2` zablokowany (2 / 3 wymagań), strzałki rur bok → środek
 #   years          – pasek Lat (YearsBar) na prawdziwym stanie: 6 kresek progów, etap z `label_key`
 #   cellar_years   – Piwnica po ~45 latach: cienki pasek Lat (YearsStripJ4) pod małymi walutami, progi zaliczone

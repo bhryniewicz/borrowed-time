@@ -28,9 +28,8 @@ func _listed(id: StringName, params: Dictionary = {}) -> Dictionary:
 
 ## Dwa zycia -> Rzeznik odblokowany, plansza czeka.
 func _unlock_butcher() -> void:
-	for i in 2:
-		GameAPI.start_life({"seed": 20 + i})
-		GameAPI.end_life(&"test")
+	GameAPI.start_life({"seed": 20})
+	GameAPI.end_life(&"test")
 
 
 func test_first_start_no_select() -> void:

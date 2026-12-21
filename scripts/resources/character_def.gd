@@ -8,8 +8,9 @@ extends Resource
 const MODES: Array[String] = ["any", "all"]
 ## Rodzaje warunkow odblokowania (CharacterSystem.goal_current): lives_played – AFTER LIVES (Meta.lives_played),
 ## recruited_total – zrekrutowani Ocaleni lacznie (Meta.character_goals), best_life_s – najdluzsze zycie (s),
-## best_years – najwiecej Lat w jednym zyciu (Meta.best_years = years_peak).
-const GOAL_KINDS: Array[String] = ["lives_played", "recruited_total", "best_life_s", "best_years"]
+## best_years – najwiecej Lat w jednym zyciu (Meta.best_years = years_peak), lives_as – zycia rozegrane postacia z pola
+## character (21.12.2026: poprzednia w kolejnosci). text_key warunku = tekst dla gracza (args {n, name}).
+const GOAL_KINDS: Array[String] = ["lives_played", "recruited_total", "best_life_s", "best_years", "lives_as"]
 
 @export var id: StringName = &""
 ## Kolejnosc na ekranie wyboru (CHARACTER n / 5) i w miniaturach.
@@ -33,10 +34,7 @@ const GOAL_KINDS: Array[String] = ["lives_played", "recruited_total", "best_life
 ## Odblokowanie: {} = od startu (Skazaniec). Inaczej {mode: "any"|"all", goals: [{kind, target}]};
 ## target = liczba albo sciezka balance.json (characters.unlock.*). Sprawdzane tylko na life_settled (H3).
 @export var unlock: Dictionary = {}
-## Grafika po id z data/assets.json (Grafik): portret ×3/×4, sylwetka zablokowanej, tlo, miniatura glowy, ikony kart.
-@export var portrait_id: StringName = &""
-@export var silhouette_id: StringName = &""
-@export var background_id: StringName = &""
+## Grafika po id z data/assets.json (Grafik): miniatura glowy, ikony kart.
 @export var thumb_id: StringName = &""
 @export var boon_icon: StringName = &""
 @export var bane_icon: StringName = &""
@@ -93,6 +91,8 @@ func _validate() -> PackedStringArray:
 		for g in gs:
 			if not GOAL_KINDS.has(str(g.get("kind", ""))):
 				out.append("unlock: rodzaj '%s' spoza %s" % [g.get("kind", ""), GOAL_KINDS])
+			if str(g.get("kind", "")) == "lives_as" and str(g.get("character", "")) in ["", String(id)]:
+				out.append("unlock: lives_as bez poprawnej postaci (character)")
 			if not g.has("target"):
 				out.append("unlock: warunek '%s' bez target" % g.get("kind", ""))
 	elif not boon.is_empty() or not bane.is_empty():

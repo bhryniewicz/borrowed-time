@@ -3,8 +3,6 @@
 # bonusu, tier, okrzyki, moc klasy) – reszta ReelSystem widzi tylko wins[].sym. Reguly (reels.wild, ROBOCZE):
 # - except: symbole, ktorych wild NIE zastepuje (domyslnie [] = kazdy, lacznie z pieczecia i Ocalonym);
 # - all_wild_sym: linia z samych wildow liczy sie jak ten symbol ("" = nie placi; domyslnie najcenniejszy zwykly);
-# - scatter_min_real: pieczec (scatter) – wildy dobijaja do reels.scatter_min, gdy na siatce jest co najmniej tyle
-#   prawdziwych pieczeci (min 1: same wildy nigdy nie daja bonusu).
 # Bonus (reels.bonus) ma osobny worek – wilda tam nie ma. Statyczne helpery bez stanu (stan = siatka ReelSystem).
 # Dostepnosc (decyzja autora 21.12.2026: wild do zdobycia, nie od startu): flaga reel_wild_enabled (stats.json, baza
 # reels.wild.enabled = 0); wylaczona = waga wilda 0 w ReelSystem.symbol_weights (reguly linii bez zmian).
@@ -34,11 +32,6 @@ static func substitutes(id: String) -> bool:
 static func all_wild_sym() -> String:
 	var s := str(DB.balance.get_value("reels.wild.all_wild_sym", ""))
 	return "" if is_wild(s) else s
-
-
-## Minimalna liczba prawdziwych pieczeci, przy ktorej wildy dobijaja do reels.scatter_min (>= 1).
-static func scatter_min_real() -> int:
-	return maxi(1, int(DB.balance.get_value("reels.wild.scatter_min_real", 1)))
 
 
 ## Symbol trafionej linii albo "" (nietrafiona): pola nie-wild takie same, wild pasuje do kazdego symbolu spoza
@@ -72,17 +65,6 @@ static func cells_in(g: Array, cells: Array) -> Array[int]:
 	for c: Variant in cells:
 		var idx := int(c)
 		if idx >= 0 and idx < g.size() and is_wild(str(g[idx])):
-			out.append(idx)
-	return out
-
-
-## Pola z wildem liczone do scattera `sym` ([] gdy wild go nie zastepuje albo za malo prawdziwych pieczeci).
-static func scatter_wilds(g: Array, sym: String, real_n: int) -> Array[int]:
-	var out: Array[int] = []
-	if not substitutes(sym) or real_n < scatter_min_real():
-		return out
-	for idx in g.size():
-		if is_wild(str(g[idx])):
 			out.append(idx)
 	return out
 

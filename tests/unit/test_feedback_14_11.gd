@@ -1,8 +1,7 @@
 extends GutTest
 # Feedback autora 14.11.2026 (decyzja autora 14.11.2026 (feedback)): A – wezel toru srodkowego wymaga obu torow
 # bocznych (requires_all, rury jednokierunkowe), Z2 – efekty wezla; B – pomocnicy bez limitu miejsc (no_free_machine);
-# C – Lada +1 SLOT; D – 6 etapow Niepokoju; E – licznik Daniny w snapshot; F – staty Z3–Z13, pozycje Lady Z14 (Prasa,
-# Upust Krwi, Hartowanie), Z15.
+# C – Lada +1 SLOT; D – 6 etapow Niepokoju; F – staty Z3–Z13, Z14 (Upust Krwi), Z15.
 
 const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -117,38 +116,15 @@ func test_node_effects_applied_on_buy() -> void:
 	_rich()
 	var d := UpgradeTreeSystem.def_of(&"drive_tm_0")
 	var old := d.effects.duplicate(true)
-	d.effects = [{"type": "counter_item_unlock", "item": "press"}] as Array[Dictionary]
+	d.effects = [{"type": "counter_item_unlock", "item": "discount"}] as Array[Dictionary]
 	var r := _buy_node("drive_tm_0")
 	d.effects = old
 	assert_true(bool(r["ok"]))
-	assert_true(Run.effects.unlocked_items.has(&"press"))
-	assert_eq(Run.effects.unlocked_items[&"press"], &"node:drive_tm_0")
+	assert_true(Run.effects.unlocked_items.has(&"discount"))
+	assert_eq(Run.effects.unlocked_items[&"discount"], &"node:drive_tm_0")
 
 
 # --- B: pomocnicy bez limitu ----------------------------------------------------------------------------------
-
-func test_hire_beyond_old_slots() -> void:
-	Run.blood = 100000
-	for i in 3:
-		Run.machines.build(&"sand_cage", true)
-	var n := 0
-	for i2 in 4:
-		if bool(_buy("hire_executioner")["ok"]):
-			n += 1
-	assert_eq(n, 4, "Maszyny: startowa (Proba) + 3 Wyroki – 4 Katow, limit 2 nie blokuje")
-	assert_eq(Run.helpers.list.size(), 4)
-
-
-func test_hire_blocked_without_free_machine() -> void:
-	Run.blood = 100000
-	Run.souls = 100000
-	assert_true(bool(_buy("hire_executioner")["ok"]), "Maszyna startowa wolna")
-	var a := _counter_action("hire_confessor")
-	assert_false(bool(a["enabled"]))
-	assert_eq(a["why_disabled"], HelperSystem.WHY_NO_FREE_MACHINE)
-	DB.balance.override("helpers.require_free_machine", false)
-	assert_true(bool(_counter_action("hire_confessor")["enabled"]), "bez warunku – pomocnik czeka")
-
 
 func test_slots_block_restores_limit() -> void:
 	DB.balance.override("helpers.slots_block", true)
@@ -201,22 +177,6 @@ func test_demon_phase_by_six_stages() -> void:
 	for stage in expect.size():
 		Run.years_sys.unrest_stage = stage
 		assert_eq(Run.demon.phase(), expect[stage], "etap %d" % stage)
-
-
-# --- E: Danina – licznik ---------------------------------------------------------------------------------------
-
-func test_tribute_snapshot_counter() -> void:
-	DB.balance.override("tribute.enabled", true)
-	GameAPI.end_life(&"test")
-	GameAPI.start_life({"seed": 1411})
-	var t: Dictionary = GameAPI.snapshot()["run"]["tribute"]
-	assert_almost_eq(float(t["next_in_s"]), float(t["cycle_s"]), 0.1)
-	assert_almost_eq(float(t["announce_s"]), 30.0, 0.001)
-	assert_false(bool(t["announced"]))
-	GameAPI.advance(DB.balance.s_to_ticks(float(t["cycle_s"]) - 29.0))
-	t = GameAPI.snapshot()["run"]["tribute"]
-	assert_true(bool(t["announced"]), "zapowiedz 30 s przed")
-	assert_gt(float(t["progress"]), 0.5)
 
 
 # --- F: staty Z3–Z13 -------------------------------------------------------------------------------------------
@@ -304,12 +264,10 @@ func test_blood_to_sand() -> void:
 
 func test_hire_free_first() -> void:
 	Run.effects.add_mod(&"hire_free_first", &"add", 1, &"perk:test")
-	assert_eq(Run.counter.price(&"hire_executioner"), 0)
-	var blood := Run.blood
-	assert_true(bool(_buy("hire_executioner")["ok"]))
-	assert_eq(Run.blood, blood)
+	assert_eq(Run.helpers.recruit_cost_s(), 0.0, "pierwsza rekrutacja za 0")
+	Run.helpers.use_free_hire()
 	assert_eq(Run.helpers.free_hires_left(), 0)
-	assert_gt(Run.counter.price(&"hire_confessor"), 0)
+	assert_gt(Run.helpers.recruit_cost_s(), 0.0)
 
 
 func test_helper_bonus_mult_positive_only() -> void:
@@ -344,16 +302,6 @@ func test_choir_slots_add_max_3() -> void:
 
 # --- Z14: pozycje Lady ------------------------------------------------------------------------------------------
 
-func test_press_locked_until_unlock() -> void:
-	Run.blood = 1000
-	assert_eq(_counter_action("press")["why_disabled"], CounterSystem.WHY_LOCKED)
-	Run.effects.apply_effect({"type": "counter_item_unlock", "item": "press"}, &"node:spring_so_3")
-	var souls := Run.souls
-	assert_true(bool(_buy("press")["ok"]))
-	assert_eq(Run.souls - souls, int(_b("counter.press_souls")))
-	assert_eq(Run.blood, 1000 - int(_b("counter.press_cost")))
-
-
 func test_bloodletting_stacks() -> void:
 	Run.blood = 100000
 	var r0 := Run.effects.stat(&"sand_rate_mult")
@@ -364,23 +312,3 @@ func test_bloodletting_stacks() -> void:
 	for i in 10:
 		_buy("bloodletting")
 	assert_eq(int(Run.counter.uses[&"bloodletting"]), int(_b("counter.bloodletting_limit")))
-
-
-func test_temper_per_machine_prices() -> void:
-	rec = Recorder.new(["machine_tempered"])
-	Run.blood = 100000
-	var m: MachineSystem.MachineInst = Run.machines.instances[0]
-	var a := _counter_action("temper")
-	assert_eq(a["why_disabled"], CounterSystem.WHY_LOCKED)
-	Run.effects.apply_effect({"type": "counter_item_unlock", "item": "temper"}, &"node:drive_notable")
-	var prices: Array = _b("counter.temper_prices")
-	var paid: Array = []
-	for i in prices.size():
-		var before := Run.blood
-		assert_true(bool(_buy("temper", {"machine": m.id})["ok"]), "poziom %d" % (i + 1))
-		paid.append(before - Run.blood)
-	assert_eq(paid, prices.map(func(x: Variant) -> int: return int(x)))
-	assert_eq(m.temper, prices.size())
-	assert_false(bool(_buy("temper", {"machine": m.id})["ok"]), "limit Maszyny")
-	assert_almost_eq(Run.machines.speed(m), 1.0 + float(_b("machines.temper_speed_step")) * prices.size(), 0.0001)
-	assert_eq(rec.call(&"count", "machine_tempered"), prices.size())

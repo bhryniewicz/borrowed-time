@@ -11,7 +11,7 @@
 # tokenów, styl ikon zakładek; art/v3/gen_panel_cur_icons.py) nad slotem liczby, mniejsze niż dawne, z większym
 # odstępem od górnej krawędzi ramki (kolumna = slot poszerzony w górę o ikonę). Pasek Lat (YearsStripJ4) zdjęty
 # z widoku (`SHOW_YEARS_STRIP`; „inaczej go zrealizujemy później”) – węzeł zostaje (kotwica `+2 YEARS`, samouczek).
-# `blood_anchor` / `souls_anchor` – cel wylatujących liczb łupu (cellar.gd, Z09), `years_anchor` – Z24.
+# `blood_anchor` / `souls_anchor` – cel wylatujących liczb łupu (cellar.gd, Z09).
 # UI tylko czyta (Run, Meta, snapshot) – nic nie liczy.
 class_name ResourceRowJ4
 extends Control
@@ -165,12 +165,6 @@ func blood_anchor() -> Vector2:
 
 func souls_anchor() -> Vector2:
 	return (_cols[&"souls"]["icon"] as Control).get_global_rect().get_center()
-
-
-## Z24: punkt pod paskiem Lat (globalnie; dół napisu) – `+2 YEARS` po spłacie Daniny.
-func years_anchor() -> Vector2:
-	var r := _strip.get_global_rect()
-	return Vector2(r.get_center().x, r.end.y + 34)
 
 
 func refresh() -> void:

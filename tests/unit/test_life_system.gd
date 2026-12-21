@@ -196,6 +196,7 @@ func test_machines_known_union() -> void:
 
 
 func test_state_between_lives_actions() -> void:
+	Meta.characters_unlocked = [&"condemned", &"butcher"] as Array[StringName]  # bez planszy odblokowania po 1. zyciu
 	_idle_life(1, 60.0)
 	assert_eq(GameAPI.state, &"between_lives")
 	var ids: Array = []

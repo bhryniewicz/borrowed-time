@@ -191,28 +191,24 @@ func test_win_grade_from_data() -> void:
 	DB.reset_overrides()
 
 
-func test_scatter_bonus_and_seal_line_does_not_pay() -> void:
-	var g := _grid("seal,a,b,c,seal,d,e,f,seal")
-	var w := ReelSystem.wins_for(g)
-	assert_eq(w.size(), 1)
-	assert_eq(w[0], {"line": -1, "sym": "seal", "cells": [0, 4, 8] as Array[int], "res": "bonus", "amount": 0,
-		"grade": 3, "wild_cells": [] as Array[int]})
-	assert_eq(ReelSystem.tier_of(w), ReelSystem.TIER_BIG)
-	assert_eq(ReelSystem.total_of(w), {"blood": 0, "souls": 0, "sand": 0})
-	assert_eq(ReelSystem.wins_for(_grid("seal,a,b,c,seal,d,e,f,g")), [])
+## Decyzja autora 21.12.2026: trzy Pieczecie nic nie daja – ani rozrzucone, ani w linii.
+func test_seals_give_nothing() -> void:
+	assert_eq(ReelSystem.wins_for(_grid("seal,a,b,c,seal,d,e,f,seal")), [])
+	assert_eq(ReelSystem.wins_for(_grid("seal,seal,seal,a,b,c,d,e,f")), [])
+	assert_eq(ReelSystem.wins_for(_grid("seal,a,b,seal,c,d,seal,e,f")), [])
 
 
-func test_wins_order_lines_then_scatter_total_tier() -> void:
-	# linia 1 (blood), linia 2 (soul) + 3 pieczecie w gornym rzedzie (linia 0 z pieczeci nie placi)
+func test_wins_order_lines_total_tier() -> void:
+	# linia 1 (blood), linia 2 (soul), gorny rzad z pieczeci nic nie daje
 	var g := _grid("seal,seal,seal,blood,blood,blood,soul,soul,soul")
 	var w := ReelSystem.wins_for(g)
-	assert_eq(w.map(func(x: Dictionary) -> int: return x["line"]), [1, 2, -1])
+	assert_eq(w.map(func(x: Dictionary) -> int: return x["line"]), [1, 2])
 	assert_eq(ReelSystem.total_of(w), {"blood": 6.0, "souls": 6.0, "sand": 0})
-	# 2 linie: tier 3 od progu tier_huge_lines 2 (decyzja autora 16.12.2026), przy progu 3 – tylko tier 2 (pieczecie)
+	# 2 linie: tier 3 od progu tier_huge_lines 2 (decyzja autora 16.12.2026), przy progu 3 – zwykla wygrana
 	assert_eq(int(DB.balance.get_value("reels.tier_huge_lines", 0)), 2)
 	assert_eq(ReelSystem.tier_of(w), ReelSystem.TIER_HUGE)
 	DB.balance.override("reels.tier_huge_lines", 3)
-	assert_eq(ReelSystem.tier_of(w), ReelSystem.TIER_BIG)
+	assert_eq(ReelSystem.tier_of(w), ReelSystem.TIER_SMALL)
 	DB.reset_overrides()
 	assert_eq(ReelSystem.tier_of([]), ReelSystem.TIER_NONE)
 	assert_eq(ReelSystem.tier_of(ReelSystem.wins_for(_grid("blood,blood,blood,a,b,c,d,e,f"))), ReelSystem.TIER_SMALL)
@@ -321,13 +317,6 @@ func test_vertical_line_detected_and_pays() -> void:
 	assert_eq(wins[0]["amount"], ReelSystem.symbol_def("skull")["amount"])
 	assert_eq(ReelSystem.total_of(wins)["blood"], float(ReelSystem.symbol_def("skull")["amount"]))
 	assert_eq(ReelSystem.tier_of(wins), ReelSystem.TIER_SMALL)
-
-
-func test_vertical_seal_column_does_not_pay_but_scatters() -> void:
-	var wins := ReelSystem.wins_for(_grid("seal,a,b,seal,c,d,seal,e,f"))
-	assert_eq(wins.size(), 1)
-	assert_eq(wins[0]["line"], -1)
-	assert_eq(wins[0]["res"], "bonus")
 
 
 func test_horizontal_and_vertical_together() -> void:

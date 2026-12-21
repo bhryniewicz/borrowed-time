@@ -25,9 +25,6 @@
 # chipami a kartami (ResourceRowJ4), kary części ciała (PenaltyStack, D249) – dwie kolumny we wnęce łuku po bokach
 # klepsydry (poprawka autora 19.11: nie na sztandarach). Lista kategorii w obszarze kart. Słup J4Beam, ściana
 # `cellar_side_wall_v4`, nisza i ramki kart usunięte; pod ramą (ekran wyższy niż 1080) – przyciemniona posadzka.
-# Z24 (Danina): spłata → `+2 YEARS` wylatuje pod slotem Lat, brak spłaty → `−0:20` (`alarm`) nad prawym rogiem
-# timera (liczby z payloadów `tribute_paid.years` / `tribute_missed.sand_lost`); unoszą się skokami po 2 px co 0,2 s,
-# „Ogranicz ruch” – stoją w miejscu.
 #
 # v5 (paczka autora `panel-boczny`, 27–30.11.2026, PANEL_BOCZNY_INSTRUKCJA.md – kanon panelu): rama `side_panel_v5_*`
 # z `layout/panel-pusty-layout.png` (art/v3/gen_side_panel_v5.py; 385 px przy prawej krawędzi, lewe 28 px puste),
@@ -70,9 +67,6 @@ const PENALTY_IN := 6  # kolumna wchodzi o tyle w slot klepsydry (pusty margines
 const PENALTY_PER_COL := 3
 const LIST_OUT := 10  # lista kategorii szersza od slotów kart o tyle z obu stron (rama: kolumny od x ok. 62 / 392)
 const LIST_BG_OUT := 4  # tło listy zakrywa puste ramki kart w grafice ramy
-const POP_S := 1.4
-const POP_STEP_S := 0.2
-const POP_RISE := 2
 const STATUS_EVERY_S := 0.5  # odświeżanie linii stanu (liczniki m:ss)
 const SURVIVOR_CHOICE_SCENE := preload("res://scenes/ui/reel_survivor_choice.tscn")
 
@@ -112,7 +106,6 @@ var _frame: TextureRect  # góra ramy
 var _fill: TextureRect
 var _bottom: TextureRect
 var _backroom: CategoryCard
-var _pops: Array[Dictionary] = []  # Z24: {node, t, y}
 var _niche: HourglassNiche
 var _res: ResourceRowJ4
 var _grid: Control
@@ -213,15 +206,6 @@ func _ready() -> void:
 	resized.connect(_fit)
 	_fit()
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: open_category(&""))
-	EventBus.tribute_paid.connect(func(p: Dictionary) -> void:
-		var at := _res.years_anchor() - global_position
-		_pop(tr("UI_TRIBUTE_YEARS_FMT").format({"n": TextFmt.fmt(p.get("years", 0), "num")}), Pal.BONE, at))
-	EventBus.tribute_missed.connect(func(p: Dictionary) -> void:
-		# nad prawym górnym rogiem slotu timera (obok klepsydry) – nie zasłania cyfr
-		var tr_rect := _niche.timer_rect
-		var at := _niche.position + Vector2(tr_rect.end.x - 34, tr_rect.position.y - 6)
-		_pop(tr("HUD_SAND_LOST_FMT").format({"t": Hourglass.format_seconds(roundi(float(p.get("sand_lost", 0.0))))}),
-			Pal.ALARM, at))
 	refresh_status()
 
 
@@ -239,33 +223,7 @@ func _fit() -> void:
 	queue_redraw()
 
 
-## Z24: napis nad punktem `at` (układ panelu), cień `ink` 3.
-func _pop(text: String, col: Color, at: Vector2) -> void:
-	var l := UiBits.label(text, &"LabelTitle", col)
-	l.add_theme_color_override(&"font_shadow_color", Pal.INK)
-	l.add_theme_constant_override(&"shadow_offset_x", 3)
-	l.add_theme_constant_override(&"shadow_offset_y", 3)
-	l.z_index = 5
-	add_child(l)
-	l.reset_size()
-	l.position = (at - Vector2(l.size.x * 0.5, l.size.y)).round()
-	_pops.append({"node": l, "t": 0.0, "step": 0.0, "y": l.position.y})
-
-
-func _tick_pops(delta: float) -> void:
-	for p in _pops.duplicate():
-		p["t"] = float(p["t"]) + delta
-		var n := p["node"] as Label
-		if float(p["t"]) >= POP_S:
-			n.queue_free()
-			_pops.erase(p)
-			continue
-		if not Settings.reduce_motion:
-			n.position.y = float(p["y"]) - floorf(float(p["t"]) / POP_STEP_S) * POP_RISE
-
-
 func _process(delta: float) -> void:
-	_tick_pops(delta)
 	_status_t -= delta
 	if _status_t <= 0.0:
 		_status_t = STATUS_EVERY_S

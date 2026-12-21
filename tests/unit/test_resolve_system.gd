@@ -10,6 +10,7 @@ var rec: RefCounted = null
 func before_each() -> void:
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
+	DB.balance.override("survivors.choir_enabled", true)  # 21.12.2026: Chor wylaczony w danych
 	Meta.reset()
 	GameAPI.start_life({"seed": 41})
 	rec = Recorder.new(["victim_died", "victim_spared", "trial_resolved", "trophy_dropped", "survivor_appeared",

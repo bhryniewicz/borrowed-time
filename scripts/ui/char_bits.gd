@@ -1,15 +1,10 @@
 # Klocki ekranów M11 (wybór postaci, plansza odblokowania, wybór Paktu – spec docs/grafika/ekrany/character_select.md,
-# character_unlock.md, pact_choice.md): żetony górnego paska, klawisze podpowiedzi, kropka rodziny, dither ×3, tekst
-# celu odblokowania, nazwa z auto-zmniejszeniem. Tylko formatowanie danych ze snapshotu (`characters[]`, API §4.9) –
-# nic nie liczy (postęp = current / target z systemu).
+# character_unlock.md, pact_choice.md): żetony górnego paska, klawisze podpowiedzi, kropka rodziny, dither ×3,
+# nazwa z auto-zmniejszeniem. Tylko formatowanie danych ze snapshotu (`characters[]`, API §4.9) –
+# nic nie liczy.
 class_name CharBits
 extends RefCounted
 
-## Klucze tekstów celów (kind z CharacterSystem.progress) – teksty Mechanika (Q-202).
-const GOAL_KEYS := {
-	"lives_played": "GOAL_LIVES_FMT", "recruited_total": "GOAL_RECRUITED_FMT",
-	"best_life_s": "GOAL_SURVIVE_FMT", "best_years": "GOAL_YEARS_FMT",
-}
 ## Krycie welonu `void` nad tłem ilustracji v3 (ekrany postaci) – ROBOCZE, wygląd
 const DIM := 0.62
 
@@ -35,30 +30,7 @@ static func tr_key(key: String, args: Dictionary = {}) -> String:
 	return t.format(args) if not args.is_empty() else t
 
 
-## Wartość celu do tekstu: czas `m:ss`, reszta liczba całkowita.
-static func goal_value(kind: String, v: float) -> String:
-	if kind == "best_life_s":
-		var s := int(floor(v))
-		return "%d:%02d" % [s / 60, s % 60]
-	return str(int(floor(v)))
-
-
-## {kind_text, label, done, progress} wiersza `UnlockGoalRow`.
-static func goal_view(g: Dictionary) -> Dictionary:
-	var kind := str(g.get("kind", ""))
-	var cur := float(g.get("current", 0.0))
-	var target := float(g.get("target", 0.0))
-	var done := bool(g.get("met", false))
-	var key := str(GOAL_KEYS.get(kind, ""))
-	var label := tr_key(key, {"current": goal_value(kind, minf(cur, target)), "target": goal_value(kind, target)}) \
-		if key != "" else kind.to_upper()
-	return {
-		"kind_text": TranslationServer.translate("UI_AFTER_LIVES" if kind == "lives_played" else "UI_REQUIREMENT"),
-		"label": label, "done": done, "progress": clampf(cur / target, 0.0, 1.0) if target > 0.0 else 1.0,
-	}
-
-
-## Liczba rzymska (zapis numeru – nie reguła): Krąg, `BEGIN LIFE <n>` na wyborze postaci v6. n < 1 → "".
+## Liczba rzymska (zapis numeru – nie reguła): Krąg. n < 1 → "".
 static func to_roman(n: int) -> String:
 	var vals := [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1]
 	var syms := ["M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"]

@@ -2,8 +2,7 @@
 # (menu z CONTINUE: z16_menu_probe --state=menu_save).
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/main_menu_probe.tscn --write-movie <out>.avi --fixed-fps 60 -- \
-#   [--logo=a|b|c] [--still=1] [--hover=N] [--skip=<s>] [--hold=<s>] [--locale=pl] [--motion=reduced]
-#   --logo   – wariant logo (domyślnie MenuTitle.variant)
+#   [--still=1] [--hover=N] [--skip=<s>] [--hold=<s>] [--locale=pl] [--motion=reduced]
 #   --still  – od razu stan po powrocie do menu (bez nabicia); --hover=N – fokus na N-tym przycisku (0…)
 #   --skip   – klik pomijający po tylu sekundach; --hold – koniec po tylu sekundach (domyślnie 3)
 extends Node
@@ -18,9 +17,7 @@ var _hover := -1
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		var v := a.get_slice("=", 1)
-		if a.begins_with("--logo="):
-			MenuTitle.variant = v
-		elif a.begins_with("--locale="):
+		if a.begins_with("--locale="):
 			TranslationServer.set_locale(v)
 		elif a == "--motion=reduced":
 			Settings.reduce_motion = true

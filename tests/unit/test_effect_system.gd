@@ -156,7 +156,7 @@ func test_catalog_statuses() -> void:
 		assert_eq(status.get(id), "implemented", id)
 	# M4
 	for id in ["add_crystal_start", "add_crystal", "room_prebuilt", "room_open_start", "timed_stat_mod",
-			"machine_boost_timed", "ransom_step", "counter_item_unlock"]:
+			"machine_boost_timed", "counter_item_unlock"]:
 		assert_eq(status.get(id), "implemented", id)
 	# M9
 	for id in ["once_per_life", "seal_shackle", "break_shackle", "last_chance_arm", "periodic"]:

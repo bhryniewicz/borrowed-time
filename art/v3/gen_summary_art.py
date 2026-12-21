@@ -8,7 +8,7 @@ fiolet, mgła, miękka plama pędzla, jeden akcent czerwieni.
                        Prawa część spokojna – leży na niej papirus.
   summary-papyrus.png  1060×930 RGBA – arkusz papirusu: krzyżowe włókna, przebarwienia, postrzępione boki, zwinięty
                        górny i dolny brzeg, miękki cień.
-  summary-stamp.png    380×190 RGBA – odbicie pieczątki „UNDEVIL INC.” (starty tusz) – logo robocze.
+  summary-stamp.png    380×190 RGBA – pieczątka „UNDEVIL INC.” (wspólna, gen_undevil_stamp.py).
   summary-papyrus.json – pole treści w px arkusza.
 
 Użycie: python3 art/v3/gen_summary_art.py [bg papyrus stamp]
@@ -19,12 +19,11 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets/sprites/v3/summary"
-FONT = ROOT / "assets/fonts/BTSilkscreenPL.ttf"
 
 
 def vnoise(h: int, w: int, sx: float, sy: float, seed: int) -> np.ndarray:
@@ -300,39 +299,9 @@ def build_papyrus() -> None:
 # ---------------------------------------------------------------- pieczątka
 
 def build_stamp() -> None:
-    w, h, s = 380, 190, 4
-    im = Image.new("L", (w * s, h * s), 0)
-    d = ImageDraw.Draw(im)
-    d.rectangle((10 * s, 10 * s, (w - 10) * s, (h - 10) * s), outline=255, width=8 * s)
-    d.rectangle((24 * s, 24 * s, (w - 24) * s, (h - 24) * s), outline=255, width=2 * s)
-    def text(t: str, size: int, cy: float, gap: int = 0) -> None:
-        f = ImageFont.truetype(str(FONT), size)
-        m = Image.new("L", (900, 200), 0)
-        dd = ImageDraw.Draw(m)
-        dd.fontmode = "1"
-        dd.text((20, 40), t, font=f, fill=255)
-        bb = m.getbbox()
-        m = m.crop(bb).resize(((bb[2] - bb[0]) * s, (bb[3] - bb[1]) * s), Image.NEAREST)
-        im.paste(255, ((im.width - m.width) // 2, int(cy * s - m.height / 2)), m)
-    text("UNDEVIL", 64, 78)
-    text("INC.", 40, 135)
-    for sx in (-1, 1):  # po bokach „INC.”: rogata głowa przekreślona kreską
-        cx, cy = w / 2 + sx * 116, 134
-        P = lambda pts: [((cx + px) * s, (cy + py) * s) for px, py in pts]
-        d.polygon(P([(-11, -4), (-17, -18), (-5, -10), (5, -10), (17, -18), (11, -4), (7, 9), (0, 16), (-7, 9)]), fill=255)
-        d.line(P([(-19, 15), (19, -17)]), fill=0, width=9 * s)
-        d.line(P([(-19, 15), (19, -17)]), fill=255, width=4 * s)
-    m = np.asarray(im.resize((w, h), Image.LANCZOS), np.float32) / 255
-    # nierówny odcisk: rozlany brzeg, starte plamy, słabszy prawy dolny róg
-    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
-    dx, dy = (fbm(h, w, 9, 1) - .5) * 3, (fbm(h, w, 9, 2) - .5) * 3
-    m = ndimage.map_coordinates(m, [y + dy, x + dx], order=1)
-    wear = np.clip((fbm(h, w, 34, 3) * .55 + fbm(h, w, 5, 4) * .45 - .28) * 6, 0, 1)
-    spots = np.clip((vnoise(h, w, 2.2, 2.2, 6) - .08) * 7, 0, 1)
-    press = np.clip(1.12 - .38 * (x / w) * (y / h), 0, 1)
-    a = m * (.42 + .58 * wear) * spots * press
-    ink = np.stack([np.full((h, w), c, np.float32) for c in (134, 20, 24)], -1) * (.80 + .30 * fbm(h, w, 20, 8))[..., None]
-    Image.fromarray(np.dstack([np.clip(ink, 0, 255), np.clip(a * .95, 0, 1) * 255]).astype(np.uint8), "RGBA").save(OUT / "summary-stamp.png")
+    """Jedna pieczątka firmy wszędzie – rysuje ją gen_undevil_stamp.py."""
+    import gen_undevil_stamp as g
+    g.stamp_image(380, 190).save(OUT / "summary-stamp.png", optimize=True)
 
 
 if __name__ == "__main__":

@@ -117,3 +117,7 @@ Klucz = `PACT_SAY_` + id Paktu wielkimi literami (`pact_of_hours` → `PACT_SAY_
 - Plusy/minusy w Latach (Lichwiarz: Kajdany od 15%; Pokutnik: lata z czasu −25%) – Q12, nie w MVP.
 - Hazardzista z tańszą Czarną Kopertą – nie w MVP.
 - Perki postaci – odrzucone (B6).
+
+## Opisy „kim jest” (21.12)
+
+`CHAR_<ID>_DESC` (EN+PL, `locale/strings.csv`) dla wszystkich 5 postaci; czytają je ekran wyboru i ekran odblokowania (bez klucza: motto). Jedno zdanie bez liczb; Pokutnik ma wcześniejszy, dłuższy tekst.

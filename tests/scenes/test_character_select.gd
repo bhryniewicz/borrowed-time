@@ -1,6 +1,6 @@
 # Wybór postaci (Grafik, 21.12.2026 – ilustracja na cały ekran, sztandar, kamienie postaci): klik w kamień wybiera
-# postać (bez strzałek na ekranie), klawiatura przechodzi z zawijaniem, zablokowana nie startuje życia (tabliczka
-# wyłączona, sztandar „???”), start woła `begin_life {character}`; plansza odblokowania ma tylko CONTINUE.
+# postać (bez strzałek na ekranie), klawiatura przechodzi z zawijaniem i omija zablokowane, zablokowanej nie da się
+# wybrać (tylko podpowiedź nad kamieniem), start woła `begin_life {character}`; plansza odblokowania ma tylko CONTINUE.
 extends GutTest
 
 const SCENE := preload("res://scenes/screens/character_select/character_select.tscn")
@@ -16,11 +16,13 @@ func before_each() -> void:
 	Meta.lives_played = 2
 	Meta.characters_unlocked = [&"condemned", &"butcher", &"penitent"] as Array[StringName]
 	Settings.set_value(&"reduce_motion", true)
+	CharEnterFx.confirm_fx = false  # start od razu; zasłona – test_character_enter.gd
 
 
 func after_each() -> void:
 	GameAPI.end_life(&"test")
 	Meta.reset()
+	CharEnterFx.confirm_fx = true
 	Settings.set_value(&"reduce_motion", false)
 
 
@@ -72,9 +74,6 @@ func test_click_stone_selects_character() -> void:
 	assert_eq((s.get_node("Stones") as CharStoneRow).selected(), 2, "zaznaczony kamień")
 	await wait_seconds(CharArtStage.FADE_S + 0.1)  # treść podmienia się w połowie przejścia
 	assert_eq(s._banner.title_key, "CHAR_PENITENT_NAME", "sztandar z nazwą postaci")
-	_click_stone(s, "gambler")
-	await wait_seconds(CharArtStage.FADE_S + 0.1)
-	assert_eq(s._banner.title_key, "???", "zablokowana – sztandar ???")
 
 
 func test_keys_change_selection_with_wrap() -> void:
@@ -83,7 +82,33 @@ func test_keys_change_selection_with_wrap() -> void:
 	assert_eq(_id(s), "butcher")
 	_key(s, KEY_LEFT)
 	_key(s, KEY_LEFT)
-	assert_eq(_id(s), "clockmaker", "← z pierwszej – ostatnia")
+	assert_eq(_id(s), "penitent", "← z pierwszej – ostatnia odblokowana")
+
+
+func test_locked_stone_only_shows_tip() -> void:
+	var s := _screen("condemned")
+	watch_signals(s)
+	_click_stone(s, "gambler")
+	assert_eq(_id(s), "condemned", "zablokowanej nie da się wybrać")
+	assert_eq((s.get_node("Stones") as CharStoneRow).selected(), 0)
+	assert_signal_not_emitted(s, "character_previewed")
+	assert_eq(s._banner.title_key, "CHAR_CONDEMNED_NAME", "ilustracja i sztandar bez zmian")
+	var texts := s._tip.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+	assert_has(texts, tr("UI_CHAR_LOCKED_TITLE"))
+	assert_string_contains(str(texts[1]), tr("CHAR_PENITENT_NAME"), "warunek – poprzednia postać")
+	_click_stone(s, "butcher")
+	assert_eq(_id(s), "butcher")
+
+
+func test_tip_follows_hover() -> void:
+	var s := _screen("condemned")
+	var t := s.get_node("Stones/Stone_clockmaker") as Control
+	t.mouse_entered.emit()
+	assert_not_null(s._tip, "najechanie na zablokowany kamień")
+	t.mouse_exited.emit()
+	assert_null(s._tip, "zjechanie chowa podpowiedź")
+	(s.get_node("Stones/Stone_butcher") as Control).mouse_entered.emit()
+	assert_null(s._tip, "odblokowana – bez podpowiedzi")
 
 
 func test_character_names_start_with_the() -> void:
@@ -93,16 +118,10 @@ func test_character_names_start_with_the() -> void:
 	assert_eq(tr("CHAR_CLOCKMAKER_NAME"), "THE CLOCKMASTER")
 
 
-func test_locked_does_not_begin_life() -> void:
+func test_locked_start_selection_falls_back() -> void:
 	var s := _screen("gambler")
-	var b := s.get_node("BeginLife") as Button
-	assert_true(b.disabled, "start zablokowanej wyłączony")
-	var rec := EventRecorder.new(["character_selected"])
-	_key(s, KEY_ENTER)
-	s._begin()
-	rec.stop()
-	assert_false(Run.is_alive, "zablokowana nie startuje życia")
-	assert_eq(rec.events.size(), 0)
+	assert_true(bool(s._cur().get("unlocked", false)), "ekran nie otwiera się na zablokowanej postaci")
+	assert_false((s.get_node("BeginLife") as Button).disabled)
 
 
 func test_begin_life_calls_action_with_character() -> void:
@@ -141,8 +160,23 @@ func test_unlock_paints_then_continue_skips_first() -> void:
 	assert_true(u._banner.visible, "sztandar po pominięciu")
 
 
-func test_paint_variants_have_maps_and_tracks() -> void:
-	for v in CharPaintStage.VARIANTS:
-		var id := StringName("char_paint_map_" + v)
-		assert_true(UiAssets.has_file(id), "mapa malowania %s" % v)
-		assert_true(FileAccess.file_exists("res://" + str(UiAssets.entry(id).get("track", ""))), "ścieżki %s" % v)
+func test_paint_map_and_track_exist() -> void:
+	assert_true(UiAssets.has_file(CharPaintStage.MAP_ID), "mapa malowania")
+	assert_true(FileAccess.file_exists("res://" + str(UiAssets.entry(CharPaintStage.MAP_ID).get("track", ""))), "ścieżki")
+
+
+func test_paint_processes_only_while_painting() -> void:
+	Settings.set_value(&"reduce_motion", false)
+	var art := CharPaintStage.new()
+	add_child_autofree(art)
+	assert_false(art.is_processing(), "bez malowania nie przetwarza")
+	art.paint("butcher")
+	assert_true(art.is_processing(), "malowanie trwa")
+	assert_eq(art.color_progress(), 0.0, "najpierw szarość")
+	art.skip()
+	assert_false(art.is_processing(), "po malowaniu nie przetwarza")
+	assert_eq(art.color_progress(), 1.0)
+	var early := CharPaintStage.new()
+	early.paint("butcher")  # malowanie zlecone przed wejściem do drzewa też rusza
+	add_child_autofree(early)
+	assert_true(early.is_processing())

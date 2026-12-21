@@ -1,20 +1,19 @@
-# MenuTitle – LOGO „UNDEVIL INC.” na menu głównym (21.12.2026, życzenie autora: logo firmy „nabite” na ekran główny;
-# nazwa robocza gry). Tekstury `menu_logo_<wariant>` + `_glow` (blend ADD) i `menu_logo_cracks` z gen_menu_logo.py;
-# warianty: a – odpiłowany róg (polecany), b – piętno, c – szyld (`variant`, sonda `--logo=`).
-# Nabicie (`stamp()`, czasy w s): logo spada z przodu z dużej skali z rosnącym cieniem (FALL_AT → HIT_AT), uderza –
-# klatka stoi FREEZE_S (błysk, znak wciśnięty w mur), potem wstrząs kadru, pył spod krawędzi, iskry, odłamki i farba;
-# w murze zostają pęknięcia, a znak siada lekko krzywo (TILT). Sygnał `landed` w chwili uderzenia.
-# `place()` – logo od razu na miejscu (powrót do menu, pominięcie, „Ogranicz ruch”).
-# Spoczynek: co EMBER_EVERY s żar spod znaku, piętno (b) oddycha łuną. Kolory cząstek i pyłu tylko Pal.
+# MenuTitle – ZNAK FIRMOWY „UNDEVIL INC.” na menu głównym (21.12.2026, decyzja autora: czerwony tusz jak pieczątki,
+# bez tła, „nabity” na ekran; nazwa robocza gry). Tekstury `menu_logo_s2` i `_glow` (blend ADD) z gen_menu_logo.py.
+# Nabicie (`stamp()`, czasy w s): znak spada z przodu z dużej skali z rosnącym cieniem (FALL_AT → HIT_AT), uderza –
+# klatka stoi FREEZE_S (błysk), potem wstrząs kadru, pył spod krawędzi i iskry, bez rozbryzgów tuszu (decyzja autora);
+# znak siada lekko krzywo (TILT). Sygnał `landed` w chwili uderzenia.
+# `place()` – znak od razu na miejscu (powrót do menu, pominięcie, „Ogranicz ruch”).
+# Spoczynek: co EMBER_EVERY s żar spod znaku. Kolory cząstek i pyłu tylko Pal.
 class_name MenuTitle
 extends Node2D
 
 signal landed
 
 const K := preload("res://scripts/ui/j4/reel_win_fx_kit.gd")
-const VARIANTS: Array[String] = ["a", "b", "c"]
-const CRACKS := &"menu_logo_cracks"
-const SCALE := 0.86
+const LOGO := &"menu_logo_s2"
+const GLOW := &"menu_logo_s2_glow"
+const SCALE := 0.64
 const TILT := -0.022  # rad – odcisk lekko nierówny
 const FALL_AT := 0.10
 const HIT_AT := 0.40
@@ -28,12 +27,7 @@ const SHAKE_TAU := 0.13
 const DUST_N := 34
 const DUST_S := 0.75
 const EMBER_EVERY := 0.45
-## Łuna w spoczynku i krycie pęknięć muru na wariant.
-const REST_GLOW := {"a": 0.0, "b": 0.5, "c": 0.0}
-const CRACK_A := {"a": 0.9, "b": 0.45, "c": 0.9}
 const SFX_HIT := "demon_scene"  # głuchy huk (doom_hit) – zapas do czasu własnego dźwięku nabicia
-
-static var variant := "a"
 
 ## Przesunięcie kadru w tej klatce (menu przekazuje je tłu).
 var shake := Vector2.ZERO
@@ -44,7 +38,6 @@ var _hit := false
 var _logo: Sprite2D
 var _shadow: Sprite2D
 var _glow: Sprite2D
-var _cracks: Sprite2D
 var _dust: Node2D
 var _parts: ReelWinFxParts
 var _next_ember := 0.0
@@ -53,16 +46,13 @@ var _n := 0
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	var v := variant if variant in VARIANTS else VARIANTS[0]
-	var id := StringName("menu_logo_%s" % v)
-	_cracks = _sprite(CRACKS, "Cracks")
-	_shadow = _sprite(id, "Shadow")
+	_shadow = _sprite(LOGO, "Shadow")
 	_dust = Node2D.new()
 	_dust.name = "Dust"
 	_dust.draw.connect(_draw_dust)
 	add_child(_dust)
-	_logo = _sprite(id, "Logo")
-	_glow = _sprite(StringName("menu_logo_%s_glow" % v), "Glow")
+	_logo = _sprite(LOGO, "Logo")
+	_glow = _sprite(GLOW, "Glow")
 	var add := CanvasItemMaterial.new()
 	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	_glow.material = add
@@ -76,7 +66,7 @@ func _ready() -> void:
 func _sprite(id: StringName, n: String) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.name = n
-	s.texture = UiAssets.texture(id, Vector2i(1240, 440))
+	s.texture = UiAssets.texture(id, Vector2i(1240, 400))
 	add_child(s)
 	return s
 
@@ -128,7 +118,6 @@ func _process(delta: float) -> void:
 
 
 func _apply() -> void:
-	var v := variant if variant in VARIANTS else VARIANTS[0]
 	# zatrzymana klatka uderzenia: czas ruchu stoi przez FREEZE_S od HIT_AT
 	var m := _t if _t < HIT_AT else maxf(HIT_AT, _t - FREEZE_S)
 	var fall := K.seg(m, FALL_AT, HIT_AT)
@@ -147,7 +136,6 @@ func _apply() -> void:
 		_shadow.position = Vector2(30, 60) * air
 		_shadow.modulate = Color(Pal.INK, 0.75 * p)
 		_glow.visible = false
-		_cracks.visible = false
 		_dust.visible = false
 		shake = Vector2.ZERO
 		return
@@ -160,18 +148,10 @@ func _apply() -> void:
 	_logo.position = Vector2.ZERO
 	_logo.scale = Vector2.ONE * SCALE * (1.0 - K.punch(after, 0.0, 0.05, 0.05))
 	_logo.rotation = TILT * (1.0 + K.punch(after, 0.0, 0.9, 0.07))
-	_cracks.visible = true
-	_cracks.scale = Vector2.ONE * SCALE * (0.9 + 0.1 * K.out_cubic(after / 0.09))
-	_cracks.rotation = TILT
-	_cracks.modulate = Color(1, 1, 1, float(CRACK_A[v]))
-	var hot := K.punch(after, 0.0, 1.0, 0.16)
-	var rest := float(REST_GLOW[v])
-	if rest > 0.0 and not Settings.reduce_motion:
-		rest += 0.14 * sin(_t * 1.7) + 0.06 * sin(_t * 5.3)
 	_glow.visible = true
 	_glow.scale = _logo.scale
 	_glow.rotation = _logo.rotation
-	_glow.modulate = Color(1, 1, 1, clampf(maxf(hot, rest), 0.0, 1.0))
+	_glow.modulate = Color(1, 1, 1, clampf(K.punch(after, 0.0, 1.0, 0.16), 0.0, 1.0))
 	_dust.visible = after < DUST_S
 	if _dust.visible:
 		_dust.queue_redraw()
@@ -190,16 +170,10 @@ func _impact() -> void:
 		var at := Vector2(s * h.x * 0.9, 0)
 		_parts.burst(&"spark", at, 26, Vector2(s, -0.25), 0.9, Vector2(420, 1150), Vector2(0.25, 0.6), Vector2(4, 9),
 			Vector2(30, h.y * 0.8))
-		_parts.burst(&"shard", at, 14, Vector2(s * 0.8, -0.8), 0.8, Vector2(200, 620), Vector2(0.5, 0.9),
-			Vector2(7, 20), Vector2(60, h.y * 0.8))
 	_parts.burst(&"spark", Vector2(0, h.y * 0.85), 30, Vector2.DOWN, 1.3, Vector2(260, 800), Vector2(0.25, 0.55),
 		Vector2(4, 8), Vector2(h.x * 0.9, 8))
 	_parts.burst(&"spark", Vector2(0, -h.y * 0.7), 24, Vector2.UP, 1.2, Vector2(260, 760), Vector2(0.25, 0.55),
 		Vector2(4, 8), Vector2(h.x * 0.9, 8))
-	_parts.burst(&"shard", Vector2(0, h.y * 0.8), 22, Vector2.DOWN, 1.2, Vector2(80, 420), Vector2(0.5, 1.0),
-		Vector2(6, 16), Vector2(h.x * 0.9, 8))
-	_parts.burst(&"blood", Vector2(0, h.y * 0.6), 18, Vector2.UP, 1.4, Vector2(160, 520), Vector2(0.4, 0.8),
-		Vector2(5, 12), Vector2(h.x * 0.8, 10))
 
 
 ## Pył wypchnięty spod krawędzi znaku: miękkie kłęby z obrysu na zewnątrz, rosną i gasną.

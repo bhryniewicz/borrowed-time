@@ -5,7 +5,7 @@ extends Node
 
 const DATA_DIR := "res://data"
 ## Ostatni kamien z logika w kodzie (M10). Pozycje danych z milestone > tego sa NOT YET, nawet gdy typ efektu jest
-## juz implemented (M8: Danina i Klucz +1 YEAR czekaly na M9).
+## juz implemented.
 const MILESTONE := 10
 ## Q-176: techniczne – ulamek -> procent w argumentach tekstow, dokladnosc liczb do tekstu.
 const PCT := 100.0
@@ -18,10 +18,10 @@ const SACRIFICES_PATH := "res://data/sacrifices.json"
 ## M6: tabela Alembiku (P3) i efekty Szczegolnych w Chorze (P2; zrodlo M7).
 const ALEMBIC_TABLE_PATH := "res://data/alembic_table.json"
 const CHOIR_SPECIALS_PATH := "res://data/choir_specials.json"
-## M7: rodzaje Trofeow (Z1, Z2) i poziomy Tlumu/Sita (O2).
+## M7: rodzaje Trofeow (Z1, Z2) i poziomy Tlumu (O2).
 const TROPHIES_PATH := "res://data/trophies.json"
 const CHUTE_UPGRADES_PATH := "res://data/chute_upgrades.json"
-const CHUTE_PATHS: Array[StringName] = [&"crowd", &"sieve"]
+const CHUTE_PATHS: Array[StringName] = [&"crowd"]
 ## M9: Kregi (L5) – data/circles.json -> "circles"; DB.circle(n) scala dziedziczone pola + balance.json → circles.<n>.
 const CIRCLES_PATH := "res://data/circles.json"
 ## Wynik Alembiku, ktory nie jest krysztalem (Dusze × survivors.alembic_souls_mult).
@@ -58,7 +58,7 @@ var sacrifices: Array = []
 ## M6: rodzaj Ocalonego -> {wynik: waga %} (data/alembic_table.json -> "tables"); efekty Szczegolnych w Chorze.
 var alembic_tables: Dictionary = {}
 var choir_specials: Array = []
-## M7: data/trophies.json -> "kinds" (TrophySystem); data/chute_upgrades.json -> {crowd: [poziom], sieve: [poziom]}.
+## M7: data/trophies.json -> "kinds" (TrophySystem); data/chute_upgrades.json -> {crowd: [poziom]}.
 var trophy_kinds: Array = []
 var chute_upgrades: Dictionary = {}
 ## M9: data/circles.json -> "circles" (posortowane po id).
@@ -264,7 +264,7 @@ func trophy_kind(kind: StringName) -> Dictionary:
 	return {}
 
 
-## M7: liczba poziomow sciezki Zsypu (crowd/sieve) – poziom 0 = baza z balance.json.
+## M7: liczba poziomow sciezki Zsypu (crowd) – poziom 0 = baza z balance.json.
 func chute_max_level(path: StringName) -> int:
 	return (chute_upgrades.get(path, []) as Array).size()
 
@@ -875,7 +875,8 @@ func _validate_m8() -> Array[String]:
 			for msg in _validate_effect(e2, catalog, stat_kinds):
 				out.append("%s: %s" % [where, msg])
 			for t in _effect_types(e2):
-				if catalog.get(t, "") != "implemented":
+				# Efekt planned jest dozwolony, gdy karta ma zastepcza (gra wtedy fallback – Dluga Noc, 21.12.2026).
+				if catalog.get(t, "") != "implemented" and c.fallback_card == &"":
 					out.append("UWAGA: %s: typ '%s' nie jest implemented – efekt pominiety" % [where, t])
 		for field: StringName in [&"name_key", &"desc_key"]:
 			var key := str(c.get(field))
@@ -1226,7 +1227,7 @@ func _validate_m6() -> Array[String]:
 
 
 ## M7: Trofea (rodzaje unikalne, efekty spalenia z katalogu implemented, liczby = liczba albo sciezka balance.json,
-## klucze tekstow, Szczegolni maja rodzaj), poziomy Tlumu/Sita (pola, ceny = chute.ring_prices), grupy Ciezarow Sita.
+## klucze tekstow, Szczegolni maja rodzaj), poziomy Tlumu (pola, ceny = chute.ring_prices).
 func _validate_m7() -> Array[String]:
 	var out: Array[String] = []
 	var keys := _string_keys()
@@ -1260,8 +1261,7 @@ func _validate_m7() -> Array[String]:
 		var ts := str(v2.get(&"trophy_special"))
 		if ts != "" and not seen.has(ts):
 			out.append("victims/%s: trophy_special '%s' spoza trophies.json" % [v2.get(&"id"), ts])
-	var need := {&"crowd": ["cost", "currency", "rings", "wave", "interval_s", "value_mult"],
-		&"sieve": ["cost", "currency", "value_mult", "rare_pct", "light_pct", "interval_s"]}
+	var need := {&"crowd": ["cost", "currency", "rings", "wave", "interval_s", "value_mult"]}
 	for path in CHUTE_PATHS:
 		for lv in range(1, chute_max_level(path) + 1):
 			var d := chute_level(path, lv)
@@ -1273,11 +1273,6 @@ func _validate_m7() -> Array[String]:
 		for i in mini((prices as Array).size(), chute_max_level(&"crowd")):
 			if int(prices[i]) != int(chute_level(&"crowd", i + 1).get("cost", -1)):
 				out.append("chute.ring_prices[%d] != chute_upgrades.json crowd[%d].cost (D28)" % [i, i + 1])
-	for g: String in ["victims.light_group", "victims.heavy_group"]:
-		for id: Variant in balance.get_value(g, []):
-			var vd := victim(StringName(str(id)))
-			if vd == null or bool(vd.get(&"is_rare")):
-				out.append("balance.json %s: '%s' nie jest zwyklym Ciezarem" % [g, id])
 	return out
 
 

@@ -1,18 +1,15 @@
 #!/usr/bin/env python3
-"""Mini arty 9 Kręgów piekła + mapa malowania ekranu odblokowania Kręgu (Grafik, 21.12.2026 – ROBOCZE, placeholder).
+"""Mini arty 9 Kręgów piekła (Grafik, 21.12.2026 – ROBOCZE, placeholder).
 
 Konwencja ilustracji postaci (char_screen_*): ciemnofioletowa mgła, sylwetki, jeden akcent barwny na Krąg, malarskie
 pociągnięcia. Scena składana z masek (sylwetki, mgła, światła), potem „malowana” warstwami krótkich pociągnięć
 (od szerokich do drobnych) – bez wygładzonych krawędzi wektorowych.
 
 Wyjście (assets/sprites/v3/circles/):
-  circle_<n>.png            960×540 – mini art (n = 1…9),
-  circle_paint_map.png      1120×630 – mapa czasu pociągnięć (format jak char_paint_map: R + G>>4 czas 12 bit,
-                            G&15 cień włosia, B = 255), piksel 1:1 z obrazem na ekranie,
-  circle_paint_track.json   czas trwania i ścieżki pędzla.
-Użycie: python3 art/v3/gen_circle_arts.py [1 … 9] [map]   (bez argumentów – wszystko)
+  circle_<n>.png            960×540 – mini art (n = 1…9).
+Malowanie na ekranie odblokowania – wspólne z postaciami (CharPaintStage, mapy z gen_char_paint_maps.py).
+Użycie: python3 art/v3/gen_circle_arts.py [1 … 9]   (bez argumentów – wszystkie)
 """
-import json
 import math
 import sys
 from pathlib import Path
@@ -26,7 +23,6 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets/sprites/v3/circles"
 W, H = 960, 540
 SS = 2
-MAP_W, MAP_H = 1120, 630
 
 # akcent Kręgu (RGB 0…1)
 ACC = {
@@ -633,41 +629,8 @@ def gen_art(n):
     print("circle", n)
 
 
-# --------------------------------------------------------------- mapa malowania
-
-def gen_map():
-    """Szerokie, mocne maźnięcia (3 pasy + poprawki): każde kładzie od razu duży kawał obrazu; całość ~2 s.
-    Pociągnięcia rasteruje istniejące `gen_char_paint_maps.Stroke` (bez zmian w tamtym pliku)."""
-    sys.path.insert(0, str(Path(__file__).parent))
-    import gen_char_paint_maps as cp
-    cp.W, cp.H = MAP_W, MAP_H
-    # (od, do, wygięcie, (szer. start, środek, koniec), t0, czas)
-    st = [((-60, 90), (1190, 70), 42, (210, 262, 230), 0.06, 0.46),
-          ((1190, 300), (-70, 276), 46, (220, 276, 240), 0.44, 0.46),
-          ((-60, 480), (1190, 500), -40, (220, 280, 240), 0.82, 0.46),
-          ((1180, 612), (-60, 604), 16, (130, 170, 150), 1.18, 0.34),
-          ((150, 205), (560, 175), 26, (110, 150, 90), 1.42, 0.15),
-          ((980, 395), (560, 378), -24, (110, 150, 90), 1.50, 0.15),
-          ((330, 560), (760, 540), 18, (110, 140, 90), 1.58, 0.15)]
-    strokes = [cp.Stroke(cp.arc_pts(a, b, bow), w, t0, d, dry=0.42, dry_from=0.5, ease_a=1.6, seed=900 + i, edge=0.12, lag=0.05)
-               for i, (a, b, bow, w, t0, d) in enumerate(st)]
-    D, end = 2.05, 1.73
-    T, S = cp.paint_pass(strokes, "krąg")
-    cp.settle_local(T, end + 0.12, 79, (0.08, 0.24))
-    cp.settle(T, (end - 0.05, end + 0.12), 77)
-    v = np.round(np.clip(T / D, 0, 1) * 4095).astype(np.uint32)
-    sh = np.round(np.clip(S, 0, 1) * 15).astype(np.uint32)
-    img = np.full((MAP_H, MAP_W, 3), 255, np.uint8)
-    img[..., 0] = (v >> 4).reshape(MAP_H, MAP_W)
-    img[..., 1] = (((v & 15) << 4) | sh).reshape(MAP_H, MAP_W)
-    Image.fromarray(img).save(OUT / "circle_paint_map.png", optimize=True)
-    track = {"duration": D, "ui_at": 1.6, "size": [MAP_W, MAP_H], "soft": 0.04, "wet": 0.34, "wet_gain": 0.5,
-             "tip_strength": 0.45, "strokes": [q.track_json() for q in strokes]}
-    (OUT / "circle_paint_track.json").write_text(json.dumps(track, separators=(",", ":")) + "\n")
-
-
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    todo = sys.argv[1:] or [str(i) for i in range(1, 10)] + ["map"]
+    todo = sys.argv[1:] or [str(i) for i in range(1, 10)]
     for a in todo:
-        gen_map() if a == "map" else gen_art(int(a))
+        gen_art(int(a))

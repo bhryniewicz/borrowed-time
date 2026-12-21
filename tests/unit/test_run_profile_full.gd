@@ -24,15 +24,14 @@ func test_weights_and_shares() -> void:
 	EventBus.emit(&"victim_died", {"trial": true})
 	EventBus.emit(&"victim_spared", {"trial": false})
 	EventBus.emit(&"envelope_bought", {"envelope": "black"})
-	EventBus.emit(&"counter_bought", {"item": "hire_executioner"})
 	EventBus.emit(&"counter_bought", {"item": "discount"})
 	EventBus.emit(&"machine_built", {"free": true})
 	EventBus.emit(&"machine_built", {"free": false})
-	# kill 2, gamble 1 (Proba) + 2 (Czarna) = 3, spare 1, automation 2 (najem), time 1, economy 1 -> 10.
-	assert_almost_eq(pr.total(), 10.0, 0.0001)
-	assert_almost_eq(pr.share(&"gamble"), 0.3, 0.0001)
-	assert_almost_eq(pr.share(&"kill"), 0.2, 0.0001)
-	assert_almost_eq(pr.share(&"economy"), 0.1, 0.0001, "darmowa Maszyna sie nie liczy")
+	# kill 2, gamble 1 (Proba) + 2 (Czarna) = 3, spare 1, time 1, economy 1 -> 8.
+	assert_almost_eq(pr.total(), 8.0, 0.0001)
+	assert_almost_eq(pr.share(&"gamble"), 3.0 / 8.0, 0.0001)
+	assert_almost_eq(pr.share(&"kill"), 2.0 / 8.0, 0.0001)
+	assert_almost_eq(pr.share(&"economy"), 1.0 / 8.0, 0.0001, "darmowa Maszyna sie nie liczy")
 	assert_eq(int(pr.counts[&"kill"]), 2, "surowe liczniki M2 zostaja")
 
 

@@ -298,18 +298,6 @@
       "note": "M6: Pact of the Flock (class choice – Meta.perk_choices[perk] przez choose_perk_option, inaczej helpers.flock_class_by_family wg Maszyny startowej · ROBOCZE), Zegarmistrz (M11 – class executioner, źródło character:clockmaker → origin character, przypisany do Maszyny startowej, D22b). Alias z kamienia M11: start_helper (jedna nazwa – start_with_helper; stat start_helper nie powstał, bo klasa to nie liczba). HelperSystem.start_life po Maszynie startowej, auto-assign · test_helper_system.gd, test_character_system.gd"
     },
     {
-      "id": "schematic_goal_met",
-      "kind": "flag",
-      "params": [
-        "tier",
-        "family?"
-      ],
-      "status": "implemented",
-      "owner": "schematic",
-      "milestone": "M5",
-      "note": "MARTWY od 21.12.2026 (decyzja autora: cele schematów usunięte – EffectSystem zbiera wpis, nic go nie czyta; zostaje dla perka remembered_drawing – do decyzji Projektanta perków). Dawniej: Remembered Drawing: cel tier II rodziny spełniony od startu życia (oba tier II rodziny – jeden licznik; S5: cel, nie schemat). family pominięte = wybór gracza Meta.perk_choices[<perk>] (akcja choose_perk_option między życiami), a bez wyboru – rodzina Maszyny startowej (M5 §7 ROBOCZE). EffectSystem.schematic_goals → SchematicSystem.start_life → schematic_goal_met {source: perk:<id>}. Torn Corner = stat_mod schematic_goal_tier2_progress_add (licznik rodziny Meta.last_life_top_family). Test: test_schematic_system.gd"
-    },
-    {
       "id": "add_years",
       "kind": "instant",
       "params": [
@@ -318,7 +306,7 @@
       "status": "implemented",
       "owner": "years",
       "milestone": "M7",
-      "note": "YearsSystem.add_years(value, źródło) → years_changed {years, delta, source}. M7: Klepsydra Naznaczonego (+2), Naznaczony zabity (+4 – ResolveSystem); karty/Klucz/Danina – M8/M9 · test_marked.gd, test_trophy_system.gd · M8: value < 0 = YearsSystem.remove_years (Utracony Rok −3; Lata nie spadają poniżej 0; years_peak – M9)"
+      "note": "YearsSystem.add_years(value, źródło) → years_changed {years, delta, source}. M7: Klepsydra Naznaczonego (+2), Naznaczony zabity (+4 – ResolveSystem); karty/Klucz – M8/M9 · test_marked.gd, test_trophy_system.gd · M8: value < 0 = YearsSystem.remove_years (Utracony Rok −3; Lata nie spadają poniżej 0; years_peak – M9)"
     },
     {
       "id": "delayed",
@@ -415,15 +403,6 @@
       "note": "Boost jednej Maszyny na czas (Szał: value 1.5 = praca 1,5× szybciej; MachineSystem odejmuje value ticków pracy na tick). machine = id instancji (z params akcji). Ten sam boost na tej samej Maszynie odświeża, na różnych – osobno; stoi w pauzie; boost_started/boost_ended {machine}. Test: test_counter_system.gd, test_effect_chips.gd"
     },
     {
-      "id": "ransom_step",
-      "kind": "instant",
-      "params": [],
-      "status": "implemented",
-      "owner": "counter",
-      "milestone": "M4",
-      "note": "Okup: +1 stopień spowolnienia piasku (counter.ransom_step × souls_to_sand_mult na stopień, łącznie ≤ stat ransom_cap; Hourglass.push_rate_mult(&\"ransom\")). Cichy Piasek osobno (quiet_sand_pct, D8c). Test: test_counter_system.gd"
-    },
-    {
       "id": "chute_upgrade",
       "kind": "instant",
       "params": [
@@ -432,7 +411,7 @@
       "status": "implemented",
       "owner": "chute",
       "milestone": "Z08",
-      "note": "Z08 (D207, D220): pozycje Lady crowd (kucie pierścienia = poziom Tłumu) i sieve – ChuteSystem.apply_level(path) bez zapłaty (CounterSystem płaci; cena price.mode chute_level = koszt następnego poziomu z data/chute_upgrades.json, max = limit); nowy pierścień → ring_forged {index, rings, source}; chute_upgraded. false = max. Test: test_chute_upgrades.gd"
+      "note": "Z08 (D207, D220): pozycja sklepu crowd (kucie pierścienia = poziom Tłumu) – ChuteSystem.apply_level(path) bez zapłaty (CounterSystem płaci; cena price.mode chute_level = koszt następnego poziomu z data/chute_upgrades.json, max = limit); nowy pierścień → ring_forged {index, rings, source}; chute_upgraded. false = max. Test: test_chute_upgrades.gd"
     },
     {
       "id": "counter_item_unlock",
@@ -454,7 +433,7 @@
       "status": "implemented",
       "owner": "helper",
       "milestone": "M6",
-      "note": "M6: najem z Lady (Kat/Spowiednik) – HelperSystem.hire(class); cena counter.hire_cost × counter.hire_growth^n (n wspólne – uses_group hire, helpers.hire_counter_shared); bez miejsca → pozycja helpers_full · test_helper_system.gd"
+      "note": "Pomocnik z węzła drzewka Maszyny – HelperSystem.hire(class). Najem na Ladzie usunięty 21.12.2026 (Kat i Spowiednik tylko z Ocalonego) – węzły drive_hp_0/1 do decyzji autora"
     },
     {
       "id": "seal_shackle",
@@ -463,7 +442,7 @@
       "status": "implemented",
       "owner": "years",
       "milestone": "M9",
-      "note": "M9 · Pieczęć (5 lat, D24): YearsSystem.arm_seal – najbliższy próg Niepokoju bez Kajdan; próg z 2 Kajdanami: gracz wskazuje, którą z dwóch trójek blokuje (seal_pick; na drugiej trójce – obowiązkowo, gdy pierwsza wzięta – ROBOCZE); nie Ostatnie; jedna aktywna (why sealed_already) · test_years_counter_items.gd"
+      "note": "BEZ ŹRÓDŁA od 21.12.2026 (towar usunięty ze sklepu; YearsSystem dalej umie) · M9 · Pieczęć (5 lat, D24): YearsSystem.arm_seal – najbliższy próg Niepokoju bez Kajdan; próg z 2 Kajdanami: gracz wskazuje, którą z dwóch trójek blokuje (seal_pick; na drugiej trójce – obowiązkowo, gdy pierwsza wzięta – ROBOCZE); nie Ostatnie; jedna aktywna (why sealed_already) · test_years_counter_items.gd"
     },
     {
       "id": "break_shackle",
@@ -474,7 +453,7 @@
       "status": "implemented",
       "owner": "years",
       "milestone": "M9",
-      "note": "M9 · Zerwanie Kajdan (12 lat): YearsSystem.break_shackle(shackle) – remove_source(shackle:<id>) → shackle_broken; Ostatnich nie (why is_final); Lada: buy_counter {item: break_shackle, shackle} per noszone Kajdany · test_years_counter_items.gd"
+      "note": "BEZ ŹRÓDŁA od 21.12.2026 (towar usunięty ze sklepu; YearsSystem dalej umie) · M9 · Zerwanie Kajdan (12 lat): YearsSystem.break_shackle(shackle) – remove_source(shackle:<id>) → shackle_broken; Ostatnich nie (why is_final); Lada: buy_counter {item: break_shackle, shackle} per noszone Kajdany · test_years_counter_items.gd"
     },
     {
       "id": "last_chance_arm",
@@ -483,7 +462,7 @@
       "status": "implemented",
       "owner": "years",
       "milestone": "M9",
-      "note": "M9 · Ostatnia Szansa (12 lat; Q-166 p. 3 – uzbrojenie, nie piasek od razu): YearsSystem.last_chance_stock +1 (ARMED); LifeSystem.before_death po Borrowed Minute: +stat last_chance_sand_s (60; Krótszy Lont 30) → last_chance_used. Limit zakupów = stat last_chance_uses (One More Chance 2) · test_years_counter_items.gd"
+      "note": "BEZ ŹRÓDŁA od 21.12.2026 (towar usunięty ze sklepu; YearsSystem dalej umie) · M9 · Ostatnia Szansa (12 lat; Q-166 p. 3 – uzbrojenie, nie piasek od razu): YearsSystem.last_chance_stock +1 (ARMED); LifeSystem.before_death po Borrowed Minute: +stat last_chance_sand_s (60; Krótszy Lont 30) → last_chance_used. Limit zakupów = stat last_chance_uses (One More Chance 2) · test_years_counter_items.gd"
     },
     {
       "id": "periodic",
@@ -968,40 +947,15 @@
       "note": "decyzja autora 14.11.2026 (feedback) (pkt C): +1 miejsce posadzki (Lada +1 SLOT) – BackroomSystem.add_floor_slot, limit backroom.key_slot_max_spots wspólny z Kluczem; false przy pełnej → floor_slot_added"
     },
     {
-      "id": "machine_temper",
-      "kind": "instant",
-      "params": [
-        "machine"
-      ],
-      "status": "implemented",
-      "owner": "machine",
-      "milestone": "Z-feedback",
-      "note": "decyzja autora 14.11.2026 (feedback) (Z14 HARTOWANIE): +1 poziom wskazanej Maszyny – tempo × (1 + machines.temper_speed_step × poziom); Lada podaje params.machine → machine_tempered"
-    },
-    {
-      "id": "tribute_debt",
-      "kind": "instant",
-      "params": [
-        "count",
-        "mult"
-      ],
-      "status": "implemented",
-      "owner": "tribute",
-      "milestone": "Z-waluty",
-      "note": "D256 (decyzja autora 15.11.2026 (D255+)) · dług Daniny: następne count Danin (liczone od najbliższego żądania – tribute_demanded) mają kwotę × mult; kilka długów naraz sumuje odchylenia na tych samych pozycjach (+50% i +50% = +100%, perki/00 §5.2). Kolejka TributeSystem.debt, snapshot run.tribute.debt / debt_left / debt_next_mult → tribute_debt_added. false, gdy Danina wyłączona. Test: tests/unit/test_time_for_currency.gd"
-    },
-    {
       "id": "sand_on_credit",
       "kind": "instant",
       "params": [
-        "value",
-        "count",
-        "mult"
+        "value"
       ],
-      "status": "implemented",
-      "owner": "tribute",
+      "status": "planned",
+      "owner": "hourglass",
       "milestone": "Z-waluty",
-      "note": "D256 T4 Godzina na Kredyt / T6 Długa Noc (decyzja autora 15.11.2026 (D255+)) · +value s piasku teraz (Hourglass.add_sand, poza limitem zabójstw) i dług tribute_debt {count, mult}. Lada (credit_hour): why debt_active, gdy dług trwa; no_tribute, gdy Danina wyłączona. Karta: false (fallback_card), gdy Danina wyłączona. Test: tests/unit/test_time_for_currency.gd"
+      "note": "Godzina na Kredyt (sklep) i Długa Noc (karta): +value s piasku teraz, spłata później. Od 21.12.2026 bez kodu – dawna spłata wyrzucona; warunki spłaty do decyzji autora. Karta gra fallback_card"
     },
     {
       "id": "cond_stat_mod",

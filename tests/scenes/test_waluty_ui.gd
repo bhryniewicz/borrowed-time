@@ -1,7 +1,5 @@
 # Waluty 15.11 (Q-317, D255–D256): UI bez pełnej gry.
 # - CogBits.cost_row: chip waluty gałęzi (+ osobny chip dopłaty piasku), brak środków – liczba `alarm`,
-# - J4DemonBar: rząd Nadpłaty `PAY ×2` (kwota `overpay_*`, dostępność `can_overpay_*`),
-# - J4TributeBadge.debt_text: `DEBT ×1.5 · 2` / `DEBT ×1.5 · NOW` / brak długu.
 extends GutTest
 
 
@@ -25,28 +23,3 @@ func test_cost_row_currency_and_surcharge() -> void:
 	add_child_autofree(formula)
 	assert_eq((formula.get_child(0).find_children("*", "Label", true, false)[0] as Label).text, "0:40",
 		"tryb formula – cena w piasku bez plusa")
-
-
-func test_overpay_row() -> void:
-	var b := (load("res://scenes/ui/hud/j4f/demon_bar_j4.tscn") as PackedScene).instantiate() as J4DemonBar
-	b.v4 = true
-	add_child_autofree(b)
-	b.sync({"tribute": {"state": "demanded", "blood": 40, "souls": 25, "can_blood": true, "can_souls": true,
-		"overpay_blood": 80, "overpay_souls": 50, "can_overpay_blood": true, "can_overpay_souls": false,
-		"overpay_mult": 2.0, "overpay_sand_s": 10.0, "overpaid": 0, "overpay_limit": 6,
-		"left_s": 10.0, "total_s": 15.0, "deadline_s": 10.0}}, 0.0)
-	var ob := b.find_child("Overpay_blood", true, false) as Button
-	var os := b.find_child("Overpay_souls", true, false) as Button
-	assert_true(ob.is_visible_in_tree(), "żądanie – rząd PAY ×2")
-	assert_string_contains(ob.text, "80")
-	assert_string_contains(ob.text, "0:10")
-	assert_false(ob.disabled)
-	assert_true(os.disabled, "can_overpay_souls false – wyłączony")
-
-
-func test_debt_text() -> void:
-	assert_eq(J4TributeBadge.debt_text({"debt_left": 0, "debt_next_mult": 1.0}), "")
-	assert_string_contains(J4TributeBadge.debt_text({"debt_left": 2, "debt_next_mult": 1.5}), "1.5")
-	assert_string_contains(J4TributeBadge.debt_text({"debt_left": 2, "debt_next_mult": 1.5}), "2")
-	assert_ne(J4TributeBadge.debt_text({"debt_left": 0, "demanded": true, "debt_mult": 1.5}), "",
-		"żądanie z narzutem – DEBT ×1.5 · NOW")

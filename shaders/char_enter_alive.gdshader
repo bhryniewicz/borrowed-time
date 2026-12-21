@@ -1,4 +1,4 @@
-// „Żywa” ilustracja postaci (nakładka na CharArtStage, `--alive=1`): dwie warstwy mgły płynące w różnym tempie,
+// „Żywa” ilustracja postaci (nakładka na CharArtStage): dwie warstwy mgły płynące w różnym tempie,
 // żar / pył unoszący się w kolorze postaci i migotanie ognia (czerwienie / zielenie samej ilustracji).
 // Mieszanie z alfą przemnożoną: mgła zakrywa, żar i ogień dodają światło. `amount` – siła (0 podczas przejścia).
 shader_type canvas_item;
@@ -8,7 +8,6 @@ render_mode blend_premul_alpha;
 uniform sampler2D art_tex : filter_linear, repeat_disable;
 uniform float clock = 0.0;
 uniform float amount : hint_range(0.0, 1.0) = 0.0;
-uniform float dim : hint_range(0.0, 1.0) = 0.0;
 uniform vec4 mist : source_color = vec4(0.294, 0.29, 0.353, 1.0);
 uniform vec4 ember : source_color = vec4(0.937, 0.1, 0.1, 1.0);
 
@@ -32,7 +31,7 @@ void fragment() {
 	float n2 = e_fbm(p * vec2(2.7, 4.2) + vec2(-clock * 0.085, clock * 0.02) + 5.0);
 	float low = smoothstep(0.35, 1.0, uv.y);
 	float fog = smoothstep(0.42, 0.85, n1) * (0.1 + 0.32 * low) + smoothstep(0.45, 0.85, n2) * 0.26 * low;
-	fog *= amount * (1.0 - 0.7 * dim);
+	fog *= amount;
 	vec3 light = ember.rgb * (embers(uv, 7.0, 0.42, 1.0) * 0.8 + embers(uv, 12.0, 0.6, 17.0) * 0.5);
 	light *= smoothstep(0.02, 0.4, uv.y);
 	vec3 a = texture(art_tex, frame_uv(uv)).rgb;
@@ -40,5 +39,5 @@ void fragment() {
 	vec2 cell = floor(p * 5.0);
 	float fl = e_noise(vec2(clock * 5.0, e_hash(cell) * 60.0)) - 0.35;
 	light += a * smoothstep(0.08, 0.3, hot) * max(fl, 0.0) * 0.9;
-	COLOR = vec4(mist.rgb * 0.55 * fog + light * amount * (1.0 - dim), fog);
+	COLOR = vec4(mist.rgb * 0.55 * fog + light * amount, fog);
 }

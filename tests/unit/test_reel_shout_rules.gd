@@ -46,7 +46,7 @@ func _line(sym: String) -> Array:
 
 
 func test_config_in_data() -> void:
-	for k in ["streak_min", "tier4_streak", "tier4_grade", "tier4_payout_x", "seal_mult", "mult_max"]:
+	for k in ["streak_min", "tier4_streak", "tier4_grade", "tier4_payout_x", "mult_max"]:
 		assert_not_null(_cfg(k), "reels.shout.%s" % k)
 
 
@@ -63,11 +63,10 @@ func test_empty_spin_no_shout() -> void:
 	assert_eq(s, {"shout_tier": 0, "shout_mult": 0, "shout_mult_src": "", "shout_streak": false})
 
 
-func test_tier4_line_plus_seals() -> void:
-	var g := ["blood", "blood", "blood", "seal", "key", "seal", "soul", "seal", "skull"]
-	var s := _shout(g, 1)
-	assert_eq(s["shout_tier"], 4)
-	assert_eq(s["shout_mult"], int(_cfg("seal_mult")))
+## Decyzja autora 21.12.2026: Pieczecie obok trafionej linii nic nie zmieniaja.
+func test_seals_do_not_change_shout() -> void:
+	var seals := ["blood", "blood", "blood", "seal", "key", "seal", "soul", "seal", "skull"]
+	assert_eq(_shout(seals, 1), _shout(_line("blood"), 1))
 
 
 func test_tier4_streak_with_top_grade_line() -> void:
@@ -184,8 +183,6 @@ func test_streak_survives_save() -> void:
 
 func test_shout_mult_src() -> void:
 	assert_eq(_shout(_line("blood"), 1)["shout_mult_src"], "", "bez mnoznika")
-	var seals := ["blood", "blood", "blood", "seal", "key", "seal", "soul", "seal", "skull"]
-	assert_eq(_shout(seals, 1)["shout_mult_src"], ReelSystem.SHOUT_SRC_SEAL)
 	var need := int(_cfg("tier4_streak"))
 	var st := _shout(_line("hourglass"), need)
 	assert_eq(st["shout_mult_src"], ReelSystem.SHOUT_SRC_STREAK)
@@ -193,13 +190,6 @@ func test_shout_mult_src() -> void:
 	wins[0]["amount"] = roundi(float(ReelSystem.symbol_def("blood")["amount"]) * 5)
 	var pay := ReelSystem.shout_for(wins, ReelSystem.TIER_SMALL, false, 1)
 	assert_eq(pay["shout_mult_src"], ReelSystem.SHOUT_SRC_PAYOUT)
-	# wyzszy mnoznik wygrywa: seria mult_max ponad pieczecie (seal_mult)
-	var mx := int(_cfg("mult_max"))
-	if mx > int(_cfg("seal_mult")):
-		var both := ["hourglass", "hourglass", "hourglass", "seal", "key", "seal", "soul", "seal", "skull"]
-		var b := _shout(both, mx)
-		assert_eq(b["shout_mult"], mx)
-		assert_eq(b["shout_mult_src"], ReelSystem.SHOUT_SRC_STREAK)
 	# pole w zdarzeniu i snapshocie
 	EventBus.reels_spun.connect(_on_event)
 	DB.balance.override("reels.symbols", WIN_SYMS)

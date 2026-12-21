@@ -5,10 +5,10 @@
 # Fala: wave_size co wave_interval_s × wave_interval_mult (staty), licznik w Run.life_time_ticks (stoi w pauzie);
 # licznik fali leci zawsze (pasek nie stoi przy pelnych pierscieniach – D204).
 # Na poczatku ticku: postep zycia (VictimSystem.update_progress) -> przeliczenie wyceny -> victims_revalued.
-# M7 – Tlum (crowd, Krew) i Sito (sieve, Dusze) 0–4 z data/chute_upgrades.json (DB.chute_level): pierscienie
+# M7 – Tlum (crowd, Krew) 0–4 z data/chute_upgrades.json (DB.chute_level; Sito usuniete 21.12.2026): pierscienie
 # = stat rings_start + (rings Tlumu − chute.rings), fala = stat wave_size + (wave Tlumu − chute.wave_size),
-# interwal = (stat wave_interval_s + (interval_s Tlumu − baza) + (interval_s Sita − baza)) × wave_interval_mult
-# (ROBOCZE, kamien M7 §7.6; nowy interwal od nastepnej fali), wycena × value_mult obu (VictimSystem). Zakup ->
+# interwal = (stat wave_interval_s + (interval_s Tlumu − baza)) × wave_interval_mult
+# (ROBOCZE, kamien M7 §7.6; nowy interwal od nastepnej fali), wycena × value_mult Tlumu (VictimSystem). Zakup ->
 # nowy (pusty do nastepnej fali – D204) pierscien od razu, przeliczenie wyceny czekajacych (plakietka = wyplata,
 # F9), chute_upgraded.
 # M10 (drzewko Maszyny): RINGS (stat rings_start) od razu – sync_rings() po zakupie wezla (pusty pierscien; Q49 –
@@ -27,10 +27,9 @@ var lost_total: int = 0
 var waves: int = 0
 var victims: VictimSystem
 var effects: EffectSystem
-## M7: poziomy Tlumu i Sita (0 = baza).
+## M7: poziom Tlumu (0 = baza).
 var crowd_level: int = 0
-var sieve_level: int = 0
-## Q-135: why_disabled przy ostatnim poziomie Tlumu/Sita.
+## Q-135: why_disabled przy ostatnim poziomie Tlumu.
 const WHY_MAX: StringName = &"max"
 ## Z5 (feedback 14.11.2026): strumien Rng szansy +1 skazanca w fali.
 const STREAM_CHUTE: StringName = &"chute"
@@ -54,9 +53,7 @@ func dispose() -> void:
 ## Start zycia: pierscienie wg rings_start, start_count ofiar od razu (O1), licznik fali od pelnego interwalu.
 func start_life() -> void:
 	crowd_level = 0
-	sieve_level = 0
 	victims.crowd_level = 0
-	victims.sieve_level = 0
 	rings.clear()
 	rings.resize(rings_count())
 	waves = 0
@@ -84,10 +81,9 @@ func interval_ticks() -> int:
 func interval_s() -> float:
 	var base := float(DB.balance.get_value("chute.wave_interval_s", 0.0))
 	var s := effects.stat(&"wave_interval_s")
-	for pair: Array in [[&"crowd", crowd_level], [&"sieve", sieve_level]]:
-		var lv := DB.chute_level(pair[0], pair[1])
-		if lv.has("interval_s"):
-			s += float(lv["interval_s"]) - base
+	var lv := DB.chute_level(&"crowd", crowd_level)
+	if lv.has("interval_s"):
+		s += float(lv["interval_s"]) - base
 	return maxf(0.0, s) * effects.stat(&"wave_interval_mult")
 
 
@@ -118,10 +114,10 @@ func rings_count() -> int:
 	return maxi(0, int(effects.stat(&"rings_start")) + add)
 
 
-# --- Tlum i Sito (M7) -------------------------------------------------------------------------------------------
+# --- Tlum (M7) --------------------------------------------------------------------------------------------------
 
 func level_of(path: StringName) -> int:
-	return crowd_level if path == &"crowd" else sieve_level
+	return crowd_level if path == &"crowd" else 0
 
 
 ## Nastepny poziom ({} = max) z chute_upgrades.json.
@@ -140,8 +136,8 @@ func can_upgrade(path: StringName) -> Dictionary:
 	return {"ok": true, "why": &""}
 
 
-## Zakup poziomu z zaplata (testy, debug; sprawdz can_upgrade wczesniej). W grze – tylko Lada (Z08, D220): pozycje
-## crowd / sieve (efekt chute_upgrade -> apply_level, cena price.mode chute_level).
+## Zakup poziomu z zaplata (testy, debug; sprawdz can_upgrade wczesniej). W grze – tylko Lada (Z08, D220): pozycja
+## crowd (efekt chute_upgrade -> apply_level, cena price.mode chute_level).
 func upgrade(path: StringName) -> Dictionary:
 	var nx := next_level(path)
 	var cur := StringName(str(nx.get("currency", "blood")))
@@ -156,12 +152,8 @@ func apply_level(path: StringName, source: StringName) -> Dictionary:
 	var nx := next_level(path)
 	var cur := StringName(str(nx.get("currency", "blood")))
 	var cost := int(nx.get("cost", 0))
-	if path == &"crowd":
-		crowd_level += 1
-	else:
-		sieve_level += 1
+	crowd_level += 1
 	victims.crowd_level = crowd_level
-	victims.sieve_level = sieve_level
 	var want := rings_count()
 	while rings.size() < want:
 		rings.append(null)
@@ -171,7 +163,7 @@ func apply_level(path: StringName, source: StringName) -> Dictionary:
 		"path": String(path), "level": level_of(path), "cost": cost, "currency": String(cur), "rings": rings.size(),
 		"wave_size": wave_size(), "interval_s": DB.balance.ticks_to_s(interval_ticks()),
 		"value_mult": victims.chute_value_mult(), "rare_pct": victims.rare_share() * VictimSystem.PCT,
-		"light_pct": victims.light_pct(), "crowd_level": crowd_level, "sieve_level": sieve_level,
+		"crowd_level": crowd_level,
 	}
 	EventBus.emit(&"chute_upgraded", p)
 	return p
@@ -320,10 +312,9 @@ func to_json() -> Dictionary:
 		"dragnet_every": int(effects.stat(&"wave_size_every_nth")), "next_wave_size": wave_size_for(waves + 1),
 		"wave_extra_pct": wave_extra_pct() * VictimSystem.PCT,
 		"wave_lead": wave_lead().map(func(w: StringName) -> String: return String(w)),
-		"crowd_level": crowd_level, "sieve_level": sieve_level, "crowd_max": DB.chute_max_level(&"crowd"),
-		"sieve_max": DB.chute_max_level(&"sieve"), "crowd_next": next_level(&"crowd"),
-		"sieve_next": next_level(&"sieve"), "value_mult": victims.chute_value_mult(),
-		"rare_pct": victims.rare_share() * VictimSystem.PCT, "light_pct": victims.light_pct(),
+		"crowd_level": crowd_level, "crowd_max": DB.chute_max_level(&"crowd"), "crowd_next": next_level(&"crowd"),
+		"value_mult": victims.chute_value_mult(),
+		"rare_pct": victims.rare_share() * VictimSystem.PCT,
 		"marked_pct": victims.marked_chance() * VictimSystem.PCT, "marked_since": victims.marked_since,
 		"shares": shares,
 		"summons": summons.map(func(x: Dictionary) -> Dictionary:

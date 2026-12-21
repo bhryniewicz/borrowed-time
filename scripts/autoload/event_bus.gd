@@ -97,7 +97,7 @@ signal trough_picked(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal trough_deepened(payload: Dictionary)
 ## Automat 3×3 (ReelSystem.spin, akcja pull_lever; po pobraniu kosztu, przed wyplata): {grid: [9 id], lines: [indeksy
-## reels.lines placacych], spin_n, wins: [{line (-1 scatter), sym, cells, res blood|souls|sand|bonus, amount,
+## reels.lines placacych], spin_n, wins: [{line, sym, cells, res blood|souls|sand|survivor, amount,
 ## grade 1–3 (poziom okrzyku nad maszyna: reels.symbols[].grade), wild_cells: [pola z wildem w tej wygranej; sym =
 ## symbol, jako ktory liczy sie linia – ReelWild, reels.wild]}], wild_cells (wszystkie pola wildow w wygranych),
 ## total: {blood, souls, sand (s)}, tier 0–3,
@@ -106,7 +106,7 @@ signal trough_deepened(payload: Dictionary)
 ## z automatu czekajacy na wybor po tym spinie – linia res "survivor", amount = liczba), survivor_routed: [miejsce
 ## choir|alembic|threshold] (Ocaleni skierowani domyslna trasa, gdy zadna z 3 opcji nie byla dostepna), trigger_sym,
 ## streak, okrzyk: shout_tier 0–4, shout_mult (×N, 0 = brak), shout_mult_src ("streak" seria | "payout" wyplata linii
-## >= tier4_payout_x × baza | "seal" linia + pieczecie; "" gdy mult 0), shout_streak; respin: respin, respin_reel,
+## >= tier4_payout_x × baza; "" gdy mult 0), shout_streak; respin: respin, respin_reel,
 ## full_total, class_power}. Przy bonus_triggered / survivor_pending > 0 pauza logiki (Hourglass.PAUSE_REELS_BONUS /
 ## PAUSE_REELS_SURVIVOR, pause_changed) jest juz wlozona, gdy przychodzi to zdarzenie.
 @warning_ignore("unused_signal")
@@ -174,6 +174,9 @@ signal crystal_destroyed(payload: Dictionary)
 signal counter_bought(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal counter_restocked(payload: Dictionary)
+## Platny reset sklepu (21.12.2026) {currency, price, resets, offer, life_time_s}.
+@warning_ignore("unused_signal")
+signal counter_reset(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal boost_started(payload: Dictionary)
 @warning_ignore("unused_signal")
@@ -258,7 +261,7 @@ signal helper_dismissed(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal helper_carried(payload: Dictionary)
 
-# M7 – Trofea, Haki, Piec, rzadcy, Naznaczeni, Lata (licznik), Tlum i Sito (API.md §3)
+# M7 – Trofea, Haki, Piec, rzadcy, Naznaczeni, Lata (licznik), Tlum (API.md §3)
 @warning_ignore("unused_signal")
 signal trophy_added(payload: Dictionary)
 @warning_ignore("unused_signal")
@@ -283,18 +286,6 @@ signal years_stream_started(payload: Dictionary)
 signal years_stream_ended(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal chute_upgraded(payload: Dictionary)
-## Z24 (D225): Danina demona – zapowiedz, zadanie, zaplata, brak zaplaty.
-@warning_ignore("unused_signal")
-signal tribute_announced(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal tribute_demanded(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal tribute_paid(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal tribute_missed(payload: Dictionary)
-## D256: dlug na kolejne Daniny (Godzina na Kredyt, Dluga Noc) – {source, count, mult, debt, debt_left}.
-@warning_ignore("unused_signal")
-signal tribute_debt_added(payload: Dictionary)
 ## Z08 (D207): nowy pierscien wykuty w Ladzie (Tlum) – efekt wbicia w sciane z iskrami (Grafik/Animator).
 @warning_ignore("unused_signal")
 signal ring_forged(payload: Dictionary)
@@ -398,9 +389,6 @@ signal cycle_doubled(payload: Dictionary)
 ## Feedback 14.11.2026: +1 miejsce posadzki z Lady {slots_total, source, bought, max, life_time_s}.
 @warning_ignore("unused_signal")
 signal floor_slot_added(payload: Dictionary)
-## Feedback 14.11.2026: HARTOWANIE Maszyny {machine, def, family, level, speed, source}.
-@warning_ignore("unused_signal")
-signal machine_tempered(payload: Dictionary)
 ## Feedback 14.11.2026 (Z9): Dusze za smierc w Probie {machine, def, victim, souls, pct, value_souls}.
 @warning_ignore("unused_signal")
 signal trial_death_souls(payload: Dictionary)

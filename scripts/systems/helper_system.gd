@@ -1,9 +1,10 @@
 # Pomocnicy (M6 – P4–P7, D16, D22, Z5, Z6): Kat (executioner) i Spowiednik (confessor), HelperDef w data/helpers/.
-# Zrodla: rekrutacja Ocalonego (helpers.recruit_cost_s × stat recruit_cost_mult piasku), najem na Ladzie (efekt
-# hire_helper z CounterSystem), perk (Pact of the Flock – start_with_helper), One Stays (Meta.carried_helper).
+# Zrodla: rekrutacja Ocalonego (helpers.recruit_cost_s × stat recruit_cost_mult piasku), wezel drzewka Maszyny (efekt
+# hire_helper; najem na Ladzie usuniety 21.12.2026), perk (Pact of the Flock – start_with_helper), One Stays
+# (Meta.carried_helper).
 # Miejsca (feedback 14.11.2026 – decyzja autora): pomocnicy BEZ limitu miejsc – helpers.slots_block false (stat
-# helper_slots_start zostaje w rejestrze, blokuje tylko przy slots_block true). Hamulec: cena najmu
-# (counter.hire_cost × hire_growth^n) + utrzymanie; najem/rekrutacja klasy wymaga wolnej Maszyny jej rodziny
+# helper_slots_start zostaje w rejestrze, blokuje tylko przy slots_block true). Hamulec:
+# utrzymanie; rekrutacja klasy wymaga wolnej Maszyny jej rodziny
 # (helpers.require_free_machine – wolnych pasujacych Maszyn wiecej niz nieprzypisanych pomocnikow tej klasy), inaczej
 # why no_free_machine. Zrodla bez wyboru (Pakt, postac, One Stays, wezel drzewka – Z2) nie blokuja: pomocnik czeka
 # nieprzypisany. Z11: hire_free_first – pierwsze N najmow/rekrutacji w zyciu za 0 (free_hires_used).
@@ -140,7 +141,7 @@ func free_hires_left() -> int:
 	return maxi(0, int(effects.stat(&"hire_free_first")) - free_hires_used)
 
 
-## Z11: zuzywa darmowy najem (wolane przy najmie z Lady za 0 i rekrutacji).
+## Z11: zuzywa darmowy najem (wolane przy rekrutacji).
 func use_free_hire() -> void:
 	free_hires_used += 1
 
@@ -208,8 +209,8 @@ func recruit(survivor_id: int, from_choir: bool, cls: StringName, machine: int =
 	return {"helper": h.id, "survivor": s.id if s != null else -1, "cost_s": cost, "machine": h.machine}
 
 
-## Najem z Lady (efekt hire_helper – CounterSystem zaplacil i sprawdzil can_add_class) albo z wezla drzewka (Z2 –
-## bez ceny; pomocnik moze czekac nieprzypisany). false = nieznana klasa / limit miejsc (slots_block).
+## Pomocnik z wezla drzewka Maszyny (efekt hire_helper, Z2 – bez ceny; pomocnik moze czekac nieprzypisany).
+## false = nieznana klasa / limit miejsc (slots_block).
 func hire(cls: StringName, price: int = 0, currency: StringName = &"", machine: int = -1) -> bool:
 	if not can_add() or def_of(cls) == null:
 		return false
@@ -591,19 +592,16 @@ func helper_json(h: HelperInst) -> Dictionary:
 
 ## Snapshot run.helpers (API.md §4.1 M6).
 func to_json() -> Dictionary:
-	var hire := {}
 	var classes := {}
 	for cls in CLASSES:
 		var def := def_of(cls)
-		hire[String(cls)] = Run.counter.price(def.hire_item) if def != null and Run.counter != null else -1
 		if def != null:
 			classes[String(cls)] = {
 				"families": def.families.map(func(f: StringName) -> String: return String(f)),
-				"hire_item": String(def.hire_item),
 			}
 	return {
 		"list": list.map(func(h: HelperInst) -> Dictionary: return helper_json(h)), "count": list.size(),
-		"slots": slots(), "recruit_cost_s": recruit_cost_s(), "hire": hire, "hires": hires, "classes": classes,
+		"slots": slots(), "recruit_cost_s": recruit_cost_s(), "hires": hires, "classes": classes,
 	}
 
 

@@ -2,9 +2,9 @@
 # przykładowymi (jak payload `life_settled`), bez rozgrywki. Bez zapisu Meta i ustawień.
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/life_summary_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 40 -- \
-#   [--locale=pl] [--motion=reduced] [--rows=N] [--reason=sand_out|game_won|body_gone|abandoned] [--intro=1] \
-#   [--done=1] [--quit=<s>]
-#   --rows – ile wierszy źródeł (1..6, domyślnie 6); --intro=1 – z animacją śmierci i płonącym Stołem
+#   [--locale=pl] [--motion=reduced] [--rows=N] [--reason=sand_out|game_won|body_gone|abandoned] \
+#   [--won=1] [--done=1] [--quit=<s>]
+#   --rows – ile wierszy źródeł (1..6, domyślnie 6); --won=1 – po wygranej (pieczątka)
 #   --done=1 – od razu gotowy ekran; --quit – wyjście po s sekundach
 extends Node
 
@@ -22,8 +22,8 @@ const ROWS := [
 func _ready() -> void:
 	var n := ROWS.size()
 	var reason := "sand_out"
-	var intro := false
 	var done := false
+	var won := false
 	var quit_s := 0.0
 	for a in OS.get_cmdline_user_args():
 		var v := a.get_slice("=", 1)
@@ -35,8 +35,9 @@ func _ready() -> void:
 			n = clampi(int(v), 1, ROWS.size())
 		elif a.begins_with("--reason="):
 			reason = v
-		elif a == "--intro=1":
-			intro = true
+		elif a == "--won=1":
+			won = true
+			reason = "game_won"
 		elif a == "--done=1":
 			done = true
 		elif a.begins_with("--quit="):
@@ -51,8 +52,7 @@ func _ready() -> void:
 	var before := 34
 	Meta.scars = before + total
 	var s := SCREEN.instantiate() as LifeSummaryScreen
-	s.play_intro = intro
-	s.setup({"life": 12, "reason": reason, "new_best": true, "time_s": 872.0, "demon_key": "DEMON_DEATH_4",
+	s.setup({"life": 12, "reason": reason, "won": won, "new_best": true, "time_s": 872.0, "demon_key": "DEMON_DEATH_4",
 		"scar_rows": rows, "scars_total": total, "scars_before": before, "scars_after": before + total,
 		"kills": 128, "spared": 46, "survivors": 7, "machines_built": 5})
 	add_child(s)

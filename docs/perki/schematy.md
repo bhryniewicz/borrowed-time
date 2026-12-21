@@ -55,11 +55,8 @@ Zaokrąglenie do 5 (`resolve.round_to`). Cheaper Ink (−15% walut) i `build_cos
 | id | efekt | status |
 | --- | --- | --- |
 | `chalk_outline` (I, D17b) | budowa Maszyny −10% piasku (`build_sand_mult` 0.9) | implemented (M3) |
-| `torn_corner` (II) | cel tier II rodziny z `Meta.last_life_top_family` zaczyna od 10/30 (`schematic_goal_tier2_progress_add` +10; liczy się też do tier III) | **implemented (M5)** |
-| `remembered_drawing` (III) | oba cele tier II wybranej rodziny spełnione od startu (`schematic_goal_met`; wybór `choose_perk_option`, domyślnie rodzina Maszyny startowej) | **implemented (M5)** |
-| `cheaper_ink` (IV) | waluty schematów −15% (`schematic_cost_currency_mult` 0.85) | **implemented (M5)** |
 
-M8: opisy perków dostaną `desc_args` (Torn Corner „10/30”, Cheaper Ink „15%” – dziś cyfry na sztywno, poza zakresem `desc_warnings` M5).
+21.12: `torn_corner`, `remembered_drawing`, `cheaper_ink` usunięte razem z celami i zakupem schematów (§3, §4 i `OFFER_SAY_*` to już historia).
 
 ## 6. Oferta demona – kwestie
 

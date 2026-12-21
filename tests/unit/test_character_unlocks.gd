@@ -19,8 +19,8 @@ func after_each() -> void:
 
 
 ## Jedno zycie bez gry: start + (opcjonalnie) ustawienie licznikow zycia + rozliczenie.
-func _life(setup: Callable = Callable()) -> Dictionary:
-	GameAPI.start_life({"seed": 3})
+func _life(setup: Callable = Callable(), character: String = "condemned") -> Dictionary:
+	GameAPI.start_life({"seed": 3, "character": character})
 	if setup.is_valid():
 		setup.call()
 	return GameAPI.end_life(&"test")
@@ -33,28 +33,48 @@ func test_fresh_account_only_condemned() -> void:
 		assert_eq(bool(c["unlocked"]), c["id"] == "condemned", c["id"])
 
 
-func test_butcher_after_2_lives() -> void:
+## Decyzja autora 21.12.2026: jedno zycie poprzednia postacia odblokowuje nastepna (cala kolejka).
+func test_chain_one_life_with_previous() -> void:
 	var rec := EventRecorder.new(["character_unlocked"])
-	var s1 := _life()
-	assert_eq(s1["unlocks"], [])
-	assert_false(Meta.characters_unlocked.has(&"butcher"))
-	var s2 := _life()
+	var order: Array[String] = ["condemned", "butcher", "penitent", "gambler", "clockmaker"]
+	for i in order.size() - 1:
+		var s := _life(Callable(), order[i])
+		assert_eq(s["unlocks"], [order[i + 1]], "zycie: %s" % order[i])
 	rec.stop()
-	assert_eq(s2["unlocks"], ["butcher"])
-	assert_true(Meta.characters_unlocked.has(&"butcher"))
-	assert_eq(rec.events.size(), 1)
-	var p: Dictionary = rec.events[0]["p"]
-	assert_eq(p["character"], "butcher")
-	assert_eq(p["goals"], [{"kind": "lives_played", "current": 2.0, "target": 2.0, "met": true}], "GOALS MET ✓ 2 LIVES")
+	assert_eq(rec.events.size(), 4)
+	assert_eq(rec.events[0]["p"]["goals"],
+		[{"kind": "lives_as", "current": 1.0, "target": 1.0, "met": true, "character": "condemned"}])
 	assert_true(CharacterSystem.select_needed())
 
 
-func test_penitent_5_recruited_cumulative() -> void:
+func test_lives_with_other_character_do_not_count() -> void:
+	_life()
+	_life()
+	assert_eq(Meta.characters_unlocked, [&"condemned", &"butcher"] as Array[StringName])
+	DB.balance.override("characters.unlock.prev_character_lives", 2)
+	assert_eq(_life(Callable(), "butcher")["unlocks"], [], "--override progu dociera")
+	assert_eq(_life(Callable(), "butcher")["unlocks"], ["penitent"])
+
+
+## Podpowiedz zablokowanej postaci (tooltip) i brak wyboru.
+func test_locked_hint_and_not_selectable() -> void:
+	var by_id := {}
+	for c: Dictionary in CharacterSystem.to_json():
+		by_id[c["id"]] = c
+	assert_eq(by_id["condemned"]["unlock_hint"], {})
+	assert_eq(by_id["penitent"]["unlock_hint"],
+		{"key": "CHAR_UNLOCK_LIVES_AS", "args": {"n": 1}, "name_args": {"name": "CHAR_BUTCHER_NAME"}})
+	_life()
+	GameAPI.decide({"id": "continue_unlock"})
+	var r := GameAPI.decide({"id": "begin_life", "params": {"character": "gambler"}})
+	assert_false(bool(r["ok"]), "zablokowanej nie da sie wybrac")
+	assert_false(Run.is_alive)
+
+
+func test_recruited_total_cumulative() -> void:
 	_life(func() -> void: Run.helpers.recruits = 3)
-	assert_false(Meta.characters_unlocked.has(&"penitent"))
-	assert_eq(int(Meta.character_goals["recruited_total"]), 3)
 	_life(func() -> void: Run.helpers.recruits = 2)
-	assert_true(Meta.characters_unlocked.has(&"penitent"), "5 rekrutacji lacznie przez 2 zycia")
+	assert_eq(int(Meta.character_goals["recruited_total"]), 5, "licznik laczny zostaje")
 
 
 func test_hire_does_not_count() -> void:
@@ -62,79 +82,18 @@ func test_hire_does_not_count() -> void:
 	assert_eq(int(Meta.character_goals.get("recruited_total", 0)), 0, "najem nie liczy sie jako nawrocony")
 
 
-func test_gambler_any_lives_or_8min() -> void:
-	Meta.lives_played = 3
-	var s := _life()
-	assert_true((s["unlocks"] as Array).has("gambler"), "po 4 zyciach")
-	Meta.reset()
-	var t := _life(func() -> void: Run.life_time_ticks = DB.balance.s_to_ticks(480.0))
-	assert_true((t["unlocks"] as Array).has("gambler"), "8:00 w jednym zyciu (ANY ONE OF)")
-	Meta.reset()
-	var u := _life(func() -> void: Run.life_time_ticks = DB.balance.s_to_ticks(479.0))
-	assert_false((u["unlocks"] as Array).has("gambler"))
-	var prog := CharacterSystem.progress(&"gambler")
-	assert_eq(prog.size(), 2)
-	assert_eq(prog[1]["kind"], "best_life_s")
-	assert_almost_eq(float(prog[1]["current"]), 479.0, 0.001)
-	assert_almost_eq(float(prog[1]["target"]), 480.0, 0.001)
-
-
-func test_clockmaker_25_years() -> void:
-	_life(func() -> void: Run.years_peak = 24.0)
-	assert_false(Meta.characters_unlocked.has(&"clockmaker"))
-	_life(func() -> void: Run.years_peak = 25.0)
-	assert_true(Meta.characters_unlocked.has(&"clockmaker"), "25 Lat w jednym zyciu (years_peak)")
-
-
-## P-074 A (D83): Pokutnik 5 rekrutacji LUB 6 zyc (any).
-func test_penitent_any_6_lives() -> void:
-	Meta.lives_played = int(DB.balance.get_value("characters.unlock.penitent_lives", 0)) - 2
-	var s := _life()
-	assert_false((s["unlocks"] as Array).has("penitent"), "5 zyc, 0 rekrutacji")
-	var t := _life()
-	assert_true((t["unlocks"] as Array).has("penitent"), "po 6 zyciach bez rekrutacji")
-	var prog := CharacterSystem.progress(&"penitent")
-	assert_eq(prog.map(func(r: Dictionary) -> String: return str(r["kind"])), ["recruited_total", "lives_played"])
-	assert_almost_eq(float(prog[1]["target"]), 6.0, 0.001)
-	assert_eq(CharacterSystem.def_of(&"penitent").mode(), "any")
-
-
-## P-074 A (D83): Zegarmistrz 25 Lat LUB 12 zyc (any); --override progu dociera.
-func test_clockmaker_any_12_lives() -> void:
-	Meta.lives_played = 10
-	var s := _life()
-	assert_false((s["unlocks"] as Array).has("clockmaker"), "11 zyc")
-	var t := _life()
-	assert_true((t["unlocks"] as Array).has("clockmaker"), "po 12 zyciach bez 25 Lat")
-	var cj := CharacterSystem.character_json(CharacterSystem.def_of(&"clockmaker"))
-	assert_eq(cj["mode"], "any")
-	assert_eq((cj["goals"] as Array).size(), 2, "ANY ONE OF: 2 wiersze")
-	assert_eq(cj["goals"][1]["kind"], "lives_played")
-	assert_almost_eq(float(cj["goals"][1]["target"]), 12.0, 0.001)
-	Meta.reset()
-	DB.balance.override("characters.unlock.clockmaker_lives", 3)
-	_life()
-	_life()
-	var u := _life()
-	assert_true((u["unlocks"] as Array).has("clockmaker"), "--override characters.unlock.clockmaker_lives")
-
-
 func test_unlock_only_on_settle() -> void:
 	GameAPI.start_life({"seed": 3})
-	Run.years_peak = 30.0
-	Run.life_time_ticks = DB.balance.s_to_ticks(600.0)
 	GameAPI.advance(20)
-	assert_false(Meta.characters_unlocked.has(&"clockmaker"), "cel spelniony w trakcie zycia nie odblokowuje")
-	assert_false(Meta.characters_unlocked.has(&"gambler"))
+	assert_false(Meta.characters_unlocked.has(&"butcher"), "w trakcie zycia nie odblokowuje")
 	GameAPI.end_life(&"test")
-	assert_true(Meta.characters_unlocked.has(&"clockmaker"))
-	assert_true(Meta.characters_unlocked.has(&"gambler"))
+	assert_true(Meta.characters_unlocked.has(&"butcher"))
 
 
 func test_multiple_unlocks_queue() -> void:
-	Meta.lives_played = 1
+	Meta.character_goals["lives_by_character"] = {"gambler": 1}
 	var opened := EventRecorder.new(["screen_opened", "screen_closed"])
-	var s := _life(func() -> void: Run.years_peak = 25.0)
+	var s := _life()
 	assert_eq(s["unlocks"], ["butcher", "clockmaker"], "kolejnosc ekranu wyboru")
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_UNLOCK)
 	var ids := GameAPI.available_actions().filter(func(a: Dictionary) -> bool: return a["kind"] == GameAPI.KIND_META) \
@@ -177,9 +136,8 @@ func test_old_save_defaults_condemned() -> void:
 	assert_eq(Meta.pact_circle, 0)
 	assert_eq(int(Meta.to_dict()["schema"]), 6)
 	assert_eq(Meta.lives_played, 7)
-	# Odblokowania liczy dopiero nastepne rozliczenie (7 zyc -> Rzeznik i Hazardzista).
 	var s := _life()
-	assert_eq(s["unlocks"], ["butcher", "penitent", "gambler"], "P-074: 8 zyc >= 6 – Pokutnik tez")
+	assert_eq(s["unlocks"], ["butcher"], "nastepne rozliczenie")
 
 
 func test_restart_keeps_unlocks_and_last_character() -> void:

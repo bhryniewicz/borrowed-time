@@ -6,12 +6,13 @@
 # Stany (tylko Pal): zwykły – obrys `void` 2, cień `ink`; najechany – obrys `bone-shade`, kamień uniesiony o
 # HOVER_LIFT, jaśniejszy; wybrany – kamień pełnej jasności, obrys `bone` 3, uniesiony o SEL_LIFT, pod nim belka
 # `bone`. „Ogranicz ruch” – bez unoszenia (tylko obrys i belka). Nic nie liczy.
-# `press_fx` (wejścia postaci a / b / c, CharEnterFx) – wybrany kamień najpierw wciska się w posadzkę (PRESS_DY),
+# `press_fx` (wejście postaci, CharEnterFx) – wybrany kamień najpierw wciska się w posadzkę (PRESS_DY),
 # potem odskakuje w górę do SEL_LIFT.
 class_name CharStoneRow
 extends Control
 
 signal picked(index: int)
+signal hovered(index: int)  # -1 – kursor zszedł z kamienia
 
 const STONE := Vector2(104, 132)
 const GAP := 24
@@ -33,11 +34,11 @@ const DIM_IDLE := 0.42  # przyciemnienie kamienia (lerp bieli do `void-deep`): z
 const DIM_HOVER := 0.22
 const DIM_LOCKED := 0.86
 const GLYPH_IDLE := 0.78  # jasność glifu niewybranego kamienia
+const GLYPH_PREFIX := "char_glyph_"
 const UNKNOWN_ID := &"char_glyph_unknown"
 
-## Przedrostek id glifu (`<prefix><id>`) i glif zablokowanego kamienia – ekran wyboru poziomu podaje własne.
-var glyph_prefix := "char_glyph_"
-var locked_glyph: StringName = UNKNOWN_ID
+## `false` – zablokowany kamień nie wygląda na klikalny (strzałka kursora, bez unoszenia).
+var locked_pickable := true
 
 var press_fx := false
 
@@ -81,7 +82,7 @@ func set_items(items: Array, selected: int) -> void:
 		var t := Control.new()
 		t.name = "Stone_%s" % str((items[i] as Dictionary).get("id", i))
 		t.mouse_filter = Control.MOUSE_FILTER_STOP
-		t.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		t.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if _pickable(i) else Control.CURSOR_ARROW
 		t.position = Vector2(i * (STONE.x + OUTLINE * 2.0 + GAP), 0)
 		t.size = Vector2(STONE.x + OUTLINE * 2.0 + SHADOW.x, row_height())
 		t.draw.connect(_draw_tile.bind(t, i))
@@ -90,6 +91,10 @@ func set_items(items: Array, selected: int) -> void:
 		t.gui_input.connect(_on_input.bind(i))
 		add_child(t)
 		_tiles.append(t)
+
+
+func _pickable(i: int) -> bool:
+	return locked_pickable or bool((_items[i] as Dictionary).get("unlocked", false))
 
 
 func select(i: int) -> void:
@@ -122,6 +127,7 @@ func tiles() -> Array[Control]:
 func _set_hover(i: int) -> void:
 	_hover = i
 	_redraw()
+	hovered.emit(i)
 
 
 func _on_exit(i: int) -> void:
@@ -156,7 +162,7 @@ func _draw_tile(t: Control, i: int) -> void:
 	var hov := i == _hover and not sel
 	var lift := 0.0
 	if not Settings.reduce_motion:
-		lift = _lift if sel else (HOVER_LIFT if hov else 0.0)
+		lift = _lift if sel else (HOVER_LIFT if hov and _pickable(i) else 0.0)
 	var outer := Rect2(Vector2(0, SEL_LIFT - lift), STONE + Vector2.ONE * OUTLINE * 2.0)
 	# cień na posadzce zostaje w miejscu spoczynku – uniesiony kamień „odrywa się” od cienia
 	var rest := Rect2(Vector2(0, SEL_LIFT), outer.size)
@@ -179,7 +185,7 @@ func _draw_tile(t: Control, i: int) -> void:
 		t.draw_polygon(pts, PackedColorArray([tint]), uvs, _stone)
 	else:
 		t.draw_colored_polygon(pts, Pal.PANEL * tint)
-	var gid := StringName(glyph_prefix + str(it.get("id", ""))) if unlocked else locked_glyph
+	var gid := StringName(GLYPH_PREFIX + str(it.get("id", ""))) if unlocked else UNKNOWN_ID
 	if UiAssets.has(gid):
 		var tex := UiAssets.texture(gid, Vector2i(int(GLYPH), int(GLYPH)))
 		var gsz := Vector2(GLYPH, GLYPH)

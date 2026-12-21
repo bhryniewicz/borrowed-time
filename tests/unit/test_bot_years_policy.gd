@@ -40,15 +40,6 @@ func test_greedy_defaults_spend_years() -> void:
 	assert_true(bool(pol.get("key_year", false)))
 
 
-func test_break_ids() -> void:
-	Run.years_sys._wear(YearsSystem.shackle(&"heavy_sand"))
-	Run.years = 50.0
-	_set_years({"break_ids": ["heavy_sand"]})
-	bot.years_step()
-	assert_false(Run.years_sys.shackles.has(&"heavy_sand"), "Zerwanie po id")
-	assert_lt(Run.years, 50.0)
-
-
 func test_key_year_only_when_no_economy_target() -> void:
 	Run.add_keys(1, &"test")
 	bot.set(&"params", {"years": {"key_year": true}, "economy": {"keys": ["workshop"]}})

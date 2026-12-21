@@ -17,6 +17,7 @@ func before_each() -> void:
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
+	Meta.characters_unlocked = [&"condemned", &"butcher"] as Array[StringName]  # bez planszy odblokowania po 1. zyciu
 	# Start zycia bez kwestii fali/podlogi/roku (licza czas takze w pauzie okna INTRO – T2).
 	for f: String in ["FIRST_WAVE", "FULL_FLOOR", "FIRST_YEARS"]:
 		Meta.tutorial_flags[f] = true

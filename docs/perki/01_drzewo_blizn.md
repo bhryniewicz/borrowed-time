@@ -1,4 +1,4 @@
-# Drzewo Blizn – 35 perków globalnych (34 + Ash Hourglass, D256 T7) (na zawsze, za Blizny; po D2/D17 **4 węzły do wypełnienia – projektant perków zapisuje od razu do danych, D17b**)
+# Drzewo Blizn – 32 perki globalne (35 minus 3 po schematach, 21.12) (na zawsze, za Blizny; po D2/D17 **4 węzły do wypełnienia – projektant perków zapisuje od razu do danych, D17b**)
 
 > Kanon: `../DECYZJE.md` 2.10 (B1–B6), sekcja 3 (zamienniki), 2.16 (D1, D2, D6, D13, D13b, D17, D17b, D18, D19, D20). Źródło treści: `../zrodla/Perki_Drzewo_Blizn.md` (27.10, decyzje 25–27 z 28.10). **Efekty poniżej są przemapowane na aktualne mechaniki** (Zsyp zamiast kolejki, Chór zamiast Celi, Próby bez zakładów, rekrutacja zamiast Nawrócenia, Zaplecze zamiast Warsztatu-schematu). Treść perków robocza (Perki dec. 6, 22). Zasady składania efektów i rejestr statów: `00_zasady_projektowania_perkow.md`.
 
@@ -23,7 +23,7 @@ Krąg gałęzi (sąsiedztwo, zgodnie z ruchem wskazówek od góry): **Klepsydra 
 
 ---
 
-## 2. Katalog – 24 perki w gałęziach
+## 2. Katalog – perki w gałęziach (21)
 
 Kolumny: Poz. (I–IV; III = mocny, ośmiokąt), nazwa EN (w grze), efekt (po przemapowaniu), cena bazowa w Bliznach, stat z rejestru, id (`perk.<id>`), tag ikony (`icon_perk_<id>`). „Wymaga” = poprzedni węzeł gałęzi (I nie wymaga nic – korzeń „Pierwsza Blizna” jest darmowy i wyryty od startu).
 
@@ -49,18 +49,13 @@ Uwagi: Slow Grains **nie** liczy się do limitu Okupu/Cichego Piasku (`sand_slow
 
 Uwagi: Kwarc z tagiem `machines_only` jest widoczny w zakładce `CRYSTALS` z pieczęcią i **nie pojawia się** na Stole kreślarskim jako płatność (S4). Careful Hands nie zwraca waluty ani kryształu (M5).
 
-### 2.3 Kreślarz (`draftsman`) – schematy · kolor `bone-shade`
-
-Zasada S5: perk nie odblokowuje schematu – skraca drogę do **zakupu** (cel → zakup).
+### 2.3 Kreślarz (`draftsman`) – budowa z rysunku · kolor `bone-shade`
 
 | Poz. | Nazwa EN | Efekt (przemapowany) | Blizny | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
 | I | **Chalk Rite** (D240) | Pierwsza budowa Maszyny w życiu bez piasku | 10 | `add free_build_first 1` | `chalk_outline` | `icon_perk_chalk_outline` |
-| II | **Torn Corner** | Cel tier II rodziny, którą grałeś najdłużej w poprzednim życiu, zaczyna z postępem 10/30 (D5b – cel tier II = 30; proporcja 1/3 zachowana, ROBOCZE); wymaga `chalk_outline` | 14 | `add schematic_goal_tier2_progress_add +10` (rodzina z `Meta.last_life_top_family`) | `torn_corner` | `icon_perk_torn_corner` |
-| III ★ | **Remembered Drawing** | Cel tier II wybranej rodziny jest spełniony na start; zapłacić trzeba samemu | 16 | `set schematic_goal_tier2_met_family <family>` | `remembered_drawing` | `icon_perk_remembered_drawing` |
-| IV | **Cheaper Ink** | −15% Krwi i Dusz przy zakupie schematów | 22 | `mult schematic_cost_currency_mult 0.85` | `cheaper_ink` | `icon_perk_cheaper_ink` |
 
-Uwagi: Kept Sketch usunięty (D17 – łamał S5); gałąź Kreślarz ma 3 perki do czasu zamiennika (projektant perków wpisuje go od razu do danych – D17b). Rodzinę dla Remembered Drawing gracz wybiera w tooltipie przy wyryciu (3 przyciski `VERDICT · PENANCE · TRIAL`), zmiana możliwa przed każdym życiem w Drzewie Blizn (pas `FREE SPACE` na ekranie postaci nie jest już miejscem wyboru – D13). Perk działa też przy Maszynie startowej postaci (tooltip ostrzega, gdy nic nie daje). Cheaper Ink nie obniża piasku, Złomu ani kryształu.
+Uwagi: decyzja autora 21.12: **Torn Corner, Remembered Drawing i Cheaper Ink usunięte** (cele i zakup schematów wypadły z gry) – bez zamienników; gałąź Kreślarz ma 1 perk (Chalk Rite). Zbiegi i Pakty, które wymagały usuniętych perków, wymagają teraz `chalk_outline`. Zasada S5 (perk nie odblokowuje schematu) nadal obowiązuje. Kept Sketch usunięty wcześniej (D17).
 
 ### 2.4 Ofiary (`victims`) – kto spada Zsypem · kolor `blood`
 
@@ -98,13 +93,13 @@ Uwagi: Cheap Envelopes nie dotyka Popielatej (Dusze) ani Czarnej (piasek) – E7
 
 ---
 
-## 3. Zbiegi (6) – dwie sąsiednie gałęzie, wymagają III obu
+## 3. Zbiegi (6) – dwie sąsiednie gałęzie, wymagają III obu (Kreślarz: `chalk_outline`)
 
 | Nazwa EN | Gałęzie (wymaga) | Efekt (przemapowany) | Blizny | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Clockwork Heart** | Klepsydra + Maszyny (`borrowed_minute`, `quartz_seed`) | Każda zbudowana Maszyna oddaje 0:10 piasku | 28 | `trigger machine_built → instant sand +10` | `clockwork_heart` | `icon_perk_clockwork_heart` |
-| **Master's Workshop** | Maszyny + Kreślarz (`quartz_seed`, `remembered_drawing`) | Złomowisko stoi zbudowane od startu; ulepszenia Zaplecza (miejsca Chóru, kotły, Haki) −30% `# ROBOCZE` (druga część) | 28 | `flag room_scrapyard_built_at_start`; `mult backroom_upgrade_price_mult 0.7` | `masters_workshop` | `icon_perk_masters_workshop` |
-| **Chapel Key** (PL/EN: Pawn Ticket / Lombardowy Kwit; id bez zmian, D249) | Kreślarz + Ofiary (`remembered_drawing`, `richer_damned`) | Pierwsza część sprzedana w Lombardzie Ciała w życiu daje +50% piasku | 30 | `stat_mod sacrifice_first_sand_mult ×1,5` | `chapel_key` | `icon_perk_chapel_key` |
+| **Master's Workshop** | Maszyny + Kreślarz (`quartz_seed`, `chalk_outline`) | Złomowisko stoi zbudowane od startu; ulepszenia Zaplecza (miejsca Chóru, kotły, Haki) −30% `# ROBOCZE` (druga część) | 28 | `flag room_scrapyard_built_at_start`; `mult backroom_upgrade_price_mult 0.7` | `masters_workshop` | `icon_perk_masters_workshop` |
+| **Chapel Key** (PL/EN: Pawn Ticket / Lombardowy Kwit; id bez zmian, D249) | Kreślarz + Ofiary (`chalk_outline`, `richer_damned`) | Pierwsza część sprzedana w Lombardzie Ciała w życiu daje +50% piasku | 30 | `stat_mod sacrifice_first_sand_mult ×1,5` | `chapel_key` | `icon_perk_chapel_key` |
 | **Mercy Ledger** | Ofiary + Pomocnicy (`richer_damned`, `one_stays`) | +10 pkt szansy na Ocalonego (Próby i Pokuta II+) | 28 | `add survivor_chance_add +10` | `mercy_ledger` | `icon_perk_mercy_ledger` |
 | **Prayer Bones** (zamiennik Demon's Wager – D17b, M3) | Pomocnicy + Hazard (`one_stays`, `free_reroll`) | Próby: +10 pkt szansy na przeżycie (cap 95% nietykalny, bez zakładu) | 28 | `add trial_survive_add +10` | `prayer_bones` | `icon_perk_prayer_bones` |
 | **Turned Glass** (zamiennik Double or Nothing – D17b, M3) | Hazard + Klepsydra (`free_reroll`, `borrowed_minute`) | Każda śmierć w Próbie daje 0:05 piasku, w limicie piasku za zabójstwa 0:15/min (P-026; zła waluta nie liczy się) | 28 | `trigger victim_died {trial, reason=""} → instant sand +5` | `turned_glass` | `icon_perk_turned_glass` |
@@ -117,8 +112,8 @@ Uwagi: Clockwork Heart liczy też Maszynę startową? **Nie** – tylko `machine
 
 | Nazwa EN | Gałęzie (wymaga) | Efekt | Cena (zawsze) | Blizny | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Pact of Hours** | Klepsydra + Maszyny + Kreślarz (`deep_reserve`, `careful_hands`, `cheaper_ink`) | Pierwsze zabójstwo każdej Maszyny zatrzymuje piasek na 15 s; cykle Maszyn −15% | Każde życie zaczyna się z 1:00 piasku mniej | 60 | `event_hook victim_killed{first_for_machine} → stop_sand_timed 15` (zatrzymanie, nie pauza – D54); `mult machine_cycle_mult 0.85`; cena: `add start_sand −60` | `pact_of_hours` | `icon_perk_pact_of_hours` |
-| **Pact of Flesh** | Kreślarz + Ofiary + Pomocnicy (`cheaper_ink`, `open_door`, `third_hand`) | Każde zabójstwo daje też **+5 Dusz**, każde ocalenie **+5 Krwi** (D20, wielokrotności 5); fale 20% szybciej | Piasek sypie się 10% szybciej | 60 | `trigger victim_killed → instant souls +5`; `trigger victim_spared → instant blood +5`; `mult wave_interval_mult 0.8`; cena: `mult sand_rate_mult 1.10` | `pact_of_flesh` | `icon_perk_pact_of_flesh` |
+| **Pact of Hours** | Klepsydra + Maszyny + Kreślarz (`deep_reserve`, `careful_hands`, `chalk_outline`) | Pierwsze zabójstwo każdej Maszyny zatrzymuje piasek na 15 s; cykle Maszyn −15% | Każde życie zaczyna się z 1:00 piasku mniej | 60 | `event_hook victim_killed{first_for_machine} → stop_sand_timed 15` (zatrzymanie, nie pauza – D54); `mult machine_cycle_mult 0.85`; cena: `add start_sand −60` | `pact_of_hours` | `icon_perk_pact_of_hours` |
+| **Pact of Flesh** | Kreślarz + Ofiary + Pomocnicy (`chalk_outline`, `open_door`, `third_hand`) | Każde zabójstwo daje też **+5 Dusz**, każde ocalenie **+5 Krwi** (D20, wielokrotności 5); fale 20% szybciej | Piasek sypie się 10% szybciej | 60 | `trigger victim_killed → instant souls +5`; `trigger victim_spared → instant blood +5`; `mult wave_interval_mult 0.8`; cena: `mult sand_rate_mult 1.10` | `pact_of_flesh` | `icon_perk_pact_of_flesh` |
 | **Pact of the Flock** | Pomocnicy + Hazard + Klepsydra (`third_hand`, `wax_seal`, `deep_reserve`) | Każde życie zaczyna się z pomocnikiem (Kat albo Spowiednik, wybór przed życiem); szansa na Ocalonego ×1,5 | Koperty za Krew +25%; 1 pierścień mniej | 60 | `set start_helper_class`; `mult survivor_chance_mult 1.5`; cena: `mult envelope_price_blood_mult 1.25`, `add rings_start −1` | `pact_of_the_flock` | `icon_perk_pact_of_the_flock` |
 
 Teksty (M12, Q-206): efekt i cena Paktu to osobne klucze – `PERK_PACT_<ID>_GIVES` (`desc_key`) i `PERK_PACT_<ID>_PRICE` (te same `desc_args`); `_DESC` nie istnieje. `PactCard` i `PerkTooltip` pokazują cenę w osobnej ramce `PRICE`.

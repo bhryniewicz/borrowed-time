@@ -23,8 +23,6 @@ const MOVE_S := 0.6
 const CLICK_S := 0.12
 const END_S := 1.2
 const REST := Vector2(1240, 640)
-## kolejność papirusów (cele akcji reels_survivor_pick z logiki: Kat, Spowiednik, Alembik)
-const ROLES: Array[String] = ["executioner", "confessor", "alembic"]
 
 var _seed := 1
 var _plan: Array[int] = []
@@ -295,22 +293,21 @@ func _draw_cursor() -> void:
 	_cursor.draw_colored_polygon(outer, Pal.BONE)
 
 
-## Kolejność najechań: papirusy od lewej, na końcu wybrany (`--pick`).
+## Kolejność najechań: druki od lewej, na końcu wybrany (`--pick`).
 func _hover_order() -> Array[int]:
 	var out: Array[int] = []
-	var want := -1
-	for i in ROLES.size():
-		if ROLES[i] == _pick:
+	var want := 0
+	for i in _choice.forms().size():
+		if str(_choice.forms()[i].opt["key"]) == _pick:
 			want = i
 		else:
 			out.append(i)
-	out.append(maxi(want, 0))
+	out.append(want)
 	return out
 
 
 func _scroll_at(i: int) -> Vector2:
-	for n in _choice.find_children("Scroll_*", "ReelScroll", true, false):
-		var sc := n as ReelScroll
-		if sc.role == ROLES[i]:
-			return sc.get_global_transform_with_canvas() * (sc.size * Vector2(0.5, 0.45))
-	return REST
+	if i >= _choice.forms().size():
+		return REST
+	var f := _choice.forms()[i]
+	return f.get_global_transform_with_canvas() * (f.size * Vector2(0.5, 0.45))

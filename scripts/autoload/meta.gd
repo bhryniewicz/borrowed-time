@@ -11,6 +11,8 @@
 extends Node
 
 const SCHEMA_VERSION := 6
+## Usuniete 21.12.2026 razem z zakupem i celami schematow (zwrot Blizn przy wczytaniu – _refund_removed_perks).
+const REMOVED_PERKS: Array[String] = ["torn_corner", "remembered_drawing", "cheaper_ink"]
 ## Stare id perkow -> obecne (stosowane przy kazdym wczytaniu, niezaleznie od schematu; idempotentne).
 ## quick_conversion -> quick_recruit: decyzja autora 2026-11-02 (D32 – bez "Conversion"), Q-074.
 const PERK_ALIASES := {"quick_conversion": "quick_recruit"}
@@ -39,7 +41,7 @@ var totals: Dictionary = {}
 var active_pact: StringName = &""
 ## Najdluzsze zycie (czas bez pauz, s) – podsumowanie (M3).
 var best_life_s: float = 0.0
-## M5: wybory w perkach (id perka -> opcja), np. remembered_drawing -> "verdict" (akcja choose_perk_option).
+## M5: wybory w perkach (id perka -> opcja), np. pact_of_the_flock -> "confessor" (akcja choose_perk_option).
 var perk_choices: Dictionary = {}
 ## M5: rodzina z najwieksza liczba ofiar w poprzednim zyciu (Torn Corner); "" = brak.
 var last_life_top_family: StringName = &""
@@ -198,6 +200,7 @@ static func migrate(src: Dictionary) -> Dictionary:
 		d["pact_circle"] = int(d.get("pact_circle", 0))
 		d["schema"] = 6
 	_apply_perk_aliases(d)
+	_refund_removed_perks(d)
 	return d
 
 
@@ -220,6 +223,22 @@ static func _apply_perk_aliases(d: Dictionary) -> void:
 			var price := int(paid[key])
 			out_paid[id] = maxi(price, int(out_paid.get(id, 0))) if out_paid.has(id) else price
 		d["perks_paid"] = out_paid
+
+
+## Perki usuniete z gry (REMOVED_PERKS): znikaja z perks_owned / perks_paid / perk_choices, zaplacone Blizny wracaja
+## do puli. Dziala przy kazdym wczytaniu (idempotentne – po zwrocie wpisow juz nie ma).
+static func _refund_removed_perks(d: Dictionary) -> void:
+	var owned: Variant = d.get("perks_owned", [])
+	var paid: Variant = d.get("perks_paid", {})
+	var picks: Variant = d.get("perk_choices", {})
+	for id in REMOVED_PERKS:
+		if owned is Array:
+			(owned as Array).erase(id)
+		if picks is Dictionary:
+			(picks as Dictionary).erase(id)
+		if paid is Dictionary and (paid as Dictionary).has(id):
+			d["scars"] = int(d.get("scars", 0)) + int(paid[id])
+			(paid as Dictionary).erase(id)
 
 
 ## Wczytuje Meta z pliku JSON (--meta=plik.json). Akceptuje sam slownik Meta albo zapis {"meta": {...}}.

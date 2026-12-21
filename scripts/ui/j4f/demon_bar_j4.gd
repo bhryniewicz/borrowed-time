@@ -16,22 +16,9 @@
 # dymek znika z `demon_speech_ended` (koniec `ttl_s` = pisanie + `ui.demon_hold_s`); w v4 dodatkowo strażnik: pusty
 # `run.speech` w snapshocie = brak dymka i ikony.
 # 21.12.2026 (decyzja autora – zmiana koncepcji): demon NIE mówi do gracza w trakcie gry. Dymek i ikona pokazują
-# wyłącznie kwestie samouczka (`demon_speech` z `kind` z SHOWN_KINDS) i okno żądania Daniny (przyciski PAY – decyzja,
-# nie gadanie; Danina i tak wyłączona w danych 19.12). Komentarze, kwestie przy zdarzeniach, oferty, powitania,
-# zapowiedź Daniny – logika (DemonSystem) dalej je kolejkuje, UI ich nie pokazuje; poza samouczkiem pole na dole jest
-# wolne (ikona i dymek ukryte – także w trybie bez v4: bez stałego awatara, kliku w Ladę i przygaszonej kwestii).
-# Z24 Danina (D225, D228; makieta v4 `.say` z `.pay`, `.tm`): stan z `run.tribute` (nie z dymka). `announced` – nagłówek
-# `THE DEMON · TRIBUTE`, z prawej `TRIBUTE IN 0:10` (`next_s`); `demanded` – z prawej czas do końca okna
-# (`deadline_s`), pod tekstem `TributeSlot`: dwa przyciski `PAY · N` z ikoną Krwi i Dusz (`pay_tribute {currency}`;
-# brak waluty – `can_*` false → przycisk wyłączony) i pasek odliczania `alarm` (`left_s / total_s`, ramka `ink`).
-# Dymek stoi przez całe okno Daniny, nawet gdy kwestia już zgasła (tekst zapasowy `DEMON_TRIBUTE_DEMAND`). Ta sama
-# klasa w ramie Zaplecza (RoomFrameV3) – przyciski działają nad każdym panelem, który nie pauzuje (D228).
-# D246 (feedback 14.11): licznik Daniny stoi stale na polu (J4TributeBadge), więc zapowiedź (`announced`) nie trzyma
-# już dymka na siłę – dymek zapowiedzi żyje tyle, co kwestia demona (nagłówek `TRIBUTE IN m:ss`, gdy widoczny);
-# na siłę stoi tylko żądanie (`demanded` – przyciski PAY).
-# D256 T3 Nadpłata (Q-317): pod PAY drugi rząd `PAY ×2 · N · +0:10` (ButtonSecondary, ikona waluty) – akcja
-# `pay_tribute {currency, overpay: true}`; kwota `overpay_blood/_souls`, mnożnik `overpay_mult`, piasek
-# `overpay_sand_s`, dostępność `can_overpay_*` (brak waluty / limit `overpaid` ≥ `overpay_limit` – tooltip powodu).
+# wyłącznie kwestie samouczka (`demon_speech` z `kind` z SHOWN_KINDS). Komentarze, kwestie przy zdarzeniach, oferty,
+# powitania – logika (DemonSystem) dalej je kolejkuje, UI ich nie pokazuje; poza samouczkiem pole na dole jest wolne
+# (ikona i dymek ukryte – także w trybie bez v4: bez stałego awatara, kliku w Ladę i przygaszonej kwestii).
 class_name J4DemonBar
 extends Control
 
@@ -60,7 +47,7 @@ const V4_ICON_LIFT := 8.0
 ## v4: środek grupy ikona + dymek w poziomie (Piwnica – środek pola 766; rama pomieszczeń – środek ekranu 960).
 @export var v4_center_x := V4_CENTER_X
 ## v4: dół grupy ikona + dymek (px rodzica). 18.12.2026: Piwnica stawia dymek nad paskiem perków (PerkStrip zostaje
-## widoczny, nie zjeżdża); rama pomieszczeń – domyślny V4_BOTTOM. Dłuższa kwestia / żądanie Daniny rośnie w górę.
+## widoczny, nie zjeżdża); rama pomieszczeń – domyślny V4_BOTTOM. Dłuższa kwestia rośnie w górę.
 @export var v4_bottom := V4_BOTTOM:
 	set(v):
 		if v4_bottom != v:
@@ -82,13 +69,6 @@ var _slide_i := -1
 var _slide_t := 0.0
 ## Wyciszony pasek (Piwnica pod ramą Zaplecza – RoomFrameV3 ma własny J4DemonBar): bez blipów liter.
 var muted := false
-var _tribute: VBoxContainer  # Z24: PAY · n ×2 + pasek odliczania
-var _pay: Dictionary = {}  # waluta → Button
-var _over: Dictionary = {}  # D256: waluta → Button PAY ×2 (Nadpłata)
-var _bar: Control
-var _bar_frac := 0.0
-var _tr_state := "idle"
-var _tr_sig := ""
 
 
 func _ready() -> void:
@@ -105,6 +85,7 @@ func _ready() -> void:
 	_talk.target = _portrait
 	add_child(_talk)
 	_bubble = J4Box.make([[Pal.INK, 4]], Pal.BONE, 6, BUBBLE_PAD)
+	_bubble.name = "Bubble"
 	var col := UiBits.vbox(4)
 	var head := UiBits.hbox(24)
 	_who = J4Bits.label(tr("HUD_SPEECH_WHO"), &"LabelSpeechWho")
@@ -117,9 +98,6 @@ func _ready() -> void:
 	_line = UiBits.label("", &"LabelSpeech")
 	_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(_line)
-	_tribute = _tribute_slot()
-	col.add_child(_tribute)
-	TutorialHint.tag(_tribute, "tribute")
 	_bubble.add_child(col)
 	_bubble.gui_input.connect(_on_bubble)
 	# Z01: tekst zawija się dopiero po ułożeniu – dymek rośnie w dół i wychodził poza dolną krawędź ekranu; przy
@@ -133,10 +111,7 @@ func _ready() -> void:
 	_tail.draw.connect(_draw_tail)
 	add_child(_tail)
 	EventBus.demon_speech.connect(_on_speech)
-	EventBus.demon_speech_ended.connect(func(_p: Dictionary) -> void:
-		if _tr_state == "demanded":
-			return  # Z24: dymek żądania Daniny stoi przez całe okno (stan z run.tribute)
-		_set_shown(false))
+	EventBus.demon_speech_ended.connect(func(_p: Dictionary) -> void: _set_shown(false))
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _show_portrait())
 	EventBus.life_started.connect(func(_p: Dictionary) -> void:  # nowe życie – bez ostatniej kwestii poprzedniego
 		_set_shown(false))
@@ -146,147 +121,9 @@ func _ready() -> void:
 		_on_speech(cur)
 
 
-## Z24: przyciski `PAY · N` (Krew, Dusze) i pasek odliczania `alarm` pod tekstem dymka; widoczne tylko w `demanded`.
-func _tribute_slot() -> VBoxContainer:
-	var box := UiBits.vbox(12)
-	box.name = "TributeSlot"
-	box.visible = false
-	var row := UiBits.hbox(16)
-	for cur: String in ["blood", "souls"]:
-		# 15.11: tabliczka PlaqueButton 64 px – napis `PAY · N`, ikona waluty przy prawej krawędzi lica
-		var b := PlaqueButton.make("", Vector2(0, 64))
-		b.name = "Pay_" + cur
-		var pi := UiAssets.boxed(&"icon_blood" if cur == "blood" else &"icon_soul", Vector2(24, 24))
-		UiAssets.apply_filter(pi, &"icon_soul")
-		pi.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		pi.anchor_left = 1.0
-		pi.anchor_right = 1.0
-		pi.anchor_top = 0.5
-		pi.anchor_bottom = 0.5
-		pi.offset_left = -PlaqueButton.SHADOW - 54
-		pi.offset_right = -PlaqueButton.SHADOW - 30
-		pi.offset_top = -15
-		pi.offset_bottom = 9
-		b.add_child(pi)
-		b.focus_mode = Control.FOCUS_NONE
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.pressed.connect(_pay_tribute.bind(cur))
-		row.add_child(b)
-		_pay[cur] = b
-	box.add_child(row)
-	var orow := UiBits.hbox(16)
-	orow.name = "Overpay"
-	for cur: String in ["blood", "souls"]:
-		var ob := Button.new()
-		ob.name = "Overpay_" + cur
-		ob.theme_type_variation = &"ButtonSecondary"
-		ob.focus_mode = Control.FOCUS_NONE
-		ob.custom_minimum_size = Vector2(0, 40)
-		ob.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		ob.icon = UiAssets.texture(&"icon_blood" if cur == "blood" else &"icon_soul")
-		ob.expand_icon = true
-		ob.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		ob.add_theme_constant_override(&"icon_max_width", 20)
-		ob.add_theme_font_size_override(&"font_size", 16)
-		UiAssets.apply_filter(ob, &"icon_soul")
-		ob.pressed.connect(_pay_tribute.bind(cur, true))
-		orow.add_child(ob)
-		_over[cur] = ob
-	box.add_child(orow)
-	_bar = Control.new()
-	_bar.name = "Countdown"
-	_bar.custom_minimum_size = Vector2(0, 10)
-	_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_bar.draw.connect(func() -> void:
-		_bar.draw_rect(Rect2(Vector2.ZERO, _bar.size), Pal.INK)
-		_bar.draw_rect(Rect2(Vector2.ZERO, Vector2(roundf(_bar.size.x * _bar_frac), _bar.size.y)), Pal.ALARM))
-	box.add_child(_bar)
-	return box
-
-
-func _pay_tribute(cur: String, overpay := false) -> void:
-	var params := {"currency": cur, "overpay": true} if overpay else {"currency": cur}
-	GameAPI.decide({"id": &"pay_tribute", "params": params})
-
-
-## Z24: stan Daniny ze snapshotu `run.tribute` – nagłówek, licznik, przyciski, pasek; dymek stoi przez całe okno.
-func _sync_tribute(t: Dictionary) -> void:
-	var st := str(t.get("state", "idle"))
-	var forced := st == "demanded"
-	var active := forced  # 21.12: zapowiedź bez dymka (demon nie mówi); D246 – licznik Daniny stoi na polu
-	if active:
-		if forced and not _bubble.visible:
-			if _line.text == "" or not _bubble.visible:
-				_line.text = tr("DEMON_TRIBUTE_DEMAND").format({"blood": int(t.get("blood", 0)),
-					"souls": int(t.get("souls", 0))}) if st == "demanded" else tr("DEMON_TRIBUTE_SOON").format(
-					{"s": ceili(float(t.get("next_s", 0.0)))})
-				_line.visible_characters = -1
-			_set_shown(true)
-			_place_bubble()
-		_who.text = tr("UI_TRIBUTE_WHO")
-		_hint.visible = true
-		if st == "announced":
-			_hint.text = tr("UI_TRIBUTE_IN_FMT").format({"t": Hourglass.format_seconds(ceili(float(t.get("next_s", 0.0))))})
-		else:
-			_hint.text = Hourglass.format_seconds(ceili(float(t.get("deadline_s", t.get("left_s", 0.0)))))
-		_hint.add_theme_color_override(&"font_color", Pal.SCAB)
-		var demanded := st == "demanded"
-		if _tribute.visible != demanded:
-			_tribute.visible = demanded
-			_place_bubble()
-		if demanded:
-			var sig := "%d|%d|%s|%s|%s|%s|%d" % [int(t.get("blood", 0)), int(t.get("souls", 0)),
-				t.get("can_blood", false), t.get("can_souls", false), t.get("can_overpay_blood", false),
-				t.get("can_overpay_souls", false), int(t.get("overpaid", 0))]
-			if sig != _tr_sig:
-				_tr_sig = sig
-				for cur: String in _pay:
-					var b: Button = _pay[cur]
-					b.text = tr("UI_TRIBUTE_PAY_FMT").format({"n": int(t.get(cur, 0))})
-					b.disabled = not bool(t.get("can_" + cur, false))
-					b.tooltip_text = tr("WHY_NO_CURRENCY") if b.disabled else tr("ACTION_PAY_TRIBUTE")
-				_sync_overpay(t)
-			var total := float(t.get("total_s", 0.0))
-			var f := clampf(float(t.get("left_s", 0.0)) / total, 0.0, 1.0) if total > 0.0 else 0.0
-			if not is_equal_approx(f, _bar_frac):
-				_bar_frac = f
-				_bar.queue_redraw()
-	elif _tr_state != "idle" and _tr_state != "" and (_tribute.visible or _who.text != tr("HUD_SPEECH_WHO")):
-		# koniec okna (albo zapowiedź bez dymka) – zwykły nagłówek, bez przycisków
-		_who.text = tr("HUD_SPEECH_WHO")
-		_hint.text = tr("HUD_J4_SPEECH_HINT")
-		_hint.visible = not v4
-		_hint.remove_theme_color_override(&"font_color")
-		_tribute.visible = false
-		_tr_sig = ""
-		_place_bubble()
-	_tr_state = st
-
-
-## D256 T3: rząd Nadpłaty – `PAY ×2 · N · +0:10`; limit wyczerpany → `MAX` + tooltip; brak waluty → wyłączony.
-func _sync_overpay(t: Dictionary) -> void:
-	var limit := int(t.get("overpay_limit", 0))
-	var used := int(t.get("overpaid", 0))
-	var row := _over.get("blood", null) as Button
-	if row != null:
-		row.get_parent().visible = limit > 0
-	for cur: String in _over:
-		var ob: Button = _over[cur]
-		ob.text = tr("UI_TRIBUTE_OVERPAY_FMT").format({"k": TextFmt.fmt(float(t.get("overpay_mult", 2.0)), "mult"),
-			"n": int(t.get("overpay_" + cur, 0)), "t": Hourglass.format_seconds(ceili(float(t.get("overpay_sand_s",
-			0.0))))})
-		ob.disabled = not bool(t.get("can_overpay_" + cur, false))
-		var why := "WHY_LIMIT" if used >= limit else "WHY_NO_CURRENCY"
-		ob.tooltip_text = tr("UI_TRIBUTE_OVERPAY_TIP_FMT").format({"n": used, "max": limit}) + \
-			("\n" + tr(why) if ob.disabled else "")
-
-
 ## Co klatkę z warstwy Piwnicy J4: faza demona ze snapshotu.
 func sync(snap: Dictionary, _delta: float) -> void:
-	var t: Dictionary = snap.get("tribute", {})
-	_sync_tribute(t)
-	var tribute_on := str(t.get("state", "idle")) == "demanded"
-	if _bubble.visible and not tribute_on and not shown_speech(snap.get("speech", {}) as Dictionary):
+	if _bubble.visible and not shown_speech(snap.get("speech", {}) as Dictionary):
 		_set_shown(false)  # Z11 / 21.12: dymek i ikona tylko przy kwestii samouczka
 	var ph := J4Bits.demon_phase(snap)
 	if ph != _phase:
@@ -331,7 +168,7 @@ static func shown_speech(p: Dictionary) -> bool:
 
 func _on_speech(p: Dictionary) -> void:
 	if not shown_speech(p):
-		if _bubble.visible and _tr_state != "demanded":
+		if _bubble.visible:
 			_set_shown(false)  # kwestia spoza samouczka wyparła samouczek – dymek znika, nic nie mówi
 		return
 	_line.text = tr(String(p.get("key", ""))).format(p.get("args", {}))
@@ -360,7 +197,7 @@ func _on_bubble(e: InputEvent) -> void:
 		_bubble.accept_event()
 
 
-## Dymek widoczny (demon mówi albo stoi żądanie Daniny).
+## Dymek widoczny (demon mówi).
 func speaking() -> bool:
 	return _bubble != null and _bubble.visible
 

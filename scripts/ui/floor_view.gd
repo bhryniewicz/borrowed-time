@@ -6,7 +6,8 @@
 # dolnej krawędzi w środku dolnej krawędzi swoich komórek. D270: zabójstwo bez plam i rozbryzgu (ikona `icon_kill`
 # w dymku łupu MachineView). Dane wyłącznie ze snapshotu i zdarzeń.
 # M6: pomocnicy (HelperView 32×48 ×2 przy lewej krawędzi płyty swojej Maszyny, warstwa `Helpers`) i karty Ocalonych
-# (SurvivorCard nad płytą, przesunięta w prawo – w `card_layer` nad ścianą); odczyt przez SurvivorBits co 1/4 s.
+# (SurvivorCard – świstek nad płytą, w `card_layer` nad ścianą; klik → druki losu SurvivorPick); odczyt przez
+# SurvivorBits co 1/4 s.
 class_name FloorView
 extends Control
 
@@ -49,7 +50,7 @@ var _helpers: Control
 var _helper_views: Dictionary = {}  # helper id → HelperView
 var _cards: Dictionary = {}  # survivor id → SurvivorCard
 var _m6_t := 0.0
-var _expanded := -1  # karta Ocalonego rozwinięta (jedna naraz); jedyna karta – zawsze rozwinięta
+var _pick: SurvivorPick = null  # druki losu Ocalonego (nakładka, tworzona przy pierwszym kliku karty)
 
 
 func _ready() -> void:
@@ -149,7 +150,6 @@ func sync_m6() -> void:
 			(_helper_views[id] as Node).queue_free()
 			_helper_views.erase(id)
 	var list := SurvivorBits.survivors()
-	var acts: Array = SurvivorBits.actions() if not list.is_empty() else []
 	var cseen := {}
 	var layer := card_layer if card_layer != null else _fx
 	for s: Dictionary in list:
@@ -162,15 +162,9 @@ func sync_m6() -> void:
 		if c == null:
 			c = CARD.instantiate() as SurvivorCard
 			layer.add_child(c)
-			c.expand_requested.connect(func(id: int) -> void:
-				_expanded = id
-				_m6_t = M6_EVERY_S)
+			c.open_requested.connect(open_pick)
 			_cards[sid] = c
-		c.expanded = list.size() == 1 or sid == _expanded
-		c.sync(s, acts)
-		c.reset_size()
-		if c.expanded:
-			c.move_to_front()
+		c.sync(s)
 		var p := v.position + Vector2((MachineView.SIZE.x - c.size.x) * 0.5, -CARD_GAP - c.size.y)
 		var right := FLOOR_POS.x + RoomBits.FIELD.x - c.size.x
 		c.position = Vector2(roundf(clampf(p.x, FLOOR_POS.x, right)), roundf(maxf(p.y, FLOOR_POS.y)))
@@ -178,6 +172,13 @@ func sync_m6() -> void:
 		if not cseen.has(id):
 			(_cards[id] as Node).queue_free()
 			_cards.erase(id)
+
+
+## Druki losu Ocalonego z karty (klik świstka przy Maszynie).
+func open_pick(survivor_id: int) -> void:
+	if _pick == null:
+		_pick = SurvivorPick.attach(self)
+	_pick.open(survivor_id)
 
 
 func helper_view(helper_id: int) -> HelperView:

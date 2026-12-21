@@ -1,7 +1,7 @@
 extends GutTest
-# M9 §12: Lada – dzial Lata (Danina, Pieczec 5 z wyborem jednej z dwoch trojek – D24, Zerwanie 12, Ostatnia Szansa
-# 12 – uzbrojenie i odpalenie przy 0:00, limit statem last_chance_uses), D25 (0 piasku: Ostatnia Szansa -> Scena ->
-# smierc), reroll oferty schematow (3 + 1), Krag VI ceny w latach ×1,25, Klucz +1 YEAR (D1), Kaplica +2 lata.
+# M9 §12: Pieczec (wybor jednej z dwoch trojek – D24), Zerwanie, Ostatnia Szansa (odpalenie przy 0:00) – logika
+# YearsSystem bez zrodla w grze od 21.12.2026 (towary usuniete ze sklepu), D25 (0 piasku: Ostatnia Szansa -> Scena ->
+# smierc), reroll oferty schematow (3 + 1), Klucz +1 YEAR (D1), Kaplica +2 lata.
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const Fx := preload("res://tests/fixtures/shackle_fixtures.gd")
@@ -39,12 +39,6 @@ func after_each() -> void:
 	Meta.reset()
 
 
-func _buy(item: String, extra: Dictionary = {}) -> Dictionary:
-	var p := {"item": item}
-	p.merge(extra)
-	return GameAPI.decide({"id": "buy_counter", "params": p})
-
-
 func _action(id: StringName, params: Dictionary = {}) -> Dictionary:
 	for a in GameAPI.available_actions():
 		if a["id"] != id:
@@ -58,20 +52,18 @@ func _action(id: StringName, params: Dictionary = {}) -> Dictionary:
 	return {}
 
 
-## D223: pozycja Lady Danina (tribute) usunieta – jedna Danina = cykliczne zadanie demona (Z24).
-func test_tribute_item_removed() -> void:
-	assert_true(DB.counter_item(&"tribute").is_empty())
-	assert_true(_action(&"buy_counter", {"item": "tribute"}).is_empty(), "brak akcji")
+## 21.12.2026: towary za Lata usuniete ze sklepu – bez akcji zakupu.
+func test_years_items_removed() -> void:
+	for item: String in ["seal", "break_shackle", "last_chance"]:
+		assert_true(DB.counter_item(StringName(item)).is_empty(), item)
+		assert_true(_action(&"buy_counter", {"item": item}).is_empty(), "brak akcji: " + item)
+	assert_true(_action(&"use_last_chance").is_empty())
 
 
-func test_seal_5() -> void:
-	ys.add_years(10.0, &"test")
-	assert_eq(int(_action(&"buy_counter", {"item": "seal"})["cost"]["years"]), 5)
-	assert_true(bool(_buy("seal")["ok"]))
-	assert_eq(Run.years, 5.0)
-	assert_true(ys.seal_armed)
-	assert_eq(_action(&"buy_counter", {"item": "seal"})["why_disabled"], YearsSystem.WHY_SEALED_ALREADY)
-	ys.add_years(20.0, &"test")
+func test_seal_holds_stage() -> void:
+	assert_true(ys.arm_seal(&"test"))
+	assert_eq(ys.can_seal()["why"], YearsSystem.WHY_SEALED_ALREADY)
+	ys.add_years(25.0, &"test")
 	assert_eq(ys.overlay(), &"", "SEAL HOLDS – etap 25% bez Kajdan")
 	assert_true(ys.stages_sealed[0])
 
@@ -114,63 +106,34 @@ func test_seal_on_first_offer_frees_second() -> void:
 	assert_eq(ys.shackles.size(), 3)
 
 
-func test_break_12_choice() -> void:
+func test_break_choice() -> void:
 	ys._wear(YearsSystem.shackle(&"heavy_sand"))
 	ys._wear(YearsSystem.shackle(&"usury"))
-	ys.add_years(20.0, &"test")
-	var a := _action(&"buy_counter", {"item": "break_shackle", "shackle": "usury"})
-	assert_false(a.is_empty(), "akcja per noszone Kajdany")
-	assert_eq(int(a["cost"]["years"]), 12)
-	assert_true(bool(_buy("break_shackle", {"shackle": "usury"})["ok"]))
+	assert_true(ys.break_shackle(&"usury", &"test"))
 	assert_eq(ys.shackles, [&"heavy_sand"])
 	assert_almost_eq(Run.effects.stat(&"price_mult_all"), 1.0, 0.0001)
-	assert_eq(Run.years, 8.0)
 
 
 func test_break_not_final() -> void:
 	ys._wear(YearsSystem.shackle(&"cracked_hourglass"))
-	ys.add_years(20.0, &"test")
-	var a := _action(&"buy_counter", {"item": "break_shackle"})
-	assert_false(bool(a["enabled"]))
-	assert_eq(a["why_disabled"], YearsSystem.WHY_NO_SHACKLE, "Ostatnie nie sa na liscie do zerwania")
+	assert_false(bool(ys.can_break(&"cracked_hourglass")["ok"]), "Ostatnich nie da sie zerwac")
 
 
 func test_last_chance_arm_and_fire() -> void:
 	rec = Recorder.new(["last_chance_armed", "last_chance_used", "life_ended"])
-	ys.add_years(15.0, &"test")
-	var lc := _action(&"use_last_chance")
-	assert_eq(lc["why_disabled"], GameAPI.WHY_NO_ALARM, "przycisk tylko przy alarmie")
-	Run.sand_ticks = DB.balance.s_to_ticks(20.0)
-	Hourglass.add_sand(0, &"test")
-	GameAPI.advance(1)
-	assert_true(Hourglass.alarm)
-	assert_true(bool(GameAPI.decide({"id": "use_last_chance"})["ok"]))
-	assert_eq(Run.years, 3.0, "12 lat")
+	assert_true(ys.arm_last_chance(&"test"))
 	assert_eq(ys.last_chance_stock, 1, "ARMED")
-	assert_eq(_action(&"use_last_chance")["why_disabled"], YearsSystem.WHY_ARMED)
-	assert_eq(Hourglass.sand_s(), DB.balance.ticks_to_s(Run.sand_ticks))
-	assert_lt(Hourglass.sand_s(), 21.0, "uzbrojenie nie daje piasku od razu (Q-166 p. 3)")
+	Run.sand_ticks = DB.balance.s_to_ticks(20.0)
 	GameAPI.advance(DB.balance.s_to_ticks(21.0))
 	assert_true(Run.is_alive, "przy 0:00 wraca")
 	assert_eq(rec.count("last_chance_used"), 1)
 	assert_almost_eq(float(rec.of("last_chance_used")[0]["sand_s"]), 60.0, 0.001, "1:00")
-	assert_eq(_action(&"buy_counter", {"item": "last_chance"})["why_disabled"], CounterSystem.WHY_LIMIT, "raz na zycie")
-
-
-func test_last_chance_per_life_perk() -> void:
-	Run.effects.add_mod(&"last_chance_uses", &"add", 1.0, &"perk:one_more_chance")
-	ys.add_years(24.0, &"test")
-	assert_true(bool(_buy("last_chance")["ok"]))
-	assert_true(ys.fire_last_chance())
-	assert_true(bool(_buy("last_chance")["ok"]), "One More Chance: drugi raz")
-	assert_true(ys.fire_last_chance())
-	assert_eq(_action(&"buy_counter", {"item": "last_chance"})["why_disabled"], CounterSystem.WHY_LIMIT)
 
 
 func test_short_fuse_last_chance_30s() -> void:
 	ys._wear(YearsSystem.shackle(&"short_fuse"))
 	ys.add_years(15.0, &"test")
-	_buy("last_chance")
+	ys.arm_last_chance(&"test")
 	Run.sand_ticks = 0
 	assert_true(ys.fire_last_chance())
 	assert_almost_eq(Hourglass.sand_s(), 30.0, 0.001, "Krotszy Lont – 0:30")
@@ -180,7 +143,7 @@ func test_sand_out_last_chance_then_scene_then_death() -> void:
 	rec = Recorder.new(["last_chance_used", "demon_scene_started", "life_ended"])
 	# Peak >= Prog, Scena nalezna (np. zablokowana do tej pory), zapas Ostatniej Szansy.
 	ys.add_years(20.0, &"test")
-	_buy("last_chance")
+	ys.arm_last_chance(&"test")
 	Run.sand_ticks = 0
 	ys.scene_state = YearsSystem.SCENE_DUE
 	GameAPI.advance(2)
@@ -204,13 +167,6 @@ func test_sand_out_last_chance_then_scene_then_death() -> void:
 	GameAPI.advance(2)
 	assert_false(Run.is_alive, "po Scenie smierc")
 	assert_eq(rec.of("life_ended")[0]["reason"], "sand_out")
-
-
-func test_years_price_mult_circle6() -> void:
-	GameAPI.end_life(&"test")
-	_start({"circle": 6})
-	assert_eq(Run.counter.price(&"seal"), 7, "5 × 1,25 = 6,25 -> 7 (w gore)")
-	assert_eq(Run.counter.price(&"last_chance"), 15)
 
 
 func test_key_year_active() -> void:

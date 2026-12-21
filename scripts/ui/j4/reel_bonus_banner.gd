@@ -131,9 +131,9 @@ var _fx_layout := "inter"
 var _echo_l: CanvasItem
 var _sil: ShaderMaterial
 
-## Przełącznik układu planszy Próby (TrialTitle.IDS): domyślnie „inter” – plansza dzisiejsza; sondy ustawiają
+## Przełącznik układu planszy Próby (TrialTitle.IDS): domyślnie „a” (wariant 1, decyzja 21.12); sondy ustawiają
 ## `--trial-layout=<id>` przed startem komunikatu.
-static var layout_id := "inter"
+static var layout_id := "a"
 
 static var _entries := 0
 

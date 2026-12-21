@@ -11,6 +11,8 @@
 # alembic_time_mult; na koncu wynik z tabeli rodzaju (DB.alembic_weights, strumien Rng "alembic"), kociol READY
 # czeka na alembic_collect: souls_x3 → Dusze × alembic_souls_mult wyceny z chwili ocalenia, inaczej +1 krysztal.
 # M10: CRUCIBLE (stat crystal_find_mult) przesuwa tabele (alembic_weights), ALEMBIC TIME – alembic_time_mult.
+# 21.12.2026 (decyzja autora): los Ocalonego = Alembik / Kat / Spowiednik; Chor za flaga survivors.choir_enabled
+# (domyslnie false: bez decyzji i auto-trasy do Choru, miejsc i rekrutacji z Choru).
 # Smierc: karty, Prog i kotly przepadaja (nowe zycie = nowy system).
 # Specyfikacja: docs/mechaniki/06_ocaleni_chor_alembik.md, API.md §2.1/§3/§4.1. Instancja: Run.survivors.
 class_name SurvivorSystem
@@ -44,6 +46,7 @@ const REASON_MACHINE_GONE: StringName = &"machine_gone"
 ## M8 Zgaszona Swieca – czlonek Choru ucieka (strumien envelopes – Karty Losu).
 const REASON_SNUFFED: StringName = &"snuffed"
 const ENVELOPES_STREAM: StringName = &"envelopes"
+const WHY_CHOIR_OFF: StringName = &"choir_off"
 const WHY_CHOIR_FULL: StringName = &"choir_full"
 const WHY_SPECIAL_FULL: StringName = &"special_seat_full"
 const WHY_NO_CAULDRON: StringName = &"no_cauldron"
@@ -151,6 +154,10 @@ var marked_choir_years: float = 0.0
 ## Efekty okresowe Szczegolnego: [{effect, every_ticks, left_ticks, source}].
 var _special_timers: Array[Dictionary] = []
 var _connections: Array[Dictionary] = []
+## Chor jako 4. opcja losu Ocalonego (survivors.choir_enabled; decyzja autora 21.12.2026 – domyslnie wylaczony).
+var choir_enabled: bool:
+	get:
+		return bool(DB.balance.get_value("survivors.choir_enabled", false))
 
 
 func _init(effect_system: EffectSystem = null) -> void:
@@ -323,6 +330,8 @@ func pending_all() -> Array[SurvivorInst]:
 
 ## {ok, why} – Chor dla Ocalonego (Szczegolny: miejsce Szczegolnego).
 func can_choir(s: SurvivorInst) -> Dictionary:
+	if not choir_enabled:
+		return _no(WHY_CHOIR_OFF)
 	if s.kind == KIND_SPECIAL:
 		return _ok() if _special_free() else _no(WHY_SPECIAL_FULL)
 	return _ok() if choir.size() < seats() else _no(WHY_CHOIR_FULL)
@@ -800,7 +809,7 @@ func to_json() -> Dictionary:
 		"network_mult": network_mult(),
 		"every_s": float(DB.balance.get_value("survivors.choir_every_s", 0.0)), "next_payment_s": next_payment_s(),
 		"next_seat_cost": next_seat_cost(), "choir_count": choir.size(), "choir_slots": seats(),
-		"survivors_total": survivors_total,
+		"survivors_total": survivors_total, "choir_enabled": choir_enabled,
 	}
 
 

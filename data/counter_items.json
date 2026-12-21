@@ -1,9 +1,9 @@
 {
-  "_howto": "Pozycje Lady Demona (M4, mechaniki/08 §2.5). Logika: CounterSystem. Liczby: liczba albo ścieżka w data/balance.json → counter (tekst; --override działa). price.mode: percent_of_blood {pct, min, step_pp} = max(min, do 5(Krew × (pct + step_pp × zakupy))); list {values} = values[zakupy] (koniec listy = limit); fixed {value}; growth {base, mult} = do 5(base × mult^zakupy); chute_level {path} = koszt następnego poziomu Zsypu z data/chute_upgrades.json (max = limit) – Z08. limit = max zakupów na życie (0/brak = bez limitu); offer = id kryształu z oferty (sold_out przy 0, odnowienie counter.restock_s); target: machine = akcja per Maszyna (params.machine). effect = efekt z data/effects_catalog.json (typ planned → pozycja NOT YET). chip = żeton EffectChip. requires_unlock: true = zablokowane do efektu counter_item_unlock. Teksty COUNTER_<ID>_NAME/DESC/SAY – Projektant perków (EN/PL w strings.csv). Kolejność = kolejność na półkach (section: blood lewa, souls prawa, years lada). desc_args (Q-095, M5): liczby w COUNTER_<ID>_DESC – {nazwa: [źródło, format]} (TextFmt; źródło = ścieżka balance.json albo @pole pozycji, np. @effect.count). uses_group (M6): pozycje z tą samą grupą liczą cenę od sumy zakupów grupy, gdy helpers.hire_counter_shared (najem Kata i Spowiednika – licznik wspólny, ROBOCZE). Pozycja z efektem hire_helper: helpers_full, gdy brak miejsca pomocnika; opcjonalny params.machine = wskazana Maszyna. M9: currency years – płatne latami (YearsSystem.spend_years; cena × Krąg years_price_mult); target shackle – params {item, shackle} (noszone Kajdany, nie Ostatnie); limit_stat – limit zakupów w życiu = wartość statu (Ostatnia Szansa: last_chance_uses). Feedback 14.11.2026 (decyzja autora): price.mode machine_level {values} = values[poziom hartowania wskazanej Maszyny] (koniec listy = limit tej Maszyny); stack_per_use: true – każdy zakup osobnym źródłem counter:<id>:<n> (mody się sumują – Upust Krwi); efekt add_floor_slot – floor_full przy limicie backroom.key_slot_max_spots (wspólny z Kluczem); hire_helper – no_free_machine (brak wolnej Maszyny rodziny klasy), cena 0 przy darmowym najmie (stat hire_free_first).",
+  "_howto": "Towary Lady – decyzja autora 21.12.2026: logika zna tylko 7 towarów wystawionych w sklepie (kolejność = kolejność na półce, zgodna z ShopScreen.WARES). Logika: CounterSystem. Liczby: liczba albo ścieżka w data/balance.json → counter (tekst; --override działa). price.mode: percent_of_blood {pct, min, step_pp} = max(min, do 5(Krew × (pct + step_pp × zakupy))); fixed {value}; growth {base, mult} = do 5(base × mult^zakupy); chute_level {path} = koszt następnego poziomu Zsypu z data/chute_upgrades.json (max = limit). limit = max zakupów na życie (0/brak = bez limitu); offer = id kryształu z oferty (sold_out przy 0, odnowienie counter.restock_s albo płatny reset – akcja counter_reset, counter.reset_*); target: machine = akcja per Maszyna (params.machine). effect = efekt z data/effects_catalog.json (typ planned → pozycja NOT YET). chip = żeton EffectChip. requires_unlock: true = zablokowane do efektu counter_item_unlock. stack_per_use: true – każdy zakup osobnym źródłem counter:<id>:<n> (mody się sumują – Puszczanie Krwi); efekt add_floor_slot – floor_full przy limicie backroom.key_slot_max_spots (wspólny z Kluczem). Teksty COUNTER_<ID>_NAME/DESC/SAY w strings.csv; desc_args: {nazwa: [źródło, format]} (TextFmt).",
   "_schema": {
     "id": "string",
-    "section": "blood|souls|years",
-    "currency": "blood|souls|years",
+    "section": "blood",
+    "currency": "blood|souls",
     "price": {},
     "effect": {},
     "milestone": "string",
@@ -16,8 +16,6 @@
     "target": null,
     "chip": null,
     "desc_args": null,
-    "uses_group": null,
-    "limit_stat": null,
     "note": null
   },
   "items": [
@@ -77,43 +75,6 @@
       "say_key": "COUNTER_CROWD_SAY",
       "icon_id": "counter_crowd",
       "note": "Z08 (D207, D220): kucie pierścieni = poziom Tłumu (D28: cena pierścienia = poziom Tłumu – chute.ring_prices); +1 pierścień (ring_forged), fala, interwał, wycena z data/chute_upgrades.json · ROBOCZE"
-    },
-    {
-      "id": "frenzy",
-      "section": "blood",
-      "currency": "blood",
-      "price": {
-        "mode": "fixed",
-        "value": "counter.frenzy_cost"
-      },
-      "target": "machine",
-      "effect": {
-        "type": "machine_boost_timed",
-        "boost": "frenzy",
-        "value": "counter.frenzy_mult",
-        "duration_s": "counter.frenzy_s"
-      },
-      "chip": {
-        "id": "frenzy",
-        "label_key": "CHIP_FRENZY",
-        "icon_id": "chip_frenzy",
-        "kind": "good"
-      },
-      "milestone": "M4",
-      "name_key": "COUNTER_FRENZY_NAME",
-      "desc_key": "COUNTER_FRENZY_DESC",
-      "say_key": "COUNTER_FRENZY_SAY",
-      "icon_id": "counter_frenzy",
-      "desc_args": {
-        "boost": [
-          "counter.frenzy_mult",
-          "over_pct"
-        ],
-        "s": [
-          "counter.frenzy_s",
-          "mmss"
-        ]
-      }
     },
     {
       "id": "quartz",
@@ -274,9 +235,7 @@
       "limit": "counter.credit_limit",
       "effect": {
         "type": "sand_on_credit",
-        "value": "counter.credit_sand_s",
-        "count": "counter.credit_tributes",
-        "mult": "counter.credit_mult"
+        "value": "counter.credit_sand_s"
       },
       "milestone": "M4",
       "name_key": "COUNTER_CREDIT_HOUR_NAME",
@@ -288,368 +247,12 @@
           "counter.credit_sand_s",
           "mmss"
         ],
-        "n": [
-          "counter.credit_tributes",
-          "int"
-        ],
-        "pct": [
-          "counter.credit_mult",
-          "over_pct"
-        ],
         "max": [
           "counter.credit_limit",
           "int"
         ]
       },
-      "note": "D256 T4 Godzina na Kredyt (decyzja autora 15.11.2026 (D255+)): 0 Krwi, +1:00 teraz, następne 2 Daniny +50% (dług), max 2; debt_active, gdy dług trwa; no_tribute, gdy Danina wyłączona · sekcja blood ROBOCZE (pozycja neutralna – miejsce na półce wybiera Grafik) · ROBOCZE"
-    },
-    {
-      "id": "press",
-      "section": "blood",
-      "currency": "blood",
-      "price": {
-        "mode": "growth",
-        "base": "counter.press_cost",
-        "mult": "counter.press_growth"
-      },
-      "requires_unlock": true,
-      "effect": {
-        "type": "add_souls",
-        "value": "counter.press_souls"
-      },
-      "milestone": "M4",
-      "name_key": "COUNTER_PRESS_NAME",
-      "desc_key": "COUNTER_PRESS_DESC",
-      "say_key": "COUNTER_PRESS_SAY",
-      "icon_id": "counter_press",
-      "desc_args": {
-        "souls": [
-          "counter.press_souls",
-          "int"
-        ],
-        "cost": [
-          "counter.press_cost",
-          "int"
-        ],
-        "mult": [
-          "counter.press_growth",
-          "mult"
-        ]
-      },
-      "note": "Feedback 14.11.2026 (Z14, L1): zamiana Krwi na Dusze (150 → 50, każda kolejna ×1,25); dostępna po odblokowaniu (counter_item_unlock press – węzeł NOTABLE) · ROBOCZE"
-    },
-    {
-      "id": "temper",
-      "section": "blood",
-      "currency": "blood",
-      "price": {
-        "mode": "machine_level",
-        "values": "counter.temper_prices"
-      },
-      "target": "machine",
-      "requires_unlock": true,
-      "effect": {
-        "type": "machine_temper"
-      },
-      "milestone": "M4",
-      "name_key": "COUNTER_TEMPER_NAME",
-      "desc_key": "COUNTER_TEMPER_DESC",
-      "say_key": "COUNTER_TEMPER_SAY",
-      "icon_id": "counter_temper",
-      "desc_args": {
-        "pct": [
-          "machines.temper_speed_step",
-          "pct"
-        ],
-        "prices": [
-          "counter.temper_prices",
-          "list"
-        ]
-      },
-      "note": "Feedback 14.11.2026 (Z14, L3): wskazana Maszyna +8% tempa na poziom, 3 poziomy na Maszynę (120 / 240 / 480 Krwi); dostępna po odblokowaniu (counter_item_unlock temper – węzeł NOTABLE) · ROBOCZE"
-    },
-    {
-      "id": "hire_executioner",
-      "section": "blood",
-      "currency": "blood",
-      "price": {
-        "mode": "growth",
-        "base": "counter.hire_cost",
-        "mult": "counter.hire_growth"
-      },
-      "effect": {
-        "type": "hire_helper",
-        "class": "executioner"
-      },
-      "milestone": "M6",
-      "name_key": "COUNTER_HIRE_EXECUTIONER_NAME",
-      "desc_key": "COUNTER_HIRE_EXECUTIONER_DESC",
-      "say_key": "COUNTER_HIRE_EXECUTIONER_SAY",
-      "icon_id": "counter_hire_executioner",
-      "desc_args": {
-        "cost": [
-          "counter.hire_cost",
-          "int"
-        ],
-        "mult": [
-          "counter.hire_growth",
-          "mult"
-        ]
-      },
-      "uses_group": "hire"
-    },
-    {
-      "id": "ransom",
-      "section": "souls",
-      "currency": "souls",
-      "price": {
-        "mode": "list",
-        "values": "counter.ransom_prices"
-      },
-      "effect": {
-        "type": "ransom_step"
-      },
-      "milestone": "M4",
-      "name_key": "COUNTER_RANSOM_NAME",
-      "desc_key": "COUNTER_RANSOM_DESC",
-      "say_key": "COUNTER_RANSOM_SAY",
-      "icon_id": "counter_ransom",
-      "desc_args": {
-        "step": [
-          "counter.ransom_step",
-          "pct"
-        ],
-        "prices": [
-          "counter.ransom_prices",
-          "list"
-        ],
-        "cap": [
-          "stat:ransom_cap",
-          "pct"
-        ]
-      }
-    },
-    {
-      "id": "sieve",
-      "section": "souls",
-      "currency": "souls",
-      "price": {
-        "mode": "chute_level",
-        "path": "sieve"
-      },
-      "effect": {
-        "type": "chute_upgrade",
-        "path": "sieve"
-      },
-      "milestone": "M7",
-      "name_key": "COUNTER_SIEVE_NAME",
-      "desc_key": "COUNTER_SIEVE_DESC",
-      "say_key": "COUNTER_SIEVE_SAY",
-      "icon_id": "counter_sieve",
-      "note": "Z08 (D220): Sito tylko w Ladzie; poziomy z data/chute_upgrades.json · ROBOCZE"
-    },
-    {
-      "id": "grace",
-      "section": "souls",
-      "currency": "souls",
-      "price": {
-        "mode": "fixed",
-        "value": "counter.grace_cost"
-      },
-      "effect": {
-        "type": "timed_stat_mod",
-        "stat": "trial_survive_add",
-        "op": "add",
-        "value": "counter.grace_pts",
-        "duration_s": "counter.grace_s"
-      },
-      "chip": {
-        "id": "grace",
-        "label_key": "CHIP_GRACE",
-        "icon_id": "chip_grace",
-        "kind": "good"
-      },
-      "milestone": "M4",
-      "name_key": "COUNTER_GRACE_NAME",
-      "desc_key": "COUNTER_GRACE_DESC",
-      "say_key": "COUNTER_GRACE_SAY",
-      "icon_id": "counter_grace",
-      "desc_args": {
-        "pts": [
-          "counter.grace_pts",
-          "int"
-        ],
-        "s": [
-          "counter.grace_s",
-          "mmss"
-        ],
-        "cap": [
-          "resolve.trial_survive_cap",
-          "pct"
-        ]
-      }
-    },
-    {
-      "id": "soul_wick",
-      "section": "souls",
-      "currency": "souls",
-      "price": {
-        "mode": "growth",
-        "base": "counter.soul_wick_cost",
-        "mult": "counter.soul_wick_growth"
-      },
-      "limit": "counter.soul_wick_limit",
-      "effect": {
-        "type": "add_sand_instant",
-        "value": "counter.soul_wick_sand_s"
-      },
-      "milestone": "M4",
-      "name_key": "COUNTER_SOUL_WICK_NAME",
-      "desc_key": "COUNTER_SOUL_WICK_DESC",
-      "say_key": "COUNTER_SOUL_WICK_SAY",
-      "icon_id": "counter_soul_wick",
-      "desc_args": {
-        "sand": [
-          "counter.soul_wick_sand_s",
-          "mmss"
-        ],
-        "cost": [
-          "counter.soul_wick_cost",
-          "int"
-        ],
-        "mult": [
-          "counter.soul_wick_growth",
-          "mult"
-        ],
-        "max": [
-          "counter.soul_wick_limit",
-          "int"
-        ]
-      },
-      "note": "D256 T2 Knot Duszy (decyzja autora 15.11.2026 (D255+)): +0:30 piasku za 60 Dusz × 1,5^n, max 6 na życie; poza limitem zabójstw · ROBOCZE"
-    },
-    {
-      "id": "garnet",
-      "section": "souls",
-      "currency": "souls",
-      "price": {
-        "mode": "fixed",
-        "value": "counter.garnet_cost"
-      },
-      "offer": "garnet",
-      "effect": {
-        "type": "add_crystal",
-        "crystal": "garnet",
-        "count": 1
-      },
-      "milestone": "M4",
-      "name_key": "COUNTER_GARNET_NAME",
-      "desc_key": "COUNTER_GARNET_DESC",
-      "say_key": "COUNTER_GARNET_SAY",
-      "icon_id": "counter_garnet",
-      "desc_args": {
-        "count": [
-          "@effect.count",
-          "int"
-        ],
-        "n": [
-          "counter.offer_garnet",
-          "int"
-        ],
-        "s": [
-          "counter.restock_s",
-          "mmss"
-        ]
-      }
-    },
-    {
-      "id": "hire_confessor",
-      "section": "souls",
-      "currency": "souls",
-      "price": {
-        "mode": "growth",
-        "base": "counter.hire_cost",
-        "mult": "counter.hire_growth"
-      },
-      "effect": {
-        "type": "hire_helper",
-        "class": "confessor"
-      },
-      "milestone": "M6",
-      "name_key": "COUNTER_HIRE_CONFESSOR_NAME",
-      "desc_key": "COUNTER_HIRE_CONFESSOR_DESC",
-      "say_key": "COUNTER_HIRE_CONFESSOR_SAY",
-      "icon_id": "counter_hire_confessor",
-      "desc_args": {
-        "cost": [
-          "counter.hire_cost",
-          "int"
-        ],
-        "mult": [
-          "counter.hire_growth",
-          "mult"
-        ]
-      },
-      "uses_group": "hire"
-    },
-    {
-      "id": "seal",
-      "section": "years",
-      "currency": "years",
-      "price": {
-        "mode": "fixed",
-        "value": "counter.seal_years"
-      },
-      "effect": {
-        "type": "seal_shackle"
-      },
-      "milestone": "M9",
-      "name_key": "COUNTER_SEAL_NAME",
-      "desc_key": "COUNTER_SEAL_DESC",
-      "say_key": "COUNTER_SEAL_SAY",
-      "icon_id": "counter_seal"
-    },
-    {
-      "id": "break_shackle",
-      "section": "years",
-      "currency": "years",
-      "price": {
-        "mode": "fixed",
-        "value": "counter.break_shackle_years"
-      },
-      "effect": {
-        "type": "break_shackle"
-      },
-      "milestone": "M9",
-      "name_key": "COUNTER_BREAK_SHACKLE_NAME",
-      "desc_key": "COUNTER_BREAK_SHACKLE_DESC",
-      "say_key": "COUNTER_BREAK_SHACKLE_SAY",
-      "icon_id": "counter_break_shackle",
-      "target": "shackle"
-    },
-    {
-      "id": "last_chance",
-      "section": "years",
-      "currency": "years",
-      "price": {
-        "mode": "fixed",
-        "value": "counter.last_chance_years"
-      },
-      "effect": {
-        "type": "last_chance_arm"
-      },
-      "milestone": "M9",
-      "name_key": "COUNTER_LAST_CHANCE_NAME",
-      "desc_key": "COUNTER_LAST_CHANCE_DESC",
-      "say_key": "COUNTER_LAST_CHANCE_SAY",
-      "icon_id": "counter_last_chance",
-      "desc_args": {
-        "sand": [
-          "hourglass.last_chance_sand_s",
-          "mmss"
-        ]
-      },
-      "limit_stat": "last_chance_uses"
+      "note": "Godzina na Kredyt: decyzja autora 21.12.2026 – towar zostaje, ale dawna spłata długu wyrzucona, a nowa spłata i ekran do ustalenia; efekt sand_on_credit ma status planned → pozycja zablokowana (why not_yet) · ROBOCZE"
     }
   ]
 }

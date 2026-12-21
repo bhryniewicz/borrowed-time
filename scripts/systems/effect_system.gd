@@ -7,7 +7,7 @@
 # Czas efektow na czas liczony w Run.life_time_ticks – stoi w pauzie (E6), plynie przy Zatrzymanej Klepsydrze.
 # M4: zetony EffectChip (mod z polem chip: Lada – Laska; Warsztat; kary Kaplicy) i boosty jednej Maszyny
 # (machine_boost_timed – Szal) z boost_started/boost_ended; typy add_crystal(_start), room_prebuilt, room_open_start,
-# timed_stat_mod, machine_boost_timed, ransom_step, counter_item_unlock. active_chips() -> HUD i boty.
+# timed_stat_mod, machine_boost_timed, counter_item_unlock. active_chips() -> HUD i boty.
 # M6: hire_helper (Run.helpers.hire), start_with_helper (start_helpers -> HelperSystem.start_life).
 # M7: add_years, years_stream (Run.years_sys), free_envelope (Run.free_envelopes), choir_to_helper_free (Rozaniec –
 # Run.trophies.offer_rosary), souls_interest (Lichwiarz w Chorze: +value × Dusze w dol do round_to, max cap).
@@ -19,8 +19,7 @@
 # (event_hook z limitem uses), seal_shackle / break_shackle / last_chance_arm (YearsSystem) – _apply_m9.
 # M10 (drzewko Maszyny): upgrade_stat_mod (zrodlo node:<id>), cycle_double – _apply_m10; source_total(prefix, stat)
 # = wklad zrodel w stat (TOTAL w panelu drzewka).
-# Feedback 14.11.2026: add_floor_slot (Lada +1 SLOT – BackroomSystem.add_floor_slot), machine_temper (HARTOWANIE –
-# MachineSystem.temper) – _apply_m4.
+# Feedback 14.11.2026: add_floor_slot (Lada +1 SLOT – BackroomSystem.add_floor_slot).
 # Specyfikacja: docs/mechaniki/API.md §EffectSystem, docs/perki/00 §5, docs/mechaniki/10 §5.
 class_name EffectSystem
 extends RefCounted
@@ -37,8 +36,6 @@ const M8_TYPES: Array[StringName] = [&"sand_rate_mult_timed", &"machine_speed_ti
 ## Typy M9 (Lata, Kajdany) – _apply_m9.
 const M9_TYPES: Array[StringName] = [&"periodic", &"once_per_life", &"seal_shackle", &"break_shackle",
 	&"last_chance_arm"]
-## Typy feedbacku 14.11.2026 (Lada +1 SLOT, HARTOWANIE) i D256 (dlug Daniny: tribute_debt, sand_on_credit) – _apply_fb.
-const FB_TYPES: Array[StringName] = [&"add_floor_slot", &"machine_temper", &"tribute_debt", &"sand_on_credit"]
 ## Typy M10 (drzewko Maszyny) – _apply_m10.
 const M10_TYPES: Array[StringName] = [&"upgrade_stat_mod", &"cycle_double"]
 ## Pola efektu, ktore moga byc sciezka balance.json (resolve_numbers).
@@ -74,10 +71,6 @@ var machine_boosts: Array[Dictionary] = []
 var start_rooms: Dictionary = {}
 ## M4: pozycje Lady odblokowane efektem counter_item_unlock: item -> source.
 var unlocked_items: Dictionary = {}
-## M5: cele schematow spelnione na start (schematic_goal_met – Remembered Drawing): [{tier, family, source}];
-## family "" = wybor gracza (Meta.perk_choices) albo rodzina Maszyny startowej. MARTWE od 21.12.2026 (cele schematow
-## usuniete – nic nie czyta; typ zostaje dla perka remembered_drawing).
-var schematic_goals: Array[Dictionary] = []
 ## M6: pomocnicy na start zycia (start_with_helper – Pact of the Flock; M11 Zegarmistrz): [{class, perk, source}];
 ## class "choice" = Meta.perk_choices[perk] albo wg rodziny Maszyny startowej. Czyta HelperSystem.start_life.
 var start_helpers: Array[Dictionary] = []
@@ -510,7 +503,7 @@ func apply_effect(effect_in: Dictionary, source: StringName) -> bool:
 			rescues.append({"source": source, "value_s": float(effect.get("value", 0.0)), "used": false})
 			return true
 	# M4–M9: reszta typow (krysztaly, Zaplecze, Lada, pomocnicy, Lata, Trofea, Karty Losu, Kajdany).
-	if M9_TYPES.has(type) or M10_TYPES.has(type) or FB_TYPES.has(type):
+	if M9_TYPES.has(type) or M10_TYPES.has(type) or type == &"add_floor_slot":
 		return _apply_m9(type, effect, source)
 	return _apply_m4(type, effect, source)
 
@@ -605,8 +598,8 @@ func _apply_m8_actions(type: StringName, effect: Dictionary, source: StringName,
 func _apply_m9(type: StringName, effect: Dictionary, source: StringName) -> bool:
 	if M10_TYPES.has(type):
 		return _apply_m10(type, effect, source)
-	if FB_TYPES.has(type):
-		return _apply_fb(type, effect, source)
+	if type == &"add_floor_slot":  # Lada „+1 SLOT” – limit wspolny z Kluczem
+		return Run.backroom != null and Run.backroom.add_floor_slot(source)
 	match type:
 		&"periodic":
 			var inner: Variant = effect.get("effect", {})
@@ -668,7 +661,7 @@ func _apply_m7(type: StringName, effect: Dictionary, source: StringName) -> bool
 	return false
 
 
-## Typy M4 (krysztaly, Zaplecze, Lada, zetony), M5 (schematic_goal_met) i M6 (pomocnicy) – wydzielone z apply_effect.
+## Typy M4 (krysztaly, Zaplecze, Lada, zetony) i M6 (pomocnicy) – wydzielone z apply_effect.
 func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool:
 	if type == &"hire_helper" or type == &"start_with_helper" or type == &"chute_upgrade" or M7_TYPES.has(type) \
 			or M8_TYPES.has(type):
@@ -696,44 +689,13 @@ func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool
 			return add_machine_boost(StringName(str(effect.get("boost", ""))), int(effect.get("machine", -1)),
 				float(effect.get("value", 1.0)), source, DB.balance.s_to_ticks(float(effect.get("duration_s", 0.0))),
 				chip2 if chip2 is Dictionary else {})
-		&"ransom_step":
-			return Run.counter != null and Run.counter.add_ransom_level(source)
 		&"counter_item_unlock":
 			unlocked_items[StringName(str(effect.get("item", "")))] = source
-			return true
-
-		&"schematic_goal_met":
-			# M5: Remembered Drawing – martwe od 21.12.2026 (nic nie czyta schematic_goals).
-			schematic_goals.append({"tier": int(effect.get("tier", 0)), "family": str(effect.get("family", "")),
-				"source": String(source)})
 			return true
 	return false
 
 
-## Feedback 14.11.2026: add_floor_slot (Lada „+1 SLOT” – limit wspolny z Kluczem), machine_temper (HARTOWANIE –
-## params.machine z Lady).
-func _apply_fb(type: StringName, effect: Dictionary, source: StringName) -> bool:
-	if type == &"tribute_debt" or type == &"sand_on_credit":
-		return _apply_credit(type, effect, source)
-	if type == &"add_floor_slot":
-		return Run.backroom != null and Run.backroom.add_floor_slot(source)
-	return Run.machines != null and Run.machines.temper(int(effect.get("machine", -1)), source)
-
-
-## D256 (decyzja autora 15.11.2026): tribute_debt {count, mult} – dlug na nastepne Daniny (TributeSystem.add_debt);
-## sand_on_credit {value, count, mult} – +value s piasku teraz (Hourglass.add_sand, poza limitem zabojstw) i ten sam
-## dlug (Godzina na Kredyt, Dluga Noc). false (nic nie dodane) przy wylaczonej Daninie albo count <= 0.
-func _apply_credit(type: StringName, effect: Dictionary, source: StringName) -> bool:
-	if Run.tribute == null or not Run.tribute.enabled() or int(effect.get("count", 0)) <= 0:
-		return false
-	if not Run.tribute.add_debt(int(effect.get("count", 0)), float(effect.get("mult", 1.0)), source):
-		return false
-	if type == &"sand_on_credit":
-		Hourglass.add_sand(DB.balance.s_to_ticks(float(effect.get("value", 0.0))), source)
-	return true
-
-
-## Z08 (D207, D220): Tlum / Sito / kucie pierscieni tylko z Lady – CounterSystem juz zaplacil. false = max.
+## Z08 (D207, D220): Tlum / kucie pierscieni tylko z Lady – CounterSystem juz zaplacil. false = max.
 func _chute_upgrade(effect: Dictionary, source: StringName) -> bool:
 	var path := StringName(str(effect.get("path", "")))
 	if Run.chute == null or Run.chute.next_level(path).is_empty():
@@ -817,10 +779,6 @@ func _remove_where(pred: Callable) -> int:
 			hooks.remove_at(i)
 			if not hooks.any(func(x: Dictionary) -> bool: return x["event"] == event):
 				_disconnect_event(event)
-			n += 1
-	for i in range(schematic_goals.size() - 1, -1, -1):
-		if pred.call(schematic_goals[i]):
-			schematic_goals.remove_at(i)
 			n += 1
 	for i in range(start_helpers.size() - 1, -1, -1):
 		if pred.call(start_helpers[i]):

@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" path="res://scripts/ui/survivor_card.gd" id="1"]
 
-[node name="SurvivorCard" type="PanelContainer"]
+[node name="SurvivorCard" type="Control"]
 script = ExtResource("1")

@@ -63,16 +63,6 @@ static func start_machine_id() -> StringName:
 	return CharacterSystem.start_machine(Run.character)
 
 
-## Rodzina wybrana dla perka z wyborem (Meta.perk_choices); brak wyboru = rodzina Maszyny startowej postaci
-## (M5 §7 ROBOCZE; M11 Q-211). Czyta GameAPI (choose_perk_option – Remembered Drawing).
-static func perk_family_choice(perk: StringName) -> StringName:
-	var c := StringName(str(Meta.perk_choices.get(String(perk), "")))
-	if FAMILIES.has(c):
-		return c
-	var start := DB.machine(start_machine_id()) as MachineDef
-	return start.family if start != null else FAMILIES[0]
-
-
 func tick(_ticks: int = 1) -> void:
 	pass
 

@@ -1,13 +1,12 @@
 # Zrzuty kontrolne M7 (Grafik, faza B): Hakownia z Piecem, TrophyPop, tooltip Zsypu, rzadcy z poświatą, Naznaczony,
-# `YEARS n` w HUD, dymek Próby ze Szczególnym (−15), wybór Różańca, bryły 2/4 Gniazd, Stół płonie przed Końcem
-# życia, Chór ze Szczególnym – w prawdziwej grze (main.tscn) na PRAWDZIWYM stanie: akcje przez GameAPI.decide
-# (buy_hook, trophy_hang, trophy_burn, buy_crowd, open_room…), a to, czego gracz nie wywołuje akcją (Trofeum z
-# zabójstwa, ofiara przy pierścieniu, lata Naznaczonego), tą samą funkcją systemu co w grze (jak testy GUT) – tylko
-# w tej scenie testowej.
+# `YEARS n` w HUD, dymek Próby ze Szczególnym (−15), wybór Różańca, bryły 2/4 Gniazd, Chór ze Szczególnym –
+# w prawdziwej grze (main.tscn) na PRAWDZIWYM stanie: akcje przez GameAPI.decide (buy_hook, trophy_hang,
+# trophy_burn, buy_crowd, open_room…), a to, czego gracz nie wywołuje akcją (Trofeum z zabójstwa, ofiara przy
+# pierścieniu, lata Naznaczonego), tą samą funkcją systemu co w grze (jak testy GUT) – tylko w tej scenie testowej.
 # Użycie: godot --path . res://tests/scenes/m7_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 10 -- --state=<stan> [--locale=pl] [--motion=reduced]
 # Stany: hooks, hooks_sel, hooks_empty, hooks_burn, cellar, cellar_rings, trial, trial5,
-#   rosary, plinth, burn, choir, hooks_cap (limit zabójstw zużyty do 0:07 – Piec ucięty: `+0:07 · CAP`, Q-143)
+#   rosary, plinth, choir, hooks_cap (limit zabójstw zużyty do 0:07 – Piec ucięty: `+0:07 · CAP`, Q-143)
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -94,8 +93,6 @@ func _setup() -> void:
 			_decide(&"debug_buy_schematics")
 			_decide(&"build_machine", {"machine": "acid_vat"})
 			_decide(&"build_machine", {"machine": "great_wheel"})
-		"burn":  # koniec życia → Stół płonie (ParchmentBurn) przed podsumowaniem
-			_decide(&"debug_end_life")
 		"choir":  # Q-132: demon ze stałym miejscem i tekst Szczególnego na ekranie Chóru
 			_decide(&"open_backroom")
 			await _frames(2)

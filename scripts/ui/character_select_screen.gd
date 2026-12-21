@@ -1,12 +1,14 @@
 # Wybór postaci (ScreenCharacterSelect) – układ z 21.12.2026 (życzenie autora): ilustracja wybranej postaci na cały
 # ekran (`char_screen_<id>`, CharArtStage), w lewym górnym rogu sztandar nazwy (ScreenBanner – ten sam co Sklep
 # i Alembik) z nazwą postaci („THE BUTCHER”…), pod nim tabliczka informacji (opis, plus / minus liczbami, MOC KLASY,
-# Maszyna startowa; zablokowana – zagadka i cele odblokowania z postępem), na dole na środku rząd kamieni postaci
+# Maszyna startowa), na dole na środku rząd kamieni postaci
 # (CharStoneRow: glif postaci, zablokowana – czarny kamień ze znakiem zapytania) – wybór tylko klikiem w kamień,
-# bez strzałek na ekranie. W prawym dolnym rogu tabliczka startu `BEGIN LIFE <n>` (zablokowana – wyłączona).
-# Zmiana postaci: czarna mgła (CharArtStage, ~0,46 s; „Ogranicz ruch” – przenikanie), treść sztandaru i tabliczki
-# podmienia się w połowie przejścia, gdy ekran zakrywa mgła. Klawiatura / pad (← → / A D, Enter) zostają.
-# Wejścia a / b / c, „żywa” ilustracja i zasłona po starcie – CharEnterFx (domyślnie wyłączone); sygnały
+# bez strzałek na ekranie. Na zablokowaną postać nie da się wejść (decyzja autora 21.12): najechanie albo klik w
+# ciemny kamień pokazuje nad nim tylko podpowiedź „musisz wypełnić cele” z warunkiem; klawiatura ją omija.
+# W prawym dolnym rogu tabliczka startu `BEGIN`.
+# Zmiana postaci (CharArtStage, CharEnterFx): cięcie przez czerń w motywie postaci, „żywa”
+# ilustracja i zasłona po starcie; „Ogranicz ruch” – przenikanie. Treść sztandaru i tabliczki podmienia się w trakcie
+# przejścia, gdy ekran jest zakryty. Klawiatura / pad (← → / A D, Enter) zostają. Sygnały
 # `character_previewed` i `confirm_fx_started` to haki na dźwięk.
 # UI tylko czyta snapshot (`characters[]`, `class_power` {effect, max, chance, mult}) i woła `begin_life {character}`
 # (enabled / why_disabled z available_actions).
@@ -23,7 +25,8 @@ const INFO_PAD := 20
 const INFO_A := 0.86  # krycie tabliczki informacji nad ilustracją
 const STONES_BOTTOM := 24
 const BEGIN_SIZE := Vector2(440, 75)
-const LOCKED_DIM := 0.84  # przyciemnienie ilustracji zablokowanej postaci (prawie czerń – tajemnica)
+const TIP_W := 420
+const TIP_GAP := 12.0  # od górnej krawędzi uniesionego kamienia
 const SOCKET := Vector2(16, 24)
 const SOCKET_GAP := 8
 
@@ -36,6 +39,7 @@ var _banner: ScreenBanner
 var _info: PanelContainer
 var _body: VBoxContainer
 var _stones: CharStoneRow
+var _tip: PanelContainer  # podpowiedź zablokowanej postaci
 var _begin_btn: PlaqueButton
 var _tut: Label
 var _panel_fx: CharEnterPanel
@@ -53,6 +57,8 @@ func _ready() -> void:
 	_chars = CharBits.characters(_snap)
 	var flow: Dictionary = _snap.get("start_flow", {})
 	_sel = CharBits.find(_chars, str(args.get("selected", flow.get("selected", ""))))
+	if not _unlocked(_sel):
+		_sel = _step(1)
 	var under := ColorRect.new()
 	under.color = Pal.INK
 	under.size = Vector2(1920, 1080)
@@ -77,7 +83,7 @@ func _ready() -> void:
 	_panel_fx = CharEnterPanel.new(_banner, _info, _body, INFO_POS.x)
 	_art.swapped.connect(_on_swapped)
 	EventBus.tutorial_shown.connect(_on_tutorial)
-	_art.show_character(str(_cur().get("id", "")), _dim(_cur()), false)
+	_art.show_character(str(_cur().get("id", "")), false)
 	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
 
@@ -85,34 +91,44 @@ func _cur() -> Dictionary:
 	return _chars[_sel] if _sel < _chars.size() else {}
 
 
-func _dim(c: Dictionary) -> float:
-	return 0.0 if bool(c.get("unlocked", false)) else LOCKED_DIM
+func _unlocked(i: int) -> bool:
+	return i >= 0 and i < _chars.size() and bool((_chars[i] as Dictionary).get("unlocked", false))
 
 
-## Wybiera postać `i` (klik w kamień, klawiatura): kamień od razu, ilustracja i treść przez mgłę.
+## Najbliższa odblokowana postać w stronę `dir` (z zawijaniem); brak innej – obecna.
+func _step(dir: int) -> int:
+	for k in range(1, _chars.size()):
+		var i := posmod(_sel + dir * k, _chars.size())
+		if _unlocked(i):
+			return i
+	return _sel
+
+
+## Wybiera postać `i` (klik w kamień, klawiatura): kamień od razu, ilustracja i treść cięciem. Zablokowana –
+## bez zmiany, tylko podpowiedź nad kamieniem.
 func pick(i: int) -> void:
-	if _chars.is_empty() or _curtain != null:
+	if i < 0 or i >= _chars.size() or _curtain != null:
 		return
-	var side := 1 if i > _sel else -1
-	i = posmod(i, _chars.size())
+	if not _unlocked(i):
+		_show_tip(i)
+		return
 	if i == _sel:
 		return
 	_sel = i
-	var fx := CharEnterFx.active() != &"fog"
+	var fx := CharEnterFx.cuts()
 	_stones.press_fx = fx
 	_stones.select(i)
 	var c := _cur()
 	if fx:
 		_panel_fx.hide_out()
-	_art.side = side
-	_art.show_character(str(c.get("id", "")), _dim(c), true)
+	_art.show_character(str(c.get("id", "")), true)
 	character_previewed.emit(str(c.get("id", "")))
 
 
-## Połowa przejścia: nowa treść; przy wejściach a / b / c sztandar i tabliczka wjeżdżają z lewej.
+## Połowa przejścia: nowa treść; przy cięciu sztandar i tabliczka wjeżdżają z lewej.
 func _on_swapped() -> void:
 	_fill()
-	if _art.busy() and CharEnterFx.active() != &"fog":
+	if _art.busy() and CharEnterFx.cuts():
 		_panel_fx.slide_in()
 	else:
 		_panel_fx.settle()
@@ -129,6 +145,7 @@ func _on_tutorial(p: Dictionary) -> void:
 func _build_stones() -> void:
 	_stones = CharStoneRow.new()
 	_stones.name = "Stones"
+	_stones.locked_pickable = false
 	var items: Array = []
 	for c: Dictionary in _chars:
 		items.append({"id": str(c.get("id", "")), "unlocked": bool(c.get("unlocked", false))})
@@ -137,9 +154,54 @@ func _build_stones() -> void:
 	_stones.position = Vector2(roundf((1920.0 - _stones.size.x) * 0.5),
 		1080.0 - STONES_BOTTOM - CharStoneRow.row_height())
 	_stones.picked.connect(pick)
+	_stones.hovered.connect(_show_tip)
 	ScreenFit.mark(_stones, &"center", &"end")
 	TutorialHint.tag(_stones, "character_thumbs")  # samouczek modalny (D250): wybór postaci
 	TutorialHint.tag(_stones, "character_arrows")  # dawne strzałki – krok samouczka wskazuje teraz kamienie
+
+
+## Podpowiedź nad kamieniem zablokowanej postaci `i` („musisz wypełnić cele” + warunek); inny indeks – chowa.
+func _show_tip(i: int) -> void:
+	if _tip != null:
+		_tip.queue_free()
+		_tip = null
+	if i < 0 or i >= _chars.size() or _unlocked(i):
+		return
+	_tip = PanelContainer.new()
+	_tip.name = "LockedTip"
+	_tip.theme_type_variation = &"PanelContainer"
+	_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tip.custom_minimum_size = Vector2(TIP_W, 0)
+	var col := UiBits.vbox(8)
+	var head := _silk(tr("UI_CHAR_LOCKED_TITLE"), 16, Pal.FLESH)
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(head)
+	var goal := _text(_goal_text(i), Pal.BONE, TIP_W - 2 * INFO_PAD)
+	goal.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(goal)
+	_tip.add_child(col)
+	_stones.add_child(_tip)
+	_place_tip(i)
+	_place_tip.call_deferred(i)  # wysokość znana dopiero po zawinięciu tekstu
+
+
+## Dół podpowiedzi TIP_GAP nad kamieniem, środek nad jego środkiem.
+func _place_tip(i: int) -> void:
+	if _tip == null:
+		return
+	_tip.reset_size()
+	var t := _stones.tiles()[i]
+	_tip.position = Vector2(t.position.x + t.size.x * 0.5 - _tip.size.x * 0.5, -TIP_GAP - _tip.size.y).round()
+
+
+## Warunek odblokowania ze snapshotu (`unlock_hint` {key, args, name_args {pole: klucz tr()}}).
+func _goal_text(i: int) -> String:
+	var hint: Dictionary = (_chars[i] as Dictionary).get("unlock_hint", {})
+	var fmt: Dictionary = (hint.get("args", {}) as Dictionary).duplicate()
+	var names: Dictionary = hint.get("name_args", {})
+	for k: String in names:
+		fmt[k] = tr(str(names[k]))
+	return tr(str(hint.get("key", ""))).format(fmt)
 
 
 ## Tabliczka startu w prawym dolnym rogu (PlaqueButton, D261).
@@ -155,24 +217,23 @@ func _build_begin() -> void:
 
 func _fill_begin(c: Dictionary) -> void:
 	var a := CharBits.action(&"begin_life", "character", str(c.get("id", "")))
-	var on := bool(c.get("unlocked", false)) and bool(a.get("enabled", false))
+	var on := bool(a.get("enabled", false))
 	var why := tr("WHY_%s" % str(a.get("why_disabled", "locked")).to_upper())
 	if on:
-		var meta: Dictionary = _snap.get("meta", {})
-		_begin_btn.text = tr("UI_BEGIN_LIFE_FMT").format({"n": CharBits.to_roman(int(meta.get("lives_played", 0)) + 1)})
+		_begin_btn.text = tr("UI_BEGIN")
 	else:
 		_begin_btn.text = why
 	_begin_btn.disabled = not on
 	_begin_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if on else Control.CURSOR_ARROW
 	_begin_btn.tooltip_text = "" if on else why
 	# tabliczka poszerza się pod dłuższy napis – przyklejona prawym brzegiem
-	_begin_btn.size = _begin_btn.get_combined_minimum_size().max(BEGIN_SIZE)
+	_begin_btn.size = _begin_btn.get_combined_minimum_size().max(BEGIN_SIZE) \
+		.max(Vector2(_begin_btn.needed_width(), 0))  # rozmiar min. bywa jeszcze sprzed zmiany napisu
 	_begin_btn.position = Vector2(1920 - MARGIN, 1080 - MARGIN) - _begin_btn.size
 
 
 func _can_begin(id: String) -> bool:
-	return bool(_cur().get("unlocked", false)) \
-		and bool(CharBits.action(&"begin_life", "character", id).get("enabled", false))
+	return _unlocked(_sel) and bool(CharBits.action(&"begin_life", "character", id).get("enabled", false))
 
 
 ## Start życia; z CharEnterFx.confirm_fx najpierw zasłona w motywie postaci, decyzja po jej zamknięciu.
@@ -192,13 +253,17 @@ func _begin() -> void:
 	confirm_fx_started.emit(id)
 
 
+## Życie nie ruszyło (akcja niedostępna / odrzucona) – zasłona znika i można wybierać dalej.
 func _on_curtain_closed(id: String) -> void:
-	if _can_begin(id):
-		_decide_begin(id)
+	if _can_begin(id) and _decide_begin(id):
+		return
+	_curtain.queue_free()
+	_curtain = null
+	_art.reset_push()
 
 
-func _decide_begin(id: String) -> void:
-	GameAPI.decide({"id": "begin_life", "params": {"character": id}})
+func _decide_begin(id: String) -> bool:
+	return bool(GameAPI.decide({"id": "begin_life", "params": {"character": id}}).get("ok", false))
 
 
 func _input(event: InputEvent) -> void:
@@ -213,9 +278,9 @@ func _input(event: InputEvent) -> void:
 	if k != null:
 		match k.keycode:
 			KEY_LEFT, KEY_A, KEY_Q:
-				pick(_sel - 1)
+				pick(_step(-1))
 			KEY_RIGHT, KEY_D, KEY_E:
-				pick(_sel + 1)
+				pick(_step(1))
 			KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
 				_begin()
 			_:
@@ -224,9 +289,9 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventJoypadButton:
 		if event.is_action_pressed(&"ui_left"):
-			pick(_sel - 1)
+			pick(_step(-1))
 		elif event.is_action_pressed(&"ui_right"):
-			pick(_sel + 1)
+			pick(_step(1))
 		elif event.is_action_pressed(&"ui_accept"):
 			_begin()
 		else:
@@ -261,13 +326,9 @@ func _build_info() -> void:
 ## Podmiana treści (sztandar, tabliczka, start) – w połowie przejścia mgły.
 func _fill() -> void:
 	var c := _cur()
-	var unlocked := bool(c.get("unlocked", false))
-	_banner.set_title(str(c.get("name_key", "")) if unlocked else "???")
+	_banner.set_title(str(c.get("name_key", "")))
 	UiBits.clear(_body)
-	if unlocked:
-		_fill_unlocked(c)
-	else:
-		_fill_locked(c)
+	_fill_body(c)
 	_info.reset_size()
 	_fill_begin(c)
 
@@ -322,7 +383,7 @@ func _rule() -> Control:
 
 
 ## Opis „kim jest” (CHAR_<ID>_DESC albo motto), styl gry, plus / minus, MOC KLASY, Maszyna startowa.
-func _fill_unlocked(c: Dictionary) -> void:
+func _fill_body(c: Dictionary) -> void:
 	var style := str(c.get("style_key", ""))
 	if style != "":
 		_body.add_child(_silk(tr(style), 16, Pal.FLESH))
@@ -445,53 +506,3 @@ func _sockets(n: int, col: Color, caption: String) -> Control:
 		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(l)
 	return row
-
-
-## Zablokowana: zagadka, `UNLOCK · ANY ONE OF` i cele z paskiem postępu (liczby z systemu).
-func _fill_locked(c: Dictionary) -> void:
-	var hint := str(c.get("locked_hint_key", ""))
-	_body.add_child(_text(tr(hint) if hint != "" else tr("UI_LOCKED_DESC"), Pal.BONE_SHADE, _w()))
-	var goals: Array = c.get("goals", [])
-	if goals.is_empty():
-		return
-	_body.add_child(_gap(16))
-	_body.add_child(_rule())
-	_body.add_child(_gap(14))
-	var head := "UI_UNLOCK"
-	if goals.size() >= 2:
-		head = "UI_ANY_ONE_OF" if str(c.get("mode", "")) == "any" else "UI_ALL_OF"
-	_body.add_child(_silk(tr(head), 16, Pal.FLESH))
-	for g: Dictionary in goals:
-		_body.add_child(_gap(10))
-		_body.add_child(_meter(g))
-
-
-## Cel: nazwa 16 `bone-shade` + wartość 16 `bone` po prawej, pasek 14 (`void-deep`, obrys 2 `ink`, wypełnienie
-## `flesh` z odstępem 3). UI liczy tylko proporcję paska z current / target.
-func _meter(g: Dictionary) -> Control:
-	var kind := str(g.get("kind", ""))
-	var cur := float(g.get("current", 0.0))
-	var target := float(g.get("target", 0.0))
-	var key: String = {"lives_played": "UI_GOAL_LIVES_SHORT", "recruited_total": "UI_GOAL_RECRUITED_SHORT",
-		"best_life_s": "UI_GOAL_SURVIVE_SHORT", "best_years": "UI_GOAL_YEARS_SHORT"}.get(kind, "")
-	var col := UiBits.vbox(4)
-	var row := UiBits.hbox(12)
-	var nl := _silk(tr(key).format({"target": CharBits.goal_value(kind, target)}) if key != "" else kind,
-		16, Pal.BONE_SHADE)
-	nl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(nl)
-	var shown := minf(cur, target) if target > 0.0 else cur
-	row.add_child(_silk("%s / %s" % [CharBits.goal_value(kind, shown), CharBits.goal_value(kind, target)], 16,
-		Pal.BONE))
-	col.add_child(row)
-	var prog := 1.0 if bool(g.get("met", false)) else (clampf(cur / target, 0.0, 1.0) if target > 0.0 else 0.0)
-	var bar := Control.new()
-	bar.custom_minimum_size = Vector2(_w(), 14)
-	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bar.draw.connect(func() -> void:
-		var r := Rect2(Vector2.ZERO, bar.size)
-		bar.draw_rect(r, Pal.VOID_DEEP)
-		bar.draw_rect(r.grow(-1), Pal.INK, false, 2.0)
-		bar.draw_rect(Rect2(3, 3, roundf((r.size.x - 6) * prog), r.size.y - 6), Pal.FLESH))
-	col.add_child(bar)
-	return col

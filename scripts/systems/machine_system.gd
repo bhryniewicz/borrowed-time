@@ -66,8 +66,6 @@ class MachineInst:
 	## M8: Zaciecie – Maszyna stoi do tego ticku czasu zycia (0 = nie stoi); doomed – Rozbiorka po koncu cyklu.
 	var stall_until_tick: int = 0
 	var doomed: bool = false
-	## Feedback 14.11.2026 (HARTOWANIE, Lada temper): poziom hartowania – tempo × (1 + machines.temper_speed_step × n).
-	var temper: int = 0
 	## Z13: waluty zaplacone przy budowie {blood, souls} (zwrot salvage_currency_pct przy rozbiorce).
 	var paid: Dictionary = {}
 
@@ -83,7 +81,7 @@ class MachineInst:
 			"progress": 1.0 - float(work_left_ticks) / float(work_total_ticks) if work_total_ticks > 0 else 0.0,
 			"crystal": String(crystal), "cycles": cycles, "last_loot": last_loot.duplicate(true), "free": is_free,
 			"repeating": repeating, "series_size": series_size, "victims_count": victims.size(),
-			"doomed": doomed, "temper": temper,
+			"doomed": doomed,
 		}
 
 
@@ -311,7 +309,7 @@ func dismantle(inst_id: int, cause: StringName = &"player") -> int:
 		"machine": m.id, "def": String(m.def_id), "refund_scrap": refund, "cells": cells,
 		"crystal_lost": String(m.crystal), "slots_used": Run.slots_used, "slots_total": Run.slots_total,
 		"cause": String(cause), "tier": m.tier, "family": String(m.family),
-		"refund_blood": int(back["blood"]), "refund_souls": int(back["souls"]), "temper": m.temper,
+		"refund_blood": int(back["blood"]), "refund_souls": int(back["souls"]),
 	})
 	return refund
 
@@ -362,21 +360,7 @@ func speed(m: MachineInst) -> float:
 	var v := effects.machine_speed(m.id)
 	if Run.helpers != null and Run.helpers.active_at(m.id) != null:
 		v *= effects.stat(&"helper_machine_speed_mult")
-	if m.temper > 0:
-		v *= 1.0 + float(DB.balance.get_value("machines.temper_speed_step", 0.0)) * m.temper
 	return v
-
-
-## Feedback 14.11.2026 (HARTOWANIE): +1 poziom hartowania Maszyny (efekt machine_temper – Lada zaplacila; limit =
-## dlugosc listy cen counter.temper_prices). false = brak Maszyny. -> machine_tempered.
-func temper(inst_id: int, source: StringName) -> bool:
-	var m := get_inst(inst_id)
-	if m == null:
-		return false
-	m.temper += 1
-	EventBus.emit(&"machine_tempered", {"machine": m.id, "def": String(m.def_id), "family": String(m.family),
-		"level": m.temper, "speed": speed(m), "source": String(source)})
-	return true
 
 
 # --- krysztaly (M4) --------------------------------------------------------------------------------------------

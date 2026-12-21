@@ -1,4 +1,4 @@
-# CharEnterPanel – ruch sztandaru i tabliczki cech przy zmianie postaci (warianty a / b / c, CharEnterFx): stara
+# CharEnterPanel – ruch sztandaru i tabliczki cech przy zmianie postaci (CharEnterFx): stara
 # treść szybko wyjeżdża za lewą krawędź, po podmianie nowa wjeżdża z lewej z wyhamowaniem, a wiersze tabliczki
 # dojeżdżają jeden po drugim (razem najwyżej ROWS_S). Rusza tylko pozycję x – układ liczą kontenery.
 class_name CharEnterPanel

@@ -102,10 +102,6 @@ const TROPHY_POP_Y := 24
 ## Sprzątanie ekranu głównego (autor 19.12.2026): licznik do następnej fali nad Zsypem (bramą ofiar) ukryty –
 ## czas gry (klepsydra w prawym panelu) zostaje. Licznik straconych `−N` pod nim zostaje.
 const SHOW_WAVE_TIMER := false
-## Danina (TRIBUTE) zniknęła z ekranu głównego (autor 19.12.2026: „useless – z ekranu, nie z kodu”); kod Daniny
-## zostaje – true przywraca plakietkę `TRIBUTE 1:27` w rogu pola. Okno żądania z PAY w dymku demona (J4DemonBar)
-## zostaje, dopóki Danina jest włączona w logice (`tribute.enabled`) – inaczej kara za brak spłaty byłaby niewidoczna.
-const SHOW_TRIBUTE := false
 
 @onready var _play: Control = $PlayField
 @onready var _world: Control = %World
@@ -138,7 +134,6 @@ var _tray_full_msg := ""  # M7: auto-spalenie (przed `trophy_added` tego samego 
 var _rosary: RosaryPanel  # M7: wybór Różańca (członek Chóru + klasa)
 @onready var _demon_bar: J4DemonBar = %DemonBar
 @onready var _wave: J4WaveBadge = %WaveBadge
-@onready var _tribute_badge: J4TributeBadge = %TributeBadge  # D246: licznik Daniny stale na polu
 var _perk_strip: PerkStrip
 var _perk_sig := ""
 var _room_frame_shown := false
@@ -171,7 +166,6 @@ func _ready() -> void:
 	%OfferSlot.add_child(fp)
 	fp.position = Vector2.ZERO
 	_wave.show_timer = SHOW_WAVE_TIMER
-	_tribute_badge.visible = SHOW_TRIBUTE
 	_perk_strip = PerkStrip.new()
 	_perk_strip.layout = PERK_STRIP_LAYOUT
 	var bottom := $BottomLayer as Control
@@ -251,8 +245,6 @@ func _process(delta: float) -> void:
 		_wall.sync(snap.get("chute", {}), delta)
 		_wave.anchor = _play.get_global_transform().affine_inverse() * _wall.chute_center_global()
 		_wave.sync(snap, delta)
-		if SHOW_TRIBUTE:
-			_tribute_badge.sync(snap, delta)
 		_demon_bar.sync(snap, delta)
 		_sync_perks(snap)
 		_sync_room_frame()
@@ -813,7 +805,7 @@ func _open_years_screen(sid: String) -> void:
 	_close_years_screen(sid)
 	var node := (load(YEARS_SCREENS[sid]) as PackedScene).instantiate() as Control
 	node.call(&"setup", _game_won if sid == "game_end" else {})
-	if sid == "shackle_pick":  # nad każdą nakładką pola (np. Lada – Danina może przekroczyć próg), w ramie pola
+	if sid == "shackle_pick":  # nad każdą nakładką pola, w ramie pola
 		var hold := Control.new()
 		hold.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hold.position = _play.position

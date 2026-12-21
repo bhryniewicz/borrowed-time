@@ -1869,38 +1869,6 @@
       "note": "v5 panel: ikona wnęki w stanie „wymaga uwagi” (czerwona rampa) – ilustracja HD (filtr liniowy)"
     },
     {
-      "id": "side_icon_scroll",
-      "file": "assets/ui/side_panel/v5/icons_hd/schematics-scroll.png",
-      "size": [
-        81,
-        100
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "NIEUŻYWANE (21.12.2026: wnęka SCHEMATICS w prawym panelu (Stół kreślarski) usunięta; plik zostaje do decyzji autora) – v5 panel: ikona wnęki kategorii (szara rampa kamienia) – ilustracja HD (filtr liniowy)"
-    },
-    {
-      "id": "side_icon_scroll_alert",
-      "file": "assets/ui/side_panel/v5/icons_hd/schematics-scroll-alert.png",
-      "size": [
-        81,
-        100
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "NIEUŻYWANE (21.12.2026: wnęka SCHEMATICS w prawym panelu (Stół kreślarski) usunięta; plik zostaje do decyzji autora) – v5 panel: ikona wnęki w stanie „wymaga uwagi” (czerwona rampa) – ilustracja HD (filtr liniowy)"
-    },
-    {
       "id": "side_icon_gear",
       "file": "assets/ui/side_panel/v5/icons_hd/machine-gear.png",
       "size": [
@@ -6740,22 +6708,6 @@
       "filter": "linear"
     },
     {
-      "id": "icon_tribute",
-      "file": "assets/sprites/v3/workshop/counter/item-tribute.png",
-      "size": [
-        220,
-        260
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "ok",
-      "source": "v3: assets/Counter/item-tribute.png",
-      "note": "D246: ikona licznika Daniny (kielich v3 z dawnej pozycji Lady `tribute`, 33×39 px na ekranie); krew – wariant _reduced",
-      "display_scale": 0.15,
-      "filter": "linear"
-    },
-    {
       "id": "chip_frenzy",
       "file": "assets/sprites/v3/e6/chip_frenzy.png",
       "size": [
@@ -7996,27 +7948,6 @@
       "_old_scale": 3
     },
     {
-      "id": "schem_ink_blot",
-      "file": "assets/sprites/v3/workshop/schematics/schem_ink_blot.png",
-      "size": [
-        39,
-        27
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/schem_ink_blot.png",
-      "note": "NIEUŻYWANE (21.12.2026: Stół kreślarski wyrzucony z gry; plik zostaje do decyzji autora) – kleks tuszu `void` na pergaminie (zakup schematu, klatka końcowa) ×3",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        13,
-        9
-      ],
-      "_old_scale": 3
-    },
-    {
       "id": "schem_ink_breath_chamber",
       "file": "assets/sprites/v3/workshop/schematics/schem_ink_breath_chamber.png",
       "size": [
@@ -8227,153 +8158,6 @@
       "_old_scale": 3
     },
     {
-      "id": "schem_node_available",
-      "file": "assets/sprites/v3/workshop/schematics/schem_node_available.png",
-      "size": [
-        174,
-        174
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/schem_node_available.png",
-      "note": "NIEUŻYWANE (21.12.2026: Stół kreślarski wyrzucony z gry; plik zostaje do decyzji autora) – ramka węzła Stołu – stan available (karta 54×54 od 2,2; rysunek 48×48 od 5,5) ×3",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        58,
-        58
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "schem_node_bought",
-      "file": "assets/sprites/v3/workshop/schematics/schem_node_bought.png",
-      "size": [
-        174,
-        174
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/schem_node_bought.png",
-      "note": "NIEUŻYWANE (21.12.2026: Stół kreślarski wyrzucony z gry; plik zostaje do decyzji autora) – ramka węzła Stołu – stan bought (karta 54×54 od 2,2; rysunek 48×48 od 5,5) ×3",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        58,
-        58
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "schem_node_goal",
-      "file": "assets/sprites/v3/workshop/schematics/schem_node_goal.png",
-      "size": [
-        174,
-        174
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/schem_node_goal.png",
-      "note": "NIEUŻYWANE (21.12.2026: Stół kreślarski wyrzucony z gry; plik zostaje do decyzji autora) – ramka węzła Stołu – stan goal (karta 54×54 od 2,2; rysunek 48×48 od 5,5) ×3",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        58,
-        58
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "schem_node_legendary",
-      "file": "assets/sprites/v3/workshop/schematics/schem_node_legendary.png",
-      "size": [
-        174,
-        174
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/schem_node_legendary.png",
-      "note": "NIEUŻYWANE (21.12.2026: Stół kreślarski wyrzucony z gry; plik zostaje do decyzji autora) – ramka węzła Stołu – stan legendary (karta 54×54 od 2,2; rysunek 48×48 od 5,5) ×3",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        58,
-        58
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "schem_node_locked",
-      "file": "assets/sprites/v3/workshop/schematics/schem_node_locked.png",
-      "size": [
-        174,
-        174
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/schem_node_locked.png",
-      "note": "NIEUŻYWANE (21.12.2026: Stół kreślarski wyrzucony z gry; plik zostaje do decyzji autora) – ramka węzła Stołu – stan locked (karta 54×54 od 2,2; rysunek 48×48 od 5,5) ×3",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        58,
-        58
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "schem_node_selected",
-      "file": "assets/sprites/v3/workshop/schematics/schem_node_selected.png",
-      "size": [
-        174,
-        174
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/schem_node_selected.png",
-      "note": "NIEUŻYWANE (21.12.2026: Stół kreślarski wyrzucony z gry; plik zostaje do decyzji autora) – wybrany węzeł: narożniki 6×2 px `blood` na ramce 58×58 (nakładka) ×3",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        58,
-        58
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "schem_offer_card",
-      "file": "assets/sprites/v3/workshop/schematics/schem_offer_card.png",
-      "size": [
-        360,
-        516
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/schem_offer_card.png",
-      "note": "NIEUŻYWANE (21.12.2026: oferta schematu demona wyrzucona z gry; plik zostaje do decyzji autora) – karta oferty schematu 120×172 ×2 (= 240×344, jak FateCard): ramka `flesh`, okno ilustracji 108×72 od 6,6 (scena kładzie schem_ink_<id> 48×48 ×3 = 144 px w oknie 216×144), nazwa/opis/cena – tekst UI",
-      "display_scale": 0.6667,
-      "filter": "linear",
-      "_old_size": [
-        120,
-        172
-      ],
-      "_old_scale": 2
-    },
-    {
       "id": "schem_parchment",
       "file": "assets/sprites/v3/workshop/schematics/schem_parchment.png",
       "size": [
@@ -8391,48 +8175,6 @@
       "_old_size": [
         445,
         323
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "schem_seal",
-      "file": "assets/sprites/v3/workshop/schematics/schem_seal.png",
-      "size": [
-        33,
-        33
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/schem_seal.png",
-      "note": "NIEUŻYWANE (21.12.2026: Stół kreślarski wyrzucony z gry; plik zostaje do decyzji autora) – pieczęć woskowa `blood`/`scab` z blikiem `bone` – węzeł BOUGHT (×3)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        11,
-        11
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "schem_seal_goal",
-      "file": "assets/sprites/v3/workshop/schematics/schem_seal_goal.png",
-      "size": [
-        33,
-        33
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/schem_seal_goal.png",
-      "note": "NIEUŻYWANE (21.12.2026: Stół kreślarski wyrzucony z gry; plik zostaje do decyzji autora) – pieczęć celu (klepsydra `bone-shade` na `void`, obręcz `scab`) – węzeł GOAL, środek dolnej krawędzi (×3)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        11,
-        11
       ],
       "_old_scale": 3
     },
@@ -9709,61 +9451,6 @@
       ],
       "filter": "linear",
       "note": "work: przenikanie 1 kl. pośr. (8→16 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
-    },
-    {
-      "id": "schematics_ink_blot",
-      "file": "assets/anim/schematics/schematics_ink_blot.png",
-      "category": "Animacje",
-      "size": [
-        48,
-        33
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        2,
-        2,
-        2,
-        2,
-        2,
-        2
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/schematics/schematics.tres",
-      "animations": [
-        "ink_blot"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/schematics/schematics_ink_blot.png",
-      "filter": "linear"
-    },
-    {
-      "id": "schematics_seal_stamp",
-      "file": "assets/anim/schematics/schematics_seal_stamp.png",
-      "category": "Animacje",
-      "size": [
-        40,
-        40
-      ],
-      "frames": 3,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        2,
-        4
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/schematics/schematics.tres",
-      "animations": [
-        "seal_stamp"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/schematics/schematics_seal_stamp.png",
-      "filter": "linear"
     },
     {
       "id": "chip_slow_sand",
@@ -11970,37 +11657,6 @@
       ],
       "status": "ok",
       "source": "v3: assets/Animations/trophy/trophy_pop.png",
-      "filter": "linear"
-    },
-    {
-      "id": "schematics_parchment_burn",
-      "file": "assets/anim/schematics/schematics_parchment_burn.png",
-      "category": "Animacje",
-      "size": [
-        256,
-        186
-      ],
-      "frames": 8,
-      "fps": 8,
-      "loop": false,
-      "durations": [
-        2,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": 7,
-      "gore": "none",
-      "spriteframes": "assets/anim/schematics/schematics.tres",
-      "animations": [
-        "parchment_burn"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/schematics/schematics_parchment_burn.png",
       "filter": "linear"
     },
     {
@@ -18679,62 +18335,6 @@
       ]
     },
     {
-      "id": "char_condemned",
-      "file": "assets/sprites/characters/char_condemned.png",
-      "size": [
-        256,
-        400
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-condemned.png",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Postać grywalna v4d (Skazaniec) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
-      "filter": "linear",
-      "display_scale": 2.0,
-      "_old_size": [
-        128,
-        200
-      ]
-    },
-    {
-      "id": "char_condemned_locked",
-      "file": "assets/sprites/characters/char_condemned_locked.png",
-      "size": [
-        256,
-        400
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-condemned-locked.png",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Sylwetka zablokowanej postaci v4d (Skazaniec): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
-      "filter": "linear",
-      "display_scale": 2.0,
-      "_old_size": [
-        128,
-        200
-      ]
-    },
-    {
-      "id": "bg_char_condemned",
-      "file": "assets/sprites/backgrounds/bg_char_condemned.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla/tla-postaci/tla/charbg-condemned.png (19.11.2026) – art/v6_charbg/gen_charbg.py",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Tło postaci v6 (D267) 1920×1080 natywnie, Linear; podłoga y≈918 (stopy postaci); prawa część pod panelem (kompromis)",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
       "id": "thumb_char_condemned",
       "file": "assets/sprites/characters/thumb_char_condemned.png",
       "size": [
@@ -18775,94 +18375,6 @@
         40,
         40
       ]
-    },
-    {
-      "id": "head_char_condemned",
-      "file": "assets/sprites/characters/head_char_condemned.png",
-      "size": [
-        108,
-        108
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-condemned.png (głowa)",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Miniatura głowy v4d (Skazaniec) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "head_char_condemned_locked",
-      "file": "assets/sprites/characters/head_char_condemned_locked.png",
-      "size": [
-        108,
-        108
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-condemned-locked.png (głowa)",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Czarna sylwetka głowy v4d (Skazaniec) 108×108 – kafel zablokowanej postaci na wyborze v6.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "char_butcher",
-      "file": "assets/sprites/characters/char_butcher.png",
-      "size": [
-        256,
-        400
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-butcher.png",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Postać grywalna v4d (Rzeźnik) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
-      "filter": "linear",
-      "display_scale": 2.0,
-      "_old_size": [
-        128,
-        200
-      ]
-    },
-    {
-      "id": "char_butcher_locked",
-      "file": "assets/sprites/characters/char_butcher_locked.png",
-      "size": [
-        256,
-        400
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-butcher-locked.png",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Sylwetka zablokowanej postaci v4d (Rzeźnik): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
-      "filter": "linear",
-      "display_scale": 2.0,
-      "_old_size": [
-        128,
-        200
-      ]
-    },
-    {
-      "id": "bg_char_butcher",
-      "file": "assets/sprites/backgrounds/bg_char_butcher.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla/tla-postaci/tla/charbg-butcher.png (19.11.2026) – art/v6_charbg/gen_charbg.py",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Tło postaci v6 (D267) 1920×1080 natywnie, Linear; podłoga y≈918 (stopy postaci); prawa część pod panelem (kompromis)",
-      "filter": "linear",
-      "display_scale": 1.0
     },
     {
       "id": "thumb_char_butcher",
@@ -18907,100 +18419,6 @@
       ]
     },
     {
-      "id": "head_char_butcher",
-      "file": "assets/sprites/characters/head_char_butcher.png",
-      "size": [
-        108,
-        108
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-butcher.png (głowa)",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Miniatura głowy v4d (Rzeźnik) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "head_char_butcher_locked",
-      "file": "assets/sprites/characters/head_char_butcher_locked.png",
-      "size": [
-        108,
-        108
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-butcher-locked.png (głowa)",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Czarna sylwetka głowy v4d (Rzeźnik) 108×108 – kafel zablokowanej postaci na wyborze v6.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "char_penitent",
-      "file": "assets/sprites/characters/char_penitent.png",
-      "size": [
-        256,
-        400
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-penitent.png",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Postać grywalna v4d (Pokutnik) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
-      "filter": "linear",
-      "display_scale": 2.0,
-      "_old_size": [
-        128,
-        200
-      ]
-    },
-    {
-      "id": "char_penitent_locked",
-      "file": "assets/sprites/characters/char_penitent_locked.png",
-      "size": [
-        256,
-        400
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-penitent-locked.png",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Sylwetka zablokowanej postaci v4d (Pokutnik): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
-      "filter": "linear",
-      "display_scale": 2.0,
-      "_old_size": [
-        128,
-        200
-      ]
-    },
-    {
-      "id": "bg_char_penitent",
-      "file": "assets/sprites/backgrounds/bg_char_penitent.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/bg-penitent.png",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; tło postaci (Pokutnik) 640×360 ×3 = 1920×1080",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        640,
-        360
-      ],
-      "_old_scale": 3
-    },
-    {
       "id": "thumb_char_penitent",
       "file": "assets/sprites/characters/thumb_char_penitent.png",
       "size": [
@@ -19041,100 +18459,6 @@
         40,
         40
       ]
-    },
-    {
-      "id": "head_char_penitent",
-      "file": "assets/sprites/characters/head_char_penitent.png",
-      "size": [
-        108,
-        108
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-penitent.png (głowa)",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Miniatura głowy v4d (Pokutnik) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "head_char_penitent_locked",
-      "file": "assets/sprites/characters/head_char_penitent_locked.png",
-      "size": [
-        108,
-        108
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-penitent-locked.png (głowa)",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Czarna sylwetka głowy v4d (Pokutnik) 108×108 – kafel zablokowanej postaci na wyborze v6.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "char_gambler",
-      "file": "assets/sprites/characters/char_gambler.png",
-      "size": [
-        256,
-        400
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-gambler.png",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Postać grywalna v4d (Hazardzista) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
-      "filter": "linear",
-      "display_scale": 2.0,
-      "_old_size": [
-        128,
-        200
-      ]
-    },
-    {
-      "id": "char_gambler_locked",
-      "file": "assets/sprites/characters/char_gambler_locked.png",
-      "size": [
-        256,
-        400
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-gambler-locked.png",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Sylwetka zablokowanej postaci v4d (Hazardzista): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
-      "filter": "linear",
-      "display_scale": 2.0,
-      "_old_size": [
-        128,
-        200
-      ]
-    },
-    {
-      "id": "bg_char_gambler",
-      "file": "assets/sprites/backgrounds/bg_char_gambler.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/bg-gambler.png",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; tło postaci (Hazardzista) 640×360 ×3 = 1920×1080",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        640,
-        360
-      ],
-      "_old_scale": 3
     },
     {
       "id": "thumb_char_gambler",
@@ -19179,100 +18503,6 @@
       ]
     },
     {
-      "id": "head_char_gambler",
-      "file": "assets/sprites/characters/head_char_gambler.png",
-      "size": [
-        108,
-        108
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-gambler.png (głowa)",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Miniatura głowy v4d (Hazardzista) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "head_char_gambler_locked",
-      "file": "assets/sprites/characters/head_char_gambler_locked.png",
-      "size": [
-        108,
-        108
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-gambler-locked.png (głowa)",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Czarna sylwetka głowy v4d (Hazardzista) 108×108 – kafel zablokowanej postaci na wyborze v6.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "char_clockmaker",
-      "file": "assets/sprites/characters/char_clockmaker.png",
-      "size": [
-        256,
-        400
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-clockmaker.png",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Postać grywalna v4d (Zegarmistrz) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
-      "filter": "linear",
-      "display_scale": 2.0,
-      "_old_size": [
-        128,
-        200
-      ]
-    },
-    {
-      "id": "char_clockmaker_locked",
-      "file": "assets/sprites/characters/char_clockmaker_locked.png",
-      "size": [
-        256,
-        400
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-clockmaker-locked.png",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Sylwetka zablokowanej postaci v4d (Zegarmistrz): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
-      "filter": "linear",
-      "display_scale": 2.0,
-      "_old_size": [
-        128,
-        200
-      ]
-    },
-    {
-      "id": "bg_char_clockmaker",
-      "file": "assets/sprites/backgrounds/bg_char_clockmaker.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/bg-clockmaker.png",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; tło postaci (Zegarmistrz) 640×360 ×3 = 1920×1080",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        640,
-        360
-      ],
-      "_old_scale": 3
-    },
-    {
       "id": "thumb_char_clockmaker",
       "file": "assets/sprites/characters/thumb_char_clockmaker.png",
       "size": [
@@ -19313,76 +18543,6 @@
         40,
         40
       ]
-    },
-    {
-      "id": "head_char_clockmaker",
-      "file": "assets/sprites/characters/head_char_clockmaker.png",
-      "size": [
-        108,
-        108
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-clockmaker.png (głowa)",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Miniatura głowy v4d (Zegarmistrz) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "head_char_clockmaker_locked",
-      "file": "assets/sprites/characters/head_char_clockmaker_locked.png",
-      "size": [
-        108,
-        108
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-clockmaker-locked.png (głowa)",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Czarna sylwetka głowy v4d (Zegarmistrz) 108×108 – kafel zablokowanej postaci na wyborze v6.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "bg_char_select",
-      "file": "assets/sprites/backgrounds/bg_char_select.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "art/bible/wzorce/tla/tlo_cellar12.png (wzorzec ComfyUI) – kadr cover 1920×1080, przesunięcie w pionie 0,12 (jak makieta A)",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Tło wyboru postaci „Szereg skazańców” (18.12.2026, makieta A) – piwnica z łukami; ekran sam przyciemnia i winietuje. Do podmiany przez autora (jedno id: CharacterSelectScreen.BG_ID).",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "bg_char_locked",
-      "file": "assets/sprites/backgrounds/bg_char_locked.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/bg-locked.png",
-      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; tło zablokowanej postaci",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        640,
-        360
-      ],
-      "_old_scale": 3
     },
     {
       "id": "char_screen_condemned",
@@ -19465,22 +18625,6 @@
       "display_scale": 1.0
     },
     {
-      "id": "char_enter_brush",
-      "file": "assets/sprites/characters/enter/char_enter_brush.png",
-      "size": [
-        960,
-        540
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_enter_masks.py (proceduralnie, 21.12.2026 – ROBOCZE)",
-      "note": "Maska wejścia postaci, wariant a (R czas farby, G włosie, B suchy brzeg); dane shadera, nie obraz.",
-      "filter": "linear",
-      "display_scale": 2.0
-    },
-    {
       "id": "char_enter_motif_condemned",
       "file": "assets/sprites/characters/enter/char_enter_motif_condemned.png",
       "size": [
@@ -19561,8 +18705,8 @@
       "display_scale": 2.0
     },
     {
-      "id": "char_paint_map_a",
-      "file": "assets/sprites/characters/paint/char_paint_map_a.png",
+      "id": "char_paint_map_h3",
+      "file": "assets/sprites/characters/paint/char_paint_map_h3.png",
       "size": [
         1920,
         1080
@@ -19572,280 +18716,8 @@
       "category": "Postacie",
       "status": "placeholder",
       "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
-      "track": "assets/sprites/characters/paint/char_paint_track_a.json",
-      "note": "Mapa malowania planszy odblokowania postaci – wariant a: szeroki pędzel, 13 łuków, ~3 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
-      "filter": "nearest"
-    },
-    {
-      "id": "char_paint_map_b",
-      "file": "assets/sprites/characters/paint/char_paint_map_b.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
-      "track": "assets/sprites/characters/paint/char_paint_track_b.json",
-      "note": "Mapa malowania planszy odblokowania postaci – wariant b: podmalówka w chłodnym fiolecie + drugie przejście ze szczegółem i kolorem, ~4,2 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
-      "filter": "nearest"
-    },
-    {
-      "id": "char_paint_map_b2",
-      "file": "assets/sprites/characters/paint/char_paint_map_b2.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
-      "track": "assets/sprites/characters/paint/char_paint_track_b2.json",
-      "note": "Mapa malowania planszy odblokowania postaci – wariant b2 (domyślny, wybór autora 21.12.2026): jak b, ale oba przejścia od razu w kolorze (pierwsze zgrubne, rozmyte; drugie – szczegół), bez laserunku, ~3,8 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
-      "filter": "nearest"
-    },
-    {
-      "id": "char_paint_map_d1",
-      "file": "assets/sprites/characters/paint/char_paint_map_d1.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
-      "track": "assets/sprites/characters/paint/char_paint_track_d1.json",
-      "note": "Mapa malowania planszy odblokowania postaci – wariant d1 (propozycja 21.12.2026, jedno przejście od razu w kolorze, bez laserunku): 6 pionowych łukowych pociągnięć (w dół / w górę) kolumnami od lewej do prawej, ~2,4 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
-      "filter": "nearest"
-    },
-    {
-      "id": "char_paint_map_d2",
-      "file": "assets/sprites/characters/paint/char_paint_map_d2.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
-      "track": "assets/sprites/characters/paint/char_paint_track_d2.json",
-      "note": "Mapa malowania planszy odblokowania postaci – wariant d2 (propozycja 21.12.2026, jedno przejście od razu w kolorze, bez laserunku): 5 długich poziomych pociągnięć od lewej do prawej krawędzi, pasami z góry na dół, ~2,6 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
-      "filter": "nearest"
-    },
-    {
-      "id": "char_paint_map_d3",
-      "file": "assets/sprites/characters/paint/char_paint_map_d3.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
-      "track": "assets/sprites/characters/paint/char_paint_track_d3.json",
-      "note": "Mapa malowania planszy odblokowania postaci – wariant d3 (propozycja 21.12.2026, jedno przejście od razu w kolorze, bez laserunku): 7 szerokich ukośnych pociągnięć (~35°) kaskadą od lewego górnego do prawego dolnego rogu, ~2,3 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
-      "filter": "nearest"
-    },
-    {
-      "id": "char_paint_map_d4",
-      "file": "assets/sprites/characters/paint/char_paint_map_d4.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
-      "track": "assets/sprites/characters/paint/char_paint_track_d4.json",
-      "note": "Mapa malowania planszy odblokowania postaci – wariant d4 (propozycja 21.12.2026, jedno przejście od razu w kolorze, bez laserunku): jedno ciągłe pociągnięcie serpentyną (bez oderwania pędzla) kolumnami od lewej do prawej, ~3 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
-      "filter": "nearest"
-    },
-    {
-      "id": "char_paint_map_e2a",
-      "file": "assets/sprites/characters/paint/char_paint_map_e2a.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
-      "track": "assets/sprites/characters/paint/char_paint_track_e2a.json",
-      "note": "Mapa malowania planszy odblokowania postaci – wariant e2a (propozycja 21.12.2026, jedno przejście od razu w kolorze): węższe (170–230 px) dłuższe, spokojne poziome pociągnięcia frontem w prawo, z końcówką pędzla, ~2 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
-      "filter": "nearest"
-    },
-    {
-      "id": "char_paint_map_e2b",
-      "file": "assets/sprites/characters/paint/char_paint_map_e2b.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
-      "track": "assets/sprites/characters/paint/char_paint_track_e2b.json",
-      "note": "Mapa malowania planszy odblokowania postaci – wariant e2b (propozycja 21.12.2026, jedno przejście od razu w kolorze): krótsze, gęstsze poziome pociągnięcia (120–170 px), impasto, bez końcówki, ~1,9 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
-      "filter": "nearest"
-    },
-    {
-      "id": "char_paint_map_e4a",
-      "file": "assets/sprites/characters/paint/char_paint_map_e4a.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
-      "track": "assets/sprites/characters/paint/char_paint_track_e4a.json",
-      "note": "Mapa malowania planszy odblokowania postaci – wariant e4a (propozycja 21.12.2026, jedno przejście od razu w kolorze): serpentyna pędzlem ~220 px kolumnami w prawo + krótkie poprawki, z końcówką, ~2,2 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
-      "filter": "nearest"
-    },
-    {
-      "id": "char_paint_map_e4b",
-      "file": "assets/sprites/characters/paint/char_paint_map_e4b.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
-      "track": "assets/sprites/characters/paint/char_paint_track_e4b.json",
-      "note": "Mapa malowania planszy odblokowania postaci – wariant e4b (propozycja 21.12.2026, jedno przejście od razu w kolorze): gęstsza, szybsza serpentyna pędzlem ~165 px + więcej poprawek, bez końcówki, ~2 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
-      "filter": "nearest"
-    },
-    {
-      "id": "char_paint_map_f1",
-      "file": "assets/sprites/characters/paint/char_paint_map_f1.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
-      "track": "assets/sprites/characters/paint/char_paint_track_f1.json",
-      "note": "Mapa malowania planszy odblokowania – wariant f1 (propozycja 21.12.2026): 5 grubych ukosów, 2,0 s. Tekstura DANYCH.",
-      "filter": "nearest"
-    },
-    {
-      "id": "char_paint_map_f2",
-      "file": "assets/sprites/characters/paint/char_paint_map_f2.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
-      "track": "assets/sprites/characters/paint/char_paint_track_f2.json",
-      "note": "Mapa malowania planszy odblokowania – wariant f2 (propozycja 21.12.2026): 5 zamachów ręki (łuki), 2,0 s. Tekstura DANYCH.",
-      "filter": "nearest"
-    },
-    {
-      "id": "char_paint_map_f3",
-      "file": "assets/sprites/characters/paint/char_paint_map_f3.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
-      "track": "assets/sprites/characters/paint/char_paint_track_f3.json",
-      "note": "Mapa malowania planszy odblokowania – wariant f3 (propozycja 21.12.2026): 5 grubych + 3 szybkie poprawki, 2,0 s. Tekstura DANYCH.",
-      "filter": "nearest"
-    },
-    {
-      "id": "char_paint_map_g1",
-      "file": "assets/sprites/characters/paint/char_paint_map_g1.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
-      "track": "assets/sprites/characters/paint/char_paint_track_g1.json",
-      "note": "Mapa malowania planszy odblokowania – wariant g1 (21.12.2026, kierunek autora: całość, potem kolor): 5 zamachów f2 bez koloru, potem kolor tymi samymi zamachami, 2,4 s. Tekstura DANYCH RGBA: R + G podmalówka, B + A kolor (gen_char_paint_maps.py).",
-      "filter": "nearest"
-    },
-    {
-      "id": "char_paint_map_g2",
-      "file": "assets/sprites/characters/paint/char_paint_map_g2.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
-      "track": "assets/sprites/characters/paint/char_paint_track_g2.json",
-      "note": "Mapa malowania planszy odblokowania – wariant g2 (21.12.2026, kierunek autora: całość, potem kolor): 5 zamachów f2 bez koloru, potem kolor trzema bardzo szerokimi maźnięciami, 2,1 s. Tekstura DANYCH RGBA: R + G podmalówka, B + A kolor (gen_char_paint_maps.py).",
-      "filter": "nearest"
-    },
-    {
-      "id": "char_paint_map_g3",
-      "file": "assets/sprites/characters/paint/char_paint_map_g3.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
-      "track": "assets/sprites/characters/paint/char_paint_track_g3.json",
-      "note": "Mapa malowania planszy odblokowania – wariant g3 (21.12.2026, kierunek autora: całość, potem kolor): 5 zamachów f2 bez koloru, potem fiolet szeroko i akcenty krótkimi dotknięciami, 2,3 s. Tekstura DANYCH RGBA: R + G podmalówka, B + A kolor (gen_char_paint_maps.py).",
-      "filter": "nearest"
-    },
-    {
-      "id": "char_paint_map_c",
-      "file": "assets/sprites/characters/paint/char_paint_map_c.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
-      "track": "assets/sprites/characters/paint/char_paint_track_c.json",
-      "note": "Mapa malowania planszy odblokowania postaci – wariant c: suchy, szybki, ekspresyjny – wiele krótkich pociągnięć, prześwity, ~2,2 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
+      "track": "assets/sprites/characters/paint/char_paint_track_h3.json",
+      "note": "Mapa malowania – jedyna, wspólna dla wszystkich malowanych ilustracji (CharPaintStage): wariant h3 „wężykiem” (wybór autora 21.12.2026) – 5 pionowych pasów na zmianę w dół i w górę bez koloru, potem kolor tak samo, 2,05 s. Tekstura DANYCH RGBA: R + G szarość, B + A kolor (gen_char_paint_maps.py).",
       "filter": "nearest"
     },
     {
@@ -20716,21 +19588,6 @@
       "display_scale": 1.0
     },
     {
-      "id": "menu_demon_full",
-      "category": "Ekrany",
-      "file": "assets/sprites/v3/menu/menu_demon_full.png",
-      "size": [
-        600,
-        960
-      ],
-      "scale": 1,
-      "frames": 1,
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-full-hd.png",
-      "note": "NIEUŻYWANE (21.12.2026: jedynym użyciem był ekran oferty schematu demona (wyrzucony); plik zostaje do decyzji autora) – v3 Zawoalowany faza 1, cała postać – menu główne 500×800 na (1250, 200)",
-      "filter": "linear"
-    },
-    {
       "id": "menu_demon_mini",
       "category": "Ekrany",
       "file": "assets/sprites/v3/menu/menu_demon_mini.png",
@@ -20920,77 +19777,6 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
       "note": "awatar demona na dolnym pasku, faza 3 (D183), speaking; 192 → 84 px"
-    },
-    {
-      "id": "demon_full_p2",
-      "file": "assets/sprites/v3/demon/demon_full_p2.png",
-      "size": [
-        600,
-        960
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-full-hd.png",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "NIEUŻYWANE (21.12.2026: jedynym użyciem był ekran oferty schematu demona (wyrzucony); plik zostaje do decyzji autora) – Zawoalowany faza 2, cała postać – oferta schematu (E1), kadr ok. 1100×1760 od (-200,300) jak menu_demon_full (faza 1)"
-    },
-    {
-      "id": "demon_full_p3",
-      "file": "assets/sprites/v3/demon/demon_full_p3.png",
-      "size": [
-        600,
-        960
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-full-hd.png",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "NIEUŻYWANE (21.12.2026: jedynym użyciem był ekran oferty schematu demona (wyrzucony); plik zostaje do decyzji autora) – Zawoalowany faza 3, cała postać – oferta schematu (E1)"
-    },
-    {
-      "id": "demon_death_beam",
-      "file": "assets/anim/demon_death/demon_death_beam.png",
-      "category": "Animacje",
-      "size": [
-        960,
-        540
-      ],
-      "scale": 1,
-      "display_scale": 2,
-      "filter": "linear",
-      "frames": 13,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        3,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        2,
-        1,
-        1,
-        3
-      ],
-      "hit_frame": 9,
-      "gore": "none",
-      "spriteframes": "assets/anim/demon_death/demon_death.tres",
-      "animations": [
-        "beam"
-      ],
-      "status": "placeholder",
-      "source": "v3: assets/Demon/p2/bust-c (zamknięty uśmiech) → p3/bust-c, otwarcie szczęki siatką + zielone światło z gardzieli (grace) do pełnego ekranu; generator art/anim_v3/src/_gen_demon_death.py",
-      "note": "Koniec życia: demon (faza 3) otwiera paszczę, zielone światło leci na gracza; kadr 960×540 × display_scale 2 = pełny ekran; hit = błysk (klatka 9); stan końcowy = ciemna zieleń z winietą"
     },
     {
       "id": "transition_sand",
@@ -26200,100 +24986,6 @@
       "note": "płótno 420x480 px pliku, zaczep (210, 210) = środek okna pola bonusowego; klatki przycięte w atlas, AtlasTexture.margin odtwarza płótno. Warstwa body: na poziomie pola (gra chowa statyczny symbol pola na czas pokazu). Pokaz 2,0 s; wariant big (3 w linii). Czaszka Jackpotu: błysk i skok (tik 9), kłapanie szczęką, fontanna kropli krwi i okruchów kości (warstwa coins – dawne monety, 17.12.2026). „Ogranicz ruch”: pominąć."
     },
     {
-      "id": "reel_bonus_win_jackpot_big_coins",
-      "file": "assets/anim/reels_bonus/reel_win_jackpot_big_coins.png",
-      "category": "Animacje",
-      "size": [
-        210,
-        240
-      ],
-      "anchor": [
-        105.0,
-        105.0
-      ],
-      "scale": 1,
-      "display_scale": 2,
-      "filter": "nearest",
-      "frames": 57,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        2,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        3
-      ],
-      "hit_frame": 8,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_bonus/reels_bonus_jackpot_big.tres",
-      "animations": [
-        "win_jackpot_big_coins"
-      ],
-      "place": {
-        "space": "pole",
-        "pos": "środek okna pola (WIN_X/WIN_Y × 519/869 + x panelu 1401)"
-      },
-      "layer": "coins",
-      "symbol": "jackpot",
-      "big": true,
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/sym_scar_jackpot/README.md",
-      "note": "NIEUŻYWANE (monety usunięte z UI 17.12.2026; plik zostaje). płótno 210x240 px pliku, zaczep (105, 105) = środek okna pola bonusowego; klatki przycięte w atlas, AtlasTexture.margin odtwarza płótno. Warstwa coins: na samym wierzchu (kolejność: rays → over → coins). Połowa rozdzielczości: AnimatedSprite2D.scale = 2, texture_filter NEAREST. Pokaz 2,0 s; wariant big (3 w linii). Czaszka Jackpotu: błysk i skok (tik 9), kłapanie szczęką, fontanna kropli krwi i okruchów kości (warstwa coins – dawne monety, 17.12.2026). „Ogranicz ruch”: pominąć."
-    },
-    {
       "id": "reel_bonus_win_jackpot_big_over",
       "file": "assets/anim/reels_bonus/reel_win_jackpot_big_over.png",
       "category": "Animacje",
@@ -26466,100 +25158,6 @@
       "status": "placeholder",
       "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/sym_scar_jackpot/README.md",
       "note": "płótno 210x240 px pliku, zaczep (105, 105) = środek okna pola bonusowego; klatki przycięte w atlas, AtlasTexture.margin odtwarza płótno. Warstwa rays: nad polami, POD warstwą over (kolejność: rays → over → coins). Połowa rozdzielczości: AnimatedSprite2D.scale = 2, texture_filter NEAREST. Pokaz 2,0 s; wariant big (3 w linii). Czaszka Jackpotu: błysk i skok (tik 9), kłapanie szczęką, fontanna kropli krwi i okruchów kości (warstwa coins – dawne monety, 17.12.2026). „Ogranicz ruch”: pominąć."
-    },
-    {
-      "id": "reel_bonus_win_jackpot_coins",
-      "file": "assets/anim/reels_bonus/reel_win_jackpot_coins.png",
-      "category": "Animacje",
-      "size": [
-        210,
-        240
-      ],
-      "anchor": [
-        105.0,
-        105.0
-      ],
-      "scale": 1,
-      "display_scale": 2,
-      "filter": "nearest",
-      "frames": 57,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        2,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        3
-      ],
-      "hit_frame": 8,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_bonus/reels_bonus_jackpot.tres",
-      "animations": [
-        "win_jackpot_coins"
-      ],
-      "place": {
-        "space": "pole",
-        "pos": "środek okna pola (WIN_X/WIN_Y × 519/869 + x panelu 1401)"
-      },
-      "layer": "coins",
-      "symbol": "jackpot",
-      "big": false,
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/sym_scar_jackpot/README.md",
-      "note": "NIEUŻYWANE (monety usunięte z UI 17.12.2026; plik zostaje). płótno 210x240 px pliku, zaczep (105, 105) = środek okna pola bonusowego; klatki przycięte w atlas, AtlasTexture.margin odtwarza płótno. Warstwa coins: na samym wierzchu (kolejność: rays → over → coins). Połowa rozdzielczości: AnimatedSprite2D.scale = 2, texture_filter NEAREST. Pokaz 2,0 s (60 tików @30); przy kilku liniach speed_scale 1.333. Czaszka Jackpotu: błysk i skok (tik 9), kłapanie szczęką, fontanna kropli krwi i okruchów kości (warstwa coins – dawne monety, 17.12.2026). Wariant big = 3 w linii. „Ogranicz ruch”: pominąć, klatka 0 idle_jackpot i od razu wynik."
     },
     {
       "id": "reel_bonus_win_jackpot_over",
@@ -27935,1158 +26533,6 @@
       "note": "kapiąca krew: klatki 0-7 pęcznienie i oderwanie (kotwica góra-środek), klatka 8 kropla w locie (ruch w silniku), klatki 9-14 rozprysk (kotwica dół-środek). Start (wejście): –. Szczegóły ruchu: README przemiany. "
     },
     {
-      "id": "reel_banner_pas_in",
-      "file": "assets/anim/reels_banner/pas_in.png",
-      "category": "Animacje",
-      "size": [
-        480,
-        102
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 8,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner.tres",
-      "animations": [
-        "pas_in"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": [
-          -20,
-          369
-        ]
-      },
-      "layer": "banner",
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – żelazna belka (ramka void + scab/scab-dark, nity) otwiera się od środka w pionie; wyjście = od tyłu. Skala ×3 NEAREST (1 lp = 3 px)."
-    },
-    {
-      "id": "reel_banner_napis_in_pl",
-      "file": "assets/anim/reels_banner/napis_in_pl.png",
-      "category": "Animacje",
-      "size": [
-        328,
-        102
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 50,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 24,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_pl.tres",
-      "animations": [
-        "napis_in"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": [
-          208,
-          357
-        ]
-      },
-      "layer": "banner",
-      "lang": "pl",
-      "hit_frames": [
-        3,
-        5,
-        7,
-        9,
-        11,
-        13,
-        15,
-        17,
-        19,
-        24
-      ],
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – litery BTSilkscreenPL (piksel 4 lp) spadają i uderzają grupami (błysk bone → blood), odłamki; kulminacja = błysk całego napisu, potem zacieki. Skala ×3 NEAREST (1 lp = 3 px). Uderzenia liter: [3, 5, 7, 9, 11, 13, 15, 17, 19, 24] (ostatnie = kulminacja)."
-    },
-    {
-      "id": "reel_banner_napis_loop_pl",
-      "file": "assets/anim/reels_banner/napis_loop_pl.png",
-      "category": "Animacje",
-      "size": [
-        328,
-        102
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 30,
-      "fps": 15,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_pl.tres",
-      "animations": [
-        "napis_loop"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": [
-          208,
-          357
-        ]
-      },
-      "layer": "banner",
-      "lang": "pl",
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – kropla odrywa się z zacieku (kl. 6–12), połysk po literach (kl. 19–28). Skala ×3 NEAREST (1 lp = 3 px)."
-    },
-    {
-      "id": "reel_banner_napis_out_pl",
-      "file": "assets/anim/reels_banner/napis_out_pl.png",
-      "category": "Animacje",
-      "size": [
-        328,
-        102
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 15,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 0,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_pl.tres",
-      "animations": [
-        "napis_out"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": [
-          208,
-          357
-        ]
-      },
-      "layer": "banner",
-      "lang": "pl",
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – błysk, potem kolumny liter spływają w dół; ostatnia klatka pusta. Skala ×3 NEAREST (1 lp = 3 px)."
-    },
-    {
-      "id": "reel_banner_podtytul_in_pl",
-      "file": "assets/anim/reels_banner/podtytul_in_pl.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        36
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 6,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_pl.tres",
-      "animations": [
-        "podtytul_in"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": [
-          268,
-          543
-        ]
-      },
-      "layer": "banner",
-      "lang": "pl",
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – odsłonięcie od środka z jasną krawędzią; wyjście = od tyłu. Skala ×3 NEAREST (1 lp = 3 px)."
-    },
-    {
-      "id": "reel_banner_podtytul_loop_pl",
-      "file": "assets/anim/reels_banner/podtytul_loop_pl.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        36
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 30,
-      "fps": 15,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 4,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_pl.tres",
-      "animations": [
-        "podtytul_loop"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": [
-          268,
-          543
-        ]
-      },
-      "layer": "banner",
-      "lang": "pl",
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – puls (obrys scab, światło bone) w kl. 4–5 i 19–20, potem strzałki biegną w prawo, ku wajsze. Skala ×3 NEAREST (1 lp = 3 px)."
-    },
-    {
-      "id": "reel_banner_napis_in_en",
-      "file": "assets/anim/reels_banner/napis_in_en.png",
-      "category": "Animacje",
-      "size": [
-        328,
-        102
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 50,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 24,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_en.tres",
-      "animations": [
-        "napis_in"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": [
-          208,
-          357
-        ]
-      },
-      "layer": "banner",
-      "lang": "en",
-      "hit_frames": [
-        3,
-        5,
-        7,
-        9,
-        11,
-        13,
-        15,
-        17,
-        19,
-        24
-      ],
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – litery BTSilkscreenPL (piksel 4 lp) spadają i uderzają grupami (błysk bone → blood), odłamki; kulminacja = błysk całego napisu, potem zacieki. Skala ×3 NEAREST (1 lp = 3 px). Uderzenia liter: [3, 5, 7, 9, 11, 13, 15, 17, 19, 24] (ostatnie = kulminacja)."
-    },
-    {
-      "id": "reel_banner_napis_loop_en",
-      "file": "assets/anim/reels_banner/napis_loop_en.png",
-      "category": "Animacje",
-      "size": [
-        328,
-        102
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 30,
-      "fps": 15,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_en.tres",
-      "animations": [
-        "napis_loop"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": [
-          208,
-          357
-        ]
-      },
-      "layer": "banner",
-      "lang": "en",
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – kropla odrywa się z zacieku (kl. 6–12), połysk po literach (kl. 19–28). Skala ×3 NEAREST (1 lp = 3 px)."
-    },
-    {
-      "id": "reel_banner_napis_out_en",
-      "file": "assets/anim/reels_banner/napis_out_en.png",
-      "category": "Animacje",
-      "size": [
-        328,
-        102
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 15,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 0,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_en.tres",
-      "animations": [
-        "napis_out"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": [
-          208,
-          357
-        ]
-      },
-      "layer": "banner",
-      "lang": "en",
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – błysk, potem kolumny liter spływają w dół; ostatnia klatka pusta. Skala ×3 NEAREST (1 lp = 3 px)."
-    },
-    {
-      "id": "reel_banner_podtytul_in_en",
-      "file": "assets/anim/reels_banner/podtytul_in_en.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        36
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 6,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_en.tres",
-      "animations": [
-        "podtytul_in"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": [
-          268,
-          543
-        ]
-      },
-      "layer": "banner",
-      "lang": "en",
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – odsłonięcie od środka z jasną krawędzią; wyjście = od tyłu. Skala ×3 NEAREST (1 lp = 3 px)."
-    },
-    {
-      "id": "reel_banner_podtytul_loop_en",
-      "file": "assets/anim/reels_banner/podtytul_loop_en.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        36
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 30,
-      "fps": 15,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 4,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_en.tres",
-      "animations": [
-        "podtytul_loop"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": [
-          268,
-          543
-        ]
-      },
-      "layer": "banner",
-      "lang": "en",
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – puls (obrys scab, światło bone) w kl. 4–5 i 19–20, potem strzałki biegną w prawo, ku wajsze. Skala ×3 NEAREST (1 lp = 3 px)."
-    },
-    {
-      "id": "reel_banner_ornament_l_in",
-      "file": "assets/anim/reels_banner/ornament_l_in.png",
-      "category": "Animacje",
-      "size": [
-        240,
-        153
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 30,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 22,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner.tres",
-      "animations": [
-        "ornament_l_in"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": [
-          -20,
-          297
-        ]
-      },
-      "layer": "banner",
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – zakrwawione kolce wyrastają z krawędzi belki od środka na bok; wyjście = od tyłu, 2× szybciej. Skala ×3 NEAREST (1 lp = 3 px)."
-    },
-    {
-      "id": "reel_banner_ornament_l_loop",
-      "file": "assets/anim/reels_banner/ornament_l_loop.png",
-      "category": "Animacje",
-      "size": [
-        240,
-        153
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 30,
-      "fps": 15,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner.tres",
-      "animations": [
-        "ornament_l_loop"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": [
-          -20,
-          297
-        ]
-      },
-      "layer": "banner",
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – błysk biegnie po kolcach od środka na bok (kl. 1–14), reszta spokojna. Skala ×3 NEAREST (1 lp = 3 px)."
-    },
-    {
-      "id": "reel_banner_ornament_r_in",
-      "file": "assets/anim/reels_banner/ornament_r_in.png",
-      "category": "Animacje",
-      "size": [
-        240,
-        153
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 30,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 22,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner.tres",
-      "animations": [
-        "ornament_r_in"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": [
-          700,
-          297
-        ]
-      },
-      "layer": "banner",
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – zakrwawione kolce wyrastają z krawędzi belki od środka na bok; wyjście = od tyłu, 2× szybciej. Skala ×3 NEAREST (1 lp = 3 px)."
-    },
-    {
-      "id": "reel_banner_ornament_r_loop",
-      "file": "assets/anim/reels_banner/ornament_r_loop.png",
-      "category": "Animacje",
-      "size": [
-        240,
-        153
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 30,
-      "fps": 15,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner.tres",
-      "animations": [
-        "ornament_r_loop"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": [
-          700,
-          297
-        ]
-      },
-      "layer": "banner",
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – błysk biegnie po kolcach od środka na bok (kl. 1–14), reszta spokojna. Skala ×3 NEAREST (1 lp = 3 px)."
-    },
-    {
-      "id": "reel_banner_czaszka_in",
-      "file": "assets/anim/reels_banner/czaszka_in.png",
-      "category": "Animacje",
-      "size": [
-        64,
-        80
-      ],
-      "anchor": [
-        32,
-        56
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 13,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 3,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner.tres",
-      "animations": [
-        "czaszka_in"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "ruchomy (silnik): cel lewa (205, 477), prawa (1195, 477) – flip_h"
-      },
-      "layer": "banner",
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – pikselowa czaszka 14×12 (piksel 4 lp): zapłon oczu (kl. 3 = błysk), kłapnięcie; klatka 0 = zgaszona; prawa: flip_h. Skala ×3 NEAREST (1 lp = 3 px)."
-    },
-    {
-      "id": "reel_banner_czaszka_loop",
-      "file": "assets/anim/reels_banner/czaszka_loop.png",
-      "category": "Animacje",
-      "size": [
-        64,
-        80
-      ],
-      "anchor": [
-        32,
-        56
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 30,
-      "fps": 15,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner.tres",
-      "animations": [
-        "czaszka_loop"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "ruchomy (silnik): cel lewa (205, 477), prawa (1195, 477) – flip_h"
-      },
-      "layer": "banner",
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – migotanie żaru w oczodołach, iskry nad czaszką, kłapnięcie w kl. 16–20. Skala ×3 NEAREST (1 lp = 3 px)."
-    },
-    {
-      "id": "reel_banner_uderzenie",
-      "file": "assets/anim/reels_banner/uderzenie.png",
-      "category": "Animacje",
-      "size": [
-        72,
-        72
-      ],
-      "anchor": [
-        36.0,
-        36.0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 10,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 0,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner.tres",
-      "animations": [
-        "uderzenie"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "punkt osadzenia czaszki (silnik)"
-      },
-      "layer": "banner",
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – pikselowy rozbłysk (alarm tylko w kl. 0) i odłamki. Skala ×3 NEAREST (1 lp = 3 px)."
-    },
-    {
       "id": "reel_bigshot_banner_pl_intro",
       "file": "assets/anim/reels_bigshot/banner_pl_intro.png",
       "category": "Animacje",
@@ -29923,47 +27369,6 @@
       "note": "fala po posadzce od krawędzi panelu (1401, 800). Oś czasu i ruchy w silniku: README Wielkiego Strzału."
     },
     {
-      "id": "reel_bigshot_coin_spin",
-      "file": "assets/anim/reels_bigshot/coin_spin.png",
-      "category": "Animacje",
-      "size": [
-        11,
-        11
-      ],
-      "anchor": [
-        5.5,
-        5.5
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 6,
-      "fps": 18,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_bigshot/reels_bigshot.tres",
-      "animations": [
-        "coin_spin"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "cząstka (silnik)"
-      },
-      "layer": "bigshot",
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/strzal/README.md",
-      "note": "NIEUŻYWANE (monety usunięte z UI 17.12.2026; plik zostaje). kropla krwi – kołysanie (dawna moneta, 17.12.2026; id bez zmian), losowa faza. Oś czasu i ruchy w silniku: README Wielkiego Strzału."
-    },
-    {
       "id": "reel_bigshot_blood_drop",
       "file": "assets/anim/reels_bigshot/blood_drop.png",
       "category": "Animacje",
@@ -30042,46 +27447,6 @@
       "note": "rozprysk kropli; ostatnia klatka stoi do 1,0 s. Oś czasu i ruchy w silniku: README Wielkiego Strzału."
     },
     {
-      "id": "reel_bigshot_glint",
-      "file": "assets/anim/reels_bigshot/glint.png",
-      "category": "Animacje",
-      "size": [
-        9,
-        9
-      ],
-      "anchor": [
-        4.5,
-        4.5
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 5,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_bigshot/reels_bigshot.tres",
-      "animations": [
-        "glint"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "na leżącej monecie"
-      },
-      "layer": "bigshot",
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/strzal/README.md",
-      "note": "NIEUŻYWANE (monety usunięte z UI 17.12.2026; plik zostaje). błysk monety. Oś czasu i ruchy w silniku: README Wielkiego Strzału."
-    },
-    {
       "id": "reel_bigshot_frame_glow",
       "file": "assets/anim/reels_bigshot/frame_glow.png",
       "category": "Animacje",
@@ -30119,1997 +27484,6 @@
       "status": "placeholder",
       "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/strzal/README.md",
       "note": "światła ramy w złocie; silnik animuje tylko alfę. Alfa = szczyt × exp(−t / 0,16 s) (README)."
-    },
-    {
-      "id": "reel_banner_static_pas",
-      "file": "assets/anim/reels_banner/static/pas.png",
-      "category": "Animacje",
-      "size": [
-        480,
-        102
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": [
-          -20,
-          369
-        ]
-      },
-      "layer": "banner",
-      "status": "placeholder",
-      "source": "v3: szkic 16.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – pas przyciemnienia (stan końcowy). Stan spoczynku / wariant „ogranicz ruch”."
-    },
-    {
-      "id": "reel_banner_static_napis_pl",
-      "file": "assets/anim/reels_banner/static/napis_pl.png",
-      "category": "Animacje",
-      "size": [
-        328,
-        102
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": [
-          208,
-          357
-        ]
-      },
-      "layer": "banner",
-      "lang": "pl",
-      "status": "placeholder",
-      "source": "v3: szkic 16.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – napis w spoczynku (wariant „ogranicz ruch\")"
-    },
-    {
-      "id": "reel_banner_static_podtytul_pl",
-      "file": "assets/anim/reels_banner/static/podtytul_pl.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        36
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": [
-          268,
-          543
-        ]
-      },
-      "layer": "banner",
-      "lang": "pl",
-      "status": "placeholder",
-      "source": "v3: szkic 16.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – podtytuł w spoczynku. Stan spoczynku / wariant „ogranicz ruch”."
-    },
-    {
-      "id": "reel_banner_static_napis_en",
-      "file": "assets/anim/reels_banner/static/napis_en.png",
-      "category": "Animacje",
-      "size": [
-        328,
-        102
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": [
-          208,
-          357
-        ]
-      },
-      "layer": "banner",
-      "lang": "en",
-      "status": "placeholder",
-      "source": "v3: szkic 16.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – napis w spoczynku (wariant „ogranicz ruch\")"
-    },
-    {
-      "id": "reel_banner_static_podtytul_en",
-      "file": "assets/anim/reels_banner/static/podtytul_en.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        36
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": [
-          268,
-          543
-        ]
-      },
-      "layer": "banner",
-      "lang": "en",
-      "status": "placeholder",
-      "source": "v3: szkic 16.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – podtytuł w spoczynku. Stan spoczynku / wariant „ogranicz ruch”."
-    },
-    {
-      "id": "reel_banner_static_ornament_l",
-      "file": "assets/anim/reels_banner/static/ornament_l.png",
-      "category": "Animacje",
-      "size": [
-        240,
-        153
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": [
-          -20,
-          297
-        ]
-      },
-      "layer": "banner",
-      "status": "placeholder",
-      "source": "v3: szkic 16.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – ornament w spoczynku. Stan spoczynku / wariant „ogranicz ruch”."
-    },
-    {
-      "id": "reel_banner_static_ornament_r",
-      "file": "assets/anim/reels_banner/static/ornament_r.png",
-      "category": "Animacje",
-      "size": [
-        240,
-        153
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": [
-          700,
-          297
-        ]
-      },
-      "layer": "banner",
-      "status": "placeholder",
-      "source": "v3: szkic 16.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – ornament w spoczynku. Stan spoczynku / wariant „ogranicz ruch”."
-    },
-    {
-      "id": "reel_banner_static_czaszka",
-      "file": "assets/anim/reels_banner/static/czaszka.png",
-      "category": "Animacje",
-      "size": [
-        64,
-        80
-      ],
-      "anchor": [
-        32,
-        56
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": [
-          [
-            205,
-            477
-          ],
-          [
-            1195,
-            477
-          ]
-        ],
-        "flip_h_right": true
-      },
-      "layer": "banner",
-      "status": "placeholder",
-      "source": "v3: szkic 16.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – czaszka z żarem (spoczynek); środek czaszki w klatce = (32, 56). Stan spoczynku / wariant „ogranicz ruch”."
-    },
-    {
-      "id": "reel_banner_v4_in",
-      "file": "assets/anim/reels_banner/v4/in.png",
-      "category": "Animacje",
-      "size": [
-        520,
-        320
-      ],
-      "anchor": [
-        260,
-        160
-      ],
-      "scale": 1,
-      "display_scale": 2,
-      "filter": "linear",
-      "frames": 18,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 14,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v4.tres",
-      "animations": [
-        "in"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v4_kartusz",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – wejście: żarzący się punkt w głębi (0–3), kartusz nadlatuje z głębi (4–13), kl. 14 = uderzenie z błyskiem (hit), osiadanie 15–17; ostatnia klatka = spoczynek (potem obraz `kartusz` w pełnej rozdzielczości). Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
-    },
-    {
-      "id": "reel_banner_v4_fala",
-      "file": "assets/anim/reels_banner/v4/fala.png",
-      "category": "Animacje",
-      "size": [
-        400,
-        250
-      ],
-      "anchor": [
-        200,
-        125
-      ],
-      "scale": 1,
-      "display_scale": 4,
-      "filter": "linear",
-      "frames": 12,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 0,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v4.tres",
-      "animations": [
-        "fala"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v4_fala",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – fala uderzenia pod kartuszem: rozbłysk i eliptyczny pierścień światła z pyłem (start = hit wejścia). Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
-    },
-    {
-      "id": "reel_banner_v4_oczy_in",
-      "file": "assets/anim/reels_banner/v4/oczy_in.png",
-      "category": "Animacje",
-      "size": [
-        180,
-        210
-      ],
-      "anchor": [
-        90,
-        140
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 13,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v4.tres",
-      "animations": [
-        "oczy_in"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek czaszki: środek kartusza + [[-338, 2], [338, 2]]; prawa flip_h",
-        "flip_h_right": true
-      },
-      "layer": "banner_v4_oczy",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – zapłon oczu jednej czaszki (lewej; prawa = flip_h): iskra (1), błysk-gwiazda (2 = hit), płomienie wystrzelają i opadają do wysokości pętli; ostatnia ≈ klatka 0 pętli. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
-    },
-    {
-      "id": "reel_banner_v4_oczy_loop",
-      "file": "assets/anim/reels_banner/v4/oczy_loop.png",
-      "category": "Animacje",
-      "size": [
-        180,
-        210
-      ],
-      "anchor": [
-        90,
-        140
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 24,
-      "fps": 12,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v4.tres",
-      "animations": [
-        "oczy_loop"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek czaszki: środek kartusza + [[-338, 2], [338, 2]]; prawa flip_h",
-        "flip_h_right": true
-      },
-      "layer": "banner_v4_oczy",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – płomienie w oczodołach, iskry unoszą się (24 kl. @ 12 fps = 2,0 s); prawa czaszka: flip_h, start od kl. 12. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
-    },
-    {
-      "id": "reel_banner_v4_zar_loop",
-      "file": "assets/anim/reels_banner/v4/zar_loop.png",
-      "category": "Animacje",
-      "size": [
-        520,
-        320
-      ],
-      "anchor": [
-        260,
-        160
-      ],
-      "scale": 1,
-      "display_scale": 2,
-      "filter": "linear",
-      "frames": 20,
-      "fps": 10,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v4.tres",
-      "animations": [
-        "zar_loop"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v4_zar",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – żar run: fala światła biegnie od korony w dół po obu stronach ramy, pole tarczy „oddycha” czerwienią (20 kl. @ 10 fps = 2,0 s); klatka 0 = najciemniej. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
-    },
-    {
-      "id": "reel_banner_v4_krew_loop",
-      "file": "assets/anim/reels_banner/v4/krew_loop.png",
-      "category": "Animacje",
-      "size": [
-        1040,
-        640
-      ],
-      "anchor": [
-        520,
-        320
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 20,
-      "fps": 10,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v4.tres",
-      "animations": [
-        "krew_loop"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v4_krew",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – krople pęcznieją na końcach zacieków, odrywają się i spadają (20 kl. @ 10 fps = 2,0 s). Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
-    },
-    {
-      "id": "reel_banner_v4_napis_in_pl",
-      "file": "assets/anim/reels_banner/v4/napis_in_pl.png",
-      "category": "Animacje",
-      "size": [
-        1040,
-        640
-      ],
-      "anchor": [
-        520,
-        320
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 33,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 23,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v4_pl.tres",
-      "animations": [
-        "napis_in_pl"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v4_napis",
-      "lang": "pl",
-      "hit_frames": [
-        1,
-        3,
-        4,
-        6,
-        7,
-        9,
-        10,
-        12,
-        14,
-        15,
-        17,
-        18,
-        20,
-        21,
-        23
-      ],
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – napis wypala się litera po literze (każda: rozżarzona → stygnie do laki krwi, iskry), przy ostatniej rozbłysk całości (hit); ostatnia = spoczynek. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
-    },
-    {
-      "id": "reel_banner_v4_napis_loop_pl",
-      "file": "assets/anim/reels_banner/v4/napis_loop_pl.png",
-      "category": "Animacje",
-      "size": [
-        1040,
-        640
-      ],
-      "anchor": [
-        520,
-        320
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 11,
-      "fps": 10,
-      "loop": true,
-      "durations": [
-        10,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v4_pl.tres",
-      "animations": [
-        "napis_loop_pl"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v4_napis",
-      "lang": "pl",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – spoczynek (kl. 0 trwa 10 tików = 1,0 s), potem połysk przebiega ukośnie po literach (kl. 1–10); 2,0 s. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
-    },
-    {
-      "id": "reel_banner_v4_podtytul_in_pl",
-      "file": "assets/anim/reels_banner/v4/podtytul_in_pl.png",
-      "category": "Animacje",
-      "size": [
-        1040,
-        640
-      ],
-      "anchor": [
-        520,
-        320
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v4_pl.tres",
-      "animations": [
-        "podtytul_in_pl"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v4_podtytul",
-      "lang": "pl",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – podtytuł wypala się na wstędze od lewej (gorąca krawędź); ostatnia = spoczynek. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
-    },
-    {
-      "id": "reel_banner_v4_podtytul_loop_pl",
-      "file": "assets/anim/reels_banner/v4/podtytul_loop_pl.png",
-      "category": "Animacje",
-      "size": [
-        1040,
-        640
-      ],
-      "anchor": [
-        520,
-        320
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 16,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 8,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v4_pl.tres",
-      "animations": [
-        "podtytul_loop_pl"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v4_podtytul",
-      "lang": "pl",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – puls podtytułu: atrament rozjaśnia się do krwi z poświatą (szczyt kl. 8) i gaśnie (16 kl. @ 8 fps = 2,0 s); klatka 0 = spokojny, czytelny. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
-    },
-    {
-      "id": "reel_banner_v4_out_pl",
-      "file": "assets/anim/reels_banner/v4/out_pl.png",
-      "category": "Animacje",
-      "size": [
-        520,
-        320
-      ],
-      "anchor": [
-        260,
-        160
-      ],
-      "scale": 1,
-      "display_scale": 2,
-      "filter": "linear",
-      "frames": 15,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 0,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v4_pl.tres",
-      "animations": [
-        "out_pl"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v4_out",
-      "lang": "pl",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – wyjście: błysk (0 = hit), kartusz rozsypuje się w żarzący popiół od krawędzi do środka i ciemnieje; ostatnia pusta. Na czas wyjścia silnik chowa wszystkie inne warstwy. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
-    },
-    {
-      "id": "reel_banner_v4_napis_in_en",
-      "file": "assets/anim/reels_banner/v4/napis_in_en.png",
-      "category": "Animacje",
-      "size": [
-        1040,
-        640
-      ],
-      "anchor": [
-        520,
-        320
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 33,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 23,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v4_en.tres",
-      "animations": [
-        "napis_in_en"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v4_napis",
-      "lang": "en",
-      "hit_frames": [
-        1,
-        3,
-        6,
-        8,
-        11,
-        13,
-        16,
-        18,
-        21,
-        23
-      ],
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – napis wypala się litera po literze (każda: rozżarzona → stygnie do laki krwi, iskry), przy ostatniej rozbłysk całości (hit); ostatnia = spoczynek. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
-    },
-    {
-      "id": "reel_banner_v4_napis_loop_en",
-      "file": "assets/anim/reels_banner/v4/napis_loop_en.png",
-      "category": "Animacje",
-      "size": [
-        1040,
-        640
-      ],
-      "anchor": [
-        520,
-        320
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 11,
-      "fps": 10,
-      "loop": true,
-      "durations": [
-        10,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v4_en.tres",
-      "animations": [
-        "napis_loop_en"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v4_napis",
-      "lang": "en",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – spoczynek (kl. 0 trwa 10 tików = 1,0 s), potem połysk przebiega ukośnie po literach (kl. 1–10); 2,0 s. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
-    },
-    {
-      "id": "reel_banner_v4_podtytul_in_en",
-      "file": "assets/anim/reels_banner/v4/podtytul_in_en.png",
-      "category": "Animacje",
-      "size": [
-        1040,
-        640
-      ],
-      "anchor": [
-        520,
-        320
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v4_en.tres",
-      "animations": [
-        "podtytul_in_en"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v4_podtytul",
-      "lang": "en",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – podtytuł wypala się na wstędze od lewej (gorąca krawędź); ostatnia = spoczynek. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
-    },
-    {
-      "id": "reel_banner_v4_podtytul_loop_en",
-      "file": "assets/anim/reels_banner/v4/podtytul_loop_en.png",
-      "category": "Animacje",
-      "size": [
-        1040,
-        640
-      ],
-      "anchor": [
-        520,
-        320
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 16,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 8,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v4_en.tres",
-      "animations": [
-        "podtytul_loop_en"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v4_podtytul",
-      "lang": "en",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – puls podtytułu: atrament rozjaśnia się do krwi z poświatą (szczyt kl. 8) i gaśnie (16 kl. @ 8 fps = 2,0 s); klatka 0 = spokojny, czytelny. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
-    },
-    {
-      "id": "reel_banner_v4_out_en",
-      "file": "assets/anim/reels_banner/v4/out_en.png",
-      "category": "Animacje",
-      "size": [
-        520,
-        320
-      ],
-      "anchor": [
-        260,
-        160
-      ],
-      "scale": 1,
-      "display_scale": 2,
-      "filter": "linear",
-      "frames": 15,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 0,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v4_en.tres",
-      "animations": [
-        "out_en"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v4_out",
-      "lang": "en",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – wyjście: błysk (0 = hit), kartusz rozsypuje się w żarzący popiół od krawędzi do środka i ciemnieje; ostatnia pusta. Na czas wyjścia silnik chowa wszystkie inne warstwy. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
-    },
-    {
-      "id": "reel_banner_v4_kartusz",
-      "file": "assets/anim/reels_banner/v4/kartusz.png",
-      "category": "Animacje",
-      "size": [
-        1040,
-        640
-      ],
-      "anchor": [
-        520,
-        320
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v4_kartusz",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – kartusz w spoczynku bez napisów, oczy czaszek zgaszone (nad nim taśmy: żar, krew, oczy, napis, podtytuł). Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
-    },
-    {
-      "id": "reel_banner_v4_static_pl",
-      "file": "assets/anim/reels_banner/v4/static_pl.png",
-      "category": "Animacje",
-      "size": [
-        1040,
-        640
-      ],
-      "anchor": [
-        520,
-        320
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v4_static",
-      "lang": "pl",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – „Ogranicz ruch”: całość w spoczynku (oczy płoną, napis, podtytuł) – jeden obraz, przenikanie 0,2 s. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
-    },
-    {
-      "id": "reel_banner_v4_static_en",
-      "file": "assets/anim/reels_banner/v4/static_en.png",
-      "category": "Animacje",
-      "size": [
-        1040,
-        640
-      ],
-      "anchor": [
-        520,
-        320
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "środek kartusza: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v4_static",
-      "lang": "en",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v4 (kartusz-ilustracja) 17.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – „Ogranicz ruch”: całość w spoczynku (oczy płoną, napis, podtytuł) – jeden obraz, przenikanie 0,2 s. Filtr liniowy. Kontrakt (zaczep na ekranie, warstwy, oś czasu): README komunikat, sekcja v4."
-    },
-    {
-      "id": "reel_banner_v5_in",
-      "file": "assets/anim/reels_banner/v5/in.png",
-      "category": "Animacje",
-      "size": [
-        1000,
-        540
-      ],
-      "anchor": [
-        500,
-        270
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "nearest",
-      "frames": 7,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        2,
-        1,
-        1,
-        1,
-        1,
-        2,
-        2
-      ],
-      "hit_frame": 4,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v5.tres",
-      "animations": [
-        "in"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v5_kartusz",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – wejście: iskra i cięcie przez kadr (0–2), klin otwiera się w kości (3), kl. 4 = UDERZENIE (hit): klin w czerni z kościanym obrysem 116 %, potem kolory 105 % (5) → spoczynek (6). Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
-    },
-    {
-      "id": "reel_banner_v5_fala",
-      "file": "assets/anim/reels_banner/v5/fala.png",
-      "category": "Animacje",
-      "size": [
-        1000,
-        540
-      ],
-      "anchor": [
-        500,
-        270
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "nearest",
-      "frames": 3,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        2,
-        3,
-        1
-      ],
-      "hit_frame": 0,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v5.tres",
-      "animations": [
-        "fala"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v5_fala",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – błysk cięcia i wybuch linii pędu pod klinem (start = hit wejścia): soczewka cięcia z rdzeniem `alarm` (0), promienie kość (0) → krew (1), iskry i krople krwi; ostatnia pusta. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
-    },
-    {
-      "id": "reel_banner_v5_oczy_in",
-      "file": "assets/anim/reels_banner/v5/oczy_in.png",
-      "category": "Animacje",
-      "size": [
-        330,
-        270
-      ],
-      "anchor": [
-        215,
-        150
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "nearest",
-      "frames": 8,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        1,
-        1,
-        1,
-        1,
-        2
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v5.tres",
-      "animations": [
-        "oczy_in"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek czaszki: C + [-321, 21] (lewa) / C + [322, -13] (prawa, flip_h)",
-        "flip_h_right": true
-      },
-      "layer": "banner_v5_oczy",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – wjazd czaszki (lewej; prawa = flip_h): czarna sylwetka ze smugami (0), kościana (1), kl. 2 = UDERZENIE (hit, spłaszczenie i wybuch promieni), odbicie (3), zapłon oczu z gwiazdą (4), płomienie opadają do pętli. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
-    },
-    {
-      "id": "reel_banner_v5_oczy_loop",
-      "file": "assets/anim/reels_banner/v5/oczy_loop.png",
-      "category": "Animacje",
-      "size": [
-        330,
-        270
-      ],
-      "anchor": [
-        215,
-        150
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "nearest",
-      "frames": 8,
-      "fps": 12,
-      "loop": true,
-      "durations": [
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v5.tres",
-      "animations": [
-        "oczy_loop"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek czaszki: C + [-321, 21] (lewa) / C + [322, -13] (prawa, flip_h)",
-        "flip_h_right": true
-      },
-      "layer": "banner_v5_oczy",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – płomienie w oczodołach i nad nimi drgają, iskry krwi (8 póz × 3 tiki @ 12 fps = 2,0 s); prawa: flip_h, start od kl. 4. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
-    },
-    {
-      "id": "reel_banner_v5_zar_loop",
-      "file": "assets/anim/reels_banner/v5/zar_loop.png",
-      "category": "Animacje",
-      "size": [
-        1000,
-        540
-      ],
-      "anchor": [
-        500,
-        270
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "nearest",
-      "frames": 6,
-      "fps": 15,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v5.tres",
-      "animations": [
-        "zar_loop"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v5_zar",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – linie pędu płyną przez czarny klin (raster z tokenów żelaza), iskrzenie krawędzi (6 kl. @ 15 fps = 0,4 s). Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
-    },
-    {
-      "id": "reel_banner_v5_krew_loop",
-      "file": "assets/anim/reels_banner/v5/krew_loop.png",
-      "category": "Animacje",
-      "size": [
-        1000,
-        540
-      ],
-      "anchor": [
-        500,
-        270
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "nearest",
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v5.tres",
-      "animations": [
-        "krew_loop"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v5_krew",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – zacieki pęcznieją, krople odrywają się i spadają (8 póz × 2 tiki @ 8 fps = 2,0 s). Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
-    },
-    {
-      "id": "reel_banner_v5_napis_in_pl",
-      "file": "assets/anim/reels_banner/v5/napis_in_pl.png",
-      "category": "Animacje",
-      "size": [
-        1000,
-        540
-      ],
-      "anchor": [
-        500,
-        270
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "nearest",
-      "frames": 19,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2
-      ],
-      "hit_frame": 15,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v5_pl.tres",
-      "animations": [
-        "napis_in_pl"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v5_napis",
-      "lang": "pl",
-      "hit_frames": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        6,
-        8,
-        10,
-        12,
-        14,
-        15
-      ],
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – napis wbijany litera po literze (anime „na dwójkach”: każda poza 2 tiki): mniejsze słowo – litery wpadają kościaną sylwetką z echem konturu, większe – wbicie (sylwetka 155 %) i lądowanie z echem; kulminacja = błysk całości w kości (hit), dwa echa konturu; ostatnia = spoczynek. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
-    },
-    {
-      "id": "reel_banner_v5_napis_loop_pl",
-      "file": "assets/anim/reels_banner/v5/napis_loop_pl.png",
-      "category": "Animacje",
-      "size": [
-        1000,
-        540
-      ],
-      "anchor": [
-        500,
-        270
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "nearest",
-      "frames": 7,
-      "fps": 30,
-      "loop": true,
-      "durations": [
-        48,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v5_pl.tres",
-      "animations": [
-        "napis_loop_pl"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v5_napis",
-      "lang": "pl",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – spoczynek (kl. 0 = 48 tików), potem ukośny połysk kości przez litery (kl. 1–6 po 2 tiki); 2,0 s. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
-    },
-    {
-      "id": "reel_banner_v5_podtytul_in_pl",
-      "file": "assets/anim/reels_banner/v5/podtytul_in_pl.png",
-      "category": "Animacje",
-      "size": [
-        1000,
-        540
-      ],
-      "anchor": [
-        500,
-        270
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "nearest",
-      "frames": 4,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        2
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v5_pl.tres",
-      "animations": [
-        "podtytul_in_pl"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v5_podtytul",
-      "lang": "pl",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – tabliczka podtytułu: kreska cięcia (0), sylwetka w kości (1), bordo (2), litery (3 = spoczynek). Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
-    },
-    {
-      "id": "reel_banner_v5_podtytul_loop_pl",
-      "file": "assets/anim/reels_banner/v5/podtytul_loop_pl.png",
-      "category": "Animacje",
-      "size": [
-        1000,
-        540
-      ],
-      "anchor": [
-        500,
-        270
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "nearest",
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2
-      ],
-      "hit_frame": 6,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v5_pl.tres",
-      "animations": [
-        "podtytul_loop_pl"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v5_podtytul",
-      "lang": "pl",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – strzałki biegną w prawo (ku wajsze), w kl. 6–7 obrys tabliczki błyska kością (hit 6); kl. 0 spokojna; 8 póz × 2 tiki @ 8 fps = 2,0 s. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
-    },
-    {
-      "id": "reel_banner_v5_out_pl",
-      "file": "assets/anim/reels_banner/v5/out_pl.png",
-      "category": "Animacje",
-      "size": [
-        1000,
-        540
-      ],
-      "anchor": [
-        500,
-        270
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "nearest",
-      "frames": 7,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        2,
-        2,
-        2,
-        3,
-        3,
-        2
-      ],
-      "hit_frame": 0,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v5_pl.tres",
-      "animations": [
-        "out_pl"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v5_out",
-      "lang": "pl",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – wyjście: błysk cięcia na ukos przez całość (0 = hit), połówki rozjeżdżają się wzdłuż cięcia, od krawędzi kruszą się w odłamki spadające jako krew i rdza; ostatnia pusta. Na czas wyjścia silnik chowa inne warstwy. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
-    },
-    {
-      "id": "reel_banner_v5_napis_in_en",
-      "file": "assets/anim/reels_banner/v5/napis_in_en.png",
-      "category": "Animacje",
-      "size": [
-        1000,
-        540
-      ],
-      "anchor": [
-        500,
-        270
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "nearest",
-      "frames": 19,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2
-      ],
-      "hit_frame": 15,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v5_en.tres",
-      "animations": [
-        "napis_in_en"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v5_napis",
-      "lang": "en",
-      "hit_frames": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        6,
-        8,
-        10,
-        12,
-        14,
-        15
-      ],
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – napis wbijany litera po literze (anime „na dwójkach”: każda poza 2 tiki): mniejsze słowo – litery wpadają kościaną sylwetką z echem konturu, większe – wbicie (sylwetka 155 %) i lądowanie z echem; kulminacja = błysk całości w kości (hit), dwa echa konturu; ostatnia = spoczynek. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
-    },
-    {
-      "id": "reel_banner_v5_napis_loop_en",
-      "file": "assets/anim/reels_banner/v5/napis_loop_en.png",
-      "category": "Animacje",
-      "size": [
-        1000,
-        540
-      ],
-      "anchor": [
-        500,
-        270
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "nearest",
-      "frames": 7,
-      "fps": 30,
-      "loop": true,
-      "durations": [
-        48,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v5_en.tres",
-      "animations": [
-        "napis_loop_en"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v5_napis",
-      "lang": "en",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – spoczynek (kl. 0 = 48 tików), potem ukośny połysk kości przez litery (kl. 1–6 po 2 tiki); 2,0 s. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
-    },
-    {
-      "id": "reel_banner_v5_podtytul_in_en",
-      "file": "assets/anim/reels_banner/v5/podtytul_in_en.png",
-      "category": "Animacje",
-      "size": [
-        1000,
-        540
-      ],
-      "anchor": [
-        500,
-        270
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "nearest",
-      "frames": 4,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        2
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v5_en.tres",
-      "animations": [
-        "podtytul_in_en"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v5_podtytul",
-      "lang": "en",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – tabliczka podtytułu: kreska cięcia (0), sylwetka w kości (1), bordo (2), litery (3 = spoczynek). Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
-    },
-    {
-      "id": "reel_banner_v5_podtytul_loop_en",
-      "file": "assets/anim/reels_banner/v5/podtytul_loop_en.png",
-      "category": "Animacje",
-      "size": [
-        1000,
-        540
-      ],
-      "anchor": [
-        500,
-        270
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "nearest",
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2
-      ],
-      "hit_frame": 6,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v5_en.tres",
-      "animations": [
-        "podtytul_loop_en"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v5_podtytul",
-      "lang": "en",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – strzałki biegną w prawo (ku wajsze), w kl. 6–7 obrys tabliczki błyska kością (hit 6); kl. 0 spokojna; 8 póz × 2 tiki @ 8 fps = 2,0 s. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
-    },
-    {
-      "id": "reel_banner_v5_out_en",
-      "file": "assets/anim/reels_banner/v5/out_en.png",
-      "category": "Animacje",
-      "size": [
-        1000,
-        540
-      ],
-      "anchor": [
-        500,
-        270
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "nearest",
-      "frames": 7,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        2,
-        2,
-        2,
-        3,
-        3,
-        2
-      ],
-      "hit_frame": 0,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_banner/reels_banner_v5_en.tres",
-      "animations": [
-        "out_en"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v5_out",
-      "lang": "en",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – wyjście: błysk cięcia na ukos przez całość (0 = hit), połówki rozjeżdżają się wzdłuż cięcia, od krawędzi kruszą się w odłamki spadające jako krew i rdza; ostatnia pusta. Na czas wyjścia silnik chowa inne warstwy. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
-    },
-    {
-      "id": "reel_banner_v5_kartusz",
-      "file": "assets/anim/reels_banner/v5/kartusz.png",
-      "category": "Animacje",
-      "size": [
-        725,
-        283
-      ],
-      "anchor": [
-        348,
-        132
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "nearest",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v5_kartusz",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – klin cut-in w spoczynku: czarny klin z rastrem, bordo pod spodem, kolce aury, paski akcentu, zacieki krwi; bez czaszek i napisów (zastępuje `in` od t = 10). Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
-    },
-    {
-      "id": "reel_banner_v5_static_pl",
-      "file": "assets/anim/reels_banner/v5/static_pl.png",
-      "category": "Animacje",
-      "size": [
-        746,
-        285
-      ],
-      "anchor": [
-        369,
-        132
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "nearest",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v5_static",
-      "lang": "pl",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – „Ogranicz ruch”: całość w spoczynku (klin, czaszki z płonącymi oczami, napis, podtytuł) – jeden obraz. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
-    },
-    {
-      "id": "reel_banner_v5_static_en",
-      "file": "assets/anim/reels_banner/v5/static_en.png",
-      "category": "Animacje",
-      "size": [
-        746,
-        285
-      ],
-      "anchor": [
-        369,
-        132
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "nearest",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "środek klina C: (field_right / 2, 470); projekt [700, 470]"
-      },
-      "layer": "banner_v5_static",
-      "lang": "en",
-      "status": "placeholder",
-      "source": "v3: szkic komunikatu „OSTATECZNA PRÓBA” v5 (anime cut-in w 21 tokenach) 18.12.2026; art/anim_v3/reels_bonus_src/komunikat/README.md",
-      "note": "NIEUŻYWANA (18.12.2026: komunikat bonusu to v6 – reel_banner_v6_*; kod tego wpisu nie czyta, plik zostaje na dysku) – „Ogranicz ruch”: całość w spoczynku (klin, czaszki z płonącymi oczami, napis, podtytuł) – jeden obraz. Tylko 21 tokenów, alfa 0/255, filtr nearest. Kontrakt (zaczep, warstwy, oś czasu): README komunikat, sekcja v5."
     },
     {
       "id": "reel_banner_v6_card_back",
@@ -59693,48 +55067,6 @@
       "_old_scale": 3
     },
     {
-      "id": "ui_screen_banner_mount",
-      "file": "assets/ui/banner/mount.png",
-      "size": [
-        16,
-        32
-      ],
-      "scale": 3,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_screen_banner.py",
-      "note": "NIEUŻYWANE (ScreenBanner v2 bez drzewca, 20.12.2026; plik zostaje) – Sztandar nazwy ekranu (ScreenBanner, 20.12.2026): okucie przy lewej krawędzi ekranu + początek drzewca. Pixel art ×3 Nearest, tokeny palety."
-    },
-    {
-      "id": "ui_screen_banner_rod",
-      "file": "assets/ui/banner/rod.png",
-      "size": [
-        8,
-        32
-      ],
-      "scale": 3,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_screen_banner.py",
-      "note": "NIEUŻYWANE (ScreenBanner v2 bez drzewca, 20.12.2026; plik zostaje) – Sztandar nazwy ekranu (ScreenBanner, 20.12.2026): kafel drzewca (powtarzany). Pixel art ×3 Nearest, tokeny palety."
-    },
-    {
-      "id": "ui_screen_banner_finial",
-      "file": "assets/ui/banner/finial.png",
-      "size": [
-        12,
-        32
-      ],
-      "scale": 3,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_screen_banner.py",
-      "note": "NIEUŻYWANE (ScreenBanner v2 bez drzewca, 20.12.2026; plik zostaje) – Sztandar nazwy ekranu (ScreenBanner, 20.12.2026): koniec drzewca z gałką i grotem. Pixel art ×3 Nearest, tokeny palety."
-    },
-    {
       "id": "ui_screen_banner_mid",
       "file": "assets/ui/banner/flag-mid.png",
       "size": [
@@ -59973,114 +55305,34 @@
       "filter": "linear"
     },
     {
-      "id": "menu_logo_cracks",
-      "file": "assets/ui/logo/logo-cracks.png",
+      "id": "menu_logo_s2",
+      "file": "assets/ui/logo/logo-s2.png",
       "size": [
-        1680,
-        760
+        1240,
+        400
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_menu_logo.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo logo autora)",
-      "note": "Pęknięcia muru pod nabitym logo.",
+      "note": "ZNAK UNDEVIL INC. w czerwonym tuszu bez tła: szablon, podwójna linia i INC.",
       "display_scale": 1.0,
       "filter": "linear"
     },
     {
-      "id": "menu_logo_a",
-      "file": "assets/ui/logo/logo-a.png",
+      "id": "menu_logo_s2_glow",
+      "file": "assets/ui/logo/logo-s2-glow.png",
       "size": [
         1240,
-        440
+        400
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_menu_logo.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo logo autora)",
-      "note": "LOGO UNDEVIL INC., wariant a: odpiłowany róg – kuty napis, U z rogami, prawy odcięty zielonym cięciem (polecany).",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "menu_logo_a_glow",
-      "file": "assets/ui/logo/logo-a-glow.png",
-      "size": [
-        1240,
-        440
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_menu_logo.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo logo autora)",
-      "note": "Łuna / żar uderzenia logo a (RGB na czerni, blend ADD).",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "menu_logo_b",
-      "file": "assets/ui/logo/logo-b.png",
-      "size": [
-        1240,
-        440
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_menu_logo.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo logo autora)",
-      "note": "LOGO UNDEVIL INC., wariant b: piętno – gotyk wypalony żarem w ramce druku, przekreślony pentagram.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "menu_logo_b_glow",
-      "file": "assets/ui/logo/logo-b-glow.png",
-      "size": [
-        1240,
-        440
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_menu_logo.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo logo autora)",
-      "note": "Łuna / żar uderzenia logo b (RGB na czerni, blend ADD).",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "menu_logo_c",
-      "file": "assets/ui/logo/logo-c.png",
-      "size": [
-        1240,
-        440
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_menu_logo.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo logo autora)",
-      "note": "LOGO UNDEVIL INC., wariant c: szyld – emaliowana blacha, tarcza z przekreślonym kozłem, zielone pole INC..",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "menu_logo_c_glow",
-      "file": "assets/ui/logo/logo-c-glow.png",
-      "size": [
-        1240,
-        440
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_menu_logo.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo logo autora)",
-      "note": "Łuna / żar uderzenia logo c (RGB na czerni, blend ADD).",
+      "note": "Błysk uderzenia znaku (RGB na czerni, blend ADD).",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -60096,99 +55348,9 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_level_select.py (proceduralnie, 21.12.2026 – ROBOCZE, szkic kompozycji; docelowo grafika autora)",
-      "note": "Tło ekranu wyboru poziomu (makieta 21.12.2026): lej Kręgu I z trzema bramami na półkach (poziomy 1–3), niższe Kręgi zasugerowane w mgle; prostokąty bram w level-select.json. Na cały ekran ×2 liniowo.",
+      "note": "Tło ekranu wyboru poziomu (makieta 21.12.2026): lej Kręgu I z trzema bramami na półkach, niższe Kręgi zasugerowane w mgle – pod tablicą teczek. Na cały ekran ×2 liniowo.",
       "display_scale": 2.0,
       "filter": "linear"
-    },
-    {
-      "id": "level_select_glow_1",
-      "file": "assets/sprites/v3/level_select/level-glow-1.png",
-      "size": [
-        960,
-        540
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_select.py (proceduralnie, 21.12.2026 – ROBOCZE, szkic kompozycji; docelowo grafika autora)",
-      "note": "Mapa światła poziomu 1 (RGB na czerni, gra dodaje blend ADD nad level_select_bg z kryciem 0…1): wnętrze bramy 1, poświata mgły, akcent kadru – blady fiolet (spokój).",
-      "display_scale": 2.0,
-      "filter": "linear"
-    },
-    {
-      "id": "level_select_glow_2",
-      "file": "assets/sprites/v3/level_select/level-glow-2.png",
-      "size": [
-        960,
-        540
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_select.py (proceduralnie, 21.12.2026 – ROBOCZE, szkic kompozycji; docelowo grafika autora)",
-      "note": "Mapa światła poziomu 2 (RGB na czerni, gra dodaje blend ADD nad level_select_bg z kryciem 0…1): wnętrze bramy 2, poświata mgły, akcent kadru – żar.",
-      "display_scale": 2.0,
-      "filter": "linear"
-    },
-    {
-      "id": "level_select_glow_3",
-      "file": "assets/sprites/v3/level_select/level-glow-3.png",
-      "size": [
-        960,
-        540
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_select.py (proceduralnie, 21.12.2026 – ROBOCZE, szkic kompozycji; docelowo grafika autora)",
-      "note": "Mapa światła poziomu 3 (RGB na czerni, gra dodaje blend ADD nad level_select_bg z kryciem 0…1): wnętrze bramy 3, poświata mgły, akcent kadru – krew + czerwień z dna leja.",
-      "display_scale": 2.0,
-      "filter": "linear"
-    },
-    {
-      "id": "level_glyph_1",
-      "file": "assets/ui/level_select/glyph_level_1.png",
-      "size": [
-        84,
-        84
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
-      "note": "Glif na kamieniu poziomu trudności (ekran wyboru poziomu, układ A – CharStoneRow): jedna czaszka (poziom 1); pixel art 28 px ×3, tokeny palety, obrys ink."
-    },
-    {
-      "id": "level_glyph_2",
-      "file": "assets/ui/level_select/glyph_level_2.png",
-      "size": [
-        84,
-        84
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
-      "note": "Glif na kamieniu poziomu trudności (ekran wyboru poziomu, układ A – CharStoneRow): dwie czaszki (poziom 2); pixel art 28 px ×3, tokeny palety, obrys ink."
-    },
-    {
-      "id": "level_glyph_3",
-      "file": "assets/ui/level_select/glyph_level_3.png",
-      "size": [
-        84,
-        84
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
-      "note": "Glif na kamieniu poziomu trudności (ekran wyboru poziomu, układ A – CharStoneRow): trzy czaszki (poziom 3); pixel art 28 px ×3, tokeny palety, obrys ink."
     },
     {
       "id": "level_glyph_locked",
@@ -60202,7 +55364,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_level_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
-      "note": "Glif na kamieniu poziomu trudności (ekran wyboru poziomu, układ A – CharStoneRow): kłódka (poziom zablokowany); pixel art 28 px ×3, tokeny palety, obrys ink."
+      "note": "Kłódka zamkniętego Kręgu (teczka) i zablokowanego poziomu (druk) na ekranie wyboru poziomu; pixel art 28 px ×3, tokeny palety, obrys ink."
     },
     {
       "id": "level_folder",
@@ -60216,7 +55378,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_level_orders.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Otwarta teczka Kręgu (wybór poziomu, układ D, krok 1) – bez tekstów i obrazka; margines 12 px na cień.",
+      "note": "Otwarta teczka Kręgu (wybór poziomu, krok 1) – bez tekstów i obrazka; margines 12 px na cień.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -60248,7 +55410,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_level_orders.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Druk zlecenia poziomu (wybór poziomu, układ D, krok 2) – papier bez tekstów; margines 12 px na cień.",
+      "note": "Druk zlecenia poziomu (wybór poziomu, krok 2) – papier bez tekstów; margines 12 px na cień.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -60264,7 +55426,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_summary_art.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Tło podsumowania życia (malowane przez CharPaintStage – stąd przedrostek char_screen_): Piwnica po zgaszeniu świateł, przesypana i pęknięta klepsydra we mgle, haki, znicze; prawa część spokojna pod papirus.",
+      "note": "Tło podsumowania życia (LifeSummaryScreen – wyłania się z czerni, bez malowania): Piwnica po zgaszeniu świateł, przesypana i pęknięta klepsydra we mgle, haki, znicze; prawa część spokojna pod papirus.",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -60295,8 +55457,8 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_summary_art.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Odcisk pieczątki UNDEVIL INC. na papirusie podsumowania – logo robocze.",
+      "source": "art/v3/gen_undevil_stamp.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Ta sama pieczątka UNDEVIL INC. co undevil_stamp, kadr pod papirus podsumowania.",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -60312,23 +55474,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_undevil_stamp.py (proceduralnie, 21.12.2026 – ROBOCZE do czasu logo autora)",
-      "note": "Odcisk pieczęci UNDEVIL INC. (RGBA) na kartce zlecenia – wejście do poziomu (LevelEnterStamp).",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "undevil_stamp_splat",
-      "file": "assets/ui/stamp/undevil_stamp_splat.png",
-      "size": [
-        640,
-        640
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_undevil_stamp.py (proceduralnie, 21.12.2026 – ROBOCZE do czasu logo autora)",
-      "note": "Rozbryzg tuszu wokół odcisku pieczęci (RGBA, środek = środek odcisku).",
+      "note": "Pieczątka UNDEVIL INC. (RGBA): znak firmowy w prostokątnej ramce na środku kwadratu – wejście do poziomu, druki zleceń.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -60509,151 +55655,7 @@
       "display_scale": 1.1667
     },
     {
-      "id": "circle_paint_map",
-      "file": "assets/sprites/v3/circles/circle_paint_map.png",
-      "size": [
-        1120,
-        630
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_circle_arts.py map (21.12.2026) – tekstura danych shadera, poza paletą",
-      "note": "Mapa malowania mini artów Kręgów (wspólna): 3 szerokie pasy + dół + poprawki, ~2 s. Tekstura DANYCH, format jak char_paint_map (R + G>>4 czas 12 bit, G&15 cień włosia); shader circle_paint_reveal, texelFetch 1:1. `track` – ścieżki pędzla.",
-      "track": "assets/sprites/v3/circles/circle_paint_track.json",
-      "filter": "nearest"
-    },
-    {
-      "id": "scar_mock_body",
-      "file": "assets/sprites/v3/scar_tree/body-bg.png",
-      "size": [
-        960,
-        540
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Makieta ekranu trwałych ulepszeń: Tło koncepcji A: plecy pracownika z rozłożonymi ramionami.",
-      "display_scale": 2.0,
-      "filter": "linear"
-    },
-    {
-      "id": "scar_mock_scar_1",
-      "file": "assets/sprites/v3/scar_tree/scar-1.png",
-      "size": [
-        256,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Makieta ekranu trwałych ulepszeń: Blizna: cięcie szyte.",
-      "display_scale": 0.586,
-      "filter": "linear"
-    },
-    {
-      "id": "scar_mock_scar_2",
-      "file": "assets/sprites/v3/scar_tree/scar-2.png",
-      "size": [
-        256,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Makieta ekranu trwałych ulepszeń: Blizna: klamry.",
-      "display_scale": 0.586,
-      "filter": "linear"
-    },
-    {
-      "id": "scar_mock_scar_3",
-      "file": "assets/sprites/v3/scar_tree/scar-3.png",
-      "size": [
-        256,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Makieta ekranu trwałych ulepszeń: Blizna: pazury.",
-      "display_scale": 0.586,
-      "filter": "linear"
-    },
-    {
-      "id": "scar_mock_scar_4",
-      "file": "assets/sprites/v3/scar_tree/scar-4.png",
-      "size": [
-        256,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Makieta ekranu trwałych ulepszeń: Blizna: głębokie cięcie szyte.",
-      "display_scale": 0.586,
-      "filter": "linear"
-    },
-    {
-      "id": "scar_mock_chalk",
-      "file": "assets/sprites/v3/scar_tree/chalk.png",
-      "size": [
-        256,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Makieta ekranu trwałych ulepszeń: Przerywana kreska – miejsce przyszłej blizny.",
-      "display_scale": 0.586,
-      "filter": "linear"
-    },
-    {
-      "id": "scar_mock_brand",
-      "file": "assets/sprites/v3/scar_tree/brand.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Makieta ekranu trwałych ulepszeń: Wypalone piętno (Pakty).",
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "scar_mock_brush",
-      "file": "assets/sprites/v3/scar_tree/brush.png",
-      "size": [
-        256,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Makieta ekranu trwałych ulepszeń: Pociągnięcie pędzla: R = czas dotarcia farby, A = włosie.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "scar_mock_desk",
+      "id": "staff_file_desk",
       "file": "assets/sprites/v3/scar_tree/desk-bg.png",
       "size": [
         960,
@@ -60663,29 +55665,29 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Makieta ekranu trwałych ulepszeń: Tło koncepcji B: biurko.",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 21.12.2026 – ROBOCZE)",
+      "note": "Akta pracownika: tło – biurko w ciemności, dwie poświaty.",
       "display_scale": 2.0,
       "filter": "linear"
     },
     {
-      "id": "scar_mock_sheet",
+      "id": "staff_file_sheet",
       "file": "assets/sprites/v3/scar_tree/file-sheet.png",
       "size": [
-        1480,
+        1336,
         920
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Makieta ekranu trwałych ulepszeń: Teczka z arkuszem akt.",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 21.12.2026 – ROBOCZE)",
+      "note": "Akta pracownika: teczka z arkuszem akt (bez tekstów; tabelę i zakładki rysuje gra).",
       "display_scale": 1.0,
       "filter": "linear"
     },
     {
-      "id": "scar_mock_photo",
+      "id": "staff_file_photo",
       "file": "assets/sprites/v3/scar_tree/file-photo.png",
       "size": [
         240,
@@ -60695,74 +55697,362 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Makieta ekranu trwałych ulepszeń: Zdjęcie służbowe (kadr char_screen_condemned).",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 21.12.2026 – ROBOCZE)",
+      "note": "Akta pracownika: zdjęcie służbowe pod sztandarem.",
       "display_scale": 0.8,
       "filter": "linear"
     },
     {
-      "id": "scar_mock_stamp_round",
-      "file": "assets/sprites/v3/scar_tree/stamp-round.png",
+      "id": "form_choice_page",
+      "file": "assets/ui/form/form_choice_page.png",
       "size": [
-        320,
-        320
+        400,
+        684
       ],
       "scale": 1,
       "frames": 1,
-      "category": "Ekrany",
+      "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Makieta ekranu trwałych ulepszeń: Okrągła pieczątka firmy (P1).",
-      "display_scale": 0.2875,
-      "filter": "linear"
-    },
-    {
-      "id": "scar_mock_stamp_box",
-      "file": "assets/sprites/v3/scar_tree/stamp-box.png",
-      "size": [
-        420,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Makieta ekranu trwałych ulepszeń: Prostokątna pieczątka firmy (P2).",
-      "display_scale": 0.281,
-      "filter": "linear"
-    },
-    {
-      "id": "scar_mock_niche",
-      "file": "assets/sprites/v3/scar_tree/stone-niche.png",
-      "size": [
-        200,
-        232
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Makieta ekranu trwałych ulepszeń: Koncepcja C: kamień z niszą na ulepszenie.",
+      "source": "art/v3/gen_work_form.py (proceduralnie z makiety, 21.12.2026 – ROBOCZE)",
+      "note": "druk UNDEVIL INC. (papirus wersja C) 400 px – wybór losu Ocalonego; nagłówek + 20 linijek 28 px, gra ucina na linijce (WorkForm)",
       "display_scale": 1.0,
       "filter": "linear"
     },
     {
-      "id": "scar_mock_shade",
-      "file": "assets/sprites/v3/scar_tree/shelf-shade.png",
+      "id": "form_choice_foot",
+      "file": "assets/ui/form/form_choice_foot.png",
       "size": [
-        960,
-        360
+        400,
+        130
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_work_form.py (proceduralnie z makiety, 21.12.2026 – ROBOCZE)",
+      "note": "druk UNDEVIL INC. (papirus wersja C) 400 px – wybór losu Ocalonego; stopka doklejana pod ostatnią linijką (WorkForm)",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "form_list_page",
+      "file": "assets/ui/form/form_list_page.png",
+      "size": [
+        344,
+        684
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_work_form.py (proceduralnie z makiety, 21.12.2026 – ROBOCZE)",
+      "note": "druk UNDEVIL INC. (papirus wersja C) 344 px bez opłaty – lista Alembiku; nagłówek + 20 linijek 28 px, gra ucina na linijce (WorkForm)",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "form_list_foot",
+      "file": "assets/ui/form/form_list_foot.png",
+      "size": [
+        344,
+        34
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_work_form.py (proceduralnie z makiety, 21.12.2026 – ROBOCZE)",
+      "note": "druk UNDEVIL INC. (papirus wersja C) 344 px bez opłaty – lista Alembiku; stopka doklejana pod ostatnią linijką (WorkForm)",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "form_photo_alembic",
+      "file": "assets/ui/form/form_photo_alembic.png",
+      "size": [
+        306,
+        224
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_work_form.py (proceduralnie z makiety, 21.12.2026 – ROBOCZE)",
+      "note": "zdjęcie przypięte do druku losu Ocalonego: kolba z tła Alembiku autora",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "form_photo_executioner",
+      "file": "assets/ui/form/form_photo_executioner.png",
+      "size": [
+        306,
+        224
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_work_form.py (proceduralnie z makiety, 21.12.2026 – ROBOCZE)",
+      "note": "zdjęcie przypięte do druku losu Ocalonego: Kat",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "form_photo_confessor",
+      "file": "assets/ui/form/form_photo_confessor.png",
+      "size": [
+        306,
+        224
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_work_form.py (proceduralnie z makiety, 21.12.2026 – ROBOCZE)",
+      "note": "zdjęcie przypięte do druku losu Ocalonego: Spowiednik",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "form_photo_blank",
+      "file": "assets/ui/form/form_photo_blank.png",
+      "size": [
+        306,
+        224
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_work_form.py (proceduralnie z makiety, 21.12.2026 – ROBOCZE)",
+      "note": "zdjęcie przypięte do druku losu Ocalonego: nieznana opcja",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "alembic_cage",
+      "file": "assets/sprites/v3/alembic_room/alembic-cage.png",
+      "size": [
+        200,
+        208
+      ],
+      "scale": 1,
+      "frames": 8,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_work_form.py (proceduralnie z makiety, 21.12.2026 – ROBOCZE)",
+      "note": "relikwiarz-klatka w przegrodzie Alembiku (makieta A2): klatki 0–6 = zapalone nity (postęp), 7 = gotowe; licznik na stopie rysuje gra",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "alembic_cage_glow",
+      "file": "assets/sprites/v3/alembic_room/alembic-cage-glow.png",
+      "size": [
+        200,
+        208
+      ],
+      "scale": 1,
+      "frames": 8,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_work_form.py (proceduralnie z makiety, 21.12.2026 – ROBOCZE)",
+      "note": "światło relikwiarza-klatki (blend ADD), klatki jak alembic_cage",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "credit_mock_bg_a",
+      "file": "assets/sprites/v3/credit_hour/bg-a.png",
+      "size": [
+        1920,
+        1080
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Makieta ekranu trwałych ulepszeń: Koncepcja C: mrok pod półką.",
-      "display_scale": 2.0,
-      "filter": "linear"
+      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Tło makiety A: kasa za kratą, zastawione klepsydry, blat z suknem.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "credit_mock_bg_b",
+      "file": "assets/sprites/v3/credit_hour/bg-b.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Tło makiety B: dział kadr, szafy z aktami, urzędnik z pieczątką.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "credit_mock_bg_c",
+      "file": "assets/sprites/v3/credit_hour/bg-c.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Tło makiety C: demon nad wielką klepsydrą, tragarze piasku.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "credit_mock_form",
+      "file": "assets/sprites/v3/credit_hour/form.png",
+      "size": [
+        820,
+        980
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Druk wniosku (B).",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "credit_mock_weight",
+      "file": "assets/sprites/v3/credit_hour/weight.png",
+      "size": [
+        260,
+        300
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Odważnik długu (C) z wnęką na liczbę.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "credit_mock_weight_halo",
+      "file": "assets/sprites/v3/credit_hour/weight-halo.png",
+      "size": [
+        340,
+        380
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Poświata najechania odważnika.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "credit_mock_chain",
+      "file": "assets/sprites/v3/credit_hour/chain.png",
+      "size": [
+        24,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Łańcuch, kafel pionowy.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "credit_mock_sign",
+      "file": "assets/sprites/v3/credit_hour/sign.png",
+      "size": [
+        420,
+        130
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Podpis krwią (A).",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "credit_mock_btn_a",
+      "file": "assets/sprites/v3/credit_hour/btn-a.png",
+      "size": [
+        220,
+        260
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Przycisk w Piwnicy: weksel na gwoździu.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "credit_mock_btn_a_halo",
+      "file": "assets/sprites/v3/credit_hour/btn-a-halo.png",
+      "size": [
+        300,
+        340
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Poświata weksla.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "credit_mock_btn_b",
+      "file": "assets/sprites/v3/credit_hour/btn-b.png",
+      "size": [
+        240,
+        260
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Przycisk w Piwnicy: skrzynka na wnioski.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "credit_mock_btn_b_halo",
+      "file": "assets/sprites/v3/credit_hour/btn-b-halo.png",
+      "size": [
+        320,
+        340
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Poświata skrzynki.",
+      "filter": "linear",
+      "display_scale": 1.0
     }
   ]
 }

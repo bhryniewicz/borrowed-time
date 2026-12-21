@@ -12,7 +12,7 @@
 # pasek zjeżdża w dół (gdy na środku dołu mówi demon), `dip(false)` – płytki wjeżdżają znowu po kolei.
 # `reduce_motion`: bez wjazdu, bez uniesienia (tylko obrys), ulepszenie bez animacji.
 # Układ (`layout`, 17.12 – życzenie autora „wersja z boku”): `&"bottom"` – rząd na dole pola gry (domyślny);
-# `&"side"` – kolumna przy prawej krawędzi pola gry (obok automatu), między plakietką Daniny a przyciskami ofert;
+# `&"side"` – kolumna przy prawej krawędzi pola gry (obok automatu), nad przyciskami ofert;
 # za długa kolumna zawija się w kolejną, w stronę środka pola. W bocznym płytki wjeżdżają zza automatu (od prawej),
 # najechanie przesuwa płytkę w lewo, papirus rozwija się na lewo od płytki, a dymek demona pasek omija (bez dip).
 # Poziomy (17.12): perk ma poziom 1…MAX_LEVEL (pole `level` wpisu; 0 = bez kropek) – kolor kamienia zależy od
@@ -52,7 +52,7 @@ const DOT_GAP := 4.0
 const DOT_EDGE := 2.0
 const DOTS_GAP := 6.0  # od dolnej krawędzi płytki (nad cieniem) do kropek
 # układ boczny – px pola gry (rodzic = BottomLayer, pełny ekran)
-const SIDE_TOP := 124.0  # pod plakietką Daniny (TributeBadge: margines 20 + ramka)
+const SIDE_TOP := 124.0
 const SIDE_BOTTOM := 972.0  # nad przyciskami ofert (OfferSlot y 984)
 const SIDE_RIGHT := 16.0  # od prawej krawędzi pola (lewego brzegu ramy automatu)
 const SIDE_GAP := 4.0

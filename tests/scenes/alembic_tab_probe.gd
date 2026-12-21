@@ -1,8 +1,9 @@
-# Sonda zakładki ALEMBIK (Grafik, 17.12.2026): prawdziwa gra (main.tscn), klik myszą w trzecią zakładkę → wybór
-# Ocalonego → klik w pustą komorę (alembic_insert) → OTWÓRZ drugą komorę (alembic_buy_cauldron) → drugi Ocalony →
-# warzenie przyspieszone (GameAPI.advance, tylko sonda) → ZBIERZ ×2 → Esc. Ocaleni na Progu podstawieni przez
-# SurvivorSystem (tylko sonda, bez zapisu). Użycie: godot --path . res://tests/scenes/alembic_tab_probe.tscn \
-#   --write-movie <out>.avi --fixed-fps 30 [-- --motion=reduced] [--locale=pl]
+# Sonda ekranu Alembiku (makieta A2; Grafik, 21.12.2026): prawdziwa gra (main.tscn), klik myszą w trzecią zakładkę →
+# WŁÓŻ → OTWÓRZ drugą komorę (alembic_buy_cauldron) → drugi Ocalony → warzenie przyspieszone (GameAPI.advance, tylko
+# sonda) → ZBIERZ ×2 → Esc. Ocaleni na Progu podstawieni przez SurvivorSystem (tylko sonda, bez zapisu).
+# `--still=start|mixed` – zamiast filmu stały stan do zrzutu: start (jedna komora warzy, boczne zamknięte, nie stać na
+# nic) albo mixed (gotowa / warzy się / pusta). Użycie: godot --path . res://tests/scenes/alembic_tab_probe.tscn \
+#   --write-movie <out>.avi --fixed-fps 60 [-- --motion=reduced] [--locale=pl] [--still=mixed]
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -12,6 +13,7 @@ var _t := 0.0
 var _steps: Array = []
 var _panel: SidePanelJ4
 var _ff := false
+var _still := ""
 
 
 func _ready() -> void:
@@ -21,19 +23,20 @@ func _ready() -> void:
 			Settings.reduce_motion = true
 		elif a.begins_with("--locale="):
 			TranslationServer.set_locale(a.get_slice("=", 1))
+		elif a.begins_with("--still="):
+			_still = a.get_slice("=", 1)
 	Save.enabled = false
 	Settings.persist = false
 	Meta.tutorial_flags = {}
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 	_steps = [
-		[1.0, "hover_tab"], [1.6, "click_tab"],
-		[3.6, "click", "Cand_2"], [4.8, "click", "Chamber_0"],
-		[6.2, "click", "Unlock_1"], [7.4, "click", "Cand_0"], [8.4, "click", "Chamber_1"],
-		[9.8, "ff_on"], [13.8, "ff_off"],
-		[14.8, "click", "Collect_0"], [16.4, "click", "Collect_1"],
-		[18.8, "esc"], [20.0, "quit"],
+		[1.0, "hover_tab"], [1.6, "click_tab"], [3.4, "click", "Cand_1"], [4.4, "click", "PutIn_0"],
+		[5.8, "click", "Unlock_1"], [8.6, "click", "PutIn_1"], [9.8, "ff_on"], [13.0, "ff_off"],
+		[13.8, "click", "Collect_0"], [15.4, "click", "Chamber_1"], [17.4, "esc"], [18.4, "quit"],
 	]
+	if _still != "":
+		_steps = [[0.8, "click_tab"], [1.6, "still"]]
 
 
 func _setup() -> void:
@@ -85,8 +88,24 @@ func _run(s: Array) -> void:
 			k.action = &"ui_cancel"
 			k.pressed = true
 			Input.parse_input_event(k)
+		"still":
+			_make_still()
 		"quit":
 			get_tree().quit()
+
+
+func _make_still() -> void:
+	var sv := Run.survivors
+	Run.souls = 100 if _still == "start" else 480
+	if _still == "mixed":
+		for i in 2:
+			GameAPI.decide({"id": "alembic_buy_cauldron", "params": {}})
+		sv.decide(sv.threshold[0].id, SurvivorSystem.CHOICE_ALEMBIC, 1)
+		sv.cauldrons[1].left_ticks = 1
+		sv.tick(1)
+	sv.decide(sv.threshold[0].id, SurvivorSystem.CHOICE_ALEMBIC, 0)
+	sv.cauldrons[0].left_ticks = DB.balance.s_to_ticks(100.0)
+	Run.crystals[&"quartz"] = 2
 
 
 func _tab_center() -> Vector2:

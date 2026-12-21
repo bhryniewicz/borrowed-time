@@ -837,7 +837,6 @@ func to_json() -> Dictionary:
 			cj["style"] = st.has(cd.tag)
 			cards.append(cj)
 	var next := stages_done.find(false)
-	var counter := Run.counter
 	return {
 		"years": Run.years, "whole": whole_years(), "peak": Run.years_peak, "years_peak": Run.years_peak,
 		"threshold": threshold, "circle": Run.circle, "stage": unrest_stage,
@@ -846,8 +845,8 @@ func to_json() -> Dictionary:
 		"stage_pcts": pcts, "stage_years": yrs, "stage_counts": cnts, "stages_done": stages_done.duplicate(),
 		"stages": stages, "next_stage_years": stage_years(next) if next >= 0 else -1.0,
 		"seal_armed": seal_armed, "sealed_next": seal_armed,
-		"seal_price": counter.price(&"seal") if counter != null else -1,
-		"break_price": counter.price(&"break_shackle") if counter != null else -1,
+		"seal_price": -1,
+		"break_price": -1,
 		"shackles": worn, "final_shackles": worn_final, "overlay": String(overlay()), "screen": String(_screen),
 		"pending_picks": pending.size(),
 		"offer": {"cards": cards, "stage": int(offer["stage"]), "n": int(offer["n"]), "of": int(offer["of"]),
@@ -863,7 +862,7 @@ func to_json() -> Dictionary:
 			"sand_s": Run.effects.stat(&"last_chance_sand_s") if Run.effects != null else 0.0,
 			"limit": int(Run.effects.stat(&"last_chance_uses")) if Run.effects != null else 0,
 			"per_life": int(Run.effects.stat(&"last_chance_uses")) if Run.effects != null else 0,
-			"price": counter.price(&"last_chance") if counter != null else -1},
+			"price": -1},
 		"blood_hour": {"hold_s": DB.balance.ticks_to_s(blood_hour_hold),
 			"need_s": float(DB.balance.get_value("years.blood_hour_hold_s", 0.0)),
 			"cooldown_s": DB.balance.ticks_to_s(blood_hour_cd), "count": blood_hours},

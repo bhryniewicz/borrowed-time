@@ -11,6 +11,7 @@ func before_each() -> void:
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true
+	DB.balance.override("survivors.choir_enabled", true)  # 21.12.2026: Chor wylaczony w danych
 	Meta.reset()
 	GameAPI.start_life({"seed": 61})
 	rec = Recorder.new(["survivor_appeared", "survivor_auto_routed", "survivor_to_threshold", "survivor_decided",
@@ -202,3 +203,20 @@ func test_member_income_with_mult() -> void:
 		assert_almost_eq(float(m["income"]), want * mult, 0.001)
 	assert_gt(mult, 1.0, "modyfikator dziala")
 	Run.effects.remove_source(&"test:q128")
+
+
+## Decyzja autora 21.12.2026 (dane domyslne): los Ocalonego = Alembik / Kat / Spowiednik, bez Choru.
+func test_default_three_fates_without_choir() -> void:
+	DB.reset_overrides()
+	var a := _spawn()
+	var acts := GameAPI.available_actions().filter(func(x: Dictionary) -> bool:
+		return x["kind"] == GameAPI.KIND_SURVIVOR and int(x["params"].get("survivor", -1)) == a.id)
+	var fates := acts.map(func(x: Dictionary) -> String: return str(x["params"].get("class", x["id"])))
+	fates.sort()
+	assert_eq(fates, ["confessor", "executioner", "survivor_alembic"])
+	for id: String in ["survivor_choir", "choir_buy_seat"]:
+		assert_eq(GameAPI.decide({"id": id, "params": {"survivor": a.id}})["reason"], "not_available")
+	assert_eq(_card_route(a.id), "alembic", "bez decyzji: wolny kociol")
+	Run.survivors.decide(_spawn().id, SurvivorSystem.CHOICE_ALEMBIC)
+	assert_eq(_card_route(a.id), "threshold", "kociol zajety: Prog")
+	assert_false(bool(Run.snapshot()["choir"]["choir_enabled"]))

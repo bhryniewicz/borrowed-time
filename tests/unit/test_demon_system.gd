@@ -1,6 +1,6 @@
 extends GutTest
 # DemonSystem po 21.12.2026 (decyzja autora – demon nie mowi do gracza poza samouczkiem): kolejka tylko kwestii
-# samouczka i zadania Daniny; zdarzenia gry (Waga, rzadka ofiara, karta Losu, ostatnia minuta) nie dodaja kwestii;
+# samouczka; zdarzenia gry (Waga, rzadka ofiara, karta Losu, ostatnia minuta) nie dodaja kwestii;
 # stare zapisy z dymkami usunietych rodzajow wczytuja sie bez nich.
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -35,15 +35,6 @@ func test_tutorial_fifo() -> void:
 	assert_eq(demon.current["key"], "B")
 
 
-func test_tribute_preempts_tutorial() -> void:
-	demon.say(DemonSystem.KIND_TUTORIAL, "A")
-	demon.say(DemonSystem.KIND_TRIBUTE, "T", 5.0, {}, {"id": "pay_tribute"})
-	assert_eq(demon.current["key"], "T", "zadanie Daniny wypiera kwestie")
-	assert_eq(rec.of("demon_speech_ended")[0]["reason"], "preempted")
-	demon.withdraw_kind(DemonSystem.KIND_TRIBUTE)
-	assert_eq(demon.current["key"], "A", "wyparta kwestia wraca pierwsza")
-
-
 func test_ttl_expires() -> void:
 	demon.say(DemonSystem.KIND_TUTORIAL, "A", 1.0)
 	demon.say(DemonSystem.KIND_TUTORIAL, "B", 1.0)
@@ -52,14 +43,11 @@ func test_ttl_expires() -> void:
 	assert_eq(rec.of("demon_speech_ended")[0]["reason"], "expired")
 
 
-func test_tutorial_ttl_runs_in_pause_tribute_does_not() -> void:
+func test_tutorial_ttl_runs_in_pause() -> void:
 	demon.say(DemonSystem.KIND_TUTORIAL, "A", 1.0)
 	Hourglass.push_pause(&"debug")
 	GameAPI.advance(DB.balance.s_to_ticks(1.0))
 	assert_true(demon.current.is_empty(), "pauza nie zatrzymuje dymka (AC M1)")
-	demon.say(DemonSystem.KIND_TRIBUTE, "T", 1.0)
-	GameAPI.advance(DB.balance.s_to_ticks(5.0))
-	assert_eq(demon.current["key"], "T", "Danina stoi w pauzie")
 	Hourglass.pop_pause(&"debug")
 
 

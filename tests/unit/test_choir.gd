@@ -11,6 +11,7 @@ func before_each() -> void:
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true
+	DB.balance.override("survivors.choir_enabled", true)  # 21.12.2026: Chor wylaczony w danych
 	Meta.reset()
 	GameAPI.start_life({"seed": 62})
 	rec = Recorder.new(["choir_income", "choir_seat_bought", "choir_left"])

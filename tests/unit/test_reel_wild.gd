@@ -82,24 +82,10 @@ func test_one_wild_feeds_several_lines() -> void:
 	assert_eq(ReelWild.cells_of(w), [4] as Array[int])
 
 
-func test_wild_substitutes_survivor_and_seal_by_default() -> void:
+func test_wild_substitutes_survivor_but_seals_give_nothing() -> void:
 	var w := ReelSystem.wins_for(_grid("survivor,wild,survivor,a,b,c,d,e,f"))
 	assert_eq(w[0]["res"], "survivor")
-	# scatter: 2 pieczecie + 1 wild = 3 (scatter_min), wild w cells i wild_cells
-	var s := ReelSystem.wins_for(_grid("seal,a,b,c,wild,d,e,f,seal"))
-	assert_eq(s.size(), 1)
-	assert_eq(s[0]["line"], -1)
-	assert_eq(s[0]["res"], "bonus")
-	assert_eq(s[0]["cells"], [0, 4, 8] as Array[int])
-	assert_eq(s[0]["wild_cells"], [4] as Array[int])
-
-
-func test_scatter_needs_real_seal() -> void:
-	# 3 wildy rozrzucone bez pieczeci – brak bonusu (scatter_min_real 1)
-	assert_eq(ReelSystem.wins_for(_grid("wild,a,b,c,d,wild,e,wild,f")), [])
-	DB.balance.override("reels.wild.scatter_min_real", 2)
-	assert_eq(ReelSystem.wins_for(_grid("seal,a,b,c,wild,d,e,f,wild")), [])
-	assert_eq(ReelSystem.wins_for(_grid("seal,a,b,c,wild,d,e,f,seal")).size(), 1)
+	assert_eq(ReelSystem.wins_for(_grid("seal,a,b,c,wild,d,e,f,seal")), [], "2 pieczecie + wild – nic (21.12.2026)")
 
 
 func test_except_list_turns_off_substitution() -> void:
@@ -124,7 +110,6 @@ func test_no_wild_behaviour_unchanged() -> void:
 	assert_eq(w.size(), 1)
 	assert_eq(w[0]["wild_cells"], [] as Array[int])
 	assert_eq(ReelSystem.hits(_grid("a,b,c,d,e,f,g,h,i"), ReelSystem.line_defs()), [] as Array[int])
-	assert_eq(ReelSystem.wins_for(_grid("seal,a,b,c,seal,d,e,f,seal"))[0]["wild_cells"], [] as Array[int])
 
 
 func test_spin_payload_carries_wild_cells_and_pays() -> void:

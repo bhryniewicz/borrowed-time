@@ -20,6 +20,8 @@ const GOAL_LIVES := "lives_played"
 const GOAL_RECRUITED := "recruited_total"
 const GOAL_BEST_LIFE := "best_life_s"
 const GOAL_BEST_YEARS := "best_years"
+## Zycia rozegrane konkretna postacia (pole character warunku).
+const GOAL_LIVES_AS := "lives_as"
 
 
 static func def_of(id: StringName) -> CharacterDef:
@@ -101,8 +103,10 @@ static func goal_target(g: Dictionary) -> float:
 
 
 ## Biezacy stan licznika (Meta – postep laczny, nie przepada).
-static func goal_current(kind: String) -> float:
-	match kind:
+static func goal_current(g: Dictionary) -> float:
+	match str(g.get("kind", "")):
+		GOAL_LIVES_AS:
+			return float(lives_as(StringName(str(g.get("character", "")))))
 		GOAL_LIVES:
 			return float(Meta.lives_played)
 		GOAL_RECRUITED:
@@ -122,10 +126,28 @@ static func progress(id: StringName) -> Array[Dictionary]:
 		return out
 	for g in def.goals():
 		var kind := str(g.get("kind", ""))
-		var cur := goal_current(kind)
+		var cur := goal_current(g)
 		var target := goal_target(g)
-		out.append({"kind": kind, "current": cur, "target": target, "met": cur + ResolveSystem.EPS >= target})
+		var row := {"kind": kind, "current": cur, "target": target, "met": cur + ResolveSystem.EPS >= target}
+		if g.has("character"):
+			row["character"] = str(g["character"])
+		out.append(row)
 	return out
+
+
+## Warunek zablokowanej postaci dla podpowiedzi UI: {key, args {n}, name_args {name: klucz tr()}} – pierwszy warunek
+## z text_key; UI: tr(key).format(args + przetlumaczone name_args). {} = postac odblokowana albo bez tekstu.
+static func unlock_hint(id: StringName) -> Dictionary:
+	var def := def_of(id)
+	if def == null or is_unlocked(id):
+		return {}
+	for g in def.goals():
+		if str(g.get("text_key", "")) == "":
+			continue
+		var prev := def_of(StringName(str(g.get("character", ""))))
+		return {"key": str(g["text_key"]), "args": {"n": roundi(goal_target(g))},
+			"name_args": {"name": prev.name_key} if prev != null else {}}
+	return {}
 
 
 ## Warunki spelnione wg mode (any – ktorykolwiek, all – wszystkie). Startowa – zawsze.
@@ -209,9 +231,9 @@ static func character_json(def: CharacterDef) -> Dictionary:
 		"boon_args": TextFmt.args(def.boon_args, def), "bane_args": TextFmt.args(def.bane_args, def),
 		"start_machine": String(start_machine(def.id)), "boon": _effects_json(def.boon), "bane": _effects_json(def.bane),
 		"mode": def.mode() if not def.is_starter() else "", "goals": progress(def.id),
+		"unlock_hint": unlock_hint(def.id),
 		"met": goals_met(def.id),
-		"portrait_id": String(def.portrait_id), "silhouette_id": String(def.silhouette_id),
-		"background_id": String(def.background_id), "thumb_id": String(def.thumb_id),
+		"thumb_id": String(def.thumb_id),
 		"boon_icon": String(def.boon_icon), "bane_icon": String(def.bane_icon),
 		"class_power": ReelClassPower.info(String(def.id)),
 	}

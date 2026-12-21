@@ -328,8 +328,6 @@ func sacrifice(part: StringName) -> Dictionary:
 		"before": before, "after": after, "head": head})
 	if head:
 		head_given = true
-	if Run.counter != null:
-		Run.counter.refresh_ransom()
 	var payload := {
 		"part": String(part), "index": index, "left": parts_left(part), "count": part_count(part), "head": head,
 		"fatal": fatal, "first": first, "sand_s": sand_s, "stat": String(stat_id), "op": str(effect.get("op", "")),

@@ -1,5 +1,5 @@
-# LevelOrderForm – druk zlecenia jednego poziomu trudności (wybór poziomu, układ D, krok 2). Trzy druki leżą obok
-# siebie i każdy od razu pokazuje wszystko: nazwę, kwadraty trudności, co się zmienia (3 liczby), wypłatę
+# LevelOrderForm – druk zlecenia jednego poziomu trudności (wybór poziomu, krok 2). Trzy druki leżą obok
+# siebie i każdy od razu pokazuje wszystko: nazwę, kwadraty trudności, co się zmienia (2 liczby), wypłatę
 # `SCARS ×m`, rekord i pole pieczątki (zamknięty poziom = odcisk `undevil_stamp` + CLOSED).
 # Stany: zwykły – lekko przygaszony; najechany – +6 px, obrys `bone-shade` 3; wybrany – pełne światło, +14 px, obrys
 # `bone` 5; zablokowany – papier ściemniony, treść dalej czytelna, w miejscu rekordu i pieczątki pas z kłódką
@@ -13,9 +13,10 @@ const SIZE := Vector2(540, 780)
 const PAD := 38.0
 const W := SIZE.x - PAD * 2.0
 const MOVE_S := 0.12
-const DIM_IDLE := 0.80
-const DIM_LOCKED := 0.40
-const STAMP := 156.0
+const DIM_IDLE := 0.22
+const DIM_HOVER := 0.09
+const DIM_LOCKED := 0.67
+const FIELD := Rect2(PAD + W - 270, 552, 270, 176)  # pole pieczątki (odcisk ok. 2:1)
 
 var level := 1
 var locked := false
@@ -86,17 +87,16 @@ func _fill_head(circle: int) -> void:
 	_sheet.add_child(LevelPaper.body(tr("UI_LEVEL_%d_DESC" % level), Pal.PANEL, Rect2(PAD, 176, W, 60)))
 
 
-## Trzy zmiany liczbami; to, co trudniejsze niż na poziomie 1, ma pasek `blood` i liczbę `scab`.
+## Dwie zmiany liczbami; to, co trudniejsze niż na poziomie 1, ma pasek `blood` i liczbę `scab`.
 func _fill_mods(lv: Dictionary) -> void:
 	var base: Dictionary = LevelSelectScreen.LEVELS[0]
 	var rows: Array = [
-		[str(int(lv["due"])), "UI_LEVEL_DUE", "due"],
 		["×%s" % DB.whole_num(float(lv["sand"])), "UI_LEVEL_SAND", "sand"],
 		["+%d" % int(lv["wave"]), "UI_LEVEL_WAVE", "wave"],
 	]
 	_rule(246, 2, Pal.FLESH_DARK)
 	for k in rows.size():
-		var y := 262.0 + k * 62.0
+		var y := 268.0 + k * 74.0
 		var harder := float(lv[rows[k][2]]) > float(base[rows[k][2]])
 		var key := String(rows[k][1])
 		_sheet.add_child(LevelPaper.rect(Rect2(PAD, y, 6, 46), Pal.BLOOD if harder else Pal.FLESH))
@@ -107,54 +107,49 @@ func _fill_mods(lv: Dictionary) -> void:
 
 
 func _fill_pay(lv: Dictionary) -> void:
-	_put(tr("UI_LEVEL_PAY"), 16, Pal.PANEL, 458)
-	var r := Rect2(PAD, 482, W, 62)
+	_put(tr("UI_LEVEL_PAY"), 16, Pal.PANEL, 426)
+	var r := Rect2(PAD, 450, W, 70)
 	_sheet.add_child(LevelPaper.rect(r, Pal.INK))
 	_sheet.add_child(LevelPaper.rect(r.grow(-3), Pal.SCAB))
 	_sheet.add_child(LevelPaper.ink(tr("UI_LEVEL_PAY_FMT").format({"m": DB.whole_num(float(lv["pay"]))}), 40,
-		Pal.BONE, Rect2(PAD, 489, W, 48), HORIZONTAL_ALIGNMENT_CENTER))
+		Pal.BONE, Rect2(PAD, 461, W, 48), HORIZONTAL_ALIGNMENT_CENTER))
 
 
 ## Stopka: rekord po lewej, pole pieczątki po prawej.
 func _fill_foot(closed: bool, best: Dictionary) -> void:
-	var box := Rect2(PAD + W - 206, 566, 206, 176)
 	var has_best := not best.is_empty()
-	_put(tr("UI_LEVEL_BEST"), 16, Pal.PANEL, 570)
+	_put(tr("UI_LEVEL_BEST"), 16, Pal.PANEL, 556)
 	if has_best:
-		_put(str(best["t"]), 40, Pal.VOID, 594)
-		_put(tr("UI_LEVEL_BEST_FMT").format({"n": best["wave"]}), 16, Pal.PANEL, 646)
+		_put(str(best["t"]), 40, Pal.VOID, 580)
+		_put(tr("UI_LEVEL_BEST_FMT").format({"n": best["wave"]}), 16, Pal.PANEL, 632)
 	else:
-		_put(tr("UI_LEVEL_BEST_NONE"), 16, Pal.FLESH_DARK, 598)
-	_dashes(box)
+		_put(tr("UI_LEVEL_BEST_NONE"), 16, Pal.FLESH_DARK, 584)
+	_dashes(FIELD)
 	if not closed:
 		var hint := LevelPaper.ink(tr("UI_LEVEL_STAMP_HERE"), 16, Pal.FLESH_DARK,
-			Rect2(box.position + Vector2(12, 60), Vector2(182, 56)), HORIZONTAL_ALIGNMENT_CENTER)
+			FIELD.grow(-14), HORIZONTAL_ALIGNMENT_CENTER)
 		hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_sheet.add_child(hint)
 		return
-	var s := LevelPaper.art(LevelPaper.scaled(&"undevil_stamp", Vector2i(int(STAMP), int(STAMP))),
-		Rect2(box.get_center() - Vector2(STAMP, STAMP) * 0.5, Vector2(STAMP, STAMP)))
-	s.pivot_offset = s.size * 0.5
-	s.rotation_degrees = -8.0
-	_sheet.add_child(s)
-	_put(tr("UI_LEVEL_CLOSED"), 32, Pal.BLOOD, 702)
+	_sheet.add_child(LevelPaper.stamp(FIELD.grow(-8), -6.0))
+	_put(tr("UI_LEVEL_CLOSED"), 24, Pal.BLOOD, 698)
 
 
 ## Zablokowany: pas z kłódką i warunkiem w miejscu stopki – w pełnym świetle nad ściemnionym papierem.
 func _fill_lock() -> void:
 	_plate = _layer(_body)
-	var r := Rect2(-8, 584, SIZE.x + 16, 128)
+	var r := Rect2(-8, 568, SIZE.x + 16, 128)
 	_plate.add_child(LevelPaper.rect(Rect2(r.position + Vector2(6, 6), r.size), Pal.INK))
 	_plate.add_child(LevelPaper.rect(r, Pal.INK))
 	_plate.add_child(LevelPaper.rect(r.grow(-3), Pal.VOID_2))
-	var lock := LevelPaper.art(UiAssets.texture(&"level_glyph_locked", Vector2i(84, 84)), Rect2(22, 606, 84, 84))
+	var lock := LevelPaper.art(UiAssets.texture(&"level_glyph_locked", Vector2i(84, 84)), Rect2(22, 590, 84, 84))
 	lock.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_plate.add_child(lock)
-	_plate.add_child(LevelPaper.ink(tr("UI_LEVEL_NO_CLEARANCE"), 16, Pal.FLESH, Rect2(126, 600, 390, 20)))
+	_plate.add_child(LevelPaper.ink(tr("UI_LEVEL_NO_CLEARANCE"), 16, Pal.FLESH, Rect2(126, 584, 390, 20)))
 	var prev := tr("UI_LEVEL_%d_NAME" % maxi(1, level - 1))
 	var cond := LevelPaper.ink(tr("UI_LEVEL_UNLOCK_FMT").format({"level": prev}), 24, Pal.BONE,
-		Rect2(126, 626, 390, 72))
+		Rect2(126, 610, 390, 72))
 	cond.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	cond.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_plate.add_child(cond)
@@ -183,8 +178,7 @@ func _dashes(r: Rect2) -> void:
 func _apply(animate: bool) -> void:
 	var hov := _hover and not locked
 	var y := -14.0 if _selected else (-6.0 if hov else 0.0)
-	var v := DIM_LOCKED if locked else (1.0 if _selected else (0.92 if hov else DIM_IDLE))
-	var col := Color(v, v, v)
+	var col := LevelPaper.shade(DIM_LOCKED if locked else (0.0 if _selected else (DIM_HOVER if hov else DIM_IDLE)))
 	if _tw != null:
 		_tw.kill()
 	if animate and not Settings.reduce_motion and is_inside_tree():
@@ -217,7 +211,12 @@ func _gui_input(e: InputEvent) -> void:
 		return
 	accept_event()
 	if locked:
-		LevelPaper.jolt(_plate)
+		refuse()
 		return
 	AudioHub.play("ui_click")
 	picked.emit(level)
+
+
+## Odmowa: zablokowany druk szarpie pasem z kłódką.
+func refuse() -> void:
+	LevelPaper.jolt(_plate)

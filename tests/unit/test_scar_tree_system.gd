@@ -17,6 +17,7 @@ func before_each() -> void:
 	EventBus.disable_log()
 	GameAPI.end_life(&"test")
 	Meta.reset()
+	Meta.characters_unlocked = [&"condemned", &"butcher"] as Array[StringName]  # bez planszy odblokowania po 1. zyciu
 	tree = PerkTree.new()
 	tree.install()
 	rec = Recorder.new(["perk_carved", "tree_reset", "scars_changed", "tutorial_shown", "screen_opened",

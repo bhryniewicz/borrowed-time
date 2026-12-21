@@ -62,10 +62,10 @@ func test_short_fuse() -> void:
 
 
 func test_usury() -> void:
-	var before := Run.counter.price(&"frenzy")
+	var before := Run.counter.price(&"quartz")
 	_wear(&"usury")
 	assert_almost_eq(fx.stat(&"price_mult_all"), 1.25, 0.0001)
-	assert_gt(Run.counter.price(&"frenzy"), before, "ceny +25%")
+	assert_gt(Run.counter.price(&"quartz"), before, "ceny +25%")
 
 
 func test_year_thief() -> void:
@@ -89,15 +89,12 @@ func test_dull_blades() -> void:
 	assert_almost_eq(fx.stat(&"machine_cycle_mult_verdict"), 1.3, 0.0001)
 
 
-## P-059 A: Okup max 5% (ransom_cap ×0,34 – jeden zakup wchodzi, drugi nie).
+## Okup usuniety ze sklepu 21.12.2026 – Kajdany obnizaja juz tylko martwy stat ransom_cap (do decyzji autora).
 func test_cold_choir() -> void:
+	var before := fx.stat(&"ransom_cap")
 	_wear(&"cold_choir")
 	assert_almost_eq(fx.stat(&"choir_income_mult"), 1.0, 0.0001)
-	Run.souls = 1000
-	assert_true(bool(Run.counter.can_buy(&"ransom")["ok"]), "pierwszy Okup (5%) w limicie")
-	Run.counter.add_ransom_level(&"test")
-	assert_almost_eq(Run.counter.ransom_pct(), float(DB.balance.get_value("counter.ransom_step", 0.0)), 0.0001)
-	assert_eq(Run.counter.can_buy(&"ransom")["why"], CounterSystem.WHY_LIMIT)
+	assert_lt(fx.stat(&"ransom_cap"), before)
 
 
 func test_forged_envelopes() -> void:

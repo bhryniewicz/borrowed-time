@@ -595,6 +595,8 @@ func apply_card(d: FateCardDef, times: int = 1, via: StringName = &"take") -> bo
 			if not chip_done and not eff.has("chip") and CHIP_TYPES.has(StringName(str(eff.get("type", "")))):
 				eff["chip"] = _chip(d)
 				chip_done = true
+			if d.fallback_card != &"" and not EffectSystem.is_implemented(StringName(str(eff.get("type", "")))):
+				continue  # efekt planned – karta gra zastepcza
 			if effects.apply_effect(eff, src):
 				any = true
 	cards_applied[d.id] = int(cards_applied.get(d.id, 0)) + times

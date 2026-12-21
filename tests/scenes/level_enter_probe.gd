@@ -26,14 +26,14 @@ func _ready() -> void:
 
 func _run(level: int) -> void:
 	var select := SELECT.instantiate() as Control
-	select.call(&"setup", {"selected": level})
+	select.call(&"setup", {"selected": level, "step": 2, "closed": [1, 2]})
 	add_child(select)
 	await get_tree().create_timer(0.8).timeout
 	var stamp := STAMP.instantiate() as LevelEnterStamp
 	add_child(stamp)
 	var t0 := Engine.get_process_frames()
 	stamp.stamp_hit.connect(func() -> void: print("probe level_enter: hit +%d kl." % (Engine.get_process_frames() - t0)))
-	stamp.play("UI_LEVEL_%d_NAME" % level, "UI_LEVEL_CIRCLE_TITLE")
+	stamp.play("UI_LEVEL_%d_NAME" % level, "UI_CIRCLE_TITLE_1")
 	await stamp.finished
 	print("probe level_enter: czerń +%d kl." % (Engine.get_process_frames() - t0))
 	select.queue_free()

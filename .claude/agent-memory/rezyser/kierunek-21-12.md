@@ -32,3 +32,38 @@
 - „Godzina na kredyt” zostaje w sklepie, forma nieustalona.
 - Niewybrane jeszcze: wariant Próby, logo, pieczątka, papirus, Alembik (naczynie/plakietka/ZBIERZ), muzyka A/B.
 - Postacie (wybór postaci): nowa konwencja – zakapturzone stwory we mgle, grube bloki, fiolet + karmazyn; autor generuje grafiki sam, ja ujednolicam filtrem (skrypt roboczy: scratchpad poprawki/postac3/aura.py – do zapisania w repo, jeśli autor zechce).
+
+## Decyzje autora 21.12 (wieczór)
+- Postacie: 5 ilustracji ekranu wyboru bez oczu, faktury NIE wyrównywać; polskie nazwy = same rzeczowniki; kamienie na dole zostają (symbole do zmiany później); na zablokowaną postać NIE da się wejść – tylko tooltip „wypełnij cele”; cel na razie: jeden run poprzednią postacią.
+- Malowanie: kierunek f2 w dwóch przejściach (całość, potem kolor); domyślny g1 (autor jeszcze nie potwierdził g1 vs g2/g3).
+- Bonus automatu: 4–5% obrotów (gra ma być szybsza; każdy Krąg to osobna rozgrywka, nie 9 naraz).
+- Kat/Spowiednik: tylko z Ocalonego – wybór z 3 papirusów (Alembik / Kat / Spowiednik); na razie można też dodać do sklepu.
+- Sklep: logika zna tylko 7 towarów; jeden przycisk = reset oferty za walutę.
+- Godzina na kredyt zostaje (przycisk i ekran do przerobienia na malowany – później).
+- 3 Pieczęcie na bębnach nic nie dają – to tylko wildy. Kryształy zostają (z Alembiku, ew. sklep; system później).
+- Danina – wyrzucić całkiem. „SCHEMATY PŁONĄ” – wyrzucić. 3 martwe perki po schematach – wyrzucić. Nieużywane grafiki – usunąć.
+- Próba: na razie wariant 1; sprawa zapisana w docs/do_przemyslenia.md. Położenie napisu schematu OK.
+- Logo: bazą wariant 1 (całe „UNDEVIL” czerwone, rogi na początku, ogon na końcu jak w wariancie 5, „INC.” małe pod spodem). Pieczątka = logo nr 2, inne umiejscowienie. Papirus C. Alembik A2 (naczynia obojętne). Dźwięki – wg uznania Reżysera.
+- Nowe ekrany (21.12): menu z nabijanym logo, podsumowanie na papirusie, makiety: wybór poziomu (teczki Kręgów + 3 druki zleceń), pieczątka wejścia, arty 9 Kręgów, Drzewo Blizn A/B/C – czekają na wybór autora.
+
+## Decyzje autora 21.12 (noc)
+- Menu: wraca STARE tło i przyciski; zmienia się tylko znak. Jeden znak firmowy wszędzie: czerwony tusz bez tła, „UNDEVIL”, pełna linia pod spodem, małe „INC.” na dole; pieczątka = ten znak w prostokącie. Animacja wejścia w poziom (pieczątka → czerń) „perfekcyjna”.
+- Wybór postaci: przejście = cięcie w motywie postaci (c) + cząsteczki na razie zostają; na planszy odblokowania cząsteczek nie ma. Hazardzista zostaje zielony.
+- Malowanie: zawsze dwa przejścia (szara całość, potem kolor), proste pociągnięcia góra–dół (nie łuki); obowiązuje WSZĘDZIE, gdzie coś malujemy (postacie, Kręgi…). Podsumowanie życia: tło bez malowania, papirus zostaje. Akta: bez malowania.
+- Drzewo Blizn → „Akta pracownika” (zakładki, zakup 1 kliknięciem, prostokątna pieczątka). Waluta może przestać być Bliznami (do ustalenia).
+- Wybór poziomu: teczki Kręgów + 3 druki zleceń – wdrażać. 9 Kręgów. Każdy Krąg ma 3 poziomy; poziom n otwiera n+1; następny Krąg dopiero po WSZYSTKICH 3; poziomy można powtarzać; teczka dostaje pieczątkę „całość zrobiona”. Bez premii za pierwsze zamknięcie (ew. kiedyś premia do globalnych perków). Zamknięty Krąg = zamknięta teczka.
+- Na później (zapamiętać): 4. poziom każdego Kręgu = tryb endless.
+- Koniec życia: NAJPIERW odblokowanie postaci, POTEM podsumowanie.
+- Mechanika Lat: autor powiedział, że „totalnie wychodzi” – zakres do potwierdzenia (Kajdany, Scena Demona, warunek wygranej).
+- Samouczek: do zrobienia później, zupełnie inaczej – mówi „dział kadr”, inna postać, pomijalny jednym przyciskiem, pełne teksty EN; intro 3 plansze – później. Słownictwo zostaje: demony, ofiary, grzechy (nie „klienci”).
+- Pakty po usunięciu perków Kreślarza – zostawić. Kryształy w Maszynach – później. Dźwięki i ekrany – autor się odezwie.
+- Odrzucone warianty można usuwać.
+
+## Decyzje autora 21.12 (noc, cz. 2)
+- Przycisk startu to „ROZPOCZNIJ” / „BEGIN” (bez „życia” i numeru – to kolejna robota/ekspedycja, nie życie).
+- Animacja śmierci z demonem przed podsumowaniem – usunąć; ekran przegranej kiedyś osobno.
+- Wygrana poziomu = przejście WSZYSTKICH fal na danym poziomie. Lata znikają; Kajdany na razie ZOSTAJĄ. Gameplay jeszcze do przemyślenia.
+- Trudność: na razie tylko tempo piasku; reszta później.
+- Chór znika z gry całkiem. Ratowanie ofiary na Maszynie (pułapce) znika – pułapki będą działać inaczej (zabijają bez przerwy); Ocalony/papirusy mają pochodzić z wylosowania ofiary na automacie (szczegóły do potwierdzenia).
+- Waluta Akt – autor jeszcze się zastanawia (propozycje: Staż / Premia / Udziały).
+- Malowanie: autor wybrał h3 („wężykiem”: pionowe pasy na zmianę w dół i w górę, szarość, potem kolor) – obowiązuje dla WSZYSTKIEGO, co malujemy (jeden `CharPaintStage`). Znak firmy: krój s2 (szablon, podwójna linia); pieczątka = czysty prostokąt bez rozbryzgów; na podsumowaniu tylko po wygranej.

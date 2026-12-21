@@ -13,6 +13,7 @@ func before_each() -> void:
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true
 	Meta.reset()
+	Meta.characters_unlocked = [&"condemned", &"butcher"] as Array[StringName]  # bez planszy odblokowania po 1. zyciu
 	GameAPI.start_life({"seed": 64})
 	rec = Recorder.new(["helper_added", "helper_assigned", "helper_upkeep", "helper_hired",
 		"helper_state_changed"])
@@ -76,30 +77,6 @@ func test_recruit_cost_15s_times_mult() -> void:
 func test_recruit_no_sand() -> void:
 	Run.sand_ticks = DB.balance.s_to_ticks(10.0)
 	assert_eq(Run.helpers.can_recruit()["why"], HelperSystem.WHY_NO_SAND)
-
-
-func test_hire_growth_1_5_shared() -> void:
-	_legacy_slots()
-	Run.blood = 10000
-	Run.souls = 10000
-	Run.effects.add_mod(&"helper_slots_start", &"add", 2, &"perk:test")
-	var prices: Array = []
-	for item: String in ["hire_executioner", "hire_confessor", "hire_executioner"]:
-		prices.append(Run.counter.price(StringName(item)))
-		assert_true(bool(GameAPI.decide({"id": "buy_counter", "params": {"item": item}})["ok"]), item)
-	assert_eq(prices, [100, 150, 225], "100 → 150 → 225 (licznik wspolny – ROBOCZE)")
-	assert_eq(Run.helpers.hires, 3)
-	assert_eq(rec.call(&"of", "helper_hired")[1]["class"], "confessor")
-
-
-func test_hire_needs_slot() -> void:
-	_legacy_slots()
-	Run.blood = 10000
-	_recruit("confessor")
-	_recruit("executioner")
-	var a: Dictionary = GameAPI.available_actions().filter(func(x: Dictionary) -> bool:
-		return x["id"] == &"buy_counter" and x["params"]["item"] == "hire_executioner")[0]
-	assert_eq(a["why_disabled"], CounterSystem.WHY_HELPERS_FULL)
 
 
 func test_auto_assign_single_matching() -> void:

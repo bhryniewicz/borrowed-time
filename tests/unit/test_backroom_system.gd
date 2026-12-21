@@ -293,13 +293,6 @@ func test_penalties_stack_per_piece() -> void:
 	assert_eq(Run.backroom.sacrificed.size(), 4 + 2 + 3)
 
 
-func test_eye_weakens_ransom() -> void:
-	Run.souls = 25
-	assert_true(bool(GameAPI.decide({"id": "buy_counter", "params": {"item": "ransom"}})["ok"]))
-	_give("eye")
-	assert_almost_eq(Hourglass.rate(), 1.0 - 0.05 * 0.75, 0.0001, "Oko: Okup −25% siły")
-
-
 func test_first_sale_bonus_stat() -> void:
 	Run.effects.add_mod(&"sacrifice_first_sand_mult", &"mult", 1.5, &"perk:test")
 	assert_almost_eq(float(_sac_action("finger")["preview"]["sand_s"]), _sand("finger") * 1.5, 0.0001, "podgląd +50%")

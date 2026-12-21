@@ -99,23 +99,3 @@ func test_shared_bowl_upkeep() -> void:
 	assert_almost_eq(Run.effects.stat(&"helper_upkeep_mult_executioner"), kat * we, 0.0001)
 	assert_almost_eq(Run.effects.stat(&"helper_upkeep_mult_confessor"), spo * wc, 0.0001)
 	assert_true(Run.upgrades.def_of(&"drive_keystone").planned, "NIGHT SHIFT – N2")
-
-
-## NOTABLE (Coil / Tempering Anvil): counter_item_unlock odblokowuje pozycje Lady (why != locked) + mod statu.
-func test_notables_unlock_counter_items() -> void:
-	GameAPI.start_life({"seed": 76})
-	# D269: jedyny NOTABLE to PRASA (spring_so_3); KOWADLO (temper) wypadlo z drzewka.
-	for pair: Array in [[&"spring_so_3", "press"]]:
-		var node: StringName = pair[0]
-		var item: String = pair[1]
-		var before := _counter_action(item)
-		assert_false(before.is_empty(), "%s w available_actions" % item)
-		assert_eq(StringName(before.get("why_disabled", &"")), CounterSystem.WHY_LOCKED, "%s zablokowany" % item)
-		var d: MachineNodeDef = Run.upgrades.def_of(node)
-		var stat_before := Run.effects.stat(d.stat) if d.stat != &"" else 0.0
-		_buy_node(node)
-		var after := _counter_action(item)
-		assert_ne(StringName(after.get("why_disabled", &"")), CounterSystem.WHY_LOCKED, "%s odblokowany po %s" % [item, node])
-		assert_true(Run.effects.unlocked_items.has(StringName(item)))
-		if d.stat != &"":
-			assert_ne(Run.effects.stat(d.stat), stat_before, "mod statu %s z wezla" % d.stat)

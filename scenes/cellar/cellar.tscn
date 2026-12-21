@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/cellar.gd" id="1_cellar"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/j4/side_panel_j4.tscn" id="4_panel"]
@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/wave_badge_j4.tscn" id="13_wave"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/paused_field_j4.tscn" id="14_paused"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/demon_bar_j4.tscn" id="16_demon"]
-[ext_resource type="Script" path="res://scripts/ui/j4f/tribute_badge_j4.gd" id="19_tribute"]
 
 [node name="Cellar" type="Control"]
 layout_mode = 3
@@ -95,13 +94,6 @@ mouse_filter = 2
 [node name="WaveBadge" parent="PlayField" instance=ExtResource("13_wave")]
 unique_name_in_owner = true
 layout_mode = 0
-
-[node name="TributeBadge" type="Control" parent="PlayField"]
-unique_name_in_owner = true
-layout_mode = 3
-anchors_preset = 0
-mouse_filter = 2
-script = ExtResource("19_tribute")
 
 [node name="Overlay" type="Control" parent="PlayField"]
 unique_name_in_owner = true

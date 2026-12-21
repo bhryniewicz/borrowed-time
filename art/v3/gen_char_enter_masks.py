@@ -2,9 +2,7 @@
 """Maski wejścia postaci na ekranie wyboru (21.12.2026, Grafik – ROBOCZE).
 
 Wyjście: assets/sprites/characters/enter/ (960×540, RGB, czytane w shaderach char_enter_*.gdshader progowo):
-  char_enter_brush.png – wariant a, trzy szerokie maźnięcia pędzla na cały ekran:
-    R – czas dotarcia farby (0…1 postępu), G – włosie (smugi wzdłuż ruchu), B – suchy brzeg pociągnięcia.
-  char_enter_motif_<id>.png – wariant c i zasłona po „play life”, motyw postaci:
+  char_enter_motif_<id>.png – cięcie i zasłona po „play life”, motyw postaci:
     R – kolejność zasłaniania czernią, G – kolejność odsłaniania, B – rysunek motywu świecący na czerni.
     condemned – kurtyna z łachmanów i rozdarcie, butcher – cięcie tasaka i drugie na krzyż, penitent – krzyż
     w ołowianym witrażu, gambler – rozsypane karty, clockmaker – wskazówki i zębate koło.
@@ -45,55 +43,6 @@ def pace(a, k=0.6):
 def save(name, r, g, b):
     rgb = np.stack([np.clip(c, 0, 1) for c in (r, g, b)], -1)
     Image.fromarray((rgb * 255 + 0.5).astype(np.uint8)).save(OUT / name, optimize=True)
-
-
-def brush():
-    """Trzy zamachy: w prawo górą, w lewo środkiem, w prawo dołem; włosie, poszarpane czoło i brzegi."""
-    rng = np.random.default_rng(21)
-    strokes = [  # P0, P1, P2, szerokość, start, czas
-        ((-320, 330), (900, -60), (2260, 210), 560, 0.00, 0.40),
-        ((2260, 440), (1000, 690), (-340, 500), 540, 0.15, 0.40),
-        ((-320, 850), (900, 1090), (2260, 800), 620, 0.31, 0.41)]
-    t_map = np.full(SH, 9.0, np.float32)
-    bris = np.full(SH, 0.5, np.float32)
-    edge = np.zeros(SH, np.float32)
-    pts = np.stack([XX.ravel(), YY.ravel()], -1)
-    for p0, p1, p2, width, t0, dur in strokes:
-        u = np.linspace(0, 1, 1500)[:, None]
-        cur = (1 - u) ** 2 * np.array(p0) + 2 * u * (1 - u) * np.array(p1) + u ** 2 * np.array(p2)
-        dist, idx = cKDTree(cur).query(pts)
-        tan = np.gradient(cur, axis=0)
-        tan /= np.linalg.norm(tan, axis=1, keepdims=True)
-        rel = pts - cur[idx]
-        c = ((tan[idx, 0] * rel[:, 1] - tan[idx, 1] * rel[:, 0]) / (width / 2)).reshape(SH)
-        s = u[idx, 0].reshape(SH)
-        # włosie: szum 1D w poprzek, lekko wędrujący wzdłuż pociągnięcia
-        prof = np.zeros((2, 600))
-        for sig, amp in ((1.0, 0.45), (3.2, 0.7), (11, 0.9), (34, 1.0)):  # od pojedynczych włosów po kępy
-            layer = ndimage.gaussian_filter1d(rng.standard_normal((2, 600)), sig, axis=1)
-            prof += amp * layer / layer.std()
-        prof = (prof - prof.min()) / (prof.max() - prof.min())
-        ci = np.clip((c * 0.5 + 0.5) * 420 + 90 + 14 * np.sin(s * 5), 0, 598)
-        i0 = ci.astype(int)
-        f = ci - i0
-        strand = [(prof[k][i0] * (1 - f) + prof[k][i0 + 1] * f) for k in (0, 1)]
-        h = strand[0] * (1 - s) + strand[1] * s
-        lim = 0.9 + 0.13 * noise(rng, 260, 20) + 0.08 * (h - 0.5)
-        inside = np.abs(c) < lim
-        ease = 0.75 * s + 0.25 * s * s * (3 - 2 * s)
-        t = t0 + dur * ease + 0.05 * c * c + 0.07 * (h - 0.5) + 0.015 * noise(rng, 60, 12)
-        take = inside & (t < t_map)
-        t_map[take] = t[take]
-        bris[take] = h[take]
-        edge[take] = np.clip((np.abs(c) / lim - 0.82) / 0.18, 0, 1)[take]
-    hole = t_map > 5
-    if hole.any():
-        d, (iy, ix) = ndimage.distance_transform_edt(hole, return_indices=True)
-        t_map = np.where(hole, t_map[iy, ix] + 0.004 * d, t_map)
-        bris = np.where(hole, bris[iy, ix], bris)
-        print("brush: dziury %.2f%%" % (100 * hole.mean()))
-    t_map = np.clip(t_map, 0, None)
-    save("char_enter_brush.png", t_map / t_map.max(), bris, edge)
 
 
 def condemned():
@@ -258,7 +207,7 @@ def clockmaker():
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for f in (brush, condemned, butcher, penitent, gambler, clockmaker):
+    for f in (condemned, butcher, penitent, gambler, clockmaker):
         f()
     if "--preview" in sys.argv:
         files = sorted(OUT.glob("*.png"))

@@ -139,6 +139,7 @@ func test_persist_immediately() -> void:
 
 
 func test_circle_select_bounds() -> void:
+	Meta.characters_unlocked = [&"condemned", &"butcher"] as Array[StringName]  # bez planszy odblokowania po 1. zyciu
 	Meta.circle_unlocked = 3
 	GameAPI.start_life({"seed": 1})
 	GameAPI.end_life(&"test")

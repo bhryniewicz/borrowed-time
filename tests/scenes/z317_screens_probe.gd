@@ -1,7 +1,6 @@
 # Zrzuty kontrolne walut 15.11 (Grafik, Q-317; D255–D258): prawdziwa gra (main.tscn), stan przez GameAPI. Stany:
 #   tree_blood   – drzewko Maszyny: węzeł za Krew (chipy kropli, ramka `blood`), wybrany dostępny; legenda walut (D269)
 #   tree_souls   – drzewko: SPRING, wybrany NOTABLE PRASA (`spring_so_3`, Krew + dopłata piasku – chip klepsydry)
-#   tribute      – Piwnica: żądanie Daniny po Kredycie – PAY i PAY ×2 (Nadpłata) w dymku, plakietka z długiem
 # Użycie: godot --path . --resolution 1920x1080 res://tests/scenes/z01_capture.tscn -- --probe=z317 --state=tree_blood
 #   --out=<plik>.png [--wait=1.5] [--locale=pl]
 extends Node
@@ -45,12 +44,6 @@ func _setup() -> void:
 			var scr := _find_script(get_tree().root, "res://scripts/ui/upgrade_tree_screen.gd")
 			if scr != null:
 				scr.call(&"_select", sel)
-		"tribute":
-			_d("buy_counter", {"item": "credit_hour"})
-			var t: Dictionary = Run.snapshot().get("tribute", {})
-			GameAPI.advance(DB.balance.s_to_ticks(float(t.get("next_in_s", 90.0)) + 1.0))
-			Run.earn(&"blood", 120, &"probe")
-			Run.earn(&"souls", 30, &"probe")
 
 
 func _d(id: String, params := {}) -> Dictionary:

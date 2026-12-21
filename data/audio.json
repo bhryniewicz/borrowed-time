@@ -668,6 +668,134 @@
       "pitch_var": 0.0,
       "status": "placeholder",
       "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – wbicie Karty Wyroku (ReelBonusTime.BANNER_HIT_SND), kulminacja 0,30"
+    },
+    "stamp_hit": {
+      "file": "res://assets/sfx/ui/stamp_hit_1.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.04,
+      "status": "placeholder",
+      "note": "21.12.2026 nowe ekrany (tools/audio/gen_ui_sfx.py) – stempel w papier (wejście w poziom, pieczątka na papirusie); warianty: stamp_hit, stamp_hit_2"
+    },
+    "stamp_hit_2": {
+      "file": "res://assets/sfx/ui/stamp_hit_2.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.04,
+      "status": "placeholder",
+      "note": "21.12.2026 nowe ekrany (tools/audio/gen_ui_sfx.py) – stempel, wariant 2 (niższy, więcej tuszu)"
+    },
+    "logo_slam": {
+      "file": "res://assets/sfx/ui/logo_slam_1.wav",
+      "bus": "SFX",
+      "volume_db": -3,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "21.12.2026 nowe ekrany (tools/audio/gen_ui_sfx.py) – nabicie logo w menu (uderzenie od 0,00 s); warianty: logo_slam, logo_slam_2"
+    },
+    "logo_slam_2": {
+      "file": "res://assets/sfx/ui/logo_slam_2.wav",
+      "bus": "SFX",
+      "volume_db": -3,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "21.12.2026 nowe ekrany (tools/audio/gen_ui_sfx.py) – nabicie logo, wariant 2 (cięższy, więcej pyłu)"
+    },
+    "brush_stroke": {
+      "file": "res://assets/sfx/ui/brush_stroke_1.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.08,
+      "status": "placeholder",
+      "note": "21.12.2026 nowe ekrany (tools/audio/gen_ui_sfx.py) – pociągnięcie pędzla – przejście szare; warianty wysokości: brush_stroke, brush_stroke_2, brush_stroke_3 (wybiera wywołujący, np. numer pociągnięcia % 3)"
+    },
+    "brush_stroke_2": {
+      "file": "res://assets/sfx/ui/brush_stroke_2.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.08,
+      "status": "placeholder",
+      "note": "21.12.2026 nowe ekrany (tools/audio/gen_ui_sfx.py) – pociągnięcie pędzla, wariant 2 (środek)"
+    },
+    "brush_stroke_3": {
+      "file": "res://assets/sfx/ui/brush_stroke_3.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.08,
+      "status": "placeholder",
+      "note": "21.12.2026 nowe ekrany (tools/audio/gen_ui_sfx.py) – pociągnięcie pędzla, wariant 3 (wysoki)"
+    },
+    "brush_color": {
+      "file": "res://assets/sfx/ui/brush_color_1.wav",
+      "bus": "SFX",
+      "volume_db": -11,
+      "pitch_var": 0.07,
+      "status": "placeholder",
+      "note": "21.12.2026 nowe ekrany (tools/audio/gen_ui_sfx.py) – mokre maźnięcie – przejście koloru; warianty: brush_color, brush_color_2"
+    },
+    "brush_color_2": {
+      "file": "res://assets/sfx/ui/brush_color_2.wav",
+      "bus": "SFX",
+      "volume_db": -11,
+      "pitch_var": 0.07,
+      "status": "placeholder",
+      "note": "21.12.2026 nowe ekrany (tools/audio/gen_ui_sfx.py) – mokre maźnięcie koloru, wariant 2"
+    },
+    "papyrus_unroll": {
+      "file": "res://assets/sfx/ui/papyrus_unroll.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "note": "21.12.2026 nowe ekrany (tools/audio/gen_ui_sfx.py) – rozwijanie papirusu podsumowania (~0,6 s + stuk drążka 0,55 s)"
+    },
+    "papyrus_line": {
+      "file": "res://assets/sfx/ui/papyrus_line.wav",
+      "bus": "SFX",
+      "volume_db": -15,
+      "pitch_var": 0.1,
+      "status": "placeholder",
+      "note": "21.12.2026 nowe ekrany (tools/audio/gen_ui_sfx.py) – skrobnięcie pióra przy dopisaniu wiersza papirusu"
+    },
+    "folder_open": {
+      "file": "res://assets/sfx/ui/folder_open.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.04,
+      "status": "placeholder",
+      "note": "21.12.2026 nowe ekrany (tools/audio/gen_ui_sfx.py) – otwarcie teczki Kręgu (plaśnięcie okładki 0,24 s)"
+    },
+    "folder_locked": {
+      "file": "res://assets/sfx/ui/folder_locked.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.04,
+      "status": "placeholder",
+      "note": "21.12.2026 nowe ekrany (tools/audio/gen_ui_sfx.py) – szarpnięcie zaplombowanej teczki Kręgu (kłódka)"
+    },
+    "order_pick": {
+      "file": "res://assets/sfx/ui/order_pick.wav",
+      "bus": "SFX",
+      "volume_db": -11,
+      "pitch_var": 0.06,
+      "status": "placeholder",
+      "note": "21.12.2026 nowe ekrany (tools/audio/gen_ui_sfx.py) – podniesienie druku zlecenia (szelest)"
+    },
+    "char_cut": {
+      "file": "res://assets/sfx/ui/char_cut.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "21.12.2026 nowe ekrany (tools/audio/gen_ui_sfx.py) – cięcie przy wejściu postaci: świst 0,00–0,16 s, uderzenie 0,16 s"
+    },
+    "stone_press": {
+      "file": "res://assets/sfx/ui/stone_press.wav",
+      "bus": "SFX",
+      "volume_db": -7,
+      "pitch_var": 0.04,
+      "status": "placeholder",
+      "note": "21.12.2026 nowe ekrany (tools/audio/gen_ui_sfx.py) – wciśnięcie kamienia wyboru postaci (osadzenie 0,09 s)"
     }
   },
   "music": {

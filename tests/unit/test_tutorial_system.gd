@@ -12,6 +12,7 @@ func before_each() -> void:
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
+	Meta.characters_unlocked = [&"condemned", &"butcher"] as Array[StringName]  # bez planszy odblokowania po 1. zyciu
 	if Run.demon != null:
 		Run.demon.clear()
 	rec = Recorder.new(["tutorial_shown", "demon_speech", "demon_speech_ended"])

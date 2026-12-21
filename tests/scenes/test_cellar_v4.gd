@@ -297,7 +297,7 @@ func test_chute_tip_has_no_buy_button() -> void:
 	assert_eq(t.find_children("*", "Button", true, false).size(), 0, "Z08: zakup tylko w Ladzie")
 
 
-# --- fala 4: Z24 Danina -------------------------------------------------------------------------------------------
+# --- dymek demona -------------------------------------------------------------------------------------------------
 
 func _bar() -> J4DemonBar:
 	var b := (load("res://scenes/ui/hud/j4f/demon_bar_j4.tscn") as PackedScene).instantiate() as J4DemonBar
@@ -309,8 +309,8 @@ func _bar() -> J4DemonBar:
 ## 21.12.2026 (decyzja autora): demon nie mówi poza samouczkiem – dymek i ikona tylko przy kwestii `tutorial`.
 func test_demon_bar_shows_only_tutorial_lines() -> void:
 	var b := _bar()
-	var bubble := b.find_child("TributeSlot", true, false).get_parent().get_parent() as Control
-	for kind: String in ["comment", "event", "dialog", "offer", "tribute"]:
+	var bubble := b.get_node("Bubble") as Control
+	for kind: String in ["comment", "event", "dialog", "offer"]:
 		EventBus.demon_speech.emit({"kind": kind, "key": "DEMON_LAST_MINUTE", "args": {}})
 		assert_false(bubble.visible, "%s – demon milczy, dymek ukryty" % kind)
 	assert_false(b.speaking(), "pole na dole wolne")
@@ -321,80 +321,13 @@ func test_demon_bar_shows_only_tutorial_lines() -> void:
 	assert_eq(vis, 0, "bez kwestii samouczka – ani ikony, ani dymka, ani ogona")
 	EventBus.demon_speech.emit({"kind": "tutorial", "key": "TUT_FIRST_DEATH", "args": {}})
 	assert_true(bubble.visible, "kwestia samouczka – dymek jak dotąd")
-	b.sync({"speech": {"kind": "tutorial", "key": "TUT_FIRST_DEATH"}, "tribute": {"state": "idle"}}, 0.0)
+	b.sync({"speech": {"kind": "tutorial", "key": "TUT_FIRST_DEATH"}}, 0.0)
 	assert_true(bubble.visible, "snapshot z kwestią samouczka – dymek stoi")
 	EventBus.demon_speech.emit({"kind": "event", "key": "DEMON_LAST_MINUTE", "args": {}})
 	assert_false(bubble.visible, "kwestia spoza samouczka wypiera samouczek – dymek znika, nic nie mówi")
 	EventBus.demon_speech.emit({"kind": "tutorial", "key": "TUT_FIRST_DEATH", "args": {}})
-	b.sync({"speech": {"kind": "comment", "key": "DEMON_RUN_EVEN_1"}, "tribute": {"state": "idle"}}, 0.0)
+	b.sync({"speech": {"kind": "comment", "key": "DEMON_RUN_EVEN_1"}}, 0.0)
 	assert_false(bubble.visible, "snapshot z komentarzem – dymek ukryty")
-
-
-func test_tribute_buttons_only_when_demanded() -> void:
-	var b := _bar()
-	var slot := b.find_child("TributeSlot", true, false) as Control
-	b.sync({"tribute": {"state": "idle"}}, 0.0)
-	assert_false(slot.visible, "idle – bez przycisków")
-	b.sync({"tribute": {"state": "announced", "next_s": 7.0}}, 0.0)
-	assert_false(slot.visible, "zapowiedź – bez przycisków")
-	assert_false(b.find_child("TributeSlot", true, false).get_parent().get_parent().is_visible_in_tree(),
-		"D246: zapowiedź bez kwestii nie trzyma dymka (licznik Daniny stoi na polu)")
-	b.sync({"tribute": {"state": "demanded", "blood": 60, "souls": 35, "can_blood": true, "can_souls": false,
-		"left_s": 10.0, "total_s": 15.0, "deadline_s": 10.0}}, 0.0)
-	assert_true(slot.visible, "żądanie – PAY · N ×2")
-	var pb := slot.find_child("Pay_blood", true, false) as Button
-	var ps := slot.find_child("Pay_souls", true, false) as Button
-	assert_false(pb.disabled)
-	assert_true(ps.disabled, "brak Dusz – przycisk wyłączony")
-	assert_string_contains(pb.text, "60")
-	b.sync({"tribute": {"state": "idle"}}, 0.0)
-	assert_false(slot.visible, "koniec okna – przyciski znikają")
-
-
-## D246: licznik Daniny stale na polu – czas do żądania, pasek cyklu, zapowiedź i żądanie innym napisem.
-func test_tribute_badge_always_counts_down() -> void:
-	var host := Control.new()
-	host.size = Vector2(1507, 1080)  # pole gry do ramy panelu (19.11)
-	add_child_autofree(host)
-	var t := J4TributeBadge.new()
-	host.add_child(t)
-	var base := {"enabled": true, "next_in_s": 72.0, "cycle_s": 90.0, "progress": 0.2, "announce_s": 30.0,
-		"announced": false, "demanded": false, "left_s": 72.0, "total_s": 90.0}
-	t.sync({"tribute": base}, 0.0)
-	assert_true(t.visible, "licznik widoczny także poza zapowiedzią")
-	var labels := t.find_children("*", "Label", true, false)
-	var texts := labels.map(func(l: Label) -> String: return l.text)
-	assert_has(texts, "1:12", "czas do Daniny m:ss")
-	assert_has(texts, tr("UI_TRIBUTE_BADGE"))
-	var ann := base.duplicate()
-	ann.merge({"announced": true, "next_in_s": 20.0}, true)
-	t.sync({"tribute": ann}, 0.0)
-	texts = labels.map(func(l: Label) -> String: return l.text)
-	assert_has(texts, tr("UI_TRIBUTE_BADGE_SOON"), "zapowiedź – inny napis (nie tylko kolor)")
-	var dem := base.duplicate()
-	dem.merge({"demanded": true, "next_in_s": 0.0, "deadline_s": 9.0, "left_s": 9.0, "total_s": 15.0}, true)
-	t.sync({"tribute": dem}, 0.0)
-	texts = labels.map(func(l: Label) -> String: return l.text)
-	assert_has(texts, "0:09", "żądanie – czas do końca okna")
-	t.sync({"tribute": {"enabled": false}}, 0.0)
-	assert_false(t.visible, "Danina wyłączona – bez licznika")
-
-
-## Danina jest wyłączona w danych (`tribute.enabled: false`, decyzja autora) – test włącza ją nadpisaniem w pamięci,
-## żeby sprawdzić samo podpięcie przycisku PAY pod `pay_tribute`.
-func test_tribute_click_calls_pay_tribute() -> void:
-	Save.enabled = false
-	GameAPI.start_life({"seed": 3, "overrides": {"tribute.enabled": true}})
-	Run.earn(&"blood", 500, &"test")
-	var every := float((Run.snapshot().get("tribute", {}) as Dictionary).get("interval_s", 90.0))
-	GameAPI.advance(DB.balance.s_to_ticks(every + 1.0))
-	var snap := Run.snapshot()
-	assert_eq(str((snap.get("tribute", {}) as Dictionary).get("state", "")), "demanded")
-	var b := _bar()
-	b.sync(snap, 0.0)
-	watch_signals(EventBus)
-	(b.find_child("Pay_blood", true, false) as Button).pressed.emit()
-	assert_signal_emitted(EventBus, "tribute_paid", "klik PAY woła pay_tribute")
 
 
 # --- recenzja 13.11: Tab przy fokusie na przycisku ----------------------------------------------------------------

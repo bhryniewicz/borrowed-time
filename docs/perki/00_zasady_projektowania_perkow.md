@@ -10,7 +10,7 @@ Stan na 29.10.2026 (po drugiej rundzie decyzji D1, D13b, D14b, D17b, D22b). Plik
 
 | Warstwa | Waluta | Trwałość | Gdzie w grze | Plik danych | Ekran | Właściciel |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Drzewo Blizn** (34 perki) | Blizny | **na zawsze** (do resetu drzewa, zawsze darmowego) | między życiami | `data/perks/*.tres` (`PerkDef`) | `ScreenScarTree` | projektant perków |
+| **Drzewo Blizn** (32 perki) | Blizny | **na zawsze** (do resetu drzewa, zawsze darmowego) | między życiami | `data/perks/*.tres` (`PerkDef`) | `ScreenScarTree` | projektant perków |
 | **Drzewko Maszyny** (ok. 70 zębatek) | piasek | **na to życie**, reset po śmierci | w życiu, pauza decyzyjna | `data/upgrade_nodes/*.tres` (`MachineNodeDef`) | `ScreenUpgradeTree` | projektant perków (treść zatwierdzona D3, liczby robocze) |
 | **Schematy** (12 Maszyn) | waluta rodziny + piasek + Złom tier II–III (+ kryształ); tier I bez Złomu (D14) | na to życie, reset co życie; wiedza (sylwetki) zostaje | Stół kreślarski | `data/schematics/*.tres` | `ScreenSchematics` | projektant perków |
 | **Łaski, Wzmocnienia, Pakty z kart** | karty z Kopert (Krew / Dusze / piasek) | Łaska: do końca życia; Wzmocnienie: na czas; Pakt: daje, potem krótko zabiera | Koperty, Ręka | `data/fate_cards/*.tres` (`FateCardDef`) | stół otwierania, `HAND` | projektant perków |
@@ -126,9 +126,6 @@ W `data/stats.json` od M1: `start_sand`, `sand_rate_mult`, `alarm_threshold_s`, 
 
 | Stat | Typ | Domyślnie | Zakres | Kto czyta | Źródła zmian |
 | --- | --- | --- | --- | --- | --- |
-| `schematic_cost_currency_mult` | float | 1.0 | 0.7–1.3 | `SchematicSystem` | Cheaper Ink 0.85 |
-| `schematic_goal_tier2_met_family` | enum | none | verdict/penance/trial | `SchematicSystem` | Remembered Drawing |
-| `schematic_goal_tier2_progress_add` | int | 0 | 0–10 | `SchematicSystem` | Torn Corner +10 dla rodziny z `Meta.last_life_top_family` (cel tier II = 30 – D5b; ROBOCZE) |
 | `schematic_offer_reroll_cost_years` | int | 3 | 1–10 | `SchematicSystem` | L3 |
 | `all_prices_mult` | float | 1.0 | 0.8–1.5 | wszystkie sklepy | Kajdany „Lichwa” 1.25, Demon Pamięta 1.25 (1:00) |
 | `backroom_upgrade_price_mult` | float | 1.0 | 0.7–1.3 | `BackroomSystem` | Master's Workshop 0.7 (ROBOCZE) |

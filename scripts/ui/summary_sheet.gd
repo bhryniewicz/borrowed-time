@@ -1,7 +1,8 @@
 # SummarySheet – arkusz papirusu podsumowania życia (21.12.2026, życzenie autora: „podsumowanie jest na papirusie”).
 # Ilustracja `summary_papyrus` (filtr liniowy, ROBOCZA – art/v3/gen_summary_art.py): rozwija się z góry na dół (dolna
 # rolka zjeżdża), potem kolejne linie dopisują się atramentem od lewej (add_line – przycięcie rosnące na szerokość),
-# na końcu spada pieczątka firmy (`summary_stamp`) i arkusz drga. `finish()` – od razu stan końcowy (klik, „Ogranicz
+# na końcu – tylko gdy wołający dodał ją przez add_stamp (wygrana) – spada pieczątka firmy (`summary_stamp`) i arkusz
+# drga. `finish()` – od razu stan końcowy (klik, „Ogranicz
 # ruch”, samouczek). Tylko wygląd – treść buduje LifeSummaryScreen.
 class_name SummarySheet
 extends Control
@@ -31,7 +32,6 @@ var _tex: Texture2D
 var _lines: Array[Dictionary] = []  # {clip: Control, w: float, dur: float}
 var _stamp: TextureRect
 var _tw: Tween
-var _busy := false
 
 
 static func content_rect() -> Rect2:
@@ -82,12 +82,7 @@ func add_stamp(at: Vector2) -> void:
 	add_child(_stamp)
 
 
-func busy() -> bool:
-	return _busy
-
-
 func play() -> void:
-	_busy = true
 	open = 0.0
 	_tw = create_tween()
 	_tw.tween_property(self, "open", 1.0, UNROLL_S).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
@@ -119,7 +114,6 @@ func finish() -> void:
 	if _tw != null:
 		_tw.kill()
 		_tw = null
-	_busy = false
 	open = 1.0
 	position = Vector2.ZERO
 	for l: Dictionary in _lines:

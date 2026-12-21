@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Teczki Kręgów i druki zleceń – ekran wyboru poziomu, układ D (Grafik, 21.12.2026 – ROBOCZE, makieta).
+"""Teczki Kręgów i druki zleceń – ekran wyboru poziomu (Grafik, 21.12.2026 – ROBOCZE).
 
 Wyjście (assets/ui/level_select/), każda grafika z marginesem M = 12 px na cień:
   level_folder.png        364×412 – otwarta teczka: karton, zakładka po lewej, brzeg kartek w środku,

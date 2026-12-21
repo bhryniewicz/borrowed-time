@@ -1,0 +1,27 @@
+# Bonus automatu w 4–5% obrotów (decyzja autora 21.12.2026), wild wyłączony; intensywny gracz (co 8 s, zapas 30 s).
+nazwa: bonus-4-5-intensywny
+hipoteza: "bonus w 4–5% obrotów daje schemat w 20–30% żyć typowego gracza i nie wydłuża życia o więcej niż 10%"
+kryterium: "reel_bonus_per_100 w sondzie 4–5; life_length_s parami do bazy 0,9–1,1; 0 odrzuconych akcji"
+typ: ab
+warianty:
+  - {_etykieta: baza, bot.reels: {enabled: true, every_s: 8, from_s: 10, reserve_sand_s: 30, survivor: [alembic, confessor, executioner]}}
+  - {_etykieta: A-czaszki, reels.bonus.triggers.sym_line: skull, reels.symbols.skull.weight: 3.7, bot.reels: {enabled: true, every_s: 8, from_s: 10, reserve_sand_s: 30, survivor: [alembic, confessor, executioner]}}
+postacie: [condemned]
+boty: [krwawy, duszny]
+meta: { profil: nowe }
+krag: 1
+tryb: szybki
+seedy: [3000, 3001, 3002, 3003]
+zycia_na_sesje: 1
+metryki: [life_length_s, blood_total, souls_total, years_gained, scars_per_life, loot_per_min, blood_per_min, souls_per_min,
+          machine_idle_share, tier2_first_at_s, tier3_first_at_s, tier2_built, tier3_built, tier23_built_n, tier23_loot_share,
+          scrapyard_built_at_s, scrap_produced, scrap_spent, scrap_wait_share, counter_spend_by_item, survivors_total,
+          family_share, machines_built_by_def, victims_arrived_per_min, blood_unspent_share, sand_bought_s, alarm_count,
+          pause_total_s, sand_added_by_source, sand_removed_by_source, schematics_bought_per_life,
+          reel_spins, reel_cost_s, reel_cost_share, reel_bonus_n, reel_bonus_spins, reel_bonus_per_100, reel_hit_rate,
+          reel_tier_dist, reel_schematics, reel_schematics_n, reel_first_schematic_s, reel_payout, reel_rtp_pts,
+          reel_net_sand_s, actions_rejected, events_total, lives_ok]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: PUSTY DZIENNIK ŻYCIA, metryka: events_total, zakres: [1, 1000000]}
+cele: [life_length_s]

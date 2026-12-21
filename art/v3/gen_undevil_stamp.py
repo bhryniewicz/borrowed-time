@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Robocza pieczątka „UNDEVIL INC.” na wejście do poziomu (Grafik, 21.12.2026 – placeholder do czasu logo autora).
+"""ZNAK FIRMOWY „UNDEVIL INC.” i jego pieczątka (Grafik, 21.12.2026 – placeholder do czasu logo autora).
+
+Jeden znak wszędzie (decyzja autora): czerwony tusz bez tła, „UNDEVIL”, pod nim linia na całą szerokość i małe „INC.”.
+Bez ramki = logo menu (gen_menu_logo.py), w prostokątnej ramce = pieczątka – czysty
+prostokąt bez rozbryzgów (decyzja autora). Krój szablonowy Black Ops One, podwójna linia (dawny wariant s2).
 
 Wyjście (assets/ui/stamp/):
-  undevil_stamp.png       480×480 – odcisk (RGBA): okrągła pieczęć urzędowa, rogata czaszka przekreślona pasem z nazwą;
-                          czerwony tusz: nierówny docisk, ubytki, zgrubiałe brzegi, drugi, przesunięty ślad,
-  undevil_stamp_splat.png 640×640 – rozbryzg tuszu wokół odcisku (RGBA),
+  undevil_stamp.png       480×480 – odcisk (RGBA): znak w podwójnej ramce 2,06:1, na środku płótna,
   undevil_stamp_tool.png  320×440 – stempel (drewniany trzonek, metalowa szyjka, gumowa stopa), widok od przodu,
   undevil_work_order.png  880×600 – kartka zlecenia (RGBA) bez tekstów (teksty rysuje gra).
-Użycie: python3 art/v3/gen_undevil_stamp.py
+Ta sama pieczątka: assets/sprites/v3/summary/summary-stamp.png.
+Użycie: python3 art/v3/gen_undevil_stamp.py [stamp tool order]
 """
-import math
+import sys
 from pathlib import Path
 
 import cv2
@@ -18,7 +21,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets/ui/stamp"
-FONT = str(ROOT / "assets/fonts/Silkscreen-Bold.ttf")
+FONTS = ROOT / "art/v3/src/fonty_proba"
 SS = 3
 
 
@@ -42,86 +45,102 @@ def save(name, rgb, a):
     print(name)
 
 
-def ring_text(im, text, r, mid_deg, step_deg, size, flip=False):
-    """Napis po łuku; `flip` – dolny łuk (czytany od lewej)."""
-    f = ImageFont.truetype(FONT, size)
-    c = im.size[0] / 2
-    for i, ch in enumerate(text):
-        off = (i - (len(text) - 1) / 2) * step_deg
-        a = math.radians(mid_deg + (-off if flip else off))
-        t = Image.new("L", (size * 2, size * 2), 0)
-        ImageDraw.Draw(t).text((size, size), ch, font=f, fill=255, anchor="mm")
-        t = t.rotate(-math.degrees(a) + (90 if flip else -90), Image.BICUBIC)
-        x, y = c + math.cos(a) * r, c + math.sin(a) * r
-        im.paste(255, (int(x - size), int(y - size)), t)
+# --- ZNAK FIRMOWY: „UNDEVIL”, pod nim linia na całą szerokość i małe „INC.” – jeden znak dla logo i pieczątki ---
+
+def _text(txt, font, box, W, H, track=0.0):
+    """Napis wpasowany dokładnie w prostokąt box (px maski)."""
+    f = ImageFont.truetype(str(FONTS / font), 600)
+    im, x = Image.new("L", (6400, 1100), 0), 40.0
+    d = ImageDraw.Draw(im)
+    for ch in txt:
+        d.text((x, 80), ch, font=f, fill=255)
+        x += f.getlength(ch) + track
+    im = im.crop(im.getbbox())
+    x0, y0, x1, y1 = [int(round(v)) for v in box]
+    out = Image.new("L", (W, H), 0)
+    out.paste(im.resize((x1 - x0, y1 - y0), Image.LANCZOS), (x0, y0))
+    return np.asarray(out, np.float32) / 255
+
+
+def _poly(pts, W, H):
+    im = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(im).polygon([(float(x), float(y)) for x, y in pts], fill=255)
+    return np.asarray(im, np.float32) / 255
+
+
+def sign_mask(W, H, box):
+    """Maska znaku wpisana w box (x0, y0, x1, y1) na płótnie W×H."""
+    x0, y0, x1, y1 = box
+    w, h = x1 - x0, y1 - y0
+    rect = lambda a, b, c, d: _poly([(a, b), (c, b), (c, d), (a, d)], W, H)
+    # szablon jak dawna czerwona pieczątka: podwójna linia i „INC.” na jej końcu
+    m = _text("UNDEVIL", "BlackOpsOne-Regular.ttf", (x0, y0, x1, y0 + h * 0.69), W, H, 14)
+    m = np.maximum(m, rect(x0, y0 + h * 0.80, x1 - w * 0.215, y0 + h * 0.875))
+    m = np.maximum(m, rect(x0, y0 + h * 0.915, x1 - w * 0.215, y0 + h * 0.94))
+    return np.maximum(m, _text("INC.", "BlackOpsOne-Regular.ttf", (x1 - w * 0.19, y0 + h * 0.76, x1, y1), W, H, 40))
+
+
+def _grain(w, h, r, seed):
+    """Drobna plamka 0..1 bez siatki (rozmyty biały szum, wyrównany do równego rozkładu)."""
+    n = cv2.GaussianBlur(np.random.default_rng(seed).random((h, w)).astype(np.float32), (0, 0), r)
+    return np.clip(0.5 + (n - n.mean()) / (n.std() + 1e-6) * 0.22, 0, 1)
+
+
+def imprint(w, h, box, frame, seed, col, wear=1.0):
+    """Odcisk znaku (rgb 0..1, alfa) na płótnie w×h px; `frame` – podwójna ramka pieczątki wokół box."""
+    W, H = w * SS, h * SS
+    x0, y0, x1, y1 = [q * SS for q in box]
+    k = (y1 - y0) / 230.0  # jednostka: grubości liczone od wysokości znaku
+    if frame:
+        m = np.zeros((H, W), np.float32)
+        for a, b in ((0, 9.5 * k), (15 * k, 19 * k)):  # gruba zewnętrzna, cienka wewnętrzna
+            m = np.maximum(m, _poly([(x0 + a, y0 + a), (x1 - a, y0 + a), (x1 - a, y1 - a), (x0 + a, y1 - a)], W, H) -
+                           _poly([(x0 + b, y0 + b), (x1 - b, y0 + b), (x1 - b, y1 - b), (x0 + b, y1 - b)], W, H))
+        p = 30 * k
+        m = np.maximum(m, sign_mask(W, H, (x0 + p, y0 + p, x1 - p, y1 - p)))
+    else:
+        m = sign_mask(W, H, (x0, y0, x1, y1))
+    m = np.asarray(Image.fromarray((np.clip(m, 0, 1) * 255).astype(np.uint8)).resize((w, h), Image.LANCZOS), np.float32) / 255
+    u = k / SS  # px gotowej grafiki na jednostkę
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    e = max(0.5, 0.85 * u)  # nierówny brzeg gumy
+    dx = (noise(w, h, max(3, 18 * u), seed) - 0.5) * 2 * e + (noise(w, h, 90 * u, seed + 1) - 0.5) * 2 * e
+    dy = (noise(w, h, max(3, 18 * u), seed + 2) - 0.5) * 2 * e + (noise(w, h, 90 * u, seed + 3) - 0.5) * 2 * e
+    m = cv2.remap(m, xx + dx, yy + dy, cv2.INTER_LINEAR)
+    core = cv2.GaussianBlur(m, (0, 0), max(1.2, 3.5 * u))
+    edge = np.clip(m - core, 0, 1) * 1.8  # tusz zbiera się na brzegach
+    press = np.clip(1.10 - ((xx - w * 0.42) / w) ** 2 * 1.1 - ((yy - h * 0.45) / h) ** 2 * 0.5, 0.4, 1)
+    blot = fbm(w, h, 52 * u + 4, seed + 4)
+    grain = _grain(w, h, max(0.7, 1.0 * u), seed + 5) * 0.55 + _grain(w, h, max(1.1, 2.6 * u), seed + 6) * 0.45
+    # „INC.” (prawy dół) ma się odbić wyraźnie – mniej ubytków
+    bx = (np.array(box) + (np.array([1, 1, -1, -1]) * 30 * u if frame else 0))
+    keep = np.clip((xx - (bx[2] - (bx[2] - bx[0]) * 0.23)) / (12 * u) + 1, 0, 1) * \
+        np.clip((yy - (bx[1] + (bx[3] - bx[1]) * 0.72)) / (8 * u) + 1, 0, 1) * (xx < bx[2] + 4) * (yy < bx[3] + 4)
+    wr = wear * (1 - 0.75 * keep)
+    gone = np.clip((0.245 + 0.155 * wr + 0.10 * (1 - press) * wr - (blot * 0.60 + grain * 0.40)) * 11, 0, 1)  # ubytki
+    dry = np.clip((noise(w, h, 80 * u + 6, seed + 7) - 0.74) * 5, 0, 1) * np.clip((grain - 0.52) * 8, 0, 1) * (1 - keep)
+    a = m * (0.82 + 0.18 * press) * (1 - gone * 0.96) * (1 - dry * 0.85 * wear) + edge * 0.3 * m * (1 - gone)
+    rgb = np.asarray(col, np.float32) * (0.82 + 0.36 * blot[..., None]) - (edge * m * 0.22)[..., None] * np.array([1, 0.2, 0.2])
+    return rgb, np.clip(a, 0, 0.98)
+
+
+INK = (0.70, 0.06, 0.07)       # tusz na papierze
+INK_DARK = (0.90, 0.10, 0.10)  # ten sam tusz na ciemnym tle (logo w menu)
+
+
+def stamp_image(w, h):
+    """Pieczątka: znak w ramce 2,06:1 na środku płótna w×h."""
+    bw = min(w - 8, (h - 8) * 2.06)
+    bh = bw / 2.06
+    rgb, a = imprint(w, h, ((w - bw) / 2, (h - bh) / 2, (w + bw) / 2, (h + bh) / 2), True, 41, INK)
+    return Image.fromarray((np.clip(np.dstack([rgb, a]), 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
 
 
 def stamp():
-    n = 480
-    S = n * SS
-    im = Image.new("L", (S, S), 0)
-    d = ImageDraw.Draw(im)
-    c = S / 2
-    k = SS
-    circ = lambda r, f: d.ellipse((c - r * k, c - r * k, c + r * k, c + r * k), fill=f)
-    circ(222, 255); circ(208, 0); circ(201, 255); circ(196, 0); circ(140, 255); circ(135, 0)
-    ring_text(im, "VADE RETRO", 168 * k, -90, 13.6, 40 * k)
-    ring_text(im, "MCCCXX", 168 * k, 90, 13.6, 36 * k, True)
-    P = lambda pts: [(c + x * k, c + y * k) for x, y in pts]
-    E = lambda x0, y0, x1, y1: (c + x0 * k, c + y0 * k, c + x1 * k, c + y1 * k)
-    for sx in (-1, 1):  # rogi
-        d.polygon(P([(sx * x, y) for x, y in
-                     [(26, -72), (50, -82), (68, -98), (72, -122), (98, -92), (92, -62), (66, -42), (44, -40)]]), fill=255)
-    d.ellipse(E(-56, -100, 56, 0), fill=255)
-    d.polygon(P([(-38, -20), (38, -20), (32, 124), (-32, 124)]), fill=255)
-    for sx in (-1, 1):  # oczodoły
-        d.polygon(P([(sx * 9, -36), (sx * 40, -60), (sx * 42, -30), (sx * 18, -20)]), fill=0)
-    d.polygon(P([(0, -22), (-8, -4), (8, -4)]), fill=0)
-    for x in (-19, -6.5, 6.5, 19):  # zęby pod pasem
-        d.line(P([(x, 74), (x, 126)]), fill=0, width=4 * k)
-    # pas z nazwą – przekreśla demona
-    d.rectangle(E(-238, 2, 238, 80), fill=0)
-    d.rectangle(E(-232, 8, 232, 74), fill=255)
-    f = ImageFont.truetype(FONT, 53 * k)
-    while d.textlength("UNDEVIL INC.", font=f) > 436 * k:
-        f = ImageFont.truetype(FONT, f.size - k)
-    d.text((c, c + 38 * k), "UNDEVIL INC.", font=f, fill=0, anchor="mm")
-    m = np.asarray(im.resize((n, n), Image.LANCZOS), np.float32) / 255
-    # nierówny brzeg gumy
-    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
-    dx, dy = (noise(n, n, 6, 1) - 0.5) * 2.0, (noise(n, n, 6, 2) - 0.5) * 2.0
-    m = cv2.remap(m, xx + dx, yy + dy, cv2.INTER_LINEAR)
-    core = cv2.GaussianBlur(m, (0, 0), 3.0)
-    edge = np.clip(m - core, 0, 1) * 1.8                      # tusz zbiera się na brzegach
-    press = np.clip(1.12 - ((xx - 200) ** 2 + (yy - 205) ** 2) / 300 ** 2 * 0.55, 0.35, 1)  # słabszy docisk w prawo-dół
-    blot = fbm(n, n, 46, 3)
-    grain = noise(n, n, 1.7, 5) * 0.6 + noise(n, n, 3.4, 6) * 0.4
-    gone = np.clip((blot * 0.62 + grain * 0.38 - (0.27 + 0.19 * press)) * -9, 0, 1)  # ubytki
-    a = m * (0.74 + 0.26 * press) * (1 - gone * 0.92) + edge * 0.35 * m
-    dry = np.clip((noise(n, n, 60, 8) - 0.80) * 6, 0, 1) * np.clip((grain - 0.46) * 6, 0, 1)
-    a *= 1 - dry * 0.8
-    ghost = np.roll(np.roll(m, 5, 0), 7, 1) * 0.13 * (1 - m) * np.clip((xx - 150) / 200, 0, 1)
-    a = np.clip(a + ghost, 0, 0.96)
-    rgb = np.array([0.66, 0.06, 0.07]) * (0.86 + 0.3 * blot[..., None]) - (edge * m * 0.25)[..., None] * np.array([1, 0.2, 0.2])
-    save("undevil_stamp.png", rgb, a)
-
-
-def splat():
-    n, rng = 640, np.random.default_rng(13)
-    im = Image.new("L", (n * 2, n * 2), 0)
-    d = ImageDraw.Draw(im)
-    for i in range(150):
-        a = rng.uniform(0, 2 * math.pi)
-        r0 = 226 + abs(rng.normal(0, 34))
-        s = rng.uniform(1.2, 5.5) * (1.5 if rng.random() < 0.12 else 1) * np.clip(1.35 - (r0 - 226) / 110, 0.3, 1.3)
-        ln = rng.uniform(1.0, 5.0) if s > 3 else rng.uniform(0.4, 1.6)
-        for t in np.linspace(0, 1, 9):  # kropla z ogonkiem ku środkowi
-            q = s * (0.35 + 0.65 * t)
-            x, y = 320 + math.cos(a) * (r0 + ln * s * t), 320 + math.sin(a) * (r0 + ln * s * t)
-            d.ellipse(((x - q) * 2, (y - q) * 2, (x + q) * 2, (y + q) * 2), fill=255)
-    m = np.asarray(im.resize((n, n), Image.LANCZOS), np.float32) / 255
-    b = fbm(n, n, 30, 17)
-    save("undevil_stamp_splat.png", np.array([0.58, 0.045, 0.055]) * (0.8 + 0.5 * b[..., None]), m * (0.78 + 0.3 * b))
+    out = {OUT / "undevil_stamp.png": (480, 480), ROOT / "assets/sprites/v3/summary/summary-stamp.png": (380, 190)}
+    for p, (w, h) in out.items():
+        stamp_image(w, h).save(p, optimize=True)
+        print(p.name)
 
 
 def tool():
@@ -176,4 +195,5 @@ def order():
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    stamp(); splat(); tool(); order()
+    for n in sys.argv[1:] or ["stamp", "tool", "order"]:
+        {"stamp": stamp, "tool": tool, "order": order}[n]()

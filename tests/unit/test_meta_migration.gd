@@ -136,7 +136,7 @@ func test_v2_to_v3_adds_choices() -> void:
 	assert_eq(int(m["schema"]), Meta.SCHEMA_VERSION)
 	assert_eq(m["perk_choices"], {})
 	assert_eq(m["last_life_top_family"], "")
-	Meta.perk_choices = {"remembered_drawing": "trial"}
+	Meta.perk_choices = {"pact_of_the_flock": "confessor"}
 	Meta.last_life_top_family = &"penance"
 	Meta.load_from_dict(_v2())
 	assert_eq(Meta.perk_choices, {})

@@ -51,15 +51,3 @@ func test_rare_5pct_and_split() -> void:
 	var t := Run.victims.share_table()
 	for id: StringName in t:
 		assert_almost_eq(float(c.get(id, 0)) / N, float(t[id]), 0.01, "Ciezar %s" % id)
-
-
-func test_sieve4_18pct() -> void:
-	Run.earn(&"souls", 2000, &"test")
-	for i in 4:
-		Run.chute.upgrade(&"sieve")
-	var c := _roll()
-	var r := _rare(c)
-	assert_almost_eq(float(r[0] + r[1]) / N, 0.18, 0.015)
-	var t := Run.victims.share_table()
-	for id: StringName in t:
-		assert_almost_eq(float(c.get(id, 0)) / N, float(t[id]), 0.01, "Ciezar %s (Sito 4)" % id)

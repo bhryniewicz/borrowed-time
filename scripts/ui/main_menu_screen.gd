@@ -6,24 +6,26 @@
 #            Kręgu, E7/D177 – bez zmian),
 #   SCAR TREE (`open_scar_tree`; runda 2 – decyzja autora 14.11, menu ma 5 tabliczek), SETTINGS
 #   (`show_screen settings`), QUIT (`quit`).
-# Wygląd (21.12.2026, życzenie autora): tło MenuBackdrop – siedziba firmy nad lejem; tytuł = LOGO „UNDEVIL INC.”
-# (MenuTitle) NABITE na nadproże gmachu; przyciski (MenuStoneButton – kamienne płyty) w czarnym wnętrzu bramy.
-# Start gry: logo spada i uderza (wstrząs kadru), potem kolejno wsuwają się przyciski – razem INTRO_S ≤ 1,5 s; klik,
+# Wygląd (21.12.2026, decyzja autora): tło, przyciski i układ jak dotąd – MenuBackdrop (pętla cmentarza) i żelazne
+# tabliczki PlaqueButton; tytuł = ZNAK FIRMOWY „UNDEVIL INC.” (MenuTitle), czerwony tusz bez tła, NABITY na ekran.
+# Odłożone, nieużywane: siedziba firmy (MenuBackdropHq) i kamienne przyciski (MenuStoneButton).
+# Start gry: znak spada i uderza (wstrząs kadru), potem kolejno wsuwają się przyciski – razem INTRO_S ≤ 1,5 s; klik,
 # klawisz lub pad pomija (to wejście nie naciska przycisku). Tylko raz na uruchomienie gry: powrót do menu
 # z życia / Drzewa / Ustawień – wszystko od razu na miejscu. „Ogranicz ruch” – jak powrót.
 # Usunięte (D211): PEGI, numer buildu (dół Ustawień), CREDITS (zakładka Ustawień + napisy końcowe), podtytuł.
 class_name MainMenuScreen
 extends Control
 
-## Logo: środek znaku (px ekranu 1920×1080) – na nadprożu gmachu.
-const TITLE_AT := Vector2(960, 258)
-## Kolumna przycisków we wnętrzu bramy: płyta 560×75 (z cieniem 6 w kontrolce), CONTINUE duża 580×124, odstęp 14 px
-## (cień wchodzi w odstęp), kolumna wyśrodkowana w pionie na BTN_MID.
+## Znak: środek (px ekranu 1920×1080) – nad kolumną tabliczek.
+const TITLE_AT := Vector2(960, 172)
+## Kolumna tabliczek (środek ekranu, wzór _incoming/screeny/menu-z-zapisem.png): tabliczka 560×75 (+ cień 6 w
+## kontrolce), CONTINUE duża 580×124, odstęp 14 px między tabliczkami (cień wchodzi w odstęp), kolumna wyśrodkowana
+## w pionie na BTN_MID.
 const BTN_W := 560
 const BTN_H := 75
 const BTN_GAP := 14
-const BTN_TOP := 524
-const BTN_MID := 790
+const BTN_TOP := 300
+const BTN_MID := 561
 ## Start gry: chwila pierwszego przycisku, odstęp kolejnych, czas i droga wsunięcia, całość (s / px).
 const BTN_AT := 0.78
 const BTN_STEP := 0.08
@@ -114,7 +116,7 @@ func _process(_delta: float) -> void:
 		_end_intro()
 		return
 	var hit := t - MenuTitle.HIT_AT
-	_backdrop.kick(_logo.shake, 1.0 + ReelWinFxKit.punch(hit, 0.0, 0.03, 0.09), ReelWinFxKit.punch(hit, 0.0, 1.0, 0.3))
+	_backdrop.kick(_logo.shake, 1.0 + ReelWinFxKit.punch(hit, 0.0, 0.03, 0.09))
 	_logo.position = TITLE_AT + _logo.shake * 0.35
 	_backdrop.modulate = Color.WHITE.lerp(Pal.VOID_DEEP, 0.55 * (1.0 - ReelWinFxKit.seg(hit, 0.0, 0.05)))
 	_place_buttons(t)
@@ -138,7 +140,7 @@ func _end_intro() -> void:
 	_intro = false
 	if _logo.playing():
 		_logo.place()
-	_backdrop.kick(Vector2.ZERO, 1.0, 0.0)
+	_backdrop.kick(Vector2.ZERO, 1.0)
 	_backdrop.modulate = Color.WHITE
 	_logo.position = TITLE_AT
 	_place_buttons(INTRO_S)
@@ -161,7 +163,7 @@ func _rebuild() -> void:
 	var cont_a := MenuBits.find(&"continue_run")
 	var has_run := not cont_a.is_empty() and bool(cont_a.get("enabled", false))
 	if has_run:
-		var cont := MenuStoneButton.make_stone(tr("UI_MENU_CONTINUE"), Vector2(BTN_W, BTN_H), true,
+		var cont := PlaqueButton.make(tr("UI_MENU_CONTINUE"), Vector2(BTN_W, BTN_H), true,
 			save_line(cont_a.get("preview", {})))
 		cont.name = "Continue"
 		cont.pressed.connect(func() -> void:
@@ -169,7 +171,7 @@ func _rebuild() -> void:
 			if not a.is_empty() and bool(a.get("enabled", false)):
 				GameAPI.decide({"id": "continue_run", "params": a.get("params", {})}))
 		_buttons.add_child(cont)
-	var begin := MenuStoneButton.make_stone(tr("UI_MENU_NEW_LIFE"), Vector2(BTN_W, BTN_H), not has_run)
+	var begin := PlaqueButton.make(tr("UI_MENU_NEW_LIFE"), Vector2(BTN_W, BTN_H), not has_run)
 	begin.name = "NewLife"
 	var nl := MenuBits.find(&"next_life")
 	begin.disabled = nl.is_empty() or not bool(nl.get("enabled", false))
@@ -179,7 +181,7 @@ func _rebuild() -> void:
 	# runda 2 (decyzja autora 14.11, zmienia Z16/D211): wraca wejście na Drzewo Blizn – `open_scar_tree`; przy
 	# zapisanym życiu Drzewo działa w podglądzie (`LIFE IN PROGRESS` w tooltipie), `< MENU` wraca tutaj.
 	var tree_a := MenuBits.find(&"open_scar_tree")
-	var tree_b := MenuStoneButton.make_stone(tr("UI_MENU_SCAR_TREE"), Vector2(BTN_W, BTN_H), false)
+	var tree_b := PlaqueButton.make(tr("UI_MENU_SCAR_TREE"), Vector2(BTN_W, BTN_H), false)
 	tree_b.name = "ScarTree"
 	tree_b.visible = not tree_a.is_empty()
 	tree_b.disabled = tree_a.is_empty() or not bool(tree_a.get("enabled", false))
@@ -189,11 +191,11 @@ func _rebuild() -> void:
 		if not a.is_empty() and bool(a.get("enabled", false)):
 			GameAPI.decide({"id": "open_scar_tree", "params": a.get("params", {})}))
 	_buttons.add_child(tree_b)
-	var st := MenuStoneButton.make_stone(tr("UI_MENU_SETTINGS"), Vector2(BTN_W, BTN_H), false)
+	var st := PlaqueButton.make(tr("UI_MENU_SETTINGS"), Vector2(BTN_W, BTN_H), false)
 	st.name = "Settings"
 	st.pressed.connect(func() -> void: get_tree().call_group(&"main", &"show_screen", &"settings"))
 	_buttons.add_child(st)
-	var q := MenuStoneButton.make_stone(tr("UI_MENU_QUIT"), Vector2(BTN_W, BTN_H), false)
+	var q := PlaqueButton.make(tr("UI_MENU_QUIT"), Vector2(BTN_W, BTN_H), false)
 	q.name = "Quit"
 	q.pressed.connect(func() -> void:
 		var a := MenuBits.find(&"quit")

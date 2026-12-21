@@ -1,8 +1,8 @@
 # Demon na dolnym pasku (W2, mechaniki/13 §2.4): kolejka dymkow. Jeden dymek na ekranie; kolejka FIFO.
 # 21.12.2026 (decyzja autora): demon NIE mowi do gracza w trakcie gry – komentarze do runu, kwestie przy zdarzeniach
 # (Z11: strefa Wagi, rzadka ofiara, ostatnia minuta, karta Losu), dialogi (nowe zycie, Borrowed Minute, czesci ciala,
-# powitanie po wczytaniu) i dymki-oferty usuniete z logiki. Zostaja dwa rodzaje: samouczek (KIND_TUTORIAL – liczy ttl
-# takze w pauzie) i zadanie Daniny (KIND_TRIBUTE – okno z PAY; Danina wylaczona w danych). Stan oferty (Drobny
+# powitanie po wczytaniu) i dymki-oferty usuniete z logiki. Zostaje jeden rodzaj: samouczek (KIND_TUTORIAL – liczy ttl
+# takze w pauzie). Stan oferty (Drobny
 # Druk; oferta schematu usunieta 21.12.2026) czyta state_json() wprost z EnvelopeSystem. Stare zapisy z dymkami
 # innych rodzajow: after_load() je zdejmuje. Kolejka przechodzi na kolejne zycie (carry_over), np. TUT_FIRST_DEATH.
 # Czas dymka = pisanie (dlugosc tekstu EN / ui.demon_type_cps) + ui.demon_hold_s (UI czyta te same klucze).
@@ -10,12 +10,9 @@ class_name DemonSystem
 extends RefCounted
 
 const KIND_TUTORIAL: StringName = &"tutorial"
-## Z24 (D225): Danina – zadanie (action {id: pay_tribute}): wypiera kwestie samouczka (wraca na poczatek kolejki),
-## w pauzie stoi, ttl bez czasu pisania (= okno Daniny); zdejmuje TributeSystem (withdraw_kind).
-const KIND_TRIBUTE: StringName = &"tribute"
 ## Rodzaje, ktore logika jeszcze wysyla (21.12.2026); inne (dialog, comment, event, offer – stare zapisy) after_load
 ## zdejmuje.
-const KINDS: Array[StringName] = [KIND_TUTORIAL, KIND_TRIBUTE]
+const KINDS: Array[StringName] = [KIND_TUTORIAL]
 const OFFER_FINE_PRINT: StringName = &"fine_print"
 ## Jezyk tekstu, z ktorego liczony jest czas pisania (ten sam w kazdym jezyku gry – determinizm).
 const TYPE_LOCALE := "en"
@@ -63,21 +60,11 @@ func say(kind: StringName, key: String, ttl_s: float = -1.0, args: Dictionary = 
 		push_error("DemonSystem.say: rodzaj '%s' usuniety (21.12.2026 – demon nie mowi poza samouczkiem)" % kind)
 		return
 	var ttl := (ttl_s if ttl_s >= 0.0 else float(DB.balance.get_value("ui.demon_hold_s", 0.0))) \
-		+ (type_s(key, args) if not _timed_kind(kind) else 0.0)
+		+ type_s(key, args)
 	var t := maxi(1, DB.balance.s_to_ticks(ttl))
 	var entry := {"kind": kind, "key": key, "args": args.duplicate(true), "ttl_ticks": t, "left_ticks": t,
 		"action": action.duplicate(true), "cause": String(cause)}
-	if kind == KIND_TRIBUTE and not current.is_empty() and current["kind"] != KIND_TRIBUTE:
-		# Danina wypiera biezaca kwestie (wraca na poczatek kolejki).
-		var back := current.duplicate(true)
-		back["left_ticks"] = back["ttl_ticks"]
-		_end_current(&"preempted")
-		queue.push_front(back)
-		queue.push_front(entry)
-	elif kind == KIND_TRIBUTE:
-		queue.push_front(entry)
-	else:
-		queue.append(entry)
+	queue.append(entry)
 	if current.is_empty():
 		_show_next()
 
@@ -107,26 +94,9 @@ func tick(_ticks: int = 1) -> void:
 	if current.is_empty():
 		_show_next()
 		return
-	if _timed_kind(StringName(str(current["kind"]))) and Hourglass.is_paused():
-		return
 	current["left_ticks"] = int(current["left_ticks"]) - 1
 	if int(current["left_ticks"]) <= 0:
 		_end_current(&"expired")
-		_show_next()
-
-
-## Danina: czas = okno decyzji (bez czasu pisania), w pauzie stoi.
-static func _timed_kind(kind: StringName) -> bool:
-	return kind == KIND_TRIBUTE
-
-
-## Z24: zdejmuje dymki danego rodzaju (biezacy -> demon_speech_ended {reason: withdrawn}, kolejka bez zdarzen).
-func withdraw_kind(kind: StringName) -> void:
-	for i in range(queue.size() - 1, -1, -1):
-		if queue[i]["kind"] == kind:
-			queue.remove_at(i)
-	if not current.is_empty() and current["kind"] == kind:
-		_end_current(&"withdrawn")
 		_show_next()
 
 
@@ -141,16 +111,15 @@ func mood() -> StringName:
 	return Run.profile.mood() if Run.profile != null else &"neutral"
 
 
-## Dymki do przeniesienia na kolejne zycie: biezacy (z pelnym ttl) + kolejka (bez Daniny – Z24).
+## Dymki do przeniesienia na kolejne zycie: biezacy (z pelnym ttl) + kolejka.
 func carry_over() -> Array:
 	var out: Array = []
-	if not current.is_empty() and current["kind"] != KIND_TRIBUTE:
+	if not current.is_empty():
 		var c := current.duplicate(true)
 		c["left_ticks"] = c["ttl_ticks"]
 		out.append(c)
 	for q in queue:
-		if q["kind"] != KIND_TRIBUTE:
-			out.append(q.duplicate(true))
+		out.append(q.duplicate(true))
 	return out
 
 
@@ -220,8 +189,7 @@ func _show_next() -> void:
 		"kind": String(current["kind"]), "key": current["key"], "args": current["args"],
 		"ttl_s": DB.balance.ticks_to_s(int(current["ttl_ticks"])), "queued": queue.size(),
 		"carried": bool(current.get("carried", false)), "cause": str(current.get("cause", "")),
-		"type_s": type_s(str(current["key"]), current["args"]) if not _timed_kind(StringName(str(current["kind"]))) \
-			else 0.0,
+		"type_s": type_s(str(current["key"]), current["args"]),
 	})
 
 

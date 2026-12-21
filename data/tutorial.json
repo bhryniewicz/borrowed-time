@@ -851,25 +851,6 @@
       ]
     },
     {
-      "flag": "FIRST_HIRE",
-      "key": "TUT_FIRST_HIRE",
-      "event": "helper_hired",
-      "delay_s": 1,
-      "milestone": "M6",
-      "priority": 10,
-      "screen": "any",
-      "hint_target": "helper_card",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "steps": [
-        {
-          "key": "TUT_FIRST_HIRE",
-          "hint_target": "helper_card"
-        }
-      ]
-    },
-    {
       "flag": "FIRST_TROPHY",
       "key": "TUT_FIRST_TROPHY",
       "event": "trophy_added",
@@ -1049,28 +1030,6 @@
       ]
     },
     {
-      "flag": "FIRST_SIEVE",
-      "key": "TUT_FIRST_SIEVE",
-      "event": "chute_upgraded",
-      "delay_s": 0,
-      "milestone": "M7",
-      "match": {
-        "path": "sieve"
-      },
-      "priority": 10,
-      "screen": "any",
-      "hint_target": "chute_mounts",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "steps": [
-        {
-          "key": "TUT_FIRST_SIEVE",
-          "hint_target": "chute_mounts"
-        }
-      ]
-    },
-    {
       "flag": "FIRST_YEARS",
       "key": "TUT_FIRST_YEARS",
       "event": "years_changed",
@@ -1085,10 +1044,6 @@
       "steps": [
         {
           "key": "TUT_FIRST_YEARS",
-          "hint_target": "years"
-        },
-        {
-          "key": "TUT_FIRST_YEARS_2",
           "hint_target": "years"
         }
       ]
@@ -1340,53 +1295,9 @@
       "skippable": true,
       "once_per": "game",
       "modal": true,
-      "args": {
-        "y": [
-          "counter.break_shackle_years",
-          "int"
-        ]
-      },
       "steps": [
         {
           "key": "TUT_FIRST_SHACKLE_PICKED",
-          "hint_target": "shackles"
-        }
-      ]
-    },
-    {
-      "flag": "FIRST_SEAL",
-      "key": "TUT_FIRST_SEAL",
-      "event": "seal_armed",
-      "delay_s": 0,
-      "milestone": "M9",
-      "priority": 10,
-      "screen": "any",
-      "hint_target": "seal_icon",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "steps": [
-        {
-          "key": "TUT_FIRST_SEAL",
-          "hint_target": "seal_icon"
-        }
-      ]
-    },
-    {
-      "flag": "FIRST_BREAK",
-      "key": "TUT_FIRST_BREAK",
-      "event": "shackle_broken",
-      "delay_s": 0,
-      "milestone": "M9",
-      "priority": 10,
-      "screen": "any",
-      "hint_target": "shackles",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "steps": [
-        {
-          "key": "TUT_FIRST_BREAK",
           "hint_target": "shackles"
         }
       ]
@@ -1413,35 +1324,6 @@
         {
           "key": "TUT_FIRST_BLOOD_HOUR",
           "hint_target": "hourglass"
-        }
-      ]
-    },
-    {
-      "flag": "FIRST_LAST_CHANCE",
-      "key": "TUT_FIRST_LAST_CHANCE",
-      "event": "last_chance_used",
-      "delay_s": 1,
-      "milestone": "M9",
-      "priority": 20,
-      "screen": "any",
-      "hint_target": "last_chance_button",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "args": {
-        "y": [
-          "counter.last_chance_years",
-          "int"
-        ],
-        "s": [
-          "stat:last_chance_sand_s",
-          "mmss"
-        ]
-      },
-      "steps": [
-        {
-          "key": "TUT_FIRST_LAST_CHANCE",
-          "hint_target": "last_chance_button"
         }
       ]
     },
@@ -1529,14 +1411,14 @@
       "note": "M11 §10 · demona na ekranie wyboru nie ma – tekst w górnym pasku bez awatara (ROBOCZE)",
       "priority": 10,
       "screen": "any",
-      "hint_target": "character_arrows",
+      "hint_target": "character_thumbs",
       "skippable": true,
       "once_per": "game",
       "modal": true,
       "steps": [
         {
           "key": "TUT_FIRST_CHARACTER_SELECT",
-          "hint_target": "character_arrows"
+          "hint_target": "character_thumbs"
         },
         {
           "key": "TUT_FIRST_CHARACTER_SELECT_2",
@@ -2081,35 +1963,6 @@
         {
           "key": "TUT_FIRST_CARD_PACT_2",
           "hint_target": "hand_button"
-        }
-      ]
-    },
-    {
-      "flag": "FIRST_TRIBUTE",
-      "key": "TUT_FIRST_TRIBUTE_1",
-      "event": "tribute_demanded",
-      "delay_s": 0,
-      "milestone": "D250",
-      "priority": 20,
-      "screen": "any",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "hint_target": "tribute",
-      "args": {
-        "y": [
-          "tribute.paid_years",
-          "int"
-        ]
-      },
-      "steps": [
-        {
-          "key": "TUT_FIRST_TRIBUTE_1",
-          "hint_target": "tribute"
-        },
-        {
-          "key": "TUT_FIRST_TRIBUTE_2",
-          "hint_target": "tribute"
         }
       ]
     },

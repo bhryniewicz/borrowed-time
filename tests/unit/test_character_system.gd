@@ -198,7 +198,7 @@ func test_character_json_texts() -> void:
 
 
 # Q-211 (M11 §7 p. 3, S1): Maszyna startowa postaci ma schemat od startu (zrodlo start; od 21.12.2026 razem ze
-# wszystkimi tier I); rodzina domyslna perkow z wyborem (perk_family_choice) = rodzina tej Maszyny.
+# wszystkimi tier I).
 func test_start_schematic_follows_character() -> void:
 	for d: CharacterDef in CharacterSystem.all_defs():
 		GameAPI.end_life(&"test")
@@ -209,8 +209,6 @@ func test_start_schematic_follows_character() -> void:
 		assert_true(Run.schematics.bought.has(start), "%s: schemat Maszyny startowej" % d.id)
 		assert_eq(str(Run.schematics.bought_source.get(start, "")), "start", "%s: zrodlo start" % d.id)
 		assert_eq(Run.schematics.state(start), SchematicSystem.STATE_BOUGHT)
-		var fam := (DB.machine(start) as MachineDef).family
-		assert_eq(SchematicSystem.perk_family_choice(&"no_such_perk"), StringName(fam), "%s: rodzina domyslna" % d.id)
 
 
 ## 21.12.2026 (decyzja autora): kazda postac ma od startu schematy wszystkich Maszyn tier I.
