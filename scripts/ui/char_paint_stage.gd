@@ -11,7 +11,7 @@ signal ui_cue  # pora na sztandar, napis i przycisk (pod koniec malowania)
 signal finished
 
 const SHADER := preload("res://shaders/char_paint_reveal.gdshader")
-const VARIANTS: PackedStringArray = ["a", "b", "b2", "c"]
+const VARIANTS: PackedStringArray = ["a", "b", "b2", "c", "d1", "d2", "d3", "d4"]
 const FADE_S := 0.35
 const UNDER_SIZE := Vector2i(96, 54)  # podmalówka: ilustracja zmniejszona (rozmycie przy filtrze liniowym)
 

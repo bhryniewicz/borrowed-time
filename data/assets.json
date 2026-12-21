@@ -19513,6 +19513,70 @@
       "filter": "nearest"
     },
     {
+      "id": "char_paint_map_d1",
+      "file": "assets/sprites/characters/paint/char_paint_map_d1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
+      "track": "assets/sprites/characters/paint/char_paint_track_d1.json",
+      "note": "Mapa malowania planszy odblokowania postaci – wariant d1 (propozycja 21.12.2026, jedno przejście od razu w kolorze, bez laserunku): 6 pionowych łukowych pociągnięć (w dół / w górę) kolumnami od lewej do prawej, ~2,4 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
+      "filter": "nearest"
+    },
+    {
+      "id": "char_paint_map_d2",
+      "file": "assets/sprites/characters/paint/char_paint_map_d2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
+      "track": "assets/sprites/characters/paint/char_paint_track_d2.json",
+      "note": "Mapa malowania planszy odblokowania postaci – wariant d2 (propozycja 21.12.2026, jedno przejście od razu w kolorze, bez laserunku): 5 długich poziomych pociągnięć od lewej do prawej krawędzi, pasami z góry na dół, ~2,6 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
+      "filter": "nearest"
+    },
+    {
+      "id": "char_paint_map_d3",
+      "file": "assets/sprites/characters/paint/char_paint_map_d3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
+      "track": "assets/sprites/characters/paint/char_paint_track_d3.json",
+      "note": "Mapa malowania planszy odblokowania postaci – wariant d3 (propozycja 21.12.2026, jedno przejście od razu w kolorze, bez laserunku): 7 szerokich ukośnych pociągnięć (~35°) kaskadą od lewego górnego do prawego dolnego rogu, ~2,3 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
+      "filter": "nearest"
+    },
+    {
+      "id": "char_paint_map_d4",
+      "file": "assets/sprites/characters/paint/char_paint_map_d4.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
+      "track": "assets/sprites/characters/paint/char_paint_track_d4.json",
+      "note": "Mapa malowania planszy odblokowania postaci – wariant d4 (propozycja 21.12.2026, jedno przejście od razu w kolorze, bez laserunku): jedno ciągłe pociągnięcie serpentyną (bez oderwania pędzla) kolumnami od lewej do prawej, ~3 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
+      "filter": "nearest"
+    },
+    {
       "id": "char_paint_map_c",
       "file": "assets/sprites/characters/paint/char_paint_map_c.png",
       "size": [

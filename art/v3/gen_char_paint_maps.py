@@ -17,7 +17,8 @@ Wyjście (assets/sprites/characters/paint/):
     B        – czas podmalówki (wariant b; 8 bit · duration; 255 = brak).
   char_paint_track_<v>.json – czas trwania, okna efektów i ścieżki pociągnięć (końcówka pędzla w grze).
 Warianty: a – szeroki pędzel (~3 s), b – podmalówka + drugie przejście (~3,9 s), b2 – jak b, ale oba przejścia od razu
-w kolorze, bez laserunku (~3,8 s; domyślny), c – suchy, szybki (~2,2 s).
+w kolorze, bez laserunku (~3,8 s; domyślny), c – suchy, szybki (~2,2 s), d1–d4 – jedno przejście w kolorze,
+od lewej do prawej, wolne szerokie pociągnięcia (d1 kolumny, d2 pasy, d3 ukosy, d4 jedna serpentyna; ~2,3–3 s).
 Użycie: python3 art/v3/gen_char_paint_maps.py [a b c]
 """
 import json
@@ -313,6 +314,75 @@ def plan_b2() -> Plan:
     return p
 
 
+def _finish(p: Plan, t: float) -> Plan:
+    """Jedno przejście (warianty d): łatki i osiadanie zaraz po ostatnim pociągnięciu, potem UI; bez laserunku."""
+    p.duration = round(t + 0.45, 2)
+    p.meta = {"fill": [t - 0.12, t + 0.08], "settle": [t, t + 0.28], "ui_at": t + 0.12, "wet": 0.45,
+              "soft": 0.04, "glaze": None}
+    print(f"  koniec pociągnięć {t:.2f} s, całość {p.duration} s")
+    return p
+
+
+def plan_d1() -> Plan:
+    """d1: 6 pionowych, łukowych pociągnięć na zmianę w dół i w górę, kolumna po kolumnie w prawo."""
+    p = Plan("d1", 3.0, 41)
+    cols = []
+    for k in range(6):
+        x = 150 + k * 330
+        down = k % 2 == 0
+        a, b = ((x - 30, -110), (x + 30, 1190)) if down else ((x + 30, 1190), (x - 30, -110))
+        cols.append((a, b, 70 if down else -70, (380, 440, 400), 0.45))
+    t = p.seq(cols, 0.06, 0.0, overlap=0.3, dry=0.3, front=0.25, ease_a=1.5, lag=0.07)
+    return _finish(p, t)
+
+
+def plan_d2() -> Plan:
+    """d2: 5 długich poziomych pociągnięć od lewej do prawej krawędzi, pasami od góry do dołu."""
+    p = Plan("d2", 3.0, 43)
+    rows = [((-120, y + 30), (2040, y - 30), -50 if k % 2 else 50, (300, 330, 300), 0.6)
+            for k, y in enumerate([110, 330, 545, 760, 975])]
+    t = p.seq(rows, 0.06, 0.0, overlap=0.33, dry=0.3, front=0.25, ease_a=1.5, lag=0.07)
+    return _finish(p, t)
+
+
+def plan_d3() -> Plan:
+    """d3: 6 szerokich ukośnych pociągnięć (~35°, z dołu-lewej w górę-prawo) kaskadą od lewego górnego rogu."""
+    p = Plan("d3", 3.0, 47)
+    ang = math.radians(35)
+    d = np.array([math.cos(ang), -math.sin(ang)])  # kierunek pociągnięcia (w górę-prawo)
+    n = np.array([math.sin(ang), math.cos(ang)])   # postęp kaskady (w dół-prawo)
+    items = []
+    for k in range(6):
+        c = n * (110 + k * 335)
+        # odcinek linii w kadrze (z zapasem) – pędzel nie traci czasu poza ekranem
+        ts = []
+        for lo, hi, ci, di in ((-200, W + 200, c[0], d[0]), (-200, H + 200, c[1], d[1])):
+            a1, a2 = (lo - ci) / di, (hi - ci) / di
+            ts.append((min(a1, a2), max(a1, a2)))
+        t0, t1 = max(ts[0][0], ts[1][0]), min(ts[0][1], ts[1][1])
+        items.append((tuple(c + d * t0), tuple(c + d * t1), 60 if k % 2 else -60, (420, 460, 420), 0.4))
+    t = p.seq(items, 0.06, 0.0, overlap=0.32, dry=0.3, front=0.25, ease_a=1.5, lag=0.07)
+    return _finish(p, t)
+
+
+def plan_d4() -> Plan:
+    """d4: jedno ciągłe pociągnięcie serpentyną (pędzel nie odrywa się od płótna) – w dół, zawrót, w górę…
+    od lewej do prawej; stała prędkość, lekkie zwolnienie na zawrotach."""
+    p = Plan("d4", 3.0, 53)
+    t = 0.06
+    xs = [180 + k * 390 for k in range(5)]
+    for k, x in enumerate(xs):
+        down = k % 2 == 0
+        y0, y1 = (-60, 1110) if down else (1110, -60)
+        t = p.add((x, y0), (x, y1), 90 if down else -90, (470, 500, 470), t, 0.4, dry=0.1, front=0.25,
+                  ease_a=1.15, lag=0.06)
+        if k < len(xs) - 1:  # zawrót: krótki łuk do następnej kolumny, bez oderwania
+            yt = y1
+            t = p.add((x, yt), (xs[k + 1], yt), 160 if down else -160, (470, 440, 470), t, 0.12, dry=0.05,
+                      front=0.25, ease_a=1.0, lag=0.04)
+    return _finish(p, t)
+
+
 def plan_c() -> Plan:
     """Suchy, szybki, ekspresyjny: wiele krótszych ukośnych pociągnięć zachodzących na siebie w czasie."""
     p = Plan("c", 2.2, 37)
@@ -391,6 +461,8 @@ def fill_holes(plan: Plan, T, S, pas, window, thr=16.0, max_n=60):
 def settle(T, window, seed):
     """Reszta (prześwity suchego pędzla, drobne dziury) – farba „osiada” na końcu, plamami szumu."""
     holes = ~np.isfinite(T)
+    if not holes.any():
+        return
     yy, xx = np.mgrid[0:H, 0:W]
     n = fbm(xx.ravel()[holes] / 90.0, yy.ravel()[holes] / 90.0, seed, 3)
     n = (n - n.min()) / max(1e-6, n.max() - n.min())
@@ -431,7 +503,8 @@ def build(plan: Plan):
     Image.fromarray(tm).resize((960, 540)).save(prev / f"char_paint_time_{plan.key}.png")
 
 
-PLANS = {"a": plan_a, "b": plan_b, "b2": plan_b2, "c": plan_c}
+PLANS = {"a": plan_a, "b": plan_b, "b2": plan_b2, "c": plan_c, "d1": plan_d1, "d2": plan_d2,
+         "d3": plan_d3, "d4": plan_d4}
 
 if __name__ == "__main__":
     for k in (sys.argv[1:] or list(PLANS)):
