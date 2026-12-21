@@ -6,10 +6,15 @@
 # bez strzałek na ekranie. W prawym dolnym rogu tabliczka startu `BEGIN LIFE <n>` (zablokowana – wyłączona).
 # Zmiana postaci: czarna mgła (CharArtStage, ~0,46 s; „Ogranicz ruch” – przenikanie), treść sztandaru i tabliczki
 # podmienia się w połowie przejścia, gdy ekran zakrywa mgła. Klawiatura / pad (← → / A D, Enter) zostają.
+# Wejścia a / b / c, „żywa” ilustracja i zasłona po starcie – CharEnterFx (domyślnie wyłączone); sygnały
+# `character_previewed` i `confirm_fx_started` to haki na dźwięk.
 # UI tylko czyta snapshot (`characters[]`, `class_power` {effect, max, chance, mult}) i woła `begin_life {character}`
 # (enabled / why_disabled z available_actions).
 class_name CharacterSelectScreen
 extends Control
+
+signal character_previewed(id: String)  # wybrano kamień (podgląd) – dźwięk postaci
+signal confirm_fx_started(id: String)  # ruszyła zasłona po „play life” – dźwięk zatwierdzenia
 
 const MARGIN := 32
 const INFO_POS := Vector2(32, 150)
@@ -33,6 +38,8 @@ var _body: VBoxContainer
 var _stones: CharStoneRow
 var _begin_btn: PlaqueButton
 var _tut: Label
+var _panel_fx: CharEnterPanel
+var _curtain: CharEnterCurtain
 
 
 func setup(p_args: Dictionary) -> void:
@@ -67,7 +74,8 @@ func _ready() -> void:
 	_tut.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	ScreenFit.mark(_tut, &"start", &"end")
 	add_child(_tut)
-	_art.swapped.connect(_fill)
+	_panel_fx = CharEnterPanel.new(_banner, _info, _body, INFO_POS.x)
+	_art.swapped.connect(_on_swapped)
 	EventBus.tutorial_shown.connect(_on_tutorial)
 	_art.show_character(str(_cur().get("id", "")), _dim(_cur()), false)
 	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
@@ -83,15 +91,31 @@ func _dim(c: Dictionary) -> float:
 
 ## Wybiera postać `i` (klik w kamień, klawiatura): kamień od razu, ilustracja i treść przez mgłę.
 func pick(i: int) -> void:
-	if _chars.is_empty():
+	if _chars.is_empty() or _curtain != null:
 		return
+	var side := 1 if i > _sel else -1
 	i = posmod(i, _chars.size())
 	if i == _sel:
 		return
 	_sel = i
+	var fx := CharEnterFx.active() != &"fog"
+	_stones.press_fx = fx
 	_stones.select(i)
 	var c := _cur()
+	if fx:
+		_panel_fx.hide_out()
+	_art.side = side
 	_art.show_character(str(c.get("id", "")), _dim(c), true)
+	character_previewed.emit(str(c.get("id", "")))
+
+
+## Połowa przejścia: nowa treść; przy wejściach a / b / c sztandar i tabliczka wjeżdżają z lewej.
+func _on_swapped() -> void:
+	_fill()
+	if _art.busy() and CharEnterFx.active() != &"fog":
+		_panel_fx.slide_in()
+	else:
+		_panel_fx.settle()
 
 
 func _on_tutorial(p: Dictionary) -> void:
@@ -146,15 +170,44 @@ func _fill_begin(c: Dictionary) -> void:
 	_begin_btn.position = Vector2(1920 - MARGIN, 1080 - MARGIN) - _begin_btn.size
 
 
+func _can_begin(id: String) -> bool:
+	return bool(_cur().get("unlocked", false)) \
+		and bool(CharBits.action(&"begin_life", "character", id).get("enabled", false))
+
+
+## Start życia; z CharEnterFx.confirm_fx najpierw zasłona w motywie postaci, decyzja po jej zamknięciu.
 func _begin() -> void:
-	var c := _cur()
-	var a := CharBits.action(&"begin_life", "character", str(c.get("id", "")))
-	if bool(c.get("unlocked", false)) and bool(a.get("enabled", false)):
-		GameAPI.decide({"id": "begin_life", "params": {"character": str(c.get("id", ""))}})
+	var id := str(_cur().get("id", ""))
+	if _curtain != null or not _can_begin(id):
+		return
+	if not CharEnterFx.confirm_fx:
+		_decide_begin(id)
+		return
+	_curtain = CharEnterCurtain.new()
+	add_child(_curtain)
+	_curtain.finished.connect(_on_curtain_closed.bind(id))
+	if not Settings.reduce_motion:
+		_art.push_in(CharEnterCurtain.DUR_S)
+	_curtain.play(id)
+	confirm_fx_started.emit(id)
+
+
+func _on_curtain_closed(id: String) -> void:
+	if _can_begin(id):
+		_decide_begin(id)
+
+
+func _decide_begin(id: String) -> void:
+	GameAPI.decide({"id": "begin_life", "params": {"character": id}})
 
 
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or event.is_echo() or not event.is_pressed():
+		return
+	if _curtain != null:  # zasłona: dowolny klawisz albo przycisk pomija
+		if event is InputEventKey or event is InputEventJoypadButton:
+			_curtain.skip()
+			get_viewport().set_input_as_handled()
 		return
 	var k := event as InputEventKey
 	if k != null:

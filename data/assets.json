@@ -19465,6 +19465,102 @@
       "display_scale": 1.0
     },
     {
+      "id": "char_enter_brush",
+      "file": "assets/sprites/characters/enter/char_enter_brush.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_enter_masks.py (proceduralnie, 21.12.2026 – ROBOCZE)",
+      "note": "Maska wejścia postaci, wariant a (R czas farby, G włosie, B suchy brzeg); dane shadera, nie obraz.",
+      "filter": "linear",
+      "display_scale": 2.0
+    },
+    {
+      "id": "char_enter_motif_condemned",
+      "file": "assets/sprites/characters/enter/char_enter_motif_condemned.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_enter_masks.py (proceduralnie, 21.12.2026 – ROBOCZE)",
+      "note": "Maska motywu postaci: wejście wariant c i zasłona po starcie życia (R zasłanianie, G odsłanianie, B rysunek); dane shadera, nie obraz.",
+      "filter": "linear",
+      "display_scale": 2.0
+    },
+    {
+      "id": "char_enter_motif_butcher",
+      "file": "assets/sprites/characters/enter/char_enter_motif_butcher.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_enter_masks.py (proceduralnie, 21.12.2026 – ROBOCZE)",
+      "note": "Maska motywu postaci: wejście wariant c i zasłona po starcie życia (R zasłanianie, G odsłanianie, B rysunek); dane shadera, nie obraz.",
+      "filter": "linear",
+      "display_scale": 2.0
+    },
+    {
+      "id": "char_enter_motif_penitent",
+      "file": "assets/sprites/characters/enter/char_enter_motif_penitent.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_enter_masks.py (proceduralnie, 21.12.2026 – ROBOCZE)",
+      "note": "Maska motywu postaci: wejście wariant c i zasłona po starcie życia (R zasłanianie, G odsłanianie, B rysunek); dane shadera, nie obraz.",
+      "filter": "linear",
+      "display_scale": 2.0
+    },
+    {
+      "id": "char_enter_motif_gambler",
+      "file": "assets/sprites/characters/enter/char_enter_motif_gambler.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_enter_masks.py (proceduralnie, 21.12.2026 – ROBOCZE)",
+      "note": "Maska motywu postaci: wejście wariant c i zasłona po starcie życia (R zasłanianie, G odsłanianie, B rysunek); dane shadera, nie obraz.",
+      "filter": "linear",
+      "display_scale": 2.0
+    },
+    {
+      "id": "char_enter_motif_clockmaker",
+      "file": "assets/sprites/characters/enter/char_enter_motif_clockmaker.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_enter_masks.py (proceduralnie, 21.12.2026 – ROBOCZE)",
+      "note": "Maska motywu postaci: wejście wariant c i zasłona po starcie życia (R zasłanianie, G odsłanianie, B rysunek); dane shadera, nie obraz.",
+      "filter": "linear",
+      "display_scale": 2.0
+    },
+    {
       "id": "char_paint_map_a",
       "file": "assets/sprites/characters/paint/char_paint_map_a.png",
       "size": [
@@ -19638,6 +19734,54 @@
       "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
       "track": "assets/sprites/characters/paint/char_paint_track_e4b.json",
       "note": "Mapa malowania planszy odblokowania postaci – wariant e4b (propozycja 21.12.2026, jedno przejście od razu w kolorze): gęstsza, szybsza serpentyna pędzlem ~165 px + więcej poprawek, bez końcówki, ~2 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
+      "filter": "nearest"
+    },
+    {
+      "id": "char_paint_map_f1",
+      "file": "assets/sprites/characters/paint/char_paint_map_f1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
+      "track": "assets/sprites/characters/paint/char_paint_track_f1.json",
+      "note": "Mapa malowania planszy odblokowania – wariant f1 (propozycja 21.12.2026): 5 grubych ukosów, 2,0 s. Tekstura DANYCH.",
+      "filter": "nearest"
+    },
+    {
+      "id": "char_paint_map_f2",
+      "file": "assets/sprites/characters/paint/char_paint_map_f2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
+      "track": "assets/sprites/characters/paint/char_paint_track_f2.json",
+      "note": "Mapa malowania planszy odblokowania – wariant f2 (propozycja 21.12.2026): 5 zamachów ręki (łuki), 2,0 s. Tekstura DANYCH.",
+      "filter": "nearest"
+    },
+    {
+      "id": "char_paint_map_f3",
+      "file": "assets/sprites/characters/paint/char_paint_map_f3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
+      "track": "assets/sprites/characters/paint/char_paint_track_f3.json",
+      "note": "Mapa malowania planszy odblokowania – wariant f3 (propozycja 21.12.2026): 5 grubych + 3 szybkie poprawki, 2,0 s. Tekstura DANYCH.",
       "filter": "nearest"
     },
     {
@@ -59701,6 +59845,198 @@
       "note": "atlas liter planszy „OSTATECZNA PRÓBA” do przełącznika układu (TrialTitle, ReelBonusBanner.layout_id / --trial-layout): styl „OSTATECZNA”, pochylenie 8°; 3 warstwy na glif (back, inner, face)"
     },
     {
+      "id": "menu_hq",
+      "file": "assets/sprites/v3/menu/menu-hq.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_menu_bg.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Tło menu głównego: siedziba Undevil Inc. nad lejem piekła; gładkie nadproże pod logo, czarne wnętrze bramy pod przyciski.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "menu_hq_fire",
+      "file": "assets/sprites/v3/menu/menu-hq-fire.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_menu_bg.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Światła tła menu (RGB na czerni, blend ADD): okna, ogniki, łuna leja – migotanie w kodzie.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "menu_fog",
+      "file": "assets/sprites/v3/menu/menu-fog.png",
+      "size": [
+        1024,
+        400
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_menu_bg.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Kafel mgły (powtarzalny w poziomie, biel w alfie) – barwi i przewija MenuBackdrop.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "menu_stone",
+      "file": "assets/sprites/v3/menu/menu-stone.png",
+      "size": [
+        554,
+        75
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_menu_bg.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Kamienna płyta przycisku menu (MenuStoneButton).",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "menu_stone_large",
+      "file": "assets/sprites/v3/menu/menu-stone-large.png",
+      "size": [
+        580,
+        124
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_menu_bg.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Kamienna płyta CONTINUE z drugą linią (MenuStoneButton).",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "menu_logo_cracks",
+      "file": "assets/ui/logo/logo-cracks.png",
+      "size": [
+        1680,
+        760
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_menu_logo.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo logo autora)",
+      "note": "Pęknięcia muru pod nabitym logo.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "menu_logo_a",
+      "file": "assets/ui/logo/logo-a.png",
+      "size": [
+        1240,
+        440
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_menu_logo.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo logo autora)",
+      "note": "LOGO UNDEVIL INC., wariant a: odpiłowany róg – kuty napis, U z rogami, prawy odcięty zielonym cięciem (polecany).",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "menu_logo_a_glow",
+      "file": "assets/ui/logo/logo-a-glow.png",
+      "size": [
+        1240,
+        440
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_menu_logo.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo logo autora)",
+      "note": "Łuna / żar uderzenia logo a (RGB na czerni, blend ADD).",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "menu_logo_b",
+      "file": "assets/ui/logo/logo-b.png",
+      "size": [
+        1240,
+        440
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_menu_logo.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo logo autora)",
+      "note": "LOGO UNDEVIL INC., wariant b: piętno – gotyk wypalony żarem w ramce druku, przekreślony pentagram.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "menu_logo_b_glow",
+      "file": "assets/ui/logo/logo-b-glow.png",
+      "size": [
+        1240,
+        440
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_menu_logo.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo logo autora)",
+      "note": "Łuna / żar uderzenia logo b (RGB na czerni, blend ADD).",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "menu_logo_c",
+      "file": "assets/ui/logo/logo-c.png",
+      "size": [
+        1240,
+        440
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_menu_logo.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo logo autora)",
+      "note": "LOGO UNDEVIL INC., wariant c: szyld – emaliowana blacha, tarcza z przekreślonym kozłem, zielone pole INC..",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "menu_logo_c_glow",
+      "file": "assets/ui/logo/logo-c-glow.png",
+      "size": [
+        1240,
+        440
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_menu_logo.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo logo autora)",
+      "note": "Łuna / żar uderzenia logo c (RGB na czerni, blend ADD).",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
       "id": "level_select_bg",
       "file": "assets/sprites/v3/level_select/level-bg.png",
       "size": [
@@ -59819,6 +60155,566 @@
       "status": "placeholder",
       "source": "art/v3/gen_level_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
       "note": "Glif na kamieniu poziomu trudności (ekran wyboru poziomu, układ A – CharStoneRow): kłódka (poziom zablokowany); pixel art 28 px ×3, tokeny palety, obrys ink."
+    },
+    {
+      "id": "level_folder",
+      "file": "assets/ui/level_select/level_folder.png",
+      "size": [
+        364,
+        412
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_orders.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Otwarta teczka Kręgu (wybór poziomu, układ D, krok 1) – bez tekstów i obrazka; margines 12 px na cień.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "level_folder_sealed",
+      "file": "assets/ui/level_select/level_folder_sealed.png",
+      "size": [
+        364,
+        412
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_orders.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Zaplombowana teczka Kręgu (sznur na krzyż, naklejka na ????) – kłódkę i napisy rysuje gra; margines 12 px na cień.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "level_order_sheet",
+      "file": "assets/ui/level_select/level_order_sheet.png",
+      "size": [
+        564,
+        804
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_orders.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Druk zlecenia poziomu (wybór poziomu, układ D, krok 2) – papier bez tekstów; margines 12 px na cień.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "char_screen_life_summary",
+      "file": "assets/sprites/v3/summary/summary-bg.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_summary_art.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Tło podsumowania życia (malowane przez CharPaintStage – stąd przedrostek char_screen_): Piwnica po zgaszeniu świateł, przesypana i pęknięta klepsydra we mgle, haki, znicze; prawa część spokojna pod papirus.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "summary_papyrus",
+      "file": "assets/sprites/v3/summary/summary-papyrus.png",
+      "size": [
+        1060,
+        930
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_summary_art.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Arkusz papirusu podsumowania życia (SummarySheet): włókna, postrzępione boki, zwinięty górny i dolny brzeg, cień; pole treści w summary-papyrus.json.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "summary_stamp",
+      "file": "assets/sprites/v3/summary/summary-stamp.png",
+      "size": [
+        380,
+        190
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_summary_art.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Odcisk pieczątki UNDEVIL INC. na papirusie podsumowania – logo robocze.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "undevil_stamp",
+      "file": "assets/ui/stamp/undevil_stamp.png",
+      "size": [
+        480,
+        480
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_undevil_stamp.py (proceduralnie, 21.12.2026 – ROBOCZE do czasu logo autora)",
+      "note": "Odcisk pieczęci UNDEVIL INC. (RGBA) na kartce zlecenia – wejście do poziomu (LevelEnterStamp).",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "undevil_stamp_splat",
+      "file": "assets/ui/stamp/undevil_stamp_splat.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_undevil_stamp.py (proceduralnie, 21.12.2026 – ROBOCZE do czasu logo autora)",
+      "note": "Rozbryzg tuszu wokół odcisku pieczęci (RGBA, środek = środek odcisku).",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "undevil_stamp_tool",
+      "file": "assets/ui/stamp/undevil_stamp_tool.png",
+      "size": [
+        320,
+        440
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_undevil_stamp.py (proceduralnie, 21.12.2026 – ROBOCZE do czasu logo autora)",
+      "note": "Stempel (trzonek + stopa), widok od przodu; spada i uderza w kartkę – LevelEnterStamp.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "undevil_work_order",
+      "file": "assets/ui/stamp/undevil_work_order.png",
+      "size": [
+        880,
+        600
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_undevil_stamp.py (proceduralnie, 21.12.2026 – ROBOCZE do czasu logo autora)",
+      "note": "Kartka zlecenia bez tekstów (teksty rysuje gra) – LevelEnterStamp.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "circle_art_1",
+      "file": "assets/sprites/v3/circles/circle_1.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
+      "note": "Mini art Kręgu 1 (Limbo): kolejka dusz do bladej bramy; akcent blady fiolet. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
+      "filter": "linear",
+      "display_scale": 1.1667
+    },
+    {
+      "id": "circle_art_2",
+      "file": "assets/sprites/v3/circles/circle_2.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
+      "note": "Mini art Kręgu 2 (Lust): dwie twarze przed pocałunkiem w wichrze; akcent róż. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
+      "filter": "linear",
+      "display_scale": 1.1667
+    },
+    {
+      "id": "circle_art_3",
+      "file": "assets/sprites/v3/circles/circle_3.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
+      "note": "Mini art Kręgu 3 (Gluttony): zębata paszcza w błocie pod deszczem; akcent żółć. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
+      "filter": "linear",
+      "display_scale": 1.1667
+    },
+    {
+      "id": "circle_art_4",
+      "file": "assets/sprites/v3/circles/circle_4.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
+      "note": "Mini art Kręgu 4 (Greed): dwaj Potępieni pchają na siebie ogromną monetę; akcent złoto. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
+      "filter": "linear",
+      "display_scale": 1.1667
+    },
+    {
+      "id": "circle_art_5",
+      "file": "assets/sprites/v3/circles/circle_5.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
+      "note": "Mini art Kręgu 5 (Wrath): ręce z krwawego bagna; akcent czerwień. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
+      "filter": "linear",
+      "display_scale": 1.1667
+    },
+    {
+      "id": "circle_art_6",
+      "file": "assets/sprites/v3/circles/circle_6.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
+      "note": "Mini art Kręgu 6 (Heresy): płonące grobowce; akcent ogień. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
+      "filter": "linear",
+      "display_scale": 1.1667
+    },
+    {
+      "id": "circle_art_7",
+      "file": "assets/sprites/v3/circles/circle_7.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
+      "note": "Mini art Kręgu 7 (Violence): las samobójców nad rzeką krwi; akcent ciemna krew. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
+      "filter": "linear",
+      "display_scale": 1.1667
+    },
+    {
+      "id": "circle_art_8",
+      "file": "assets/sprites/v3/circles/circle_8.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
+      "note": "Mini art Kręgu 8 (Fraud): uśmiechnięta maska opleciona wężem; akcent śniedź. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
+      "filter": "linear",
+      "display_scale": 1.1667
+    },
+    {
+      "id": "circle_art_9",
+      "file": "assets/sprites/v3/circles/circle_9.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
+      "note": "Mini art Kręgu 9 (Treachery): zamarznięci po szyje pod skrzydlatym cieniem; akcent lód. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
+      "filter": "linear",
+      "display_scale": 1.1667
+    },
+    {
+      "id": "circle_paint_map",
+      "file": "assets/sprites/v3/circles/circle_paint_map.png",
+      "size": [
+        1120,
+        630
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_circle_arts.py map (21.12.2026) – tekstura danych shadera, poza paletą",
+      "note": "Mapa malowania mini artów Kręgów (wspólna): 3 szerokie pasy + dół + poprawki, ~2 s. Tekstura DANYCH, format jak char_paint_map (R + G>>4 czas 12 bit, G&15 cień włosia); shader circle_paint_reveal, texelFetch 1:1. `track` – ścieżki pędzla.",
+      "track": "assets/sprites/v3/circles/circle_paint_track.json",
+      "filter": "nearest"
+    },
+    {
+      "id": "scar_mock_body",
+      "file": "assets/sprites/v3/scar_tree/body-bg.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Makieta ekranu trwałych ulepszeń: Tło koncepcji A: plecy pracownika z rozłożonymi ramionami.",
+      "display_scale": 2.0,
+      "filter": "linear"
+    },
+    {
+      "id": "scar_mock_scar_1",
+      "file": "assets/sprites/v3/scar_tree/scar-1.png",
+      "size": [
+        256,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Makieta ekranu trwałych ulepszeń: Blizna: cięcie szyte.",
+      "display_scale": 0.586,
+      "filter": "linear"
+    },
+    {
+      "id": "scar_mock_scar_2",
+      "file": "assets/sprites/v3/scar_tree/scar-2.png",
+      "size": [
+        256,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Makieta ekranu trwałych ulepszeń: Blizna: klamry.",
+      "display_scale": 0.586,
+      "filter": "linear"
+    },
+    {
+      "id": "scar_mock_scar_3",
+      "file": "assets/sprites/v3/scar_tree/scar-3.png",
+      "size": [
+        256,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Makieta ekranu trwałych ulepszeń: Blizna: pazury.",
+      "display_scale": 0.586,
+      "filter": "linear"
+    },
+    {
+      "id": "scar_mock_scar_4",
+      "file": "assets/sprites/v3/scar_tree/scar-4.png",
+      "size": [
+        256,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Makieta ekranu trwałych ulepszeń: Blizna: głębokie cięcie szyte.",
+      "display_scale": 0.586,
+      "filter": "linear"
+    },
+    {
+      "id": "scar_mock_chalk",
+      "file": "assets/sprites/v3/scar_tree/chalk.png",
+      "size": [
+        256,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Makieta ekranu trwałych ulepszeń: Przerywana kreska – miejsce przyszłej blizny.",
+      "display_scale": 0.586,
+      "filter": "linear"
+    },
+    {
+      "id": "scar_mock_brand",
+      "file": "assets/sprites/v3/scar_tree/brand.png",
+      "size": [
+        192,
+        192
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Makieta ekranu trwałych ulepszeń: Wypalone piętno (Pakty).",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "scar_mock_brush",
+      "file": "assets/sprites/v3/scar_tree/brush.png",
+      "size": [
+        256,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Makieta ekranu trwałych ulepszeń: Pociągnięcie pędzla: R = czas dotarcia farby, A = włosie.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "scar_mock_desk",
+      "file": "assets/sprites/v3/scar_tree/desk-bg.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Makieta ekranu trwałych ulepszeń: Tło koncepcji B: biurko.",
+      "display_scale": 2.0,
+      "filter": "linear"
+    },
+    {
+      "id": "scar_mock_sheet",
+      "file": "assets/sprites/v3/scar_tree/file-sheet.png",
+      "size": [
+        1480,
+        920
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Makieta ekranu trwałych ulepszeń: Teczka z arkuszem akt.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "scar_mock_photo",
+      "file": "assets/sprites/v3/scar_tree/file-photo.png",
+      "size": [
+        240,
+        296
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Makieta ekranu trwałych ulepszeń: Zdjęcie służbowe (kadr char_screen_condemned).",
+      "display_scale": 0.8,
+      "filter": "linear"
+    },
+    {
+      "id": "scar_mock_stamp_round",
+      "file": "assets/sprites/v3/scar_tree/stamp-round.png",
+      "size": [
+        320,
+        320
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Makieta ekranu trwałych ulepszeń: Okrągła pieczątka firmy (P1).",
+      "display_scale": 0.2875,
+      "filter": "linear"
+    },
+    {
+      "id": "scar_mock_stamp_box",
+      "file": "assets/sprites/v3/scar_tree/stamp-box.png",
+      "size": [
+        420,
+        192
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Makieta ekranu trwałych ulepszeń: Prostokątna pieczątka firmy (P2).",
+      "display_scale": 0.281,
+      "filter": "linear"
+    },
+    {
+      "id": "scar_mock_niche",
+      "file": "assets/sprites/v3/scar_tree/stone-niche.png",
+      "size": [
+        200,
+        232
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Makieta ekranu trwałych ulepszeń: Koncepcja C: kamień z niszą na ulepszenie.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "scar_mock_shade",
+      "file": "assets/sprites/v3/scar_tree/shelf-shade.png",
+      "size": [
+        960,
+        360
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_scar_tree_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
+      "note": "Makieta ekranu trwałych ulepszeń: Koncepcja C: mrok pod półką.",
+      "display_scale": 2.0,
+      "filter": "linear"
     }
   ]
 }

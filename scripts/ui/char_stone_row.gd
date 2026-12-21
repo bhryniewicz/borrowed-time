@@ -6,6 +6,8 @@
 # Stany (tylko Pal): zwykły – obrys `void` 2, cień `ink`; najechany – obrys `bone-shade`, kamień uniesiony o
 # HOVER_LIFT, jaśniejszy; wybrany – kamień pełnej jasności, obrys `bone` 3, uniesiony o SEL_LIFT, pod nim belka
 # `bone`. „Ogranicz ruch” – bez unoszenia (tylko obrys i belka). Nic nie liczy.
+# `press_fx` (wejścia postaci a / b / c, CharEnterFx) – wybrany kamień najpierw wciska się w posadzkę (PRESS_DY),
+# potem odskakuje w górę do SEL_LIFT.
 class_name CharStoneRow
 extends Control
 
@@ -19,6 +21,9 @@ const SEL_OUTLINE := 3.0
 const SHADOW := Vector2(5, 5)
 const HOVER_LIFT := 6.0
 const SEL_LIFT := 12.0
+const PRESS_DY := -5.0  # wciśnięcie poniżej spoczynku (px)
+const PRESS_IN_S := 0.05
+const PRESS_OUT_S := 0.22
 const BAR_H := 6.0
 const BAR_GAP := 10.0  # od dolnej krawędzi kamienia (w spoczynku) do belki wybranego
 const GLYPH := 84.0
@@ -34,6 +39,10 @@ const UNKNOWN_ID := &"char_glyph_unknown"
 var glyph_prefix := "char_glyph_"
 var locked_glyph: StringName = UNKNOWN_ID
 
+var press_fx := false
+
+var _lift := SEL_LIFT  # uniesienie wybranego kamienia (animowane przy press_fx)
+var _press_tw: Tween
 var _items: Array = []  # [{id, unlocked}]
 var _sel := 0
 var _hover := -1
@@ -85,7 +94,21 @@ func set_items(items: Array, selected: int) -> void:
 
 func select(i: int) -> void:
 	_sel = i
+	if _press_tw != null:
+		_press_tw.kill()
+	_lift = SEL_LIFT
+	if press_fx and not Settings.reduce_motion:
+		_press_tw = create_tween()
+		_press_tw.tween_method(_set_lift, HOVER_LIFT, PRESS_DY, PRESS_IN_S)
+		_press_tw.tween_method(_set_lift, PRESS_DY, SEL_LIFT, PRESS_OUT_S).set_trans(Tween.TRANS_BACK) \
+			.set_ease(Tween.EASE_OUT)
 	_redraw()
+
+
+func _set_lift(v: float) -> void:
+	_lift = v
+	if _sel < _tiles.size():
+		_tiles[_sel].queue_redraw()
 
 
 func selected() -> int:
@@ -133,11 +156,12 @@ func _draw_tile(t: Control, i: int) -> void:
 	var hov := i == _hover and not sel
 	var lift := 0.0
 	if not Settings.reduce_motion:
-		lift = SEL_LIFT if sel else (HOVER_LIFT if hov else 0.0)
+		lift = _lift if sel else (HOVER_LIFT if hov else 0.0)
 	var outer := Rect2(Vector2(0, SEL_LIFT - lift), STONE + Vector2.ONE * OUTLINE * 2.0)
 	# cień na posadzce zostaje w miejscu spoczynku – uniesiony kamień „odrywa się” od cienia
 	var rest := Rect2(Vector2(0, SEL_LIFT), outer.size)
-	t.draw_colored_polygon(_chamfer(Rect2(rest.position + SHADOW, rest.size), CHAMFER + OUTLINE), Pal.INK)
+	var shadow := rest.position + Vector2(SHADOW.x, maxf(SHADOW.y, -lift))
+	t.draw_colored_polygon(_chamfer(Rect2(shadow, rest.size), CHAMFER + OUTLINE), Pal.INK)
 	var edge := Pal.BONE if sel else (Pal.BONE_SHADE if hov else Pal.VOID)
 	var ow := SEL_OUTLINE if sel else OUTLINE
 	t.draw_colored_polygon(_chamfer(outer, CHAMFER + OUTLINE), edge)

@@ -2,7 +2,9 @@
 # (shaders/char_paint_reveal.gdshader). Mapa czasu pociągnięć i ścieżki pędzla: `char_paint_map_<v>` (data/assets.json,
 # pole `track` – JSON z art/v3/gen_char_paint_maps.py). Warianty (do wyboru przez autora): a – szeroki pędzel ~3 s,
 # b – podmalówka (monochrom) + drugie przejście ~3,9 s, b2 (domyślny, wybór autora) – jak b, ale oba przejścia od
-# razu w kolorze, bez laserunku ~3,8 s, c – suchy, szybki ~2,2 s. `skip()` – od razu gotowy obraz.
+# razu w kolorze, bez laserunku ~3,8 s, c – suchy, szybki ~2,2 s,
+# f1–f3 (21.12.2026, do wyboru) – 5 bardzo grubych maźnięć z włosiem i rozbryzgiem, 2,0 s (f1 ukosy, f2 zamachy ręki,
+# f3 grube + 3 szybkie poprawki). `skip()` – od razu gotowy obraz.
 # „Ogranicz ruch” – zwykłe przenikanie z gruntu (FADE_S). Tylko wygląd.
 class_name CharPaintStage
 extends TextureRect
@@ -12,6 +14,9 @@ signal finished
 
 const SHADER := preload("res://shaders/char_paint_reveal.gdshader")
 const VARIANTS: PackedStringArray = ["a", "b", "b2", "c", "d1", "d2", "d3", "d4", "e2a", "e2b", "e4a", "e4b"]
+## Propozycje bez wpisu w data/assets.json (ładowane z PAINT_DIR); po wpisie do manifestu przenieść do VARIANTS.
+const DRAFT_VARIANTS: PackedStringArray = ["f1", "f2", "f3"]
+const PAINT_DIR := "res://assets/sprites/characters/paint/"
 const FADE_S := 0.35
 const UNDER_SIZE := Vector2i(96, 54)  # podmalówka: ilustracja zmniejszona (rozmycie przy filtrze liniowym)
 
@@ -96,9 +101,9 @@ func _apply() -> void:
 
 func _load_variant(v: String) -> bool:
 	var id := StringName("char_paint_map_" + v)
-	if not UiAssets.has(id):
-		return false
-	var path := "res://" + str(UiAssets.entry(id).get("track", ""))
+	var in_manifest := UiAssets.has(id)
+	var path := "res://" + str(UiAssets.entry(id).get("track", "")) if in_manifest \
+		else PAINT_DIR + "char_paint_track_%s.json" % v  # warianty robocze przed wyborem autora – bez wpisu
 	if not FileAccess.file_exists(path):
 		return false
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
@@ -108,7 +113,10 @@ func _load_variant(v: String) -> bool:
 	_strokes = _track.get("strokes", [])
 	_dur = float(_track.get("duration", 3.0))
 	_ui_at = float(_track.get("ui_at", _dur * 0.85))
-	var map := UiAssets.texture(id, Vector2i(1920, 1080))
+	var map: Texture2D = UiAssets.texture(id, Vector2i(1920, 1080)) if in_manifest \
+		else load(PAINT_DIR + "%s.png" % id) as Texture2D
+	if map == null:
+		return false
 	_mat.set_shader_parameter(&"paint_map", map)
 	_mat.set_shader_parameter(&"map_size", Vector2(map.get_size()))
 	_mat.set_shader_parameter(&"duration", _dur)

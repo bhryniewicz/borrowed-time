@@ -6,10 +6,11 @@
 # Tło (gen_level_select.py, ROBOCZE): lej Kręgu I z trzema bramami; wybrany poziom zapala swoją bramę (mapa światła
 # `level_select_glow_<n>`, blend ADD) – nastrój od bladego fioletu (1) do krwi (3), płynne przenikanie MOOD_S.
 # Zablokowany poziom: tło przygaszone, kłódka, w tabliczce warunek odblokowania.
-# Trzy układy wyboru (`layout`):
+# Cztery układy wyboru (`layout`):
 #   a – trzy kamienie w rzędzie na dole (CharStoneRow jak postacie; glify 1 / 2 / 3 czaszki, kłódka),
 #   b – klik w same bramy na ilustracji (LevelGateSpots: narożniki zaznaczenia + tabliczka pod bramą),
 #   c – winda firmy po prawej (LevelLift: szyb, kabina zjeżdża do przystanku, niższe Kręgi zaplombowane).
+#   d – dwa kroki: tablica 9 Kręgów → trzy druki zleceń obok siebie (LevelOrdersView; własne tło i przyciski).
 # „Ogranicz ruch”: nastrój i treść bez przenikania, kabina windy od razu na przystanku.
 # Liczby poziomów (LEVELS) – TREŚĆ PRZYKŁADOWA / ROBOCZA do makiety; docelowo z danych Mechanika (DB / balance).
 class_name LevelSelectScreen
@@ -17,6 +18,7 @@ extends Control
 
 signal chosen(level: int)
 signal back_pressed
+signal resume_pressed  # tylko układ d (pasek wznowienia)
 
 const GEO_PATH := "res://assets/sprites/v3/level_select/level-select.json"
 const MARGIN := 32
@@ -55,11 +57,12 @@ var _back_btn: PlaqueButton
 var _stones: CharStoneRow
 var _gates: LevelGateSpots
 var _lift: LevelLift
+var _orders: LevelOrdersView
 var _mood_tw: Tween
 var _swap_tw: Tween
 
 
-## `layout` a|b|c, `selected` 1..3, `locked` [numery poziomów].
+## `layout` a|b|c|d, `selected` 1..3, `locked` [numery poziomów]; układ d – także klucze LevelOrdersView.setup().
 func setup(p_args: Dictionary) -> void:
 	args = p_args
 
@@ -76,6 +79,9 @@ func _ready() -> void:
 	under.size = Vector2(1920, 1080)
 	under.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(under)
+	if layout == "d":
+		_build_orders()
+		return
 	_build_stage()
 	_banner = ScreenBanner.attach(self, "UI_LEVEL_CIRCLE_TITLE")
 	_build_info()
@@ -92,8 +98,29 @@ func _ready() -> void:
 	ScreenFit.attach(self)
 
 
+## Układ d: cały ekran prowadzi LevelOrdersView, tu tylko przekazanie sygnałów.
+func _build_orders() -> void:
+	_orders = LevelOrdersView.new()
+	_orders.name = "Orders"
+	_orders.setup(args)
+	_orders.chosen.connect(chosen.emit)
+	_orders.back_pressed.connect(back_pressed.emit)
+	_orders.resume_pressed.connect(resume_pressed.emit)
+	add_child(_orders)
+
+
 func level() -> int:
-	return _sel + 1
+	return _orders.level if _orders != null else _sel + 1
+
+
+## Krąg otwarty w kroku 2 układu d (0 = tablica Kręgów); układy a/b/c pokazują zawsze Krąg I.
+func circle() -> int:
+	return _orders.circle if _orders != null else 1
+
+
+## Teczka Kręgu `n` w układzie d (sonda).
+func case_target(n: int) -> Control:
+	return _orders.case_card(n) if _orders != null else null
 
 
 func is_locked(n: int) -> bool:
@@ -103,6 +130,8 @@ func is_locked(n: int) -> bool:
 ## Element do kliknięcia poziomu `n` (sonda: najechanie / klik).
 func target(n: int) -> Control:
 	match layout:
+		"d":
+			return _orders.form(n)
 		"b":
 			return _gates.spot(n - 1)
 		"c":
@@ -113,6 +142,9 @@ func target(n: int) -> Control:
 
 ## Wybiera poziom o indeksie `i` (0..2): wskaźnik od razu, nastrój tła i treść tabliczki płynnie.
 func pick(i: int) -> void:
+	if _orders != null:
+		_orders.pick(i + 1)
+		return
 	i = clampi(i, 0, LEVELS.size() - 1)
 	if i == _sel:
 		return
@@ -270,7 +302,7 @@ func _begin() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not is_visible_in_tree() or event.is_echo() or not event.is_pressed():
+	if _orders != null or not is_visible_in_tree() or event.is_echo() or not event.is_pressed():
 		return
 	var k := event as InputEventKey
 	if k == null:

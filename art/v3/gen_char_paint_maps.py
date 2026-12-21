@@ -19,7 +19,9 @@ Wyjście (assets/sprites/characters/paint/):
 Warianty: a – szeroki pędzel (~3 s), b – podmalówka + drugie przejście (~3,9 s), b2 – jak b, ale oba przejścia od razu
 w kolorze, bez laserunku (~3,8 s; domyślny), c – suchy, szybki (~2,2 s), d1–d4 – jedno przejście w kolorze,
 od lewej do prawej, wolne szerokie pociągnięcia (d1 kolumny, d2 pasy, d3 ukosy, d4 jedna serpentyna; ~2,3–3 s),
-e2a/e2b – węższe poziome pociągnięcia frontem w prawo, e4a/e4b – serpentyny węższym pędzlem w 2/3 pasach naraz + poprawki (~1,6–2,2 s).
+e2a/e2b – węższe poziome pociągnięcia frontem w prawo, e4a/e4b – serpentyny węższym pędzlem w 2/3 pasach naraz + poprawki (~1,6–2,2 s),
+f1–f3 – mocne maźnięcia (2,0 s): 5 bardzo grubych pociągnięć, każde odsłania duży kawał obrazu, z widocznym włosiem
+i rozbryzgiem (f1 ukosy, f2 zamachy ręki, f3 grube + 3 szybkie poprawki).
 Użycie: python3 art/v3/gen_char_paint_maps.py [a b c]
 """
 import json
@@ -88,13 +90,14 @@ def bezier(p: np.ndarray, t: np.ndarray) -> np.ndarray:
 
 class Stroke:
     def __init__(self, pts, w, t0, dur, *, dry=0.35, dry_from=0.55, dry_all=0.0, ease_a=1.8, pas=2,
-                 seed=0, edge=0.10, front=0.35, lag=0.05, track=True):
+                 seed=0, edge=0.10, front=0.35, lag=0.05, track=True, strands=0.0):
         self.p = np.array(pts, dtype=np.float64)
         self.w = w  # (start, środek, koniec)
         self.t0, self.dur = t0, dur
         self.dry, self.dry_from, self.dry_all = dry, dry_from, dry_all
         self.ease_a, self.pas, self.seed = ease_a, pas, seed
         self.edge, self.front, self.lag, self.track = edge, front, lag, track
+        self.strands = strands  # >0: brzeg rozpada się na pasma włosia wzdłuż ruchu (warianty f)
         raw = bezier(self.p, np.linspace(0.0, 1.0, 800))
         seg = np.linalg.norm(np.diff(raw, axis=0), axis=1)
         arc = np.concatenate([[0.0], np.cumsum(seg)])
@@ -146,6 +149,10 @@ class Stroke:
         en = fbm(s / 46.0 + side, side, self.seed + 9, 2)
         er = 1.0 - self.edge * (en * 1.6) - 0.10 * (1.0 - b)
         cover = np.abs(u) < er
+        if self.strands > 0.0:
+            comb = fbm(s / 260.0 + 7.0, u * 34.0 + 40.0, self.seed + 13, 2)
+            ramp = np.clip((np.abs(u) - (1.0 - self.strands)) / self.strands, 0.0, 1.0)
+            cover = (np.abs(u) < 1.06 - 0.05 * en) & (comb * 0.75 + b * 0.25 > 0.12 + 0.62 * ramp ** 0.8)
         ru = np.sqrt(np.clip(1.0 - u * u, 0.0, 1.0))
         # docisk na starcie: włosie siada nierówno (słabe później) – postrzępiony, lekko zaokrąglony początek
         cover &= s >= -R * ru * 0.45 + (1.0 - b) * R * 0.9
@@ -502,6 +509,83 @@ def plan_e4b() -> Plan:
     return p
 
 
+def _finish_f(p: Plan, *, end=1.6, duration=2.0, delay=(0.16, 0.34), splat=26, tip_strength=0.35, big_wait=0.25) -> Plan:
+    """Warianty f: czasy pociągnięć przeskalowane tak, by ostatnie skończyło w `end`; prześwity włosia zostają
+    widoczne dłużej (`delay`), przy pociągnięciach rozbryzg (`splat` kropel na pociągnięcie)."""
+    k = end / max(s.t0 + s.dur for s in p.strokes)
+    for s in p.strokes:
+        s.t0 *= k
+        s.dur *= k
+    p.duration = duration
+    p.meta = {"settle": [end, duration - 0.12], "settle_local": True, "settle_delay": list(delay), "splat": splat, "big_wait": big_wait,
+              "ui_at": end + 0.08, "wet": 0.34, "wet_gain": 0.95, "soft": 0.03, "glaze": None, "tip": True,
+              "tip_strength": tip_strength}
+    return p
+
+
+BOLD = {"dry": 0.62, "dry_from": 0.42, "dry_all": 0.1, "front": 0.4, "edge": 0.2, "lag": 0.06, "ease_a": 1.35,
+        "strands": 0.46}
+
+
+def plan_f1() -> Plan:
+    """f1: 5 bardzo grubych ukośnych maźnięć (~50–65°), na zmianę w górę i w dół, od lewej do prawej."""
+    p = Plan("f1", 2.0, 83)
+    items = [
+        ((-90, 600), (500, -130), -60, (580, 660, 540), 0.26),
+        ((1080, -150), (60, 1240), 110, (560, 640, 500), 0.36),
+        ((590, 1240), (1580, -150), -120, (570, 650, 510), 0.36),
+        ((2080, -150), (1120, 1240), 110, (570, 650, 510), 0.36),
+        ((1640, 1240), (2150, 380), -50, (560, 640, 520), 0.26),
+    ]
+    p.seq(items, 0.0, 0.0, overlap=0.24, **BOLD)
+    return _finish_f(p)
+
+
+def plan_f2() -> Plan:
+    """f2: 5 zamachów ramienia – grube łuki wokół „łokcia” w lewym dolnym rogu, coraz dalej w prawo."""
+    p = Plan("f2", 2.0, 89)
+    r = p.rng
+    t = 0.0
+    for k, rad in enumerate([370, 850, 1320, 1780, 2210]):
+        cx, cy = -170 + r.uniform(-50, 50), 1200 + r.uniform(-60, 60)
+        # kąty łuku przycięte do kadru (pędzel nie traci czasu poza ekranem)
+        a0 = math.asin(min(1.0, (cy + 130) / rad)) if rad > cy + 130 else math.pi * 0.54
+        a1 = -0.05
+        if k % 2:
+            a0, a1 = a1, a0
+        h = 4.0 / 3.0 * math.tan((a1 - a0) / 4.0) * rad
+        pa = np.array([cx + rad * math.cos(a0), cy - rad * math.sin(a0)])
+        pb = np.array([cx + rad * math.cos(a1), cy - rad * math.sin(a1)])
+        c1 = pa + h * np.array([-math.sin(a0), -math.cos(a0)])
+        c2 = pb - h * np.array([-math.sin(a1), -math.cos(a1)])
+        w = r.uniform(580, 640)
+        d = 0.24 + 0.02 * min(k, 3)
+        p._seed += 1
+        p.strokes.append(Stroke([pa, c1, c2, pb], (w * 0.85, w, w * 0.8), t, d, seed=p._seed, **BOLD))
+        t += d * 0.8
+    return _finish_f(p)
+
+
+def plan_f3() -> Plan:
+    """f3: 5 grubych pociągnięć (różne kierunki) z celowo zostawionymi lukami + 3 szybkie poprawki na końcu."""
+    p = Plan("f3", 2.0, 97)
+    items = [
+        ((-90, 240), (900, 120), -110, (500, 580, 400), 0.32),
+        ((790, 640), (-190, 960), -70, (600, 720, 600), 0.32),
+        ((1130, -190), (820, 1260), 150, (480, 580, 440), 0.34),
+        ((1320, 1260), (1500, -190), 120, (480, 580, 440), 0.34),
+        ((1960, -190), (1800, 1260), -110, (460, 540, 420), 0.32),
+    ]
+    t = p.seq(items, 0.0, 0.0, overlap=0.2, **BOLD)
+    fix = [
+        ((-60, 500), (900, 330), -50, (230, 290, 200), 0.15),
+        ((1190, -60), (1230, 1130), 40, (220, 270, 180), 0.17),
+        ((1640, 1130), (1730, -60), -40, (210, 260, 170), 0.15),
+    ]
+    p.seq(fix, t + 0.02, 0.02, **dict(BOLD, dry_from=0.5, lag=0.03))
+    return _finish_f(p, delay=(0.2, 0.36), end=1.66, big_wait=0.6)
+
+
 def plan_c() -> Plan:
     """Suchy, szybki, ekspresyjny: wiele krótszych ukośnych pociągnięć zachodzących na siebie w czasie."""
     p = Plan("c", 2.2, 37)
@@ -577,6 +661,32 @@ def fill_holes(plan: Plan, T, S, pas, window, thr=16.0, max_n=60):
     print(f"  łatki: {n}, pokrycie {np.isfinite(T).mean():.4f}")
 
 
+def splatter(plan: Plan, T, S, n_per):
+    """Rozbryzg (warianty f): krople obok pociągnięcia i przed jego końcem, wydłużone w kierunku ruchu ręki."""
+    rng = np.random.default_rng(plan.rng.integers(1 << 30))
+    T2, S2 = T.reshape(H, W), S.reshape(H, W)
+    for st in plan.strokes:
+        for _ in range(n_per):
+            i = int(rng.uniform(0.25, 1.0) * (len(st.pts) - 1))
+            t, side = st.tan[i], rng.choice([-1.0, 1.0])
+            half = float(st.width(np.array([st.arc[i] / st.L]))[0]) * 0.5
+            off = half * rng.uniform(0.9, 1.0) + rng.exponential(45.0)
+            c = st.pts[i] + np.array([-t[1], t[0]]) * side * off + t * rng.uniform(0.0, 120.0)
+            rad = float(np.clip(rng.lognormal(1.45, 0.65), 2.0, 17.0))
+            ln = rad * rng.uniform(1.0, 2.6)
+            x0, x1 = max(0, int(c[0] - ln - 2)), min(W, int(c[0] + ln + 3))
+            y0, y1 = max(0, int(c[1] - ln - 2)), min(H, int(c[1] + ln + 3))
+            if x1 <= x0 or y1 <= y0:
+                continue
+            yy, xx = np.mgrid[y0:y1, x0:x1]
+            a = (xx - c[0]) * t[0] + (yy - c[1]) * t[1]
+            b = -(xx - c[0]) * t[1] + (yy - c[1]) * t[0]
+            tm = float(st.time_at(st.arc[i])) + 0.02
+            hit = ((a / ln) ** 2 + (b / rad) ** 2 < 1.0) & (T2[y0:y1, x0:x1] > tm)
+            T2[y0:y1, x0:x1][hit] = tm
+            S2[y0:y1, x0:x1][hit] = 0.75
+
+
 def settle_local(T, end, seed, delay=(0.1, 0.26)):
     """Warianty e: prześwity domyka farba z sąsiednich pociągnięć chwilę po tym, jak pędzel przeszedł obok (nie na
     samym końcu animacji) – dziura osiada w czasie najpóźniejszej farby w promieniu ~70 px + opóźnienie z szumu."""
@@ -591,6 +701,21 @@ def settle_local(T, end, seed, delay=(0.1, 0.26)):
     n = fbm(xx.ravel()[holes] / 60.0, yy.ravel()[holes] / 60.0, seed, 3)
     n = (n - n.min()) / max(1e-6, n.max() - n.min())
     T[holes] = np.minimum(loc[holes] + delay[0] + n * (delay[1] - delay[0]), end)
+
+
+def settle_near(T, end, seed, delay, big_wait):
+    """Warianty f: cienkie prześwity włosia dolewają się z najbliższej farby po `delay`, grube luki czekają do końca
+    (domykają je poprawki albo następne pociągnięcie)."""
+    holes = ~np.isfinite(T)
+    if not holes.any():
+        return
+    dist, (iy, ix) = ndimage.distance_transform_edt(holes.reshape(H, W), return_indices=True)
+    near = T.reshape(H, W)[iy, ix].ravel()[holes]
+    d = dist.ravel()[holes]
+    yy, xx = np.mgrid[0:H, 0:W]
+    n = fbm(xx.ravel()[holes] / 60.0, yy.ravel()[holes] / 60.0, seed, 3)
+    fill = near + delay[0] + n * (delay[1] - delay[0]) + np.clip((d - 6.0) / 20.0, 0.0, 1.0) * big_wait
+    T[holes] = np.minimum(fill, end - 0.12 + n * 0.12)
 
 
 def settle(T, window, seed):
@@ -610,7 +735,10 @@ def build(plan: Plan):
     main = [s for s in plan.strokes if s.pas == 2]
     under = [s for s in plan.strokes if s.pas == 1]
     T2, S2 = paint_pass(main, "przejście")
-    if plan.meta.get("settle_local"):  # warianty e: dziury domyka farba sąsiadów zaraz po przejściu pędzla
+    if plan.meta.get("splat"):
+        splatter(plan, T2, S2, plan.meta["splat"])
+        settle_near(T2, plan.meta["settle"][1], 79, plan.meta["settle_delay"], plan.meta["big_wait"])
+    elif plan.meta.get("settle_local"):  # warianty e: dziury domyka farba sąsiadów zaraz po przejściu pędzla
         settle_local(T2, plan.meta["settle"][1], 79, tuple(plan.meta.get("settle_delay", (0.1, 0.26))))
     else:
         fill_holes(plan, T2, S2, 2, plan.meta["fill"])
@@ -629,7 +757,11 @@ def build(plan: Plan):
     else:
         img[..., 2] = 255
     OUT.mkdir(parents=True, exist_ok=True)
-    Image.fromarray(img, "RGB").save(OUT / f"char_paint_map_{plan.key}.png", optimize=True)
+    # zapis przez plik tymczasowy: równoległy `--import` nie trafi na połowę PNG (inaczej .import ma valid=false)
+    dst = OUT / f"char_paint_map_{plan.key}.png"
+    tmp = OUT / f".{plan.key}.tmp"
+    Image.fromarray(img, "RGB").save(tmp, format="PNG", optimize=True)
+    tmp.replace(dst)
     track = {"variant": plan.key, "duration": D, "size": [W, H],
              "strokes": [s.track_json() for s in plan.strokes if s.track]}
     track.update({k: v for k, v in plan.meta.items() if k != "under_end"})
@@ -642,7 +774,8 @@ def build(plan: Plan):
 
 
 PLANS = {"a": plan_a, "b": plan_b, "b2": plan_b2, "c": plan_c, "d1": plan_d1, "d2": plan_d2,
-         "d3": plan_d3, "d4": plan_d4, "e2a": plan_e2a, "e2b": plan_e2b, "e4a": plan_e4a, "e4b": plan_e4b}
+         "d3": plan_d3, "d4": plan_d4, "e2a": plan_e2a, "e2b": plan_e2b, "e4a": plan_e4a, "e4b": plan_e4b,
+         "f1": plan_f1, "f2": plan_f2, "f3": plan_f3}
 
 if __name__ == "__main__":
     for k in (sys.argv[1:] or list(PLANS)):

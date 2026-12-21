@@ -4,6 +4,10 @@
 #   res://tests/scenes/character_select_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 8 -- \
 #   [--char=<id>] [--locked=<id,id>] [--unlock=<id>] [--tour=<id,id,…>] [--hold=<s>] [--hover=<id>] \
 #   [--locale=pl] [--motion=reduced] [--paint=a|b|c] [--tip=0|1]
+#   [--enter=fog|a|b|c] [--alive=0|1] [--confirm-fx=0|1] [--begin=1] [--press=<s>]
+#   --enter   – wariant wejścia postaci (CharEnterFx.variant), --alive=1 żywa ilustracja, --confirm-fx=1 zasłona
+#   --begin   – po trasie naciśnij start (film zatwierdzenia), wyjście 0,5 s po rozpoczęciu życia
+#   --press   – odstęp klików trasy (domyślnie jak --hold; mały = przerywanie wejść)
 #   --char    – postać wybrana na starcie (domyślnie condemned)
 #   --locked  – postacie zablokowane (domyślnie żadna; „all” = wszystkie poza condemned)
 #   --unlock  – zamiast wyboru plansza odblokowania tej postaci
@@ -19,6 +23,8 @@ const ALL: Array[StringName] = [&"condemned", &"butcher", &"penitent", &"gambler
 var _hold := 1.0
 var _tour: PackedStringArray = []
 var _hover := ""
+var _begin := false
+var _press := -1.0
 var _screen: Control
 
 
@@ -47,6 +53,16 @@ func _ready() -> void:
 			_hover = v
 		elif a.begins_with("--paint="):
 			CharPaintStage.variant = v
+		elif a.begins_with("--enter="):
+			CharEnterFx.variant = StringName(v)
+		elif a.begins_with("--alive="):
+			CharEnterFx.alive = v != "0"
+		elif a.begins_with("--confirm-fx="):
+			CharEnterFx.confirm_fx = v != "0"
+		elif a.begins_with("--begin="):
+			_begin = v != "0"
+		elif a.begins_with("--press="):
+			_press = float(v)
 		elif a.begins_with("--tip="):
 			CharPaintStage.show_tip = v != "0"
 	Settings.persist = false
@@ -79,7 +95,7 @@ func _run() -> void:
 		var t := _stone(_hover)
 		if t != null:
 			_move(t.get_global_rect().get_center())
-	if _tour.is_empty():
+	if _tour.is_empty() and not _begin:
 		return
 	await _wait(_hold)
 	for id in _tour:
@@ -88,7 +104,15 @@ func _run() -> void:
 			var p := t.get_global_rect().get_center()
 			_move(p)
 			_click(p)
-		await _wait(_hold)
+		await _wait(_press if _press >= 0.0 else _hold)
+	if _begin:
+		var b := _screen.get_node("BeginLife") as Control
+		_move(b.get_global_rect().get_center())
+		var t0 := Engine.get_process_frames()
+		EventBus.life_started.connect(func(_p: Dictionary) -> void:
+			print("probe character_select: life_started +%d kl." % (Engine.get_process_frames() - t0)))
+		_click(b.get_global_rect().get_center())
+		await _wait(1.3)
 	print("probe character_select: tour done, selected=%s" % str((_screen as CharacterSelectScreen)._cur().get("id")))
 	get_tree().quit()
 

@@ -1,126 +1,232 @@
-# MenuTitle – tytuł menu głównego w stylu okrzyków wygranych automatu (autor 18.12.2026: „napis fancy jak przy
-# animacjach wygranych”). Wypieczona tekstura `menu_title` (+ lico `menu_title_face`; generator
-# art/menu/gen_menu_title.py, krój „ostrze” wygranych v2) na ekranie przez ReelWinFxText (shader reel_winfx_text):
-# kość z zaciekami krwi. Wejście (raz): wbicie z głębi ze smugą `scab` i rozżarzeniem przy uderzeniu + wyrzut żaru;
-# potem spokojna pętla: oddech poświaty `blood` (heartbeat), połysk po skosie co SWEEP_EVERY s, żar i popiół
-# unoszące się spod liter (ReelWinFxParts – CPUParticles2D, stałe ziarno). Kolory tylko tokeny i przejścia między nimi.
-# „Ogranicz ruch”: statyczny tytuł z zanikiem (bez wbicia, połysku i cząstek).
+# MenuTitle – LOGO „UNDEVIL INC.” na menu głównym (21.12.2026, życzenie autora: logo firmy „nabite” na ekran główny;
+# nazwa robocza gry). Tekstury `menu_logo_<wariant>` + `_glow` (blend ADD) i `menu_logo_cracks` z gen_menu_logo.py;
+# warianty: a – odpiłowany róg (polecany), b – piętno, c – szyld (`variant`, sonda `--logo=`).
+# Nabicie (`stamp()`, czasy w s): logo spada z przodu z dużej skali z rosnącym cieniem (FALL_AT → HIT_AT), uderza –
+# klatka stoi FREEZE_S (błysk, znak wciśnięty w mur), potem wstrząs kadru, pył spod krawędzi, iskry, odłamki i farba;
+# w murze zostają pęknięcia, a znak siada lekko krzywo (TILT). Sygnał `landed` w chwili uderzenia.
+# `place()` – logo od razu na miejscu (powrót do menu, pominięcie, „Ogranicz ruch”).
+# Spoczynek: co EMBER_EVERY s żar spod znaku, piętno (b) oddycha łuną. Kolory cząstek i pyłu tylko Pal.
 class_name MenuTitle
 extends Node2D
 
+signal landed
+
 const K := preload("res://scripts/ui/j4/reel_win_fx_kit.gd")
-const ID := &"menu_title"
-const ID_FACE := &"menu_title_face"
-const DELAY_S := 0.25  # ekran widać chwilę przed wbiciem
-const LAND_S := 0.16  # czas wbicia
-const FADE_S := 0.4  # zanik przy „Ogranicz ruch”
-const SWEEP_EVERY := 4.5
-const SWEEP_S := 0.9
-const EMBER_EVERY := 0.3
-const ASH_EVERY := 1.1
-const MAX_W := 1240.0
+const VARIANTS: Array[String] = ["a", "b", "c"]
+const CRACKS := &"menu_logo_cracks"
+const SCALE := 0.86
+const TILT := -0.022  # rad – odcisk lekko nierówny
+const FALL_AT := 0.10
+const HIT_AT := 0.40
+const FREEZE_S := 0.07
+const END_AT := 1.1  # koniec ruchu znaku (reszta wstrząsu niewidoczna)
+const FROM_SCALE := 4.2
+const FROM_TILT := -0.20
+const FROM_OFF := Vector2(-60, 210)
+const SHAKE_PX := 20.0
+const SHAKE_TAU := 0.13
+const DUST_N := 34
+const DUST_S := 0.75
+const EMBER_EVERY := 0.45
+## Łuna w spoczynku i krycie pęknięć muru na wariant.
+const REST_GLOW := {"a": 0.0, "b": 0.5, "c": 0.0}
+const CRACK_A := {"a": 0.9, "b": 0.45, "c": 0.9}
+const SFX_HIT := "demon_scene"  # głuchy huk (doom_hit) – zapas do czasu własnego dźwięku nabicia
+
+static var variant := "a"
+
+## Przesunięcie kadru w tej klatce (menu przekazuje je tłu).
+var shake := Vector2.ZERO
 
 var _t := 0.0
-var _word: ReelWinFxText
+var _playing := false
+var _hit := false
+var _logo: Sprite2D
+var _shadow: Sprite2D
+var _glow: Sprite2D
+var _cracks: Sprite2D
+var _dust: Node2D
 var _parts: ReelWinFxParts
-var _landed := false
 var _next_ember := 0.0
-var _next_ash := 0.0
 var _n := 0
 
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	_word = ReelWinFxText.new()
-	_word.name = "Word"
-	_word.colors(Pal.BONE, Pal.BONE_SHADE, Pal.BLOOD, Pal.BLOOD, Pal.ALARM)
-	add_child(_word)
+	var v := variant if variant in VARIANTS else VARIANTS[0]
+	var id := StringName("menu_logo_%s" % v)
+	_cracks = _sprite(CRACKS, "Cracks")
+	_shadow = _sprite(id, "Shadow")
+	_dust = Node2D.new()
+	_dust.name = "Dust"
+	_dust.draw.connect(_draw_dust)
+	add_child(_dust)
+	_logo = _sprite(id, "Logo")
+	_glow = _sprite(StringName("menu_logo_%s_glow" % v), "Glow")
+	var add := CanvasItemMaterial.new()
+	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	_glow.material = add
 	_parts = ReelWinFxParts.new()
-	_parts.name = "Embers"
+	_parts.name = "Parts"
 	_parts.salt = 7
 	add_child(_parts)
-	var face: Texture2D = UiAssets.texture(ID_FACE) if UiAssets.has_file(ID_FACE) else null
-	_word.set_texture(UiAssets.texture(ID, Vector2i(1209, 168)), face)
-	_word.set_burn(11.0, 0.0)
+	place()
+
+
+func _sprite(id: StringName, n: String) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.name = n
+	s.texture = UiAssets.texture(id, Vector2i(1240, 440))
+	add_child(s)
+	return s
+
+
+## Rozmiar znaku na ekranie (px).
+func letters() -> Vector2:
+	return _logo.texture.get_size() * SCALE
+
+
+func playing() -> bool:
+	return _playing
+
+
+## Czas od początku nabicia (s, bez zatrzymanej klatki) – menu wsuwa po nim przyciski.
+func time() -> float:
+	return _t
+
+
+## Uderzenie od nowa. „Ogranicz ruch” – od razu na miejscu.
+func stamp() -> void:
+	if Settings.reduce_motion:
+		place()
+		return
+	_t = 0.0
+	_hit = false
+	_playing = true
+	_parts.clear()
 	_apply()
 
 
-## Rozmiar liter na ekranie (px).
-func letters() -> Vector2:
-	return _word.letters() * _fit() if _word != null else Vector2.ZERO
-
-
-func _fit() -> float:
-	var l := _word.letters()
-	return minf(1.0, MAX_W / l.x) if l.x > 0.0 else 1.0
-
-
-## Od nowa (np. powrót na menu): wbicie jeszcze raz.
-func restart() -> void:
-	_t = 0.0
-	_landed = false
-	_next_ember = 0.0
-	_next_ash = 0.0
-	if _parts != null:
-		_parts.clear()
+## Logo na miejscu bez ruchu.
+func place() -> void:
+	_playing = false
+	_hit = true
+	_t = END_AT + FREEZE_S
+	shake = Vector2.ZERO
+	_apply()
 
 
 func _process(delta: float) -> void:
-	_t += delta
+	_t += minf(delta, 1.0 / 20.0)  # zacięcie przy wczytaniu nie zjada animacji
+	if _playing and _t >= END_AT + FREEZE_S:
+		_playing = false
+		shake = Vector2.ZERO
+	if not _playing and Settings.reduce_motion:
+		return
 	_apply()
+	_idle()
 
 
 func _apply() -> void:
-	if _word == null:
+	var v := variant if variant in VARIANTS else VARIANTS[0]
+	# zatrzymana klatka uderzenia: czas ruchu stoi przez FREEZE_S od HIT_AT
+	var m := _t if _t < HIT_AT else maxf(HIT_AT, _t - FREEZE_S)
+	var fall := K.seg(m, FALL_AT, HIT_AT)
+	var p := fall * fall * fall
+	var air := 1.0 - p
+	var after := m - HIT_AT
+	if fall < 1.0:
+		_logo.visible = fall > 0.0
+		_logo.scale = Vector2.ONE * SCALE * lerpf(FROM_SCALE, 1.0, p)
+		_logo.rotation = lerpf(FROM_TILT, TILT * 1.9, p)
+		_logo.position = FROM_OFF * air
+		_logo.modulate = Color(1, 1, 1, K.seg(fall, 0.0, 0.35))
+		_shadow.visible = _logo.visible
+		_shadow.scale = _logo.scale * lerpf(1.25, 1.0, p)
+		_shadow.rotation = _logo.rotation
+		_shadow.position = Vector2(30, 60) * air
+		_shadow.modulate = Color(Pal.INK, 0.75 * p)
+		_glow.visible = false
+		_cracks.visible = false
+		_dust.visible = false
+		shake = Vector2.ZERO
 		return
-	var fit := _fit()
-	var ts := _t - DELAY_S
-	_word.ghosts = []
-	_word.main_off = Vector2.ZERO
-	if Settings.reduce_motion:
-		_word.main_scale = fit
-		_word.alpha = K.seg(_t, 0.0, FADE_S)
-		_word.look(0.0, -1.0, 0.45)
+	if not _hit:
+		_hit = true
+		_impact()
+	_shadow.visible = false
+	_logo.visible = true
+	_logo.modulate = Color.WHITE
+	_logo.position = Vector2.ZERO
+	_logo.scale = Vector2.ONE * SCALE * (1.0 - K.punch(after, 0.0, 0.05, 0.05))
+	_logo.rotation = TILT * (1.0 + K.punch(after, 0.0, 0.9, 0.07))
+	_cracks.visible = true
+	_cracks.scale = Vector2.ONE * SCALE * (0.9 + 0.1 * K.out_cubic(after / 0.09))
+	_cracks.rotation = TILT
+	_cracks.modulate = Color(1, 1, 1, float(CRACK_A[v]))
+	var hot := K.punch(after, 0.0, 1.0, 0.16)
+	var rest := float(REST_GLOW[v])
+	if rest > 0.0 and not Settings.reduce_motion:
+		rest += 0.14 * sin(_t * 1.7) + 0.06 * sin(_t * 5.3)
+	_glow.visible = true
+	_glow.scale = _logo.scale
+	_glow.rotation = _logo.rotation
+	_glow.modulate = Color(1, 1, 1, clampf(maxf(hot, rest), 0.0, 1.0))
+	_dust.visible = after < DUST_S
+	if _dust.visible:
+		_dust.queue_redraw()
+	if _playing:
+		var a := K.punch(after, 0.0, SHAKE_PX, SHAKE_TAU)
+		shake = Vector2(sin(after * 71.0) * 0.6, cos(after * 57.0)) * a
+
+
+func _impact() -> void:
+	landed.emit()
+	if not _playing:
 		return
-	if ts < 0.0:
-		_word.alpha = 0.0
-		_word.main_scale = fit
+	var h := letters() * 0.5
+	AudioHub.play(SFX_HIT)
+	for s: float in [-1.0, 1.0]:
+		var at := Vector2(s * h.x * 0.9, 0)
+		_parts.burst(&"spark", at, 26, Vector2(s, -0.25), 0.9, Vector2(420, 1150), Vector2(0.25, 0.6), Vector2(4, 9),
+			Vector2(30, h.y * 0.8))
+		_parts.burst(&"shard", at, 14, Vector2(s * 0.8, -0.8), 0.8, Vector2(200, 620), Vector2(0.5, 0.9),
+			Vector2(7, 20), Vector2(60, h.y * 0.8))
+	_parts.burst(&"spark", Vector2(0, h.y * 0.85), 30, Vector2.DOWN, 1.3, Vector2(260, 800), Vector2(0.25, 0.55),
+		Vector2(4, 8), Vector2(h.x * 0.9, 8))
+	_parts.burst(&"spark", Vector2(0, -h.y * 0.7), 24, Vector2.UP, 1.2, Vector2(260, 760), Vector2(0.25, 0.55),
+		Vector2(4, 8), Vector2(h.x * 0.9, 8))
+	_parts.burst(&"shard", Vector2(0, h.y * 0.8), 22, Vector2.DOWN, 1.2, Vector2(80, 420), Vector2(0.5, 1.0),
+		Vector2(6, 16), Vector2(h.x * 0.9, 8))
+	_parts.burst(&"blood", Vector2(0, h.y * 0.6), 18, Vector2.UP, 1.4, Vector2(160, 520), Vector2(0.4, 0.8),
+		Vector2(5, 12), Vector2(h.x * 0.8, 10))
+
+
+## Pył wypchnięty spod krawędzi znaku: miękkie kłęby z obrysu na zewnątrz, rosną i gasną.
+func _draw_dust() -> void:
+	var after := _t - FREEZE_S - HIT_AT
+	var tex := K.soft(&"round")
+	var h := letters() * 0.5
+	for i in DUST_N:
+		var a := TAU * (float(i) + K.hash01(i, 1)) / DUST_N
+		var dir := Vector2(cos(a), sin(a))
+		# punkt na prostokącie znaku w kierunku a
+		var edge := dir * minf(h.x / maxf(absf(dir.x), 0.001), h.y / maxf(absf(dir.y), 0.001)) * 0.94
+		var life := DUST_S * (0.6 + 0.4 * K.hash01(i, 2))
+		var q := clampf(after / life, 0.0, 1.0)
+		var at := edge + dir * K.out_cubic(q) * (70.0 + 130.0 * K.hash01(i, 3)) + Vector2(0, -26.0 * q)
+		var r := (70.0 + 90.0 * K.hash01(i, 4)) * (0.55 + 0.9 * K.out_cubic(q))
+		var col := Pal.FLESH.lerp(Pal.ASH_LIGHT, 0.35 + 0.65 * K.hash01(i, 5))
+		_dust.draw_texture_rect(tex, Rect2(at - Vector2(r, r * 0.8), Vector2(r, r * 0.8) * 2.0), false,
+			Color(col, 0.85 * (1.0 - q) * (1.0 - q)))
+
+
+func _idle() -> void:
+	if _playing or Settings.reduce_motion or _t < _next_ember:
 		return
-	# wbicie z głębi: skala 1.9 → 1 (out_expo), smuga sylwetek `scab`, uderzenie (punch) przy LAND_S
-	var p := K.out_expo(ts / LAND_S)
-	_word.main_scale = fit * (1.0 + 0.9 * (1.0 - p)) * (1.0 + K.punch(ts, LAND_S, 0.06, 0.09))
-	_word.alpha = K.seg(ts, 0.0, 0.05)
-	for g in range(4, 0, -1):
-		var pg := K.out_expo((ts - 0.022 * g) / LAND_S)
-		if ts >= 0.022 * g and pg < 0.999:
-			_word.ghosts.append({"pos": Vector2.ZERO, "sc": fit * (1.0 + 0.9 * (1.0 - pg) + 0.12 * g),
-				"col": Color(Pal.SCAB, 0.28 * (1.0 - pg))})
-	var hot := K.punch(ts, LAND_S, 1.0, 0.12)
-	var half := letters() * 0.5
-	if not _landed and ts >= LAND_S:
-		_landed = true
-		_parts.burst(&"ember", Vector2(0, half.y * 0.4), 26, Vector2.UP, 1.4, Vector2(90, 320), Vector2(0.5, 1.2),
-			Vector2(3, 7), Vector2(half.x * 0.9, 10))
-		_parts.burst(&"ash", Vector2(0, half.y * 0.2), 14, Vector2.UP, 1.2, Vector2(40, 140), Vector2(0.8, 1.6),
-			Vector2(3, 6), Vector2(half.x * 0.8, 12))
-	# pętla: połysk co SWEEP_EVERY s, oddech poświaty, żar i popiół spod liter
-	var sw := -1.0
-	var lt := ts - 0.9
-	if lt > 0.0:
-		var ph := fmod(lt, SWEEP_EVERY)
-		if ph < SWEEP_S:
-			sw = ph / SWEEP_S
-	_word.look(hot, sw, 0.5 + 0.22 * K.heartbeat(ts) + 0.6 * minf(hot, 1.0))
-	if ts > LAND_S:
-		if ts >= _next_ember:
-			_next_ember = ts + EMBER_EVERY
-			_n += 1
-			var x := (K.hash01(_n, 3) * 2.0 - 1.0) * half.x * 0.85
-			_parts.burst(&"ember", Vector2(x, half.y * 0.55), 3, Vector2.UP, 0.5, Vector2(30, 90), Vector2(1.4, 2.6),
-				Vector2(3, 7), Vector2(60, 4))
-		if ts >= _next_ash:
-			_next_ash = ts + ASH_EVERY
-			_n += 1
-			var x2 := (K.hash01(_n, 5) * 2.0 - 1.0) * half.x * 0.8
-			_parts.burst(&"ash", Vector2(x2, half.y * 0.5), 2, Vector2.UP, 0.7, Vector2(15, 45), Vector2(1.8, 3.0),
-				Vector2(3, 5), Vector2(80, 4))
+	_next_ember = _t + EMBER_EVERY
+	_n += 1
+	var h := letters() * 0.5
+	var x := (K.hash01(_n, 3) * 2.0 - 1.0) * h.x * 0.9
+	_parts.burst(&"ember", Vector2(x, h.y * 0.9), 2, Vector2.UP, 0.6, Vector2(25, 80), Vector2(1.4, 2.6),
+		Vector2(3, 7), Vector2(60, 4))

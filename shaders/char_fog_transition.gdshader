@@ -6,6 +6,7 @@
 // `dim_old` / `dim_new`: przyciemnienie ilustracji (0 – bez, 1 – czerń; zablokowana postać).
 // Ilustracja świata (filtr liniowy) – mgła w `ink` / `void-deep` z alfą (wyjątek ilustracji, nie UI).
 shader_type canvas_item;
+#include "res://shaders/char_enter_common.gdshaderinc"  // kadr: zoom / breath (domyślnie bez zmian)
 
 uniform sampler2D old_tex : filter_linear_mipmap, repeat_disable;
 uniform bool has_old = false;
@@ -50,7 +51,7 @@ float fbm(vec2 p) {
 }
 
 vec4 old_col(vec2 uv) {
-	vec4 c = has_old ? texture(old_tex, uv) : vec4(ink.rgb, 1.0);
+	vec4 c = has_old ? texture(old_tex, frame_uv(uv)) : vec4(ink.rgb, 1.0);
 	c.rgb = mix(c.rgb, ink.rgb, dim_old);
 	return c;
 }
@@ -64,7 +65,7 @@ void fragment() {
 	vec2 uv = UV;
 	if (fade_only || progress >= 1.0) {
 		float t = fade_only ? clamp(progress, 0.0, 1.0) : 1.0;
-		COLOR = mix(old_col(uv), dim_n(texture(TEXTURE, uv)), t);
+		COLOR = mix(old_col(uv), dim_n(texture(TEXTURE, frame_uv(uv))), t);
 	} else {
 		vec2 q = (uv - 0.5) * vec2(aspect, 1.0);
 		float r = length(q) / (0.5 * length(vec2(aspect, 1.0)));  // 0 środek … 1 róg
@@ -85,7 +86,7 @@ void fragment() {
 		float edge = fog * (1.0 - fog) * 4.0;
 		vec2 w = vec2(fbm(q * 5.0 + drift * 3.0) - 0.5, fbm(q * 5.0 + 7.3 - drift * 3.0) - 0.5);
 		vec2 uv2 = uv + w * warp_px * edge;
-		vec4 base = first ? old_col(uv2) : dim_n(texture(TEXTURE, uv2));
+		vec4 base = first ? old_col(uv2) : dim_n(texture(TEXTURE, frame_uv(uv2)));
 		// mgła: czerń z jaśniejszymi kłębami (void-deep) na krawędzi
 		vec3 fc = mix(ink.rgb, fog_light.rgb, clamp(n2 * edge * 1.5, 0.0, 1.0));
 		COLOR = vec4(mix(base.rgb, fc, clamp(fog, 0.0, 1.0)), 1.0);

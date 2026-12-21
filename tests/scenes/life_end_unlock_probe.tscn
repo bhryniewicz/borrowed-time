@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/scenes/life_end_unlock_probe.gd" id="1life_end_unlock_probe"]
+
+[node name="LifeEndUnlockProbe" type="Node"]
+script = ExtResource("1life_end_unlock_probe")

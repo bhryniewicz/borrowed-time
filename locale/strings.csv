@@ -296,6 +296,8 @@ UI_STAT_SPARED,SPARED,OSZCZĘDZENI
 UI_STAT_SURVIVORS,SURVIVORS,OCALENI
 UI_STAT_MACHINES,MACHINES,MASZYNY
 UI_SUMMARY_FOOT,Scars and perks stay with you forever.,Blizny i perki zostają z tobą na zawsze.
+UI_SUMMARY_FIRM,UNDEVIL INC. · FINAL ACCOUNT,UNDEVIL INC. · ROZLICZENIE
+UI_SUMMARY_TITLE_FMT,LIFE REPORT NO. {n},RAPORT Z ŻYCIA NR {n}
 UI_TO_SPEND_FMT,{n} TO SPEND,{n} DO WYDANIA
 ACTION_OPEN_BACKROOM,OPEN THE BACKROOM,OTWÓRZ ZAPLECZE
 ACTION_OPEN_ROOM,ENTER,WEJDŹ
@@ -2178,3 +2180,64 @@ UI_LEVEL_UNLOCK_FMT,CLOSE {level} ONCE,ZAMKNIJ RAZ: {level}
 UI_LEVEL_BEGIN,DESCEND,ZEJDŹ
 UI_LEVEL_LIFT,LIFT · CIRCLE I,WINDA · KRĄG I
 UI_LEVEL_SEALED,CIRCLES II-IX · SEALED,KRĘGI II-IX · ZAMKNIĘTE
+UI_LEVEL_BOARD_TITLE,CIRCLES OF HELL,KRĘGI PIEKŁA
+UI_LEVEL_UNKNOWN,????,????
+UI_LEVEL_ORDER,WORK ORDER,ZLECENIE
+UI_LEVEL_FORM_FMT,FORM 9-{n},DRUK 9-{n}
+UI_LEVEL_CLOSED,CLOSED,ZAMKNIĘTE
+UI_LEVEL_STAMP_HERE,STAMP HERE,NA PIECZĘĆ
+UI_LEVEL_BEST,YOUR BEST,TWÓJ REKORD
+UI_LEVEL_BEST_FMT,WAVE {n},FALA {n}
+UI_LEVEL_BEST_NONE,NONE YET,JESZCZE BRAK
+UI_LEVEL_NO_CLEARANCE,NO CLEARANCE,BRAK UPRAWNIEŃ
+UI_LEVEL_SAVE_FMT,SAVE · {circle} · {level} · WAVE {n},ZAPIS · {circle} · {level} · FALA {n}
+UI_LEVEL_RESUME,RESUME,WZNÓW
+UI_CIRCLE_TITLE_1,CIRCLE I · LIMBO,KRĄG I · OTCHŁAŃ
+UI_CIRCLE_TITLE_2,CIRCLE II · LUST,KRĄG II · ŻĄDZA
+UI_CIRCLE_TITLE_3,CIRCLE III · GLUTTONY,KRĄG III · OBŻARSTWO
+UI_CIRCLE_TITLE_4,CIRCLE IV · GREED,KRĄG IV · CHCIWOŚĆ
+UI_CIRCLE_TITLE_5,CIRCLE V · WRATH,KRĄG V · GNIEW
+UI_CIRCLE_TITLE_6,CIRCLE VI · HERESY,KRĄG VI · HEREZJA
+UI_CIRCLE_TITLE_7,CIRCLE VII · VIOLENCE,KRĄG VII · PRZEMOC
+UI_CIRCLE_TITLE_8,CIRCLE VIII · FRAUD,KRĄG VIII · OSZUSTWO
+UI_CIRCLE_TITLE_9,CIRCLE IX · TREACHERY,KRĄG IX · ZDRADA
+UI_CIRCLE_DESC_1,Nobody here did anything. That is the charge.,Nikt tu nic nie zrobił. O to właśnie jest oskarżenie.
+UI_CIRCLE_DESC_2,"The wind never stops, and neither did they.",Wiatr nie ustaje nigdy. Oni też nie umieli przestać.
+UI_CIRCLE_DESC_3,The floor is hungry. Mind the teeth.,Podłoga jest głodna. Uwaga na zęby.
+UI_CIRCLE_DESC_4,"They push the same coin at each other forever, and neither lets go.",Od wieków pchają na siebie tę samą monetę i żaden nie puści.
+UI_CIRCLE_DESC_5,Something under the red water still wants to fight.,Coś pod czerwoną wodą wciąż szuka bójki.
+UI_CIRCLE_DESC_6,"Every tomb is open, lit and occupied.","Każdy grób jest otwarty, oświetlony i zajęty."
+UI_CIRCLE_DESC_7,The river boils and the trees remember their names.,"Rzeka wrze, a drzewa pamiętają swoje imiona."
+UI_CIRCLE_DESC_8,He is delighted to meet you. Do not look behind the mask.,Bardzo mu miło cię poznać. Nie zaglądaj za maskę.
+UI_CIRCLE_DESC_9,"The last floor is ice, and its landlord is home.","Ostatnie piętro to lód, a gospodarz jest w domu."
+UI_STAMP_ORDER,WORK ORDER,ZLECENIE
+UI_STAMP_PLACE,LOCATION,MIEJSCE
+UI_STAMP_JOB,JOB,ROBOTA
+UI_STAMP_NOTE,Valid once stamped. No refunds.,Ważne po przybiciu pieczęci. Bez zwrotów.
+UI_SCARMOCK_TITLE_A,SCARS,BLIZNY
+UI_SCARMOCK_TITLE_B,YOUR FILE,TWOJE AKTA
+UI_SCARMOCK_RESET,RESET,RESET
+UI_SCARMOCK_JUNCTION,SUTURES,SZWY
+UI_SCARMOCK_PACT,PACTS,PAKTY
+UI_SCARMOCK_CAPSTONE,FINAL CLAUSE,OSTATNIA KLAUZULA
+UI_SCARMOCK_BUT,The price:,Cena:
+UI_SCARMOCK_OWNED,YOURS FOREVER,TWOJE NA ZAWSZE
+UI_SCARMOCK_OWNED_TAG,OWNED,MASZ
+UI_SCARMOCK_CLICK,CLICK TO TAKE IT,"KLIKNIJ, ŻEBY WZIĄĆ"
+UI_SCARMOCK_SHORT_FMT,YOU NEED {n} MORE SCARS,BRAKUJE CI BLIZN: {n}
+UI_SCARMOCK_REQ_FMT,FIRST: {list},NAJPIERW: {list}
+UI_SCARMOCK_REQ_ANY_FMT,FIRST ANY {n} OF: {list},NAJPIERW DOWOLNE {n}: {list}
+UI_SCARMOCK_REACH_FMT,Reach Circle {n} to open this shelf.,"Dojdź do Kręgu {n}, żeby otworzyć tę półkę."
+UI_SCARMOCK_IDLE_A,Every scar stays with you in the next life. Pick a dashed line.,Każda blizna zostaje z tobą w następnym życiu. Wybierz przerywaną kreskę.
+UI_SCARMOCK_IDLE_B,Pick a line on the form. The company stamps it and it is yours in every life.,Wybierz wiersz formularza. Firma go podstempluje i masz to w każdym życiu.
+UI_SCARMOCK_IDLE_C,What you take here stays with you in every life.,"Co stąd weźmiesz, zostaje z tobą w każdym życiu."
+UI_SCARMOCK_FORM,UNDEVIL INC. · FORM 9-S · PERMANENT BENEFITS,UNDEVIL INC. · DRUK 9-S · ŚWIADCZENIA STAŁE
+UI_SCARMOCK_CIRCLE_1,CIRCLE I · LIMBO,KRĄG I · OTCHŁAŃ
+UI_SCARMOCK_CIRCLE_2,CIRCLE II · LUST,KRĄG II · ŻĄDZA
+UI_SCARMOCK_CIRCLE_3,CIRCLE III · GLUTTONY,KRĄG III · OBŻARSTWO
+UI_SCARMOCK_CIRCLE_4,CIRCLE IV · GREED,KRĄG IV · CHCIWOŚĆ
+UI_SCARMOCK_CIRCLE_5,CIRCLE V · WRATH,KRĄG V · GNIEW
+UI_SCARMOCK_CIRCLE_6,CIRCLE VI · HERESY,KRĄG VI · HEREZJA
+UI_SCARMOCK_CIRCLE_7,CIRCLE VII · VIOLENCE,KRĄG VII · PRZEMOC
+UI_SCARMOCK_CIRCLE_8,CIRCLE VIII · FRAUD,KRĄG VIII · OSZUSTWO
+UI_SCARMOCK_CIRCLE_9,CIRCLE IX · TREACHERY,KRĄG IX · ZDRADA
