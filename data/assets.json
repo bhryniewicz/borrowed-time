@@ -19577,6 +19577,70 @@
       "filter": "nearest"
     },
     {
+      "id": "char_paint_map_e2a",
+      "file": "assets/sprites/characters/paint/char_paint_map_e2a.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
+      "track": "assets/sprites/characters/paint/char_paint_track_e2a.json",
+      "note": "Mapa malowania planszy odblokowania postaci – wariant e2a (propozycja 21.12.2026, jedno przejście od razu w kolorze): węższe (170–230 px) dłuższe, spokojne poziome pociągnięcia frontem w prawo, z końcówką pędzla, ~2 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
+      "filter": "nearest"
+    },
+    {
+      "id": "char_paint_map_e2b",
+      "file": "assets/sprites/characters/paint/char_paint_map_e2b.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
+      "track": "assets/sprites/characters/paint/char_paint_track_e2b.json",
+      "note": "Mapa malowania planszy odblokowania postaci – wariant e2b (propozycja 21.12.2026, jedno przejście od razu w kolorze): krótsze, gęstsze poziome pociągnięcia (120–170 px), impasto, bez końcówki, ~1,9 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
+      "filter": "nearest"
+    },
+    {
+      "id": "char_paint_map_e4a",
+      "file": "assets/sprites/characters/paint/char_paint_map_e4a.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
+      "track": "assets/sprites/characters/paint/char_paint_track_e4a.json",
+      "note": "Mapa malowania planszy odblokowania postaci – wariant e4a (propozycja 21.12.2026, jedno przejście od razu w kolorze): serpentyna pędzlem ~220 px kolumnami w prawo + krótkie poprawki, z końcówką, ~2,2 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
+      "filter": "nearest"
+    },
+    {
+      "id": "char_paint_map_e4b",
+      "file": "assets/sprites/characters/paint/char_paint_map_e4b.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
+      "track": "assets/sprites/characters/paint/char_paint_track_e4b.json",
+      "note": "Mapa malowania planszy odblokowania postaci – wariant e4b (propozycja 21.12.2026, jedno przejście od razu w kolorze): gęstsza, szybsza serpentyna pędzlem ~165 px + więcej poprawek, bez końcówki, ~2 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
+      "filter": "nearest"
+    },
+    {
       "id": "char_paint_map_c",
       "file": "assets/sprites/characters/paint/char_paint_map_c.png",
       "size": [

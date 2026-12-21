@@ -32,6 +32,7 @@ uniform vec2 tip_pos = vec2(-9999.0);
 uniform vec2 tip_dir = vec2(1.0, 0.0);
 uniform float tip_w = 200.0;
 uniform float tip_a = 0.0;
+uniform float tip_strength = 1.0;  // warianty e: subtelniejsza końcówka
 uniform vec4 tip_col : source_color = vec4(0.0, 0.0, 0.0, 1.0);
 
 float hash(vec2 p) {
@@ -86,7 +87,7 @@ vec3 brush_tip(vec2 p, vec3 col) {
 	// miękki cień ręki i trzonka (światło z lewej-góry – cień w prawo-dół od pędzla)
 	vec2 sd = vec2(a + 0.55, c - 0.25);
 	float shadow = smoothstep(1.1, 0.0, length(sd * vec2(0.9, 1.2)));
-	float k = clamp(body * (0.25 + 0.5 * hair) + shadow * 0.22, 0.0, 0.75) * tip_a;
+	float k = clamp(body * (0.25 + 0.5 * hair) + shadow * 0.22, 0.0, 0.75) * tip_a * tip_strength;
 	return mix(col, tip_col.rgb, k);
 }
 

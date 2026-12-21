@@ -11,7 +11,7 @@ signal ui_cue  # pora na sztandar, napis i przycisk (pod koniec malowania)
 signal finished
 
 const SHADER := preload("res://shaders/char_paint_reveal.gdshader")
-const VARIANTS: PackedStringArray = ["a", "b", "b2", "c", "d1", "d2", "d3", "d4"]
+const VARIANTS: PackedStringArray = ["a", "b", "b2", "c", "d1", "d2", "d3", "d4", "e2a", "e2b", "e4a", "e4b"]
 const FADE_S := 0.35
 const UNDER_SIZE := Vector2i(96, 54)  # podmalówka: ilustracja zmniejszona (rozmycie przy filtrze liniowym)
 
@@ -59,7 +59,6 @@ func paint(char_id: String) -> void:
 		_mat.set_shader_parameter(&"fade", 0.0)
 	else:
 		_mat.set_shader_parameter(&"fade_only", false)
-		_mat.set_shader_parameter(&"tip_on", show_tip)
 		_set_under()
 	set_process(true)
 	_apply()
@@ -115,6 +114,9 @@ func _load_variant(v: String) -> bool:
 	_mat.set_shader_parameter(&"duration", _dur)
 	_mat.set_shader_parameter(&"soft", float(_track.get("soft", 0.03)))
 	_mat.set_shader_parameter(&"wet_len", float(_track.get("wet", 0.38)))
+	_mat.set_shader_parameter(&"wet_gain", float(_track.get("wet_gain", 0.55)))
+	_mat.set_shader_parameter(&"tip_on", show_tip and bool(_track.get("tip", true)))
+	_mat.set_shader_parameter(&"tip_strength", float(_track.get("tip_strength", 1.0)))
 	var gl: Variant = _track.get("glaze", null)
 	_mat.set_shader_parameter(&"glaze_on", gl is Array)
 	if gl is Array:

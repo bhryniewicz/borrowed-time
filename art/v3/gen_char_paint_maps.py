@@ -18,7 +18,8 @@ Wyjście (assets/sprites/characters/paint/):
   char_paint_track_<v>.json – czas trwania, okna efektów i ścieżki pociągnięć (końcówka pędzla w grze).
 Warianty: a – szeroki pędzel (~3 s), b – podmalówka + drugie przejście (~3,9 s), b2 – jak b, ale oba przejścia od razu
 w kolorze, bez laserunku (~3,8 s; domyślny), c – suchy, szybki (~2,2 s), d1–d4 – jedno przejście w kolorze,
-od lewej do prawej, wolne szerokie pociągnięcia (d1 kolumny, d2 pasy, d3 ukosy, d4 jedna serpentyna; ~2,3–3 s).
+od lewej do prawej, wolne szerokie pociągnięcia (d1 kolumny, d2 pasy, d3 ukosy, d4 jedna serpentyna; ~2,3–3 s),
+e2a/e2b – węższe poziome pociągnięcia frontem w prawo, e4a/e4b – serpentyny węższym pędzlem w 2/3 pasach naraz + poprawki (~1,6–2,2 s).
 Użycie: python3 art/v3/gen_char_paint_maps.py [a b c]
 """
 import json
@@ -383,6 +384,117 @@ def plan_d4() -> Plan:
     return _finish(p, t)
 
 
+def _finish_e(p: Plan, t: float, tip: bool, wet_gain: float) -> Plan:
+    """Warianty e: jak d (jedno przejście, kolor od razu), plus końcówka pędzla wł./wył. i siła połysku farby."""
+    _finish(p, t)
+    p.duration = round(t + 0.36, 2)
+    p.meta.update({"settle": [t - 0.02, t + 0.22], "settle_local": True, "tip": tip, "tip_strength": 0.45, "wet_gain": wet_gain, "wet": 0.32})
+    return p
+
+
+def _rows_front(p: Plan, *, row_gap, wr, lr, dur, phase_dx, phase_dt, ang, dry, t0=0.05):
+    """Poziome pociągnięcia układane frontem idącym w prawo: w każdej fazie kilka rzędów, kolejność i start losowe;
+    zaczynają się nieco za frontem (zakładka), więc pociągnięcia zachodzą na siebie nieregularnie."""
+    r = p.rng
+    rows = np.arange(-20, H + 60, row_gap)
+    x = -160.0
+    t = t0
+    last = t0
+    while x < W + 40:
+        order = r.permutation(len(rows))
+        for k, ri in enumerate(order):
+            y = rows[ri] + r.uniform(-0.3, 0.3) * row_gap
+            ln = r.uniform(*lr)
+            xs = x + r.uniform(-0.25, 0.15) * ln
+            a = r.uniform(-ang, ang)
+            dx, dy = math.cos(a) * ln, math.sin(a) * ln
+            w = r.uniform(*wr)
+            st = t + k * phase_dt / len(rows) * r.uniform(0.6, 1.2)
+            d = r.uniform(*dur)
+            p.add((xs, y), (xs + dx, y + dy), r.uniform(-45, 45), (w * 1.12, w, w * 0.55), st, d,
+                  dry=r.uniform(*dry), dry_from=0.45, dry_all=0.04, ease_a=1.45, front=0.3, edge=0.14, lag=0.05,
+                  bend=r.uniform(-1, 1))
+            last = max(last, st + d)
+        x += phase_dx
+        t += phase_dt
+    return last
+
+
+def plan_e2a() -> Plan:
+    """e2a: poziome, dłuższe i spokojne pociągnięcia (170–230 px) frontem w prawo; z końcówką pędzla."""
+    p = Plan("e2a", 2.0, 61)
+    t = _rows_front(p, row_gap=150, wr=(170, 230), lr=(420, 680), dur=(0.22, 0.27), phase_dx=300, phase_dt=0.17,
+                    ang=0.12, dry=(0.35, 0.6))
+    return _finish_e(p, t, True, 0.6)
+
+
+def plan_e2b() -> Plan:
+    """e2b: krótsze, gęstsze pociągnięcia (120–170 px), bardziej impasto (mocniejszy połysk); bez końcówki."""
+    p = Plan("e2b", 2.0, 67)
+    t = _rows_front(p, row_gap=105, wr=(120, 170), lr=(240, 420), dur=(0.14, 0.18), phase_dx=200, phase_dt=0.12,
+                    ang=0.28, dry=(0.45, 0.75))
+    return _finish_e(p, t, False, 0.95)
+
+
+def _serpentine(p: Plan, *, brush, gap_x, col_dur, turn_dur, fixes, fix_w, lanes=1, t0=0.05):
+    """Ciągła serpentyna węższym pędzlem (ruch ręki kolumnami w prawo) + krótkie „poprawki” za frontem.
+    `lanes` – kilka rąk naraz: ekran dzielony na pasy w pionie, w każdym własna serpentyna (start lekko przesunięty)."""
+    r = p.rng
+    cols = []
+    end = t0
+    lane_h = H / lanes
+    for li in range(lanes):
+        ya, yb = li * lane_h - 70, (li + 1) * lane_h + 70
+        t = t0 + li * col_dur * 0.6
+        x = brush * 0.4 + r.uniform(-0.3, 0.3) * gap_x
+        k = int(r.integers(0, 2))
+        while x < W + brush * 0.3:
+            down = k % 2 == 0
+            y0, y1 = (ya, yb) if down else (yb, ya)
+            xe = x + r.uniform(0.1, 0.4) * gap_x  # kolumny lekko ukośne – ręka idzie w prawo
+            t = p.add((x, y0), (xe, y1), r.uniform(30, 80) * (1 if down else -1), (brush * 1.15, brush, brush * 0.75),
+                      t, col_dur * r.uniform(0.9, 1.15), dry=0.45, dry_from=0.5, dry_all=0.08, ease_a=1.25,
+                      front=0.3, edge=0.16, lag=0.05, bend=r.uniform(-1, 1))
+            cols.append((x, t))
+            nx = xe + gap_x * 0.75
+            if nx < W + brush * 0.3:
+                t = p.add((xe, y1), (nx, y1), (90 if down else -90), (brush, brush * 0.9, brush), t, turn_dur,
+                          dry=0.1, ease_a=1.0, front=0.3, lag=0.03)
+            x = nx
+            k += 1
+        end = max(end, t)
+    # poprawki: krótkie ukośne dotknięcia tuż za frontem (domykają prześwity suchego pędzla)
+    for _ in range(fixes):
+        ci = int(r.integers(0, len(cols)))
+        cx, ct = cols[ci]
+        cx += r.uniform(-0.6, 0.6) * gap_x
+        cy = r.uniform(40, H - 40)
+        a = r.uniform(-1.2, 1.2)
+        ln = r.uniform(140, 300)
+        d = np.array([math.cos(a), math.sin(a)]) * ln * 0.5
+        w = r.uniform(*fix_w)
+        st = ct + r.uniform(0.02, 0.15)
+        du = r.uniform(0.1, 0.14)
+        p.add((cx - d[0], cy - d[1]), (cx + d[0], cy + d[1]), r.uniform(-30, 30), (w * 1.1, w, w * 0.6), st, du,
+              dry=0.5, dry_from=0.4, ease_a=1.4, front=0.3, edge=0.16, lag=0.04, track=False)
+        end = max(end, min(st + du, end + 0.05))
+    return end
+
+
+def plan_e4a() -> Plan:
+    """e4a: dwie ręce naraz (górny i dolny pas), serpentyny pędzlem ~190 px, z poprawkami; z końcówką pędzla."""
+    p = Plan("e4a", 2.0, 71)
+    t = _serpentine(p, brush=190, gap_x=150, col_dur=0.09, turn_dur=0.03, fixes=18, fix_w=(100, 150), lanes=2)
+    return _finish_e(p, t, True, 0.6)
+
+
+def plan_e4b() -> Plan:
+    """e4b: trzy pasy naraz, gęstsza serpentyna pędzlem ~150 px, więcej poprawek; bez końcówki."""
+    p = Plan("e4b", 2.0, 73)
+    t = _serpentine(p, brush=150, gap_x=118, col_dur=0.065, turn_dur=0.025, fixes=30, fix_w=(90, 140), lanes=3)
+    return _finish_e(p, t, False, 0.8)
+
+
 def plan_c() -> Plan:
     """Suchy, szybki, ekspresyjny: wiele krótszych ukośnych pociągnięć zachodzących na siebie w czasie."""
     p = Plan("c", 2.2, 37)
@@ -458,6 +570,22 @@ def fill_holes(plan: Plan, T, S, pas, window, thr=16.0, max_n=60):
     print(f"  łatki: {n}, pokrycie {np.isfinite(T).mean():.4f}")
 
 
+def settle_local(T, end, seed, delay=(0.1, 0.26)):
+    """Warianty e: prześwity domyka farba z sąsiednich pociągnięć chwilę po tym, jak pędzel przeszedł obok (nie na
+    samym końcu animacji) – dziura osiada w czasie najpóźniejszej farby w promieniu ~70 px + opóźnienie z szumu."""
+    holes = ~np.isfinite(T)
+    if not holes.any():
+        return
+    Tm = np.where(np.isfinite(T), T, 0.0).reshape(H, W)
+    small = Tm[::4, ::4]
+    loc = ndimage.maximum_filter(small, size=25)
+    loc = np.repeat(np.repeat(loc, 4, axis=0), 4, axis=1)[:H, :W].ravel()
+    yy, xx = np.mgrid[0:H, 0:W]
+    n = fbm(xx.ravel()[holes] / 60.0, yy.ravel()[holes] / 60.0, seed, 3)
+    n = (n - n.min()) / max(1e-6, n.max() - n.min())
+    T[holes] = np.minimum(loc[holes] + delay[0] + n * (delay[1] - delay[0]), end)
+
+
 def settle(T, window, seed):
     """Reszta (prześwity suchego pędzla, drobne dziury) – farba „osiada” na końcu, plamami szumu."""
     holes = ~np.isfinite(T)
@@ -475,7 +603,10 @@ def build(plan: Plan):
     main = [s for s in plan.strokes if s.pas == 2]
     under = [s for s in plan.strokes if s.pas == 1]
     T2, S2 = paint_pass(main, "przejście")
-    fill_holes(plan, T2, S2, 2, plan.meta["fill"])
+    if plan.meta.get("settle_local"):  # warianty e: dziury domyka farba sąsiadów zaraz po przejściu pędzla
+        settle_local(T2, plan.meta["settle"][1], 79)
+    else:
+        fill_holes(plan, T2, S2, 2, plan.meta["fill"])
     settle(T2, plan.meta["settle"], 77)
     img = np.zeros((H, W, 3), np.uint8)
     v = np.round(np.clip(T2 / D, 0.0, 1.0) * 4095.0).astype(np.uint32)
@@ -504,7 +635,7 @@ def build(plan: Plan):
 
 
 PLANS = {"a": plan_a, "b": plan_b, "b2": plan_b2, "c": plan_c, "d1": plan_d1, "d2": plan_d2,
-         "d3": plan_d3, "d4": plan_d4}
+         "d3": plan_d3, "d4": plan_d4, "e2a": plan_e2a, "e2b": plan_e2b, "e4a": plan_e4a, "e4b": plan_e4b}
 
 if __name__ == "__main__":
     for k in (sys.argv[1:] or list(PLANS)):
