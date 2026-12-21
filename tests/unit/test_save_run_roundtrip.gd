@@ -25,7 +25,6 @@ func before_each() -> void:
 	Save.enabled = false
 	Save.path = meta_path
 	Save.run_path = _run_path
-	DB.balance.override("save.resume_greeting", false)
 	DirAccess.make_dir_recursive_absolute(dir)
 
 
@@ -310,7 +309,6 @@ func _to_tribute_demand() -> void:
 
 func test_tribute_demanded_roundtrip_identity() -> void:
 	DB.reset_overrides()
-	DB.balance.override("save.resume_greeting", false)
 	DB.balance.override("tribute.enabled", true)  # 19.12.2026: Danina wylaczona w danych – test systemu wlacza ja
 	_to_tribute_demand()
 	assert_eq(Run.tribute.state, TributeSystem.DEMANDED)
@@ -327,7 +325,6 @@ func test_tribute_demanded_roundtrip_identity() -> void:
 
 func test_tribute_continue_deterministic() -> void:
 	DB.reset_overrides()
-	DB.balance.override("save.resume_greeting", false)
 	DB.balance.override("tribute.enabled", true)
 	var a_path := dir + "/ta.jsonl"
 	var b_path := dir + "/tb.jsonl"

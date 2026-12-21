@@ -304,6 +304,30 @@ func _bar() -> J4DemonBar:
 	return b
 
 
+## 21.12.2026 (decyzja autora): demon nie mówi poza samouczkiem – dymek i ikona tylko przy kwestii `tutorial`.
+func test_demon_bar_shows_only_tutorial_lines() -> void:
+	var b := _bar()
+	var bubble := b.find_child("TributeSlot", true, false).get_parent().get_parent() as Control
+	for kind: String in ["comment", "event", "dialog", "offer", "tribute"]:
+		EventBus.demon_speech.emit({"kind": kind, "key": "DEMON_LAST_MINUTE", "args": {}})
+		assert_false(bubble.visible, "%s – demon milczy, dymek ukryty" % kind)
+	assert_false(b.speaking(), "pole na dole wolne")
+	var vis := 0
+	for c: Node in b.get_children():
+		if c is Control and (c as Control).visible:
+			vis += 1
+	assert_eq(vis, 0, "bez kwestii samouczka – ani ikony, ani dymka, ani ogona")
+	EventBus.demon_speech.emit({"kind": "tutorial", "key": "TUT_FIRST_DEATH", "args": {}})
+	assert_true(bubble.visible, "kwestia samouczka – dymek jak dotąd")
+	b.sync({"speech": {"kind": "tutorial", "key": "TUT_FIRST_DEATH"}, "tribute": {"state": "idle"}}, 0.0)
+	assert_true(bubble.visible, "snapshot z kwestią samouczka – dymek stoi")
+	EventBus.demon_speech.emit({"kind": "event", "key": "DEMON_LAST_MINUTE", "args": {}})
+	assert_false(bubble.visible, "kwestia spoza samouczka wypiera samouczek – dymek znika, nic nie mówi")
+	EventBus.demon_speech.emit({"kind": "tutorial", "key": "TUT_FIRST_DEATH", "args": {}})
+	b.sync({"speech": {"kind": "comment", "key": "DEMON_RUN_EVEN_1"}, "tribute": {"state": "idle"}}, 0.0)
+	assert_false(bubble.visible, "snapshot z komentarzem – dymek ukryty")
+
+
 func test_tribute_buttons_only_when_demanded() -> void:
 	var b := _bar()
 	var slot := b.find_child("TributeSlot", true, false) as Control
@@ -398,7 +422,7 @@ func test_tab_toggles_backroom_even_with_focused_button() -> void:
 	GameAPI.decide({"id": "debug_end_life"})
 
 
-## 17.12.2026: trzy zakładki w łukach pod licznikami – MACHINES = MachinesScreen (→ sklep), ALEMBIC (trzeci łuk,
+## 17.12.2026: trzy zakładki w łukach pod licznikami – MACHINES = MachinesScreen (bez sklepu), ALEMBIC (trzeci łuk,
 ## slot ramy `tab_soon`; BACK zamyka).
 func test_panel_tabs_three_buttons_in_arches() -> void:
 	Save.enabled = false
@@ -425,8 +449,25 @@ func test_panel_tabs_three_buttons_in_arches() -> void:
 	ms.refresh()
 	assert_eq(ms.find_children("Hit_*", "", true, false).size(), DB.machines_by_family(&"verdict").size()
 		+ DB.machines_by_family(&"trial").size() + DB.machines_by_family(&"penance").size(), "wszystkie Maszyny na półkach")
-	ms.tab_requested.emit(&"shop", {"tab": "schematics"})
-	assert_eq(tabs.open_tab, &"shop", "ZDOBĄDŹ SCHEMAT → sklep")
+	# 21.12.2026 (autor): schematów się nie kupuje – Maszyna bez schematu zablokowana, bez odesłania do sklepu
+	var locked := &""
+	for f: StringName in MachinesScreen.FAMS:
+		for d: MachineDef in DB.machines_by_family(f):
+			if locked == &"" and not ms._acts.has(d.id):
+				locked = d.id
+	assert_ne(locked, &"", "jest Maszyna bez schematu")
+	ms.press(locked)
+	assert_eq(ms.focus, locked, "klik eksponatu = wybór na karcie")
+	assert_false(ms.can_build(locked), "bez schematu – nie da się zbudować")
+	assert_null(ms.find_child("Build", true, false), "bez przycisku BUILD")
+	var lb := ms.find_child("Locked", true, false) as BaseButton
+	assert_not_null(lb, "zablokowany przycisk na karcie")
+	assert_true(lb.disabled, "przycisk nieaktywny")
+	var hint := ms.find_child("FromBonus", true, false) as Label
+	assert_not_null(hint, "informacja, skąd schemat")
+	assert_eq(hint.text, tr("UI_MACHINES_SCHEM_FROM_BONUS"), "schemat tylko z bonusu na automacie")
+	assert_null(ms.find_child("GetSchematic", true, false), "bez ZDOBĄDŹ SCHEMAT")
+	assert_eq(tabs.open_tab, &"machines", "żadnego przejścia do sklepu")
 	tabs.close()
 	assert_not_null(tabs.button(&"alembic"), "trzecia zakładka = ALEMBIK")
 	tabs.open(&"alembic")
@@ -559,11 +600,16 @@ func test_machine_buy_closes_tab_and_starts_summon_fx() -> void:
 	assert_eq(tabs.open_tab, &"machines")
 	var ms := tabs.find_child("MachinesScreen", true, false) as MachinesScreen
 	ms.refresh()
-	# 20.12.2026: bez karty i przycisku BUILD – klik w Maszynę (pole Hit_<id>) buduje
+	# 21.12.2026: stary układ – klik eksponatu (Hit_<id>) wybiera, BUILD na karcie-pergaminie buduje
 	assert_not_null(ms.find_child("Hit_iron_maiden", true, false), "pole kliku Maszyny")
 	assert_true(ms.can_build(&"iron_maiden"), "Maszyna do kupienia")
-	var n := Run.machines.instances.size()
 	ms.press(&"iron_maiden")
+	assert_eq(ms.focus, &"iron_maiden", "wybrana na karcie")
+	var build := ms.find_child("Build", true, false) as BaseButton
+	assert_not_null(build, "przycisk BUILD na karcie")
+	assert_false(build.disabled, "BUILD aktywny")
+	var n := Run.machines.instances.size()
+	build.pressed.emit()
 	assert_eq(Run.machines.instances.size(), n + 1, "Maszyna zbudowana (GameAPI.decide)")
 	assert_eq(tabs.open_tab, &"", "po zakupie zakładka się zamyka – ekran główny")
 	var mid: int = Run.machines.instances[-1].id

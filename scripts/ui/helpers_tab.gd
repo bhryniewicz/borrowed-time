@@ -1,8 +1,8 @@
 # Zakładka HELPERS prawego panelu (M6 §2, §5 `helpers_tab.tscn`; makieta ScreenCellar `tab==='helpers'`, `.cl-hrow`):
 # wiersz na pomocnika ze snapshotu `run.helpers.list[]` – ikona klasy ×2, klasa, Maszyna, stan
 # (`WAITING` / `UNPAID` / `FETCHING` / `WORKING` / `NO MACHINE`), utrzymanie (`−5 BLOOD / 30S`). Klik wiersza
-# rozwija akcje: `ASSIGN · <Maszyna>` (akcje `helper_assign`), `UNASSIGN`, `DISMISS`. Pod listą `HIRE AT THE COUNTER >`
-# (`open_counter`). Nagłówek `HELPERS n / max` ustawia prawy panel. Nic nie liczy.
+# rozwija akcje: `ASSIGN · <Maszyna>` (akcje `helper_assign`), `UNASSIGN`, `DISMISS` (przycisk „zatrudnij przy
+# Ladzie” usunięty 21.12.2026 razem z Ladą). Nagłówek `HELPERS n / max` ustawia prawy panel. Nic nie liczy.
 class_name HelpersTab
 extends VBoxContainer
 
@@ -48,7 +48,7 @@ func refresh() -> void:
 	var list := SurvivorBits.helper_list()
 	var acts := SurvivorBits.actions()
 	var key := "%s|%s|%d|%s" % [JSON.stringify(list), JSON.stringify(acts.filter(func(a: Dictionary) -> bool:
-		return str(a.get("id", "")).begins_with("helper_") or a.get("id") == &"open_counter")), selected,
+		return str(a.get("id", "")).begins_with("helper_"))), selected,
 		TranslationServer.get_locale()]
 	if key == _key:
 		return
@@ -59,12 +59,7 @@ func refresh() -> void:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD
 		add_child(l)
 	for h: Dictionary in list:
-		add_child(_row(h, acts))
-	var hire := SurvivorBits.find(acts, ["open_counter"])
-	var b := RoomBits.panel_button(tr("UI_HIRE_AT_COUNTER"), true)
-	b.disabled = not bool(hire.get("enabled", false))
-	b.pressed.connect(func() -> void: SurvivorBits.decide(hire))
-	add_child(b)
+		add_child(_row(h, acts))  # 21.12.2026: „zatrudnij przy Ladzie” usunięte razem z Ladą (CounterScreen)
 
 
 func _row(h: Dictionary, acts: Array) -> Control:

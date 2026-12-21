@@ -35,6 +35,12 @@
 # z mokrym brzegiem pióra, cień tuszu pod spodem; shaders/schem_ink_reveal); światło skupione (jasny środek,
 # promienie różnej długości `big_event_rays_focus`); kratkowa mgiełka taśmy zwoju odfiltrowana przy rysowaniu
 # (shaders/scroll_dedither – taśmy animatora bez zmian).
+# v7 (21.12.2026, autor wybrał układ C1 makiet Grenze: „C1, przekątna −8° + perspektywa – tylko bardziej na środku”):
+# zwój prosto, mniejszy (SCROLL_K), kompozycja zwój + napis wyśrodkowana w polu nad dymkiem demona i rzędem perków
+# (COMP_DY); tytuł krojem Grenze Gotisch Black w dwóch wierszach po przekątnej −8° z rosnącymi literami
+# (BigEventDiagTitle – „ZDOBYTO” małe nad linią, „SCHEMAT!” wielkie; początek linii DIAG_LINE_OFF względem środka
+# zwoju, napis zachodzi na dolne rogi zwoju). Wejście/wyjście bez zmian (biały wybuch, wyskok, tusz, wyjście);
+# brak atlasu Grenze → tytuł jak v6 (BigEventFx, styl `white`).
 class_name ReelBonusPrize
 extends Node
 
@@ -125,8 +131,12 @@ const BIG_LIGHT_R := 820.0
 const BIG_EXIT_S := 0.2
 ## v6: kompozycja zwój + tytuł na środku pola – przesunięcie w dół względem zaczepu taśm (px), tytuł względem
 ## środka zwoju (nachodzi na dolną krawędź pergaminu)
-const COMP_DY := 196.0
+const COMP_DY := 112.0  # v7: środek zwoju y 430, napis ≥ 40 px nad dwuwierszowym dymkiem demona (było 196 → 514)
 const BIG_TITLE_OFF := Vector2(0, 214)
+## v7 (C1): skala zwoju, początek linii napisu po przekątnej względem środka zwoju (px; makieta C1: (372, 690) przy
+## zwoju w (700, 330) ×0,95)
+const SCROLL_K := 0.95
+const DIAG_LINE_OFF := Vector2(-328, 360)
 ## v6: zwój wyskakuje z wybuchu (wybuch = chwila pierwszego uderzenia `impacts[0]`): skala startowa, czas (s)
 const SCROLL_POP0 := 0.35
 const SCROLL_POP_S := 0.30
@@ -163,6 +173,8 @@ var _light_l: Control  # światło dużego wydarzenia (BigEventFx.light) – mi�
 var _big_l: Control  # napisy dużego wydarzenia (BigEventFx.text) – nad przedmiotem, pod panelem
 var _big := BigEventFx.new()
 var _big_on := false
+var _diag: BigEventDiagTitle  # v7: tytuł C1 po przekątnej (Grenze)
+var _diag_on := false
 var _ink: Node2D  # Maszyna tuszem na pergaminie (dziecko _under, liniowo, mnożenie)
 var _ink_mat: ShaderMaterial
 var _ink_id := &""
@@ -210,6 +222,8 @@ func _attach() -> void:
 		host.move_child(_over, _fly.get_index() + 1)
 		_shake_host = host
 	_big.attach(_light_l, _big_l)
+	_diag = BigEventDiagTitle.new()
+	_big_l.add_child(_diag)
 	_ink = Node2D.new()
 	_ink.name = "SchematicInk"
 	_ink.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -356,7 +370,9 @@ func prepare(pr: Dictionary, names: Dictionary) -> void:
 		_big.light_a = Vector3(0.45, 1.0, 0.18)
 		_big.core_k = 0.52
 		_big.halo_k = 0.85
-		_big.set_texts(tr(str(TITLE_KEYS[str(pr["kind"])])), "")
+		var title := tr(str(TITLE_KEYS[str(pr["kind"])]))
+		_diag_on = _diag != null and BigEventDiagTitle.available() and _diag.set_text(title)
+		_big.set_texts("" if _diag_on else title, "")
 		for id: Variant in pr.get("ids", []):
 			if _ink_id == &"" and UiAssets.has_file(StringName(INK_ID % str(id))):
 				_ink_id = StringName(INK_ID % str(id))
@@ -486,6 +502,9 @@ func _begin() -> void:
 		_big.light_at = _pos("icon_loop")
 		_big.light_r = BIG_LIGHT_R
 		_big.title_at = _pos("icon_loop") + BIG_TITLE_OFF
+		_diag.title_at = _pos("icon_loop") + DIAG_LINE_OFF + _diag.anchor_offset
+		if _diag_on:
+			_big.title_at = _diag.title_at
 		_big.blast_at = _pos("icon_loop")
 		_big.field = _screen_rect(_big.impact)
 
@@ -503,6 +522,9 @@ func stop() -> void:
 			n.visible = false
 	_big.hide()
 	_big_on = false
+	if _diag != null:
+		_diag.visible = false
+	_diag_on = false
 
 
 ## Klik w trakcie pokazu – przeskok do wyjścia (ReelBonusReels przesuwa czas o skip_to()).
@@ -686,9 +708,14 @@ func _update_big(t: float) -> void:
 		return
 	if Settings.reduce_motion:
 		_big.update(1000.0, 1000.0, 0.0, _fade())
+		if _diag_on:
+			_diag.update(1000.0, 0.0, _fade())
 		return
 	var out := float(_tl["out"])
-	_big.update(t - float(_tl["big_hit"]), t - _rays_t0(), (t - out) / BIG_EXIT_S if t >= out else 0.0)
+	var ex := (t - out) / BIG_EXIT_S if t >= out else 0.0
+	_big.update(t - float(_tl["big_hit"]), t - _rays_t0(), ex)
+	if _diag_on:
+		_diag.update(t - float(_tl["big_hit"]), ex)
 	_big.update_blast(t - _blast_t())
 
 
@@ -773,7 +800,7 @@ func _seq(ci: CanvasItem, base: String, t0: float, t: float, al := 1.0) -> void:
 ## v2: przedmiot – wejście z głębi → [schemat: rozwinięcie + tusz Maszyny tą samą klatką] → pętla → wyjście w żeton.
 ## v6 (duże wydarzenie): zwój wyskakuje z białego wybuchu (skala SCROLL_POP0 → 1 ze sprężyną), Maszyna tuszem – _ink.
 func _draw_item_v2(t: float) -> void:
-	var xf := _pop_xf(t) * _tilt_xf(_tilt_k(t))
+	var xf := _pop_xf(t) * _tilt_xf(_tilt_k(t)) * _scroll_xf()
 	_under.draw_set_transform_matrix(xf)
 	_draw_item_v2_frames(t)
 	_under.draw_set_transform_matrix(Transform2D.IDENTITY)
@@ -825,6 +852,14 @@ func _pop_xf(t: float) -> Transform2D:
 	var c := _pos("icon_loop")
 	return Transform2D(0.0, c) * Transform2D(0.0, Vector2(k * (1.0 + 0.10 * sp), k * (1.0 - 0.12 * sp)), 0.0,
 		Vector2.ZERO) * Transform2D(0.0, -c)
+
+
+## v7: zwój mniejszy (SCROLL_K) wokół środka – tylko przy dużym wydarzeniu.
+func _scroll_xf() -> Transform2D:
+	if not _big_on or SCROLL_K == 1.0:
+		return Transform2D.IDENTITY
+	var c := _pos("icon_loop")
+	return Transform2D(0.0, c) * Transform2D(0.0, Vector2.ONE * SCROLL_K, 0.0, Vector2.ZERO) * Transform2D(0.0, -c)
 
 
 ## Przechył zwoju 0…1: narasta przy rozwijaniu, wraca przy wyjściu („Ogranicz ruch” – od razu pełny).
@@ -998,7 +1033,7 @@ func _draw_static() -> void:
 	if not _big_on:
 		_blit(_under, "rays", _frames.frame_n(_id("rays"), 0), RM_RAYS_A * al)
 	if _v2:
-		var xf := _tilt_xf(_tilt_k(0.0))
+		var xf := _tilt_xf(_tilt_k(0.0)) * _scroll_xf()
 		_under.draw_set_transform_matrix(xf)
 		if _ids.has("static"):
 			_blit(_under, "static", UiAssets.texture(_id("static")), al)

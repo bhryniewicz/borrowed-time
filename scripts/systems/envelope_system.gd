@@ -688,8 +688,7 @@ func make_fine_print_offer() -> Dictionary:
 	var key := e.say_key if e.say_key != "" else "ENV_SAY_FINE_PRINT"
 	if lines > 1:
 		key = "%s_%d" % [key, 1 + (int(fp_stats["offered"]) - 1) % lines]
-	if demon != null:
-		demon.say(DemonSystem.KIND_OFFER, key, ttl_s, {}, {"id": "open_offer", "type": String(FINE_PRINT)})
+	EventBus.emit(&"demon_offer_shown", {"type": String(FINE_PRINT), "key": key, "ttl_s": ttl_s})
 	var p := {"n": fp_offer["n"], "seals": seals, "ttl_s": ttl_s, "say_key": key,
 		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks), "cards": _log_list(cards)}
 	EventBus.emit(&"fine_print_offered", p)
@@ -718,8 +717,6 @@ func open_fine_print() -> Dictionary:
 		cards.append(w)
 	var left := fp_left_s()
 	fp_offer = {}
-	if demon != null:
-		demon.withdraw_offers(FINE_PRINT)
 	opened[FINE_PRINT] = int(opened.get(FINE_PRINT, 0)) + 1
 	_open_session(e, true, {}, cards, false)
 	return {"envelope": String(FINE_PRINT), "left_s": left}
@@ -762,9 +759,8 @@ func _seals() -> int:
 func _fp_close(reason: StringName) -> void:
 	var seals := int(fp_offer.get("seals", 0))
 	fp_offer = {}
-	if demon != null:
-		demon.withdraw_offers(FINE_PRINT)
 	if reason == &"expired":
+		EventBus.emit(&"demon_offer_expired", {"type": String(FINE_PRINT), "key": ""})
 		fp_stats["expired"] = int(fp_stats["expired"]) + 1
 		EventBus.emit(&"fine_print_expired", {"seals": seals})
 

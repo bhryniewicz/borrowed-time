@@ -17,7 +17,6 @@ func before_each() -> void:
 	Save.enabled = false
 	Save.path = TMP.path("test_save_legacy_meta.json")
 	Save.run_path = TMP.path("test_save_legacy_run.json")
-	DB.balance.override("save.resume_greeting", false)
 
 
 func after_each() -> void:

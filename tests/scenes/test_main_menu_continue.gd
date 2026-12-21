@@ -20,7 +20,6 @@ func before_each() -> void:
 	Save.path = TMP.path("test_save_menu_z16.json")
 	Save.run_path = TMP.path("test_run_menu_z16.json")
 	Save.clear_run(&"test")
-	DB.balance.override("save.resume_greeting", false)
 
 
 func after_each() -> void:

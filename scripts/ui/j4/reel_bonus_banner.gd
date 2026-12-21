@@ -116,6 +116,24 @@ var _font: Font
 var _parts: Array[Dictionary] = []
 var _links: Array[Dictionary] = []
 var _rs := 11
+## układ planszy (TrialTitle): kadr (czworokąt płótna ramy względem C, środek wnętrza), zaczepy napisów, kąt napisów,
+## słowa z atlasu Grenze (null – części v6 Inter)
+var _layout := "inter"
+var _quad: Array[Vector2] = PANEL_QUAD.duplicate()
+var _card_off := CARD_OFF
+var _frame_k := 1.0
+var _big_off := BIG_OFF
+var _small_off := SMALL_OFF
+var _trot := TITLE_ROT
+var _big_w: TrialTitle.Word
+var _small_w: TrialTitle.Word
+var _fx_layout := "inter"
+var _echo_l: CanvasItem
+var _sil: ShaderMaterial
+
+## Przełącznik układu planszy Próby (TrialTitle.IDS): domyślnie „inter” – plansza dzisiejsza; sondy ustawiają
+## `--trial-layout=<id>` przed startem komunikatu.
+static var layout_id := "inter"
 
 static var _entries := 0
 
@@ -142,6 +160,7 @@ func _init() -> void:
 	var add := CanvasItemMaterial.new()
 	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	var sil := _shader(SIL_SHADER)
+	_sil = _shader(SIL_SHADER)
 	_layer(_root, "Back", _draw_back)
 	_layer(_root, "GlowBack", _draw_glow_back, add)
 	_layer(_root, "Cracks", _draw_cracks)
@@ -152,6 +171,7 @@ func _init() -> void:
 	_node(_card, "Chains", _draw_chains)
 	_layer(_root, "Links", _draw_links)
 	_layer(_root, "Echo", _draw_echo)
+	_echo_l = _layers[_layers.size() - 1]
 	_title = _node(_root, "Title", _draw_title, _title_mat)
 	_node(_title, "Face", _draw_face, _sweep_mat)
 	_layer(_root, "SmallGhosts", _draw_small_ghosts, sil)
@@ -222,7 +242,45 @@ func start(at := 0.0) -> void:
 	_entries += 1
 	visible = true
 	_load_parts()
+	_apply_layout()
 	_redraw()
+
+
+## Układ planszy wg `layout_id` (TrialTitle): kadr prosto/przechylony, słowa z atlasu Grenze albo części v6.
+func _apply_layout() -> void:
+	_layout = layout_id if TrialTitle.is_glyph(layout_id) and _panel_tex != null else "inter"
+	var l: Dictionary = TrialTitle.LAYOUTS.get(_layout, {})
+	_quad = PANEL_QUAD.duplicate()
+	_card_off = CARD_OFF
+	_frame_k = 1.0
+	_big_off = BIG_OFF
+	_small_off = SMALL_OFF
+	_trot = TITLE_ROT
+	_big_w = null
+	_small_w = null
+	_echo_l.material = null
+	if not l.is_empty():
+		var fr: Variant = l["frame"]
+		if fr is Array:  # kadr prosto: płótno ramy 642×402 × k wokół środka; środek wnętrza = środek płótna
+			var fc: Vector2 = fr[0]
+			_frame_k = float(fr[1])
+			var hs := Vector2(321, 201) * _frame_k
+			_quad = [fc - hs, fc + Vector2(hs.x, -hs.y), fc + hs, fc + Vector2(-hs.x, hs.y)]
+			_card_off = fc
+		_big_w = TrialTitle.Word.new()
+		_big_w.build(tr("HUD_REEL_BONUS_BANNER_BIG").to_upper(), l["big"])
+		_small_w = TrialTitle.Word.new()
+		_small_w.build(tr("HUD_REEL_BONUS_BANNER_SMALL").to_upper(), l["small"])
+		_big_off = _big_w.anchor
+		_small_off = _small_w.anchor
+		_trot = 0.0  # kąt w literach
+		_echo_l.material = _sil  # echo z warstwy back atlasu – sylwetka
+	if _fx_layout != _layout:  # cząstki liczone od kadru i napisów – ten sam los (LCG od początku)
+		_fx_layout = _layout
+		_parts.clear()
+		_links.clear()
+		_rs = 11
+		_build_fx()
 
 
 ## Wejście z wybuchu 2 Wielkiego Strzału: karta pojawia się na miejscu, z wybuchu (bez spadania z boku).
@@ -248,9 +306,9 @@ func card_quad_canvas() -> PackedVector2Array:
 
 ## Punkt płótna ramy (u, v ∈ 0…1) w układzie kadru (środek wnętrza = 0) – dwuliniowo na PANEL_QUAD.
 func _qp(u: float, v: float) -> Vector2:
-	var top := PANEL_QUAD[0].lerp(PANEL_QUAD[1], u)
-	var bot := PANEL_QUAD[3].lerp(PANEL_QUAD[2], u)
-	return top.lerp(bot, v) - CARD_OFF
+	var top := _quad[0].lerp(_quad[1], u)
+	var bot := _quad[3].lerp(_quad[2], u)
+	return top.lerp(bot, v) - _card_off
 
 
 ## Tekstura rozpięta na fragmencie płótna `r` (UV płótna) siatką PANEL_GRID × PANEL_GRID.
@@ -283,8 +341,8 @@ func _half_size() -> Vector2:
 ## Przekształcenie kadru w spoczynku (lokalnie): środek, przechył, perspektywa.
 func _rest_xf() -> Transform2D:
 	if _panel_tex == null:
-		return Transform2D(0.0, center() + CARD_OFF)
-	return Transform2D(deg_to_rad(PANEL_ROT), Vector2.ONE, PANEL_SKEW, center() + CARD_OFF)
+		return Transform2D(0.0, center() + _card_off)
+	return Transform2D(deg_to_rad(PANEL_ROT), Vector2.ONE, PANEL_SKEW, center() + _card_off)
 
 
 func leave() -> void:
@@ -444,7 +502,7 @@ func _card_state(t: float) -> Dictionary:
 	if t < T_FALL or (_blast and t < T_BREAK):
 		return {}
 	var c := center()
-	var home := c + CARD_OFF
+	var home := c + _card_off
 	if t < T_LAND:
 		var u := _seg(t, T_FALL, T_LAND)
 		var e := u * (2.0 - u) * 0.45 + u * 0.55
@@ -611,8 +669,8 @@ func _place_title() -> void:
 	var u := _seg(t, T_TITLE - 0.11, T_TITLE)
 	var s0 := 2.7 - 1.7 * _icub(u)
 	var sp := _spring(t - T_TITLE, 3.0, 10.0)
-	_title.position = center() + BIG_OFF
-	_title.rotation_degrees = TITLE_ROT
+	_title.position = center() + _big_off
+	_title.rotation_degrees = _trot
 	_title.scale = Vector2(s0 * (1.0 + 0.07 * sp), s0 * (1.0 - 0.11 * sp)) * _ex()
 	# przed uderzeniem: ciemna sylwetka pędząca w kamerę; w chwili uderzenia krótki błysk kości
 	if t < T_TITLE:
@@ -623,7 +681,7 @@ func _place_title() -> void:
 		_title.modulate.a = 1.0
 		_title_mat.set_shader_parameter(&"flash_color", Pal.BONE)
 		_title_mat.set_shader_parameter(&"amount", 0.9 * (1.0 - _seg(t, T_TITLE, T_TITLE + 0.07)))
-	var sz := _part_size(_lk("title_face"))
+	var sz := _big_w.size if _big_w != null else _part_size(_lk("title_face"))
 	var su := _seg(fposmod(t - SWEEP_AT, SWEEP_EVERY), 0.0, SWEEP_S) if t >= SWEEP_AT else 0.0
 	var span := sz.x * 0.5 + sz.y * 0.45 * 0.5 + sz.x * 0.12
 	_sweep_mat.set_shader_parameter(&"sweep_x", lerpf(-span, span, su))
@@ -633,11 +691,26 @@ func _place_title() -> void:
 
 
 func _draw_title(ci: CanvasItem) -> void:
-	_put(ci, _lk("title_big"), Vector2.ZERO)
+	_word(ci, "title_big", Vector2.ZERO, Vector2.ONE, Color.WHITE)
 
 
 func _draw_face(ci: CanvasItem) -> void:
-	_put(ci, _lk("title_face"), Vector2.ZERO, Vector2.ONE, 0.0, Pal.BONE)
+	_word(ci, "title_face", Vector2.ZERO, Vector2.ONE, Pal.BONE)
+
+
+## Napis: część v6 `key` (title_big / title_small / title_echo / title_face) albo słowo z atlasu Grenze (TrialTitle) –
+## echo i `sil` (smuga – warstwa z shaderem sylwetki) = warstwa back, lico = warstwa face; zaczep w `at`, skala `sc`.
+func _word(ci: CanvasItem, key: String, at: Vector2, sc: Vector2, mod: Color, sil := false) -> void:
+	var w := _small_w if key == "title_small" else _big_w
+	if w == null:
+		_put(ci, _lk(key), at, sc, _trot, mod)
+		return
+	var ly: Array = [0, 1, 2]
+	if key == "title_echo" or sil:
+		ly = [0]
+	elif key == "title_face":
+		ly = [2]
+	w.draw(ci, at, sc, mod, ly)
 
 
 ## Echo konturu po uderzeniu „PRÓBY” (biała maska w barwie krwi).
@@ -651,7 +724,7 @@ func _draw_echo(ci: CanvasItem) -> void:
 	for k: float in [0.0, 0.5]:
 		var vv := clampf(v * 1.4 - k * 0.4, 0.0, 1.0)
 		var s0 := 1.0 + 0.32 * _ocub(vv)
-		_put(ci, _lk("title_echo"), center() + BIG_OFF, Vector2(s0, s0), TITLE_ROT, Color(Pal.BLOOD, 0.55 * (1.0 - vv)))
+		_word(ci, "title_echo", center() + _big_off, Vector2(s0, s0), Color(Pal.BLOOD, 0.55 * (1.0 - vv)))
 
 
 ## Przesunięcie startowe „OSTATECZNEJ” (px): wjazd z lewej; z wybuchu – na miejscu (tylko rozciągnięcie i smuga).
@@ -668,8 +741,8 @@ func _draw_small_ghosts(ci: CanvasItem) -> void:
 	for k in range(3, 0, -1):
 		var uk := _oquint(_seg(t - 0.014 * k, T_TITLE + 0.04, T_TITLE + 0.2))
 		if uk > 0.0 and uk < 0.98:
-			var p := center() + SMALL_OFF + Vector2(_small_slide() * (1.0 - uk), 0)
-			_put(ci, _lk("title_small"), p, Vector2(ex, ex), TITLE_ROT, Color(Pal.BLOOD, 0.35 - 0.08 * k))
+			var p := center() + _small_off + Vector2(_small_slide() * (1.0 - uk), 0)
+			_word(ci, "title_small", p, Vector2(ex, ex), Color(Pal.BLOOD, 0.35 - 0.08 * k), true)
 
 
 # --- warstwy ---
@@ -704,15 +777,15 @@ func _draw_back(ci: CanvasItem) -> void:
 		_draw_static(ci, c)
 		return
 	var t := _tt()
-	var cc := c + CARD_OFF
+	var cc := c + _card_off
 	_smoke(ci, c, Vector2(1120, 760), Color(Pal.SCAB_DEEP, 0.85 * dk), Vector2(40, -26))
 	_smoke(ci, c + Vector2(0, 50), Vector2(960, 600), Color(Pal.VOID_DEEP, 0.7 * dk), Vector2(-30, -12))
 	if _panel_tex != null:  # czerwony dym pod napisem (v7)
 		var sk := dk * _seg(t, T_BREAK, T_BREAK + 0.3) * _live()
-		_glow(ci, c + BIG_OFF + Vector2(0, 20), Vector2(620, 220), Color(Pal.SCAB, 0.7 * sk))
-		_smoke(ci, c + BIG_OFF + Vector2(0, 30), Vector2(1000, 380), Color(Pal.BLOOD, 0.95 * sk), Vector2(-36, -10))
-		_smoke(ci, c + BIG_OFF + Vector2(-60, 80), Vector2(820, 280), Color(Pal.BLOOD, 0.8 * sk), Vector2(28, -8))
-		_smoke(ci, c + SMALL_OFF + Vector2(80, 0), Vector2(760, 260), Color(Pal.SCAB, 0.8 * sk), Vector2(-20, -14))
+		_glow(ci, c + _big_off + Vector2(0, 20), Vector2(620, 220), Color(Pal.SCAB, 0.7 * sk))
+		_smoke(ci, c + _big_off + Vector2(0, 30), Vector2(1000, 380), Color(Pal.BLOOD, 0.95 * sk), Vector2(-36, -10))
+		_smoke(ci, c + _big_off + Vector2(-60, 80), Vector2(820, 280), Color(Pal.BLOOD, 0.8 * sk), Vector2(28, -8))
+		_smoke(ci, c + _small_off + Vector2(80, 0), Vector2(760, 260), Color(Pal.SCAB, 0.8 * sk), Vector2(-20, -14))
 	var k1 := 0.55 * (_seg(t, 0.08, 0.2) - _seg(t, 0.42, 0.52))
 	_speed_lines(ci, cc, t, 46, Vector2(330, 900), Color(Pal.BONE_SHADE, k1), 1, Vector2(1, 3))
 	var k2 := 0.8 * (_seg(t, T_BREAK, T_BREAK + 0.02) - _seg(t, T_BREAK + 0.12, T_BREAK + 0.3))
@@ -784,7 +857,7 @@ func _draw_light(ci: CanvasItem, cc: Vector2, t: float, k: float) -> void:
 		var ex := LIGHT_LEN.x + (LIGHT_LEN.y - LIGHT_LEN.x) * r * r
 		if sin(a) > 0.0:
 			ex *= lerpf(1.0, LIGHT_DOWN, sin(a))
-		var ln := (1.0 / sqrt(pow(cos(a) / 340.0, 2.0) + pow(sin(a) / 205.0, 2.0)) + ex) * k
+		var ln := (_frame_k / sqrt(pow(cos(a) / 340.0, 2.0) + pow(sin(a) / 205.0, 2.0)) + ex) * k
 		var w := lerpf(0.012, 0.075, pow(_hf(i * 7 + 3), 2.0))
 		var fl := 0.7 + 0.3 * sin(t * (2.0 + 4.0 * _hf(i * 7 + 4)) + float(i))
 		var hot := i % 5 == 0
@@ -823,7 +896,7 @@ func _draw_glow_back(ci: CanvasItem) -> void:
 	if not _anim():
 		return
 	var t := _tt()
-	var cc := center() + CARD_OFF
+	var cc := center() + _card_off
 	var rk := _rays_k(t)
 	if rk > 0.0:
 		_glow(ci, cc, Vector2(260, 260) * rk, Color(Pal.BLOOD, 0.35 + 0.1 * sin(t * 4.2)))
@@ -846,9 +919,9 @@ func _draw_cracks(ci: CanvasItem) -> void:
 	if g > 0.0 and a > 0.0:
 		var s0 := 0.15 + 0.85 * g
 		_put(ci, "fx_crack_%d" % _crack, c + CRACK_OFF, Vector2(s0, s0), 0.0, Color(Color.WHITE, a))
-	var cc := c + CARD_OFF
+	var cc := c + _card_off
 	var rings := [[T_LAND, Pal.FLESH_DARK, 150.0, 460.0, 22.0, cc, 1.0], [T_BREAK, Pal.BLOOD, 160.0, 620.0, 34.0, cc, 1.0],
-			[T_TITLE, Pal.SCAB, 120.0, 520.0, 18.0, c + BIG_OFF, 0.45]]
+			[T_TITLE, Pal.SCAB, 120.0, 520.0, 18.0, c + _big_off, 0.45]]
 	for r: Array in rings:
 		if _blast and float(r[0]) == T_LAND:
 			continue  # z wybuchu – bez fali wbicia karty
@@ -880,8 +953,8 @@ func _draw_glow_cracks(ci: CanvasItem) -> void:
 		_put(ci, "fx_crack_glow_%d" % _crack, c + CRACK_OFF, Vector2(s0, s0), 0.0, Color(Pal.BLOOD, a))
 	var ex := _ex()
 	if t >= T_TITLE and ex > 0.0:
-		var sz := _part_size(_lk("title_big"))
-		_glow(ci, c + BIG_OFF, sz * Vector2(0.55, 0.4) * ex, Color(Pal.BLOOD, 0.35 * _live()))
+		var sz := _big_w.size if _big_w != null else _part_size(_lk("title_big"))
+		_glow(ci, c + _big_off, sz * Vector2(0.55, 0.4) * ex, Color(Pal.BLOOD, 0.35 * _live()))
 
 
 ## „OSTATECZNA”, krople z liter, tabliczka ze strzałkami, cząstki.
@@ -896,13 +969,16 @@ func _draw_front(ci: CanvasItem) -> void:
 	var ex := _ex()
 	if t >= T_TITLE and ex > 0.0:
 		var us := _oquint(_seg(t, T_TITLE + 0.04, T_TITLE + 0.2))
-		var p := c + SMALL_OFF + Vector2(_small_slide() * (1.0 - us), 0)
+		var p := c + _small_off + Vector2(_small_slide() * (1.0 - us), 0)
 		var sc := Vector2(ex * (1.0 + 0.25 * (1.0 - us)), ex * (1.0 - 0.15 * (1.0 - us)))
-		_put(ci, _lk("title_small"), p, sc, TITLE_ROT, Color(Color.WHITE, us))
+		_word(ci, "title_small", p, sc, Color(Color.WHITE, us))
 		if t > T_TITLE + 0.3 and _out_t < 0.0:
 			for d: Vector3 in DRIPS:
 				var uu := fposmod((t - T_TITLE - 0.3) / d.z + d.y, 1.0)
-				_drip(ci, c + BIG_OFF + Vector2(d.x, 62.0 + d.x * 0.087), uu)
+				var dp := c + _big_off + Vector2(d.x, 62.0 + d.x * 0.087)
+				if _big_w != null:  # pod literą na linii bazowej (łuk / przekątna)
+					dp = c + _big_off + _big_w.base_at(d.x * _big_w.size.x / 594.0) + Vector2(0, 4)
+				_drip(ci, dp, uu)
 	_draw_particles(ci, t, false)
 
 
@@ -916,7 +992,7 @@ func _draw_glow_front(ci: CanvasItem) -> void:
 	if t >= T_BREAK:
 		var k := 0.45 * (1.0 - _seg(t, T_BREAK + 0.034, T_BREAK + 0.134))
 		if k > 0.0:
-			_glow(ci, c + CARD_OFF, Vector2(340, 340), Color(Pal.BONE, k))
+			_glow(ci, c + _card_off, Vector2(340, 340), Color(Pal.BONE, k))
 	if _out_t >= 0.28:  # zapadnięcie w punkt
 		_glow(ci, c, Vector2(340, 340), Color(Pal.BONE_SHADE, 0.25 * (1.0 - _xs(0.28, 0.42))))
 
@@ -969,12 +1045,12 @@ func _draw_static(ci: CanvasItem, c: Vector2) -> void:
 		a *= 1.0 - clampf(_out_t / ReelBonusTime.RM_BANNER_S, 0.0, 1.0)
 	if _panel_tex != null and _tex.get(_lk("title_big")) != null:  # v7: kadr, światło i napis w spoczynku
 		ci.modulate.a = a
-		_draw_light(ci, c + CARD_OFF, T_LOOP + 0.5, 1.0)
+		_draw_light(ci, c + _card_off, T_LOOP + 0.5, 1.0)
 		ci.draw_set_transform_matrix(_rest_xf())
 		_draw_panel(ci)
 		ci.draw_set_transform_matrix(Transform2D.IDENTITY)
-		_put(ci, _lk("title_small"), c + SMALL_OFF, Vector2.ONE, TITLE_ROT)
-		_put(ci, _lk("title_big"), c + BIG_OFF, Vector2.ONE, TITLE_ROT)
+		_word(ci, "title_small", c + _small_off, Vector2.ONE, Color.WHITE)
+		_word(ci, "title_big", c + _big_off, Vector2.ONE, Color.WHITE)
 	elif _tex.get(_lk("static")) != null:
 		_put(ci, _lk("static"), c, Vector2.ONE, 0.0, Color(Color.WHITE, a))
 	else:
@@ -986,8 +1062,8 @@ func _draw_fallback(ci: CanvasItem, c: Vector2, alpha := -1.0) -> void:
 	if _font == null:
 		return
 	var a := alpha if alpha >= 0.0 else clampf(_t / 0.3, 0.0, 1.0) * (1.0 - _xs(0.0, 0.3))
-	_text(ci, c + SMALL_OFF, tr("HUD_REEL_BONUS_BANNER_SMALL"), FB_SMALL, Color(Pal.BONE_SHADE, a))
-	_text(ci, c + BIG_OFF, tr("HUD_REEL_BONUS_BANNER_BIG"), FB_BIG, Color(Pal.BONE, a))
+	_text(ci, c + _small_off, tr("HUD_REEL_BONUS_BANNER_SMALL"), FB_SMALL, Color(Pal.BONE_SHADE, a))
+	_text(ci, c + _big_off, tr("HUD_REEL_BONUS_BANNER_BIG"), FB_BIG, Color(Pal.BONE, a))
 
 
 func _text(ci: CanvasItem, at: Vector2, txt: String, fs: int, col: Color) -> void:
@@ -1000,14 +1076,14 @@ func _text(ci: CanvasItem, at: Vector2, txt: String, fs: int, col: Color) -> voi
 # --- cząstki (zapis analityczny: p = p0 + v·t + ½·g·t², gaśnięcie od 55 % życia) ---
 
 func _build_fx() -> void:
-	var land := CARD_OFF + Vector2(0, 165)
+	var land := _card_off + Vector2(0, 165)
 	_burst(T_LAND, land, 26, &"p_chip", Pal.FLESH_DARK, [520.0, 0.7, 4.0, 1200.0, 190, 350, 0.0, 100.0])
 	_burst(T_LAND, land, 30, &"p_ash", Pal.ASH_LIGHT, [300.0, 1.0, 3.0, 120.0, 200, 340, 2.5, 110.0])
-	_burst(T_BREAK, CARD_OFF, 70, &"p_ember", Pal.BONE, [900.0, 1.1, 2.6, 300.0, 0, 360, 1.8, 60.0])
-	_burst(T_BREAK, CARD_OFF, 46, &"p_drop", Pal.BONE, [1000.0, 1.0, 4.5, 1600.0, 0, 360, 0.6, 50.0])
-	var under := BIG_OFF + Vector2(0, 40)
+	_burst(T_BREAK, _card_off, 70, &"p_ember", Pal.BONE, [900.0, 1.1, 2.6, 300.0, 0, 360, 1.8, 60.0])
+	_burst(T_BREAK, _card_off, 46, &"p_drop", Pal.BONE, [1000.0, 1.0, 4.5, 1600.0, 0, 360, 0.6, 50.0])
+	var under := _big_off + Vector2(0, 40)
 	_burst(T_TITLE, under, 24, &"p_ash", Pal.FLESH_DARK, [420.0, 0.9, 3.5, 150.0, 190, 350, 2.0, 200.0])
-	_burst(T_TITLE, BIG_OFF, 24, &"p_drop", Pal.BONE, [700.0, 0.9, 3.5, 1500.0, 200, 340, 0.8, 180.0])
+	_burst(T_TITLE, _big_off, 24, &"p_drop", Pal.BONE, [700.0, 0.9, 3.5, 1500.0, 200, 340, 0.8, 180.0])
 	# pętla: żar unosi się spod napisu (~18/s), popiół opada nad kartą (~9/s) – okresowo, bez końca
 	for i in 36:
 		var life := _rf(1.2, 2.0)
@@ -1020,7 +1096,7 @@ func _build_fx() -> void:
 		var life := _rf(1.0, 1.8)
 		var ang := _rf(0.0, TAU)
 		_parts.append({"t0": _rf(0.85, 2.85), "per": life + _rf(0.1, 0.5),
-				"p": CARD_OFF + Vector2(cos(ang) * _rf(260, 420), sin(ang) * _rf(150, 260)),
+				"p": _card_off + Vector2(cos(ang) * _rf(260, 420), sin(ang) * _rf(150, 260)),
 				"v": Vector2(_rf(-30, 30), _rf(-170, -80)), "life": life, "key": &"p_ember",
 				"col": Pal.BONE if i % 4 == 0 else Pal.ALARM, "size": _rf(2.6, 4.6), "g": -20.0, "drag": 0.0,
 				"rot": 0.0, "vr": 0.0})
@@ -1031,12 +1107,12 @@ func _build_fx() -> void:
 				"size": _rf(2.0, 3.5), "g": 8.0, "drag": 0.0, "rot": _rf(0, 6), "vr": _rf(-3, 3)})
 	# ogniwa (link_a / link_b naprzemiennie) i odłamki po pęknięciu łańcuchów (względem C)
 	for d: Vector2 in [Vector2(1, 1), Vector2(-1, 1)]:
-		var p0 := CARD_OFF - CHAIN_END * d
-		var p1 := CARD_OFF + CHAIN_END * d
+		var p0 := _card_off - CHAIN_END * d
+		var p1 := _card_off + CHAIN_END * d
 		var n := int((p1 - p0).length() / LINK_STEP)
 		for i in n + 3:
-			var p := p0.lerp(p1, float(i) / n) if i < n else CARD_OFF + Vector2(_rf(-60, 60), _rf(-80, 80))
-			var dd := p - CARD_OFF
+			var p := p0.lerp(p1, float(i) / n) if i < n else _card_off + Vector2(_rf(-60, 60), _rf(-80, 80))
+			var dd := p - _card_off
 			var v := dd / (dd.length() + 1.0) * _rf(500, 1100) + Vector2(_rf(-80, 80), -_rf(150, 400))
 			var key := ("link_a" if i % 2 == 0 else "link_b") if i < n else "shard_%d" % (i % 4)
 			_links.append({"p": p, "v": v, "key": key, "r0": rad_to_deg((p1 - p0).angle()), "vr": _rf(-900, 900)})

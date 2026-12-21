@@ -1,5 +1,6 @@
-# TabBackdrop – wspólne tło zakładek pola gry (MASZYNY / Warsztat, SKLEP, ALEMBIK, WKRÓTCE; 17.12.2026, uwaga autora:
-# „malowane w palecie jak główny ekran – tło takie, a przedmioty przed nim jakoś inaczej”).
+# TabBackdrop – wspólne tło zakładek pola gry (MASZYNY / Warsztat, ALEMBIK, WKRÓTCE; SKLEP od 21.12.2026 ma własne
+# tło `shop_bg`; 17.12.2026, uwaga autora: „malowane w palecie jak główny ekran – tło takie, a przedmioty przed nim
+# jakoś inaczej”).
 #
 # DWA PLANY
 # 1. Tło-pomieszczenie (cofnięte w głąb): ta sama ilustracja co Piwnica (`cellar_floor_v4` – łuki, chorągwie,
@@ -14,7 +15,7 @@
 #    „stoi na scenie”, odcięty od tła.
 #
 # API (dla ekranów zakładek)
-#   var bd := TabBackdrop.make(&"workshop")       # albo TabBackdrop.new() + variant = &"shop" przed add_child
+#   var bd := TabBackdrop.make(&"workshop")       # albo TabBackdrop.new() + variant = &"soon" przed add_child
 #   add_child(bd)                                 # wypełnia rodzica (PRESET_FULL_RECT) – rodzic = pole gry
 #   bd.add_prop(item, at, opts) -> TabBackdrop.Prop   # posadź przedmiot na warstwie Props (nad tłem)
 #   TabBackdrop.make_prop(item, opts) -> Prop     # sam przedmiot w stylu pierwszego planu (np. do kontenera)
@@ -53,15 +54,6 @@ const VARIANTS := {
 		"lights": [
 			{"tex": Vector2(680, 262), "r": 300.0, "c": &"BLOOD", "a": 0.55},
 			{"rel": Vector2(0.5, 1.05), "r": 620.0, "c": &"SCAB", "a": 0.35},
-		],
-	},
-	&"shop": {
-		"focus": Vector2(1300, 280), "zoom": 1.5, "blur": 1.3, "darken": 0.2, "desat": 0.15,
-		"tint": &"SCAB", "tint_amt": 0.2, "vig": 0.75, "fog": 0.5, "rim": &"BONE_SHADE",
-		"lights": [
-			{"tex": Vector2(1255, 165), "r": 340.0, "c": &"BLOOD", "a": 0.6},
-			{"tex": Vector2(1385, 255), "r": 240.0, "c": &"BLOOD", "a": 0.5},
-			{"rel": Vector2(0.5, 0.0), "r": 520.0, "c": &"FLESH_DARK", "a": 0.25},
 		],
 	},
 	&"alembic": {  # Alembik – bordowy żar kotłów z dołu, gęsta mgła, ciemny łuk (zieleń tylko łaska – tu bez niej)

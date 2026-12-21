@@ -7,7 +7,7 @@
 # uderzenie o zapadkę z przeskokiem), rozmycie ruchu (kopie taśmy uśrednione w czasie „migawki”), krzywizna bębna
 # (schodkowe przyciemnienie góry i dołu), błysk kolumny przy zatrzymaniu. Spoczynek: pętle `idle_<sym>` animatora
 # (każde pole w innym miejscu pętli), dopóki SpriteFrames się nie wczyta – statyczne `reel_sym_<sym>`; wild (bez
-# taśmy) – pieczęć z pulsem glifów (ReelWildFx), przemiana na wygranej linii w ReelWinFx.
+# taśmy) – oko z rzadkim mrugnięciem (ReelWildFx), akcent źrenicy na wygranej linii w ReelWinFx.
 #
 # Pokaz wygranej (ReelPlay – oś czasu z payloadu): po kolei dla każdego wpisu `wins` taśmy `win_<sym>` (tier ≥ 2:
 # `win_<sym>_big`) na polach z `cells` (statyczny symbol schowany), `_over` nad wszystkimi polami, pozostałe pola
@@ -624,7 +624,7 @@ func _draw_rest_cell(tape: Control, i: int) -> void:
 		var ph := (_t - float(mo[1]["t0"])) / FALLBACK_PULSE_S
 		scale += 0.15 * roundf(maxf(0.0, sin(TAU * ph)) * 5.0) / 5.0
 	var idle := _idle_frame(id, i) if mode == &"none" else null
-	if idle == null and mode == &"none" and ReelWildFx.is_wild(id):  # wild: pieczęć z pulsem glifów (bez taśmy idle)
+	if idle == null and mode == &"none" and ReelWildFx.is_wild(id):  # wild: oko z rzadkim mrugnięciem (bez taśmy idle)
 		ReelWildFx.draw_idle(tape, mid, _idle_t, i)
 		return
 	if idle != null:

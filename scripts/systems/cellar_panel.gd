@@ -29,7 +29,7 @@ static func build_json() -> Dictionary:
 		"slots_free": maxi(0, Run.slots_total - Run.slots_used), "can_build": n, "alert": n > 0}
 
 
-## SCHEMATICS: nowe = schematy dostepne do kupienia na Stole (state available, niekupione, tier II+);
+## SCHEMATICS: nowe = schematy ze stanem available (cel spelniony, niezdobyte, tier II+; zakupu nie ma od 21.12.2026);
 ## latest = ostatni, ktory doszedl do celu (kolejnosc schematic_goal_met) albo ostatni dostepny.
 static func schematics_json() -> Dictionary:
 	var sch := Run.schematics
@@ -50,8 +50,7 @@ static func schematics_json() -> Dictionary:
 	if latest != null:
 		var md := DB.machine(latest.machine_id) as MachineDef
 		lj = {"id": String(latest.id), "machine": String(latest.machine_id), "family": String(latest.family),
-			"tier": latest.tier, "name_key": md.name_key if md != null else "",
-			"can_buy": bool(sch.can_buy(latest.id)["ok"])}
+			"tier": latest.tier, "name_key": md.name_key if md != null else ""}
 	return {"new_count": ready.size(), "latest": lj, "alert": not ready.is_empty()}
 
 

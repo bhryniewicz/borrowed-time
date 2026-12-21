@@ -1,5 +1,5 @@
 {
-  "_note": "M12 · kamień §5–7 · mechaniki/ustawienia_i_zapis.md §5. Mapa dźwięków dla Audio (scripts/main/audio.gd – węzeł tworzony przez main.gd, nie autoload). sounds: id → {file, bus (Master/Music/SFX/Voice), volume_db, pitch_var (±, własny RNG audio – nie strumień gry), status ok/placeholder/missing}; plik nieistniejący = cisza bez błędu. music: pętle per ekran (screen_music: id ekranu ze screen_changed → pętla; brak wpisu = muzyka bez zmian). triggers: zdarzenie EventBus → dźwięk: \"id\" | {sound, where} | {template: \"machine_{def}_work\"} | {by: pole, map: {wartość: id}, default?, where?} | [lista – grają wszystkie pasujące]. Pliki dźwięków robi Animator (Q-216, docs/grafika/dzwiek.md); id i triggery – Mechanik. Głośności ROBOCZE. loop_triggers (Q-226): id petli -> {start: [zdarzenia], stop: [zdarzenia], recheck: [zdarzenia – gra, gdy warunek while spelniony i (stop_on_pause) brak pauzy, inaczej stop], while: warunek stanu (alarm = Run.is_alive i Hourglass.alarm), stop_on_pause} – kazda petla ma osobny AudioStreamPlayer poza pula. · Z18 (14.11.2026): dźwięki czyste (bez bitcrusha/8-bit, miękkie obwiednie – art/audio/gen_sfx.py), szyna Clock (tykanie, suwak „Zegar”), clock.tick_last_s – tykanie tylko w ostatnich 30 s, ui_lock – zamek tabliczki (PlaqueButton), krótsze i cichsze dźwięki końca rozgrywki.",
+  "_note": "M12 · kamień §5–7 · mechaniki/ustawienia_i_zapis.md §5. Mapa dźwięków dla Audio (scripts/main/audio.gd – węzeł tworzony przez main.gd, nie autoload). sounds: id → {file, bus (Master/Music/SFX/Voice), volume_db, pitch_var (±, własny RNG audio – nie strumień gry), status ok/placeholder/missing}; plik nieistniejący = cisza bez błędu. music: pętle per ekran (screen_music: id ekranu ze screen_changed → pętla; brak wpisu = muzyka bez zmian). triggers: zdarzenie EventBus → dźwięk: \"id\" | {sound, where} | {template: \"machine_{def}_work\"} | {by: pole, map: {wartość: id}, default?, where?} | [lista – grają wszystkie pasujące]. Pliki dźwięków robi Animator (Q-216, docs/grafika/dzwiek.md); id i triggery – Mechanik. Głośności ROBOCZE. loop_triggers (Q-226): id petli -> {start: [zdarzenia], stop: [zdarzenia], recheck: [zdarzenia – gra, gdy warunek while spelniony i (stop_on_pause) brak pauzy, inaczej stop], while: warunek stanu (alarm = Run.is_alive i Hourglass.alarm), stop_on_pause} – kazda petla ma osobny AudioStreamPlayer poza pula. · Z18 (14.11.2026): dźwięki czyste (bez bitcrusha/8-bit, miękkie obwiednie – art/audio/gen_sfx.py), szyna Clock (tykanie, suwak „Zegar”), clock.tick_last_s – tykanie tylko w ostatnich 30 s, ui_lock – zamek tabliczki (PlaqueButton), krótsze i cichsze dźwięki końca rozgrywki. · 21.12.2026: dźwięki pikselowe wyrzucone (status missing, pliki w assets/sfx/_nieuzywane/, demon_blip_* usunięte), nowe „kasynowe” w mrocznej tonacji w assets/sfx/v2/ (tools/audio/gen_sfx.py), muzyka rozgrywki: cellar_loop → game_loop_a.ogg (tools/audio/gen_music.py).",
   "buses": [
     "Master",
     "Music",
@@ -9,32 +9,36 @@
   ],
   "sounds": {
     "tick": {
-      "file": "res://assets/sfx/tick.wav",
+      "file": "res://assets/sfx/v2/tick.wav",
       "bus": "Clock",
       "volume_db": -10,
-      "pitch_var": 0.05,
-      "status": "placeholder"
+      "pitch_var": 0.04,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py)"
     },
     "alarm_enter": {
-      "file": "res://assets/sfx/alarm_enter.wav",
+      "file": "res://assets/sfx/v2/alarm_enter.wav",
       "bus": "SFX",
       "volume_db": -7,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "alarm_loop": {
-      "file": "res://assets/sfx/alarm_loop.wav",
+      "file": "res://assets/sfx/v2/alarm_loop.wav",
       "bus": "SFX",
       "volume_db": -14,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "sand_out": {
-      "file": "res://assets/sfx/sand_out.wav",
+      "file": "res://assets/sfx/v2/sand_out.wav",
       "bus": "SFX",
       "volume_db": -6,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "machine_acid_vat_work": {
       "file": "res://assets/sfx/machine_acid_vat_work.wav",
@@ -44,11 +48,12 @@
       "status": "placeholder"
     },
     "machine_blood_jar_work": {
-      "file": "res://assets/sfx/machine_blood_jar_work.wav",
+      "file": "res://assets/sfx/v2/machine_blood_jar_work.wav",
       "bus": "SFX",
       "volume_db": -8,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "machine_breath_chamber_work": {
       "file": "res://assets/sfx/machine_breath_chamber_work.wav",
@@ -58,11 +63,12 @@
       "status": "placeholder"
     },
     "machine_cage_of_shame_work": {
-      "file": "res://assets/sfx/machine_cage_of_shame_work.wav",
+      "file": "res://assets/sfx/v2/machine_cage_of_shame_work.wav",
       "bus": "SFX",
       "volume_db": -8,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "machine_clock_collar_work": {
       "file": "res://assets/sfx/machine_clock_collar_work.wav",
@@ -72,11 +78,12 @@
       "status": "placeholder"
     },
     "machine_coil_of_fate_work": {
-      "file": "res://assets/sfx/machine_coil_of_fate_work.wav",
+      "file": "res://assets/sfx/v2/machine_coil_of_fate_work.wav",
       "bus": "SFX",
       "volume_db": -8,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "machine_glass_walk_work": {
       "file": "res://assets/sfx/machine_glass_walk_work.wav",
@@ -93,11 +100,12 @@
       "status": "placeholder"
     },
     "machine_iron_maiden_work": {
-      "file": "res://assets/sfx/machine_iron_maiden_work.wav",
+      "file": "res://assets/sfx/v2/machine_iron_maiden_work.wav",
       "bus": "SFX",
       "volume_db": -8,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "machine_key_chest_work": {
       "file": "res://assets/sfx/machine_key_chest_work.wav",
@@ -107,11 +115,12 @@
       "status": "placeholder"
     },
     "machine_needle_chair_work": {
-      "file": "res://assets/sfx/machine_needle_chair_work.wav",
+      "file": "res://assets/sfx/v2/machine_needle_chair_work.wav",
       "bus": "SFX",
       "volume_db": -8,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "machine_sand_cage_work": {
       "file": "res://assets/sfx/machine_sand_cage_work.wav",
@@ -121,18 +130,20 @@
       "status": "placeholder"
     },
     "machine_hit_kill": {
-      "file": "res://assets/sfx/machine_hit_kill.wav",
+      "file": "res://assets/sfx/v2/machine_hit_kill.wav",
       "bus": "SFX",
       "volume_db": -3,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "machine_hit_spare": {
-      "file": "res://assets/sfx/machine_hit_spare.wav",
+      "file": "res://assets/sfx/v2/machine_hit_spare.wav",
       "bus": "SFX",
       "volume_db": -4,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "backfire": {
       "file": "res://assets/sfx/backfire.wav",
@@ -156,60 +167,68 @@
       "status": "placeholder"
     },
     "victim_marked": {
-      "file": "res://assets/sfx/victim_marked.wav",
+      "file": "res://assets/sfx/v2/victim_marked.wav",
       "bus": "SFX",
       "volume_db": -5,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "loot_blood": {
-      "file": "res://assets/sfx/loot_blood.wav",
+      "file": "res://assets/sfx/v2/loot_blood.wav",
       "bus": "SFX",
       "volume_db": -8,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "loot_souls": {
-      "file": "res://assets/sfx/loot_souls.wav",
+      "file": "res://assets/sfx/v2/loot_souls.wav",
       "bus": "SFX",
       "volume_db": -8,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "streak_up": {
-      "file": "res://assets/sfx/streak_up.wav",
+      "file": "res://assets/sfx/v2/streak_up.wav",
       "bus": "SFX",
       "volume_db": -6,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "build": {
-      "file": "res://assets/sfx/build.wav",
+      "file": "res://assets/sfx/v2/build.wav",
       "bus": "SFX",
       "volume_db": -4,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "dismantle": {
-      "file": "res://assets/sfx/dismantle.wav",
+      "file": "res://assets/sfx/v2/dismantle.wav",
       "bus": "SFX",
       "volume_db": -4,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "schematic_buy": {
-      "file": "res://assets/sfx/schematic_buy.wav",
+      "file": "res://assets/sfx/v2/schematic.wav",
       "bus": "SFX",
-      "volume_db": -5,
-      "pitch_var": 0.05,
-      "status": "placeholder"
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – zdobycie schematu – kulminacja 0,30 s"
     },
     "offer_show": {
-      "file": "res://assets/sfx/offer_show.wav",
+      "file": "res://assets/sfx/v2/offer_show.wav",
       "bus": "SFX",
       "volume_db": -5,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "envelope_buy": {
       "file": "res://assets/sfx/envelope_buy.wav",
@@ -233,39 +252,44 @@
       "status": "placeholder"
     },
     "card_r4": {
-      "file": "res://assets/sfx/card_r4.wav",
+      "file": "res://assets/sfx/v2/card_r4.wav",
       "bus": "SFX",
       "volume_db": -4,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "card_r5": {
-      "file": "res://assets/sfx/card_r5.wav",
+      "file": "res://assets/sfx/v2/card_r5.wav",
       "bus": "SFX",
       "volume_db": -3,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "card_r6": {
-      "file": "res://assets/sfx/card_r6.wav",
+      "file": "res://assets/sfx/v2/card_r6.wav",
       "bus": "SFX",
       "volume_db": -2,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "card_r7": {
-      "file": "res://assets/sfx/card_r7.wav",
+      "file": "res://assets/sfx/v2/card_r7.wav",
       "bus": "SFX",
       "volume_db": -1,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "card_bad": {
-      "file": "res://assets/sfx/card_bad.wav",
+      "file": "res://assets/sfx/v2/card_bad.wav",
       "bus": "SFX",
       "volume_db": -3,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "card_burn": {
       "file": "res://assets/sfx/card_burn.wav",
@@ -282,25 +306,28 @@
       "status": "placeholder"
     },
     "counter_buy": {
-      "file": "res://assets/sfx/counter_buy.wav",
+      "file": "res://assets/sfx/v2/shop_buy.wav",
       "bus": "SFX",
-      "volume_db": -5,
-      "pitch_var": 0.05,
-      "status": "placeholder"
+      "volume_db": -7,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – kupno w sklepie; też uderzenie tabliczek automatu (ReelShout/ReelBonusPlaque SND_HIT)"
     },
     "crystal_insert": {
-      "file": "res://assets/sfx/crystal_insert.wav",
+      "file": "res://assets/sfx/v2/crystal_insert.wav",
       "bus": "SFX",
       "volume_db": -4,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "trophy_drop": {
-      "file": "res://assets/sfx/trophy_drop.wav",
+      "file": "res://assets/sfx/v2/trophy_drop.wav",
       "bus": "SFX",
       "volume_db": -5,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "trophy_burn": {
       "file": "res://assets/sfx/trophy_burn.wav",
@@ -310,39 +337,44 @@
       "status": "placeholder"
     },
     "hook_hang": {
-      "file": "res://assets/sfx/hook_hang.wav",
+      "file": "res://assets/sfx/v2/hook_hang.wav",
       "bus": "SFX",
       "volume_db": -5,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "choir_income": {
-      "file": "res://assets/sfx/choir_income.wav",
+      "file": "res://assets/sfx/v2/choir_income.wav",
       "bus": "SFX",
       "volume_db": -10,
       "pitch_var": 0.03,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "alembic_ready": {
-      "file": "res://assets/sfx/alembic_ready.wav",
+      "file": "res://assets/sfx/v2/ui_confirm.wav",
       "bus": "SFX",
-      "volume_db": -5,
-      "pitch_var": 0.05,
-      "status": "placeholder"
+      "volume_db": -8,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py)"
     },
     "helper_recruit": {
-      "file": "res://assets/sfx/helper_recruit.wav",
+      "file": "res://assets/sfx/v2/ui_confirm.wav",
       "bus": "SFX",
-      "volume_db": -4,
-      "pitch_var": 0.05,
-      "status": "placeholder"
+      "volume_db": -8,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py)"
     },
     "years_up": {
-      "file": "res://assets/sfx/years_up.wav",
+      "file": "res://assets/sfx/v2/years_up.wav",
       "bus": "SFX",
       "volume_db": -6,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "unrest": {
       "file": "res://assets/sfx/unrest.wav",
@@ -352,25 +384,28 @@
       "status": "placeholder"
     },
     "shackle_pick": {
-      "file": "res://assets/sfx/shackle_pick.wav",
+      "file": "res://assets/sfx/v2/chain_clank.wav",
       "bus": "SFX",
-      "volume_db": -3,
-      "pitch_var": 0.05,
-      "status": "placeholder"
+      "volume_db": -8,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py)"
     },
     "demon_scene": {
-      "file": "res://assets/sfx/demon_scene.wav",
+      "file": "res://assets/sfx/v2/doom_hit.wav",
       "bus": "SFX",
-      "volume_db": -6,
-      "pitch_var": 0.05,
-      "status": "placeholder"
+      "volume_db": -4,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – też śmierć (LifeSummaryScreen) i przyzwanie Maszyny"
     },
     "game_won": {
-      "file": "res://assets/sfx/game_won.wav",
+      "file": "res://assets/sfx/v2/game_won.wav",
       "bus": "SFX",
       "volume_db": -5,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "missing",
+      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "scar_carve": {
       "file": "res://assets/sfx/scar_carve.wav",
@@ -387,136 +422,252 @@
       "status": "placeholder"
     },
     "ui_click": {
-      "file": "res://assets/sfx/ui_click.wav",
+      "file": "res://assets/sfx/v2/ui_click.wav",
       "bus": "SFX",
       "volume_db": -8,
-      "pitch_var": 0.03,
-      "status": "placeholder"
+      "pitch_var": 0.04,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py)"
     },
     "ui_hover": {
-      "file": "res://assets/sfx/ui_hover.wav",
+      "file": "res://assets/sfx/v2/ui_hover.wav",
       "bus": "SFX",
-      "volume_db": -14,
-      "pitch_var": 0.03,
-      "status": "placeholder"
+      "volume_db": -16,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py)"
     },
     "ui_back": {
-      "file": "res://assets/sfx/ui_back.wav",
+      "file": "res://assets/sfx/v2/ui_back.wav",
       "bus": "SFX",
       "volume_db": -8,
-      "pitch_var": 0.03,
-      "status": "placeholder"
-    },
-    "demon_blip_low": {
-      "file": "res://assets/sfx/demon_blip_low.wav",
-      "bus": "Voice",
-      "volume_db": -8,
-      "pitch_var": 0.0,
-      "status": "placeholder"
-    },
-    "demon_blip_mid": {
-      "file": "res://assets/sfx/demon_blip_mid.wav",
-      "bus": "Voice",
-      "volume_db": -8,
-      "pitch_var": 0.0,
-      "status": "placeholder"
-    },
-    "demon_blip_high": {
-      "file": "res://assets/sfx/demon_blip_high.wav",
-      "bus": "Voice",
-      "volume_db": -8,
-      "pitch_var": 0.0,
-      "status": "placeholder"
+      "pitch_var": 0.04,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py)"
     },
     "ui_lock": {
-      "file": "res://assets/sfx/ui_lock.wav",
+      "file": "res://assets/sfx/v2/ui_lock.wav",
       "bus": "SFX",
-      "volume_db": -8,
+      "volume_db": -11,
       "pitch_var": 0.03,
-      "status": "placeholder"
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py)"
     },
     "reel_spin": {
-      "file": "res://assets/sfx/reels/reel_spin.wav",
+      "file": "res://assets/sfx/v2/reel_spin.wav",
       "bus": "SFX",
-      "volume_db": -8,
+      "volume_db": -9,
       "pitch_var": 0.0,
-      "status": "placeholder"
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – wajcha 0,2 / dobicie 0,4 / stopy 1,2 1,5 1,8 s pliku"
     },
-    "reel_big_shot": {"file": "res://assets/sfx/reels/reel_big_shot.wav", "bus": "SFX", "volume_db": -4, "pitch_var": 0.0, "status": "placeholder", "note": "WIELKI STRZAŁ (zastępuje reel_big_win w grze): huk w 0,0 s – ReelBigShot gra go w chwili huku napisu"},
-    "reel_bonus_trigger": {"file": "res://assets/sfx/reels/reel_bonus_trigger.wav", "bus": "SFX", "volume_db": -4, "pitch_var": 0.0, "status": "placeholder"},
-    "reel_bonus_morph": {"file": "res://assets/sfx/reels/reel_bonus_morph.wav", "bus": "SFX", "volume_db": -4, "pitch_var": 0.0, "status": "placeholder"},
-    "reel_bonus_morph_back": {"file": "res://assets/sfx/reels/reel_bonus_morph_back.wav", "bus": "SFX", "volume_db": -5, "pitch_var": 0.0, "status": "placeholder"},
-    "reel_bonus_banner": {"file": "res://assets/sfx/reels/reel_bonus_banner.wav", "bus": "SFX", "volume_db": -4, "pitch_var": 0.0, "status": "placeholder"},
-    "reel_bonus_wait_loop": {"file": "res://assets/sfx/reels/reel_bonus_wait_loop.wav", "bus": "SFX", "volume_db": -14, "pitch_var": 0.0, "status": "placeholder", "note": "pętla oczekiwania na spin bonusowy – zapętla ReelBonus (UI, własny odtwarzacz; bez loop_triggers – brak zdarzenia stanu)"},
-    "reel_bonus_spin": {"file": "res://assets/sfx/reels/reel_bonus_spin.wav", "bus": "SFX", "volume_db": -6, "pitch_var": 0.0, "status": "placeholder"},
-    "reel_bonus_win_big_blood": {"file": "res://assets/sfx/reels/reel_bonus_win_big_blood.wav", "bus": "SFX", "volume_db": -4, "pitch_var": 0.0, "status": "placeholder"},
-    "reel_bonus_win_big_souls": {"file": "res://assets/sfx/reels/reel_bonus_win_big_souls.wav", "bus": "SFX", "volume_db": -4, "pitch_var": 0.0, "status": "placeholder"},
-    "reel_bonus_win_big_sand": {"file": "res://assets/sfx/reels/reel_bonus_win_big_sand.wav", "bus": "SFX", "volume_db": -4, "pitch_var": 0.0, "status": "placeholder"},
-    "reel_bonus_win_schematic": {"file": "res://assets/sfx/reels/reel_bonus_win_schematic.wav", "bus": "SFX", "volume_db": -4, "pitch_var": 0.0, "status": "placeholder"},
-    "reel_bonus_win_scar": {"file": "res://assets/sfx/reels/reel_bonus_win_scar.wav", "bus": "SFX", "volume_db": -4, "pitch_var": 0.0, "status": "placeholder"},
-    "reel_bonus_win_jackpot": {"file": "res://assets/sfx/reels/reel_bonus_win_jackpot.wav", "bus": "SFX", "volume_db": -3, "pitch_var": 0.0, "status": "placeholder"},
-    "reel_win_blood": {
-      "file": "res://assets/sfx/reels/reel_win_blood.wav",
+    "reel_big_shot": {
+      "file": "res://assets/sfx/v2/big_shot.wav",
       "bus": "SFX",
-      "volume_db": -6,
+      "volume_db": -1,
       "pitch_var": 0.0,
-      "status": "placeholder"
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – Ostateczna Próba: wybuch 2 w 0,0 s – huk, dzwon, niski chór"
     },
-    "reel_win_soul": {
-      "file": "res://assets/sfx/reels/reel_win_soul.wav",
+    "reel_bonus_trigger": {
+      "file": "res://assets/sfx/v2/bonus_trigger.wav",
       "bus": "SFX",
-      "volume_db": -6,
+      "volume_db": -4,
       "pitch_var": 0.0,
-      "status": "placeholder"
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – Ostateczna Próba: narastanie + tyknięcia 0/0,23/0,47 (3. = wybuch 1), dzwon 0,62"
     },
-    "reel_win_survivor": {
-      "file": "res://assets/sfx/reels/reel_win_soul.wav",
-      "bus": "SFX",
-      "volume_db": -6,
-      "pitch_var": 0.0,
-      "status": "placeholder"
-    },
-    "reel_win_skull": {
-      "file": "res://assets/sfx/reels/reel_win_skull.wav",
-      "bus": "SFX",
-      "volume_db": -6,
-      "pitch_var": 0.0,
-      "status": "placeholder"
-    },
-    "reel_win_key": {
-      "file": "res://assets/sfx/reels/reel_win_key.wav",
-      "bus": "SFX",
-      "volume_db": -6,
-      "pitch_var": 0.0,
-      "status": "placeholder"
-    },
-    "reel_win_crown": {
-      "file": "res://assets/sfx/reels/reel_win_crown.wav",
-      "bus": "SFX",
-      "volume_db": -6,
-      "pitch_var": 0.0,
-      "status": "placeholder"
-    },
-    "reel_win_hourglass": {
-      "file": "res://assets/sfx/reels/reel_win_hourglass.wav",
-      "bus": "SFX",
-      "volume_db": -6,
-      "pitch_var": 0.0,
-      "status": "placeholder"
-    },
-    "reel_win_seal": {
-      "file": "res://assets/sfx/reels/reel_win_seal.wav",
-      "bus": "SFX",
-      "volume_db": -6,
-      "pitch_var": 0.0,
-      "status": "placeholder"
-    },
-    "reel_big_win": {
-      "file": "res://assets/sfx/reels/reel_big_win.wav",
+    "reel_bonus_morph": {
+      "file": "res://assets/sfx/reels/reel_bonus_morph.wav",
       "bus": "SFX",
       "volume_db": -4,
       "pitch_var": 0.0,
       "status": "placeholder"
+    },
+    "reel_bonus_morph_back": {
+      "file": "res://assets/sfx/reels/reel_bonus_morph_back.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.0,
+      "status": "placeholder"
+    },
+    "reel_bonus_banner": {
+      "file": "res://assets/sfx/reels/reel_bonus_banner.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.0,
+      "status": "placeholder"
+    },
+    "reel_bonus_wait_loop": {
+      "file": "res://assets/sfx/reels/reel_bonus_wait_loop.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "pętla oczekiwania na spin bonusowy – zapętla ReelBonus (UI, własny odtwarzacz; bez loop_triggers – brak zdarzenia stanu)"
+    },
+    "reel_bonus_spin": {
+      "file": "res://assets/sfx/v2/reel_bonus_spin.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – stopy 1,2 1,7 2,4 s pliku"
+    },
+    "reel_bonus_win_big_blood": {
+      "file": "res://assets/sfx/reels/reel_bonus_win_big_blood.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.0,
+      "status": "placeholder"
+    },
+    "reel_bonus_win_big_souls": {
+      "file": "res://assets/sfx/reels/reel_bonus_win_big_souls.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.0,
+      "status": "placeholder"
+    },
+    "reel_bonus_win_big_sand": {
+      "file": "res://assets/sfx/reels/reel_bonus_win_big_sand.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.0,
+      "status": "placeholder"
+    },
+    "reel_bonus_win_schematic": {
+      "file": "res://assets/sfx/v2/schematic.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – kulminacja 0,30 s (ReelBonusPrize.SND_PEAK_S)"
+    },
+    "reel_bonus_win_scar": {
+      "file": "res://assets/sfx/reels/reel_bonus_win_scar.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.0,
+      "status": "placeholder"
+    },
+    "reel_bonus_win_jackpot": {
+      "file": "res://assets/sfx/reels/reel_bonus_win_jackpot.wav",
+      "bus": "SFX",
+      "volume_db": -3,
+      "pitch_var": 0.0,
+      "status": "placeholder"
+    },
+    "reel_win_blood": {
+      "file": "res://assets/sfx/v2/win_small.wav",
+      "bus": "SFX",
+      "volume_db": -7,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – 0,2 s ciszy na początku (ReelPlay.SND_PREROLL_S); klasa symbolu 1/2/3 = mała/średnia/duża"
+    },
+    "reel_win_soul": {
+      "file": "res://assets/sfx/v2/win_small.wav",
+      "bus": "SFX",
+      "volume_db": -7,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – 0,2 s ciszy na początku (ReelPlay.SND_PREROLL_S); klasa symbolu 1/2/3 = mała/średnia/duża"
+    },
+    "reel_win_survivor": {
+      "file": "res://assets/sfx/v2/win_big.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – 0,2 s ciszy na początku (ReelPlay.SND_PREROLL_S); klasa symbolu 1/2/3 = mała/średnia/duża"
+    },
+    "reel_win_skull": {
+      "file": "res://assets/sfx/v2/win_medium.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – 0,2 s ciszy na początku (ReelPlay.SND_PREROLL_S); klasa symbolu 1/2/3 = mała/średnia/duża"
+    },
+    "reel_win_key": {
+      "file": "res://assets/sfx/v2/win_medium.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – 0,2 s ciszy na początku (ReelPlay.SND_PREROLL_S); klasa symbolu 1/2/3 = mała/średnia/duża"
+    },
+    "reel_win_crown": {
+      "file": "res://assets/sfx/v2/win_big.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – 0,2 s ciszy na początku (ReelPlay.SND_PREROLL_S); klasa symbolu 1/2/3 = mała/średnia/duża"
+    },
+    "reel_win_hourglass": {
+      "file": "res://assets/sfx/v2/win_big.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – 0,2 s ciszy na początku (ReelPlay.SND_PREROLL_S); klasa symbolu 1/2/3 = mała/średnia/duża"
+    },
+    "reel_win_seal": {
+      "file": "res://assets/sfx/v2/win_big.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – 0,2 s ciszy na początku (ReelPlay.SND_PREROLL_S); klasa symbolu 1/2/3 = mała/średnia/duża"
+    },
+    "reel_big_win": {
+      "file": "res://assets/sfx/v2/win_big.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – 0,2 s ciszy na początku (ReelPlay.SND_PREROLL_S); klasa symbolu 1/2/3 = mała/średnia/duża"
+    },
+    "ui_error": {
+      "file": "res://assets/sfx/v2/ui_error.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – nie stać / zablokowane (sklep, wajcha)"
+    },
+    "alembic_unlock": {
+      "file": "res://assets/sfx/v2/alembic_unlock.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – cauldron_bought: łańcuch pęka, płyta zjeżdża, buchnięcie"
+    },
+    "reel_payout": {
+      "file": "res://assets/sfx/v2/reel_payout.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – faza sumy wygranej (ReelHud cue total)"
+    },
+    "reel_wild": {
+      "file": "res://assets/sfx/v2/wild.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – akcent wilda na linii (ReelHud cue show)"
+    },
+    "reel_bonus_card_hit": {
+      "file": "res://assets/sfx/v2/bonus_card_hit.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – wbicie Karty Wyroku (ReelBonusTime.BANNER_HIT_SND), kulminacja 0,30"
     }
   },
   "music": {
@@ -526,9 +677,10 @@
       "status": "placeholder"
     },
     "cellar_loop": {
-      "file": "res://assets/music/cellar_loop.ogg",
+      "file": "res://assets/music/game_loop_a.ogg",
       "volume_db": -8,
-      "status": "placeholder"
+      "status": "placeholder",
+      "note": "21.12.2026: muzyka rozgrywki – PRÓBA A (tools/audio/gen_music.py). Przełącznik: próba B = res://assets/music/game_loop_b.ogg; dawna pętla = res://assets/music/cellar_loop.ogg"
     },
     "backroom_loop": {
       "file": "res://assets/music/backroom_loop.ogg",
@@ -664,16 +816,14 @@
     "demon_scene_started": "demon_scene",
     "game_won": "game_won",
     "perk_carved": "scar_carve",
-    "tree_reset": "tree_reset"
+    "tree_reset": "tree_reset",
+    "cauldron_bought": "alembic_unlock"
   },
   "ui_sounds": [
     "ui_click",
     "ui_hover",
     "ui_back",
     "ui_lock",
-    "demon_blip_low",
-    "demon_blip_mid",
-    "demon_blip_high",
     "tick",
     "alarm_loop"
   ],

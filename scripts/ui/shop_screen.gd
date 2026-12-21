@@ -1,143 +1,113 @@
-# Sklep Demona v2 (zakładka prawego panelu Piwnicy, przeróbka 17.12.2026 – „stary sklep” → scena w stylu Piwnicy,
-# ROBOCZE). Scena zakładki na warstwie PanelTabs (bez własnej CanvasLayer): pole gry x 0 … 1920 −
-# SidePanelJ4.frame_width() (prawy panel zostaje widoczny i klikalny; `cover_right_panel` = true zakrywa cały ekran).
+# Sklep Demona v3 (zakładka prawego panelu Piwnicy; 21.12.2026 – decyzja autora: stary sklep z demonem za Ladą,
+# regałem 4×2 i szyldami wyrzucony, Lada (CounterScreen) wyrzucona; zostaje jeden sklep w nowej grafice). ROBOCZE.
+# Scena zakładki na warstwie PanelTabs (bez własnej CanvasLayer): pole gry x 0 … 1920 − SidePanelJ4.frame_width()
+# (prawy panel zostaje widoczny i klikalny – ikona sklepu świeci jako aktywna; `cover_right_panel` zakrywa cały ekran).
 #
-# DWA PLANY (jak Warsztat i SOON – wspólny TabBackdrop `shop`):
-# - tło: ta sama malowana Piwnica co ekran główny, w innym kadrze (łuki ze świecami), rozmyta, przyciemniona, mgła,
-#   winieta, migoczące plamy świec;
-# - pierwszy plan (styl Prop – obrys `void`, światło krawędzi `bone-shade`, twardy cień, cień kontaktowy):
-#   po lewej demon za Ladą (`demon_counter_centre` + `counter_desk`), po prawej regał z towarem:
-#     SCHEMATY – pergaminy węzłów (`SchemBits.node_art_px`) nabite na rzeźnickie haki pod żelazną szyną,
-#     MASZYNY  – Maszyny z kupionym schematem na kamiennych postumentach,
-#     TOWARY   – pozycje Lady (bez celu) na deskach półek.
-#   Pod każdym towarem pikselowa metka (UI: nazwa + cena ikonami i liczbami – F9; brak środków – liczba `alarm`,
-#   zablokowane – kłódka, kupione – `OWNED`). Zakładki półek – trzy pikselowe szyldy na łańcuszkach spod paska.
-# - UI (pikselowe, tokeny Pal): bez górnego paska (20.12.2026; zasoby w panelu bocznym), dymek demona
-#   nad Ladą (kwestia półki / „SPRZEDANE”), karta wybranego towaru na Ladzie (rodzina, nazwa, linia, opis,
-#   stan/cel, powód blokady `WHY_*`, cena, przycisk BUY / BUILD).
-# Klik w towar = wybór (karta), BUY na karcie = `GameAPI.decide` (`buy_schematic` z `preview.crystals_auto`,
-# `build_machine`, `buy_counter {item}`). UI tylko czyta (`GameAPI.available_actions()`, `Run.snapshot()`), nic nie
-# liczy. Piasek płynie (D237). Bez efektów kasyna – zakup = ramka `bone` metki + kwestia demona.
-# Odświeżanie: zdarzenia EventBus (`TabBits.EVENTS`) + rzadki zegar RARE_S tylko, gdy na półce jest cena w piasku.
-# API (kontrakt zakładki PanelTabs): instancja `shop_screen.tscn` → add_child (pod CanvasLayer hosta);
-# `setup({"tab": "machines"})` przed dodaniem (opcjonalnie); Esc / `close()` → sygnał `close_requested`
-# (zwalnia host).
+# UKŁAD (px pola 1401×1080, bez górnego paska):
+# - tło `shop_bg` (ilustracja: sprzedawca w kapturze za ladą, świece, półki) na całe pole;
+# - sztandar nazwy ekranu `ScreenBanner` „SKLEP” w lewym górnym rogu;
+# - JEDEN stały rząd 7 kamiennych ramek `shop_slot_frame` (geometria okna / plakietki / odstępu w shop-slot-frame.json)
+#   na osi lady – towary Lady z `WARES` (autor: „nic innego nie będziemy dodawać”; reszta `data/counter_items.json`
+#   nie jest wystawiona). Bez zakładek, bez stronicowania, bez schematów (schematy – tylko z bonusu automatu).
+#   W oknie ikona towaru, na plakietce cena ikoną waluty i liczbą (F9; brak środków – liczba `alarm`); zablokowany /
+#   wyprzedany / limit – ikona przygaszona (`DIM`) i kłódka przy cenie;
+# - najechanie: aureola `shop_slot_halo` ZA ramką (przygaszona, wersja c) + lekko rozjaśniona ramka, u dołu rozwija się
+#   od środka papirus `shop_parchment` z nazwą (· powód blokady) i opisem – bez ceny (cena stale na ramce).
+# Klik w ramkę = kupno (`GameAPI.decide({"id": "buy_counter", "params": {"item": …}})`); udany zakup – krótki rozbłysk
+# aureoli. UI tylko czyta (`GameAPI.available_actions()`, `Run.snapshot()`), nic nie liczy. Piasek płynie (D237).
+# „Ogranicz ruch” – bez przejść.
+# API (kontrakt zakładki PanelTabs): `setup(args)` przyjmowane i ignorowane (dawne `{"tab": …}` – zawsze towary);
+# Esc / `close()` → sygnał `close_requested` (zwalnia host). Dla sond i testów: `hover(key)`, `buy(key)`.
 class_name ShopScreen
 extends Control
 
 signal close_requested
 
-const TABS: Array[StringName] = [&"schematics", &"machines", &"wares"]
-const FAM_ORDER: Array[String] = ["verdict", "trial", "penance"]
-## Bez górnego paska (autor 20.12.2026: „górny pasek do usunięcia” – zasoby i piasek są w panelu bocznym; wyjście:
-## Esc albo ponowny klik w ikonę sklepu w panelu – PanelTabs zamyka aktywną zakładkę). Szyldy wiszą od górnej krawędzi.
-const TOP_H := 0
-const MARGIN := 24
-## Lewa strefa: demon za Ladą, dymek nad nim, karta towaru na Ladzie.
-const LEFT_W := 520
-const SAY_Y := 148  # pod sztandarem nazwy ekranu (ScreenBanner, dół tkaniny ok. y 136; 20.12.2026: było 40)
-const SAY_H := 128
-const DEMON_FOOT := 716.0
-const DEMON_H := 520.0
-const DESK_FOOT := 760.0
-const DESK_SIZE := Vector2(500, 118)
-const CARD_Y := 776
-## Prawa strefa: szyldy-zakładki + regał 4×2.
-const SHELF_X := 552
-const SIGN_Y := 40
-const SIGN_SIZE := Vector2(212, 56)
-const COLS := 4
-const ROWS := 2
-const BASE_Y: Array[float] = [470.0, 850.0]  # linia stóp towaru (wierzch deski / postumentu) w rzędzie
-const ITEM_H := {&"schematics": 184.0, &"machines": 208.0, &"wares": 156.0}
-const ITEM_TOP := 238.0  # górna granica pola klikalnego nad linią stóp
-const TAG_GAP := 40.0  # metka pod linią stóp (deska 28 px + sznurki)
-const TAG_H := 84.0
-const RAIL_ABOVE := 236.0  # szyna haków nad linią stóp (schematy)
-const HOOK_TIP := 46.0  # czubek haka pod szyną – tu wisi górna krawędź pergaminu
-const PAGER_Y := 996.0
+## Wystawione towary Lady – stała lista, w tej kolejności (pierwsza strona zatwierdzonej sondy, 21.12.2026).
+const WARES: Array[String] = ["discount", "crowd", "quartz", "floor_slot", "bloodletting", "hour_vial", "credit_hour"]
+const GEO_PATH := "res://assets/sprites/v3/shop/shop-slot-frame.json"
+const TIP_META := "res://assets/ui/shop/shop_parchment.json"
+const MARGIN := 24.0
+## Poświata najechania (wersja c, 21.12.2026 – autor: „biała, chamska” → przygaszona): alfa aureoli, rozjaśnienie ramki.
+const HALO_A := 0.7
+const FRAME_LIT := 1.03
+const HALO_PAD := 40.0  # px pliku aureoli wokół ramki (gen_shop_slot_halo.py)
+const FADE_S := 0.12
+const FLASH_S := 0.45  # rozbłysk aureoli po udanym zakupie
+## Papirus opisu: skala pixel artu, odstęp od dołu pola, czas rozwinięcia.
+const TIP_SCALE := 2
+const TIP_BOTTOM := 6.0
+const TIP_OPEN_S := 0.15
+## Okno ramki: ikona towaru wpasowana z marginesem.
+const ICON_INSET := Vector2(10, 8)
 const RARE_S := 1.0
-## Przygaszenie zamkniętego towaru (mnożnik koloru – token `flesh-dark`, ok. 55% jasności, ciepły ton Piwnicy).
+## Przygaszenie zamkniętego towaru (mnożnik koloru – token `flesh-dark`).
 const DIM := Pal.FLESH_DARK
-const SOLD_S := 2.5
 ## Ikony walut ceny (klucz `cost` akcji → id grafiki); `sand_s` – piasek `m:ss`.
 const COST_ICONS := [["blood", &"icon_blood"], ["souls", &"icon_soul"], ["scrap", &"icon_scrap"],
 	["years", &"icon_years"], ["crystals", &"icon_crystal_quartz"], ["sand_s", &"ui_hourglass_small"]]
 
 @export var cover_right_panel := false
 
-var tab := &"schematics"
-
-var _full: Control
-var _bd: TabBackdrop
-var _ui: Control
-var _signs: Control
-var _slots: Control
-var _say: J4Box
-var _say_who: Label
-var _say_text: Label
-var _card: J4Box
-var _tags := {}  # key → J4Box metki (podświetlenie bez przebudowy)
-var _items: Array[Dictionary] = []  # towary bieżącej półki: {key, name, line, desc, art, cost, act, status...}
-var _page := 0
+var _field: Control
+var _row: Control
+var _geo: Dictionary = {}
+var _items: Array[Dictionary] = []  # wystawione towary: {key, name, desc, art, cost, act, why}
+var _slots: Array[Dictionary] = []  # {key, ctrl, frame, halo}
 var _sig := ""
 var _rare := 0.0
 var _dirty := false
-var _sel_key := ""
 var _hover_key := ""
-var _sold_key := ""
-var _sold_left := 0.0
-var _sold_name := ""
-var _foot_cache := {}
+var _tip: Control  # okno przycinania przy rozwijaniu
+var _tip_inner: Control
+var _tip_name: Label
+var _tip_desc: Label
+var _tip_x := 0.0
+var _tip_tw: Tween
+var _tip_key := ""
 
 
-func setup(args: Dictionary) -> void:
-	var t := StringName(str(args.get("tab", "")))
-	if TABS.has(t):
-		tab = t
+## Kontrakt PanelTabs; dawny argument `{"tab": "schematics"|"machines"}` nic nie zmienia – zawsze towary.
+func setup(_args: Dictionary) -> void:
+	pass
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_full = Control.new()
-	_full.name = "Field"
-	_full.mouse_filter = Control.MOUSE_FILTER_STOP
-	_full.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_geo = JSON.parse_string(FileAccess.get_file_as_string(GEO_PATH))
+	_field = Control.new()
+	_field.name = "Field"
+	_field.mouse_filter = Control.MOUSE_FILTER_STOP
+	_field.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	if not cover_right_panel:
-		_full.offset_right = -float(SidePanelJ4.frame_width())  # panel z przyciskami zostaje widoczny
-	add_child(_full)
-	_bd = TabBackdrop.make(&"shop")
-	_full.add_child(_bd)
-	_ui = Control.new()
-	_ui.name = "UI"
-	_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_full.add_child(_ui)
-	_slots = _layer_node("Slots")
-	_signs = _layer_node("Signs")
-	_ui.add_child(_say_bubble())
-	ScreenBanner.attach(_ui, "SCREEN_TITLE_SHOP")  # sztandar nazwy ekranu (lewy górny róg, 20.12.2026)
-	_card = J4Box.make([[Pal.INK, 3], [Pal.PANEL, 2]], Pal.VOID_2, 6, Vector4(18, 12, 18, 14))
-	_card.name = "Card"
-	_ui.add_child(_card)
-	_full.resized.connect(func() -> void:
-		_sig = ""
-		refresh())
+		_field.offset_right = -float(SidePanelJ4.frame_width())  # panel z przyciskami zostaje widoczny
+	add_child(_field)
+	var under := ColorRect.new()  # pod tłem (aspect expand – pas poza grafiką)
+	under.color = Pal.VOID
+	under.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	under.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_field.add_child(under)
+	var bg := UiAssets.sprite(&"shop_bg")
+	bg.name = "Background"
+	_field.add_child(bg)
+	_row = _layer("Row")
+	_build_tip()
+	ScreenBanner.attach(_field, "SCREEN_TITLE_SHOP")  # sztandar nazwy ekranu (lewy górny róg)
 	TabBits.watch(_on_event)
 	refresh.call_deferred()
 
 
-func _layer_node(n: String) -> Control:
+func _layer(n: String) -> Control:
 	var c := Control.new()
 	c.name = n
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_ui.add_child(c)
+	_field.add_child(c)
 	return c
 
 
-## Prośba o zamknięcie (‹ BACK / Esc) – zwalnia host (PanelTabs).
+## Prośba o zamknięcie (Esc / ponowny klik w ikonę sklepu) – zwalnia host (PanelTabs).
 func close() -> void:
 	close_requested.emit()
 
@@ -153,12 +123,6 @@ func _on_event(_p: Dictionary) -> void:
 
 
 func _process(delta: float) -> void:
-	if _sold_left > 0.0:
-		_sold_left -= delta
-		if _sold_left <= 0.0:
-			_sold_key = ""
-			_sig = ""
-			_dirty = true
 	_rare -= delta
 	if _rare <= 0.0:
 		_rare = RARE_S
@@ -177,23 +141,22 @@ func _sand_priced() -> bool:
 	return false
 
 
-## Przebudowa tylko, gdy zmieniły się akcje, waluty, strona, wybór albo rozmiar pola (sonda/test może wołać wprost).
+## Przebudowa tylko, gdy zmieniły się pozycje (ceny, blokady).
 func refresh() -> void:
-	if not Run.is_alive or _full == null or _full.size.x <= 0.0:
+	if not Run.is_alive or _field == null:
 		return
 	_read()
-	var snap := Run.snapshot()
-	var sig := "%s|%d|%s|%s|%d|%d|%d|%s|%s" % [tab, _page, _sel_key, str(_full.size), int(snap.get("blood", 0)),
-		int(snap.get("souls", 0)), int(snap.get("scrap", 0)), _sold_key, str(_items.map(
-			func(it: Dictionary) -> String:
-				return "%s:%s:%s:%s" % [it["key"], str(it["cost"]), str(it["why"]), str(it["status"])]))]
+	var sig := str(_items.map(func(it: Dictionary) -> String:
+		return "%s:%s:%s" % [it["key"], str(it["cost"]), str(it["why"])]))
 	if sig == _sig:
 		return
 	_sig = sig
-	_fill_signs()
-	_fill_room()
-	_fill_card()
-	_say_default()
+	_fill_row()
+	if _hover_key != "" and _slot_index(_hover_key) >= 0:
+		_apply_hover(_hover_key, true)  # przebudowa pod kursorem – stan najechania zostaje
+	else:
+		_hover_key = ""
+		_show_tip("", true)
 
 
 # --- dane ---------------------------------------------------------------------------------------------------------
@@ -201,670 +164,374 @@ func refresh() -> void:
 func _read() -> void:
 	_items.clear()
 	var acts := GameAPI.available_actions()
-	match tab:
-		&"schematics":
-			_read_schematics(acts)
-		&"machines":
-			_read_machines(acts)
-		_:
-			_read_wares(acts)
-	_page = clampi(_page, 0, _pages() - 1)
-	var page := _page_items()
-	if page.is_empty():
-		_sel_key = ""
-	elif _find_in(page, _sel_key).is_empty():
-		_sel_key = str(_first_pick(page)["key"])
-
-
-func _pages() -> int:
-	return maxi(1, ceili(float(_items.size()) / float(COLS * ROWS)))
-
-
-func _page_items() -> Array[Dictionary]:
-	var per := COLS * ROWS
-	return _items.slice(_page * per, mini(_items.size(), (_page + 1) * per))
-
-
-## Domyślny wybór na stronie: pierwszy towar do kupienia, inaczej pierwszy.
-func _first_pick(page: Array[Dictionary]) -> Dictionary:
-	for it in page:
-		if str(it["why"]) == "" and not bool(it["owned"]):
-			return it
-	return page[0]
-
-
-func _read_schematics(acts: Array[Dictionary]) -> void:
-	for a: Dictionary in acts:
-		if a["id"] != &"buy_schematic":
-			continue
-		var n: Dictionary = a.get("preview", {})
-		var st := str(n.get("state", ""))
-		var status := ""
-		if st == "bought":
-			status = SchemBits.status_text(n)
-			if int(n.get("built", 0)) > 0:
-				status += " · " + tr("UI_MACHINES_BUILT_FMT").format({"n": int(n.get("built", 0))})
-		elif st != "available":
-			status = SchemBits.status_text(n)
-		var goal: Array = SchemBits.goal_lines(n) if st == "goal" else []
-		_items.append({"key": "s:" + str(n.get("id", "")), "fam": str(n.get("family", "")),
-			"tier": int(n.get("tier", 1)), "name": SchemBits.name_of(n), "line": SchemBits.line_text(n),
-			"desc": "" if SchemBits.unknown(n) or bool(n.get("legendary", false)) else SchemBits.desc_text(n),
-			"node": n, "art": &"", "cost": a.get("cost", {}), "act": a, "why": _why(a, st),
-			"status": status, "goal": goal, "verb": "UI_BUY", "owned": st == "bought"})
-	_items.sort_custom(_by_family)
-
-
-func _read_machines(acts: Array[Dictionary]) -> void:
-	for a: Dictionary in acts:
-		if a["id"] != &"build_machine":
-			continue
-		var md := DB.machine(StringName(str(a["params"]["machine"]))) as MachineDef
-		if md == null:
-			continue
-		var pv: Dictionary = a.get("preview", {})
-		var n := {"machine": String(md.id), "family": String(md.family), "tier": md.tier,
-			"slot_size": md.slot_size, "desc_key": md.desc_key, "desc_args": pv.get("desc_args", {})}
-		var built := int(pv.get("built", 0))
-		_items.append({"key": "m:" + String(md.id), "fam": String(md.family), "tier": md.tier,
-			"name": tr(md.name_key), "line": SchemBits.line_text(n), "desc": SchemBits.desc_text(n), "node": {},
-			"art": md.art_id, "cost": a.get("cost", {}), "act": a, "why": _why(a, ""),
-			"status": tr("UI_MACHINES_BUILT_FMT").format({"n": built}) if built > 0 else "", "goal": [],
-			"verb": "UI_BUILD", "owned": false})
-	_items.sort_custom(_by_family)
-
-
-func _read_wares(acts: Array[Dictionary]) -> void:
 	var by_item := {}
 	for it: Dictionary in (Run.snapshot().get("counter", {}) as Dictionary).get("items", []):
 		by_item[str(it.get("id", ""))] = it
+	var by_act := {}
 	for a: Dictionary in acts:
 		var p: Dictionary = a.get("params", {})
-		if a["id"] != &"buy_counter" or p.size() != 1:
-			continue  # pozycje z celem (Maszyna / Kajdany) – wybór celu tylko na Ladzie
-		var it: Dictionary = by_item.get(str(p.get("item", "")), {})
-		var why := str(a.get("why_disabled", "")) if not bool(a.get("enabled", false)) else ""
-		if it.is_empty() or why in ["not_yet", "unknown"]:
+		if a["id"] == &"buy_counter" and p.size() == 1:
+			by_act[str(p.get("item", ""))] = a
+	for id: String in WARES:
+		var it: Dictionary = by_item.get(id, {})
+		var a: Dictionary = by_act.get(id, {})
+		if it.is_empty() or a.is_empty():
 			continue
-		var cur := str(it.get("currency", ""))
-		_items.append({"key": "w:" + str(it["id"]), "fam": "", "tier": 0, "name": tr(str(it.get("name_key", ""))),
-			"line": tr("UI_SHOP_PAID_IN_FMT").format({"cur": tr("HUD_%s" % cur.to_upper())}),
-			"desc": tr(str(it.get("desc_key", ""))).format(it.get("desc_args", {})), "node": {},
-			"art": StringName(str(it.get("icon_id", ""))), "cost": a.get("cost", {}), "act": a, "why": why,
-			"status": "", "goal": [], "verb": "UI_BUY", "owned": false})
-
-
-func _by_family(x: Dictionary, y: Dictionary) -> bool:
-	var fx := FAM_ORDER.find(str(x["fam"]))
-	var fy := FAM_ORDER.find(str(y["fam"]))
-	if fx != fy:
-		return fx < fy
-	if int(x["tier"]) != int(y["tier"]):
-		return int(x["tier"]) < int(y["tier"])
-	return str(x["key"]) < str(y["key"])
-
-
-## Powód blokady: kupiony schemat to nie błąd (stan „OWNED” zamiast `WHY_BOUGHT`).
-func _why(a: Dictionary, state: String) -> String:
-	if bool(a.get("enabled", false)) or state == "bought":
-		return ""
-	return str(a.get("why_disabled", ""))
+		var why := str(a.get("why_disabled", "")) if not bool(a.get("enabled", false)) else ""
+		if why == "unknown":
+			continue
+		_items.append({"key": "w:" + id, "name": tr(str(it.get("name_key", ""))),
+			"desc": tr(str(it.get("desc_key", ""))).format(it.get("desc_args", {})),
+			"art": StringName(str(it.get("icon_id", ""))), "cost": a.get("cost", {}), "act": a, "why": why})
 
 
 func _find(key: String) -> Dictionary:
-	return _find_in(_items, key)
-
-
-static func _find_in(list: Array[Dictionary], key: String) -> Dictionary:
-	for it in list:
+	for it in _items:
 		if str(it["key"]) == key:
 			return it
 	return {}
 
 
-## Ukryta cena (legendarne / nieznane – rzadkości nie widać przed odsłonięciem).
-static func _hidden(it: Dictionary) -> bool:
-	return bool(it["owned"]) or str(it["why"]) in ["legendary", "unknown"]
+## Zamknięte (przygaszone): zablokowane, jeszcze nie, wyprzedane, limit (brak środków to nie blokada – cena `alarm`).
+static func _closed(it: Dictionary) -> bool:
+	var why := str(it["why"])
+	return why != "" and not why.begins_with("no_")
 
 
-# --- szyldy-zakładki i stronicowanie -----------------------------------------------------------------------------
+# --- geometria rzędu ----------------------------------------------------------------------------------------------
 
-## Trzy szyldy na łańcuszkach spod paska (aktywny – tabliczka wyróżniona); `‹ 1/2 ›` przy prawej krawędzi regału.
-func _fill_signs() -> void:
-	UiBits.clear(_signs)
-	var x := float(SHELF_X)
-	for t: StringName in TABS:
-		var on := t == tab
-		var chains := TabBits.SignChains.new()
-		chains.position = Vector2(x, TOP_H)
-		chains.size = Vector2(SIGN_SIZE.x, SIGN_Y - TOP_H + 8)
-		_signs.add_child(chains)
-		var b := PlaqueButton.make_plain(tr("UI_SHOP_TAB_%s" % String(t).to_upper()), Vector2(0, SIGN_SIZE.y), on)
-		b.name = "Tab_%s" % t
-		b.toggle_mode = true
-		b.button_pressed = on
-		b.focus_mode = Control.FOCUS_NONE
-		b.position = Vector2(x, SIGN_Y)
-		b.pressed.connect(_set_tab.bind(t))
-		_signs.add_child(b)
-		var bw := maxf(SIGN_SIZE.x, b.get_combined_minimum_size().x)
-		b.size = Vector2(bw, SIGN_SIZE.y)
-		chains.size.x = bw
-		x += bw + 16.0
-	var n := _pages()
-	if n <= 1:
-		return
-	var row := UiBits.hbox(8)
-	row.name = "Pager"
-	var prev := PlaqueButton.make_plain("‹", Vector2(56, 56))
-	prev.name = "PagePrev"
-	prev.disabled = _page <= 0
-	prev.focus_mode = Control.FOCUS_NONE
-	prev.pressed.connect(_turn.bind(-1))
-	row.add_child(prev)
-	var l := UiBits.label(tr("UI_SHOP_PAGE_FMT").format({"p": _page + 1, "n": n}), &"LabelTitle", Pal.BONE)
-	l.custom_minimum_size = Vector2(78, 0)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	row.add_child(l)
-	var nxt := PlaqueButton.make_plain("›", Vector2(56, 56))
-	nxt.name = "PageNext"
-	nxt.disabled = _page >= n - 1
-	nxt.focus_mode = Control.FOCUS_NONE
-	nxt.pressed.connect(_turn.bind(1))
-	row.add_child(nxt)
-	var w := row.get_combined_minimum_size().x
-	row.size = Vector2(w, SIGN_SIZE.y)
-	row.position = Vector2(_full.size.x - MARGIN - w, PAGER_Y)  # pod regałem, przy prawej krawędzi
-	_signs.add_child(row)
+## Skala px pliku ramki → px ekranu i rozmiar ramki (odstęp z obrazu autora: pitch × display_scale).
+func _frame_scale() -> float:
+	return UiAssets.display_scale(&"shop_slot_frame")
 
 
-func _set_tab(t: StringName) -> void:
-	if t == tab:
-		_sig = ""
-		refresh()
-		return
-	tab = t
-	_page = 0
-	_sel_key = ""
-	_sold_key = ""
-	_sold_left = 0.0
-	_hover_key = ""
-	_sig = ""
-	refresh()
+func _pitch() -> float:
+	return float(_geo["pitch"]) * _frame_scale()
 
 
-func _turn(d: int) -> void:
-	_page = clampi(_page + d, 0, _pages() - 1)
-	_sel_key = ""
-	_sig = ""
-	refresh()
+## Lewa krawędź rzędu `n` ramek – wyśrodkowany na osi lady, w polu z marginesem.
+func _row_x(n: int) -> float:
+	var w := UiAssets.screen_size(&"shop_slot_frame").x
+	var total := _pitch() * (n - 1) + w
+	var field_w := 1920.0 - float(SidePanelJ4.frame_width())
+	return clampf(roundf(float(_geo.get("row_cx_bg", 700)) - total * 0.5), MARGIN, field_w - MARGIN - total)
 
 
-# --- scena: demon za Ladą + regał z towarem (pierwszy plan) -----------------------------------------------------
+func _row_y() -> float:
+	return float(_geo["row_y_bg"])
 
-func _fill_room() -> void:
-	UiBits.clear(_bd.props())
-	UiBits.clear(_slots)
-	_tags.clear()
-	var shelf_w := _full.size.x - SHELF_X - MARGIN
-	var slot_w := floorf(shelf_w / COLS)
-	var page := _page_items()
-	@warning_ignore("integer_division")
-	var rows := clampi((page.size() + COLS - 1) / COLS, 1, ROWS)
-	for r in rows:  # oprawy tylko pod zajętymi rzędami; postumenty tylko pod Maszynami
-		_fixture(r, shelf_w, slot_w, mini(COLS, page.size() - r * COLS))
-	for i in page.size():
-		@warning_ignore("integer_division")
-		var r := i / COLS
-		var cx := SHELF_X + slot_w * (i % COLS + 0.5)
-		_place_item(page[i], Vector2(roundf(cx), BASE_Y[r]), slot_w)
-	if tab == &"schematics":
-		for i in page.size():  # haki przed pergaminami (przebijają górną krawędź)
-			@warning_ignore("integer_division")
-			var at := Vector2(roundf(SHELF_X + slot_w * (i % COLS + 0.5)), BASE_Y[i / COLS] - RAIL_ABOVE)
-			_bd.add_prop(_Hook.new(), at, {"anchor": &"top", "shadow": false, "drop": Vector2(4, 4)})
+
+# --- rząd ramek ---------------------------------------------------------------------------------------------------
+
+func _fill_row() -> void:
+	UiBits.clear(_row)
+	_slots.clear()
+	var page := _items
 	if page.is_empty():
-		var e := UiBits.label(tr("UI_SHOP_EMPTY"), &"LabelTitle", Pal.FLESH)
+		var e := UiBits.label(tr("UI_SHOP_EMPTY"), &"LabelTitle", Pal.BONE_SHADE)
+		e.name = "Empty"
 		e.uppercase = true
-		e.position = Vector2(SHELF_X, BASE_Y[0] - 140)
-		e.size = Vector2(shelf_w, 48)
 		e.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_slots.add_child(e)
-	# demon w głębi Lady, potem Lada przed nim
-	var mid := roundf(MARGIN + (LEFT_W - MARGIN) * 0.5)
-	_bd.add_prop(&"demon_counter_centre", Vector2(mid, DEMON_FOOT), {"height": DEMON_H, "shadow": false,
-		"drop": Vector2(10, 6)})
-	_bd.add_prop(&"counter_desk", Vector2(mid, DESK_FOOT), {"size": DESK_SIZE, "shadow_w": 1.0})
+		e.add_theme_color_override(&"font_shadow_color", Pal.INK)
+		e.add_theme_constant_override(&"shadow_offset_x", 2)
+		e.add_theme_constant_override(&"shadow_offset_y", 2)
+		var w := _pitch() * (WARES.size() - 1) + UiAssets.screen_size(&"shop_slot_frame").x
+		e.position = Vector2(_row_x(WARES.size()), _row_y() + 60.0)
+		e.size = Vector2(w, 48)
+		_row.add_child(e)
+		return
+	var sc := _frame_scale()
+	var fsz := UiAssets.screen_size(&"shop_slot_frame")
+	var x0 := _row_x(page.size())
+	var win: Array = _geo["window"]
+	var wr := Rect2(Vector2(win[0], win[1]) * sc, Vector2(win[2], win[3]) * sc)
+	var pq: Array = _geo["plaque"]
+	var pr := Rect2(Vector2(pq[0], pq[1]) * sc, Vector2(pq[2], pq[3]) * sc)
+	for i in page.size():
+		var it := page[i]
+		var key := str(it["key"])
+		var slot := Button.new()
+		slot.name = "Item_%s" % key.replace(":", "_")
+		slot.flat = true
+		slot.focus_mode = Control.FOCUS_NONE
+		for s: StringName in [&"normal", &"hover", &"pressed", &"focus", &"disabled", &"hover_pressed"]:
+			slot.add_theme_stylebox_override(s, StyleBoxEmpty.new())
+		slot.position = Vector2(roundf(x0 + _pitch() * i), _row_y())
+		slot.size = fsz
+		slot.mouse_entered.connect(hover.bind(key))
+		slot.mouse_exited.connect(func() -> void:
+			if _hover_key == key:
+				hover(""))
+		slot.pressed.connect(buy.bind(key))
+		_row.add_child(slot)
+		# aureola ZA ramką (pierwsze dziecko – pod kamieniem), zgaszona
+		var halo := UiAssets.sprite(&"shop_slot_halo")
+		halo.name = "Halo"
+		var hp := roundf(HALO_PAD * sc)
+		halo.position = -Vector2(hp, hp)
+		halo.size = fsz + Vector2(hp, hp) * 2.0
+		halo.custom_minimum_size = halo.size
+		halo.modulate.a = 0.0
+		slot.add_child(halo)
+		var fr := UiAssets.sprite(&"shop_slot_frame")
+		fr.name = "Frame"
+		slot.add_child(fr)
+		var art := _art(it, wr)
+		if art != null:
+			if _closed(it):
+				art.modulate = DIM  # zamknięte – przygaszone tokenem (kształt: kłódka na plakietce)
+			slot.add_child(art)
+		var price := _plaque(it)
+		price.position = pr.position.round()
+		price.size = pr.size.round()
+		slot.add_child(price)
+		_slots.append({"key": key, "ctrl": slot, "frame": fr, "halo": halo})
 
 
-## Oprawa rzędu: szyna haków (schematy), postumenty (Maszyny) albo deska półki (towary).
-func _fixture(r: int, shelf_w: float, slot_w: float, used: int) -> void:
-	var y := BASE_Y[r]
-	match tab:
-		&"schematics":
-			_bd.add_prop(_Rail.new(shelf_w), Vector2(SHELF_X + shelf_w * 0.5, y - RAIL_ABOVE - 10),
-				{"anchor": &"top", "shadow": false})
-		&"machines":
-			for c in used:
-				_bd.add_prop(_Plinth.new(slot_w - 40), Vector2(roundf(SHELF_X + slot_w * (c + 0.5)), y),
-					{"anchor": &"top", "shadow": false, "drop": Vector2(6, 6)})
-		_:
-			_bd.add_prop(_Plank.new(shelf_w), Vector2(SHELF_X + shelf_w * 0.5, y), {"anchor": &"top",
-				"shadow": false})
+## Towar w oknie ramki: ikona wpasowana w okno.
+func _art(it: Dictionary, wr: Rect2) -> Control:
+	var id := StringName(str(it["art"]))
+	if id == &"":
+		return null
+	var icon := UiAssets.boxed(id, (wr.size - ICON_INSET).round())
+	icon.name = "Art"
+	icon.position = (wr.position + ICON_INSET * 0.5).round()
+	return icon
 
 
-## Towar w slocie: ilustracja (Prop), metka pod linią stóp, niewidoczny przycisk na całym slocie (wybór).
-func _place_item(it: Dictionary, foot: Vector2, slot_w: float) -> void:
-	var key := str(it["key"])
-	var h := float(ITEM_H.get(tab, 180.0))
-	var p: TabBackdrop.Prop
-	if tab == &"schematics":
-		var art := SchemBits.node_art_px(it["node"], key == _sel_key, h)
-		p = _bd.add_prop(art, foot - Vector2(0, RAIL_ABOVE - HOOK_TIP + 14), {"anchor": &"top", "shadow": false,
-			"drop": Vector2(8, 10)})
-		# wiszą krzywo na hakach: obrót o dowolny kąt tylko dla ilustracji liniowej (warstwy węzła v3 mają filtr
-		# LINEAR – SchemBits._layer_px); filtr ustawiony też na Propie, żeby nic pod nim nie próbkowało Nearest
-		UiAssets.linear(p)
-		p.rotation_degrees = [-2.0, 1.5, -1.0, 2.5][absi(hash(key)) % 4]
-		p.pivot_offset = Vector2(h * 0.5, 0)
-	elif StringName(str(it["art"])) != &"":
-		var id := StringName(str(it["art"]))
-		var sink := roundf(_foot_margin(id) * h)  # puste pole pod rysunkiem – stopy na desce
-		p = _bd.add_prop(id, foot + Vector2(0, sink), {"height": h, "shadow_w": 0.55})
-	if p != null and (str(it["why"]) in ["legendary", "unknown", "locked"]):
-		p.modulate = DIM  # zamknięte – przygaszone tokenem (kształt: kłódka na metce)
-	var tag := _tag(it, slot_w - 28)
-	tag.position = Vector2(roundf(foot.x - (slot_w - 28) * 0.5), foot.y + TAG_GAP)
-	_slots.add_child(tag)
-	_tags[key] = tag
-	var hit := Button.new()
-	hit.name = "Item_%s" % key.replace(":", "_")
-	hit.flat = true
-	hit.focus_mode = Control.FOCUS_NONE
-	for s: StringName in [&"normal", &"hover", &"pressed", &"focus", &"disabled", &"hover_pressed"]:
-		hit.add_theme_stylebox_override(s, StyleBoxEmpty.new())
-	hit.position = Vector2(foot.x - slot_w * 0.5 + 6, foot.y - ITEM_TOP)
-	hit.size = Vector2(slot_w - 12, ITEM_TOP + TAG_GAP + TAG_H)
-	hit.tooltip_text = str(it["name"])
-	hit.mouse_entered.connect(_on_hover.bind(key))
-	hit.mouse_exited.connect(_on_hover.bind(""))
-	hit.pressed.connect(select.bind(key))
-	_slots.add_child(hit)
-
-
-## Część wysokości pliku pod rysunkiem (przezroczysty margines) – żeby towar stał na desce, nie wisiał nad nią.
-func _foot_margin(id: StringName) -> float:
-	if _foot_cache.has(id):
-		return float(_foot_cache[id])
-	var m := 0.0
-	var tex := UiAssets.texture(id)
-	var img := tex.get_image() if tex != null else null
-	if img != null and not img.is_compressed() and img.get_height() > 0:
-		var used := img.get_used_rect()
-		if used.size.y > 0:
-			m = float(img.get_height() - used.end.y) / float(img.get_height())
-	_foot_cache[id] = m
-	return m
-
-
-## Metka pod towarem (pikselowe UI): nazwa + cena ikonami i liczbami / OWNED / kłódka (cena ukryta).
-func _tag(it: Dictionary, w: float) -> J4Box:
-	var key := str(it["key"])
-	var tag := J4Box.make(_tag_rings(key), Pal.VOID_2, 4, Vector4(10, 4, 10, 6))
-	tag.name = "Tag_%s" % key.replace(":", "_")
-	tag.custom_minimum_size = Vector2(w, TAG_H)
-	tag.size = tag.custom_minimum_size
-	var col := UiBits.vbox(2)
-	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	tag.add_child(col)
-	var row := UiBits.hbox(8)
-	row.alignment = BoxContainer.ALIGNMENT_BEGIN
-	if str(it["fam"]) != "":
-		row.add_child(SchemBits.fam_dot(str(it["fam"]), 12, 2))
-	var name_l := UiBits.label(str(it["name"]), &"LabelLabel", Pal.BONE)
-	name_l.uppercase = true
-	name_l.clip_text = true
-	name_l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	name_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(name_l)
-	col.add_child(row)
+## Plakietka ramki: cena ikonami walut i liczbami; zablokowane – kłódka przy cenie.
+func _plaque(it: Dictionary) -> Control:
+	var box := HBoxContainer.new()
+	box.name = "Price"
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override(&"separation", 6)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var why := str(it["why"])
-	if bool(it["owned"]):
-		col.add_child(UiBits.label(tr("UI_SHOP_OWNED"), &"LabelTitle", Pal.FLESH))
-	elif why in ["legendary", "unknown"]:
-		var lr := UiBits.hbox(8)
-		lr.alignment = BoxContainer.ALIGNMENT_BEGIN
-		lr.add_child(UiAssets.boxed(&"icon_lock_closed", Vector2(24, 28)))
-		lr.add_child(UiBits.label(tr("UI_PRICE_HIDDEN"), &"LabelTitle", Pal.FLESH))
-		col.add_child(lr)
-	else:
-		var pr := _price_row(it["cost"] as Dictionary, why, w - 26, true)
-		if why != "" and not why.begins_with("no_"):
-			pr.add_child(UiAssets.boxed(&"icon_lock_closed", Vector2(20, 24)))
-		col.add_child(pr)
-	return tag
-
-
-func _tag_rings(key: String) -> Array:
-	if key == _sold_key or key == _sel_key:
-		return [[Pal.BONE, 3], [Pal.SCAB, 2]]
-	if key == _hover_key:
-		return [[Pal.BONE_SHADE, 3], [Pal.PANEL, 2]]
-	return [[Pal.INK, 3], [Pal.PANEL, 2]]
-
-
-func _on_hover(key: String) -> void:
-	_hover_key = key
-	for k: String in _tags:
-		var t := _tags[k] as J4Box
-		if is_instance_valid(t):
-			t.rings = _tag_rings(k)
-			t.restyle()
-			t.queue_redraw()
-
-
-## Wybór towaru (klik w slot) → karta na Ladzie.
-func select(key: String) -> void:
-	if _find(key).is_empty():
-		return
-	_sel_key = key
-	_sig = ""
-	refresh()
-
-
-# --- demon: dymek + karta towaru na Ladzie -----------------------------------------------------------------------
-
-func _say_bubble() -> Control:
-	var holder := Control.new()
-	holder.name = "Say"
-	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	holder.position = Vector2(MARGIN, SAY_Y)
-	holder.size = Vector2(LEFT_W - MARGIN, SAY_H + 24)
-	_say = J4Box.make([[Pal.INK, 3], [Pal.SCAB, 2]], Pal.VOID, 6, Vector4(16, 10, 16, 12))
-	_say.custom_minimum_size = Vector2(LEFT_W - MARGIN, SAY_H)
-	var col := UiBits.vbox(6)
-	_say.add_child(col)
-	_say_who = UiBits.label("", &"LabelLabel", Pal.FLESH)
-	_say_who.uppercase = true
-	col.add_child(_say_who)
-	_say_text = UiBits.label("", &"LabelBody", Pal.BONE)
-	_say_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_say_text.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	_say_text.custom_minimum_size = Vector2(LEFT_W - MARGIN - 42, 0)
-	_say_text.max_lines_visible = 3
-	_say_text.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	col.add_child(_say_text)
-	holder.add_child(_say)
-	var tail := _Tail.new()
-	tail.position = Vector2(roundf((LEFT_W - MARGIN) * 0.5) - 20, SAY_H - 3)
-	tail.size = Vector2(40, 26)
-	holder.add_child(tail)
-	return holder
-
-
-func _say_default() -> void:
-	_say_who.text = tr("UI_SHOP_DEMON")
-	if _sold_key != "":
-		_say_text.text = tr("UI_SHOP_SOLD_FMT").format({"name": _sold_name})
-		return
-	_say_text.text = tr("UI_SHOP_SAY_%s" % String(tab).to_upper()) if not _items.is_empty() \
-		else tr("UI_SHOP_EMPTY")
-
-
-## Karta wybranego towaru na Ladzie: pasek rodziny, nazwa, linia, opis, stan/cel, powód blokady, cena + BUY.
-func _fill_card() -> void:
-	UiBits.clear(_card)
-	var w := LEFT_W - MARGIN
-	_card.position = Vector2(MARGIN, CARD_Y)
-	_card.custom_minimum_size = Vector2(w, _full.size.y - CARD_Y - MARGIN)
-	_card.size = _card.custom_minimum_size
-	var inner := w - 46.0
-	var col := UiBits.vbox(6)
-	_card.add_child(col)
-	var it := _find(_sel_key)
-	if it.is_empty():
-		var e := UiBits.label(tr("UI_SHOP_PICK"), &"LabelBody", Pal.FLESH)
-		e.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		e.custom_minimum_size = Vector2(inner, 0)
-		col.add_child(e)
-		return
-	var strip := ColorRect.new()
-	strip.color = Pal.FAMILY_FRAME.get(StringName(str(it["fam"])), Pal.PANEL)
-	strip.custom_minimum_size = Vector2(inner, 6)
-	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	col.add_child(strip)
-	var name_l := UiBits.label(str(it["name"]), &"LabelTitle", Pal.BONE)
-	name_l.name = "Name"
-	name_l.uppercase = true
-	name_l.clip_text = true
-	name_l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	name_l.custom_minimum_size = Vector2(inner, 0)
-	col.add_child(name_l)
-	col.add_child(_small_line(str(it["line"]), Pal.FLESH, inner))
-	var t := str(it["desc"])
-	var desc := UiBits.label(t if t != "" else tr("UI_SHOP_UNKNOWN_DESC"), &"LabelBody", Pal.BONE_SHADE)
-	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	desc.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	desc.custom_minimum_size = Vector2(inner, 0)
-	desc.max_lines_visible = 3
-	desc.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	col.add_child(desc)
-	if not (it["goal"] as Array).is_empty():
-		var g: Array = (it["goal"] as Array)[0]
-		col.add_child(SchemBits.goal_bar(int(g[1]), int(g[2])))
-	elif str(it["status"]) != "":
-		col.add_child(_small_line(str(it["status"]), Pal.FLESH, inner))
-	var why := str(it["why"])
-	if why != "" and why != "goal" and tr("WHY_%s" % why.to_upper()) != str(it["status"]):
-		col.add_child(_small_line(tr("WHY_%s" % why.to_upper()), Pal.BONE, inner))
-	var sp := Control.new()
-	sp.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	col.add_child(sp)
-	var row := UiBits.hbox(12)
-	row.alignment = BoxContainer.ALIGNMENT_BEGIN
-	var pr: Control = Control.new() if _hidden(it) else _price_row(it["cost"] as Dictionary, why, inner - 196)
-	pr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pr.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(pr)
-	row.add_child(_buy_button(it))
-	col.add_child(row)
-
-
-## Cena liczbami: [ikona, liczba] dla każdej waluty `cost`; brak środków tej waluty – liczba `alarm`.
-## `small` – metka pod towarem: ikony 16 px i liczby Silkscreen 16 (kilka walut w dwóch linijkach).
-func _price_row(cost: Dictionary, why: String, w: float, small := false) -> HFlowContainer:
-	var row := HFlowContainer.new()  # kilka walut (schemat tier III) – zawija w szerokości
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_theme_constant_override(&"h_separation", 10)
-	row.add_theme_constant_override(&"v_separation", 2)
-	row.custom_minimum_size = Vector2(w, 0)
-	var any := false
+	var pairs: Array[Array] = []
 	for ci: Array in COST_ICONS:
 		var k := str(ci[0])
-		if not cost.has(k):
-			continue
-		var v := float(cost[k])
-		if v <= 0.0:
-			continue
-		any = true
-		var poor := why == "no_currency" or why == "no_%s" % k.trim_suffix("_s") \
-			or (k == "crystals" and why == "no_crystal")
-		var pair := UiBits.hbox(3 if small else 4)
-		pair.add_child(UiAssets.boxed(ci[1], Vector2(18, 20)) if small else UiBits.icon(ci[1], 2))
-		var txt := Hourglass.format_seconds(ceili(v)) if k == "sand_s" else str(int(v))
-		pair.add_child(UiBits.label(txt, &"LabelLabel" if small else &"LabelTitle", Pal.ALARM if poor else Pal.BONE))
-		row.add_child(pair)
-	if not any:
-		row.add_child(UiBits.label(tr("UI_PRICE_FREE"), &"LabelLabel" if small else &"LabelTitle", Pal.BONE))
-	return row
+		var v := float((it["cost"] as Dictionary).get(k, 0.0))
+		if v > 0.0:
+			pairs.append([k, ci[1], v])
+	var closed := _closed(it)
+	if pairs.is_empty():
+		box.add_child(_shadowed(tr("UI_PRICE_FREE"), &"LabelLabel", Pal.BONE))
+		return box
+	# jedna waluta – ikona 24 + Silkscreen 24; kilka walut – ikony 14
+	# + Silkscreen 16, od trzech walut w dwóch linijkach (żeby zmieściły się na kamiennej plakietce)
+	var small := pairs.size() > 1
+	var lines: Array[HBoxContainer] = [box]
+	if pairs.size() > 2:
+		var col := VBoxContainer.new()
+		col.name = "Price"
+		col.alignment = BoxContainer.ALIGNMENT_CENTER
+		col.add_theme_constant_override(&"separation", -2)
+		col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		lines = [UiBits.hbox(8), UiBits.hbox(8)]
+		for l in lines:
+			l.alignment = BoxContainer.ALIGNMENT_CENTER
+			col.add_child(l)
+		box.queue_free()
+		box = null
+		@warning_ignore("integer_division")
+		var cut := (pairs.size() + 1) / 2
+		for i in pairs.size():
+			_price_pair(lines[0 if i < cut else 1], pairs[i], why, closed, small)
+		if closed:
+			lines[1].add_child(_lock(Vector2(14, 16)))
+		return col
+	box.add_theme_constant_override(&"separation", 8 if small else 6)
+	for p: Array in pairs:
+		_price_pair(box, p, why, closed, small)
+	if closed:
+		box.add_child(_lock(Vector2(16, 20)))
+	return box
 
 
-func _buy_button(it: Dictionary) -> Control:
-	var why := str(it["why"])
-	var caption := tr("UI_SHOP_OWNED") if bool(it["owned"]) else tr(str(it["verb"]))
-	var ok := why == "" and not bool(it["owned"])
-	var b := PlaqueButton.make_plain(caption, Vector2(184, 64), ok)
-	b.name = "Buy"
-	b.disabled = not ok
-	b.focus_mode = Control.FOCUS_NONE
-	b.clip_text = true
-	if why != "":
-		b.tooltip_text = tr("WHY_%s" % why.to_upper())
-	b.pressed.connect(_buy.bind(str(it["key"])))
-	return b
+## [ikona waluty, liczba] – brak środków tej waluty: liczba `alarm`; zamknięte – `bone-shade`.
+func _price_pair(row: HBoxContainer, p: Array, why: String, closed: bool, small: bool) -> void:
+	var k := str(p[0])
+	var poor := why == "no_currency" or why == "no_%s" % k.trim_suffix("_s") \
+		or (k == "crystals" and why == "no_crystal")
+	var pair := UiBits.hbox(2 if small else 6)
+	var ic := UiAssets.boxed(p[1], Vector2(14, 14) if small else Vector2(24, 24))
+	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	pair.add_child(ic)
+	var v := float(p[2])
+	var txt := Hourglass.format_seconds(ceili(v)) if k == "sand_s" else str(int(v))
+	var col := Pal.ALARM if poor else (Pal.BONE_SHADE if closed else Pal.BONE)
+	pair.add_child(_shadowed(txt, &"LabelLabel" if small else &"LabelTitle", col))
+	row.add_child(pair)
 
 
-func _small_line(text: String, color: Color, w: float) -> Label:
-	var l := UiBits.label(text, &"LabelLabel", color)
+static func _lock(box: Vector2) -> TextureRect:
+	var lk := UiAssets.boxed(&"icon_lock_closed", box)
+	lk.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return lk
+
+
+static func _shadowed(text: String, variation: StringName, color: Color) -> Label:
+	var l := UiBits.label(text, variation, color)
 	l.uppercase = true
-	l.clip_text = true
-	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	l.custom_minimum_size = Vector2(w, 0)
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	l.add_theme_color_override(&"font_shadow_color", Pal.INK)
+	l.add_theme_constant_override(&"shadow_offset_x", 2)
+	l.add_theme_constant_override(&"shadow_offset_y", 2)
 	return l
 
 
-func _buy(key: String) -> void:
+func _slot_index(key: String) -> int:
+	for i in _slots.size():
+		if str(_slots[i]["key"]) == key:
+			return i
+	return -1
+
+
+# --- najechanie, papirus, zakup -----------------------------------------------------------------------------------
+
+## Najechanie na pozycję `key` ("" – nic): aureola za ramką, rozjaśniona ramka, papirus opisu.
+func hover(key: String) -> void:
+	if key == _hover_key:
+		return
+	_hover_key = key
+	_apply_hover(key, false)
+
+
+func _apply_hover(key: String, instant: bool) -> void:
+	var quick := instant or Settings.reduce_motion
+	for s: Dictionary in _slots:
+		var on := str(s["key"]) == key
+		var fr := s["frame"] as Control
+		var halo := s["halo"] as Control
+		var lit := FRAME_LIT if on else 1.0
+		var ha := HALO_A if on else 0.0
+		if quick:
+			fr.modulate = Color(lit, lit, lit)
+			halo.modulate.a = ha
+		else:
+			var tw := fr.create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+			tw.tween_property(fr, "modulate", Color(lit, lit, lit), FADE_S)
+			tw.tween_property(halo, "modulate:a", ha, FADE_S)
+	_show_tip(key, quick)
+
+
+## Klik w ramkę = kupno. Zablokowane / nie stać – nic (powód na papirusie).
+func buy(key: String) -> void:
 	var it := _find(key)
-	if it.is_empty():
+	if it.is_empty() or str(it["why"]) != "":
+		if not it.is_empty():
+			AudioHub.play("ui_error")  # nie stać / zablokowane (dźwięk v2, 21.12.2026)
 		return
 	var a: Dictionary = it["act"]
 	var params: Dictionary = (a.get("params", {}) as Dictionary).duplicate()
-	var auto: Array = ((a.get("preview", {}) as Dictionary).get("crystals_auto", []) as Array)
-	if a["id"] == &"buy_schematic" and not auto.is_empty():
-		params["crystals"] = auto.duplicate()  # kryształy wybiera automat (jak Stół bez ręcznego wyboru)
 	var res := GameAPI.decide({"id": String(a["id"]), "params": params})
-	if bool(res.get("ok", false)):
-		if a["id"] == &"build_machine":
-			close_requested.emit()  # 18.12 (autor): Maszyna kupiona → ekran główny, promień przywołania
-			return
-		_sold_key = key
-		_sold_name = str(it["name"])
-		_sold_left = SOLD_S
 	_sig = ""
 	refresh()
+	if bool(res.get("ok", false)):
+		_flash(key)
 
 
-# --- oprawy rysowane kodem (tokeny Pal; obrys, światło krawędzi i cień dodaje Prop) -------------------------------
-
-## Deska półki: wierzch `flesh-dark` z blikiem, czoło `void-2` ze słojami, żelazne wsporniki, zacieki `scab`.
-class _Plank:
-	extends Control
-
-	const THICK := 28.0
-	const BRACKET := 44.0
-
-	func _init(w: float) -> void:
-		custom_minimum_size = Vector2(w, THICK + BRACKET)
-		size = custom_minimum_size
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-	func _draw() -> void:
-		var w := size.x
-		for bx: float in [w * 0.08, w * 0.5, w * 0.92]:
-			var tri := PackedVector2Array([Vector2(bx - 18, THICK), Vector2(bx + 18, THICK),
-				Vector2(bx + 4, THICK + BRACKET), Vector2(bx - 4, THICK + BRACKET)])
-			draw_colored_polygon(tri, Pal.IRON_SHADOW)
-			draw_line(Vector2(bx - 18, THICK), Vector2(bx - 4, THICK + BRACKET), Pal.ASH_LIGHT, 2.0, false)
-		draw_rect(Rect2(0, 0, w, THICK), Pal.VOID_2)
-		draw_rect(Rect2(0, 0, w, 9), Pal.FLESH_DARK)
-		draw_rect(Rect2(0, 0, w, 2), Pal.BONE_SHADE)
-		draw_rect(Rect2(0, THICK - 5, w, 5), Pal.VOID_DEEP)
-		var x := 30.0
-		var k := 0
-		while x < w - 40.0:  # słoje i zacieki (deterministycznie)
-			draw_rect(Rect2(x, 14 + (k % 3) * 3, 60 + (k * 37) % 50, 2), Pal.WALL_SEAM)
-			if k % 3 == 1:
-				var len := 10.0 + float((k * 13) % 22)
-				draw_rect(Rect2(x + 20, THICK - 4, 4, len), Pal.SCAB)
-				draw_rect(Rect2(x + 19, THICK - 4 + len, 6, 4), Pal.SCAB_DARK)
-			x += 110.0 + float((k * 29) % 60)
-			k += 1
+## Udany zakup: aureola na chwilę w pełni, potem wraca do stanu najechania.
+func _flash(key: String) -> void:
+	var i := _slot_index(key)
+	if i < 0 or Settings.reduce_motion:
+		return
+	var halo := _slots[i]["halo"] as Control
+	halo.modulate.a = 1.0
+	var tw := halo.create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_property(halo, "modulate:a", HALO_A if _hover_key == key else 0.0, FLASH_S)
 
 
-## Kamienny postument pod Maszyną: wierzch `panel` z blikiem, czoło `wall-seam` ze spoinami, plama `scab`.
-class _Plinth:
-	extends Control
-
-	const H := 36.0
-
-	func _init(w: float) -> void:
-		custom_minimum_size = Vector2(w, H)
-		size = custom_minimum_size
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-	func _draw() -> void:
-		var w := size.x
-		draw_rect(Rect2(0, 0, w, H), Pal.WALL_SEAM)
-		draw_rect(Rect2(0, 0, w, 10), Pal.PANEL)
-		draw_rect(Rect2(0, 0, w, 2), Pal.ASH_LIGHT)
-		draw_rect(Rect2(0, H - 5, w, 5), Pal.VOID_DEEP)
-		for i in 3:
-			draw_rect(Rect2(w * (0.25 + 0.25 * i), 12, 2, H - 17), Pal.VOID_2)
-		draw_rect(Rect2(w * 0.18, 3, w * 0.3, 5), Pal.SCAB_DARK)
-		draw_rect(Rect2(w * 0.3, 8, 4, H - 8), Pal.SCAB)
-
-
-## Żelazna szyna haków (schematy): belka z nitami, rdza spod nitów.
-class _Rail:
-	extends Control
-
-	const H := 26.0
-
-	func _init(w: float) -> void:
-		custom_minimum_size = Vector2(w, H)
-		size = custom_minimum_size
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-	func _draw() -> void:
-		var w := size.x
-		draw_rect(Rect2(0, 0, w, H), Pal.VOID_2)
-		draw_rect(Rect2(0, 0, w, 5), Pal.PANEL)
-		draw_rect(Rect2(0, 0, w, 2), Pal.ASH_LIGHT)
-		draw_rect(Rect2(0, H - 6, w, 6), Pal.VOID_DEEP)
-		var n := int(w / 96.0)
-		for i in n + 1:
-			var p := Vector2(16 + (w - 32) * float(i) / float(maxi(1, n)), 12)
-			draw_rect(Rect2(p + Vector2(-2, 5), Vector2(4, 14)), Pal.SCAB_DARK)
-			draw_circle(p, 5.0, Pal.VOID_DEEP, true, -1.0, false)
-			draw_circle(p + Vector2(-1, -1), 3.0, Pal.FLESH_DARK, true, -1.0, false)
+func _build_tip() -> void:
+	var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TIP_META))
+	var full := Vector2(meta["size"][0], meta["size"][1]) * TIP_SCALE
+	var field_w := 1920.0 - float(SidePanelJ4.frame_width())
+	_tip = Control.new()
+	_tip.name = "Tip"
+	_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tip.clip_contents = true
+	_tip.size = full
+	_tip.position = Vector2(clampf(roundf(float(_geo.get("row_cx_bg", 700)) - full.x * 0.5), MARGIN,
+		field_w - MARGIN - full.x), 1080.0 - TIP_BOTTOM - full.y)
+	_tip_x = _tip.position.x
+	_field.add_child(_tip)
+	_tip_inner = Control.new()
+	_tip_inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tip_inner.size = full
+	_tip.add_child(_tip_inner)
+	var bg := UiAssets.sprite(&"shop_parchment")
+	bg.size = full
+	bg.custom_minimum_size = full
+	_tip_inner.add_child(bg)
+	_tip_name = UiBits.label("", &"LabelTitle", Pal.VOID)
+	_tip_name.name = "Name"
+	_tip_name.uppercase = true
+	_tip_name.clip_text = true
+	_tip_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_tip_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_tip_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_place(_tip_name, meta["name"])
+	_tip_inner.add_child(_tip_name)
+	_tip_desc = UiBits.label("", &"LabelBody", Pal.SCAB_DEEP)
+	_tip_desc.name = "Desc"
+	_tip_desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_tip_desc.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	_tip_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_tip_desc.max_lines_visible = 2
+	_tip_desc.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_place(_tip_desc, meta["desc"])
+	_tip_inner.add_child(_tip_desc)
+	_tip.visible = false
 
 
-## Rzeźnicki hak spod szyny: trzon, łuk w dół i czubek w górę (przebija pergamin), zaciek `scab` z czubka.
-class _Hook:
-	extends Control
-
-	func _init() -> void:
-		custom_minimum_size = Vector2(40, ShopScreen.HOOK_TIP + 26)
-		size = custom_minimum_size
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-	func _draw() -> void:
-		var cx := size.x * 0.5 - 8.0
-		var low := ShopScreen.HOOK_TIP - 9.0  # środek łuku; dno haka = HOOK_TIP
-		draw_rect(Rect2(cx - 7, 0, 14, 8), Pal.IRON_SHADOW)  # obejma na szynie
-		draw_rect(Rect2(cx - 7, 0, 14, 2), Pal.ASH_LIGHT)
-		draw_line(Vector2(cx, 8), Vector2(cx, low), Pal.IRON_SHADOW, 5.0, false)
-		draw_line(Vector2(cx - 2, 8), Vector2(cx - 2, low), Pal.ASH_LIGHT, 1.5, false)
-		draw_arc(Vector2(cx + 9, low), 9.0, PI, 0.0, 14, Pal.IRON_SHADOW, 5.0, false)
-		draw_line(Vector2(cx + 18, low), Vector2(cx + 18, low - 14), Pal.IRON_SHADOW, 4.0, false)
-		draw_line(Vector2(cx + 17, low - 4), Vector2(cx + 17, low - 14), Pal.BONE_SHADE, 1.5, false)
-		draw_rect(Rect2(cx + 7, ShopScreen.HOOK_TIP - 2, 4, 16), Pal.SCAB)  # zaciek z przebicia
-		draw_circle(Vector2(cx + 9, ShopScreen.HOOK_TIP + 18), 3.0, Pal.SCAB, true, -1.0, false)
+static func _place(c: Control, r: Array) -> void:
+	c.position = Vector2(float(r[0]), float(r[1])) * TIP_SCALE
+	c.size = Vector2(float(r[2]), float(r[3])) * TIP_SCALE
 
 
-## Ogonek dymku w dół, ku demonowi (pikselowy: wypełnienie `void`, krawędź `ink` + `scab`).
-class _Tail:
-	extends Control
+## Papirus: rozwinięcie od środka w poziomie (szerokość skokowo co piksel lp), potem treść. Ta sama pozycja
+## (np. po przebudowie rzędu) – tylko podmiana tekstu, bez ponownego rozwijania.
+func _show_tip(key: String, quick: bool) -> void:
+	if _tip == null:
+		return
+	var it := _find(key)
+	if it.is_empty():
+		if _tip_tw != null and _tip_tw.is_valid():
+			_tip_tw.kill()
+		_tip.visible = false
+		_tip_key = ""
+		return
+	_fill_tip(it)
+	if _tip.visible and key == _tip_key:
+		return
+	_tip_key = key
+	if _tip_tw != null and _tip_tw.is_valid():
+		_tip_tw.kill()
+	_tip.visible = true
+	if quick:
+		_tip_width(1.0)
+		return
+	_tip_width(0.15)
+	_tip_tw = create_tween()
+	_tip_tw.tween_method(_tip_width, 0.15, 1.0, TIP_OPEN_S).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
-	func _init() -> void:
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	func _draw() -> void:
-		var w := size.x
-		var h := size.y
-		draw_colored_polygon(PackedVector2Array([Vector2(0, 0), Vector2(w, 0), Vector2(w * 0.5, h)]), Pal.INK)
-		draw_colored_polygon(PackedVector2Array([Vector2(5, 0), Vector2(w - 5, 0), Vector2(w * 0.5, h - 7)]),
-			Pal.SCAB)
-		draw_colored_polygon(PackedVector2Array([Vector2(9, 0), Vector2(w - 9, 0), Vector2(w * 0.5, h - 12)]),
-			Pal.VOID)
+func _tip_width(k: float) -> void:
+	var full := _tip_inner.size.x
+	var w := roundf(full * k / (2.0 * TIP_SCALE)) * 2.0 * TIP_SCALE
+	var x0 := roundf((full - w) * 0.5 / TIP_SCALE) * TIP_SCALE
+	_tip.position.x = _tip_x + x0
+	_tip.size.x = w
+	_tip_inner.position.x = -x0
+	_tip_name.modulate.a = 1.0 if k >= 0.99 else 0.0
+	_tip_desc.modulate.a = _tip_name.modulate.a
+
+
+## Nazwa (· powód blokady) i opis.
+func _fill_tip(it: Dictionary) -> void:
+	var why := str(it["why"])
+	var extra := tr("WHY_%s" % why.to_upper()) if why != "" else ""
+	_tip_name.text = str(it["name"]) + ("  ·  " + extra if extra != "" else "")
+	var d := str(it["desc"])
+	_tip_desc.text = d if d != "" else tr("UI_SHOP_UNKNOWN_DESC")

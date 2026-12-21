@@ -15,7 +15,8 @@
 #   ROBOCZE). T3 Nadplata: pay(currency, overpay) – kwota × tribute.overpay_mult, zwykla splata + tribute.overpay_sand_s
 #   piasku (Hourglass.add_sand, poza limitem zabojstw), najwyzej tribute.overpay_limit na zycie.
 # Nastroj demona: licznik mood (+1 / −1) – w grze nie ma statu nastroju; pole mood_delta w zdarzeniach (ROBOCZE).
-# Dymek: DemonSystem.say(KIND_TRIBUTE) – poza limitem speech_gap_s, wypiera dialogi, w pauzie stoi.
+# Dymek: tylko zadanie (DemonSystem.say(KIND_TRIBUTE) – okno z PAY, w pauzie stoi). 21.12.2026 (decyzja autora –
+# demon nie mowi poza samouczkiem): bez kwestii zapowiedzi i rozstrzygniecia (zapowiedz = plakietka z run.tribute).
 # Specyfikacja: docs/mechaniki/17_danina.md, API.md. Instancja: Run.tribute.
 class_name TributeSystem
 extends RefCounted
@@ -31,10 +32,7 @@ const WHY_NO_CURRENCY: StringName = &"no_currency"
 const WHY_LIMIT: StringName = &"limit"
 ## Zrodlo piasku z Nadplaty (sand_added.source).
 const SOURCE_OVERPAY: StringName = &"tribute_overpay"
-const KEY_SOON := "DEMON_TRIBUTE_SOON"
 const KEY_DEMAND := "DEMON_TRIBUTE_DEMAND"
-const KEY_PAID := "DEMON_TRIBUTE_PAID"
-const KEY_MISSED := "DEMON_TRIBUTE_MISSED"
 const SAVE_SKIP: Array[StringName] = [&"demon"]
 ## Seria braków, od której działa miss_streak_mult („druga z rzędu”, D248) – reguła, nie liczba balansu.
 const STREAK_FROM: int = 2
@@ -226,12 +224,6 @@ func _announce() -> void:
 	var in_s := DB.balance.ticks_to_s(maxi(0, left_ticks))
 	EventBus.emit(&"tribute_announced", {"n": demanded + 1, "in_s": in_s, "interval_s": DB.balance.ticks_to_s(total_ticks),
 		"years": Run.years})
-	if demon != null:
-		# Feedback 14.11.2026: zapowiedz = zwykly czas kwestii (pisanie + ui.demon_hold_s), nie in_s – odliczanie
-		# pokazuje plakietka Daniny w UI (run.tribute.next_s).
-		var args := {"s": roundi(in_s)}
-		var ttl := DemonSystem.type_s(KEY_SOON, args) + float(DB.balance.get_value("ui.demon_hold_s", 0.0))
-		demon.say(DemonSystem.KIND_TRIBUTE, KEY_SOON, ttl, args, {"id": "pay_tribute"}, SOURCE)
 
 
 func _demand() -> void:
@@ -322,7 +314,7 @@ func pay(currency: StringName, overpay: bool = false) -> Dictionary:
 		"mood": mood, "left_s": DB.balance.ticks_to_s(maxi(0, left_ticks)), "paid": paid, "overpay": overpay,
 		"sand_s": sand_given, "overpaid": overpaid, "debt_mult": demand_debt_mult}
 	EventBus.emit(&"tribute_paid", p)
-	_close(KEY_PAID)
+	_close()
 	return p
 
 
@@ -349,13 +341,12 @@ func _miss() -> void:
 	EventBus.emit(&"tribute_missed", {"n": demanded, "blood": blood, "souls": souls,
 		"sand_lost": DB.balance.ticks_to_s(taken), "sand_requested_s": s, "streak": miss_streak, "mood_delta": delta,
 		"mood": mood, "missed": missed})
-	_close(KEY_MISSED)
+	_close()
 
 
-func _close(key: String) -> void:
+func _close() -> void:
 	if demon != null:
 		demon.withdraw_kind(DemonSystem.KIND_TRIBUTE)
-		demon.say(DemonSystem.KIND_EVENT, key, -1.0, {}, {}, SOURCE)
 	_schedule()
 
 

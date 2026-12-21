@@ -173,11 +173,7 @@ static func save_years(info: Dictionary) -> Variant:
 	return float(info["years"]) if info.has("years") else null
 
 
-## Blip demona przy pisaniu (AudioHub `demon_blip_low|mid|high`): co drugi widoczny znak, wysokość z kodu litery.
-static func blip(text: String, idx: int) -> void:
-	if idx < 0 or idx >= text.length() or idx % 2 == 1:
-		return
-	var ch := text.unicode_at(idx)
-	if ch == 32:
-		return
-	AudioHub.play(["demon_blip_low", "demon_blip_mid", "demon_blip_high"][ch % 3])
+## Blip demona przy pisaniu – wyrzucony 21.12.2026 (decyzja autora: pikselowe „pikanie” głosu demona niepotrzebne;
+## pliki w assets/sfx/_nieuzywane/). Funkcja zostaje jako no-op, bo wołają ją dymki (intro, samouczek, pasek demona).
+static func blip(_text: String, _idx: int) -> void:
+	pass

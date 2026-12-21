@@ -229,10 +229,10 @@ func _build(p: ReelPlay) -> void:
 			cs["strong"] = bool(cs["strong"]) or strong
 			var on_grid := str(p.grid[int(cells[i])]) if int(cells[i]) < p.grid.size() else ""
 			if wild.has(int(cells[i])) or ReelWildFx.is_wild(on_grid):
-				# pole wildu: przemiana pieczęci w symbol tej linii (cel i koniec przemiany – osobno dla każdej linii)
+				# pole wildu: w źrenicy na chwilę symbol tej linii (osobno dla każdej linii pola)
 				cs["wild"] = true
 				var tg: Dictionary = cs.get("wild_to", {})
-				tg[th] = [str(sh["sym"]), maxf(ReelWildFx.HOLD_MIN_S, float(sh["t1"]) - th - ReelWildFx.BACK_S)]
+				tg[th] = str(sh["sym"])
 				cs["wild_to"] = tg
 			_cells[int(cells[i])] = cs
 		if strong and not Settings.reduce_motion and Settings.screen_shake:
@@ -358,11 +358,7 @@ func _tick_cells(rm: bool) -> void:
 		var sym := str(cs["sym"])
 		var c := grid.cell_center(cell)
 		if cs.get("wild", false):
-			if not rm and a >= ReelWildFx.RISE.x and _once("wild_%d_%s" % [cell, _hit_t(cs)]):
-				var wp := _cell_fx[cell]["parts"] as ReelWinFxParts
-				wp.burst(&"ember", c - grid.cell_rect(cell).position + ReelWildFx.DISH_OFF, 14 if cs["strong"] else 9,
-					Vector2.UP, PI, Vector2(60, 220), Vector2(0.4, 0.9), Vector2(3, 6), Vector2(14, 14))
-			continue
+			continue  # wild bez cząstek – tylko akcent źrenicy (ReelWildFx)
 		if not rm and ReelWinFxSym.has_parts(sym):
 			for bu: Dictionary in ReelWinFxSym.bursts(sym, bool(cs["strong"])):
 				if a >= float(bu["at"]) and _once("sym_%d_%s_%s_%s" % [cell, bu["kind"], bu["at"], _hit_t(cs)]):
@@ -460,7 +456,7 @@ func _draw_cell_layer(n: String, l: Control, cell: int) -> void:
 	if n == "sym":
 		l.draw_texture(grid.tile(cell), grid.cell_rect(cell).position)
 	if cs.get("wild", false):
-		_draw_wild_layer(n, l, cs, a, c, env)
+		_draw_wild_layer(n, l, cell, cs, a, c, env)
 		return
 	if a < 0.0:
 		if n == "sym":
@@ -485,26 +481,25 @@ func _draw_cell_layer(n: String, l: Control, cell: int) -> void:
 					_draw_part(l, cmd, c, env)
 
 
-## Pole wildu: pieczęć przemienia się w symbol linii (ReelWildFx) – rdzeń i znak w warstwie symbolu, błysk w `sil`,
-## rozbłysk laku w `front_add`; części symbolu linii (krew, łzy…) pomijane – pole pokazuje przemianę.
-func _draw_wild_layer(n: String, l: Control, cs: Dictionary, a: float, c: Vector2, env: float) -> void:
+## Pole wildu (ReelWildFx): oko z krótkim akcentem źrenicy (mały symbol linii) w warstwie symbolu, błysk trafienia
+## w `sil` jak u zwykłych symboli; części symbolu linii (krew, łzy…) pomijane.
+func _draw_wild_layer(n: String, l: Control, cell: int, cs: Dictionary, a: float, c: Vector2, env: float) -> void:
 	if a < 0.0:
 		if n == "sym":
 			var full := grid.sym_texture(ReelWildFx.ID)
 			l.draw_texture(full, (c - full.get_size() * 0.5).round())
 		return
-	var to: Array = (cs.get("wild_to", {}) as Dictionary).get(_hit_t(cs), [str(cs["sym"]), ReelWildFx.HOLD_MIN_S])
-	var target := str(to[0])
+	var target := str((cs.get("wild_to", {}) as Dictionary).get(_hit_t(cs), str(cs["sym"])))
 	var has_t := not ReelWildFx.is_wild(target) and target != ""
-	var st := ReelWildFx.morph_state(a, bool(cs["strong"]), float(to[1]), has_t)
-	var tex := grid.sym_texture(target) if has_t else null
+	var st := ReelWildFx.win_state(a, has_t)
+	# podświetlenie pola i błysk – te same co u zwykłych pól linii (stan symbolu linii)
+	var ln := ReelWinFxSym.state(str(cs["sym"]), a, bool(cs["strong"]), Settings.reduce_motion)
 	match n:
 		"sym":
-			ReelWildFx.draw_morph(l, c, st, tex, env)
+			_draw_tint(l, cell, ln["tint"], a, env)
+			ReelWildFx.draw_win(l, c, st, grid.sym_texture(target) if has_t else null)
 		"sil":
-			ReelWildFx.draw_flash(l, c, st, tex, env)
-		"front_add":
-			ReelWildFx.draw_ring(l, c, st, env, bool(cs["strong"]))
+			ReelWildFx.draw_flash(l, c, st, float(ln["flash"]) * env)
 
 
 ## Symbol pola; `jaw` > 0 – dolna część tekstury (szczęka czaszki, od ReelWinFxSym.JAW_SPLIT) opuszczona o tyle px.

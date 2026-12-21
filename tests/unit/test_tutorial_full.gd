@@ -76,12 +76,12 @@ func test_priority_queue() -> void:
 	_quiet_life()
 	_entry("FIRST_KEY")["priority"] = 5
 	_entry("FIRST_RESTOCK")["priority"] = 12
-	Run.demon.say(DemonSystem.KIND_DIALOG, "DEMON_LIFE_RESTART", 1.0, {"n": 1})
+	Run.demon.say(DemonSystem.KIND_TUTORIAL, "TUT_TEST_BUSY", 1.0)
 	EventBus.emit(&"key_gained", {"count": 1, "keys": 1, "source": "test"})
 	EventBus.emit(&"counter_restocked", {})
-	assert_eq(rec.count("tutorial_shown"), 0, "demon mowi – kwestie czekaja")
+	assert_eq(rec.count("tutorial_shown"), 0, "trwa kwestia samouczka – kolejne czekaja")
 	assert_eq(rec.count("tutorial_queued"), 2)
-	GameAPI.advance(DB.balance.s_to_ticks(1.0 + DemonSystem.type_s("DEMON_LIFE_RESTART", {"n": 1})) + 2)
+	GameAPI.advance(DB.balance.s_to_ticks(1.0 + DemonSystem.type_s("TUT_TEST_BUSY")) + 2)
 	assert_eq(_shown(), ["FIRST_RESTOCK"], "wyzszy priorytet pierwszy")
 	Run.demon.dismiss()
 	GameAPI.advance(2)
@@ -89,21 +89,43 @@ func test_priority_queue() -> void:
 	assert_true(Meta.tutorial_flags["FIRST_KEY"], "flaga przy pokazaniu")
 
 
-func test_offer_blocks_tutorial() -> void:
+## 21.12.2026 (decyzja autora – demon nie mowi poza samouczkiem): oferta schematu / Drobnego Druku nie zajmuje
+## dymka, wiec nie opoznia niemodalnego kroku samouczka.
+func test_offer_does_not_block_tutorial() -> void:
 	_quiet_life()
-	Run.demon.say(DemonSystem.KIND_OFFER, "TUT_FIRST_OFFER", 1.0, {}, {"type": "schematic"})
+	Meta.tutorial_flags["FIRST_OFFER"] = true
+	Meta.tutorial_flags["FIRST_FINE_PRINT"] = true
+	Run.schematics.make_offer()
+	Run.envelopes.make_fine_print_offer()
+	assert_true(Run.demon.current.is_empty(), "oferta bez dymka")
 	EventBus.emit(&"key_gained", {"count": 1, "keys": 1, "source": "test"})
-	GameAPI.advance(5)
-	assert_eq(rec.count("tutorial_shown"), 0, "oferta ma pierwszenstwo (W2)")
-	assert_false(bool(Meta.tutorial_flags.get("FIRST_KEY", false)), "flaga nie ustawiona przed pokazaniem")
-	Run.demon.withdraw_offers()
+	assert_eq(_shown(), ["FIRST_KEY"], "krok samouczka od razu")
+
+
+## 21.12.2026: zdarzenia, przy ktorych demon kiedys mowil (Waga, rzadka ofiara, karta Losu, ostatnia minuta,
+## Borrowed Minute), nie zajmuja dymka – niemodalny krok samouczka wychodzi w tym samym ticku.
+func test_former_demon_lines_do_not_delay_tutorial() -> void:
+	_quiet_life()
+	for e: Dictionary in DB.tutorial:
+		if str(e["flag"]) != "FIRST_KEY":
+			Meta.tutorial_flags[str(e["flag"])] = true
+	var speech := Recorder.new(["demon_speech"])
+	EventBus.emit(&"scales_changed", {"scales": "bloody", "prev": "even"})
+	EventBus.emit(&"victim_arrived", {"rare": true, "rare_kind": "innocent"})
+	EventBus.emit(&"card_applied", {"ok": true, "is_bad": true})
+	Run.sand_ticks = DB.balance.s_to_ticks(30.0)
 	GameAPI.advance(2)
-	assert_eq(_shown(), ["FIRST_KEY"])
+	assert_true(Run.demon.current.is_empty() and Run.demon.queue.is_empty(), "demon milczy")
+	EventBus.emit(&"key_gained", {"count": 1, "keys": 1, "source": "test"})
+	assert_true(_shown().has("FIRST_KEY"), "krok samouczka bez opoznienia")
+	for p: Dictionary in speech.of("demon_speech"):
+		assert_eq(p["kind"], "tutorial", "poza samouczkiem demon_speech nie pada")
+	speech.stop()
 
 
 func test_immediate_priority_goes_straight_to_demon() -> void:
 	_quiet_life()
-	Run.demon.say(DemonSystem.KIND_DIALOG, "DEMON_LIFE_RESTART", 3.0, {"n": 1})
+	Run.demon.say(DemonSystem.KIND_TUTORIAL, "TUT_TEST_BUSY", 3.0)
 	EventBus.emit(&"alarm_started", {"sand_s": 29.0, "threshold_s": 30.0})
 	assert_eq(_shown(), ["FIRST_ALARM"], "alarm (priorytet 20) bez czekania")
 
@@ -167,7 +189,7 @@ func test_hint_target_event() -> void:
 
 func test_queue_cap_and_ttl() -> void:
 	_quiet_life()
-	Run.demon.say(DemonSystem.KIND_DIALOG, "DEMON_LIFE_RESTART", 200.0, {"n": 1})
+	Run.demon.say(DemonSystem.KIND_TUTORIAL, "TUT_TEST_BUSY", 200.0)
 	EventBus.emit(&"key_gained", {"count": 1, "keys": 1, "source": "test"})
 	EventBus.emit(&"counter_restocked", {})
 	EventBus.emit(&"trophy_hung", {})

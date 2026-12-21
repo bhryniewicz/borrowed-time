@@ -1,6 +1,6 @@
 # Zakładka DEMON prawego panelu (M4; makieta ScreenDemonCounter `tab==='demon'`): skrót cen Lady (towary M4 ze
-# snapshotu `run.counter.items`: nazwa + cena liczbą albo MAX / SOLD OUT), notka i przycisk `GO TO THE COUNTER`
-# (`open_counter` – pauza w akcji) albo `BACK TO THE CELLAR` (`close_screen`) przy otwartej Ladzie. Nic nie liczy.
+# snapshotu `run.counter.items`: nazwa + cena liczbą albo MAX / SOLD OUT) i notka. Przycisk do Lady usunięty
+# 21.12.2026 (Lada wyrzucona – jedyny sklep to ShopScreen z prawego panelu). Nic nie liczy.
 class_name DemonTab
 extends VBoxContainer
 
@@ -42,17 +42,7 @@ func refresh() -> void:
 			add_child(_row(items[id]))
 	var note := UiBits.label(tr("UI_DEMON_NOTE"), &"LabelBody")
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD
-	add_child(note)
-	var at_counter := Run.screen() == &"counter"
-	var b := RoomBits.panel_button(tr("UI_BACK_TO_CELLAR") if at_counter else tr("UI_GO_TO_COUNTER"), true)
-	var can := at_counter
-	for a: Dictionary in GameAPI.available_actions():
-		if a["id"] == &"open_counter":
-			can = can or bool(a.get("enabled", false))
-	b.disabled = not can
-	b.pressed.connect(func() -> void:
-		GameAPI.decide({"id": "close_screen" if at_counter else "open_counter"}))
-	add_child(b)
+	add_child(note)  # 21.12.2026: przycisk „do Lady” usunięty – Lada (CounterScreen) wyrzucona, sklep = ShopScreen
 
 
 func _row(it: Dictionary) -> Control:

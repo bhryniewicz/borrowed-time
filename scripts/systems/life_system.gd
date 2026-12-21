@@ -65,15 +65,16 @@ func dispose() -> void:
 	_connections.clear()
 
 
-## Start zycia: piasek = start_sand (staty po efektach startu). Od drugiego zycia demon mowi „Again. Life n.”.
+## Start zycia: piasek = start_sand (staty po efektach startu).
 func on_life_start() -> void:
 	Hourglass.start_life(DB.balance.s_to_ticks(effects.stat(&"start_sand")))
 
 
-## Po life_started (zdarzenia startu juz w dzienniku).
+## Po life_started (zdarzenia startu juz w dzienniku): kwestia samouczka przeniesiona z poprzedniego zycia
+## (np. TUT_FIRST_DEATH) wychodzi od razu.
 func after_life_started() -> void:
-	if Run.life_index > 1 and demon != null:
-		demon.say(DemonSystem.KIND_DIALOG, "DEMON_LIFE_RESTART", -1.0, {"n": Run.life_index})
+	if demon != null:
+		demon.show_pending()
 
 
 func tick(_ticks: int = 1) -> void:
@@ -105,8 +106,6 @@ func before_death() -> bool:
 		"source": String(r["source"]), "amount_s": DB.balance.ticks_to_s(ticks), "sand_s": Hourglass.sand_s(),
 		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks), "left": effects.rescues_left(),
 	})
-	if demon != null:
-		demon.say(DemonSystem.KIND_DIALOG, "DEMON_BORROWED_MINUTE")
 	return true
 
 

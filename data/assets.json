@@ -1098,15 +1098,15 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "placeholder proceduralny (20.12.2026): art/v3/gen_reel_wild.py – „Pieczęć Wszystkiego” (koncepcja A1), docelowo ComfyUI",
+      "source": "placeholder proceduralny (21.12.2026): art/v3/gen_reel_wild.py – „Oko w okuciu” (koncepcja B), docelowo ComfyUI",
       "display_scale": 1,
       "filter": "linear",
       "accent": "bone-shade",
-      "note": "automat 3×3: symbol WILD (id `wild`) – zastępuje każdy symbol linii. Bordowy lak, pas ośmiu glifów (po jednym na symbol bębna), gwiazda ośmiu dróg z okiem; ułamana krawędź, ściekający lak. Środek PNG = środek pola. Spoczynek: statyczny + puls glifów (ReelGrid, bez taśmy idle_wild); wygrana: przemiana znaku w symbol linii (ReelWinFx, reel_sym_wild_core/_sigil/_glyphs)"
+      "note": "automat 3×3: symbol WILD (id `wild`) – zastępuje każdy symbol linii. Żelazna moneta-oko: okucie z czterema kolcami i ośmioma nitami, przekrwione oko z czerwoną tęczówką i pionową źrenicą. Środek PNG = środek pola. Spoczynek: statyczny + rzadkie mrugnięcie (reel_sym_wild_blink); wygrana: jak zwykły symbol linii + źrenica rozszerza się i pokazuje mały symbol linii (reel_sym_wild_open, ReelWildFx)"
     },
     {
-      "id": "reel_sym_wild_core",
-      "file": "assets/ui/reels/sym_wild_core.png",
+      "id": "reel_sym_wild_open",
+      "file": "assets/ui/reels/sym_wild_open.png",
       "size": [
         84,
         84
@@ -1115,14 +1115,14 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "placeholder proceduralny (20.12.2026): art/v3/gen_reel_wild.py – „Pieczęć Wszystkiego” (koncepcja A1), docelowo ComfyUI",
+      "source": "placeholder proceduralny (21.12.2026): art/v3/gen_reel_wild.py – „Oko w okuciu” (koncepcja B), docelowo ComfyUI",
       "display_scale": 1,
       "filter": "linear",
-      "note": "część WILD do przemiany: pieczęć bez znaku środka (puste zagłębienie odcisku – w nim pojawia się zastępowany symbol). core + sigil = reel_sym_wild piksel w piksel"
+      "note": "stan WILD na wygranej linii: rozszerzona źrenica z jasnym dnem – ReelWildFx rysuje w niej mały symbol, który wild zastępuje (ok. 0,6 s; „Ogranicz ruch”: na stałe w pokazie). Płótno i środek jak reel_sym_wild"
     },
     {
-      "id": "reel_sym_wild_sigil",
-      "file": "assets/ui/reels/sym_wild_sigil.png",
+      "id": "reel_sym_wild_blink",
+      "file": "assets/ui/reels/sym_wild_blink.png",
       "size": [
         84,
         84
@@ -1131,26 +1131,10 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "placeholder proceduralny (20.12.2026): art/v3/gen_reel_wild.py – „Pieczęć Wszystkiego” (koncepcja A1), docelowo ComfyUI",
+      "source": "placeholder proceduralny (21.12.2026): art/v3/gen_reel_wild.py – „Oko w okuciu” (koncepcja B), docelowo ComfyUI",
       "display_scale": 1,
       "filter": "linear",
-      "note": "część WILD do przemiany: sam znak środka (gwiazda ośmiu dróg z okiem), płótno i środek jak reel_sym_wild"
-    },
-    {
-      "id": "reel_sym_wild_glyphs",
-      "file": "assets/ui/reels/sym_wild_glyphs.png",
-      "size": [
-        84,
-        84
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "placeholder proceduralny (20.12.2026): art/v3/gen_reel_wild.py – „Pieczęć Wszystkiego” (koncepcja A1), docelowo ComfyUI",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "część WILD: pas glifów (maska w kolorze bone) – kod barwi go (modulate Pal.*) jako żar przy przemianie i puls spoczynku"
+      "note": "klatka mrugnięcia WILD (powieka zamknięta) – rzadkie mrugnięcie w spoczynku (ReelWildFx.draw_idle; „Ogranicz ruch”: bez mrugania). Płótno i środek jak reel_sym_wild"
     },
     {
       "id": "side_panel_bonus_top",
@@ -57352,6 +57336,74 @@
       "note": "skupione promienie (56, różnej długości, szybko gasnące) – białe światło zdobytego schematu"
     },
     {
+      "id": "big_event_grenze_bone_big",
+      "file": "assets/ui/big_event/grenze/glyphs_bone_big.png",
+      "category": "Interfejs",
+      "size": [
+        2048,
+        2564
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "filter": "linear",
+      "frames": 1,
+      "meta": "assets/ui/big_event/grenze/glyphs.json",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_big_event_grenze_white.py – Grenze Gotisch Black (OFL, OFL_GrenzeGotisch.txt obok), 21.12.2026",
+      "note": "atlas glifów „ZDOBYTO SCHEMAT!” układ C1 (BigEventDiagTitle, wielkie słowo, krój 190 px): lico kość → cień kości → ciało, cień wewnętrzny, czarna obwódka, rant cienia kości, obrys ink (domyślne – czytelniejszy gotyk); 3 warstwy na glif (back, inner, face)"
+    },
+    {
+      "id": "big_event_grenze_bone_small",
+      "file": "assets/ui/big_event/grenze/glyphs_bone_small.png",
+      "category": "Interfejs",
+      "size": [
+        2048,
+        432
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "filter": "linear",
+      "frames": 1,
+      "meta": "assets/ui/big_event/grenze/glyphs.json",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_big_event_grenze_white.py – Grenze Gotisch Black (OFL, OFL_GrenzeGotisch.txt obok), 21.12.2026",
+      "note": "atlas glifów „ZDOBYTO SCHEMAT!” układ C1 (BigEventDiagTitle, małe słowo, krój 76 px): lico kość → cień kości → ciało, cień wewnętrzny, czarna obwódka, rant cienia kości, obrys ink (domyślne – czytelniejszy gotyk); 3 warstwy na glif (back, inner, face)"
+    },
+    {
+      "id": "big_event_grenze_pure_big",
+      "file": "assets/ui/big_event/grenze/glyphs_pure_big.png",
+      "category": "Interfejs",
+      "size": [
+        2048,
+        2876
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "filter": "linear",
+      "frames": 1,
+      "meta": "assets/ui/big_event/grenze/glyphs.json",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_big_event_grenze_white.py – Grenze Gotisch Black (OFL, OFL_GrenzeGotisch.txt obok), 21.12.2026",
+      "note": "atlas glifów „ZDOBYTO SCHEMAT!” układ C1 (BigEventDiagTitle, wielkie słowo, krój 190 px): czysta biel jak makieta C1 (lico kość/kość/cień kości, biały rant) – alternatywa; 3 warstwy na glif (back, inner, face)"
+    },
+    {
+      "id": "big_event_grenze_pure_small",
+      "file": "assets/ui/big_event/grenze/glyphs_pure_small.png",
+      "category": "Interfejs",
+      "size": [
+        2048,
+        440
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "filter": "linear",
+      "frames": 1,
+      "meta": "assets/ui/big_event/grenze/glyphs.json",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_big_event_grenze_white.py – Grenze Gotisch Black (OFL, OFL_GrenzeGotisch.txt obok), 21.12.2026",
+      "note": "atlas glifów „ZDOBYTO SCHEMAT!” układ C1 (BigEventDiagTitle, małe słowo, krój 76 px): czysta biel jak makieta C1 (lico kość/kość/cień kości, biały rant) – alternatywa; 3 warstwy na glif (back, inner, face)"
+    },
+    {
       "id": "shop_bg",
       "file": "assets/sprites/v3/shop/shop-bg.png",
       "size": [
@@ -57363,7 +57415,7 @@
       "category": "Lada",
       "status": "placeholder",
       "source": "art/v3/gen_shop_bg.py z art/v3/src/sklep_tlo_zrodlo.png (grafika autora, 20.12.2026)",
-      "note": "tło Sklepu Demona bez ramek slotów: całe pole gry sklepu 1920−519 × 1080 (bez górnego paska); pełna wysokość źródła, boki przycięte ~40 px źródła; podgląd tests/scenes/shop_bg_probe",
+      "note": "tło Sklepu Demona bez ramek slotów: całe pole gry sklepu 1920−519 × 1080 (bez górnego paska); pełna wysokość źródła, boki przycięte ~40 px źródła; ekran sklepu scripts/ui/shop_screen.gd (sonda tests/scenes/shop_probe)",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -59219,7 +59271,7 @@
       "file": "assets/ui/shop/shop_parchment.png",
       "size": [
         576,
-        98
+        104
       ],
       "scale": 2,
       "frames": 1,
@@ -59257,6 +59309,74 @@
       "status": "placeholder",
       "source": "art/v3/gen_wide_scroll.py (drążki i brzegi z klatki 0 assets/anim/reels_scrolls/scroll_loop.png, pergamin generowany; tokeny palety)",
       "note": "szeroki niski papirus opisu w stylu papirusów Ocalonego (ekran MASZYNY, 20.12.2026); NinePatch ×2, krańce 24 px grafiki, środek kafelkowany"
+    },
+    {
+      "id": "trial_grenze_glyphs_big",
+      "file": "assets/ui/trial_grenze/glyphs_big.png",
+      "category": "Interfejs",
+      "size": [
+        4096,
+        2228
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "filter": "linear",
+      "frames": 1,
+      "meta": "assets/ui/trial_grenze/glyphs.json",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_trial_grenze.py – krój Grenze Gotisch Black (OFL, art/v3/src/fonty_proba/grenzegotisch_OFL.txt), style z art/v3/makiety/uklad_grenze.py, 21.12.2026",
+      "note": "atlas liter planszy „OSTATECZNA PRÓBA” do przełącznika układu (TrialTitle, ReelBonusBanner.layout_id / --trial-layout): styl „PRÓBA”; 3 warstwy na glif (back, inner, face)"
+    },
+    {
+      "id": "trial_grenze_glyphs_small",
+      "file": "assets/ui/trial_grenze/glyphs_small.png",
+      "category": "Interfejs",
+      "size": [
+        4096,
+        336
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "filter": "linear",
+      "frames": 1,
+      "meta": "assets/ui/trial_grenze/glyphs.json",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_trial_grenze.py – krój Grenze Gotisch Black (OFL, art/v3/src/fonty_proba/grenzegotisch_OFL.txt), style z art/v3/makiety/uklad_grenze.py, 21.12.2026",
+      "note": "atlas liter planszy „OSTATECZNA PRÓBA” do przełącznika układu (TrialTitle, ReelBonusBanner.layout_id / --trial-layout): styl „OSTATECZNA”; 3 warstwy na glif (back, inner, face)"
+    },
+    {
+      "id": "trial_grenze_glyphs_big_sh",
+      "file": "assets/ui/trial_grenze/glyphs_big_sh.png",
+      "category": "Interfejs",
+      "size": [
+        4096,
+        2228
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "filter": "linear",
+      "frames": 1,
+      "meta": "assets/ui/trial_grenze/glyphs.json",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_trial_grenze.py – krój Grenze Gotisch Black (OFL, art/v3/src/fonty_proba/grenzegotisch_OFL.txt), style z art/v3/makiety/uklad_grenze.py, 21.12.2026",
+      "note": "atlas liter planszy „OSTATECZNA PRÓBA” do przełącznika układu (TrialTitle, ReelBonusBanner.layout_id / --trial-layout): styl „PRÓBA”, pochylenie 8°; 3 warstwy na glif (back, inner, face)"
+    },
+    {
+      "id": "trial_grenze_glyphs_small_sh",
+      "file": "assets/ui/trial_grenze/glyphs_small_sh.png",
+      "category": "Interfejs",
+      "size": [
+        4096,
+        336
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "filter": "linear",
+      "frames": 1,
+      "meta": "assets/ui/trial_grenze/glyphs.json",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_trial_grenze.py – krój Grenze Gotisch Black (OFL, art/v3/src/fonty_proba/grenzegotisch_OFL.txt), style z art/v3/makiety/uklad_grenze.py, 21.12.2026",
+      "note": "atlas liter planszy „OSTATECZNA PRÓBA” do przełącznika układu (TrialTitle, ReelBonusBanner.layout_id / --trial-layout): styl „OSTATECZNA”, pochylenie 8°; 3 warstwy na glif (back, inner, face)"
     }
   ]
 }

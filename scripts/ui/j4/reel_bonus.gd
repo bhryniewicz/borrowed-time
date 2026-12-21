@@ -50,7 +50,7 @@ var banner: ReelBonusBanner
 var breels: ReelBonusReels
 
 var _backdrop: Control
-var _back_near: Control
+var _edge_light: PanelEdgeLight  # światło z panelu na pole (gładkie; dawniej łuna `poswiata` z ditherem)
 var _frame_band: Control
 var _frame_inner: Control
 var _frame_pieces: Array[TextureRect] = []
@@ -149,8 +149,9 @@ func _build_layers() -> void:
 	# scena pod panelem: łuna i komunikat (pierwsze dziecko panelu – rama panelu rysuje się nad nimi)
 	_backdrop = _ctl("BonusBackdrop", panel)
 	panel.move_child(_backdrop, 0)
-	_back_near = _ctl("Glow", _backdrop, CanvasItem.TEXTURE_FILTER_NEAREST)
-	_back_near.draw.connect(func() -> void: morph.draw_backdrop(_back_near))
+	_edge_light = PanelEdgeLight.new()
+	_edge_light.name = "EdgeLight"
+	_backdrop.add_child(_edge_light)
 	banner = ReelBonusBanner.new()
 	banner.frames = frames
 	banner.visible = false
@@ -358,6 +359,8 @@ func breels_payload() -> Dictionary:
 
 func _to_idle() -> void:
 	state = St.IDLE
+	if _edge_light != null:
+		_edge_light.boost = 0.0
 	morph.t_in = -1.0
 	morph.t_out = -1.0
 	banner.hide_now()
@@ -525,7 +528,8 @@ func _apply_shake(off: Vector2) -> void:
 
 
 func _redraw() -> void:
-	for c: Control in [_back_near, _patches, _low_lin, _low_near, _top_lin, _top_near, _top_add]:
+	_edge_light.boost = morph.glow() if state != St.IDLE and state != St.PENDING else 0.0
+	for c: Control in [_patches, _low_lin, _low_near, _top_lin, _top_near, _top_add]:
 		c.queue_redraw()
 
 

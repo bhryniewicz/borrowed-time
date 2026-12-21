@@ -56,6 +56,10 @@ func _ready() -> void:
 			_resume = true
 		elif a == "--rm":
 			Settings.reduce_motion = true
+		elif a.begins_with("--title-face="):  # lico napisu C1 schematu: bone (domyślne) / pure (czysta biel)
+			BigEventDiagTitle.face_default = v
+		elif a.begins_with("--trial-layout="):  # układ planszy Próby (TrialTitle.IDS), domyślnie „inter”
+			ReelBonusBanner.layout_id = v
 	TranslationServer.set_locale(_lang)
 	(load("res://scripts/systems/tutorial_system.gd") as GDScript).set(&"modal_enabled", false)
 	Save.enabled = false

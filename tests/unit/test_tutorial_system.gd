@@ -67,6 +67,8 @@ func test_flag_once_per_game() -> void:
 func test_flags_survive_meta_roundtrip() -> void:
 	GameAPI.start_life({"seed": 1})
 	GameAPI.advance(DB.balance.s_to_ticks(2.0))
+	var first: Array = rec.of("tutorial_shown").map(func(p: Dictionary) -> String: return p["flag"])
+	assert_gt(first.size(), 0)
 	GameAPI.end_life(&"test")
 	var d := Meta.to_dict()
 	Meta.reset()
@@ -74,7 +76,9 @@ func test_flags_survive_meta_roundtrip() -> void:
 	rec.clear()
 	GameAPI.start_life({"seed": 2})
 	GameAPI.advance(DB.balance.s_to_ticks(2.0))
-	assert_eq(rec.count("tutorial_shown"), 0, "po restarcie gry kwestia juz nie pada")
+	# 21.12.2026: bez „Again. Life n.” demon jest wolny od razu – moze pasc nastepny krok, ale nie juz widziany.
+	for p: Dictionary in rec.of("tutorial_shown"):
+		assert_false(first.has(p["flag"]), "po restarcie gry kwestia %s juz nie pada" % p["flag"])
 
 
 func test_skip_all() -> void:
@@ -105,8 +109,9 @@ func test_death_line_carried_to_next_life() -> void:
 	assert_eq(again.size(), 1)
 	assert_true(again[0]["carried"])
 	assert_eq(rec.count("tutorial_shown"), 0, "flaga nie pada drugi raz")
-	assert_eq(Run.demon.queue.back()["key"], "DEMON_LIFE_RESTART")
-	assert_eq(Run.demon.queue.back()["args"], {"n": 2})
+	# 21.12.2026: demon nie mowi „Again. Life n.” – w kolejce zostaje tylko samouczek.
+	for q: Dictionary in Run.demon.queue:
+		assert_eq(q["kind"], DemonSystem.KIND_TUTORIAL)
 
 
 ## Q-108: TUT_FIRST_OFFER bierze {ttl} z schematics.offer_ttl_s (TextFmt), --override zmienia tekst.

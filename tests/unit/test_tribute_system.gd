@@ -64,11 +64,8 @@ func test_rhythm_and_announce() -> void:
 	_advance_alive(_t(_b("tribute.every_s") - _b("tribute.announce_s")) + 1)
 	assert_eq(rec.call(&"count", "tribute_announced"), 1, "zapowiedz 10 s przed")
 	assert_eq(tr_sys.state, TributeSystem.ANNOUNCED)
-	assert_eq(Run.demon.current["kind"], DemonSystem.KIND_TRIBUTE)
-	assert_eq(Run.demon.current["key"], "DEMON_TRIBUTE_SOON")
-	# Feedback 14.11: dymek zapowiedzi trwa zwykly czas kwestii (pisanie + hold), nie in_s (plakietka liczy w UI).
-	var want := DemonSystem.type_s("DEMON_TRIBUTE_SOON", Run.demon.current["args"]) + float(_b("ui.demon_hold_s"))
-	assert_eq(int(Run.demon.current["ttl_ticks"]), maxi(1, DB.balance.s_to_ticks(want)), "ttl = pisanie + hold")
+	# 21.12.2026: zapowiedz bez kwestii demona (plakietka z run.tribute); dymek tylko przy zadaniu (PAY).
+	assert_true(Run.demon.current.is_empty(), "zapowiedz bez dymka")
 	_advance_alive(_t(_b("tribute.announce_s")))
 	var d: Array = rec.call(&"of", "tribute_demanded")
 	assert_eq(d.size(), 1)

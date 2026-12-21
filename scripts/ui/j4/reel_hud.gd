@@ -141,11 +141,15 @@ func _on_cue(n: StringName, d: Dictionary) -> void:
 			if p != null and p.bonus_entry:
 				return  # wejście w bonus: dźwięk ma wybuch 2 (ReelBigShot), bez dźwięków linii
 			sfx.play(win_sound(str(sh["sym"])), ReelPlay.SND_PREROLL_S)
+			if not (sh.get("wild_cells", []) as Array).is_empty():
+				sfx.play("reel_wild")  # akcent wilda na linii (dźwięk v2, 21.12.2026)
 			if p != null:
 				_imp.append(Vector4(float(sh["t0"]), [4.0, 4.0, 5.0, 6.0][p.tier], 0.30, 0.0))
 		&"total":
 			if p == null:
 				return
+			if p.tier >= 1 and not p.bonus_entry:
+				sfx.play("reel_payout")  # wypłata: żetony/kości (dźwięk v2, 21.12.2026)
 			if p.tier >= 2 and not p.big_shot and not ReelWinFx.owns(p):
 				_imp.append(Vector4(p.tw0, 6.0, 0.36, 0.0))
 				_spawn_sparks(p, SPARKS_T2, p.tw0 + 0.04, LINTEL, 0.6)

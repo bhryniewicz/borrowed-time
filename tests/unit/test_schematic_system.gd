@@ -1,6 +1,7 @@
 extends GutTest
-# SchematicSystem (M5 §12): Stol kreslarski – stany wezlow, cele D5b (30/60 + lup), zakup (waluty, piasek, Zlom,
-# krysztaly z zapasu ogolnego), perki Kreslarza, oferta demona (S3, D4), sylwetki, legendarne. Liczby z danych.
+# SchematicSystem (M5 §12): Stol kreslarski – stany wezlow, cele D5b (30/60 + lup), cena karty oferty, perki
+# Kreslarza, oferta demona (S3, D4), sylwetki, legendarne. Zakupu schematu nie ma (decyzja autora 21.12.2026 –
+# schematy z bonusu automatu: test_reel_bonus.gd). Liczby z danych.
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
@@ -60,25 +61,45 @@ func test_start_life_only_start_machine() -> void:
 	assert_false(Run.machines.is_unlocked(DB.machine(&"sand_cage")), "budowa dopiero po schemacie")
 
 
-func test_tier1_available_immediately_and_unlock_only() -> void:
+func test_tier1_price_and_grant_only_unlocks() -> void:
 	var p := _sch().price(&"sand_cage")
 	assert_eq(int(p["blood"]), int(_b("schematics.cost.tier1.currency")))
 	assert_eq(int(p["souls"]), 0)
 	assert_eq(int(p["scrap"]), 0, "tier I bez Zlomu (D14)")
-	assert_eq(_action(&"buy_schematic", {"schematic": "sand_cage"})["why_disabled"], &"no_blood")
-	Run.blood = int(p["blood"])
-	var s0 := Run.sand_ticks
 	var n0 := Run.machines.instances.size()
 	rec = Recorder.new(["schematic_bought", "machine_built"])
-	assert_true(GameAPI.decide({"id": "buy_schematic", "params": {"schematic": "sand_cage"}})["ok"])
-	assert_eq(Run.blood, 0)
-	assert_eq(s0 - Run.sand_ticks, DB.balance.s_to_ticks(_b("schematics.cost.tier1.sand_s")))
+	_sch().grant(&"sand_cage", &"reels")
 	assert_eq(Run.machines.instances.size(), n0, "schemat tylko odblokowuje (D15)")
 	assert_eq(rec.call(&"count", "machine_built"), 0)
-	assert_eq(rec.call(&"of", "schematic_bought")[0]["source"], "buy")
+	var ev: Dictionary = rec.call(&"of", "schematic_bought")[0]
+	assert_eq(ev["source"], "reels")
+	assert_true(ev["free"])
+	assert_eq([ev["cost"], ev["crystals"], float(ev["sand_saved_s"])], [{}, [], 0.0], "dawne pola zakupu – stale")
 	var b := _action(&"build_machine", {"machine": "sand_cage"})
 	assert_eq(int(b["preview"]["built"]), 0, "BUILT 0")
 	assert_true(b["enabled"])
+
+
+## 21.12.2026: schematow nie kupuje sie (sklep, Stol) – akcji nie ma, decide ja odrzuca bez zmiany stanu.
+func test_buy_schematic_removed() -> void:
+	for a in GameAPI.available_actions():
+		assert_ne(a["id"], &"buy_schematic", "brak akcji kupna schematu")
+	Run.blood = 10000
+	Run.souls = 10000
+	Run.scrap = 100
+	Run.add_crystal(&"quartz", 2, &"test")
+	var before := JSON.stringify(Run.snapshot())
+	rec = Recorder.new(["schematic_bought"])
+	for id in [&"sand_cage", &"iron_maiden", &"legendary_verdict"]:
+		var r := GameAPI.decide({"id": "buy_schematic", "params": {"schematic": String(id)}})
+		assert_false(r["ok"])
+		assert_eq(r["reason"], "not_available")
+		assert_false(_sch().is_bought(id))
+	assert_eq(rec.call(&"count", "schematic_bought"), 0)
+	assert_eq(JSON.stringify(Run.snapshot()), before, "stan bez zmian")
+	var n: Dictionary = _sch().node_json(SchematicSystem.def_of(&"sand_cage"))
+	assert_false(n.has("can_buy"), "node_json bez pol zakupu")
+	assert_false(n.has("why"))
 
 
 func test_trial_pays_half_half() -> void:
@@ -116,36 +137,9 @@ func test_tier3_requires_any_tier2_and_loot() -> void:
 	assert_eq(_sch().state(&"great_wheel"), SchematicSystem.STATE_AVAILABLE)
 
 
-func test_buy_costs_all_resources_and_chosen_crystal() -> void:
-	_sch().grant(&"sand_cage", &"debug")
-	_sch().goal_override[&"acid_vat"] = "test"
-	var p := _sch().price(&"acid_vat")
-	assert_eq(int(p["crystals"]), 1, "tier II z Seria – 1 krysztal")
-	Run.blood = int(p["blood"])
-	Run.souls = int(p["souls"])
-	Run.scrap = int(p["scrap"])
-	Run.add_crystal(&"quartz", 1, &"test", true)
-	assert_eq(_sch().can_buy(&"acid_vat")["why"], &"no_crystal", "zapas machines_only nie placi za schemat (S4)")
-	Run.add_crystal(&"garnet", 1, &"test")
-	Run.add_crystal(&"quartz", 1, &"test")
-	var bad := GameAPI.decide({"id": "buy_schematic", "params": {"schematic": "acid_vat", "crystals": ["onyx"]}})
-	assert_false(bad["ok"])
-	assert_eq(bad["reason"], "bad_crystals")
-	assert_eq(Run.scrap, int(p["scrap"]), "zly wybor niczego nie pobiera")
-	var s0 := Run.sand_ticks
-	var r := GameAPI.decide({"id": "buy_schematic", "params": {"schematic": "acid_vat", "crystals": ["garnet"]}})
-	assert_true(r["ok"])
-	assert_eq([Run.blood, Run.souls, Run.scrap], [0, 0, 0])
-	assert_eq(s0 - Run.sand_ticks, DB.balance.s_to_ticks(float(p["sand_s"])))
-	assert_eq(Run.crystal_count(&"garnet"), 0, "wybrany krysztal")
-	assert_eq(Run.crystal_count(&"quartz"), 2, "Kwarc zostal (oba zapasy)")
-	assert_eq(r["result"]["crystals"], ["garnet"])
-
-
 func test_tier1_schematic_no_sand() -> void:
 	assert_eq(_b("schematics.cost.tier1.sand_s"), 0.0, "P-032: tier I bez piasku")
 	assert_eq(float(_sch().price(&"sand_cage")["sand_s"]), 0.0)
-	assert_eq(float(_action(&"buy_schematic", {"schematic": "sand_cage"})["cost"]["sand_s"]), 0.0, "UI czyta koszt akcji")
 
 
 func test_workshop_discounts_schematic_sand() -> void:
@@ -159,8 +153,6 @@ func test_workshop_discounts_schematic_sand() -> void:
 	var p := _sch().price(&"iron_maiden")
 	assert_almost_eq(float(p["sand_s"]), base * mult, 0.0001, "tier II 1:15 → 1:03,75")
 	assert_almost_eq(float(_sch().price(&"coil_of_fate")["sand_s"]), tier3 * mult, 0.0001, "tier III")
-	assert_almost_eq(float(_action(&"buy_schematic", {"schematic": "iron_maiden"})["cost"]["sand_s"]), base * mult,
-		0.0001, "koszt akcji (UI) juz po znizce")
 	assert_eq(float(_sch().price(&"sand_cage")["sand_s"]), 0.0, "tier I zostaje 0")
 	assert_eq(int(p["blood"]), ResolveSystem.round_currency(_b("schematics.cost.tier2.currency")), "waluty bez zmian")
 	assert_eq(int(p["scrap"]), int(_b("schematics.cost.tier2.scrap")), "Zlom bez zmian")
@@ -168,24 +160,6 @@ func test_workshop_discounts_schematic_sand() -> void:
 	# Palec z Kaplicy nie dziala na schematy (decyzja autora 2026-11-03).
 	Run.effects.add_mod(&"build_sand_mult", &"mult", 1.25, &"sacrifice:finger")
 	assert_almost_eq(float(_sch().price(&"iron_maiden")["sand_s"]), base * mult, 0.0001, "Palec – tylko budowa")
-	# zakup: pobrany piasek = cena po znizce, sand_saved_s w zdarzeniu
-	_sch().grant(&"sand_cage", &"debug")
-	_sch().goal_override[&"iron_maiden"] = "test"
-	Run.blood = int(p["blood"])
-	Run.souls = int(p["souls"])
-	Run.scrap = int(p["scrap"])
-	var s0 := Run.sand_ticks
-	var r := GameAPI.decide({"id": "buy_schematic", "params": {"schematic": "iron_maiden"}})
-	assert_true(r["ok"])
-	assert_eq(s0 - Run.sand_ticks, DB.balance.s_to_ticks(base * mult))
-	assert_almost_eq(float(r["result"]["sand_saved_s"]), base - base * mult, 0.0001)
-
-
-func test_auto_crystal_order() -> void:
-	Run.add_crystal(&"opal", 1, &"test")
-	Run.add_crystal(&"quartz", 1, &"test")
-	assert_eq(_sch().choose_crystals(1), [&"quartz"] as Array[StringName], "najtansze najpierw (crystal_auto_order)")
-	assert_eq(_sch().choose_crystals(3), [] as Array[StringName], "za malo")
 
 
 func test_cheaper_ink() -> void:
@@ -259,8 +233,10 @@ func test_offer_at_5min_then_every_10() -> void:
 	assert_eq(rec.call(&"count", "schematic_offer_shown"), 1, "5:00")
 	assert_true(_sch().has_offer())
 	assert_almost_eq(_sch().offer_left_s(), _b("schematics.offer_ttl_s"), 0.06)
-	var offers: Array = rec.call(&"of", "demon_speech").filter(func(x: Dictionary) -> bool: return x["kind"] == "offer")
-	assert_eq(offers.size(), 1, "przycisk oferty na dolnym pasku")
+	# 21.12.2026: oferta bez dymka demona – przycisk czyta run.demon.offer (stan systemu).
+	var said: Array = rec.call(&"of", "demon_speech").filter(func(x: Dictionary) -> bool: return x["kind"] != "tutorial")
+	assert_eq(said.size(), 0, "oferta bez kwestii demona")
+	assert_eq(Run.snapshot()["demon"]["offer"]["type"], "schematic", "przycisk oferty na dolnym pasku")
 	GameAPI.advance(DB.balance.s_to_ticks(_b("schematics.offer_ttl_s")) + 1)
 	assert_false(_sch().has_offer())
 	assert_eq(rec.call(&"count", "schematic_offer_expired"), 1)
@@ -311,7 +287,7 @@ func test_pick_tier2_free_tier3_pays() -> void:
 	assert_eq(Run.blood, b0)
 	assert_false(_sch().has_offer())
 	assert_false(Hourglass.is_paused(), "ekran oferty zamkniety")
-	assert_true(Run.demon.current.is_empty() or Run.demon.current["kind"] != DemonSystem.KIND_OFFER)
+	assert_eq(Run.snapshot()["demon"]["offer"], {})
 	# tier III – cel pominiety, platny
 	_sch().offer = {"ids": ["coil_of_fate"], "until_tick": Run.life_time_ticks + 100}
 	assert_false(_sch().offer_cards()[0]["free"])
@@ -342,16 +318,8 @@ func test_known_silhouette_persists_meta() -> void:
 
 
 func test_legendary_locked() -> void:
-	var a := _action(&"buy_schematic", {"schematic": "legendary_verdict"})
-	assert_false(a["enabled"])
-	assert_eq(a["why_disabled"], &"legendary")
-	assert_false(GameAPI.decide({"id": "buy_schematic", "params": {"schematic": "legendary_verdict"}})["ok"])
-
-
-func test_disabled_buy_not_available() -> void:
-	var r := GameAPI.decide({"id": "buy_schematic", "params": {"schematic": "iron_maiden"}})
-	assert_eq(r["reason"], "not_available")
-	assert_eq(r["result"]["why_disabled"], "locked")
+	assert_eq(_sch().state(&"legendary_verdict"), SchematicSystem.STATE_LEGENDARY)
+	assert_eq(_sch().price(&"legendary_verdict")["blood"], 0)
 
 
 func test_open_drafting_does_not_pause() -> void:

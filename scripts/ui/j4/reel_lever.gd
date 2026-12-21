@@ -165,6 +165,8 @@ func pull() -> bool:
 	var a := _action()
 	if busy or _anim != 0 or a.is_empty() or not bool(a.get("enabled", false)):
 		_deny_t = 0.0 if not Settings.reduce_motion else -1.0
+		if not busy and _anim == 0:
+			AudioHub.play("ui_error")  # nie stać na pociągnięcie (dźwięk v2, 21.12.2026)
 		_refresh_state()
 		return false
 	pull_started.emit()

@@ -141,8 +141,8 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 	menu_open = false
 	main_menu_open = false
 	_tree_from_menu = false
-	# Dymki demona przechodza na nowe zycie tylko po prawdziwej smierci (DEATH_REASONS; np. TUT_FIRST_DEATH przed
-	# „Again. Life n.”, DEMON_BODY_GONE).
+	# Dymki demona (samouczek) przechodza na nowe zycie tylko po prawdziwej smierci (DEATH_REASONS; np.
+	# TUT_FIRST_DEATH).
 	# Q-034b: biezacy dymek konczy sie w starym zyciu zdarzeniem demon_speech_ended {reason: carried}, a w nowym
 	# wraca demon_speech z carried: true (metryki dymkow licza tylko carried == false).
 	var carry: Array = Run.demon.hand_over() if Run.demon != null and DEATH_REASONS.has(Run.end_reason) else []
@@ -573,24 +573,14 @@ func _m4_actions(out: Array[Dictionary]) -> void:
 			out.append(ai)
 
 
-## M5: Stol kreslarski (open_drafting – ekran bez pauzy, D237; buy_schematic per wezel, takze zamkniete – tooltip/why),
-## oferta demona (open_offer – bez pauzy, D237; pick_offer per karta, decline_offer, reroll_offer – NOT YET do M9).
-## buy_schematic i pick_offer nie wymagaja otwartego ekranu (boty go nie otwieraja).
+## M5: Stol kreslarski (open_drafting – ekran bez pauzy, D237; bez zakupu – schematy z bonusu automatu, 21.12.2026),
+## oferta demona (open_offer – bez pauzy, D237; pick_offer per karta, decline_offer, reroll_offer).
+## pick_offer nie wymaga otwartego ekranu (boty go nie otwieraja).
 func _schematic_actions(out: Array[Dictionary]) -> void:
 	var sch := Run.schematics
 	var open := Run.screen() != &""
 	out.append(_action(&"open_drafting", KIND_SCREEN, {}, {}, not open, WHY_SCREEN_OPEN if open else &"",
 		"ACTION_OPEN_DRAFTING"))
-	for d in SchematicSystem.all_defs():
-		var can := sch.can_buy(d.id)
-		var a := _action(&"buy_schematic", KIND_SCHEMATIC, {"schematic": String(d.id)}, sch.price(d.id),
-			bool(can["ok"]), can["why"], "ACTION_BUY_SCHEMATIC")
-		a["preview"] = sch.node_json(d)
-		var need := int(sch.price(d.id)["crystals"])
-		if need > 0:
-			(a["preview"] as Dictionary)["crystals_auto"] = sch.choose_crystals(need).map(
-				func(c: StringName) -> String: return String(c))
-		out.append(a)
 	var has := sch.has_offer()
 	var why_offer: StringName = &"" if has else SchematicSystem.WHY_NO_OFFER
 	# M8: open_offer otwiera tez Drobny Druk (oferty sie nie nakladaja – jedna naraz).
@@ -786,12 +776,6 @@ func decide(action: Dictionary) -> Dictionary:
 				result = Run.envelopes.open_fine_print()
 			else:
 				result = _open_screen(SCREEN_OFFER, "")
-		&"buy_schematic":
-			var chosen: Variant = params.get("crystals", [])
-			result = Run.schematics.buy(StringName(str(listed["params"]["schematic"])),
-				chosen if chosen is Array else [])
-			if result.is_empty():
-				return {"ok": false, "reason": String(SchematicSystem.WHY_BAD_CRYSTALS), "result": {}}
 		&"pick_offer":
 			result = Run.schematics.pick_offer(StringName(str(listed["params"]["schematic"])))
 			_close_offer_screen()

@@ -11,3 +11,10 @@ Ekran → pętla: `data/audio.json → screen_music` (`AudioHub.music_for`). Lis
 | `cellar_loop` | 12 s | Piwnica |
 | `backroom_loop` | 14 s | Zaplecze, Lada, Haki, Kaplica, Chór, Alembik |
 | `summary_loop` | 16 s | podsumowanie życia, Drzewo Blizn, odblokowanie/wybór postaci, Pakt |
+
+## Muzyka rozgrywki – próby (21.12.2026)
+
+`game_loop_a.ogg` (A: klawesyn, kontrabas pizzicato, miotełki, dzwony rurowe; 96 BPM, d-moll, 80 s) i `game_loop_b.ogg`
+(B: organy cicho, bas, funk na werblu/hi-hacie, chór „aah”; 100 BPM, c-moll, 76,8 s) – `python3 tools/audio/gen_music.py`.
+Gra gra A: `data/audio.json → music.cellar_loop.file`; przełącznik na B – zmiana tej jednej ścieżki na `game_loop_b.ogg`.
+Stara `cellar_loop.ogg` zostaje na dysku.

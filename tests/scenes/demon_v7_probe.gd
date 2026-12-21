@@ -5,7 +5,9 @@
 #   --quit-after 10 -- --state=<stan> [--phase=1|2|3] [--motion=reduced] [--hint[=close]]
 # --hint: po otwarciu stanu podpowiedź samouczka na klepsydrę Piwnicy (cel przykryty nakładką → bez ramki);
 #   --hint=close: potem `close_screen` – odłożona ramka wraca nad klepsydrą.
-# Stany: cellar_say (dolny pasek z dymkiem), counter (Lada), backroom (Zaplecze), alembic, build (Warsztat),
+# --notut: bez samouczka (Settings.tutorial_skip) – zrzut Piwnicy bez okna samouczka.
+# Stany: cellar_say (komentarz demona – od 21.12 dymek go NIE pokazuje),
+#   cellar_tut (kwestia samouczka w dymku), counter (Lada), backroom (Zaplecze), alembic, build (Warsztat),
 #   offer (oferta schematu – cała postać), scene (Scena Demona, krok 1, widok z fazą), summary (Koniec życia).
 extends Node
 
@@ -25,6 +27,8 @@ func _ready() -> void:
 			_phase = clampi(int(a.get_slice("=", 1)), 1, 3)
 		elif a.begins_with("--hint"):
 			_hint = a.get_slice("=", 1) if a.contains("=") else "on"
+		elif a == "--notut":
+			Settings.tutorial_skip = true
 		elif a == "--motion=reduced":
 			Settings.reduce_motion = true
 	Settings.persist = false
@@ -45,7 +49,10 @@ func _setup() -> void:
 	await _wait(0.4)
 	match _state:
 		"cellar_say":
-			Run.demon.say(&"comment", "DEMON_RUN_BLOODY_1", 30.0)
+			Run.demon.say(&"tutorial", "TUT_FIRST_KEY", 30.0)  # 21.12.2026: demon mowi tylko w samouczku
+		"cellar_tut":
+			Run.demon.clear()
+			Run.demon.say(&"tutorial", "TUT_FIRST_DEATH", 30.0)
 		"counter":
 			_d("open_counter")
 		"backroom":

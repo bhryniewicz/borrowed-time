@@ -198,8 +198,7 @@ static func suspend() -> Dictionary:
 
 
 ## CONTINUE: odtwarza zycie z zapisu (Save.run_to_dict) i je wznawia: run_loaded {life, tick, sand_s, character,
-## circle, codec_ok}. save.resume_greeting = kwestia demona save.resume_line_key (false – dziennik jak ciagly
-## przebieg).
+## circle, codec_ok}. Bez powitania demona (21.12.2026) – dziennik jak ciagly przebieg.
 static func resume_from_save(d: Dictionary) -> Dictionary:
 	if Run.is_alive:
 		suspend()
@@ -215,8 +214,6 @@ static func resume_from_save(d: Dictionary) -> Dictionary:
 	Save.reset_autosave()
 	EventBus.emit(&"run_loaded", {"life": Run.life_index, "tick": Run.tick_count, "sand_s": Hourglass.sand_s(),
 		"character": String(Run.character), "circle": Run.circle, "codec_ok": why == ""})
-	if bool(DB.balance.get_value("save.resume_greeting", false)) and Run.demon != null:
-		Run.demon.say(DemonSystem.KIND_DIALOG, str(DB.balance.get_value("save.resume_line_key", "")))
 	return {"ok": true, "life": Run.life_index, "tick": Run.tick_count}
 
 

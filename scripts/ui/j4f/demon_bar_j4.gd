@@ -1,11 +1,10 @@
 # Demon na dolnym pasku Piwnicy v3 J4 (pakiet J4-F; wzór `assets/UI/demon-avatar-bubble.png`, system `DemonDialog`):
-# awatar 84×84 (miniatura Zawoalowanego wg fazy – D183) w ramce `ink` 3 + `scab` 4 stoi na pasku zawsze – klik w
-# demona = Lada (`open_counter`). Dymek `bone` (obrys `ink` 4, cień 6, ogon w lewo) tylko przy kwestii (W2):
+# awatar 84×84 (miniatura Zawoalowanego wg fazy – D183) w ramce `ink` 3 + `scab` 4 (21.12: tylko przy kwestii,
+# bez kliku w Ladę). Dymek `bone` (obrys `ink` 4, cień 6, ogon w lewo) tylko przy kwestii (W2):
 # `THE DEMON` + `CLICK HIM · COUNTER`, tekst Pixelify 22 literka po literce (30 ms); klik w dymek – najpierw dopisuje
 # tekst, potem `dismiss_speech`. Mówienie (nowy styl 22.11, INSTRUKCJA §9): statyczny portret fazy
 # + `DemonMotion` talk (puls skali co `ui.demon_talk_s`) w czasie pisania – bez taśm. `reduce_motion`:
-# pełny tekst, bez pulsu i wsuwania. SPEECH_STAYS (wzorzec J4 – autor jeszcze potwierdza): po końcu kwestii dymek
-# zostaje z ostatnią kwestią, przygaszony (`bone-shade`, tekst `flesh-dark`); false = dymek znika jak w W2.
+# pełny tekst, bez pulsu i wsuwania. Po końcu kwestii dymek znika (W2; dawne SPEECH_STAYS usunięte 21.12).
 # Na ekranie: awatar (418, 976), dymek od x 545, dół 1066. Zdarzenia `demon_speech` / `demon_speech_ended`
 # (API.md §3), faza ze snapshotu (J4Bits.demon_phase). Nic nie liczy.
 # Piwnica v4 (`v4 = true`, Z05/Z11 – makieta ScreenCellar-v4 `.dgrp`, D222): bez popiersia na stałe – mała ikona
@@ -16,6 +15,11 @@
 # Z11 (D212): tempo pisania `ui.demon_type_cps` (35 zn./s; klik kończy tekst od razu, drugi klik – `dismiss_speech`),
 # dymek znika z `demon_speech_ended` (koniec `ttl_s` = pisanie + `ui.demon_hold_s`); w v4 dodatkowo strażnik: pusty
 # `run.speech` w snapshocie = brak dymka i ikony.
+# 21.12.2026 (decyzja autora – zmiana koncepcji): demon NIE mówi do gracza w trakcie gry. Dymek i ikona pokazują
+# wyłącznie kwestie samouczka (`demon_speech` z `kind` z SHOWN_KINDS) i okno żądania Daniny (przyciski PAY – decyzja,
+# nie gadanie; Danina i tak wyłączona w danych 19.12). Komentarze, kwestie przy zdarzeniach, oferty, powitania,
+# zapowiedź Daniny – logika (DemonSystem) dalej je kolejkuje, UI ich nie pokazuje; poza samouczkiem pole na dole jest
+# wolne (ikona i dymek ukryte – także w trybie bez v4: bez stałego awatara, kliku w Ladę i przygaszonej kwestii).
 # Z24 Danina (D225, D228; makieta v4 `.say` z `.pay`, `.tm`): stan z `run.tribute` (nie z dymka). `announced` – nagłówek
 # `THE DEMON · TRIBUTE`, z prawej `TRIBUTE IN 0:10` (`next_s`); `demanded` – z prawej czas do końca okna
 # (`deadline_s`), pod tekstem `TributeSlot`: dwa przyciski `PAY · N` z ikoną Krwi i Dusz (`pay_tribute {currency}`;
@@ -37,7 +41,8 @@ const BUBBLE_X := 545.0
 const BUBBLE_BOTTOM := 1066.0
 const BUBBLE_MIN_W := 570.0
 const BUBBLE_MAX_W := 680.0  # od x 1240 stoją przyciski ofert (FINE PRINT / SCHEMATIC OFFER)
-const SPEECH_STAYS := true
+## 21.12.2026: rodzaje kwestii (`DemonSystem.KIND_*`), które dymek pokazuje – tylko samouczek.
+const SHOWN_KINDS: Array[String] = ["tutorial"]
 const BUBBLE_PAD := Vector4(16, 10, 18, 12)
 const CHAR_S := 0.03  # zapas, gdy brak `ui.demon_type_cps`
 const SLIDE_STEPS: Array[int] = [56, 28, 0]
@@ -75,7 +80,6 @@ var _phase := 1
 var _chars_t := 0.0
 var _slide_i := -1
 var _slide_t := 0.0
-var _dim := false
 ## Wyciszony pasek (Piwnica pod ramą Zaplecza – RoomFrameV3 ma własny J4DemonBar): bez blipów liter.
 var muted := false
 var _tribute: VBoxContainer  # Z24: PAY · n ×2 + pasek odliczania
@@ -96,9 +100,6 @@ func _ready() -> void:
 	_avatar.position = AVATAR_AT
 	_portrait = UiAssets.boxed(J4Bits.demon_mini(1), Vector2(_portrait_px(), _portrait_px()))
 	_avatar.add_child(_portrait)
-	if not v4:
-		_avatar.tooltip_text = tr("HUD_J4_DEMON_TIP")
-		J4Bits.clickable(_avatar, func() -> void: GameAPI.decide({"id": &"open_counter", "params": {}}))
 	add_child(_avatar)
 	TutorialHint.tag(_avatar, "demon_bar")  # samouczek modalny (D250)
 	_talk.target = _portrait
@@ -135,13 +136,9 @@ func _ready() -> void:
 	EventBus.demon_speech_ended.connect(func(_p: Dictionary) -> void:
 		if _tr_state == "demanded":
 			return  # Z24: dymek żądania Daniny stoi przez całe okno (stan z run.tribute)
-		if SPEECH_STAYS and not v4:
-			_set_dim(true)
-		else:
-			_set_shown(false))
+		_set_shown(false))
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _show_portrait())
 	EventBus.life_started.connect(func(_p: Dictionary) -> void:  # nowe życie – bez ostatniej kwestii poprzedniego
-		_set_dim(false)
 		_set_shown(false))
 	_set_shown(false)
 	var cur: Dictionary = Run.demon.current_json() if Run.is_alive and Run.demon != null else {}
@@ -216,15 +213,14 @@ func _pay_tribute(cur: String, overpay := false) -> void:
 func _sync_tribute(t: Dictionary) -> void:
 	var st := str(t.get("state", "idle"))
 	var forced := st == "demanded"
-	var active := forced or (st == "announced" and _bubble.visible and not _dim)  # D246: zapowiedź – tylko z kwestią
+	var active := forced  # 21.12: zapowiedź bez dymka (demon nie mówi); D246 – licznik Daniny stoi na polu
 	if active:
-		if forced and (not _bubble.visible or _dim):
+		if forced and not _bubble.visible:
 			if _line.text == "" or not _bubble.visible:
 				_line.text = tr("DEMON_TRIBUTE_DEMAND").format({"blood": int(t.get("blood", 0)),
 					"souls": int(t.get("souls", 0))}) if st == "demanded" else tr("DEMON_TRIBUTE_SOON").format(
 					{"s": ceili(float(t.get("next_s", 0.0)))})
 				_line.visible_characters = -1
-			_set_dim(false)
 			_set_shown(true)
 			_place_bubble()
 		_who.text = tr("UI_TRIBUTE_WHO")
@@ -290,8 +286,8 @@ func sync(snap: Dictionary, _delta: float) -> void:
 	var t: Dictionary = snap.get("tribute", {})
 	_sync_tribute(t)
 	var tribute_on := str(t.get("state", "idle")) == "demanded"
-	if v4 and _bubble.visible and not tribute_on and (snap.get("speech", {}) as Dictionary).is_empty():
-		_set_shown(false)  # Z11: dymek i ikona tylko, gdy demon mówi
+	if _bubble.visible and not tribute_on and not shown_speech(snap.get("speech", {}) as Dictionary):
+		_set_shown(false)  # Z11 / 21.12: dymek i ikona tylko przy kwestii samouczka
 	var ph := J4Bits.demon_phase(snap)
 	if ph != _phase:
 		_phase = ph
@@ -328,10 +324,18 @@ static func _char_s() -> float:
 	return 1.0 / cps if cps > 0.0 else CHAR_S
 
 
+## 21.12.2026: czy kwestię (payload `demon_speech` / `run.speech`) pokazać – tylko rodzaje z SHOWN_KINDS.
+static func shown_speech(p: Dictionary) -> bool:
+	return not p.is_empty() and SHOWN_KINDS.has(str(p.get("kind", "")))
+
+
 func _on_speech(p: Dictionary) -> void:
+	if not shown_speech(p):
+		if _bubble.visible and _tr_state != "demanded":
+			_set_shown(false)  # kwestia spoza samouczka wyparła samouczek – dymek znika, nic nie mówi
+		return
 	_line.text = tr(String(p.get("key", ""))).format(p.get("args", {}))
-	var was := _bubble.visible and not _dim
-	_set_dim(false)
+	var was := _bubble.visible
 	_set_shown(true)
 	if Settings.reduce_motion:
 		_line.visible_characters = -1
@@ -349,9 +353,7 @@ func _on_speech(p: Dictionary) -> void:
 func _on_bubble(e: InputEvent) -> void:
 	if e is InputEventMouseButton and (e as InputEventMouseButton).pressed \
 			and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
-		if _dim:
-			pass  # przygaszona ostatnia kwestia – nic do zamknięcia
-		elif _line.visible_characters >= 0:
+		if _line.visible_characters >= 0:
 			_line.visible_characters = -1
 		else:
 			GameAPI.decide({"id": &"dismiss_speech", "params": {}})
@@ -366,24 +368,10 @@ func speaking() -> bool:
 func _set_shown(on: bool) -> void:
 	_bubble.visible = on
 	_tail.visible = on
-	if v4:
-		_avatar.visible = on
+	_avatar.visible = on  # 21.12: bez stałego awatara – ikona tylko przy kwestii samouczka
 	if not on:
 		_talk.talk(false)
 		_show_portrait()
-
-
-## Przygaszenie ostatniej kwestii (SPEECH_STAYS): tło `bone-shade`, tekst i podpis `flesh-dark`.
-func _set_dim(on: bool) -> void:
-	_dim = on
-	_bubble.fill = Pal.BONE_SHADE if on else Pal.BONE
-	_bubble.queue_redraw()
-	if on:
-		_line.visible_characters = -1
-		_line.add_theme_color_override(&"font_color", Pal.FLESH_DARK)
-	else:
-		_line.remove_theme_color_override(&"font_color")
-	_tail.queue_redraw()
 
 
 ## Szerokość dymka wg tekstu (570…700), dół na BUBBLE_BOTTOM – dłuższa kwestia rośnie w górę.

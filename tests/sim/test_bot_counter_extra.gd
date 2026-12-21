@@ -73,6 +73,7 @@ func test_override_enables_floor_slot_bloodletting_and_fill() -> void:
 	for k: Variant in prof:
 		assert_true(bot.economy().has(k), "nadpisanie nakladane na polityke profilu (%s)" % k)
 	_rich_life()
+	Run.schematics.grant(&"sand_cage", ReelSystem.SOURCE_WIN)  # 21.12.2026: schemat tylko z bonusu automatu
 	var start_slots := Run.slots_total
 	_play(bot, PLAY_S)
 	assert_gt(_uses(&"floor_slot"), 0, "+1 SLOT kupiony")

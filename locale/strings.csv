@@ -11,11 +11,8 @@ ACTION_DISMISS_SPEECH,DISMISS,ZAMKNIJ
 ACTION_PAY_TRIBUTE,PAY,ZAPŁAĆ
 DEMON_TRIBUTE_SOON,Tribute in {s} seconds. Have it ready.,Danina za {s} sekund. Miej ją gotową.
 DEMON_TRIBUTE_DEMAND,Pay up. {blood} Blood or {souls} Souls.,Płać. {blood} Krwi albo {souls} Dusz.
-DEMON_TRIBUTE_PAID,Good. Your years grow. So does my patience.,Dobrze. Twoje lata rosną. Moja cierpliwość też.
-DEMON_TRIBUTE_MISSED,No tribute? Then I take sand.,Bez daniny? To biorę piasek.
 TUT_FIRST_ALARM,Słyszysz? Zostało mniej niż {s} s piasku. Kup czas albo giń.,Słyszysz? Zostało mniej niż {s} s piasku. Kup czas albo giń.
 TUT_FIRST_DEATH,Piasek się skończył. Zawsze się kończy.,Piasek się skończył. Zawsze się kończy.
-DEMON_LIFE_RESTART,Again. Life {n}.,Jeszcze raz. Życie {n}.
 HUD_SAND_LEFT,SAND LEFT,ZOSTAŁO PIASKU
 HUD_SAND_PAUSED,SAND · PAUSED,PIASEK · STOI
 HUD_SAND_LOST_FMT,−{t},−{t}
@@ -147,15 +144,6 @@ SCARS_FOUND,Found in the cellar,Znalezione w piwnicy
 SCARS_BONUS_FIRST_SURVIVOR,First survivor,Pierwszy Ocalony
 SCARS_BONUS_NO_WRONG_CURRENCY,Nothing wasted,Nic na marne
 SCARS_BONUS_THREE_MACHINES,Three machines built,Trzy Maszyny zbudowane
-DEMON_ZONE_BLOODY,Red to the elbows. Now we talk.,Czerwono po łokcie. Teraz pogadamy.
-DEMON_ZONE_SOULFUL,So much mercy. It smells like a chapel in here.,Tyle litości. Śmierdzi tu kaplicą.
-DEMON_ZONE_EVEN,"Half butcher, half saint. Pick one.","Pół rzeźnik, pół święty. Wybierz."
-DEMON_RARE_INNOCENT,An innocent. Handle with care. Or don't.,Niewinny. Ostrożnie z nim. Albo nie.
-DEMON_RARE_SPECIAL,Someone with a trade. Don't waste him.,Ktoś z fachem. Nie zmarnuj go.
-DEMON_LAST_MINUTE,Hear that? The last grains.,Słyszysz? Ostatnie ziarenka.
-DEMON_CARD_GOOD,Lucky. Don't get used to it.,Fart. Nie przyzwyczajaj się.
-DEMON_CARD_BAD,"My deck, my rules. You just hold the cards.","Moja talia, moje zasady. Ty tylko trzymasz karty."
-DEMON_BORROWED_MINUTE,One more minute. I'll want it back.,Jeszcze minuta. Będę chciał ją z powrotem.
 DEMON_DEATH_1,That's it? My cat lasted longer.,To wszystko? Mój kot wytrzymał dłużej.
 DEMON_DEATH_2,Down you go. Up you come. Again.,W dół. W górę. Jeszcze raz.
 DEMON_DEATH_3,"The sand is patient. You, less so.",Piasek jest cierpliwy. Ty mniej.
@@ -348,8 +336,6 @@ UI_FLOOR_FULL,FLOOR FULL,POSADZKA PEŁNA
 UI_WORKSHOP_DISCOUNT,WORKSHOP -{pct}% SAND,WARSZTAT -{pct}% PIASKU
 UI_WORKSHOP_DISCOUNT_SHORT,-{pct}% SAND,-{pct}% PIASKU
 UI_PRICE_FREE,FREE,ZA DARMO
-UI_PRICE_HIDDEN,???,???
-UI_GO_TO_COUNTER,GO TO THE COUNTER,IDŹ DO LADY
 UI_OPEN_BACKROOM,OPEN THE BACKROOM,OTWÓRZ ZAPLECZE
 UI_SOLD_OUT,SOLD OUT,WYPRZEDANE
 UI_RESTOCK_FMT,RESTOCK {t},DOSTAWA {t}
@@ -400,8 +386,6 @@ SACRIFICE_LEG_NAME,LEG,NOGA
 SACRIFICE_LEG_PENALTY,MACHINES {v}% SLOWER: NO ONE TO KICK THEM,MASZYNY WOLNIEJ O {v}%: NIE MA CZYM ICH KOPNĄĆ
 SACRIFICE_HEAD_NAME,HEAD,GŁOWA
 SACRIFICE_HEAD_PENALTY,NOTHING ELSE TO SELL. SELL THIS LAST AND YOU DIE.,NIC WIĘCEJ NIE SPRZEDASZ. SPRZEDASZ JĄ OSTATNIĄ – UMIERASZ.
-DEMON_BODY_GONE,"Every last piece, sold. Nothing left to haggle with.","Wszystko do ostatniego kawałka sprzedane. Nie ma już czym się targować."
-DEMON_HEAD_ONLY,"Just a head now. Still thinking? Admirable.","Sama głowa. Jeszcze myślisz? Godne podziwu."
 TUT_FIRST_COUNTER,"Moja Lada. Tu kupujesz wprost: czas, pierścienie, Tłum i Sito, kryształy, pomocników, ochronę przed Kajdanami.","Moja Lada. Tu kupujesz wprost: czas, pierścienie, Tłum i Sito, kryształy, pomocników, ochronę przed Kajdanami."
 TUT_FIRST_BACKROOM,"Zaplecze. Pomieszczenia pracują dla ciebie, a piasek leci dalej – nie zwlekaj.","Zaplecze. Pomieszczenia pracują dla ciebie, a piasek leci dalej – nie zwlekaj."
 TUT_FIRST_CRYSTAL,Kryształ. Leży w „BUILD”. Włóż go w gniazdo Maszyny tier II lub wyższej – podwójny klik Maszyny pokaże gniazdo.,Kryształ. Leży w „BUILD”. Włóż go w gniazdo Maszyny tier II lub wyższej – podwójny klik Maszyny pokaże gniazdo.
@@ -565,7 +549,6 @@ MACHINE_COIL_OF_FATE_RULE,"Order decides: the first always dies, the second alwa
 CHIP_SLOW_SAND,SLOW SAND,WOLNY PIASEK
 ACTION_DEBUG_BUY_SCHEMATICS,ALL SCHEMATICS (DEBUG),WSZYSTKIE SCHEMATY (DEBUG)
 ACTION_OPEN_DRAFTING,DRAFTING TABLE,STÓŁ KREŚLARSKI
-ACTION_BUY_SCHEMATIC,BUY,KUP
 ACTION_OPEN_OFFER,SCHEMATIC OFFER,OFERTA SCHEMATU
 ACTION_PICK_OFFER,PICK,WEŹ
 ACTION_DECLINE_OFFER,REFUSE,ODMÓW
@@ -777,7 +760,6 @@ UI_YOUR_CRYSTALS,YOUR CRYSTALS,TWOJE KRYSZTAŁY
 UI_ALEMBIC_CRYSTALS_NOTE,Set them into tier II+ machines in the Cellar.,Osadź je w Maszynach tier II+ w Piwnicy.
 UI_HELPERS_FMT,HELPERS {n} / {max},POMOCNICY {n} / {max}
 UI_NO_HELPERS,"No helpers yet. Recruit a survivor, or hire one at the Counter.",Jeszcze bez pomocników. Zwerbuj Ocalonego albo wynajmij na Ladzie.
-UI_HIRE_AT_COUNTER,HIRE AT THE COUNTER >,NAJMIJ NA LADZIE >
 HUD_CHOIR_SEATS_FMT,CHOIR {n}/{seats}+{sp},CHÓR {n}/{seats}+{sp}
 UI_AT_THRESHOLD_FMT,{n} AT THE THRESHOLD,{n} NA PROGU
 UI_WAITING_FMT,{n} WAITING,CZEKA {n}
@@ -952,15 +934,6 @@ WHY_NO_SESSION,NO ENVELOPE,BRAK KOPERTY
 WHY_TAKEN,TAKEN,WZIĘTE
 WHY_HAND_OPEN,HAND OPEN,RĘKA OTWARTA
 WHY_HAND_CLOSED,HAND CLOSED,RĘKA ZAMKNIĘTA
-DEMON_RUN_BLOODY_1,So much red. You'll stain my floor.,Ile czerwieni. Poplamisz mi podłogę.
-DEMON_RUN_BLOODY_2,Butcher's hours. I like the smell.,Godziny rzeźnika. Lubię ten zapach.
-DEMON_RUN_BLOODY_3,Nobody walks out of your cellar. Good.,Nikt nie wychodzi z twojej piwnicy. Dobrze.
-DEMON_RUN_SOULFUL_1,Mercy again? It won't save you.,Znowu litość? Ciebie nie uratuje.
-DEMON_RUN_SOULFUL_2,All those souls. Saving them for someone?,Tyle dusz. Dla kogoś je zbierasz?
-DEMON_RUN_SOULFUL_3,Gentle hands. Slow sand.,Delikatne ręce. Powolny piasek.
-DEMON_RUN_EVEN_1,A little of both. Indecisive.,"Trochę tego, trochę tamtego. Niezdecydowany."
-DEMON_RUN_EVEN_2,The scales hold. For now.,Szale się trzymają. Na razie.
-DEMON_RUN_EVEN_3,Blood and souls. You want everything.,Krew i dusze. Chcesz wszystkiego.
 TUT_FIRST_ENVELOPE_OPEN,"Rozerwana. Karty działają od razu albo idą do Ręki. Co było w środku, wiesz dopiero teraz.","Rozerwana. Karty działają od razu albo idą do Ręki. Co było w środku, wiesz dopiero teraz."
 TUT_FIRST_BAD_CARD,"Zła karta. Boli krótko – żeton u góry pola pokazuje, ile jeszcze. Nic z Koperty nie trwa wiecznie.","Zła karta. Boli krótko – żeton u góry pola pokazuje, ile jeszcze. Nic z Koperty nie trwa wiecznie."
 TUT_FIRST_HAND_CARD,"Ta karta czeka w Ręce, w lewym dolnym rogu. Kliknij „HAND”, wybierz kartę i „PLAY”, kiedy zechcesz.","Ta karta czeka w Ręce, w lewym dolnym rogu. Kliknij „HAND”, wybierz kartę i „PLAY”, kiedy zechcesz."
@@ -1759,7 +1732,6 @@ ACTION_CONTINUE_RUN,CONTINUE,KONTYNUUJ
 ACTION_SELECT_CIRCLE,CIRCLE,KRĄG
 ACTION_SKIP_TUTORIAL,TUTORIAL OFF,SAMOUCZEK WYŁ.
 ACTION_RESET_TUTORIAL,RESET TUTORIAL,RESETUJ SAMOUCZEK
-DEMON_RESUME,Back already? The sand waited. I didn't.,Już wracasz? Piasek czekał. Ja nie.
 WHY_NO_RUN,NO SAVED LIFE,BRAK ZAPISANEGO ŻYCIA
 WHY_RUN_IN_PROGRESS,LIFE IN PROGRESS,ŻYCIE W TOKU
 WHY_DECISION_OPEN,FINISH THE DECISION FIRST,NAJPIERW DOKOŃCZ DECYZJĘ
@@ -1860,7 +1832,6 @@ UI_J4_HAND_PLAY,PLAY,ZAGRAJ
 UI_J4_HAND_NONE,NO CARDS · ENVELOPES FILL YOUR HAND,BRAK KART · RĘKĘ NAPEŁNIAJĄ KOPERTY
 UI_J4_HAND_CLOSE,CLOSE THE HAND,ZAMKNIJ RĘKĘ
 HUD_J4_SPEECH_HINT,CLICK HIM · COUNTER,KLIKNIJ GO · LADA
-HUD_J4_DEMON_TIP,THE DEMON'S COUNTER,LADA DEMONA
 UI_J4_BACKROOM,BACKROOM,ZAPLECZE
 UI_J4_BACKROOM_FMT,BACKROOM {n},ZAPLECZE {n}
 HUD_J4_PAUSED,PAUSED,PAUZA
@@ -2127,21 +2098,9 @@ HUD_REEL_BONUS_BANNER_BIG,TRIAL,PRÓBA
 HUD_REEL_BONUS_BANNER_PULL,PULL THE LEVER,CIĄGNIJ WAJCHĘ
 UI_SHOP_TITLE,THE DEMON'S SHOP,SKLEP DEMONA
 UI_SHOP_SIGN,OPEN UNTIL YOU DIE,CZYNNE DO ŚMIERCI
-UI_SHOP_DEMON,THE DEMON,DEMON
-UI_SHOP_TAB_SCHEMATICS,SCHEMATICS,SCHEMATY
-UI_SHOP_TAB_MACHINES,MACHINES,MASZYNY
-UI_SHOP_TAB_WARES,WARES,TOWARY
-UI_SHOP_SAY_SCHEMATICS,"Drawings, in ink and worse. Buy one and the Smith will know how to build it.","Rysunki, tuszem i czymś gorszym. Kup jeden, a Kowal będzie wiedział, jak to zbudować."
-UI_SHOP_SAY_MACHINES,"Every drawing you own, ready to be built. Find it a place on the floor.","Każdy twój rysunek, gotowy do zbudowania. Znajdź mu miejsce na posadzce."
-UI_SHOP_SAY_WARES,"What I keep under the counter. Prices go up. They always do.","To, co trzymam pod ladą. Ceny rosną. Zawsze rosną."
 UI_SHOP_EMPTY,THE SHELF IS EMPTY,PÓŁKA JEST PUSTA
 UI_SHOP_UNKNOWN_DESC,Nobody knows yet what this one does.,"Nikt jeszcze nie wie, co to robi."
-UI_SHOP_SOLD_FMT,Sold: {name}. Pleasure doing business.,Sprzedane: {name}. Miło robić z tobą interesy.
-UI_SHOP_OWNED,OWNED,TWOJE
 UI_SHOP_BUILT_FMT,BUILT ×{n},ZBUDOWANE ×{n}
-UI_SHOP_PAGE_FMT,{p} / {n},{p} / {n}
-UI_SHOP_PAID_IN_FMT,PAID IN {cur},PŁATNE: {cur}
-UI_SHOP_PICK,Pick something off the shelf. I will name the price.,Wybierz coś z półki. Cenę podam ja.
 UI_PANEL_TAB_MACHINES,MACHINES,MASZYNY
 UI_PANEL_TAB_MACHINES_TIP,"Workshop: machines, schematics, building","Warsztat: Maszyny, schematy, budowa"
 UI_PANEL_TAB_SHOP,SHOP,SKLEP
@@ -2182,23 +2141,13 @@ UI_REEL_SURVIVOR_CONFESSOR,CONFESSOR,SPOWIEDNIK
 UI_REEL_SURVIVOR_CONFESSOR_DESC,He spares for you now. Leads the next Damned to penance.,Odtąd ocala za ciebie. Prowadzi kolejnych do pokuty.
 UI_REEL_SURVIVOR_ALEMBIC,ALEMBIC,ALEMBIK
 UI_REEL_SURVIVOR_ALEMBIC_DESC,Into the kettle. Distil him into something harder.,Do kotła. Przedestyluj go w coś twardszego.
-UI_MACHINES_TITLE,MACHINES,MASZYNY
-UI_MACHINES_SUB_FMT,{have}/{total} SCHEMATICS · {built} BUILT,{have}/{total} SCHEMATÓW · ZBUDOWANE {built}
 UI_MACHINES_SCHEM_FMT,SCHEMATICS {have}/{total},SCHEMATY {have}/{total}
 UI_MACHINES_BUILT_FMT,BUILT ×{n},ZBUDOWANE ×{n}
 UI_MACHINES_READY,READY TO BUILD,GOTOWA DO BUDOWY
 UI_MACHINES_SCHEMATIC,SCHEMATIC,SCHEMAT
 UI_MACHINES_IN_HAND,IN HAND,W RĘKU
 UI_MACHINES_TO_BUILD,TO BUILD,BUDOWA
-UI_MACHINES_GET_SCHEM,GET SCHEMATIC ›,ZDOBĄDŹ SCHEMAT ›
-UI_MACHINES_GET_SCHEM_TIP,The demon sells schematics on the shop's schematic shelf.,Demon sprzedaje schematy na półce schematów w sklepie.
-UI_MACHINES_TO_DRAFTING,DRAFTING TABLE ›,STÓŁ KREŚLARSKI ›
-UI_MACHINES_LOCKED_HINT,"No schematic yet. Reach the goal on the Drafting Table, then the demon will sell it.","Jeszcze bez schematu. Spełnij cel na Stole kreślarskim, wtedy demon go sprzeda."
-UI_MACHINES_PLACED,BUILT · IT STANDS IN THE CELLAR,ZBUDOWANA · STOI W PIWNICY
-UI_MACHINES_FOR_SALE,FOR SALE,NA SPRZEDAŻ
-UI_MACHINES_CLICK_BUILD,CLICK TO BUILD,KLIKNIJ – ZBUDUJ
-UI_MACHINES_CLICK_SCHEM,CLICK – SCHEMATIC,KLIKNIJ – SCHEMAT
-UI_MACHINES_NEED_SCHEM,THE DEMON SELLS IT IN THE SHOP,DEMON SPRZEDAJE GO W SKLEPIE
+UI_MACHINES_SCHEM_FROM_BONUS,"Schematics are not sold. This one drops only from the bonus on the reel machine.","Schematów się nie kupuje. Ten wypada tylko z bonusu na automacie."
 UI_YEARS_PREVIEW_TITLE_FMT,{n} YEARS PASSED,MINĘŁO {n} LAT
 UI_YEARS_PREVIEW_SUB,THE DEMON UNROLLS THREE SCROLLS · TAKE ONE,DEMON ROZWIJA TRZY ZWOJE · WEŹ JEDEN
 UI_YEARS_PREVIEW_SEALED_FMT,SEALED · {name},PRZYPIECZĘTOWANE · {name}

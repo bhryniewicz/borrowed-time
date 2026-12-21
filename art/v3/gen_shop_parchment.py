@@ -37,8 +37,8 @@ TOP_Y = 11                   # oś górnego wałka (jak w papirusie Ocalonego)
 PAR_Y0 = 12
 L = 60                       # wysokość rozwiniętego pergaminu
 YB = PAR_Y0 + L              # oś dolnego wałka
-SEAL = (PAR_X1 - 34, YB - 14)
-H = YB + 26                  # wstążki wiszą pod dolnym wałkiem
+SEAL = (PAR_X1 - 34, YB - 2)  # pieczęć siedzi na dolnym wałku i go zakrywa (21.12.2026)
+H = SEAL[1] + 34             # wstążki wiszą pod dolnym wałkiem
 NAME = (80, 19, W - 160, 13)  # nazwa (Silkscreen 24 → 12 lp)
 ORN_Y = NAME[1] + NAME[3] + 3
 DESC = (80, ORN_Y + 3, W - 160, 28)  # opis (Pixelify 22/28 → 2 wiersze)
@@ -123,16 +123,16 @@ def parchment():
 
 def main():
     g = parchment()
-    tmp = np.zeros((H, W), np.uint8)
-    g0.blit(tmp, g0.seal(), SEAL[0] - 16, SEAL[1] - 16)
-    tmp[YB + 1:] = 0
-    g[tmp > 0] = tmp[tmp > 0]
+    g0.roller(g, TOP_Y, 8, W - 8, thick=False)
+    g0.roller(g, YB + 1, 10, W - 10, thick=False, small=True)
+    # pieczęć i wstążki NA WIERZCHU dolnego wałka (21.12.2026, autor: pieczęć ma zakrywać drążek, nie być pod nim)
     tmp = np.zeros((H, W), np.uint8)
     g0.SEAL = SEAL  # wstążki biorą środek pieczęci z modułu
     g0.ribbons(tmp, 0, 0)
     g[tmp > 0] = tmp[tmp > 0]
-    g0.roller(g, TOP_Y, 8, W - 8, thick=False)
-    g0.roller(g, YB + 1, 10, W - 10, thick=False, small=True)
+    tmp = np.zeros((H, W), np.uint8)
+    g0.blit(tmp, g0.seal(), SEAL[0] - 16, SEAL[1] - 16)
+    g[tmp > 0] = tmp[tmp > 0]
     o = g0.outline(g)
     rgba = g0.LUT[o]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

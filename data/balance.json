@@ -335,7 +335,7 @@
     "opal_trial_survivor_mult": 2
   },
   "schematics": {
-    "_note": "M5 · mechaniki/09 · S1–S4, D4, D5b, D14, D14c, D15. Cele 30/60 (+1 Trofeum/Ocalony dla tier III) – D5b (kamień §5 miał 15/30 – nie obowiązuje). Ceny odblokowania (cost.<profil>) – ROBOCZE (kamień M5 §5–6, mechaniki/09 §2.4; Projektant może różnicować w data/schematics/*.tres): currency = waluta rodziny (Próba: po połowie obu), other_pct = druga waluta jako ułamek currency (zaokr. do 5), sand_s, scrap, crystals (dowolne z zapasu ogólnego – nie machines_only, S4; tier II z Serią 1, tier III 2 – odstępstwo od S4 z kamienia, mierzy Analityk). Oferta demona: 5:00, potem co 10:00 czasu życia (stoi w pauzie), 3 karty z różnych rodzin (tier II–III, tylko z kupionym poprzednikiem, najpierw węzły z niespełnionym celem), ttl 20 s; tier II z oferty darmowy, tier III płatny (D4). reroll_years 3 – M9 (akcja disabled). P-032 (D83 2026-11-04): tier1.sand_s 30 → 0 (życie 1 w D7). Piasek schematu × stat schematic_sand_mult (Warsztat ×0.85 – P-036). crystal_auto_order – kolejność kryształów pobieranych, gdy gracz/bot nie wskazał (najtańsze najpierw) · ROBOCZE",
+    "_note": "M5 · mechaniki/09 · S1–S4, D4, D5b, D14, D14c, D15. Cele 30/60 (+1 Trofeum/Ocalony dla tier III) – D5b (kamień §5 miał 15/30 – nie obowiązuje). Ceny odblokowania (cost.<profil>) – ROBOCZE (kamień M5 §5–6, mechaniki/09 §2.4; Projektant może różnicować w data/schematics/*.tres): currency = waluta rodziny (Próba: po połowie obu), other_pct = druga waluta jako ułamek currency (zaokr. do 5), sand_s, scrap, crystals (dowolne z zapasu ogólnego – nie machines_only, S4; tier II z Serią 1, tier III 2 – odstępstwo od S4 z kamienia, mierzy Analityk). Oferta demona: 5:00, potem co 10:00 czasu życia (stoi w pauzie), 3 karty z różnych rodzin (tier II–III, tylko z kupionym poprzednikiem, najpierw węzły z niespełnionym celem), ttl 20 s; tier II z oferty darmowy, tier III płatny (D4). reroll_years 3 – M9 (akcja disabled). P-032 (D83 2026-11-04): tier1.sand_s 30 → 0 (życie 1 w D7). Piasek schematu × stat schematic_sand_mult (Warsztat ×0.85 – P-036). Zakup ze Stołu usunięty (decyzja autora 21.12.2026: schematy tylko z bonusu automatu + oferta) – cost.<profil> liczy już tylko cenę karty oferty tier III (nic jej nie pobiera) · ROBOCZE",
     "goal_tier2_victims": 30,
     "goal_tier3_victims": 60,
     "goal_tier3_loot": 1,
@@ -347,12 +347,6 @@
     "offer_say_lines": 3,
     "reroll_years": 3,
     "reroll_growth": 1,
-    "crystal_auto_order": [
-      "quartz",
-      "garnet",
-      "onyx",
-      "opal"
-    ],
     "cost": {
       "tier1": {
         "currency": 15,
@@ -663,10 +657,8 @@
     "blip_chars_per_s": 33
   },
   "save": {
-    "_note": "M12 · D29 · mechaniki/ustawienia_i_zapis.md §3: autosave_every_s 60 (czas gry poza pauzą; zapis tylko bez pauzy decyzji – inaczej zostaje poprzedni), resume_greeting true (po CONTINUE demon mówi resume_line_key; Analityk: false = kontynuacja bez dymka, dziennik jak ciągły przebieg) · ROBOCZE",
-    "autosave_every_s": 60,
-    "resume_greeting": true,
-    "resume_line_key": "DEMON_RESUME"
+    "_note": "M12 · D29 · mechaniki/ustawienia_i_zapis.md §3: autosave_every_s 60 (czas gry poza pauzą; zapis tylko bez pauzy decyzji – inaczej zostaje poprzedni); 21.12.2026: powitanie po CONTINUE (resume_greeting, resume_line_key) usunięte – demon nie mówi poza samouczkiem · ROBOCZE",
+    "autosave_every_s": 60
   },
   "audio": {
     "_note": "M12 · kamień §5–7 · mechaniki/ustawienia_i_zapis.md §5: tylko odtwarzanie (logika gry tego nie czyta) – pool_size 16 odtwarzaczy SFX, throttle_ms 50 (ten sam dźwięk najwyżej co 50 ms), crossfade_steps 4 i crossfade_s 1 (muzyka przechodzi skokami głośności w 4 krokach, bez krzywych), tick_s 1 / alarm_tick_s 0.5 (tykanie poza alarmem / w alarmie), pitch_var 0.05 (domyślna wariacja wysokości ±5%, własny RNG audio poza strumieniami gry) · ROBOCZE",
@@ -709,17 +701,7 @@
     "overpay_limit": 6
   },
   "demon": {
-    "_note": "M1 · mechaniki/13 §2.4 (W2) · ROBOCZE: (Z11: speech_ttl_s → ui.demon_hold_s + pisanie), offer_priority true (W2 – decyzja) · M8: komentarze do runu (kamień §7 p. 9): sprawdzane co comment_check_s czasu życia, szansa comment_chance (strumień flavor), najwyżej co comment_every_s, nigdy przy ofercie/dymku; klucze DEMON_RUN_<BLOODY|SOULFUL|EVEN>_<1..comment_lines> wg RunProfile.scales_state() · ROBOCZE · v3 (autor 09.11.2026): faza demona (wygląd The Veiled One 1–3) = phase_by_stage[etap Niepokoju 0–4] (spokój i etap 1 → 1, etapy 2–3 → 2, etap 4 → 3); Próg osiągnięty (Scena należna/trwa/za nami, wygrana) → phase_threshold 3 – snapshot demon_phase, run.demon.phase (tylko odczyt).",
-    "_note_z11": "Z11 (D212, Q-260): demon mówi przy zdarzeniach (KIND event, cause: zone – nowa strefa Wagi, rare – rzadka ofiara, last_minute – piasek spada poniżej last_minute_s, fate_card – karta Losu zadziałała); każda przyczyna najwyżej co event_cooldown_s; poza nimi kwestie rodzajów gap_kinds najwyżej raz na speech_gap_s (czekają w kolejce; samouczek i oferty poza limitem – dźwignia: dopisać \"tutorial\" do gap_kinds). Czas dymka = pisanie (tekst EN / ui.demon_type_cps) + ui.demon_hold_s; speech_ttl_s usunięte · ROBOCZE",
-    "speech_gap_s": 45,
-    "gap_kinds": ["dialog", "comment"],
-    "event_cooldown_s": 20,
-    "last_minute_s": 60,
-    "offer_priority": true,
-    "comment_every_s": 180,
-    "comment_check_s": 30,
-    "comment_chance": 0.3,
-    "comment_lines": 3,
+    "_note": "M1 · mechaniki/13 §2.4 (W2) · 21.12.2026 (decyzja autora): demon nie mówi do gracza w trakcie gry – komentarze do runu (M8), kwestie przy zdarzeniach (Z11), dialogi i dymki-oferty usunięte z logiki (klucze speech_gap_s, gap_kinds, event_cooldown_s, last_minute_s, offer_priority, comment_* usunięte); dymek tylko samouczek i żądanie Daniny · v3 (autor 09.11.2026): faza demona (wygląd The Veiled One 1–3) = phase_by_stage[etap Niepokoju] ; Próg osiągnięty (Scena należna/trwa/za nami, wygrana) → phase_threshold 3 – snapshot demon_phase, run.demon.phase (tylko odczyt).",
     "phase_by_stage": [1, 1, 1, 2, 2, 3, 3],
     "_note_phase": "decyzja autora 14.11.2026 (feedback) (pkt D): Niepokój 0–6 – etapy 0–2 → faza 1, 3–4 → 2, 5–6 → 3 · ROBOCZE",
     "phase_threshold": 3

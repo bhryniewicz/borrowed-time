@@ -2608,7 +2608,26 @@
     "helpers_novice_d97": "aktywne – żółte (Spowiednik ×0,88 → P-082)",
     "scenario_checks_session": "aktywne (kontrole na metrykach sesji – sim_run.py, Q-249)",
     "upgrade_tree_v2_d269": "aktywne (etap 1, 2026-11-22)",
-    "upgrade_tree_conditional_nodes": "nie do zmierzenia (etap 2, N2 – Q-333)"
+    "upgrade_tree_conditional_nodes": "nie do zmierzenia (etap 2, N2 – Q-333)",
+    "reels_wild": {
+      "status": "aktywne",
+      "pomiar": "2026-12-21",
+      "wynik": "sim/wyniki/2026-12-21-reel-wild/",
+      "sonda": "tools/sim/reel_wild_probe.gd",
+      "baseline": {
+        "wild_0": {
+          "rtp_pts": 0.717,
+          "hit_line": 0.163,
+          "bonus_trig": 0.0132
+        },
+        "wild_0.8": {
+          "rtp_pts": 1.945,
+          "hit_line": 0.249,
+          "bonus_trig": 0.0441
+        }
+      },
+      "uwaga": "boty nie pociagaja wajchy (allow_reels false)"
+    }
   },
   "commit": "f12c7dc",
   "dirty": true,

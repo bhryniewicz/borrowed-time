@@ -3,14 +3,16 @@
 # była do kupienia. Bez zapisu Meta, bez samouczka.
 # Użycie: godot --path . res://tests/scenes/machines_tab_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 3 -- [--hover=<machine_id>] [--poor] [--sweep] [--locale=pl]
-#   --hover – najechanie na Maszynę (biała poświata + papirus opisu); --poor – bez dosypanych zasobów;
-#   --sweep (film): kursor po kilku Maszynach, kupno gotowej, powrót do Piwnicy.
+#   --hover – najechanie i klik w eksponat (wybór: scena + karta-pergamin z BUILD albo stanem bez schematu);
+#   --poor – bez dosypanych zasobów; --sweep (film): kursor po kilku Maszynach (najechanie, wybór), BUILD na karcie
+#   gotowej, powrót do Piwnicy.
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
-const SWEEP := [[1.2, "hover", &"sand_cage"], [2.2, "hover", &"iron_maiden"], [3.2, "hover", &"great_wheel"],
-	[4.2, "hover", &"blood_jar"], [5.2, "hover", &"breath_chamber"], [6.2, "hover", &"glass_walk"],
-	[7.4, "hover", &"key_chest"], [8.6, "click", &"key_chest"], [12.0, "quit", &""]]
+const SWEEP := [[1.2, "hover", &"sand_cage"], [1.7, "click", &"sand_cage"], [2.9, "hover", &"iron_maiden"],
+	[3.4, "click", &"iron_maiden"], [4.6, "hover", &"great_wheel"], [5.6, "hover", &"glass_walk"],
+	[6.1, "click", &"glass_walk"], [7.4, "hover", &"key_chest"], [7.9, "click", &"key_chest"],
+	[9.2, "build", &"key_chest"], [12.0, "quit", &""]]
 
 var _hover := &""
 var _poor := false
@@ -69,6 +71,7 @@ func _hover_later() -> void:
 	var ms := _screen()
 	if ms != null:
 		ms.call(&"hover", _hover)
+		ms.call(&"press", _hover)
 
 
 func _screen() -> Control:
@@ -89,6 +92,10 @@ func _process(d: float) -> void:
 			"click":
 				if ms != null:
 					ms.call(&"press", s[2])
+			"build":
+				var b := _build_button()
+				if b != null and not b.disabled:
+					b.pressed.emit()
 			"quit":
 				get_tree().quit()
 	# kursor leci do następnej Maszyny trochę przed najechaniem
@@ -96,10 +103,17 @@ func _process(d: float) -> void:
 	if ms2 != null and not _steps.is_empty() and String(_steps[0][1]) != "quit" \
 			and _t + 0.45 >= float(_steps[0][0]):
 		var r: Rect2 = ms2.call(&"machine_rect", _steps[0][2])
+		if String(_steps[0][1]) == "build" and _build_button() != null:
+			r = _build_button().get_global_rect()
 		if r.size.x > 0.0:
 			_target = r.position + r.size * Vector2(0.55, 0.5)
 	if _cursor != null:
 		_cursor.position = _cursor.position.lerp(_target, clampf(d * 9.0, 0.0, 1.0)).round()
+
+
+func _build_button() -> BaseButton:
+	var ms := _screen()
+	return ms.find_child("Build", true, false) as BaseButton if ms != null else null
 
 
 ## Pikselowa strzałka kursora (tylko film sondy): bone z obrysem void, ×3.

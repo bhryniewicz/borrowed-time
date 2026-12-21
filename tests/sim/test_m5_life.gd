@@ -1,5 +1,5 @@
 extends GutTest
-# M5 headless (§12): bot krwawy na koncie srednim dochodzi do tier II, bot buduje tier III majac srodki
+# M5 headless (§12): bot krwawy na koncie srednim dochodzi do tier II, bot buduje tier III majac schemat i srodki
 # (make_room), oferta deterministyczna, ten sam seed = ten sam dziennik.
 
 const TMP := preload("res://tests/tmp_paths.gd")
@@ -62,7 +62,9 @@ func test_bot_builds_tier3_with_resources() -> void:
 	Run.scrap = 40
 	Run.add_crystal(&"quartz", 4, &"test")
 	Hourglass.add_sand(DB.balance.s_to_ticks(900.0), &"test")
-	Run.schematics.progress[&"verdict"] = {"victims": 60, "loot": 1}
+	# 21.12.2026: schematow sie nie kupuje – zdobyte z bonusu automatu (zrodlo reels), bot je buduje.
+	for id in [&"sand_cage", &"acid_vat", &"great_wheel"]:
+		Run.schematics.grant(id, ReelSystem.SOURCE_WIN)
 	for i in 30:
 		GameAPI.advance(DB.balance.s_to_ticks(1.0))
 		bot.schematic_step()

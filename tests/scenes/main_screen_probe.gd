@@ -2,7 +2,7 @@
 # kilka spinów bez animacji, kadr całej Piwnicy 1920×1080 bez otwartych zakładek; potem czaszka w trzech stanach
 # (set_state: pusta 0/8, częściowo 3/8, gotowa 8/8) – kadry pełnego ekranu do przycięcia.
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
-#   res://tests/scenes/main_screen_probe.tscn -- --shots=<katalog> [--lang=pl] [--spins=6]
+#   res://tests/scenes/main_screen_probe.tscn -- --shots=<katalog> [--lang=pl] [--spins=6] [--light=a|b] [--hold=S]
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -11,6 +11,7 @@ var _panel: SidePanelJ4
 var _shots := ""
 var _lang := "pl"
 var _spins := 6
+var _hold := 0.0  # --hold=S: tyle sekund kadru głównego przed czaszkami (film)
 
 
 func _ready() -> void:
@@ -20,6 +21,10 @@ func _ready() -> void:
 			_shots = a.get_slice("=", 1)
 		elif a.begins_with("--lang="):
 			_lang = a.get_slice("=", 1)
+		elif a.begins_with("--light="):  # 21.12.2026: wariant światła z panelu (a – spokojny, b – mocniejszy)
+			PanelEdgeLight.variant = &"strong" if a.get_slice("=", 1) == "b" else &"calm"
+		elif a.begins_with("--hold="):
+			_hold = float(a.get_slice("=", 1))
 		elif a.begins_with("--spins="):
 			_spins = int(a.get_slice("=", 1))
 	Save.enabled = false
@@ -53,6 +58,8 @@ func _run() -> void:
 		await _wait(0.2)
 	await _wait(2.5)
 	_shot("ekran_glowny")
+	if _hold > 0.0:
+		await _wait(_hold)
 	var c := _panel.crest()
 	for st: Array in [["pusta", 0, false], ["czesciowo", 3, false], ["gotowa", 8, true]]:
 		c.set_state(&"clockmaker", int(st[1]), 8, bool(st[2]))

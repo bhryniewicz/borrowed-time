@@ -3,7 +3,7 @@
 biała poświata i tyle” – zamiast snopu światła).
 
 Z sylwetki ramki `shop_slot_frame` (alfa) liczona miękka poświata NA ZEWNĄTRZ: ciasny rdzeń przy krawędzi kamienia
-(kilka px) + słaby, krótki rozbłysk; kolor token `bone` (najjaśniejszy w palecie), alfa wg odległości od kamienia.
+(kilka px) + miękki rozbłysk; kolor tokeny `flesh-dark` → `ash-light` (przygaszony, 21.12.2026), alfa wg odległości od kamienia.
 Ilustracja świata (filtr liniowy, display_scale jak ramka) – kod kładzie ją ZA ramką i płynnie wygasza/zapala.
 
 Wynik: assets/sprites/v3/shop/shop-slot-halo.png (ramka + PAD z każdej strony; id shop_slot_halo).
@@ -20,15 +20,18 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SRC = os.path.join(REPO, "assets/sprites/v3/shop/shop-slot-frame.png")
 OUT = os.path.join(REPO, "assets/sprites/v3/shop/shop-slot-halo.png")
 PAD = 40          # px pliku ramki
-CORE_D = 2.0      # zanik rdzenia (px pliku)
-BLOOM_D = 11.0    # zanik rozbłysku
-CORE_A, BLOOM_A = 0.8, 0.55
+# 21.12.2026, autor: „biała poświata strasznie chamska” – przygaszona: bez ostrego rdzenia przy krawędzi kamienia,
+# szeroki miękki rozbłysk, kolor przy kamieniu `flesh-dark` (ciepła szarość) przechodzący w `ash-light` (mrok tła).
+CORE_D = 4.0      # zanik rdzenia (px pliku)
+BLOOM_D = 15.0    # zanik rozbłysku
+CORE_A, BLOOM_A = 0.18, 0.5
+NEAR, FAR = "flesh-dark", "ash-light"
 
 
-def bone():
+def token(name):
     t = json.load(open(os.path.join(REPO, "assets/palette/tokens.json")))
-    v = next(x["value"] for x in t["color"]["tokens"] if x["name"] == "bone")
-    return [int(v[i:i + 2], 16) for i in (1, 3, 5)]
+    v = next(x["value"] for x in t["color"]["tokens"] if x["name"] == name)
+    return np.array([int(v[i:i + 2], 16) for i in (1, 3, 5)], float)
 
 
 def main():
@@ -38,10 +41,11 @@ def main():
     m[PAD:PAD + h, PAD:PAD + w] = a
     d = ndimage.distance_transform_edt(m < 0.5)
     g = CORE_A * np.exp(-d / CORE_D) + BLOOM_A * np.exp(-d / BLOOM_D)
-    g = ndimage.gaussian_filter(np.clip(g, 0, 1), 0.8)
+    g = ndimage.gaussian_filter(np.clip(g, 0, 1), 2.5)
     g[m >= 0.5] = 1.0  # pod kamieniem (i tak zasłonięte)
     out = np.zeros(m.shape + (4,), np.uint8)
-    out[:, :, :3] = bone()
+    k = np.clip(d / 18.0, 0, 1)[:, :, None]
+    out[:, :, :3] = np.clip(token(NEAR) * (1 - k) + token(FAR) * k, 0, 255).astype(np.uint8)
     out[:, :, 3] = np.clip(g * 255, 0, 255).astype(np.uint8)
     Image.fromarray(out, "RGBA").save(OUT)
     print(OUT, out.shape[1], out.shape[0], "pad", PAD)

@@ -1,5 +1,6 @@
-# Stol kreslarski (M5, mechaniki/09): drzewko schematow resetowane co zycie, cele (D5b), zakup (S4), oferta demona
-# (S3, D4). Schemat tylko odblokowuje Maszyne – kazda sztuka platna kosztem budowy (D15).
+# Stol kreslarski (M5, mechaniki/09): drzewko schematow resetowane co zycie, cele (D5b), oferta demona (S3, D4).
+# Zakupu schematu nie ma (decyzja autora 21.12.2026): zrodla to bonus automatu (ReelSystem), oferta i debug.
+# Schemat tylko odblokowuje Maszyne – kazda sztuka platna kosztem budowy (D15).
 # Stany wezla: bought / available / goal / locked / legendary_locked (liczone tutaj, UI tylko czyta).
 # Liczniki celow: victim_died / victim_spared (rodzina Maszyny, kazda ofiara Serii osobno, takze „nic”),
 # Trofeum/Ocalony z Maszyny rodziny (trophy_dropped / survivor_appeared). Oferta: czas zycia (stoi w pauzie),
@@ -13,21 +14,11 @@ const STATE_GOAL: StringName = &"goal"
 const STATE_LOCKED: StringName = &"locked"
 const STATE_LEGENDARY: StringName = &"legendary_locked"
 const STATE_UNKNOWN: StringName = &"unknown"
-const WHY_UNKNOWN: StringName = &"unknown"
-const WHY_LEGENDARY: StringName = &"legendary"
-const WHY_BOUGHT: StringName = &"bought"
-const WHY_LOCKED: StringName = &"locked"
-const WHY_GOAL: StringName = &"goal"
-const WHY_NO_SCRAP: StringName = &"no_scrap"
-const WHY_NO_BLOOD: StringName = &"no_blood"
-const WHY_NO_SOULS: StringName = &"no_souls"
+## Stary powod braku krysztalu przy zakupie (zakup usuniety 21.12.2026) – stala zostaje dla botow Analityka.
 const WHY_NO_CRYSTAL: StringName = &"no_crystal"
-const WHY_NO_SAND: StringName = &"no_sand"
-const WHY_BAD_CRYSTALS: StringName = &"bad_crystals"
 const WHY_NO_OFFER: StringName = &"no_offer"
 const WHY_NOT_OFFERED: StringName = &"not_offered"
 const SOURCE_START: StringName = &"start"
-const SOURCE_BUY: StringName = &"buy"
 const SOURCE_OFFER: StringName = &"offer"
 const SOURCE_PROGRESS: StringName = &"progress"
 const SOURCE_DEBUG: StringName = &"debug"
@@ -109,7 +100,7 @@ func start_life() -> void:
 	_reset_progress()
 	var start_id := start_machine_id()
 	if def_of(start_id) != null:
-		_grant(start_id, SOURCE_START, {}, [])
+		_grant(start_id, SOURCE_START)
 	for g: Dictionary in effects.schematic_goals:
 		var fam := StringName(str(g.get("family", "")))
 		if not FAMILIES.has(fam):
@@ -228,7 +219,8 @@ func state(id: StringName) -> StringName:
 
 ## Cena odblokowania po statach: waluty × schematic_cost_currency_mult × build_cost_mult_<rodzina> (postac),
 ## zaokraglone do 5; piasek × schematic_sand_mult (Warsztat ×0.85 – P-036); Zlom i krysztaly bez zmian.
-## {blood, souls, sand_s, scrap, crystals} – to samo pokazuje UI (koszt akcji buy_schematic, node_json.price).
+## {blood, souls, sand_s, scrap, crystals} – karta oferty tier III (cost pick_offer) i node_json.price; nic tego nie
+## pobiera od usuniecia zakupu (21.12.2026) – do decyzji autora.
 func price(id: StringName) -> Dictionary:
 	var d := def_of(id)
 	var out := {"blood": 0, "souls": 0, "sand_s": 0.0, "scrap": 0, "crystals": 0}
@@ -254,93 +246,16 @@ func price(id: StringName) -> Dictionary:
 	return out
 
 
-## Krysztaly z zapasu ogolnego (nie machines_only – S4) liczone do ceny.
-static func crystal_stock() -> int:
-	var n := 0
-	for c: Variant in Run.crystals:
-		n += int(Run.crystals[c])
-	return n
-
-
-## {ok, why} – kolejnosc: unknown, legendary, bought, locked, goal, no_scrap, no_blood, no_souls, no_crystal, no_sand.
-func can_buy(id: StringName) -> Dictionary:
-	var st := state(id)
-	var by_state := {STATE_UNKNOWN: WHY_UNKNOWN, STATE_LEGENDARY: WHY_LEGENDARY, STATE_BOUGHT: WHY_BOUGHT,
-		STATE_LOCKED: WHY_LOCKED, STATE_GOAL: WHY_GOAL}
-	if by_state.has(st):
-		return {"ok": false, "why": by_state[st]}
-	var p := price(id)
-	var why: StringName = &""
-	if Run.scrap < int(p["scrap"]):
-		why = WHY_NO_SCRAP
-	elif Run.blood < int(p["blood"]):
-		why = WHY_NO_BLOOD
-	elif Run.souls < int(p["souls"]):
-		why = WHY_NO_SOULS
-	elif crystal_stock() < int(p["crystals"]):
-		why = WHY_NO_CRYSTAL
-	elif Run.sand_ticks < DB.balance.s_to_ticks(float(p["sand_s"])):
-		why = WHY_NO_SAND
-	return {"ok": why == &"", "why": why}
-
-
-## Krysztaly do zaplaty: wskazane (musza byc w zapasie ogolnym, liczba = cena) albo automatycznie wg
-## schematics.crystal_auto_order. [] przy bledzie (gdy need > 0).
-func choose_crystals(need: int, requested: Array = []) -> Array[StringName]:
-	var out: Array[StringName] = []
-	if need <= 0:
-		return out
-	var left := {}
-	for c: Variant in Run.crystals:
-		left[StringName(str(c))] = int(Run.crystals[c])
-	if not requested.is_empty():
-		if requested.size() != need:
-			return []
-		for r: Variant in requested:
-			var id := StringName(str(r))
-			if int(left.get(id, 0)) <= 0:
-				return []
-			left[id] = int(left[id]) - 1
-			out.append(id)
-		return out
-	var order: Array = (DB.balance.get_value("schematics.crystal_auto_order", []) as Array).duplicate()
-	var rest: Array = left.keys()
-	rest.sort()
-	for k: Variant in rest:
-		if not order.has(String(k)):
-			order.append(String(k))
-	for c2: Variant in order:
-		var cid := StringName(str(c2))
-		while out.size() < need and int(left.get(cid, 0)) > 0:
-			left[cid] = int(left[cid]) - 1
-			out.append(cid)
-	return out if out.size() == need else []
-
-
-## Zakup ze Stolu (sprawdz can_buy wczesniej). crystals = wybor gracza (pusty = auto). Zwraca payload
-## schematic_bought albo {} (zly wybor krysztalow).
-func buy(id: StringName, crystals: Array = []) -> Dictionary:
-	var p := price(id)
-	var chosen := choose_crystals(int(p["crystals"]), crystals)
-	if int(p["crystals"]) > 0 and chosen.is_empty():
-		return {}
-	Hourglass.remove_sand(DB.balance.s_to_ticks(float(p["sand_s"])), &"schematic")
-	Run.spend(&"scrap", int(p["scrap"]), &"schematic")
-	Run.spend(&"blood", int(p["blood"]), &"schematic")
-	Run.spend(&"souls", int(p["souls"]), &"schematic")
-	for c in chosen:
-		Run.take_crystal_general(c)
-	return _grant(id, SOURCE_BUY, p, chosen)
-
-
-## Darmowe odblokowanie (oferta tier II, Maszyna startowa, debug, testy).
+## Darmowe odblokowanie (bonus automatu, oferta tier II, Maszyna startowa, debug, testy).
 func grant(id: StringName, source: StringName) -> Dictionary:
 	if def_of(id) == null or bought.has(id):
 		return {}
-	return _grant(id, source, {}, [])
+	return _grant(id, source)
 
 
-func _grant(id: StringName, source: StringName, cost: Dictionary, crystals: Array[StringName]) -> Dictionary:
+## Payload schematic_bought zachowuje dawne pola zakupu (free true, cost {}, crystals [], sand_saved_s 0) – zgodnosc
+## dziennika i metryk Analityka; zakupu ze Stolu nie ma od 21.12.2026 (schemat: bonus automatu, oferta, debug).
+func _grant(id: StringName, source: StringName) -> Dictionary:
 	var d := def_of(id)
 	bought.append(id)
 	bought_at[id] = Run.life_time_ticks
@@ -349,14 +264,9 @@ func _grant(id: StringName, source: StringName, cost: Dictionary, crystals: Arra
 		new_ids.append(id)
 	if d.machine_id != &"" and not Meta.machines_known.has(d.machine_id):
 		Meta.machines_known.append(d.machine_id)
-	var cs: Array = []
-	for c in crystals:
-		cs.append(String(c))
 	var payload := {
 		"schematic": String(id), "machine": String(d.machine_id), "family": String(d.family), "tier": d.tier,
-		"source": String(source), "free": cost.is_empty(), "cost": cost.duplicate(), "crystals": cs,
-		"sand_saved_s": 0.0 if cost.is_empty() else \
-			maxf(0.0, DB.balance.resolve_num(d.cost.get("sand_s", 0)) - float(cost.get("sand_s", 0.0))),
+		"source": String(source), "free": true, "cost": {}, "crystals": [], "sand_saved_s": 0.0,
 		"goal_override": String(goal_override.get(id, "")),
 		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks), "bought_count": bought.size(),
 		"new": new_ids.has(id), "new_count": new_ids.size(),
@@ -383,8 +293,7 @@ func make_offer() -> Dictionary:
 	offers_shown += 1
 	var lines := maxi(1, int(DB.balance.get_value("schematics.offer_say_lines", 1)))
 	var key := "OFFER_SAY_%d" % (1 + (offers_shown - 1) % lines)
-	if demon != null:
-		demon.say(DemonSystem.KIND_OFFER, key, ttl_s, {}, {"id": "open_offer"})
+	EventBus.emit(&"demon_offer_shown", {"type": String(DemonSystem.OFFER_SCHEMATIC), "key": key, "ttl_s": ttl_s})
 	var payload := {"ids": ids.duplicate(), "cards": offer_cards(), "ttl_s": ttl_s, "n": offers_shown,
 		"say_key": key, "life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks)}
 	EventBus.emit(&"schematic_offer_shown", payload)
@@ -475,7 +384,8 @@ func can_pick(id: StringName) -> Dictionary:
 	return {"ok": true, "why": &""}
 
 
-## Wybor z oferty: tier II – od razu kupiony za darmo (D4); tier III – cel pominiety (platny ze Stolu).
+## Wybor z oferty: tier II – od razu kupiony za darmo (D4); tier III – cel pominiety (dawniej platny ze Stolu; od
+## 21.12.2026 bez zakupu – sam cel nic nie odblokowuje, do decyzji autora).
 func pick_offer(id: StringName) -> Dictionary:
 	var d := def_of(id)
 	var free := d.tier == TIER_II and bool(DB.balance.get_value("schematics.offer_tier2_free", true))
@@ -489,7 +399,7 @@ func pick_offer(id: StringName) -> Dictionary:
 	EventBus.emit(&"schematic_offer_picked", payload)
 	_check_goals(d.family)
 	if free:
-		_grant(id, SOURCE_OFFER, {}, [])
+		_grant(id, SOURCE_OFFER)
 	_close_offer(&"")
 	payload["state"] = String(state(id))
 	return payload
@@ -502,8 +412,8 @@ func decline_offer() -> void:
 func _close_offer(event: StringName) -> void:
 	var ids: Array = (offer.get("ids", []) as Array).duplicate()
 	offer = {}
-	if demon != null:
-		demon.withdraw_offers(DemonSystem.OFFER_SCHEMATIC)
+	if event == &"schematic_offer_expired":
+		EventBus.emit(&"demon_offer_expired", {"type": String(DemonSystem.OFFER_SCHEMATIC), "key": ""})
 	if event != &"":
 		EventBus.emit(event, {"ids": ids, "life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks)})
 
@@ -596,7 +506,6 @@ func settle(summary: Dictionary) -> void:
 
 func node_json(d: SchematicDef) -> Dictionary:
 	var md := DB.machine(d.machine_id) as MachineDef
-	var can := can_buy(d.id)
 	var built := 0
 	if Run.machines != null:
 		for m in Run.machines.instances:
@@ -608,7 +517,7 @@ func node_json(d: SchematicDef) -> Dictionary:
 		"known": d.machine_id != &"" and Meta.machines_known.has(d.machine_id),
 		"offered": String(goal_override.get(d.id, "")) == String(SOURCE_OFFER),
 		"start": String(bought_source.get(d.id, "")) == String(SOURCE_START), "new": new_ids.has(d.id),
-		"goal": goal_info(d), "price": price(d.id), "can_buy": bool(can["ok"]), "why": String(can["why"]),
+		"goal": goal_info(d), "price": price(d.id),
 		"built": built, "requires": d.requires.map(func(r: StringName) -> String: return String(r)),
 		"requires_any": d.requires_any, "pos": [d.pos.x, d.pos.y], "silhouette_id": String(d.silhouette_id),
 		"name_key": md.name_key if md != null else "", "desc_key": md.desc_key if md != null else "",

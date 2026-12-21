@@ -1,25 +1,32 @@
-# Sonda Sklepu Demona (Grafik): Piwnica (main.tscn) ze stanem – kilka schematów, Krew / Dusze / Złom – potem sklep
-# otwarty tak jak otworzy go przycisk prawego panelu (instancja + add_child), przegląd półek, zakup schematu, budowa
-# Maszyny, towar Lady, strona 2, zamknięcie (Esc). Bez zapisu Meta. Kroki co ~1,2 s (film `--write-movie`).
+# Sonda Sklepu Demona v3 (Grafik, 21.12.2026): Piwnica (main.tscn) ze stanem – Krew / Dusze / Złom – i sklep otwarty
+# tak jak otwiera go ikona prawego panelu (`PanelTabs.open(&"shop")` – ikona świeci jako aktywna). Sklep = jeden stały
+# rząd 7 towarów (bez zakładek i schematów). Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/shop_probe.tscn --write-movie <out>.avi --fixed-fps 60 \
-#   [-- --locale=pl] [--still=schematics|machines|wares]
+#   [-- --locale=pl] [--still] [--hover=i]
+#   bez --still – film: wejście z Piwnicy (klik w ikonę sklepu), najechanie po ramkach, kupno towaru, najechanie na
+#   towar, którego nie stać, wyjście Esc (pikselowy kursor rysowany przez sondę).
+#   --still – sam sklep (zrzut); --hover=i – najechana i-ta ramka.
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
-const SHOP := preload("res://scenes/screens/shop/shop_screen.tscn")
 
 var _still := ""
-var _shop: ShopScreen
-
+var _hover := -1
 var _locale := ""
+var _shop: ShopScreen
+var _tabs: PanelTabs
+var _cursor: _Cursor
+var _target := Vector2(900, 900)
 
 
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--locale="):
 			_locale = a.get_slice("=", 1)
-		elif a.begins_with("--still="):
-			_still = a.get_slice("=", 1)
+		elif a.begins_with("--still"):
+			_still = "wares"
+		elif a.begins_with("--hover="):
+			_hover = int(a.get_slice("=", 1))
 	Save.enabled = false
 	Meta.tutorial_flags = {}
 	Settings.persist = false
@@ -30,57 +37,56 @@ func _ready() -> void:
 	_run.call_deferred()
 
 
+func _process(d: float) -> void:
+	if _cursor != null:
+		_cursor.position = _cursor.position.lerp(_target, clampf(d * 9.0, 0.0, 1.0)).round()
+
+
 func _run() -> void:
 	GameAPI.start_life({"seed": 3})
 	Run.earn(&"blood", 900, &"probe")
 	Run.earn(&"souls", 400, &"probe")
 	Run.scrap = 30
-	for i in 6:
-		GameAPI.decide({"id": "debug_add_sand"})
-	GameAPI.decide({"id": "debug_add_crystals"})
-	Run.schematics.progress[&"verdict"] = {"victims": 34, "loot": 0}
-	Run.schematics.progress[&"trial"] = {"victims": 18, "loot": 1}
-	Run.schematics.grant(&"iron_maiden", &"debug")
-	Run.schematics.grant(&"sand_cage", &"debug")
-	await _wait(1.0)
-	# jak przycisk SHOP prawego panelu: PanelTabs.open("shop") (przejście + instancja); bez panelu – wprost
-	var tabs := find_children("*", "PanelTabs", true, false)
-	if _still == "" and not tabs.is_empty():
-		(tabs[0] as PanelTabs).open(&"shop")
-		await _wait(0.1)
-		var found := find_children("*", "ShopScreen", true, false)
-		_shop = found[0] as ShopScreen if not found.is_empty() else null
-	if _shop == null:  # bez hosta: własna warstwa jak PanelTabs (CanvasLayer 2), zamknięcie zwalnia sonda
-		_shop = SHOP.instantiate() as ShopScreen
-		if _still != "":
-			_shop.setup({"tab": _still})
-		var layer := CanvasLayer.new()
-		layer.layer = PanelTabs.LAYER
-		add_child(layer)
-		layer.add_child(_shop)
-		_shop.close_requested.connect(func() -> void: _shop.queue_free())
-	_shop.close_requested.connect(func() -> void: print("shop_probe: close_requested"))
+	var found := find_children("*", "PanelTabs", true, false)
+	_tabs = found[0] as PanelTabs if not found.is_empty() else null
 	if _still != "":
-		await _wait(1.5)
+		await _wait(0.4)
+		_open({})
+		await _wait(0.3)
+		if _hover >= 0:
+			_shop.hover(_key(_hover))
+		await _wait(1.0)
 		get_tree().quit()
 		return
-	await _wait(1.6)
-	_shop.call(&"_on_hover", "s:iron_maiden")
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	add_child(layer)
+	_cursor = _Cursor.new()
+	_cursor.position = Vector2(760, 900)
+	layer.add_child(_cursor)
+	await _wait(1.0)
+	# wejście: kursor na ikonę sklepu w prawym panelu, klik
+	_target = _center(_tabs.button(&"shop"))
+	await _wait(0.9)
+	_tabs.button(&"shop").pressed.emit()
+	await _wait(0.2)
+	_shop = _find_shop()
+	await _wait(1.0)
+	for i in [0, 1, 2]:
+		await _hover_at(i, 0.9)
+	await _click_slot(2)  # kupno towaru
+	await _wait(1.4)
+	await _hover_at(4, 0.9)
+	await _hover_at(5, 0.9)
+	Run.spend(&"blood", maxi(0, Run.blood - 50), &"probe")  # brak środków: cena `alarm`, klik nic nie kupuje
+	await _wait(0.4)
+	await _hover_at(6, 0.9)
+	await _hover_at(4, 1.2)
+	await _click_slot(4)
+	await _wait(1.0)
+	_shop.hover("")
+	_target = Vector2(760, 900)
 	await _wait(0.6)
-	_shop.select("s:iron_maiden")
-	await _wait(1.2)
-	await _press_first_buy()
-	await _wait(1.8)
-	_shop.call(&"_set_tab", &"machines")
-	await _wait(1.4)
-	await _press_first_buy()
-	await _wait(1.8)
-	_shop.call(&"_set_tab", &"wares")
-	await _wait(1.4)
-	await _press_first_buy()
-	await _wait(1.6)
-	_shop.call(&"_turn", 1)
-	await _wait(1.4)
 	var esc := InputEventAction.new()
 	esc.action = &"ui_cancel"
 	esc.pressed = true
@@ -89,24 +95,73 @@ func _run() -> void:
 	get_tree().quit()
 
 
-## Pierwszy towar do kupienia na bieżącej półce: klik w slot (wybór → karta na Ladzie), potem BUY na karcie.
-func _press_first_buy() -> void:
-	var n := _shop.find_children("Item_*", "Button", true, false).size()
-	for i in n:
-		var hits := _shop.find_children("Item_*", "Button", true, false)  # wybór przebudowuje sloty
-		if i >= hits.size():
-			break
-		var hit := hits[i] as Button
-		var hit_name := String(hit.name)
-		hit.pressed.emit()
-		await _wait(0.5)
-		var buy := _shop.find_children("Buy", "Button", true, false)
-		if not buy.is_empty() and not (buy[0] as Button).disabled:
-			print("shop_probe: buy ", hit_name)
-			(buy[0] as Button).pressed.emit()
-			return
-	print("shop_probe: nothing to buy")
+func _open(args: Dictionary) -> void:
+	if _tabs != null:
+		_tabs.open(&"shop", args)
+	_shop = _find_shop()
+
+
+func _find_shop() -> ShopScreen:
+	var s := find_children("*", "ShopScreen", true, false)
+	return s[0] as ShopScreen if not s.is_empty() else null
+
+
+func _slots() -> Array[Node]:
+	var a := _shop.find_children("Item_*", "Button", true, false)
+	a.sort_custom(func(x: Node, y: Node) -> bool: return (x as Control).position.x < (y as Control).position.x)
+	return a
+
+
+func _key(i: int) -> String:
+	var s := _slots()
+	if i < 0 or i >= s.size():
+		return ""
+	var n := String(s[i].name).trim_prefix("Item_")
+	return n.substr(0, 1) + ":" + n.substr(2)
+
+
+func _hover_at(i: int, hold: float) -> void:
+	var s := _slots()
+	if i >= s.size():
+		return
+	_target = _center(s[i] as Control) + Vector2(14, -6)
+	await _wait(0.3)
+	_shop.hover(_key(i))
+	await _wait(hold)
+
+
+func _click_slot(i: int) -> void:
+	var s := _slots()
+	if i >= s.size():
+		return
+	print("shop_probe: buy ", s[i].name)
+	(s[i] as Button).pressed.emit()
+	await _wait(0.05)
+
+
+static func _center(c: Control) -> Vector2:
+	return c.get_global_rect().get_center() if c != null else Vector2(760, 900)
 
 
 func _wait(s: float) -> void:
 	await get_tree().create_timer(s).timeout
+
+
+## Pikselowa strzałka kursora (tylko film sondy): bone z obrysem void, ×3.
+class _Cursor extends Control:
+	const ROWS := ["X", "XX", "XOX", "XOOX", "XOOOX", "XOOOOX", "XOOOOOX", "XOOOXXXX", "XOXOX", "XX XOX", "X  XOX",
+		"    XX"]
+
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		z_index = 50
+
+	func _draw() -> void:
+		for y in ROWS.size():
+			var r: String = ROWS[y]
+			for x in r.length():
+				var ch := r[x]
+				if ch == "X":
+					draw_rect(Rect2(x * 3, y * 3, 3, 3), Pal.VOID)
+				elif ch == "O":
+					draw_rect(Rect2(x * 3, y * 3, 3, 3), Pal.BONE)

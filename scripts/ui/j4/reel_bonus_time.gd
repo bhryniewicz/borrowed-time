@@ -47,8 +47,8 @@ const BANNER_READY_S := 1.40  # komunikat v6 (Karta Wyroku): tabliczka „CIĄGN
 ## uderzenie dźwięku (0,92 s pliku) = uderzenie napisu v6 (T_TITLE 1,10 + hit-stop 0,05 = 1,15 s); tykanie przed
 ## uderzeniem idzie pod spadanie i drżenie karty
 const BANNER_SND_AT := 0.23
-## wbicie karty v6 (T_LAND 0,50 s): istniejący huk z ostrym atakiem (szczyt 0,30 s pliku)
-const BANNER_HIT_SND := "reel_bonus_win_schematic"
+## wbicie karty v6 (T_LAND 0,50 s): huk z ostrym atakiem (szczyt 0,30 s pliku; dźwięk v2 21.12.2026)
+const BANNER_HIT_SND := "reel_bonus_card_hit"
 const BANNER_HIT_SND_AT := 0.20
 const BANNER_OUT_S := 0.60  # wyjście v6: zapadnięcie w punkt (README v6)
 const BANNER_DIM := 90.0 / 255.0

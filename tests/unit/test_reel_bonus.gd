@@ -227,6 +227,27 @@ func test_schematic_prize_unlocks_and_falls_back() -> void:
 	assert_eq(int(p1[0]["amount"]), int(fb["amount"]))
 
 
+## 21.12.2026: bonus automatu = zrodlo schematu (zakupu brak). Pelna droga gracza: zwykle spiny az do bonusu, spin
+## bonusowy wajcha (GameAPI), domyslne wagi z danych – schemat przyznany ze zrodlem reels.
+func test_bonus_grants_schematic_through_game_api() -> void:
+	var got: Array = []
+	var cb := func(p: Dictionary) -> void: got.append(p)
+	EventBus.schematic_bought.connect(cb)
+	Rng.set_seed(3)
+	var pulls := 0
+	while got.is_empty() and pulls < 20000:
+		Run.reels.survivor_pending = 0  # Ocalony z automatu blokuje wajche – tu nie testowany
+		assert_true(_pull()["ok"])
+		pulls += 1
+	EventBus.schematic_bought.disconnect(cb)
+	assert_false(got.is_empty(), "bonus przyznal schemat")
+	assert_gt(Run.reels.bonus_spin_n, 0, "przez spin bonusowy")
+	assert_eq(got[0]["source"], String(ReelSystem.SOURCE_WIN))
+	assert_true(Run.schematics.is_bought(StringName(str(got[0]["schematic"]))))
+	for a in GameAPI.available_actions():
+		assert_ne(a["id"], &"buy_schematic")
+
+
 func test_bonus_payload_contract_and_snapshot() -> void:
 	EventBus.reels_bonus_spun.connect(_on_event)
 	_spin_until_bonus()

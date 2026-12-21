@@ -5,7 +5,8 @@
 #   szczeliny żaru (×3 NEAREST),
 # * `patches` (w paśmie ramy bonusowej): łatki korony, kraty, tabliczki, łańcuchów; spoczynek – medalion i błyski,
 # * `top` (nad całym panelem): żary lecące do łuku, kurtyna krwi (×3 NEAREST), błysk finału, kapanie krwi,
-# * `backdrop` (scena na lewo od panelu): łuna `poswiata`, błysk na scenie.
+# * scena na lewo od panelu: błysk (draw_flash); łuna – PanelEdgeLight (gładkie światło, `boost` = glow(); od
+#   21.12.2026 zamiast taśmy `poswiata` ×3 NEAREST z ditherem).
 # Czas: `t_in` (s od startu przemiany; −1 – brak), `t_out` (s od startu powrotu; −1 – brak), `idle_t` (spoczynek).
 # Losowość błysków i kropli tylko wizualna – z hasha indeksu (nie z Rng gry).
 class_name ReelBonusMorph
@@ -273,15 +274,6 @@ func draw_top_near(ci: CanvasItem) -> void:
 	var tf := t_in - _start(fin)
 	if tf >= 0.0:
 		ReelBonusFrames.draw(ci, fin, frames.frame(fin, tf, false, true), Vector2.ZERO)
-
-
-## Scena na lewo od panelu (×3 NEAREST): łuna.
-func draw_backdrop(ci: CanvasItem) -> void:
-	var a := glow()
-	if a <= 0.0:
-		return
-	var id := &"reel_morph_poswiata"
-	ReelBonusFrames.draw(ci, id, UiAssets.texture(id), _pos(id), 1.0, false, Color(Color.WHITE, clampf(a, 0.0, 1.0)))
 
 
 ## Błysk (mieszanie addytywne): panel + pas sceny na lewo z kwadratowym zanikiem.

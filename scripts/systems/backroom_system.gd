@@ -304,8 +304,8 @@ func sand_for(part: StringName) -> float:
 ## Oddaje jedna sztuke (sprawdz can_sacrifice wczesniej): piasek teraz (zrodlo sacrifice – nie zabojstwo, poza
 ## limitem C3), kara do konca zycia (zrodlo sacrifice:<part>:<n>, kary sumuja sie; zeton kind bad), bez Lat (D249)
 ## -> body_part_sacrificed {part, index, left, count, head, fatal, first, sand_s, stat, op, value, before, after}.
-## Ostatnia sztuka poza Glowa -> head_only_reached + Meta.totals.head_only. Glowa jako ostatnia -> kwestia demona
-## DEMON_BODY_GONE i GameAPI.end_life(body_gone).
+## Ostatnia sztuka poza Glowa -> head_only_reached + Meta.totals.head_only. Glowa jako ostatnia ->
+## GameAPI.end_life(body_gone).
 func sacrifice(part: StringName) -> Dictionary:
 	var sp := DB.sacrifice(part)
 	var head := is_head(part)
@@ -344,11 +344,7 @@ func sacrifice(part: StringName) -> Dictionary:
 			"parts_given": sacrificed.size(), "life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks),
 			"total": int(Meta.totals[TOTAL_HEAD_ONLY]),
 		})
-		if Run.demon != null:
-			Run.demon.say(DemonSystem.KIND_DIALOG, "DEMON_HEAD_ONLY")
 	if fatal:
-		if Run.demon != null:
-			Run.demon.say(DemonSystem.KIND_DIALOG, "DEMON_BODY_GONE")
 		GameAPI.end_life(DEATH_BODY_GONE)
 	return payload
 

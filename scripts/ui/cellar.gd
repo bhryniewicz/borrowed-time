@@ -45,7 +45,6 @@ extends Control
 const BUILD := preload("res://scenes/screens/build/build_screen.tscn")
 ## id ekranu z `screen_opened` → scena nakładki pola gry (M4)
 const ROOM_SCREENS := {
-	"counter": "res://scenes/screens/counter/counter_screen.tscn",
 	"backroom": "res://scenes/screens/backroom/backroom_screen.tscn",
 	"pawnshop": "res://scenes/screens/pawnshop/pawnshop_screen.tscn",  # D249 (zastąpił Kaplicę)
 	"scrapyard": "res://scenes/screens/backroom/room_stub.tscn",

@@ -1,7 +1,7 @@
 # Sonda TabBackdrop (17.12.2026): pole gry 1920 − rama panelu na tle `void`. `-- --variant=soon` (domyślnie) pokazuje
-# SoonScreen; `workshop` / `shop` – sam TabBackdrop z przykładowymi przedmiotami (Maszyna, kłódka) dla podglądu stylu.
+# SoonScreen; `workshop` / `alembic` – sam TabBackdrop z przykładowymi przedmiotami (Maszyna, kłódka).
 # Użycie: godot --path . res://tests/scenes/tab_backdrop_probe.tscn --write-movie <out>.png --fixed-fps 5
-#   --quit-after 3 -- --variant=shop
+#   --quit-after 3 -- --variant=alembic
 extends Control
 
 const SOON := preload("res://scenes/screens/soon/soon_screen.tscn")

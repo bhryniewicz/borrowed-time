@@ -9,17 +9,15 @@ Rysunek proceduralny w 8× (gładkie kształty, oświetlenie z pola wysokości),
 kwantyzacja `nearest` do tokenów materiału, obrys `void-deep`.
 
 Koncepcje (arkusz porównawczy – `--sheet <png>`):
-  A1  Pieczęć Wszystkiego – bordowy lak, kość: pierścień glifów + gwiazda ośmiu dróg z okiem; ułamana krawędź,
-      ściekający lak (WYBRANA)
+  A1  Pieczęć Wszystkiego – bordowy lak, kość: pierścień glifów + gwiazda ośmiu dróg z okiem (do 20.12.2026 w grze)
   A2  to samo w czarnym laku
-  B   Oko w okuciu – żelazna moneta-oko z nitami, pionowa źrenica
+  B   Oko w okuciu – żelazna moneta-oko z nitami, czerwona tęczówka, pionowa źrenica (WYBRANA 21.12.2026)
   C   Znamię – romb kości z wypalonym znakiem (rogi + klepsydra), żarzące się brzegi oparzenia
-Wyjście gry (wariant A1):
-  assets/ui/reels/sym_wild.png        – symbol (spoczynek, statyczny)
-  assets/ui/reels/sym_wild_core.png   – pieczęć bez znaku środka (tło przemiany: w zagłębieniu pojawia się symbol)
-  assets/ui/reels/sym_wild_sigil.png  – sam znak środka (core + sigil = sym_wild piksel w piksel)
-  assets/ui/reels/sym_wild_glyphs.png – pierścień glifów (maska `bone`, kod barwi go żarem / pulsem spoczynku)
-Użycie: python3 art/v3/gen_reel_wild.py [--sheet out.png]
+Wyjście gry (wariant B):
+  assets/ui/reels/sym_wild.png        – symbol (spoczynek, pionowa źrenica)
+  assets/ui/reels/sym_wild_open.png   – rozszerzona źrenica z jasnym dnem (kod rysuje w niej mały symbol linii)
+  assets/ui/reels/sym_wild_blink.png  – zamknięta powieka (rzadkie mrugnięcie spoczynku)
+Użycie: python3 art/v3/gen_reel_wild.py [--sheet out.png | --zoom out.png]  (WILD_TILE=<płytka bębna png>)
 """
 import math
 import sys
@@ -276,43 +274,95 @@ def seal_a(black: bool = False, with_sigil: bool = True, seed: int = 7) -> np.nd
     return acc
 
 
-# --- B: Oko w okuciu ---
+# --- B: Oko w okuciu (WYBRANA 21.12.2026) ---
 
-def eye_b(seed: int = 11) -> np.ndarray:
+EYE_R = 24.2      # wnętrze okucia (void-deep) – oko
+BEZEL_R = 32.0    # zewnętrzna krawędź okucia
+IRIS_R = 12.6     # tęczówka
+PUPIL_OPEN_R = 10.6   # rozszerzona źrenica (stan „open”: tu kod rysuje zastępowany symbol)
+
+
+def _almond(cx: float, cy: float, w: float, h_up: float, h_dn: float) -> list:
+    """Migdał oka: górna i dolna powieka jako łuki (gładko, 48 punktów)."""
+    pts = []
+    for i in range(25):
+        t = i / 24.0
+        x = cx - w + 2 * w * t
+        pts.append((x, cy - h_up * math.sin(math.pi * t) ** 0.85))
+    for i in range(1, 24):
+        t = 1 - i / 24.0
+        x = cx - w + 2 * w * t
+        pts.append((x, cy + h_dn * math.sin(math.pi * t) ** 0.85))
+    return pts
+
+
+def eye_b(seed: int = 11, pupil: str = "slit") -> np.ndarray:
+    """Żelazna moneta-oko: okucie z czterema kolcami i ośmioma nitami (kość), w środku przekrwione oko z czerwoną
+    tęczówką. `pupil`: slit (spoczynek – pionowa źrenica), open (rozszerzona, jasne dno – miejsce na symbol linii),
+    blink (powieka zamknięta)."""
     cx, cy = C, C
     acc = new_acc()
-    bez = m(ellipse(cx, cy, 31.5, 31.5))
-    spikes = m(poly([(cx, cy - 38), (cx + 5, cy - 29), (cx - 5, cy - 29)]))
+    bez = m(ellipse(cx, cy, BEZEL_R, BEZEL_R))
+    spikes = m(poly([(cx, cy - 39.2), (cx + 5.4, cy - 29), (cx - 5.4, cy - 29)]))
     for ang in (90, 180, 270):
         im = Image.fromarray((spikes * 255).astype(np.uint8)).rotate(-ang, center=(cx * S, cy * S),
                                                                     resample=Image.BILINEAR)
         spikes = np.maximum(spikes, m(im))
     iron_m = np.clip(bez + spikes, 0, 1)
-    paint(acc, iron_m, shade(iron_m, soft=2.0, base=0.5, k=1.0, dome=0.4, seed=seed), "iron")
-    inner = m(ellipse(cx, cy, 24.0, 24.0))
-    flat(acc, inner, "void-deep")
+    # jaśniejsze żelazo niż płytka bębna (panel/ash-light u góry), żeby okucie nie zlewało się z tłem
+    paint(acc, iron_m, shade(iron_m, soft=2.0, base=0.7, k=1.15, dome=0.45, seed=seed, grain=0.08), "iron")
+    # wewnętrzna fazka okucia (ciemny pierścień – głębia osadzenia)
+    flat(acc, ring(cx, cy, EYE_R, EYE_R + 1.6), "iron-shadow")
+    # zewnętrzny blik krawędzi (lewa-góra)
+    rim = ring(cx, cy, BEZEL_R - 1.4, BEZEL_R) * m(poly([(cx - 40, cy - 40), (cx + 14, cy - 40), (cx - 40, cy + 14)]))
+    flat(acc, rim, "ash-light")
+    flat(acc, m(ellipse(cx, cy, EYE_R, EYE_R)), "void-deep")
     for i in range(8):
         t = math.tau * i / 8 + math.pi / 8
-        rv = m(ellipse(cx + 27.8 * math.cos(t), cy + 27.8 * math.sin(t), 1.8, 1.8))
-        paint(acc, rv, shade(rv, soft=0.3, base=0.62, k=1.0, seed=seed + i, grain=0.0), "bone")
-    sclera = m(poly([(cx - 21, cy + 1), (cx - 11, cy - 11), (cx, cy - 13.5), (cx + 11, cy - 11), (cx + 21, cy + 1),
-                     (cx + 11, cy + 10.5), (cx, cy + 12.5), (cx - 11, cy + 10.5)]))
-    paint(acc, sclera, shade(sclera, soft=2.0, base=0.55, k=0.9, dome=0.3, seed=seed + 20, grain=0.07), "bone")
+        x, y = cx + 28.6 * math.cos(t), cy + 28.6 * math.sin(t)
+        rv = m(ellipse(x, y, 2.0, 2.0))
+        paint(acc, rv, shade(rv, soft=0.3, base=0.62, k=1.1, seed=seed + i, grain=0.0), "bone")
+    sclera = m(poly(_almond(cx, cy + 0.5, 22.6, 15.6, 13.6)))
+    if pupil == "blink":
+        paint(acc, sclera, shade(sclera, soft=2.4, base=0.45, k=1.0, dome=0.5, seed=seed + 40, grain=0.08), "bone")
+        # zamknięta powieka: skóra (flesh) z rzęsową szparą wzdłuż środka
+        flat(acc, m(poly(_almond(cx, cy + 0.5, 22.6, 15.6, 13.6))), "flesh-dark")
+        lid = m(poly(_almond(cx, cy - 1.0, 21.0, 13.0, 5.5)))
+        paint(acc, lid, shade(lid, soft=2.0, base=0.2, k=0.8, dome=0.6, seed=seed + 41, grain=0.07), "bone")
+        im = canvas()
+        ImageDraw.Draw(im).line([P(cx - 20, cy + 2.4), P(cx - 9, cy + 5.6), P(cx, cy + 6.3), P(cx + 9, cy + 5.6),
+                                 P(cx + 20, cy + 2.4)], fill=255, width=int(1.3 * S), joint="curve")
+        flat(acc, m(im), "void-deep")
+        return acc
+    paint(acc, sclera, shade(sclera, soft=2.0, base=0.58, k=0.9, dome=0.35, seed=seed + 20, grain=0.07), "bone")
+    # żyłki (krew wprost) – od kącików ku tęczówce
     rng = np.random.default_rng(seed)
     im = canvas()
     d = ImageDraw.Draw(im)
-    for _ in range(7):
-        a0 = rng.uniform(0, math.tau)
-        x0, y0 = cx + 19 * math.cos(a0), cy + 9 * math.sin(a0)
-        x1, y1 = cx + 12 * math.cos(a0 + rng.uniform(-.3, .3)), cy + 7 * math.sin(a0)
-        d.line([P(x0, y0), P(x1, y1)], fill=255, width=int(0.7 * S))
+    for side in (-1, 1):
+        for _ in range(3):
+            y0 = cy + rng.uniform(-5, 6)
+            x0 = cx + side * rng.uniform(19, 21)
+            x1 = cx + side * rng.uniform(12.5, 14.5)
+            y1 = cy + (y0 - cy) * 0.5 + rng.uniform(-2, 2)
+            d.line([P(x0, y0), P((x0 + x1) / 2, (y0 + y1) / 2 + rng.uniform(-1.4, 1.4)), P(x1, y1)], fill=255,
+                   width=int(0.75 * S))
     flat(acc, m(im) * sclera, "blood")
-    iris = m(ellipse(cx, cy, 9.0, 9.0)) * sclera
-    paint(acc, iris, shade(iris, soft=1.0, base=0.6, k=1.0, dome=0.4, seed=seed + 30), "iris")
-    flat(acc, m(ellipse(cx, cy, 2.2, 8.0)), "void-deep")
-    flat(acc, m(ellipse(cx - 3.4, cy - 3.6, 1.4, 1.4)), "bone")
-    lid = m(poly([(cx - 21, cy + 1), (cx - 11, cy - 11), (cx, cy - 13.5), (cx + 11, cy - 11), (cx + 21, cy + 1),
-                  (cx + 11, cy - 8.5), (cx, cy - 10.5), (cx - 11, cy - 8.5)]))
+    iris = m(ellipse(cx, cy, IRIS_R, IRIS_R)) * sclera
+    flat(acc, m(ellipse(cx, cy, IRIS_R + 0.9, IRIS_R + 0.9)) * sclera, "scab-deep")
+    paint(acc, iris, shade(iris, soft=1.0, base=0.62, k=1.1, dome=0.45, seed=seed + 30), "iris")
+    if pupil == "open":
+        flat(acc, m(ellipse(cx, cy, PUPIL_OPEN_R, PUPIL_OPEN_R)), "void-deep")
+        dish = m(ellipse(cx, cy, PUPIL_OPEN_R - 1.4, PUPIL_OPEN_R - 1.4))
+        # jasne dno rozszerzonej źrenicy – na nim symbol linii czyta się w każdym kolorze
+        paint(acc, dish, np.clip(1.0 - shade(dish, soft=1.2, base=0.45, k=0.9, seed=seed + 50, grain=0.05), 0, 1),
+              "bone")
+    else:
+        flat(acc, m(poly([(cx, cy - 10.6), (cx + 2.8, cy - 4), (cx + 3.1, cy), (cx + 2.8, cy + 4), (cx, cy + 10.6),
+                          (cx - 2.8, cy + 4), (cx - 3.1, cy), (cx - 2.8, cy - 4)])), "void-deep")
+        flat(acc, m(ellipse(cx - 4.8, cy - 5.0, 1.8, 1.8)), "bone")
+    # cień górnej powieki na gałce (światło z góry)
+    lid = np.clip(sclera - m(poly(_almond(cx, cy + 2.6, 22.6, 13.0, 13.6))), 0, 1)
     flat(acc, lid, "flesh-dark")
     return acc
 
@@ -352,20 +402,40 @@ def sym(acc: np.ndarray, tokens: list | None = None) -> Image.Image:
 
 def export_game() -> dict:
     OUT.mkdir(parents=True, exist_ok=True)
-    full = sym(seal_a())
-    core = sym(seal_a(with_sigil=False))
-    fa, ca = np.asarray(full), np.asarray(core)
-    diff = np.any(fa != ca, axis=-1)
-    sig = np.zeros_like(fa)
-    sig[diff] = fa[diff]
-    sig[..., 3] = np.where(diff & (fa[..., 3] > 0), 255, 0)
-    sig[sig[..., 3] == 0] = 0
-    gr = down(_rgba_mask(glyph_ring_mask(C, C - 3.0)), ["bone"])
-    out = {"wild": full, "wild_core": core, "wild_sigil": Image.fromarray(sig, "RGBA"), "wild_glyphs": gr}
+    out = {"wild": sym(eye_b()), "wild_open": sym(eye_b(pupil="open")), "wild_blink": sym(eye_b(pupil="blink"))}
     for k, im in out.items():
         im.save(OUT / f"sym_{k}.png")
         print(k, im.size)
     return out
+
+
+def zoom(path: Path, k: int = 4) -> None:
+    """Podgląd: wszystkie symbole bębna + trzy stany oka na płytce bębna (WILD_TILE), skala gry ×k."""
+    cur = ["blood", "soul", "skull", "key", "crown", "hourglass", "seal", "survivor"]
+    eyes = [sym(eye_b()), sym(eye_b(pupil="open")), sym(eye_b(pupil="blink"))]
+    # stan „open” z przykładowym symbolem linii w źrenicy (jak w grze: ok. 0,26 skali)
+    demo = []
+    for s_id in ("blood", "skull", "key"):
+        e = eyes[1].copy()
+        t = Image.open(OUT / f"sym_{s_id}.png").convert("RGBA")
+        sz = max(1, round(t.width * 0.30))
+        t = t.resize((sz, sz), Image.LANCZOS)
+        e.alpha_composite(t, (42 - sz // 2, 42 - sz // 2))
+        demo.append(e)
+    tiles = [Image.open(OUT / f"sym_{s}.png").convert("RGBA") for s in cur] + eyes + demo
+    tile = Image.open(TILE).convert("RGBA").resize((96, 96)) if TILE.exists() else None
+    cols = 7
+    rows = (len(tiles) + cols - 1) // cols
+    im = Image.new("RGBA", (cols * 100 + 4, rows * 100 + 4), tuple(rgb("void").astype(int)) + (255,))
+    for i, t in enumerate(tiles):
+        x, y = 4 + (i % cols) * 100, 4 + (i // cols) * 100
+        if tile is not None:
+            im.alpha_composite(tile, (x, y))
+        else:
+            ImageDraw.Draw(im).rectangle([x, y, x + 95, y + 95], fill=tuple(rgb("panel").astype(int)))
+        im.alpha_composite(t, (x + 48 - t.width // 2, y + 48 - t.height // 2))
+    im.resize((im.width * k, im.height * k), Image.NEAREST).save(path)
+    print("zoom", path)
 
 
 def _rgba_mask(mk: np.ndarray) -> np.ndarray:
@@ -423,5 +493,7 @@ def sheet(path: Path) -> None:
 if __name__ == "__main__":
     if "--sheet" in sys.argv:
         sheet(Path(sys.argv[sys.argv.index("--sheet") + 1]))
+    elif "--zoom" in sys.argv:
+        zoom(Path(sys.argv[sys.argv.index("--zoom") + 1]))
     else:
         export_game()
