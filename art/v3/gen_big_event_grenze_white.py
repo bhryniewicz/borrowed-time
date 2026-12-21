@@ -6,10 +6,9 @@ przekątnej −8° z perspektywą (litery rosną w prawo). Ten skrypt piecze gli
 (scripts/ui/big_event_diag_title.gd) – OSOBNO od atlasu Inter (art/v3/gen_big_event.py nietknięty, tylko import
 funkcji `set_title_font`, `title_font`, `glyph_layers`).
 
-Dwa lica (uwaga z makiet: gotyk w czystej bieli czyta się ciężko – C, H, M):
-  bone – lico kość → cień kości → ciało u dołu, cień wewnętrzny ciała, cieńsza czarna obwódka (domyślne w grze),
-  pure – czysta biel jak makieta C1 (lico kość/kość/cień kości) – alternatywa.
-Każde lico w dwóch rozmiarach wypieczenia: `big` (wielkie słowo, do 187 px kroju – bez powiększania w grze) i
+Lico `bone` (uwaga z makiet: gotyk w czystej bieli czyta się ciężko – C, H, M): kość → cień kości → ciało u dołu,
+cień wewnętrzny ciała, cieńsza czarna obwódka. Wybór autora 21.12.2026 – alternatywa „pure” (czysta biel) usunięta.
+Lico w dwóch rozmiarach wypieczenia: `big` (wielkie słowo, do 187 px kroju – bez powiększania w grze) i
 `small` (małe słowo, do 73 px). Grubości obwódek/wytłoczki jak w makiecie (wartości przy rozmiarze 100, skalowane).
 Kerning = kerning kroju + ręczny kerning gotyku z makiety (KERN), w px przy rozmiarze wypieczenia.
 
@@ -38,8 +37,6 @@ CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZĄĆĘŁŃÓŚŹŻ0123456789!?.,-'·:&/()+"
 SIZES = {"big": 190, "small": 76}
 # style przy rozmiarze 100 (jak uklad_grenze.WHITE); skalowane do rozmiaru wypieczenia
 FACES = {
-    "pure": dict(face=("bone", "bone", "bone-shade"), inner=("void", 4, "void"), outer=("bone", 4), edge=("ink", 3),
-                 extrude=("void-2", 8)),
     "bone": dict(face=("bone", "bone-shade", "flesh"), inner=("void", 3, "void"), outer=("bone-shade", 4),
                  edge=("ink", 3), extrude=("void-2", 8)),
 }
@@ -115,8 +112,7 @@ def main():
         out = sys.argv[sys.argv.index("--sheet") + 1]
         bg = Image.new("RGBA", (1700, 900), (150, 140, 140, 255))
         y = 0
-        for key, txt in (("bone_big", "SCHEMAT!"), ("pure_big", "SCHEMAT!"), ("bone_small", "ZDOBYTO CHM"),
-                         ("pure_small", "ZDOBYTO CHM")):
+        for key, txt in (("bone_big", "SCHEMAT!"), ("bone_small", "ZDOBYTO CHM")):
             at = Image.open(os.path.join(OUT, meta[key]["file"]))
             im = G.compose(meta[key], at, txt, 4 * meta[key]["font_size"] / 100)
             bg.alpha_composite(im, (10, y))

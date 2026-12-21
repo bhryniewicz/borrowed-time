@@ -7,10 +7,11 @@
 # pola – pakiet J4-F). Rama panelu: ink 4, panel 4, ink 2, flesh-dark 3, ink 2, wnętrze void-2, nity ash-light w rogach
 # i w połowie boków. Od góry: nisza z klepsydrą + tabliczka czasu (HourglassNiche, x 62 y 28), separator z rombem
 # (y 319), zasoby (ResourceRowJ4: Krew | Waga | Dusze, Gniazda, Złom), separator (y 427), siatka 2×3 kart kategorii
-# (CategoryCard 156×196 w x 24 / 192, y 444 / 652 / 860): BUILD, SCHEMATICS, HELPERS, DEMON, ENVELOPES, PERK TREE.
-# Klik w kartę → lista kategorii (CategoryListJ4: `‹ BACK` + tytuł + dotychczasowa zawartość zakładek); SCHEMATICS
-# otwiera Stół kreślarski (`open_drafting`), PERK TREE w życiu – drzewko Maszyny (`open_upgrade_tree`, 70 zębatek,
-# dawny THE MACHINE · M; linia `n / 70 COGS`), między życiami – Drzewo Blizn (`open_scar_tree`).
+# (CategoryCard 156×196 w x 24 / 192, y 444 / 652 / 860): BUILD, HELPERS, DEMON, ENVELOPES, PERK TREE (21.12.2026:
+# SCHEMATICS usunięte razem ze Stołem kreślarskim – schematy tylko z bonusu automatu).
+# Klik w kartę → lista kategorii (CategoryListJ4: `‹ BACK` + tytuł + dotychczasowa zawartość zakładek); PERK TREE
+# w życiu – drzewko Maszyny (`open_upgrade_tree`, 70 zębatek, dawny THE MACHINE · M; linia `n / 70 COGS`), między
+# życiami – Drzewo Blizn (`open_scar_tree`).
 # Liczby usunięte z panelu (KILLS, STREAK, CHOIR, numer życia, tempo, Lata, efekty, Trofea) – w podpowiedziach niszy
 # i zasobów albo na liniach stanu kart (F9). UI tylko czyta stan (Run, Meta, snapshot, available_actions) i woła
 # GameAPI.decide – nic nie liczy, nic nie zapisuje.
@@ -82,7 +83,6 @@ const CATS := [
 	[&"envelopes", "TAB_ENVELOPES", &"side_icon_crown", "envelopes"],
 	[&"helpers", "TAB_HELPERS", &"side_icon_hood", "helpers"],
 	[&"build", "HUD_J4_CAT_BUILD", &"side_icon_hammer", "build"],
-	[&"schematics", "HUD_J4_CAT_SCHEMATICS", &"side_icon_scroll", "schematics"],
 	[&"perk_tree", "HUD_J4_CAT_PERK_TREE", &"side_icon_gear", "perk_tree"],
 	[&"demon", "TAB_DEMON", &"side_icon_skull", "demon"],
 ]
@@ -100,15 +100,11 @@ const FAMILIES := [
 ## Samouczek modalny (D250): dodatkowe id celów kart kategorii (rejestr docs/grafika/hint_targets.md)
 const CAT_HINTS := {
 	&"build": ["build_button", "tab_build", "tab_crystals"],
-	&"schematics": ["drafting_button", "schematics_button"],
 	&"helpers": ["tab_helpers", "helpers_button"],
-	&"demon": ["counter_button", "tab_demon"],
+	&"demon": ["tab_demon"],
 	&"envelopes": ["envelopes_button", "tab_envelopes"],
 	&"perk_tree": ["upgrade_button", "tab_perk_tree"],
 }
-## ekran (screen_opened) → kategoria otwierana w panelu (Lada → DEMON)
-const SCREEN_CAT := {"counter": &"demon"}
-
 ## Otwarta kategoria (&"" = siatka kart).
 var category: StringName = &""
 
@@ -216,10 +212,6 @@ func _ready() -> void:
 	add_child(HudMenuCorner.new())  # 18.12.2026: menu w prawym górnym rogu (wariant R1) = ta sama pauza co Esc
 	resized.connect(_fit)
 	_fit()
-	EventBus.screen_opened.connect(func(p: Dictionary) -> void:
-		var c: Variant = SCREEN_CAT.get(str(p.get("id", "")), null)
-		if c != null:
-			open_category(c))
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: open_category(&""))
 	EventBus.tribute_paid.connect(func(p: Dictionary) -> void:
 		var at := _res.years_anchor() - global_position
@@ -388,8 +380,6 @@ func tabs() -> PanelTabs:
 
 func _on_card(id: StringName) -> void:
 	match id:
-		&"schematics":
-			_decide(&"open_drafting")
 		&"perk_tree":
 			# w życiu: drzewko Maszyny (70 zębatek – dawny THE MACHINE · M); między życiami: Drzewo Blizn
 			if _enabled(&"open_upgrade_tree"):
@@ -506,7 +496,6 @@ func refresh_status() -> void:
 	var snap := Run.snapshot() if Run.is_alive else {}
 	var cp: Dictionary = snap.get("cellar_panel", {})
 	_status_build(cp.get("build", {}))
-	_status_schematics(cp.get("schematics", {}))
 	_status_helpers(cp.get("helpers", {}))
 	_status_demon(cp.get("demon", {}))
 	_status_envelopes(cp.get("envelopes", {}))
@@ -533,18 +522,6 @@ func _status_build(b: Dictionary) -> void:
 		{"used": int(b.get("slots_used", 0)), "total": int(b.get("slots_total", 0))})]
 
 
-## SCHEMATICS: `NEW · <Maszyna>` (ostatni schemat, który spełnił cel); bez nowych – pusta linia.
-func _status_schematics(sc: Dictionary) -> void:
-	var c := _card(&"schematics")
-	var latest: Dictionary = sc.get("latest", {})
-	var t := ""
-	if int(sc.get("new_count", 0)) > 0 and not latest.is_empty():
-		t = tr("HUD_J4_NEW_FMT").format({"name": tr(str(latest.get("name_key", "")))})
-	c.set_status(t, t != "")
-	c.marked = bool(sc.get("alert", false))
-	c.tooltip_text = tr("HUD_J4_CAT_SCHEMATICS") + (" · " + t if t != "" else "")
-
-
 ## HELPERS: najbliższe utrzymanie `UPKEEP m:ss` (w mechanice nie ma rozmowy – makieta `TALK` nieaktualna);
 ## bez pomocników – `HIRED 0`.
 func _status_helpers(h: Dictionary) -> void:
@@ -559,8 +536,7 @@ func _status_helpers(h: Dictionary) -> void:
 
 
 ## DEMON: oferta otwarta → `OFFER m:ss`; inaczej najbliższe zdarzenie demona wg `kind`.
-const DEMON_NEXT_KEYS := {"fine_print": "HUD_J4_FINE_PRINT_FMT", "schematic_offer": "HUD_J4_OFFER_FMT",
-	"counter_restock": "UI_RESTOCK_FMT"}
+const DEMON_NEXT_KEYS := {"fine_print": "HUD_J4_FINE_PRINT_FMT", "counter_restock": "UI_RESTOCK_FMT"}
 
 
 func _status_demon(d: Dictionary) -> void:

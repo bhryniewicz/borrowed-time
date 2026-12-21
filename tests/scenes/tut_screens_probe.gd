@@ -1,7 +1,7 @@
 # Zrzuty kontrolne samouczka modalnego (Grafik, D250): prawdziwa gra (main.tscn), krok samouczka podany wprost
 # oknu (TutorialModal.show_step – ten sam słownik co `EventBus.tutorial_step`). Stany: `tl` (cel w lewym górnym –
 # Zsyp), `br` (cel w prawym dolnym – karta PERK TREE), `none` (bez celu – okno na środku), `years` (plakietka Lat
-# `n/Próg`), `last` (ostatni krok – ROZUMIEM), `counter` (cel na Ladzie), `scar` (korzeń Drzewa Blizn).
+# `n/Próg`), `last` (ostatni krok – ROZUMIEM), `scar` (korzeń Drzewa Blizn).
 # `--dump-hints` (z01_capture) wypisuje widoczne cele `hint_*`. `intro<n>` (Mechanik, D250 fala 2) – prawdziwy krok n
 # wpisu INTRO z data/tutorial.json (tekst i args z danych).
 # Użycie: godot --path . --resolution 1920x1080 res://tests/scenes/z01_capture.tscn -- --probe=tut --state=tl
@@ -20,8 +20,6 @@ const STEPS := {
 		"text": "Lata. Zbierasz je z każdym życiem. Gdy dojdziesz do Progu, założę ci Kajdany."},
 	"last": {"hint_target": "hourglass", "index": 4, "count": 5,
 		"text": "Klepsydra. Gdy piasek się skończy – kończysz się ty. Rozumiesz?"},
-	"counter": {"hint_target": "counter_offer", "index": 1, "count": 3,
-		"text": "Lada. Wybierasz towar, patrzysz na cenę – zawsze liczbą – i kupujesz. Albo nie."},
 	"scar": {"hint_target": "perk_root", "index": 0, "count": 2,
 		"text": "Drzewo Blizn. Każda Blizna z tego życia to dłuto. Zacznij od korzenia."},
 }
@@ -44,10 +42,7 @@ func _ready() -> void:
 func _setup() -> void:
 	GameAPI.start_life({"seed": 3})
 	Meta.tutorial_flags = {}
-	if _state == "counter":
-		Run.earn(&"blood", 260, &"probe")
-		GameAPI.decide({"id": &"open_counter", "params": {}})
-	elif _state == "scar":  # koniec życia → Drzewo Blizn (ekran między życiami)
+	if _state == "scar":  # koniec życia → Drzewo Blizn (ekran między życiami)
 		GameAPI.advance(DB.balance.s_to_ticks(400.0))
 		Meta.scars = 40
 		for i in 6:

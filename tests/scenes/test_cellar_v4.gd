@@ -194,7 +194,9 @@ func test_side_panel_frame_and_slots() -> void:
 	assert_eq(frame.texture, UiAssets.texture(SidePanelJ4.FRAME_TOP), "v6: góra ramy z manifestu")
 	assert_eq(frame.stretch_mode, TextureRect.STRETCH_KEEP, "bez skalowania")
 	assert_eq(frame.texture_filter, UiAssets.texture_filter(SidePanelJ4.FRAME_TOP), "filtr z manifestu")
-	for id: StringName in [&"build", &"schematics", &"helpers", &"demon", &"envelopes", &"perk_tree"]:
+	# 21.12.2026: wnęka SCHEMATICS usunięta razem ze Stołem kreślarskim (schematy tylko z bonusu automatu)
+	assert_null(p.find_child("Card_schematics", true, false), "bez wnęki SCHEMATICS")
+	for id: StringName in [&"build", &"helpers", &"demon", &"envelopes", &"perk_tree"]:
 		var c := p.find_child("Card_%s" % String(id), true, false) as CategoryCard
 		assert_not_null(c, "wnęka %s" % id)
 		assert_eq(Rect2(c.global_position - p.global_position, c.size), SidePanelSlots.rect(String(id)),
@@ -219,24 +221,24 @@ func test_side_panel_frame_and_slots() -> void:
 func test_category_card_states() -> void:
 	var c := CategoryCard.new()
 	add_child_autofree(c)
-	c.setup(&"schematics", "HUD_J4_CAT_SCHEMATICS", &"side_icon_scroll", "schematics")
+	c.setup(&"helpers", "TAB_HELPERS", &"side_icon_hood", "helpers")
 	var art := c.get_node(^"Art") as TextureRect
-	assert_eq(Rect2(c.position, c.size), SidePanelSlots.rect("schematics"))
+	assert_eq(Rect2(c.position, c.size), SidePanelSlots.rect("helpers"))
 	assert_eq(art.size, Vector2(art.texture.get_size()), "ikona w natywnym rozmiarze, bez skalowania")
 	assert_eq(art.position, (art.position).floor(), "całe piksele")
-	assert_eq(art.texture_filter, UiAssets.texture_filter(&"side_icon_scroll"), "30.11: filtr z manifestu (HD)")
+	assert_eq(art.texture_filter, UiAssets.texture_filter(&"side_icon_hood"), "30.11: filtr z manifestu (HD)")
 	c.set_status("NEW · RACK", true)
 	assert_eq(c.find_children("*", "Label", true, false).size(), 0, "v5: bez nazwy i linii stanu")
 	var tip := c._get_tooltip(Vector2.ZERO)
-	assert_string_contains(tip, tr("HUD_J4_CAT_SCHEMATICS"), "nazwa tylko w podpowiedzi")
+	assert_string_contains(tip, tr("TAB_HELPERS"), "nazwa tylko w podpowiedzi")
 	assert_string_contains(tip, "NEW · RACK", "stan w podpowiedzi")
 	c.clickable = false
 	assert_eq(art.modulate, CategoryCard.LOCKED_MOD, "zablokowana – ikona przygaszona")
 	c.clickable = true
 	c.marked = true
-	assert_eq(art.texture, UiAssets.texture(&"side_icon_scroll_alert"), "wymaga uwagi – czerwona ikona")
+	assert_eq(art.texture, UiAssets.texture(&"side_icon_hood_alert"), "wymaga uwagi – czerwona ikona")
 	c.marked = false
-	assert_eq(art.texture, UiAssets.texture(&"side_icon_scroll"))
+	assert_eq(art.texture, UiAssets.texture(&"side_icon_hood"))
 
 
 func test_years_strip_ticks_from_state() -> void:
@@ -884,3 +886,31 @@ func test_schematic_prize_v6_ink_white_straight() -> void:
 		assert_false(c in red, "wybuch i napis bez czerwieni: %s" % c.to_html())
 	pz.stop()
 	pz.free()
+
+
+## 21.12.2026 (autor): Stół kreślarski wyrzucony – Warsztat (BuildScreen) przy Maszynie bez schematu pokazuje, że
+## schemat wypada tylko z bonusu automatu; bez odnośnika do Stołu i bez ceny schematu.
+func test_build_screen_locked_machine_no_drafting() -> void:
+	Save.enabled = false
+	GameAPI.start_life({"seed": 3})
+	var bs := (load("res://scenes/screens/build/build_screen.tscn") as PackedScene).instantiate() as BuildScreen
+	add_child_autofree(bs)
+	var locked := &""
+	for f: StringName in [&"verdict", &"trial", &"penance"]:
+		for d: MachineDef in DB.machines_by_family(f):
+			if locked == &"" and not bs._acts.has(d.id):
+				locked = d.id
+	assert_ne(locked, &"", "jest Maszyna bez schematu")
+	bs.focus = locked
+	bs.refresh()
+	var hint := bs.find_child("FromBonus", true, false) as Label
+	assert_not_null(hint, "informacja, skąd schemat")
+	assert_eq(hint.text, tr("UI_MACHINES_SCHEM_FROM_BONUS"))
+	var locked_btn: PlaqueButton = null
+	for n: Node in bs.find_children("*", "Button", true, false):
+		if n is PlaqueButton and (n as PlaqueButton).text == tr("UI_NO_SCHEMATIC_SHORT"):
+			locked_btn = n
+	assert_not_null(locked_btn, "zablokowany przycisk LOCKED zamiast ZDOBĄDŹ SCHEMAT")
+	assert_true(locked_btn.disabled, "przycisk nieaktywny – nic nie przenosi do Stołu")
+	assert_eq(locked_btn.tooltip_text, tr("UI_MACHINES_SCHEM_FROM_BONUS"))
+	GameAPI.decide({"id": "debug_end_life"})

@@ -6,7 +6,6 @@ class_name CellarPanel
 extends RefCounted
 
 const DEMON_FINE_PRINT: StringName = &"fine_print"
-const DEMON_SCHEMATIC: StringName = &"schematic_offer"
 const DEMON_RESTOCK: StringName = &"counter_restock"
 
 
@@ -29,29 +28,19 @@ static func build_json() -> Dictionary:
 		"slots_free": maxi(0, Run.slots_total - Run.slots_used), "can_build": n, "alert": n > 0}
 
 
-## SCHEMATICS: nowe = schematy ze stanem available (cel spelniony, niezdobyte, tier II+; zakupu nie ma od 21.12.2026);
-## latest = ostatni, ktory doszedl do celu (kolejnosc schematic_goal_met) albo ostatni dostepny.
+## SCHEMATICS: nowe = schematy zdobyte w zyciu (bonus automatu, debug), jeszcze nieobejrzane (SchematicSystem.new_ids;
+## schematics_mark_seen gasi); latest = ostatni zdobyty z nich. Stol i cele usuniete (decyzja autora 21.12.2026).
 static func schematics_json() -> Dictionary:
 	var sch := Run.schematics
-	if sch == null:
+	if sch == null or sch.new_ids.is_empty():
 		return {"new_count": 0, "latest": {}, "alert": false}
-	var ready: Array[SchematicDef] = []
-	for d in SchematicSystem.all_defs():
-		if d.tier >= SchematicSystem.TIER_II and sch.state(d.id) == SchematicSystem.STATE_AVAILABLE:
-			ready.append(d)
-	var latest: SchematicDef = null
-	for k: Variant in sch.goal_met_seen.keys():
-		for d2 in ready:
-			if d2.id == StringName(str(k)):
-				latest = d2
-	if latest == null and not ready.is_empty():
-		latest = ready.back()
 	var lj := {}
+	var latest := SchematicSystem.def_of(sch.new_ids.back())
 	if latest != null:
 		var md := DB.machine(latest.machine_id) as MachineDef
 		lj = {"id": String(latest.id), "machine": String(latest.machine_id), "family": String(latest.family),
 			"tier": latest.tier, "name_key": md.name_key if md != null else ""}
-	return {"new_count": ready.size(), "latest": lj, "alert": not ready.is_empty()}
+	return {"new_count": sch.new_ids.size(), "latest": lj, "alert": true}
 
 
 ## HELPERS: najblizsze zdarzenie pomocnika z czasem. W mechanice nie ma rozmowy („TALK” z makiety) – najblizszy
@@ -73,16 +62,13 @@ static func helpers_json() -> Dictionary:
 
 
 ## DEMON: najblizsze zdarzenie demona z czasem. Demon nie pobiera utrzymania („UPKEEP” z makiety) – najblizsze
-## odpowiedniki: oferta Drobnego Druku, oferta schematu, odnowienie oferty Lady. kind = fine_print |
-## schematic_offer | counter_restock; offer_open = oferta wlasnie wisi (dymek z przyciskiem).
+## odpowiedniki: oferta Drobnego Druku, odnowienie oferty Lady (oferta schematu usunieta 21.12.2026). kind =
+## fine_print | counter_restock; offer_open = oferta wlasnie wisi (dymek z przyciskiem).
 static func demon_json() -> Dictionary:
 	var cands: Array = []
 	if Run.envelopes != null and Run.envelopes.fp_next_tick > 0 \
 			and not (Run.effects != null and Run.effects.has_flag(&"envelopes_disabled")):
 		cands.append([DEMON_FINE_PRINT, DB.balance.ticks_to_s(maxi(0, Run.envelopes.fp_next_tick - Run.life_time_ticks))])
-	if Run.schematics != null and Run.schematics.next_offer_tick > 0:
-		cands.append([DEMON_SCHEMATIC,
-			DB.balance.ticks_to_s(maxi(0, Run.schematics.next_offer_tick - Run.life_time_ticks))])
 	if Run.counter != null:
 		cands.append([DEMON_RESTOCK, DB.balance.ticks_to_s(maxi(0, Run.counter.restock_left_ticks))])
 	var next := {}

@@ -213,7 +213,7 @@
     }
   },
   "backroom": {
-    "_note": "M4 · mechaniki/08 §2.2–2.4 · Z3 (Złomowisko 60 Krwi + 15 Dusz, 5 Złomu/min), D14b (Warsztat ×0.85 piasku budowy; P-036, D83 2026-11-04: także ×0.85 piasku schematów – workshop_schematic_sand_mult), D1 (Klucz +1 SLOT do 15 miejsc). ROBOCZE: wszystkie liczby (balans.md §5); produkcja Złomowiska liczy czas życia bez pauz od zbudowania; key_slot_max_spots = liczba miejsc posadzki",
+    "_note": "M4 · mechaniki/08 §2.2–2.4 · Z3 (Złomowisko 60 Krwi + 15 Dusz, 5 Złomu/min), D14b (Warsztat ×0.85 piasku budowy; zniżka piasku schematów P-036 usunięta 21.12.2026 – schematów się nie kupuje), D1 (Klucz +1 SLOT do 15 miejsc). ROBOCZE: wszystkie liczby (balans.md §5); produkcja Złomowiska liczy czas życia bez pauz od zbudowania; key_slot_max_spots = liczba miejsc posadzki",
     "scrapyard_cost": {
       "blood": 60,
       "souls": 15
@@ -221,7 +221,6 @@
     "scrapyard_amount": 5,
     "scrapyard_every_s": 60,
     "workshop_build_sand_mult": 0.85,
-    "workshop_schematic_sand_mult": 0.85,
     "key_slot_max_spots": 15,
     "sacrifice": {
       "_note": "D249 (autor 14.11.2026) · Lombard Ciała (pawnshop, kind start – otwarta od startu, mechaniki/08 §2.4) – liczby dla data/sacrifices.json (ścieżki; --override=backroom.sacrifice.<part>.sand_s|value|count=…, Q-090). Każda sztuka raz na życie, kary sumują się (źródło sacrifice:<part>:<n>). ROBOCZE – AUTOR 15.11.2026: każda część JEDNA sztuka (6 razem z Głową), piasek ×0,5: palec +15 s, ucho +22 s, oko +30 s, dłoń +45 s, noga +60 s, głowa +300 s; kary bez zmian. Wcześniej 14.11: palec ×4 +30 s, piasek budowy ×1.1 każdy (op layer – mnożąco z Warsztatem i między sobą); ucho ×2 +45 s, okno Passy −20% każde; oko ×2 +60 s, Okup −25% każde; dłoń ×2 +90 s, tempo pomocników (helper_machine_speed_mult) −15% każda; noga ×2 +120 s, czas cyklu Maszyn (machine_cycle_mult) +10% każda; głowa ×1 +600 s (zamyka resztę do końca życia; jako ostatnia = śmierć body_gone, bez piasku). Pierwsza część w życiu: piasek × stat sacrifice_first_sand_mult (Chapel Key +50% – Projektant).",
@@ -335,55 +334,16 @@
     "opal_trial_survivor_mult": 2
   },
   "schematics": {
-    "_note": "M5 · mechaniki/09 · S1–S4, D4, D5b, D14, D14c, D15. Cele 30/60 (+1 Trofeum/Ocalony dla tier III) – D5b (kamień §5 miał 15/30 – nie obowiązuje). Ceny odblokowania (cost.<profil>) – ROBOCZE (kamień M5 §5–6, mechaniki/09 §2.4; Projektant może różnicować w data/schematics/*.tres): currency = waluta rodziny (Próba: po połowie obu), other_pct = druga waluta jako ułamek currency (zaokr. do 5), sand_s, scrap, crystals (dowolne z zapasu ogólnego – nie machines_only, S4; tier II z Serią 1, tier III 2 – odstępstwo od S4 z kamienia, mierzy Analityk). Oferta demona: 5:00, potem co 10:00 czasu życia (stoi w pauzie), 3 karty z różnych rodzin (tier II–III, tylko z kupionym poprzednikiem, najpierw węzły z niespełnionym celem), ttl 20 s; tier II z oferty darmowy, tier III płatny (D4). reroll_years 3 – M9 (akcja disabled). P-032 (D83 2026-11-04): tier1.sand_s 30 → 0 (życie 1 w D7). Piasek schematu × stat schematic_sand_mult (Warsztat ×0.85 – P-036). Zakup ze Stołu usunięty (decyzja autora 21.12.2026: schematy tylko z bonusu automatu + oferta) – cost.<profil> liczy już tylko cenę karty oferty tier III (nic jej nie pobiera) · ROBOCZE",
+    "_note": "M5 · mechaniki/09. Decyzje autora 21.12.2026: zakup, Stół kreślarski, cele schematów i oferta demona usunięte z logiki; na start życia schematy wszystkich Maszyn tier I, tier II–III tylko z bonusu automatu (reels.bonus, nagroda schematic). goal_* – MARTWE (logika ich nie czyta): zostają, bo wskazują je data/schematics/*.tres (pole goal) i opis perka torn_corner (desc_args) – do sprzątnięcia przez Projektanta perków. Usunięte: offer_*, reroll_*, cost.<profil> (ceny odblokowania).",
     "goal_tier2_victims": 30,
     "goal_tier3_victims": 60,
-    "goal_tier3_loot": 1,
-    "offer_first_s": 300,
-    "offer_every_s": 600,
-    "offer_count": 3,
-    "offer_ttl_s": 20,
-    "offer_tier2_free": true,
-    "offer_say_lines": 3,
-    "reroll_years": 3,
-    "reroll_growth": 1,
-    "cost": {
-      "tier1": {
-        "currency": 15,
-        "other_pct": 0,
-        "sand_s": 0,
-        "scrap": 0,
-        "crystals": 0
-      },
-      "tier2": {
-        "currency": 55,
-        "other_pct": 0.2,
-        "sand_s": 75,
-        "scrap": 3,
-        "crystals": 0
-      },
-      "tier2_series": {
-        "currency": 55,
-        "other_pct": 0.2,
-        "sand_s": 75,
-        "scrap": 3,
-        "crystals": 1
-      },
-      "tier3": {
-        "currency": 150,
-        "other_pct": 0.2,
-        "sand_s": 180,
-        "scrap": 4,
-        "crystals": 2
-      }
-    }
+    "goal_tier3_loot": 1
   },
   "envelopes": {
-    "_note": "M8 · mechaniki/10 · E1–E7, D8a–k, D18, D106–D111. Definicje Kopert (ceny, wagi rzadkości, liczba kart) – data/envelopes/*.tres (EnvelopeDef), karty – data/fate_cards/*.tres (FateCardDef). Drobny Druk: 5:00 i co 10:00 czasu życia (D8g, stoi w pauzie), ttl 0:20; oferta schematu w tej samej minucie ma pierwszeństwo – DD czeka fine_print_conflict_delay_s (Koperty v2: +0:30), a gdy oferta schematu trwa – czeka na jej koniec (druga oferta z pełnym ttl, kamień §2 ROBOCZE). Pieczęcie złej karty DD: p3 = seals3_base + seals3_unrest_pp/100 × etap Niepokoju (M9; w M8 etap 0), reszta po równo 1/2 (kamień §7 p. 2 ROBOCZE). blessing_max_per_life 2 (D8b); clause_mult 2 = klauzula Popielatej podwaja efekt (Koperty §4); free_envelope_choices – Talia (D111: wybór Szara/Czerwona, cena FREE – D89); darmowa nie liczy się do wzrostu ceny (free_counts_for_growth, ROBOCZE). sand_margin_s 5: zakup wymaga piasku > czas w cenie + 5 s (mechaniki/10 §3 ROBOCZE – Koperta nie zabija). no_duplicates_in_envelope (ROBOCZE), recent_exclusion (D107: karty z poprzedniej Koperty tego rodzaju wykluczone, gdy pula na to pozwala). price_growth: kolejna cena = poprzednia × price_growth_mult zaokrąglona do price_round (połówki do parzystej – Szara 25/30/40/50/60, Czerwona 60/75/95/120/150, Popielata 120/180/270/400/600), modyfikatory (Cheap Envelopes, Flock, Lichwa, price_mult_all) na bieżącej cenie, zaokr. do price_round (połówki w górę) · ROBOCZE. open_sealed (v3, autor 09.11.2026): kupiona Koperta leży zamknięta (session.state closed) – CLICK TO TEAR IT OPEN = akcja tear_envelope; karty losowane przy zakupie (Rng bez zmian); false = przebieg M8 (sesja od razu rozerwana); Drobny Druk bez stanu closed.",
+    "_note": "M8 · mechaniki/10 · E1–E7, D8a–k, D18, D106–D111. Definicje Kopert (ceny, wagi rzadkości, liczba kart) – data/envelopes/*.tres (EnvelopeDef), karty – data/fate_cards/*.tres (FateCardDef). Drobny Druk: 5:00 i co 10:00 czasu życia (D8g, stoi w pauzie), ttl 0:20; oferty schematu nie ma od 21.12.2026 (decyzja autora) – fine_print_conflict_delay_s usunięte. Pieczęcie złej karty DD: p3 = seals3_base + seals3_unrest_pp/100 × etap Niepokoju (M9; w M8 etap 0), reszta po równo 1/2 (kamień §7 p. 2 ROBOCZE). blessing_max_per_life 2 (D8b); clause_mult 2 = klauzula Popielatej podwaja efekt (Koperty §4); free_envelope_choices – Talia (D111: wybór Szara/Czerwona, cena FREE – D89); darmowa nie liczy się do wzrostu ceny (free_counts_for_growth, ROBOCZE). sand_margin_s 5: zakup wymaga piasku > czas w cenie + 5 s (mechaniki/10 §3 ROBOCZE – Koperta nie zabija). no_duplicates_in_envelope (ROBOCZE), recent_exclusion (D107: karty z poprzedniej Koperty tego rodzaju wykluczone, gdy pula na to pozwala). price_growth: kolejna cena = poprzednia × price_growth_mult zaokrąglona do price_round (połówki do parzystej – Szara 25/30/40/50/60, Czerwona 60/75/95/120/150, Popielata 120/180/270/400/600), modyfikatory (Cheap Envelopes, Flock, Lichwa, price_mult_all) na bieżącej cenie, zaokr. do price_round (połówki w górę) · ROBOCZE. open_sealed (v3, autor 09.11.2026): kupiona Koperta leży zamknięta (session.state closed) – CLICK TO TEAR IT OPEN = akcja tear_envelope; karty losowane przy zakupie (Rng bez zmian); false = przebieg M8 (sesja od razu rozerwana); Drobny Druk bez stanu closed.",
     "fine_print_first_s": 300,
     "fine_print_every_s": 600,
     "fine_print_ttl_s": 20,
-    "fine_print_conflict_delay_s": 30,
     "fine_print_say_lines": 1,
     "seals3_base": 0.33,
     "seals3_unrest_pp": 10,
@@ -908,7 +868,8 @@
       }
     ],
     "wild": {
-      "_note": "Wild na automacie (życzenie autora 20.12.2026; ReelWild) · ROBOCZE całość. Linia z wildem = linia symbolu pozostałych pól (wypłata, Ocalony, wyzwalacz bonusu, tier, okrzyki, moc klasy jak bez wilda); reels_spun.wins[].wild_cells + reels_spun.wild_cells = pola wildów (UI podświetla). except: symbole, których wild NIE zastępuje ([] = każdy, jak chciał autor; np. [\"seal\", \"survivor\"] wyłącza pieczęć i Ocalonego). all_wild_sym: linia z samych wildów liczy się jak ten symbol (\"\" = nie płaci; crown = najcenniejszy zwykły: 15 Krwi, grade 3). scatter_min_real: wildy dobijają pieczęcie do scatter_min, gdy na siatce jest ≥ tyle prawdziwych pieczęci (min 1 – same wildy nie dają bonusu). Maszyna bonusowa ma własny worek – bez wilda.",
+      "_note": "Wild na automacie (życzenie autora 20.12.2026; ReelWild) · ROBOCZE całość. Linia z wildem = linia symbolu pozostałych pól (wypłata, Ocalony, wyzwalacz bonusu, tier, okrzyki, moc klasy jak bez wilda); reels_spun.wins[].wild_cells + reels_spun.wild_cells = pola wildów (UI podświetla). except: symbole, których wild NIE zastępuje ([] = każdy, jak chciał autor; np. [\"seal\", \"survivor\"] wyłącza pieczęć i Ocalonego). all_wild_sym: linia z samych wildów liczy się jak ten symbol (\"\" = nie płaci; crown = najcenniejszy zwykły: 15 Krwi, grade 3). scatter_min_real: wildy dobijają pieczęcie do scatter_min, gdy na siatce jest ≥ tyle prawdziwych pieczęci (min 1 – same wildy nie dają bonusu). Maszyna bonusowa ma własny worek – bez wilda. enabled: baza flagi reel_wild_enabled (data/stats.json) – decyzja autora 21.12.2026: wild NIE jest dostępny od początku gry, będzie do zdobycia (sposób nieustalony); 0 = symbol wild ma wagę 0 na bębnach (pozostałe parametry wilda bez zmian). Włączenie: efekt flag_set reel_wild_enabled albo --override=reels.wild.enabled=1.",
+      "enabled": 0,
       "except": [],
       "all_wild_sym": "crown",
       "scatter_min_real": 1

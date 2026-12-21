@@ -7,8 +7,8 @@
 #   --hint=close: potem `close_screen` – odłożona ramka wraca nad klepsydrą.
 # --notut: bez samouczka (Settings.tutorial_skip) – zrzut Piwnicy bez okna samouczka.
 # Stany: cellar_say (komentarz demona – od 21.12 dymek go NIE pokazuje),
-#   cellar_tut (kwestia samouczka w dymku), counter (Lada), backroom (Zaplecze), alembic, build (Warsztat),
-#   offer (oferta schematu – cała postać), scene (Scena Demona, krok 1, widok z fazą), summary (Koniec życia).
+#   cellar_tut (kwestia samouczka w dymku), backroom (Zaplecze), alembic, build (Warsztat),
+#   scene (Scena Demona, krok 1, widok z fazą), summary (Koniec życia).
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -53,8 +53,6 @@ func _setup() -> void:
 		"cellar_tut":
 			Run.demon.clear()
 			Run.demon.say(&"tutorial", "TUT_FIRST_DEATH", 30.0)
-		"counter":
-			_d("open_counter")
 		"backroom":
 			_d("open_backroom")
 		"alembic":
@@ -62,14 +60,6 @@ func _setup() -> void:
 		"build":
 			_d("debug_buy_schematics")
 			_d("open_build")
-		"offer":
-			Run.schematics.grant(&"sand_cage", &"debug")
-			Run.schematics.grant(&"glass_walk", &"debug")
-			Run.schematics.grant(&"iron_maiden", &"debug")
-			Run.schematics.progress[&"penance"] = {"victims": 30, "loot": 0}
-			Run.schematics.make_offer()
-			await _wait(0.1)
-			_d("open_offer")
 		"scene":
 			var layer := CanvasLayer.new()
 			layer.layer = 40

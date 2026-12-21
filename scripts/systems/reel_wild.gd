@@ -6,8 +6,17 @@
 # - scatter_min_real: pieczec (scatter) – wildy dobijaja do reels.scatter_min, gdy na siatce jest co najmniej tyle
 #   prawdziwych pieczeci (min 1: same wildy nigdy nie daja bonusu).
 # Bonus (reels.bonus) ma osobny worek – wilda tam nie ma. Statyczne helpery bez stanu (stan = siatka ReelSystem).
+# Dostepnosc (decyzja autora 21.12.2026: wild do zdobycia, nie od startu): flaga reel_wild_enabled (stats.json, baza
+# reels.wild.enabled = 0); wylaczona = waga wilda 0 w ReelSystem.symbol_weights (reguly linii bez zmian).
 class_name ReelWild
 extends RefCounted
+
+
+## Czy wild wypada na bebnach: flaga reel_wild_enabled (flag_set, --override=reels.wild.enabled=1).
+static func enabled() -> bool:
+	if Run.effects != null:
+		return Run.effects.has_flag(&"reel_wild_enabled")
+	return float(DB.balance.get_value("reels.wild.enabled", 0)) > 0.0
 
 
 ## Czy symbol jest wildem (reels.symbols[].wild).

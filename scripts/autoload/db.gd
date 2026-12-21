@@ -697,7 +697,7 @@ func _validate_m4() -> Array[String]:
 	return out
 
 
-## M5: schematy (Maszyna istnieje i zgadza sie rodzina/tier, poprzednicy istnieja, sciezki ceny/celu w balance.json,
+## M5: schematy (Maszyna istnieje i zgadza sie rodzina/tier, poprzednicy istnieja; cost/goal martwe od 21.12.2026),
 ## kazda Maszyna ma schemat, Maszyna startowa ma schemat); Q-095: kazde {x} w EN i PL ma wpis desc_args, zrodla
 ## istnieja, formaty znane (Maszyny, Lada, Kaplica).
 func _validate_m5() -> Array[String]:
@@ -720,12 +720,6 @@ func _validate_m5() -> Array[String]:
 		has_schem[d.machine_id] = true
 		if md.family != d.family or md.tier != d.tier:
 			out.append("%s: rodzina/tier rozne od Maszyny (%s %d)" % [where, md.family, md.tier])
-		for k: Variant in d.cost:
-			if d.cost[k] is String and not balance.has_value(d.cost[k]):
-				out.append("%s: cost.%s – brak sciezki '%s' w balance.json" % [where, k, d.cost[k]])
-		for k2: Variant in d.goal:
-			if k2 != "kind" and d.goal[k2] is String and not balance.has_value(d.goal[k2]):
-				out.append("%s: goal.%s – brak sciezki '%s' w balance.json" % [where, k2, d.goal[k2]])
 	if not all(&"schematics").is_empty():
 		for m: Resource in all(&"machines"):
 			if not has_schem.has(m.get(&"id")):

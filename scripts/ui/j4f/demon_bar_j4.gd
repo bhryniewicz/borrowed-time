@@ -40,7 +40,7 @@ const PORTRAIT := 84
 const BUBBLE_X := 545.0
 const BUBBLE_BOTTOM := 1066.0
 const BUBBLE_MIN_W := 570.0
-const BUBBLE_MAX_W := 680.0  # od x 1240 stoją przyciski ofert (FINE PRINT / SCHEMATIC OFFER)
+const BUBBLE_MAX_W := 680.0  # od x 1240 stoi przycisk oferty (FINE PRINT)
 ## 21.12.2026: rodzaje kwestii (`DemonSystem.KIND_*`), które dymek pokazuje – tylko samouczek.
 const SHOWN_KINDS: Array[String] = ["tutorial"]
 const BUBBLE_PAD := Vector4(16, 10, 18, 12)

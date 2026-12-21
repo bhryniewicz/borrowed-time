@@ -2,8 +2,8 @@
 # art/v3/makiety/uklad_grenze.py `schemat_C1`): dwa słowa po przekątnej ANGLE (−8°) krojem Grenze Gotisch Black,
 # litery rosną w prawo (perspektywa): małe słowo (np. „ZDOBYTO”) nad linią, wielkie („SCHEMAT!”) na linii.
 # Podział tekstu: ostatnie słowo = wielkie, reszta = małe (PL „ZDOBYTO / SCHEMAT!”, EN „SCHEMATIC / FOUND!”).
-# Glify z atlasu art/v3/gen_big_event_grenze_white.py (assets/ui/big_event/grenze/, wpisy `big_event_grenze_*`):
-# lico `bone` (kość z cieniem – domyślne, czytelniejszy gotyk) albo `pure` (czysta biel jak makieta). Każda litera
+# Glify z atlasu art/v3/gen_big_event_grenze_white.py (assets/ui/big_event/grenze/, wpisy `big_event_grenze_bone_*`):
+# lico `bone` (kość z cieniem – wybór autora 21.12.2026; zestaw „pure” usunięty). Każda litera
 # ma własny rozmiar (perspektywa) – rysowana z atlasu wypieczonego w największym rozmiarze (bez powiększania).
 # Ruch 1:1 jak tytuł BigEventFx (nalot 2,7× ciemną sylwetką → uderzenie z błyskiem kości, sprężyna, echo konturu,
 # przelot światła, błyski-gwiazdki, wyjście wzrostem i zanikiem) – stałe i krzywe z BigEventFx. Węzeł obrócony
@@ -32,8 +32,8 @@ const SHADOW_OFF := Vector2(8, 14)
 const SHADOW_A := 0.55
 const SHADOW_BLUR := 5.0
 
-## domyślne lico (sonda może przełączyć na `pure` – alternatywa czystej bieli)
-static var face_default := "bone"
+## lico atlasu (jedyne: kościane)
+const FACE := "bone"
 
 ## środek napisu (w układzie rodzica) – ustawia wywołujący: początek linii + anchor_offset
 var title_at := Vector2.ZERO
@@ -44,7 +44,6 @@ var sweep_every := 1.3
 var sweep_k := 1.0
 var glints := true
 
-var _face := "bone"
 ## [słowo 0 małe / 1 wielkie, lewy-górny róg (lokalnie), skala, Rect2 warstwy 0, krok]
 var _runs: Array = []
 var _atlas := {}  # "small"/"big" → Texture2D
@@ -66,11 +65,10 @@ var _glow: Texture2D
 static var _meta: Dictionary = {}
 
 
-## Czy jest atlas lica (`bone` / `pure`) w obu rozmiarach i metadane.
-static func available(face := "") -> bool:
-	var f := face if face != "" else face_default
-	return UiAssets.has_file(StringName(ID_ATLAS % [f, "big"])) \
-		and UiAssets.has_file(StringName(ID_ATLAS % [f, "small"])) and not _meta_of(f + "_big").is_empty()
+## Czy jest atlas lica w obu rozmiarach i metadane.
+static func available() -> bool:
+	return UiAssets.has_file(StringName(ID_ATLAS % [FACE, "big"])) \
+		and UiAssets.has_file(StringName(ID_ATLAS % [FACE, "small"])) and not _meta_of(FACE + "_big").is_empty()
 
 
 static func _meta_of(key: String) -> Dictionary:
@@ -110,8 +108,7 @@ func _child(n: String, f: Callable, sh: Shader) -> Node2D:
 
 
 ## Napis (już przetłumaczony): ostatnie słowo wielkie, reszta małe. Zwraca false, gdy brak atlasu lub znaku.
-func set_text(s: String, face := "") -> bool:
-	_face = face if face != "" else face_default
+func set_text(s: String) -> bool:
 	var t := s.strip_edges().to_upper()
 	var cut := t.rfind(" ")
 	var small := t.substr(0, cut).strip_edges() if cut > 0 else ""
@@ -119,9 +116,9 @@ func set_text(s: String, face := "") -> bool:
 	_runs = []
 	_glow = UiAssets.texture(BigEventFx.ID_GLOW) if UiAssets.has_file(BigEventFx.ID_GLOW) else null
 	for w in ["small", "big"]:
-		_atlas[w] = UiAssets.texture(StringName(ID_ATLAS % [_face, w]))
-	var mb := _meta_of(_face + "_big")
-	var ms := _meta_of(_face + "_small")
+		_atlas[w] = UiAssets.texture(StringName(ID_ATLAS % [FACE, w]))
+	var mb := _meta_of(FACE + "_big")
+	var ms := _meta_of(FACE + "_small")
 	if mb.is_empty() or ms.is_empty() or not _covers(mb, big) or not _covers(ms, small):
 		return false
 	var bw := _word(mb, big, BIG_SIZES, BIG_TRACK)

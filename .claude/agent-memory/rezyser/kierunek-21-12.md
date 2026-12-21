@@ -21,3 +21,14 @@
 - Schematy: NIE kupuje się ich nigdzie – wypadają tylko z bonusu na automacie bębnowym (prawy panel). Usunąć ze sklepu i odesłanie z ekranu Maszyn.
 - Światło przy prawym panelu: wariant A (spokojny) – wybrany.
 - Ekran Maszyn: stary układ w całości (linie, karta BUDUJ, stary papirus) na NOWYM tle, bez górnego paska zasobów.
+
+## Decyzje autora 21.12 (późny wieczór)
+- Maszyny tier I: wszystkie od startu życia. Schematy tier II–III tylko z bonusu automatu.
+- Bonus ma wypadać BARDZO rzadko; wypłaty w bonusie bez zmian. Docelowa częstość – do ustalenia liczbą.
+- Wild nie jest dostępny od początku – będzie do zdobycia („nie będzie tak proste”); sposób nieustalony.
+- Stół kreślarski i oferta demona ze schematami – wyrzucić z gry.
+- „ZDOBYTO SCHEMAT!”: wykończenie kościane. Położenie – autor sprawdzi.
+- Ekran Maszyn: tło zostaje jak jest.
+- „Godzina na kredyt” zostaje w sklepie, forma nieustalona.
+- Niewybrane jeszcze: wariant Próby, logo, pieczątka, papirus, Alembik (naczynie/plakietka/ZBIERZ), muzyka A/B.
+- Postacie (wybór postaci): nowa konwencja – zakapturzone stwory we mgle, grube bloki, fiolet + karmazyn; autor generuje grafiki sam, ja ujednolicam filtrem (skrypt roboczy: scratchpad poprawki/postac3/aura.py – do zapisania w repo, jeśli autor zechce).

@@ -1882,7 +1882,7 @@
       "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
       "display_scale": 1,
       "filter": "linear",
-      "note": "v5 panel: ikona wnęki kategorii (szara rampa kamienia) – ilustracja HD (filtr liniowy)"
+      "note": "NIEUŻYWANE (21.12.2026: wnęka SCHEMATICS w prawym panelu (Stół kreślarski) usunięta; plik zostaje do decyzji autora) – v5 panel: ikona wnęki kategorii (szara rampa kamienia) – ilustracja HD (filtr liniowy)"
     },
     {
       "id": "side_icon_scroll_alert",
@@ -1898,7 +1898,7 @@
       "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
       "display_scale": 1,
       "filter": "linear",
-      "note": "v5 panel: ikona wnęki w stanie „wymaga uwagi” (czerwona rampa) – ilustracja HD (filtr liniowy)"
+      "note": "NIEUŻYWANE (21.12.2026: wnęka SCHEMATICS w prawym panelu (Stół kreślarski) usunięta; plik zostaje do decyzji autora) – v5 panel: ikona wnęki w stanie „wymaga uwagi” (czerwona rampa) – ilustracja HD (filtr liniowy)"
     },
     {
       "id": "side_icon_gear",
@@ -8007,7 +8007,7 @@
       "category": "Drzewka",
       "status": "ok",
       "source": "v3: replace/schematics/schem_ink_blot.png",
-      "note": "kleks tuszu `void` na pergaminie (zakup schematu, klatka końcowa) ×3",
+      "note": "NIEUŻYWANE (21.12.2026: Stół kreślarski wyrzucony z gry; plik zostaje do decyzji autora) – kleks tuszu `void` na pergaminie (zakup schematu, klatka końcowa) ×3",
       "display_scale": 1.0,
       "filter": "linear",
       "_old_size": [
@@ -8238,7 +8238,7 @@
       "category": "Drzewka",
       "status": "ok",
       "source": "v3: replace/schematics/schem_node_available.png",
-      "note": "ramka węzła Stołu – stan available (karta 54×54 od 2,2; rysunek 48×48 od 5,5) ×3",
+      "note": "NIEUŻYWANE (21.12.2026: Stół kreślarski wyrzucony z gry; plik zostaje do decyzji autora) – ramka węzła Stołu – stan available (karta 54×54 od 2,2; rysunek 48×48 od 5,5) ×3",
       "display_scale": 1.0,
       "filter": "linear",
       "_old_size": [
@@ -8259,7 +8259,7 @@
       "category": "Drzewka",
       "status": "ok",
       "source": "v3: replace/schematics/schem_node_bought.png",
-      "note": "ramka węzła Stołu – stan bought (karta 54×54 od 2,2; rysunek 48×48 od 5,5) ×3",
+      "note": "NIEUŻYWANE (21.12.2026: Stół kreślarski wyrzucony z gry; plik zostaje do decyzji autora) – ramka węzła Stołu – stan bought (karta 54×54 od 2,2; rysunek 48×48 od 5,5) ×3",
       "display_scale": 1.0,
       "filter": "linear",
       "_old_size": [
@@ -8280,7 +8280,7 @@
       "category": "Drzewka",
       "status": "ok",
       "source": "v3: replace/schematics/schem_node_goal.png",
-      "note": "ramka węzła Stołu – stan goal (karta 54×54 od 2,2; rysunek 48×48 od 5,5) ×3",
+      "note": "NIEUŻYWANE (21.12.2026: Stół kreślarski wyrzucony z gry; plik zostaje do decyzji autora) – ramka węzła Stołu – stan goal (karta 54×54 od 2,2; rysunek 48×48 od 5,5) ×3",
       "display_scale": 1.0,
       "filter": "linear",
       "_old_size": [
@@ -8301,7 +8301,7 @@
       "category": "Drzewka",
       "status": "ok",
       "source": "v3: replace/schematics/schem_node_legendary.png",
-      "note": "ramka węzła Stołu – stan legendary (karta 54×54 od 2,2; rysunek 48×48 od 5,5) ×3",
+      "note": "NIEUŻYWANE (21.12.2026: Stół kreślarski wyrzucony z gry; plik zostaje do decyzji autora) – ramka węzła Stołu – stan legendary (karta 54×54 od 2,2; rysunek 48×48 od 5,5) ×3",
       "display_scale": 1.0,
       "filter": "linear",
       "_old_size": [
@@ -8322,7 +8322,7 @@
       "category": "Drzewka",
       "status": "ok",
       "source": "v3: replace/schematics/schem_node_locked.png",
-      "note": "ramka węzła Stołu – stan locked (karta 54×54 od 2,2; rysunek 48×48 od 5,5) ×3",
+      "note": "NIEUŻYWANE (21.12.2026: Stół kreślarski wyrzucony z gry; plik zostaje do decyzji autora) – ramka węzła Stołu – stan locked (karta 54×54 od 2,2; rysunek 48×48 od 5,5) ×3",
       "display_scale": 1.0,
       "filter": "linear",
       "_old_size": [
@@ -8343,7 +8343,7 @@
       "category": "Drzewka",
       "status": "ok",
       "source": "v3: replace/schematics/schem_node_selected.png",
-      "note": "wybrany węzeł: narożniki 6×2 px `blood` na ramce 58×58 (nakładka) ×3",
+      "note": "NIEUŻYWANE (21.12.2026: Stół kreślarski wyrzucony z gry; plik zostaje do decyzji autora) – wybrany węzeł: narożniki 6×2 px `blood` na ramce 58×58 (nakładka) ×3",
       "display_scale": 1.0,
       "filter": "linear",
       "_old_size": [
@@ -8364,7 +8364,7 @@
       "category": "Drzewka",
       "status": "ok",
       "source": "v3: replace/schematics/schem_offer_card.png",
-      "note": "karta oferty schematu 120×172 ×2 (= 240×344, jak FateCard): ramka `flesh`, okno ilustracji 108×72 od 6,6 (scena kładzie schem_ink_<id> 48×48 ×3 = 144 px w oknie 216×144), nazwa/opis/cena – tekst UI",
+      "note": "NIEUŻYWANE (21.12.2026: oferta schematu demona wyrzucona z gry; plik zostaje do decyzji autora) – karta oferty schematu 120×172 ×2 (= 240×344, jak FateCard): ramka `flesh`, okno ilustracji 108×72 od 6,6 (scena kładzie schem_ink_<id> 48×48 ×3 = 144 px w oknie 216×144), nazwa/opis/cena – tekst UI",
       "display_scale": 0.6667,
       "filter": "linear",
       "_old_size": [
@@ -8406,7 +8406,7 @@
       "category": "Drzewka",
       "status": "ok",
       "source": "v3: replace/schematics/schem_seal.png",
-      "note": "pieczęć woskowa `blood`/`scab` z blikiem `bone` – węzeł BOUGHT (×3)",
+      "note": "NIEUŻYWANE (21.12.2026: Stół kreślarski wyrzucony z gry; plik zostaje do decyzji autora) – pieczęć woskowa `blood`/`scab` z blikiem `bone` – węzeł BOUGHT (×3)",
       "display_scale": 1.0,
       "filter": "linear",
       "_old_size": [
@@ -8427,7 +8427,7 @@
       "category": "Drzewka",
       "status": "ok",
       "source": "v3: replace/schematics/schem_seal_goal.png",
-      "note": "pieczęć celu (klepsydra `bone-shade` na `void`, obręcz `scab`) – węzeł GOAL, środek dolnej krawędzi (×3)",
+      "note": "NIEUŻYWANE (21.12.2026: Stół kreślarski wyrzucony z gry; plik zostaje do decyzji autora) – pieczęć celu (klepsydra `bone-shade` na `void`, obręcz `scab`) – węzeł GOAL, środek dolnej krawędzi (×3)",
       "display_scale": 1.0,
       "filter": "linear",
       "_old_size": [
@@ -20179,7 +20179,7 @@
       "frames": 1,
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-full-hd.png",
-      "note": "v3 Zawoalowany faza 1, cała postać – menu główne 500×800 na (1250, 200)",
+      "note": "NIEUŻYWANE (21.12.2026: jedynym użyciem był ekran oferty schematu demona (wyrzucony); plik zostaje do decyzji autora) – v3 Zawoalowany faza 1, cała postać – menu główne 500×800 na (1250, 200)",
       "filter": "linear"
     },
     {
@@ -20387,7 +20387,7 @@
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-full-hd.png",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Zawoalowany faza 2, cała postać – oferta schematu (E1), kadr ok. 1100×1760 od (-200,300) jak menu_demon_full (faza 1)"
+      "note": "NIEUŻYWANE (21.12.2026: jedynym użyciem był ekran oferty schematu demona (wyrzucony); plik zostaje do decyzji autora) – Zawoalowany faza 2, cała postać – oferta schematu (E1), kadr ok. 1100×1760 od (-200,300) jak menu_demon_full (faza 1)"
     },
     {
       "id": "demon_full_p3",
@@ -20403,7 +20403,7 @@
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-full-hd.png",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Zawoalowany faza 3, cała postać – oferta schematu (E1)"
+      "note": "NIEUŻYWANE (21.12.2026: jedynym użyciem był ekran oferty schematu demona (wyrzucony); plik zostaje do decyzji autora) – Zawoalowany faza 3, cała postać – oferta schematu (E1)"
     },
     {
       "id": "demon_death_beam",
@@ -57368,40 +57368,6 @@
       "status": "placeholder",
       "source": "v3: art/v3/gen_big_event_grenze_white.py – Grenze Gotisch Black (OFL, OFL_GrenzeGotisch.txt obok), 21.12.2026",
       "note": "atlas glifów „ZDOBYTO SCHEMAT!” układ C1 (BigEventDiagTitle, małe słowo, krój 76 px): lico kość → cień kości → ciało, cień wewnętrzny, czarna obwódka, rant cienia kości, obrys ink (domyślne – czytelniejszy gotyk); 3 warstwy na glif (back, inner, face)"
-    },
-    {
-      "id": "big_event_grenze_pure_big",
-      "file": "assets/ui/big_event/grenze/glyphs_pure_big.png",
-      "category": "Interfejs",
-      "size": [
-        2048,
-        2876
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "meta": "assets/ui/big_event/grenze/glyphs.json",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_big_event_grenze_white.py – Grenze Gotisch Black (OFL, OFL_GrenzeGotisch.txt obok), 21.12.2026",
-      "note": "atlas glifów „ZDOBYTO SCHEMAT!” układ C1 (BigEventDiagTitle, wielkie słowo, krój 190 px): czysta biel jak makieta C1 (lico kość/kość/cień kości, biały rant) – alternatywa; 3 warstwy na glif (back, inner, face)"
-    },
-    {
-      "id": "big_event_grenze_pure_small",
-      "file": "assets/ui/big_event/grenze/glyphs_pure_small.png",
-      "category": "Interfejs",
-      "size": [
-        2048,
-        440
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "meta": "assets/ui/big_event/grenze/glyphs.json",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_big_event_grenze_white.py – Grenze Gotisch Black (OFL, OFL_GrenzeGotisch.txt obok), 21.12.2026",
-      "note": "atlas glifów „ZDOBYTO SCHEMAT!” układ C1 (BigEventDiagTitle, małe słowo, krój 76 px): czysta biel jak makieta C1 (lico kość/kość/cień kości, biały rant) – alternatywa; 3 warstwy na glif (back, inner, face)"
     },
     {
       "id": "shop_bg",

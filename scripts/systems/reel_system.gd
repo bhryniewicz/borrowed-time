@@ -136,11 +136,14 @@ static func symbol_ids() -> Array[String]:
 	return out
 
 
+## Wagi symboli (kolejnosc jak symbol_ids). Wild bez flagi reel_wild_enabled ma wage 0 (ReelWild.enabled).
 static func symbol_weights() -> Array:
 	var out: Array = []
+	var wild_on := ReelWild.enabled()
 	for s: Variant in _arr("reels.symbols"):
 		if s is Dictionary:
-			out.append(float((s as Dictionary).get("weight", 0.0)))
+			var d: Dictionary = s
+			out.append(0.0 if bool(d.get("wild", false)) and not wild_on else float(d.get("weight", 0.0)))
 	return out
 
 

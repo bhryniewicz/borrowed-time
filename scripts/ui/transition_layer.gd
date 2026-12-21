@@ -40,16 +40,15 @@ const BAR_PITCH := 112.0
 ## id ekranu (screen_opened/closed) → animacja (D185 przypisanie; ROBOCZE: upgrade_tree – sand jak Maszyna).
 const ANIM_BY_SCREEN := {
 	"build": &"sand", "upgrade_tree": &"sand",
-	"drafting": &"ink", "scar_tree": &"ink",
-	"counter": &"hourglass",
+	"scar_tree": &"ink",
 	"envelope": &"veil", "backroom": &"veil", "pawnshop": &"veil", "choir": &"veil", "alembic": &"veil",
 	"hooks": &"veil", "scrapyard": &"veil",
-	"hand": &"veil", "offer": &"veil",
+	"hand": &"veil",
 	# zakładki prawego panelu (PanelTabs): krata piwnicy (17.12.2026, zamiast żaluzji)
 	"tab_machines": GATE, "tab_shop": GATE, "tab_alembic": GATE, "tab_soon": GATE,
 }
-## Ręka i oferta demona – veil przyspieszony (450 → 300 ms).
-const SPEED_BY_SCREEN := {"hand": 1.5, "offer": 1.5}
+## Ręka – veil przyspieszony (450 → 300 ms).
+const SPEED_BY_SCREEN := {"hand": 1.5}
 ## Zapas na twardy limit blokady (s) ponad czas taśmy (czas klatek, ten sam co taśmy – nie zegar ścienny).
 const BLOCK_MARGIN_S := 0.05
 

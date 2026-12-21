@@ -206,26 +206,11 @@ func test_sand_out_last_chance_then_scene_then_death() -> void:
 	assert_eq(rec.of("life_ended")[0]["reason"], "sand_out")
 
 
-func test_reroll_offer_growth() -> void:
-	Run.schematics.make_offer()
-	if not Run.schematics.has_offer():
-		pass_test("brak kandydatow oferty na starcie")
-		return
-	ys.add_years(20.0, &"test")
-	var a := _action(&"reroll_offer")
-	assert_true(bool(a["enabled"]))
-	assert_eq(int(a["cost"]["years"]), 3)
-	assert_true(bool(GameAPI.decide({"id": "reroll_offer"})["ok"]))
-	assert_eq(Run.years, 17.0)
-	assert_eq(int(_action(&"reroll_offer")["cost"]["years"]), 4, "3 + 1 za uzycie")
-
-
 func test_years_price_mult_circle6() -> void:
 	GameAPI.end_life(&"test")
 	_start({"circle": 6})
 	assert_eq(Run.counter.price(&"seal"), 7, "5 × 1,25 = 6,25 -> 7 (w gore)")
 	assert_eq(Run.counter.price(&"last_chance"), 15)
-	assert_eq(Run.schematics.reroll_price(), 4, "3 × 1,25 -> 4")
 
 
 func test_key_year_active() -> void:

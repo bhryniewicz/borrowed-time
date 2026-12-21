@@ -61,16 +61,9 @@ func test_key_year_only_when_no_economy_target() -> void:
 	assert_almost_eq(float(Run.years_sys.by_source.get("key", 0.0)), 1.0, 0.0001)
 
 
-func test_reroll_offer_max() -> void:
-	Run.schematics.make_offer()
-	if not Run.schematics.has_offer():
-		pass_test("brak kandydatow oferty na starcie")
-		return
+## 21.12.2026: oferty schematu (i rerolla) nie ma – polityka reroll_offer_max nic nie robi.
+func test_reroll_offer_max_noop_without_offer() -> void:
 	Run.years = 100.0
-	# Rodzina, ktorej w ofercie nigdy nie ma – reroll do limitu.
 	bot.set(&"params", {"years": {"reroll_offer_max": 2}, "schematics": {"offer": ["no_such_family"]}})
 	bot.call(&"_reroll_offer", ["no_such_family"])
-	assert_eq(Run.schematics.rerolls, 2, "najwyzej reroll_offer_max na zycie")
-	bot.call(&"_reroll_offer", ["no_such_family"])
-	assert_eq(Run.schematics.rerolls, 2)
-	assert_true(Run.schematics.has_offer())
+	assert_eq(Run.years, 100.0, "lata bez zmian")

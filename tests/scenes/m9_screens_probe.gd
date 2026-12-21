@@ -13,7 +13,7 @@
 # `seal_pick`, `buy_counter`, `continue_scene`, `continue_end`, `use_last_chance`) – bez widoków przykładowych:
 #   live_hud (pasek Lat + 2 Kajdany), live_pick (pierwsza trójka), live_seal (Pieczęć na etapie z 2 Kajdanami),
 #   live_scene1..3 (Scena Demona), live_end / live_circle (koniec gry), live_summary (podsumowanie z latami),
-#   live_counter (Lada – dział Lat, Zerwanie z wyborem Kajdan), live_last_chance (alarm: LAST CHANCE i ARMED).
+#   live_last_chance (alarm: LAST CHANCE i ARMED).
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -241,26 +241,8 @@ func _live() -> void:
 			_resolve_picks()
 			_years()
 			_resolve_picks()
-			_d("open_counter")
 			_d("buy_counter", {"item": "seal"})
-			_d("close_screen")
 			_years(2)
-		"live_counter":
-			_years()
-			_resolve_picks()
-			_years()
-			_resolve_picks()
-			_d("open_counter")
-			await _wait(0.3)
-			var cs := _find(get_tree().root, "CounterScreen")
-			if cs == null:
-				cs = _find_type(get_tree().root, "CounterScreen")
-			if cs != null:
-				cs.call(&"_select", &"break_shackle")
-				var acts: Array = cs.call(&"_buy_actions", &"break_shackle")
-				if not acts.is_empty() and (acts[0]["params"] as Dictionary).has("shackle"):
-					cs.set(&"_break_shackle", str(acts[0]["params"]["shackle"]))
-					cs.call(&"refresh")
 		"live_scene1", "live_scene2", "live_scene3", "live_end", "live_circle", "live_summary":
 			for i in 4:
 				_years()

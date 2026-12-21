@@ -2,9 +2,9 @@
 # 21.12.2026 (decyzja autora): demon NIE mowi do gracza w trakcie gry – komentarze do runu, kwestie przy zdarzeniach
 # (Z11: strefa Wagi, rzadka ofiara, ostatnia minuta, karta Losu), dialogi (nowe zycie, Borrowed Minute, czesci ciala,
 # powitanie po wczytaniu) i dymki-oferty usuniete z logiki. Zostaja dwa rodzaje: samouczek (KIND_TUTORIAL – liczy ttl
-# takze w pauzie) i zadanie Daniny (KIND_TRIBUTE – okno z PAY; Danina wylaczona w danych). Stan ofert (schemat,
-# Drobny Druk) czyta state_json() wprost z SchematicSystem / EnvelopeSystem. Stare zapisy z dymkami innych rodzajow:
-# after_load() je zdejmuje. Kolejka przechodzi na kolejne zycie (carry_over), np. TUT_FIRST_DEATH.
+# takze w pauzie) i zadanie Daniny (KIND_TRIBUTE – okno z PAY; Danina wylaczona w danych). Stan oferty (Drobny
+# Druk; oferta schematu usunieta 21.12.2026) czyta state_json() wprost z EnvelopeSystem. Stare zapisy z dymkami
+# innych rodzajow: after_load() je zdejmuje. Kolejka przechodzi na kolejne zycie (carry_over), np. TUT_FIRST_DEATH.
 # Czas dymka = pisanie (dlugosc tekstu EN / ui.demon_type_cps) + ui.demon_hold_s (UI czyta te same klucze).
 class_name DemonSystem
 extends RefCounted
@@ -16,7 +16,6 @@ const KIND_TRIBUTE: StringName = &"tribute"
 ## Rodzaje, ktore logika jeszcze wysyla (21.12.2026); inne (dialog, comment, event, offer – stare zapisy) after_load
 ## zdejmuje.
 const KINDS: Array[StringName] = [KIND_TUTORIAL, KIND_TRIBUTE]
-const OFFER_SCHEMATIC: StringName = &"schematic"
 const OFFER_FINE_PRINT: StringName = &"fine_print"
 ## Jezyk tekstu, z ktorego liczony jest czas pisania (ten sam w kazdym jezyku gry – determinizm).
 const TYPE_LOCALE := "en"
@@ -184,7 +183,7 @@ func phase() -> int:
 
 
 ## M8 (Q-151): {offer: {type, left_s, ttl_s} | {}, mood, phase} – snapshot run.demon. 21.12.2026: oferta prosto ze
-## stanu systemow (Drobny Druk i schemat sie nie nakladaja – Drobny Druk pierwszy), nie z dymka.
+## stanu EnvelopeSystem (Drobny Druk; oferta schematu usunieta 21.12.2026), nie z dymka.
 func state_json() -> Dictionary:
 	return {"offer": offer_json(), "mood": String(mood()), "phase": phase()}
 
@@ -194,10 +193,6 @@ static func offer_json() -> Dictionary:
 	if env != null and env.fine_print_active():
 		return {"type": String(OFFER_FINE_PRINT), "left_s": env.fp_left_s(),
 			"ttl_s": float(DB.balance.get_value("envelopes.fine_print_ttl_s", 0.0))}
-	var sch := Run.schematics
-	if sch != null and sch.has_offer():
-		return {"type": String(OFFER_SCHEMATIC), "left_s": sch.offer_left_s(),
-			"ttl_s": float(sch.offer.get("ttl_s", DB.balance.get_value("schematics.offer_ttl_s", 0.0)))}
 	return {}
 
 

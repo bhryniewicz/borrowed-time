@@ -1,8 +1,6 @@
 # Zrzuty kontrolne feedbacku 14.11 (Grafik, Q-292; D241, D243, D244, D246, Z14): prawdziwa gra (main.tscn), stan
 # przez GameAPI. Stany:
 #   cellar         – Piwnica z licznikiem Daniny (zwykły stan) i Maszyną po 2× Hartowaniu (romby w rogu płyty)
-#   counter        – Lada: +1 SLOT, Upust Krwi, Prasa (zablokowana), Hartowanie (odblokowane, wybrana Maszyna)
-#   counter_locked – Lada: wybrana Prasa przed odblokowaniem (LOCKED + podpowiedź)
 #   tree           – drzewko Maszyny (D269): środek `floor_hk_2` zablokowany (2 / 3 wymagań), strzałki rur bok → środek
 #   years          – pasek Lat (YearsBar) na prawdziwym stanie: 6 kresek progów, etap z `label_key`
 #   cellar_years   – Piwnica po ~45 latach: cienki pasek Lat (YearsStripJ4) pod małymi walutami, progi zaliczone
@@ -41,16 +39,6 @@ func _setup() -> void:
 				_d("buy_counter", {"item": "temper", "machine": _first_machine()})
 			_d("buy_counter", {"item": "floor_slot"})
 			GameAPI.advance(DB.balance.s_to_ticks(20.0))
-		"counter", "counter_locked":
-			_d("buy_counter", {"item": "temper", "machine": _first_machine()})
-			_d("open_counter")
-			await _frames(3)
-			var c := get_tree().root.find_child("CounterScreen", true, false)
-			if c != null:
-				c.call(&"_select", &"temper" if _state == "counter" else &"press")
-				if _state == "counter":
-					c.set(&"_frenzy_machine", _first_machine())
-					c.call(&"refresh")
 		"tree":
 			for i in 12:
 				_d("debug_add_sand", _first(&"debug_add_sand").get("params", {}))

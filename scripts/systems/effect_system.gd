@@ -75,7 +75,8 @@ var start_rooms: Dictionary = {}
 ## M4: pozycje Lady odblokowane efektem counter_item_unlock: item -> source.
 var unlocked_items: Dictionary = {}
 ## M5: cele schematow spelnione na start (schematic_goal_met – Remembered Drawing): [{tier, family, source}];
-## family "" = wybor gracza (Meta.perk_choices) albo rodzina Maszyny startowej. Czyta SchematicSystem.start_life.
+## family "" = wybor gracza (Meta.perk_choices) albo rodzina Maszyny startowej. MARTWE od 21.12.2026 (cele schematow
+## usuniete – nic nie czyta; typ zostaje dla perka remembered_drawing).
 var schematic_goals: Array[Dictionary] = []
 ## M6: pomocnicy na start zycia (start_with_helper – Pact of the Flock; M11 Zegarmistrz): [{class, perk, source}];
 ## class "choice" = Meta.perk_choices[perk] albo wg rodziny Maszyny startowej. Czyta HelperSystem.start_life.
@@ -702,7 +703,7 @@ func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool
 			return true
 
 		&"schematic_goal_met":
-			# M5: Remembered Drawing – czyta SchematicSystem.start_life.
+			# M5: Remembered Drawing – martwe od 21.12.2026 (nic nie czyta schematic_goals).
 			schematic_goals.append({"tier": int(effect.get("tier", 0)), "family": str(effect.get("family", "")),
 				"source": String(source)})
 			return true

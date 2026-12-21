@@ -1,6 +1,7 @@
 extends GutTest
-## D237 (14.11.2026): czas leci zawsze – ekrany decyzji (build, counter, drafting, offer, upgrade_tree, envelope)
-## nie pauzuja piasku. Pauza zostaje tylko dla menu, tutorial_modal, shackles, demon_scene, game_end, debug.
+## D237 (14.11.2026): czas leci zawsze – ekrany decyzji (build, counter, upgrade_tree, envelope; Stol i oferta
+## schematu usuniete 21.12.2026) nie pauzuja piasku. Pauza zostaje tylko dla menu, tutorial_modal, shackles,
+## demon_scene, game_end, debug.
 
 
 func before_each() -> void:
@@ -46,18 +47,8 @@ func test_counter_does_not_pause() -> void:
 	_open_and_check("open_counter", &"counter")
 
 
-func test_drafting_does_not_pause() -> void:
-	_open_and_check("open_drafting", &"drafting")
-
-
 func test_upgrade_tree_does_not_pause() -> void:
 	_open_and_check("open_upgrade_tree", &"upgrade_tree")
-
-
-func test_offer_does_not_pause() -> void:
-	Run.schematics.make_offer()
-	assert_true(Run.schematics.has_offer())
-	_open_and_check("open_offer", &"offer")
 
 
 func test_envelope_session_does_not_pause() -> void:

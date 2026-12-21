@@ -307,7 +307,7 @@
       "status": "implemented",
       "owner": "schematic",
       "milestone": "M5",
-      "note": "Remembered Drawing: cel tier II rodziny spełniony od startu życia (oba tier II rodziny – jeden licznik; S5: cel, nie schemat). family pominięte = wybór gracza Meta.perk_choices[<perk>] (akcja choose_perk_option między życiami), a bez wyboru – rodzina Maszyny startowej (M5 §7 ROBOCZE). EffectSystem.schematic_goals → SchematicSystem.start_life → schematic_goal_met {source: perk:<id>}. Torn Corner = stat_mod schematic_goal_tier2_progress_add (licznik rodziny Meta.last_life_top_family). Test: test_schematic_system.gd"
+      "note": "MARTWY od 21.12.2026 (decyzja autora: cele schematów usunięte – EffectSystem zbiera wpis, nic go nie czyta; zostaje dla perka remembered_drawing – do decyzji Projektanta perków). Dawniej: Remembered Drawing: cel tier II rodziny spełniony od startu życia (oba tier II rodziny – jeden licznik; S5: cel, nie schemat). family pominięte = wybór gracza Meta.perk_choices[<perk>] (akcja choose_perk_option między życiami), a bez wyboru – rodzina Maszyny startowej (M5 §7 ROBOCZE). EffectSystem.schematic_goals → SchematicSystem.start_life → schematic_goal_met {source: perk:<id>}. Torn Corner = stat_mod schematic_goal_tier2_progress_add (licznik rodziny Meta.last_life_top_family). Test: test_schematic_system.gd"
     },
     {
       "id": "add_years",

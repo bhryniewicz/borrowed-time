@@ -1,15 +1,15 @@
-# Zrzuty kontrolne M4 (Grafik): Lada, Zaplecze, okno Klucza, Lombard (D249), kryształ w Maszynie, zakładki i
+# Zrzuty kontrolne M4 (Grafik): Zaplecze, okno Klucza, Lombard (D249), kryształ w Maszynie, zakładki i
 # żetony – w prawdziwej grze (main.tscn). Stan przez GameAPI (start_life, debug F8/F9, decide); waluty na start
 # tylko w tej scenie (Run.earn – jak profil testowy). Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/m4_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
-#   --quit-after 8 -- --state=counter|counter_sel|counter_frenzy|counter_years|backroom|backroom_open|key|pawnshop|
+#   --quit-after 8 -- --state=backroom|backroom_open|key|pawnshop|
 #   pawnshop_last|pawnshop_head|crystal|tab_crystals|tab_rooms|chips|cellar (sama Piwnica)
 #   [--locale=pl]
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
 
-var _state := "counter"
+var _state := "backroom"
 
 
 func _ready() -> void:
@@ -35,15 +35,6 @@ func _setup() -> void:
 	_decide(&"debug_add_crystals")
 	await _frames(2)
 	match _state:
-		"counter":
-			_decide(&"open_counter")
-		"counter_sel", "counter_frenzy", "counter_years":
-			_decide(&"buy_counter", {"item": "discount"})
-			_decide(&"open_counter")
-			await _frames(2)
-			var c := _find(get_tree().root, "CounterScreen")
-			if c != null:
-				c.call(&"_select", {"counter_sel": &"quartz", "counter_years": &"seal"}.get(_state, &"frenzy"))
 		"backroom":
 			_decide(&"open_backroom")
 		"key":

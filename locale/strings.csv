@@ -35,7 +35,6 @@ HUD_PLAQUE_ALARM,LAST GRAINS,OSTATNIE ZIARNA
 HUD_TIME_PAUSED,TIME PAUSED,CZAS STOI
 HUD_TIME_PAUSED_AT,TIME PAUSED · {time},CZAS STOI · {time}
 HUD_LIST_SLOTS,SLOTS {used} / {total},GNIAZDA {used} / {total}
-HUD_NO_SCHEMATICS,NO SCHEMATICS YET,JESZCZE ŻADNYCH SCHEMATÓW
 HUD_SPEECH_WHO,THE DEMON,DEMON
 HUD_SPEECH_HINT,CLICK TO CLOSE,KLIKNIJ · ZAMKNIJ
 TAB_MACHINES,MACHINES,MASZYNY
@@ -371,7 +370,7 @@ ROOM_FURNACE_DESC,Burn a trophy for time.,Spal Trofeum za czas.
 ROOM_SCRAPYARD_NAME,SCRAPYARD,ZŁOMOWISKO
 ROOM_SCRAPYARD_DESC,+5 scrap every minute.,+5 Złomu co minutę.
 ROOM_WORKSHOP_NAME,WORKSHOP,WARSZTAT
-ROOM_WORKSHOP_DESC,Every machine you build and every schematic you buy costs 15% less sand until you die.,Każda budowana Maszyna i każdy kupiony schemat kosztuje 15% mniej piasku do końca życia.
+ROOM_WORKSHOP_DESC,Every machine you build costs 15% less sand until you die.,Każda budowana Maszyna kosztuje 15% mniej piasku do końca życia.
 ROOM_PAWNSHOP_NAME,FLESH PAWNSHOP,LOMBARD CIAŁA
 ROOM_PAWNSHOP_DESC,"Sell yourself piece by piece for time. Nothing grows back.","Sprzedawaj siebie kawałek po kawałku za czas. Nic nie odrasta."
 SACRIFICE_FINGER_NAME,FINGER,PALEC
@@ -467,15 +466,9 @@ UI_CAT_CRYSTAL,CRYSTAL,KRYSZTAŁ
 UI_CAT_HELPER,HELPER,POMOCNIK
 UI_CAT_YEARS,YEARS,LATA
 UI_THE_DEMON,THE DEMON,DEMON
-UI_COUNTER_HELP,"Click anything around the demon. He names the price, BUY pays it.","Kliknij cokolwiek wokół demona. On poda cenę, KUP ją płaci."
-UI_COUNTER_NOTE,ONYX AND OPAL ARE NEVER SOLD HERE. ONLY THE ALEMBIC MAKES THEM.,ONYKSU I OPALU TU NIE SPRZEDAJĄ. ROBI JE TYLKO ALEMBIK.
-UI_COUNTER_SAY_IDLE,Come closer. Everything around me is for sale.,Podejdź bliżej. Wszystko wokół mnie jest na sprzedaż.
-UI_COUNTER_SAY_BOUGHT,A pleasure. Truly.,Przyjemność po mojej stronie. Naprawdę.
-UI_COUNTER_SAY_POOR,Your pockets are lighter than your sins.,Twoje kieszenie są lżejsze niż twoje grzechy.
 UI_PAID_IN_BLOOD,PAID IN BLOOD,PŁATNE KRWIĄ
 UI_PAID_IN_SOULS,PAID IN SOULS,PŁATNE DUSZAMI
 UI_PAID_IN_YEARS,PAID IN YEARS,PŁATNE LATAMI
-UI_OFFER_FMT,OFFER {n} / {max},OFERTA {n} / {max}
 UI_RANSOM_NOW_FMT,NOW -{now}% · MAX -{max}%,TERAZ -{now}% · MAKS. -{max}%
 UI_USES_FMT,{n} / {max},{n} / {max}
 UI_USED_FMT,USED {n},UŻYTE {n}
@@ -548,82 +541,24 @@ MACHINE_COIL_OF_FATE_DESC,"Takes {n}: Souls {mult} for the living, Blood {mult} 
 MACHINE_COIL_OF_FATE_RULE,"Order decides: the first always dies, the second always lives, the third gets {p}% to live (with two, the second rolls).","Kolejność decyduje: pierwszy zawsze ginie, drugi zawsze żyje, trzeci ma {p}% na przeżycie (przy dwóch losuje drugi)."
 CHIP_SLOW_SAND,SLOW SAND,WOLNY PIASEK
 ACTION_DEBUG_BUY_SCHEMATICS,ALL SCHEMATICS (DEBUG),WSZYSTKIE SCHEMATY (DEBUG)
-ACTION_OPEN_DRAFTING,DRAFTING TABLE,STÓŁ KREŚLARSKI
 ACTION_OPEN_OFFER,SCHEMATIC OFFER,OFERTA SCHEMATU
-ACTION_PICK_OFFER,PICK,WEŹ
-ACTION_DECLINE_OFFER,REFUSE,ODMÓW
-ACTION_REROLL_OFFER,REROLL,LOSUJ PONOWNIE
 ACTION_SCHEMATICS_MARK_SEEN,SEEN,OBEJRZANE
 ACTION_OPEN_UPGRADE_TREE,THE MACHINE,MASZYNA
 ACTION_BUY_UPGRADE,INSTALL,ZAMONTUJ
 ACTION_CHOOSE_PERK_OPTION,CHOOSE,WYBIERZ
-OFFER_SAY_1,"I drew something for you. Pick one, no questions asked.","Narysowałem coś dla ciebie. Weź jeden, bez pytań."
-OFFER_SAY_2,Fresh ink. Take one before it dries.,"Świeży tusz. Weź jeden, zanim wyschnie."
-OFFER_SAY_3,Another drawing. I'm in a generous mood.,Kolejny rysunek. Mam hojny nastrój.
 SCHEM_GOAL_FAMILY_FMT,{family} VICTIMS {n}/{max},OFIARY – {family} {n}/{max}
 SCHEM_GOAL_LOOT_VERDICT_FMT,+ TROPHY {n}/{max},+ TROFEUM {n}/{max}
 SCHEM_GOAL_LOOT_PENANCE_FMT,+ SURVIVOR {n}/{max},+ OCALONY {n}/{max}
 SCHEM_GOAL_LOOT_TRIAL_FMT,+ TROPHY OR SURVIVOR {n}/{max},+ TROFEUM LUB OCALONY {n}/{max}
-TUT_FIRST_DRAFTING,Stół kreślarski. Schemat odblokowuje Maszynę na to życie – po śmierci rysunki wracają do mnie.,Stół kreślarski. Schemat odblokowuje Maszynę na to życie – po śmierci rysunki wracają do mnie.
-TUT_FIRST_DRAFTING_2,Lepsze schematy mają cel: przepuść dość ofiar przez Maszyny tej rodziny. Albo poczekaj na moją ofertę.,Lepsze schematy mają cel: przepuść dość ofiar przez Maszyny tej rodziny. Albo poczekaj na moją ofertę.
-TUT_FIRST_DRAFTING_3,"Cena: waluta rodziny, piasek, Złom, czasem kryształ. Wszystko wypisane.","Cena: waluta rodziny, piasek, Złom, czasem kryształ. Wszystko wypisane."
-TUT_FIRST_DRAFTING_4,Kupiony schemat to jeszcze nie Maszyna. Każdą sztukę stawiasz osobno w „BUILD”.,Kupiony schemat to jeszcze nie Maszyna. Każdą sztukę stawiasz osobno w „BUILD”.
-TUT_FIRST_GOAL_MET,Cel spełniony. Na Stole kreślarskim czeka nowy schemat – idź i kup.,Cel spełniony. Na Stole kreślarskim czeka nowy schemat – idź i kup.
-TUT_FIRST_SCHEMATIC_BOUGHT,Rysunek to nie Maszyna. Zbuduj ją w „BUILD” i zapłać jeszcze raz.,Rysunek to nie Maszyna. Zbuduj ją w „BUILD” i zapłać jeszcze raz.
-TUT_FIRST_OFFER,"Narysowałem coś dla ciebie. {n} schematy do wyboru, oferta trwa {ttl} s. Kliknij przycisk oferty, zanim zniknie.","Narysowałem coś dla ciebie. {n} schematy do wyboru, oferta trwa {ttl} s. Kliknij przycisk oferty, zanim zniknie."
 TUT_FIRST_SERIES,"Maszyna z Serią rusza, gdy włożysz kilka ofiar – pełna płaci więcej. Nie każ jej czekać za długo, bo ruszy sama.","Maszyna z Serią rusza, gdy włożysz kilka ofiar – pełna płaci więcej. Nie każ jej czekać za długo, bo ruszy sama."
 TUT_FIRST_TIER3,Ta duża. Tier III – najdroższy i najlepszy. Karm ją dobrze.,Ta duża. Tier III – najdroższy i najlepszy. Karm ją dobrze.
 TUT_FIRST_BACKFIRE,Słój czasem odgryza i zabiera ci piasek. Ryzyko masz wypisane w szczegółach Maszyny. Mówiłem.,Słój czasem odgryza i zabiera ci piasek. Ryzyko masz wypisane w szczegółach Maszyny. Mówiłem.
 UI_SLOTS_PL_FMT,{n} SLOTS,{n} GNIAZDA
-UI_DRAFT_TITLE,DRAFTING TABLE,STÓŁ KREŚLARSKI
-UI_DRAFT_SUB,Schematics · this life only,Schematy · tylko to życie
-UI_DRAFT_MACHINES_FMT,MACHINES {n} / {total},MASZYNY {n} / {total}
-UI_DRAFT_CUR_VERDICT,BLOOD,KREW
-UI_DRAFT_CUR_TRIAL,CHANCE,LOS
-UI_DRAFT_CUR_PENANCE,SOULS,DUSZE
-UI_DRAFT_TAB_FMT,{ready} READY · {met} GOAL MET!,{ready} DO KUPIENIA · {met} CEL SPEŁNIONY!
 UI_SCHEM_STARTING,STARTING,STARTOWA
-UI_SCHEM_BOUGHT,BOUGHT,KUPIONY
-UI_SCHEM_BOUGHT_OFFER,BOUGHT · OFFER,KUPIONY · OFERTA
-UI_SCHEM_LOCKED,LOCKED,ZAMKNIĘTY
-UI_SCHEM_GOAL_FMT,{fam} {n}/{need},{fam} {n}/{need}
-UI_SCHEM_BUY_FMT,BUY · {sand},KUP · {sand}
 UI_SCHEM_NOT_THIS_LIFE,NOT IN THIS LIFE,NIE W TYM ŻYCIU
 UI_SCHEM_TIER_FMT,TIER {t},POZIOM {t}
-UI_SCHEM_BUILDS,BUILDS,BUDUJE
-UI_SCHEM_LEGENDARY,LEGENDARY,LEGENDARNY
-UI_SCHEM_LEGENDARY_DESC,A drawing the demon keeps to himself. Not in this life.,"Rysunek, który demon trzyma dla siebie. Nie w tym życiu."
 UI_SCHEM_SERIES_FMT,SERIES {n},SERIA {n}
 UI_SCHEM_CRYSTAL_SLOT,CRYSTAL SLOT,SLOT KRYSZTAŁU
-UI_SCHEM_UNKNOWN_DESC,Unknown machine. Reach the goal to see the drawing.,"Nieznana Maszyna. Spełnij cel, żeby zobaczyć rysunek."
-UI_SCHEM_COST,SCHEMATIC COST,CENA SCHEMATU
-UI_SCHEM_PAID,PAID,ZAPŁACONO
-UI_SCHEM_ROW_BLOOD,Blood,Krew
-UI_SCHEM_ROW_SOULS,Souls,Dusze
-UI_SCHEM_ROW_SAND,Sand (paid at once),Piasek (płatny od razu)
-UI_SCHEM_ROW_SCRAP,Scrap,Złom
-UI_SCHEM_ROW_CRYSTAL,"Crystal, any (consumed)","Kryształ, dowolny (zużyty)"
-UI_SCHEM_CRYSTAL_PICK,SPEND WHICH CRYSTAL? Click to choose.,"KTÓRY KRYSZTAŁ WYDAĆ? Kliknij, by wybrać."
-UI_SCHEM_GOAL,GOAL,CEL
-UI_SCHEM_GOAL_MET,GOAL MET!,CEL SPEŁNIONY!
-UI_SCHEM_GOAL_WAIVED,The demon waived the goal.,Demon darował ci cel.
-UI_SCHEM_NOTE,A schematic only unlocks the machine – every build is paid in MACHINES.,Schemat tylko odblokowuje Maszynę – każdą budowę opłacasz w MASZYNACH.
-UI_SCHEM_BTN_STARTING,STARTING MACHINE,MASZYNA STARTOWA
-UI_SCHEM_BTN_BOUGHT,BOUGHT · BUILD IN MACHINES,KUPIONY · BUDUJ W MASZYNACH
-UI_SCHEM_BTN_LOCKED_FMT,NEEDS TIER {t} {fam},WYMAGA POZIOMU {t} {fam}
-UI_SCHEM_BTN_GOAL,COMPLETE THE GOAL,SPEŁNIJ CEL
-UI_OFFER_BTN,SCHEMATIC OFFER,OFERTA SCHEMATU
-UI_OFFER_BTN_SUB,CLICK TO SEE,KLIKNIJ I ZOBACZ
-UI_OFFER_TITLE,SCHEMATIC OFFER,OFERTA SCHEMATU
-UI_OFFER_SUB,PICK ONE · OR NONE,WEŹ JEDEN · ALBO ŻADEN
-UI_OFFER_LEFT_FMT,OFFER LEFT · {t},OFERTA · {t}
-UI_OFFER_NOTE,"The sand keeps falling while you look. Tier II is yours at once; tier III skips the goal, you still pay at the table.","Piasek spada, gdy patrzysz. Poziom II od razu twój; poziom III bez celu, płacisz przy Stole."
-UI_OFFER_FREE,FREE · YOURS NOW,GRATIS · TWÓJ
-UI_OFFER_FREE_SUB,NO GOAL · NO PRICE,BEZ CELU · BEZ CENY
-UI_OFFER_NO_GOAL,NO GOAL · PAY LATER,BEZ CELU · PŁACISZ PÓŹNIEJ
-UI_OFFER_PICK,PICK,WEŹ
-UI_OFFER_REFUSE,REFUSE,ODMÓW
-UI_OFFER_REROLL_FMT,REROLL · {n} YEARS,NOWE KARTY · {n} LATA
 UI_SERIES_WAIT_FMT,{n}/{size} · WAITING {t},{n}/{size} · CZEKA {t}
 UI_JAR_FMT,LIVE {p}% · DIE {d}% · BACKFIRE {b}%,PRZEŻYJE {p}% · GINIE {d}% · ODBICIE {b}%
 UI_JAR_ODDS_FMT,{p} / {d} / {b},{p} / {d} / {b}
@@ -1807,10 +1742,8 @@ UI_CREDITS_EMPTY,The list of credits is still being written.,Lista twórców jes
 UI_CREDITS_FONTS,FONTS,FONTY
 UI_KEY_CONFIRM,Confirm,Potwierdź
 HUD_J4_CAT_BUILD,BUILD,BUDOWA
-HUD_J4_CAT_SCHEMATICS,SCHEMATICS,SCHEMATY
 HUD_J4_CAT_PERK_TREE,PERK TREE,DRZEWO BLIZN
 HUD_J4_FREE_FMT,{n} FREE,WOLNE {n}
-HUD_J4_NEW_FMT,NEW · {name},NOWY · {name}
 HUD_J4_BOUGHT_FMT,{n}/{max} OWNED,{n}/{max} MASZ
 HUD_J4_TALK_FMT,TALK {t},ROZMOWA {t}
 HUD_J4_ASSIGN,ASSIGN,PRZYDZIEL
@@ -1839,16 +1772,7 @@ HUD_J4_UPKEEP_FMT,UPKEEP {t},UTRZYMANIE {t}
 HUD_J4_HELPERS_FMT,HIRED {n},NAJĘCI {n}
 HUD_J4_FINE_PRINT_FMT,DEAL {t},UMOWA {t}
 HUD_J4_ENV_FMT,{name} · NO. {n},{name} · NR {n}
-UI_SCHEM_SCHEMATIC,SCHEMATIC,SCHEMAT
-UI_SCHEM_BUILDS_ARROW,BUILDS >,BUDUJE >
 SCHEM_GOAL_FULL_FMT,Kill or spare {max} victims in {family} machines,Zabij lub ocal {max} ofiar w Maszynach: {family}
-UI_OFFER_SUB_V3,PICK ONE · TIER II IS YOURS AT ONCE · TIER III SKIPS THE GOAL. YOU PAY LATER,WEŹ JEDEN · POZIOM II OD RAZU TWÓJ · POZIOM III BEZ CELU. PŁACISZ PÓŹNIEJ
-UI_OFFER_LEFT,OFFER LEFT,OFERTA
-UI_OFFER_TAKE,CLICK TO TAKE,KLIKNIJ I WEŹ
-UI_OFFER_BURN,OR LET IT BURN WHEN THE SAND RUNS OUT,ALBO NIECH SPŁONIE Z KOŃCEM PIASKU
-UI_OFFER_PAY_LATER_FMT,PAY LATER · {sand},PŁACISZ PÓŹNIEJ · {sand}
-UI_OFFER_FREE_V3,FREE,ZA DARMO
-UI_OFFER_YOURS_NOW,YOURS NOW,OD RAZU TWÓJ
 UI_RARITY_1,COMMON,POSPOLITA
 UI_RARITY_2,UNCOMMON,NIEPOSPOLITA
 UI_RARITY_3,RARE,RZADKA
@@ -1924,17 +1848,13 @@ UI_BUILD_SOCKETS_FMT,CRYSTAL SOCKETS · {n},GNIAZDA KRYSZTAŁU · {n}
 UI_BUILD_SOCKET_HINT,Set a crystal on the floor once it stands. Dismantling breaks it.,Kryształ osadzisz na posadzce po budowie. Rozbiórka go niszczy.
 UI_BUILD_SCHEM_WORD,SCHEMATICS,SCHEMATY
 UI_BUILD_BUILT_FMT,· {n} BUILT,· ZBUDOWANE {n}
-UI_BUILD_TO_DRAFTING,DRAFTING TABLE ›,STÓŁ KREŚLARSKI ›
-UI_BUILD_TO_DRAFTING_TIP,Schematics unlock machines for this life. Buy them on the Drafting Table.,Schematy odblokowują Maszyny na to życie. Kupisz je na Stole kreślarskim.
-UI_BUILD_GET_SCHEM,GET SCHEMATIC ›,ZDOBĄDŹ SCHEMAT ›
-UI_BUILD_SCHEM_STATUS_FMT,NO SCHEMATIC · {st},BRAK SCHEMATU · {st}
 UI_NO_SCHEMATIC,NO SCHEMATIC,BRAK SCHEMATU
 UI_NO_SCHEMATIC_SHORT,LOCKED,ZAMKNIĘTE
 UI_SMITH_WHO,THE SMITH,KOWAL
 UI_SMITH_SAY_VERDICT,Give me iron and a reason. The maiden will close on her own.,Daj mi żelazo i powód. Dziewica zamknie się sama.
 UI_SMITH_SAY_TRIAL,The collar ticks whether they pray or not. I only oil it.,Obroża tyka czy się modlą czy nie. Ja ją tylko oliwię.
 UI_SMITH_SAY_PENANCE,Mercy is heavy work. Somebody has to build the chair.,Litość to ciężka robota. Ktoś musi zbić to krzesło.
-UI_SMITH_SAY_LOCKED,"No drawing, no hammer. Buy the schematic once on the Drafting Table – then I build it as often as you pay.","Bez rysunku nie ma młota. Kup schemat raz na Stole kreślarskim – potem zbuduję ją, ile razy zapłacisz."
+UI_SMITH_SAY_LOCKED,"No drawing, no hammer. Schematics drop only from the bonus on the reel machine – then I build it as often as you pay.","Bez rysunku nie ma młota. Schemat wypada tylko z bonusu na automacie – potem zbuduję ją, ile razy zapłacisz."
 UI_SMITH_SAY_NO_SLOTS,The floor is full. Tear something down or buy more room.,Posadzka pełna. Rozbierz coś albo kup miejsce.
 UI_SMITH_SAY_NO_SCRAP,I forge from scrap not from wishes. Bring more.,Kuję ze złomu nie z życzeń. Przynieś więcej.
 UI_SMITH_SAY_POOR,The demon wants his price before I lift a finger.,Demon chce swojej ceny zanim ruszę palcem.
@@ -2012,7 +1932,6 @@ UI_TRIBUTE_PAY_FMT,PAY · {n},ZAPŁAĆ · {n}
 UI_TRIBUTE_YEARS_FMT,+{n} YEARS,+{n} LAT
 UI_CAT_FLOOR,FLOOR,POSADZKA
 UI_CAT_SOULS,SOULS,DUSZE
-UI_COUNTER_LOCKED_HINT,UNLOCKED BY A COG OF THE MACHINE TREE,ODBLOKOWUJE ZĘBATKA DRZEWKA MASZYNY
 UI_TEMPER_LEVEL_FMT,TEMPER {n},HART {n}
 UI_TEMPER_TIP_FMT,TEMPERED · LEVEL {n},HARTOWANA · POZIOM {n}
 UI_TRIBUTE_BADGE,TRIBUTE IN,DANINA ZA

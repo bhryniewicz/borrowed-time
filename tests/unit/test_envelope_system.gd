@@ -221,7 +221,6 @@ func test_curse_never_kills() -> void:
 func test_fine_print_schedule_5_15_25() -> void:
 	# Bez Lat z czasu: przy 25% Progu nakladka Kajdan (pauza) zatrzymalaby Drobny Druk (test nie o Latach).
 	DB.balance.override("years.time_rates", [[0, 0.0]])
-	Run.schematics.next_offer_tick = 0
 	rec = Recorder.new(["fine_print_offered", "fine_print_expired"])
 	var times: Array = []
 	var guard := 0
@@ -234,19 +233,6 @@ func test_fine_print_schedule_5_15_25() -> void:
 	assert_eq(times, [300, 900, 1500], "5:00, 15:00, 25:00 od startu życia (D8g)")
 	GameAPI.advance(DB.balance.s_to_ticks(30.0))
 	assert_eq(rec.count("fine_print_expired"), 3, "niekliknięte przepada po 0:20")
-
-
-func test_schematic_offer_has_priority() -> void:
-	rec = Recorder.new(["fine_print_offered", "schematic_offer_shown"])
-	Run.schematics.next_offer_tick = DB.balance.s_to_ticks(300.0)
-	env.fp_next_tick = DB.balance.s_to_ticks(300.0)
-	Run.life_time_ticks = DB.balance.s_to_ticks(300.0) - 1
-	GameAPI.advance(1)
-	if rec.count("schematic_offer_shown") > 0:
-		assert_eq(rec.count("fine_print_offered"), 0, "w tej samej chwili – schemat pierwszy")
-		assert_false(env.fine_print_active())
-	GameAPI.advance(DB.balance.s_to_ticks(40.0))
-	assert_eq(rec.count("fine_print_offered"), 1, "Drobny Druk po zamknięciu oferty schematu")
 
 
 func test_fine_print_sign_both_refuse_none() -> void:

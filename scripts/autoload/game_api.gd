@@ -39,14 +39,13 @@ const KIND_CRYSTAL: StringName = &"crystal"
 const KIND_BACKROOM: StringName = &"backroom"
 const SCREEN_COUNTER: StringName = &"counter"
 const SCREEN_BACKROOM: StringName = &"backroom"
-## M5: Stol kreslarski i oferta schematu (bez pauzy – D237). Akcje kind schematic widza boty.
+## M5: ekran oferty demona (Drobny Druk; bez pauzy – D237). Akcja kind schematic: schematics_mark_seen.
 const KIND_SCHEMATIC: StringName = &"schematic"
-const SCREEN_DRAFTING: StringName = &"drafting"
 const SCREEN_OFFER: StringName = &"offer"
 const WHY_NOT_YET: StringName = &"not_yet"
 const WHY_NO_CHOICE: StringName = &"no_choice"
 const WHY_CHOSEN: StringName = &"chosen"
-## D237 (14.11.2026): czas leci zawsze – ekrany zycia (build, counter, drafting, offer, upgrade_tree, backroom,
+## D237 (14.11.2026): czas leci zawsze – ekrany zycia (build, counter, offer, upgrade_tree, backroom,
 ## pomieszczenia) NIE pauzuja piasku. Pauza tylko: menu, tutorial_modal, shackles, demon_scene, game_end, debug.
 const WHY_NO_BACKROOM: StringName = &"no_backroom"
 const WHY_NO_ROOM_SCREEN: StringName = &"no_room_screen"
@@ -573,37 +572,17 @@ func _m4_actions(out: Array[Dictionary]) -> void:
 			out.append(ai)
 
 
-## M5: Stol kreslarski (open_drafting – ekran bez pauzy, D237; bez zakupu – schematy z bonusu automatu, 21.12.2026),
-## oferta demona (open_offer – bez pauzy, D237; pick_offer per karta, decline_offer, reroll_offer).
-## pick_offer nie wymaga otwartego ekranu (boty go nie otwieraja).
+## Oferta demona na ekranie oferty (open_offer – bez pauzy, D237): od 21.12.2026 tylko Drobny Druk (Stol kreslarski
+## i oferta schematu usuniete – decyzja autora). schematics_mark_seen – zakladka Maszyn: nowe schematy z bonusu.
 func _schematic_actions(out: Array[Dictionary]) -> void:
-	var sch := Run.schematics
 	var open := Run.screen() != &""
-	out.append(_action(&"open_drafting", KIND_SCREEN, {}, {}, not open, WHY_SCREEN_OPEN if open else &"",
-		"ACTION_OPEN_DRAFTING"))
-	var has := sch.has_offer()
-	var why_offer: StringName = &"" if has else SchematicSystem.WHY_NO_OFFER
-	# M8: open_offer otwiera tez Drobny Druk (oferty sie nie nakladaja – jedna naraz).
 	var fp := Run.envelopes != null and Run.envelopes.fine_print_active()
-	var can_open := (has or fp) and not open
+	var can_open := fp and not open
 	var ao := _action(&"open_offer", KIND_SCREEN, {}, {}, can_open,
-		&"" if can_open else (why_offer if not (has or fp) else WHY_SCREEN_OPEN), "ACTION_OPEN_OFFER")
-	ao["preview"] = {"type": "fine_print" if fp else ("schematic" if has else "")}
+		&"" if can_open else (WHY_NO_OFFER if not fp else WHY_SCREEN_OPEN), "ACTION_OPEN_OFFER")
+	ao["preview"] = {"type": "fine_print" if fp else ""}
 	out.append(ao)
-	for card: Variant in sch.offer_cards():
-		var cd: Dictionary = card
-		var ap := _action(&"pick_offer", KIND_SCHEMATIC, {"schematic": cd["id"]},
-			{} if bool(cd["free"]) else cd["price"], true, &"", "ACTION_PICK_OFFER")
-		ap["preview"] = cd
-		out.append(ap)
-	out.append(_action(&"decline_offer", KIND_SCHEMATIC, {}, {}, has, why_offer, "ACTION_DECLINE_OFFER"))
-	# M9: reroll oferty za Lata (3 + 1 za uzycie; Krag VI ×1.25).
-	var cr := sch.can_reroll()
-	var ar := _action(&"reroll_offer", KIND_SCHEMATIC, {}, {"years": sch.reroll_price()}, bool(cr["ok"]), cr["why"],
-		"ACTION_REROLL_OFFER")
-	ar["preview"] = {"rerolls": sch.rerolls, "price": sch.reroll_price()}
-	out.append(ar)
-	out.append(sch.mark_seen_action())  # schematics_mark_seen {} (+ ids w decide) – zakladka Maszyn: nowe schematy
+	out.append(Run.schematics.mark_seen_action())  # schematics_mark_seen {} (+ ids w decide)
 
 
 ## M5, miedzy zyciami: wybor opcji perka (Remembered Drawing – rodzina, gdy efekt schematic_goal_met bez family).
@@ -768,20 +747,8 @@ func decide(action: Dictionary) -> Dictionary:
 				if not d.legendary:
 					Run.schematics.grant(d.id, SchematicSystem.SOURCE_DEBUG)
 			result = {"bought": Run.schematics.bought.size()}
-		&"open_drafting":  # params.schematic (opcjonalnie) – wezel do zaznaczenia; nieznany -> "" (screen_opened)
-			var sch := str(params.get("schematic", ""))
-			result = _open_screen(SCREEN_DRAFTING, "", {"schematic": sch if SchematicSystem.def_of(sch) != null else ""})
 		&"open_offer":
-			if Run.envelopes != null and Run.envelopes.fine_print_active():
-				result = Run.envelopes.open_fine_print()
-			else:
-				result = _open_screen(SCREEN_OFFER, "")
-		&"pick_offer":
-			result = Run.schematics.pick_offer(StringName(str(listed["params"]["schematic"])))
-			_close_offer_screen()
-		&"decline_offer":
-			Run.schematics.decline_offer()
-			_close_offer_screen()
+			result = Run.envelopes.open_fine_print()
 		&"schematics_mark_seen":
 			result = Run.schematics.mark_seen(params.get("ids", null))
 		&"choose_perk_option":
@@ -871,8 +838,6 @@ func decide(action: Dictionary) -> Dictionary:
 			result = end_life(&"game_won")
 		&"use_last_chance":
 			result = Run.counter.buy(&"last_chance", {})
-		&"reroll_offer":
-			result = Run.schematics.reroll_offer()
 		&"debug_add_years":
 			Run.years_sys.add_years(float(listed["params"]["n"]), &"debug")
 			result = {"years": Run.years}
@@ -1120,13 +1085,6 @@ func _carry_actions(out: Array[Dictionary]) -> void:
 		var chosen := String(Meta.carried_helper) == str(c)
 		out.append(_action(&"carry_helper", KIND_META, {"class": str(c)}, {}, not chosen,
 			WHY_CHOSEN if chosen else &"", "ACTION_CARRY_HELPER"))
-
-
-## Po wyborze/odmowie oferty: zamyka ekran oferty, gdy jest na wierzchu.
-func _close_offer_screen() -> void:
-	if Run.screen() == SCREEN_OFFER:
-		Run.screens.pop_back()
-		EventBus.emit(&"screen_closed", {"id": String(SCREEN_OFFER)})
 
 
 ## Otwiera ekran zycia (stos Run.screens) bez pauzy (D237) -> screen_opened {id, machine} + extra.

@@ -89,13 +89,11 @@ func test_priority_queue() -> void:
 	assert_true(Meta.tutorial_flags["FIRST_KEY"], "flaga przy pokazaniu")
 
 
-## 21.12.2026 (decyzja autora – demon nie mowi poza samouczkiem): oferta schematu / Drobnego Druku nie zajmuje
+## 21.12.2026 (decyzja autora – demon nie mowi poza samouczkiem): oferta Drobnego Druku nie zajmuje
 ## dymka, wiec nie opoznia niemodalnego kroku samouczka.
 func test_offer_does_not_block_tutorial() -> void:
 	_quiet_life()
-	Meta.tutorial_flags["FIRST_OFFER"] = true
 	Meta.tutorial_flags["FIRST_FINE_PRINT"] = true
-	Run.schematics.make_offer()
 	Run.envelopes.make_fine_print_offer()
 	assert_true(Run.demon.current.is_empty(), "oferta bez dymka")
 	EventBus.emit(&"key_gained", {"count": 1, "keys": 1, "source": "test"})

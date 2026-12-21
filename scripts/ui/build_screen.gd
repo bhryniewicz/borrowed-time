@@ -9,11 +9,9 @@
 # Dane: akcje `build_machine` z available_actions (cost, enabled, why_disabled, preview), definicje z DB (karty bez
 # schematu), `run.machines` (liczniki). D237: ekran nie pauzuje piasku – licznik `m:ss` odświeżany w `_process`;
 # ekran tylko pokazuje i woła decide. Nic nie liczy.
-# Schematy (17.12.2026, „po coś te schematy są”): linia rodziny eksponuje postęp `SCHEMATICS n/m` + odnośnik
-# `DRAFTING TABLE ›`; karta Maszyny bez schematu – stan schematu (`SchemBits.status_text` z `run.schematics.nodes[]`)
-# i `GET SCHEMATIC ›`; panel szczegółu – cena schematu i przycisk `GET SCHEMATIC ›`. Przejście: `decide(close_screen)`
-# → `decide(open_drafting {schematic})` (open_drafting wymaga pustego stosu ekranów); węzeł Maszyny zaznaczony na Stole
-# z `screen_opened.schematic`.
+# Schematy (17.12.2026; 21.12.2026 – Stół kreślarski wyrzucony, schematów się nie kupuje): linia rodziny eksponuje
+# postęp `SCHEMATICS n/m`; karta Maszyny bez schematu – `NO SCHEMATIC`, panel szczegółu – zdanie „schemat wypada
+# tylko z bonusu na automacie” (UI_MACHINES_SCHEM_FROM_BONUS) i zablokowany przycisk `LOCKED`.
 class_name BuildScreen
 extends Control
 
@@ -356,42 +354,17 @@ func _fill_line(defs: Array) -> void:
 	for d: MachineDef in defs:
 		if _acts.has(d.id):
 			have += 1
-	# postęp schematów wyeksponowany: plakietka `SCHEMATICS n/m` (liczba 24 px), obok `· n BUILT` i odnośnik do Stołu
+	# postęp schematów wyeksponowany: plakietka `SCHEMATICS n/m` (liczba 24 px), obok `· n BUILT`
 	var sb := SchemBits.box(Pal.VOID, 2, Vector4(10, 0, 10, 0), Pal.BONE_SHADE)
 	var sr := UiBits.hbox(10)
 	sr.add_child(UiBits.label(tr("UI_BUILD_SCHEM_WORD"), &"LabelLabel", Pal.FLESH))
 	sr.add_child(UiBits.label("%d/%d" % [have, defs.size()], &"LabelTitle", Pal.BONE))
 	sb.add_child(sr)
-	sb.tooltip_text = tr("UI_BUILD_TO_DRAFTING_TIP")
+	sb.tooltip_text = tr("UI_MACHINES_SCHEM_FROM_BONUS")
 	sb.mouse_filter = Control.MOUSE_FILTER_PASS
 	_line.add_child(sb)
 	_line.add_child(UiBits.label(tr("UI_BUILD_BUILT_FMT").format({"n": _fam_built(_family)}), &"LabelLabel",
 		Pal.FLESH))
-	_line.add_child(_link(tr("UI_BUILD_TO_DRAFTING"), {}))
-
-
-## Odnośnik do Stołu kreślarskiego (plakietka `void`, ramka `bone-shade`, tekst `bone`); `n` – węzeł do zaznaczenia.
-func _link(text: String, n: Dictionary) -> PanelContainer:
-	var c := SchemBits.box(Pal.VOID, 2, Vector4(10, 2, 10, 2), Pal.BONE_SHADE)
-	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	c.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	c.add_child(UiBits.label(text, &"LabelLabel", Pal.BONE))
-	c.tooltip_text = tr("UI_BUILD_TO_DRAFTING_TIP")
-	RoomBits.clickable(c, _go_schematic.bind(n))
-	return c
-
-
-## Węzeł schematu da się zdobyć na Stole (jest, niekupiony, nie legendarny).
-func _can_get(n: Dictionary) -> bool:
-	var st := str(n.get("state", ""))
-	return not n.is_empty() and st != "bought" and st != "legendary_locked" and not bool(n.get("legendary", false))
-
-
-## Warsztat → Stół kreślarski: zamknięcie Warsztatu i otwarcie Stołu akcjami gry (open_drafting wymaga pustego stosu).
-func _go_schematic(n: Dictionary) -> void:
-	var r := GameAPI.decide({"id": "close_screen", "params": {}})
-	if bool(r.get("ok", false)):
-		GameAPI.decide({"id": "open_drafting", "params": {"schematic": str(n.get("id", ""))}})
 
 
 # --- karty Maszyn -------------------------------------------------------------------------------------------------
@@ -452,13 +425,12 @@ func _card(d: MachineDef) -> Control:
 	sp2.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sp2.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(sp2)
-	if locked:  # bez schematu: stan schematu ze Stołu + odnośnik `GET SCHEMATIC ›`
-		var n: Dictionary = _schem.get(d.id, {})
-		var st := tr("UI_NO_SCHEMATIC") if n.is_empty() \
-			else tr("UI_BUILD_SCHEM_STATUS_FMT").format({"st": SchemBits.status_text(n)})
-		col.add_child(UiBits.label(st, &"LabelLabel", Pal.FLESH))
-		if _can_get(n):
-			col.add_child(_link(tr("UI_BUILD_GET_SCHEM"), n))
+	if locked:  # bez schematu: stan schematu (schematów się nie kupuje – wypadają z bonusu automatu)
+		var st := SchemBits.status_text(_schem.get(d.id, {}))
+		var sl := UiBits.label(st, &"LabelLabel", Pal.FLESH)
+		sl.tooltip_text = tr("UI_MACHINES_SCHEM_FROM_BONUS")
+		sl.mouse_filter = Control.MOUSE_FILTER_PASS
+		col.add_child(sl)
 	else:
 		col.add_child(_cost_chips(a))
 	row.add_child(col)
@@ -554,7 +526,7 @@ func _fill_detail(d: MachineDef) -> void:
 		sock.add_child(UiBits.label(tr("UI_BUILD_SOCKETS_FMT").format({"n": d.crystal_slots}), &"LabelLabel", Pal.FLESH))
 		sock.add_child(_rhombs(d.crystal_slots, a.is_empty()))
 		col.add_child(sock)
-		if not a.is_empty():  # bez schematu miejsce na cenę schematu i `GET SCHEMATIC ›` (po co schemat – mówi Kowal)
+		if not a.is_empty():  # bez schematu miejsce na zdanie, skąd schemat (bonus automatu)
 			var hint := UiBits.label(tr("UI_BUILD_SOCKET_HINT"), &"LabelLabel", Pal.FLESH_DARK)
 			hint.autowrap_mode = TextServer.AUTOWRAP_WORD
 			hint.custom_minimum_size = Vector2(DETAIL.size.x - 40, 0)
@@ -611,35 +583,30 @@ func _buy_row(a: Dictionary, n: Dictionary = {}) -> Control:
 	return row
 
 
-## Maszyna bez schematu: `SCHEMATIC COST` (cena węzła – liczby ze snapshotu, F9; poza tierem I – stan: cel / zamknięty)
-## i `GET SCHEMATIC ›` → Stół kreślarski z zaznaczonym węzłem.
+## Maszyna bez schematu: stan schematu i zdanie „schemat wypada tylko z bonusu na automacie” + zablokowany
+## przycisk `LOCKED` (bez przejścia – schematów się nie kupuje, 21.12.2026).
 func _schem_row(n: Dictionary) -> Control:
 	var out := UiBits.vbox(10)
 	var box := SchemBits.box(Pal.VOID, 3, Vector4(10, 6, 10, 6), Pal.INK)
-	var bc := UiBits.hbox(12)
-	bc.alignment = BoxContainer.ALIGNMENT_BEGIN
-	var avail := str(n.get("state", "")) == "available"
-	bc.add_child(UiBits.label(tr("UI_SCHEM_COST" if avail else "UI_SCHEM_SCHEMATIC"), &"LabelLabel", Pal.FLESH))
-	if avail:
-		var price: Dictionary = (n.get("price", {}) as Dictionary).duplicate()
-		price["crystal_any"] = int(price.get("crystals", 0))
-		var chips := _cost_chips({"cost": price, "why_disabled": str(n.get("why", ""))})
-		if chips.get_child_count() == 0:
-			chips.add_child(SchemBits.text_chip(tr("UI_PRICE_FREE"), Pal.PANEL, null))
-		bc.add_child(chips)
-	else:
-		bc.add_child(UiBits.label(tr("UI_NO_SCHEMATIC") if n.is_empty() else SchemBits.status_text(n), &"LabelLabel",
-			Pal.BONE_SHADE))
+	var bc := UiBits.vbox(6)
+	var head := UiBits.hbox(12)
+	head.alignment = BoxContainer.ALIGNMENT_BEGIN
+	head.add_child(UiBits.label(tr("UI_MACHINES_SCHEMATIC"), &"LabelLabel", Pal.FLESH))
+	head.add_child(UiBits.label(SchemBits.status_text(n), &"LabelLabel", Pal.BONE_SHADE))
+	bc.add_child(head)
+	var hint := UiBits.label(tr("UI_MACHINES_SCHEM_FROM_BONUS"), &"LabelLabel", Pal.FLESH_DARK)
+	hint.name = "FromBonus"
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD
+	hint.custom_minimum_size = Vector2(DETAIL.size.x - 60, 0)
+	bc.add_child(hint)
 	box.add_child(bc)
 	out.add_child(box)
 	TutorialHint.tag(box, "build_cost")  # samouczek modalny (D250)
-	var ok := _can_get(n)
-	var b := PlaqueButton.make(tr("UI_BUILD_GET_SCHEM") if ok else tr("UI_NO_SCHEMATIC_SHORT"), Vector2(0, 64), ok)
+	var b := PlaqueButton.make(tr("UI_NO_SCHEMATIC_SHORT"), Vector2(0, 64), false)
 	TutorialHint.tag(b, "build_confirm")
 	b.focus_mode = Control.FOCUS_NONE
-	b.disabled = not ok
-	b.tooltip_text = tr("UI_BUILD_TO_DRAFTING_TIP")
-	b.pressed.connect(_go_schematic.bind(n))
+	b.disabled = true
+	b.tooltip_text = tr("UI_MACHINES_SCHEM_FROM_BONUS")
 	out.add_child(b)
 	return out
 

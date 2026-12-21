@@ -1,8 +1,6 @@
 # Zrzuty kontrolne walut 15.11 (Grafik, Q-317; D255–D258): prawdziwa gra (main.tscn), stan przez GameAPI. Stany:
 #   tree_blood   – drzewko Maszyny: węzeł za Krew (chipy kropli, ramka `blood`), wybrany dostępny; legenda walut (D269)
 #   tree_souls   – drzewko: SPRING, wybrany NOTABLE PRASA (`spring_so_3`, Krew + dopłata piasku – chip klepsydry)
-#   counter      – Lada: nowe pozycje Fiolka Godziny, Godzina na Kredyt (dział Krwi), Knot Duszy (dział Dusz)
-#   counter_debt – Lada po Kredycie: wybrany Kredyt zablokowany (`debt_active`)
 #   tribute      – Piwnica: żądanie Daniny po Kredycie – PAY i PAY ×2 (Nadpłata) w dymku, plakietka z długiem
 # Użycie: godot --path . --resolution 1920x1080 res://tests/scenes/z01_capture.tscn -- --probe=z317 --state=tree_blood
 #   --out=<plik>.png [--wait=1.5] [--locale=pl]
@@ -47,16 +45,6 @@ func _setup() -> void:
 			var scr := _find_script(get_tree().root, "res://scripts/ui/upgrade_tree_screen.gd")
 			if scr != null:
 				scr.call(&"_select", sel)
-		"counter", "counter_debt":
-			Run.earn(&"blood", 260, &"probe")
-			Run.earn(&"souls", 40, &"probe")
-			if _state == "counter_debt":
-				_d("buy_counter", {"item": "credit_hour"})
-			_d("open_counter")
-			await _frames(3)
-			var c := get_tree().root.find_child("CounterScreen", true, false)
-			if c != null:
-				c.call(&"_select", &"hour_vial" if _state == "counter" else &"credit_hour")
 		"tribute":
 			_d("buy_counter", {"item": "credit_hour"})
 			var t: Dictionary = Run.snapshot().get("tribute", {})

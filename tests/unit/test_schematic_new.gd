@@ -59,7 +59,7 @@ func test_start_machine_not_new() -> void:
 func test_grant_makes_new_and_counts() -> void:
 	var ids := _ids(2)
 	var rec: RefCounted = Recorder.new([&"schematic_bought"])
-	_sch().grant(ids[0], SchematicSystem.SOURCE_OFFER)
+	_sch().grant(ids[0], &"reels")
 	_sch().grant(ids[1], &"reel_win")
 	var evs: Array = rec.call(&"of", "schematic_bought")
 	rec.call(&"stop")

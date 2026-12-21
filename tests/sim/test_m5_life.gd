@@ -1,6 +1,6 @@
 extends GutTest
-# M5 headless (§12): bot krwawy na koncie srednim dochodzi do tier II, bot buduje tier III majac schemat i srodki
-# (make_room), oferta deterministyczna, ten sam seed = ten sam dziennik.
+# M5 headless (§12): bot krwawy – tier II tylko z bonusu automatu, bot buduje tier III majac schemat i srodki
+# (make_room), ten sam seed = ten sam dziennik (oferty schematu nie ma od 21.12.2026).
 
 const TMP := preload("res://tests/tmp_paths.gd")
 
@@ -45,13 +45,22 @@ func _medium_account() -> void:
 	DB.balance.override("hourglass.start_sand", 600)
 
 
-func test_bloody_bot_reaches_tier2() -> void:
+## 21.12.2026: tier II+ tylko z bonusu automatu (zrodlo reels) – bot nie ma innej drogi (Stol, oferta usuniete).
+func test_bloody_bot_tier2_only_from_reels() -> void:
 	_medium_account()
-	var bot: BotBase = BLOODY.new(5)
-	_play(bot, 5, 600.0)
-	var s := GameAPI.last_summary
-	assert_gt(float(s["tier2_first_at_s"]), 0.0, "tier II w <= 10 min: %s" % s["schematics_bought_at_s"])
-	assert_lte(float(s["tier2_first_at_s"]), 600.0)
+	var got: Array = []
+	var cb := func(p: Dictionary) -> void: got.append(p)
+	EventBus.schematic_bought.connect(cb)
+	_play(BLOODY.new(5), 5, 600.0)
+	EventBus.schematic_bought.disconnect(cb)
+	var t1 := 0
+	for p: Dictionary in got:
+		if int(p["tier"]) == 1:
+			t1 += 1
+			assert_eq(p["source"], "start")
+		else:
+			assert_eq(p["source"], ReelSystem.SOURCE_WIN, "tier %d tylko z bonusu" % int(p["tier"]))
+	assert_gt(t1, 1, "wszystkie tier I na start")
 
 
 func test_bot_builds_tier3_with_resources() -> void:
@@ -73,7 +82,7 @@ func test_bot_builds_tier3_with_resources() -> void:
 	assert_true(defs.has("great_wheel"), "tier III na posadzce: %s" % [defs])
 
 
-func test_offer_deterministic_jsonl() -> void:
+func test_same_seed_same_jsonl() -> void:
 	_medium_account()
 	EventBus.enable_log(log_a)
 	_play(BLOODY.new(7), 7, 330.0)
@@ -87,4 +96,4 @@ func test_offer_deterministic_jsonl() -> void:
 	var b := FileAccess.get_file_as_string(log_b)
 	TMP.remove([log_a, log_b])
 	assert_eq(a, b)
-	assert_true(a.contains("schematic_offer_shown"), "oferta o 5:00")
+	assert_false(a.contains("schematic_offer_shown"), "oferty schematu nie ma (21.12.2026)")

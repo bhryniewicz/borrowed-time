@@ -6,7 +6,7 @@
 extends Node
 
 ## Powody pauzy (mechaniki/01 §2.2 + debug). Nieznany powod = ostrzezenie, ale pauza dziala.
-## D237 (14.11.2026): czas leci zawsze – ekrany decyzji (build, counter, drafting, offer, upgrade_tree, envelope)
+## D237 (14.11.2026): czas leci zawsze – ekrany decyzji (build, counter, offer, upgrade_tree, envelope)
 ## nie pauzuja; zostaja nakladki Lat, menu, modal samouczka i debug.
 const PAUSE_REASONS: Array[StringName] = [
 	&"shackles", &"demon_scene", &"game_end", &"menu", &"tutorial_modal", &"debug", &"reels_bonus",

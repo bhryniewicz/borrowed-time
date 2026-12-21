@@ -6,8 +6,8 @@
 # pelna Reka – wybor do spalenia; Drobny Druk: oferta demona 5:00 i co 10:00 czasu zycia, 0:20, SIGN / REFUSE.
 # Losowanie wylacznie strumieniem Rng envelopes. Zawartosc i szanse NIE trafiaja do snapshotu przed odslonieciem
 # (E2, D106) – sa w dzienniku (envelope_torn) dla Analityka. Liczby: balance.json → envelopes, cards; definicje
-# data/envelopes/, data/fate_cards/. Kolejnosc ticku: Counter -> Envelope -> Schematic (oferta schematu ma
-# pierwszenstwo w tej samej chwili – DD czeka fine_print_conflict_delay_s).
+# data/envelopes/, data/fate_cards/. Kolejnosc ticku: Counter -> Envelope -> Schematic (oferty schematu nie ma
+# od 21.12.2026 – Drobny Druk nie czeka na nic).
 # Specyfikacja: docs/mechaniki/10_koperty_i_karty.md, API.md §2–4. Instancja: Run.envelopes.
 class_name EnvelopeSystem
 extends RefCounted
@@ -107,10 +107,6 @@ func tick(_ticks: int = 1) -> void:
 		return
 	if effects.has_flag(&"envelopes_disabled"):
 		_fp_schedule_next()
-		return
-	if Run.schematics != null and Run.schematics.offer_busy_or_due(0):
-		fp_next_tick = now + maxi(1, DB.balance.s_to_ticks(
-			float(DB.balance.get_value("envelopes.fine_print_conflict_delay_s", 0.0))))
 		return
 	_fp_schedule_next()
 	make_fine_print_offer()

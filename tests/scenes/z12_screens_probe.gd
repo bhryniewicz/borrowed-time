@@ -1,6 +1,6 @@
 # Zrzuty kontrolne fali 3 Piwnicy (Grafik, przegląd 13.11 – Z08-UI, Z11-UI, Z12): prawdziwa gra (main.tscn), stan
 # przez GameAPI. Stany: `select` (klik Maszyny – obrys i strzałki nad pasującymi ofiarami), `detail` (podwójny klik –
-# panel szczegółów na środku), `counter` (Lada: WYKUJ PIERŚCIEŃ wybrany, SITO na półce Dusz), `forge` (wbicie
+# panel szczegółów na środku), `forge` (wbicie
 # pierścienia – zrzut w trakcie efektu, `--wait=0.1`), `tip` (tooltip Zsypu tylko z poziomami). Bez zapisu.
 # Użycie: godot --path . --resolution 1920x1080 res://tests/scenes/z01_capture.tscn -- --probe=z12 --state=detail
 #   --out=<plik>.png
@@ -38,12 +38,6 @@ func _setup() -> void:
 			cellar.call(&"_on_machine_pressed", mid)
 		"detail":
 			cellar.call(&"_open_detail", mid)
-		"counter":
-			_decide(&"open_counter")
-			await get_tree().process_frame
-			var c := get_tree().root.find_child("CounterScreen", true, false)
-			if c != null:
-				c.call(&"_select", &"crowd")
 		"forge":
 			_decide(&"buy_counter", {"item": "crowd"})
 		"tip":

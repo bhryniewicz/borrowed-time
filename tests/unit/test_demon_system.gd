@@ -89,20 +89,7 @@ func test_game_events_do_not_speak() -> void:
 	assert_eq(rec.count("demon_speech"), 0)
 
 
-## 21.12.2026: oferta schematu / Drobnego Druku bez dymka; stan oferty (run.demon.offer) z systemow – przyciski ofert.
-func test_offers_without_speech() -> void:
-	var offers := Recorder.new(["demon_offer_shown", "demon_offer_expired"])
-	Run.schematics.make_offer()
-	assert_true(demon.current.is_empty(), "bez dymka")
-	assert_eq(rec.count("demon_speech"), 0)
-	var o: Dictionary = Run.snapshot()["demon"]["offer"]
-	assert_eq(o["type"], "schematic")
-	assert_almost_eq(float(o["ttl_s"]), float(DB.balance.get_value("schematics.offer_ttl_s")), 0.001)
-	assert_eq(offers.of("demon_offer_shown")[0]["type"], "schematic")
-	assert_true(GameAPI.decide({"id": "open_offer"})["ok"], "przycisk oferty dziala")
-	offers.stop()
-
-
+## 21.12.2026: Drobny Druk bez dymka; stan oferty (run.demon.offer) z EnvelopeSystem (oferty schematu nie ma).
 func test_fine_print_offer_state() -> void:
 	var offers := Recorder.new(["demon_offer_shown", "demon_offer_expired"])
 	Run.envelopes.make_fine_print_offer()

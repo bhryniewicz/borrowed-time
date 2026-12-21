@@ -197,8 +197,8 @@ func test_character_json_texts() -> void:
 	assert_eq(b["start_machine"], "sand_cage")
 
 
-# Q-211 (M11 §7 p. 3, S1): schemat kupiony na start = Maszyna startowa postaci, zrodlo start; rodzina domyslna
-# perkow z wyborem (perk_family_choice) = rodzina tej Maszyny.
+# Q-211 (M11 §7 p. 3, S1): Maszyna startowa postaci ma schemat od startu (zrodlo start; od 21.12.2026 razem ze
+# wszystkimi tier I); rodzina domyslna perkow z wyborem (perk_family_choice) = rodzina tej Maszyny.
 func test_start_schematic_follows_character() -> void:
 	for d: CharacterDef in CharacterSystem.all_defs():
 		GameAPI.end_life(&"test")
@@ -206,22 +206,22 @@ func test_start_schematic_follows_character() -> void:
 		_start(d.id)
 		var start := CharacterSystem.start_machine(d.id)
 		assert_eq(start, d.start_machine, "%s: start_machine z CharacterDef" % d.id)
-		assert_eq(Run.schematics.bought, [start] as Array[StringName], "%s: bought == [start_machine]" % d.id)
+		assert_true(Run.schematics.bought.has(start), "%s: schemat Maszyny startowej" % d.id)
 		assert_eq(str(Run.schematics.bought_source.get(start, "")), "start", "%s: zrodlo start" % d.id)
 		assert_eq(Run.schematics.state(start), SchematicSystem.STATE_BOUGHT)
 		var fam := (DB.machine(start) as MachineDef).family
 		assert_eq(SchematicSystem.perk_family_choice(&"no_such_perk"), StringName(fam), "%s: rodzina domyslna" % d.id)
 
 
+## 21.12.2026 (decyzja autora): kazda postac ma od startu schematy wszystkich Maszyn tier I.
 func test_butcher_and_penitent_start_schematics() -> void:
 	GameAPI.allow_locked = true
-	_start(&"butcher")
-	assert_eq(Run.schematics.bought, [&"sand_cage"] as Array[StringName])
-	assert_false(Run.schematics.is_bought(&"key_chest"))
-	GameAPI.end_life(&"test")
-	_start(&"penitent")
-	assert_eq(Run.schematics.bought, [&"glass_walk"] as Array[StringName])
-	assert_false(Run.schematics.is_bought(&"key_chest"))
+	for c: StringName in [&"butcher", &"penitent"]:
+		GameAPI.end_life(&"test")
+		_start(c)
+		for id: StringName in [&"sand_cage", &"glass_walk", &"key_chest"]:
+			assert_true(Run.schematics.is_bought(id), "%s: %s" % [c, id])
+		assert_false(Run.schematics.is_bought(&"iron_maiden"))
 
 
 func test_node_json_start_flag() -> void:

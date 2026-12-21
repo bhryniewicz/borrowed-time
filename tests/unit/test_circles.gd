@@ -52,16 +52,6 @@ func test_circle2_pcts() -> void:
 	assert_eq(ys.overlay(), YearsSystem.OVERLAY_PICK)
 
 
-# D237: Stol nie pauzuje na zadnym Kregu (pole drafting_no_pause bez efektu).
-func test_drafting_no_pause_any_circle() -> void:
-	for c: int in [1, 3]:
-		_life(c)
-		GameAPI.decide({"id": "open_drafting"})
-		assert_false(Hourglass.is_paused(), "Krag %d – Stol bez pauzy (D237)" % c)
-		GameAPI.decide({"id": "close_screen"})
-		GameAPI.end_life(&"test")
-
-
 func test_circle5_two_choices() -> void:
 	var ys := _life(5)
 	ys.add_years(ys.stage_years(0), &"test")

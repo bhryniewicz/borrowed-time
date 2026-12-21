@@ -55,6 +55,10 @@ func test_every_enabled_action_succeeds() -> void:
 	for a in GameAPI.available_actions():
 		if not a["enabled"]:
 			continue
+		# Swiezy stan jak w before_each (Meta.reset: kwestia samouczka INTRO raz na gre – po 21.12.2026 demon nie
+		# mowi nic innego na starcie, wiec bez resetu dismiss_speech nie mialby dymka).
+		GameAPI.end_life(&"test")
+		Meta.reset()
 		GameAPI.start_life({"seed": 7})
 		var r := GameAPI.decide({"id": a["id"], "params": a["params"]})
 		assert_true(r["ok"], "akcja %s z enabled=true wykonuje sie" % a["id"])

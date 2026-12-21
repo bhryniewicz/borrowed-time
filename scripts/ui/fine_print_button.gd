@@ -1,13 +1,13 @@
 # Przycisk oferty Drobnego Druku na dolnym pasku (komponent FinePrintOffer – `.bt-fpo`; Piwnica v4 §5: (1094, 958);
 # ekran Koperty – pod dymkiem demona): ikona `env_fine_print_small` ×2, `FINE PRINT`, `THE DEMON OFFERS · CLICK TO
-# READ`, pasek pozostałego czasu (`flesh`) i `0:14`. D106: nic o zawartości. Klik → `decide(open_offer)` (ta sama
-# akcja co oferta schematu – DemonSystem wie, która oferta stoi). Oferta schematu i Drobny Druk nie nakładają się
-# (kamień M8 AC). `live = true` (dolny pasek Piwnicy): przycisk sam czyta `run.demon.offer` co 1/4 s – widoczny,
+# READ`, pasek pozostałego czasu (`flesh`) i `0:14`. D106: nic o zawartości. Klik → `decide(open_offer)`
+# (DemonSystem wie, która oferta stoi; oferta schematu wyrzucona z gry 21.12.2026). `live = true` (dolny pasek
+# Piwnicy): przycisk sam czyta `run.demon.offer` co 1/4 s – widoczny,
 # gdy oferta to `fine_print` i żaden ekran nie jest otwarty; `left_s`/`ttl_s` z danych demona. Nic nie liczy.
 class_name FinePrintButton
 extends PanelContainer
 
-const AT := Vector2(1050, -4)  # w BottomBar – to samo miejsce co OfferButton
+const AT := Vector2(1050, -4)  # w BottomBar
 const BAR := Vector2(200, 8)
 const REFRESH_S := 0.25
 

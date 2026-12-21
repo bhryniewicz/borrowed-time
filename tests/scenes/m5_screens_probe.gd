@@ -1,15 +1,15 @@
-# Zrzuty kontrolne M5 (Grafik): Stół kreślarski w różnych stanach, oferta schematu 1 z 3, Budowa tier II/III, Seria
-# na posadzce, dymek Słoja, Lada/Kaplica/żetony bez surowych `{…}` – w prawdziwej grze (main.tscn). Stan przez
+# Zrzuty kontrolne M5 (Grafik): Budowa tier II/III, Seria na posadzce, dymek Słoja, Lombard/żetony bez surowych
+# `{…}` – w prawdziwej grze (main.tscn). 21.12.2026: Stół kreślarski, oferta schematu i Lada usunięte z gry. Stan przez
 # GameAPI (start_life, decide, debug); postęp celów, waluty i Złom wpisane tylko w tej scenie (fixture jak Run.earn).
 # Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/m5_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
-#   --quit-after 8 -- --state=drafting|drafting_t3|drafting_fresh|offer|offer_button|build|build_t3|series|jar|
-#   counter|pawnshop|chips|tab [--locale=pl] [--character=<id>]
+#   --quit-after 8 -- --state=build|build_t3|series|jar|
+#   pawnshop|chips|tab [--locale=pl] [--character=<id>]
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
 
-var _state := "drafting"
+var _state := "build"
 var _character := ""  # M11 (Q-211): --character=<id> – Maszyna startowa postaci (STARTING)
 
 
@@ -24,6 +24,7 @@ func _ready() -> void:
 	Save.enabled = false
 	Meta.tutorial_flags = {}
 	Settings.persist = false  # Q-266: sonda/test nie zapisuje pliku gracza
+	Settings.tutorial_skip = true  # samouczek modalny nie zasłania ekranu sondy
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 
@@ -43,31 +44,6 @@ func _setup() -> void:
 	_decide(&"debug_add_crystals")
 	await _frames(2)
 	match _state:
-		"drafting", "drafting_t3":
-			Run.schematics.progress[&"verdict"] = {"victims": 34, "loot": 0}
-			Run.schematics.progress[&"trial"] = {"victims": 18, "loot": 1}
-			Run.schematics.grant(&"sand_cage", &"debug")
-			Run.schematics.grant(&"iron_maiden", &"debug")
-			Run.schematics.grant(&"clock_collar", &"offer")
-			Run.schematics.goal_override[&"clock_collar"] = &"offer"
-			if _state == "drafting_t3":
-				Run.schematics.progress[&"verdict"] = {"victims": 61, "loot": 1}
-			_decide(&"open_drafting")
-			await _frames(2)
-			var d := _find(get_tree().root, "DraftingScreen")
-			if d != null:
-				d.call(&"_select", "great_wheel" if _state == "drafting_t3" else "acid_vat")
-		"drafting_fresh":
-			_decide(&"open_drafting")
-		"offer", "offer_button":
-			Run.schematics.grant(&"sand_cage", &"debug")
-			Run.schematics.grant(&"glass_walk", &"debug")
-			Run.schematics.grant(&"iron_maiden", &"debug")
-			Run.schematics.progress[&"penance"] = {"victims": 30, "loot": 0}
-			Run.schematics.make_offer()
-			await _frames(2)
-			if _state == "offer":
-				_decide(&"open_offer")
 		"build", "build_t3":
 			_decide(&"debug_buy_schematics")
 			_decide(&"open_build")
@@ -96,12 +72,6 @@ func _setup() -> void:
 						cellar.call(&"_open_popup", int(m["id"]))
 						var v: MachineView = cellar.get(&"_floor").view(int(m["id"]))
 						v.show_backfire(15.0)
-		"counter":
-			_decide(&"open_counter")
-			await _frames(2)
-			var c := _find(get_tree().root, "CounterScreen")
-			if c != null:
-				c.call(&"_select", &"discount")
 		"pawnshop":
 			_decide(&"open_backroom")
 			_decide(&"open_room", {"room": "pawnshop"})  # D249: Lombard Ciała od startu

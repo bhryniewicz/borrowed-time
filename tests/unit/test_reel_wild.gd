@@ -1,5 +1,6 @@
 extends GutTest
-# Wild na automacie 3×3 (ReelWild, reels.wild; zyczenie autora 20.12.2026).
+# Wild na automacie 3×3 (ReelWild, reels.wild; zyczenie autora 20.12.2026). Od 21.12.2026 wild domyslnie wylaczony
+# (flaga reel_wild_enabled, baza reels.wild.enabled = 0) – testy regul wlaczaja go nadpisaniem w before_each.
 
 
 func before_each() -> void:
@@ -8,6 +9,7 @@ func before_each() -> void:
 	GameAPI.sim_mode = true
 	Meta.reset()
 	TutorialSystem.mark_all_seen()
+	DB.balance.override("reels.wild.enabled", 1)
 	GameAPI.start_life({"seed": 100})
 	Run.sand_ticks = DB.balance.s_to_ticks(100000.0)
 	DB.balance.override("reels.bonus.spins", 0)
@@ -175,3 +177,46 @@ func test_wild_frequency_matches_weight() -> void:
 		tot += float(x)
 	var p := float(ws[ReelSystem.symbol_ids().find("wild")]) / tot
 	assert_almost_eq(w / float(n), p, 0.004)
+
+
+## Decyzja autora 21.12.2026: wild nie jest dostepny od poczatku – bez flagi waga 0, nie wypada na bebnach.
+func test_wild_off_by_default() -> void:
+	GameAPI.end_life(&"test")
+	DB.reset_overrides()
+	assert_eq(float(DB.balance.get_value("reels.wild.enabled", -1)), 0.0, "baza w danych 0")
+	GameAPI.start_life({"seed": 100})
+	DB.balance.override("reels.bonus.spins", 0)
+	assert_false(ReelWild.enabled())
+	assert_false(Run.effects.has_flag(&"reel_wild_enabled"))
+	var ws := ReelSystem.symbol_weights()
+	assert_eq(float(ws[ReelSystem.symbol_ids().find("wild")]), 0.0, "waga wilda 0")
+	assert_gt(float(ReelSystem.symbol_def("wild").get("weight", 0.0)), 0.0, "waga w danych zostaje")
+	Rng.set_seed(11)
+	var w := 0
+	for _i in 1000:
+		Run.reels.survivor_pending = 0
+		Run.sand_ticks = DB.balance.s_to_ticks(100000.0)
+		var p: Dictionary = Run.reels.spin()
+		w += (p["grid"] as Array).count("wild")
+		assert_eq(p["wild_cells"], [] as Array[int])
+	assert_eq(w, 0, "wild nie wypada")
+
+
+## Wlaczenie efektem (perk/przedmiot w przyszlosci): flag_set reel_wild_enabled.
+func test_wild_enabled_by_flag_effect() -> void:
+	GameAPI.end_life(&"test")
+	DB.reset_overrides()
+	GameAPI.start_life({"seed": 100})
+	DB.balance.override("reels.bonus.spins", 0)
+	assert_false(ReelWild.enabled())
+	assert_true(Run.effects.apply_effect({"type": "flag_set", "flag": "reel_wild_enabled", "value": true},
+		&"perk:test"))
+	assert_true(ReelWild.enabled())
+	assert_gt(float(ReelSystem.symbol_weights()[ReelSystem.symbol_ids().find("wild")]), 0.0)
+	Rng.set_seed(5)
+	var w := 0
+	for _i in 200:
+		Run.reels.survivor_pending = 0
+		Run.sand_ticks = DB.balance.s_to_ticks(100000.0)
+		w += (Run.reels.spin()["grid"] as Array).count("wild")
+	assert_gt(w, 0, "wild wypada po wlaczeniu")

@@ -9,19 +9,17 @@
 # Lombard Ciała (`pawnshop`, D249), Złomowisko (`scrapyard` – okno-stub) – stos jak Run.screens:
 # `screen_opened` dokłada ekran,
 # `screen_closed {id}` zdejmuje; `CLOSE`/`BACK`/Esc → `decide(close_screen)` (Esc najpierw zamyka okno Klucza).
-# M5: Stół kreślarski (`drafting`, pełny ekran nad prawym panelem – warstwa TopLayer), oferta schematu (`offer`,
-# okno na polu gry jak Budowa) i przycisk oferty na dolnym pasku (OfferButton obok dymka – W2); odbicie Słoja
-# (`machine_backfired`) → `MachineView.show_backfire`; podesty bryl 2/4 Gniazd rysuje FloorView.
+# M5: odbicie Słoja (`machine_backfired`) → `MachineView.show_backfire`; podesty bryl 2/4 Gniazd rysuje FloorView.
 # M6: ekrany Chóru i Alembiku (`choir`, `alembic` – nakładki pola, czas płynie), karty Ocalonych przy Maszynach
 # (warstwa Walkers nad ścianą), pomocnicy na posadzce; klik pomocnika → HelperPopup (Esc / klik obok zamyka).
 # M8: stół Koperty (`envelope` – pełny ekran na warstwie TopLayer, pauza w akcji `buy_envelope`/`open_offer`),
 # przycisk `HAND n/m` i okno Ręki (`run.hand.open` – akcje `open_hand`/`close_hand`/`play_card`, czas płynie),
 # toast `NAME · PLAYED`, przycisk `FINE PRINT 0:20` na dolnym pasku (oferta demona `run.demon.offer`).
 # M9: nakładki Lat (`screen_opened {id}` z YearsSystem – API.md §2.4): Wybór Kajdan (`shackle_pick` – okno na polu
-# gry jak oferta schematu), Scena Demona (`demon_scene` – pole przygaszone, HUD odsłonięty; TopLayer), koniec gry
+# gry), Scena Demona (`demon_scene` – pole przygaszone, HUD odsłonięty; TopLayer), koniec gry
 # (`game_end` – pełny ekran z payloadem `game_won`); toasty `SEAL HOLDS`, `+1 YEAR · BLOODY HOUR` (taśma
 # `years_bloody_hour`), `<KAJDANY> · BROKEN`, `LAST CHANCE · +1:00`.
-# M10: drzewko Maszyny (`upgrade_tree` – pełny ekran na TopLayer jak Stół kreślarski, pauza w akcji
+# M10: drzewko Maszyny (`upgrade_tree` – pełny ekran na TopLayer, pauza w akcji
 # `open_upgrade_tree`), klawisz `M` (otwiera / zamyka przez GameAPI), toast `×2!` nad Maszyną (`cycle_doubled`).
 # v3 J4 (09.11.2026, pakiety J4-F + J4-P; wzorzec `Screens/cellar-j4/*`): rama pola cienka z nitami (0,0) 1532×968,
 # świat we wnętrzu (8,8) 1520×952 (skala tła WORLD_K = 1520 / 1425), tablica 424×48, NEXT WAVE w rogu pola, drzwi
@@ -52,10 +50,9 @@ const ROOM_SCREENS := {
 	"alembic": "res://scenes/screens/alembic/alembic_screen.tscn",
 	"hooks": "res://scenes/screens/hooks/hooks_screen.tscn",
 }
-## M5: ekrany Schematów – id → scena; drafting na warstwie pełnoekranowej, offer na polu gry
+## Ekrany pełnoekranowe na TopLayer – id → scena (21.12.2026: Stół kreślarski i oferta schematu wyrzucone –
+## schematy wypadają tylko z bonusu automatu).
 const SCHEM_SCREENS := {
-	"drafting": "res://scenes/screens/schematics/drafting_screen.tscn",
-	"offer": "res://scenes/screens/schematics/offer_screen.tscn",
 	"upgrade_tree": "res://scenes/screens/upgrade_tree/upgrade_tree.tscn",  # M10
 }
 ## v4 (Z05): tło świata = `cellar_floor_v4` 1548×1080 px pliku (× display_scale w układzie świata), lewy górny róg
@@ -135,7 +132,7 @@ var _shake_t := 0.0
 var _world_pos := Vector2.ZERO
 var _toasts: Array[Dictionary] = []  # {node, t, machine, slot}
 var _rooms: Array[Dictionary] = []  # stos nakładek M4: {id, node}
-var _top_layer: Control  # M5: Stół kreślarski nad prawym panelem
+var _top_layer: Control  # ekrany pełnoekranowe nad prawym panelem (drzewko Maszyny, Koperta)
 var _helper_popup: HelperPopup = null  # M6
 var _tray_full_msg := ""  # M7: auto-spalenie (przed `trophy_added` tego samego Trofeum) – dymek przy plakietce
 var _rosary: RosaryPanel  # M7: wybór Różańca (członek Chóru + klasa)
@@ -169,9 +166,6 @@ func _ready() -> void:
 	add_child(DebugKeys.new())  # M9: F10 +lata, Shift+F10 Krąg (tylko build debug)
 	_rosary = RosaryPanel.new()
 	_play.add_child(_rosary)
-	var ob := OfferButton.new()
-	%OfferSlot.add_child(ob)
-	ob.position = Vector2.ZERO
 	var fp := FinePrintButton.new()
 	fp.live = true
 	%OfferSlot.add_child(fp)
@@ -612,7 +606,7 @@ func _sync_perks(snap: Dictionary) -> void:
 ## E3: rama Zaplecza (RoomFrameV3, `top_level`) ma własny dolny pas z demonem i przykrywa Piwnicę. Gdy widoczna:
 ## pasek demona Piwnicy wyciszony i schowany (jeden dymek, jedne blipy), Ręka zamknięta (jej nakładka byłaby pod ramą),
 ## LAST CHANCE i przyciski ofert wyniesione nad ramę (`top_level`, prawy dolny róg pola treści ramy); toasty Lat
-## też nad ramą (`_years_toast`). Oferta schematu i stół Koperty są na TopLayer – rama wtedy sama się chowa.
+## też nad ramą (`_years_toast`). Stół Koperty jest na TopLayer – rama wtedy sama się chowa.
 func _sync_room_frame() -> void:
 	var shown := false
 	for r: Dictionary in _rooms:
@@ -797,23 +791,21 @@ func _open_room_screen(sid: String, args: Dictionary = {}) -> void:
 	var path: String = ROOM_SCREENS.get(sid, SCHEM_SCREENS.get(sid, ""))
 	var node := (load(path) as PackedScene).instantiate() as Control
 	if node.has_method(&"setup"):
-		node.call(&"setup", {"room": sid}.merged(args))  # drafting: + schematic z screen_opened
+		node.call(&"setup", {"room": sid}.merged(args))
 	if node.has_signal(&"close_requested"):
 		node.connect(&"close_requested", func() -> void: GameAPI.decide({"id": "close_screen"}))
 	if not _rooms.is_empty() and sid != "scrapyard":
 		(_rooms.back()["node"] as CanvasItem).visible = false
 	var parent := _room_layer
-	if sid == "drafting" or sid == "upgrade_tree":
+	if sid == "upgrade_tree":
 		parent = _top_layer
-	elif sid == "offer":
-		parent = _top_layer  # v3 (D188): oferta pełnoekranowa – nad ramą Zaplecza (rama chowa się przy TopLayer)
 	parent.add_child(node)
 	var frames := node.find_children("*", "RoomFrameV3", true, false)
 	_rooms.append({"id": sid, "node": node, "frame": frames[0] if not frames.is_empty() else null})
 
 
 ## M9: nakładka Lat na TopLayer (nad Ladą i innymi nakładkami). Wybór Kajdan – w ramie pola gry (współrzędne
-## PlayField, jak oferta schematu); Scena i koniec gry – współrzędne ekranu. Ekrany czytają stan same (`live`);
+## PlayField); Scena i koniec gry – współrzędne ekranu. Ekrany czytają stan same (`live`);
 ## koniec gry dostaje payload `game_won`.
 func _open_years_screen(sid: String) -> void:
 	_cancel()

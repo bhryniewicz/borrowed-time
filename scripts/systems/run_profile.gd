@@ -209,7 +209,7 @@ func _on_fine_print(_p: Dictionary) -> void:
 	record(&"fine_print_signed")
 
 
-## Zakup schematu (Stol / oferta) – bez schematu startowego i debug.
+## Zdobycie schematu (bonus automatu) – bez schematow startowych (tier I) i debug.
 func _on_schematic(p: Dictionary) -> void:
 	if not str(p.get("source", "")) in [String(SchematicSystem.SOURCE_START), String(SchematicSystem.SOURCE_DEBUG)]:
 		record(&"schematic")
