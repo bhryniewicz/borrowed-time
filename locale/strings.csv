@@ -297,7 +297,6 @@ UI_STAT_SURVIVORS,SURVIVORS,OCALENI
 UI_STAT_MACHINES,MACHINES,MASZYNY
 UI_SUMMARY_FOOT,Scars and perks stay with you forever.,Blizny i perki zostają z tobą na zawsze.
 UI_TO_SPEND_FMT,{n} TO SPEND,{n} DO WYDANIA
-ACTION_OPEN_COUNTER,GO TO THE COUNTER,IDŹ DO LADY
 ACTION_OPEN_BACKROOM,OPEN THE BACKROOM,OTWÓRZ ZAPLECZE
 ACTION_OPEN_ROOM,ENTER,WEJDŹ
 ACTION_BUILD_ROOM,BUILD,ZBUDUJ
@@ -385,18 +384,14 @@ SACRIFICE_LEG_NAME,LEG,NOGA
 SACRIFICE_LEG_PENALTY,MACHINES {v}% SLOWER: NO ONE TO KICK THEM,MASZYNY WOLNIEJ O {v}%: NIE MA CZYM ICH KOPNĄĆ
 SACRIFICE_HEAD_NAME,HEAD,GŁOWA
 SACRIFICE_HEAD_PENALTY,NOTHING ELSE TO SELL. SELL THIS LAST AND YOU DIE.,NIC WIĘCEJ NIE SPRZEDASZ. SPRZEDASZ JĄ OSTATNIĄ – UMIERASZ.
-TUT_FIRST_COUNTER,"Moja Lada. Tu kupujesz wprost: czas, pierścienie, Tłum i Sito, kryształy, pomocników, ochronę przed Kajdanami.","Moja Lada. Tu kupujesz wprost: czas, pierścienie, Tłum i Sito, kryształy, pomocników, ochronę przed Kajdanami."
 TUT_FIRST_BACKROOM,"Zaplecze. Pomieszczenia pracują dla ciebie, a piasek leci dalej – nie zwlekaj.","Zaplecze. Pomieszczenia pracują dla ciebie, a piasek leci dalej – nie zwlekaj."
 TUT_FIRST_CRYSTAL,Kryształ. Leży w „BUILD”. Włóż go w gniazdo Maszyny tier II lub wyższej – podwójny klik Maszyny pokaże gniazdo.,Kryształ. Leży w „BUILD”. Włóż go w gniazdo Maszyny tier II lub wyższej – podwójny klik Maszyny pokaże gniazdo.
 TUT_FIRST_KEY,"Klucz. Na Zapleczu otworzysz nim zamknięty Warsztat albo weźmiesz jedno Gniazdo więcej do końca życia.","Klucz. Na Zapleczu otworzysz nim zamknięty Warsztat albo weźmiesz jedno Gniazdo więcej do końca życia."
-TUT_FIRST_WORKSHOP,Warsztat otwarty. Do końca życia każda Maszyna i każdy schemat kosztuje {pct}% mniej piasku.,Warsztat otwarty. Do końca życia każda Maszyna i każdy schemat kosztuje {pct}% mniej piasku.
+TUT_FIRST_WORKSHOP,The Workshop is open. Until the end of this life every Machine costs {pct}% less sand.,Warsztat otwarty. Do końca życia każda Maszyna kosztuje {pct}% mniej piasku.
 TUT_FIRST_PAWNSHOP,"Lombard Ciała. Sprzedajesz kawałek siebie, dostajesz piasek od razu. Każdej części masz jedną sztukę – nie odrośnie.","Lombard Ciała. Sprzedajesz kawałek siebie, dostajesz piasek od razu. Każdej części masz jedną sztukę – nie odrośnie."
 TUT_FIRST_PAWNSHOP_2,"Każda część ma karę do końca życia, wypisaną na karcie. Głowę możesz sprzedać wcześniej za dużo czasu – wtedy reszta przepada. Sprzedana jako ostatnia kończy życie.","Każda część ma karę do końca życia, wypisaną na karcie. Głowę możesz sprzedać wcześniej za dużo czasu – wtedy reszta przepada. Sprzedana jako ostatnia kończy życie."
 TUT_FIRST_SACRIFICE,To nie odrośnie.,To nie odrośnie.
 TUT_FIRST_RESTOCK,Lada się odnowiła – towary z limitem wróciły. Następna dostawa za {restock}.,Lada się odnowiła – towary z limitem wróciły. Następna dostawa za {restock}.
-TUT_FIRST_COUNTER_2,"Towary za Krew, za Dusze i za Lata. Kliknij towar, a pokażę ci opis i cenę.","Towary za Krew, za Dusze i za Lata. Kliknij towar, a pokażę ci opis i cenę."
-TUT_FIRST_COUNTER_3,"Karta towaru mówi, co dokładnie dostaniesz i ile sztuk zostało. Lada odnawia się co {restock}.","Karta towaru mówi, co dokładnie dostaniesz i ile sztuk zostało. Lada odnawia się co {restock}."
-TUT_FIRST_COUNTER_4,„BUY” płaci od razu. Niektóre ceny rosną po każdym zakupie – wszystko masz wypisane liczbami.,„BUY” płaci od razu. Niektóre ceny rosną po każdym zakupie – wszystko masz wypisane liczbami.
 TUT_FIRST_BACKROOM_2,"Kliknij pomieszczenie, żeby wejść. Chór i Alembik przyjmują Ocalonych, Hakownia z Piecem – Trofea.","Kliknij pomieszczenie, żeby wejść. Chór i Alembik przyjmują Ocalonych, Hakownia z Piecem – Trofea."
 TUT_FIRST_BACKROOM_3,"Zamknięte drzwi otwiera Klucz. Ten żeton pokazuje, ile ich masz – kliknij go, żeby użyć.","Zamknięte drzwi otwiera Klucz. Ten żeton pokazuje, ile ich masz – kliknij go, żeby użyć."
 TUT_FIRST_BACKROOM_4,Złomowisko budujesz za Krew i Dusze. Potem samo daje Złom na lepsze Maszyny.,Złomowisko budujesz za Krew i Dusze. Potem samo daje Złom na lepsze Maszyny.
@@ -541,7 +536,7 @@ MACHINE_COIL_OF_FATE_DESC,"Takes {n}: Souls {mult} for the living, Blood {mult} 
 MACHINE_COIL_OF_FATE_RULE,"Order decides: the first always dies, the second always lives, the third gets {p}% to live (with two, the second rolls).","Kolejność decyduje: pierwszy zawsze ginie, drugi zawsze żyje, trzeci ma {p}% na przeżycie (przy dwóch losuje drugi)."
 CHIP_SLOW_SAND,SLOW SAND,WOLNY PIASEK
 ACTION_DEBUG_BUY_SCHEMATICS,ALL SCHEMATICS (DEBUG),WSZYSTKIE SCHEMATY (DEBUG)
-ACTION_OPEN_OFFER,SCHEMATIC OFFER,OFERTA SCHEMATU
+ACTION_OPEN_OFFER,DEMON'S OFFER,OFERTA DEMONA
 ACTION_SCHEMATICS_MARK_SEEN,SEEN,OBEJRZANE
 ACTION_OPEN_UPGRADE_TREE,THE MACHINE,MASZYNA
 ACTION_BUY_UPGRADE,INSTALL,ZAMONTUJ
@@ -1142,7 +1137,7 @@ ACTION_DEBUG_ADD_YEARS,+25 YEARS (DEBUG),+25 LAT (DEBUG)
 ACTION_DEBUG_SET_CIRCLE,SET CIRCLE (DEBUG),USTAW KRĄG (DEBUG)
 CIRCLE_1_RULE,The demon wants his {threshold} years back. Bring them.,Demon chce swoich {threshold} lat z powrotem. Przynieś je.
 CIRCLE_2_RULE,"The demon grows wary sooner: shackle marks come {stage_shift_pp} pp earlier, at {stage_pcts}% of the Threshold.","Demon szybciej się niepokoi: kreski Kajdan są o {stage_shift_pp} pp wcześniej, przy {stage_pcts}% Progu."
-CIRCLE_3_RULE,"The Threshold is {threshold} years, and the sand keeps falling at the drafting table.","Próg to {threshold} lat, a przy Stole kreślarskim piasek dalej się sypie."
+CIRCLE_3_RULE,The Threshold rises to {threshold} years.,Próg rośnie do {threshold} lat.
 CIRCLE_4_RULE,The demon's scene takes {scene_pct}% of the Threshold from your years.,Scena Demona zabiera ci {scene_pct}% Progu w latach.
 CIRCLE_5_RULE,Only {shackle_choices} shackle cards to choose from. Only one Pact works.,Tylko {shackle_choices} karty Kajdan do wyboru. Działa tylko jeden Pakt.
 CIRCLE_6_RULE,{marked_cut_pct}% fewer Marked fall. Prices in years are {years_price_pct}% higher.,O {marked_cut_pct}% mniej Naznaczonych spada. Ceny w latach są o {years_price_pct}% wyższe.
@@ -1538,7 +1533,7 @@ CHAR_GAMBLER_STYLE,LUCK,SZCZĘŚCIE
 CHAR_GAMBLER_BOON,+{pts} pts chance of a Survivor.,+{pts} pkt szansy na Ocalonego.
 CHAR_GAMBLER_BANE,Your sand falls {pct}% faster.,Twój piasek sypie się {pct}% szybciej.
 CHAR_GAMBLER_LOCKED_HINT,Someone who lasts – or never stops trying.,"Ktoś, kto przetrwa – albo nie przestanie próbować."
-CHAR_CLOCKMAKER_NAME,THE CLOCKMAKER,ZEGARMISTRZ
+CHAR_CLOCKMAKER_NAME,THE CLOCKMASTER,ZEGARMISTRZ
 CHAR_CLOCKMAKER_MOTTO,Every gear needs a hand. Ideally someone else's.,Każdy tryb potrzebuje ręki. Najlepiej cudzej.
 CHAR_CLOCKMAKER_STYLE,AUTOMATION,AUTOMATYZACJA
 CHAR_CLOCKMAKER_BOON,Every life starts with an Executioner at the Key Chest.,Każde życie zaczyna się z Katem przy Skrzyni Kluczy.
@@ -1562,7 +1557,7 @@ TUT_INTRO_5,"Napis „PULL!” znaczy, że Maszyna stoi, a ofiary czekają. Podw
 TUT_INTRO_6,"Maszyny mają trzy rodziny. Wyrok zabija – daje Krew. Pokuta męczy – daje Dusze. Próba to los: śmierć albo przeżycie, za to łup {mult}.","Maszyny mają trzy rodziny. Wyrok zabija – daje Krew. Pokuta męczy – daje Dusze. Próba to los: śmierć albo przeżycie, za to łup {mult}."
 TUT_INTRO_7,"Twoja startowa to Próba. Szansę przeżycia zawsze widzisz liczbą. Oszukuję w słowach, nigdy w liczbach.","Twoja startowa to Próba. Szansę przeżycia zawsze widzisz liczbą. Oszukuję w słowach, nigdy w liczbach."
 TUT_INTRO_8,"Krew kupuje „teraz”: Koperty, wzmocnienia, czas. Dusze kupują „później”: Chór, pomocników, Okup. Potrzebujesz obu.","Krew kupuje „teraz”: Koperty, wzmocnienia, czas. Dusze kupują „później”: Chór, pomocników, Okup. Potrzebujesz obu."
-TUT_INTRO_9,"Gniazda mówią, ile Maszyn się zmieści. Masz {slots}, a większe Maszyny zajmują kilka. Nowe kupisz w „BUILD”, plany – w „SCHEMATICS”.","Gniazda mówią, ile Maszyn się zmieści. Masz {slots}, a większe Maszyny zajmują kilka. Nowe kupisz w „BUILD”, plany – w „SCHEMATICS”."
+TUT_INTRO_9,"Slots tell you how many Machines fit. You have {slots}, and bigger Machines take several. Build new ones in „BUILD”; schematics drop only from the bonus on the reel machine.","Gniazda mówią, ile Maszyn się zmieści. Masz {slots}, a większe Maszyny zajmują kilka. Nowe kupisz w „BUILD”, a schematy wypadają tylko z bonusu na automacie."
 TUT_INTRO_10,Lata zbierasz od zera w każdym życiu. Na progach tego paska zakładam ci Kajdany. Pełny Próg – Scena Demona. Dwa razy – muszę cię wypuścić.,Lata zbierasz od zera w każdym życiu. Na progach tego paska zakładam ci Kajdany. Pełny Próg – Scena Demona. Dwa razy – muszę cię wypuścić.
 TUT_INTRO_11,"Reszta panelu: „HELPERS” – pomocnicy, „DEMON” – moja Lada, „ENVELOPES” – Koperty z Kartami Losu, „THE MACHINE” – ulepszenia na to życie.","Reszta panelu: „HELPERS” – pomocnicy, „DEMON” – moja Lada, „ENVELOPES” – Koperty z Kartami Losu, „THE MACHINE” – ulepszenia na to życie."
 TUT_INTRO_12,"Drzwi w prawej ścianie (albo Tab) prowadzą na Zaplecze: Chór, Alembik, Hakownia i pokoje zamknięte na Klucz. Tam piasek też leci.","Drzwi w prawej ścianie (albo Tab) prowadzą na Zaplecze: Chór, Alembik, Hakownia i pokoje zamknięte na Klucz. Tam piasek też leci."
@@ -1577,13 +1572,13 @@ TUT_FIRST_ROOM_CHOIR_2,Miejsc jest mało. Wolne miejsce kupisz tutaj – kolejne
 TUT_FIRST_ROOM_CHOIR_3,Rzadcy Ocaleni czekają na Progu. Wpuść ich do Chóru sam – nie zrobią tego bez ciebie.,Rzadcy Ocaleni czekają na Progu. Wpuść ich do Chóru sam – nie zrobią tego bez ciebie.
 TUT_FIRST_ROOM_ALEMBIC_1,"Alembik. Wlej Ocalonego do kotła, a po {t} wygotuje się z niego kryształ.","Alembik. Wlej Ocalonego do kotła, a po {t} wygotuje się z niego kryształ."
 TUT_FIRST_ROOM_ALEMBIC_2,"Stół mówi, co może wyjść – rzadki Ocalony daje lepszy kryształ. Gotowy odbierasz przyciskiem „COLLECT”.","Stół mówi, co może wyjść – rzadki Ocalony daje lepszy kryształ. Gotowy odbierasz przyciskiem „COLLECT”."
-TUT_FIRST_ROOM_ALEMBIC_3,Twoje kryształy. Włożysz je w gniazdo Maszyny tier II lub wyższej albo wydasz na schemat.,Twoje kryształy. Włożysz je w gniazdo Maszyny tier II lub wyższej albo wydasz na schemat.
+TUT_FIRST_ROOM_ALEMBIC_3,Your crystals. Set them in the slot of a tier II or higher Machine.,Twoje kryształy. Włożysz je w gniazdo Maszyny tier II lub wyższej.
 TUT_FIRST_ROOM_HOOKS_1,Hakownia. Trofea z zabitych lądują na tacy. Taca mieści {tray} – nadmiar sam spłonie.,Hakownia. Trofea z zabitych lądują na tacy. Taca mieści {tray} – nadmiar sam spłonie.
 TUT_FIRST_ROOM_HOOKS_2,"Powieś Trofeum na Haku: każde zabójstwo da {pct}% Krwi więcej, do końca życia. Kolejne Haki dokupisz.","Powieś Trofeum na Haku: każde zabójstwo da {pct}% Krwi więcej, do końca życia. Kolejne Haki dokupisz."
 TUT_FIRST_ROOM_HOOKS_3,Albo wrzuć je do Pieca: dostaniesz {s} piasku od razu. Liczy się do limitu piasku za zabójstwa.,Albo wrzuć je do Pieca: dostaniesz {s} piasku od razu. Liczy się do limitu piasku za zabójstwa.
 TUT_FIRST_ROOM_HOOKS_4,"Tu widzisz sumę premii z Haków. Specjalne Trofea robią coś własnego – przeczytaj, zanim spalisz.","Tu widzisz sumę premii z Haków. Specjalne Trofea robią coś własnego – przeczytaj, zanim spalisz."
 TUT_FIRST_ROOM_SCRAPYARD_1,"Złomowisko. Co {every} daje {n} Złomu – sprężyny, łańcuchy, zęby.","Złomowisko. Co {every} daje {n} Złomu – sprężyny, łańcuchy, zęby."
-TUT_FIRST_ROOM_SCRAPYARD_2,"Złom idzie na Maszyny tier II i wyższe oraz na schematy. Wracaj do Piwnicy, sam się nie zbierze.","Złom idzie na Maszyny tier II i wyższe oraz na schematy. Wracaj do Piwnicy, sam się nie zbierze."
+TUT_FIRST_ROOM_SCRAPYARD_2,"Scrap goes into tier II and higher Machines. Come back to the Cellar, it won't gather itself.","Złom idzie na Maszyny tier II i wyższe. Wracaj do Piwnicy, sam się nie zbierze."
 TUT_FIRST_ROOM_ENVELOPE_1,"Koperta. Płacisz cenę, a co w środku – nie powiem. Nigdy.","Koperta. Płacisz cenę, a co w środku – nie powiem. Nigdy."
 TUT_FIRST_ROOM_ENVELOPE_2,"Pięć Kopert: Szara – tania, Czerwona – za Krew, Popielata – za Dusze, Czarna – za piasek, a Drobny Druk sam ci podsunę.","Pięć Kopert: Szara – tania, Czerwona – za Krew, Popielata – za Dusze, Czarna – za piasek, a Drobny Druk sam ci podsunę."
 TUT_FIRST_ROOM_ENVELOPE_3,Kliknij „TEAR IT OPEN” i weź karty. Większość działa od razu – efekt zobaczysz w żetonach u góry pola.,Kliknij „TEAR IT OPEN” i weź karty. Większość działa od razu – efekt zobaczysz w żetonach u góry pola.
@@ -1597,8 +1592,8 @@ TUT_FIRST_ROOM_DEMON_SCENE_2,Zabieram ci część Lat i zakładam Ostatnie Kajda
 TUT_FIRST_ROOM_DEMON_SCENE_3,"Uzbieraj Próg jeszcze raz w tym życiu, a będę musiał cię wypuścić. Ośmielam się wątpić.","Uzbieraj Próg jeszcze raz w tym życiu, a będę musiał cię wypuścić. Ośmielam się wątpić."
 TUT_FIRST_CARD_TIME_1,"Karta Czasu: piasek wraca od razu albo na chwilę przestaje spadać. Żeton u góry pola pokazuje, ile jeszcze.","Karta Czasu: piasek wraca od razu albo na chwilę przestaje spadać. Żeton u góry pola pokazuje, ile jeszcze."
 TUT_FIRST_CARD_TIME_2,"Zatrzymany piasek to nie pauza – fale spadają, Maszyny pracują. Wykorzystaj to.","Zatrzymany piasek to nie pauza – fale spadają, Maszyny pracują. Wykorzystaj to."
-TUT_FIRST_CARD_PARTS_1,Złom z karty. Idzie na Maszyny tier II i wyższe oraz na schematy. Licznik masz tutaj.,Złom z karty. Idzie na Maszyny tier II i wyższe oraz na schematy. Licznik masz tutaj.
-TUT_FIRST_CARD_CRYSTAL_1,Kryształ z karty. Znajdziesz go w „BUILD”. Włóż w gniazdo Maszyny tier II lub wyższej albo wydaj na schemat.,Kryształ z karty. Znajdziesz go w „BUILD”. Włóż w gniazdo Maszyny tier II lub wyższej albo wydaj na schemat.
+TUT_FIRST_CARD_PARTS_1,Scrap from a card. It goes into tier II and higher Machines. The counter is here.,Złom z karty. Idzie na Maszyny tier II i wyższe. Licznik masz tutaj.
+TUT_FIRST_CARD_CRYSTAL_1,A crystal from a card. Find it in „BUILD”. Set it in the slot of a tier II or higher Machine.,Kryształ z karty. Znajdziesz go w „BUILD”. Włóż w gniazdo Maszyny tier II lub wyższej.
 TUT_FIRST_CARD_CURRENCY_1,"Krew albo Dusze prosto do sakiewki. Nic więcej – wydaj je, zanim piasek się skończy.","Krew albo Dusze prosto do sakiewki. Nic więcej – wydaj je, zanim piasek się skończy."
 TUT_FIRST_CARD_BOON_1,"Wzmocnienie działa krótko. Żeton u góry pola pokazuje, co działa i ile jeszcze – wykorzystaj, póki trwa.","Wzmocnienie działa krótko. Żeton u góry pola pokazuje, co działa i ile jeszcze – wykorzystaj, póki trwa."
 TUT_FIRST_CARD_YEARS_1,"Lata z karty – prosto na pasek. Bliżej Progu, bliżej Kajdan. I bliżej wyjścia.","Lata z karty – prosto na pasek. Bliżej Progu, bliżej Kajdan. I bliżej wyjścia."
@@ -1612,7 +1607,6 @@ PACT_SAY_PACT_OF_HOURS,"Time, cheaper. Every life starts a little shorter. Fair,
 PACT_SAY_PACT_OF_FLESH,Every body pays twice. And your sand runs faster. You won't notice. At first.,Każde ciało płaci dwa razy. A twój piasek sypie się szybciej. Nie zauważysz. Na początku.
 PACT_SAY_PACT_OF_THE_FLOCK,"Help from the first grain. Envelopes cost more, and a ring goes dark.","Pomoc od pierwszego ziarnka. Koperty droższe, a jeden pierścień gaśnie."
 PACT_SAY_NONE,"No promise, no price. Brave. Or cheap.","Bez obietnicy, bez ceny. Odważnie. Albo tanio."
-UI_CHOOSE_CHARACTER,CHOOSE YOUR CHARACTER,WYBIERZ POSTAĆ
 UI_CHARACTER_FMT,CHARACTER {n} / {max},POSTAĆ {n} / {max}
 UI_NEW,NEW,NOWA
 UI_UNLOCK,UNLOCK,ODBLOKOWANIE
@@ -1620,9 +1614,6 @@ UI_ANY_ONE_OF,UNLOCK · ANY ONE OF,ODBLOKOWANIE · KTÓRYKOLWIEK
 UI_AFTER_LIVES,AFTER LIVES,PO ŻYCIACH
 UI_REQUIREMENT,REQUIREMENT,WYMÓG
 UI_LOCKED_DESC,Who this is stays hidden until you meet the condition below.,"Kto to jest, zostaje ukryte, dopóki nie spełnisz warunku poniżej."
-UI_BOON,BOON,PLUS
-UI_BANE,BANE,MINUS
-UI_NONE,NONE,BRAK
 UI_BOON_NONE_DESC,The baseline every other character is measured against.,"Miara, do której przykłada się każdą inną postać."
 UI_BANE_NONE_DESC,No strings attached. Yet.,Bez haczyków. Na razie.
 UI_STARTS_WITH,STARTS WITH,ZACZYNA Z
@@ -1634,7 +1625,6 @@ UI_KEY_ENTER,ENTER,ENTER
 UI_NEW_CHARACTER_UNLOCKED,NEW CHARACTER UNLOCKED,NOWA POSTAĆ ODBLOKOWANA
 UI_GOALS_MET,GOALS MET,CELE SPEŁNIONE
 UI_NOW_AVAILABLE,NOW AVAILABLE IN CHARACTER SELECT,DOSTĘPNA TERAZ W WYBORZE POSTACI
-UI_PLAY_AS_FMT,PLAY AS {name},GRAJ: {name}
 UI_CHOOSE_PACT,CHOOSE YOUR PACT,WYBIERZ PAKT
 UI_PACT_SUB,"From the fifth circle only one pact binds you. The others sleep, and their prices with them.","Od piątego kręgu wiąże cię tylko jeden pakt. Pozostałe śpią, a ich ceny razem z nimi."
 UI_PACT_KIND,PACT · THREE PATHS MEET,PAKT · SPOTKANIE TRZECH ŚCIEŻEK
@@ -1801,8 +1791,6 @@ UI_ENV_KEY_R,R,R
 UI_ENV_KEY_ESC,ESC,ESC
 UI_ENV_KEY_REROLL,REROLL,LOSUJ PONOWNIE
 UI_ENV_KEY_MENU,MENU,MENU
-UI_THE_PREFIX,THE ,THE 
-UI_CONDITION_MET,CONDITION MET,WARUNEK SPEŁNIONY
 UI_GOAL_LIVES_SHORT,PLAY {target} LIVES,ROZEGRAJ {target} ŻYĆ
 UI_GOAL_RECRUITED_SHORT,RECRUIT {target} SURVIVORS,ZWERBUJ {target} OCALONYCH
 UI_GOAL_SURVIVE_SHORT,SURVIVE {target},PRZETRWAJ {target}
@@ -1954,10 +1942,6 @@ CHAR_PENITENT_BANE_TITLE,Verdicts +{pct}% cost,Wyroki +{pct}% kosztu
 CHAR_PENITENT_BANE_DESC,Every death weighs on the purse.,Każda śmierć ciąży sakiewce.
 UI_ALL_OF,UNLOCK · ALL OF,ODBLOKOWANIE · WSZYSTKIE
 UI_STARTS_WITH_DESC_FMT,A {family} machine already stands in the cellar.,Maszyna z rodziny {family} już stoi w piwnicy.
-UI_GOAL_LIVES_NAME,PLAY {target} LIVES,ROZEGRAJ ŻYCIA: {target}
-UI_GOAL_RECRUITED_NAME,RECRUIT {target} SURVIVORS,ZWERBUJ OCALONYCH: {target}
-UI_GOAL_SURVIVE_NAME,SURVIVE {target} IN ONE LIFE,PRZETRWAJ {target} W JEDNYM ŻYCIU
-UI_GOAL_YEARS_NAME,REGAIN {target} YEARS IN ONE LIFE,ODZYSKAJ LATA W JEDNYM ŻYCIU: {target}
 TUT_FIRST_TRIBUTE_1,Danina. Co jakiś czas żądam Krwi albo Dusz – kwota rośnie z twoim dochodem. Masz chwilę na decyzję.,Danina. Co jakiś czas żądam Krwi albo Dusz – kwota rośnie z twoim dochodem. Masz chwilę na decyzję.
 TUT_FIRST_TRIBUTE_2,"Kliknij „PAY” przy walucie, którą oddajesz. Zapłacisz – dostaniesz {y} Lata i lepszy humor. Nie – zabiorę ci piasek.","Kliknij „PAY” przy walucie, którą oddajesz. Zapłacisz – dostaniesz {y} Lata i lepszy humor. Nie – zabiorę ci piasek."
 TUT_FIRST_CHARACTER_UNLOCK_1,"Ktoś nowy chce zejść do mojej piwnicy. Przed następnym życiem wybierzesz, kto umrze tym razem.","Ktoś nowy chce zejść do mojej piwnicy. Przed następnym życiem wybierzesz, kto umrze tym razem."
@@ -2145,8 +2129,6 @@ UI_CS_CLASS_POWER,CLASS POWER,MOC KLASY
 UI_CS_CHARGES_FMT,{n} CHARGES,ŁADUNKI: {n}
 UI_CS_STARTS_WITH_FMT,STARTS WITH · {machine},ZACZYNA Z · {machine}
 UI_CS_NO_MODS,NO BOON · NO BANE,BEZ PLUSA · BEZ MINUSA
-UI_CS_POWER_HIDDEN,Revealed when unlocked.,Odsłoni się po odblokowaniu.
-UI_CS_LOCKED_FMT,{why} · {goal},{why} · {goal}
 UI_CS_BUTCHER_BOON_VAL,-{pct}%,-{pct}%
 UI_CS_BUTCHER_BOON_LBL,VERDICT MACHINES,MASZYNY WYROKU
 UI_CS_BUTCHER_BOON_SUB,build cost,koszt budowy

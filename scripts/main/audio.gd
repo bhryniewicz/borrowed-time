@@ -75,6 +75,7 @@ func _ready() -> void:
 			EventBus.connect(name, c)
 			_connections.append({"signal": name, "callable": c})
 	EventBus.screen_changed.connect(_on_screen_changed)
+	EventBus.quit_requested.connect(_on_quit_requested)
 	_connect_loops()
 
 
@@ -85,6 +86,8 @@ func _exit_tree() -> void:
 	_connections.clear()
 	if EventBus.screen_changed.is_connected(_on_screen_changed):
 		EventBus.screen_changed.disconnect(_on_screen_changed)
+	if EventBus.quit_requested.is_connected(_on_quit_requested):
+		EventBus.quit_requested.disconnect(_on_quit_requested)
 	if instance == self:
 		instance = null
 	_release_players()
@@ -110,6 +113,15 @@ func _release_players() -> void:
 	_loop_on.clear()
 	_streams.clear()
 	music_id = ""
+
+
+## Wyjscie z gry (quit_requested): cisza od tej klatki, nowe dzwieki juz nie graja. Movie Maker (--write-movie)
+## miksuje dzwiek tylko przy zapisie klatki – playback zatrzymany dopiero w _exit_tree nie schodzi juz z AudioServer
+## (wyciek ObjectDB + "resources still in use" przy wyjsciu). Zatrzymany tu – schodzi w miksie tej klatki.
+## Uwaga: --quit-after i get_tree().quit() bez quit_requested omijaja ten krok (silnik nie daje sygnalu).
+func _on_quit_requested(_p: Dictionary) -> void:
+	_release_players()
+	_audible = false
 
 
 ## Szyny z audio.json -> buses (brakujace dodane, wysylka do Master). Bez default_bus_layout.tres.

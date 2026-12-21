@@ -330,7 +330,7 @@ func test_overlay_blocks_other_actions() -> void:
 	var ids := _ids()
 	for id: String in ids:
 		assert_eq(id, "pick_shackle", "w wyborze Kajdan tylko pick_shackle (jest %s)" % id)
-	var r := GameAPI.decide({"id": "open_counter"})
+	var r := GameAPI.decide({"id": "open_backroom"})
 	assert_eq(r["reason"], "not_available")
 	var cards: Array = ys.offer["cards"]
 	assert_eq(ids.size(), cards.size())

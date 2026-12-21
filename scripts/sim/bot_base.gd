@@ -22,8 +22,9 @@ var allow_menu: bool = false
 ## D249: true = legal() zwraca tez sacrifice Glowy (preview.head, Rzeznia). Domyslnie bot NIGDY nie oddaje Glowy
 ## (zamyka reszte czesci albo – jako ostatnia – konczy zycie body_gone); strategia, ktora tego chce, ustawia true.
 var allow_head: bool = false
-## Automat 3×3: true = legal() zwraca tez akcje kind "reels" (pull_lever). Domyslnie bot jej nie widzi – automat nie
-## zmienia gry, a losowanie bota po liscie akcji zmienialoby przebiegi regresji.
+## Automat 3×3: true = legal() zwraca tez akcje kind "reels" (pull_lever) – dotyczy tylko botow wybierajacych akcje z
+## listy (bot_random). Boty strategii graja na automacie wlasna polityka `params.reels` (reels_step) i biora akcje
+## z all_actions(), wiec allow_reels zostaje false (losowanie po liscie zmienialoby przebiegi regresji).
 var allow_reels: bool = false
 ## M3: kolejnosc zakupu perkow w on_life_settled (id perkow). Pusta = pole `perk_priority` z `params` profilu
 ## (boty strategii: sim/boty/<profil>.json), a gdy i tego brak – bot nic nie kupuje.
@@ -38,57 +39,55 @@ var _cache_state: Dictionary = {}
 ## M4: polityka Lady/Zaplecza/krysztalow (economy_step) – `params.economy` profilu bota strategii (Analityk),
 ## a gdy go brak – DEFAULT_ECONOMY[bot_name]. Pusta = bot nie uzywa Lady (bot random wybiera akcje sam).
 ## Klucze: discount_below_sand_s + discount_blood_mult (Upust, gdy piasek < prog i Krew >= cena × mult – M4 §7 p. 12),
-## ransom (Okup jak najwczesniej), scrapyard (BUILD gdy stac), frenzy_min_blood (Szal na pracujaca Maszyne, gdy
-## Krew >= prog), grace_min_souls (Laska, gdy jest Proba i Dusze >= prog), crystals: [id] (kupuj z oferty, gdy stac;
+## scrapyard (BUILD gdy stac), crystals: [id] (kupuj z oferty, gdy stac; w sklepie od 21.12.2026 tylko quartz;
 ## z crystals_for_slots: true tylko gdy zapas < wolne sloty krysztalu na posadzce – Q-090b),
 ## insert: [id] (kolejnosc wkladania do wolnych slotow), keys: [cel] (kolejnosc uzycia Klucza).
-## M5: oba domyslne profile stawiaja Zlomowisko (tier II/III kosztuja Zlom – D14).
+## 21.12.2026: sklep ma 7 towarow (discount, crowd, quartz, floor_slot, bloodletting, hour_vial, credit_hour) – polityki
+## Okupu, Szalu, Laski, Granatu, najmu i Sita usuniete. Oba domyslne profile stawiaja Zlomowisko (tier II/III z bonusu
+## automatu kosztuja Zlom – D14).
 const DEFAULT_ECONOMY := {
 	"bloody": {
-		"scrapyard": true, "discount_below_sand_s": 60, "discount_blood_mult": 2, "frenzy_min_blood": 150,
+		"scrapyard": true, "discount_below_sand_s": 60, "discount_blood_mult": 2,
 		"crystals": ["quartz"], "crystals_for_slots": true, "insert": ["quartz", "garnet", "onyx", "opal"],
 		"keys": ["workshop", "slot"],
 	},
 	"soulful": {
-		"scrapyard": true, "ransom": true, "grace_min_souls": 120, "crystals": ["garnet"], "crystals_for_slots": true,
-		"insert": ["garnet", "quartz", "opal", "onyx"], "keys": ["workshop", "slot"],
+		"scrapyard": true, "crystals_for_slots": true,
+		"insert": ["quartz", "garnet", "opal", "onyx"], "keys": ["workshop", "slot"],
 	},
 }
 
 
-## M5: polityka Stolu kreslarskiego (schematic_step) – `params.schematics` profilu bota strategii (Analityk), a gdy go
-## brak – DEFAULT_SCHEMATICS[bot_name], a gdy i tego brak – kup schematy Maszyn z `params.build_list`.
-## Klucze: buy: [id] (kolejnosc zakupu schematow, gdy enabled – krysztaly wybiera gra: crystals_auto),
-## build: [id] (po jednej sztuce kazdej, gdy schemat kupiony i stac), offer: [rodzina] (kolejnosc wyboru karty
-## z oferty demona; brak/pusta = odmowa), make_room: true (gdy budowa z `build` nie ma miejsca – rozbierz najnizszy
-## tier stojacy bezczynnie, najpierw darmowa startowa), build_reserve_sand_s (piasek zostawiany po budowie),
-## crystals: [id] (gdy schemat z `buy` czeka tylko na krysztal – kup z Lady w tej kolejnosci; mierzone
-## crystal_to_schematic – M5 §7 p. 11), buy_reserve_sand_s (schemat tylko, gdy po zaplacie zostaje tyle piasku;
-## liczone od biezacego piasku przed kazdym zakupem) – najwyzej jeden schemat tier II+ na krok (Q-114 b).
-const DEFAULT_SCHEMATICS := {
-	"bloody": {
-		"buy": ["sand_cage", "iron_maiden", "acid_vat", "great_wheel"],
-		"build": ["iron_maiden", "great_wheel", "acid_vat"], "offer": ["verdict", "trial", "penance"],
-		"make_room": true, "build_reserve_sand_s": 30, "buy_reserve_sand_s": 30, "crystals": ["quartz", "garnet"],
-	},
-	"soulful": {
-		"buy": ["glass_walk", "needle_chair", "cage_of_shame", "breath_chamber"],
-		"build": ["needle_chair", "breath_chamber", "cage_of_shame"], "offer": ["penance", "trial", "verdict"],
-		"make_room": true, "build_reserve_sand_s": 30, "buy_reserve_sand_s": 30, "crystals": ["garnet", "quartz"],
-	},
-}
+## 21.12.2026: schematow sie nie kupuje (Stol kreslarski, cele i oferta demona usuniete) – tier I od startu zycia,
+## tier II–III tylko z bonusu automatu (reels.bonus, nagroda schematic). Polityka `params.schematics` profilu bota
+## strategii (Analityk) = budowa tego, co bonus odblokowal (schematic_step → _build_from): build: [id] (po jednej
+## sztuce kazdej Maszyny tier II/III, gdy schemat zdobyty i stac), make_room: true (gdy budowa nie ma miejsca –
+## rozbierz najnizszy tier stojacy bezczynnie, najpierw darmowa startowa), build_reserve_sand_s (piasek zostawiany po
+## budowie). Brak polityki = bot nie buduje tier II/III.
+## Automat: polityka `params.reels` (reels_step) – patrz nizej.
+
+
+## Polityka automatu (reels_step) – `params.reels` profilu bota strategii (Analityk); brak klucza albo enabled false =
+## bot nie rusza wajchy. Klucze: enabled (bool), every_s (min. odstep miedzy zwyklymi spinami, sekundy zycia), from_s /
+## until_s (okno zycia, w ktorym bot kreci), reserve_sand_s (spin tylko, gdy po koszcie zostaje tyle piasku),
+## max_spins (limit zwyklych spinow w zyciu, 0 = bez limitu), survivor: [cel] (kolejnosc wyboru Ocalonego z linii:
+## alembic / confessor / executioner; pierwsza dostepna), class_power (true = uzyj mocy klasy, gdy naladowana i
+## uzbrajana: free_spin / blood_x2 / refund). Spiny bonusu (darmowe) bot zawsze dokreca do konca i wybiera Ocalonych
+## przed nastepnym spinem – bez tego wajcha stoi (survivor_pending). Tylko akcje pull_lever, reels_survivor_pick,
+## reels_class_power z available_actions() (wym. 4).
+const REELS_PICK_ORDER := ["alembic", "confessor", "executioner"]
 
 
 ## M6: polityka Ocalonych i pomocnikow (helper_step) – `params.helpers` profilu bota strategii (Analityk), a gdy go
 ## brak – DEFAULT_HELPERS[bot_name]. Pusta = bot nie decyduje (Ocaleni ida sami: Chor → Alembik → Prog po 15 s).
 ## Klucze: survivor: [opcja] – kolejnosc dla Ocalonego na karcie/Progu: "choir", "alembic", "recruit:<klasa>"
-## (rekrutacja tylko, gdy wolnych Maszyn tej klasy >= recruit_min_machines, domyslnie 1); hire: [klasa] – najem
-## na Ladzie, gdy waluta >= cena × hire_mult (domyslnie 2) i jest wolna Maszyna tej klasy; seats_mult / cauldrons_mult
+## (rekrutacja tylko, gdy wolnych Maszyn tej klasy >= recruit_min_machines, domyslnie 1); seats_mult / cauldrons_mult
 ## – kup miejsce Choru / kociol, gdy Dusze >= cena × mult; zawsze: odbior Alembiku, przypisanie wolnych pomocnikow
 ## (pierwsza dozwolona Maszyna), Pact of the Flock bez wyboru klasy (gra wybiera wg Maszyny startowej).
+## 21.12.2026: najem pomocnika (hire) wypadl razem z towarami Lady spoza sklepu – pomocnicy z Ocalonych.
 const DEFAULT_HELPERS := {
 	"bloody": {
-		"survivor": ["recruit:executioner", "choir", "alembic"], "hire": ["executioner"], "hire_mult": 2,
+		"survivor": ["recruit:executioner", "choir", "alembic"],
 	},
 	"soulful": {
 		"survivor": ["choir", "alembic", "recruit:confessor"], "recruit_min_machines": 1, "seats_mult": 2,
@@ -100,12 +99,12 @@ const DEFAULT_HELPERS := {
 ## M7: polityka Trofeow, Hakow i Zsypu (trophy_step) – `params.trophies` profilu bota strategii (Analityk), a gdy go
 ## brak – DEFAULT_TROPHIES[bot_name]. Pusta = bot nic nie robi (Trofea spalaja sie same przy pelnej tacy).
 ## Klucze: hang (true = wieszaj, gdy jest wolny Hak, reszte pal; false = pal wszystko od razu), hook_mult (kup Hak,
-## gdy Krew >= cena × mult; brak = nie kupuj), crowd_mult / sieve_mult (kup poziom Tlumu / Sita, gdy waluta >= cena ×
-## mult), crowd_min_helpers (Tlum tylko z tyloma pomocnikami – kamien M7 §7 p. 7), rosary_class (klasa z Rozanca;
-## domyslnie pierwsza dozwolona). Zawsze (przy niepustej polityce): rosary_pick, gdy czeka wybor.
+## gdy Krew >= cena × mult; brak = nie kupuj), crowd_mult (kup poziom Tlumu, gdy Krew >= cena × mult; sklep
+## 21.12.2026 – Sito wypadlo), crowd_min_helpers (Tlum tylko z tyloma pomocnikami – kamien M7 §7 p. 7), rosary_class
+## (klasa z Rozanca; domyslnie pierwsza dozwolona). Zawsze (przy niepustej polityce): rosary_pick, gdy czeka wybor.
 const DEFAULT_TROPHIES := {
 	"bloody": {"hang": true, "hook_mult": 2, "crowd_mult": 2, "crowd_min_helpers": 1, "rosary_class": "executioner"},
-	"soulful": {"hang": false, "sieve_mult": 2, "rosary_class": "confessor"},
+	"soulful": {"hang": false, "rosary_class": "confessor"},
 }
 
 
@@ -131,16 +130,14 @@ const DEFAULT_ENVELOPES := {
 ## przy alarmie, gdy stac), seal_from_stage (Pieczec, gdy najblizszy
 ## niezaliczony etap >= n, 1–4), break_tags: [tag] (Zerwanie noszonych Kajdan tych tagow, gdy stac),
 ## years_reserve (tyle lat zostaje po wydatku na Pieczec/Zerwanie/reroll).
-## Q-179 (M9): break_ids: [shackle] (Zerwanie po id, przed break_tags), reroll_offer_max: n (reroll oferty demona
-## na Stole za Lata – reroll_offer – najwyzej n razy na zycie, gdy oferta nie ma karty z pierwszej rodziny
-## schematics.offer, a po rerollu zostaja lata na rezerwe; w schematic_step przed wyborem karty), key_year: true
+## Q-179 (M9): break_ids: [shackle] (Zerwanie po id, przed break_tags), key_year: true
 ## (use_key {target: year} – Klucz na +1 rok, gdy zaden cel z economy.keys nie jest dostepny).
-## greedy (chciwy – kamien M9 §7 p. 10): wydaje lata na Pieczecie i reroll ofert, nic nie odklada (ROBOCZE).
+## greedy (chciwy – kamien M9 §7 p. 10): wydaje lata na Pieczecie, nic nie odklada (ROBOCZE; reroll oferty demona
+## wypadl 21.12.2026 razem ze Stolem).
 const DEFAULT_YEARS := {
 	"bloody": {"last_chance": true, "seal_from_stage": 3, "years_reserve": 12},
 	"soulful": {"last_chance": true, "seal_from_stage": 3, "years_reserve": 12},
-	"greedy": {"last_chance": true, "seal_from_stage": 1, "years_reserve": 0,
-		"reroll_offer_max": 3, "key_year": true},
+	"greedy": {"last_chance": true, "seal_from_stage": 1, "years_reserve": 0, "key_year": true},
 }
 ## Kolejnosc tagow przy wyborze Kajdan, gdy polityka nie podaje prefer_tags (ROBOCZE – ogolne bola najmniej).
 const DEFAULT_PREFER_TAGS := ["economy", "time", "automation", "spare", "gamble", "kill"]
@@ -322,8 +319,6 @@ func economy_step() -> void:
 		if not a.is_empty() and float(st.get("blood", 0)) >= float(a["cost"].get("blood", 0)) \
 				* float(eco.get("discount_blood_mult", 1.0)):
 			decide(a)
-	if bool(eco.get("ransom", false)):
-		_try(_counter_action("ransom"))
 	if bool(eco.get("scrapyard", false)):
 		for a in legal_of(&"build_room"):
 			decide(a)
@@ -331,14 +326,6 @@ func economy_step() -> void:
 		if bool(eco.get("crystals_for_slots", false)) and _crystal_stock(state()) >= _free_crystal_slots(state()):
 			break
 		_try(_counter_action(String(c)))
-	if eco.has("grace_min_souls") and float(state().get("souls", 0)) >= float(eco["grace_min_souls"]) \
-			and _has_family(st, "trial") and not _chip_active(st, "grace"):
-		_try(_counter_action("grace"))
-	if eco.has("frenzy_min_blood") and float(state().get("blood", 0)) >= float(eco["frenzy_min_blood"]):
-		for m: Variant in st.get("machines", []):
-			if m is Dictionary and str(m.get("state", "")) == "active" and float(m.get("speed", 1.0)) <= 1.0:
-				_try(_counter_action("frenzy", int(m["id"])))
-				break
 	var inserts := legal_of(&"insert_crystal")
 	for c: Variant in eco.get("insert", []):
 		for a in inserts:
@@ -390,12 +377,12 @@ func counter_extra_step(eco: Dictionary) -> void:
 	if eco.get("fill_slots", null) is Array and Run.is_alive:
 		_fill_slots(eco["fill_slots"], float(eco.get("fill_reserve_sand_s", 0.0)))
 	# D256 (15.11.2026): czas za waluty – domyslnie WYLACZONE (brak klucza).
-	for pair: Array in [["hour_vial", "blood"], ["soul_wick", "souls"], ["credit_hour", ""]]:
+	for pair: Array in [["hour_vial", "blood"], ["credit_hour", ""]]:
 		_time_item(eco, String(pair[0]), String(pair[1]))
 
 
-## D256: klucze economy `hour_vial` / `soul_wick` / `credit_hour`: true|n – kup pozycje Lady (Fiolka Godziny za Krew,
-## Knot Duszy za Dusze, Godzina na Kredyt za 0), gdy legalna, zakupow w zyciu < n, piasek < <item>_below_sand_s
+## D256: klucze economy `hour_vial` / `credit_hour`: true|n – kup pozycje sklepu (Fiolka Godziny za Krew, Godzina na
+## Kredyt za 0; Knot Duszy wypadl ze sklepu 21.12.2026), gdy legalna, zakupow w zyciu < n, piasek < <item>_below_sand_s
 ## (domyslnie bez progu) i waluta >= cena × <item>_mult (domyslnie 2; Kredyt – bez waluty). Jedna sztuka na krok.
 func _time_item(eco: Dictionary, item: String, currency: String) -> void:
 	if not eco.has(item) or not Run.is_alive:
@@ -503,65 +490,96 @@ func tribute_reserve_blocks(a: Dictionary) -> bool:
 	return after_b < float(q.get("blood", 0)) * mult and after_s < float(q.get("souls", 0)) * mult
 
 
-## M5: jeden krok Stolu kreslarskiego (runner wola po economy_step): oferta demona, zakup schematow, budowa
-## tier II/III (z ewentualna rozbiorka). Tylko przez akcje (wym. 4).
+## Krok „schematow” (runner wola po economy_step): 21.12.2026 schematy wpadaja tylko z bonusu automatu, wiec krok =
+## automat (reels_step wg `params.reels`) + budowa tego, co bonus odblokowal (_build_from wg `params.schematics`).
+## Tylko przez akcje (wym. 4). Nazwa zostaje, bo runner, testy i sonda wola schematic_step().
 func schematic_step() -> void:
+	reels_step()
 	var pol := schematic_policy()
-	if pol.is_empty():
-		return
-	_reroll_offer(pol.get("offer", []))
-	var picks := legal_of(&"pick_offer")
-	if not picks.is_empty():
-		var chosen: Dictionary = {}
-		for fam: Variant in pol.get("offer", []):
-			for a in picks:
-				if String(a["preview"].get("family", "")) == String(fam):
-					chosen = a
-					break
-			if not chosen.is_empty():
-				break
-		if chosen.is_empty():
-			_try(_first(legal_of(&"decline_offer")))
-		else:
-			decide(chosen)
-	var reserve := float(pol.get("buy_reserve_sand_s", 0.0))
-	var bought_high := false
-	for id: Variant in pol.get("buy", []):
-		# Q-164 (jak Q-140): akcja schematu od nowa przed kazda decyzja – po zakupie (takze przez krysztal)
-		# enabled/why_disabled pozostalych schematow moga sie zmienic (waluty, krysztal).
-		var a := _first(all_actions().filter(func(x: Dictionary) -> bool:
-			return x["id"] == &"buy_schematic" and String(x["params"]["schematic"]) == String(id)))
-		if a.is_empty():
-			continue
-		var high := int(a.get("preview", {}).get("tier", 1)) > 1
-		# Q-114 b: rezerwa piasku liczona od biezacego piasku; najwyzej jeden tier II+ na krok.
-		if (high and bought_high) or float(state().get("sand_s", 0.0)) < float(a["cost"].get("sand_s", 0.0)) + reserve:
-			pass
-		elif bool(a["enabled"]):
-			if bool(decide(a).get("ok", false)) and high:
-				bought_high = true
-		elif a["why_disabled"] == SchematicSystem.WHY_NO_CRYSTAL:
-			# Krysztal kupiony i od razu wydany na schemat (inaczej economy_step wlozy go do slotu).
-			for c: Variant in pol.get("crystals", []):
-				if not _counter_action(String(c)).is_empty():
-					decide(_counter_action(String(c)))
-					break
-			var b := _first(legal_of(&"buy_schematic").filter(func(x: Dictionary) -> bool:
-				return String(x["params"]["schematic"]) == String(id)))
-			if not b.is_empty() and bool(decide(b).get("ok", false)) and high:
-				bought_high = true
-	_build_from(pol)
+	if not pol.is_empty():
+		_build_from(pol)
 
 
 func schematic_policy() -> Dictionary:
 	var p: Variant = get(&"params")
 	if p is Dictionary and (p as Dictionary).get("schematics", null) is Dictionary:
 		return (p as Dictionary)["schematics"]
-	if DEFAULT_SCHEMATICS.has(String(bot_name)):
-		return DEFAULT_SCHEMATICS[String(bot_name)]
-	if p is Dictionary and (p as Dictionary).get("build_list", null) is Array:
-		return {"buy": (p as Dictionary)["build_list"]}
 	return {}
+
+
+func reels_policy() -> Dictionary:
+	var p: Variant = get(&"params")
+	if p is Dictionary and (p as Dictionary).get("reels", null) is Dictionary:
+		return (p as Dictionary)["reels"]
+	return {}
+
+
+## Stan automatu w zyciu bota: zycie (seed + nr), liczba zwyklych pociagniec i sekunda ostatniego.
+var _reels_key: Array = []
+var _reels_pulls: int = 0
+var _reels_last_s: float = -1.0e9
+
+
+## Akcja o danym id z available_actions() (takze kind reels, ktorego legal() nie zwraca) – tylko enabled.
+func _reel_action(id: StringName) -> Array[Dictionary]:
+	return all_actions().filter(func(a: Dictionary) -> bool: return a["id"] == id and bool(a["enabled"]))
+
+
+## Jeden krok automatu wg `params.reels` (opis kluczy przy REELS_PICK_ORDER). Kolejnosc: wybor Ocalonych z linii
+## (bez niego wajcha stoi), dokrecenie bonusu (darmowy), moc klasy, zwykly spin (odstep, okno, rezerwa piasku, limit).
+func reels_step() -> void:
+	var pol := reels_policy()
+	if pol.is_empty() or not bool(pol.get("enabled", false)) or not Run.is_alive:
+		return
+	var st := state()
+	var key := [int(st.get("seed", -1)), int(st.get("life", -1))]
+	if key != _reels_key:
+		_reels_key = key
+		_reels_pulls = 0
+		_reels_last_s = -1.0e9
+	var order: Array = pol.get("survivor", REELS_PICK_ORDER)
+	for guard in 8:
+		var picks := _reel_action(&"reels_survivor_pick")
+		if picks.is_empty():
+			break
+		var chosen := {}
+		for t: Variant in order:
+			for a in picks:
+				if String(a["params"].get("target", "")) == String(t):
+					chosen = a
+					break
+			if not chosen.is_empty():
+				break
+		if not bool(decide(chosen if not chosen.is_empty() else picks[0]).get("ok", false)):
+			break
+	for guard2 in 8:
+		if str((state().get("reels", {}) as Dictionary).get("mode", "")) != ReelSystem.MODE_BONUS:
+			break
+		var bonus := _reel_action(&"pull_lever")
+		if bonus.is_empty() or not bool(decide(bonus[0]).get("ok", false)):
+			break
+	if not Run.is_alive:
+		return
+	if bool(pol.get("class_power", false)):
+		for a in _reel_action(ReelClassPower.ACTION):
+			if ReelClassPower.ARMING.has(str((a.get("preview", {}) as Dictionary).get("effect", ""))):
+				decide(a)
+				break
+	st = state()
+	var now := float(st.get("seconds", 0.0))
+	var max_spins := int(pol.get("max_spins", 0))
+	if now < float(pol.get("from_s", 0.0)) or now > float(pol.get("until_s", 1.0e9)) \
+			or now - _reels_last_s < float(pol.get("every_s", 0.0)) or (max_spins > 0 and _reels_pulls >= max_spins):
+		return
+	var pull := _reel_action(&"pull_lever")
+	if pull.is_empty():
+		return
+	var cost_s := float((pull[0]["cost"] as Dictionary).get("sand_s", 0.0))
+	if float(st.get("sand_s", 0.0)) - cost_s < float(pol.get("reserve_sand_s", 0.0)):
+		return
+	if bool(decide(pull[0]).get("ok", false)):
+		_reels_pulls += 1
+		_reels_last_s = now
 
 
 func _build_from(pol: Dictionary) -> void:
@@ -637,17 +655,6 @@ func helper_step() -> void:
 			continue
 		seen[sid] = true
 		_decide_survivor(sid, pol)
-	for cls: Variant in pol.get("hire", []):
-		var st := state()
-		var info := _helper_class(st, str(cls))
-		if info.is_empty() or _free_machines_for(st, str(cls)) == 0:
-			continue
-		var a4 := _counter_action(str(info.get("hire_item", "")))
-		if a4.is_empty():
-			continue
-		var cur := str((a4["cost"] as Dictionary).keys()[0]) if not (a4["cost"] as Dictionary).is_empty() else "blood"
-		if float(st.get(cur, 0)) >= float((a4["cost"] as Dictionary).get(cur, 0)) * float(pol.get("hire_mult", 2)):
-			decide(a4)
 	for pair: Array in [["seats_mult", &"choir_buy_seat"], ["cauldrons_mult", &"alembic_buy_cauldron"]]:
 		if not pol.has(pair[0]):
 			continue
@@ -720,15 +727,11 @@ func trophy_step() -> void:
 		_try(_first(legal_of(&"trophy_burn").filter(func(a: Dictionary) -> bool:
 			return int(a["params"]["trophy"]) == tid)))
 	var helpers := int((state().get("helpers", {}) as Dictionary).get("count", 0))
-	# Z08 (D220): Tlum i Sito tylko w Ladzie – buy_counter {item: crowd|sieve} (klucze polityki bez zmian).
-	for pair: Array in [["crowd_mult", "crowd", "blood"], ["sieve_mult", "sieve", "souls"]]:
-		if not pol.has(pair[0]):
-			continue
-		if pair[1] == "crowd" and helpers < int(pol.get("crowd_min_helpers", 0)):
-			continue
-		var a := _counter_action(pair[1])
-		if not a.is_empty() and float(state().get(pair[2], 0)) \
-				>= float((a["cost"] as Dictionary).get(pair[2], 0)) * float(pol[pair[0]]):
+	# Z08 (D220): Tlum tylko w Ladzie – buy_counter {item: crowd}; Sito wypadlo ze sklepu 21.12.2026.
+	if pol.has("crowd_mult") and helpers >= int(pol.get("crowd_min_helpers", 0)):
+		var a := _counter_action("crowd")
+		if not a.is_empty() and float(state().get("blood", 0)) \
+				>= float((a["cost"] as Dictionary).get("blood", 0)) * float(pol["crowd_mult"]):
 			decide(a)
 
 
@@ -899,27 +902,6 @@ func _try_break(shackle_id: String, reserve: float) -> void:
 		if str(b["params"].get("item", "")) == "break_shackle" and str(b["params"].get("shackle", "")) == shackle_id \
 				and float(state().get("years", 0.0)) >= float(b["cost"].get("years", 0)) + reserve:
 			decide(b)
-			return
-
-
-## Q-179: reroll oferty demona za Lata (reroll_offer_max z polityki Lat), gdy oferta nie ma karty z pierwszej
-## rodziny `offer` polityki Stolu. Liczba rerolli w zyciu z preview akcji (gra liczy sama).
-func _reroll_offer(offer_pref: Array) -> void:
-	var pol := years_policy()
-	var max_n := int(pol.get("reroll_offer_max", 0))
-	if max_n <= 0 or offer_pref.is_empty():
-		return
-	var reserve := float(pol.get("years_reserve", 0.0))
-	for guard in max_n:
-		var picks := legal_of(&"pick_offer")
-		if picks.is_empty() or picks.any(func(a: Dictionary) -> bool:
-				return String(a["preview"].get("family", "")) == String(offer_pref[0])):
-			return
-		var rr := _first(legal_of(&"reroll_offer"))
-		if rr.is_empty() or int(rr.get("preview", {}).get("rerolls", 0)) >= max_n \
-				or float(state().get("years", 0.0)) < float(rr["cost"].get("years", 0)) + reserve:
-			return
-		if not bool(decide(rr).get("ok", false)):
 			return
 
 
@@ -1248,20 +1230,6 @@ func _crystal_stock(st: Dictionary) -> int:
 			for id: Variant in d:
 				n += int(d[id])
 	return n
-
-
-func _has_family(st: Dictionary, family: String) -> bool:
-	for m: Variant in st.get("machines", []):
-		if m is Dictionary and str(m.get("family", "")) == family:
-			return true
-	return false
-
-
-func _chip_active(st: Dictionary, id: String) -> bool:
-	for c: Variant in st.get("chips", []):
-		if c is Dictionary and str(c.get("id", "")) == id:
-			return true
-	return false
 
 
 ## Lista priorytetow: perk_priority albo `params.perk_priority` profilu bota strategii (Analityk).

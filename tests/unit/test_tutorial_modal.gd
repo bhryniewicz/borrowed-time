@@ -146,12 +146,12 @@ func test_queued_modals_one_after_another_without_expiry() -> void:
 
 func test_triggering_action_completes() -> void:
 	_quiet_life()
-	var r := GameAPI.decide({"id": "open_counter", "params": {}})
+	var r := GameAPI.decide({"id": "open_backroom", "params": {}})
 	assert_true(bool(r["ok"]), "akcja, ktora wyzwolila okno, konczy sie normalnie")
-	assert_eq(Run.screen(), &"counter")
-	assert_eq(String(GameAPI.tutorial_active()["flag"]), "FIRST_COUNTER")
-	assert_true(Hourglass.is_paused_by(&"tutorial_modal"), "D237: Lada nie pauzuje – stoi tylko okno samouczka")
-	assert_false(Hourglass.is_paused_by(&"counter"))
+	assert_eq(Run.screen(), &"backroom")
+	assert_eq(String(GameAPI.tutorial_active()["flag"]), "FIRST_BACKROOM")
+	assert_true(Hourglass.is_paused_by(&"tutorial_modal"), "D237: Zaplecze nie pauzuje – stoi tylko okno samouczka")
+	assert_false(Hourglass.is_paused_by(&"backroom"))
 	assert_false(GameAPI.decide({"id": "close_screen", "params": {}})["ok"])
 	_close()
 	assert_true(bool(GameAPI.decide({"id": "close_screen", "params": {}})["ok"]))
@@ -161,12 +161,12 @@ func test_triggering_action_completes() -> void:
 func test_screen_gate_waits_for_screen() -> void:
 	_quiet_life()
 	var e := TutorialSystem.entry_of(&"FIRST_KEY")
-	e["screen"] = "counter"
+	e["screen"] = "backroom"
 	EventBus.emit(&"key_gained", {"count": 1, "keys": 1, "source": "test"})
 	GameAPI.advance(DB.balance.s_to_ticks(60.0))
-	assert_eq(GameAPI.tutorial_active(), {}, "okno ekranu Lady czeka na Lade")
-	Meta.tutorial_flags["FIRST_COUNTER"] = true
-	GameAPI.decide({"id": "open_counter", "params": {}})
+	assert_eq(GameAPI.tutorial_active(), {}, "okno ekranu Zaplecza czeka na Zaplecze")
+	Meta.tutorial_flags["FIRST_BACKROOM"] = true
+	GameAPI.decide({"id": "open_backroom", "params": {}})
 	GameAPI.advance(1)
 	assert_eq(String(GameAPI.tutorial_active().get("flag", "")), "FIRST_KEY")
 

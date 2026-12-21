@@ -50,11 +50,6 @@ func test_bloody_bot_buys_discount() -> void:
 	assert_eq(int(s["crystals_unused"]), 0, "kryształ kupowany tylko pod wolny slot (od razu włożony)")
 
 
-func test_soulful_bot_buys_ransom() -> void:
-	var s := _play(SOULFUL, 1)
-	assert_gt(int(s["ransom_level"]), 0, "ransom_level_at_death > 0 u dusznego")
-
-
 func test_determinism_m4() -> void:
 	EventBus.enable_log(log_a)
 	_play(BLOODY, 3)

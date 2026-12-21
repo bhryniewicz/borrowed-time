@@ -267,15 +267,12 @@ func test_counter_item_unlock() -> void:
 	it.erase("requires_unlock")
 
 
-func test_counter_screen_does_not_pause() -> void:
-	Run.demon.clear()  # D250: INTRO mowi od startu zycia (testy: okna wylaczone – dymek)
-	rec = Recorder.new(["screen_opened", "pause_changed", "tutorial_shown"])
-	assert_true(bool(GameAPI.decide({"id": "open_counter", "params": {}})["ok"]))
-	assert_false(Hourglass.is_paused(), "D237: Lada nie pauzuje")
-	assert_eq(str(rec.call(&"of", "screen_opened")[0]["id"]), "counter")
-	assert_eq(str(rec.call(&"of", "tutorial_shown")[0]["flag"]), "FIRST_COUNTER")
-	GameAPI.decide({"id": "close_screen", "params": {}})
-	assert_false(Hourglass.is_paused())
+func test_no_counter_screen_action() -> void:
+	# 21.12.2026: ekranu Lady nie ma – sklep kupuje wprost buy_counter (bez open_counter).
+	for a: Dictionary in GameAPI.available_actions():
+		assert_ne(str(a["id"]), "open_counter")
+	assert_eq(GameAPI.decide({"id": "open_counter", "params": {}})["reason"], "not_available")
+	assert_eq(Run.screen(), &"")
 
 
 func test_counter_bought_event_payload() -> void:

@@ -426,46 +426,6 @@
       ]
     },
     {
-      "flag": "FIRST_COUNTER",
-      "key": "TUT_FIRST_COUNTER",
-      "event": "screen_opened",
-      "delay_s": 0,
-      "milestone": "M4",
-      "match": {
-        "id": "counter"
-      },
-      "priority": 15,
-      "screen": "counter",
-      "hint_target": "counter_demon",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "args": {
-        "restock": [
-          "counter.restock_s",
-          "mmss"
-        ]
-      },
-      "steps": [
-        {
-          "key": "TUT_FIRST_COUNTER",
-          "hint_target": "counter_demon"
-        },
-        {
-          "key": "TUT_FIRST_COUNTER_2",
-          "hint_target": "counter_item"
-        },
-        {
-          "key": "TUT_FIRST_COUNTER_3",
-          "hint_target": "counter_offer"
-        },
-        {
-          "key": "TUT_FIRST_COUNTER_4",
-          "hint_target": "counter_buy"
-        }
-      ]
-    },
-    {
       "flag": "FIRST_BACKROOM",
       "key": "TUT_FIRST_BACKROOM",
       "event": "screen_opened",
@@ -674,14 +634,14 @@
       },
       "priority": 10,
       "screen": "any",
-      "hint_target": "drafting_button",
+      "hint_target": "build_button",
       "skippable": true,
       "once_per": "game",
       "modal": true,
       "steps": [
         {
           "key": "TUT_FIRST_TIER3",
-          "hint_target": "drafting_button"
+          "hint_target": "build_button"
         }
       ]
     },

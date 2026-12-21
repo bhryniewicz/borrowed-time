@@ -14,7 +14,7 @@ krag: 1
 tryb: szybki
 seedy: [11, 12, 13, 14, 15, 16]
 zycia_na_sesje: 1
-metryki: [life_length_s, blood_total, souls_total, envelopes_bought_n, envelopes_by_kind, envelope_spent, env_cards_n, env_bad_n, black_outcome, env_sand_s, env_blood, env_souls, env_scrap, env_years, card_sand_s, gamble_sand_share, curses_applied_n, cards_shielded_n, curse_death, gamble_death, hand_added_n, hand_played_n, hand_burnt_n, card_play_rate, fine_print_n, fine_print_sign_rate, rerolls_n, reroll_bad_avoided, ash_pick, blessings_by_id, blood_unspent_share, tier2_bought, tier2_built, tier3_built, tier23_sand_s, workshop_sand_saved_s, workshop_schematic_saved_s, scars_per_life, sand_net_rate_60s_flow, actions_rejected, lives_ok]
+metryki: [life_length_s, blood_total, souls_total, envelopes_bought_n, envelopes_by_kind, envelope_spent, env_cards_n, env_bad_n, black_outcome, env_sand_s, env_blood, env_souls, env_scrap, env_years, card_sand_s, gamble_sand_share, curses_applied_n, cards_shielded_n, curse_death, gamble_death, hand_added_n, hand_played_n, hand_burnt_n, card_play_rate, fine_print_n, fine_print_sign_rate, rerolls_n, reroll_bad_avoided, ash_pick, blessings_by_id, blood_unspent_share, tier2_granted, tier2_built, tier3_built, tier23_sand_s, workshop_sand_saved_s, workshop_schematic_saved_s, scars_per_life, sand_net_rate_60s_flow, actions_rejected, lives_ok]
 wiersze: [life_length_s, envelope_spent, card_sand_s, curses_applied_n, reroll_bad_avoided, rerolls_n, gamble_death, envelopes_bought_n, blood_total, souls_total]
 kontrole:
   - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}

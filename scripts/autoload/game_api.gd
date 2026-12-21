@@ -37,7 +37,6 @@ const WHY_NO_PERKS: StringName = &"no_perks"
 const KIND_COUNTER: StringName = &"counter"
 const KIND_CRYSTAL: StringName = &"crystal"
 const KIND_BACKROOM: StringName = &"backroom"
-const SCREEN_COUNTER: StringName = &"counter"
 const SCREEN_BACKROOM: StringName = &"backroom"
 ## M5: ekran oferty demona (Drobny Druk; bez pauzy – D237). Akcja kind schematic: schematics_mark_seen.
 const KIND_SCHEMATIC: StringName = &"schematic"
@@ -476,13 +475,12 @@ func _floor_actions(out: Array[Dictionary]) -> void:
 			out.append(a3)
 
 
-## M4: Lada (open_counter, buy_counter per pozycja; Szal – per Maszyna), Zaplecze (open_backroom, open_room,
+## M4: sklep (buy_counter per pozycja – bez ekranu Lady od 21.12.2026; Szal – per Maszyna),
+## Zaplecze (open_backroom, open_room,
 ## build_room, use_key per cel, sacrifice per czesc), krysztaly (insert_crystal per Maszyna ze slotem × krysztal
 ## w zapasie; tylko pary z wolnym slotem i zapasem – jak place_victim).
 func _m4_actions(out: Array[Dictionary]) -> void:
 	var open := Run.screen() != &""
-	out.append(_action(&"open_counter", KIND_SCREEN, {}, {}, not open, WHY_SCREEN_OPEN if open else &"",
-		"ACTION_OPEN_COUNTER"))
 	out.append(_action(&"open_backroom", KIND_SCREEN, {}, {}, not open, WHY_SCREEN_OPEN if open else &"",
 		"ACTION_OPEN_BACKROOM"))
 	var in_backroom := Run.screen() == SCREEN_BACKROOM
@@ -710,8 +708,6 @@ func decide(action: Dictionary) -> Dictionary:
 			result["scars"] = Meta.scars
 		&"open_build":
 			result = _open_screen(SCREEN_BUILD, str(params.get("machine", "")))
-		&"open_counter":
-			result = _open_screen(SCREEN_COUNTER, "")
 		&"open_backroom":
 			result = _open_screen(SCREEN_BACKROOM, "")
 		&"open_room":

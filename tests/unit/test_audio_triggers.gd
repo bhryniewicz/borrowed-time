@@ -179,3 +179,11 @@ func test_alarm_loop_stops_on_death() -> void:
 	EventBus.emit(&"pause_changed", {"paused": false, "reason": "test", "reasons": []})
 	assert_false(h.is_loop_playing("alarm_loop"), "bez zycia recheck nie wlacza petli")
 	DB.reload()
+
+
+func test_quit_requested_releases_players() -> void:
+	# Movie Maker: playbacki zatrzymane dopiero w _exit_tree zostaja w AudioServer (wyciek przy wyjsciu, 21.12.2026).
+	hub.play_music(str((DB.audio["music"] as Dictionary).keys()[0]))
+	assert_ne(hub.music_id, "")
+	EventBus.quit_requested.emit({})
+	assert_eq(hub.music_id, "", "quit_requested: muzyka zdjeta od razu")

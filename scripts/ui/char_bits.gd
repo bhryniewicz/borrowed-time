@@ -242,15 +242,6 @@ static func section(text: String, color := Pal.BLOOD) -> HBoxContainer:
 	return row
 
 
-## Krótka nazwa postaci do miniatury rostera (`THE BUTCHER` → `BUTCHER`; przedrostek z `UI_THE_PREFIX`, PL pusty).
-static func short_name(c: Dictionary) -> String:
-	var n := TranslationServer.translate(str(c.get("name_key", "")))
-	var pre := TranslationServer.translate("UI_THE_PREFIX")
-	if pre != "UI_THE_PREFIX" and pre != "" and n.begins_with(pre):
-		return n.substr(pre.length())
-	return n
-
-
 ## Ikona Maszyny startowej (`icon_machine_<id>`, v3 192×192) w polu `box`; brak wpisu → `art_id` Maszyny.
 static func machine_icon(mdef: Resource, box_size: Vector2) -> TextureRect:
 	if mdef == null:

@@ -1,13 +1,13 @@
 {
-  "_howto": "7 Kręgów (L5, mechaniki/11 §2.10, kamień M9 §6). Krąg n dziedziczy wszystkie pola Kręgu n−1 i nadpisuje podane (DB.circle(n) scala). Pola: threshold (Próg lat), stage_pcts (progi Niepokoju jako % Progu – 6 etapów: WATCHFUL/UNEASY/TENSE/ANGRY/WRATHFUL/FURIOUS, decyzja autora 14.11.2026 (feedback); wcześniej 4), stage_counts (Kajdany na etap), scene_pct (Scena Demona zabiera floor(scene_pct × threshold) lat – Q-166 p. 12), shackle_choices (karty w wyborze Kajdan), drafting_no_pause (Stół kreślarski bez pauzy – C2; bez efektu od D237: żaden ekran decyzji nie pauzuje, pole zostaje do decyzji autora o regule Kręgu III), marked_mult (szansa Naznaczonego ×), years_price_mult (ceny w latach × – Lada i reroll), final_shackles (Ostatnie Kajdany na Scenie: 1 / Krąg VII 2), one_active_pact (Krąg V+: jeden Pakt – ScarTreeSystem.active_pacts, ekran M11), rule_key (zasada na ekranie NEW CIRCLE UNLOCKED – locale/strings.csv). Nadpisanie w pamięci (wym. 7): --override=circles.<n>.<pole>=<wartość> (balance.json → circles.<n> scalane na wierzch). Wartości ROBOCZE (Lata §7).",
+  "_howto": "7 Kręgów (L5, mechaniki/11 §2.10, kamień M9 §6). Krąg n dziedziczy wszystkie pola Kręgu n−1 i nadpisuje podane (DB.circle(n) scala). Pola: threshold (Próg lat), stage_pcts (progi Niepokoju jako % Progu – 6 etapów: WATCHFUL/UNEASY/TENSE/ANGRY/WRATHFUL/FURIOUS, decyzja autora 14.11.2026 (feedback); wcześniej 4), stage_counts (Kajdany na etap), scene_pct (Scena Demona zabiera floor(scene_pct × threshold) lat – Q-166 p. 12), shackle_choices (karty w wyborze Kajdan), marked_mult (szansa Naznaczonego ×), years_price_mult (ceny w latach × – Lada i reroll), final_shackles (Ostatnie Kajdany na Scenie: 1 / Krąg VII 2), one_active_pact (Krąg V+: jeden Pakt – ScarTreeSystem.active_pacts, ekran M11), rule_key (zasada na ekranie NEW CIRCLE UNLOCKED – locale/strings.csv). Nadpisanie w pamięci (wym. 7): --override=circles.<n>.<pole>=<wartość> (balance.json → circles.<n> scalane na wierzch). Wartości ROBOCZE (Lata §7).",
   "circles": [
     {"id": 1, "threshold": 100, "stage_pcts": [0.2, 0.4, 0.55, 0.7, 0.8, 0.9], "stage_counts": [1, 1, 1, 1, 1, 1], "scene_pct": 0.1,
-     "shackle_choices": 3, "drafting_no_pause": false, "marked_mult": 1.0, "years_price_mult": 1.0, "final_shackles": 1,
+     "shackle_choices": 3, "marked_mult": 1.0, "years_price_mult": 1.0, "final_shackles": 1,
      "one_active_pact": false, "rule_key": "CIRCLE_1_RULE", "note": "L1, L4 · Krąg I · decyzja autora 14.11.2026 (feedback): 6 etapów po 1 Kajdanach (20/40/55/70/80/90%), Scena na 100% bez zmian"},
     {"id": 2, "threshold": 125, "stage_pcts": [0.15, 0.35, 0.5, 0.65, 0.75, 0.85], "rule_key": "CIRCLE_2_RULE",
      "note": "L5 · progi −5 pp · 6 etapów (przeliczone z Kręgu I, decyzja autora 14.11.2026 (feedback)) · ROBOCZE"},
-    {"id": 3, "threshold": 150, "drafting_no_pause": true, "rule_key": "CIRCLE_3_RULE",
-     "note": "L5, C2 · czas leci przy Stole · ROBOCZE"},
+    {"id": 3, "threshold": 150, "rule_key": "CIRCLE_3_RULE",
+     "note": "L5 · tylko wyższy Próg (reguła „czas leci przy Stole” usunięta 21.12.2026 razem ze Stołem kreślarskim) · ROBOCZE"},
     {"id": 4, "threshold": 175, "scene_pct": 0.15, "rule_key": "CIRCLE_4_RULE", "note": "L5 · Scena 15% · ROBOCZE"},
     {"id": 5, "threshold": 200, "shackle_choices": 2, "one_active_pact": true, "rule_key": "CIRCLE_5_RULE",
      "note": "L5, D13b · 2 karty Kajdan, jeden Pakt (ekran M11) · ROBOCZE"},

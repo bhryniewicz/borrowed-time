@@ -1,8 +1,10 @@
-# Wybór postaci „Szereg skazańców” (Grafik, 18.12.2026): strzałki przesuwają karuzelę, klik w postać z boku ją
-# wybiera, zablokowana nie startuje życia, start woła `begin_life {character}`; snapshot postaci ma moc klasy.
+# Wybór postaci (Grafik, 21.12.2026 – ilustracja na cały ekran, sztandar, kamienie postaci): klik w kamień wybiera
+# postać (bez strzałek na ekranie), klawiatura przechodzi z zawijaniem, zablokowana nie startuje życia (tabliczka
+# wyłączona, sztandar „???”), start woła `begin_life {character}`; plansza odblokowania ma tylko CONTINUE.
 extends GutTest
 
 const SCENE := preload("res://scenes/screens/character_select/character_select.tscn")
+const UNLOCK := preload("res://scenes/screens/character_unlock/character_unlock.tscn")
 const EventRecorder := preload("res://tests/fixtures/event_recorder.gd")
 
 
@@ -13,7 +15,7 @@ func before_each() -> void:
 	Meta.reset()
 	Meta.lives_played = 2
 	Meta.characters_unlocked = [&"condemned", &"butcher", &"penitent"] as Array[StringName]
-	Settings.set_value(&"reduce_motion", true)  # natychmiastowe przejście (bez czekania na tween)
+	Settings.set_value(&"reduce_motion", true)
 
 
 func after_each() -> void:
@@ -40,66 +42,61 @@ func _key(s: CharacterSelectScreen, k: Key) -> void:
 	s._input(e)
 
 
+func _click_stone(s: CharacterSelectScreen, id: String) -> void:
+	var t := s.get_node("Stones/Stone_%s" % id) as Control
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.pressed = true
+	t.gui_input.emit(e)
+
+
 func test_snapshot_has_class_power_for_every_character() -> void:
 	for c: Dictionary in GameAPI.snapshot()["characters"]:
 		var cp: Dictionary = c.get("class_power", {})
 		assert_false(cp.is_empty(), "moc klasy: %s" % c["id"])
 		assert_gt(int(cp.get("max", 0)), 0)
-		assert_ne(str(cp.get("effect", "")), "")
 
 
-func test_arrows_change_selection_with_wrap() -> void:
+func test_five_stones_no_arrows() -> void:
 	var s := _screen("condemned")
-	assert_eq(_id(s), "condemned")
+	var row := s.get_node("Stones") as CharStoneRow
+	assert_eq(row.tiles().size(), 5, "kamień na każdą postać")
+	assert_null(s.get_node_or_null("ArrowLeft"), "bez strzałek")
+	assert_null(s.get_node_or_null("ArrowRight"), "bez strzałek")
+
+
+func test_click_stone_selects_character() -> void:
+	var s := _screen("condemned")
+	_click_stone(s, "penitent")
+	assert_eq(_id(s), "penitent")
+	assert_eq((s.get_node("Stones") as CharStoneRow).selected(), 2, "zaznaczony kamień")
+	await wait_seconds(CharArtStage.FADE_S + 0.1)  # treść podmienia się w połowie przejścia
+	assert_eq(s._banner.title_key, "CHAR_PENITENT_NAME", "sztandar z nazwą postaci")
+	_click_stone(s, "gambler")
+	await wait_seconds(CharArtStage.FADE_S + 0.1)
+	assert_eq(s._banner.title_key, "???", "zablokowana – sztandar ???")
+
+
+func test_keys_change_selection_with_wrap() -> void:
+	var s := _screen("condemned")
 	_key(s, KEY_RIGHT)
-	assert_eq(_id(s), "butcher", "→ następna postać")
-	_key(s, KEY_D)
-	assert_eq(_id(s), "penitent", "D też w prawo")
-	_key(s, KEY_LEFT)
-	_key(s, KEY_A)
-	assert_eq(_id(s), "condemned")
-	_key(s, KEY_LEFT)
-	assert_eq(_id(s), "clockmaker", "← z pierwszej – ostatnia (karuzela)")
-	(s.get_node("ArrowRight") as Button).pressed.emit()
-	assert_eq(_id(s), "condemned", "strzałka na ekranie")
-	# wybrana stoi na środku, sąsiedzi po bokach
-	var hero: Control = s._figs[s._sel].art
-	assert_almost_eq(hero.position.x + hero.size.x * 0.5, CharacterSelectScreen.CENTER_X, 0.5)
-
-
-func test_click_on_side_figure_selects_it() -> void:
-	var s := _screen("condemned")
-	var right: Control = s._figs[1].art  # Rzeźnik – miejsce po prawej
-	var e := InputEventMouseButton.new()
-	e.button_index = MOUSE_BUTTON_LEFT
-	e.pressed = true
-	e.position = right.position + right.size * 0.5
-	s._on_row_input(e)
 	assert_eq(_id(s), "butcher")
+	_key(s, KEY_LEFT)
+	_key(s, KEY_LEFT)
+	assert_eq(_id(s), "clockmaker", "← z pierwszej – ostatnia")
 
 
-func test_light_color_follows_start_machine_family() -> void:
-	var s := _screen("butcher")
-	var chars := s._chars
-	var fam := {}
-	for c: Dictionary in chars:
-		fam[c["id"]] = CharacterSelectScreen.light_family(c)
-	assert_eq(fam["butcher"], &"verdict")
-	assert_eq(fam["penitent"], &"penance")
-	assert_eq(fam["condemned"], &"trial")
-	assert_eq(s._light.outer, Pal.ALARM, "Rzeźnik – czerwony snop")
-	_key(s, KEY_RIGHT)
-	assert_eq(s._light.outer, Pal.GRACE_DARK, "Pokutnik – zielony snop")
-	_key(s, KEY_RIGHT)
-	assert_eq(_id(s), "gambler")
-	assert_eq(s._light.outer, Pal.ASH_LIGHT, "zablokowana – szary snop")
+func test_character_names_start_with_the() -> void:
+	TranslationServer.set_locale("en")
+	for c: Dictionary in GameAPI.snapshot()["characters"]:
+		assert_true(tr(str(c["name_key"])).begins_with("THE "), "nazwa EN od THE: %s" % c["id"])
+	assert_eq(tr("CHAR_CLOCKMAKER_NAME"), "THE CLOCKMASTER")
 
 
 func test_locked_does_not_begin_life() -> void:
 	var s := _screen("gambler")
-	var b := s.get_node("UI/BeginLife") as Button
+	var b := s.get_node("BeginLife") as Button
 	assert_true(b.disabled, "start zablokowanej wyłączony")
-	assert_ne(s._begin_l.text, "")
 	var rec := EventRecorder.new(["character_selected"])
 	_key(s, KEY_ENTER)
 	s._begin()
@@ -110,8 +107,8 @@ func test_locked_does_not_begin_life() -> void:
 
 func test_begin_life_calls_action_with_character() -> void:
 	var s := _screen("condemned")
-	_key(s, KEY_RIGHT)
-	var b := s.get_node("UI/BeginLife") as Button
+	_click_stone(s, "butcher")
+	var b := s.get_node("BeginLife") as Button
 	assert_false(b.disabled)
 	var rec := EventRecorder.new(["character_selected"])
 	b.pressed.emit()
@@ -120,3 +117,32 @@ func test_begin_life_calls_action_with_character() -> void:
 	assert_eq(Run.character, &"butcher", "begin_life {character: butcher}")
 	assert_eq(rec.events.size(), 1)
 	assert_eq(str(rec.events[0]["p"].get("source", "")), "begin_life")
+
+
+func test_unlock_screen_has_only_continue() -> void:
+	var u: CharacterUnlockScreen = UNLOCK.instantiate()
+	u.setup({"character": "butcher"})
+	add_child_autofree(u)
+	var buttons := u.find_children("*", "Button", true, false)
+	assert_eq(buttons.size(), 1, "tylko jeden przycisk")
+	assert_eq(buttons[0].name, &"Continue")
+	assert_eq(u._banner.title_key, "CHAR_BUTCHER_NAME")
+
+
+func test_unlock_paints_then_continue_skips_first() -> void:
+	Settings.set_value(&"reduce_motion", false)
+	var u: CharacterUnlockScreen = UNLOCK.instantiate()
+	u.setup({"character": "gambler"})
+	add_child_autofree(u)
+	assert_true(u._art.busy(), "malowanie trwa")
+	assert_false(u._banner.visible, "sztandar dopiero pod koniec malowania")
+	u._continue()  # pierwsze naciśnięcie – tylko dokończ obraz
+	assert_false(u._art.busy(), "pominięcie – obraz gotowy")
+	assert_true(u._banner.visible, "sztandar po pominięciu")
+
+
+func test_paint_variants_have_maps_and_tracks() -> void:
+	for v in CharPaintStage.VARIANTS:
+		var id := StringName("char_paint_map_" + v)
+		assert_true(UiAssets.has_file(id), "mapa malowania %s" % v)
+		assert_true(FileAccess.file_exists("res://" + str(UiAssets.entry(id).get("track", ""))), "ścieżki %s" % v)

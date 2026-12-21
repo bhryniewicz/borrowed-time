@@ -13,7 +13,7 @@ tryb: szybki
 seedy: [4000, 4001, 4002]
 zycia_na_sesje: 15
 grupuj_po_zyciu: true
-metryki: [life_length_s, tier2_goal_met, tier2_bought_buy, tier2_bought, tier2_built, tier3_bought, tier3_built,
+metryki: [life_length_s, tier2_granted, tier2_built, tier3_granted, tier3_built,
           tier23_sand_s, workshop_sand_saved_s, workshop_schematic_saved_s, scars_per_life, perks_after, blood_unspent_share,
           envelopes_bought_n, envelope_spent, card_sand_s, gamble_death, actions_rejected, lives_without_purchase, power_jump, lives_ok]
 kontrole:

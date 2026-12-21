@@ -43,8 +43,8 @@ func test_build_does_not_pause() -> void:
 	_open_and_check("open_build", &"build")
 
 
-func test_counter_does_not_pause() -> void:
-	_open_and_check("open_counter", &"counter")
+func test_backroom_does_not_pause() -> void:
+	_open_and_check("open_backroom", &"backroom")
 
 
 func test_upgrade_tree_does_not_pause() -> void:

@@ -204,13 +204,13 @@ func test_queue_cap_and_ttl() -> void:
 
 func test_screen_entry_waits_for_its_screen() -> void:
 	_quiet_life()
-	Meta.tutorial_flags["FIRST_COUNTER"] = true
+	Meta.tutorial_flags["FIRST_BACKROOM"] = true
 	var e := _entry("FIRST_KEY")
-	e["screen"] = "counter"
+	e["screen"] = "backroom"
 	EventBus.emit(&"key_gained", {"count": 1, "keys": 1, "source": "test"})
 	GameAPI.advance(3)
-	assert_eq(rec.count("tutorial_shown"), 0, "kwestia ekranu Lady czeka na Lade")
-	GameAPI.decide({"id": "open_counter"})
+	assert_eq(rec.count("tutorial_shown"), 0, "kwestia ekranu Zaplecza czeka na Zaplecze")
+	GameAPI.decide({"id": "open_backroom"})
 	GameAPI.advance(2)
 	assert_has(_shown(), "FIRST_KEY")
 	GameAPI.decide({"id": "close_screen"})

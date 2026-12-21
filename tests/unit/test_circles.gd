@@ -37,7 +37,6 @@ func test_inherit() -> void:
 	var c4 := DB.circle(4)
 	assert_almost_eq(float(c4["scene_pct"]), 0.15, 0.0001)
 	assert_eq(c4["stage_pcts"], [0.15, 0.35, 0.5, 0.65, 0.75, 0.85], "z Kregu II (6 etapow – feedback 14.11)")
-	assert_true(bool(c4["drafting_no_pause"]), "z Kregu III")
 	assert_eq(int(DB.circle(7)["shackle_choices"]), 2, "z Kregu V")
 	assert_almost_eq(float(DB.circle(7)["marked_mult"]), 0.75, 0.0001, "z Kregu VI")
 

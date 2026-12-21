@@ -1,73 +1,107 @@
-# Nagranie wyboru postaci „Szereg skazańców” (Grafik, 18.12.2026) na prawdziwym stanie: gra (main.tscn), Meta jak
-# w makiecie (3 z 5 odblokowane), BEGIN z menu → wybór postaci; strzałki w prawo przez wszystkie 5 postaci (w tym
-# zablokowane), w lewo, klik w postać z boku, w prawo na Rzeźnika i start życia (Enter).
+# Sonda ekranu wyboru postaci i planszy odblokowania (Grafik, 21.12.2026 – ilustracja na cały ekran, sztandar,
+# kamienie postaci, przejście czarną mgłą). Ekran stawiany wprost (bez main.tscn), Meta ustawiona z argumentów.
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
-#   res://tests/scenes/character_select_probe.tscn --write-movie <out>.avi --fixed-fps 60 -- [--locale=pl] \
-#   [--motion=reduced] [--hold=<s>]
+#   res://tests/scenes/character_select_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 8 -- \
+#   [--char=<id>] [--locked=<id,id>] [--unlock=<id>] [--tour=<id,id,…>] [--hold=<s>] [--hover=<id>] \
+#   [--locale=pl] [--motion=reduced] [--paint=a|b|c] [--tip=0|1]
+#   --char    – postać wybrana na starcie (domyślnie condemned)
+#   --locked  – postacie zablokowane (domyślnie żadna; „all” = wszystkie poza condemned)
+#   --unlock  – zamiast wyboru plansza odblokowania tej postaci
+#   --tour    – po kolei klik w kamienie tych postaci co --hold s (film przejść), na końcu wyjście
+#   --hover   – kursor nad kamieniem tej postaci (stan najechania)
+#   --paint   – wariant malowania planszy odblokowania (CharPaintStage.variant), --tip=0 bez końcówki pędzla
 extends Node
 
-const MAIN := preload("res://scenes/main/main.tscn")
+const SELECT := preload("res://scenes/screens/character_select/character_select.tscn")
+const UNLOCK := preload("res://scenes/screens/character_unlock/character_unlock.tscn")
+const ALL: Array[StringName] = [&"condemned", &"butcher", &"penitent", &"gambler", &"clockmaker"]
 
-var _hold := 1.2
+var _hold := 1.0
+var _tour: PackedStringArray = []
+var _hover := ""
+var _screen: Control
 
 
 func _ready() -> void:
+	var sel := "condemned"
+	var locked: PackedStringArray = []
+	var unlock := ""
 	for a in OS.get_cmdline_user_args():
+		var v := a.get_slice("=", 1)
 		if a.begins_with("--locale="):
-			TranslationServer.set_locale(a.get_slice("=", 1))
+			TranslationServer.set_locale(v)
 		elif a == "--motion=reduced":
 			Settings.reduce_motion = true
 		elif a.begins_with("--hold="):
-			_hold = float(a.get_slice("=", 1))
+			_hold = float(v)
+		elif a.begins_with("--char="):
+			sel = v
+		elif a.begins_with("--locked="):
+			locked = PackedStringArray(["butcher", "penitent", "gambler", "clockmaker"]) if v == "all" \
+				else v.split(",", false)
+		elif a.begins_with("--unlock="):
+			unlock = v
+		elif a.begins_with("--tour="):
+			_tour = v.split(",", false)
+		elif a.begins_with("--hover="):
+			_hover = v
+		elif a.begins_with("--paint="):
+			CharPaintStage.variant = v
+		elif a.begins_with("--tip="):
+			CharPaintStage.show_tip = v != "0"
 	Settings.persist = false
-	Settings.content_warning_seen = true
-	Settings.intro_seen = true
 	Settings.tutorial_skip = true
 	Save.enabled = false
 	Meta.reset()
 	Meta.tutorial_flags = {}
-	Meta.scars = 34
+	Meta.lives_played = 2
 	Meta.best_years = 9
 	Meta.best_life_s = 312
-	Meta.lives_played = 2
-	Meta.characters_unlocked = [&"condemned", &"butcher", &"penitent"] as Array[StringName]
 	Meta.character_goals = {"recruited_total": 6, "lives_by_character": {"condemned": 1, "penitent": 1}}
-	add_child(MAIN.instantiate())
+	var open: Array[StringName] = []
+	for id in ALL:
+		if not locked.has(String(id)):
+			open.append(id)
+	Meta.characters_unlocked = open
+	if unlock != "":
+		_screen = UNLOCK.instantiate()
+		_screen.setup({"character": unlock})
+	else:
+		_screen = SELECT.instantiate()
+		_screen.setup({"selected": sel})
+	add_child(_screen)
 	_run.call_deferred()
 
 
 func _run() -> void:
-	await _wait(0.3)
-	for a: Dictionary in GameAPI.available_actions():
-		if a["id"] == &"next_life" and a.get("enabled", true):
-			GameAPI.decide({"id": "next_life"})
-			break
-	await _wait(0.6)
-	print("probe character_select: screen=%s" % GameAPI.between_screen)
+	await _wait(0.4)
+	if _hover != "":
+		var t := _stone(_hover)
+		if t != null:
+			_move(t.get_global_rect().get_center())
+	if _tour.is_empty():
+		return
 	await _wait(_hold)
-	for i in 5:  # pełne koło w prawo: Rzeźnik, Pokutnik, Hazardzista (zabl.), Zegarmistrz (zabl.), Skazaniec
-		_key(KEY_RIGHT)
+	for id in _tour:
+		var t := _stone(id)
+		if t != null:
+			var p := t.get_global_rect().get_center()
+			_move(p)
+			_click(p)
 		await _wait(_hold)
-	_key(KEY_LEFT)
-	await _wait(_hold)
-	_click(Vector2(1280, 420))  # postać po prawej (Skazaniec)
-	await _wait(_hold)
-	_key(KEY_RIGHT)  # Rzeźnik
-	await _wait(_hold)
-	_key(KEY_ENTER)
-	await _wait(1.5)
-	print("probe character_select: after begin screen=%s alive=%s char=%s" % [GameAPI.between_screen, Run.is_alive,
-		Run.character])
+	print("probe character_select: tour done, selected=%s" % str((_screen as CharacterSelectScreen)._cur().get("id")))
 	get_tree().quit()
 
 
-func _key(k: Key) -> void:
-	for pressed in [true, false]:
-		var e := InputEventKey.new()
-		e.keycode = k
-		e.physical_keycode = k
-		e.pressed = pressed
-		Input.parse_input_event(e)
+func _stone(id: String) -> Control:
+	return _screen.get_node_or_null("Stones/Stone_%s" % id) as Control
+
+
+func _move(p: Vector2) -> void:
+	var e := InputEventMouseMotion.new()
+	e.position = p
+	e.global_position = p
+	Input.parse_input_event(e)
 
 
 func _click(p: Vector2) -> void:

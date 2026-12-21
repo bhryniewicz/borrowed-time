@@ -233,37 +233,18 @@ func _start_keys() -> void:
 				break
 
 
-## M5 – dodatki Analityka do polityki `schematics` (BotBase.schematic_step robi reszte):
-## `buy_reserve_sand_s` – schemat z `buy` tylko, gdy po zaplacie zostaje tyle piasku (BotBase kupuje, gdy enabled);
-## `buy_from_s` – tier II+ dopiero od tej sekundy zycia;
-## `max_tier` – schematy najwyzej tego tieru (kontrola „tylko tier I”).
-## `params.schematics_patch` – klucze nakladane na polityke profilu (sweep jednego klucza dla kazdego bota).
+## 21.12.2026 – polityka `schematics` to tylko budowa tier II/III po bonusie automatu (BotBase.schematic_step robi
+## reels_step + _build_from). `params.schematics_patch` – klucze nakladane na polityke profilu (sweep jednego klucza
+## dla kazdego bota).
 func schematic_policy() -> Dictionary:
 	var pol: Dictionary = super()
 	if params.get("schematics_patch", null) is Dictionary:
 		pol = pol.duplicate()
 		pol.merge(params["schematics_patch"], true)
-	if pol.is_empty() or not (pol.has("buy_reserve_sand_s") or pol.has("buy_from_s") or pol.has("max_tier")):
-		return pol
-	var st := state()
-	var sand := float(st.get("sand_s", 0.0))
-	var reserve := float(pol.get("buy_reserve_sand_s", 0.0))
-	var early := float(st.get("seconds", 0.0)) < float(pol.get("buy_from_s", 0.0))
-	var keep: Array = []
-	for a in GameAPI.available_actions():
-		if a["id"] != &"buy_schematic" or not String(a["params"]["schematic"]) in pol.get("buy", []):
-			continue
-		var tier := int(a.get("preview", {}).get("tier", 1))
-		if (early and tier > 1) or tier > int(pol.get("max_tier", 99)):
-			continue
-		if sand >= float(a.get("cost", {}).get("sand_s", 0.0)) + reserve:
-			keep.append(String(a["params"]["schematic"]))
-	var out := pol.duplicate()
-	out["buy"] = (pol.get("buy", []) as Array).filter(func(id: Variant) -> bool: return String(id) in keep)
-	return out
+	return pol
 
 
-## M6: po BotBase.helper_step (odbiór Alembiku, przypisanie wolnych, Ocaleni, najem) – `helpers.assign: "best"`
+## M6: po BotBase.helper_step (odbiór Alembiku, przypisanie wolnych, Ocaleni) – `helpers.assign: "best"`
 ## przenosi pomocnika do najlepszej wolnej Maszyny: rodzina wg `assign_families` (kolejność), potem wyższy tier
 ## (gra auto-przypisuje do jedynej pasującej – często startowej Próby, skąd pomocnik zabiera ofiary lepszym Maszynom).
 func helper_step() -> void:
@@ -317,7 +298,7 @@ func helper_policy() -> Dictionary:
 ## piąte i tak spala się samo) i płoną dopiero poniżej burn_below_sand_s; unhang_below_sand_s – poniżej zdejmij
 ## i spal jedno powieszone na krok (piasek = `trophies.burn_sand_s` × `trophies.unhang_burn_mult` z balance.json);
 ## specjalne (poza Klepsydrą) pal od razu, chyba że hang_specials: true.
-## Różaniec, Haki (hook_mult), Tłum/Sito (crowd_mult, crowd_min_helpers, sieve_mult) – jak BotBase.
+## Różaniec, Haki (hook_mult), Tłum (crowd_mult, crowd_min_helpers) – jak BotBase.
 const TROPHY_EXT_KEYS := ["hang_before_s", "burn_below_sand_s", "unhang_below_sand_s", "hold", "hang_specials"]
 
 
@@ -365,15 +346,11 @@ func trophy_step() -> void:
 	if pol.has("unhang_below_sand_s") and float(state().get("sand_s", 0.0)) < float(pol["unhang_below_sand_s"]):
 		_try(_first(legal_of(&"trophy_unhang_burn")))
 	var helpers := int((state().get("helpers", {}) as Dictionary).get("count", 0))
-	# Z08 (D220): Tlum i Sito tylko w Ladzie – buy_counter {item: crowd|sieve} (Mechanik, za zgoda Rezysera 14.11).
-	for pair: Array in [["crowd_mult", "crowd", "blood"], ["sieve_mult", "sieve", "souls"]]:
-		if not pol.has(pair[0]):
-			continue
-		if pair[1] == "crowd" and helpers < int(pol.get("crowd_min_helpers", 0)):
-			continue
-		var a := _counter_action(pair[1])
-		if not a.is_empty() and float(state().get(pair[2], 0)) \
-				>= float((a["cost"] as Dictionary).get(pair[2], 0)) * float(pol[pair[0]]):
+	# Z08 (D220): Tlum tylko w Ladzie – buy_counter {item: crowd}; Sito wypadlo ze sklepu 21.12.2026.
+	if pol.has("crowd_mult") and helpers >= int(pol.get("crowd_min_helpers", 0)):
+		var a := _counter_action("crowd")
+		if not a.is_empty() and float(state().get("blood", 0)) \
+				>= float((a["cost"] as Dictionary).get("blood", 0)) * float(pol["crowd_mult"]):
 			decide(a)
 
 
@@ -395,20 +372,15 @@ func economy() -> Dictionary:
 	return eco
 
 
-## M5: `scrapyard_at_victims: n` (zamiast `scrapyard: true`) – Zlomowisko dopiero, gdy licznik celu ktorejs rodziny
-## (snapshot schematics.progress) >= n (Zlom potrzebny tylko pod tier II/III).
+## 21.12.2026: `scrapyard_when_tier23: true` (zamiast `scrapyard: true`) – Zlomowisko dopiero, gdy bonus automatu
+## odblokowal schemat tier II/III (Zlom potrzebny tylko pod tier II/III; snapshot schematics.nodes[]: state bought,
+## tier, source ≠ start).
 func economy_step() -> void:
 	super()
 	var eco := economy()
-	if eco.has("scrapyard_at_victims"):
-		var best := 0
-		var prog: Variant = state().get("schematics", {}).get("progress", {})
-		if prog is Dictionary:
-			for fam: Variant in prog:
-				best = maxi(best, int((prog[fam] as Dictionary).get("victims", 0)))
-		if best >= int(eco["scrapyard_at_victims"]):
-			for a in legal_of(&"build_room"):
-				decide(a)
+	if bool(eco.get("scrapyard_when_tier23", false)) and _has_tier23_schematic():
+		for a in legal_of(&"build_room"):
+			decide(a)
 	allow_head = bool(eco.get("sacrifice_head", false))
 	if eco.has("sacrifice") and float(state().get("sand_s", 0.0)) < float(eco.get("sacrifice_below_sand_s", 0.0)):
 		var acts := legal_of(&"sacrifice")
@@ -443,3 +415,13 @@ func envelope_policy() -> Dictionary:
 		pol = pol.duplicate()
 		pol.merge(params["envelopes_patch"], true)
 	return pol
+
+
+func _has_tier23_schematic() -> bool:
+	var nodes: Variant = state().get("schematics", {}).get("nodes", [])
+	if nodes is Array:
+		for n: Variant in nodes:
+			if n is Dictionary and str(n.get("state", "")) == "bought" and int(n.get("tier", 1)) >= 2 \
+					and str(n.get("source", "")) != "start":
+				return true
+	return false

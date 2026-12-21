@@ -61,34 +61,18 @@
   ],
   "perk_priority_note": "M3 (Q-061, Q-064) · kolejność zakupów na Drzewie Blizn po każdym życiu (BotBase.buy_perks: za mało Blizn → oszczędza na następny z listy; zablokowany/wyryty → pomija). Projektant (Q-064) + wymagania (quartz_seed przed clockwork_heart, gałąź Hazardu przed turned_glass). Perki waiting_for_effect na liście tylko jako droga do wyższych węzłów albo styl (duszny: Pomocnicy, proba: Hazard). Strojenie od M13.",
   "schematics": {
-    "buy": [
-      "sand_cage",
-      "iron_maiden",
-      "great_wheel"
-    ],
     "build": [
       "iron_maiden",
       "great_wheel"
     ],
-    "offer": [
-      "verdict",
-      "trial",
-      "penance"
-    ],
     "make_room": true,
-    "build_reserve_sand_s": 30,
-    "buy_reserve_sand_s": 30,
-    "crystals": [
-      "quartz",
-      "garnet"
-    ]
+    "build_reserve_sand_s": 30
   },
-  "schematics_note": "M5 · polityka Stołu (BotBase.schematic_step + bot_strategy.schematic_policy): buy = kolejność schematów (z buy_reserve_sand_s 30 s = próg alarmu – zostaje piasek po zapłacie), build = sztuki tier II/III, offer = kolejność rodzin z oferty (pusta = odmowa), make_room = rozbiórka tier I pod Serię. Ekonomia: Złomowisko dopiero przy 10 ofiarach rodziny (scrapyard_at_victims). ROBOCZE – Analityk, strojenie M13.",
+  "schematics_note": "21.12.2026 · schematy: tier I od startu, tier II–III tylko z bonusu automatu – polityka `schematics` = budowa tego, co bonus odblokował (BotBase.schematic_step → _build_from): build = sztuki tier II/III, make_room = rozbiórka niższego tieru pod Serię, build_reserve_sand_s. Złomowisko dopiero po schemacie tier II/III (economy.scrapyard_when_tier23). ROBOCZE – Analityk.",
   "economy": {
-    "scrapyard_at_victims": 10,
+    "scrapyard_when_tier23": true,
     "discount_below_sand_s": 60,
     "discount_blood_mult": 2,
-    "frenzy_min_blood": 150,
     "crystals": [
       "quartz"
     ],
@@ -110,10 +94,6 @@
       "choir",
       "alembic"
     ],
-    "hire": [
-      "executioner"
-    ],
-    "hire_mult": 2,
     "leave": "fetch",
     "assign": "best",
     "assign_families": [
@@ -121,7 +101,7 @@
       "trial"
     ]
   },
-  "helpers_note": "M6 · polityka Ocalonych i pomocników (BotBase.helper_step + bot_strategy): survivor = kolejność opcji dla karty/Progu (recruit:<klasa> tylko przy wolnej Maszynie tej klasy), hire = najem na Ladzie (waluta ≥ cena × hire_mult), seats_mult/cauldrons_mult = zakup miejsca Chóru/kotła (Dusze ≥ cena × mult), leave = co zostawić pomocnikom (none/fetch/all). ROBOCZE – Analityk, strojenie M13.",
+  "helpers_note": "M6 · polityka Ocalonych i pomocników (BotBase.helper_step + bot_strategy): survivor = kolejność opcji dla karty/Progu (recruit:<klasa> tylko przy wolnej Maszynie tej klasy), seats_mult/cauldrons_mult = zakup miejsca Chóru/kotła (Dusze ≥ cena × mult), leave = co zostawić pomocnikom (none/fetch/all). Najem na Ladzie wypadł ze sklepu 21.12.2026. ROBOCZE – Analityk.",
   "trophies": {
     "hang": true,
     "hook_mult": 2,
@@ -129,7 +109,7 @@
     "crowd_min_helpers": 1,
     "rosary_class": "executioner"
   },
-  "trophies_note": "M7 · polityka Trofeów, Haków, Różańca i Zsypu (BotBase.trophy_step + bot_strategy.trophy_step – klucze w tools/sim/bots.md): hang (wieszaj/pal), hook_mult (Hak, gdy Krew ≥ cena × mult), crowd_mult + crowd_min_helpers (Tłum), sieve_mult (Sito), rosary_class. route.special = trasa Szczególnych (rare_policy). ROBOCZE – Analityk, strojenie M13.",
+  "trophies_note": "M7 · polityka Trofeów, Haków, Różańca i Zsypu (BotBase.trophy_step + bot_strategy.trophy_step – klucze w tools/sim/bots.md): hang (wieszaj/pal), hook_mult (Hak, gdy Krew ≥ cena × mult), crowd_mult + crowd_min_helpers (Tłum), rosary_class. Sito wypadło ze sklepu 21.12.2026. route.special = trasa Szczególnych (rare_policy). ROBOCZE – Analityk.",
   "envelopes": {
     "buy": [
       [
@@ -149,16 +129,14 @@
   "envelopes_note": "M8 · polityka Kopert (BotBase.envelope_step + bot_strategy._session_step/envelope_policy – klucze w tools/sim/bots.md): buy = [[id, mult]] kolejno (Krew/Dusze ≥ cena × mult; Czarna – piasek ≥ cena + black_reserve_s), free = darmowa z Talii, fine_print_max_seals = SIGN przy ≤ pieczęciach, play_hand = zagraj Rękę od razu, reroll = after_bad | before | \"\" (D110). ROBOCZE – Analityk, strojenie M13.",
   "years": {
     "last_chance": true,
-    "tribute_mult": 1.5,
     "seal_from_stage": 1,
     "years_reserve": 0,
-    "reroll_offer_max": 3,
     "key_year": true,
     "break_ids": [
       "heavy_sand"
     ]
   },
-  "years_note": "M9 · polityka Lat chciwego (BotBase.years_step, Q-179): klucze w tools/sim/bots.md; różnice vs DEFAULT_YEARS.greedy: Danina ×1,5 (zamiast 2), break_ids [heavy_sand]. ROBOCZE.",
+  "years_note": "M9 · polityka Lat (BotBase.years_step – klucze w tools/sim/bots.md): last_chance = Ostatnia Szansa przy alarmie, seal_from_stage = Pieczęć przed etapem ≥ n, years_reserve = lat zostaje po Pieczęci/Zerwaniu, break_tags/break_ids = Zerwanie Kajdan, prefer_tags = kolejność tagów przy wyborze Kajdan (brak = DEFAULT_PREFER_TAGS: economy, time, automation, spare, gamble, kill). krwawy/duszny = DEFAULT_YEARS. ROBOCZE – Analityk.",
   "upgrades": {
     "nodes": [
       "drive_bs_0",
@@ -171,5 +149,17 @@
     "reserve_s": 60,
     "spend_pct": 1.0
   },
-  "upgrades_note": "D269 (21.11.2026): prosto po PIERWSZY ODLEW (drive_bs_0 MOCNA DŹWIGNIA → drive_bs_1, dawne spring_bc_0–6), potem DRIVE → SPRING (BUDOWA jest teraz w DRIVE); rezerwa 60 s, wydaje 100% nadwyżki. Węzłów planned nie wpisywać do nodes. Klucze: BotBase.upgrade_step (nodes, branches, reserve_s, spend_pct, max_per_step, reserve_blood, reserve_souls) – tools/sim/bots.md. ROBOCZE – Analityk, strojenie M13."
+  "upgrades_note": "D269 (21.11.2026): prosto po PIERWSZY ODLEW (drive_bs_0 MOCNA DŹWIGNIA → drive_bs_1, dawne spring_bc_0–6), potem DRIVE → SPRING (BUDOWA jest teraz w DRIVE); rezerwa 60 s, wydaje 100% nadwyżki. Węzłów planned nie wpisywać do nodes. Klucze: BotBase.upgrade_step (nodes, branches, reserve_s, spend_pct, max_per_step, reserve_blood, reserve_souls) – tools/sim/bots.md. ROBOCZE – Analityk, strojenie M13.",
+  "reels": {
+    "enabled": true,
+    "every_s": 10,
+    "from_s": 20,
+    "reserve_sand_s": 20,
+    "survivor": [
+      "alembic",
+      "confessor",
+      "executioner"
+    ]
+  },
+  "reels_note": "21.12.2026 · polityka automatu (BotBase.reels_step, klucze w tools/sim/bots.md): enabled, every_s (min. odstęp między zwykłymi spinami, s życia), from_s/until_s (okno życia), reserve_sand_s (spin tylko, gdy po koszcie zostaje tyle piasku), max_spins (0 = bez limitu), survivor (kolejność wyboru Ocalonego z linii), class_power. Spiny bonusu i wybór Ocalonego – zawsze. ROBOCZE – Analityk."
 }

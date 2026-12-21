@@ -12,14 +12,14 @@ Kod: `scripts/sim/bot_random.gd` i `bot_base.gd` – Mechanik; boty strategii `s
 | `duszny` | `soulful` | Pokuta dla wszystkich z Duszami (Lekki/Średni/Skruszony/Ciężki/Niewinny), Zatwardziały do Próby; 1 Szklana Ścieżka; czeka na Pokutę do 20 s | jw.; `fallback_after_s` 20 | M2 | **działa** (M2: życie 161 s, 84% Dusz) |
 | `pol-na-pol` | `balanced` | trzyma proporcję Krew/Dusze w środku, Próba | `family_pref`, `reserve_sand_s` | M2–M5 | **działa** (M2: kod gotowy, bez kontroli w regresji – profil `pol-na-pol.json`: Klatka + Ścieżka, Średni wg Wagi `flex`) |
 | `proba` | `trial` | **bot kontrolny, nie styl gracza**: wszystko do Próby, 1 dodatkowa Skrzynia Kluczy (stres 10 000 rzutów: `bot.build_list` ×3) | `route.default`, `build_list`, `allow_nothing` | M2 | **działa** (`m2/m2_proba_10k`, `m2/m2_rodziny`) |
-| `automation` | `automation` | pomocnicy (Kat/Spowiednik) i samoczynne Maszyny | `helpers.*` (`survivor_policy` = `survivor`, `hire_when` = `hire`/`hire_mult`, `assign_policy` = `assign`/`assign_families`, `leave`), `attention_s` | M6 | **działa** (M6 2026-11-04: `scripts/sim/bots/bot_automation.gd`, profil `automation.json` – trasa i budowy jak pol-na-pol, Ocaleni najpierw na Spowiednika i Kata, najem ×1,5, `leave: all`, gałąź Pomocnicy w `perk_priority`) |
-| `hazardzista` | `gambler` | wszystko do Próby (jak `proba`), Stół: Słój Krwi → Cewka Losu; Czarna Koperta zawsze, gdy piasek ≥ cena + `black_reserve_s` (60 s), potem Czerwona/Szara za Krew ×1,5; podpisuje każdy Drobny Druk (≤ 3 pieczęci); REROLL po złej karcie; gałąź Hazardu najpierw w `perk_priority` | `envelopes` (= `envelope_policy`), `black_reserve_s` (= `black_threshold_s`), `fine_print_max_seals` (= `sign_if_seals_le`) | M8 | **działa** (M8 2026-11-05: `scripts/sim/bots/bot_gambler.gd`, profil `hazardzista.json`) |
-| `chciwy` | `greedy` | trasa i ekonomia krwawego; wydaje Lata: Pieczęć przed każdym etapem, reroll oferty Stołu (≤ 3/życie), Klucz na +1 rok, Ostatnia Szansa, Zerwanie Ciężkiego Piasku, rezerwa 0 | `years` (`seal_from_stage` = `seal_at_pct`, `prefer_tags` = `shackle_pref`, `tribute_mult` = `tribute_when`, `reroll_offer_max`, `key_year`, `break_ids`) | M9 | **działa** (M9 2026-11-07: `scripts/sim/bots/bot_greedy.gd` – Mechanik, Q-179; profil `chciwy.json`) |
-| `ostrozny` | `cautious` | kupuje tylko to, co bezpiecznie wydłuża życie: trasa pol-na-pol, na Ladzie tylko Upust i Okup (bez kryształów, Złomowiska, Szału) | `economy` (`sim/boty/ostrozny.json`), `reserve_sand_s` | M4 (M9–M13: Pieczęć, Ostatnia Szansa) | działa (M4) |
+| `automation` | `automation` | pomocnicy (Kat/Spowiednik) z Ocalonych i samoczynne Maszyny | `helpers.*` (`survivor_policy` = `survivor`, `assign_policy` = `assign`/`assign_families`, `leave`), `attention_s` | M6 | **działa** (M6 2026-11-04: `scripts/sim/bots/bot_automation.gd`, profil `automation.json` – trasa i budowy jak pol-na-pol, Ocaleni najpierw na Spowiednika i Kata, najem ×1,5, `leave: all`, gałąź Pomocnicy w `perk_priority`) |
+| `hazardzista` | `gambler` | wszystko do Próby (jak `proba`), schematy tier II–III z bonusu: Słój Krwi → Cewka Losu (kręci często: `reels` co 10 s); Czarna Koperta zawsze, gdy piasek ≥ cena + `black_reserve_s` (60 s), potem Czerwona/Szara za Krew ×1,5; podpisuje każdy Drobny Druk (≤ 3 pieczęci); REROLL po złej karcie; gałąź Hazardu najpierw w `perk_priority` | `envelopes` (= `envelope_policy`), `black_reserve_s` (= `black_threshold_s`), `fine_print_max_seals` (= `sign_if_seals_le`) | M8 | **działa** (M8 2026-11-05: `scripts/sim/bots/bot_gambler.gd`, profil `hazardzista.json`) |
+| `chciwy` | `greedy` | trasa i ekonomia krwawego; wydaje Lata: Pieczęć przed każdym etapem, Klucz na +1 rok, Ostatnia Szansa, Zerwanie Ciężkiego Piasku, rezerwa 0 | `years` (`seal_from_stage` = `seal_at_pct`, `prefer_tags` = `shackle_pref`, `key_year`, `break_ids`), `reels` (co 10 s, zapas 20 s) | M9 | **działa** (M9 2026-11-07: `scripts/sim/bots/bot_greedy.gd` – Mechanik, Q-179; profil `chciwy.json`) |
+| `ostrozny` | `cautious` | kupuje tylko to, co bezpiecznie wydłuża życie: trasa pol-na-pol, w sklepie tylko Upust (bez kryształów, Złomowiska, automatu); Okup wypadł ze sklepu 21.12.2026 | `economy` (`sim/boty/ostrozny.json`), `reserve_sand_s` | M4 (M9–M13: Pieczęć, Ostatnia Szansa) | działa (M4) |
 | `nowicjusz` | `novice` | sensownie (trasa i polityki pol-na-pol), ale z opóźnieniem i błędami | `novice.delay_min_s` 2, `delay_max_s` 6, `error_rate` 0,1 | M12 | działa (2026-11-09, Q-249) |
 | `optymalizator` | `optimizer` | wszystkie `bot_param` zestrojone (`tuner.py`) – górna granica | pełny zestaw | M13 | czeka |
 
-Wspólne parametry (`bot_param`, M13 §5): `reserve_sand_s`, `family_pref`, `build_when`, `crystal_to_schematic_pref`, `survivor_policy`, `hang_vs_burn`, `crowd_vs_sieve`, `envelope_policy`, `black_threshold_s`, `sign_if_seals_le`, `upgrade_policy`, `shackle_pref`, `seal_at_pct`, `tribute_when`, `perk_priority[]`, `delay_s`, `error_rate`.
+Wspólne parametry (`bot_param`, M13 §5): `reserve_sand_s`, `family_pref`, `build_when`, `survivor_policy`, `hang_vs_burn`, `crowd_policy`, `envelope_policy`, `black_threshold_s`, `sign_if_seals_le`, `upgrade_policy`, `shackle_pref`, `seal_at_pct`, `tribute_when`, `perk_priority[]`, `delay_s`, `error_rate`; od 21.12.2026 `reels` (polityka automatu – sekcja niżej).
 
 Priorytety kroku (wszystkie boty strategii): wymuszone (Kajdany, ekrany) → `place_victim` → Ocaleni → Trofea → zakupy → oferty → Ręka → nic. Między życiami: `perk_carve` wg `perk_priority`.
 
@@ -59,34 +59,46 @@ Od M1 (Q-019b zamknięte): `BotBase.legal()` pomija akcje `kind: debug` – bot 
 | Klucz | Co robi | Źródło |
 | --- | --- | --- |
 | `discount_below_sand_s`, `discount_blood_mult` | Upust, gdy piasek < próg i Krew ≥ cena × mnożnik | BotBase |
-| `ransom` | Okup jak najwcześniej | BotBase |
 | `scrapyard` | Złomowisko, gdy stać | BotBase |
-| `frenzy_min_blood`, `grace_min_souls` | Szał na pracującą Maszynę / Łaska przy Próbie | BotBase |
-| `crystals: [id]`, `insert: [id]` | kupno z oferty, kolejność wkładania | BotBase |
+| `scrapyard_when_tier23: true` | Złomowisko dopiero po schemacie tier II/III z bonusu (zamiast `scrapyard: true` od startu) | `bot_strategy.gd` |
+| ~~`ransom`, `frenzy_min_blood`, `grace_min_souls`~~ | **usunięte 21.12.2026** – Okup, Szał i Łaska poza sklepem (7 towarów: discount, crowd, quartz, floor_slot, bloodletting, hour_vial, credit_hour) | – |
+| `crystals: [id]`, `insert: [id]` | kupno z oferty (w sklepie tylko `quartz`), kolejność wkładania | BotBase |
 | `keys: [cel]` | kolejność użycia Klucza | BotBase (+ start życia w `bot_strategy.gd`) |
 | `debug_keys: n` | n Kluczy na start życia (`debug_add_key`, wymaga `pozwol_debug: true`) – zastępuje Kartę KEY do M8 | `bot_strategy.gd` (Analityk) |
 | `sacrifice: [część]`, `sacrifice_below_sand_s`, `sacrifice_head` | Lombard Ciała (D249, otwarty od startu; Kaplica z Kluczem usunięta) – jedna sztuka na krok, w kolejności listy, gdy piasek < próg (9999 = od razu, 60 = „ostatnia szansa”, kolejne sztuki przy kolejnych spadkach). Części: `finger` ×4, `ear` ×2, `eye` ×2, `hand` ×2, `leg` ×2, `head`. Głowa tylko z `sacrifice_head: true` (`BotBase.allow_head`); Głowa jako ostatnia = śmierć `body_gone`. Domyślnie żaden profil nie sprzedaje (krwawy/duszny/pol-na-pol bez polityki; **losowy** sprzedaje części losowo od startu, bez Głowy) | `bot_strategy.gd` (Mechanik) |
 
-Polityki pomiarowe M4 (scenariusze `m4/`): `domyslna` (DEFAULT_ECONOMY), `czas` = `{discount_below_sand_s: 60, discount_blood_mult: 2, ransom: true}` (obie waluty tylko na czas – porównanie stylów), `chciwy` = jak `czas`, ale `discount_blood_mult: 1`, `spam` = Upust zawsze, gdy stać (stres). Znane słabości DEFAULT_ECONOMY (Mechanik, informacyjnie): krwawy kupuje Kwarc ponad liczbę slotów (pula niewykorzystanych 0,475), oba boty stawiają Złomowisko, choć w M4 Złom nie ma ujścia.
+Polityki pomiarowe M4 (scenariusze `m4/`): `domyslna` (DEFAULT_ECONOMY), `czas` = `{discount_below_sand_s: 60, discount_blood_mult: 2, ransom: true}` (historyczne – Okup poza sklepem) (obie waluty tylko na czas – porównanie stylów), `chciwy` = jak `czas`, ale `discount_blood_mult: 1`, `spam` = Upust zawsze, gdy stać (stres). Znane słabości DEFAULT_ECONOMY (Mechanik, informacyjnie): krwawy kupuje Kwarc ponad liczbę slotów (pula niewykorzystanych 0,475), oba boty stawiają Złomowisko, choć w M4 Złom nie ma ujścia.
 
-## Stół kreślarski od M5 (`schematics`)
+## Schematy i automat od 21.12.2026 (`schematics`, `reels`)
 
-`BotBase.schematic_step()` (Mechanik) – runner woła po `economy_step()`: oferta (`offer` = kolejność rodzin; pusta = `decline_offer`), zakup schematów (`buy` po kolei, gdy `enabled`; brak kryształu → kup z Lady wg `crystals` i od razu wydaj), budowa po jednej sztuce z `build` (z `build_reserve_sand_s`; `make_room` = rozbiórka najniższego tieru bezczynnej). Polityka = pole `schematics` profilu, a gdy go brak – `DEFAULT_SCHEMATICS` (`bloody`, `soulful`; kupują wszystko z listy, gdy tylko stać – także 2 schematy tier II naraz).
+Decyzje autora 21.12.2026: schematów się nie kupuje – tier I wszystkie od startu życia, tier II–III tylko z nagrody `schematic` maszyny bonusowej (`grant(id, "reels")`); Stół kreślarski, cele schematów, oferta demona i dawna Lada usunięte. `BotBase.schematic_step()` (runner woła po `economy_step()`, nazwa zostaje dla runnera i testów) = `reels_step()` (automat) + `_build_from()` (budowa tego, co bonus odblokował). Stary opis Stołu (oferta, `buy`, `offer`, `crystals`, `buy_reserve_sand_s`, `buy_from_s`, `max_tier`, `scrapyard_at_victims`) – w git (przed 2026-12-21).
 
-Dodatki Analityka (`bot_strategy.gd`):
+`params.schematics` (budowa tier II/III po bonusie):
 
 | Klucz | Co robi |
 | --- | --- |
-| `schematics.buy_reserve_sand_s` | schemat z `buy` tylko, gdy po zapłacie zostaje tyle piasku (profile: 30 s = próg alarmu) |
-| `schematics.buy_from_s` | tier II+ dopiero od tej sekundy życia |
-| `schematics.max_tier` | najwyżej ten tier (kontrola „tylko tier I”: `{max_tier: 1, offer: []}`) |
-| `schematics_patch` / `economy_patch` (parametr bota) | klucze nakładane na politykę profilu – sweep jednego klucza dla wszystkich botów (`bot.schematics_patch: {…}`) |
-| `economy.scrapyard_at_victims: n` | Złomowisko dopiero przy n ofiarach którejś rodziny (`snapshot.schematics.progress`) – zamiast `scrapyard: true` od startu |
-| — | `_build` nie odbudowuje Maszyny rozebranej w tym życiu przez `make_room` (pętla rozbiórka ↔ budowa, 15 s piasku na obrót – znalezione 2026-11-03) |
+| `build: [id]` | po jednej sztuce każdej Maszyny tier II/III, gdy schemat zdobyty i stać (kolejność listy) |
+| `make_room: true` | gdy budowa nie ma miejsca – rozbierz najniższy tier stojący bezczynnie (najpierw darmowa startowa) |
+| `build_reserve_sand_s` | piasek zostawiany po budowie |
+| `schematics_patch` / `economy_patch` (parametr bota) | klucze nakładane na politykę profilu – sweep jednego klucza (`bot.schematics_patch: {…}`) |
+| `economy.scrapyard_when_tier23: true` | Złomowisko dopiero po schemacie tier II/III (`snapshot.schematics.nodes[]`: `bought`, tier ≥ 2, `source` ≠ `start`) |
 
-Profile M5 (2026-11-03): **krwawy** `buy [sand_cage, iron_maiden, great_wheel]`, `build [iron_maiden, great_wheel]`, oferta Wyrok → Próba → Pokuta; **duszny** `glass_walk, needle_chair, breath_chamber`; **pol-na-pol** `sand_cage, glass_walk, iron_maiden, needle_chair`; **proba** `clock_collar, coil_of_fate`; **ostrozny** tylko tier I, oferty odrzuca. Wszystkie: rezerwa 30 s, Złomowisko przy 10 ofiarach rodziny, `make_room`. Parametry z M5 §11 p. 7: `family_pref` = kolejność `offer`/`buy`, `take_offer_if` = `offer` (pusta = nigdy), `crystal_to_schematic_pref` = `crystals` (kryształ na schemat tylko, gdy jest jedynym brakiem).
+`params.reels` (polityka automatu, `BotBase.reels_step`; tylko akcje `pull_lever`, `reels_survivor_pick`, `reels_class_power` z `available_actions()`; `allow_reels` zostaje false – dotyczy tylko bota losowego):
 
-„Życie D7” (scenariusze `m5/`): konto-srednie + `hourglass.start_sand: 400` (z perkami 490 s startu → życie 10–13 min ≈ D7 życie 10) – do pomiaru cen przy długości życia z celu, dopóki krzywa życia jest poniżej D7.
+| Klucz | Znaczenie |
+| --- | --- |
+| `enabled` | false / brak klucza = bot nie rusza wajchy (`bot.reels: {}` w wariancie = bez automatu) |
+| `every_s` | min. odstęp między zwykłymi spinami (sekundy życia) |
+| `from_s`, `until_s` | okno życia, w którym bot kręci (domyślnie 0 … ∞) |
+| `reserve_sand_s` | spin tylko, gdy po koszcie (5 s) zostaje tyle piasku |
+| `max_spins` | limit zwykłych spinów w życiu (0 = bez limitu) |
+| `survivor: [cel]` | kolejność wyboru Ocalonego z linii: `alembic`, `confessor`, `executioner` (pierwszy dostępny; bez wyboru wajcha stoi – `reels_survivor_pending`) |
+| `class_power: bool` | użyj mocy klasy, gdy naładowana i uzbrajana (`free_spin`, `blood_x2`, `refund`) |
+| – (zawsze) | spiny bonusu (darmowe) bot dokręca od razu; wybór Ocalonego przed kolejnym spinem |
+
+Profile (2026-12-21, ROBOCZE): **krwawy / duszny / pol-na-pol / proba / automation** co 30 s od 0:30, zapas 60 s; **nowicjusz** co 45 s; **chciwy** co 10 s od 0:20, zapas 20 s; **hazardzista** co 10 s od 0:20, zapas 30 s; **ostrozny** bez automatu. Profile mają `schematics.build` (tier II/III), `make_room`, `build_reserve_sand_s` 30 i `economy.scrapyard_when_tier23`.
+
+Pomiar: `sim/wyniki/2026-12-21-schematy-z-bonusu/` (scenariusze `sim/scenariusze/automat/`).
 
 ## Ocaleni i pomocnicy od M6 (`helpers`)
 
@@ -95,7 +107,6 @@ Polityka `params.helpers` profilu (BotBase.helper_step – Mechanik; dodatki w `
 | Klucz | Znaczenie (parametr z M6 §11 p. 7) |
 | --- | --- |
 | `survivor: [opcja]` | `survivor_policy` – kolejność dla karty/Progu: `choir`, `alembic`, `recruit:<klasa>` (rekrutacja tylko przy wolnej Maszynie tej klasy, `recruit_min_machines`); pusta lista = bot nie decyduje (auto-trasa po 15 s) |
-| `hire: [klasa]`, `hire_mult` | `hire_when` – najem na Ladzie, gdy waluta ≥ cena × mult i jest wolna Maszyna klasy |
 | `seats_mult`, `cauldrons_mult` | zakup miejsca Chóru / kotła, gdy Dusze ≥ cena × mult |
 | `assign: best`, `assign_families` | `assign_policy` (Analityk) – pomocnik przenoszony do najlepszej wolnej Maszyny: rodzina wg listy, potem wyższy tier (auto-assign gry stawia go przy jedynej pasującej, często startowej Próbie – stamtąd zabiera ofiary lepszym Maszynom) |
 | `leave` | co bot zostawia pomocnikom: `none` (gracz zabiera wszystko – pierwszeństwo), `fetch` (domyślnie: nie zabiera ofiary, po którą pomocnik idzie, i nie zajmuje jego Maszyny w drodze), `all` (+ nie kładzie do Maszyny z pomocnikiem ofiar z jego Wag) |
@@ -104,7 +115,7 @@ Polityka `params.helpers` profilu (BotBase.helper_step – Mechanik; dodatki w `
 
 Profile M6 (2026-11-04): **krwawy** Kat najpierw (`recruit:executioner`), najem Kata ×2, Chór, Alembik; **duszny** Chór → Alembik → Spowiednik, miejsca ×2, kotły ×3; **pol-na-pol** Chór → Alembik → Kat; **ostrozny** Chór → Alembik (bez rekrutacji – kosztuje piasek); **proba** pusta polityka (auto-trasa); **automation** Spowiednik → Kat → Chór → Alembik, najem obu ×1,5, `leave: all`. Wszystkie (poza proba) `assign: best`, `leave: fetch`. Regresje M2/M3 grają z `parametry_bota: {economy: {}, helpers: {}}` (systemy M2/M3 bez Lady i bez decyzji o Ocalonych). Wynik M6: decyzja o Ocalonym nie zmienia długości życia (Chór/Alembik/auto ±1%), rekrutacja skraca (−5…−23%) – polityki ROBOCZE, strojenie M13.
 
-## Trofea, Haki, rzadcy, Tłum i Sito od M7 (`trophies`, `route.special`)
+## Trofea, Haki, rzadcy i Tłum od M7 (Sito wypadło 21.12.2026) (`trophies`, `route.special`)
 
 Polityka `params.trophies` profilu (BotBase.trophy_step – Mechanik; gdy profil nie ma klucza – `DEFAULT_TROPHIES` po nazwie bota: bloody/soulful). Rozszerzenia Analityka w `bot_strategy.gd` (gdy polityka ma któryś klucz z `TROPHY_EXT_KEYS`). Pusta polityka = bot nie zagląda do Hakowni (piąte Trofeum spala najstarsze – `trophy_auto_burnt`).
 
@@ -112,8 +123,7 @@ Polityka `params.trophies` profilu (BotBase.trophy_step – Mechanik; gdy profil
 | --- | --- |
 | `hang` | `hang_vs_burn` – true: wieszaj przy wolnym Haku, resztę pal; false: pal wszystko od razu |
 | `hook_mult` | kup Hak, gdy Krew ≥ cena × mult (brak = nie kupuje) |
-| `crowd_mult`, `crowd_min_helpers` | `crowd_vs_sieve` – kup poziom Tłumu, gdy Krew ≥ cena × mult i ma ≥ n pomocników |
-| `sieve_mult` | kup poziom Sita, gdy Dusze ≥ cena × mult |
+| `crowd_mult`, `crowd_min_helpers` | kup poziom Tłumu, gdy Krew ≥ cena × mult i ma ≥ n pomocników |
 | `rosary_class` | klasa pomocnika z Różańca (`rosary_pick`) |
 | `hang_before_s` (A) | wieszaj (i kupuj Haki) tylko do tej sekundy życia, potem pal – heurystyka H-M7-1 (c) |
 | `burn_below_sand_s` (A) | przy piasku poniżej – pal wszystko z tacy, nie wieszaj |
@@ -153,13 +163,11 @@ Profile M8 (2026-11-05): **krwawy** Czerwona ×2 → Szara ×2, Talia → Czerwo
 | Klucz | Znaczenie |
 | --- | --- |
 | `last_chance: bool` | `use_last_chance` przy alarmie, gdy stać (12 lat) – uzbrojenie, działa przy 0:00 |
-| `tribute_mult: x` | Danina (`buy_counter tribute`), gdy Krew ≥ cena × x |
 | `seal_from_stage: n` | Pieczęć (5 lat), gdy najbliższy niezaliczony etap ≥ n (1–4) |
 | `years_reserve: n` | tyle lat zostaje po Pieczęci/Zerwaniu |
 | `break_tags: [tag]` | Zerwanie (12 lat) noszonych Kajdan tych tagów |
 | `prefer_tags: [tag]` | kolejność tagów przy wyborze Kajdan (`shackle_pref`) |
 | `break_ids: [shackle]` | Zerwanie noszonych Kajdan po id (przed `break_tags`; Q-179) |
-| `reroll_offer_max: n` | reroll oferty Stołu za Lata, gdy brak karty z pierwszej rodziny `schematics.offer`, najwyżej n/życie (Q-179) |
 | `key_year: bool` | Klucz na +1 rok, gdy żaden cel z `economy.keys` nie jest dostępny (Q-179) |
 | `seal_first: bool` | przy Pieczęci na etapie 2 Kajdan – najpierw `seal_pick` |
 

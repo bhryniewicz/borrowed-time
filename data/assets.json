@@ -18690,7 +18690,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-condemned.png",
-      "note": "Postać grywalna v4d (Skazaniec) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Postać grywalna v4d (Skazaniec) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -18710,7 +18710,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-condemned-locked.png",
-      "note": "Sylwetka zablokowanej postaci v4d (Skazaniec): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Sylwetka zablokowanej postaci v4d (Skazaniec): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -18730,7 +18730,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "v6: borrowed-time-pulapki-i-tla/tla-postaci/tla/charbg-condemned.png (19.11.2026) – art/v6_charbg/gen_charbg.py",
-      "note": "Tło postaci v6 (D267) 1920×1080 natywnie, Linear; podłoga y≈918 (stopy postaci); prawa część pod panelem (kompromis)",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Tło postaci v6 (D267) 1920×1080 natywnie, Linear; podłoga y≈918 (stopy postaci); prawa część pod panelem (kompromis)",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -18788,7 +18788,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-condemned.png (głowa)",
-      "note": "Miniatura głowy v4d (Skazaniec) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Miniatura głowy v4d (Skazaniec) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -18804,7 +18804,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-condemned-locked.png (głowa)",
-      "note": "Czarna sylwetka głowy v4d (Skazaniec) 108×108 – kafel zablokowanej postaci na wyborze v6.",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Czarna sylwetka głowy v4d (Skazaniec) 108×108 – kafel zablokowanej postaci na wyborze v6.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -18820,7 +18820,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-butcher.png",
-      "note": "Postać grywalna v4d (Rzeźnik) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Postać grywalna v4d (Rzeźnik) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -18840,7 +18840,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-butcher-locked.png",
-      "note": "Sylwetka zablokowanej postaci v4d (Rzeźnik): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Sylwetka zablokowanej postaci v4d (Rzeźnik): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -18860,7 +18860,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "v6: borrowed-time-pulapki-i-tla/tla-postaci/tla/charbg-butcher.png (19.11.2026) – art/v6_charbg/gen_charbg.py",
-      "note": "Tło postaci v6 (D267) 1920×1080 natywnie, Linear; podłoga y≈918 (stopy postaci); prawa część pod panelem (kompromis)",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Tło postaci v6 (D267) 1920×1080 natywnie, Linear; podłoga y≈918 (stopy postaci); prawa część pod panelem (kompromis)",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -18918,7 +18918,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-butcher.png (głowa)",
-      "note": "Miniatura głowy v4d (Rzeźnik) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Miniatura głowy v4d (Rzeźnik) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -18934,7 +18934,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-butcher-locked.png (głowa)",
-      "note": "Czarna sylwetka głowy v4d (Rzeźnik) 108×108 – kafel zablokowanej postaci na wyborze v6.",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Czarna sylwetka głowy v4d (Rzeźnik) 108×108 – kafel zablokowanej postaci na wyborze v6.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -18950,7 +18950,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-penitent.png",
-      "note": "Postać grywalna v4d (Pokutnik) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Postać grywalna v4d (Pokutnik) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -18970,7 +18970,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-penitent-locked.png",
-      "note": "Sylwetka zablokowanej postaci v4d (Pokutnik): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Sylwetka zablokowanej postaci v4d (Pokutnik): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -18991,7 +18991,7 @@
       "status": "ok",
       "sketch": true,
       "source": "v3: replace/bg-penitent.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; tło postaci (Pokutnik) 640×360 ×3 = 1920×1080",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; tło postaci (Pokutnik) 640×360 ×3 = 1920×1080",
       "filter": "linear",
       "display_scale": 1.0,
       "_old_size": [
@@ -19054,7 +19054,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-penitent.png (głowa)",
-      "note": "Miniatura głowy v4d (Pokutnik) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Miniatura głowy v4d (Pokutnik) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -19070,7 +19070,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-penitent-locked.png (głowa)",
-      "note": "Czarna sylwetka głowy v4d (Pokutnik) 108×108 – kafel zablokowanej postaci na wyborze v6.",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Czarna sylwetka głowy v4d (Pokutnik) 108×108 – kafel zablokowanej postaci na wyborze v6.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -19086,7 +19086,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-gambler.png",
-      "note": "Postać grywalna v4d (Hazardzista) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Postać grywalna v4d (Hazardzista) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -19106,7 +19106,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-gambler-locked.png",
-      "note": "Sylwetka zablokowanej postaci v4d (Hazardzista): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Sylwetka zablokowanej postaci v4d (Hazardzista): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -19127,7 +19127,7 @@
       "status": "ok",
       "sketch": true,
       "source": "v3: replace/bg-gambler.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; tło postaci (Hazardzista) 640×360 ×3 = 1920×1080",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; tło postaci (Hazardzista) 640×360 ×3 = 1920×1080",
       "filter": "linear",
       "display_scale": 1.0,
       "_old_size": [
@@ -19190,7 +19190,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-gambler.png (głowa)",
-      "note": "Miniatura głowy v4d (Hazardzista) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Miniatura głowy v4d (Hazardzista) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -19206,7 +19206,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-gambler-locked.png (głowa)",
-      "note": "Czarna sylwetka głowy v4d (Hazardzista) 108×108 – kafel zablokowanej postaci na wyborze v6.",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Czarna sylwetka głowy v4d (Hazardzista) 108×108 – kafel zablokowanej postaci na wyborze v6.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -19222,7 +19222,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-clockmaker.png",
-      "note": "Postać grywalna v4d (Zegarmistrz) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Postać grywalna v4d (Zegarmistrz) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -19242,7 +19242,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-clockmaker-locked.png",
-      "note": "Sylwetka zablokowanej postaci v4d (Zegarmistrz): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Sylwetka zablokowanej postaci v4d (Zegarmistrz): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -19263,7 +19263,7 @@
       "status": "ok",
       "sketch": true,
       "source": "v3: replace/bg-clockmaker.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; tło postaci (Zegarmistrz) 640×360 ×3 = 1920×1080",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; tło postaci (Zegarmistrz) 640×360 ×3 = 1920×1080",
       "filter": "linear",
       "display_scale": 1.0,
       "_old_size": [
@@ -19326,7 +19326,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-clockmaker.png (głowa)",
-      "note": "Miniatura głowy v4d (Zegarmistrz) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Miniatura głowy v4d (Zegarmistrz) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -19342,7 +19342,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-clockmaker-locked.png (głowa)",
-      "note": "Czarna sylwetka głowy v4d (Zegarmistrz) 108×108 – kafel zablokowanej postaci na wyborze v6.",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Czarna sylwetka głowy v4d (Zegarmistrz) 108×108 – kafel zablokowanej postaci na wyborze v6.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -19358,7 +19358,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "source": "art/bible/wzorce/tla/tlo_cellar12.png (wzorzec ComfyUI) – kadr cover 1920×1080, przesunięcie w pionie 0,12 (jak makieta A)",
-      "note": "Tło wyboru postaci „Szereg skazańców” (18.12.2026, makieta A) – piwnica z łukami; ekran sam przyciemnia i winietuje. Do podmiany przez autora (jedno id: CharacterSelectScreen.BG_ID).",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – Tło wyboru postaci „Szereg skazańców” (18.12.2026, makieta A) – piwnica z łukami; ekran sam przyciemnia i winietuje. Do podmiany przez autora (jedno id: CharacterSelectScreen.BG_ID).",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -19375,7 +19375,7 @@
       "status": "ok",
       "sketch": true,
       "source": "v3: replace/bg-locked.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; tło zablokowanej postaci",
+      "note": "NIEUŻYWANE (21.12.2026: ekran wyboru i plansza odblokowania postaci przebudowane – ilustracja postaci na cały ekran `char_screen_<id>`; plik zostaje do decyzji autora) – SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; tło zablokowanej postaci",
       "filter": "linear",
       "display_scale": 1.0,
       "_old_size": [
@@ -19383,6 +19383,234 @@
         360
       ],
       "_old_scale": 3
+    },
+    {
+      "id": "char_screen_condemned",
+      "file": "assets/sprites/characters/screen/char_screen_condemned.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "poprawki autora 21.12.2026 (scratchpad poprawki/…/pracownik_nowy.png) – ilustracja ComfyUI przerobiona wg uwag autora",
+      "note": "Ilustracja postaci na cały ekran (tło + postać): wybór postaci i plansza odblokowania (21.12.2026). Id z kodu: `char_screen_<id postaci>`.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "char_screen_butcher",
+      "file": "assets/sprites/characters/screen/char_screen_butcher.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "poprawki autora 21.12.2026 (scratchpad poprawki/…/rzeznik_po2.png) – ilustracja ComfyUI przerobiona wg uwag autora",
+      "note": "Ilustracja postaci na cały ekran (tło + postać): wybór postaci i plansza odblokowania (21.12.2026). Id z kodu: `char_screen_<id postaci>`.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "char_screen_penitent",
+      "file": "assets/sprites/characters/screen/char_screen_penitent.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "poprawki autora 21.12.2026 (scratchpad poprawki/…/mnich_bez_oczu.png) – ilustracja ComfyUI przerobiona wg uwag autora",
+      "note": "Ilustracja postaci na cały ekran (tło + postać): wybór postaci i plansza odblokowania (21.12.2026). Id z kodu: `char_screen_<id postaci>`.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "char_screen_gambler",
+      "file": "assets/sprites/characters/screen/char_screen_gambler.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "poprawki autora 21.12.2026 (scratchpad poprawki/…/hazardzista_po.png) – ilustracja ComfyUI przerobiona wg uwag autora",
+      "note": "Ilustracja postaci na cały ekran (tło + postać): wybór postaci i plansza odblokowania (21.12.2026). Id z kodu: `char_screen_<id postaci>`.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "char_screen_clockmaker",
+      "file": "assets/sprites/characters/screen/char_screen_clockmaker.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "poprawki autora 21.12.2026 (scratchpad poprawki/…/piata_po2.png) – ilustracja ComfyUI przerobiona wg uwag autora",
+      "note": "Ilustracja postaci na cały ekran (tło + postać): wybór postaci i plansza odblokowania (21.12.2026). Id z kodu: `char_screen_<id postaci>`.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "char_paint_map_a",
+      "file": "assets/sprites/characters/paint/char_paint_map_a.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
+      "track": "assets/sprites/characters/paint/char_paint_track_a.json",
+      "note": "Mapa malowania planszy odblokowania postaci – wariant a: szeroki pędzel, 13 łuków, ~3 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
+      "filter": "nearest"
+    },
+    {
+      "id": "char_paint_map_b",
+      "file": "assets/sprites/characters/paint/char_paint_map_b.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
+      "track": "assets/sprites/characters/paint/char_paint_track_b.json",
+      "note": "Mapa malowania planszy odblokowania postaci – wariant b: podmalówka w chłodnym fiolecie + drugie przejście ze szczegółem i kolorem, ~4,2 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
+      "filter": "nearest"
+    },
+    {
+      "id": "char_paint_map_b2",
+      "file": "assets/sprites/characters/paint/char_paint_map_b2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
+      "track": "assets/sprites/characters/paint/char_paint_track_b2.json",
+      "note": "Mapa malowania planszy odblokowania postaci – wariant b2 (domyślny, wybór autora 21.12.2026): jak b, ale oba przejścia od razu w kolorze (pierwsze zgrubne, rozmyte; drugie – szczegół), bez laserunku, ~3,8 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
+      "filter": "nearest"
+    },
+    {
+      "id": "char_paint_map_c",
+      "file": "assets/sprites/characters/paint/char_paint_map_c.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
+      "track": "assets/sprites/characters/paint/char_paint_track_c.json",
+      "note": "Mapa malowania planszy odblokowania postaci – wariant c: suchy, szybki, ekspresyjny – wiele krótkich pociągnięć, prześwity, ~2,2 s. Tekstura DANYCH (nie obraz), RGB bez alfy: R + G>>4 czas dotarcia farby 12 bit, G&15 cień włosia, B czas podmalówki; shader char_paint_reveal czyta texelFetch. `track` – ścieżki pędzla (JSON). Wspólna dla wszystkich ilustracji `char_screen_<id>`.",
+      "filter": "nearest"
+    },
+    {
+      "id": "char_glyph_condemned",
+      "file": "assets/ui/char_select/glyph_condemned.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_stone_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
+      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): klucz; pixel art 28 px ×3, tokeny palety, obrys ink."
+    },
+    {
+      "id": "char_glyph_butcher",
+      "file": "assets/ui/char_select/glyph_butcher.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_stone_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
+      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): tasak; pixel art 28 px ×3, tokeny palety, obrys ink."
+    },
+    {
+      "id": "char_glyph_penitent",
+      "file": "assets/ui/char_select/glyph_penitent.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_stone_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
+      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): krzyż; pixel art 28 px ×3, tokeny palety, obrys ink."
+    },
+    {
+      "id": "char_glyph_gambler",
+      "file": "assets/ui/char_select/glyph_gambler.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_stone_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
+      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): trzy karty; pixel art 28 px ×3, tokeny palety, obrys ink."
+    },
+    {
+      "id": "char_glyph_clockmaker",
+      "file": "assets/ui/char_select/glyph_clockmaker.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_stone_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
+      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): zegar; pixel art 28 px ×3, tokeny palety, obrys ink."
+    },
+    {
+      "id": "char_glyph_unknown",
+      "file": "assets/ui/char_select/glyph_unknown.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_stone_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
+      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): znak zapytania (postać zablokowana); pixel art 28 px ×3, tokeny palety, obrys ink."
     },
     {
       "id": "pact_seal_pact_of_hours",

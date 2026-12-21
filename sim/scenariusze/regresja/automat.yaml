@@ -1,0 +1,29 @@
+# Regresja automatu (po 21.12.2026): boty grają na automacie przez GameAPI (polityka `reels` z sim/boty/*.json), tier II–III
+# wchodzi z bonusu, Złomowisko buduje się po schemacie. Wariant `bonus-wymuszony` (reels.tier_huge_lines 1) – bonus co kilka
+# spinów, żeby przećwiczyć ścieżkę: Ocaleni z linii → bonus → schemat → Złom → Maszyna tier II/III.
+nazwa: automat
+hipoteza: "bot gra na automacie bez odrzuconych akcji; z wymuszonym bonusem dostaje i buduje tier II–III"
+kryterium: "0 alarmów: kod 0, determinizm, 0 odrzuconych akcji, spiny > 0, w wariancie wymuszonym ≥ 1 bonus i ≥ 1 schemat w większości żyć"
+typ: regresja
+nadpisania_stale: {circles.1.threshold: 100000}
+warianty:
+  - {_etykieta: baza}
+  - {_etykieta: bonus-wymuszony, reels.tier_huge_lines: 1}
+postacie: [condemned]
+boty: [krwawy, duszny]
+meta: { profil: nowe }
+krag: 1
+tryb: szybki
+seedy: [1, 2, 3]
+zycia_na_sesje: 1
+determinizm: true
+metryki: [life_length_s, reel_spins, reel_cost_share, reel_bonus_n, reel_schematics_n, reel_first_schematic_s, reel_payout,
+          tier2_granted, tier3_granted, tier23_built_n, scrapyard_built_at_s, scrap_wait_share, blood_total, souls_total,
+          events_total, actions_rejected, lives_ok]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: PUSTY DZIENNIK ŻYCIA, metryka: events_total, zakres: [1, 1000000]}
+  - {nazwa: BOT NIE GRA NA AUTOMACIE, metryka: reel_spins, zakres: [1, 1000]}
+  - {nazwa: BRAK BONUSU W WYMUSZONYM WARIANCIE, metryka: reel_bonus_n, wariant_zawiera: "bonus-wymuszony", zakres: [1, 1000], wymagana: false}
+  - {nazwa: ZŁOM BLOKUJE > 25% ŻYCIA (D14d), metryka: scrap_wait_share, zakres: [0, 0.25], wymagana: false}
+cele: [life_length_s]
