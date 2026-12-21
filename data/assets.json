@@ -59699,6 +59699,126 @@
       "status": "placeholder",
       "source": "v3: art/v3/gen_trial_grenze.py – krój Grenze Gotisch Black (OFL, art/v3/src/fonty_proba/grenzegotisch_OFL.txt), style z art/v3/makiety/uklad_grenze.py, 21.12.2026",
       "note": "atlas liter planszy „OSTATECZNA PRÓBA” do przełącznika układu (TrialTitle, ReelBonusBanner.layout_id / --trial-layout): styl „OSTATECZNA”, pochylenie 8°; 3 warstwy na glif (back, inner, face)"
+    },
+    {
+      "id": "level_select_bg",
+      "file": "assets/sprites/v3/level_select/level-bg.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_select.py (proceduralnie, 21.12.2026 – ROBOCZE, szkic kompozycji; docelowo grafika autora)",
+      "note": "Tło ekranu wyboru poziomu (makieta 21.12.2026): lej Kręgu I z trzema bramami na półkach (poziomy 1–3), niższe Kręgi zasugerowane w mgle; prostokąty bram w level-select.json. Na cały ekran ×2 liniowo.",
+      "display_scale": 2.0,
+      "filter": "linear"
+    },
+    {
+      "id": "level_select_glow_1",
+      "file": "assets/sprites/v3/level_select/level-glow-1.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_select.py (proceduralnie, 21.12.2026 – ROBOCZE, szkic kompozycji; docelowo grafika autora)",
+      "note": "Mapa światła poziomu 1 (RGB na czerni, gra dodaje blend ADD nad level_select_bg z kryciem 0…1): wnętrze bramy 1, poświata mgły, akcent kadru – blady fiolet (spokój).",
+      "display_scale": 2.0,
+      "filter": "linear"
+    },
+    {
+      "id": "level_select_glow_2",
+      "file": "assets/sprites/v3/level_select/level-glow-2.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_select.py (proceduralnie, 21.12.2026 – ROBOCZE, szkic kompozycji; docelowo grafika autora)",
+      "note": "Mapa światła poziomu 2 (RGB na czerni, gra dodaje blend ADD nad level_select_bg z kryciem 0…1): wnętrze bramy 2, poświata mgły, akcent kadru – żar.",
+      "display_scale": 2.0,
+      "filter": "linear"
+    },
+    {
+      "id": "level_select_glow_3",
+      "file": "assets/sprites/v3/level_select/level-glow-3.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_select.py (proceduralnie, 21.12.2026 – ROBOCZE, szkic kompozycji; docelowo grafika autora)",
+      "note": "Mapa światła poziomu 3 (RGB na czerni, gra dodaje blend ADD nad level_select_bg z kryciem 0…1): wnętrze bramy 3, poświata mgły, akcent kadru – krew + czerwień z dna leja.",
+      "display_scale": 2.0,
+      "filter": "linear"
+    },
+    {
+      "id": "level_glyph_1",
+      "file": "assets/ui/level_select/glyph_level_1.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
+      "note": "Glif na kamieniu poziomu trudności (ekran wyboru poziomu, układ A – CharStoneRow): jedna czaszka (poziom 1); pixel art 28 px ×3, tokeny palety, obrys ink."
+    },
+    {
+      "id": "level_glyph_2",
+      "file": "assets/ui/level_select/glyph_level_2.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
+      "note": "Glif na kamieniu poziomu trudności (ekran wyboru poziomu, układ A – CharStoneRow): dwie czaszki (poziom 2); pixel art 28 px ×3, tokeny palety, obrys ink."
+    },
+    {
+      "id": "level_glyph_3",
+      "file": "assets/ui/level_select/glyph_level_3.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
+      "note": "Glif na kamieniu poziomu trudności (ekran wyboru poziomu, układ A – CharStoneRow): trzy czaszki (poziom 3); pixel art 28 px ×3, tokeny palety, obrys ink."
+    },
+    {
+      "id": "level_glyph_locked",
+      "file": "assets/ui/level_select/glyph_level_locked.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
+      "note": "Glif na kamieniu poziomu trudności (ekran wyboru poziomu, układ A – CharStoneRow): kłódka (poziom zablokowany); pixel art 28 px ×3, tokeny palety, obrys ink."
     }
   ]
 }

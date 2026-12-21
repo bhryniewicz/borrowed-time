@@ -2155,3 +2155,26 @@ UI_CS_CLOCKMAKER_BANE_SUB,{blood} Blood every {every},{blood} Krwi co {every}
 SCREEN_TITLE_SHOP,SHOP,SKLEP
 SCREEN_TITLE_ALEMBIC,ALEMBIC,ALEMBIK
 SCREEN_TITLE_MACHINES,MACHINES,MASZYNY
+UI_LEVEL_CIRCLE_TITLE,CIRCLE I · LIMBO,KRĄG I · OTCHŁAŃ
+UI_LEVEL_WORK_ORDER,WORK ORDER · CIRCLE I,ZLECENIE · KRĄG I
+UI_LEVEL_1_NAME,INSPECTION,INSPEKCJA
+UI_LEVEL_2_NAME,EVICTION,EKSMISJA
+UI_LEVEL_3_NAME,LIQUIDATION,LIKWIDACJA
+UI_LEVEL_1_DESC,A routine visit. The demon is still polite.,Rutynowa wizyta. Demon jest jeszcze uprzejmy.
+UI_LEVEL_2_DESC,He knows why we came. He will not leave quietly.,"Wie, po co przyszliśmy. Nie wyjdzie po cichu."
+UI_LEVEL_3_DESC,Nothing of him stays in this Circle. Not even the walls.,Nic z niego nie zostanie w tym Kręgu. Nawet ściany.
+UI_LEVEL_DUE_LBL,YEARS OWED,LATA DŁUGU
+UI_LEVEL_DUE_SUB,the demon's due,dług demona
+UI_LEVEL_SAND_LBL,SAND FALLS,PIASEK SPADA
+UI_LEVEL_SAND_SUB,hourglass speed,tempo klepsydry
+UI_LEVEL_WAVE_LBL,DAMNED PER WAVE,POTĘPIENI NA FALĘ
+UI_LEVEL_WAVE_SUB,from the Chute,ze Zsypu
+UI_LEVEL_PAY,UNDEVIL INC. PAYS,UNDEVIL INC. PŁACI
+UI_LEVEL_PAY_FMT,SCARS ×{m},BLIZNY ×{m}
+UI_LEVEL_STAMP,UNDEVIL INC.,UNDEVIL INC.
+UI_LEVEL_STAMP_SUB,FORM 9-I,DRUK 9-I
+UI_LEVEL_LOCKED_DESC,Clearance pending. Close the previous order first.,Brak uprawnień. Najpierw zamknij poprzednie zlecenie.
+UI_LEVEL_UNLOCK_FMT,CLOSE {level} ONCE,ZAMKNIJ RAZ: {level}
+UI_LEVEL_BEGIN,DESCEND,ZEJDŹ
+UI_LEVEL_LIFT,LIFT · CIRCLE I,WINDA · KRĄG I
+UI_LEVEL_SEALED,CIRCLES II-IX · SEALED,KRĘGI II-IX · ZAMKNIĘTE

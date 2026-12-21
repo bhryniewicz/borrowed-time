@@ -30,6 +30,10 @@ const DIM_LOCKED := 0.86
 const GLYPH_IDLE := 0.78  # jasność glifu niewybranego kamienia
 const UNKNOWN_ID := &"char_glyph_unknown"
 
+## Przedrostek id glifu (`<prefix><id>`) i glif zablokowanego kamienia – ekran wyboru poziomu podaje własne.
+var glyph_prefix := "char_glyph_"
+var locked_glyph: StringName = UNKNOWN_ID
+
 var _items: Array = []  # [{id, unlocked}]
 var _sel := 0
 var _hover := -1
@@ -151,7 +155,7 @@ func _draw_tile(t: Control, i: int) -> void:
 		t.draw_polygon(pts, PackedColorArray([tint]), uvs, _stone)
 	else:
 		t.draw_colored_polygon(pts, Pal.PANEL * tint)
-	var gid := StringName("char_glyph_%s" % str(it.get("id", ""))) if unlocked else UNKNOWN_ID
+	var gid := StringName(glyph_prefix + str(it.get("id", ""))) if unlocked else locked_glyph
 	if UiAssets.has(gid):
 		var tex := UiAssets.texture(gid, Vector2i(int(GLYPH), int(GLYPH)))
 		var gsz := Vector2(GLYPH, GLYPH)

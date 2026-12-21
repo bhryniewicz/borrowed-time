@@ -15,7 +15,7 @@ const VARIANTS: PackedStringArray = ["a", "b", "b2", "c", "d1", "d2", "d3", "d4"
 const FADE_S := 0.35
 const UNDER_SIZE := Vector2i(96, 54)  # podmalówka: ilustracja zmniejszona (rozmycie przy filtrze liniowym)
 
-static var variant := "b2"
+static var variant := "e4a"
 static var show_tip := true
 
 var _mat: ShaderMaterial

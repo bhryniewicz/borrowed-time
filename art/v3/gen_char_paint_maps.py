@@ -436,7 +436,7 @@ def plan_e2b() -> Plan:
     return _finish_e(p, t, False, 0.95)
 
 
-def _serpentine(p: Plan, *, brush, gap_x, col_dur, turn_dur, fixes, fix_w, lanes=1, t0=0.05):
+def _serpentine(p: Plan, *, brush, gap_x, col_dur, turn_dur, fixes, fix_w, lanes=1, t0=0.05, fix_dur=(0.1, 0.14)):
     """Ciągła serpentyna węższym pędzlem (ruch ręki kolumnami w prawo) + krótkie „poprawki” za frontem.
     `lanes` – kilka rąk naraz: ekran dzielony na pasy w pionie, w każdym własna serpentyna (start lekko przesunięty)."""
     r = p.rng
@@ -473,8 +473,8 @@ def _serpentine(p: Plan, *, brush, gap_x, col_dur, turn_dur, fixes, fix_w, lanes
         ln = r.uniform(140, 300)
         d = np.array([math.cos(a), math.sin(a)]) * ln * 0.5
         w = r.uniform(*fix_w)
-        st = ct + r.uniform(0.02, 0.15)
-        du = r.uniform(0.1, 0.14)
+        st = ct + r.uniform(0.02, 0.15) * fix_dur[0] / 0.1
+        du = r.uniform(*fix_dur)
         p.add((cx - d[0], cy - d[1]), (cx + d[0], cy + d[1]), r.uniform(-30, 30), (w * 1.1, w, w * 0.6), st, du,
               dry=0.5, dry_from=0.4, ease_a=1.4, front=0.3, edge=0.16, lag=0.04, track=False)
         end = max(end, min(st + du, end + 0.05))
@@ -484,15 +484,22 @@ def _serpentine(p: Plan, *, brush, gap_x, col_dur, turn_dur, fixes, fix_w, lanes
 def plan_e4a() -> Plan:
     """e4a: dwie ręce naraz (górny i dolny pas), serpentyny pędzlem ~190 px, z poprawkami; z końcówką pędzla."""
     p = Plan("e4a", 2.0, 71)
-    t = _serpentine(p, brush=190, gap_x=150, col_dur=0.09, turn_dur=0.03, fixes=18, fix_w=(100, 150), lanes=2)
-    return _finish_e(p, t, True, 0.6)
+    # 22.12.2026: wolniej o ~28% (spokojniejsza ręka), kolumny ciaśniej – cieńsze szczeliny, domykane szybciej
+    t = _serpentine(p, brush=190, gap_x=138, col_dur=0.115, turn_dur=0.038, fixes=18, fix_w=(100, 150), lanes=2,
+                    fix_dur=(0.13, 0.18))
+    p = _finish_e(p, t, True, 0.6)
+    p.meta["settle_delay"] = [0.05, 0.14]
+    return p
 
 
 def plan_e4b() -> Plan:
     """e4b: trzy pasy naraz, gęstsza serpentyna pędzlem ~150 px, więcej poprawek; bez końcówki."""
     p = Plan("e4b", 2.0, 73)
-    t = _serpentine(p, brush=150, gap_x=118, col_dur=0.065, turn_dur=0.025, fixes=30, fix_w=(90, 140), lanes=3)
-    return _finish_e(p, t, False, 0.8)
+    t = _serpentine(p, brush=150, gap_x=110, col_dur=0.084, turn_dur=0.032, fixes=30, fix_w=(90, 140), lanes=3,
+                    fix_dur=(0.13, 0.18))
+    p = _finish_e(p, t, False, 0.8)
+    p.meta["settle_delay"] = [0.05, 0.14]
+    return p
 
 
 def plan_c() -> Plan:
@@ -604,7 +611,7 @@ def build(plan: Plan):
     under = [s for s in plan.strokes if s.pas == 1]
     T2, S2 = paint_pass(main, "przejście")
     if plan.meta.get("settle_local"):  # warianty e: dziury domyka farba sąsiadów zaraz po przejściu pędzla
-        settle_local(T2, plan.meta["settle"][1], 79)
+        settle_local(T2, plan.meta["settle"][1], 79, tuple(plan.meta.get("settle_delay", (0.1, 0.26))))
     else:
         fill_holes(plan, T2, S2, 2, plan.meta["fill"])
     settle(T2, plan.meta["settle"], 77)
