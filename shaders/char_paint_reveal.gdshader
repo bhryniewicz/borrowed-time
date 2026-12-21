@@ -5,6 +5,9 @@
 // Warstwy: grunt (`ground` + płótno) → podmalówka (rozmyta ilustracja w chłodnym fiolecie, `under_tex`) → farba
 // (ilustracja; świeża farba przez `wet_len` jaśniejsza, ze smugami włosia) → laserunek akcentów (czerwienie /
 // zielenie wracają na końcu plamami, z krótkim rozbłyskiem) → koniec: dokładnie ilustracja.
+// `two_pass` (warianty g): farba z R/G to CAŁY obraz bez koloru (podmalówka w szarościach, `grisaille`), a kolor kładzie
+// drugie przejście – czas 11 bit i włosie z B + A mapy. `dab_n` > 0 (g3): akcenty (czerwienie / zielenie) wchodzą
+// osobno, krótkimi dotknięciami pędzla `dabs` / `dab_dirs` / `dab_cols` (miejsca liczy CharPaintStage z ilustracji).
 // `tip_*` – końcówka pędzla (ciemne, rozmyte włosie jadące po czole pociągnięcia; parametr `tip_on`).
 // `fade_only` („Ogranicz ruch”): zwykłe przenikanie z gruntu. Ilustracja świata (filtr liniowy) – poza paletą UI.
 shader_type canvas_item;
@@ -21,6 +24,13 @@ uniform bool has_under = false;
 uniform bool under_color = false;  // b2: podmalówka w kolorach ilustracji (rozmyta), nie monochrom
 uniform bool glaze_on = true;      // b2: bez osobnego laserunku akcentów
 uniform vec2 glaze = vec2(2.2, 2.85);
+uniform bool two_pass = false;
+const int DABS = 12;
+uniform int dab_n = 0;
+uniform vec4 dabs[DABS];      // x, y, pół szerokości, czas startu
+uniform vec4 dab_dirs[DABS];  // kierunek (x, y), pół długości, czas trwania
+uniform vec4 dab_cols[DABS];  // kolor akcentu
+uniform float dab_end = 9.0;
 uniform bool fade_only = false;
 uniform float fade = 1.0;
 uniform vec4 ground : source_color = vec4(0.051, 0.047, 0.059, 1.0);
@@ -91,6 +101,37 @@ vec3 brush_tip(vec2 p, vec3 col) {
 	return mix(col, tip_col.rgb, k);
 }
 
+// podmalówka wariantów g: kształty i cienie w neutralnej szarości, trochę zgrubnie i kontrastowo (bez koloru)
+vec3 grisaille(vec3 img, vec3 blurred) {
+	float l = mix(lum(img), lum(blurred), 0.35);
+	l = max(0.0, l * 1.42 - 0.022);
+	return l * vec3(1.0, 0.95, 1.09);
+}
+
+// świeży kolor: nasycenie i jasność ponad docelowe, ze smugami włosia; schnie do ilustracji
+vec3 wet_color(vec3 img, float wet, float sh) {
+	vec3 c = max(mix(vec3(lum(img)), img, 1.0 + 0.8 * wet), vec3(0.0));
+	return c * (1.0 + wet * wet_gain * (0.5 + 1.1 * (sh - 0.5)));
+}
+
+// krótkie dotknięcie pędzla: x – krycie, y – wilgoć, z – włosie
+vec3 dab_at(int i, vec2 p) {
+	vec2 d = p - dabs[i].xy;
+	vec2 dir = dab_dirs[i].xy;
+	float a = dot(d, dir) / dab_dirs[i].z;
+	float c = dot(d, vec2(-dir.y, dir.x)) / dabs[i].z;
+	if (abs(a) > 1.4 || abs(c) > 1.2) {
+		return vec3(0.0);
+	}
+	float seed = float(i) * 9.7;
+	float hair = vnoise(vec2(c * 13.0 + seed, a * 0.9)) * 0.6 + vnoise(vec2(c * 34.0 + seed, a * 2.2)) * 0.4;
+	float shape = 1.0 - smoothstep(0.78, 0.86, abs(c) * 0.9 + 0.3 * (0.6 - hair) + 0.25 * a * a * abs(c));
+	shape *= step(a, 1.25 - 0.9 * hair) * step(-1.15 + 0.5 * hair, a);
+	float at = dabs[i].w + dab_dirs[i].w * clamp(a * 0.5 + 0.5, 0.0, 1.0);
+	float k = shape * smoothstep(at, at + 0.025, t_sec);
+	return vec3(k, k * (1.0 - smoothstep(at + 0.03, at + 0.34, t_sec)), hair);
+}
+
 void fragment() {
 	vec4 img = texture(TEXTURE, UV);
 	if (fade_only) {
@@ -136,7 +177,39 @@ void fragment() {
 		float wet = a2 * (1.0 - smoothstep(t2, t2 + wet_len, t_sec));
 		// świeża farba: połysk i smugi włosia, na czole najmocniej
 		paint = paint * (1.0 + wet * wet_gain * (0.55 + 0.9 * (sh - 0.5))) + wet * 0.035 * vec3(0.85, 0.8, 0.95);
-		col = mix(col, paint, a2);
+		if (two_pass) {
+			vec3 base = grisaille(img.rgb, texture(under_tex, UV).rgb);
+			base = base * (1.0 + wet * wet_gain * (0.55 + 0.9 * (sh - 0.5))) + wet * 0.03;
+			col = mix(col, base, a2);
+			float b8 = floor(m.b * 255.0 + 0.5);
+			float a8 = 255.0 - floor(m.a * 255.0 + 0.5);
+			float lo = floor(a8 / 16.0);
+			float t3 = (b8 * 8.0 + lo) / 2047.0 * duration;
+			float sh3 = (a8 - lo * 16.0) / 15.0;
+			float a3 = smoothstep(t3, t3 + soft, t_sec);
+			float wet3 = a3 * (1.0 - smoothstep(t3, t3 + wet_len, t_sec));
+			vec3 c3 = wet_color(img.rgb, wet3, sh3);
+			if (dab_n > 0) {
+				float acc = accent_mask(img.rgb);
+				float k = smoothstep(dab_end, dab_end + 0.2, t_sec);  // drobne akcenty spoza dotknięć
+				float w = 0.0;
+				vec3 smear = vec3(0.0);
+				for (int i = 0; i < dab_n; i++) {
+					vec3 q = dab_at(i, p);
+					k = max(k, q.x);
+					w = max(w, q.y);
+					smear = max(smear, dab_cols[i].rgb * q.y * (0.25 + 0.75 * q.z));
+				}
+				c3 = mix(c3, base, acc);
+				col = mix(col, c3, a3);
+				col = mix(col, wet_color(img.rgb, w, 0.7), k * acc);
+				col += smear * 0.62;  // mokra smuga akcentu wokół – schnie i znika
+			} else {
+				col = mix(col, c3, a3);
+			}
+		} else {
+			col = mix(col, paint, a2);
+		}
 		col = brush_tip(p, col);
 		float fin = smoothstep(duration - 0.22, duration, t_sec);
 		COLOR = vec4(mix(col, img.rgb, fin), 1.0);

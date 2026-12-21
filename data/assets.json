@@ -19785,6 +19785,54 @@
       "filter": "nearest"
     },
     {
+      "id": "char_paint_map_g1",
+      "file": "assets/sprites/characters/paint/char_paint_map_g1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
+      "track": "assets/sprites/characters/paint/char_paint_track_g1.json",
+      "note": "Mapa malowania planszy odblokowania – wariant g1 (21.12.2026, kierunek autora: całość, potem kolor): 5 zamachów f2 bez koloru, potem kolor tymi samymi zamachami, 2,4 s. Tekstura DANYCH RGBA: R + G podmalówka, B + A kolor (gen_char_paint_maps.py).",
+      "filter": "nearest"
+    },
+    {
+      "id": "char_paint_map_g2",
+      "file": "assets/sprites/characters/paint/char_paint_map_g2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
+      "track": "assets/sprites/characters/paint/char_paint_track_g2.json",
+      "note": "Mapa malowania planszy odblokowania – wariant g2 (21.12.2026, kierunek autora: całość, potem kolor): 5 zamachów f2 bez koloru, potem kolor trzema bardzo szerokimi maźnięciami, 2,1 s. Tekstura DANYCH RGBA: R + G podmalówka, B + A kolor (gen_char_paint_maps.py).",
+      "filter": "nearest"
+    },
+    {
+      "id": "char_paint_map_g3",
+      "file": "assets/sprites/characters/paint/char_paint_map_g3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_char_paint_maps.py (21.12.2026) – tekstura danych shadera, poza paletą",
+      "track": "assets/sprites/characters/paint/char_paint_track_g3.json",
+      "note": "Mapa malowania planszy odblokowania – wariant g3 (21.12.2026, kierunek autora: całość, potem kolor): 5 zamachów f2 bez koloru, potem fiolet szeroko i akcenty krótkimi dotknięciami, 2,3 s. Tekstura DANYCH RGBA: R + G podmalówka, B + A kolor (gen_char_paint_maps.py).",
+      "filter": "nearest"
+    },
+    {
       "id": "char_paint_map_c",
       "file": "assets/sprites/characters/paint/char_paint_map_c.png",
       "size": [

@@ -1,10 +1,14 @@
 # CharPaintStage – plansza odblokowania postaci: niewidzialna ręka maluje ilustrację (`char_screen_<id>`) pędzlem
 # (shaders/char_paint_reveal.gdshader). Mapa czasu pociągnięć i ścieżki pędzla: `char_paint_map_<v>` (data/assets.json,
 # pole `track` – JSON z art/v3/gen_char_paint_maps.py). Warianty (do wyboru przez autora): a – szeroki pędzel ~3 s,
-# b – podmalówka (monochrom) + drugie przejście ~3,9 s, b2 (domyślny, wybór autora) – jak b, ale oba przejścia od
+# b – podmalówka (monochrom) + drugie przejście ~3,9 s, b2 – jak b, ale oba przejścia od
 # razu w kolorze, bez laserunku ~3,8 s, c – suchy, szybki ~2,2 s,
 # f1–f3 (21.12.2026, do wyboru) – 5 bardzo grubych maźnięć z włosiem i rozbryzgiem, 2,0 s (f1 ukosy, f2 zamachy ręki,
-# f3 grube + 3 szybkie poprawki). `skip()` – od razu gotowy obraz.
+# f3 grube + 3 szybkie poprawki),
+# g1–g3 (decyzja autora 21.12.2026: „całość jest i potem kolor”) – 5 zamachów f2 kładzie cały obraz bez koloru,
+# drugie przejście kładzie kolor: g1 (domyślny) te same zamachy szybciej (2,4 s), g2 trzy bardzo szerokie
+# maźnięcia (2,1 s), g3 fiolet szeroko, a czerwienie i zielenie krótkimi dotknięciami po kolei (2,3 s; miejsca z
+# ilustracji – `_find_dabs`). `skip()` – od razu gotowy obraz.
 # „Ogranicz ruch” – zwykłe przenikanie z gruntu (FADE_S). Tylko wygląd.
 class_name CharPaintStage
 extends TextureRect
@@ -13,14 +17,17 @@ signal ui_cue  # pora na sztandar, napis i przycisk (pod koniec malowania)
 signal finished
 
 const SHADER := preload("res://shaders/char_paint_reveal.gdshader")
-const VARIANTS: PackedStringArray = ["a", "b", "b2", "c", "d1", "d2", "d3", "d4", "e2a", "e2b", "e4a", "e4b"]
+const VARIANTS: PackedStringArray = ["a", "b", "b2", "c", "d1", "d2", "d3", "d4", "e2a", "e2b", "e4a", "e4b",
+	"f1", "f2", "f3", "g1", "g2", "g3"]
 ## Propozycje bez wpisu w data/assets.json (ładowane z PAINT_DIR); po wpisie do manifestu przenieść do VARIANTS.
-const DRAFT_VARIANTS: PackedStringArray = ["f1", "f2", "f3"]
+const DRAFT_VARIANTS: PackedStringArray = []
 const PAINT_DIR := "res://assets/sprites/characters/paint/"
 const FADE_S := 0.35
+const DAB_MAX := 12  # jak DABS w shaderze
+const DAB_GRID := Vector2i(96, 54)  # siatka szukania akcentów (komórka 20 px)
 const UNDER_SIZE := Vector2i(96, 54)  # podmalówka: ilustracja zmniejszona (rozmycie przy filtrze liniowym)
 
-static var variant := "e4a"
+static var variant := "g1"
 static var show_tip := true
 
 var _mat: ShaderMaterial
@@ -132,6 +139,8 @@ func _load_variant(v: String) -> bool:
 	_mat.set_shader_parameter(&"under_color", str(_track.get("under", "mono")) == "color")
 	var upx := int(_track.get("under_px", UNDER_SIZE.x))
 	_under_size = Vector2i(upx, maxi(1, roundi(upx * 0.5625)))
+	_mat.set_shader_parameter(&"two_pass", bool(_track.get("two_pass", false)))
+	_mat.set_shader_parameter(&"dab_n", 0)
 	var under := false
 	for s: Dictionary in _strokes:
 		under = under or int(s.get("pass", 2)) == 1
@@ -146,8 +155,85 @@ func _set_under() -> void:
 		return
 	if img.is_compressed():
 		img.decompress()
+	if _track.has("dabs"):
+		_set_dabs(img)
 	img.resize(_under_size.x, _under_size.y, Image.INTERPOLATE_LANCZOS)
 	_mat.set_shader_parameter(&"under_tex", ImageTexture.create_from_image(img))
+
+
+## g3: krótkie dotknięcia pędzla w miejscach akcentów ilustracji, od lewej do prawej, w oknie czasu `dabs`.
+func _set_dabs(full: Image) -> void:
+	var win: Array = _track["dabs"]
+	var found := _find_dabs(full)
+	var n := found.size()
+	if n == 0:
+		return
+	var from := float(win[0])
+	var to := float(win[1])
+	var dur := clampf((to - from) / float(n) * 1.5, 0.09, 0.16)
+	var step := (to - from - dur) / maxf(1.0, float(n - 1))
+	var pos := PackedVector4Array()
+	var dirs := PackedVector4Array()
+	var cols := PackedVector4Array()
+	for i in DAB_MAX:
+		if i >= n:
+			pos.append(Vector4.ZERO)
+			dirs.append(Vector4(1, 0, 1, 1))
+			cols.append(Vector4.ZERO)
+			continue
+		var c: Vector2 = found[i]["pos"]
+		var r: float = found[i]["r"]
+		var col: Color = found[i]["col"]
+		var t0 := from + step * float(i)
+		var dir := Vector2.from_angle(deg_to_rad(62.0 if i % 2 == 0 else -48.0))
+		pos.append(Vector4(c.x, c.y, r, t0))
+		dirs.append(Vector4(dir.x, dir.y, r * 1.35, dur))
+		cols.append(Vector4(col.r, col.g, col.b, 1.0))
+		var a := c - dir * r * 1.35
+		var b := c + dir * r * 1.35
+		_strokes.append({"t0": t0, "dur": dur, "a": 1.2, "pts": [[a.x, a.y, r * 1.6], [b.x, b.y, r * 1.6]]})
+	_mat.set_shader_parameter(&"dabs", pos)
+	_mat.set_shader_parameter(&"dab_dirs", dirs)
+	_mat.set_shader_parameter(&"dab_cols", cols)
+	_mat.set_shader_parameter(&"dab_end", to - 0.05)
+	_mat.set_shader_parameter(&"dab_n", n)
+
+
+## Skupiska czerwieni i zieleni: zachłannie od najmocniejszych, każde = środek, promień (px ilustracji) i kolor.
+static func _find_dabs(full: Image) -> Array[Dictionary]:
+	var img := full.duplicate() as Image
+	var cell := Vector2(img.get_size()) / Vector2(DAB_GRID)
+	img.resize(DAB_GRID.x, DAB_GRID.y, Image.INTERPOLATE_BILINEAR)
+	var left: Array[Dictionary] = []
+	for y in DAB_GRID.y:
+		for x in DAB_GRID.x:
+			var c := img.get_pixel(x, y)
+			var s := maxf(c.r - maxf(c.g, c.b), c.g - maxf(c.r, c.b))
+			if s > 0.03:
+				left.append({"p": Vector2(x + 0.5, y + 0.5), "s": s, "c": c})
+	left.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["s"]) > float(b["s"]))
+	var out: Array[Dictionary] = []
+	while not left.is_empty() and out.size() < DAB_MAX:
+		var head: Vector2 = left[0]["p"]
+		var sum := 0.0
+		var mid := Vector2.ZERO
+		for e in left:
+			if head.distance_to(e["p"]) < 7.0:
+				mid += (e["p"] as Vector2) * float(e["s"])
+				sum += float(e["s"])
+		mid /= sum
+		var r := 0.0
+		for e in left:
+			if head.distance_to(e["p"]) < 7.0:
+				r = maxf(r, mid.distance_to(e["p"]))
+		r = clampf(r + 2.0, 5.0, 8.5)
+		var col: Color = left[0]["c"]
+		left = left.filter(func(e: Dictionary) -> bool: return mid.distance_to(e["p"]) > r and e["p"] != head)
+		if sum > 0.12:
+			out.append({"pos": mid * cell, "r": r * cell.x, "col": col})
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return (a["pos"] as Vector2).x < (b["pos"] as Vector2).x)
+	return out
 
 
 ## Końcówka pędzla na czole bieżącego pociągnięcia (ostatnio zaczętego).

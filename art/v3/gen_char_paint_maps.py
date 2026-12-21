@@ -21,7 +21,12 @@ w kolorze, bez laserunku (~3,8 s; domyślny), c – suchy, szybki (~2,2 s), d1�
 od lewej do prawej, wolne szerokie pociągnięcia (d1 kolumny, d2 pasy, d3 ukosy, d4 jedna serpentyna; ~2,3–3 s),
 e2a/e2b – węższe poziome pociągnięcia frontem w prawo, e4a/e4b – serpentyny węższym pędzlem w 2/3 pasach naraz + poprawki (~1,6–2,2 s),
 f1–f3 – mocne maźnięcia (2,0 s): 5 bardzo grubych pociągnięć, każde odsłania duży kawał obrazu, z widocznym włosiem
-i rozbryzgiem (f1 ukosy, f2 zamachy ręki, f3 grube + 3 szybkie poprawki).
+i rozbryzgiem (f1 ukosy, f2 zamachy ręki, f3 grube + 3 szybkie poprawki),
+g1–g3 – dwa przejścia na bazie f2 (decyzja autora 21.12.2026: „całość jest i potem kolor”): 5 zamachów kładzie cały
+obraz bez koloru, potem drugie przejście kładzie kolor (g1 te same 5 zamachów szybciej 2,4 s, g2 trzy bardzo szerokie
+maźnięcia 2,1 s, g3 cienki fiolet + krótkie dotknięcia akcentów 2,3 s – dotknięcia liczy gra z ilustracji).
+  Mapa g ma RGBA: R, G jak wyżej (czas i włosie podmalówki), B + A – kolor: czas 11 bit = B·8 + a div 16,
+  włosie a & 15, gdzie a = 255 − A (A zawsze ≥ 128 – import nie rusza RGB).
 Użycie: python3 art/v3/gen_char_paint_maps.py [a b c]
 """
 import json
@@ -541,9 +546,8 @@ def plan_f1() -> Plan:
     return _finish_f(p)
 
 
-def plan_f2() -> Plan:
-    """f2: 5 zamachów ramienia – grube łuki wokół „łokcia” w lewym dolnym rogu, coraz dalej w prawo."""
-    p = Plan("f2", 2.0, 89)
+def _arm_arcs(p: Plan):
+    """5 zamachów ramienia (f2, g1–g3)."""
     r = p.rng
     t = 0.0
     for k, rad in enumerate([370, 850, 1320, 1780, 2210]):
@@ -563,7 +567,70 @@ def plan_f2() -> Plan:
         p._seed += 1
         p.strokes.append(Stroke([pa, c1, c2, pb], (w * 0.85, w, w * 0.8), t, d, seed=p._seed, **BOLD))
         t += d * 0.8
+
+
+def plan_f2() -> Plan:
+    """f2: 5 zamachów ramienia – grube łuki wokół „łokcia” w lewym dolnym rogu, coraz dalej w prawo."""
+    p = Plan("f2", 2.0, 89)
+    _arm_arcs(p)
     return _finish_f(p)
+
+
+def _finish_g(p: Plan, col: list, *, end, col_from, col_to, duration, splat_c=14) -> Plan:
+    """Warianty g: podmalówka (zamachy f2) kończy się w `end`, kolor (`col`, pas=3) trwa col_from…col_to (może zacząć
+    się przed końcem podmalówki), reszta do `duration` to dolewanie prześwitów i UI."""
+    _finish_f(p, end=end, duration=duration, delay=(0.12, 0.26), big_wait=0.2)
+    c0 = min(s.t0 for s in col)
+    k = (col_to - col_from) / (max(s.t0 + s.dur for s in col) - c0)
+    for s in col:
+        s.t0 = col_from + (s.t0 - c0) * k
+        s.dur *= k
+        s.pas = 3
+        s.lag *= 0.6
+    p.strokes += col
+    p.meta.update({"settle": [end + 0.02, end + 0.22], "two_pass": True, "under_px": 480, "splat_c": splat_c,
+                   "settle_c": [col_to, duration - 0.1], "ui_at": round(col_to + 0.02, 3)})
+    return p
+
+
+def plan_g1() -> Plan:
+    """g1: kolor tymi samymi 5 zamachami co podmalówka, szybciej."""
+    p = Plan("g1", 2.4, 89)
+    _arm_arcs(p)
+    q = Plan("g1c", 2.4, 89)
+    q._seed += 500  # ta sama ręka, inne włosie
+    _arm_arcs(q)
+    return _finish_g(p, q.strokes, end=1.38, col_from=1.2, col_to=2.12, duration=2.4)
+
+
+def plan_g2() -> Plan:
+    """g2: kolor trzema bardzo szerokimi, szybkimi maźnięciami w poprzek łuków podmalówki."""
+    p = Plan("g2", 2.1, 89)
+    _arm_arcs(p)
+    q = Plan("g2c", 2.1, 103)
+    items = [
+        ((-150, 330), (2080, 60), -150, (640, 760, 640), 0.3),
+        ((2080, 520), (-150, 640), -110, (620, 740, 620), 0.3),
+        ((-150, 1010), (2080, 900), -120, (640, 760, 640), 0.3),
+    ]
+    q.seq(items, 0.0, 0.0, overlap=0.3, **BOLD)
+    return _finish_g(p, q.strokes, end=1.34, col_from=1.18, col_to=1.82, duration=2.1, splat_c=22)
+
+
+def plan_g3() -> Plan:
+    """g3: fiolet dwoma szybkimi, szerokimi maźnięciami, a czerwienie i zielenie krótkimi dotknięciami po kolei –
+    miejsca dotknięć gra znajduje na ilustracji (CharPaintStage._find_dabs), tu tylko okno czasu `dabs`."""
+    p = Plan("g3", 2.3, 89)
+    _arm_arcs(p)
+    q = Plan("g3c", 2.3, 107)
+    items = [
+        ((-170, 300), (2100, 240), -90, (800, 900, 800), 0.3),
+        ((2100, 830), (-170, 880), -60, (800, 900, 800), 0.3),
+    ]
+    q.seq(items, 0.0, 0.0, overlap=0.35, **BOLD)
+    _finish_g(p, q.strokes, end=1.28, col_from=1.1, col_to=1.55, duration=2.3, splat_c=0)
+    p.meta.update({"dabs": [1.36, 2.06], "ui_at": 2.0})
+    return p
 
 
 def plan_f3() -> Plan:
@@ -661,11 +728,11 @@ def fill_holes(plan: Plan, T, S, pas, window, thr=16.0, max_n=60):
     print(f"  łatki: {n}, pokrycie {np.isfinite(T).mean():.4f}")
 
 
-def splatter(plan: Plan, T, S, n_per):
+def splatter(plan: Plan, T, S, n_per, strokes=None):
     """Rozbryzg (warianty f): krople obok pociągnięcia i przed jego końcem, wydłużone w kierunku ruchu ręki."""
     rng = np.random.default_rng(plan.rng.integers(1 << 30))
     T2, S2 = T.reshape(H, W), S.reshape(H, W)
-    for st in plan.strokes:
+    for st in plan.strokes if strokes is None else strokes:
         for _ in range(n_per):
             i = int(rng.uniform(0.25, 1.0) * (len(st.pts) - 1))
             t, side = st.tan[i], rng.choice([-1.0, 1.0])
@@ -736,7 +803,7 @@ def build(plan: Plan):
     under = [s for s in plan.strokes if s.pas == 1]
     T2, S2 = paint_pass(main, "przejście")
     if plan.meta.get("splat"):
-        splatter(plan, T2, S2, plan.meta["splat"])
+        splatter(plan, T2, S2, plan.meta["splat"], main)
         settle_near(T2, plan.meta["settle"][1], 79, plan.meta["settle_delay"], plan.meta["big_wait"])
     elif plan.meta.get("settle_local"):  # warianty e: dziury domyka farba sąsiadów zaraz po przejściu pędzla
         settle_local(T2, plan.meta["settle"][1], 79, tuple(plan.meta.get("settle_delay", (0.1, 0.26))))
@@ -748,7 +815,20 @@ def build(plan: Plan):
     sh = np.round(np.clip(S2, 0.0, 1.0) * 15.0).astype(np.uint32)
     img[..., 0] = (v >> 4).reshape(H, W)
     img[..., 1] = (((v & 15) << 4) | sh).reshape(H, W)
-    if under:
+    color = [s for s in plan.strokes if s.pas == 3]
+    if color:  # warianty g: B + A – czas i włosie koloru
+        T3, S3 = paint_pass(color, "kolor")
+        splatter(plan, T3, S3, plan.meta["splat_c"], color)
+        settle_near(T3, plan.meta["settle_c"][1], 83, (0.08, 0.2), 0.12)
+        settle(T3, plan.meta["settle_c"], 81)
+        T3 = np.maximum(T3, T2 + 0.1)  # kolor nigdy przed podmalówką
+        c = np.round(np.clip(T3 / D, 0.0, 1.0) * 2047.0).astype(np.uint32)
+        sh3 = np.round(np.clip(S3, 0.0, 1.0) * 15.0).astype(np.uint32)
+        img = np.dstack([img, (255 - (((c & 7) << 4) | sh3)).astype(np.uint8).reshape(H, W)])
+        img[..., 2] = (c >> 3).reshape(H, W)
+        Image.fromarray((np.clip(T3 / D, 0, 1).reshape(H, W) * 255).astype(np.uint8)).resize((960, 540)).save(
+            ROOT / f"art/previews/char_paint_time_{plan.key}_color.png")
+    elif under:
         T1, _ = paint_pass(under, "podmalówka")
         ue = plan.meta["under_end"]
         fill_holes(plan, T1, np.zeros_like(T1), 1, [ue - 0.1, ue + 0.05])
@@ -760,11 +840,11 @@ def build(plan: Plan):
     # zapis przez plik tymczasowy: równoległy `--import` nie trafi na połowę PNG (inaczej .import ma valid=false)
     dst = OUT / f"char_paint_map_{plan.key}.png"
     tmp = OUT / f".{plan.key}.tmp"
-    Image.fromarray(img, "RGB").save(tmp, format="PNG", optimize=True)
+    Image.fromarray(img).save(tmp, format="PNG", optimize=True)
     tmp.replace(dst)
     track = {"variant": plan.key, "duration": D, "size": [W, H],
              "strokes": [s.track_json() for s in plan.strokes if s.track]}
-    track.update({k: v for k, v in plan.meta.items() if k != "under_end"})
+    track.update({k: v for k, v in plan.meta.items() if k not in ("under_end", "splat_c", "settle_c")})
     (OUT / f"char_paint_track_{plan.key}.json").write_text(json.dumps(track, separators=(",", ":")) + "\n")
     # podgląd mapy czasu (art/previews nie trafia do gry)
     prev = ROOT / "art/previews"
@@ -775,7 +855,7 @@ def build(plan: Plan):
 
 PLANS = {"a": plan_a, "b": plan_b, "b2": plan_b2, "c": plan_c, "d1": plan_d1, "d2": plan_d2,
          "d3": plan_d3, "d4": plan_d4, "e2a": plan_e2a, "e2b": plan_e2b, "e4a": plan_e4a, "e4b": plan_e4b,
-         "f1": plan_f1, "f2": plan_f2, "f3": plan_f3}
+         "f1": plan_f1, "f2": plan_f2, "f3": plan_f3, "g1": plan_g1, "g2": plan_g2, "g3": plan_g3}
 
 if __name__ == "__main__":
     for k in (sys.argv[1:] or list(PLANS)):
