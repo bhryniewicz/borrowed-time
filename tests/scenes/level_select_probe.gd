@@ -4,10 +4,12 @@
 #   res://tests/scenes/level_select_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 8 -- \
 #   [--step=1|2] [--circle=N] [--all-done=N] [--done=1,2] [--new=1] [--hover-style=1|2] \
 #   [--resume=1] [--hover-case=N] [--hover=N] [--open=N] \
-#   [--tour=mouse|keys|cases] [--hold=<s>] [--locale=pl] [--motion=reduced]
+#   [--paint=N,M] [--tour=mouse|keys|cases] [--hold=<s>] [--locale=pl] [--motion=reduced]
 #   --step, --circle – krok startowy i Krąg kroku 2; --new=1 – odblokowany druk jeszcze niewidziany (wypełnia się)
 #   --hover-style – wariant wskazania druku (LevelOrderForm.STYLES)
 #   --open   – po --hold s kursor najeżdża na teczkę N i klika (potem zostaje w druku)
+#   --paint – film: po kolei teczki N, M…; wszystkie trzy druki każdej malują się od zera (jak świeżo odblokowane),
+#              potem powrót do teczek; Kręgi odblokowuje --all-done
 #   --all-done – Kręgi 1…N zrobione w całości (duża pieczątka)
 #   --done   – zamknięte poziomy ostatniego otwartego Kręgu
 #   --hover-case / --hover – kursor nad teczką / drukiem N
@@ -22,6 +24,7 @@ const SAMPLE := preload("res://tests/fixtures/levels_sample.gd")
 var _hold := 1.4
 var _tour := ""
 var _open := 0
+var _paint: Array = []
 var _hover := 0
 var _hover_case := 0
 var _screen: LevelSelectScreen
@@ -44,6 +47,8 @@ func _ready() -> void:
 				LevelOrderForm.hover_style = int(v)
 			"--open":
 				_open = int(v)
+			"--paint":
+				_paint = _ints(v)
 			"--new":
 				unseen = v == "1"
 			"--done":
@@ -90,6 +95,10 @@ func _run() -> void:
 		_click(_center(_screen.case_card(_open)))
 		await _wait(0.5)
 		await _glide(Vector2(60, 1000), 0.3)
+	if not _paint.is_empty():
+		await _tour_paint()
+		get_tree().quit()
+		return
 	if _tour == "":
 		return
 	await _wait(_hold)
@@ -113,6 +122,25 @@ func _tour_mouse() -> void:
 		await _wait(_hold)
 	_key(KEY_ESCAPE)
 	await _wait(_hold)
+
+
+func _tour_paint() -> void:
+	await _wait(_hold)
+	for n: int in _paint:
+		var p := _center(_screen.case_card(n))
+		await _glide(p, 0.5)
+		await _wait(0.25)
+		_click(p)
+		while _screen.circle != n:
+			await get_tree().process_frame
+		for lv: int in [1, 2, 3]:
+			_screen.form(lv).reveal(LevelSelectScreen.STEP_S * 1.6 + (lv - 1) * LevelSelectScreen.REVEAL_GAP_S, lv > 1)
+		await _glide(Vector2(60, 1000), 0.3)
+		while _screen.forms().any(func(f: LevelOrderForm) -> bool: return f.revealing()):
+			await _wait(0.1)
+		await _wait(_hold)
+		_key(KEY_ESCAPE)
+		await _wait(0.6)
 
 
 func _tour_cases() -> void:

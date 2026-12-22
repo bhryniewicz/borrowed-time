@@ -200,7 +200,7 @@ func _build_orders() -> void:
 	var w := levels.size() * (LevelOrderForm.SIZE.x + ORDER_GAP) - ORDER_GAP
 	for i in levels.size():
 		var f := LevelOrderForm.new()
-		f.setup(circle, StringName(str(circle_data(circle).get("art_id", ""))), levels[i])
+		f.setup(circle, levels[i])
 		f.position = Vector2(roundf((1920.0 - w) * 0.5) + i * (LevelOrderForm.SIZE.x + ORDER_GAP), _orders_y)
 		f.picked.connect(_start)
 		f.hovered.connect(_hover_form)

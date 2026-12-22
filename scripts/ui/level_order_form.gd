@@ -1,10 +1,10 @@
 # LevelOrderForm – druk zlecenia jednego poziomu trudności (wybór poziomu, krok 2; uwagi autora 23.12.2026). Papier,
 # bordowy pasek i przerywane pole pieczątki jak na pozostałych drukach UNDEVIL INC. (`level_order_sheet`,
 # art/v3/gen_level_orders.py): firma, `ZLECENIE <Krąg>-<poziom>` i kropki poziomu (n z 3, puste = sam obrys). Pod
-# paskiem zdjęcie na ponad połowę druku (kadr mini artu Kręgu – pole `crops` wpisu `circle_art_N`; na trudniejszych
-# poziomach coraz mocniej czerwony) o obszarpanych brzegach: `level_photo_edge_N` leży na zdjęciu i zakrywa je
-# papierem druku aż do linii rozdarcia. Niżej nazwa, jedno zdanie, najlepszy czas zamknięcia i pole pieczątki –
-# odcisk `undevil_stamp` tylko na zaliczonym poziomie. Pismo: krój dokumentów (DocFont).
+# paskiem zdjęcie na ponad połowę druku (ilustracja autora `level_photo_<Krąg>_<poziom>`, art/v3/gen_level_photos.py)
+# o obszarpanych brzegach: `level_photo_edge_N` leży na zdjęciu i zakrywa je papierem druku aż do linii rozdarcia.
+# Niżej nazwa, jedno zdanie, najlepszy czas zamknięcia i pole pieczątki – odcisk `undevil_stamp` tylko na zaliczonym
+# poziomie. Pismo: krój dokumentów (DocFont).
 # Klik = od razu start (`picked`); przycisku nie ma. Zablokowany: sam pusty formularz (LevelOrderBlank), przyciemniony
 # – bez rekordu i pola pieczątki, bez zdjęcia, nazwy i opisu; kłódka na środku druku, warunek w dymku po wskazaniu,
 # klik szarpie kłódką. Góra i dół papieru są wyrwane, na każdym poziomie inaczej (SHEETS).
@@ -37,9 +37,6 @@ const STAMP_PAD := 7.0
 const STAMP_DEG := -6.0
 const DOT := 14.0
 const DOT_GAP := 6.0
-const ACCENT: Array[float] = [0.0, 0.42, 0.85]  # zabarwienie zdjęcia na poziomach 1–3
-const ACCENT_SHADER := preload("res://shaders/level_photo_accent.gdshader")
-const ACCENT_S := 0.35  # po namalowaniu czerwień wsiąka w zdjęcie
 const LOCKED_DIM := 0.45  # zablokowany druk przyciemniony, na nim ciemna kłódka (autor 22.12.2026)
 const LOCK_DIM := 0.74
 const LOCK := 168.0  # `level_glyph_locked` ×LOCK_K – spina cały druk, nie samo zdjęcie
@@ -88,7 +85,7 @@ var _tw: Tween
 
 
 ## `lv` – {level, name_key, desc_key, state, unlock_why, best_time_s}.
-func setup(circle: int, p_art_id: StringName, lv: Dictionary) -> void:
+func setup(circle: int, lv: Dictionary) -> void:
 	level = int(lv.get("level", 1))
 	var state := str(lv.get("state", "locked"))
 	locked = state == "locked"
@@ -122,7 +119,7 @@ func setup(circle: int, p_art_id: StringName, lv: Dictionary) -> void:
 		_tip.position = Vector2((SIZE.x - TIP_W) * 0.5, (SIZE.y + LOCK) * 0.5 + 16)
 		_body.add_child(_tip)
 	else:
-		_fill_photo(p_art_id)
+		_fill_photo(circle)
 		_fill_text(lv)
 	mouse_entered.connect(func() -> void: hovered.emit(level, true))
 	mouse_exited.connect(func() -> void: hovered.emit(level, false))
@@ -172,11 +169,6 @@ func _reveal() -> LevelOrderReveal:
 	return null
 
 
-## Czerwień poziomu wsiąka w namalowane zdjęcie.
-func soak() -> void:
-	create_tween().tween_property(photo.material, "shader_parameter/amount", _accent(), ACCENT_S)
-
-
 ## Stan po odsłonięciu (też pominiętym): bez pustych pól i kłódki.
 func settle() -> void:
 	for c: CanvasItem in [blank_photo, blank_lines, lock]:
@@ -188,13 +180,8 @@ func settle() -> void:
 	photo.visible = true
 	photo.modulate.a = 1.0
 	ground.modulate.a = 1.0
-	soak()
 	_filling = false
 	_apply(true)
-
-
-func _accent() -> float:
-	return ACCENT[clampi(level - 1, 0, ACCENT.size() - 1)]
 
 
 func _layer(parent: Node) -> Control:
@@ -237,19 +224,12 @@ static func _draw_dot(ci: CanvasItem, at: Vector2, full: bool) -> void:
 		ci.draw_rect(Rect2(at + Vector2(2, 2), Vector2(s, s)), Pal.BONE)
 
 
-func _fill_photo(p_art_id: StringName) -> void:
-	art_id = p_art_id
+func _fill_photo(circle: int) -> void:
+	art_id = StringName("level_photo_%d_%d" % [circle, level])
 	ground = LevelPaper.rect(PHOTO, Pal.VOID)
 	_under_edge(ground)
-	var crops: Array = UiAssets.entry(art_id).get("crops", [])
-	var crop: Array = crops[level - 1] if level <= crops.size() else [0.5, 0.5, 1.0]
-	photo = LevelPaper.art(LevelPaper.cropped(art_id, crop, Vector2i(PHOTO.size)), PHOTO)
+	photo = LevelPaper.art(UiAssets.texture(art_id, Vector2i(PHOTO.size)), PHOTO)
 	photo.name = "Photo"
-	var mat := ShaderMaterial.new()
-	mat.shader = ACCENT_SHADER
-	mat.set_shader_parameter(&"amount", _accent())
-	mat.set_shader_parameter(&"tint", Pal.BLOOD)
-	photo.material = mat
 	_under_edge(photo)
 
 

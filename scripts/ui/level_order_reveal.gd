@@ -1,6 +1,6 @@
 # LevelOrderReveal – pierwszy raz odblokowany druk zlecenia (LevelOrderForm): z pustego formularza robi się wypełniony.
 #   1. `with_lock` (poziom 2 i 3): kłódka drży, pałąk odskakuje, kłódka spada z druku,
-#   2. zdjęcie maluje się pędzlem (LevelPhotoPaint), potem wsiąka w nie czerwień poziomu,
+#   2. zdjęcie maluje się pędzlem (LevelPhotoPaint),
 #   3. pod koniec malowania maszyna wypisuje tytuł, opis i rekord (LevelTypewriter).
 # `skip()` – od razu gotowy druk. „Ogranicz ruch” – samo przenikanie. Tylko wygląd.
 class_name LevelOrderReveal
@@ -95,7 +95,6 @@ func _snap_open() -> void:
 func _paint() -> void:
 	var photo := _form.photo
 	_form.blank_photo.visible = false
-	(photo.material as ShaderMaterial).set_shader_parameter(&"amount", 0.0)
 	_stage = LevelPhotoPaint.new()
 	_stage.name = "Paint"
 	_stage.position = photo.position
@@ -103,14 +102,13 @@ func _paint() -> void:
 	photo.add_sibling(_stage)
 	_stage.ui_cue.connect(_type)
 	_stage.finished.connect(_painted)
-	_stage.paint_photo(_form.art_id, photo.texture)
+	_stage.paint_photo(_form.art_id)
 
 
 func _painted() -> void:
 	_stage.queue_free()
 	_stage = null
 	_form.photo.visible = true
-	_form.soak()
 	_step_done()
 
 

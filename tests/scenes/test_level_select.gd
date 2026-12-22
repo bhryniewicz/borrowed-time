@@ -134,7 +134,7 @@ func test_texts_fit() -> void:
 		for c: Dictionary in SAMPLE.make(9)["circles"]:
 			for lv: Dictionary in c["levels"]:
 				var f := LevelOrderForm.new()
-				f.setup(int(c["circle"]), &"circle_art_1", lv)
+				f.setup(int(c["circle"]), lv)
 				add_child(f)
 				var what := "%s %s" % [loc, lv["name_key"]]
 				assert_eq(f.texts[0].get_theme_font(&"font"), DocFont.REGULAR as Font, what)
@@ -147,6 +147,34 @@ func test_texts_fit() -> void:
 						assert_lt(l.position.x + l.get_combined_minimum_size().x, LevelOrderForm.STAMP.position.x, what)
 				f.free()
 	TranslationServer.set_locale(was)
+
+
+## Każdy z 27 poziomów ma własne zdjęcie w rozmiarze pola i maluje się pędzlem do końca.
+func test_every_level_has_own_painted_photo() -> void:
+	Settings.set_value(&"reduce_motion", false)
+	var seen: Array[Texture2D] = []
+	for c: Dictionary in SAMPLE.make(9)["circles"]:
+		for lv: Dictionary in c["levels"]:
+			var f := LevelOrderForm.new()
+			f.setup(int(c["circle"]), lv)
+			add_child(f)
+			var id := &"level_photo_%d_%d" % [c["circle"], lv["level"]]
+			assert_eq(f.art_id, id)
+			assert_true(UiAssets.has_file(id), id)
+			assert_eq(f.photo.texture.get_size(), LevelOrderForm.PHOTO.size, id)
+			assert_false(f.photo.texture in seen, id)
+			seen.append(f.photo.texture)
+			var p := LevelPhotoPaint.new()
+			p.size = LevelOrderForm.PHOTO.size
+			f.add_child(p)
+			p.paint_photo(f.art_id)
+			assert_eq(p.texture, f.photo.texture, id)
+			assert_gt(p._strokes.size(), 0, "%s – pociągnięcia, nie przenikanie" % id)
+			assert_not_null(p._mat.get_shader_parameter(&"under_tex"), id)
+			p.skip()
+			assert_false(p.busy(), id)
+			f.free()
+	assert_eq(seen.size(), 27)
 
 
 func test_locked_order_dimmed_with_centred_lock() -> void:
