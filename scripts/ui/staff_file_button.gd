@@ -75,6 +75,12 @@ func _draw() -> void:
 
 
 func _draw_glyph(r: Rect2, col: Color) -> void:
+	if glyph == TURN_BACK:
+		var tex := UiAssets.texture(&"staff_reset_icon")
+		var ts := tex.get_size()
+		draw_texture_rect(tex, Rect2((r.get_center() - ts * 0.5).round(), ts), false,
+			Color.WHITE if col == Pal.BONE else col.lerp(Color.WHITE, 0.25))
+		return
 	var at := (r.get_center() - Vector2(glyph[0].length(), glyph.size()) * GLYPH_PX * 0.5).round()
 	for y in glyph.size():
 		for x in glyph[y].length():

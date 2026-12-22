@@ -6486,20 +6486,20 @@
     },
     {
       "id": "counter_discount",
-      "file": "assets/sprites/v3/workshop/counter/item-bloodlet.png",
+      "file": "assets/ui/shop/item_discount.png",
       "size": [
-        240,
-        320
+        96,
+        96
       ],
       "scale": 1,
       "frames": 1,
       "category": "Lada",
-      "status": "ok",
-      "source": "v3: assets/Counter/item-bloodlet.png",
+      "status": "placeholder",
+      "source": "art/v3/cut_icon_sheet.py z art/v3/src/shop_items_wzorzec.png (generator, 22.12.2026 – ROBOCZE; poprzednio assets/sprites/v3/workshop/counter/item-bloodlet.png)",
       "alias_of": "counter_item_bloodlet",
       "note": "towar Lady (D186: grafiki bardziej szczegółowe) – display_scale z 0,25 na ~0,45",
-      "display_scale": 0.45,
-      "filter": "linear",
+      "display_scale": 1.0,
+      "filter": "nearest",
       "_old_size": [
         12,
         16
@@ -6508,20 +6508,20 @@
     },
     {
       "id": "counter_frenzy",
-      "file": "assets/sprites/v3/workshop/counter/item-fury.png",
+      "file": "assets/ui/shop/item_frenzy.png",
       "size": [
-        280,
-        240
+        96,
+        96
       ],
       "scale": 1,
       "frames": 1,
       "category": "Lada",
-      "status": "ok",
-      "source": "v3: assets/Counter/item-fury.png",
+      "status": "placeholder",
+      "source": "art/v3/cut_icon_sheet.py z art/v3/src/shop_items_wzorzec.png (generator, 22.12.2026 – ROBOCZE; poprzednio assets/sprites/v3/workshop/counter/item-fury.png)",
       "alias_of": "counter_item_fury",
       "note": "towar Lady (D186: grafiki bardziej szczegółowe) – display_scale z 0,25 na ~0,45",
-      "display_scale": 0.42,
-      "filter": "linear",
+      "display_scale": 1.0,
+      "filter": "nearest",
       "_old_size": [
         14,
         12
@@ -6530,19 +6530,19 @@
     },
     {
       "id": "counter_crowd",
-      "file": "assets/sprites/v3/resources/crowd.png",
+      "file": "assets/ui/shop/item_crowd.png",
       "size": [
-        128,
-        128
+        96,
+        96
       ],
       "scale": 1,
       "frames": 1,
       "category": "Lada",
       "status": "placeholder",
-      "source": "v3: assets/Resources/crowd.png",
+      "source": "art/v3/cut_icon_sheet.py z art/v3/src/shop_items_wzorzec.png (generator, 22.12.2026 – ROBOCZE; poprzednio assets/sprites/v3/resources/crowd.png)",
       "alias_of": "icon_crowd",
-      "display_scale": 0.5,
-      "filter": "linear",
+      "display_scale": 1.0,
+      "filter": "nearest",
       "note": "Z08 (D207): towar Lady WYKUJ PIERŚCIEŃ (Tłum) – placeholder ikoną Tłumu 64 px; DO NARYSOWANIA towar Lady (kowadło z pierścieniem) w skali towarów E6"
     },
     {
@@ -6586,20 +6586,20 @@
     },
     {
       "id": "counter_grace",
-      "file": "assets/sprites/v3/workshop/counter/item-grace.png",
+      "file": "assets/ui/shop/item_grace.png",
       "size": [
-        220,
-        280
+        96,
+        96
       ],
       "scale": 1,
       "frames": 1,
       "category": "Lada",
-      "status": "ok",
-      "source": "v3: assets/Counter/item-grace.png",
+      "status": "placeholder",
+      "source": "art/v3/cut_icon_sheet.py z art/v3/src/shop_items_wzorzec.png (generator, 22.12.2026 – ROBOCZE; poprzednio assets/sprites/v3/workshop/counter/item-grace.png)",
       "alias_of": "counter_item_grace",
       "note": "towar Lady (D186: grafiki bardziej szczegółowe) – display_scale z 0,25 na ~0,45",
-      "display_scale": 0.45,
-      "filter": "linear",
+      "display_scale": 1.0,
+      "filter": "nearest",
       "_old_size": [
         11,
         14
@@ -6630,20 +6630,20 @@
     },
     {
       "id": "counter_quartz",
-      "file": "assets/sprites/v3/e6/counter_crystal_quartz.png",
+      "file": "assets/ui/shop/item_quartz.png",
       "size": [
-        128,
-        168
+        96,
+        96
       ],
       "scale": 1,
       "frames": 1,
       "category": "Lada",
-      "status": "ok",
-      "source": "v3: assets/Animations/crystal/crystal_glint_quartz.png (klatka 0)",
+      "status": "placeholder",
+      "source": "art/v3/cut_icon_sheet.py z art/v3/src/shop_items_wzorzec.png (generator, 22.12.2026 – ROBOCZE; poprzednio assets/sprites/v3/e6/counter_crystal_quartz.png)",
       "alias_of": "icon_crystal_quartz",
       "note": "kryształ na półce Lady 64×84; na ekranie taśma `crystal_glint_{k}` (Animator), ten plik – klatka statyczna",
-      "display_scale": 0.5,
-      "filter": "linear",
+      "display_scale": 1.0,
+      "filter": "nearest",
       "_old_size": [
         13,
         17
@@ -6652,20 +6652,20 @@
     },
     {
       "id": "counter_garnet",
-      "file": "assets/sprites/v3/e6/counter_crystal_garnet.png",
+      "file": "assets/ui/shop/item_garnet.png",
       "size": [
-        128,
-        168
+        96,
+        96
       ],
       "scale": 1,
       "frames": 1,
       "category": "Lada",
-      "status": "ok",
-      "source": "v3: assets/Animations/crystal/crystal_glint_garnet.png (klatka 0)",
+      "status": "placeholder",
+      "source": "art/v3/cut_icon_sheet.py z art/v3/src/shop_items_wzorzec.png (generator, 22.12.2026 – ROBOCZE; poprzednio assets/sprites/v3/e6/counter_crystal_garnet.png)",
       "alias_of": "icon_crystal_garnet",
       "note": "kryształ na półce Lady 64×84; na ekranie taśma `crystal_glint_{k}` (Animator), ten plik – klatka statyczna",
-      "display_scale": 0.5,
-      "filter": "linear",
+      "display_scale": 1.0,
+      "filter": "nearest",
       "_old_size": [
         13,
         17
@@ -6706,51 +6706,51 @@
     },
     {
       "id": "counter_floor_slot",
-      "file": "assets/sprites/v3/workshop/counter/item-floor-slot.png",
+      "file": "assets/ui/shop/item_floor_slot.png",
       "size": [
-        240,
-        280
+        96,
+        96
       ],
       "scale": 1,
       "frames": 1,
       "category": "Lada",
       "status": "placeholder",
-      "source": "art/v3/gen_feedback_14_11.py (feedback 14.11, Q-292)",
+      "source": "art/v3/cut_icon_sheet.py z art/v3/src/shop_items_wzorzec.png (generator, 22.12.2026 – ROBOCZE; poprzednio assets/sprites/v3/workshop/counter/item-floor-slot.png)",
       "note": "D243: towar Lady +1 SLOT (płyta posadzki z plusem) – placeholder do przerysowania",
-      "display_scale": 0.4,
-      "filter": "linear"
+      "display_scale": 1.0,
+      "filter": "nearest"
     },
     {
       "id": "counter_bloodletting",
-      "file": "assets/sprites/v3/workshop/counter/item-bloodletting.png",
+      "file": "assets/ui/shop/item_bloodletting.png",
       "size": [
-        240,
-        280
+        96,
+        96
       ],
       "scale": 1,
       "frames": 1,
       "category": "Lada",
       "status": "placeholder",
-      "source": "art/v3/gen_feedback_14_11.py (feedback 14.11, Q-292)",
+      "source": "art/v3/cut_icon_sheet.py z art/v3/src/shop_items_wzorzec.png (generator, 22.12.2026 – ROBOCZE; poprzednio assets/sprites/v3/workshop/counter/item-bloodletting.png)",
       "note": "Z14 L2: Upust Krwi (lancet nad misą z krwią) – placeholder; wariant _reduced bez krwi",
-      "display_scale": 0.4,
-      "filter": "linear"
+      "display_scale": 1.0,
+      "filter": "nearest"
     },
     {
       "id": "counter_press",
-      "file": "assets/sprites/v3/workshop/counter/item-press.png",
+      "file": "assets/ui/shop/item_press.png",
       "size": [
-        240,
-        280
+        96,
+        96
       ],
       "scale": 1,
       "frames": 1,
       "category": "Lada",
       "status": "placeholder",
-      "source": "art/v3/gen_feedback_14_11.py (feedback 14.11, Q-292)",
+      "source": "art/v3/cut_icon_sheet.py z art/v3/src/shop_items_wzorzec.png (generator, 22.12.2026 – ROBOCZE; poprzednio assets/sprites/v3/workshop/counter/item-press.png)",
       "note": "Z14 L1: Prasa Krwi (prasa śrubowa, płomyk Dusz z kości) – placeholder",
-      "display_scale": 0.4,
-      "filter": "linear"
+      "display_scale": 1.0,
+      "filter": "nearest"
     },
     {
       "id": "counter_temper",
@@ -6770,35 +6770,35 @@
     },
     {
       "id": "counter_hour_vial",
-      "file": "assets/sprites/v3/workshop/counter/item-hour-vial.png",
+      "file": "assets/ui/shop/item_hour_vial.png",
       "size": [
-        240,
-        280
+        96,
+        96
       ],
       "scale": 1,
       "frames": 1,
       "category": "Lada",
       "status": "placeholder",
-      "source": "art/v3/gen_waluty_15_11.py (waluty 15.11, Q-317)",
+      "source": "art/v3/cut_icon_sheet.py z art/v3/src/shop_items_wzorzec.png (generator, 22.12.2026 – ROBOCZE; poprzednio assets/sprites/v3/workshop/counter/item-hour-vial.png)",
       "note": "D256 T1: Fiolka Godziny (fiolka-klepsydra z piaskiem, korek z woskiem) – placeholder do przerysowania",
-      "display_scale": 0.4,
-      "filter": "linear"
+      "display_scale": 1.0,
+      "filter": "nearest"
     },
     {
       "id": "counter_soul_wick",
-      "file": "assets/sprites/v3/workshop/counter/item-soul-wick.png",
+      "file": "assets/ui/shop/item_soul_wick.png",
       "size": [
-        240,
-        280
+        96,
+        96
       ],
       "scale": 1,
       "frames": 1,
       "category": "Lada",
       "status": "placeholder",
-      "source": "art/v3/gen_waluty_15_11.py (waluty 15.11, Q-317)",
+      "source": "art/v3/cut_icon_sheet.py z art/v3/src/shop_items_wzorzec.png (generator, 22.12.2026 – ROBOCZE; poprzednio assets/sprites/v3/workshop/counter/item-soul-wick.png)",
       "note": "D256 T2: Knot Duszy (świeca z kości, blady płomyk Duszy) – placeholder do przerysowania",
-      "display_scale": 0.4,
-      "filter": "linear"
+      "display_scale": 1.0,
+      "filter": "nearest"
     },
     {
       "id": "chip_frenzy",
@@ -55747,7 +55747,23 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
-      "crops": [[0.5, 0.52, 1], [0.26, 0.66, 1.8], [0.66, 0.4, 2.0]],
+      "crops": [
+        [
+          0.5,
+          0.52,
+          1
+        ],
+        [
+          0.26,
+          0.66,
+          1.8
+        ],
+        [
+          0.66,
+          0.4,
+          2.0
+        ]
+      ],
       "note": "Mini art Kręgu 1 (Limbo): kolejka dusz do bladej bramy; akcent blady fiolet. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55764,7 +55780,23 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
-      "crops": [[0.5, 0.45, 1], [0.38, 0.46, 1.6], [0.5, 0.42, 2.1]],
+      "crops": [
+        [
+          0.5,
+          0.45,
+          1
+        ],
+        [
+          0.38,
+          0.46,
+          1.6
+        ],
+        [
+          0.5,
+          0.42,
+          2.1
+        ]
+      ],
       "note": "Mini art Kręgu 2 (Lust): dwie twarze przed pocałunkiem w wichrze; akcent róż. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55781,7 +55813,23 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
-      "crops": [[0.5, 0.6, 1], [0.5, 0.36, 1.8], [0.5, 0.68, 2.0]],
+      "crops": [
+        [
+          0.5,
+          0.6,
+          1
+        ],
+        [
+          0.5,
+          0.36,
+          1.8
+        ],
+        [
+          0.5,
+          0.68,
+          2.0
+        ]
+      ],
       "note": "Mini art Kręgu 3 (Gluttony): zębata paszcza w błocie pod deszczem; akcent żółć. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55798,7 +55846,23 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
-      "crops": [[0.5, 0.45, 1], [0.27, 0.55, 1.8], [0.47, 0.38, 2.0]],
+      "crops": [
+        [
+          0.5,
+          0.45,
+          1
+        ],
+        [
+          0.27,
+          0.55,
+          1.8
+        ],
+        [
+          0.47,
+          0.38,
+          2.0
+        ]
+      ],
       "note": "Mini art Kręgu 4 (Greed): dwaj Potępieni pchają na siebie ogromną monetę; akcent złoto. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55815,7 +55879,23 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
-      "crops": [[0.5, 0.55, 1], [0.18, 0.58, 1.7], [0.64, 0.55, 2.0]],
+      "crops": [
+        [
+          0.5,
+          0.55,
+          1
+        ],
+        [
+          0.18,
+          0.58,
+          1.7
+        ],
+        [
+          0.64,
+          0.55,
+          2.0
+        ]
+      ],
       "note": "Mini art Kręgu 5 (Wrath): ręce z krwawego bagna; akcent czerwień. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55832,7 +55912,23 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
-      "crops": [[0.5, 0.5, 1], [0.24, 0.52, 1.7], [0.49, 0.58, 2.0]],
+      "crops": [
+        [
+          0.5,
+          0.5,
+          1
+        ],
+        [
+          0.24,
+          0.52,
+          1.7
+        ],
+        [
+          0.49,
+          0.58,
+          2.0
+        ]
+      ],
       "note": "Mini art Kręgu 6 (Heresy): płonące grobowce; akcent ogień. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55849,7 +55945,23 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
-      "crops": [[0.5, 0.45, 1], [0.3, 0.5, 1.8], [0.58, 0.72, 2.0]],
+      "crops": [
+        [
+          0.5,
+          0.45,
+          1
+        ],
+        [
+          0.3,
+          0.5,
+          1.8
+        ],
+        [
+          0.58,
+          0.72,
+          2.0
+        ]
+      ],
       "note": "Mini art Kręgu 7 (Violence): las samobójców nad rzeką krwi; akcent ciemna krew. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55866,7 +55978,23 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
-      "crops": [[0.5, 0.48, 1], [0.76, 0.62, 1.8], [0.5, 0.46, 1.9]],
+      "crops": [
+        [
+          0.5,
+          0.48,
+          1
+        ],
+        [
+          0.76,
+          0.62,
+          1.8
+        ],
+        [
+          0.5,
+          0.46,
+          1.9
+        ]
+      ],
       "note": "Mini art Kręgu 8 (Fraud): uśmiechnięta maska opleciona wężem; akcent śniedź. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55883,7 +56011,23 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
-      "crops": [[0.5, 0.35, 1], [0.25, 0.7, 1.7], [0.5, 0.24, 2.0]],
+      "crops": [
+        [
+          0.5,
+          0.35,
+          1
+        ],
+        [
+          0.25,
+          0.7,
+          1.7
+        ],
+        [
+          0.5,
+          0.24,
+          2.0
+        ]
+      ],
       "note": "Mini art Kręgu 9 (Treachery): zamarznięci po szyje pod skrzydlatym cieniem; akcent lód. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -57481,6 +57625,20 @@
       "status": "placeholder",
       "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
       "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "staff_reset_icon",
+      "file": "assets/ui/staff_file/reset_arrow.png",
+      "size": [
+        40,
+        40
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/cut_icon_sheet.py z art/v3/src/staff_tabs_wzorzec.png (generator, 22.12.2026 – ROBOCZE)",
+      "note": "Znak resetu na małym przycisku przy koncie w Aktach (StaffFileButton)."
     }
   ]
 }
