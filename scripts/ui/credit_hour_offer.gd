@@ -1,21 +1,22 @@
-# CreditHourOffer – przycisk oferty „Godzina na kredyt” w Piwnicy: świstek na gwoździu na tylnej ścianie (papier i
-# pismo jak na drukach, ale bez nadruku i oznaczenia – to nie wniosek; art/v3/gen_credit_hour.py), na nim kwota i
-# czas do końca oferty (pasek + m:ss). Pojawia się, gdy snapshot.credit.state = `offered`; klik / Enter / `C` →
-# `credit_open`. Gdy czas minie, oferta przepadnie albo zostanie wzięta – kartka odpada z gwoździa i blaknie (po
+# CreditHourOffer – przycisk oferty „Godzina na kredyt” w Piwnicy: mały świstek na gwoździu tuż przy prawym panelu
+# (papier i pismo jak na drukach, ale bez nadruku i oznaczenia – to nie wniosek; art/v3/gen_credit_hour.py), na nim
+# kwota i czas do końca oferty (pasek + m:ss). Pojawia się, gdy snapshot.credit.state = `offered`; klik / Enter / `C`
+# → `credit_open`. Gdy czas minie, oferta przepadnie albo zostanie wzięta – kartka odpada z gwoździa i blaknie (po
 # powrocie z ekranu działu kadr). „Ogranicz ruch” – samo krótkie wyblaknięcie. Stan czyta z Piwnicy (`sync`), nic nie
 # liczy.
 class_name CreditHourOffer
 extends Control
 
-const SIZE := Vector2(184, 206)
-const AT := Vector2(808, 36)  # wnęka tylnej ściany między sztandarami
-const PIVOT := Vector2(92, 22)  # gwóźdź (gen_credit_hour.py: NAIL)
-const NAIL := 22.0
+const SIZE := Vector2(144, 162)
+const GAP := 14.0  # od lewej krawędzi prawego panelu
+const TOP := 28.0
+const PIVOT := Vector2(72, 20)  # gwóźdź (gen_credit_hour.py: NAIL)
+const NAIL := 18.0
 const HALO_PAD := 28.0  # gen_credit_hour.py: HALO
 const LIFT := Vector2(-2, -4)  # wskazany kwit odchodzi od ściany
 const SHADOW := Vector2(5, 7)
-const HALO_A := 0.75
-const BAR := Rect2(32, 116, 120, 12)
+const HALO_A := 0.9
+const BAR := Rect2(24, 90, 96, 10)
 const LOW_S := 6.0
 const IN_S := 0.45
 const OUT_S := 0.95
@@ -39,7 +40,11 @@ var _time: Label
 func _init() -> void:
 	name = "CreditOffer"
 	size = SIZE
-	position = AT
+	set_anchors_preset(Control.PRESET_TOP_RIGHT)  # pole gry kończy się na panelu – kwit trzyma się go w każdej proporcji
+	offset_left = -GAP - SIZE.x
+	offset_right = -GAP
+	offset_top = TOP
+	offset_bottom = TOP + SIZE.y
 	visible = false
 	focus_mode = Control.FOCUS_ALL
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -49,7 +54,7 @@ func _init() -> void:
 	_paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_paper)
 	_halo = _art(&"credit_hour_offer_halo", Rect2(Vector2.ZERO, SIZE).grow(HALO_PAD))
-	_halo.modulate.a = 0.0
+	_halo.modulate = Color(Pal.ALARM, 0.0)
 	_paper.add_child(_halo)
 	_shade = _art(&"credit_hour_offer", Rect2(SHADOW, SIZE))
 	_shade.self_modulate = Color(Pal.VOID, SHADOW_A)
@@ -70,8 +75,8 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	_sum = _line(46, Pal.INK, Rect2(0, 58, SIZE.x, 50))
-	_time = _line(36, Pal.SCAB, Rect2(0, 136, SIZE.x, 38))
+	_sum = _line(36, Pal.INK, Rect2(0, 44, SIZE.x, 40))
+	_time = _line(28, Pal.SCAB, Rect2(0, 106, SIZE.x, 30))
 
 
 static func _art(id: StringName, r: Rect2) -> TextureRect:

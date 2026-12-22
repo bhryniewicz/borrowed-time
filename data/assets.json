@@ -402,14 +402,14 @@
       "id": "icon_crystal_garnet",
       "file": "assets/sprites/v3/cellar/icon_crystal_garnet.png",
       "size": [
-        104,
-        136
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "v3: replace/B.SPRITES.crystalGarnet.svg.png",
+      "source": "art/v3/gen_crystal_icons.py (siatka 64×64 ×2, tokeny; stary plik: art/v3/src/crystals_stare/)",
       "display_scale": 0.25,
       "filter": "linear",
       "_old_size": [
@@ -4918,15 +4918,15 @@
       "id": "icon_crystal_quartz",
       "file": "assets/sprites/v3/resources/crystalQuartz.png",
       "size": [
-        104,
-        136
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "v3: assets/Sprites/crystalQuartz.png",
-      "note": "GRIDS.crystalQuartz (13×17): ×2 w HUD/CRYSTALS i na bryle Maszyny, ×3 w CrystalTile, ×5 na półce Lady",
+      "source": "art/v3/gen_crystal_icons.py (siatka 64×64 ×2, tokeny; stary plik: art/v3/src/crystals_stare/)",
+      "note": "pixel art zmniejszany z mipmapami: 32 px na ekranie = 1:4",
       "display_scale": 0.25,
       "filter": "linear",
       "_old_size": [
@@ -4939,15 +4939,15 @@
       "id": "icon_crystal_onyx",
       "file": "assets/sprites/v3/resources/crystalOnyx.png",
       "size": [
-        104,
-        136
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "v3: assets/Sprites/crystalOnyx.png",
-      "note": "GRIDS.crystalOnyx (13×17): ×2 w HUD/CRYSTALS i na bryle Maszyny, ×3 w CrystalTile, ×5 na półce Lady",
+      "source": "art/v3/gen_crystal_icons.py (siatka 64×64 ×2, tokeny; stary plik: art/v3/src/crystals_stare/)",
+      "note": "pixel art zmniejszany z mipmapami: 32 px na ekranie = 1:4",
       "display_scale": 0.25,
       "filter": "linear",
       "_old_size": [
@@ -4960,15 +4960,15 @@
       "id": "icon_crystal_opal",
       "file": "assets/sprites/v3/resources/crystalOpal.png",
       "size": [
-        104,
-        136
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "v3: assets/Sprites/crystalOpal.png",
-      "note": "GRIDS.crystalOpal (13×17): ×2 w HUD/CRYSTALS i na bryle Maszyny, ×3 w CrystalTile, ×5 na półce Lady",
+      "source": "art/v3/gen_crystal_icons.py (siatka 64×64 ×2, tokeny; stary plik: art/v3/src/crystals_stare/)",
+      "note": "pixel art zmniejszany z mipmapami: 32 px na ekranie = 1:4",
       "display_scale": 0.25,
       "filter": "linear",
       "_old_size": [
@@ -44844,8 +44844,8 @@
         70
       ],
       "anchor": [
-        36.2,
-        45.0
+        37.5,
+        50.0
       ],
       "scale": 1,
       "display_scale": 1,
@@ -48759,8 +48759,8 @@
       "id": "credit_hour_offer",
       "file": "assets/sprites/v3/credit_hour/credit-hour-offer.png",
       "size": [
-        184,
-        206
+        144,
+        162
       ],
       "scale": 1,
       "frames": 1,
@@ -48775,15 +48775,15 @@
       "id": "credit_hour_offer_halo",
       "file": "assets/sprites/v3/credit_hour/credit-hour-offer-halo.png",
       "size": [
-        240,
-        262
+        200,
+        218
       ],
       "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
       "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Poświata najechania kwitu (28 px z każdej strony).",
+      "note": "Poświata najechania kwitu (28 px z każdej strony), biała – kolor nadaje gra.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -48935,8 +48935,8 @@
       "id": "form_recipe",
       "file": "assets/ui/form/form_recipe.png",
       "size": [
-        360,
-        338
+        376,
+        384
       ],
       "scale": 1,
       "frames": 1,

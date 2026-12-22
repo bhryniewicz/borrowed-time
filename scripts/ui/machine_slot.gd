@@ -14,6 +14,7 @@ const CELL_GAP := 4.0
 const ICON_SRC := Rect2(1, 1, 126, 126)  # siatka 42×42 ×3 w pliku 128 px
 const ICON_AT := Vector2(30, 21)
 const ICON_CELL := 84.0  # ×2
+const GEM := Rect2(42, 56, 32, 32)  # kryształ w rogu gniazda: x od prawej krawędzi; 32 px = ikona 1:4
 const STRIP := Rect2(15, 153, 156, 6)
 const PLATE := 34.0
 const BREATH := Vector2(2.4, 0.22)  # oddech światła nowego schematu: okres (s), amplituda
@@ -23,7 +24,19 @@ var state := &"empty"
 var cells := 0  # 0 – wnęka rodzaju, 1/2/4 – gniazdo Piwnicy
 var count := 0
 var lack := &""  # ikona brakującej waluty; &"slot" – brak gniazd
-var crystal := &""
+var crystal := &"":  # kryształ w gnieździe Maszyny – osobny węzeł, bo ikona ma filtr z mipmapami (reszta: Nearest)
+	set(v):
+		if v == crystal:
+			return
+		crystal = v
+		if _gem != null:
+			_gem.queue_free()
+			_gem = null
+		if v != &"" and cells > 0:
+			_gem = UiAssets.boxed(StringName("icon_crystal_%s" % v), GEM.size)
+			_gem.position = Vector2(size.x - GEM.position.x, GEM.position.y)
+			add_child(_gem)
+		queue_redraw()
 var selected := false:
 	set(v):
 		selected = v
@@ -42,6 +55,8 @@ var fresh := 0.0:  # siła światła nowego schematu 0…1
 		if not is_equal_approx(v, fresh):
 			fresh = v
 			queue_redraw()
+
+var _gem: TextureRect
 
 
 static func cell_w(n: int) -> float:
@@ -107,11 +122,8 @@ func _draw_cell() -> void:
 	draw_texture_rect_region(UiAssets.texture(def.icon_id), Rect2(at, Vector2(ICON_CELL, ICON_CELL)), ICON_SRC)
 	draw_rect(Rect2(10, 92, size.x - 20, 4), Pal.FAMILY_FRAME.get(def.family, Pal.PANEL))
 	_draw_tier(Vector2(size.x * 0.5, 6), 4.0, true)
-	if crystal != &"":
-		var tex := UiAssets.texture(StringName("icon_crystal_%s" % crystal))
-		var r := Rect2(size.x - 34, 58, 24, 30)
-		draw_rect(r.grow(2), Pal.VOID)
-		draw_texture_rect(tex, r, false)
+	if _gem != null:
+		draw_rect(_gem.get_rect().grow(2), Pal.VOID)
 
 
 ## Poziom Maszyny: 1–3 romby.

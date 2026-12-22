@@ -1,6 +1,6 @@
 # AlembicTabScreen – ekran ALEMBIKU (zakładka prawego panelu). 21.12.2026: przebudowany wg makiety A2 (wybór autora) –
 # malowane tło autora z JEDNĄ kolbą (`alembic_room_bg`), pod nią lada z trzema przegrodami = komory (AlembicSlot: mały
-# alembik – pod kłódką z ceną / pusty / z płynem rosnącym jak postęp / gotowy, świecący), w lewym górnym rogu sztandar
+# alembik – pod kłódką / pusty / z płynem rosnącym jak postęp / gotowy, świecący), w lewym górnym rogu sztandar
 # ScreenBanner, w prawym górnym mały druk UNDEVIL INC. (AlembicList) z szansami wyników (22.12.2026). Prawy panel
 # zostaje; warstwa PanelTabs (bez własnej CanvasLayer).
 # Bez przycisków (autor 21.12.2026): klik w gotową przegrodę zbiera, w zamkniętą z ceną – otwiera, pusta i warząca nie
@@ -190,11 +190,10 @@ func refresh() -> void:
 
 # --- widok ----------------------------------------------------------------------------------------------------------
 
-## Przegroda: czy klik coś robi, dymek i cena – wg stanu i akcji.
+## Przegroda: czy klik coś robi, dymek z ceną – wg stanu i akcji.
 func _fill_slot(ch: Dictionary) -> void:
 	var idx := int(ch["idx"])
 	var act := {"on": false, "tip": ""}
-	var price := {}
 	match str(ch["state"]):
 		"locked":
 			var buy := _buy_action()
@@ -203,11 +202,12 @@ func _fill_slot(ch: Dictionary) -> void:
 			else:
 				act["on"] = bool(buy.get("enabled", false))
 				act["tip"] = tr("UI_ALEMBIC_TAB_UNLOCK") if act["on"] else SurvivorBits.why(buy)
-				price = {"souls": int((buy.get("cost", {}) as Dictionary).get("souls", 0)), "ok": act["on"]}
+				var souls := int((buy.get("cost", {}) as Dictionary).get("souls", 0))
+				act["tip"] = "%d %s · %s" % [souls, tr("UI_SOULS"), act["tip"]]
 		"ready":
 			act["on"] = bool(_collect_action(idx).get("enabled", false))
 			act["tip"] = tr("UI_ALEMBIC_TAB_COLLECT")
-	_slots[idx].sync(ch, act, price)
+	_slots[idx].sync(ch, act)
 
 
 # --- akcje ----------------------------------------------------------------------------------------------------------

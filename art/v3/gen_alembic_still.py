@@ -6,7 +6,7 @@ Wynik:
       obrys `void`); 4 kolumny = klatki bąbelków, wiersze: 0 pusta kolba, 1…LEVELS poziom płynu (= postęp),
       LEVELS+1 gotowa,
   assets/sprites/v3/alembic_room/alembic-still-glow.png  – poświata kolby (blend ADD) schodkami po 8 px jak malowane tło,
-  assets/ui/form/form_recipe.png                         – druk szans 360×338: papier, pasek i wyrwane brzegi jak
+  assets/ui/form/form_recipe.png                         – druk szans 376×384: papier, pasek i wyrwane brzegi jak
       druki zleceń (gen_level_orders.py); teksty i ikony rysuje gra.
 Użycie: python3 art/v3/gen_alembic_still.py
 """
@@ -275,7 +275,7 @@ def glow():
     Image.fromarray(rgb).resize((n * cell, n * cell), Image.NEAREST).save(ROOM / "alembic-still-glow.png", optimize=True)
 
 
-SHEET = (360, 338)
+SHEET = (376, 384)
 
 
 def recipe():

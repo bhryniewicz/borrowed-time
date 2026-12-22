@@ -25,50 +25,6 @@ KEYS = {"V": "void", "A": "panel", "a": "ash-light", "B": "bone", "b": "bone-sha
 SHADE = str.maketrans("BbFaGrR", "bFfAgDr")
 
 HALF = {  # lewa połowa ze środkową kolumną
-    "crown": """
-..........B
-.........Bb
-.........Bb
-...B.....Ba
-..Bb....Bba
-..BaA...Baa
-B.BaA..Bbaa
-BbBaAA.Baab
-BabaAABbaDr
-.BaaaABaDrR
-.BaaaabaDrr
-.BaaaaaaaDr
-.VVVVVVVVVV
-.BBBBBBBBBB
-.baGGGaaaaa
-.baGggaaaaa
-.FbbbbbbbbF
-..aaaaaaaaa
-""",
-    "survivor": """
-.....GGGG
-...GGgggg
-..Ggggbbb
-.GgggbBBB
-.GggbBBBB
-.GggbBVVV
-.GggBVVff
-.GggbVfff
-..GgbVVff
-..GGbbVVV
-...bBbbVV
-..bFFfVBf
-..BFFfVBf
-.bBFfVBBf
-.BBFfVBBf
-.BbFfVBBf
-.bFVFfVVV
-.FVbBBbFF
-..bBBbbFf
-.bBBbbbFb
-bBBbbbbFb
-FFFFFfFFf
-""",
 }
 FULL = {
     "blood": """
@@ -180,10 +136,87 @@ def seal_cells() -> np.ndarray:
     return c
 
 
+# korona: górna krawędź jako łamana (kolumna, wiersz) – czubki i doliny; czubki z kulkami
+CROWNS = {
+    "A": (((0, 3), (5, 8), (10, 0), (15, 8), (20, 3)), ()),                                          # trzy zęby
+    "B": (((0, 2), (2.5, 8), (5, 2), (7.5, 8), (10, 2), (12.5, 8), (15, 2), (17.5, 8), (20, 2)), ()),  # pięć równych
+    "C": (((1, 5), (5.5, 9), (10, 3), (14.5, 9), (19, 5)), ((1, 5), (10, 3), (19, 5))),               # trzy z kulkami
+}
+CROWN = "A"  # wstawiona do gry
+
+
+def crown_cells(var: str) -> np.ndarray:
+    """Stalowa korona z dużych płaszczyzn: gładki korpus z zębami, jasna gruba krawędź, gruba obręcz, klejnoty."""
+    pts, balls = CROWNS[var]
+    c = np.full((17, 21), ".")
+    base = 11  # wiersz szczeliny między zębami a obręczą
+    px, py = zip(*pts)
+    top = np.round(np.interp(np.arange(21), px, py)).astype(int)
+    for x in range(21):
+        near = max(top[max(0, x - 1)], top[min(20, x + 1)])  # stromy stok: krawędź ciągła, bez dziur
+        rim = min(base - 1, max(top[x] + 1, near))
+        c[top[x]:base, x] = "a" if x < 14 else "A"
+        c[top[x]:rim, x] = "B" if x <= 10 else "b"
+        c[rim, x] = "b" if x <= 10 else "F"
+    for cx, y in balls:
+        x0 = min(max(cx - 1, 0), 18)
+        c[y - 3:y, x0:x0 + 3] = np.array([list("BBb"), list("BbF"), list("bFf")])
+    c[base] = "V"
+    c[base + 1], c[base + 1, 14:] = "B", "b"
+    c[base + 2:base + 5] = "a"
+    c[base + 5], c[base + 5, 14:] = "F", "f"
+    gem = np.array([list("VRrDV"), list("RRrrD"), list("RrrrD"), list("rrrDD"), list("VrDSV")])
+    c[base + 1:base + 6, 8:13] = gem
+    c[base + 1:base + 6, [7, 13]] = "V"
+    for x in (2, 16):
+        c[base + 2:base + 5, x:x + 3] = np.array([list("GGG"), list("GGg"), list("Ggg")])
+    return c
+
+
+INK_PULL = 1.15
+SHEET = "art/v3/src/reel_symbols_wzorzec_zielen.png"
+
+
+def survivor_soft(grid: int = 38) -> Image.Image:
+    """Ocalony z dokładnego rysunku (arkusz wzorców), tylko lekko spikselizowany: komórka = najczęstszy materiał,
+    linia tuszu waży INK_PULL razy więcej (inaczej kontury dłoni i kaptura rwą się w szum). Obrys `void` dokładany."""
+    a = np.asarray(Image.open(SHEET).convert("RGB").crop((1950, 880, 2380, 1490))).astype(float)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    lum = a.mean(-1)
+    bg = (r - g > 60) & (b - g > 60)
+    green = ~bg & (g - r > 25) & (g - b > 5) & (lum > 70)
+    ink = ~bg & ~green & (lum < 95)
+    rest = ~(bg | green | ink)
+    masks = {"grace": green, "bone": rest & (lum > 208), "bone-shade": rest & (lum <= 208) & (lum > 185),
+             "flesh": rest & (lum <= 185), "void": ink}
+    al = ~bg
+    ys, xs = np.where(nd.binary_opening(al, np.ones((3, 3))))
+    x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+    k = (y1 - y0) / grid
+    w = round((x1 - x0) / k)
+
+    def cover(m: np.ndarray) -> np.ndarray:
+        im = Image.fromarray((m * 255).astype(np.uint8)).crop((x0, y0, x1, y1))
+        return np.asarray(im.resize((w, grid), Image.BOX)) / 255.0
+    names = list(masks)
+    cov = np.stack([cover(masks[n]) for n in names])
+    cov[-1] *= INK_PULL
+    pick = cov.argmax(0)
+    out = np.zeros((grid + 2, w + 2, 4), np.uint8)
+    vis = cover(al) >= 0.5
+    cols = np.array([rgb(TOK[n]) + (255,) for n in names], np.uint8)
+    out[1:-1, 1:-1][vis] = cols[pick[vis]]
+    solid = (out[..., 3] > 0) & (out[..., :3] != VOID).any(-1)  # rysunek ma już swój kontur – bez podwajania
+    out[nd.binary_dilation(solid, np.ones((3, 3))) & ~solid] = VOID + (255,)
+    return Image.fromarray(out, "RGBA")
+
+
 def art(name: str) -> Image.Image:
     """Rysunek z obrysem, 1 komórka = 1 px."""
     if name == "seal":
         c = seal_cells()
+    elif name.startswith("crown"):
+        c = crown_cells(name[5:] or CROWN)
     else:
         rr = rows(name)
         assert len({len(r) for r in rr}) == 1, (name, [len(r) for r in rr])
@@ -205,8 +238,9 @@ def place(im: Image.Image, w: int, h: int, px: int) -> Image.Image:
 
 
 def symbols() -> None:
-    for s in ("blood", "soul", "key", "seal", "crown", "survivor"):
+    for s in ("blood", "soul", "key", "seal", "crown"):
         place(art(s), 28, 28, 3).save(OUT / f"sym_{s}.png")
+    place(survivor_soft(), 42, 42, 2).save(OUT / "sym_survivor.png")
 
 
 # plik w grze: (rysunek, płótno w komórkach, piksel pliku, wariant `_none`)

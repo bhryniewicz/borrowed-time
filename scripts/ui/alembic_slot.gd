@@ -1,12 +1,12 @@
 # AlembicSlot – jedna komora w ladzie ekranu Alembiku: we wnęce stoi mały alembik (pixel art ×2, tokeny; autor
 # 22.12.2026 – zamiast klatki z płomieniem). Położenie z assets/sprites/v3/alembic_room/alembic-room.json. Bez
 # przycisków – klika się samą komorę. Stany (wpis `run.alembic.chambers[]` znormalizowany przez AlembicTabScreen):
-#  - `locked`  – sama zaciemniona wnęka z kłódką (`level_glyph_locked`, jak na zablokowanym druku poziomu), nad nią
-#                plakietka ceny w Duszach (tylko następna do kupienia); klik otwiera, a gdy nie można – kłódka trzyma
-#                (powód w dymku),
-#  - `empty`   – ciemna kolba bez płynu; po wskazaniu napis PUSTA,
-#  - `brewing` – poziom płynu w kolbie = postęp, bąbelki, słaba poświata; po wskazaniu nad komorą `m:ss`,
-#  - `ready`   – pełna, jaskrawa, poświata pulsuje (PULSE_S); wskazana świeci mocniej, klik odbiera.
+#  - `locked`  – sama zaciemniona wnęka z kłódką (`level_glyph_locked`, jak na zablokowanym druku poziomu); klik
+#                otwiera, a gdy nie można – kłódka trzyma (cena i powód w dymku),
+#  - `empty`   – ciemna kolba bez płynu,
+#  - `brewing` – poziom płynu w kolbie = postęp, bąbelki, słaba poświata; nad komorą stale tabliczka z `m:ss`,
+#  - `ready`   – pełna, jaskrawa, na tabliczce znak i GOTOWE, poświata pulsuje (PULSE_S); wskazana
+#                świeci mocniej, klik odbiera.
 # Klatki zmieniają się skokowo (FX_FPS); „Ogranicz ruch” – stoi. Nic nie liczy.
 class_name AlembicSlot
 extends Control
@@ -30,7 +30,14 @@ const GLOW_PULSE := 0.22
 const GLOW_HOVER := 1.0
 const HOVER_ZOOM := 1.3
 const HOVER_K := 9.0  # szybkość narastania poświaty po wskazaniu
-const CAPTION_Y := 760.0  # napis po wskazaniu, na nadprożu (px pola)
+const PLATE_Y := 748.0  # tabliczka czasu na nadprożu (px pola)
+const PLATE_H := 40.0
+const PLATE_PAD := 14.0
+const PLATE_MIN_W := 108.0  # szerokość nie skacze ze zmianą cyfr
+const TICK: Array[Vector2] = [Vector2(0, 3), Vector2(1, 4), Vector2(2, 5), Vector2(3, 4), Vector2(4, 3), Vector2(5, 2),
+	Vector2(6, 1)]
+const TICK_PX := 3.0
+const TICK_W := 30.0  # ptaszek z odstępem
 const LOCK := 126.0
 const LOCK_Y := 60.0
 const SHADE_A := 0.62  # zaciemnienie zamkniętej wnęki
@@ -45,8 +52,8 @@ var _work: TextureRect
 var _still: Control
 var _shade: Control
 var _glow: Control
-var _price: Control
-var _caption: Label
+var _plate: Control
+var _time: Label
 var _can := false
 var _step := -1
 var _t := 0.0
@@ -54,7 +61,6 @@ var _burst := 0.0
 var _hover := false
 var _hover_k := 0.0
 var _flare := 0.0
-var _quiet := false
 var _freed := false  # kłódka oddana animacji odblokowania
 
 
@@ -87,22 +93,18 @@ func setup(index: int, geo: Dictionary) -> void:
 	lock.name = "Lock"
 	lock.pivot_offset = Vector2(LOCK * 0.5, LOCK * 0.2)
 	add_child(lock)
-	_caption = UiBits.label("", &"LabelTitle", Pal.BONE)
-	_caption.name = "Caption"
-	_caption.uppercase = true
-	_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_caption.add_theme_color_override(&"font_outline_color", Pal.VOID_DEEP)
-	_caption.add_theme_constant_override(&"outline_size", 8)
-	_caption.position = Vector2(0, CAPTION_Y - position.y)
-	_caption.size.x = size.x
-	_caption.visible = false
-	add_child(_caption)
+	_plate = _layer("Plate", Vector2(PLATE_MIN_W, PLATE_H), CanvasItem.TEXTURE_FILTER_NEAREST)
+	_plate.draw.connect(_draw_plate)
+	_time = UiBits.label("", &"LabelTitle", Pal.BONE)
+	_time.name = "Time"
+	_time.uppercase = true
+	_time.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_plate.add_child(_time)
 	mouse_entered.connect(func() -> void:
 		if _state() == "ready":
 			AudioHub.play("ui_hover")
 		_set_hover(true))
 	mouse_exited.connect(func() -> void:
-		_quiet = false
 		_set_hover(false))
 
 
@@ -116,11 +118,8 @@ func _layer(id: String, s: Vector2, filter: CanvasItem.TextureFilter) -> Control
 	return c
 
 
-## Wygląd wg stanu komory. `act`: {on – klik coś robi, tip – co albo dlaczego nie}; `price`: {souls, ok} plakietki
-## nad zamkniętą komorą albo {}.
-func sync(ch: Dictionary, act: Dictionary, price: Dictionary) -> void:
-	if _state() != str(ch["state"]):  # świeżo opróżniona: nad komorą wisi napis łupu, bez PUSTA do ponownego wskazania
-		_quiet = str(ch["state"]) == "empty"
+## Wygląd wg stanu komory. `act`: {on – klik coś robi, tip – co albo dlaczego nie}.
+func sync(ch: Dictionary, act: Dictionary) -> void:
 	chamber = ch
 	_freed = false
 	_flare = 0.0
@@ -133,7 +132,6 @@ func sync(ch: Dictionary, act: Dictionary, price: Dictionary) -> void:
 	tooltip_text = "%s · %s\n%s" % [tr("UI_ALEMBIC_TAB_CHAMBER_FMT").format({"n": AlembicTabScreen.ROMAN[idx % 3]}),
 		tr("UI_ALEMBIC_TAB_STATE_LOCKED"), str(act["tip"])] if shut else ""
 	_can = bool(act["on"])
-	_set_price(price)
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if _can else Control.CURSOR_ARROW
 	_set_hover(_hover)
 	live(ch)
@@ -142,13 +140,11 @@ func sync(ch: Dictionary, act: Dictionary, price: Dictionary) -> void:
 ## Sam postęp i licznik (co ćwierć sekundy, bez przebudowy).
 func live(ch: Dictionary) -> void:
 	chamber = ch
-	match _state():
-		"brewing":
-			_caption.text = SurvivorBits.mmss(float(ch["eta_s"]))
-			_caption.add_theme_color_override(&"font_color", Pal.BONE)
-		"empty":
-			_caption.text = tr("UI_ALEMBIC_TAB_STATE_EMPTY")
-			_caption.add_theme_color_override(&"font_color", Pal.FLESH)
+	var st := _state()
+	_plate.visible = st == "brewing" or st == "ready"
+	if _plate.visible:
+		_set_plate(tr("UI_ALEMBIC_TAB_STATE_READY") if st == "ready" else SurvivorBits.mmss(float(ch["eta_s"])),
+			TICK_W if st == "ready" else 0.0)
 	_still.queue_redraw()
 	_light(0.0)
 
@@ -157,37 +153,38 @@ func _state() -> String:
 	return str(chamber.get("state", "empty"))
 
 
-## Plakietka ceny nad kłódką: ikona Dusz + liczba (brak środków – `alarm`).
-func _set_price(p: Dictionary) -> void:
-	if _price != null:
-		_price.queue_free()
-		_price = null
-	if p.is_empty():
+## Napis tabliczki; `lead` – miejsce na znak gotowości przed napisem.
+func _set_plate(text: String, lead: float) -> void:
+	if _time.text == text:
 		return
-	var box := J4Box.make([[Pal.INK, 3], [Pal.SCAB_DARK, 1]], Pal.VOID_2, 4, Vector4(16, 6, 16, 6))
-	box.name = "Price"
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var row := UiBits.hbox(10)
-	row.add_child(UiAssets.boxed(&"side_cur_v6_soul", Vector2(34, 34)))
-	var l := UiBits.label(str(int(p["souls"])), &"LabelPlaque", Pal.BONE if bool(p["ok"]) else Pal.ALARM)
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	row.add_child(l)
-	box.add_child(row)
-	add_child(box)
-	box.reset_size()
-	box.position = Vector2(roundf((size.x - box.get_combined_minimum_size().x) * 0.5), -42)
-	_price = box
+	_time.text = text
+	var tw := _time.get_minimum_size().x
+	_plate.size = Vector2(maxf(PLATE_MIN_W, tw + lead + PLATE_PAD * 2.0), PLATE_H)
+	_plate.position = Vector2(roundf((size.x - _plate.size.x) * 0.5), PLATE_Y - position.y)
+	_time.position = Vector2(roundf((_plate.size.x - tw - lead) * 0.5 + lead), 0)
+	_time.size = Vector2(tw, PLATE_H)
+	_plate.queue_redraw()
 
 
-## Plakietka i kłódka oddane animacji odblokowania; wnęka jeszcze ciemna.
-func take_price() -> Control:
-	var p := _price
-	_price = null
+## Płaska tabliczka jak licznik Klepsydry w panelu: obrys `void`, żelazna ramka, ciemne wnętrze; gotowa – ptaszek.
+func _draw_plate() -> void:
+	var r := Rect2(Vector2.ZERO, _plate.size)
+	_plate.draw_rect(r, Pal.VOID)
+	_plate.draw_rect(r.grow(-1), Pal.ASH_LIGHT if _state() == "ready" else Pal.PANEL)
+	_plate.draw_rect(r.grow(-3), Pal.VOID)
+	_plate.draw_rect(r.grow(-4), Pal.VOID_DEEP)
+	if _state() != "ready":
+		return
+	var at := Vector2(_time.position.x - TICK_W, roundf((PLATE_H - 8.0 * TICK_PX) * 0.5))
+	for p in TICK:
+		_plate.draw_rect(Rect2(at + p * TICK_PX, Vector2(TICK_PX, TICK_PX * 2.0)), Pal.BONE)
+
+
+## Kłódka oddana animacji odblokowania; wnęka jeszcze ciemna.
+func release_lock() -> void:
 	_freed = true
 	lock.visible = false
-	_caption.visible = false
 	tooltip_text = ""
-	return p
 
 
 ## Odsłonięcie po otwarciu: 0 – ciemna wnęka, 1 – jasna, z pustym alembikiem (AlembicUnlock).
@@ -212,7 +209,6 @@ func burst() -> void:
 func _set_hover(on: bool) -> void:
 	_hover = on
 	var st := _state()
-	_caption.visible = on and (st == "brewing" or st == "empty") and not _freed and not _quiet
 	var lift := on and _can and st == "locked"
 	lock.self_modulate = Color(1.2, 1.18, 1.18) if lift else Color.WHITE  # kłódka, na którą stać, jaśnieje
 

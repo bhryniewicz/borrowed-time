@@ -11,7 +11,7 @@ Wyjście:
   assets/sprites/v3/credit_hour/credit-hour-quill.png – pióro, którym podpisuje się wniosek,
   druki – papier, pasek i oderwane brzegi jak zlecenia poziomów (gen_char_forms.sheet):
   assets/ui/form/form_credit.png  880×892 – wniosek N-1: kreski rubryk, przerywane pola podpisu i pieczątki,
-  assets/sprites/v3/credit_hour/credit-hour-offer.png 184×206 + -halo.png – kwit bez nadruku (przycisk oferty w Piwnicy)
+  assets/sprites/v3/credit_hour/credit-hour-offer.png 144×162 + -halo.png – kwit bez nadruku (przycisk oferty w Piwnicy)
                                                     i poświata najechania (HALO px z każdej strony),
 Teksty rysuje gra (UI, tokeny `Pal`).
 Użycie: python3 art/v3/gen_credit_hour.py [bg form sprites]
@@ -363,7 +363,7 @@ def rgba(col, a, name, halo=False):
     if halo:
         big = np.pad(np.clip(a, 0, 1), HALO)
         g = np.clip(blur(big, 15) * 1.5, 0, 1) ** 1.3
-        c = np.ones(big.shape + (3,), np.float32) * np.array((0.80, 0.66, 0.76))
+        c = np.ones(big.shape + (3,), np.float32)   # biała – kolor nadaje gra (token)
         save(np.dstack([c, g]), name.replace(".png", "-halo.png"))
 
 
@@ -402,8 +402,8 @@ RULES = (112, 276, 636)  # pod tytułem, nad warunkami, nad podpisem i pieczątk
 FIELDS = (152, 190)  # linijki: pracownik, powód
 SIGN = (36, 676, 484, 836)  # przerywane pole podpisu (linia 34 px nad dołem)
 SEAL = (550, 676, 850, 836)  # przerywane pole pieczątki
-OFFER = (184, 206)
-NAIL = (92, 22)  # dziurka po gwoździu = CreditHourOffer.PIVOT
+OFFER = (144, 162)
+NAIL = (72, 20)  # dziurka po gwoździu = CreditHourOffer.PIVOT
 
 
 def form():

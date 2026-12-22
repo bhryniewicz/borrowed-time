@@ -5,18 +5,19 @@
 class_name AlembicList
 extends Control
 
-const SIZE := Vector2(360, 338)
+const SIZE := Vector2(376, 384)
 const X := 36.0
-const W := 294.0
+const W := 310.0  # pasek nagłówka
+const LINE_W := 298.0
 const BAND_Y := 23.0
-const TITLE := Rect2(36, 57, 294, 58)
+const TITLE := Rect2(36, 62, 298, 58)
 const TITLE_PX := 50  # = LevelOrderForm.TYPE.title
-const LIST := Rect2(36, 118, 294, 195)
-const ROW := 39.0  # przy większej liczbie wyników wiersze się zagęszczają
-const ICON := 34.0
-const PCT_X := 46.0
-const PCT_W := 82.0
-const NAME_X := 138.0
+const LIST := Rect2(36, 130, 298, 200)
+const ROW := 40.0  # przy większej liczbie wyników wiersze się zagęszczają
+const ICON := 32.0
+const PCT_X := 40.0
+const PCT_W := 74.0
+const NAME_X := 120.0
 const PCT_PX := 32
 const NAME_PX := 23  # = LevelOrderForm.TYPE.text
 const MIN_PX := 16
@@ -52,12 +53,12 @@ func fill(table: Dictionary) -> void:
 	for i in results.size():
 		var res := str(results[i])
 		var y := roundf(LIST.position.y + step * i)
-		_cells.add_child(LevelPaper.rect(Rect2(X, y, W, 1), Color(Pal.SCAB, 0.45)))
+		_cells.add_child(LevelPaper.rect(Rect2(X, y, LINE_W, 1), Color(Pal.SCAB, 0.45)))
 		var ic := UiAssets.boxed(AlembicTabScreen.result_icon(res), Vector2(ICON, ICON))
 		ic.position = Vector2(X, y + roundf((step - ICON) * 0.5))
 		_cells.add_child(ic)
 		_put("%d%%" % roundi(float(table[results[i]])), PCT_PX, Pal.SCAB, Rect2(X + PCT_X, y + 3, PCT_W, step))
-		_put(SurvivorBits.result_text(res), NAME_PX, Pal.INK, Rect2(X + NAME_X, y + 2, W - NAME_X, step))
+		_put(SurvivorBits.result_text(res), NAME_PX, Pal.INK, Rect2(X + NAME_X, y + 2, LINE_W - NAME_X, step))
 
 
 func _head(text: String, align: HorizontalAlignment) -> void:

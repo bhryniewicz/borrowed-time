@@ -1,5 +1,5 @@
 # AlembicUnlock – animacja otwarcia komory Alembiku (~1,6 s). Oś czasu (s):
-# 0,00–0,38 napięcie – kłódka drży coraz mocniej, plakietka ceny znika;
+# 0,00–0,38 napięcie – kłódka drży coraz mocniej;
 # 0,38 PĘKNIĘCIE – kłódka spada (grawitacja, obrót), odbija się od posadzki i znika, odłamki lecą w górę i na boki,
 #   kłąb pyłu; wstrząs 6 px (`setup(shake)`);
 # 0,62–0,95 wnęka rozjaśnia się zielonym żarem (AlembicSlot.flare) i wyłania się pusty alembik, do 1,55 żar gaśnie.
@@ -15,7 +15,6 @@ const T_PEAK := 0.95
 const T_END := 1.55
 const GRAV := 2600.0
 
-var plaque: Control
 var _shake: Callable
 var _slot: AlembicSlot
 var _floor := 0.0
@@ -32,7 +31,7 @@ var _snapped := false
 var _done := false
 
 
-## Przejmuje plakietkę, kłódkę zamkniętej komory `slot` (kopia rysowana tutaj, w układzie sceny).
+## Przejmuje kłódkę zamkniętej komory `slot` (kopia rysowana tutaj, w układzie sceny).
 func setup(shake: Callable, slot: AlembicSlot, floor_y: float) -> void:
 	_shake = shake
 	_slot = slot
@@ -41,7 +40,7 @@ func setup(shake: Callable, slot: AlembicSlot, floor_y: float) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_lock = _adopt(slot.lock)
 	_lock_at = _lock.position
-	plaque = slot.take_price()
+	slot.release_lock()
 	_fx = Control.new()
 	_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fx.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -70,15 +69,8 @@ func _process(d: float) -> void:
 		return
 	_t += d
 	if Settings.reduce_motion:
-		if plaque != null:
-			plaque.visible = false
 		_finish()
 		return
-	if plaque != null:  # krótkie skurczenie i zniknięcie
-		var pa := clampf(_t / 0.22, 0.0, 1.0)
-		plaque.modulate.a = 1.0 - pa
-		plaque.scale = Vector2.ONE * (1.0 - 0.15 * pa)
-		plaque.pivot_offset = plaque.size * 0.5
 	if _t < T_SNAP:
 		var amp := 0.5 + 3.0 * (_t / T_SNAP)
 		var j := int(_t * 40.0)

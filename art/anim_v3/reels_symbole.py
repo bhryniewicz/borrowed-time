@@ -275,7 +275,7 @@ def idle_seq(S):
             x = tips[(k * 2 + len(tips) // 2) % len(tips)]
             seq.append((a, 440))
             for i in range(8):
-                b = sweep(a, (i + 1) / 9, 7)
+                b = a.copy()                         # bez skośnego błysku (22.12.2026: prosta, czytelna korona)
                 if i >= 2:
                     star(b, x, prof[x] + 2, STAR_SEQ[i - 2], px)
                 seq.append((b, 7))
