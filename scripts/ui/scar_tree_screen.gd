@@ -1,11 +1,12 @@
-# AKTA PRACOWNIKA (dawne Drzewo Blizn; decyzje autora 21.12.2026) – trwałe ulepszenia jako teczka firmy Undevil Inc.
+# AKTA PRACOWNIKA (dawne Drzewo Blizn; iteracja autora 22.12.2026) – trwałe ulepszenia jako segregator Undevil Inc.
 # Nazwa ekranu w logice bez zmian: `scar_tree` (akcje `open_scar_tree`, `close_scar_tree`, `buy_perk`, `reset_tree`,
-# `choose_perk_option`). Wszystkie wpisy na JEDNYM przewijanym arkuszu (StaffFileSheet), podzielone na działy = gałęzie
-# perków ze snapshotu (zbiegi = Aneksy, ostatnia klauzula razem z Paktami). Zakładki po prawej to skróty: klik przewija
-# do działu, podświetlona = dział na ekranie. Zakup = JEDNO kliknięcie w wiersz, potwierdzone uderzeniem pieczątki.
-# Pomyłka nic nie kosztuje – RESET oddaje wszystko (okno KEEP / RESET ALL).
-# Klawiatura / pad: góra–dół wiersz (arkusz jedzie za nim), lewo–prawo dział, PageUp/PageDown strona, zatwierdź = kup,
-# anuluj = wróć. Lewa kolumna: sztandar, zdjęcie równo z górą papieru, pod nim licznik waluty. UI nic nie liczy.
+# `choose_perk_option`). Jeden dział (gałąź perków; zbiegi = Aneksy, ostatnia klauzula razem z Paktami) = jedna
+# kartka DRUK 6-n bez przewijania; działy wybiera się języczkami z samą ikoną (nazwa i opis w dymku), a kartki
+# wertują się na kółkach (StaffFileSheet). Zablokowane wpisy są utajnione: widać tylko najbliższe (cena i warunek
+# zawsze jawne), a o dalszych mówi stopka bez liczby (StaffFileBits.plan, StaffFileVeil – trzy warianty).
+# Zakup = JEDNO kliknięcie w wiersz, potwierdzone uderzeniem pieczątki. Pomyłka nic nie kosztuje – RESET pod zdjęciem
+# oddaje wszystko (okno potwierdzenia). Klawiatura / pad: góra–dół wiersz, lewo–prawo (PageUp / PageDown) kartka,
+# zatwierdź = kup, anuluj = wróć. UI nic nie liczy.
 class_name ScarTreeScreen
 extends Control
 
@@ -14,21 +15,19 @@ const BRANCH_ORDER: Array[String] = ["hourglass", "machines", "draftsman", "vict
 	"pact"]
 const GROUP := {"capstone": "pact"}  # gałąź bez własnej zakładki → zakładka
 const MARGIN := 32.0
-const SHEET := Rect2(440, 108, 1262, 920)
+const FOLDER := Rect2(440, 108, 1384, 960)
+const PAGE_AT := Vector2(484, 138)
 const PAPER_Y := 150.0  # górna krawędź papieru – równo z nią zaczyna się zdjęcie
 const PHOTO := Vector2(400, 493)
-const PAGE := Rect2(524, 164, 1086, 790)  # pole druku na arkuszu
-const HEAD_H := 52.0
-const BAR_X := 1100.0
-const TAB_X := 1656.0
+const ACCOUNT_Y := 648.0
+const BACK_X := 14.0  # zapas NextButton na ruch w lewo – lewa krawędź odcinka równo ze zdjęciem
+const TAB := Vector2(112, 88)
+const TAB_X := 1776.0
 const TAB_Y := 160.0
-const TAB_W := 232.0
-const TAB_PAD := 38.0
-const TAB_GAP := 8.0
-const TAB_MAX := 92.0
-const TABS_H := 820.0
+const TAB_PITCH := 96.0
+const TABS_H := 860.0
+const TIP_W := 460.0
 const SHAKE_PX := 5.0
-const BLINK_STEP := 0.12
 # wejście na ekran (ROBOCZE)
 const IN_SHEET_S := 0.34
 const IN_PHOTO_S := 0.16
@@ -47,11 +46,9 @@ var _stage: Control
 var _folder: Control  # zakładki + arkusz (wjeżdża razem)
 var _photo: Control
 var _page: StaffFileSheet
-var _box: Control  # licznik waluty
-var _scars: Label
-var _reset_btn: PlaqueButton
-var _modal: Control
-var _blink: Tween
+var _account: StaffFileAccount
+var _tip: Control
+var _modal: StaffFileReset
 var _shake_tw: Tween
 
 
@@ -78,12 +75,8 @@ func _ready() -> void:
 	_build_file()
 	_build_hud()
 	_sync(false)
-	_page.arrange()
-	_set_tab(_page.section_at())
 	var first := _first_open()
-	if first != "" and not _page.in_view(first):
-		open_tab(_tab_of(_nodes[first]), false)
-	_mark_view()
+	open_tab(_tab_of(_nodes[first]) if first != "" else tab_keys()[0], false)
 	EventBus.scars_changed.connect(func(_p: Dictionary) -> void: refresh())
 	EventBus.perk_carved.connect(func(_p: Dictionary) -> void: refresh())
 	EventBus.tree_reset.connect(func(_p: Dictionary) -> void: refresh())
@@ -166,9 +159,10 @@ func _can_buy(id: String) -> bool:
 
 ## Pierwszy wpis, który można kupić (samouczek go wskazuje) – ekran otwiera się tak, żeby był widoczny.
 func _first_open() -> String:
-	for id in _page.order():
-		if _state(id) == &"open":
-			return id
+	for k in tab_keys():
+		for id in ids_of(k):
+			if _state(id) == &"open":
+				return id
 	return ""
 
 
@@ -181,141 +175,157 @@ func _build_file() -> void:
 	_folder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_stage.add_child(_folder)
 	var keys := tab_keys()
-	var h := minf(TAB_MAX, floorf(TABS_H / maxf(1.0, keys.size())) - TAB_GAP)
+	var pitch := minf(TAB_PITCH, floorf(TABS_H / maxf(1.0, keys.size())))
 	for i in keys.size():
-		var t := StaffFileTab.new(keys[i], Vector2(TAB_W, h), TAB_PAD)
-		t.position = Vector2(TAB_X, TAB_Y + i * (h + TAB_GAP))
+		var t := StaffFileTab.new(keys[i], Vector2(TAB.x, pitch - TAB_PITCH + TAB.y))
+		t.position = Vector2(TAB_X, TAB_Y + i * pitch)
 		t.picked.connect(_on_tab)
+		t.pointed.connect(_on_tab_point)
 		_folder.add_child(t)
 		_tabs[keys[i]] = t
-	var sheet := UiAssets.boxed(&"staff_file_sheet", SHEET.size, false)
-	sheet.position = SHEET.position
-	_folder.add_child(sheet)
-	_photo = UiAssets.boxed(&"staff_file_photo", PHOTO)
-	_photo.name = "Photo"
-	_photo.position = Vector2(MARGIN, PAPER_Y)
-	_photo.pivot_offset = PHOTO * 0.5
-	_stage.add_child(_photo)
-	_head("UI_FILE_FORM", 24, Pal.VOID, 0, PAGE.size.x, HORIZONTAL_ALIGNMENT_LEFT)
-	var cell_x := PAGE.size.x - StaffFileRow.CELL.x
-	_head("UI_FILE_COL_PRICE", 16, Pal.FLESH_DARK, cell_x - 16 - StaffFileRow.PRICE_W, StaffFileRow.PRICE_W,
-		HORIZONTAL_ALIGNMENT_RIGHT)
-	_head("UI_FILE_COL_STAMP", 16, Pal.FLESH_DARK, cell_x, StaffFileRow.CELL.x, HORIZONTAL_ALIGNMENT_CENTER)
-	for y: float in [PAGE.position.y + HEAD_H - 12, PAGE.end.y]:
-		var line := ColorRect.new()
-		line.color = Pal.FLESH
-		line.position = Vector2(PAGE.position.x, y)
-		line.size = Vector2(PAGE.size.x, 2)
-		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_folder.add_child(line)
-	_page = StaffFileSheet.new(PAGE.size - Vector2(0, HEAD_H), BAR_X)
-	_page.position = PAGE.position + Vector2(0, HEAD_H)
+	var back := UiAssets.boxed(&"staff_file_folder", FOLDER.size, false)
+	back.position = FOLDER.position
+	_folder.add_child(back)
+	_page = StaffFileSheet.new()
+	_page.position = PAGE_AT
+	_page.turned.connect(_on_turned)
 	_folder.add_child(_page)
-	for k in keys:
+	for i in keys.size():
 		var list: Array[StaffFileRow] = []
-		for id in ids_of(k):
-			var n: Dictionary = _nodes[id]
-			var r := StaffFileRow.new(id, PAGE.size.x, StringName(str(n["icon_id"])), StaffFileBits.action_word(k))
+		for id in ids_of(keys[i]):
+			var r := StaffFileRow.new(id, StaffFilePage.ROWS.size.x, StringName(str(_nodes[id]["icon_id"])),
+				StaffFileBits.action_word(keys[i]))
 			r.hovered.connect(_on_row_hover.bind(id))
 			r.picked.connect(press)
 			r.stamped.connect(_shake)
 			TutorialHint.tag(r, "perk_%s" % id)
 			list.append(r)
 			_rows[id] = r
-		_page.add_section(k, StaffFileBits.silk("", 24, Pal.SCAB), list)
-	_page.scrolled.connect(_mark_view)
-	_page.moved_by_hand.connect(func() -> void: _set_tab(_page.section_at()))
-	TutorialHint.tag(_page, "perk_root")  # samouczek FIRST_SCAR_TREE: krok „od czego zacząć” = cała tabela
+		_page.add_page(StaffFilePage.new(keys[i], i + 1, list))
+	TutorialHint.tag(_page, "perk_root")  # samouczek FIRST_SCAR_TREE: krok „od czego zacząć” = cała kartka
+	_photo = UiAssets.boxed(&"staff_file_photo", PHOTO)
+	_photo.name = "Photo"
+	_photo.position = Vector2(MARGIN, PAPER_Y)
+	_photo.pivot_offset = PHOTO * 0.5
+	_stage.add_child(_photo)
 
 
-func _head(key: String, px: int, col: Color, x: float, w: float, align: HorizontalAlignment) -> void:
-	var l := StaffFileBits.silk(tr(key), px, col)
-	l.position = PAGE.position + Vector2(x, 0)
-	l.size = Vector2(w, HEAD_H - 14)
-	l.horizontal_alignment = align
-	_folder.add_child(l)
-
-
-# --- działy i zakładki ---
+# --- działy i języczki ---
 
 func _on_tab(key: String) -> void:
 	if _modal == null:
-		AudioHub.play("ui_click")
 		open_tab(key)
 
 
-## Skrót: przewija arkusz do działu i podświetla jego zakładkę (także gdy dział nie sięga góry okna).
+## Otwiera kartkę działu (wertowanie, gdy `smooth`).
 func open_tab(key: String, smooth := true) -> void:
-	if _tabs.has(key):
-		_page.to_section(key, smooth)
-		_set_tab(key)
-
-
-func _set_tab(key: String) -> void:
-	if key != tab:
-		tab = key
-		_sync_tabs()
-
-
-func _sync_tabs() -> void:
+	if not _tabs.has(key) or key == tab:
+		return
+	tab = key
+	set_hover("")
+	_hide_tip()
 	for k: String in _tabs:
-		var ids := ids_of(k)
-		var own := 0
-		var buyable := false
-		for id in ids:
-			own += int(_state(id) == &"carved")
-			buyable = buyable or _can_buy(id)
-		(_tabs[k] as StaffFileTab).apply(own, ids.size(), buyable, k == tab)
-		_page.set_head(k, "%s %d/%d" % [StaffFileBits.branch_name(k), own, ids.size()])
+		(_tabs[k] as StaffFileTab).set_active(k == key)
+	if smooth:
+		AudioHub.play("card_flip")
+	_page.show_page(key, smooth)
+	_mark_view()
 
 
-## Cel samouczka `scar_perk_open` = tylko dostępne wiersze, które widać w całości.
+## Kartka leży na wierzchu: odsłania wpisy odblokowane, gdy nie było jej widać.
+func _on_turned(key: String) -> void:
+	for id in ids_of(key):
+		(_rows[id] as StaffFileRow).play_fresh(0.1)
+
+
+## Dymek języczka: nazwa działu, opis i postęp. Dopóki coś jest utajnione, zamiast sumy stoi „?”.
+func _on_tab_point(key: String, on: bool) -> void:
+	_hide_tip()
+	if not on or _modal != null:
+		return
+	var ids := ids_of(key)
+	var own := ids.filter(func(id: String) -> bool: return _state(id) == &"carved").size()
+	var secret := ids.any(func(id: String) -> bool: return _state(id) == &"locked")
+	_tip = CharBits.box(Pal.VOID, Pal.INK, 3, 16)
+	_tip.name = "TabTip"
+	_tip.z_index = 25
+	_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var col := UiBits.vbox(8)
+	col.add_child(StaffFileBits.silk(StaffFileBits.branch_name(key), 24, Pal.BONE))
+	col.add_child(StaffFileBits.body(tr("UI_FILE_TIP_" + key.to_upper()), Pal.BONE_SHADE, TIP_W - 38))
+	col.add_child(StaffFileBits.silk(tr("UI_FILE_TIP_OWNED_FMT").format({"n": own,
+		"max": "?" if secret else str(ids.size())}), 16, Pal.FLESH))
+	_tip.add_child(col)
+	_stage.add_child(_tip)
+	_tip.reset_size()
+	var t: Control = _tabs[key]
+	_tip.position = Vector2(TAB_X + StaffFileTab.HIDDEN - 12.0 - _tip.size.x,
+		minf(t.position.y, ScreenFit.DESIGN.y - MARGIN - _tip.size.y)).round()
+
+
+func _hide_tip() -> void:
+	if _tip != null:
+		_tip.queue_free()
+		_tip = null
+
+
+## Cel samouczka `scar_perk_open` = tylko dostępne wiersze otwartej kartki.
 func _mark_view() -> void:
 	for id: String in _rows:
 		var r: StaffFileRow = _rows[id]
 		r.remove_from_group(&"hint_scar_perk_open")
-		if r.state == &"open" and _page.in_view(id):
+		if r.state == &"open" and _tab_of(_nodes[id]) == tab:
 			TutorialHint.tag(r, "scar_perk_open")
 
 
 func _sync(animate: bool) -> void:
-	_scars.text = str(int(_tree.get("scars", 0)))
-	_reset_btn.disabled = not _can_buy("__reset")
-	_sync_tabs()
-	for id: String in _rows:
-		(_rows[id] as StaffFileRow).apply(_nodes[id], _need(id), _short(id), _why(id), _option(id), animate)
-	_page.arrange()
+	_account.show_value(int(_tree.get("scars", 0)), animate)
+	_account.reset.disabled = not _can_buy("__reset")
+	for k in tab_keys():
+		var ids := ids_of(k)
+		var plan := StaffFileBits.plan(ids, _nodes)
+		var shown: Array[String] = []
+		for id in ids:
+			(_rows[id] as StaffFileRow).apply(_nodes[id], _need(id), _short(id), _why(id), _option(id), animate, k == tab)
+			if _state(id) != &"locked" or (plan["veiled"] as Array).has(id):
+				shown.append(id)
+		var done := ids.all(func(id: String) -> bool: return _state(id) == &"carved")
+		for id in (_page.pages[k] as StaffFilePage).arrange(shown, bool(plan["more"]), done):
+			if animate and k == tab and not Settings.reduce_motion:
+				(_rows[id] as StaffFileRow).fade_in()
 	_mark_view()
 
 
 # --- wejście na ekran ---
 
-## Teczka wjeżdża na biurko, zakładki wysuwają się spod arkusza, spada zdjęcie, na koniec firma przybija widoczne
-## odciski jeden po drugim.
+## Segregator wjeżdża na biurko, języczki wysuwają się spod okładki, spada zdjęcie i kwit konta, na koniec firma
+## przybija odciski na kartce jeden po drugim.
 func _enter() -> void:
 	_folder.position.y = ScreenFit.DESIGN.y
 	var tw := create_tween()
 	tw.tween_property(_folder, "position:y", 0.0, IN_SHEET_S).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	var i := 0
 	for k: String in _tabs:
+		if k == tab:  # otwarty języczek leży na kartce – jedzie razem z nią
+			continue
 		var t: Control = _tabs[k]
-		t.position.x = TAB_X - TAB_W
+		t.position.x = TAB_X - TAB.x
 		var tt := t.create_tween()
 		tt.tween_interval(IN_SHEET_S * 0.7 + i * IN_TAB_STEP)
 		tt.tween_property(t, "position:x", TAB_X, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		i += 1
 	var pt := create_tween()
-	for c: Control in [_photo, _box]:
+	for c: Control in [_photo, _account]:
 		c.modulate.a = 0.0
 	_photo.scale = Vector2.ONE * 1.16
 	pt.tween_interval(IN_SHEET_S * 0.8)
 	pt.tween_property(_photo, "scale", Vector2.ONE, IN_PHOTO_S).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	pt.parallel().tween_property(_photo, "modulate:a", 1.0, IN_PHOTO_S * 0.6)
 	pt.tween_callback(_shake)
-	pt.tween_property(_box, "modulate:a", 1.0, 0.1)
+	pt.tween_property(_account, "modulate:a", 1.0, 0.1)
 	var at := IN_SHEET_S + IN_PHOTO_S
-	for id in _page.order():
-		if _page.touches_view(id) and _state(id) == &"carved":
+	for id in _page.page().shown:
+		if _state(id) == &"carved":
 			(_rows[id] as StaffFileRow).stamp_in(at)
 			at += IN_STAMP_STEP
 
@@ -361,13 +371,12 @@ func set_hover(id: String) -> void:
 func press(id: String) -> void:
 	if _modal != null:
 		return
-	_page.reveal(id, false)  # wiersz przycięty krawędzią okna – cały na widok, zanim spadnie pieczątka
 	if _can_buy(id):
 		GameAPI.decide({"id": "buy_perk", "params": {"perk": id}})
 	elif _state(id) == &"carved":
 		_next_option(id)
 	elif _state(id) == &"poor":
-		_blink_scars()
+		_account.blink()
 
 
 func _next_option(id: String) -> void:
@@ -378,16 +387,6 @@ func _next_option(id: String) -> void:
 			i = k
 	if not opts.is_empty():
 		GameAPI.decide({"id": "choose_perk_option", "params": opts[(i + 1) % opts.size()]["params"]})
-
-
-func _blink_scars() -> void:
-	if _blink != null and _blink.is_valid():
-		_blink.kill()
-	_blink = create_tween()
-	for k in 2:
-		for c: Color in [Pal.ALARM, Pal.BONE]:
-			_blink.tween_callback(_scars.add_theme_color_override.bind(&"font_color", c))
-			_blink.tween_interval(BLINK_STEP)
 
 
 func _shake() -> void:
@@ -409,14 +408,10 @@ func _unhandled_input(e: InputEvent) -> void:
 			_close()
 	elif _modal != null:
 		return
-	elif e.is_action_pressed(&"ui_left"):
+	elif e.is_action_pressed(&"ui_left") or e.is_action_pressed(&"ui_page_up"):
 		_step_tab(-1)
-	elif e.is_action_pressed(&"ui_right"):
+	elif e.is_action_pressed(&"ui_right") or e.is_action_pressed(&"ui_page_down"):
 		_step_tab(1)
-	elif e.is_action_pressed(&"ui_page_up"):
-		_page.scroll_by(-_page.size.y * 0.8)
-	elif e.is_action_pressed(&"ui_page_down"):
-		_page.scroll_by(_page.size.y * 0.8)
 	elif e.is_action_pressed(&"ui_up", true):
 		_step_row(-1)
 	elif e.is_action_pressed(&"ui_down", true):
@@ -431,61 +426,39 @@ func _unhandled_input(e: InputEvent) -> void:
 func _step_tab(d: int) -> void:
 	var keys := tab_keys()
 	if not keys.is_empty():
-		var key := keys[posmod(keys.find(tab) + d, keys.size())]
-		set_hover(ids_of(key)[0])
-		open_tab(key)
+		open_tab(keys[posmod(keys.find(tab) + d, keys.size())])
+		_step_row(1)
 
 
 func _step_row(d: int) -> void:
-	var ids := _page.order()
+	var ids := _page.page().shown
 	if ids.is_empty():
 		return
 	var i := ids.find(hover)
-	if i < 0:  # pierwszy krok – pierwszy wiersz otwartego działu
-		i = ids.find(ids_of(tab)[0]) - d
-	var id := ids[posmod(i + d, ids.size())]
-	set_hover(id)
-	_page.reveal(id)
-	_set_tab(_tab_of(_nodes[id]))
+	set_hover(ids[posmod(i + d, ids.size()) if i >= 0 else 0])
 
 
 func _close() -> void:
 	GameAPI.decide({"id": "close_scar_tree"})
 
 
-# --- HUD: sztandar, licznik, RESET, BACK ---
+# --- HUD: sztandar, konto z RESETEM, WRÓĆ ---
 
 func _build_hud() -> void:
 	ScreenBanner.attach(self, "UI_FILE_TITLE")
-	_box = CharBits.box(Color(Pal.VOID, 0.86), Pal.INK, 3, 12)
-	_box.name = "Scars"
-	var sr := UiBits.hbox(12)
-	sr.alignment = BoxContainer.ALIGNMENT_CENTER
-	sr.add_child(UiAssets.boxed(&"icon_scar", Vector2(40, 36)))
-	_scars = StaffFileBits.silk("", 32, Pal.BONE)
-	sr.add_child(_scars)
-	sr.add_child(StaffFileBits.silk(tr("HUD_SCARS"), 16, Pal.FLESH))
-	_box.add_child(sr)
-	_box.custom_minimum_size = Vector2(PHOTO.x, 64)
-	_box.position = Vector2(MARGIN, PAPER_Y + PHOTO.y + 16)
-	_stage.add_child(_box)
-	TutorialHint.tag(_box, "scar_tree_scars")
-	TutorialHint.tag(_box, "scars")
-	_reset_btn = PlaqueButton.make(tr("UI_FILE_RESET"), Vector2(220, 64))
-	_reset_btn.name = "Reset"
-	_reset_btn.seal = false
-	_reset_btn.focus_mode = Control.FOCUS_NONE
-	_reset_btn.pressed.connect(_open_modal)
-	TutorialHint.tag(_reset_btn, "scar_tree_reset")
-	add_child(_reset_btn)
-	CharBits.pin(_reset_btn, Vector2(1, 0), Vector2(-MARGIN, 24))
-	var back := PlaqueButton.make(tr("UI_BACK"), Vector2(240, 75))
-	back.name = "Back"
-	back.seal = false
+	_account = StaffFileAccount.new()
+	_account.position = Vector2(MARGIN, ACCOUNT_Y)
+	_account.reset.pressed.connect(_open_modal)
+	_stage.add_child(_account)
+	TutorialHint.tag(_account, "scar_tree_scars")
+	TutorialHint.tag(_account, "scars")
+	TutorialHint.tag(_account.reset, "scar_tree_reset")
+	var back := NextButton.create_back()
 	back.focus_mode = Control.FOCUS_NONE
 	back.pressed.connect(_close)
+	back.position = Vector2(BACK_X, ScreenFit.DESIGN.y - MARGIN + NextButton.SHADOW - back.size.y)
+	ScreenFit.mark(back, &"start", &"end")
 	add_child(back)
-	CharBits.pin(back, Vector2(0, 1), Vector2(MARGIN, -MARGIN))
 
 
 # --- okno resetu ---
@@ -494,49 +467,13 @@ func _open_modal() -> void:
 	var a: Dictionary = _buys.get("__reset", {})
 	if _modal != null or not bool(a.get("enabled", false)):
 		return
-	var pv: Dictionary = a.get("preview", {})
 	set_hover("")
-	_modal = Control.new()
-	_modal.name = "ResetModal"
-	_modal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_modal.mouse_filter = Control.MOUSE_FILTER_STOP
-	_modal.z_index = 30  # nad sztandarem (20)
-	_modal.add_child(CharBits.dither(Rect2(Vector2.ZERO, size)))
-	var box := UiBits.panel(&"PanelModalScab")
-	box.custom_minimum_size = Vector2(720, 0)
-	var col := UiBits.vbox(18)
-	box.add_child(col)
-	var h2 := StaffFileBits.silk(tr("UI_RESET_TITLE"), 32, Pal.ALARM)
-	CharBits.text_shadow(h2, Pal.SCAB, 4)
-	col.add_child(h2)
-	col.add_child(StaffFileBits.body(tr("UI_RESET_BODY"), Pal.BONE, 648))
-	var sum := UiBits.panel(&"PanelInset")
-	var sr := UiBits.hbox(14)
-	var sl := UiBits.label(tr("UI_REFUND_FMT").format({"n": int(pv.get("count", 0))}), &"LabelMuted")
-	sl.uppercase = true
-	sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sr.add_child(sl)
-	sr.add_child(UiAssets.boxed(&"icon_scar", Vector2(40, 36)))
-	sr.add_child(StaffFileBits.silk("+%d" % int(pv.get("refund", 0)), 32, Pal.BONE))
-	sum.add_child(sr)
-	col.add_child(sum)
-	var row := UiBits.hbox(16)
-	var keep := PlaqueButton.make(tr("UI_KEEP"), Vector2(240, 64))
-	keep.name = "Keep"
-	keep.pressed.connect(_close_modal)
-	row.add_child(keep)
-	var go := PlaqueButton.make(tr("UI_RESET_ALL"), Vector2(260, 64))
-	go.name = "Go"
-	go.pressed.connect(func() -> void:
+	_modal = StaffFileReset.new(a.get("preview", {}))
+	_modal.cancelled.connect(_close_modal)
+	_modal.confirmed.connect(func() -> void:
 		_close_modal()
 		GameAPI.decide({"id": "reset_tree"}))
-	row.add_child(go)
-	col.add_child(row)
-	_modal.add_child(box)
 	add_child(_modal)
-	box.reset_size()
-	box.position = ((size - box.size) * 0.5).round()
-	keep.grab_focus()
 
 
 func _close_modal() -> void:

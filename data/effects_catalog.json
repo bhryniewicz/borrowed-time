@@ -298,17 +298,6 @@
       "note": "M6: Pact of the Flock (class choice – Meta.perk_choices[perk] przez choose_perk_option, inaczej helpers.flock_class_by_family wg Maszyny startowej · ROBOCZE), Zegarmistrz (M11 – class executioner, źródło character:clockmaker → origin character, przypisany do Maszyny startowej, D22b). Alias z kamienia M11: start_helper (jedna nazwa – start_with_helper; stat start_helper nie powstał, bo klasa to nie liczba). HelperSystem.start_life po Maszynie startowej, auto-assign · test_helper_system.gd, test_character_system.gd"
     },
     {
-      "id": "add_years",
-      "kind": "instant",
-      "params": [
-        "value"
-      ],
-      "status": "implemented",
-      "owner": "years",
-      "milestone": "M7",
-      "note": "YearsSystem.add_years(value, źródło) → years_changed {years, delta, source}. M7: Klepsydra Naznaczonego (+2), Naznaczony zabity (+4 – ResolveSystem); karty/Klucz – M8/M9 · test_marked.gd, test_trophy_system.gd · M8: value < 0 = YearsSystem.remove_years (Utracony Rok −3; Lata nie spadają poniżej 0; years_peak – M9)"
-    },
-    {
       "id": "delayed",
       "kind": "event_hook",
       "params": [
@@ -434,35 +423,6 @@
       "owner": "helper",
       "milestone": "M6",
       "note": "Pomocnik z węzła drzewka Maszyny – HelperSystem.hire(class). Najem na Ladzie usunięty 21.12.2026 (Kat i Spowiednik tylko z Ocalonego) – węzły drive_hp_0/1 do decyzji autora"
-    },
-    {
-      "id": "seal_shackle",
-      "kind": "instant",
-      "params": [],
-      "status": "implemented",
-      "owner": "years",
-      "milestone": "M9",
-      "note": "BEZ ŹRÓDŁA od 21.12.2026 (towar usunięty ze sklepu; YearsSystem dalej umie) · M9 · Pieczęć (5 lat, D24): YearsSystem.arm_seal – najbliższy próg Niepokoju bez Kajdan; próg z 2 Kajdanami: gracz wskazuje, którą z dwóch trójek blokuje (seal_pick; na drugiej trójce – obowiązkowo, gdy pierwsza wzięta – ROBOCZE); nie Ostatnie; jedna aktywna (why sealed_already) · test_years_counter_items.gd"
-    },
-    {
-      "id": "break_shackle",
-      "kind": "instant",
-      "params": [
-        "shackle"
-      ],
-      "status": "implemented",
-      "owner": "years",
-      "milestone": "M9",
-      "note": "BEZ ŹRÓDŁA od 21.12.2026 (towar usunięty ze sklepu; YearsSystem dalej umie) · M9 · Zerwanie Kajdan (12 lat): YearsSystem.break_shackle(shackle) – remove_source(shackle:<id>) → shackle_broken; Ostatnich nie (why is_final); Lada: buy_counter {item: break_shackle, shackle} per noszone Kajdany · test_years_counter_items.gd"
-    },
-    {
-      "id": "last_chance_arm",
-      "kind": "instant",
-      "params": [],
-      "status": "implemented",
-      "owner": "years",
-      "milestone": "M9",
-      "note": "BEZ ŹRÓDŁA od 21.12.2026 (towar usunięty ze sklepu; YearsSystem dalej umie) · M9 · Ostatnia Szansa (12 lat; Q-166 p. 3 – uzbrojenie, nie piasek od razu): YearsSystem.last_chance_stock +1 (ARMED); LifeSystem.before_death po Borrowed Minute: +stat last_chance_sand_s (60; Krótszy Lont 30) → last_chance_used. Limit zakupów = stat last_chance_uses (One More Chance 2) · test_years_counter_items.gd"
     },
     {
       "id": "periodic",
@@ -610,28 +570,6 @@
       "note": "Opal w Wyroku: każde zabójstwo daje też value Dusz (source crystal:opal) · test_crystals.gd"
     },
     {
-      "id": "survivor_points",
-      "kind": "crystal",
-      "params": [
-        "value"
-      ],
-      "status": "implemented",
-      "owner": "resolve",
-      "milestone": "M4",
-      "note": "Opal w Pokucie: +value pkt szansy na Ocalonego (sumuje się z tierem i survivor_chance_add) · test_crystals.gd"
-    },
-    {
-      "id": "survivor_mult",
-      "kind": "crystal",
-      "params": [
-        "value"
-      ],
-      "status": "implemented",
-      "owner": "resolve",
-      "milestone": "M4",
-      "note": "Opal w Próbie: szansa na Ocalonego × value (przed survivor_chance_cap) · test_crystals.gd"
-    },
-    {
       "id": "special_rule:wheel_streak",
       "kind": "machine_rule",
       "params": [
@@ -654,17 +592,6 @@
       "note": "Klatka Wstydu: po cyklu stat_mod sand_rate_mult mult resolve.cage_slow_mult przez resolve.cage_slow_s (źródło machine:cage_of_shame – to samo źródło odświeża; żeton slow_sand, CHIP_SLOW_SAND) · test_special_rules.gd, test_series.gd · ROBOCZE"
     },
     {
-      "id": "special_rule:breath_survivor",
-      "kind": "machine_rule",
-      "params": [
-        "machine"
-      ],
-      "status": "implemented",
-      "owner": "resolve",
-      "milestone": "M5",
-      "note": "Komora Oddechu: szansa Ocalonego na każdą ocaloną ofiarę = resolve.breath_survivor_pts (+ survivor_chance_add, × mult, cap) · test_special_rules.gd, test_series.gd · ROBOCZE"
-    },
-    {
       "id": "special_rule:coil_fixed",
       "kind": "machine_rule",
       "params": [
@@ -685,19 +612,6 @@
       "owner": "resolve",
       "milestone": "M5",
       "note": "Słój Krwi: jeden rzut randf(trials): < p przeżycie, < p + b odbicie (b = min(resolve.jar_backfire_pct/100, 1 − p)), reszta śmierć. Odbicie = śmierć z Krwią + −resolve.jar_backfire_s piasku z progiem curse_floor_s (jak Onyks, D83) → machine_backfired · test_special_rules.gd, test_series.gd · ROBOCZE"
-    },
-    {
-      "id": "years_stream",
-      "kind": "instant",
-      "params": [
-        "value",
-        "every_s",
-        "count"
-      ],
-      "status": "implemented",
-      "owner": "years",
-      "milestone": "M7",
-      "note": "YearsSystem.add_stream: +value lat co every_s czasu życia (stoi w pauzie) × count; przepada przy śmierci (years_stream_lost). M7: Naznaczony ocalony w Próbie (1 rok / 30 s × 6) · test_marked.gd"
     },
     {
       "id": "free_envelope",
@@ -771,7 +685,7 @@
       "status": "implemented",
       "owner": "trophy",
       "milestone": "M7",
-      "note": "Spalenie Trofeum marked_hourglass w Piecu: add_years trophies.special.marked_years (+2; nie da się powiesić) – data/trophies.json kinds.marked_hourglass.burn · test_trophy_system.gd · ROBOCZE"
+      "note": "Spalenie Trofeum marked_hourglass w Piecu: add_sand_instant trophies.special.marked_sand_s (Lata usunięte 22.12.2026; nie da się powiesić) – data/trophies.json kinds.marked_hourglass.burn · test_trophy_system.gd · ROBOCZE"
     },
     {
       "id": "add_key",
@@ -783,15 +697,6 @@
       "owner": "run",
       "milestone": "M8",
       "note": "Klucz (THE KEY, D1/D111): Run.add_keys(value, źródło) → key_gained; użycie przez use_key (pomieszczenie / slot / year – M9). Karta nigdy nie zamienia się w +1 YEAR · test_key_card.gd"
-    },
-    {
-      "id": "choir_remove_random",
-      "kind": "instant",
-      "params": [],
-      "status": "planned",
-      "owner": "survivor",
-      "milestone": "M8",
-      "note": "MARTWE od 21.12.2026 (Chór usunięty, kod wycięty) – wpis zostaje dla karty snuffed_candle (gra zastępczą); usuń razem z kartą (Projektant) · Zgaszona Świeca: jeden zwykły członek Chóru (nie Szczególny) ucieka – strumień envelopes → choir_left {reason: snuffed}; pusty Chór → efekt nie działa (false) → FateCardDef.fallback_card (Sypki Piasek – mechaniki/10 ROBOCZE) · test_cards_effects.gd"
     },
     {
       "id": "dismantle_weakest",
@@ -848,17 +753,6 @@
       "owner": "backroom",
       "milestone": "Z-feedback",
       "note": "decyzja autora 14.11.2026 (feedback) (pkt C): +1 miejsce posadzki (Lada +1 SLOT) – BackroomSystem.add_floor_slot, limit backroom.key_slot_max_spots wspólny z Kluczem; false przy pełnej → floor_slot_added"
-    },
-    {
-      "id": "sand_on_credit",
-      "kind": "instant",
-      "params": [
-        "value"
-      ],
-      "status": "planned",
-      "owner": "hourglass",
-      "milestone": "Z-waluty",
-      "note": "Godzina na Kredyt (sklep) i Długa Noc (karta): +value s piasku teraz, spłata później. Od 21.12.2026 bez kodu – dawna spłata wyrzucona; warunki spłaty do decyzji autora. Karta gra fallback_card"
     },
     {
       "id": "cond_stat_mod",

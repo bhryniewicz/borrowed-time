@@ -1,8 +1,5 @@
-# Bot strategii "chciwy" (M9 §7 p. 10, Q-179): wydaje Lata – Pieczecie od pierwszego etapu, Klucz na rok,
-# Ostatnia Szansa (reroll ofert demona wypadl 21.12.2026) – i nic nie odklada (BotBase.DEFAULT_YEARS.greedy, gdy
-# profil nie ma `years`).
-# Profil: sim/boty/chciwy.json (Analityk). Dopoki pliku nie ma – gra trasa krwawego (sim/boty/krwawy.json) z polityka
-# Lat chciwego (klucz `years` profilu krwawego pominiety). Logika wspolna: bot_strategy.gd.
+# Bot strategii "chciwy". Profil: sim/boty/chciwy.json (Analityk). Bez pliku gra trasa krwawego (sim/boty/krwawy.json) –
+# po usunieciu Lat (22.12.2026) nie ma wlasnej polityki. Logika wspolna: bot_strategy.gd.
 extends "res://scripts/sim/bots/bot_strategy.gd"
 
 const PROFILE := "chciwy"

@@ -10,15 +10,13 @@
 # `screen_opened` dokłada ekran,
 # `screen_closed {id}` zdejmuje; `CLOSE`/`BACK`/Esc → `decide(close_screen)` (Esc najpierw zamyka okno Klucza).
 # M5: odbicie Słoja (`machine_backfired`) → `MachineView.show_backfire`; podesty bryl 2/4 Gniazd rysuje FloorView.
-# M6: ekran Alembiku (`alembic` – nakładka pola, czas płynie), karty Ocalonych przy Maszynach
-# (warstwa Walkers nad ścianą), pomocnicy na posadzce; klik pomocnika → HelperPopup (Esc / klik obok zamyka).
+# M6: ekran Alembiku (`alembic` – nakładka pola, czas płynie), pomocnicy na posadzce; klik pomocnika → HelperPopup
+# (Esc / klik obok zamyka).
 # M8: stół Koperty (`envelope` – pełny ekran na warstwie TopLayer, pauza w akcji `buy_envelope`/`open_offer`),
 # przycisk `HAND n/m` i okno Ręki (`run.hand.open` – akcje `open_hand`/`close_hand`/`play_card`, czas płynie),
 # toast `NAME · PLAYED`, przycisk `FINE PRINT 0:20` na dolnym pasku (oferta demona `run.demon.offer`).
-# M9: nakładki Lat (`screen_opened {id}` z YearsSystem – API.md §2.4): Wybór Kajdan (`shackle_pick` – okno na polu
-# gry), Scena Demona (`demon_scene` – pole przygaszone, HUD odsłonięty; TopLayer), koniec gry
-# (`game_end` – pełny ekran z payloadem `game_won`); toasty `SEAL HOLDS`, `+1 YEAR · BLOODY HOUR` (taśma
-# `years_bloody_hour`), `<KAJDANY> · BROKEN`, `LAST CHANCE · +1:00`.
+# M9: Wybór Kajdan (`shackle_pick` po ustalonej fali) – okno na polu gry. Ocalony z automatu bez wolnej opcji
+# (`reels_spun.survivor_routed` = "souls") → toast „+n DUSZ” po pokazie wygranej.
 # M10: drzewko Maszyny (`upgrade_tree` – pełny ekran na TopLayer, pauza w akcji
 # `open_upgrade_tree`), klawisz `M` (otwiera / zamyka przez GameAPI), toast `×2!` nad Maszyną (`cycle_doubled`).
 # v3 J4 (09.11.2026, pakiety J4-F + J4-P; wzorzec `Screens/cellar-j4/*`): rama pola cienka z nitami (0,0) 1532×968,
@@ -70,14 +68,11 @@ const FIELD_IN := 4.0
 const UNDER_PANEL := 32.0
 ## M8: stół otwierania Koperty – pełny ekran nad prawym panelem (własny panel boczny)
 const ENVELOPE_SCREEN := "res://scenes/screens/envelope/envelope_open_screen.tscn"
-## M9: nakładki Lat – id ekranu → scena
-const YEARS_SCREENS := {
-	"shackle_pick": "res://scenes/screens/shackles/shackle_pick.tscn",
-	"demon_scene": "res://scenes/screens/demon_scene/demon_scene.tscn",
-	"game_end": "res://scenes/screens/game_end/game_end.tscn",
-}
-const YEARS_TOAST_Y := 80  # pod tablicą stanu J4 (PlayField), wyśrodkowany na polu
-const YEARS_TOAST_S := 3.0
+## M9: wybór Kajdan – okno na polu gry
+const SHACKLE_SCREEN := "shackle_pick"
+const SHACKLE_SCENE := "res://scenes/screens/shackles/shackle_pick.tscn"
+const FIELD_TOAST_Y := 80  # toast pola (PlayField), wyśrodkowany
+const FIELD_TOAST_S := 3.0
 const PLAY_H := 1080.0  # Z01/Z05: wysokość PlayField w projekcie 1920×1080 (pole do dołu; rośnie przy wyższym ekranie)
 ## Z09: łup zabitej ofiary wylatuje do licznika w panelu – kroki całymi pikselami (ruch klatkami, bez interpolacji)
 const FLY_STEPS := 8
@@ -85,7 +80,7 @@ const FLY_STEP_S := 0.05
 ## LAST CHANCE nad ramą Zaplecza (RoomFrameV3 jest `top_level` i przykrywa pole): prawy dolny róg pola treści ramy
 const OFFER_SLOT_AT := Vector2(1240, 984)  # przyciski ofert na dolnym pasie Piwnicy
 const OFFER_SLOT_IN_ROOM := Vector2(1588, 800)  # nad ramą Zaplecza, nad LAST CHANCE
-const YEARS_TOAST_ROOM_Y := 96  # toast Lat nad ramą Zaplecza (pod jej górnym paskiem)
+const FIELD_TOAST_ROOM_Y := 96  # toast pola nad ramą Zaplecza (pod jej górnym paskiem)
 const POPUP := preload("res://scenes/ui/components/machine_popup.tscn")
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
 const SCAR_POP := preload("res://scenes/ui/components/scar_pop.tscn")
@@ -129,15 +124,15 @@ var _rooms: Array[Dictionary] = []  # stos nakładek M4: {id, node}
 var _top_layer: Control  # ekrany pełnoekranowe nad prawym panelem (drzewko Maszyny, Koperta)
 var _helper_popup: HelperPopup = null  # M6
 var _tray_full_msg := ""  # M7: auto-spalenie (przed `trophy_added` tego samego Trofeum) – dymek przy plakietce
-var _rosary: RosaryPanel  # M7: wybór Różańca (członek Chóru + klasa)
 @onready var _demon_bar: J4DemonBar = %DemonBar
 @onready var _wave: J4WaveBadge = %WaveBadge
+var _credit_offer: CreditHourOffer  # weksel na ścianie (Godzina na kredyt, 22.12.2026)
 var _perk_strip: PerkStrip
 var _perk_sig := ""
 var _room_frame_shown := false
 var _envelope: Control = null
-var _years_screens: Dictionary = {}  # M9: id → węzeł nakładki Lat
-var _game_won: Dictionary = {}  # payload `game_won` dla ekranu końca gry
+var _shackle_pick: Control = null  # M9: okno wyboru Kajdan
+var _routed_souls := 0  # Dusze za Ocalonych bez wolnej opcji – toast po pokazie wygranej
 var _flies: Array[Dictionary] = []  # Z09: {node, from, to, i, t}
 
 
@@ -156,9 +151,10 @@ func _ready() -> void:
 	board.panel = %SidePanel
 	add_child(board)
 	move_child(board, _top_layer.get_index())
-	add_child(DebugKeys.new())  # M9: F10 +lata, Shift+F10 Krąg (tylko build debug)
-	_rosary = RosaryPanel.new()
-	_play.add_child(_rosary)
+	add_child(DebugKeys.new())  # F10 – kolejny Krąg (tylko build debug)
+	_credit_offer = CreditHourOffer.new()
+	_play.add_child(_credit_offer)
+	_play.move_child(_credit_offer, _overlay.get_index())  # pod dymkami i nakładkami pola
 	var fp := FinePrintButton.new()
 	fp.live = true
 	%OfferSlot.add_child(fp)
@@ -177,7 +173,6 @@ func _ready() -> void:
 			v.show_backfire(float(p.get("removed_s", 0.0))))
 	_floor.walk_layer = _walkers
 	MachineSummonFx.attach(_world, _floor)  # 18.12: promień przywołania kupionej Maszyny (nad ścianą)
-	_floor.card_layer = _walkers
 	_floor.helper_pressed.connect(_open_helper_popup)
 	_wall.victim_pressed.connect(_on_victim_pressed)
 	_wall.victim_released.connect(_on_victim_released)
@@ -193,7 +188,6 @@ func _ready() -> void:
 	EventBus.trophy_auto_burnt.connect(func(p: Dictionary) -> void:
 		_tray_full_msg = tr("UI_TRAY_FULL_MSG").format({"name": TrophyBits.name_of({"kind": str(p.get("kind", ""))}),
 			"effect": _burn_text(p)}))
-	EventBus.rosary_offered.connect(func(_p: Dictionary) -> void: _rosary.refresh())
 	EventBus.helper_fetching.connect(func(p: Dictionary) -> void:  # Q-123: `walk` po ofiarę i z powrotem
 		_floor.helper_walk(int(p.get("helper", -1)), _wall.victim_feet(int(p.get("victim", -1))),
 			float(p.get("fetch_s", 0.0))))
@@ -203,15 +197,10 @@ func _ready() -> void:
 	EventBus.life_started.connect(_on_life_started)
 	EventBus.run_loaded.connect(_on_life_started)  # M12 CONTINUE: systemy są nowe – czyścimy nakładki jak przy starcie
 	_bind_screen_fx()
-	EventBus.game_won.connect(func(p: Dictionary) -> void: _game_won = p)
-	EventBus.stage_sealed.connect(func(_p: Dictionary) -> void: _years_toast(tr("UI_SEAL_HOLDS"), &"counter_seal"))
-	EventBus.bloody_hour.connect(func(_p: Dictionary) -> void:
-		_years_toast(tr("UI_BLOODY_HOUR_FMT").format({"n": 1}), &"icon_years", &"years_bloody_hour"))
-	EventBus.shackle_broken.connect(func(p: Dictionary) -> void:
-		var sh := ShackleBits.find({}, str(p.get("shackle", "")))
-		sh["is_final"] = false
-		_years_toast(tr("UI_SHACKLE_BROKEN_FMT").format({"name": ShackleBits.shackle_name(sh)}),
-			ShackleBits.icon_id(sh)))
+	EventBus.reels_spun.connect(_on_reels_spun)
+	var reels := (%SidePanel as SidePanelJ4).reels()
+	if reels != null:
+		reels.play_finished.connect(_on_reels_finished)
 	for s: Signal in [EventBus.machine_state_changed, EventBus.streak_changed, EventBus.victims_revalued,
 			EventBus.machine_built, EventBus.machine_dismantled]:
 		s.connect(func(_p: Dictionary) -> void: _targets_dirty = true)
@@ -237,6 +226,7 @@ func _process(delta: float) -> void:
 		_wave.sync(snap, delta)
 		_demon_bar.sync(snap, delta)
 		_sync_perks(snap)
+		_credit_offer.sync(snap.get("credit", {}))
 		_sync_room_frame()
 		if _selected >= 0 and _wall.victim_feet(_selected) == Vector2.INF:
 			_cancel()
@@ -587,8 +577,8 @@ func _sync_perks(snap: Dictionary) -> void:
 
 ## E3: rama Zaplecza (RoomFrameV3, `top_level`) ma własny dolny pas z demonem i przykrywa Piwnicę. Gdy widoczna:
 ## pasek demona Piwnicy wyciszony i schowany (jeden dymek, jedne blipy), Ręka zamknięta (jej nakładka byłaby pod ramą),
-## Przyciski ofert wyniesione nad ramę (`top_level`, prawy dolny róg pola treści ramy); toasty Lat
-## też nad ramą (`_years_toast`). Stół Koperty jest na TopLayer – rama wtedy sama się chowa.
+## Przyciski ofert wyniesione nad ramę (`top_level`, prawy dolny róg pola treści ramy); toasty pola
+## też nad ramą (`_field_toast`). Stół Koperty jest na TopLayer – rama wtedy sama się chowa.
 func _sync_room_frame() -> void:
 	var shown := false
 	for r: Dictionary in _rooms:
@@ -716,8 +706,8 @@ func _on_dismantle(machine_id: int) -> void:
 
 func _on_screen_opened(p: Dictionary) -> void:
 	var sid := str(p.get("id", ""))
-	if YEARS_SCREENS.has(sid):
-		_open_years_screen(sid)
+	if sid == SHACKLE_SCREEN:
+		_open_shackle_pick()
 		return
 	if sid == "envelope":
 		_open_envelope()
@@ -738,8 +728,8 @@ func _on_screen_opened(p: Dictionary) -> void:
 
 func _on_screen_closed(p: Dictionary) -> void:
 	var sid := str(p.get("id", ""))
-	if YEARS_SCREENS.has(sid):
-		_close_years_screen(sid)
+	if sid == SHACKLE_SCREEN:
+		_close_shackle_pick()
 		return
 	if sid == "envelope":
 		_close_envelope()
@@ -776,58 +766,56 @@ func _open_room_screen(sid: String, args: Dictionary = {}) -> void:
 	_rooms.append({"id": sid, "node": node, "frame": frames[0] if not frames.is_empty() else null})
 
 
-## M9: nakładka Lat na TopLayer (nad Ladą i innymi nakładkami). Wybór Kajdan – w ramie pola gry (współrzędne
-## PlayField); Scena i koniec gry – współrzędne ekranu. Ekrany czytają stan same (`live`);
-## koniec gry dostaje payload `game_won`.
-func _open_years_screen(sid: String) -> void:
+## M9: wybór Kajdan na TopLayer (nad każdą nakładką pola), w ramie pola gry (współrzędne PlayField).
+func _open_shackle_pick() -> void:
 	_cancel()
 	_close_popup()
-	_close_years_screen(sid)
-	var node := (load(YEARS_SCREENS[sid]) as PackedScene).instantiate() as Control
-	node.call(&"setup", _game_won if sid == "game_end" else {})
-	if sid == "shackle_pick":  # nad każdą nakładką pola, w ramie pola
-		var hold := Control.new()
-		hold.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		hold.position = _play.position
-		hold.size = _play.size
-		hold.add_child(node)
-		_top_layer.add_child(hold)
-		_years_screens[sid] = hold
+	_close_shackle_pick()
+	_shackle_pick = Control.new()
+	_shackle_pick.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_shackle_pick.position = _play.position
+	_shackle_pick.size = _play.size
+	var pick := (load(SHACKLE_SCENE) as PackedScene).instantiate() as ShacklePickScreen
+	pick.setup({})
+	_shackle_pick.add_child(pick)
+	_top_layer.add_child(_shackle_pick)
+
+
+func _close_shackle_pick() -> void:
+	if _shackle_pick != null:
+		_shackle_pick.queue_free()
+		_shackle_pick = null
+
+
+## Ocalony z automatu bez wolnej opcji (logika zamienia go na Dusze) – toast dopiero po pokazie wygranej.
+func _on_reels_spun(p: Dictionary) -> void:
+	_routed_souls = (p.get("survivor_routed", []) as Array).count("souls")
+	if _routed_souls > 0 and Settings.reduce_motion:
+		_on_reels_finished()
+
+
+func _on_reels_finished() -> void:
+	if _routed_souls <= 0:
 		return
-	_top_layer.add_child(node)
-	_years_screens[sid] = node
+	var n := _routed_souls * int(DB.balance.get_value("reels.survivor.souls_value", 0))
+	_routed_souls = 0
+	_field_toast(tr("HUD_REEL_SURVIVOR_SOULS_FMT").format({"n": n}), &"icon_soul")
 
 
-func _close_years_screen(sid: String) -> void:
-	var n: Node = _years_screens.get(sid, null)
-	if n != null:
-		n.queue_free()
-	_years_screens.erase(sid)
-
-
-## Toast Lat pod tablicą stanu (PanelPull: ikona + tekst); `anim` – taśma Animatora zamiast ikony (jednorazowo).
-func _years_toast(text: String, icon_id: StringName, anim := &"") -> void:
+## Toast pola (PanelPull: ikona + tekst) u góry pola gry.
+func _field_toast(text: String, icon_id: StringName) -> void:
 	var pnl := UiBits.panel(&"PanelPull")
 	var row := UiBits.hbox(8)
-	var ic := UiAssets.sprite(icon_id, 2)  # v3: rozmiar jak dawny pixel art ×2
-	var hold := Control.new()
-	hold.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hold.custom_minimum_size = ic.custom_minimum_size
-	hold.add_child(ic)
-	row.add_child(hold)
+	row.add_child(UiAssets.sprite(icon_id, 2))
 	row.add_child(UiBits.label(text, &"LabelDark"))
 	pnl.add_child(row)
 	_overlay.add_child(pnl)
 	pnl.reset_size()
-	pnl.position = Vector2(roundf((_play.size.x - pnl.size.x) * 0.5), YEARS_TOAST_Y)
+	pnl.position = Vector2(roundf((_play.size.x - pnl.size.x) * 0.5), FIELD_TOAST_Y)
 	if _room_frame_shown:  # E3: nad ramą Zaplecza, środek ekranu
 		pnl.top_level = true
-		pnl.position = Vector2(roundf((get_viewport_rect().size.x - pnl.size.x) * 0.5), YEARS_TOAST_ROOM_Y)
-	if anim != &"":
-		var a := ShackleBits.oneshot(hold, anim, Vector2.ZERO, 2, func() -> void: ic.visible = true)
-		if a != null:
-			ic.visible = false
-	_toasts.append({"node": pnl, "t": YEARS_TOAST_S, "machine": -1, "slot": 0})
+		pnl.position = Vector2(roundf((get_viewport_rect().size.x - pnl.size.x) * 0.5), FIELD_TOAST_ROOM_Y)
+	_toasts.append({"node": pnl, "t": FIELD_TOAST_S, "machine": -1, "slot": 0})
 
 
 ## M8: stół Koperty (pełny ekran, TopLayer) – otwiera go akcja `buy_envelope` / `open_offer` (`screen_opened`).
@@ -870,10 +858,11 @@ func _bind_screen_fx() -> void:
 
 func _on_life_started(_p: Dictionary) -> void:
 	_close_build()  # Q-043 p. 8: nowe życie czyści stos ekranów bez screen_closed
+	_credit_offer.reset()
 	_close_rooms()
 	_close_envelope()
-	for sid: String in _years_screens.keys():
-		_close_years_screen(sid)
+	_close_shackle_pick()
+	_routed_souls = 0
 	_close_popup()
 	_cancel()
 	for t in _toasts:
@@ -907,13 +896,13 @@ func _gui_input(e: InputEvent) -> void:
 
 
 ## Z14: `Tab` przełącza Piwnica / Zaplecze – mapa Zaplecza na szczycie stosu → `close_screen`, sama Piwnica →
-## `open_backroom` (gdy akcja dostępna). Inne ekrany (Lada, Koperta, nakładki Lat…) – bez reakcji.
+## `open_backroom` (gdy akcja dostępna). Inne ekrany (Lada, Koperta, wybór Kajdan…) – bez reakcji.
 ## Akcja InputMap `toggle_backroom` (Tab – Q-281). W `_input` (przed GUI): Tab to też `ui_focus_next`, więc gdy
 ## fokus ma przycisk (np. PlaqueButton), GUI zjadłoby zdarzenie – obsługujemy je tutaj (recenzja 13.11).
 func _input(e: InputEvent) -> void:
 	if not e.is_action_pressed(&"toggle_backroom") or e.is_echo() or not is_visible_in_tree():
 		return
-	if not Run.is_alive or _envelope != null or not _years_screens.is_empty() or _build != null:
+	if not Run.is_alive or _envelope != null or _shackle_pick != null or _build != null:
 		return
 	if not _rooms.is_empty():
 		if str(_rooms.back()["id"]) == "backroom":
@@ -939,12 +928,12 @@ func _unhandled_input(e: InputEvent) -> void:
 		_close_popup()
 	elif e.is_action_pressed(&"ui_cancel"):
 		var top: Node = _rooms.back()["node"] if not _rooms.is_empty() else null
-		if _envelope != null or not _years_screens.is_empty():
-			pass  # stół Koperty i nakładki Lat zamyka tylko ich własny wybór (bez `close_screen`)
+		if _envelope != null or _shackle_pick != null:
+			pass  # stół Koperty i wybór Kajdan zamyka tylko ich własny wybór (bez `close_screen`)
 		elif top is BackroomScreen and (top as BackroomScreen).has_popup():
 			(top as BackroomScreen).close_key_popup()
 		elif top != null and top.has_method(&"has_popup") and bool(top.call(&"has_popup")):
-			top.call(&"close_popup")  # M6: wybór klasy w Alembiku / na Progu
+			top.call(&"close_popup")
 		elif _build != null or not _rooms.is_empty():
 			GameAPI.decide({"id": "close_screen"})
 		elif _popup != null or _helper_popup != null:

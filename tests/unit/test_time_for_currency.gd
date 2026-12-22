@@ -1,6 +1,5 @@
 extends GutTest
-# D256 (decyzja autora 15.11.2026): czas za waluty – Fiolka Godziny, Godzina na Kredyt (zablokowana od
-# 21.12.2026 – splata do decyzji), Klepsydra z Popiolu (trophy_burn_bonus_sand_s).
+# D256 (decyzja autora 15.11.2026): czas za waluty – Fiolka Godziny, Klepsydra z Popiolu (trophy_burn_bonus_sand_s).
 # Wszystkie wlewy skonczone (D228) i poza limitem zabojstw kill_bonus_cap_s_per_min.
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -9,6 +8,7 @@ var rec: RefCounted = null
 
 
 func before_each() -> void:
+	DB.balance.override("counter.shelf_size", 99)  # cala pula na polce
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true
@@ -75,15 +75,7 @@ func test_hour_vial_prices_limit_and_sand() -> void:
 	assert_eq(rec.call(&"count", "kill_bonus_capped"), 0, "wlew nie przechodzi przez limit zabojstw")
 
 
-# --- T4 / T6: Godzina na Kredyt, Dluga Noc ---------------------------------------------------------------------
-
-## 21.12.2026: dawna splata dlugu usunieta – towar zostaje na polce, ale zablokowany do decyzji o splacie.
-func test_credit_hour_not_yet() -> void:
-	var a := _counter_action("credit_hour")
-	assert_false(a.is_empty(), "towar jest w ofercie")
-	assert_eq(a["why_disabled"], CounterSystem.WHY_NOT_YET)
-	assert_false(bool(_buy("credit_hour")["ok"]))
-
+# --- T6: Dluga Noc ---------------------------------------------------------------------
 
 func test_long_night_plays_fallback() -> void:
 	var s0 := Run.sand_ticks

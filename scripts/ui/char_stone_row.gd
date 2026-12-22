@@ -3,9 +3,10 @@
 # ze slotu `reel_i`, jak PerkStrip / ReelGrid), przyciemniony mnożnikiem; na nim glif postaci (`char_glyph_<id>`:
 # klucz, tasak, krzyż, trzy karty, zegar). Postać zablokowana – kamień prawie czarny i duży znak zapytania
 # (`char_glyph_unknown`). Wybór tylko klikiem w kamień (sygnał `picked`) – bez strzałek.
-# Wybrany kamień = tylko miękkie światło dookoła, jak przy towarze w sklepie (aureola `char_stone_halo` ZA kamieniem,
-# decyzja autora 22.12.2026) – bez unoszenia, ramki i belki. Najechany – ta sama poświata, słabsza. Natężenie: `glow`.
-# „Ogranicz ruch” – poświata bez zanikania. Nic nie liczy.
+# Wybrany kamień = mocna rama dookoła (decyzja autora 22.12.2026: ramka zamiast samej poświaty) w kolorze postaci
+# (CharEnterFx.COL): `pick_style` 1 – kuta żelazna rama z narożnikami w kolorze postaci, 2 – podwójna rama z ćwiekami
+# i delikatnym światłem (aureola `char_stone_halo`). Rama zaciska się na kamieniu od zewnątrz. Najechany – słaba
+# poświata. „Ogranicz ruch” – rama i poświata od razu. Nic nie liczy.
 class_name CharStoneRow
 extends Control
 
@@ -19,8 +20,9 @@ const OUTLINE := 2.0
 const SHADOW := Vector2(5, 5)
 const HALO_ID := &"char_stone_halo"
 const HALO_PAD := 44.0  # px aureoli wokół kamienia (gen_char_begin.py)
-const HALO_A := {1: 1.3, 2: 2.4}  # krycie aureoli wybranego: 1 – delikatne, 2 – wyraźne
-const HALO_HOVER := 0.45  # najechany – ułamek krycia wybranego
+const HALO_SEL := 1.0  # krycie aureoli wybranego (styl 2)
+const HALO_HOVER := 0.6
+const RING_FROM := 9.0  # px, o tyle dalej zaczyna rama, zanim się zaciśnie
 const LIT := 1.03  # rozjaśnienie wybranego kamienia (jak ramka towaru w sklepie)
 const FADE_S := 0.12
 const GLYPH := 84.0
@@ -31,12 +33,13 @@ const DIM_LOCKED := 0.86
 const GLYPH_PREFIX := "char_glyph_"
 const UNKNOWN_ID := &"char_glyph_unknown"
 
-static var glow := 1  # natężenie poświaty (klucz HALO_A) – próbki do wyboru autora
+static var pick_style := 2  # wygląd ramy wybranego – próbki do wyboru autora
 
 ## `false` – zablokowany kamień nie wygląda na klikalny (strzałka kursora, bez poświaty).
 var locked_pickable := true
 
 var _halo: Array[float] = []  # bieżące krycie poświaty każdego kamienia
+var _ring: Array[float] = []  # 0 – brak ramy, 1 – zaciśnięta na kamieniu
 var _items: Array = []  # [{id, unlocked}]
 var _sel := 0
 var _hover := -1
@@ -73,8 +76,10 @@ func set_items(items: Array, selected: int) -> void:
 	size = Vector2(row_width(items.size()), row_height())
 	custom_minimum_size = size
 	_halo.clear()
+	_ring.clear()
 	for i in items.size():
 		_halo.append(0.0)
+		_ring.append(1.0 if i == selected else 0.0)  # wejście na ekran – rama już stoi
 		var t := Control.new()
 		t.name = "Stone_%s" % str((items[i] as Dictionary).get("id", i))
 		t.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -100,18 +105,22 @@ func select(i: int) -> void:
 
 ## Docelowe krycie poświaty kamienia `i`.
 func _halo_to(i: int) -> float:
-	var full := float(HALO_A.get(glow, HALO_A[1]))
 	if i == _sel:
-		return full
-	return full * HALO_HOVER if i == _hover and _pickable(i) else 0.0
+		return HALO_SEL if pick_style == 2 else 0.0
+	return HALO_HOVER if i == _hover and _pickable(i) else 0.0
 
 
 func _process(delta: float) -> void:
 	var busy := false
 	for i in _halo.size():
 		var to := _halo_to(i)
+		var ring := 1.0 if i == _sel else 0.0
 		_halo[i] = to if Settings.reduce_motion else move_toward(_halo[i], to, delta / FADE_S)
-		busy = busy or not is_equal_approx(_halo[i], to)
+		if not is_equal_approx(_ring[i], ring):
+			# stara rama znika od razu, nowa zaciska się na kamieniu
+			_ring[i] = ring if Settings.reduce_motion or ring == 0.0 else move_toward(_ring[i], ring, delta / FADE_S)
+			_tiles[i].queue_redraw()
+		busy = busy or not is_equal_approx(_halo[i], to) or not is_equal_approx(_ring[i], ring)
 	set_process(busy)
 	queue_redraw()
 
@@ -193,3 +202,70 @@ func _draw_tile(t: Control, i: int) -> void:
 		var tex := UiAssets.texture(gid, Vector2i(int(GLYPH), int(GLYPH)))
 		var gsz := Vector2(GLYPH, GLYPH)
 		t.draw_texture_rect(tex, Rect2((inner.get_center() - gsz * 0.5).round(), gsz), false)
+	if _ring[i] > 0.0:
+		_draw_ring(t, outer, str(it.get("id", "")), roundf((1.0 - _ring[i]) * RING_FROM))
+
+
+## Pierścień szerokości `w` między ściętymi prostokątami; `lit` – krawędzie od światła (lewo, góra), `dim` – reszta.
+static func _band(t: Control, r: Rect2, cut: float, w: float, lit: Color, dim: Color) -> void:
+	var a := _chamfer(r, cut)
+	var b := _chamfer(r.grow(-w), maxf(1.0, cut - w * 0.6))
+	for k in a.size():
+		var n := (k + 1) % a.size()
+		var col := lit if k in [0, 6, 7] else dim
+		t.draw_colored_polygon(PackedVector2Array([a[k], a[n], b[n], b[k]]), col)
+
+
+func _draw_ring(t: Control, stone: Rect2, id: String, out: float) -> void:
+	var c := CharEnterFx.colors(id)
+	var rim: Color = c["rim"]
+	var main: Color = c["main"]
+	if pick_style == 2:
+		# zewnętrzna rama w kolorze postaci, szczelina, wewnętrzna żelazna; ćwieki na środkach boków i ścięciach
+		var r2 := stone.grow(11.0 + out)
+		_band(t, r2.grow(1.0), CHAMFER + 11.0, 7.0, Pal.INK, Pal.INK)
+		_band(t, r2, CHAMFER + 10.0, 5.0, rim, main)
+		_band(t, r2.grow(-5.0), CHAMFER + 7.0, 6.0, Pal.INK, Pal.INK)
+		_band(t, r2.grow(-8.0), CHAMFER + 5.0, 3.0, Pal.BONE_SHADE, Pal.FLESH_DARK)
+		var m := r2.grow(-3.0)
+		var k := 9.0  # środek ścięcia
+		for p: Vector2 in [Vector2(m.get_center().x, m.position.y), Vector2(m.get_center().x, m.end.y),
+				Vector2(m.position.x, m.get_center().y), Vector2(m.end.x, m.get_center().y), m.position + Vector2(k, k),
+				m.end - Vector2(k, k), Vector2(m.end.x - k, m.position.y + k), Vector2(m.position.x + k, m.end.y - k)]:
+			_draw_stud(t, p.round(), rim)
+		return
+	# kuta rama: obrys, żelazo z fazą, na nim kątowniki w kolorze postaci z nitami
+	var r := stone.grow(10.0 + out)
+	_band(t, r.grow(2.0), CHAMFER + 12.0, 14.0, Pal.INK, Pal.INK)
+	_band(t, r, CHAMFER + 10.0, 10.0, Pal.BONE_SHADE, Pal.ASH_LIGHT)
+	_band(t, r.grow(-3.0), CHAMFER + 8.0, 7.0, Pal.ASH_LIGHT, Pal.PANEL)
+	_band(t, r.grow(-9.0), CHAMFER + 5.0, 2.0, Pal.INK, Pal.INK)
+	const ARM := 34.0
+	for q in 4:
+		var sx := -1.0 if q % 2 == 0 else 1.0
+		var sy := -1.0 if q < 2 else 1.0
+		var corner := r.get_center() + r.size * 0.5 * Vector2(sx, sy)
+		_draw_corner(t, corner, Vector2(-sx, -sy), 3.0, ARM + 3.0, Pal.INK)
+		_draw_corner(t, corner, Vector2(-sx, -sy), 0.0, ARM, rim if sy < 0.0 or sx < 0.0 else main)
+		_draw_corner(t, corner + Vector2(-sx, -sy) * 4.0, Vector2(-sx, -sy), 0.0, ARM - 8.0, main, 8.0)
+		for v: Vector2 in [Vector2(ARM - 7.0, 6.0), Vector2(6.0, ARM - 7.0)]:
+			_draw_stud(t, (corner + v * Vector2(-sx, -sy)).round(), Pal.BONE)
+
+
+## Kątownik na narożniku `at` (kierunek do środka `d`): ramiona `arm`, grubość `w`, ścięty jak kamień; `pad` – zapas.
+static func _draw_corner(t: Control, at: Vector2, d: Vector2, pad: float, arm: float, col: Color, w := 13.0) -> void:
+	var cut := CHAMFER + 10.0
+	var o := at - d * pad
+	var full := w + pad * 2.0
+	var pts: Array[Vector2] = [Vector2(cut, 0), Vector2(arm, 0), Vector2(arm, full), Vector2(cut + full * 0.42, full),
+		Vector2(full, cut + full * 0.42), Vector2(full, arm), Vector2(0, arm), Vector2(0, cut)]
+	var out := PackedVector2Array()
+	for p in pts:
+		out.append(o + p * d)
+	t.draw_colored_polygon(out, col)
+
+
+static func _draw_stud(t: Control, c: Vector2, col: Color) -> void:
+	t.draw_rect(Rect2(c - Vector2(5, 5), Vector2(10, 10)), Pal.INK)
+	t.draw_rect(Rect2(c - Vector2(3, 3), Vector2(6, 6)), col)
+	t.draw_rect(Rect2(c - Vector2(3, 3), Vector2(3, 3)), Pal.BONE)

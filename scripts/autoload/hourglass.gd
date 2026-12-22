@@ -2,16 +2,18 @@
 # alarm z histereza, sand_out przy 0. Bez Timer/delta/Time – tylko Run.tick() i GameAPI (wym. 1, 2).
 # Stan piasku zyje w Run.sand_ticks (dziennik JSONL czyta go w kazdej linii); zmiany tylko metodami tego pliku.
 # Pauza != zatrzymanie: pauza (push_pause) stoi wszystko poza Demon/Tutorial; stop_for_ticks stoi tylko piasek
-# i Lata (D54) – Maszyny, fale i efekty na czas plyna. Specyfikacja: docs/mechaniki/01_klepsydra_i_czas.md, API.md.
+# – Maszyny, fale i efekty na czas plyna. Specyfikacja: docs/mechaniki/01_klepsydra_i_czas.md, API.md.
 extends Node
 
 ## Powody pauzy (mechaniki/01 §2.2 + debug). Nieznany powod = ostrzezenie, ale pauza dziala.
 ## D237 (14.11.2026): czas leci zawsze – ekrany decyzji (build, counter, offer, upgrade_tree, envelope)
-## nie pauzuja; zostaja nakladki Lat, menu, modal samouczka i debug.
+## nie pauzuja; zostaja nakladka Kajdan, menu, modal samouczka i debug.
 const PAUSE_REASONS: Array[StringName] = [
-	&"shackles", &"demon_scene", &"game_end", &"menu", &"tutorial_modal", &"debug", &"reels_bonus",
-	&"reels_survivor", &"reels_bonus_anim", &"reels_survivor_anim",
+	&"shackles", &"menu", &"tutorial_modal", &"debug", &"reels_bonus",
+	&"reels_survivor", &"reels_bonus_anim", &"reels_survivor_anim", &"credit",
 ]
+## Ekran Godziny na kredyt (CreditSystem, 22.12.2026).
+const PAUSE_CREDIT: StringName = &"credit"
 ## Pauza logiki automatu: tryb bonus (ReelSystem.mode == "bonus"). Wklada i zdejmuje ReelPause.sync (ReelSystem,
 ## Save.apply_run_dict), zdejmuje tez GameAPI.end_life; nie trafia do zapisu zycia (wraca ze stanu po wczytaniu).
 const PAUSE_REELS_BONUS: StringName = &"reels_bonus"
@@ -150,8 +152,7 @@ func pop_rate_mult(id: StringName) -> void:
 
 # --- Zatrzymana Klepsydra (to NIE pauza) ---------------------------------------------------------------------
 
-## Piasek stoi przez n tickow (sumuje sie). Maszyny/fale/efekty plyna; Lata stoja (D54 – YearsSystem w M9
-## pyta years_flowing()). Licznik stoi w prawdziwej pauzie.
+## Piasek stoi przez n tickow (sumuje sie). Maszyny/fale/efekty plyna. Licznik stoi w prawdziwej pauzie.
 func stop_for_ticks(n: int) -> void:
 	if n <= 0:
 		return
@@ -166,11 +167,6 @@ func stopped_ticks() -> int:
 
 func is_stopped() -> bool:
 	return _stop_ticks > 0
-
-
-## Czy Lata z czasu plyna (M9): nie w pauzie i nie przy Zatrzymanej Klepsydrze (D54).
-func years_flowing() -> bool:
-	return not is_paused() and _stop_ticks == 0
 
 
 # --- piasek ----------------------------------------------------------------------------------------------------

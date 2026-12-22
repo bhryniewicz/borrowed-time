@@ -1,9 +1,9 @@
 # Alembik – THE ALEMBIC v3 (pakiet E3, D178; wzorzec `Screens/reframed/room-alembic`, `Screens/full/alembic`;
 # spec docs/grafika/ekrany/alembic.md). Czas PŁYNIE. Rama RoomFrameV3; z lewej `alembic_scene_demon` (Zawoalowany
 # pilnuje kotłów), z prawej: karty kotłów wg `run.alembic.cauldrons[]` (`working` – kto, `1:35 LEFT`, pasek;
-# `empty` – `EMPTY KETTLE · DROP A SURVIVOR IN`; `ready` – wynik nad kotłem i `COLLECT` → `alembic_collect`; następny
-# do kupienia – `3RD KETTLE`, cena, `UNLOCK` → `alembic_buy_cauldron`), Próg (karta → wybór, `POUR HIM IN` =
-# `survivor_alembic` – kocioł wybiera system: pierwszy wolny; `LEAVE` – odznaczenie), `WHAT COMES OUT` (tabela szans
+# `empty` – `EMPTY KETTLE` i skąd bierze się Ocalony (automat); `ready` – wynik nad kotłem i `COLLECT` →
+# `alembic_collect`; następny
+# do kupienia – `3RD KETTLE`, cena, `UNLOCK` → `alembic_buy_cauldron`), `WHAT COMES OUT` (tabela szans
 # z `run.alembic.tables`, F9) i `YOUR CRYSTALS` (`run.crystals`). Taśmy kotła – Animator; „Ogranicz ruch” → klatka 0.
 # Uwaga autora: Alembik dostanie „zupełnie inny koncept wyglądu” – tu tylko wzorzec v3, bez inwestycji ponad niego.
 class_name AlembicScreen
@@ -13,10 +13,8 @@ signal close_requested
 
 const KETTLES := Rect2(648, 148, 1240, 292)
 const KETTLE := Vector2(200, 180)
-const THR := Rect2(648, 458, 718, 424)
-const TABLE := Rect2(1382, 458, 506, 424)
+const TABLE := Rect2(648, 458, 1240, 424)
 const STOCK := Rect2(648, 898, 1240, 70)
-const CARD_W := 336.0
 const RESULT_SCALE := 4
 const CRYSTALS: Array[String] = ["quartz", "garnet", "onyx", "opal"]
 const KINDS: Array[String] = ["common", "special", "innocent"]
@@ -25,12 +23,9 @@ var _frame: RoomFrameV3
 var _ui: Control
 var _sub: Label
 var _kettles: Control
-var _thr: J4Box
 var _table: J4Box
 var _stock: J4Box
-var _sel := -1
 var _key := ""
-var _thr_key := ""
 var _clock := 0.0
 var _bars: Dictionary = {}  # indeks kotła → [ProgressBar, Label LEFT]
 
@@ -56,9 +51,6 @@ func _ready() -> void:
 	_ui.add_child(_kettles)
 	TutorialHint.tag(_kettles, "alembic")  # samouczek modalny (D250)
 	TutorialHint.tag(_kettles, "alembic_kettle")
-	_thr = RoomFrameV3.section(THR)
-	_ui.add_child(_thr)
-	TutorialHint.tag(_thr, "alembic_threshold")  # samouczek modalny (D250)
 	_table = RoomFrameV3.section(TABLE)
 	_ui.add_child(_table)
 	TutorialHint.tag(_table, "alembic_table")  # samouczek modalny (D250)
@@ -71,7 +63,6 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED:
 		_key = ""
-		_thr_key = ""
 
 
 func _process(delta: float) -> void:
@@ -91,7 +82,6 @@ func refresh() -> void:
 	var al := SurvivorBits.alembic()
 	var acts := SurvivorBits.actions()
 	_sub.text = tr("UI_ALEMBIC_SUB_FMT").format({"t": RoomBits.mmss(float(al.get("time_s", 0.0)))})
-	_build_threshold(acts)
 	var buy := SurvivorBits.find(acts, ["alembic_buy_cauldron"])
 	var collects: Array = []
 	for a: Dictionary in acts:
@@ -247,76 +237,13 @@ func _c(l: Label) -> Label:
 
 
 func _who(s: Dictionary) -> String:
-	if s.is_empty():
-		return ""
-	var who := SurvivorBits.kind_text(s)
-	var kind := tr("UI_KIND_%s" % str(s.get("kind", "common")).to_upper())
-	return who if who == kind else "%s · %s" % [who, kind]
+	return "" if s.is_empty() else tr("ALEMBIC_OCCUPANT_SURVIVOR")
 
 
 func _result_icon(res: String) -> TextureRect:
 	if res in CRYSTALS:
 		return UiBits.icon(StringName("icon_crystal_%s" % res), RESULT_SCALE)
 	return UiBits.icon(&"icon_soul", RESULT_SCALE)
-
-
-# --- Próg -----------------------------------------------------------------------------------------------------------
-
-## Próg: 2 karty; klik → wybór, `POUR HIM IN` = `survivor_alembic` (pierwszy wolny kocioł), `LEAVE` = odznaczenie.
-func _build_threshold(acts: Array) -> void:
-	var list := RoomFrameV3.threshold_sorted()
-	if _sel >= 0 and list.filter(func(s: Variant) -> bool: return int((s as Dictionary).get("id", -1)) == _sel) \
-			.is_empty():
-		_sel = -1
-	var pour := SurvivorBits.survivor_action(acts, _sel, "alembic") if _sel >= 0 else {}
-	var k := "%s|%d|%s|%s" % [JSON.stringify(list), _sel, JSON.stringify(pour), TranslationServer.get_locale()]
-	if k == _thr_key:
-		return
-	_thr_key = k
-	UiBits.clear(_thr)
-	var col := UiBits.vbox(16)
-	var head := HBoxContainer.new()
-	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var t := J4Bits.label(tr("UI_THRESHOLD"), &"LabelTitle", Pal.BONE)
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(t)
-	head.add_child(J4Bits.label(tr("UI_BR_THR_SUB_FMT").format({"n": list.size()}), &"LabelLabel", Pal.FLESH_DARK))
-	col.add_child(head)
-	var cards := UiBits.hbox(14)
-	cards.alignment = BoxContainer.ALIGNMENT_BEGIN
-	if list.is_empty():
-		cards.add_child(UiBits.label(tr("UI_THRESHOLD_EMPTY"), &"LabelBody", Pal.FLESH_DARK))
-	for i in mini(list.size(), 2):
-		var s: Dictionary = list[i]
-		var sid := int(s.get("id", -1))
-		var c := RoomFrameV3.threshold_card(s, sid == _sel, CARD_W)
-		RoomBits.clickable(c, func() -> void:
-			_sel = -1 if _sel == sid else sid
-			_thr_key = ""
-			refresh())
-		cards.add_child(c)
-	col.add_child(cards)
-	var btns := UiBits.hbox(16)
-	btns.alignment = BoxContainer.ALIGNMENT_BEGIN
-	var p := PlaqueButton.make(tr("UI_BR_POUR"), Vector2(0, 64), true)
-	p.focus_mode = Control.FOCUS_NONE
-	p.disabled = not bool(pour.get("enabled", false))
-	if _sel >= 0 and p.disabled:
-		p.tooltip_text = SurvivorBits.why(pour)
-	p.pressed.connect(func() -> void:
-		SurvivorBits.decide(pour)
-		_sel = -1
-		_thr_key = "")
-	btns.add_child(p)
-	var lv := PlaqueButton.make(tr("UI_BR_LEAVE"), Vector2(0, 64))
-	lv.focus_mode = Control.FOCUS_NONE
-	lv.disabled = _sel < 0
-	lv.pressed.connect(func() -> void:
-		_sel = -1
-		_thr_key = "")
-	btns.add_child(lv)
-	col.add_child(btns)
-	_thr.add_child(col)
 
 
 # --- WHAT COMES OUT, YOUR CRYSTALS ----------------------------------------------------------------------------------
@@ -380,12 +307,3 @@ func _build_stock(stock: Dictionary) -> void:
 	note.custom_minimum_size = Vector2(320, 0)
 	row.add_child(note)
 	_stock.add_child(row)
-
-
-func has_popup() -> bool:
-	return _sel >= 0
-
-
-func close_popup() -> void:
-	_sel = -1
-	_thr_key = ""

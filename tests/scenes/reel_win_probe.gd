@@ -2,19 +2,18 @@
 # EventBus.reels_spun z ułożoną siatką i wpisami `wins` (tylko UI: ReelGrid, ReelWinFx, ReelHud; stan gry się nie
 # zmienia). Do oglądania animacji symboli i linii (wiersze, kolumny, ukosy, kilka linii naraz) bez szukania seedów.
 # Plan: `--plan=sym:linie[:etykieta],…` – linie to indeksy z balance.json `reels.lines` rozdzielone `+`
-# (np. `blood:3+1`), `-1` = pieczęcie bez linii (pola 1, 3, 8); `--plan=symbols` (każdy symbol), `--plan=lines`
+# (np. `blood:3+1`), `--plan=symbols` (każdy symbol), `--plan=lines`
 # (każda linia po kolei), `--plan=all` (oba + 2 i 3 linie naraz). `--rm` – „Ogranicz ruch”, `--lang=pl|en`,
 # `--entry` – wygrane jako wejście w bonus (tier 3, bonus_triggered: ReelBigShot + pokaz symboli ReelWinFx).
 # Wild (20.12.2026): czwarty człon planu `w=<pola>` (np. `blood:1:wiersz z wildem:w=4`, pola rozdzielone `+`) kładzie
-# `wild` na tych polach i dopisuje `wild_cells` do wpisów `wins`; `--plan=wild` – zestaw pokazów z wildem.
+# Pieczęć (`seal`) na tych polach i dopisuje `wild_cells` do wpisów `wins`; `--plan=wild` – zestaw pokazów z wildem.
 # Na stdout `PLAY <i> <etykieta> frame <klatka>` (start pokazu = klatka + ok. 93 przy 60 fps).
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/reel_win_probe.tscn --write-movie <out>.avi --fixed-fps 60 -- --plan=all
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
-const SYMBOLS: Array[String] = ["blood", "soul", "skull", "key", "crown", "hourglass", "seal", "survivor"]
-const SCATTER_CELLS: Array[int] = [1, 3, 8]
+const SYMBOLS: Array[String] = ["blood", "soul", "skull", "key", "crown", "hourglass", "survivor"]
 const FIRST_WAIT_S := 1.5
 const GAP_S := 0.5
 ## siatka tła: pola spoza wygranych (żadna linia z tych symboli)
@@ -33,7 +32,7 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		var v := a.get_slice("=", 1)
 		if a.begins_with("--plan="):
-			spec = v
+			spec = a.trim_prefix("--plan=")  # w planie bywa `w=`
 		elif a.begins_with("--lang="):
 			lang = v
 		elif a == "--rm":
@@ -61,13 +60,13 @@ static func _parse(spec: String) -> Array:
 	var n := (DB.balance.get_value("reels.lines", []) as Array).size()
 	if spec == "wild":
 		out.append(["blood", [1], "wild w wierszu (krew)", [4]])
-		out.append(["skull", [3], "wild na ukosie (czaszka)", [0]])
+		out.append(["key", [3], "wild na ukosie (klucz)", [0]])
 		out.append(["soul", [6], "2 wildy w kolumnie (dusza)", [1, 7]])
 		out.append(["crown", [1, 6], "wild na skrzyżowaniu 2 linii", [4]])
 		out.append(["crown", [1], "same wildy (dane: reels.wild.all_wild_sym)", [3, 4, 5]])
 		return out
 	if spec == "symbols" or spec == "all":
-		var ln := [1, 3, 1, 6, 0, 7, -1, 4]  # wiersz, ukos, wiersz, kolumna, wiersz, kolumna, pieczęcie, ukos
+		var ln := [1, 3, 1, 6, 0, 7, 4]  # wiersz, ukos, wiersz, kolumna, wiersz, kolumna, ukos
 		for k in SYMBOLS.size():
 			out.append([SYMBOLS[k], [ln[k]], SYMBOLS[k]])
 	if spec == "lines" or spec == "all":
@@ -124,10 +123,10 @@ func _emit(p: Array) -> void:
 	var hit: Array = []
 	var wild: Array = p[3] if p.size() > 3 else []
 	for li: int in p[1]:
-		var cells: Array = SCATTER_CELLS if li < 0 else lines[li]
+		var cells: Array = lines[li]
 		var wc: Array = []
 		for c: Variant in cells:
-			g[int(c)] = "wild" if wild.has(int(c)) else sym
+			g[int(c)] = "seal" if wild.has(int(c)) else sym
 			if wild.has(int(c)):
 				wc.append(int(c))
 		wins.append({"sym": sym, "line": li, "cells": cells.duplicate(), "res": "blood", "amount": 6.0, "grade": 1,

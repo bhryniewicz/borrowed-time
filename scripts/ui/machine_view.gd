@@ -358,10 +358,6 @@ static func odds_line(preview: Dictionary, machine: Dictionary) -> Control:
 	if tro > 0.0 and fam != "penance":
 		loot.add_child(UiBits.icon(&"icon_trophy", 1))
 		loot.add_child(UiBits.label("%s%%" % TextFmt.fmt(tro * 100.0, "num"), &"LabelDark"))
-	var sur := float(preview.get("survivor_chance", 0.0))  # M10: SURVIVOR % (Pokuta/Próba)
-	if sur > 0.0 and fam == "penance":
-		loot.add_child(UiBits.label(_tr("UI_CHANCE_SURVIVOR_FMT").format({"p": TextFmt.fmt(sur * 100.0, "num")}),
-			&"LabelDark"))
 	for part: Control in [row, loot]:
 		if part == null or (part is HBoxContainer and part.get_child_count() == 0):
 			if part != null:

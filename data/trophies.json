@@ -40,9 +40,9 @@
     },
     {
       "kind": "marked_hourglass", "special": true, "hang": false,
-      "burn": [{"type": "add_years", "value": "trophies.special.marked_years"}],
+      "burn": [{"type": "add_sand_instant", "value": "trophies.special.marked_sand_s"}],
       "art_id": "trophy_glass", "name_key": "TROPHY_MARKED_HOURGLASS_NAME", "desc_key": "TROPHY_MARKED_HOURGLASS_EFFECT",
-      "desc_args": {"years": ["@burn.0.value", "int"]}
+      "desc_args": {"sand": ["@burn.0.value", "mmss"]}
     }
   ]
 }

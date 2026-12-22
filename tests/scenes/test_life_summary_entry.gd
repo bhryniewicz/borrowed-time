@@ -1,4 +1,4 @@
-# Wejście podsumowania życia (Grafik, 21.12.2026): przyciski nie łapią kliknięć, dopóki ich nie widać; klik oraz
+# Wejście podsumowania życia (Grafik, 21.12.2026): przycisk „dalej” nie łapie kliknięć, dopóki go nie widać; klik oraz
 # `ui_accept` / `ui_cancel` pomijają wejście i niczego nie wybierają.
 extends GutTest
 
@@ -32,13 +32,13 @@ func _action(id: StringName) -> InputEventAction:
 	return e
 
 
-func test_buttons_ignore_mouse_until_shown() -> void:
+func test_button_ignores_mouse_until_shown() -> void:
 	var s := _screen()
 	assert_true(s.busy())
-	assert_eq(s._begin_btn.mouse_filter, Control.MOUSE_FILTER_IGNORE)
-	assert_gt(s._begin_btn.size.x, 0.0, "prostokąt dla samouczka zostaje")
+	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	assert_gt(s._next_btn.size.x, 0.0, "prostokąt dla samouczka zostaje")
 	s._finish_all()
-	assert_eq(s._begin_btn.mouse_filter, Control.MOUSE_FILTER_STOP)
+	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_STOP)
 	assert_eq(s._art.modulate.a, 1.0)
 
 
@@ -66,13 +66,54 @@ func test_entry_waits_for_character_unlock() -> void:
 	assert_false(s.busy())
 
 
-func test_begin_has_no_life_number() -> void:
+func test_accept_on_ready_screen_goes_next() -> void:
 	var s := _screen()
-	assert_eq(s._begin_btn.text, tr("UI_BEGIN"))
-	assert_ne(s._begin_btn.text, "UI_BEGIN", "klucz ma tekst")
+	s._unhandled_input(_action(&"ui_accept"))
+	watch_signals(s._next_btn)
+	s._unhandled_input(_action(&"ui_cancel"))
+	assert_signal_not_emitted(s._next_btn, "pressed", "Esc nie zamyka raportu")
+	s._unhandled_input(_action(&"ui_accept"))
+	assert_signal_emitted(s._next_btn, "pressed")
 
 
-func test_stamp_only_after_win() -> void:
-	assert_null(_screen()._sheet._stamp, "przegrana – bez pieczątki")
-	assert_null(_screen({"won": false})._sheet._stamp)
-	assert_not_null(_screen({"won": true, "reason": "game_won"})._sheet._stamp, "wygrana – pieczątka")
+func test_single_button() -> void:
+	for style in [1, 2, 3]:
+		NextButton.style = style
+		assert_eq(_screen().find_children("*", "BaseButton", true, false).size(), 1, "tylko „dalej”")
+	NextButton.style = 1
+
+
+func test_banner_by_result() -> void:
+	assert_eq(_screen({"won": true})._banner.title_key, "UI_SUMMARY_WON")
+	for reason: String in ["sand_out", "body_gone", "abandoned"]:
+		assert_eq(_screen({"reason": reason})._banner.title_key, "UI_SUMMARY_LOST")
+
+
+func _stamps(s: LifeSummaryScreen) -> Array:
+	return s._sheet._stamps.map(func(d: Dictionary) -> String: return (d["node"] as Node).name)
+
+
+func test_stamps_only_after_win() -> void:
+	assert_eq(_stamps(_screen({"new_best_time": true})), [], "przegrana – puste pole")
+	assert_eq(_stamps(_screen({"won": true})).size(), 1)
+	var both := _stamps(_screen({"won": true, "new_best_time": true}))
+	assert_eq(both.size(), 2)
+	assert_eq(both[0], "RecordStamp", "rekord najpierw, znak firmy na końcu")
+
+
+func test_numbers_end_on_exact_values() -> void:
+	var s := _screen({"time_s": 872.9, "kills": 128, "scars_total": 40,
+		"scar_rows": [{"id": "found", "label_key": "SCARS_FOUND", "args": {}, "scars": 7}]})
+	s._finish_all()
+	var texts := s._sheet._counts.map(func(d: Dictionary) -> String: return (d["label"] as Label).text)
+	assert_eq(texts, ["14:32", "128", "0", "0", "0", "+7", "+40"])
+
+
+func test_report_waits_for_background() -> void:
+	var s := _screen()
+	s._sheet._process(1.0)
+	assert_false(s._sheet.body().visible, "przed play() kartki nie widać")
+	s._sheet.play()
+	s._sheet._process(60.0)
+	assert_false(s.busy(), "koniec wejścia odblokowuje przycisk")
+	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_STOP)

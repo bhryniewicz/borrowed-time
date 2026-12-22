@@ -155,7 +155,6 @@ func test_wrong_currency_gives_nothing_but_kill_bonus() -> void:
 	var o2: Dictionary = _run_cycle(pen, &"hardened")[0]
 	assert_eq(o2["souls"], 0)
 	assert_eq(o2["reason"], "wrong_currency")
-	assert_false(o2["survivor"])
 	assert_eq(Run.souls, 0)
 	assert_eq(rec.call(&"count", "currency_changed"), 0, "nic nie wplynelo")
 
@@ -265,17 +264,6 @@ func test_trophy_roll_on_loot_stream() -> void:
 	var before: Dictionary = Rng.state()["streams"]["loot"]
 	_run_cycle(sand_cage, &"medium")
 	assert_eq(Rng.state()["streams"]["loot"], before, "Wyrok tier I: szansa 0 – bez losowania")
-
-
-func test_survivor_appears_on_card() -> void:
-	var m: MachineSystem.MachineInst = Run.machines.instances[0]
-	for i in 100:
-		_run_cycle(m, &"medium")
-	var appeared: Array = rec.call(&"of", "survivor_appeared")
-	assert_gt(appeared.size(), 0)
-	assert_eq(appeared[0]["to"], "card", "M6: karta przy Maszynie")
-	GameAPI.advance(DB.balance.s_to_ticks(float(DB.balance.get_value("survivors.decide_s", 0))) + 1)
-	assert_eq(Run.survivors.cards.size(), 0, "karty rozeszly sie po czasie")
 
 
 func test_profile_counts() -> void:

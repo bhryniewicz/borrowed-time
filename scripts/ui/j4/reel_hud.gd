@@ -142,7 +142,7 @@ func _on_cue(n: StringName, d: Dictionary) -> void:
 				return  # wejście w bonus: dźwięk ma wybuch 2 (ReelBigShot), bez dźwięków linii
 			sfx.play(win_sound(str(sh["sym"])), ReelPlay.SND_PREROLL_S)
 			if not (sh.get("wild_cells", []) as Array).is_empty():
-				sfx.play("reel_wild")  # akcent wilda na linii (dźwięk v2, 21.12.2026)
+				sfx.play("reel_wild")  # Pieczęć (wild) na linii (dźwięk v2, 21.12.2026)
 			if p != null:
 				_imp.append(Vector4(float(sh["t0"]), [4.0, 4.0, 5.0, 6.0][p.tier], 0.30, 0.0))
 		&"total":
@@ -191,7 +191,7 @@ func _show_text(sh: Dictionary) -> String:
 			return tr("HUD_REEL_WIN_SAND_FMT").format({"t": Hourglass.format_seconds(roundi(amt))})
 		"survivor":
 			return tr("HUD_REEL_WIN_SURVIVOR_FMT").format({"n": maxi(1, int(amt))})
-	return tr("HUD_REEL_WIN_SCATTER_FMT").format({"n": (sh["cells"] as Array).size()})
+	return ""
 
 
 func _chip_text(sh: Dictionary) -> String:

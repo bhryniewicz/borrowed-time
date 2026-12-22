@@ -67,3 +67,15 @@
 - Chór znika z gry całkiem. Ratowanie ofiary na Maszynie (pułapce) znika – pułapki będą działać inaczej (zabijają bez przerwy); Ocalony/papirusy mają pochodzić z wylosowania ofiary na automacie (szczegóły do potwierdzenia).
 - Waluta Akt – autor jeszcze się zastanawia (propozycje: Staż / Premia / Udziały).
 - Malowanie: autor wybrał h3 („wężykiem”: pionowe pasy na zmianę w dół i w górę, szarość, potem kolor) – obowiązuje dla WSZYSTKIEGO, co malujemy (jeden `CharPaintStage`). Znak firmy: krój s2 (szablon, podwójna linia); pieczątka = czysty prostokąt bez rozbryzgów; na podsumowaniu tylko po wygranej.
+
+## 22.12 – decyzje autora (dzień)
+- Tablica teczek: ciemne teczki, obrazek + tytuł + lekki opis, bez pól poziomów, pieczątka całej teczki bez tła, kłódka na środku + dymek, najechanie wysuwa dokument; pierwsze wejście maluje ilustrację.
+- Druki zleceń: kadr planszy Kręgu u góry, bez „pays” i bez waluty Akt; kłódka + dymek.
+- Akta: jedna strona z kategoriami i animacjami, duże zdjęcie + liczba pod nim; waluta Akt = „Udziały” / „Shares”.
+- Druki Ocalonego: papirus bez spinaczy, „Druk 9-1/2/3”, mały tytuł + opis, prostokątne pole „Przyjęto”. Ocalony tylko z automatu (3 druki); na Maszynach nie da się go wygrać. Start Zegarmistrza z Katem i perki pomocników zostają.
+- Alembik: bez przycisków, gotowe świeci bez timera, zbiera się kliknięciem; papirus tylko z szansami.
+- Podsumowanie: jeden przycisk „dalej” ze strzałką (wspólny dla ekranów), krótki sztandar, pusta lewa strona, tło tymczasowe (docelowo dyrektor działu), papirus „Raport K-P”, czas zlecenia, pieczątka „Rekord”, wiersze wbijane, bez stanu waluty.
+- Godzina na kredyt: weksel na gwoździu z timerem (bez stempelka), ekran „Dział kadr”, 3 warunki do wyboru (waluta / kryształ / mocniejszy), podpis zamiast przycisku + pieczątka, strzałka zamyka ofertę na stałe; jedna pożyczka na rozgrywkę.
+- Automat: Pieczęć = wild zastępujący wszystko oprócz czaszki; bonus tylko za 3 czaszki. Reset sklepu losuje nowe towary z większej puli.
+- Rozgrywka nazywa się „zlecenie” (nie „życie”). Lata i osierocone po nich rzeczy – usunąć; Kajdany na falach zostają.
+- Wejście w poziom: krople tuszu przy uderzeniu zostają; dym za logo w menu przygasić (grafika i tak do wymiany).

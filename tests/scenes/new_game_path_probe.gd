@@ -4,8 +4,9 @@
 # w Settings/Meta – czysty stan daje osobny katalog użytkownika (XDG_DATA_HOME). Log kroków: linie `NGP t=…`.
 # Użycie: XDG_DATA_HOME=<pusty> xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/new_game_path_probe.tscn --write-movie X.avi --fixed-fps 30 \
-#   [-- --locale=pl] [--menu] [--back] [--play=<s>] [--shots=<katalog>]
+#   [-- --locale=pl] [--menu] [--back] [--play=<s>] [--shots=<katalog>] [--film] [--hover-style=1|2]
 #   --menu – ostrzeżenie i intro już widziane; --back – po drodze: z druków do teczek, z teczek do postaci i znowu
+#   --film – wolniejsze teczki i druki: malowanie, kursor po drukach
 #   --play – sekundy gry w Piwnicy (0 – koniec po wejściu); --shots – zrzuty kluczowych kroków
 extends Node
 
@@ -20,6 +21,7 @@ var _shots := ""
 var _go_back := false
 var _failed := false
 var _menu := false
+var _film := false
 
 
 func _ready() -> void:
@@ -45,6 +47,10 @@ func _move() -> void:
 			_play_s = float(a.get_slice("=", 1))
 		elif a.begins_with("--shots="):
 			_shots = a.get_slice("=", 1)
+		elif a.begins_with("--hover-style="):
+			LevelOrderForm.hover_style = int(a.get_slice("=", 1))
+		elif a == "--film":
+			_film = true
 		elif a == "--back":
 			_go_back = true
 		elif a == "--menu":
@@ -192,20 +198,27 @@ func _choose_path() -> void:
 	if _go_back:
 		await _press(ls.case_card(1))
 		await _wait(1.2)
-		await _press(ls.get_node(^"Back") as Control)  # druki → teczki
+		_escape()  # druki → teczki
 		await _wait(1.0)
-		await _press(ls.get_node(^"Back") as Control)  # teczki → postacie
+		_escape()  # teczki → postacie
 		await _wait(0.8)
 		if is_instance_valid(ls) or not await _confirm_character():
 			_fail("powrót do postaci")
 			return
 		ls = await _wait_for(LevelSelectScreen, 4.0) as LevelSelectScreen
 		await _wait(1.0)
+	if _film:
+		await _glide(ls.case_card(3))
+		await _wait(0.9)
 	await _press(ls.case_card(1))
-	await _wait(1.8)
+	await _wait(3.6 if _film else 1.8)  # malowanie druków
 	_shot("4_druki")
-	await _press(ls.get_node(^"Begin") as Control)
-	_log("clicked BEGIN; alive=%s" % Run.is_alive)
+	if _film:
+		for n: int in [2, 1, 3, 2]:
+			await _glide(ls.form(n))
+			await _wait(0.9)
+	await _press(ls.form(1))
+	_log("clicked order; alive=%s" % Run.is_alive)
 	var stamp := await _wait_for(LevelEnterStamp, 2.0) as LevelEnterStamp
 	if stamp == null:
 		_fail("brak pieczątki")
@@ -291,14 +304,31 @@ func _press(c: Control) -> void:
 	await _click_at(c.get_global_rect().get_center())
 
 
-## Ruch widocznego kursora do punktu (0,45 s) i prawdziwe kliknięcie myszą.
-func _click_at(at: Vector2) -> void:
+func _escape() -> void:
+	for down: bool in [true, false]:
+		var e := InputEventKey.new()
+		e.keycode = KEY_ESCAPE
+		e.physical_keycode = KEY_ESCAPE
+		e.pressed = down
+		get_tree().root.push_input(e)
+
+
+func _glide(c: Control) -> void:
+	await _move_to(c.get_global_rect().get_center() + Vector2(60, 90))
+
+
+func _move_to(at: Vector2) -> void:
 	var from := _cursor.position
 	for i in 14:
 		var k := smoothstep(0.0, 1.0, (i + 1) / 14.0)
 		_cursor.position = from.lerp(at, k)
 		_motion(_cursor.position)
 		await get_tree().process_frame
+
+
+## Ruch widocznego kursora do punktu (0,45 s) i prawdziwe kliknięcie myszą.
+func _click_at(at: Vector2) -> void:
+	await _move_to(at)
 	await _wait(0.25)
 	for down: bool in [true, false]:
 		var e := InputEventMouseButton.new()

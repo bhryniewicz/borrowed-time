@@ -126,8 +126,8 @@ func test_cross_pipes_only_even_rings() -> void:
 	DB.balance.override("upgrade_tree.join_rule", "any_neighbor")
 	for n in ["floor_hk_0", "floor_hk_1", "floor_hk_2"]:
 		assert_true(bool(_buy(n)["ok"]), n)
-	assert_eq(Run.upgrades.state(&"floor_ch_2"), UpgradeTreeSystem.STATE_PLANNED,
-		"v2: poprzecznie z hk_2 (wezel Choru martwy)")
+	assert_eq(Run.upgrades.state(&"floor_ch_2"), UpgradeTreeSystem.STATE_AVAILABLE,
+		"v2: poprzecznie z hk_2")
 	assert_true(bool(_buy("floor_sc_1")["ok"]) or Run.upgrades.state(&"floor_sc_2") == UpgradeTreeSystem.STATE_PLANNED)
 	DB.balance.override("upgrade_tree.join_rule", "requires_all")
 	assert_eq(Run.upgrades.state(&"floor_ch_2"), UpgradeTreeSystem.STATE_LOCKED, "Z1: ze srodka nie w bok")
@@ -142,11 +142,10 @@ func test_keystone_requires_lane_end() -> void:
 	assert_eq(Run.upgrades.state(&"drive_keystone"), UpgradeTreeSystem.STATE_PLANNED,
 		"any_lane_end (v2) – NIGHT SHIFT osiagalny, ale planowany (D269)")
 	# floor: konce torow ch_4 / hk_4 / sc_4 planowane – planowany koniec toru przepuszcza (nie blokuje toru).
-	# 21.12.2026: floor_ch_1..3 – martwe wezly Choru, licza sie jak planowane.
-	assert_true(bool(_buy("floor_ch_0")["ok"]), "floor_ch_0")
-	assert_eq(Run.upgrades.state(&"floor_ch_3"), UpgradeTreeSystem.STATE_PLANNED)
+	for n: String in ["floor_ch_0", "floor_ch_1", "floor_ch_2", "floor_ch_3"]:
+		assert_true(bool(_buy(n)["ok"]), n)
 	assert_eq(Run.upgrades.state(&"floor_ch_4"), UpgradeTreeSystem.STATE_PLANNED)
-	assert_eq(Run.upgrades.state(&"floor_keystone"), UpgradeTreeSystem.STATE_AVAILABLE, "przez planowane ch_3, ch_4")
+	assert_eq(Run.upgrades.state(&"floor_keystone"), UpgradeTreeSystem.STATE_AVAILABLE, "przez planowany ch_4")
 	DB.balance.override("upgrade_tree.keystone_requires", "all_lane_ends")
 	assert_eq(Run.upgrades.state(&"floor_keystone"), UpgradeTreeSystem.STATE_LOCKED, "A/B: wszystkie konce torow")
 	DB.balance.override("upgrade_tree.keystone_requires", "any_lane_end")
@@ -190,7 +189,7 @@ func test_totals_sum() -> void:
 	assert_almost_eq(float(pv["shown_to"]), coin.shown, 0.0001, "TOTAL · SOULS 0% → +8%")
 	_buy("spring_so_0")
 	_buy("spring_so_1")
-	assert_eq(Run.upgrades.state(&"spring_so_2"), UpgradeTreeSystem.STATE_PLANNED)
+	assert_true(bool(_buy("spring_so_2")["ok"]), "any_neighbor")
 	pv = Run.upgrades.total_preview(&"spring_so_3")
 	assert_almost_eq(float(pv["shown_from"]), coin.shown, 0.0001)
 	assert_almost_eq(float(pv["shown_to"]), coin.shown + press.shown, 0.0001, "PRASA dokłada do sumy")
@@ -290,12 +289,13 @@ func test_path_from_hub() -> void:
 	_buy("floor_ch_1")
 	_buy("floor_ch_2")
 	_buy("floor_hk_2")
+	_buy("floor_ch_3")
 	assert_eq(Run.upgrades.path_from_hub(&"floor_hk_2"),
 		[&"hub", &"floor_ch_0", &"floor_ch_1", &"floor_ch_2", &"floor_hk_2"] as Array[StringName],
 		"piasek plynie przez zainstalowane (rura poprzeczna k=2)")
 	var flow: Dictionary = GameAPI.snapshot()["run"]["upgrades"]["flow"]
 	assert_eq(flow["floor_hk_2"], "floor_ch_2")
-	assert_eq(flow.get("floor_ch_3", ""), "floor_ch_2", "D269: planowany osiagalny jest przelotowy")
+	assert_eq(flow.get("floor_ch_4", ""), "floor_ch_3", "D269: planowany osiagalny jest przelotowy")
 	assert_eq(Run.upgrades.path_from_hub(&"hook_keystone").size(), 6, "bez zainstalowanych – najkrotsza (P-105.1)")
 	assert_eq(Run.upgrades.path_from_hub(&"nope"), [] as Array[StringName])
 

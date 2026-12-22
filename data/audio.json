@@ -936,11 +936,8 @@
     "trophy_hung": "hook_hang",
     "alembic_ready": "alembic_ready",
     "helper_recruited": "helper_recruit",
-    "years_changed": "years_up",
     "unrest_stage": "unrest",
     "shackle_picked": "shackle_pick",
-    "demon_scene_started": "demon_scene",
-    "game_won": "game_won",
     "perk_carved": "scar_carve",
     "tree_reset": "tree_reset",
     "cauldron_bought": "alembic_unlock"

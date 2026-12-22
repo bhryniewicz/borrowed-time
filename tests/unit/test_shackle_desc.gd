@@ -1,15 +1,14 @@
 extends GutTest
-# Q-184: opisy 6 przerobionych Kajdan (P-059 A) z PRAWDZIWYCH data/shackles/ – EN i PL bez surowych {…},
-# liczby z danych: Wyschniete Zyly 7.5 s, Zimny Chor 5%, Gluchy Kat 10 Krwi / 0:30, Slepy Spowiednik 0:06 / 0:30,
-# Zardzewiale Tryby 25%, Bunt 15 Krwi + 0:09 / 0:30 (P-065: ×3).
+# Q-184: opisy 5 przerobionych Kajdan (P-059 A) z PRAWDZIWYCH data/shackles/ – EN i PL bez surowych {…},
+# liczby z danych: Wyschniete Zyly 7.5 s, Zimny Chor 30%, Gluchy Kat 10 Krwi / 0:30, Slepy Spowiednik 0:06 / 0:30,
+# Zardzewiale Tryby 25%.
 
 const CASES := {
 	"dry_veins": {"en": ["7.5 s"], "pl": ["7,5 s"]},
-	"cold_choir": {"en": ["5%"], "pl": ["5%"]},
+	"cold_choir": {"en": ["30%"], "pl": ["30%"]},
 	"deaf_executioner": {"en": ["10 Blood", "0:30"], "pl": ["10 Krwi", "0:30"]},
 	"blind_confessor": {"en": ["0:06", "0:30"], "pl": ["0:06", "0:30"]},
 	"rusted_gears": {"en": ["25%"], "pl": ["25%"]},
-	"mutiny": {"en": ["15 Blood", "0:09", "0:30"], "pl": ["15 Krwi", "0:09", "0:30"]},
 }
 
 

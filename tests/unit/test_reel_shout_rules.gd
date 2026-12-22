@@ -63,9 +63,9 @@ func test_empty_spin_no_shout() -> void:
 	assert_eq(s, {"shout_tier": 0, "shout_mult": 0, "shout_mult_src": "", "shout_streak": false})
 
 
-## Decyzja autora 21.12.2026: Pieczecie obok trafionej linii nic nie zmieniaja.
+## Pieczec (wild) poza trafiona linia nie zmienia okrzyku.
 func test_seals_do_not_change_shout() -> void:
-	var seals := ["blood", "blood", "blood", "seal", "key", "seal", "soul", "seal", "skull"]
+	var seals := ["blood", "blood", "blood", "seal", "key", "crown", "soul", "hourglass", "skull"]
 	assert_eq(_shout(seals, 1), _shout(_line("blood"), 1))
 
 
@@ -151,7 +151,6 @@ func test_trigger_sym_and_bonus_big() -> void:
 	EventBus.reels_spun.connect(_on_event)
 	EventBus.reels_bonus_spun.connect(_on_event)
 	DB.balance.override("reels.bonus.spins", 1)
-	DB.balance.override("reels.bonus.triggers.tier_min", 0)
 	DB.balance.override("reels.bonus.triggers.sym_line", "hourglass")
 	DB.balance.override("reels.symbols", WIN_SYMS)
 	Run.reels.spin()

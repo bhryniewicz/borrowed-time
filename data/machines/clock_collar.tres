@@ -23,7 +23,6 @@ crystal_slots = 1
 series_size = 1
 trial_base_survive = 43
 trophy_chance = 40
-survivor_chance = 40
 loot_mult = 1.0
 art_id = &"machine_clock_collar"
 icon_id = &"icon_machine_clock_collar"

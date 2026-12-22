@@ -1,7 +1,6 @@
 extends GutTest
 # Alembik – 3 komory (17.12.2026, AlembicChambers): komory = kotly (start + kupione do cauldrons_max), zamkniete
-# "locked" z cena, alembic_insert {chamber, kind survivor, id} do wybranej komory, alembic_inserted, snapshot
-# alembic.chambers / candidates, zapis zycia w toku (SaveCodec).
+# "locked" z cena, Ocalony z automatu do pierwszej wolnej, alembic_inserted, snapshot alembic.chambers, zapis.
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
@@ -25,13 +24,10 @@ func after_each() -> void:
 	DB.reset_overrides()
 
 
-func _card(weight: StringName = &"medium") -> SurvivorSystem.SurvivorInst:
-	return Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(weight, &"plain"))
-
-
-func _insert_actions(id: int) -> Array[Dictionary]:
-	return GameAPI.available_actions().filter(func(a: Dictionary) -> bool:
-		return a["id"] == &"alembic_insert" and int(a["params"]["id"]) == id)
+func _put(souls_value: int = 10) -> SurvivorSystem.SurvivorInst:
+	var s := Run.survivors.spawn(souls_value)
+	Run.survivors.brew(s)
+	return s
 
 
 func _open_all() -> void:
@@ -52,48 +48,30 @@ func test_three_chambers_in_snapshot() -> void:
 	assert_null(ch[0]["occupant"])
 
 
-func test_insert_actions_per_chamber_with_why() -> void:
-	var s := _card()
-	var acts := _insert_actions(s.id)
-	assert_eq(acts.size(), 3)
-	assert_true(bool(acts[0]["enabled"]))
-	assert_eq(acts[1]["why_disabled"], AlembicChambers.WHY_LOCKED)
-	assert_true((acts[0]["preview"] as Dictionary).has("table"))
-	assert_eq(float(acts[0]["preview"]["time_s"]), DB.balance.ticks_to_s(Run.survivors.alembic_ticks()))
-	var r := GameAPI.decide({"id": "alembic_insert", "params": {"chamber": 1, "kind": "survivor", "id": s.id}})
-	assert_false(bool(r["ok"]), "zamknieta komora")
-	assert_eq(r["reason"], "not_available")
-
-
-func test_insert_into_chosen_chamber() -> void:
+func test_brew_takes_first_free_chamber() -> void:
 	_open_all()
-	var s := _card()
-	var r := GameAPI.decide({"id": "alembic_insert", "params": {"chamber": 2, "kind": "survivor", "id": s.id}})
-	assert_true(bool(r["ok"]))
-	assert_eq(Run.survivors.cauldrons[2].survivor, s)
-	assert_false(Run.survivors.cauldrons[0].occupied())
-	var ev: Dictionary = rec.call(&"of", "alembic_inserted")[0]
-	assert_eq(int(ev["chamber"]), 2)
+	_put()
+	var s := _put()
+	assert_eq(Run.survivors.cauldrons[1].survivor, s)
+	var ev: Dictionary = rec.call(&"of", "alembic_inserted")[1]
+	assert_eq(int(ev["chamber"]), 1)
 	assert_eq(ev["kind"], "survivor")
 	assert_eq(int(ev["id"]), s.id)
-	assert_eq(ev["from"], "card")
-	assert_eq(rec.call(&"count", "alembic_started"), 1, "stare zdarzenie zostaje")
+	assert_eq(ev["from"], "reels")
+	assert_eq(rec.call(&"count", "alembic_started"), 2)
 	var ch: Array = Run.snapshot()["alembic"]["chambers"]
-	assert_eq(ch[2]["state"], "brewing")
-	assert_eq(int(ch[2]["occupant"]["id"]), s.id)
-	assert_eq(ch[2]["occupant"]["name"], "WEIGHT_MEDIUM")
-	assert_eq(int(ch[2]["yield_preview"]["souls_x3"]),
+	assert_eq(ch[1]["state"], "brewing")
+	assert_eq(int(ch[1]["occupant"]["id"]), s.id)
+	assert_eq(ch[1]["occupant"]["name"], "ALEMBIC_OCCUPANT_SURVIVOR")
+	assert_eq(int(ch[1]["yield_preview"]["souls_x3"]),
 		s.souls_value * int(DB.balance.get_value("survivors.alembic_souls_mult", 1)))
-	assert_eq(_insert_actions(s.id).size(), 0, "nie jest juz kandydatem")
 
 
 func test_busy_chamber_and_collect() -> void:
 	DB.balance.override("survivors.alembic_weights.common",
 		{"souls_x3": 0, "quartz": 0, "garnet": 100, "onyx": 0, "opal": 0})
-	var s1 := _card()
-	GameAPI.decide({"id": "alembic_insert", "params": {"chamber": 0, "kind": "survivor", "id": s1.id}})
-	var s2 := _card()
-	assert_eq(_insert_actions(s2.id)[0]["why_disabled"], AlembicChambers.WHY_BUSY)
+	_put()
+	assert_eq(Run.survivors.can_alembic()["why"], SurvivorSystem.WHY_NO_CAULDRON)
 	GameAPI.advance(Run.survivors.alembic_ticks())
 	var ch: Array = Run.snapshot()["alembic"]["chambers"]
 	assert_eq(ch[0]["state"], "ready")
@@ -104,21 +82,8 @@ func test_busy_chamber_and_collect() -> void:
 	assert_eq(Run.snapshot()["alembic"]["chambers"][0]["state"], "empty")
 
 
-func test_candidates_threshold_and_card() -> void:
-	var s := _card(&"innocent")
-	var c: Array = Run.snapshot()["alembic"]["candidates"]
-	assert_eq(c.size(), 1)
-	assert_eq(c[0]["kind"], "survivor")
-	assert_eq(c[0]["where"], "card")
-	assert_eq(c[0]["rare_kind"], "innocent")
-	GameAPI.advance(s.decide_left_ticks)
-	c = Run.snapshot()["alembic"]["candidates"]
-	assert_eq(c[0]["where"], "threshold", "rzadki po czasie na Progu – dalej kandydat")
-
-
 func test_progress_and_eta() -> void:
-	var s := _card()
-	GameAPI.decide({"id": "alembic_insert", "params": {"chamber": 0, "kind": "survivor", "id": s.id}})
+	_put()
 	var total := Run.survivors.alembic_ticks()
 	GameAPI.advance(total / 2)
 	var ch: Dictionary = Run.snapshot()["alembic"]["chambers"][0]
@@ -128,14 +93,13 @@ func test_progress_and_eta() -> void:
 
 func test_save_roundtrip_chambers() -> void:
 	_open_all()
-	var s := _card()
-	GameAPI.decide({"id": "alembic_insert", "params": {"chamber": 1, "kind": "survivor", "id": s.id}})
+	var s := _put()
 	GameAPI.advance(10)
 	var before: Array = Run.snapshot()["alembic"]["chambers"]
 	var d := Save.run_to_dict()
 	assert_eq(Save.apply_run_dict(d), "")
 	var after: Array = Run.snapshot()["alembic"]["chambers"]
 	assert_eq(after.size(), 3)
-	assert_eq(after[1]["state"], "brewing")
-	assert_eq(int(after[1]["occupant"]["id"]), s.id)
-	assert_almost_eq(float(after[1]["eta_s"]), float(before[1]["eta_s"]), 0.001)
+	assert_eq(after[0]["state"], "brewing")
+	assert_eq(int(after[0]["occupant"]["id"]), s.id)
+	assert_almost_eq(float(after[0]["eta_s"]), float(before[0]["eta_s"]), 0.001)

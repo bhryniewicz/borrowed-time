@@ -167,12 +167,6 @@ static func mmss(s: float) -> String:
 	return "%d:%02d" % [t / 60, t % 60]
 
 
-## Lata zapisanego życia (Z16, druga linia CONTINUE) z nagłówka zapisu (`years` w Save.run_info, Q-273).
-## null = zapis sprzed Q-273 (bez pola) – linia bez Lat.
-static func save_years(info: Dictionary) -> Variant:
-	return float(info["years"]) if info.has("years") else null
-
-
 ## Blip demona przy pisaniu – wyrzucony 21.12.2026 (decyzja autora: pikselowe „pikanie” głosu demona niepotrzebne;
 ## pliki w assets/sfx/_nieuzywane/). Funkcja zostaje jako no-op, bo wołają ją dymki (intro, samouczek, pasek demona).
 static func blip(_text: String, _idx: int) -> void:

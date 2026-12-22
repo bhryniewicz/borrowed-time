@@ -490,10 +490,9 @@ func to_json() -> Array:
 				d["p_backfire"] = resolver.jar_backfire_p(d["p_survive"])
 				d["p_die"] = ResolveSystem.die_p(d["p_survive"], d["p_backfire"])
 		if def != null:
-			# M10 (F9): szanse Trofeum / Ocalonego / DOUBLE po statach – popup Maszyny nie liczy sam.
+			# M10 (F9): szanse Trofeum / DOUBLE po statach – popup Maszyny nie liczy sam.
 			d["trophy_chance"] = resolver.trophy_chance(m, def, def.family == &"trial") if def.family != &"penance" \
 				else 0.0
-			d["survivor_chance"] = resolver.survivor_chance(m, def) if def.family != &"verdict" else 0.0
 			d["double_chance"] = effects.stat(&"double_cycle_chance_pct")
 			d["slot_size"] = def.slot_size
 			d["rule"] = String(def.special_rule)

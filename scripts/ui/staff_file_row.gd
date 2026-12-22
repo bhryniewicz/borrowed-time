@@ -1,12 +1,13 @@
-# StaffFileRow – wiersz arkusza w AKTACH PRACOWNIKA: kratka, ikona, nazwa + skutek + uwaga, cena, pole pieczątki.
-# Pieczątka (`undevil_stamp`) ma własną kolumnę, więc nigdy nie zasłania nazwy ani ceny. Stan zawsze kształtem i słowem:
-#   kupiony     – pełna kratka, odcisk pieczątki, zapłacona cena,
-#   dostępny    – gruba pusta kratka, drukowana ramka ze słowem działu (`HIRE`, `PROCURE`, `APPROVE`…),
-#   za drogi    – cienka kratka, cena `alarm`, przerywane pole `n SHORT`,
-#   zablokowany – kratka w kreski, blady tekst, wyszarzone pole `FIRST: …` (kilka wymagań – lista pod opisem).
+# StaffFileRow – wiersz kartki w AKTACH PRACOWNIKA: ikona, nazwa + skutek + uwaga, cena, pole pieczątki. Wysokość
+# stała (linijki są nadrukowane na papierze). Pieczątka (`undevil_stamp`) ma własną kolumnę, więc nigdy nie zasłania
+# nazwy ani ceny. Stan zawsze kształtem i słowem:
+#   kupiony   – odcisk pieczątki, zapłacona cena,
+#   dostępny  – drukowana ramka ze słowem działu (`HIRE`, `PROCURE`, `APPROVE`…),
+#   za drogi  – cena `alarm`, przerywane pole `n SHORT`,
+#   utajniony – nazwa, opis i ikona zasłonięte (StaffFileVeil); widać cenę i warunek `FIRST: …`.
 # Klik (wciśnięcie LPM) = sygnał `picked`; kupuje ekran. Zmiana stanu na kupiony → uderzenie pieczątki, na
-# niekupiony (reset) → odcisk znika; „Ogranicz ruch” – od razu stan końcowy. Na czas uderzenia pieczątka jest
-# `top_level`, żeby okno przewijania jej nie przycinało. Wysokość wiersza wynika z opisu (`fit()`).
+# niekupiony (reset) → odcisk znika; odsłonięcie wpisu z kartki, której nie widać, czeka na jej otwarcie
+# (`play_fresh`). „Ogranicz ruch” – od razu stan końcowy.
 class_name StaffFileRow
 extends Control
 
@@ -15,9 +16,9 @@ signal picked(id: String)
 signal stamped
 
 const ICON := 64.0
-const TEXT_X := 120.0
-const MIN_H := 108.0
-const PAD_Y := 10.0
+const TEXT_X := 96.0
+const H := 113.0  # linijka kartki (116 px) bez kreski
+const NOTE_Y := 78.0  # uwaga pod zasłoniętym opisem
 const PRICE_W := 130.0
 const CELL := Vector2(204, 88)
 const STAMP_W := 186.0
@@ -25,12 +26,15 @@ const TILT_DEG := 4.0
 const SLAM_S := 0.14  # ROBOCZE
 const SLAM_SCALE := 2.4
 const LIFT_S := 0.22
+const REVEAL_WAIT_S := 0.45  # po uderzeniu pieczątki poprzednika
+const REVEAL_S := 0.6
+const FADE_S := 0.25
+const PRICE_INK := {&"poor": Pal.ALARM, &"carved": Pal.FLESH_DARK}
 
 var id := ""
 var state: StringName = &""
 var lit := false
 var _action := ""
-var _col: VBoxContainer
 var _text_w := 0.0
 var _home := Vector2.ZERO  # położenie odcisku w wierszu
 var _icon: TextureRect
@@ -39,6 +43,8 @@ var _desc: Label
 var _note: Label
 var _price: Label
 var _coin: TextureRect
+var _veil: StaffFileVeil
+var _fresh := false  # odsłonięty, gdy kartki nie było widać
 var _cell: Label
 var _stamp: TextureRect
 var _tw: Tween
@@ -47,7 +53,7 @@ var _tw: Tween
 func _init(perk: String, width: float, icon_id: StringName, action: String) -> void:
 	id = perk
 	name = "Row_" + perk
-	size = Vector2(width, MIN_H)
+	size = Vector2(width, H)
 	_action = action
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	mouse_entered.connect(func() -> void: hovered.emit(id))
@@ -56,20 +62,25 @@ func _init(perk: String, width: float, icon_id: StringName, action: String) -> v
 	_icon = UiAssets.boxed(icon_id, Vector2(ICON, ICON))
 	add_child(_icon)
 	_text_w = width - TEXT_X - PRICE_W - CELL.x - 32.0
-	_col = UiBits.vbox(4)
-	_col.alignment = BoxContainer.ALIGNMENT_CENTER
-	_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_col)
 	_name = StaffFileBits.silk("", 24, Pal.VOID)
 	_desc = StaffFileBits.body("", Pal.VOID, _text_w)
+	_desc.add_theme_constant_override(&"line_spacing", -3)  # trzy wiersze opisu + uwaga mieszczą się w linijce
 	_note = StaffFileBits.silk("", 16, Pal.SCAB)
 	StaffFileBits.wrap_to(_note, _text_w)
 	for l: Label in [_name, _desc, _note]:
-		_col.add_child(l)
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if l != _note:
+			add_child(l)
+	_veil = StaffFileVeil.new(perk, TEXT_X, _text_w)
+	_veil.size = size
+	_veil.draw.connect(_show_under)
+	_veil.visibility_changed.connect(_show_under)
+	add_child(_veil)
+	add_child(_note)
 	_price = StaffFileBits.silk("", 32, Pal.VOID)
 	_price.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	add_child(_price)
-	_coin = UiAssets.boxed(&"icon_scar", Vector2(40, 36))
+	_coin = UiAssets.boxed(&"icon_shares", Vector2(33, 33))
 	add_child(_coin)
 	_cell = StaffFileBits.silk("", 16, Pal.VOID)
 	_cell.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -85,42 +96,73 @@ func _init(perk: String, width: float, icon_id: StringName, action: String) -> v
 	add_child(_stamp)
 
 
-## Dopasowuje wysokość do tekstów i rozstawia pola; zwraca wysokość. Wołać w drzewie, po `apply()`.
-func fit() -> float:
+## Wysokość tekstów wiersza (test: mieszczą się w linijce).
+func text_height() -> float:
 	var h := 0.0
 	for l: Label in [_name, _desc, _note]:
 		if l.visible:
 			l.size = Vector2(_text_w, 0)
-			h += l.get_combined_minimum_size().y + (4.0 if h > 0.0 else 0.0)
-	size = Vector2(size.x, maxf(MIN_H, ceilf(h + PAD_Y * 2.0)))
-	_col.position = Vector2(TEXT_X, 0)
-	_col.size = Vector2(_text_w, size.y - 2)
-	_icon.position = Vector2(44, roundf((size.y - ICON) * 0.5))
+			h += l.get_combined_minimum_size().y
+	return h
+
+
+## Rozstawia pola; wołać w drzewie, po `apply()`. Zasłonięty wpis leży tak samo jak odsłonięty – tusz przykrywa
+## dokładnie jego napisy; gdy pod spodem stoi lista wymagań, opis zasłania jedna linia.
+func fit() -> void:
+	var listed := veiled() and _note.visible
+	var h := 0.0
+	for l: Label in [_name, _desc]:
+		l.size = Vector2(_text_w, 0)
+		h += l.get_combined_minimum_size().y
+	var y := roundf((H - (h if veiled() else text_height())) * 0.5)
+	if listed:
+		y = 10.0
+	for l: Label in [_name, _desc, _note]:
+		l.position = Vector2(TEXT_X, NOTE_Y if listed and l == _note else y)
+		y += l.get_combined_minimum_size().y if l.visible or l != _note else 0.0
+	_veil.lines = _text_lines(listed)
+	_veil.queue_redraw()
+	_icon.position = Vector2(8, roundf((H - ICON) * 0.5))
 	var cx := size.x - CELL.x - 16.0 - PRICE_W
 	_price.position = Vector2(cx, 0)
-	_price.size = Vector2(PRICE_W - 48, size.y - 2)
-	_coin.position = Vector2(cx + PRICE_W - 42, roundf(size.y * 0.5) - 19)
+	_price.size = Vector2(PRICE_W - 44, H)
+	_coin.position = Vector2(cx + PRICE_W - 36, roundf((H - 33) * 0.5))
 	_cell.position = cell_rect().position + Vector2(8, 0)
 	_cell.size = CELL - Vector2(16, 0)
 	_home = (cell_rect().get_center() - _stamp.size * 0.5).round()
-	if not _stamp.top_level:
-		_stamp.position = _home
-	return size.y
+	_stamp.position = _home
+
+
+## Prostokąty napisów wpisu (nazwa i linie opisu) dla zasłony.
+func _text_lines(short: bool) -> Array[Rect2]:
+	var out: Array[Rect2] = [Rect2(_name.position + Vector2(0, 2), Vector2(_text_width(_name.text, 24), 26))]
+	var p := TextParagraph.new()
+	p.width = _text_w
+	p.add_string(_desc.text, _desc.get_theme_font(&"font"), _desc.get_theme_font_size(&"font_size"))
+	var n := 1 if short else p.get_line_count()
+	var step := _desc.get_combined_minimum_size().y / maxf(1.0, p.get_line_count())
+	for i in n:
+		out.append(Rect2(_desc.position + Vector2(0, step * i + 2.0), Vector2(p.get_line_width(i), step - 2.0)))
+	return out
+
+
+func veiled() -> bool:
+	return state == &"locked"
 
 
 ## Pole pieczątki w układzie wiersza.
 func cell_rect() -> Rect2:
-	return Rect2(Vector2(size.x - CELL.x, roundf((size.y - 2 - CELL.y) * 0.5)), CELL)
+	return Rect2(Vector2(size.x - CELL.x, roundf((H - CELL.y) * 0.5)), CELL)
 
 
-## Dane wiersza: węzeł snapshotu, brakujące wymagania (nazwy; `any` > 0 – wystarczy tyle z nich), brakująca kwota,
-## powód blokady spoza drzewa (np. życie w toku), opcja kupionego perka.
-func apply(n: Dictionary, need: Dictionary, missing: int, why: String, option: String, animate: bool) -> void:
+## Dane wiersza: węzeł snapshotu, brakujące wymagania, brakująca kwota, powód blokady spoza drzewa (np. życie
+## w toku), opcja kupionego perka, `seen` – czy kartka z wierszem jest otwarta.
+func apply(n: Dictionary, need: Dictionary, missing: int, why: String, option: String, animate: bool,
+		seen := true) -> void:
 	var was := state
 	state = StringName(str(n.get("state", "locked")))
 	var own := state == &"carved"
 	var off := state == &"locked"
-	var ink: Color = Pal.FLESH_DARK if off else Pal.VOID
 	var many := off and int(need.get("count", 0)) > 1
 	_name.text = StaffFileBits.title(n)
 	_desc.text = StaffFileBits.effect(n)
@@ -129,17 +171,14 @@ func apply(n: Dictionary, need: Dictionary, missing: int, why: String, option: S
 		notes.append(option)
 	if many:
 		notes.append(str(need["text"]))
-	if bool(n.get("waiting", false)):
+	if bool(n.get("waiting", false)) and not off:
 		notes.append(tr("UI_NOT_YET_IN_GAME"))
 	_note.text = "\n".join(notes)
 	_note.visible = not notes.is_empty()
-	_note.add_theme_color_override(&"font_color", ink if off else Pal.SCAB)
-	for l: Label in [_name, _desc]:
-		l.add_theme_color_override(&"font_color", ink)
+	_sync_veil(was, off, animate, seen)
 	_price.text = str(int(n.get("paid", 0)) if own else int(n.get("price", 0)))
-	_price.add_theme_color_override(&"font_color", Pal.ALARM if state == &"poor" else (Pal.FLESH_DARK if own else ink))
-	_coin.modulate.a = 0.5 if off or own else 1.0
-	_icon.modulate.a = 0.5 if off else 1.0
+	_price.add_theme_color_override(&"font_color", PRICE_INK.get(state, Pal.VOID))
+	_coin.modulate.a = 0.5 if own else 1.0
 	_cell.visible = not own
 	var px := 16
 	match state:
@@ -167,6 +206,47 @@ func _text_width(text: String, px: int) -> float:
 func _paint_cell() -> void:
 	_cell.add_theme_color_override(&"font_color",
 		(Pal.SCAB if lit else Pal.VOID) if state == &"open" else Pal.FLESH_DARK)
+
+
+## Zasłona: utajniony wpis zakryty; po odblokowaniu odsłania się od razu albo przy pierwszym otwarciu kartki.
+func _sync_veil(was: StringName, off: bool, animate: bool, seen: bool) -> void:
+	for c: CanvasItem in [_icon, _name, _desc]:
+		c.visible = not off
+	if off:
+		_fresh = false
+		_veil.cover()
+	elif was == &"locked" and animate and not Settings.reduce_motion:
+		_fresh = not seen
+		if seen:
+			_veil.open(REVEAL_WAIT_S, REVEAL_S)
+	elif not _fresh and not _veil.moving():
+		_veil.clear()
+	_show_under()
+
+
+## Napisy pod zasłoną pojawiają się dopiero, gdy zaczyna schodzić.
+func _show_under() -> void:
+	for l: Label in [_name, _desc]:
+		l.self_modulate.a = 0.0 if _veil.visible and _veil.gone <= 0.0 else 1.0
+	_icon.self_modulate.a = _name.self_modulate.a
+
+
+## Kartka się otworzyła – ściera zasłonę z wpisu odblokowanego w międzyczasie.
+func play_fresh(delay: float) -> void:
+	if _fresh:
+		_fresh = false
+		if Settings.reduce_motion:
+			_veil.clear()
+		else:
+			_veil.open(delay, REVEAL_S)
+
+
+## Nowy utajniony wpis dopisuje się na kartce.
+func fade_in() -> void:
+	modulate.a = 0.0
+	var tw := create_tween()
+	tw.tween_interval(REVEAL_WAIT_S + REVEAL_S)
+	tw.tween_property(self, "modulate:a", 1.0, FADE_S)
 
 
 ## Wejście na ekran: gotowy odcisk przybity po `delay` s, bez drgnięcia ekranu.
@@ -200,7 +280,9 @@ func _slam(animate: bool, delay := 0.0, report := true) -> void:
 	_tw = create_tween()
 	if delay > 0.0:
 		_tw.tween_interval(delay)
-	_tw.tween_callback(_float_stamp)
+	_tw.tween_callback(func() -> void:
+		z_index = 5  # spadająca pieczątka nad sąsiednimi wierszami
+		_stamp.scale = Vector2.ONE * SLAM_SCALE)
 	_tw.tween_property(_stamp, "scale", Vector2.ONE, SLAM_S).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	_tw.parallel().tween_property(_stamp, "modulate:a", 1.0, SLAM_S * 0.6)
 	_tw.tween_callback(func() -> void:
@@ -209,18 +291,8 @@ func _slam(animate: bool, delay := 0.0, report := true) -> void:
 			stamped.emit())
 
 
-## Spadająca pieczątka nad całym arkuszem (poza oknem przewijania).
-func _float_stamp() -> void:
-	_stamp.top_level = true
-	_stamp.z_index = 5
-	_stamp.position = global_position + _home
-	_stamp.scale = Vector2.ONE * SLAM_SCALE
-
-
 func _land() -> void:
-	_stamp.top_level = false
-	_stamp.z_index = 0
-	_stamp.position = _home
+	z_index = 0
 
 
 func _lift(animate: bool) -> void:
@@ -242,25 +314,23 @@ func _kill() -> void:
 
 
 func _draw() -> void:
-	var h := size.y - 2.0
 	if lit:
-		draw_rect(Rect2(0, 0, size.x, h), Pal.BONE_SHADE)
-		draw_rect(Rect2(-12, 0, 6, h), Pal.SCAB)
-	var box := Rect2(8, roundf(h * 0.5) - 12, 24, 24)
+		draw_rect(Rect2(0, 0, size.x, H), Pal.BONE_SHADE)
+		draw_rect(Rect2(-8, 0, 6, H), Pal.SCAB)
+	if StaffFileVeil.style == StaffFileVeil.LADDER:  # wspólna szyna szczebli
+		for x: float in [18.0, 58.0]:
+			draw_rect(Rect2(x, -3, 4, H + 6), Pal.FLESH)
+		draw_rect(Rect2(8, H - 6, 64, 6), Pal.SCAB if state == &"carved" else Pal.FLESH)
 	var cell := cell_rect()
 	match state:
 		&"carved":
-			draw_rect(box, Pal.VOID)
+			pass
 		&"locked":
-			_hatch(box, 8)
 			_dashes(cell.grow(-1), Pal.FLESH)
 		&"poor":
-			draw_rect(box.grow(-1), Pal.VOID, false, 2.0)
 			_dashes(cell.grow(-1), Pal.FLESH_DARK)
 		_:
-			draw_rect(box.grow(-2), Pal.VOID, false, 4.0)
 			_form_field(cell)
-	draw_dashed_line(Vector2(TEXT_X, h), Vector2(size.x, h), Pal.FLESH, 2.0, 4.0)
 
 
 ## Pole do podstemplowania jak na druku: tuszowa linia, w środku przerywana, w rogach znaczniki.
@@ -277,14 +347,3 @@ func _dashes(r: Rect2, col: Color) -> void:
 	var c := [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]
 	for k in 4:
 		draw_dashed_line(c[k], c[(k + 1) % 4], col, 2.0, 8.0)
-
-
-## Pole przekreślone ukośnymi kreskami co `step` px (zablokowane).
-func _hatch(r: Rect2, step: int) -> void:
-	draw_rect(r.grow(-1), Pal.FLESH, false, 2.0)
-	var d := float(step)
-	while d < r.size.x + r.size.y:
-		var a := Vector2(minf(d, r.size.x), maxf(0.0, d - r.size.x))
-		var b := Vector2(maxf(0.0, d - r.size.y), minf(d, r.size.y))
-		draw_line(r.position + a, r.position + b, Pal.FLESH, 2.0)
-		d += step

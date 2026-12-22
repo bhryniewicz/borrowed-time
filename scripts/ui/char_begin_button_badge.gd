@@ -1,4 +1,4 @@
-# Przycisk startu, wariant 2: identyfikator pracownika Undevil Inc. na klipsie – w okienku „zdjęcia” glif wybranej
+# Przycisk startu, wariant 4: identyfikator pracownika Undevil Inc. na klipsie – w okienku „zdjęcia” glif wybranej
 # postaci, czerwony pasek firmy, napis i kod kreskowy. Najechanie – jaśniejsza oprawa i pasek, uniesienie 4 px;
 # wciśnięcie – 4 px w dół; zablokowany – szary, bez glifu.
 class_name CharBeginButtonBadge

@@ -1,6 +1,6 @@
 # Ekran startowy (Z16, D211; plan przeglądu §2, spec docs/grafika/ekrany/menu.md §3). Na ekranie tylko tytuł
 # i przyciski-tabliczki (PlaqueButton, Z15) na środku, jeden pod drugim:
-#   CONTINUE (`continue_run`; tylko gdy jest zapis – dwie linie: CONTINUE + `LIFE 7 · Watchmaker · 12:40 · 34 YEARS`
+#   CONTINUE (`continue_run`; tylko gdy jest zapis – dwie linie: CONTINUE + `LIFE 7 · Watchmaker · 12:40`
 #            z nagłówka zapisu w `preview` akcji, bez portretu i bez słowa „sand”),
 #   NEW LIFE (`next_life`; bez zapisu pierwszy i wyróżniony; przy zapisie – okno ABANDON; dalej zawsze wybór postaci
 #            i teczki Kręgów – 21.12.2026, okno wyboru Kręgu usunięte),
@@ -198,7 +198,7 @@ func _rebuild() -> void:
 
 
 ## Druga linia CONTINUE z nagłówka zapisu (Save.run_info przez `preview` akcji `continue_run`):
-## `LIFE 7 · Watchmaker · 12:40 · 34 YEARS` – życie, postać, czas (m:ss, bez słowa „sand”), Lata. UI tylko formatuje.
+## `LIFE 7 · Watchmaker · 12:40` – życie, postać, czas (m:ss, bez słowa „sand”). UI tylko formatuje.
 static func save_line(info: Dictionary) -> String:
 	if info.is_empty():
 		return ""
@@ -207,9 +207,6 @@ static func save_line(info: Dictionary) -> String:
 	if cd != null:
 		parts.append(TranslationServer.translate(cd.name_key))
 	parts.append(MenuBits.mmss(float(info.get("sand_s", 0.0))))
-	var years: Variant = MenuBits.save_years(info)
-	if years != null:
-		parts.append(TranslationServer.translate("UI_MENU_SAVE_YEARS_FMT").format({"n": int(floorf(float(years)))}))
 	return " · ".join(parts)
 
 

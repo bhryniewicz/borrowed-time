@@ -26,7 +26,6 @@ tags = Array[StringName]([&"series"])
 series_size = 3
 trial_base_survive = 50
 trophy_chance = 60
-survivor_chance = 60
 loot_mult = 1.0
 special_rule = &"coil_fixed"
 art_id = &"machine_tesla_coil"

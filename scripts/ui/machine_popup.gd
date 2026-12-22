@@ -343,12 +343,11 @@ func place_near(machine_rect: Rect2, bounds: Rect2) -> void:
 	position = Vector2(roundf(x), roundf(y))
 
 
-## M10: `TROPHY 5% · SURVIVOR 12% · ×2 3%` – `trophy_chance`, `survivor_chance`, `double_chance` (0–1) ze snapshotu
-## Maszyny / preview `place_victim`; zero pomijane (np. Pokuta bez Trofeum, Wyrok bez Ocalenia, brak DOUBLE).
+## M10: `TROPHY 5% · ×2 3%` – `trophy_chance`, `double_chance` (0–1) ze snapshotu
+## Maszyny / preview `place_victim`; zero pomijane (np. Pokuta bez Trofeum, brak DOUBLE).
 static func chances_text(m: Dictionary) -> String:
 	var parts: Array[String] = []
-	for pair: Array in [["trophy_chance", "UI_CHANCE_TROPHY_FMT"], ["survivor_chance", "UI_CHANCE_SURVIVOR_FMT"],
-			["double_chance", "UI_CHANCE_DOUBLE_FMT"]]:
+	for pair: Array in [["trophy_chance", "UI_CHANCE_TROPHY_FMT"], ["double_chance", "UI_CHANCE_DOUBLE_FMT"]]:
 		var v := float(m.get(pair[0], 0.0))
 		if v > 0.0:
 			parts.append(TranslationServer.translate(pair[1]).format({"p": TextFmt.fmt(v * 100.0, "num")}))

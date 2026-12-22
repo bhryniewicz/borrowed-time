@@ -13,6 +13,7 @@ var rec: RefCounted = null
 func before_each() -> void:
 	EventBus.disable_log()
 	GameAPI.end_life(&"test")
+	Flow.reset_between()
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true
 	GameAPI.forced_circle = 0
@@ -184,8 +185,7 @@ func test_shackle_pause_resumes_alembic() -> void:
 	DB.balance.override("levels.shackle_wave_pcts", [0.143])  # jeden etap
 	_begin(1, 1)
 	Run.tutorial.skip_all()
-	var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"plain"))
-	Run.survivors.decide(s.id, SurvivorSystem.CHOICE_ALEMBIC)
+	Run.survivors.brew(Run.survivors.spawn(10))
 	Run.chute.waves = LevelSystem.shackle_waves(1, 1)[0]
 	Run.years_sys.on_wave()
 	assert_true(Hourglass.is_paused())
@@ -198,25 +198,19 @@ func test_shackle_pause_resumes_alembic() -> void:
 	assert_true(Run.survivors.cauldrons[0].ready, "uwarzone po wyborze Kajdan")
 
 
-func test_years_off() -> void:
-	_begin(1, 1)
-	assert_false(YearsSystem.enabled())
-	Run.years_sys.add_years(500.0, &"test")
-	assert_eq(Run.years, 0.0)
-	assert_false(Run.years_sys.won)
-	assert_eq(Run.years_sys.overlay(), &"", "bez Sceny Demona")
-
-
+## Oferta pomija tylko tresc bez dzialania (stat martwy); przerobione karty i wezly z powrotem w grze.
 func test_dead_content_not_offered() -> void:
 	_begin(1, 1)
-	for id: StringName in [&"warm_choir", &"decade_returned", &"lost_year"]:
-		var c := EnvelopeSystem.card_def(id)
-		assert_not_null(c, String(id))
-		if c != null:
-			assert_false(Run.envelopes.allowed(c), String(id))
-	assert_true(EffectSystem.is_dead_stat(&"choir_slots_add"))
+	for id: StringName in [&"warm_choir", &"decade_returned", &"lost_year", &"year_reclaimed", &"long_night",
+			&"snuffed_candle", &"candour", &"gentle_hands"]:
+		assert_true(Run.envelopes.allowed(EnvelopeSystem.card_def(id)), String(id))
+	for id: StringName in [&"cold_choir", &"rusted_gears", &"short_fuse"]:
+		assert_true(Run.years_sys.wearable().has(YearsSystem.shackle(id)), String(id))
+	for id: StringName in [&"floor_ch_1", &"floor_ch_2", &"hook_sz_2", &"hook_dr_3", &"spring_so_3",
+			&"floor_ch_3", &"spring_so_1", &"spring_so_2", &"spring_so_4"]:
+		assert_false(UpgradeTreeSystem.is_planned(UpgradeTreeSystem.def_of(id)), String(id))
+	assert_true(EffectSystem.is_dead_stat(&"survivor_chance_add"))
 	assert_false(EffectSystem.is_dead_stat(&"start_sand"))
-	assert_true(UpgradeTreeSystem.is_planned(UpgradeTreeSystem.def_of(&"floor_ch_1")), "wezel Choru niekupowalny")
 
 
 func test_best_wave_then_time() -> void:
@@ -228,6 +222,34 @@ func test_best_wave_then_time() -> void:
 	Run.chute.waves = 9
 	GameAPI.end_life(&"test")
 	assert_eq(int(Meta.level_best["1:1"]["wave"]), 12, "gorszy wynik nie nadpisuje")
+
+
+func _close_at(ticks: int) -> Dictionary:
+	_begin(1, 1)
+	Run.life_time_ticks = ticks
+	GameAPI.end_life(LevelSystem.REASON_CLOSED)
+	return GameAPI.last_summary
+
+
+func _best_time() -> float:
+	return float(GameAPI.snapshot()["levels"]["circles"][0]["levels"][0]["best_time_s"])
+
+
+func test_best_time_only_on_close_shorter_wins() -> void:
+	_begin(1, 1)
+	Run.life_time_ticks = 100
+	GameAPI.end_life(&"test")
+	assert_false(bool(GameAPI.last_summary["new_best_time"]), "przegrana nie daje czasu")
+	assert_eq(_best_time(), 0.0)
+	assert_true(bool(_close_at(8000)["new_best_time"]))
+	assert_false(bool(_close_at(9000)["new_best_time"]), "dluzej – bez rekordu")
+	assert_almost_eq(_best_time(), DB.balance.ticks_to_s(8000), 0.001)
+	var s := _close_at(6000)
+	assert_true(bool(s["new_best_time"]))
+	assert_almost_eq(float(s["time_s"]), DB.balance.ticks_to_s(6000), 0.001)
+	assert_almost_eq(_best_time(), float(s["time_s"]), 0.001)
+	Meta.load_from_dict(JSON.parse_string(JSON.stringify(Meta.to_dict())))
+	assert_almost_eq(_best_time(), float(s["time_s"]), 0.001, "zapis i odczyt")
 
 
 func test_snapshot_shape() -> void:

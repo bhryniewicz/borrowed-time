@@ -41,8 +41,7 @@ func _sand_cage() -> MachineSystem.MachineInst:
 
 
 func _recruit(cls: String) -> HelperSystem.HelperInst:
-	var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"plain"))
-	GameAPI.decide({"id": "survivor_recruit", "params": {"survivor": s.id, "class": cls}})
+	Run.helpers.recruit(Run.survivors.spawn(10), StringName(cls))
 	return Run.helpers.list.back()
 
 
@@ -61,22 +60,7 @@ func test_hand_blocks_only_new() -> void:
 	Run.effects.add_mod(&"helper_slots_start", &"add", -1, &"sacrifice:hand")
 	GameAPI.advance(10)
 	assert_eq(Run.helpers.list.size(), 2, "Dlon: nikt nie znika")
-	assert_eq(Run.helpers.can_recruit()["why"], HelperSystem.WHY_HELPERS_FULL)
-
-
-func test_recruit_cost_15s_times_mult() -> void:
-	assert_almost_eq(Run.helpers.recruit_cost_s(), float(_b("helpers.recruit_cost_s")), 0.001)
-	Run.effects.add_mod(&"recruit_cost_mult", &"mult", 0.8, &"perk:quick_recruit")
-	assert_almost_eq(Run.helpers.recruit_cost_s(), 12.0, 0.001, "Quick Recruit 0:12")
-	Run.effects.add_mod(&"recruit_cost_mult", &"mult", 0.0, &"choir:priest")
-	assert_eq(Run.helpers.recruit_cost_s(), 0.0, "Kaplan – FREE (D89)")
-	Run.sand_ticks = 0
-	assert_true(bool(Run.helpers.can_recruit()["ok"]), "0 piasku przy darmowej rekrutacji")
-
-
-func test_recruit_no_sand() -> void:
-	Run.sand_ticks = DB.balance.s_to_ticks(10.0)
-	assert_eq(Run.helpers.can_recruit()["why"], HelperSystem.WHY_NO_SAND)
+	assert_false(Run.helpers.can_add())
 
 
 func test_auto_assign_single_matching() -> void:
@@ -102,13 +86,6 @@ func test_one_helper_per_machine() -> void:
 	var e2 := _recruit("executioner")
 	assert_eq(e2.machine, Run.machines.instances[0].id, "jedyna wolna pasujaca")
 	assert_eq(Run.helpers.can_assign(e2, cage.id)["why"], HelperSystem.WHY_MACHINE_TAKEN)
-
-
-func test_recruit_with_machine_param() -> void:
-	var cage := _sand_cage()
-	var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"plain"))
-	GameAPI.decide({"id": "survivor_recruit", "params": {"survivor": s.id, "class": "executioner", "machine": cage.id}})
-	assert_eq(Run.helpers.list[0].machine, cage.id, "wskazana Maszyna")
 
 
 func test_upkeep_blood_5_per_30s() -> void:
@@ -234,7 +211,6 @@ func test_flock_starts_with_helper() -> void:
 	assert_eq(h.def_id, &"confessor", "Maszyna startowa Proba → Spowiednik (ROBOCZE)")
 	assert_eq(h.machine, Run.machines.instances[0].id)
 	assert_eq(h.origin, HelperSystem.ORIGIN_PERK)
-	assert_almost_eq(Run.effects.stat(&"survivor_chance_mult"), 1.5, 0.001, "Ocalony ×1,5")
 	GameAPI.end_life(&"test")
 	Meta.perk_choices["pact_of_the_flock"] = "executioner"
 	GameAPI.start_life({"seed": 64})
@@ -254,39 +230,6 @@ func test_actions_disabled_not_available() -> void:
 	assert_eq(r["reason"], "not_available")
 	var r2 := GameAPI.decide({"id": "survivor_choir", "params": {"survivor": 999}})
 	assert_eq(r2["reason"], "not_available")
-
-
-## D240 (perki specjalne): Quick Recruit = FIRST HIRE FREE – stat hire_free_first +N z danych perka. Pierwsza
-## rekrutacja w zyciu za 0:00 (koszt w akcji = koszt w kodzie, F9), kolejna – pelna cena helpers.recruit_cost_s.
-func test_quick_recruit_perk_cost_from_data() -> void:
-	GameAPI.end_life(&"test")
-	Meta.perks_owned.assign([&"quick_recruit"])
-	GameAPI.start_life({"seed": 64})
-	var perk: PerkDef = DB.perk(&"quick_recruit")
-	var n := 0
-	for e: Dictionary in perk.effects:
-		if String(e.get("stat", "")) == "hire_free_first":
-			n += int(e["value"])
-	assert_gt(n, 0, "perk daje darmowe najmy")
-	assert_eq(Run.helpers.free_hires_left(), n)
-	assert_almost_eq(Run.helpers.recruit_cost_s(), 0.0, 0.001, "pierwsza rekrutacja za 0")
-	var full := float(_b("helpers.recruit_cost_s")) * Run.effects.stat(&"recruit_cost_mult")
-	for k in n:
-		var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"plain"))
-		var act := GameAPI.available_actions().filter(func(a: Dictionary) -> bool:
-			return a["id"] == &"survivor_recruit" and int(a["params"]["survivor"]) == s.id)
-		assert_false(act.is_empty())
-		assert_almost_eq(float(act[0]["cost"].get("sand_s", -1.0)), 0.0, 0.001, "koszt w akcji = koszt w kodzie (F9)")
-		var sand := Run.sand_ticks
-		assert_true(bool(GameAPI.decide({"id": "survivor_recruit", "params": act[0]["params"]})["ok"]))
-		assert_eq(Run.sand_ticks, sand, "darmowa rekrutacja nie zabiera piasku")
-	assert_almost_eq(Run.helpers.recruit_cost_s(), full, 0.001, "po darmowych – pelna cena z danych")
-	var s2 := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"plain"))
-	var act2 := GameAPI.available_actions().filter(func(a: Dictionary) -> bool:
-		return a["id"] == &"survivor_recruit" and int(a["params"]["survivor"]) == s2.id)
-	if not act2.is_empty():
-		assert_almost_eq(float(act2[0]["cost"].get("sand_s", -1.0)), full, 0.001, "pelna cena w akcji")
-	assert_eq(Run.helpers.free_hires_left(), 0)
 
 
 ## D240: Third Hand – start_with_helper z jawna klasa confessor (nie choice) → Spowiednik na start zycia,

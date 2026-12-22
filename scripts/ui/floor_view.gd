@@ -5,8 +5,7 @@
 # Pozycje miejsc: snapshot `floor.cells[i].x/y` (lewy górny róg komórki, balance `floor.*`), Maszyna stoi środkiem
 # dolnej krawędzi w środku dolnej krawędzi swoich komórek. D270: zabójstwo bez plam i rozbryzgu (ikona `icon_kill`
 # w dymku łupu MachineView). Dane wyłącznie ze snapshotu i zdarzeń.
-# M6: pomocnicy (HelperView 32×48 ×2 przy lewej krawędzi płyty swojej Maszyny, warstwa `Helpers`) i karty Ocalonych
-# (SurvivorCard – świstek nad płytą, w `card_layer` nad ścianą; klik → druki losu SurvivorPick); odczyt przez
+# M6: pomocnicy (HelperView 32×48 ×2 przy lewej krawędzi płyty swojej Maszyny, warstwa `Helpers`); odczyt przez
 # SurvivorBits co 1/4 s.
 class_name FloorView
 extends Control
@@ -20,8 +19,6 @@ const HINT_MAX_LIFT := 240  # bezpiecznik pętli rozsuwania
 const MACHINE := preload("res://scenes/ui/components/machine_view.tscn")
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
 const HELPER := preload("res://scenes/ui/components/helper_view.tscn")
-const CARD := preload("res://scenes/ui/components/survivor_card.tscn")
-const CARD_GAP := 40  # karta: dolna krawędź 40 px nad płytą Maszyny (nad paskiem cyklu), środkiem nad Maszyną
 const M6_EVERY_S := 0.25
 ## Pomocnik przy lewej krawędzi płyty Maszyny: prawa krawędź kontrolki na x płyty + HELPER_DX
 ## (autor 19–20.11: Maszyny ≈157 px – pomocnik dalej od bryły).
@@ -44,13 +41,10 @@ var _views: Dictionary = {}  # machine id → MachineView
 var _plinths: Dictionary = {}  # machine id → podest bryły 2/4 Gniazd (M5)
 var _cell: Vector2 = Vector2.ZERO
 var _walks: Array[Damned] = []  # ofiary w drodze do Maszyny (same znikają po tweenie)
-## M6: warstwa kart Ocalonych (nad ścianą; ustawia Piwnica), pomocnicy na posadzce
-var card_layer: Control = null
+## M6: pomocnicy na posadzce
 var _helpers: Control
 var _helper_views: Dictionary = {}  # helper id → HelperView
-var _cards: Dictionary = {}  # survivor id → SurvivorCard
 var _m6_t := 0.0
-var _pick: SurvivorPick = null  # druki losu Ocalonego (nakładka, tworzona przy pierwszym kliku karty)
 
 
 func _ready() -> void:
@@ -81,9 +75,6 @@ func _reset() -> void:
 			w.queue_free()
 	for layer in [_decals, _plinth_layer, _machines, _helpers, _fx]:
 		UiBits.clear(layer)
-	for c: Node in _cards.values():
-		c.queue_free()
-	_cards.clear()
 	_helper_views.clear()
 	_views.clear()
 	_plinths.clear()
@@ -126,7 +117,7 @@ func sync(floor_d: Dictionary, machines: Array, delta: float) -> void:
 		sync_m6()
 
 
-## M6: pomocnicy przy Maszynach i karty Ocalonych (snapshot `run.helpers.list`, `run.survivors` – SurvivorBits).
+## M6: pomocnicy przy Maszynach (snapshot `run.helpers.list` – SurvivorBits).
 func sync_m6() -> void:
 	var seen := {}
 	for h: Dictionary in SurvivorBits.helper_list():
@@ -149,36 +140,6 @@ func sync_m6() -> void:
 		if not seen.has(id):
 			(_helper_views[id] as Node).queue_free()
 			_helper_views.erase(id)
-	var list := SurvivorBits.survivors()
-	var cseen := {}
-	var layer := card_layer if card_layer != null else _fx
-	for s: Dictionary in list:
-		var sid := int(s.get("id", -1))
-		var v := view(int(s.get("machine", -1)))
-		if v == null:
-			continue
-		cseen[sid] = true
-		var c: SurvivorCard = _cards.get(sid, null)
-		if c == null:
-			c = CARD.instantiate() as SurvivorCard
-			layer.add_child(c)
-			c.open_requested.connect(open_pick)
-			_cards[sid] = c
-		c.sync(s)
-		var p := v.position + Vector2((MachineView.SIZE.x - c.size.x) * 0.5, -CARD_GAP - c.size.y)
-		var right := FLOOR_POS.x + RoomBits.FIELD.x - c.size.x
-		c.position = Vector2(roundf(clampf(p.x, FLOOR_POS.x, right)), roundf(maxf(p.y, FLOOR_POS.y)))
-	for id: int in _cards.keys():
-		if not cseen.has(id):
-			(_cards[id] as Node).queue_free()
-			_cards.erase(id)
-
-
-## Druki losu Ocalonego z karty (klik świstka przy Maszynie).
-func open_pick(survivor_id: int) -> void:
-	if _pick == null:
-		_pick = SurvivorPick.attach(self)
-	_pick.open(survivor_id)
 
 
 func helper_view(helper_id: int) -> HelperView:
@@ -329,4 +290,3 @@ func bg_rect() -> Rect2:
 ## Lewy górny róg tła v4 w układzie świata (cellar.gd dopasowuje skalę świata do pola gry).
 static func bg_origin() -> Vector2:
 	return (FLOOR_POS - V4_OFF * UiAssets.display_scale(&"cellar_floor_v4")).round()
-

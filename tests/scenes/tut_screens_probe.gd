@@ -1,7 +1,7 @@
 # Zrzuty kontrolne samouczka modalnego (Grafik, D250): prawdziwa gra (main.tscn), krok samouczka podany wprost
 # oknu (TutorialModal.show_step – ten sam słownik co `EventBus.tutorial_step`). Stany: `tl` (cel w lewym górnym –
-# Zsyp), `br` (cel w prawym dolnym – karta PERK TREE), `none` (bez celu – okno na środku), `years` (plakietka Lat
-# `n/Próg`), `last` (ostatni krok – ROZUMIEM), `scar` (korzeń Drzewa Blizn).
+# Zsyp), `br` (cel w prawym dolnym – karta PERK TREE), `none` (bez celu – okno na środku), `last` (ostatni krok –
+# ROZUMIEM), `scar` (korzeń Drzewa Blizn).
 # `--dump-hints` (z01_capture) wypisuje widoczne cele `hint_*`. `intro<n>` (Mechanik, D250 fala 2) – prawdziwy krok n
 # wpisu INTRO z data/tutorial.json (tekst i args z danych).
 # Użycie: godot --path . --resolution 1920x1080 res://tests/scenes/z01_capture.tscn -- --probe=tut --state=tl
@@ -16,8 +16,6 @@ const STEPS := {
 		"text": "Drzewko Maszyny. Tu wydajesz Złom na zębatki – każda zmienia, jak pracują twoje Maszyny."},
 	"none": {"hint_target": "", "index": 1, "count": 5,
 		"text": "Witaj w mojej piwnicy. Masz piasek, masz Maszyny i masz mnie. Słuchaj uważnie – powtarzać nie będę."},
-	"years": {"hint_target": "years", "index": 3, "count": 5,
-		"text": "Lata. Zbierasz je z każdym życiem. Gdy dojdziesz do Progu, założę ci Kajdany."},
 	"last": {"hint_target": "hourglass", "index": 4, "count": 5,
 		"text": "Klepsydra. Gdy piasek się skończy – kończysz się ty. Rozumiesz?"},
 	"scar": {"hint_target": "perk_root", "index": 0, "count": 2,
@@ -48,8 +46,6 @@ func _setup() -> void:
 		for i in 6:
 			await get_tree().process_frame
 		GameAPI.decide({"id": &"open_scar_tree", "params": {}})
-	if _state == "years":  # najszerszy przypadek plakietki `lata/Próg`
-		Run.years = 100.0
 	for i in 8:
 		await get_tree().process_frame
 	var s: Dictionary = STEPS.get(_state, STEPS["tl"])

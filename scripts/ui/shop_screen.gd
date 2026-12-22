@@ -6,15 +6,16 @@
 # UKŁAD (px pola 1401×1080, bez górnego paska):
 # - tło `shop_bg` (ilustracja: sprzedawca w kapturze za ladą, świece, półki) na całe pole;
 # - sztandar nazwy ekranu `ScreenBanner` „SKLEP” w lewym górnym rogu;
-# - JEDEN stały rząd 7 kamiennych ramek `shop_slot_frame` (geometria okna / plakietki / odstępu w shop-slot-frame.json)
-#   na osi lady – towary Lady z `WARES` (autor: „nic innego nie będziemy dodawać”; reszta `data/counter_items.json`
-#   nie jest wystawiona). Bez zakładek, bez stronicowania, bez schematów (schematy – tylko z bonusu automatu).
+# - JEDEN rząd kamiennych ramek `shop_slot_frame` (geometria okna / plakietki / odstępu w shop-slot-frame.json) na osi
+#   lady – półka z `Run.snapshot().counter.items` (`counter.shelf_size` towarów losowanych z puli
+#   `data/counter_items.json`; reset i odnowienie losują nowe – autor 22.12.2026). Bez zakładek, bez
+#   stronicowania, bez schematów (schematy – tylko z bonusu automatu).
 #   W oknie ikona towaru, na plakietce cena ikoną waluty i liczbą (F9; brak środków – liczba `alarm`); zablokowany /
 #   wyprzedany / limit – ikona przygaszona (`DIM`) i kłódka przy cenie;
 # - najechanie: aureola `shop_slot_halo` ZA ramką (przygaszona, wersja c) + lekko rozjaśniona ramka, u dołu rozwija się
 #   od środka papirus `shop_parchment` z nazwą (· powód blokady) i opisem – bez ceny (cena stale na ramce).
 # - prawy górny róg pola: jedna tabliczka resetu sklepu (akcja `counter_reset`) – cena ikoną i liczbą, pod spodem
-#   powód blokady (`why_disabled`, np. pełna półka).
+#   powód blokady (`why_disabled`). Reset podmienia półkę: stare ramki opadają, nowe wsuwają się po kolei (SWAP_*).
 # Klik w ramkę = kupno (`GameAPI.decide({"id": "buy_counter", "params": {"item": …}})`); udany zakup – krótki rozbłysk
 # aureoli. UI tylko czyta (`GameAPI.available_actions()`, `Run.snapshot()`), nic nie liczy. Piasek płynie (D237).
 # „Ogranicz ruch” – bez przejść.
@@ -25,8 +26,6 @@ extends Control
 
 signal close_requested
 
-## Wystawione towary Lady – stała lista, w tej kolejności (pierwsza strona zatwierdzonej sondy, 21.12.2026).
-const WARES: Array[String] = ["discount", "crowd", "quartz", "floor_slot", "bloodletting", "hour_vial", "credit_hour"]
 const GEO_PATH := "res://assets/sprites/v3/shop/shop-slot-frame.json"
 const TIP_META := "res://assets/ui/shop/shop_parchment.json"
 const MARGIN := 24.0
@@ -36,6 +35,12 @@ const FRAME_LIT := 1.03
 const HALO_PAD := 40.0  # px pliku aureoli wokół ramki (gen_shop_slot_halo.py)
 const FADE_S := 0.12
 const FLASH_S := 0.45  # rozbłysk aureoli po udanym zakupie
+## Wymiana półki po resecie: opadanie starych ramek, potem wjazd nowych (px, s, odstęp między ramkami).
+const TARGET_GAP := 24.0
+const SWAP_DROP := 90.0
+const SWAP_OUT_S := 0.22
+const SWAP_IN_S := 0.28
+const SWAP_STEP_S := 0.05
 ## Papirus opisu: skala pixel artu, odstęp od dołu pola, czas rozwinięcia.
 const TIP_SCALE := 2
 const TIP_BOTTOM := 6.0
@@ -48,16 +53,18 @@ const RESET_SIZE := Vector2(300, 75)
 const DIM := Pal.FLESH_DARK
 ## Ikony walut ceny (klucz `cost` akcji → id grafiki); `sand_s` – piasek `m:ss`.
 const COST_ICONS := [["blood", &"icon_blood"], ["souls", &"icon_soul"], ["scrap", &"icon_scrap"],
-	["years", &"icon_years"], ["crystals", &"icon_crystal_quartz"], ["sand_s", &"ui_hourglass_small"]]
+	["crystals", &"icon_crystal_quartz"], ["sand_s", &"ui_hourglass_small"]]
 
 @export var cover_right_panel := false
 
 var _field: Control
 var _row: Control
+var _old_row: Control  # ramki schodzące z półki po resecie
 var _reset: PlaqueButton
 var _reset_col: VBoxContainer
 var _reset_act: Dictionary = {}
 var _geo: Dictionary = {}
+var _target: ShopTarget  # wybór Maszyny dla towaru z celem (Szał)
 var _items: Array[Dictionary] = []  # wystawione towary: {key, name, desc, art, cost, act, why}
 var _slots: Array[Dictionary] = []  # {key, ctrl, frame, halo}
 var _sig := ""
@@ -98,6 +105,7 @@ func _ready() -> void:
 	bg.name = "Background"
 	_field.add_child(bg)
 	_row = _layer("Row")
+	_old_row = _layer("OldRow")
 	_build_tip()
 	_build_reset()
 	ScreenBanner.attach(_field, "SCREEN_TITLE_SHOP")  # sztandar nazwy ekranu (lewy górny róg)
@@ -122,7 +130,10 @@ func close() -> void:
 func _input(e: InputEvent) -> void:
 	if e.is_action_pressed(&"ui_cancel") and not e.is_echo() and is_visible_in_tree():
 		get_viewport().set_input_as_handled()
-		close()
+		if _target != null:
+			_close_target()
+		else:
+			close()
 
 
 func _on_event(_p: Dictionary) -> void:
@@ -158,6 +169,7 @@ func refresh() -> void:
 	if sig == _sig:
 		return
 	_sig = sig
+	_close_target()
 	_fill_row()
 	_fill_reset()
 	if _hover_key != "" and _slot_index(_hover_key) >= 0:
@@ -172,28 +184,30 @@ func refresh() -> void:
 func _read() -> void:
 	_items.clear()
 	var acts := GameAPI.available_actions()
-	var by_item := {}
-	for it: Dictionary in (Run.snapshot().get("counter", {}) as Dictionary).get("items", []):
-		by_item[str(it.get("id", ""))] = it
 	var by_act := {}
 	_reset_act = {}
 	for a: Dictionary in acts:
 		if a["id"] == &"counter_reset":
 			_reset_act = a
 		var p: Dictionary = a.get("params", {})
-		if a["id"] == &"buy_counter" and p.size() == 1:
-			by_act[str(p.get("item", ""))] = a
-	for id: String in WARES:
-		var it: Dictionary = by_item.get(id, {})
-		var a: Dictionary = by_act.get(id, {})
-		if it.is_empty() or a.is_empty():
+		if a["id"] == &"buy_counter":
+			(by_act.get_or_add(str(p.get("item", "")), []) as Array).append(a)
+	for it: Dictionary in (Run.snapshot().get("counter", {}) as Dictionary).get("items", []):
+		var id := str(it.get("id", ""))
+		var targets: Array = by_act.get(id, [])
+		if targets.is_empty():
 			continue
+		var on := targets.filter(func(x: Dictionary) -> bool: return bool(x.get("enabled", false)))
+		var a: Dictionary = targets[0] if on.is_empty() else on[0]
 		var why := str(a.get("why_disabled", "")) if not bool(a.get("enabled", false)) else ""
 		if why == "unknown":
 			continue
+		if why == "no_target":  # towar z celem, a na posadzce nie ma żadnej Maszyny
+			why = "no_machine"
 		_items.append({"key": "w:" + id, "name": tr(str(it.get("name_key", ""))),
 			"desc": tr(str(it.get("desc_key", ""))).format(it.get("desc_args", {})),
-			"art": StringName(str(it.get("icon_id", ""))), "cost": a.get("cost", {}), "act": a, "why": why})
+			"art": StringName(str(it.get("icon_id", ""))), "cost": a.get("cost", {}), "act": a, "why": why,
+			"targets": on})
 
 
 func _find(key: String) -> Dictionary:
@@ -246,8 +260,9 @@ func _fill_row() -> void:
 		e.add_theme_color_override(&"font_shadow_color", Pal.INK)
 		e.add_theme_constant_override(&"shadow_offset_x", 2)
 		e.add_theme_constant_override(&"shadow_offset_y", 2)
-		var w := _pitch() * (WARES.size() - 1) + UiAssets.screen_size(&"shop_slot_frame").x
-		e.position = Vector2(_row_x(WARES.size()), _row_y() + 60.0)
+		var n := int(DB.balance.get_value("counter.shelf_size"))
+		var w := _pitch() * (n - 1) + UiAssets.screen_size(&"shop_slot_frame").x
+		e.position = Vector2(_row_x(n), _row_y() + 60.0)
 		e.size = Vector2(w, 48)
 		_row.add_child(e)
 		return
@@ -444,9 +459,42 @@ func _place_reset() -> void:
 
 
 func _on_reset() -> void:
-	GameAPI.decide({"id": "counter_reset"})
+	var ok := bool(GameAPI.decide({"id": "counter_reset"}).get("ok", false))
+	var swap := ok and not Settings.reduce_motion
+	if swap:
+		_drop_old()
 	_sig = ""
 	refresh()
+	if swap:
+		_slide_new()
+
+
+## Stare ramki schodzą z półki (nieklikalne) i znikają.
+func _drop_old() -> void:
+	hover("")
+	for i in _slots.size():
+		var c := _slots[i]["ctrl"] as Button
+		c.reparent(_old_row)
+		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var tw := c.create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		var wait := SWAP_STEP_S * i
+		tw.tween_property(c, "position:y", c.position.y + SWAP_DROP, SWAP_OUT_S).set_delay(wait)
+		tw.tween_property(c, "modulate:a", 0.0, SWAP_OUT_S).set_delay(wait)
+		tw.chain().tween_callback(c.queue_free)
+	_slots.clear()
+
+
+## Nowe ramki wsuwają się z góry na miejsca, gdy stara zeszła.
+func _slide_new() -> void:
+	for i in _slots.size():
+		var c := _slots[i]["ctrl"] as Button
+		var y := c.position.y
+		c.position.y = y - SWAP_DROP
+		c.modulate.a = 0.0
+		var tw := c.create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		var wait := SWAP_OUT_S + SWAP_STEP_S * i
+		tw.tween_property(c, "position:y", y, SWAP_IN_S).set_delay(wait)
+		tw.tween_property(c, "modulate:a", 1.0, SWAP_IN_S).set_delay(wait)
 
 
 # --- najechanie, papirus, zakup -----------------------------------------------------------------------------------
@@ -484,7 +532,33 @@ func buy(key: String) -> void:
 		if not it.is_empty():
 			AudioHub.play("ui_error")  # nie stać / zablokowane (dźwięk v2, 21.12.2026)
 		return
-	var a: Dictionary = it["act"]
+	if (it["targets"] as Array).size() > 1:
+		_toggle_target(key, it["targets"])
+	else:
+		_buy_act(key, it["act"])
+
+
+## Towar z celem przy kilku Maszynach: okienko wyboru nad półką (drugi klik zamyka).
+func _toggle_target(key: String, acts: Array) -> void:
+	var same := _target != null and _target.key == key
+	_close_target()
+	if same:
+		return
+	_target = ShopTarget.make(key, acts)
+	_target.chosen.connect(func(a: Dictionary) -> void: _buy_act(key, a))
+	_field.add_child(_target)
+	var s := _target.get_combined_minimum_size()
+	_target.position = Vector2(clampf(roundf(float(_geo.get("row_cx_bg", 700)) - s.x * 0.5), MARGIN, 1920.0),
+		_row_y() - s.y - TARGET_GAP)
+
+
+func _close_target() -> void:
+	if _target != null:
+		_target.queue_free()
+		_target = null
+
+
+func _buy_act(key: String, a: Dictionary) -> void:
 	var params: Dictionary = (a.get("params", {}) as Dictionary).duplicate()
 	var res := GameAPI.decide({"id": String(a["id"]), "params": params})
 	_sig = ""

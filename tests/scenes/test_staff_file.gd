@@ -1,6 +1,6 @@
 extends GutTest
-## AKTA PRACOWNIKA (21.12.2026, dawne Drzewo Blizn): wszystko na jednym arkuszu, zakładki-skróty,
-## zakup jednym kliknięciem, odmowy, reset.
+## AKTA PRACOWNIKA (22.12.2026, dawne Drzewo Blizn): dział = kartka bez przewijania, wertowanie, utajnione wpisy,
+## zakup jednym kliknięciem, odmowy, reset z oknem.
 
 const SCENE := preload("res://scenes/screens/scar_tree/scar_tree.tscn")
 
@@ -18,6 +18,7 @@ func before_each() -> void:
 	Save.enabled = false
 	Settings.persist = false
 	Settings.reset()
+	StaffFileVeil.style = StaffFileVeil.INK
 	GameAPI.end_life(&"test")
 	Meta.reset()
 	_flags = Meta.tutorial_flags.duplicate()
@@ -55,40 +56,123 @@ func _click(id: String) -> void:
 	_row(id).gui_input.emit(e)
 
 
-func test_every_perk_on_one_sheet() -> void:
-	var seen: Array[String] = []
+func _page(k: String) -> StaffFilePage:
+	return screen._page.pages[k]
+
+
+func _own_all() -> void:
+	for d in ScarTreeSystem.all_defs():
+		Meta.perks_owned.append(d.id)
+	screen.refresh()
+
+
+func test_every_perk_on_its_page() -> void:
+	var n := 0
 	for k in screen.tab_keys():
-		assert_not_null(screen.find_child("Tab_" + k, true, false), "zakładka %s" % k)
-		assert_ne(StaffFileBits.branch_name(k), "UI_BRANCH_" + k.to_upper(), "nazwa zakładki %s" % k)
-		seen.append_array(screen.ids_of(k))
-	assert_eq(seen.size(), ScarTreeSystem.all_defs().size(), "każdy perk dokładnie w jednym dziale")
-	assert_eq(screen._page.order(), seen, "wszystkie wiersze na arkuszu, działami")
-	for id in seen:
-		assert_not_null(_row(id), id)
+		assert_not_null(screen.find_child("Tab_" + k, true, false), "języczek %s" % k)
+		assert_true(UiAssets.has(StringName("staff_tab_" + k)), "ikona %s" % k)
+		assert_ne(StaffFileBits.branch_name(k), "UI_BRANCH_" + k.to_upper(), "nazwa działu %s" % k)
+		assert_ne(tr("UI_FILE_TIP_" + k.to_upper()), "UI_FILE_TIP_" + k.to_upper(), "opis działu %s" % k)
+		for id in screen.ids_of(k):
+			assert_true(_page(k).rows.has(id), id)
+			n += 1
+	assert_eq(n, ScarTreeSystem.all_defs().size(), "każdy perk dokładnie w jednym dziale")
+
+
+func test_pages_fit_without_scrolling() -> void:
+	var at := TranslationServer.get_locale()
+	for loc: String in ["en", "pl"]:
+		TranslationServer.set_locale(loc)
+		_own_all()
+		for k in screen.tab_keys():
+			assert_lte(_page(k).shown.size(), StaffFilePage.MAX_ROWS, "%s – liczba wierszy" % k)
+			for id in _page(k).shown:
+				assert_lte(_row(id).text_height(), StaffFileRow.H, "%s %s – tekst w linijce" % [loc, id])
+	TranslationServer.set_locale(at)
 
 
 func test_starts_with_open_perk_in_view() -> void:
-	assert_gt(get_tree().get_nodes_in_group(&"hint_scar_perk_open").size(), 0, "cel samouczka jest na ekranie")
-	assert_true((screen.find_child("Tab_" + screen.tab, true, false) as StaffFileTab).active, "zakładka podświetlona")
+	var hints := get_tree().get_nodes_in_group(&"hint_scar_perk_open")
+	assert_gt(hints.size(), 0, "cel samouczka jest na ekranie")
+	for r: Node in hints:
+		assert_true(_page(screen.tab).shown.has((r as StaffFileRow).id), "cel samouczka tylko z otwartej kartki")
+	assert_true((screen.find_child("Tab_" + screen.tab, true, false) as StaffFileTab).active, "języczek podświetlony")
 
 
-func test_tab_scrolls_to_section() -> void:
+func test_tab_turns_pages_both_ways() -> void:
+	var keys := screen.tab_keys()
+	for k: String in [keys[5], keys[1], keys.back(), keys[0]]:
+		screen.open_tab(k)
+		assert_true(screen._page.moving(), "kartki w ruchu")
+		await wait_seconds(0.7)
+		assert_false(screen._page.moving())
+		for o in keys:
+			assert_eq(_page(o).is_visible_in_tree(), o == k, "%s → %s" % [k, o])
+		assert_eq((_page(k).get_parent() as Node2D).transform.x, Vector2.RIGHT, "kartka leży prosto")
+
+
+func test_quick_turns_end_on_last_choice() -> void:
+	for d in 5:
+		screen._step_tab(1)
+	screen._step_tab(-1)
+	await wait_seconds(0.7)
+	assert_eq(screen._page.key, screen.tab)
+	assert_eq(screen.tab, screen.tab_keys()[4])
+	assert_true(_page(screen.tab).is_visible_in_tree())
+
+
+func test_reduced_motion_fades() -> void:
 	Settings.reduce_motion = true
-	screen.open_tab("helpers")
-	assert_eq(screen.tab, "helpers")
-	assert_gt(screen._page.offset(), 0.0, "arkusz przewinięty")
-	assert_true(screen._page.in_view(screen.ids_of("helpers")[0]), "dział na widoku")
-	for r: Node in get_tree().get_nodes_in_group(&"hint_scar_perk_open"):
-		assert_true(screen._page.in_view((r as StaffFileRow).id), "cel samouczka tylko z widocznych")
+	screen.open_tab("pact")
+	assert_eq((_page("pact").get_parent() as Node2D).transform.x, Vector2.RIGHT, "bez obrotu")
+	await wait_seconds(0.4)
+	assert_false(_page("hourglass").is_visible_in_tree())
 
 
-func test_wheel_scrolls_and_moves_tab() -> void:
+func test_hidden_items_keep_the_secret() -> void:
+	for k in screen.tab_keys():
+		var veiled := _page(k).shown.filter(func(id: String) -> bool: return _row(id).state == &"locked")
+		assert_lte(veiled.size(), StaffFileBits.MAX_VEILED, k)
+		for id: String in veiled:
+			assert_false(_row(id)._name.visible, "%s – nazwa zasłonięta" % id)
+			assert_eq(_row(id)._price.text, str(ScarTreeSystem.price(StringName(id))), "cena zawsze widoczna")
+			var said := _row(id)._cell.text + _row(id)._note.text
+			for o in ScarTreeSystem.all_defs():
+				if ScarTreeSystem.state(o.id) == &"locked":
+					assert_false(said.contains(tr(o.name_key)), "%s nie zdradza %s" % [id, o.id])
+	assert_eq(_page("hourglass").shown, ["sand_reserve", "slow_grains"] as Array[String], "tylko następna")
+
+
+func test_buying_uncovers_next() -> void:
 	Settings.reduce_motion = true
-	screen._page.scroll_by(100000.0)
-	assert_eq(screen.tab, screen.tab_keys().back(), "na dole – ostatnia zakładka")
-	screen._page.scroll_by(-100000.0)
-	assert_eq(screen._page.offset(), 0.0)
-	assert_eq(screen.tab, screen.tab_keys()[0])
+	_click("sand_reserve")
+	assert_true(_row("slow_grains")._name.visible)
+	assert_false(_row("slow_grains")._veil.visible, "zasłona zdjęta")
+	assert_eq(_page("hourglass").shown.size(), 3, "kolejna utajniona")
+
+
+func test_uncovered_on_other_page_waits() -> void:
+	for id: StringName in [&"slow_grains", &"borrowed_minute", &"quartz_seed"]:
+		Meta.perks_owned.append(id)
+	screen.refresh()
+	assert_true(_row("clockwork_heart")._veil.visible, "czeka na otwarcie kartki")
+	screen.open_tab("junction")
+	await wait_seconds(1.8)
+	assert_false(_row("clockwork_heart")._veil.visible)
+
+
+func test_all_owned_says_complete() -> void:
+	_own_all()
+	assert_false(_page("hourglass")._corner.visible)
+	assert_eq(_page("hourglass")._foot.text, tr("UI_FILE_COMPLETE"))
+
+
+func test_tab_tip_hides_total() -> void:
+	screen._on_tab_point("victims", true)
+	var texts := screen._tip.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+	assert_true(texts.has(tr("UI_FILE_TIP_OWNED_FMT").format({"n": 0, "max": "?"})))
+	screen._on_tab_point("victims", false)
+	assert_null(screen._tip)
 
 
 func test_empty_field_names_the_deal() -> void:
@@ -126,20 +210,31 @@ func test_locked_row_names_requirement() -> void:
 	var id := _in_state(&"locked")
 	assert_true(_row(id)._cell.visible, "pole mówi, co najpierw")
 	assert_ne(_row(id)._cell.text, tr("WHY_LOCKED"))
-	var many := _row("pact_of_hours")
-	assert_true(many._note.visible, "kilka wymagań – lista pod opisem")
+	assert_true(_row("pact_of_hours")._note.visible, "kilka wymagań – lista pod zasłoną")
 
 
 func test_reset_asks_then_refunds() -> void:
 	var id := _in_state(&"open")
 	_click(id)
 	assert_lt(Meta.scars, 1000)
-	(screen.find_child("Reset", true, false) as PlaqueButton).pressed.emit()
+	var ask := screen.find_child("Reset", true, false) as Button
+	ask.pressed.emit()
 	assert_eq(Meta.perks_owned.size(), 1, "samo RESET tylko pyta")
-	(screen.find_child("Go", true, false) as PlaqueButton).pressed.emit()
+	assert_eq((screen._modal.find_child("Refund", true, false) as Label).text, "+%d" % (1000 - Meta.scars))
+	(screen._modal.find_child("Keep", true, false) as Button).pressed.emit()
+	assert_eq(Meta.perks_owned.size(), 1, "ZOSTAW nic nie zmienia")
+	assert_null(screen._modal)
+	ask.pressed.emit()
+	(screen._modal.find_child("Go", true, false) as Button).pressed.emit()
 	assert_eq(Meta.perks_owned.size(), 0)
 	assert_eq(Meta.scars, 1000, "pełny zwrot")
 	assert_ne(_row(id).state, &"carved")
+
+
+func test_back_closes() -> void:
+	var back := screen.find_child("Back", true, false) as NextButton
+	assert_true(back.back, "strzałka w lewo")
+	assert_gt(back.pressed.get_connections().size(), 0)
 
 
 func test_pact_option_changes_by_click() -> void:
@@ -154,10 +249,13 @@ func test_pact_option_changes_by_click() -> void:
 
 func test_keyboard_moves_and_buys() -> void:
 	var before := screen.tab
-	screen._step_tab(1)
-	assert_ne(screen.tab, before, "prawo – następny dział")
-	assert_ne(screen.hover, "", "zaznaczony wiersz")
-	var at := screen.hover
+	var at := ""
+	screen._step_row(1)
+	at = screen.hover
+	assert_ne(at, "", "zaznaczony wiersz")
 	screen._step_row(1)
 	assert_ne(screen.hover, at, "dół – następny wiersz")
-	assert_eq(screen.tab, screen._tab_of(screen._nodes[screen.hover]))
+	assert_eq(screen._tab_of(screen._nodes[screen.hover]), screen.tab)
+	screen._step_tab(1)
+	assert_ne(screen.tab, before, "prawo – następna kartka")
+	assert_eq(screen.hover, _page(screen.tab).shown[0], "pierwszy wiersz nowej kartki")

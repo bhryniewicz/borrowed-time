@@ -4,12 +4,56 @@
 class_name StaffFileBits
 extends RefCounted
 
+## Najwyżej tyle utajnionych wpisów naraz w jednym dziale.
+const MAX_VEILED := 2
+
 
 static func silk(text: String, px: int, col: Color) -> Label:
 	var l := UiBits.label(text, &"LabelPlaque", col)
 	l.add_theme_font_size_override(&"font_size", px)
 	l.uppercase = true
 	return l
+
+
+## Duża liczba jak na raporcie podsumowania (Silkscreen 64, tusz).
+static func number(col: Color) -> Label:
+	var l := UiBits.label("", &"LabelTimer", col)
+	CharBits.text_shadow(l, Color(Pal.INK, 0.0), 0)
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	return l
+
+
+## Napis w polu druku, wyśrodkowany w pionie.
+static func put(parent: Control, l: Label, r: Rect2, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
+	l.position = r.position
+	l.size = r.size
+	l.horizontal_alignment = align
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(l)
+	return l
+
+
+## Papier druku: ilustracja `id` z miękkim cieniem jak pod innymi drukami firmy.
+static func paper(id: StringName, px: Vector2, shadow := true) -> Control:
+	var c := Control.new()
+	c.name = "Paper"
+	c.size = px
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	c.draw.connect(func() -> void:
+		var tex := UiAssets.texture(id, Vector2i(px))
+		if shadow:
+			c.draw_texture_rect(tex, Rect2(WorkForm.SHADOW, px), false, Color(Pal.INK, WorkForm.SHADOW_A))
+		c.draw_texture_rect(tex, Rect2(Vector2.ZERO, px), false))
+	return c
+
+
+## Bordowy pasek druku: firma po lewej, symbol formularza po prawej.
+static func band(parent: Control, w: float, form_no: String) -> void:
+	var r := Rect2(WorkForm.TEXT_X, 23, w - WorkForm.TEXT_X - WorkForm.TEXT_PAD_R, 24)
+	put(parent, silk(TranslationServer.translate("UI_FORM_COMPANY"), 16, Pal.BONE), r)
+	put(parent, silk(form_no, 16, Pal.BONE_SHADE), r, HORIZONTAL_ALIGNMENT_RIGHT).name = "FormNo"
 
 
 static func body(text: String, col: Color, w: float) -> Label:
@@ -44,18 +88,51 @@ static func effect(n: Dictionary) -> String:
 	return t
 
 
-## Brakujące wymagania (`nodes`: id → węzeł): {count, text `NAJPIERW: …`}; {} gdy nic nie brakuje.
-static func requirement(n: Dictionary, nodes: Dictionary) -> Dictionary:
-	var miss: PackedStringArray = []
+static func locked(n: Dictionary) -> bool:
+	return str(n.get("state", "locked")) == "locked"
+
+
+## Co z działu widać (tajemnica): odsłonięte wpisy + najbliższe utajnione. Utajniony jest tylko wpis, którego
+## poprzednik w dziale już widać – najwyżej MAX_VEILED naraz; o dalszych mówi tylko `more` (bez liczby).
+static func plan(ids: Array[String], nodes: Dictionary) -> Dictionary:
+	var next: Array[String] = []
+	var more := false
+	for id in ids:
+		if not locked(nodes[id]):
+			continue
+		more = true
+		if not _missing(nodes[id]).any(func(r: String) -> bool: return ids.has(r) and locked(nodes[r])):
+			next.append(id)
+	next.sort_custom(func(x: String, y: String) -> bool:
+		return [_missing(nodes[x]).size(), ids.find(x)] < [_missing(nodes[y]).size(), ids.find(y)])
+	return {"veiled": next.slice(0, MAX_VEILED), "more": more}
+
+
+static func _missing(n: Dictionary) -> Array[String]:
+	var out: Array[String] = []
 	for r: Dictionary in n.get("requires", []):
 		if not bool(r.get("carved", false)):
-			miss.append(title(nodes.get(str(r["perk"]), {})))
+			out.append(str(r["perk"]))
+	return out
+
+
+## Brakujące wymagania (`nodes`: id → węzeł): {count, text `NAJPIERW: …`}; {} gdy nic nie brakuje. Utajniony
+## poprzednik nie zdradza nazwy – tylko swój dział (`OFIARY [?]`).
+static func requirement(n: Dictionary, nodes: Dictionary) -> Dictionary:
+	var miss: PackedStringArray = []
+	for id in _missing(n):
+		var r: Dictionary = nodes.get(id, {})
+		var t := title(r)
+		if locked(r):
+			t = CharBits.tr_key("UI_FILE_HIDDEN_REQ_FMT", {"branch": branch_name(str(r.get("branch", "")))})
+		if not miss.has(t):
+			miss.append(t)
 	if miss.is_empty():
 		return {}
 	var any := int(n.get("requires_any", 0))
 	var text := CharBits.tr_key("UI_FILE_REQ_FMT", {"list": " + ".join(miss)}) if any <= 0 \
 		else CharBits.tr_key("UI_FILE_REQ_ANY_FMT", {"n": any, "list": " / ".join(miss)})
-	return {"count": miss.size(), "text": text}
+	return {"count": miss.size() if any <= 0 else maxi(miss.size(), any), "text": text}
 
 
 ## Firmowe słowo zgody w pustym polu pieczątki – zależy od działu (`UI_FILE_ACT_<DZIAŁ>`), domyślnie `APPROVE`.

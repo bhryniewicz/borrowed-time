@@ -25,7 +25,6 @@ tags = Array[StringName]([&"series"])
 series_size = 2
 trial_base_survive = 0
 trophy_chance = 5
-survivor_chance = 0
 loot_mult = 2.0
 art_id = &"machine_acid_vat"
 icon_id = &"icon_machine_acid_vat"

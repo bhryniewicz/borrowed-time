@@ -1,13 +1,14 @@
 # LevelEnterStamp – wejście do poziomu (21.12.2026, życzenie autora): ekran ciemnieje, wjeżdża kartka zlecenia
-# Undevil Inc., stempel spada i UDERZA (zatrzymanie HIT_STOP, wstrząs), czysty odcisk bez rozbryzgów zostaje, chwila
-# pauzy i pełna czerń (~1,75 s) → `finished`. Wołający podmienia scenę pod czernią i woła `reveal()`.
+# Undevil Inc., stempel spada i UDERZA (zatrzymanie HIT_STOP, wstrząs, krótkie krople tuszu), czysty odcisk
+# bez kleksa zostaje, chwila pauzy i pełna czerń (~1,75 s) → `finished`. Wołający podmienia scenę
+# pod czernią i woła `reveal()`.
 # Samodzielna nakładka (CanvasLayer) – dodaj do węzła, który przeżyje podmianę sceny (np. get_tree().root).
 #
 # API:  var s := LevelEnterStamp.new(); root.add_child(s)
 #       s.play("UI_LEVEL_1_NAME", "UI_CIRCLE_TITLE_1")   # klucze tłumaczeń albo gotowy tekst
 #       await s.finished; …podmiana sceny…; s.reveal()       # po rozjaśnieniu `revealed` i queue_free()
 # Dźwięk: hak `stamp_hit` (chwila uderzenia) – komponent sam niczego nie gra.
-# „Ogranicz ruch”: bez stempla i wstrząsu – odcisk pojawia się od razu; zostają tylko przyciemnienia.
+# „Ogranicz ruch”: bez stempla, wstrząsu i kropel – odcisk pojawia się od razu; zostają tylko przyciemnienia.
 # Grafika robocza: art/v3/gen_undevil_stamp.py. Bez GameAPI.
 class_name LevelEnterStamp
 extends CanvasLayer
@@ -38,6 +39,9 @@ const FALL_DY := 620.0
 const SHAKE: Array[Vector2] = [Vector2(0, 12), Vector2(-8, -7), Vector2(6, 5), Vector2(-4, 3), Vector2(2, -2),
 	Vector2(-1, 1)]
 const SHAKE_STEP := 0.028
+const DROPS := 26
+const DROP_LIFE := 0.42
+const DROP_GRAV := 2600.0
 
 var _root: Control
 var _dim: ColorRect
@@ -49,6 +53,7 @@ var _black: ColorRect
 var _t := 0.0
 var _mode := &""  # play / black / reveal
 var _hit := false
+var _drops: Array = []  # [pozycja startu, prędkość, bok, kolor]
 
 
 func _init() -> void:
@@ -118,6 +123,7 @@ func _build(level_name: String, circle_name: String) -> void:
 	_imprint.visible = false
 	_tool.visible = false
 	_black = _full(Color(Pal.INK, 0.0))
+	_roll_drops()
 
 
 func _full(col: Color) -> ColorRect:
@@ -178,6 +184,17 @@ func _gap(h: int) -> Control:
 	var g := Control.new()
 	g.custom_minimum_size = Vector2(0, h)
 	return g
+
+
+## Krople: stały układ (indeksy, bez losowania – tylko wygląd).
+func _roll_drops() -> void:
+	_drops.clear()
+	for i in DROPS:
+		var a := TAU * (float(i) * 0.618 + 0.07)
+		var v := 620.0 + float((i * 37) % 11) * 78.0
+		var dir := Vector2(cos(a), sin(a) * 0.7)
+		_drops.append([STAMP_C + dir * 170.0, dir * v + Vector2(0, -420), 4.0 + float((i * 5) % 4) * 3.0,
+			Pal.SCAB if i % 3 == 0 else Pal.BLOOD])
 
 
 # --- oś czasu ---
@@ -255,10 +272,17 @@ func _shake() -> Vector2:
 	return SHAKE[i] if _t >= HIT_AT + HIT_STOP and i < SHAKE.size() else Vector2.ZERO
 
 
-## Cień stempla na kartce przed uderzeniem.
+## Cień stempla na kartce przed uderzeniem i lecące krople tuszu po nim.
 func _draw_fx() -> void:
 	if _t >= FALL_AT and _t < HIT_AT:
 		var f := pow((_t - FALL_AT) / (HIT_AT - FALL_AT), 2.4)
 		_fx.draw_set_transform(STAMP_C + Vector2(0, 30), 0.0, Vector2(1.0, 0.8))
 		_fx.draw_circle(Vector2.ZERO, lerpf(300.0, 200.0, f), Color(Pal.INK, 0.35 * f))
 		_fx.draw_set_transform(Vector2.ZERO)
+	var d := _t - HIT_AT - HIT_STOP
+	if d < 0.0 or d > DROP_LIFE:
+		return
+	for q: Array in _drops:
+		var p: Vector2 = q[0] + q[1] * d + Vector2(0, DROP_GRAV * 0.5 * d * d)
+		var side := roundf(float(q[2]) * (1.0 - d / DROP_LIFE * 0.6))
+		_fx.draw_rect(Rect2((p - Vector2(side, side) * 0.5).round(), Vector2(side, side)), q[3])

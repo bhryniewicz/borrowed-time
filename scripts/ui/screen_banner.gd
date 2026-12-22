@@ -1,8 +1,9 @@
 # Sztandar nazwy ekranu w lewym górnym rogu (v2 – uwagi autora 20.12.2026): dosłownie bordowy sztandar z prawego
 # panelu (piksele lewego dolnego sztandaru ramy, bez krzyża) obrócony o 90° – wychodzi poziomo od lewej krawędzi
-# ekranu w prawo i kończy się postrzępionym, zwężającym się końcem. Bez drzewca i okuć. Napis nazwy ekranu pikselowym
-# BTSilkscreenPL, WIELKIE LITERY, przygaszony `flesh` (barwa krzyży na sztandarach panelu – nie biały) z ciemnym
-# obrysem `void-deep` i cieniem `ink`.
+# ekranu w prawo i kończy się postrzępionym, zwężającym się końcem. Bez drzewca i okuć. Napis gotykiem Grenze Gotisch
+# (OFL; wybór autora 22.12.2026 – wszystkie sztandary w grze), `Jak w Tytule`, przygaszony `flesh` (barwa krzyży na
+# sztandarach panelu – nie biały) z ciemnym obrysem `void-deep` i cieniem `ink`. Rozmiar: FONT_SIZE, a gdy napis jest
+# dłuższy niż pas tkaniny – zmniejszany, aż się zmieści. Wspólny krój tytułów: `title_font()` / `title_case()`.
 # Koniec „wiewa” subtelnie: przesunięcie pionowe pasków kolumn końca o 1–2 px ekranu, skokowo (WAVE_FPS); przy
 # Settings.reduce_motion nieruchomy. Grafika: 2 części z assets/ui/banner/ (gen: art/v3/gen_screen_banner.py) – pas
 # tkaniny pod napis (przycinany do długości napisu) i postrzępiony koniec; ilustracja z ramy panelu – filtr liniowy,
@@ -15,11 +16,15 @@ extends Control
 
 const SCALE := 1.5                   # 1 px grafiki (= 1 px ramy panelu) = 1,5 px ekranu
 const TOP_Y := 34                    # górna krawędź tkaniny na ekranie
-const FONT_PATH := "res://assets/fonts/BTSilkscreenPL.ttf"
-const FONT_SIZE := 40
+const FONT_PATH := "res://assets/fonts/GrenzeGotisch-Variable.ttf"
+const FONT_WEIGHT := 800
+const FONT_SIZE := 46                # wielka litera z kreską i ogonek (Ż + ą) mieszczą się w tkaninie z zapasem 10 px
+const FONT_MIN := 28
+const CAP_H := 0.62                  # wysokość wielkiej litery (część rozmiaru) – na niej stoi środek napisu
+const SMALL_WORDS: Array[String] = ["of", "the", "and", "w", "z", "i"]  # w środku tytułu małą literą
 const TEXT_PAD_L := 28               # px ekranu: odstęp napisu od lewej krawędzi ekranu
 const TEXT_PAD_R := 18               # px ekranu: odstęp napisu od początku postrzępionego końca
-const TEXT_DY := -2                  # korekta pionowa napisu (px ekranu)
+const TEXT_DY := -1                  # korekta pionowa napisu (px ekranu)
 const SHADOW := Vector2(0, 6)        # cień sztandaru na ścianie (px ekranu)
 const SHADOW_A := 0.45
 const WAVE_FPS := 6.0                # skok fali (klatki/s) – ruch podmianą „klatek”
@@ -29,12 +34,12 @@ const WAVE_AMP := 2.0                # maks. wychylenie samego końca (px ekranu
 const ID_MID := &"ui_screen_banner_mid"
 const ID_TAIL := &"ui_screen_banner_tail"
 
+static var _font: Font
+
 var title_key: String = ""
 var _label: Label
 var _mid: Texture2D
 var _tail: Texture2D
-var _title_case := false
-var _text_dy := 0
 var _t := 0.0
 var _phase := -1
 var _mid_w := 0  # px grafiki: użyta długość pasa tkaniny (pod napis)
@@ -56,10 +61,7 @@ func _init() -> void:
 	_label = Label.new()
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_label.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_label.uppercase = true
-	var f := load(FONT_PATH) as FontFile
-	if f != null:
-		_label.add_theme_font_override(&"font", f)
+	_label.add_theme_font_override(&"font", title_font())
 	_label.add_theme_font_size_override(&"font_size", FONT_SIZE)
 	_label.add_theme_color_override(&"font_color", Pal.FLESH)
 	_label.add_theme_color_override(&"font_outline_color", Pal.VOID_DEEP)
@@ -89,24 +91,32 @@ func set_title(key: String) -> void:
 	_relayout()
 
 
-## Inny font napisu (np. gotycki na wyborze postaci): `Jak W Tytule` zamiast WIELKICH LITER, `dy` – korekta pionowa px.
-func set_title_font(font: Font, size_px: int, dy := 0) -> void:
-	_title_case = true
-	_text_dy = dy
-	_label.uppercase = false
-	_label.add_theme_font_override(&"font", font)
-	_label.add_theme_font_size_override(&"font_size", size_px)
-	_label.text = _caption()
-	_relayout()
+## Krój tytułów: Grenze Gotisch, grubość FONT_WEIGHT.
+static func title_font() -> Font:
+	if _font == null:
+		var fv := FontVariation.new()
+		fv.base_font = load(FONT_PATH)
+		fv.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): FONT_WEIGHT}
+		_font = fv
+	return _font
+
+
+## `WIELKIE LITERY` → `Jak w Tytule`; liczby rzymskie zostają wielkie, SMALL_WORDS w środku – małe.
+static func title_case(text: String) -> String:
+	var words := PackedStringArray()
+	for w in text.split(" ", false):
+		var low := w.to_lower()
+		if w == w.to_upper() and w.lstrip("IVX") == "" and (w != "I" or "·" in text):
+			words.append(w)
+		elif not words.is_empty() and SMALL_WORDS.has(low):
+			words.append(low)
+		else:
+			words.append(low.left(1).to_upper() + low.substr(1))
+	return " ".join(words)
 
 
 func _caption() -> String:
-	if not _title_case:
-		return tr(title_key)
-	var words := PackedStringArray()
-	for w in tr(title_key).split(" ", false):
-		words.append(w.left(1).to_upper() + w.substr(1).to_lower())
-	return " ".join(words)
+	return title_case(tr(title_key))
 
 
 func _notification(what: int) -> void:
@@ -126,14 +136,22 @@ func _tail_w() -> float:
 func _relayout() -> void:
 	if _label == null:
 		return
-	var text_w := _label.get_minimum_size().x
+	var room := (_mid.get_width() * SCALE if _mid != null else INF) - TEXT_PAD_L - TEXT_PAD_R
+	var font := title_font()
+	var fs := FONT_SIZE
+	while fs > FONT_MIN and font.get_string_size(_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
+		fs -= 1
+	_label.add_theme_font_size_override(&"font_size", fs)
+	var text_w := ceilf(font.get_string_size(_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
 	var want := (text_w + TEXT_PAD_L + TEXT_PAD_R) / SCALE
 	_mid_w = int(ceil(want))
 	if _mid != null:
 		_mid_w = mini(_mid_w, _mid.get_width())
 	var h := _cloth_h()
-	_label.size = Vector2(text_w, h)
-	_label.position = Vector2(TEXT_PAD_L, TEXT_DY + _text_dy + (h - _label.size.y) * 0.5).round()
+	var line_h := font.get_height(fs)
+	_label.size = Vector2(text_w, line_h)
+	# linia bazowa tak, by środek wielkich liter wypadł w środku tkaniny (kreski i ogonki – w zapasie)
+	_label.position = Vector2(TEXT_PAD_L, TEXT_DY + (h + CAP_H * fs) * 0.5 - font.get_ascent(fs)).round()
 	size = Vector2(ceilf(_mid_w * SCALE + _tail_w()), h + SHADOW.y + WAVE_AMP)
 	custom_minimum_size = size
 	queue_redraw()

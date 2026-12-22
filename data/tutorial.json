@@ -665,39 +665,6 @@
       ]
     },
     {
-      "flag": "FIRST_SURVIVOR",
-      "key": "TUT_FIRST_SURVIVOR",
-      "event": "survivor_appeared",
-      "delay_s": 0,
-      "milestone": "M6",
-      "priority": 10,
-      "screen": "any",
-      "hint_target": "survivor_card",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "args": {
-        "s": [
-          "survivors.decide_s",
-          "int"
-        ],
-        "cost": [
-          "helpers.recruit_cost_s",
-          "mmss"
-        ]
-      },
-      "steps": [
-        {
-          "key": "TUT_FIRST_SURVIVOR",
-          "hint_target": "survivor_card"
-        },
-        {
-          "key": "TUT_FIRST_SURVIVOR_2",
-          "hint_target": "survivor_card"
-        }
-      ]
-    },
-    {
       "flag": "FIRST_ALEMBIC",
       "key": "TUT_FIRST_ALEMBIC",
       "event": "alembic_started",
@@ -783,25 +750,6 @@
         {
           "key": "TUT_FIRST_UNPAID",
           "hint_target": "helper_card"
-        }
-      ]
-    },
-    {
-      "flag": "FIRST_THRESHOLD",
-      "key": "TUT_FIRST_THRESHOLD",
-      "event": "survivor_to_threshold",
-      "delay_s": 0,
-      "milestone": "M6",
-      "priority": 10,
-      "screen": "any",
-      "hint_target": "threshold",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "steps": [
-        {
-          "key": "TUT_FIRST_THRESHOLD",
-          "hint_target": "threshold"
         }
       ]
     },
@@ -981,25 +929,6 @@
         {
           "key": "TUT_FIRST_CROWD",
           "hint_target": "chute_mounts"
-        }
-      ]
-    },
-    {
-      "flag": "FIRST_YEARS",
-      "key": "TUT_FIRST_YEARS",
-      "event": "years_changed",
-      "delay_s": 1,
-      "milestone": "M7",
-      "priority": 10,
-      "screen": "any",
-      "hint_target": "years",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "steps": [
-        {
-          "key": "TUT_FIRST_YEARS",
-          "hint_target": "years"
         }
       ]
     },
@@ -1254,31 +1183,6 @@
         {
           "key": "TUT_FIRST_SHACKLE_PICKED",
           "hint_target": "shackles"
-        }
-      ]
-    },
-    {
-      "flag": "FIRST_BLOOD_HOUR",
-      "key": "TUT_FIRST_BLOOD_HOUR",
-      "event": "bloody_hour",
-      "delay_s": 1,
-      "milestone": "M9",
-      "priority": 20,
-      "screen": "any",
-      "hint_target": "hourglass",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "args": {
-        "y": [
-          "years.blood_hour_years",
-          "int"
-        ]
-      },
-      "steps": [
-        {
-          "key": "TUT_FIRST_BLOOD_HOUR",
-          "hint_target": "hourglass"
         }
       ]
     },
@@ -1664,36 +1568,6 @@
       ]
     },
     {
-      "flag": "FIRST_ROOM_DEMON_SCENE",
-      "key": "TUT_FIRST_ROOM_DEMON_SCENE_1",
-      "event": "screen_opened",
-      "delay_s": 0,
-      "milestone": "D250",
-      "match": {
-        "id": "demon_scene"
-      },
-      "priority": 15,
-      "screen": "demon_scene",
-      "hint_target": "",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "steps": [
-        {
-          "key": "TUT_FIRST_ROOM_DEMON_SCENE_1",
-          "hint_target": ""
-        },
-        {
-          "key": "TUT_FIRST_ROOM_DEMON_SCENE_2",
-          "hint_target": ""
-        },
-        {
-          "key": "TUT_FIRST_ROOM_DEMON_SCENE_3",
-          "hint_target": ""
-        }
-      ]
-    },
-    {
       "flag": "FIRST_CARD_TIME",
       "key": "TUT_FIRST_CARD_TIME_1",
       "event": "card_applied",
@@ -1804,28 +1678,6 @@
         {
           "key": "TUT_FIRST_CARD_BOON_1",
           "hint_target": "effect_chips"
-        }
-      ]
-    },
-    {
-      "flag": "FIRST_CARD_YEARS",
-      "key": "TUT_FIRST_CARD_YEARS_1",
-      "event": "card_applied",
-      "delay_s": 1,
-      "milestone": "D250",
-      "match": {
-        "kind": "years"
-      },
-      "priority": 10,
-      "screen": "any",
-      "hint_target": "years",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "steps": [
-        {
-          "key": "TUT_FIRST_CARD_YEARS_1",
-          "hint_target": "years"
         }
       ]
     },

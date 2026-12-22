@@ -122,7 +122,6 @@ func test_burn_sand_override() -> void:
 
 
 func test_burn_special_effects() -> void:
-	DB.balance.override("years.enabled", true)  # 21.12.2026: Lata wylaczone w danych – test starej mechaniki
 	DB.balance.override("levels.waves.1.1", 0)
 	# Zegar +clock_sand_s
 	var sand := Run.sand_ticks
@@ -139,20 +138,15 @@ func test_burn_special_effects() -> void:
 	# Talia: darmowa Koperta (licznik – M8)
 	Run.trophies.burn(_add(&"deck").id)
 	assert_eq(Run.free_envelopes, int(_b("trophies.special.deck_envelopes")))
-	# Klepsydra: od M9 0 lat (P-058 H) – Trofeum bez lat, nic w years_changed; sciezka --override dziala (2 lata)
-	Run.trophies.burn(_add(&"marked_hourglass").id)
-	assert_almost_eq(Run.years, float(_b("trophies.special.marked_years")), 0.0001)
-	DB.balance.override("trophies.special.marked_years", 2)
-	var y0 := Run.years
-	Run.trophies.burn(_add(&"marked_hourglass").id)
-	assert_almost_eq(Run.years - y0, 2.0, 0.0001)
-	var yc: Array = rec.call(&"of", "years_changed")
-	assert_eq(yc[yc.size() - 1]["source"], "trophy:marked_hourglass")
 	# Rozaniec: +0:20 (limit zabojstw wykorzystal juz Zegar)
 	DB.balance.override("trophies.burn_kill_capped", false)
 	sand = Run.sand_ticks
 	Run.trophies.burn(_add(&"rosary").id)
 	assert_eq(Run.sand_ticks - sand, DB.balance.s_to_ticks(float(_b("trophies.special.rosary_sand_s"))))
+	# Klepsydra Naznaczonego (22.12.2026 – bez Lat): piasek
+	sand = Run.sand_ticks
+	Run.trophies.burn(_add(&"marked_hourglass").id)
+	assert_eq(Run.sand_ticks - sand, DB.balance.s_to_ticks(float(_b("trophies.special.marked_sand_s"))))
 	for p: Dictionary in rec.call(&"of", "trophy_burnt"):
 		assert_true(bool(p["special"]), "specjalne: %s" % p["kind"])
 
@@ -314,7 +308,6 @@ func test_reset_per_life() -> void:
 	assert_eq(Run.trophies.tray.size(), 0)
 	assert_eq(Run.trophies.hung.size(), 0)
 	assert_eq(Run.trophies.hooks(), int(_b("trophies.hooks_start")))
-	assert_eq(Run.years, 0.0)
 
 
 func test_special_unseen_cleared_on_hooks_screen() -> void:

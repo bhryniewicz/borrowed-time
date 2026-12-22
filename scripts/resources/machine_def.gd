@@ -8,7 +8,7 @@ const SLOT_SIZES: Array[int] = [1, 2, 4]
 ## Z09 (D206, D218): tag sin usuniety razem z grzechami.
 const TAGS: Array[StringName] = [&"series"]
 ## Reguly szczegolne (M5, mechaniki/03 §2.9): parametry w balance.json → resolve.*.
-const RULES: Array[StringName] = [&"wheel_streak", &"cage_slow", &"breath_survivor", &"coil_fixed", &"jar_backfire"]
+const RULES: Array[StringName] = [&"wheel_streak", &"cage_slow", &"coil_fixed", &"jar_backfire"]
 
 @export var id: StringName = &""
 @export var name_key: String = ""
@@ -44,8 +44,6 @@ const RULES: Array[StringName] = [&"wheel_streak", &"cage_slow", &"breath_surviv
 @export_range(0, 100) var trial_base_survive: int = 0
 ## Szansa na Trofeum przy smierci (pkt). K1: Proba tier I 30; Wyrok tier I 0.
 @export_range(0, 100) var trophy_chance: int = 0
-## Szansa na Ocalonego przy przezyciu (pkt). K1: Proba tier I 30; Pokuta tier I 0.
-@export_range(0, 100) var survivor_chance: int = 0
 ## Mnoznik lupu Maszyny (Zelazna Panna 1.6 – M5). Tier I: 1.0.
 @export var loot_mult: float = 1.0
 ## Regula szczegolna (M5: wheel_streak, cage_slow, coil_fixed, jar_backfire). Tier I: pusta.

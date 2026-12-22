@@ -1,6 +1,6 @@
 # KeyChoicePopup (D1; 03_ekrany §3, nowy komponent M4): okno 720×360 na środku pola Zaplecza – tytuł
 # `USE A KEY · KEYS n`, rząd dużych opcji `OPEN · WORKSHOP` (tylko zamknięte; D249) / `+1 SLOT`, pod nimi
-# mniejszy `+1 YEAR`, `CANCEL` i `USE A KEY`. Opcje = akcje `use_key {target}` z available_actions (`enabled` /
+# `CANCEL` i `USE A KEY`. Opcje = akcje `use_key {target}` z available_actions (`enabled` /
 # `why_disabled` – wyszarzona z powodem). Wybrana opcja: obrys `bone`; klucz zużywa się dopiero po potwierdzeniu
 # (`decide(use_key)`); `CANCEL` nie woła decide. Czas płynie (Zaplecze). Nic nie liczy.
 class_name KeyChoicePopup
@@ -15,7 +15,7 @@ const ICON_BOX_H := 56  # pole ikony nad tabliczką (ikona ×3 do 48 px)
 ## cel → [ikona (assets.json), skala]
 const ICONS := {
 	"workshop": [&"icon_key_opt_workshop", 3],
-	"slot": [&"icon_key_opt_slot", 3], "year": [&"icon_key_opt_year", 2],
+	"slot": [&"icon_key_opt_slot", 3],
 }
 
 ## Cel zaznaczony na starcie (klik kłódki pomieszczenia).
@@ -76,12 +76,7 @@ func refresh() -> void:
 		var t := str(a["params"]["target"])
 		if t == _choice:
 			chosen = a
-		if t == "year":
-			continue
 		_opts.add_child(_option(a, t))
-	for a: Dictionary in acts:
-		if str(a["params"]["target"]) == "year":
-			_small.add_child(_option(a, "year"))
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -97,31 +92,17 @@ func refresh() -> void:
 	_small.add_child(_use)
 
 
-## Opcja (D261, Q-321). Duża (pomieszczenie, gniazdo): ikona nad tabliczką `PlaqueButton` z napisem (para wyboru –
-## bez lampki, napis 16), pod nią powód blokady albo `SLOTS n / m`. Mała `+1 YEAR`: tabliczka z ikoną i napisem
-## (`PlaqueButton.with_content`). Wybrana = tabliczka wciśnięta (`toggle_mode`, tekstura `_hover`) + obrys `bone`.
+## Opcja (D261, Q-321; pomieszczenie, gniazdo): ikona nad tabliczką `PlaqueButton` z napisem (para wyboru –
+## bez lampki, napis 16), pod nią powód blokady albo `SLOTS n / m`. Wybrana = tabliczka wciśnięta (`toggle_mode`,
+## tekstura `_hover`) + obrys `bone`.
 func _option(a: Dictionary, target: String) -> Control:
-	var big := target != "year"
 	var ok := bool(a.get("enabled", false))
 	var why := str(a.get("why_disabled", ""))
 	var ic: Array = ICONS.get(target, [&"icon_key", 2])
-	var icon := UiAssets.sprite(UiAssets.base_of(ic[0]), ic[1] if big else 2)  # v3 (G5)
+	var icon := UiAssets.sprite(UiAssets.base_of(ic[0]), ic[1])  # v3 (G5)
 	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	var b: PlaqueButton
-	if big:
-		b = PlaqueButton.make_plain(_text(target), Vector2(OPT_SIZE.x, 64))
-		b.text_style = &"LabelLabel"
-	else:
-		var row := UiBits.hbox(8)
-		row.alignment = BoxContainer.ALIGNMENT_CENTER
-		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(icon)
-		var l := UiBits.label(_text(target), &"LabelLabel", Pal.BONE_SHADE if ok else Pal.FLESH_DARK)
-		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(l)
-		b = PlaqueButton.with_content(row, 64, false, false)
-		b.custom_minimum_size.x = maxf(b.custom_minimum_size.x, 180)
+	var b := PlaqueButton.make_plain(_text(target), Vector2(OPT_SIZE.x, 64))
+	b.text_style = &"LabelLabel"
 	b.focus_mode = Control.FOCUS_NONE
 	b.disabled = not ok
 	if not ok:
@@ -140,8 +121,6 @@ func _option(a: Dictionary, target: String) -> Control:
 		_choice = target
 		refresh.call_deferred()
 	b.pressed.connect(pick)
-	if not big:
-		return b
 	var col := UiBits.vbox(6)
 	col.custom_minimum_size.x = OPT_SIZE.x
 	col.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -172,11 +151,8 @@ func _option(a: Dictionary, target: String) -> Control:
 
 
 func _text(target: String) -> String:
-	match target:
-		"slot":
-			return tr("UI_KEY_SLOT")
-		"year":
-			return tr("UI_KEY_YEAR")
+	if target == "slot":
+		return tr("UI_KEY_SLOT")
 	var rd := DB.room(StringName(target))
 	return tr("UI_KEY_OPEN_FMT").format({"room": tr(rd.get(&"name_key")) if rd != null else target.to_upper()})
 

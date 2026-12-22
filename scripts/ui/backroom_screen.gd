@@ -1,11 +1,11 @@
 # Zaplecze v3 – panorama krypty (pakiet E3, D178; wzorzec `Screens/flow/11-backroom`, `Screens/backroom/backroom`,
 # panorama `Scenes/backroom-panorama` 1880×900; spec docs/grafika/ekrany/backroom.md). Czas PŁYNIE (`open_backroom`
 # bez pauzy). Rama pełnoekranowa RoomFrameV3 (górny pasek z zasobami, dolny pas Piwnicy J4 z demonem). Na panoramie
-# tabliczki BackroomRoomSign (stan ze snapshotu `run.backroom.rooms`, taca `run.trophies`, Próg `run.survivors`)
+# tabliczki BackroomRoomSign (stan ze snapshotu `run.backroom.rooms`, taca `run.trophies`)
 # i niewidoczne pola kliknięcia nad pomieszczeniami. Klik tabliczki/pomieszczenia → wybór (obrys `blood`) + okno opisu
 # (nazwa · ROOM, opis, miniatura obiektu mapy wg stanu: `map_hooks_<n>` wg Trofeów,
 # kotły Alembiku) z przyciskiem: ENTER → `open_room`, zamknięte → okno Klucza (`use_key`), do zbudowania → `build_room`,
-# Próg → okno Progu (ThresholdPanel). Drugi klik wybranej tabliczki = ten sam przycisk. Na dole żetony `KEYS n`
+# Drugi klik wybranej tabliczki = ten sam przycisk. Na dole żetony `KEYS n`
 # (okno Klucza) i `HELPERS n / m`. Nic nie liczy: ceny, produkcja, stany – ze snapshotu i available_actions.
 class_name BackroomScreen
 extends Control
@@ -17,16 +17,14 @@ const POPUP_AT := Vector2(600, 300)
 const TOAST_S := 2.6
 const WIN_W := 428
 const THUMB := Vector2(96, 96)
-const THR_TAGS: Array[Vector2] = [Vector2(230, 712), Vector2(342, 712)]  # ceny pod postaciami panoramy
 ## Samouczek modalny (D250): dodatkowe cele pomieszczeń mapy (poza `room_<id>`) – rejestr docs/grafika/hint_targets.md
 const SPOT_HINTS := {"alembic": ["alembic"], "tray": ["trophy_tray"], "hooks": ["hooks"],
-	"chapel": ["chapel"], "furnace": ["furnace"], "threshold": ["threshold_room"]}
+	"chapel": ["chapel"], "furnace": ["furnace"]}
 ## pomieszczenie → [środek X tabliczki, góra tabliczki, pole kliknięcia (ekran)]
 const SPOTS := {
 	"alembic": [820, 132, Rect2(572, 120, 496, 584)],
 	"tray": [1286, 188, Rect2(1170, 180, 230, 240)],
 	"pawnshop": [1646, 152, Rect2(1420, 90, 480, 330)],  # D249: Lombard Ciała (od startu) na miejscu Kaplicy
-	"threshold": [266, 472, Rect2(20, 440, 480, 260)],
 	"hooks": [1262, 480, Rect2(1170, 440, 230, 260)],
 	"furnace": [1520, 480, Rect2(1400, 440, 220, 260)],
 	"scrapyard": [296, 778, Rect2(20, 720, 560, 255)],
@@ -42,10 +40,7 @@ var _win: J4Box = null
 var _win_key := ""
 var _keys_chip: J4Box
 var _helpers_chip: J4Box
-var _thr_tags: Control
 var _popup: KeyChoicePopup = null
-var _thr_popup: PanelContainer = null
-var _thr_panel: ThresholdPanel = null
 var _toast: PanelContainer
 var _toast_t := 0.0
 var _dirty := true
@@ -86,9 +81,6 @@ func _ready() -> void:
 		for h: String in SPOT_HINTS.get(id, []):
 			TutorialHint.tag(hot, h)
 		_ui.add_child(hot)
-	_thr_tags = Control.new()
-	_thr_tags.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_ui.add_child(_thr_tags)
 	for id: String in SPOTS:
 		var s := BackroomRoomSign.new()
 		s.pressed.connect(_on_pick.bind(id))
@@ -149,7 +141,6 @@ func refresh() -> void:
 		if _signs.has(id):
 			_sync_sign(id, tr(str(r.get("name_key", ""))), _status(r, acts))
 	_sync_tray()
-	_sync_threshold()
 	RoomFrameV3.set_chip_text(_keys_chip, tr("UI_KEYS_FMT").format({"n": Run.keys}))
 	var hs := SurvivorBits.helpers()
 	RoomFrameV3.set_chip_text(_helpers_chip, tr("UI_BR_HELPERS_FMT").format({"n": int(hs.get("count", 0)),
@@ -160,8 +151,6 @@ func refresh() -> void:
 	_sync_window(acts)
 	if _popup != null:
 		_popup.refresh()
-	if _thr_panel != null:
-		_thr_panel.refresh()
 
 
 func _sync_sign(id: String, title: String, line: Control, tag := "", corner := "") -> void:
@@ -182,29 +171,6 @@ func _sync_tray() -> void:
 		corner = tr("UI_BR_SPECIAL") if int(st.get("unseen_special", 0)) > 0 else ""
 	line.uppercase = true
 	_sync_sign("tray", tr("UI_TRAY"), line, "", corner)
-
-
-## Próg: tabliczka `THE THRESHOLD · n WAITING` + `DECIDE`, ceny w Duszach pod postaciami panoramy (do 2).
-func _sync_threshold() -> void:
-	var list := SurvivorBits.threshold()
-	var line := tr("UI_WAITING_FMT").format({"n": list.size()}) if not list.is_empty() \
-		else tr("UI_THRESHOLD_MAP_SUB")
-	_sync_sign("threshold", tr("UI_THRESHOLD"), UiBits.label(line, &"LabelLabel",
-		Pal.FLESH if not list.is_empty() else Pal.FLESH_DARK), tr("UI_BR_DECIDE") if not list.is_empty() else "")
-	UiBits.clear(_thr_tags)
-	for i in mini(list.size(), THR_TAGS.size()):
-		var s: Dictionary = list[i]
-		var tag := J4Box.make([[Pal.INK, 2], [Pal.BLOOD if SurvivorBits.is_rare(s) else Pal.PANEL, 2]], Pal.VOID, 0,
-			Vector4(8, 2, 8, 2))
-		var row := UiBits.hbox(6)
-		row.add_child(UiBits.currency_icon("souls"))
-		row.add_child(UiBits.label(str(SurvivorBits.souls_of(s))))
-		tag.add_child(row)
-		tag.tooltip_text = SurvivorBits.kind_text(s)
-		tag.mouse_filter = Control.MOUSE_FILTER_PASS
-		_thr_tags.add_child(tag)
-		tag.reset_size()
-		tag.position = Vector2(roundf(THR_TAGS[i].x - tag.size.x * 0.5), THR_TAGS[i].y)
 
 
 ## Linia stanu tabliczki: LOCKED · KEY / BUILD 60 15 / produkcja / stan kotłów, Haków, Pieca.
@@ -367,20 +333,14 @@ func _fill_kettles(k: HBoxContainer) -> void:
 
 
 func _title(id: String, r: Dictionary) -> String:
-	match id:
-		"tray":
-			return tr("UI_TRAY")
-		"threshold":
-			return tr("UI_THRESHOLD")
+	if id == "tray":
+		return tr("UI_TRAY")
 	return tr(str(r.get("name_key", "")))
 
 
 func _desc(id: String, r: Dictionary) -> String:
-	match id:
-		"tray":
-			return tr("UI_BR_TRAY_DESC")
-		"threshold":
-			return tr("UI_THRESHOLD_MAP_SUB").capitalize()
+	if id == "tray":
+		return tr("UI_BR_TRAY_DESC")
 	return tr(str(r.get("desc_key", "")))
 
 
@@ -390,8 +350,6 @@ func _thumb(id: String, r: Dictionary) -> StringName:
 	match id:
 		"tray":
 			return &"map_tray"
-		"threshold":
-			return &"map_door"
 		"alembic", "furnace":  # taśmy pracy to obiekty animowane – w miniaturze obiekt statyczny
 			var lk := str(r.get("state", "")) == "locked"
 			return StringName("map_%s_locked" % id) if lk else StringName("map_%s" % id)
@@ -406,12 +364,10 @@ func _thumb(id: String, r: Dictionary) -> StringName:
 	return StringName(art) if art != "" and UiAssets.has(StringName(art)) else &""
 
 
-## Akcja przycisku okna (do klucza zmiany): ENTER / BUILD / USE KEY / DECIDE.
+## Akcja przycisku okna (do klucza zmiany): ENTER / BUILD / USE KEY.
 func _btn_action(id: String, r: Dictionary, acts: Array) -> Dictionary:
 	if id == "tray":
 		return _action(acts, &"open_room", "room", "hooks")
-	if id == "threshold":
-		return {}
 	match str(r.get("state", "")):
 		"locked":
 			return _action(acts, &"use_key", "target", id)
@@ -423,9 +379,7 @@ func _btn_action(id: String, r: Dictionary, acts: Array) -> Dictionary:
 func _button(id: String, r: Dictionary, acts: Array) -> Button:
 	var state := str(r.get("state", ""))
 	var text := tr("UI_BR_ENTER")
-	if id == "threshold":
-		text = tr("UI_BR_DECIDE")
-	elif state == "locked":
+	if state == "locked":
 		text = tr("ACTION_USE_KEY")
 	elif state == "buildable":
 		text = tr("UI_BUILD")
@@ -433,7 +387,7 @@ func _button(id: String, r: Dictionary, acts: Array) -> Button:
 		return null  # Warsztat nie ma ekranu (D14b) – działa od otwarcia
 	var b := RoomBits.small_button(text + (" ›" if text == tr("UI_BR_ENTER") else ""), true)
 	var a := _btn_action(id, r, acts)
-	if id != "threshold" and state != "locked":
+	if state != "locked":
 		b.disabled = not bool(a.get("enabled", false))
 		if b.disabled:
 			b.tooltip_text = tr("WHY_%s" % str(a.get("why_disabled", "unknown")).to_upper())
@@ -444,9 +398,6 @@ func _button(id: String, r: Dictionary, acts: Array) -> Button:
 func _act(id: String) -> void:
 	var r := _room(id)
 	var acts := GameAPI.available_actions()
-	if id == "threshold":
-		open_threshold()
-		return
 	if id != "tray":
 		match str(r.get("state", "")):
 			"locked":
@@ -466,7 +417,7 @@ func _act(id: String) -> void:
 		_show_toast(tr("WHY_%s" % str(o.get("why_disabled", "unknown")).to_upper()))
 
 
-# --- okna Klucza i Progu (jak dotąd) ------------------------------------------------------------------------------
+# --- okno Klucza -------------------------------------------------------------------------------------------------
 
 ## Okno Klucza (D1) – `preselect` = pomieszczenie z kłódki albo "" (klik `KEYS n`).
 func open_key_popup(preselect: String) -> void:
@@ -485,38 +436,12 @@ func close_key_popup() -> void:
 
 
 func has_popup() -> bool:
-	return _popup != null or _thr_popup != null
+	return _popup != null
 
 
-## Esc w Piwnicy: najpierw okno Klucza / Progu.
+## Esc w Piwnicy: najpierw okno Klucza.
 func close_popup() -> void:
 	close_key_popup()
-	close_threshold()
-
-
-## Okno Progu: ThresholdPanel (karty z decyzjami) + `BACK`; czas płynie.
-func open_threshold() -> void:
-	close_threshold()
-	_thr_popup = UiBits.panel(&"PanelOffer")
-	_thr_popup.mouse_filter = Control.MOUSE_FILTER_STOP
-	var col := UiBits.vbox(12)
-	_thr_panel = ThresholdPanel.new()
-	col.add_child(_thr_panel)
-	var b := RoomBits.small_button(tr("UI_BACK"))
-	b.size_flags_horizontal = Control.SIZE_SHRINK_END
-	b.pressed.connect(close_threshold)
-	col.add_child(b)
-	_thr_popup.add_child(col)
-	_ui.add_child(_thr_popup)
-	_thr_popup.reset_size()
-	_thr_popup.position = Vector2(roundf((RoomFrameV3.SCREEN.x - _thr_popup.size.x) * 0.5), 300)
-
-
-func close_threshold() -> void:
-	if _thr_popup != null:
-		_thr_popup.queue_free()
-		_thr_popup = null
-		_thr_panel = null
 
 
 func _show_toast(text: String) -> void:

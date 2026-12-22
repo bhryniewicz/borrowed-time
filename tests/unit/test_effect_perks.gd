@@ -183,9 +183,8 @@ func test_remove_all_on_reset() -> void:
 	assert_almost_eq(fx.stat(&"start_sand"), 600.0, 0.0001)
 
 
-func test_survivor_chance_mult_read_by_resolve() -> void:
+func test_flock_price_one_ring_less() -> void:
 	_start(["pact_of_the_flock"])
-	assert_almost_eq(Run.effects.stat(&"survivor_chance_mult"), 1.5, 0.0001)
 	assert_eq(Run.chute.rings.size(), 3, "cena: 1 pierscien mniej")
 
 

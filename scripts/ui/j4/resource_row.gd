@@ -4,13 +4,12 @@
 # (UiBits.short_num: 1100 → „1.1k”), dokładna wartość w podpowiedzi; rozmiar 40 → 24 (do 5 znaków w slocie 94 px).
 # Krew, Dusze, Gniazda `used/total` (zębatka; w referencji `1/4` – rekomendacja Reżysera 27.11: liczba Maszyn /
 # Gniazd, nie Złom). Podpowiedź z SAMĄ nazwą waluty
-# (Z22) + szczegóły jak dotąd (Krew: Passa i Waga). Lata – pasek YearsStripJ4 w gzymsie pod walutami
-# (slot `years_strip`); Blizny i Złom w podpowiedzi klepsydry (HourglassNiche). Pasek Krew/Dusze i rząd małych walut
+# (Z22) + szczegóły jak dotąd (Krew: Passa i Waga). Blizny i Złom w podpowiedzi klepsydry (HourglassNiche). Pasek
+# Krew/Dusze i rząd małych walut
 # z v4 usunięte (§6).
 # 18.12.2026 (decyzje autora): ikony walut nie są już wpieczone w ramę – malowane sprite'y 22×24 ×2 (Nearest, 21
 # tokenów, styl ikon zakładek; art/v3/gen_panel_cur_icons.py) nad slotem liczby, mniejsze niż dawne, z większym
-# odstępem od górnej krawędzi ramki (kolumna = slot poszerzony w górę o ikonę). Pasek Lat (YearsStripJ4) zdjęty
-# z widoku (`SHOW_YEARS_STRIP`; „inaczej go zrealizujemy później”) – węzeł zostaje (kotwica `+2 YEARS`, samouczek).
+# odstępem od górnej krawędzi ramki (kolumna = slot poszerzony w górę o ikonę).
 # `blood_anchor` / `souls_anchor` – cel wylatujących liczb łupu (cellar.gd, Z09).
 # UI tylko czyta (Run, Meta, snapshot) – nic nie liczy.
 class_name ResourceRowJ4
@@ -21,8 +20,6 @@ const NUM_SHADOW := 2
 const ICON_GAP_V6 := 6  # dół ikony → góra slotu liczby (ikony rysowane przez grę, v6)
 ## 18.12.2026 (autor: „padding bottom na liczby minimalnie większy”): liczba o tyle px wyżej niż środek slotu
 const NUM_LIFT := 3
-## pasek Lat pod walutami – zdjęty z widoku 18.12.2026 (decyzja autora), komponent zostaje
-const SHOW_YEARS_STRIP := false
 const REFRESH_S := 0.5
 ## [klucz, id ikony, klucz nazwy w podpowiedzi, slot ramy, cele samouczka]
 const COLS := [
@@ -34,7 +31,6 @@ const COLS := [
 var _baked := bool(SidePanelSlots.meta("_baked_cur_icons", false))
 
 var _cols: Dictionary = {}  # klucz → {box: Control, icon: TextureRect, label: Label}
-var _strip: YearsStripJ4
 var _dirty := true
 var _t := 0.0
 ## Automat v3: wygrana już w stanie, ale jeszcze niepokazana (ReelHud dolicza ją, gdy nagroda dolatuje) – prezentacja
@@ -48,7 +44,7 @@ func _init() -> void:
 	var ids: Array = []
 	for c: Array in COLS:
 		ids.append(c[3])
-	var box := SidePanelSlots.union(ids + ["years_strip"])
+	var box := SidePanelSlots.union(ids)
 	position = box.position
 	size = box.size
 	custom_minimum_size = box.size
@@ -63,24 +59,6 @@ func _init() -> void:
 	TutorialHint.tag(self, "currency")
 	TutorialHint.tag(self, "scrap")
 	TutorialHint.tag(self, "scars")
-	var sr := SidePanelSlots.rect("years_strip")
-	_strip = YearsStripJ4.new()
-	_strip.name = "YearsStrip"
-	_strip.position = sr.position - box.position + Vector2(0, roundf((sr.size.y - YearsStripJ4.H) / 2.0))
-	_strip.size = Vector2(sr.size.x, YearsStripJ4.H)
-	_strip.mouse_filter = Control.MOUSE_FILTER_STOP
-	_strip.tooltip_text = tr("HUD_YEARS")
-	TutorialHint.tag(_strip, "years")
-	TutorialHint.tag(_strip, "shackles")
-	if SHOW_YEARS_STRIP:
-		add_child(_strip)
-	else:  # pasek sam ustawia `visible` – ukryty rodzic zdejmuje go z widoku (pozycja dla kotwicy zostaje)
-		var hold := Control.new()
-		hold.name = "YearsStripHidden"
-		hold.visible = false
-		hold.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(hold)
-		hold.add_child(_strip)
 
 
 ## Kolumna: obszar slotu (podpowiedź, najechanie), ikona natywna (Nearest) wyśrodkowana nad liczbą.
@@ -113,13 +91,12 @@ func _make_col(key: StringName, icon: StringName, name_key: String, r: Rect2) ->
 func _ready() -> void:
 	for s: Signal in [EventBus.life_started, EventBus.currency_changed, EventBus.streak_changed,
 			EventBus.scales_changed, EventBus.machine_built, EventBus.machine_dismantled, EventBus.trophy_hung,
-			EventBus.trophy_burnt, EventBus.years_changed, EventBus.scars_changed]:
+			EventBus.trophy_burnt, EventBus.scars_changed]:
 		s.connect(func(_p: Dictionary) -> void: _dirty = true)
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED:
-		_strip.tooltip_text = tr("HUD_YEARS")
 		_dirty = true
 
 
@@ -149,7 +126,7 @@ func _process(delta: float) -> void:
 			_bump.erase(k)
 		_dirty = true
 	_t -= delta
-	if _t <= 0.0:  # Lata płyną strumieniami – odświeżenie co REFRESH_S także bez zdarzenia
+	if _t <= 0.0:  # czas Passy w podpowiedzi – odświeżenie co REFRESH_S także bez zdarzenia
 		_t = REFRESH_S
 		_dirty = true
 	if _dirty and is_visible_in_tree():
@@ -173,10 +150,6 @@ func refresh() -> void:
 	_set_col(&"blood", UiBits.short_num(blood))
 	_set_col(&"souls", UiBits.short_num(souls))
 	_set_col(&"slots", str(Run.slots_used))  # autor 18.12: sama liczba zajętych; limit w podpowiedzi
-	_strip.set_view(snap.get("years_state", {}))
-	var thr := int(float((snap.get("years_state", {}) as Dictionary).get("threshold", 0.0)))
-	var yrs := int(float(snap.get("years", 0.0)))
-	_strip.tooltip_text = "%s %s" % [tr("HUD_YEARS"), "%d/%d" % [yrs, thr] if thr > 0 else str(yrs)]
 	_place()
 	# Passa i strefa Wagi → podpowiedź Krwi (Q-037: mnożnik ze snapshotu)
 	var streak: Dictionary = snap.get("streak", {})

@@ -8,9 +8,9 @@ extends Resource
 const MODES: Array[String] = ["any", "all"]
 ## Rodzaje warunkow odblokowania (CharacterSystem.goal_current): lives_played – AFTER LIVES (Meta.lives_played),
 ## recruited_total – zrekrutowani Ocaleni lacznie (Meta.character_goals), best_life_s – najdluzsze zycie (s),
-## best_years – najwiecej Lat w jednym zyciu (Meta.best_years = years_peak), lives_as – zycia rozegrane postacia z pola
+## lives_as – zycia rozegrane postacia z pola
 ## character (21.12.2026: poprzednia w kolejnosci). text_key warunku = tekst dla gracza (args {n, name}).
-const GOAL_KINDS: Array[String] = ["lives_played", "recruited_total", "best_life_s", "best_years", "lives_as"]
+const GOAL_KINDS: Array[String] = ["lives_played", "recruited_total", "best_life_s", "lives_as"]
 
 @export var id: StringName = &""
 ## Kolejnosc na ekranie wyboru (CHARACTER n / 5) i w miniaturach.

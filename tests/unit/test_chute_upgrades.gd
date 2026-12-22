@@ -11,6 +11,7 @@ var rec: RefCounted = null
 
 
 func before_each() -> void:
+	DB.balance.override("counter.shelf_size", 99)  # cala pula na polce
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true
@@ -107,7 +108,6 @@ func test_only_counter_and_ring_forged() -> void:
 	assert_eq(f.size(), Run.chute.rings.size() - n)
 	assert_eq(int(f[0]["index"]), n)
 	assert_eq(f[0]["source"], "counter:crowd")
-	assert_true(_counter_action("sieve").is_empty(), "Sito usuniete 21.12.2026")
 
 
 func test_shares_base() -> void:

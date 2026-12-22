@@ -1,8 +1,9 @@
 # Lada Demona (M4, Z6, C6, M8): pozycje z data/counter_items.json, ceny z formul w danych (sciezki balance.json →
 # counter), zakupy na zycie, oferta krysztalow odnawiana co counter.restock_s czasu zycia (stoi w pauzie) albo platnym
-# resetem (reset_offer, akcja counter_reset). 21.12.2026 (decyzja autora): tylko 7 towarow sklepu – bez Okupu,
-# najmu, Hartowania i pozycji za Lata. Efekt pozycji wykonuje EffectSystem.apply_effect
-# (zrodlo counter:<id>); pozycja z typem planned = NOT YET. Bez UI – ekran Lady czyta to_json() i woła
+# resetem (reset_offer, akcja counter_reset). Polka (22.12.2026, decyzja autora): counter.shelf_size towarow z puli
+# counter_items.json, losowanych strumieniem Rng "shop" na starcie zycia i przy resecie – kupic mozna tylko z polki.
+# Efekt pozycji wykonuje EffectSystem.apply_effect (zrodlo counter:<id>); pozycja z typem planned = NOT YET.
+# Bez UI – ekran Lady czyta to_json() i woła
 # GameAPI.decide(buy_counter). Specyfikacja: docs/mechaniki/08_trofea_haki_zaplecze_lada.md §2.5, API.md.
 # Instancja: Run.counter.
 class_name CounterSystem
@@ -11,6 +12,7 @@ extends RefCounted
 const SOURCE_PREFIX := "counter:"
 const TARGET_MACHINE: StringName = &"machine"
 const SOURCE_RESET: StringName = &"counter_reset"
+const STREAM: StringName = &"shop"
 const MODE_PERCENT: StringName = &"percent_of_blood"
 const MODE_FIXED: StringName = &"fixed"
 const MODE_GROWTH: StringName = &"growth"
@@ -18,13 +20,15 @@ const MODE_GROWTH: StringName = &"growth"
 const MODE_CHUTE_LEVEL: StringName = &"chute_level"
 ## Powody why_disabled (kolejnosc sprawdzania jak tu).
 const WHY_UNKNOWN: StringName = &"unknown"
+## Towar z puli, ktorego nie ma teraz na polce.
+const WHY_NOT_ON_SHELF: StringName = &"not_on_shelf"
 const WHY_NOT_YET: StringName = &"not_yet"
 const WHY_LOCKED: StringName = &"locked"
 const WHY_LIMIT: StringName = &"limit"
 const WHY_SOLD_OUT: StringName = &"sold_out"
 const WHY_NO_TARGET: StringName = &"no_target"
 const WHY_NO_CURRENCY: StringName = &"no_currency"
-## Reset sklepu: polka krysztalow pelna.
+## Reset sklepu: krysztaly pelne i w puli nie ma nic spoza polki.
 const WHY_NOTHING_TO_RESET: StringName = &"nothing_to_reset"
 ## Feedback 14.11.2026 (C): +1 SLOT przy pelnej posadzce (limit backroom.key_slot_max_spots wspolny z Kluczem).
 const WHY_FLOOR_FULL: StringName = &"floor_full"
@@ -34,6 +38,8 @@ const NUMERIC_FIELDS: Array[String] = ["value", "duration_s", "count"]
 var effects: EffectSystem
 ## Zakupy w zyciu: id pozycji -> liczba.
 var uses: Dictionary = {}
+## Towary na polce (id, w kolejnosci counter_items.json).
+var shelf: Array[StringName] = []
 ## Oferta krysztalow: id krysztalu -> sztuki.
 var offer: Dictionary = {}
 var restock_left_ticks: int = 0
@@ -67,6 +73,41 @@ func start_life() -> void:
 	resets = 0
 	offer = offer_max()
 	restock_left_ticks = _restock_ticks()
+	_draw_shelf()
+
+
+## Towary z puli, ktore da sie wystawic (efekt gotowy, odblokowane, bez wyczerpanego limitu zyciowego).
+func pool() -> Array[StringName]:
+	var out: Array[StringName] = []
+	for it: Variant in DB.counter_items:
+		var id := StringName(str((it as Dictionary).get("id", "")))
+		if not [WHY_NOT_YET, WHY_LOCKED, WHY_LIMIT, WHY_FLOOR_FULL].has(_item_block(id)):
+			out.append(id)
+	return out
+
+
+## Losuje polke: najpierw towary spoza obecnej, potem – gdy brakuje do shelf_size – obecne.
+func _draw_shelf() -> void:
+	var fresh: Array[StringName] = []
+	var rest: Array[StringName] = []
+	for id in pool():
+		(rest if shelf.has(id) else fresh).append(id)
+	Rng.shuffle(STREAM, fresh)
+	Rng.shuffle(STREAM, rest)
+	var picked := (fresh + rest).slice(0, maxi(0, int(DB.balance.get_value("counter.shelf_size", 0))))
+	shelf.clear()
+	for it: Variant in shelf_order(picked):
+		shelf.append(StringName(str((it as Dictionary)["id"])))
+
+
+## Definicje towarow o podanych id w kolejnosci counter_items.json.
+static func shelf_order(ids: Array) -> Array:
+	return DB.counter_items.filter(func(it: Dictionary) -> bool: return ids.has(StringName(str(it.get("id", "")))))
+
+
+## Definicje towarow na polce (akcje buy_counter, snapshot).
+func shelf_items() -> Array:
+	return shelf_order(shelf)
 
 
 ## Odnowienie oferty krysztalow (czas zycia bez pauz – na Ladzie stoi, bo Lada to pauza).
@@ -129,23 +170,33 @@ func limit_of(id: StringName) -> int:
 	return roundi(DB.balance.resolve_num(DB.counter_item(id).get("limit", 0)))
 
 
+## Blokada towaru niezalezna od polki, celu i waluty ("" = brak): unknown / not_yet / locked / limit / floor_full.
+func _item_block(id: StringName) -> StringName:
+	var it := DB.counter_item(id)
+	if it.is_empty():
+		return WHY_UNKNOWN
+	var type := StringName(str((it.get("effect", {}) as Dictionary).get("type", "")))
+	if not EffectSystem.is_implemented(type) or not DB.milestone_ready(it.get("milestone", "")):
+		return WHY_NOT_YET
+	if bool(it.get("requires_unlock", false)) and not effects.unlocked_items.has(id):
+		return WHY_LOCKED
+	var lim := limit_of(id)
+	if (lim > 0 and int(uses.get(id, 0)) >= lim) or price(id) < 0:
+		return WHY_LIMIT
+	if type == &"add_floor_slot" and (Run.backroom == null or Run.slots_total >= Run.backroom.max_spots()):
+		return WHY_FLOOR_FULL
+	return &""
+
+
 ## {ok, why}. check_target = false: bez sprawdzania celu (karta pozycji w UI przed wyborem Maszyny).
 func can_buy(id: StringName, params: Dictionary = {}, check_target: bool = true) -> Dictionary:
 	var it := DB.counter_item(id)
-	if it.is_empty():
-		return _no(WHY_UNKNOWN)
-	var effect: Dictionary = it.get("effect", {})
-	var type := StringName(str(effect.get("type", "")))
-	if not EffectSystem.is_implemented(type) or not DB.milestone_ready(it.get("milestone", "")):
-		return _no(WHY_NOT_YET)
-	if bool(it.get("requires_unlock", false)) and not effects.unlocked_items.has(id):
-		return _no(WHY_LOCKED)
-	var lim := limit_of(id)
+	if not it.is_empty() and not shelf.has(id):
+		return _no(WHY_NOT_ON_SHELF)
+	var block := _item_block(id)
+	if block != &"":
+		return _no(block)
 	var p := price(id)
-	if (lim > 0 and int(uses.get(id, 0)) >= lim) or p < 0:
-		return _no(WHY_LIMIT)
-	if type == &"add_floor_slot" and (Run.backroom == null or Run.slots_total >= Run.backroom.max_spots()):
-		return _no(WHY_FLOOR_FULL)
 	var c := str(it.get("offer", ""))
 	if c != "" and int(offer.get(c, 0)) <= 0:
 		return _no(WHY_SOLD_OUT)
@@ -212,17 +263,17 @@ func reset_price() -> int:
 	return ResolveSystem.round_currency(p * (effects.stat(&"price_mult_all") if effects != null else 1.0))
 
 
-## {ok, why}: nothing_to_reset (polka pelna) / no_currency.
+## {ok, why}: nothing_to_reset (krysztaly pelne, w puli nic spoza polki) / no_currency.
 func can_reset() -> Dictionary:
-	if offer == offer_max():
+	if offer == offer_max() and not pool().any(func(id: StringName) -> bool: return not shelf.has(id)):
 		return _no(WHY_NOTHING_TO_RESET)
 	if Run.currency_value(reset_currency()) < reset_price():
 		return _no(WHY_NO_CURRENCY)
 	return {"ok": true, "why": &""}
 
 
-## Reset (sprawdz can_reset): zaplata, pelna oferta, licznik odnowienia od nowa -> counter_reset. Oferta nie ma dzis
-## nic losowego – gdy bedzie, losowanie idzie tutaj (strumien Rng offers). Limity i ceny zakupow bez zmian.
+## Reset (sprawdz can_reset): zaplata, nowa polka, pelna oferta krysztalow, licznik odnowienia od nowa ->
+## counter_reset {.., items: [id]}. Limity i ceny zakupow w zyciu bez zmian.
 func reset_offer() -> Dictionary:
 	var p := reset_price()
 	var cur := reset_currency()
@@ -231,7 +282,9 @@ func reset_offer() -> Dictionary:
 	resets += 1
 	offer = offer_max()
 	restock_left_ticks = _restock_ticks()
+	_draw_shelf()
 	var payload := {"currency": String(cur), "price": p, "resets": resets, "offer": offer.duplicate(),
+		"items": shelf.map(func(id: StringName) -> String: return String(id)),
 		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks)}
 	EventBus.emit(&"counter_reset", payload)
 	return payload
@@ -242,7 +295,7 @@ func reset_offer() -> Dictionary:
 ## Stan Lady dla UI i botow (API.md §4.1 counter).
 func to_json() -> Dictionary:
 	var items: Array = []
-	for it: Variant in DB.counter_items:
+	for it: Variant in shelf_items():
 		var d: Dictionary = it
 		var id := StringName(str(d.get("id", "")))
 		var can := can_buy(id, {}, false)

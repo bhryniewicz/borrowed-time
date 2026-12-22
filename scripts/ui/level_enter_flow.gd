@@ -1,4 +1,4 @@
-# LevelEnterFlow – spina drogę do poziomu: teczki Kręgów i druki (LevelSelectScreen) → pieczątka wejścia
+# LevelEnterFlow – spina drogę do poziomu: teczki Kręgów i klik w druk (LevelSelectScreen) → pieczątka wejścia
 # (LevelEnterStamp: uderzenie → czerń) → `begin_life {circle, level}` pod czernią → rozjaśnienie na Piwnicy.
 # `attach(main)` w main.gd; ekran rozpoznaje po `screen_changed` routera. Decyzja idzie dopiero po animacji, raz –
 # ekran sam blokuje wejście po zatwierdzeniu druku (`release()`, gdy logika odmówi).
@@ -8,8 +8,6 @@ extends Node
 
 const SCREEN := &"level_select"
 const SETTLE_FRAMES := 2  # klatki czerni po podmianie ekranu – Piwnica ma już pełny układ
-
-static var _seen: Dictionary = {}  # Kręgi już namalowane w tej sesji (na zapas, gdy snapshot nie ma `seen`)
 
 var _main: Node
 
@@ -26,23 +24,18 @@ static func levels() -> Dictionary:
 	return GameAPI.snapshot().get("levels", {})
 
 
-## Świeżo otwarty Krąg, którego teczki gracz jeszcze nie widział; 0 – brak. `seen` z logiki albo, gdy go brak:
-## żaden poziom nie był grany i teczka nie malowała się w tej sesji.
-static func unseen_circle(data: Dictionary) -> int:
-	for c: Dictionary in data.get("circles", []):
-		var n := int(c.get("circle", 0))
-		var played := (c.get("levels", []) as Array).any(func(lv: Dictionary) -> bool:
-			return str(lv.get("state", "")) == "closed" or lv.get("best") != null)
-		if bool(c.get("unlocked", false)) and not bool(c.get("seen", played or _seen.has(n))):
-			return n
-	return 0
-
-
-static func mark_seen(circle: int) -> void:
-	_seen[circle] = true
-	if not GameAPI.available_actions().filter(func(a: Dictionary) -> bool:
-			return str(a.get("id", "")) == "circle_seen").is_empty():
-		GameAPI.decide({"id": "circle_seen", "params": {"circle": circle}})
+## Pierwsze wejście w Krąg (`circle` – wpis `levels().circles[]`): druki malują się raz; zapisuje to logika
+## (`circle_seen`) i sam wpis, więc powrót do teczek i ponowne otwarcie już nie malują.
+static func take_unseen(circle: Dictionary) -> bool:
+	if bool(circle.get("seen", true)):
+		return false
+	circle["seen"] = true
+	var n := int(circle.get("circle", 0))
+	for a in GameAPI.available_actions():
+		if a["id"] == &"circle_seen" and int(a["params"].get("circle", 0)) == n:
+			GameAPI.decide({"id": "circle_seen", "params": {"circle": n}})
+			break
+	return true
 
 
 func _ready() -> void:

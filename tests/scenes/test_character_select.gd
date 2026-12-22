@@ -141,25 +141,55 @@ func test_begin_opens_level_select_with_character() -> void:
 
 
 func test_begin_styles_keep_text_and_start() -> void:
-	for v in [0, 1, 2, 3]:
+	for v in [1, 2, 3, 4]:
 		CharBeginButton.style = v
-		CharTitleFont.style = v
 		var s := _screen("butcher")
 		var b := s.get_node("BeginLife") as Button
 		assert_eq(b.text, tr("UI_BEGIN"), "napis, styl %d" % v)
 		assert_false(b.disabled)
 		assert_true(Rect2(0, 0, 1920, 1080).encloses(Rect2(b.position, b.size)), "w kadrze, styl %d" % v)
-	CharBeginButton.style = 0
-	CharTitleFont.style = 0
+	CharBeginButton.style = 1
+
+
+func test_banner_title_case_and_fit() -> void:
+	assert_eq(ScreenBanner.title_case("KRĄG VIII · OSZUSTWO"), "Krąg VIII · Oszustwo")
+	assert_eq(ScreenBanner.title_case("CIRCLES OF HELL"), "Circles of Hell")
+	var b := ScreenBanner.attach(self, "UI_SUMMARY_WON")
+	autofree(b)
+	b.set_title("A".repeat(60))  # dużo za długi – najmniejszy rozmiar
+	assert_eq(b._label.get_theme_font_size(&"font_size"), ScreenBanner.FONT_MIN)
+	b.set_title("UI_SUMMARY_WON")
+	assert_eq(b._label.get_theme_font_size(&"font_size"), ScreenBanner.FONT_SIZE)
+	assert_lt(b._label.position.x + b._label.size.x, b._mid_w * ScreenBanner.SCALE, "napis na pasie tkaniny")
+
+
+func test_worker_card_fits_paper() -> void:
+	for locale: String in ["pl", "en"]:
+		TranslationServer.set_locale(locale)
+		for v in [1, 2, 3]:
+			CharInfoBody.layout = v
+			for c: Dictionary in GameAPI.snapshot()["characters"]:
+				var host := Control.new()
+				add_child_autofree(host)
+				CharInfoBody.fill(host, c)
+				await wait_process_frames(1)
+				for l: Label in host.find_children("*", "Label", true, false):
+					var r := l.get_global_rect()
+					assert_true(r.end.x <= CharInfoBody.W and r.end.y <= CharInfoBody.paper_size().y - 10.0,
+						"%s układ %d %s: %s" % [c["id"], v, locale, l.text])
+	CharInfoBody.layout = 1
+	TranslationServer.set_locale("en")
 
 
 func test_info_panel_has_charges_without_start_machine() -> void:
-	for v in [1, 2]:
+	for v in [1, 2, 3]:
 		CharInfoBody.layout = v
 		var s := _screen("butcher")
 		var texts := s._body.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
 		var n := int((s._cur()["class_power"] as Dictionary)["max"])
-		assert_has(texts, tr("UI_CS_CHARGES_FMT").format({"n": n}))
+		assert_has(texts, tr("UI_CS_CHARGES"))
+		assert_has(texts, str(n))
+		assert_has(texts, tr("UI_CHAR_WORKER_FMT").format({"n": 2}))
 		assert_does_not_have(texts, tr(str(DB.machine(StringName(str(s._cur()["start_machine"]))).get("name_key"))))
 	CharInfoBody.layout = 1
 

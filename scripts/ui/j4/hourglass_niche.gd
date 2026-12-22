@@ -5,7 +5,7 @@
 # `hourglass_alarm_flow`, pauza – bieżąca klatka stoi; brak taśmy – statyka `ui_hourglass` / `ui_hourglass_alarm`),
 # filtr liniowy z manifestu, wpisana w slot bez rozciągania i wyśrodkowana. Timer: Silkscreen 40 `bone`, cień `ink` 3,
 # wyśrodkowany w slocie `timer`; alarm – `alarm`, pauza – `flesh-dark`. Liczby usunięte z panelu (tempo, numer życia,
-# limit zabójstw, Lata, aktywne efekty) są w podpowiedzi po najechaniu (F9 – widoczne przed decyzją).
+# limit zabójstw, aktywne efekty) są w podpowiedzi po najechaniu (F9 – widoczne przed decyzją).
 # UI tylko czyta (Run, Hourglass) – nic nie liczy.
 # 18.12.2026 (punkt C makiety panelu, SidePanelJ4.LAYOUT_C): koszt pociągnięcia wajchy (ikona klepsydry + m:ss,
 # `available_actions` `pull_lever.cost.sand_s` – ten sam co pod wajchą) jako druga linia tabliczki timera: wąska
@@ -222,7 +222,7 @@ func _show_glass(alarm: bool) -> void:
 	UiAssets.apply_filter(_glass, sid)
 
 
-## Podpowiedź: tempo i życie, limit piasku z zabójstw, Lata, pauza, aktywne efekty (snapshot `run`).
+## Podpowiedź: tempo i życie, limit piasku z zabójstw, pauza, aktywne efekty (snapshot `run`).
 func _tip() -> String:
 	if not Run.is_alive:
 		return ""
@@ -234,10 +234,6 @@ func _tip() -> String:
 	lines.append("%s %s" % [tr("HUD_KILLS"), tr("HUD_KILLS_CAP").format({
 		"given": Hourglass.format_seconds(roundi(Hourglass.kill_bonus_given_s())),
 		"cap": Hourglass.format_seconds(roundi(cap))})])
-	var thr := int(float((snap.get("years_state", {}) as Dictionary).get("threshold", 0.0)))
-	var yrs := int(float(snap.get("years", 0.0)))
-	lines.append(tr("UI_YEARS_THRESHOLD_FMT").format({"n": yrs, "max": thr}) if thr > 0
-			else tr("UI_YEARS_FMT").format({"n": yrs}))
 	# v5: Blizny i Złom bez miejsca w panelu (pakiet 2 §5) – w podpowiedzi klepsydry
 	lines.append("%s %d · %s %d" % [tr("HUD_SCARS"), int(((snap.get("cellar_panel", {}) as Dictionary).get(
 		"scar_tree", {}) as Dictionary).get("scars", Meta.scars)), tr("HUD_SCRAP"), Run.scrap])

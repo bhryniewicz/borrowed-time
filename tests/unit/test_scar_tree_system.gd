@@ -6,6 +6,7 @@ const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
 const TMP := preload("res://tests/tmp_paths.gd")
 
 const PerkTree := preload("res://tests/fixtures/perk_tree.gd")
+const Flow := preload("res://tests/fixtures/flow.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
 var tree: PerkTree
@@ -16,6 +17,7 @@ func before_each() -> void:
 	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
 	EventBus.disable_log()
 	GameAPI.end_life(&"test")
+	Flow.reset_between()
 	Meta.reset()
 	Meta.characters_unlocked = [&"condemned", &"butcher"] as Array[StringName]  # bez planszy odblokowania po 1. zyciu
 	tree = PerkTree.new()

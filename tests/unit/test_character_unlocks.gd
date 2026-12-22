@@ -120,11 +120,11 @@ func test_mode_all() -> void:
 	d.order = 99
 	d.boon = [{"type": "stat_mod", "stat": "start_sand", "op": "add", "value": 5}] as Array[Dictionary]
 	d.bane = [{"type": "stat_mod", "stat": "sand_rate_mult", "op": "mult", "value": 1.05}] as Array[Dictionary]
-	d.unlock = {"mode": "all", "goals": [{"kind": "lives_played", "target": 1}, {"kind": "best_years", "target": 10}]}
+	d.unlock = {"mode": "all", "goals": [{"kind": "lives_played", "target": 1}, {"kind": "lives_played", "target": 2}]}
 	(DB.defs[&"characters"] as Dictionary)[d.id] = d
 	_life()
 	assert_false(Meta.characters_unlocked.has(d.id), "all: sam warunek zyc nie wystarcza")
-	_life(func() -> void: Run.years_peak = 10.0)
+	_life()
 	assert_true(Meta.characters_unlocked.has(d.id), "all: oba spelnione")
 	DB.reload()
 

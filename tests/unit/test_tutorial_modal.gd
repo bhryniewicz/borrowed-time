@@ -19,7 +19,7 @@ func before_each() -> void:
 	Meta.reset()
 	Meta.characters_unlocked = [&"condemned", &"butcher"] as Array[StringName]  # bez planszy odblokowania po 1. zyciu
 	# Start zycia bez kwestii fali/podlogi/roku (licza czas takze w pauzie okna INTRO – T2).
-	for f: String in ["FIRST_WAVE", "FULL_FLOOR", "FIRST_YEARS"]:
+	for f: String in ["FIRST_WAVE", "FULL_FLOOR", "FIRST_UNREST"]:
 		Meta.tutorial_flags[f] = true
 	# Fala 2: INTRO ma wiele krokow – testy silnika na jednym kroku (DB.reload w after_each przywraca dane);
 	# prawdziwe kroki INTRO sprawdza test_intro_real_steps.
@@ -65,7 +65,7 @@ func _close() -> Dictionary:
 func _quiet_life() -> void:
 	GameAPI.start_life({"seed": 1})
 	_close()
-	for f: String in ["FIRST_WAVE", "FULL_FLOOR", "FIRST_YEARS"]:
+	for f: String in ["FIRST_WAVE", "FULL_FLOOR", "FIRST_UNREST"]:
 		Meta.tutorial_flags[f] = true
 	Run.tutorial.pending.clear()
 	Run.demon.clear()
@@ -272,7 +272,7 @@ func test_modal_entries_schema() -> void:
 		assert_eq(bool(e.get("modal", true)), not nonmodal.has(str(e["flag"])), "modal %s" % e["flag"])
 		assert_false(TutorialSystem.steps_of(e).is_empty())
 	assert_true(TutorialSystem.entry_of(&"FIRST_SAND").is_empty(), "INTRO zastapilo FIRST_SAND")
-	for k in ["TIME", "PARTS", "CRYSTAL", "CURRENCY", "BOON", "YEARS", "SUMMON", "PACT"]:
+	for k in ["TIME", "PARTS", "CRYSTAL", "CURRENCY", "BOON", "SUMMON", "PACT"]:
 		assert_false(TutorialSystem.entry_of(StringName("FIRST_CARD_" + k)).is_empty(), k)
 
 

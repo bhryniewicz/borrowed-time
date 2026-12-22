@@ -143,7 +143,6 @@ func test_gambler_charges_on_win_spin() -> void:
 func test_bonus_spins_do_not_charge() -> void:
 	_as("clockmaker")
 	DB.balance.override("reels.bonus.spins", 2)
-	DB.balance.override("reels.bonus.triggers.tier_min", 0)
 	DB.balance.override("reels.bonus.triggers.sym_line", "blood")
 	_bag(BAG_BLOOD)
 	_pull()  # wyzwala bonus

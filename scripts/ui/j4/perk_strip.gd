@@ -367,7 +367,7 @@ static func perk_item(def: Resource) -> Dictionary:
 	if pact:  # cena Paktu (klucz `_PRICE` obok nazwy) – liczby z desc_args definicji
 		var pk := str(def.get(&"name_key")).replace("_NAME", "_PRICE")
 		if TranslationServer.translate(pk) != pk:
-			price = TranslationServer.translate("UI_YEARS_PREVIEW_PRICE_FMT").format(
+			price = TranslationServer.translate("UI_PERK_PRICE_FMT").format(
 				{"t": TextFmt.desc(pk, def.get(&"desc_args"), def)})
 	return {"id": str(def.get(&"id")), "icon_id": str(def.get(&"icon_id")), "name_key": str(def.get(&"name_key")),
 		"desc_key": key, "desc": TextFmt.desc(key, def.get(&"desc_args"), def), "kind": "pact" if pact else "perk",

@@ -2,12 +2,12 @@
 # i zakupy prawdziwe (GameAPI: open_scar_tree, buy_perk, reset_tree); klik i ruch myszy przez viewport.
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/staff_file_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 10 -- \
-#   [--tab=<gałąź>] [--hover=<perk>] [--scars=N] [--full=1] [--empty=1] [--locale=pl] [--motion=reduced] \
-#   [--steps=tab:machines,wheel:3,buy:quartz_seed,reset]
-#   --steps – kolejne czynności (film): `tab:` klik w zakładkę, `wheel:` ząbki kółka nad arkuszem (minus = w górę),
-#   `buy:` klik w wiersz, `hover:` najechanie (oba przewijają, gdy wiersza nie
-#   widać), `reset` – RESET i potwierdzenie; --full – wszystko kupione; --empty – nic; po ostatnim kroku film
-#   kończy się sam.
+#   [--tab=<gałąź>] [--hover=<perk>] [--tip=<gałąź>] [--modal=1] [--mystery=1|2|3] [--scars=N] [--full=1] [--empty=1] \
+#   [--locale=pl] [--motion=reduced] [--steps=tab:machines,buy:quartz_seed,tip:pact,modal,reset,back]
+#   --mystery – wariant zasłony utajnionych pozycji (1 tusz, 2 zszycie, 3 kariera); --tip – dymek języczka;
+#   --modal – okno resetu; --full – wszystko kupione; --empty – nic; --steps – kolejne czynności (film): `tab:` klik
+#   w języczek, `buy:` klik w wiersz, `hover:`, `reset` – RESET i potwierdzenie, `wait:s`, `back` – WRÓĆ; po
+#   ostatnim kroku film kończy się sam.
 extends Node
 
 const SCREEN := preload("res://scenes/screens/scar_tree/scar_tree.tscn")
@@ -38,6 +38,7 @@ func _ready() -> void:
 		Meta.perks_owned.append(own[i])
 		Meta.perks_paid[String(own[i])] = 5 + i
 	Meta.scars = int(_opt.get("scars", 44))
+	StaffFileVeil.style = int(_opt.get("mystery", StaffFileVeil.INK))
 	GameAPI.decide({"id": "open_scar_tree"})
 	_screen = SCREEN.instantiate() as ScarTreeScreen
 	add_child(_screen)
@@ -47,10 +48,13 @@ func _ready() -> void:
 
 
 func _run() -> void:
-	await _wait(1.6 if _opt.has("steps") else 0.4)
+	await _wait(1.6)
 	if _opt.has("hover"):
-		_screen._page.reveal(str(_opt["hover"]), false)
 		_move(_at(_screen.find_child("Row_" + str(_opt["hover"]), true, false)))
+	if _opt.has("tip"):
+		_move(_at(_screen.find_child("Tab_" + str(_opt["tip"]), true, false)) + Vector2(12, 0))
+	if _opt.has("modal"):
+		_screen._open_modal()
 	if not _opt.has("steps"):
 		return
 	for st: String in str(_opt["steps"]).split(",", false):
@@ -58,41 +62,29 @@ func _run() -> void:
 		match st.get_slice(":", 0):
 			"tab":
 				await _press("Tab_" + arg)
-			"wheel":
-				await _wheel(int(arg))
 			"buy":
-				_screen._page.reveal(arg)
-				await _wait(0.4)
 				await _press("Row_" + arg)
+				await _wait(0.7)
 			"hover":
-				_screen._page.reveal(arg)
-				await _wait(0.4)
 				_move(_at(_screen.find_child("Row_" + arg, true, false)))
+			"tip":
+				_move(_at(_screen.find_child("Tab_" + arg, true, false)) + Vector2(12, 0))
+				await _wait(0.6)
+			"wait":
+				await _wait(float(arg))
+			"back":
+				await _press("Back")
 			"reset":
 				await _press("Reset")
+				await _wait(0.9)
 				await _press("Go")
-		await _wait(0.8)
+		await _wait(0.45)
 	await _wait(0.6)
 	get_tree().quit()
 
 
-func _wheel(n: int) -> void:
-	_move(Vector2(1000, 560))
-	for k in absi(n):
-		var e := InputEventMouseButton.new()
-		e.button_index = MOUSE_BUTTON_WHEEL_DOWN if n > 0 else MOUSE_BUTTON_WHEEL_UP
-		e.pressed = true
-		e.position = Vector2(1000, 560)
-		e.global_position = e.position
-		get_viewport().push_input(e)
-		var up := e.duplicate() as InputEventMouseButton  # bez puszczenia viewport trzyma fokus myszy na arkuszu
-		up.pressed = false
-		get_viewport().push_input(up)
-		await _wait(0.12)
-
-
 func _press(node: String) -> void:
-	var p := _at(_screen.find_child(node, true, false))
+	var p := _at(_screen.find_child(node, true, false)) + Vector2(12 if node.begins_with("Tab_") else 0, 0)
 	_move(p)
 	await _wait(0.45)
 	for down: bool in [true, false]:

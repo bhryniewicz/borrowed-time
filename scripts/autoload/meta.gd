@@ -2,7 +2,7 @@
 # Zapis: Save (user://save.json). Specyfikacja: docs/mechaniki/API.md §Meta.
 # Schemat 2 (M3): active_pact, best_life_s, totals.trials_won. Schemat 3 (M5): perk_choices, last_life_top_family.
 # Schemat 4 (M6): carried_helper (One Stays – klasa pomocnika na nastepne zycie).
-# Schemat 5 (M9): wins (wygrane gry – koniec gry na dowolnym Kregu), best_years (najwiecej lat w zyciu – years_peak);
+# Schemat 5 (M9): wins (wygrane poziomy);
 # circle_unlocked – od schematu 7 liczone z levels_closed.
 # Schemat 6 (M11): last_character (ostatnio wybrana postac), pact_circle (Krag, na ktorym wybrano Pakt na
 # ScreenPactChoice; 0 = brak wyboru), character_goals {recruited_total, lives_by_character}; Skazaniec zawsze
@@ -11,10 +11,11 @@
 # {wave, time_s}}, circles_seen [krag], last_circle, last_level.
 # circle_unlocked = odczyt z levels_closed (najwyzszy otwarty Krag); setter
 # (debug, testy, migracja): Kregi ponizej n zamkniete w calosci, reszta czysta.
+# Schemat 8 (22.12.2026): level_times {"krag:poziom": s} – najkrotszy czas zamkniecia poziomu.
 # Starszy slownik -> migrate() przy load_from_dict().
 extends Node
 
-const SCHEMA_VERSION := 7
+const SCHEMA_VERSION := 8
 ## Usuniete 21.12.2026 razem z zakupem i celami schematow (zwrot Blizn przy wczytaniu – _refund_removed_perks).
 const REMOVED_PERKS: Array[String] = ["torn_corner", "remembered_drawing", "cheaper_ink"]
 ## Stare id perkow -> obecne (stosowane przy kazdym wczytaniu, niezaleznie od schematu; idempotentne).
@@ -43,6 +44,8 @@ var tutorial_flags: Dictionary = {}
 var levels_closed: Array[String] = []
 ## Rekordy poziomow: "krag:poziom" -> {wave: int, time_s: float}.
 var level_best: Dictionary = {}
+## Najkrotszy czas ZAMKNIECIA poziomu [s]: "krag:poziom" -> float (brak = niezaliczony).
+var level_times: Dictionary = {}
 ## Ostatnio wybrany Krag i poziom (begin_life; po pierwszym zamknieciu – nowo otwarty).
 var last_circle: int = 1
 ## Kregi, ktorych obrazek teczki gracz juz widzial malowany (akcja circle_seen; snapshot levels.circles[].seen).
@@ -70,9 +73,8 @@ var perk_choices: Dictionary = {}
 var last_life_top_family: StringName = &""
 ## M6: pomocnik zabrany przez One Stays (&"" / executioner / confessor) – HelperSystem.start_life go zuzywa.
 var carried_helper: StringName = &""
-## M9: wygrane (game_won) i rekord lat w zyciu (years_peak).
+## M9: wygrane poziomy.
 var wins: int = 0
-var best_years: float = 0.0
 
 
 func _init() -> void:
@@ -92,6 +94,7 @@ func reset() -> void:
 	tutorial_flags = {}
 	levels_closed = []
 	level_best = {}
+	level_times = {}
 	circles_seen = []
 	last_circle = 1
 	last_level = 1
@@ -101,7 +104,6 @@ func reset() -> void:
 	last_life_top_family = &""
 	carried_helper = &""
 	wins = 0
-	best_years = 0.0
 	totals = {}
 	for key in TOTALS_KEYS:
 		totals[key] = 0
@@ -124,6 +126,7 @@ func to_dict() -> Dictionary:
 		"circle_unlocked": circle_unlocked,
 		"levels_closed": levels_closed.duplicate(),
 		"level_best": level_best.duplicate(true),
+		"level_times": level_times.duplicate(),
 		"circles_seen": circles_seen.duplicate(),
 		"last_circle": last_circle,
 		"last_level": last_level,
@@ -134,7 +137,6 @@ func to_dict() -> Dictionary:
 		"last_life_top_family": String(last_life_top_family),
 		"carried_helper": String(carried_helper),
 		"wins": wins,
-		"best_years": best_years,
 	}
 
 
@@ -185,7 +187,6 @@ func load_from_dict(src: Dictionary) -> void:
 	last_life_top_family = StringName(str(d.get("last_life_top_family", "")))
 	carried_helper = StringName(str(d.get("carried_helper", "")))
 	wins = maxi(0, int(d.get("wins", 0)))
-	best_years = maxf(0.0, float(d.get("best_years", 0.0)))
 
 
 func _load_levels(d: Dictionary) -> void:
@@ -209,6 +210,13 @@ func _load_levels(d: Dictionary) -> void:
 			if b is Dictionary:
 				level_best[str(k)] = {"wave": int((b as Dictionary).get("wave", 0)),
 					"time_s": float((b as Dictionary).get("time_s", 0.0))}
+	level_times = {}
+	var times: Variant = d.get("level_times", {})
+	if times is Dictionary:
+		for k: Variant in times:
+			var t := float((times as Dictionary)[k])
+			if t > 0.0:
+				level_times[str(k)] = t
 	last_circle = maxi(1, int(d.get("last_circle", 1)))
 	last_level = maxi(1, int(d.get("last_level", 1)))
 
@@ -223,10 +231,11 @@ static func _closed_below(n: int) -> Array[String]:
 
 
 ## Migracja slownika Meta do SCHEMA_VERSION (brak pola schema = 1).
+## 7 -> 8 (22.12.2026): level_times z level_best zamknietych poziomow (rekord na ostatniej fali).
 ## 6 -> 7 (21.12.2026): Kregi ponizej dawnego circle_unlocked = 3/3, ostatni wybor = dawny najwyzszy Krag, poziom 1.
 ## 5 -> 6 (M11): characters_unlocked [condemned] (gdy brak), character_goals {}, last_character condemned,
 ## pact_circle 0 (wybor Paktu na Kregu V+ jeszcze raz – ScreenPactChoice).
-## 4 -> 5 (M9): wins 0, best_years 0.
+## 4 -> 5 (M9): wins 0 (dawne best_years ignorowane od 22.12.2026).
 ## 3 -> 4 (M6): carried_helper "".
 ## 2 -> 3 (M5): perk_choices {}, last_life_top_family "".
 ## 1 -> 2 (M3): active_pact "", best_life_s 0,
@@ -257,7 +266,6 @@ static func migrate(src: Dictionary) -> Dictionary:
 		d["schema"] = 4
 	if int(d.get("schema", 1)) < 5:
 		d["wins"] = int(d.get("wins", 0))
-		d["best_years"] = float(d.get("best_years", 0.0))
 		d["schema"] = 5
 	if int(d.get("schema", 1)) < 6:
 		var ch: Variant = d.get("characters_unlocked", [])
@@ -274,6 +282,9 @@ static func migrate(src: Dictionary) -> Dictionary:
 		d["last_circle"] = top
 		d["last_level"] = 1
 		d["schema"] = 7
+	if int(d.get("schema", 1)) < 8:
+		d["level_times"] = _times_from_best(d)
+		d["schema"] = 8
 	_apply_perk_aliases(d)
 	_refund_removed_perks(d)
 	return d
@@ -355,4 +366,23 @@ static func _strings_to_names(v: Variant) -> Array[StringName]:
 	if v is Array:
 		for s: Variant in v:
 			out.append(StringName(str(s)))
+	return out
+
+
+## Czasy zamkniecia ze starego zapisu: zamkniety poziom z rekordem na ostatniej fali.
+static func _times_from_best(d: Dictionary) -> Dictionary:
+	var out := {}
+	var best: Variant = d.get("level_best", {})
+	var closed: Variant = d.get("levels_closed", [])
+	if not best is Dictionary or not closed is Array:
+		return out
+	for k: Variant in closed:
+		var b: Variant = (best as Dictionary).get(str(k), null)
+		var parts := str(k).split(":")
+		if not b is Dictionary or parts.size() < 2:
+			continue
+		var total := LevelSystem.waves(int(parts[0]), int(parts[1]))
+		var t := float((b as Dictionary).get("time_s", 0.0))
+		if total > 0 and int((b as Dictionary).get("wave", 0)) >= total and t > 0.0:
+			out[str(k)] = t
 	return out

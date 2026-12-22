@@ -188,31 +188,6 @@ func test_opal_verdict_soul() -> void:
 	assert_eq(int(m.last_loot["souls"]), 1, "Dusza z Opalu w łupie cyklu (LootPop)")
 
 
-func test_opal_trial_survivor_x2() -> void:
-	var m := _machine(&"key_chest", &"opal")
-	# 30 pkt × 2 = 60% (cap 0.9 nie dotyka) – 4000 ocaleń na strumieniu loot.
-	Rng.set_seed(5)
-	var hits := 0
-	var n := 4000
-	for i in n:
-		var o := Run.resolve._spare(m, DB.machine(&"key_chest"), _victim(), 1.15, true)
-		if bool(o["survivor"]):
-			hits += 1
-	assert_almost_eq(hits / float(n), 0.3 * _b("crystals.opal_trial_survivor_mult") * 1.0, 0.03)
-
-
-func test_opal_penance_survivor_points() -> void:
-	var m := _machine(&"glass_walk", &"opal")
-	Rng.set_seed(6)
-	var hits := 0
-	var n := 4000
-	for i in n:
-		var o := Run.resolve._spare(m, DB.machine(&"glass_walk"), _victim(), 1.0, false)
-		if bool(o["survivor"]):
-			hits += 1
-	assert_almost_eq(hits / float(n), _b("crystals.opal_penance_survivor") / 100.0, 0.02, "Pokuta tier I 0 + 15 pkt")
-
-
 func test_insert_requires_slot() -> void:
 	DB.balance.override("floor.debug_crystal_tier1", false)
 	var m := _machine(&"sand_cage")

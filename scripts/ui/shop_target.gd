@@ -1,0 +1,60 @@
+# ShopTarget – wybór Maszyny dla towaru z celem (Szał `frenzy`): okienko nad rzędem półki, tytuł i po jednym
+# przycisku na Maszynę (ikona i nazwa). Jeden przycisk = jedna akcja `buy_counter {item, machine}` z available_actions;
+# klik oddaje ją przez `chosen`, zakup robi ShopScreen. Esc / drugi klik w towar zamyka. Nic nie liczy.
+class_name ShopTarget
+extends PanelContainer
+
+signal chosen(act: Dictionary)
+
+const ICON := Vector2(40, 40)
+const OPT := Vector2(170, 88)
+const COLS := 6
+
+var key := ""
+
+
+static func make(item_key: String, acts: Array) -> ShopTarget:
+	var p := ShopTarget.new()
+	p.name = "Target"
+	p.key = item_key
+	p.theme_type_variation = &"PanelOffer"
+	p.mouse_filter = Control.MOUSE_FILTER_STOP
+	var col := UiBits.vbox(12)
+	p.add_child(col)
+	var title := UiBits.label(p.tr("WHY_NO_TARGET"), &"LabelTitle", Pal.BONE)
+	title.uppercase = true
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(title)
+	var grid := GridContainer.new()
+	grid.columns = mini(COLS, acts.size())
+	grid.add_theme_constant_override(&"h_separation", 12)
+	grid.add_theme_constant_override(&"v_separation", 12)
+	col.add_child(grid)
+	for a: Dictionary in acts:
+		grid.add_child(p._option(a))
+	return p
+
+
+func _option(a: Dictionary) -> PlaqueButton:
+	var id := int((a["params"] as Dictionary)["machine"])
+	var def: MachineDef = null
+	for m: Dictionary in Run.snapshot().get("machines", []):
+		if int(m["id"]) == id:
+			def = DB.machine(StringName(str(m["def"]))) as MachineDef
+	var box := UiBits.vbox(0)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if def != null:
+		var ic := UiAssets.boxed(def.icon_id, ICON)
+		ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		box.add_child(ic)
+		var l := UiBits.label(tr(def.name_key), &"LabelLabel", Pal.BONE)
+		l.uppercase = true
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		box.add_child(l)
+	var b := PlaqueButton.with_content(box, int(OPT.y), false, false)
+	b.name = "Machine_%d" % id
+	b.custom_minimum_size = OPT
+	b.focus_mode = Control.FOCUS_NONE
+	b.disabled = not bool(a.get("enabled", false))
+	b.pressed.connect(func() -> void: chosen.emit(a))
+	return b

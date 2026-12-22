@@ -153,16 +153,6 @@ func test_use_key_slot_refused_when_floor_full() -> void:
 	assert_eq(Run.keys, 1)
 
 
-func test_use_key_year_active_from_m9() -> void:
-	DB.balance.override("years.enabled", true)  # 21.12.2026: Lata wylaczone w danych – test starej mechaniki
-	Run.add_keys(1, &"test")
-	var a := _key_action("year")
-	assert_false(a.is_empty(), "+1 YEAR widoczne")
-	assert_true(bool(a["enabled"]), "M9: Klucz +1 YEAR aktywny (D1)")
-	assert_true(bool(_key("year")["ok"]))
-	assert_eq(float(Run.years_sys.by_source.get("key", 0.0)), 1.0)
-
-
 func test_key_cancel_keeps_key() -> void:
 	Run.add_keys(1, &"test")
 	# CANCEL w KeyChoicePopup = brak decide; nic się nie dzieje.
@@ -255,11 +245,11 @@ func test_default_one_piece_each_d249() -> void:
 
 
 func test_sacrifice_effects() -> void:
-	rec = Recorder.new(["body_part_sacrificed", "sand_added", "years_changed"])
+	rec = Recorder.new(["body_part_sacrificed", "sand_added"])
 	var expect := {
 		"finger": ["build_sand_mult", 1.0, _val("finger"), _sand("finger")],
 		"ear": ["streak_window_s", 8.0, 8.0 * _val("ear"), _sand("ear")],
-		"eye": ["souls_to_sand_mult", 1.0, _val("eye"), _sand("eye")],
+		"eye": ["price_mult_all", 1.0, _val("eye"), _sand("eye")],
 		"hand": ["helper_machine_speed_mult", 1.0, _val("hand"), _sand("hand")],
 		"leg": ["machine_cycle_mult", 1.0, _val("leg"), _sand("leg")],
 	}
@@ -280,7 +270,6 @@ func test_sacrifice_effects() -> void:
 	var bad: Array = Run.effects.active_chips().filter(func(c: Dictionary) -> bool: return c["kind"] == "bad")
 	assert_eq(bad.size(), 5, "5 plakietek kar w HUD")
 	assert_eq(str(rec.call(&"of", "sand_added")[0]["source"]), "sacrifice", "nie zabójstwo – poza limitem C3")
-	assert_eq(Run.years, 0.0, "D249: bez Lat za części")
 
 
 func test_penalties_stack_per_piece() -> void:
@@ -367,13 +356,13 @@ func test_bot_never_gives_head_by_default() -> void:
 func test_sacrifice_override_in_memory() -> void:
 	# Q-090: liczby Rzezni z balance.json (backroom.sacrifice.<part>) – nadpisanie w pamieci rusza piasek, kare i sztuki.
 	DB.balance.override("backroom.sacrifice.eye.sand_s", 100)
-	DB.balance.override("backroom.sacrifice.eye.value", 0.25)
+	DB.balance.override("backroom.sacrifice.eye.value", 1.25)
 	DB.balance.override("backroom.sacrifice.eye.count", 2)
 	assert_almost_eq(float(_sac_action("eye")["preview"]["sand_s"]), 100.0, 0.0001, "podgląd akcji z nadpisania")
 	var s0 := Run.sand_ticks
 	assert_true(bool(_give("eye")["ok"]))
 	assert_eq(Run.sand_ticks - s0, DB.balance.s_to_ticks(100.0))
-	assert_almost_eq(Run.effects.stat(&"souls_to_sand_mult"), 0.25, 0.0001)
+	assert_almost_eq(Run.effects.stat(&"price_mult_all"), 1.25, 0.0001)
 	assert_eq(int(_sac_action("eye")["preview"]["left"]), 1, "count 2 z nadpisania")
 
 

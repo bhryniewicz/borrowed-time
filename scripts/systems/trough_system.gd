@@ -1,5 +1,5 @@
 # Koryto (P-100 A, research style-krwawy-duszny §9.2) – silnik czasu krwawego, DOMYSLNIE WYLACZONY (trough.enabled).
-# Napelnienie: zabojstwo z Krwia (ResolveSystem._kill -> on_kill), Krwawa Godzina (YearsSystem -> on_blood_hour);
+# Napelnienie: zabojstwo z Krwia (ResolveSystem._kill -> on_kill);
 # drenaz: kazde ocalenie (ResolveSystem._spare -> on_spare) × spare_drain. Pelne -> oferta 1 z 3 (akcja trough_pick)
 # na offer_s czasu zycia, potem auto auto_option. Poziomy: akcja trough_deepen (Krew, deepen_prices).
 # Gra nie stoi (D237): oferta nie pauzuje. Kolejnosc ticku: po streak, przed backroom (Run.systems).
@@ -19,7 +19,6 @@ const WHY_NO_OFFER: StringName = &"no_offer"
 const BY_SPARE: StringName = &"spare"
 const BY_PICK: StringName = &"pick"
 const REASON_KILL: StringName = &"kill"
-const REASON_BLOOD_HOUR: StringName = &"blood_hour"
 const EPS: float = 0.000001
 ## Akcje GameAPI (kind trough – widza je boty; API.md §2.8).
 const KIND: StringName = &"trough"
@@ -161,12 +160,6 @@ func on_kill() -> void:
 	if sl >= int(DB.balance.get_value("trough.streak_min", 0)):
 		n *= float(DB.balance.get_value("trough.streak_mult", 1.0))
 	_add(n, REASON_KILL)
-
-
-func on_blood_hour() -> void:
-	if not enabled():
-		return
-	_add(float(DB.balance.get_value("trough.fill_blood_hour", 0.0)), REASON_BLOOD_HOUR)
 
 
 ## Ocalenie: napelnienie × spare_drain (oferta otwarta – bez drenazu, ROBOCZE).

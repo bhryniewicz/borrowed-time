@@ -1,7 +1,7 @@
 # PerkScroll – papirus szczegółów perka nad paskiem perków Piwnicy (życzenie autora 17.12.2026: „szczegóły na
 # papirusie jak u Ocalonego / MINĘŁO 10 LAT”). Jeden ReelScroll (taśmy `reel_scroll_*`) używany tylko przez API
-# (setup / play / set_extra_lp / sygnał finished) – własna treść w jego warstwie `Clip/Content` jak w
-# YearsScrollPreview: ikona w ramce taśmy, nazwa, rodzaj (PERK / KAJDANY / PAKT), opis z liczbami (gotowy tekst
+# (setup / play / set_extra_lp / sygnał finished) – własna treść w jego warstwie `Clip/Content`:
+# ikona w ramce taśmy, nazwa, rodzaj (PERK / KAJDANY / PAKT), opis z liczbami (gotowy tekst
 # z TextFmt od PerkStrip), poziom („LEVEL 2/3”) i ewentualna cena Paktu. Za długi tekst wydłuża papirus (set_extra_lp).
 # Sam węzeł to przezroczysta „łapka” na cały ekran (top_level) – gdy papirus jest otwarty, klik obok go zwija
 # (płytki paska leżą nad łapką, więc klik w inną płytkę przełącza papirus). Esc – PerkStrip.
@@ -14,6 +14,12 @@ signal closed
 const KIND_KEY := {"perk": "UI_PERK_STRIP_KIND_PERK", "shackle": "UI_PERK_STRIP_KIND_SHACKLE",
 	"pact": "UI_PERK_STRIP_KIND_PACT"}
 const PHASE := 0.37
+## treść na pergaminie (px płótna 296×512): ikona w ramce taśmy, nazwa, rodzaj, opis
+const ICON_BOX := Rect2(64, 72, 168, 168)
+const NAME_RECT := Rect2(44, 270, 208, 28)
+const KIND_RECT := Rect2(44, 312, 208, 20)
+const TEXT_RECT := Rect2(44, 338, 208, 58)
+const TEXT_GAP := 6
 const TEXT_SIZE := 16
 const LINE_SPACING := -4
 const EDGE := 8.0  # odstęp papirusu od brzegów pola gry
@@ -114,14 +120,14 @@ func _gui_input(e: InputEvent) -> void:
 		close()
 
 
-## Treść na pergaminie – układ px płótna jak w YearsScrollPreview (ICON_BOX / NAME_RECT / KIND_RECT / TEXT_RECT).
+## Treść na pergaminie – układ px płótna (ICON_BOX / NAME_RECT / KIND_RECT / TEXT_RECT).
 func _fill(s: ReelScroll, it: Dictionary) -> void:
 	var content := s.get_node_or_null(^"Clip/Content") as Control
 	if content == null:
 		return
 	for c in content.get_children():
 		(c as CanvasItem).visible = false
-	var box := YearsScrollPreview.ICON_BOX
+	var box := ICON_BOX
 	var art := StringName(str(it.get("icon_id", "")))
 	var ico := UiAssets.boxed(art, box.size)
 	ico.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -130,15 +136,15 @@ func _fill(s: ReelScroll, it: Dictionary) -> void:
 	ico.position = box.position + ((box.size - ico.size) * 0.5).round()
 	content.add_child(ico)
 	var nm := CardBits.tr_or(str(it.get("name_key", "")), str(it.get("id", "")).replace("_", " "))
-	var name_l := _label(nm, &"LabelLabel", Pal.VOID, YearsScrollPreview.NAME_RECT)
+	var name_l := _label(nm, &"LabelLabel", Pal.VOID, NAME_RECT)
 	name_l.uppercase = true
 	content.add_child(name_l)
 	var kind_l := _label(tr(str(KIND_KEY.get(str(it.get("kind", "perk")), KIND_KEY["perk"]))), &"LabelLabel",
-		Pal.SCAB, YearsScrollPreview.KIND_RECT)
+		Pal.SCAB, KIND_RECT)
 	kind_l.uppercase = true
 	content.add_child(kind_l)
-	var tr_rect := YearsScrollPreview.TEXT_RECT
-	var col := UiBits.vbox(YearsScrollPreview.TEXT_GAP)
+	var tr_rect := TEXT_RECT
+	var col := UiBits.vbox(TEXT_GAP)
 	col.name = "PerkText"
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.position = tr_rect.position
@@ -159,7 +165,7 @@ func _fill(s: ReelScroll, it: Dictionary) -> void:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.custom_minimum_size.x = tr_rect.size.x
 		col.add_child(l)
-		h += _text_h(l, tr_rect.size.x) + (float(YearsScrollPreview.TEXT_GAP) if h > 0.0 else 0.0)
+		h += _text_h(l, tr_rect.size.x) + (float(TEXT_GAP) if h > 0.0 else 0.0)
 	var lp := maxi(0, ceili((h + 2.0 - tr_rect.size.y) / ReelScroll.LP))
 	s.set_extra_lp(lp)
 	col.size = tr_rect.size + Vector2(0, float(lp) * ReelScroll.LP)

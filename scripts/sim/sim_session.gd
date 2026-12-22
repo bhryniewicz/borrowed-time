@@ -116,7 +116,7 @@ func run(args: PackedStringArray) -> int:
 
 
 ## Petla zyc: begin_life (stan between_lives; seed zycia = seed + numer w sesji) → advance 1 s + bot.years_step()
-## (M9: nakladka Lat – Kajdany, Scena, koniec gry; Klucz na rok) + bot.step()
+## (M9: nakladka Kajdan) + bot.step()
 ## + bot.envelope_step() (M8: stol Koperty, Drobny Druk, Reka, zakup)
 ## + bot.economy_step() (M4: Lada/Zaplecze wg polityki bota) + bot.schematic_step() (M5: Stol, oferta, tier II/III)
 ## + bot.helper_step() (M6: Ocaleni, Alembik, pomocnicy) + bot.trophy_step() (M7: Trofea, Haki, Tlum)
@@ -146,7 +146,7 @@ func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
 			GameAPI.advance(maxi(1, step))
 			# D250: okno samouczka (--tutorial=modal) – bot je zamyka przed innymi krokami.
 			bot.tutorial_step()
-			# M9: nakladka Lat (Kajdany, Scena, koniec gry) pauzuje gre – bot domyka ja przed innymi krokami.
+			# M9: nakladka Kajdan pauzuje gre – bot domyka ja przed innymi krokami.
 			if Run.is_alive:
 				bot.years_step()
 			if Run.is_alive:

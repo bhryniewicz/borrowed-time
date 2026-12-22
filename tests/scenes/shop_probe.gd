@@ -1,17 +1,20 @@
 # Sonda Sklepu Demona v3 (Grafik, 21.12.2026): Piwnica (main.tscn) ze stanem – Krew / Dusze / Złom – i sklep otwarty
 # tak jak otwiera go ikona prawego panelu (`PanelTabs.open(&"shop")` – ikona świeci jako aktywna). Sklep = jeden stały
-# rząd 7 towarów (bez zakładek i schematów). Bez zapisu Meta.
+# rząd towarów z półki (bez zakładek i schematów). Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/shop_probe.tscn --write-movie <out>.avi --fixed-fps 60 \
-#   [-- --locale=pl] [--still] [--hover=i]
+#   [-- --locale=pl] [--still] [--hover=i] [--reset] [--target]
 #   bez --still – film: wejście z Piwnicy (klik w ikonę sklepu), najechanie po ramkach, kupno towaru, najechanie na
 #   towar, którego nie stać, wyjście Esc (pikselowy kursor rysowany przez sondę).
-#   --still – sam sklep (zrzut); --hover=i – najechana i-ta ramka.
+#   --still – sam sklep (zrzut); --hover=i – najechana i-ta ramka; --reset – po 1 s
+#   reset sklepu (podmiana półki); --target – z --reset: okienko wyboru Maszyny dla Szału.
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
 
 var _still := ""
 var _hover := -1
+var _reset := false
+var _target_pick := false
 var _locale := ""
 var _shop: ShopScreen
 var _tabs: PanelTabs
@@ -23,6 +26,10 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--locale="):
 			_locale = a.get_slice("=", 1)
+		elif a == "--target":
+			_target_pick = true
+		elif a == "--reset":
+			_reset = true
 		elif a.begins_with("--still"):
 			_still = "wares"
 		elif a.begins_with("--hover="):
@@ -55,7 +62,15 @@ func _run() -> void:
 		await _wait(0.3)
 		if _hover >= 0:
 			_shop.hover(_key(_hover))
-		await _wait(1.0)
+		if _reset:
+			await _wait(1.0)
+			print(GameAPI.decide({"id": "counter_reset", "params": {}}))
+		if _target_pick:
+			for m: StringName in [&"iron_maiden", &"key_chest"]:
+				Run.machines.build(m, true)
+			_shop.refresh()
+			_shop.buy("w:frenzy")
+		await _wait(1.5)
 		get_tree().quit()
 		return
 	var layer := CanvasLayer.new()
@@ -80,7 +95,7 @@ func _run() -> void:
 	await _hover_at(5, 0.9)
 	Run.spend(&"blood", maxi(0, Run.blood - 50), &"probe")  # brak środków: cena `alarm`, klik nic nie kupuje
 	await _wait(0.4)
-	await _hover_at(6, 0.9)
+	await _hover_at(3, 0.9)
 	await _hover_at(4, 1.2)
 	await _click_slot(4)
 	await _wait(1.0)

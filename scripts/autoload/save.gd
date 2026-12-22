@@ -186,7 +186,7 @@ func run_to_dict() -> Dictionary:
 	return {
 		"version": RUN_FORMAT_VERSION, "life": Run.life_index, "tick": Run.tick_count, "seed": Run.run_seed,
 		"character": String(Run.character), "circle": Run.circle, "level": Run.level, "sand_s": Hourglass.sand_s(),
-		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks), "years": Run.years, "meta_schema": Meta.SCHEMA_VERSION,
+		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks), "meta_schema": Meta.SCHEMA_VERSION,
 		"rng": Rng.state(), "state": JSON.from_native(state),
 	}
 
@@ -298,9 +298,6 @@ func run_info() -> Dictionary:
 	var out := {"life": int(d["life"]), "character": str(d.get("character", "")), "circle": int(d.get("circle", 1)),
 		"level": int(d.get("level", 1)),
 		"sand_s": float(d.get("sand_s", 0.0)), "life_time_s": float(d.get("life_time_s", 0.0))}
-	# Q-273 (Z16): Lata do drugiej linii CONTINUE; zapis bez pola (starszy) – klucz pominiety.
-	if d.has("years"):
-		out["years"] = float(d["years"])
 	return out
 
 

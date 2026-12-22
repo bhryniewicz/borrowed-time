@@ -84,11 +84,6 @@ func on_spare(source: StringName = SOURCE_PENANCE) -> bool:
 	return true
 
 
-## Lata za zabitego Naznaczonego: base + stopien Passy w chwili zabojstwa × streak.marked_years_per_level (Q-308).
-static func marked_years(base: float, at_level: int) -> float:
-	return base + float(at_level) * float(DB.balance.get_value("streak.marked_years_per_level", 0.0))
-
-
 ## Sekundy do wygasniecia (HUD); 0 gdy brak Passy.
 func left_s() -> float:
 	if level <= 0:

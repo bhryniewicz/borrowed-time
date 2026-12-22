@@ -1088,55 +1088,6 @@
       "note": "automat 3×3: 8. symbol – Ocalony (linia → wybór losu na papirusach: Kat / Spowiednik / Alembik, ReelSurvivorChoice); środek PNG = środek pola (kotwica taśm reel_idle_/reel_win_ 210,210). accent = grace (zieleń łaski – ocalenie), token palety"
     },
     {
-      "id": "reel_sym_wild",
-      "file": "assets/ui/reels/sym_wild.png",
-      "size": [
-        84,
-        84
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "placeholder proceduralny (21.12.2026): art/v3/gen_reel_wild.py – „Oko w okuciu” (koncepcja B), docelowo ComfyUI",
-      "display_scale": 1,
-      "filter": "linear",
-      "accent": "bone-shade",
-      "note": "automat 3×3: symbol WILD (id `wild`) – zastępuje każdy symbol linii. Żelazna moneta-oko: okucie z czterema kolcami i ośmioma nitami, przekrwione oko z czerwoną tęczówką i pionową źrenicą. Środek PNG = środek pola. Spoczynek: statyczny + rzadkie mrugnięcie (reel_sym_wild_blink); wygrana: jak zwykły symbol linii + źrenica rozszerza się i pokazuje mały symbol linii (reel_sym_wild_open, ReelWildFx)"
-    },
-    {
-      "id": "reel_sym_wild_open",
-      "file": "assets/ui/reels/sym_wild_open.png",
-      "size": [
-        84,
-        84
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "placeholder proceduralny (21.12.2026): art/v3/gen_reel_wild.py – „Oko w okuciu” (koncepcja B), docelowo ComfyUI",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "stan WILD na wygranej linii: rozszerzona źrenica z jasnym dnem – ReelWildFx rysuje w niej mały symbol, który wild zastępuje (ok. 0,6 s; „Ogranicz ruch”: na stałe w pokazie). Płótno i środek jak reel_sym_wild"
-    },
-    {
-      "id": "reel_sym_wild_blink",
-      "file": "assets/ui/reels/sym_wild_blink.png",
-      "size": [
-        84,
-        84
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "placeholder proceduralny (21.12.2026): art/v3/gen_reel_wild.py – „Oko w okuciu” (koncepcja B), docelowo ComfyUI",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "klatka mrugnięcia WILD (powieka zamknięta) – rzadkie mrugnięcie w spoczynku (ReelWildFx.draw_idle; „Ogranicz ruch”: bez mrugania). Płótno i środek jak reel_sym_wild"
-    },
-    {
       "id": "side_panel_bonus_top",
       "file": "assets/ui/side_panel/bonus/side-panel-top.png",
       "size": [
@@ -4863,27 +4814,6 @@
       "_old_scale": 2
     },
     {
-      "id": "icon_years",
-      "file": "assets/sprites/v3/resources/years.png",
-      "size": [
-        64,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zasoby",
-      "status": "ok",
-      "source": "v3: assets/Sprites/years.png",
-      "note": "GRIDS.years (8×12): Lata – ceny Lady PAID IN YEARS, opcja +1 YEAR",
-      "display_scale": 0.375,
-      "filter": "linear",
-      "_old_size": [
-        8,
-        12
-      ],
-      "_old_scale": 3
-    },
-    {
       "id": "icon_confessor",
       "file": "assets/sprites/v3/helpers/helper-confessor-icon.png",
       "size": [
@@ -5217,27 +5147,6 @@
       "_old_size": [
         11,
         14
-      ],
-      "_old_scale": 5
-    },
-    {
-      "id": "counter_item_seal",
-      "file": "assets/sprites/v3/workshop/counter/item-seal.png",
-      "size": [
-        220,
-        240
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Lada",
-      "status": "ok",
-      "source": "v3: assets/Counter/item-seal.png",
-      "note": "towar ×5: Pieczęć (M9)",
-      "display_scale": 0.25,
-      "filter": "linear",
-      "_old_size": [
-        11,
-        12
       ],
       "_old_scale": 5
     },
@@ -5888,28 +5797,6 @@
       "_old_scale": 2
     },
     {
-      "id": "icon_key_opt_year",
-      "file": "assets/sprites/v3/resources/years.png",
-      "size": [
-        64,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zasoby",
-      "status": "ok",
-      "source": "v3: assets/Sprites/years.png",
-      "alias_of": "icon_years",
-      "note": "KeyChoicePopup: +1 YEAR (D1, M9), ×3",
-      "display_scale": 0.375,
-      "filter": "linear",
-      "_old_size": [
-        8,
-        12
-      ],
-      "_old_scale": 3
-    },
-    {
       "id": "map_alembic_work",
       "file": "assets/anim/map/map_alembic_work.png",
       "category": "Animacje",
@@ -6454,50 +6341,6 @@
       "_old_scale": 5
     },
     {
-      "id": "counter_seal",
-      "file": "assets/sprites/v3/workshop/counter/item-seal.png",
-      "size": [
-        220,
-        240
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Lada",
-      "status": "ok",
-      "source": "v3: assets/Counter/item-seal.png",
-      "alias_of": "counter_item_seal",
-      "note": "towar Lady (D186: grafiki bardziej szczegółowe) – display_scale z 0,25 na ~0,45",
-      "display_scale": 0.45,
-      "filter": "linear",
-      "_old_size": [
-        11,
-        12
-      ],
-      "_old_scale": 5
-    },
-    {
-      "id": "counter_break_shackle",
-      "file": "assets/sprites/v3/workshop/counter/item-shackles.png",
-      "size": [
-        340,
-        200
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Lada",
-      "status": "ok",
-      "source": "v3: assets/Counter/item-shackles.png",
-      "alias_of": "counter_item_shackles",
-      "note": "towar Lady (D186: grafiki bardziej szczegółowe) – display_scale z 0,25 na ~0,45",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        17,
-        10
-      ],
-      "_old_scale": 5
-    },
-    {
       "id": "counter_last_chance",
       "file": "assets/sprites/v3/workshop/counter/item-lastchance.png",
       "size": [
@@ -6688,22 +6531,6 @@
       "status": "placeholder",
       "source": "art/v3/gen_waluty_15_11.py (waluty 15.11, Q-317)",
       "note": "D256 T2: Knot Duszy (świeca z kości, blady płomyk Duszy) – placeholder do przerysowania",
-      "display_scale": 0.4,
-      "filter": "linear"
-    },
-    {
-      "id": "counter_credit_hour",
-      "file": "assets/sprites/v3/workshop/counter/item-credit-hour.png",
-      "size": [
-        240,
-        280
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Lada",
-      "status": "placeholder",
-      "source": "art/v3/gen_waluty_15_11.py (waluty 15.11, Q-317)",
-      "note": "D256 T4: Godzina na Kredyt (weksel z klepsydrą i pieczęcią, łańcuch) – placeholder do przerysowania",
       "display_scale": 0.4,
       "filter": "linear"
     },
@@ -9748,27 +9575,6 @@
       "filter": "linear",
       "_old_scale": 2,
       "note": "v5: ikona 96×96 → 32 px na ekranie (⅓, filtr liniowy – brak pliku 32 px; listy ×1 = 16 px, ramki boxed 24–88 px)"
-    },
-    {
-      "id": "survivor_band",
-      "file": "assets/sprites/v3/cellar/survivor_band.png",
-      "size": [
-        40,
-        32
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v3: assets/Characters/survivor-band.png",
-      "note": "opaska grace na ramieniu ofiary 24×36 (karta Ocalonego, Chór, Próg)",
-      "display_scale": 0.375,
-      "filter": "linear",
-      "_old_size": [
-        5,
-        4
-      ],
-      "_old_scale": 3
     },
     {
       "id": "alembic_idle",
@@ -16276,27 +16082,6 @@
       "filter": "linear"
     },
     {
-      "id": "game_end_bg",
-      "file": "assets/sprites/v3/years/game_end_bg.png",
-      "size": [
-        1416,
-        960
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: assets/Backroom/bg-counter.png",
-      "alias_of": "life_summary_bg",
-      "note": "tło Sceny końca gry (nisza z kotarą); cover 1920×1302 wyśrodkowane, przyciemnione modulate w scenie; krew w ilustracji, brak _reduced",
-      "display_scale": 1.3559,
-      "filter": "linear",
-      "_old_size": [
-        640,
-        360
-      ]
-    },
-    {
       "id": "shackle_lock_heavy_sand",
       "file": "assets/anim/shackle_lock/shackle_lock_heavy_sand.png",
       "category": "Animacje",
@@ -18805,38 +18590,178 @@
       "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): znak zapytania (postać zablokowana); pixel art 28 px ×3, tokeny palety, obrys ink."
     },
     {
-      "id": "begin_card",
-      "file": "assets/ui/char_select/begin_card.png",
+      "id": "begin_knocker",
+      "file": "assets/ui/char_select/begin_knocker.png",
       "size": [
-        392,
-        132
+        452,
+        208
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Próbka przycisku startu na wyborze postaci (CharBeginButton): karta zegarowa; pixel art ×2, tokeny palety."
+      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): kołatka – deska, okucie, łeb; pixel art ×2, tokeny palety."
     },
     {
-      "id": "begin_card_off",
-      "file": "assets/ui/char_select/begin_card_off.png",
+      "id": "begin_knocker_hover",
+      "file": "assets/ui/char_select/begin_knocker_hover.png",
       "size": [
-        392,
-        132
+        452,
+        208
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Próbka przycisku startu na wyborze postaci (CharBeginButton): karta zegarowa, zablokowana; pixel art ×2, tokeny palety."
+      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): kołatka – deska, okucie, łeb, najechanie; pixel art ×2, tokeny palety."
     },
     {
-      "id": "begin_clock",
-      "file": "assets/ui/char_select/begin_clock.png",
+      "id": "begin_knocker_off",
+      "file": "assets/ui/char_select/begin_knocker_off.png",
       "size": [
-        440,
+        452,
+        208
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): kołatka – deska, okucie, łeb, zablokowany; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_ring",
+      "file": "assets/ui/char_select/begin_ring.png",
+      "size": [
+        120,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): kołatka – pierścień; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_ring_hover",
+      "file": "assets/ui/char_select/begin_ring_hover.png",
+      "size": [
+        120,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): kołatka – pierścień, najechanie; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_ring_off",
+      "file": "assets/ui/char_select/begin_ring_off.png",
+      "size": [
+        120,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): kołatka – pierścień, zablokowany; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_sign",
+      "file": "assets/ui/char_select/begin_sign.png",
+      "size": [
+        452,
+        212
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): szyld na łańcuchach; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_sign_hover",
+      "file": "assets/ui/char_select/begin_sign_hover.png",
+      "size": [
+        452,
+        212
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): szyld na łańcuchach, najechanie; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_sign_off",
+      "file": "assets/ui/char_select/begin_sign_off.png",
+      "size": [
+        452,
+        212
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): szyld na łańcuchach, zablokowany; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_door",
+      "file": "assets/ui/char_select/begin_door.png",
+      "size": [
+        452,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): rygiel – wrota; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_door_hover",
+      "file": "assets/ui/char_select/begin_door_hover.png",
+      "size": [
+        452,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): rygiel – wrota, najechanie; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_door_off",
+      "file": "assets/ui/char_select/begin_door_off.png",
+      "size": [
+        452,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): rygiel – wrota, zablokowany; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_bar",
+      "file": "assets/ui/char_select/begin_bar.png",
+      "size": [
+        428,
         68
       ],
       "scale": 1,
@@ -18844,13 +18769,13 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Próbka przycisku startu na wyborze postaci (CharBeginButton): czytnik kart; pixel art ×2, tokeny palety."
+      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): rygiel – sztaba; pixel art ×2, tokeny palety."
     },
     {
-      "id": "begin_clock_hover",
-      "file": "assets/ui/char_select/begin_clock_hover.png",
+      "id": "begin_bar_hover",
+      "file": "assets/ui/char_select/begin_bar_hover.png",
       "size": [
-        440,
+        428,
         68
       ],
       "scale": 1,
@@ -18858,13 +18783,13 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Próbka przycisku startu na wyborze postaci (CharBeginButton): czytnik, najechany; pixel art ×2, tokeny palety."
+      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): rygiel – sztaba, najechanie; pixel art ×2, tokeny palety."
     },
     {
-      "id": "begin_clock_off",
-      "file": "assets/ui/char_select/begin_clock_off.png",
+      "id": "begin_bar_off",
+      "file": "assets/ui/char_select/begin_bar_off.png",
       "size": [
-        440,
+        428,
         68
       ],
       "scale": 1,
@@ -18872,7 +18797,49 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Próbka przycisku startu na wyborze postaci (CharBeginButton): czytnik, zablokowany; pixel art ×2, tokeny palety."
+      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): rygiel – sztaba, zablokowany; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_staple",
+      "file": "assets/ui/char_select/begin_staple.png",
+      "size": [
+        36,
+        92
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): rygiel – skobel; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_staple_hover",
+      "file": "assets/ui/char_select/begin_staple_hover.png",
+      "size": [
+        36,
+        92
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): rygiel – skobel, najechanie; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_staple_off",
+      "file": "assets/ui/char_select/begin_staple_off.png",
+      "size": [
+        36,
+        92
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): rygiel – skobel, zablokowany; pixel art ×2, tokeny palety."
     },
     {
       "id": "begin_badge",
@@ -18886,7 +18853,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Próbka przycisku startu na wyborze postaci (CharBeginButton): identyfikator; pixel art ×2, tokeny palety."
+      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): identyfikator; pixel art ×2, tokeny palety."
     },
     {
       "id": "begin_badge_hover",
@@ -18900,7 +18867,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Próbka przycisku startu na wyborze postaci (CharBeginButton): identyfikator, najechany; pixel art ×2, tokeny palety."
+      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): identyfikator, najechanie; pixel art ×2, tokeny palety."
     },
     {
       "id": "begin_badge_off",
@@ -18914,49 +18881,69 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Próbka przycisku startu na wyborze postaci (CharBeginButton): identyfikator, zablokowany; pixel art ×2, tokeny palety."
+      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): identyfikator, zablokowany; pixel art ×2, tokeny palety."
     },
     {
-      "id": "begin_seal",
-      "file": "assets/ui/char_select/begin_seal.png",
+      "id": "begin_sign_bar",
+      "file": "assets/ui/char_select/begin_sign_bar.png",
       "size": [
-        156,
-        156
+        452,
+        40
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Próbka przycisku startu na wyborze postaci (CharBeginButton): pieczęć lakowa; pixel art ×2, tokeny palety."
+      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): szyld – wysięgnik; pixel art ×2, tokeny palety."
     },
     {
-      "id": "begin_seal_hover",
-      "file": "assets/ui/char_select/begin_seal_hover.png",
+      "id": "form_worker_1",
+      "file": "assets/ui/form/form_worker_1.png",
       "size": [
-        156,
-        156
+        600,
+        582
       ],
       "scale": 1,
       "frames": 1,
-      "category": "Ekrany",
+      "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Próbka przycisku startu na wyborze postaci (CharBeginButton): pieczęć, najechana; pixel art ×2, tokeny palety."
+      "source": "art/v3/gen_char_forms.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Karta pracownika na wyborze postaci (CharInfoBody, układ 1): papier i pasek jak druki UNDEVIL INC. Bez tekstów.",
+      "display_scale": 1.0,
+      "filter": "linear"
     },
     {
-      "id": "begin_seal_off",
-      "file": "assets/ui/char_select/begin_seal_off.png",
+      "id": "form_worker_2",
+      "file": "assets/ui/form/form_worker_2.png",
       "size": [
-        156,
-        156
+        600,
+        692
       ],
       "scale": 1,
       "frames": 1,
-      "category": "Ekrany",
+      "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Próbka przycisku startu na wyborze postaci (CharBeginButton): pieczęć, zablokowana; pixel art ×2, tokeny palety."
+      "source": "art/v3/gen_char_forms.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Karta pracownika na wyborze postaci (CharInfoBody, układ 2): papier i pasek jak druki UNDEVIL INC. Bez tekstów.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "form_worker_3",
+      "file": "assets/ui/form/form_worker_3.png",
+      "size": [
+        600,
+        574
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_forms.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Karta pracownika na wyborze postaci (CharInfoBody, układ 3): papier i pasek jak druki UNDEVIL INC. Bez tekstów.",
+      "display_scale": 1.0,
+      "filter": "linear"
     },
     {
       "id": "char_stone_halo",
@@ -55588,65 +55575,195 @@
       "id": "level_order_sheet",
       "file": "assets/ui/level_select/level_order_sheet.png",
       "size": [
-        564,
-        804
+        540,
+        790
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_level_orders.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Druk zlecenia poziomu (wybór poziomu, krok 2) – papier bez tekstów; margines 12 px na cień.",
+      "source": "art/v3/gen_level_orders.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Druk zlecenia poziomu (wybór poziomu, krok 2): papier i bordowy pasek jak form_choice / form_report, bez tekstów i bez cienia.",
       "filter": "linear",
       "display_scale": 1.0
     },
     {
-      "id": "char_screen_life_summary",
-      "file": "assets/sprites/v3/summary/summary-bg.png",
+      "id": "summary_bg_win",
+      "file": "assets/sprites/v3/summary/summary-bg-win.png",
       "size": [
-        1920,
-        1080
+        960,
+        540
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_summary_art.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Tło podsumowania życia (LifeSummaryScreen – wyłania się z czerni, bez malowania): Piwnica po zgaszeniu świateł, przesypana i pęknięta klepsydra we mgle, haki, znicze; prawa część spokojna pod papirus.",
+      "source": "TYMCZASOWO: char_screen_clockmaker odbity i rozmyty (art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE))",
+      "note": "Tło podsumowania po wygranej; DO PODMIANY: ilustracja dyrektora działu (zadowolony), postać w lewej połowie kadru.",
+      "display_scale": 2.0,
+      "filter": "linear"
+    },
+    {
+      "id": "summary_bg_fail",
+      "file": "assets/sprites/v3/summary/summary-bg-fail.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "TYMCZASOWO: char_screen_butcher odbity i rozmyty (art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE))",
+      "note": "Tło podsumowania po przegranej; DO PODMIANY: ilustracja dyrektora działu (niezadowolony), postać w lewej połowie kadru.",
+      "display_scale": 2.0,
+      "filter": "linear"
+    },
+    {
+      "id": "form_report",
+      "file": "assets/ui/form/form_report.png",
+      "size": [
+        800,
+        830
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Druk UNDEVIL INC. 800 px – raport ze zlecenia (SummarySheet): papier jak form_choice, pasek premii, pole pieczątki. Bez tekstów.",
       "display_scale": 1.0,
       "filter": "linear"
     },
     {
-      "id": "summary_papyrus",
-      "file": "assets/sprites/v3/summary/summary-papyrus.png",
+      "id": "record_stamp_en",
+      "file": "assets/ui/stamp/record_stamp_en.png",
       "size": [
-        1060,
-        930
+        196,
+        84
       ],
       "scale": 1,
       "frames": 1,
-      "category": "Ekrany",
+      "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_summary_art.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Arkusz papirusu podsumowania życia (SummarySheet): włókna, postrzępione boki, zwinięty górny i dolny brzeg, cień; pole treści w summary-papyrus.json.",
+      "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Mała pieczątka rekordu „BEST” obok czasu zlecenia; tusz i ramka jak undevil_stamp.",
       "display_scale": 1.0,
       "filter": "linear"
     },
     {
-      "id": "summary_stamp",
-      "file": "assets/sprites/v3/summary/summary-stamp.png",
+      "id": "record_stamp_pl",
+      "file": "assets/ui/stamp/record_stamp_pl.png",
       "size": [
-        380,
-        190
+        252,
+        84
       ],
       "scale": 1,
       "frames": 1,
-      "category": "Ekrany",
+      "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_undevil_stamp.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Ta sama pieczątka UNDEVIL INC. co undevil_stamp, kadr pod papirus podsumowania.",
+      "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Mała pieczątka rekordu „REKORD” obok czasu zlecenia; tusz i ramka jak undevil_stamp.",
       "display_scale": 1.0,
       "filter": "linear"
+    },
+    {
+      "id": "next_stub",
+      "file": "assets/ui/next/next_stub.png",
+      "size": [
+        68,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Próbka wspólnego przycisku DALEJ (NextButton): grzbiet odcinka; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "next_slip",
+      "file": "assets/ui/next/next_slip.png",
+      "size": [
+        304,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Próbka wspólnego przycisku DALEJ (NextButton): odcinek; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "next_slip_hover",
+      "file": "assets/ui/next/next_slip_hover.png",
+      "size": [
+        304,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Próbka wspólnego przycisku DALEJ (NextButton): odcinek, najechany; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "next_sign",
+      "file": "assets/ui/next/next_sign.png",
+      "size": [
+        392,
+        112
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Próbka wspólnego przycisku DALEJ (NextButton): tabliczka-drogowskaz; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "next_sign_hover",
+      "file": "assets/ui/next/next_sign_hover.png",
+      "size": [
+        392,
+        112
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Próbka wspólnego przycisku DALEJ (NextButton): tabliczka, najechana; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "next_frame",
+      "file": "assets/ui/next/next_frame.png",
+      "size": [
+        148,
+        112
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Próbka wspólnego przycisku DALEJ (NextButton): strzałka w ramce; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "next_frame_hover",
+      "file": "assets/ui/next/next_frame_hover.png",
+      "size": [
+        148,
+        112
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Próbka wspólnego przycisku DALEJ (NextButton): strzałka w ramce, najechana; pixel art ×2, tokeny palety."
     },
     {
       "id": "undevil_stamp",
@@ -55725,7 +55842,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
-      "crops": [[0.5, 0.45, 1], [0.26, 0.36, 1.7], [0.5, 0.42, 2.1]],
+      "crops": [[0.5, 0.45, 1], [0.38, 0.46, 1.6], [0.5, 0.42, 2.1]],
       "note": "Mini art Kręgu 2 (Lust): dwie twarze przed pocałunkiem w wichrze; akcent róż. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55866,20 +55983,238 @@
       "filter": "linear"
     },
     {
-      "id": "staff_file_sheet",
-      "file": "assets/sprites/v3/scar_tree/file-sheet.png",
+      "id": "staff_file_folder",
+      "file": "assets/sprites/v3/scar_tree/file-folder.png",
       "size": [
-        1262,
-        920
+        1384,
+        960
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 21.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: teczka z arkuszem akt (bez tekstów; tabelę i zakładki rysuje gra).",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Akta pracownika: skórzana teczka pod kartkami.",
       "display_scale": 1.0,
       "filter": "linear"
+    },
+    {
+      "id": "staff_file_sheet",
+      "file": "assets/sprites/v3/scar_tree/file-sheet.png",
+      "size": [
+        1298,
+        892
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Akta pracownika: kartka działu (pasek firmy, 6 linijek, dziurki segregatora); teksty rysuje gra.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "staff_file_account",
+      "file": "assets/sprites/v3/scar_tree/file-account.png",
+      "size": [
+        400,
+        262
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Akta pracownika: kwit konta udziałów pod zdjęciem.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "staff_file_reset",
+      "file": "assets/sprites/v3/scar_tree/file-reset.png",
+      "size": [
+        620,
+        430
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Akta pracownika: druk okna resetu.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "staff_file_ring",
+      "file": "assets/sprites/v3/scar_tree/file-ring.png",
+      "size": [
+        48,
+        30
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Akta pracownika: kółko segregatora.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "icon_shares",
+      "file": "assets/ui/staff_file/shares_candles.png",
+      "size": [
+        66,
+        66
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Ikona waluty Udziały – świece giełdowe (wybrany wariant; pozostałe: icon_shares_paper, icon_shares_arrow). Pixel art ×2, tokeny."
+    },
+    {
+      "id": "icon_shares_paper",
+      "file": "assets/ui/staff_file/shares_paper.png",
+      "size": [
+        66,
+        66
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Ikona waluty Udziały – wariant do wyboru: świadectwo z pieczęcią. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "icon_shares_arrow",
+      "file": "assets/ui/staff_file/shares_arrow.png",
+      "size": [
+        66,
+        66
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Ikona waluty Udziały – wariant do wyboru: plik akcji ze strzałką. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "staff_tab_hourglass",
+      "file": "assets/ui/staff_file/tab_hourglass.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Akta pracownika: ikona języczka działu hourglass. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "staff_tab_machines",
+      "file": "assets/ui/staff_file/tab_machines.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Akta pracownika: ikona języczka działu machines. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "staff_tab_draftsman",
+      "file": "assets/ui/staff_file/tab_draftsman.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Akta pracownika: ikona języczka działu draftsman. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "staff_tab_victims",
+      "file": "assets/ui/staff_file/tab_victims.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Akta pracownika: ikona języczka działu victims. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "staff_tab_helpers",
+      "file": "assets/ui/staff_file/tab_helpers.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Akta pracownika: ikona języczka działu helpers. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "staff_tab_gamble",
+      "file": "assets/ui/staff_file/tab_gamble.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Akta pracownika: ikona języczka działu gamble. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "staff_tab_junction",
+      "file": "assets/ui/staff_file/tab_junction.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Akta pracownika: ikona języczka działu junction. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "staff_tab_pact",
+      "file": "assets/ui/staff_file/tab_pact.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Akta pracownika: ikona języczka działu pact. Pixel art ×2, tokeny."
     },
     {
       "id": "staff_file_photo",
@@ -55896,6 +56231,102 @@
       "note": "Akta pracownika: zdjęcie służbowe pod sztandarem.",
       "display_scale": 0.8333,
       "filter": "linear"
+    },
+    {
+      "id": "credit_hour_bg",
+      "file": "assets/sprites/v3/credit_hour/credit-hour-bg.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Ekran „Godzina na kredyt”: urzędnik działu kadr przy biurku; postać w lewej połowie, prawa strona pod druk. DO PODMIANY: ilustracja autora.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "credit_hour_offer",
+      "file": "assets/sprites/v3/credit_hour/credit-hour-offer.png",
+      "size": [
+        220,
+        260
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Weksel – przycisk oferty na ścianie Piwnicy; teksty i pasek czasu rysuje gra.",
+      "filter": "linear",
+      "display_scale": 0.7
+    },
+    {
+      "id": "credit_hour_offer_halo",
+      "file": "assets/sprites/v3/credit_hour/credit-hour-offer-halo.png",
+      "size": [
+        300,
+        340
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Poświata najechania weksla (40 px z każdej strony).",
+      "filter": "linear",
+      "display_scale": 0.7
+    },
+    {
+      "id": "credit_hour_nail",
+      "file": "assets/sprites/v3/credit_hour/credit-hour-nail.png",
+      "size": [
+        36,
+        36
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Gwóźdź, na którym wisi weksel.",
+      "filter": "linear",
+      "display_scale": 0.7
+    },
+    {
+      "id": "credit_hour_quill",
+      "file": "assets/sprites/v3/credit_hour/credit-hour-quill.png",
+      "size": [
+        150,
+        190
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Pióro podpisu; stalówka w (8, 182).",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "form_credit",
+      "file": "assets/ui/form/form_credit.png",
+      "size": [
+        880,
+        892
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Druk wniosku 60-H: papier i pasek jak druki Ocalonego, pole podpisu i pieczątki.",
+      "filter": "linear",
+      "display_scale": 1.0
     },
     {
       "id": "form_choice_page",
@@ -56056,198 +56487,6 @@
       "note": "światło relikwiarza-klatki (blend ADD), klatki jak alembic_cage",
       "display_scale": 1.0,
       "filter": "linear"
-    },
-    {
-      "id": "credit_mock_bg_a",
-      "file": "assets/sprites/v3/credit_hour/bg-a.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Tło makiety A: kasa za kratą, zastawione klepsydry, blat z suknem.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "credit_mock_bg_b",
-      "file": "assets/sprites/v3/credit_hour/bg-b.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Tło makiety B: dział kadr, szafy z aktami, urzędnik z pieczątką.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "credit_mock_bg_c",
-      "file": "assets/sprites/v3/credit_hour/bg-c.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Tło makiety C: demon nad wielką klepsydrą, tragarze piasku.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "credit_mock_form",
-      "file": "assets/sprites/v3/credit_hour/form.png",
-      "size": [
-        820,
-        980
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Druk wniosku (B).",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "credit_mock_weight",
-      "file": "assets/sprites/v3/credit_hour/weight.png",
-      "size": [
-        260,
-        300
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Odważnik długu (C) z wnęką na liczbę.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "credit_mock_weight_halo",
-      "file": "assets/sprites/v3/credit_hour/weight-halo.png",
-      "size": [
-        340,
-        380
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Poświata najechania odważnika.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "credit_mock_chain",
-      "file": "assets/sprites/v3/credit_hour/chain.png",
-      "size": [
-        24,
-        240
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Łańcuch, kafel pionowy.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "credit_mock_sign",
-      "file": "assets/sprites/v3/credit_hour/sign.png",
-      "size": [
-        420,
-        130
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Podpis krwią (A).",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "credit_mock_btn_a",
-      "file": "assets/sprites/v3/credit_hour/btn-a.png",
-      "size": [
-        220,
-        260
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Przycisk w Piwnicy: weksel na gwoździu.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "credit_mock_btn_a_halo",
-      "file": "assets/sprites/v3/credit_hour/btn-a-halo.png",
-      "size": [
-        300,
-        340
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Poświata weksla.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "credit_mock_btn_b",
-      "file": "assets/sprites/v3/credit_hour/btn-b.png",
-      "size": [
-        240,
-        260
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Przycisk w Piwnicy: skrzynka na wnioski.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "credit_mock_btn_b_halo",
-      "file": "assets/sprites/v3/credit_hour/btn-b-halo.png",
-      "size": [
-        320,
-        340
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_credit_hour_mock.py (proceduralnie, 21.12.2026 – ROBOCZE, makieta do decyzji autora)",
-      "note": "Poświata skrzynki.",
-      "filter": "linear",
-      "display_scale": 1.0
     }
   ]
 }

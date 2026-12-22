@@ -17,7 +17,7 @@ func before_each() -> void:
 	GameAPI.sim_mode = true
 	Meta.reset()
 	GameAPI.start_life({"seed": 74})
-	rec = Recorder.new(["victim_died", "trophy_added", "trophy_dropped", "survivor_appeared"])
+	rec = Recorder.new(["victim_died", "trophy_added", "trophy_dropped"])
 
 
 func after_each() -> void:
@@ -85,18 +85,6 @@ func test_special_trial_death_special_trophy() -> void:
 	var o: Dictionary = Run.resolve.resolve(m)[0]
 	assert_eq(o["outcome"], "died")
 	assert_eq(o["trophy_kind"], "purse")
-
-
-func test_special_not_recruitable() -> void:
-	var m := Run.machines.build(&"glass_walk", true)
-	m.victims.append(_v(&"special_priest"))
-	Run.resolve.resolve(m)
-	var s := Run.survivors.cards[0]
-	assert_eq(s.kind, SurvivorSystem.KIND_SPECIAL)
-	for a in GameAPI.available_actions():
-		if a["id"] == &"survivor_recruit" and int(a["params"]["survivor"]) == s.id:
-			assert_false(bool(a["enabled"]))
-			assert_eq(a["why_disabled"], SurvivorSystem.WHY_CANT_RECRUIT)
 
 
 func test_helpers_skip_rare() -> void:

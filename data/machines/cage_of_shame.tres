@@ -27,7 +27,6 @@ tags = Array[StringName]([&"series"])
 series_size = 2
 trial_base_survive = 0
 trophy_chance = 0
-survivor_chance = 5
 loot_mult = 1.0
 special_rule = &"cage_slow"
 art_id = &"machine_gibbet"

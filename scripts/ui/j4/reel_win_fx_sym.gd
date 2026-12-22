@@ -10,7 +10,7 @@
 # w polu z powidokami w zielonym ogniu; czaszka – płytka gaśnie, czaszka kłapie szczęką (śmiech), oczodoły płoną,
 # pęka, lecą kości; klucz – wbija się, zgrzyt (błysk zębów), snop zimnego światła; korona – unosi się
 # lekko i kołysze na wirujących promieniach, fontanna ziaren; klepsydra – drży, podskakuje, obraca się o 180°,
-# piasek sypie; pieczęć – spada jak stempel, fala uderzeniowa, lak topnieje; Ocalony – unosi się w słupie łaski.
+# piasek sypie; Ocalony – unosi się w słupie łaski.
 # Poprawki autora 19.12.2026: pokaz symbolu NIE wychodzi poza swoje pole (ReelWinFx przycina warstwy i cząstki
 # do okna pola; tu – ruchy małe), wyjątek: Ocalony; dusza bez wyrywania w górę, klucz bez obrotu.
 class_name ReelWinFxSym
@@ -18,9 +18,8 @@ extends RefCounted
 
 const K := preload("res://scripts/ui/j4/reel_win_fx_kit.gd")
 ## symbole z własnym pokazem (normalna maszyna)
-const OWN := ["blood", "soul", "skull", "key", "crown", "hourglass", "seal", "survivor"]
+const OWN := ["blood", "soul", "skull", "key", "crown", "hourglass", "survivor"]
 const ID_BEAM := &"reel_winfx_fx_glow"
-const ID_RING := &"reel_winfx_fx_ring"
 const ID_RAYS := &"reel_winfx_sym_jackpot_rays"
 ## wysokość szczęki czaszki (część tekstury symbolu od dołu, 0..1)
 const JAW_SPLIT := 0.62
@@ -36,7 +35,7 @@ static func has_parts(sym: String) -> bool:
 
 static func _first_part(sym: String) -> String:
 	return {"blood": "drips", "soul": "trail", "skull": "eyes", "key": "hole", "crown": "thorns",
-		"hourglass": "heap", "seal": "sigil", "survivor": "halo"}.get(sym, "")
+		"hourglass": "heap", "survivor": "halo"}.get(sym, "")
 
 
 static func _cmd(id: StringName, col: Color, a: float, off := Vector2.ZERO, sc := Vector2.ONE, rot := 0.0,
@@ -51,7 +50,7 @@ static func _lerp3(a: Color, b: Color, c: Color, u: float) -> Color:
 ## Barwa poświaty i ramki trafionego pola (tokeny Pal).
 static func glow_color(sym: String) -> Color:
 	return {"blood": Pal.BLOOD, "soul": Pal.GRACE_DARK, "skull": Pal.BONE_SHADE, "key": Pal.ASH_LIGHT,
-		"crown": Pal.FLESH, "hourglass": Pal.FLESH, "seal": Pal.SCAB, "survivor": Pal.GRACE}.get(sym, Pal.BLOOD)
+		"crown": Pal.FLESH, "hourglass": Pal.FLESH, "survivor": Pal.GRACE}.get(sym, Pal.BLOOD)
 
 
 ## Stan pola: {off, rot, sc: Vector2, flash, back: [cmd], front: [cmd], glow: Color, tint: [Color, siła 0..1,
@@ -184,26 +183,6 @@ static func state(sym: String, a: float, big: bool, rm: bool) -> Dictionary:
 			front.append(_cmd(pid(sym, "heap"), _lerp3(Pal.ALARM, Pal.FLESH, Pal.FLESH_DARK,
 				K.seg(t, 0.5, 2.0)), 1.0, Vector2(0, 24.0 * ps), Vector2(ps * 1.2, ps * maxf(hy, 0.01))))
 			st["tint"] = [Pal.FLESH_DARK, 0.4 * K.out_cubic(K.seg(t, 0.4, 0.8))]
-		"seal":  # pieczęć spada jak stempel, fala uderzeniowa, lak topnieje
-			if not rm:
-				var fall := K.in_cubic(K.seg(a, 0.0, 0.1))
-				var ss := lerpf(1.35, 1.0, fall)
-				var sq := K.seg(a, 0.1, 0.11) * (1.0 - K.out_cubic(K.seg(a, 0.11, 0.35)))
-				st["sc"] = Vector2(ss * (1.0 + 0.22 * sq), ss * (1.0 - 0.18 * sq)) * s
-				st["off"] = Vector2(0, -6.0 * (1.0 - fall) + 3.0 * sq + 2.0 * K.seg(a, 0.4, 1.5))
-				st["flash"] = 0.6 * K.punch(a, 0.1, 1.0, 0.07)
-				if a >= 0.1 and a < 0.6:
-					var u := K.seg(a, 0.1, 0.6)
-					var rr := lerpf(0.12, 0.5, K.out_expo(u)) * ps
-					front.append(_cmd(ID_RING, Pal.BLOOD, 0.9 * (1.0 - u), Vector2.ZERO, Vector2(rr, rr)))
-			var gs := (1.1 if rm else lerpf(0.4, 1.15, K.out_expo(K.seg(a, 0.1, 0.3)))) * ps
-			var ga := 0.7 if rm else K.seg(a, 0.1, 0.15) * (1.0 - K.seg(a, 1.0, 1.7))
-			back.append(_cmd(pid(sym, "sigil"), Pal.SCAB.lerp(Pal.BLOOD, 0.4), ga, Vector2.ZERO, Vector2(gs, gs),
-				0.0 if rm else a * 0.6))
-			var rv := 1.0 if rm else K.out_cubic(K.seg(a, 0.35, 1.5))
-			front.append(_cmd(pid(sym, "melt"), Pal.BLOOD.lerp(Pal.SCAB, K.seg(t, 0.3, 2.0)), 1.0,
-				Vector2.ZERO, pv, 0.0, rv))
-			st["tint"] = [Pal.SCAB_DARK, 0.55 * K.out_cubic(K.seg(t, 0.08, 0.2))]
 		"survivor":  # Ocalony unosi się w słupie łaski, aureola, opada
 			var lift := K.out_cubic(K.seg(t, 0.08, 0.6)) * (1.0 - K.smooth(K.seg(t, 1.1, 1.6)))
 			st["off"] = Vector2(0, -26.0 * lift)
@@ -255,9 +234,6 @@ static func bursts(sym: String, big: bool) -> Array:
 				Vector2(0, 10)))
 			out.append(_b(0.5, &"ember", 10 * m, Vector2.UP, 0.5, Vector2(30, 90), Vector2(0.5, 1.0), Vector2(3, 6),
 				Vector2(0, 24)))
-		"seal":
-			out.append(_b(0.1, &"blood", 20 * m, Vector2.UP, PI, Vector2(160, 460), Vector2(0.4, 0.8), Vector2(2, 5)))
-			out.append(_b(0.1, &"ash", 10 * m, Vector2.UP, 0.5, Vector2(20, 80), Vector2(0.8, 1.4), Vector2(3, 5)))
 		"survivor":
 			out.append(_b(0.08, &"shard", 12 * m, Vector2.UP, PI, Vector2(160, 360), Vector2(0.4, 0.8), Vector2(5, 8),
 				Vector2(0, 20), Vector2(40, 10)))

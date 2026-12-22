@@ -204,19 +204,10 @@ func test_blood_and_souls_mult_loot() -> void:
 	assert_eq(int(_cycle(pm, &"light")["souls"]), ResolveSystem.round_currency(s0 * 2.0), "SOULS mnozy lup")
 
 
-func test_survivor_and_trophy_chance_shown() -> void:
+func test_trophy_chance_shown() -> void:
 	var vm := Run.machines.build(&"sand_cage", true)
-	var pm := Run.machines.build(&"glass_walk", true)
 	var v := Run.victims.make_victim(&"heavy", &"plain")
 	var t0 := float(Run.resolve.preview(vm, v)["trophy_chance"])
-	var s0 := float(Run.resolve.preview(pm, v)["survivor_chance"])
 	_buy("floor_hk_0")
-	_buy("spring_so_0")
-	_buy("spring_so_1")
 	var tp := UpgradeTreeSystem.def_of(&"floor_hk_0").value / 100.0
-	var sp := UpgradeTreeSystem.def_of(&"spring_so_1").value / 100.0
 	assert_almost_eq(float(Run.resolve.preview(vm, v)["trophy_chance"]), t0 + tp, 0.0001, "MEAT HOOK +pkt")
-	assert_almost_eq(float(Run.resolve.preview(pm, v)["survivor_chance"]), s0 + sp, 0.0001, "HALO +pkt")
-	var js: Array = Run.machines.to_json()
-	var pj: Dictionary = js.filter(func(x: Dictionary) -> bool: return int(x["id"]) == pm.id)[0]
-	assert_almost_eq(float(pj["survivor_chance"]), s0 + sp, 0.0001, "popup Maszyny (snapshot machines[])")

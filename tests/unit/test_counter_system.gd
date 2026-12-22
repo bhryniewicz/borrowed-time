@@ -1,5 +1,5 @@
 extends GutTest
-# Sklep (M4 §12, decyzja autora 21.12.2026: tylko 7 towarow): formuly cen z danych, boost Maszyny z efektu, oferta
+# Sklep (M4 §12, decyzja autora 22.12.2026: polka losowana z puli): formuly cen z danych, boost Maszyny z efektu, oferta
 # krysztalow i odnowienie co 5 min czasu zycia, platny reset (counter_reset), pozycje NOT YET, reset na zycie.
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -8,6 +8,7 @@ var rec: RefCounted = null
 
 
 func before_each() -> void:
+	DB.balance.override("counter.shelf_size", 99)  # cala pula na polce
 	DB.balance.override("levels.waves.1.1", 0)  # poziom bez konca: bez Kajdan od fal i bez wygranej
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
@@ -107,8 +108,8 @@ func test_offer_and_restock_5min() -> void:
 	Run.sand_ticks = DB.balance.s_to_ticks(1000.0)
 	GameAPI.advance(DB.balance.s_to_ticks(_b("counter.restock_s")))
 	assert_eq(rec.call(&"count", "counter_restocked"), 1)
-	assert_eq(Run.counter.offer, {"quartz": 2})
-	assert_eq(Run.counter.to_json()["offer"], {"quartz": 2}, "oferta 2/2")
+	assert_eq(Run.counter.offer, {"quartz": 2, "garnet": 2})
+	assert_eq(Run.counter.to_json()["offer"], {"quartz": 2, "garnet": 2}, "oferta 2/2")
 
 
 func test_restock_label_starts_full() -> void:
@@ -161,7 +162,7 @@ func test_counter_bought_event_payload() -> void:
 	assert_eq(p["section"], "blood")
 
 
-# --- decyzje autora 21.12.2026: 7 towarow, reset sklepu --------------------------------------------------------
+# --- decyzje autora 21–22.12.2026: pula, polka, reset sklepu --------------------------------------------------------
 
 func _reset() -> Dictionary:
 	return GameAPI.decide({"id": "counter_reset", "params": {}})
@@ -171,9 +172,74 @@ func _reset_action() -> Dictionary:
 	return GameAPI.available_actions().filter(func(a: Dictionary) -> bool: return a["id"] == &"counter_reset")[0]
 
 
-func test_only_seven_items() -> void:
-	assert_eq(DB.counter_items.map(func(it: Dictionary) -> String: return str(it["id"])),
-		["discount", "crowd", "quartz", "floor_slot", "bloodletting", "hour_vial", "credit_hour"])
+## Nowe zycie z prawdziwym rozmiarem polki (before_each wystawia cala pule).
+func _real_shelf(seed_value: int = 31) -> Array[StringName]:
+	GameAPI.end_life(&"test")
+	DB.reset_overrides()
+	GameAPI.start_life({"seed": seed_value})
+	return Run.counter.shelf.duplicate()
+
+
+func _listed_items() -> Array:
+	var out: Array = []
+	for a: Dictionary in GameAPI.available_actions():
+		if a["id"] == &"buy_counter" and not out.has(a["params"]["item"]):
+			out.append(a["params"]["item"])
+	return out
+
+
+func test_shelf_drawn_from_bigger_pool() -> void:
+	var a := _real_shelf(5)
+	assert_eq(a.size(), int(_b("counter.shelf_size")))
+	assert_gt(DB.counter_items.size(), a.size(), "pula wieksza niz polka")
+	assert_eq(_real_shelf(5), a, "ten sam seed = ta sama polka")
+	var ids := a.map(func(id: StringName) -> String: return String(id))
+	assert_eq(_listed_items(), ids, "akcje tylko z polki")
+	assert_eq((Run.counter.to_json()["items"] as Array).map(func(r: Dictionary) -> String: return r["id"]), ids)
+	Run.blood = 100000
+	Run.souls = 100000
+	for it: Dictionary in DB.counter_items:
+		if not ids.has(it["id"]):
+			assert_eq(Run.counter.can_buy(StringName(it["id"]))["why"], CounterSystem.WHY_NOT_ON_SHELF)
+			assert_false(bool(_buy(it["id"])["ok"]))
+	var seen := {}
+	for sd in 12:
+		seen[_real_shelf(sd + 1)] = true
+	assert_gt(seen.size(), 1, "rozne seedy = rozne polki")
+
+
+func test_reset_changes_shelf() -> void:
+	var before := _real_shelf(9)
+	Run.blood = 100000
+	rec = Recorder.new(["counter_reset"])
+	assert_true(bool(_reset_action()["enabled"]), "pelne krysztaly – reset i tak wymienia towary")
+	assert_true(bool(_reset()["ok"]))
+	var after := Run.counter.shelf
+	assert_eq(after.size(), before.size())
+	var fresh := after.filter(func(id: StringName) -> bool: return not before.has(id))
+	assert_eq(fresh.size(), mini(before.size(), DB.counter_items.size() - before.size()), "najpierw towary spoza polki")
+	assert_eq(rec.call(&"of", "counter_reset")[0]["items"].size(), before.size())
+
+
+func test_shelf_survives_save_and_skips_exhausted() -> void:
+	_real_shelf(4)
+	Run.blood = 100000
+	_reset()
+	var shelf := Run.counter.shelf.duplicate()
+	assert_eq(Save.apply_run_dict(Save.run_to_dict()), "")
+	assert_eq(Run.counter.shelf, shelf)
+	Run.counter.uses[&"hour_vial"] = Run.counter.limit_of(&"hour_vial")
+	assert_false(Run.counter.pool().has(&"hour_vial"), "wyczerpany limit nie wraca na polke")
+
+
+func test_pool_effects_work() -> void:
+	Run.blood = 100000
+	Run.souls = 100000
+	var m := Run.machines.instances[0].id
+	for it: Dictionary in DB.counter_items:
+		var id := str(it["id"])
+		var r := _buy(id, {"machine": m} if str(it.get("target", "")) == "machine" else {})
+		assert_true(bool(r["ok"]), id)
 
 
 func test_reset_refills_offer_with_growing_price() -> void:

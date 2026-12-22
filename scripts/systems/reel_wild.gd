@@ -1,20 +1,12 @@
-# Wild na automacie 3×3 (zyczenie autora 20.12.2026): symbol z polem "wild": true w reels.symbols zastepuje kazdy
-# symbol. Linia z wildem liczy sie jak linia symbolu pozostalych pol (ta sama wyplata, efekt, Ocalony, wyzwalacz
-# bonusu, tier, okrzyki, moc klasy) – reszta ReelSystem widzi tylko wins[].sym. Reguly (reels.wild, ROBOCZE):
-# - except: symbole, ktorych wild NIE zastepuje (domyslnie [] = kazdy, lacznie z pieczecia i Ocalonym);
+# Wild na automacie 3×3 = Pieczec (decyzja autora 22.12.2026: "pieczecie to tylko wildy"): symbol z polem "wild": true
+# w reels.symbols zastepuje kazdy symbol OPROCZ bonusowego. Linia z wildem liczy sie jak linia symbolu pozostalych pol
+# (ta sama wyplata, Ocalony, tier, okrzyki, moc klasy) – reszta ReelSystem widzi tylko wins[].sym. Reguly (reels.wild):
+# - symbol bonusowy (reels.bonus.triggers.sym_line – czaszka) nigdy nie jest zastepowany: bonus tylko z 3 czaszek;
+# - except: dodatkowe symbole, ktorych wild nie zastepuje;
 # - all_wild_sym: linia z samych wildow liczy sie jak ten symbol ("" = nie placi; domyslnie najcenniejszy zwykly);
 # Bonus (reels.bonus) ma osobny worek – wilda tam nie ma. Statyczne helpery bez stanu (stan = siatka ReelSystem).
-# Dostepnosc (decyzja autora 21.12.2026: wild do zdobycia, nie od startu): flaga reel_wild_enabled (stats.json, baza
-# reels.wild.enabled = 0); wylaczona = waga wilda 0 w ReelSystem.symbol_weights (reguly linii bez zmian).
 class_name ReelWild
 extends RefCounted
-
-
-## Czy wild wypada na bebnach: flaga reel_wild_enabled (flag_set, --override=reels.wild.enabled=1).
-static func enabled() -> bool:
-	if Run.effects != null:
-		return Run.effects.has_flag(&"reel_wild_enabled")
-	return float(DB.balance.get_value("reels.wild.enabled", 0)) > 0.0
 
 
 ## Czy symbol jest wildem (reels.symbols[].wild).
@@ -22,8 +14,10 @@ static func is_wild(id: String) -> bool:
 	return id != "" and bool(ReelSystem.symbol_def(id).get("wild", false))
 
 
-## Czy wild moze zastapic symbol `id` (nie ma go na liscie reels.wild.except).
+## Czy wild moze zastapic symbol `id` (nie bonusowy i spoza reels.wild.except).
 static func substitutes(id: String) -> bool:
+	if id == ReelSystem.bonus_trigger_sym():
+		return false
 	var ex: Variant = DB.balance.get_value("reels.wild.except", [])
 	return not (ex is Array and (ex as Array).has(id))
 

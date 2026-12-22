@@ -7,8 +7,7 @@
 # Reguły liczy ReelSystem – UI czyta pola payloadu `reels_spun`: `shout_tier` (0 – bez okrzyków: Wielki Strzał / bonus;
 # 1–3 – poziom; 4 – eskalacja), `shout_mult` (0 – bez pieczęci, inaczej „×N”), `shout_streak` (okrzyk „SERIA!”),
 # `streak` (liczba wygranych spinów pod rząd – pieczęć serii). Rozkład na pokazy linii (`plan_for`):
-# * poziomy 1–3 każdego pokazu – jak dotąd z `grade` wpisu `wins` (tier 2 – 3; pieczęcie `bonus` → „SĄD!”;
-#   Ocalony – 3);
+# * poziomy 1–3 każdego pokazu – jak dotąd z `grade` wpisu `wins` (tier 2 – 3; Ocalony – 3);
 # * `shout_tier` 4 – ostatni pokaz dostaje poziom 4 (tabliczka z kolcami, hit2, kwota „+N [ikona]” glifami
 #   `reel_plaque_glyphs` pod okrzykiem przy jednej linii – wtedy plakietka kwoty ReelHud jest schowana) i pieczęć
 #   `reel_shout_mult_<shout_mult>` w `stamp_at`;
@@ -27,7 +26,7 @@ const START_S := 0.05
 const RM_FADE_S := 0.1
 const EDGE_R := 12.0  # margines od prawej krawędzi okna (README: x ≤ 1908 − połowa szerokości)
 const L3_PLATE_LP := 30.0  # poziom 3: tabliczka szersza od słowa (px grafiki)
-const RES_KEY := {"blood": "blood", "souls": "souls", "sand": "sand", "bonus": "seal", "survivor": "survivor"}
+const RES_KEY := {"blood": "blood", "souls": "souls", "sand": "sand", "survivor": "survivor"}
 const MULT_MAX := 9  # pieczęcie ×2…×9 (grafika)
 ## Okrzyk „SERIA! ×N” wyłączony z wyglądu (autor 18.12.2026: „na razie nie widzę potrzeby”) – kod,
 ## taśmy i pola payloadu (`streak`, `shout_streak`) zostają; true przywraca okrzyk. Przy false poziom 4
@@ -81,7 +80,7 @@ static func base_level(sh: Dictionary, tier: int) -> int:
 	var res := str(RES_KEY.get(str(sh.get("res", "")), ""))
 	if res == "":
 		return 0
-	return 3 if tier >= 2 or res == "seal" or res == "survivor" else clampi(int(sh.get("grade", 1)), 1, 3)
+	return 3 if tier >= 2 or res == "survivor" else clampi(int(sh.get("grade", 1)), 1, 3)
 
 
 ## Plan okrzyków pociągnięcia z payloadu `reels_spun`: słownik na wpis `wins` – {lvl, res, mult (0 – bez pieczęci),

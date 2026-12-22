@@ -62,16 +62,6 @@
       "note": "C3 · M1 · mechaniki/01 §2.1 (perki/00: kill_sand_cap_per_min_s – rozjazd nazwy, KOLEJKA) · M9 (P-059 A, P-063 B – D83): modyfikowalny efektem stat_mod – Kajdany Suche Żyły op mult ×0.5 (15 → 7,5 s/min), późne perki/węzły drzewka Maszyny (M10) podnoszą do max 30 · ROBOCZE (zakres)"
     },
     {
-      "id": "last_chance_sand_s",
-      "default": 60,
-      "min": 30,
-      "max": 60,
-      "kind": "add",
-      "owner": "hourglass",
-      "balance": "hourglass.last_chance_sand_s",
-      "note": "L3 · M1 · mechaniki/01 §2.1 · czyta YearsSystem od M9; Krótszy Lont ×0.5"
-    },
-    {
       "id": "curse_floor_s",
       "default": 5,
       "min": 0,
@@ -327,22 +317,13 @@
     },
     {
       "id": "survivor_chance_add",
+      "dead": true,
       "default": 0,
       "min": 0,
       "max": 30,
       "kind": "add",
       "owner": "resolve",
       "note": "K1 · M2 · punkty procentowe · Mercy Ledger +10, Hazardzista +5 · M10: drzewko SURVIVOR % +2…+3 pkt, czyta ResolveSystem na żywo"
-    },
-    {
-      "id": "survivor_chance_cap",
-      "default": 0.9,
-      "min": 0.9,
-      "max": 0.9,
-      "kind": "add",
-      "owner": "resolve",
-      "balance": "resolve.survivor_chance_cap",
-      "note": "perki/00 §4.5 · twardy limit (min = max)"
     },
     {
       "id": "streak_window_s",
@@ -356,6 +337,7 @@
     },
     {
       "id": "survivor_chance_mult",
+      "dead": true,
       "default": 1.0,
       "min": 1,
       "max": 2,
@@ -420,6 +402,7 @@
     },
     {
       "id": "recruit_cost_mult",
+      "dead": true,
       "default": 1.0,
       "min": 0,
       "max": 1.5,
@@ -492,15 +475,6 @@
       "note": "perki/00 §4.3 · M3 rejestr, czytelnik M4 (BackroomSystem: cena BUILD Złomowiska; ulepszenia Chóru/Alembiku/Haków – M6/M7) · Master's Workshop ×0.7 · ROBOCZE"
     },
     {
-      "id": "last_chance_uses",
-      "default": 1,
-      "min": 0,
-      "max": 2,
-      "kind": "add",
-      "owner": "years",
-      "note": "MARTWY od 21.12.2026 (Ostatnia Szansa usunięta ze sklepu; zostaje dla perka one_more_chance – do decyzji) · perki/00 §4.1 · M3 rejestr · M9: limit zakupów Ostatniej Szansy w życiu (counter_items last_chance limit_stat) · One More Chance +1"
-    },
-    {
       "id": "room_scrapyard_built_at_start",
       "default": 0,
       "min": 0,
@@ -556,15 +530,6 @@
       "note": "MARTWY od 21.12.2026 (Chór usunięty; zostaje dla danych Projektanta, które go nazywają) · mechaniki/06 §2.3 · M6: miejsca Chóru = choir_slots_start + kupione + choir_slots_add (Ciepły Chór / WARM CHOIR +1, max 2 – M8; nie podnosi ceny kolejnych) · max miejsc z kupna survivors.choir_slots_max · Z15 (decyzja autora 14.11.2026 (feedback)): max 2 → 3 · ROBOCZE"
     },
     {
-      "id": "souls_to_sand_mult",
-      "default": 1.0,
-      "min": 0.25,
-      "max": 1.0,
-      "kind": "mult",
-      "owner": "counter",
-      "note": "MARTWY od 21.12.2026 (Okup usunięty ze sklepu – nic go nie czyta; zostaje dla danych, które go zmieniają – do decyzji) · D249 · M4 · Oko z Lombardu Ciała ×0.75 każde (2 oczy ×0.5): Okup daje mniej spowolnienia (−3,75% zamiast −5% na stopień; działa też na Okup kupiony wcześniej) · ROBOCZE (Odkupienie M8, Zegarmistrz w Chórze M6)"
-    },
-    {
       "id": "sacrifice_first_sand_mult",
       "default": 1.0,
       "min": 1.0,
@@ -580,18 +545,7 @@
       "max": 0.04,
       "kind": "add",
       "owner": "hourglass",
-      "note": "D8c · M4 · Cichy Piasek (karta M8: 2 × −2%) – tempo × (1 − quiet_sand_pct), własny limit −4%, NIE liczy się do limitu Okupu (ransom_cap)"
-    },
-    {
-      "id": "ransom_cap",
-      "default": 0.15,
-      "min": 0.0,
-      "max": 0.4,
-      "kind": "add",
-      "owner": "counter",
-      "balance": "counter.ransom_cap",
-      "dead": true,
-      "note": "MARTWY od 21.12.2026 (Okup usunięty ze sklepu – nic go nie czyta; zostaje dla danych, które go zmieniają – do decyzji) · C6 · M4 · limit spowolnienia z Okupu (baza 0.15 = −15%). M9 (Q-180, P-059 A, P-063 B – D83): już nie twardy limit – Kajdany obniżają (np. Zimny Chór ×0.33 → 5%, min 0), późne perki/węzły drzewka Maszyny (M10) podnoszą do max 0.30; P-069 A (D83, 07.11): max 0.40 (8 stopni × 0.05; przy kill_bonus_cap_s_per_min 30 odpływ netto nadal ≥ 0,1 s/s – 0,60 − 30/60 – bez nieskończonego życia) · ROBOCZE (zakres)"
+      "note": "D8c · M4 · Cichy Piasek (karta M8: 2 × −2%) – tempo × (1 − quiet_sand_pct), własny limit −4%,"
     },
     {
       "id": "hook_bonus_each",
@@ -695,15 +649,6 @@
       "note": "D109 · M8 · Lak (shield_bad_card): > 0 = następna zła karta przy TAKE nie działa (spala się), zużywa ładunek (on bad_card) · zasięg i zużycie ROBOCZE"
     },
     {
-      "id": "years_time_mult",
-      "default": 1.0,
-      "min": 0.5,
-      "max": 2.0,
-      "kind": "mult",
-      "owner": "years",
-      "note": "M9 · mechaniki/11 §2.2 · mnożnik lat z czasu (years.time_rates × mult) – dźwignia sweepów; dziś nic go nie zmienia · ROBOCZE"
-    },
-    {
       "id": "helper_upkeep_mult_executioner",
       "default": 1.0,
       "min": 0.5,
@@ -746,17 +691,7 @@
       "max": 1,
       "kind": "flag",
       "owner": "victim",
-      "note": "M9 · Ostatnie Kajdany Wyschnięte Źródło (flag_set): Naznaczeni przestają się pojawiać (bez rzutu, pity stoi); trwające raty lat biegną dalej · ROBOCZE"
-    },
-    {
-      "id": "reel_wild_enabled",
-      "default": 0,
-      "min": 0,
-      "max": 1,
-      "kind": "flag",
-      "owner": "reels",
-      "balance": "reels.wild.enabled",
-      "note": "Decyzja autora 21.12.2026: wild nie jest dostępny od początku gry – będzie do zdobycia (sposób nieustalony). flag_set reel_wild_enabled (perk/przedmiot/karta) albo --override=reels.wild.enabled=1 włącza symbol wild na bębnach; 0 = waga wilda 0 (ReelSystem.symbol_weights). Czyta ReelWild.enabled · ROBOCZE"
+      "note": "M9 · Ostatnie Kajdany Wyschnięte Źródło (flag_set): Naznaczeni przestają się pojawiać (bez rzutu, pity stoi) · ROBOCZE"
     },
     {
       "id": "wave_lead_hardened",
@@ -859,6 +794,7 @@
     },
     {
       "id": "hire_free_first",
+      "dead": true,
       "default": 0,
       "min": 0,
       "max": 1,

@@ -1,10 +1,9 @@
 # Zycie: piasek startowy ze statu start_sand, ratunek przy 0 (before_death), koniec przy 0 piasku (ostatni w
 # Run.tick()), Blizny znalezione w zyciu (scar_found) i rozliczenie (settle) – M3.
 # Kolejnosc przy zerze (mechaniki/01 §2.7, D25): before_death() – Borrowed Minute (extra_life_minute_once, M3),
-# Ostatnia Szansa (M9: zapas z Lady – YearsSystem.fire_last_chance); nalezna Scena Demona (M9: Scena, potem smierc);
-# potem GameAPI.end_life(&"sand_out"). Zero w pauzie albo przy otwartej nakladce Lat czeka na jej koniec.
+# potem GameAPI.end_life(&"sand_out"). Zero w pauzie albo przy otwartej nakladce Kajdan czeka na jej koniec.
 # Wygrana poziomu (21.12.2026): ChuteSystem.cleared → end_life(level_closed) przed sprawdzeniem piasku.
-# Wzor Blizn (D6 – ROBOCZE, dobiera Analityk): floor(minuty × scars_per_minute) + floor(lata × scars_per_year)
+# Wzor Blizn (D6 – ROBOCZE, dobiera Analityk): floor(minuty × scars_per_minute)
 # + premie first_bonuses + znalezione. Liczby: balance.json → life. Specyfikacja: mechaniki/00 §10, API.md.
 class_name LifeSystem
 extends RefCounted
@@ -90,19 +89,15 @@ func tick(_ticks: int = 1) -> void:
 		return
 	if before_death():
 		return
-	# D25: nalezna Scena (peak >= Prog, jeszcze nie bylo) – najpierw Scena (pauza), po niej smierc w kolejnym ticku.
-	if ys != null and ys.start_due_scene():
-		return
 	GameAPI.end_life(&"sand_out")
 
 
 ## Hak ratunku przy 0 piasku: true = cos uratowalo zycie (piasek dodany). M3: Borrowed Minute
 ## (extra_life_minute_once – raz na zrodlo na zycie) → sand_added {source: perk:…}, borrowed_minute_used, dymek.
-## M9: Ostatnia Szansa – zapas kupiony z gory (Lada / przycisk przy alarmie), dziala tu automatycznie.
 func before_death() -> bool:
 	var r := effects.take_rescue() if effects != null else {}
 	if r.is_empty():
-		return _last_chance()
+		return false
 	var ticks := DB.balance.s_to_ticks(float(r["value_s"]))
 	if ticks <= 0:
 		return false
@@ -112,11 +107,6 @@ func before_death() -> bool:
 		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks), "left": effects.rescues_left(),
 	})
 	return true
-
-
-## Ostatnia Szansa (M9, Q-166 p. 3): wykupiony zapas -> +stat last_chance_sand_s. Po Borrowed Minute.
-func _last_chance() -> bool:
-	return Run.years_sys != null and Run.years_sys.fire_last_chance()
 
 
 ## Blizna znaleziona w zyciu (zrodla z balance.json → life.scar_sources; docelowo Trofeum M7, Alembik M6 – D6).
@@ -137,26 +127,18 @@ func settle(summary: Dictionary) -> Dictionary:
 	var life_s := DB.balance.ticks_to_s(Run.life_time_ticks)
 	var minutes := life_s / SECONDS_PER_MINUTE
 	var per_min := float(DB.balance.get_value("life.scars_per_minute", 0.0))
-	var per_year := float(DB.balance.get_value("life.scars_per_year", 0.0))
-	# M9 (D69, D105): Lata w chwili konca zycia (Run.years – po wydatkach i Scenie).
-	var years := Run.years
 	var s := summary
 	s["time_s"] = life_s
 	s["minutes"] = minutes
-	s["years"] = years
 	s["trials_won"] = trials_won
 	s["trials_total"] = trials_total
 	s["wrong_currency"] = wrong_currency
 	s["victims_processed"] = victims_processed
 	var scars_time := floori(minutes * per_min + ResolveSystem.EPS)
-	var scars_years := floori(years * per_year + ResolveSystem.EPS)
 	var rows: Array = [{
 		"id": "minutes", "label_key": "SCARS_MINUTES_FMT", "args": {"m": floori(minutes), "k": per_min},
 		"scars": scars_time,
 	}]
-	if years > 0.0:
-		rows.append({"id": "years", "label_key": "SCARS_YEARS_FMT", "args": {"y": floori(years), "k": per_year},
-			"scars": scars_years})
 	var bonus_total := 0
 	var bonuses: Array = []
 	var list: Variant = DB.balance.get_value("life.first_bonuses", [])
@@ -171,7 +153,7 @@ func settle(summary: Dictionary) -> Dictionary:
 				rows.append(row)
 	if scars_found > 0:
 		rows.append({"id": "found", "label_key": "SCARS_FOUND", "args": {}, "scars": scars_found})
-	var total := maxi(0, scars_time + scars_years + bonus_total + scars_found)
+	var total := maxi(0, scars_time + bonus_total + scars_found)
 	var before := Meta.scars
 	Meta.scars += total
 	Meta.lives_played += 1
@@ -182,9 +164,6 @@ func settle(summary: Dictionary) -> Dictionary:
 	var new_best := life_s > Meta.best_life_s
 	if new_best:
 		Meta.best_life_s = life_s
-	s["new_best_years"] = Run.years_peak > Meta.best_years
-	Meta.best_years = maxf(Meta.best_years, Run.years_peak)
-	s["best_years"] = Meta.best_years
 	if Run.machines != null:
 		for m in Run.machines.instances:
 			if not Meta.machines_known.has(m.def_id):
@@ -192,7 +171,6 @@ func settle(summary: Dictionary) -> Dictionary:
 	s["first_bonuses"] = bonuses
 	s["scar_rows"] = rows
 	s["scars_time"] = scars_time
-	s["scars_years"] = scars_years
 	s["scars_bonus"] = bonus_total
 	s["scars_found"] = scars_found
 	s["scars_found_log"] = found_log.duplicate(true)

@@ -1,4 +1,4 @@
-# Zakładka DEMON prawego panelu (M4; makieta ScreenDemonCounter `tab==='demon'`): skrót cen Lady (towary M4 ze
+# Zakładka DEMON prawego panelu (M4; makieta ScreenDemonCounter `tab==='demon'`): skrót cen Lady (bieżąca półka ze
 # snapshotu `run.counter.items`: nazwa + cena liczbą albo MAX / SOLD OUT) i notka. Przycisk do Lady usunięty
 # 21.12.2026 (Lada wyrzucona – jedyny sklep to ShopScreen z prawego panelu). Nic nie liczy.
 class_name DemonTab
@@ -12,7 +12,7 @@ func _ready() -> void:
 	add_theme_constant_override(&"separation", 8)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for s: Signal in [EventBus.life_started, EventBus.counter_bought, EventBus.counter_restocked,
-			EventBus.currency_changed, EventBus.screen_opened, EventBus.screen_closed]:
+			EventBus.counter_reset, EventBus.currency_changed, EventBus.screen_opened, EventBus.screen_closed]:
 		s.connect(func(_p: Dictionary) -> void: _dirty = true)
 
 
@@ -31,12 +31,8 @@ func refresh() -> void:
 	UiBits.clear(self)
 	if not Run.is_alive:
 		return
-	var items := {}
 	for it: Dictionary in (Run.snapshot().get("counter", {}) as Dictionary).get("items", []):
-		items[str(it["id"])] = it
-	for id in ShopScreen.WARES:
-		if items.has(id):
-			add_child(_row(items[id]))
+		add_child(_row(it))
 	var note := UiBits.label(tr("UI_DEMON_NOTE"), &"LabelBody")
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD
 	add_child(note)  # 21.12.2026: przycisk „do Lady” usunięty – Lada (CounterScreen) wyrzucona, sklep = ShopScreen

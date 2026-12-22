@@ -52,7 +52,6 @@ func test_bloody_bot_hangs_trophies() -> void:
 	var s := _life(7, 300.0)
 	assert_gt(int(s["trophies_total"]), 2)
 	assert_gt(int(s["trophies_hung"]), 0, "krwawy wiesza")
-	assert_true(s.has("years_collected"))
 	assert_true(s.has("rare_victims"))
 	assert_true(s.has("crowd_level"))
 

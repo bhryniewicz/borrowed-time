@@ -1,153 +1,170 @@
-# SummarySheet – arkusz papirusu podsumowania życia (21.12.2026, życzenie autora: „podsumowanie jest na papirusie”).
-# Ilustracja `summary_papyrus` (filtr liniowy, ROBOCZA – art/v3/gen_summary_art.py): rozwija się z góry na dół (dolna
-# rolka zjeżdża), potem kolejne linie dopisują się atramentem od lewej (add_line – przycięcie rosnące na szerokość),
-# na końcu – tylko gdy wołający dodał ją przez add_stamp (wygrana) – spada pieczątka firmy (`summary_stamp`) i arkusz
-# drga. `finish()` – od razu stan końcowy (klik, „Ogranicz
-# ruch”, samouczek). Tylko wygląd – treść buduje LifeSummaryScreen.
+# SummarySheet – druk raportu UNDEVIL INC. na ekranie podsumowania (22.12.2026: ten sam papier i pasek nagłówka co
+# druki Ocalonego). Papier = ilustracja `form_report` (filtr liniowy, art/v3/gen_summary_art.py), teksty = UI pikselowe.
+# Wejście wg jednego zegara `_t`: kartka wyjeżdża z góry jak z drukarki, potem kolejne linie wbijają się w papier
+# (`add_line`: skala PUNCH → 1, wstrząs linii, tusz ciemnieje), liczby nabijają się od 0 (`count`), a pieczątki
+# (`add_stamp`) spadają i drgają kartką. Kolejność i chwile ustala kolejność wywołań `add_*`. `finish()` – od razu stan
+# końcowy (klik, „Ogranicz ruch”, samouczek). Tylko wygląd – treść buduje LifeSummaryScreen.
 class_name SummarySheet
 extends Control
 
 signal finished
 
-const ART := &"summary_papyrus"
-const STAMP := &"summary_stamp"
-const META := "res://assets/sprites/v3/summary/summary-papyrus.json"
-const SIZE := Vector2(1060, 930)
-const ROLL_H := 78.0  # dolna rolka z cieniem (px dołu tekstury) – jedzie w dół przy rozwijaniu
-const UNROLL_S := 0.5
+const ART := &"form_report"
+const SIZE := Vector2(800, 830)
+const TEXT_X := 60.0
+const TEXT_W := 710.0
+const FIELD := Rect2(478, 652, 300, 150)  # przerywane pole pieczątki (gen_summary_art.py: Report.FIELD)
+const SHADOW := Vector2(8, 10)
+const SHADOW_A := 0.55
+const SLIDE_S := 0.42
+const SLIDE_STEP := 6.0  # wysuwanie skokami (drukarka)
+const PUNCH := 1.15
+const PUNCH_S := 0.08
+const DARKEN_S := 0.12  # tusz ciemnieje po uderzeniu
+const FAINT := 0.35
+const COUNT_S := 0.4
+const STAMP_FROM := 2.2
 const STAMP_FALL_S := 0.14
-const STAMP_FROM := 2.4  # skala pieczątki tuż przed uderzeniem
-const STAMP_WAIT_S := 0.22
-const STAMP_TILT := -0.13  # radiany
-const STAMP_SOUND := "scar_carve"  # ROBOCZE: brak dźwięku pieczątki (prośba do Reżysera – audio)
-## Wstrząs arkusza po uderzeniu (całe px, bez RNG)
-const SHAKE := [Vector2(3, 5), Vector2(-3, -3), Vector2(2, 3), Vector2(-2, -2), Vector2(1, 1), Vector2(0, 0)]
+const STAMP_SOUND := "stamp_hit"
+const LINE_SOUND := "papyrus_line"
+## Drganie linii / kartki po uderzeniu (całe px, bez RNG)
+const LINE_SHAKE := [Vector2(2, 2), Vector2(-2, -1), Vector2(1, 1)]
+const SHEET_SHAKE := [Vector2(3, 5), Vector2(-3, -3), Vector2(2, 3), Vector2(-2, -2), Vector2(1, 1)]
 const SHAKE_STEP_S := 0.034
 
-var open := 0.0:
-	set(v):
-		open = v
-		queue_redraw()
-var _tex: Texture2D
-var _lines: Array[Dictionary] = []  # {clip: Control, w: float, dur: float}
-var _stamp: TextureRect
-var _tw: Tween
-
-
-static func content_rect() -> Rect2:
-	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(META))
-	var c: Array = (d as Dictionary).get("content", []) if d is Dictionary else []
-	return Rect2(c[0], c[1], c[2], c[3]) if c.size() == 4 else Rect2(96, 84, 868, 760)
+var _t := 0.0
+var _next_at := SLIDE_S  # chwila następnego elementu
+var _playing := false
+var _body: Control
+var _lines: Array[Dictionary] = []  # {node, at, pos}
+var _counts: Array[Dictionary] = []  # {label, value, format, at}
+var _stamps: Array[Dictionary] = []  # {node, at}
+var _sounds: Array[Dictionary] = []  # {at, id} – jeszcze niezagrane
 
 
 func _init() -> void:
 	name = "Sheet"
 	size = SIZE
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	_tex = UiAssets.texture(ART, Vector2i(SIZE))
+	_body = Control.new()
+	_body.name = "Body"
+	_body.size = SIZE
+	_body.visible = false
+	_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_body)
+	var paper := Control.new()
+	paper.name = "Paper"
+	paper.size = SIZE + SHADOW
+	paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	paper.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	paper.draw.connect(func() -> void:
+		var tex := UiAssets.texture(ART, Vector2i(SIZE))
+		paper.draw_texture_rect(tex, Rect2(SHADOW, SIZE), false, Color(Pal.INK, SHADOW_A))
+		paper.draw_texture_rect(tex, Rect2(Vector2.ZERO, SIZE), false))
+	_body.add_child(paper)
 
 
-## Miejsce na jedną linię pisma w prostokącie `r` (px arkusza); treść dodaje wołający do zwróconego węzła.
-func add_line(r: Rect2, dur: float) -> Control:
-	var clip := Control.new()
-	clip.position = r.position
-	clip.size = r.size
-	clip.clip_contents = true
-	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	clip.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	add_child(clip)
-	var body := Control.new()
-	body.size = r.size
-	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	clip.add_child(body)
-	clip.visible = false
-	_lines.append({"clip": clip, "w": r.size.x, "dur": dur})
-	return body
+## Kartka z treścią (px druku).
+func body() -> Control:
+	return _body
 
 
-## Pieczątka firmy: środek `at` (px arkusza).
-func add_stamp(at: Vector2) -> void:
-	_stamp = TextureRect.new()
-	_stamp.name = "Stamp"
-	_stamp.texture = UiAssets.texture(STAMP)
-	_stamp.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	_stamp.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var ts := _stamp.texture.get_size()
-	_stamp.size = ts
-	_stamp.position = (at - ts * 0.5).round()
-	_stamp.pivot_offset = ts * 0.5
-	_stamp.rotation = STAMP_TILT
-	_stamp.visible = false
-	add_child(_stamp)
+## Linia raportu wbijana w papier; `slot_s` – po ilu sekundach rusza następny element.
+func add_line(r: Rect2, slot_s: float) -> Control:
+	var n := Control.new()
+	n.position = r.position
+	n.size = r.size
+	n.pivot_offset = Vector2(0, r.size.y * 0.5)
+	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	n.visible = false
+	_body.add_child(n)
+	_lines.append({"node": n, "at": _next_at, "pos": r.position})
+	_sounds.append({"at": _next_at + PUNCH_S, "id": LINE_SOUND})
+	_next_at += slot_s
+	return n
+
+
+## Liczba ostatnio dodanej linii nabija się od 0 do `value`; `format` – Callable(float) -> String.
+func count(label: Label, value: float, format: Callable) -> void:
+	_counts.append({"label": label, "value": value, "format": format, "at": float(_lines[-1]["at"]) + PUNCH_S})
+
+
+## Pieczątka (węzeł z pivotem w środku) spada na kartkę; następny element rusza po `slot_s`.
+func add_stamp(stamp: Control, slot_s: float) -> void:
+	stamp.visible = false
+	_body.add_child(stamp)
+	_stamps.append({"node": stamp, "at": _next_at})
+	_sounds.append({"at": _next_at + STAMP_FALL_S, "id": STAMP_SOUND})
+	_next_at += slot_s
 
 
 func play() -> void:
-	open = 0.0
-	_tw = create_tween()
-	_tw.tween_property(self, "open", 1.0, UNROLL_S).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	for l: Dictionary in _lines:
-		var clip: Control = l["clip"]
-		_tw.tween_callback(func() -> void:
-			clip.size.x = 0.0
-			clip.visible = true)
-		_tw.tween_property(clip, "size:x", float(l["w"]), float(l["dur"]))
-	if _stamp != null:
-		_tw.tween_interval(STAMP_WAIT_S)
-		_tw.tween_callback(func() -> void:
-			_stamp.scale = Vector2.ONE * STAMP_FROM
-			_stamp.modulate.a = 0.0
-			_stamp.visible = true)
-		_tw.tween_property(_stamp, "scale", Vector2.ONE, STAMP_FALL_S).set_trans(Tween.TRANS_QUAD).set_ease(
-			Tween.EASE_IN)
-		_tw.parallel().tween_property(_stamp, "modulate:a", 1.0, STAMP_FALL_S * 0.6)
-		_tw.tween_callback(func() -> void: AudioHub.play(STAMP_SOUND))
-		if ScreenFX.enabled():
-			for s: Vector2 in SHAKE:
-				_tw.tween_callback(func() -> void: position = s)
-				_tw.tween_interval(SHAKE_STEP_S)
-	_tw.tween_callback(finish)
+	_playing = true
+	_t = 0.0
+	AudioHub.play("papyrus_unroll")
+	_apply()
 
 
-## Od razu gotowy arkusz (bez dźwięku i wstrząsu).
+## Od razu gotowy raport (bez dźwięku i drgań).
 func finish() -> void:
-	if _tw != null:
-		_tw.kill()
-		_tw = null
-	open = 1.0
-	position = Vector2.ZERO
-	for l: Dictionary in _lines:
-		(l["clip"] as Control).size.x = float(l["w"])
-		(l["clip"] as Control).visible = true
-	if _stamp != null:
-		_stamp.scale = Vector2.ONE
-		_stamp.modulate.a = 1.0
-		_stamp.visible = true
+	_playing = false
+	_t = INF
+	_sounds.clear()
+	_apply()
 	finished.emit()
 
 
-func _draw() -> void:
-	if _tex == null or open <= 0.0:
+func _process(delta: float) -> void:
+	if not _playing:
 		return
-	if open >= 1.0:
-		draw_texture_rect(_tex, Rect2(Vector2.ZERO, SIZE), false)
-		return
-	var k := _tex.get_size() / SIZE
-	var y := roundf(lerpf(ROLL_H, SIZE.y - ROLL_H, open))
-	draw_texture_rect_region(_tex, Rect2(0, 0, SIZE.x, y), Rect2(0, 0, SIZE.x * k.x, y * k.y))
-	draw_texture_rect_region(_tex, Rect2(0, y, SIZE.x, ROLL_H),
-		Rect2(0, (SIZE.y - ROLL_H) * k.y, SIZE.x * k.x, ROLL_H * k.y))
+	_t += delta
+	while not _sounds.is_empty() and _t >= float(_sounds[0]["at"]):
+		AudioHub.play(str((_sounds.pop_front() as Dictionary)["id"]))
+	_apply()
+	if _t >= _end_s():
+		finish()
 
 
-## Kreska atramentem (ręcznie prowadzona: skoki 1 px i drobne przerwy – stałe, bez RNG) na całą szerokość `n`.
-static func ink_rule(n: Control, y: float, thick: float, col: Color, x0 := 0.0, x1 := -1.0) -> void:
-	n.draw.connect(func() -> void:
-		var x := x0
-		var end := x1 if x1 >= 0.0 else n.size.x
-		var i := 0
-		while x < end:
-			var h := absf(fposmod(sin(float(i) * 12.9898 + y) * 43758.5453, 1.0))
-			var w := minf(10.0 + roundf(h * 22.0), end - x)
-			n.draw_rect(Rect2(x, y + (1.0 if h > 0.72 else 0.0), w, thick), col)
-			x += w + (2.0 if h > 0.93 else 0.0)
-			i += 1)
+func _end_s() -> float:
+	var end := _next_at
+	for c in _counts:
+		end = maxf(end, float(c["at"]) + COUNT_S)
+	for s in _stamps:
+		end = maxf(end, float(s["at"]) + STAMP_FALL_S + SHAKE_STEP_S * SHEET_SHAKE.size())
+	return end
+
+
+func _apply() -> void:
+	_body.visible = true
+	var up := 0.0
+	if _t < SLIDE_S:
+		up = snappedf((SIZE.y + SHADOW.y + global_position.y) * pow(1.0 - _t / SLIDE_S, 2.0), SLIDE_STEP)
+	var shift := Vector2.ZERO
+	for s in _stamps:
+		var k := (_t - float(s["at"])) / STAMP_FALL_S
+		var n: Control = s["node"]
+		n.visible = k >= 0.0
+		n.scale = Vector2.ONE * lerpf(STAMP_FROM, 1.0, pow(clampf(k, 0.0, 1.0), 2.0))
+		n.modulate.a = clampf(k * 1.6, 0.0, 1.0)
+		if ScreenFX.enabled():
+			shift += _shake(SHEET_SHAKE, _t - float(s["at"]) - STAMP_FALL_S)
+	_body.position = Vector2(0, -up) + shift
+	for l in _lines:
+		_apply_line(l["node"], l["pos"], _t - float(l["at"]))
+	for c in _counts:
+		var k := clampf((_t - float(c["at"])) / COUNT_S, 0.0, 1.0)
+		(c["label"] as Label).text = (c["format"] as Callable).call(float(c["value"]) * k)
+
+
+func _apply_line(n: Control, at: Vector2, t: float) -> void:
+	n.visible = t >= 0.0
+	n.scale = Vector2.ONE * lerpf(PUNCH, 1.0, clampf(t / PUNCH_S, 0.0, 1.0))
+	n.modulate.a = lerpf(FAINT, 1.0, clampf((t - PUNCH_S) / DARKEN_S, 0.0, 1.0))
+	n.position = at + _shake(LINE_SHAKE, t - PUNCH_S)
+
+
+## Krok drgania po `t` s od uderzenia (przed nim i po ostatnim kroku – zero).
+static func _shake(steps: Array, t: float) -> Vector2:
+	if t < 0.0 or t >= SHAKE_STEP_S * steps.size():
+		return Vector2.ZERO
+	return steps[int(t / SHAKE_STEP_S)]

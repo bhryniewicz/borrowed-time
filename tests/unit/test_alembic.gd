@@ -28,9 +28,9 @@ func _b(path: String) -> Variant:
 	return DB.balance.get_value(path, null)
 
 
-func _put(weight: StringName = &"medium") -> SurvivorSystem.SurvivorInst:
-	var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(weight, &"plain"))
-	Run.survivors.decide(s.id, SurvivorSystem.CHOICE_ALEMBIC)
+func _put(souls_value: int = 10) -> SurvivorSystem.SurvivorInst:
+	var s := Run.survivors.spawn(souls_value)
+	Run.survivors.brew(s)
 	return s
 
 
@@ -54,11 +54,11 @@ func test_alembic_time_mult() -> void:
 
 
 func test_result_from_table_kind() -> void:
-	DB.balance.override("survivors.alembic_weights.innocent", {"onyx": 0, "opal": 100})
-	_put(&"innocent")
+	DB.balance.override("survivors.alembic_weights.common", {"onyx": 0, "opal": 100})
+	_put()
 	_cook()
-	assert_eq(rec.call(&"of", "alembic_ready")[0]["result"], "opal", "tabela rodzaju (Niewinny)")
-	assert_eq(rec.call(&"of", "alembic_ready")[0]["kind"], "innocent")
+	assert_eq(rec.call(&"of", "alembic_ready")[0]["result"], "opal", "tabela rodzaju")
+	assert_eq(rec.call(&"of", "alembic_ready")[0]["kind"], "common")
 
 
 func test_collect_souls_x3_valuation() -> void:
@@ -106,14 +106,14 @@ func test_ready_waits_for_collect() -> void:
 	assert_eq(rec.call(&"count", "alembic_ready"), 1)
 
 
-func test_onyx_opal_scar_chance() -> void:
-	DB.balance.override("survivors.alembic_weights.innocent", {"onyx": 100})
+func test_onyx_scar_chance() -> void:
+	DB.balance.override("survivors.alembic_weights.common", {"onyx": 100})
 	DB.balance.override("life.scar_sources", [{"id": "alembic_onyx", "amount": 1, "event": "alembic_collected",
 		"where": {"result": "onyx"}, "chance": 1.0}])
 	GameAPI.end_life(&"test")
 	GameAPI.start_life({"seed": 63})
 	rec.call(&"clear")
-	_put(&"innocent")
+	_put()
 	_cook()
 	GameAPI.decide({"id": "alembic_collect", "params": {"cauldron": 0}})
 	assert_eq(rec.call(&"of", "scar_found")[0]["source"], "alembic_onyx", "D6: +1 Blizna z Onyksu")

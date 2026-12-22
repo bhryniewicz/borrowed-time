@@ -7,11 +7,9 @@ script = ExtResource("1")
 id = &"breath_chamber"
 name_key = "MACHINE_BREATH_CHAMBER_NAME"
 desc_key = "MACHINE_BREATH_CHAMBER_DESC"
-rule_key = "MACHINE_BREATH_CHAMBER_RULE"
 desc_args = {
 "n": ["@series_size", "int"],
-"loot": ["@loot_mult", "mult"],
-"pts": ["resolve.breath_survivor_pts", "int"]
+"loot": ["@loot_mult", "mult"]
 }
 family = &"penance"
 tier = 3
@@ -26,9 +24,7 @@ tags = Array[StringName]([&"series"])
 series_size = 3
 trial_base_survive = 0
 trophy_chance = 0
-survivor_chance = 10
 loot_mult = 1.0
-special_rule = &"breath_survivor"
 art_id = &"machine_breath_chamber"
 icon_id = &"icon_machine_breath_chamber"
-note = "Komora Oddechu · Seria 3 · każdy ocalony 10% na Ocalonego · koszt 1:00 / 50 Krwi / 250 Dusz / 10 Złomu, cykl 16 s · ROBOCZE (kamień M5 §6; Złom 3/6/10 – D14d, Analityk po M5)"
+note = "Komora Oddechu · Seria 3 · bez reguły od 22.12.2026 (Ocaleni tylko z automatu – nowa reguła: pytanie do autora) · koszt 1:00 / 50 Krwi / 250 Dusz / 10 Złomu, cykl 16 s · ROBOCZE (kamień M5 §6; Złom 3/6/10 – D14d, Analityk po M5)"

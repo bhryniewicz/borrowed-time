@@ -7,7 +7,6 @@
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
-const WEIGHTS: Array[StringName] = [&"medium", &"light", &"heavy", &"light", &"medium"]
 
 var _t := 0.0
 var _steps: Array = []
@@ -41,15 +40,6 @@ func _setup() -> void:
 	GameAPI.start_life({"seed": 1})
 	Run.sand_ticks = DB.balance.s_to_ticks(3600.0)
 	Run.souls = 900
-	var sv := Run.survivors
-	for i in WEIGHTS.size():
-		var s := sv.spawn_external(15 + 5 * i)
-		s.weight = WEIGHTS[i]
-		if i == 3:
-			s.kind = SurvivorSystem.KIND_INNOCENT
-		sv.cards.erase(s)
-		s.state = SurvivorSystem.AT_THRESHOLD
-		sv.threshold.append(s)
 
 
 func _process(delta: float) -> void:
@@ -93,11 +83,11 @@ func _make_still() -> void:
 	if _still != "start":
 		for i in (2 if _still == "mixed" else 1):
 			GameAPI.decide({"id": "alembic_buy_cauldron", "params": {}})
-		sv.decide(sv.threshold[0].id, SurvivorSystem.CHOICE_ALEMBIC, 1)
-		sv.cauldrons[1].left_ticks = 1
+		sv.brew(sv.spawn(15))
+		sv.cauldrons[0].left_ticks = 1
 		sv.tick(1)
-	sv.decide(sv.threshold[0].id, SurvivorSystem.CHOICE_ALEMBIC, 0)
-	sv.cauldrons[0].left_ticks = DB.balance.s_to_ticks(100.0)
+	var at := sv.brew(sv.spawn(15))
+	sv.cauldrons[at].left_ticks = DB.balance.s_to_ticks(100.0)
 	Run.crystals[&"quartz"] = 2
 
 

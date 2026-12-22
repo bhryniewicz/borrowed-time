@@ -19,8 +19,8 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | **DRIVE** | MACHINES & HANDS | BUDOWA I GNIAZDA (`bs`) | TEMPO (`tm`) | POMOCNICY (`hp`) | NIGHT SHIFT / ZMIANA NOCNA | 11 / 5 |
 | **HOOK** | THE CHUTE | FALE (`wv`) | LICZBA OFIAR (`sz`) | LOSOWANIE (`dr`) | THE JAM / ZATOR | 6 / 10 |
-| **SPRING** | THE HARVEST | KREW (`bl`) | DUSZE I OCALENIE (`so`) | PRÓBA (`pr`) | IRON JAWS / ŻELAZNE SZCZĘKI | 8 / 8 |
-| **FLOOR** | THE BACKROOM | ALEMBIK I CHÓR (`ch`) | HAKI I PIEC (`hk`) | ZŁOMOWISKO I WARSZTAT (`sc`) | CRUCIBLE / TYGIEL | 9 / 7 |
+| **SPRING** | THE HARVEST | KREW (`bl`) | DUSZE (`so`) | PRÓBA (`pr`) | IRON JAWS / ŻELAZNE SZCZĘKI | 8 / 8 |
+| **FLOOR** | THE BACKROOM | ALEMBIK (`ch`) | HAKI I PIEC (`hk`) | ZŁOMOWISKO I WARSZTAT (`sc`) | CRUCIBLE / TYGIEL | 9 / 7 |
 
 Id: `<gałąź>_<kod toru>_<pierścień>` (np. `drive_tm_2`), KEYSTONE `<gałąź>_keystone`.
 
@@ -36,7 +36,7 @@ Format czyta `tools/data/gen_upgrade_nodes.py` (docstring: kolumny, jednostki, `
 
 ### 4.2 Obszary A–H (czytelny skrót)
 
-A. Pomocnicy: `drive_hp_*`, `drive_tm_2`, `drive_keystone` · B. Szybkość fal: `hook_wv_*`, `hook_keystone` · C. Liczba ofiar: `hook_sz_*`, `hook_wv_2` · D. Maszyny i Gniazda: `drive_tm_*`, `drive_bs_2..4` · E. Losowanie i Ocalenie: `hook_dr_*`, `spring_so_*` · F. Pokoje: `floor_*` · G. Czas i piasek: `drive_bs_0..1`, `hook_dr_3`, `spring_bl_3`, `spring_pr_4`, `floor_ch_2` · H. Łup i Próba: `spring_bl_*`, `spring_so_*`, `spring_pr_*`, `spring_keystone`. Pełne opisy z liczbami i pochodzeniem każdego węzła: propozycja §3 oraz teksty `NODE_<ID>_DESC` w `locale/strings.csv`.
+A. Pomocnicy: `drive_hp_*`, `drive_tm_2`, `drive_keystone` · B. Szybkość fal: `hook_wv_*`, `hook_keystone` · C. Liczba ofiar: `hook_sz_*`, `hook_wv_2` · D. Maszyny i Gniazda: `drive_tm_*`, `drive_bs_2..4` · E. Losowanie i Dusze: `hook_dr_*`, `spring_so_*` · F. Pokoje: `floor_*` · G. Czas i piasek: `drive_bs_0..1`, `hook_dr_3`, `spring_bl_3`, `spring_pr_4`, `floor_ch_2` · H. Łup i Próba: `spring_bl_*`, `spring_so_*`, `spring_pr_*`, `spring_keystone`. Pełne opisy z liczbami i pochodzeniem każdego węzła: propozycja §3 oraz teksty `NODE_<ID>_DESC` w `locale/strings.csv`.
 
 ### 4.3 Tabela węzłów (źródło generatora; 64 wiersze)
 
@@ -65,13 +65,13 @@ A. Pomocnicy: `drive_hp_*`, `drive_tm_2`, `drive_keystone` · B. Szybkość fal:
 | hook_wv_4 | cond | souls | `wave_rush_on_trial` | 1 | count |  | wave_rush_cooldown_s 30 s |  | N3 | bell | draft | TRIAL BELL | DZWON PRÓB | ROBOCZE |
 | hook_sz_0 | flat | souls | `wave_extra_chance_pct` | 8 | pts |  |  |  |  | lurelamp | ready | WIDE LAMP | SZEROKA LAMPA | ROBOCZE |
 | hook_sz_1 | cond | blood |  |  |  |  |  | [{"type": "cond_stat_mod", "stat": "wave_size_cond_add", "op": "add", "value": 1, "cond": {"kind": "streak_min", "min": 5}}] | N2+N5 | lurelamp | draft | BUTCHER'S MARKET | RZEŹNICKI TARG | ROBOCZE |
-| hook_sz_2 | cond | souls |  |  |  |  |  | [{"type": "cond_stat_mod", "stat": "wave_size_cond_add", "op": "add", "value": 1, "cond": {"kind": "choir_min", "min": 3}}] | N2+N5 | lurelamp | draft | PROCESSION | PROCESJA | ROBOCZE |
+| hook_sz_2 | flat | souls | `wave_extra_chance_pct` | 8 | pts |  |  |  |  | lurelamp | ready | PROCESSION | PROCESJA | ROBOCZE |
 | hook_sz_3 | cond | blood |  |  |  |  |  | [{"type": "cond_stat_mod", "stat": "wave_size_cond_add", "op": "add", "value": 1, "cond": {"kind": "rings_free_min", "min": 3}}] | N2+N5 | lurelamp | draft | WIDE MOUTH | SZEROKA PASZCZA | ROBOCZE |
 | hook_sz_4 | cond | souls |  |  |  |  |  | [{"type": "cond_stat_mod", "stat": "wave_size_cond_add", "op": "add", "value": 1, "cond": {"kind": "sand_below_s", "min": 60}}] | N2+N5 | lurelamp | draft | LAST CALL | OSTATNIE WEZWANIE | ROBOCZE |
 | hook_dr_0 | flat | souls | `rare_pct_add` | 3 | pts |  |  |  |  | chain | ready | GOLD CHAIN | ZŁOTY ŁAŃCUCH | ROBOCZE |
 | hook_dr_1 | flaw | blood | `victim_weight_mult_heavy` | 60 | % |  | victim_weight_mult_light -40 % |  | N1 | hand | draft | HEAVY HAND | CIĘŻKA RĘKA | ROBOCZE |
 | hook_dr_2 | flat | blood | `wave_lead_hardened` | 1 | count |  |  |  |  | chain | ready | BLOOD TITHE WAVE | KRWAWA DZIESIĘCINA | ROBOCZE |
-| hook_dr_3 | flat | souls | `ransom_cap` | 25 | % |  | wave_lead_contrite 1 count |  |  | ransom | ready | RANSOM CHAIN | ŁAŃCUCH OKUPU | D258 · ROBOCZE |
+| hook_dr_3 | flat | souls | `wave_lead_contrite` | 1 | count |  | souls_mult 5 % |  |  | ransom | ready | PENITENT CHAIN | ŁAŃCUCH SKRUSZONYCH | ROBOCZE |
 | hook_dr_4 | flaw | souls | `victim_weight_mult_light` | 60 | % |  | victim_weight_mult_heavy -40 % |  | N1 | hand | draft | LIGHT HAND | LEKKA RĘKA | ROBOCZE |
 | hook_keystone | keystone | souls | `wave_interval_mult` | 50 | % |  | wave_size 1 count |  | N5 | jam | draft | THE JAM | ZATOR | ROBOCZE |
 | spring_bl_0 | flat | blood | `blood_mult` | 5 | % |  |  |  |  | keenedge | ready | KEEN EDGE | OSTRZE | ROBOCZE |
@@ -80,10 +80,10 @@ A. Pomocnicy: `drive_hp_*`, `drive_tm_2`, `drive_keystone` · B. Szybkość fal:
 | spring_bl_3 | cond | blood | `double_cycle_sand_s` | 2 | s |  |  |  |  | crank | ready | STOLEN HOUR | UKRADZIONA GODZINA | ROBOCZE |
 | spring_bl_4 | cond | blood | `trophy_pts_per_streak_step` | 1 | pts |  | trophy_pts_per_streak_from 5 count; trophy_pts_per_streak_cap 8 count |  | N8 | tally | draft | BUTCHER'S TALLY | RACHUNEK RZEŹNIKA | ROBOCZE |
 | spring_so_0 | flat | souls | `souls_mult` | 8 | % |  |  |  |  | aureola_moneta | ready | SOUL COIN | MONETA DUSZ | ROBOCZE |
-| spring_so_1 | flat | souls | `survivor_chance_add` | 3 | pts |  |  |  |  | aureola | ready | HALO | AUREOLA | ROBOCZE |
-| spring_so_2 | cond | souls |  |  |  |  |  | [{"type": "cond_stat_mod", "stat": "survivor_chance_add", "op": "add", "value": 6, "cond": {"kind": "choir_not_full"}}] | N2 | aureola | draft | DEATHBED CONFESSION | SPOWIEDŹ NA ŁOŻU | ROBOCZE |
-| spring_so_3 | notable | blood | `souls_mult` | 5 | % |  |  | [{"type": "counter_item_unlock", "item": "press"}] |  | coil | ready | BLOOD PRESS | PRASA KRWI | ROBOCZE |
-| spring_so_4 | flaw | souls | `survivor_chance_add` | 6 | pts |  | machine_cycle_mult_penance 10 % |  |  | aureola | ready | LAST RITES | OSTATNIE NAMASZCZENIE | ROBOCZE |
+| spring_so_1 | flat | souls | `souls_mult_penance` | 8 | % |  |  |  |  | aureola | ready | HALO | AUREOLA | ROBOCZE |
+| spring_so_2 | flat | souls | `trial_death_souls_pct` | 10 | pts |  |  |  |  | aureola | ready | DEATHBED CONFESSION | SPOWIEDŹ NA ŁOŻU | ROBOCZE |
+| spring_so_3 | notable | blood | `souls_mult` | 10 | % |  | trial_death_souls_pct 20 pts |  |  | coil | ready | BLOOD PRESS | PRASA KRWI | ROBOCZE |
+| spring_so_4 | flaw | souls | `souls_mult_penance` | 25 | % |  | machine_cycle_mult_penance 10 % |  |  | aureola | ready | LAST RITES | OSTATNIE NAMASZCZENIE | ROBOCZE |
 | spring_pr_0 | flat | souls | `trial_survive_add` | 3 | pts |  |  |  |  | weight | ready | WEIGHT | ODWAŻNIK | ROBOCZE |
 | spring_pr_1 | flat | souls | `trial_death_souls_pct` | 25 | pts |  |  |  |  | weight | ready | DEAD WEIGHT | MARTWY CIĘŻAR | ROBOCZE |
 | spring_pr_2 | flaw | blood | `trial_loot_mult` | 25 | % |  | trial_survive_add -4 pts |  |  | weight | ready | LOADED PURSE | OBCIĄŻONA SAKIEWKA | ROBOCZE |
@@ -91,9 +91,9 @@ A. Pomocnicy: `drive_hp_*`, `drive_tm_2`, `drive_keystone` · B. Szybkość fal:
 | spring_pr_4 | cond | souls | `trial_survive_sand_s` | 3 | s |  | trial_survive_sand_uses 10 count |  | N11 | weight | draft | FRIGHT DIVIDEND | DYWIDENDA STRACHU | ROBOCZE |
 | spring_keystone | keystone | blood | `blood_mult_verdict` | 10 | % |  | trophy_chance_add 6 pts; souls_mult_penance -20 % |  |  | iron_jaws | ready | IRON JAWS | ŻELAZNE SZCZĘKI | ROBOCZE |
 | floor_ch_0 | flat | souls | `alembic_time_mult` | -10 | % |  |  |  |  | kociol | ready | CAULDRON | KOCIOŁ | ROBOCZE |
-| floor_ch_1 | flat | souls | `choir_slots_add` | 1 | count |  |  |  |  | aureola | ready | EXTRA PEW | DODATKOWA ŁAWA | ROBOCZE |
-| floor_ch_2 | flat | souls | `choir_join_sand_s` | 15 | s |  | choir_join_sand_uses 10 count |  |  | aureola | ready | CHOIR HYMN | HYMN CHÓRU | D256 T5 · ROBOCZE |
-| floor_ch_3 | cond | souls |  |  |  |  |  | [{"type": "event_hook", "event": "choir_joined", "effect": {"type": "alembic_progress_add_s", "value": 20}}] | N10 | kociol | draft | CHOIR FEEDS THE CAULDRON | CHÓR KARMI KOCIOŁ | ROBOCZE |
+| floor_ch_1 | flat | souls | `alembic_time_mult` | -10 | % |  |  |  |  | kociol | ready | STOKED FIRE | PODSYCONY OGIEŃ | ROBOCZE |
+| floor_ch_2 | cond | souls |  |  |  |  |  | [{"type": "event_hook", "event": "survivor_appeared", "effect": {"type": "add_sand_instant", "value": 4}}] |  | aureola | ready | THANKSGIVING | DZIĘKCZYNIENIE | ROBOCZE |
+| floor_ch_3 | flat | souls | `trial_survive_add` | 4 | pts |  |  |  |  | kociol | ready | SECOND THOUGHTS | DRUGA MYŚL | ROBOCZE |
 | floor_ch_4 | flaw | souls | `alembic_time_mult` | -20 | % |  | alembic_no_rare 1 count |  | N10 | kociol | draft | QUICK BOIL | SZYBKI WAR | ROBOCZE |
 | floor_hk_0 | flat | blood | `trophy_chance_add` | 4 | pts |  |  |  |  | meathook | ready | MEAT HOOK | HAK RZEŹNICKI | ROBOCZE |
 | floor_hk_1 | flat | blood | `hooks_add` | 1 | count |  |  |  |  | meathook | ready | SPARE HOOK | DODATKOWY HAK | ROBOCZE |

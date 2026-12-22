@@ -26,7 +26,6 @@ func test_stat_base_from_json() -> void:
 	assert_almost_eq(Run.effects.stat(&"alarm_threshold_s"), 30.0, 0.0001)
 	assert_almost_eq(Run.effects.stat(&"kill_bonus_cap_s_per_min"), 15.0, 0.0001)
 	assert_almost_eq(Run.effects.stat(&"curse_floor_s"), 5.0, 0.0001)
-	assert_almost_eq(Run.effects.stat(&"last_chance_sand_s"), 60.0, 0.0001)
 
 
 func test_stat_base_follows_balance_override() -> void:
@@ -159,14 +158,13 @@ func test_catalog_statuses() -> void:
 			"machine_boost_timed", "counter_item_unlock"]:
 		assert_eq(status.get(id), "implemented", id)
 	# M9
-	for id in ["once_per_life", "seal_shackle", "break_shackle", "last_chance_arm", "periodic"]:
+	for id in ["once_per_life", "periodic"]:
 		assert_eq(status.get(id), "implemented", id)
 	# M8
 	for id in ["sand_rate_mult_timed", "machine_speed_timed", "next_n_loot_mult", "delayed", "set", "shield_bad_card"]:
 		assert_eq(status.get(id), "implemented", id)
 	# M7
-	for id in ["add_years", "years_stream", "free_envelope",
-			"trophy_burn:common", "trophy_burn:marked_hourglass"]:
+	for id in ["free_envelope", "trophy_burn:common", "trophy_burn:marked_hourglass"]:
 		assert_eq(status.get(id), "implemented", id)
 
 

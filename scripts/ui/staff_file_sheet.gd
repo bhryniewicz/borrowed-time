@@ -1,204 +1,163 @@
-# StaffFileSheet – przewijany druk w AKTACH PRACOWNIKA: wszystkie wpisy na jednym arkuszu, podzielone na działy
-# (nagłówek działu `NAZWA n/max` + linia + wiersze StaffFileRow). Kółko, pasek po prawej, `reveal()` / `to_section()`.
-# Tylko układ i przewijanie – stany wierszy podaje ekran (scar_tree_screen.gd).
+# StaffFileSheet – segregator w AKTACH PRACOWNIKA: stos kartek (StaffFilePage), widać jedną. `show_page` wertuje:
+# w przód kartki odwracają się na kółkach przy lewej krawędzi i odsłaniają następną, w tył wracają na wierzch.
+# Daleki skok przerzuca najwyżej RIFFLE kartek jedna za drugą. „Ogranicz ruch” – krótkie przenikanie.
+# Tylko wygląd – treść kartek podaje ekran (scar_tree_screen.gd).
 class_name StaffFileSheet
 extends Control
 
-signal scrolled  # położenie zmienione (także w trakcie animacji)
-signal moved_by_hand  # kółko, pasek, gładzik – nie skok z zakładki
+signal turned(key: String)  # kartka leży na wierzchu
 
-const HEAD_H := 46.0
-const SECTION_GAP := 26.0
-const BOTTOM_PAD := 24.0
-const WHEEL_PX := 150.0
-const SCROLL_S := 0.22  # ROBOCZE
-const REVEAL_PAD := 4.0
-const BAR_W := 10.0
-const BLEED := 14.0  # zapas z lewej na znacznik zaznaczenia (okno przycina zawartość)
+const TURN_S := 0.30  # ROBOCZE
+const STAGGER_S := 0.07
+const FADE_S := 0.15
+const RIFFLE := 3
+const SPINE := Vector2(20, 446)  # oś obrotu: środkowe kółko (px kartki)
+const LIFT := 0.14  # skos – uniesiony brzeg kartki
+const SHADE := 0.45
+const RING_Y: Array[float] = [190.0, 446.0, 702.0]  # art/v3/gen_staff_file.py: RING_Y
+const RING := Vector2(48, 30)
+const RING_AT := Vector2(-23, -23)  # położenie kółka względem dziurki
 
-var rows: Dictionary = {}  # id → StaffFileRow
-var _heads: Dictionary = {}  # klucz działu → Label
-var _tops: Dictionary = {}  # klucz działu → y nagłówka
-var _order: Array[Dictionary] = []  # {key, ids}
-var _roll: Control
-var _bar: VScrollBar
-var _goal := 0.0
+var key := ""
+var keys: Array[String] = []
+var pages: Dictionary = {}  # klucz → StaffFilePage
+var _hinges: Dictionary = {}  # klucz → Node2D (oś obrotu kartki)
+var _stack: Control
 var _tw: Tween
-var _by_code := false
 
 
-func _init(view: Vector2, bar_x: float) -> void:
+func _init() -> void:
 	name = "Page"
-	size = view
-	mouse_filter = Control.MOUSE_FILTER_PASS
-	var clip := Control.new()
-	clip.name = "Clip"
-	clip.clip_contents = true
-	clip.position = Vector2(-BLEED, 0)
-	clip.size = view + Vector2(BLEED, 0)
-	clip.mouse_filter = Control.MOUSE_FILTER_PASS
-	add_child(clip)
-	_roll = Control.new()
-	_roll.name = "Roll"
-	_roll.position = Vector2(BLEED, 0)
-	_roll.size = view
-	_roll.mouse_filter = Control.MOUSE_FILTER_PASS
-	clip.add_child(_roll)
-	_bar = VScrollBar.new()
-	_bar.name = "Bar"
-	_bar.custom_minimum_size = Vector2(BAR_W, 0)
-	_bar.position = Vector2(bar_x, 0)
-	_bar.size = Vector2(BAR_W, view.y)
-	_bar.focus_mode = Control.FOCUS_NONE
-	for part: Array in [[&"scroll", Pal.BONE_SHADE], [&"grabber", Pal.FLESH_DARK], [&"grabber_highlight", Pal.SCAB],
-			[&"grabber_pressed", Pal.SCAB]]:
-		var sb := StyleBoxFlat.new()
-		sb.anti_aliasing = false
-		sb.bg_color = part[1]
-		_bar.add_theme_stylebox_override(part[0], sb)
-	_bar.value_changed.connect(_on_value)
-	add_child(_bar)
+	size = StaffFilePage.SIZE
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stack = Control.new()
+	_stack.name = "Stack"
+	_stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_stack)
+	for y in RING_Y:
+		var ring := UiAssets.boxed(&"staff_file_ring", RING)
+		ring.position = Vector2(SPINE.x, y) + RING_AT
+		add_child(ring)
 
 
-func add_section(key: String, title: Label, section_rows: Array[StaffFileRow]) -> void:
-	_heads[key] = title
-	_roll.add_child(title)
-	var line := ColorRect.new()
-	line.name = "Line_" + key
-	line.color = Pal.SCAB
-	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	title.add_child(line)
-	var ids: Array[String] = []
-	for r in section_rows:
-		_roll.add_child(r)
-		rows[r.id] = r
-		ids.append(r.id)
-	_order.append({"key": key, "ids": ids})
+func add_page(page: StaffFilePage) -> void:
+	var h := Node2D.new()
+	h.name = "Hinge_" + page.key
+	h.position = SPINE
+	h.visible = false
+	page.position = -SPINE
+	h.add_child(page)
+	_stack.add_child(h)
+	keys.append(page.key)
+	pages[page.key] = page
+	_hinges[page.key] = h
 
 
-func set_head(key: String, text: String) -> void:
-	(_heads[key] as Label).text = text
+func page() -> StaffFilePage:
+	return pages.get(key)
 
 
-## Rozstawia działy i wiersze od góry (po każdej zmianie tekstów).
-func arrange() -> void:
-	var y := 0.0
-	for s: Dictionary in _order:
-		var h: Label = _heads[s["key"]]
-		_tops[s["key"]] = y
-		h.position = Vector2(0, y)
-		h.size = Vector2(size.x, HEAD_H - 10)
-		var line := h.get_child(0) as ColorRect
-		line.position = Vector2(0, HEAD_H - 9)
-		line.size = Vector2(size.x, 3)
-		y += HEAD_H
-		for id: String in s["ids"]:
-			var r: StaffFileRow = rows[id]
-			r.position = Vector2(0, y)
-			y += r.fit()
-		y += SECTION_GAP
-	_roll.size.y = y - SECTION_GAP + BOTTOM_PAD
-	_bar.max_value = maxf(_roll.size.y, size.y)
-	_bar.page = size.y
-	_bar.visible = _roll.size.y > size.y
+func moving() -> bool:
+	return _tw != null and _tw.is_valid()
 
 
-func order() -> Array[String]:
+func show_page(to: String, animate := true) -> void:
+	if not pages.has(to) or to == key:
+		return
+	_settle()
+	var from := key
+	key = to
+	if from == "" or not animate:
+		_settle()
+		turned.emit(key)
+		return
+	if Settings.reduce_motion:
+		_crossfade(from)
+	elif keys.find(to) > keys.find(from):
+		_forward(from)
+	else:
+		_back(from)
+
+
+## Kończy ruch: na wierzchu tylko bieżąca kartka, prosto i w pełnym świetle.
+func _settle() -> void:
+	if _tw != null and _tw.is_valid():
+		_tw.kill()
+	_tw = null
+	for k: String in _hinges:
+		(_hinges[k] as Node2D).visible = k == key
+		(_hinges[k] as Node2D).modulate.a = 1.0
+		_pose(0.0, k)
+		(pages[k] as StaffFilePage).set_shade(0.0)
+
+
+func _finish() -> void:
+	_settle()
+	turned.emit(key)
+
+
+func _crossfade(from: String) -> void:
+	var h: Node2D = _hinges[key]
+	(_hinges[from] as Node2D).visible = true
+	h.visible = true
+	_stack.move_child(h, -1)
+	h.modulate.a = 0.0
+	_tw = create_tween()
+	_tw.tween_property(h, "modulate:a", 1.0, FADE_S)
+	_tw.tween_callback(_finish)
+
+
+## Kartki od bieżącej do poprzedzającej cel odwracają się po kolei; cel leży na spodzie.
+func _forward(from: String) -> void:
+	var fly := _trim(keys.slice(keys.find(from), keys.find(key)), true)
+	for i in range(fly.size() - 1, -1, -1):
+		_raise(fly[i])
+	_fly(fly, 0.0, PI * 0.5, key)
+
+
+## Kartki wracają zza kółek, ostatnia – cel – kładzie się na wierzchu.
+func _back(from: String) -> void:
+	var list := keys.slice(keys.find(key), keys.find(from))
+	list.reverse()
+	var fly := _trim(list, false)
+	_raise(from)
+	for k in fly:
+		_raise(k)
+		_pose(PI * 0.5, k)
+	_fly(fly, PI * 0.5, 0.0, from)
+
+
+## Najwyżej RIFFLE kartek: zawsze ta z wierzchu (w przód) albo docelowa (w tył) + najbliższe drugiego końca.
+func _trim(list: Array, keep_first: bool) -> Array[String]:
 	var out: Array[String] = []
-	for s: Dictionary in _order:
-		out.append_array(s["ids"])
+	out.assign(list if list.size() <= RIFFLE else ([list[0]] + list.slice(1 - RIFFLE) if keep_first
+		else list.slice(0, RIFFLE - 1) + [list[-1]]))
 	return out
 
 
-func offset() -> float:
-	return _bar.value
+func _raise(k: String) -> void:
+	(_hinges[k] as Node2D).visible = true
+	_stack.move_child(_hinges[k], -1)
 
 
-## Dział, który czyta gracz: ostatni z nagłówkiem w górnej jednej trzeciej okna; na samym dole – ostatni widoczny.
-func section_at() -> String:
-	if _order.is_empty():
-		return ""
-	if _goal >= _max() - 1.0 and _max() > 0.0:
-		return str(_order.back()["key"])
-	var key := str(_order[0]["key"])
-	for s: Dictionary in _order:
-		if float(_tops[s["key"]]) <= _goal + size.y / 3.0:
-			key = str(s["key"])
-	return key
+func _fly(fly: Array[String], a: float, b: float, under: String) -> void:
+	(_hinges[under] as Node2D).visible = true
+	if a < b:
+		_stack.move_child(_hinges[under], 0)
+	_tw = create_tween().set_parallel(true)
+	for i in fly.size():
+		if i > 0:
+			_tw.tween_callback(AudioHub.play.bind("card_flip")).set_delay(i * STAGGER_S)
+		_tw.tween_method(_pose.bind(fly[i]), a, b, TURN_S).set_delay(i * STAGGER_S) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN if a < b else Tween.EASE_OUT)
+	var below: StaffFilePage = pages[under]
+	_tw.tween_method(below.set_shade, SHADE if a < b else 0.0, 0.0 if a < b else SHADE,
+		TURN_S + STAGGER_S * (fly.size() - 1))
+	_tw.chain().tween_callback(_finish)
 
 
-func in_view(id: String) -> bool:
-	var r: StaffFileRow = rows[id]
-	return r.position.y >= offset() - 1.0 and r.position.y + r.size.y <= offset() + size.y + 1.0
-
-
-## Choć kawałek wiersza w oknie.
-func touches_view(id: String) -> bool:
-	var r: StaffFileRow = rows[id]
-	return r.position.y + r.size.y > offset() and r.position.y < offset() + size.y
-
-
-func to_section(key: String, smooth := true) -> void:
-	if _tops.has(key):
-		_go(float(_tops[key]), smooth)
-
-
-## Cały wiersz w oknie; pierwszy wiersz działu – razem z nagłówkiem.
-func reveal(id: String, smooth := true) -> void:
-	var r: StaffFileRow = rows.get(id)
-	if r == null:
-		return
-	var top := r.position.y - REVEAL_PAD
-	for s: Dictionary in _order:
-		if not (s["ids"] as Array).is_empty() and s["ids"][0] == id:
-			top = float(_tops[s["key"]])
-	if top < _goal:
-		_go(top, smooth)
-	elif r.position.y + r.size.y + REVEAL_PAD > _goal + size.y:
-		_go(r.position.y + r.size.y + REVEAL_PAD - size.y, smooth)
-
-
-func scroll_by(px: float) -> void:
-	_go(_goal + px, true)
-	moved_by_hand.emit()
-
-
-func _max() -> float:
-	return maxf(0.0, _bar.max_value - size.y)
-
-
-func _go(y: float, smooth: bool) -> void:
-	_goal = clampf(roundf(y), 0.0, _max())
-	if _tw != null and _tw.is_valid():
-		_tw.kill()
-	if not smooth or Settings.reduce_motion or not is_inside_tree():
-		_set_value(_goal)
-		return
-	_tw = create_tween()
-	_tw.tween_method(_set_value, _bar.value, _goal, SCROLL_S).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-
-
-func _set_value(v: float) -> void:
-	_by_code = true
-	_bar.value = v
-	_by_code = false
-
-
-func _on_value(v: float) -> void:
-	_roll.position.y = -roundf(v)
-	if not _by_code:  # przeciąganie paska
-		if _tw != null and _tw.is_valid():
-			_tw.kill()
-		_goal = v
-		moved_by_hand.emit()
-	scrolled.emit()
-
-
-func _gui_input(e: InputEvent) -> void:
-	var mb := e as InputEventMouseButton
-	if mb != null and mb.pressed and mb.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
-		accept_event()
-		scroll_by(WHEEL_PX * (1.0 if mb.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1.0))
-	elif e is InputEventPanGesture:
-		accept_event()
-		scroll_by((e as InputEventPanGesture).delta.y * WHEEL_PX * 0.2)
+## Kartka obrócona o `angle` wokół grzbietu (0 – leży, π/2 – stoi pionowo): zwężenie, uniesiony brzeg, cień.
+func _pose(angle: float, k: String) -> void:
+	var h: Node2D = _hinges[k]
+	h.transform = Transform2D(Vector2(maxf(cos(angle), 0.004), -sin(angle) * LIFT), Vector2(0, 1), SPINE)
+	(pages[k] as StaffFilePage).set_shade(sin(angle) * SHADE)

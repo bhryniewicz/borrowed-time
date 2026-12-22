@@ -229,7 +229,7 @@ func _build(p: ReelPlay) -> void:
 			cs["strong"] = bool(cs["strong"]) or strong
 			var on_grid := str(p.grid[int(cells[i])]) if int(cells[i]) < p.grid.size() else ""
 			if wild.has(int(cells[i])) or ReelWildFx.is_wild(on_grid):
-				# pole wildu: w źrenicy na chwilę symbol tej linii (osobno dla każdej linii pola)
+				# pole Pieczęci (wild): na laku na chwilę symbol tej linii (osobno dla każdej linii pola)
 				cs["wild"] = true
 				var tg: Dictionary = cs.get("wild_to", {})
 				tg[th] = str(sh["sym"])
@@ -358,7 +358,7 @@ func _tick_cells(rm: bool) -> void:
 		var sym := str(cs["sym"])
 		var c := grid.cell_center(cell)
 		if cs.get("wild", false):
-			continue  # wild bez cząstek – tylko akcent źrenicy (ReelWildFx)
+			continue  # Pieczęć bez cząstek – tylko symbol na laku (ReelWildFx)
 		if not rm and ReelWinFxSym.has_parts(sym):
 			for bu: Dictionary in ReelWinFxSym.bursts(sym, bool(cs["strong"])):
 				if a >= float(bu["at"]) and _once("sym_%d_%s_%s_%s" % [cell, bu["kind"], bu["at"], _hit_t(cs)]):
@@ -481,12 +481,14 @@ func _draw_cell_layer(n: String, l: Control, cell: int) -> void:
 					_draw_part(l, cmd, c, env)
 
 
-## Pole wildu (ReelWildFx): oko z krótkim akcentem źrenicy (mały symbol linii) w warstwie symbolu, błysk trafienia
-## w `sil` jak u zwykłych symboli; części symbolu linii (krew, łzy…) pomijane.
+## Pole wilda (ReelWildFx): Pieczęć z małym symbolem linii na laku w warstwie symbolu, błysk trafienia w
+## `sil` jak u zwykłych symboli; części symbolu linii (krew, łzy…) pomijane.
 func _draw_wild_layer(n: String, l: Control, cell: int, cs: Dictionary, a: float, c: Vector2, env: float) -> void:
+	var full := grid.sym_texture(str(_play.grid[cell]) if cell < _play.grid.size() else str(cs["sym"]))
+	if full == null:
+		return
 	if a < 0.0:
 		if n == "sym":
-			var full := grid.sym_texture(ReelWildFx.ID)
 			l.draw_texture(full, (c - full.get_size() * 0.5).round())
 		return
 	var target := str((cs.get("wild_to", {}) as Dictionary).get(_hit_t(cs), str(cs["sym"])))
@@ -497,9 +499,9 @@ func _draw_wild_layer(n: String, l: Control, cell: int, cs: Dictionary, a: float
 	match n:
 		"sym":
 			_draw_tint(l, cell, ln["tint"], a, env)
-			ReelWildFx.draw_win(l, c, st, grid.sym_texture(target) if has_t else null)
+			ReelWildFx.draw_win(l, c, st, full, grid.sym_texture(target) if has_t else null)
 		"sil":
-			ReelWildFx.draw_flash(l, c, st, float(ln["flash"]) * env)
+			ReelWildFx.draw_flash(l, c, st, full, float(ln["flash"]) * env)
 
 
 ## Symbol pola; `jaw` > 0 – dolna część tekstury (szczęka czaszki, od ReelWinFxSym.JAW_SPLIT) opuszczona o tyle px.

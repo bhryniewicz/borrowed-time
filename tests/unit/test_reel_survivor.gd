@@ -109,7 +109,6 @@ func test_pick_executioner_recruits_free_helper() -> void:
 	assert_true(bool(p["ok"]))
 	assert_eq(int(p["helper"]), Run.helpers.list[-1].id)
 	assert_eq(int(p["pending"]), pend - 1)
-	assert_eq(Run.survivors.cards.size(), 0, "Ocalony nie zostaje na kartach")
 
 
 func test_pick_confessor() -> void:
@@ -168,14 +167,14 @@ func test_no_option_routes_default_without_deadlock() -> void:
 	var routed: Array = _events[0]["survivor_routed"]
 	assert_eq(routed.size(), ReelSystem.line_defs().size())
 	for to: Variant in routed:
-		assert_true(["choir", "threshold"].has(str(to)), str(to))
+		assert_eq(str(to), "souls", "bez opcji – Dusze")
 	assert_true(bool(_listed(&"pull_lever")[0]["enabled"]))
 
 
 func test_bonus_first_then_pick() -> void:
 	DB.balance.override("reels.bonus.spins", 1)
-	DB.balance.override("reels.bonus.triggers.tier_min", 3)
-	_force_survivor_spin()  # 5 linii -> tier 3 -> bonus
+	DB.balance.override("reels.bonus.triggers.sym_line", "survivor")
+	_force_survivor_spin()  # linia wyzwalacza -> bonus
 	assert_eq(Run.reels.mode, ReelSystem.MODE_BONUS)
 	assert_true(Run.reels.survivor_pending > 0)
 	assert_true(bool(_listed(&"pull_lever")[0]["enabled"]), "bonus pierwszy")

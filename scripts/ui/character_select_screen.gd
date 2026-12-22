@@ -1,7 +1,7 @@
 # Wybór postaci (ScreenCharacterSelect) – układ z 21.12.2026 (życzenie autora): ilustracja wybranej postaci na cały
 # ekran (`char_screen_<id>`, CharArtStage), w lewym górnym rogu sztandar nazwy (ScreenBanner – ten sam co Sklep
-# i Alembik) z nazwą postaci („THE BUTCHER”…), pod nim tabliczka informacji (CharInfoBody: opis, plus / minus liczbami,
-# MOC KLASY), na dole na środku rząd kamieni postaci
+# i Alembik) z nazwą postaci („The Butcher”…), pod nim karta pracownika na druku UNDEVIL INC. (CharInfoBody: moc
+# klasy, ładunki, zalety / wady liczbami, notka), na dole na środku rząd kamieni postaci
 # (CharStoneRow: glif postaci, zablokowana – czarny kamień ze znakiem zapytania) – wybór tylko klikiem w kamień,
 # bez strzałek na ekranie. Na zablokowaną postać nie da się wejść (decyzja autora 21.12): najechanie albo klik w
 # ciemny kamień pokazuje nad nim tylko podpowiedź „musisz wypełnić cele” z warunkiem; klawiatura ją omija.
@@ -19,12 +19,10 @@ signal character_previewed(id: String)  # wybrano kamień (podgląd) – dźwię
 signal confirm_fx_started(id: String)  # ruszyła zasłona po „play life” – dźwięk zatwierdzenia
 
 const MARGIN := 32
-const INFO_POS := Vector2(32, 150)
-const INFO_W := 520
-const INFO_PAD := 20
+const INFO_POS := Vector2(32, 132)
 const STONES_BOTTOM := 24
-const BEGIN_SIZE := Vector2(440, 75)
 const TIP_W := 420
+const TIP_PAD := 20
 const TIP_GAP := 12.0  # od górnej krawędzi kamienia
 
 var args: Dictionary = {}
@@ -33,11 +31,11 @@ var _sel := 0
 var _snap: Dictionary = {}
 var _art: CharArtStage
 var _banner: ScreenBanner
-var _info: PanelContainer
-var _body: VBoxContainer
+var _info: Control  # papier karty + treść
+var _body: Control
 var _stones: CharStoneRow
 var _tip: PanelContainer  # podpowiedź zablokowanej postaci
-var _begin_btn: PlaqueButton
+var _begin_btn: CharBeginButton
 var _tut: Label
 var _panel_fx: CharEnterPanel
 var _curtain: CharEnterCurtain
@@ -66,7 +64,6 @@ func _ready() -> void:
 	add_child(_art)
 	TutorialHint.tag(_art, "character_portrait")  # samouczek modalny (D250)
 	_banner = ScreenBanner.attach(self, "")
-	CharTitleFont.apply(_banner)
 	_build_info()
 	_build_stones()
 	_build_begin()
@@ -172,7 +169,7 @@ func _show_tip(i: int) -> void:
 	var head := CharInfoBody.silk(tr("UI_CHAR_LOCKED_TITLE"), 16, Pal.FLESH)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(head)
-	var goal := CharInfoBody.text(_goal_text(i), Pal.BONE, TIP_W - 2 * INFO_PAD)
+	var goal := CharInfoBody.text(_goal_text(i), Pal.BONE, TIP_W - 2 * TIP_PAD)
 	goal.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(goal)
 	_tip.add_child(col)
@@ -200,9 +197,9 @@ func _goal_text(i: int) -> String:
 	return tr(str(hint.get("key", ""))).format(fmt)
 
 
-## Przycisk startu w prawym dolnym rogu (CharBeginButton; styl 0 – żelazna tabliczka).
+## Przycisk startu w prawym dolnym rogu (CharBeginButton).
 func _build_begin() -> void:
-	_begin_btn = CharBeginButton.create(BEGIN_SIZE)
+	_begin_btn = CharBeginButton.create()
 	_begin_btn.name = "BeginLife"
 	_begin_btn.focus_mode = Control.FOCUS_NONE
 	_begin_btn.pressed.connect(_begin)
@@ -222,10 +219,7 @@ func _fill_begin(c: Dictionary) -> void:
 	_begin_btn.disabled = not on
 	_begin_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if on else Control.CURSOR_ARROW
 	_begin_btn.tooltip_text = "" if on else why
-	# tabliczka poszerza się pod dłuższy napis – przyklejona prawym brzegiem
-	CharBeginButton.set_character(_begin_btn, str(c.get("id", "")))
-	_begin_btn.size = _begin_btn.get_combined_minimum_size().max(CharBeginButton.rest_size(BEGIN_SIZE)) \
-		.max(Vector2(_begin_btn.needed_width(), 0))  # rozmiar min. bywa jeszcze sprzed zmiany napisu
+	_begin_btn.set_character(str(c.get("id", "")))
 	_begin_btn.position = Vector2(1920 - MARGIN, 1080 - MARGIN) - _begin_btn.size
 
 
@@ -298,22 +292,18 @@ func _input(event: InputEvent) -> void:
 
 # --- sztandar i tabliczka informacji ---
 
-## Tabliczka pod sztandarem: pełne `void` (żywa ilustracja nie prześwituje – tło stoi), ramka 3 `ink`; szer. INFO_W.
+## Karta pracownika pod sztandarem: papier (stoi), na nim wiersze treści.
 func _build_info() -> void:
-	_info = PanelContainer.new()
+	_info = Control.new()
 	_info.name = "Info"
 	_info.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var sb := StyleBoxFlat.new()
-	sb.anti_aliasing = false
-	sb.bg_color = Pal.VOID
-	sb.border_color = Pal.INK
-	sb.set_border_width_all(3)
-	sb.set_content_margin_all(INFO_PAD)
-	_info.add_theme_stylebox_override(&"panel", sb)
 	_info.position = INFO_POS
-	_info.custom_minimum_size = Vector2(INFO_W, 0)
-	_body = UiBits.vbox(0)
-	_body.custom_minimum_size = Vector2(INFO_W - 2 * INFO_PAD, 0)
+	_info.size = CharInfoBody.paper_size() + CharInfoBody.SHADOW
+	_info.add_child(CharInfoBody.paper())
+	_body = Control.new()
+	_body.name = "Body"
+	_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_body.size = CharInfoBody.paper_size()
 	_info.add_child(_body)
 	ScreenFit.mark(_info, &"start", &"start")
 	add_child(_info)
@@ -325,6 +315,5 @@ func _fill() -> void:
 	var c := _cur()
 	_banner.set_title(str(c.get("name_key", "")))
 	UiBits.clear(_body)
-	CharInfoBody.fill(_body, c, INFO_W - 2 * INFO_PAD)
-	_info.reset_size()
+	CharInfoBody.fill(_body, c)
 	_fill_begin(c)

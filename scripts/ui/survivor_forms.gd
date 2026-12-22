@@ -1,8 +1,8 @@
 # SurvivorForms – wybór losu Ocalonego na drukach UNDEVIL INC. (papirus C; autor 21.12.2026: „mechanika wyboru z 3
 # papirusów – Alembik, Kat, Spowiednik”): przyciemnione pole gry, nagłówek z symbolem Ocalonego i tyle druków
 # (SurvivorForm) obok siebie, ile opcji (SurvivorOptions). Klasa bazowa – skąd Ocalony, kiedy otworzyć i pauzę
-# określa pochodna: ReelSurvivorChoice (automat, piasek stoi) / SurvivorPick (karta przy Maszynie i Próg, czas
-# płynie). Wybór = klik w druk albo klawisz jego numeru → `GameAPI.decide` w chwili uderzenia pieczątki.
+# określa pochodna: ReelSurvivorChoice (automat, piasek stoi). Wybór = klik w druk albo klawisz jego numeru →
+# `GameAPI.decide` w chwili uderzenia pieczątki.
 # Oś czasu: IN – przyciemnienie i druki co STAGGER_S; OPEN; PICK – stempel, odrzucone druki wjeżdżają z powrotem;
 # OUT – zanik. „Ogranicz ruch”: tylko przenikanie RM_FADE_S. UI nic nie liczy.
 class_name SurvivorForms
@@ -12,7 +12,7 @@ enum St { HIDDEN, IN, OPEN, PICK, OUT }
 
 const LAYER := 2
 const GAP := 28.0
-const FORMS_TOP := 228.0  # górna krawędź druków w kadrze 1080 (pod paskiem czasu SurvivorPick)
+const FORMS_TOP := 228.0  # górna krawędź druków w kadrze 1080
 const HEAD_Y := 26.0
 const IN_S := 0.25
 const STAGGER_S := 0.10

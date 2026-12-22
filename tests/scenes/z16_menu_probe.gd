@@ -78,7 +78,7 @@ func _plaques() -> void:
 		b.focus_mode = Control.FOCUS_NONE
 		left.add_child(b)
 	for hv: StringName in [&"", &"hover"]:
-		var c := PlaqueButton.make("CONTINUE", Vector2(560, 75), false, "LIFE 4 · THE BUTCHER · 5:14 · 9 YEARS")
+		var c := PlaqueButton.make("CONTINUE", Vector2(560, 75), false, "LIFE 4 · THE BUTCHER · 5:14")
 		c.preview_state = hv
 		c.focus_mode = Control.FOCUS_NONE
 		left.add_child(c)

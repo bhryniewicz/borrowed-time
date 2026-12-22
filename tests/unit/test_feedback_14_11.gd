@@ -10,6 +10,7 @@ var rec: RefCounted = null
 
 
 func before_each() -> void:
+	DB.balance.override("counter.shelf_size", 99)  # cala pula na polce
 	LegacyBalance.apply()
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
@@ -67,10 +68,8 @@ func test_middle_ring2_requires_both_sides_and_predecessor() -> void:
 	for n: String in ["floor_hk_0", "floor_hk_1"]:
 		assert_true(bool(_buy_node(n)["ok"]), n)
 	assert_eq(_state("floor_hk_2"), UpgradeTreeSystem.STATE_LOCKED, "bez obu torow bocznych")
-	# 21.12.2026: bez Choru floor_ch_1 i _2 sa martwe (EffectSystem.is_dead_stat) – licza sie jak planowane.
-	assert_true(bool(_buy_node("floor_ch_0")["ok"]), "floor_ch_0")
-	assert_eq(_state("floor_ch_1"), UpgradeTreeSystem.STATE_PLANNED)
-	assert_eq(_state("floor_ch_2"), UpgradeTreeSystem.STATE_PLANNED)
+	for n: String in ["floor_ch_0", "floor_ch_1", "floor_ch_2"]:
+		assert_true(bool(_buy_node(n)["ok"]), n)
 	assert_eq(_state("floor_hk_2"), UpgradeTreeSystem.STATE_LOCKED, "jeden bok to za malo")
 	assert_true(bool(_buy_node("floor_sc_1")["ok"]), "floor_sc_1 przez planowany sc_0")
 	assert_eq(_state("floor_sc_2"), UpgradeTreeSystem.STATE_PLANNED)
@@ -86,7 +85,7 @@ func test_no_jump_from_middle_into_side_lane() -> void:
 	DB.balance.override("upgrade_tree.join_rule", "any_neighbor")
 	for n: String in ["floor_hk_0", "floor_hk_1", "floor_hk_2"]:
 		assert_true(bool(_buy_node(n)["ok"]), "legacy " + n)
-	assert_eq(_state("floor_ch_2"), UpgradeTreeSystem.STATE_PLANNED, "martwy wezel Choru; dawna regula: skok ze srodka")
+	assert_eq(_state("floor_ch_2"), UpgradeTreeSystem.STATE_AVAILABLE, "dawna regula: skok ze srodka")
 	DB.balance.override("upgrade_tree.join_rule", "requires_all")
 	assert_eq(_state("floor_ch_2"), UpgradeTreeSystem.STATE_LOCKED, "rura bok -> srodek jednokierunkowa")
 
@@ -157,17 +156,14 @@ func test_floor_slot_price_growth_and_limit() -> void:
 # --- D: 6 etapow Niepokoju -------------------------------------------------------------------------------------
 
 func test_six_stages_one_shackle_each() -> void:
-	DB.balance.override("years.enabled", true)  # 21.12.2026: Lata wylaczone w danych – test starej mechaniki
 	var ys := Run.years_sys
-	assert_eq(ys.stage_pcts().size(), 6)
 	assert_eq(ys.stage_counts().map(func(c: Variant) -> int: return int(c)), [1, 1, 1, 1, 1, 1])
 	rec = Recorder.new(["unrest_stage"])
-	for pct: float in [0.2, 0.4, 0.55, 0.7, 0.8, 0.9]:
-		ys.add_years(pct * ys.threshold - Run.years_peak, &"test")
-		for i in 5:
-			if ys.overlay() != YearsSystem.OVERLAY_PICK:
-				break
-			GameAPI.decide({"id": "pick_shackle", "params": {"shackle": ys.offer["cards"][0]}})
+	for wave in ys.stage_waves():
+		Run.chute.waves = wave
+		ys.on_wave()
+		assert_eq(ys.overlay(), YearsSystem.OVERLAY_PICK)
+		GameAPI.decide({"id": "pick_shackle", "params": {"shackle": ys.offer["cards"][0]}})
 	assert_eq(ys.unrest_stage, 6)
 	var labels: Array = rec.call(&"of", "unrest_stage").map(func(p: Dictionary) -> String: return str(p["label"]))
 	assert_eq(labels, ["watchful", "uneasy", "tense", "angry", "wrathful", "furious"])
@@ -263,14 +259,6 @@ func test_blood_to_sand() -> void:
 	Run.earn(&"blood", 250, &"test")
 	assert_eq(Run.sand_ticks - sand, DB.balance.s_to_ticks(6.0), "2 × 100 Krwi -> 2 × 0:03")
 	assert_eq(Run.blood_sand_acc, 50)
-
-
-func test_hire_free_first() -> void:
-	Run.effects.add_mod(&"hire_free_first", &"add", 1, &"perk:test")
-	assert_eq(Run.helpers.recruit_cost_s(), 0.0, "pierwsza rekrutacja za 0")
-	Run.helpers.use_free_hire()
-	assert_eq(Run.helpers.free_hires_left(), 0)
-	assert_gt(Run.helpers.recruit_cost_s(), 0.0)
 
 
 func test_helper_bonus_mult_positive_only() -> void:

@@ -1,52 +1,42 @@
-# CharBeginButton – przycisk startu na wyborze postaci (próbki do wyboru autora, 22.12.2026). Zachowanie, dźwięki
-# i napis jak PlaqueButton (zwykły `Button.text`), inny wygląd. `style` wybiera wariant: 0 – obecna żelazna tabliczka,
-# 1 – karta zegarowa odbijana w czytniku (CharBeginButtonCard), 2 – identyfikator pracownika z klipsem
-# (CharBeginButtonBadge), 3 – pieczęć lakowa z monogramem (CharBeginButtonSeal). Grafika: art/v3/gen_char_begin.py.
+# CharBeginButton – przycisk startu na wyborze postaci (warianty do wyboru autora, 22.12.2026). Zachowanie, dźwięki
+# i napis jak PlaqueButton (zwykły `Button.text`), inny wygląd: `style` 1 – żelazna kołatka (CharBeginButtonKnocker),
+# 2 – szyld na łańcuchach (CharBeginButtonSign), 3 – rygiel wrót (CharBeginButtonBolt), 4 – identyfikator pracownika
+# (CharBeginButtonBadge). Napis wariantów 1–3 gotykiem sztandarów. Grafika: art/v3/gen_char_begin.py.
 class_name CharBeginButton
 extends PlaqueButton
 
 const FONT_SIZES: Array[int] = [32, 24, 16]
-const MOVE_PX_S := 220.0  # tempo wysuwania / wciskania
+const TITLE_MAX := 58
+const TITLE_MIN := 24
+const TITLE_SHADOW := 3
+const MOVE_PX_S := 260.0  # tempo unoszenia / wciskania
 const NO_GLYPH := &""
 
-static var style := 0
+static var style := 1
 
 var glyph_id := NO_GLYPH  # glif wybranej postaci („zdjęcie” na identyfikatorze)
 var _shift := 0.0  # px w dół od spoczynku (ujemne – w górę)
 
 
-## Przycisk w wybranym stylu; `plaque_size` – rozmiar obecnej tabliczki (styl 0).
-static func create(plaque_size: Vector2, variant := style) -> PlaqueButton:
+static func create(variant := style) -> CharBeginButton:
 	var b: CharBeginButton
 	match variant:
-		1:
-			b = CharBeginButtonCard.new()
 		2:
-			b = CharBeginButtonBadge.new()
+			b = CharBeginButtonSign.new()
 		3:
-			b = CharBeginButtonSeal.new()
+			b = CharBeginButtonBolt.new()
+		4:
+			b = CharBeginButtonBadge.new()
 		_:
-			return PlaqueButton.make("", plaque_size, true)
+			b = CharBeginButtonKnocker.new()
 	b.custom_minimum_size = b.base_size()
+	b.size = b.base_size()
 	return b
 
 
-## Rozmiar spoczynkowy przycisku na ekranie w stylu `style`.
-static func rest_size(plaque_size: Vector2) -> Vector2:
-	match style:
-		1:
-			return CharBeginButtonCard.SIZE
-		2:
-			return CharBeginButtonBadge.SIZE
-		3:
-			return CharBeginButtonSeal.SIZE
-	return plaque_size
-
-
-static func set_character(b: PlaqueButton, id: String) -> void:
-	if b is CharBeginButton:
-		(b as CharBeginButton).glyph_id = StringName(CharStoneRow.GLYPH_PREFIX + id)
-		b.queue_redraw()
+func set_character(id: String) -> void:
+	glyph_id = StringName(CharStoneRow.GLYPH_PREFIX + id)
+	queue_redraw()
 
 
 func base_size() -> Vector2:
@@ -60,10 +50,6 @@ func hover_shift() -> float:
 
 func press_shift() -> float:
 	return 4.0
-
-
-func needed_width() -> float:
-	return base_size().x
 
 
 func _fit() -> void:
@@ -111,6 +97,19 @@ func _caption(area: Rect2, col: Color, align := HORIZONTAL_ALIGNMENT_CENTER, sha
 			fs = s
 			break
 	_line(cap, area, f, fs, col, align, shadow)
+
+
+## Napis gotykiem sztandarów, największy mieszczący się w `area`; środek wielkich liter w środku pola.
+func _title(area: Rect2) -> void:
+	var cap := ScreenBanner.title_case(text)
+	var f := ScreenBanner.title_font()
+	var fs := TITLE_MAX
+	while fs > TITLE_MIN and f.get_string_size(cap, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > area.size.x:
+		fs -= 1
+	var at := Vector2(area.position.x, area.get_center().y + ScreenBanner.CAP_H * fs * 0.5).round()
+	var col := Pal.FLESH_DARK if disabled else (Pal.BONE if _hovered() or _sunk() else Pal.BONE_SHADE)
+	draw_string(f, at + Vector2(0, TITLE_SHADOW), cap, HORIZONTAL_ALIGNMENT_CENTER, area.size.x, fs, Pal.INK)
+	draw_string(f, at, cap, HORIZONTAL_ALIGNMENT_CENTER, area.size.x, fs, col)
 
 
 func _line(t: String, area: Rect2, f: Font, fs: int, col: Color, align := HORIZONTAL_ALIGNMENT_CENTER,

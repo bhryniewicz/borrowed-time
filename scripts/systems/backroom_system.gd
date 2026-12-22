@@ -17,7 +17,6 @@ const KIND_BUILD: StringName = &"build"
 const KIND_KEY: StringName = &"key"
 ## Cele Klucza poza pomieszczeniami (D1).
 const TARGET_SLOT: StringName = &"slot"
-const TARGET_YEAR: StringName = &"year"
 ## Perki otwierajace pomieszczenia od startu (flagi z rejestru statow, M3).
 const START_FLAGS := {&"scrapyard": &"room_scrapyard_built_at_start"}
 const WHY_UNKNOWN: StringName = &"unknown"
@@ -28,7 +27,6 @@ const WHY_NO_SOULS: StringName = &"no_souls"
 const WHY_NO_KEY: StringName = &"no_key"
 const WHY_NOT_LOCKED: StringName = &"not_locked"
 const WHY_FLOOR_FULL: StringName = &"floor_full"
-const WHY_NOT_YET: StringName = &"not_yet"
 ## Wszystkie sztuki tej czesci juz oddane.
 const WHY_ALREADY: StringName = &"already"
 ## Rzeznia zamknieta (tylko przy nadpisaniu danych – od D249 kind start).
@@ -163,7 +161,7 @@ func build(id: StringName) -> Dictionary:
 	return {"room": String(id), "cost": cost}
 
 
-## Cele Klucza widoczne w oknie wyboru (D1): zamkniete pomieszczenia kind key, slot, year.
+## Cele Klucza widoczne w oknie wyboru (D1): zamkniete pomieszczenia kind key, slot.
 func key_targets() -> Array[StringName]:
 	var out: Array[StringName] = []
 	for res: Resource in DB.all(&"rooms"):
@@ -171,12 +169,10 @@ func key_targets() -> Array[StringName]:
 		if def != null and def.kind == KIND_KEY and state(def.id) == LOCKED:
 			out.append(def.id)
 	out.append(TARGET_SLOT)
-	if YearsSystem.enabled():
-		out.append(TARGET_YEAR)
 	return out
 
 
-## Wszystkie pomieszczenia za kluczem otwarte (UI: w oknie Klucza zostaja +1 SLOT i +1 YEAR).
+## Wszystkie pomieszczenia za kluczem otwarte (UI: w oknie Klucza zostaje +1 SLOT).
 func all_open() -> bool:
 	for res: Resource in DB.all(&"rooms"):
 		var def := res as RoomDef
@@ -185,12 +181,7 @@ func all_open() -> bool:
 	return true
 
 
-## Kamien, od ktorego Klucz daje +1 YEAR (balance.json → backroom.key_year_milestone, M9).
-static func key_year_milestone() -> String:
-	return str(DB.balance.get_value("backroom.key_year_milestone", "M9"))
-
-
-## {ok, why}: no_key, unknown, not_locked (pomieszczenie), floor_full (slot – D1), not_yet (year do M9).
+## {ok, why}: no_key, unknown, not_locked (pomieszczenie), floor_full (slot – D1).
 func can_use_key(target: StringName) -> Dictionary:
 	if Run.keys <= 0:
 		return _no(WHY_NO_KEY)
@@ -198,11 +189,6 @@ func can_use_key(target: StringName) -> Dictionary:
 		TARGET_SLOT:
 			if Run.slots_total >= _max_spots():
 				return _no(WHY_FLOOR_FULL)
-			return {"ok": true, "why": &""}
-		TARGET_YEAR:
-			# M7: add_years implemented (licznik Lat), ale Klucz → +1 YEAR dopiero z Progiem (M9 – mechaniki/08 §2.6).
-			if not YearsSystem.enabled() or not DB.milestone_ready(key_year_milestone()):
-				return _no(WHY_NOT_YET)
 			return {"ok": true, "why": &""}
 	var def := DB.room(target) as RoomDef
 	if def == null or def.kind != KIND_KEY:
@@ -222,8 +208,6 @@ func use_key(target: StringName) -> Dictionary:
 			Run.slots_total += 1
 			key_slots += 1
 			result["slots_total"] = Run.slots_total
-		TARGET_YEAR:
-			effects.apply_effect({"type": "add_years", "value": 1}, &"key")
 		_:
 			_open(DB.room(target) as RoomDef, &"key")
 	EventBus.emit(&"key_used", {

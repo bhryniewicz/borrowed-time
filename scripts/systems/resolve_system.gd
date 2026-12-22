@@ -1,31 +1,27 @@
 # Rozstrzyganie cyklu Maszyny (M2, K1, O3, M10): Wyrok -> smierc (Krew), Pokuta -> przezycie (Dusze),
 # Proba -> Rng "trials" z szansa p (lup ×trial_loot_mult). Ofiara jednej waluty w zlej Maszynie -> nic
-# (bez Trofeum/Ocalonego); +1 s i Passa za zabojstwo zostaja. Trofeum/Ocalony: Rng "loot".
+# (bez Trofeum); +1 s i Passa za zabojstwo zostaja. Trofeum: Rng "loot". Ocalenie na Maszynie nie daje Ocalonego
+# (22.12.2026: Ocaleni tylko z automatu).
 # Lup = round_currency(wycena × rodzina × def.loot_mult × (1 + Σ premii) × blood_mult[×_verdict]), min min_loot
 # (gdy wycena > 0). Σ premii = stala premia Maszyny (MachineDef.loot_bonus_pct – Z09/D218 zamiast Grzechu) + Passa
 # (tylko Krew) – jedna suma (mechaniki/02 §2.3).
 # M4: krysztaly (mechaniki/04 §2.3) – Kwarc (Proba +pkt, Pokuta +s piasku), Granat (+% do sumy premii; Proba druga
-# waluta), Onyks (Wyrok ×3 / odbicie; Proba – lepszy z rzutow), Opal (Wyrok +Dusze; Pokuta/Proba – Ocalony).
+# waluta), Onyks (Wyrok ×3 / odbicie; Proba – lepszy z rzutow), Opal (Wyrok +Dusze).
 # Losowanie krysztalow: strumien Rng "crystals". Wartosci: CrystalDef → balance.json → crystals.
 # M5 reguly szczegolne (MachineDef.special_rule, liczby balance.json → resolve.*): wheel_streak (kolejne zabojstwo
 # w grupie Serii + wheel_series_step do sumy premii), cage_slow (po cyklu piasek × cage_slow_mult przez cage_slow_s –
-# stat sand_rate_mult, zrodlo machine:<def>, to samo zrodlo odswieza), breath_survivor (szansa Ocalonego
-# breath_survivor_pts na ofiare), coil_fixed (role wg kolejnosci wejscia: 3 → ginie/zyje/los, 2 → ginie/los,
+# stat sand_rate_mult, zrodlo machine:<def>, to samo zrodlo odswieza), coil_fixed (role wg kolejnosci wejscia:
+# 3 → ginie/zyje/los, 2 → ginie/los,
 # 1 → los), jar_backfire (3 wyniki: przezycie p, odbicie b = min(jar_backfire_pct, 1 − p), smierc reszta; odbicie =
 # smierc z normalna Krwia + −jar_backfire_s piasku z progiem curse_floor_s – jak Onyks, D83). Wszystko strumien trials.
 # M6: pomocnik przy Maszynie (HelperSystem.active_at – przypisany, nie UNPAID): Proba ±helpers.trial_points (D16,
 # D91 – Spowiednik +, Kat −; w trial_chance – ta sama liczba w UI), Kat +(executioner_blood_mult − 1) do sumy premii
 # Krwi w swojej Maszynie (Wyrok i Proba, takze ofiary gracza – ROBOCZE), +executioner_trophy_pts pkt Trofeum w Probie.
-# Rzadki (Niewinny, Szczegolny) po przezyciu zawsze Ocalonym (K1; Szczegolny ROBOCZE – 02 §3).
 # M7: model premii resolve.bonus_model (additive – jedna suma: Passa, Haki, Kat, premia Maszyny, Granat, Kolowrot;
 # ROBOCZE;
 # multiplicative – Π(1 + p) tylko do A/B). Haki: +TrophySystem.hooks_bonus() do sumy premii Krwi. Trofea do
 # TrophySystem.add: Szczegolny – zawsze specjalne (VictimDef.trophy_special, bez rzutu), Naznaczony w Wyroku tier >=
-# trophies.marked_min_tier – Klepsydra ZAMIAST zwyklego rzutu (ROBOCZE), inaczej rzut. Naznaczony: smierc (Wyrok
-# i Proba – ROBOCZE) +victims.marked_kill_years (YearsSystem), ocalenie w Probie – strumien lat, Pokuta – nic
-# (marked_resolved {outcome: lost}). Zla waluta: Lata tak (ROBOCZE, 05 §3), Trofeum nie.
-# M9 (P-062 A, D83): Pokuta = te same raty co ocalenie w Probie (zrodlo marked_penance), gdy
-# victims.marked_penance_spare true; false = dawne „Pokuta nic” (outcome lost).
+# trophies.marked_min_tier – Klepsydra ZAMIAST zwyklego rzutu (ROBOCZE), inaczej rzut.
 # M8 (Karty Losu): trial_fixed_chance >= 0 (set – Dwie Strony Monety 0.5, Ostatnia Proba 0) = szansa dokladnie ta
 # liczba (pomocnik, krysztaly, Laski, Kwarc, Onyks nie dzialaja – mechaniki/10 §2.9); card_loot_mult (stat_ctx z
 # kontekstem {currency, family}) mnozy lup; po kazdej ofierze zuzycie ladunkow: trial (tylko rzut – role stale Cewki
@@ -56,7 +52,6 @@ const PCT := 100.0
 const REASON_WRONG_CURRENCY: StringName = &"wrong_currency"
 const RULE_WHEEL: StringName = &"wheel_streak"
 const RULE_CAGE: StringName = &"cage_slow"
-const RULE_BREATH: StringName = &"breath_survivor"
 const RULE_COIL: StringName = &"coil_fixed"
 const RULE_JAR: StringName = &"jar_backfire"
 const ROLE_DIE: StringName = &"die"
@@ -64,36 +59,24 @@ const ROLE_LIVE: StringName = &"live"
 const ROLE_ROLL: StringName = &"roll"
 ## Role Cewki Losu wg liczby ofiar w grupie (M5 §7 p. 8; dla 2 – ROBOCZE).
 const COIL_ROLES := {1: [&"roll"], 2: [&"die", &"roll"], 3: [&"die", &"live", &"roll"]}
-## P-101 B: zrodla rat Lat ocalonego Naznaczonego (victims.marked_spare_sources) i powody blokady.
-const SRC_PENANCE := "penance"
-const SRC_TRIAL := "trial"
-const SPARE_BLOCK_SOURCE: StringName = &"source"
-const SPARE_BLOCK_STREAK: StringName = &"streak"
-const SPARE_BLOCK_PENANCE_OFF: StringName = &"penance_off"
 
 var effects: EffectSystem
 var streak: StreakSystem
 var profile: RunProfile
-var survivors: SurvivorSystem
 ## M6: pomocnicy (ustawiane w Run.start po utworzeniu HelperSystem; null = brak premii).
 var helpers: HelperSystem = null
-## M7: Trofea (taca, Haki) i Lata (Naznaczeni) – ustawiane w Run.start; null = brak.
+## M7: Trofea (taca, Haki) – ustawiane w Run.start; null = brak.
 var trophies: TrophySystem = null
-var years: YearsSystem = null
 ## P-100 A: Koryto (napelnianie zabojstwem, drenaz ocaleniem; null / trough.enabled false = nic).
 var trough: TroughSystem = null
-## P-099 D3: pierwsza Pokuta w zyciu juz rozstrzygnieta (survivors.first_contrite_survives).
-var first_contrite_done: bool = false
 ## M5: kontekst biezacej ofiary w grupie (series_index, series_size, rule) – dopisywany do payloadu victim_died/spared.
 var _ctx: Dictionary = {}
 
 
-func _init(effect_system: EffectSystem, streak_system: StreakSystem, run_profile: RunProfile,
-		survivor_system: SurvivorSystem) -> void:
+func _init(effect_system: EffectSystem, streak_system: StreakSystem, run_profile: RunProfile) -> void:
 	effects = effect_system
 	streak = streak_system
 	profile = run_profile
-	survivors = survivor_system
 
 
 func runs_in_pause() -> bool:
@@ -158,8 +141,7 @@ func preview(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst) -> Dictio
 	var def := DB.machine(m.def_id) as MachineDef
 	var out := {"family": String(def.family), "crystal": String(m.crystal),
 		"double_chance": effects.stat(&"double_cycle_chance_pct"),
-		"trophy_chance": trophy_chance(m, def, def.family == &"trial") if def.family != &"penance" else 0.0,
-		"survivor_chance": survivor_chance(m, def) if def.family != &"verdict" else 0.0}
+		"trophy_chance": trophy_chance(m, def, def.family == &"trial") if def.family != &"penance" else 0.0}
 	match def.family:
 		&"verdict":
 			out["blood"] = 0 if verdict_closed(def, false) else _blood(m, def, v, 1.0)
@@ -420,9 +402,7 @@ func _kill(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victim
 	o.merge(_ctx)
 	EventBus.emit(&"victim_died", o.duplicate())
 	if v.marked and not closed:
-		# Q-308: + stopien Passy w chwili zabojstwa (przed on_kill) × streak.marked_years_per_level (domyslnie 0).
-		_marked_years(m, def, v, &"kill", StreakSystem.marked_years(float(DB.balance.get_value(
-			"victims.marked_trial_death_years" if trial else "victims.marked_kill_years", 0.0)), level))
+		_marked_resolved(m, def, v, &"kill")
 	if trophy:
 		Run.trophies_pending += 1
 		EventBus.emit(&"trophy_dropped", {"machine": m.id, "victim": v.id, "kind": String(trophy_kind),
@@ -439,18 +419,6 @@ func trophy_chance(m: MachineSystem.MachineInst, def: MachineDef, trial: bool) -
 		+ (_helper_trophy_pts(m) if trial else 0.0)) / PCT, effects.stat(&"trophy_chance_cap"))
 
 
-## Szansa Ocalonego (0–1) przy przezyciu zwyklej ofiary: (baza + survivor_chance_add + Opal pkt) / 100 ×
-## survivor_chance_mult × Opal mult, max survivor_chance_cap. Jedno zrodlo dla rzutu i UI (F9; M10 SURVIVOR %).
-func survivor_chance(m: MachineSystem.MachineInst, def: MachineDef) -> float:
-	# M3 (Q-047): survivor_chance_mult (Pact of the Flock ×1.5, Opal ×2) na sumie punktow, potem twardy cap.
-	# M4: Opal – Pokuta +pkt (survivor_points), Proba ×mult (survivor_mult); cap bez zmian (F9).
-	var base_pts := float(DB.balance.get_value("resolve.breath_survivor_pts", 0.0)) \
-		if def.special_rule == RULE_BREATH else float(def.survivor_chance)
-	return minf((base_pts + effects.stat(&"survivor_chance_add")
-		+ _crystal(m, &"survivor_points")) / PCT * effects.stat(&"survivor_chance_mult")
-		* _crystal(m, &"survivor_mult", 1.0), effects.stat(&"survivor_chance_cap"))
-
-
 ## Rodzaj Trofeum bez rzutu: Szczegolny -> jego specjalne (zawsze); Naznaczony w Wyroku tier >= marked_min_tier ->
 ## Klepsydra (zamiast zwyklego – ROBOCZE). "" = zwykly rzut.
 func _trophy_kind(def: MachineDef, v: VictimSystem.VictimInst, trial: bool) -> StringName:
@@ -465,55 +433,14 @@ func _trophy_kind(def: MachineDef, v: VictimSystem.VictimInst, trial: bool) -> S
 	return &""
 
 
-## Naznaczony rozstrzygniety: kill -> +years od razu; spare (Proba; od M9 tez Pokuta – P-062 A) -> raty;
-## lost (Pokuta przy victims.marked_penance_spare false) -> nic.
-func _marked_years(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.VictimInst, outcome: StringName,
-		amount: float, block: StringName = &"") -> void:
-	var stream := false
-	match outcome:
-		&"kill":
-			if years != null:
-				years.add_years(amount, &"marked_kill")
-		&"spare":
-			if years != null:
-				years.add_stream(float(DB.balance.get_value("victims.marked_spare_years_each", 0.0)),
-					float(DB.balance.get_value("victims.marked_spare_every_s", 0.0)),
-					int(DB.balance.get_value("victims.marked_spare_count", 0)),
-					&"marked_spare" if def.family == &"trial" else &"marked_penance", v.id)
-			stream = YearsSystem.enabled()
-	var d := {
+## Naznaczony rozstrzygniety (kill / spare) -> marked_resolved. Od 22.12.2026 bez Lat: nagroda = Trofeum
+## marked_hourglass (_trophy_kind).
+func _marked_resolved(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.VictimInst,
+		outcome: StringName) -> void:
+	EventBus.emit(&"marked_resolved", {
 		"victim": v.id, "machine": m.id, "def": String(def.id), "family": String(def.family), "tier": def.tier,
-		"outcome": String(outcome), "years": amount if outcome == &"kill" and YearsSystem.enabled() else 0.0,
-		"stream": stream,
-		"stream_years": float(DB.balance.get_value("victims.marked_spare_years_each", 0.0))
-			* int(DB.balance.get_value("victims.marked_spare_count", 0)) if stream else 0.0,
-		"weight": String(v.weight_id),
-	}
-	# P-101 B: powod braku rat (source / streak) – tylko gdy zablokowal nowy przelacznik.
-	if block != &"" and block != SPARE_BLOCK_PENANCE_OFF:
-		d["spare_block"] = String(block)
-	EventBus.emit(&"marked_resolved", d)
-
-
-## P-101 B: czy ocalony Naznaczony dostaje raty Lat. "" = tak; source = zrodlo spoza
-## victims.marked_spare_sources; streak = Passa > 0 przy marked_spare_requires_no_streak; penance_off = Pokuta przy
-## victims.marked_penance_spare false (dawne „Pokuta nic”). at_level = stopien Passy przed zerowaniem ocaleniem.
-static func marked_spare_block(trial: bool, at_level: int) -> StringName:
-	if not trial and not bool(DB.balance.get_value("victims.marked_penance_spare", false)):
-		return SPARE_BLOCK_PENANCE_OFF
-	var sources: Variant = DB.balance.get_value("victims.marked_spare_sources", [SRC_PENANCE, SRC_TRIAL])
-	var src := SRC_TRIAL if trial else SRC_PENANCE
-	if sources is Array and not (sources as Array).has(src):
-		return SPARE_BLOCK_SOURCE
-	if bool(DB.balance.get_value("victims.marked_spare_requires_no_streak", false)) and at_level > 0:
-		return SPARE_BLOCK_STREAK
-	return &""
-
-
-## P-099 D3: pierwsza Pokuta w zyciu (survivors.first_contrite_survives) – jeszcze nie rozstrzygnieta.
-func _first_contrite(def: MachineDef, trial: bool) -> bool:
-	return not trial and def.family == &"penance" and not first_contrite_done \
-		and bool(DB.balance.get_value("survivors.first_contrite_survives", false))
+		"outcome": String(outcome), "weight": String(v.weight_id),
+	})
 
 
 func _spare(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.VictimInst, fam_mult: float,
@@ -521,48 +448,29 @@ func _spare(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victi
 	var nothing := v.only == &"blood"
 	var souls := 0 if nothing else _souls(m, def, v, fam_mult)
 	Run.spared += 1
-	var level_before := streak.level
 	# Q-308 (P-099): streak.break_on_spare true -> ocalenie zeruje Passe (reason "spare"); false (kanon) – nic.
 	# Q-322 (P-102): zrodlo (Pokuta / przezyta Proba) filtrowane przez streak.break_on_spare_sources.
 	streak.on_spare(StreakSystem.SOURCE_TRIAL if trial else StreakSystem.SOURCE_PENANCE)
 	# P-100 A: Koryto – ocalenie drenuje (trough.spare_drain).
 	if trough != null:
 		trough.on_spare()
-	var survivor := false
-	var first_contrite := false
 	if not nothing:
 		Run.earn(&"souls", souls, &"machine", m.id)
-		var chance := survivor_chance(m, def)
-		if v.is_rare:
-			survivor = true
-		elif _first_contrite(def, trial):
-			# P-099 D3: pierwsza Pokuta w zyciu zawsze Ocalony (bez rzutu).
-			survivor = true
-			first_contrite = true
-		elif chance > 0.0:
-			survivor = Rng.roll(LOOT, chance)
-		if def.family == &"penance" and not trial:
-			first_contrite_done = true
 	var extra := _crystal_on_spare(m, v, trial)
 	var o := {
 		"victim": v.id, "machine": m.id, "def": String(def.id), "family": String(def.family), "tier": def.tier,
 		"weight": String(v.weight_id), "look": String(v.look), "outcome": "spared",
-		"souls": souls, "value_souls": v.souls, "survivor": survivor, "machine_bonus_pct": def.loot_bonus_pct,
+		"souls": souls, "value_souls": v.souls, "machine_bonus_pct": def.loot_bonus_pct,
 		"trial": trial,
 		"reason": String(REASON_WRONG_CURRENCY) if nothing else "", "crystal": String(m.crystal),
 		"crystal_blood": int(extra["blood"]), "crystal_sand_s": extra["sand_s"],
 		"helper_class": _helper_class(m), "placed_by": String(m.placed_by),
 		"rare_kind": String(v.rare_kind()), "special": String(v.special_id), "marked": v.marked,
 	}
-	if first_contrite:
-		o["first_contrite"] = true
 	o.merge(_ctx)
 	EventBus.emit(&"victim_spared", o.duplicate())
 	if v.marked:
-		var block := marked_spare_block(trial, level_before)
-		_marked_years(m, def, v, &"spare" if block == &"" else &"lost", 0.0, block)
-	if survivor:
-		survivors.on_survivor(m, v)
+		_marked_resolved(m, def, v, &"spare")
 	return o
 
 

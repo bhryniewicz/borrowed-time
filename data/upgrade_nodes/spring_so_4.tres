@@ -17,11 +17,11 @@ currency = &"souls"
 cost_blood = 0
 cost_souls = 265
 cost_sand_s = 0
-stat = &"survivor_chance_add"
-op = &"add"
-value = 6.0
-shown = 6.0
-unit = "pts"
+stat = &"souls_mult_penance"
+op = &"mult"
+value = 1.25
+shown = 25.0
+unit = "%"
 extra = Array[Dictionary]([{
 "op": "mult",
 "shown": 10.0,

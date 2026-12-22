@@ -58,12 +58,12 @@ static func tutorial_actions(out: Array[Dictionary]) -> void:
 	out.append(GameAPI._action(&"reset_tutorial", GameAPI.KIND_MENU, {}, {}, true, &"", "ACTION_RESET_TUTORIAL"))
 
 
-## Powod, dla ktorego nie wolno teraz zapisac zycia ("" = wolno): brak zycia, wygrana, nakladka Lat, stol Koperty,
+## Powod, dla ktorego nie wolno teraz zapisac zycia ("" = wolno): brak zycia, wygrana, nakladka Kajdan, stol Koperty,
 ## otwarty ekran (takze Stol bez pauzy – Krag III), pauza inna niz menu (D29: bez zapisu w pauzach decyzji).
 static func save_block() -> StringName:
 	if not Run.is_alive or Run.machines == null:
 		return GameAPI.WHY_NO_LIFE
-	if Run.years_sys != null and (Run.years_sys.won or Run.years_sys.overlay() != &""):
+	if Run.years_sys != null and Run.years_sys.overlay() != &"":
 		return GameAPI.WHY_DECISION_OPEN
 	if Run.envelopes != null and Run.envelopes.busy():
 		return GameAPI.WHY_DECISION_OPEN

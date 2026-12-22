@@ -1,7 +1,7 @@
 # Postacie (M11 – H1–H4, D22, D22b): definicje z data/characters/, plus/minus przez EffectSystem (zrodlo
 # character:<id>, nakladane PRZED perkami i Paktami), Maszyna startowa, postep celow i odblokowania.
-# Stan wylacznie w Meta (characters_unlocked, character_goals, last_character, lives_played, best_life_s,
-# best_years) – system nie ma wlasnego stanu ani ticku (jak ScarTreeSystem). Odblokowanie TYLKO na rozliczeniu
+# Stan wylacznie w Meta (characters_unlocked, character_goals, last_character, lives_played, best_life_s) –
+# system nie ma wlasnego stanu ani ticku (jak ScarTreeSystem). Odblokowanie TYLKO na rozliczeniu
 # zycia (settle – GameAPI._settle przed life_settled; cel spelniony w trakcie zycia niczego nie odblokowuje).
 # Zadnego `if character == ...` – postac rozni sie wylacznie danymi. Specyfikacja: mechaniki/12, API.md.
 class_name CharacterSystem
@@ -19,7 +19,6 @@ const KEY_LIVES_BY := "lives_by_character"
 const GOAL_LIVES := "lives_played"
 const GOAL_RECRUITED := "recruited_total"
 const GOAL_BEST_LIFE := "best_life_s"
-const GOAL_BEST_YEARS := "best_years"
 ## Zycia rozegrane konkretna postacia (pole character warunku).
 const GOAL_LIVES_AS := "lives_as"
 
@@ -113,8 +112,6 @@ static func goal_current(g: Dictionary) -> float:
 			return float(Meta.character_goals.get(KEY_RECRUITED, 0))
 		GOAL_BEST_LIFE:
 			return Meta.best_life_s
-		GOAL_BEST_YEARS:
-			return Meta.best_years
 	return 0.0
 
 
@@ -188,7 +185,7 @@ static func check_unlocks() -> Array[StringName]:
 	return out
 
 
-## Rozliczenie (GameAPI._settle po LifeSystem.settle – Meta.lives_played, best_life_s, best_years juz nowe):
+## Rozliczenie (GameAPI._settle po LifeSystem.settle – Meta.lives_played, best_life_s juz nowe):
 ## licznik rekrutacji (summary.recruits – HelperSystem; najem nie liczy sie), zycia postaci, potem odblokowania.
 ## Uzupelnia summary o unlocks i character_goals.
 static func settle(summary: Dictionary) -> Array[StringName]:

@@ -9,15 +9,15 @@
 # (machine_boost_timed – Szal) z boost_started/boost_ended; typy add_crystal(_start), room_prebuilt, room_open_start,
 # timed_stat_mod, machine_boost_timed, counter_item_unlock. active_chips() -> HUD i boty.
 # M6: hire_helper (Run.helpers.hire), start_with_helper (start_helpers -> HelperSystem.start_life).
-# M7: add_years, years_stream (Run.years_sys), free_envelope (Run.free_envelopes).
-# 21.12.2026: is_dead / any_dead – efekt bez dzialania w obecnej grze (stat z "dead": true w stats.json; Lata przy
-# years.enabled false) – karty, Kajdany i wezly z nim nie sa oferowane.
+# M7: free_envelope (Run.free_envelopes).
+# 21.12.2026: is_dead / any_dead – efekt bez dzialania w obecnej grze (stat z "dead": true w stats.json)
+# – karty, Kajdany i wezly z nim nie sa oferowane.
 # M8 (Karty Losu): mody na ladunki (charges + on + where – zuzywa system-wlasciciel przez consume(on, ctx)), op set,
 # stat_ctx (mody z where liczone w kontekscie lupu), zegary bez statu (timers: Goraca Passa, Pozyczka – delayed,
 # zeton z licznikiem) i typy M8_TYPES (_apply_m8). Liczby w efekcie moga byc sciezka balance.json (cards.*) –
 # resolve_numbers() przed wykonaniem (--override dziala).
-# M9 (Kajdany, Lada za Lata): periodic (co every_s czasu zycia efekt – Zlodziej Lat, Zardzewiale Tryby), once_per_life
-# (event_hook z limitem uses), seal_shackle / break_shackle / last_chance_arm (YearsSystem) – _apply_m9.
+# M9: periodic (co every_s czasu zycia efekt), once_per_life
+# (event_hook z limitem uses) – _apply_m9.
 # M10 (drzewko Maszyny): upgrade_stat_mod (zrodlo node:<id>), cycle_double – _apply_m10; source_total(prefix, stat)
 # = wklad zrodel w stat (TOTAL w panelu drzewka).
 # Feedback 14.11.2026: add_floor_slot (Lada +1 SLOT – BackroomSystem.add_floor_slot).
@@ -25,19 +25,16 @@
 class_name EffectSystem
 extends RefCounted
 
-## Typy M7 (Lata, Trofea) – _apply_m7.
-const M7_TYPES: Array[StringName] = [&"add_years", &"years_stream", &"free_envelope"]
-## Typy, ktore dzialaja tylko na Lata (is_dead przy YearsSystem.enabled() false).
-const YEARS_TYPES: Array[StringName] = [&"add_years", &"years_stream"]
+## Typy M7 (Trofea) – _apply_m7.
+const M7_TYPES: Array[StringName] = [&"free_envelope"]
 
 ## Typy M8 (Karty Losu, D109) – _apply_m8.
 const M8_TYPES: Array[StringName] = [&"sand_rate_mult_timed", &"machine_speed_timed", &"verdict_speed_timed",
 	&"next_n_loot_mult", &"next_n_verdict_kills_blood_mult", &"next_trial_points", &"streak_freeze_timed",
 	&"streak_reset", &"machine_stall_timed", &"summon_next_victim", &"shuffle_rings", &"delayed", &"set", &"add_key",
 	&"dismantle_weakest", &"shield_bad_card"]
-## Typy M9 (Lata, Kajdany) – _apply_m9.
-const M9_TYPES: Array[StringName] = [&"periodic", &"once_per_life", &"seal_shackle", &"break_shackle",
-	&"last_chance_arm"]
+## Typy M9 – _apply_m9.
+const M9_TYPES: Array[StringName] = [&"periodic", &"once_per_life"]
 ## Typy M10 (drzewko Maszyny) – _apply_m10.
 const M10_TYPES: Array[StringName] = [&"upgrade_stat_mod", &"cycle_double"]
 ## Pola efektu, ktore moga byc sciezka balance.json (resolve_numbers).
@@ -79,7 +76,7 @@ var start_helpers: Array[Dictionary] = []
 ## M8: zegary bez statu (zeton z licznikiem; opcjonalny efekt na koniec – delayed): {id, source, until_tick, chip,
 ## effect}. Ten sam id + zrodlo odswieza (E6). Koniec -> boost_ended {reason: expired} (+ efekt).
 var timers: Array[Dictionary] = []
-## M9: efekty cykliczne (periodic – Zlodziej Lat, Zardzewiale Tryby): {source, every, left, effect}. Czas zycia
+## M9: efekty cykliczne (periodic): {source, every, left, effect}. Czas zycia
 ## (stoi w pauzie); remove_source je zdejmuje.
 var periodics: Array[Dictionary] = []
 
@@ -504,7 +501,7 @@ func apply_effect(effect_in: Dictionary, source: StringName) -> bool:
 		&"extra_life_minute_once":
 			rescues.append({"source": source, "value_s": float(effect.get("value", 0.0)), "used": false})
 			return true
-	# M4–M9: reszta typow (krysztaly, Zaplecze, Lada, pomocnicy, Lata, Trofea, Karty Losu, Kajdany).
+	# M4–M9: reszta typow (krysztaly, Zaplecze, Lada, pomocnicy, Trofea, Karty Losu, Kajdany).
 	if M9_TYPES.has(type) or M10_TYPES.has(type) or type == &"add_floor_slot":
 		return _apply_m9(type, effect, source)
 	return _apply_m4(type, effect, source)
@@ -594,7 +591,7 @@ func _apply_m8_actions(type: StringName, effect: Dictionary, source: StringName,
 	return false
 
 
-## Typy M9 (Lata, Kajdany): periodic, once_per_life, seal_shackle, break_shackle {shackle}, last_chance_arm.
+## Typy M9: periodic, once_per_life.
 func _apply_m9(type: StringName, effect: Dictionary, source: StringName) -> bool:
 	if M10_TYPES.has(type):
 		return _apply_m10(type, effect, source)
@@ -613,30 +610,12 @@ func _apply_m9(type: StringName, effect: Dictionary, source: StringName) -> bool
 			var e := effect.duplicate(true)
 			e["uses"] = maxi(1, int(effect.get("uses", 1)))
 			return add_hook(e, source)
-		&"seal_shackle":
-			return Run.years_sys != null and Run.years_sys.arm_seal(source)
-		&"break_shackle":
-			return Run.years_sys != null and Run.years_sys.break_shackle(StringName(str(effect.get("shackle", ""))), source)
-		&"last_chance_arm":
-			return Run.years_sys != null and Run.years_sys.arm_last_chance(source)
 	return false
 
 
-## Typy M7 (Lata, Trofea).
-func _apply_m7(type: StringName, effect: Dictionary, source: StringName) -> bool:
+## Typy M7 (Trofea).
+func _apply_m7(type: StringName, effect: Dictionary) -> bool:
 	match type:
-		&"add_years":
-			if Run.years_sys == null:
-				return false
-			var yv := float(effect.get("value", 0.0))
-			if yv < 0.0:
-				Run.years_sys.remove_years(-yv, source)
-			else:
-				Run.years_sys.add_years(yv, source)
-			return true
-		&"years_stream":
-			return Run.years_sys != null and Run.years_sys.add_stream(float(effect.get("value", 0.0)),
-				float(effect.get("every_s", 0.0)), int(effect.get("count", 0)), source) >= 0
 		&"free_envelope":
 			var n := int(effect.get("value", 0))
 			if n <= 0:
@@ -693,7 +672,7 @@ func _chute_upgrade(effect: Dictionary, source: StringName) -> bool:
 ## start_with_helper – pomocnik na start (HelperSystem.start_life czyta start_helpers).
 func _apply_m6(type: StringName, effect: Dictionary, source: StringName) -> bool:
 	if M7_TYPES.has(type):
-		return _apply_m7(type, effect, source)
+		return _apply_m7(type, effect)
 	if M8_TYPES.has(type):
 		return _apply_m8(type, effect, source)
 	if type == &"chute_upgrade":
@@ -866,11 +845,9 @@ static func is_implemented(type: StringName) -> bool:
 	return false
 
 
-## Efekt nic nie robi w obecnej grze: stat martwy ("dead": true w stats.json), typ albo stat Lat przy wylaczonych
-## Latach; efekt zagniezdzony (event_hook, periodic, delayed) – jak jego wnetrze.
+## Efekt nic nie robi w obecnej grze: stat martwy ("dead": true w stats.json); efekt zagniezdzony (event_hook,
+## periodic, delayed) – jak jego wnetrze.
 static func is_dead(effect: Dictionary) -> bool:
-	if YEARS_TYPES.has(StringName(str(effect.get("type", "")))) and not YearsSystem.enabled():
-		return true
 	if is_dead_stat(StringName(str(effect.get("stat", "")))):
 		return true
 	var inner: Variant = effect.get("effect", null)
@@ -879,7 +856,7 @@ static func is_dead(effect: Dictionary) -> bool:
 
 static func is_dead_stat(id: StringName) -> bool:
 	var e: Dictionary = DB.stat_index.get(id, {})
-	return bool(e.get("dead", false)) or (str(e.get("owner", "")) == "years" and not YearsSystem.enabled())
+	return bool(e.get("dead", false))
 
 
 ## Lista z martwym efektem (karta, Kajdany, wezel) – tresci nie oferujemy.

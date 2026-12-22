@@ -218,33 +218,14 @@ func circle_count() -> int:
 	return circles.size()
 
 
-## Q-176: argumenty zasady Kregu n do kwestii (CIRCLE_<n>_RULE, DEMON_SCENE_*, NEW CIRCLE UNLOCKED) – liczby z
-## circles.json, calkowite jako int (bez ".0"). stage_shift_pp = (pierwszy prog Kregu I − Kregu n) × 100 (5 = progi
-## 5 pp wczesniej), scene_pct = scene_pct × 100, marked_cut_pct = (1 − marked_mult) × 100,
-## years_price_pct = (years_price_mult − 1) × 100. Opis: API.md §4.7.
+## Q-176: argumenty zasady Kregu n do CIRCLE_<n>_RULE i planszy Kregu; liczby calkowite jako int (bez ".0").
+## marked_cut_pct = (1 − marked_mult) × 100.
 func circle_rule_args(n: int) -> Dictionary:
 	var c := circle(n)
-	var base := circle(1)
-	var pcts: Array = c.get("stage_pcts", [])
-	var base_pcts: Array = base.get("stage_pcts", [])
-	var first := float(pcts[0]) if not pcts.is_empty() else 0.0
-	var base_first := float(base_pcts[0]) if not base_pcts.is_empty() else first
-	var stage_pct_list: Array = []
-	for p: Variant in pcts:
-		stage_pct_list.append(whole_num(float(p) * PCT))
 	return {
 		"circle": int(c.get("id", n)),
-		"threshold": whole_num(float(c.get("threshold", 0.0))),
-		# E7: gotowy tekst do {stage_pcts} w CIRCLE_<n>_RULE (TextFmt "list": "20 / 45 / 70 / 85", przecinek w PL –
-		# UI nic nie liczy); liczby dla botow – stage_pcts_list.
-		"stage_pcts": TextFmt.fmt(stage_pct_list, "list"),
-		"stage_pcts_list": stage_pct_list,
-		"stage_shift_pp": whole_num((base_first - first) * PCT),
-		"scene_pct": whole_num(float(c.get("scene_pct", 0.0)) * PCT),
 		"shackle_choices": int(c.get("shackle_choices", 0)),
 		"marked_cut_pct": whole_num((1.0 - float(c.get("marked_mult", 1.0))) * PCT),
-		"years_price_pct": whole_num((float(c.get("years_price_mult", 1.0)) - 1.0) * PCT),
-		"final_shackles": int(c.get("final_shackles", 0)),
 	}
 
 
@@ -426,6 +407,7 @@ func validate() -> Array[String]:
 	out.append_array(_validate_m10())
 	out.append_array(_validate_m11())
 	out.append_array(LevelSystem.validate(_string_keys()))
+	out.append_array(CreditSystem.validate(_string_keys()))
 	for category: StringName in defs:
 		var bucket: Dictionary = defs[category]
 		for id: StringName in bucket:
@@ -572,8 +554,8 @@ func _validate_perks() -> Array[String]:
 	return out
 
 
-## Twardy limit (F9): stat `*_cap` z min = max w stats.json – efekt go nie zmienia (trial_survive_cap,
-## survivor_chance_cap). `*_cap` z zakresem (ransom_cap od M9 – Q-180, P-063 B) to zwykly stat.
+## Twardy limit (F9): stat `*_cap` z min = max w stats.json – efekt go nie zmienia (trial_survive_cap).
+## `*_cap` z zakresem to zwykly stat.
 func is_hard_cap(stat_id: StringName) -> bool:
 	if not String(stat_id).ends_with("_cap"):
 		return false
@@ -1120,14 +1102,12 @@ func _load_dict(path: String, key: String) -> Dictionary:
 	return d if d is Dictionary else {}
 
 
-## M9: Kregi (7 wpisow – L5; id 1..n po kolei; Krag 1 ma wszystkie pola; listy progow 4 rosnace < 1; rule_key
-## w strings.csv) i Kajdany (efekty z katalogu – implemented, inaczej UWAGA; klucze tekstow; Ostatnie: targets_profile,
-## years.final_default istnieje i jest Ostatnimi). Pusta pula Kajdan (data/shackles – Projektant) = UWAGA.
+## M9: Kregi (id 1..n po kolei; Krag 1 ma wszystkie pola; rule_key w strings.csv) i Kajdany (efekty z katalogu –
+## implemented, inaczej UWAGA; klucze tekstow).
 func _validate_m9() -> Array[String]:
 	var out: Array[String] = []
 	var keys := _string_keys()
-	var required := ["threshold", "stage_pcts", "stage_counts", "scene_pct", "shackle_choices", "final_shackles",
-		"marked_mult", "years_price_mult"]
+	var required := ["stage_counts", "shackle_choices", "marked_mult"]
 	for i in circles.size():
 		var c: Dictionary = circles[i] if circles[i] is Dictionary else {}
 		if int(c.get("id", 0)) != i + 1:
@@ -1141,20 +1121,10 @@ func _validate_m9() -> Array[String]:
 			out.append("circles.json %d: klucz '%s' nie istnieje w strings.csv" % [i + 1, rk])
 	for n in range(1, circles.size() + 1):
 		var cd := circle(n)
-		var pcts: Variant = cd.get("stage_pcts", [])
-		var counts: Variant = cd.get("stage_counts", [])
-		if not pcts is Array or not counts is Array or (pcts as Array).size() != (counts as Array).size():
-			out.append("circles.json %d: stage_pcts i stage_counts roznej dlugosci" % n)
-			continue
-		var prev := 0.0
-		for v: Variant in pcts:
-			if float(v) <= prev or float(v) >= 1.0:
-				out.append("circles.json %d: stage_pcts musza rosnac w (0, 1) – %s" % [n, pcts])
-				break
-			prev = float(v)
+		if not cd.get("stage_counts", null) is Array or (cd["stage_counts"] as Array).is_empty():
+			out.append("circles.json %d: stage_counts puste" % n)
 	if circles.is_empty():
 		out.append("circles.json: brak Kregow")
-	var finals_tags := {}
 	for res: Resource in all(&"shackles"):
 		var d := res as ShackleDef
 		if d == null:
@@ -1169,13 +1139,6 @@ func _validate_m9() -> Array[String]:
 				out.append("%s: typ efektu '%s' spoza effects_catalog.json" % [where, t])
 			elif not EffectSystem.is_implemented(t):
 				out.append("UWAGA: %s: typ efektu '%s' nie jest implemented" % [where, t])
-		if d.is_final:
-			finals_tags[d.targets_profile] = true
-	if not all(&"shackles").is_empty():
-		var fb := get_def(&"shackles", StringName(str(balance.get_value("years.final_default", "")))) as ShackleDef
-		if fb == null or not fb.is_final:
-			out.append("balance.json years.final_default '%s' – brak Ostatnich Kajdan o tym id" % \
-				balance.get_value("years.final_default", ""))
 	return out
 
 

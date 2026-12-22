@@ -135,7 +135,7 @@ func _top_bar() -> void:
 		&"icon_circle", "", false))
 	right.add_child(_chip("%d / %d" % [_pacts.size(), total], &"pact_seal_pact_of_hours", tr("UI_PACTS_CARVED"),
 		false))
-	right.add_child(_chip(str(int(meta.get("scars", 0))), &"icon_scar", tr("HUD_SCARS"), true))
+	right.add_child(_chip(str(int(meta.get("scars", 0))), &"icon_shares", tr("HUD_SCARS"), true))
 	add_child(right)
 	CharBits.pin(right, Vector2(1, 0), Vector2(-34, 26))
 

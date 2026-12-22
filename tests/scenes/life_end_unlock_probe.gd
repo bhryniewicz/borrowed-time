@@ -89,20 +89,11 @@ func _run() -> void:
 			await _wait(0.05)
 		_log("podsumowanie gotowe")
 		await _wait(4.0)
-		await _press(_begin_button(summ))
-		_log("klik BEGIN")
+		await _press(summ._next_btn)
+		_log("klik DALEJ")
 	await _wait(4.0)
 	_log("KONIEC ekran=%s stan=%s" % [GameAPI.between_screen, GameAPI.state])
 	get_tree().quit()
-
-
-## Główny przycisk ekranu (BEGIN) – ostatnia tabliczka PlaqueButton.
-func _begin_button(root: Node) -> Control:
-	var out: Control = null
-	for n in root.find_children("*", "BaseButton", true, false):
-		if n is PlaqueButton and (n as Control).is_visible_in_tree():
-			out = n as Control
-	return out
 
 
 func _make_cursor() -> void:

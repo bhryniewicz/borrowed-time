@@ -9,7 +9,6 @@ Wyjście (assets/ui/stamp/):
   undevil_stamp.png       480×480 – odcisk (RGBA): znak w podwójnej ramce 2,06:1, na środku płótna,
   undevil_stamp_tool.png  320×440 – stempel (drewniany trzonek, metalowa szyjka, gumowa stopa), widok od przodu,
   undevil_work_order.png  880×600 – kartka zlecenia (RGBA) bez tekstów (teksty rysuje gra).
-Ta sama pieczątka: assets/sprites/v3/summary/summary-stamp.png.
 Użycie: python3 art/v3/gen_undevil_stamp.py [stamp tool order]
 """
 import sys
@@ -137,10 +136,8 @@ def stamp_image(w, h):
 
 
 def stamp():
-    out = {OUT / "undevil_stamp.png": (480, 480), ROOT / "assets/sprites/v3/summary/summary-stamp.png": (380, 190)}
-    for p, (w, h) in out.items():
-        stamp_image(w, h).save(p, optimize=True)
-        print(p.name)
+    stamp_image(480, 480).save(OUT / "undevil_stamp.png", optimize=True)
+    print("undevil_stamp.png")
 
 
 def tool():

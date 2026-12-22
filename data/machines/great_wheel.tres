@@ -26,7 +26,6 @@ tags = Array[StringName]([&"series"])
 series_size = 3
 trial_base_survive = 0
 trophy_chance = 10
-survivor_chance = 0
 loot_mult = 1.0
 special_rule = &"wheel_streak"
 art_id = &"machine_rack"

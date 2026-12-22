@@ -10,7 +10,7 @@
 # (najechanie) i klika `--pick=executioner|confessor|alembic` (domyślnie confessor); przy przewijaniu pociągnięć
 # zaległych Ocalonych wybiera pierwsza dostępna opcja (GameAPI.decide reels_survivor_pick).
 # `--override=ścieżka=wartość` (wiele razy; wartość JSON) – DB.balance.override przed startem życia, np. częstszy
-# wild: --override=reels.symbols.wild.weight=40 (wyniki dalej prawdziwe z seeda, tylko inny worek).
+# wild: --override=reels.symbols.seal.weight=40 (wyniki dalej prawdziwe z seeda, tylko inny worek).
 # Użycie: xvfb-run -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/reel_film_probe.tscn --write-movie <out>.avi --fixed-fps 60 -- --seed=1812 --plan=1,11,61,62
 extends Node
@@ -70,7 +70,7 @@ func _ready() -> void:
 			Settings.reduce_motion = true
 		elif a.begins_with("--trial-layout="):  # układ planszy Próby (TrialTitle.IDS), domyślnie „inter”
 			ReelBonusBanner.layout_id = v
-		elif a.begins_with("--override="):  # balans w pamięci, np. --override=reels.symbols.wild.weight=40
+		elif a.begins_with("--override="):  # balans w pamięci, np. --override=reels.symbols.seal.weight=40
 			var kv := a.trim_prefix("--override=")
 			var parsed: Variant = JSON.parse_string(kv.get_slice("=", 1))
 			DB.balance.override(kv.get_slice("=", 0), parsed if parsed != null else kv.get_slice("=", 1))

@@ -3,14 +3,14 @@
 # (strumien Rng &"reels"), linia trafiona = wszystkie pola linii z tym samym symbolem placacym (res + amount z danych).
 # Linie (reels.lines, listy indeksow pol): 3 wiersze, 2 przekatne, 3 kolumny (kolumna = jeden beben; zyczenie autora
 # 19.12.2026) – wszystkie liczone tak samo (wyplata, tier_huge_lines, moc klasy, okrzyki, Ocalony, respin).
-# Pieczec (symbol z "scatter": true) nic nie daje – ani w linii, ani trzy na siatce (decyzja autora 21.12.2026).
+# Pieczec (seal) = wild (decyzja autora 22.12.2026): zastepuje kazdy symbol oprocz bonusowego (ReelWild).
 # Wyplaty: Krew/Dusze przez Run.earn (currency_changed), piasek przez Hourglass.add_sand (sand_added) – zrodlo "reels".
 # Moc klasy (czaszka; ReelClassPower w polu class_power, akcja reels_class_power): uzbrojone efekty rozlicza
 # spin_normal (_armed_effect), Cofnij beben – _respin. Opis regul: scripts/systems/reel_class_power.gd.
 # Logika natychmiastowa (animacja, blokada wajchy i dzwieki – UI). Nie tickuje (poza Run.systems, jak HandSystem).
 # Wszystkie liczby: DB.balance reels.* (ROBOCZE). Zdarzenie reels_spun.
-# Maszyna bonusowa (reels.bonus, zyczenie autora 16.12.2026): wyzwalacze reels.bonus.triggers – zwykly spin z
-# tier >= tier_min (domyslnie wielka wygrana, tier 3) albo trafiona linia 3× sym_line ("" = wylaczone); wygrana
+# Maszyna bonusowa (reels.bonus, zyczenie autora 16.12.2026): zwykly spin z trafiona linia 3×
+# reels.bonus.triggers.sym_line (czaszka; decyzja autora 22.12.2026, wild jej nie zastepuje; "" = wylaczone)
 # placi swoje -> mode "bonus" na reels.bonus.spins darmowych spinow. Ta sama akcja pull_lever bez kosztu
 # kreci reels.bonus.reel_count (3) bebny, po jednym symbolu z osobnego worka nagrod (strumien &"reels_bonus"; zyczenie
 # autora 17.12.2026): kazdy beben placi swoja nagrode (× 1), trojka (wszystkie takie same) = kazda × line_mult.
@@ -19,12 +19,12 @@
 # Ocalony na bebnach (zyczenie autora 17.12.2026): linia 3× symbol z res "survivor" (reels.symbols, id survivor) =
 # wygrana {res survivor, amount = liczba Ocalonych} bez waluty; kazdy Ocalony czeka (survivor_pending) na wybor
 # gracza akcja reels_survivor_pick {target executioner|confessor|alembic}: Kat / Spowiednik = darmowa rekrutacja
-# istniejaca sciezka (SurvivorSystem.spawn_external + HelperSystem.recruit free), Alembik = SurvivorSystem.decide
-# (pierwszy wolny kociol; wycena Dusz reels.survivor.souls_value). Dostepnosc jak przy karcie Ocalonego
+# istniejaca sciezka (SurvivorSystem.spawn + HelperSystem.recruit), Alembik = SurvivorSystem.brew
+# (pierwszy wolny kociol; wycena Dusz reels.survivor.souls_value). Dostepnosc:
 # (HelperSystem.can_add_class / wolny kociol). Dopoki pending > 0 w trybie normal, pull_lever wylaczone
 # (reels_survivor_pending); w trybie bonus najpierw bonus (wybor wylaczony – reels_bonus_first). Gdy przy spinie
-# zadna z 3 opcji nie jest dostepna, Ocalony idzie domyslna trasa karty (kociol → Prog; reels_spun
-# .survivor_routed) – bez martwego punktu; to samo dla zaleglych, gdy opcje zgasly (pull_lever wtedy wlaczone).
+# zadna z 3 opcji nie jest dostepna, Ocalony zamienia sie w Dusze (reels.survivor.souls_value; reels_spun
+# .survivor_routed "souls") – bez martwego punktu; to samo dla zaleglych, gdy opcje zgasly (pull_lever wtedy wlaczone).
 # Pauzy piasku (logika, ReelPause.sync po kazdej zmianie): tryb bonus -> Hourglass.PAUSE_REELS_BONUS, czekajacy
 # Ocalony (survivor_pending > 0) -> PAUSE_REELS_SURVIVOR; UI doklada tylko wlasne pauzy animacji (*_ANIM).
 # Okrzyki nad automatem (kontrakt art/anim_v3/reels_bonus_src/okrzyki/README.md „Eskalacja”; UI nie liczy regul):
@@ -55,6 +55,8 @@ const RES_SOULS := "souls"
 const RES_SAND := "sand"
 ## Linia ocalonych (reels_spun.wins[].res; amount = liczba Ocalonych do wyboru).
 const RES_SURVIVOR := "survivor"
+## reels_spun.survivor_routed: Ocalony bez dostepnej opcji zamieniony na Dusze.
+const ROUTE_SOULS := "souls"
 ## Akcja wyboru losu Ocalonego z automatu i cele (params.target; snapshot reels.survivor_options[].id).
 const ACTION_SURVIVOR_PICK: StringName = &"reels_survivor_pick"
 const TARGET_EXECUTIONER := "executioner"
@@ -130,14 +132,13 @@ static func symbol_ids() -> Array[String]:
 	return out
 
 
-## Wagi symboli (kolejnosc jak symbol_ids). Wild bez flagi reel_wild_enabled ma wage 0 (ReelWild.enabled).
+## Wagi symboli (kolejnosc jak symbol_ids).
 static func symbol_weights() -> Array:
 	var out: Array = []
-	var wild_on := ReelWild.enabled()
 	for s: Variant in _arr("reels.symbols"):
 		if s is Dictionary:
 			var d: Dictionary = s
-			out.append(0.0 if bool(d.get("wild", false)) and not wild_on else float(d.get("weight", 0.0)))
+			out.append(float(d.get("weight", 0.0)))
 	return out
 
 
@@ -147,10 +148,6 @@ static func symbol_def(id: String) -> Dictionary:
 		if s is Dictionary and str((s as Dictionary).get("id", "")) == id:
 			return s
 	return {}
-
-
-static func is_scatter(id: String) -> bool:
-	return bool(symbol_def(id).get("scatter", false))
 
 
 ## Definicje linii (tablice indeksow pol) z reels.lines.
@@ -178,7 +175,7 @@ static func hits(g: Array, lines: Array) -> Array[int]:
 ## Wygrane dla siatki w kolejnosci pokazu: linie placace wg indeksu.
 ## Element: {line, sym, cells, res, amount, grade, wild_cells}. sym = symbol linii (z wildami: symbol pozostalych
 ## pol; same wildy: reels.wild.all_wild_sym), wild_cells = pola tej wygranej zajete przez wild ([] bez wilda).
-## Linia symbolu scatter albo bez res nie placi.
+## Linia symbolu bez res nie placi.
 static func wins_for(g: Array) -> Array:
 	var out: Array = []
 	var lines := line_defs()
@@ -189,7 +186,7 @@ static func wins_for(g: Array) -> Array:
 			continue
 		var d := symbol_def(sym)
 		var res := str(d.get("res", ""))
-		if is_scatter(sym) or not [RES_BLOOD, RES_SOULS, RES_SAND, RES_SURVIVOR].has(res):
+		if not [RES_BLOOD, RES_SOULS, RES_SAND, RES_SURVIVOR].has(res):
 			continue
 		out.append({
 			"line": i, "sym": sym, "cells": cells.duplicate(), "res": res, "amount": d.get("amount", 0),
@@ -285,7 +282,7 @@ func spin_normal() -> Dictionary:
 	var cp := _armed_effect(fx, cost_s)
 	spins += 1
 	streak = streak + 1 if not last_wins.is_empty() else 0
-	var triggered := bonus_triggered_by(last_wins, last_tier)
+	var triggered := bonus_triggered_by(last_wins)
 	last_shout = shout_for(last_wins, last_tier, triggered, streak)
 	if triggered:
 		mode = MODE_BONUS
@@ -333,7 +330,7 @@ static func _survivors_in(wins: Array) -> int:
 	return n
 
 
-## Nowi Ocaleni z automatu: do wyboru (survivor_pending) albo – gdy zadna opcja niedostepna – domyslna trasa.
+## Nowi Ocaleni z automatu: do wyboru (survivor_pending) albo – gdy zadna opcja niedostepna – zamiana na Dusze.
 func _add_survivors(n: int, routed: Array) -> void:
 	if n > 0 and not _any_survivor_option():
 		for _i in n:
@@ -385,7 +382,7 @@ func _respin(reel: int) -> Dictionary:
 		paid[k] = max(0, last_total[k] - old_total[k])
 	if was_empty and not last_wins.is_empty():
 		streak += 1
-	var triggered := bonus_triggered_by(last_wins, last_tier)
+	var triggered := bonus_triggered_by(last_wins)
 	last_shout = shout_for(last_wins, last_tier, triggered, streak)
 	if triggered:
 		mode = MODE_BONUS
@@ -532,12 +529,12 @@ static func _helper_class(target: String) -> StringName:
 	return &""
 
 
-## {ok, why} wyboru celu – te same warunki co przy karcie Ocalonego (bez piasku: rekrutacja z automatu darmowa).
+## {ok, why} wyboru celu (rekrutacja z automatu darmowa).
 static func survivor_option_check(target: String) -> Dictionary:
 	if not SURVIVOR_TARGETS.has(target) or Run.survivors == null or Run.helpers == null:
 		return {"ok": false, "why": WHY_DISABLED}
 	if target == TARGET_ALEMBIC:
-		return Run.survivors.can_alembic(null)
+		return Run.survivors.can_alembic()
 	return Run.helpers.can_add_class(_helper_class(target))
 
 
@@ -572,13 +569,12 @@ func pick_survivor(target: String) -> Dictionary:
 		p["why"] = String(check["why"]) if survivor_pending > 0 else "no_survivor"
 		return p
 	survivor_pending -= 1
-	var s := Run.survivors.spawn_external(survivor_souls_value())
+	var s := Run.survivors.spawn(survivor_souls_value())
 	p["survivor"] = s.id
 	if target == TARGET_ALEMBIC:
-		p["cauldron"] = Run.survivors.free_cauldron()
-		Run.survivors.decide(s.id, SurvivorSystem.CHOICE_ALEMBIC)
+		p["cauldron"] = Run.survivors.brew(s)
 	else:
-		var r := Run.helpers.recruit(s.id, _helper_class(target), -1, true)
+		var r := Run.helpers.recruit(s, _helper_class(target))
 		p["helper"] = int(r.get("helper", -1))
 	p["pending"] = survivor_pending
 	ReelPause.sync(self)
@@ -586,13 +582,14 @@ func pick_survivor(target: String) -> Dictionary:
 	return p
 
 
-## Ocalony domyslna trasa (brak dostepnej opcji) -> miejsce (alembic / threshold).
+## Ocalony bez dostepnej opcji -> Dusze za wycene reels.survivor.souls_value (bez Progu od 22.12.2026) · ROBOCZE.
 func _route_default() -> String:
-	var s := Run.survivors.spawn_external(survivor_souls_value(), true)
-	return String(s.state)
+	var s := Run.survivors.spawn(survivor_souls_value())
+	Run.earn(&"souls", s.souls_value, SOURCE_WIN)
+	return ROUTE_SOULS
 
 
-## Zalegli Ocaleni bez zadnej dostepnej opcji (np. kociol zajety i brak Maszyn po rozbiorce) – domyslna trasa
+## Zalegli Ocaleni bez zadnej dostepnej opcji (np. kociol zajety i brak Maszyn po rozbiorce) – zamiana na Dusze
 ## przed kolejnym spinem, zeby automat nie stanal.
 func _route_stuck(routed: Array) -> void:
 	if survivor_pending <= 0 or _any_survivor_option():
@@ -609,36 +606,17 @@ static func bonus_spins_cfg() -> int:
 	return maxi(0, int(DB.balance.get_value("reels.bonus.spins", 0)))
 
 
-## Wyzwalacz liniowy: id symbolu z reels.bonus.triggers.sym_line ("" = wylaczony).
+## Symbol bonusowy: linia 3× reels.bonus.triggers.sym_line wlacza bonus ("" = wylaczony). Wild go nie zastepuje.
 static func bonus_trigger_sym() -> String:
 	return str(DB.balance.get_value("reels.bonus.triggers.sym_line", ""))
 
 
-## Wyzwalacz poziomem: minimalny tier zwyklego spinu z reels.bonus.triggers.tier_min (0 = wylaczony).
-static func bonus_trigger_tier() -> int:
-	return maxi(0, int(DB.balance.get_value("reels.bonus.triggers.tier_min", 0)))
+## Czy zwykly spin wlacza bonus (spins > 0): trafiona linia symbolu bonusowego.
+static func bonus_triggered_by(wins: Array) -> bool:
+	return bonus_spins_cfg() > 0 and _trigger_sym_of(wins) != ""
 
 
-## Czy zwykly spin wlacza bonus (spins > 0): tier >= tier_min (gdy wlaczony) albo linia (line >= 0) z symbolem
-## sym_line (gdy niepusty). tier < 0 = policz z wins (tier_of).
-static func bonus_triggered_by(wins: Array, tier: int = -1) -> bool:
-	if bonus_spins_cfg() <= 0:
-		return false
-	var t_min := bonus_trigger_tier()
-	if t_min > 0:
-		var t := tier if tier >= 0 else tier_of(wins)
-		if t >= t_min:
-			return true
-	var sym := bonus_trigger_sym()
-	if sym == "":
-		return false
-	for w: Variant in wins:
-		if int((w as Dictionary)["line"]) >= 0 and str((w as Dictionary)["sym"]) == sym:
-			return true
-	return false
-
-
-## Symbol, ktory wlaczyl bonus: linia sym_line (gdy trafiona), inaczej "" (wyzwolenie poziomem – wiele linii).
+## Symbol, ktory wlaczyl bonus (sym_line, gdy jego linia trafiona), inaczej "".
 static func _trigger_sym_of(wins: Array) -> String:
 	var sym := bonus_trigger_sym()
 	if sym == "":

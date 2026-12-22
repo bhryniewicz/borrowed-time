@@ -12,7 +12,7 @@
 # Klik w kartę → lista kategorii (CategoryListJ4: `‹ BACK` + tytuł + dotychczasowa zawartość zakładek); PERK TREE
 # w życiu – drzewko Maszyny (`open_upgrade_tree`, 70 zębatek, dawny THE MACHINE · M; linia `n / 70 COGS`), między
 # życiami – Drzewo Blizn (`open_scar_tree`).
-# Liczby usunięte z panelu (KILLS, STREAK, CHOIR, numer życia, tempo, Lata, efekty, Trofea) – w podpowiedziach niszy
+# Liczby usunięte z panelu (KILLS, STREAK, CHOIR, numer życia, tempo, efekty, Trofea) – w podpowiedziach niszy
 # i zasobów albo na liniach stanu kart (F9). UI tylko czyta stan (Run, Meta, snapshot, available_actions) i woła
 # GameAPI.decide – nic nie liczy, nic nie zapisuje.
 #
@@ -21,14 +21,14 @@
 # nieprzezroczysta, Nearest, bez skalowania; ta sama w obu trybach krwi). Zawartość w slotach ramy
 # (`assets/ui/side_panel/side-panel-slots.json`, SidePanelSlots): klepsydra + timer (HourglassNiche), Krew | Dusze
 # i 4 małe waluty (ResourceRowJ4), 6 kart kategorii (sloty build, schematics, helpers, demon, envelopes, machine –
-# PERK TREE w slocie `machine`). Elementy bez slotu (decyzja autora 19.11): pasek Lat do Progu – w pasie między
-# chipami a kartami (ResourceRowJ4), kary części ciała (PenaltyStack, D249) – dwie kolumny we wnęce łuku po bokach
+# PERK TREE w slocie `machine`). Elementy bez slotu (decyzja autora 19.11): kary części ciała (PenaltyStack, D249) –
+# dwie kolumny we wnęce łuku po bokach
 # klepsydry (poprawka autora 19.11: nie na sztandarach). Lista kategorii w obszarze kart. Słup J4Beam, ściana
 # `cellar_side_wall_v4`, nisza i ramki kart usunięte; pod ramą (ekran wyższy niż 1080) – przyciemniona posadzka.
 #
 # v5 (paczka autora `panel-boczny`, 27–30.11.2026, PANEL_BOCZNY_INSTRUKCJA.md – kanon panelu): rama `side_panel_v5_*`
 # z `layout/panel-pusty-layout.png` (art/v3/gen_side_panel_v5.py; 385 px przy prawej krawędzi, lewe 28 px puste),
-# waluty Krew · Dusze · Gniazda (ResourceRowJ4) + pasek Lat w gzymsie, 2×3 + 1 wnęk z samą ikoną (CategoryCard) –
+# waluty Krew · Dusze · Gniazda (ResourceRowJ4), 2×3 + 1 wnęk z samą ikoną (CategoryCard) –
 # bez napisów, linii stanu i pinezek; nazwa i stan tylko w podpowiedzi. BACKROOM = wnęka z latarnią.
 #
 # v6 automat (decyzja autora 16.12.2026): gdy sloty mają `_reels: true`, wnęki 3×3 należą na stałe do bębnów
@@ -249,6 +249,7 @@ func _make_reels() -> void:
 	add_child(sfx)
 	_reels = ReelGrid.new()
 	add_child(_reels)
+	add_child(ReelPaytable.attach(_reels))  # najechanie na bębny – tabela wypłat
 	_lever = ReelLever.new()
 	_lever.sfx = sfx
 	add_child(_lever)
@@ -542,7 +543,7 @@ func _status_perk_tree(t: Dictionary) -> void:
 			{"n": int(up.get("count", 0)), "total": int(up.get("total", 0))})]
 	else:
 		c.set_name_key("HUD_J4_CAT_PERK_TREE")
-		c.set_status(tr("HUD_J4_SCARS_FMT").format({"n": scars}), false, &"icon_scar")
+		c.set_status(tr("HUD_J4_SCARS_FMT").format({"n": scars}), false, &"icon_shares")
 		c.tooltip_text = "%s · %s" % [tr("HUD_J4_CAT_PERK_TREE"), tr("UI_SCARS_FMT").format({"n": scars})]
 	c.clickable = tree or _enabled(&"open_scar_tree")
 	c.marked = false

@@ -1,6 +1,6 @@
 extends GutTest
 # Z16 (D211): ekran startowy – tabliczka CONTINUE tylko przy zapisie życia i z prawdziwym stanem zapisu
-# (`LIFE n · postać · m:ss · n YEARS`, bez słowa „sand”); bez zapisu pierwsza i wyróżniona jest NEW LIFE.
+# (`LIFE n · postać · m:ss`, bez słowa „sand”); bez zapisu pierwsza i wyróżniona jest NEW LIFE.
 # Kolejność tabliczek (runda 2, decyzja autora 14.11): CONTINUE, NEW LIFE, SCAR TREE, SETTINGS, QUIT – bez CREDITS
 # i stopki PEGI / buildu.
 
@@ -67,7 +67,6 @@ func test_continue_hidden_without_save() -> void:
 func test_continue_shows_saved_life() -> void:
 	GameAPI.start_life({"seed": 4})
 	GameAPI.advance(DB.balance.s_to_ticks(5.0))
-	Run.years = 34.0  # stan testowy: zebrane Lata zapisanego życia
 	GameAPI.decide({"id": "open_menu"})
 	var mm := GameAPI.decide({"id": "main_menu"})
 	assert_true(bool(mm.get("ok", false)), str(mm))
@@ -81,7 +80,6 @@ func test_continue_shows_saved_life() -> void:
 	var expected := tr("UI_LIFE_FMT").format({"n": int(info["life"])})
 	assert_string_contains(c.sub, expected)
 	assert_string_contains(c.sub, MenuBits.mmss(float(info["sand_s"])))
-	assert_string_contains(c.sub, tr("UI_MENU_SAVE_YEARS_FMT").format({"n": 34}))
 	var cd := CharacterSystem.def_of(StringName(str(info["character"])))
 	if cd != null:
 		assert_string_contains(c.sub, tr(cd.name_key))

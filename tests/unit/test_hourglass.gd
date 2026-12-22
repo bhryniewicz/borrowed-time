@@ -109,14 +109,12 @@ func test_stop_for_ticks_not_pause() -> void:
 	var s := Hourglass.sand_ticks
 	Hourglass.stop_for_ticks(40)
 	assert_false(Hourglass.is_paused())
-	assert_false(Hourglass.years_flowing(), "D54: Lata stoja przy Zatrzymanej Klepsydrze")
 	GameAPI.advance(40)
 	assert_eq(Hourglass.sand_ticks, s)
 	assert_eq(Run.life_time_ticks, 40, "czas zycia plynie (Maszyny, fale)")
 	assert_eq(rec.count("sand_resumed"), 1)
 	GameAPI.advance(10)
 	assert_eq(Hourglass.sand_ticks, s - 10)
-	assert_true(Hourglass.years_flowing())
 
 
 func test_stop_counter_frozen_in_pause() -> void:

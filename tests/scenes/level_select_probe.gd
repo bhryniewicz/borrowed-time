@@ -2,22 +2,21 @@
 # (dane przykładowe: tests/fixtures/levels_sample.gd).
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/level_select_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 8 -- \
-#   [--step=1|2] [--circle=N] [--level=1|2|3] [--all-done=N] [--done=1,2] \
-#   [--resume=1] [--hover-case=N] [--hover=N] [--tour=mouse|keys|new] [--hold=<s>] [--locale=pl] [--motion=reduced]
-#   --step, --circle, --level – krok startowy, Krąg kroku 2 i wybrany poziom
+#   [--step=1|2] [--circle=N] [--all-done=N] [--done=1,2] [--new=1] [--hover-style=1|2] \
+#   [--resume=1] [--hover-case=N] [--hover=N] [--tour=mouse|keys] [--hold=<s>] [--locale=pl] [--motion=reduced]
+#   --step, --circle – krok startowy i Krąg kroku 2; --new=1 – ostatni otwarty Krąg jeszcze nieobejrzany (malowanie)
+#   --hover-style – wariant wskazania druku (LevelOrderForm.STYLES)
 #   --all-done – Kręgi 1…N zrobione w całości (duża pieczątka)
 #   --done   – zamknięte poziomy ostatniego otwartego Kręgu
 #   --hover-case / --hover – kursor nad teczką / drukiem N
-#   --tour   – mouse: teczka II i druk 3 (odmowy), teczka I, druki 1 i 2, BEGIN, BACK; keys: ta sama droga strzałkami,
-#              Enter i Esc; co --hold s, na końcu wyjście;
-#              new: malowanie nowej teczki → wskazania teczek → druki (film)
+#   --tour   – mouse: teczka II i druk 3 (odmowy), teczka I, druki 1 i 2 (klik = start), Esc; keys: ta sama droga
+#              strzałkami, Enter i Esc; co --hold s, na końcu wyjście
 extends Node
 
 const SCREEN := preload("res://scenes/screens/level_select/level_select.tscn")
 const SAMPLE := preload("res://tests/fixtures/levels_sample.gd")
 
 var _hold := 1.4
-var _cursor: Polygon2D
 var _tour := ""
 var _hover := 0
 var _hover_case := 0
@@ -29,6 +28,7 @@ func _ready() -> void:
 	var done := 0
 	var closed: Array = []
 	var resume: Variant = null
+	var unseen := false
 	for a in OS.get_cmdline_user_args():
 		var v := a.get_slice("=", 1)
 		match a.get_slice("=", 0):
@@ -36,8 +36,10 @@ func _ready() -> void:
 				TranslationServer.set_locale(v)
 			"--motion":
 				Settings.reduce_motion = v == "reduced"
-			"--level":
-				cfg["level"] = int(v)
+			"--hover-style":
+				LevelOrderForm.hover_style = int(v)
+			"--new":
+				unseen = v == "1"
 			"--done":
 				closed = _ints(v)
 			"--all-done":
@@ -56,7 +58,7 @@ func _ready() -> void:
 				_tour = v
 			"--hold":
 				_hold = float(v)
-	cfg["levels"] = SAMPLE.make(done, closed, resume)
+	cfg["levels"] = SAMPLE.make(done, closed, resume, unseen)
 	Settings.persist = false
 	Save.enabled = false
 	_screen = SCREEN.instantiate() as LevelSelectScreen
@@ -66,15 +68,6 @@ func _ready() -> void:
 		print("probe level_select: chosen %d-%d" % [_screen.circle, n])
 		_screen.release())
 	_screen.back_pressed.connect(func() -> void: print("probe level_select: back"))
-	var top := CanvasLayer.new()
-	top.layer = 128
-	_cursor = Polygon2D.new()
-	_cursor.polygon = PackedVector2Array([Vector2.ZERO, Vector2(0, 34), Vector2(9, 26), Vector2(24, 26)])
-	_cursor.color = Pal.BONE
-	_cursor.visible = _tour == "new"
-	_cursor.position = Vector2(960, 1040)
-	top.add_child(_cursor)
-	add_child(top)
 	_run.call_deferred()
 
 
@@ -89,8 +82,6 @@ func _run() -> void:
 	await _wait(_hold)
 	if _tour == "keys":
 		await _tour_keys()
-	elif _tour == "new":
-		await _tour_new()
 	else:
 		await _tour_mouse()
 	print("probe level_select: tour done, circle=%d level=%d" % [_screen.circle, _screen.level])
@@ -99,46 +90,30 @@ func _run() -> void:
 
 func _tour_mouse() -> void:
 	for c: Callable in [_screen.case_card.bind(2), _screen.case_card.bind(1), _screen.form.bind(3),
-			_screen.form.bind(1), _screen.form.bind(2), _screen.find_child.bind("Begin", true, false),
-			_screen.find_child.bind("Back", true, false)]:
+			_screen.form.bind(1), _screen.form.bind(2)]:
 		var p := _center(c.call() as Control)
 		_move(p)
 		await _wait(0.45)
 		_click(p)
 		await _wait(_hold)
-
-
-## Film: nowa teczka maluje się po wejściu, kursor idzie po teczkach, otwiera ją i ogląda druki.
-func _tour_new() -> void:
-	await _wait(1.2)
-	for n: int in [1, 2, 3, 2]:
-		await _glide(_center(_screen.case_card(n)) + Vector2(40, 60))
-		await _wait(0.8)
-	_click(_cursor.position)
-	await _wait(1.6)
-	for n: int in [3, 1]:
-		await _glide(_center(_screen.form(n)) + Vector2(60, -90))
-		await _wait(1.0)
-
-
-func _glide(to: Vector2) -> void:
-	var tw := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
-	tw.tween_method(func(p: Vector2) -> void:
-		_cursor.position = p
-		_move(p), _cursor.position, to, 0.45)
-	await tw.finished
+	_key(KEY_ESCAPE)
+	await _wait(_hold)
 
 
 func _tour_keys() -> void:
 	for k: Key in [KEY_RIGHT, KEY_DOWN, KEY_LEFT, KEY_ENTER, KEY_UP, KEY_LEFT, KEY_ENTER, KEY_LEFT, KEY_RIGHT,
 			KEY_RIGHT, KEY_RIGHT, KEY_LEFT, KEY_ENTER, KEY_ESCAPE, KEY_ESCAPE]:
-		for pressed: bool in [true, false]:
-			var e := InputEventKey.new()
-			e.keycode = k
-			e.physical_keycode = k
-			e.pressed = pressed
-			Input.parse_input_event(e)
+		_key(k)
 		await _wait(_hold)
+
+
+func _key(k: Key) -> void:
+	for pressed: bool in [true, false]:
+		var e := InputEventKey.new()
+		e.keycode = k
+		e.physical_keycode = k
+		e.pressed = pressed
+		Input.parse_input_event(e)
 
 
 func _ints(csv: String) -> Array:

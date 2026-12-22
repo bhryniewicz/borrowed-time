@@ -10,12 +10,10 @@ var rec: RefCounted = null
 
 
 func before_each() -> void:
-	DB.balance.override("years.enabled", true)  # 21.12.2026: Lata wylaczone w danych – test starej mechaniki
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true
 	Meta.reset()
-	DB.balance.override("years.time_rates", [[0, 0.0]])
 
 
 func after_each() -> void:
@@ -32,7 +30,7 @@ func _b(path: String) -> Variant:
 
 func _start() -> void:
 	GameAPI.start_life({"seed": 325})
-	rec = Recorder.new(["helper_upkeep", "years_changed", "years_stream_started", "marked_resolved"])
+	rec = Recorder.new(["helper_upkeep", "marked_resolved"])
 
 
 ## Spowiednik bez pracy (nieprzypisany) – sam pomiar utrzymania.

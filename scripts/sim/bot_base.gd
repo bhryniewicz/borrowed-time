@@ -42,7 +42,7 @@ var _cache_state: Dictionary = {}
 ## scrapyard (BUILD gdy stac), crystals: [id] (kupuj z oferty, gdy stac; w sklepie od 21.12.2026 tylko quartz;
 ## z crystals_for_slots: true tylko gdy zapas < wolne sloty krysztalu na posadzce – Q-090b),
 ## insert: [id] (kolejnosc wkladania do wolnych slotow), keys: [cel] (kolejnosc uzycia Klucza).
-## 21.12.2026: sklep ma 7 towarow (discount, crowd, quartz, floor_slot, bloodletting, hour_vial, credit_hour) – polityki
+## 21.12.2026: sklep ma 6 towarow (discount, crowd, quartz, floor_slot, bloodletting, hour_vial) – polityki
 ## Okupu, Szalu, Laski, Granatu, najmu i Sita usuniete. Oba domyslne profile stawiaja Zlomowisko (tier II/III z bonusu
 ## automatu kosztuja Zlom – D14).
 const DEFAULT_ECONOMY := {
@@ -78,21 +78,12 @@ const DEFAULT_ECONOMY := {
 const REELS_PICK_ORDER := ["alembic", "confessor", "executioner"]
 
 
-## M6: polityka Ocalonych i pomocnikow (helper_step) – `params.helpers` profilu bota strategii (Analityk), a gdy go
-## brak – DEFAULT_HELPERS[bot_name]. Pusta = bot nie decyduje (Ocaleni ida sami: Alembik → Prog po 15 s).
-## Klucze: survivor: [opcja] – kolejnosc dla Ocalonego na karcie/Progu: "alembic", "recruit:<klasa>"
-## (rekrutacja tylko, gdy wolnych Maszyn tej klasy >= recruit_min_machines, domyslnie 1); cauldrons_mult
-## – kup kociol, gdy Dusze >= cena × mult; zawsze: odbior Alembiku, przypisanie wolnych pomocnikow
-## (pierwsza dozwolona Maszyna), Pact of the Flock bez wyboru klasy (gra wybiera wg Maszyny startowej).
-## 21.12.2026: najem pomocnika (hire) wypadl razem z towarami Lady spoza sklepu – pomocnicy z Ocalonych.
+## M6: polityka Alembiku i pomocnikow (helper_step) – `params.helpers` profilu bota strategii (Analityk), a gdy go
+## brak – DEFAULT_HELPERS[bot_name]. Klucze: cauldrons_mult – kup kociol, gdy Dusze >= cena × mult; zawsze: odbior
+## Alembiku, przypisanie wolnych pomocnikow (pierwsza dozwolona Maszyna). Los Ocalonego: params.reels.survivor
+## (od 22.12.2026 Ocaleni tylko z automatu).
 const DEFAULT_HELPERS := {
-	"bloody": {
-		"survivor": ["recruit:executioner", "alembic"],
-	},
-	"soulful": {
-		"survivor": ["alembic", "recruit:confessor"], "recruit_min_machines": 1,
-		"cauldrons_mult": 3,
-	},
+	"soulful": {"cauldrons_mult": 3},
 }
 
 
@@ -122,22 +113,9 @@ const DEFAULT_ENVELOPES := {
 }
 
 
-## M9: polityka Lat (years_step) – `params.years` profilu bota strategii (Analityk), a gdy go brak –
-## DEFAULT_YEARS[bot_name]. ZAWSZE (takze przy pustej polityce) bot domyka nakladke Lat, bo pauzuje gre: wybor Kajdan
-## (pick_shackle – karta z tagiem najwczesniej na liscie prefer_tags, remis – pierwsza; domyslnie DEFAULT_PREFER_TAGS),
-## seal_pick (gdy wymagany albo seal_first: true), continue_scene, continue_end. Klucze: last_chance (true = przycisk
-## przy alarmie, gdy stac), seal_from_stage (Pieczec, gdy najblizszy
-## niezaliczony etap >= n, 1–4), break_tags: [tag] (Zerwanie noszonych Kajdan tych tagow, gdy stac),
-## years_reserve (tyle lat zostaje po wydatku na Pieczec/Zerwanie/reroll).
-## Q-179 (M9): break_ids: [shackle] (Zerwanie po id, przed break_tags), key_year: true
-## (use_key {target: year} – Klucz na +1 rok, gdy zaden cel z economy.keys nie jest dostepny).
-## greedy (chciwy – kamien M9 §7 p. 10): wydaje lata na Pieczecie, nic nie odklada (ROBOCZE; reroll oferty demona
-## wypadl 21.12.2026 razem ze Stolem).
-const DEFAULT_YEARS := {
-	"bloody": {"last_chance": true, "seal_from_stage": 3, "years_reserve": 12},
-	"soulful": {"last_chance": true, "seal_from_stage": 3, "years_reserve": 12},
-	"greedy": {"last_chance": true, "seal_from_stage": 1, "years_reserve": 0, "key_year": true},
-}
+## M9: Kajdany (years_step) – bot ZAWSZE domyka nakladke wyboru, bo pauzuje gre: pick_shackle, karta z tagiem
+## najwczesniej
+## na liscie params.years.prefer_tags (Analityk; domyslnie DEFAULT_PREFER_TAGS), remis – pierwsza.
 ## Kolejnosc tagow przy wyborze Kajdan, gdy polityka nie podaje prefer_tags (ROBOCZE – ogolne bola najmniej).
 const DEFAULT_PREFER_TAGS := ["economy", "time", "automation", "spare", "gamble", "kill"]
 
@@ -367,13 +345,37 @@ func counter_extra_step(eco: Dictionary) -> void:
 	if eco.get("fill_slots", null) is Array and Run.is_alive:
 		_fill_slots(eco["fill_slots"], float(eco.get("fill_reserve_sand_s", 0.0)))
 	# D256 (15.11.2026): czas za waluty – domyslnie WYLACZONE (brak klucza).
-	for pair: Array in [["hour_vial", "blood"], ["credit_hour", ""]]:
-		_time_item(eco, String(pair[0]), String(pair[1]))
+	_time_item(eco, "hour_vial", "blood")
+	_credit_step(eco)
 
 
-## D256: klucze economy `hour_vial` / `credit_hour`: true|n – kup pozycje sklepu (Fiolka Godziny za Krew, Godzina na
-## Kredyt za 0; Knot Duszy wypadl ze sklepu 21.12.2026), gdy legalna, zakupow w zyciu < n, piasek < <item>_below_sand_s
-## (domyslnie bez progu) i waluta >= cena × <item>_mult (domyslnie 2; Kredyt – bez waluty). Jedna sztuka na krok.
+## Godzina na kredyt (22.12.2026): gdy oferta wisi, piasek < economy.credit_below_sand_s (domyslnie prog oferty) i stac
+## na warunek placony waluta – otworz i wez. Kolejnosc: economy.credit_terms (rodzaje; domyslnie Krew, krysztal; Kajdany
+## tylko, gdy wpisane). economy.credit: false = nigdy.
+const CREDIT_TERMS := ["blood", "crystal"]
+
+
+func _credit_step(eco: Dictionary) -> void:
+	if not Run.is_alive or not bool(eco.get("credit", true)):
+		return
+	var cr: Dictionary = state().get("credit", {})
+	if str(cr.get("state", "")) != "offered":
+		return
+	var below := float(eco.get("credit_below_sand_s", DB.balance.get_value("credit.offer.sand_below_s", 0.0)))
+	if float(state().get("sand_s", 0.0)) >= below:
+		return
+	for kind: Variant in eco.get("credit_terms", CREDIT_TERMS):
+		for t: Dictionary in cr["terms"]:
+			if t["kind"] == str(kind) and bool(t["ok"]):
+				for a in legal_of(&"credit_open"):
+					decide(a)
+					decide({"id": "credit_take", "params": {"term": t["id"]}})
+				return
+
+
+## D256: klucz economy `hour_vial`: true|n – kup Fiolke Godziny (za Krew; Knot Duszy wypadl ze sklepu
+## 21.12.2026), gdy legalna, zakupow w zyciu < n, piasek < <item>_below_sand_s
+## (domyslnie bez progu) i waluta >= cena × <item>_mult (domyslnie 2). Jedna sztuka na krok.
 func _time_item(eco: Dictionary, item: String, currency: String) -> void:
 	if not eco.has(item) or not Run.is_alive:
 		return
@@ -581,13 +583,6 @@ func helper_step() -> void:
 				break
 	if pol.is_empty():
 		return
-	var seen := {}
-	for a3 in legal().filter(func(x: Dictionary) -> bool: return String(x["id"]).begins_with("survivor_")):
-		var sid := int(a3["params"]["survivor"])
-		if seen.has(sid):
-			continue
-		seen[sid] = true
-		_decide_survivor(sid, pol)
 	for pair: Array in [["cauldrons_mult", &"alembic_buy_cauldron"]]:
 		if not pol.has(pair[0]):
 			continue
@@ -595,19 +590,6 @@ func helper_step() -> void:
 		if not a5.is_empty() and float(state().get("souls", 0)) >= float((a5["cost"] as Dictionary).get("souls", 0)) \
 				* float(pol[pair[0]]):
 			decide(a5)
-
-
-func _decide_survivor(sid: int, pol: Dictionary) -> void:
-	for opt: Variant in pol.get("survivor", []):
-		var o := String(opt)
-		var id := &"survivor_" + StringName(o.get_slice(":", 0))
-		var cls := o.get_slice(":", 1) if o.contains(":") else ""
-		if cls != "" and _free_machines_for(state(), cls) < int(pol.get("recruit_min_machines", 1)):
-			continue
-		for a in legal_of(id):
-			if int(a["params"]["survivor"]) == sid and (cls == "" or String(a["params"].get("class", "")) == cls):
-				decide(a)
-				return
 
 
 ## Pomocnik o id ze snapshotu (run.helpers.list[]); {} = brak.
@@ -743,26 +725,12 @@ func envelope_step() -> void:
 				return
 
 
-## M9: jeden krok Lat (runner wola go PIERWSZY po advance – nakladka Lat pauzuje gre i blokuje inne akcje):
-## domkniecie nakladek (Kajdany, Scena, koniec gry), potem Klucz na rok (key_year). Pozycje
-## za Lata (Pieczec, Zerwanie, Ostatnia Szansa) wypadly 21.12.2026 – ich klucze polityki sa ignorowane.
+## M9: wybor Kajdan (runner wola go PIERWSZY po advance – nakladka pauzuje gre i blokuje inne akcje).
 func years_step() -> void:
 	var pol := years_policy()
 	for guard in 16:
 		if not Run.is_alive or not _overlay_step(pol):
 			break
-	if not Run.is_alive or pol.is_empty():
-		return
-	# Q-179: Klucz na rok – tylko gdy zaden cel z economy.keys nie jest dostepny (Zaplecze ma pierwszenstwo).
-	if bool(pol.get("key_year", false)):
-		for guard in 8:
-			var keys := legal_of(&"use_key")
-			var pref: Array = economy().get("keys", [])
-			if keys.any(func(k: Dictionary) -> bool: return pref.has(String(k["params"]["target"]))):
-				break
-			var ky := _first(keys.filter(func(k: Dictionary) -> bool: return String(k["params"]["target"]) == "year"))
-			if ky.is_empty() or not bool(decide(ky).get("ok", false)):
-				break
 
 
 ## M10: jeden krok drzewka Maszyny (runner wola po trophy_step) – tylko akcje buy_upgrade (wym. 4).
@@ -920,36 +888,23 @@ func years_policy() -> Dictionary:
 	var p: Variant = get(&"params")
 	if p is Dictionary and (p as Dictionary).get("years", null) is Dictionary:
 		return (p as Dictionary)["years"]
-	return DEFAULT_YEARS.get(String(bot_name), {})
+	return {}
 
 
-## Jeden ruch w nakladce Lat (false = brak nakladki).
+## Jeden wybor Kajdan (false = brak nakladki).
 func _overlay_step(pol: Dictionary) -> bool:
-	var ov := String(GameAPI.overlay())
-	match ov:
-		"shackles":
-			var seals := legal_of(&"seal_pick")
-			if not seals.is_empty() and (legal_of(&"pick_shackle").is_empty() or bool(pol.get("seal_first", false))):
-				decide(seals[0])
-				return true
-			var picks := legal_of(&"pick_shackle")
-			if picks.is_empty():
-				return false
-			var order: Array = pol.get("prefer_tags", DEFAULT_PREFER_TAGS)
-			var best: Dictionary = picks[0]
-			var best_i := order.size()
-			for a in picks:
-				var i := order.find(str((a.get("preview", {}) as Dictionary).get("tag", "")))
-				if i >= 0 and i < best_i:
-					best_i = i
-					best = a
-			decide(best)
-		"demon_scene":
-			_try(_first(legal_of(&"continue_scene")))
-		"game_end":
-			_try(_first(legal_of(&"continue_end")))
-		_:
-			return false
+	var picks := legal_of(&"pick_shackle")
+	if picks.is_empty():
+		return false
+	var order: Array = pol.get("prefer_tags", DEFAULT_PREFER_TAGS)
+	var best: Dictionary = picks[0]
+	var best_i := order.size()
+	for a in picks:
+		var i := order.find(str((a.get("preview", {}) as Dictionary).get("tag", "")))
+		if i >= 0 and i < best_i:
+			best_i = i
+			best = a
+	decide(best)
 	return true
 
 

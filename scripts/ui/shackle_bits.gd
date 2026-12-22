@@ -1,10 +1,10 @@
-# Klocki UI M9 (Lata, Kajdany, Scena Demona, koniec gry): kolory i nazwy tagów, teksty Kajdan z kluczy,
-# ikona Kajdan po id, numer Kręgu rzymski. Nic nie liczy – formatuje to, co podał stan (kontrakt widoku w
-# docs/grafika/ekrany/shackles.md §Dane; widok `run.years_state` – API.md §4.7).
+# Klocki UI Kajdan (wybór po ustalonych falach): kolory i nazwy tagów, teksty Kajdan z kluczy, ikona Kajdan po id,
+# etykieta Niepokoju, popiersie demona w fazie, pisanie dymku. Nic nie liczy – formatuje to, co podał stan
+# (widok `run.years_state`).
 class_name ShackleBits
 extends RefCounted
 
-## tag Kajdan → kolor ramki tagu (Tag na karcie). Kanon: ramka ikony Kajdan `blood`, Ostatnich `alarm`
+## tag Kajdan → kolor ramki tagu (Tag na karcie). Kanon: ramka ikony Kajdan `blood`
 ## (perki/03 §8); kolor tagu = materiał stylu: Wyrok `blood`, Pokuta `bone-shade`, hazard `bone` (BRANCH gamble),
 ## automatyzacja `ash-light` (Maszyny), czas `flesh` (piasek), ekonomia `flesh-dark`.
 const TAG_COLOR := {
@@ -16,21 +16,13 @@ const TAG_COLOR := {
 ## Indeks klucza = numer ikony `icon_unrest_<n>` (0 calm … 6 furious).
 const UNREST_KEYS: Array[String] = ["UI_UNREST_CALM", "UI_UNREST_WATCHFUL", "UI_UNREST_UNEASY", "UI_UNREST_TENSE",
 	"UI_UNREST_ANGRY", "UI_UNREST_WRATHFUL", "UI_UNREST_FURIOUS"]
-const ROMAN: Array[String] = ["", "I", "II", "III", "IV", "V", "VI", "VII"]
-const ICON_SCALE := 2  # ikony 16×16 (Ostatnie 24×24) ×2 w HUD
 const TYPE_S := 0.03  # typewriter demona: +1 znak co 30 ms (juice – ekrany-ui)
-## Stare kadry taśm M9 (px pixel artu; prefiks id → kadr) – v3 (A2) nie ma `_old_size`. Dłuższy prefiks pierwszy.
-const OLD_PX := {
-	"shackle_lock_final_": Vector2i(28, 28), "shackle_lock_": Vector2i(20, 20), "unrest_to_": Vector2i(16, 16),
-	"years_bloody_hour": Vector2i(14, 18), "years_tick": Vector2i(16, 24),
-}
-## Rozmiary v3 na ekranie (px): ikona Kajdan w HUD / Ostatnich, kafel na karcie, oko Niepokoju w nagłówku.
-const HUD_PX := 32
-const HUD_FINAL_PX := 48
+## Rozmiar kafla Kajdan na karcie (px).
 const CARD_PX := 144
-const EYE_PX := 64
-## Przyciemnienie pod nakładkami Lat (v3: przygaszona Piwnica zamiast pasków 45° – ilustracja v3 dopuszcza alfę).
+## Przyciemnienie pod wyborem Kajdan (v3: przygaszona Piwnica zamiast pasków 45° – ilustracja v3 dopuszcza alfę).
 const DIM_A := 0.82  # `void` z alfą
+
+
 static func tag_color(tag: String) -> Color:
 	return TAG_COLOR.get(StringName(tag), Pal.ASH_LIGHT)
 
@@ -59,7 +51,7 @@ static func _unrest_index(stage: int, key: String) -> int:
 	return i if i >= 0 else clampi(stage, 0, UNREST_KEYS.size() - 1)
 
 
-## Klucz etykiety etapu ze stanu Lat: bieżący (`label_key`) albo z listy `stages[]` (`{stage, label_key}`); brak – "".
+## Klucz etykiety etapu ze stanu: bieżący (`label_key`) albo z listy `stages[]` (`{stage, label_key}`); brak – "".
 static func stage_key(view: Dictionary, stage: int) -> String:
 	if int(view.get("stage", -1)) == stage and str(view.get("label_key", "")) != "":
 		return str(view["label_key"])
@@ -67,11 +59,6 @@ static func stage_key(view: Dictionary, stage: int) -> String:
 		if s is Dictionary and int((s as Dictionary).get("stage", -1)) == stage:
 			return str((s as Dictionary).get("label_key", ""))
 	return ""
-
-
-## Etap „gniewny” (Gniew, Furia – dwie ostatnie etykiety): oko i napis mocniejsze. Wg etykiety, nie numeru etapu.
-static func unrest_hot(stage: int, key := "") -> bool:
-	return _unrest_index(stage, key) >= UNREST_KEYS.size() - 2
 
 
 ## Nazwa Kajdan: `name_key` ze stanu (ShackleDef), rezerwa `SHACKLE_<ID>_NAME`, potem id wielkimi literami.
@@ -86,29 +73,21 @@ static func shackle_desc(s: Dictionary) -> String:
 	return CardBits.tr_or(str(s.get("desc_key", "SHACKLE_%s_DESC" % id.to_upper())), "", s.get("desc_args", {}))
 
 
-## Ikona po id z ShackleDef.icon; rezerwa `icon_shackle_<id>` / `icon_final_<id>` (data/assets.json).
+## Ikona po id z ShackleDef.icon; rezerwa `icon_shackle_<id>` (data/assets.json).
 static func icon_id(s: Dictionary) -> StringName:
 	var ic := str(s.get("icon", ""))
 	if ic != "":
 		return StringName(ic)
 	var id := str(s.get("id", ""))
-	return StringName(("icon_final_%s" if bool(s.get("is_final", false)) else "icon_shackle_%s") % id)
+	return StringName("icon_shackle_%s" % id)
 
 
-static func roman(n: int) -> String:
-	return ROMAN[n] if n >= 0 and n < ROMAN.size() else str(n)
-
-
-## Podpowiedź ikony w HUD: nazwa, efekt liczbami, `BREAK · 12 YEARS` albo `CANNOT BE BROKEN` (Ostatnie).
-static func tooltip(s: Dictionary, break_price: int) -> String:
+## Podpowiedź karty: nazwa i efekt liczbami.
+static func tooltip(s: Dictionary) -> String:
 	var lines: Array[String] = [shackle_name(s)]
 	var d := shackle_desc(s)
 	if d != "":
 		lines.append(d)
-	if bool(s.get("is_final", false)):
-		lines.append(TranslationServer.translate("UI_SHACKLE_UNBREAKABLE"))
-	elif break_price > 0:
-		lines.append(TranslationServer.translate("UI_SHACKLE_BREAK_FMT").format({"n": break_price}))
 	return "\n".join(lines)
 
 
@@ -122,82 +101,9 @@ static func dither(rect: Rect2) -> ColorRect:
 	return t
 
 
-## Animacja jednorazowa (taśma Animatora, id z data/assets.json) nad ikoną: TextureRect w kadrze ekranu w `at`
-## rodzica (rodzic bez układu); po ostatniej klatce znika i woła `done`. reduce_motion albo brak taśmy → od razu
-## `done` (stan końcowy) i null. Kadr na ekranie: `box` (px ekranu) albo stary kadr pixel artu (`OLD_PX`) × `scale` –
-## taśmy v3 są 4–12× większe, więc rozmiar nie zależy od rozdzielczości taśmy (lekcja etapu 1).
-static func oneshot(parent: Node, id: StringName, at: Vector2, scale: int, done := Callable(),
-		box := Vector2.ZERO) -> TextureRect:
-	if Settings.reduce_motion or UiAssets.sprite_frames(id) == null:
-		if done.is_valid():
-			done.call()
-		return null
-	var r := TextureRect.new()
-	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	r.position = at
-	r.size = box if box != Vector2.ZERO else Vector2(old_px(id)) * scale
-	var a := UiAnim.new(r)
-	r.add_child(a)
-	parent.add_child(r)
-	if not a.play(id):
-		r.queue_free()
-		if done.is_valid():
-			done.call()
-		return null
-	UiAssets.apply_filter(r, id)
-	a.finished.connect(func() -> void:
-		r.queue_free()
-		if done.is_valid():
-			done.call())
-	return r
-
-
-## Stary kadr taśmy (px pixel artu) – rozmiar na ekranie = stary kadr × skala, niezależnie od taśmy v3.
-static func old_px(id: StringName) -> Vector2i:
-	for k: String in OLD_PX:
-		if String(id).begins_with(k):
-			return OLD_PX[k]
-	return UiAssets.frame_size(id)
-
-
-## Klucz zatrzasku `shackle_lock_<klucz>` z id ikony: `icon_shackle_heavy_sand` → `heavy_sand`,
-## `icon_final_mutiny` → `final_mutiny` (Q-171).
-static func lock_anim(s: Dictionary) -> StringName:
-	return StringName("shackle_lock_" + String(icon_id(s)).trim_prefix("icon_shackle_").trim_prefix("icon_"))
-
-
-## Argumenty kwestii i zasad Kręgu ze stanu (`line_args`, `rule_args`) → tekst liczb przez TextFmt (lista
-## `20 / 45 / 70 / 85`, liczby bez zbędnych zer, przecinek w PL). UI nic nie liczy – tylko formatuje.
-static func fmt_args(args: Dictionary) -> Dictionary:
-	var out := {}
-	for k: Variant in args:
-		var v: Variant = args[k]
-		if v is Array:
-			out[str(k)] = TextFmt.fmt(v, "list")
-		elif v is int or v is float:
-			out[str(k)] = TextFmt.fmt(v, "num")
-		else:
-			out[str(k)] = str(v)
-	return out
-
-
-## Widok Lat ze stanu (`run.years_state`, API.md §4.7); bez życia – pusty.
-static func years_state() -> Dictionary:
+## Widok Kajdan ze stanu (`run.years_state`); bez życia – pusty.
+static func shackle_state() -> Dictionary:
 	return Run.snapshot().get("years_state", {}) if Run.is_alive else {}
-
-
-## Kajdany po id: najpierw z noszonych/ostatnich w widoku Lat (pełny słownik ShackleDef.to_json), inaczej samo id.
-static func find(state: Dictionary, id: String) -> Dictionary:
-	for key: String in ["final_shackles", "shackles"]:
-		for s: Dictionary in state.get(key, []):
-			if str(s.get("id", "")) == id:
-				return s
-	for c: Dictionary in (state.get("offer", {}) as Dictionary).get("cards", []):
-		if str(c.get("id", "")) == id:
-			return c
-	return {"id": id, "is_final": true}
 
 
 ## Faza demona 1–3 (E5, D183): pole `run.demon_phase` ze stanu (mapowanie z etapu Niepokoju robi DemonSystem – UI

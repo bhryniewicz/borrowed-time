@@ -16,8 +16,6 @@ func before_each() -> void:
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true
 	Meta.reset()
-	# Bez lat z czasu – Run.years tylko z Naznaczonych.
-	DB.balance.override("years.time_rates", [[0, 0.0]])
 
 
 func after_each() -> void:
@@ -29,7 +27,7 @@ func after_each() -> void:
 
 func _start() -> void:
 	GameAPI.start_life({"seed": 308})
-	rec = Recorder.new(["streak_changed", "years_changed"])
+	rec = Recorder.new(["streak_changed"])
 
 
 func _build_streak(n: int) -> void:
@@ -48,7 +46,6 @@ func _resolve(def_id: StringName, v: VictimSystem.VictimInst) -> Dictionary:
 
 func test_defaults_in_data() -> void:
 	assert_eq(DB.balance.get_value("streak.break_on_spare", null), false, "kanon: false")
-	assert_eq(float(DB.balance.get_value("streak.marked_years_per_level", -1.0)), 0.0, "domyslnie 0")
 
 
 func test_break_on_spare_off_keeps_streak() -> void:
@@ -155,30 +152,3 @@ func test_break_on_spare_sources_trial_only_penance_keeps_streak() -> void:
 
 func test_break_on_spare_sources_cli_value_parses_array() -> void:
 	assert_eq(Balance.parse_cli_value("[\"penance\"]"), ["penance"], "--override=...=[\"penance\"] -> Array")
-
-
-func test_marked_years_per_level_off() -> void:
-	DB.balance.override("years.enabled", true)  # 21.12.2026: Lata wylaczone w danych – test starej mechaniki
-	_start()
-	_build_streak(LEVEL)
-	var v := Run.victims.make_victim(&"heavy", &"plain")
-	v.marked = true
-	_resolve(VERDICT, v)
-	assert_almost_eq(Run.years, float(DB.balance.get_value("victims.marked_kill_years", 0.0)), 0.0001,
-		"0 -> bez premii za Passe")
-
-
-func test_marked_years_per_level_on() -> void:
-	DB.balance.override("years.enabled", true)  # 21.12.2026: Lata wylaczone w danych – test starej mechaniki
-	var per := 0.25
-	DB.balance.override("streak.marked_years_per_level", per)
-	_start()
-	_build_streak(LEVEL)
-	var v := Run.victims.make_victim(&"heavy", &"plain")
-	v.marked = true
-	var base := float(DB.balance.get_value("victims.marked_kill_years", 0.0))
-	assert_almost_eq(float(v.to_json()["marked_years"]["kill"]), base + LEVEL * per, 0.0001, "podglad = wyplata")
-	_resolve(VERDICT, v)
-	assert_almost_eq(Run.years, base + LEVEL * per, 0.0001, "stopien w chwili zabojstwa (przed +1)")
-	var yc: Array = rec.call(&"of", "years_changed")
-	assert_eq(yc.back()["source"], "marked_kill", "zrodlo bez zmian")

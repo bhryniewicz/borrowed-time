@@ -14,7 +14,6 @@ var fx: EffectSystem
 
 
 func before_each() -> void:
-	DB.balance.override("years.enabled", true)  # 21.12.2026: Lata wylaczone w danych – test starej mechaniki
 	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
@@ -41,9 +40,9 @@ func _wear(id: StringName) -> void:
 	ys._wear(YearsSystem.shackle(id))
 
 
-func test_all_18_defs_valid() -> void:
+func test_all_defs_valid() -> void:
 	var defs := YearsSystem.all_shackles()
-	assert_eq(defs.size(), 18)
+	assert_eq(defs.size(), DB.all(&"shackles").size())
 	assert_eq(defs.filter(func(d: ShackleDef) -> bool: return d.is_final).size(), 6)
 	for d in defs:
 		assert_eq(d._validate().size(), 0, "%s: %s" % [d.id, d._validate()])
@@ -59,7 +58,7 @@ func test_heavy_sand() -> void:
 func test_short_fuse() -> void:
 	_wear(&"short_fuse")
 	assert_almost_eq(fx.stat(&"alarm_threshold_s"), 60.0, 0.0001, "alarm od 60 s")
-	assert_almost_eq(fx.stat(&"last_chance_sand_s"), 30.0, 0.0001, "Ostatnia Szansa 0:30")
+	assert_almost_eq(fx.stat(&"sand_rate_mult"), 1.05, 0.0001, "piasek szybciej")
 
 
 func test_usury() -> void:
@@ -67,15 +66,6 @@ func test_usury() -> void:
 	_wear(&"usury")
 	assert_almost_eq(fx.stat(&"price_mult_all"), 1.25, 0.0001)
 	assert_gt(Run.counter.price(&"quartz"), before, "ceny +25%")
-
-
-func test_year_thief() -> void:
-	_wear(&"year_thief")
-	ys.add_years(10.0, &"test")
-	ys.acc = -1000.0
-	GameAPI.advance(DB.balance.s_to_ticks(120.0))
-	assert_eq(Run.years, 8.0, "−2 lata co 2:00")
-	assert_eq(float(ys.by_source.get("shackle:year_thief", 0.0)), -2.0)
 
 
 ## P-059 A: limit C3 ×0,5 (15 → 7,5 s/min).
@@ -90,13 +80,6 @@ func test_dull_blades() -> void:
 	assert_almost_eq(fx.stat(&"machine_cycle_mult_verdict"), 1.3, 0.0001)
 
 
-## Okup usuniety ze sklepu 21.12.2026 – Kajdany obnizaja juz tylko martwy stat ransom_cap (do decyzji autora).
-func test_cold_choir() -> void:
-	var before := fx.stat(&"ransom_cap")
-	_wear(&"cold_choir")
-	assert_lt(fx.stat(&"ransom_cap"), before)
-
-
 func test_forged_envelopes() -> void:
 	_wear(&"forged_envelopes")
 	assert_eq(int(fx.stat(&"extra_bad_per_envelope")), 1)
@@ -108,13 +91,13 @@ func test_crooked_die() -> void:
 		0.0001, "lup z Prob × crooked_die (P-059 A: 0,6)")
 
 
-## P-059 A / Q-184: lata z czasu ×0,75.
-func test_rusted_gears() -> void:
+## 22.12.2026: przerobione – pomocnicy wolniej (Rusted Gears), Pokuta dluzej (Cold Choir).
+func test_reworked_shackles() -> void:
+	var penance := fx.stat(&"machine_cycle_mult_penance")
 	_wear(&"rusted_gears")
-	assert_almost_eq(fx.stat(&"years_time_mult"), 0.75, 0.0001)
-	var y0 := Run.years
-	GameAPI.advance(DB.balance.s_to_ticks(240.0))
-	assert_almost_eq(Run.years - y0, 3.0, 1.0, "4:00 × 1/min × 0,75 = 3 lata (całe)")
+	_wear(&"cold_choir")
+	assert_almost_eq(fx.stat(&"helper_machine_speed_mult"), 0.75, 0.0001)
+	assert_almost_eq(fx.stat(&"machine_cycle_mult_penance"), penance * 1.3, 0.0001)
 
 
 ## P-059 A: utrzymanie Kata ×2, Spowiednik bez zmian.
@@ -213,35 +196,6 @@ func test_helpers_disabled_flag_still_works() -> void:
 func test_dry_well() -> void:
 	_wear(&"dry_well")
 	assert_eq(Run.victims.marked_chance(), 0.0, "Naznaczeni nie wypadaja")
-
-
-func test_final_not_breakable_not_sealable() -> void:
-	_wear(&"cracked_hourglass")
-	assert_eq(ys.can_break(&"cracked_hourglass")["why"], YearsSystem.WHY_IS_FINAL)
-	assert_false(ys.break_shackle(&"cracked_hourglass", &"test"))
-	assert_almost_eq(fx.stat(&"sand_rate_mult"), 1.5, 0.0001, "zostaje")
-	# Pieczec nie dziala na Ostatnie: po zaliczeniu wszystkich etapow nie ma czego pieczetowac.
-	for i in ys.stages_done.size():
-		ys.stages_done[i] = true
-	assert_eq(ys.can_seal()["why"], YearsSystem.WHY_NO_STAGE)
-	assert_false(ys.pick_finals(1).has(&"cracked_hourglass"), "noszone Ostatnie nie wypadaja drugi raz")
-
-
-func test_break_removes_source() -> void:
-	rec = Recorder.new(["shackle_broken"])
-	_wear(&"heavy_sand")
-	assert_almost_eq(fx.stat(&"sand_rate_mult"), float(DB.balance.get_value("shackles.heavy_sand.value", 0.0)), 0.0001)
-	assert_true(ys.break_shackle(&"heavy_sand", &"counter:break_shackle"))
-	assert_almost_eq(fx.stat(&"sand_rate_mult"), 1.0, 0.0001)
-	assert_false(ys.shackles.has(&"heavy_sand"))
-	assert_eq(rec.count("shackle_broken"), 1)
-
-
-func test_break_removes_periodic() -> void:
-	_wear(&"year_thief")
-	assert_eq(fx.periodics.size(), 1)
-	ys.break_shackle(&"year_thief", &"test")
-	assert_eq(fx.periodics.size(), 0, "remove_source zdejmuje periodic")
 
 
 func test_once_per_life_hook() -> void:

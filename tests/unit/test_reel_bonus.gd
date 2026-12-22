@@ -62,46 +62,35 @@ func _amount(id: String) -> float:
 	return float(ReelSystem.bonus_symbol_def(id)["amount"])
 
 
-func test_default_trigger_is_huge_win_not_skull_line() -> void:
-	assert_eq(ReelSystem.bonus_trigger_tier(), ReelSystem.TIER_HUGE)
-	assert_eq(ReelSystem.bonus_trigger_sym(), "", "linia czaszek domyslnie wylaczona")
-	# sama linia czaszek (tier 1) nie wlacza bonusu, ale placi swoje
+func test_only_skull_line_triggers() -> void:
+	assert_eq(ReelSystem.bonus_trigger_sym(), "skull")
 	var skulls := ["skull", "skull", "skull", "key", "blood", "crown", "soul", "key", "blood"]
 	var wins := ReelSystem.wins_for(skulls)
-	assert_eq(ReelSystem.tier_of(wins), ReelSystem.TIER_SMALL)
-	assert_false(ReelSystem.bonus_triggered_by(wins))
-	assert_eq(int(ReelSystem.total_of(wins)["blood"]), int(ReelSystem.symbol_def("skull")["amount"]))
-	# 3 linie (wiersz 0, przekatne przez srodek) = tier 3 -> bonus
-	var huge := ["blood", "blood", "blood", "key", "blood", "soul", "blood", "key", "blood"]
-	var hw := ReelSystem.wins_for(huge)
-	assert_eq(ReelSystem.tier_of(hw), ReelSystem.TIER_HUGE)
-	assert_true(ReelSystem.bonus_triggered_by(hw))
-	assert_true(ReelSystem.bonus_triggered_by(hw, ReelSystem.TIER_HUGE))
-	assert_false(ReelSystem.bonus_triggered_by(hw, ReelSystem.TIER_BIG), "jawny tier ma pierwszenstwo")
-	# 2 linie naraz (prog reels.tier_huge_lines) = tier 3 -> bonus
-	var two := ["blood", "blood", "blood", "soul", "soul", "soul", "key", "crown", "key"]
-	var tw := ReelSystem.wins_for(two)
-	assert_eq(tw.size(), 2)
-	assert_eq(ReelSystem.tier_of(tw), ReelSystem.TIER_HUGE)
-	assert_true(ReelSystem.bonus_triggered_by(tw))
-	# tier 2 (korona) nie wystarcza
-	var crowns := ["crown", "crown", "crown", "key", "skull", "skull", "soul", "key", "blood"]
-	assert_false(ReelSystem.bonus_triggered_by(ReelSystem.wins_for(crowns)))
+	assert_true(ReelSystem.bonus_triggered_by(wins))
+	assert_eq(int(ReelSystem.total_of(wins)["blood"]), int(ReelSystem.symbol_def("skull")["amount"]), "linia tez placi")
+	# wielka wygrana (2 linie, 3 linie) bez czaszek nie wlacza bonusu
+	for g: Array in [["blood", "blood", "blood", "key", "blood", "soul", "blood", "key", "blood"],
+			["blood", "blood", "blood", "soul", "soul", "soul", "key", "crown", "key"]]:
+		var w := ReelSystem.wins_for(g)
+		assert_eq(ReelSystem.tier_of(w), ReelSystem.TIER_HUGE)
+		assert_false(ReelSystem.bonus_triggered_by(w))
 	DB.balance.override("reels.bonus.spins", 0)
-	assert_false(ReelSystem.bonus_triggered_by(hw), "spins 0 = bonus wylaczony")
+	assert_false(ReelSystem.bonus_triggered_by(wins), "spins 0 = bonus wylaczony")
 
 
-func test_sym_line_trigger_option() -> void:
-	DB.balance.override("reels.bonus.triggers.sym_line", "skull")
-	DB.balance.override("reels.bonus.triggers.tier_min", 0)
-	var skulls := ["skull", "skull", "skull", "key", "blood", "crown", "soul", "key", "blood"]
-	assert_true(ReelSystem.bonus_triggered_by(ReelSystem.wins_for(skulls)))
-	var huge := ["blood", "blood", "blood", "key", "blood", "soul", "blood", "key", "blood"]
-	assert_false(ReelSystem.bonus_triggered_by(ReelSystem.wins_for(huge)), "tier_min 0 = poziom wylaczony")
-	# oba wyzwalacze naraz
-	DB.balance.override("reels.bonus.triggers.tier_min", ReelSystem.TIER_HUGE)
-	assert_true(ReelSystem.bonus_triggered_by(ReelSystem.wins_for(skulls)))
-	assert_true(ReelSystem.bonus_triggered_by(ReelSystem.wins_for(huge)))
+## Czestosc bonusu = sama linia czaszek; Pieczec (wild) jej nie podbija (cel ok. 4–5%, dokladnie mierzy Analityk).
+func test_bonus_rate_near_target() -> void:
+	Rng.set_seed(101)
+	var n := 20000
+	var hit := 0
+	var ids := ReelSystem.symbol_ids()
+	var ws := ReelSystem.symbol_weights()
+	for _i in n:
+		var g: Array = []
+		for _c in 9:
+			g.append(Rng.pick_weighted(ReelSystem.STREAM, ids, ws))
+		hit += int(ReelSystem.bonus_triggered_by(ReelSystem.wins_for(g)))
+	assert_between(hit / float(n), 0.035, 0.055)
 
 
 func test_normal_spin_switches_to_bonus_mode() -> void:
@@ -111,7 +100,7 @@ func test_normal_spin_switches_to_bonus_mode() -> void:
 	assert_eq(r["mode"], "normal")
 	assert_eq(r["bonus_spins"], ReelSystem.bonus_spins_cfg())
 	assert_true(bool(_events[-1]["bonus_triggered"]))
-	assert_gte(int(r["tier"]), ReelSystem.bonus_trigger_tier(), "bonus z wielkiej wygranej")
+	assert_eq(r["trigger_sym"], "skull")
 	var snap: Dictionary = Run.snapshot()["reels"]
 	assert_eq(snap["mode"], "bonus")
 	assert_eq(snap["bonus_spins_left"], ReelSystem.bonus_spins_cfg())

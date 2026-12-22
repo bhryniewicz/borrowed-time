@@ -28,7 +28,6 @@ tags = Array[StringName]([&"series"])
 series_size = 2
 trial_base_survive = 40
 trophy_chance = 40
-survivor_chance = 40
 loot_mult = 1.5
 special_rule = &"jar_backfire"
 art_id = &"machine_blood_jar"

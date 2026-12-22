@@ -6,8 +6,8 @@
 # taśma wygląda 1:1 jak rama), między płytkami fuga. Ruch: ReelMotion (cofnięcie, rozpęd, pełna prędkość, hamowanie,
 # uderzenie o zapadkę z przeskokiem), rozmycie ruchu (kopie taśmy uśrednione w czasie „migawki”), krzywizna bębna
 # (schodkowe przyciemnienie góry i dołu), błysk kolumny przy zatrzymaniu. Spoczynek: pętle `idle_<sym>` animatora
-# (każde pole w innym miejscu pętli), dopóki SpriteFrames się nie wczyta – statyczne `reel_sym_<sym>`; wild (bez
-# taśmy) – oko z rzadkim mrugnięciem (ReelWildFx), akcent źrenicy na wygranej linii w ReelWinFx.
+# (każde pole w innym miejscu pętli), dopóki SpriteFrames się nie wczyta – statyczne `reel_sym_<sym>`.
+# Pieczęć (wild) na wygranej linii pokazuje zastępowany symbol (ReelWildFx w ReelWinFx).
 #
 # Pokaz wygranej (ReelPlay – oś czasu z payloadu): po kolei dla każdego wpisu `wins` taśmy `win_<sym>` (tier ≥ 2:
 # `win_<sym>_big`) na polach z `cells` (statyczny symbol schowany), `_over` nad wszystkimi polami, pozostałe pola
@@ -624,9 +624,6 @@ func _draw_rest_cell(tape: Control, i: int) -> void:
 		var ph := (_t - float(mo[1]["t0"])) / FALLBACK_PULSE_S
 		scale += 0.15 * roundf(maxf(0.0, sin(TAU * ph)) * 5.0) / 5.0
 	var idle := _idle_frame(id, i) if mode == &"none" else null
-	if idle == null and mode == &"none" and ReelWildFx.is_wild(id):  # wild: oko z rzadkim mrugnięciem (bez taśmy idle)
-		ReelWildFx.draw_idle(tape, mid, _idle_t, i)
-		return
 	if idle != null:
 		var anchor := _anchor_of(StringName("reel_idle_%s" % id))
 		tape.draw_texture(idle, (mid - anchor).round())
@@ -764,9 +761,9 @@ func _draw_anticipation() -> void:
 			_frame(int(l[q]), Pal.BONE_SHADE if on else Pal.FLESH_DARK, false)
 
 
-## Dwa symbole „zgodne” dla ramki oczekiwania (wild pasuje do każdego) – tylko wygląd, wynik linii liczy system.
+## Dwa symbole „zgodne” dla ramki oczekiwania (Pieczęć nie zastępuje czaszki) – tylko wygląd, wynik linii liczy system.
 static func _same(a: String, b: String) -> bool:
-	return a == b or ReelWildFx.is_wild(a) or ReelWildFx.is_wild(b)
+	return ReelWildFx.fits(a, b)
 
 
 ## Taśmy pokazu: `win_<sym>[_big]` na polach trwającego pokazu.

@@ -3,11 +3,12 @@
 # Kolejnosc ticku: Hourglass -> Years -> Chute -> Machine -> Resolve -> Survivor -> Helper -> Backroom
 #   -> Counter -> Envelope -> Schematic -> Demon -> Tutorial -> Life (docs/mechaniki/ARCHITEKTURA.md §Tick).
 #   M2: Hourglass (osobno, pierwszy) -> effects -> chute -> machines (-> resolve) -> survivors -> streak
-#   M6: survivors (karty, Alembik) -> helpers (pomocnicy) przed streak.
-#   M7: years_sys (strumienie lat) zaraz po effects (Hourglass -> Years -> Chute); trophies (bez timerow) po helpers.
+#   M6: survivors (Alembik) -> helpers (pomocnicy) przed streak.
+#   M7: years_sys (Kajdany) zaraz po effects; trophies (bez timerow) po helpers.
 #   -> trough (P-100 A: Koryto, wylaczone domyslnie) -> backroom (M4: produkcja Zlomowiska)
 #   -> counter (M4: odnowienie oferty) -> envelopes (M8: Drobny Druk)
-#   -> schematics -> demon -> tutorial -> life. HandSystem (M8) i UpgradeTreeSystem (M10) nie tickuja (Run.hand,
+#   -> credit (22.12.2026: oferta pozyczki) -> schematics -> demon -> tutorial -> life. HandSystem (M8) i
+#   UpgradeTreeSystem (M10) nie tickuja (Run.hand,
 #   Run.upgrades).
 #   victims/floor/resolve/profile nie tickuja (wolane przez chute/machines).
 #   Pauza (Hourglass.is_paused()) zatrzymuje systemy z runs_in_pause() == false; Demon i Tutorial tickuja dalej
@@ -55,10 +56,6 @@ var souls_total_earned: int = 0
 var blood_sand_acc: int = 0
 ## Trofea z zabojstw w tym zyciu (M2 licznik; M7: taca i Haki – Run.trophies).
 var trophies_pending: int = 0
-## M7: Lata; M9: Prog, Kajdany, Scena (YearsSystem). years_peak – najwyzszy stan w zyciu (progi i Scena od peak).
-## Darmowe Koperty z Talii (M7/M8).
-var years: float = 0.0
-var years_peak: float = 0.0
 var free_envelopes: int = 0
 ## Otwarte ekrany decyzji (stos id, np. [&"build"]) – akcje open_build / close_screen. Pauza: Hourglass.
 var screens: Array[StringName] = []
@@ -81,9 +78,11 @@ var machines: MachineSystem = null
 ## M4: Zaplecze (pomieszczenia, klucze, Kaplica) i Lada Demona.
 var backroom: BackroomSystem = null
 var counter: CounterSystem = null
+## 22.12.2026: Godzina na kredyt (jedna oferta na zycie).
+var credit: CreditSystem = null
 ## M5: Stol kreslarski (schematy, cele, oferta demona).
 var schematics: SchematicSystem = null
-## M7: Lata (licznik, strumienie Naznaczonych) i Trofea (taca, Haki, Piec).
+## M7: Trofea (taca, Haki, Piec).
 var years_sys: YearsSystem = null
 var trophies: TrophySystem = null
 ## M8: Koperty i Karty Losu, Reka.
@@ -118,8 +117,6 @@ func start(opts: Dictionary = {}) -> void:
 	blood_sand_acc = 0
 	souls_total_earned = 0
 	trophies_pending = 0
-	years = 0.0
-	years_peak = 0.0
 	free_envelopes = 0
 	screens = []
 	run_seed = int(opts.get("seed", 0))
@@ -145,20 +142,20 @@ func start(opts: Dictionary = {}) -> void:
 	helpers = HelperSystem.new(effects)
 	years_sys = YearsSystem.new()
 	trophies = TrophySystem.new(effects)
-	resolve = ResolveSystem.new(effects, streak, profile, survivors)
+	resolve = ResolveSystem.new(effects, streak, profile)
 	resolve.helpers = helpers
 	resolve.trophies = trophies
-	resolve.years = years_sys
 	resolve.trough = trough
 	machines = MachineSystem.new(floor_sys, effects, resolve)
 	backroom = BackroomSystem.new(effects, floor_sys)
 	counter = CounterSystem.new(effects)
+	credit = CreditSystem.new()
 	schematics = SchematicSystem.new()
 	envelopes = EnvelopeSystem.new(effects, demon)
 	hand = HandSystem.new(effects)
 	upgrades = UpgradeTreeSystem.new(effects)
 	systems = [effects, years_sys, chute, machines, survivors, helpers, trophies, streak, trough, backroom, counter,
-		envelopes, schematics, demon, tutorial, life]
+		envelopes, credit, schematics, demon, tutorial, life]
 	is_alive = true
 
 
@@ -217,12 +214,10 @@ func _blood_to_sand(amount: int) -> void:
 		Hourglass.add_kill_sand(s, SOURCE_BLOOD_TO_SAND)
 
 
-## Wydatek (sprawdz stan wczesniej). false = za malo (nic nie pobrane). M9: years – YearsSystem.spend_years.
+## Wydatek (sprawdz stan wczesniej). false = za malo (nic nie pobrane).
 func spend(currency: StringName, amount: int, source: StringName) -> bool:
 	if amount <= 0:
 		return true
-	if currency == &"years":
-		return years_sys != null and years_sys.spend_years(float(amount), source)
 	if currency_value(currency) < amount:
 		return false
 	match currency:
@@ -267,14 +262,15 @@ func take_crystal_for_machine(id: StringName) -> Dictionary:
 	return {"ok": false, "machines_only": false}
 
 
-## M5: zdejmuje 1 krysztal z zapasu ogolnego (nie machines_only) – zaplata za schemat (S4). false = brak.
-func take_crystal_general(id: StringName) -> bool:
+## M5: zdejmuje 1 krysztal z zapasu ogolnego (nie machines_only) – zaplata (S4; target: schematic, credit).
+## false = brak.
+func take_crystal_general(id: StringName, target: StringName = &"schematic") -> bool:
 	if int(crystals.get(id, 0)) <= 0:
 		return false
 	crystals[id] = int(crystals[id]) - 1
 	if int(crystals[id]) <= 0:
 		crystals.erase(id)
-	EventBus.emit(&"crystal_spent", {"crystal": String(id), "target": "schematic", "stock": crystal_count(id)})
+	EventBus.emit(&"crystal_spent", {"crystal": String(id), "target": String(target), "stock": crystal_count(id)})
 	return true
 
 
@@ -294,8 +290,6 @@ func currency_value(currency: StringName) -> int:
 			return souls
 		&"scrap":
 			return scrap
-		&"years":
-			return years_sys.whole_years() if years_sys != null else 0
 	return 0
 
 
@@ -398,11 +392,8 @@ func snapshot() -> Dictionary:
 		"chips": effects.active_chips() if effects != null else [],
 		"backroom": backroom.to_json() if backroom != null else {},
 		"counter": counter.to_json() if counter != null else {},
+		"credit": credit.to_json() if credit != null else {},
 		"schematics": schematics.to_json() if schematics != null else {},
-		"years": years,
-		"years_peak": years_peak,
-		"years_streams": years_sys.streams_json() if years_sys != null else [],
-		"years_pending": years_sys.pending_streams() if years_sys != null else 0.0,
 		"years_state": years_sys.to_json() if years_sys != null else {},
 		"free_envelopes": free_envelopes,
 		"trophies": trophies.to_json() if trophies != null else {},

@@ -1,17 +1,16 @@
-# Sonda ekranu podsumowania życia (Grafik, 21.12.2026 – papirus): LifeSummaryScreen stawiany wprost z danymi
+# Sonda ekranu podsumowania życia (Grafik, 22.12.2026 – druk raportu): LifeSummaryScreen stawiany wprost z danymi
 # przykładowymi (jak payload `life_settled`), bez rozgrywki. Bez zapisu Meta i ustawień.
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/life_summary_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 40 -- \
-#   [--locale=pl] [--motion=reduced] [--rows=N] [--reason=sand_out|game_won|body_gone|abandoned] \
-#   [--won=1] [--done=1] [--quit=<s>]
-#   --rows – ile wierszy źródeł (1..6, domyślnie 6); --won=1 – po wygranej (pieczątka)
-#   --done=1 – od razu gotowy ekran; --quit – wyjście po s sekundach
+#   [--locale=pl] [--motion=reduced] [--rows=N] [--won=1] [--best=1] [--next-style=1|2|3] [--done=1] [--quit=<s>]
+#   --rows – ile wierszy premii (1..5, domyślnie 5); --won=1 – po wygranej (pieczątka); --best=1 – rekord czasu
+#   --next-style – wariant przycisku „dalej”; --done=1 – od razu gotowy ekran; --quit – wyjście po s sekundach
+#   --buttons=1 – zamiast ekranu plansza 3 wariantów przycisku × 3 stany
 extends Node
 
 const SCREEN := preload("res://scenes/screens/life_summary/life_summary.tscn")
 const ROWS := [
 	{"id": "minutes", "label_key": "SCARS_MINUTES_FMT", "args": {"m": 14, "k": 1.0}, "scars": 14},
-	{"id": "years", "label_key": "SCARS_YEARS_FMT", "args": {"y": 37, "k": 0.5}, "scars": 18},
 	{"id": "first_survivor", "label_key": "SCARS_BONUS_FIRST_SURVIVOR", "args": {}, "scars": 2},
 	{"id": "no_wrong_currency", "label_key": "SCARS_BONUS_NO_WRONG_CURRENCY", "args": {}, "scars": 2},
 	{"id": "three_machines", "label_key": "SCARS_BONUS_THREE_MACHINES", "args": {}, "scars": 3},
@@ -21,7 +20,7 @@ const ROWS := [
 
 func _ready() -> void:
 	var n := ROWS.size()
-	var reason := "sand_out"
+	var best := false
 	var done := false
 	var won := false
 	var quit_s := 0.0
@@ -33,31 +32,50 @@ func _ready() -> void:
 			Settings.reduce_motion = true
 		elif a.begins_with("--rows="):
 			n = clampi(int(v), 1, ROWS.size())
-		elif a.begins_with("--reason="):
-			reason = v
 		elif a == "--won=1":
 			won = true
-			reason = "game_won"
+		elif a == "--best=1":
+			best = true
+		elif a.begins_with("--next-style="):
+			NextButton.style = int(v)
+		elif a == "--buttons=1":
+			_buttons_sheet.call_deferred()
+			return
 		elif a == "--done=1":
 			done = true
 		elif a.begins_with("--quit="):
 			quit_s = float(v)
 	Settings.persist = false
 	Save.enabled = false
-	Meta.lives_played = 12
 	var rows := ROWS.slice(0, n)
 	var total := 0
 	for r: Dictionary in rows:
 		total += int(r["scars"])
-	var before := 34
-	Meta.scars = before + total
 	var s := SCREEN.instantiate() as LifeSummaryScreen
-	s.setup({"life": 12, "reason": reason, "won": won, "new_best": true, "time_s": 872.0, "demon_key": "DEMON_DEATH_4",
-		"scar_rows": rows, "scars_total": total, "scars_before": before, "scars_after": before + total,
-		"kills": 128, "spared": 46, "survivors": 7, "machines_built": 5})
+	s.setup({"reason": "level_closed" if won else "sand_out", "won": won, "new_best_time": best, "circle": 1,
+		"level": 1, "time_s": 872.0, "scar_rows": rows, "scars_total": total, "kills": 128, "spared": 46,
+		"survivors": 7, "machines_built": 5})
 	add_child(s)
 	if done:
 		s.call(&"_finish_all")
 	if quit_s > 0.0:
 		await get_tree().create_timer(quit_s).timeout
 		get_tree().quit()
+
+
+## Plansza próbek: wiersz = wariant, kolumna = stan.
+func _buttons_sheet() -> void:
+	var bg := ColorRect.new()
+	bg.color = Pal.VOID_2
+	bg.size = Vector2(1920, 1080)
+	add_child(bg)
+	var states := {&"": "SPOCZYNEK", &"hover": "NAJECHANIE", &"pressed": "WCIŚNIĘCIE"}
+	for i in states.size():
+		var l := UiBits.label(states.values()[i], &"LabelLabel", Pal.FLESH)
+		l.position = Vector2(20 + i * 440, 16)
+		bg.add_child(l)
+		for v in 3:
+			var b := NextButton.create(v + 1)
+			b.preview_state = states.keys()[i]
+			b.position = Vector2(20 + i * 440, 50 + v * 140)
+			bg.add_child(b)

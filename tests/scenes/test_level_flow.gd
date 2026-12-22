@@ -3,6 +3,7 @@
 extends GutTest
 
 const MAIN := preload("res://scenes/main/main.tscn")
+const SAMPLE := preload("res://tests/fixtures/levels_sample.gd")
 
 var _main: Node
 
@@ -56,15 +57,81 @@ func test_full_path_starts_chosen_level() -> void:
 	assert_eq(_router().current(), &"level_select")
 	var s := _top() as LevelSelectScreen
 	assert_eq(s._cases.size(), 9)
+	assert_null(s.find_child("Back", true, false), "bez przycisków")
+	assert_eq(LevelEnterFlow.levels()["circles"][0]["seen"], false)
 	s._open_circle(1, false)
-	s._confirm()
-	s._confirm()  # drugi Enter
+	assert_true(LevelEnterFlow.levels()["circles"][0]["seen"], "malowanie druków zapisuje circle_seen")
+	s.form(2).activate()  # zablokowany
+	assert_false(s._sent)
+	_click(s.form(1), true)
+	assert_false(s._sent, "drugi klik podwójnego kliknięcia teczki nie startuje")
+	_click(s.form(1))
+	_click(s.form(1))
 	assert_false(Run.is_alive, "życie dopiero po pieczątce")
 	await wait_until(func() -> bool: return Run.is_alive, 5.0)
 	assert_true(Run.is_alive)
 	assert_eq([Run.circle, _router().current()], [1, &"cellar"])
 	await wait_seconds(1.0)
 	assert_null(get_tree().root.get_node_or_null("LevelEnterStamp"))
+
+
+func _click(c: Control, double := false) -> void:
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.pressed = true
+	e.double_click = double
+	c._gui_input(e)
+
+
+func test_order_opens_pact_choice_from_circle_with_one_pact_rule() -> void:
+	_do("next_life")
+	(_top() as CharacterSelectScreen)._begin()
+	Meta.circle_unlocked = 9
+	for id: Variant in DB.balance.get_value("scar_tree.pact_order", []):
+		Meta.perks_owned.append(StringName(str(id)))
+	assert_true(ScarTreeSystem.pact_choice_needed(5))
+	var s := _top() as LevelSelectScreen
+	s._data = LevelEnterFlow.levels()
+	s._open_circle(5, false)
+	s.form(1).activate()
+	await wait_until(func() -> bool: return _router().current() == &"pact_choice", 5.0)
+	assert_eq(_router().current(), &"pact_choice")
+	assert_false(Run.is_alive)
+
+
+func test_orders_keys_record_and_painting() -> void:
+	var s := (load("res://scenes/screens/level_select/level_select.tscn") as PackedScene).instantiate() \
+		as LevelSelectScreen
+	s.setup({"levels": SAMPLE.make(1, [1], null, true)})
+	add_child_autofree(s)
+	watch_signals(s)
+	_act(s, &"ui_accept")
+	assert_eq([s.circle, s.level], [2, 2], "z klawiatury wskazany pierwszy niezamknięty")
+	assert_not_null(s.form(1).find_child("Stamp", true, false))
+	assert_null(s.form(2).find_child("Stamp", true, false))
+	var texts := s.form(1).find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+	assert_has(texts, "14:32")
+	assert_has(texts, tr("UI_LEVEL_ORDER_FMT").format({"circle": 2, "level": 1}))
+	await wait_process_frames(2)
+	assert_not_null(s.form(1).find_child("Paint", true, false), "nowy Krąg maluje się")
+	_act(s, &"ui_right")
+	assert_true(s.form(3)._tip.visible, "zablokowany pokazuje warunek")
+	_act(s, &"ui_accept")
+	assert_signal_not_emitted(s, "chosen")
+	_act(s, &"ui_cancel")
+	_act(s, &"ui_accept")
+	await wait_process_frames(2)
+	assert_null(s.form(1).find_child("Paint", true, false), "drugi raz bez malowania")
+	_act(s, &"ui_accept")
+	_act(s, &"ui_accept")
+	assert_signal_emit_count(s, "chosen", 1)
+
+
+func _act(s: LevelSelectScreen, action: StringName) -> void:
+	var e := InputEventAction.new()
+	e.action = action
+	e.pressed = true
+	s._input(e)
 
 
 func test_back_from_folders_and_from_characters() -> void:

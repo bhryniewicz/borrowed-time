@@ -35,14 +35,13 @@ func test_10000_offers() -> void:
 		var t0 := String(YearsSystem.shackle(cards[0]).tag)
 		var t1 := String(YearsSystem.shackle(cards[1]).tag)
 		var t2 := String(YearsSystem.shackle(cards[2]).tag)
-		if t0 != "kill" or not (t1 in ["kill", "time", "economy"]) or not (t2 in ["time", "economy"]):
+		if t0 != "kill" or t1 != "spare" or not (t2 in ["time", "economy"]):
 			bad += 1
 		for t: String in [t0, t1, t2]:
 			tag_n[t] = int(tag_n.get(t, 0)) + 1
-	assert_eq(bad, 0, "kazda oferta: kill, zastepcza za spare (cold_choir martwe), ogolna – rozne")
+	assert_eq(bad, 0, "kazda oferta: kill, spare (cold_choir), ogolna – rozne")
 	assert_false(tag_n.has("automation"), "automation 0% nigdy")
 	assert_false(tag_n.has("gamble"), "trzeci styl nie wypada (2 karty stylu)")
-	# Ogolna po martwych (rusted_gears, year_thief – Lata): zostaje jedna i druga strona puli.
 	assert_gt(int(tag_n.get("time", 0)), 0)
 	assert_gt(int(tag_n.get("economy", 0)), 0)
 

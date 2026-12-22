@@ -30,6 +30,7 @@ func _bot() -> BotBase:
 
 
 func _rich_life() -> void:
+	DB.balance.override("counter.shelf_size", 99)  # cala pula na polce
 	GameAPI.start_life({"seed": 7})
 	Hourglass.add_sand(DB.balance.s_to_ticks(RICH_SAND_S), &"debug")
 	Run.blood = RICH_BLOOD

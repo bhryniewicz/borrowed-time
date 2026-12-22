@@ -37,7 +37,6 @@ func _ready() -> void:
 
 func _setup_meta() -> void:
 	Meta.scars = 34
-	Meta.best_years = 23
 	Meta.best_life_s = 372
 	match _state:
 		"unlock":

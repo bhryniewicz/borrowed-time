@@ -137,8 +137,7 @@ func hand_over() -> Array:
 
 
 ## v3 (autor 09.11.2026): faza demona (wyglad 1–3) wg etapu Niepokoju – demon.phase_by_stage[etap 0–6]
-## (feedback 14.11.2026: 0–2 → 1, 3–4 → 2, 5–6 → 3);
-## Prog osiagniety (Scena nalezna/trwa/za nami albo wygrana) -> demon.phase_threshold. Tylko odczyt dla UI.
+## (feedback 14.11.2026: 0–2 → 1, 3–4 → 2, 5–6 → 3). Tylko odczyt dla UI.
 func phase() -> int:
 	var ys := Run.years_sys
 	var stage := ys.unrest_stage if ys != null else 0
@@ -146,8 +145,6 @@ func phase() -> int:
 	var out := 1
 	if not table.is_empty():
 		out = int(table[clampi(stage, 0, table.size() - 1)])
-	if ys != null and (ys.scene_state > 0 or ys.won):
-		out = maxi(out, int(DB.balance.get_value("demon.phase_threshold", out)))
 	return out
 
 

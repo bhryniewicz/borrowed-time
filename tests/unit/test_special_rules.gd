@@ -149,20 +149,6 @@ func test_cage_slow_10s_refresh() -> void:
 	assert_almost_eq(Run.effects.stat(&"sand_rate_mult"), base, 0.0001, "po 10 s wraca")
 
 
-func test_breath_chamber_survivor_pts() -> void:
-	var m := Run.machines.build(&"breath_chamber", true)
-	rec = Recorder.new(["survivor_appeared", "victim_spared"])
-	DB.balance.override("resolve.breath_survivor_pts", 0)
-	_run(m, 3)
-	assert_eq(rec.call(&"count", "victim_spared"), 3)
-	assert_eq(rec.call(&"count", "survivor_appeared"), 0, "0 pkt – brak Ocalonych")
-	DB.balance.override("resolve.breath_survivor_pts", 90)
-	for i in 5:
-		GameAPI.advance(DB.balance.s_to_ticks(2.0))
-		_run(m, 3)
-	assert_gt(rec.call(&"count", "survivor_appeared"), 5, "regula czyta resolve.breath_survivor_pts")
-
-
 ## Z09 (D218): Zelazna Panna i Krzeslo Igiel – stala premia +7% do sumy premii (srednia dawnego SIN MATCH), dla
 ## kazdej ofiary; bez pola sin_match.
 func test_iron_maiden_flat_bonus() -> void:

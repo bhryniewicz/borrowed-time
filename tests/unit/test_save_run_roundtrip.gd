@@ -279,16 +279,3 @@ func test_autosave_after_interval() -> void:
 	await get_tree().process_frame
 	assert_true(Save.has_run(), "autosave po 1 s gry")
 	assert_eq(int(Save.read_run()["life"]), Run.life_index)
-
-
-## Q-273 (Z16): naglowek zapisu ma Lata – run_info().years (druga linia CONTINUE); stary zapis bez pola – brak klucza.
-func test_run_info_years() -> void:
-	Save.enabled = true
-	GameAPI.start_life({"seed": 5})
-	Run.years = 7.5
-	var d := Save.run_to_dict()
-	assert_almost_eq(float(d["years"]), 7.5, 0.0001)
-	assert_true(Save.save_run(&"test"))
-	assert_almost_eq(float(Save.run_info()["years"]), 7.5, 0.0001, "run_info().years")
-	Save.clear_run(&"test")
-	Save.enabled = false

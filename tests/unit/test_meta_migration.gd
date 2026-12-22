@@ -176,9 +176,21 @@ func test_v5_save_without_characters_loads_as_condemned() -> void:
 	assert_eq(Meta.character_goals, {})
 	assert_eq(Meta.pact_circle, 0)
 	assert_eq(Meta.active_pact, &"pact_of_hours")
-	assert_almost_eq(Meta.best_years, 21.0, 0.001)
 	assert_true(Save.save_meta())
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(test_path))
 	assert_eq(int(d["meta"]["schema"]), Meta.SCHEMA_VERSION)
 	assert_eq(d["meta"]["last_character"], "condemned")
 	assert_eq(int(d["meta"]["pact_circle"]), 0)
+	assert_false((d["meta"] as Dictionary).has("best_years"), "22.12.2026: dawne pole Lat ignorowane")
+
+
+## 7 -> 8: czas zamkniecia z level_best tylko dla zamknietego poziomu z rekordem na ostatniej fali.
+func test_v7_best_times() -> void:
+	var last := LevelSystem.waves(1, 1)
+	var m := Meta.migrate({"schema": 7, "levels_closed": ["1:1", "1:2"], "level_best": {
+		"1:1": {"wave": last, "time_s": 420.5}, "1:2": {"wave": 3, "time_s": 50.0}, "1:3": {"wave": 5, "time_s": 9.0}}})
+	assert_eq(int(m["schema"]), Meta.SCHEMA_VERSION)
+	assert_eq(m["level_times"], {"1:1": 420.5})
+	Meta.load_from_dict(m)
+	assert_almost_eq(LevelSystem.best_time(1, 1), 420.5, 0.001)
+	Meta.reset()

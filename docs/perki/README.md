@@ -53,3 +53,40 @@ Kolumny `key,en,pl`; EN na ekranie, PL przez `tr()`; tekst z przecinkiem w cudzy
 | `SCHEM_` | `SCHEM_<ID>_*` |
 
 `<ID>` = id zasobu WIELKIMI LITERAMI.
+
+## Zmiany 22.12 (decyzje autora)
+
+Waluta Akt pracownika to „Udziały” (Shares), dawne Drzewo Blizn to „Akta pracownika” (Staff File); w tych dokumentach stare nazwy czytaj jako nowe (identyfikatory `scar*` bez zmian). Rozgrywka to „zlecenie”, nie „życie”.
+
+Po usunięciu Lat, Chóru, Daniny, Okupu i Ostatniej Szansy (liczby ROBOCZE):
+
+| Pozycja | Teraz |
+| --- | --- |
+| `floor_ch_1` | czas Alembiku −10% |
+| `floor_ch_2` | każdy Ocalony +4 s piasku |
+| `floor_ch_3` | +4 pkt szansy przeżycia Próby |
+| `hook_sz_2` | +8 pkt na dodatkowego Potępionego w fali |
+| `spring_so_2` | śmierć w Próbie daje 10% wyceny w Duszach |
+| `hook_dr_3` | pierwszy z fali Skruszony, +5% Dusz |
+| `spring_so_3` (NOTABLE) | +10% Dusz, śmierć w Próbie daje 20% wyceny w Duszach (bez Prasy Krwi) |
+| `warm_choir` | Ciepły Kocioł: Alembik 25% szybciej (`cards.warm_choir_mult`) |
+| `long_night` | +3:00 piasku, sypie się ×1,5 przez 3:00 |
+| `decade_returned` | Sakiewka Demona: Krew, Dusze, Złom |
+| `year_reclaimed` | Skrzynka Narzędzi: Kwarc i Złom |
+| `lost_year` | Stracona Noc: −1:00 piasku i Passa 0 |
+| `snuffed_candle` | −20% Dusz przez 0:30 |
+| Kajdany `cold_choir` | Zimne Kadzielnice (nowe): Pokuta 30% dłużej |
+| Kajdany `rusted_gears` | Maszyny z pomocnikiem 25% wolniej |
+| Kajdany `short_fuse` | piasek +5%, alarm 0:30 wcześniej |
+| Kajdany `year_thief` | usunięte |
+| perk `one_more_chance` | drugi ratunek 0:30 na zlecenie |
+| perk `quick_recruit` | Sprawne Ręce: Maszyna z pomocnikiem +10% tempa |
+| `spring_so_1` | Pokuta +8% Dusz |
+| `spring_so_4` | Pokuta +25% Dusz, Maszyny Pokuty 10% wolniej |
+| karta `candour` | utrzymanie pomocników −20% |
+| karta `gentle_hands` | śmierć w Próbie daje 20% wyceny w Duszach |
+| perk `mercy_ledger` | Pokuta +15% Dusz |
+| perk `pact_of_the_flock` | zamiast szansy na Ocalonego: Dusze +15% |
+| Hazardzista | zamiast szansy na Ocalonego: +5 pkt szansy przeżycia Próby |
+
+Ocalony pochodzi tylko z automatu (Maszyny ich nie dają); staty `survivor_chance_*`, `recruit_cost_mult`, `hire_free_first` są martwe (`"dead": true`) – nie używać. Ostatnie Kajdany (6 sztuk) usunięte. Wcześniejsze tabele w `01`–`03`, `koperty_i_karty.md` i `postacie.md` opisują stan sprzed tych zmian.

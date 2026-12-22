@@ -22,6 +22,7 @@ func after_each() -> void:
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	GameAPI.end_life(&"test")
+	DB.reset_overrides()
 	Meta.reset()
 
 
@@ -42,6 +43,7 @@ func _play(bot_path: String, life_seed: int) -> Dictionary:
 
 
 func test_bloody_bot_buys_discount() -> void:
+	DB.balance.override("counter.shelf_size", 99)  # cala pula na polce (polka 6 z 11 losowana)
 	var s := _play(BLOODY, 1)
 	assert_gt(int((s["counter_uses"] as Dictionary).get("discount", 0)), 0, "Upust kupiony")
 	assert_gt(float(s["sand_bought_s"]), 0.0)

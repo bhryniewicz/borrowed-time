@@ -58,7 +58,7 @@ func test_all_flags_have_keys_and_strings() -> void:
 		var row := f.get_csv_line()
 		if row.size() >= 3:
 			keys[row[0]] = row
-	assert_gt(DB.tutorial.size(), 70, "~72 kwestie (kamien M12 §2)")
+	assert_gt(DB.tutorial.size(), 60, "68 kwestii po usunieciu Lat i kart Ocalonych (22.12.2026)")
 	for e: Dictionary in DB.tutorial:
 		var k := str(e["key"])
 		assert_true(keys.has(k), "klucz %s w strings.csv" % k)

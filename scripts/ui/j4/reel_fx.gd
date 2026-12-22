@@ -1,5 +1,5 @@
 # ReelFx – efekty łączące trafioną linię automatu (natywnie w Godocie; makieta v3: art/anim_v3/reels_src/symbols/kits
-# – efekty z flagą LINE_FX – oraz mock/fx/layer.py: cięcie `_slash`, nici Pieczęci `_scatter_links`). Uproszczone
+# – efekty z flagą LINE_FX – oraz mock/fx/layer.py: cięcie `_slash`). Uproszczone
 # wersje wektorowe (antyaliasing – to efekt ilustracji, nie UI): krew – żyła z kapiącymi kroplami, dusza – dwie
 # splecione wstęgi, czaszka – pęknięcie, klucz – łańcuch, który pęka, korona – szyna z błyskiem, klepsydra –
 # struga ziaren, pieczęć – trójkąt (wielokąt) nici z okiem demona, ocalony – smuga łaski z aureolami nad
@@ -50,8 +50,6 @@ static func draw_line_fx(ci: CanvasItem, sym: String, pts: Array[Vector2], line:
 			_rail(ci, path, tau, g, k, acc, big)
 		"hourglass":
 			_sand(ci, path, tau, g, k, acc, big)
-		"seal":
-			_seal(ci, path, tau, k, acc, big)
 		"survivor":
 			_halo(ci, path, tau, g, k, acc, big)
 		_:
@@ -333,55 +331,6 @@ static func _sand(ci: CanvasItem, path: Array[Vector2], tau: float, g: float, k:
 		var sz := 2.0 if i % 3 else 3.0
 		ci.draw_rect(Rect2(p - Vector2(sz, sz) * 0.5 - Vector2.ONE, Vector2(sz + 2, sz + 2)), _a(Pal.INK, 0.7 * k))
 		ci.draw_rect(Rect2(p - Vector2(sz, sz) * 0.5, Vector2(sz, sz)), _a(light if i % 2 else acc, k))
-
-
-static func _seal(ci: CanvasItem, poly: Array[Vector2], tau: float, k: float, acc: Color, big: bool) -> void:
-	var edges := poly.size() - 1
-	for j in edges:
-		var a := poly[j]
-		var b := poly[j + 1]
-		var up := clampf((tau - 0.12 - j * 0.10) / 0.22, 0.0, 1.0)
-		if up <= 0.0:
-			continue
-		var e := a.lerp(b, up)
-		ci.draw_line(a, e, _a(Pal.INK, k), 5.0, true)
-		ci.draw_line(a, e, _a(shade(acc), k), 3.0, true)
-		# biegnące „nici” (przerywana jasna linia)
-		var len_e := a.distance_to(e)
-		var s := fposmod(tau * 40.0, 12.0)
-		while s < len_e:
-			var p0 := a + (e - a).normalized() * s
-			var p1 := a + (e - a).normalized() * minf(s + 5.0, len_e)
-			ci.draw_line(p0, p1, _a(lit(acc), k), 1.4, true)
-			s += 12.0
-	# oko demona w środku wielokąta
-	var t_eye := tau - 0.12 - edges * 0.10 - 0.1
-	if t_eye <= 0.0:
-		return
-	var c := Vector2.ZERO
-	for i in edges:
-		c += poly[i]
-	c /= float(edges)
-	var open := clampf(t_eye / 0.25, 0.0, 1.0)
-	var blink := 1.0 if fposmod(t_eye, 1.1) > 0.08 else 0.2
-	var w := 22.0 if big else 18.0
-	var h := 9.0 * open * blink
-	var eye := PackedVector2Array()
-	for i in 17:
-		var x := -1.0 + 2.0 * float(i) / 16.0
-		eye.append(c + Vector2(x * w, -h * (1.0 - x * x)))
-	for i in range(15, 0, -1):
-		var x := -1.0 + 2.0 * float(i) / 16.0
-		eye.append(c + Vector2(x * w, h * (1.0 - x * x)))
-	var glow := 0.35 + 0.15 * sin(tau * 8.0)
-	ci.draw_circle(c, w * 1.4, _a(acc, glow * k * open))
-	if h > 0.8:
-		ci.draw_colored_polygon(eye, _a(Pal.VOID_DEEP, k))
-		ci.draw_circle(c, minf(h, 7.0), _a(lit(acc), k))
-		ci.draw_rect(Rect2(c - Vector2(1.2, minf(h, 7.0) * 0.8), Vector2(2.4, minf(h, 7.0) * 1.6)), _a(Pal.VOID_DEEP, k))
-	var outline := eye.duplicate()
-	outline.append(eye[0])
-	_poly(ci, outline, _a(lit(acc), k), 1.6, true)
 
 
 ## Ocalony: miękka smuga światła wzdłuż linii, aureole rozchodzące się nad polami, drobiny unoszące się w górę.

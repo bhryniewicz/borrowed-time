@@ -3,7 +3,7 @@
 # Zrodlo: liczba | sciezka balance.json ("counter.discount_pct" – --override dziala) | "@pole[.klucz…]" w definicji
 # (Resource albo slownik, np. "@work_time_s", "@effect.count"; indeks tablicy "@effects.0.value" – Q-125)
 # | iloczyn "a*b" (np. "streak.window_s*backroom.sacrifice.ear.value")
-# | biezacy stat "stat:<id>" (Run.effects.stat; poza zyciem – default ze stats.json; np. "stat:ransom_cap").
+# | biezacy stat "stat:<id>" (Run.effects.stat; poza zyciem – default ze stats.json; np. "stat:alarm_threshold_s").
 # Format: int | num | pct (×100) | inv_pct ((1 − v) × 100) | over_pct ((v − 1) × 100) |
 # mult ("×1.5") | mmss ("0:15") | list (lista "25 / 50 / 100"). Separator dziesietny wg jezyka (pl: przecinek).
 # UI: TextFmt.text(def, "desc_key") zamiast tr(def.desc_key). Specyfikacja: API.md §1 (TextFmt).

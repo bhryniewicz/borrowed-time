@@ -83,7 +83,7 @@
       "sand_s": "backroom.sacrifice.eye.sand_s",
       "effect": {
         "type": "stat_mod",
-        "stat": "souls_to_sand_mult",
+        "stat": "price_mult_all",
         "op": "mult",
         "value": "backroom.sacrifice.eye.value"
       },
@@ -95,17 +95,17 @@
         "label_args": {
           "v": [
             "backroom.sacrifice.eye.value",
-            "inv_pct"
+            "over_pct"
           ]
         }
       },
       "name_key": "SACRIFICE_EYE_NAME",
       "penalty_key": "SACRIFICE_EYE_PENALTY",
-      "note": "D249 · Okup −25% siły na oko (2 oczy ×0.5; działa też na Okup kupiony wcześniej) · ROBOCZE",
+      "note": "22.12.2026: Okup nie istnieje – oko podnosi ceny (stat price_mult_all: Sklep, Koperty, budowa) o 10% do końca życia; poprzednio Okup −25% · ROBOCZE",
       "desc_args": {
         "v": [
           "backroom.sacrifice.eye.value",
-          "inv_pct"
+          "over_pct"
         ]
       }
     },

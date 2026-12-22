@@ -110,22 +110,13 @@ func interval_s() -> float:
 	return maxf(0.0, s) * effects.stat(&"wave_interval_mult")
 
 
-## Fala: stat wave_size + dodatek Tlumu + Z25 (D226) years_wave_add().
+## Fala: stat wave_size + dodatek Tlumu.
 func wave_size() -> int:
 	var add := 0
 	var lv := DB.chute_level(&"crowd", crowd_level)
 	if lv.has("wave"):
 		add = int(lv["wave"]) - int(DB.balance.get_value("chute.wave_size", 0))
-	return maxi(0, int(effects.stat(&"wave_size")) + add + years_wave_add())
-
-
-## Z25 (D226): +1 ofiara w fali co chute.years_wave_every lat (najwyzsze w zyciu – Run.years_peak), max
-## chute.years_wave_max.
-func years_wave_add() -> int:
-	var every := float(DB.balance.get_value("chute.years_wave_every", 0.0))
-	if every <= 0.0:
-		return 0
-	return mini(int(DB.balance.get_value("chute.years_wave_max", 0)), floori(Run.years_peak / every))
+	return maxi(0, int(effects.stat(&"wave_size")) + add)
 
 
 ## Pierscienie: stat rings_start + dodatek Tlumu (rings poziomu − chute.rings).

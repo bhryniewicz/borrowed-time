@@ -59,10 +59,8 @@ static func price_row(currency: String, price: int, variation: StringName = &"La
 	return row
 
 
-## Ikona waluty Lady: Krew, Dusze, Lata (`icon_years`).
+## Ikona waluty Lady: Krew, Dusze.
 static func currency_icon(currency: String, scale := 2) -> TextureRect:
-	if currency == "years":
-		return UiBits.icon(&"icon_years", scale)
 	return UiBits.currency_icon(currency, false, scale)
 
 

@@ -46,11 +46,11 @@ const WHY_NOT_YET: StringName = &"not_yet"
 const WHY_NO_CHOICE: StringName = &"no_choice"
 const WHY_CHOSEN: StringName = &"chosen"
 ## D237 (14.11.2026): czas leci zawsze – ekrany zycia (build, counter, offer, upgrade_tree, backroom,
-## pomieszczenia) NIE pauzuja piasku. Pauza tylko: menu, tutorial_modal, shackles, demon_scene, game_end, debug.
+## pomieszczenia) NIE pauzuja piasku. Pauza tylko: menu, tutorial_modal, shackles, debug.
 const WHY_NO_BACKROOM: StringName = &"no_backroom"
 const WHY_NO_ROOM_SCREEN: StringName = &"no_room_screen"
 const WHY_ROOM_CLOSED: StringName = &"room_closed"
-## M6: Ocaleni (karta, Prog, Alembik) i pomocnicy – akcje kind survivor / helper widza boty.
+## M6: Alembik i pomocnicy – akcje kind survivor / helper widza boty.
 const KIND_SURVIVOR: StringName = &"survivor"
 const KIND_HELPER: StringName = &"helper"
 ## M7: Trofea, Haki (kind trophy) i Tlum (kind chute) – widza je boty.
@@ -64,9 +64,8 @@ const WHY_NO_SESSION: StringName = &"no_session"
 const WHY_NOT_READY: StringName = &"not_ready"
 const WHY_HAND_CLOSED: StringName = &"hand_closed"
 const WHY_HAND_OPEN: StringName = &"hand_open"
-## M9: Lata, Kajdany, Scena, koniec gry (kind years – widza je boty). Stan game_won: koniec gry trwa (continue_end).
+## M9: Kajdany (kind years – widza je boty).
 const KIND_YEARS: StringName = &"years"
-const STATE_GAME_WON: StringName = &"game_won"
 ## M10: drzewko Maszyny (kind upgrade – widza je boty; zakup bez otwartego ekranu).
 const KIND_UPGRADE: StringName = &"upgrade"
 const SCREEN_UPGRADE_TREE: StringName = &"upgrade_tree"
@@ -89,7 +88,6 @@ const WHY_NO_RUN: StringName = &"no_run"
 const WHY_RUN_SUSPENDED: StringName = &"run_in_progress"
 const WHY_TUTORIAL_OFF: StringName = &"tutorial_off"
 const WHY_DECISION_OPEN: StringName = &"decision_open"
-const WHY_YEARS_OFF: StringName = &"years_off"
 ## Kamienie, w ktorych ekrany pomieszczen dzialaja (open_room) – od M7 wszystkie (Hakownia/Piec).
 const ROOM_SCREEN_MILESTONES: Array[String] = ["M4", "M6", "M7"]
 ## Prawdziwe smierci (dymki demona przechodza na kolejne zycie – Q-034b): koniec piasku i oddanie calego ciala (D249).
@@ -122,13 +120,11 @@ var menu_open: bool = false
 var main_menu_open: bool = false
 ## M12: Drzewo Blizn otwarte z menu glownego (close_scar_tree wraca do menu).
 var _tree_from_menu: bool = false
-## in_life / game_won (M9: koniec gry na ekranie, zycie jeszcze trwa) / between_lives / menu (M12) – tylko odczyt.
+## in_life / between_lives / menu (M12) – tylko odczyt.
 var state: StringName:
 	get:
 		if menu_open or main_menu_open:
 			return STATE_MENU
-		if Run.is_alive and Run.years_sys != null and Run.years_sys.won:
-			return STATE_GAME_WON
 		return STATE_IN_LIFE if Run.is_alive else STATE_BETWEEN_LIVES
 
 
@@ -215,6 +211,7 @@ func end_life(reason: StringName = &"sand_out") -> Dictionary:
 		GameMenu.close_pause(true)
 	Run.is_alive = false
 	Run.end_reason = reason
+	Run.credit.release()
 	ReelPause.release()  # pauzy logiki automatu (bonus / Ocalony) nie przechodza za smierc
 	Save.clear_run(&"life_ended")
 	EventBus.emit(&"life_ended", {
@@ -275,16 +272,13 @@ func available_actions() -> Array[Dictionary]:
 		out.append(_action(&"debug_add_key", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_ADD_KEY"))
 		out.append(_action(&"debug_add_crystals", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_ADD_CRYSTALS"))
 		out.append(_action(&"debug_buy_schematics", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_BUY_SCHEMATICS"))
-		out.append(_action(&"debug_add_years", KIND_DEBUG, {"n": int(DB.balance.get_value("debug.years_step", 0))}, {},
-			dbg_ok and YearsSystem.enabled(), dbg_why if not dbg_ok or YearsSystem.enabled() else WHY_YEARS_OFF,
-			"ACTION_DEBUG_ADD_YEARS"))
 		for c in range(1, DB.circle_count() + 1):
 			var cur := Meta.circle_unlocked == c
 			out.append(_action(&"debug_set_circle", KIND_DEBUG, {"circle": c}, {}, debug and not cur,
 				(WHY_CHOSEN if cur else &"") if debug else WHY_DEBUG_ONLY, "ACTION_DEBUG_SET_CIRCLE"))
 	if alive:
 		out.append(_action(&"open_menu", KIND_MENU, {}, {}, true, &"", "ACTION_OPEN_MENU"))
-	# M9: nakladka Lat (wybor Kajdan / Scena / koniec gry) – blokuje wszystkie inne akcje (kamien §7 p. 10).
+	# M9: nakladka Kajdan – blokuje wszystkie inne akcje (kamien §7 p. 10).
 	if alive and Run.years_sys != null and Run.years_sys.overlay() != &"":
 		var only: Array[Dictionary] = []
 		_overlay_actions(only)
@@ -293,6 +287,9 @@ func available_actions() -> Array[Dictionary]:
 	if alive and Run.envelopes != null and Run.envelopes.busy():
 		# M8: stol Koperty – tylko akcje sesji (kamien M8 §7 p. 11); od D237 piasek leci w trakcie sesji.
 		_session_actions(out)
+		return out
+	if alive and Run.credit != null and Run.credit.is_open():
+		out.append_array(Run.credit.actions())  # ekran Godziny na kredyt – tylko wziac albo zamknac
 		return out
 	if alive and Run.machines != null:
 		_floor_actions(out)
@@ -303,6 +300,7 @@ func available_actions() -> Array[Dictionary]:
 		_m7_actions(out)
 		_m8_actions(out)
 		_upgrade_actions(out)
+		out.append_array(Run.credit.actions())
 		out.append_array(Run.trough.actions() + Run.reels.actions())  # P-100 A Koryto (API.md §2.8); automat pull_lever
 	if not alive:
 		_between_actions(out)
@@ -432,7 +430,7 @@ func _m4_actions(out: Array[Dictionary]) -> void:
 			"count": BackroomSystem.part_count(part), "head": BackroomSystem.is_head(part),
 			"fatal": Run.backroom.is_fatal(part)}
 		out.append(a)
-	for it: Variant in DB.counter_items:
+	for it: Variant in Run.counter.shelf_items():
 		var item := StringName(str((it as Dictionary).get("id", "")))
 		var cur := str((it as Dictionary).get("currency", ""))
 		var price := Run.counter.price(item)
@@ -454,7 +452,7 @@ func _m4_actions(out: Array[Dictionary]) -> void:
 			ca["preview"] = {"path": String(path), "level": Run.chute.level_of(path),
 				"max": DB.chute_max_level(path), "next": Run.chute.next_level(path)}
 		out.append(ca)
-	# Reset sklepu (21.12.2026): platne odnowienie oferty; why nothing_to_reset | no_currency.
+	# Reset sklepu (21.12.2026): nowe towary na polce i pelne krysztaly; why nothing_to_reset | no_currency.
 	var rs := Run.counter.can_reset()
 	out.append(_action(&"counter_reset", KIND_COUNTER, {}, {
 		String(Run.counter.reset_currency()): Run.counter.reset_price()}, bool(rs["ok"]), rs["why"], "ACTION_COUNTER_RESET"))
@@ -606,6 +604,7 @@ func decide(action: Dictionary) -> Dictionary:
 		&"buy_counter":
 			var bp: Dictionary = listed["params"]
 			result = Run.counter.buy(StringName(str(bp["item"])), bp)
+		&"credit_open", &"credit_take", &"credit_close": result = Run.credit.decide(id, listed["params"])
 		&"counter_reset":
 			result = Run.counter.reset_offer()
 		&"insert_crystal":
@@ -646,14 +645,10 @@ func decide(action: Dictionary) -> Dictionary:
 			result = {"refund_scrap": Run.machines.dismantle(int(listed["params"]["machine"]))}
 		&"place_victim":
 			result = _place_victim(int(listed["params"]["victim"]), int(listed["params"]["machine"]))
-		&"survivor_alembic":
-			result = Run.survivors.decide(int(listed["params"]["survivor"]), SurvivorSystem.CHOICE_ALEMBIC)
-		&"survivor_recruit":
-			var lp: Dictionary = listed["params"]
-			result = Run.helpers.recruit(int(lp["survivor"]), StringName(str(lp["class"])), int(params.get("machine", -1)))
 		&"alembic_buy_cauldron":
 			result = Run.survivors.buy_cauldron()
-		&"alembic_collect", &"alembic_insert": result = AlembicChambers.decide(Run.survivors, id, listed["params"])
+		&"alembic_collect":
+			result = Run.survivors.collect(int(listed["params"]["cauldron"]))
 		&"helper_assign":
 			var hp: Dictionary = listed["params"]
 			Run.helpers.assign(Run.helpers.get_helper(int(hp["helper"])), int(hp["machine"]), false)
@@ -704,16 +699,6 @@ func decide(action: Dictionary) -> Dictionary:
 			result = {"open": Run.hand.window_open}
 		&"pick_shackle":
 			result = Run.years_sys.pick_shackle(StringName(str(listed["params"]["shackle"])))
-		&"seal_pick":
-			result = Run.years_sys.seal_pick(StringName(str(listed["params"]["shackle"])))
-		&"continue_scene":
-			result = Run.years_sys.continue_scene()
-		&"continue_end":
-			Run.years_sys.close_end()
-			result = end_life(&"game_won")
-		&"debug_add_years":
-			Run.years_sys.add_years(float(listed["params"]["n"]), &"debug")
-			result = {"years": Run.years}
 		&"debug_set_circle":
 			Meta.circle_unlocked = int(listed["params"]["circle"])
 			EventBus.emit(&"circle_changed", {"circle": Meta.circle_unlocked, "source": "debug"})
@@ -739,50 +724,16 @@ func decide(action: Dictionary) -> Dictionary:
 	return {"ok": true, "reason": "", "result": result}
 
 
-## M6: Ocaleni na karcie i na Progu (survivor_alembic / survivor_recruit × klasa), Alembik
-## (alembic_buy_cauldron; reszta – AlembicChambers).
-## Bez otwartego ekranu (Zaplecze nie pauzuje; boty go nie otwieraja).
+## M6: Alembik (alembic_buy_cauldron; odbior – AlembicChambers). Los Ocalonego: reels_survivor_pick (ReelSystem).
 func _survivor_actions(out: Array[Dictionary]) -> void:
 	var sv := Run.survivors
-	var hs := Run.helpers
-	var rcost := {"sand_s": hs.recruit_cost_s()}
-	var can_rec := {}
-	for cls0 in HelperSystem.CLASSES:
-		can_rec[cls0] = hs.can_recruit(cls0)
-	for s in sv.pending_all():
-		var sj := s.to_json()
-		var where := String(s.state)
-		var ca := sv.can_alembic(s)
-		var b := _action(&"survivor_alembic", KIND_SURVIVOR, {"survivor": s.id}, {}, bool(ca["ok"]), ca["why"],
-			"ACTION_SURVIVOR_ALEMBIC")
-		b["preview"] = {"survivor": sj, "where": where, "table": sv.alembic_weights(s.kind),
-			"time_s": DB.balance.ticks_to_s(sv.alembic_ticks())}
-		out.append(b)
-		for cls in HelperSystem.CLASSES:
-			var why: StringName = &"" if s.can_recruit() else SurvivorSystem.WHY_CANT_RECRUIT
-			if why == &"" and not bool(can_rec[cls]["ok"]):
-				why = can_rec[cls]["why"]
-			var r := _action(&"survivor_recruit", KIND_SURVIVOR, {"survivor": s.id, "class": String(cls)}, rcost,
-				why == &"", why, "ACTION_SURVIVOR_RECRUIT")
-			r["preview"] = _recruit_preview(cls)
-			(r["preview"] as Dictionary)["survivor"] = sj
-			(r["preview"] as Dictionary)["where"] = where
-			out.append(r)
 	var cauldron := sv.next_cauldron_cost()
 	var cb := sv.can_buy_cauldron()
 	var a3 := _action(&"alembic_buy_cauldron", KIND_SURVIVOR, {}, {"souls": cauldron} if cauldron >= 0 else {},
 		bool(cb["ok"]), cb["why"], "ACTION_ALEMBIC_BUY_CAULDRON")
 	a3["preview"] = {"next": sv.cauldrons.size() + 1, "max": sv.cauldrons_max()}
 	out.append(a3)
-	out.append_array(AlembicChambers.actions(sv))  # alembic_collect + alembic_insert (3 komory, 17.12.2026)
-
-
-func _recruit_preview(cls: StringName) -> Dictionary:
-	var free := Run.helpers.free_machines_for(cls)
-	var single := bool(DB.balance.get_value("helpers.auto_assign_single", false)) and free.size() == 1
-	var def := HelperSystem.def_of(cls)
-	return {"auto_machine": free[0] if single else -1,
-		"families": def.families.map(func(f: StringName) -> String: return String(f))}
+	out.append_array(AlembicChambers.actions(sv))
 
 
 ## M6: pomocnicy – helper_assign (kazda para pomocnik × Maszyna), helper_unassign, helper_dismiss.
@@ -937,30 +888,17 @@ func _open_screen(id: StringName, focus: String, extra: Dictionary = {}) -> Dict
 	return {"screen": String(id)}.merged(extra)
 
 
-## M9: nakladka Lat – wybor Kajdan (pick_shackle per karta; seal_pick per karta, gdy Pieczec na etapie z 2 Kajdanami),
-## Scena (continue_scene), koniec gry (continue_end).
+## Nakladka Kajdan – wybor (pick_shackle per karta z oferty).
 func _overlay_actions(out: Array[Dictionary]) -> void:
 	var ys := Run.years_sys
-	match ys.overlay():
-		YearsSystem.OVERLAY_PICK:
-			for c: Variant in ys.offer["cards"]:
-				var id := StringName(str(c))
-				var d := YearsSystem.shackle(id)
-				var cp := ys.can_pick(id)
-				var a := _action(&"pick_shackle", KIND_YEARS, {"shackle": String(id)}, {}, bool(cp["ok"]), cp["why"],
-					"ACTION_PICK_SHACKLE")
-				a["preview"] = d.to_json() if d != null else {}
-				out.append(a)
-				if bool(ys.offer["seal"]):
-					var cs := ys.can_seal_pick(id)
-					out.append(_action(&"seal_pick", KIND_YEARS, {"shackle": String(id)}, {}, bool(cs["ok"]), cs["why"],
-						"ACTION_SEAL_PICK"))
-		YearsSystem.OVERLAY_SCENE:
-			var sc := _action(&"continue_scene", KIND_YEARS, {}, {}, true, &"", "ACTION_CONTINUE_SCENE")
-			sc["preview"] = {"step": int(ys.scene["step"]), "cut": int(ys.scene["cut"])}
-			out.append(sc)
-		YearsSystem.OVERLAY_END:
-			out.append(_action(&"continue_end", KIND_YEARS, {}, {}, true, &"", "ACTION_CONTINUE_END"))
+	for c: Variant in ys.offer["cards"]:
+		var id := StringName(str(c))
+		var d := YearsSystem.shackle(id)
+		var cp := ys.can_pick(id)
+		var a := _action(&"pick_shackle", KIND_YEARS, {"shackle": String(id)}, {}, bool(cp["ok"]), cp["why"],
+			"ACTION_PICK_SHACKLE")
+		a["preview"] = d.to_json() if d != null else {}
+		out.append(a)
 
 
 ## M10: drzewko Maszyny – open_upgrade_tree (ekran bez pauzy – D237; close_screen wspolne) i buy_upgrade per
@@ -1018,7 +956,7 @@ func menu_json() -> Dictionary:
 	return GameMenu.to_json()
 
 
-## M9: biezaca nakladka Lat (shackles / demon_scene / game_end / "") – UI i boty.
+## M9: biezaca nakladka Kajdan (shackles / "") – UI i boty.
 func overlay() -> StringName:
 	return Run.years_sys.overlay() if Run.is_alive and Run.years_sys != null else &""
 
@@ -1130,6 +1068,8 @@ func _settle_m4(summary: Dictionary) -> void:
 		summary["counter_uses"] = uses
 		summary["counter_resets"] = Run.counter.resets
 		summary["sand_bought_s"] = DB.balance.ticks_to_s(Run.counter.sand_bought_ticks)
+	if Run.credit != null:
+		summary["credit"] = {"state": String(Run.credit.state), "term": Run.credit.taken_term}
 	if Run.backroom != null:
 		summary["keys_used"] = Run.backroom.keys_used.duplicate()
 		summary["keys_left"] = Run.keys

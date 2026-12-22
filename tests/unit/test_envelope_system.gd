@@ -146,12 +146,12 @@ func test_recent_exclusion() -> void:
 
 
 func test_blessing_limit_2() -> void:
-	var d := EnvelopeSystem.card_def(&"candour")
+	var d := EnvelopeSystem.card_def(&"warm_choir")
 	assert_true(env.allowed(d))
 	env.apply_card(d)
 	env.apply_card(d)
 	assert_false(env.allowed(d), "ta sama Łaska max 2× (D8b)")
-	assert_almost_eq(Run.effects.stat(&"recruit_cost_mult"), 0.6, 0.001, "dwie sztuki sumują się")
+	assert_almost_eq(Run.effects.stat(&"alembic_time_mult"), 0.5, 0.001, "dwie sztuki sumują się")
 
 
 func test_quiet_sand_not_offered_at_cap() -> void:
@@ -182,14 +182,14 @@ func test_ash_clause_double_and_penalty() -> void:
 	rec = Recorder.new(["card_applied"])
 	var w: Dictionary = {}
 	for c: Dictionary in with:
-		if str(c["card"]) == "candour":
+		if str(c["card"]) == "warm_choir":
 			w = c
 	if w.is_empty():
-		w = Fx.entry(&"candour")
+		w = Fx.entry(&"warm_choir")
 		w["clause"] = "clotting"
 	env._take_card(w)
-	assert_almost_eq(Run.effects.stat(&"recruit_cost_mult"), 0.6, 0.001, "podwójny efekt")
-	assert_eq(int(env.blessings_taken[&"candour"]), 2, "liczy się do limitu 2")
+	assert_almost_eq(Run.effects.stat(&"alembic_time_mult"), 0.5, 0.001, "podwójny efekt")
+	assert_eq(int(env.blessings_taken[&"warm_choir"]), 2, "liczy się do limitu 2")
 	assert_eq(rec.of("card_applied").back()["via"], "clause", "kara od razu")
 
 
@@ -221,8 +221,6 @@ func test_curse_never_kills() -> void:
 
 
 func test_fine_print_schedule_5_15_25() -> void:
-	# Bez Lat z czasu: przy 25% Progu nakladka Kajdan (pauza) zatrzymalaby Drobny Druk (test nie o Latach).
-	DB.balance.override("years.time_rates", [[0, 0.0]])
 	rec = Recorder.new(["fine_print_offered", "fine_print_expired"])
 	var times: Array = []
 	var guard := 0

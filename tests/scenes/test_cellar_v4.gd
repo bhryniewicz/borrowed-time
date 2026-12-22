@@ -3,7 +3,7 @@
 # - J4WaveBadge: sam czas (bez `NEXT WAVE`), `−N` tylko przy `chute.lost` > 0,
 # - Damned: wycena tylko Krew/Dusze (bez plakietki Ciężaru i grzechu),
 # - BACKROOM: wnęka z latarnią w prawym panelu (v5, pakiet 2 27.11) woła open_backroom,
-# - ResourceRowJ4 v5: 3 kolumny (Krew, Dusze, Gniazda), podpowiedź zaczyna się od nazwy, pasek Lat w gzymsie,
+# - ResourceRowJ4 v5: 3 kolumny (Krew, Dusze, Gniazda), podpowiedź zaczyna się od nazwy,
 # - SidePanelJ4 v6 (automat, 14.12): szerokość ramy z v6/side-panel-slots.json (`_width`), rama `side_panel_v6_*`,
 #   bębny i wajcha w slotach; węzły wnęk kategorii zostają (samouczek) w swoich slotach.
 extends GutTest
@@ -125,8 +125,7 @@ func test_damned_shows_only_blood_and_souls() -> void:
 
 func test_damned_blood_only_hides_soul_and_no_tooltip() -> void:
 	var d := DAMNED.instantiate() as Damned
-	d.set_victim({"id": 2, "weight": "hardened", "blood": 20, "souls": 0, "only": "blood", "marked": true,
-		"marked_years": {"kill": 4, "spare": 6}})
+	d.set_victim({"id": 2, "weight": "hardened", "blood": 20, "souls": 0, "only": "blood", "marked": true})
 	add_child_autofree(d)
 	var texts: Array[String] = []
 	for l: Node in d.find_children("*", "Label", true, false):
@@ -179,9 +178,6 @@ func test_currencies_three_columns_tooltip_starts_with_name() -> void:
 		assert_eq(box.position.x + r.position.x, sr.position.x, "%s w slocie (x)" % slot)
 		assert_true(box.tooltip_text.begins_with(tr(keys[slot])), "podpowiedź zaczyna się od nazwy")
 		i += 1
-	var strip := r.find_child("YearsStrip", true, false) as Control
-	assert_not_null(strip, "pasek Lat – węzeł zostaje (kotwica +2 YEARS)")
-	assert_eq(strip.is_visible_in_tree(), ResourceRowJ4.SHOW_YEARS_STRIP, "18.12: pasek Lat zdjęty z widoku")
 
 
 func test_side_panel_frame_and_slots() -> void:
@@ -239,27 +235,6 @@ func test_category_card_states() -> void:
 	assert_eq(art.texture, UiAssets.texture(&"side_icon_hood_alert"), "wymaga uwagi – czerwona ikona")
 	c.marked = false
 	assert_eq(art.texture, UiAssets.texture(&"side_icon_hood"))
-
-
-func test_years_strip_ticks_from_state() -> void:
-	var st := YearsStripJ4.new()
-	st.size = Vector2(300, YearsStripJ4.H)
-	add_child_autofree(st)
-	var stages: Array = []
-	for i in 6:  # feedback 14.11: kreski z `stages[]` stanu – liczba i położenie nie z kodu
-		stages.append({"stage": i + 1, "pct": 0.1 * (i + 1), "years": 10 * (i + 1), "count": 1, "done": i < 2})
-	st.set_view({"years": 25.0, "threshold": 100, "stages": stages})
-	var bones := 0
-	var scabs := 0
-	for c: Node in st.get_children():
-		var r := c as ColorRect
-		if r.size.y == YearsStripJ4.H - 2:
-			bones += int(r.color == Pal.BONE)
-			scabs += int(r.color == Pal.SCAB)
-	assert_eq([bones, scabs], [4, 2], "6 kresek: 2 zaliczone (`scab`), 4 przed graczem (`bone`)")
-	assert_true(st.visible)
-	st.set_view({"years": 0.0, "threshold": 0})
-	assert_false(st.visible, "bez Progu – pasek ukryty")
 
 
 # --- fala 3: Z08-UI, Z11-UI, Z12 -----------------------------------------------------------------------------------

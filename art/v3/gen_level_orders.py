@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Teczki Kręgów i druki zleceń – ekran wyboru poziomu (Grafik, 21.12.2026 – ROBOCZE).
+"""Teczki Kręgów i druki zleceń – ekran wyboru poziomu (Grafik, 22.12.2026 – ROBOCZE).
 
-Wyjście (assets/ui/level_select/), każda grafika z marginesem M = 12 px na cień:
+Wyjście (assets/ui/level_select/), teczki i dokument z marginesem M = 12 px na cień:
   level_folder.png        364×412 – otwarta teczka: ciemny, zgaszony karton, zakładka po lewej,
   level_folder_doc.png    178×174 – dokument schowany w teczce; gra rysuje go pod spodem i wysuwa u góry po prawej,
   level_folder_sealed.png 364×412 – teczka zaplombowana: ciemny karton, sznur na krzyż przez środek,
-  level_order_sheet.png   564×804 – pionowy druk zlecenia (papier jak undevil_work_order), bez tekstów.
+  level_order_sheet.png   540×790 – druk zlecenia: papier i bordowy pasek wspólny z drukami UNDEVIL INC.
+                          (gen_work_form.Form), kreska nad stopką; bez tekstów i bez cienia (rysuje go gra).
 Teksty, mini art, pieczątki i kłódkę rysuje gra.
 Użycie: python3 art/v3/gen_level_orders.py
 """
@@ -119,21 +120,17 @@ def doc():
 
 
 def sheet():
-    w, h = 540 + 2 * M, 780 + 2 * M
-    xx, yy = grid(w, h)
-    e = 4 + 5 * (fbm(w, h, 60, 21) - 0.5) * 2 + 2 * noise(w, h, 5, 22)
-    d = box(xx, yy, M, M, M + 540, M + 780) - e
-    a = np.clip(d / 1.4, 0, 1)
-    fine = noise(w, h, 2.2, 24) * 0.5 + noise(w, h, 7, 25) * 0.5
-    v = 0.80 + 0.16 * (fbm(w, h, 170, 23) - 0.5) + 0.05 * (fine - 0.5)
-    v *= 1 - 0.34 * np.exp(-np.clip(d, 0, None) / 26)
-    for y0 in (M + 262, M + 528):  # dwa zagięcia
-        c = y0 + 2 * np.sin(xx / 90 + y0)
-        v *= 1 - 0.08 * np.exp(-((yy - c) / 2.2) ** 2)
-        v *= 1 + 0.05 * np.exp(-((yy - c - 4) / 2.5) ** 2)
-    rgb = v[..., None] * np.array([1.0, 0.885, 0.855])
-    layers = [((0, 0, 0), shadow(a)), (rgb, a)]
-    save("level_order_sheet.png", layers, (h, w))
+    import gen_work_form as wf
+
+    w, h, foot = 540, 790, 166  # stopka od y = 624: rekord i odcisk (LevelOrderForm.FOOT_Y)
+
+    class Order(wf.Form):
+        def __init__(self):
+            super().__init__(w, 171, False)
+            self.HT, self.HB = h, foot  # bez linijek – na środku jest zdjęcie, tytuł i opis
+
+    Order().paper(h).save(OUT / "level_order_sheet.png", optimize=True)
+    print("level_order_sheet.png")
 
 
 if __name__ == "__main__":

@@ -1,13 +1,14 @@
-# Wybór poziomu (ScreenLevelSelect, wybór autora 21.12.2026): dwa kroki w jednym ekranie.
+# Wybór poziomu (ScreenLevelSelect, wybór autora 21.12.2026, uwagi 22.12.2026): dwa kroki w jednym ekranie.
 #   krok 1 „tablica Kręgów” – 9 teczek (LevelCaseCard, 5 + 4); zamknięty Krąg = teczka z kłódką, bez nazwy i obrazka,
-#   krok 2 „zlecenia” – trzy druki obok siebie (LevelOrderForm) na przygaszonym mini arcie Kręgu, DESCEND w prawym
-#   dolnym rogu. BACK / `ui_cancel` cofa o krok, z kroku 1 – `back_pressed`.
-# Klawiatura i pad: `ui_left/right/up/down` (i WASD) – teczka albo druk, `ui_accept` – otwórz / zejdź.
+#   krok 2 „zlecenia” – trzy druki obok siebie (LevelOrderForm) na przygaszonym mini arcie Kręgu; klik w druk od razu
+#   startuje poziom. Przycisków nie ma – `ui_cancel` cofa o krok, z kroku 1 – `back_pressed`.
+# Dokumenty stoją na środku pola pod sztandarem. Klawiatura i pad: `ui_left/right/up/down` (i WASD) – teczka albo druk,
+# `ui_accept` – otwórz / zacznij. Otwarcie myszą nie zaznacza druku (robi to dopiero kursor), z klawiatury – od razu.
 # Na dole opcjonalny pasek wznowienia przerwanej gry (`resume_pressed`; z klawiatury strzałką w dół z drugiego rzędu).
 # Reguły (co otwarte, zamknięte, zrobione) i liczby daje logika – `snapshot().levels` (LevelEnterFlow.levels()); ekran
-# tylko pokazuje. Zatwierdzenie druku wysyła `chosen` raz i blokuje wejście, dopóki przepływ (LevelEnterFlow:
+# tylko pokazuje. Wybór druku wysyła `chosen` raz i blokuje wejście, dopóki przepływ (LevelEnterFlow:
 # pieczątka → begin_life) nie zdejmie ekranu albo nie zawoła `release()`.
-# Pierwsze wejście po odblokowaniu Kręgu: zdjęcie na jego teczce maluje się pędzlem (LevelEnterFlow.unseen_circle).
+# Pierwsze wejście w Krąg: zdjęcia na jego drukach malują się pędzlem (LevelEnterFlow.take_unseen).
 # Przejście: teczki gasną, mini art wchodzi z lekkiego zbliżenia, druki wsuwają się od dołu po kolei (STEP_S);
 # „Ogranicz ruch” – od razu.
 class_name LevelSelectScreen
@@ -19,9 +20,8 @@ signal resume_pressed
 
 const ROW := 5
 const GAP := 24.0
-const BOARD_Y := 134.0
+const FIELD_TOP := 118.0  # dół sztandaru; dokumenty wyśrodkowane w pionie od tego miejsca
 const ROW_H := 408.0
-const ORDERS_Y := 162.0
 const ORDER_GAP := 44.0
 const BOARD_DIM := 0.1
 const ART_DIM := 0.4
@@ -29,17 +29,15 @@ const STEP_S := 0.32
 const STAGGER_S := 0.07
 const FADE_IN_S := 0.25  # wyjście z czerni po zasłonie wyboru postaci
 const SLIDE := 90.0
-const MARGIN := 32.0
-const BACK_SIZE := Vector2(240, 75)
-const BEGIN_SIZE := Vector2(400, 75)
-const RESUME := Rect2(320, 980, 1120, 64)
+const PAINT_GAP_S := 0.3  # odstęp startu malowania kolejnych druków
+const RESUME := Rect2(400, 992, 1120, 64)
 const ON_RESUME := 100  # wskaźnik na pasku wznowienia
 const DIRS: Dictionary = {&"ui_left": Vector2i.LEFT, &"ui_right": Vector2i.RIGHT, &"ui_up": Vector2i.UP,
 	&"ui_down": Vector2i.DOWN}
 const WASD: Dictionary = {KEY_A: Vector2i.LEFT, KEY_D: Vector2i.RIGHT, KEY_W: Vector2i.UP, KEY_S: Vector2i.DOWN}
 
 var circle := 0  # 0 = krok 1
-var level := 0  # 0 = nic nie wybrane
+var level := 0  # wskazany druk; 0 = żaden
 var cursor := 1  # wskazana teczka 1…9 albo ON_RESUME
 var _args: Dictionary = {}
 var _data: Dictionary = {}  # snapshot().levels
@@ -54,7 +52,9 @@ var _desk: Control
 var _resume: Control
 var _cases: Array[LevelCaseCard] = []
 var _forms: Array[LevelOrderForm] = []
-var _begin: PlaqueButton
+var _want := 1  # druk wskazywany pierwszym ruchem klawiatury
+var _by_keys := false
+var _orders_y := 0.0
 
 
 ## `levels` – dane zamiast snapshotu (sondy, testy); `step` 2 – od razu druki Kręgu `circle` z poziomem `level`.
@@ -77,8 +77,8 @@ func _ready() -> void:
 	add_child(_shade)
 	_board = _layer("Board")
 	_desk = _layer("Desk")
+	_orders_y = _middle(LevelOrderForm.SIZE.y, 1080.0)
 	_build_board()
-	_build_buttons()
 	if not _resume_data().is_empty():
 		_build_resume()
 	_banner = ScreenBanner.attach(self, "UI_LEVEL_BOARD_TITLE")
@@ -87,7 +87,6 @@ func _ready() -> void:
 		_open_circle(int(_args.get("circle", cursor)), false)
 	else:
 		_show_step(false)
-		_paint_new()
 	ScreenFit.attach(self)
 
 
@@ -97,15 +96,17 @@ func case_card(n: int) -> LevelCaseCard:
 
 ## Druk poziomu `n`; w kroku 1 – null.
 func form(n: int) -> LevelOrderForm:
-	return _forms[n - 1] if n <= _forms.size() else null
+	return _forms[n - 1] if n >= 1 and n <= _forms.size() else null
 
 
-func pick(n: int) -> void:
-	if _sent or n < 1 or n > _forms.size() or _forms[n - 1].locked:
+## Wskazuje druk `n` (0 – żaden); pozostałe przygasają, gdy wskazany jest otwarty.
+func point_form(n: int) -> void:
+	if _sent:
 		return
 	level = n
+	var on := form(n) != null and not form(n).locked
 	for f in _forms:
-		f.select(f.level == n)
+		f.point(f.level == n, on)
 
 
 ## Ekran znów przyjmuje wejście (życie nie ruszyło).
@@ -162,8 +163,14 @@ func _full_art(id: StringName) -> TextureRect:
 	return LevelPaper.art(UiAssets.texture(id, Vector2i(1920, 1080)), Rect2(0, 0, 1920, 1080))
 
 
+## Góra bloku o wysokości `h` wyśrodkowanego między sztandarem a `bottom`.
+func _middle(h: float, bottom: float) -> float:
+	return roundf(FIELD_TOP + (bottom - FIELD_TOP - h) * 0.5)
+
+
 func _build_board() -> void:
 	var circles: Array = _data.get("circles", [])
+	var top := _middle(ROW_H + LevelCaseCard.SIZE.y, 1080.0 if _resume_data().is_empty() else RESUME.position.y)
 	for i in circles.size():
 		var row := 0 if i < ROW else 1
 		var count := mini(ROW, circles.size()) if row == 0 else circles.size() - ROW
@@ -171,19 +178,11 @@ func _build_board() -> void:
 		var c := LevelCaseCard.new()
 		c.setup(circles[i])
 		c.position = Vector2(roundf((1920.0 - w) * 0.5) + (i - row * ROW) * (LevelCaseCard.SIZE.x + GAP),
-			BOARD_Y + row * ROW_H)
+			top + row * ROW_H)
 		c.picked.connect(_open_circle.bind(true))
 		c.hovered.connect(_point)
 		_board.add_child(c)
 		_cases.append(c)
-
-
-## Nowy Krąg na tablicy: jego teczka maluje się raz.
-func _paint_new() -> void:
-	var n := LevelEnterFlow.unseen_circle(_data)
-	if n >= 1 and n <= _cases.size():
-		LevelEnterFlow.mark_seen(n)
-		_cases[n - 1].paint()
 
 
 func _build_orders() -> void:
@@ -193,44 +192,12 @@ func _build_orders() -> void:
 	var w := levels.size() * (LevelOrderForm.SIZE.x + ORDER_GAP) - ORDER_GAP
 	for i in levels.size():
 		var f := LevelOrderForm.new()
-		f.setup(circle, StringName(str(circle_data(circle).get("art_id", ""))), levels[i], levels[0])
-		f.position = Vector2(roundf((1920.0 - w) * 0.5) + i * (LevelOrderForm.SIZE.x + ORDER_GAP), ORDERS_Y)
-		f.picked.connect(pick)
+		f.setup(circle, StringName(str(circle_data(circle).get("art_id", ""))), levels[i])
+		f.position = Vector2(roundf((1920.0 - w) * 0.5) + i * (LevelOrderForm.SIZE.x + ORDER_GAP), _orders_y)
+		f.picked.connect(_start)
+		f.hovered.connect(_hover_form)
 		_desk.add_child(f)
 		_forms.append(f)
-
-
-func _build_buttons() -> void:
-	var back := PlaqueButton.make(tr("UI_BACK"), BACK_SIZE)
-	back.name = "Back"
-	back.seal = false
-	back.focus_mode = Control.FOCUS_NONE
-	back.pressed.connect(_back)
-	back.size = back.get_combined_minimum_size().max(BACK_SIZE)
-	back.position = Vector2(MARGIN, 1080 - MARGIN - back.size.y)
-	ScreenFit.mark(back, &"start", &"end")
-	add_child(back)
-	_begin = PlaqueButton.make(tr("UI_BEGIN"), BEGIN_SIZE, true)
-	_begin.name = "Begin"
-	_begin.focus_mode = Control.FOCUS_NONE
-	_begin.pressed.connect(_confirm)
-	ScreenFit.mark(_begin, &"end", &"end")
-	add_child(_begin)
-	_begin.minimum_size_changed.connect(func() -> void: _place_begin.call_deferred())
-	_place_begin()
-
-
-## Prawy dolny róg ekranu – także po zmianie treści przy innych proporcjach (nadwyżka ScreenFit, jak
-## LifeSummaryScreen._place_buttons).
-func _place_begin() -> void:
-	if not is_inside_tree():
-		return
-	var sz := _begin.get_combined_minimum_size().max(BEGIN_SIZE)
-	sz.x = maxf(sz.x, _begin.needed_width())
-	var r := Rect2(Vector2(1920 - MARGIN, 1080 - MARGIN) - sz, sz)
-	_begin.set_meta(ScreenFit.META_R, r)
-	_begin.size = sz
-	_begin.position = r.position + ScreenFit.extra(self)
 
 
 ## Pasek wznowienia: ciemna listwa z opisem zapisu i przyciskiem RESUME.
@@ -276,13 +243,17 @@ func _open_circle(n: int, animate: bool) -> void:
 	_point(n)
 	_art.texture = UiAssets.texture(StringName(str(c.get("art_id", ""))), Vector2i(1920, 1080))
 	_build_orders()
-	var last := int(_data.get("level", 0)) if n == int(_data.get("circle", 0)) else 0  # ostatnio wybrany
-	var want := int(_args.get("level", last))
-	for f in _forms:  # bez wskazania: pierwszy otwarty, jeszcze niezamknięty poziom
-		if want == 0 and not f.locked and not f.closed:
-			want = f.level
-	pick(maxi(1, want))
+	_want = int(_data.get("level", 0)) if n == int(_data.get("circle", 0)) else 0  # ostatnio wybrany
+	for f in _forms:  # inaczej pierwszy otwarty, jeszcze niezamknięty poziom
+		if _want == 0 and not f.locked and not f.closed:
+			_want = f.level
+	_want = maxi(1, _want)
+	if _by_keys:
+		point_form(_want)
 	_show_step(animate)
+	if LevelEnterFlow.take_unseen(c):
+		for f in _forms:
+			f.paint(STEP_S + (f.level - 1) * PAINT_GAP_S)
 
 
 func _back() -> void:
@@ -296,10 +267,21 @@ func _back() -> void:
 	_show_step(true)
 
 
-func _confirm() -> void:
-	if circle > 0 and level > 0 and not _busy and not _sent:
-		_sent = true
-		chosen.emit(level)
+## Start poziomu `n`: raz, tylko z otwartego druku.
+func _start(n: int) -> void:
+	if circle == 0 or _busy or _sent or form(n) == null or form(n).locked:
+		return
+	point_form(n)
+	_sent = true
+	AudioHub.play("ui_click")
+	chosen.emit(n)
+
+
+func _hover_form(n: int, on: bool) -> void:
+	if on:
+		point_form(n)
+	elif level == n:
+		point_form(0)
 
 
 func _resume_now() -> void:
@@ -311,8 +293,6 @@ func _resume_now() -> void:
 func _show_step(animate: bool) -> void:
 	var orders := circle > 0
 	_banner.set_title(str(circle_data(circle).get("name_key", "")) if orders else "UI_LEVEL_BOARD_TITLE")
-	_begin.visible = orders
-	_place_begin()
 	if not animate or Settings.reduce_motion:
 		_settle()
 		return
@@ -333,10 +313,10 @@ func _show_step(animate: bool) -> void:
 		tw.tween_property(_art, "scale", Vector2.ONE, STEP_S * 2.0)
 		for i in _forms.size():
 			var f := _forms[i]
-			f.position.y = ORDERS_Y + SLIDE
+			f.position.y = _orders_y + SLIDE
 			f.modulate.a = 0.0
 			var d := STEP_S * 0.3 + i * STAGGER_S
-			tw.tween_property(f, "position:y", ORDERS_Y, STEP_S).set_delay(d)
+			tw.tween_property(f, "position:y", _orders_y, STEP_S).set_delay(d)
 			tw.tween_property(f, "modulate:a", 1.0, STEP_S * 0.6).set_delay(d)
 	else:
 		tw.tween_property(_desk, "modulate:a", 0.0, STEP_S * 0.6)
@@ -411,26 +391,28 @@ func _step_board(d: Vector2i) -> void:
 	_point(to)
 
 
-## Druk obok; zablokowany nie daje się wybrać – szarpie kłódką.
+## Druk obok (także zablokowany – pokazuje warunek); pierwszy ruch wskazuje domyślny.
 func _step_orders(dx: int) -> void:
-	var f := form(level + dx) if dx != 0 and level + dx >= 1 else null
-	if f == null:
-		return
-	if f.locked:
-		f.refuse()
-	else:
-		pick(f.level)
+	if level == 0:
+		point_form(_want)
+	elif dx != 0:
+		point_form(clampi(level + dx, 1, _forms.size()))
 
 
 func _accept() -> void:
 	if _busy or _sent:
 		return
 	if circle > 0:
-		_confirm()
+		if level == 0:
+			point_form(_want)
+		else:
+			form(level).activate()
 	elif cursor == ON_RESUME:
 		_resume_now()
 	else:
+		_by_keys = true
 		case_card(cursor).activate()
+		_by_keys = false
 
 
 ## Wskaźnik tablicy (klawiatura, pad albo najechanie myszą) – zawsze jeden.

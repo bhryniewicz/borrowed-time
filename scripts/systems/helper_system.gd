@@ -1,5 +1,6 @@
 # Pomocnicy (M6 – P4–P7, D16, D22, Z5, Z6): Kat (executioner) i Spowiednik (confessor), HelperDef w data/helpers/.
-# Zrodla: rekrutacja Ocalonego (helpers.recruit_cost_s × stat recruit_cost_mult piasku), wezel drzewka Maszyny (efekt
+# Zrodla: Ocalony z automatu (reels_survivor_pick, darmowo – jedyna rekrutacja od 22.12.2026), wezel drzewka
+# Maszyny (efekt
 # hire_helper; najem na Ladzie usuniety 21.12.2026), perk (Pact of the Flock – start_with_helper), One Stays
 # (Meta.carried_helper).
 # Miejsca (feedback 14.11.2026 – decyzja autora): pomocnicy BEZ limitu miejsc – helpers.slots_block false (stat
@@ -7,7 +8,7 @@
 # utrzymanie; rekrutacja klasy wymaga wolnej Maszyny jej rodziny
 # (helpers.require_free_machine – wolnych pasujacych Maszyn wiecej niz nieprzypisanych pomocnikow tej klasy), inaczej
 # why no_free_machine. Zrodla bez wyboru (Pakt, postac, One Stays, wezel drzewka – Z2) nie blokuja: pomocnik czeka
-# nieprzypisany. Z11: hire_free_first – pierwsze N najmow/rekrutacji w zyciu za 0 (free_hires_used).
+# nieprzypisany.
 # Przypisanie: jedna Maszyna = jeden pomocnik, rodzina z HelperDef.families; auto-assign, gdy dokladnie jedna
 # pasujaca wolna Maszyna (helpers.auto_assign_single – ROBOCZE).
 # Praca (tick, po SurvivorSystem): Maszyna przyjmuje ofiare (idle albo Seria niepelna) → wybor z pierscieni (D205,
@@ -47,7 +48,6 @@ const CLASS_CHOICE: StringName = &"choice"
 const WHY_HELPERS_FULL: StringName = &"helpers_full"
 ## Feedback 14.11.2026: najem/rekrutacja bez wolnej Maszyny rodziny klasy.
 const WHY_NO_FREE_MACHINE: StringName = &"no_free_machine"
-const WHY_NO_SAND: StringName = &"no_sand"
 const WHY_WRONG_FAMILY: StringName = &"wrong_family"
 const WHY_MACHINE_TAKEN: StringName = &"machine_taken"
 const WHY_SAME_MACHINE: StringName = &"same_machine"
@@ -56,7 +56,6 @@ const WHY_NO_MACHINE: StringName = &"no_machine"
 const FAIL_TAKEN: StringName = &"taken"
 const FAIL_BUSY: StringName = &"machine_busy"
 const SOURCE_UPKEEP: StringName = &"upkeep"
-const SOURCE_RECRUIT: StringName = &"recruit"
 
 
 ## Pomocnik w zyciu.
@@ -90,8 +89,6 @@ var upkeep_sand_ticks: int = 0
 var unpaid_ticks: int = 0
 var hires: int = 0
 var recruits: int = 0
-## Z11: darmowe najmy/rekrutacje zuzyte w zyciu (stat hire_free_first).
-var free_hires_used: int = 0
 ## Pomocnicy usunieci w zyciu (zwolnieni) – ich czas zycia dla helper_alive_s.
 var _gone_alive_ticks: int = 0
 
@@ -112,7 +109,7 @@ static func def_of(cls: StringName) -> HelperDef:
 	return DB.helper(cls) as HelperDef
 
 
-# --- miejsca, koszt -----------------------------------------------------------------------------------------------
+# --- miejsca -----------------------------------------------------------------------------------------------
 
 func slots() -> int:
 	return maxi(0, int(effects.stat(&"helper_slots_start")))
@@ -133,33 +130,6 @@ func can_add_class(cls: StringName) -> Dictionary:
 		var waiting := list.filter(func(h: HelperInst) -> bool: return h.def_id == cls and h.machine < 0).size()
 		if free_machines_for(cls).size() <= waiting:
 			return _no(WHY_NO_FREE_MACHINE)
-	return _ok()
-
-
-## Z11: darmowe najmy/rekrutacje pozostale w zyciu (stat hire_free_first).
-func free_hires_left() -> int:
-	return maxi(0, int(effects.stat(&"hire_free_first")) - free_hires_used)
-
-
-## Z11: zuzywa darmowy najem (wolane przy rekrutacji).
-func use_free_hire() -> void:
-	free_hires_used += 1
-
-
-## Koszt rekrutacji w sekundach piasku (0 = FREE w UI – D89; Z11 – darmowy pierwszy najem).
-func recruit_cost_s() -> float:
-	if free_hires_left() > 0:
-		return 0.0
-	return maxf(0.0, float(DB.balance.get_value("helpers.recruit_cost_s", 0.0)) * effects.stat(&"recruit_cost_mult"))
-
-
-## {ok, why}: miejsce pomocnika (cls – klasa: wolna Maszyna) i piasek na rekrutacje.
-func can_recruit(cls: StringName = &"") -> Dictionary:
-	var ca := can_add_class(cls) if cls != &"" else (_ok() if can_add() else _no(WHY_HELPERS_FULL))
-	if not bool(ca["ok"]):
-		return ca
-	if Run.sand_ticks < DB.balance.s_to_ticks(recruit_cost_s()):
-		return _no(WHY_NO_SAND)
 	return _ok()
 
 
@@ -185,26 +155,18 @@ func add(cls: StringName, origin: StringName) -> HelperInst:
 	return h
 
 
-## Rekrutacja Ocalonego (akcja survivor_recruit, automat): −piasek, pomocnik, auto-assign.
-## machine >= 0 – Maszyna wskazana przez gracza (gdy pasuje). Zwraca {helper, survivor, cost_s, machine}.
-## free = true – bez piasku (automat; helper_recruited {free: true}).
-func recruit(survivor_id: int, cls: StringName, machine: int = -1, free: bool = false) -> Dictionary:
-	var s0 := Run.survivors.pending(survivor_id)
-	var where: StringName = s0.state if s0 != null else &""
-	var cost := 0.0 if free else recruit_cost_s()
-	if not free and free_hires_left() > 0:
-		use_free_hire()
-	if cost > 0.0:
-		Hourglass.remove_sand(DB.balance.s_to_ticks(cost), SOURCE_RECRUIT)
-	var s := Run.survivors.take_for_recruit(survivor_id, cls)
+## Rekrutacja Ocalonego z automatu (reels_survivor_pick) – darmowa: pomocnik + auto-assign -> helper_recruited.
+## Zwraca {helper, survivor, machine}.
+func recruit(s: SurvivorSystem.SurvivorInst, cls: StringName) -> Dictionary:
+	Run.survivors.recruited(s, cls)
 	var h := add(cls, ORIGIN_RECRUIT)
 	recruits += 1
 	EventBus.emit(&"helper_recruited", {
-		"helper": h.id, "class": String(cls), "source": String(where), "survivor": s.id if s != null else -1,
-		"cost_s": cost, "free": free,
+		"helper": h.id, "class": String(cls), "source": String(SurvivorSystem.AT_REELS), "survivor": s.id,
+		"cost_s": 0.0, "free": true,
 	})
-	try_auto_assign(h, machine)
-	return {"helper": h.id, "survivor": s.id if s != null else -1, "cost_s": cost, "machine": h.machine}
+	try_auto_assign(h, -1)
+	return {"helper": h.id, "survivor": s.id, "machine": h.machine}
 
 
 ## Pomocnik z wezla drzewka Maszyny (efekt hire_helper, Z2 – bez ceny; pomocnik moze czekac nieprzypisany).
@@ -599,7 +561,7 @@ func to_json() -> Dictionary:
 			}
 	return {
 		"list": list.map(func(h: HelperInst) -> Dictionary: return helper_json(h)), "count": list.size(),
-		"slots": slots(), "recruit_cost_s": recruit_cost_s(), "hires": hires, "classes": classes,
+		"slots": slots(), "hires": hires, "classes": classes,
 	}
 
 

@@ -1,5 +1,4 @@
-# Wybór poziomu (LevelSelectScreen): teczki i druki z klawiatury / pada, zamknięty Krąg i druk nie dają się otworzyć,
-# przycisk zatwierdzenia trzyma prawy dolny róg także po zmianie kroku.
+# Wybór poziomu (LevelSelectScreen): teczki i druki z klawiatury / pada, zamknięty Krąg i druk nie dają się otworzyć.
 extends GutTest
 
 const SCENE := preload("res://scenes/screens/level_select/level_select.tscn")
@@ -41,7 +40,9 @@ func test_board_and_orders_by_actions() -> void:
 	assert_eq(s.circle, 2)
 	assert_eq(s.level, 2, "pierwszy niezamknięty poziom")
 	_act(s, &"ui_right")
-	assert_eq(s.level, 2, "zablokowany druk nie daje się wybrać")
+	_act(s, &"ui_accept")
+	assert_signal_not_emitted(s, "chosen", "zablokowany druk nie startuje")
+	_act(s, &"ui_left")
 	_act(s, &"ui_left")
 	_act(s, &"ui_accept")
 	_act(s, &"ui_accept")  # drugi Enter w trakcie pieczątki
@@ -88,23 +89,6 @@ func test_pointed_case_slides_document_and_sealed_shows_why() -> void:
 	_act(s, &"ui_right")
 	assert_true(tip.visible)
 	assert_string_contains((tip.find_children("*", "Label", true, false)[0] as Label).text, "II")
-
-
-func test_new_circle_is_painted_once() -> void:
-	LevelEnterFlow._seen.clear()
-	assert_not_null(_screen({"levels": SAMPLE.make(1)}).case_card(2).find_child("Paint", true, false))
-	assert_null(_screen({"levels": SAMPLE.make(1)}).case_card(2).find_child("Paint", true, false))
-	LevelEnterFlow._seen.clear()
-	assert_null(_screen({"levels": SAMPLE.make(1, [1])}).case_card(2).find_child("Paint", true, false), "już grany")
-
-
-func test_begin_stays_in_corner() -> void:
-	var s := _screen({"levels": SAMPLE.make(), "step": 2})
-	await wait_process_frames(2)
-	var want := s.get_viewport_rect().size.max(Vector2(1920, 1080)) - Vector2.ONE * LevelSelectScreen.MARGIN
-	for a: StringName in [&"ui_cancel", &"ui_accept"]:
-		_act(s, a)
-		assert_almost_eq((s._begin.position + s._begin.size).distance_to(want), 0.0, 1.5)
 
 
 func test_resume_bar_only_with_save() -> void:

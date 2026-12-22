@@ -64,9 +64,8 @@ func test_apply_penitent_costs() -> void:
 	assert_almost_eq(Run.effects.stat(&"build_cost_mult_verdict"), 1.15, 0.0001)
 
 
-func test_gambler_survivor_and_sand() -> void:
+func test_gambler_sand() -> void:
 	_start(&"gambler")
-	assert_almost_eq(Run.effects.stat(&"survivor_chance_add"), 5.0, 0.0001)
 	assert_almost_eq(Run.effects.stat(&"sand_rate_mult"), 1.05, 0.0001, "AC: tempo 1,05 S/S")
 	# D151: plus/minus nie zwalnia piasku (tempo >= 1).
 	assert_gte(Run.effects.stat(&"sand_rate_mult"), 1.0)

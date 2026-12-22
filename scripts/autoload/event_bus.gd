@@ -101,10 +101,11 @@ signal trough_deepened(payload: Dictionary)
 ## grade 1–3 (poziom okrzyku nad maszyna: reels.symbols[].grade), wild_cells: [pola z wildem w tej wygranej; sym =
 ## symbol, jako ktory liczy sie linia – ReelWild, reels.wild]}], wild_cells (wszystkie pola wildow w wygranych),
 ## total: {blood, souls, sand (s)}, tier 0–3,
-## cost: {sand (s)}, mode "normal", bonus_triggered (wyzwalacz reels.bonus.triggers: tier >= tier_min albo
-## linia sym_line -> tryb bonus), bonus_spins (darmowe spiny bonusu po tym spinie), survivor_pending (Ocaleni
+## cost: {sand (s)}, mode "normal", bonus_triggered (linia 3×
+## reels.bonus.triggers.sym_line -> tryb bonus), bonus_spins (darmowe spiny bonusu po tym spinie),
+## survivor_pending (Ocaleni
 ## z automatu czekajacy na wybor po tym spinie – linia res "survivor", amount = liczba), survivor_routed: [miejsce
-## alembic|threshold] (Ocaleni skierowani domyslna trasa, gdy zadna z 3 opcji nie byla dostepna), trigger_sym,
+## souls] (Ocaleni zamienieni na Dusze, gdy zadna z 3 opcji nie byla dostepna), trigger_sym,
 ## streak, okrzyk: shout_tier 0–4, shout_mult (×N, 0 = brak), shout_mult_src ("streak" seria | "payout" wyplata linii
 ## >= tier4_payout_x × baza; "" gdy mult 0), shout_streak; respin: respin, respin_reel,
 ## full_total, class_power}. Przy bonus_triggered / survivor_pending > 0 pauza logiki (Hourglass.PAUSE_REELS_BONUS /
@@ -177,6 +178,18 @@ signal counter_restocked(payload: Dictionary)
 ## Platny reset sklepu (21.12.2026) {currency, price, resets, offer, life_time_s}.
 @warning_ignore("unused_signal")
 signal counter_reset(payload: Dictionary)
+## Godzina na kredyt (22.12.2026, CreditSystem): oferta {timer_s, sand_s, wave, life_time_s}.
+@warning_ignore("unused_signal")
+signal credit_offered(payload: Dictionary)
+## Wzieta {term, kind, amount, crystal, shackles, sand_s, life_time_s}.
+@warning_ignore("unused_signal")
+signal credit_taken(payload: Dictionary)
+## Timer minal {life_time_s}.
+@warning_ignore("unused_signal")
+signal credit_expired(payload: Dictionary)
+## Ekran zamkniety bez wziecia {timer_s, life_time_s}.
+@warning_ignore("unused_signal")
+signal credit_declined(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal boost_started(payload: Dictionary)
 @warning_ignore("unused_signal")
@@ -213,8 +226,10 @@ signal perk_option_chosen(payload: Dictionary)
 # M6 – Ocaleni, Alembik, pomocnicy (API.md §3)
 @warning_ignore("unused_signal")
 signal survivor_decided(payload: Dictionary)
+## Nieemitowane od 22.12.2026 (bez kart i Progu) – do usuniecia, gdy UI przestanie sie podpinac (tab_bits.gd).
 @warning_ignore("unused_signal")
 signal survivor_auto_routed(payload: Dictionary)
+## Nieemitowane od 22.12.2026 (bez kart i Progu) – do usuniecia, gdy UI przestanie sie podpinac (tab_bits.gd).
 @warning_ignore("unused_signal")
 signal survivor_to_threshold(payload: Dictionary)
 @warning_ignore("unused_signal")
@@ -225,9 +240,8 @@ signal alembic_ready(payload: Dictionary)
 signal alembic_collected(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal cauldron_bought(payload: Dictionary)
-## Alembik – 3 komory (17.12.2026, AlembicChambers): kazde wlozenie Ocalonego do komory (alembic_insert,
-## survivor_alembic, trasa domyslna, automat) {chamber, kind "survivor", id (SurvivorInst), table (common|innocent|
-## special), time_s, from card|threshold|reels, weight, rare_kind}. Obok – jak dotad – alembic_started.
+## Alembik – 3 komory (AlembicChambers): Ocalony z automatu w komorze {chamber, kind "survivor", id, table, time_s,
+## from (reels)}. Obok alembic_started.
 @warning_ignore("unused_signal")
 signal alembic_inserted(payload: Dictionary)
 @warning_ignore("unused_signal")
@@ -269,12 +283,9 @@ signal trophy_special_unseen(payload: Dictionary)
 ## MARTWE od 21.12.2026 (Chor usuniety, nikt nie emituje) – zostaje, poki slucha go cellar.gd (RosaryPanel).
 @warning_ignore("unused_signal")
 signal rosary_offered(payload: Dictionary)
+## Nieemitowane od 22.12.2026 (bez Lat) – do usuniecia, gdy UI przestanie sie podpinac.
 @warning_ignore("unused_signal")
 signal years_changed(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal years_stream_started(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal years_stream_ended(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal chute_upgraded(payload: Dictionary)
 ## Z08 (D207): nowy pierscien wykuty w Ladzie (Tlum) – efekt wbicia w sciane z iskrami (Grafik/Animator).
@@ -339,8 +350,6 @@ signal rings_shuffled(payload: Dictionary)
 
 # M9 – Lata, Niepokoj, Kajdany, Scena Demona, koniec gry, Ostatnia Szansa (API.md §3)
 @warning_ignore("unused_signal")
-signal years_spent(payload: Dictionary)
-@warning_ignore("unused_signal")
 signal unrest_stage(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal shackle_offer(payload: Dictionary)
@@ -348,26 +357,21 @@ signal shackle_offer(payload: Dictionary)
 signal shackle_picked(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal shackle_skipped(payload: Dictionary)
+## Nieemitowane od 22.12.2026 (bez Lat) – do usuniecia, gdy UI przestanie sie podpinac.
 @warning_ignore("unused_signal")
 signal stage_sealed(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal seal_armed(payload: Dictionary)
+## Nieemitowane od 22.12.2026 (bez Lat) – do usuniecia, gdy UI przestanie sie podpinac.
 @warning_ignore("unused_signal")
 signal shackle_broken(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal demon_scene_started(payload: Dictionary)
+## Nieemitowane od 22.12.2026 (bez Lat) – do usuniecia, gdy UI przestanie sie podpinac.
 @warning_ignore("unused_signal")
 signal demon_scene_step(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal demon_scene_ended(payload: Dictionary)
+## Nieemitowane od 22.12.2026 (bez Lat) – do usuniecia, gdy UI przestanie sie podpinac.
 @warning_ignore("unused_signal")
 signal game_won(payload: Dictionary)
+## Nieemitowane od 22.12.2026 (bez Lat) – do usuniecia, gdy UI przestanie sie podpinac.
 @warning_ignore("unused_signal")
 signal bloody_hour(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal last_chance_armed(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal last_chance_used(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal circle_changed(payload: Dictionary)
 # M10 – drzewko Maszyny (API.md §3.y)

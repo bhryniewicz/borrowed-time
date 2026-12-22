@@ -118,14 +118,13 @@ static func scar_tree_json() -> Dictionary:
 	return {"scars": Meta.scars, "affordable": afford, "buy_in_life": false}
 
 
-## Drzwi BACKROOM n: rzeczy czekajace na decyzje/odbior na Zapleczu – Ocaleni na Progu, nowe Trofea (od wizyty
+## Drzwi BACKROOM n: rzeczy czekajace na decyzje/odbior na Zapleczu – nowe Trofea (od wizyty
 ## w Hakowni), gotowe kotly Alembiku. count = suma; skladniki osobno.
 static func backroom_json() -> Dictionary:
-	var thr := Run.survivors.threshold.size() if Run.survivors != null else 0
 	var tro := Run.trophies.unseen if Run.trophies != null else 0
 	var alc := 0
 	if Run.survivors != null:
 		for c: Dictionary in (Run.survivors.alembic_json()["cauldrons"] as Array):
 			if c.has("result"):
 				alc += 1
-	return {"count": thr + tro + alc, "threshold": thr, "trophies": tro, "alembic_ready": alc}
+	return {"count": tro + alc, "trophies": tro, "alembic_ready": alc}

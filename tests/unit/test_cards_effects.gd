@@ -213,12 +213,23 @@ func test_loan_paused_timer_stops() -> void:
 	Hourglass.pop_pause(&"debug")
 
 
-func test_snuffed_candle_plays_fallback() -> void:
+## 22.12.2026: karty po Latach i Chorze przerobione – dzialaja same (bez fallback_card).
+func test_reworked_cards_work() -> void:
 	rec = Recorder.new(["card_fallback"])
-	var s0 := Run.sand_ticks
+	var souls_mult := Run.effects.stat(&"souls_mult")
 	_card(&"snuffed_candle")
-	assert_eq(rec.count("card_fallback"), 1, "bez Chóru → Sypki Piasek")
+	assert_lt(Run.effects.stat(&"souls_mult"), souls_mult)
+	_card(&"warm_choir")
+	assert_almost_eq(Run.effects.stat(&"alembic_time_mult"), 0.75, 0.0001)
+	var blood := Run.blood
+	_card(&"decade_returned")
+	assert_eq(Run.blood - blood, int(DB.balance.get_value("cards.tide_blood")))
+	_card(&"year_reclaimed")
+	assert_eq(Run.crystal_count(&"quartz"), 1)
+	var s0 := Run.sand_ticks
+	_card(&"lost_year")
 	assert_lt(Run.sand_ticks, s0)
+	assert_eq(rec.count("card_fallback"), 0)
 
 
 func test_brittle_next_crystal() -> void:
@@ -293,14 +304,6 @@ func test_hot_streak_and_clotting() -> void:
 	assert_eq(Run.streak.level, 3, "Passa nie wygasa 0:30")
 	_card(&"clotting")
 	assert_eq(Run.streak.level, 0, "Krzepnięcie")
-
-
-func test_years_cards() -> void:
-	DB.balance.override("years.enabled", true)  # 21.12.2026: Lata wylaczone w danych – test starej mechaniki
-	_card(&"decade_returned")
-	assert_eq(Run.years, 10.0)
-	_card(&"lost_year")
-	assert_eq(Run.years, 7.0, "−3 Lata")
 
 
 func test_same_card_refreshes() -> void:

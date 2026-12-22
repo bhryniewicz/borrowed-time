@@ -14,7 +14,7 @@
 # okno: pauza &"tutorial_modal" (w zyciu), kroki `steps` [{key, hint_target}] (brak = jeden krok z key/hint_target),
 # tutorial_step {flag, index, count, key, args, hint_target, target} na kazdy krok; akcja tutorial_next -> nastepny
 # krok, po ostatnim tutorial_closed {flag, count, reason} + pop_pause i dopiero wtedy flaga w Meta. Okno wychodzi,
-# gdy nie ma innego okna, menu pauzy, nakladki Lat (chyba ze screen wpisu = ta nakladka) i ekran zgadza sie ze
+# gdy nie ma innego okna, menu pauzy, nakladki Kajdan (chyba ze screen wpisu = ta nakladka) i ekran zgadza sie ze
 # `screen`; czeka bez limitu (bez queue_ttl_s / queue_max). Stan okna jest statyczny (active) – zyje tez miedzy
 # zyciami (trigger_meta); kolejka okien miedzy zyciami: waiting. modal_enabled = false (testy GUT, runner
 # --tutorial=legacy) = wszystkie wpisy jak niemodalne (stara sciezka przez demon.say).
@@ -229,7 +229,7 @@ static func priority_of(entry: Dictionary) -> int:
 
 
 ## Ekran, na ktorym kwestia moze wyjsc: any (zawsze), cellar (Piwnica bez otwartego ekranu i nakladki), <id> –
-## ten ekran decyzji (Run.screen() albo nakladka Lat).
+## ten ekran decyzji (Run.screen() albo nakladka Kajdan).
 static func screen_ok(entry: Dictionary) -> bool:
 	var s := str(entry.get("screen", SCREEN_ANY))
 	if s == SCREEN_ANY or s == "":
@@ -428,7 +428,7 @@ static func modal_active() -> bool:
 
 
 ## Czy okno wpisu moze wyjsc teraz: brak innego okna, samouczek wlaczony, menu (pauzy i glowne) zamkniete, nakladka
-## Lat tylko gdy screen wpisu = ta nakladka, ekran zgodny ze `screen` (screen_ok).
+## Kajdan tylko gdy screen wpisu = ta nakladka, ekran zgodny ze `screen` (screen_ok).
 static func modal_ready(entry: Dictionary) -> bool:
 	if not active.is_empty() or skipped() or GameAPI.menu_open or GameAPI.main_menu_open:
 		return false

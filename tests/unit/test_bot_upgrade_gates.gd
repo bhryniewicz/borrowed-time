@@ -4,8 +4,8 @@ extends GutTest
 # i path_whole (lista `nodes` dopiero, gdy budzet pokrywa cala brakujaca sciezke, potem naraz). Bez nowych kluczy
 # zachowanie jak przed bramkami. Bot dziala tylko przez available_actions()/decide() (wym. 4).
 
-## D269: droga do ŁAŃCUCHA OKUPU (hook_dr_3) – hook_dr_1 planowany (przelotowy, nie kupowany).
-const PATH := ["hook_dr_0", "hook_dr_2", "hook_dr_3"]
+## Trzy kupowalne wezly haka: hook_dr_1 planowany (przelotowy), hook_dr_3 od 21.12.2026 niekupowalny (martwy Okup).
+const PATH := ["hook_dr_0", "hook_dr_2", "hook_wv_0"]
 
 func before_each() -> void:
 	EventBus.disable_log()
@@ -84,7 +84,7 @@ func test_path_closed_excludes_listed_everywhere() -> void:
 func test_path_cost_counts_missing_only() -> void:
 	var ups := {"nodes": [{"id": "hook_dr_0", "state": "installed", "price": 10},
 		{"id": "hook_dr_1", "state": "planned", "price": 15}, {"id": "hook_dr_2", "state": "locked", "price": 25},
-		{"id": "hook_dr_3", "state": "locked", "price": 40}]}
+		{"id": "hook_wv_0", "state": "locked", "price": 40}]}
 	var pol := {"nodes": PATH}
 	assert_almost_eq(BotBase.path_cost(pol, ups), 65.0, 0.001)
 	assert_false(BotBase.path_whole_open(pol, ups, 64.0))

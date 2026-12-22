@@ -8,11 +8,10 @@
 # --notut: bez samouczka (Settings.tutorial_skip) – zrzut Piwnicy bez okna samouczka.
 # Stany: cellar_say (komentarz demona – od 21.12 dymek go NIE pokazuje),
 #   cellar_tut (kwestia samouczka w dymku), backroom (Zaplecze), alembic, build (Warsztat),
-#   scene (Scena Demona, krok 1, widok z fazą), summary (Koniec życia).
+#   summary (Koniec życia).
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
-const SCENE := preload("res://scenes/screens/demon_scene/demon_scene.tscn")
 
 var _state := "cellar_say"
 var _phase := 1
@@ -60,15 +59,6 @@ func _setup() -> void:
 		"build":
 			_d("debug_buy_schematics")
 			_d("open_build")
-		"scene":
-			var layer := CanvasLayer.new()
-			layer.layer = 40
-			add_child(layer)
-			var sc := SCENE.instantiate() as DemonSceneScreen
-			sc.set_view({"step": 1, "steps": 3, "threshold": 100, "line_key": "DEMON_SCENE_1",
-				"line_args": {"threshold": 100, "cut": 10, "pct": 10}, "years_from": 100, "years_to": 90,
-				"demon_phase": _phase})
-			layer.add_child(sc)
 		"summary":
 			Meta.tutorial_flags = {"FIRST_SCAR_TREE": true, "FIRST_PERK": true}
 			GameAPI.advance(DB.balance.s_to_ticks(400.0))

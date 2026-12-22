@@ -163,8 +163,10 @@ static func settle(summary: Dictionary) -> void:
 	summary["circle_done"] = is_done(c)
 	summary["circle_unlocked"] = 0
 	summary["new_best_wave"] = _record_best(c, lv, reached, DB.balance.ticks_to_s(Run.life_time_ticks))
+	summary["new_best_time"] = false
 	if not closed or not exists(c, lv):
 		return
+	summary["new_best_time"] = _record_time(c, lv, DB.balance.ticks_to_s(Run.life_time_ticks))
 	Meta.wins += 1
 	var first := not is_closed(c, lv)
 	var was_locked := lv < level_count() and state(c, lv + 1) == STATE_LOCKED
@@ -202,6 +204,20 @@ static func _record_best(circle: int, level: int, wave: int, time_s: float) -> b
 	return true
 
 
+## Najkrotszy czas zamkniecia poziomu (Meta.level_times). true = nowy rekord (takze pierwsze zamkniecie).
+static func _record_time(circle: int, level: int, time_s: float) -> bool:
+	var old := best_time(circle, level)
+	if time_s <= 0.0 or (old > 0.0 and time_s >= old):
+		return false
+	Meta.level_times[key(circle, level)] = time_s
+	return true
+
+
+## Najlepszy czas zamkniecia [s]; 0 = poziom niezaliczony.
+static func best_time(circle: int, level: int) -> float:
+	return float(Meta.level_times.get(key(circle, level), 0.0))
+
+
 ## circle_seen: obrazek teczki otwartego Kregu zostal namalowany (raz na Krag, trwale) -> circle_seen {circle}.
 static func mark_seen(circle: int) -> Dictionary:
 	if is_circle_unlocked(circle) and not Meta.circles_seen.has(circle):
@@ -233,7 +249,8 @@ static func to_json() -> Dictionary:
 			var best: Variant = Meta.level_best.get(key(c, lv), null)
 			list.append({"level": lv, "name_key": str(d.get("name_key", "")), "desc_key": str(d.get("desc_key", "")),
 				"state": state(c, lv), "unlock_why": unlock_why(c, lv), "sand_mult": sand_mult(lv),
-				"waves": waves(c, lv), "best": (best as Dictionary).duplicate() if best is Dictionary else null})
+				"waves": waves(c, lv), "best": (best as Dictionary).duplicate() if best is Dictionary else null,
+				"best_time_s": best_time(c, lv)})
 		circles.append({"circle": c, "name_key": "UI_CIRCLE_TITLE_%d" % c, "art_id": "circle_art_%d" % c,
 			"unlocked": is_circle_unlocked(c), "done": is_done(c), "seen": Meta.circles_seen.has(c),
 			"levels": list})

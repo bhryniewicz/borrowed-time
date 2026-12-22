@@ -339,51 +339,6 @@ static func section(r: Rect2, accent: Color = Pal.PANEL) -> J4Box:
 	return b
 
 
-## Karta czekającego na Progu (wzorzec Chóru/Alembiku v3): postać z opaską, nazwa 24, rodzaj · Grzech, wycena w
-## Duszach i Maszyna. Rzadki – pierścień `blood`; wybrany – `bone`. Klik obsługuje ekran.
-static func threshold_card(s: Dictionary, selected: bool, w: float) -> J4Box:
-	var accent := Pal.BONE if selected else (Pal.BLOOD if SurvivorBits.is_rare(s) else Pal.PANEL)
-	var b := J4Box.make([[Pal.INK, 3], [accent, 3]], Pal.VOID, 0, Vector4(14, 8, 14, 8))
-	b.custom_minimum_size = Vector2(w, 0)
-	var row := UiBits.hbox(16)
-	row.alignment = BoxContainer.ALIGNMENT_BEGIN
-	var v := SurvivorBits.victim_view(s, 3)
-	v.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(v)
-	var col := UiBits.vbox(2)
-	col.add_child(J4Bits.label(SurvivorBits.kind_text(s), &"LabelTitle", Pal.BONE))
-	var kind := str(s.get("kind", "common"))
-	var parts: Array[String] = []
-	var kind_l := String(TranslationServer.translate("UI_KIND_%s" % kind.to_upper()))
-	if kind_l != SurvivorBits.kind_text(s):
-		parts.append(kind_l)
-	var line := " · ".join(parts)
-	col.add_child(J4Bits.label(line, &"LabelLabel", Pal.BONE_SHADE))
-	var val := UiBits.hbox(6)
-	val.alignment = BoxContainer.ALIGNMENT_BEGIN
-	val.add_child(UiBits.currency_icon("souls"))
-	val.add_child(J4Bits.label(str(SurvivorBits.souls_of(s)), &"LabelLabel", Pal.FLESH))
-	col.add_child(val)
-	if int(s.get("machine", -1)) >= 0:
-		var m := J4Bits.label("· " + String(TranslationServer.translate("UI_FROM_FMT")).format(
-			{"m": SurvivorBits.machine_name(int(s["machine"]))}), &"LabelLabel", Pal.FLESH_DARK)
-		m.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		m.custom_minimum_size = Vector2(w - 130, 0)
-		col.add_child(m)
-	row.add_child(col)
-	b.add_child(row)
-	b.mouse_filter = Control.MOUSE_FILTER_STOP
-	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	return b
-
-
-## Rzadcy pierwsi (tylko kolejność pokazania).
-static func threshold_sorted() -> Array:
-	var list := SurvivorBits.threshold()
-	var rare := list.filter(func(s: Variant) -> bool: return SurvivorBits.is_rare(s as Dictionary))
-	return rare + list.filter(func(s: Variant) -> bool: return not SurvivorBits.is_rare(s as Dictionary))
-
-
 ## Pasek z segmentami (głosy Chóru): `n` z `total` zapełnionych `grace`, reszta `void`.
 static func segments(n: int, total: int, w: float) -> HBoxContainer:
 	var row := UiBits.hbox(6)

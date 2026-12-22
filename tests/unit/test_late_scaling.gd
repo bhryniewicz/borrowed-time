@@ -17,18 +17,6 @@ func after_each() -> void:
 	Meta.reset()
 
 
-func test_wave_plus_one_per_25_years_max_3() -> void:
-	var w0 := Run.chute.wave_size()
-	Run.years_peak = 24.0
-	assert_eq(Run.chute.wave_size(), w0)
-	Run.years_peak = 25.0
-	assert_eq(Run.chute.wave_size(), w0 + 1)
-	Run.years_peak = 74.0
-	assert_eq(Run.chute.wave_size(), w0 + 2)
-	Run.years_peak = 1000.0
-	assert_eq(Run.chute.wave_size(), w0 + int(DB.balance.get_value("chute.years_wave_max", 0)), "max +3")
-
-
 func test_same_tier_machine_x13() -> void:
 	var def := DB.machine(&"iron_maiden") as MachineDef
 	var c0 := Run.machines.build_cost(def)

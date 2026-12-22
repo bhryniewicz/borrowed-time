@@ -37,7 +37,7 @@ func _pull() -> Dictionary:
 
 func test_spin_grid_size_and_known_symbols() -> void:
 	var known := ReelSystem.symbol_ids()
-	assert_eq(known, ["blood", "soul", "skull", "key", "crown", "hourglass", "seal", "survivor", "wild"] as Array[String])
+	assert_eq(known, ["blood", "soul", "skull", "key", "crown", "hourglass", "seal", "survivor"] as Array[String])
 	for _i in 50:
 		var r := Run.reels.spin()
 		var g: Array = r["grid"]
@@ -62,7 +62,7 @@ func test_same_seed_same_sequence() -> void:
 func test_line_detection() -> void:
 	var lines := ReelSystem.line_defs()
 	assert_eq(lines.size(), 8, "3 poziome + 2 ukosne + 3 pionowe")
-	var g := ["blood", "blood", "blood", "key", "skull", "crown", "soul", "seal", "skull"]
+	var g := ["blood", "blood", "blood", "key", "skull", "crown", "soul", "hourglass", "skull"]
 	assert_eq(ReelSystem.hits(g, lines), [0] as Array[int])
 	var all_same: Array = []
 	for _i in 9:
@@ -70,7 +70,7 @@ func test_line_detection() -> void:
 	assert_eq(ReelSystem.hits(all_same, lines), [0, 1, 2, 3, 4, 5, 6, 7] as Array[int])
 	var diag := ["crown", "key", "skull", "blood", "crown", "key", "skull", "blood", "crown"]
 	assert_eq(ReelSystem.hits(diag, lines), [3] as Array[int])
-	var anti := ["soul", "key", "seal", "blood", "seal", "key", "seal", "blood", "crown"]
+	var anti := ["soul", "key", "crown", "blood", "crown", "key", "crown", "blood", "soul"]
 	assert_eq(ReelSystem.hits(anti, lines), [4] as Array[int])
 	assert_eq(ReelSystem.hits(["a", "b", "c", "d", "e", "f", "g", "h", "i"], lines), [] as Array[int])
 	assert_eq(ReelSystem.hits([], lines), [] as Array[int])
@@ -80,11 +80,7 @@ func test_spin_lines_match_grid() -> void:
 	Rng.set_seed(7)
 	for _i in 200:
 		var r := Run.reels.spin()
-		var exp: Array[int] = []
-		for i in ReelSystem.hits(r["grid"], ReelSystem.line_defs()):
-			if r["grid"][ReelSystem.line_defs()[i][0]] != "seal":
-				exp.append(i)
-		assert_eq(r["lines"], exp)
+		assert_eq(r["lines"], ReelSystem.hits(r["grid"], ReelSystem.line_defs()))
 
 
 func test_pull_lever_listed_during_life() -> void:
@@ -131,7 +127,7 @@ func test_decide_emits_and_snapshot() -> void:
 	assert_eq(snap["cols"], 3)
 	assert_eq(snap["rows"], 3)
 	assert_true(bool(snap["enabled"]))
-	assert_eq(snap["symbols"], ["blood", "soul", "skull", "key", "crown", "hourglass", "seal", "survivor", "wild"])
+	assert_eq(snap["symbols"], ["blood", "soul", "skull", "key", "crown", "hourglass", "seal", "survivor"])
 	assert_eq((snap["lines"] as Array).size(), 8)
 	assert_eq(snap["grid"], _events[1]["grid"])
 	assert_eq(snap["hit_lines"], _events[1]["lines"])
@@ -191,16 +187,9 @@ func test_win_grade_from_data() -> void:
 	DB.reset_overrides()
 
 
-## Decyzja autora 21.12.2026: trzy Pieczecie nic nie daja – ani rozrzucone, ani w linii.
-func test_seals_give_nothing() -> void:
-	assert_eq(ReelSystem.wins_for(_grid("seal,a,b,c,seal,d,e,f,seal")), [])
-	assert_eq(ReelSystem.wins_for(_grid("seal,seal,seal,a,b,c,d,e,f")), [])
-	assert_eq(ReelSystem.wins_for(_grid("seal,a,b,seal,c,d,seal,e,f")), [])
-
-
 func test_wins_order_lines_total_tier() -> void:
-	# linia 1 (blood), linia 2 (soul), gorny rzad z pieczeci nic nie daje
-	var g := _grid("seal,seal,seal,blood,blood,blood,soul,soul,soul")
+	# linia 1 (blood), linia 2 (soul), gorny rzad bez trafienia
+	var g := _grid("key,skull,key,blood,blood,blood,soul,soul,soul")
 	var w := ReelSystem.wins_for(g)
 	assert_eq(w.map(func(x: Dictionary) -> int: return x["line"]), [1, 2])
 	assert_eq(ReelSystem.total_of(w), {"blood": 6.0, "souls": 6.0, "sand": 0})

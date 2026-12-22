@@ -752,7 +752,7 @@ func _draw_logo(lc: Vector2) -> void:
 		_blit(_under, "melt", _frame("melt", _t - ho), lc)
 
 
-## Podpis „N LINIE NARAZ” (2 klatki sylwetki przy wejściu i wyjściu); przy scatterze bez podpisu.
+## Podpis „N LINIE NARAZ” (2 klatki sylwetki przy wejściu i wyjściu).
 func _draw_sub(lc: Vector2) -> void:
 	var n := _lines()
 	var ho := _handoff()
