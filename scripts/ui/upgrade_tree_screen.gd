@@ -1114,8 +1114,9 @@ func _build_panel() -> void:
 	sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_side.add_child(sp)
 	_side.add_child(_areas_box())
-	var back := PlaqueButton.make("‹ " + tr("UI_BACK"), Vector2(0, 64))
-	back.tooltip_text = tr("UI_BACK_TO_CELLAR") + " · " + tr("UI_ESC")
+	var back := ArrowButton.back_small()
+	back.tip_at = ArrowButton.Tip.SIDE
+	back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	back.focus_mode = Control.FOCUS_NONE
 	back.pressed.connect(func() -> void: close_requested.emit())
 	_side.add_child(back)

@@ -77,10 +77,9 @@ func test_accept_on_ready_screen_goes_next() -> void:
 
 
 func test_single_button() -> void:
-	for style in [1, 2, 3]:
-		NextButton.style = style
-		assert_eq(_screen().find_children("*", "BaseButton", true, false).size(), 1, "tylko „dalej”")
-	NextButton.style = 1
+	var s := _screen()
+	assert_eq(s.find_children("*", "BaseButton", true, false).size(), 1, "tylko „dalej”")
+	assert_eq(s._next_btn.tip_text(), tr("UI_NEXT_STEP"), "napis w dymku")
 
 
 func test_banner_by_result() -> void:

@@ -14,7 +14,6 @@ const VIEW := Vector2(1120, 630)  # obraz w ramie (16:9, jak mapa malowania)
 const ART_SIZE := Vector2i(960, 540)
 const NOTE_Y := 836
 const NOTE_W := 1120
-const BTN_SIZE := Vector2(320, 75)
 const UI_FADE_S := 0.4
 const BACK_SIZE := Vector2i(24, 14)  # tło: mini art zmniejszony (filtr liniowy = rozmycie)
 const BACK_A := 0.5
@@ -46,13 +45,13 @@ func _ready() -> void:
 	var banner := ScreenBanner.attach(self, "UI_CIRCLE_TITLE_%d" % n)
 	var note := _note(n)
 	add_child(note)
-	var b := PlaqueButton.make(tr("UI_CONTINUE_CAPS"), BTN_SIZE, true)
+	var b := ArrowButton.forward("UI_CONTINUE_CAPS")
+	b.default_action = true
 	b.name = "Continue"
 	b.focus_mode = Control.FOCUS_NONE
 	b.pressed.connect(_continue)
 	ScreenFit.mark(b, &"end", &"end")
 	add_child(b)
-	b.size = b.get_combined_minimum_size()
 	b.position = Vector2(1920 - MARGIN, 1080 - MARGIN) - b.size
 	_ui = [banner, note, b]
 	for c in _ui:

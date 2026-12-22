@@ -5,7 +5,10 @@
 #   [--char=<id>] [--locked=<id,id>] [--unlock=<id>] [--tour=<id,id,…>] [--hold=<s>] [--hover=<id>] \
 #   [--locale=pl] [--motion=reduced]
 #   [--alive=0|1] [--confirm-fx=0|1] [--begin=1] [--press=<s>]
-#   [--begin-style=1..4] [--info-style=1..3] [--no-begin=1]  – próbki wyglądu
+#   [--wrap=stone|stamp|seal|ticket] [--sign=check|ok] [--hover-begin=1]
+#   [--info-style=1..3] [--no-begin=1]  – próbki wyglądu
+#   --wrap – opakowanie przycisku-strzałki, --sign – ptaszek (stone) albo „OK” (stamp)
+#   --hover-begin=1 – kursor na przycisku startu
 #   --no-begin – bez przycisku startu (czyste tło do projektu przycisku)
 #   --alive   – żywa ilustracja, --confirm-fx=1 zasłona
 #   --begin   – po trasie naciśnij start (film zatwierdzenia), wyjście 0,5 s po rozpoczęciu życia
@@ -25,6 +28,7 @@ var _hold := 1.0
 var _tour: PackedStringArray = []
 var _hover := ""
 var _begin := false
+var _hover_begin := false
 var _no_begin := false
 var _press := -1.0
 var _screen: Control
@@ -59,8 +63,12 @@ func _ready() -> void:
 			CharEnterFx.confirm_fx = v != "0"
 		elif a.begins_with("--begin="):
 			_begin = v != "0"
-		elif a.begins_with("--begin-style="):
-			CharBeginButton.style = int(v)
+		elif a.begins_with("--wrap="):
+			ArrowButton.wrap = StringName(v)
+		elif a.begins_with("--sign="):
+			ArrowButton.forward_kind = StringName(v)
+		elif a == "--hover-begin=1":
+			_hover_begin = true
 		elif a.begins_with("--info-style="):
 			CharInfoBody.layout = int(v)
 		elif a.begins_with("--no-begin="):
@@ -98,6 +106,8 @@ func _run() -> void:
 		var t := _stone(_hover)
 		if t != null:
 			_move(t.get_global_rect().get_center())
+	if _hover_begin:
+		_move((_screen.get_node("BeginLife") as Control).get_global_rect().get_center())
 	if _tour.is_empty() and not _begin:
 		return
 	await _wait(_hold)
@@ -111,6 +121,7 @@ func _run() -> void:
 	if _begin:
 		var b := _screen.get_node("BeginLife") as Control
 		_move(b.get_global_rect().get_center())
+		await _wait(_hold)  # widać najechanie i dymek
 		var t0 := Engine.get_process_frames()
 		EventBus.life_started.connect(func(_p: Dictionary) -> void:
 			print("probe character_select: life_started +%d kl." % (Engine.get_process_frames() - t0)))

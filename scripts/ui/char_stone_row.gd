@@ -3,7 +3,7 @@
 # ze slotu `reel_i`, jak PerkStrip / ReelGrid), przyciemniony mnożnikiem; na nim glif postaci (`char_glyph_<id>`:
 # klucz, tasak, krzyż, trzy karty, zegar). Postać zablokowana – kamień prawie czarny i duży znak zapytania
 # (`char_glyph_unknown`). Wybór tylko klikiem w kamień (sygnał `picked`) – bez strzałek.
-# Wybrany kamień = samo podświetlenie w kolorze postaci (CharEnterFx.COL; decyzja autora 23.12.2026: bez ramek):
+# Wybrany kamień = samo podświetlenie w kolorze światła postaci (CharEnterFx.COL `glow`; autor 23.12.2026: bez ramek):
 # ciasna jasna obwódka światła tuż przy kamieniu (`char_stone_glow_rim`) i szeroka miękka poświata
 # (`char_stone_glow_soft`), lekko pulsująca. Najechany – słabsza wersja tej samej poświaty. „Ogranicz ruch” – od razu
 # i bez pulsu. Nic nie liczy.
@@ -21,6 +21,7 @@ const SHADOW := Vector2(5, 5)
 const RIM_ID := &"char_stone_glow_rim"
 const SOFT_ID := &"char_stone_glow_soft"
 const GLOW_PAD := 56.0  # px poświaty wokół kamienia (gen_char_begin.py)
+const GLOW := 0.75  # siła poświaty (autor 23.12.2026: lekko słabsza)
 const GLOW_HOVER := 0.45  # siła przy najechaniu (wybrany = 1)
 const SOFT_MIX := 0.35  # domieszka ciemniejszego koloru postaci w szerokiej poświacie
 const PULSE_S := 2.2
@@ -129,10 +130,10 @@ func _draw() -> void:
 		if _glow[i] <= 0.0:
 			continue
 		var c := CharEnterFx.colors(str((_items[i] as Dictionary).get("id", "")))
-		var rim: Color = c["rim"]
+		var rim: Color = c["glow"]
 		var at := _tiles[i].position - Vector2.ONE * GLOW_PAD
-		draw_texture(UiAssets.texture(SOFT_ID), at, Color(rim.lerp(c["main"], SOFT_MIX), _glow[i] * pulse))
-		draw_texture(UiAssets.texture(RIM_ID), at, Color(rim, _glow[i] * lerpf(1.0, pulse, 0.4)))
+		draw_texture(UiAssets.texture(SOFT_ID), at, Color(rim.lerp(c["main"], SOFT_MIX), _glow[i] * pulse * GLOW))
+		draw_texture(UiAssets.texture(RIM_ID), at, Color(rim, _glow[i] * lerpf(1.0, pulse, 0.4) * GLOW))
 
 
 func selected() -> int:

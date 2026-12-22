@@ -2,12 +2,12 @@
 # przykładowymi (jak payload `life_settled`), bez rozgrywki. Bez zapisu Meta i ustawień.
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/life_summary_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 40 -- \
-#   [--locale=pl] [--motion=reduced] [--rows=N] [--won=1] [--best=1] [--next-style=1|2|3] [--done=1] [--quit=<s>]
+#   [--locale=pl] [--motion=reduced] [--rows=N] [--won=1] [--best=1]
+#   [--wrap=stone|stamp|seal|ticket] [--done=1] [--quit=<s>]
 #   [--center=1]
 #   --rows – ile wierszy premii (1..5, domyślnie 5); --won=1 – po wygranej (pieczątka); --best=1 – rekord czasu
-#   --next-style – wariant przycisku „dalej”; --done=1 – od razu gotowy ekran; --quit – wyjście po s sekundach
+#   --wrap – opakowanie przycisku-strzałki; --done=1 – od razu gotowy ekran; --quit – wyjście po s sekundach
 #   --center=1 – wariant do porównania: druk na środku ekranu (tylko w sondzie)
-#   --buttons=1 – zamiast ekranu plansza 3 wariantów przycisku × 3 stany
 extends Node
 
 const SCREEN := preload("res://scenes/screens/life_summary/life_summary.tscn")
@@ -39,11 +39,8 @@ func _ready() -> void:
 			won = true
 		elif a == "--best=1":
 			best = true
-		elif a.begins_with("--next-style="):
-			NextButton.style = int(v)
-		elif a == "--buttons=1":
-			_buttons_sheet.call_deferred()
-			return
+		elif a.begins_with("--wrap="):
+			ArrowButton.wrap = StringName(v)
 		elif a == "--done=1":
 			done = true
 		elif a == "--center=1":
@@ -69,21 +66,3 @@ func _ready() -> void:
 	if quit_s > 0.0:
 		await get_tree().create_timer(quit_s).timeout
 		get_tree().quit()
-
-
-## Plansza próbek: wiersz = wariant, kolumna = stan.
-func _buttons_sheet() -> void:
-	var bg := ColorRect.new()
-	bg.color = Pal.VOID_2
-	bg.size = Vector2(1920, 1080)
-	add_child(bg)
-	var states := {&"": "SPOCZYNEK", &"hover": "NAJECHANIE", &"pressed": "WCIŚNIĘCIE"}
-	for i in states.size():
-		var l := UiBits.label(states.values()[i], &"LabelLabel", Pal.FLESH)
-		l.position = Vector2(20 + i * 440, 16)
-		bg.add_child(l)
-		for v in 3:
-			var b := NextButton.create(v + 1)
-			b.preview_state = states.keys()[i]
-			b.position = Vector2(20 + i * 440, 50 + v * 140)
-			bg.add_child(b)

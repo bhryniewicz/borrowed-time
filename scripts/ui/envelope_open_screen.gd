@@ -180,12 +180,12 @@ func _build_top_bar() -> void:
 	row.alignment = BoxContainer.ALIGNMENT_BEGIN
 	bar.add_child(row)
 	if BACK_NEEDS_TAKE:
-		var back := PlaqueButton.make("‹ " + tr("UI_BACK"), Vector2(360, 64))
+		var back := ArrowButton.back()
 		back.focus_mode = Control.FOCUS_NONE
 		back.disabled = true  # sesja trwa do TAKE / REFUSE – zabranie kart zamyka ekran (API.md §4.6)
-		back.tooltip_text = tr("UI_ENV_BACK_LOCKED")
+		back.caption = tr("UI_ENV_BACK_LOCKED")
+		back.tip_at = ArrowButton.Tip.BELOW
 		back.mouse_filter = Control.MOUSE_FILTER_STOP
-		back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(back)
 	var title := UiBits.label(tr("TAB_ENVELOPES"), &"LabelPlaque")
 	title.uppercase = true

@@ -12,7 +12,6 @@ signal finished
 const COL_W := 960
 const ROLL_PX_S := 48.0
 const START_Y := 1080.0
-const BTN := Vector2(300, 64)
 
 var _col: VBoxContainer
 var _y := START_Y
@@ -50,9 +49,9 @@ func _ready() -> void:
 	end.uppercase = true
 	end.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_col.add_child(end)
-	var go := PlaqueButton.make(tr("UI_CONTINUE_CAPS"), BTN, true)
+	var go := ArrowButton.forward("UI_CONTINUE_CAPS")
 	go.name = "Continue"
-	go.position = Vector2(1920 - 64 - BTN.x, 1080 - 48 - BTN.y)
+	go.position = Vector2(1920 - 64, 1080 - 48) - go.size
 	go.pressed.connect(_finish)
 	add_child(go)
 	ScreenFit.mark(go, &"end", &"end")

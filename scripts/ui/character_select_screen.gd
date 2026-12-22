@@ -5,7 +5,7 @@
 # (CharStoneRow: glif postaci, zablokowana – czarny kamień ze znakiem zapytania) – wybór tylko klikiem w kamień,
 # bez strzałek na ekranie. Na zablokowaną postać nie da się wejść (decyzja autora 21.12): najechanie albo klik w
 # ciemny kamień pokazuje nad nim tylko podpowiedź „musisz wypełnić cele” z warunkiem; klawiatura ją omija.
-# W prawym dolnym rogu przycisk startu `BEGIN` (CharBeginButton).
+# W prawym dolnym rogu mały przycisk startu (ArrowButton; napis w dymku).
 # Zmiana postaci (CharArtStage, CharEnterFx): cięcie przez czerń w motywie postaci, „żywa”
 # ilustracja i zasłona po starcie; „Ogranicz ruch” – przenikanie. Treść sztandaru i tabliczki podmienia się w trakcie
 # przejścia, gdy ekran jest zakryty. Klawiatura / pad (← → / A D, Enter) zostają. Sygnały
@@ -35,7 +35,7 @@ var _info: Control  # papier karty + treść
 var _body: Control
 var _stones: CharStoneRow
 var _tip: PanelContainer  # podpowiedź zablokowanej postaci
-var _begin_btn: CharBeginButton
+var _begin_btn: ArrowButton
 var _tut: Label
 var _panel_fx: CharEnterPanel
 var _curtain: CharEnterCurtain
@@ -198,9 +198,10 @@ func _goal_text(i: int) -> String:
 	return tr(str(hint.get("key", ""))).format(fmt)
 
 
-## Przycisk startu w prawym dolnym rogu (CharBeginButton).
+## Mały przycisk startu w prawym dolnym rogu; Enter / A uruchamia go bez fokusu.
 func _build_begin() -> void:
-	_begin_btn = CharBeginButton.create()
+	_begin_btn = ArrowButton.forward("UI_BEGIN")
+	_begin_btn.default_action = true
 	_begin_btn.name = "BeginLife"
 	_begin_btn.focus_mode = Control.FOCUS_NONE
 	_begin_btn.pressed.connect(_begin)
@@ -213,14 +214,9 @@ func _fill_begin(c: Dictionary) -> void:
 	var a := CharBits.action(&"choose_character", "character", str(c.get("id", "")))
 	var on := bool(a.get("enabled", false))
 	var why := tr("WHY_%s" % str(a.get("why_disabled", "locked")).to_upper())
-	if on:
-		_begin_btn.text = tr("UI_BEGIN")
-	else:
-		_begin_btn.text = why
+	_begin_btn.caption = "" if on else why
 	_begin_btn.disabled = not on
 	_begin_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if on else Control.CURSOR_ARROW
-	_begin_btn.tooltip_text = "" if on else why
-	_begin_btn.set_character(str(c.get("id", "")))
 	_begin_btn.position = Vector2(1920 - MARGIN, 1080 - MARGIN) - _begin_btn.size
 
 
@@ -236,6 +232,7 @@ func _begin() -> void:
 	if not CharEnterFx.confirm_fx:
 		_decide_begin(id)
 		return
+	_begin_btn.close_tip()
 	_curtain = CharEnterCurtain.new()
 	add_child(_curtain)
 	_curtain.finished.connect(_on_curtain_closed.bind(id))

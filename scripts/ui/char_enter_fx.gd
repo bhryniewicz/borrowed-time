@@ -1,7 +1,8 @@
 # CharEnterFx – ustawienia i dobór efektów wejścia postaci na ekranie wyboru (21.12.2026):
 # po kliku w kamień cięcie przez czerń w motywie postaci („Ogranicz ruch” – zwykłe przenikanie);
 # `alive` – oddech kadru, mgła i żar; `confirm_fx` – duża zasłona po „play life”.
-# Kolory postaci tylko z Pal. Tylko wygląd.
+# Kolory postaci tylko z Pal; `glow` – jeden kolor światła postaci: poświata kamienia,
+# światełka na tle i rant cięcia. Tylko wygląd.
 class_name CharEnterFx
 extends RefCounted
 
@@ -13,11 +14,11 @@ const NEUTRAL := &"condemned"  # zapas dla postaci bez własnego wpisu
 const BUTCHER_SHIFT := 0.05  # rozjazd połówek po cięciu tasaka (ułamek szerokości)
 
 const COL := {
-	&"condemned": {"main": Pal.ASH_LIGHT, "dark": Pal.PANEL, "rim": Pal.BONE_SHADE, "ember": Pal.ALARM},
-	&"butcher": {"main": Pal.BLOOD, "dark": Pal.SCAB_DARK, "rim": Pal.ALARM, "ember": Pal.ALARM},
-	&"penitent": {"main": Pal.SCAB, "dark": Pal.SCAB_DEEP, "rim": Pal.ALARM, "ember": Pal.ALARM},
-	&"gambler": {"main": Pal.GRACE_DARK, "dark": Pal.VOID_2, "rim": Pal.GRACE, "ember": Pal.GRACE},
-	&"clockmaker": {"main": Pal.FLESH_DARK, "dark": Pal.VOID_2, "rim": Pal.BONE, "ember": Pal.GRACE},
+	&"condemned": {"main": Pal.ASH_LIGHT, "dark": Pal.PANEL, "glow": Pal.BONE},
+	&"butcher": {"main": Pal.BLOOD, "dark": Pal.SCAB_DARK, "glow": Pal.ALARM},
+	&"penitent": {"main": Pal.SCAB, "dark": Pal.SCAB_DEEP, "glow": Pal.ALARM},
+	&"gambler": {"main": Pal.GRACE_DARK, "dark": Pal.VOID_2, "glow": Pal.GRACE},
+	&"clockmaker": {"main": Pal.GRACE_DARK, "dark": Pal.VOID_2, "glow": Pal.GRACE},
 }
 ## Elipsa postaci na ilustracji (środek x, y, promień x, y w UV) – paralaksa postać / tło.
 const FIGURE := {
@@ -60,4 +61,4 @@ static func apply_colors(mat: ShaderMaterial, char_id: String) -> void:
 	var c := colors(char_id)
 	mat.set_shader_parameter(&"accent", c["main"])
 	mat.set_shader_parameter(&"accent_dark", c["dark"])
-	mat.set_shader_parameter(&"accent_rim", c["rim"])
+	mat.set_shader_parameter(&"accent_rim", c["glow"])

@@ -53,7 +53,8 @@ func _ready() -> void:
 	tx.add_child(_line)
 	top.add_child(tx)
 	col.add_child(top)
-	var b := RoomBits.small_button(tr("UI_BACK"))
+	var b := ArrowButton.back()
+	b.tip_at = ArrowButton.Tip.ABOVE
 	b.size_flags_horizontal = Control.SIZE_SHRINK_END
 	b.pressed.connect(func() -> void: close_requested.emit())
 	col.add_child(b)

@@ -16,7 +16,6 @@ const NOTE_W := 600
 const CAPTION_PX := 44
 const CAPTION_BOTTOM := 40  # dół napisu nad dolną krawędzią ekranu
 const CAPTION_OUTLINE := 10
-const BTN_SIZE := Vector2(320, 75)
 const UI_FADE_S := 0.4
 
 var args: Dictionary = {}
@@ -56,14 +55,14 @@ func _ready() -> void:
 	add_child(caption)
 	caption.size = caption.get_combined_minimum_size()
 	caption.position = Vector2(roundf((1920.0 - caption.size.x) * 0.5), 1080.0 - CAPTION_BOTTOM - caption.size.y)
-	var b := PlaqueButton.make(tr("UI_CONTINUE_CAPS"), BTN_SIZE, true)
+	var b := ArrowButton.forward("UI_CONTINUE_CAPS")
+	b.default_action = true
 	b.name = "Continue"
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	b.pressed.connect(_continue)
 	ScreenFit.mark(b, &"end", &"end")
 	add_child(b)
-	b.size = b.get_combined_minimum_size()  # tabliczka poszerza się pod napis – przyklejona prawym brzegiem
 	b.position = Vector2(1920 - MARGIN, 1080 - MARGIN) - b.size
 	TutorialHint.tag(b, "character_begin")  # samouczek modalny (D250)
 	_ui = [_banner, note, caption, b]

@@ -3,7 +3,7 @@
 # ZLECENIE ZERWANE (jeden tekst niezależnie od powodu przegranej), poza tym lewa strona pusta. Prawa: druk raportu
 # (SummarySheet) – paski firmy i premii pikselowe, cała reszta pismem maszynowym (DocFont): czas zlecenia nabijany od
 # zera (przy rekordzie poziomu pieczątka REKORD), 4 liczniki, wiersze premii `summary.scar_rows` (bez ikon, z kropkami),
-# suma i pole pieczątki – odcisk Undevil Inc. tylko po wygranej. Pod drukiem jeden przycisk (NextButton → `next_life`).
+# suma i pole pieczątki – odcisk Undevil Inc. tylko po wygranej. Pod drukiem jeden przycisk (ArrowButton → `next_life`).
 # Dane tylko z payloadu `life_settled` (= GameAPI.last_summary) – nic nie liczy.
 # Wejście: czerń → tło → druk → przycisk. Gdy nad podsumowaniem stoi plansza odblokowania postaci, wejście czeka na
 # jej zamknięcie. Klik / Enter / Esc / Spacja w trakcie – od razu gotowy ekran; tak samo „Ogranicz ruch” i otwarty
@@ -66,7 +66,7 @@ var _art: TextureRect
 var _art_tw: Tween
 var _banner: ScreenBanner
 var _sheet: SummarySheet
-var _next_btn: NextButton
+var _next_btn: ArrowButton
 var _waiting := true  # wejście jeszcze nie ruszyło (plansza odblokowania nad ekranem)
 var _done := false
 
@@ -320,7 +320,8 @@ func _total() -> void:
 # --- przycisk „dalej” ---
 
 func _build_next(page: Control) -> void:
-	_next_btn = NextButton.create()
+	_next_btn = ArrowButton.forward()
+	_next_btn.default_action = true
 	_next_btn.focus_mode = Control.FOCUS_NONE  # jedyny przycisk – `ui_accept` obsługuje ekran
 	_next_btn.pressed.connect(func() -> void: GameAPI.decide({"id": "next_life"}))
 	_next_btn.position = Vector2(1920 - MARGIN, 1080 - MARGIN) - _next_btn.size

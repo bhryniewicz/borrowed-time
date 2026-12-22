@@ -50,9 +50,7 @@ func _build_bar() -> void:
 	var row := UiBits.hbox(16)
 	row.alignment = BoxContainer.ALIGNMENT_BEGIN
 	bar.add_child(row)
-	var back := PlaqueButton.make("‹ " + tr("UI_BACK"), Vector2(0, 64))
-	back.name = "Back"
-	back.tooltip_text = tr("UI_BACK_TO_CELLAR") + " · " + tr("UI_ESC")
+	var back := ArrowButton.back_small()
 	back.focus_mode = Control.FOCUS_NONE
 	back.pressed.connect(func() -> void: close_requested.emit())
 	row.add_child(back)

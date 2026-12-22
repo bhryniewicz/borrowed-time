@@ -165,7 +165,7 @@ func _update_alive_art(char_id: String) -> void:
 		return
 	_alive_mat.set_shader_parameter(&"art_tex", texture)
 	_alive_mat.set_shader_parameter(&"fig", CharEnterFx.figure(char_id))
-	_alive_mat.set_shader_parameter(&"ember", CharEnterFx.colors(char_id)["ember"])
+	_alive_mat.set_shader_parameter(&"ember", CharEnterFx.colors(char_id)["glow"])
 
 
 func _set_progress(v: float) -> void:

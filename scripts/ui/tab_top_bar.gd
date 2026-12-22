@@ -1,13 +1,13 @@
 # TabTopBar – wspólny górny pasek ekranów zakładek i Warsztatu (18.12.2026, przegląd zakładek: pasek był skopiowany
 # w MachinesScreen, ShopScreen, AlembicTabScreen i BuildScreen). Wysokość 84 px, tło `void-2`, dolna krawędź 4 px
-# `ink`, wiersz od lewej: `‹ BACK` (sygnał `back_pressed`) + to, co ekran dołoży; licznik piasku `m:ss` (pigułka
+# `ink`, wiersz od lewej: strzałka wstecz (sygnał `back_pressed`) + to, co ekran dołoży; licznik piasku `m:ss` (pigułka
 # z ramką `bone`) odświeża się sam w `_process` – czas płynie (D237). Tylko odczyt stanu (`Run`, `Hourglass`).
 #
 # Użycie (ekran przebudowuje treść przy każdym odświeżeniu):
 #   _bar = TabTopBar.new()            # albo TabTopBar.new(12) – większy margines pionowy (Warsztat)
 #   _bar.back_pressed.connect(close)
 #   _field.add_child(_bar)
-#   _bar.begin()                      # czyści wiersz i wstawia ‹ BACK
+#   _bar.begin()                      # czyści wiersz i wstawia strzałkę wstecz
 #   _bar.title(tr("UI_SHOP_TITLE")); _bar.note(...); _bar.spacer()
 #   _bar.res(&"icon_blood", Run.blood); _bar.slots(); _bar.crystals(tip); _bar.time_pill()
 class_name TabTopBar
@@ -35,13 +35,11 @@ func _init(pad_y := 10) -> void:
 	add_child(_row)
 
 
-## Czyści wiersz i wstawia `‹ BACK` (podpowiedź: powrót do Piwnicy · Esc).
+## Czyści wiersz i wstawia strzałkę wstecz (dymek: powrót do Piwnicy · Esc).
 func begin() -> void:
 	UiBits.clear(_row)
 	_time_l = null
-	var back := PlaqueButton.make("‹ " + tr("UI_BACK"), Vector2(0, 64))
-	back.name = "Back"
-	back.tooltip_text = tr("UI_BACK_TO_CELLAR") + " · " + tr("UI_ESC")
+	var back := ArrowButton.back_small()
 	back.focus_mode = Control.FOCUS_NONE
 	back.pressed.connect(func() -> void: back_pressed.emit())
 	_row.add_child(back)

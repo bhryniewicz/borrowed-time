@@ -18856,314 +18856,6 @@
       "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): znak zapytania (postać zablokowana); pixel art 28 px ×3, tokeny palety, obrys ink."
     },
     {
-      "id": "begin_knocker",
-      "file": "assets/ui/char_select/begin_knocker.png",
-      "size": [
-        452,
-        208
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): kołatka – deska, okucie, łeb; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "begin_knocker_hover",
-      "file": "assets/ui/char_select/begin_knocker_hover.png",
-      "size": [
-        452,
-        208
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): kołatka – deska, okucie, łeb, najechanie; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "begin_knocker_off",
-      "file": "assets/ui/char_select/begin_knocker_off.png",
-      "size": [
-        452,
-        208
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): kołatka – deska, okucie, łeb, zablokowany; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "begin_ring",
-      "file": "assets/ui/char_select/begin_ring.png",
-      "size": [
-        120,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): kołatka – pierścień; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "begin_ring_hover",
-      "file": "assets/ui/char_select/begin_ring_hover.png",
-      "size": [
-        120,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): kołatka – pierścień, najechanie; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "begin_ring_off",
-      "file": "assets/ui/char_select/begin_ring_off.png",
-      "size": [
-        120,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): kołatka – pierścień, zablokowany; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "begin_sign",
-      "file": "assets/ui/char_select/begin_sign.png",
-      "size": [
-        452,
-        212
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): szyld na łańcuchach; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "begin_sign_hover",
-      "file": "assets/ui/char_select/begin_sign_hover.png",
-      "size": [
-        452,
-        212
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): szyld na łańcuchach, najechanie; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "begin_sign_off",
-      "file": "assets/ui/char_select/begin_sign_off.png",
-      "size": [
-        452,
-        212
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): szyld na łańcuchach, zablokowany; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "begin_door",
-      "file": "assets/ui/char_select/begin_door.png",
-      "size": [
-        452,
-        168
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): rygiel – wrota; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "begin_door_hover",
-      "file": "assets/ui/char_select/begin_door_hover.png",
-      "size": [
-        452,
-        168
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): rygiel – wrota, najechanie; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "begin_door_off",
-      "file": "assets/ui/char_select/begin_door_off.png",
-      "size": [
-        452,
-        168
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): rygiel – wrota, zablokowany; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "begin_bar",
-      "file": "assets/ui/char_select/begin_bar.png",
-      "size": [
-        428,
-        68
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): rygiel – sztaba; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "begin_bar_hover",
-      "file": "assets/ui/char_select/begin_bar_hover.png",
-      "size": [
-        428,
-        68
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): rygiel – sztaba, najechanie; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "begin_bar_off",
-      "file": "assets/ui/char_select/begin_bar_off.png",
-      "size": [
-        428,
-        68
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): rygiel – sztaba, zablokowany; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "begin_staple",
-      "file": "assets/ui/char_select/begin_staple.png",
-      "size": [
-        36,
-        92
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): rygiel – skobel; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "begin_staple_hover",
-      "file": "assets/ui/char_select/begin_staple_hover.png",
-      "size": [
-        36,
-        92
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): rygiel – skobel, najechanie; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "begin_staple_off",
-      "file": "assets/ui/char_select/begin_staple_off.png",
-      "size": [
-        36,
-        92
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): rygiel – skobel, zablokowany; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "begin_badge",
-      "file": "assets/ui/char_select/begin_badge.png",
-      "size": [
-        428,
-        188
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): identyfikator; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "begin_badge_hover",
-      "file": "assets/ui/char_select/begin_badge_hover.png",
-      "size": [
-        428,
-        188
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): identyfikator, najechanie; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "begin_badge_off",
-      "file": "assets/ui/char_select/begin_badge_off.png",
-      "size": [
-        428,
-        188
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): identyfikator, zablokowany; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "begin_sign_bar",
-      "file": "assets/ui/char_select/begin_sign_bar.png",
-      "size": [
-        452,
-        40
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Przycisk startu na wyborze postaci (CharBeginButton, wariant do wyboru): szyld – wysięgnik; pixel art ×2, tokeny palety."
-    },
-    {
       "id": "form_worker_1",
       "file": "assets/ui/form/form_worker_1.png",
       "size": [
@@ -55996,104 +55688,6 @@
       "filter": "linear"
     },
     {
-      "id": "next_stub",
-      "file": "assets/ui/next/next_stub.png",
-      "size": [
-        68,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Próbka wspólnego przycisku DALEJ (NextButton): grzbiet odcinka; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "next_slip",
-      "file": "assets/ui/next/next_slip.png",
-      "size": [
-        304,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Próbka wspólnego przycisku DALEJ (NextButton): odcinek; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "next_slip_hover",
-      "file": "assets/ui/next/next_slip_hover.png",
-      "size": [
-        304,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Próbka wspólnego przycisku DALEJ (NextButton): odcinek, najechany; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "next_sign",
-      "file": "assets/ui/next/next_sign.png",
-      "size": [
-        392,
-        112
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Próbka wspólnego przycisku DALEJ (NextButton): tabliczka-drogowskaz; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "next_sign_hover",
-      "file": "assets/ui/next/next_sign_hover.png",
-      "size": [
-        392,
-        112
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Próbka wspólnego przycisku DALEJ (NextButton): tabliczka, najechana; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "next_frame",
-      "file": "assets/ui/next/next_frame.png",
-      "size": [
-        148,
-        112
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Próbka wspólnego przycisku DALEJ (NextButton): strzałka w ramce; pixel art ×2, tokeny palety."
-    },
-    {
-      "id": "next_frame_hover",
-      "file": "assets/ui/next/next_frame_hover.png",
-      "size": [
-        148,
-        112
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Próbka wspólnego przycisku DALEJ (NextButton): strzałka w ramce, najechana; pixel art ×2, tokeny palety."
-    },
-    {
       "id": "undevil_stamp",
       "file": "assets/ui/stamp/undevil_stamp.png",
       "size": [
@@ -56435,90 +56029,6 @@
       "status": "placeholder",
       "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
       "note": "Ikona waluty Udziały – plik akcji ze strzałką (wybór autora 23.12.2026; docelową zrobi autor). Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_back_circle",
-      "file": "assets/ui/back/back_circle.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk „wróć” (BackButton): kółko. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_back_circle_hover",
-      "file": "assets/ui/back/back_circle_hover.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk „wróć” (BackButton): kółko. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_back_circle_press",
-      "file": "assets/ui/back/back_circle_press.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk „wróć” (BackButton): kółko. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_back_square",
-      "file": "assets/ui/back/back_square.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk „wróć” (BackButton): zaokrąglony kwadrat. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_back_square_hover",
-      "file": "assets/ui/back/back_square_hover.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk „wróć” (BackButton): zaokrąglony kwadrat. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_back_square_press",
-      "file": "assets/ui/back/back_square_press.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk „wróć” (BackButton): zaokrąglony kwadrat. Pixel art ×2, tokeny."
     },
     {
       "id": "staff_tab_hourglass",
@@ -56935,6 +56445,1042 @@
       "note": "światło relikwiarza-klatki (blend ADD), klatki jak alembic_cage",
       "display_scale": 1.0,
       "filter": "linear"
+    },
+    {
+      "id": "menu_office",
+      "file": "assets/sprites/v3/menu/menu-office.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/src/menu_biuro_autor.webp (grafika autora, 22.12.2026; powiększona do 1920×1080)",
+      "note": "Tło menu głównego: biuro firmy – zakapturzeni urzędnicy przy biurkach.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_stone_fwd",
+      "file": "assets/ui/arrow/arrow_stone_fwd.png",
+      "size": [
+        192,
+        192
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_stone_fwd_hover",
+      "file": "assets/ui/arrow/arrow_stone_fwd_hover.png",
+      "size": [
+        192,
+        192
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_stone_fwd_press",
+      "file": "assets/ui/arrow/arrow_stone_fwd_press.png",
+      "size": [
+        192,
+        192
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_stone_fwd_focus",
+      "file": "assets/ui/arrow/arrow_stone_fwd_focus.png",
+      "size": [
+        192,
+        192
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_stone_fwd_off",
+      "file": "assets/ui/arrow/arrow_stone_fwd_off.png",
+      "size": [
+        192,
+        192
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_stone_back",
+      "file": "assets/ui/arrow/arrow_stone_back.png",
+      "size": [
+        172,
+        172
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_stone_back_hover",
+      "file": "assets/ui/arrow/arrow_stone_back_hover.png",
+      "size": [
+        172,
+        172
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_stone_back_press",
+      "file": "assets/ui/arrow/arrow_stone_back_press.png",
+      "size": [
+        172,
+        172
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_stone_back_focus",
+      "file": "assets/ui/arrow/arrow_stone_back_focus.png",
+      "size": [
+        172,
+        172
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_stone_back_off",
+      "file": "assets/ui/arrow/arrow_stone_back_off.png",
+      "size": [
+        172,
+        172
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_stone_small",
+      "file": "assets/ui/arrow/arrow_stone_small.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_stone_small_hover",
+      "file": "assets/ui/arrow/arrow_stone_small_hover.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_stone_small_press",
+      "file": "assets/ui/arrow/arrow_stone_small_press.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_stone_small_focus",
+      "file": "assets/ui/arrow/arrow_stone_small_focus.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_stone_small_off",
+      "file": "assets/ui/arrow/arrow_stone_small_off.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_stone_check",
+      "file": "assets/ui/arrow/arrow_stone_check.png",
+      "size": [
+        192,
+        192
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_stone_check_hover",
+      "file": "assets/ui/arrow/arrow_stone_check_hover.png",
+      "size": [
+        192,
+        192
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_stone_check_press",
+      "file": "assets/ui/arrow/arrow_stone_check_press.png",
+      "size": [
+        192,
+        192
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_stone_check_focus",
+      "file": "assets/ui/arrow/arrow_stone_check_focus.png",
+      "size": [
+        192,
+        192
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_stone_check_off",
+      "file": "assets/ui/arrow/arrow_stone_check_off.png",
+      "size": [
+        192,
+        192
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_stamp_fwd",
+      "file": "assets/ui/arrow/arrow_stamp_fwd.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_stamp_fwd_hover",
+      "file": "assets/ui/arrow/arrow_stamp_fwd_hover.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_stamp_fwd_press",
+      "file": "assets/ui/arrow/arrow_stamp_fwd_press.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_stamp_fwd_focus",
+      "file": "assets/ui/arrow/arrow_stamp_fwd_focus.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_stamp_fwd_off",
+      "file": "assets/ui/arrow/arrow_stamp_fwd_off.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_stamp_back",
+      "file": "assets/ui/arrow/arrow_stamp_back.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_stamp_back_hover",
+      "file": "assets/ui/arrow/arrow_stamp_back_hover.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_stamp_back_press",
+      "file": "assets/ui/arrow/arrow_stamp_back_press.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_stamp_back_focus",
+      "file": "assets/ui/arrow/arrow_stamp_back_focus.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_stamp_back_off",
+      "file": "assets/ui/arrow/arrow_stamp_back_off.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_stamp_small",
+      "file": "assets/ui/arrow/arrow_stamp_small.png",
+      "size": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_stamp_small_hover",
+      "file": "assets/ui/arrow/arrow_stamp_small_hover.png",
+      "size": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_stamp_small_press",
+      "file": "assets/ui/arrow/arrow_stamp_small_press.png",
+      "size": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_stamp_small_focus",
+      "file": "assets/ui/arrow/arrow_stamp_small_focus.png",
+      "size": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_stamp_small_off",
+      "file": "assets/ui/arrow/arrow_stamp_small_off.png",
+      "size": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_stamp_ok",
+      "file": "assets/ui/arrow/arrow_stamp_ok.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_stamp_ok_hover",
+      "file": "assets/ui/arrow/arrow_stamp_ok_hover.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_stamp_ok_press",
+      "file": "assets/ui/arrow/arrow_stamp_ok_press.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_stamp_ok_focus",
+      "file": "assets/ui/arrow/arrow_stamp_ok_focus.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_stamp_ok_off",
+      "file": "assets/ui/arrow/arrow_stamp_ok_off.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_seal_fwd",
+      "file": "assets/ui/arrow/arrow_seal_fwd.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_seal_fwd_hover",
+      "file": "assets/ui/arrow/arrow_seal_fwd_hover.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_seal_fwd_press",
+      "file": "assets/ui/arrow/arrow_seal_fwd_press.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_seal_fwd_focus",
+      "file": "assets/ui/arrow/arrow_seal_fwd_focus.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_seal_fwd_off",
+      "file": "assets/ui/arrow/arrow_seal_fwd_off.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_seal_back",
+      "file": "assets/ui/arrow/arrow_seal_back.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_seal_back_hover",
+      "file": "assets/ui/arrow/arrow_seal_back_hover.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_seal_back_press",
+      "file": "assets/ui/arrow/arrow_seal_back_press.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_seal_back_focus",
+      "file": "assets/ui/arrow/arrow_seal_back_focus.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_seal_back_off",
+      "file": "assets/ui/arrow/arrow_seal_back_off.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_seal_small",
+      "file": "assets/ui/arrow/arrow_seal_small.png",
+      "size": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_seal_small_hover",
+      "file": "assets/ui/arrow/arrow_seal_small_hover.png",
+      "size": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_seal_small_press",
+      "file": "assets/ui/arrow/arrow_seal_small_press.png",
+      "size": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_seal_small_focus",
+      "file": "assets/ui/arrow/arrow_seal_small_focus.png",
+      "size": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_seal_small_off",
+      "file": "assets/ui/arrow/arrow_seal_small_off.png",
+      "size": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_ticket_fwd",
+      "file": "assets/ui/arrow/arrow_ticket_fwd.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_ticket_fwd_hover",
+      "file": "assets/ui/arrow/arrow_ticket_fwd_hover.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_ticket_fwd_press",
+      "file": "assets/ui/arrow/arrow_ticket_fwd_press.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_ticket_fwd_focus",
+      "file": "assets/ui/arrow/arrow_ticket_fwd_focus.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_ticket_fwd_off",
+      "file": "assets/ui/arrow/arrow_ticket_fwd_off.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_ticket_back",
+      "file": "assets/ui/arrow/arrow_ticket_back.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_ticket_back_hover",
+      "file": "assets/ui/arrow/arrow_ticket_back_hover.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_ticket_back_press",
+      "file": "assets/ui/arrow/arrow_ticket_back_press.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_ticket_back_focus",
+      "file": "assets/ui/arrow/arrow_ticket_back_focus.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_ticket_back_off",
+      "file": "assets/ui/arrow/arrow_ticket_back_off.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_ticket_small",
+      "file": "assets/ui/arrow/arrow_ticket_small.png",
+      "size": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_ticket_small_hover",
+      "file": "assets/ui/arrow/arrow_ticket_small_hover.png",
+      "size": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_ticket_small_press",
+      "file": "assets/ui/arrow/arrow_ticket_small_press.png",
+      "size": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_ticket_small_focus",
+      "file": "assets/ui/arrow/arrow_ticket_small_focus.png",
+      "size": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_arrow_ticket_small_off",
+      "file": "assets/ui/arrow/arrow_ticket_small_off.png",
+      "size": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
     }
   ]
 }

@@ -72,9 +72,10 @@ func _build_form() -> void:
 	_ui.add_child(form)
 
 
-## Przycisk „wróć” – wspólny NextButton; obok ostrzeżenie, że oferta przepadnie.
+## Przycisk „wróć” – mały ArrowButton; obok ostrzeżenie, że oferta przepadnie.
 func _build_leave() -> void:
-	_next = NextButton.create_back()
+	_next = ArrowButton.back()
+	_next.tip_at = ArrowButton.Tip.ABOVE
 	_next.position = Vector2(1920, 1080) - Vector2(MARGIN, MARGIN) - _next.size
 	_next.pressed.connect(_leave_offer)
 	ScreenFit.mark(_next, &"end", &"end")

@@ -117,18 +117,15 @@ func _build_top() -> void:
 	bar.position = TOP.position
 	bar.size = TOP.size
 	add_child(bar)
-	# 15.11: BACK TO THE CELLAR – tabliczka PlaqueButton 64 px (ESC w podpowiedzi)
-	var back := PlaqueButton.make("‹ " + tr("UI_BACK"), Vector2(282, 64))
-	back.name = "Back"
+	# 15.11: BACK TO THE CELLAR – mała strzałka ArrowButton 64 px (napis i ESC w dymku)
+	var back := ArrowButton.back_small("UI_BR_BACK_CELLAR")
 	back.focus_mode = Control.FOCUS_NONE
-	back.tooltip_text = tr("UI_BR_BACK_CELLAR") + " · " + tr("UI_ESC")
 	back.position = Vector2(30, 10)
 	back.pressed.connect(func() -> void: back_pressed.emit())
 	add_child(back)
-	back.reset_size()
 	TutorialHint.tag(back, "room_back")  # samouczek modalny (D250) – rejestr docs/grafika/hint_targets.md
 	var title := J4Bits.label(tr(title_key), &"LabelPlaque", Pal.BONE)
-	title.position = Vector2(344, 22)
+	title.position = Vector2(118, 22)
 	add_child(title)
 	title.reset_size()
 	_waiting = J4Box.make([[Pal.INK, 2], [Pal.SCAB, 2]], Pal.BLOOD, 0, Vector4(10, 4, 12, 4))

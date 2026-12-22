@@ -469,10 +469,10 @@ func _build_hud() -> void:
 	TutorialHint.tag(_account, "scar_tree_scars")
 	TutorialHint.tag(_account, "scars")
 	TutorialHint.tag(_account.reset, "scar_tree_reset")
-	var back := BackButton.create()
+	var back := ArrowButton.back()
 	back.focus_mode = Control.FOCUS_NONE
 	back.pressed.connect(_close)
-	back.position = Vector2(MARGIN, PAPER.end.y - BackButton.FACE)
+	back.position = Vector2(MARGIN, PAPER.end.y - back.face())
 	_stage.add_child(back)
 
 

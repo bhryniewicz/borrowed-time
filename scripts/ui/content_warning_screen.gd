@@ -54,7 +54,7 @@ func _build() -> void:
 	col.add_child(art)
 	var foot := UiBits.hbox(18)
 	foot.alignment = BoxContainer.ALIGNMENT_END
-	_continue = MenuBits.button(tr("UI_CONTINUE_CAPS"), &"ButtonPrimary", 240)
+	_continue = ArrowButton.forward("UI_CONTINUE_CAPS")
 	_continue.pressed.connect(func() -> void:
 		AudioHub.play("ui_click")
 		Settings.set_value(&"content_warning_seen", true))

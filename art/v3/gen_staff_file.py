@@ -12,9 +12,8 @@ ROBOCZE (`placeholder`) – proceduralnie, do podmiany w ComfyUI. Bez tekstów: 
   file-photo.png  480×592   zdjęcie służbowe (kadr z char_screen_condemned)
 
   tab_*.png, shares_arrow.png  ikony działów i waluty – pixel art ×2, tokeny palety (assets/ui/staff_file/)
-  back_{circle,square}{,_hover,_press}.png  mały przycisk „wróć” (BackButton) – pixel art ×2 (assets/ui/back/)
 
-Uruchom: python3 art/v3/gen_staff_file.py [desk folder forms eyelet icons back photo]
+Uruchom: python3 art/v3/gen_staff_file.py [desk folder forms eyelet icons photo]
 Wynik: assets/sprites/v3/scar_tree/, assets/ui/staff_file/
 """
 import os
@@ -421,40 +420,6 @@ def icons():
     _icon(33, 33, _shares_arrow).save("shares_arrow.png")
 
 
-def back():
-    """Mały firmowy przycisk „wróć”: sama strzałka na emaliowanej tabliczce – kółko i zaokrąglony kwadrat."""
-    import gen_char_begin as cb
-    from scipy import ndimage
-    cb.OUT = os.path.join(REPO, "assets/ui/back")
-    os.makedirs(cb.OUT, exist_ok=True)
-    n, a = 40, 36  # klatka i lico (px grafiki); reszta – twardy cień
-    yy, xx = np.mgrid[0:n, 0:n]
-    c = (a - 1) / 2
-    q = np.maximum(np.abs(np.stack([xx, yy]) - c) - (c - 7), 0)
-    shapes = {"circle": np.hypot(xx - c, yy - c) <= c + 0.3, "square": np.hypot(q[0], q[1]) <= 7.3}
-    arrow = np.zeros((n, n), bool)
-    for i in range(8):  # grot
-        arrow[17 - i:19 + i, 8 + i] = True
-    arrow[15:21, 16:28] = True
-    looks = {"": ("bone-shade", "bone", "flesh", "scab", "void"), "_hover": ("scab", "blood", "scab-dark", "flesh", "bone"),
-             "_press": ("scab-dark", "scab-deep", "scab", "flesh-dark", "bone-shade")}
-    er = ndimage.binary_erosion
-    for shape, m in shapes.items():
-        for state, (face, hi, lo, ring, ink) in looks.items():
-            p, o = cb.Px(n, n), 2 if state == "_press" else 0
-            p.mask(np.roll(m, (4, 4), (0, 1)), "ink")
-            f, ar = np.roll(m, (o, o), (0, 1)), np.roll(arrow, (o, o), (0, 1))
-            e1, e2, e4, e5 = (er(f, iterations=i) for i in (1, 2, 4, 5))
-            p.mask(f, "void")
-            p.mask(e1, face)
-            up = np.roll(e1, (1, 1), (0, 1))  # rant: światło z lewej-góry, cień z prawej-dołu
-            p.mask(e1 & ~up, hi)
-            p.mask(e1 & ~np.roll(e1, (-1, -1), (0, 1)), lo)
-            p.mask(e4 & ~e5, ring)
-            p.mask(ar, ink)
-            p.save(f"back_{shape}{state}.png")
-
-
 def photo():
     src = Image.open(os.path.join(REPO, "assets/sprites/characters/screen/char_screen_condemned.png")).convert("RGB")
     im = src.crop((900, 190, 1420, 790)).resize((416, 480), Image.LANCZOS)
@@ -472,6 +437,6 @@ def photo():
 
 if __name__ == "__main__":
     PARTS = {"desk": desk, "folder": folder, "forms": forms, "eyelet": eyelet,
-             "icons": icons, "back": back, "photo": photo}
+             "icons": icons, "photo": photo}
     for part in sys.argv[1:] or PARTS:
         PARTS[part]()

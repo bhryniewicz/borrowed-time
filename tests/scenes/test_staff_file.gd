@@ -286,8 +286,9 @@ func test_reset_asks_then_refunds() -> void:
 
 
 func test_back_closes() -> void:
-	var back := screen.find_child("Back", true, false) as BackButton
+	var back := screen.find_child("Back", true, false) as ArrowButton
 	assert_eq(back.text, "", "sama strzałka")
+	assert_eq(back.tip_text(), tr("UI_BACK"), "napis w dymku")
 	assert_gt(back.pressed.get_connections().size(), 0)
 
 

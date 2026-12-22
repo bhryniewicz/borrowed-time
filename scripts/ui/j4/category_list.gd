@@ -1,6 +1,6 @@
 # CategoryListJ4 (Piwnica J4, prawy panel – pakiet J4-P, 09.11.2026): lista otwartej kategorii w miejscu siatki kart.
-# Wzorzec: Screens/cellar-j4/flow-02-cellar-build.webp i helpers.webp – nagłówek: przycisk `‹ BACK` (15.11:
-# PlaqueButton 64 px bez lampki, napis 16 – wyjątek panelu 372 px) i tytuł kategorii z prawej (Silkscreen 24
+# Wzorzec: Screens/cellar-j4/flow-02-cellar-build.webp i helpers.webp – nagłówek: mała strzałka wstecz
+# (ArrowButton 64 px) i tytuł kategorii z prawej (Silkscreen 24
 # bone); pod spodem przewijana lista = dotychczasowa zawartość zakładek prawego panelu (MachinesTab, CrystalsTab,
 # HelpersTab, EnvelopesTab, DemonTab) – węzły instancjonowane bez zmian. UI tylko czyta – listy same wołają GameAPI.
 class_name CategoryListJ4
@@ -11,7 +11,7 @@ signal back_pressed
 const W := 300  # domyślna szerokość; w panelu = obszar slotów kart ramy (rama 19.11.2026), rozmiar ustawia rodzic
 const HEAD_H := 70
 
-var _back: PlaqueButton
+var _back: ArrowButton
 var _title: Label
 var _scroll: ScrollContainer
 var _box: VBoxContainer
@@ -20,9 +20,7 @@ var _title_key := ""
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_back = PlaqueButton.make_plain("", Vector2(0, 64))
-	_back.name = "Back"
-	_back.text_style = &"LabelLabel"
+	_back = ArrowButton.back_small("UI_BACK")
 	_back.focus_mode = Control.FOCUS_NONE
 	_back.pressed.connect(func() -> void: back_pressed.emit())
 	add_child(_back)
@@ -44,15 +42,12 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	_back.text = "‹ " + tr("UI_BACK")
 	resized.connect(_fit)
 	_fit()
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_TRANSLATION_CHANGED and _back != null:
-		_back.text = "‹ " + tr("UI_BACK")
-		if _title_key != "":
+	if what == NOTIFICATION_TRANSLATION_CHANGED and _title_key != "":
 			_title.text = tr(_title_key)
 
 
