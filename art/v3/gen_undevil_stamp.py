@@ -7,9 +7,8 @@ prostokąt bez rozbryzgów (decyzja autora). Krój szablonowy Black Ops One, pod
 
 Wyjście (assets/ui/stamp/):
   undevil_stamp.png       480×480 – odcisk (RGBA): znak w podwójnej ramce 2,06:1, na środku płótna,
-  undevil_stamp_tool.png  320×440 – stempel (drewniany trzonek, metalowa szyjka, gumowa stopa), widok od przodu,
-  undevil_work_order.png  880×600 – kartka zlecenia (RGBA) bez tekstów (teksty rysuje gra).
-Użycie: python3 art/v3/gen_undevil_stamp.py [stamp tool order]
+  undevil_stamp_tool.png  320×440 – stempel (drewniany trzonek, metalowa szyjka, gumowa stopa), widok od przodu.
+Użycie: python3 art/v3/gen_undevil_stamp.py [stamp tool]
 """
 import sys
 from pathlib import Path
@@ -172,25 +171,7 @@ def tool():
     save("undevil_stamp_tool.png", rgb, a2)
 
 
-def order():
-    w, h = 880, 600
-    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    e = 9 + 9 * (fbm(w, h, 60, 21) - 0.5) * 2 + 3 * noise(w, h, 5, 22)
-    dist = np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy)) - e
-    a = np.clip(dist / 1.5, 0, 1)
-    f = fbm(w, h, 150, 23)
-    fine = noise(w, h, 2.2, 24) * 0.5 + noise(w, h, 7, 25) * 0.5
-    v = 0.74 + 0.22 * (f - 0.5) + 0.07 * (fine - 0.5)
-    v *= 1 - 0.36 * np.exp(-np.clip(dist, 0, None) / 34)                 # przybrudzone brzegi
-    v *= 1 - 0.10 * np.exp(-((yy - 300 - 3 * np.sin(xx / 90)) / 2.5) ** 2)  # zagięcie
-    v *= 1 + 0.06 * np.exp(-((yy - 304 - 3 * np.sin(xx / 90)) / 2.5) ** 2)
-    ring = np.abs(np.hypot(xx - 742, (yy - 92)) - 50 - 3 * noise(w, h, 40, 27))
-    v *= 1 - 0.20 * np.exp(-(ring / 3.5) ** 2) * (0.4 + noise(w, h, 30, 28))  # ślad po kubku
-    rgb = v[..., None] * np.array([1.0, 0.875, 0.845])
-    save("undevil_work_order.png", rgb, a)
-
-
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for n in sys.argv[1:] or ["stamp", "tool", "order"]:
-        {"stamp": stamp, "tool": tool, "order": order}[n]()
+    for n in sys.argv[1:] or ["stamp", "tool"]:
+        {"stamp": stamp, "tool": tool}[n]()

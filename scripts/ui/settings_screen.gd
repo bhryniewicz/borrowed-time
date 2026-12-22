@@ -213,7 +213,7 @@ func _build_video() -> void:
 
 
 func _build_controls() -> void:
-	for it: Array in [[["ESC"], "UI_KEY_ESC"], [["F11"], "UI_KEY_F11"], [["M"], "UI_KEY_M"],
+	for it: Array in [[["ESC"], "UI_KEY_ESC"], [["F11"], "UI_KEY_F11"],
 			[["LMB"], "UI_KEY_LMB"], [["RMB"], "UI_KEY_RMB"], [["ENTER"], "UI_KEY_CONFIRM"],
 			[["<", ">"], "UI_KEY_ARROWS"]]:
 		var row := UiBits.hbox(16)

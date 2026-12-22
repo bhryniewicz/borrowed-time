@@ -6,8 +6,8 @@
 # papierem druku aż do linii rozdarcia. Niżej nazwa, jedno zdanie, najlepszy czas zamknięcia i pole pieczątki –
 # odcisk `undevil_stamp` tylko na zaliczonym poziomie. Pismo: krój dokumentów (DocFont).
 # Klik = od razu start (`picked`); przycisku nie ma. Zablokowany: sam pusty formularz (LevelOrderBlank), przyciemniony
-# – bez zdjęcia, nazwy i opisu; kłódka na środku druku, warunek w dymku po wskazaniu, klik szarpie kłódką.
-# Góra i dół papieru są wyrwane, na każdym poziomie inaczej (SHEETS).
+# – bez rekordu i pola pieczątki, bez zdjęcia, nazwy i opisu; kłódka na środku druku, warunek w dymku po wskazaniu,
+# klik szarpie kłódką. Góra i dół papieru są wyrwane, na każdym poziomie inaczej (SHEETS).
 # Wskazanie ustawia ekran (`point`), wygląd wg `hover_style`:
 #   1 – druk unosi się, cień pod nim rośnie, pozostałe otwarte przygasają,
 #   2 – druki leżą lekko krzywo; wskazany wysuwa się do góry, prostuje, a jego pasek zapala się jaśniejszym bordo.
@@ -30,6 +30,7 @@ const TITLE_Y := 476.0
 const TITLE_MIN_PX := 32
 const DESC_Y := 536.0
 const DESC_H := 62.0
+const FOOT := Rect2(0, 606, 540, 206)  # kreska i pole pieczątki (gen_level_orders.py)
 const FOOT_Y := 638.0  # kreska stopki na papierze: y = 612
 const STAMP := Rect2(278, 636, 208, 118)  # przerywane pole na papierze (gen_level_orders.py)
 const STAMP_PAD := 7.0
@@ -107,7 +108,9 @@ func setup(circle: int, p_art_id: StringName, lv: Dictionary) -> void:
 		_sheet.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR  # przekrzywione napisy bez schodków
 	_sheet.add_child(LevelPaper.art(paper, Rect2(Vector2.ZERO, SIZE)))
 	_fill_head(circle)
-	_put(tr("UI_LEVEL_BEST"), "note", Pal.VOID, Rect2(X, FOOT_Y, STAMP.position.x - X - 8.0, 30))
+	if not locked:
+		_sheet.add_child(LevelPaper.art(UiAssets.texture(&"level_order_foot", Vector2i(FOOT.size)), FOOT))
+		_put(tr("UI_LEVEL_BEST"), "note", Pal.VOID, Rect2(X, FOOT_Y, STAMP.position.x - X - 8.0, 30))
 	var edge_r := PHOTO.grow(EDGE_M)
 	_edge = LevelPaper.art(UiAssets.texture(StringName("level_photo_edge_%d" % level), Vector2i(edge_r.size)), edge_r)
 	_edge.name = "PhotoEdge"
@@ -269,16 +272,37 @@ func _fill_text(lv: Dictionary) -> void:
 		_sheet.add_child(st)
 
 
+## Pieczęć zaliczonego poziomu; brak – null.
+func done_stamp() -> CanvasItem:
+	return _sheet.get_node_or_null(^"Stamp") as CanvasItem
+
+
+## Świeży odcisk w polu pieczęci, przesunięty o `off` i przekręcony (LevelEnterStamp przy starcie poziomu).
+func add_imprint(off: Vector2, deg: float) -> TextureRect:
+	var box := STAMP.grow(-STAMP_PAD)
+	var t := LevelPaper.stamp(Rect2(box.position + off, box.size), deg)
+	t.name = "Imprint"
+	_sheet.add_child(t)
+	return t
+
+
+## Przesunięcie druku względem jego miejsca (uniesienie po wskazaniu).
+func lift() -> Vector2:
+	return _body.position
+
+
 static func _best_text(best_s: float) -> String:
 	return Hourglass.format_seconds(int(best_s)) if best_s > 0.0 else "—"
 
 
-## Pusty formularz: miejsce na zdjęcie, linia na nazwę, dwie na opis i jedna na rekord.
+## Pusty formularz: miejsce na zdjęcie, linia na nazwę, dwie na opis i (gdy druk nie jest zablokowany) jedna na rekord.
 func _add_blanks() -> void:
 	blank_photo = LevelOrderBlank.photo(PHOTO)
 	_under_edge(blank_photo)
-	blank_lines = LevelOrderBlank.lines([Rect2(X, TITLE_Y + 46, W, 0), Rect2(X, DESC_Y + 24, W, 0),
-		Rect2(X, DESC_Y + 52, W, 0), Rect2(X, FOOT_Y + 90, 208, 0)] as Array[Rect2])
+	var rows: Array[Rect2] = [Rect2(X, TITLE_Y + 46, W, 0), Rect2(X, DESC_Y + 24, W, 0), Rect2(X, DESC_Y + 52, W, 0)]
+	if not locked:
+		rows.append(Rect2(X, FOOT_Y + 90, 208, 0))
+	blank_lines = LevelOrderBlank.lines(rows)
 	_sheet.add_child(blank_lines)
 
 

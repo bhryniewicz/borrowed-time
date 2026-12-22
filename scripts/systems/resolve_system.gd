@@ -26,7 +26,7 @@
 # liczba (pomocnik, krysztaly, Laski, Kwarc, Onyks nie dzialaja – mechaniki/10 §2.9); card_loot_mult (stat_ctx z
 # kontekstem {currency, family}) mnozy lup; po kazdej ofierze zuzycie ladunkow: trial (tylko rzut – role stale Cewki
 # nie zuzywaja), loot (ofiara z lupem > 0 w swojej walucie) – EffectSystem.consume.
-# M10 (drzewko Maszyny): DOUBLE – po lupie kazdej ofiary rzut Rng "upgrade" z szansa double_cycle_chance_pct ->
+# M10: DOUBLE – po lupie kazdej ofiary rzut Rng "upgrade" z szansa double_cycle_chance_pct ->
 # lup ofiary ×2 (cycle_doubled; preview.double_chance).
 # Feedback 14.11.2026: Z8 – co n-ty cykl Maszyny (stat cycle_double_every_n, m.cycles + 1) podwojny bez rzutu;
 # double_cycle_sand_s – +s piasku za kazdy podwojny lup (Hourglass.add_kill_sand – limit zabojstw). Z9 –
@@ -41,7 +41,7 @@ extends RefCounted
 const TRIALS: StringName = &"trials"
 const LOOT: StringName = &"loot"
 const CRYSTALS: StringName = &"crystals"
-## M10: strumien DOUBLE (drzewko Maszyny) i zrodlo doplaty.
+## M10: strumien DOUBLE i zrodlo doplaty.
 const UPGRADE: StringName = &"upgrade"
 const SOURCE_DOUBLE: StringName = &"double"
 ## Z9: zrodlo Dusz za smierc w Probie.

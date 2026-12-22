@@ -1,7 +1,7 @@
 # Bot "nowicjusz" (bot_novice.gd) (Analityk, M12 / Q-134, Q-225): gra sensownie (trasa i polityki pol-na-pol), ale
 # jak czlowiek
 # – z opoznieniami i bledami. Po kazdej "turze" (wszystkie kroki: kladzenie ofiar, Lada, Stol, Ocaleni, Trofea,
-# Koperty, drzewko) czeka losowo delay_min_s–delay_max_s kroków petli (1 krok = 1 s; liczone krokami, nie czasem
+# Koperty) czeka losowo delay_min_s–delay_max_s kroków petli (1 krok = 1 s; liczone krokami, nie czasem
 # zycia – w pauzie tez mija). W turze z szansa error_rate kladzie jedna ofiare na losowej legalnej Maszynie
 # (zla trasa). Nakladki Lat (Kajdany, Scena, koniec gry) – bez opoznienia (gra stoi, opoznienie nic nie kosztuje).
 # Parametry: sim/boty/nowicjusz.json → klucz "novice" {delay_min_s, delay_max_s, error_rate}; reszta jak pol-na-pol.
@@ -72,9 +72,3 @@ func helper_step() -> void:
 func trophy_step() -> void:
 	if _acting:
 		super.trophy_step()
-
-
-func upgrade_step() -> int:
-	if _acting:
-		return super.upgrade_step()
-	return 0

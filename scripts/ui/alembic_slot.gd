@@ -1,42 +1,59 @@
-# AlembicSlot – jedna przegroda (komora) w ladzie ekranu Alembiku (makieta A2 „relikwiarz-klatka”, wybór autora
-# 21.12.2026). Położenie z assets/sprites/v3/alembic_room/alembic-room.json. Bez przycisków i podpisów
-# (autor 21.12.2026) – klika się samą przegrodę. Stany (wpis `run.alembic.chambers[]` znormalizowany przez
-# AlembicTabScreen):
-#  - `locked`  – drzwiczki z łańcuchem; nad nimi plakietka ceny w Duszach; klik otwiera (powód blokady w dymku),
-#  - `empty`   – puste, ciemne wnętrze; klik nic nie robi,
-#  - `brewing` – zielone wnętrze, klatka z płomieniem rosnącym z postępem (sześć nitów), na stopie `m:ss`,
-#  - `ready`   – pełny płomień, poświata wylewa się z przegrody i pulsuje (PULSE_S); bez licznika i liczb; klik zbiera.
-# Światło warzącej klatki mruga skokowo (FX_FPS); „Ogranicz ruch” – stoi. Nic nie liczy.
+# AlembicSlot – jedna komora w ladzie ekranu Alembiku: we wnęce stoi mały alembik (pixel art ×4, tokeny; autor
+# 22.12.2026 – zamiast klatki z płomieniem). Położenie z assets/sprites/v3/alembic_room/alembic-room.json. Bez
+# przycisków – klika się samą komorę. Stany (wpis `run.alembic.chambers[]` znormalizowany przez AlembicTabScreen):
+#  - `locked`  – zgaszona kolba za łańcuchem i kłódką, nad nią plakietka ceny w Duszach (tylko następna do kupienia);
+#                klik otwiera, a gdy nie można – kłódka trzyma (powód w dymku),
+#  - `empty`   – ciemna kolba bez płynu; po wskazaniu napis PUSTA,
+#  - `brewing` – poziom płynu w kolbie = postęp, bąbelki, słaba poświata; po wskazaniu nad komorą `m:ss`,
+#  - `ready`   – pełna, jaskrawa, poświata pulsuje (PULSE_S); wskazana świeci mocniej, klik odbiera.
+# Klatki zmieniają się skokowo (FX_FPS); „Ogranicz ruch” – stoi. Nic nie liczy.
 class_name AlembicSlot
 extends Control
 
 signal pressed(idx: int)
 
-const CAGE := Vector2(200, 208)
-const STEPS := 6  # klatki 0–6 = zapalone nity, READY_FRAME = gotowe
-const READY_FRAME := 7
-const FOOT_GAP := 4.0
-const PLATE_C := Vector2(100, 189)  # środek tabliczki stopy (px klatki)
+const FRAME := Vector2(48, 46)  # klatka `alembic_still`
+const PX := 4.0
+const FRAMES := 4  # kolumny: klatki bąbelków
+const LEVELS := 20  # wiersze 1…LEVELS = poziom płynu; 0 – pusta
+const ROW_READY := LEVELS + 1
+const ROW_LOCKED := LEVELS + 2
+const FOOT_GAP := 9.0
+const BULB := Vector2(19, 27)  # środek bańki (px klatki) – stąd świeci
 const FX_FPS := 6.0
 const BURST_S := 0.6
-const PULSE_S := 1.4  # oddech światła gotowej przegrody
-const HALO := 2.3  # poświata gotowej (× klatka) – wychodzi na kamień wokół
-const FLAME_C := Vector2(100, 134)  # środek płomienia (px klatki)
+const PULSE_S := 1.6
+const GLOW := 480.0  # bok poświaty na ekranie (skok 8 px jak malowane tło)
+const GLOW_WORK := 0.30
+const GLOW_READY := 0.62  # do GLOW_READY + GLOW_PULSE w rytmie oddechu
+const GLOW_PULSE := 0.22
+const GLOW_HOVER := 1.0
+const HOVER_ZOOM := 1.3
+const HOVER_K := 9.0  # szybkość narastania poświaty po wskazaniu
+const CAPTION_Y := 760.0  # napis po wskazaniu, na nadprożu (px pola)
+const LOCK := 84.0
+const LOCK_Y := 74.0
+const CHAIN_Y := 52.0
 
 var idx := 0
 var center := false
 var chamber: Dictionary = {}
+var lock: TextureRect
+var chains: Array[TextureRect] = []
 var _work: TextureRect
-var _cage: Control
-var _plate: Label
-var _door: TextureRect
+var _still: Control
+var _glow: Control
 var _price: Control
-var _state_label: Label
+var _caption: Label
 var _can := false
 var _step := -1
 var _t := 0.0
 var _burst := 0.0
 var _hover := false
+var _hover_k := 0.0
+var _flare := 0.0
+var _quiet := false
+var _freed := false  # kłódka oddana animacji odblokowania
 
 
 func setup(index: int, geo: Dictionary) -> void:
@@ -50,65 +67,74 @@ func setup(index: int, geo: Dictionary) -> void:
 	if center:
 		_work.position = (Vector2(geo["work_pos"][0], geo["work_pos"][1]) - position).round()
 	add_child(_work)
-	_cage = Control.new()
-	_cage.name = "Cage"
-	_cage.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_cage.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	_cage.size = CAGE
-	_cage.position = Vector2(roundf((size.x - CAGE.x) * 0.5), size.y - CAGE.y - FOOT_GAP)
-	_cage.draw.connect(_draw_cage)
-	add_child(_cage)
-	var glow := Control.new()
-	glow.name = "Glow"
-	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	glow.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	glow.size = CAGE
+	_still = _layer("Still", FRAME * PX, CanvasItem.TEXTURE_FILTER_NEAREST)
+	_still.position = Vector2(roundf((size.x - _still.size.x) * 0.5), size.y - _still.size.y - FOOT_GAP)
+	_still.draw.connect(_draw_still)
+	_glow = _layer("Glow", Vector2(GLOW, GLOW), CanvasItem.TEXTURE_FILTER_NEAREST)
+	_glow.position = (_still.position + BULB * PX - _glow.size * 0.5).round()
+	_glow.pivot_offset = _glow.size * 0.5
 	var m := CanvasItemMaterial.new()
 	m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	glow.material = m
-	glow.draw.connect(_draw_glow.bind(glow))
-	_cage.add_child(glow)
-	_plate = UiBits.label("", &"LabelTitle", Pal.BONE)
-	_plate.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_cage.add_child(_plate)
-	if not center:
-		_door = UiAssets.sprite(StringName("alembic_slot_door_%s" % str(geo["key"])))
-		add_child(_door)
-	_state_label = _shadowed(&"LabelTitle", Pal.FLESH_DARK)
-	_state_label.size = size
-	add_child(_state_label)
-	mouse_entered.connect(_set_hover.bind(true))
-	mouse_exited.connect(_set_hover.bind(false))
+	_glow.material = m
+	_glow.draw.connect(func() -> void:
+		_glow.draw_texture_rect(UiAssets.texture(&"alembic_still_glow"), Rect2(Vector2.ZERO, _glow.size), false))
+	var chain := UiAssets.texture(&"alembic_still_chain")
+	var cs := Vector2(chain.get_size()) * PX
+	for side in 2:
+		var c := LevelPaper.art(chain, Rect2(Vector2(0.0 if side == 0 else size.x - cs.x, CHAIN_Y), cs))
+		c.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		c.flip_h = side == 1
+		c.pivot_offset = Vector2(0.0 if side == 0 else cs.x, 10.0)
+		add_child(c)
+		chains.append(c)
+	lock = LevelPaper.art(LevelPaper.scaled(&"level_glyph_locked", Vector2i(LOCK, LOCK)),
+		Rect2(roundf((size.x - LOCK) * 0.5), LOCK_Y, LOCK, LOCK))
+	lock.name = "Lock"
+	lock.pivot_offset = Vector2(LOCK * 0.5, LOCK * 0.2)
+	add_child(lock)
+	_caption = UiBits.label("", &"LabelTitle", Pal.BONE)
+	_caption.name = "Caption"
+	_caption.uppercase = true
+	_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_caption.add_theme_color_override(&"font_outline_color", Pal.VOID_DEEP)
+	_caption.add_theme_constant_override(&"outline_size", 8)
+	_caption.position = Vector2(0, CAPTION_Y - position.y)
+	_caption.size.x = size.x
+	_caption.visible = false
+	add_child(_caption)
+	mouse_entered.connect(func() -> void:
+		if _state() == "ready":
+			AudioHub.play("ui_hover")
+		_set_hover(true))
+	mouse_exited.connect(func() -> void:
+		_quiet = false
+		_set_hover(false))
 
 
-static func _shadowed(variation: StringName, col: Color) -> Label:
-	var l := UiBits.label("", variation, col)
-	l.uppercase = true
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.add_theme_color_override(&"font_shadow_color", Pal.INK)
-	l.add_theme_constant_override(&"shadow_offset_x", 2)
-	l.add_theme_constant_override(&"shadow_offset_y", 2)
-	return l
+func _layer(id: String, s: Vector2, filter: CanvasItem.TextureFilter) -> Control:
+	var c := Control.new()
+	c.name = id
+	c.size = s
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.texture_filter = filter
+	add_child(c)
+	return c
 
 
 ## Wygląd wg stanu komory. `act`: {on – klik coś robi, tip – co albo dlaczego nie}; `price`: {souls, ok} plakietki
-## nad drzwiczkami albo {}.
+## nad zamkniętą komorą albo {}.
 func sync(ch: Dictionary, act: Dictionary, price: Dictionary) -> void:
+	if _state() != str(ch["state"]):  # świeżo opróżniona: nad komorą wisi napis łupu, bez PUSTA do ponownego wskazania
+		_quiet = str(ch["state"]) == "empty"
 	chamber = ch
-	var st := str(ch["state"])
-	var lit := st == "brewing" or st == "ready"
-	_work.visible = lit
-	_cage.visible = lit
-	if _door != null:
-		_door.visible = st == "locked"
-	_state_label.visible = st == "empty"
-	_state_label.text = tr("UI_ALEMBIC_TAB_STATE_EMPTY")
-	_plate.visible = st == "brewing"
-	tooltip_text = "%s · %s" % [tr("UI_ALEMBIC_TAB_CHAMBER_FMT").format({"n": AlembicTabScreen.ROMAN[idx % 3]}),
-		tr("UI_ALEMBIC_TAB_STATE_%s" % st.to_upper())]
-	if str(act["tip"]) != "":
-		tooltip_text += "\n%s" % str(act["tip"])
+	_freed = false
+	_flare = 0.0
+	var shut := _state() == "locked"
+	lock.visible = shut
+	for c in chains:
+		c.visible = shut
+	tooltip_text = "%s · %s\n%s" % [tr("UI_ALEMBIC_TAB_CHAMBER_FMT").format({"n": AlembicTabScreen.ROMAN[idx % 3]}),
+		tr("UI_ALEMBIC_TAB_STATE_LOCKED"), str(act["tip"])] if shut else ""
 	_can = bool(act["on"])
 	_set_price(price)
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if _can else Control.CURSOR_ARROW
@@ -119,17 +145,22 @@ func sync(ch: Dictionary, act: Dictionary, price: Dictionary) -> void:
 ## Sam postęp i licznik (co ćwierć sekundy, bez przebudowy).
 func live(ch: Dictionary) -> void:
 	chamber = ch
-	var st := str(ch["state"])
-	if st != "brewing" and st != "ready":
-		return
-	_plate.text = SurvivorBits.mmss(float(ch["eta_s"]))
-	var tw := _plate.get_minimum_size()
-	_plate.size = tw
-	_plate.position = (PLATE_C - Vector2(tw.x * 0.5, tw.y * 0.5 + 1.0)).round()
-	_cage.queue_redraw()
+	match _state():
+		"brewing":
+			_caption.text = SurvivorBits.mmss(float(ch["eta_s"]))
+			_caption.add_theme_color_override(&"font_color", Pal.BONE)
+		"empty":
+			_caption.text = tr("UI_ALEMBIC_TAB_STATE_EMPTY")
+			_caption.add_theme_color_override(&"font_color", Pal.FLESH)
+	_still.queue_redraw()
+	_light(0.0)
 
 
-## Plakietka ceny na nadprożu nad drzwiczkami: ikona Dusz + liczba (brak środków – `alarm`).
+func _state() -> String:
+	return str(chamber.get("state", "empty"))
+
+
+## Plakietka ceny nad kłódką: ikona Dusz + liczba (brak środków – `alarm`).
 func _set_price(p: Dictionary) -> void:
 	if _price != null:
 		_price.queue_free()
@@ -147,20 +178,29 @@ func _set_price(p: Dictionary) -> void:
 	box.add_child(row)
 	add_child(box)
 	box.reset_size()
-	box.position = Vector2(roundf((size.x - box.get_combined_minimum_size().x) * 0.5), -30)
+	box.position = Vector2(roundf((size.x - box.get_combined_minimum_size().x) * 0.5), -42)
 	_price = box
 
 
-## Plakietka i drzwiczki oddane animacji odblokowania.
+## Plakietka, kłódka i łańcuch oddane animacji odblokowania; kolba zostaje, już otwarta.
 func take_price() -> Control:
 	var p := _price
 	_price = null
-	if _door != null:
-		_door.visible = false
+	_freed = true
+	lock.visible = false
+	for c in chains:
+		c.visible = false
+	tooltip_text = ""
+	_still.queue_redraw()
 	return p
 
 
-## Rozbłysk po zebraniu.
+## Zielony żar po otwarciu komory (0…1) – steruje AlembicUnlock.
+func flare(a: float) -> void:
+	_flare = a
+
+
+## Rozbłysk po odebraniu.
 func burst() -> void:
 	if not Settings.reduce_motion:
 		_burst = BURST_S
@@ -168,11 +208,10 @@ func burst() -> void:
 
 func _set_hover(on: bool) -> void:
 	_hover = on
-	var lift := on and _can
-	var tint := Color(1.18, 1.16, 1.16) if lift else Color.WHITE  # rozjaśnienie najechanej przegrody
-	_cage.self_modulate = tint
-	if _door != null:
-		_door.self_modulate = tint
+	var st := _state()
+	_caption.visible = on and (st == "brewing" or st == "empty") and not _freed and not _quiet
+	var lift := on and _can and st == "locked"
+	lock.self_modulate = Color(1.2, 1.18, 1.18) if lift else Color.WHITE  # kłódka, na którą stać, jaśnieje
 
 
 func _gui_input(e: InputEvent) -> void:
@@ -181,50 +220,59 @@ func _gui_input(e: InputEvent) -> void:
 		accept_event()
 		if _can:
 			pressed.emit(idx)
-		elif str(chamber.get("state", "")) == "locked":
-			AudioHub.play("ui_error")
+		elif _state() == "locked" and not _freed:
+			LevelPaper.jolt(lock)
 
 
 func _process(delta: float) -> void:
 	_t += delta
 	_burst = maxf(0.0, _burst - delta)
-	var ready_now := str(chamber.get("state", "")) == "ready"
-	_work.modulate = Color.WHITE * (1.0 + _burst / BURST_S)
-	if ready_now:  # zieleń wnętrza jaśnieje nieco bardziej niż kamień (bez neonu)
-		_work.modulate *= Color(1.0 + 0.12 * _pulse(), 1.05 + 0.23 * _pulse(), 1.0 + 0.12 * _pulse())
-	_work.modulate.a = 1.0
 	var s := 0 if Settings.reduce_motion else int(_t * FX_FPS)
-	if (s != _step or _burst > 0.0 or ready_now) and _cage.visible:
+	if s != _step:
 		_step = s
-		_cage.get_node("Glow").queue_redraw()
+		_still.queue_redraw()
+	_light(delta)
 
 
-## Oddech gotowej przegrody 0…1 („Ogranicz ruch” – stałe pełne światło).
+## Światło komory: malowana zieleń wnęki i poświata kolby wg stanu, wskazania i rozbłysku.
+func _light(delta: float) -> void:
+	var st := _state()
+	var aim := 1.0 if _hover and st == "ready" else 0.0
+	_hover_k = aim if Settings.reduce_motion or delta <= 0.0 else move_toward(_hover_k, aim, delta * HOVER_K)
+	var room := 0.0
+	var a := 0.0
+	match st:
+		"brewing":
+			room = 0.45
+			a = GLOW_WORK * (0.9 + 0.1 * absf(sin(float(_step + idx * 3) * 1.7)))
+		"ready":
+			room = 1.0
+			a = lerpf(GLOW_READY + GLOW_PULSE * _pulse(), GLOW_HOVER, _hover_k)
+	var extra := maxf(_burst / BURST_S, _flare)
+	_glow.modulate.a = minf(1.0, a + extra)
+	_glow.visible = _glow.modulate.a > 0.0
+	_glow.scale = Vector2.ONE * (lerpf(1.0, HOVER_ZOOM, maxf(_hover_k, extra)) if st == "ready" or extra > 0.0 else 0.8)
+	var k := 1.0 + 0.35 * _hover_k + extra * 0.6
+	_work.modulate = Color(k, k, k, maxf(room, minf(1.0, extra)))
+	_work.visible = _work.modulate.a > 0.0
+
+
+## Oddech gotowej komory 0…1 („Ogranicz ruch” – stałe światło).
 func _pulse() -> float:
 	return 1.0 if Settings.reduce_motion else 0.5 - 0.5 * cos(_t * TAU / PULSE_S)
 
 
-func _frame() -> int:
-	return READY_FRAME if str(chamber.get("state", "")) == "ready" \
-		else clampi(int(float(chamber.get("progress", 0.0)) * float(STEPS + 1)), 0, STEPS)
+func _row() -> int:
+	match _state():
+		"brewing":
+			return clampi(1 + int(float(chamber.get("progress", 0.0)) * float(LEVELS)), 1, LEVELS)
+		"ready":
+			return ROW_READY
+		"locked":
+			return 0 if _freed else ROW_LOCKED
+	return 0
 
 
-func _draw_cage() -> void:
-	if not chamber.is_empty():
-		_cage.draw_texture_rect_region(UiAssets.texture(&"alembic_cage"), Rect2(Vector2.ZERO, CAGE),
-			Rect2(Vector2(CAGE.x * _frame(), 0), CAGE))
-
-
-func _draw_glow(glow: Control) -> void:
-	if chamber.is_empty():
-		return
-	var a := 0.85 if Settings.reduce_motion else 0.72 + 0.28 * absf(sin(float(_step + idx * 3) * 1.7))
-	if str(chamber.get("state", "")) == "ready":
-		var src := Rect2(Vector2(CAGE.x * READY_FRAME, 0), CAGE)
-		var halo := CAGE * (HALO + 0.15 * _pulse())
-		glow.draw_texture_rect_region(UiAssets.texture(&"alembic_cage_glow"),
-			Rect2(FLAME_C - FLAME_C / CAGE * halo, halo), src, Color(1, 1, 1, 0.30 + 0.55 * _pulse()))
-		a = 0.6 + 0.4 * _pulse()
-	a = minf(1.0, a + _burst / BURST_S)
-	glow.draw_texture_rect_region(UiAssets.texture(&"alembic_cage_glow"), Rect2(Vector2.ZERO, CAGE),
-		Rect2(Vector2(CAGE.x * _frame(), 0), CAGE), Color(1, 1, 1, a))
+func _draw_still() -> void:
+	_still.draw_texture_rect_region(UiAssets.texture(&"alembic_still"), Rect2(Vector2.ZERO, FRAME * PX),
+		Rect2(FRAME * Vector2(posmod(_step + idx, FRAMES), _row()), FRAME))

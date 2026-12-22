@@ -422,7 +422,7 @@
       "status": "implemented",
       "owner": "helper",
       "milestone": "M6",
-      "note": "Pomocnik z węzła drzewka Maszyny – HelperSystem.hire(class). Najem na Ladzie usunięty 21.12.2026 (Kat i Spowiednik tylko z Ocalonego) – węzły drive_hp_0/1 do decyzji autora"
+      "note": "Pomocnik z efektu – HelperSystem.hire(class). Najem na Ladzie usunięty 21.12.2026 (Kat i Spowiednik tylko z Ocalonego)"
     },
     {
       "id": "periodic",
@@ -722,19 +722,6 @@
       "note": "D109 · Lak: jawna tarcza na następną złą kartę – stat bad_card_shield +1 z charges (domyślnie 1) on bad_card; przy TAKE zła karta się nie stosuje (card_shielded), ładunek zużyty; klauzula Popielatej nie jest złą kartą (ROBOCZE) · test_cards_effects.gd"
     },
     {
-      "id": "upgrade_stat_mod",
-      "kind": "stat_mod",
-      "params": [
-        "stat",
-        "op",
-        "value"
-      ],
-      "status": "implemented",
-      "owner": "upgrade_tree",
-      "milestone": "M10",
-      "note": "M10 · alias stat_mod bez czasu i ładunków dla węzłów drzewka Maszyny (MachineNodeDef stat/op/value + extra) – UpgradeTreeSystem.buy nakłada go ze źródłem node:<id> (SLOWNIK: upgrade_stat_mod = stat_mod ze źródłem node:); reset = nowe EffectSystem na start życia (U1). op: add | mult | set. Twardych limitów (*_cap z min = max) nie zmienia (DB.validate). Test: tests/unit/test_upgrade_tree_system.gd"
-    },
-    {
       "id": "cycle_double",
       "kind": "stat_mod",
       "params": [
@@ -743,7 +730,7 @@
       "status": "implemented",
       "owner": "resolve",
       "milestone": "M10",
-      "note": "M10 · DOUBLE: +value do statu double_cycle_chance_pct (0–0.15, ułamek). ResolveSystem po łupie każdej ofiary (łup > 0): Rng.roll(upgrade, szansa) → łup ofiary ×2 (dopłata Run.earn źródłem double) → cycle_doubled {machine, def, victim, family, blood, souls, chance}; UI „×2!”. Węzły drzewka używają upgrade_stat_mod na tym samym stacie (to samo działanie). Test: tests/unit/test_upgrade_stats.gd, tests/stats/test_cycle_double.gd (10 000 rzutów)"
+      "note": "M10 · DOUBLE: +value do statu double_cycle_chance_pct (0–0.15, ułamek). ResolveSystem po łupie każdej ofiary (łup > 0): Rng.roll(upgrade, szansa) → łup ofiary ×2 (dopłata Run.earn źródłem double) → cycle_doubled {machine, def, victim, family, blood, souls, chance}; UI „×2!”. Test: tests/stats/test_cycle_double.gd (10 000 rzutów)"
     },
     {
       "id": "add_floor_slot",

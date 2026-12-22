@@ -45,7 +45,7 @@ const SCREEN_OFFER: StringName = &"offer"
 const WHY_NOT_YET: StringName = &"not_yet"
 const WHY_NO_CHOICE: StringName = &"no_choice"
 const WHY_CHOSEN: StringName = &"chosen"
-## D237 (14.11.2026): czas leci zawsze – ekrany zycia (build, counter, offer, upgrade_tree, backroom,
+## D237 (14.11.2026): czas leci zawsze – ekrany zycia (build, counter, offer, backroom,
 ## pomieszczenia) NIE pauzuja piasku. Pauza tylko: menu, tutorial_modal, shackles, debug.
 const WHY_NO_BACKROOM: StringName = &"no_backroom"
 const WHY_NO_ROOM_SCREEN: StringName = &"no_room_screen"
@@ -66,9 +66,6 @@ const WHY_HAND_CLOSED: StringName = &"hand_closed"
 const WHY_HAND_OPEN: StringName = &"hand_open"
 ## M9: Kajdany (kind shackle – widza je boty).
 const KIND_SHACKLE: StringName = &"shackle"
-## M10: drzewko Maszyny (kind upgrade – widza je boty; zakup bez otwartego ekranu).
-const KIND_UPGRADE: StringName = &"upgrade"
-const SCREEN_UPGRADE_TREE: StringName = &"upgrade_tree"
 ## M11: ekrany miedzy zyciami (between_screen) i powody why_disabled postaci / Paktu.
 const SCREEN_CHARACTER_UNLOCK: StringName = &"character_unlock"
 const SCREEN_CHARACTER_SELECT: StringName = &"character_select"
@@ -299,7 +296,6 @@ func available_actions() -> Array[Dictionary]:
 		_helper_actions(out)
 		_m7_actions(out)
 		_m8_actions(out)
-		_upgrade_actions(out)
 		out.append_array(Run.credit.actions())
 		out.append_array(Run.trough.actions() + Run.reels.actions())  # P-100 A Koryto (API.md §2.8); automat pull_lever
 	if not alive:
@@ -703,10 +699,6 @@ func decide(action: Dictionary) -> Dictionary:
 			Meta.circle_unlocked = int(listed["params"]["circle"])
 			EventBus.emit(&"circle_changed", {"circle": Meta.circle_unlocked, "source": "debug"})
 			result = {"circle_unlocked": Meta.circle_unlocked}
-		&"open_upgrade_tree":
-			result = _open_screen(SCREEN_UPGRADE_TREE, str(params.get("machine", "")))
-		&"buy_upgrade":
-			result = Run.upgrades.buy(StringName(str(listed["params"]["node"])))
 		&"trough_pick", &"trough_deepen": result = Run.trough.decide(id, listed["params"])
 		&"pull_lever", &"reels_survivor_pick", &"reels_class_power": result = Run.reels.decide(id, listed["params"])
 		&"open_menu", &"resume", &"main_menu", &"quit", &"continue_run", &"skip_tutorial", \
@@ -901,30 +893,6 @@ func _overlay_actions(out: Array[Dictionary]) -> void:
 		out.append(a)
 
 
-## M10: drzewko Maszyny – open_upgrade_tree (ekran bez pauzy – D237; close_screen wspolne) i buy_upgrade per
-## wezel available (enabled), poor (why need_blood | need_souls | need_sand – D255) albo planned (D269: why planned);
-## cost = niezerowe skladniki ceny {blood, souls, sand_s}; zainstalowane i zablokowane nie sa na liscie.
-## Zakup nie wymaga otwartego ekranu (boty kupuja bez ekranu – kamien §7 p. 6).
-func _upgrade_actions(out: Array[Dictionary]) -> void:
-	var open := Run.screen() != &""
-	out.append(_action(&"open_upgrade_tree", KIND_SCREEN, {}, {}, not open, WHY_SCREEN_OPEN if open else &"",
-		"ACTION_OPEN_UPGRADE_TREE"))
-	var up := Run.upgrades
-	if up == null:
-		return
-	for d in UpgradeTreeSystem.all_defs():
-		if d.is_hub():
-			continue
-		var st := up.state(d.id)
-		if st == UpgradeTreeSystem.STATE_INSTALLED or st == UpgradeTreeSystem.STATE_LOCKED:
-			continue
-		var can := up.can_buy(d.id)
-		var a := _action(&"buy_upgrade", KIND_UPGRADE, {"node": String(d.id)}, UpgradeTreeSystem.action_cost(d.id),
-			bool(can["ok"]), can["why"], "ACTION_BUY_UPGRADE")
-		a["preview"] = up.node_json(d)
-		out.append(a)
-
-
 func _place_victim(victim_id: int, machine_id: int) -> Dictionary:
 	return Run.machines.place_from_ring(Run.machines.get_inst(machine_id), victim_id, MachineSystem.PLACED_BY_PLAYER)
 
@@ -1021,8 +989,6 @@ func _settle() -> Dictionary:
 		Run.envelopes.settle(summary)
 	if Run.hand != null:
 		Run.hand.settle(summary)
-	if Run.upgrades != null:
-		Run.upgrades.settle(summary)
 	# M3: Blizny, liczniki, premie, Meta (scars, lives_played, totals, best_life_s, machines_known) – LifeSystem.
 	if Run.life != null:
 		summary = Run.life.settle(summary)

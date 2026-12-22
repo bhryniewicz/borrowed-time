@@ -121,6 +121,7 @@ func test_locked_order_shows_only_blank_form() -> void:
 	assert_not_null(f.blank_photo)
 	for l: Label in f.find_children("*", "Label", true, false):
 		assert_false(l.text in [tr("UI_LEVEL_4_2_NAME"), tr("UI_LEVEL_4_2_DESC")])
+		assert_ne(l.text, tr("UI_LEVEL_BEST"), "zablokowany druk bez rekordu")
 	assert_eq(s.form(1).texts[2].text, "—")
 	assert_null(s.form(1).blank_photo)
 
@@ -197,3 +198,28 @@ func test_resume_bar_only_with_save() -> void:
 	for a: StringName in [&"ui_down", &"ui_down", &"ui_down", &"ui_accept", &"ui_accept"]:
 		_act(s, a)
 	assert_signal_emit_count(s, "resume_pressed", 1)
+
+
+## Wejście do poziomu: druk idzie na nakładkę z odciskiem, a pod czernią wraca na miejsce bez śladu.
+func test_enter_stamp_uses_clicked_form_and_gives_it_back() -> void:
+	for calm: bool in [true, false]:
+		Settings.reduce_motion = calm
+		var s := (load("res://scenes/screens/level_select/level_select.tscn") as PackedScene).instantiate() \
+			as LevelSelectScreen
+		s.setup({"levels": SAMPLE.make(0, [1]), "step": 2, "circle": 1})
+		add_child_autofree(s)
+		var f := s.form(1)
+		var was := [f.get_parent(), f.get_index(), f.position, s.form(2).position]
+		var st := LevelEnterStamp.new()
+		add_child_autofree(st)
+		watch_signals(st)
+		st.play(f, s.forms())
+		assert_true(st.is_ancestor_of(f), "ten sam druk, bez osobnej kartki")
+		assert_eq(f.find_child("Imprint", true, false).visible, calm, "bez ruchu – odcisk od razu")
+		await wait_for_signal(st.finished, 4.0)
+		assert_signal_emit_count(st, "stamp_hit", 1)
+		assert_eq([f.get_parent(), f.get_index(), f.position, s.form(2).position], was)
+		assert_eq([f.scale, f.done_stamp().modulate.a], [Vector2.ONE, 1.0])
+		await wait_frames(2)
+		assert_null(f.find_child("Imprint", true, false))
+	Settings.reduce_motion = true

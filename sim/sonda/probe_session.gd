@@ -55,8 +55,6 @@ func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
 			if Run.is_alive:
 				bot.trophy_step()
 			if Run.is_alive:
-				bot.upgrade_step()
-			if Run.is_alive:
 				bot.trough_step()
 			if Run.is_alive and reels:
 				_reels_step()

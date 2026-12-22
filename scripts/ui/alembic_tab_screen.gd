@@ -1,8 +1,8 @@
 # AlembicTabScreen – ekran ALEMBIKU (zakładka prawego panelu). 21.12.2026: przebudowany wg makiety A2 (wybór autora) –
-# malowane tło autora z JEDNĄ kolbą (`alembic_room_bg`), pod nią lada z trzema przegrodami = komory (AlembicSlot:
-# drzwiczki z ceną / pusta / klatka z płomieniem i `m:ss` / gotowa, pulsująca światłem), w lewym górnym rogu sztandar
-# ScreenBanner, w prawym górnym druk UNDEVIL INC. (AlembicList) z szansami wyników. Prawy panel zostaje; warstwa
-# PanelTabs (bez własnej CanvasLayer).
+# malowane tło autora z JEDNĄ kolbą (`alembic_room_bg`), pod nią lada z trzema przegrodami = komory (AlembicSlot: mały
+# alembik – pod kłódką z ceną / pusty / z płynem rosnącym jak postęp / gotowy, świecący), w lewym górnym rogu sztandar
+# ScreenBanner, pod nim na całą szerokość druk UNDEVIL INC. (AlembicList) z szansami wyników (22.12.2026). Prawy panel
+# zostaje; warstwa PanelTabs (bez własnej CanvasLayer).
 # Bez przycisków (autor 21.12.2026): klik w gotową przegrodę zbiera, w zamkniętą z ceną – otwiera, pusta i warząca nie
 # reagują. Ocalonego wkłada się drukiem losu (SurvivorForms), nie tutaj. Wyjście: ikona zakładki w panelu albo Esc.
 # Kolejność przegród: kocioł 0 – środek, 1 – lewa, 2 – prawa. Czas płynie (D237).
@@ -26,10 +26,11 @@ const CHAMBERS := 3
 const ROMAN: Array[String] = ["I", "II", "III"]
 ## kocioł → indeks przegrody w alembic-room.json (slots: lewa, środek, prawa)
 const SLOT_OF: Array[int] = [1, 0, 2]
-const MARGIN := 24.0
+const LIST_Y := 122.0  # druk szans pod sztandarem
 const LIVE_S := 0.25
-const GAIN_S := 1.1
-const GAIN_RISE := 90.0
+const GAIN_S := 2.0  # napis łupu nad komorą
+const GAIN_FADE := 0.25  # końcówka, w której gaśnie (ułamek GAIN_S)
+const GAIN_RISE := 56.0
 
 var _field: Control
 var _stage: Control  # scena przesuwana przy wstrząsie
@@ -181,7 +182,7 @@ func refresh() -> void:
 		return
 	_read()
 	_list.fill((_al.get("tables", {}) as Dictionary).get("common", {}))
-	_list.position = Vector2(_field.size.x - MARGIN - _list.size.x, MARGIN)
+	_list.position = Vector2(roundf((_field.size.x - _list.size.x) * 0.5), LIST_Y)
 	for ch: Dictionary in _chambers:
 		if _unlock == null:  # w trakcie otwierania przegrody widok zmienia dopiero koniec animacji
 			_fill_slot(ch)
@@ -229,10 +230,8 @@ func _buy(idx: int) -> void:
 	var slot := _slots[idx]
 	if not bool(SurvivorBits.decide(_buy_action()).get("ok", false)):
 		return
-	var geo: Dictionary = (_geo["slots"] as Array)[SLOT_OF[idx]]
 	_unlock = AlembicUnlock.new()
-	_unlock.setup(shake, geo, float(_geo["bg_scale"]), float(_geo["floor_y"]))
-	_unlock.plaque = slot.take_price()
+	_unlock.setup(shake, slot, float(_geo["floor_y"]))
 	_stage.add_child(_unlock)
 	_unlock.finished.connect(func() -> void:
 		_unlock.queue_free()
@@ -257,29 +256,34 @@ func _collect(idx: int) -> void:
 	refresh()
 
 
-## Łup wylatuje z przegrody: ikona i liczba unoszą się całymi pikselami i gasną („Ogranicz ruch” – stoją i gasną).
+## Co dostaliśmy: ikona, ilość i nazwa wyskakują nad komorą całymi pikselami i gasną („Ogranicz ruch” – od razu na
+## miejscu, znikają bez przejścia).
 func _gain(idx: int, res: String, what: String) -> void:
-	var box := UiBits.vbox(4)
+	var box := UiBits.vbox(6)
 	box.name = "Gain"
-	var ic := UiAssets.boxed(result_icon(res), Vector2(64, 64))
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var ic := UiAssets.boxed(result_icon(res), Vector2(80, 80))
 	ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	box.add_child(ic)
 	var l := UiBits.label(what, &"LabelPlaque", Pal.BONE)
 	l.uppercase = true
 	l.add_theme_color_override(&"font_outline_color", Pal.VOID_DEEP)
-	l.add_theme_constant_override(&"outline_size", 8)
+	l.add_theme_constant_override(&"outline_size", 10)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(l)
 	_stage.add_child(box)
 	box.reset_size()
 	var slot := _slots[idx]
-	var at := (slot.position + Vector2((slot.size.x - box.size.x) * 0.5, -36.0)).round()
-	box.position = at
+	var calm := Settings.reduce_motion
+	var to := (slot.position + Vector2((slot.size.x - box.size.x) * 0.5, -box.size.y - 16.0)).round()
+	box.position = to
 	var tw := box.create_tween()
-	tw.tween_method(func(k: float) -> void:
-		if not Settings.reduce_motion:
-			box.position.y = at.y - roundf(GAIN_RISE * (1.0 - pow(1.0 - k, 2.0)))
-		box.modulate.a = clampf((1.0 - k) * 3.0, 0.0, 1.0), 0.0, 1.0, GAIN_S)
+	if calm:
+		tw.tween_interval(GAIN_S)
+	else:
+		tw.tween_method(func(k: float) -> void:
+			box.position.y = to.y + roundf(GAIN_RISE * pow(1.0 - minf(1.0, k * 4.0), 3.0))
+			box.modulate.a = clampf((1.0 - k) / GAIN_FADE, 0.0, 1.0), 0.0, 1.0, GAIN_S)
 	tw.tween_callback(box.queue_free)
 
 

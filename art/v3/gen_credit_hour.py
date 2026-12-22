@@ -375,7 +375,7 @@ def lit_edges(col, m, w, amt, light=(0.62, 0.53, 0.68), d=(-3, -4)):
 
 
 def paper(w, h, seed, amp=7):
-    """Papier druku: ciepły, z plamami, postrzępiony brzeg (barwy jak undevil_work_order)."""
+    """Papier druku: ciepły, z plamami, postrzępiony brzeg."""
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
     n1, n2 = fbm(26, seed, w=w, h=h), fbm(26, seed + 5, w=w, h=h)
     d = np.minimum(np.minimum(x + (n1 - .5) * amp * 2, w - x + (n1 - .5) * amp * 2), np.minimum(y + (n2 - .5) * amp * 2, h - y + (n2 - .5) * amp * 2))

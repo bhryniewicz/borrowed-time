@@ -2,8 +2,10 @@
 # poziomów, więc wartości poziomu 2 i 3 są przykładowe (SAMPLE) – podmieniane w kopii definicji, teksty liczy TextFmt.
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/perk_pick_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 14 -- \
-#   [--locale=pl] [--set=mix|upgrades|long] [--hover=1..3] [--motion=reduced] [--tour]
+#   [--locale=pl] [--set=mix|upgrades|long] [--hover=1..3] [--motion=reduced] [--tour] [--all]
 #   --tour – film: wejście druków, najechania 1–3, wybór ulepszenia pieczątką, wyjście; potem koniec
+#   --all – kolejne trójki wszystkich perków z ikoną (co klatkę ALL_S), kolejność alfabetyczna; numer trójki w konsoli
+#   --field – kursor nad polem pieczątki druku --hover
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -21,7 +23,11 @@ const SETS := {
 	"long": [["turned_glass", 0, 3], ["masters_workshop", 0, 2], ["one_more_chance", 0, 1]],
 }
 
+const ALL_S := 1.0
+
 var _set := "mix"
+var _all := false
+var _field := false
 var _hover := 0
 var _tour := false
 var _screen: PerkPickScreen
@@ -41,6 +47,10 @@ func _ready() -> void:
 				_hover = int(v)
 			"--motion":
 				Settings.reduce_motion = v == "reduced"
+			"--all":
+				_all = true
+			"--field":
+				_field = true
 			"--tour":
 				_tour = true
 	(load("res://scripts/systems/tutorial_system.gd") as GDScript).set(&"modal_enabled", false)
@@ -63,25 +73,47 @@ func _run() -> void:
 	await _wait(0.8)
 	_dismiss()
 	await _wait(0.2)
+	if _all:
+		await _show_all()
+		return
 	var list: Array = []
 	for o: Array in SETS[_set]:
 		list.append(_offer(o[0], o[1], o[2]))
 	_screen.open(list)
 	await _wait(1.0)
 	if _hover > 0:
-		_move(_center(_hover))
+		_move(_target(_hover) if _field else _center(_hover))
 	if not _tour:
 		return
 	for n: int in [1, 3, 2]:
 		await _glide(_center(n), 0.35)
 		await _wait(0.75)
-	var b := _screen.forms()[1].button.get_global_rect().get_center()
+	var b := _target(2)
 	await _glide(b, 0.35)
 	await _wait(0.35)
 	_click(b)
 	await _screen.closed
 	await _wait(0.7)
 	get_tree().quit()
+
+
+func _show_all() -> void:
+	Settings.reduce_motion = true  # bez wjazdów – jedna klatka na trójkę
+	var ids: Array[String] = []
+	for d: Resource in DB.all(&"perks"):
+		if UiAssets.has(StringName(str(d.get(&"icon_id")))):
+			ids.append(str(d.get(&"id")))
+	ids.sort()
+	for i in range(0, ids.size(), 3):
+		_screen.open(ids.slice(i, i + 3).map(func(id: String) -> Dictionary: return _offer(id, 0, 1)))
+		await _wait(ALL_S * 0.6)
+		print("probe perk_pick: all frame %d %s" % [Engine.get_frames_drawn(), ids.slice(i, i + 3)])
+		await _wait(ALL_S * 0.4)
+	get_tree().quit()
+
+
+func _target(n: int) -> Vector2:
+	return _screen.forms()[n - 1].field.get_global_rect().get_center()
 
 
 ## Oferta z definicji perka: `level` teraz (0 = nowy), `top` poziomów.

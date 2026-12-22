@@ -1,13 +1,12 @@
 # Pomocnicy (M6 – P4–P7, D16, D22, Z5, Z6): Kat (executioner) i Spowiednik (confessor), HelperDef w data/helpers/.
-# Zrodla: Ocalony z automatu (reels_survivor_pick, darmowo – jedyna rekrutacja od 22.12.2026), wezel drzewka
-# Maszyny (efekt
-# hire_helper; najem na Ladzie usuniety 21.12.2026), perk (Pact of the Flock – start_with_helper), One Stays
+# Zrodla: Ocalony z automatu (reels_survivor_pick, darmowo – jedyna rekrutacja od 22.12.2026), efekt
+# hire_helper (dane; najem na Ladzie usuniety 21.12.2026), perk (Pact of the Flock – start_with_helper), One Stays
 # (Meta.carried_helper).
 # Miejsca (feedback 14.11.2026 – decyzja autora): pomocnicy BEZ limitu miejsc – helpers.slots_block false (stat
 # helper_slots_start zostaje w rejestrze, blokuje tylko przy slots_block true). Hamulec:
 # utrzymanie; rekrutacja klasy wymaga wolnej Maszyny jej rodziny
 # (helpers.require_free_machine – wolnych pasujacych Maszyn wiecej niz nieprzypisanych pomocnikow tej klasy), inaczej
-# why no_free_machine. Zrodla bez wyboru (Pakt, postac, One Stays, wezel drzewka – Z2) nie blokuja: pomocnik czeka
+# why no_free_machine. Zrodla bez wyboru (Pakt, postac, One Stays, efekt hire_helper) nie blokuja: pomocnik czeka
 # nieprzypisany.
 # Przypisanie: jedna Maszyna = jeden pomocnik, rodzina z HelperDef.families; auto-assign, gdy dokladnie jedna
 # pasujaca wolna Maszyna (helpers.auto_assign_single – ROBOCZE).
@@ -169,7 +168,7 @@ func recruit(s: SurvivorSystem.SurvivorInst, cls: StringName) -> Dictionary:
 	return {"helper": h.id, "survivor": s.id, "machine": h.machine}
 
 
-## Pomocnik z wezla drzewka Maszyny (efekt hire_helper, Z2 – bez ceny; pomocnik moze czekac nieprzypisany).
+## Pomocnik z efektu hire_helper (bez ceny; pomocnik moze czekac nieprzypisany).
 ## false = nieznana klasa / limit miejsc (slots_block).
 func hire(cls: StringName, price: int = 0, currency: StringName = &"", machine: int = -1) -> bool:
 	if not can_add() or def_of(cls) == null:

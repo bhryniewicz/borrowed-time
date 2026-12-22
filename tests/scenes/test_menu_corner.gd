@@ -1,8 +1,8 @@
 extends GutTest
 # Ikona menu (3 kreski, 19.12.2026) w prawym górnym rogu prawego panelu (HudMenuCorner) = to samo menu pauzy co Esc.
 # Klik w ikonę → `open_menu` (piasek stoi, pauza `menu`) → PauseMenuScreen: przyciemniony cały ekran, płyta na
-# środku; Esc (main.gd) → `resume` (piasek rusza); klik w przyciemnienie = `resume`; pozycje listy wołają te same
-# akcje co dotąd (resume, main_menu, quit; SETTINGS – ekran ustawień).
+# środku (sztandar + pozycje jak w menu głównym); Esc (main.gd) → `resume` (piasek rusza); klik w
+# przyciemnienie = `resume`; pozycje listy wołają te same akcje co dotąd (resume, main_menu, quit; SETTINGS – ekran ustawień).
 
 const MAIN := preload("res://scenes/main/main.tscn")
 
@@ -97,6 +97,8 @@ func test_rows_call_same_actions() -> void:
 	var names: Array[String] = []
 	for r in p.rows():
 		names.append(String(r.name))
+	for r in p.rows():
+		assert_true(r is MenuTextButton, "pozycja jak w menu głównym: %s" % r.name)
 	assert_eq(names, ["Resume", "Settings", "MainMenu", "Quit"] as Array[String], "pozycje jak w dawnym menu pauzy")
 	assert_eq(tr("UI_PAUSE_MAIN_MENU").find("&"), -1, "bez „&” w napisie")
 	var mm := p.rows()[2]
@@ -136,3 +138,21 @@ func test_plate_centered_on_screen_and_icon_strip() -> void:
 	assert_false(GameAPI.menu_open, "klik w przyciemnienie = resume")
 	await get_tree().create_timer(0.3).timeout
 	assert_eq(get_tree().root.find_children("PauseMenuOut", "", true, false).size(), 0, "duch wyjścia sam znika")
+
+
+## Pierwsza strzałka tylko odsłania fokus (jak w menu głównym), ruch myszy go chowa.
+func test_first_arrow_reveals_focus() -> void:
+	await _main()
+	GameAPI.decide({"id": "open_menu"})
+	for i in 3:
+		await get_tree().process_frame
+	MenuItemButton.by_keys = false
+	var p := _pause()
+	var key := InputEventKey.new()
+	key.keycode = KEY_DOWN
+	key.pressed = true
+	p._input(key)
+	assert_true(MenuItemButton.by_keys, "strzałka odsłania fokus")
+	assert_true(p.rows()[0].has_focus(), "fokus zostaje na RESUME")
+	p._input(InputEventMouseMotion.new())
+	assert_false(MenuItemButton.by_keys, "mysz chowa fokus")

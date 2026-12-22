@@ -1,8 +1,8 @@
 # MenuItemButton – wspólna baza przycisków menu głównego (22.12.2026): PlaqueButton (napis, `sub`, `primary`, dźwięki,
 # klawiatura) z własnym rysunkiem. Podklasy: MenuStoneButton (kamienna tabliczka, napis pikselowy albo gotyk),
 # MenuTextButton (sam napis), MenuSlipButton (kwitek UNDEVIL). Świeci zawsze najwyżej jedna pozycja: ta pod kursorem,
-# a po wejściu klawiaturą / padem – ta z fokusem (`by_keys`, przełącza MainMenuScreen). `_heat` 0…1 = siła stanu
-# najechanego. „Ogranicz ruch” – stany od razu, bez pulsu i bez przesunięć.
+# a po wejściu klawiaturą / padem – ta z fokusem (`by_keys`, przełącza `track_device` – menu główne i pauza). `_heat`
+# 0…1 = siła stanu najechanego. „Ogranicz ruch” – stany od razu, bez pulsu i bez przesunięć.
 class_name MenuItemButton
 extends PlaqueButton
 
@@ -18,6 +18,20 @@ static var by_keys := false
 var index := 0
 var _heat := 0.0
 var _clock := 0.0
+
+
+## Mysz pokazuje pozycję pod kursorem, klawiatura / pad – fokus. Pierwsza strzałka tylko go odsłania (`can_reveal`):
+## wtedy `true` – ekran ma oznaczyć zdarzenie jako obsłużone. Woła `_input` ekranu z tymi przyciskami.
+static func track_device(event: InputEvent, can_reveal: bool) -> bool:
+	if event is InputEventMouseMotion or event is InputEventMouseButton:
+		by_keys = false
+	elif (event is InputEventKey or event is InputEventJoypadButton or event is InputEventJoypadMotion) \
+			and not by_keys and can_reveal:
+		for a: StringName in [&"ui_up", &"ui_down", &"ui_focus_next", &"ui_focus_prev"]:
+			if event.is_action_pressed(a):
+				by_keys = true
+				return true
+	return false
 
 
 func _ready() -> void:

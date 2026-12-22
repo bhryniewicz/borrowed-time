@@ -135,14 +135,6 @@
     "years_reserve": 12
   },
   "years_note": "M9 · polityka Lat (BotBase.years_step – klucze w tools/sim/bots.md): last_chance = Ostatnia Szansa przy alarmie, seal_from_stage = Pieczęć przed etapem ≥ n, years_reserve = lat zostaje po Pieczęci/Zerwaniu, break_tags/break_ids = Zerwanie Kajdan, prefer_tags = kolejność tagów przy wyborze Kajdan (brak = DEFAULT_PREFER_TAGS: economy, time, automation, spare, gamble, kill). krwawy/duszny = DEFAULT_YEARS. ROBOCZE – Analityk.",
-  "upgrades": {
-    "branches": [
-      "drive"
-    ],
-    "reserve_s": 120,
-    "spend_pct": 0.5
-  },
-  "upgrades_note": "M10 · = DEFAULT_UPGRADES.automation (DRIVE). Klucze: BotBase.upgrade_step (nodes, branches, reserve_s, spend_pct, max_per_step) – tools/sim/bots.md. ROBOCZE – Analityk, strojenie M13.",
   "schematics_note": "21.12.2026 · schematy: tier I od startu, tier II–III tylko z bonusu automatu – polityka `schematics` = budowa tego, co bonus odblokował (BotBase.schematic_step → _build_from): build = sztuki tier II/III, make_room = rozbiórka niższego tieru pod Serię, build_reserve_sand_s. Złomowisko dopiero po schemacie tier II/III (economy.scrapyard_when_tier23). ROBOCZE – Analityk.",
   "reels": {
     "enabled": true,

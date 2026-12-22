@@ -1,21 +1,23 @@
 # PerkPickForm – jeden druk przydziału perka (ekran wyboru 1 z 3, zlecenie autora 22.12.2026). Papier, bordowy pasek,
 # pismo i pole pieczątki jak na drukach poziomów (LevelOrderForm); papier `perk_pick_sheet_N` ma już wydarte zdjęcie
-# (art/v3/gen_perk_pick.py – te same współrzędne). Na zdjęciu ikona perka (piksel pliku 3 px → 4 px ekranu, Nearest)
-# i kropki poziomów jak na kamieniach paska (PerkStrip, ×2): zdobyte pełne, puste wyryte, nowa krwista w jasnym
-# pierścieniu. Dwa stany, zależnie od `level` oferty:
-#   0  – nowy perk: „NOWY PERK”, poziom 1 z N, przycisk DODAJ,
-#   >0 – ulepszenie: odcisk „ULEPSZENIE · POZIOM 1 → 2”, wiersz „było → będzie”, przycisk ULEPSZ.
-# Oferta: {id, icon_id, name_key, desc_key albo desc, level, next_level, max_level, was_text?, will_text?, delta_text?}
-# – teksty z liczbami gotowe od rodzica (TextFmt); druk niczego nie liczy.
-# Ruch: wskazany druk unosi się (jak druki poziomów), inne przygasają; `stamp()` – stempel spada na pole, w chwili
-# uderzenia sygnał `hit`. „Ogranicz ruch” – odcisk od razu, bez uniesienia, stempla i wstrząsu.
+# (art/v3/gen_perk_pick.py – te same współrzędne). Na zdjęciu sama ikona perka w dokładniejszej wersji
+# (`perk_pick_icon_*`; brak – ikona z oferty), piksel pliku 3 px → 5 px ekranu, Nearest.
+# Dwa stany, zależnie od `level` oferty:
+#   0  – nowy perk: „NOWY PERK”, pod opisem poziom 1 z N (tylko gdy perk ma poziomy),
+#   >0 – ulepszenie: odcisk „ULEPSZENIE · POZIOM 1 → 2”, tuż pod opisem wiersz „było → będzie”.
+# Oferta: {id, icon_id, name_key, desc_key albo desc, price?, level, next_level, max_level, was_text?, will_text?,
+# delta_text?} – teksty z liczbami gotowe od rodzica (TextFmt); druk niczego nie liczy.
+# Wybór: klik w przerywane pole pieczątki (`field`, też fokus + Enter); przycisku nie ma (autor 22.12.2026).
+# Ruch: wskazany druk unosi się (jak druki poziomów) i pokazuje blady ślad pieczęci, inne przygasają; wskazane pole
+# zapala ramkę, a ślad się wzmacnia; `stamp()` – stempel spada na pole, w chwili uderzenia sygnał `hit`.
+# „Ogranicz ruch” – odcisk od razu, bez uniesienia, stempla i wstrząsu.
 class_name PerkPickForm
 extends Control
 
 signal chosen
 signal hit
 
-const SIZE := Vector2(540, 770)
+const SIZE := Vector2(540, 796)
 const SHEETS: Array[StringName] = [&"perk_pick_sheet_1", &"perk_pick_sheet_2", &"perk_pick_sheet_3"]
 const X := 36.0
 const W := 474.0
@@ -24,32 +26,34 @@ const KIND := Rect2(36, 61, 474, 37)  # „NOWY PERK” albo odcisk ulepszenia
 const KIND_PX := 25
 const KIND_DEG := -1.2
 const KIND_PAD := 14.0
-const PHOTO := Rect2(28, 102, 490, 258)
-const ICON_PX := 4.0 / 3.0  # dwa razy większa niż na pasku (PerkStrip.ICON_PX)
-const ICON_BOX := 160.0
-const ICON_C := Vector2(273, 208)
-const ICON_C_ALONE := Vector2(273, 231)  # perk jednopoziomowy – bez kropek
-const DOT := 20.0
-const DOT_STEP := 40.0
-const DOT_Y := 311.0
-const DOT_P := 4.0  # piksel kropki
-const TITLE := Rect2(36, 370, 474, 54)
+const ICON_SET := "perk_pick_icon_"  # dokładniejszy zestaw ikon (assets/ui/perk_pick/icons)
+const ICON_PX := 5.0 / 3.0
+const ICON_BOX := 214.0
+const ICON_C := Vector2(273, 246)
+const TITLE := Rect2(36, 398, 474, 54)
 const TITLE_PX := 46
 const TITLE_MIN_PX := 30
-const DESC := Rect2(36, 422, 474, 104)
+const DESC := Rect2(36, 450, 474, 148)  # opis i zaraz pod nim wiersz poziomu
 const DESC_PX := 23
 const DESC_MIN_PX := 19
-const DELTA := Rect2(36, 530, 474, 48)
+const DELTA_H := 46.0
+const DELTA_GAP := 6.0
 const DELTA_PX := 36
 const NOTE_PX := 25
 const CAPTION_PX := 20
-const CAPTION_GAP := 16.0
-const ARROW_GAP := 12.0
-const STAMP := Rect2(278, 604, 208, 112)  # przerywane pole na papierze
+const CAPTION_GAP := 11.0
+const ARROW_GAP := 8.0
+const ARROW_K := 0.95  # długość strzałki / rozmiar pisma
+const KIND_ARROW_GAP := 12.0  # w odcisku ulepszenia luźniej
+const KIND_ARROW_K := 1.1
+const FIELD := Rect2(143, 628, 260, 124)  # przerywane pole na papierze (gen_perk_pick.py)
+const FIELD_DASH := Vector2(12, 8)  # kreska, przerwa
+const FIELD_W := 4.0
+const FIELD_TINT := 0.1
 const STAMP_PAD := 7.0
-const STAMP_DEG := -6.0
-const GHOST_A := 0.2
-const BUTTON := Rect2(36, 625, 226, 70)
+const STAMP_DEG := -5.0
+const GHOST_A := 0.18
+const GHOST_HOT_A := 0.45
 const TOOL := Vector2(170, 234)
 const TOOL_FOOT := 26.0
 const TOOL_DROP := 230.0
@@ -66,8 +70,14 @@ const MUTED := 0.3
 const MOVE_S := 0.14
 
 var offer: Dictionary = {}
-var button: PlaqueButton
-var _no := 1
+var field: Control  # pole pieczątki – jedyne miejsce wyboru
+var enabled := true:
+	set(v):
+		enabled = v
+		field.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if v else Control.CURSOR_ARROW
+		field.focus_mode = Control.FOCUS_ALL if v else Control.FOCUS_NONE
+		_mark_field()
+var _hot := false  # kursor nad polem
 var _body: Control
 var _sheet: Control
 var _shadow: TextureRect
@@ -82,7 +92,6 @@ var _tw: Tween
 ## `no` – numer druku na ekranie (1…3): papier i symbol druku.
 func setup(p_offer: Dictionary, no: int) -> void:
 	offer = p_offer
-	_no = no
 	name = "PerkPick_%d" % no
 	size = SIZE
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -116,12 +125,12 @@ func point(lit: bool, muted: bool) -> void:
 
 ## Pieczątka na wybranym druku: stempel spada, `hit` w chwili uderzenia, zostaje odcisk.
 func stamp() -> void:
-	button.disabled = true
+	enabled = false
 	_print.visible = false
 	if Settings.reduce_motion:
 		_land()
 		return
-	var foot := (STAMP.get_center() - Vector2(TOOL.x * 0.5, TOOL.y - TOOL_FOOT)).round()
+	var foot := (FIELD.get_center() - Vector2(TOOL.x * 0.5, TOOL.y - TOOL_FOOT)).round()
 	_tool.position = foot - Vector2(0, TOOL_DROP)
 	_tool.modulate.a = 0.0
 	_tool.visible = true
@@ -151,7 +160,7 @@ func _land() -> void:
 
 func _fill_head() -> void:
 	for side: Array in [[tr("UI_FORM_COMPANY"), Pal.BONE, HORIZONTAL_ALIGNMENT_LEFT],
-			[tr("UI_PERK_PICK_NO_FMT").format({"n": _no}), Pal.BONE_SHADE, HORIZONTAL_ALIGNMENT_RIGHT]]:
+			[tr("UI_PERK_PICK_DOC"), Pal.BONE_SHADE, HORIZONTAL_ALIGNMENT_RIGHT]]:
 		var l := LevelPaper.ink(side[0], 16, side[1], Rect2(X, HEAD_Y, W, 24), side[2])
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_sheet.add_child(l)
@@ -190,50 +199,25 @@ func _draw_upgrade(ci: Control) -> void:
 
 
 func _fill_photo() -> void:
+	var own := StringName(str(offer.get("icon_id", "")))
+	var fine := StringName(ICON_SET + String(own).trim_prefix("icon_perk_"))
+	var id := fine if UiAssets.has(fine) else own
 	var face := Control.new()
 	face.name = "Face"
 	face.size = SIZE
 	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	face.texture_filter = UiAssets.texture_filter(StringName(str(offer.get("icon_id", ""))))
-	face.draw.connect(_draw_face.bind(face))
+	face.texture_filter = UiAssets.texture_filter(id)
+	face.draw.connect(_draw_icon.bind(face, id))
 	_sheet.add_child(face)
 
 
-func _draw_face(ci: Control) -> void:
-	var id := StringName(str(offer.get("icon_id", "")))
+func _draw_icon(ci: Control, id: StringName) -> void:
 	var tex := UiAssets.texture(id, Vector2i.ONE * int(ICON_BOX))
 	var src := PerkStrip.icon_src(id, tex)
-	var n := clampi(int(offer.get("max_level", 1)), 1, PerkStrip.MAX_LEVEL)
 	var sz := (src.size * minf(ICON_PX, ICON_BOX / maxf(src.size.x, src.size.y))).round()
-	var at := ((ICON_C if n > 1 else ICON_C_ALONE) - sz * 0.5).round()
-	ci.draw_texture_rect_region(tex, Rect2(at + Vector2(4, 5), sz), src, Pal.INK)
+	var at := (ICON_C - sz * 0.5).round()
+	ci.draw_texture_rect_region(tex, Rect2(at + Vector2(5, 6), sz), src, Pal.INK)
 	ci.draw_texture_rect_region(tex, Rect2(at, sz), src)
-	if n > 1:
-		_draw_dots(ci, n)
-
-
-func _draw_dots(ci: Control, n: int) -> void:
-	var have := int(offer.get("level", 0))
-	var next := int(offer.get("next_level", 1))
-	var x := roundf(PHOTO.get_center().x - ((n - 1) * DOT_STEP + DOT) * 0.5)
-	for k in n:
-		var r := Rect2(x + k * DOT_STEP, DOT_Y, DOT, DOT)
-		if k < have:
-			_disc(ci, Rect2(r.position + Vector2(0, DOT_P), r.size), Pal.INK)
-			_disc(ci, r, Pal.BONE_SHADE)
-		elif k < next:
-			_disc(ci, r.grow(DOT_P * 2.0), Pal.INK)
-			_disc(ci, r.grow(DOT_P), Pal.BONE)
-			_disc(ci, r, Pal.BLOOD)
-		else:  # wyryty dołek
-			_disc(ci, Rect2(r.position + Vector2(0, DOT_P), r.size), Pal.ASH_LIGHT)
-			_disc(ci, r, Pal.VOID_DEEP)
-
-
-## Pikselowa kropka: kwadrat bez rogów.
-static func _disc(ci: Control, r: Rect2, c: Color) -> void:
-	ci.draw_rect(r.grow_individual(-DOT_P, 0, -DOT_P, 0), c)
-	ci.draw_rect(r.grow_individual(0, -DOT_P, 0, -DOT_P), c)
 
 
 func _fill_text() -> void:
@@ -242,40 +226,54 @@ func _fill_text() -> void:
 	while px > TITLE_MIN_PX and _text_w(title, px, false) > TITLE.size.x:
 		px -= 2
 	_put(title, px, false, Pal.INK, TITLE).vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var d := LevelPaper.body(str(offer.get("desc", tr(str(offer.get("desc_key", ""))))), Pal.SCAB_DEEP, DESC)
-	px = DESC_PX
-	var f := DocFont.apply(d, px)
-	while px > DESC_MIN_PX and f.get_multiline_string_size(d.text, HORIZONTAL_ALIGNMENT_LEFT, DESC.size.x, px).y \
-			> DESC.size.y:
-		px -= 1
-	d.add_theme_font_size_override(&"font_size", px)
-	d.add_theme_constant_override(&"line_spacing", 1)
-	_sheet.add_child(d)
-	if is_upgrade() and str(offer.get("will_text", "")) != "":
-		_fill_delta()
-		return
 	var top := int(offer.get("max_level", 1))
-	var note := tr("UI_PERK_PICK_SINGLE") if top <= 1 else tr("UI_PERK_PICK_LEVEL_OF_FMT").format(
-		{"n": int(offer.get("next_level", 1)), "max": top})
-	_put(note, NOTE_PX, true, Pal.SCAB, DELTA).vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var change := is_upgrade() and str(offer.get("will_text", "")) != ""
+	var room := DESC.size.y - (DELTA_H + DELTA_GAP if change or top > 1 else 0.0)
+	var y := DESC.position.y + _fill_desc(room) + DELTA_GAP
+	if change:
+		_fill_delta(y)
+	elif top > 1:
+		var note := tr("UI_PERK_PICK_LEVEL_OF_FMT").format({"n": int(offer.get("next_level", 1)), "max": top})
+		_put(note, NOTE_PX, true, Pal.SCAB, Rect2(X, y, W, DELTA_H)).vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
 
-## Wiersz „było → będzie”: stara wartość, strzałka, nowa wartość grubo; po prawej, czego dotyczy.
-func _fill_delta() -> void:
+## Opis (i cena Paktu pod nim) zmniejszany, aż zmieści się w `room` px; zwraca zajętą wysokość.
+func _fill_desc(room: float) -> float:
+	var t := str(offer.get("desc", tr(str(offer.get("desc_key", "")))))
+	if str(offer.get("price", "")) != "":
+		t += "\n" + str(offer["price"])
+	var d := LevelPaper.body(t, Pal.SCAB_DEEP, DESC)
+	var px := DESC_PX
+	var f := DocFont.apply(d, px)
+	var h := _wrapped_h(f, t, px)
+	while px > DESC_MIN_PX and h > room:
+		px -= 1
+		h = _wrapped_h(f, t, px)
+	d.add_theme_font_size_override(&"font_size", px)
+	d.add_theme_constant_override(&"line_spacing", 0)
+	_sheet.add_child(d)
+	return ceilf(h)
+
+
+static func _wrapped_h(f: Font, t: String, px: int) -> float:
+	return f.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, W, px).y
+
+
+## Wiersz „było → będzie” od wysokości `top`: stara wartość, strzałka, nowa wartość; obok, czego dotyczy.
+func _fill_delta(top: float) -> void:
 	var was := str(offer.get("was_text", ""))
 	var will := str(offer.get("will_text", ""))
 	var row := Control.new()
 	row.name = "Delta"
-	row.position = DELTA.position
-	row.size = DELTA.size
+	row.position = Vector2(X, top)
+	row.size = Vector2(W, DELTA_H)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var f := DocFont.BOLD
-	var y := roundf((DELTA.size.y + f.get_ascent(DELTA_PX) - f.get_descent(DELTA_PX)) * 0.5) + 2.0
+	var y := roundf((DELTA_H + f.get_ascent(DELTA_PX) - f.get_descent(DELTA_PX)) * 0.5) + 2.0
 	row.draw.connect(func() -> void: _draw_change(row, Vector2(0, y), was, will, DELTA_PX, Pal.FLESH_DARK))
 	_sheet.add_child(row)
 	var used := _text_w(was, DELTA_PX) + _arrow_w(DELTA_PX) + _text_w(will, DELTA_PX) + CAPTION_GAP
-	var c := LevelPaper.body(str(offer.get("delta_text", "")), Pal.SCAB_DEEP,
-		Rect2(DELTA.position + Vector2(used, 0), DELTA.size - Vector2(used, 0)))
+	var c := LevelPaper.body(str(offer.get("delta_text", "")), Pal.SCAB_DEEP, Rect2(X + used, top, W - used, DELTA_H))
 	DocFont.apply(c, CAPTION_PX)
 	c.add_theme_constant_override(&"line_spacing", 0)
 	c.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -287,19 +285,24 @@ func _fill_delta() -> void:
 func _draw_change(ci: Control, at: Vector2, was: String, will: String, px: int, from: Color) -> void:
 	var f := DocFont.BOLD
 	ci.draw_string(f, at, was, HORIZONTAL_ALIGNMENT_LEFT, -1, px, from)
-	var x := at.x + _text_w(was, px) + ARROW_GAP
-	var w := _arrow_w(px) - ARROW_GAP * 2.0
+	var gap := _arrow_gap(px)
+	var x := at.x + _text_w(was, px) + gap
+	var w := _arrow_w(px) - gap * 2.0
 	var y := at.y - roundf(px * 0.34)
 	var head := roundf(px * 0.26)
 	var th := roundf(px * 0.12)
 	ci.draw_rect(Rect2(x, y - th * 0.5, w - head, th), Pal.BLOOD)
 	ci.draw_colored_polygon(PackedVector2Array([Vector2(x + w - head * 1.3, y - head), Vector2(x + w, y),
 		Vector2(x + w - head * 1.3, y + head)]), Pal.BLOOD)
-	ci.draw_string(f, Vector2(x + w + ARROW_GAP, at.y), will, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Pal.BLOOD)
+	ci.draw_string(f, Vector2(x + w + gap, at.y), will, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Pal.BLOOD)
 
 
 static func _arrow_w(px: int) -> float:
-	return roundf(px * 1.1) + ARROW_GAP * 2.0
+	return roundf(px * (KIND_ARROW_K if px == KIND_PX else ARROW_K)) + _arrow_gap(px) * 2.0
+
+
+static func _arrow_gap(px: int) -> float:
+	return KIND_ARROW_GAP if px == KIND_PX else ARROW_GAP
 
 
 static func _text_w(s: String, px: int, bold := true) -> float:
@@ -308,13 +311,20 @@ static func _text_w(s: String, px: int, bold := true) -> float:
 
 
 func _fill_foot() -> void:
-	button = PlaqueButton.make_plain(tr("UI_PERK_PICK_BTN_UPGRADE" if is_upgrade() else "UI_PERK_PICK_BTN_ADD"),
-		BUTTON.size)
-	button.position = BUTTON.position
-	button.size = BUTTON.size
-	button.pressed.connect(func() -> void: chosen.emit())
-	_sheet.add_child(button)
-	_print = LevelPaper.stamp(STAMP.grow(-STAMP_PAD), STAMP_DEG)
+	field = Control.new()
+	field.name = "Field"
+	field.position = FIELD.position
+	field.size = FIELD.size
+	field.focus_mode = Control.FOCUS_ALL
+	field.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	field.draw.connect(_draw_field)
+	field.mouse_entered.connect(_set_hot.bind(true))
+	field.mouse_exited.connect(_set_hot.bind(false))
+	field.focus_entered.connect(_mark_field)
+	field.focus_exited.connect(_mark_field)
+	field.gui_input.connect(_on_field_input)
+	_sheet.add_child(field)
+	_print = LevelPaper.stamp(FIELD.grow(-STAMP_PAD), STAMP_DEG)
 	_print.name = "Stamp"
 	_print.visible = false
 	_sheet.add_child(_print)
@@ -322,6 +332,49 @@ func _fill_foot() -> void:
 	_tool.size = TOOL
 	_tool.visible = false
 	_sheet.add_child(_tool)
+
+
+func _set_hot(on: bool) -> void:
+	_hot = on
+	if on and enabled:
+		AudioHub.play("ui_hover")
+	_mark_field()
+
+
+func _field_lit() -> bool:
+	return enabled and (_hot or field.has_focus())
+
+
+func _mark_field() -> void:
+	field.queue_redraw()
+	_print.visible = _stamped or (enabled and (_lit or _field_lit()))
+	_print.modulate.a = 1.0 if _stamped else (GHOST_HOT_A if _field_lit() else GHOST_A)
+
+
+## Wskazane pole: grubsze kreski na tych samych miejscach co nadruk (gen_work_form.py: _dashes) i lekki tusz pod nimi.
+func _draw_field() -> void:
+	if not _field_lit():
+		return
+	var r := Rect2(Vector2.ZERO, FIELD.size)
+	field.draw_rect(r, Color(Pal.BLOOD, FIELD_TINT))
+	for horiz: bool in [true, false]:
+		var length := r.size.x if horiz else r.size.y
+		var n := roundi((length + FIELD_DASH.y) / (FIELD_DASH.x + FIELD_DASH.y))
+		var step := (length - FIELD_DASH.x) / (n - 1)
+		for i in n:
+			var p := roundf(i * step)
+			for q: float in [-1.0, (r.size.y if horiz else r.size.x) - FIELD_W + 2.0]:
+				var at := Vector2(p, q) if horiz else Vector2(q, p)
+				var dash := Vector2(FIELD_DASH.x, FIELD_W) if horiz else Vector2(FIELD_W, FIELD_DASH.x)
+				field.draw_rect(Rect2(at, dash), Pal.BLOOD)
+
+
+func _on_field_input(e: InputEvent) -> void:
+	var mb := e as InputEventMouseButton
+	var hit_it := mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT
+	if enabled and (hit_it or e.is_action_pressed(&"ui_accept")):
+		field.accept_event()
+		chosen.emit()
 
 
 func _put(text: String, px: int, bold: bool, col: Color, r: Rect2) -> Label:
@@ -344,8 +397,7 @@ func _layer(parent: Node) -> Control:
 func _apply() -> void:
 	var calm := Settings.reduce_motion
 	var up := _lit and not calm
-	_print.visible = _stamped or (_lit and not button.disabled)
-	_print.modulate.a = 1.0 if _stamped else GHOST_A
+	_mark_field()
 	if _tw != null:
 		_tw.kill()
 	var dim := LevelPaper.shade(MUTED if _muted else 0.0)

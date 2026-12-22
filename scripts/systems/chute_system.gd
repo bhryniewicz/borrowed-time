@@ -11,8 +11,7 @@
 # (ROBOCZE, kamien M7 §7.6; nowy interwal od nastepnej fali), wycena × value_mult Tlumu (VictimSystem). Zakup ->
 # nowy (pusty do nastepnej fali – D204) pierscien od razu, przeliczenie wyceny czekajacych (plakietka = wyplata,
 # F9), chute_upgraded.
-# M10 (drzewko Maszyny): RINGS (stat rings_start) od razu – sync_rings() po zakupie wezla (pusty pierscien; Q49 –
-# los wezla po D207 otwarty); DRAGNET – co n-ta fala (stat wave_size_every_nth) × chute.dragnet_wave_mult.
+# M10: DRAGNET – co n-ta fala (stat wave_size_every_nth) × chute.dragnet_wave_mult.
 # 21.12.2026: poziom ma skonczona liczbe fal (waves_total – LevelSystem.waves; 0 = bez konca). Po ostatniej fali nic juz
 # nie spada; gdy minie jej interwal, cleared = true i LifeSystem konczy zycie wygrana poziomu.
 # Specyfikacja: docs/mechaniki/05_ofiary_i_zsyp.md §2.1–2.3, §11. Instancja: Run.chute.
@@ -223,17 +222,6 @@ func is_dragnet_wave(n: int) -> bool:
 
 func dragnet_mult() -> float:
 	return float(DB.balance.get_value("chute.dragnet_wave_mult", 1.0))
-
-
-## M10: pierscienie wg biezacych statow (drzewko RINGS – od razu, kamien §14): dokłada wolne pierscienie (puste do
-## nastepnej fali – D204, bez rynny). Mniej pierscieni niz jest – nic (ofiar nie zdejmujemy).
-func sync_rings() -> void:
-	var want := rings_count()
-	if rings.size() >= want:
-		return
-	while rings.size() < want:
-		rings.append(null)
-	EventBus.emit(&"rings_changed", {"rings": rings.size(), "source": "stat"})
 
 
 ## Zdejmuje ofiare z pierscienia (null = nie ma jej przy pierscieniu); pierscien wolny do nastepnej fali (D204).

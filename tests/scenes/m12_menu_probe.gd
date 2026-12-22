@@ -5,8 +5,9 @@
 #   --fixed-fps 5 --quit-after 14 -- --state=<stan> [--locale=pl] [--motion=reduced]
 # Stany: warning, warning_pick (wybrana krew ograniczona), intro, intro3 (plansza 3), menu, menu_save (zapisane
 #   życie, 3 Kręgi), confirm (BEGIN przy zapisie), settings_game|video|audio|controls, pause, pause_decision
-#   (otwarte Zaplecze – MAIN MENU zablokowane), corner (menu w rogu: najechanie, klik, góra/dół, Esc), center (menu na
+#   (otwarta decyzja – MAIN MENU zablokowane), corner (menu w rogu: najechanie, klik, góra/dół, Esc), center (menu na
 #   środku: najechanie, klik w ikonę, najechanie po pozycjach, klik w ikonę),
+#   pause_hover (najechana druga pozycja), pause_tour (film: ikona → pozycje myszą → klawiatura → Esc),
 #   credits, hint (podświetlenie celu `hourglass`), hint_chute.
 extends Node
 
@@ -40,6 +41,9 @@ func _ready() -> void:
 
 func _after() -> void:
 	await _wait(0.4)
+	if _state in ["pause", "pause_hover", "pause_tour"]:
+		await _pause_shots()
+		return
 	match _state:
 		"warning_pick":
 			_key(KEY_RIGHT)
@@ -63,10 +67,6 @@ func _after() -> void:
 			get_tree().call_group(&"main", &"show_screen", &"settings")
 		"credits":
 			get_tree().call_group(&"main", &"show_screen", &"credits")
-		"pause":
-			await _start_life()
-			await _wait(1.0)
-			GameAPI.decide({"id": "open_menu"})
 		"corner":  # 18.12.2026: menu w rogu (HudMenuCorner) – najechanie, klik, nawigacja, Esc
 			Settings.tutorial_skip = true
 			await _start_life()
@@ -108,7 +108,7 @@ func _after() -> void:
 		"pause_decision":
 			await _start_life()
 			await _wait(0.5)
-			GameAPI.decide({"id": "open_backroom"})
+			Hourglass.push_pause(&"probe")  # dowolna otwarta decyzja – zapis zablokowany
 			await _wait(0.3)
 			GameAPI.decide({"id": "open_menu"})
 		"hint", "hint_chute":
@@ -116,6 +116,35 @@ func _after() -> void:
 			await _wait(0.6)
 			EventBus.emit(&"tutorial_hint", {"flag": "PROBE", "target": "hourglass" if _state == "hint" else "chute",
 				"ttl_s": 10.0})
+
+
+func _pause_shots() -> void:
+	Settings.tutorial_skip = true
+	await _start_life()
+	await _wait(1.0)
+	var c := get_tree().get_first_node_in_group(HudMenuCorner.GROUP) as Control
+	var at := c.get_global_rect().get_center() if c != null else Vector2(1888, 34)
+	if _state != "pause_tour":
+		GameAPI.decide({"id": "open_menu"})
+		await _wait(0.6)
+	else:
+		_mouse(at)
+		await _wait(0.6)
+		_click(at)
+		await _wait(1.0)
+	var p := _find(PauseMenuScreen) as PauseMenuScreen
+	if p == null or _state == "pause":
+		return
+	if _state == "pause_hover":
+		_mouse(p.rows()[1].get_global_rect().get_center())
+		return
+	for r: Button in p.rows():
+		_mouse(r.get_global_rect().get_center())
+		await _wait(0.7)
+	for k: Key in [KEY_UP, KEY_DOWN, KEY_DOWN, KEY_UP]:
+		_key(k)
+		await _wait(0.6)
+	_key(KEY_ESCAPE)
 
 
 func _start_life() -> void:

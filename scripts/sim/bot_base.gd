@@ -120,65 +120,13 @@ const DEFAULT_ENVELOPES := {
 const DEFAULT_PREFER_TAGS := ["economy", "time", "automation", "spare", "gamble", "kill"]
 
 
-## M10: polityka drzewka Maszyny (upgrade_step) – `params.upgrades` profilu bota strategii (Analityk), a gdy go brak –
-## DEFAULT_UPGRADES[bot_name]. Pusta = bot nie kupuje zebatek. Kupuje bez ekranu (buy_upgrade przez decide), najwyzej
-## max_per_step wezlow na krok (domyslnie 1). Budzet kroku (D255 – ceny w walutach) = {sand_s: (piasek − reserve_s) ×
-## spend_pct, blood: (Krew − reserve_blood) × spend_pct, souls: (Dusze − reserve_souls) × spend_pct}; wezel miesci sie,
-## gdy kazdy skladnik ceny (action.cost) <= budzet tej waluty (rezerwa Krwi/Dusz na Maszyny – reserve_blood /
-## reserve_souls, domyslnie 0; dawny budzet „piasek nad 120 s” dotyczy juz tylko doplaty NOTABLE/KEYSTONE);
-## wybor: najpierw `nodes` (lista id po kolei – pierwszy dostepny w budzecie), potem `branches` (kolejnosc galezi;
-## w galezi najtanszy dostepny, remis – mniejsze id); brak `branches` = wszystkie galezie. Klucze: reserve_s,
-## spend_pct (0–1), branches [drive|spring|hook|floor], nodes [id], max_per_step, reserve_blood, reserve_souls.
-## Liczby ROBOCZE (kamien M10 §7 p. 6: krwawy SPRING/DRIVE, duszny HOOK/FLOOR, automation DRIVE).
-## Bramki (Q-199, P-070 A, D83 – opcjonalne; bez nich zachowanie jak wyzej):
-## rings_gate: {chute_full_n, crowd_level} – wezly statu rings_start (tor RINGS) dopiero, gdy w tym zyciu bylo
-##   >= chute_full_n zdarzen wave_lost (D204 – dawniej chute_full; klucz polityki bez zmian) ALBO
-##   snapshot().chute.crowd_level >= crowd_level (brak klucza = ten warunek
-##   nie otwiera); wezly z `nodes` zwolnione z bramki.
-## path_whole: true – wezly z `nodes` dopiero, gdy budzet kroku >= suma cen niezainstalowanych wezlow listy; wtedy
-##   sciezka "otwarta" do konca zycia (bez ponownej bramki) i w tym kroku kupowana naraz (limit kroku >= dlugosc
-##   listy). Do otwarcia wezly listy nie sa kupowane takze z `branches`.
-## Stat toru RINGS (rings_gate, Q-199).
-const STAT_RINGS := &"rings_start"
-const DEFAULT_UPGRADES := {
-	"bloody": {"branches": ["spring", "drive"], "reserve_s": 120, "spend_pct": 0.5},
-	"soulful": {"branches": ["hook", "floor"], "reserve_s": 120, "spend_pct": 0.5},
-	"automation": {"branches": ["drive"], "reserve_s": 120, "spend_pct": 0.5},
-}
-
-
 ## M5: Maszyny rozebrane w tym zyciu, zeby zrobic miejsce (nie odbudowywane z `build`); klucz zycia = seed.
 var _room_made: Dictionary = {}
 var _room_life: int = -1
-## Q-199: licznik chute_full w biezacym zyciu (klucz [seed, life]) i otwarta sciezka path_whole (klucz zycia).
-var _chute_full_n: int = 0
-var _chute_full_key: Array = []
-var _path_open_key: Array = []
 
 
 func _init(bot_seed: int = 0) -> void:
 	rng.seed = bot_seed
-	_listen_chute_full()
-
-
-## Bot widzi zdarzenia (jak dziennik) – pelne pierscienie liczone per zycie dla rings_gate (Q-199). D204: rynny i
-## chute_full nie ma – liczy sie wave_lost (nadwyzka fali przepadla).
-func _listen_chute_full() -> void:
-	if not EventBus.wave_lost.is_connected(_on_chute_full):
-		EventBus.wave_lost.connect(_on_chute_full)
-
-
-func _on_chute_full(_payload: Dictionary) -> void:
-	var key := [Run.run_seed, Run.life_index]
-	if key != _chute_full_key:
-		_chute_full_key = key
-		_chute_full_n = 0
-	_chute_full_n += 1
-
-
-## Liczba wave_lost (dawniej chute_full) w biezacym zyciu (0, gdy ostatnie bylo w innym zyciu).
-func chute_full_count() -> int:
-	return _chute_full_n if _chute_full_key == [Run.run_seed, Run.life_index] else 0
 
 
 ## Jeden krok decyzji (runner wola go co sekunde gry). Nadpisz w podklasie.
@@ -661,7 +609,7 @@ func trough_policy() -> Dictionary:
 	return pol
 
 
-## P-100 A: jeden krok Koryta (runner wola po upgrade_step) – tylko akcje trough_pick / trough_deepen (wym. 4).
+## P-100 A: jeden krok Koryta (runner wola po trophy_step) – tylko akcje trough_pick / trough_deepen (wym. 4).
 func trough_step() -> void:
 	var picks := legal_of(&"trough_pick")
 	var deepen := _first(legal_of(&"trough_deepen"))
@@ -731,157 +679,6 @@ func years_step() -> void:
 	for guard in 16:
 		if not Run.is_alive or not _overlay_step(pol):
 			break
-
-
-## M10: jeden krok drzewka Maszyny (runner wola po trophy_step) – tylko akcje buy_upgrade (wym. 4).
-## Zwraca liczbe kupionych wezlow.
-func upgrade_step() -> int:
-	var pol := upgrade_policy()
-	if pol.is_empty():
-		return 0
-	_listen_chute_full()
-	var st := state()
-	var life_key := [int(st.get("seed", -1)), int(st.get("life", -1))]
-	var ctx := {"rings_open": rings_gate_open(pol, chute_full_count(),
-		int(st.get("chute", {}).get("crowd_level", 0)))}
-	var steps := maxi(1, int(pol.get("max_per_step", 1)))
-	if bool(pol.get("path_whole", false)):
-		if _path_open_key != life_key and path_whole_open(pol, st.get("upgrades", {}), _budget(pol, st)):
-			_path_open_key = life_key
-			steps = maxi(steps, (pol.get("nodes", []) as Array).size())
-		ctx["path_open"] = _path_open_key == life_key
-	var n := 0
-	for i in steps:
-		var a := pick_upgrade(legal_of(&"buy_upgrade"), pol, _budget(pol, state()), ctx)
-		if a.is_empty() or not bool(decide(a).get("ok", false)):
-			break
-		n += 1
-	return n
-
-
-## Budzet kroku per waluta {sand_s, blood, souls} (D255).
-static func _budget(pol: Dictionary, st: Dictionary) -> Dictionary:
-	var pct := clampf(float(pol.get("spend_pct", 1.0)), 0.0, 1.0)
-	return {
-		"sand_s": (float(st.get("sand_s", 0.0)) - float(pol.get("reserve_s", 0.0))) * pct,
-		"blood": (float(st.get("blood", 0)) - float(pol.get("reserve_blood", 0.0))) * pct,
-		"souls": (float(st.get("souls", 0)) - float(pol.get("reserve_souls", 0.0))) * pct,
-	}
-
-
-## Budzet jako slownik walut: liczba (dawne testy, budzet piasku) = ten sam budzet kazdej waluty.
-static func _budget_dict(budget: Variant) -> Dictionary:
-	if budget is Dictionary:
-		return budget
-	var b := float(budget)
-	return {"sand_s": b, "blood": b, "souls": b}
-
-
-## Cena akcji/wezla miesci sie w budzecie: kazdy niezerowy skladnik <= budzet tej waluty.
-static func _fits(c: Dictionary, budget: Dictionary) -> bool:
-	for k: Variant in c:
-		var v := float(c[k])
-		if v > 0.0 and v > float(budget.get(k, 0.0)):
-			return false
-	return true
-
-
-## Suma skladnikow ceny (porzadek „najtanszy” w galezi – w galezi jedna waluta, D255).
-static func _cost_sum(c: Dictionary) -> float:
-	var t := 0.0
-	for k: Variant in c:
-		t += float(c[k])
-	return t
-
-
-## Q-199 (1): bramka toru RINGS – true, gdy polityka jej nie ma albo spelniony jeden z warunkow (OR).
-static func rings_gate_open(pol: Dictionary, chute_full_n: int, crowd_level: int) -> bool:
-	var g: Variant = pol.get("rings_gate", null)
-	if not g is Dictionary:
-		return true
-	var gate := g as Dictionary
-	if gate.has("chute_full_n") and chute_full_n >= int(gate["chute_full_n"]):
-		return true
-	return gate.has("crowd_level") and crowd_level >= int(gate["crowd_level"])
-
-
-## Q-199 (2): suma cen niezainstalowanych wezlow listy `nodes` (upgrades = snapshot().upgrades: nodes [{id, state,
-## price, cost}]) per waluta {sand_s, blood, souls} (D255; wezel bez `cost` – price jako piasek); spoza drzewka – 0.
-static func path_costs(pol: Dictionary, upgrades: Dictionary) -> Dictionary:
-	var by_id := {}
-	for nd: Variant in upgrades.get("nodes", []):
-		by_id[String((nd as Dictionary).get("id", ""))] = nd
-	var sum := {"sand_s": 0.0, "blood": 0.0, "souls": 0.0}
-	for id: Variant in pol.get("nodes", []):
-		var nd: Dictionary = by_id.get(String(id), {})
-		if nd.is_empty() or String(nd.get("state", "")) == String(UpgradeTreeSystem.STATE_INSTALLED):
-			continue
-		var c: Variant = nd.get("cost", null)
-		if c is Dictionary:
-			for k: String in sum:
-				sum[k] = float(sum[k]) + float((c as Dictionary).get(k, 0))
-		else:
-			sum["sand_s"] = float(sum["sand_s"]) + float(nd.get("price", 0))
-	return sum
-
-
-## Suma wszystkich walut brakujacej sciezki (dawny wynik – piasek w trybie formula).
-static func path_cost(pol: Dictionary, upgrades: Dictionary) -> float:
-	return _cost_sum(path_costs(pol, upgrades))
-
-
-## Q-199 (2): bramka path_whole – true, gdy budzet kroku pokrywa cala brakujaca sciezke (kazda waluta osobno).
-static func path_whole_open(pol: Dictionary, upgrades: Dictionary, budget: Variant) -> bool:
-	if not budget is Dictionary:
-		return float(budget) >= path_cost(pol, upgrades)
-	return _fits(path_costs(pol, upgrades), budget)
-
-
-## Wybor zebatki wg polityki (statyczny – testy): nodes, potem branches (najtanszy, remis – mniejsze id).
-## ctx (Q-199): rings_open (false = bez wezlow rings_start spoza `nodes`), path_open (false = bez wezlow `nodes`);
-## brak klucza = otwarte (zachowanie sprzed bramek).
-static func pick_upgrade(buys: Array[Dictionary], pol: Dictionary, budget_in: Variant,
-		ctx: Dictionary = {}) -> Dictionary:
-	var budget := _budget_dict(budget_in)
-	if buys.is_empty() or (not budget_in is Dictionary and float(budget_in) <= 0.0):
-		return {}
-	var listed: Array = (pol.get("nodes", []) as Array).map(func(x: Variant) -> String: return String(x))
-	var rings_open := bool(ctx.get("rings_open", true))
-	var path_open := bool(ctx.get("path_open", true))
-	var fits := buys.filter(func(a: Dictionary) -> bool:
-		if not _fits(a["cost"], budget):
-			return false
-		var id := String(a["params"]["node"])
-		if listed.has(id):
-			return path_open
-		return rings_open or str(a.get("preview", {}).get("stat", "")) != String(STAT_RINGS))
-	for id: String in listed:
-		for a: Dictionary in fits:
-			if String(a["params"]["node"]) == id:
-				return a
-	var branches: Array = pol.get("branches", [])
-	if branches.is_empty():
-		branches = [""]
-	for br: Variant in branches:
-		var best: Dictionary = {}
-		for a: Dictionary in fits:
-			if String(br) != "" and str(a.get("preview", {}).get("branch", "")) != String(br):
-				continue
-			var ca := _cost_sum(a["cost"])
-			var cb := _cost_sum(best["cost"]) if not best.is_empty() else 0.0
-			if best.is_empty() or ca < cb \
-					or (is_equal_approx(ca, cb) and String(a["params"]["node"]) < String(best["params"]["node"])):
-				best = a
-		if not best.is_empty():
-			return best
-	return {}
-
-
-func upgrade_policy() -> Dictionary:
-	var p: Variant = get(&"params")
-	if p is Dictionary and (p as Dictionary).get("upgrades", null) is Dictionary:
-		return (p as Dictionary)["upgrades"]
-	return DEFAULT_UPGRADES.get(String(bot_name), {})
 
 
 func years_policy() -> Dictionary:

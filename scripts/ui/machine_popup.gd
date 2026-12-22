@@ -141,7 +141,7 @@ func _odds_lines(m: Dictionary) -> Array[String]:
 			"d": roundi(float(m.get("p_die", 0.0)) * 100.0), "b": roundi(float(m["p_backfire"]) * 100.0)}))
 	elif m.has("p_survive"):
 		out.append(tr("UI_TRIAL_FMT").format({"p": roundi(float(m["p_survive"]) * 100.0)}))
-	var odds := chances_text(m)  # M10: szanse po premiach drzewka
+	var odds := chances_text(m)  # M10: szanse po premiach
 	if odds != "":
 		out.append(odds)
 	if int(m.get("helper_pts", 0)) != 0:  # M6 (D16, D91): `TRIAL +10 · CONFESSOR`

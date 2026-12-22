@@ -36,7 +36,7 @@ func _rich_life() -> void:
 	Run.blood = RICH_BLOOD
 
 
-## Jak runner: advance(1 s) + kroki bota (bez kopert i drzewka – szybciej).
+## Jak runner: advance(1 s) + kroki bota (bez kopert – szybciej).
 func _play(bot: BotBase, seconds: float) -> void:
 	var step := DB.balance.s_to_ticks(1.0)
 	for i in int(seconds):

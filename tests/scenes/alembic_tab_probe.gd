@@ -2,7 +2,8 @@
 # zakładkę → stan mieszany (warzy się / gotowa / zamknięta) → klik gotowej przegrody zbiera → klik zamkniętej otwiera →
 # Esc. Ocaleni na Progu podstawieni przez SurvivorSystem (tylko sonda, bez zapisu).
 # `--still=start|mixed` – stały stan do zrzutu: start (jedna komora warzy, boczne zamknięte, nie stać na nic) albo
-# mixed (gotowa / warzy się / pusta). Użycie: godot --path . res://tests/scenes/alembic_tab_probe.tscn \
+# mixed (gotowa / warzy się / pusta); `--do=hover|click` – dodatkowo ruch na komorze `--at=<nr>` (domyślnie 0).
+# `--still=one` – gotowa / warzy się / zamknięta z ceną, na którą stać. `--still=brew` – film: jedna komora warzy w przyspieszeniu do gotowej, najechanie, odbiór. Użycie: godot --path . res://tests/scenes/alembic_tab_probe.tscn \
 #   --write-movie <out>.avi --fixed-fps 30 [-- --motion=reduced] [--locale=pl] [--still=mixed]
 extends Node
 
@@ -12,6 +13,9 @@ var _t := 0.0
 var _steps: Array = []
 var _panel: SidePanelJ4
 var _still := ""
+var _do := ""
+var _at := 0
+var _rush := false  # przyspieszone warzenie (film)
 
 
 func _ready() -> void:
@@ -23,6 +27,10 @@ func _ready() -> void:
 			TranslationServer.set_locale(a.get_slice("=", 1))
 		elif a.begins_with("--still="):
 			_still = a.get_slice("=", 1)
+		elif a.begins_with("--do="):
+			_do = a.get_slice("=", 1)
+		elif a.begins_with("--at="):
+			_at = int(a.get_slice("=", 1))
 	Save.enabled = false
 	Settings.persist = false
 	Meta.tutorial_flags = {}
@@ -34,6 +42,14 @@ func _ready() -> void:
 	]
 	if _still != "":
 		_steps = [[0.8, "click_tab"], [1.6, "still"]]
+		var target := "Chamber_%d" % _at
+		if _still == "brew":
+			_steps = [[0.2, "still"], [0.5, "click_tab"], [1.4, "hover", target], [2.6, "away"], [2.8, "rush"],
+				[9.0, "hover", target], [10.6, "click", target], [13.4, "quit"]]
+		elif _do != "":
+			_steps.append([2.2, "hover", target])
+			if _do == "click":
+				_steps.append([2.5, "click", target])
 
 
 func _setup() -> void:
@@ -44,6 +60,10 @@ func _setup() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	if _rush:  # film: cały wsad w ok. 5 s
+		var c := Run.survivors.cauldrons[0]
+		if c.left_ticks > 1:
+			c.left_ticks = maxi(1, c.left_ticks - int(ceilf(float(c.total_ticks) * delta / 5.0)))
 	while not _steps.is_empty() and _t >= float(_steps[0][0]):
 		_run(_steps.pop_front())
 
@@ -66,6 +86,10 @@ func _run(s: Array) -> void:
 					_click(at)
 			else:
 				push_warning("alembic_tab_probe: brak %s" % s[2])
+		"away":
+			_move(Vector2(700, 420))
+		"rush":
+			_rush = true
 		"esc":
 			var k := InputEventAction.new()
 			k.action = &"ui_cancel"
@@ -80,6 +104,9 @@ func _run(s: Array) -> void:
 func _make_still() -> void:
 	var sv := Run.survivors
 	Run.souls = 100 if _still == "start" else 480
+	if _still == "brew":
+		sv.brew(sv.spawn(15))
+		return
 	if _still != "start":
 		for i in (2 if _still == "mixed" else 1):
 			GameAPI.decide({"id": "alembic_buy_cauldron", "params": {}})

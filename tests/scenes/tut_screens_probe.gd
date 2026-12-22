@@ -12,7 +12,7 @@ const MAIN := preload("res://scenes/main/main.tscn")
 const STEPS := {
 	"tl": {"hint_target": "chute", "index": 0, "count": 5,
 		"text": "To jest Zsyp. Co kilka sekund spadają nim Potępieni – stają przy pierścieniach i czekają na ciebie."},
-	"br": {"hint_target": "cat_perk_tree", "index": 2, "count": 5,
+	"br": {"hint_target": "cat_backroom", "index": 2, "count": 5,
 		"text": "Drzewko Maszyny. Tu wydajesz Złom na zębatki – każda zmienia, jak pracują twoje Maszyny."},
 	"none": {"hint_target": "", "index": 1, "count": 5,
 		"text": "Witaj w mojej piwnicy. Masz piasek, masz Maszyny i masz mnie. Słuchaj uważnie – powtarzać nie będę."},

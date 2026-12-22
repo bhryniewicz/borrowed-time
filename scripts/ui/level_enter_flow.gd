@@ -1,5 +1,5 @@
 # LevelEnterFlow – spina drogę do poziomu: teczki Kręgów i klik w druk (LevelSelectScreen) → pieczątka wejścia
-# (LevelEnterStamp: uderzenie → czerń) → `begin_life {circle, level}` pod czernią → rozjaśnienie na Piwnicy.
+# (LevelEnterStamp: druk naprzód → uderzenie → czerń) → `begin_life {circle, level}` pod czernią → rozjaśnienie na Piwnicy.
 # `attach(main)` w main.gd; ekran rozpoznaje po `screen_changed` routera. Decyzja idzie dopiero po animacji, raz –
 # ekran sam blokuje wejście po zatwierdzeniu druku (`release()`, gdy logika odmówi).
 # Dane ekranu: `levels()` = `GameAPI.snapshot().levels`.
@@ -71,7 +71,7 @@ func _on_chosen(level: int, s: LevelSelectScreen) -> void:
 	var circle := s.circle
 	var stamp := LevelEnterStamp.new()
 	get_tree().root.add_child(stamp)  # przeżywa podmianę ekranów
-	stamp.play(s.level_name_key(circle, level), str(s.circle_data(circle).get("name_key", "")))
+	stamp.play(s.form(level), s.forms())
 	await stamp.finished
 	var res := GameAPI.decide({"id": "begin_life", "params": {"circle": circle, "level": level}})
 	if not bool(res.get("ok", false)) and is_instance_valid(s):

@@ -54,7 +54,7 @@ func _play(bot: BotBase, seconds: float) -> void:
 			return
 		GameAPI.advance(DB.balance.s_to_ticks(1.0))
 		for m: StringName in [&"years_step", &"step", &"envelope_step", &"economy_step", &"schematic_step",
-				&"helper_step", &"trophy_step", &"upgrade_step"]:
+				&"helper_step", &"trophy_step"]:
 			if Run.is_alive:
 				bot.call(m)
 
@@ -210,6 +210,10 @@ func test_migration_stub() -> void:
 	var newer := d.duplicate()
 	newer["version"] = Save.RUN_FORMAT_VERSION + 1
 	assert_eq(Save.run_dict_problem(newer), "version", "zapis z nowszej wersji – nie wczytujemy")
+	var older := d.duplicate()
+	older["version"] = Save.RUN_FORMAT_VERSION - 1
+	assert_eq(Save.run_dict_problem(older), "version", "zycie sprzed usuniecia drzewka (22.12.2026) – odrzucone")
+	assert_false(bool(GameAPI.resume_from_save(older)["ok"]))
 	var stale := d.duplicate()
 	stale["life"] = int(d["life"]) + 1
 	assert_eq(Save.run_dict_problem(stale), "stale", "zapis innego zycia niz Meta – nieaktualny")

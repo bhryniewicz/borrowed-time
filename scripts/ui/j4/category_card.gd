@@ -76,11 +76,6 @@ func setup(card_id: StringName, name_key: String, art_id: StringName, slot: Stri
 	_apply_art()
 
 
-## Zmiana nazwy w podpowiedzi (PERK TREE: w życiu drzewko Maszyny).
-func set_name_key(name_key: String) -> void:
-	_name_key = name_key
-
-
 func name_text() -> String:
 	return tr(_name_key)
 

@@ -135,20 +135,6 @@
     "years_reserve": 12
   },
   "years_note": "M9 · polityka Lat (BotBase.years_step – klucze w tools/sim/bots.md): last_chance = Ostatnia Szansa przy alarmie, seal_from_stage = Pieczęć przed etapem ≥ n, years_reserve = lat zostaje po Pieczęci/Zerwaniu, break_tags/break_ids = Zerwanie Kajdan, prefer_tags = kolejność tagów przy wyborze Kajdan (brak = DEFAULT_PREFER_TAGS: economy, time, automation, spare, gamble, kill). krwawy/duszny = DEFAULT_YEARS. ROBOCZE – Analityk.",
-  "upgrades": {
-    "branches": [
-      "drive",
-      "spring",
-      "hook"
-    ],
-    "reserve_s": 120,
-    "spend_pct": 0.5,
-    "rings_gate": {
-      "chute_full_n": 1,
-      "crowd_level": 1
-    }
-  },
-  "upgrades_note": "M10 · DRIVE → SPRING → HOOK (tempo, Krew/Próba, pierścienie). Klucze: BotBase.upgrade_step (nodes, branches, reserve_s, spend_pct, max_per_step) – tools/sim/bots.md. ROBOCZE – Analityk, strojenie M13.",
   "reels": {
     "enabled": true,
     "every_s": 30,

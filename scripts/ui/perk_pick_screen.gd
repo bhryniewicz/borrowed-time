@@ -7,8 +7,9 @@
 #   s.picked.connect(…)   # indeks oferty, w chwili uderzenia pieczątki – tu decyzja
 #   s.closed.connect(…)   # druki zniknęły – tu zdjęcie pauzy i usunięcie ekranu
 # Format oferty: nagłówek perk_pick_form.gd. Działa dla 1–3 ofert.
-# Przebieg: IN – druki wjeżdżają od dołu po kolei; OPEN – wskazany druk unosi się, wybór przyciskiem albo klawiszem
-# 1–3; PICK – pieczątka na wybranym, pozostałe odsuwają się na boki; OUT – wybrany zjeżdża na pasek perków u dołu.
+# Przebieg: IN – druki wjeżdżają od dołu po kolei; OPEN – wskazany druk unosi się, wybór klikiem w pole pieczątki
+# albo klawiszem 1–3; PICK – pieczątka na wybranym, pozostałe odsuwają się na boki; OUT – wybrany zjeżdża na pasek
+# perków u dołu.
 # „Ogranicz ruch”: bez wjazdów i zjazdów, samo pojawienie się i zniknięcie.
 class_name PerkPickScreen
 extends Control
@@ -19,7 +20,7 @@ signal closed
 enum St { HIDDEN, IN, OPEN, PICK, OUT }
 
 const PITCH := 584.0
-const TOP := 138.0  # górna krawędź druków w kadrze 1080 – pod nimi zostaje pasek perków
+const TOP := 130.0  # górna krawędź druków w kadrze 1080 – pod nimi zostaje pasek perków
 const FRAME_H := 1080.0
 const DIM_A := 0.72
 const DIM_S := 0.25
@@ -90,13 +91,13 @@ func open(p_offers: Array) -> void:
 	tw.chain().tween_callback(func() -> void: state = St.OPEN)
 
 
-## Wybór druku `i` (przycisk, klawisz 1–3).
+## Wybór druku `i` (pole pieczątki, klawisz 1–3).
 func pick(i: int) -> void:
 	if state != St.OPEN or i < 0 or i >= _forms.size():
 		return
 	state = St.PICK
 	for k in _forms.size():
-		_forms[k].button.disabled = true
+		_forms[k].enabled = false
 		_forms[k].point(k == i, false)
 	_forms[i].move_to_front()
 	_forms[i].stamp()
@@ -152,8 +153,8 @@ func _process(_delta: float) -> void:
 	if state != St.OPEN:
 		return
 	var hot := -1
-	for i in _forms.size():  # przycisk z klawiatury też wskazuje swój druk
-		if _forms[i].button.has_focus():
+	for i in _forms.size():  # pole z fokusem klawiatury też wskazuje swój druk
+		if _forms[i].field.has_focus():
 			hot = i
 	for i in _forms.size():
 		if Rect2(_forms[i].position, PerkPickForm.SIZE).has_point(_mouse):

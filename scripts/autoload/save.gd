@@ -15,7 +15,8 @@ const SAVE_PATH := "user://save.json"
 const FORMAT_VERSION := 1
 ## M12: zapis zycia w toku (osobny plik – save_meta go nie nadpisuje).
 const RUN_PATH := "user://run.json"
-const RUN_FORMAT_VERSION := 1
+## 2 (22.12.2026): bez drzewka Maszyny – starsze zycie w toku odrzucane (run_dict_problem "version").
+const RUN_FORMAT_VERSION := 2
 
 ## false = save_meta() nic nie zapisuje (--sim, testy).
 var enabled: bool = true
@@ -230,7 +231,7 @@ func apply_run_dict(d: Dictionary) -> String:
 func run_dict_problem(d: Dictionary) -> String:
 	if d.is_empty():
 		return "empty"
-	if int(d.get("version", 0)) < 1 or int(d.get("version", 0)) > RUN_FORMAT_VERSION:
+	if int(d.get("version", 0)) != RUN_FORMAT_VERSION:
 		return "version"
 	if int(d.get("meta_schema", 0)) > Meta.SCHEMA_VERSION:
 		return "meta_schema"

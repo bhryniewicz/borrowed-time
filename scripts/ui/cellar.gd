@@ -18,8 +18,7 @@
 # toast `NAME · PLAYED`, przycisk `FINE PRINT 0:20` na dolnym pasku (oferta demona `run.demon.offer`).
 # M9: Wybór Kajdan (`shackle_pick` po ustalonej fali) – okno na polu gry. Ocalony z automatu bez wolnej opcji
 # (`reels_spun.survivor_routed` = "souls") → toast „+n DUSZ” po pokazie wygranej.
-# M10: drzewko Maszyny (`upgrade_tree` – pełny ekran na TopLayer, pauza w akcji
-# `open_upgrade_tree`), klawisz `M` (otwiera / zamyka przez GameAPI), toast `×2!` nad Maszyną (`cycle_doubled`).
+# M10: toast `×2!` nad Maszyną (`cycle_doubled`). Drzewko Maszyny usunięte 22.12.2026.
 # v3 J4 (09.11.2026, pakiety J4-F + J4-P; wzorzec `Screens/cellar-j4/*`): rama pola cienka z nitami (0,0) 1532×968,
 # świat we wnętrzu (8,8) 1520×952 (skala tła WORLD_K = 1520 / 1425), tablica 424×48, NEXT WAVE w rogu pola, drzwi
 # BACKROOM i zamknięte schody LEVEL 2 na polu, `PAUSED` na polu zamiast pasków; dolny pas (0,968): wachlarz Ręki,
@@ -46,11 +45,6 @@ const ROOM_SCREENS := {
 	"scrapyard": "res://scenes/screens/backroom/room_stub.tscn",
 	"alembic": "res://scenes/screens/alembic/alembic_screen.tscn",
 	"hooks": "res://scenes/screens/hooks/hooks_screen.tscn",
-}
-## Ekrany pełnoekranowe na TopLayer – id → scena (21.12.2026: Stół kreślarski i oferta schematu wyrzucone –
-## schematy wypadają tylko z bonusu automatu).
-const SCHEM_SCREENS := {
-	"upgrade_tree": "res://scenes/screens/upgrade_tree/upgrade_tree.tscn",  # M10
 }
 ## v4 (Z05): tło świata = `cellar_floor_v4` 1548×1080 px pliku (× display_scale w układzie świata), lewy górny róg
 ## tła w ekranie (0,0) jak w makiecie – FieldClip leży w (FIELD_IN, FIELD_IN) pola, stąd przesunięcie.
@@ -116,7 +110,7 @@ var _shake_t := 0.0
 var _world_pos := Vector2.ZERO
 var _toasts: Array[Dictionary] = []  # {node, t, machine, slot}
 var _rooms: Array[Dictionary] = []  # stos nakładek M4: {id, node}
-var _top_layer: Control  # ekrany pełnoekranowe nad prawym panelem (drzewko Maszyny, Koperta)
+var _top_layer: Control  # ekrany pełnoekranowe nad prawym panelem (Koperta, wybór Kajdan)
 var _helper_popup: HelperPopup = null  # M6
 var _tray_full_msg := ""  # M7: auto-spalenie (przed `trophy_added` tego samego Trofeum) – dymek przy plakietce
 @onready var _wave: J4WaveBadge = %WaveBadge
@@ -693,8 +687,8 @@ func _on_screen_opened(p: Dictionary) -> void:
 	if sid == "envelope":
 		_open_envelope()
 		return
-	if ROOM_SCREENS.has(sid) or SCHEM_SCREENS.has(sid):
-		_open_room_screen(sid, {"schematic": str(p["schematic"])} if p.has("schematic") else {})
+	if ROOM_SCREENS.has(sid):
+		_open_room_screen(sid)
 		return
 	if sid == "build":
 		_redirect_build.call_deferred(str(p.get("machine", "")))
@@ -729,21 +723,18 @@ func _on_screen_closed(p: Dictionary) -> void:
 
 
 ## Nakładka M4 na szczycie stosu; poprzednia (np. mapa pod Kaplicą) ukryta, Złomowisko-stub nad mapą.
-func _open_room_screen(sid: String, args: Dictionary = {}) -> void:
+func _open_room_screen(sid: String) -> void:
 	_cancel()
 	_close_popup()
-	var path: String = ROOM_SCREENS.get(sid, SCHEM_SCREENS.get(sid, ""))
+	var path: String = ROOM_SCREENS[sid]
 	var node := (load(path) as PackedScene).instantiate() as Control
 	if node.has_method(&"setup"):
-		node.call(&"setup", {"room": sid}.merged(args))
+		node.call(&"setup", {"room": sid})
 	if node.has_signal(&"close_requested"):
 		node.connect(&"close_requested", func() -> void: GameAPI.decide({"id": "close_screen"}))
 	if not _rooms.is_empty() and sid != "scrapyard":
 		(_rooms.back()["node"] as CanvasItem).visible = false
-	var parent := _room_layer
-	if sid == "upgrade_tree":
-		parent = _top_layer
-	parent.add_child(node)
+	_room_layer.add_child(node)
 	var frames := node.find_children("*", "RoomFrameV3", true, false)
 	_rooms.append({"id": sid, "node": node, "frame": frames[0] if not frames.is_empty() else null})
 
@@ -848,18 +839,6 @@ func _on_life_started(_p: Dictionary) -> void:
 	_flies.clear()
 
 
-## M10: `M` – THE MACHINE: otwarte drzewko na szczycie → `close_screen`, inaczej `open_upgrade_tree` (gdy akcja
-## dostępna – inny ekran na wierzchu blokuje).
-func _toggle_machine() -> void:
-	if not _rooms.is_empty() and str(_rooms.back()["id"]) == "upgrade_tree":
-		GameAPI.decide({"id": "close_screen"})
-		return
-	for a: Dictionary in GameAPI.available_actions():
-		if a["id"] == &"open_upgrade_tree" and bool(a.get("enabled", false)):
-			GameAPI.decide({"id": "open_upgrade_tree"})
-			return
-
-
 # --- anulowanie ---------------------------------------------------------------------------------------------------
 
 func _gui_input(e: InputEvent) -> void:
@@ -892,11 +871,6 @@ func _input(e: InputEvent) -> void:
 
 
 func _unhandled_input(e: InputEvent) -> void:
-	if e is InputEventKey and (e as InputEventKey).pressed and not (e as InputEventKey).echo \
-			and (e as InputEventKey).keycode == KEY_M:
-		_toggle_machine()
-		get_viewport().set_input_as_handled()
-		return
 	if e is InputEventMouseButton and (e as InputEventMouseButton).pressed \
 			and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_RIGHT:
 		_cancel()

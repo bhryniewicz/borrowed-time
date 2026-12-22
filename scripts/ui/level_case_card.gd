@@ -17,11 +17,11 @@ const ART := Rect2(20, 50, 300, 170)  # = ART w gen_level_cases.py
 const DOC := Rect2(165, 40, 160, 330)  # obok zakładki
 const DOC_OUT := 34.0
 const SHADOW_M := 32.0
-const TITLE_Y := 243.0
+const TITLE_Y := 246.0  # wersaliki na wysokości środka znaku (MARK)
 const TITLE_PX := 34
 const TITLE_MIN_PX := 24
-const DESC_Y := 289.0
-const DESC_PX := 20
+const DESC_Y := 298.0
+const DESC_PX := 18
 const TEXT_W := 296.0
 const MARK := Rect2(267, 232, 50, 50)  # znak Kręgu obok nazwy
 const MARK_DEG := -8.0

@@ -144,25 +144,14 @@ func _end_intro() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	_track_device(event)
+	if MenuItemButton.track_device(event, not _intro and _confirm == null):
+		get_viewport().set_input_as_handled()
+		return
 	if not _intro or not event.is_pressed() or event.is_echo():
 		return
 	if event is InputEventMouseButton or event is InputEventKey or event is InputEventJoypadButton:
 		_end_intro()
 		get_viewport().set_input_as_handled()
-
-
-## Mysz pokazuje pozycję pod kursorem, klawiatura / pad – fokus. Pierwsza strzałka tylko go odsłania.
-func _track_device(event: InputEvent) -> void:
-	if event is InputEventMouseMotion or event is InputEventMouseButton:
-		MenuItemButton.by_keys = false
-	elif (event is InputEventKey or event is InputEventJoypadButton or event is InputEventJoypadMotion) \
-			and not MenuItemButton.by_keys and not _intro and _confirm == null:
-		for a: StringName in [&"ui_up", &"ui_down", &"ui_focus_next", &"ui_focus_prev"]:
-			if event.is_action_pressed(a):
-				MenuItemButton.by_keys = true
-				get_viewport().set_input_as_handled()
-				return
 
 
 # --- przyciski -----------------------------------------------------------------------------------------------------

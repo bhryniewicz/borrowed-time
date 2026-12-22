@@ -102,6 +102,11 @@ func form(n: int) -> LevelOrderForm:
 	return _forms[n - 1] if n >= 1 and n <= _forms.size() else null
 
 
+## Wszystkie druki na ekranie.
+func forms() -> Array[LevelOrderForm]:
+	return _forms
+
+
 ## Wskazuje druk `n` (0 – żaden); pozostałe przygasają, gdy wskazany jest otwarty.
 func point_form(n: int) -> void:
 	if _sent:
@@ -310,7 +315,8 @@ func _resume_now() -> void:
 
 func _show_step(animate: bool) -> void:
 	var orders := circle > 0
-	_banner.set_title(str(circle_data(circle).get("name_key", "")) if orders else "UI_LEVEL_BOARD_TITLE")
+	_banner.set_title(LevelPaper.circle_name(str(circle_data(circle).get("name_key", ""))) if orders
+		else "UI_LEVEL_BOARD_TITLE")  # bez numeru Kręgu, jak na teczkach
 	if not animate or Settings.reduce_motion:
 		_settle()
 		return

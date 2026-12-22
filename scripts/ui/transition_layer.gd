@@ -37,9 +37,8 @@ const SPARKS := 22
 const SPARK_LIFE := 0.26
 const SPARK_GRAV := 2600.0
 const BAR_PITCH := 112.0
-## id ekranu (screen_opened/closed) → animacja (D185 przypisanie; ROBOCZE: upgrade_tree – sand jak Maszyna).
+## id ekranu (screen_opened/closed) → animacja (D185 przypisanie).
 const ANIM_BY_SCREEN := {
-	"upgrade_tree": &"sand",
 	"scar_tree": &"ink",
 	"envelope": &"veil", "backroom": &"veil", "pawnshop": &"veil", "alembic": &"veil",
 	"hooks": &"veil", "scrapyard": &"veil",

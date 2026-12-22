@@ -1,6 +1,5 @@
 extends GutTest
-# Feedback autora 14.11.2026 (decyzja autora 14.11.2026 (feedback)): A – wezel toru srodkowego wymaga obu torow
-# bocznych (requires_all, rury jednokierunkowe), Z2 – efekty wezla; B – pomocnicy bez limitu miejsc (no_free_machine);
+# Feedback autora 14.11.2026 (decyzja autora 14.11.2026 (feedback)): B – pomocnicy bez limitu miejsc (no_free_machine);
 # C – Lada +1 SLOT; D – 6 etapow Niepokoju; F – staty Z3–Z13, Z14 (Upust Krwi), Z15.
 
 const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
@@ -33,16 +32,6 @@ func _b(path: String) -> Variant:
 	return DB.balance.get_value(path, null)
 
 
-func _rich() -> void:
-	Hourglass.add_sand(DB.balance.s_to_ticks(5000.0), &"debug")
-	Run.blood = 100000
-	Run.souls = 100000
-
-
-func _buy_node(node: String) -> Dictionary:
-	return GameAPI.decide({"id": "buy_upgrade", "params": {"node": node}})
-
-
 func _buy(item: String, extra: Dictionary = {}) -> Dictionary:
 	var params := {"item": item}
 	params.merge(extra)
@@ -54,75 +43,6 @@ func _counter_action(item: String) -> Dictionary:
 		if a["id"] == &"buy_counter" and str(a["params"].get("item", "")) == item:
 			return a
 	return {}
-
-
-func _state(node: String) -> StringName:
-	return Run.upgrades.state(StringName(node))
-
-
-# --- A: drzewko – wezel laczacy --------------------------------------------------------------------------------
-
-func test_middle_ring2_requires_both_sides_and_predecessor() -> void:
-	_rich()
-	# D269: tor srodkowy FLOOR (hk); bok sc ma planowane sc_0 i sc_2 – planowany osiagalny bok liczy sie jak spelniony.
-	for n: String in ["floor_hk_0", "floor_hk_1"]:
-		assert_true(bool(_buy_node(n)["ok"]), n)
-	assert_eq(_state("floor_hk_2"), UpgradeTreeSystem.STATE_LOCKED, "bez obu torow bocznych")
-	for n: String in ["floor_ch_0", "floor_ch_1", "floor_ch_2"]:
-		assert_true(bool(_buy_node(n)["ok"]), n)
-	assert_eq(_state("floor_hk_2"), UpgradeTreeSystem.STATE_LOCKED, "jeden bok to za malo")
-	assert_true(bool(_buy_node("floor_sc_1")["ok"]), "floor_sc_1 przez planowany sc_0")
-	assert_eq(_state("floor_sc_2"), UpgradeTreeSystem.STATE_PLANNED)
-	assert_eq(_state("floor_hk_2"), UpgradeTreeSystem.STATE_AVAILABLE, "poprzednik + oba boki (sc_2 planowany)")
-	var req: Array = Run.upgrades.node_json(UpgradeTreeSystem.def_of(&"floor_hk_2"))["requirements"]
-	assert_eq(req.size(), 3)
-	assert_true(req.all(func(r: Dictionary) -> bool: return bool(r["installed"]) or bool(r["planned"])))
-
-
-func test_no_jump_from_middle_into_side_lane() -> void:
-	_rich()
-	# Legacy: srodek ring 2 tylko z poprzednikiem, potem skok w CRANK od pierscienia 2.
-	DB.balance.override("upgrade_tree.join_rule", "any_neighbor")
-	for n: String in ["floor_hk_0", "floor_hk_1", "floor_hk_2"]:
-		assert_true(bool(_buy_node(n)["ok"]), "legacy " + n)
-	assert_eq(_state("floor_ch_2"), UpgradeTreeSystem.STATE_AVAILABLE, "dawna regula: skok ze srodka")
-	DB.balance.override("upgrade_tree.join_rule", "requires_all")
-	assert_eq(_state("floor_ch_2"), UpgradeTreeSystem.STATE_LOCKED, "rura bok -> srodek jednokierunkowa")
-
-
-func test_ring0_and_1_middle_unchanged() -> void:
-	_rich()
-	assert_eq(_state("floor_hk_0"), UpgradeTreeSystem.STATE_AVAILABLE)
-	assert_true(bool(_buy_node("floor_hk_0")["ok"]))
-	assert_eq(_state("floor_hk_1"), UpgradeTreeSystem.STATE_AVAILABLE)
-
-
-func test_keystone_pipe_one_way() -> void:
-	var d := UpgradeTreeSystem.def_of(&"drive_bs_4")
-	assert_true(d.one_way_to.has(&"drive_keystone"), "koniec toru -> keystone")
-	Run.upgrades.installed.append(&"drive_keystone")
-	assert_eq(_state("drive_bs_4"), UpgradeTreeSystem.STATE_LOCKED, "z keystone nie wraca sie w tor")
-
-
-func test_generated_structure() -> void:
-	for d in UpgradeTreeSystem.all_defs():
-		if d.lane == 1 and d.ring >= 2 and d.ring % 2 == 0 and d.kind == &"normal":
-			assert_eq(d.requires_all.size(), 3, "%s: poprzednik + 2 boki" % d.id)
-		elif d.kind != &"hub":
-			assert_true(d.requires_all.is_empty(), "%s bez requires_all" % d.id)
-	assert_true(DB.validate().is_empty(), "DB.validate po regeneracji")
-
-
-func test_node_effects_applied_on_buy() -> void:
-	_rich()
-	var d := UpgradeTreeSystem.def_of(&"drive_tm_0")
-	var old := d.effects.duplicate(true)
-	d.effects = [{"type": "counter_item_unlock", "item": "discount"}] as Array[Dictionary]
-	var r := _buy_node("drive_tm_0")
-	d.effects = old
-	assert_true(bool(r["ok"]))
-	assert_true(Run.effects.unlocked_items.has(&"discount"))
-	assert_eq(Run.effects.unlocked_items[&"discount"], &"node:drive_tm_0")
 
 
 # --- B: pomocnicy bez limitu ----------------------------------------------------------------------------------

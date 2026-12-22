@@ -16,7 +16,7 @@
 # Nie otwiera się (przycisk wyłączony), gdy trwa inny ekran gry (`Run.screen()`), wybór Kajdan (`GameAPI.overlay()`)
 # albo wybór w automacie (bonus, papirusy Ocalonego – `Run.reels`); otwarta zamyka się, gdy któryś z nich się zacznie.
 # Zamyka: `close_requested`, otwarcie ekranu gry (`screen_opened`), wybór w automacie, nowe życie i koniec życia.
-# Pod otwartą zakładką klawisz M (Maszyna pod kursorem w Piwnicy) nie działa. Ekran sam czyta stan i woła tylko
+# Ekran sam czyta stan i woła tylko
 # GameAPI.decide – nie rusza Hourglass.
 # 18.12.2026 (autor: „nie mamy aktywnego taba”): przycisk otwartej zakładki w stanie AKTYWNYM (wygląd: PanelTabButton
 # `active` / `style`), pozostałe przygaszone (`dimmed`); klik w aktywną zakładkę ją zamyka (wcześniej nic nie robił).
@@ -177,16 +177,6 @@ func _free_screen() -> void:
 func _transition(id: StringName) -> void:
 	if TransitionLayer.instance != null and is_instance_valid(TransitionLayer.instance):
 		TransitionLayer.instance.play_for("tab_%s" % String(id))
-
-
-## Pod otwartą zakładką klawisz M Piwnicy (Maszyna pod kursorem, `Cellar._unhandled_input`) nie działa – zjadamy go
-## tutaj (`_input` idzie przed `_unhandled_input`). Esc obsługuje sam ekran zakładki (`close_requested`).
-func _input(e: InputEvent) -> void:
-	if _screen == null or not is_instance_valid(_screen):
-		return
-	var k := e as InputEventKey
-	if k != null and k.pressed and k.keycode == KEY_M:
-		get_viewport().set_input_as_handled()
 
 
 func _process(delta: float) -> void:

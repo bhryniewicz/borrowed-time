@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Druki przydziału perka – ekran wyboru 1 z 3 (Grafik, 22.12.2026 – ROBOCZE; docelowo grafika autora).
 
-Wyjście: assets/ui/form/perk_pick_sheet_{1,2,3}.png 540×770 – ten sam papier i bordowy pasek co druki zleceń poziomów
+Wyjście: assets/ui/form/perk_pick_sheet_{1,2,3}.png 540×796 – ten sam papier i bordowy pasek co druki zleceń poziomów
 (gen_level_orders.sheets), od razu z wydartym zdjęciem (zamglona ciemność pod ikonę perka), kreską nad stopką
-i przerywanym polem pieczątki po prawej. Każdy druk ma inaczej wyrwaną górę i dół oraz brzeg zdjęcia. Bez tekstów,
-ikony, przycisku i cienia – to rysuje gra (scripts/ui/perk_pick_form.gd; te same współrzędne).
+i przerywanym polem pieczątki na środku. Każdy druk ma inaczej wyrwaną górę i dół oraz brzeg zdjęcia. Bez tekstów,
+ikony i cienia – to rysuje gra (scripts/ui/perk_pick_form.gd; te same współrzędne).
 Użycie: python3 art/v3/gen_perk_pick.py
 """
 from pathlib import Path
@@ -17,10 +17,10 @@ import gen_level_orders as lo
 import gen_work_form as wf
 
 OUT = Path(__file__).resolve().parents[2] / "assets/ui/form"
-W, H = 540, 770
-PHOTO = (28, 102, 518, 360)  # = PerkPickForm.PHOTO
-FIELD = (278, 604, 486, 716)  # = PerkPickForm.STAMP
-FOOT = 190  # kreska stopki: y = H - FOOT + 6
+W, H = 540, 796
+PHOTO = (28, 102, 518, 390)  # = PerkPickForm.PHOTO
+FIELD = (143, 628, 403, 752)  # = PerkPickForm.FIELD
+FOOT = 194  # kreska stopki: y = H - FOOT + 6
 SEED = 3  # brzegi inne niż na drukach poziomów
 
 

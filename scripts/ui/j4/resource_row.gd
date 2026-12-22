@@ -8,7 +8,7 @@
 # Krew/Dusze i rząd małych walut
 # z v4 usunięte (§6).
 # 18.12.2026 (decyzje autora): ikony walut nie są już wpieczone w ramę – malowane sprite'y 22×24 ×2 (Nearest, 21
-# tokenów; od 22.12.2026 art/v3/gen_resource_icons.py, trzecia = śruba z nakrętką)
+# tokenów; od 22.12.2026 art/v3/gen_resource_icons.py i _v2.py, trzecia = Złom)
 # nad slotem liczby, mniejsze niż dawne, z większym
 # odstępem od górnej krawędzi ramki (kolumna = slot poszerzony w górę o ikonę).
 # `blood_anchor` / `souls_anchor` – cel wylatujących liczb łupu (cellar.gd, Z09).

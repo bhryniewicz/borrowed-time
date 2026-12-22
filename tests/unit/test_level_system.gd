@@ -199,7 +199,7 @@ func test_shackle_pause_resumes_alembic() -> void:
 	assert_true(Run.survivors.cauldrons[0].ready, "uwarzone po wyborze Kajdan")
 
 
-## Oferta pomija tylko tresc bez dzialania (stat martwy); przerobione karty i wezly z powrotem w grze.
+## Oferta pomija tylko tresc bez dzialania (stat martwy); przerobione karty z powrotem w grze.
 func test_dead_content_not_offered() -> void:
 	_begin(1, 1)
 	for id: StringName in [&"warm_choir", &"decade_returned", &"lost_year", &"year_reclaimed", &"long_night",
@@ -207,9 +207,6 @@ func test_dead_content_not_offered() -> void:
 		assert_true(Run.envelopes.allowed(EnvelopeSystem.card_def(id)), String(id))
 	for id: StringName in [&"cold_choir", &"rusted_gears", &"short_fuse"]:
 		assert_true(Run.years_sys.wearable().has(YearsSystem.shackle(id)), String(id))
-	for id: StringName in [&"floor_ch_1", &"floor_ch_2", &"hook_sz_2", &"hook_dr_3", &"spring_so_3",
-			&"floor_ch_3", &"spring_so_1", &"spring_so_2", &"spring_so_4"]:
-		assert_false(UpgradeTreeSystem.is_planned(UpgradeTreeSystem.def_of(id)), String(id))
 	assert_true(EffectSystem.is_dead_stat(&"survivor_chance_add"))
 	assert_false(EffectSystem.is_dead_stat(&"start_sand"))
 

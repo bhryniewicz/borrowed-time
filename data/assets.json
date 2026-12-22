@@ -349,7 +349,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_resource_icons.py (22.12.2026, wariant A pikselowy; B gładki: art/v3/src/resource_icons_gladkie)",
+      "source": "art/v3/gen_resource_icons_v2.py (22.12.2026, pikselowe; Złom A / duch A, inne propozycje: scrap_b, scrap_c, soul_b)",
       "display_scale": 0.375,
       "filter": "linear",
       "_old_size": [
@@ -409,7 +409,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_resource_icons.py (22.12.2026, wariant A pikselowy; B gładki: art/v3/src/resource_icons_gladkie)",
+      "source": "art/v3/gen_resource_icons_v2.py --install anvil (22.12.2026; kowadło z młotem – motyw icon_perk_masters_workshop)",
       "display_scale": 0.25,
       "filter": "linear",
       "_old_size": [
@@ -962,7 +962,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "display_scale": 1,
       "filter": "linear",
       "accent": "blood",
@@ -979,7 +979,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "display_scale": 1,
       "filter": "linear",
       "accent": "grace",
@@ -996,7 +996,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "display_scale": 1,
       "filter": "linear",
       "accent": "bone",
@@ -1013,7 +1013,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "display_scale": 1,
       "filter": "linear",
       "accent": "ash-light",
@@ -1030,7 +1030,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "display_scale": 1,
       "filter": "linear",
       "accent": "alarm",
@@ -1047,7 +1047,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "display_scale": 1,
       "filter": "linear",
       "accent": "flesh",
@@ -1064,7 +1064,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "display_scale": 1,
       "filter": "linear",
       "accent": "scab",
@@ -1081,7 +1081,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "display_scale": 1,
       "filter": "linear",
       "accent": "grace",
@@ -1864,7 +1864,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "ok",
-      "source": "art/v3/gen_resource_icons.py (22.12.2026, wariant A pikselowy; B gładki: art/v3/src/resource_icons_gladkie)",
+      "source": "art/v3/gen_resource_icons_v2.py (22.12.2026, pikselowe; Złom A / duch A, inne propozycje: scrap_b, scrap_c, soul_b)",
       "note": "ikona waluty Dusze w ramce zasobów prawego panelu v6 (ResourceRowJ4); zielona (grace-dark/grace – Dusze = łaska), pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
@@ -1878,8 +1878,8 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "ok",
-      "source": "art/v3/gen_resource_icons.py (22.12.2026, wariant A pikselowy; B gładki: art/v3/src/resource_icons_gladkie)",
-      "note": "trzecia ikona w ramce zasobów prawego panelu v6 (ResourceRowJ4): śruba z nakrętką = Złom (autor 22.12.2026: nie zębatka); pixel art 21 tokenów, alfa 0/255, Nearest ×2"
+      "source": "art/v3/gen_resource_icons_v2.py --install anvil (22.12.2026; kowadło z młotem – motyw icon_perk_masters_workshop)",
+      "note": "trzecia ikona w ramce zasobów prawego panelu v6 (ResourceRowJ4): kowadło z młotem = Złom (autor 22.12.2026: nie zębatka); pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
       "id": "reel_sym_big_blood",
@@ -2326,7 +2326,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_resource_icons.py (22.12.2026, wariant A pikselowy; B gładki: art/v3/src/resource_icons_gladkie)",
+      "source": "art/v3/gen_resource_icons_v2.py (22.12.2026, pikselowe; Złom A / duch A, inne propozycje: scrap_b, scrap_c, soul_b)",
       "display_scale": 0.375,
       "filter": "linear",
       "_old_size": [
@@ -16941,300 +16941,6 @@
       "filter": "linear"
     },
     {
-      "id": "icon_cog_oilcan",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_oilcan.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-2.png",
-      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
-      "display_scale": 0.375,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "icon_cog_crank",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_crank.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-3.png",
-      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
-      "display_scale": 0.375,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "icon_cog_lever",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_lever.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-6.png",
-      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
-      "display_scale": 0.375,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "icon_cog_keenedge",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_keenedge.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-7.png",
-      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
-      "display_scale": 0.375,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "icon_cog_weight",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_weight.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-8.png",
-      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
-      "display_scale": 0.375,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "icon_cog_coil",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_coil.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-9.png",
-      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
-      "display_scale": 0.375,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "icon_cog_iron_jaws",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_iron_jaws.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-10.png",
-      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
-      "display_scale": 0.375,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "icon_cog_chain",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_chain.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-11.png",
-      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
-      "display_scale": 0.375,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "icon_cog_meathook",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_meathook.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-12.png",
-      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
-      "display_scale": 0.375,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "icon_cog_lurelamp",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_lurelamp.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-13.png",
-      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
-      "display_scale": 0.375,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "icon_cog_aureola",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_aureola.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/icon_cog_aureola.png",
-      "note": "M10: nowa ikona premii (brak w arkuszu v2) – art/upgrade_tree/gen_m10.py; DO NARYSOWANIA docelowo",
-      "display_scale": 0.375,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "icon_cog_aureola_moneta",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_aureola_moneta.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/icon_cog_aureola_moneta.png",
-      "note": "M10: nowa ikona premii (brak w arkuszu v2) – art/upgrade_tree/gen_m10.py; DO NARYSOWANIA docelowo",
-      "display_scale": 0.375,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "icon_cog_kociol",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_kociol.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/icon_cog_kociol.png",
-      "note": "M10: nowa ikona premii (brak w arkuszu v2) – art/upgrade_tree/gen_m10.py; DO NARYSOWANIA docelowo",
-      "display_scale": 0.375,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "icon_cog_crucible",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_crucible.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/icon_cog_crucible.png",
-      "note": "M10: nowa ikona premii (brak w arkuszu v2) – art/upgrade_tree/gen_m10.py; DO NARYSOWANIA docelowo",
-      "display_scale": 0.375,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 3
-    },
-    {
       "id": "icon_cog_hub",
       "file": "assets/sprites/v3/upgrade_tree/icon_cog_hub.png",
       "size": [
@@ -17256,102 +16962,6 @@
       "_old_scale": 3
     },
     {
-      "id": "icon_cog_bowl",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_bowl.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "placeholder",
-      "source": "art/upgrade_tree/gen_d269_icons.py",
-      "note": "D269 (Q-330 pkt 7): ikona toru/KEYSTONE drzewka Maszyny – kafel w stylu v3 icon_cog_* rysowany skryptem (art/upgrade_tree/gen_d269_icons.py); do akceptacji autora",
-      "display_scale": 0.375,
-      "filter": "linear"
-    },
-    {
-      "id": "icon_cog_bell",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_bell.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "placeholder",
-      "source": "art/upgrade_tree/gen_d269_icons.py",
-      "note": "D269 (Q-330 pkt 7): ikona toru/KEYSTONE drzewka Maszyny – kafel w stylu v3 icon_cog_* rysowany skryptem (art/upgrade_tree/gen_d269_icons.py); do akceptacji autora",
-      "display_scale": 0.375,
-      "filter": "linear"
-    },
-    {
-      "id": "icon_cog_night_shift",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_night_shift.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "placeholder",
-      "source": "art/upgrade_tree/gen_d269_icons.py",
-      "note": "D269 (Q-330 pkt 7): ikona toru/KEYSTONE drzewka Maszyny – kafel w stylu v3 icon_cog_* rysowany skryptem (art/upgrade_tree/gen_d269_icons.py); do akceptacji autora",
-      "display_scale": 0.375,
-      "filter": "linear"
-    },
-    {
-      "id": "icon_cog_jam",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_jam.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "placeholder",
-      "source": "art/upgrade_tree/gen_d269_icons.py",
-      "note": "D269 (Q-330 pkt 7): ikona toru/KEYSTONE drzewka Maszyny – kafel w stylu v3 icon_cog_* rysowany skryptem (art/upgrade_tree/gen_d269_icons.py); do akceptacji autora",
-      "display_scale": 0.375,
-      "filter": "linear"
-    },
-    {
-      "id": "icon_cog_scrap",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_scrap.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "placeholder",
-      "source": "art/upgrade_tree/gen_d269_icons.py",
-      "note": "D269 (Q-330 pkt 7): ikona toru/KEYSTONE drzewka Maszyny – kafel w stylu v3 icon_cog_* rysowany skryptem (art/upgrade_tree/gen_d269_icons.py); do akceptacji autora",
-      "display_scale": 0.375,
-      "filter": "linear"
-    },
-    {
-      "id": "icon_cog_hand",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_hand.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "placeholder",
-      "source": "art/upgrade_tree/gen_d269_icons.py",
-      "note": "D269 (Q-330 pkt 7): ikona toru/KEYSTONE drzewka Maszyny – kafel w stylu v3 icon_cog_* rysowany skryptem (art/upgrade_tree/gen_d269_icons.py); do akceptacji autora",
-      "display_scale": 0.375,
-      "filter": "linear"
-    },
-    {
       "id": "cog_gear_normal_installed",
       "file": "assets/sprites/v3/upgrade_tree/cog_gear_normal_installed.png",
       "size": [
@@ -17371,721 +16981,6 @@
         32
       ],
       "_old_scale": 3
-    },
-    {
-      "id": "cog_gear_normal_available",
-      "file": "assets/sprites/v3/upgrade_tree/cog_gear_normal_available.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/cog_gear_normal_available.png",
-      "note": "M10: zębatka za płytką GearNode (statyczna klatka 0; obrót – taśma Animatora cog_spin_*)",
-      "display_scale": 0.75,
-      "filter": "linear",
-      "_old_size": [
-        32,
-        32
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "cog_gear_normal_locked",
-      "file": "assets/sprites/v3/upgrade_tree/cog_gear_normal_locked.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/cog_gear_normal_locked.png",
-      "note": "M10: zębatka za płytką GearNode (statyczna klatka 0; obrót – taśma Animatora cog_spin_*)",
-      "display_scale": 0.75,
-      "filter": "linear",
-      "_old_size": [
-        32,
-        32
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "cog_plate_normal",
-      "file": "assets/sprites/v3/upgrade_tree/cog_plate_normal.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/cog_plate_normal.png",
-      "note": "M10: płytka węzła; pas ramki rangi przezroczysty – kolor rangi maluje GearNode",
-      "display_scale": 0.75,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        24
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "cog_plate_normal_locked",
-      "file": "assets/sprites/v3/upgrade_tree/cog_plate_normal_locked.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/cog_plate_normal_locked.png",
-      "note": "M10: płytka węzła; pas ramki rangi przezroczysty – kolor rangi maluje GearNode",
-      "display_scale": 0.75,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        24
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "cog_gear_notable_installed",
-      "file": "assets/sprites/v3/upgrade_tree/cog_gear_notable_installed.png",
-      "size": [
-        160,
-        160
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/cog_gear_notable_installed.png",
-      "note": "M10: zębatka za płytką GearNode (statyczna klatka 0; obrót – taśma Animatora cog_spin_*)",
-      "display_scale": 0.75,
-      "filter": "linear",
-      "_old_size": [
-        40,
-        40
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "cog_gear_notable_available",
-      "file": "assets/sprites/v3/upgrade_tree/cog_gear_notable_available.png",
-      "size": [
-        160,
-        160
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/cog_gear_notable_available.png",
-      "note": "M10: zębatka za płytką GearNode (statyczna klatka 0; obrót – taśma Animatora cog_spin_*)",
-      "display_scale": 0.75,
-      "filter": "linear",
-      "_old_size": [
-        40,
-        40
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "cog_gear_notable_locked",
-      "file": "assets/sprites/v3/upgrade_tree/cog_gear_notable_locked.png",
-      "size": [
-        160,
-        160
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/cog_gear_notable_locked.png",
-      "note": "M10: zębatka za płytką GearNode (statyczna klatka 0; obrót – taśma Animatora cog_spin_*)",
-      "display_scale": 0.75,
-      "filter": "linear",
-      "_old_size": [
-        40,
-        40
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "cog_plate_notable",
-      "file": "assets/sprites/v3/upgrade_tree/cog_plate_notable.png",
-      "size": [
-        120,
-        120
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/cog_plate_notable.png",
-      "note": "M10: płytka węzła; pas ramki rangi przezroczysty – kolor rangi maluje GearNode",
-      "display_scale": 0.75,
-      "filter": "linear",
-      "_old_size": [
-        30,
-        30
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "cog_plate_notable_locked",
-      "file": "assets/sprites/v3/upgrade_tree/cog_plate_notable_locked.png",
-      "size": [
-        120,
-        120
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/cog_plate_notable_locked.png",
-      "note": "M10: płytka węzła; pas ramki rangi przezroczysty – kolor rangi maluje GearNode",
-      "display_scale": 0.75,
-      "filter": "linear",
-      "_old_size": [
-        30,
-        30
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "cog_gear_keystone_installed",
-      "file": "assets/sprites/v3/upgrade_tree/cog_gear_keystone_installed.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/cog_gear_keystone_installed.png",
-      "note": "M10: zębatka za płytką GearNode (statyczna klatka 0; obrót – taśma Animatora cog_spin_*)",
-      "display_scale": 0.75,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "cog_gear_keystone_available",
-      "file": "assets/sprites/v3/upgrade_tree/cog_gear_keystone_available.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/cog_gear_keystone_available.png",
-      "note": "M10: zębatka za płytką GearNode (statyczna klatka 0; obrót – taśma Animatora cog_spin_*)",
-      "display_scale": 0.75,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "cog_gear_keystone_locked",
-      "file": "assets/sprites/v3/upgrade_tree/cog_gear_keystone_locked.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/cog_gear_keystone_locked.png",
-      "note": "M10: zębatka za płytką GearNode (statyczna klatka 0; obrót – taśma Animatora cog_spin_*)",
-      "display_scale": 0.75,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "cog_plate_keystone",
-      "file": "assets/sprites/v3/upgrade_tree/cog_plate_keystone.png",
-      "size": [
-        136,
-        136
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/cog_plate_keystone.png",
-      "note": "M10: płytka węzła; pas ramki rangi przezroczysty – kolor rangi maluje GearNode",
-      "display_scale": 0.75,
-      "filter": "linear",
-      "_old_size": [
-        34,
-        34
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "cog_plate_keystone_locked",
-      "file": "assets/sprites/v3/upgrade_tree/cog_plate_keystone_locked.png",
-      "size": [
-        136,
-        136
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/cog_plate_keystone_locked.png",
-      "note": "M10: płytka węzła; pas ramki rangi przezroczysty – kolor rangi maluje GearNode",
-      "display_scale": 0.75,
-      "filter": "linear",
-      "_old_size": [
-        34,
-        34
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "cog_hub",
-      "file": "assets/sprites/v3/upgrade_tree/cog_hub.png",
-      "size": [
-        240,
-        240
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/cog_hub.png",
-      "note": "M10: napęd drzewka (klepsydra w zębatce); obrót – taśma Animatora cog_hub_spin",
-      "display_scale": 0.75,
-      "filter": "linear",
-      "_old_size": [
-        60,
-        60
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "cog_gear_normal_spin",
-      "file": "assets/anim/cog/cog_gear_normal_spin.png",
-      "size": [
-        140,
-        140
-      ],
-      "scale": 3,
-      "frames": 8,
-      "category": "Animacje",
-      "status": "ok",
-      "source": "v3: assets/Animations/cog/cog_gear_normal_spin.png",
-      "note": "M10 Q-191: obrót kupionej zębatki – korpus 1:1 z cog_gear_normal_installed, zęby rysowane co ćwierć zęba (bez obrotu bitmapy), 4 kl. · 6 fps, pętla; GearNode przez UiAnim (pierścień parzysty). Metal bez krwi – gore none, bez _reduced. reduce_motion → kl. 0",
-      "fps": 12,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/cog/cog.tres",
-      "animations": [
-        "gear_normal_spin"
-      ],
-      "_old_size": [
-        32,
-        32
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "cog_gear_normal_spin_rev",
-      "file": "assets/anim/cog/cog_gear_normal_spin_rev.png",
-      "size": [
-        140,
-        140
-      ],
-      "scale": 3,
-      "frames": 8,
-      "category": "Animacje",
-      "status": "ok",
-      "source": "v3: assets/Animations/cog/cog_gear_normal_spin_rev.png",
-      "note": "M10 Q-191: obrót wstecz (dir = -1) – te same klatki 0·3·2·1 co cog_gear_normal_spin; pierścień nieparzysty. Metal bez krwi – gore none, bez _reduced. reduce_motion → kl. 0",
-      "fps": 12,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/cog/cog.tres",
-      "animations": [
-        "gear_normal_spin_rev"
-      ],
-      "_old_size": [
-        32,
-        32
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "cog_gear_notable_spin",
-      "file": "assets/anim/cog/cog_gear_notable_spin.png",
-      "size": [
-        176,
-        176
-      ],
-      "scale": 3,
-      "frames": 8,
-      "category": "Animacje",
-      "status": "ok",
-      "source": "v3: assets/Animations/cog/cog_gear_notable_spin.png",
-      "note": "M10 Q-191: obrót kupionej zębatki – korpus 1:1 z cog_gear_notable_installed, zęby rysowane co ćwierć zęba (bez obrotu bitmapy), 4 kl. · 6 fps, pętla; GearNode przez UiAnim (pierścień parzysty). Metal bez krwi – gore none, bez _reduced. reduce_motion → kl. 0",
-      "fps": 12,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/cog/cog.tres",
-      "animations": [
-        "gear_notable_spin"
-      ],
-      "_old_size": [
-        40,
-        40
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "cog_gear_notable_spin_rev",
-      "file": "assets/anim/cog/cog_gear_notable_spin_rev.png",
-      "size": [
-        176,
-        176
-      ],
-      "scale": 3,
-      "frames": 8,
-      "category": "Animacje",
-      "status": "ok",
-      "source": "v3: assets/Animations/cog/cog_gear_notable_spin_rev.png",
-      "note": "M10 Q-191: obrót wstecz (dir = -1) – te same klatki 0·3·2·1 co cog_gear_notable_spin; pierścień nieparzysty. Metal bez krwi – gore none, bez _reduced. reduce_motion → kl. 0",
-      "fps": 12,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/cog/cog.tres",
-      "animations": [
-        "gear_notable_spin_rev"
-      ],
-      "_old_size": [
-        40,
-        40
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "cog_gear_keystone_spin",
-      "file": "assets/anim/cog/cog_gear_keystone_spin.png",
-      "size": [
-        211,
-        211
-      ],
-      "scale": 3,
-      "frames": 8,
-      "category": "Animacje",
-      "status": "ok",
-      "source": "v3: assets/Animations/cog/cog_gear_keystone_spin.png",
-      "note": "M10 Q-191: obrót kupionej zębatki – korpus 1:1 z cog_gear_keystone_installed, zęby rysowane co ćwierć zęba (bez obrotu bitmapy), 4 kl. · 6 fps, pętla; GearNode przez UiAnim (pierścień parzysty). Metal bez krwi – gore none, bez _reduced. reduce_motion → kl. 0",
-      "fps": 12,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/cog/cog.tres",
-      "animations": [
-        "gear_keystone_spin"
-      ],
-      "_old_size": [
-        48,
-        48
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "cog_gear_keystone_spin_rev",
-      "file": "assets/anim/cog/cog_gear_keystone_spin_rev.png",
-      "size": [
-        211,
-        211
-      ],
-      "scale": 3,
-      "frames": 8,
-      "category": "Animacje",
-      "status": "ok",
-      "source": "v3: assets/Animations/cog/cog_gear_keystone_spin_rev.png",
-      "note": "M10 Q-191: obrót wstecz (dir = -1) – te same klatki 0·3·2·1 co cog_gear_keystone_spin; pierścień nieparzysty. Metal bez krwi – gore none, bez _reduced. reduce_motion → kl. 0",
-      "fps": 12,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/cog/cog.tres",
-      "animations": [
-        "gear_keystone_spin_rev"
-      ],
-      "_old_size": [
-        48,
-        48
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "cog_hub_spin",
-      "file": "assets/anim/cog/cog_hub_spin.png",
-      "size": [
-        256,
-        256
-      ],
-      "scale": 3,
-      "frames": 8,
-      "category": "Animacje",
-      "status": "ok",
-      "source": "v3: assets/Animations/cog/cog_hub_spin.png",
-      "note": "M10 Q-191: obrót napędu (gdy kupiono ≥ 1 zębatkę) – wieniec i tarcza z klepsydrą 1:1 z cog_hub, 16 zębów i 8 szprych rysowane co ćwierć zęba, 8 kl. · 6 fps, pętla. Metal bez krwi – gore none, bez _reduced. reduce_motion → kl. 0",
-      "fps": 6,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/cog/cog.tres",
-      "animations": [
-        "hub_spin"
-      ],
-      "_old_size": [
-        60,
-        60
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "cog_install_flash",
-      "file": "assets/anim/cog/cog_install_flash.png",
-      "size": [
-        158,
-        158
-      ],
-      "scale": 3,
-      "frames": 4,
-      "category": "Animacje",
-      "status": "ok",
-      "source": "v3: assets/Animations/cog/cog_install_flash.png",
-      "note": "M10 Q-191: błysk płytki przy upgrade_installed, kadr = kadr GearNode normal, 3 kl. · 12 fps, tiki 1·2·2, hit 0, bez pętli. Metal bez krwi – gore none, bez _reduced. reduce_motion → bez błysku",
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        2
-      ],
-      "hit_frame": 1,
-      "gore": "none",
-      "spriteframes": "assets/anim/cog/cog.tres",
-      "animations": [
-        "install_flash"
-      ],
-      "_old_size": [
-        32,
-        32
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "icon_cog_tally",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_tally.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/icon_cog_tally.png",
-      "note": "M10 (Q-194, D145): ikona KILL CAP – BUTCHER'S TALLY – art/upgrade_tree/gen_m10.py; od P-068 A (Q-197) nieużywana przez żaden węzeł (spring_kc_6 → spring_bc_6 z icon_cog_lever; D269: spring_bc_6 → drive_bs_1) – ZAPAS, nie usuwać",
-      "display_scale": 0.375,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "icon_cog_ransom",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_ransom.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/icon_cog_ransom.png",
-      "note": "M10 (Q-194, D145): ikona RANSOM CAP – RANSOM CHAIN – art/upgrade_tree/gen_m10.py; DO NARYSOWANIA docelowo",
-      "display_scale": 0.375,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "cog_install_flash_keystone",
-      "file": "assets/anim/cog/cog_install_flash_keystone.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        2
-      ],
-      "hit_frame": 1,
-      "gore": "none",
-      "spriteframes": "assets/anim/cog/cog.tres",
-      "animations": [
-        "install_flash_keystone"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/cog/cog_install_flash_keystone.png",
-      "note": "M10 Q-191: błysk płytki przy upgrade_installed, kadr = kadr GearNode keystone, 3 kl. · 12 fps, tiki 1·2·2, hit 0, bez pętli. Metal bez krwi – gore none, bez _reduced. reduce_motion → bez błysku",
-      "scale": 3,
-      "_old_size": [
-        48,
-        48
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "cog_install_flash_notable",
-      "file": "assets/anim/cog/cog_install_flash_notable.png",
-      "category": "Animacje",
-      "size": [
-        198,
-        198
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        2
-      ],
-      "hit_frame": 1,
-      "gore": "none",
-      "spriteframes": "assets/anim/cog/cog.tres",
-      "animations": [
-        "install_flash_notable"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/cog/cog_install_flash_notable.png",
-      "note": "M10 Q-191: błysk płytki przy upgrade_installed, kadr = kadr GearNode notable, 3 kl. · 12 fps, tiki 1·2·2, hit 0, bez pętli. Metal bez krwi – gore none, bez _reduced. reduce_motion → bez błysku",
-      "scale": 3,
-      "_old_size": [
-        40,
-        40
-      ],
-      "filter": "linear"
     },
     {
       "id": "icon_boon_butcher",
@@ -19953,22 +18848,6 @@
       "note": "Zawoalowany faza 3, miniatura dialogu – Scena Demona, koniec gry, plansza Kręgu"
     },
     {
-      "id": "upgrade_tree_field_bg",
-      "file": "assets/sprites/v3/upgrade_tree/upgrade_tree_field_bg.png",
-      "size": [
-        1364,
-        928
-      ],
-      "scale": 1,
-      "display_scale": 1.0,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "E5: próbka ~/Downloads/v3-zrzuty/11_probki/upgrade_tree_field_bg_probka.png (D190)",
-      "note": "Tło pola drzewka Maszyny, tileowalne; kafelkowane pod rurami (świat przesuwany), bez krwi – bez _reduced"
-    },
-    {
       "id": "card_art_crimson_vow_loop",
       "file": "assets/anim/card/card_art_crimson_vow_loop.png",
       "category": "Animacje",
@@ -20374,7 +19253,7 @@
         "win_blood"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_blood na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = pęknięcie kropli i błysk (T_BURST). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -20543,7 +19422,7 @@
         "win_blood_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_blood na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = pęknięcie kropli i błysk (T_BURST). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -20670,7 +19549,7 @@
         "idle_blood"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -20759,7 +19638,7 @@
         "win_soul"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_soul na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = fala uderzenia, dusza się wyrywa (U_ANT). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -20929,7 +19808,7 @@
         "win_soul_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_soul na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = fala uderzenia, dusza się wyrywa (U_ANT). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -21064,7 +19943,7 @@
         "idle_soul"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -21153,7 +20032,7 @@
         "win_skull"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_skull na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = cios – biała płytka, pęknięcia (A_). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -21323,7 +20202,7 @@
         "win_skull_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_skull na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = cios – biała płytka, pęknięcia (A_). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -21453,7 +20332,7 @@
         "idle_skull"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -21543,7 +20422,7 @@
         "win_key"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_key na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = klucz wbija się w zamek (T_A+SLAM); klik obrotu kl. 12, pęknięcie łańcucha kl. 18. Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -21711,7 +20590,7 @@
         "win_key_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_key na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = klucz wbija się w zamek (T_A+SLAM); klik obrotu kl. 12, pęknięcie łańcucha kl. 18. Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -21841,7 +20720,7 @@
         "idle_key"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -21930,7 +20809,7 @@
         "win_crown"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_crown na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk uderzenia, promienie (P_ANT). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -22104,7 +20983,7 @@
         "win_crown_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_crown na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk uderzenia, promienie (P_ANT). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -22255,7 +21134,7 @@
         "idle_crown"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -22343,7 +21222,7 @@
         "win_hourglass"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_hourglass na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk po obrocie o 180° (_hit_u). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -22513,7 +21392,7 @@
         "win_hourglass_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_hourglass na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk po obrocie o 180° (_hit_u). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -22631,7 +21510,7 @@
         "idle_hourglass"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -22719,7 +21598,7 @@
         "win_seal"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_seal na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk laku i fala uderzeniowa (u 0,15). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -22890,7 +21769,7 @@
         "win_seal_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_seal na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk laku i fala uderzeniowa (u 0,15). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -23056,7 +21935,7 @@
         "win_survivor"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_survivor na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = łańcuchy pękają – błysk kością, ogniwa lecą, postać wyrywa się w górę (u 0,15). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -23224,7 +22103,7 @@
         "win_survivor_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_survivor na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = łańcuchy pękają – błysk kością, ogniwa lecą, postać wyrywa się w górę (u 0,15). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -23347,7 +22226,7 @@
         "idle_seal"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -23391,7 +22270,7 @@
         "idle_survivor"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -52681,8 +51560,8 @@
         70
       ],
       "anchor": [
-        37.1,
-        48.3
+        36.7,
+        49.2
       ],
       "scale": 1,
       "display_scale": 1,
@@ -53130,20 +52009,6 @@
       "source": "art/menu/gen_menu_title.py (krój „ostrze” okrzyków wygranych v2, art/anim_v3/reels_bonus_src/wygrane_v2/font.py)",
       "tint": "bone",
       "note": "lico liter tytułu (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)."
-    },
-    {
-      "id": "pause_parchment",
-      "file": "assets/ui/menu/pause_parchment.png",
-      "size": [
-        264,
-        260
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_pause_parchment.py (pixel art, tokeny palety; wzór: papirusy wyboru ofiar reels_scrolls)",
-      "note": "papirus menu pauzy na środku ekranu, NinePatch ×2 (patch: góra/dół 24, boki 18, środek TILE_FIT) – scripts/ui/pause_menu_screen.gd."
     },
     {
       "id": "hud_menu_button",
@@ -56088,6 +54953,22 @@
       "display_scale": 1.0
     },
     {
+      "id": "level_order_foot",
+      "file": "assets/ui/level_select/level_order_foot.png",
+      "size": [
+        540,
+        206
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_orders.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Stopka druku zlecenia: kreska i przerywane pole pieczątki – kładziona tylko na otwarte druki.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
       "id": "level_photo_edge_1",
       "file": "assets/ui/level_select/level_photo_edge_1.png",
       "size": [
@@ -56243,23 +55124,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_undevil_stamp.py (proceduralnie, 21.12.2026 – ROBOCZE do czasu logo autora)",
-      "note": "Stempel (trzonek + stopa), widok od przodu; spada i uderza w kartkę – LevelEnterStamp.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "undevil_work_order",
-      "file": "assets/ui/stamp/undevil_work_order.png",
-      "size": [
-        880,
-        600
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_undevil_stamp.py (proceduralnie, 21.12.2026 – ROBOCZE do czasu logo autora)",
-      "note": "Kartka zlecenia bez tekstów (teksty rysuje gra) – LevelEnterStamp.",
+      "note": "Stempel (trzonek + stopa), widok od przodu; spada i uderza w druk poziomu – LevelEnterStamp.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -56959,6 +55824,70 @@
       "filter": "linear"
     },
     {
+      "id": "alembic_still",
+      "file": "assets/sprites/v3/alembic_room/alembic-still.png",
+      "size": [
+        192,
+        1058
+      ],
+      "scale": 4,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_still.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "mały alembik w komorze: siatka klatek 48×46 px (×4) – kolumny 0–3 bąbelki, wiersze 0 pusta, 1–20 poziom płynu = postęp, 21 gotowa, 22 zamknięta; tnie AlembicSlot",
+      "filter": "nearest",
+      "display_scale": 4.0
+    },
+    {
+      "id": "alembic_still_chain",
+      "file": "assets/sprites/v3/alembic_room/alembic-still-chain.png",
+      "size": [
+        33,
+        11
+      ],
+      "scale": 4,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_still.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "połowa łańcucha zamkniętej komory (prawa = odbicie), ×4",
+      "filter": "nearest",
+      "display_scale": 4.0
+    },
+    {
+      "id": "alembic_still_glow",
+      "file": "assets/sprites/v3/alembic_room/alembic-still-glow.png",
+      "size": [
+        480,
+        480
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_still.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "poświata małego alembiku (blend ADD), schodki 8 px",
+      "filter": "nearest",
+      "display_scale": 1.0
+    },
+    {
+      "id": "form_odds",
+      "file": "assets/ui/form/form_odds.png",
+      "size": [
+        1354,
+        156
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_still.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "druk szans Alembiku na szerokość pola: papier, bordowy pasek, brzegi wyrwane jak level_order_sheet; bez tekstów i cienia",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
       "id": "alembic_cage",
       "file": "assets/sprites/v3/alembic_room/alembic-cage.png",
       "size": [
@@ -57233,7 +56162,7 @@
       "file": "assets/ui/form/perk_pick_sheet_1.png",
       "size": [
         540,
-        770
+        796
       ],
       "scale": 1,
       "frames": 1,
@@ -57249,7 +56178,7 @@
       "file": "assets/ui/form/perk_pick_sheet_2.png",
       "size": [
         540,
-        770
+        796
       ],
       "scale": 1,
       "frames": 1,
@@ -57265,7 +56194,7 @@
       "file": "assets/ui/form/perk_pick_sheet_3.png",
       "size": [
         540,
-        770
+        796
       ],
       "scale": 1,
       "frames": 1,
@@ -57275,6 +56204,502 @@
       "note": "Druk przydziału perka 3 (PerkPickForm): papier druków poziomów z wydartym zdjęciem pod ikonę i przerywanym polem pieczątki; bez tekstów i cienia.",
       "filter": "linear",
       "display_scale": 1.0
+    },
+    {
+      "id": "perk_pick_icon_borrowed_minute",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_borrowed_minute.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_borrowed_minute.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_careful_hands",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_careful_hands.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_careful_hands.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_chalk_outline",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_chalk_outline.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_chalk_outline.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_chapel_key",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_chapel_key.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_chapel_key.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_cheap_envelopes",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_cheap_envelopes.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_cheap_envelopes.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_clockwork_heart",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_clockwork_heart.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_clockwork_heart.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_deep_reserve",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_deep_reserve.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_deep_reserve.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_deeper_pockets",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_deeper_pockets.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_deeper_pockets.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_fifth_slot",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_fifth_slot.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_fifth_slot.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_free_reroll",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_free_reroll.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_free_reroll.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_longer_queue",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_longer_queue.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_longer_queue.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_masters_workshop",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_masters_workshop.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_masters_workshop.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_mercy_ledger",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_mercy_ledger.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_mercy_ledger.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_one_more_chance",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_one_more_chance.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_one_more_chance.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_one_stays",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_one_stays.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_one_stays.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_open_door",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_open_door.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_open_door.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_pact_of_flesh",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_pact_of_flesh.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_pact_of_flesh.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_pact_of_hours",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_pact_of_hours.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_pact_of_hours.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_pact_of_the_flock",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_pact_of_the_flock.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_pact_of_the_flock.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_prayer_bones",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_prayer_bones.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_prayer_bones.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_quartz_seed",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_quartz_seed.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_quartz_seed.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_quick_recruit",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_quick_recruit.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_quick_recruit.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_richer_damned",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_richer_damned.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_richer_damned.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_ripe_sinners",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_ripe_sinners.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_ripe_sinners.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_sand_reserve",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_sand_reserve.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_sand_reserve.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_scrap_stash",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_scrap_stash.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_scrap_stash.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_slow_grains",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_slow_grains.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_slow_grains.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_steady_hand",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_steady_hand.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_steady_hand.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_third_hand",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_third_hand.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_third_hand.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_turned_glass",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_turned_glass.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_turned_glass.png (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
+    },
+    {
+      "id": "perk_pick_icon_wax_seal",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_wax_seal.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "assets/ui/reels/sym_seal.png przez art/v3/pixelize_palette.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 1.6667
     }
   ]
 }

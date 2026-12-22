@@ -453,17 +453,19 @@ GLYPHS = [g_limbo, g_lust, g_gluttony, g_greed, g_wrath, g_heresy, g_violence, g
 VARIANTS = {4: g_greed_b, 5: g_wrath_b, 6: g_heresy_b, 7: g_violence_b, 9: g_treachery_b}  # B do wyboru autora
 
 
-def glyph(c, n, half, alt=False):
-    """Znak Kręgu `n` (`alt` – wariant B) na płótnie: maska 0–1, pole ±24 rozciągnięte na ±`half` px."""
+def glyph(c, n, reach, alt=False):
+    """Znak Kręgu `n` (`alt` – wariant B) na płótnie: maska 0–1, wyśrodkowana, w całości w kole o promieniu `reach` px."""
     g = Glyph()
     (VARIANTS[n] if alt else GLYPHS[n - 1])(g)
     src = np.asarray(g.im, np.float32) / 255
-    px = int(2 * half * S)
-    small = cv2.resize(src, (px, px), interpolation=cv2.INTER_AREA)
-    out = np.zeros((c.h, c.w), np.float32)
-    y, x = (c.h - px) // 2, (c.w - px) // 2
-    out[y:y + px, x:x + px] = small
-    return out
+    (x, y), r = cv2.minEnclosingCircle(np.argwhere(src > 0.5)[:, ::-1].astype(np.float32))
+    k = reach * S * min(1 / r, 0.044 / Glyph.K)  # drugi człon: zwarte znaki nie rosną ponad resztę
+    m = np.float32([[k, 0, c.w / 2 - k * x], [0, k, c.h / 2 - k * y]])
+    soft = cv2.GaussianBlur(src, (0, 0), 0.4 / k)  # bez schodków po pomniejszeniu
+    return cv2.warpAffine(soft, m, (c.w, c.h), flags=cv2.INTER_LINEAR)
+
+
+SEAL_REACH = 25  # rant pieczęci zaczyna się w promieniu 33 px – dookoła znaku zostaje wolny lak
 
 
 def seal(n, alt=False):
@@ -474,7 +476,7 @@ def seal(n, alt=False):
     d = rim - r
     h = np.clip(d / 8, 0, 1) ** 0.5 * 8 + 3.0 * np.exp(-(((r - 37) / 3.6) ** 2)) + 0.9 * c.f(8, 710 + n)
     h = h - 2.4 * np.clip((33 - r) / 2.5, 0, 1)
-    g = cv2.GaussianBlur(glyph(c, n, 27, alt), (0, 0), 0.6 * S)
+    g = cv2.GaussianBlur(glyph(c, n, SEAL_REACH, alt), (0, 0), 0.6 * S)
     h = h + 3.2 * g
     v, sp = c.lit(h, 0.30, 0.30, 16)
     v = v * (0.88 + 0.24 * c.f(18, 720 + n)) * (1 - 0.52 * (r < 33) * (1 - g)) + sp
@@ -488,7 +490,7 @@ def seal(n, alt=False):
 def mark(n, alt=False):
     c = Canvas(100, 100, 50, 50)
     r = np.hypot(c.x, c.y)
-    a = np.maximum(edge(2.0 - np.abs(r - 46)), glyph(c, n, 33, alt))
+    a = np.maximum(edge(2.0 - np.abs(r - 46)), glyph(c, n, 34, alt))
     a = a * np.clip(1.25 - 1.1 * np.clip(c.f(9, 740 + n) * 2.6 - 1.25, 0, 1), 0, 1)  # niedobity tusz
     c.lay((1, 1, 1), a * (0.82 + 0.3 * c.n(1.5, 750 + n)))
     c.save(f"case_mark_{n}{'b' if alt else ''}.png")

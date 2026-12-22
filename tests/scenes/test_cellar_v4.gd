@@ -201,7 +201,8 @@ func test_side_panel_frame_and_slots() -> void:
 	# 22.12.2026 (autor): lista kategorii i stary Warsztat usunięte – do Maszyn tylko zębatką (PanelTabs)
 	for id: StringName in [&"build", &"helpers", &"demon", &"envelopes"]:
 		assert_null(p.find_child("Card_%s" % String(id), true, false), "bez karty kategorii %s" % id)
-	for id: StringName in [&"perk_tree", &"backroom"]:
+	assert_null(p.find_child("Card_perk_tree", true, false), "22.12.2026: bez karty PERK TREE (drzewko usunięte)")
+	for id: StringName in [&"backroom"]:
 		var c := p.find_child("Card_%s" % String(id), true, false) as CategoryCard
 		assert_not_null(c, "wnęka %s" % id)
 		assert_eq(Rect2(c.global_position - p.global_position, c.size), SidePanelSlots.rect(String(id)),

@@ -40,7 +40,7 @@ func _life(character: String, seed: int) -> Dictionary:
 	while Run.is_alive:
 		GameAPI.advance(DB.balance.s_to_ticks(1.0))
 		for f: StringName in [&"years_step", &"step", &"envelope_step", &"economy_step", &"schematic_step",
-				&"helper_step", &"trophy_step", &"upgrade_step"]:
+				&"helper_step", &"trophy_step"]:
 			if Run.is_alive:
 				bot.call(f)
 	return GameAPI.last_summary

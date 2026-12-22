@@ -8,9 +8,9 @@
 # i w połowie boków. Od góry: nisza z klepsydrą + tabliczka czasu (HourglassNiche, x 62 y 28), separator z rombem
 # (y 319), zasoby (ResourceRowJ4: Krew | Waga | Dusze, Gniazda, Złom), separator (y 427), wnęki kategorii.
 # 22.12.2026 (decyzja autora): lista kategorii BUILD / HELPERS / DEMON / ENVELOPES i stary Warsztat (BuildScreen)
-# usunięte – do Maszyn wchodzi się tylko zębatką (zakładka MASZYNY, PanelTabs). Z wnęk zostały dwie karty-akcje:
-# PERK TREE (w życiu drzewko Maszyny `open_upgrade_tree`, też klawisz M; między życiami Drzewo Blizn
-# `open_scar_tree`) i BACKROOM (`open_backroom`, też Tab); przy automacie schowane pod bębnami.
+# usunięte – do Maszyn wchodzi się tylko zębatką (zakładka MASZYNY, PanelTabs). Z wnęk została karta
+# BACKROOM (`open_backroom`, też Tab); przy automacie schowana pod bębnami. Karta PERK TREE usunięta 22.12.2026
+# razem z drzewkiem Maszyny.
 # Liczby usunięte z panelu (KILLS, STREAK, CHOIR, numer życia, tempo, efekty, Trofea) – w podpowiedziach niszy
 # i zasobów albo na liniach stanu kart (F9). UI tylko czyta stan (Run, Meta, snapshot, available_actions) i woła
 # GameAPI.decide – nic nie liczy, nic nie zapisuje.
@@ -66,9 +66,6 @@ const PENALTY_PER_COL := 3
 const STATUS_EVERY_S := 0.5  # odświeżanie stanu kart wnęk
 const SURVIVOR_CHOICE_SCENE := preload("res://scenes/ui/reel_survivor_choice.tscn")
 
-## Karta PERK TREE – cele samouczka modalnego (D250)
-const PERK_TREE_HINTS: Array[String] = ["cat_perk_tree", "upgrade_button", "tab_perk_tree"]
-
 var _frame: TextureRect  # góra ramy
 var _fill: TextureRect
 var _bottom: TextureRect
@@ -76,7 +73,6 @@ var _backroom: CategoryCard
 var _niche: HourglassNiche
 var _res: ResourceRowJ4
 var _grid: Control
-var _perk_tree: CategoryCard
 var _status_t := 0.0
 ## v6 automat: wnęki = bębny (`_reels` w JSON slotów)
 var _reels_on := bool(SidePanelSlots.meta("_reels", false))
@@ -127,12 +123,6 @@ func _ready() -> void:
 	_grid.name = "Cards"
 	_grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_grid)
-	_perk_tree = CategoryCard.new()
-	_grid.add_child(_perk_tree)
-	_perk_tree.setup(&"perk_tree", "HUD_J4_CAT_PERK_TREE", &"" if _baked else &"side_icon_gear", "perk_tree")
-	_perk_tree.pressed.connect(_on_perk_tree)
-	for h: String in PERK_TREE_HINTS:
-		TutorialHint.tag(_perk_tree, h)
 	if _reels_on:
 		_make_reels()
 	_make_backroom()
@@ -254,25 +244,6 @@ func tabs() -> PanelTabs:
 	return _tabs
 
 
-## W życiu: drzewko Maszyny (70 zębatek – dawny THE MACHINE · M); między życiami: Drzewo Blizn.
-func _on_perk_tree(_id: StringName) -> void:
-	if _enabled(&"open_upgrade_tree"):
-		_decide(&"open_upgrade_tree")
-	else:
-		_decide(&"open_scar_tree")
-
-
-func _enabled(action: StringName) -> bool:
-	return bool(_action(action).get("enabled", false))
-
-
-## Akcja z available_actions (tylko gdy dostępna) – UI nie zgaduje parametrów.
-func _decide(action: StringName) -> void:
-	var a := _action(action)
-	if not a.is_empty() and bool(a.get("enabled", false)):
-		GameAPI.decide({"id": action, "params": a.get("params", {})})
-
-
 func _action(action: StringName) -> Dictionary:
 	for a: Dictionary in GameAPI.available_actions():
 		if StringName(str(a.get("id", ""))) == action:
@@ -280,33 +251,9 @@ func _action(action: StringName) -> Dictionary:
 	return {}
 
 
-## Stan i podpowiedzi kart wnęk – gotowe pola `run.cellar_panel` (API.md §4.11, CellarPanel); UI nic nie liczy.
+## Stan i podpowiedź wnęki BACKROOM (`run.cellar_panel`, API.md §4.11); UI nic nie liczy.
 func refresh_status() -> void:
-	if _perk_tree == null:
-		return
-	var snap := Run.snapshot() if Run.is_alive else {}
-	_status_perk_tree((snap.get("cellar_panel", {}) as Dictionary).get("scar_tree", {}))
 	_refresh_backroom()
-
-
-## PERK TREE: w życiu – drzewko Maszyny (`n COGS`, w podpowiedzi `n / 70`; `run.upgrades`; klik =
-## `open_upgrade_tree`, klawisz M); między życiami – Drzewo Blizn (`n SCARS`, `open_scar_tree`).
-func _status_perk_tree(t: Dictionary) -> void:
-	var c := _perk_tree
-	var scars := int(t.get("scars", Meta.scars))
-	var up: Dictionary = (Run.snapshot().get("upgrades", {}) if Run.is_alive else {})
-	var tree := _enabled(&"open_upgrade_tree")
-	if Run.is_alive and not up.is_empty():
-		c.set_name_key("ACTION_OPEN_UPGRADE_TREE")
-		c.set_status(tr("UI_UT_COGS_N_FMT").format({"n": int(up.get("count", 0))}), false, &"icon_cog_hub")
-		c.tooltip_text = "%s · %s" % [tr("UI_UT_HUD_TIP"), tr("UI_UT_COGS_FMT").format(
-			{"n": int(up.get("count", 0)), "total": int(up.get("total", 0))})]
-	else:
-		c.set_name_key("HUD_J4_CAT_PERK_TREE")
-		c.set_status(tr("HUD_J4_SCARS_FMT").format({"n": scars}), false, &"icon_shares")
-		c.tooltip_text = "%s · %s" % [tr("HUD_J4_CAT_PERK_TREE"), tr("UI_SCARS_FMT").format({"n": scars})]
-	c.clickable = tree or _enabled(&"open_scar_tree")
-	c.marked = false
 
 
 func _notification(what: int) -> void:
