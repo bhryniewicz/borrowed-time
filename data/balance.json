@@ -377,7 +377,7 @@
     "censer_n": 6,
     "censer_mult": 1.5,
     "crimson_mult": 1.15,
-    "gentle_pts": 5,
+    "gentle_souls_pct": 0.2,
     "held_breath_s": 30,
     "tide_blood": 150,
     "tide_souls": 150,
