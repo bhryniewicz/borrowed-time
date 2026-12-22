@@ -25,6 +25,26 @@ KEYS = {"V": "void", "A": "panel", "a": "ash-light", "B": "bone", "b": "bone-sha
 SHADE = str.maketrans("BbFaGrR", "bFfAgDr")
 
 HALF = {  # lewa połowa ze środkową kolumną
+    # korona z rundy 6 uproszczona (autor 22.12.2026): pięć zębów, gładka obręcz, jeden czerwony klejnot
+    "crown": """
+..........B
+.........Bb
+.........Ba
+...B.....Ba
+..Bba...Bba
+..Baa...Baa
+B.Baab.Bbaa
+BbBaabbbaaa
+BaBaaaaaaDr
+.BaaaaaaDrR
+.BaaaaaaDrr
+.BaaaaaaaDr
+.VVVVVVVVVV
+.BBBBBBBBBB
+.baaaaaaaaa
+.baaaaaaaaa
+.FbbbbbbbbF
+""",
 }
 FULL = {
     "blood": """
@@ -142,7 +162,6 @@ CROWNS = {
     "B": (((0, 2), (2.5, 8), (5, 2), (7.5, 8), (10, 2), (12.5, 8), (15, 2), (17.5, 8), (20, 2)), ()),  # pięć równych
     "C": (((1, 5), (5.5, 9), (10, 3), (14.5, 9), (19, 5)), ((1, 5), (10, 3), (19, 5))),               # trzy z kulkami
 }
-CROWN = "A"  # wstawiona do gry
 
 
 def crown_cells(var: str) -> np.ndarray:
@@ -215,8 +234,8 @@ def art(name: str) -> Image.Image:
     """Rysunek z obrysem, 1 komórka = 1 px."""
     if name == "seal":
         c = seal_cells()
-    elif name.startswith("crown"):
-        c = crown_cells(name[5:] or CROWN)
+    elif name[:-1] == "crown":  # warianty z rundy 7 (nieużywane w grze)
+        c = crown_cells(name[-1])
     else:
         rr = rows(name)
         assert len({len(r) for r in rr}) == 1, (name, [len(r) for r in rr])
