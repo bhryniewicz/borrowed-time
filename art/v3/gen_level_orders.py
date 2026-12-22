@@ -5,8 +5,10 @@ Wyjście (assets/ui/level_select/), teczki i dokument z marginesem M = 12 px na 
   level_folder.png        364×412 – otwarta teczka: ciemny, zgaszony karton, zakładka po lewej,
   level_folder_doc.png    178×174 – dokument schowany w teczce; gra rysuje go pod spodem i wysuwa u góry po prawej,
   level_folder_sealed.png 364×412 – teczka zaplombowana: ciemny karton, sznur na krzyż przez środek,
-  level_order_sheet.png   540×790 – druk zlecenia: papier i bordowy pasek wspólny z drukami UNDEVIL INC.
-                          (gen_work_form.Form), kreska nad stopką; bez tekstów i bez cienia (rysuje go gra).
+  level_order_sheet.png   540×812 – druk zlecenia: papier i bordowy pasek wspólny z drukami UNDEVIL INC.
+                          (gen_work_form.Form), kreska nad stopką i przerywane pole na pieczątkę; bez tekstów i cienia,
+  level_photo_edge_{1,2,3}.png 506×420 – obszarpany brzeg zdjęcia (margines EDGE_M): na zewnątrz rozdarcia papier
+                          druku z tego samego miejsca, na linii jasne włókna, w środku pusto. Kładziony na zdjęcie.
 Teksty, mini art, pieczątki i kłódkę rysuje gra.
 Użycie: python3 art/v3/gen_level_orders.py
 """
@@ -14,7 +16,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 OUT = Path(__file__).resolve().parents[2] / "assets/ui/level_select"
 M = 12
@@ -119,22 +121,78 @@ def doc():
     save("level_folder_doc.png", layers, (h, w))
 
 
+SHEET = (540, 812)
+PHOTO = (28, 64, 518, 468)  # = LevelOrderForm.PHOTO
+FIELD = (278, 636, 486, 754)  # pole pieczątki = LevelOrderForm.STAMP
+FOOT = 206  # kreska stopki: y = 812 - FOOT + 6
+EDGE_M = 8
+
+
 def sheet():
     import gen_work_form as wf
 
-    w, h, foot = 540, 790, 166  # stopka od y = 624: rekord i odcisk (LevelOrderForm.FOOT_Y)
+    w, h = SHEET
+    wf.XM = 22  # linia marginesu i pasek bliżej lewej krawędzi niż na drukach Alembiku
 
     class Order(wf.Form):
+        TOP = 2  # papier zaczyna się 18 px nad paskiem
+
         def __init__(self):
             super().__init__(w, 171, False)
-            self.HT, self.HB = h, foot  # bez linijek – na środku jest zdjęcie, tytuł i opis
+            self.HT, self.HB = h, FOOT  # bez linijek – na środku jest zdjęcie, tytuł i opis
 
-    Order().paper(h).save(OUT / "level_order_sheet.png", optimize=True)
+    img = Order().paper(h)
+    ink = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    wf.Form._dashes(ImageDraw.Draw(ink), *FIELD)
+    a = np.asarray(ink.getchannel("A")) * np.clip(0.62 + 0.5 * noise(w, h, 2, 178), 0, 1)  # nierówny druk
+    ink.putalpha(Image.fromarray(a.astype(np.uint8)))
+    img.alpha_composite(ink)
+    img.save(OUT / "level_order_sheet.png", optimize=True)
     print("level_order_sheet.png")
+    return img
+
+
+def tear(w, h, seed):
+    """Odległość do środka od nierównej linii rozdarcia (dodatnia na zdjęciu) dla pola z marginesem EDGE_M."""
+    xx, yy = grid(w, h)
+    rng = np.random.default_rng(seed)
+    out = np.full((h, w), 1e3, np.float32)
+    for k, (d, n) in enumerate(((xx, h), (yy, w), (w - 1 - xx, h), (h - 1 - yy, w))):
+        t = np.arange(n)
+        prof = np.zeros(n)
+        for step, amp in ((90, 6.0), (26, 4.5), (9, 2.6), (3, 1.5)):
+            knots = rng.random(n // step + 3)
+            prof += amp * np.interp(t / step, np.arange(len(knots)), knots)
+        for _ in range(3):  # głębsze naddarcia
+            c, r = rng.uniform(0.08, 0.92) * n, rng.uniform(7, 16)
+            prof += rng.uniform(4, 9) * np.clip(1 - np.abs(t - c) / r, 0, 1) ** 1.4
+        prof += EDGE_M
+        out = np.minimum(out, d - (prof[:, None] if k % 2 == 0 else prof[None, :]))
+    return out
+
+
+def photo_edge(paper, n):
+    x0, y0, x1, y1 = PHOTO
+    w, h = x1 - x0 + 2 * EDGE_M, y1 - y0 + 2 * EDGE_M
+    rgb = np.asarray(paper.convert("RGB").crop((x0 - EDGE_M, y0 - EDGE_M, x1 + EDGE_M, y1 + EDGE_M))) / 255.0
+    d = tear(w, h, 400 + n * 17)
+    fibre = 1.4 + 5.2 * np.clip(noise(w, h, 13, 500 + n), 0, 1) * np.clip(noise(w, h, 4, 520 + n), 0, 1) ** 0.5  # odsłonięte włókna odbitki
+    print_a = np.clip(d + 0.5, 0, 1)
+    cast = cv2.GaussianBlur(cv2.warpAffine(print_a, np.float32([[1, 0, 2], [0, 1, 3]]), (w, h)), (0, 0), 2.0)
+    rgb = rgb * (1 - 0.42 * cast[..., None])
+    rim = (0.90 + 0.12 * (noise(w, h, 2, 540 + n) - 0.5))[..., None] * np.array([1.0, 0.965, 0.935])
+    rgb = rgb * (1 - print_a[..., None]) + rim * print_a[..., None]
+    a = 1 - np.clip(d - fibre + 0.5, 0, 1)
+    img = np.dstack([np.clip(rgb, 0, 1), a])
+    name = f"level_photo_edge_{n}.png"
+    Image.fromarray((img * 255 + 0.5).astype(np.uint8), "RGBA").save(OUT / name, optimize=True)
+    print(name)
 
 
 if __name__ == "__main__":
     folder(False)
     folder(True)
     doc()
-    sheet()
+    order = sheet()
+    for level in (1, 2, 3):
+        photo_edge(order, level)

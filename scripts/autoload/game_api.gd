@@ -64,8 +64,8 @@ const WHY_NO_SESSION: StringName = &"no_session"
 const WHY_NOT_READY: StringName = &"not_ready"
 const WHY_HAND_CLOSED: StringName = &"hand_closed"
 const WHY_HAND_OPEN: StringName = &"hand_open"
-## M9: Kajdany (kind years – widza je boty).
-const KIND_YEARS: StringName = &"years"
+## M9: Kajdany (kind shackle – widza je boty).
+const KIND_SHACKLE: StringName = &"shackle"
 ## M10: drzewko Maszyny (kind upgrade – widza je boty; zakup bez otwartego ekranu).
 const KIND_UPGRADE: StringName = &"upgrade"
 const SCREEN_UPGRADE_TREE: StringName = &"upgrade_tree"
@@ -562,8 +562,8 @@ func decide(action: Dictionary) -> Dictionary:
 			result = {"scars": Meta.scars}
 		&"begin_life":
 			result = StartFlow.begin(params)
-		&"next_life", &"choose_character", &"back_to_characters", &"circle_seen", &"continue_unlock", &"play_as", \
-				&"pact_choose":
+		&"next_life", &"choose_character", &"back_to_characters", &"circle_seen", &"level_seen", \
+				&"continue_unlock", &"play_as", &"pact_choose":
 			result = StartFlow.decide(id, listed["params"])
 		&"open_scar_tree":
 			_tree_from_menu = main_menu_open
@@ -895,7 +895,7 @@ func _overlay_actions(out: Array[Dictionary]) -> void:
 		var id := StringName(str(c))
 		var d := YearsSystem.shackle(id)
 		var cp := ys.can_pick(id)
-		var a := _action(&"pick_shackle", KIND_YEARS, {"shackle": String(id)}, {}, bool(cp["ok"]), cp["why"],
+		var a := _action(&"pick_shackle", KIND_SHACKLE, {"shackle": String(id)}, {}, bool(cp["ok"]), cp["why"],
 			"ACTION_PICK_SHACKLE")
 		a["preview"] = d.to_json() if d != null else {}
 		out.append(a)

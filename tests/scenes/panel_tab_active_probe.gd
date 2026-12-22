@@ -2,7 +2,8 @@
 # ALEMBIK klikiem myszy i robi kadry pełnego ekranu; potem stany przycisku: zwykły, najechany, aktywny,
 # aktywny+najechany, przygaszony, zablokowany, ze znacznikiem (Alembik gotowy) – kadry do przycięcia.
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
-#   res://tests/scenes/panel_tab_active_probe.tscn -- --shots=<katalog> [--lang=pl]
+#   res://tests/scenes/panel_tab_active_probe.tscn -- --shots=<katalog> [--lang=pl] [--tab-style=1|2|3]
+# `reels_hover` – kursor na bębnach (bez podpowiedzi).
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -19,6 +20,8 @@ func _ready() -> void:
 			_shots = a.get_slice("=", 1)
 		elif a.begins_with("--lang="):
 			_lang = a.get_slice("=", 1)
+		elif a.begins_with("--tab-style="):
+			PanelTabButton.style = clampi(int(a.get_slice("=", 1)), 1, 3)
 	Save.enabled = false
 	Settings.persist = false
 	Meta.tutorial_flags = {}
@@ -49,6 +52,9 @@ func _run() -> void:
 	_move(Vector2(700, 600))
 	await _wait(0.3)
 	_shot("st_normal")
+	_move(_panel.get_global_transform_with_canvas() * _panel.reels().grid_rect().get_center())
+	await _wait(1.5)
+	_shot("reels_hover")
 	_move(_center(&"shop"))
 	await _wait(0.4)
 	_shot("st_hover")

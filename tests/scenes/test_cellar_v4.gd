@@ -59,9 +59,6 @@ func test_perk_strip_tiles_hover_and_reduce_motion() -> void:
 	strip.hover_tile(1)
 	assert_eq(strip.hovered(), 1, "najechanie przechodzi na drugą płytkę")
 	assert_lt(strip.tiles()[1].position.y, y, "uniesienie płytki")
-	strip.dip(true)
-	assert_eq(strip.hovered(), -1, "zjazd paska gasi najechanie")
-	assert_gt(strip.tiles()[0].position.y, y)
 
 
 func test_perk_strip_side_layout_and_levels() -> void:
@@ -86,8 +83,6 @@ func test_perk_strip_side_layout_and_levels() -> void:
 	assert_eq(strip.tiles()[1].position.x, t0.position.x, "kolejna płytka pod spodem")
 	assert_gt(strip.tiles()[1].position.y, t0.position.y)
 	assert_lt(strip.tiles()[9].position.x, t0.position.x, "za długa kolumna zawija się w lewo")
-	strip.dip(true)
-	assert_eq(strip.tiles()[0].position, t0.position, "boczna kolumna nie zjeżdża pod dymkiem")
 	var i1 := lv.find(1)
 	strip.set_level(i1, 2)
 	assert_eq(strip.level(i1), 2)
@@ -260,49 +255,26 @@ func test_ring_forge_fx_drops_ring_and_respects_reduce_motion() -> void:
 	assert_false(fx2.start(Vector2.ZERO, null), "Ogranicz ruch – bez efektu")
 
 
-func test_demon_typing_speed_from_balance() -> void:
-	var cps := float(DB.balance.get_value("ui.demon_type_cps", 0.0))
-	assert_gt(cps, 0.0)
-	assert_almost_eq(J4DemonBar._char_s(), 1.0 / cps, 0.0001, "Z11: tempo z ui.demon_type_cps")
-
-
 func test_chute_tip_has_no_buy_button() -> void:
 	var t := ChuteTip.new()
 	add_child_autofree(t)
 	assert_eq(t.find_children("*", "Button", true, false).size(), 0, "Z08: zakup tylko w Ladzie")
 
 
-# --- dymek demona -------------------------------------------------------------------------------------------------
+# --- 23.12.2026: bez demona i dymków w Piwnicy ---------------------------------------------------------------------
 
-func _bar() -> J4DemonBar:
-	var b := (load("res://scenes/ui/hud/j4f/demon_bar_j4.tscn") as PackedScene).instantiate() as J4DemonBar
-	b.v4 = true
-	add_child_autofree(b)
-	return b
-
-
-## 21.12.2026 (decyzja autora): demon nie mówi poza samouczkiem – dymek i ikona tylko przy kwestii `tutorial`.
-func test_demon_bar_shows_only_tutorial_lines() -> void:
-	var b := _bar()
-	var bubble := b.get_node("Bubble") as Control
-	for kind: String in ["comment", "event", "dialog", "offer"]:
-		EventBus.demon_speech.emit({"kind": kind, "key": "DEMON_LAST_MINUTE", "args": {}})
-		assert_false(bubble.visible, "%s – demon milczy, dymek ukryty" % kind)
-	assert_false(b.speaking(), "pole na dole wolne")
-	var vis := 0
-	for c: Node in b.get_children():
-		if c is Control and (c as Control).visible:
-			vis += 1
-	assert_eq(vis, 0, "bez kwestii samouczka – ani ikony, ani dymka, ani ogona")
+func test_cellar_has_no_demon_and_no_stats_tip() -> void:
+	Save.enabled = false
+	GameAPI.start_life({"seed": 3})
+	var cellar := (load(CELLAR) as PackedScene).instantiate() as Control
+	add_child_autofree(cellar)
 	EventBus.demon_speech.emit({"kind": "tutorial", "key": "TUT_FIRST_DEATH", "args": {}})
-	assert_true(bubble.visible, "kwestia samouczka – dymek jak dotąd")
-	b.sync({"speech": {"kind": "tutorial", "key": "TUT_FIRST_DEATH"}}, 0.0)
-	assert_true(bubble.visible, "snapshot z kwestią samouczka – dymek stoi")
-	EventBus.demon_speech.emit({"kind": "event", "key": "DEMON_LAST_MINUTE", "args": {}})
-	assert_false(bubble.visible, "kwestia spoza samouczka wypiera samouczek – dymek znika, nic nie mówi")
-	EventBus.demon_speech.emit({"kind": "tutorial", "key": "TUT_FIRST_DEATH", "args": {}})
-	b.sync({"speech": {"kind": "comment", "key": "DEMON_RUN_EVEN_1"}}, 0.0)
-	assert_false(bubble.visible, "snapshot z komentarzem – dymek ukryty")
+	await get_tree().process_frame
+	for n: Node in cellar.find_children("*", "Label", true, false):
+		assert_ne((n as Label).text, tr("TUT_FIRST_DEATH"), "kwestia demona nigdzie w Piwnicy")
+	assert_null(cellar.find_child("DemonBar", true, false))
+	var niche := cellar.find_children("*", "HourglassNiche", true, false)[0] as Control
+	assert_eq(niche.tooltip_text, "", "bez dymka ze statystykami przy bębnach")
 
 
 # --- recenzja 13.11: Tab przy fokusie na przycisku ----------------------------------------------------------------

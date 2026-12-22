@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Alembik – tło + warstwy trzech przegród w ladzie z grafiki autora (Grafik, 20.12.2026 v2, ROBOCZE).
+"""Alembik – tło + warstwy trzech przegród w ladzie z grafiki autora (Grafik, 20.12.2026 v2, ROBOCZE; tło zastąpione 23.12.2026 przez gen_alembic_bg_v2.py).
 
 Źródło: art/v3/src/alembik_tlo_zrodlo.png (1649×954, od autora): JEDNA kolba na piecu, pod nią kamienna lada z trzema
 przegrodami: środkowa otwarta (palenisko świeci na zielono – działający slot), dwie boczne zamknięte (drzwiczki

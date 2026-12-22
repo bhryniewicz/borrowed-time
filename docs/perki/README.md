@@ -90,3 +90,7 @@ Po usunięciu Lat, Chóru, Daniny, Okupu i Ostatniej Szansy (liczby ROBOCZE):
 | Hazardzista | zamiast szansy na Ocalonego: +5 pkt szansy przeżycia Próby |
 
 Ocalony pochodzi tylko z automatu (Maszyny ich nie dają); staty `survivor_chance_*`, `recruit_cost_mult`, `hire_free_first` są martwe (`"dead": true`) – nie używać. Ostatnie Kajdany (6 sztuk) usunięte. Wcześniejsze tabele w `01`–`03`, `koperty_i_karty.md` i `postacie.md` opisują stan sprzed tych zmian.
+
+## Zlecenia Kręgów – tytuły i opisy (23.12)
+
+27 unikalnych tytułów i opisów (po 3 na Krąg: rozpoznanie, interwencja, zamknięcie sprawy) w `locale/strings.csv`, klucze `UI_LEVEL_<krąg>_<poziom>_NAME/_DESC`. Tytuł: jedno słowo, maks. 12 znaków. Czeka na kod: `LevelSystem` bierze jeszcze wspólne `UI_LEVEL_<poziom>_*` z `data/levels.json`; po przełączeniu usunąć sześć starych wierszy.

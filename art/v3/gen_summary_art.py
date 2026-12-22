@@ -41,8 +41,10 @@ BAND = (248, 274)  # pasek PREMIA (y0, y1) – SummarySheet / LifeSummaryScreen
 
 def build_report() -> None:
     import gen_work_form as wf
+    wf.XM = 16  # paski 22…778: równe marginesy; linia marginesu przy samej krawędzi
 
     class Report(wf.Form):
+        TOP = 2  # papier zaczyna się ok. 18 px nad paskiem firmy
         FIELD = (300, 150)
 
         def __init__(self):

@@ -22,16 +22,16 @@
 # v3 J4 (09.11.2026, pakiety J4-F + J4-P; wzorzec `Screens/cellar-j4/*`): rama pola cienka z nitami (0,0) 1532×968,
 # świat we wnętrzu (8,8) 1520×952 (skala tła WORLD_K = 1520 / 1425), tablica 424×48, NEXT WAVE w rogu pola, drzwi
 # BACKROOM i zamknięte schody LEVEL 2 na polu, `PAUSED` na polu zamiast pasków; dolny pas (0,968): wachlarz Ręki,
-# demon z dymkiem (klik = Lada), przyciski ofert (OfferSlot); prawy panel SidePanelJ4 (1548…1920); Ręka otwarta =
+# przyciski ofert (OfferSlot); prawy panel SidePanelJ4 (1548…1920); Ręka otwarta =
 # pełnoekranowa nakładka YOUR HAND nad panelem. Stary panel, rury, okno Ręki i dolny pasek v4 odpięte.
 # 17.12.2026 (decyzja autora): wachlarz Ręki i nakładka YOUR HAND zdjęte z Piwnicy (system kart w logice bez zmian) –
 # w ich miejscu na dole pola rząd kamiennych płytek ogólnych perków (PerkStrip: perki Blizn + Kajdany; pusto → zestaw
-# demonstracyjny). 18.12: pasek stoi zawsze, dymek demona nad nim (PERK_STRIP_DIP – dawne zjeżdżanie).
+# demonstracyjny). 18.12: pasek stoi zawsze.
 # Piwnica v4 (przegląd 13.11 – Z05, Z06, Z10, Z14, Z22; Z07/Z09 – UI; D222, makieta ScreenCellar-v4 1:1): pole gry
 # do dołu ekranu (0,0) 1532×1080 w ramie 4 px `ink`, bez dolnego paska, schodów `LEVEL 2` i tablicy strefy; tło świata
 # `cellar_floor_v4` (skala świata ≈ 1 – pokrycie pola); timer fali czerwony nad Zsypem + `−N` straconych
 # (J4WaveBadge); słup 32 px z łańcuchem (J4Beam, x 1532) i panel-ściana 356 px; Ręka zawsze 3 rewersy – pusta
-# tylko się trzęsie; demon: ikona + dymek na środku dołu tylko przy kwestii (J4DemonBar.v4); Zaplecze tylko przez
+# tylko się trzęsie; bez demona i jego dymków (autor 23.12.2026); Zaplecze tylko przez
 # przycisk BACKROOM w prawym panelu (19.11 – zamiast drzwi na polu) albo `Tab` (akcja InputMap
 # `toggle_backroom`, Q-281); łup
 # zabitej ofiary wylatuje do liczników Krwi/Dusz panelu (`machine_cycle_finished`, bez ruchu przy „Ogranicz ruch”).
@@ -57,10 +57,7 @@ const SCHEM_SCREENS := {
 ## Układ paska ogólnych perków (17.12): `&"bottom"` – rząd na dole pola, `&"side"` – kolumna przy prawej krawędzi
 ## pola (obok automatu). Przełącznik do porównania wersji – zmiana tej stałej wystarcza.
 const PERK_STRIP_LAYOUT := &"bottom"
-## 18.12.2026 (decyzja autora: perki na dole HUD-u – wersja docelowa): pasek stoi zawsze, dymek demona nad nim
-## (o tyle px nad górną krawędzią płytek – z zapasem na uniesienie płytki pod myszą). true – dawne zjeżdżanie paska.
-const PERK_STRIP_DIP := false
-const DEMON_ABOVE_STRIP := 18.0
+## 18.12.2026 (decyzja autora: perki na dole HUD-u – wersja docelowa): pasek stoi zawsze.
 const WORLD_BG := Vector2(1548, 1080)
 const FIELD_IN := 4.0
 ## Poprawka autora 19.11: lewy brzeg ramy panelu (od chipów w dół) jest przezroczysty – tło świata sięga tyle px
@@ -124,7 +121,6 @@ var _rooms: Array[Dictionary] = []  # stos nakładek M4: {id, node}
 var _top_layer: Control  # ekrany pełnoekranowe nad prawym panelem (drzewko Maszyny, Koperta)
 var _helper_popup: HelperPopup = null  # M6
 var _tray_full_msg := ""  # M7: auto-spalenie (przed `trophy_added` tego samego Trofeum) – dymek przy plakietce
-@onready var _demon_bar: J4DemonBar = %DemonBar
 @onready var _wave: J4WaveBadge = %WaveBadge
 var _credit_offer: CreditHourOffer  # weksel na ścianie (Godzina na kredyt, 22.12.2026)
 var _perk_strip: PerkStrip
@@ -164,7 +160,7 @@ func _ready() -> void:
 	_perk_strip.layout = PERK_STRIP_LAYOUT
 	var bottom := $BottomLayer as Control
 	bottom.add_child(_perk_strip)
-	bottom.move_child(_perk_strip, _demon_bar.get_index())  # dymek demona nad paskiem
+	bottom.move_child(_perk_strip, 0)  # pod przyciskami ofert
 	_place_perk_strip()
 	bottom.resized.connect(_place_perk_strip)
 	EventBus.machine_backfired.connect(func(p: Dictionary) -> void:
@@ -224,7 +220,6 @@ func _process(delta: float) -> void:
 		_wall.sync(snap.get("chute", {}), delta)
 		_wave.anchor = _play.get_global_transform().affine_inverse() * _wall.chute_center_global()
 		_wave.sync(snap, delta)
-		_demon_bar.sync(snap, delta)
 		_sync_perks(snap)
 		_credit_offer.sync(snap.get("credit", {}))
 		_sync_room_frame()
@@ -545,20 +540,16 @@ func _on_scar_found(p: Dictionary) -> void:
 
 # --- pasek ogólnych perków (17.12.2026, zamiast Ręki) -------------------------------------------------------------
 
-## Pasek na dole pola; dymek demona (v4) nad nim, gdy pasek nie zjeżdża (PERK_STRIP_DIP).
+## Pasek na dole pola, wyśrodkowany w polu gry.
 func _place_perk_strip() -> void:
 	var bottom := $BottomLayer as Control
 	_perk_strip.place(bottom.size.x - SidePanelJ4.frame_width())
-	var top := _perk_strip.top_y()
-	if not PERK_STRIP_DIP and top > 0.0:
-		_demon_bar.v4_bottom = top - DEMON_ABOVE_STRIP
-		_demon_bar.v4_center_x = roundf((bottom.size.x - SidePanelJ4.frame_width()) * 0.5)
+
 
 ## Płytki perków: perki Blizn (`Meta.perks_owned` → PerkDef) i noszone Kajdany (`run.years_state.shackles`); pusto →
-## zestaw demonstracyjny. Pasek tylko na samej Piwnicy (nakładki pola sięgają dołu); dymek demona stoi nad nim.
+## zestaw demonstracyjny. Pasek tylko na samej Piwnicy (nakładki pola sięgają dołu).
 func _sync_perks(snap: Dictionary) -> void:
 	_perk_strip.visible = _rooms.is_empty() and _envelope == null
-	_perk_strip.dip(PERK_STRIP_DIP and _demon_bar.visible and _demon_bar.speaking())
 	var shackles: Array = (snap.get("years_state", {}) as Dictionary).get("shackles", [])
 	var sig := str(Meta.perks_owned) + JSON.stringify(shackles) + TranslationServer.get_locale()
 	if sig == _perk_sig:
@@ -575,9 +566,8 @@ func _sync_perks(snap: Dictionary) -> void:
 	_perk_strip.set_items(items if not items.is_empty() else PerkStrip.demo_items())
 
 
-## E3: rama Zaplecza (RoomFrameV3, `top_level`) ma własny dolny pas z demonem i przykrywa Piwnicę. Gdy widoczna:
-## pasek demona Piwnicy wyciszony i schowany (jeden dymek, jedne blipy), Ręka zamknięta (jej nakładka byłaby pod ramą),
-## Przyciski ofert wyniesione nad ramę (`top_level`, prawy dolny róg pola treści ramy); toasty pola
+## E3: rama Zaplecza (RoomFrameV3, `top_level`) ma własny dolny pas i przykrywa Piwnicę. Gdy widoczna:
+## przyciski ofert wyniesione nad ramę (`top_level`, prawy dolny róg pola treści ramy); toasty pola
 ## też nad ramą (`_field_toast`). Stół Koperty jest na TopLayer – rama wtedy sama się chowa.
 func _sync_room_frame() -> void:
 	var shown := false
@@ -586,16 +576,9 @@ func _sync_room_frame() -> void:
 		if f != null and is_instance_valid(f) and (f as CanvasItem).is_visible_in_tree():
 			shown = true
 			break
-	# v4 (Z05): pole do dołu ekranu – nakładka pola (Zaplecze…) ma własnego demona; dymek Piwnicy pod nią schowany
-	var rooms := not _rooms.is_empty()
-	if not shown and _demon_bar.visible == rooms:
-		_demon_bar.visible = not rooms
-		_demon_bar.muted = rooms
 	if shown == _room_frame_shown:
 		return
 	_room_frame_shown = shown
-	_demon_bar.muted = shown
-	_demon_bar.visible = not shown
 	var slot := %OfferSlot as Control
 	slot.top_level = shown
 	var ex := Vector2(0, ScreenFit.extra(self).y)  # Z01: rama Zaplecza (top_level) ma dolny pas przy dole ekranu

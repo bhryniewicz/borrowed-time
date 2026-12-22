@@ -1,26 +1,35 @@
-# StaffFileVeil – zasłona utajnionej pozycji w AKTACH PRACOWNIKA. Trzy warianty „tajemnicy” (autor 22.12.2026):
-#   1 tusz    – nazwa i opis zamazane pisakiem, `[UTAJNIONE]`; odsłonięcie = tusz ściera się od lewej,
-#   2 zszycie – wpis pod zaszytą, zalakowaną zakładką kartki; odsłonięcie = zakładka podwija się w górę,
-#   3 kariera – szczebel we mgle, z bladym cieniem pieczątki; odsłonięcie = mgła rzednie.
+# StaffFileVeil – utajniona pozycja w AKTACH PRACOWNIKA (uwagi autora 23.12.2026): „?” tylko w miejscu ikony, a zamiast
+# nazwy i opisu wpis BRAK UPRAWNIEŃ i druk, który się rozsypuje w ziarna. Bez pieczątki. Dwa wyglądy (`style`):
+#   1 – wpis w miejscu nazwy, pod nim dwie linijki zaczernionych słów; każda urywa się gdzie indziej i kończy
+#       przerywaną linią,
+#   2 – jedna linijka na osi wiersza: druk rozsypuje się z obu stron ku środkowi, a w wyrwie stoi wpis.
+# Odsłonięcie: ziarna rozwiewają się od lewej, a prawdziwy wpis wychodzi spod spodu.
 # Tylko wygląd: cenę i warunek wiersz pokazuje zawsze. `gone` 0 – zasłonięte, 1 – odsłonięte.
 class_name StaffFileVeil
 extends Control
 
-const INK := 1
-const FLAP := 2
-const LADDER := 3
-const CELL := 4.0  # ziarno pisaka / mgły (px)
-const FEATHER := 120.0  # szerokość ścieranej krawędzi
-const SEAL_C := Vector2(40, 54)
+const GRAIN := 4.0
+const FEATHER := 160.0  # szerokość rozwiewanej krawędzi
+const DASH := 8.0
+const LINES: Array[float] = [56.0, 76.0]  # wygląd 1: linijki druku, ich wysokość i miejsce urwania (część szerokości)
+const LINE_H := 12.0
+const LINE_STOP: Array[float] = [0.74, 0.52]
+const DASH_FROM := 0.8  # przerywana linia zaczyna się już w ostatnich ziarnach
+const WORD := Vector2i(9, 26)  # długość zaczernionego słowa w ziarnach
+const GAP_H := 24.0  # wygląd 2: wysokość druku, odstęp wpisu od linii, część szerokości na ziarna z jednej strony
+const GAP_PAD := 20.0
+const GAP_PART := 0.62
+const ASK_PX := 6.0
+const ASK := [".###.", "##.##", "...##", "..##.", "..##.", ".....", "..##."]
 
-static var style := INK
+static var style := 2  # przełącza tylko sonda (staff_file_probe.gd: --veil)
 
 var gone := 0.0:
 	set(v):
 		gone = v
 		visible = v < 1.0
 		queue_redraw()
-var lines: Array[Rect2] = []  # napisy pod tuszem (nazwa, linie opisu)
+var noted := false  # pod spodem stoi uwaga z listą wymagań – mniej miejsca
 var _seed := 0
 var _text_x := 0.0
 var _text_w := 0.0
@@ -38,7 +47,6 @@ func _init(perk: String, text_x: float, text_w: float) -> void:
 func cover() -> void:
 	_kill()
 	gone = 0.0
-	modulate.a = 1.0
 
 
 func open(delay: float, time: float) -> void:
@@ -57,6 +65,11 @@ func moving() -> bool:
 	return _tw != null and _tw.is_running()
 
 
+## Widoczność prawdziwego wpisu pod spodem – wraca w drugiej połowie odsłaniania.
+func under_alpha() -> float:
+	return clampf(gone * 2.0 - 1.0, 0.0, 1.0) if visible else 1.0
+
+
 func _kill() -> void:
 	if _tw != null and _tw.is_valid():
 		_tw.kill()
@@ -68,112 +81,86 @@ func _h(a: int, b: int) -> float:
 
 
 func _draw() -> void:
-	match style:
-		FLAP:
-			_flap()
-		LADDER:
-			_mist()
-		_:
-			_ink()
+	var a := clampf(1.0 - gone * 2.0, 0.0, 1.0)
+	_ask(Color(Pal.FLESH, a))
+	if style == 2:
+		_draw_gap(a)
+	else:
+		_draw_torn(a)
 
 
-func _mark(text: String, at: Vector2, px: int, col: Color, w := -1.0) -> void:
+func _draw_torn(a: float) -> void:
+	var up := 8.0 if noted else 0.0
+	_mark(Vector2(_text_x, StaffFileRow.TITLE_Y - up), Color(Pal.FLESH_DARK, a))
+	for i in (1 if noted else LINES.size()):
+		_words(Vector2(_text_x, LINES[i] - up), i)
+
+
+## Linijka zaczernionych słów: z lewej pełne, dalej coraz rzadsze; za urwaniem przerywana linia do końca kolumny.
+func _words(at: Vector2, no: int) -> void:
+	var stop := _text_w * LINE_STOP[no]
+	var word := 0
+	var left := WORD.x + int(_h(no, 500) * (WORD.y - WORD.x))
+	for i in int(_text_w / GRAIN):
+		var x := i * GRAIN
+		left -= 1
+		if left < 0:  # odstęp między słowami
+			word += 1
+			left = WORD.x + int(_h(no, 500 + word) * (WORD.y - WORD.x))
+		elif x < stop:
+			_grains(at + Vector2(x, 0), LINE_H, i + no * 1000, clampf(1.25 - 1.35 * x / stop, 0.0, 1.0) * _keep(x))
+		if x >= stop * DASH_FROM:
+			_dash(at + Vector2(x, LINE_H * 0.5 - 1.0), x, i + no * 1000)
+
+
+func _draw_gap(a: float) -> void:
+	var y := roundf(size.y * (0.33 if noted else 0.5))
+	var w := _width()
+	var x0 := roundf((_text_w - w) * 0.5)
+	_mark(Vector2(_text_x + x0, y - 15.0), Color(Pal.FLESH_DARK, a))
+	x0 -= GAP_PAD
+	for i in int(_text_w / GRAIN):
+		var x := i * GRAIN
+		var out := minf(x, _text_w - GRAIN - x)  # odległość od bliższego końca linijki
+		if out > x0 - GRAIN:
+			continue
+		_grains(Vector2(_text_x + x, y - GAP_H * 0.5), GAP_H, i,
+			clampf(1.2 - 1.2 * out / (x0 * GAP_PART), 0.0, 1.0) * _keep(x))
+		if out > x0 * GAP_PART * 0.8:
+			_dash(Vector2(_text_x + x, y - 1.0), out, i)
+
+
+## Ile pasa zostało w `x`, gdy zasłona schodzi od lewej.
+func _keep(x: float) -> float:
+	return clampf((x - (_text_w + FEATHER) * gone + FEATHER) / FEATHER, 0.0, 1.0) if gone > 0.0 else 1.0
+
+
+func _grains(at: Vector2, h: float, col: int, full: float) -> void:
+	for k in int(h / GRAIN):
+		if full > _h(col, k):
+			draw_rect(Rect2(at + Vector2(0, k * GRAIN), Vector2(GRAIN, GRAIN)), Pal.FLESH)
+
+
+func _dash(at: Vector2, phase: float, col: int) -> void:
+	if fposmod(phase, DASH * 2.0) < DASH and _keep(at.x - _text_x) > _h(col, 99):
+		draw_rect(Rect2(at, Vector2(GRAIN, 2)), Pal.FLESH)
+
+
+func _ask(col: Color) -> void:
+	var o := Vector2(StaffFileRow.ICON_X + (StaffFileRow.ICON - 5.0 * ASK_PX) * 0.5,
+		(size.y - ASK.size() * ASK_PX) * 0.5).round()
+	for r in ASK.size():
+		for c in 5:
+			if str(ASK[r])[c] == "#":
+				draw_rect(Rect2(o + Vector2(c, r) * ASK_PX, Vector2(ASK_PX, ASK_PX)), col)
+
+
+func _mark(at: Vector2, col: Color) -> void:
 	var f := get_theme_font(&"font", &"LabelPlaque")
-	draw_string(f, (at + Vector2(0, f.get_ascent(px))).round(), text.to_upper(),
-		HORIZONTAL_ALIGNMENT_LEFT if w < 0.0 else HORIZONTAL_ALIGNMENT_CENTER, w, px, col)
+	draw_string(f, (at + Vector2(0, f.get_ascent(24))).round(), tr("UI_FILE_VEIL").to_upper(),
+		HORIZONTAL_ALIGNMENT_LEFT, -1, 24, col)
 
 
-# --- 1: zamazane tuszem ---
-
-func _ink() -> void:
-	if lines.is_empty():
-		return
-	if gone <= 0.0:
-		_mark("?", Vector2(0, 28), 48, Pal.FLESH_DARK, 80.0)
-		_mark(tr("UI_FILE_HIDDEN"), Vector2(lines[0].end.x + 28.0, lines[0].position.y + 3.0), 16, Pal.SCAB)
-	for i in lines.size():
-		_scribble(lines[i].position, lines[i].size.x + 14.0, lines[i].size.y, i)
-
-
-## Pociągnięcia pisaka: trzy nachodzące pasma o falującej krawędzi i różnych końcach; ścieranie od lewej ziarnami.
-func _scribble(at: Vector2, w: float, h: float, line: int) -> void:
-	var front := (w + FEATHER) * gone
-	var band := roundf(h * 0.5 / CELL) * CELL
-	for s in 3:
-		var y0 := at.y + (h - band) * 0.5 * s
-		var x := -8.0 * _h(s, 20 + line)
-		var end := w - 14.0 * _h(s, 30 + line)
-		var phase := TAU * _h(s, 40 + line)
-		while x < end:
-			var wob := roundf(sin(x * 0.03 + phase) * 1.6) * 2.0
-			var p := Vector2(at.x + roundf(x / CELL) * CELL, roundf(y0 + wob))
-			if gone <= 0.0:
-				draw_rect(Rect2(p, Vector2(CELL, band)), Pal.VOID)
-			else:
-				for k in int(band / CELL):
-					var keep := (x - front + FEATHER) / FEATHER
-					if keep > _h(int(x / CELL) + s * 997, k + line * 31):
-						draw_rect(Rect2(p + Vector2(0, k * CELL), Vector2(CELL, CELL)), Pal.VOID)
-			x += CELL
-
-
-# --- 2: zaszyta zakładka ---
-
-func _flap() -> void:
-	var w := _text_x + _text_w + 8.0
-	var h := (size.y - 8.0) * (1.0 - gone)
-	if h < 6.0:
-		return
-	var r := Rect2(0, 2, w, h)
-	draw_rect(Rect2(r.position + Vector2(5, 5), r.size), Pal.FLESH)
-	draw_rect(r, Pal.FLESH_DARK)
-	draw_rect(r.grow(-2), Pal.BONE_SHADE)
-	if gone <= 0.0:  # odchylony róg z numerem „?”
-		var c := r.end - Vector2(2, 2)
-		var k := 40.0
-		draw_colored_polygon(PackedVector2Array([c - Vector2(k, 0), c - Vector2(0, k), c + Vector2(2, 2)]), Pal.BONE)
-		draw_colored_polygon(PackedVector2Array([c - Vector2(k, 0), c - Vector2(0, k), c - Vector2(k, k)]), Pal.FLESH)
-		_mark("?", c - Vector2(17, 24), 16, Pal.SCAB)
-	var x := 14.0
-	while x < w - 20.0:  # szew chirurgiczny
-		var up := 3.0 * _h(int(x), 5)
-		if gone * w <= x:
-			draw_line(Vector2(x, 12 - up), Vector2(x + 8, 22 - up), Pal.SCAB, 3.0)
-			draw_line(Vector2(x + 8, 12 - up), Vector2(x, 22 - up), Pal.SCAB, 3.0)
-		x += 26.0
-	if gone > 0.2:
-		return
-	_disc(SEAL_C + Vector2(2, 3), 28.0, Pal.FLESH_DARK)
-	_disc(SEAL_C, 28.0, Pal.SCAB)
-	_disc(SEAL_C - Vector2(1, 1), 24.0, Pal.BLOOD)
-	_mark("?", SEAL_C - Vector2(20, 21), 32, Pal.BONE, 44.0)
-	_mark(tr("UI_FILE_HIDDEN"), Vector2(_text_x, 34), 24, Pal.FLESH_DARK)
-
-
-## Krążek ze schodkami (bez antyaliasingu).
-func _disc(c: Vector2, rad: float, col: Color) -> void:
-	var y := -rad
-	while y < rad:
-		var half := roundf(sqrt(maxf(0.0, rad * rad - (y + 1.0) * (y + 1.0))) / 2.0) * 2.0
-		draw_rect(Rect2(c.x - half, c.y + y, half * 2.0, 2.0), col)
-		y += 2.0
-
-
-# --- 3: szczebel we mgle ---
-
-func _mist() -> void:
-	var tex := UiAssets.texture(&"undevil_stamp")
-	var cell := Rect2(_text_x + _text_w - StaffFileRow.STAMP_W - 12.0, 12, StaffFileRow.STAMP_W, 90)
-	draw_texture_rect(tex, cell, false, Color(Pal.FLESH_DARK, 0.22 * (1.0 - gone)))
-	if gone <= 0.0:
-		_mark("?", Vector2(0, 28), 48, Pal.FLESH, 80.0)
-		_mark(tr("UI_FILE_RUNG"), Vector2(_text_x, 14), 24, Pal.FLESH_DARK)
-	var y := 44.0
-	while y < 66.0:
-		var x := 0.0
-		while x < _text_w - 230.0:
-			var d := (1.0 - x / (_text_w - 230.0)) * 0.75 * (1.0 - gone)
-			if d > _h(int(x / CELL), int(y / CELL)):
-				draw_rect(Rect2(_text_x + x, y, CELL, CELL), Pal.FLESH)
-			x += CELL
-		y += CELL
+func _width() -> float:
+	var f := get_theme_font(&"font", &"LabelPlaque")
+	return f.get_string_size(tr("UI_FILE_VEIL").to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x

@@ -249,7 +249,6 @@ func _make_reels() -> void:
 	add_child(sfx)
 	_reels = ReelGrid.new()
 	add_child(_reels)
-	add_child(ReelPaytable.attach(_reels))  # najechanie na bębny – tabela wypłat
 	_lever = ReelLever.new()
 	_lever.sfx = sfx
 	add_child(_lever)

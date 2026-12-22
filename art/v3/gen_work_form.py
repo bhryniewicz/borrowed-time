@@ -174,93 +174,16 @@ def photo(name, img, seed):
     out.save(FORM / f"form_photo_{name}.png", optimize=True)
 
 
-def _box(a, r):
-    """Średnia w oknie (2r+1)² – suma skumulowana, brzegi powielone."""
-    p = np.pad(a, ((r + 1, r), (r + 1, r)) + ((0, 0),) * (a.ndim - 2), mode="edge").cumsum(0).cumsum(1)
-    k = 2 * r + 1
-    return (p[k:, k:] - p[:-k, k:] - p[k:, :-k] + p[:-k, :-k]) / (k * k)
-
-
-def _kuwahara(a, r):
-    """Płaskie plamy farby z ostrą krawędzią: w każdym punkcie średnia najspokojniejszej z 4 ćwiartek."""
-    h = r // 2
-    mean, sq = _box(a, h), _box((a ** 2).sum(-1), h)
-    var = sq - (mean ** 2).sum(-1)
-    wsum, out = 0.0, 0.0
-    for dy in (-h, h):
-        for dx in (-h, h):
-            m, v = (np.roll(np.roll(q, dy, 0), dx, 1) for q in (mean, var))
-            w = 1.0 / (1.0 + np.clip(v, 0, None) / 6.0) ** 4 + 1e-12
-            wsum, out = wsum + w, out + m * w[..., None]
-    return out / wsum[..., None]
-
-
-def _strokes(lum, seed, length=15):
-    """Faktura pociągnięć pędzla wzdłuż kształtów (szum rozciągnięty stycznie do krawędzi), −1…1."""
-    h, w = lum.shape
-    gy, gx = np.gradient(_box(lum, 4))
-    jxx, jyy, jxy = _box(gx * gx, 9), _box(gy * gy, 9), _box(gx * gy, 9)
-    t = 0.5 * np.arctan2(2 * jxy, jxx - jyy) + math.pi / 2
-    n = np.random.default_rng(seed).normal(0, 1, (h // 2 + 1, w // 2 + 1)).repeat(2, 0).repeat(2, 1)[:h, :w]
-    yy, xx = np.mgrid[0:h, 0:w].astype(float)
-    acc = np.zeros((h, w))
-    for i in range(-length, length + 1):
-        ys = np.clip(yy + np.sin(t) * i, 0, h - 1).astype(int)
-        xs = np.clip(xx + np.cos(t) * i, 0, w - 1).astype(int)
-        acc += n[ys, xs]
-    return np.clip(acc / (acc.std() * 2.2), -1, 1)
+EXPOSURE = 1.6  # naświetlenie zdjęcia Alembiku
 
 
 def alembic_painting():
-    """ROBOCZE: cała kolba z odbieralnikiem i paleniskiem z tła Alembiku autora, przemalowana „farbą”:
-    plamy (Kuwahara), pociągnięcia pędzla, mocniejsze światło cieczy, bliki na szkle i bąble."""
-    k = 3
-    x0, y0, x1, y1 = 493, 120, 1085, 616  # px tła 1401×1080, proporcje odbitki
-    w, h = PHOTO[0] * k, PHOTO[1] * k
-    src = Image.open(ROOM / "alembic-room-bg.png").convert("RGB").crop((x0, y0, x1, y1))
-    a = np.asarray(src.filter(ImageFilter.GaussianBlur(1.6)).resize((w, h), Image.BICUBIC)).astype(float)
-    for r in (16, 10):
-        a = _kuwahara(a, r)
-    lum = a.mean(-1)
-    st = _strokes(lum, 21)
-    a *= 1.0 + 0.11 * st[..., None]
-    a = 255 * (np.clip(a * 1.42 / 255, 0, 1) ** 1.08)
-    green = np.clip((a[..., 1] - np.maximum(a[..., 0], a[..., 2]) - 70) / 90, 0, 1)[..., None]
-    a += green * np.array([30, 8, 14.0]) * (0.85 + 0.35 * st[..., None])
-    glow = np.asarray(Image.fromarray((green[..., 0] * 255).astype(np.uint8)).filter(
-        ImageFilter.GaussianBlur(16 * k))).astype(float)[..., None] / 255
-    a += glow * np.array([14, 62, 22.0])
-    img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
-    s = w / (x1 - x0)
-
-    def pt(x, y):
-        return ((x - x0) * s, (y - y0) * s)
-
-    hi = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(hi)
-
-    def arc(cx, cy, rx, ry, a0, a1, width, col):
-        """Blik pędzlem: łuk grubszy w środku, cieńszy na końcach."""
-        n = 60
-        for i in range(n + 1):
-            u = i / n
-            t = math.radians(a0 + (a1 - a0) * u)
-            x, y = pt(cx + rx * math.cos(t), cy + ry * math.sin(t))
-            rr = width * k * math.sin(math.pi * min(max(u, 0.04), 0.96)) ** 0.7
-            d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=col)
-
-    arc(725, 470, 112, 78, 196, 246, 1.5, (206, 246, 190, 190))
-    arc(725, 470, 98, 66, 204, 222, 1.0, (232, 255, 220, 210))
-    arc(725, 470, 116, 80, 318, 352, 0.9, (150, 226, 130, 150))
-    for bx, by, br in ((676, 494, 3.4), (700, 476, 2.4), (742, 488, 4.2), (768, 470, 2.6), (724, 456, 2.0),
-                       (790, 492, 3.0), (942, 540, 1.8)):
-        (cx, cy), r = pt(bx, by), br * s
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(190, 250, 160, 170), width=k)
-        d.ellipse([cx - r * 0.5, cy - r * 0.6, cx, cy - r * 0.1], fill=(236, 255, 224, 210))
-    for (xa, ya), (xb, yb) in (((697, 262), (697, 340)), ((928, 474), (928, 528))):
-        d.line([pt(xa, ya), pt(xb, yb)], fill=(176, 236, 160, 130), width=2 * k)
-    img.alpha_composite(hi.filter(ImageFilter.GaussianBlur(0.8 * k)))
-    return img.resize(PHOTO, Image.LANCZOS)
+    """Zdjęcie kolby z ilustracji autora (23.12.2026): kadr od wnęk pieca w górę, bez przemalowania –
+    tylko naświetlenie, żeby odbitka czytała się obok Kata i Spowiednika."""
+    x0, y0, x1, y1 = 551, 160, 1129, 645  # px ilustracji 1672×941: od blatu z wnękami w górę, proporcje odbitki
+    src = Image.open(ROOT / "art/v3/src/alembik_tlo_autor_v2.webp").convert("RGB").crop((x0, y0, x1, y1))
+    a = np.asarray(src.resize(PHOTO, Image.LANCZOS)).astype(float) / 255
+    return Image.fromarray((255 * np.clip(a * EXPOSURE, 0, 1) ** 1.05).astype(np.uint8)).convert("RGBA")
 
 
 def photos():

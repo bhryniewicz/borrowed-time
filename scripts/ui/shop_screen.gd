@@ -12,10 +12,13 @@
 #   stronicowania, bez schematów (schematy – tylko z bonusu automatu).
 #   W oknie ikona towaru, na plakietce cena ikoną waluty i liczbą (F9; brak środków – liczba `alarm`); zablokowany /
 #   wyprzedany / limit – ikona przygaszona (`DIM`) i kłódka przy cenie;
-# - najechanie: aureola `shop_slot_halo` ZA ramką (przygaszona, wersja c) + lekko rozjaśniona ramka, u dołu rozwija się
-#   od środka papirus `shop_parchment` z nazwą (· powód blokady) i opisem – bez ceny (cena stale na ramce).
-# - prawy górny róg pola: jedna tabliczka resetu sklepu (akcja `counter_reset`) – cena ikoną i liczbą, pod spodem
-#   powód blokady (`why_disabled`). Reset podmienia półkę: stare ramki opadają, nowe wsuwają się po kolei (SWAP_*).
+# - najechanie: aureola `shop_slot_halo` ZA ramką (przygaszona, wersja c) + lekko rozjaśniona ramka i druczek firmowy
+#   ShopItemNote (numer przedmiotu, nazwa, powód blokady, opis – bez ceny); miejsce druczka: `note_place`;
+# - SIÓDMY KAMIEŃ rzędu = reset sklepu (akcja `counter_reset`; 23.12.2026, autor: zamiast przycisku RESTOCK): ta sama
+#   ramka i plakietka z ceną, ikona odświeżenia `shop_reset*`. Logika odmawia (brak środków, półka pełna) – ikona
+#   wyszarzona, kamień lekko przygaszony (OFF_TINT), powód na druczku. Klik: ikona robi pełny obrót, stare ramki
+#   opadają, nowe wsuwają się po kolei (SWAP_*), kamień resetu stoi.
+# - klawiatura / pad: `ui_left` / `ui_right` – następna ramka, `ui_accept` (bez spacji – to wajcha automatu) – klik.
 # Klik w ramkę = kupno (`GameAPI.decide({"id": "buy_counter", "params": {"item": …}})`); udany zakup – krótki rozbłysk
 # aureoli. UI tylko czyta (`GameAPI.available_actions()`, `Run.snapshot()`), nic nie liczy. Piasek płynie (D237).
 # „Ogranicz ruch” – bez przejść.
@@ -27,7 +30,6 @@ extends Control
 signal close_requested
 
 const GEO_PATH := "res://assets/sprites/v3/shop/shop-slot-frame.json"
-const TIP_META := "res://assets/ui/shop/shop_parchment.json"
 const MARGIN := 24.0
 ## Poświata najechania (wersja c, 21.12.2026 – autor: „biała, chamska” → przygaszona): alfa aureoli, rozjaśnienie ramki.
 const HALO_A := 0.7
@@ -41,14 +43,14 @@ const SWAP_DROP := 90.0
 const SWAP_OUT_S := 0.22
 const SWAP_IN_S := 0.28
 const SWAP_STEP_S := 0.05
-## Papirus opisu: skala pixel artu, odstęp od dołu pola, czas rozwinięcia.
-const TIP_SCALE := 2
-const TIP_BOTTOM := 6.0
-const TIP_OPEN_S := 0.15
 ## Okno ramki: ikona towaru wpasowana z marginesem.
 const ICON_INSET := Vector2(10, 8)
 const RARE_S := 1.0
-const RESET_SIZE := Vector2(300, 75)
+const RESET_KEY := "reset"
+const RESET_ICON := Vector2i(40, 40)  # klatka taśmy `shop_reset*`
+const RESET_FRAMES := 6  # pół obrotu (kształt symetryczny)
+const RESET_SPIN_S := 0.6  # pełny obrót po kliknięciu
+const OFF_TINT := 0.88  # przygaszenie kamienia niedostępnego resetu (mnożnik jasności)
 ## Przygaszenie zamkniętego towaru (mnożnik koloru – token `flesh-dark`).
 const DIM := Pal.FLESH_DARK
 ## Ikony walut ceny (klucz `cost` akcji → id grafiki); `sand_s` – piasek `m:ss`.
@@ -56,12 +58,15 @@ const COST_ICONS := [["blood", &"icon_blood"], ["souls", &"icon_soul"], ["scrap"
 	["crystals", &"icon_crystal_quartz"], ["sand_s", &"ui_hourglass_small"]]
 
 @export var cover_right_panel := false
+## Miejsce druczka opisu: `&"stone"` – pod najechanym kamieniem, `&"wall"` – stałe, na ścianie z lewej (sonda).
+static var note_place := &"stone"
 
 var _field: Control
 var _row: Control
 var _old_row: Control  # ramki schodzące z półki po resecie
-var _reset: PlaqueButton
-var _reset_col: VBoxContainer
+var _reset: Dictionary = {}  # siódmy kamień: {key, ctrl, frame, halo, tint}; stały – reset go nie przebudowuje
+var _reset_art: AtlasTexture
+var _reset_tw: Tween
 var _reset_act: Dictionary = {}
 var _geo: Dictionary = {}
 var _target: ShopTarget  # wybór Maszyny dla towaru z celem (Szał)
@@ -71,13 +76,8 @@ var _sig := ""
 var _rare := 0.0
 var _dirty := false
 var _hover_key := ""
-var _tip: Control  # okno przycinania przy rozwijaniu
-var _tip_inner: Control
-var _tip_name: Label
-var _tip_desc: Label
-var _tip_x := 0.0
-var _tip_tw: Tween
-var _tip_key := ""
+var _note: ShopItemNote
+var _note_key := ""
 
 
 ## Kontrakt PanelTabs; dawny argument `{"tab": "schematics"|"machines"}` nic nie zmienia – zawsze towary.
@@ -106,8 +106,9 @@ func _ready() -> void:
 	_field.add_child(bg)
 	_row = _layer("Row")
 	_old_row = _layer("OldRow")
-	_build_tip()
 	_build_reset()
+	_note = ShopItemNote.new(note_place)
+	_field.add_child(_note)
 	ScreenBanner.attach(_field, "SCREEN_TITLE_SHOP")  # sztandar nazwy ekranu (lewy górny róg)
 	TabBits.watch(_on_event)
 	refresh.call_deferred()
@@ -134,6 +135,32 @@ func _input(e: InputEvent) -> void:
 			_close_target()
 		else:
 			close()
+	elif _target == null and is_visible_in_tree():
+		_nav(e)
+
+
+## Klawiatura / pad: strzałki po ramkach (z resetem na końcu), zatwierdzenie = klik.
+func _nav(e: InputEvent) -> void:
+	var dir := 0
+	if e.is_action_pressed(&"ui_left", true):
+		dir = -1
+	elif e.is_action_pressed(&"ui_right", true):
+		dir = 1
+	var k := e as InputEventKey
+	var ok := e.is_action_pressed(&"ui_accept") and _hover_key != "" and (k == null or k.keycode != KEY_SPACE)
+	if dir == 0 and not ok:
+		return
+	get_viewport().set_input_as_handled()
+	if ok:
+		press(_hover_key)
+		if _target != null:
+			_target.focus_first()
+		return
+	var keys := _all_slots().map(func(s: Dictionary) -> String: return str(s["key"]))
+	if keys.is_empty():
+		return
+	var i := keys.find(_hover_key)
+	hover(keys[(0 if dir > 0 else keys.size() - 1) if i < 0 else posmod(i + dir, keys.size())])
 
 
 func _on_event(_p: Dictionary) -> void:
@@ -172,11 +199,11 @@ func refresh() -> void:
 	_close_target()
 	_fill_row()
 	_fill_reset()
-	if _hover_key != "" and _slot_index(_hover_key) >= 0:
+	if _hover_key == RESET_KEY or (_hover_key != "" and _slot_index(_hover_key) >= 0):
 		_apply_hover(_hover_key, true)  # przebudowa pod kursorem – stan najechania zostaje
 	else:
 		_hover_key = ""
-		_show_tip("", true)
+		_show_note("", true)
 
 
 # --- dane ---------------------------------------------------------------------------------------------------------
@@ -211,6 +238,10 @@ func _read() -> void:
 
 
 func _find(key: String) -> Dictionary:
+	if key == RESET_KEY and not _reset_act.is_empty():
+		return {"key": key, "name": tr(str(_reset_act.get("label_key", ""))), "desc": tr("UI_SHOP_RESET_DESC"),
+			"cost": _reset_act.get("cost", {}),
+			"why": "" if _reset_ok() else str(_reset_act.get("why_disabled", ""))}
 	for it in _items:
 		if str(it["key"]) == key:
 			return it
@@ -234,12 +265,16 @@ func _pitch() -> float:
 	return float(_geo["pitch"]) * _frame_scale()
 
 
-## Lewa krawędź rzędu `n` ramek – wyśrodkowany na osi lady, w polu z marginesem.
+## Lewa krawędź rzędu `n` ramek – wyśrodkowany w polu sklepu (siedem kamieni wypełnia je prawie całe).
 func _row_x(n: int) -> float:
 	var w := UiAssets.screen_size(&"shop_slot_frame").x
 	var total := _pitch() * (n - 1) + w
-	var field_w := 1920.0 - float(SidePanelJ4.frame_width())
-	return clampf(roundf(float(_geo.get("row_cx_bg", 700)) - total * 0.5), MARGIN, field_w - MARGIN - total)
+	return maxf(MARGIN, roundf(_axis() - total * 0.5))
+
+
+## Oś pola sklepu (rząd, okienko wyboru Maszyny).
+func _axis() -> float:
+	return (1920.0 - float(SidePanelJ4.frame_width())) * 0.5
 
 
 func _row_y() -> float:
@@ -262,56 +297,62 @@ func _fill_row() -> void:
 		e.add_theme_constant_override(&"shadow_offset_y", 2)
 		var n := int(DB.balance.get_value("counter.shelf_size"))
 		var w := _pitch() * (n - 1) + UiAssets.screen_size(&"shop_slot_frame").x
-		e.position = Vector2(_row_x(n), _row_y() + 60.0)
+		e.position = Vector2(_row_x(n + 1), _row_y() + 60.0)
 		e.size = Vector2(w, 48)
 		_row.add_child(e)
 		return
-	var sc := _frame_scale()
-	var fsz := UiAssets.screen_size(&"shop_slot_frame")
-	var x0 := _row_x(page.size())
-	var win: Array = _geo["window"]
-	var wr := Rect2(Vector2(win[0], win[1]) * sc, Vector2(win[2], win[3]) * sc)
-	var pq: Array = _geo["plaque"]
-	var pr := Rect2(Vector2(pq[0], pq[1]) * sc, Vector2(pq[2], pq[3]) * sc)
+	var x0 := _row_x(page.size() + 1)  # + kamień resetu
+	var wr := _window()
 	for i in page.size():
 		var it := page[i]
 		var key := str(it["key"])
-		var slot := Button.new()
-		slot.name = "Item_%s" % key.replace(":", "_")
-		slot.flat = true
-		slot.focus_mode = Control.FOCUS_NONE
-		for s: StringName in [&"normal", &"hover", &"pressed", &"focus", &"disabled", &"hover_pressed"]:
-			slot.add_theme_stylebox_override(s, StyleBoxEmpty.new())
+		var s := _make_slot(key, "Item_%s" % key.replace(":", "_"))
+		var slot := s["ctrl"] as Button
 		slot.position = Vector2(roundf(x0 + _pitch() * i), _row_y())
-		slot.size = fsz
-		slot.mouse_entered.connect(hover.bind(key))
-		slot.mouse_exited.connect(func() -> void:
-			if _hover_key == key:
-				hover(""))
-		slot.pressed.connect(buy.bind(key))
 		_row.add_child(slot)
-		# aureola ZA ramką (pierwsze dziecko – pod kamieniem), zgaszona
-		var halo := UiAssets.sprite(&"shop_slot_halo")
-		halo.name = "Halo"
-		var hp := roundf(HALO_PAD * sc)
-		halo.position = -Vector2(hp, hp)
-		halo.size = fsz + Vector2(hp, hp) * 2.0
-		halo.custom_minimum_size = halo.size
-		halo.modulate.a = 0.0
-		slot.add_child(halo)
-		var fr := UiAssets.sprite(&"shop_slot_frame")
-		fr.name = "Frame"
-		slot.add_child(fr)
 		var art := _art(it, wr)
 		if art != null:
 			if _closed(it):
 				art.modulate = DIM  # zamknięte – przygaszone tokenem (kształt: kłódka na plakietce)
 			slot.add_child(art)
-		var price := _plaque(it)
-		price.position = pr.position.round()
-		price.size = pr.size.round()
-		slot.add_child(price)
-		_slots.append({"key": key, "ctrl": slot, "frame": fr, "halo": halo})
+		_add_price(slot, it)
+		_slots.append(s)
+
+
+## Okno ramki (px ekranu, względem ramki).
+func _window() -> Rect2:
+	var win: Array = _geo["window"]
+	return Rect2(Vector2(win[0], win[1]) * _frame_scale(), Vector2(win[2], win[3]) * _frame_scale())
+
+
+## Pusty kamień półki: przycisk z aureolą i ramką; `tint` – barwa ramki w spoczynku (wyszarzenie).
+func _make_slot(key: String, n: String) -> Dictionary:
+	var fsz := UiAssets.screen_size(&"shop_slot_frame")
+	var slot := Button.new()
+	slot.name = n
+	slot.flat = true
+	slot.focus_mode = Control.FOCUS_NONE
+	for st: StringName in [&"normal", &"hover", &"pressed", &"focus", &"disabled", &"hover_pressed"]:
+		slot.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	slot.size = fsz
+	slot.mouse_entered.connect(hover.bind(key))
+	slot.mouse_exited.connect(func() -> void:
+		if _hover_key == key:
+			hover(""))
+	slot.pressed.connect(press.bind(key))
+	# aureola ZA ramką (pierwsze dziecko – pod kamieniem), zgaszona
+	var halo := UiAssets.sprite(&"shop_slot_halo")
+	halo.name = "Halo"
+	var hp := roundf(HALO_PAD * _frame_scale())
+	halo.position = -Vector2(hp, hp)
+	halo.size = fsz + Vector2(hp, hp) * 2.0
+	halo.custom_minimum_size = halo.size
+	halo.modulate.a = 0.0
+	slot.add_child(halo)
+	var fr := UiAssets.sprite(&"shop_slot_frame")
+	fr.name = "Frame"
+	slot.add_child(fr)
+	return {"key": key, "ctrl": slot, "frame": fr, "halo": halo, "tint": Color.WHITE}
 
 
 ## Towar w oknie ramki: ikona wpasowana w okno.
@@ -323,6 +364,15 @@ func _art(it: Dictionary, wr: Rect2) -> Control:
 	icon.name = "Art"
 	icon.position = (wr.position + ICON_INSET * 0.5).round()
 	return icon
+
+
+## Kładzie cenę na plakietce kamienia (towary i reset – ten sam układ).
+func _add_price(slot: Control, it: Dictionary) -> void:
+	var pq: Array = _geo["plaque"]
+	var price := _plaque(it)
+	price.position = (Vector2(pq[0], pq[1]) * _frame_scale()).round()
+	price.size = (Vector2(pq[2], pq[3]) * _frame_scale()).round()
+	slot.add_child(price)
 
 
 ## Plakietka ramki: cena ikonami walut i liczbami; zablokowane – kłódka przy cenie.
@@ -417,52 +467,69 @@ func _slot_index(key: String) -> int:
 # --- reset sklepu --------------------------------------------------------------------------------------------------
 
 func _build_reset() -> void:
-	_reset_col = UiBits.vbox(0)
-	_reset_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_reset = PlaqueButton.with_content(_reset_col, int(RESET_SIZE.y), false, false)
-	_reset.name = "Reset"
-	_reset.custom_minimum_size.x = RESET_SIZE.x
-	_reset.focus_mode = Control.FOCUS_NONE
-	_reset.pressed.connect(_on_reset)
-	_field.add_child(_reset)
-	_reset.minimum_size_changed.connect(func() -> void: _place_reset.call_deferred())
+	_reset = _make_slot(RESET_KEY, "Reset")
+	var slot := _reset["ctrl"] as Button
+	_reset_art = AtlasTexture.new()
+	_reset_art.region = Rect2(Vector2.ZERO, RESET_ICON)
+	var icon := TextureRect.new()
+	icon.name = "Art"
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.texture = _reset_art
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.size = Vector2(RESET_ICON * UiAssets.scale_of(&"shop_reset"))
+	icon.position = (_window().get_center() - icon.size * 0.5).round()
+	slot.add_child(icon)
+	_field.add_child(slot)
 
 
-## Napis i cena w jednym wierszu, pod nimi powód blokady.
+func _reset_ok() -> bool:
+	return bool(_reset_act.get("enabled", false))
+
+
+## Miejsce za ostatnim towarem i wygląd: dostępny / wyszarzony kamień.
 func _fill_reset() -> void:
-	_reset.visible = not _reset_act.is_empty()
-	if _reset_act.is_empty():
-		return
-	var on := bool(_reset_act.get("enabled", false))
-	var why := "" if on else str(_reset_act.get("why_disabled", ""))
-	_reset.disabled = not on
-	UiBits.clear(_reset_col)
-	var row := UiBits.hbox(14)
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_child(_shadowed(tr(str(_reset_act.get("label_key", ""))), &"LabelTitle", Pal.BONE if on else Pal.FLESH))
-	for ci: Array in COST_ICONS:
-		var v := float((_reset_act.get("cost", {}) as Dictionary).get(str(ci[0]), 0.0))
-		if v > 0.0:
-			_price_pair(row, [ci[0], ci[1], v], why, not on, false)
-	_reset_col.add_child(row)
-	if why != "":
-		var w := _shadowed(tr("WHY_%s" % why.to_upper()), &"LabelLabel", Pal.FLESH)
-		w.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_reset_col.add_child(w)
-	_place_reset.call_deferred()
+	var slot := _reset["ctrl"] as Button
+	slot.visible = not _reset_act.is_empty()
+	var n := _items.size() if not _items.is_empty() else int(DB.balance.get_value("counter.shelf_size"))
+	slot.position = Vector2(roundf(_row_x(n + 1) + _pitch() * n), _row_y())
+	_reset["tint"] = Color.WHITE if _reset_ok() else Color(OFF_TINT, OFF_TINT, OFF_TINT)
+	if _hover_key != RESET_KEY:
+		(_reset["frame"] as Control).modulate = _reset["tint"]
+	var old := slot.find_child("Price", false, false)
+	if old != null:
+		slot.remove_child(old)
+		old.queue_free()
+	if slot.visible:
+		_add_price(slot, _find(RESET_KEY))
+	_reset_look()
 
 
-## Prawy górny róg pola gry; szerokość rośnie z treścią.
-func _place_reset() -> void:
-	_reset.size = _reset.get_combined_minimum_size().max(RESET_SIZE)
-	_reset.position = Vector2(_field.size.x - MARGIN - _reset.size.x, MARGIN)
+func _reset_look() -> void:
+	var id := &"shop_reset_off"
+	if _reset_ok():
+		id = &"shop_reset_lit" if _hover_key == RESET_KEY else &"shop_reset"
+	_reset_art.atlas = UiAssets.texture(id, RESET_ICON)
+
+
+## Pełny obrót ikony skokami klatek.
+func _spin_reset() -> void:
+	if _reset_tw != null and _reset_tw.is_valid():
+		_reset_tw.kill()
+	_reset_tw = create_tween()
+	_reset_tw.tween_method(func(f: float) -> void:
+		_reset_art.region.position.x = float((int(f) % RESET_FRAMES) * RESET_ICON.x),
+		0.0, float(RESET_FRAMES * 2), RESET_SPIN_S)
 
 
 func _on_reset() -> void:
+	if not _reset_ok():
+		AudioHub.play("ui_error")
+		return
 	var ok := bool(GameAPI.decide({"id": "counter_reset"}).get("ok", false))
 	var swap := ok and not Settings.reduce_motion
 	if swap:
 		_drop_old()
+		_spin_reset()
 	_sig = ""
 	refresh()
 	if swap:
@@ -471,7 +538,8 @@ func _on_reset() -> void:
 
 ## Stare ramki schodzą z półki (nieklikalne) i znikają.
 func _drop_old() -> void:
-	hover("")
+	if _hover_key != RESET_KEY:
+		hover("")
 	for i in _slots.size():
 		var c := _slots[i]["ctrl"] as Button
 		c.reparent(_old_row)
@@ -497,9 +565,9 @@ func _slide_new() -> void:
 		tw.tween_property(c, "modulate:a", 1.0, SWAP_IN_S).set_delay(wait)
 
 
-# --- najechanie, papirus, zakup -----------------------------------------------------------------------------------
+# --- najechanie, druczek, zakup -----------------------------------------------------------------------------------
 
-## Najechanie na pozycję `key` ("" – nic): aureola za ramką, rozjaśniona ramka, papirus opisu.
+## Najechanie na pozycję `key` ("" – nic): aureola za ramką, rozjaśniona ramka, druczek opisu.
 func hover(key: String) -> void:
 	if key == _hover_key:
 		return
@@ -509,23 +577,41 @@ func hover(key: String) -> void:
 
 func _apply_hover(key: String, instant: bool) -> void:
 	var quick := instant or Settings.reduce_motion
-	for s: Dictionary in _slots:
+	_reset_look()
+	for s: Dictionary in _all_slots():
 		var on := str(s["key"]) == key
 		var fr := s["frame"] as Control
 		var halo := s["halo"] as Control
-		var lit := FRAME_LIT if on else 1.0
+		var tint := s["tint"] as Color
+		var lit := Color(tint * FRAME_LIT, 1.0) if on else tint
 		var ha := HALO_A if on else 0.0
 		if quick:
-			fr.modulate = Color(lit, lit, lit)
+			fr.modulate = lit
 			halo.modulate.a = ha
 		else:
 			var tw := fr.create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-			tw.tween_property(fr, "modulate", Color(lit, lit, lit), FADE_S)
+			tw.tween_property(fr, "modulate", lit, FADE_S)
 			tw.tween_property(halo, "modulate:a", ha, FADE_S)
-	_show_tip(key, quick)
+	_show_note(key, quick)
 
 
-## Klik w ramkę = kupno. Zablokowane / nie stać – nic (powód na papirusie).
+## Towary i na końcu kamień resetu (gdy jest w akcjach).
+func _all_slots() -> Array[Dictionary]:
+	var out := _slots.duplicate()
+	if not _reset_act.is_empty():
+		out.append(_reset)
+	return out
+
+
+## Klik w kamień: reset albo zakup.
+func press(key: String) -> void:
+	if key == RESET_KEY:
+		_on_reset()
+	else:
+		buy(key)
+
+
+## Klik w ramkę = kupno. Zablokowane / nie stać – nic (powód na druczku).
 func buy(key: String) -> void:
 	var it := _find(key)
 	if it.is_empty() or str(it["why"]) != "":
@@ -548,7 +634,7 @@ func _toggle_target(key: String, acts: Array) -> void:
 	_target.chosen.connect(func(a: Dictionary) -> void: _buy_act(key, a))
 	_field.add_child(_target)
 	var s := _target.get_combined_minimum_size()
-	_target.position = Vector2(clampf(roundf(float(_geo.get("row_cx_bg", 700)) - s.x * 0.5), MARGIN, 1920.0),
+	_target.position = Vector2(maxf(MARGIN, roundf(_axis() - s.x * 0.5)),
 		_row_y() - s.y - TARGET_GAP)
 
 
@@ -578,95 +664,20 @@ func _flash(key: String) -> void:
 	tw.tween_property(halo, "modulate:a", HALO_A if _hover_key == key else 0.0, FLASH_S)
 
 
-func _build_tip() -> void:
-	var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TIP_META))
-	var full := Vector2(meta["size"][0], meta["size"][1]) * TIP_SCALE
-	var field_w := 1920.0 - float(SidePanelJ4.frame_width())
-	_tip = Control.new()
-	_tip.name = "Tip"
-	_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_tip.clip_contents = true
-	_tip.size = full
-	_tip.position = Vector2(clampf(roundf(float(_geo.get("row_cx_bg", 700)) - full.x * 0.5), MARGIN,
-		field_w - MARGIN - full.x), 1080.0 - TIP_BOTTOM - full.y)
-	_tip_x = _tip.position.x
-	_field.add_child(_tip)
-	_tip_inner = Control.new()
-	_tip_inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_tip_inner.size = full
-	_tip.add_child(_tip_inner)
-	var bg := UiAssets.sprite(&"shop_parchment")
-	bg.size = full
-	bg.custom_minimum_size = full
-	_tip_inner.add_child(bg)
-	_tip_name = UiBits.label("", &"LabelTitle", Pal.VOID)
-	_tip_name.name = "Name"
-	_tip_name.uppercase = true
-	_tip_name.clip_text = true
-	_tip_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	_tip_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_tip_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_place(_tip_name, meta["name"])
-	_tip_inner.add_child(_tip_name)
-	_tip_desc = UiBits.label("", &"LabelBody", Pal.SCAB_DEEP)
-	_tip_desc.name = "Desc"
-	_tip_desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_tip_desc.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	_tip_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_tip_desc.max_lines_visible = 2
-	_tip_desc.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	_place(_tip_desc, meta["desc"])
-	_tip_inner.add_child(_tip_desc)
-	_tip.visible = false
-
-
-static func _place(c: Control, r: Array) -> void:
-	c.position = Vector2(float(r[0]), float(r[1])) * TIP_SCALE
-	c.size = Vector2(float(r[2]), float(r[3])) * TIP_SCALE
-
-
-## Papirus: rozwinięcie od środka w poziomie (szerokość skokowo co piksel lp), potem treść. Ta sama pozycja
-## (np. po przebudowie rzędu) – tylko podmiana tekstu, bez ponownego rozwijania.
-func _show_tip(key: String, quick: bool) -> void:
-	if _tip == null:
-		return
+## Druczek opisu najechanego kamienia; ta sama pozycja (np. po przebudowie rzędu) – tylko podmiana tekstu.
+func _show_note(key: String, quick: bool) -> void:
 	var it := _find(key)
 	if it.is_empty():
-		if _tip_tw != null and _tip_tw.is_valid():
-			_tip_tw.kill()
-		_tip.visible = false
-		_tip_key = ""
+		_note.close()
+		_note_key = ""
 		return
-	_fill_tip(it)
-	if _tip.visible and key == _tip_key:
-		return
-	_tip_key = key
-	if _tip_tw != null and _tip_tw.is_valid():
-		_tip_tw.kill()
-	_tip.visible = true
-	if quick:
-		_tip_width(1.0)
-		return
-	_tip_width(0.15)
-	_tip_tw = create_tween()
-	_tip_tw.tween_method(_tip_width, 0.15, 1.0, TIP_OPEN_S).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-
-
-func _tip_width(k: float) -> void:
-	var full := _tip_inner.size.x
-	var w := roundf(full * k / (2.0 * TIP_SCALE)) * 2.0 * TIP_SCALE
-	var x0 := roundf((full - w) * 0.5 / TIP_SCALE) * TIP_SCALE
-	_tip.position.x = _tip_x + x0
-	_tip.size.x = w
-	_tip_inner.position.x = -x0
-	_tip_name.modulate.a = 1.0 if k >= 0.99 else 0.0
-	_tip_desc.modulate.a = _tip_name.modulate.a
-
-
-## Nazwa (· powód blokady) i opis.
-func _fill_tip(it: Dictionary) -> void:
 	var why := str(it["why"])
-	var extra := tr("WHY_%s" % why.to_upper()) if why != "" else ""
-	_tip_name.text = str(it["name"]) + ("  ·  " + extra if extra != "" else "")
 	var d := str(it["desc"])
-	_tip_desc.text = d if d != "" else tr("UI_SHOP_UNKNOWN_DESC")
+	_note.fill(ShopItemNote.item_no(key.trim_prefix("w:")), str(it["name"]),
+		d if d != "" else tr("UI_SHOP_UNKNOWN_DESC"), tr("WHY_%s" % why.to_upper()) if why != "" else "")
+	if _note.visible and key == _note_key:
+		return
+	_note_key = key
+	for s: Dictionary in _all_slots():
+		if str(s["key"]) == key:
+			_note.open((s["ctrl"] as Control).get_rect(), _axis() * 2.0, MARGIN, quick)

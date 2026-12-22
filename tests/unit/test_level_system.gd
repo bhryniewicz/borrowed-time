@@ -53,7 +53,8 @@ func _why(circle: int, level: int) -> String:
 
 
 func test_data_valid() -> void:
-	assert_eq(DB.validate().filter(func(m: String) -> bool: return m.contains("levels.json")), [])
+	assert_eq(DB.validate().filter(func(m: String) -> bool:
+		return m.contains("levels.json") or m.contains("LevelSystem")), [])
 	assert_eq(DB.circle_count(), 9)
 	assert_eq(LevelSystem.level_count(), 3)
 
@@ -264,7 +265,10 @@ func test_snapshot_shape() -> void:
 	assert_false(bool(c1["done"]))
 	assert_eq((c1["levels"] as Array).map(func(x: Dictionary) -> String: return x["state"]),
 		["closed", "open", "locked"])
-	assert_eq(c1["levels"][2]["unlock_why"], {"key": "UI_LEVEL_UNLOCK_FMT", "args": {"level": "UI_LEVEL_2_NAME"}})
+	assert_eq(c1["levels"][2]["unlock_why"], {"key": "UI_LEVEL_UNLOCK_FMT", "args": {"level": "UI_LEVEL_1_2_NAME"}})
+	assert_eq(c1["levels"][0]["name_key"], "UI_LEVEL_1_1_NAME")
+	assert_eq(lv["circles"][8]["levels"][2]["name_key"], "UI_LEVEL_9_3_NAME")
+	assert_eq(lv["circles"][8]["levels"][2]["desc_key"], "UI_LEVEL_9_3_DESC")
 	assert_eq(c1["levels"][0]["best"], null)
 	var c2: Dictionary = lv["circles"][1]
 	assert_false(bool(c2["unlocked"]))
@@ -287,6 +291,50 @@ func test_circle_seen_persists() -> void:
 	assert_eq(Meta.circles_seen, [1] as Array[int])
 	Meta.circle_unlocked = 2
 	assert_false(bool(GameAPI.snapshot()["levels"]["circles"][1]["seen"]), "nowy Krag – do namalowania")
+
+
+func _seen(circle: int, level: int) -> bool:
+	return bool(GameAPI.snapshot()["levels"]["circles"][circle - 1]["levels"][level - 1]["seen"])
+
+
+func _mark(circle: int, level: int) -> Dictionary:
+	return GameAPI.decide({"id": "level_seen", "params": {"circle": circle, "level": level}})
+
+
+## Druk poziomu malowany raz na poziom, trwale; tylko na level_select i tylko odblokowany (open / closed).
+func test_level_seen_persists() -> void:
+	Meta.levels_closed = ["1:1"] as Array[String]
+	assert_eq(_mark(1, 1)["reason"], "not_available", "poza level_select")
+	GameAPI.decide({"id": "next_life"})
+	GameAPI.decide({"id": "choose_character", "params": {"character": "condemned"}})
+	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LEVEL_SELECT)
+	var listed := GameAPI.available_actions().filter(func(a: Dictionary) -> bool: return a["id"] == &"level_seen")
+	assert_eq(listed.map(func(a: Dictionary) -> Dictionary: return a["params"]),
+		[{"circle": 1, "level": 1}, {"circle": 1, "level": 2}])
+	for bad: Array in [[1, 3], [2, 1], [1, 9]]:
+		assert_eq(_mark(bad[0], bad[1])["reason"], "not_available", "%s zablokowany / nieznany" % [bad])
+	rec = Recorder.new(["level_seen"])
+	assert_false(_seen(1, 2))
+	assert_true(_mark(1, 2)["ok"], "open")
+	assert_true(_mark(1, 1)["ok"], "closed")
+	assert_eq(rec.call(&"of", "level_seen"), [{"circle": 1, "level": 2}, {"circle": 1, "level": 1}])
+	assert_true(_seen(1, 2))
+	assert_false(_seen(1, 3))
+	assert_eq(_mark(1, 2)["reason"], "not_available", "drugi raz – brak na liscie")
+	var d: Dictionary = JSON.parse_string(JSON.stringify(Meta.to_dict()))
+	Meta.reset()
+	assert_false(_seen(1, 2))
+	Meta.load_from_dict(d)
+	assert_eq(Meta.levels_seen, ["1:2", "1:1"] as Array[String])
+	assert_true(_seen(1, 2))
+
+
+## 8 -> 9: zamkniete poziomy obejrzane, otwarty do namalowania; zapis 9 bez zmian.
+func test_migration_8_to_9() -> void:
+	Meta.load_from_dict({"schema": 8, "levels_closed": ["1:1", "1:2"]})
+	assert_eq([_seen(1, 1), _seen(1, 2), _seen(1, 3)], [true, true, false])
+	Meta.load_from_dict({"schema": 9, "levels_closed": ["1:1"], "levels_seen": []})
+	assert_false(_seen(1, 1), "nowy schemat – bez migracji")
 
 
 func test_actions_listed() -> void:

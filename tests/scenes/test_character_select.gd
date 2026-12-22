@@ -163,6 +163,61 @@ func test_banner_title_case_and_fit() -> void:
 	assert_lt(b._label.position.x + b._label.size.x, b._mid_w * ScreenBanner.SCALE, "napis na pasie tkaniny")
 
 
+func test_big_banner_fits_names() -> void:
+	var s := _screen("condemned")
+	for locale: String in ["pl", "en"]:
+		TranslationServer.set_locale(locale)
+		for c: Dictionary in GameAPI.snapshot()["characters"]:
+			s._banner.set_title(str(c["name_key"]))
+			var b := s._banner
+			var cloth := b._mid_w * ScreenBannerBig.SC
+			var want := maxf(ScreenBannerBig.MIN_CLOTH, b._char_x[-1] + b._char_w[-1] + ScreenBannerBig.BIG_PAD_R)
+			assert_almost_eq(cloth, want, ScreenBannerBig.SC, "tkanina na miarę imienia: %s" % b._label.text)
+			assert_true(b._char_x[-1] + b._char_w[-1] <= cloth, "imię na tkaninie: %s" % b._label.text)
+			assert_eq(b._fs, ScreenBannerBig.BIG_FONT, "bez zmniejszania: %s" % b._label.text)
+			assert_true(b.position.y + b.size.y <= s._info.position.y, "nie zachodzi na dokument")
+	for h: float in CharInfoBody.HEIGHTS.values():
+		assert_lt(s._info.position.y + h, s._stones.position.y, "dokument nad kamieniami")
+	TranslationServer.set_locale("en")
+
+
+func test_big_banner_leaves_and_returns() -> void:
+	for motion in [false, true]:
+		Settings.set_value(&"reduce_motion", motion)
+		var b := ScreenBannerBig.attach_big(self, "CHAR_BUTCHER_NAME")
+		autofree(b)
+		b.play_out()
+		b._process(0.03)
+		b.play_out()  # drugie zejście nie zaczyna od nowa
+		b._process(1.0)
+		assert_eq(b._shown(), 0.0, "schowany")
+		b.play_in()
+		b._process(0.1)
+		b.play_out()  # przerwane wejście schodzi z miejsca, w którym było
+		assert_lt(b._shown(), 1.01)
+		b.play_in()
+		b._process(1.0)
+		assert_false(b.busy(), "stoi")
+		assert_eq(b.modulate.a, 1.0)
+		assert_eq(b._shift(0.0), Vector2.ZERO)
+
+
+func test_unlock_caption_at_bottom_in_doc_font() -> void:
+	for locale: String in ["pl", "en"]:
+		TranslationServer.set_locale(locale)
+		var u: CharacterUnlockScreen = UNLOCK.instantiate()
+		u.setup({"character": "butcher"})
+		add_child_autofree(u)
+		var row := u.get_node("Caption") as Control
+		var l := row.get_child(1) as Label
+		assert_eq(l.text, tr("UI_NEW_CHARACTER_UNLOCKED"))
+		assert_eq(l.get_theme_font(&"font"), DocFont.BOLD as Font, "pismo maszynowe")
+		assert_gt(row.position.y, 900.0, "na dole ekranu")
+		assert_true(row.position.y + row.size.y <= 1080.0, "w kadrze")
+		assert_lt(row.position.x + row.size.x, (u.get_node("Continue") as Control).position.x, "obok przycisku")
+	TranslationServer.set_locale("en")
+
+
 func test_worker_card_fits_paper() -> void:
 	for locale: String in ["pl", "en"]:
 		TranslationServer.set_locale(locale)

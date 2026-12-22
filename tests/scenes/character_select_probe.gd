@@ -5,7 +5,8 @@
 #   [--char=<id>] [--locked=<id,id>] [--unlock=<id>] [--tour=<id,id,…>] [--hold=<s>] [--hover=<id>] \
 #   [--locale=pl] [--motion=reduced]
 #   [--alive=0|1] [--confirm-fx=0|1] [--begin=1] [--press=<s>]
-#   [--begin-style=1..4] [--info-style=1..3] [--pick-style=1|2]  – próbki wyglądu (22.12.2026)
+#   [--begin-style=1..4] [--info-style=1..3] [--no-begin=1]  – próbki wyglądu
+#   --no-begin – bez przycisku startu (czyste tło do projektu przycisku)
 #   --alive   – żywa ilustracja, --confirm-fx=1 zasłona
 #   --begin   – po trasie naciśnij start (film zatwierdzenia), wyjście 0,5 s po rozpoczęciu życia
 #   --press   – odstęp klików trasy (domyślnie jak --hold; mały = przerywanie wejść)
@@ -24,6 +25,7 @@ var _hold := 1.0
 var _tour: PackedStringArray = []
 var _hover := ""
 var _begin := false
+var _no_begin := false
 var _press := -1.0
 var _screen: Control
 
@@ -61,8 +63,8 @@ func _ready() -> void:
 			CharBeginButton.style = int(v)
 		elif a.begins_with("--info-style="):
 			CharInfoBody.layout = int(v)
-		elif a.begins_with("--pick-style="):
-			CharStoneRow.pick_style = int(v)
+		elif a.begins_with("--no-begin="):
+			_no_begin = v != "0"
 		elif a.begins_with("--press="):
 			_press = float(v)
 	Settings.persist = false
@@ -85,6 +87,8 @@ func _ready() -> void:
 		_screen = SELECT.instantiate()
 		_screen.setup({"selected": sel})
 	add_child(_screen)
+	if _no_begin:
+		(_screen.get_node("BeginLife") as Control).visible = false
 	_run.call_deferred()
 
 

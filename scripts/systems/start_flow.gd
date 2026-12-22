@@ -88,6 +88,7 @@ static func _pop_unlock() -> Dictionary:
 # --- akcje startu -------------------------------------------------------------------------------------------------
 
 ## next_life, choose_character per postac, back_to_characters, circle_seen per otwarty nieobejrzany Krag,
+## level_seen per odblokowany nieobejrzany poziom (tylko na level_select),
 ## pact_choose per wyryty Pakt + NO PACT (pact ""),
 ## begin_life: {} (ostatni wybor), {character} per postac, {circle, level} per poziom. decide przyjmuje tez dowolne
 ## polaczenie pol – begin_listed().
@@ -106,6 +107,8 @@ static func start_actions(out: Array[Dictionary]) -> void:
 		if not Meta.circles_seen.has(n):
 			out.append(GameAPI._action(&"circle_seen", GameAPI.KIND_META, {"circle": n}, {}, true, &"",
 				"ACTION_CONTINUE_UNLOCK"))
+	if on_levels:
+		_level_seen_actions(out)
 	_pact_actions(out)
 	for d2 in CharacterSystem.all_defs():
 		out.append(begin_listed({"character": String(d2.id)}))
@@ -113,6 +116,14 @@ static func start_actions(out: Array[Dictionary]) -> void:
 	for c in range(1, DB.circle_count() + 1):
 		for lv in range(1, LevelSystem.level_count() + 1):
 			out.append(begin_listed({"circle": c, "level": lv}))
+
+
+static func _level_seen_actions(out: Array[Dictionary]) -> void:
+	for c in range(1, Meta.circle_unlocked + 1):
+		for lv in range(1, LevelSystem.level_count() + 1):
+			if LevelSystem.can_mark_level(c, lv):
+				out.append(GameAPI._action(&"level_seen", GameAPI.KIND_META, {"circle": c, "level": lv}, {}, true, &"",
+					"ACTION_CONTINUE_UNLOCK"))
 
 
 static func _pact_actions(out: Array[Dictionary]) -> void:
@@ -181,6 +192,8 @@ static func decide(id: StringName, params: Dictionary) -> Dictionary:
 			return _open(GameAPI.SCREEN_LEVEL_SELECT, &"")
 		&"circle_seen":
 			return LevelSystem.mark_seen(int(params["circle"]))
+		&"level_seen":
+			return LevelSystem.mark_level_seen(int(params["circle"]), int(params["level"]))
 		&"continue_unlock":
 			return _pop_unlock()
 		&"play_as":

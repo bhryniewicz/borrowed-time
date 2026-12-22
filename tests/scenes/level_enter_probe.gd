@@ -34,7 +34,7 @@ func _run(level: int) -> void:
 	add_child(stamp)
 	var t0 := Engine.get_process_frames()
 	stamp.stamp_hit.connect(func() -> void: print("probe level_enter: hit +%d kl." % (Engine.get_process_frames() - t0)))
-	stamp.play("UI_LEVEL_%d_NAME" % level, "UI_CIRCLE_TITLE_1")
+	stamp.play("UI_LEVEL_1_%d_NAME" % level, "UI_CIRCLE_TITLE_1")
 	await stamp.finished
 	print("probe level_enter: czerń +%d kl." % (Engine.get_process_frames() - t0))
 	select.queue_free()

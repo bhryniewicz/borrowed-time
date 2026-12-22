@@ -12,10 +12,11 @@
 # circle_unlocked = odczyt z levels_closed (najwyzszy otwarty Krag); setter
 # (debug, testy, migracja): Kregi ponizej n zamkniete w calosci, reszta czysta.
 # Schemat 8 (22.12.2026): level_times {"krag:poziom": s} – najkrotszy czas zamkniecia poziomu.
+# Schemat 9 (23.12.2026): levels_seen ["krag:poziom"] – druki poziomow juz namalowane (akcja level_seen).
 # Starszy slownik -> migrate() przy load_from_dict().
 extends Node
 
-const SCHEMA_VERSION := 8
+const SCHEMA_VERSION := 9
 ## Usuniete 21.12.2026 razem z zakupem i celami schematow (zwrot Blizn przy wczytaniu – _refund_removed_perks).
 const REMOVED_PERKS: Array[String] = ["torn_corner", "remembered_drawing", "cheaper_ink"]
 ## Stare id perkow -> obecne (stosowane przy kazdym wczytaniu, niezaleznie od schematu; idempotentne).
@@ -50,6 +51,9 @@ var level_times: Dictionary = {}
 var last_circle: int = 1
 ## Kregi, ktorych obrazek teczki gracz juz widzial malowany (akcja circle_seen; snapshot levels.circles[].seen).
 var circles_seen: Array[int] = []
+## Poziomy "krag:poziom", ktorych odblokowany druk gracz juz widzial malowany (akcja level_seen;
+## snapshot levels.circles[].levels[].seen).
+var levels_seen: Array[String] = []
 var last_level: int = 1
 ## Najwyzszy otwarty Krag – liczony z levels_closed.
 var circle_unlocked: int:
@@ -96,6 +100,7 @@ func reset() -> void:
 	level_best = {}
 	level_times = {}
 	circles_seen = []
+	levels_seen = []
 	last_circle = 1
 	last_level = 1
 	active_pact = &""
@@ -128,6 +133,7 @@ func to_dict() -> Dictionary:
 		"level_best": level_best.duplicate(true),
 		"level_times": level_times.duplicate(),
 		"circles_seen": circles_seen.duplicate(),
+		"levels_seen": levels_seen.duplicate(),
 		"last_circle": last_circle,
 		"last_level": last_level,
 		"totals": totals.duplicate(true),
@@ -202,6 +208,12 @@ func _load_levels(d: Dictionary) -> void:
 		for n: Variant in seen:
 			if not circles_seen.has(int(n)):
 				circles_seen.append(int(n))
+	levels_seen = []
+	var lv_seen: Variant = d.get("levels_seen", [])
+	if lv_seen is Array:
+		for k: Variant in lv_seen:
+			if not levels_seen.has(str(k)):
+				levels_seen.append(str(k))
 	level_best = {}
 	var best: Variant = d.get("level_best", {})
 	if best is Dictionary:
@@ -231,6 +243,7 @@ static func _closed_below(n: int) -> Array[String]:
 
 
 ## Migracja slownika Meta do SCHEMA_VERSION (brak pola schema = 1).
+## 8 -> 9 (23.12.2026): levels_seen = zamkniete poziomy (reszta do namalowania).
 ## 7 -> 8 (22.12.2026): level_times z level_best zamknietych poziomow (rekord na ostatniej fali).
 ## 6 -> 7 (21.12.2026): Kregi ponizej dawnego circle_unlocked = 3/3, ostatni wybor = dawny najwyzszy Krag, poziom 1.
 ## 5 -> 6 (M11): characters_unlocked [condemned] (gdy brak), character_goals {}, last_character condemned,
@@ -285,6 +298,10 @@ static func migrate(src: Dictionary) -> Dictionary:
 	if int(d.get("schema", 1)) < 8:
 		d["level_times"] = _times_from_best(d)
 		d["schema"] = 8
+	if int(d.get("schema", 1)) < 9:
+		var done: Variant = d.get("levels_closed", [])
+		d["levels_seen"] = (done as Array).duplicate() if done is Array else []
+		d["schema"] = 9
 	_apply_perk_aliases(d)
 	_refund_removed_perks(d)
 	return d

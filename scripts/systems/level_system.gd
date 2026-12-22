@@ -18,6 +18,9 @@ const WHY_LOCKED_LEVEL: StringName = &"level_locked"
 const WHY_UNKNOWN: StringName = &"unknown_level"
 const KEY_LEVEL_LOCK := "UI_LEVEL_UNLOCK_FMT"
 const KEY_CIRCLE_LOCK := "UI_CIRCLE_UNLOCK_FMT"
+## Tytul i opis zlecenia – osobne dla kazdego Kregu i poziomu.
+const NAME_KEY_FMT := "UI_LEVEL_%d_%d_NAME"
+const DESC_KEY_FMT := "UI_LEVEL_%d_%d_DESC"
 const EPS := 0.000001
 
 
@@ -227,6 +230,21 @@ static func mark_seen(circle: int) -> Dictionary:
 	return {"circle": circle}
 
 
+## level_seen: druk odblokowanego poziomu zostal namalowany (raz na poziom, trwale) -> level_seen {circle, level}.
+static func mark_level_seen(circle: int, level: int) -> Dictionary:
+	if can_mark_level(circle, level):
+		Meta.levels_seen.append(key(circle, level))
+		Save.save_meta()
+		EventBus.emit(&"level_seen", {"circle": circle, "level": level})
+	return {"circle": circle, "level": level}
+
+
+## Poziom otwarty albo zamkniety, jeszcze nieobejrzany.
+static func can_mark_level(circle: int, level: int) -> bool:
+	return exists(circle, level) and state(circle, level) != STATE_LOCKED \
+		and not Meta.levels_seen.has(key(circle, level))
+
+
 # --- odczyt dla UI i botow ----------------------------------------------------------------------------------------
 
 ## Warunek odblokowania zablokowanego poziomu {key, args} – teksty w args to klucze tlumaczen; {} = nie zablokowany.
@@ -235,7 +253,7 @@ static func unlock_why(circle: int, level: int) -> Dictionary:
 		return {}
 	if not is_circle_unlocked(circle):
 		return {"key": KEY_CIRCLE_LOCK, "args": {"circle": "UI_CIRCLE_TITLE_%d" % (circle - 1), "n": circle - 1}}
-	return {"key": KEY_LEVEL_LOCK, "args": {"level": str(level_def(level - 1).get("name_key", ""))}}
+	return {"key": KEY_LEVEL_LOCK, "args": {"level": NAME_KEY_FMT % [circle, level - 1]}}
 
 
 ## snapshot.levels: {circle, level (domyslny wybor), circles: […], resume: {circle, level} | null}.
@@ -245,12 +263,11 @@ static func to_json() -> Dictionary:
 	for c in range(1, DB.circle_count() + 1):
 		var list: Array = []
 		for lv in range(1, level_count() + 1):
-			var d := level_def(lv)
 			var best: Variant = Meta.level_best.get(key(c, lv), null)
-			list.append({"level": lv, "name_key": str(d.get("name_key", "")), "desc_key": str(d.get("desc_key", "")),
+			list.append({"level": lv, "name_key": NAME_KEY_FMT % [c, lv], "desc_key": DESC_KEY_FMT % [c, lv],
 				"state": state(c, lv), "unlock_why": unlock_why(c, lv), "sand_mult": sand_mult(lv),
 				"waves": waves(c, lv), "best": (best as Dictionary).duplicate() if best is Dictionary else null,
-				"best_time_s": best_time(c, lv)})
+				"best_time_s": best_time(c, lv), "seen": Meta.levels_seen.has(key(c, lv))})
 		circles.append({"circle": c, "name_key": "UI_CIRCLE_TITLE_%d" % c, "art_id": "circle_art_%d" % c,
 			"unlocked": is_circle_unlocked(c), "done": is_done(c), "seen": Meta.circles_seen.has(c),
 			"levels": list})
@@ -261,7 +278,8 @@ static func to_json() -> Dictionary:
 	return {"circle": int(t["circle"]), "level": int(t["level"]), "circles": circles, "resume": resume}
 
 
-## Bledy data/levels.json (DB.validate): poziomy 1..n, klucze tekstow, tempo > 0, fale kazdego Kregu, rosnace progi.
+## Bledy data/levels.json (DB.validate): poziomy 1..n, klucze tekstow zlecen (Krag × poziom),
+## tempo > 0, fale kazdego Kregu, rosnace progi.
 static func validate(keys: Dictionary) -> Array[String]:
 	var out: Array[String] = []
 	for i in level_count():
@@ -269,9 +287,10 @@ static func validate(keys: Dictionary) -> Array[String]:
 		if d.is_empty():
 			out.append("levels.json: brak poziomu %d" % (i + 1))
 			continue
-		for f: String in ["name_key", "desc_key"]:
-			if not keys.has(str(d.get(f, ""))):
-				out.append("levels.json poziom %d: klucz '%s' nie istnieje w strings.csv" % [i + 1, d.get(f, "")])
+		for n in range(1, DB.circle_count() + 1):
+			for k: String in [NAME_KEY_FMT % [n, i + 1], DESC_KEY_FMT % [n, i + 1]]:
+				if not keys.has(k):
+					out.append("LevelSystem: klucz '%s' nie istnieje w strings.csv" % k)
 		if sand_mult(i + 1) <= 0.0:
 			out.append("levels.json poziom %d: sand_mult musi byc > 0" % (i + 1))
 	if level_count() == 0:

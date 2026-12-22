@@ -1168,6 +1168,272 @@
       "note": "maszyna bonusowa: gałka wajchy – slot lever_knob, środek lever_knob_c jak v6"
     },
     {
+      "id": "shop_reset",
+      "file": "assets/ui/shop/shop_reset.png",
+      "size": [
+        40,
+        40
+      ],
+      "scale": 2,
+      "frames": 6,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_shop_reset_icon.py",
+      "note": "siódmy kamień sklepu – ikona odświeżenia (spoczynek); taśma 6 klatek = pół obrotu. ×2 NEAREST."
+    },
+    {
+      "id": "shop_reset_lit",
+      "file": "assets/ui/shop/shop_reset_lit.png",
+      "size": [
+        40,
+        40
+      ],
+      "scale": 2,
+      "frames": 6,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_shop_reset_icon.py",
+      "note": "siódmy kamień sklepu – ikona odświeżenia (najechany); taśma 6 klatek = pół obrotu. ×2 NEAREST."
+    },
+    {
+      "id": "shop_reset_off",
+      "file": "assets/ui/shop/shop_reset_off.png",
+      "size": [
+        40,
+        40
+      ],
+      "scale": 2,
+      "frames": 6,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_shop_reset_icon.py",
+      "note": "siódmy kamień sklepu – ikona odświeżenia (niedostępny); taśma 6 klatek = pół obrotu. ×2 NEAREST."
+    },
+    {
+      "id": "panel_tab_machines_ember",
+      "file": "assets/ui/side_panel/v6/tabs/tab-machines-ember.png",
+      "size": [
+        48,
+        90
+      ],
+      "scale": 2,
+      "frames": 4,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_panel_tab_active.py",
+      "note": "aktywna zakładka, wariant 1: wciśnięta wnęka i żar od parapetu"
+    },
+    {
+      "id": "panel_tab_machines_eye",
+      "file": "assets/ui/side_panel/v6/tabs/tab-machines-eye.png",
+      "size": [
+        48,
+        90
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_panel_tab_active.py",
+      "note": "aktywna zakładka, wariant 2: zapalone oko i linia pod ikoną"
+    },
+    {
+      "id": "panel_tab_machines_slab",
+      "file": "assets/ui/side_panel/v6/tabs/tab-machines-slab.png",
+      "size": [
+        48,
+        90
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_panel_tab_active.py",
+      "note": "aktywna zakładka, wariant 3: wysunięty jaśniejszy kamień"
+    },
+    {
+      "id": "panel_tab_machines_recess",
+      "file": "assets/ui/side_panel/v6/tabs/tab-machines-recess.png",
+      "size": [
+        48,
+        90
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_panel_tab_active.py",
+      "note": "wnęka nieaktywnej zakładki, gdy inna jest otwarta"
+    },
+    {
+      "id": "panel_tab_machines_dim",
+      "file": "assets/ui/side_panel/v6/tabs/tab-machines-dim.png",
+      "size": [
+        32,
+        36
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_panel_tab_active.py",
+      "note": "ikona przygaszona (inna zakładka otwarta)"
+    },
+    {
+      "id": "panel_tab_shop_ember",
+      "file": "assets/ui/side_panel/v6/tabs/tab-shop-ember.png",
+      "size": [
+        48,
+        90
+      ],
+      "scale": 2,
+      "frames": 4,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_panel_tab_active.py",
+      "note": "aktywna zakładka, wariant 1: wciśnięta wnęka i żar od parapetu"
+    },
+    {
+      "id": "panel_tab_shop_eye",
+      "file": "assets/ui/side_panel/v6/tabs/tab-shop-eye.png",
+      "size": [
+        48,
+        90
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_panel_tab_active.py",
+      "note": "aktywna zakładka, wariant 2: zapalone oko i linia pod ikoną"
+    },
+    {
+      "id": "panel_tab_shop_slab",
+      "file": "assets/ui/side_panel/v6/tabs/tab-shop-slab.png",
+      "size": [
+        48,
+        90
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_panel_tab_active.py",
+      "note": "aktywna zakładka, wariant 3: wysunięty jaśniejszy kamień"
+    },
+    {
+      "id": "panel_tab_shop_recess",
+      "file": "assets/ui/side_panel/v6/tabs/tab-shop-recess.png",
+      "size": [
+        48,
+        90
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_panel_tab_active.py",
+      "note": "wnęka nieaktywnej zakładki, gdy inna jest otwarta"
+    },
+    {
+      "id": "panel_tab_shop_dim",
+      "file": "assets/ui/side_panel/v6/tabs/tab-shop-dim.png",
+      "size": [
+        32,
+        36
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_panel_tab_active.py",
+      "note": "ikona przygaszona (inna zakładka otwarta)"
+    },
+    {
+      "id": "panel_tab_alembic_ember",
+      "file": "assets/ui/side_panel/v6/tabs/tab-alembic-ember.png",
+      "size": [
+        48,
+        90
+      ],
+      "scale": 2,
+      "frames": 4,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_panel_tab_active.py",
+      "note": "aktywna zakładka, wariant 1: wciśnięta wnęka i żar od parapetu"
+    },
+    {
+      "id": "panel_tab_alembic_eye",
+      "file": "assets/ui/side_panel/v6/tabs/tab-alembic-eye.png",
+      "size": [
+        48,
+        90
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_panel_tab_active.py",
+      "note": "aktywna zakładka, wariant 2: zapalone oko i linia pod ikoną"
+    },
+    {
+      "id": "panel_tab_alembic_slab",
+      "file": "assets/ui/side_panel/v6/tabs/tab-alembic-slab.png",
+      "size": [
+        48,
+        90
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_panel_tab_active.py",
+      "note": "aktywna zakładka, wariant 3: wysunięty jaśniejszy kamień"
+    },
+    {
+      "id": "panel_tab_alembic_recess",
+      "file": "assets/ui/side_panel/v6/tabs/tab-alembic-recess.png",
+      "size": [
+        48,
+        90
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_panel_tab_active.py",
+      "note": "wnęka nieaktywnej zakładki, gdy inna jest otwarta"
+    },
+    {
+      "id": "panel_tab_alembic_dim",
+      "file": "assets/ui/side_panel/v6/tabs/tab-alembic-dim.png",
+      "size": [
+        32,
+        36
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_panel_tab_active.py",
+      "note": "ikona przygaszona (inna zakładka otwarta)"
+    },
+    {
+      "id": "panel_tab_alembic_ready_dim",
+      "file": "assets/ui/side_panel/v6/tabs/tab-alembic-ready-dim.png",
+      "size": [
+        32,
+        36
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_panel_tab_active.py",
+      "note": "ikona przygaszona, komora gotowa"
+    },
+    {
       "id": "panel_tab_machines",
       "file": "assets/ui/side_panel/v6/tabs/tab-machines.png",
       "size": [
@@ -18946,18 +19212,34 @@
       "filter": "linear"
     },
     {
-      "id": "char_stone_halo",
-      "file": "assets/ui/char_select/stone_halo.png",
+      "id": "char_stone_glow_rim",
+      "file": "assets/ui/char_select/stone_glow_rim.png",
       "size": [
-        196,
-        224
+        220,
+        248
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Aureola ZA wybranym kamieniem postaci (CharStoneRow); kamień + 44 px z każdej strony, przepis jak shop_slot_halo.",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Ciasna jasna obwódka światła wokół kamienia postaci (CharStoneRow); biała maska krycia, kolor postaci nakłada kod; kamień + 56 px.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "char_stone_glow_soft",
+      "file": "assets/ui/char_select/stone_glow_soft.png",
+      "size": [
+        220,
+        248
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Szeroka miękka poświata wokół kamienia postaci (CharStoneRow); biała maska krycia, kolor postaci nakłada kod; kamień + 56 px.",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -19760,22 +20042,6 @@
       "filter": "linear"
     },
     {
-      "file": "assets/sprites/v3/years/demon/demon_veiled_bust_p3.webp",
-      "size": [
-        888,
-        960
-      ],
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear",
-      "frames": 1,
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-counter-centre.png",
-      "note": "Zawoalowany faza 3, popiersie na wprost – Scena Demona i koniec gry (444×480); usta: taśma demon_counter_angry_talk",
-      "id": "demon_veiled_bust_p3",
-      "category": "Postacie"
-    },
-    {
       "file": "assets/sprites/v3/years/demon/demon_veiled_mini_angry_p2.png",
       "size": [
         192,
@@ -20078,38 +20344,6 @@
       "status": "placeholder",
       "source": "v3: obrót klepsydry (assets/Transitions/hourglass.mp4, 1200 → 700 ms; klepsydra assets/Sprites/hourglass.png): ciemność, klepsydra rośnie i obraca się o 180°, otwór w środku odsłania ekran; generator art/anim_v3/src/_gen_transitions.py",
       "note": "nakładka pełnoekranowa 640×360 × 3 = 1920×1080; hit_frame = ekran zakryty (podmiana ekranu); 700 ms przy 20 fps"
-    },
-    {
-      "id": "demon_veiled_bust_p1",
-      "file": "assets/sprites/v3/years/demon/demon_veiled_bust_p1.png",
-      "size": [
-        888,
-        960
-      ],
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-counter-centre.png",
-      "note": "Zawoalowany faza 1 (Niepokój 0–1), popiersie – Wybór Kajdan (demon wg run.demon_phase)"
-    },
-    {
-      "id": "demon_veiled_bust_p2",
-      "file": "assets/sprites/v3/years/demon/demon_veiled_bust_p2.png",
-      "size": [
-        888,
-        960
-      ],
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-counter-centre.png",
-      "note": "Zawoalowany faza 2 (Niepokój 2–3), popiersie – Wybór Kajdan"
     },
     {
       "id": "demon_veiled_full_p3",
@@ -53500,14 +53734,14 @@
       "id": "alembic_room_bg",
       "file": "assets/sprites/v3/alembic_room/alembic-room-bg.png",
       "size": [
-        1401,
+        1919,
         1080
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zaplecze",
       "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026)",
+      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
       "note": "tło ekranu Alembiku (v2): obraz autora z JEDNĄ kolbą bez zmian, trzy przegrody lady puste i otwarte (środek bez zieleni, boki – otwór z materiału środka); stany przegród osobno (alembic_slot_*); pole zakładki 1920−519 × 1080; geometria w alembic-room.json",
       "display_scale": 1.0,
       "filter": "linear"
@@ -53612,192 +53846,192 @@
       "id": "alembic_slot_work_c",
       "file": "assets/sprites/v3/alembic_room/alembic-slot-work-c.png",
       "size": [
-        306,
-        254
+        316,
+        246
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zaplecze",
       "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
       "note": "przegroda środkowa – DZIAŁA (zielone palenisko z poświatą na ramie, dokładnie jak w źródle); na tle (przegroda pusta) daje obraz autora; pozycja work_pos w alembic-room.json",
-      "display_scale": 1.1321,
+      "display_scale": 1.1477,
       "filter": "linear"
     },
     {
       "id": "alembic_slot_work_side",
       "file": "assets/sprites/v3/alembic_room/alembic-slot-work-side.png",
       "size": [
-        213,
-        191
+        214,
+        186
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zaplecze",
       "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
       "note": "przegroda boczna – DZIAŁA (wnętrze środkowej przegrody przeskalowane do bocznego otworu; lewa i prawa); pozycja slots[].pos w alembic-room.json",
-      "display_scale": 1.1321,
+      "display_scale": 1.1477,
       "filter": "linear"
     },
     {
       "id": "alembic_slot_door_l",
       "file": "assets/sprites/v3/alembic_room/alembic-slot-door-l.png",
       "size": [
-        213,
-        191
+        214,
+        186
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zaplecze",
       "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
       "note": "przegroda lewa – ZAMKNIĘTA: drzwiczki z łańcuchem i kołatką (piksele autora); pudełko slots[].pos",
-      "display_scale": 1.1321,
+      "display_scale": 1.1477,
       "filter": "linear"
     },
     {
       "id": "alembic_slot_door_plain_l",
       "file": "assets/sprites/v3/alembic_room/alembic-slot-door-plain-l.png",
       "size": [
-        213,
-        191
+        214,
+        186
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zaplecze",
       "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
       "note": "animacja odblokowania (lewa): drzwiczki bez łańcucha i kołatki (zamalowane) – zjeżdżają w dół",
-      "display_scale": 1.1321,
+      "display_scale": 1.1477,
       "filter": "linear"
     },
     {
       "id": "alembic_slot_chain_a_l",
       "file": "assets/sprites/v3/alembic_room/alembic-slot-chain-a-l.png",
       "size": [
-        213,
-        191
+        214,
+        186
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zaplecze",
       "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
       "note": "animacja odblokowania (lewa): lewa połowa łańcucha (pudełko drzwiczek, zaczep chain_anchor_a)",
-      "display_scale": 1.1321,
+      "display_scale": 1.1477,
       "filter": "linear"
     },
     {
       "id": "alembic_slot_chain_b_l",
       "file": "assets/sprites/v3/alembic_room/alembic-slot-chain-b-l.png",
       "size": [
-        213,
-        191
+        214,
+        186
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zaplecze",
       "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
       "note": "animacja odblokowania (lewa): prawa połowa łańcucha (pudełko drzwiczek, zaczep chain_anchor_b)",
-      "display_scale": 1.1321,
+      "display_scale": 1.1477,
       "filter": "linear"
     },
     {
       "id": "alembic_slot_ring_l",
       "file": "assets/sprites/v3/alembic_room/alembic-slot-ring-l.png",
       "size": [
-        213,
-        191
+        214,
+        186
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zaplecze",
       "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
       "note": "animacja odblokowania (lewa): kołatka z uchwytem (pudełko drzwiczek, ring_center)",
-      "display_scale": 1.1321,
+      "display_scale": 1.1477,
       "filter": "linear"
     },
     {
       "id": "alembic_slot_door_r",
       "file": "assets/sprites/v3/alembic_room/alembic-slot-door-r.png",
       "size": [
-        209,
-        191
+        214,
+        186
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zaplecze",
       "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
       "note": "przegroda prawa – ZAMKNIĘTA: drzwiczki z łańcuchem i kołatką (piksele autora); pudełko slots[].pos",
-      "display_scale": 1.1321,
+      "display_scale": 1.1477,
       "filter": "linear"
     },
     {
       "id": "alembic_slot_door_plain_r",
       "file": "assets/sprites/v3/alembic_room/alembic-slot-door-plain-r.png",
       "size": [
-        209,
-        191
+        214,
+        186
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zaplecze",
       "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
       "note": "animacja odblokowania (prawa): drzwiczki bez łańcucha i kołatki (zamalowane) – zjeżdżają w dół",
-      "display_scale": 1.1321,
+      "display_scale": 1.1477,
       "filter": "linear"
     },
     {
       "id": "alembic_slot_chain_a_r",
       "file": "assets/sprites/v3/alembic_room/alembic-slot-chain-a-r.png",
       "size": [
-        209,
-        191
+        214,
+        186
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zaplecze",
       "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
       "note": "animacja odblokowania (prawa): lewa połowa łańcucha (pudełko drzwiczek, zaczep chain_anchor_a)",
-      "display_scale": 1.1321,
+      "display_scale": 1.1477,
       "filter": "linear"
     },
     {
       "id": "alembic_slot_chain_b_r",
       "file": "assets/sprites/v3/alembic_room/alembic-slot-chain-b-r.png",
       "size": [
-        209,
-        191
+        214,
+        186
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zaplecze",
       "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
       "note": "animacja odblokowania (prawa): prawa połowa łańcucha (pudełko drzwiczek, zaczep chain_anchor_b)",
-      "display_scale": 1.1321,
+      "display_scale": 1.1477,
       "filter": "linear"
     },
     {
       "id": "alembic_slot_ring_r",
       "file": "assets/sprites/v3/alembic_room/alembic-slot-ring-r.png",
       "size": [
-        209,
-        191
+        214,
+        186
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zaplecze",
       "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
       "note": "animacja odblokowania (prawa): kołatka z uchwytem (pudełko drzwiczek, ring_center)",
-      "display_scale": 1.1321,
+      "display_scale": 1.1477,
       "filter": "linear"
     },
     {
@@ -55270,6 +55504,38 @@
       "note": "Szeroki niski papirus opisu towaru u dołu sklepu (20.12.2026). NinePatch ×2: marginesy patch 22 (lewy/prawy) i 16 (góra/dół)."
     },
     {
+      "id": "shop_note_wide",
+      "file": "assets/ui/shop/shop_note_wide.png",
+      "size": [
+        620,
+        198
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_shop_note.py (proceduralnie, papier druków UNDEVIL INC., 23.12.2026 – ROBOCZE)",
+      "note": "druczek opisu towaru w sklepie pod kamieniem: pasek, nazwa, 3 linijki (ShopItemNote)",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "shop_note_tall",
+      "file": "assets/ui/shop/shop_note_tall.png",
+      "size": [
+        430,
+        254
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_shop_note.py (proceduralnie, papier druków UNDEVIL INC., 23.12.2026 – ROBOCZE)",
+      "note": "druczek opisu towaru w stałym miejscu na ścianie sklepu: pasek, nazwa, 5 linijek (ShopItemNote)",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
       "id": "shop_parchment",
       "file": "assets/ui/shop/shop_parchment.png",
       "size": [
@@ -55524,6 +55790,20 @@
       "note": "Kłódka zamkniętego Kręgu (teczka) i zablokowanego poziomu (druk) na ekranie wyboru poziomu; pixel art 28 px ×3, tokeny palety, obrys ink."
     },
     {
+      "id": "level_glyph_open",
+      "file": "assets/ui/level_select/glyph_level_open.png",
+      "size": [
+        84,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_glyphs.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "Ta sama kłódka otwarta (pałąk wyżej o 12 px) – odblokowanie druku zlecenia; pixel art ×3, tokeny palety, obrys ink."
+    },
+    {
       "id": "level_folder",
       "file": "assets/ui/level_select/level_folder.png",
       "size": [
@@ -55576,14 +55856,62 @@
       "file": "assets/ui/level_select/level_order_sheet.png",
       "size": [
         540,
-        790
+        812
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_level_orders.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Druk zlecenia poziomu (wybór poziomu, krok 2): papier i bordowy pasek jak form_choice / form_report, bez tekstów i bez cienia.",
+      "source": "art/v3/gen_level_orders.py (proceduralnie, 23.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Druk zlecenia poziomu (wybór poziomu, krok 2): papier, bordowy pasek i przerywane pole pieczątki jak form_choice / form_report, bez tekstów i bez cienia.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "level_photo_edge_1",
+      "file": "assets/ui/level_select/level_photo_edge_1.png",
+      "size": [
+        506,
+        420
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_orders.py (proceduralnie, 23.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Obszarpany brzeg zdjęcia na druku zlecenia poziomu 1: papier druku poza linią rozdarcia, jasne włókna na brzegu, środek pusty; margines 8 px wokół zdjęcia.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "level_photo_edge_2",
+      "file": "assets/ui/level_select/level_photo_edge_2.png",
+      "size": [
+        506,
+        420
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_orders.py (proceduralnie, 23.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Obszarpany brzeg zdjęcia na druku zlecenia poziomu 2: papier druku poza linią rozdarcia, jasne włókna na brzegu, środek pusty; margines 8 px wokół zdjęcia.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "level_photo_edge_3",
+      "file": "assets/ui/level_select/level_photo_edge_3.png",
+      "size": [
+        506,
+        420
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_orders.py (proceduralnie, 23.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Obszarpany brzeg zdjęcia na druku zlecenia poziomu 3: papier druku poza linią rozdarcia, jasne włókna na brzegu, środek pusty; margines 8 px wokół zdjęcia.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -55591,8 +55919,8 @@
       "id": "summary_bg_win",
       "file": "assets/sprites/v3/summary/summary-bg-win.png",
       "size": [
-        960,
-        540
+        1920,
+        1080
       ],
       "scale": 1,
       "frames": 1,
@@ -55600,15 +55928,15 @@
       "status": "placeholder",
       "source": "TYMCZASOWO: char_screen_clockmaker odbity i rozmyty (art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE))",
       "note": "Tło podsumowania po wygranej; DO PODMIANY: ilustracja dyrektora działu (zadowolony), postać w lewej połowie kadru.",
-      "display_scale": 2.0,
+      "display_scale": 1.0,
       "filter": "linear"
     },
     {
       "id": "summary_bg_fail",
       "file": "assets/sprites/v3/summary/summary-bg-fail.png",
       "size": [
-        960,
-        540
+        1920,
+        1080
       ],
       "scale": 1,
       "frames": 1,
@@ -55616,7 +55944,7 @@
       "status": "placeholder",
       "source": "TYMCZASOWO: char_screen_butcher odbity i rozmyty (art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE))",
       "note": "Tło podsumowania po przegranej; DO PODMIANY: ilustracja dyrektora działu (niezadowolony), postać w lewej połowie kadru.",
-      "display_scale": 2.0,
+      "display_scale": 1.0,
       "filter": "linear"
     },
     {
@@ -55986,15 +56314,15 @@
       "id": "staff_file_folder",
       "file": "assets/sprites/v3/scar_tree/file-folder.png",
       "size": [
-        1384,
-        960
+        1377,
+        898
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: skórzana teczka pod kartkami.",
+      "note": "Akta pracownika: okładka w barwie sztandaru, z brzegiem, pod kartkami.",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -56003,14 +56331,14 @@
       "file": "assets/sprites/v3/scar_tree/file-sheet.png",
       "size": [
         1298,
-        892
+        836
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: kartka działu (pasek firmy, 6 linijek, dziurki segregatora); teksty rysuje gra.",
+      "note": "Akta pracownika: kartka działu (pasek firmy, 6 linijek); teksty rysuje gra.",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -56018,8 +56346,8 @@
       "id": "staff_file_account",
       "file": "assets/sprites/v3/scar_tree/file-account.png",
       "size": [
-        400,
-        262
+        406,
+        150
       ],
       "scale": 1,
       "frames": 1,
@@ -56047,51 +56375,55 @@
       "filter": "linear"
     },
     {
-      "id": "staff_file_ring",
-      "file": "assets/sprites/v3/scar_tree/file-ring.png",
+      "id": "staff_file_eyelet",
+      "file": "assets/sprites/v3/scar_tree/file-eyelet.png",
       "size": [
-        48,
-        30
+        26,
+        26
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: kółko segregatora.",
+      "note": "Akta pracownika: oczko segregatora.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "staff_file_tabs",
+      "file": "assets/sprites/v3/scar_tree/file-tabs.png",
+      "size": [
+        1152,
+        288
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Akta pracownika: atlas zakładek, 8 kształtów w kolumnach × zwykła, najechana, otwarta.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "staff_file_corner",
+      "file": "assets/sprites/v3/scar_tree/file-corner.png",
+      "size": [
+        80,
+        88
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Akta pracownika: zagięty róg kartki – w dziale coś jest utajnione.",
       "display_scale": 1.0,
       "filter": "linear"
     },
     {
       "id": "icon_shares",
-      "file": "assets/ui/staff_file/shares_candles.png",
-      "size": [
-        66,
-        66
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Ikona waluty Udziały – świece giełdowe (wybrany wariant; pozostałe: icon_shares_paper, icon_shares_arrow). Pixel art ×2, tokeny."
-    },
-    {
-      "id": "icon_shares_paper",
-      "file": "assets/ui/staff_file/shares_paper.png",
-      "size": [
-        66,
-        66
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Ikona waluty Udziały – wariant do wyboru: świadectwo z pieczęcią. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "icon_shares_arrow",
       "file": "assets/ui/staff_file/shares_arrow.png",
       "size": [
         66,
@@ -56102,7 +56434,91 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Ikona waluty Udziały – wariant do wyboru: plik akcji ze strzałką. Pixel art ×2, tokeny."
+      "note": "Ikona waluty Udziały – plik akcji ze strzałką (wybór autora 23.12.2026; docelową zrobi autor). Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_back_circle",
+      "file": "assets/ui/back/back_circle.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk „wróć” (BackButton): kółko. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_back_circle_hover",
+      "file": "assets/ui/back/back_circle_hover.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk „wróć” (BackButton): kółko. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_back_circle_press",
+      "file": "assets/ui/back/back_circle_press.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk „wróć” (BackButton): kółko. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_back_square",
+      "file": "assets/ui/back/back_square.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk „wróć” (BackButton): zaokrąglony kwadrat. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_back_square_hover",
+      "file": "assets/ui/back/back_square_hover.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk „wróć” (BackButton): zaokrąglony kwadrat. Pixel art ×2, tokeny."
+    },
+    {
+      "id": "ui_back_square_press",
+      "file": "assets/ui/back/back_square_press.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Mały przycisk „wróć” (BackButton): zaokrąglony kwadrat. Pixel art ×2, tokeny."
     },
     {
       "id": "staff_tab_hourglass",
@@ -56453,6 +56869,38 @@
       "status": "placeholder",
       "source": "art/v3/gen_work_form.py (proceduralnie z makiety, 21.12.2026 – ROBOCZE)",
       "note": "zdjęcie przypięte do druku losu Ocalonego: nieznana opcja",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "form_decree_foot",
+      "file": "assets/ui/form/form_decree_foot.png",
+      "size": [
+        430,
+        160
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_decree_forms.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "stopka druku rozporządzenia (węższe pole pieczątki)",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "form_photo_decree_frame",
+      "file": "assets/ui/form/form_photo_decree_frame.png",
+      "size": [
+        346,
+        290
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_decree_forms.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "odbitka z pustym oknem na ikonę rozporządzenia",
       "display_scale": 1.0,
       "filter": "linear"
     },

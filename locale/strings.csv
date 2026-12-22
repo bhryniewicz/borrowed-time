@@ -11,10 +11,6 @@ ACTION_DISMISS_SPEECH,DISMISS,ZAMKNIJ
 TUT_FIRST_ALARM,Słyszysz? Zostało mniej niż {s} s piasku. Kup czas albo giń.,Słyszysz? Zostało mniej niż {s} s piasku. Kup czas albo giń.
 TUT_FIRST_DEATH,Piasek się skończył. Zawsze się kończy.,Piasek się skończył. Zawsze się kończy.
 HUD_SAND_LEFT,SAND LEFT,ZOSTAŁO PIASKU
-HUD_SAND_PAUSED,SAND · PAUSED,PIASEK · STOI
-HUD_RATE_LIFE,{rate} S / S · JOB {life},{rate} S / S · ZLECENIE {life}
-HUD_KILLS,KILLS,ZABÓJSTWA
-HUD_KILLS_CAP,+{given} / {cap},+{given} / {cap}
 HUD_KILLS_TIP,"Kills add sand, at most {cap} per minute.","Zabójstwa dodają piasek, najwyżej {cap} na minutę."
 HUD_BLOOD,BLOOD,KREW
 HUD_SOULS,SOULS,DUSZE
@@ -395,7 +391,6 @@ UI_SAND_NOW,SAND NOW,PIASEK TERAZ
 UI_NAV_PAWNSHOP,PAWNSHOP,LOMBARD
 UI_PAWNSHOP_SUB,SAND NOW · A PENALTY UNTIL DEATH,PIASEK TERAZ · KARA DO ŚMIERCI
 UI_PAWNSHOP_HINT,EACH PIECE ONCE PER JOB,KAŻDA SZTUKA RAZ NA ZLECENIE
-UI_PAWNSHOP_SAY,"Every piece has a price. I pay in time.","Każdy kawałek ma swoją cenę. Płacę czasem."
 UI_PAWNSHOP_WHO,THE BLOCK,PIENIEK
 UI_PAWNSHOP_CAP,"Cut once, paid at once. The cleaver stays, the bill stays until you die.","Jedno cięcie, zapłata od ręki. Tasak zostaje, rachunek zostaje do śmierci."
 UI_PAWNSHOP_LEFT_FMT,{n} / {max} LEFT,ZOSTAŁO {n} / {max}
@@ -621,8 +616,6 @@ UI_THE_CHUTE,THE CHUTE,ZSYP
 UI_CROWD_LEVEL_FMT,CROWD {n} / {max},TŁUM {n} / {max}
 UI_WAVE_EVERY_FMT,{n} EVERY {t},{n} CO {t}
 UI_MAX,MAX,MAKS.
-UI_DEMON_SAY_HOOKS,"Hang what they left behind, or burn it for time.","Powieś, co po nich zostało, albo spal to za czas."
-UI_DEMON_SAY_ALEMBIC,"Pour a man in, pour a stone out. Do not ask how.","Wlej człowieka, wylej kamień. Nie pytaj jak."
 UI_MARKED_STREAM_FMT,+{n} IN {t} ({i}/{max}),+{n} ZA {t} ({i}/{max})
 UI_VICTIM_PTS_FMT,SPECIAL DAMNED: {pts} PTS IN THE TRIAL,SZCZEGÓLNY: {pts} PKT W PRÓBIE
 UI_ENV_TEAR,TEAR IT OPEN,ROZERWIJ
@@ -911,19 +904,6 @@ UI_UNREST_TENSE,TENSE,NAPIĘCIE
 UI_UNREST_ANGRY,ANGRY,ZŁOŚĆ
 UI_UNREST_WRATHFUL,WRATHFUL,GNIEW
 UI_UNREST_FURIOUS,FURIOUS,FURIA
-UI_SHACKLE_TAG_KILL,KILL,ZABIJANIE
-UI_SHACKLE_TAG_SPARE,SPARE,OSZCZĘDZANIE
-UI_SHACKLE_TAG_GAMBLE,GAMBLE,HAZARD
-UI_SHACKLE_TAG_AUTOMATION,AUTOMATION,AUTOMATYZACJA
-UI_SHACKLE_TAG_TIME,TIME,CZAS
-UI_SHACKLE_TAG_ECONOMY,ECONOMY,EKONOMIA
-UI_SHACKLE_TAG_DEFAULT,ANY STYLE,KAŻDY STYL
-UI_SHACKLE_PICK_TITLE_FMT,THE DEMON IS {stage} · WAVE {n},DEMON: {stage} · FALA {n}
-UI_SHACKLE_PICK_SUB_FMT,PICK ONE SHACKLE · {i} OF {count} · UNTIL DEATH,WYBIERZ KAJDANY · {i} Z {count} · DO ŚMIERCI
-UI_TAKE_THIS_ONE,TAKE THIS ONE,BIORĘ TE
-UI_SHACKLE_YOUR_STYLE,YOUR STYLE,TWÓJ STYL
-UI_SHACKLE_ANY_STYLE,ANY STYLE,DOWOLNY STYL
-UI_SHACKLES_WORN_FMT,SHACKLES {n},KAJDANY {n}
 UI_NEW_CIRCLE_UNLOCKED,NEW CIRCLE UNLOCKED,NOWY KRĄG ODBLOKOWANY
 UI_CIRCLE_FMT,CIRCLE {n},KRĄG {n}
 UI_END_CREDITS,CREDITS,NAPISY
@@ -1529,7 +1509,6 @@ UI_J4_HAND_SUB_FMT,{n} / {m} · PICK ONE TO PLAY · TIME KEEPS RUNNING,{n} / {m}
 UI_J4_HAND_PLAY,PLAY,ZAGRAJ
 UI_J4_HAND_NONE,NO CARDS · ENVELOPES FILL YOUR HAND,BRAK KART · RĘKĘ NAPEŁNIAJĄ KOPERTY
 UI_J4_HAND_CLOSE,CLOSE THE HAND,ZAMKNIJ RĘKĘ
-HUD_J4_SPEECH_HINT,CLICK HIM · COUNTER,KLIKNIJ GO · LADA
 UI_J4_BACKROOM,BACKROOM,ZAPLECZE
 UI_J4_BACKROOM_FMT,BACKROOM {n},ZAPLECZE {n}
 HUD_J4_PAUSED,PAUSED,PAUZA
@@ -1571,15 +1550,6 @@ UI_PACT_N_FMT,PACT {n} / {max},PAKT {n} / {max}
 UI_PACTS_CARVED,PACTS CARVED,WYRYTE PAKTY
 UI_SOURCES_FMT,{n} SOURCES,ŹRÓDŁA: {n}
 UI_DEMON_COUNTER,THE DEMON · COUNTER,DEMON · LADA
-UI_SPEECH_TYPING,TYPING,PISZE
-UI_SHACKLE_PICK_HEAD,CHOOSE YOUR SHACKLES,WYBIERZ KAJDANY
-UI_SHACKLE_PICK_FLAVOR,The demon tightens the chain. Wear it until the circle ends.,Demon zaciska łańcuch. Noś go do końca Kręgu.
-UI_UNREST_LINE_1,He looks up.,Podnosi wzrok.
-UI_UNREST_LINE_2,He leans in.,Pochyla się.
-UI_UNREST_LINE_3,He bares the maw.,Obnaża paszczę.
-UI_UNREST_LINE_4,He stops waiting.,Przestaje czekać.
-UI_UNREST_LINE_5,He grips the glass.,Ściska szkło.
-UI_UNREST_LINE_6,He is already here.,Już tu jest.
 UI_BUILD_CRUMB_FMT,CELLAR › BUILD A MACHINE › {fam},PIWNICA › ZBUDUJ MASZYNĘ › {fam}
 UI_BUILD_SUB,MACHINES ARE BUILT HERE,TU POWSTAJĄ MASZYNY
 UI_BUILD_SLOTS_FMT,{used}/{total} SLOTS,{used}/{total} GNIAZD
@@ -1733,9 +1703,6 @@ ACTION_TROUGH_DEEPEN,DEEPEN,POGŁĘB
 ACTION_PULL_LEVER,Pull the lever,Pociągnij wajchę
 HUD_LEVER_TIP,Pull the lever,Pociągnij wajchę
 HUD_REEL_SURVIVOR_SOULS_FMT,NO ROOM FOR THE SURVIVOR · +{n} SOULS,BRAK MIEJSCA DLA OCALONEGO · +{n} DUSZ
-HUD_REEL_TABLE_TITLE,3 IN A LINE,3 W LINII
-HUD_REEL_TABLE_WILD,Replaces every symbol except the skull.,Zastępuje każdy symbol oprócz czaszki.
-HUD_REEL_TABLE_BONUS,Three skulls start the bonus game.,Trzy czaszki uruchamiają grę bonusową.
 WHY_REELS_DISABLED,SLOT MACHINE OFF,AUTOMAT WYŁĄCZONY
 WHY_REELS_SURVIVOR_PENDING,CHOOSE THE SURVIVOR'S FATE,WYBIERZ LOS OCALONEGO
 WHY_REELS_BONUS_FIRST,BONUS FIRST,NAJPIERW BONUS
@@ -1768,6 +1735,8 @@ HUD_REEL_BONUS_BANNER_PULL,PULL THE LEVER,CIĄGNIJ WAJCHĘ
 UI_SHOP_TITLE,THE DEMON'S SHOP,SKLEP DEMONA
 UI_SHOP_SIGN,OPEN UNTIL YOU DIE,CZYNNE DO ŚMIERCI
 UI_SHOP_EMPTY,THE SHELF IS EMPTY,PÓŁKA JEST PUSTA
+UI_SHOP_ITEM_NO_FMT,ITEM NO. 21-{n},PRZEDMIOT NR 21-{n}
+UI_SHOP_RESET_DESC,Swaps the goods on the shelf and refills the stock. Costs more every time.,Wymienia towary na półce i uzupełnia zapas. Za każdym razem drożej.
 UI_SHOP_UNKNOWN_DESC,Nobody knows yet what this one does.,"Nikt jeszcze nie wie, co to robi."
 UI_SHOP_BUILT_FMT,BUILT ×{n},ZBUDOWANE ×{n}
 UI_PANEL_TAB_MACHINES,MACHINES,MASZYNY
@@ -1906,12 +1875,60 @@ UI_CS_CLOCKMAKER_BANE_SUB,{blood} Blood every {every},{blood} Krwi co {every}
 SCREEN_TITLE_SHOP,SHOP,SKLEP
 SCREEN_TITLE_ALEMBIC,ALEMBIC,ALEMBIK
 SCREEN_TITLE_MACHINES,MACHINES,MASZYNY
-UI_LEVEL_1_NAME,INSPECTION,INSPEKCJA
-UI_LEVEL_2_NAME,EVICTION,EKSMISJA
-UI_LEVEL_3_NAME,LIQUIDATION,LIKWIDACJA
-UI_LEVEL_1_DESC,A routine visit. The demon is still polite.,Rutynowa wizyta. Demon jest jeszcze uprzejmy.
-UI_LEVEL_2_DESC,He knows why we came. He will not leave quietly.,"Wie, po co przyszliśmy. Nie wyjdzie po cichu."
-UI_LEVEL_3_DESC,Nothing of him stays in this Circle. Not even the walls.,Nic z niego nie zostanie w tym Kręgu. Nawet ściany.
+UI_LEVEL_1_1_NAME,INSPECTION,INSPEKCJA
+UI_LEVEL_1_1_DESC,A routine visit. The demon is still polite.,Rutynowa wizyta. Demon jest jeszcze uprzejmy.
+UI_LEVEL_1_2_NAME,EVICTION,EKSMISJA
+UI_LEVEL_1_2_DESC,He knows why we came. He will not leave quietly.,"Wie, po co przyszliśmy. Nie wyjdzie po cichu."
+UI_LEVEL_1_3_NAME,LIQUIDATION,LIKWIDACJA
+UI_LEVEL_1_3_DESC,Nothing of him stays in this Circle. Not even the walls.,Nic z niego nie zostanie w tym Kręgu. Nawet ściany.
+UI_LEVEL_2_1_NAME,VETTING,LUSTRACJA
+UI_LEVEL_2_1_DESC,We check his files and his bedrooms. The demon asks us to knock.,"Sprawdzamy akta i sypialnie. Demon prosi, żeby pukać."
+UI_LEVEL_2_2_NAME,ISOLATION,IZOLACJA
+UI_LEVEL_2_2_DESC,We shut every window. The wind and its demon stay inside.,Zamykamy wszystkie okna. Wiatr i jego demon zostają w środku.
+UI_LEVEL_2_3_NAME,DIVORCE,ROZWÓD
+UI_LEVEL_2_3_DESC,The demon and his Circle split up. He keeps none of the Damned.,Demon i jego Krąg rozstają się. Potępionych nie dostaje.
+UI_LEVEL_3_1_NAME,TASTING,DEGUSTACJA
+UI_LEVEL_3_1_DESC,We note what gets eaten here. And who. Do not sit at the table.,"Spisujemy, co tu się je. I kogo. Do stołu nie siadać."
+UI_LEVEL_3_2_NAME,FUMIGATION,DERATYZACJA
+UI_LEVEL_3_2_DESC,Something big has nested in the pantry. It is the landlord.,Coś dużego zalęgło się w spiżarni. To gospodarz.
+UI_LEVEL_3_3_NAME,STARVATION,GŁODÓWKA
+UI_LEVEL_3_3_DESC,The kitchen closes for good. The demon will finally lose weight.,Kuchnia zamknięta na zawsze. Demon wreszcie schudnie.
+UI_LEVEL_4_1_NAME,AUDIT,AUDYT
+UI_LEVEL_4_1_DESC,The books do not add up. Some of the entries are still screaming.,Księgi się nie zgadzają. Niektóre pozycje jeszcze krzyczą.
+UI_LEVEL_4_2_NAME,COLLECTION,WINDYKACJA
+UI_LEVEL_4_2_DESC,The demon owes us a Circle. We have come to collect it.,Demon zalega z całym Kręgiem. Przyszliśmy go odebrać.
+UI_LEVEL_4_3_NAME,BANKRUPTCY,BANKRUCTWO
+UI_LEVEL_4_3_DESC,Every coin is seized. The demon leaves with his empty sack.,Konfiskujemy każdą monetę. Demon wychodzi z pustym workiem.
+UI_LEVEL_5_1_NAME,MEDIATION,MEDIACJA
+UI_LEVEL_5_1_DESC,We try talking first. Company rules. Wear a helmet.,Najpierw próbujemy rozmawiać. Tak każe regulamin. Załóż kask.
+UI_LEVEL_5_2_NAME,INTERVENTION,INTERWENCJA
+UI_LEVEL_5_2_DESC,Talks have failed. The mediator is somewhere in the red water.,Rozmowy zerwane. Mediator jest gdzieś w czerwonej wodzie.
+UI_LEVEL_5_3_NAME,DRAINAGE,DRENAŻ
+UI_LEVEL_5_3_DESC,"We pull the plug. No water, no brawl, no demon.","Wyciągamy korek. Nie ma wody, nie ma bójki, nie ma demona."
+UI_LEVEL_6_1_NAME,STOCKTAKE,INWENTARZ
+UI_LEVEL_6_1_DESC,We count the tombs and their tenants. Some will object.,Liczymy groby i lokatorów. Część zgłosi sprzeciw.
+UI_LEVEL_6_2_NAME,EXHUMATION,EKSHUMACJA
+UI_LEVEL_6_2_DESC,The demon hides among the dead. We open every tomb twice.,Demon ukrył się wśród zmarłych. Każdy grób otwieramy dwa razy.
+UI_LEVEL_6_3_NAME,BLACKOUT,WYGASZENIE
+UI_LEVEL_6_3_DESC,"Last fire out, last lid shut. The heresy is closed.","Gasimy ostatni ogień, zamykamy ostatnie wieko. Koniec herezji."
+UI_LEVEL_7_1_NAME,EXAMINATION,OBDUKCJA
+UI_LEVEL_7_1_DESC,We record every wound. Bring a spare pen and a spare hand.,Spisujemy wszystkie rany. Weź zapasowy długopis i rękę.
+UI_LEVEL_7_2_NAME,SEIZURE,KONFISKATA
+UI_LEVEL_7_2_DESC,"We take every blade, hook and branch. Branches may scream.","Zabieramy ostrza, haki i gałęzie. Gałęzie mogą krzyczeć."
+UI_LEVEL_7_3_NAME,CLEARCUT,WYRĄB
+UI_LEVEL_7_3_DESC,"The whole wood comes down, names and all. Then the demon.",Las idzie pod topór razem z imionami. Potem demon.
+UI_LEVEL_8_1_NAME,VERIFICATION,WERYFIKACJA
+UI_LEVEL_8_1_DESC,His papers look perfect. That is the first problem.,Ma idealne papiery. To pierwszy problem.
+UI_LEVEL_8_2_NAME,UNMASKING,DEMASKACJA
+UI_LEVEL_8_2_DESC,We remove the masks one by one. Under some there is no face.,Zdejmujemy maski po kolei. Pod niektórymi nie ma twarzy.
+UI_LEVEL_8_3_NAME,ANNULMENT,ANULOWANIE
+UI_LEVEL_8_3_DESC,Every deal he signed is void. So is he.,Każda jego umowa jest nieważna. On też.
+UI_LEVEL_9_1_NAME,SUMMONS,WEZWANIE
+UI_LEVEL_9_1_DESC,"The landlord is served on the ice. Do not slip, do not shake hands.",Doręczamy wezwanie na lodzie. Nie poślizgnij się i nie podawaj ręki.
+UI_LEVEL_9_2_NAME,THAW,ODWILŻ
+UI_LEVEL_9_2_DESC,We turn the heating on. Old traitors start to surface.,Włączamy ogrzewanie. Na wierzch wychodzą starzy zdrajcy.
+UI_LEVEL_9_3_NAME,TERMINATION,KASACJA
+UI_LEVEL_9_3_DESC,"The landlord is struck off the register. Last one out, lights off.",Gospodarz wykreślony z rejestru. Ostatni gasi światło.
 UI_LEVEL_UNLOCK_FMT,CLOSE {level} ONCE,ZAMKNIJ RAZ: {level}
 UI_CIRCLE_UNLOCK_FMT,CLOSE ALL 3 ORDERS IN CIRCLE {n},ZAMKNIJ 3 ZLECENIA W KRĘGU {n}
 UI_LEVEL_BOARD_TITLE,CIRCLES OF HELL,KRĘGI PIEKŁA
@@ -1944,11 +1961,7 @@ UI_STAMP_NOTE,Valid once stamped. No refunds.,Ważne po przybiciu pieczęci. Bez
 UI_FILE_TITLE,STAFF FILE,AKTA PRACOWNIKA
 UI_FILE_NO_FMT,FORM 6-{n},DRUK 6-{n}
 UI_FILE_NO_RESET,FORM 6-R,DRUK 6-R
-UI_FILE_HIDDEN,[REDACTED],[UTAJNIONE]
-UI_FILE_HIDDEN_REQ_FMT,{branch} [?],{branch} [?]
-UI_FILE_MORE,FURTHER ITEMS: [REDACTED],DALSZE POZYCJE: [UTAJNIONE]
-UI_FILE_COMPLETE,NO FURTHER ITEMS,BRAK DALSZYCH POZYCJI
-UI_FILE_RUNG,RUNG ?,SZCZEBEL ?
+UI_FILE_HIDDEN_REQ_FMT,{branch} (CLASSIFIED),{branch} (UTAJNIONE)
 UI_FILE_TIP_OWNED_FMT,APPROVED {n}/{max},ZATWIERDZONE {n}/{max}
 UI_FILE_TIP_HOURGLASS,"More sand on the clock, and a little extra when it runs out.",Więcej piasku na start i zapas na chwilę przed końcem.
 UI_FILE_TIP_MACHINES,"Slots, Scrap and Quartz for your Machines from the first minute.","Sloty, Złom i Kwarc dla Maszyn od pierwszej minuty."
@@ -1969,6 +1982,8 @@ UI_FILE_COL_PRICE,PRICE,CENA
 UI_FILE_COL_STAMP,APPROVAL,PIECZĘĆ
 UI_FILE_CELL_SHORT_FMT,{n} SHORT,BRAKUJE {n}
 UI_FILE_RESET,RESET,RESET
+UI_FILE_RESET_TIP_FMT,Shares returned: {n}. Always free.,Zwrot Udziałów: {n}. Zawsze darmowy.
+UI_FILE_VEIL,NO CLEARANCE,BRAK UPRAWNIEŃ
 UI_FILE_REQ_FMT,FIRST: {list},NAJPIERW: {list}
 UI_FILE_REQ_ANY_FMT,FIRST ANY {n} OF: {list},NAJPIERW DOWOLNE {n}: {list}
 UI_FILE_PACT_PRICE,The price:,Cena:
@@ -1987,3 +2002,9 @@ UI_FATE_EXECUTIONER_DESC,He works for you now and drags the Damned under the bla
 UI_FATE_CONFESSOR,CONFESSOR,SPOWIEDNIK
 UI_FATE_CONFESSOR_DESC,He works for you now and leads the Damned to penance.,Odtąd pracuje dla ciebie i prowadzi Potępionych do pokuty.
 UI_FATE_READY_IN_FMT,READY IN {t},GOTOWE ZA {t}
+UI_DECREE_TITLE,IRREGULARITIES!,NIEPRAWIDŁOWOŚCI!
+UI_DECREE_BODY,"The inspection found that the company is overdoing it. Permitted suffering limits were exceeded, with evident enthusiasm.\nOversight is imposing sanctions. Please select the directive you will comply with.","Kontrola wykazała, że firma przesadza z pracą. Dopuszczalne normy cierpienia przekroczono, i to z wyraźnym zapałem.\nNadzór nakłada sankcje. Proszę wskazać rozporządzenie, do którego się zastosujecie."
+UI_DECREE_SUB_FMT,OVERSIGHT: {stage} · WAVE {n} · BINDING UNTIL DEATH,NADZÓR: {stage} · FALA {n} · OBOWIĄZUJE DO ŚMIERCI
+UI_DECREE_SUB_MANY_FMT,OVERSIGHT: {stage} · WAVE {n} · DIRECTIVE {i} OF {count} · BINDING UNTIL DEATH,NADZÓR: {stage} · FALA {n} · ROZPORZĄDZENIE {i} Z {count} · OBOWIĄZUJE DO ŚMIERCI
+UI_DECREE_NO_FMT,DIRECTIVE 13-{n},ROZPORZĄDZENIE 13-{n}
+UI_DECREE_ACK,ACKNOWLEDGED,PRZYJĘTO DO WIADOMOŚCI

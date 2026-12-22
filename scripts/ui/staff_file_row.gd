@@ -1,10 +1,11 @@
 # StaffFileRow – wiersz kartki w AKTACH PRACOWNIKA: ikona, nazwa + skutek + uwaga, cena, pole pieczątki. Wysokość
-# stała (linijki są nadrukowane na papierze). Pieczątka (`undevil_stamp`) ma własną kolumnę, więc nigdy nie zasłania
+# stała (linijki są nadrukowane na papierze), kolumny stałe: ikona, cena i pole pieczątki na osi wiersza, nazwa
+# zawsze na TITLE_Y, cena do prawej przy ikonie Udziałów. Pieczątka (`undevil_stamp`) ma własną kolumnę, nie zasłania
 # nazwy ani ceny. Stan zawsze kształtem i słowem:
 #   kupiony   – odcisk pieczątki, zapłacona cena,
 #   dostępny  – drukowana ramka ze słowem działu (`HIRE`, `PROCURE`, `APPROVE`…),
 #   za drogi  – cena `alarm`, przerywane pole `n SHORT`,
-#   utajniony – nazwa, opis i ikona zasłonięte (StaffFileVeil); widać cenę i warunek `FIRST: …`.
+#   utajniony – zamiast nazwy i opisu urwany druk i BRAK UPRAWNIEŃ (StaffFileVeil); widać cenę i warunek `FIRST: …`.
 # Klik (wciśnięcie LPM) = sygnał `picked`; kupuje ekran. Zmiana stanu na kupiony → uderzenie pieczątki, na
 # niekupiony (reset) → odcisk znika; odsłonięcie wpisu z kartki, której nie widać, czeka na jej otwarcie
 # (`play_fresh`). „Ogranicz ruch” – od razu stan końcowy.
@@ -16,13 +17,18 @@ signal picked(id: String)
 signal stamped
 
 const ICON := 64.0
+const ICON_X := 8.0
 const TEXT_X := 96.0
 const H := 113.0  # linijka kartki (116 px) bez kreski
-const NOTE_Y := 78.0  # uwaga pod zasłoniętym opisem
+const TITLE_Y := 20.0
+const NOTE_Y := 77.0  # uwaga pod utajnionym opisem
+const GAP := 24.0  # odstęp kolumn
+const PAD_R := 8.0
+const COIN := 33.0
 const PRICE_W := 130.0
 const CELL := Vector2(204, 88)
 const STAMP_W := 186.0
-const TILT_DEG := 4.0
+const TILT_DEG := 3.0
 const SLAM_S := 0.14  # ROBOCZE
 const SLAM_SCALE := 2.4
 const LIFT_S := 0.22
@@ -61,7 +67,7 @@ func _init(perk: String, width: float, icon_id: StringName, action: String) -> v
 	gui_input.connect(_on_input)
 	_icon = UiAssets.boxed(icon_id, Vector2(ICON, ICON))
 	add_child(_icon)
-	_text_w = width - TEXT_X - PRICE_W - CELL.x - 32.0
+	_text_w = price_rect(width).position.x - GAP - TEXT_X
 	_name = StaffFileBits.silk("", 24, Pal.VOID)
 	_desc = StaffFileBits.body("", Pal.VOID, _text_w)
 	_desc.add_theme_constant_override(&"line_spacing", -3)  # trzy wiersze opisu + uwaga mieszczą się w linijce
@@ -80,7 +86,7 @@ func _init(perk: String, width: float, icon_id: StringName, action: String) -> v
 	_price = StaffFileBits.silk("", 32, Pal.VOID)
 	_price.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	add_child(_price)
-	_coin = UiAssets.boxed(&"icon_shares", Vector2(33, 33))
+	_coin = UiAssets.boxed(&"icon_shares", Vector2(COIN, COIN))
 	add_child(_coin)
 	_cell = StaffFileBits.silk("", 16, Pal.VOID)
 	_cell.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -106,53 +112,40 @@ func text_height() -> float:
 	return h
 
 
-## Rozstawia pola; wołać w drzewie, po `apply()`. Zasłonięty wpis leży tak samo jak odsłonięty – tusz przykrywa
-## dokładnie jego napisy; gdy pod spodem stoi lista wymagań, opis zasłania jedna linia.
+## Rozstawia pola; wołać w drzewie, po `apply()`. Nazwa zawsze na TITLE_Y – wyżej
+## tylko wpis, który inaczej nie zmieściłby się w linijce.
 func fit() -> void:
-	var listed := veiled() and _note.visible
-	var h := 0.0
-	for l: Label in [_name, _desc]:
-		l.size = Vector2(_text_w, 0)
-		h += l.get_combined_minimum_size().y
-	var y := roundf((H - (h if veiled() else text_height())) * 0.5)
-	if listed:
-		y = 10.0
+	var h := text_height()
+	var y := TITLE_Y if veiled() else clampf(H - 2.0 - h, 0.0, TITLE_Y)
 	for l: Label in [_name, _desc, _note]:
-		l.position = Vector2(TEXT_X, NOTE_Y if listed and l == _note else y)
+		l.size = Vector2(_text_w, 0)
+		l.position = Vector2(TEXT_X, NOTE_Y if veiled() and l == _note else y)
 		y += l.get_combined_minimum_size().y if l.visible or l != _note else 0.0
-	_veil.lines = _text_lines(listed)
+	_veil.noted = veiled() and _note.visible
 	_veil.queue_redraw()
-	_icon.position = Vector2(8, roundf((H - ICON) * 0.5))
-	var cx := size.x - CELL.x - 16.0 - PRICE_W
-	_price.position = Vector2(cx, 0)
-	_price.size = Vector2(PRICE_W - 44, H)
-	_coin.position = Vector2(cx + PRICE_W - 36, roundf((H - 33) * 0.5))
-	_cell.position = cell_rect().position + Vector2(8, 0)
+	_icon.position = Vector2(ICON_X, roundf((H - ICON) * 0.5))
+	var pr := price_rect(size.x)
+	_price.position = pr.position
+	_price.size = pr.size - Vector2(COIN + 8.0, 0)
+	_coin.position = Vector2(pr.end.x - COIN, roundf((H - COIN) * 0.5))
+	var cell := cell_rect(size.x)
+	_cell.position = cell.position + Vector2(8, 0)
 	_cell.size = CELL - Vector2(16, 0)
-	_home = (cell_rect().get_center() - _stamp.size * 0.5).round()
+	_home = (cell.get_center() - _stamp.size * 0.5).round()
 	_stamp.position = _home
-
-
-## Prostokąty napisów wpisu (nazwa i linie opisu) dla zasłony.
-func _text_lines(short: bool) -> Array[Rect2]:
-	var out: Array[Rect2] = [Rect2(_name.position + Vector2(0, 2), Vector2(_text_width(_name.text, 24), 26))]
-	var p := TextParagraph.new()
-	p.width = _text_w
-	p.add_string(_desc.text, _desc.get_theme_font(&"font"), _desc.get_theme_font_size(&"font_size"))
-	var n := 1 if short else p.get_line_count()
-	var step := _desc.get_combined_minimum_size().y / maxf(1.0, p.get_line_count())
-	for i in n:
-		out.append(Rect2(_desc.position + Vector2(0, step * i + 2.0), Vector2(p.get_line_width(i), step - 2.0)))
-	return out
 
 
 func veiled() -> bool:
 	return state == &"locked"
 
 
-## Pole pieczątki w układzie wiersza.
-func cell_rect() -> Rect2:
-	return Rect2(Vector2(size.x - CELL.x, roundf((H - CELL.y) * 0.5)), CELL)
+## Pole pieczątki i kolumna ceny (liczba + ikona) w wierszu o szerokości `w`.
+static func cell_rect(w: float) -> Rect2:
+	return Rect2(Vector2(w - PAD_R - CELL.x, roundf((H - CELL.y) * 0.5)), CELL)
+
+
+static func price_rect(w: float) -> Rect2:
+	return Rect2(cell_rect(w).position.x - GAP - PRICE_W, 0, PRICE_W, H)
 
 
 ## Dane wiersza: węzeł snapshotu, brakujące wymagania, brakująca kwota, powód blokady spoza drzewa (np. życie
@@ -205,7 +198,7 @@ func _text_width(text: String, px: int) -> float:
 
 func _paint_cell() -> void:
 	_cell.add_theme_color_override(&"font_color",
-		(Pal.SCAB if lit else Pal.VOID) if state == &"open" else Pal.FLESH_DARK)
+		(Pal.BONE if lit else Pal.SCAB) if state == &"open" else Pal.FLESH_DARK)
 
 
 ## Zasłona: utajniony wpis zakryty; po odblokowaniu odsłania się od razu albo przy pierwszym otwarciu kartki.
@@ -227,7 +220,7 @@ func _sync_veil(was: StringName, off: bool, animate: bool, seen: bool) -> void:
 ## Napisy pod zasłoną pojawiają się dopiero, gdy zaczyna schodzić.
 func _show_under() -> void:
 	for l: Label in [_name, _desc]:
-		l.self_modulate.a = 0.0 if _veil.visible and _veil.gone <= 0.0 else 1.0
+		l.self_modulate.a = _veil.under_alpha()
 	_icon.self_modulate.a = _name.self_modulate.a
 
 
@@ -314,14 +307,10 @@ func _kill() -> void:
 
 
 func _draw() -> void:
-	if lit:
-		draw_rect(Rect2(0, 0, size.x, H), Pal.BONE_SHADE)
-		draw_rect(Rect2(-8, 0, 6, H), Pal.SCAB)
-	if StaffFileVeil.style == StaffFileVeil.LADDER:  # wspólna szyna szczebli
-		for x: float in [18.0, 58.0]:
-			draw_rect(Rect2(x, -3, 4, H + 6), Pal.FLESH)
-		draw_rect(Rect2(8, H - 6, 64, 6), Pal.SCAB if state == &"carved" else Pal.FLESH)
-	var cell := cell_rect()
+	if lit:  # papier pod palcem ciemnieje, faktura zostaje
+		draw_rect(Rect2(0, 0, size.x, H), Color(Pal.FLESH, 0.28))
+		draw_rect(Rect2(0, 0, 4, H), Pal.SCAB)
+	var cell := cell_rect(size.x)
 	match state:
 		&"carved":
 			pass
@@ -333,14 +322,11 @@ func _draw() -> void:
 			_form_field(cell)
 
 
-## Pole do podstemplowania jak na druku: tuszowa linia, w środku przerywana, w rogach znaczniki.
+## Pole do podstemplowania jak na druku: bordowa ramka z cienką linią w środku; najechane – zalane bordowym tuszem.
 func _form_field(cell: Rect2) -> void:
-	var ink: Color = Pal.SCAB if lit else Pal.FLESH_DARK
-	draw_rect(cell.grow(-2), ink, false, 3.0 if lit else 2.0)
-	_dashes(cell.grow(-8), ink)
-	for c: Vector2 in [cell.position, Vector2(cell.end.x - 10, cell.position.y), Vector2(cell.position.x, cell.end.y - 10),
-			cell.end - Vector2(10, 10)]:
-		draw_rect(Rect2(c, Vector2(10, 10)), ink)
+	draw_rect(cell, Pal.SCAB if lit else Color(Pal.BONE, 0.45))
+	draw_rect(cell.grow(-1), Pal.SCAB, false, 2.0)
+	draw_rect(cell.grow(-6), Pal.FLESH, false, 2.0)
 
 
 func _dashes(r: Rect2, col: Color) -> void:

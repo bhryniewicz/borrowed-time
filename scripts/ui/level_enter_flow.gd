@@ -24,18 +24,30 @@ static func levels() -> Dictionary:
 	return GameAPI.snapshot().get("levels", {})
 
 
-## Pierwsze wejście w Krąg (`circle` – wpis `levels().circles[]`): druki malują się raz; zapisuje to logika
-## (`circle_seen`) i sam wpis, więc powrót do teczek i ponowne otwarcie już nie malują.
-static func take_unseen(circle: Dictionary) -> bool:
-	if bool(circle.get("seen", true)):
+## Wejście w Krąg (`circle` – wpis `levels().circles[]`): logika zapisuje je raz (`circle_seen`).
+static func mark_circle_seen(circle: Dictionary) -> void:
+	if not bool(circle.get("seen", true)):
+		circle["seen"] = true
+		_decide_listed(&"circle_seen", {"circle": int(circle.get("circle", 0))})
+
+
+## Druk poziomu `lv` (wpis `circles[].levels[]`) odblokowany, a jeszcze niewidziany – wypełnia się raz; zapisuje to
+## logika (`level_seen`) i sam wpis, więc powrót do teczek i ponowne otwarcie już nic nie rysują. Poziom zaliczony
+## gracz już zna – bez animacji.
+static func take_unseen(circle: int, lv: Dictionary) -> bool:
+	if bool(lv.get("seen", true)) or str(lv.get("state", "locked")) == "locked":
 		return false
-	circle["seen"] = true
-	var n := int(circle.get("circle", 0))
+	lv["seen"] = true
+	_decide_listed(&"level_seen", {"circle": circle, "level": int(lv.get("level", 0))})
+	return str(lv["state"]) != "closed"
+
+
+## Wykonuje akcję, jeśli logika ją teraz podaje.
+static func _decide_listed(id: StringName, params: Dictionary) -> void:
 	for a in GameAPI.available_actions():
-		if a["id"] == &"circle_seen" and int(a["params"].get("circle", 0)) == n:
-			GameAPI.decide({"id": "circle_seen", "params": {"circle": n}})
-			break
-	return true
+		if a["id"] == id and bool(a["enabled"]) and a["params"] == params:
+			GameAPI.decide({"id": String(id), "params": params})
+			return
 
 
 func _ready() -> void:

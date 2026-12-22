@@ -1,10 +1,10 @@
 {
-  "_howto": "Poziomy trudności Kręgów (decyzja autora 21.12.2026): 9 Kręgów × 3 poziomy. Wygrana poziomu = przejście wszystkich jego fal; poziom n otwiera n+1, następny Krąg dopiero po zamknięciu wszystkich poziomów poprzedniego. Różnica między poziomami = TYLKO tempo piasku (sand_mult mnoży Hourglass.rate()). levels: [{level, name_key, desc_key, sand_mult}] – wspólne dla wszystkich Kręgów. circles: [{circle, waves: [fale poziomu 1, 2, 3]}] – 0 = bez końca. shackle_wave_pcts: progi Kajdan jako ułamek liczby fal poziomu (etap i wchodzi po fali ceil(pct × fale); liczba Kajdan na etap – stage_counts w circles.json). Kod: scripts/systems/level_system.gd. Nadpisanie w pamięci: --override=levels.waves.<krąg>.<poziom>=n, levels.sand_mult.<poziom>=x, levels.shackle_wave_pcts=[…].",
+  "_howto": "Poziomy trudności Kręgów (decyzja autora 21.12.2026): 9 Kręgów × 3 poziomy. Wygrana poziomu = przejście wszystkich jego fal; poziom n otwiera n+1, następny Krąg dopiero po zamknięciu wszystkich poziomów poprzedniego. Różnica między poziomami = TYLKO tempo piasku (sand_mult mnoży Hourglass.rate()). levels: [{level, sand_mult}] – wspólne dla wszystkich Kręgów; tytuł i opis zlecenia per Krąg: UI_LEVEL_<krąg>_<poziom>_NAME / _DESC w locale/strings.csv. circles: [{circle, waves: [fale poziomu 1, 2, 3]}] – 0 = bez końca. shackle_wave_pcts: progi Kajdan jako ułamek liczby fal poziomu (etap i wchodzi po fali ceil(pct × fale); liczba Kajdan na etap – stage_counts w circles.json). Kod: scripts/systems/level_system.gd. Nadpisanie w pamięci: --override=levels.waves.<krąg>.<poziom>=n, levels.sand_mult.<poziom>=x, levels.shackle_wave_pcts=[…].",
   "_note": "ROBOCZE: fale 60 + 5 na Krąg (fala co 12 s; startowe 600 s piasku = ok. 50 fal bez niczego, boty na świeżym koncie dochodzą do 37–56), sand_mult 1 / 1.2 / 1.4 (zlecenie 21.12.2026), progi Kajdan równo co 1/7 fal. Do pomiaru Analityka.",
   "levels": [
-    {"level": 1, "name_key": "UI_LEVEL_1_NAME", "desc_key": "UI_LEVEL_1_DESC", "sand_mult": 1.0},
-    {"level": 2, "name_key": "UI_LEVEL_2_NAME", "desc_key": "UI_LEVEL_2_DESC", "sand_mult": 1.2},
-    {"level": 3, "name_key": "UI_LEVEL_3_NAME", "desc_key": "UI_LEVEL_3_DESC", "sand_mult": 1.4}
+    {"level": 1, "sand_mult": 1.0},
+    {"level": 2, "sand_mult": 1.2},
+    {"level": 3, "sand_mult": 1.4}
   ],
   "circles": [
     {"circle": 1, "waves": [60, 60, 60]},

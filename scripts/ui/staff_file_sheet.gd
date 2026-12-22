@@ -1,6 +1,7 @@
 # StaffFileSheet – segregator w AKTACH PRACOWNIKA: stos kartek (StaffFilePage), widać jedną. `show_page` wertuje:
-# w przód kartki odwracają się na kółkach przy lewej krawędzi i odsłaniają następną, w tył wracają na wierzch.
-# Daleki skok przerzuca najwyżej RIFFLE kartek jedna za drugą. „Ogranicz ruch” – krótkie przenikanie.
+# w przód kartki odwracają się wokół oczek przy lewej krawędzi i odsłaniają następną, w tył wracają na wierzch.
+# Daleki skok przerzuca najwyżej RIFFLE kartek jedna za drugą. Oczka
+# segregatora leżą na kartce, a na czas wertowania znikają. „Ogranicz ruch” – krótkie przenikanie.
 # Tylko wygląd – treść kartek podaje ekran (scar_tree_screen.gd).
 class_name StaffFileSheet
 extends Control
@@ -11,18 +12,18 @@ const TURN_S := 0.30  # ROBOCZE
 const STAGGER_S := 0.07
 const FADE_S := 0.15
 const RIFFLE := 3
-const SPINE := Vector2(20, 446)  # oś obrotu: środkowe kółko (px kartki)
+const SPINE := Vector2(20, 418)  # oś obrotu: środkowe oczko (px kartki)
 const LIFT := 0.14  # skos – uniesiony brzeg kartki
 const SHADE := 0.45
-const RING_Y: Array[float] = [190.0, 446.0, 702.0]  # art/v3/gen_staff_file.py: RING_Y
-const RING := Vector2(48, 30)
-const RING_AT := Vector2(-23, -23)  # położenie kółka względem dziurki
+const EYELETS: Array[float] = [150.0, 418.0, 686.0]
+const EYELET := Vector2(26, 26)
 
 var key := ""
 var keys: Array[String] = []
 var pages: Dictionary = {}  # klucz → StaffFilePage
 var _hinges: Dictionary = {}  # klucz → Node2D (oś obrotu kartki)
 var _stack: Control
+var _eyelets: Control
 var _tw: Tween
 
 
@@ -34,10 +35,14 @@ func _init() -> void:
 	_stack.name = "Stack"
 	_stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_stack)
-	for y in RING_Y:
-		var ring := UiAssets.boxed(&"staff_file_ring", RING)
-		ring.position = Vector2(SPINE.x, y) + RING_AT
-		add_child(ring)
+	_eyelets = Control.new()
+	_eyelets.name = "Eyelets"
+	_eyelets.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_eyelets)
+	for y in EYELETS:
+		var e := UiAssets.boxed(&"staff_file_eyelet", EYELET)
+		e.position = Vector2(SPINE.x, y) - EYELET * 0.5
+		_eyelets.add_child(e)
 
 
 func add_page(page: StaffFilePage) -> void:
@@ -84,6 +89,7 @@ func _settle() -> void:
 	if _tw != null and _tw.is_valid():
 		_tw.kill()
 	_tw = null
+	_eyelets.visible = true
 	for k: String in _hinges:
 		(_hinges[k] as Node2D).visible = k == key
 		(_hinges[k] as Node2D).modulate.a = 1.0
@@ -115,7 +121,7 @@ func _forward(from: String) -> void:
 	_fly(fly, 0.0, PI * 0.5, key)
 
 
-## Kartki wracają zza kółek, ostatnia – cel – kładzie się na wierzchu.
+## Kartki wracają zza oczek, ostatnia – cel – kładzie się na wierzchu.
 func _back(from: String) -> void:
 	var list := keys.slice(keys.find(key), keys.find(from))
 	list.reverse()
@@ -141,6 +147,7 @@ func _raise(k: String) -> void:
 
 
 func _fly(fly: Array[String], a: float, b: float, under: String) -> void:
+	_eyelets.visible = false
 	(_hinges[under] as Node2D).visible = true
 	if a < b:
 		_stack.move_child(_hinges[under], 0)

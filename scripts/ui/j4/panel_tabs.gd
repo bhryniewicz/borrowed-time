@@ -18,8 +18,8 @@
 # Zamyka: `close_requested`, otwarcie ekranu gry (`screen_opened`), wybór w automacie, nowe życie i koniec życia.
 # Pod otwartą zakładką klawisz M (Maszyna pod kursorem w Piwnicy) nie działa. Ekran sam czyta stan i woła tylko
 # GameAPI.decide – nie rusza Hourglass.
-# 18.12.2026 (autor: „nie mamy aktywnego taba”): przycisk otwartej zakładki w stanie AKTYWNYM (żar w łuku,
-# PanelTabButton.active), pozostałe przygaszone (`dimmed`); klik w aktywną zakładkę ją zamyka (wcześniej nic nie robił).
+# 18.12.2026 (autor: „nie mamy aktywnego taba”): przycisk otwartej zakładki w stanie AKTYWNYM (wygląd: PanelTabButton
+# `active` / `style`), pozostałe przygaszone (`dimmed`); klik w aktywną zakładkę ją zamyka (wcześniej nic nie robił).
 # Panel z przyciskami zostaje widoczny obok każdej otwartej zakładki (ekran zakładki kończy się na krawędzi ramy).
 class_name PanelTabs
 extends Control

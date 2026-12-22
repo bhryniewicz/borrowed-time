@@ -9,7 +9,7 @@ class_name LevelCaseCard
 extends Control
 
 signal picked(circle: int)
-signal hovered(circle: int)
+signal hovered(circle: int, on: bool)
 
 const SIZE := Vector2(340, 388)
 const ART := Rect2(20, 52, 300, 169)
@@ -57,7 +57,8 @@ func setup(c: Dictionary) -> void:
 		_build_open(c)
 	else:
 		_build_sealed(c)
-	mouse_entered.connect(func() -> void: hovered.emit(circle))
+	mouse_entered.connect(func() -> void: hovered.emit(circle, true))
+	mouse_exited.connect(func() -> void: hovered.emit(circle, false))
 
 
 func _build_open(c: Dictionary) -> void:

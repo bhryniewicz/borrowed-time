@@ -1,98 +1,95 @@
 {
- "note": "px t\u0142a alembic_room_bg (1401\u00d71080) \u2013 pos/size; px plik\u00f3w warstw (= px \u017ar\u00f3d\u0142a) \u2013 zaczepy; na ekranie \u00d7 bg_scale. Kolejno\u015b\u0107 slot\u00f3w: lewy, \u015brodek, prawy (kocio\u0142 0 = \u015brodek, 1 = lewy, 2 = prawy).",
- "bg_scale": 1.1320754716981132,
- "bg_crop_x_src": [
-  198,
-  1436
- ],
- "counter_top_y": 683.77,
- "floor_y": 960.0,
+ "note": "px pola zakładki – pos/size; px plików warstw (= px źródła) – zaczepy; na ekranie × bg_scale. bg_x – przesunięcie tła. Kolejność slotów: lewy, środek, prawy (kocioł 0 = środek, 1 = lewy, 2 = prawy).",
+ "bg_scale": 1.1477151965993624,
+ "bg_x": -263,
+ "counter_top_y": 754.05,
+ "floor_y": 1019.17,
  "slots": [
   {
    "key": "l",
    "box_src": [
-    418,
-    648,
-    631,
-    839
+    404,
+    697,
+    618,
+    883
    ],
    "pos": [
-    249.06,
-    733.58
+    200.68,
+    799.96
    ],
    "size": [
-    241.13,
-    216.23
+    245.61,
+    213.48
    ],
    "chain_anchor_a": [
     8,
-    24
+    23
    ],
    "chain_anchor_b": [
-    208,
-    31
+    209,
+    30
    ],
    "ring_center": [
-    109,
-    83
+    110,
+    81
    ],
    "ring_top": [
-    109,
-    38
+    110,
+    37
    ]
   },
   {
    "key": "c",
    "box_src": [
-    742,
-    640,
+    734,
+    690,
     944,
-    839
+    883
    ],
    "pos": [
-    615.85,
-    724.53
+    579.42,
+    791.92
    ],
    "size": [
-    228.68,
-    225.28
+    241.02,
+    221.51
    ],
    "work_pos": [
-    556.98,
-    683.77
+    540.4,
+    751.75
    ]
   },
   {
    "key": "r",
    "box_src": [
-    1050,
-    648,
-    1259,
-    839
+    1062,
+    697,
+    1276,
+    883
    ],
    "pos": [
-    964.53,
-    733.58
+    955.87,
+    799.96
    ],
    "size": [
-    236.6,
-    216.23
+    245.61,
+    213.48
    ],
    "chain_anchor_a": [
     8,
-    21
+    20
    ],
    "chain_anchor_b": [
-    204,
-    24
+    209,
+    23
    ],
    "ring_center": [
-    104,
-    81
+    106,
+    79
    ],
    "ring_top": [
-    104,
-    36
+    106,
+    35
    ]
   }
  ]

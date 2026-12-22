@@ -1,7 +1,7 @@
-# Arkusze próbek (Grafik, 22.12.2026): przyciski startu we wszystkich stanach, ramy wybranego kamienia i wszystkie
+# Arkusze próbek (Grafik, 22.12.2026): przyciski startu we wszystkich stanach, poświata wybranego kamienia i wszystkie
 # tytuły sztandarów w grze.
 # Użycie: … res://tests/scenes/char_samples_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 4 -- \
-#   --sheet=buttons|rings|banners [--locale=pl]
+#   --sheet=buttons|glow|banners [--locale=pl]
 extends Node2D
 
 const STATES: Array[StringName] = [&"", &"hover", &"pressed"]
@@ -29,8 +29,8 @@ func _ready() -> void:
 		elif a.begins_with("--sheet="):
 			sheet = a.get_slice("=", 1)
 	match sheet:
-		"rings":
-			_rings()
+		"glow":
+			_glow()
 		"banners":
 			for i in TITLES.size():
 				var host := Control.new()
@@ -61,13 +61,8 @@ func _buttons() -> void:
 			add_child(b)
 
 
-## Po kolei wybrana każda postać; góra styl 1, dół styl 2 (rysuje się przy `pick_style` ustawionym na czas klatki).
-func _rings() -> void:
-	var style := 1
-	for a in OS.get_cmdline_user_args():
-		if a.begins_with("--pick-style="):
-			style = int(a.get_slice("=", 1))
-	CharStoneRow.pick_style = style
+## Po kolei wybrana każda postać.
+func _glow() -> void:
 	var items: Array = CHARS.map(func(id: String) -> Dictionary: return {"id": id, "unlocked": true})
 	for i in CHARS.size():
 		var row := CharStoneRow.new()

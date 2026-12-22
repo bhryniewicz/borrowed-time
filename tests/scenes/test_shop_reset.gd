@@ -1,4 +1,5 @@
-# Sklep: jedna tabliczka resetu (`counter_reset`) – klik wymienia towary na półce; bez waluty zablokowana.
+# Sklep: siódmy kamień = reset (`counter_reset`) – klik wymienia towary na półce; bez waluty wyszarzony,
+# cena na kamieniu.
 extends GutTest
 
 const SCENE := preload("res://scenes/screens/shop/shop_screen.tscn")
@@ -17,14 +18,71 @@ func test_reset_button_state_and_click() -> void:
 	var s := SCENE.instantiate() as ShopScreen
 	add_child_autofree(s)
 	await wait_process_frames(3)
-	assert_true(s._reset.disabled, "brak Krwi")
+	var stone := s._reset["ctrl"] as Button
+	assert_eq(stone.position.y, (s._slots[0]["ctrl"] as Button).position.y, "ten sam rząd co towary")
+	assert_gt(stone.position.x, (s._slots[-1]["ctrl"] as Button).position.x, "za ostatnim towarem")
+	assert_eq(_price(stone).text, str(Run.counter.reset_price()), "cena na kamieniu jak u towarów")
+	assert_eq(_price(stone).get_theme_color(&"font_color"), Pal.ALARM, "nie stać – liczba alarm")
+	stone.pressed.emit()
+	assert_eq(Run.counter.resets, 0, "brak Krwi – nic")
+	s.hover(ShopScreen.RESET_KEY)
+	assert_eq(s._note.why(), tr("WHY_NO_CURRENCY"))
+	assert_eq(s._note.title(), tr("ACTION_COUNTER_RESET"))
 	Run.earn(&"blood", 5000, &"test")
 	await wait_process_frames(3)
-	assert_false(s._reset.disabled)
+	assert_true(s._reset_ok())
 	var before := Run.counter.shelf.duplicate()
-	s._reset.pressed.emit()
+	stone.pressed.emit()
 	assert_eq(Run.counter.resets, 1)
 	assert_ne(Run.counter.shelf, before, "reset zmienia towary")
+	assert_eq(_price(stone).text, str(Run.counter.reset_price()), "nowa, wyższa cena")
+
+
+func _price(stone: Control) -> Label:
+	return stone.find_child("Price", false, false).find_children("*", "Label", true, false)[0] as Label
+
+
+## Każdy opis z puli mieści się na obu druczkach, w obu językach; numery towarów stałe i różne.
+func test_note_fits_every_item() -> void:
+	EventBus.disable_log()
+	Meta.reset()
+	GameAPI.start_life({"seed": 3})
+	Run.counter.shelf.assign(DB.counter_items.map(func(i: Dictionary) -> StringName: return StringName(str(i["id"]))))
+	var was := TranslationServer.get_locale()
+	var items: Array = (Run.snapshot().get("counter", {}) as Dictionary).get("items", [])
+	assert_eq(items.size(), DB.counter_items.size())
+	var nos := {}
+	for where: StringName in ShopItemNote.SHEETS:
+		var note := ShopItemNote.new(where)
+		add_child_autofree(note)
+		for loc: String in ["en", "pl"]:
+			TranslationServer.set_locale(loc)
+			for it: Dictionary in items:
+				nos[ShopItemNote.item_no(str(it["id"]))] = true
+				note.fill(1, tr(str(it["name_key"])), tr(str(it["desc_key"])).format(it.get("desc_args", {})), "")
+				assert_between(note.used_rows(), 1, note.rows(), "%s %s %s" % [where, loc, it["id"]])
+			note.fill(0, "", tr("UI_SHOP_RESET_DESC"), "")
+			assert_between(note.used_rows(), 1, note.rows())
+	TranslationServer.set_locale(was)
+	assert_eq(nos.size(), items.size())
+	assert_false(nos.has(ShopItemNote.RESET_NO), "reset ma własny numer")
+
+
+func test_keyboard_reaches_reset() -> void:
+	EventBus.disable_log()
+	Meta.reset()
+	GameAPI.start_life({"seed": 3})
+	Run.earn(&"blood", 5000, &"test")
+	var s := SCENE.instantiate() as ShopScreen
+	add_child_autofree(s)
+	await wait_process_frames(3)
+	for a: StringName in [&"ui_left", &"ui_accept"]:
+		var e := InputEventAction.new()
+		e.action = a
+		e.pressed = true
+		s._input(e)
+	assert_eq(s._hover_key, ShopScreen.RESET_KEY, "w lewo od początku = ostatni kamień")
+	assert_eq(Run.counter.resets, 1)
 
 
 func test_frenzy_is_shown_and_asks_for_machine() -> void:

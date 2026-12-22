@@ -35,6 +35,15 @@ static func make(item_key: String, acts: Array) -> ShopTarget:
 	return p
 
 
+## Wybór z klawiatury / pada: fokus na pierwszej Maszynie (strzałki, `ui_accept`).
+func focus_first() -> void:
+	var all := find_children("Machine_*", "BaseButton", true, false)
+	for b: BaseButton in all:
+		b.focus_mode = Control.FOCUS_ALL
+	if not all.is_empty():
+		(all[0] as BaseButton).grab_focus()
+
+
 func _option(a: Dictionary) -> PlaqueButton:
 	var id := int((a["params"] as Dictionary)["machine"])
 	var def: MachineDef = null

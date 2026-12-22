@@ -62,6 +62,19 @@ static func body(text: String, col: Color, w: float) -> Label:
 	return l
 
 
+## Dymek ekranu: tytuł, opis, drobna linia.
+static func tip(title_text: String, text: String, foot: String, w: float) -> PanelContainer:
+	var p := CharBits.box(Pal.VOID, Pal.INK, 3, 16)
+	p.z_index = 25
+	var col := UiBits.vbox(8)
+	col.add_child(silk(title_text, 24, Pal.BONE))
+	col.add_child(body(text, Pal.BONE_SHADE, w - 38.0))
+	if foot != "":
+		col.add_child(silk(foot, 16, Pal.FLESH))
+	p.add_child(col)
+	return p
+
+
 static func wrap_to(l: Label, w: float) -> void:
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.vertical_alignment = VERTICAL_ALIGNMENT_TOP
@@ -93,7 +106,7 @@ static func locked(n: Dictionary) -> bool:
 
 
 ## Co z działu widać (tajemnica): odsłonięte wpisy + najbliższe utajnione. Utajniony jest tylko wpis, którego
-## poprzednik w dziale już widać – najwyżej MAX_VEILED naraz; o dalszych mówi tylko `more` (bez liczby).
+## poprzednik w dziale już widać – najwyżej MAX_VEILED naraz; `more` – coś jest utajnione.
 static func plan(ids: Array[String], nodes: Dictionary) -> Dictionary:
 	var next: Array[String] = []
 	var more := false

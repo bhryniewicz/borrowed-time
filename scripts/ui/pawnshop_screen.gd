@@ -34,7 +34,6 @@ func _ready() -> void:
 	_frame.title_key = "ROOM_PAWNSHOP_NAME"
 	_frame.crumb_key = "UI_NAV_PAWNSHOP"
 	_frame.hint_key = "UI_PAWNSHOP_HINT"
-	_frame.say_key = "UI_PAWNSHOP_SAY"
 	_frame.back_pressed.connect(_back_to_cellar)
 	_frame.crumb_pressed.connect(func() -> void: close_requested.emit())
 	add_child(_frame)

@@ -1,6 +1,6 @@
 # Wybór postaci (ScreenCharacterSelect) – układ z 21.12.2026 (życzenie autora): ilustracja wybranej postaci na cały
-# ekran (`char_screen_<id>`, CharArtStage), w lewym górnym rogu sztandar nazwy (ScreenBanner – ten sam co Sklep
-# i Alembik) z nazwą postaci („The Butcher”…), pod nim karta pracownika na druku UNDEVIL INC. (CharInfoBody: moc
+# ekran (`char_screen_<id>`, CharArtStage), w lewym górnym rogu duży sztandar z imieniem postaci (ScreenBannerBig,
+# długość wg imienia), pod nim karta pracownika na druku UNDEVIL INC. (CharInfoBody: moc
 # klasy, ładunki, zalety / wady liczbami, notka), na dole na środku rząd kamieni postaci
 # (CharStoneRow: glif postaci, zablokowana – czarny kamień ze znakiem zapytania) – wybór tylko klikiem w kamień,
 # bez strzałek na ekranie. Na zablokowaną postać nie da się wejść (decyzja autora 21.12): najechanie albo klik w
@@ -19,7 +19,7 @@ signal character_previewed(id: String)  # wybrano kamień (podgląd) – dźwię
 signal confirm_fx_started(id: String)  # ruszyła zasłona po „play life” – dźwięk zatwierdzenia
 
 const MARGIN := 32
-const INFO_POS := Vector2(32, 132)
+const INFO_POS := Vector2(32, 222)
 const STONES_BOTTOM := 24
 const TIP_W := 420
 const TIP_PAD := 20
@@ -30,7 +30,7 @@ var _chars: Array = []
 var _sel := 0
 var _snap: Dictionary = {}
 var _art: CharArtStage
-var _banner: ScreenBanner
+var _banner: ScreenBannerBig
 var _info: Control  # papier karty + treść
 var _body: Control
 var _stones: CharStoneRow
@@ -63,7 +63,7 @@ func _ready() -> void:
 	_art.size = Vector2(1920, 1080)
 	add_child(_art)
 	TutorialHint.tag(_art, "character_portrait")  # samouczek modalny (D250)
-	_banner = ScreenBanner.attach(self, "")
+	_banner = ScreenBannerBig.attach_big(self, "")
 	_build_info()
 	_build_stones()
 	_build_begin()
@@ -75,7 +75,7 @@ func _ready() -> void:
 	_tut.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	ScreenFit.mark(_tut, &"start", &"end")
 	add_child(_tut)
-	_panel_fx = CharEnterPanel.new(_banner, _info, _body, INFO_POS.x)
+	_panel_fx = CharEnterPanel.new(_info, _body, INFO_POS.x)
 	_art.swapped.connect(_on_swapped)
 	EventBus.tutorial_shown.connect(_on_tutorial)
 	_art.show_character(str(_cur().get("id", "")), false)
@@ -110,18 +110,19 @@ func pick(i: int) -> void:
 	if i == _sel:
 		return
 	_sel = i
-	var fx := CharEnterFx.cuts()
 	_stones.select(i)
 	var c := _cur()
-	if fx:
+	_banner.play_out()
+	if CharEnterFx.cuts():
 		_panel_fx.hide_out()
 	_art.show_character(str(c.get("id", "")), true)
 	character_previewed.emit(str(c.get("id", "")))
 
 
-## Połowa przejścia: nowa treść; przy cięciu sztandar i tabliczka wjeżdżają z lewej.
+## Połowa przejścia: nowa treść; sztandar gra wejście, przy cięciu tabliczka wjeżdża z lewej.
 func _on_swapped() -> void:
 	_fill()
+	_banner.play_in()
 	if _art.busy() and CharEnterFx.cuts():
 		_panel_fx.slide_in()
 	else:

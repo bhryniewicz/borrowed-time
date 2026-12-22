@@ -5,7 +5,7 @@
 # `hourglass_alarm_flow`, pauza – bieżąca klatka stoi; brak taśmy – statyka `ui_hourglass` / `ui_hourglass_alarm`),
 # filtr liniowy z manifestu, wpisana w slot bez rozciągania i wyśrodkowana. Timer: Silkscreen 40 `bone`, cień `ink` 3,
 # wyśrodkowany w slocie `timer`; alarm – `alarm`, pauza – `flesh-dark`. Liczby usunięte z panelu (tempo, numer życia,
-# limit zabójstw, aktywne efekty) są w podpowiedzi po najechaniu (F9 – widoczne przed decyzją).
+# limit zabójstw, aktywne efekty) bez własnego miejsca – dymek ze statystykami wyrzucony (autor 23.12.2026).
 # UI tylko czyta (Run, Hourglass) – nic nie liczy.
 # 18.12.2026 (punkt C makiety panelu, SidePanelJ4.LAYOUT_C): koszt pociągnięcia wajchy (ikona klepsydry + m:ss,
 # `available_actions` `pull_lever.cost.sand_s` – ten sam co pod wajchą) jako druga linia tabliczki timera: wąska
@@ -78,7 +78,7 @@ func _init() -> void:
 	_timer.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_timer.position = timer_rect.position
 	_timer.size = timer_rect.size
-	# Z22: tabliczka czasu = waluta Piasek – podpowiedź z samą nazwą (klepsydra obok trzyma podpowiedź z tempem itd.)
+	# Z22: tabliczka czasu = waluta Piasek – podpowiedź z samą nazwą
 	_timer.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(_timer)
 	if SidePanelJ4.LAYOUT_C:
@@ -195,7 +195,6 @@ func refresh() -> void:
 	_timer.add_theme_color_override(&"font_color", Pal.ALARM if st == &"alarm" else (Pal.BONE if bump else Pal.BONE_SHADE))
 	_timer.position = _timer_pos() + Vector2(0, -2 if bump and _bump_t < 0.16 else 0)
 	_timer.modulate = Color.WHITE.darkened(PAUSED_DIM) if st == &"paused" else Color.WHITE
-	tooltip_text = _tip()
 	_timer.tooltip_text = tr("HUD_SAND")
 
 
@@ -222,31 +221,6 @@ func _show_glass(alarm: bool) -> void:
 	UiAssets.apply_filter(_glass, sid)
 
 
-## Podpowiedź: tempo i życie, limit piasku z zabójstw, pauza, aktywne efekty (snapshot `run`).
-func _tip() -> String:
-	if not Run.is_alive:
-		return ""
-	var snap := Run.snapshot()
-	var lines: PackedStringArray = []
-	lines.append(tr("HUD_RATE_LIFE").format({"rate": _rate_text(Hourglass.rate()),
-		"life": Run.life_index}))
-	var cap := Hourglass.kill_cap_s()
-	lines.append("%s %s" % [tr("HUD_KILLS"), tr("HUD_KILLS_CAP").format({
-		"given": Hourglass.format_seconds(roundi(Hourglass.kill_bonus_given_s())),
-		"cap": Hourglass.format_seconds(roundi(cap))})])
-	# v5: Blizny i Złom bez miejsca w panelu (pakiet 2 §5) – w podpowiedzi klepsydry
-	lines.append("%s %d · %s %d" % [tr("HUD_SCARS"), int(((snap.get("cellar_panel", {}) as Dictionary).get(
-		"scar_tree", {}) as Dictionary).get("scars", Meta.scars)), tr("HUD_SCRAP"), Run.scrap])
-	if Hourglass.is_paused():
-		lines.append(tr("HUD_SAND_PAUSED"))
-	for c: Dictionary in EffectChips.group_penalties(snap.get("chips", [])):
-		var t := EffectChips.penalty_tip(c) if EffectChips.is_penalty(c) else \
-			tr(str(c.get("label_key", ""))).format(c.get("args", {}))
-		var rem := float(c.get("remaining_s", 0.0))
-		lines.append("%s %s" % [t, Hourglass.format_seconds(ceili(rem))] if rem > 0.0 else t)
-	return "\n".join(lines)
-
-
 func _mono_mat() -> ShaderMaterial:
 	if _mono == null:
 		_mono = ShaderMaterial.new()
@@ -256,9 +230,3 @@ func _mono_mat() -> ShaderMaterial:
 		_mono.set_shader_parameter(&"col_light", Pal.FLESH_DARK)
 		_mono.set_shader_parameter(&"soft", true)
 	return _mono
-
-
-## Tempo bez zbędnych zer: 1.0, 0.95, 0.9 (jak HourglassHud – AC M1 „1.0 S/S”).
-static func _rate_text(rate: float) -> String:
-	var t := "%.2f" % rate
-	return t.substr(0, t.length() - 1) if t.ends_with("0") else t

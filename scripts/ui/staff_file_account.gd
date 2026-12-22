@@ -1,9 +1,12 @@
 # StaffFileAccount – kwit konta pod zdjęciem w AKTACH PRACOWNIKA: ikona i duża liczba Udziałów (jak czas na raporcie
-# podsumowania), pod nimi przycisk RESET. Liczba przelicza się po zmianie, przy braku środków mignie `alarm`.
+# podsumowania) i tuż obok mały RESET (strzałka; opis w dymku ekranu) – jedna linijka. Liczba przelicza się po
+# zmianie, przy braku środków mignie `alarm`.
 class_name StaffFileAccount
 extends Control
 
-const SIZE := Vector2(400, 262)
+const SIZE := Vector2(406, 150)  # widoczny papier: x 3…403, y 12…140
+const LINE_Y := 95.0  # środek linijki
+const RESET := 60.0
 const BLINK_STEP := 0.12
 const COUNT_S := 0.35  # ROBOCZE
 
@@ -19,16 +22,17 @@ func _init() -> void:
 	size = SIZE
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(StaffFileBits.paper(&"staff_file_account", SIZE))
-	StaffFileBits.put(self, StaffFileBits.silk(tr("HUD_SCARS"), 16, Pal.BONE), Rect2(60, 23, 300, 24))
+	StaffFileBits.put(self, StaffFileBits.silk(tr("HUD_SCARS"), 16, Pal.BONE), Rect2(60, 23, 316, 24))
 	var ic := UiAssets.boxed(&"icon_shares", Vector2(66, 66))
-	ic.position = Vector2(64, 74)
+	ic.position = Vector2(60, LINE_Y - 33.0)
 	add_child(ic)
-	_num = StaffFileBits.put(self, StaffFileBits.number(Pal.VOID), Rect2(148, 68, 236, 76))
+	_num = StaffFileBits.put(self, StaffFileBits.number(Pal.VOID), Rect2(134, LINE_Y - 38.0, 178, 76),
+		HORIZONTAL_ALIGNMENT_RIGHT)
 	_num.name = "Number"
-	reset = StaffFileButton.create(tr("UI_FILE_RESET"), Vector2(312, 60))
+	reset = StaffFileButton.create_reset(Vector2(RESET, RESET))
 	reset.name = "Reset"
 	reset.focus_mode = Control.FOCUS_NONE
-	reset.position = Vector2(60, 158)
+	reset.position = Vector2(384.0 - RESET + StaffFileButton.DROP, LINE_Y - RESET * 0.5)
 	add_child(reset)
 
 

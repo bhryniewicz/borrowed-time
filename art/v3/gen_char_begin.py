@@ -7,7 +7,7 @@ Pixel art ×2 (Nearest), tylko tokeny palety, światło z lewej-góry, dither Ba
   3 rygiel:         begin_door.png (wrota), begin_bar.png (sztaba), begin_staple.png (skobel)
   4 identyfikator:  begin_badge.png (plakietka z klipsem, okienko na glif postaci) – z poprzedniej tury, do porównania
 Każda część (poza wysięgnikiem) ma stan *_hover i *_off.
-Poświata wybranego kamienia: stone_halo.png – ten sam przepis co aureola towaru w sklepie (gen_shop_slot_halo.py).
+Poświata wybranego kamienia: stone_glow_rim.png (ciasna obwódka światła) + stone_glow_soft.png (szeroka, miękka).
 Używane też przez gen_summary_art.py (Px, paper, noise, rivet, RED).
 Użycie: python3 art/v3/gen_char_begin.py
 """
@@ -377,9 +377,9 @@ def bolt(st):
     s.save("begin_staple%s.png" % suf)
 
 
-def halo():
-    """Kamień 108×136 (ścięte rogi 14) + PAD; parametry jak aureola slotu sklepu."""
-    pad, w, h, cut = 44, 108, 136, 14
+def glow():
+    """Kamień 108×136 (ścięte rogi 14) + PAD; dwie białe maski krycia – kolor postaci nakłada gra (CharStoneRow)."""
+    pad, w, h, cut = 56, 108, 136, 14
     im = Image.new("L", (w + 2 * pad, h + 2 * pad), 0)
     a, b = pad, pad
     e, f = pad + w - 1, pad + h - 1
@@ -387,16 +387,14 @@ def halo():
                                 (a, f - cut), (a, b + cut)], fill=255)
     m = np.asarray(im) > 127
     d = ndimage.distance_transform_edt(~m)
-    g = ndimage.gaussian_filter(np.clip(.18 * np.exp(-d / 4.5) + .5 * np.exp(-d / 17.0), 0, 1), 2.5)
-    fade = np.clip((pad - d) / 14.0, 0, 1)  # do zera przed krawędzią pliku
-    g = np.where(m, 1.0, g * fade)
-    k = np.clip(d / 20.0, 0, 1)[:, :, None]
-    out = np.zeros(m.shape + (4,), np.uint8)
-    near, far = np.array(rgb("flesh-dark"), float), np.array(rgb("ash-light"), float)
-    out[:, :, :3] = (near * (1 - k) + far * k).astype(np.uint8)
-    out[:, :, 3] = np.clip(g * 255, 0, 255).astype(np.uint8)
-    Image.fromarray(out, "RGBA").save(os.path.join(OUT, "stone_halo.png"))
-    print("stone_halo.png", out.shape[1], out.shape[0])
+    fade = np.clip((pad - d) / 18.0, 0, 1)  # do zera przed krawędzią pliku
+    rim = np.clip(1.0 - (d - 1.5) / 3.5, 0, 1) ** 1.4
+    soft = np.clip(.6 * np.exp(-d / 9.0) + .7 * np.exp(-d / 26.0), 0, 1) * fade
+    for name, g in (("rim", ndimage.gaussian_filter(rim, .7)), ("soft", ndimage.gaussian_filter(soft, 2.0))):
+        out = np.full(m.shape + (4,), 255, np.uint8)
+        out[:, :, 3] = np.clip(np.where(m, 1.0, g) * 255, 0, 255).astype(np.uint8)
+        Image.fromarray(out, "RGBA").save(os.path.join(OUT, f"stone_glow_{name}.png"))
+        print(f"stone_glow_{name}.png", out.shape[1], out.shape[0])
 
 
 if __name__ == "__main__":
@@ -406,4 +404,4 @@ if __name__ == "__main__":
         sign(state)
         bolt(state)
     sign_bar()
-    halo()
+    glow()

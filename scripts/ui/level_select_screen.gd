@@ -3,12 +3,14 @@
 #   krok 2 „zlecenia” – trzy druki obok siebie (LevelOrderForm) na przygaszonym mini arcie Kręgu; klik w druk od razu
 #   startuje poziom. Przycisków nie ma – `ui_cancel` cofa o krok, z kroku 1 – `back_pressed`.
 # Dokumenty stoją na środku pola pod sztandarem. Klawiatura i pad: `ui_left/right/up/down` (i WASD) – teczka albo druk,
-# `ui_accept` – otwórz / zacznij. Otwarcie myszą nie zaznacza druku (robi to dopiero kursor), z klawiatury – od razu.
+# `ui_accept` – otwórz / zacznij. Nic nie jest wskazane, dopóki kursor na coś nie najedzie albo gracz nie użyje
+# klawiatury / pada (pierwszy ruch wskazuje domyślną teczkę lub druk, dopiero następny przesuwa).
 # Na dole opcjonalny pasek wznowienia przerwanej gry (`resume_pressed`; z klawiatury strzałką w dół z drugiego rzędu).
 # Reguły (co otwarte, zamknięte, zrobione) i liczby daje logika – `snapshot().levels` (LevelEnterFlow.levels()); ekran
 # tylko pokazuje. Wybór druku wysyła `chosen` raz i blokuje wejście, dopóki przepływ (LevelEnterFlow:
 # pieczątka → begin_life) nie zdejmie ekranu albo nie zawoła `release()`.
-# Pierwsze wejście w Krąg: zdjęcia na jego drukach malują się pędzlem (LevelEnterFlow.take_unseen).
+# Druk odblokowany, a jeszcze niewidziany (LevelEnterFlow.take_unseen), wypełnia się raz: kłódka, malowanie, maszyna do
+# pisania (LevelOrderReveal); klik albo `ui_accept` w trakcie pomija animację i nic nie wybiera.
 # Przejście: teczki gasną, mini art wchodzi z lekkiego zbliżenia, druki wsuwają się od dołu po kolei (STEP_S);
 # „Ogranicz ruch” – od razu.
 class_name LevelSelectScreen
@@ -29,7 +31,7 @@ const STEP_S := 0.32
 const STAGGER_S := 0.07
 const FADE_IN_S := 0.25  # wyjście z czerni po zasłonie wyboru postaci
 const SLIDE := 90.0
-const PAINT_GAP_S := 0.3  # odstęp startu malowania kolejnych druków
+const REVEAL_GAP_S := 0.6  # odstęp, gdy naraz wypełnia się kilka druków
 const RESUME := Rect2(400, 992, 1120, 64)
 const ON_RESUME := 100  # wskaźnik na pasku wznowienia
 const DIRS: Dictionary = {&"ui_left": Vector2i.LEFT, &"ui_right": Vector2i.RIGHT, &"ui_up": Vector2i.UP,
@@ -43,6 +45,7 @@ var _args: Dictionary = {}
 var _data: Dictionary = {}  # snapshot().levels
 var _busy := false
 var _sent := false  # druk zatwierdzony – pieczątka w toku, ekran nie przyjmuje wejścia
+var _shown := false  # teczka / pasek pod `cursor` ma efekt wskazania
 var _stick := {}  # akcja → gałka wychylona (jeden krok na wychylenie)
 var _banner: ScreenBanner
 var _art: TextureRect
@@ -82,7 +85,7 @@ func _ready() -> void:
 	if not _resume_data().is_empty():
 		_build_resume()
 	_banner = ScreenBanner.attach(self, "UI_LEVEL_BOARD_TITLE")
-	_point(clampi(int(_data.get("circle", 1)), 1, maxi(1, _cases.size())))
+	cursor = clampi(int(_data.get("circle", 1)), 1, maxi(1, _cases.size()))
 	if int(_args.get("step", 1)) == 2:
 		_open_circle(int(_args.get("circle", cursor)), false)
 	else:
@@ -208,7 +211,7 @@ func _build_resume() -> void:
 	_resume.size = RESUME.size
 	var r := Rect2(Vector2.ZERO, RESUME.size)
 	_resume.draw.connect(func() -> void:
-		if cursor == ON_RESUME:
+		if _shown and cursor == ON_RESUME:
 			LevelPaper.outline(_resume, r.grow(7), Pal.BONE_SHADE, 3.0))
 	_resume.add_child(LevelPaper.rect(Rect2(Vector2(6, 6), r.size), Pal.INK))
 	_resume.add_child(LevelPaper.rect(r, Pal.INK))
@@ -224,7 +227,8 @@ func _build_resume() -> void:
 	b.seal = false
 	b.focus_mode = Control.FOCUS_NONE
 	b.pressed.connect(_resume_now)
-	b.mouse_entered.connect(_point.bind(ON_RESUME))
+	b.mouse_entered.connect(_point.bind(ON_RESUME, true))
+	b.mouse_exited.connect(_point.bind(ON_RESUME, false))
 	_resume.add_child(b)
 	b.size = b.get_combined_minimum_size().max(Vector2(230, 64))
 	b.position = Vector2(r.size.x - b.size.x, 0)
@@ -240,7 +244,8 @@ func _open_circle(n: int, animate: bool) -> void:
 		return
 	circle = n
 	level = 0
-	_point(n)
+	cursor = n
+	_point(n, _by_keys)  # po otwarciu myszą powrót do teczek nic nie zaznacza
 	_art.texture = UiAssets.texture(StringName(str(c.get("art_id", ""))), Vector2i(1920, 1080))
 	_build_orders()
 	_want = int(_data.get("level", 0)) if n == int(_data.get("circle", 0)) else 0  # ostatnio wybrany
@@ -251,9 +256,22 @@ func _open_circle(n: int, animate: bool) -> void:
 	if _by_keys:
 		point_form(_want)
 	_show_step(animate)
-	if LevelEnterFlow.take_unseen(c):
-		for f in _forms:
-			f.paint(STEP_S + (f.level - 1) * PAINT_GAP_S)
+	LevelEnterFlow.mark_circle_seen(c)
+	var wait := STEP_S * 1.6 if animate else STEP_S
+	for f in _forms:
+		if LevelEnterFlow.take_unseen(n, c["levels"][f.level - 1]):
+			f.reveal(wait, f.level > 1)
+			wait += REVEAL_GAP_S
+
+
+## Kończy trwające wypełnianie druków; false – nic nie trwało.
+func _skip_reveal() -> bool:
+	var any := false
+	for f in _forms:
+		if circle > 0 and f.revealing():
+			f.skip_reveal()
+			any = true
+	return any
 
 
 func _back() -> void:
@@ -342,6 +360,11 @@ func _settle() -> void:
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
 		return
+	var mb := event as InputEventMouseButton
+	if mb != null:
+		if mb.pressed and not mb.double_click and mb.button_index == MOUSE_BUTTON_LEFT and not _busy and _skip_reveal():
+			get_viewport().set_input_as_handled()
+		return
 	var dir := _dir(event)
 	if dir != Vector2i.ZERO:
 		if _busy or _sent:
@@ -378,7 +401,9 @@ func _dir(event: InputEvent) -> Vector2i:
 
 func _step_board(d: Vector2i) -> void:
 	var to := cursor
-	if cursor == ON_RESUME:
+	if not _shown:
+		pass
+	elif cursor == ON_RESUME:
 		to = ROW + 1 if d == Vector2i.UP else cursor
 	elif d.x != 0:
 		to = clampi(cursor + d.x, 1, _cases.size())
@@ -388,7 +413,7 @@ func _step_board(d: Vector2i) -> void:
 		to = ON_RESUME
 	elif d.y < 0 and cursor > ROW:
 		to = cursor - ROW
-	_point(to)
+	_point(to, true)
 
 
 ## Druk obok (także zablokowany – pokazuje warunek); pierwszy ruch wskazuje domyślny.
@@ -400,13 +425,15 @@ func _step_orders(dx: int) -> void:
 
 
 func _accept() -> void:
-	if _busy or _sent:
+	if _busy or _sent or _skip_reveal():
 		return
 	if circle > 0:
 		if level == 0:
 			point_form(_want)
 		else:
 			form(level).activate()
+	elif not _shown:
+		_point(cursor, true)
 	elif cursor == ON_RESUME:
 		_resume_now()
 	else:
@@ -415,10 +442,13 @@ func _accept() -> void:
 		_by_keys = false
 
 
-## Wskaźnik tablicy (klawiatura, pad albo najechanie myszą) – zawsze jeden.
-func _point(n: int) -> void:
+## Wskaźnik tablicy (klawiatura, pad albo najechanie myszą) – zawsze jeden; `on` false – wskazanie z `n` schodzi.
+func _point(n: int, on: bool) -> void:
+	if not on and n != cursor:
+		return
 	cursor = n
+	_shown = on
 	for c in _cases:
-		c.point(c.circle == n)
+		c.point(on and c.circle == n)
 	if _resume != null:
 		_resume.queue_redraw()

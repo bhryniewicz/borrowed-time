@@ -53,7 +53,6 @@ func _ready() -> void:
 	_frame.title_key = "UI_BR_HOOKS_TITLE"
 	_frame.crumb_key = "UI_THE_HOOKS"
 	_frame.hint_key = "UI_BR_HINT_HOOKS"
-	_frame.say_key = "UI_DEMON_SAY_HOOKS"
 	_frame.back_pressed.connect(_back_to_cellar)
 	_frame.crumb_pressed.connect(func() -> void: close_requested.emit())
 	add_child(_frame)

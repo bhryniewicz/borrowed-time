@@ -1,9 +1,9 @@
-# SummarySheet – druk raportu UNDEVIL INC. na ekranie podsumowania (22.12.2026: ten sam papier i pasek nagłówka co
-# druki Ocalonego). Papier = ilustracja `form_report` (filtr liniowy, art/v3/gen_summary_art.py), teksty = UI pikselowe.
-# Wejście wg jednego zegara `_t`: kartka wyjeżdża z góry jak z drukarki, potem kolejne linie wbijają się w papier
-# (`add_line`: skala PUNCH → 1, wstrząs linii, tusz ciemnieje), liczby nabijają się od 0 (`count`), a pieczątki
-# (`add_stamp`) spadają i drgają kartką. Kolejność i chwile ustala kolejność wywołań `add_*`. `finish()` – od razu stan
-# końcowy (klik, „Ogranicz ruch”, samouczek). Tylko wygląd – treść buduje LifeSummaryScreen.
+# SummarySheet – druk raportu UNDEVIL INC. na ekranie podsumowania (poprawki 23.12.2026: pasek odsunięty od góry,
+# równe marginesy, pismo maszynowe DocFont). Papier = ilustracja `form_report` (filtr liniowy, gen_summary_art.py).
+# Wejście wg jednego zegara `_t`: kartka wyjeżdża z góry jak z drukarki, potem kolejno piszą się teksty (`type`,
+# SummaryTypewriter), czas nabija się od zera (`count`), a pieczątki (`add_stamp`) spadają i drgają kartką. Chwile
+# ustala kolejność wywołań. `finish()` – od razu stan końcowy (klik, „Ogranicz ruch”, samouczek).
+# Tylko wygląd – treść buduje LifeSummaryScreen.
 class_name SummarySheet
 extends Control
 
@@ -11,24 +11,18 @@ signal finished
 
 const ART := &"form_report"
 const SIZE := Vector2(800, 830)
-const TEXT_X := 60.0
-const TEXT_W := 710.0
+const BAND_X := 22.0  # paski i kreski na papierze: 22…778 (gen_summary_art.py)
+const TEXT_X := 32.0
+const TEXT_W := 736.0
 const FIELD := Rect2(478, 652, 300, 150)  # przerywane pole pieczątki (gen_summary_art.py: Report.FIELD)
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.55
-const SLIDE_S := 0.42
+const SLIDE_S := 0.38
 const SLIDE_STEP := 6.0  # wysuwanie skokami (drukarka)
-const PUNCH := 1.15
-const PUNCH_S := 0.08
-const DARKEN_S := 0.12  # tusz ciemnieje po uderzeniu
-const FAINT := 0.35
-const COUNT_S := 0.4
 const STAMP_FROM := 2.2
 const STAMP_FALL_S := 0.14
 const STAMP_SOUND := "stamp_hit"
-const LINE_SOUND := "papyrus_line"
-## Drganie linii / kartki po uderzeniu (całe px, bez RNG)
-const LINE_SHAKE := [Vector2(2, 2), Vector2(-2, -1), Vector2(1, 1)]
+## Drganie kartki po uderzeniu (całe px, bez RNG)
 const SHEET_SHAKE := [Vector2(3, 5), Vector2(-3, -3), Vector2(2, 3), Vector2(-2, -2), Vector2(1, 1)]
 const SHAKE_STEP_S := 0.034
 
@@ -36,8 +30,9 @@ var _t := 0.0
 var _next_at := SLIDE_S  # chwila następnego elementu
 var _playing := false
 var _body: Control
-var _lines: Array[Dictionary] = []  # {node, at, pos}
-var _counts: Array[Dictionary] = []  # {label, value, format, at}
+var _writer := SummaryTypewriter.new()
+var _marks: Array[Dictionary] = []  # {node, at} – ikony
+var _counts: Array[Dictionary] = []  # {label, value, format, at, dur}
 var _stamps: Array[Dictionary] = []  # {node, at}
 var _sounds: Array[Dictionary] = []  # {at, id} – jeszcze niezagrane
 
@@ -69,30 +64,30 @@ func body() -> Control:
 	return _body
 
 
-## Linia raportu wbijana w papier; `slot_s` – po ilu sekundach rusza następny element.
-func add_line(r: Rect2, slot_s: float) -> Control:
-	var n := Control.new()
-	n.position = r.position
-	n.size = r.size
-	n.pivot_offset = Vector2(0, r.size.y * 0.5)
-	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	n.visible = false
-	_body.add_child(n)
-	_lines.append({"node": n, "at": _next_at, "pos": r.position})
-	_sounds.append({"at": _next_at + PUNCH_S, "id": LINE_SOUND})
+## Etykiety (już na kartce) piszą się jedna po drugiej przez `slot_s`; potem rusza następny element.
+func type(labels: Array[Label], slot_s: float) -> void:
+	_writer.add(labels, _next_at, slot_s)
 	_next_at += slot_s
-	return n
 
 
-## Liczba ostatnio dodanej linii nabija się od 0 do `value`; `format` – Callable(float) -> String.
-func count(label: Label, value: float, format: Callable) -> void:
-	_counts.append({"label": label, "value": value, "format": format, "at": float(_lines[-1]["at"]) + PUNCH_S})
+## Ikona pojawia się razem z następnym elementem.
+func mark(node: Control) -> void:
+	node.visible = false
+	_marks.append({"node": node, "at": _next_at})
 
 
-## Pieczątka (węzeł z pivotem w środku) spada na kartkę; następny element rusza po `slot_s`.
-func add_stamp(stamp: Control, slot_s: float) -> void:
+## Liczba nabija się od 0 do `value` przez `dur`; `format` – Callable(float) -> String.
+func count(label: Label, value: float, format: Callable, dur: float) -> void:
+	label.visible = false
+	_counts.append({"label": label, "value": value, "format": format, "at": _next_at, "dur": dur})
+	_next_at += dur
+
+
+## Pieczątka (węzeł z pivotem w środku) spada na kartkę po `wait_s`; następny element rusza po `slot_s` od startu.
+func add_stamp(stamp: Control, wait_s: float, slot_s: float) -> void:
 	stamp.visible = false
 	_body.add_child(stamp)
+	_next_at += wait_s
 	_stamps.append({"node": stamp, "at": _next_at})
 	_sounds.append({"at": _next_at + STAMP_FALL_S, "id": STAMP_SOUND})
 	_next_at += slot_s
@@ -101,6 +96,7 @@ func add_stamp(stamp: Control, slot_s: float) -> void:
 func play() -> void:
 	_playing = true
 	_t = 0.0
+	_writer.reset()
 	AudioHub.play("papyrus_unroll")
 	_apply()
 
@@ -120,15 +116,15 @@ func _process(delta: float) -> void:
 	_t += delta
 	while not _sounds.is_empty() and _t >= float(_sounds[0]["at"]):
 		AudioHub.play(str((_sounds.pop_front() as Dictionary)["id"]))
+	_writer.click(_t)
 	_apply()
-	if _t >= _end_s():
+	if _t >= duration():
 		finish()
 
 
-func _end_s() -> float:
+## Ile trwa całe wejście kartki [s].
+func duration() -> float:
 	var end := _next_at
-	for c in _counts:
-		end = maxf(end, float(c["at"]) + COUNT_S)
 	for s in _stamps:
 		end = maxf(end, float(s["at"]) + STAMP_FALL_S + SHAKE_STEP_S * SHEET_SHAKE.size())
 	return end
@@ -147,24 +143,20 @@ func _apply() -> void:
 		n.scale = Vector2.ONE * lerpf(STAMP_FROM, 1.0, pow(clampf(k, 0.0, 1.0), 2.0))
 		n.modulate.a = clampf(k * 1.6, 0.0, 1.0)
 		if ScreenFX.enabled():
-			shift += _shake(SHEET_SHAKE, _t - float(s["at"]) - STAMP_FALL_S)
+			shift += _shake(_t - float(s["at"]) - STAMP_FALL_S)
 	_body.position = Vector2(0, -up) + shift
-	for l in _lines:
-		_apply_line(l["node"], l["pos"], _t - float(l["at"]))
+	_writer.apply(_t)
+	for m in _marks:
+		(m["node"] as Control).visible = _t >= float(m["at"])
 	for c in _counts:
-		var k := clampf((_t - float(c["at"])) / COUNT_S, 0.0, 1.0)
-		(c["label"] as Label).text = (c["format"] as Callable).call(float(c["value"]) * k)
-
-
-func _apply_line(n: Control, at: Vector2, t: float) -> void:
-	n.visible = t >= 0.0
-	n.scale = Vector2.ONE * lerpf(PUNCH, 1.0, clampf(t / PUNCH_S, 0.0, 1.0))
-	n.modulate.a = lerpf(FAINT, 1.0, clampf((t - PUNCH_S) / DARKEN_S, 0.0, 1.0))
-	n.position = at + _shake(LINE_SHAKE, t - PUNCH_S)
+		var k := clampf((_t - float(c["at"])) / maxf(float(c["dur"]), 0.001), 0.0, 1.0)
+		var l: Label = c["label"]
+		l.visible = _t >= float(c["at"])
+		l.text = (c["format"] as Callable).call(float(c["value"]) * k)
 
 
 ## Krok drgania po `t` s od uderzenia (przed nim i po ostatnim kroku – zero).
-static func _shake(steps: Array, t: float) -> Vector2:
-	if t < 0.0 or t >= SHAKE_STEP_S * steps.size():
+static func _shake(t: float) -> Vector2:
+	if t < 0.0 or t >= SHAKE_STEP_S * SHEET_SHAKE.size():
 		return Vector2.ZERO
-	return steps[int(t / SHAKE_STEP_S)]
+	return SHEET_SHAKE[int(t / SHAKE_STEP_S)]

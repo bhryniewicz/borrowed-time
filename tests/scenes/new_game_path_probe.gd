@@ -4,8 +4,9 @@
 # w Settings/Meta – czysty stan daje osobny katalog użytkownika (XDG_DATA_HOME). Log kroków: linie `NGP t=…`.
 # Użycie: XDG_DATA_HOME=<pusty> xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/new_game_path_probe.tscn --write-movie X.avi --fixed-fps 30 \
-#   [-- --locale=pl] [--menu] [--back] [--play=<s>] [--shots=<katalog>] [--film] [--hover-style=1|2]
+#   [-- --locale=pl] [--menu] [--back] [--play=<s>] [--shots=<katalog>] [--film] [--done=1] [--hover-style=1|2]
 #   --menu – ostrzeżenie i intro już widziane; --back – po drodze: z druków do teczek, z teczek do postaci i znowu
+#   --done=1 – poziom 1-1 już zaliczony (rekord 14:32), druk 1-2 świeżo odblokowany; gracz bierze poziom 2
 #   --film – wolniejsze teczki i druki: malowanie, kursor po drukach
 #   --play – sekundy gry w Piwnicy (0 – koniec po wejściu); --shots – zrzuty kluczowych kroków
 extends Node
@@ -22,6 +23,7 @@ var _go_back := false
 var _failed := false
 var _menu := false
 var _film := false
+var _done := false  # poziom 1-1 zaliczony
 
 
 func _ready() -> void:
@@ -49,6 +51,8 @@ func _move() -> void:
 			_shots = a.get_slice("=", 1)
 		elif a.begins_with("--hover-style="):
 			LevelOrderForm.hover_style = int(a.get_slice("=", 1))
+		elif a == "--done=1":
+			_done = true
 		elif a == "--film":
 			_film = true
 		elif a == "--back":
@@ -129,6 +133,13 @@ func _run() -> void:
 	_shot("1_menu")
 	var nl := menu._buttons.get_node_or_null("NewLife") as Control
 	await _press(nl)
+	if _done:
+		Settings.tutorial_skip = true  # samouczek ma już za sobą
+		Meta.levels_closed = ["1:1"] as Array[String]
+		Meta.level_times = {"1:1": 872.0}
+		Meta.circles_seen = [1] as Array[int]
+		Meta.levels_seen = ["1:1"] as Array[String]
+		Meta.last_level = 2
 	_log("clicked NEW LIFE; state=%s between=%s alive=%s" % [GameAPI.state, GameAPI.between_screen, Run.is_alive])
 	await _choose_path()
 	if _failed:
@@ -136,7 +147,7 @@ func _run() -> void:
 		get_tree().quit(1)
 		return
 	if _play_s <= 0.0:
-		await _wait(1.0)
+		await _wait(2.5 if _film else 1.0)
 		get_tree().quit()
 		return
 	# 5. Piwnica + samouczek + pierwsze decyzje
@@ -211,13 +222,20 @@ func _choose_path() -> void:
 		await _glide(ls.case_card(3))
 		await _wait(0.9)
 	await _press(ls.case_card(1))
-	await _wait(3.6 if _film else 1.8)  # malowanie druków
+	if _film:  # cały druk: kłódka, malowanie, maszyna do pisania
+		await _wait(0.8)
+		await _move_to(Vector2(960, 1040))
+		while ls.form(2 if _done else 1).revealing():
+			await _wait(0.1)
+		await _wait(1.2)
+	else:
+		await _wait(1.8)
 	_shot("4_druki")
 	if _film:
-		for n: int in [2, 1, 3, 2]:
+		for n: int in [1, 3] if _done else [2, 1]:
 			await _glide(ls.form(n))
 			await _wait(0.9)
-	await _press(ls.form(1))
+	await _press(ls.form(2 if _done else 1))
 	_log("clicked order; alive=%s" % Run.is_alive)
 	var stamp := await _wait_for(LevelEnterStamp, 2.0) as LevelEnterStamp
 	if stamp == null:

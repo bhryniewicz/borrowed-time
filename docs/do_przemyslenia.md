@@ -65,3 +65,18 @@ Towar w sklepie: godzina piasku teraz, spłata później.
 - **Kolejność ekranów:** śmierć → podsumowanie → odblokowanie – do potwierdzenia.
 - **Kręgi w danych:** 7 czy 9. Kierunek z rozmowy to 9, ale bez polecenia Kręgów nie realizować.
 - **Zieleń u hazardzisty:** do decyzji, czy zostaje.
+
+## 9. Intro przy pierwszym uruchomieniu (23.12)
+
+- **Co:** gdy gra startuje pierwszy raz, najpierw leci intro z kilkoma scenkami.
+- **Jak:** malowane plansze (ten sam pędzel co przy postaciach i drukach), z prostymi animacjami.
+- **Stan:** do rozpisania; autor ocenia, że to niedużo pracy przy dużym efekcie. Wcześniejsze ustalenie: 3 plansze, pomijalne jednym przyciskiem.
+
+## 10. Ekran główny (23.12)
+
+- **Stan:** do zmiany – autor chce go przerobić po obejrzeniu obecnego wyglądu.
+
+## 11. Wejście w bonus automatu (23.12)
+
+- **Co:** animacja wejścia w „Ostateczną próbę” ma zostać „chora”, kasynowa, ale bardziej firmowa i śmieszniejsza; nazwa „Ostateczna próba” do zmiany.
+- **Stan:** czeka na wybór motywu przez autora.

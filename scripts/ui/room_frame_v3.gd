@@ -1,8 +1,8 @@
 # Rama pełnoekranowa Zaplecza v3 (pakiet E3, D178; wzorce `Screens/flow/11-backroom`, `Screens/reframed/room-*`):
 # górny pasek (`‹ BACK TO THE CELLAR · ESC`, tytuł 32, `■ n WAITING`, Krew · Dusze · Złom · Gniazda · klepsydra),
-# pole treści w ramce (12, 84) 1896×896 i dolny pas jak w Piwnicy J4 (J4BottomStrip + J4DemonBar – instancje, bez
-# edycji): z lewej okruszek `BACKROOM › CHOIR` albo żetony mapy, demon z dymkiem (stała kwestia pomieszczenia – W2,
-# Q-132 a), z prawej podpowiedź. Ekran pomieszczenia leży w RoomLayer Piwnicy (pole gry); rama rysuje się w
+# pole treści w ramce (12, 84) 1896×896 i dolny pas jak w Piwnicy J4 (J4BottomStrip – instancja, bez
+# edycji): z lewej okruszek `BACKROOM › CHOIR` albo żetony mapy,
+# z prawej podpowiedź. Ekran pomieszczenia leży w RoomLayer Piwnicy (pole gry); rama rysuje się w
 # układzie ekranu (`top_level`) i przykrywa prawy panel – wzorzec v3 ma własny pasek zasobów. Gdy Piwnica pokazuje
 # coś na TopLayer (Kajdany, Scena Demona, Koperta…), rama się chowa, żeby tego nie zasłaniać. UI tylko czyta
 # (Run, Hourglass, snapshot) – nic nie liczy.
@@ -16,18 +16,15 @@ const SCREEN := Vector2(1920, 1080)
 const TOP := Rect2(12, 12, 1896, 60)
 const FIELD := Rect2(12, 84, 1896, 896)
 const STRIP_Y := 984
-const DEMON_CENTER_X := 960.0  # D212 (recenzja 13.11): J4DemonBar v4 – ikona + dymek na środku dołu ekranu
 const CRUMB_AT := Vector2(30, 1006)
 const HINT_RIGHT := 1894
 const CHIP_H := 42
 const STRIP := preload("res://scenes/ui/hud/j4f/bottom_strip_j4.tscn")
-const DEMON := preload("res://scenes/ui/hud/j4f/demon_bar_j4.tscn")
 
 ## klucze tekstów (ustawia ekran przed dodaniem do drzewa)
 var title_key := ""
 var crumb_key := ""  # "" – bez okruszka (mapa Zaplecza ma żetony)
 var hint_key := ""
-var say_key := ""  # stała kwestia demona pomieszczenia (`UI_DEMON_SAY_<ROOM>`)
 
 ## warstwa treści w układzie ekranu 1920×1080 (ekran dodaje tu swoje węzły)
 var content: Control
@@ -43,7 +40,6 @@ var _slots: Label
 var _timer: Label
 var _timer_box: J4Box
 var _right: HBoxContainer
-var _demon: J4DemonBar
 var _top_layer: Node = null
 var _clock := 0.0
 
@@ -80,7 +76,7 @@ func _ready() -> void:
 	refresh()
 
 
-## Z01: rama na cały ekran (aspect=expand) – górny pasek u góry, dolny pas, demon, okruszek i podpowiedź przy dole.
+## Z01: rama na cały ekran (aspect=expand) – górny pasek u góry, dolny pas, okruszek i podpowiedź przy dole.
 func _fit() -> void:
 	if not is_inside_tree():
 		return
@@ -112,8 +108,6 @@ func _process(delta: float) -> void:
 	if _clock >= 0.25:
 		_clock = 0.0
 		refresh()
-	if _demon != null and Run.is_alive:
-		_demon.sync(SurvivorBits.state(), delta)
 
 
 # --- górny pasek ------------------------------------------------------------------------------------------------
@@ -220,13 +214,6 @@ func _build_bottom() -> void:
 		var c := chip_icon(&"icon_key", tr("UI_BR_CRUMB_FMT").format({"room": tr(crumb_key)}))
 		J4Bits.clickable(c, func() -> void: crumb_pressed.emit())
 		bottom_left.add_child(c)
-	_demon = DEMON.instantiate() as J4DemonBar
-	_demon.v4 = true  # D212: dymek z małą ikoną tylko, gdy demon mówi; bez popiersia i `CLICK HIM · COUNTER`
-	_demon.v4_center_x = DEMON_CENTER_X
-	_demon.position = Vector2.ZERO
-	ScreenFit.mark(_demon, &"start", &"end")
-	add_child(_demon)
-	# D212: demon nie mówi stale w pomieszczeniu – dymek tylko przy prawdziwej kwestii (`say_key` zostaje nieużywany)
 	if hint_key != "":
 		var h := J4Bits.label(tr(hint_key), &"LabelLabel", Pal.FLESH_DARK)
 		add_child(h)

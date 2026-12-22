@@ -8,13 +8,12 @@
 # Ruch (tylko podmianą położeń całymi pikselami): wejście – płytki wjeżdżają od dołu po kolei; najechanie – płytka
 # unosi się o HOVER_LIFT, obrys `bone`, nad nią krótka podpowiedź `PanelTooltip` (sama nazwa). Szczegóły – papirus
 # PerkScroll (ReelScroll): klik płytki albo najechanie dłuższe niż HOLD_S rozwija go nad paskiem (ikona, nazwa,
-# rodzaj, opis z liczbami, cena Paktu); klik obok / Esc / ponowny klik płytki zwija. `dip(true)` –
-# pasek zjeżdża w dół (gdy na środku dołu mówi demon), `dip(false)` – płytki wjeżdżają znowu po kolei.
+# rodzaj, opis z liczbami, cena Paktu); klik obok / Esc / ponowny klik płytki zwija.
 # `reduce_motion`: bez wjazdu, bez uniesienia (tylko obrys), ulepszenie bez animacji.
 # Układ (`layout`, 17.12 – życzenie autora „wersja z boku”): `&"bottom"` – rząd na dole pola gry (domyślny);
 # `&"side"` – kolumna przy prawej krawędzi pola gry (obok automatu), nad przyciskami ofert;
 # za długa kolumna zawija się w kolejną, w stronę środka pola. W bocznym płytki wjeżdżają zza automatu (od prawej),
-# najechanie przesuwa płytkę w lewo, papirus rozwija się na lewo od płytki, a dymek demona pasek omija (bez dip).
+# najechanie przesuwa płytkę w lewo, papirus rozwija się na lewo od płytki.
 # Poziomy (17.12): perk ma poziom 1…MAX_LEVEL (pole `level` wpisu; 0 = bez kropek) – kolor kamienia zależy od
 # poziomu (LEVEL_TINT: ciemny kamień / bordowy / kość) i pod płytką rząd kropek ●○○ / ●●○ / ●●● (tylko Pal).
 # `set_level(i, n)` – animacja ulepszenia: błysk `bone`, nowy kolor kamienia, kropka wbija się z góry, podskok.
@@ -35,7 +34,6 @@ const HOVER_LIFT := 8.0
 const ENTER_STEPS: Array[int] = [96, 48, 20, 6, 0]
 const STEP_S := 0.04
 const ENTER_STAGGER_S := 0.07
-const DIP_PX := 136.0
 const HOLD_S := 0.9  # najechanie tak długie rozwija papirus
 const SCROLL_GAP := 6.0  # papirus nad górną krawędzią płytek
 const TIP_GAP := 10
@@ -75,7 +73,6 @@ var _tip_name: Label
 var _scroll: PerkScroll
 var _hold := 0.0
 var _stone: Texture2D
-var _dip := false
 var _field_w := 0.0
 var _sig := ""
 ## `&"bottom"` (rząd na dole pola) albo `&"side"` (kolumna przy prawej krawędzi pola) – zmiana przez `set_layout`.
@@ -155,11 +152,6 @@ func _pitch_y() -> float:
 	return TILE.y + OUTLINE * 2.0 + DOTS_GAP + DOT + DOT_EDGE * 2.0 + SIDE_GAP
 
 
-## Pasek schowany pod dymkiem demona – tylko w układzie dolnym (boczna kolumna dymka nie zasłania).
-func _dipped() -> bool:
-	return _dip and not is_side()
-
-
 ## Poziom płytki `i` (0 = bez kropek).
 func level(i: int) -> int:
 	return int((_items[i] as Dictionary).get("level", 1)) if i >= 0 and i < _items.size() else 0
@@ -232,7 +224,7 @@ func _start_enter() -> void:
 		var t := _tiles[i]
 		t.set_meta(&"enter_dy", 0.0)
 		t.modulate.a = 1.0
-		if not Settings.reduce_motion and not _dipped():
+		if not Settings.reduce_motion:
 			t.set_meta(&"enter_dy", float(ENTER_STEPS[0]))
 			t.modulate.a = 0.0
 			t.set_meta(&"up_t", -1.0)
@@ -248,34 +240,9 @@ func tiles() -> Array[Control]:
 	return _tiles
 
 
-## Górna krawędź rzędu płytek w spoczynku (px rodzica; układ `&"bottom"`, bez zjazdu i uniesienia) – Piwnica stawia
-## nad nią dymek demona (18.12.2026); układ boczny – -1.
-func top_y() -> float:
-	if is_side():
-		return -1.0
-	var p := get_parent() as Control
-	var h := p.size.y if p != null else 1080.0
-	return h - BOTTOM_PAD - _dots_h() - TILE.y - OUTLINE * 2.0
-
-
 ## Uniesiona płytka (-1 = żadna) – dla sond i testów.
 func hovered() -> int:
 	return _hover
-
-
-## Pasek zjeżdża w dół (mówi demon – dymek na środku dołu) / wraca.
-func dip(on: bool) -> void:
-	if on == _dip:
-		return
-	_dip = on
-	if is_side():
-		return  # boczna kolumna stoi – dymek demona jej nie zasłania
-	if on:
-		_on_exit(_hover)
-		_scroll.close()
-		_layout()
-	else:
-		_start_enter()  # demon skończył – płytki wjeżdżają znowu po kolei
 
 
 ## Sondy: najechanie bez myszy (ten sam stan co mouse_entered).
@@ -288,7 +255,7 @@ func hover_tile(i: int) -> void:
 
 ## Rozwija papirus płytki `i` (klik / długie najechanie / sondy); ta sama płytka drugi raz – zwija.
 func toggle_scroll(i: int) -> void:
-	if i < 0 or i >= _tiles.size() or _dipped():
+	if i < 0 or i >= _tiles.size():
 		return
 	var it: Dictionary = _items[i]
 	if _scroll.is_open() and _scroll.item_id() == str(it.get("id", "")):
@@ -391,7 +358,7 @@ func _layout() -> void:
 	var n := _tiles.size()
 	var w := n * (TILE.x + OUTLINE * 2.0) + maxi(0, n - 1) * GAP
 	var x0 := roundf((fw - w) * 0.5)
-	var y0 := h - BOTTOM_PAD - _dots_h() - TILE.y - OUTLINE * 2.0 + (DIP_PX if _dip else 0.0)
+	var y0 := h - BOTTOM_PAD - _dots_h() - TILE.y - OUTLINE * 2.0
 	for i in n:
 		var t := _tiles[i]
 		var dy := float(t.get_meta(&"enter_dy", 0.0))
@@ -493,8 +460,6 @@ func _tick_upgrades(delta: float) -> void:
 
 
 func _on_enter(i: int) -> void:
-	if _dipped():
-		return
 	_hover = i
 	_hold = 0.0
 	var it: Dictionary = _items[i]

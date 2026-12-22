@@ -226,12 +226,6 @@ signal perk_option_chosen(payload: Dictionary)
 # M6 – Ocaleni, Alembik, pomocnicy (API.md §3)
 @warning_ignore("unused_signal")
 signal survivor_decided(payload: Dictionary)
-## Nieemitowane od 22.12.2026 (bez kart i Progu) – do usuniecia, gdy UI przestanie sie podpinac (tab_bits.gd).
-@warning_ignore("unused_signal")
-signal survivor_auto_routed(payload: Dictionary)
-## Nieemitowane od 22.12.2026 (bez kart i Progu) – do usuniecia, gdy UI przestanie sie podpinac (tab_bits.gd).
-@warning_ignore("unused_signal")
-signal survivor_to_threshold(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal alembic_started(payload: Dictionary)
 @warning_ignore("unused_signal")
@@ -280,12 +274,6 @@ signal trophy_burnt(payload: Dictionary)
 signal hook_bought(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal trophy_special_unseen(payload: Dictionary)
-## MARTWE od 21.12.2026 (Chor usuniety, nikt nie emituje) – zostaje, poki slucha go cellar.gd (RosaryPanel).
-@warning_ignore("unused_signal")
-signal rosary_offered(payload: Dictionary)
-## Nieemitowane od 22.12.2026 (bez Lat) – do usuniecia, gdy UI przestanie sie podpinac.
-@warning_ignore("unused_signal")
-signal years_changed(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal chute_upgraded(payload: Dictionary)
 ## Z08 (D207): nowy pierscien wykuty w Ladzie (Tlum) – efekt wbicia w sciane z iskrami (Grafik/Animator).
@@ -357,21 +345,6 @@ signal shackle_offer(payload: Dictionary)
 signal shackle_picked(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal shackle_skipped(payload: Dictionary)
-## Nieemitowane od 22.12.2026 (bez Lat) – do usuniecia, gdy UI przestanie sie podpinac.
-@warning_ignore("unused_signal")
-signal stage_sealed(payload: Dictionary)
-## Nieemitowane od 22.12.2026 (bez Lat) – do usuniecia, gdy UI przestanie sie podpinac.
-@warning_ignore("unused_signal")
-signal shackle_broken(payload: Dictionary)
-## Nieemitowane od 22.12.2026 (bez Lat) – do usuniecia, gdy UI przestanie sie podpinac.
-@warning_ignore("unused_signal")
-signal demon_scene_step(payload: Dictionary)
-## Nieemitowane od 22.12.2026 (bez Lat) – do usuniecia, gdy UI przestanie sie podpinac.
-@warning_ignore("unused_signal")
-signal game_won(payload: Dictionary)
-## Nieemitowane od 22.12.2026 (bez Lat) – do usuniecia, gdy UI przestanie sie podpinac.
-@warning_ignore("unused_signal")
-signal bloody_hour(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal circle_changed(payload: Dictionary)
 # M10 – drzewko Maszyny (API.md §3.y)
@@ -414,6 +387,9 @@ signal circle_done(payload: Dictionary)
 ## Obrazek teczki Kregu namalowany pierwszy raz: {circle}.
 @warning_ignore("unused_signal")
 signal circle_seen(payload: Dictionary)
+## Druk odblokowanego poziomu namalowany pierwszy raz: {circle, level}.
+@warning_ignore("unused_signal")
+signal level_seen(payload: Dictionary)
 ## Nastepny Krag otwarty (plansza circle_unlock): {circle}.
 @warning_ignore("unused_signal")
 signal circle_unlocked(payload: Dictionary)

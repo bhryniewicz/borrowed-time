@@ -79,3 +79,19 @@
 - Automat: Pieczęć = wild zastępujący wszystko oprócz czaszki; bonus tylko za 3 czaszki. Reset sklepu losuje nowe towary z większej puli.
 - Rozgrywka nazywa się „zlecenie” (nie „życie”). Lata i osierocone po nich rzeczy – usunąć; Kajdany na falach zostają.
 - Wejście w poziom: krople tuszu przy uderzeniu zostają; dym za logo w menu przygasić (grafika i tak do wymiany).
+
+## 23.12 – decyzje autora
+
+- **Font dokumentów:** maszynowy Special Elite (`DocFont`) na drukach zleceń, raporcie, opisie towaru; docelowo w większości papierów. Sztandary: Grenze Gotisch.
+- **Zieleń:** przygaszona, próbkowana z ilustracji autora (`grace #71b071`, `grace-dark #4f7751`) – „te odcienie mają zostać”. Skrypt `tools/remap_green.py`.
+- **Tła od autora:** Alembik, kredyt, przegrana, wygrana – malowane, nie przemalowywać. Kat/Spowiednik i tło menu do przerobienia przez autora.
+- **Akta:** utajniony wiersz = „Brak uprawnień”, „?” tylko na ikonie; zakładki w kolorze sztandaru z wydartym końcem; mały przycisk wstecz ze strzałką.
+- **Wybór postaci:** duży sztandar dopasowany do imienia, animacja wjazdu z falą, font 100; zaznaczenie = poświata bez ramek; przycisk startu autor zrobi sam. Odblokowanie: napis na dole fontem maszynowym.
+- **Druki zleceń:** zablokowany = pusty druk z kłódką na środku, pełna jasność; pierwsze odblokowanie: kłódka → malowanie → maszyna; tytuły per Krąg; obszarpane zdjęcia.
+- **Raport po zleceniu:** premie bez ikon, pisane maszynowo w ~3 s, czas od zera, pieczątki „Rekord” i firmy (wygrana).
+- **Sklep:** reset = 7. kamień, PŁATNY i drożejący, cena na kamieniu; opis towaru = druczek „Przedmiot nr …” bez pieczątek.
+- **Piwnica:** demon i jego dymki usunięte („zmienimy to potem inaczej”); tabela symboli automatu i dymek statystyk usunięte – gracz sam odkrywa.
+- **Kajdany → „Rozporządzenia”** (druki firmowe, nadzór nakłada sankcje); ekran zostawiony w obecnym stanie, autor wróci do niego później.
+- **Menu główne:** logo i przyciski niżej; tło do wymiany. Intro ze scenkami przy pierwszym uruchomieniu – do rozpisania.
+- **Ikony:** próby w Higgsfield (środowisko `borrowed-time`), ikony zakładek jednokolorowe; w promptach bez nazwy projektu.
+- **Papiery:** refaktor na jeden wzór po wyborze autora (propozycja: wniosek o nadgodziny + font maszynowy).

@@ -3,8 +3,10 @@
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/life_summary_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 40 -- \
 #   [--locale=pl] [--motion=reduced] [--rows=N] [--won=1] [--best=1] [--next-style=1|2|3] [--done=1] [--quit=<s>]
+#   [--center=1]
 #   --rows – ile wierszy premii (1..5, domyślnie 5); --won=1 – po wygranej (pieczątka); --best=1 – rekord czasu
 #   --next-style – wariant przycisku „dalej”; --done=1 – od razu gotowy ekran; --quit – wyjście po s sekundach
+#   --center=1 – wariant do porównania: druk na środku ekranu (tylko w sondzie)
 #   --buttons=1 – zamiast ekranu plansza 3 wariantów przycisku × 3 stany
 extends Node
 
@@ -23,6 +25,7 @@ func _ready() -> void:
 	var best := false
 	var done := false
 	var won := false
+	var center := false
 	var quit_s := 0.0
 	for a in OS.get_cmdline_user_args():
 		var v := a.get_slice("=", 1)
@@ -43,6 +46,8 @@ func _ready() -> void:
 			return
 		elif a == "--done=1":
 			done = true
+		elif a == "--center=1":
+			center = true
 		elif a.begins_with("--quit="):
 			quit_s = float(v)
 	Settings.persist = false
@@ -56,6 +61,9 @@ func _ready() -> void:
 		"level": 1, "time_s": 872.0, "scar_rows": rows, "scars_total": total, "kills": 128, "spared": 46,
 		"survivors": 7, "machines_built": 5})
 	add_child(s)
+	if center:
+		var holder := s.find_child("SheetHolder", true, false) as Control
+		holder.position = ((Vector2(1920, 1080) - SummarySheet.SIZE) * 0.5).round()
 	if done:
 		s.call(&"_finish_all")
 	if quit_s > 0.0:

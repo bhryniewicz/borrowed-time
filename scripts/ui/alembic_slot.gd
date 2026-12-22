@@ -190,8 +190,8 @@ func _process(delta: float) -> void:
 	_burst = maxf(0.0, _burst - delta)
 	var ready_now := str(chamber.get("state", "")) == "ready"
 	_work.modulate = Color.WHITE * (1.0 + _burst / BURST_S)
-	if ready_now:  # zieleń wnętrza jaśnieje bardziej niż kamień
-		_work.modulate *= Color(1.0, 1.1 + 0.35 * _pulse(), 1.0)
+	if ready_now:  # zieleń wnętrza jaśnieje nieco bardziej niż kamień (bez neonu)
+		_work.modulate *= Color(1.0 + 0.12 * _pulse(), 1.05 + 0.23 * _pulse(), 1.0 + 0.12 * _pulse())
 	_work.modulate.a = 1.0
 	var s := 0 if Settings.reduce_motion else int(_t * FX_FPS)
 	if (s != _step or _burst > 0.0 or ready_now) and _cage.visible:

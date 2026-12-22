@@ -3,14 +3,18 @@
 
 ROBOCZE (`placeholder`) – proceduralnie, do podmiany w ComfyUI. Bez tekstów: napisy, tabelę i zakładki rysuje gra.
   desk-bg.png     960×540   biurko w ciemności, dwie poświaty świec
-  file-folder.png 1384×960  skórzana teczka pod kartkami
-  file-sheet.png  1298×892  kartka akt (druk UNDEVIL INC.: pasek, 6 linijek wierszy, dziurki segregatora)
-  file-account.png 400×262  kwit konta udziałów, file-reset.png 620×430 druk okna resetu, file-ring.png kółko
+  file-folder.png 1377×898  okładka w barwie sztandaru ekranu, z wyraźnym brzegiem, pod kartkami
+  file-sheet.png  1298×836  kartka akt (druk UNDEVIL INC.: pasek, 6 linijek wierszy)
+  file-tabs.png   1152×288  zakładki z postrzępionym końcem, 8 kształtów × (tkanina, najechana, papier kartki)
+  file-corner.png 80×88     zagięty prawy dolny róg kartki
+  file-eyelet.png 26×26     okute oczko segregatora
+  file-account.png 406×150  kwit konta udziałów, file-reset.png 620×430 druk okna resetu
   file-photo.png  480×592   zdjęcie służbowe (kadr z char_screen_condemned)
 
-  tab_*.png, shares_*.png   ikony działów i waluty – pixel art ×2, tokeny palety (assets/ui/staff_file/)
+  tab_*.png, shares_arrow.png  ikony działów i waluty – pixel art ×2, tokeny palety (assets/ui/staff_file/)
+  back_{circle,square}{,_hover,_press}.png  mały przycisk „wróć” (BackButton) – pixel art ×2 (assets/ui/back/)
 
-Uruchom: python3 art/v3/gen_staff_file.py [desk folder forms ring icons photo]
+Uruchom: python3 art/v3/gen_staff_file.py [desk folder forms eyelet icons back photo]
 Wynik: assets/sprites/v3/scar_tree/, assets/ui/staff_file/
 """
 import os
@@ -23,9 +27,16 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(REPO, "assets", "sprites", "v3", "scar_tree")
-FOLDER = (1384, 960)
-PAGE = (1298, 892)  # StaffFilePage.SIZE
-RING_Y = (190, 446, 702)  # środki dziurek (px kartki) – StaffFileSheet.RING_Y
+FOLDER = (1377, 898)
+PAD = 24  # margines okładki na cień
+PAGE = (1298, 836)  # StaffFilePage.SIZE
+PAGE_IN = (39, 30)  # położenie kartki na okładce (ScarTreeScreen: PAGE_AT - FOLDER)
+STRIP = (1278, 126)  # pas papieru aktywnej zakładki: od x kartki, szerokość (StaffFileTab.STRIP_X)
+JOIN = 16  # wtopienie zakładki w kartkę
+TAB = (112, 84)  # ScarTreeScreen.TAB
+TAB_Y = (20, 95)  # pierwsza zakładka od góry kartki (ScarTreeScreen: TABS.x + PAPER - PAGE_AT), odstęp
+CELL, CELL_AT = (144, 96), (16, 6)  # pole atlasu zakładek i zakładka w nim (StaffFileTab)
+CORNER, CORNER_BOX = 50, (80, 88)  # zagięcie i jego obrazek (StaffFilePage.CORNER_BOX)
 
 
 def noise(h, w, cell, seed, octaves=4):
@@ -106,27 +117,47 @@ def desk():
     save("desk-bg.png", kuwahara(base.astype(np.float32), 3) * vig[..., None])
 
 
+def cloth(h, w, seed):
+    """Oprawa w barwie sztandaru ekranu (ScreenBanner): średnia i rozrzut z jego tkaniny."""
+    flag = np.asarray(Image.open(os.path.join(REPO, "assets/ui/banner/flag-mid.png")).convert("RGBA"), np.float32) / 255
+    px = flag[flag[..., 3] > 0.8][:, :3]
+    lo, hi = np.percentile(px, 4, axis=0), np.percentile(px, 96, axis=0) * 1.1
+    n = 0.75 * noise(h, w, 60, seed, 5) + 0.25 * cv2.resize(noise(h, w // 14 + 2, 3, seed + 9), (w, h))
+    return mix(lo, hi, n)
+
+
 def folder():
-    """Skórzana teczka pod kartkami (kartka i jej treść to osobne węzły – wertowanie)."""
+    """Okładka pod kartkami: równy brzeg z obrysem `void`, światło z lewej-góry, cień kartki w środku."""
     W, H = FOLDER
-    P = 24  # margines na cień
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    n = (noise(H, W, 26, 3, 4) - 0.5) * 5
-    d = np.minimum(np.minimum(xx - P, W - P - xx), np.minimum(yy - P, H - P - yy)) + n
-    f = smooth(-0.8, 0.8, d)
-    sh = cv2.GaussianBlur(np.roll(f, (12, 8), (0, 1)), (0, 0), 9) * 0.7
-    leather = mix((0.15, 0.055, 0.075), (0.30, 0.10, 0.13), noise(H, W, 70, 5, 6))
-    leather *= (0.75 + 0.35 * smooth(0, 14, d))[..., None]
+    left, top = np.minimum(xx - PAD, 9e3), yy - PAD
+    right, bot = W - PAD - 1 - xx, H - PAD - 1 - yy
+    d = np.minimum(np.minimum(left, right), np.minimum(top, bot))
+    f = (d >= 0).astype(np.float32)
+    sh = cv2.GaussianBlur(np.roll(f, (10, 8), (0, 1)), (0, 0), 8) * 0.7
+    col = cloth(H, W, 5)
+    lit = np.minimum(left, top) < np.minimum(right, bot)
+    rim = (d >= 2) & (d < 5)
+    col = np.where((rim & lit)[..., None], col * 1.7 + 0.04, col)
+    col = np.where((rim & ~lit)[..., None], col * 0.5, col)
+    col = np.where(((d >= 0) & (d < 2))[..., None], np.float32((27, 26, 29)) / 255, col)
+    page = np.zeros((H, W), np.float32)
+    x, y = PAGE_IN
+    page[y + 12:y + PAGE[1] - 10, x + 3:x + PAGE[0] - 3] = 1
+    col = col * (1 - 0.62 * cv2.GaussianBlur(np.roll(page, (5, 4), (0, 1)), (0, 0), 5))[..., None]
     out = np.zeros((H, W, 4), np.float32)
     a = f + sh * (1 - f)
-    out[..., :3] = leather * (f / np.maximum(a, 1e-4))[..., None]
+    out[..., :3] = col * (f / np.maximum(a, 1e-4))[..., None]
     out[..., 3] = a
     save("file-folder.png", out)
 
 
 def forms():
-    """Druki UNDEVIL INC. tego ekranu (papier i pasek z gen_work_form.Form): kartka akt, kwit konta, okno resetu."""
+    """Druki UNDEVIL INC. tego ekranu (papier i pasek z gen_work_form.Form): kartka akt, kwit konta, okno resetu.
+    Kartka wycięta z szerszego arkusza – jego dalszy ciąg w prawo to papier aktywnej zakładki."""
     import gen_work_form as wf
+    raw = wf.pw.paper_rgb
+    wide = {}
 
     def paper(w, h, seed, title, pitch, foot):
         f = wf.Form(w, seed, title)
@@ -134,23 +165,143 @@ def forms():
         f.HM, f.HT, f.HB = pitch, (104 if title else 62), foot
         return f.paper(h)
 
-    page = paper(PAGE[0], PAGE[1], 151, True, 116, 88)
-    d = ImageDraw.Draw(page)
-    for y in RING_Y:  # dziurki na kółka segregatora
-        d.ellipse([12, y - 8, 28, y + 8], fill=(34, 16, 20, 255), outline=(150, 118, 108, 255))
+    def from_wide(h, w, hp, seed, *args, **kw):
+        kw.update(stain_k=0.3, blot=(60.0, 60.0))  # spokojniejsze plamy – pod tabelą
+        wide["rgb"] = raw(h, STRIP[0] + STRIP[1], hp, seed, *args, **kw)
+        return wide["rgb"][:, :w]
+
+    wf.pw.paper_rgb = from_wide
+    page = paper(PAGE[0], PAGE[1], 151, True, 116, 42)
+    wf.pw.paper_rgb = raw
     page.save(os.path.join(OUT, "file-sheet.png"), optimize=True)
-    paper(400, 262, 163, False, 400, 40).save(os.path.join(OUT, "file-account.png"), optimize=True)
+    tabs(wide["rgb"][:, STRIP[0]:] / 255)
+    corner(np.asarray(page.convert("RGBA"), np.float32) / 255, wide["rgb"][:, STRIP[0]:] / 255)
+    paper(406, 150, 163, False, 400, 0).save(os.path.join(OUT, "file-account.png"), optimize=True)
     paper(620, 430, 171, True, 600, 116).save(os.path.join(OUT, "file-reset.png"), optimize=True)
 
 
-def ring():
-    """Stalowe kółko segregatora: od grzbietu teczki do dziurki w kartce."""
-    k, W, H = 4, 48, 30
-    im = Image.new("RGBA", (W * k, H * k), (0, 0, 0, 0))
+def token(name):
+    import gen_char_begin as cb
+    return np.float32(cb.rgb(name)[:3]) / 255
+
+
+def torn(seed, frayed):
+    """Kształt zakładki (maska w px, schodki 2 px): prawy koniec wydarty nierówno, góra i dół lekko faliste;
+    `frayed` – tkanina: głębsze wyrwy i pojedyncze nitki, inaczej naddarty papier."""
+    r = np.random.default_rng(seed)
+    w, h = CELL[0] // 2, TAB[1] // 2
+    end = TAB[0] / 2 - 3
+    lvl = np.interp(np.arange(h), np.linspace(0, h - 1, 9), r.uniform(-3.4, 3.0, 9) if frayed else r.uniform(-1.3, 1.6, 9))
+    jag = np.repeat(r.integers(-1, 2, h), r.integers(2, 5, h))[:h]
+    x = end + lvl + jag * (1.0 if frayed else 0.5)
+    k = np.arange(h)
+    x -= np.maximum(0, 3 - k) * r.uniform(0.6, 1.8) + np.maximum(0, k - h + 4) * r.uniform(0.6, 1.8)  # rogi
+    if frayed:
+        c = int(r.integers(9, h - 9))  # rozdarcie wzdłuż wątku
+        x -= np.maximum(0, 5 - 2.4 * np.abs(k - c))
+    m = np.arange(w)[None] < np.round(x)[:, None]
+    if frayed:
+        for y in r.choice(np.arange(4, h - 4, 3), 3, replace=False):
+            n = int(round(x[y]))
+            m[y, n:n + int(r.integers(2, 5))] = True
+    for row in (0, h - 1):  # krótkie wygryzienia brzegu, gęściej przy końcu
+        for _ in range(4):
+            a = int(w * 0.35 + r.beta(2, 1.2) * w * 0.4)
+            m[row, a:a + int(r.integers(2, 7))] = False
+    return np.kron(m, np.ones((2, 2), bool))
+
+
+def tabs(strip):
+    """Atlas zakładek z cieniem, obrysem i rantem: wiersz 0 – tkanina sztandaru, 1 – najechana, 2 – otwarta,
+    z dalszego ciągu arkusza kartki (`strip`), z miękkim wtopieniem w kartkę po lewej."""
+    from scipy import ndimage
+    n, (cw, ch), (ox, oy) = 8, CELL, CELL_AT
+    out = np.zeros((ch * 3, cw * n, 4), np.float32)
+    fab = cloth(ch, cw * n, 21) * 1.12
+    lum = fab.mean(-1, keepdims=True)
+    red = token("blood") * (0.78 + 0.34 * (lum - lum.min()) / np.ptp(lum))
+    void, ink = token("void"), token("ink")
+    lines = 1 + 0.16 * np.where(np.arange(ch) // 2 % 2, 1, -1)[:, None]
+    for i in range(n):
+        for row in range(3):
+            paper = row == 2
+            m = np.zeros((ch, cw), bool)
+            m[oy:oy + TAB[1], ox:] = torn(300 + i + 40 * paper, not paper)[:, :cw - ox]
+            if paper:
+                y0 = TAB_Y[0] + i * TAB_Y[1] - oy
+                col = np.zeros((ch, cw, 3), np.float32)
+                col[:, ox - 14:ox - 14 + STRIP[1]] = strip[y0:y0 + ch]
+                m[:, ox - 14:ox] = m[:, ox:ox + 1]
+            else:
+                col = (fab if row == 0 else red)[:, i * cw:(i + 1) * cw].copy()
+            depth = np.where(m, m[:, ::-1].cumsum(1)[:, ::-1], 0)  # px do końca zakładki
+            edge = m & ~ndimage.binary_erosion(m)
+            up = m & ~np.roll(m, 2, 0) & ~edge
+            low = m & ~(np.roll(m, -3, 0) & np.roll(m, -3, 1)) & ~edge
+            if paper:  # rozwłókniony, jaśniejszy skraj papieru i cień tuż za nim
+                col = np.where(((depth > 5) & (depth <= 7))[..., None], col * 0.93, col)
+                col = np.where((depth <= 5)[..., None], mix(col, (1.0, 0.97, 0.95), 0.6), col)
+                col = np.where((low & (depth > 5) & (np.arange(cw) > ox + 4))[..., None], mix(col, token("flesh"), 0.7), col)
+            else:
+                fray = smooth(16, 2, depth.astype(np.float32))[..., None]
+                col = col * (1 + (lines[..., None] - 1) * fray) * (1 + 0.22 * fray)
+                col = np.where(up[..., None], mix(col, token("bone"), 0.22), col)
+                col = np.where(low[..., None], mix(col, ink, 0.4), col)
+            open_from = ox + 3 if paper else 0
+            xs = np.arange(cw)[None]
+            rim = edge & (xs >= open_from)
+            col = np.where(rim[..., None], void, col)
+            sh = np.roll(m, (4, 4), (0, 1)) & (xs >= open_from) & ~m
+            c = out[row * ch:(row + 1) * ch, i * cw:(i + 1) * cw]
+            c[..., :3] = np.where(m[..., None], col, ink)
+            c[..., 3] = m | sh
+            if paper:
+                c[:, ox - 14:ox - 14 + JOIN, 3] *= np.linspace(0, 1, JOIN)
+    save("file-tabs.png", out)
+
+
+def corner(page, strip):
+    """Zagięty prawy dolny róg: odwinięty trójkąt to odbicie prawdziwego brzegu kartki (z jej ząbkami) względem
+    zagięcia, spód papieru w cieniu; za zagięciem – następna kartka."""
+    (w, h), n = CORNER_BOX, CORNER
+    x0, y0 = 1294 + 4 - w, PAGE[1] - h
+    img = page[y0:, x0:].copy()
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    u, v = xx - (1294 - n - x0), yy - (824 - n - y0)
+    d = (u + v - n) / np.sqrt(2)  # > 0 za zagięciem
+    a = np.clip(d + 0.5, 0, 1) * img[..., 3]
+    clean = strip[400:400 + h, 20:20 + w]
+    shade = mix(token("bone-shade"), (1, 1, 1), 0.3)
+    under = mix(clean * shade * 0.98, token("scab-dark") * 0.8, 0.72 * smooth(20, 0, d) + 0.1)
+    ru, rv = n - v, n - u  # odbicie
+    src = cv2.remap(page[..., 3], ru + (1294 - n), rv + (824 - n), cv2.INTER_LINEAR, borderValue=0)
+    flap = src * np.clip(0.5 - d, 0, 1)
+    back = clean[::-1] * shade * (1.02 - 0.24 * smooth(-22, -3, d))[..., None]
+    back = np.where(((d > -3) & (d < 0.5))[..., None], back * 1.22, back)
+    inner = cv2.erode(flap, np.ones((3, 3)))
+    back = mix(back, token("flesh-dark"), np.clip(flap - inner, 0, 1) * (d < -1.5) * 0.85)
+    sh = cv2.GaussianBlur(np.roll(flap, (-3, -3), (0, 1)), (0, 0), 3.0) * 0.5 * (d < 0) * img[..., 3]
+    out = np.zeros((h, w, 4), np.float32)
+    out[..., :3] = token("scab-dark")
+    out[..., 3] = sh
+    for col, al in ((under, a), (back, flap)):
+        tot = al + out[..., 3] * (1 - al)
+        out[..., :3] = (col * al[..., None] + out[..., :3] * (out[..., 3] * (1 - al))[..., None]) / np.maximum(tot, 1e-4)[..., None]
+        out[..., 3] = tot
+    save("file-corner.png", out)
+
+
+def eyelet():
+    """Okute oczko: stalowa obrączka na papierze i dziurka."""
+    k, n = 4, 26
+    im = Image.new("RGBA", (n * k, n * k), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    for off, wd, col in ((0, 9, (16, 12, 16, 255)), (0, 6, (104, 100, 114, 255)), (-1, 2, (208, 204, 214, 255))):
-        d.arc([4 * k, (5 + off) * k, 43 * k, (37 + off) * k], 182, 358, fill=col, width=wd * k)
-    im.resize((W, H), Image.LANCZOS).save(os.path.join(OUT, "file-ring.png"), optimize=True)
+    for off, r, col in (((1, 2), 11, (40, 16, 20, 90)), ((0, 0), 11, (30, 26, 32, 255)), ((0, 0), 10, (122, 116, 128, 255)),
+                        ((0, 0), 6.5, (30, 26, 32, 255)), ((0, 0), 5.5, (24, 12, 16, 255))):
+        x, y = 13 + off[0], 13 + off[1]
+        d.ellipse([(x - r) * k, (y - r) * k, (x + r) * k, (y + r) * k], fill=col)
+    d.arc([4.5 * k, 4.5 * k, 21.5 * k, 21.5 * k], 175, 290, fill=(214, 208, 218, 255), width=2 * k)
+    im.resize((n, n), Image.LANCZOS).save(os.path.join(OUT, "file-eyelet.png"), optimize=True)
 
 
 # ---------------------------------------------------------------- ikony UI (pixel art ×2, tokeny)
@@ -252,37 +403,6 @@ CATEGORY = {"hourglass": _hourglass, "machines": _machines, "draftsman": _drafts
             "helpers": _helpers, "gamble": _gamble, "junction": _junction, "pact": _pact}
 
 
-def _shares_candles(d, c):
-    """Wykres giełdowy ze świec: woskowe słupki z knotami, czerwona strzałka hossy."""
-    for x, y0, y1, wax in ((4, 17, 26, "flesh"), (12, 12, 23, "bone-shade"), (20, 9, 19, "bone")):
-        d.rectangle([x, y0, x + 5, y1], fill=c(wax))
-        d.line([(x + 5, y0), (x + 5, y1)], fill=c("flesh-dark"))
-        d.line([(x + 1, y0 + 1), (x + 1, y0 + 4)], fill=c("bone"))
-        d.line([(x + 2, y1), (x + 2, y1 + 3)], fill=c("flesh-dark"))  # dolny knot
-        d.line([(x + 2, y0 - 2), (x + 2, y0 - 1)], fill=c("flesh-dark"))
-        d.rectangle([x + 2, y0 - 5, x + 3, y0 - 3], fill=c("alarm"))
-        d.point((x + 2, y0 - 6), fill=c("alarm"))
-        d.point((x + 2, y0 - 3), fill=c("bone"))
-    d.line([(1, 1), (1, 30), (30, 30)], fill=c("blood"), width=1)
-
-
-def _shares_paper(d, c):
-    """Świadectwo udziałowe: papier z ramką, linijki i lakowa pieczęć z ogonkami."""
-    d.rectangle([2, 4, 29, 25], fill=c("bone-shade"))
-    d.rectangle([2, 4, 29, 5], fill=c("bone"))
-    d.rectangle([4, 7, 27, 23], outline=c("scab"))
-    d.rectangle([8, 9, 23, 11], fill=c("scab"))
-    for y, x1 in ((14, 24), (17, 17), (20, 15)):
-        d.line([(7, y), (x1, y)], fill=c("flesh-dark"))
-    d.polygon([(20, 24), (19, 30), (22, 28), (23, 24)], fill=c("scab"))
-    d.polygon([(24, 24), (25, 28), (28, 30), (27, 24)], fill=c("scab"))
-    d.ellipse([18, 15, 29, 26], fill=c("blood"))
-    d.arc([18, 15, 29, 26], 170, 290, fill=c("alarm"))
-    d.line([(22, 19), (22, 22)], fill=c("bone"))
-    d.line([(25, 19), (25, 22)], fill=c("bone"))
-    d.line([(23, 23), (24, 23)], fill=c("bone"))
-
-
 def _shares_arrow(d, c):
     """Plik odcinków akcji i strzałka kursu w górę."""
     for k, t in ((0, "flesh-dark"), (3, "flesh"), (6, "bone-shade")):
@@ -292,17 +412,47 @@ def _shares_arrow(d, c):
     d.polygon([(18, 2), (27, 1), (26, 10)], fill=c("alarm"))
 
 
-SHARES = {"candles": _shares_candles, "paper": _shares_paper, "arrow": _shares_arrow}
-
-
 def icons():
     import gen_char_begin as cb
     cb.OUT = os.path.join(REPO, "assets/ui/staff_file")
     os.makedirs(cb.OUT, exist_ok=True)
     for name, fn in CATEGORY.items():
         _icon(24, 24, fn).save(f"tab_{name}.png")
-    for name, fn in SHARES.items():
-        _icon(33, 33, fn).save(f"shares_{name}.png")
+    _icon(33, 33, _shares_arrow).save("shares_arrow.png")
+
+
+def back():
+    """Mały firmowy przycisk „wróć”: sama strzałka na emaliowanej tabliczce – kółko i zaokrąglony kwadrat."""
+    import gen_char_begin as cb
+    from scipy import ndimage
+    cb.OUT = os.path.join(REPO, "assets/ui/back")
+    os.makedirs(cb.OUT, exist_ok=True)
+    n, a = 40, 36  # klatka i lico (px grafiki); reszta – twardy cień
+    yy, xx = np.mgrid[0:n, 0:n]
+    c = (a - 1) / 2
+    q = np.maximum(np.abs(np.stack([xx, yy]) - c) - (c - 7), 0)
+    shapes = {"circle": np.hypot(xx - c, yy - c) <= c + 0.3, "square": np.hypot(q[0], q[1]) <= 7.3}
+    arrow = np.zeros((n, n), bool)
+    for i in range(8):  # grot
+        arrow[17 - i:19 + i, 8 + i] = True
+    arrow[15:21, 16:28] = True
+    looks = {"": ("bone-shade", "bone", "flesh", "scab", "void"), "_hover": ("scab", "blood", "scab-dark", "flesh", "bone"),
+             "_press": ("scab-dark", "scab-deep", "scab", "flesh-dark", "bone-shade")}
+    er = ndimage.binary_erosion
+    for shape, m in shapes.items():
+        for state, (face, hi, lo, ring, ink) in looks.items():
+            p, o = cb.Px(n, n), 2 if state == "_press" else 0
+            p.mask(np.roll(m, (4, 4), (0, 1)), "ink")
+            f, ar = np.roll(m, (o, o), (0, 1)), np.roll(arrow, (o, o), (0, 1))
+            e1, e2, e4, e5 = (er(f, iterations=i) for i in (1, 2, 4, 5))
+            p.mask(f, "void")
+            p.mask(e1, face)
+            up = np.roll(e1, (1, 1), (0, 1))  # rant: światło z lewej-góry, cień z prawej-dołu
+            p.mask(e1 & ~up, hi)
+            p.mask(e1 & ~np.roll(e1, (-1, -1), (0, 1)), lo)
+            p.mask(e4 & ~e5, ring)
+            p.mask(ar, ink)
+            p.save(f"back_{shape}{state}.png")
 
 
 def photo():
@@ -321,6 +471,7 @@ def photo():
 
 
 if __name__ == "__main__":
-    PARTS = {"desk": desk, "folder": folder, "forms": forms, "ring": ring, "icons": icons, "photo": photo}
+    PARTS = {"desk": desk, "folder": folder, "forms": forms, "eyelet": eyelet,
+             "icons": icons, "back": back, "photo": photo}
     for part in sys.argv[1:] or PARTS:
         PARTS[part]()

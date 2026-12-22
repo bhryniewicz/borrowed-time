@@ -2,11 +2,14 @@
 # i zakupy prawdziwe (GameAPI: open_scar_tree, buy_perk, reset_tree); klik i ruch myszy przez viewport.
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/staff_file_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 10 -- \
-#   [--tab=<gałąź>] [--hover=<perk>] [--tip=<gałąź>] [--modal=1] [--mystery=1|2|3] [--scars=N] [--full=1] [--empty=1] \
-#   [--locale=pl] [--motion=reduced] [--steps=tab:machines,buy:quartz_seed,tip:pact,modal,reset,back]
-#   --mystery – wariant zasłony utajnionych pozycji (1 tusz, 2 zszycie, 3 kariera); --tip – dymek języczka;
+#   [--tab=<gałąź>] [--hover=<perk>] [--tip=<gałąź>] [--modal=1] [--scars=N] [--full=1] [--empty=1] \
+#   [--locale=pl] [--motion=reduced] [--veil=1|2] \
+#   [--steps=tab:machines,buy:quartz_seed,tip:pact,modal,reset,back]
+#   --veil – wygląd utajnionego wiersza (StaffFileVeil.style);
+#   --point – najechanie na węzeł (Reset, Back); --tip – dymek języczka;
 #   --modal – okno resetu; --full – wszystko kupione; --empty – nic; --steps – kolejne czynności (film): `tab:` klik
-#   w języczek, `buy:` klik w wiersz, `hover:`, `reset` – RESET i potwierdzenie, `wait:s`, `back` – WRÓĆ; po
+#   w języczek, `buy:` klik w wiersz, `hover:`, `point:` najechanie na węzeł, `reset` – RESET i
+#   potwierdzenie, `wait:s`, `back` – WRÓĆ; po
 #   ostatnim kroku film kończy się sam.
 extends Node
 
@@ -26,6 +29,7 @@ func _ready() -> void:
 	Settings.persist = false
 	Settings.reduce_motion = str(_opt.get("motion", "")) == "reduced"
 	Save.enabled = false
+	StaffFileVeil.style = int(_opt.get("veil", StaffFileVeil.style))
 	Meta.tutorial_flags = {"FIRST_SCAR_TREE": true, "FIRST_PERK": true}
 	Meta.perks_owned.clear()
 	Meta.perks_paid = {}
@@ -38,7 +42,6 @@ func _ready() -> void:
 		Meta.perks_owned.append(own[i])
 		Meta.perks_paid[String(own[i])] = 5 + i
 	Meta.scars = int(_opt.get("scars", 44))
-	StaffFileVeil.style = int(_opt.get("mystery", StaffFileVeil.INK))
 	GameAPI.decide({"id": "open_scar_tree"})
 	_screen = SCREEN.instantiate() as ScarTreeScreen
 	add_child(_screen)
@@ -53,6 +56,8 @@ func _run() -> void:
 		_move(_at(_screen.find_child("Row_" + str(_opt["hover"]), true, false)))
 	if _opt.has("tip"):
 		_move(_at(_screen.find_child("Tab_" + str(_opt["tip"]), true, false)) + Vector2(12, 0))
+	if _opt.has("point"):
+		_move(_at(_screen.find_child(str(_opt["point"]), true, false)))
 	if _opt.has("modal"):
 		_screen._open_modal()
 	if not _opt.has("steps"):
@@ -70,6 +75,9 @@ func _run() -> void:
 			"tip":
 				_move(_at(_screen.find_child("Tab_" + arg, true, false)) + Vector2(12, 0))
 				await _wait(0.6)
+			"point":
+				_move(_at(_screen.find_child(arg, true, false)))
+				await _wait(0.8)
 			"wait":
 				await _wait(float(arg))
 			"back":

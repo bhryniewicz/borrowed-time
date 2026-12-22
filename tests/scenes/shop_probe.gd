@@ -2,11 +2,16 @@
 # tak jak otwiera go ikona prawego panelu (`PanelTabs.open(&"shop")` – ikona świeci jako aktywna). Sklep = jeden stały
 # rząd towarów z półki (bez zakładek i schematów). Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/shop_probe.tscn --write-movie <out>.avi --fixed-fps 60 \
-#   [-- --locale=pl] [--still] [--hover=i] [--reset] [--target]
+#   [-- --locale=pl] [--still] [--hover=i|reset] [--reset] [--target] [--reset-film] [--poor]
+#   [--shot=<png>] [--note=wall]
 #   bez --still – film: wejście z Piwnicy (klik w ikonę sklepu), najechanie po ramkach, kupno towaru, najechanie na
 #   towar, którego nie stać, wyjście Esc (pikselowy kursor rysowany przez sondę).
 #   --still – sam sklep (zrzut); --hover=i – najechana i-ta ramka; --reset – po 1 s
 #   reset sklepu (podmiana półki); --target – z --reset: okienko wyboru Maszyny dla Szału.
+#   --reset-film – film: najechanie na kamień resetu, klik, wymiana półki; --poor – bez Krwi (kamień wyszarzony);
+#   --note=wall – druczek opisu w stałym miejscu na ścianie (domyślnie pod kamieniem);
+#   --reset-film: wejście z Piwnicy, dwa towary, reset, powrót;
+#   --shot – z --still: zapis klatki końcowej do pliku.
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -14,6 +19,10 @@ const MAIN := preload("res://scenes/main/main.tscn")
 var _still := ""
 var _hover := -1
 var _reset := false
+var _reset_film := false
+var _hover_reset := false
+var _poor := false
+var _shot := ""
 var _target_pick := false
 var _locale := ""
 var _shop: ShopScreen
@@ -32,6 +41,16 @@ func _ready() -> void:
 			_reset = true
 		elif a.begins_with("--still"):
 			_still = "wares"
+		elif a == "--reset-film":
+			_reset_film = true
+		elif a == "--poor":
+			_poor = true
+		elif a.begins_with("--shot="):
+			_shot = a.get_slice("=", 1)
+		elif a == "--note=wall":
+			ShopScreen.note_place = &"wall"
+		elif a == "--hover=reset":
+			_hover_reset = true
 		elif a.begins_with("--hover="):
 			_hover = int(a.get_slice("=", 1))
 	Save.enabled = false
@@ -54,6 +73,8 @@ func _run() -> void:
 	Run.earn(&"blood", 900, &"probe")
 	Run.earn(&"souls", 400, &"probe")
 	Run.scrap = 30
+	if _poor:
+		Run.spend(&"blood", Run.blood, &"probe")
 	var found := find_children("*", "PanelTabs", true, false)
 	_tabs = found[0] as PanelTabs if not found.is_empty() else null
 	if _still != "":
@@ -62,15 +83,19 @@ func _run() -> void:
 		await _wait(0.3)
 		if _hover >= 0:
 			_shop.hover(_key(_hover))
+		if _hover_reset:
+			_shop.hover(ShopScreen.RESET_KEY)
 		if _reset:
 			await _wait(1.0)
-			print(GameAPI.decide({"id": "counter_reset", "params": {}}))
+			_shop.press(ShopScreen.RESET_KEY)
 		if _target_pick:
 			for m: StringName in [&"iron_maiden", &"key_chest"]:
 				Run.machines.build(m, true)
 			_shop.refresh()
 			_shop.buy("w:frenzy")
 		await _wait(1.5)
+		if _shot != "":
+			get_viewport().get_texture().get_image().save_png(_shot)
 		get_tree().quit()
 		return
 	var layer := CanvasLayer.new()
@@ -79,14 +104,10 @@ func _run() -> void:
 	_cursor = _Cursor.new()
 	_cursor.position = Vector2(760, 900)
 	layer.add_child(_cursor)
-	await _wait(1.0)
-	# wejście: kursor na ikonę sklepu w prawym panelu, klik
-	_target = _center(_tabs.button(&"shop"))
-	await _wait(0.9)
-	_tabs.button(&"shop").pressed.emit()
-	await _wait(0.2)
-	_shop = _find_shop()
-	await _wait(1.0)
+	await _enter()
+	if _reset_film:
+		await _film_reset()
+		return
 	for i in [0, 1, 2]:
 		await _hover_at(i, 0.9)
 	await _click_slot(2)  # kupno towaru
@@ -99,6 +120,21 @@ func _run() -> void:
 	await _hover_at(4, 1.2)
 	await _click_slot(4)
 	await _wait(1.0)
+	await _leave()
+
+
+## Wejście: kursor na ikonę sklepu w prawym panelu, klik.
+func _enter() -> void:
+	await _wait(1.0)
+	_target = _center(_tabs.button(&"shop"))
+	await _wait(0.9)
+	_tabs.button(&"shop").pressed.emit()
+	await _wait(0.2)
+	_shop = _find_shop()
+	await _wait(1.0)
+
+
+func _leave() -> void:
 	_shop.hover("")
 	_target = Vector2(760, 900)
 	await _wait(0.6)
@@ -108,6 +144,19 @@ func _run() -> void:
 	Input.parse_input_event(esc)
 	await _wait(1.5)
 	get_tree().quit()
+
+
+func _film_reset() -> void:
+	for i in [0, 4]:
+		await _hover_at(i, 1.4)
+	var c := _shop._reset["ctrl"] as Button
+	_target = _center(c) + Vector2(14, -6)
+	await _wait(0.3)
+	_shop.hover(ShopScreen.RESET_KEY)
+	await _wait(1.4)
+	c.pressed.emit()
+	await _wait(1.8)
+	await _leave()
 
 
 func _open(args: Dictionary) -> void:

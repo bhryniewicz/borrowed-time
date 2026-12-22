@@ -105,8 +105,40 @@ func test_numbers_end_on_exact_values() -> void:
 	var s := _screen({"time_s": 872.9, "kills": 128, "scars_total": 40,
 		"scar_rows": [{"id": "found", "label_key": "SCARS_FOUND", "args": {}, "scars": 7}]})
 	s._finish_all()
-	var texts := s._sheet._counts.map(func(d: Dictionary) -> String: return (d["label"] as Label).text)
-	assert_eq(texts, ["14:32", "128", "0", "0", "0", "+7", "+40"])
+	assert_eq((s._sheet._counts[0]["label"] as Label).text, "14:32")
+	var texts := _typed(s).map(func(l: Label) -> String: return l.text)
+	for t: String in ["128", "+7", "+40"]:
+		assert_has(texts, t)
+	for l: Label in _typed(s):
+		assert_eq(l.visible_characters, -1, "cały tekst: " + l.text)
+
+
+func _typed(s: LifeSummaryScreen) -> Array:
+	return s._sheet._writer._items.map(func(d: Dictionary) -> Label: return d["label"])
+
+
+func test_typing_is_fast_and_skippable() -> void:
+	var rows := []
+	for i in 9:
+		rows.append({"id": "minutes", "label_key": "SCARS_FOUND", "args": {}, "scars": i})
+	var s := _screen({"won": true, "new_best_time": true, "scar_rows": rows})
+	assert_lt(s._sheet.duration(), 3.1, "kartka gotowa w ok. 3 s niezależnie od liczby wierszy")
+	s._sheet.play()
+	s._sheet._process(0.5)
+	assert_eq((_typed(s)[-1] as Label).visible_characters, 0, "koniec kartki jeszcze pusty")
+	assert_true(s.busy())
+	s._finish_all()
+	assert_eq((_typed(s)[-1] as Label).visible_characters, -1)
+	assert_false(s.busy())
+
+
+func test_time_counts_from_zero() -> void:
+	var s := _screen({"time_s": 872.0})
+	s._sheet.play()
+	var c: Dictionary = s._sheet._counts[0]
+	s._sheet._t = float(c["at"])
+	s._sheet._apply()
+	assert_eq((c["label"] as Label).text, "0:00")
 
 
 func test_report_waits_for_background() -> void:

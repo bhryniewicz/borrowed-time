@@ -1,222 +1,215 @@
-# Wybór Kajdan 1 z 3 (L4; demon zakłada je po ustalonych falach). Nakładka na pole gry, czas stoi (pauza `shackles`
-# z systemu): po lewej popiersie demona w fazie `run.demon_phase` i dymek z kwestią `say_key`, po prawej nagłówek,
-# linia stanu (oko Niepokoju, etap, fala), który wybór i karty `ShackleCard` 240×344 z przyciskiem `TAKE THIS ONE`.
-# UI tylko czyta widok i woła GameAPI: `pick_shackle {shackle}`. Wszystkie inne akcje są w tym czasie zablokowane po
-# stronie systemu (available_actions), nie UI. Przyciski: enabled / why_disabled z available_actions.
-# `live` – widok `run.years_state` (offer, say_key), odświeżany po `shackle_offer` / `shackle_picked` (kolejna trójka
-# w tej samej nakładce). W czasie pisania dymku ruch `DemonMotion` angry_talk; reduce_motion – cały tekst, bez ruchu.
+# Wybór Kajdan = ROZPORZĄDZENIA (autor 23.12.2026): nadzór wykrył nieprawidłowości i nakłada na firmę represje.
+# Bez demona i dymka – druki UNDEVIL INC. (DecreeForm) jak przy wyborze losu Ocalonego (SurvivorForms): tyle, ile kart
+# w `run.years_state.offer.cards`. U góry wpis z tytułem, uzasadnieniem i linią stanu (oko i etap Niepokoju, fala).
+# Nakładkę otwiera i zamyka Piwnica (screen_opened / screen_closed `shackle_pick`), piasek stoi (pauza `shackles`
+# z systemu). Wybór = klik w druk, klawisz numeru albo strzałki + zatwierdzenie (klawiatura / pad). Decyzja
+# `pick_shackle {shackle}` idzie dopiero po pieczątce i zaniku druków – po niej Piwnica zwalnia ten węzeł, a przy
+# kolejnym wyborze z rzędu (`shackle_offer`) druki wracają. UI tylko czyta stan i woła GameAPI.
 class_name ShacklePickScreen
-extends Control
+extends SurvivorForms
 
-# Bez pasków pauzy – Piwnica przygaszona (`void` 82%).
-# Współrzędne w ramie pola gry (Piwnica wkłada nakładkę do PlayField 1512×1056).
-const CX := 1090  # środek kolumny kart (render v3: karty na prawo od demona)
-const HEAD := Rect2(680, 36, 820, 0)
-const CARDS_Y := 210
-const BUST := Vector2(666, 720)  # popiersie v3 888×960 ×0.75, do dolnej krawędzi pola
-const BUST_AT := Vector2(-12, 336)
-const SPEECH := Rect2(32, 32, 600, 0)
+const EYE_BOX := Vector2(32, 32)
+const BODY_W := 1340.0
+const HEAD_DROP := 14.0  # bez symbolu nagłówek jest niższy – bliżej druków
+const SIDE_PAD := 24.0
 
-## Widok ze stanu gry (Piwnica) – false: widok podany przez `set_view` (probe).
-var live := false
-var view: Dictionary = {}
 var _title: Label
-var _bust: TextureRect
-var _bust_motion := DemonMotion.new()
-var _phase := 0
-var _type_t := 0.0
-var _typing := false
-var _sig := ""
-var _sub: Label
+var _body: Label
 var _eye: TextureRect
-var _cards: HBoxContainer
-var _say: Label
-var _typing_l: Label
-var _speech: PanelContainer
+var _cursor := -1  # druk wskazany klawiaturą / padem
+var _hint: Control  # obszar druków dla podpowiedzi samouczka
 
 
-func setup(args: Dictionary) -> void:
-	view = args
-	live = args.is_empty()
+## Kontrakt ekranów Piwnicy – ten bierze wszystko ze snapshotu.
+func setup(_args: Dictionary) -> void:
+	pass
 
 
 func _ready() -> void:
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	super()
+	name = "ShacklePickScreen"
+	top_level = true  # Piwnica wkłada nakładkę do ramy pola gry, druki liczą się od rogu ekranu
+	set_anchors_preset(Control.PRESET_TOP_LEFT)
+	position = Vector2.ZERO
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	var dim := ShackleBits.dither(Rect2(Vector2.ZERO, Vector2(1920, 1080)))
-	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(dim)
-	_bust = UiAssets.boxed(&"demon_veiled_bust_p1", BUST)
-	_bust.position = BUST_AT
-	add_child(_bust)
-	_bust_motion.target = _bust
-	add_child(_bust_motion)
-	_speech = UiBits.panel(&"PanelSpeech")
-	_speech.position = SPEECH.position
-	_speech.custom_minimum_size = SPEECH.size
-	var sc := UiBits.vbox(8)
-	var who := UiBits.hbox(8)
-	var w := UiBits.label(tr("HUD_SPEECH_WHO"), &"LabelSpeechWho")
-	w.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	who.add_child(w)
-	_typing_l = UiBits.label(tr("UI_SPEECH_TYPING"), &"LabelSpeechWho")
-	who.add_child(_typing_l)
-	sc.add_child(who)
-	_say = UiBits.label("", &"LabelSpeech")
-	_say.autowrap_mode = TextServer.AUTOWRAP_WORD
-	_say.custom_minimum_size = Vector2(SPEECH.size.x - 48, 0)
-	sc.add_child(_say)
-	_speech.add_child(sc)
-	add_child(_speech)
-	var col := UiBits.vbox(10)
-	col.position = HEAD.position
-	col.custom_minimum_size = HEAD.size
-	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(col)
-	var head := UiBits.label(tr("UI_SHACKLE_PICK_HEAD"), &"LabelPlaque", Pal.BONE)
-	head.uppercase = true
-	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	head.add_theme_color_override(&"font_shadow_color", Pal.INK)
-	col.add_child(head)
+	_build_head()
+	_hint = Control.new()
+	_hint.name = "HintArea"
+	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_hint)
+	TutorialHint.tag(_hint, "shackle_cards")  # samouczek modalny (D250)
+	EventBus.shackle_offer.connect(func(_p: Dictionary) -> void: _open())
+	_open()
+
+
+func _build_head() -> void:
+	for c in _head.get_children():
+		_head.remove_child(c)
+		c.queue_free()
+	_head.add_theme_constant_override(&"separation", 4)
+	_title = UiBits.label("", &"LabelTimer", Pal.BONE)
+	_title.uppercase = true
+	_title.add_theme_color_override(&"font_shadow_color", Pal.SCAB)
+	_body = UiBits.label("", &"LabelBody", Pal.BONE_SHADE)
+	_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_body.custom_minimum_size.x = BODY_W
+	_body.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	for l: Label in [_title, _body]:
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_head.add_child(l)
 	var line := UiBits.hbox(10)
 	line.alignment = BoxContainer.ALIGNMENT_CENTER
-	_eye = UiAssets.boxed(&"icon_unrest_1", Vector2(32, 32))
+	_eye = UiAssets.boxed(&"icon_unrest_1", EYE_BOX)
 	line.add_child(_eye)
-	_title = UiBits.label("", &"LabelLabel", Pal.BONE_SHADE)
-	_title.uppercase = true
-	line.add_child(_title)
-	col.add_child(line)
 	_sub = UiBits.label("", &"LabelLabel", Pal.FLESH)
 	_sub.uppercase = true
-	_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(_sub)
-	var fl := UiBits.label(tr("UI_SHACKLE_PICK_FLAVOR"), &"LabelBody", Pal.BONE_SHADE)
-	fl.autowrap_mode = TextServer.AUTOWRAP_WORD
-	fl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(fl)
-	_cards = UiBits.hbox(40)
-	_cards.mouse_filter = Control.MOUSE_FILTER_PASS
-	_cards.position = Vector2(CX, CARDS_Y)
-	_cards.resized.connect(func() -> void: _cards.position.x = CX - floorf(_cards.size.x * 0.5))
-	add_child(_cards)
-	TutorialHint.tag(_cards, "shackle_cards")  # samouczek modalny (D250)
-	if live:
-		for sg: Signal in [EventBus.shackle_offer, EventBus.shackle_picked]:
-			sg.connect(func(_p: Dictionary) -> void: _refresh_live())
-		_refresh_live()
-	else:
-		_apply()
-	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
-
-
-## Popiersie w fazie demona (statyczne); w czasie pisania `DemonMotion` angry_talk (nowy styl 22.11, §9).
-func _talk(on: bool) -> void:
-	UiAssets.fit(_bust, ShackleBits.demon_art("demon_veiled_bust", _phase), BUST)
-	_bust_motion.set_angry(on)
-	_bust_motion.talk(on)
-
-
-func _process(delta: float) -> void:
-	if not _typing:
-		return
-	_type_t += delta
-	_typing = ShackleBits.type_step(_say, _type_t)
-	if not _typing:
-		_talk(false)
-		_typing_l.visible = false
-
-
-## Stan gry → widok (nakładka trwa, dopóki jest oferta; ostatni wybór zamyka ją przez `screen_closed`).
-func _refresh_live() -> void:
-	var st := ShackleBits.shackle_state()
-	if (st.get("offer", {}) as Dictionary).is_empty():
-		return
-	view = st
-	_apply()
+	line.add_child(_sub)
+	_head.add_child(line)
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
-		_apply()
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready() and state in [St.IN, St.OPEN]:
+		_open()
 
 
-## Widok: stage, label_key, stages [{stage, wave}], say_key, offer {cards [..], stage, pick_index, pick_count}. Karta:
-## słownik Kajdan + `style` (karta ze stylu gracza).
-func set_view(v: Dictionary) -> void:
-	view = v
-	if is_node_ready():
-		_apply()
-
-
-func _apply() -> void:
-	var offer: Dictionary = view.get("offer", {})
-	var stage := int(offer.get("stage", view.get("stage", 1)))
-	var key := str(offer.get("label_key", ShackleBits.stage_key(view, stage)))
-	UiAssets.fit(_eye, ShackleBits.unrest_icon(stage, key), Vector2(32, 32))
-	var ph := ShackleBits.demon_phase(view, 1)
-	if ph != _phase:
-		_phase = ph
-		_talk(_typing)
-	_title.text = tr("UI_SHACKLE_PICK_TITLE_FMT").format({"stage": ShackleBits.unrest_name(stage, key),
-		"n": _wave_of(stage)})
-	_sub.text = tr("UI_SHACKLE_PICK_SUB_FMT").format({"i": int(offer.get("pick_index", 1)),
-		"count": int(offer.get("pick_count", 1))})
-	var say := CardBits.tr_or(str(view.get("say_key", "")), "")
-	_speech.visible = say != ""
-	if say != _say.text:  # nowa kwestia – pisanie od początku, demon mówi
-		_say.text = say
-		_type_t = 0.0
-		_typing = ShackleBits.type_step(_say, 0.0)
-		_talk(_typing)
-		_typing_l.visible = _typing
-	var sig := JSON.stringify(offer) + TranslationServer.get_locale()
-	if sig == _sig:
+## Druki z bieżącej oferty; bez oferty ekran zostaje pusty (zamknie go Piwnica).
+func _open() -> void:
+	var view := ShackleBits.shackle_state()
+	_options = _read_options()
+	if _options.is_empty():
 		return
-	_sig = sig
-	UiBits.clear(_cards)
-	for c: Dictionary in offer.get("cards", []):
-		_cards.add_child(_card(c))
-	_cards.add_theme_constant_override(&"separation", 40 if offer.get("cards", []).size() >= 3 else 120)
+	var offer: Dictionary = view["offer"]
+	var stage := int(offer.get("stage", 1))
+	var key := ShackleBits.stage_key(view, stage)
+	UiAssets.fit(_eye, ShackleBits.unrest_icon(stage, key), EYE_BOX)
+	_title.text = tr("UI_DECREE_TITLE")
+	_body.text = tr("UI_DECREE_BODY")
+	_cursor = -1
+	get_viewport().gui_release_focus()  # strzałki wybierają druk, nie przyciski pod nakładką
+	_show_forms()
 
 
-## Fala, po której wypada etap `stage` (z listy etapów widoku).
-func _wave_of(stage: int) -> int:
-	for st: Dictionary in view.get("stages", []):
-		if int(st.get("stage", 0)) == stage:
-			return int(st.get("wave", 0))
-	return 0
+## Linia stanu: etap Niepokoju, fala, a przy kilku wyborach z rzędu – który z ilu.
+func _sub_text() -> String:
+	var view := ShackleBits.shackle_state()
+	var offer: Dictionary = view.get("offer", {})
+	var stage := int(offer.get("stage", 1))
+	var wave := 0
+	for s: Dictionary in view.get("stages", []):
+		if int(s.get("stage", 0)) == stage:
+			wave = int(s.get("wave", 0))
+	var many := int(offer.get("pick_count", 1)) > 1
+	return tr("UI_DECREE_SUB_MANY_FMT" if many else "UI_DECREE_SUB_FMT").format({
+		"stage": ShackleBits.unrest_name(stage, ShackleBits.stage_key(view, stage)), "n": wave,
+		"i": int(offer.get("pick_index", 1)), "count": int(offer.get("pick_count", 1))})
 
 
-## Karta + przycisk `TAKE THIS ONE` (pick_shackle); enabled i podpis blokady z available_actions (live). Klik w kartę =
-## ta sama akcja.
-func _card(c: Dictionary) -> Control:
-	var col := UiBits.vbox(12)
-	var id := str(c.get("id", ""))
-	var card := ShackleCard.new(c)
-	col.add_child(card)
-	var a := _act(id)
-	var ok := not live or bool(a.get("enabled", false))
-	var b := PlaqueButton.make(tr("UI_TAKE_THIS_ONE"), Vector2(ShackleCard.CARD.x, 64), true)
-	b.focus_mode = Control.FOCUS_NONE
-	b.disabled = not ok
-	if not ok:
-		b.tooltip_text = tr("WHY_%s" % str(a.get("why_disabled", "unknown")).to_upper())
-	b.pressed.connect(_pick.bind(id))
-	col.add_child(b)
-	if ok:
-		RoomBits.clickable(card, _pick.bind(id))
-	return col
+func _read_options() -> Array[Dictionary]:
+	var acts := {}
+	for a: Dictionary in GameAPI.available_actions():
+		if a["id"] == &"pick_shackle":
+			acts[str(a["params"].get("shackle", ""))] = a
+	var out: Array[Dictionary] = []
+	for c: Dictionary in (ShackleBits.shackle_state().get("offer", {}) as Dictionary).get("cards", []):
+		var id := str(c.get("id", ""))
+		var a: Dictionary = acts.get(id, {})
+		var ok := bool(a.get("enabled", false))
+		out.append({"key": id, "no": out.size() + 1, "name": ShackleBits.shackle_name(c),
+			"desc": ShackleBits.shackle_desc(c), "icon": String(ShackleBits.icon_id(c)), "enabled": ok,
+			"why": "" if ok else str(a.get("why_disabled", "unknown")), "why_text": "" if ok else SurvivorBits.why(a)})
+	return out
 
 
-## Akcja `pick_shackle` karty z available_actions.
-func _act(id: String) -> Dictionary:
-	if live:
-		for a: Dictionary in GameAPI.available_actions():
-			if a["id"] == &"pick_shackle" and str(a["params"].get("shackle", "")) == id:
-				return a
-	return {}
+func _new_form(o: Dictionary) -> SurvivorForm:
+	return DecreeForm.new(o)
 
 
-func _pick(id: String) -> void:
-	GameAPI.decide({"id": "pick_shackle", "params": {"shackle": id}})
+func _show_forms() -> void:
+	_clear_forms()
+	_picked = ""
+	_decided = false
+	var desc_n := 1
+	for i in _options.size():
+		var f := _new_form(_options[i])
+		f.chosen.connect(_on_chosen)
+		f.hit.connect(_on_form_hit.bind(f))
+		f.mouse_entered.connect(_point.bind(i, false))
+		f.visible = Settings.reduce_motion
+		_box.add_child(f)
+		_forms.append(f)
+		desc_n = maxi(desc_n, f.desc_rows())
+	for f in _forms:
+		f.lay_out(desc_n)
+	_sub.text = _sub_text()
+	state = St.IN
+	_t = 0.0
+	visible = true
+	_animate()
+
+
+func _process(delta: float) -> void:
+	if state != St.HIDDEN:
+		_step(delta)
+
+
+## Decyzja nie w chwili uderzenia: `pick_shackle` zwalnia nakładkę od razu, więc idzie na końcu (`_after_close`).
+func _decide() -> void:
+	pass
+
+
+func _after_close() -> void:
+	if _picked == "":
+		return
+	var id := _picked
+	_picked = ""
+	visible = true  # przyciemnione pole nie mignie między kolejnymi wyborami
+	var r := GameAPI.decide({"id": "pick_shackle", "params": {"shackle": id}})
+	if not bool(r.get("ok", false)):
+		push_warning("ShacklePickScreen: %s odrzucone (%s)" % [id, r])
+		_open()
+
+
+# --- klawiatura / pad ---
+
+## Wskazuje druk `i`; `sound` – z klawiatury (mysz ma własny dźwięk najechania).
+func _point(i: int, sound := true) -> void:
+	_cursor = i
+	for k in _forms.size():
+		_forms[k].hovering = k == i
+	if sound:
+		AudioHub.play("ui_hover")
+
+
+func _unhandled_input(e: InputEvent) -> void:
+	if state != St.OPEN or _forms.is_empty():
+		return
+	var n := _forms.size()
+	if e.is_action_pressed(&"ui_right"):
+		_point((_cursor + 1) % n)
+	elif e.is_action_pressed(&"ui_left"):
+		_point((_cursor - 1 + n) % n if _cursor >= 0 else n - 1)
+	elif e.is_action_pressed(&"ui_accept") and _cursor >= 0:
+		_forms[_cursor].press()
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+
+# --- układ ---
+
+func _animate() -> void:
+	super()
+	_head.position.y += HEAD_DROP
+	if _forms.is_empty():
+		return
+	var f := field_rect()
+	var w := GAP * float(_forms.size() - 1)
+	for s in _forms:
+		w += s.size.x
+	# więcej druków niż mieści pole gry – cały rząd mniejszy
+	var k := minf(1.0, (f.size.x - SIDE_PAD * 2.0) / w)
+	var at := Vector2(roundf(f.position.x + (f.size.x - w) * 0.5), _forms[0].position.y)
+	_box.scale = Vector2.ONE * k
+	_box.position = Vector2(roundf(f.get_center().x * (1.0 - k)), roundf(at.y * (1.0 - k)))
+	_hint.position = _box.position + at * k
+	_hint.size = Vector2(w, _forms[0].size.y) * k

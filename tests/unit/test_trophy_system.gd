@@ -15,7 +15,7 @@ func before_each() -> void:
 	Meta.reset()
 	GameAPI.start_life({"seed": 71})
 	rec = Recorder.new(["trophy_added", "trophy_auto_burnt", "trophy_burnt", "trophy_hung", "hook_bought",
-		"trophy_special_unseen", "years_changed", "scar_found", "helper_recruited"])
+		"trophy_special_unseen", "scar_found", "helper_recruited"])
 
 
 func after_each() -> void:

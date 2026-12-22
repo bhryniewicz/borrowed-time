@@ -8,7 +8,7 @@ class_name FateCardDef
 extends Resource
 
 const KINDS: Array[StringName] = [&"time", &"parts", &"crystal", &"currency", &"boon", &"blessing", &"summon",
-	&"pact", &"key", &"years", &"curse"]
+	&"pact", &"key", &"curse"]
 const TIMINGS: Array[StringName] = [&"instant", &"hand", &"life"]
 const ENVELOPES: Array[StringName] = [&"grey", &"red", &"ash", &"black", &"fine_print"]
 ## Rodzaje kart na Reke (D8i) i Laski (life).

@@ -4,7 +4,7 @@
 # (UiBits.short_num: 1100 → „1.1k”), dokładna wartość w podpowiedzi; rozmiar 40 → 24 (do 5 znaków w slocie 94 px).
 # Krew, Dusze, Gniazda `used/total` (zębatka; w referencji `1/4` – rekomendacja Reżysera 27.11: liczba Maszyn /
 # Gniazd, nie Złom). Podpowiedź z SAMĄ nazwą waluty
-# (Z22) + szczegóły jak dotąd (Krew: Passa i Waga). Blizny i Złom w podpowiedzi klepsydry (HourglassNiche). Pasek
+# (Z22) + szczegóły jak dotąd (Krew: Passa i Waga). Pasek
 # Krew/Dusze i rząd małych walut
 # z v4 usunięte (§6).
 # 18.12.2026 (decyzje autora): ikony walut nie są już wpieczone w ramę – malowane sprite'y 22×24 ×2 (Nearest, 21

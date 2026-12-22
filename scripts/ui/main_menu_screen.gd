@@ -17,15 +17,15 @@ class_name MainMenuScreen
 extends Control
 
 ## Znak: środek (px ekranu 1920×1080) – nad kolumną tabliczek.
-const TITLE_AT := Vector2(960, 172)
+const TITLE_AT := Vector2(960, 236)
 ## Kolumna tabliczek (środek ekranu, wzór _incoming/screeny/menu-z-zapisem.png): tabliczka 560×75 (+ cień 6 w
 ## kontrolce), CONTINUE duża 580×124, odstęp 14 px między tabliczkami (cień wchodzi w odstęp), kolumna wyśrodkowana
 ## w pionie na BTN_MID.
 const BTN_W := 560
 const BTN_H := 75
 const BTN_GAP := 14
-const BTN_TOP := 300
-const BTN_MID := 561
+const BTN_TOP := 404
+const BTN_MID := 665
 ## Start gry: chwila pierwszego przycisku, odstęp kolejnych, czas i droga wsunięcia, całość (s / px).
 const BTN_AT := 0.78
 const BTN_STEP := 0.08

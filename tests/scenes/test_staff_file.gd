@@ -18,7 +18,6 @@ func before_each() -> void:
 	Save.enabled = false
 	Settings.persist = false
 	Settings.reset()
-	StaffFileVeil.style = StaffFileVeil.INK
 	GameAPI.end_life(&"test")
 	Meta.reset()
 	_flags = Meta.tutorial_flags.duplicate()
@@ -143,6 +142,36 @@ func test_hidden_items_keep_the_secret() -> void:
 	assert_eq(_page("hourglass").shown, ["sand_reserve", "slow_grains"] as Array[String], "tylko następna")
 
 
+func test_veil_says_only_no_clearance() -> void:
+	var at := TranslationServer.get_locale()
+	var style := StaffFileVeil.style
+	for loc: String in ["en", "pl"]:
+		TranslationServer.set_locale(loc)
+		assert_ne(tr("UI_FILE_VEIL"), "UI_FILE_VEIL", loc)
+		screen.refresh()
+		for k in screen.tab_keys():
+			for id in _page(k).shown:
+				var r := _row(id)
+				assert_false((tr("UI_FILE_VEIL") + r._cell.text + r._note.text).contains("?"), "„?” tylko w polu ikony")
+	TranslationServer.set_locale(at)
+	for n: int in [1, 2]:
+		StaffFileVeil.style = n
+		var v := _row("slow_grains")._veil
+		v.open(0.0, 0.1)
+		await wait_seconds(0.3)
+		assert_false(v.visible, "odsłonięcie, wygląd %d" % n)
+		v.cover()
+	StaffFileVeil.style = style
+
+
+func test_tabs_have_own_torn_shape() -> void:
+	var used: Array[int] = []
+	for k in screen.tab_keys():
+		used.append((screen.find_child("Tab_" + k, true, false) as StaffFileTab).shape)
+	assert_eq(used, range(used.size()) as Array[int])
+	assert_lte(used.size(), StaffFileTab.SHAPES)
+
+
 func test_buying_uncovers_next() -> void:
 	Settings.reduce_motion = true
 	_click("sand_reserve")
@@ -161,10 +190,35 @@ func test_uncovered_on_other_page_waits() -> void:
 	assert_false(_row("clockwork_heart")._veil.visible)
 
 
-func test_all_owned_says_complete() -> void:
+func test_corner_folded_while_secrets_remain() -> void:
+	assert_true(_page("hourglass")._corner.visible)
 	_own_all()
 	assert_false(_page("hourglass")._corner.visible)
-	assert_eq(_page("hourglass")._foot.text, tr("UI_FILE_COMPLETE"))
+
+
+func test_eyelets_hide_while_turning() -> void:
+	screen.open_tab("pact")
+	assert_false(screen._page._eyelets.visible, "w ruchu bez oczek")
+	await wait_seconds(0.7)
+	assert_true(screen._page._eyelets.visible)
+
+
+func test_columns_line_up() -> void:
+	assert_eq(screen._photo.position.y, ScarTreeScreen.PAPER.position.y, "góra zdjęcia = góra kartki")
+	var a := _row("sand_reserve")
+	var b := _row("slow_grains")
+	assert_eq(b.state, &"locked")
+	for part: String in ["_name", "_price", "_coin", "_cell"]:
+		assert_eq((a.get(part) as Control).position, (b.get(part) as Control).position, part)
+
+
+func test_reset_tip_tells_refund() -> void:
+	_click(_in_state(&"open"))
+	screen._on_reset_point(true)
+	var texts := screen._tip.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+	assert_true(texts.has(tr("UI_FILE_RESET_TIP_FMT").format({"n": 1000 - Meta.scars})))
+	screen._on_reset_point(false)
+	assert_null(screen._tip)
 
 
 func test_tab_tip_hides_total() -> void:
@@ -232,8 +286,8 @@ func test_reset_asks_then_refunds() -> void:
 
 
 func test_back_closes() -> void:
-	var back := screen.find_child("Back", true, false) as NextButton
-	assert_true(back.back, "strzałka w lewo")
+	var back := screen.find_child("Back", true, false) as BackButton
+	assert_eq(back.text, "", "sama strzałka")
 	assert_gt(back.pressed.get_connections().size(), 0)
 
 

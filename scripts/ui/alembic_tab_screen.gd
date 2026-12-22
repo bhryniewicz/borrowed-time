@@ -73,6 +73,7 @@ func _ready() -> void:
 	_field.add_child(_stage)
 	var bg := UiAssets.sprite(&"alembic_room_bg")
 	bg.name = "Background"
+	bg.position.x = float(_geo["bg_x"])  # ilustracja szersza od pola: lada na osi, nadmiar poza kadrem
 	_stage.add_child(bg)
 	for i in CHAMBERS:
 		var slot := AlembicSlot.new()

@@ -40,8 +40,8 @@
 | 30 | `#d8b5b5` | `bone-shade` | kość w cieniu, opisy |
 | 31 | `#f3d8d8` | `bone` | kość, tekst, najjaśniejszy kolor |
 | 32 | `#28331f` | `moss-dark` *(roboczy)* | łaska / Dusze – najciemniejsza zieleń |
-| 33 | `#4f8a4c` | `grace-dark` | łaska, Dusze |
-| 34 | `#9ad37f` | `grace` | łaska, Dusze, ocalenie |
+| 33 | `#4f7751` | `grace-dark` | łaska, Dusze |
+| 34 | `#71b071` | `grace` | łaska, Dusze, ocalenie |
 | – | `rgba(243, 216, 216, 0.08)` | `bulb-glow` | poświata żarówek (jedyna przezroczystość) |
 
 Nazwy oznaczone *(roboczy)* są propozycją – trafią do `assets/palette/tokens.json` po akceptacji autora (# ROBOCZE, wpis w `KOLEJKA.md`).

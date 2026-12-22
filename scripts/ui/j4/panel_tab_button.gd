@@ -31,6 +31,10 @@
 # 20.12.2026 (nowy schemat): `fresh` – w zakładce czeka coś nowego (MASZYNY: zdobyty, nieobejrzany schemat) – to
 # samo światło z góry w łuku, ale BIAŁO-KOŚCIANE (barwy promienia Próby, MachineSummonFx.colors_for(&"trial")),
 # słabsze i z wyraźniejszym oddechem – inne niż czerwone światło AKTYWNEJ zakładki (aktywna ma pierwszeństwo).
+# 23.12.2026 (autor: „aktywna zakładka nie wygląda dobrze”): zamiast czerwonej kolumny światła stan AKTYWNY z grafiki
+# w kształcie wnęki (art/v3/gen_panel_tab_active.py), 3 warianty – statyczne `style`: 1 = wnęka wciśnięta i żar od
+# parapetu (domyślny), 2 = zapalone oko nad ikoną i linia pod nią, 3 = wysunięty jaśniejszy kamień. Pozostałe
+# zakładki (`dimmed`): wnęka w cieniu i ikona `_dim`. Światło shaderem zostaje tylko dla `fresh`.
 class_name PanelTabButton
 extends Button
 
@@ -51,15 +55,19 @@ const SHOW_LABEL := false
 ## zakładka, która przy `marked` pokazuje wariant `_ready`
 const READY_TABS: Array[StringName] = [&"alembic"]
 const LIGHT_SHADER := preload("res://shaders/tab_light.gdshader")
-## światło aktywnej zakładki: jasność, jasność przy najechaniu, oddech, poszerzenie prostokąta poza łuk
-const GLOW_POWER := 0.9
-const GLOW_POWER_HOVER := 1.35
 const GLOW_BREATH_S := 2.4
-const GLOW_BREATH := 0.12
 const GLOW_PAD := 3.0
+## grafika stanu aktywnego: wariant → przyrostek id, płótno i środek ikony na nim (px pliku), tempo żaru
+const STYLE_ART: Dictionary = {1: "ember", 2: "eye", 3: "slab"}
+const ART_SIZE := Vector2i(48, 90)
+const ART_ICON := Vector2(24, 56)
+const EMBER_FPS := 5.0
 ## światło „nowe” (fresh): jasność, oddech
 const FRESH_POWER := 0.75
 const FRESH_BREATH := 0.35
+
+## wariant wyglądu aktywnej zakładki (1–3, sonda `--tab-style=`)
+static var style := 1
 
 var tab: StringName = &""
 ## łuk (wnętrze) w układzie przycisku – ustawia PanelTabs
@@ -71,7 +79,7 @@ var marked := false:
 			marked = v
 			queue_redraw()
 
-## otwarta zakładka (czerwony ostrołuk w łuku) – ustawia PanelTabs
+## otwarta zakładka (grafika wariantu `style` we wnęce) – ustawia PanelTabs
 var active := false:
 	set(v):
 		if active != v:
@@ -85,15 +93,20 @@ var fresh := false:
 			fresh = v
 			_update_glow()
 			queue_redraw()
-## inna zakładka otwarta (stan bez osobnego wyglądu – patrz nagłówek)
+## inna zakładka otwarta (wnęka w cieniu, ikona `_dim`)
 var dimmed := false:
 	set(v):
 		if dimmed != v:
 			dimmed = v
+			_update_glow()
 			queue_redraw()
 
 var _label: Label
-var _glow: ColorRect
+var _back: TextureRect  # cień wnęki nieaktywnej zakładki
+var _glow: Control  # stan aktywny / „nowe” – widoczny tylko wtedy
+var _light: ColorRect
+var _art: TextureRect
+var _atlas: AtlasTexture
 var _t := 0.0
 ## środek ikony w układzie przycisku (bez tabliczki)
 var _icon_c := Vector2()
@@ -109,23 +122,45 @@ func _init() -> void:
 	tooltip_text = ""
 	for sig: Signal in [mouse_entered, mouse_exited, button_down, button_up]:
 		sig.connect(_redraw_all)
-	# światło aktywnej zakładki – za ikoną (show_behind_parent), addytywnie (shader)
-	_glow = ColorRect.new()
+	# wszystko za ikoną (show_behind_parent): cień wnęki, a w `Glow` grafika stanu aktywnego i światło „nowe” (shader)
+	_back = _art_rect("Recess")
+	_back.show_behind_parent = true
+	_back.visible = false
+	add_child(_back)
+	_glow = Control.new()
 	_glow.name = "Glow"
 	_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_glow.show_behind_parent = true
-	_glow.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	_glow.color = Color.WHITE
+	_glow.visible = false
+	add_child(_glow)
+	_art = _art_rect("Active")
+	_atlas = AtlasTexture.new()
+	_atlas.region = Rect2(Vector2.ZERO, ART_SIZE)
+	_art.texture = _atlas
+	_glow.add_child(_art)
+	_light = ColorRect.new()
+	_light.name = "Light"
+	_light.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_light.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_light.color = Color.WHITE
 	var m := ShaderMaterial.new()
 	m.shader = LIGHT_SHADER
-	var c: Dictionary = MachineSummonFx.colors_for(&"verdict")  # jeden kolor dla wszystkich zakładek
+	var c: Dictionary = MachineSummonFx.colors_for(&"trial")
 	m.set_shader_parameter(&"mantle", c["mantle"])
 	m.set_shader_parameter(&"deep", c["deep"])
 	m.set_shader_parameter(&"breath_s", GLOW_BREATH_S)
-	_glow.material = m
-	_glow.visible = false
-	add_child(_glow)
+	_light.material = m
+	_glow.add_child(_light)
 	set_process(false)
+
+
+static func _art_rect(n: String) -> TextureRect:
+	var t := TextureRect.new()
+	t.name = n
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.size = Vector2(ART_SIZE * PX)
+	return t
 
 
 func _redraw_all() -> void:
@@ -138,43 +173,58 @@ func _process(delta: float) -> void:
 		_update_glow()
 		return
 	_t += delta
-	(_glow.material as ShaderMaterial).set_shader_parameter(&"t", _t)
+	if active:
+		_ember_frame()
+	else:
+		(_light.material as ShaderMaterial).set_shader_parameter(&"t", _t)
 
 
-## Widoczność, jasność i geometria światła; oddech i smugi tylko bez „Ogranicz ruch”.
+## Klatka żaru; warianty bez taśmy (jedna klatka) stoją.
+func _ember_frame() -> void:
+	var n := maxi(1, int(_atlas.atlas.get_width() / float(ART_SIZE.x))) if _atlas.atlas != null else 1
+	_atlas.region.position.x = float((int(_t * EMBER_FPS) % n) * ART_SIZE.x)
+
+
+## Widoczność i geometria grafiki wnęki oraz światła „nowe”; ruch tylko bez „Ogranicz ruch”.
 func _update_glow() -> void:
-	if _glow == null:
+	if _glow == null or tab == &"":
 		return
 	var on := (active or fresh) and not disabled
-	_glow.visible = on
 	var still := Settings.reduce_motion
+	var at := (_icon_c if not SHOW_LABEL else arch.get_center()) - ART_ICON * PX
+	_back.visible = dimmed and not disabled
+	if _back.visible:
+		_back.texture = UiAssets.texture(StringName("panel_tab_%s_recess" % tab), ART_SIZE)
+		_back.position = at
+	_glow.visible = on
 	set_process(on and not still)
 	if not on:
+		return
+	if still:
+		_t = 0.0
+	_art.visible = active
+	_light.visible = not active
+	if active:
+		_atlas.atlas = UiAssets.texture(StringName("panel_tab_%s_%s" % [tab, STYLE_ART[style]]), ART_SIZE)
+		_art.position = at
+		_ember_frame()
 		return
 	var mode := get_draw_mode()
 	var hover := mode == DRAW_HOVER or mode == DRAW_HOVER_PRESSED
 	var axis := _icon_c.x if not SHOW_LABEL else arch.get_center().x
 	var hw := arch.size.x * 0.5
-	_glow.position = Vector2(axis - hw - GLOW_PAD, arch.position.y)
-	_glow.size = Vector2((hw + GLOW_PAD) * 2.0, arch.size.y)
-	var m := _glow.material as ShaderMaterial
-	var c: Dictionary = MachineSummonFx.colors_for(&"verdict" if active else &"trial")
-	m.set_shader_parameter(&"mantle", c["mantle"])
-	m.set_shader_parameter(&"deep", c["deep"])
-	m.set_shader_parameter(&"px_size", _glow.size)
+	_light.position = Vector2(axis - hw - GLOW_PAD, arch.position.y)
+	_light.size = Vector2((hw + GLOW_PAD) * 2.0, arch.size.y)
+	var m := _light.material as ShaderMaterial
+	m.set_shader_parameter(&"px_size", _light.size)
 	m.set_shader_parameter(&"axis_x", hw + GLOW_PAD)
 	m.set_shader_parameter(&"half_w", hw)
 	m.set_shader_parameter(&"apex_y", 0.0)
 	m.set_shader_parameter(&"spring_y", hw * 2.0 * 0.8660254)  # ostrołuk równoboczny (zmierzony z ramy)
 	m.set_shader_parameter(&"floor_y", arch.size.y - 2.0)
-	if active:
-		m.set_shader_parameter(&"power", GLOW_POWER_HOVER if hover else GLOW_POWER)
-		m.set_shader_parameter(&"breath", 0.0 if still else GLOW_BREATH)
-	else:
-		m.set_shader_parameter(&"power", FRESH_POWER * (1.3 if hover else 1.0))
-		m.set_shader_parameter(&"breath", 0.0 if still else FRESH_BREATH)
+	m.set_shader_parameter(&"power", FRESH_POWER * (1.3 if hover else 1.0))
+	m.set_shader_parameter(&"breath", 0.0 if still else FRESH_BREATH)
 	if still:
-		_t = 0.0
 		m.set_shader_parameter(&"t", 0.0)
 
 
@@ -248,6 +298,10 @@ func _draw() -> void:
 	elif SidePanelJ4.LAYOUT_C:  # środek części łuku nad tabliczką
 		cy = (arch.position.y + plaque_rect().position.y) * 0.5 + ICON_DY_C
 	var o := Vector2(roundf(cx - isz.x * 0.5), roundf(cy - isz.y * 0.5)) + Vector2(0, lift + down)
+	if active and not disabled and style == 1:  # wciśnięty kamień – ikona niżej, bliżej żaru
+		o.y += MOVE
+	elif active and not disabled and style == 3:  # wysunięty kamień – ikona wyżej
+		o.y -= MOVE
 	draw_texture_rect(tex, Rect2(o, isz), false)
 	if not SHOW_LABEL:
 		if marked and not disabled:
@@ -284,7 +338,9 @@ func icon_id(lit: bool) -> StringName:
 		return StringName(base + "_off")
 	if marked and READY_TABS.has(tab):
 		base += "_ready"
-	return StringName(base + "_lit") if lit or active else StringName(base)
+	if lit or active:
+		return StringName(base + "_lit")
+	return StringName(base + "_dim") if dimmed else StringName(base)
 # PanelTabs – trzy zakładki pod licznikami prawego panelu v6 (17.12.2026, prośba autora): MACHINES · SHOP · ALEMBIC
 # (trzeci łuk – slot ramy `tab_soon` – był zaślepką SOON; od 17.12 Alembik, AlembicTabScreen).
 # Przyciski (PanelTabButton) leżą w trzech łukach ramy (sloty `tab_machines`, `tab_shop`, `tab_soon` z

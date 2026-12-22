@@ -3,9 +3,11 @@
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/level_select_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 8 -- \
 #   [--step=1|2] [--circle=N] [--all-done=N] [--done=1,2] [--new=1] [--hover-style=1|2] \
-#   [--resume=1] [--hover-case=N] [--hover=N] [--tour=mouse|keys] [--hold=<s>] [--locale=pl] [--motion=reduced]
-#   --step, --circle – krok startowy i Krąg kroku 2; --new=1 – ostatni otwarty Krąg jeszcze nieobejrzany (malowanie)
+#   [--resume=1] [--hover-case=N] [--hover=N] [--open=N] \
+#   [--tour=mouse|keys] [--hold=<s>] [--locale=pl] [--motion=reduced]
+#   --step, --circle – krok startowy i Krąg kroku 2; --new=1 – odblokowany druk jeszcze niewidziany (wypełnia się)
 #   --hover-style – wariant wskazania druku (LevelOrderForm.STYLES)
+#   --open   – po --hold s kursor najeżdża na teczkę N i klika (potem zostaje w druku)
 #   --all-done – Kręgi 1…N zrobione w całości (duża pieczątka)
 #   --done   – zamknięte poziomy ostatniego otwartego Kręgu
 #   --hover-case / --hover – kursor nad teczką / drukiem N
@@ -18,6 +20,7 @@ const SAMPLE := preload("res://tests/fixtures/levels_sample.gd")
 
 var _hold := 1.4
 var _tour := ""
+var _open := 0
 var _hover := 0
 var _hover_case := 0
 var _screen: LevelSelectScreen
@@ -38,6 +41,8 @@ func _ready() -> void:
 				Settings.reduce_motion = v == "reduced"
 			"--hover-style":
 				LevelOrderForm.hover_style = int(v)
+			"--open":
+				_open = int(v)
 			"--new":
 				unseen = v == "1"
 			"--done":
@@ -77,6 +82,13 @@ func _run() -> void:
 		_move(_center(_screen.form(_hover)))
 	if _hover_case > 0:
 		_move(_center(_screen.case_card(_hover_case)))
+	if _open > 0:
+		await _wait(_hold)
+		await _glide(_center(_screen.case_card(_open)), 0.5)
+		await _wait(0.3)
+		_click(_center(_screen.case_card(_open)))
+		await _wait(0.5)
+		await _glide(Vector2(60, 1000), 0.3)
 	if _tour == "":
 		return
 	await _wait(_hold)
@@ -132,6 +144,14 @@ func _move(p: Vector2) -> void:
 	e.position = p
 	e.global_position = p
 	Input.parse_input_event(e)
+
+
+## Kursor jedzie do `p` przez `s` sekund (film).
+func _glide(p: Vector2, s: float) -> void:
+	var from := get_viewport().get_mouse_position()
+	for i in range(1, 11):
+		_move(from.lerp(p, i / 10.0))
+		await _wait(s / 10.0)
 
 
 func _click(p: Vector2) -> void:
