@@ -95,3 +95,15 @@
 - **Menu główne:** logo i przyciski niżej; tło do wymiany. Intro ze scenkami przy pierwszym uruchomieniu – do rozpisania.
 - **Ikony:** próby w Higgsfield (środowisko `borrowed-time`), ikony zakładek jednokolorowe; w promptach bez nazwy projektu.
 - **Papiery:** refaktor na jeden wzór po wyborze autora (propozycja: wniosek o nadgodziny + font maszynowy).
+
+## Decyzje autora 22.12.2026
+- Wszystko w kolorach palety; ikony perków, Maszyn i zasobów: pikselowe w palecie z wyraźną czerwienią (`art/v3/pixelize_palette.py`).
+- Przyciski: okrągła pieczęć ze strzałką (tło = kolor sztandaru, strzałka = kolor napisu); najechanie tylko jaśniejsze bordo, bez tooltipa.
+- Menu: same napisy + czerwona linia pod najechaną pozycją.
+- Teczki Kręgów: projekt 1; bez paska „UNDEVIL INC.”, numerów, kropek i kłódek; na każdej inny znak Kręgu w pieczęci. Kłódki tylko na zablokowanych drukach w środku.
+- Akta: „Brak uprawnień” w ramie z gwiazdkami; dwa fonty jak na drukach poziomów; kółka segregatora nieruchome, rusza się papier; bez zagiętego rogu.
+- Ikony przejść (Maszyny/Sklep/Alembik) jednokolorowe ciemnoszare; najechanie tylko rozjaśnia. Trzeci licznik panelu = Złom (śruba), nie zębatka.
+- Do Maszyn wchodzi się tylko zębatką; stary widok budowy i „Wkrótce” usunięte.
+- Gra zmienia kierunek: do usunięcia Zaplecze, Lombard Ciała, Klucze, Warsztat, Haki i Piec, drzewko Maszyny, dane kart, boty do balansu i ich testy. Zostają ikony i opisy perków. Złom będzie zdobywany na Maszynie. Perki: wybór z 3 druków (nowy / ulepszenie poziomu).
+- Plansza odblokowania postaci: tylko „Nowa postać odblokowana” + nazwa.
+- Higgsfield: saldo 0 kredytów (22.12) – autor chce go używać do ikon, gdy będą kredyty.

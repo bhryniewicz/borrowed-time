@@ -5,7 +5,7 @@
 #   --fixed-fps 5 --quit-after 14 -- --state=<stan> [--locale=pl] [--motion=reduced]
 # Stany: warning, warning_pick (wybrana krew ograniczona), intro, intro3 (plansza 3), menu, menu_save (zapisane
 #   życie, 3 Kręgi), confirm (BEGIN przy zapisie), settings_game|video|audio|controls, pause, pause_decision
-#   (otwarta Budowa – MAIN MENU zablokowane), corner (menu w rogu: najechanie, klik, góra/dół, Esc), center (menu na
+#   (otwarte Zaplecze – MAIN MENU zablokowane), corner (menu w rogu: najechanie, klik, góra/dół, Esc), center (menu na
 #   środku: najechanie, klik w ikonę, najechanie po pozycjach, klik w ikonę),
 #   credits, hint (podświetlenie celu `hourglass`), hint_chute.
 extends Node
@@ -108,7 +108,7 @@ func _after() -> void:
 		"pause_decision":
 			await _start_life()
 			await _wait(0.5)
-			GameAPI.decide({"id": "open_build"})
+			GameAPI.decide({"id": "open_backroom"})
 			await _wait(0.3)
 			GameAPI.decide({"id": "open_menu"})
 		"hint", "hint_chute":

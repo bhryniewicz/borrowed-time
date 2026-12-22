@@ -98,3 +98,35 @@ func test_scar_tree_from_menu_and_back() -> void:
 	GameAPI.decide({"id": "close_scar_tree"})
 	assert_eq(GameAPI.state, GameAPI.STATE_MENU, "powrót do menu głównego")
 	assert_true(GameAPI.main_menu_open, "menu główne otwarte")
+
+
+## 22.12.2026: każdy wariant przycisków ma te same pozycje; świeci tylko jedna, pierwsza strzałka odsłania fokus.
+func test_button_styles_and_key_focus() -> void:
+	GameAPI.enter_main_menu()
+	MainMenuScreen.skip_intro = true
+	for style in [1, 2, 3, 4]:
+		MainMenuScreen.btn_style = style
+		MenuItemButton.by_keys = false
+		var m: MainMenuScreen = await _menu()
+		assert_eq(_names(m), ["NewLife", "ScarTree", "Settings", "Quit"] as Array[String], "wariant %d" % style)
+		var first := m.get_node(^"Buttons/NewLife") as MenuItemButton
+		assert_true(first.has_focus(), "fokus na pierwszej")
+		assert_false(first._hovered(), "bez klawiatury fokus nie świeci")
+		_key(KEY_DOWN)
+		assert_true(first.has_focus() and first._hovered(), "pierwsza strzałka tylko odsłania fokus")
+		_key(KEY_DOWN)
+		var second := m.get_node(^"Buttons/ScarTree") as MenuItemButton
+		assert_true(second._hovered() and not first._hovered(), "druga strzałka schodzi niżej")
+		m.queue_free()
+		await get_tree().process_frame
+	MainMenuScreen.btn_style = 3
+	MenuItemButton.by_keys = false
+
+
+func _key(code: Key) -> void:
+	for down: bool in [true, false]:
+		var e := InputEventKey.new()
+		e.keycode = code
+		e.physical_keycode = code
+		e.pressed = down
+		get_viewport().push_input(e)

@@ -1,18 +1,12 @@
-# Arkusze próbek (Grafik, 22.12.2026): przycisk-strzałka (4 opakowania ×2, wszystkie stany), poświata wybranego
+# Arkusze próbek (Grafik, 22.12.2026): przycisk-strzałka (×2, stany, na ciemnym i papierze), poświata wybranego
 # kamienia i wszystkie tytuły sztandarów w grze.
 # Użycie: … res://tests/scenes/char_samples_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 4 -- \
 #   --sheet=buttons|glow|banners [--locale=pl]
 extends Node2D
 
-const STATES: Array[StringName] = [&"", &"_hover", &"_press", &"_focus", &"_off"]
-const STATE_NAMES := ["SPOCZYNEK", "NAJECHANIE", "WCIŚNIĘCIE", "FOKUS", "NIEDOSTĘPNY"]
-const ROWS: Array = [
-	["D · PIECZĘĆ", [[&"stone", &"fwd"], [&"stone", &"back"]]],
-	["A · PIECZĄTKA", [[&"stamp", &"fwd"], [&"stamp", &"back"]]],
-	["B · LAK", [[&"seal", &"fwd"], [&"seal", &"back"]]],
-	["C · KWITEK", [[&"ticket", &"fwd"], [&"ticket", &"back"]]],
-	["PTASZEK / OK", [[&"stone", &"check"], [&"stamp", &"ok"]]],
-]
+const STATES: Array[StringName] = [&"", &"_hover", &"_press", &"_off"]
+const STATE_NAMES := ["SPOCZYNEK", "NAJECHANIE", "WCIŚNIĘCIE", "NIEDOSTĘPNY"]
+const KINDS: Array[StringName] = [&"fwd", &"back", &"small"]
 const CHARS: Array[String] = ["condemned", "butcher", "penitent", "gambler", "clockmaker"]
 const TITLES: Array[String] = ["CHAR_CONDEMNED_NAME", "CHAR_BUTCHER_NAME", "CHAR_PENITENT_NAME", "CHAR_GAMBLER_NAME",
 	"CHAR_CLOCKMAKER_NAME", "SCREEN_TITLE_SHOP", "SCREEN_TITLE_ALEMBIC", "SCREEN_TITLE_MACHINES", "UI_FILE_TITLE",
@@ -53,28 +47,29 @@ func _cap(t: String, at: Vector2) -> void:
 	add_child(l)
 
 
-## ×2: wiersz = opakowanie (naprzód i wstecz obok siebie), pod spodem znaki do zatwierdzeń; kolumna = stan.
+## ×2: kolumna = stan, wiersz = rodzaj; górna połowa na ciemnym, dolna na jasnym papierze.
 func _buttons() -> void:
+	var paper := ColorRect.new()
+	paper.color = Pal.BONE
+	paper.position = Vector2(0, 560)
+	paper.size = Vector2(1920, 520)
+	add_child(paper)
 	for s in STATES.size():
-		_cap(STATE_NAMES[s], Vector2(146 + s * 354, 10))
-	for v in ROWS.size():
-		var y := 34.0 + v * 208.0
-		_cap(ROWS[v][0], Vector2(8, y + 84))
-		for s in STATES.size():
-			var x := 146.0 + s * 354.0
-			for d: Array in ROWS[v][1]:
-				var b := _sample(d[0], d[1], STATES[s])
-				b.position = Vector2(x, y)
+		_cap(STATE_NAMES[s], Vector2(60 + s * 372, 10))
+		for half in 2:
+			var at := Vector2(20 + s * 372, 30 + half * 536)
+			for k in KINDS.size():
+				var b := _sample(KINDS[k], STATES[s])
+				b.position = at + [Vector2.ZERO, Vector2(0, 262), Vector2(206, 294)][k]
 				add_child(b)
-				x += b.texture.get_width() * b.scale.x - 14.0
 
 
-func _sample(wrap: StringName, kind: StringName, state: StringName) -> TextureRect:
+func _sample(kind: StringName, state: StringName) -> TextureRect:
 	var t := TextureRect.new()
-	var id := StringName("ui_arrow_%s_%s%s" % [wrap, kind, state])
+	var id := StringName("ui_arrow_%s%s" % [kind, state])
 	t.scale = Vector2.ONE * 2.0 * UiAssets.display_scale(id)
 	t.texture = UiAssets.texture(id)
-	UiAssets.linear(t, UiAssets.is_art(id))
+	UiAssets.linear(t)
 	return t
 
 

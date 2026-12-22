@@ -3,10 +3,10 @@
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/life_summary_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 40 -- \
 #   [--locale=pl] [--motion=reduced] [--rows=N] [--won=1] [--best=1]
-#   [--wrap=stone|stamp|seal|ticket] [--done=1] [--quit=<s>]
+#   [--done=1] [--quit=<s>]
 #   [--center=1]
 #   --rows – ile wierszy premii (1..5, domyślnie 5); --won=1 – po wygranej (pieczątka); --best=1 – rekord czasu
-#   --wrap – opakowanie przycisku-strzałki; --done=1 – od razu gotowy ekran; --quit – wyjście po s sekundach
+#   --done=1 – od razu gotowy ekran; --quit – wyjście po s sekundach
 #   --center=1 – wariant do porównania: druk na środku ekranu (tylko w sondzie)
 extends Node
 
@@ -39,8 +39,6 @@ func _ready() -> void:
 			won = true
 		elif a == "--best=1":
 			best = true
-		elif a.begins_with("--wrap="):
-			ArrowButton.wrap = StringName(v)
 		elif a == "--done=1":
 			done = true
 		elif a == "--center=1":

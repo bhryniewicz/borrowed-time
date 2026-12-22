@@ -7,8 +7,8 @@
 # siatek 16×16 w kodzie.
 # Stany: zwykły (napis `bone-shade`), najechany / fokus (napis `bone`, ikona `_lit`, ramka tabliczki `flesh-dark`,
 # ikona 2 px w górę), wciśnięty (całość 2 px w dół, ikona `_lit`), nieaktywny (napis `flesh-dark`, ikona `_off`),
-# `marked` – romb `bone` przy ikonie (jest coś nowego); Alembik z `marked` – ikona `_ready` (komora gotowa: płyn,
-# bąble, iskry). „Ogranicz ruch” – bez przesunięć.
+# Alembik z `marked` – ikona `_ready` (komora gotowa: płyn, bąble, iskry); romb `bone` przy ikonie usunięty
+# (autor 22.12.2026). „Ogranicz ruch” – bez przesunięć.
 # 18.12.2026 (punkt C, SidePanelJ4.LAYOUT_C): tabliczka wpuszczona w podstawę łuku (PLAQUE_C_W × PLAQUE_C_H, dół
 # PLAQUE_C_IN nad dołem łuku), ikona wyżej (ICON_DY_C) – przycisk nie wychodzi pod łuk, pas pod łukami wolny.
 # 18.12.2026 (autor: „mają być niżej, tej samej wielkości, wyśrodkowane i bez napisów pod”): SHOW_LABEL = false –
@@ -35,11 +35,16 @@
 # w kształcie wnęki (art/v3/gen_panel_tab_active.py), 3 warianty – statyczne `style`: 1 = wnęka wciśnięta i żar od
 # parapetu (domyślny), 2 = zapalone oko nad ikoną i linia pod nią, 3 = wysunięty jaśniejszy kamień. Pozostałe
 # zakładki (`dimmed`): wnęka w cieniu i ikona `_dim`. Światło shaderem zostaje tylko dla `fresh`.
+# 22.12.2026 (autor: „3 ikony… wszystkie jednokolorowe, ciemnoszare”): ikony 64×72 ×1 z arkuszy generatora
+# (art/v3/gen_panel_tab_mono.py) – szarości palety z ciemnym konturem; `_lit` (najechana / aktywna) rozjaśniona kością.
+# Najechanie: tylko ikona `_lit`, bez unoszenia. Aktywna: wariant 4 `ash` – szara poświata za ikoną,
+# bez czerwieni (autor: „tylko pomalowany”); 1–3 zostają.
 class_name PanelTabButton
 extends Button
 
-const PX := 2  # skala ikony (pixel art, Nearest)
-const ICON_SIZE := Vector2i(32, 36)  # rozmiar pliku ikony (placeholder, gdy brak)
+const PX := 2  # skala grafiki wnęki (pixel art, Nearest)
+const ICON_PX := 1  # skala ikony
+const ICON_SIZE := Vector2i(64, 72)  # rozmiar pliku ikony (placeholder, gdy brak)
 const ICON_DY := 8  # środek ikony poniżej środka łuku (szpic u góry)
 const PLAQUE_H := 32
 const PLAQUE_W := 100
@@ -58,7 +63,7 @@ const LIGHT_SHADER := preload("res://shaders/tab_light.gdshader")
 const GLOW_BREATH_S := 2.4
 const GLOW_PAD := 3.0
 ## grafika stanu aktywnego: wariant → przyrostek id, płótno i środek ikony na nim (px pliku), tempo żaru
-const STYLE_ART: Dictionary = {1: "ember", 2: "eye", 3: "slab"}
+const STYLE_ART: Dictionary = {1: "ember", 2: "eye", 3: "slab", 4: "ash"}
 const ART_SIZE := Vector2i(48, 90)
 const ART_ICON := Vector2(24, 56)
 const EMBER_FPS := 5.0
@@ -66,13 +71,13 @@ const EMBER_FPS := 5.0
 const FRESH_POWER := 0.75
 const FRESH_BREATH := 0.35
 
-## wariant wyglądu aktywnej zakładki (1–3, sonda `--tab-style=`)
-static var style := 1
+## wariant wyglądu aktywnej zakładki (1–4, sonda `--tab-style=`); 4 = bez czerwieni (22.12.2026)
+static var style := 4
 
 var tab: StringName = &""
 ## łuk (wnętrze) w układzie przycisku – ustawia PanelTabs
 var arch := Rect2()
-## coś nowego (romb przy ikonie)
+## coś gotowego (READY_TABS: ikona `_ready`)
 var marked := false:
 	set(v):
 		if marked != v:
@@ -284,12 +289,11 @@ func _draw() -> void:
 	var still := Settings.reduce_motion
 	var lit := not disabled and (mode != DRAW_NORMAL or has_focus())
 	var down := float(MOVE) if (mode == DRAW_PRESSED or mode == DRAW_HOVER_PRESSED) and not still else 0.0
-	var lift := -float(MOVE) if mode == DRAW_HOVER and not still else 0.0
 	lit = lit or (active and not disabled)
 	_update_glow()  # stan najechania / blokady znany dopiero tutaj
 	# ikona w łuku (środek nieco poniżej środka łuku – szpic u góry), skala całkowita
 	var tex := UiAssets.texture(icon_id(lit or down != 0.0), ICON_SIZE)
-	var isz := tex.get_size() * PX
+	var isz := tex.get_size() * ICON_PX
 	var cx := arch.get_center().x
 	var cy := arch.get_center().y + ICON_DY
 	if not SHOW_LABEL:  # środek prostokątnej części światła łuku
@@ -297,15 +301,13 @@ func _draw() -> void:
 		cy = _icon_c.y
 	elif SidePanelJ4.LAYOUT_C:  # środek części łuku nad tabliczką
 		cy = (arch.position.y + plaque_rect().position.y) * 0.5 + ICON_DY_C
-	var o := Vector2(roundf(cx - isz.x * 0.5), roundf(cy - isz.y * 0.5)) + Vector2(0, lift + down)
+	var o := Vector2(roundf(cx - isz.x * 0.5), roundf(cy - isz.y * 0.5)) + Vector2(0, down)
 	if active and not disabled and style == 1:  # wciśnięty kamień – ikona niżej, bliżej żaru
 		o.y += MOVE
 	elif active and not disabled and style == 3:  # wysunięty kamień – ikona wyżej
 		o.y -= MOVE
 	draw_texture_rect(tex, Rect2(o, isz), false)
 	if not SHOW_LABEL:
-		if marked and not disabled:
-			_draw_mark(o, isz)
 		return
 	# tabliczka: cień 4 ink, obrys void 1, ramka ink 2, linia wewn. 1 (panel / flesh-dark), wnętrze void-2
 	var p := plaque_rect()
@@ -315,20 +317,11 @@ func _draw() -> void:
 	draw_rect(p.grow(-1), Pal.INK)
 	draw_rect(p.grow(-3), Pal.FLESH_DARK if lit else Pal.PANEL)
 	draw_rect(p.grow(-4), Pal.VOID_2)
-	if marked and not disabled:
-		_draw_mark(o, isz)
 	if _label != null:
 		_label.position = p.position
 		_label.size = p.size
 		_label.add_theme_color_override(&"font_color", Pal.FLESH_DARK if disabled else (Pal.BONE if lit
 			else Pal.BONE_SHADE))
-
-
-## Romb `bone` przy prawym-górnym rogu ikony (jest coś nowego).
-func _draw_mark(o: Vector2, isz: Vector2) -> void:
-	var c := o + Vector2(isz.x - 2, 6)
-	var pts := PackedVector2Array([c + Vector2(0, -4), c + Vector2(4, 0), c + Vector2(0, 4), c + Vector2(-4, 0)])
-	draw_colored_polygon(pts, Pal.BONE)
 
 
 ## Id ikony w manifeście dla bieżącego stanu (`lit` – najechany / wciśnięty / fokus; aktywna zakładka zawsze `_lit`).
@@ -341,22 +334,3 @@ func icon_id(lit: bool) -> StringName:
 	if lit or active:
 		return StringName(base + "_lit")
 	return StringName(base + "_dim") if dimmed else StringName(base)
-# PanelTabs – trzy zakładki pod licznikami prawego panelu v6 (17.12.2026, prośba autora): MACHINES · SHOP · ALEMBIC
-# (trzeci łuk – slot ramy `tab_soon` – był zaślepką SOON; od 17.12 Alembik, AlembicTabScreen).
-# Przyciski (PanelTabButton) leżą w trzech łukach ramy (sloty `tab_machines`, `tab_shop`, `tab_soon` z
-# art/v3/gen_side_panel_v6.py). Klik:
-# - MACHINES (17.12.2026 – nowy MachinesScreen zamiast starego Warsztatu `open_build`), SHOP, ALEMBIC → ekran-zakładka
-#   UI (bez akcji GameAPI – nic nie zmienia w stanie gry, czas płynie jak w Warsztacie,
-#   D237): scena z SCREENS instancjonowana tutaj na JEDYNEJ warstwie zakładek (CanvasLayer 2 – nad Piwnicą, pod
-#   przejściem i samouczkiem; ekran zakładki nie tworzy własnej), przejście z TransitionLayer (`tab_<id>`) przy
-#   otwarciu i zamknięciu.
-# Kontrakt sceny zakładki (18.12.2026 – jeden dla MASZYN, SKLEPU i ALEMBIKU): korzeń `Control`, rysuje pole gry
-# (x 0 … 1920 − SidePanelJ4.frame_width(), prawy panel zostaje widoczny i klikalny – przyciski zakładek przełączają),
-# `signal close_requested` (‹ BACK albo Esc – ekran sam łapie `ui_cancel` w `_input` i tylko prosi; zwalnia go
-# host), opcjonalnie `setup(args: Dictionary)` (przed dodaniem do drzewa, args `{"tab": id}` + args z `open`),
-# opcjonalnie `signal tab_requested(id, args)` – przełącz na inną zakładkę (MASZYNY → ZDOBĄDŹ SCHEMAT → sklep
-# `{"tab": "schematics"}`).
-# Nie otwiera się (przycisk wyłączony), gdy trwa inny ekran gry (`Run.screen()`), wybór Kajdan (`GameAPI.overlay()`)
-# albo wybór w automacie (bonus, papirusy Ocalonego – `Run.reels`); otwarta zamyka się, gdy któryś z nich się zacznie.
-# Zamyka: `close_requested`, otwarcie ekranu gry (`screen_opened`), wybór w automacie, nowe życie i koniec życia.
-# Pod otwartą zakładką klawisz M (Maszyna pod kursorem w Piwnicy) nie działa. Ekran sam czyta stan i woła tylko

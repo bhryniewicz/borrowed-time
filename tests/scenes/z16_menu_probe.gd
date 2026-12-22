@@ -3,12 +3,17 @@
 # Zapis życia (menu_save) – tylko z osobnym HOME (user:// w scratchpadzie).
 # Użycie: HOME=<scratch>/home godot --path . res://tests/scenes/z16_menu_probe.tscn --write-movie <out>.png \
 #   --fixed-fps 5 --quit-after 16 -- --state=<stan> [--locale=pl] [--motion=reduced]
+# Przyciski menu (22.12.2026): --btn-style=1..4, --hover=N (N-ta pozycja jak pod kursorem), --bg-only (samo tło, bez
+# znaku i przycisków), --tour (prawdziwy kursor po pozycjach, potem klawiatura – film), --state=btn_states (arkusz).
 # Stany: menu, menu_save, settings_audio|video|controls|credits, roll (napisy końcowe), plaque (arkusz stanów).
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
 
 var _state := "menu"
+var _hover := -1
+var _tour := false
+var _bg_only := false
 
 
 func _ready() -> void:
@@ -18,6 +23,14 @@ func _ready() -> void:
 		elif a.begins_with("--locale="):
 			Settings.locale = a.get_slice("=", 1)
 			TranslationServer.set_locale(Settings.locale)
+		elif a.begins_with("--btn-style="):
+			MainMenuScreen.btn_style = int(a.get_slice("=", 1))
+		elif a.begins_with("--hover="):
+			_hover = int(a.get_slice("=", 1))
+		elif a == "--tour":
+			_tour = true
+		elif a == "--bg-only":
+			_bg_only = true
 		elif a == "--motion=reduced":
 			Settings.reduce_motion = true
 	Settings.persist = false
@@ -29,6 +42,9 @@ func _ready() -> void:
 	Meta.tutorial_flags = {}
 	if _state == "plaque":
 		_plaques()
+		return
+	if _state == "btn_states":
+		_btn_states()
 		return
 	if _state == "roll":
 		var bg := ColorRect.new()
@@ -56,6 +72,78 @@ func _after() -> void:
 		"settings_audio", "settings_video", "settings_controls", "settings_credits":
 			SettingsScreen.last_tab = StringName(_state.get_slice("_", 1))
 			get_tree().call_group(&"main", &"show_screen", &"settings")
+
+
+	var menu := find_children("*", "MainMenuScreen", true, false)
+	if menu.is_empty() or not _state.begins_with("menu"):
+		return
+	var m := menu[0] as MainMenuScreen
+	if _bg_only:
+		for n: String in ["Title", "Glow", "Buttons"]:
+			(m.get_node(n) as Control).visible = false
+	if _hover >= 0:
+		await _wait(1.8)
+		(m.get_node(^"Buttons").get_child(_hover) as PlaqueButton).preview_state = &"hover"
+	if _tour:
+		await _run_tour(m)
+
+
+## Film: kursor zjeżdża po pozycjach (płynnie), schodzi z kolumny, potem strzałki klawiatury.
+func _run_tour(m: MainMenuScreen) -> void:
+	await _wait(1.8)
+	var at := Vector2(1330, 440)
+	for b: Control in m.get_node(^"Buttons").get_children():
+		at = await _glide(at, b.get_global_rect().get_center() + Vector2(90, 6), 0.35)
+		await _wait(0.45)
+	at = await _glide(at, Vector2(1400, 700), 0.4)
+	await _wait(0.5)
+	for i in 5:
+		var k := InputEventKey.new()
+		k.keycode = KEY_DOWN
+		k.physical_keycode = KEY_DOWN
+		k.pressed = true
+		get_viewport().push_input(k)
+		await _wait(0.45)
+
+
+func _glide(from: Vector2, to: Vector2, s: float) -> Vector2:
+	var steps := int(s * 30.0)
+	for i in steps:
+		var e := InputEventMouseMotion.new()
+		e.position = from.lerp(to, smoothstep(0.0, 1.0, float(i + 1) / steps))
+		e.global_position = e.position
+		get_viewport().push_input(e)
+		await get_tree().process_frame
+	return to
+
+
+## Arkusz: kolumna = wariant 1–4, wiersz = spoczynek / najechany (= fokus) / wciśnięty / niedostępny / z `sub`.
+func _btn_states() -> void:
+	var bg := MenuBackdrop.new()
+	add_child(bg)
+	var glow := Control.new()
+	glow.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	add_child(glow)
+	var all: Array[MenuItemButton] = []
+	for style in 4:
+		for st in 5:
+			var b: MenuItemButton = [MenuStoneButton, MenuStoneButton, MenuTextButton, MenuSlipButton][style].new()
+			if b is MenuStoneButton:
+				(b as MenuStoneButton).gothic = style == 1
+			b.text = tr(["UI_MENU_NEW_LIFE", "UI_MENU_SCAR_TREE", "UI_MENU_SETTINGS", "UI_MENU_QUIT",
+				"UI_MENU_CONTINUE"][st])
+			b.index = st
+			b.disabled = st == 3
+			b.preview_state = [&"", &"hover", &"pressed", &"", &""][st]
+			b.sub = "Życie 4 · Rzeźnik · 5:14" if st == 4 else ""
+			b.focus_mode = Control.FOCUS_NONE
+			b.position = Vector2(14 + style * 478, 150 + st * 150)
+			add_child(b)
+			all.append(b)
+	glow.draw.connect(func() -> void:
+		for b in all:
+			b.paint_glow(glow, b.position, 1.0))
+	get_tree().process_frame.connect(glow.queue_redraw)
 
 
 ## Arkusz stanów tabliczki (15.11, wzór _incoming/screeny/przyciski-warianty.png): menu 560×75 zwykły / najechany /

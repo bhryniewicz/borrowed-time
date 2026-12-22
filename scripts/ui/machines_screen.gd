@@ -42,7 +42,7 @@ const ROW_STEP := 304
 const COL_STEP := 198
 const EXHIBIT := 128.0  # Maszyna na półce (×1)
 const FEET_Y := 212  # stopy Maszyny względem góry półki
-const SINK := 12  # przezroczysty margines pod bryłą Maszyny – stopy wchodzą w wierzch półki
+const SINK := -2  # ikony stoją stopami na dole płótna (margines 1 px) – stopy na wierzchu półki
 const PLINTH_H := 34
 const DETAIL_X := 852
 const BIG := 256.0  # wybrana Maszyna (×2)
@@ -129,7 +129,7 @@ func _ready() -> void:
 	_field.add_child(_marks)
 	_card = _make_card()
 	_field.add_child(_card)
-	TutorialHint.tag(_card, "build_detail")  # samouczek modalny (D250) – jak panel szczegółu Warsztatu
+	TutorialHint.tag(_card, "build_detail")  # samouczek modalny (D250)
 	ScreenBanner.attach(_field, "SCREEN_TITLE_MACHINES")  # sztandar nazwy ekranu (lewy górny róg)
 	_field.resized.connect(func() -> void:
 		_sig = ""
@@ -407,7 +407,7 @@ func _pip(d: MachineDef) -> Control:
 func _exhibit(d: MachineDef, feet: Vector2) -> void:
 	var a: Dictionary = _acts.get(d.id, {})
 	var locked := a.is_empty()
-	var r := UiAssets.boxed(d.art_id, Vector2(EXHIBIT, EXHIBIT))
+	var r := UiAssets.boxed(d.icon_id, Vector2(EXHIBIT, EXHIBIT))
 	if locked:  # bez schematu: ciemna sylwetka (obrys i światło krawędzi zostają – bryła czytelna)
 		r.self_modulate = Pal.VOID_2
 	_add_prop(r, feet + Vector2(0, SINK), {"shadow_w": 0.7, "pool": not locked, "rim_alpha": 0.5 if locked else 0.8})
@@ -485,7 +485,7 @@ func _fill_stage() -> void:
 	_stage.append(_add_prop(TabBits.StonePlinth.new(Vector2(380, 40), _fam_color(d.family)),
 		Vector2(cx, STAGE_FEET_Y + 34),
 		{"shadow": false, "pool": false, "drop": Vector2(0, 10)}))
-	var r := UiAssets.boxed(d.art_id, Vector2(BIG, BIG))
+	var r := UiAssets.boxed(d.icon_id, Vector2(BIG, BIG))
 	if locked:
 		r.self_modulate = Pal.VOID_2
 	_stage.append(_add_prop(r, Vector2(cx, STAGE_FEET_Y + SINK * 2), {"shadow_w": 0.65, "drop": Vector2(12, 12),

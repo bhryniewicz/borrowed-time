@@ -22,7 +22,7 @@ const OWN := ["blood", "soul", "skull", "key", "crown", "hourglass", "survivor"]
 const ID_BEAM := &"reel_winfx_fx_glow"
 const ID_RAYS := &"reel_winfx_sym_jackpot_rays"
 ## wysokość szczęki czaszki (część tekstury symbolu od dołu, 0..1)
-const JAW_SPLIT := 0.62
+const JAW_SPLIT := 0.72
 
 
 static func pid(sym: String, part: String) -> StringName:
@@ -83,7 +83,8 @@ static func state(sym: String, a: float, big: bool, rm: bool) -> Dictionary:
 						Vector2(0, 6), Vector2(cs, cs)))
 			st["tint"] = [Pal.SCAB.lerp(Pal.SCAB_DARK, K.seg(t, 0.4, 1.6)), 0.6 * K.out_cubic(K.seg(t, 0.12, 0.55)), true]
 			var rv := 1.0 if rm else K.out_cubic(K.seg(a, 0.16, 1.1))
-			front.append(_cmd(pid(sym, "drips"), Pal.BLOOD.lerp(Pal.SCAB, K.seg(t, 0.15, 2.0)), 1.0,
+			# za kroplą (22.12.2026: nowy rysunek jest mniejszy – zacieki z przodu zakrywały go w całości)
+			back.append(_cmd(pid(sym, "drips"), Pal.BLOOD.lerp(Pal.SCAB, K.seg(t, 0.15, 2.0)), 1.0,
 				Vector2(0, 2), Vector2(0.9, 0.62) * ps, 0.0, rv))
 		"soul":  # dusza szamocze się w swoim polu w zielonym ogniu (autor 19.12.2026: nie wychodzi z pola)
 			var up := -6.0 * K.out_cubic(K.seg(t, 0.04, 0.3)) * (1.0 - K.smooth(K.seg(t, 0.95, 1.5)))
@@ -176,12 +177,12 @@ static func state(sym: String, a: float, big: bool, rm: bool) -> Dictionary:
 			var sy := 0.6 if rm else K.seg(a, 0.5, 0.6) * (1.0 - K.seg(a, 1.5, 1.6))
 			if sy > 0.0:
 				var c := _cmd(pid(sym, "stream"), Pal.ALARM.lerp(Pal.FLESH, K.seg(t, 0.5, 2.0)), 0.9,
-					Vector2(0, -26.0 * ps), Vector2(ps * 1.3, ps * sy))
+					Vector2(0, -20.0), Vector2(1.0, 0.62 * sy))  # w szkle nowego rysunku (22.12.2026)
 				c["scroll"] = 0.0 if rm else a * 140.0
 				front.append(c)
 			var hy := 1.0 if rm else K.out_cubic(K.seg(a, 0.5, 1.6))
 			front.append(_cmd(pid(sym, "heap"), _lerp3(Pal.ALARM, Pal.FLESH, Pal.FLESH_DARK,
-				K.seg(t, 0.5, 2.0)), 1.0, Vector2(0, 24.0 * ps), Vector2(ps * 1.2, ps * maxf(hy, 0.01))))
+				K.seg(t, 0.5, 2.0)), 1.0, Vector2(0, 21.0), Vector2(0.52, 0.8 * maxf(hy, 0.01))))
 			st["tint"] = [Pal.FLESH_DARK, 0.4 * K.out_cubic(K.seg(t, 0.4, 0.8))]
 		"survivor":  # Ocalony unosi się w słupie łaski, aureola, opada
 			var lift := K.out_cubic(K.seg(t, 0.08, 0.6)) * (1.0 - K.smooth(K.seg(t, 1.1, 1.6)))

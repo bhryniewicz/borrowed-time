@@ -1,7 +1,7 @@
 # Zrzuty kontrolne Piwnicy M2 (Grafik): prawdziwa gra (main.tscn) w wybranym stanie, ustawionym wyłącznie przez
 # GameAPI (start_life, decide, advance – build debug) i stan UI Piwnicy (zaznaczenie ofiary). Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/cellar_m2_probe.tscn --write-movie <out>.png --fixed-fps 5 \
-#   --quit-after 8 -- --state=start|select|work|build|full|stains [--origin=x,y]
+#   --quit-after 8 -- --state=start|select|work|full|stains [--origin=x,y]
 # `stains` – zabójstwa w Klatce Piasku: dymek łupu z ikoną `icon_kill`, bez plam (D270).
 # `--origin` – nadpisanie floor.origin_px (propozycja układu siatki wg makiety, Q-048).
 extends Node
@@ -34,8 +34,6 @@ func _setup() -> void:
 		"work":
 			_place_first()
 			GameAPI.advance(40)
-		"build":
-			_decide(&"open_build", {"machine": "sand_cage"})
 		"full":
 			_build(&"sand_cage")
 			_build(&"glass_walk")
@@ -80,12 +78,3 @@ func _place_first() -> void:
 
 func _build(def: StringName) -> void:
 	GameAPI.decide({"id": "build_machine", "params": {"machine": String(def)}})
-
-
-func _decide(id: StringName, params := {}) -> void:
-	for a in GameAPI.available_actions():
-		if a["id"] == id:
-			var p: Dictionary = a["params"].duplicate()
-			p.merge(params, true)
-			GameAPI.decide({"id": id, "params": p})
-			return

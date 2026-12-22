@@ -5,9 +5,8 @@
 #   [--char=<id>] [--locked=<id,id>] [--unlock=<id>] [--tour=<id,id,…>] [--hold=<s>] [--hover=<id>] \
 #   [--locale=pl] [--motion=reduced]
 #   [--alive=0|1] [--confirm-fx=0|1] [--begin=1] [--press=<s>]
-#   [--wrap=stone|stamp|seal|ticket] [--sign=check|ok] [--hover-begin=1]
+#   [--hover-begin=1]
 #   [--info-style=1..3] [--no-begin=1]  – próbki wyglądu
-#   --wrap – opakowanie przycisku-strzałki, --sign – ptaszek (stone) albo „OK” (stamp)
 #   --hover-begin=1 – kursor na przycisku startu
 #   --no-begin – bez przycisku startu (czyste tło do projektu przycisku)
 #   --alive   – żywa ilustracja, --confirm-fx=1 zasłona
@@ -63,10 +62,6 @@ func _ready() -> void:
 			CharEnterFx.confirm_fx = v != "0"
 		elif a.begins_with("--begin="):
 			_begin = v != "0"
-		elif a.begins_with("--wrap="):
-			ArrowButton.wrap = StringName(v)
-		elif a.begins_with("--sign="):
-			ArrowButton.forward_kind = StringName(v)
 		elif a == "--hover-begin=1":
 			_hover_begin = true
 		elif a.begins_with("--info-style="):

@@ -1,7 +1,7 @@
 # Plansza odblokowania postaci (ScreenCharacterUnlock) – układ z 21.12.2026 (życzenie autora): ilustracja nowej
 # postaci na cały ekran (`char_screen_<id>`), malowana na oczach gracza przez niewidzialną rękę pędzlem
 # (CharPaintStage; „Ogranicz ruch” – przenikanie z gruntu). Pod koniec malowania pojawiają się: w lewym górnym rogu
-# duży sztandar z imieniem (ScreenBannerBig, długość wg imienia, wejście z animacją), pod nim krótki opis; na dole
+# duży sztandar z imieniem (ScreenBannerBig, długość wg imienia, wejście z animacją; bez opisu – 22.12.2026); na dole
 # na środku sam napis `+ NEW CHARACTER UNLOCKED +` pismem maszynowym (DocFont, bez tabliczki); w prawym dolnym rogu
 # tylko jedna tabliczka `CONTINUE` (bez „zagraj jako”). Klik / Enter / Esc / Spacja w trakcie malowania – obraz od razu
 # gotowy; dopiero następne naciśnięcie przechodzi dalej.
@@ -11,8 +11,6 @@ class_name CharacterUnlockScreen
 extends Control
 
 const MARGIN := 32
-const NOTE_POS := Vector2(32, 230)
-const NOTE_W := 600
 const CAPTION_PX := 44
 const CAPTION_BOTTOM := 40  # dół napisu nad dolną krawędzią ekranu
 const CAPTION_OUTLINE := 10
@@ -49,14 +47,11 @@ func _ready() -> void:
 	add_child(_art)
 	TutorialHint.tag(_art, "character_portrait")  # samouczek modalny (D250)
 	_banner = ScreenBannerBig.attach_big(self, str(_c.get("name_key", "")))
-	var note := _note()
-	add_child(note)
 	var caption := _caption()
 	add_child(caption)
 	caption.size = caption.get_combined_minimum_size()
 	caption.position = Vector2(roundf((1920.0 - caption.size.x) * 0.5), 1080.0 - CAPTION_BOTTOM - caption.size.y)
 	var b := ArrowButton.forward("UI_CONTINUE_CAPS")
-	b.default_action = true
 	b.name = "Continue"
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -65,7 +60,7 @@ func _ready() -> void:
 	add_child(b)
 	b.position = Vector2(1920 - MARGIN, 1080 - MARGIN) - b.size
 	TutorialHint.tag(b, "character_begin")  # samouczek modalny (D250)
-	_ui = [_banner, note, caption, b]
+	_ui = [_banner, caption, b]
 	for c in _ui:
 		c.visible = false
 	_art.ui_cue.connect(_show_ui)
@@ -93,23 +88,6 @@ func _caption() -> Control:
 		row.add_child(l)
 	ScreenFit.mark(row, &"center", &"end")
 	return row
-
-
-## Pod sztandarem: opis postaci (Pixelify `bone-shade` z cieniem 2 `ink`), wprost na ilustracji.
-func _note() -> Control:
-	var col := UiBits.vbox(10)
-	col.name = "Note"
-	col.position = NOTE_POS
-	col.custom_minimum_size = Vector2(NOTE_W, 0)
-	var key := "CHAR_%s_DESC" % str(_c.get("id", "")).to_upper()
-	var desc := tr(key) if TranslationServer.translate(key) != key else tr(str(_c.get("motto_key", "")))
-	var d := UiBits.label(desc, &"LabelBody", Pal.BONE_SHADE)
-	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	d.custom_minimum_size = Vector2(NOTE_W, 0)
-	CharBits.text_shadow(d, Pal.INK, 2)
-	col.add_child(d)
-	ScreenFit.mark(col, &"start", &"start")
-	return col
 
 
 ## Pod koniec malowania: sztandar gra wejście, napis i tabliczka wyłaniają się.

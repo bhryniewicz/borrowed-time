@@ -7,8 +7,10 @@ tokeny palety, alfa 0/255 (przejścia ditherem). PanelTabButton rysuje ×2 (Near
   1 `ember`  – wnęka wciśnięta (cień pod łukiem), żar od parapetu (taśma 4 klatek);
   2 `eye`    – zapalone oko w szpicu łuku i cienka kościana linia na parapecie, wnęka bez zmian;
   3 `slab`   – jaśniejszy kamień wysunięty do przodu (faza światła, twardy cień).
+  4 `ash`    – bez czerwieni: miękka szara poświata za ikoną (domyślny od 22.12.2026, autor: „tylko
+               pomalowany, nie musi być czerwonego”);
   `recess`   – wnęka NIEAKTYWNEJ zakładki, gdy inna jest otwarta (cień od łuku).
-Ikony nieaktywnych: tab-<id>[-ready]-dim.png – ikona zwykła o stopień ciemniejsza na rampie tokenów.
+Ikony nieaktywnych (`-dim`) rysuje gen_panel_tab_mono.py.
 Wyjście: assets/ui/side_panel/v6/tabs/. Użycie: python3 art/v3/gen_panel_tab_active.py
 """
 import json
@@ -26,9 +28,6 @@ TOK = {t["name"]: t["value"] for t in json.loads((ROOT / "assets/palette/tokens.
        if len(t["value"]) == 7}
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0 + 1 / 32
 TABS = {"machines": "tab_machines", "shop": "tab_shop", "alembic": "tab_soon"}
-DIM = {"bone": "flesh", "bone-shade": "flesh-dark", "flesh": "flesh-dark", "flesh-dark": "ash-light",
-       "ash-light": "panel", "panel": "wall-seam", "wall-seam": "void-2", "alarm": "blood", "blood": "scab",
-       "scab": "scab-dark", "scab-dark": "scab-deep"}
 EYE = ["......kkkkk......",
        "....kkfffffkk....",
        "..kkfssbbbssfkk..",
@@ -122,6 +121,15 @@ def ember(inside, f):
     return img
 
 
+def ash(inside):
+    """Miękka owalna szara poświata za ikoną, gaśnie przed kamieniem (bez krawędzi i linii). Jedna klatka."""
+    img = np.zeros((H, W, 4), np.uint8)
+    yy, xx = np.mgrid[0:H, 0:W]
+    r = np.hypot((xx - CX + 0.5) / 18.0, (yy - CY + 0.5) / 27.0)
+    dither(img, inside, np.clip(1 - r, 0, 1) ** 0.7 * 0.95, [None, "void-2", "wall-seam", "panel"])
+    return img
+
+
 def eye(inside):
     img = np.zeros((H, W, 4), np.uint8)
     key = {"k": "ink", "f": "flesh-dark", "s": "bone-shade", "b": "bone", "r": "blood", "a": "alarm"}
@@ -169,14 +177,6 @@ def recess(inside):
     return img
 
 
-def dim_icon(src, dst):
-    a = np.asarray(Image.open(src).convert("RGBA")).copy()
-    o = a.copy()
-    for k, v in DIM.items():
-        o[(a == rgba(k)).all(-1)] = rgba(v)
-    Image.fromarray(o, "RGBA").save(dst)
-
-
 def main():
     parts = [np.asarray(Image.open(V6 / f"side-panel-{n}.png").convert("RGB")).astype(float).mean(2)
              for n in ("top", "bottom")]
@@ -185,11 +185,9 @@ def main():
     for tab, slot in TABS.items():
         m = opening(frame, *centers[slot])
         out = {"ember": np.concatenate([ember(m, f) for f in range(4)], 1), "eye": eye(m), "slab": slab(m),
-               "recess": recess(m)}
+               "recess": recess(m), "ash": ash(m)}
         for k, img in out.items():
             Image.fromarray(img, "RGBA").save(OUT / f"tab-{tab}-{k}.png")
-        dim_icon(OUT / f"tab-{tab}.png", OUT / f"tab-{tab}-dim.png")
-    dim_icon(OUT / "tab-alembic-ready.png", OUT / "tab-alembic-ready-dim.png")
 
 
 if __name__ == "__main__":

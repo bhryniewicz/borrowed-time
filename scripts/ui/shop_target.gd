@@ -6,7 +6,7 @@ extends PanelContainer
 
 signal chosen(act: Dictionary)
 
-const ICON := Vector2(40, 40)
+const ICON := Vector2(128, 128) / 3.0  # ikona 128 z siatki ×3 → ×1 (ostre piksele)
 const OPT := Vector2(170, 88)
 const COLS := 6
 

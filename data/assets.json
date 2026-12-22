@@ -329,7 +329,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "v3: replace/B.SPRITES.blood.svg.png",
+      "source": "art/v3/gen_resource_icons.py (22.12.2026, wariant A pikselowy; B gładki: art/v3/src/resource_icons_gladkie)",
       "display_scale": 0.375,
       "filter": "linear",
       "_old_size": [
@@ -349,7 +349,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "v3: art/v3/gen_soul_icon.py (Z20 – płomyk z zielonym rdzeniem)",
+      "source": "art/v3/gen_resource_icons.py (22.12.2026, wariant A pikselowy; B gładki: art/v3/src/resource_icons_gladkie)",
       "display_scale": 0.375,
       "filter": "linear",
       "_old_size": [
@@ -409,7 +409,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "v3: replace/B.SPRITES.scrap.svg.png",
+      "source": "art/v3/gen_resource_icons.py (22.12.2026, wariant A pikselowy; B gładki: art/v3/src/resource_icons_gladkie)",
       "display_scale": 0.25,
       "filter": "linear",
       "_old_size": [
@@ -962,7 +962,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "makieta automatu v3 (zatwierdzona 16.12.2026): art/v3/reel_symbols/blood.png → art/v3/gen_reel_symbols.py (skala gry 519/869, filtr BOX jak taśmy animatora)",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "display_scale": 1,
       "filter": "linear",
       "accent": "blood",
@@ -979,7 +979,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "makieta automatu v3 (zatwierdzona 16.12.2026): art/v3/reel_symbols/soul.png → art/v3/gen_reel_symbols.py (skala gry 519/869, filtr BOX jak taśmy animatora)",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "display_scale": 1,
       "filter": "linear",
       "accent": "grace",
@@ -996,7 +996,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "makieta automatu v3 (zatwierdzona 16.12.2026): art/v3/reel_symbols/skull.png → art/v3/gen_reel_symbols.py (skala gry 519/869, filtr BOX jak taśmy animatora)",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "display_scale": 1,
       "filter": "linear",
       "accent": "bone",
@@ -1013,7 +1013,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "makieta automatu v3 (zatwierdzona 16.12.2026): art/v3/reel_symbols/key.png → art/v3/gen_reel_symbols.py (skala gry 519/869, filtr BOX jak taśmy animatora)",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "display_scale": 1,
       "filter": "linear",
       "accent": "ash-light",
@@ -1030,7 +1030,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "makieta automatu v3 (zatwierdzona 16.12.2026): art/v3/reel_symbols/crown.png → art/v3/gen_reel_symbols.py (skala gry 519/869, filtr BOX jak taśmy animatora)",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "display_scale": 1,
       "filter": "linear",
       "accent": "alarm",
@@ -1047,7 +1047,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "makieta automatu v3 (zatwierdzona 16.12.2026): art/v3/reel_symbols/hourglass.png → art/v3/gen_reel_symbols.py (skala gry 519/869, filtr BOX jak taśmy animatora)",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "display_scale": 1,
       "filter": "linear",
       "accent": "flesh",
@@ -1064,7 +1064,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "makieta automatu v3 (zatwierdzona 16.12.2026): art/v3/reel_symbols/seal.png → art/v3/gen_reel_symbols.py (skala gry 519/869, filtr BOX jak taśmy animatora)",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "display_scale": 1,
       "filter": "linear",
       "accent": "scab",
@@ -1081,7 +1081,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "wzór animatora (art/anim_v3/reels_src/symbols/kits/survivor, 17.12.2026) → art/v3/reel_symbols/survivor.png → art/v3/gen_reel_symbols.py (skala gry 519/869, filtr BOX; kwantyzacja nearest do tokenów z aureolą grace)",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "display_scale": 1,
       "filter": "linear",
       "accent": "grace",
@@ -1252,6 +1252,20 @@
       "note": "aktywna zakładka, wariant 3: wysunięty jaśniejszy kamień"
     },
     {
+      "id": "panel_tab_machines_ash",
+      "file": "assets/ui/side_panel/v6/tabs/tab-machines-ash.png",
+      "size": [
+        48,
+        90
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_panel_tab_active.py",
+      "note": "aktywna zakładka, wariant 4 (domyślny): szara poświata za ikoną, bez czerwieni"
+    },
+    {
       "id": "panel_tab_machines_recess",
       "file": "assets/ui/side_panel/v6/tabs/tab-machines-recess.png",
       "size": [
@@ -1269,14 +1283,14 @@
       "id": "panel_tab_machines_dim",
       "file": "assets/ui/side_panel/v6/tabs/tab-machines-dim.png",
       "size": [
-        32,
-        36
+        64,
+        72
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_active.py",
+      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
       "note": "ikona przygaszona (inna zakładka otwarta)"
     },
     {
@@ -1322,6 +1336,20 @@
       "note": "aktywna zakładka, wariant 3: wysunięty jaśniejszy kamień"
     },
     {
+      "id": "panel_tab_shop_ash",
+      "file": "assets/ui/side_panel/v6/tabs/tab-shop-ash.png",
+      "size": [
+        48,
+        90
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_panel_tab_active.py",
+      "note": "aktywna zakładka, wariant 4 (domyślny): szara poświata za ikoną, bez czerwieni"
+    },
+    {
       "id": "panel_tab_shop_recess",
       "file": "assets/ui/side_panel/v6/tabs/tab-shop-recess.png",
       "size": [
@@ -1339,14 +1367,14 @@
       "id": "panel_tab_shop_dim",
       "file": "assets/ui/side_panel/v6/tabs/tab-shop-dim.png",
       "size": [
-        32,
-        36
+        64,
+        72
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_active.py",
+      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
       "note": "ikona przygaszona (inna zakładka otwarta)"
     },
     {
@@ -1392,6 +1420,20 @@
       "note": "aktywna zakładka, wariant 3: wysunięty jaśniejszy kamień"
     },
     {
+      "id": "panel_tab_alembic_ash",
+      "file": "assets/ui/side_panel/v6/tabs/tab-alembic-ash.png",
+      "size": [
+        48,
+        90
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_panel_tab_active.py",
+      "note": "aktywna zakładka, wariant 4 (domyślny): szara poświata za ikoną, bez czerwieni"
+    },
+    {
       "id": "panel_tab_alembic_recess",
       "file": "assets/ui/side_panel/v6/tabs/tab-alembic-recess.png",
       "size": [
@@ -1409,154 +1451,154 @@
       "id": "panel_tab_alembic_dim",
       "file": "assets/ui/side_panel/v6/tabs/tab-alembic-dim.png",
       "size": [
-        32,
-        36
+        64,
+        72
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_active.py",
+      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
       "note": "ikona przygaszona (inna zakładka otwarta)"
     },
     {
       "id": "panel_tab_alembic_ready_dim",
       "file": "assets/ui/side_panel/v6/tabs/tab-alembic-ready-dim.png",
       "size": [
-        32,
-        36
+        64,
+        72
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_active.py",
+      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
       "note": "ikona przygaszona, komora gotowa"
     },
     {
       "id": "panel_tab_machines",
       "file": "assets/ui/side_panel/v6/tabs/tab-machines.png",
       "size": [
-        32,
-        36
+        64,
+        72
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_icons.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
+      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
       "note": "ikona zakładki MACHINES w łuku prawego panelu v6 (PanelTabButton) – zwykły; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
       "id": "panel_tab_machines_lit",
       "file": "assets/ui/side_panel/v6/tabs/tab-machines-lit.png",
       "size": [
-        32,
-        36
+        64,
+        72
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_icons.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
+      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
       "note": "ikona zakładki MACHINES w łuku prawego panelu v6 (PanelTabButton) – najechany / wciśnięty / fokus; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
       "id": "panel_tab_machines_off",
       "file": "assets/ui/side_panel/v6/tabs/tab-machines-off.png",
       "size": [
-        32,
-        36
+        64,
+        72
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_icons.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
+      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
       "note": "ikona zakładki MACHINES w łuku prawego panelu v6 (PanelTabButton) – nieaktywny; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
       "id": "panel_tab_shop",
       "file": "assets/ui/side_panel/v6/tabs/tab-shop.png",
       "size": [
-        32,
-        36
+        64,
+        72
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_icons.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
+      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
       "note": "ikona zakładki SHOP w łuku prawego panelu v6 (PanelTabButton) – zwykły; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
       "id": "panel_tab_shop_lit",
       "file": "assets/ui/side_panel/v6/tabs/tab-shop-lit.png",
       "size": [
-        32,
-        36
+        64,
+        72
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_icons.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
+      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
       "note": "ikona zakładki SHOP w łuku prawego panelu v6 (PanelTabButton) – najechany / wciśnięty / fokus; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
       "id": "panel_tab_shop_off",
       "file": "assets/ui/side_panel/v6/tabs/tab-shop-off.png",
       "size": [
-        32,
-        36
+        64,
+        72
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_icons.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
+      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
       "note": "ikona zakładki SHOP w łuku prawego panelu v6 (PanelTabButton) – nieaktywny; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
       "id": "panel_tab_alembic",
       "file": "assets/ui/side_panel/v6/tabs/tab-alembic.png",
       "size": [
-        32,
-        36
+        64,
+        72
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_icons.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
+      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
       "note": "ikona zakładki ALEMBIC w łuku prawego panelu v6 (PanelTabButton) – zwykły; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
       "id": "panel_tab_alembic_lit",
       "file": "assets/ui/side_panel/v6/tabs/tab-alembic-lit.png",
       "size": [
-        32,
-        36
+        64,
+        72
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_icons.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
+      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
       "note": "ikona zakładki ALEMBIC w łuku prawego panelu v6 (PanelTabButton) – najechany / wciśnięty / fokus; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
       "id": "panel_tab_alembic_off",
       "file": "assets/ui/side_panel/v6/tabs/tab-alembic-off.png",
       "size": [
-        32,
-        36
+        64,
+        72
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_icons.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
+      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
       "note": "ikona zakładki ALEMBIC w łuku prawego panelu v6 (PanelTabButton) – nieaktywny; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
@@ -1773,28 +1815,28 @@
       "id": "panel_tab_alembic_ready",
       "file": "assets/ui/side_panel/v6/tabs/tab-alembic-ready.png",
       "size": [
-        32,
-        36
+        64,
+        72
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_icons.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
+      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
       "note": "ikona zakładki ALEMBIC w łuku prawego panelu v6 (PanelTabButton) – komora gotowa (marked); pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
       "id": "panel_tab_alembic_ready_lit",
       "file": "assets/ui/side_panel/v6/tabs/tab-alembic-ready-lit.png",
       "size": [
-        32,
-        36
+        64,
+        72
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_icons.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
+      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
       "note": "ikona zakładki ALEMBIC w łuku prawego panelu v6 (PanelTabButton) – komora gotowa, najechany; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
@@ -1807,8 +1849,8 @@
       "scale": 2,
       "frames": 1,
       "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_cur_icons.py (18.12.2026, rysunek kodem w stylu ikon zakładek – docelowo ComfyUI)",
+      "status": "ok",
+      "source": "art/v3/gen_resource_icons.py (22.12.2026, wariant A pikselowy; B gładki: art/v3/src/resource_icons_gladkie)",
       "note": "ikona waluty Krew w ramce zasobów prawego panelu v6 (ResourceRowJ4); pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
@@ -1821,8 +1863,8 @@
       "scale": 2,
       "frames": 1,
       "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_cur_icons.py (18.12.2026, rysunek kodem w stylu ikon zakładek – docelowo ComfyUI)",
+      "status": "ok",
+      "source": "art/v3/gen_resource_icons.py (22.12.2026, wariant A pikselowy; B gładki: art/v3/src/resource_icons_gladkie)",
       "note": "ikona waluty Dusze w ramce zasobów prawego panelu v6 (ResourceRowJ4); zielona (grace-dark/grace – Dusze = łaska), pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
@@ -1835,9 +1877,9 @@
       "scale": 2,
       "frames": 1,
       "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_cur_icons.py (18.12.2026, rysunek kodem w stylu ikon zakładek – docelowo ComfyUI)",
-      "note": "ikona waluty Gniazda used/total w ramce zasobów prawego panelu v6 (ResourceRowJ4); pixel art 21 tokenów, alfa 0/255, Nearest ×2"
+      "status": "ok",
+      "source": "art/v3/gen_resource_icons.py (22.12.2026, wariant A pikselowy; B gładki: art/v3/src/resource_icons_gladkie)",
+      "note": "trzecia ikona w ramce zasobów prawego panelu v6 (ResourceRowJ4): śruba z nakrętką = Złom (autor 22.12.2026: nie zębatka); pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
       "id": "reel_sym_big_blood",
@@ -2224,7 +2266,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "v3: assets/Sprites/bloodNone.png",
+      "source": "art/v3/gen_resource_icons.py (22.12.2026, wariant A pikselowy; B gładki: art/v3/src/resource_icons_gladkie)",
       "display_scale": 0.375,
       "filter": "linear",
       "_old_size": [
@@ -2284,7 +2326,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "v3: art/v3/gen_soul_icon.py (Z20 – szary płomyk przekreślony)",
+      "source": "art/v3/gen_resource_icons.py (22.12.2026, wariant A pikselowy; B gładki: art/v3/src/resource_icons_gladkie)",
       "display_scale": 0.375,
       "filter": "linear",
       "_old_size": [
@@ -3168,7 +3210,7 @@
     },
     {
       "id": "icon_machine_key_chest",
-      "file": "assets/sprites/v6_3/machines/idle/trap-key-box.png",
+      "file": "assets/ui/machines/icons/icon_machine_key_chest.png",
       "size": [
         128,
         128
@@ -3177,28 +3219,13 @@
       "frames": 1,
       "category": "Maszyny",
       "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-key-box.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
+      "style": "piksel_paleta",
       "status": "ok",
-      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-key-box (19.11.2026)",
-      "alias_of": "machine_key_box"
+      "source": "22.12.2026: art/v3/machine_icons.py (siatka 42 ×3, paleta); poprzednia ikona = assets/sprites/v6_3/machines/idle/trap-key-box.png"
     },
     {
       "id": "icon_machine_sand_cage",
-      "file": "assets/sprites/v6_3/machines/idle/trap-sand-cage.png",
+      "file": "assets/ui/machines/icons/icon_machine_sand_cage.png",
       "size": [
         128,
         128
@@ -3207,28 +3234,13 @@
       "frames": 1,
       "category": "Maszyny",
       "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-sand-cage.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
+      "style": "piksel_paleta",
       "status": "ok",
-      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-sand-cage (19.11.2026)",
-      "alias_of": "machine_sand_cage"
+      "source": "22.12.2026: art/v3/machine_icons.py (siatka 42 ×3, paleta); poprzednia ikona = assets/sprites/v6_3/machines/idle/trap-sand-cage.png"
     },
     {
       "id": "icon_machine_glass_walk",
-      "file": "assets/sprites/v6_3/machines/idle/trap-glass-path.png",
+      "file": "assets/ui/machines/icons/icon_machine_glass_walk.png",
       "size": [
         128,
         128
@@ -3237,24 +3249,9 @@
       "frames": 1,
       "category": "Maszyny",
       "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-glass-path.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
+      "style": "piksel_paleta",
       "status": "ok",
-      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-glass-path (19.11.2026)",
-      "alias_of": "machine_glass_path"
+      "source": "22.12.2026: art/v3/machine_icons.py (siatka 42 ×3, paleta); poprzednia ikona = assets/sprites/v6_3/machines/idle/trap-glass-path.png"
     },
     {
       "id": "icon_perk_root",
@@ -3289,7 +3286,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-h1.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.4219,
       "_old_size": [
         26,
@@ -3309,7 +3306,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-h2.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.4219,
       "_old_size": [
         26,
@@ -3329,7 +3326,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-h3.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.5156,
       "_old_size": [
         26,
@@ -3349,7 +3346,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-h4.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.4219,
       "_old_size": [
         26,
@@ -3369,7 +3366,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-m1.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.4219,
       "_old_size": [
         26,
@@ -3389,7 +3386,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-m2.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.4219,
       "_old_size": [
         26,
@@ -3409,7 +3406,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-m3.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.5156,
       "_old_size": [
         26,
@@ -3429,7 +3426,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-m4.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.4219,
       "_old_size": [
         26,
@@ -3509,7 +3506,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-v1.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.4219,
       "_old_size": [
         26,
@@ -3529,7 +3526,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-v3.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.5156,
       "_old_size": [
         26,
@@ -3549,7 +3546,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-v4.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.4219,
       "_old_size": [
         26,
@@ -3569,7 +3566,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-e1.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.4219,
       "_old_size": [
         26,
@@ -3589,7 +3586,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-e2.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.4219,
       "_old_size": [
         26,
@@ -3609,7 +3606,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-e3.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.5156,
       "_old_size": [
         26,
@@ -3629,7 +3626,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-e4.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.4219,
       "_old_size": [
         26,
@@ -3649,7 +3646,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-g1.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.4219,
       "_old_size": [
         26,
@@ -3669,7 +3666,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-g2.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.4219,
       "_old_size": [
         26,
@@ -3689,7 +3686,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-g3.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.5156,
       "_old_size": [
         26,
@@ -3729,7 +3726,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-jHM.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.6563,
       "_old_size": [
         26,
@@ -3749,7 +3746,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-jMD.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.6563,
       "_old_size": [
         26,
@@ -3769,7 +3766,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-jDV.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.6563,
       "_old_size": [
         26,
@@ -3789,7 +3786,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-jVE.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.6563,
       "_old_size": [
         26,
@@ -3809,7 +3806,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-pH.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.75,
       "_old_size": [
         26,
@@ -3829,7 +3826,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-pF.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.75,
       "_old_size": [
         26,
@@ -3849,7 +3846,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-pG.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.75,
       "_old_size": [
         26,
@@ -3869,7 +3866,7 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-lc.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.6094,
       "_old_size": [
         26,
@@ -4932,7 +4929,7 @@
       "status": "ok",
       "note": "Q-063 (D17b): ikona zamiennika wolnego węzła, prymitywy ICON24 (art/scar_tree/export_mockup.js) – czeka na akceptację autora",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-d1.png",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.4219,
       "_old_size": [
         26,
@@ -4952,7 +4949,7 @@
       "status": "ok",
       "note": "Q-063 (D17b): ikona zamiennika wolnego węzła, prymitywy ICON24 (art/scar_tree/export_mockup.js) – czeka na akceptację autora",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-v2.png",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.4219,
       "_old_size": [
         26,
@@ -4972,7 +4969,7 @@
       "status": "ok",
       "note": "Q-063 (D17b): ikona zamiennika wolnego węzła, prymitywy ICON24 (art/scar_tree/export_mockup.js) – czeka na akceptację autora",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-jEG.png",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.6563,
       "_old_size": [
         26,
@@ -4992,7 +4989,7 @@
       "status": "ok",
       "note": "Q-063 (D17b): ikona zamiennika wolnego węzła, prymitywy ICON24 (art/scar_tree/export_mockup.js) – czeka na akceptację autora",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-jGH.png",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.6563,
       "_old_size": [
         26,
@@ -5012,7 +5009,7 @@
       "status": "placeholder",
       "note": "D256 T7 Klepsydra z Popiołu (35. perk) – placeholder ikoną Odwróconej Klepsydry; DO NARYSOWANIA: klepsydra z popiołem / spalonym Trofeum (styl ikon perków v4)",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-jGH.png",
-      "filter": "linear",
+      "filter": "nearest",
       "display_scale": 0.6563,
       "alias_of": "icon_perk_turned_glass"
     },
@@ -8525,7 +8522,7 @@
     },
     {
       "id": "icon_machine_iron_maiden",
-      "file": "assets/sprites/v6_3/machines/idle/trap-iron-maiden.png",
+      "file": "assets/ui/machines/icons/icon_machine_iron_maiden.png",
       "size": [
         128,
         128
@@ -8534,28 +8531,13 @@
       "frames": 1,
       "category": "Maszyny",
       "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-iron-maiden.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
+      "style": "piksel_paleta",
       "status": "ok",
-      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-iron-maiden (19.11.2026)",
-      "alias_of": "machine_iron_maiden"
+      "source": "22.12.2026: art/v3/machine_icons.py (siatka 42 ×3, paleta); poprzednia ikona = assets/sprites/v6_3/machines/idle/trap-iron-maiden.png"
     },
     {
       "id": "icon_machine_acid_vat",
-      "file": "assets/sprites/v6_3/machines/idle/trap-acid-vat.png",
+      "file": "assets/ui/machines/icons/icon_machine_acid_vat.png",
       "size": [
         128,
         128
@@ -8564,28 +8546,13 @@
       "frames": 1,
       "category": "Maszyny",
       "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-acid-vat.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
+      "style": "piksel_paleta",
       "status": "ok",
-      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-acid-vat (19.11.2026)",
-      "alias_of": "machine_acid_vat"
+      "source": "22.12.2026: art/v3/machine_icons.py (siatka 42 ×3, paleta); poprzednia ikona = assets/sprites/v6_3/machines/idle/trap-acid-vat.png"
     },
     {
       "id": "icon_machine_great_wheel",
-      "file": "assets/sprites/v6_3/machines/idle/trap-rack.png",
+      "file": "assets/ui/machines/icons/icon_machine_great_wheel.png",
       "size": [
         128,
         128
@@ -8594,28 +8561,13 @@
       "frames": 1,
       "category": "Maszyny",
       "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-rack.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
+      "style": "piksel_paleta",
       "status": "ok",
-      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-rack (19.11.2026)",
-      "alias_of": "machine_rack"
+      "source": "22.12.2026: art/v3/machine_icons.py (siatka 42 ×3, paleta); poprzednia ikona = assets/sprites/v6_3/machines/idle/trap-rack.png"
     },
     {
       "id": "icon_machine_needle_chair",
-      "file": "assets/sprites/v6_3/machines/idle/trap-needle-chair.png",
+      "file": "assets/ui/machines/icons/icon_machine_needle_chair.png",
       "size": [
         128,
         128
@@ -8624,28 +8576,13 @@
       "frames": 1,
       "category": "Maszyny",
       "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-needle-chair.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
+      "style": "piksel_paleta",
       "status": "ok",
-      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-needle-chair (19.11.2026)",
-      "alias_of": "machine_needle_chair"
+      "source": "22.12.2026: art/v3/machine_icons.py (siatka 42 ×3, paleta); poprzednia ikona = assets/sprites/v6_3/machines/idle/trap-needle-chair.png"
     },
     {
       "id": "icon_machine_cage_of_shame",
-      "file": "assets/sprites/v6_3/machines/idle/trap-gibbet.png",
+      "file": "assets/ui/machines/icons/icon_machine_cage_of_shame.png",
       "size": [
         128,
         128
@@ -8654,28 +8591,13 @@
       "frames": 1,
       "category": "Maszyny",
       "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-gibbet.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
+      "style": "piksel_paleta",
       "status": "ok",
-      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-gibbet (19.11.2026)",
-      "alias_of": "machine_gibbet"
+      "source": "22.12.2026: art/v3/machine_icons.py (siatka 42 ×3, paleta); poprzednia ikona = assets/sprites/v6_3/machines/idle/trap-gibbet.png"
     },
     {
       "id": "icon_machine_breath_chamber",
-      "file": "assets/sprites/v6_3/machines/idle/trap-breath-chamber.png",
+      "file": "assets/ui/machines/icons/icon_machine_breath_chamber.png",
       "size": [
         128,
         128
@@ -8684,28 +8606,13 @@
       "frames": 1,
       "category": "Maszyny",
       "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-breath-chamber.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
+      "style": "piksel_paleta",
       "status": "ok",
-      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-breath-chamber (19.11.2026)",
-      "alias_of": "machine_breath_chamber"
+      "source": "22.12.2026: art/v3/machine_icons.py (siatka 42 ×3, paleta); poprzednia ikona = assets/sprites/v6_3/machines/idle/trap-breath-chamber.png"
     },
     {
       "id": "icon_machine_clock_collar",
-      "file": "assets/sprites/v6_3/machines/idle/trap-clock-collar.png",
+      "file": "assets/ui/machines/icons/icon_machine_clock_collar.png",
       "size": [
         128,
         128
@@ -8714,28 +8621,13 @@
       "frames": 1,
       "category": "Maszyny",
       "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-clock-collar.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
+      "style": "piksel_paleta",
       "status": "ok",
-      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-clock-collar (19.11.2026)",
-      "alias_of": "machine_clock_collar"
+      "source": "22.12.2026: art/v3/machine_icons.py (siatka 42 ×3, paleta); poprzednia ikona = assets/sprites/v6_3/machines/idle/trap-clock-collar.png"
     },
     {
       "id": "icon_machine_blood_jar",
-      "file": "assets/sprites/v6_3/machines/idle/trap-blood-jar.png",
+      "file": "assets/ui/machines/icons/icon_machine_blood_jar.png",
       "size": [
         128,
         128
@@ -8744,28 +8636,13 @@
       "frames": 1,
       "category": "Maszyny",
       "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-blood-jar.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
+      "style": "piksel_paleta",
       "status": "ok",
-      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-blood-jar (19.11.2026)",
-      "alias_of": "machine_blood_jar"
+      "source": "22.12.2026: art/v3/machine_icons.py (siatka 42 ×3, paleta); poprzednia ikona = assets/sprites/v6_3/machines/idle/trap-blood-jar.png"
     },
     {
       "id": "icon_machine_coil_of_fate",
-      "file": "assets/sprites/v6_3/machines/idle/trap-tesla-coil.png",
+      "file": "assets/ui/machines/icons/icon_machine_coil_of_fate.png",
       "size": [
         128,
         128
@@ -8774,24 +8651,9 @@
       "frames": 1,
       "category": "Maszyny",
       "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-tesla-coil.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
+      "style": "piksel_paleta",
       "status": "ok",
-      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-tesla-coil (19.11.2026)",
-      "alias_of": "machine_tesla_coil"
+      "source": "22.12.2026: art/v3/machine_icons.py (siatka 42 ×3, paleta); poprzednia ikona = assets/sprites/v6_3/machines/idle/trap-tesla-coil.png"
     },
     {
       "id": "machine_iron_maiden_idle_pulse",
@@ -18782,8 +18644,9 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_char_stone_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
-      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): klucz; pixel art 28 px ×3, tokeny palety, obrys ink."
+      "source": "art/v3/src/char_glyphs_dokladne_wzorzec.png (generator, 22.12.2026 – ROBOCZE; wybór autora: wersja dokładna)",
+      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): klucz; pixel art 28 px ×3, tokeny palety, obrys ink.",
+      "filter": "linear"
     },
     {
       "id": "char_glyph_butcher",
@@ -18796,8 +18659,9 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_char_stone_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
-      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): tasak; pixel art 28 px ×3, tokeny palety, obrys ink."
+      "source": "art/v3/src/char_glyphs_dokladne_wzorzec.png (generator, 22.12.2026 – ROBOCZE; wybór autora: wersja dokładna)",
+      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): tasak; pixel art 28 px ×3, tokeny palety, obrys ink.",
+      "filter": "linear"
     },
     {
       "id": "char_glyph_penitent",
@@ -18810,8 +18674,9 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_char_stone_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
-      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): krzyż; pixel art 28 px ×3, tokeny palety, obrys ink."
+      "source": "art/v3/src/char_glyphs_dokladne_wzorzec.png (generator, 22.12.2026 – ROBOCZE; wybór autora: wersja dokładna)",
+      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): krzyż; pixel art 28 px ×3, tokeny palety, obrys ink.",
+      "filter": "linear"
     },
     {
       "id": "char_glyph_gambler",
@@ -18824,8 +18689,9 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_char_stone_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
-      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): trzy karty; pixel art 28 px ×3, tokeny palety, obrys ink."
+      "source": "art/v3/src/char_glyphs_dokladne_wzorzec.png (generator, 22.12.2026 – ROBOCZE; wybór autora: wersja dokładna)",
+      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): trzy karty; pixel art 28 px ×3, tokeny palety, obrys ink.",
+      "filter": "linear"
     },
     {
       "id": "char_glyph_clockmaker",
@@ -18838,8 +18704,9 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_char_stone_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
-      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): zegar; pixel art 28 px ×3, tokeny palety, obrys ink."
+      "source": "art/v3/src/char_glyphs_dokladne_wzorzec.png (generator, 22.12.2026 – ROBOCZE; wybór autora: wersja dokładna)",
+      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): zegar; pixel art 28 px ×3, tokeny palety, obrys ink.",
+      "filter": "linear"
     },
     {
       "id": "char_glyph_unknown",
@@ -20507,7 +20374,7 @@
         "win_blood"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw blood: kropla pęcznieje i pęka, krew zalewa płytkę, kałuża z falą, zacieki po ramie, rozbryzg; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_blood na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = pęknięcie kropli i błysk (T_BURST). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -20676,7 +20543,7 @@
         "win_blood_big"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw blood: kropla pęcznieje i pęka, krew zalewa płytkę, kałuża z falą, zacieki po ramie, rozbryzg; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_blood na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = pęknięcie kropli i błysk (T_BURST). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -20774,15 +20641,27 @@
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
-      "frames": 5,
+      "frames": 17,
       "fps": 100,
       "loop": true,
       "durations": [
-        307,
+        434,
+        9,
+        14,
+        7,
+        9,
+        11,
         8,
-        12,
-        360,
-        13
+        10,
+        150,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
       ],
       "hit_frame": null,
       "gore": "none",
@@ -20791,7 +20670,7 @@
         "idle_blood"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw blood: kropla pęcznieje i pęka, krew zalewa płytkę, kałuża z falą, zacieki po ramie, rozbryzg; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -20880,7 +20759,7 @@
         "win_soul"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw soul: płytka gaśnie i szronieje, zielony ogień od dołu, dusza wyrywa się, wisp-y spiralą w górę, mgła pod płytką, iskry; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_soul na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = fala uderzenia, dusza się wyrywa (U_ANT). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -21050,7 +20929,7 @@
         "win_soul_big"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw soul: płytka gaśnie i szronieje, zielony ogień od dołu, dusza wyrywa się, wisp-y spiralą w górę, mgła pod płytką, iskry; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_soul na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = fala uderzenia, dusza się wyrywa (U_ANT). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -21149,12 +21028,34 @@
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
-      "frames": 2,
+      "frames": 24,
       "fps": 100,
       "loop": true,
       "durations": [
-        358,
-        12
+        15,
+        15,
+        16,
+        15,
+        16,
+        15,
+        15,
+        16,
+        15,
+        16,
+        15,
+        16,
+        15,
+        15,
+        16,
+        15,
+        16,
+        15,
+        15,
+        16,
+        15,
+        16,
+        15,
+        16
       ],
       "hit_frame": null,
       "gore": "none",
@@ -21163,7 +21064,7 @@
         "idle_soul"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw soul: płytka gaśnie i szronieje, zielony ogień od dołu, dusza wyrywa się, wisp-y spiralą w górę, mgła pod płytką, iskry; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -21252,7 +21153,7 @@
         "win_skull"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw skull: płytka gaśnie i pęka, czaszka klapie szczęką (śmiech), pierścień i promienie uderzenia, lecą kości i zęby; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_skull na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = cios – biała płytka, pęknięcia (A_). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -21422,7 +21323,7 @@
         "win_skull_big"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw skull: płytka gaśnie i pęka, czaszka klapie szczęką (śmiech), pierścień i promienie uderzenia, lecą kości i zęby; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_skull na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = cios – biała płytka, pęknięcia (A_). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -21521,15 +21422,29 @@
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
-      "frames": 5,
+      "frames": 19,
       "fps": 100,
       "loop": true,
       "durations": [
-        620,
+        367,
+        10,
+        10,
+        70,
+        5,
+        5,
+        5,
+        60,
+        7,
+        9,
+        6,
         8,
         7,
+        9,
+        6,
         8,
-        7
+        30,
+        14,
+        14
       ],
       "hit_frame": null,
       "gore": "none",
@@ -21538,7 +21453,7 @@
         "idle_skull"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw skull: płytka gaśnie i pęka, czaszka klapie szczęką (śmiech), pierścień i promienie uderzenia, lecą kości i zęby; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -21556,7 +21471,7 @@
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
-      "frames": 59,
+      "frames": 60,
       "fps": 30,
       "loop": false,
       "durations": [
@@ -21618,7 +21533,8 @@
         1,
         1,
         1,
-        2
+        1,
+        1
       ],
       "hit_frame": 10,
       "gore": "none",
@@ -21627,7 +21543,7 @@
         "win_key"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw key: klucz wbija się w zamek i obraca, rygle odskakują, okucie się rozsuwa, snop zimnego światła, iskry; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_key na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = klucz wbija się w zamek (T_A+SLAM); klik obrotu kl. 12, pęknięcie łańcucha kl. 18. Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -21723,7 +21639,7 @@
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
-      "frames": 59,
+      "frames": 60,
       "fps": 30,
       "loop": false,
       "durations": [
@@ -21785,7 +21701,8 @@
         1,
         1,
         1,
-        2
+        1,
+        1
       ],
       "hit_frame": 10,
       "gore": "none",
@@ -21794,7 +21711,7 @@
         "win_key_big"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw key: klucz wbija się w zamek i obraca, rygle odskakują, okucie się rozsuwa, snop zimnego światła, iskry; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_key na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = klucz wbija się w zamek (T_A+SLAM); klik obrotu kl. 12, pęknięcie łańcucha kl. 18. Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -21891,14 +21808,31 @@
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
-      "frames": 4,
+      "frames": 21,
       "fps": 100,
       "loop": true,
       "durations": [
-        503,
-        5,
-        7,
-        5
+        428,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
       ],
       "hit_frame": null,
       "gore": "none",
@@ -21907,7 +21841,7 @@
         "idle_key"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw key: klucz wbija się w zamek i obraca, rygle odskakują, okucie się rozsuwa, snop zimnego światła, iskry; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -21996,7 +21930,7 @@
         "win_crown"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw crown: płytka brązowieje, wirujące promienie, korona unosi się i obraca, ramka okna mruga, fontanna monet, gwiazdki; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_crown na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk uderzenia, promienie (P_ANT). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -22170,7 +22104,7 @@
         "win_crown_big"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw crown: płytka brązowieje, wirujące promienie, korona unosi się i obraca, ramka okna mruga, fontanna monet, gwiazdki; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_crown na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk uderzenia, promienie (P_ANT). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -22273,34 +22207,46 @@
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
-      "frames": 24,
+      "frames": 36,
       "fps": 100,
       "loop": true,
       "durations": [
-        499,
-        6,
-        6,
-        6,
-        6,
+        576,
         7,
-        499,
-        6,
-        6,
         7,
-        5,
-        6,
-        500,
-        6,
-        6,
         7,
-        5,
         7,
-        499,
-        6,
-        6,
         7,
-        6,
-        6
+        7,
+        7,
+        7,
+        440,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        440,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        440,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
       ],
       "hit_frame": null,
       "gore": "none",
@@ -22309,7 +22255,7 @@
         "idle_crown"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw crown: płytka brązowieje, wirujące promienie, korona unosi się i obraca, ramka okna mruga, fontanna monet, gwiazdki; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -22327,7 +22273,7 @@
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
-      "frames": 60,
+      "frames": 58,
       "fps": 30,
       "loop": false,
       "durations": [
@@ -22388,9 +22334,7 @@
         1,
         1,
         1,
-        1,
-        1,
-        1
+        3
       ],
       "hit_frame": 14,
       "gore": "none",
@@ -22399,7 +22343,7 @@
         "win_hourglass"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw hourglass: drżenie, obrót o 180° ze skokiem, piasek sypie w górę, smugi piasku po płytce, fala-romb, rozprysk ziaren; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_hourglass na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk po obrocie o 180° (_hit_u). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -22499,7 +22443,7 @@
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
-      "frames": 60,
+      "frames": 58,
       "fps": 30,
       "loop": false,
       "durations": [
@@ -22560,9 +22504,7 @@
         1,
         1,
         1,
-        1,
-        1,
-        1
+        3
       ],
       "hit_frame": 15,
       "gore": "none",
@@ -22571,7 +22513,7 @@
         "win_hourglass_big"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw hourglass: drżenie, obrót o 180° ze skokiem, piasek sypie w górę, smugi piasku po płytce, fala-romb, rozprysk ziaren; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_hourglass na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk po obrocie o 180° (_hit_u). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -22671,14 +22613,16 @@
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
-      "frames": 4,
+      "frames": 6,
       "fps": 100,
       "loop": true,
       "durations": [
-        12,
-        12,
-        12,
-        12
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
       ],
       "hit_frame": null,
       "gore": "none",
@@ -22687,7 +22631,7 @@
         "idle_hourglass"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw hourglass: drżenie, obrót o 180° ze skokiem, piasek sypie w górę, smugi piasku po płytce, fala-romb, rozprysk ziaren; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -22705,7 +22649,7 @@
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
-      "frames": 60,
+      "frames": 58,
       "fps": 30,
       "loop": false,
       "durations": [
@@ -22766,9 +22710,7 @@
         1,
         1,
         1,
-        1,
-        1,
-        1
+        3
       ],
       "hit_frame": 9,
       "gore": "none",
@@ -22777,7 +22719,7 @@
         "win_seal"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw seal: lak topnieje i płonie fioletem, krąg znaczków za pieczęcią, żar w płytce, fale uderzeniowe, krople laku; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_seal na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk laku i fala uderzeniowa (u 0,15). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -22878,7 +22820,7 @@
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
-      "frames": 60,
+      "frames": 58,
       "fps": 30,
       "loop": false,
       "durations": [
@@ -22939,9 +22881,7 @@
         1,
         1,
         1,
-        1,
-        1,
-        1
+        3
       ],
       "hit_frame": 9,
       "gore": "none",
@@ -22950,7 +22890,7 @@
         "win_seal_big"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw seal: lak topnieje i płonie fioletem, krąg znaczków za pieczęcią, żar w płytce, fale uderzeniowe, krople laku; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_seal na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk laku i fala uderzeniowa (u 0,15). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -23046,7 +22986,7 @@
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
-      "frames": 60,
+      "frames": 58,
       "fps": 30,
       "loop": false,
       "durations": [
@@ -23107,9 +23047,7 @@
         1,
         1,
         1,
-        1,
-        1,
-        1
+        3
       ],
       "hit_frame": 9,
       "gore": "none",
@@ -23118,7 +23056,7 @@
         "win_survivor"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw survivor: łańcuchy wystrzeliwują z rogów płytki i ściągają ręce w dół, szarpanie, łańcuchy pękają (ogniwa lecą), postać unosi się w bladym świetle łaski (aureola, słup światła, ogniki w górę), opada; big: obręcze spadają, drugi puls; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_survivor na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = łańcuchy pękają – błysk kością, ogniwa lecą, postać wyrywa się w górę (u 0,15). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -23216,7 +23154,7 @@
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
-      "frames": 60,
+      "frames": 58,
       "fps": 30,
       "loop": false,
       "durations": [
@@ -23277,9 +23215,7 @@
         1,
         1,
         1,
-        1,
-        1,
-        1
+        3
       ],
       "hit_frame": 9,
       "gore": "none",
@@ -23288,7 +23224,7 @@
         "win_survivor_big"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw survivor: łańcuchy wystrzeliwują z rogów płytki i ściągają ręce w dół, szarpanie, łańcuchy pękają (ogniwa lecą), postać unosi się w bladym świetle łaski (aureola, słup światła, ogniki w górę), opada; big: obręcze spadają, drugi puls; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_survivor na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = łańcuchy pękają – błysk kością, ogniwa lecą, postać wyrywa się w górę (u 0,15). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -23386,14 +23322,23 @@
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
-      "frames": 4,
+      "frames": 13,
       "fps": 100,
       "loop": true,
       "durations": [
-        300,
-        10,
-        15,
-        15
+        268,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
       ],
       "hit_frame": null,
       "gore": "none",
@@ -23402,7 +23347,7 @@
         "idle_seal"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw seal: lak topnieje i płonie fioletem, krąg znaczków za pieczęcią, żar w płytce, fale uderzeniowe, krople laku; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -23420,17 +23365,24 @@
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
-      "frames": 7,
+      "frames": 14,
       "fps": 100,
       "loop": true,
       "durations": [
-        360,
-        10,
-        10,
-        11,
-        9,
-        10,
-        10
+        144,
+        16,
+        16,
+        18,
+        34,
+        18,
+        16,
+        16,
+        60,
+        16,
+        16,
+        18,
+        16,
+        16
       ],
       "hit_frame": null,
       "gore": "none",
@@ -23439,7 +23391,7 @@
         "idle_survivor"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw survivor: łańcuchy wystrzeliwują z rogów płytki i ściągają ręce w dół, szarpanie, łańcuchy pękają (ogniwa lecą), postać unosi się w bladym świetle łaski (aureola, słup światła, ogniki w górę), opada; big: obręcze spadają, drugi puls; generator art/anim_v3/reels_win.py",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -52729,8 +52681,8 @@
         70
       ],
       "anchor": [
-        35.0,
-        71.0
+        37.1,
+        48.3
       ],
       "scale": 1,
       "display_scale": 1,
@@ -55420,6 +55372,182 @@
       "filter": "linear"
     },
     {
+      "id": "menu_slab_1",
+      "file": "assets/ui/menu/btn/slab_1.png",
+      "size": [
+        460,
+        68
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/menu/gen_menu_buttons.py (22.12.2026 – ROBOCZE)",
+      "note": "Kamienna tabliczka menu głównego (MenuStoneButton) – kamień płyt bębna, jak kamienie wyboru postaci.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "menu_slab_2",
+      "file": "assets/ui/menu/btn/slab_2.png",
+      "size": [
+        460,
+        68
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/menu/gen_menu_buttons.py (22.12.2026 – ROBOCZE)",
+      "note": "Kamienna tabliczka menu głównego (MenuStoneButton) – kamień płyt bębna, jak kamienie wyboru postaci.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "menu_slab_3",
+      "file": "assets/ui/menu/btn/slab_3.png",
+      "size": [
+        460,
+        68
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/menu/gen_menu_buttons.py (22.12.2026 – ROBOCZE)",
+      "note": "Kamienna tabliczka menu głównego (MenuStoneButton) – kamień płyt bębna, jak kamienie wyboru postaci.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "menu_slab_4",
+      "file": "assets/ui/menu/btn/slab_4.png",
+      "size": [
+        460,
+        68
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/menu/gen_menu_buttons.py (22.12.2026 – ROBOCZE)",
+      "note": "Kamienna tabliczka menu głównego (MenuStoneButton) – kamień płyt bębna, jak kamienie wyboru postaci.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "menu_slab_5",
+      "file": "assets/ui/menu/btn/slab_5.png",
+      "size": [
+        460,
+        68
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/menu/gen_menu_buttons.py (22.12.2026 – ROBOCZE)",
+      "note": "Kamienna tabliczka menu głównego (MenuStoneButton) – kamień płyt bębna, jak kamienie wyboru postaci.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "menu_slab_large",
+      "file": "assets/ui/menu/btn/slab_large.png",
+      "size": [
+        460,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/menu/gen_menu_buttons.py (22.12.2026 – ROBOCZE)",
+      "note": "Kamienna tabliczka menu głównego (MenuStoneButton) – kamień płyt bębna, jak kamienie wyboru postaci.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "menu_slip_1",
+      "file": "assets/ui/menu/btn/slip_1.png",
+      "size": [
+        440,
+        66
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/menu/gen_menu_buttons.py (22.12.2026 – ROBOCZE)",
+      "note": "Kwitek UNDEVIL INC. – przycisk menu głównego (MenuSlipButton); bez tekstów.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "menu_slip_2",
+      "file": "assets/ui/menu/btn/slip_2.png",
+      "size": [
+        440,
+        66
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/menu/gen_menu_buttons.py (22.12.2026 – ROBOCZE)",
+      "note": "Kwitek UNDEVIL INC. – przycisk menu głównego (MenuSlipButton); bez tekstów.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "menu_slip_3",
+      "file": "assets/ui/menu/btn/slip_3.png",
+      "size": [
+        440,
+        66
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/menu/gen_menu_buttons.py (22.12.2026 – ROBOCZE)",
+      "note": "Kwitek UNDEVIL INC. – przycisk menu głównego (MenuSlipButton); bez tekstów.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "menu_slip_4",
+      "file": "assets/ui/menu/btn/slip_4.png",
+      "size": [
+        440,
+        66
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/menu/gen_menu_buttons.py (22.12.2026 – ROBOCZE)",
+      "note": "Kwitek UNDEVIL INC. – przycisk menu głównego (MenuSlipButton); bez tekstów.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "menu_slip_large",
+      "file": "assets/ui/menu/btn/slip_large.png",
+      "size": [
+        440,
+        100
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/menu/gen_menu_buttons.py (22.12.2026 – ROBOCZE)",
+      "note": "Kwitek UNDEVIL INC. – przycisk menu głównego (MenuSlipButton); bez tekstów.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
       "id": "menu_logo_s2",
       "file": "assets/ui/logo/logo-s2.png",
       "size": [
@@ -55471,14 +55599,14 @@
       "id": "level_glyph_locked",
       "file": "assets/ui/level_select/glyph_level_locked.png",
       "size": [
-        84,
-        84
+        168,
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_level_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
+      "source": "art/v3/cut_icon_sheet.py z art/v3/src/padlock_wzorzec.png (generator, 22.12.2026 – ROBOCZE)",
       "note": "Kłódka zamkniętego Kręgu (teczka) i zablokowanego poziomu (druk) na ekranie wyboru poziomu; pixel art 28 px ×3, tokeny palety, obrys ink."
     },
     {
@@ -55556,6 +55684,406 @@
       "status": "placeholder",
       "source": "art/v3/gen_level_orders.py (proceduralnie, 23.12.2026 – ROBOCZE; docelowo grafika autora)",
       "note": "Druk zlecenia poziomu (wybór poziomu, krok 2): papier, bordowy pasek i przerywane pole pieczątki jak form_choice / form_report, bez tekstów i bez cienia.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "level_order_sheet_2",
+      "file": "assets/ui/level_select/level_order_sheet_2.png",
+      "size": [
+        540,
+        812
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_orders.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Druk zlecenia poziomu 2 – jak level_order_sheet (poziom 1), inaczej wyrwana góra i dół.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "level_order_sheet_3",
+      "file": "assets/ui/level_select/level_order_sheet_3.png",
+      "size": [
+        540,
+        812
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_orders.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Druk zlecenia poziomu 3 – jak level_order_sheet (poziom 1), inaczej wyrwana góra i dół.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "level_case_back",
+      "file": "assets/ui/level_select/case/case_back.png",
+      "size": [
+        364,
+        412
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Tył teczki Kręgu z zakładką, pod dokumentem; margines 12 px.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "level_case_cover",
+      "file": "assets/ui/level_select/case/case_cover.png",
+      "size": [
+        364,
+        412
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Okładka otwartej teczki Kręgu bez tekstów i zdjęcia; margines 12 px.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "level_case_sealed",
+      "file": "assets/ui/level_select/case/case_sealed.png",
+      "size": [
+        364,
+        412
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Teczka Kręgu związana sznurkiem, bez pieczęci; margines 12 px.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "level_case_seal_1",
+      "file": "assets/ui/level_select/case/case_seal_1.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Lakowa pieczęć zamkniętej teczki – Otchłań: brama z duszą.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "level_case_seal_2",
+      "file": "assets/ui/level_select/case/case_seal_2.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Lakowa pieczęć zamkniętej teczki – Żądza: pęknięte serce.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "level_case_seal_3",
+      "file": "assets/ui/level_select/case/case_seal_3.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Lakowa pieczęć zamkniętej teczki – Obżarstwo: paszcza.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "level_case_seal_4",
+      "file": "assets/ui/level_select/case/case_seal_4.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Lakowa pieczęć zamkniętej teczki – Chciwość: klepsydra między stosami monet.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "level_case_seal_5",
+      "file": "assets/ui/level_select/case/case_seal_5.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Lakowa pieczęć zamkniętej teczki – Gniew: pięść w rękawicy.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "level_case_seal_6",
+      "file": "assets/ui/level_select/case/case_seal_6.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Lakowa pieczęć zamkniętej teczki – Herezja: płonąca księga.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "level_case_seal_7",
+      "file": "assets/ui/level_select/case/case_seal_7.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Lakowa pieczęć zamkniętej teczki – Przemoc: buzdygan z kolcami.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "level_case_seal_8",
+      "file": "assets/ui/level_select/case/case_seal_8.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Lakowa pieczęć zamkniętej teczki – Oszustwo: maska.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "level_case_seal_9",
+      "file": "assets/ui/level_select/case/case_seal_9.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Lakowa pieczęć zamkniętej teczki – Zdrada: sztylet opleciony wężem.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "level_case_mark_1",
+      "file": "assets/ui/level_select/case/case_mark_1.png",
+      "size": [
+        100,
+        100
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Odcisk tuszu na otwartej teczce (biały, kolor nadaje gra) – Otchłań: brama z duszą.",
+      "filter": "linear",
+      "display_scale": 0.5
+    },
+    {
+      "id": "level_case_mark_2",
+      "file": "assets/ui/level_select/case/case_mark_2.png",
+      "size": [
+        100,
+        100
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Odcisk tuszu na otwartej teczce (biały, kolor nadaje gra) – Żądza: pęknięte serce.",
+      "filter": "linear",
+      "display_scale": 0.5
+    },
+    {
+      "id": "level_case_mark_3",
+      "file": "assets/ui/level_select/case/case_mark_3.png",
+      "size": [
+        100,
+        100
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Odcisk tuszu na otwartej teczce (biały, kolor nadaje gra) – Obżarstwo: paszcza.",
+      "filter": "linear",
+      "display_scale": 0.5
+    },
+    {
+      "id": "level_case_mark_4",
+      "file": "assets/ui/level_select/case/case_mark_4.png",
+      "size": [
+        100,
+        100
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Odcisk tuszu na otwartej teczce (biały, kolor nadaje gra) – Chciwość: klepsydra między stosami monet.",
+      "filter": "linear",
+      "display_scale": 0.5
+    },
+    {
+      "id": "level_case_mark_5",
+      "file": "assets/ui/level_select/case/case_mark_5.png",
+      "size": [
+        100,
+        100
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Odcisk tuszu na otwartej teczce (biały, kolor nadaje gra) – Gniew: pięść w rękawicy.",
+      "filter": "linear",
+      "display_scale": 0.5
+    },
+    {
+      "id": "level_case_mark_6",
+      "file": "assets/ui/level_select/case/case_mark_6.png",
+      "size": [
+        100,
+        100
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Odcisk tuszu na otwartej teczce (biały, kolor nadaje gra) – Herezja: płonąca księga.",
+      "filter": "linear",
+      "display_scale": 0.5
+    },
+    {
+      "id": "level_case_mark_7",
+      "file": "assets/ui/level_select/case/case_mark_7.png",
+      "size": [
+        100,
+        100
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Odcisk tuszu na otwartej teczce (biały, kolor nadaje gra) – Przemoc: buzdygan z kolcami.",
+      "filter": "linear",
+      "display_scale": 0.5
+    },
+    {
+      "id": "level_case_mark_8",
+      "file": "assets/ui/level_select/case/case_mark_8.png",
+      "size": [
+        100,
+        100
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Odcisk tuszu na otwartej teczce (biały, kolor nadaje gra) – Oszustwo: maska.",
+      "filter": "linear",
+      "display_scale": 0.5
+    },
+    {
+      "id": "level_case_mark_9",
+      "file": "assets/ui/level_select/case/case_mark_9.png",
+      "size": [
+        100,
+        100
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Odcisk tuszu na otwartej teczce (biały, kolor nadaje gra) – Zdrada: sztylet opleciony wężem.",
+      "filter": "linear",
+      "display_scale": 0.5
+    },
+    {
+      "id": "level_case_doc",
+      "file": "assets/ui/level_select/case/case_doc.png",
+      "size": [
+        184,
+        354
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Druk w otwartej teczce Kręgu – wysuwa się po wskazaniu; margines 12 px.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "level_case_shadow",
+      "file": "assets/ui/level_select/case/case_shadow.png",
+      "size": [
+        404,
+        452
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Miękki cień teczki Kręgu (margines 32 px).",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -55747,23 +56275,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
-      "crops": [
-        [
-          0.5,
-          0.52,
-          1
-        ],
-        [
-          0.26,
-          0.66,
-          1.8
-        ],
-        [
-          0.66,
-          0.4,
-          2.0
-        ]
-      ],
+      "crops": [[0.5, 0.52, 1], [0.26, 0.66, 1.8], [0.66, 0.4, 2.0]],
       "note": "Mini art Kręgu 1 (Limbo): kolejka dusz do bladej bramy; akcent blady fiolet. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55780,23 +56292,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
-      "crops": [
-        [
-          0.5,
-          0.45,
-          1
-        ],
-        [
-          0.38,
-          0.46,
-          1.6
-        ],
-        [
-          0.5,
-          0.42,
-          2.1
-        ]
-      ],
+      "crops": [[0.5, 0.45, 1], [0.38, 0.46, 1.6], [0.5, 0.42, 2.1]],
       "note": "Mini art Kręgu 2 (Lust): dwie twarze przed pocałunkiem w wichrze; akcent róż. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55813,23 +56309,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
-      "crops": [
-        [
-          0.5,
-          0.6,
-          1
-        ],
-        [
-          0.5,
-          0.36,
-          1.8
-        ],
-        [
-          0.5,
-          0.68,
-          2.0
-        ]
-      ],
+      "crops": [[0.5, 0.6, 1], [0.5, 0.36, 1.8], [0.5, 0.68, 2.0]],
       "note": "Mini art Kręgu 3 (Gluttony): zębata paszcza w błocie pod deszczem; akcent żółć. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55846,23 +56326,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
-      "crops": [
-        [
-          0.5,
-          0.45,
-          1
-        ],
-        [
-          0.27,
-          0.55,
-          1.8
-        ],
-        [
-          0.47,
-          0.38,
-          2.0
-        ]
-      ],
+      "crops": [[0.5, 0.45, 1], [0.27, 0.55, 1.8], [0.47, 0.38, 2.0]],
       "note": "Mini art Kręgu 4 (Greed): dwaj Potępieni pchają na siebie ogromną monetę; akcent złoto. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55879,23 +56343,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
-      "crops": [
-        [
-          0.5,
-          0.55,
-          1
-        ],
-        [
-          0.18,
-          0.58,
-          1.7
-        ],
-        [
-          0.64,
-          0.55,
-          2.0
-        ]
-      ],
+      "crops": [[0.5, 0.55, 1], [0.18, 0.58, 1.7], [0.64, 0.55, 2.0]],
       "note": "Mini art Kręgu 5 (Wrath): ręce z krwawego bagna; akcent czerwień. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55912,23 +56360,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
-      "crops": [
-        [
-          0.5,
-          0.5,
-          1
-        ],
-        [
-          0.24,
-          0.52,
-          1.7
-        ],
-        [
-          0.49,
-          0.58,
-          2.0
-        ]
-      ],
+      "crops": [[0.5, 0.5, 1], [0.24, 0.52, 1.7], [0.49, 0.58, 2.0]],
       "note": "Mini art Kręgu 6 (Heresy): płonące grobowce; akcent ogień. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55945,23 +56377,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
-      "crops": [
-        [
-          0.5,
-          0.45,
-          1
-        ],
-        [
-          0.3,
-          0.5,
-          1.8
-        ],
-        [
-          0.58,
-          0.72,
-          2.0
-        ]
-      ],
+      "crops": [[0.5, 0.45, 1], [0.3, 0.5, 1.8], [0.58, 0.72, 2.0]],
       "note": "Mini art Kręgu 7 (Violence): las samobójców nad rzeką krwi; akcent ciemna krew. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55978,23 +56394,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
-      "crops": [
-        [
-          0.5,
-          0.48,
-          1
-        ],
-        [
-          0.76,
-          0.62,
-          1.8
-        ],
-        [
-          0.5,
-          0.46,
-          1.9
-        ]
-      ],
+      "crops": [[0.5, 0.48, 1], [0.76, 0.62, 1.8], [0.5, 0.46, 1.9]],
       "note": "Mini art Kręgu 8 (Fraud): uśmiechnięta maska opleciona wężem; akcent śniedź. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -56011,23 +56411,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
-      "crops": [
-        [
-          0.5,
-          0.35,
-          1
-        ],
-        [
-          0.25,
-          0.7,
-          1.7
-        ],
-        [
-          0.5,
-          0.24,
-          2.0
-        ]
-      ],
+      "crops": [[0.5, 0.35, 1], [0.25, 0.7, 1.7], [0.5, 0.24, 2.0]],
       "note": "Mini art Kręgu 9 (Treachery): zamarznięci po szyje pod skrzydlatym cieniem; akcent lód. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -56053,7 +56437,7 @@
       "file": "assets/sprites/v3/scar_tree/file-folder.png",
       "size": [
         1377,
-        898
+        922
       ],
       "scale": 1,
       "frames": 1,
@@ -56069,14 +56453,14 @@
       "file": "assets/sprites/v3/scar_tree/file-sheet.png",
       "size": [
         1298,
-        836
+        860
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: kartka działu (pasek firmy, 6 linijek); teksty rysuje gra.",
+      "note": "Akta pracownika: kartka działu (pasek firmy, 6 linijek, otwory na oczka); teksty rysuje gra.",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -56085,14 +56469,14 @@
       "file": "assets/sprites/v3/scar_tree/file-account.png",
       "size": [
         406,
-        150
+        152
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: kwit konta udziałów pod zdjęciem.",
+      "note": "Akta pracownika: świadectwo Udziałów pod zdjęciem – ikona, liczba, kamień resetu.",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -56101,7 +56485,7 @@
       "file": "assets/sprites/v3/scar_tree/file-reset.png",
       "size": [
         620,
-        430
+        448
       ],
       "scale": 1,
       "frames": 1,
@@ -56145,19 +56529,35 @@
       "filter": "linear"
     },
     {
-      "id": "staff_file_corner",
-      "file": "assets/sprites/v3/scar_tree/file-corner.png",
+      "id": "staff_file_veil",
+      "file": "assets/ui/staff_file/veil_frame.png",
       "size": [
-        80,
-        88
+        1476,
+        184
       ],
       "scale": 1,
       "frames": 1,
-      "category": "Ekrany",
+      "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: zagięty róg kartki – w dziale coś jest utajnione.",
-      "display_scale": 1.0,
+      "source": "art/v3/gen_staff_veil.py (z art/v3/src/redacted_strips_wzorzec.png, 22.12.2026 – ROBOCZE)",
+      "note": "Utajniony wiersz AKT PRACOWNIKA: pusta rama pieczęci z gwiazdkami. Zapis ×2.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "staff_file_veil_low",
+      "file": "assets/ui/staff_file/veil_frame_low.png",
+      "size": [
+        1476,
+        136
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_veil.py (z art/v3/src/redacted_strips_wzorzec.png, 22.12.2026 – ROBOCZE)",
+      "note": "Utajniony wiersz AKT PRACOWNIKA: pusta rama pieczęci z gwiazdkami. Zapis ×2.",
+      "display_scale": 0.5,
       "filter": "linear"
     },
     {
@@ -56505,7 +56905,7 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_work_form.py (proceduralnie z makiety, 21.12.2026 – ROBOCZE)",
+      "source": "grafika autora (22.12.2026): art/v3/src/form_photo_confessor_autor.webp, kadr + art/v3/tint_scene_violet.py, ramka z makiety",
       "note": "zdjęcie przypięte do druku losu Ocalonego: Spowiednik",
       "display_scale": 1.0,
       "filter": "linear"
@@ -56607,1038 +57007,274 @@
       "filter": "linear"
     },
     {
-      "id": "ui_arrow_stone_fwd",
-      "file": "assets/ui/arrow/arrow_stone_fwd.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "ui_arrow_stone_fwd_hover",
-      "file": "assets/ui/arrow/arrow_stone_fwd_hover.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "ui_arrow_stone_fwd_press",
-      "file": "assets/ui/arrow/arrow_stone_fwd_press.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "ui_arrow_stone_fwd_focus",
-      "file": "assets/ui/arrow/arrow_stone_fwd_focus.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "ui_arrow_stone_fwd_off",
-      "file": "assets/ui/arrow/arrow_stone_fwd_off.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "ui_arrow_stone_back",
-      "file": "assets/ui/arrow/arrow_stone_back.png",
-      "size": [
-        172,
-        172
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "ui_arrow_stone_back_hover",
-      "file": "assets/ui/arrow/arrow_stone_back_hover.png",
-      "size": [
-        172,
-        172
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "ui_arrow_stone_back_press",
-      "file": "assets/ui/arrow/arrow_stone_back_press.png",
-      "size": [
-        172,
-        172
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "ui_arrow_stone_back_focus",
-      "file": "assets/ui/arrow/arrow_stone_back_focus.png",
-      "size": [
-        172,
-        172
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "ui_arrow_stone_back_off",
-      "file": "assets/ui/arrow/arrow_stone_back_off.png",
-      "size": [
-        172,
-        172
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "ui_arrow_stone_small",
-      "file": "assets/ui/arrow/arrow_stone_small.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "ui_arrow_stone_small_hover",
-      "file": "assets/ui/arrow/arrow_stone_small_hover.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "ui_arrow_stone_small_press",
-      "file": "assets/ui/arrow/arrow_stone_small_press.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "ui_arrow_stone_small_focus",
-      "file": "assets/ui/arrow/arrow_stone_small_focus.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "ui_arrow_stone_small_off",
-      "file": "assets/ui/arrow/arrow_stone_small_off.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "ui_arrow_stone_check",
-      "file": "assets/ui/arrow/arrow_stone_check.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "ui_arrow_stone_check_hover",
-      "file": "assets/ui/arrow/arrow_stone_check_hover.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "ui_arrow_stone_check_press",
-      "file": "assets/ui/arrow/arrow_stone_check_press.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "ui_arrow_stone_check_focus",
-      "file": "assets/ui/arrow/arrow_stone_check_focus.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "ui_arrow_stone_check_off",
-      "file": "assets/ui/arrow/arrow_stone_check_off.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Gładka, zapis ×2, filtr liniowy.",
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "ui_arrow_stamp_fwd",
-      "file": "assets/ui/arrow/arrow_stamp_fwd.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_stamp_fwd_hover",
-      "file": "assets/ui/arrow/arrow_stamp_fwd_hover.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_stamp_fwd_press",
-      "file": "assets/ui/arrow/arrow_stamp_fwd_press.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_stamp_fwd_focus",
-      "file": "assets/ui/arrow/arrow_stamp_fwd_focus.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_stamp_fwd_off",
-      "file": "assets/ui/arrow/arrow_stamp_fwd_off.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_stamp_back",
-      "file": "assets/ui/arrow/arrow_stamp_back.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_stamp_back_hover",
-      "file": "assets/ui/arrow/arrow_stamp_back_hover.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_stamp_back_press",
-      "file": "assets/ui/arrow/arrow_stamp_back_press.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_stamp_back_focus",
-      "file": "assets/ui/arrow/arrow_stamp_back_focus.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_stamp_back_off",
-      "file": "assets/ui/arrow/arrow_stamp_back_off.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_stamp_small",
-      "file": "assets/ui/arrow/arrow_stamp_small.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_stamp_small_hover",
-      "file": "assets/ui/arrow/arrow_stamp_small_hover.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_stamp_small_press",
-      "file": "assets/ui/arrow/arrow_stamp_small_press.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_stamp_small_focus",
-      "file": "assets/ui/arrow/arrow_stamp_small_focus.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_stamp_small_off",
-      "file": "assets/ui/arrow/arrow_stamp_small_off.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_stamp_ok",
-      "file": "assets/ui/arrow/arrow_stamp_ok.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_stamp_ok_hover",
-      "file": "assets/ui/arrow/arrow_stamp_ok_hover.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_stamp_ok_press",
-      "file": "assets/ui/arrow/arrow_stamp_ok_press.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_stamp_ok_focus",
-      "file": "assets/ui/arrow/arrow_stamp_ok_focus.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_stamp_ok_off",
-      "file": "assets/ui/arrow/arrow_stamp_ok_off.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_seal_fwd",
-      "file": "assets/ui/arrow/arrow_seal_fwd.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_seal_fwd_hover",
-      "file": "assets/ui/arrow/arrow_seal_fwd_hover.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_seal_fwd_press",
-      "file": "assets/ui/arrow/arrow_seal_fwd_press.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_seal_fwd_focus",
-      "file": "assets/ui/arrow/arrow_seal_fwd_focus.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_seal_fwd_off",
-      "file": "assets/ui/arrow/arrow_seal_fwd_off.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_seal_back",
-      "file": "assets/ui/arrow/arrow_seal_back.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_seal_back_hover",
-      "file": "assets/ui/arrow/arrow_seal_back_hover.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_seal_back_press",
-      "file": "assets/ui/arrow/arrow_seal_back_press.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_seal_back_focus",
-      "file": "assets/ui/arrow/arrow_seal_back_focus.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_seal_back_off",
-      "file": "assets/ui/arrow/arrow_seal_back_off.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_seal_small",
-      "file": "assets/ui/arrow/arrow_seal_small.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_seal_small_hover",
-      "file": "assets/ui/arrow/arrow_seal_small_hover.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_seal_small_press",
-      "file": "assets/ui/arrow/arrow_seal_small_press.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_seal_small_focus",
-      "file": "assets/ui/arrow/arrow_seal_small_focus.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_seal_small_off",
-      "file": "assets/ui/arrow/arrow_seal_small_off.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_ticket_fwd",
-      "file": "assets/ui/arrow/arrow_ticket_fwd.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_ticket_fwd_hover",
-      "file": "assets/ui/arrow/arrow_ticket_fwd_hover.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_ticket_fwd_press",
-      "file": "assets/ui/arrow/arrow_ticket_fwd_press.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_ticket_fwd_focus",
-      "file": "assets/ui/arrow/arrow_ticket_fwd_focus.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_ticket_fwd_off",
-      "file": "assets/ui/arrow/arrow_ticket_fwd_off.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_ticket_back",
-      "file": "assets/ui/arrow/arrow_ticket_back.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_ticket_back_hover",
-      "file": "assets/ui/arrow/arrow_ticket_back_hover.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_ticket_back_press",
-      "file": "assets/ui/arrow/arrow_ticket_back_press.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_ticket_back_focus",
-      "file": "assets/ui/arrow/arrow_ticket_back_focus.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_ticket_back_off",
-      "file": "assets/ui/arrow/arrow_ticket_back_off.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_ticket_small",
-      "file": "assets/ui/arrow/arrow_ticket_small.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_ticket_small_hover",
-      "file": "assets/ui/arrow/arrow_ticket_small_hover.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_ticket_small_press",
-      "file": "assets/ui/arrow/arrow_ticket_small_press.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_ticket_small_focus",
-      "file": "assets/ui/arrow/arrow_ticket_small_focus.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "ui_arrow_ticket_small_off",
-      "file": "assets/ui/arrow/arrow_ticket_small_off.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_arrow_button.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Mały przycisk-strzałka (ArrowButton): opakowanie_rodzaj_stan. Pixel art ×2, tokeny."
-    },
-    {
       "id": "staff_reset_icon",
       "file": "assets/ui/staff_file/reset_arrow.png",
       "size": [
-        40,
-        40
+        56,
+        56
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/cut_icon_sheet.py z art/v3/src/staff_tabs_wzorzec.png (generator, 22.12.2026 – ROBOCZE)",
-      "note": "Znak resetu na małym przycisku przy koncie w Aktach (StaffFileButton)."
+      "note": "Znak resetu na kamieniu przy Udziałach w Aktach (StaffFileStone)."
+    },
+    {
+      "id": "staff_reset_stone",
+      "file": "assets/ui/staff_file/reset_stone.png",
+      "size": [
+        142,
+        122
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py stone (z assets/sprites/v3/shop/shop-slot-frame.png, 22.12.2026 – ROBOCZE)",
+      "note": "Kamień resetu w Aktach (StaffFileStone): ramka towaru z Lady bez plakietki ceny.",
+      "display_scale": 0.8028,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_fwd",
+      "file": "assets/ui/arrow/arrow_fwd.png",
+      "size": [
+        256,
+        256
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (z art/v3/src/arrow_stone_wzorzec.png, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk-strzałka (ArrowButton): okrągła pieczęć, rodzaj_stan. Gładka, zapis ×2, filtr liniowy; margines 10 px ekranu na cień.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_fwd_hover",
+      "file": "assets/ui/arrow/arrow_fwd_hover.png",
+      "size": [
+        256,
+        256
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (z art/v3/src/arrow_stone_wzorzec.png, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk-strzałka (ArrowButton): okrągła pieczęć, rodzaj_stan. Gładka, zapis ×2, filtr liniowy; margines 10 px ekranu na cień.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_fwd_press",
+      "file": "assets/ui/arrow/arrow_fwd_press.png",
+      "size": [
+        256,
+        256
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (z art/v3/src/arrow_stone_wzorzec.png, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk-strzałka (ArrowButton): okrągła pieczęć, rodzaj_stan. Gładka, zapis ×2, filtr liniowy; margines 10 px ekranu na cień.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_fwd_off",
+      "file": "assets/ui/arrow/arrow_fwd_off.png",
+      "size": [
+        256,
+        256
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (z art/v3/src/arrow_stone_wzorzec.png, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk-strzałka (ArrowButton): okrągła pieczęć, rodzaj_stan. Gładka, zapis ×2, filtr liniowy; margines 10 px ekranu na cień.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_back",
+      "file": "assets/ui/arrow/arrow_back.png",
+      "size": [
+        228,
+        228
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (z art/v3/src/arrow_stone_wzorzec.png, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk-strzałka (ArrowButton): okrągła pieczęć, rodzaj_stan. Gładka, zapis ×2, filtr liniowy; margines 10 px ekranu na cień.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_back_hover",
+      "file": "assets/ui/arrow/arrow_back_hover.png",
+      "size": [
+        228,
+        228
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (z art/v3/src/arrow_stone_wzorzec.png, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk-strzałka (ArrowButton): okrągła pieczęć, rodzaj_stan. Gładka, zapis ×2, filtr liniowy; margines 10 px ekranu na cień.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_back_press",
+      "file": "assets/ui/arrow/arrow_back_press.png",
+      "size": [
+        228,
+        228
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (z art/v3/src/arrow_stone_wzorzec.png, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk-strzałka (ArrowButton): okrągła pieczęć, rodzaj_stan. Gładka, zapis ×2, filtr liniowy; margines 10 px ekranu na cień.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_back_off",
+      "file": "assets/ui/arrow/arrow_back_off.png",
+      "size": [
+        228,
+        228
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (z art/v3/src/arrow_stone_wzorzec.png, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk-strzałka (ArrowButton): okrągła pieczęć, rodzaj_stan. Gładka, zapis ×2, filtr liniowy; margines 10 px ekranu na cień.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_small",
+      "file": "assets/ui/arrow/arrow_small.png",
+      "size": [
+        168,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (z art/v3/src/arrow_stone_wzorzec.png, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk-strzałka (ArrowButton): okrągła pieczęć, rodzaj_stan. Gładka, zapis ×2, filtr liniowy; margines 10 px ekranu na cień.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_small_hover",
+      "file": "assets/ui/arrow/arrow_small_hover.png",
+      "size": [
+        168,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (z art/v3/src/arrow_stone_wzorzec.png, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk-strzałka (ArrowButton): okrągła pieczęć, rodzaj_stan. Gładka, zapis ×2, filtr liniowy; margines 10 px ekranu na cień.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_small_press",
+      "file": "assets/ui/arrow/arrow_small_press.png",
+      "size": [
+        168,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (z art/v3/src/arrow_stone_wzorzec.png, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk-strzałka (ArrowButton): okrągła pieczęć, rodzaj_stan. Gładka, zapis ×2, filtr liniowy; margines 10 px ekranu na cień.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_arrow_small_off",
+      "file": "assets/ui/arrow/arrow_small_off.png",
+      "size": [
+        168,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_arrow_button.py (z art/v3/src/arrow_stone_wzorzec.png, 22.12.2026 – ROBOCZE)",
+      "note": "Przycisk-strzałka (ArrowButton): okrągła pieczęć, rodzaj_stan. Gładka, zapis ×2, filtr liniowy; margines 10 px ekranu na cień.",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "perk_pick_sheet_1",
+      "file": "assets/ui/form/perk_pick_sheet_1.png",
+      "size": [
+        540,
+        770
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_perk_pick.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Druk przydziału perka 1 (PerkPickForm): papier druków poziomów z wydartym zdjęciem pod ikonę i przerywanym polem pieczątki; bez tekstów i cienia.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "perk_pick_sheet_2",
+      "file": "assets/ui/form/perk_pick_sheet_2.png",
+      "size": [
+        540,
+        770
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_perk_pick.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Druk przydziału perka 2 (PerkPickForm): papier druków poziomów z wydartym zdjęciem pod ikonę i przerywanym polem pieczątki; bez tekstów i cienia.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "perk_pick_sheet_3",
+      "file": "assets/ui/form/perk_pick_sheet_3.png",
+      "size": [
+        540,
+        770
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_perk_pick.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Druk przydziału perka 3 (PerkPickForm): papier druków poziomów z wydartym zdjęciem pod ikonę i przerywanym polem pieczątki; bez tekstów i cienia.",
+      "filter": "linear",
+      "display_scale": 1.0
     }
   ]
 }

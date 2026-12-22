@@ -4,7 +4,7 @@
 # „hint_pulse”; Animator może podmienić na taśmę). reduce_motion → ramka statyczna. Znika po `ttl_s`, po kliknięciu
 # w cel albo przy następnej podpowiedzi. Mapowanie id → węzeł: elementy UI zapisują się do grupy `hint_<id>`
 # (TutorialHint.tag). Brak węzła (ekran zamknięty / element jeszcze bez tagu) = nic się nie dzieje.
-# Cel przykryty otwartą nakładką/ekranem (np. podpowiedź `screen: any` z celem w Piwnicy, gdy otwarty Warsztat) –
+# Cel przykryty otwartą nakładką/ekranem (np. podpowiedź `screen: any` z celem w Piwnicy, gdy otwarte Zaplecze) –
 # ramka się nie rysuje; podpowiedź czeka do zamknięcia nakładki (`screen_closed`) i wtedy pokazuje się z resztą ttl.
 class_name TutorialHint
 extends Control
@@ -44,7 +44,7 @@ func _ready() -> void:
 	# Menu (pauza/główne) i każda zmiana ekranu routera zasłaniają cel – podświetlenie znika.
 	EventBus.menu_opened.connect(func(_p: Dictionary) -> void: _clear())
 	EventBus.screen_changed.connect(func(_p: Dictionary) -> void: _clear())
-	# Nakładki pola gry (Lada, Warsztat, Zaplecze…): otwarta – ramka nad przykrytym celem znika (podpowiedź czeka);
+	# Nakładki pola gry (Lombard, Zaplecze…): otwarta – ramka nad przykrytym celem znika (podpowiedź czeka);
 	# zamknięta – odłożona podpowiedź wraca.
 	EventBus.screen_opened.connect(func(_p: Dictionary) -> void: _recheck.call_deferred())
 	EventBus.screen_closed.connect(func(_p: Dictionary) -> void: _retry_pending.call_deferred())
@@ -91,13 +91,12 @@ func _is_covered(n: Node) -> bool:
 	return false
 
 
-## Obszar rysowany przez ekran: jego prostokąt i bezpośrednich dzieci, także z własnej CanvasLayer (np. Budowa ma
-## korzeń 1532×968 pola gry, a treść pełnoekranową na warstwie 2).
+## Obszar rysowany przez ekran: jego prostokąt i bezpośrednich dzieci, także z własnej CanvasLayer.
 static func _drawn_rect(root: Control) -> Rect2:
 	var r := root.get_global_rect()
 	var kids: Array[Node] = root.get_children()
 	for ch: Node in root.get_children():
-		if ch is CanvasLayer and (ch as CanvasLayer).visible:  # ekran na własnej warstwie (Budowa: layer 2)
+		if ch is CanvasLayer and (ch as CanvasLayer).visible:  # ekran na własnej warstwie
 			kids.append_array(ch.get_children())
 	for ch: Node in kids:
 		if ch is Control and (ch as Control).visible:

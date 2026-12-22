@@ -13,6 +13,9 @@ Alfa z dwóch renderów (tło czarne i białe); mnożenia/dodawania kolorów prz
 Rozdzielczość = skala gry (panel 869 px źródła -> 519 px w grze). Klatki przycięte i spakowane w atlas;
 AtlasTexture.margin odtwarza pełne płótno (size w assets.json), więc środek pola = ANCHOR w każdej klatce.
 
+UWAGA (22.12.2026): rysunki symboli pochodzą teraz z plików statycznych – taśmy idle_* i win_*[_big] buduje
+art/anim_v3/reels_symbole.py (korzysta z funkcji tego pliku). `build` tutaj przywróciłby STARE rysunki.
+
 Użycie:
   python3 art/anim_v3/reels_win.py measure            # obwiednie efektów (dobór płótna)
   python3 art/anim_v3/reels_win.py build [sym ...]    # taśmy + reels.tres + wpisy data/assets.json (ok. 2 min, 4 rdzenie)

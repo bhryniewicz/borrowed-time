@@ -151,7 +151,7 @@ func _fill(s: ReelScroll, it: Dictionary) -> void:
 	col.size = tr_rect.size
 	content.add_child(col)
 	var texts: Array = []
-	if int(it.get("level", 0)) > 0:  # poziom ulepszenia perka (17.12): „LEVEL 2/3”
+	if int(it.get("level", 0)) > 0 and PerkStrip.max_level(it) > 1:  # poziom perka: „LEVEL 2/3”
 		texts.append([tr("UI_PERK_STRIP_LEVEL_FMT").format({"n": int(it["level"]),
 			"max": PerkStrip.max_level(it)}), Pal.SCAB])
 	texts.append([str(it.get("desc", "")), Pal.SCAB_DEEP])

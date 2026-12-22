@@ -1,10 +1,8 @@
-# Sonda TabBackdrop (17.12.2026): pole gry 1920 − rama panelu na tle `void`. `-- --variant=soon` (domyślnie) pokazuje
-# SoonScreen; `workshop` / `alembic` – sam TabBackdrop z przykładowymi przedmiotami (Maszyna, kłódka).
+# Sonda TabBackdrop (17.12.2026): pole gry 1920 − rama panelu na tle `void`. `-- --variant=workshop` (domyślnie) albo
+# `alembic` – sam TabBackdrop z przykładowymi przedmiotami (Maszyna, kłódka).
 # Użycie: godot --path . res://tests/scenes/tab_backdrop_probe.tscn --write-movie <out>.png --fixed-fps 5
-#   --quit-after 3 -- --variant=alembic
+#   --quit-after 3 -- --variant=alembic [--locale=pl]
 extends Control
-
-const SOON := preload("res://scenes/screens/soon/soon_screen.tscn")
 
 
 func _ready() -> void:
@@ -13,13 +11,12 @@ func _ready() -> void:
 	bg.color = Pal.VOID
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-	var v := "soon"
+	var v := "workshop"
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--variant="):
 			v = a.trim_prefix("--variant=")
-	if v == "soon":
-		add_child(SOON.instantiate())
-		return
+		elif a.begins_with("--locale="):
+			TranslationServer.set_locale(a.trim_prefix("--locale="))
 	var field := Control.new()
 	field.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	field.offset_right = -SidePanelJ4.frame_width()

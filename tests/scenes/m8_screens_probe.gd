@@ -1,4 +1,4 @@
-# Zrzuty kontrolne M8 – faza B (Grafik): ekran otwierania Koperty, Ręka, przycisk FINE PRINT, zakładka ENVELOPES,
+# Zrzuty kontrolne M8 – faza B (Grafik): ekran otwierania Koperty, Ręka, przycisk FINE PRINT,
 # żetony kart, zatrzymana Maszyna, przyzwanie w Zsypie – NA PRAWDZIWYM STANIE: gra (main.tscn) + akcje GameAPI.
 # Jedyne „ustawienie” stanu poza akcjami gracza: probe podmienia wylosowane karty w otwartej sesji na wybrane
 # (`_force`), żeby zrzut zawsze pokazywał te same rzadkości – UI dostaje je ze snapshotu jak w grze (zakryte do
@@ -13,7 +13,7 @@
 # zakryte), reveal (REVEAL ALL: rz. 4, 7 holo, zła rz. 6), ash (Popielata –
 # wybór, dwie spalone, klauzula), black (Czarna – 1 karta rz. 7), fine (Drobny Druk – dobra odkryta, zła z
 # pieczęciami), signed (po SIGN – pieczęcie pękają, zła odsłonięta), hand_full (pełna Ręka – wybór do spalenia),
-# cards (siatka FateCard rz. 1–7 / złe / rewersy), cellar (Ręka otwarta, FINE PRINT, ENVELOPES, żetony z ładunkami
+# cards (siatka FateCard rz. 1–7 / złe / rewersy), cellar (Ręka otwarta, FINE PRINT, żetony z ładunkami
 # i długiem, przyzwana ofiara), cellar_fx (STALLED na Maszynie, SUMMONED w Zsypie).
 extends Node
 
@@ -49,6 +49,7 @@ func _d(id: String, params := {}) -> Dictionary:
 
 
 func _setup() -> void:
+	Settings.tutorial_skip = true  # samouczek modalny (D250) nie zasłania ekranu sondy
 	GameAPI.start_life({"seed": 3})
 	Meta.tutorial_flags = {}
 	Run.earn(&"blood", 900, &"probe")
@@ -144,7 +145,7 @@ func _force_offer(ids: Array, seals: int) -> void:
 
 
 ## Piwnica: żetony (Oliwa, Hak, Lak, Cichy Piasek, Pożyczka – dług), Ręka 2/2 otwarta, przyzwanie w kolejce,
-## zatrzymana Maszyna, oferta FINE PRINT, zakładka ENVELOPES.
+## zatrzymana Maszyna, oferta FINE PRINT.
 func _cellar() -> void:
 	_buy("red", ["oiled_gears", "butchers_hook", "wax"])
 	_d("reveal_all")
@@ -165,9 +166,6 @@ func _cellar() -> void:
 	Run.envelopes.make_fine_print_offer()
 	await _wait(0.3)
 	_d("open_hand")
-	var panel := _find(get_tree().root, "SidePanel")  # v3 J4: lista ENVELOPES w prawym panelu
-	if panel != null:
-		panel.call(&"open_category", &"envelopes")
 
 
 ## Piwnica bez okna Ręki: zatrzymana Maszyna (`STALLED`), przyzwanie w kolejce Zsypu (`SUMMONED`), żetony.
@@ -185,9 +183,6 @@ func _cellar_fx() -> void:
 	_d("reveal_all")
 	_d("take_envelope")
 	_d("play_card", {"index": 0})
-	var panel := _find(get_tree().root, "SidePanel")  # v3 J4: lista ENVELOPES w prawym panelu
-	if panel != null:
-		panel.call(&"open_category", &"envelopes")
 
 
 ## Siatka FateCard: rz. 1–7, złe 1–6 (ramki), rewers, 1–3 pieczęcie, wybrana, spalona, karta bez ilustracji (D107).
@@ -302,13 +297,3 @@ func _key(code: Key) -> void:
 
 func _wait(s: float) -> void:
 	await get_tree().create_timer(s).timeout
-
-
-func _find(n: Node, name: String) -> Node:
-	if n.name == name:
-		return n
-	for c in n.get_children():
-		var f := _find(c, name)
-		if f != null:
-			return f
-	return null

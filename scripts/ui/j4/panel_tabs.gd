@@ -2,8 +2,8 @@
 # (trzeci łuk – slot ramy `tab_soon` – był zaślepką SOON; od 17.12 Alembik, AlembicTabScreen).
 # Przyciski (PanelTabButton) leżą w trzech łukach ramy (sloty `tab_machines`, `tab_shop`, `tab_soon` z
 # art/v3/gen_side_panel_v6.py). Klik:
-# - MACHINES (17.12.2026 – nowy MachinesScreen zamiast starego Warsztatu `open_build`), SHOP, ALEMBIC → ekran-zakładka
-#   UI (bez akcji GameAPI – nic nie zmienia w stanie gry, czas płynie jak w Warsztacie,
+# - MACHINES (17.12.2026 – nowy MachinesScreen – jedyne wejście do Maszyn), SHOP, ALEMBIC → ekran-zakładka
+#   UI (bez akcji GameAPI – nic nie zmienia w stanie gry, czas płynie,
 #   D237): scena z SCREENS instancjonowana tutaj na JEDYNEJ warstwie zakładek (CanvasLayer 2 – nad Piwnicą, pod
 #   przejściem i samouczkiem; ekran zakładki nie tworzy własnej), przejście z TransitionLayer (`tab_<id>`) przy
 #   otwarciu i zamknięciu.
@@ -40,12 +40,12 @@ const SCREENS := {
 	&"alembic": "res://scenes/screens/alembic_tab/alembic_tab_screen.tscn",
 }
 const LAYER := 2
-## Znaczniki przycisków zależą też od piasku (koszt budowy w czasie) – rzadki zegar obok zdarzeń EventBus.
+## Stan przycisków zależy też od czasu – rzadki zegar obok zdarzeń EventBus.
 const RARE_S := 1.0
-## Cele samouczka wskazujące budowę (karta BUILD starego panelu jest schowana przy automacie) → przycisk MACHINES.
+## Cele samouczka wskazujące budowę → przycisk MACHINES (jedyne wejście do Maszyn).
 const MACHINES_HINTS: Array[String] = ["cat_build", "build_button", "tab_build"]
 
-## otwarta zakładka-ekran (&"" – żadna; MACHINES liczy się jako ekran gry `build`)
+## otwarta zakładka-ekran (&"" – żadna)
 var open_tab: StringName = &""
 
 ## żywe instancje – odczyt `is_open()` (TutorialHint chowa ramkę pod otwartą zakładką)
@@ -210,8 +210,8 @@ func _on_block_check(_p: Dictionary) -> void:
 		close.call_deferred()
 
 
-## Stan przycisków: nieaktywny, dopóki scena zakładki nie istnieje albo `blocked()`; MACHINES – znacznik = jest
-## Maszyna do zbudowania (`CellarPanel.build_json().alert`); ALEMBIC – komora gotowa do zebrania.
+## Stan przycisków: nieaktywny, dopóki scena zakładki nie istnieje albo `blocked()`; MACHINES – bez
+## znacznika (22.12.2026), tylko światło przy nowym schemacie; ALEMBIC – komora gotowa do zebrania.
 func refresh() -> void:
 	var block := blocked() != "" and _screen == null
 	var alive := Run.is_alive
@@ -222,7 +222,6 @@ func refresh() -> void:
 		match t[0]:
 			&"machines":
 				b.disabled = block or not ResourceLoader.exists(SCREENS[&"machines"])
-				b.marked = alive and bool(CellarPanel.build_json().get("alert", false))
 				# nowy (nieobejrzany) schemat – białe światło w łuku (tylko odczyt stanu)
 				b.fresh = alive and Run.schematics != null and not Run.schematics.new_ids.is_empty()
 			&"alembic":  # znacznik = komora gotowa do zebrania

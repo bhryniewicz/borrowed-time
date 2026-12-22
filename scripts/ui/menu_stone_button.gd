@@ -1,20 +1,29 @@
-# MenuStoneButton – pozycja menu głównego (21.12.2026): PlaqueButton (napis, druga linia, stany, dźwięki bez zmian)
-# narysowany jako kamienna płyta o ściętych rogach (`menu_stone` 554×75 / `menu_stone_large` 580×124) – jak kamienie
-# wyboru postaci. Stany (tylko Pal): zwykły – kamień przygaszony, napis `bone-shade`; wyróżniony – pełna jasność,
-# obrys `bone-shade`; najechany / fokus – uniesiony o LIFT_PX, obrys `bone`, z boków znaki `blood`; wciśnięty – w dół;
-# nieaktywny – prawie czarny. „Ogranicz ruch” – bez przesunięć.
+# MenuStoneButton – pozycja menu głównego jako kamienna tabliczka (22.12.2026, życzenie autora: „takie kamienne
+# tabliczki jak na wyborze klas, po prostu z napisami”): ten sam kamień, ścięte rogi, obrys `void`, twardy cień
+# i czerwona poświata co CharStoneRow; żadnych lampek, nitów ani krwi. `gothic` – napis krojem sztandarów zamiast
+# pikselowego. Najechana / fokus: poświata, jaśniejszy kamień i napis `bone`; wciśnięta: 2 px w dół, ciemniejsza;
+# nieaktywna: kamień prawie czarny, napis wygaszony. Grafiki `menu_slab_*` – art/menu/gen_menu_buttons.py.
 class_name MenuStoneButton
-extends PlaqueButton
+extends MenuItemButton
 
-const SLAB := &"menu_stone"
-const SLAB_LARGE := &"menu_stone_large"
-const CHAMFER := 12.0
-const LIFT_PX := 4.0
-const DIM_IDLE := 0.30
-const DIM_DISABLED := 0.80
-const MARK := Vector2(8, 26)  # znak boczny najechanej pozycji (px)
-const MARK_GAP := 14.0
+const SIZE := Vector2(460, 68)
+const SIZE_BIG := Vector2(460, 104)
+const SLABS := 5
+const CHAMFER := CharStoneRow.CHAMFER
+const OUTLINE := CharStoneRow.OUTLINE
+const DROP := CharStoneRow.SHADOW
+const GLOW_CORNER := CharStoneRow.GLOW_PAD + 22.0  # margines 9-slice poświaty kamienia postaci
+const DIM_IDLE := 0.2
+const DIM_DISABLED := 0.72
+const DIM_PRESSED := 0.45
+const GLOW_PRESSED := 0.55  # poświata przygasa pod palcem
+const GOTHIC_PX := 46
+const GOTHIC_CAP := 0.63
+const SUB_PX := 16
 
+static var _glow_box: Dictionary = {}
+
+var gothic := false
 var _slab: Control
 
 
@@ -29,61 +38,60 @@ func _init() -> void:
 	add_child(_slab, false, Node.INTERNAL_MODE_FRONT)
 
 
-static func make_stone(caption: String, size_px: Vector2, is_primary := false, sub_line := "") -> MenuStoneButton:
-	var b := MenuStoneButton.new()
-	b.text = caption
-	b.sub = sub_line
-	b.primary = is_primary
-	b.custom_minimum_size = size_px
-	return b
-
-
-func _face() -> Rect2:
-	var large := sub != ""
-	var ts := Vector2(UiAssets.frame_size(SLAB_LARGE if large else SLAB, Vector2i(554, 75)))
-	var w := ts.x if large else size.x - SHADOW
-	return Rect2(floorf((size.x - SHADOW - w) * 0.5), floorf((size.y - SHADOW - ts.y) * 0.5), w, ts.y)
-
-
-func _dy() -> float:
-	if Settings.reduce_motion or disabled:
-		return 0.0
-	return 2.0 if _sunk() else (-LIFT_PX if _hovered() else 0.0)
+func item_size(big: bool) -> Vector2:
+	return (SIZE_BIG if big else SIZE) + Vector2.ONE * OUTLINE * 2.0
 
 
 func _draw() -> void:
-	if text != _fitted_text:
-		_fit.call_deferred()
 	_slab.queue_redraw()
-	var r := _face()
-	r.position.y += _dy()
-	var hot := _hovered() or _sunk()
-	if hot or (primary and not disabled):
-		var pts := _chamfer(r.grow(-1.5))
-		pts.append(pts[0])
-		draw_polyline(pts, Pal.BONE if hot else Pal.BONE_SHADE, 3.0 if hot else 2.0)
-	if hot:
-		for x: float in [r.position.x - MARK_GAP - MARK.x, r.end.x + MARK_GAP]:
-			var m := Rect2(Vector2(x, r.get_center().y - MARK.y * 0.5).round(), MARK)
-			draw_rect(m.grow(2.0), Pal.INK)
-			draw_rect(m, Pal.BLOOD)
-	_text(r.grow_individual(-CHAMFER, 0, -CHAMFER, 0), hot or primary)
+	var r := Rect2(Vector2(0, _dy()), item_size(sub != ""))
+	if sub != "":
+		r.size.y -= SUB_PX + 14.0
+	if gothic:
+		_line(ScreenBanner.title_font(), GOTHIC_PX, GOTHIC_CAP, ScreenBanner.title_case(text), r, _ink_color(), 6, 2)
+	else:
+		var px := get_theme_font_size(&"font_size", &"LabelPlaque")
+		var f := _font(&"LabelPlaque", LETTER_SPACING)
+		_line(f, px, 0.62, text.to_upper(), r, _ink_color(), 0, TEXT_SHADOW)
+	if sub != "":
+		var low := Rect2(r.position.x, r.end.y - 6.0, r.size.x, SUB_PX)
+		_line(_font(&"LabelLabel", 0), SUB_PX, 0.62, sub.to_upper(), low, Pal.FLESH, 0, TEXT_SHADOW)
 
 
 func _draw_slab() -> void:
-	var r := _face()
-	_slab.draw_colored_polygon(_chamfer(Rect2(r.position + Vector2.ONE * SHADOW, r.size)), Pal.INK)
-	r.position.y += _dy()
-	var lit := primary or _hovered() or _sunk()
-	var tint := Color.WHITE.lerp(Pal.VOID_DEEP, DIM_DISABLED if disabled else (0.0 if lit else DIM_IDLE))
-	var id := SLAB_LARGE if sub != "" else SLAB
-	_slab.draw_texture_rect(UiAssets.texture(id, Vector2i(r.size)), r, false, tint)
+	var outer := Rect2(Vector2.ZERO, item_size(sub != ""))
+	_slab.draw_colored_polygon(CharStoneRow._chamfer(Rect2(DROP, outer.size), CHAMFER + OUTLINE),
+		Color(Pal.INK, 1.0 - _heat))
+	outer.position.y = _dy()
+	_slab.draw_colored_polygon(CharStoneRow._chamfer(outer, CHAMFER + OUTLINE), Pal.VOID)
+	var inner := outer.grow(-OUTLINE)
+	var pts := CharStoneRow._chamfer(inner, CHAMFER)
+	var uvs := PackedVector2Array()
+	for p in pts:
+		uvs.append((p - inner.position) / inner.size)
+	var dim := DIM_DISABLED if disabled else (DIM_PRESSED if _sunk() else DIM_IDLE)
+	var tint := Color.WHITE.lerp(Pal.VOID_DEEP, dim) * lerpf(1.0, CharStoneRow.LIT, 0.0 if _sunk() else _heat)
+	var id := &"menu_slab_large" if sub != "" else StringName("menu_slab_%d" % (index % SLABS + 1))
+	_slab.draw_polygon(pts, PackedColorArray([Color(tint, 1.0)]), uvs, UiAssets.texture(id, Vector2i(inner.size)))
 
 
-static func _chamfer(r: Rect2) -> PackedVector2Array:
-	var a := r.position
-	var b := r.end
-	var c := CHAMFER
-	return PackedVector2Array([Vector2(a.x + c, a.y), Vector2(b.x - c, a.y), Vector2(b.x, a.y + c),
-		Vector2(b.x, b.y - c), Vector2(b.x - c, b.y), Vector2(a.x + c, b.y), Vector2(a.x, b.y - c),
-		Vector2(a.x, a.y + c)])
+func paint_glow(on: CanvasItem, at: Vector2, alpha: float) -> void:
+	if _heat <= 0.0:
+		return
+	var r := Rect2(at + Vector2(0, _dy()), item_size(sub != "")).grow(CharStoneRow.GLOW_PAD)
+	var k := _heat * alpha * CharStoneRow.GLOW * (GLOW_PRESSED if _sunk() else 1.0)
+	for id: StringName in [CharStoneRow.SOFT_ID, CharStoneRow.RIM_ID]:
+		var soft := id == CharStoneRow.SOFT_ID
+		var c := Pal.ALARM.lerp(Pal.BLOOD, CharStoneRow.SOFT_MIX if soft else 0.0)
+		_glow_slice(id).modulate_color = Color(c, k * (_pulse() if soft else lerpf(1.0, _pulse(), 0.4)))
+		on.draw_style_box(_glow_slice(id), r)
+
+
+## Poświata kamienia postaci (220×248) rozciągnięta 9-slice na szeroką tabliczkę.
+static func _glow_slice(id: StringName) -> StyleBoxTexture:
+	if not _glow_box.has(id):
+		var sb := StyleBoxTexture.new()
+		sb.texture = UiAssets.texture(id)
+		sb.set_texture_margin_all(GLOW_CORNER)
+		_glow_box[id] = sb
+	return _glow_box[id]

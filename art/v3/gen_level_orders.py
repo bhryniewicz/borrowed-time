@@ -5,8 +5,9 @@ Wyjście (assets/ui/level_select/), teczki i dokument z marginesem M = 12 px na 
   level_folder.png        364×412 – otwarta teczka: ciemny, zgaszony karton, zakładka po lewej,
   level_folder_doc.png    178×174 – dokument schowany w teczce; gra rysuje go pod spodem i wysuwa u góry po prawej,
   level_folder_sealed.png 364×412 – teczka zaplombowana: ciemny karton, sznur na krzyż przez środek,
-  level_order_sheet.png   540×812 – druk zlecenia: papier i bordowy pasek wspólny z drukami UNDEVIL INC.
-                          (gen_work_form.Form), kreska nad stopką i przerywane pole na pieczątkę; bez tekstów i cienia,
+  level_order_sheet{,_2,_3}.png 540×812 – druk zlecenia poziomu 1/2/3: papier i bordowy pasek wspólny z drukami
+                          UNDEVIL INC. (gen_work_form.Form), kreska nad stopką i przerywane pole na pieczątkę; góra
+                          i dół wyrwane, każdy druk inaczej; bez tekstów i cienia,
   level_photo_edge_{1,2,3}.png 506×420 – obszarpany brzeg zdjęcia (margines EDGE_M): na zewnątrz rozdarcia papier
                           druku z tego samego miejsca, na linii jasne włókna, w środku pusto. Kładziony na zdjęcie.
 Teksty, mini art, pieczątki i kłódkę rysuje gra.
@@ -128,14 +129,71 @@ FOOT = 206  # kreska stopki: y = 812 - FOOT + 6
 EDGE_M = 8
 
 
-def sheet():
+def ripped(n, seed, deep):
+    """Brzeg oderwanego papieru długości `n`: (głębokość druku, szerokość odsłoniętych włókien) w px. Odcinki prawie
+    proste przeplatają się z poszarpanymi, do tego kilka szerokich wyrw o nierównych bokach."""
+    rng = np.random.default_rng(seed)
+    t = np.arange(n, dtype=np.float64)
+
+    def wave(step, smooth=True):
+        k = rng.random(int(n / step) + 4)
+        u = t / step + rng.random()
+        i, f = u.astype(int), u % 1
+        f = f * f * (3 - 2 * f) if smooth else f
+        return k[i] * (1 - f) + k[i + 1] * f
+
+    rough = np.clip(wave(74) * 1.9 - 0.55, 0.06, 1.0)  # gdzie papier puścił równo, a gdzie się szarpał
+    prof = 2.6 * wave(170) + 1.6 * wave(48)
+    prof += rough * (3.4 * wave(19, False) + 2.0 * wave(7, False) + 1.3 * wave(2.6, False))
+    at = rng.uniform(0.04, 0.16)
+    while at < 0.97:  # wyrwy: jeden bok stromy, drugi łagodny, w środku strzępy
+        l, r = rng.uniform(7, 26), rng.uniform(26, 88)
+        if rng.random() < 0.5:
+            l, r = r, l
+        u = t - at * n
+        bite = np.where(u < 0, np.clip(1 + u / l, 0, 1), np.clip(1 - u / r, 0, 1)) ** rng.uniform(1.1, 1.9)
+        prof += rng.uniform(0.25, 1.0) ** 1.4 * (deep * bite * (0.8 + 0.4 * wave(11, False))
+                                                       + 2.6 * bite ** 0.5 * wave(4, False))
+        at += rng.uniform(0.10, 0.30)
+    core = 0.7 + 4.6 * np.clip(wave(33) * 1.5 - 0.35, 0, 1) * (0.45 + 0.8 * wave(4, False)) + 0.9 * wave(2, False)
+    return prof, core
+
+
+def torn_ends(img, level):
+    """Oderwana góra i dół druku; każdy poziom ma własny brzeg."""
+    h, w = img.height, img.width
+    arr = np.asarray(img).astype(np.float32) / 255.0
+    rgb, a = arr[..., :3], arr[..., 3]
+    yy = np.arange(h, dtype=np.float32)[:, None] + 0.5
+    ends = []
+    for k, dist in enumerate((yy - 1.0, h - 9.0 - yy)):
+        prof, core = ripped(w, 900 + level * 31 + k * 7, 7.5 if k == 0 else 11.0)
+        prof = np.minimum(prof, 15.5 if k == 0 else 26.0)  # nad bordowym paskiem zostaje papier
+        ends.append((dist - prof[None, :].astype(np.float32), core[None, :].astype(np.float32)))
+    face = np.minimum(*[d - c for d, c in ends])  # zadrukowana warstwa
+    ply = np.minimum(*[d for d, _ in ends])  # rdzeń papieru – wystaje spod druku
+    on = np.clip(face + 0.5, 0, 1)[..., None]
+    grain = (0.93 + 0.16 * (noise(w, h, 2, 960 + level) - 0.5))[..., None]
+    rim = np.array([1.0, 0.965, 0.93], np.float32) * grain * (1 - 0.20 * np.exp(-np.clip(ply, 0, None) / 1.1))[..., None]
+    lip = 1 - 0.30 * np.exp(-np.abs(face) / 1.3) - 0.10 * np.exp(-np.clip(face, 0, None) / 9.0)  # podwinięty druk
+    rgb = np.where(on > 0, rgb * lip[..., None], rgb) * on + rim * (1 - on)
+    fray = (noise(w, h, 1.6, 980 + level) - 0.5) * 1.1  # drobne postrzępienie
+    out = np.dstack([np.clip(rgb, 0, 1), a * np.clip(ply + fray + 0.5, 0, 1)])
+    return Image.fromarray((out * 255 + 0.5).astype(np.uint8), "RGBA")
+
+
+def sheet_name(level):
+    return "level_order_sheet.png" if level == 1 else f"level_order_sheet_{level}.png"
+
+
+def sheets():
     import gen_work_form as wf
 
     w, h = SHEET
     wf.XM = 22  # linia marginesu i pasek bliżej lewej krawędzi niż na drukach Alembiku
 
     class Order(wf.Form):
-        TOP = 2  # papier zaczyna się 18 px nad paskiem
+        TOP = BOT = -14  # bez perforacji – górę i dół wyrywa torn_ends
 
         def __init__(self):
             super().__init__(w, 171, False)
@@ -147,8 +205,9 @@ def sheet():
     a = np.asarray(ink.getchannel("A")) * np.clip(0.62 + 0.5 * noise(w, h, 2, 178), 0, 1)  # nierówny druk
     ink.putalpha(Image.fromarray(a.astype(np.uint8)))
     img.alpha_composite(ink)
-    img.save(OUT / "level_order_sheet.png", optimize=True)
-    print("level_order_sheet.png")
+    for level in (1, 2, 3):
+        torn_ends(img, level).save(OUT / sheet_name(level), optimize=True)
+        print(sheet_name(level))
     return img
 
 
@@ -193,6 +252,6 @@ if __name__ == "__main__":
     folder(False)
     folder(True)
     doc()
-    order = sheet()
+    order = sheets()
     for level in (1, 2, 3):
         photo_edge(order, level)

@@ -16,14 +16,14 @@ const BRANCH_ORDER: Array[String] = ["hourglass", "machines", "draftsman", "vict
 const GROUP := {"capstone": "pact"}  # gałąź bez własnej zakładki → zakładka
 const MARGIN := 32.0
 # siatka ekranu (px): góra zdjęcia = góra kartki, dół WRÓĆ = dół kartki, zdjęcie i kwit = kolumna 32…432
-const PAPER := Rect2(487, 216, 1292, 814)  # widoczna kartka
-const PAGE_AT := Vector2(484, 204)  # PAPER bez marginesu grafiki kartki (3, 12)
-const FOLDER := Rect2(445, 174, 1377, 898)  # z marginesem 24 px na cień; okładka 469…1798 × 198…1048
+const PAPER := Rect2(487, 192, 1292, 838)  # widoczna kartka
+const PAGE_AT := Vector2(484, 180)  # PAPER bez marginesu grafiki kartki (3, 12)
+const FOLDER := Rect2(445, 150, 1377, 922)  # z marginesem 24 px na cień; okładka 469…1798 × 174…1048
 const PHOTO := Vector2(400, 493)
 const COL_GAP := 24.0
 const TAB := Vector2(112, 84)
 const TAB_X := 1776.0
-const TABS := Vector2(8, 760)  # zakładki: odstęp od góry kartki, wysokość pasa (kończą się nad zagiętym rogiem)
+const TABS := Vector2(8, 760)  # zakładki: odstęp od góry kartki, wysokość pasa
 const TAB_PITCH := 95.0
 const TIP_W := 460.0
 const RESET_TIP_W := 400.0
@@ -298,13 +298,13 @@ func _sync(animate: bool) -> void:
 	_account.reset.disabled = not _can_buy("__reset")
 	for k in tab_keys():
 		var ids := ids_of(k)
-		var plan := StaffFileBits.plan(ids, _nodes)
+		var veiled := StaffFileBits.veiled(ids, _nodes)
 		var shown: Array[String] = []
 		for id in ids:
 			(_rows[id] as StaffFileRow).apply(_nodes[id], _need(id), _short(id), _why(id), _option(id), animate, k == tab)
-			if _state(id) != &"locked" or (plan["veiled"] as Array).has(id):
+			if _state(id) != &"locked" or veiled.has(id):
 				shown.append(id)
-		for id in (_page.pages[k] as StaffFilePage).arrange(shown, bool(plan["more"])):
+		for id in (_page.pages[k] as StaffFilePage).arrange(shown):
 			if animate and k == tab and not Settings.reduce_motion:
 				(_rows[id] as StaffFileRow).fade_in()
 	_mark_view()
@@ -461,7 +461,7 @@ func _close() -> void:
 func _build_hud() -> void:
 	ScreenBanner.attach(self, "UI_FILE_TITLE")
 	_account = StaffFileAccount.new()
-	_account.position = Vector2(MARGIN - 3.0, PAPER.position.y + PHOTO.y + COL_GAP - 12.0)  # margines grafiki kwitu
+	_account.position = Vector2(MARGIN - 3.0, PAPER.position.y + PHOTO.y + COL_GAP - 3.0)  # margines grafiki kwitu
 	_account.reset.pressed.connect(_open_modal)
 	_account.reset.mouse_entered.connect(_on_reset_point.bind(true))
 	_account.reset.mouse_exited.connect(_on_reset_point.bind(false))
@@ -472,7 +472,7 @@ func _build_hud() -> void:
 	var back := ArrowButton.back()
 	back.focus_mode = Control.FOCUS_NONE
 	back.pressed.connect(_close)
-	back.position = Vector2(MARGIN, PAPER.end.y - back.face())
+	back.position = Vector2(MARGIN, PAPER.end.y - back.diameter())
 	_stage.add_child(back)
 
 

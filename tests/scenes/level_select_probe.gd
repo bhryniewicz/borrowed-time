@@ -4,7 +4,7 @@
 #   res://tests/scenes/level_select_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 8 -- \
 #   [--step=1|2] [--circle=N] [--all-done=N] [--done=1,2] [--new=1] [--hover-style=1|2] \
 #   [--resume=1] [--hover-case=N] [--hover=N] [--open=N] \
-#   [--tour=mouse|keys] [--hold=<s>] [--locale=pl] [--motion=reduced]
+#   [--tour=mouse|keys|cases] [--hold=<s>] [--locale=pl] [--motion=reduced]
 #   --step, --circle – krok startowy i Krąg kroku 2; --new=1 – odblokowany druk jeszcze niewidziany (wypełnia się)
 #   --hover-style – wariant wskazania druku (LevelOrderForm.STYLES)
 #   --open   – po --hold s kursor najeżdża na teczkę N i klika (potem zostaje w druku)
@@ -12,7 +12,8 @@
 #   --done   – zamknięte poziomy ostatniego otwartego Kręgu
 #   --hover-case / --hover – kursor nad teczką / drukiem N
 #   --tour   – mouse: teczka II i druk 3 (odmowy), teczka I, druki 1 i 2 (klik = start), Esc; keys: ta sama droga
-#              strzałkami, Enter i Esc; co --hold s, na końcu wyjście
+#              strzałkami, Enter i Esc; co --hold s, na końcu wyjście; cases: kursor jedzie po teczkach 1, 2, 3 i 7
+#              (na 7 klik – odmowa)
 extends Node
 
 const SCREEN := preload("res://scenes/screens/level_select/level_select.tscn")
@@ -94,6 +95,8 @@ func _run() -> void:
 	await _wait(_hold)
 	if _tour == "keys":
 		await _tour_keys()
+	elif _tour == "cases":
+		await _tour_cases()
 	else:
 		await _tour_mouse()
 	print("probe level_select: tour done, circle=%d level=%d" % [_screen.circle, _screen.level])
@@ -110,6 +113,16 @@ func _tour_mouse() -> void:
 		await _wait(_hold)
 	_key(KEY_ESCAPE)
 	await _wait(_hold)
+
+
+func _tour_cases() -> void:
+	for n: int in [1, 2, 3, 7]:
+		await _glide(_center(_screen.case_card(n)), 0.45)
+		await _wait(_hold)
+	_click(_center(_screen.case_card(7)))
+	await _wait(0.6)
+	await _glide(Vector2(120, 1000), 0.5)
+	await _wait(0.4)
 
 
 func _tour_keys() -> void:

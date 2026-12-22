@@ -1,4 +1,4 @@
-# Klocki schematów i Warsztatu (M5; dawniej Stół kreślarski i oferta schematu – wyrzucone 21.12.2026, schematy
+# Klocki schematów i MASZYN (M5; dawniej Stół kreślarski i oferta schematu – wyrzucone 21.12.2026, schematy
 # wypadają tylko z bonusu automatu): płaskie panele z krawędzią `ink` (CSS `.sx-*`), plakietki kosztu, podpis stanu
 # schematu Maszyny, ilustracje v3. Dane tylko z `snapshot.run.schematics.nodes[]` – nic nie liczy.
 # v3 (G6): ilustracje tuszem – wpis manifestu `scale` 1 + `display_scale` + `filter: linear`; rozmiar na ekranie
@@ -99,10 +99,10 @@ static func res_box(icon_id: StringName, text: String, icon_scale := 2) -> Panel
 	return p
 
 
-## Koszt plakietkami (Warsztat, MASZYNY): piasek `m:ss`, Krew, Dusze, Złom, kryształ (`crystal_any`); brak
+## Koszt plakietkami (MASZYNY): piasek `m:ss`, Krew, Dusze, Złom, kryształ (`crystal_any`); brak
 ## środków danej waluty (`why` = `no_sand` / `no_blood` / `no_souls` / `no_scrap` / `no_crystal`) – ramka i liczba
 ## `alarm` (F9). `big` – ikona w kadrze 24×28 + Silkscreen 24, ramka `ink` (karta-pergamin MASZYN); inaczej
-## ikona ×1 + Silkscreen 16, ramka `panel` (Warsztat). Wspólne od 18.12.2026 (przegląd zakładek).
+## ikona ×1 + Silkscreen 16, ramka `panel`. Wspólne od 18.12.2026 (przegląd zakładek).
 const COST_CHIPS := [["blood", &"icon_blood", "no_blood"], ["souls", &"icon_soul", "no_souls"],
 	["scrap", &"icon_scrap", "no_scrap"], ["crystal_any", &"icon_crystal_quartz", "no_crystal"]]
 
@@ -135,7 +135,7 @@ static func text_chip(text: String, edge: Color = Pal.INK, color: Variant = Pal.
 	return c
 
 
-## Budowa Maszyny z akcji `build_machine` z available_actions (Warsztat, MASZYNY): tylko `GameAPI.decide`.
+## Budowa Maszyny z akcji `build_machine` z available_actions (MASZYNY): tylko `GameAPI.decide`.
 ## Zwraca, czy się udało.
 static func build_machine(a: Dictionary) -> bool:
 	if a.is_empty():

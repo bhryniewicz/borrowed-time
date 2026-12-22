@@ -6,9 +6,11 @@
 #            i teczki Kręgów – 21.12.2026, okno wyboru Kręgu usunięte),
 #   STAFF FILE (`open_scar_tree`; runda 2 – decyzja autora 14.11, menu ma 5 tabliczek), SETTINGS
 #   (`show_screen settings`), QUIT (`quit`).
-# Wygląd (21.12.2026, decyzja autora): tło, przyciski i układ jak dotąd – MenuBackdrop (pętla cmentarza) i żelazne
-# tabliczki PlaqueButton; tytuł = ZNAK FIRMOWY „UNDEVIL INC.” (MenuTitle), czerwony tusz bez tła, NABITY na ekran.
-# Odłożone, nieużywane: siedziba firmy (MenuBackdropHq) i kamienne przyciski (MenuStoneButton).
+# Wygląd: tło MenuBackdrop (biuro firmy), tytuł = ZNAK FIRMOWY „UNDEVIL INC.” (MenuTitle), czerwony tusz bez tła,
+# NABITY na ekran. Przyciski (22.12.2026) – cztery warianty do wyboru autora (`btn_style`): 1 kamienna tabliczka jak
+# kamienie klas (domyślny), 2 ta sama z gotykiem (MenuStoneButton), 3 sam napis (MenuTextButton), 4 kwitek UNDEVIL
+# (MenuSlipButton). Żelazne tabliczki PlaqueButton zostają w oknie ABANDON i na innych ekranach.
+# Odłożone, nieużywane: siedziba firmy (MenuBackdropHq).
 # Start gry: znak spada i uderza (wstrząs kadru), potem kolejno wsuwają się przyciski – razem INTRO_S ≤ 1,5 s; klik,
 # klawisz lub pad pomija (to wejście nie naciska przycisku). Tylko raz na uruchomienie gry: powrót do menu
 # z życia / Drzewa / Ustawień – wszystko od razu na miejscu. „Ogranicz ruch” – jak powrót.
@@ -18,11 +20,8 @@ extends Control
 
 ## Znak: środek (px ekranu 1920×1080) – nad kolumną tabliczek.
 const TITLE_AT := Vector2(960, 236)
-## Kolumna tabliczek (środek ekranu, wzór _incoming/screeny/menu-z-zapisem.png): tabliczka 560×75 (+ cień 6 w
-## kontrolce), CONTINUE duża 580×124, odstęp 14 px między tabliczkami (cień wchodzi w odstęp), kolumna wyśrodkowana
-## w pionie na BTN_MID.
-const BTN_W := 560
-const BTN_H := 75
+## Kolumna przycisków: środek ekranu, wyśrodkowana w pionie na BTN_MID; rozmiar daje przycisk (`item_size`).
+const BTN_COL_W := 640
 const BTN_GAP := 14
 const BTN_TOP := 404
 const BTN_MID := 665
@@ -33,6 +32,8 @@ const BTN_IN := 0.22
 const BTN_DROP := 26.0
 const INTRO_S := 1.4
 
+## Wariant przycisków: 1 kamień, 2 kamień + gotyk, 3 sam napis, 4 kwitek.
+static var btn_style := 3  # wybór autora 22.12.2026: sam napis + bordowa linia pod najechaną pozycją
 static var skip_intro := false  # logo nabite już w tym uruchomieniu gry
 
 var _backdrop: MenuBackdrop
@@ -40,6 +41,7 @@ var _logo: MenuTitle
 var _intro := false
 var _title: Control
 var _buttons: VBoxContainer
+var _glow: Control  # poświaty pod całą kolumną
 var _confirm: Control = null
 
 
@@ -51,12 +53,18 @@ func _ready() -> void:
 	add_child(bd)
 	_backdrop = bd
 	_build_title()
-	_buttons = UiBits.vbox(BTN_GAP - PlaqueButton.SHADOW)
+	_glow = Control.new()
+	_glow.name = "Glow"
+	_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_glow.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_glow.draw.connect(_draw_glow)
+	add_child(_glow)
+	_buttons = UiBits.vbox(BTN_GAP)
 	_buttons.name = "Buttons"
 	_buttons.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_buttons.alignment = BoxContainer.ALIGNMENT_CENTER
-	_buttons.position = Vector2(960 - BTN_W / 2.0 - 40, BTN_TOP)
-	_buttons.size = Vector2(BTN_W + 80, (BTN_MID - BTN_TOP) * 2)
+	_buttons.position = Vector2(960 - BTN_COL_W / 2.0, BTN_TOP)
+	_buttons.size = Vector2(BTN_COL_W, (BTN_MID - BTN_TOP) * 2)
 	add_child(_buttons)
 	_rebuild()
 	for s: Signal in [EventBus.run_cleared, EventBus.tutorial_reset, EventBus.run_saved]:
@@ -97,6 +105,7 @@ func _build_title() -> void:
 
 ## Start gry: wstrząs kadru z MenuTitle i kolejne wejścia przycisków (przezroczystość + zjazd BTN_DROP).
 func _process(_delta: float) -> void:
+	_glow.queue_redraw()
 	if not _intro:
 		return
 	var t := _logo.time()
@@ -135,6 +144,7 @@ func _end_intro() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	_track_device(event)
 	if not _intro or not event.is_pressed() or event.is_echo():
 		return
 	if event is InputEventMouseButton or event is InputEventKey or event is InputEventJoypadButton:
@@ -142,7 +152,45 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-# --- tabliczki -----------------------------------------------------------------------------------------------------
+## Mysz pokazuje pozycję pod kursorem, klawiatura / pad – fokus. Pierwsza strzałka tylko go odsłania.
+func _track_device(event: InputEvent) -> void:
+	if event is InputEventMouseMotion or event is InputEventMouseButton:
+		MenuItemButton.by_keys = false
+	elif (event is InputEventKey or event is InputEventJoypadButton or event is InputEventJoypadMotion) \
+			and not MenuItemButton.by_keys and not _intro and _confirm == null:
+		for a: StringName in [&"ui_up", &"ui_down", &"ui_focus_next", &"ui_focus_prev"]:
+			if event.is_action_pressed(a):
+				MenuItemButton.by_keys = true
+				get_viewport().set_input_as_handled()
+				return
+
+
+# --- przyciski -----------------------------------------------------------------------------------------------------
+
+func _button(caption: String, is_primary := false, sub_line := "") -> MenuItemButton:
+	var b: MenuItemButton
+	match btn_style:
+		3:
+			b = MenuTextButton.new()
+		4:
+			b = MenuSlipButton.new()
+		_:
+			var st := MenuStoneButton.new()
+			st.gothic = btn_style == 2
+			b = st
+	b.index = _buttons.get_children().filter(func(c: Node) -> bool: return not c.is_queued_for_deletion()).size()
+	b.text = caption
+	b.sub = sub_line
+	b.primary = is_primary
+	return b
+
+
+func _draw_glow() -> void:
+	for c: Node in _buttons.get_children():
+		var b := c as MenuItemButton
+		if b != null and b.visible and not b.is_queued_for_deletion():
+			b.paint_glow(_glow, _buttons.position + b.position, b.modulate.a)
+
 
 func _rebuild() -> void:
 	if not is_inside_tree():
@@ -151,15 +199,14 @@ func _rebuild() -> void:
 	var cont_a := MenuBits.find(&"continue_run")
 	var has_run := not cont_a.is_empty() and bool(cont_a.get("enabled", false))
 	if has_run:
-		var cont := PlaqueButton.make(tr("UI_MENU_CONTINUE"), Vector2(BTN_W, BTN_H), true,
-			save_line(cont_a.get("preview", {})))
+		var cont := _button(tr("UI_MENU_CONTINUE"), true, save_line(cont_a.get("preview", {})))
 		cont.name = "Continue"
 		cont.pressed.connect(func() -> void:
 			var a := MenuBits.find(&"continue_run")
 			if not a.is_empty() and bool(a.get("enabled", false)):
 				GameAPI.decide({"id": "continue_run", "params": a.get("params", {})}))
 		_buttons.add_child(cont)
-	var begin := PlaqueButton.make(tr("UI_MENU_NEW_LIFE"), Vector2(BTN_W, BTN_H), not has_run)
+	var begin := _button(tr("UI_MENU_NEW_LIFE"), not has_run)
 	begin.name = "NewLife"
 	var nl := MenuBits.find(&"next_life")
 	begin.disabled = nl.is_empty() or not bool(nl.get("enabled", false))
@@ -169,7 +216,7 @@ func _rebuild() -> void:
 	# runda 2 (decyzja autora 14.11, zmienia Z16/D211): wraca wejście na Drzewo Blizn – `open_scar_tree`; przy
 	# zapisanym życiu Drzewo działa w podglądzie (`LIFE IN PROGRESS` w tooltipie), `< MENU` wraca tutaj.
 	var tree_a := MenuBits.find(&"open_scar_tree")
-	var tree_b := PlaqueButton.make(tr("UI_MENU_SCAR_TREE"), Vector2(BTN_W, BTN_H), false)
+	var tree_b := _button(tr("UI_MENU_SCAR_TREE"))
 	tree_b.name = "ScarTree"
 	tree_b.visible = not tree_a.is_empty()
 	tree_b.disabled = tree_a.is_empty() or not bool(tree_a.get("enabled", false))
@@ -179,11 +226,11 @@ func _rebuild() -> void:
 		if not a.is_empty() and bool(a.get("enabled", false)):
 			GameAPI.decide({"id": "open_scar_tree", "params": a.get("params", {})}))
 	_buttons.add_child(tree_b)
-	var st := PlaqueButton.make(tr("UI_MENU_SETTINGS"), Vector2(BTN_W, BTN_H), false)
+	var st := _button(tr("UI_MENU_SETTINGS"))
 	st.name = "Settings"
 	st.pressed.connect(func() -> void: get_tree().call_group(&"main", &"show_screen", &"settings"))
 	_buttons.add_child(st)
-	var q := PlaqueButton.make(tr("UI_MENU_QUIT"), Vector2(BTN_W, BTN_H), false)
+	var q := _button(tr("UI_MENU_QUIT"))
 	q.name = "Quit"
 	q.pressed.connect(func() -> void:
 		var a := MenuBits.find(&"quit")

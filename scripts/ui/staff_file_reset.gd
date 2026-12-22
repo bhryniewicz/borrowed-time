@@ -6,7 +6,7 @@ extends Control
 signal confirmed
 signal cancelled
 
-const SHEET := Vector2(620, 430)
+const SHEET := Vector2(620, 448)
 const BTN := Vector2(254, 64)
 
 
@@ -22,26 +22,26 @@ func _init(preview: Dictionary) -> void:
 	add_child(form)
 	form.add_child(StaffFileBits.paper(&"staff_file_reset", SHEET))
 	StaffFileBits.band(form, SHEET.x, tr("UI_FILE_NO_RESET"))
-	StaffFileBits.put(form, StaffFileBits.silk(tr("UI_RESET_TITLE"), 24, Pal.VOID), Rect2(60, 56, 530, 32))
-	var body := StaffFileBits.body(tr("UI_RESET_BODY"), Pal.VOID, 530)
-	body.position = Vector2(60, 112)
+	StaffFileBits.put(form, StaffFileBits.typed(tr("UI_RESET_TITLE"), 30, Pal.INK, true), Rect2(60, 58, 530, 54))
+	var body := StaffFileBits.body(tr("UI_RESET_BODY"), Pal.INK, 530)
+	body.position = Vector2(60, 128)
 	form.add_child(body)
-	StaffFileBits.put(form, StaffFileBits.silk(tr("UI_REFUND_FMT").format({"n": int(preview.get("count", 0))}), 16,
-		Pal.SCAB), Rect2(60, 212, 530, 24))
+	StaffFileBits.put(form, StaffFileBits.typed(tr("UI_REFUND_FMT").format({"n": int(preview.get("count", 0))}), 20,
+		Pal.SCAB), Rect2(60, 230, 530, 24))
 	var ic := UiAssets.boxed(&"icon_shares", Vector2(66, 66))
-	ic.position = Vector2(60, 242)
+	ic.position = Vector2(60, 260)
 	form.add_child(ic)
-	var num := StaffFileBits.put(form, StaffFileBits.number(Pal.VOID), Rect2(140, 236, 450, 76))
+	var num := StaffFileBits.put(form, StaffFileBits.number(Pal.VOID), Rect2(140, 259, 450, 76))
 	num.name = "Refund"
 	num.text = "+%d" % int(preview.get("refund", 0))
 	var keep := StaffFileButton.create(tr("UI_KEEP"), BTN)
 	keep.name = "Keep"
-	keep.position = Vector2(60, 340)
+	keep.position = Vector2(60, 358)
 	keep.pressed.connect(func() -> void: cancelled.emit())
 	form.add_child(keep)
 	var go := StaffFileButton.create(tr("UI_FILE_RESET"), BTN)
 	go.name = "Go"
-	go.position = Vector2(60 + 530 - BTN.x, 340)
+	go.position = Vector2(60 + 530 - BTN.x, 358)
 	go.pressed.connect(func() -> void: confirmed.emit())
 	form.add_child(go)
 	for b: Button in [keep, go]:  # podświetlony zawsze jeden: mysz przenosi fokus

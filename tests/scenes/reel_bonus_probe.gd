@@ -229,6 +229,11 @@ func _skip_to(done: int) -> void:
 	while _spin_count() < done and guard < 500:
 		guard += 1
 		var ok := false
+		for a in GameAPI.available_actions():  # czekający Ocalony blokuje wajchę – pierwszy możliwy los, bez pokazu
+			if a["id"] == &"reels_survivor_pick" and bool(a.get("enabled", false)):
+				GameAPI.decide({"id": a["id"], "params": a.get("params", {})})
+				ok = true
+				break
 		for a in GameAPI.available_actions():
 			if a["id"] == &"pull_lever" and bool(a.get("enabled", false)):
 				var r: Dictionary = GameAPI.decide({"id": "pull_lever", "params": a.get("params", {})})

@@ -6,6 +6,11 @@ extends RefCounted
 
 ## Najwyżej tyle utajnionych wpisów naraz w jednym dziale.
 const MAX_VEILED := 2
+const BODY_PX := 26
+const BODY_LEAD := 2
+const BODY_WEIGHT := 0.32  # opisy odbite mocniej niż w DocFont – czytelne z daleka
+
+static var _body_font: FontVariation
 
 
 static func silk(text: String, px: int, col: Color) -> Label:
@@ -15,10 +20,30 @@ static func silk(text: String, px: int, col: Color) -> Label:
 	return l
 
 
-## Duża liczba jak na raporcie podsumowania (Silkscreen 64, tusz).
+## Pismo maszynowe druków firmy (DocFont); `bold` – nazwy i liczby.
+static func typed(text: String, px: int, col: Color, bold := false) -> Label:
+	var l := UiBits.label(text, &"LabelBody", col)
+	typeset(l, px, bold)
+	return l
+
+
+## Krój i rozmiar etykiety: `bold` – tytuły i liczby, inaczej opis.
+static func typeset(l: Label, px: int, bold := false) -> void:
+	DocFont.apply(l, px, bold)
+	if not bold:
+		l.add_theme_font_override(&"font", body_font())
+
+
+static func body_font() -> Font:
+	if _body_font == null:
+		_body_font = DocFont.REGULAR.duplicate() as FontVariation
+		_body_font.variation_embolden = BODY_WEIGHT
+	return _body_font
+
+
+## Duża liczba jak na raporcie podsumowania.
 static func number(col: Color) -> Label:
-	var l := UiBits.label("", &"LabelTimer", col)
-	CharBits.text_shadow(l, Color(Pal.INK, 0.0), 0)
+	var l := typed("", 58, col, true)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	return l
 
@@ -57,7 +82,8 @@ static func band(parent: Control, w: float, form_no: String) -> void:
 
 
 static func body(text: String, col: Color, w: float) -> Label:
-	var l := UiBits.label(text, &"LabelBody", col)
+	var l := typed(text, BODY_PX, col)
+	l.add_theme_constant_override(&"line_spacing", BODY_LEAD)
 	wrap_to(l, w)
 	return l
 
@@ -67,10 +93,10 @@ static func tip(title_text: String, text: String, foot: String, w: float) -> Pan
 	var p := CharBits.box(Pal.VOID, Pal.INK, 3, 16)
 	p.z_index = 25
 	var col := UiBits.vbox(8)
-	col.add_child(silk(title_text, 24, Pal.BONE))
+	col.add_child(typed(title_text.to_upper(), 27, Pal.BONE, true))
 	col.add_child(body(text, Pal.BONE_SHADE, w - 38.0))
 	if foot != "":
-		col.add_child(silk(foot, 16, Pal.FLESH))
+		col.add_child(typed(foot, 21, Pal.FLESH))
 	p.add_child(col)
 	return p
 
@@ -106,19 +132,17 @@ static func locked(n: Dictionary) -> bool:
 
 
 ## Co z działu widać (tajemnica): odsłonięte wpisy + najbliższe utajnione. Utajniony jest tylko wpis, którego
-## poprzednik w dziale już widać – najwyżej MAX_VEILED naraz; `more` – coś jest utajnione.
-static func plan(ids: Array[String], nodes: Dictionary) -> Dictionary:
+## poprzednik w dziale już widać – najwyżej MAX_VEILED naraz. Zwraca utajnione do pokazania.
+static func veiled(ids: Array[String], nodes: Dictionary) -> Array[String]:
 	var next: Array[String] = []
-	var more := false
 	for id in ids:
 		if not locked(nodes[id]):
 			continue
-		more = true
 		if not _missing(nodes[id]).any(func(r: String) -> bool: return ids.has(r) and locked(nodes[r])):
 			next.append(id)
 	next.sort_custom(func(x: String, y: String) -> bool:
 		return [_missing(nodes[x]).size(), ids.find(x)] < [_missing(nodes[y]).size(), ids.find(y)])
-	return {"veiled": next.slice(0, MAX_VEILED), "more": more}
+	return next.slice(0, MAX_VEILED)
 
 
 static func _missing(n: Dictionary) -> Array[String]:

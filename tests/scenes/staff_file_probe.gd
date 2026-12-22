@@ -3,14 +3,16 @@
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/staff_file_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 10 -- \
 #   [--tab=<gałąź>] [--hover=<perk>] [--tip=<gałąź>] [--modal=1] [--scars=N] [--full=1] [--empty=1] \
-#   [--locale=pl] [--motion=reduced] [--veil=1|2] \
+#   [--locale=pl] [--motion=reduced] \
 #   [--steps=tab:machines,buy:quartz_seed,tip:pact,modal,reset,back]
-#   --veil – wygląd utajnionego wiersza (StaffFileVeil.style);
 #   --point – najechanie na węzeł (Reset, Back); --tip – dymek języczka;
 #   --modal – okno resetu; --full – wszystko kupione; --empty – nic; --steps – kolejne czynności (film): `tab:` klik
 #   w języczek, `buy:` klik w wiersz, `hover:`, `point:` najechanie na węzeł, `reset` – RESET i
 #   potwierdzenie, `wait:s`, `back` – WRÓĆ; po
 #   ostatnim kroku film kończy się sam.
+#   --tour=1 – film: po kolei wszystkie zakładki; --reveal=1 – film: zakup Ziarna Kwarcu odtajnia następny wpis
+#   (rama znika, wpis pisze się na maszynie), potem zakładka z wpisem odtajnionym w międzyczasie;
+#   --stone=hover|pressed – stan kamienia resetu.
 extends Node
 
 const SCREEN := preload("res://scenes/screens/scar_tree/scar_tree.tscn")
@@ -29,7 +31,6 @@ func _ready() -> void:
 	Settings.persist = false
 	Settings.reduce_motion = str(_opt.get("motion", "")) == "reduced"
 	Save.enabled = false
-	StaffFileVeil.style = int(_opt.get("veil", StaffFileVeil.style))
 	Meta.tutorial_flags = {"FIRST_SCAR_TREE": true, "FIRST_PERK": true}
 	Meta.perks_owned.clear()
 	Meta.perks_paid = {}
@@ -60,6 +61,14 @@ func _run() -> void:
 		_move(_at(_screen.find_child(str(_opt["point"]), true, false)))
 	if _opt.has("modal"):
 		_screen._open_modal()
+	if _opt.has("stone"):
+		_screen._account.reset.preview_state = StringName(_opt["stone"])
+		_screen._account.reset.queue_redraw()
+	if _opt.has("tour"):
+		var keys: Array[String] = _screen.tab_keys()
+		_opt["steps"] = ",".join(keys.map(func(k: String) -> String: return "tab:%s,wait:0.5" % k))
+	if _opt.has("reveal"):
+		_opt["steps"] = "buy:quartz_seed,wait:3.0,tab:junction,wait:3.0"
 	if not _opt.has("steps"):
 		return
 	for st: String in str(_opt["steps"]).split(",", false):

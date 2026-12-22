@@ -14,6 +14,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--probe="):
 			_probe = a.get_slice("=", 1)
+		elif a.begins_with("--locale="):
+			TranslationServer.set_locale(a.get_slice("=", 1))
 		elif a.begins_with("--out="):
 			_out = a.get_slice("=", 1)
 		elif a.begins_with("--wait="):

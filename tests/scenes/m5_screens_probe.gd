@@ -1,15 +1,15 @@
-# Zrzuty kontrolne M5 (Grafik): Budowa tier II/III, Seria na posadzce, dymek Słoja, Lombard/żetony bez surowych
+# Zrzuty kontrolne M5 (Grafik): Seria na posadzce, dymek Słoja, Lombard/żetony bez surowych
 # `{…}` – w prawdziwej grze (main.tscn). 21.12.2026: Stół kreślarski, oferta schematu i Lada usunięte z gry. Stan przez
 # GameAPI (start_life, decide, debug); postęp celów, waluty i Złom wpisane tylko w tej scenie (fixture jak Run.earn).
 # Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/m5_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
-#   --quit-after 8 -- --state=build|build_t3|series|jar|
+#   --quit-after 8 -- --state=series|jar|
 #   pawnshop|chips|tab [--locale=pl] [--character=<id>]
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
 
-var _state := "build"
+var _state := "series"
 var _character := ""  # M11 (Q-211): --character=<id> – Maszyna startowa postaci (STARTING)
 
 
@@ -35,7 +35,7 @@ func _setup() -> void:
 	Run.earn(&"blood", 260, &"probe")
 	Run.earn(&"souls", 120, &"probe")
 	Run.scrap = 9
-	if _state in ["build", "build_t3", "series", "jar", "chips", "tab"]:
+	if _state in ["series", "jar", "chips", "tab"]:
 		Run.earn(&"blood", 600, &"probe")
 		Run.earn(&"souls", 600, &"probe")
 		Run.scrap = 40
@@ -44,14 +44,6 @@ func _setup() -> void:
 	_decide(&"debug_add_crystals")
 	await _frames(2)
 	match _state:
-		"build", "build_t3":
-			_decide(&"debug_buy_schematics")
-			_decide(&"open_build")
-			await _frames(2)
-			var b := _find(get_tree().root, "BuildScreen")
-			if b != null:
-				b.set(&"focus", &"great_wheel" if _state == "build_t3" else &"acid_vat")  # v3: wybór karty = `focus`
-				b.call(&"refresh")
 		"series", "jar":
 			_decide(&"debug_buy_schematics")
 			_decide(&"dismantle", {"machine": _first_machine()})

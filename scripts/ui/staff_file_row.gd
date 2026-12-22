@@ -5,10 +5,11 @@
 #   kupiony   – odcisk pieczątki, zapłacona cena,
 #   dostępny  – drukowana ramka ze słowem działu (`HIRE`, `PROCURE`, `APPROVE`…),
 #   za drogi  – cena `alarm`, przerywane pole `n SHORT`,
-#   utajniony – zamiast nazwy i opisu urwany druk i BRAK UPRAWNIEŃ (StaffFileVeil); widać cenę i warunek `FIRST: …`.
+#   utajniony – zamiast wpisu rama BRAK UPRAWNIEŃ (StaffFileVeil); widać cenę i warunek `FIRST: …`.
 # Klik (wciśnięcie LPM) = sygnał `picked`; kupuje ekran. Zmiana stanu na kupiony → uderzenie pieczątki, na
 # niekupiony (reset) → odcisk znika; odsłonięcie wpisu z kartki, której nie widać, czeka na jej otwarcie
-# (`play_fresh`). „Ogranicz ruch” – od razu stan końcowy.
+# (`play_fresh`): rama znika, a nazwa i opis wpisują się znak po znaku jak na maszynie (SummaryTypewriter).
+# „Ogranicz ruch” – od razu stan końcowy.
 class_name StaffFileRow
 extends Control
 
@@ -19,8 +20,18 @@ signal stamped
 const ICON := 64.0
 const ICON_X := 8.0
 const TEXT_X := 96.0
-const H := 113.0  # linijka kartki (116 px) bez kreski
-const TITLE_Y := 20.0
+const H := 115.0  # linijka kartki (118 px) bez kreski
+const TITLE_Y := 17.0
+# pismo maszynowe (px)
+const NAME_PX := 31
+const NOTE_PX := 21
+const PRICE_PX := 43
+const ACT_PX := 28
+const CELL_PX := 23
+const CELL_MIN_PX := 16
+const DESC_MIN_PX := 21
+const TIGHT := 8.0  # luz pod najdłuższym wpisem
+const SIT := 3.0  # litery kroju siedzą wysoko – napisy na osi wiersza o tyle niżej
 const NOTE_Y := 77.0  # uwaga pod utajnionym opisem
 const GAP := 24.0  # odstęp kolumn
 const PAD_R := 8.0
@@ -33,9 +44,10 @@ const SLAM_S := 0.14  # ROBOCZE
 const SLAM_SCALE := 2.4
 const LIFT_S := 0.22
 const REVEAL_WAIT_S := 0.45  # po uderzeniu pieczątki poprzednika
-const REVEAL_S := 0.6
+const REVEAL_S := 0.4  # rama znika
+const TYPE_S := 0.9  # nazwa i opis wpisują się na maszynie
 const FADE_S := 0.25
-const PRICE_INK := {&"poor": Pal.ALARM, &"carved": Pal.FLESH_DARK}
+const PRICE_INK := {&"poor": Pal.ALARM, &"carved": Color(Pal.VOID, 0.62)}
 
 var id := ""
 var state: StringName = &""
@@ -54,6 +66,7 @@ var _fresh := false  # odsłonięty, gdy kartki nie było widać
 var _cell: Label
 var _stamp: TextureRect
 var _tw: Tween
+var _type_tw: Tween
 
 
 func _init(perk: String, width: float, icon_id: StringName, action: String) -> void:
@@ -68,28 +81,28 @@ func _init(perk: String, width: float, icon_id: StringName, action: String) -> v
 	_icon = UiAssets.boxed(icon_id, Vector2(ICON, ICON))
 	add_child(_icon)
 	_text_w = price_rect(width).position.x - GAP - TEXT_X
-	_name = StaffFileBits.silk("", 24, Pal.VOID)
-	_desc = StaffFileBits.body("", Pal.VOID, _text_w)
-	_desc.add_theme_constant_override(&"line_spacing", -3)  # trzy wiersze opisu + uwaga mieszczą się w linijce
-	_note = StaffFileBits.silk("", 16, Pal.SCAB)
+	_name = StaffFileBits.typed("", NAME_PX, Pal.INK, true)
+	_desc = StaffFileBits.body("", Pal.INK, _text_w)
+	_desc.add_theme_constant_override(&"line_spacing", -1)  # trzy wiersze opisu + uwaga mieszczą się w linijce
+	_note = StaffFileBits.typed("", NOTE_PX, Pal.SCAB)
 	StaffFileBits.wrap_to(_note, _text_w)
 	for l: Label in [_name, _desc, _note]:
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		if l != _note:
 			add_child(l)
-	_veil = StaffFileVeil.new(perk, TEXT_X, _text_w)
+	_veil = StaffFileVeil.new(TEXT_X, _text_w)
 	_veil.size = size
-	_veil.draw.connect(_show_under)
-	_veil.visibility_changed.connect(_show_under)
 	add_child(_veil)
 	add_child(_note)
-	_price = StaffFileBits.silk("", 32, Pal.VOID)
+	_price = StaffFileBits.typed("", PRICE_PX, Pal.INK, true)
+	_price.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_price.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	add_child(_price)
 	_coin = UiAssets.boxed(&"icon_shares", Vector2(COIN, COIN))
 	add_child(_coin)
-	_cell = StaffFileBits.silk("", 16, Pal.VOID)
+	_cell = StaffFileBits.typed("", CELL_PX, Pal.VOID)
 	_cell.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_cell.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_cell.clip_text = true  # wysokość pola stała – bez rozpychania przez zawijanie
 	_cell.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_cell)
@@ -115,7 +128,13 @@ func text_height() -> float:
 ## Rozstawia pola; wołać w drzewie, po `apply()`. Nazwa zawsze na TITLE_Y – wyżej
 ## tylko wpis, który inaczej nie zmieściłby się w linijce.
 func fit() -> void:
+	var px := StaffFileBits.BODY_PX
+	_desc.add_theme_font_size_override(&"font_size", px)
 	var h := text_height()
+	while h > H - TIGHT and px > DESC_MIN_PX:  # najdłuższy opis z uwagą – ciaśniejsze pismo
+		px -= 1
+		_desc.add_theme_font_size_override(&"font_size", px)
+		h = text_height()
 	var y := TITLE_Y if veiled() else clampf(H - 2.0 - h, 0.0, TITLE_Y)
 	for l: Label in [_name, _desc, _note]:
 		l.size = Vector2(_text_w, 0)
@@ -125,11 +144,11 @@ func fit() -> void:
 	_veil.queue_redraw()
 	_icon.position = Vector2(ICON_X, roundf((H - ICON) * 0.5))
 	var pr := price_rect(size.x)
-	_price.position = pr.position
+	_price.position = pr.position + Vector2(0, SIT + 1.0)
 	_price.size = pr.size - Vector2(COIN + 8.0, 0)
 	_coin.position = Vector2(pr.end.x - COIN, roundf((H - COIN) * 0.5))
 	var cell := cell_rect(size.x)
-	_cell.position = cell.position + Vector2(8, 0)
+	_cell.position = cell.position + Vector2(8, SIT)
 	_cell.size = CELL - Vector2(16, 0)
 	_home = (cell.get_center() - _stamp.size * 0.5).round()
 	_stamp.position = _home
@@ -157,7 +176,7 @@ func apply(n: Dictionary, need: Dictionary, missing: int, why: String, option: S
 	var own := state == &"carved"
 	var off := state == &"locked"
 	var many := off and int(need.get("count", 0)) > 1
-	_name.text = StaffFileBits.title(n)
+	_name.text = StaffFileBits.title(n).to_upper()
 	_desc.text = StaffFileBits.effect(n)
 	var notes: PackedStringArray = []
 	if own and option != "":
@@ -170,20 +189,19 @@ func apply(n: Dictionary, need: Dictionary, missing: int, why: String, option: S
 	_note.visible = not notes.is_empty()
 	_sync_veil(was, off, animate, seen)
 	_price.text = str(int(n.get("paid", 0)) if own else int(n.get("price", 0)))
-	_price.add_theme_color_override(&"font_color", PRICE_INK.get(state, Pal.VOID))
-	_coin.modulate.a = 0.5 if own else 1.0
+	_price.add_theme_color_override(&"font_color", PRICE_INK.get(state, Pal.INK))
+	_coin.modulate.a = 0.65 if own else 1.0
 	_cell.visible = not own
-	var px := 16
+	var act := state == &"open" and why == ""
 	match state:
 		&"open":
 			_cell.text = _action if why == "" else tr("WHY_" + why.to_upper())
-			px = 24 if why == "" and _text_width(_action, 24) <= CELL.x - 24.0 else 16
 		&"poor":
 			_cell.text = tr("UI_FILE_CELL_SHORT_FMT").format({"n": missing})
 		&"locked":
 			_cell.text = (tr("UI_FILE_CELL_MANY") if many else str(need.get("text", tr("WHY_LOCKED")))) \
 				.replace(": ", ":\n")
-	_cell.add_theme_font_size_override(&"font_size", px)
+	_fit_cell(act)
 	_paint_cell()
 	if own and was != &"carved":
 		_slam(animate)
@@ -192,13 +210,26 @@ func apply(n: Dictionary, need: Dictionary, missing: int, why: String, option: S
 	queue_redraw()
 
 
-func _text_width(text: String, px: int) -> float:
-	return _cell.get_theme_font(&"font").get_string_size(text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+## Napis pola: słowo działu duże i grube, reszta zwykła; maleje, aż wszystko się zmieści.
+func _fit_cell(act: bool) -> void:
+	var px := ACT_PX if act else CELL_PX
+	var box := CELL - Vector2(16, 12)
+	while px > CELL_MIN_PX and not cell_fits(_cell.text, px, act, box):
+		px -= 1
+	StaffFileBits.typeset(_cell, px, act)
+
+
+static func cell_fits(text: String, px: int, bold: bool, box: Vector2) -> bool:
+	var f: Font = DocFont.BOLD if bold else StaffFileBits.body_font()
+	for word in text.replace("\n", " ").split(" ", false):
+		if f.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > box.x:
+			return false
+	return f.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, box.x, px).y <= box.y
 
 
 func _paint_cell() -> void:
 	_cell.add_theme_color_override(&"font_color",
-		(Pal.BONE if lit else Pal.SCAB) if state == &"open" else Pal.FLESH_DARK)
+		Pal.SCAB if state == &"open" else Pal.SCAB_DARK)
 
 
 ## Zasłona: utajniony wpis zakryty; po odblokowaniu odsłania się od razu albo przy pierwszym otwarciu kartki.
@@ -207,38 +238,71 @@ func _sync_veil(was: StringName, off: bool, animate: bool, seen: bool) -> void:
 		c.visible = not off
 	if off:
 		_fresh = false
+		_show_entry()
 		_veil.cover()
 	elif was == &"locked" and animate and not Settings.reduce_motion:
 		_fresh = not seen
+		_hide_entry()
 		if seen:
-			_veil.open(REVEAL_WAIT_S, REVEAL_S)
-	elif not _fresh and not _veil.moving():
+			_reveal(REVEAL_WAIT_S)
+	elif not _fresh and not typing():
 		_veil.clear()
-	_show_under()
+		_show_entry()
 
 
-## Napisy pod zasłoną pojawiają się dopiero, gdy zaczyna schodzić.
-func _show_under() -> void:
-	for l: Label in [_name, _desc]:
-		l.self_modulate.a = _veil.under_alpha()
-	_icon.self_modulate.a = _name.self_modulate.a
-
-
-## Kartka się otworzyła – ściera zasłonę z wpisu odblokowanego w międzyczasie.
+## Kartka się otworzyła – odsłania wpis odblokowany w międzyczasie.
 func play_fresh(delay: float) -> void:
-	if _fresh:
-		_fresh = false
-		if Settings.reduce_motion:
-			_veil.clear()
-		else:
-			_veil.open(delay, REVEAL_S)
+	if not _fresh:
+		return
+	_fresh = false
+	if Settings.reduce_motion:
+		_veil.clear()
+		_show_entry()
+	else:
+		_reveal(delay)
+
+
+## Trwa odsłanianie: rama znika albo wpis się pisze.
+func typing() -> bool:
+	return _type_tw != null and _type_tw.is_running()
+
+
+func _hide_entry() -> void:
+	for l: Label in [_name, _desc]:
+		l.visible_characters = 0
+	_icon.self_modulate.a = 0.0
+
+
+func _show_entry() -> void:
+	if _type_tw != null and _type_tw.is_valid():
+		_type_tw.kill()
+	for l: Label in [_name, _desc]:
+		l.visible_characters = -1
+	_icon.self_modulate.a = 1.0
+
+
+## Rama znika po `delay` s, potem ikona i wpis znak po znaku.
+func _reveal(delay: float) -> void:
+	_veil.open(delay, REVEAL_S)
+	var typer := SummaryTypewriter.new()
+	var entry: Array[Label] = [_name, _desc]
+	typer.add(entry, 0.0, TYPE_S)
+	if _type_tw != null and _type_tw.is_valid():
+		_type_tw.kill()
+	_type_tw = create_tween()
+	_type_tw.tween_interval(maxf(delay, 0.001) + REVEAL_S)
+	_type_tw.tween_property(_icon, "self_modulate:a", 1.0, FADE_S * 0.5)
+	_type_tw.tween_method(func(t: float) -> void:
+		typer.apply(t)
+		typer.click(t), 0.0, TYPE_S, TYPE_S)
+	_type_tw.tween_callback(_show_entry)
 
 
 ## Nowy utajniony wpis dopisuje się na kartce.
 func fade_in() -> void:
 	modulate.a = 0.0
 	var tw := create_tween()
-	tw.tween_interval(REVEAL_WAIT_S + REVEAL_S)
+	tw.tween_interval(REVEAL_WAIT_S + REVEAL_S + TYPE_S)
 	tw.tween_property(self, "modulate:a", 1.0, FADE_S)
 
 
@@ -251,7 +315,6 @@ func stamp_in(delay: float) -> void:
 func set_lit(on: bool) -> void:
 	if lit != on:
 		lit = on
-		_paint_cell()
 		queue_redraw()
 
 
@@ -307,24 +370,24 @@ func _kill() -> void:
 
 
 func _draw() -> void:
-	if lit:  # papier pod palcem ciemnieje, faktura zostaje
-		draw_rect(Rect2(0, 0, size.x, H), Color(Pal.FLESH, 0.28))
-		draw_rect(Rect2(0, 0, 4, H), Pal.SCAB)
+	if lit:  # papier pod palcem lekko ciemnieje, bez czerwieni
+		draw_rect(Rect2(0, 0, size.x, H), Color(Pal.FLESH, 0.2))
+		draw_rect(Rect2(0, 0, 4, H), Pal.FLESH_DARK)
 	var cell := cell_rect(size.x)
 	match state:
 		&"carved":
 			pass
 		&"locked":
-			_dashes(cell.grow(-1), Pal.FLESH)
+			_dashes(cell.grow(-1), Pal.FLESH_DARK)
 		&"poor":
 			_dashes(cell.grow(-1), Pal.FLESH_DARK)
 		_:
 			_form_field(cell)
 
 
-## Pole do podstemplowania jak na druku: bordowa ramka z cienką linią w środku; najechane – zalane bordowym tuszem.
+## Pole do podstemplowania jak na druku: bordowa ramka z cienką linią w środku; najechane – ledwie podbarwione.
 func _form_field(cell: Rect2) -> void:
-	draw_rect(cell, Pal.SCAB if lit else Color(Pal.BONE, 0.45))
+	draw_rect(cell, Color(Pal.SCAB, 0.16) if lit else Color(Pal.BONE, 0.45))
 	draw_rect(cell.grow(-1), Pal.SCAB, false, 2.0)
 	draw_rect(cell.grow(-6), Pal.FLESH, false, 2.0)
 

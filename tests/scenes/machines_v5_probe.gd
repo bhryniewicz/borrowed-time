@@ -1,8 +1,8 @@
 # Zrzut kontrolny Maszyn v5/v6 (Grafik, 19.11.2026; tools/art/machines_v6.py): Piwnica z Maszynami (budowa za darmo
-# przez MachineSystem – tylko sonda wizualna, bez zapisu) albo Warsztat (`--state=build`). Wygląd zależy wyłącznie
+# przez MachineSystem – tylko sonda wizualna, bez zapisu). Wygląd zależy wyłącznie
 # od manifestu: po `machines_v6.py revert` ta sama sonda pokazuje v3.
 # Użycie: godot --path . res://tests/scenes/machines_v5_probe.tscn --write-movie <out>.png --fixed-fps 5 \
-#   --quit-after 8 -- [--state=cellar|work|build|kill] [--defs=a,b,c] [--helpers] [--filter=linear|nearest]
+#   --quit-after 8 -- [--state=cellar|work|kill] [--defs=a,b,c] [--helpers] [--filter=linear|nearest]
 #   [--motion=reduced] [--place=N] [--wait=S]
 # --helpers: Kat/Spowiednik przy pierwszych Maszynach; --filter: nadpisuje `floor_filter` wpisów v6 w pamięci
 # (porównanie Nearest/Linear ×floor_scale bez zmiany manifestu).
@@ -49,10 +49,6 @@ func _ready() -> void:
 func _setup() -> void:
 	GameAPI.start_life({"seed": 3})
 	Run.slots_total = 99
-	if _state == "build":
-		Run.blood = 9999
-		_decide(&"open_build", {"machine": "iron_maiden"})
-		return
 	for d: StringName in _defs:
 		Run.machines.build(d, true)
 	if _helpers:

@@ -1743,9 +1743,6 @@ UI_PANEL_TAB_MACHINES,MACHINES,MASZYNY
 UI_PANEL_TAB_MACHINES_TIP,"Workshop: machines, schematics, building","Warsztat: Maszyny, schematy, budowa"
 UI_PANEL_TAB_SHOP,SHOP,SKLEP
 UI_PANEL_TAB_SHOP_TIP,The demon's wares,Towary demona
-UI_PANEL_TAB_SOON,SOON,WKRÓTCE
-UI_PANEL_TAB_SOON_TIP,Not open yet,Jeszcze zamknięte
-UI_PANEL_TAB_SOON_DESC,"This door is still bolted. The demon hasn't decided what waits behind it.","Te drzwi są jeszcze zaryglowane. Demon nie zdecydował, co za nimi czeka."
 HUD_REEL_WIN_SURVIVOR_FMT,+{n} SURVIVOR,+{n} OCALONY
 HUD_REEL_CHIP_SURVIVOR_FMT,+{n},+{n}
 HUD_REEL_CHIP_COUNT_FMT,{n}×,{n}×
@@ -1930,7 +1927,7 @@ UI_LEVEL_9_2_DESC,We turn the heating on. Old traitors start to surface.,Włącz
 UI_LEVEL_9_3_NAME,TERMINATION,KASACJA
 UI_LEVEL_9_3_DESC,"The landlord is struck off the register. Last one out, lights off.",Gospodarz wykreślony z rejestru. Ostatni gasi światło.
 UI_LEVEL_UNLOCK_FMT,CLOSE {level} ONCE,ZAMKNIJ RAZ: {level}
-UI_CIRCLE_UNLOCK_FMT,CLOSE ALL 3 ORDERS IN CIRCLE {n},ZAMKNIJ 3 ZLECENIA W KRĘGU {n}
+UI_CIRCLE_UNLOCK_FMT,CLOSE 3 ORDERS IN THE PREVIOUS CIRCLE,ZAMKNIJ 3 ZLECENIA W POPRZEDNIM KRĘGU
 UI_LEVEL_BOARD_TITLE,CIRCLES OF HELL,KRĘGI PIEKŁA
 UI_LEVEL_ORDER_FMT,ORDER {circle}-{level},ZLECENIE {circle}-{level}
 UI_LEVEL_BEST,YOUR BEST,TWÓJ REKORD
@@ -2008,3 +2005,15 @@ UI_DECREE_SUB_FMT,OVERSIGHT: {stage} · WAVE {n} · BINDING UNTIL DEATH,NADZÓR:
 UI_DECREE_SUB_MANY_FMT,OVERSIGHT: {stage} · WAVE {n} · DIRECTIVE {i} OF {count} · BINDING UNTIL DEATH,NADZÓR: {stage} · FALA {n} · ROZPORZĄDZENIE {i} Z {count} · OBOWIĄZUJE DO ŚMIERCI
 UI_DECREE_NO_FMT,DIRECTIVE 13-{n},ROZPORZĄDZENIE 13-{n}
 UI_DECREE_ACK,ACKNOWLEDGED,PRZYJĘTO DO WIADOMOŚCI
+UI_PERK_PICK_TITLE,Choose Your Perk,Wybierz perk
+UI_PERK_PICK_NO_FMT,FORM 7-{n},DRUK 7-{n}
+UI_PERK_PICK_NEW,NEW PERK,NOWY PERK
+UI_PERK_PICK_UPGRADE,UPGRADE,ULEPSZENIE
+UI_PERK_PICK_LEVEL_FMT,LEVEL {n},POZIOM {n}
+UI_PERK_PICK_LEVEL_OF_FMT,LEVEL {n} OF {max},POZIOM {n} Z {max}
+UI_PERK_PICK_SINGLE,ONE LEVEL,JEDEN POZIOM
+UI_PERK_PICK_BTN_ADD,ADD,DODAJ
+UI_PERK_PICK_BTN_UPGRADE,UPGRADE,ULEPSZ
+UI_PERK_PICK_DEMO_SAND,sand at the start of a job,piasku na start zlecenia
+UI_PERK_PICK_DEMO_SOULS,Souls from Penance,Dusz z Pokuty
+UI_PERK_PICK_DEMO_TRIAL,pts chance to survive a Trial,pkt szansy na przeżycie Próby

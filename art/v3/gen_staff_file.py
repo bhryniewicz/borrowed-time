@@ -3,17 +3,18 @@
 
 ROBOCZE (`placeholder`) – proceduralnie, do podmiany w ComfyUI. Bez tekstów: napisy, tabelę i zakładki rysuje gra.
   desk-bg.png     960×540   biurko w ciemności, dwie poświaty świec
-  file-folder.png 1377×898  okładka w barwie sztandaru ekranu, z wyraźnym brzegiem, pod kartkami
-  file-sheet.png  1298×836  kartka akt (druk UNDEVIL INC.: pasek, 6 linijek wierszy)
+  file-folder.png 1377×922  okładka w barwie sztandaru ekranu, z wyraźnym brzegiem, pod kartkami
+  file-sheet.png  1298×860  kartka akt (druk UNDEVIL INC.: pasek, nagłówek, 6 linijek wierszy, otwory na oczka)
   file-tabs.png   1152×288  zakładki z postrzępionym końcem, 8 kształtów × (tkanina, najechana, papier kartki)
-  file-corner.png 80×88     zagięty prawy dolny róg kartki
   file-eyelet.png 26×26     okute oczko segregatora
-  file-account.png 406×150  kwit konta udziałów, file-reset.png 620×430 druk okna resetu
+  file-reset.png  620×448   druk okna resetu
+  file-account.png 406×152  świadectwo Udziałów: wcięte rogi, podwójna ramka, gilosz (na całą szerokość kolumny)
+  reset_stone.png 142×122   kamień resetu: ramka towaru z Lady bez plakietki ceny (assets/ui/staff_file/)
   file-photo.png  480×592   zdjęcie służbowe (kadr z char_screen_condemned)
 
   tab_*.png, shares_arrow.png  ikony działów i waluty – pixel art ×2, tokeny palety (assets/ui/staff_file/)
 
-Uruchom: python3 art/v3/gen_staff_file.py [desk folder forms eyelet icons photo]
+Uruchom: python3 art/v3/gen_staff_file.py [desk folder forms account stone eyelet icons photo]
 Wynik: assets/sprites/v3/scar_tree/, assets/ui/staff_file/
 """
 import os
@@ -26,16 +27,18 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(REPO, "assets", "sprites", "v3", "scar_tree")
-FOLDER = (1377, 898)
+FOLDER = (1377, 922)
 PAD = 24  # margines okładki na cień
-PAGE = (1298, 836)  # StaffFilePage.SIZE
+PAGE = (1298, 860)  # StaffFilePage.SIZE
+ACCOUNT = (406, 152)  # StaffFileAccount.SIZE
 PAGE_IN = (39, 30)  # położenie kartki na okładce (ScarTreeScreen: PAGE_AT - FOLDER)
 STRIP = (1278, 126)  # pas papieru aktywnej zakładki: od x kartki, szerokość (StaffFileTab.STRIP_X)
 JOIN = 16  # wtopienie zakładki w kartkę
 TAB = (112, 84)  # ScarTreeScreen.TAB
 TAB_Y = (20, 95)  # pierwsza zakładka od góry kartki (ScarTreeScreen: TABS.x + PAPER - PAGE_AT), odstęp
 CELL, CELL_AT = (144, 96), (16, 6)  # pole atlasu zakładek i zakładka w nim (StaffFileTab)
-CORNER, CORNER_BOX = 50, (80, 88)  # zagięcie i jego obrazek (StaffFilePage.CORNER_BOX)
+HOLES, HOLE_R = (20, (150, 430, 710)), 13.5  # otwory kartki (StaffFileSheet: SPINE_X, EYELETS)
+HEAD, ROW_H, FOOT = 124, 118, 28  # nagłówek, linijka i stopka kartki (StaffFilePage: ROWS, PITCH)
 
 
 def noise(h, w, cell, seed, octaves=4):
@@ -158,10 +161,10 @@ def forms():
     raw = wf.pw.paper_rgb
     wide = {}
 
-    def paper(w, h, seed, title, pitch, foot):
-        f = wf.Form(w, seed, title)
+    def paper(w, h, seed, head, pitch, foot):
+        f = wf.Form(w, seed, True)
         f.FIELD = (0, 0)  # bez pola pieczątki
-        f.HM, f.HT, f.HB = pitch, (104 if title else 62), foot
+        f.HM, f.HT, f.HB = pitch, head, foot
         return f.paper(h)
 
     def from_wide(h, w, hp, seed, *args, **kw):
@@ -170,13 +173,62 @@ def forms():
         return wide["rgb"][:, :w]
 
     wf.pw.paper_rgb = from_wide
-    page = paper(PAGE[0], PAGE[1], 151, True, 116, 42)
+    page = paper(PAGE[0], PAGE[1], 151, HEAD, ROW_H, FOOT)
     wf.pw.paper_rgb = raw
-    page.save(os.path.join(OUT, "file-sheet.png"), optimize=True)
+    holes(page)
     tabs(wide["rgb"][:, STRIP[0]:] / 255)
-    corner(np.asarray(page.convert("RGBA"), np.float32) / 255, wide["rgb"][:, STRIP[0]:] / 255)
-    paper(406, 150, 163, False, 400, 0).save(os.path.join(OUT, "file-account.png"), optimize=True)
-    paper(620, 430, 171, True, 600, 116).save(os.path.join(OUT, "file-reset.png"), optimize=True)
+    paper(620, 448, 171, 122, 600, 116).save(os.path.join(OUT, "file-reset.png"), optimize=True)
+
+
+def account():
+    """Świadectwo Udziałów (StaffFileAccount.SIZE): papier druków firmy, wcięte rogi, ramka i gilosz w bordo."""
+    import gen_work_form as wf
+    w, h = ACCOUNT
+    pw = wf.pw
+    rgb = pw.paper_rgb(h, w, h, 163, **wf.pc.PAPER, stain_k=0.35, fib_k=0.55, blot=(60.0, 60.0))
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32) + 0.5
+    x0, y0, x1, y1 = 3.0, 3.0, w - 3.0, h - 9.0
+
+    def inside(d, r):
+        """Odległość od brzegu prostokąta ściśniętego o `d` z wciętymi rogami o promieniu `r` (wewnątrz > 0)."""
+        e = np.minimum(np.minimum(xx - x0 - d, x1 - d - xx), np.minimum(yy - y0 - d, y1 - d - yy))
+        for cx in (x0, x1):
+            for cy in (y0, y1):
+                e = np.minimum(e, np.hypot(xx - cx, yy - cy) - r)
+        return e
+
+    ragged = (noise(h, w, 9, 77, 3) - 0.5) * 2.4  # brzeg lekko wytarty, nie z noża
+    m = np.clip(inside(0, 15) + ragged, 0, 1)
+    rgb = pw.edge_darken(rgb, m, (170, 140, 128), 22.0, 0.22)
+    rgb = pw.edge_darken(rgb, m, (120, 92, 84), 2.0, 0.4, rim=0.45, rim_col=(110, 84, 78))
+    ink = np.zeros((h, w), np.float32)
+
+    def line(d, r, t, a):
+        e = inside(d, r)
+        ink[...] = np.maximum(ink, np.clip(t / 2 + 0.5 - np.abs(e - t / 2), 0, 1) * a)
+
+    line(7, 22, 3.0, 0.95)
+    line(13, 28, 1.2, 0.75)
+    e = inside(16, 31)
+    waves = np.zeros_like(ink)  # gilosz pod liczbą – splecione fale, ledwie widoczne
+    for k in range(9):
+        for s in (-1, 1):
+            c = (y0 + y1) / 2 + s * 34 * np.sin(xx / 23 + k * 0.35) * (0.6 + 0.4 * np.cos((xx - w / 2) / w * 12.566))
+            waves = np.maximum(waves, np.clip(1.1 - np.abs(yy - c), 0, 1))
+    ink = np.maximum(ink, waves * 0.13 * np.clip(e, 0, 1))
+    ink *= 0.82 + 0.18 * smooth(0.25, 0.5, noise(h, w, 5, 81, 3))  # niedobity tusz
+    rgb = np.asarray(rgb, np.float32) * (1 - ink[..., None]) + np.float32(wf.PRINT) * ink[..., None]
+    save("file-account.png", np.dstack([rgb / 255, m]))
+
+
+def stone():
+    """Kamień resetu: ramka towaru z Lady (shop-slot-frame) ze złożonym dolnym brzegiem – bez plakietki ceny."""
+    src = Image.open(os.path.join(REPO, "assets/sprites/v3/shop/shop-slot-frame.png")).convert("RGBA")
+    w, h = src.size
+    out = Image.new("RGBA", (w, 122))
+    out.paste(src.crop((0, 0, w, 107)), (0, 0))
+    out.paste(src.crop((0, h - 15, w, h)), (0, 107))
+    out.save(os.path.join(REPO, "assets/ui/staff_file/reset_stone.png"), optimize=True)
 
 
 def token(name):
@@ -218,7 +270,7 @@ def tabs(strip):
     out = np.zeros((ch * 3, cw * n, 4), np.float32)
     fab = cloth(ch, cw * n, 21) * 1.12
     lum = fab.mean(-1, keepdims=True)
-    red = token("blood") * (0.78 + 0.34 * (lum - lum.min()) / np.ptp(lum))
+    hot = mix(fab * 1.4, token("scab") * (0.8 + 0.4 * (lum - lum.min()) / np.ptp(lum)), 0.18)  # tylko trochę jaśniej
     void, ink = token("void"), token("ink")
     lines = 1 + 0.16 * np.where(np.arange(ch) // 2 % 2, 1, -1)[:, None]
     for i in range(n):
@@ -232,7 +284,7 @@ def tabs(strip):
                 col[:, ox - 14:ox - 14 + STRIP[1]] = strip[y0:y0 + ch]
                 m[:, ox - 14:ox] = m[:, ox:ox + 1]
             else:
-                col = (fab if row == 0 else red)[:, i * cw:(i + 1) * cw].copy()
+                col = (fab if row == 0 else hot)[:, i * cw:(i + 1) * cw].copy()
             depth = np.where(m, m[:, ::-1].cumsum(1)[:, ::-1], 0)  # px do końca zakładki
             edge = m & ~ndimage.binary_erosion(m)
             up = m & ~np.roll(m, 2, 0) & ~edge
@@ -259,35 +311,15 @@ def tabs(strip):
     save("file-tabs.png", out)
 
 
-def corner(page, strip):
-    """Zagięty prawy dolny róg: odwinięty trójkąt to odbicie prawdziwego brzegu kartki (z jej ząbkami) względem
-    zagięcia, spód papieru w cieniu; za zagięciem – następna kartka."""
-    (w, h), n = CORNER_BOX, CORNER
-    x0, y0 = 1294 + 4 - w, PAGE[1] - h
-    img = page[y0:, x0:].copy()
-    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    u, v = xx - (1294 - n - x0), yy - (824 - n - y0)
-    d = (u + v - n) / np.sqrt(2)  # > 0 za zagięciem
-    a = np.clip(d + 0.5, 0, 1) * img[..., 3]
-    clean = strip[400:400 + h, 20:20 + w]
-    shade = mix(token("bone-shade"), (1, 1, 1), 0.3)
-    under = mix(clean * shade * 0.98, token("scab-dark") * 0.8, 0.72 * smooth(20, 0, d) + 0.1)
-    ru, rv = n - v, n - u  # odbicie
-    src = cv2.remap(page[..., 3], ru + (1294 - n), rv + (824 - n), cv2.INTER_LINEAR, borderValue=0)
-    flap = src * np.clip(0.5 - d, 0, 1)
-    back = clean[::-1] * shade * (1.02 - 0.24 * smooth(-22, -3, d))[..., None]
-    back = np.where(((d > -3) & (d < 0.5))[..., None], back * 1.22, back)
-    inner = cv2.erode(flap, np.ones((3, 3)))
-    back = mix(back, token("flesh-dark"), np.clip(flap - inner, 0, 1) * (d < -1.5) * 0.85)
-    sh = cv2.GaussianBlur(np.roll(flap, (-3, -3), (0, 1)), (0, 0), 3.0) * 0.5 * (d < 0) * img[..., 3]
-    out = np.zeros((h, w, 4), np.float32)
-    out[..., :3] = token("scab-dark")
-    out[..., 3] = sh
-    for col, al in ((under, a), (back, flap)):
-        tot = al + out[..., 3] * (1 - al)
-        out[..., :3] = (col * al[..., None] + out[..., :3] * (out[..., 3] * (1 - al))[..., None]) / np.maximum(tot, 1e-4)[..., None]
-        out[..., 3] = tot
-    save("file-corner.png", out)
+def holes(img):
+    """Otwory kartki na oczka segregatora (StaffFileSheet.EYELETS): na wylot, z zacienionym brzegiem papieru."""
+    a = np.asarray(img.convert("RGBA"), np.float32) / 255
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]].astype(np.float32) + 0.5
+    for y in HOLES[1]:
+        d = np.hypot(xx - HOLES[0], yy - y) - HOLE_R
+        a[..., :3] = mix(a[..., :3], token("flesh-dark"), 0.75 * smooth(2.2, 0.0, d))
+        a[..., 3] *= np.clip(d + 0.5, 0, 1)
+    save("file-sheet.png", a)
 
 
 def eyelet():
@@ -436,7 +468,7 @@ def photo():
 
 
 if __name__ == "__main__":
-    PARTS = {"desk": desk, "folder": folder, "forms": forms, "eyelet": eyelet,
+    PARTS = {"desk": desk, "folder": folder, "forms": forms, "account": account, "stone": stone, "eyelet": eyelet,
              "icons": icons, "photo": photo}
     for part in sys.argv[1:] or PARTS:
         PARTS[part]()

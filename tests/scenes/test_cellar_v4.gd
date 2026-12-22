@@ -83,7 +83,18 @@ func test_perk_strip_side_layout_and_levels() -> void:
 	assert_eq(strip.tiles()[1].position.x, t0.position.x, "kolejna płytka pod spodem")
 	assert_gt(strip.tiles()[1].position.y, t0.position.y)
 	assert_lt(strip.tiles()[9].position.x, t0.position.x, "za długa kolumna zawija się w lewo")
-	var i1 := lv.find(1)
+	var i1 := -1
+	var one := -1
+	for k in demo.size():
+		var mx := PerkStrip.max_level(demo[k])
+		assert_eq(strip.dot_count(demo[k]), mx if mx > 1 else 0, "tyle kropek, ile poziomów")
+		if lv[k] == 1 and mx == 3 and i1 < 0:
+			i1 = k
+		if mx == 1 and one < 0:
+			one = k
+	assert_true(i1 >= 0 and one >= 0, "zestaw ma perki o 1 i 3 poziomach")
+	strip.set_level(one, 2)
+	assert_eq(strip.level(one), 1, "perk jednopoziomowy nie rośnie")
 	strip.set_level(i1, 2)
 	assert_eq(strip.level(i1), 2)
 	assert_false(strip.upgrading(i1), "Ogranicz ruch – ulepszenie bez animacji")
@@ -187,7 +198,10 @@ func test_side_panel_frame_and_slots() -> void:
 	assert_eq(frame.texture_filter, UiAssets.texture_filter(SidePanelJ4.FRAME_TOP), "filtr z manifestu")
 	# 21.12.2026: wnęka SCHEMATICS usunięta razem ze Stołem kreślarskim (schematy tylko z bonusu automatu)
 	assert_null(p.find_child("Card_schematics", true, false), "bez wnęki SCHEMATICS")
-	for id: StringName in [&"build", &"helpers", &"demon", &"envelopes", &"perk_tree"]:
+	# 22.12.2026 (autor): lista kategorii i stary Warsztat usunięte – do Maszyn tylko zębatką (PanelTabs)
+	for id: StringName in [&"build", &"helpers", &"demon", &"envelopes"]:
+		assert_null(p.find_child("Card_%s" % String(id), true, false), "bez karty kategorii %s" % id)
+	for id: StringName in [&"perk_tree", &"backroom"]:
 		var c := p.find_child("Card_%s" % String(id), true, false) as CategoryCard
 		assert_not_null(c, "wnęka %s" % id)
 		assert_eq(Rect2(c.global_position - p.global_position, c.size), SidePanelSlots.rect(String(id)),
@@ -773,29 +787,27 @@ func test_schematic_prize_v6_ink_white_straight() -> void:
 	pz.free()
 
 
-## 21.12.2026 (autor): Stół kreślarski wyrzucony – Warsztat (BuildScreen) przy Maszynie bez schematu pokazuje, że
-## schemat wypada tylko z bonusu automatu; bez odnośnika do Stołu i bez ceny schematu.
-func test_build_screen_locked_machine_no_drafting() -> void:
+## 22.12.2026 (autor): stary widok budowy usunięty – jedyne wejście do Maszyn to zębatka. Sama akcja logiki `open_build`
+## nie zostawia ekranu na stosie: Piwnica zdejmuje go i pokazuje zakładkę MASZYNY.
+func test_machines_only_through_gear_tab() -> void:
 	Save.enabled = false
 	GameAPI.start_life({"seed": 3})
-	var bs := (load("res://scenes/screens/build/build_screen.tscn") as PackedScene).instantiate() as BuildScreen
-	add_child_autofree(bs)
-	var locked := &""
-	for f: StringName in [&"verdict", &"trial", &"penance"]:
-		for d: MachineDef in DB.machines_by_family(f):
-			if locked == &"" and not bs._acts.has(d.id):
-				locked = d.id
-	assert_ne(locked, &"", "jest Maszyna bez schematu")
-	bs.focus = locked
-	bs.refresh()
-	var hint := bs.find_child("FromBonus", true, false) as Label
-	assert_not_null(hint, "informacja, skąd schemat")
-	assert_eq(hint.text, tr("UI_MACHINES_SCHEM_FROM_BONUS"))
-	var locked_btn: PlaqueButton = null
-	for n: Node in bs.find_children("*", "Button", true, false):
-		if n is PlaqueButton and (n as PlaqueButton).text == tr("UI_NO_SCHEMATIC_SHORT"):
-			locked_btn = n
-	assert_not_null(locked_btn, "zablokowany przycisk LOCKED zamiast ZDOBĄDŹ SCHEMAT")
-	assert_true(locked_btn.disabled, "przycisk nieaktywny – nic nie przenosi do Stołu")
-	assert_eq(locked_btn.tooltip_text, tr("UI_MACHINES_SCHEM_FROM_BONUS"))
+	assert_false(ResourceLoader.exists("res://scenes/screens/build/build_screen.tscn"), "bez sceny Warsztatu")
+	var cellar := (load(CELLAR) as PackedScene).instantiate() as Control
+	add_child_autofree(cellar)
+	await get_tree().process_frame
+	var tabs := cellar.find_children("*", "PanelTabs", true, false)[0] as PanelTabs
+	assert_eq(tabs.open_tab, &"", "na starcie żadna zakładka")
+	tabs.button(&"machines").pressed.emit()
+	assert_eq(tabs.open_tab, &"machines", "zębatka otwiera MASZYNY")
+	assert_eq(Run.screen(), &"", "zakładka nie zajmuje stosu ekranów")
+	tabs.refresh()
+	assert_false(tabs.button(&"machines").marked, "bez białego rombu przy zębatce")
+	tabs.close()
+	assert_true(bool(GameAPI.decide({"id": "open_build"})["ok"]))
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_eq(Run.screen(), &"", "ekran `build` zdjęty ze stosu")
+	assert_eq(tabs.open_tab, &"machines", "open_build = zakładka MASZYNY")
+	tabs.close()
 	GameAPI.decide({"id": "debug_end_life"})

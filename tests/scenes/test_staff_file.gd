@@ -86,8 +86,23 @@ func test_pages_fit_without_scrolling() -> void:
 		for k in screen.tab_keys():
 			assert_lte(_page(k).shown.size(), StaffFilePage.MAX_ROWS, "%s – liczba wierszy" % k)
 			for id in _page(k).shown:
-				assert_lte(_row(id).text_height(), StaffFileRow.H, "%s %s – tekst w linijce" % [loc, id])
+				_check_fit(_row(id), loc)
+		Meta.perks_owned.clear()
+		screen.refresh()
+		for k in screen.tab_keys():
+			for id in _page(k).shown:
+				_check_fit(_row(id), loc)
 	TranslationServer.set_locale(at)
+
+
+func _check_fit(r: StaffFileRow, loc: String) -> void:
+	var at := "%s %s" % [loc, r.id]
+	assert_lte(r.text_height(), StaffFileRow.H, at + " – tekst w linijce")
+	assert_eq(r._name.get_line_count(), 1, at + " – nazwa w jednym wierszu")
+	assert_lte(r._price.get_minimum_size().x, r._price.size.x, at + " – cena")
+	var px := r._cell.get_theme_font_size(&"font_size")
+	assert_true(StaffFileRow.cell_fits(r._cell.text, px, r._cell.get_theme_font(&"font") == DocFont.BOLD,
+		StaffFileRow.CELL - Vector2(16, 0)), at + " – napis pola")
 
 
 func test_starts_with_open_perk_in_view() -> void:
@@ -107,7 +122,7 @@ func test_tab_turns_pages_both_ways() -> void:
 		assert_false(screen._page.moving())
 		for o in keys:
 			assert_eq(_page(o).is_visible_in_tree(), o == k, "%s → %s" % [k, o])
-		assert_eq((_page(k).get_parent() as Node2D).transform.x, Vector2.RIGHT, "kartka leży prosto")
+		assert_eq(_page(k).get_transform(), Transform2D.IDENTITY, "kartka leży prosto")
 
 
 func test_quick_turns_end_on_last_choice() -> void:
@@ -120,11 +135,11 @@ func test_quick_turns_end_on_last_choice() -> void:
 	assert_true(_page(screen.tab).is_visible_in_tree())
 
 
-func test_reduced_motion_fades() -> void:
+func test_reduced_motion_swaps_at_once() -> void:
 	Settings.reduce_motion = true
 	screen.open_tab("pact")
-	assert_eq((_page("pact").get_parent() as Node2D).transform.x, Vector2.RIGHT, "bez obrotu")
-	await wait_seconds(0.4)
+	assert_false(screen._page.moving())
+	assert_eq(_page("pact").position, Vector2.ZERO, "bez przesuwania")
 	assert_false(_page("hourglass").is_visible_in_tree())
 
 
@@ -144,7 +159,6 @@ func test_hidden_items_keep_the_secret() -> void:
 
 func test_veil_says_only_no_clearance() -> void:
 	var at := TranslationServer.get_locale()
-	var style := StaffFileVeil.style
 	for loc: String in ["en", "pl"]:
 		TranslationServer.set_locale(loc)
 		assert_ne(tr("UI_FILE_VEIL"), "UI_FILE_VEIL", loc)
@@ -154,14 +168,11 @@ func test_veil_says_only_no_clearance() -> void:
 				var r := _row(id)
 				assert_false((tr("UI_FILE_VEIL") + r._cell.text + r._note.text).contains("?"), "„?” tylko w polu ikony")
 	TranslationServer.set_locale(at)
-	for n: int in [1, 2]:
-		StaffFileVeil.style = n
-		var v := _row("slow_grains")._veil
-		v.open(0.0, 0.1)
-		await wait_seconds(0.3)
-		assert_false(v.visible, "odsłonięcie, wygląd %d" % n)
-		v.cover()
-	StaffFileVeil.style = style
+	var v := _row("slow_grains")._veil
+	v.open(0.0, 0.1)
+	await wait_seconds(0.3)
+	assert_false(v.visible, "odsłonięcie")
+	v.cover()
 
 
 func test_tabs_have_own_torn_shape() -> void:
@@ -190,17 +201,16 @@ func test_uncovered_on_other_page_waits() -> void:
 	assert_false(_row("clockwork_heart")._veil.visible)
 
 
-func test_corner_folded_while_secrets_remain() -> void:
-	assert_true(_page("hourglass")._corner.visible)
-	_own_all()
-	assert_false(_page("hourglass")._corner.visible)
-
-
-func test_eyelets_hide_while_turning() -> void:
-	screen.open_tab("pact")
-	assert_false(screen._page._eyelets.visible, "w ruchu bez oczek")
-	await wait_seconds(0.7)
-	assert_true(screen._page._eyelets.visible)
+func test_eyelets_never_move() -> void:
+	await wait_seconds(1.5)  # koniec wjazdu ekranu
+	var at := (screen._page._eyelets.get_child(0) as Control).global_position
+	for k: String in ["pact", "machines"]:
+		screen.open_tab(k)
+		for i in 4:
+			await wait_seconds(0.1)
+			assert_true(screen._page._eyelets.is_visible_in_tree(), "oczka widać także w ruchu")
+			assert_eq((screen._page._eyelets.get_child(0) as Control).global_position, at, "oczka stoją")
+		await wait_seconds(0.4)
 
 
 func test_columns_line_up() -> void:

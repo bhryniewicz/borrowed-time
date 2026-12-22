@@ -5,8 +5,9 @@
 # poziomach coraz mocniej czerwony) o obszarpanych brzegach: `level_photo_edge_N` leży na zdjęciu i zakrywa je
 # papierem druku aż do linii rozdarcia. Niżej nazwa, jedno zdanie, najlepszy czas zamknięcia i pole pieczątki –
 # odcisk `undevil_stamp` tylko na zaliczonym poziomie. Pismo: krój dokumentów (DocFont).
-# Klik = od razu start (`picked`); przycisku nie ma. Zablokowany: sam pusty formularz (LevelOrderBlank) w zwykłym
-# świetle – bez zdjęcia, nazwy i opisu; kłódka na środku druku, warunek w dymku po wskazaniu, klik szarpie kłódką.
+# Klik = od razu start (`picked`); przycisku nie ma. Zablokowany: sam pusty formularz (LevelOrderBlank), przyciemniony
+# – bez zdjęcia, nazwy i opisu; kłódka na środku druku, warunek w dymku po wskazaniu, klik szarpie kłódką.
+# Góra i dół papieru są wyrwane, na każdym poziomie inaczej (SHEETS).
 # Wskazanie ustawia ekran (`point`), wygląd wg `hover_style`:
 #   1 – druk unosi się, cień pod nim rośnie, pozostałe otwarte przygasają,
 #   2 – druki leżą lekko krzywo; wskazany wysuwa się do góry, prostuje, a jego pasek zapala się jaśniejszym bordo.
@@ -19,6 +20,7 @@ signal picked(level: int)
 signal hovered(level: int, on: bool)
 
 const SIZE := Vector2(540, 812)
+const SHEETS: Array[StringName] = [&"level_order_sheet", &"level_order_sheet_2", &"level_order_sheet_3"]
 const X := 36.0
 const W := 474.0
 const BAND := Rect2(28, 22, 490, 27)  # pasek nagłówka na papierze (gen_level_orders.py: sheet)
@@ -37,6 +39,8 @@ const DOT_GAP := 6.0
 const ACCENT: Array[float] = [0.0, 0.42, 0.85]  # zabarwienie zdjęcia na poziomach 1–3
 const ACCENT_SHADER := preload("res://shaders/level_photo_accent.gdshader")
 const ACCENT_S := 0.35  # po namalowaniu czerwień wsiąka w zdjęcie
+const LOCKED_DIM := 0.45  # zablokowany druk przyciemniony, na nim ciemna kłódka (autor 22.12.2026)
+const LOCK_DIM := 0.74
 const LOCK := 168.0  # `level_glyph_locked` ×LOCK_K – spina cały druk, nie samo zdjęcie
 const LOCK_K := 2.0
 const TIP_W := 380.0
@@ -94,7 +98,7 @@ func setup(circle: int, p_art_id: StringName, lv: Dictionary) -> void:
 	mouse_default_cursor_shape = Control.CURSOR_ARROW if locked else Control.CURSOR_POINTING_HAND
 	_body = _layer(self)
 	_body.pivot_offset = SIZE * 0.5
-	var paper := UiAssets.texture(&"level_order_sheet", Vector2i(SIZE))
+	var paper := UiAssets.texture(SHEETS[clampi(level, 1, SHEETS.size()) - 1], Vector2i(SIZE))
 	_shadow = LevelPaper.art(paper, Rect2(Vector2.ZERO, SIZE))
 	_shadow.modulate = Color(Pal.VOID, SHADOW_A)
 	_body.add_child(_shadow)
@@ -283,6 +287,7 @@ func _add_lock() -> void:
 	lock = LevelPaper.art(UiAssets.texture(&"level_glyph_locked", Vector2i(84, 84)),
 		Rect2((SIZE - Vector2.ONE * LOCK) * 0.5, Vector2.ONE * LOCK))
 	lock.name = "Lock"
+	lock.modulate = LevelPaper.shade(LOCK_DIM)
 	lock.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	lock.pivot_offset = lock.size * 0.5
 	_body.add_child(lock)
@@ -310,7 +315,9 @@ func _apply(animate: bool) -> void:
 	var st: Dictionary = STYLES[hover_style]
 	var up := _lit and not locked
 	var calm := Settings.reduce_motion
-	var dim: float = 0.0 if up or locked or _filling else (st["muted"] if _muted else st["idle"])
+	var dim: float = 0.0 if up or _filling else (st["muted"] if _muted else st["idle"])
+	if locked and not _filling:
+		dim = LOCKED_DIM
 	var goal := {
 		"_body:position:y": -float(st["lift"]) if up and not calm else 0.0,
 		"_body:rotation": 0.0 if up or calm else deg_to_rad(float(st["tilt"][(level - 1) % 3])),

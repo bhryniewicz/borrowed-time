@@ -140,34 +140,24 @@ func test_begin_opens_level_select_with_character() -> void:
 	assert_eq(str(rec.events[0]["p"].get("source", "")), "choose_character")
 
 
-func test_begin_is_small_arrow_with_tip() -> void:
-	for wrap: StringName in [ArrowButton.STONE, ArrowButton.STAMP, ArrowButton.SEAL, ArrowButton.TICKET]:
-		ArrowButton.wrap = wrap
-		var s := _screen("butcher")
-		var b := s.get_node("BeginLife") as ArrowButton
-		assert_eq(b.text, "", "sama strzałka")
-		assert_eq(b.tip_text(), tr("UI_BEGIN"), "napis w dymku, %s" % wrap)
-		assert_false(b.disabled)
-		assert_true(b.size.x <= 96.0 and b.size.y <= 96.0, "mały przycisk")
-		assert_true(Rect2(0, 0, 1920, 1080).encloses(Rect2(b.position, b.size)), "w kadrze, %s" % wrap)
-		assert_false(b._tip.visible)
-		b.mouse_entered.emit()
-		assert_true(b._tip.visible, "dymek po najechaniu")
-		assert_lte(b._tip.global_position.x + b._tip.size.x, b.global_position.x, "dymek obok, nie na przycisku")
-		b.mouse_exited.emit()
-		assert_false(b._tip.visible)
-	ArrowButton.wrap = ArrowButton.STONE
-
-
-func test_begin_tip_for_keyboard() -> void:
+func test_begin_is_plain_arrow() -> void:
 	var b := _screen("butcher").get_node("BeginLife") as ArrowButton
-	var k := InputEventKey.new()
-	k.keycode = KEY_RIGHT
-	k.pressed = true
-	b._input(k)
-	assert_true(b._tip.visible, "klawiatura – dymek przy domyślnej akcji")
-	b._input(InputEventMouseMotion.new())
-	assert_false(b._tip.visible, "mysz – tylko po najechaniu")
+	assert_eq(b.text, "", "sama strzałka")
+	assert_eq(b.tip_text(), tr("UI_BEGIN"))
+	assert_false(b.disabled)
+	assert_true(b.size.x <= 112.0 and b.size.y <= 112.0, "mały przycisk")
+	assert_true(Rect2(0, 0, 1920, 1080).encloses(Rect2(b.position, b.size)), "w kadrze")
+	var at := b.position
+	b.mouse_entered.emit()
+	assert_false(b._tip.visible, "najechanie bez dymku")
+	assert_eq(b._state(), "_hover")
+	assert_eq(b.position, at, "bez ruchu")
+	b.disabled = true
+	b.caption = "powód"
+	assert_true(b._tip.visible, "nieaktywny mówi, dlaczego")
+	assert_lte(b._tip.global_position.x + b._tip.size.x, b.global_position.x, "dymek obok, nie na przycisku")
+	b.mouse_exited.emit()
+	assert_false(b._tip.visible)
 
 
 func test_one_light_colour_per_character() -> void:

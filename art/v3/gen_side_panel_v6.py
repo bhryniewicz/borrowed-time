@@ -128,7 +128,7 @@ TAB_SRC = {
 # PROSTOKĄTNEJ części światła: od nasady łuku (~892, ściany pionowe) do podstawy (~1004); geometryczny środek całego
 # światła (926) był optycznie za wysoko przez zwężający się szczyt (autor 18.12.2026). Gra stawia tu środek ikony
 # (`_tab_icon_c`, PanelTabButton).
-TAB_ICON_C = {"tab_machines": [157, 948], "tab_shop": [260, 948], "tab_soon": [362, 948]}
+TAB_ICON_C = {"tab_machines": [158, 948], "tab_shop": [260, 948], "tab_soon": [362, 948]}
 
 
 def _lever_masks(w: int, h: int, grow: float) -> tuple:
@@ -263,6 +263,37 @@ def _clear_cur_icons(im: Image.Image) -> Image.Image:
     return Image.fromarray(res, "RGBA")
 
 
+# 22.12.2026 (autor: „w środkowym łuku dziwny kwadrat”): łata po koronie zostawiała ciemniejszy prostokąt z fałszywą
+# krawędzią z lewej. Proste ściany środkowej wnęki (px ramy) = lewa połowa z prawego łuku, prawa z lewego (ta sama
+# strona kolumny, więc ten sam cień); brzegi góra/dół i szew środka wtopione losowym ditherem, bez nowych kolorów.
+NICHE = (216, 906, 304, 992)  # x0, y0, x1, y1
+NICHE_SRC_L, NICHE_SRC_R = 328, 194  # lewa krawędź wnęki prawego łuku; prawa krawędź (wyłącznie) lewego
+NICHE_FADE = 9
+
+
+def _fix_shop_niche(im: Image.Image) -> Image.Image:
+    a = np.array(im)
+    x0, y0, x1, y1 = NICHE
+    w, mid = x1 - x0, (x1 - x0) // 2
+    band = a[y0:y1]
+    don = np.zeros((y1 - y0, w, a.shape[2]), a.dtype)
+    lsrc = band[:, NICHE_SRC_L:NICHE_SRC_L + mid + 8]
+    rsrc = band[:, NICHE_SRC_R - (w - mid) - 8:NICHE_SRC_R]
+    rng = np.random.default_rng(22)
+    yy, xx = np.mgrid[0:y1 - y0, 0:w]
+    left = xx < mid + (rng.random(xx.shape) - 0.5) * 16
+    don[:, :mid + 8] = np.where(left[:, :mid + 8, None], lsrc, don[:, :mid + 8])
+    tail = ~left[:, mid - 8:]
+    don[:, mid - 8:] = np.where(tail[..., None], rsrc, don[:, mid - 8:])
+    edge = np.minimum(yy, y1 - y0 - 1 - yy)
+    use = rng.random(xx.shape) < (edge + 1) / NICHE_FADE
+    # głowice i bazy kolumn wystają w światło – tam (jasny kamień oryginału przy brzegu) bez zmian
+    side = (xx < 9) | (xx >= w - 9)
+    use &= ~(side & (edge < NICHE_FADE + 4))
+    a[y0:y1, x0:x1][use] = don[use]
+    return Image.fromarray(a, im.mode)
+
+
 def main() -> None:
     im = Image.open(SRC).convert("RGBA")
     if not CUR_BAKE:
@@ -285,6 +316,7 @@ def main() -> None:
     if FLAG_KEEP_SRC:
         big, n_flag = keep_flags(raw, big)
         print(f"sztandary z obrazu źródłowego: {n_flag} px poza paletą")
+    big = _fix_shop_niche(big)
     OUT.mkdir(parents=True, exist_ok=True)
     lever_slots = {}
     for name, part in (("lever_rod", rod), ("lever_knob", knob)):

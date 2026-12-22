@@ -1,9 +1,9 @@
-# Zrzuty kontrolne M4 (Grafik): Zaplecze, okno Klucza, Lombard (D249), kryształ w Maszynie, zakładki i
+# Zrzuty kontrolne M4 (Grafik): Zaplecze, okno Klucza, Lombard (D249), kryształ w Maszynie i
 # żetony – w prawdziwej grze (main.tscn). Stan przez GameAPI (start_life, debug F8/F9, decide); waluty na start
 # tylko w tej scenie (Run.earn – jak profil testowy). Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/m4_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
-#   --quit-after 8 -- --state=backroom|backroom_open|key|pawnshop|
-#   pawnshop_last|pawnshop_head|crystal|tab_crystals|tab_rooms|chips|cellar (sama Piwnica)
+#   --quit-after 8 -- --state=backroom|backroom_open|stub|key|pawnshop|
+#   pawnshop_last|pawnshop_head|crystal|chips|cellar (sama Piwnica)
 #   [--locale=pl]
 extends Node
 
@@ -43,6 +43,12 @@ func _setup() -> void:
 			var kb := _find(get_tree().root, "BackroomScreen")
 			if kb != null:
 				kb.call(&"open_key_popup", "workshop")
+		"stub":  # okno pomieszczenia bez makiety (Złomowisko)
+			_decide(&"use_key", {"target": "workshop"})
+			_decide(&"build_room", {"room": "scrapyard"})
+			_decide(&"open_backroom")
+			await _frames(2)
+			_decide(&"open_room", {"room": "scrapyard"})
 		"backroom_open", "pawnshop", "pawnshop_last", "pawnshop_head":
 			_decide(&"use_key", {"target": "workshop"})
 			_decide(&"build_room", {"room": "scrapyard"})
@@ -63,14 +69,10 @@ func _setup() -> void:
 			await _frames(3)
 			var cellar := _find(get_tree().root, "Cellar")
 			cellar.call(&"_open_popup", _first_machine())
-		"tab_crystals", "tab_rooms", "chips":
+		"chips":
 			_decide(&"sacrifice", {"part": "ear"})
 			_decide(&"sacrifice", {"part": "finger"})
 			_decide(&"sacrifice", {"part": "finger"})
-			await _frames(2)
-			var rp := _find(get_tree().root, "SidePanel")  # v3 J4: kryształy w liście BUILD, pomieszczenia – drzwi
-			if rp != null and _state != "chips":
-				rp.call(&"open_category", &"build")
 
 
 ## Akcja z available_actions o tym id i pasujących params (debug: params z listy).

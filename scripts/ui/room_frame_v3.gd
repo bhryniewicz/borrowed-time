@@ -117,7 +117,7 @@ func _build_top() -> void:
 	bar.position = TOP.position
 	bar.size = TOP.size
 	add_child(bar)
-	# 15.11: BACK TO THE CELLAR – mała strzałka ArrowButton 64 px (napis i ESC w dymku)
+	# 15.11: BACK TO THE CELLAR – mała strzałka ArrowButton 64 px
 	var back := ArrowButton.back_small("UI_BR_BACK_CELLAR")
 	back.focus_mode = Control.FOCUS_NONE
 	back.position = Vector2(30, 10)

@@ -10,7 +10,8 @@ signal picked(key: String)
 signal pointed(key: String, on: bool)
 
 const HIDDEN := 22.0  # część wsunięta pod okładkę
-const ICON := 48.0
+const ICON := 52.0
+const ICON_X := 54.0  # środek ikony: połowa papieru między okładką a postrzępionym skrajem
 const CELL := Vector2(144, 96)  # pole atlasu i zakładka w nim (gen_staff_file.py: CELL, CELL_AT)
 const CELL_AT := Vector2(16, 6)
 const SHAPES := 8
@@ -29,7 +30,7 @@ func _init(tab_key: String, tab_size: Vector2) -> void:
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_icon = UiAssets.boxed(StringName("staff_tab_" + tab_key), Vector2(ICON, ICON))
-	_icon.position = Vector2(HIDDEN + (tab_size.x - HIDDEN - ICON) * 0.5, (tab_size.y - ICON) * 0.5).round()
+	_icon.position = Vector2(ICON_X - ICON * 0.5, (tab_size.y - ICON) * 0.5).round()
 	add_child(_icon)
 	mouse_entered.connect(_point.bind(true))
 	mouse_exited.connect(_point.bind(false))

@@ -46,7 +46,6 @@ func _ready() -> void:
 	var note := _note(n)
 	add_child(note)
 	var b := ArrowButton.forward("UI_CONTINUE_CAPS")
-	b.default_action = true
 	b.name = "Continue"
 	b.focus_mode = Control.FOCUS_NONE
 	b.pressed.connect(_continue)

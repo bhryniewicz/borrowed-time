@@ -1,10 +1,11 @@
 # Piwnica 1920×1080 (M1: rama, tablica, prawy panel HUD, dymek demona, LAST CHANCE, TIME PAUSED; M2: ściana z Zsypem
-# i pierścieniami, posadzka z Maszynami, gra ręczna, ekran Budowy, plamy). Spec: docs/grafika/ekrany/cellar.md,
+# i pierścieniami, posadzka z Maszynami, gra ręczna, plamy). Spec: docs/grafika/ekrany/cellar.md,
 # makieta ScreenCellar.html (v4, wariant D – system designu, D56).
 # Gra ręczna (M2 §7): klik ofiary → podświetlenie wolnych Maszyn (preview z available_actions) → klik Maszyny =
 # `GameAPI.decide(place_victim)`; przeciąganie ofiary na Maszynę – ta sama akcja; Esc / PPM / klik w posadzkę
 # anuluje. Zaznaczenie to stan UI, nie gry. Klik Maszyny bez zaznaczenia → dymek z `DISMANTLE`.
-# Ekran Budowy: pauzę robi akcja `open_build` / `close_screen` (Q-043) – Piwnica pokazuje scenę po `screen_opened`.
+# Maszyny (22.12.2026, decyzja autora): stary Warsztat (BuildScreen) usunięty – wejście tylko zębatką w prawym panelu
+# (zakładka MASZYNY, PanelTabs). Akcja `open_build` logiki nie ma własnego ekranu → `_redirect_build`.
 # M4: ekrany-nakładki pola gry (RoomLayer 1416×960): Lada (`counter`, pauza w akcji), Zaplecze (`backroom`),
 # Lombard Ciała (`pawnshop`, D249), Złomowisko (`scrapyard` – okno-stub) – stos jak Run.screens:
 # `screen_opened` dokłada ekran,
@@ -38,7 +39,6 @@
 # Komponenty same czytają stan (Run.snapshot(), Hourglass, Settings) i słuchają EventBus; nic tu nie liczy reguł.
 extends Control
 
-const BUILD := preload("res://scenes/screens/build/build_screen.tscn")
 ## id ekranu z `screen_opened` → scena nakładki pola gry (M4)
 const ROOM_SCREENS := {
 	"backroom": "res://scenes/screens/backroom/backroom_screen.tscn",
@@ -99,7 +99,6 @@ const SHOW_WAVE_TIMER := false
 @onready var _wall: WallView = %Wall
 @onready var _walkers: Control = %Walkers
 @onready var _overlay: Control = %Overlay
-@onready var _build_layer: Control = %BuildLayer
 @onready var _room_layer: Control = %RoomLayer
 
 var _selected := -1
@@ -113,7 +112,6 @@ var _dragging := false
 var _ghost: Damned = null
 var _targets_dirty := false
 var _popup: MachinePopup = null
-var _build: BuildScreen = null
 var _shake_t := 0.0
 var _world_pos := Vector2.ZERO
 var _toasts: Array[Dictionary] = []  # {node, t, machine, slot}
@@ -685,7 +683,7 @@ func _on_dismantle(machine_id: int) -> void:
 	_close_popup()
 
 
-# --- ekran Budowy -------------------------------------------------------------------------------------------------
+# --- ekrany gry --------------------------------------------------------------------------------------------------
 
 func _on_screen_opened(p: Dictionary) -> void:
 	var sid := str(p.get("id", ""))
@@ -698,15 +696,19 @@ func _on_screen_opened(p: Dictionary) -> void:
 	if ROOM_SCREENS.has(sid) or SCHEM_SCREENS.has(sid):
 		_open_room_screen(sid, {"schematic": str(p["schematic"])} if p.has("schematic") else {})
 		return
-	if sid != "build":
+	if sid == "build":
+		_redirect_build.call_deferred(str(p.get("machine", "")))
+
+
+## Ekran `build` logiki nie ma sceny (nic w UI go nie otwiera): zdejmujemy go ze stosu, żeby nie blokował zakładek,
+## i otwieramy zakładkę MASZYNY.
+func _redirect_build(machine: String) -> void:
+	if Run.screen() != &"build":
 		return
-	_close_build()
-	_cancel()
-	_close_popup()
-	_build = BUILD.instantiate() as BuildScreen
-	_build.setup({"machine": str(p.get("machine", ""))})
-	_build.close_requested.connect(func() -> void: GameAPI.decide({"id": "close_screen"}))
-	_build_layer.add_child(_build)
+	GameAPI.decide({"id": "close_screen"})
+	var tabs := (%SidePanel as SidePanelJ4).tabs()
+	if tabs != null:
+		tabs.open(&"machines", {"machine": machine})
 
 
 func _on_screen_closed(p: Dictionary) -> void:
@@ -716,9 +718,6 @@ func _on_screen_closed(p: Dictionary) -> void:
 		return
 	if sid == "envelope":
 		_close_envelope()
-		return
-	if sid == "build":
-		_close_build()
 		return
 	for i in range(_rooms.size() - 1, -1, -1):
 		if str(_rooms[i]["id"]) == sid:
@@ -822,12 +821,6 @@ func _close_rooms() -> void:
 	_rooms.clear()
 
 
-func _close_build() -> void:
-	if _build != null:
-		_build.queue_free()
-		_build = null
-
-
 ## M12: cel wstrząsu ScreenFX = CanvasLayer z ekranami (całe piksele, max 2 px; off przy reduce_motion / shake off).
 func _bind_screen_fx() -> void:
 	if ScreenFX.instance == null:
@@ -840,7 +833,6 @@ func _bind_screen_fx() -> void:
 
 
 func _on_life_started(_p: Dictionary) -> void:
-	_close_build()  # Q-043 p. 8: nowe życie czyści stos ekranów bez screen_closed
 	_credit_offer.reset()
 	_close_rooms()
 	_close_envelope()
@@ -885,7 +877,7 @@ func _gui_input(e: InputEvent) -> void:
 func _input(e: InputEvent) -> void:
 	if not e.is_action_pressed(&"toggle_backroom") or e.is_echo() or not is_visible_in_tree():
 		return
-	if not Run.is_alive or _envelope != null or _shackle_pick != null or _build != null:
+	if not Run.is_alive or _envelope != null or _shackle_pick != null:
 		return
 	if not _rooms.is_empty():
 		if str(_rooms.back()["id"]) == "backroom":
@@ -917,7 +909,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			(top as BackroomScreen).close_key_popup()
 		elif top != null and top.has_method(&"has_popup") and bool(top.call(&"has_popup")):
 			top.call(&"close_popup")
-		elif _build != null or not _rooms.is_empty():
+		elif not _rooms.is_empty():
 			GameAPI.decide({"id": "close_screen"})
 		elif _popup != null or _helper_popup != null:
 			_close_popup()

@@ -22,7 +22,10 @@ nie skalowana po rastrze) tak, by jej niepuste piksele z obrysem zajmowały dok�
 płótna 32×36) – wszystkie trzy ikony mają tę samą wielkość optyczną, a środek płótna = środek ikony.
 Warianty stanu (`-lit`, `-off`, `-ready`) używają przekształcenia ikony bazowej.
 
-Wyjście: assets/ui/side_panel/v6/tabs/tab-<id>[-stan].png + podgląd art/previews/panel_tab_icons.png (×3).
+22.12.2026: STARE ikony – grę zasila gen_panel_tab_mono.py (jednokolorowe, ciemnoszare); ten plik zostaje jako
+silnik brył dla gen_panel_cur_icons.py i gen_panel_crests.py.
+
+Wyjście: art/v3/src/panel_tabs_stare/tab-<id>[-stan].png + podgląd art/previews/panel_tab_icons.png (×3).
 Użycie: python3 art/v3/gen_panel_tab_icons.py
 """
 import json
@@ -33,7 +36,7 @@ from PIL import Image, ImageDraw
 from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "assets/ui/side_panel/v6/tabs"
+OUT = ROOT / "art/v3/src/panel_tabs_stare"  # 22.12.2026: w grze ikony z gen_panel_tab_mono.py
 PREVIEW = ROOT / "art/previews/panel_tab_icons.png"
 LW, LH = 32, 36  # siatka malarskich pikseli
 SS = 8  # nadpróbkowanie

@@ -62,7 +62,7 @@ ALARM_OK = ("impact_", "uderzenie", "seed")
 #    smugi i dym – kolor KAŻDEGO piksela nadal = token, ale alfa ciągła (przejścia między tokenami tylko przez
 #    przezroczystość przy filtrze liniowym). Spoczynek (reel_idle_*) i symbole UI zostają ściśle 0/255.
 SOFT = ("reels/reel_win_", "reels_bonus/reel_win_")
-NATIVE = ("reels_banner/", "reels_prize/", "reels_plaque/", "reels_scrolls/", "reels_prize_v2/")   # reels_prize_v2: gen_v2.py v3 (18.12.2026) – tokenize() w generatorze   # reels_prize: nagroda/gen.py rysuje w 21 tokenach   # komunikat v2 (gen_v2.py, 17.12.2026): taśmy już pikselowe i w 21 tokenach
+NATIVE = ("reels/", "reels_banner/", "reels_prize/", "reels_plaque/", "reels_scrolls/", "reels_prize_v2/")   # reels: reels_symbole.py zapisuje taśmy w tokenach (22.12.2026)   # reels_prize_v2: gen_v2.py v3 (18.12.2026) – tokenize() w generatorze   # reels_prize: nagroda/gen.py rysuje w 21 tokenach   # komunikat v2 (gen_v2.py, 17.12.2026): taśmy już pikselowe i w 21 tokenach
 DARK = ["ink", "void-deep", "iron-shadow", "void"]
 RED = DARK + ["scab-deep", "scab-dark", "scab", "blood"]
 BONE = ["void", "scab-deep", "scab-dark", "flesh-dark", "flesh", "bone-shade", "bone"]

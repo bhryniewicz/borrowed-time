@@ -39,13 +39,13 @@ const SPARK_GRAV := 2600.0
 const BAR_PITCH := 112.0
 ## id ekranu (screen_opened/closed) → animacja (D185 przypisanie; ROBOCZE: upgrade_tree – sand jak Maszyna).
 const ANIM_BY_SCREEN := {
-	"build": &"sand", "upgrade_tree": &"sand",
+	"upgrade_tree": &"sand",
 	"scar_tree": &"ink",
 	"envelope": &"veil", "backroom": &"veil", "pawnshop": &"veil", "alembic": &"veil",
 	"hooks": &"veil", "scrapyard": &"veil",
 	"hand": &"veil",
 	# zakładki prawego panelu (PanelTabs): krata piwnicy (17.12.2026, zamiast żaluzji)
-	"tab_machines": GATE, "tab_shop": GATE, "tab_alembic": GATE, "tab_soon": GATE,
+	"tab_machines": GATE, "tab_shop": GATE, "tab_alembic": GATE,
 }
 ## Ręka – veil przyspieszony (450 → 300 ms).
 const SPEED_BY_SCREEN := {"hand": 1.5}

@@ -2,8 +2,9 @@
 # PanelTabs (jak klik w ikonę MASZYN na prawym panelu – ikona w stanie aktywnym). Zasoby dosypane, żeby część Maszyn
 # była do kupienia. Bez zapisu Meta, bez samouczka.
 # Użycie: godot --path . res://tests/scenes/machines_tab_probe.tscn --write-movie <out>.png --fixed-fps 5 \
-#   --quit-after 3 -- [--hover=<machine_id>] [--poor] [--sweep] [--locale=pl]
+#   --quit-after 3 -- [--hover=<machine_id>] [--poor] [--sweep] [--all] [--locale=pl]
 #   --hover – najechanie i klik w eksponat (wybór: scena + karta-pergamin z BUILD albo stanem bez schematu);
+#   --all – wszystkie schematy odblokowane (komplet ikon Maszyn);
 #   --poor – bez dosypanych zasobów; --sweep (film): kursor po kilku Maszynach (najechanie, wybór), BUILD na karcie
 #   gotowej, powrót do Piwnicy.
 extends Node
@@ -17,6 +18,7 @@ const SWEEP := [[1.2, "hover", &"sand_cage"], [1.7, "click", &"sand_cage"], [2.9
 var _hover := &""
 var _poor := false
 var _sweep := false
+var _all := false
 var _locale := ""
 var _t := 0.0
 var _steps: Array = []
@@ -31,6 +33,8 @@ func _ready() -> void:
 			_hover = StringName(a.get_slice("=", 1))
 		elif a == "--poor":
 			_poor = true
+		elif a == "--all":
+			_all = true
 		elif a == "--sweep":
 			_sweep = true
 		elif a.begins_with("--locale="):
@@ -51,6 +55,8 @@ func _build() -> void:
 		Run.earn(&"blood", 900, &"probe")
 		Run.earn(&"souls", 100, &"probe")
 		Run.scrap = 10
+	if _all:
+		GameAPI.decide({"id": "debug_buy_schematics"})
 	var tabs := find_children("*", "PanelTabs", true, false)[0] as PanelTabs
 	tabs.open(&"machines")
 	if _sweep:

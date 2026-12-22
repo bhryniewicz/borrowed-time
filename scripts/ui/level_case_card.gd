@@ -1,10 +1,10 @@
-# LevelCaseCard – teczka jednego Kręgu na tablicy Kręgów (wybór poziomu, krok 1).
-# Dane: wpis `levels.circles[]` ze snapshotu.
-# Otwarta: zdjęcie (mini art Kręgu), nazwa i jedno zdanie opisu. Krąg zrobiony (`done`): zdjęcie
-# przygasa, a na nim sam odcisk `undevil_stamp`. Stan trzech poziomów widać dopiero w środku (LevelOrderForm).
-# Zamknięty Krąg: ciemna teczka przewiązana sznurem z kłódką na środku; warunek w dymku po wskazaniu.
-# Wskazana (`point` – klawiatura, pad, mysz): z teczki u góry po prawej wysuwa się dokument, nic więcej.
-# Klik / `activate`: `picked` albo szarpnięcie kłódki.
+# LevelCaseCard – teczka jednego Kręgu na tablicy Kręgów (wybór poziomu, krok 1; wybór i uwagi autora 22.12.2026).
+# Dane: wpis `levels.circles[]` ze snapshotu. Każdy Krąg ma swój znak (gen_level_cases.py: GLYPHS).
+# Otwarta: zdjęcie (mini art Kręgu), nazwa, obok niej znak odbity tuszem i jedno zdanie; bez numeru Kręgu, nazwy firmy
+# i stanu poziomów. Krąg zrobiony (`done`): zdjęcie przygasa, a na nim odcisk `undevil_stamp`.
+# Zamknięta: w cieniu, związana sznurkiem, na węźle lakowa pieczęć z tym samym znakiem; warunek w dymku po wskazaniu.
+# Wskazanie (`point` – klawiatura, pad, mysz): otwarta unosi się i wysuwa dokument, zamknięta trochę się rozjaśnia.
+# Klik / `activate`: `picked` albo szarpnięcie zamkniętej teczki. Grafiki: `level_case_*` (art/v3/gen_level_cases.py).
 class_name LevelCaseCard
 extends Control
 
@@ -12,25 +12,38 @@ signal picked(circle: int)
 signal hovered(circle: int, on: bool)
 
 const SIZE := Vector2(340, 388)
-const ART := Rect2(20, 52, 300, 169)
-const DOC := Rect2(174, 20, 154, 150)  # dokument w teczce; wystaje 12 px nad okładkę
+const BODY_Y := 32.0  # nad okładką wystaje tylko zakładka
+const ART := Rect2(20, 50, 300, 170)  # = ART w gen_level_cases.py
+const DOC := Rect2(165, 40, 160, 330)  # obok zakładki
 const DOC_OUT := 34.0
-const DOC_S := 0.16
-const TITLE_Y := 254.0
-const TITLE_PX := 24
-const DESC_Y := 292.0
+const SHADOW_M := 32.0
+const TITLE_Y := 243.0
+const TITLE_PX := 34
+const TITLE_MIN_PX := 24
+const DESC_Y := 289.0
 const DESC_PX := 20
-const DESC_LEAD := 2  # odstęp wierszy opisu
+const TEXT_W := 296.0
+const MARK := Rect2(267, 232, 50, 50)  # znak Kręgu obok nazwy
+const MARK_DEG := -8.0
+const MARK_GAP := 10.0
 const STAMP_DEG := -7.0
 const STAMP_SHADE := 0.62  # zdjęcie pod pieczątką
-const LOCK := 84.0
-const LOCK_C := Vector2(170, 210)  # skrzyżowanie sznurów (gen_level_orders.py)
-const SEALED_DIM := 0.31  # zaplombowane w cieniu – otwarta teczka świeci jako jedyna
+const SEAL := 128.0  # grafika z marginesem, sama pieczęć ok. 92 px
+const SEAL_C := Vector2(170, 200)  # węzeł (gen_level_cases.py: KNOT)
+const SEAL_DIM := 0.6  # pieczęć przygasa słabiej niż teczka
+const DIM: Array[float] = [0.56, 0.38]  # zamknięta: spoczynek, wskazana
+const LIFT := 12.0
+const MOVE_S := 0.2
+const SHADOW_A := 0.75
 
 var circle := 1
 var open := false
+var _body: Control
+var _shadow: TextureRect
 var _doc: Control
-var _lock: TextureRect
+var _cover: Control
+var _dark: Control  # to, co przyciemnia zamknięcie (bez pieczęci)
+var _seal: TextureRect
 var _tip: Control
 var _pointed := false
 var _tw: Tween
@@ -44,53 +57,103 @@ func setup(c: Dictionary) -> void:
 	size = SIZE
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if open else Control.CURSOR_ARROW
-	if open:
-		_doc = LevelPaper.backing(&"level_folder_doc", DOC.size)
-		_doc.name = "Doc"
-		_doc.position += DOC.position
-		add_child(_doc)
-	var back := LevelPaper.backing(&"level_folder" if open else &"level_folder_sealed", SIZE)
-	if not open:
-		back.modulate = LevelPaper.shade(SEALED_DIM)
-	add_child(back)
+	_shadow = LevelPaper.art(UiAssets.texture(&"level_case_shadow", Vector2i(404, 452)),
+		Rect2(Vector2.ONE * -SHADOW_M, SIZE + Vector2.ONE * SHADOW_M * 2.0))
+	_shadow.modulate.a = SHADOW_A
+	add_child(_shadow)
+	_body = _layer(self)
 	if open:
 		_build_open(c)
 	else:
 		_build_sealed(c)
 	mouse_entered.connect(func() -> void: hovered.emit(circle, true))
 	mouse_exited.connect(func() -> void: hovered.emit(circle, false))
+	_apply(false)
 
+
+# --- otwarta ---
 
 func _build_open(c: Dictionary) -> void:
-	add_child(LevelPaper.rect(Rect2(ART.position + Vector2(3, 5), ART.size).grow(4), Color(Pal.INK, 0.5)))
-	add_child(LevelPaper.rect(ART.grow(4), Pal.FLESH_DARK))
-	add_child(LevelPaper.rect(ART.grow(1), Pal.INK))
-	add_child(LevelPaper.art(LevelPaper.scaled(StringName(str(c.get("art_id", ""))), Vector2i(ART.size)), ART))
-	add_child(LevelPaper.ink(LevelPaper.circle_name(str(c.get("name_key", ""))), TITLE_PX,
-		Pal.BONE, Rect2(20, TITLE_Y, 300, 30)))
-	var desc := LevelPaper.body(tr(str(c.get("desc_key", "UI_CIRCLE_DESC_%d" % circle))), Pal.FLESH,
-		Rect2(20, DESC_Y, 300, 84))
-	desc.add_theme_font_size_override(&"font_size", DESC_PX)
-	desc.add_theme_constant_override(&"line_spacing", DESC_LEAD)
-	add_child(desc)
+	_add_board(_body, "back")
+	_doc = LevelPaper.backing(&"level_case_doc", DOC.size)
+	_doc.name = "Doc"
+	_doc.position += DOC.position
+	_body.add_child(_doc)
+	_cover = _layer(_body)
+	_add_board(_cover, "cover")
+	_cover.add_child(LevelPaper.rect(ART.grow(1), Pal.INK))
+	_cover.add_child(LevelPaper.art(LevelPaper.cropped(StringName(str(c.get("art_id", ""))), [0.5, 0.5, 1.0],
+		Vector2i(ART.size)), ART))
+	var x := (SIZE.x - TEXT_W) * 0.5
+	var title := _type(LevelPaper.circle_name(str(c.get("name_key", ""))), TITLE_PX, true, Pal.INK,
+		Rect2(x, TITLE_Y, MARK.position.x - MARK_GAP - x, 40))
+	title.name = "Title"
+	_cover.add_child(title)
+	_add_mark()
+	var desc := LevelPaper.body(tr(str(c.get("desc_key", "UI_CIRCLE_DESC_%d" % circle))), Pal.SCAB_DEEP,
+		Rect2(x, DESC_Y, TEXT_W, 78))
+	desc.name = "Desc"
+	DocFont.apply(desc, DESC_PX)
+	desc.add_theme_constant_override(&"line_spacing", 0)
+	_cover.add_child(desc)
 	if bool(c.get("done", false)):  # cała teczka zrobiona
-		add_child(LevelPaper.rect(ART, Color(Pal.INK, STAMP_SHADE)))
-		var stamp := LevelPaper.stamp(ART.grow_individual(-24, -12, -24, -12), STAMP_DEG)
+		_cover.add_child(LevelPaper.rect(ART, Color(Pal.INK, STAMP_SHADE)))
+		var stamp := LevelPaper.stamp(ART.grow_individual(-24, -10, -24, -10), STAMP_DEG)
 		stamp.name = "Done"
-		add_child(stamp)
+		_cover.add_child(stamp)
 
+
+## Znak Kręgu odbity bordowym tuszem.
+func _add_mark() -> void:
+	var m := LevelPaper.art(UiAssets.texture(StringName("level_case_mark_%d" % circle), Vector2i(100, 100)), MARK)
+	m.name = "Mark"
+	m.modulate = Pal.SCAB
+	m.pivot_offset = MARK.size * 0.5
+	m.rotation_degrees = MARK_DEG
+	_cover.add_child(m)
+
+
+# --- zamknięta ---
 
 func _build_sealed(c: Dictionary) -> void:
-	_lock = LevelPaper.art(UiAssets.texture(&"level_glyph_locked", Vector2i(84, 84)),
-		Rect2(LOCK_C - Vector2.ONE * LOCK * 0.5, Vector2.ONE * LOCK))
-	_lock.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	add_child(_lock)
+	_dark = _layer(_body)
+	_add_board(_dark, "sealed")
+	_seal = LevelPaper.art(UiAssets.texture(StringName("level_case_seal_%d" % circle), Vector2i(128, 128)),
+		Rect2(SEAL_C - Vector2.ONE * SEAL * 0.5, Vector2.ONE * SEAL))
+	_seal.name = "Seal"
+	_body.add_child(_seal)
 	var levels: Array = c.get("levels", [])
 	if not levels.is_empty():
 		_tip = LevelPaper.tip(LevelPaper.why((levels[0] as Dictionary).get("unlock_why", {})), 300.0)
-		_tip.position = Vector2(20, LOCK_C.y + LOCK * 0.5 + 14)
-		add_child(_tip)
+		_tip.position = Vector2(20, SEAL_C.y + SEAL * 0.5 + 4)
+		_body.add_child(_tip)
 
+
+# --- klocki ---
+
+func _layer(parent: Node) -> Control:
+	var c := Control.new()
+	c.size = SIZE
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(c)
+	return c
+
+
+func _add_board(parent: Control, part: String) -> void:
+	parent.add_child(LevelPaper.backing(StringName("level_case_" + part), SIZE))
+
+
+## Jeden wiersz krojem dokumentów, zwężany do pola.
+func _type(text: String, px: int, bold: bool, col: Color, r: Rect2) -> Label:
+	var l := LevelPaper.ink(text, px, col, r)
+	var f := DocFont.apply(l, px, bold)
+	while px > TITLE_MIN_PX and f.get_string_size(text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > r.size.x:
+		px -= 2
+		l.add_theme_font_size_override(&"font_size", px)
+	return l
+
+
+# --- stany ---
 
 func point(on: bool) -> void:
 	if on == _pointed:
@@ -100,16 +163,39 @@ func point(on: bool) -> void:
 		AudioHub.play("ui_hover")
 	if _tip != null:
 		_tip.visible = on
-	if _doc == null:
-		return
-	var y := DOC.position.y - LevelPaper.TEX_M - (DOC_OUT if on else 0.0)
+	_apply(true)
+
+
+## „Ogranicz ruch”: bez unoszenia, dokument od razu w miejscu.
+func _apply(animate: bool) -> void:
+	var calm := Settings.reduce_motion
+	var move := _pointed and not calm
+	var goal := {}
+	if open:
+		goal = {
+			"_body:position:y": -LIFT if move else 0.0,
+			"_shadow:position": Vector2(5, 8) * (2.2 if move else 1.0) - Vector2.ONE * SHADOW_M,
+			"_doc:position:y": DOC.position.y - LevelPaper.TEX_M - (DOC_OUT if _pointed else 0.0),
+		}
+	else:
+		var dim := DIM[1 if _pointed else 0]
+		goal = {
+			"_shadow:position": Vector2(5, 8) - Vector2.ONE * SHADOW_M,
+			"_dark:modulate": LevelPaper.shade(dim),
+			"_seal:modulate": LevelPaper.shade(dim * SEAL_DIM),
+		}
 	if _tw != null:
 		_tw.kill()
-	if Settings.reduce_motion or not is_inside_tree():
-		_doc.position.y = y
-		return
-	_tw = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_tw.tween_property(_doc, "position:y", y, DOC_S)
+	var tween := animate and not calm and is_inside_tree()
+	if tween:
+		_tw = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	for key: String in goal:
+		var node: Control = get(key.get_slice(":", 0))
+		var prop := key.substr(key.find(":") + 1)
+		if tween:
+			_tw.tween_property(node, prop, goal[key], MOVE_S)
+		else:
+			node.set_indexed(prop, goal[key])
 
 
 ## Otwiera teczkę; zamknięta – odmowa.
@@ -118,7 +204,7 @@ func activate() -> void:
 		AudioHub.play("ui_click")
 		picked.emit(circle)
 	else:
-		LevelPaper.jolt(_lock)
+		LevelPaper.jolt(_body)
 
 
 func _gui_input(e: InputEvent) -> void:

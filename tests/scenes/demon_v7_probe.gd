@@ -7,7 +7,7 @@
 #   --hint=close: potem `close_screen` – odłożona ramka wraca nad klepsydrą.
 # --notut: bez samouczka (Settings.tutorial_skip) – zrzut Piwnicy bez okna samouczka.
 # Stany: cellar_say (komentarz demona – od 21.12 dymek go NIE pokazuje),
-#   cellar_tut (kwestia samouczka w dymku), backroom (Zaplecze), alembic, build (Warsztat),
+#   cellar_tut (kwestia samouczka w dymku), backroom (Zaplecze), alembic,
 #   summary (Koniec życia).
 extends Node
 
@@ -56,9 +56,6 @@ func _setup() -> void:
 			_d("open_backroom")
 		"alembic":
 			_d("open_room", {"room": "alembic"})
-		"build":
-			_d("debug_buy_schematics")
-			_d("open_build")
 		"summary":
 			Meta.tutorial_flags = {"FIRST_SCAR_TREE": true, "FIRST_PERK": true}
 			GameAPI.advance(DB.balance.s_to_ticks(400.0))

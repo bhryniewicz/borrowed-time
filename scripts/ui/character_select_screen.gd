@@ -5,7 +5,7 @@
 # (CharStoneRow: glif postaci, zablokowana – czarny kamień ze znakiem zapytania) – wybór tylko klikiem w kamień,
 # bez strzałek na ekranie. Na zablokowaną postać nie da się wejść (decyzja autora 21.12): najechanie albo klik w
 # ciemny kamień pokazuje nad nim tylko podpowiedź „musisz wypełnić cele” z warunkiem; klawiatura ją omija.
-# W prawym dolnym rogu mały przycisk startu (ArrowButton; napis w dymku).
+# W prawym dolnym rogu mały przycisk startu (ArrowButton).
 # Zmiana postaci (CharArtStage, CharEnterFx): cięcie przez czerń w motywie postaci, „żywa”
 # ilustracja i zasłona po starcie; „Ogranicz ruch” – przenikanie. Treść sztandaru i tabliczki podmienia się w trakcie
 # przejścia, gdy ekran jest zakryty. Klawiatura / pad (← → / A D, Enter) zostają. Sygnały
@@ -201,7 +201,6 @@ func _goal_text(i: int) -> String:
 ## Mały przycisk startu w prawym dolnym rogu; Enter / A uruchamia go bez fokusu.
 func _build_begin() -> void:
 	_begin_btn = ArrowButton.forward("UI_BEGIN")
-	_begin_btn.default_action = true
 	_begin_btn.name = "BeginLife"
 	_begin_btn.focus_mode = Control.FOCUS_NONE
 	_begin_btn.pressed.connect(_begin)

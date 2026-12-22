@@ -321,7 +321,6 @@ func _total() -> void:
 
 func _build_next(page: Control) -> void:
 	_next_btn = ArrowButton.forward()
-	_next_btn.default_action = true
 	_next_btn.focus_mode = Control.FOCUS_NONE  # jedyny przycisk – `ui_accept` obsługuje ekran
 	_next_btn.pressed.connect(func() -> void: GameAPI.decide({"id": "next_life"}))
 	_next_btn.position = Vector2(1920 - MARGIN, 1080 - MARGIN) - _next_btn.size

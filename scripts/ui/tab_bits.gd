@@ -1,5 +1,5 @@
-# TabBits – wspólne kawałki ekranów zakładek prawego panelu (MASZYNY, SKLEP, ALEMBIK) i Warsztatu (18.12.2026,
-# przegląd zakładek: duplikaty z machines_screen / shop_screen / alembic_tab_screen / soon_screen).
+# TabBits – wspólne kawałki ekranów zakładek prawego panelu (MASZYNY, SKLEP, ALEMBIK) (18.12.2026,
+# przegląd zakładek: duplikaty z machines_screen / shop_screen / alembic_tab_screen).
 # - `watch(cb)` – zdarzenia EventBus, po których zakładka odświeża stan (zamiast odpytywania co 0,5 s);
 # - `spacer()` – rozpychacz w wierszu;
 # - `corners(ci, r, c, w)` – narożniki zaznaczenia (UI, płaskie prostokąty, bez AA);

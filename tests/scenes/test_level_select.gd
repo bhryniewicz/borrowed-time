@@ -110,7 +110,8 @@ func test_pointed_case_slides_document_and_sealed_shows_why() -> void:
 	_act(s, &"ui_right")
 	assert_eq(doc.position.y, y)
 	assert_true(tip.visible)
-	assert_string_contains((tip.find_children("*", "Label", true, false)[0] as Label).text, "II")
+	assert_string_contains((tip.find_children("*", "Label", true, false)[0] as Label).text,
+		tr("UI_CIRCLE_UNLOCK_FMT"))
 
 
 func test_locked_order_shows_only_blank_form() -> void:
@@ -147,13 +148,46 @@ func test_texts_fit() -> void:
 	TranslationServer.set_locale(was)
 
 
-func test_locked_order_lock_centred_in_full_light() -> void:
+func test_locked_order_dimmed_with_centred_lock() -> void:
 	var s := _screen({"levels": SAMPLE.make(), "step": 2, "circle": 1})
 	s.point_form(1)
 	var f := s.form(2)
 	assert_eq(f.lock.get_rect().get_center(), LevelOrderForm.SIZE * 0.5)
-	for c: CanvasItem in [f.lock, f._body, f._sheet, f]:
-		assert_eq(c.modulate, Color.WHITE)
+	assert_eq(f._sheet.modulate, LevelPaper.shade(LevelOrderForm.LOCKED_DIM))
+	assert_eq(f.lock.modulate, LevelPaper.shade(LevelOrderForm.LOCK_DIM))
+
+
+## Teczki: nazwa w jednym wierszu, opis w trzech, nic poza tym; każdy Krąg ma swój znak.
+func test_case_texts_fit() -> void:
+	var was := TranslationServer.get_locale()
+	for loc: String in ["en", "pl"]:
+		TranslationServer.set_locale(loc)
+		for c: Dictionary in SAMPLE.make(9)["circles"]:
+			var card := LevelCaseCard.new()
+			card.setup(c)
+			add_child(card)
+			var what := "%s %s" % [loc, c["name_key"]]
+			var title := card.find_child("Title", true, false) as Label
+			var desc := card.find_child("Desc", true, false) as Label
+			assert_lte(title.get_combined_minimum_size().x, title.size.x, what)
+			assert_lte(desc.position.y + desc.get_line_count() * desc.get_line_height(), 376.0, what)
+			for l: Label in card.find_children("*", "Label", true, false):
+				assert_true(l in [title, desc], what + " – bez numeru i nazwy firmy")
+			assert_not_null(card.find_child("Mark", true, false), what)
+			card.free()
+	TranslationServer.set_locale(was)
+
+
+func test_sealed_cases_have_own_seals_and_no_lock() -> void:
+	var s := _screen({"levels": SAMPLE.make()})
+	var seen: Array[Texture2D] = []
+	for n in range(2, 10):
+		var c := s.case_card(n)
+		assert_false(c._seal.texture in seen, "Krąg %d ma swoją pieczęć" % n)
+		seen.append(c._seal.texture)
+		assert_null(c.find_child("Lock", true, false))
+		assert_null(c.find_child("Title", true, false))
+		assert_eq(c._dark.modulate, LevelPaper.shade(LevelCaseCard.DIM[0]))
 
 
 func test_resume_bar_only_with_save() -> void:
