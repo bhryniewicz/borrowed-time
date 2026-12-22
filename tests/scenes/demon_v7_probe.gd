@@ -7,8 +7,7 @@
 #   --hint=close: potem `close_screen` – odłożona ramka wraca nad klepsydrą.
 # --notut: bez samouczka (Settings.tutorial_skip) – zrzut Piwnicy bez okna samouczka.
 # Stany: cellar_say (komentarz demona – od 21.12 dymek go NIE pokazuje),
-#   cellar_tut (kwestia samouczka w dymku), backroom (Zaplecze), alembic,
-#   summary (Koniec życia).
+#   cellar_tut (kwestia samouczka w dymku), summary (Koniec życia).
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -48,14 +47,10 @@ func _setup() -> void:
 	await _wait(0.4)
 	match _state:
 		"cellar_say":
-			Run.demon.say(&"tutorial", "TUT_FIRST_KEY", 30.0)  # 21.12.2026: demon mowi tylko w samouczku
+			Run.demon.say(&"tutorial", "TUT_FIRST_CRYSTAL", 30.0)  # 21.12.2026: demon mowi tylko w samouczku
 		"cellar_tut":
 			Run.demon.clear()
 			Run.demon.say(&"tutorial", "TUT_FIRST_DEATH", 30.0)
-		"backroom":
-			_d("open_backroom")
-		"alembic":
-			_d("open_room", {"room": "alembic"})
 		"summary":
 			Meta.tutorial_flags = {"FIRST_SCAR_TREE": true, "FIRST_PERK": true}
 			GameAPI.advance(DB.balance.s_to_ticks(400.0))

@@ -6,6 +6,7 @@ extends RefCounted
 
 ## Najwyżej tyle utajnionych wpisów naraz w jednym dziale.
 const MAX_VEILED := 2
+const SHADOW_A := 0.6  # cień jak pod drukami poziomów
 const BODY_PX := 26
 const BODY_LEAD := 2
 const BODY_WEIGHT := 0.32  # opisy odbite mocniej niż w DocFont – czytelne z daleka
@@ -69,16 +70,16 @@ static func paper(id: StringName, px: Vector2, shadow := true) -> Control:
 	c.draw.connect(func() -> void:
 		var tex := UiAssets.texture(id, Vector2i(px))
 		if shadow:
-			c.draw_texture_rect(tex, Rect2(WorkForm.SHADOW, px), false, Color(Pal.INK, WorkForm.SHADOW_A))
+			c.draw_texture_rect(tex, Rect2(WorkForm.SHADOW, px), false, Color(Pal.VOID, SHADOW_A))
 		c.draw_texture_rect(tex, Rect2(Vector2.ZERO, px), false))
 	return c
 
 
-## Bordowy pasek druku: firma po lewej, symbol formularza po prawej.
-static func band(parent: Control, w: float, form_no: String) -> void:
-	var r := Rect2(WorkForm.TEXT_X, 23, w - WorkForm.TEXT_X - WorkForm.TEXT_PAD_R, 24)
+## Bordowy pasek druku o szerokości `w`: firma po lewej (od `x`), symbol dokumentu po prawej.
+static func band(parent: Control, w: float, form_no: String, x := WorkForm.TEXT_X) -> void:
+	var r := Rect2(x, 23, w - x - WorkForm.TEXT_PAD_R, 24)
 	put(parent, silk(TranslationServer.translate("UI_FORM_COMPANY"), 16, Pal.BONE), r)
-	put(parent, silk(form_no, 16, Pal.BONE_SHADE), r, HORIZONTAL_ALIGNMENT_RIGHT).name = "FormNo"
+	put(parent, silk(form_no, 16, Pal.BONE), r, HORIZONTAL_ALIGNMENT_RIGHT).name = "FormNo"
 
 
 static func body(text: String, col: Color, w: float) -> Label:
@@ -153,7 +154,8 @@ static func _missing(n: Dictionary) -> Array[String]:
 	return out
 
 
-## Brakujące wymagania (`nodes`: id → węzeł): {count, text `NAJPIERW: …`}; {} gdy nic nie brakuje. Utajniony
+## Brakujące wymagania (`nodes`: id → węzeł): {count, text `NAJPIERW: …`, list – to samo
+## bez „NAJPIERW” (pod ramą BRAK UPRAWNIEŃ mówi to już pole pieczątki)}; {} gdy nic nie brakuje. Utajniony
 ## poprzednik nie zdradza nazwy – tylko swój dział (`OFIARY [?]`).
 static func requirement(n: Dictionary, nodes: Dictionary) -> Dictionary:
 	var miss: PackedStringArray = []
@@ -169,7 +171,8 @@ static func requirement(n: Dictionary, nodes: Dictionary) -> Dictionary:
 	var any := int(n.get("requires_any", 0))
 	var text := CharBits.tr_key("UI_FILE_REQ_FMT", {"list": " + ".join(miss)}) if any <= 0 \
 		else CharBits.tr_key("UI_FILE_REQ_ANY_FMT", {"n": any, "list": " / ".join(miss)})
-	return {"count": miss.size() if any <= 0 else maxi(miss.size(), any), "text": text}
+	return {"count": miss.size() if any <= 0 else maxi(miss.size(), any), "text": text,
+		"list": " + ".join(miss) if any <= 0 else text}
 
 
 ## Firmowe słowo zgody w pustym polu pieczątki – zależy od działu (`UI_FILE_ACT_<DZIAŁ>`), domyślnie `APPROVE`.

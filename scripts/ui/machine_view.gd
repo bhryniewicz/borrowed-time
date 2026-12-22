@@ -310,7 +310,7 @@ static func _tr(key: String) -> String:
 
 
 ## Linia szansy i łupu z `preview` akcji place_victim (F9 – liczby z systemu, nic tu nie liczymy): szansa Próby /
-## Słoja + modyfikatory pomocnika i Szczególnego, premia Serii, łup, DOUBLE, TROPHY, SURVIVOR. Z12: panel szczegółów.
+## Słoja + modyfikatory pomocnika i Szczególnego, premia Serii, łup, DOUBLE. Z12: panel szczegółów.
 static func odds_line(preview: Dictionary, machine: Dictionary) -> Control:
 	var col := UiBits.hbox(4)
 	var row := UiBits.hbox(4)
@@ -354,10 +354,6 @@ static func odds_line(preview: Dictionary, machine: Dictionary) -> Control:
 	if dbl > 0.0 and not bool(preview.get("nothing", false)):
 		loot.add_child(UiBits.label(_tr("UI_CHANCE_DOUBLE_FMT").format({"p": TextFmt.fmt(dbl * 100.0, "num")}),
 			&"LabelDark", Pal.SCAB))
-	var tro := float(preview.get("trophy_chance", 0.0))  # M10: TROPHY % – ikona Trofeum + procent
-	if tro > 0.0 and fam != "penance":
-		loot.add_child(UiBits.icon(&"icon_trophy", 1))
-		loot.add_child(UiBits.label("%s%%" % TextFmt.fmt(tro * 100.0, "num"), &"LabelDark"))
 	for part: Control in [row, loot]:
 		if part == null or (part is HBoxContainer and part.get_child_count() == 0):
 			if part != null:

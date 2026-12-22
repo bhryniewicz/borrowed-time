@@ -118,8 +118,8 @@ func run(args: PackedStringArray) -> int:
 ## Petla zyc: begin_life (stan between_lives; seed zycia = seed + numer w sesji) → advance 1 s + bot.years_step()
 ## (M9: nakladka Kajdan) + bot.step()
 ## + bot.envelope_step() (M8: stol Koperty, Drobny Druk, Reka, zakup)
-## + bot.economy_step() (M4: Lada/Zaplecze wg polityki bota) + bot.schematic_step() (M5: Stol, oferta, tier II/III)
-## + bot.helper_step() (M6: Ocaleni, Alembik, pomocnicy) + bot.trophy_step() (M7: Trofea, Haki, Tlum)
+## + bot.economy_step() (M4: Sklep wg polityki bota) + bot.schematic_step() (M5: Stol, oferta, tier II/III)
+## + bot.helper_step() (M6: Ocaleni, Alembik, pomocnicy) + bot.trophy_step() (M7: Tlum)
 ## + bot.trough_step() (P-100 A: Koryto – trough_pick / trough_deepen; przy wylaczonym Korycie nic) →
 ## life_settled → bot.on_life_settled (zakupy na Drzewie Blizn, M3 – takze po ostatnim zyciu).
 ## {ok, lives: [summary + perks_bought, scars_left], ticks_total}.

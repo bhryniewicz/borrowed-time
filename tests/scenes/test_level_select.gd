@@ -204,10 +204,7 @@ func test_resume_bar_only_with_save() -> void:
 func test_enter_stamp_uses_clicked_form_and_gives_it_back() -> void:
 	for calm: bool in [true, false]:
 		Settings.reduce_motion = calm
-		var s := (load("res://scenes/screens/level_select/level_select.tscn") as PackedScene).instantiate() \
-			as LevelSelectScreen
-		s.setup({"levels": SAMPLE.make(0, [1]), "step": 2, "circle": 1})
-		add_child_autofree(s)
+		var s := _screen({"levels": SAMPLE.make(0, [1]), "step": 2, "circle": 1})
 		var f := s.form(1)
 		var was := [f.get_parent(), f.get_index(), f.position, s.form(2).position]
 		var st := LevelEnterStamp.new()
@@ -222,4 +219,3 @@ func test_enter_stamp_uses_clicked_form_and_gives_it_back() -> void:
 		assert_eq([f.scale, f.done_stamp().modulate.a], [Vector2.ONE, 1.0])
 		await wait_frames(2)
 		assert_null(f.find_child("Imprint", true, false))
-	Settings.reduce_motion = true

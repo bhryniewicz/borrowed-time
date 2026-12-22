@@ -7,17 +7,17 @@ script = ExtResource("1")
 id = &"masters_workshop"
 name_key = "PERK_MASTERS_WORKSHOP_NAME"
 desc_key = "PERK_MASTERS_WORKSHOP_DESC"
-desc_args = {"pct": ["@effects.1.value", "inv_pct"]}
+desc_args = {"pct": [30, "int"]}
 branch = &"junction"
 tier = 0
 base_cost = 28
 requires = Array[StringName]([&"quartz_seed", &"chalk_outline"])
 requires_any = 0
-effects = Array[Dictionary]([{"type": "flag_set", "flag": "room_scrapyard_built_at_start"}, {"type": "stat_mod", "stat": "backroom_upgrade_price_mult", "op": "mult", "value": 0.7}])
+effects = Array[Dictionary]([])
 price_effects = Array[Dictionary]([])
 icon_id = &"icon_perk_masters_workshop"
 pos = Vector2(536, 350)
 shape = &"diamond"
-status = &"implemented"
+status = &"placeholder"
 effect_milestone = ""
-note = "perki/01 §3 · zbieg Maszyny+Kreślarz · implemented M4 (flaga room_scrapyard_built_at_start + backroom_upgrade_price_mult – BackroomSystem; potwierdzone Q-085) · ×0.7 w M4 bez celu (jedyne BUILD = Złomowisko, już stoi) – nabierze sensu z kolejnymi BUILD · ROBOCZE"
+note = "perki/01 §3 · zbieg Maszyny+Kreślarz · implemented M4 (flaga room_scrapyard_built_at_start + backroom_upgrade_price_mult – BackroomSystem; potwierdzone Q-085) · ×0.7 w M4 bez celu (jedyne BUILD = Złomowisko, już stoi) – nabierze sensu z kolejnymi BUILD · ROBOCZE · 22.12.2026: efekt wyłączony (Zaplecze, Złomowisko usunięte) – status placeholder (węzła nie da się wyryć), ikona i opis zostają"

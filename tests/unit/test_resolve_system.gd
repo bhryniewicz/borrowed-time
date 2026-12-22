@@ -1,6 +1,6 @@
 extends GutTest
 # ResolveSystem (M2 §12): Wyrok/Pokuta/Proba, ×2, clamp 5–95, zla waluta = nic (+1 s zostaje), Grzech, Passa przed
-# podniesieniem, min 5, Trofeum/Ocalony na strumieniu loot, Chor-zaslepka, profil runu.
+# podniesieniem, min 5, Chor-zaslepka, profil runu.
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
@@ -12,7 +12,7 @@ func before_each() -> void:
 	GameAPI.max_ticks = 0
 	Meta.reset()
 	GameAPI.start_life({"seed": 41})
-	rec = Recorder.new(["victim_died", "victim_spared", "trial_resolved", "trophy_dropped", "survivor_appeared",
+	rec = Recorder.new(["victim_died", "victim_spared", "trial_resolved", "survivor_appeared",
 		"currency_changed", "sand_added"])
 
 
@@ -79,14 +79,12 @@ func test_penance_always_spares() -> void:
 
 func test_trial_uses_trials_stream() -> void:
 	var m: MachineSystem.MachineInst = Run.machines.instances[0]
-	var loot_before: Dictionary = Rng.state()["streams"]["loot"]
 	var victims_before: Dictionary = Rng.state()["streams"]["victims"]
 	var trials_before: Dictionary = Rng.state()["streams"]["trials"]
 	_run_cycle(m, &"medium")
 	var st: Dictionary = Rng.state()["streams"]
 	assert_ne(st["trials"], trials_before, "Proba losuje na strumieniu trials")
 	assert_eq(st["victims"], victims_before)
-	assert_ne(st["loot"], loot_before, "Trofeum/Ocalony (30%) na strumieniu loot")
 	assert_eq(rec.call(&"count", "trial_resolved"), 1)
 	var p: Dictionary = rec.call(&"of", "trial_resolved")[0]
 	assert_almost_eq(float(p["p_survive"]), 0.5, 0.0001, "50% jak w popupie")
@@ -147,7 +145,6 @@ func test_wrong_currency_gives_nothing_but_kill_bonus() -> void:
 	var o: Dictionary = _run_cycle(m, &"contrite")[0]
 	assert_eq(o["blood"], 0)
 	assert_eq(o["reason"], "wrong_currency")
-	assert_false(o["trophy"])
 	assert_eq(Run.blood, 0)
 	assert_eq(Run.kills, 1)
 	assert_eq(Run.sand_ticks - s, DB.balance.s_to_ticks(1.0), "+1 s zostaje")
@@ -247,23 +244,6 @@ func test_min_loot_5() -> void:
 	var m := _machine(&"sand_cage")
 	Run.effects.add_mod(&"blood_mult", &"mult", 0.5, &"test:half")
 	assert_eq(_run_cycle(m, &"light")[0]["blood"], 5, "5 × 0.5 = 2.5 -> 0 -> min 5")
-
-
-func test_trophy_roll_on_loot_stream() -> void:
-	var m: MachineSystem.MachineInst = Run.machines.instances[0]
-	var trophies := 0
-	for i in 200:
-		var o: Dictionary = _run_cycle(m, &"medium")[0]
-		if o["outcome"] == "died" and o["trophy"]:
-			trophies += 1
-	var drops: int = rec.call(&"count", "trophy_dropped")
-	assert_eq(drops, trophies)
-	assert_gt(drops, 0)
-	assert_eq(Run.trophies_pending, drops)
-	var sand_cage := _machine(&"sand_cage")
-	var before: Dictionary = Rng.state()["streams"]["loot"]
-	_run_cycle(sand_cage, &"medium")
-	assert_eq(Rng.state()["streams"]["loot"], before, "Wyrok tier I: szansa 0 – bez losowania")
 
 
 func test_profile_counts() -> void:

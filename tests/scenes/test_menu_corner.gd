@@ -2,7 +2,8 @@ extends GutTest
 # Ikona menu (3 kreski, 19.12.2026) w prawym górnym rogu prawego panelu (HudMenuCorner) = to samo menu pauzy co Esc.
 # Klik w ikonę → `open_menu` (piasek stoi, pauza `menu`) → PauseMenuScreen: przyciemniony cały ekran, płyta na
 # środku (sztandar + pozycje jak w menu głównym); Esc (main.gd) → `resume` (piasek rusza); klik w
-# przyciemnienie = `resume`; pozycje listy wołają te same akcje co dotąd (resume, main_menu, quit; SETTINGS – ekran ustawień).
+# przyciemnienie = `resume`; pozycje listy wołają te same akcje co dotąd
+# (resume, main_menu, quit; SETTINGS – ekran ustawień).
 
 const MAIN := preload("res://scenes/main/main.tscn")
 

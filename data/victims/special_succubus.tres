@@ -15,5 +15,4 @@ work_time_mult = 2.0
 trial_points_add = -20
 glow = true
 special_id = &"succubus"
-trophy_special = &"deck"
 art_id = &"victim_succubus"

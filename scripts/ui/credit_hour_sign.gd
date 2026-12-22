@@ -8,6 +8,8 @@ extends Control
 signal pressed
 signal finished
 
+const HINT_PX := 32
+const HINT_OFF_PX := 23
 const LINE_Y := 126.0  # nadrukowana linia (gen_credit_hour.py: SIGN)
 const WRITE_S := 1.15
 const REST_S := 0.16  # chwila między podpisem a pieczątką
@@ -60,7 +62,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	_hint = LevelPaper.ink("", 24, Pal.SCAB, Rect2(0, 60, size.x, 60), HORIZONTAL_ALIGNMENT_CENTER)
+	_hint = LevelPaper.ink("", HINT_PX, Pal.SCAB, Rect2(0, 60, size.x, 60), HORIZONTAL_ALIGNMENT_CENTER)
 	_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	add_child(_hint)
 	_quill = UiAssets.boxed(&"credit_hour_quill", QUILL)
@@ -111,8 +113,7 @@ func _refresh() -> void:
 		return
 	_hint.visible = _t < 0.0
 	_hint.text = tr("UI_CREDIT_SIGN_HERE" if ready_to_sign else "UI_CREDIT_SIGN_FIRST")
-	var px := 24 if ready_to_sign else 16
-	_hint.add_theme_font_size_override(&"font_size", px)
+	DocFont.apply(_hint, HINT_PX if ready_to_sign else HINT_OFF_PX, ready_to_sign)
 	_hint.add_theme_color_override(&"font_color", Pal.SCAB if ready_to_sign else Pal.FLESH_DARK)
 	var writing := _t >= 0.0 and _t < WRITE_S and not Settings.reduce_motion
 	_quill.visible = writing or (_lit() and ready_to_sign)
@@ -135,9 +136,9 @@ func _draw() -> void:
 				a = 0.28
 			elif not Settings.reduce_motion:
 				a = lerpf(0.06, 0.20, 0.5 - 0.5 * cos(TAU * _clock / PULSE_S))
-			draw_rect(Rect2(Vector2.ZERO, Vector2(size.x, LINE_Y)), Color(Pal.SCAB, a))
+			draw_rect(Rect2(Vector2.ZERO, size).grow(-5), Color(Pal.SCAB, a))
 		if _lit():
-			draw_rect(Rect2(1, 1, size.x - 2, LINE_Y - 2), Pal.SCAB if ready_to_sign else Pal.FLESH_DARK, false, 2.0)
+			draw_rect(Rect2(1, 1, size.x - 2, size.y - 2), Pal.SCAB if ready_to_sign else Pal.FLESH_DARK, false, 2.0)
 		return
 	for i in range(1, _count() + 1):
 		var w := float(_path[i][1])

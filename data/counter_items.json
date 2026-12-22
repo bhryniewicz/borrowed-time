@@ -1,5 +1,5 @@
 {
-  "_howto": "Pula towarów sklepu (decyzja autora 22.12.2026: reset zmienia przedmioty). Półka = counter.shelf_size towarów wylosowanych z puli (strumień Rng shop) na starcie życia i przy counter_reset; tylko one są w akcjach i snapshocie, w kolejności tego pliku. Logika: CounterSystem. Liczby: liczba albo ścieżka w data/balance.json → counter (tekst; --override działa). price.mode: percent_of_blood {pct, min, step_pp} = max(min, do 5(Krew × (pct + step_pp × zakupy))); fixed {value}; growth {base, mult} = do 5(base × mult^zakupy); chute_level {path} = koszt następnego poziomu Zsypu z data/chute_upgrades.json (max = limit). limit = max zakupów na życie (0/brak = bez limitu); offer = id kryształu z oferty (sold_out przy 0, odnowienie counter.restock_s albo płatny reset – akcja counter_reset, counter.reset_*); target: machine = akcja per Maszyna (params.machine). effect = efekt z data/effects_catalog.json (typ planned → pozycja NOT YET). chip = żeton EffectChip. requires_unlock: true = zablokowane do efektu counter_item_unlock. stack_per_use: true – każdy zakup osobnym źródłem counter:<id>:<n> (mody się sumują – Puszczanie Krwi); efekt add_floor_slot – floor_full przy limicie backroom.key_slot_max_spots (wspólny z Kluczem). Teksty COUNTER_<ID>_NAME/DESC/SAY w strings.csv; desc_args: {nazwa: [źródło, format]} (TextFmt).",
+  "_howto": "Pula towarów sklepu (decyzja autora 22.12.2026: reset zmienia przedmioty). Półka = counter.shelf_size towarów wylosowanych z puli (strumień Rng shop) na starcie życia i przy counter_reset; tylko one są w akcjach i snapshocie, w kolejności tego pliku. Logika: CounterSystem. Liczby: liczba albo ścieżka w data/balance.json → counter (tekst; --override działa). price.mode: percent_of_blood {pct, min, step_pp} = max(min, do 5(Krew × (pct + step_pp × zakupy))); fixed {value}; growth {base, mult} = do 5(base × mult^zakupy); chute_level {path} = koszt następnego poziomu Zsypu z data/chute_upgrades.json (max = limit). limit = max zakupów na życie (0/brak = bez limitu); offer = id kryształu z oferty (sold_out przy 0, odnowienie counter.restock_s albo płatny reset – akcja counter_reset, counter.reset_*); target: machine = akcja per Maszyna (params.machine). effect = efekt z data/effects_catalog.json (typ planned → pozycja NOT YET). chip = żeton EffectChip. requires_unlock: true = zablokowane do efektu counter_item_unlock. stack_per_use: true – każdy zakup osobnym źródłem counter:<id>:<n> (mody się sumują – Puszczanie Krwi); efekt add_floor_slot – floor_full przy limicie floor.max_slots (wspólny z Kluczem). Teksty COUNTER_<ID>_NAME/DESC/SAY w strings.csv; desc_args: {nazwa: [źródło, format]} (TextFmt).",
   "_schema": {
     "id": "string",
     "section": "blood|souls",
@@ -137,7 +137,7 @@
           "mult"
         ],
         "max": [
-          "backroom.key_slot_max_spots",
+          "floor.max_slots",
           "int"
         ]
       },

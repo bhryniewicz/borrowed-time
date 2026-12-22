@@ -1,12 +1,13 @@
 # PerkPickForm – jeden druk przydziału perka (ekran wyboru 1 z 3, zlecenie autora 22.12.2026). Papier, bordowy pasek,
 # pismo i pole pieczątki jak na drukach poziomów (LevelOrderForm); papier `perk_pick_sheet_N` ma już wydarte zdjęcie
-# (art/v3/gen_perk_pick.py – te same współrzędne). Na zdjęciu sama ikona perka w dokładniejszej wersji
-# (`perk_pick_icon_*`; brak – ikona z oferty), piksel pliku 3 px → 5 px ekranu, Nearest.
-# Dwa stany, zależnie od `level` oferty:
-#   0  – nowy perk: „NOWY PERK”, pod opisem poziom 1 z N (tylko gdy perk ma poziomy),
-#   >0 – ulepszenie: odcisk „ULEPSZENIE · POZIOM 1 → 2”, tuż pod opisem wiersz „było → będzie”.
-# Oferta: {id, icon_id, name_key, desc_key albo desc, price?, level, next_level, max_level, was_text?, will_text?,
-# delta_text?} – teksty z liczbami gotowe od rodzica (TextFmt); druk niczego nie liczy.
+# (art/v3/gen_perk_pick.py – te same współrzędne), zaraz pod paskiem. Na zdjęciu ikona perka z własnego, dokładnego
+# zestawu (`perk_pick_icon_<id>`, art/v3/gen_perk_pick_icons.py; brak – ikona z oferty), ×3, Nearest.
+# Pod zdjęciem, w jednym miejscu, stan oferty (zależnie od `level`):
+#   0  – „NOWY PERK”,
+#   >0 – ulepszenie: odcisk „ULEPSZENIE · POZIOM 1 → 2”, a tuż pod opisem wiersz „było → będzie”.
+# Oferta: {id, icon_id, name_key, desc_key albo desc, price?, level, next_level, was_text?, will_text?,
+# delta_text?, doc? (własne oznaczenie na pasku, {n} – numer druku)}
+# – teksty z liczbami gotowe od rodzica (TextFmt); druk niczego nie liczy.
 # Wybór: klik w przerywane pole pieczątki (`field`, też fokus + Enter); przycisku nie ma (autor 22.12.2026).
 # Ruch: wskazany druk unosi się (jak druki poziomów) i pokazuje blady ślad pieczęci, inne przygasają; wskazane pole
 # zapala ramkę, a ślad się wzmacnia; `stamp()` – stempel spada na pole, w chwili uderzenia sygnał `hit`.
@@ -17,23 +18,23 @@ extends Control
 signal chosen
 signal hit
 
-const SIZE := Vector2(540, 796)
+const SIZE := Vector2(540, 782)
 const SHEETS: Array[StringName] = [&"perk_pick_sheet_1", &"perk_pick_sheet_2", &"perk_pick_sheet_3"]
 const X := 36.0
 const W := 474.0
 const HEAD_Y := 23.0
-const KIND := Rect2(36, 61, 474, 37)  # „NOWY PERK” albo odcisk ulepszenia
+const KIND := Rect2(36, 358, 474, 37)  # „NOWY PERK” albo odcisk ulepszenia
 const KIND_PX := 25
 const KIND_DEG := -1.2
 const KIND_PAD := 14.0
 const ICON_SET := "perk_pick_icon_"  # dokładniejszy zestaw ikon (assets/ui/perk_pick/icons)
-const ICON_PX := 5.0 / 3.0
-const ICON_BOX := 214.0
-const ICON_C := Vector2(273, 246)
-const TITLE := Rect2(36, 398, 474, 54)
+const ICON_PX := 3.0  # piksel ikony na ekranie
+const ICON_BOX := 240.0  # całe płótno ikony (80 px ×3)
+const ICON_C := Vector2(273, 206)
+const TITLE := Rect2(36, 409, 474, 54)
 const TITLE_PX := 46
 const TITLE_MIN_PX := 30
-const DESC := Rect2(36, 450, 474, 148)  # opis i zaraz pod nim wiersz poziomu
+const DESC := Rect2(36, 462, 474, 126)  # opis i zaraz pod nim wiersz „było → będzie”
 const DESC_PX := 23
 const DESC_MIN_PX := 19
 const DELTA_H := 46.0
@@ -46,7 +47,7 @@ const ARROW_GAP := 8.0
 const ARROW_K := 0.95  # długość strzałki / rozmiar pisma
 const KIND_ARROW_GAP := 12.0  # w odcisku ulepszenia luźniej
 const KIND_ARROW_K := 1.1
-const FIELD := Rect2(143, 628, 260, 124)  # przerywane pole na papierze (gen_perk_pick.py)
+const FIELD := Rect2(143, 614, 260, 124)  # przerywane pole na papierze (gen_perk_pick.py)
 const FIELD_DASH := Vector2(12, 8)  # kreska, przerwa
 const FIELD_W := 4.0
 const FIELD_TINT := 0.1
@@ -77,6 +78,7 @@ var enabled := true:
 		field.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if v else Control.CURSOR_ARROW
 		field.focus_mode = Control.FOCUS_ALL if v else Control.FOCUS_NONE
 		_mark_field()
+var _no := 1
 var _hot := false  # kursor nad polem
 var _body: Control
 var _sheet: Control
@@ -92,6 +94,7 @@ var _tw: Tween
 ## `no` – numer druku na ekranie (1…3): papier i symbol druku.
 func setup(p_offer: Dictionary, no: int) -> void:
 	offer = p_offer
+	_no = no
 	name = "PerkPick_%d" % no
 	size = SIZE
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -160,7 +163,7 @@ func _land() -> void:
 
 func _fill_head() -> void:
 	for side: Array in [[tr("UI_FORM_COMPANY"), Pal.BONE, HORIZONTAL_ALIGNMENT_LEFT],
-			[tr("UI_PERK_PICK_DOC"), Pal.BONE_SHADE, HORIZONTAL_ALIGNMENT_RIGHT]]:
+			[str(offer.get("doc", tr("UI_PERK_PICK_DOC_FMT"))).format({"n": _no}), Pal.BONE_SHADE, HORIZONTAL_ALIGNMENT_RIGHT]]:
 		var l := LevelPaper.ink(side[0], 16, side[1], Rect2(X, HEAD_Y, W, 24), side[2])
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_sheet.add_child(l)
@@ -200,7 +203,7 @@ func _draw_upgrade(ci: Control) -> void:
 
 func _fill_photo() -> void:
 	var own := StringName(str(offer.get("icon_id", "")))
-	var fine := StringName(ICON_SET + String(own).trim_prefix("icon_perk_"))
+	var fine := StringName(ICON_SET + str(offer.get("id", "")))
 	var id := fine if UiAssets.has(fine) else own
 	var face := Control.new()
 	face.name = "Face"
@@ -213,7 +216,9 @@ func _fill_photo() -> void:
 
 func _draw_icon(ci: Control, id: StringName) -> void:
 	var tex := UiAssets.texture(id, Vector2i.ONE * int(ICON_BOX))
-	var src := PerkStrip.icon_src(id, tex)
+	var src := Rect2(Vector2.ZERO, tex.get_size())  # zestaw druku ma równy kadr – bez przycinania
+	if not String(id).begins_with(ICON_SET):
+		src = PerkStrip.icon_src(id, tex)
 	var sz := (src.size * minf(ICON_PX, ICON_BOX / maxf(src.size.x, src.size.y))).round()
 	var at := (ICON_C - sz * 0.5).round()
 	ci.draw_texture_rect_region(tex, Rect2(at + Vector2(5, 6), sz), src, Pal.INK)
@@ -226,15 +231,11 @@ func _fill_text() -> void:
 	while px > TITLE_MIN_PX and _text_w(title, px, false) > TITLE.size.x:
 		px -= 2
 	_put(title, px, false, Pal.INK, TITLE).vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var top := int(offer.get("max_level", 1))
 	var change := is_upgrade() and str(offer.get("will_text", "")) != ""
-	var room := DESC.size.y - (DELTA_H + DELTA_GAP if change or top > 1 else 0.0)
-	var y := DESC.position.y + _fill_desc(room) + DELTA_GAP
+	var room := DESC.size.y - (DELTA_H + DELTA_GAP if change else 0.0)
+	var h := _fill_desc(room)
 	if change:
-		_fill_delta(y)
-	elif top > 1:
-		var note := tr("UI_PERK_PICK_LEVEL_OF_FMT").format({"n": int(offer.get("next_level", 1)), "max": top})
-		_put(note, NOTE_PX, true, Pal.SCAB, Rect2(X, y, W, DELTA_H)).vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_fill_delta(DESC.position.y + h + DELTA_GAP)
 
 
 ## Opis (i cena Paktu pod nim) zmniejszany, aż zmieści się w `room` px; zwraca zajętą wysokość.

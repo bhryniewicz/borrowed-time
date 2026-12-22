@@ -130,29 +130,29 @@ func test_multi_step_entry() -> void:
 
 func test_queued_modals_one_after_another_without_expiry() -> void:
 	GameAPI.start_life({"seed": 1})
-	EventBus.emit(&"key_gained", {"count": 1, "keys": 1, "source": "test"})
+	EventBus.emit(&"scar_found", {"amount": 1, "source": "test", "total": 1})
 	EventBus.emit(&"crystal_gained", {"crystal": "quartz", "source": "test"})
 	assert_eq(String(GameAPI.tutorial_active()["flag"]), "INTRO", "drugie okno czeka")
 	GameAPI.advance(DB.balance.s_to_ticks(float(DB.balance.get_value("tutorial.queue_ttl_s", 0.0)) + 5.0))
 	assert_eq(rec.count("tutorial_dropped"), 0, "okna nie przepadaja po queue_ttl_s")
 	_close()
-	assert_eq(String(GameAPI.tutorial_active().get("flag", "")), "FIRST_KEY", "nastepne okno od razu po zamknieciu")
+	assert_eq(String(GameAPI.tutorial_active().get("flag", "")), "FIRST_SCAR_FOUND", "nastepne okno od razu po zamknieciu")
 	assert_true(Hourglass.is_paused_by(&"tutorial_modal"))
 	_close()
 	assert_eq(String(GameAPI.tutorial_active().get("flag", "")), "FIRST_CRYSTAL", "po kolei, wg zgloszenia")
 	_close()
 	var closed := rec.of("tutorial_closed").map(func(p: Dictionary) -> String: return str(p["flag"]))
-	assert_eq(closed, ["INTRO", "FIRST_KEY", "FIRST_CRYSTAL"])
+	assert_eq(closed, ["INTRO", "FIRST_SCAR_FOUND", "FIRST_CRYSTAL"])
 
 
 func test_triggering_action_completes() -> void:
 	_quiet_life()
-	var r := GameAPI.decide({"id": "open_backroom", "params": {}})
+	var r := GameAPI.decide({"id": "open_build", "params": {}})
 	assert_true(bool(r["ok"]), "akcja, ktora wyzwolila okno, konczy sie normalnie")
-	assert_eq(Run.screen(), &"backroom")
-	assert_eq(String(GameAPI.tutorial_active()["flag"]), "FIRST_BACKROOM")
-	assert_true(Hourglass.is_paused_by(&"tutorial_modal"), "D237: Zaplecze nie pauzuje – stoi tylko okno samouczka")
-	assert_false(Hourglass.is_paused_by(&"backroom"))
+	assert_eq(Run.screen(), &"build")
+	assert_eq(String(GameAPI.tutorial_active()["flag"]), "FIRST_ROOM_BUILD")
+	assert_true(Hourglass.is_paused_by(&"tutorial_modal"), "D237: ekran budowy nie pauzuje – stoi tylko okno samouczka")
+	assert_false(Hourglass.is_paused_by(&"build"))
 	assert_false(GameAPI.decide({"id": "close_screen", "params": {}})["ok"])
 	_close()
 	assert_true(bool(GameAPI.decide({"id": "close_screen", "params": {}})["ok"]))
@@ -161,32 +161,32 @@ func test_triggering_action_completes() -> void:
 
 func test_screen_gate_waits_for_screen() -> void:
 	_quiet_life()
-	var e := TutorialSystem.entry_of(&"FIRST_KEY")
-	e["screen"] = "backroom"
-	EventBus.emit(&"key_gained", {"count": 1, "keys": 1, "source": "test"})
+	var e := TutorialSystem.entry_of(&"FIRST_SCAR_FOUND")
+	e["screen"] = "build"
+	EventBus.emit(&"scar_found", {"amount": 1, "source": "test", "total": 1})
 	GameAPI.advance(DB.balance.s_to_ticks(60.0))
-	assert_eq(GameAPI.tutorial_active(), {}, "okno ekranu Zaplecza czeka na Zaplecze")
-	Meta.tutorial_flags["FIRST_BACKROOM"] = true
-	GameAPI.decide({"id": "open_backroom", "params": {}})
+	assert_eq(GameAPI.tutorial_active(), {}, "okno ekranu budowy czeka na ten ekran")
+	Meta.tutorial_flags["FIRST_ROOM_BUILD"] = true
+	GameAPI.decide({"id": "open_build", "params": {}})
 	GameAPI.advance(1)
-	assert_eq(String(GameAPI.tutorial_active().get("flag", "")), "FIRST_KEY")
+	assert_eq(String(GameAPI.tutorial_active().get("flag", "")), "FIRST_SCAR_FOUND")
 
 
 func test_menu_blocks_and_skip_closes() -> void:
 	_quiet_life()
 	GameAPI.decide({"id": "open_menu"})
-	EventBus.emit(&"key_gained", {"count": 1, "keys": 1, "source": "test"})
+	EventBus.emit(&"scar_found", {"amount": 1, "source": "test", "total": 1})
 	GameAPI.advance(5)
 	assert_eq(GameAPI.tutorial_active(), {}, "menu pauzy – okno czeka")
 	GameAPI.decide({"id": "resume"})
 	GameAPI.advance(1)
-	assert_eq(String(GameAPI.tutorial_active().get("flag", "")), "FIRST_KEY")
+	assert_eq(String(GameAPI.tutorial_active().get("flag", "")), "FIRST_SCAR_FOUND")
 	assert_true(bool(GameAPI.decide({"id": "open_menu"})["ok"]), "Esc w trakcie okna")
 	assert_true(bool(GameAPI.decide({"id": "skip_tutorial"})["ok"]))
 	assert_eq(GameAPI.tutorial_active(), {}, "TUTORIAL OFF zamyka okno")
 	assert_eq(rec.of("tutorial_closed").back()["reason"], "skipped")
 	assert_false(Hourglass.is_paused_by(&"tutorial_modal"))
-	assert_false(bool(Meta.tutorial_flags.get("FIRST_KEY", false)))
+	assert_false(bool(Meta.tutorial_flags.get("FIRST_SCAR_FOUND", false)))
 	GameAPI.decide({"id": "resume"})
 	assert_false(Hourglass.is_paused())
 
@@ -251,11 +251,11 @@ func test_save_load_does_not_keep_modal() -> void:
 
 func test_non_modal_entry_uses_speech() -> void:
 	_quiet_life()
-	assert_true(Run.tutorial.trigger(&"FIRST_SACRIFICE"))
+	assert_true(Run.tutorial.trigger(&"FIRST_ALARM"))
 	assert_eq(GameAPI.tutorial_active(), {})
 	assert_eq(rec.count("tutorial_step"), 0)
-	assert_eq(rec.of("demon_speech")[0]["key"], "TUT_FIRST_SACRIFICE")
-	assert_true(bool(Meta.tutorial_flags["FIRST_SACRIFICE"]))
+	assert_eq(rec.of("demon_speech")[0]["key"], "TUT_FIRST_ALARM")
+	assert_true(bool(Meta.tutorial_flags["FIRST_ALARM"]))
 
 
 func test_bot_closes_modal() -> void:
@@ -266,8 +266,7 @@ func test_bot_closes_modal() -> void:
 
 
 func test_modal_entries_schema() -> void:
-	var nonmodal := ["FIRST_ALARM", "FIRST_DEATH", "FIRST_PLAY_CARD", "FIRST_SACRIFICE", "FIRST_RARITY_7",
-		"FIRST_TRAY_FULL", "FIRST_AUTO_CHOIR"]
+	var nonmodal := ["FIRST_ALARM", "FIRST_DEATH", "FIRST_PLAY_CARD", "FIRST_RARITY_7"]
 	for e: Dictionary in DB.tutorial:
 		assert_eq(bool(e.get("modal", true)), not nonmodal.has(str(e["flag"])), "modal %s" % e["flag"])
 		assert_false(TutorialSystem.steps_of(e).is_empty())

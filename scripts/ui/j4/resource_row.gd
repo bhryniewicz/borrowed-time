@@ -8,7 +8,7 @@
 # Krew/Dusze i rząd małych walut
 # z v4 usunięte (§6).
 # 18.12.2026 (decyzje autora): ikony walut nie są już wpieczone w ramę – malowane sprite'y 22×24 ×2 (Nearest, 21
-# tokenów; od 22.12.2026 art/v3/gen_resource_icons.py i _v2.py, trzecia = Złom)
+# tokenów; od 22.12.2026 art/v3/gen_resource_icons_v3.py, 44×48 ×1, trzecia = Złom: kowadło)
 # nad slotem liczby, mniejsze niż dawne, z większym
 # odstępem od górnej krawędzi ramki (kolumna = slot poszerzony w górę o ikonę).
 # `blood_anchor` / `souls_anchor` – cel wylatujących liczb łupu (cellar.gd, Z09).
@@ -91,8 +91,8 @@ func _make_col(key: StringName, icon: StringName, name_key: String, r: Rect2) ->
 
 func _ready() -> void:
 	for s: Signal in [EventBus.life_started, EventBus.currency_changed, EventBus.streak_changed,
-			EventBus.scales_changed, EventBus.machine_built, EventBus.machine_dismantled, EventBus.trophy_hung,
-			EventBus.trophy_burnt, EventBus.scars_changed]:
+			EventBus.scales_changed, EventBus.machine_built, EventBus.machine_dismantled,
+			EventBus.scars_changed]:
 		s.connect(func(_p: Dictionary) -> void: _dirty = true)
 
 

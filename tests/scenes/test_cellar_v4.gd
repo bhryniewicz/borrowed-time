@@ -2,10 +2,9 @@
 # - PerkStrip (17.12 – zamiast wachlarza Ręki): płytki przy dole, najechanie unosi (bez – przy „Ogranicz ruch”), dip,
 # - J4WaveBadge: sam czas (bez `NEXT WAVE`), `−N` tylko przy `chute.lost` > 0,
 # - Damned: wycena tylko Krew/Dusze (bez plakietki Ciężaru i grzechu),
-# - BACKROOM: wnęka z latarnią w prawym panelu (v5, pakiet 2 27.11) woła open_backroom,
 # - ResourceRowJ4 v5: 3 kolumny (Krew, Dusze, Gniazda), podpowiedź zaczyna się od nazwy,
 # - SidePanelJ4 v6 (automat, 14.12): szerokość ramy z v6/side-panel-slots.json (`_width`), rama `side_panel_v6_*`,
-#   bębny i wajcha w slotach; węzły wnęk kategorii zostają (samouczek) w swoich slotach.
+#   bębny i wajcha w slotach; karty wnęk usunięte 22.12.2026 (ostatnia: BACKROOM).
 extends GutTest
 
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
@@ -145,30 +144,6 @@ func test_damned_blood_only_hides_soul_and_no_tooltip() -> void:
 	assert_eq(tips, [] as Array[String], "bez tooltipów na ofierze (15.11)")
 
 
-func test_backroom_niche_in_panel_opens_backroom() -> void:
-	Save.enabled = false
-	GameAPI.start_life({"seed": 3})
-	var p := SidePanelJ4.new()
-	p.size = Vector2(SidePanelJ4.frame_width(), 1080)
-	add_child_autofree(p)
-	var b := p.find_child("Card_backroom", true, false) as CategoryCard
-	assert_not_null(b, "v5: wnęka BACKROOM (latarnia) w panelu")
-	assert_eq(Rect2(b.global_position - p.global_position, b.size), SidePanelSlots.rect("backroom"), "w slocie")
-	for h: String in ["backroom_button", "tab_rooms", "keys"]:
-		assert_true(b.is_in_group(StringName("hint_" + h)), "cel samouczka %s na wnęce" % h)
-	watch_signals(EventBus)
-	b.pressed.emit(&"backroom")
-	var ev: Variant = get_signal_parameters(EventBus, "action")
-	assert_eq(str((ev[0] as Dictionary).get("id", "")) if ev is Array else "", "open_backroom", "klik = open_backroom")
-	p.refresh_status()
-	var a := {}
-	for x: Dictionary in GameAPI.available_actions():
-		if str(x.get("id", "")) == "open_backroom":
-			a = x
-	assert_eq(b.clickable, a.is_empty() or bool(a.get("enabled", false)), "stan wnęki z available_actions")
-	GameAPI.decide({"id": "debug_end_life"})
-
-
 func test_currencies_three_columns_tooltip_starts_with_name() -> void:
 	var r := ResourceRowJ4.new()
 	add_child_autofree(r)
@@ -202,12 +177,7 @@ func test_side_panel_frame_and_slots() -> void:
 	for id: StringName in [&"build", &"helpers", &"demon", &"envelopes"]:
 		assert_null(p.find_child("Card_%s" % String(id), true, false), "bez karty kategorii %s" % id)
 	assert_null(p.find_child("Card_perk_tree", true, false), "22.12.2026: bez karty PERK TREE (drzewko usunięte)")
-	for id: StringName in [&"backroom"]:
-		var c := p.find_child("Card_%s" % String(id), true, false) as CategoryCard
-		assert_not_null(c, "wnęka %s" % id)
-		assert_eq(Rect2(c.global_position - p.global_position, c.size), SidePanelSlots.rect(String(id)),
-			"wnęka %s w slocie" % id)
-		assert_eq(c.find_children("*", "Label", true, false).size(), 0, "v5: pod kategoriami bez napisów")
+	assert_null(p.find_child("Card_backroom", true, false), "22.12.2026: bez wnęki BACKROOM (Zaplecze usunięte)")
 	assert_not_null(p.reels(), "v6: bębny automatu w panelu")
 	assert_not_null(p.lever(), "v6: wajcha na ramie")
 	for i in 9:
@@ -222,29 +192,6 @@ func test_side_panel_frame_and_slots() -> void:
 	assert_true(fill.visible)
 	assert_eq(fill.position.y, frame.size.y)
 	assert_eq(fill.size.y, 1440.0 - frame.size.y - bottom.size.y, "pas wypełnia różnicę")
-
-
-func test_category_card_states() -> void:
-	var c := CategoryCard.new()
-	add_child_autofree(c)
-	c.setup(&"helpers", "TAB_HELPERS", &"side_icon_hood", "helpers")
-	var art := c.get_node(^"Art") as TextureRect
-	assert_eq(Rect2(c.position, c.size), SidePanelSlots.rect("helpers"))
-	assert_eq(art.size, Vector2(art.texture.get_size()), "ikona w natywnym rozmiarze, bez skalowania")
-	assert_eq(art.position, (art.position).floor(), "całe piksele")
-	assert_eq(art.texture_filter, UiAssets.texture_filter(&"side_icon_hood"), "30.11: filtr z manifestu (HD)")
-	c.set_status("NEW · RACK", true)
-	assert_eq(c.find_children("*", "Label", true, false).size(), 0, "v5: bez nazwy i linii stanu")
-	var tip := c._get_tooltip(Vector2.ZERO)
-	assert_string_contains(tip, tr("TAB_HELPERS"), "nazwa tylko w podpowiedzi")
-	assert_string_contains(tip, "NEW · RACK", "stan w podpowiedzi")
-	c.clickable = false
-	assert_eq(art.modulate, CategoryCard.LOCKED_MOD, "zablokowana – ikona przygaszona")
-	c.clickable = true
-	c.marked = true
-	assert_eq(art.texture, UiAssets.texture(&"side_icon_hood_alert"), "wymaga uwagi – czerwona ikona")
-	c.marked = false
-	assert_eq(art.texture, UiAssets.texture(&"side_icon_hood"))
 
 
 # --- fala 3: Z08-UI, Z11-UI, Z12 -----------------------------------------------------------------------------------
@@ -292,35 +239,6 @@ func test_cellar_has_no_demon_and_no_stats_tip() -> void:
 	assert_eq(niche.tooltip_text, "", "bez dymka ze statystykami przy bębnach")
 
 
-# --- recenzja 13.11: Tab przy fokusie na przycisku ----------------------------------------------------------------
-
-func test_tab_toggles_backroom_even_with_focused_button() -> void:
-	Save.enabled = false
-	GameAPI.start_life({"seed": 3})
-	var cellar := (load(CELLAR) as PackedScene).instantiate() as Control
-	add_child_autofree(cellar)
-	var b := Button.new()
-	b.focus_mode = Control.FOCUS_ALL
-	add_child_autofree(b)
-	await get_tree().process_frame
-	b.grab_focus()
-	assert_true(b.has_focus())
-	var ev := InputEventKey.new()
-	ev.keycode = KEY_TAB
-	ev.physical_keycode = KEY_TAB
-	ev.pressed = true
-	get_viewport().push_input(ev)
-	assert_eq(Run.screen(), &"backroom", "Tab otwiera Zaplecze mimo fokusu na przycisku")
-	var up := ev.duplicate() as InputEventKey
-	up.pressed = false
-	get_viewport().push_input(up)
-	get_viewport().push_input(ev.duplicate())
-	assert_eq(Run.screen(), &"", "drugi Tab wraca do Piwnicy")
-	GameAPI.decide({"id": "debug_end_life"})
-
-
-## 17.12.2026: trzy zakładki w łukach pod licznikami – MACHINES = MachinesScreen (bez sklepu), ALEMBIC (trzeci łuk,
-## slot ramy `tab_soon`; BACK zamyka).
 func test_panel_tabs_three_buttons_in_arches() -> void:
 	Save.enabled = false
 	GameAPI.start_life({"seed": 3})

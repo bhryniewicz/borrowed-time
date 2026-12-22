@@ -1,7 +1,7 @@
 # Ofiary (M2): losowanie Ciezaru i wygladu (Rng strumien "victims"), wycena z postepem zycia (K4). Z09 (D206, D218):
 # grzechow nie ma; Ciezar zostaje wewnetrznie (wycena Krew/Dusze, wyglad, Tlum, karty) – UI pokazuje tylko wycene.
 # Wycena = round_currency(def × 1.25^floor(life_time_s / 300) × valuation_mult × [valuation_mult_masked dla mask/sack]).
-# Plakietka pokazuje dokladnie to, co wyplaci Maszyna przed premiami (Passa, Haki, Kat…) – F9.
+# Plakietka pokazuje dokladnie to, co wyplaci Maszyna przed premiami (Passa, Kat…) – F9.
 # M7: rzadcy (Niewinny + Szczegolni z data/victims) – share_table() (jeden pick_weighted
 # strumienia victims, ta sama liczba losowan co w M2); Naznaczeni – osobny strumien "marked" (tylko zwykli; szansa
 # marked_base_pct + marked_pity_pp × ofiary bez Naznaczonego + stat marked_pct_add, reset po trafieniu);

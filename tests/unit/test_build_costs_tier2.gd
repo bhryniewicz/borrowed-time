@@ -1,6 +1,6 @@
 extends GutTest
 # Koszty budowy tier II/III (M5 §12, D14, D15): waluta rodziny + ~20% drugiej + Zlom, Proba po polowie, tier I tylko
-# piasek, kazda sztuka platna, MISSING SCRAP (why no_scrap), definicje 12 Maszyn spojne z danymi.
+# piasek, kazda sztuka platna, Zlom tymczasowo 0 (22.12.2026), definicje 12 Maszyn spojne z danymi.
 
 
 func before_each() -> void:
@@ -38,7 +38,7 @@ func test_tier2_needs_family_currency_and_20pct() -> void:
 	assert_eq(int(c["blood"]), def.cost_blood)
 	assert_eq(int(c["souls"]), def.cost_souls)
 	assert_almost_eq(float(def.cost_souls) / float(def.cost_blood), 0.2, 0.001, "~20% drugiej waluty")
-	assert_eq(int(c["scrap"]), def.cost_scrap)
+	assert_false(c.has("scrap"), "Zlom tymczasowo 0")
 	var n := DB.machine(&"needle_chair") as MachineDef
 	assert_gt(n.cost_souls, n.cost_blood, "Pokuta placi Duszami")
 
@@ -49,12 +49,10 @@ func test_trial_half_half() -> void:
 		assert_eq(d.cost_blood, d.cost_souls, "Proba po polowie: %s" % id)
 
 
-func test_series_needs_more_scrap() -> void:
-	var a := DB.machine(&"iron_maiden") as MachineDef
-	var b := DB.machine(&"acid_vat") as MachineDef
-	var c := DB.machine(&"great_wheel") as MachineDef
-	assert_lt(a.cost_scrap, b.cost_scrap)
-	assert_lt(b.cost_scrap, c.cost_scrap)
+## 22.12.2026: Zlom nie ma zrodla (Zlomowisko usuniete) – zadna Maszyna go nie wymaga, az dojdzie nowa mechanika.
+func test_no_machine_costs_scrap() -> void:
+	for d: MachineDef in DB.all(&"machines"):
+		assert_eq(d.cost_scrap, 0, String(d.id))
 
 
 func test_tier1_costs_only_sand() -> void:
@@ -69,15 +67,13 @@ func test_schematic_unlocks_only_no_free_unit() -> void:
 	Run.schematics.grant(&"iron_maiden", &"debug")
 	var a := _build_action("iron_maiden")
 	assert_false(a["enabled"])
-	assert_eq(a["why_disabled"], &"no_scrap", "MISSING 3 SCRAP")
+	assert_eq(a["why_disabled"], &"no_blood")
 	assert_eq(int(a["preview"]["built"]), 0)
-	Run.scrap = 3
-	assert_eq(_build_action("iron_maiden")["why_disabled"], &"no_blood")
 	Run.blood = 75
 	Run.souls = 15
 	var r := GameAPI.decide({"id": "build_machine", "params": {"machine": "iron_maiden"}})
 	assert_true(r["ok"])
-	assert_eq([Run.scrap, Run.blood, Run.souls], [0, 0, 0], "pierwsza sztuka tez platna (D15)")
+	assert_eq([Run.blood, Run.souls], [0, 0], "pierwsza sztuka tez platna (D15)")
 	assert_eq(int(_build_action("iron_maiden")["preview"]["built"]), 1)
 
 

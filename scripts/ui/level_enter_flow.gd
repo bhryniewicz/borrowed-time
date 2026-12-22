@@ -1,5 +1,6 @@
 # LevelEnterFlow – spina drogę do poziomu: teczki Kręgów i klik w druk (LevelSelectScreen) → pieczątka wejścia
-# (LevelEnterStamp: druk naprzód → uderzenie → czerń) → `begin_life {circle, level}` pod czernią → rozjaśnienie na Piwnicy.
+# (LevelEnterStamp: druk naprzód → uderzenie → czerń) → `begin_life {circle, level}` pod czernią → rozjaśnienie na
+# Piwnicy.
 # `attach(main)` w main.gd; ekran rozpoznaje po `screen_changed` routera. Decyzja idzie dopiero po animacji, raz –
 # ekran sam blokuje wejście po zatwierdzeniu druku (`release()`, gdy logika odmówi).
 # Dane ekranu: `levels()` = `GameAPI.snapshot().levels`.

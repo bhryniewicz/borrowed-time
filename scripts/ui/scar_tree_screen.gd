@@ -1,7 +1,7 @@
 # AKTA PRACOWNIKA (dawne Drzewo Blizn; iteracja autora 22.12.2026) – trwałe ulepszenia jako segregator Undevil Inc.
 # Nazwa ekranu w logice bez zmian: `scar_tree` (akcje `open_scar_tree`, `close_scar_tree`, `buy_perk`, `reset_tree`,
 # `choose_perk_option`). Jeden dział (gałąź perków; zbiegi = Aneksy, ostatnia klauzula razem z Paktami) = jedna
-# kartka DRUK 6-n bez przewijania; działy wybiera się języczkami z samą ikoną (nazwa i opis w dymku), a kartki
+# kartka AKTA 6-n bez przewijania; działy wybiera się języczkami z samą ikoną (nazwa i opis w dymku), a kartki
 # wertują się (StaffFileSheet). Zablokowane wpisy są utajnione: widać tylko najbliższe (cena i warunek zawsze jawne;
 # StaffFileBits.plan, StaffFileVeil).
 # Zakup = JEDNO kliknięcie w wiersz, potwierdzone uderzeniem pieczątki. Pomyłka nic nie kosztuje – mały RESET
@@ -18,7 +18,7 @@ const MARGIN := 32.0
 # siatka ekranu (px): góra zdjęcia = góra kartki, dół WRÓĆ = dół kartki, zdjęcie i kwit = kolumna 32…432
 const PAPER := Rect2(487, 192, 1292, 838)  # widoczna kartka
 const PAGE_AT := Vector2(484, 180)  # PAPER bez marginesu grafiki kartki (3, 12)
-const FOLDER := Rect2(445, 150, 1377, 922)  # z marginesem 24 px na cień; okładka 469…1798 × 174…1048
+const FOLDER := Rect2(445, 142, 1377, 930)  # z marginesem 24 px na cień; okładka 469…1798 × 166…1048
 const PHOTO := Vector2(400, 493)
 const COL_GAP := 24.0
 const TAB := Vector2(112, 84)

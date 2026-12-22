@@ -1,7 +1,7 @@
 # AlembicUnlock – animacja otwarcia komory Alembiku (~1,6 s). Oś czasu (s):
 # 0,00–0,38 napięcie – kłódka i połowy łańcucha drżą coraz mocniej, plakietka ceny znika;
-# 0,38 PĘKNIĘCIE – połowy łańcucha opadają na zaczepach (sprężyna z dobiciem), kłódka spada (grawitacja, obrót), odbija
-#   się od posadzki i znika, ogniwa lecą w górę i na boki, kłąb pyłu; wstrząs 6 px (`setup(shake)` – ekran przesuwa scenę);
+# 0,38 PĘKNIĘCIE – połowy łańcucha opadają na zaczepach (sprężyna z dobiciem), kłódka spada (grawitacja, obrót),
+#   odbija się od posadzki i znika, ogniwa lecą w górę i na boki, kłąb pyłu; wstrząs 6 px (`setup(shake)`);
 # 0,62–0,95 kolba bucha zielonym żarem (AlembicSlot.flare), do 1,55 przygasa do pustej, łańcuch znika.
 # „Ogranicz ruch”: kłódka, łańcuch i plakietka znikają od razu, bez cząstek i wstrząsu.
 class_name AlembicUnlock

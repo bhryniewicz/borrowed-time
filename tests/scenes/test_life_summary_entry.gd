@@ -84,7 +84,7 @@ func test_single_button() -> void:
 
 func test_banner_by_result() -> void:
 	assert_eq(_screen({"won": true})._banner.title_key, "UI_SUMMARY_WON")
-	for reason: String in ["sand_out", "body_gone", "abandoned"]:
+	for reason: String in ["sand_out", "abandoned"]:
 		assert_eq(_screen({"reason": reason})._banner.title_key, "UI_SUMMARY_LOST")
 
 

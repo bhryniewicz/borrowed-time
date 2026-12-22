@@ -52,7 +52,7 @@ const ID_LARGE := &"ui_btn_large"
 		if is_node_ready():
 			_fit()
 		queue_redraw()
-## Napis `alarm` – tylko akcja grożąca utratą (np. sprzedaż = śmierć w Lombardzie).
+## Napis `alarm` – tylko akcja grożąca utratą.
 @export var warn := false:
 	set(v):
 		warn = v

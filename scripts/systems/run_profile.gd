@@ -3,7 +3,7 @@
 # suma wag zdarzen per tag (balance.json → profile.weights: klucz -> {tag, w}); udzial = waga tagu / suma wszystkich
 # 6 tagow (Q-166 p. 10); top_tag() – Ostatnie Kajdany. Zdarzenia: victim_died / victim_spared (+ trial), victim_placed
 # (pomocnik), counter_bought (Upust), envelope_bought (Czarna / inna), fine_print_signed,
-# schematic_bought, machine_built (nie darmowa), hook_bought. counts – surowe liczby ofiar per tag (M2, Waga).
+# schematic_bought, machine_built (nie darmowa). counts – surowe liczby ofiar per tag (M2, Waga).
 # Specyfikacja: docs/mechaniki/11_lata_kajdany_final.md §2.5, 02_krew_i_dusze.md §1. Instancja: Run.profile.
 class_name RunProfile
 extends RefCounted
@@ -33,7 +33,6 @@ func _init() -> void:
 	_listen(&"fine_print_signed", _on_fine_print)
 	_listen(&"schematic_bought", _on_schematic)
 	_listen(&"machine_built", _on_built)
-	_listen(&"hook_bought", _on_hook)
 
 
 func runs_in_pause() -> bool:
@@ -210,10 +209,6 @@ func _on_fine_print(_p: Dictionary) -> void:
 func _on_schematic(p: Dictionary) -> void:
 	if not str(p.get("source", "")) in [String(SchematicSystem.SOURCE_START), String(SchematicSystem.SOURCE_DEBUG)]:
 		record(&"schematic")
-
-
-func _on_hook(_p: Dictionary) -> void:
-	record(&"hook")
 
 
 func _on_built(p: Dictionary) -> void:

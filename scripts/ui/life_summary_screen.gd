@@ -1,13 +1,13 @@
 # Ekran końca życia (podsumowanie) – raport ze zlecenia Undevil Inc. (poprawki wg uwag autora z 23.12.2026).
 # Tło: `summary_bg_win` / `summary_bg_fail` wyłania się z czerni. Lewy górny róg: sztandar ZLECENIE ZAKOŃCZONE /
 # ZLECENIE ZERWANE (jeden tekst niezależnie od powodu przegranej), poza tym lewa strona pusta. Prawa: druk raportu
-# (SummarySheet) – paski firmy i premii pikselowe, cała reszta pismem maszynowym (DocFont): czas zlecenia nabijany od
-# zera (przy rekordzie poziomu pieczątka REKORD), 4 liczniki, wiersze premii `summary.scar_rows` (bez ikon, z kropkami),
-# suma i pole pieczątki – odcisk Undevil Inc. tylko po wygranej. Pod drukiem jeden przycisk (ArrowButton → `next_life`).
-# Dane tylko z payloadu `life_settled` (= GameAPI.last_summary) – nic nie liczy.
-# Wejście: czerń → tło → druk → przycisk. Gdy nad podsumowaniem stoi plansza odblokowania postaci, wejście czeka na
-# jej zamknięcie. Klik / Enter / Esc / Spacja w trakcie – od razu gotowy ekran; tak samo „Ogranicz ruch” i otwarty
-# krok samouczka. Na gotowym ekranie `ui_accept` = przycisk „dalej”.
+# (SummarySheet) – pasek firmy `RAPORT R-<Krąg>-<poziom>` pikselowy, reszta pismem druków poziomów (DocFont):
+# czas zlecenia nabijany od zera (przy rekordzie poziomu pieczątka REKORD), 4 liczniki, tytuł PREMIA i wiersze
+# `summary.scar_rows` (bez ikon, z kropkami), suma i pole pieczątki – odcisk Undevil Inc. tylko po wygranej. Pod
+# drukiem jeden przycisk (ArrowButton → `next_life`). Dane tylko z payloadu `life_settled` (= GameAPI.last_summary) –
+# nic nie liczy. Wejście: czerń → tło → druk → przycisk. Gdy nad podsumowaniem stoi plansza odblokowania postaci,
+# wejście czeka na jej zamknięcie. Klik / Enter / Esc / Spacja w trakcie – od razu gotowy ekran; tak samo „Ogranicz
+# ruch” i otwarty krok samouczka. Na gotowym ekranie `ui_accept` = przycisk „dalej”.
 class_name LifeSummaryScreen
 extends Control
 
@@ -18,31 +18,32 @@ const UI_FADE_S := 0.3
 const MARGIN := 32
 const SHEET_POS := Vector2(1080, 48)
 const HEAD_ROW := Rect2(SummarySheet.TEXT_X, 23, SummarySheet.TEXT_W, 24)  # napisy na czerwonym pasku
-const BONUS_ROW := Rect2(SummarySheet.TEXT_X, 249, SummarySheet.TEXT_W, 24)
-const TIME_CAP_Y := 80.0  # linie pisma (dół liter)
-const TIME_Y := 135.0
-const BEST_Y := 100.0  # środek pieczątki rekordu; w poziomie – nad polem pieczątki firmy
+const TIME_CAP_Y := 83.0  # linie pisma (dół liter)
+const TIME_Y := 139.0
+const BEST_Y := 102.0  # środek pieczątki rekordu; w poziomie – nad polem pieczątki firmy
 const BEST_TILT := -5.0
 const STAMP_TILT := -4.0
 const STAMP_PAD := 10.0
-const STATS_ICON := Rect2(0, 174, 46, 50)  # ikona licznika
-const STATS_NUM_Y := 198.0
-const STATS_CAP_Y := 226.0
+const STATS_ICON := Rect2(0, 168, 46, 50)  # ikona licznika
+const STATS_NUM_Y := 193.0
+const STATS_CAP_Y := 221.0
 const STATS_GAP := 10.0
-const RULE_Y := 319.0  # pismo stoi na linijkach druku: pierwsza i co RULE_H
+const BONUS_Y := 286.0  # tytuł PREMIA nad kreską druku
+const RULE_Y := 340.0  # wiersze premii: pierwszy i co RULE_H
 const RULE_H := 28.0
 const ROWS_MAX := 6  # tyle wierszy co drugą linijkę; więcej – co linijkę
-const TOTAL := Rect2(SummarySheet.TEXT_X, 652, 400, 150)
-const TOTAL_CAP_Y := 690.0
-const TOTAL_Y := 766.0
+const TOTAL := Rect2(SummarySheet.TEXT_X, 672, 400, 146)
+const TOTAL_CAP_Y := 706.0
+const TOTAL_Y := 782.0
 ## Pismo: rozmiar, gruby odcisk
+const T_TITLE := [44, false]
+const T_LABEL := [26, true]
 const T_CAP := [22, false]
 const T_ROW := [26, false]
 const T_NOTE := [20, false]
 const T_AMOUNT := [28, true]
 const T_STAT := [36, true]
-const T_TIME := [54, true]
-const T_BIG := [62, true]
+const T_BIG := [58, true]
 ## s na element raportu – cała kartka (z wygraną i rekordem) ok. 3 s
 const SLOT_CAP_S := 0.12
 const SLOT_TIME_S := 0.55
@@ -173,18 +174,18 @@ func _build_sheet(page: Control) -> void:
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ScreenFit.mark(holder, &"end", &"center")
 	page.add_child(holder)
-	_sheet = SummarySheet.new()
+	_sheet = SummarySheet.new(_won())
 	_sheet.finished.connect(_on_report_done)
 	holder.add_child(_sheet)
 	var paper := _sheet.body()
 	_put(paper, _ink(tr("UI_FORM_COMPANY"), &"LabelLabel", Pal.BONE), HEAD_ROW)
 	var no := tr("UI_REPORT_NO_FMT").format({"circle": int(summary.get("circle", 1)),
 		"level": int(summary.get("level", 1))})
-	_put(paper, _ink(no, &"LabelLabel", Pal.BONE_SHADE), HEAD_ROW, HORIZONTAL_ALIGNMENT_RIGHT)
+	_put(paper, _ink(no, &"LabelLabel", Pal.BONE), HEAD_ROW, HORIZONTAL_ALIGNMENT_RIGHT)
 	var rows: Array = summary.get("scar_rows", [])
-	_put(paper, _ink(tr("UI_SUMMARY_BONUS"), &"LabelLabel", Pal.BONE), BONUS_ROW)
-	_put(paper, _ink(tr("UI_SOURCES_FMT").format({"n": rows.size()}), &"LabelLabel", Pal.BONE_SHADE), BONUS_ROW,
-		HORIZONTAL_ALIGNMENT_RIGHT)
+	_typed(tr("UI_SUMMARY_BONUS"), T_TITLE, SummarySheet.TEXT_X, BONUS_Y)
+	_typed(tr("UI_SOURCES_FMT").format({"n": rows.size()}), T_CAP, SummarySheet.TEXT_X + SummarySheet.TEXT_W, BONUS_Y,
+		Pal.SCAB, true)
 	_time()
 	_stats()
 	var step := 2 if rows.size() <= ROWS_MAX else 1
@@ -195,8 +196,9 @@ func _build_sheet(page: Control) -> void:
 	if _won():
 		_sheet.add_stamp(LevelPaper.stamp(SummarySheet.FIELD.grow(-STAMP_PAD), STAMP_TILT), STAMP_WAIT_S, 0.0)
 	# samouczek modalny (D250): stałe pola
-	_zone(Rect2(SummarySheet.BAND_X, BONUS_ROW.position.y - 4, SummarySheet.SIZE.x - 2.0 * SummarySheet.BAND_X,
-		RULE_Y + RULE_H * (ROWS_MAX * 2 - 1) + 6 - BONUS_ROW.position.y), ["summary_scars", "scars"])
+	var top := BONUS_Y - 42.0
+	_zone(Rect2(SummarySheet.BAND_X, top, SummarySheet.SIZE.x - 2.0 * SummarySheet.BAND_X,
+		RULE_Y + RULE_H * (ROWS_MAX * 2 - 2) + 14.0 - top), ["summary_scars", "scars"])
 	_zone(TOTAL.grow(6), ["summary_score"])
 
 
@@ -247,8 +249,8 @@ func _typed(text: String, st: Array, x: float, base: float, col := Pal.INK, righ
 
 ## Czas zlecenia od zera; rekord czasu poziomu (`new_best_time`) → pieczątka REKORD.
 func _time() -> void:
-	_sheet.type([_typed(tr("UI_SUMMARY_TIME"), T_CAP, SummarySheet.TEXT_X, TIME_CAP_Y, Pal.SCAB)], SLOT_CAP_S)
-	_sheet.count(_typed("", T_TIME, SummarySheet.TEXT_X, TIME_Y), float(summary.get("time_s", 0.0)), _mmss, SLOT_TIME_S)
+	_sheet.type([_typed(tr("UI_SUMMARY_TIME"), T_LABEL, SummarySheet.TEXT_X, TIME_CAP_Y)], SLOT_CAP_S)
+	_sheet.count(_typed("", T_BIG, SummarySheet.TEXT_X, TIME_Y), float(summary.get("time_s", 0.0)), _mmss, SLOT_TIME_S)
 	if not _won() or not bool(summary.get("new_best_time", false)):
 		return
 	var tex := UiAssets.texture(&"record_stamp_pl" if TranslationServer.get_locale().begins_with("pl")
@@ -292,7 +294,8 @@ func _row(base: float, r: Dictionary, slot_s: float) -> void:
 		var a: Variant = r["args"][k]
 		args[k] = int(a) if a is float and is_equal_approx(a, roundf(a)) else a  # 1.0 → „1”
 	var end := SummarySheet.TEXT_X + SummarySheet.TEXT_W
-	var text := _typed(tr(str(r.get("label_key", ""))).format(args), T_ROW, SummarySheet.TEXT_X, base)
+	var text := _typed(tr(str(r.get("label_key", ""))).format(args), T_ROW, SummarySheet.TEXT_X, base,
+		Pal.SCAB_DEEP)
 	var amount := _typed("+" + str(int(r.get("scars", 0))), T_AMOUNT, end, base, Pal.INK, true)
 	var labels: Array[Label] = [text]
 	var from := text.position.x + text.size.x
@@ -313,7 +316,7 @@ func _row(base: float, r: Dictionary, slot_s: float) -> void:
 
 func _total() -> void:
 	var num := _typed("+" + str(int(summary.get("scars_total", 0))), T_BIG, SummarySheet.TEXT_X, TOTAL_Y)
-	_sheet.type([_typed(tr("UI_TOTAL"), T_ROW, SummarySheet.TEXT_X, TOTAL_CAP_Y, Pal.SCAB), num], SLOT_TOTAL_S)
+	_sheet.type([_typed(tr("UI_TOTAL"), T_LABEL, SummarySheet.TEXT_X, TOTAL_CAP_Y), num], SLOT_TOTAL_S)
 	_icon(SHARES, Rect2(Vector2(num.position.x + num.size.x + 14.0, TOTAL_Y - 54.0), SHARES_BIG))
 
 

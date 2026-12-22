@@ -86,7 +86,7 @@ func test_play_disabled_without_card() -> void:
 # Recenzja M8 uwaga 3: niepowodzenie apply_card -> karta zostaje na tym samym slocie, okno bez zmian,
 # decide zwraca odrzucenie (card_failed), bez card_played.
 func test_play_failed_keeps_card() -> void:
-	DB.override_def("fate_cards/demons_loan", "effects", [{"type": "add_key", "value": 0}])
+	DB.override_def("fate_cards/demons_loan", "effects", [{"type": "free_envelope", "value": 0}])
 	rec = Recorder.new(["card_played"])
 	Run.hand.add(Fx.entry(&"call_the_wicked", 1))
 	Run.hand.add(Fx.entry(&"demons_loan", 2))

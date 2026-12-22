@@ -1,15 +1,23 @@
-# StaffFileButton – przycisk nadrukowany na druku firmy (okno resetu): pole w
-# tuszowej ramce ze znacznikami w rogach. Najechanie / fokus – pole zalewa bordowy tusz, wciśnięcie – siada na
-# cieniu, nieaktywny – kreski i blady napis. Zachowanie i dźwięki jak PlaqueButton.
+# StaffFileButton – papierowe pole do kliknięcia na druku firmy (okno resetu, RESET na kwicie Udziałów): ta sama
+# bordowa ramka z cienką linią w środku co pole zgody w wierszu Akt (StaffFileRow). Najechanie / fokus – pole zalewa
+# bordowy tusz, wciśnięcie – tusz ciemnieje, nieaktywny – kreski i blady napis. `icon_id` – znak nad napisem.
+# Zachowanie i dźwięki jak PlaqueButton.
 class_name StaffFileButton
 extends PlaqueButton
 
-const DROP := 4.0
+const PX := 28
+const PX_ICON := 22  # napis pod znakiem
+const SIT := 3.0  # litery kroju siedzą wysoko
+const ICON := 56.0
+const ICON_Y := 10.0
+
+var icon_id: StringName = &""
 
 
-static func create(caption: String, px: Vector2) -> StaffFileButton:
+static func create(caption: String, px: Vector2, sign_id: StringName = &"") -> StaffFileButton:
 	var b := StaffFileButton.new()
 	b.text = caption
+	b.icon_id = sign_id
 	b.custom_minimum_size = px
 	b.size = px
 	return b
@@ -24,22 +32,29 @@ func needed_width() -> float:
 
 
 func _draw() -> void:
-	var lit := _hovered() or _sunk()
-	var r := Rect2(Vector2.ZERO, size - Vector2(DROP, DROP))
-	var ink: Color = Pal.FLESH if disabled else Pal.SCAB
+	var lit := (_hovered() or _sunk()) and not disabled
+	var r := Rect2(Vector2.ZERO, size)
 	if disabled:
-		var c := [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]
+		var e := r.grow(-1)
+		var c := [e.position, Vector2(e.end.x, e.position.y), e.end, Vector2(e.position.x, e.end.y)]
 		for k in 4:
-			draw_dashed_line(c[k], c[(k + 1) % 4], ink, 2.0, 8.0)
+			draw_dashed_line(c[k], c[(k + 1) % 4], Pal.FLESH_DARK, 2.0, 8.0)
 	else:
-		draw_rect(Rect2(r.position + Vector2(DROP, DROP), r.size), Pal.FLESH_DARK)
-		if _sunk() and not Settings.reduce_motion:
-			r.position += Vector2(DROP, DROP) * 0.5
-		draw_rect(r, ink)
-		draw_rect(r.grow(-2), Pal.SCAB if lit else Pal.BONE)
-		draw_rect(r.grow(-7), Pal.BONE_SHADE if lit else ink, false, 2.0)
-	var col: Color = Pal.FLESH_DARK if disabled else (Pal.BONE if lit else Pal.VOID)
+		var fill := Color(Pal.BONE, 0.45)
+		if lit:
+			fill = Pal.SCAB_DARK if _sunk() else Pal.SCAB
+		draw_rect(r, fill)
+		draw_rect(r.grow(-1), Pal.SCAB, false, 2.0)
+		draw_rect(r.grow(-6), Pal.FLESH, false, 2.0)
+	var col: Color = Pal.FLESH_DARK if disabled else (Pal.BONE if lit else Pal.SCAB)
 	var f := DocFont.BOLD
-	var px := 28
-	var y := r.position.y + (r.size.y - f.get_ascent(px) - f.get_descent(px)) * 0.5 + f.get_ascent(px) + 3.0
-	draw_string(f, Vector2(r.position.x, y).round(), text.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, r.size.x, px, col)
+	var px := PX
+	var box := r
+	if icon_id != &"":
+		px = PX_ICON
+		box = Rect2(0, ICON_Y + ICON, size.x, size.y - ICON_Y - ICON - 6.0)
+		var at := Rect2(Vector2((size.x - ICON) * 0.5, ICON_Y).round(), Vector2(ICON, ICON))
+		var tint := Color(1, 1, 1, 0.45 if disabled else 1.0)
+		draw_texture_rect(UiAssets.texture(icon_id, Vector2i(56, 56)), at, false, tint)
+	var y := box.position.y + (box.size.y - f.get_ascent(px) - f.get_descent(px)) * 0.5 + f.get_ascent(px) + SIT
+	draw_string(f, Vector2(0, y).round(), text.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, size.x, px, col)

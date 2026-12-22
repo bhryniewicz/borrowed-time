@@ -3,13 +3,13 @@
 
 ROBOCZE (`placeholder`) – proceduralnie, do podmiany w ComfyUI. Bez tekstów: napisy, tabelę i zakładki rysuje gra.
   desk-bg.png     960×540   biurko w ciemności, dwie poświaty świec
-  file-folder.png 1377×922  okładka w barwie sztandaru ekranu, z wyraźnym brzegiem, pod kartkami
-  file-sheet.png  1298×860  kartka akt (druk UNDEVIL INC.: pasek, nagłówek, 6 linijek wierszy, otwory na oczka)
+  file-folder.png 1377×930  okładka w barwie sztandaru ekranu, z wyraźnym brzegiem, pod kartkami
+  file-sheet{,-2,-3}.png 1298×860  kartka akt (firm_sheet: pasek, nagłówek, 6 linijek, otwory na oczka), inne brzegi
   file-tabs.png   1152×288  zakładki z postrzępionym końcem, 8 kształtów × (tkanina, najechana, papier kartki)
   file-eyelet.png 26×26     okute oczko segregatora
-  file-reset.png  620×448   druk okna resetu
-  file-account.png 406×152  świadectwo Udziałów: wcięte rogi, podwójna ramka, gilosz (na całą szerokość kolumny)
-  reset_stone.png 142×122   kamień resetu: ramka towaru z Lady bez plakietki ceny (assets/ui/staff_file/)
+  file-reset.png  620×492   druk okna resetu
+  file-account.png 406×210  kwit Udziałów na całą szerokość kolumny
+  reset_stone.png 142×122   dawny kamień resetu (assets/ui/staff_file/) – gra go nie używa od 22.12.2026
   file-photo.png  480×592   zdjęcie służbowe (kadr z char_screen_condemned)
 
   tab_*.png, shares_arrow.png  ikony działów i waluty – pixel art ×2, tokeny palety (assets/ui/staff_file/)
@@ -27,18 +27,20 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(REPO, "assets", "sprites", "v3", "scar_tree")
-FOLDER = (1377, 922)
+FOLDER = (1377, 930)
 PAD = 24  # margines okładki na cień
 PAGE = (1298, 860)  # StaffFilePage.SIZE
-ACCOUNT = (406, 152)  # StaffFileAccount.SIZE
-PAGE_IN = (39, 30)  # położenie kartki na okładce (ScarTreeScreen: PAGE_AT - FOLDER)
+ACCOUNT = (406, 210)  # StaffFileAccount.SIZE
+PAGE_IN = (39, 38)  # położenie kartki na okładce (ScarTreeScreen: PAGE_AT - FOLDER)
 STRIP = (1278, 126)  # pas papieru aktywnej zakładki: od x kartki, szerokość (StaffFileTab.STRIP_X)
 JOIN = 16  # wtopienie zakładki w kartkę
 TAB = (112, 84)  # ScarTreeScreen.TAB
 TAB_Y = (20, 95)  # pierwsza zakładka od góry kartki (ScarTreeScreen: TABS.x + PAPER - PAGE_AT), odstęp
 CELL, CELL_AT = (144, 96), (16, 6)  # pole atlasu zakładek i zakładka w nim (StaffFileTab)
 HOLES, HOLE_R = (20, (150, 430, 710)), 13.5  # otwory kartki (StaffFileSheet: SPINE_X, EYELETS)
-HEAD, ROW_H, FOOT = 124, 118, 28  # nagłówek, linijka i stopka kartki (StaffFilePage: ROWS, PITCH)
+HEAD, ROW_H, FOOT = 124, 118, 37  # nagłówek, linijka i stopka kartki (StaffFilePage: ROWS, PITCH)
+TEARS = (41, 42, 43)  # brzegi kartek: zakładki biorą je po kolei (StaffFilePage.SHEETS)
+RESET = (620, 492)  # StaffFileReset.SHEET
 
 
 def noise(h, w, cell, seed, octaves=4):
@@ -155,70 +157,33 @@ def folder():
 
 
 def forms():
-    """Druki UNDEVIL INC. tego ekranu (papier i pasek z gen_work_form.Form): kartka akt, kwit konta, okno resetu.
-    Kartka wycięta z szerszego arkusza – jego dalszy ciąg w prawo to papier aktywnej zakładki."""
-    import gen_work_form as wf
-    raw = wf.pw.paper_rgb
+    """Kartki akt i okno resetu w stylu druków poziomów (firm_sheet). Kartka wycięta z szerszego arkusza – jego dalszy
+    ciąg w prawo to papier aktywnej zakładki."""
+    import firm_sheet as fs
+    raw = fs.wf.pw.paper_rgb
     wide = {}
-
-    def paper(w, h, seed, head, pitch, foot):
-        f = wf.Form(w, seed, True)
-        f.FIELD = (0, 0)  # bez pola pieczątki
-        f.HM, f.HT, f.HB = pitch, head, foot
-        return f.paper(h)
 
     def from_wide(h, w, hp, seed, *args, **kw):
         kw.update(stain_k=0.3, blot=(60.0, 60.0))  # spokojniejsze plamy – pod tabelą
         wide["rgb"] = raw(h, STRIP[0] + STRIP[1], hp, seed, *args, **kw)
         return wide["rgb"][:, :w]
 
-    wf.pw.paper_rgb = from_wide
-    page = paper(PAGE[0], PAGE[1], 151, HEAD, ROW_H, FOOT)
-    wf.pw.paper_rgb = raw
-    holes(page)
+    fs.wf.pw.paper_rgb = from_wide
+    page = fs.paper(*PAGE, 151, xm=46, foot=FOOT, head=HEAD, pitch=ROW_H)
+    fs.wf.pw.paper_rgb = raw
+    fs.printed(page, 152, lambda d: fs.rule(d, 52, PAGE[0] - 22, HEAD - 12))
+    for i, tear in enumerate(TEARS):
+        holes(fs.torn(page, tear), "file-sheet.png" if i == 0 else f"file-sheet-{i + 1}.png")
     tabs(wide["rgb"][:, STRIP[0]:] / 255)
-    paper(620, 448, 171, 122, 600, 116).save(os.path.join(OUT, "file-reset.png"), optimize=True)
+    w, h = RESET
+    fs.torn(fs.paper(w, h, 171, foot=150), 44).save(os.path.join(OUT, "file-reset.png"), optimize=True)
 
 
 def account():
-    """Świadectwo Udziałów (StaffFileAccount.SIZE): papier druków firmy, wcięte rogi, ramka i gilosz w bordo."""
-    import gen_work_form as wf
+    """Kwit Udziałów (StaffFileAccount.SIZE): ten sam papier, wyrwana góra i dół, pasek firmy."""
+    import firm_sheet as fs
     w, h = ACCOUNT
-    pw = wf.pw
-    rgb = pw.paper_rgb(h, w, h, 163, **wf.pc.PAPER, stain_k=0.35, fib_k=0.55, blot=(60.0, 60.0))
-    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32) + 0.5
-    x0, y0, x1, y1 = 3.0, 3.0, w - 3.0, h - 9.0
-
-    def inside(d, r):
-        """Odległość od brzegu prostokąta ściśniętego o `d` z wciętymi rogami o promieniu `r` (wewnątrz > 0)."""
-        e = np.minimum(np.minimum(xx - x0 - d, x1 - d - xx), np.minimum(yy - y0 - d, y1 - d - yy))
-        for cx in (x0, x1):
-            for cy in (y0, y1):
-                e = np.minimum(e, np.hypot(xx - cx, yy - cy) - r)
-        return e
-
-    ragged = (noise(h, w, 9, 77, 3) - 0.5) * 2.4  # brzeg lekko wytarty, nie z noża
-    m = np.clip(inside(0, 15) + ragged, 0, 1)
-    rgb = pw.edge_darken(rgb, m, (170, 140, 128), 22.0, 0.22)
-    rgb = pw.edge_darken(rgb, m, (120, 92, 84), 2.0, 0.4, rim=0.45, rim_col=(110, 84, 78))
-    ink = np.zeros((h, w), np.float32)
-
-    def line(d, r, t, a):
-        e = inside(d, r)
-        ink[...] = np.maximum(ink, np.clip(t / 2 + 0.5 - np.abs(e - t / 2), 0, 1) * a)
-
-    line(7, 22, 3.0, 0.95)
-    line(13, 28, 1.2, 0.75)
-    e = inside(16, 31)
-    waves = np.zeros_like(ink)  # gilosz pod liczbą – splecione fale, ledwie widoczne
-    for k in range(9):
-        for s in (-1, 1):
-            c = (y0 + y1) / 2 + s * 34 * np.sin(xx / 23 + k * 0.35) * (0.6 + 0.4 * np.cos((xx - w / 2) / w * 12.566))
-            waves = np.maximum(waves, np.clip(1.1 - np.abs(yy - c), 0, 1))
-    ink = np.maximum(ink, waves * 0.13 * np.clip(e, 0, 1))
-    ink *= 0.82 + 0.18 * smooth(0.25, 0.5, noise(h, w, 5, 81, 3))  # niedobity tusz
-    rgb = np.asarray(rgb, np.float32) * (1 - ink[..., None]) + np.float32(wf.PRINT) * ink[..., None]
-    save("file-account.png", np.dstack([rgb / 255, m]))
+    fs.torn(fs.paper(w, h, 163, xm=16), 45).save(os.path.join(OUT, "file-account.png"), optimize=True)
 
 
 def stone():
@@ -311,7 +276,7 @@ def tabs(strip):
     save("file-tabs.png", out)
 
 
-def holes(img):
+def holes(img, name):
     """Otwory kartki na oczka segregatora (StaffFileSheet.EYELETS): na wylot, z zacienionym brzegiem papieru."""
     a = np.asarray(img.convert("RGBA"), np.float32) / 255
     yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]].astype(np.float32) + 0.5
@@ -319,7 +284,7 @@ def holes(img):
         d = np.hypot(xx - HOLES[0], yy - y) - HOLE_R
         a[..., :3] = mix(a[..., :3], token("flesh-dark"), 0.75 * smooth(2.2, 0.0, d))
         a[..., 3] *= np.clip(d + 0.5, 0, 1)
-    save("file-sheet.png", a)
+    save(name, a)
 
 
 def eyelet():

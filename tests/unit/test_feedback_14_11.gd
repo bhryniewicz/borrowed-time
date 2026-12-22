@@ -69,7 +69,7 @@ func test_floor_slot_price_growth_and_limit() -> void:
 	assert_eq(Run.counter.price(&"floor_slot"),
 		ResolveSystem.round_currency(float(_b("counter.floor_slot_cost")) * float(_b("counter.floor_slot_growth"))))
 	assert_eq(rec.call(&"count", "floor_slot_added"), 1)
-	Run.slots_total = Run.backroom.max_spots()
+	Run.slots_total = Run.floor_sys.max_slots()
 	assert_eq(_counter_action("floor_slot")["why_disabled"], CounterSystem.WHY_FLOOR_FULL)
 
 
@@ -131,12 +131,6 @@ func test_wave_extra_chance_rolls_chute_stream() -> void:
 	for p: Dictionary in rec.call(&"of", "wave_fell"):
 		extras += int(p["extra"])
 	assert_between(extras, 70, 130, "~50%")
-
-
-func test_hooks_add() -> void:
-	var h := Run.trophies.hooks()
-	Run.effects.add_mod(&"hooks_add", &"add", 1, &"node:test")
-	assert_eq(Run.trophies.hooks(), h + 1)
 
 
 func test_free_build_first() -> void:

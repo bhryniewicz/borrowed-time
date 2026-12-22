@@ -21,8 +21,6 @@ const SIGNS: Array[int] = [-1, 1]
 @export var trial_points_sign: int = 1
 ## Mnoznik Krwi w swojej Maszynie (1.15 = +15% do sumy premii); "" = brak premii.
 @export var loot_mult_blood: String = ""
-## Punkty szansy Trofeum przy smierci w Probie; "" = brak.
-@export var trophy_pts: String = ""
 ## Utrzymanie: waluta (blood – Krew int, sand – sekundy piasku, souls – Dusze int: Q-325), ilosc i okres (sciezki
 ## balance.json).
 @export var upkeep_currency: StringName = &"blood"
@@ -66,7 +64,7 @@ func _validate() -> PackedStringArray:
 		out.append("trial_points_sign musi byc -1 albo 1")
 	if not UPKEEP_CURRENCIES.has(upkeep_currency):
 		out.append("nieznana waluta utrzymania '%s'" % upkeep_currency)
-	for field: StringName in [&"trial_points", &"loot_mult_blood", &"trophy_pts", &"upkeep_amount",
+	for field: StringName in [&"trial_points", &"loot_mult_blood", &"upkeep_amount",
 			&"upkeep_every_s", &"fetch_s"]:
 		var path := str(get(field))
 		if path != "" and DB.balance != null and not DB.balance.has_value(path):

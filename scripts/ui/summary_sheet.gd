@@ -1,5 +1,6 @@
-# SummarySheet – druk raportu UNDEVIL INC. na ekranie podsumowania (poprawki 23.12.2026: pasek odsunięty od góry,
-# równe marginesy, pismo maszynowe DocFont). Papier = ilustracja `form_report` (filtr liniowy, gen_summary_art.py).
+# SummarySheet – druk raportu UNDEVIL INC. na ekranie podsumowania, w stylu druków poziomów (22.12.2026): wyrwana góra
+# i dół, ten sam pasek, marginesy i pismo. Papier = `form_report` (wygrana) / `form_report_fail` (przegrana) –
+# ilustracja, filtr liniowy, gen_summary_art.py.
 # Wejście wg jednego zegara `_t`: kartka wyjeżdża z góry jak z drukarki, potem kolejno piszą się teksty (`type`,
 # SummaryTypewriter), czas nabija się od zera (`count`), a pieczątki (`add_stamp`) spadają i drgają kartką. Chwile
 # ustala kolejność wywołań. `finish()` – od razu stan końcowy (klik, „Ogranicz ruch”, samouczek).
@@ -10,13 +11,14 @@ extends Control
 signal finished
 
 const ART := &"form_report"
-const SIZE := Vector2(800, 830)
-const BAND_X := 22.0  # paski i kreski na papierze: 22…778 (gen_summary_art.py)
-const TEXT_X := 32.0
-const TEXT_W := 736.0
-const FIELD := Rect2(478, 652, 300, 150)  # przerywane pole pieczątki (gen_summary_art.py: Report.FIELD)
+const ART_FAIL := &"form_report_fail"
+const SIZE := Vector2(800, 866)
+const BAND_X := 28.0  # pasek i kreski na papierze: 28…778 (gen_summary_art.py)
+const TEXT_X := 36.0
+const TEXT_W := 734.0
+const FIELD := Rect2(478, 672, 300, 146)  # przerywane pole pieczątki (gen_summary_art.py: STAMP)
 const SHADOW := Vector2(8, 10)
-const SHADOW_A := 0.55
+const SHADOW_A := 0.6
 const SLIDE_S := 0.38
 const SLIDE_STEP := 6.0  # wysuwanie skokami (drukarka)
 const STAMP_FROM := 2.2
@@ -37,7 +39,7 @@ var _stamps: Array[Dictionary] = []  # {node, at}
 var _sounds: Array[Dictionary] = []  # {at, id} – jeszcze niezagrane
 
 
-func _init() -> void:
+func _init(won := true) -> void:
 	name = "Sheet"
 	size = SIZE
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -53,8 +55,8 @@ func _init() -> void:
 	paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	paper.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	paper.draw.connect(func() -> void:
-		var tex := UiAssets.texture(ART, Vector2i(SIZE))
-		paper.draw_texture_rect(tex, Rect2(SHADOW, SIZE), false, Color(Pal.INK, SHADOW_A))
+		var tex := UiAssets.texture(ART if won else ART_FAIL, Vector2i(SIZE))
+		paper.draw_texture_rect(tex, Rect2(SHADOW, SIZE), false, Color(Pal.VOID, SHADOW_A))
 		paper.draw_texture_rect(tex, Rect2(Vector2.ZERO, SIZE), false))
 	_body.add_child(paper)
 

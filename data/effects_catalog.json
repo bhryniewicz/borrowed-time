@@ -2,7 +2,7 @@
   "_howto": "Katalog typów efektów (D44: typy zatwierdza Mechanik). Nowy typ: wpis wg _schema ze status 'planned' i milestone; potem kod w EffectSystem + test GUT Mechanika -> status 'implemented'. Dane zawartości (perki, karty, Kajdany, węzły) mogą użyć typu 'planned' tylko ze statusem waiting_for_effect. Projektant zamawia typ przez docs/KOLEJKA.md. Kind 'crystal' (M4): efekt kryształu w Maszynie danej rodziny – wpisy w CrystalDef.effects {effect, value}, czyta MachineSystem/ResolveSystem (nie EffectSystem.apply_effect). Kind 'machine_rule' (M5): reguła szczególna Maszyny – MachineDef.special_rule (id bez prefiksu), liczby w balance.json → resolve.*, kod ResolveSystem; nie do użycia w perkach/kartach. Kind 'trophy_burn' (M7): efekt spalenia Trofeum danego rodzaju w Piecu (data/trophies.json → kinds.<id>.burn – lista efektów typów instant; kod TrophySystem.burn); nie do użycia w perkach/kartach. Kind 'choir_special' (M7): efekt Szczególnego na miejscu Szczególnego w Chórze (data/choir_specials.json – lista efektów typów z katalogu; kod SurvivorSystem); nie do użycia w perkach/kartach.",
   "_schema": {
     "id": "string",
-    "kind": "stat_mod|instant|event_hook|flag|crystal|machine_rule|trophy_burn|choir_special",
+    "kind": "stat_mod|instant|event_hook|flag|crystal|machine_rule|choir_special",
     "params": [],
     "status": "planned|implemented",
     "owner": "system",
@@ -243,7 +243,7 @@
       "status": "implemented",
       "owner": "effect",
       "milestone": "M3",
-      "note": "Flaga do końca życia (perki/00 §5.1 'flag'); flag = wpis stats.json z kind flag (room_scrapyard_built_at_start, black_first_safe, helper_carryover); value domyślnie true. Odczyt EffectSystem.has_flag(id) – czytelnicy w M4/M6/M8, więc perk z samą flagą bez czytelnika = waiting_for_effect. Test: test_effect_system.gd"
+      "note": "Flaga do końca życia (perki/00 §5.1 'flag'); flag = wpis stats.json z kind flag (black_first_safe, helper_carryover); value domyślnie true. Odczyt EffectSystem.has_flag(id) – czytelnicy w M4/M6/M8, więc perk z samą flagą bez czytelnika = waiting_for_effect. Test: test_effect_system.gd"
     },
     {
       "id": "event_hook",
@@ -338,28 +338,6 @@
       "owner": "run",
       "milestone": "M4",
       "note": "Lada (Kwarc/Granat), karty i Alembik (M6/M8): Run.add_crystal(crystal, count, źródło) → crystal_gained. Test: test_counter_system.gd"
-    },
-    {
-      "id": "room_prebuilt",
-      "kind": "flag",
-      "params": [
-        "room"
-      ],
-      "status": "implemented",
-      "owner": "backroom",
-      "milestone": "M4",
-      "note": "Pomieszczenie kind build zbudowane od startu życia (room_built {source: perk}). Równoważne flag_set room_scrapyard_built_at_start (Master's Workshop) – obie drogi czyta BackroomSystem.start_life. Test: test_backroom_system.gd"
-    },
-    {
-      "id": "room_open_start",
-      "kind": "flag",
-      "params": [
-        "room"
-      ],
-      "status": "implemented",
-      "owner": "backroom",
-      "milestone": "M4",
-      "note": "Pomieszczenie kind key otwarte od startu (room_opened {by: perk}, nakłada on_open_effects). Od D249 jedyne pomieszczenie kind key to Warsztat (Kaplica usunięta). Test: test_backroom_system.gd"
     },
     {
       "id": "timed_stat_mod",
@@ -622,81 +600,7 @@
       "status": "implemented",
       "owner": "run",
       "milestone": "M7",
-      "note": "Talia (THE DECK): Run.free_envelopes += value (licznik FREE ENVELOPE n; użycie – M8, ROBOCZE: nie podnosi licznika ceny, Czarna też) · test_trophy_system.gd"
-    },
-    {
-      "id": "trophy_burn:common",
-      "kind": "trophy_burn",
-      "params": [],
-      "status": "implemented",
-      "owner": "trophy",
-      "milestone": "M7",
-      "note": "Spalenie Trofeum common w Piecu: add_sand_instant trophies.burn_sand_s (+0:05 – P-044 B, D83; poza limitem zabójstw, chyba że trophies.burn_kill_capped – Q-139) – data/trophies.json kinds.common.burn · test_trophy_system.gd · ROBOCZE"
-    },
-    {
-      "id": "trophy_burn:clock",
-      "kind": "trophy_burn",
-      "params": [],
-      "status": "implemented",
-      "owner": "trophy",
-      "milestone": "M7",
-      "note": "Spalenie Trofeum clock w Piecu: add_sand_instant trophies.special.clock_sand_s (+0:30) – data/trophies.json kinds.clock.burn · test_trophy_system.gd · ROBOCZE"
-    },
-    {
-      "id": "trophy_burn:hammer",
-      "kind": "trophy_burn",
-      "params": [],
-      "status": "implemented",
-      "owner": "trophy",
-      "milestone": "M7",
-      "note": "Spalenie Trofeum hammer w Piecu: add_scrap trophies.special.hammer_scrap (15) – data/trophies.json kinds.hammer.burn · test_trophy_system.gd · ROBOCZE"
-    },
-    {
-      "id": "trophy_burn:purse",
-      "kind": "trophy_burn",
-      "params": [],
-      "status": "implemented",
-      "owner": "trophy",
-      "milestone": "M7",
-      "note": "Spalenie Trofeum purse w Piecu: add_blood trophies.special.purse_blood (100) – data/trophies.json kinds.purse.burn · test_trophy_system.gd · ROBOCZE"
-    },
-    {
-      "id": "trophy_burn:deck",
-      "kind": "trophy_burn",
-      "params": [],
-      "status": "implemented",
-      "owner": "trophy",
-      "milestone": "M7",
-      "note": "Spalenie Trofeum deck w Piecu: free_envelope trophies.special.deck_envelopes (1 – użycie M8) – data/trophies.json kinds.deck.burn · test_trophy_system.gd · ROBOCZE"
-    },
-    {
-      "id": "trophy_burn:rosary",
-      "kind": "trophy_burn",
-      "params": [],
-      "status": "implemented",
-      "owner": "trophy",
-      "milestone": "M7",
-      "note": "Spalenie Trofeum rosary w Piecu: add_sand_instant trophies.special.rosary_sand_s (Chór usunięty 21.12.2026) – data/trophies.json kinds.rosary.burn"
-    },
-    {
-      "id": "trophy_burn:marked_hourglass",
-      "kind": "trophy_burn",
-      "params": [],
-      "status": "implemented",
-      "owner": "trophy",
-      "milestone": "M7",
-      "note": "Spalenie Trofeum marked_hourglass w Piecu: add_sand_instant trophies.special.marked_sand_s (Lata usunięte 22.12.2026; nie da się powiesić) – data/trophies.json kinds.marked_hourglass.burn · test_trophy_system.gd · ROBOCZE"
-    },
-    {
-      "id": "add_key",
-      "kind": "instant",
-      "params": [
-        "value"
-      ],
-      "status": "implemented",
-      "owner": "run",
-      "milestone": "M8",
-      "note": "Klucz (THE KEY, D1/D111): Run.add_keys(value, źródło) → key_gained; użycie przez use_key (pomieszczenie / slot / year – M9). Karta nigdy nie zamienia się w +1 YEAR · test_key_card.gd"
+      "note": "Run.free_envelopes += value (licznik FREE ENVELOPE n; użycie – M8, ROBOCZE: nie podnosi licznika ceny, Czarna też)"
     },
     {
       "id": "dismantle_weakest",
@@ -737,9 +641,9 @@
       "kind": "instant",
       "params": [],
       "status": "implemented",
-      "owner": "backroom",
+      "owner": "floor",
       "milestone": "Z-feedback",
-      "note": "decyzja autora 14.11.2026 (feedback) (pkt C): +1 miejsce posadzki (Lada +1 SLOT) – BackroomSystem.add_floor_slot, limit backroom.key_slot_max_spots wspólny z Kluczem; false przy pełnej → floor_slot_added"
+      "note": "+1 Gniazdo posadzki (Sklep +1 SLOT) – FloorSystem.add_slot, limit floor.max_slots; false przy pełnej → floor_slot_added"
     },
     {
       "id": "cond_stat_mod",

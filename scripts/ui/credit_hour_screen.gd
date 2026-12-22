@@ -1,5 +1,5 @@
 # CreditHourScreen – ekran „Godzina na kredyt”: DZIAŁ KADR Undevil Inc. (decyzje autora 22.12.2026). Ilustracja
-# urzędnika (`credit_hour_bg`, TYMCZASOWA) malowana wspólnym pędzlem (CharPaintStage), potem wjeżdża druk wniosku 60-H
+# urzędnika (`credit_hour_bg`, TYMCZASOWA) malowana wspólnym pędzlem (CharPaintStage), potem wjeżdża druk wniosku N-1
 # (CreditHourForm): trzy warunki, jeden spełnia się od razu. Podpis w polu druku → pieczątka firmy → w chwili uderzenia
 # `credit_take`. W prawym dolnym rogu wspólny przycisk ze strzałką w lewo (`credit_close`) – oferta przepada na dobre.
 # Dane: Run.snapshot().credit (CreditSystem); piasek stoi, bo pauzę trzyma logika. Ekran zdejmuje się z routera sam po
@@ -83,6 +83,7 @@ func _build_leave() -> void:
 	var x := FORM_POS.x
 	_leave = LevelPaper.body(tr("UI_CREDIT_LEAVE"), Pal.BONE_SHADE,
 		Rect2(x, _next.position.y, _next.position.x - LEAVE_GAP - x, _next.size.y))
+	DocFont.apply(_leave, CreditHourForm.TEXT_PX)
 	_leave.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_leave.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	CharBits.text_shadow(_leave, Pal.INK, 2)

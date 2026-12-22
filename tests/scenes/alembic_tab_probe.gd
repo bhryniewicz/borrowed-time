@@ -3,7 +3,8 @@
 # Esc. Ocaleni na Progu podstawieni przez SurvivorSystem (tylko sonda, bez zapisu).
 # `--still=start|mixed` – stały stan do zrzutu: start (jedna komora warzy, boczne zamknięte, nie stać na nic) albo
 # mixed (gotowa / warzy się / pusta); `--do=hover|click` – dodatkowo ruch na komorze `--at=<nr>` (domyślnie 0).
-# `--still=one` – gotowa / warzy się / zamknięta z ceną, na którą stać. `--still=brew` – film: jedna komora warzy w przyspieszeniu do gotowej, najechanie, odbiór. Użycie: godot --path . res://tests/scenes/alembic_tab_probe.tscn \
+# `--still=one` – gotowa / warzy się / zamknięta z ceną, na którą stać. `--still=brew` – film: jedna komora warzy
+# w przyspieszeniu do gotowej, najechanie, odbiór. Użycie: godot --path . res://tests/scenes/alembic_tab_probe.tscn \
 #   --write-movie <out>.avi --fixed-fps 30 [-- --motion=reduced] [--locale=pl] [--still=mixed]
 extends Node
 

@@ -1,5 +1,5 @@
 extends GutTest
-# D256 (decyzja autora 15.11.2026): czas za waluty – Fiolka Godziny, Klepsydra z Popiolu (trophy_burn_bonus_sand_s).
+# D256 (decyzja autora 15.11.2026): czas za waluty – Fiolka Godziny.
 # Wszystkie wlewy skonczone (D228) i poza limitem zabojstw kill_bonus_cap_s_per_min.
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -15,7 +15,7 @@ func before_each() -> void:
 	Meta.reset()
 	GameAPI.start_life({"seed": 256})
 	Run.tutorial.skip_all()
-	rec = Recorder.new(["counter_bought", "sand_added", "trophy_burnt", "kill_bonus_capped"])
+	rec = Recorder.new(["counter_bought", "sand_added", "kill_bonus_capped"])
 
 
 func after_each() -> void:
@@ -81,20 +81,3 @@ func test_long_night_plays_fallback() -> void:
 	var s0 := Run.sand_ticks
 	assert_true(Run.envelopes.apply_card(EnvelopeSystem.card_def(&"long_night")))
 	assert_gt(Run.sand_ticks, s0, "Garsc Piasku")
-
-
-# --- T5 / T7 ----------------------------------------------------------------------------------------------------
-
-func test_ash_hourglass_on_burn() -> void:
-	Run.effects.add_mod(&"trophy_burn_bonus_sand_s", &"add", 10.0, &"perk:test")
-	Run.effects.add_mod(&"trophy_burn_bonus_uses", &"add", 1.0, &"perk:test")
-	var bonus: Array = []
-	for i in 2:
-		var t := Run.trophies.add(&"common", Run.victims.make_victim(&"heavy", &"plain"), -1)
-		var p: Dictionary = Run.trophies.burn(t.id)
-		bonus.append(float(p.get("ash_sand_s", -1.0)))
-	assert_almost_eq(float(bonus[0]), 10.0, 0.01)
-	assert_almost_eq(float(bonus[1]), 0.0, 0.01, "limit trophy_burn_bonus_uses")
-	var src: Array = rec.call(&"of", "sand_added").filter(func(p: Dictionary) -> bool:
-		return str(p["source"]) == "ash_hourglass")
-	assert_eq(src.size(), 1)

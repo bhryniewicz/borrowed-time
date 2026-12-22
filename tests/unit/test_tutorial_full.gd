@@ -58,7 +58,7 @@ func test_all_flags_have_keys_and_strings() -> void:
 		var row := f.get_csv_line()
 		if row.size() >= 3:
 			keys[row[0]] = row
-	assert_gt(DB.tutorial.size(), 60, "68 kwestii po usunieciu Lat i kart Ocalonych (22.12.2026)")
+	assert_gt(DB.tutorial.size(), 40, "kwestie po usunieciu Lat, kart Ocalonych, Zaplecza i Trofeow (22.12.2026)")
 	for e: Dictionary in DB.tutorial:
 		var k := str(e["key"])
 		assert_true(keys.has(k), "klucz %s w strings.csv" % k)
@@ -74,10 +74,10 @@ func test_all_flags_have_keys_and_strings() -> void:
 
 func test_priority_queue() -> void:
 	_quiet_life()
-	_entry("FIRST_KEY")["priority"] = 5
+	_entry("FIRST_SCAR_FOUND")["priority"] = 5
 	_entry("FIRST_RESTOCK")["priority"] = 12
 	Run.demon.say(DemonSystem.KIND_TUTORIAL, "TUT_TEST_BUSY", 1.0)
-	EventBus.emit(&"key_gained", {"count": 1, "keys": 1, "source": "test"})
+	EventBus.emit(&"scar_found", {"amount": 1, "source": "test", "total": 1})
 	EventBus.emit(&"counter_restocked", {})
 	assert_eq(rec.count("tutorial_shown"), 0, "trwa kwestia samouczka – kolejne czekaja")
 	assert_eq(rec.count("tutorial_queued"), 2)
@@ -85,8 +85,8 @@ func test_priority_queue() -> void:
 	assert_eq(_shown(), ["FIRST_RESTOCK"], "wyzszy priorytet pierwszy")
 	Run.demon.dismiss()
 	GameAPI.advance(2)
-	assert_eq(_shown(), ["FIRST_RESTOCK", "FIRST_KEY"])
-	assert_true(Meta.tutorial_flags["FIRST_KEY"], "flaga przy pokazaniu")
+	assert_eq(_shown(), ["FIRST_RESTOCK", "FIRST_SCAR_FOUND"])
+	assert_true(Meta.tutorial_flags["FIRST_SCAR_FOUND"], "flaga przy pokazaniu")
 
 
 ## 21.12.2026 (decyzja autora – demon nie mowi poza samouczkiem): oferta Drobnego Druku nie zajmuje
@@ -96,8 +96,8 @@ func test_offer_does_not_block_tutorial() -> void:
 	Meta.tutorial_flags["FIRST_FINE_PRINT"] = true
 	Run.envelopes.make_fine_print_offer()
 	assert_true(Run.demon.current.is_empty(), "oferta bez dymka")
-	EventBus.emit(&"key_gained", {"count": 1, "keys": 1, "source": "test"})
-	assert_eq(_shown(), ["FIRST_KEY"], "krok samouczka od razu")
+	EventBus.emit(&"scar_found", {"amount": 1, "source": "test", "total": 1})
+	assert_eq(_shown(), ["FIRST_SCAR_FOUND"], "krok samouczka od razu")
 
 
 ## 21.12.2026: zdarzenia, przy ktorych demon kiedys mowil (Waga, rzadka ofiara, karta Losu, ostatnia minuta,
@@ -105,7 +105,7 @@ func test_offer_does_not_block_tutorial() -> void:
 func test_former_demon_lines_do_not_delay_tutorial() -> void:
 	_quiet_life()
 	for e: Dictionary in DB.tutorial:
-		if str(e["flag"]) != "FIRST_KEY":
+		if str(e["flag"]) != "FIRST_SCAR_FOUND":
 			Meta.tutorial_flags[str(e["flag"])] = true
 	var speech := Recorder.new(["demon_speech"])
 	EventBus.emit(&"scales_changed", {"scales": "bloody", "prev": "even"})
@@ -114,8 +114,8 @@ func test_former_demon_lines_do_not_delay_tutorial() -> void:
 	Run.sand_ticks = DB.balance.s_to_ticks(30.0)
 	GameAPI.advance(2)
 	assert_true(Run.demon.current.is_empty() and Run.demon.queue.is_empty(), "demon milczy")
-	EventBus.emit(&"key_gained", {"count": 1, "keys": 1, "source": "test"})
-	assert_true(_shown().has("FIRST_KEY"), "krok samouczka bez opoznienia")
+	EventBus.emit(&"scar_found", {"amount": 1, "source": "test", "total": 1})
+	assert_true(_shown().has("FIRST_SCAR_FOUND"), "krok samouczka bez opoznienia")
 	for p: Dictionary in speech.of("demon_speech"):
 		assert_eq(p["kind"], "tutorial", "poza samouczkiem demon_speech nie pada")
 	speech.stop()
@@ -188,9 +188,9 @@ func test_hint_target_event() -> void:
 func test_queue_cap_and_ttl() -> void:
 	_quiet_life()
 	Run.demon.say(DemonSystem.KIND_TUTORIAL, "TUT_TEST_BUSY", 200.0)
-	EventBus.emit(&"key_gained", {"count": 1, "keys": 1, "source": "test"})
+	EventBus.emit(&"scar_found", {"amount": 1, "source": "test", "total": 1})
 	EventBus.emit(&"counter_restocked", {})
-	EventBus.emit(&"trophy_hung", {})
+	EventBus.emit(&"chute_upgraded", {"path": "crowd"})
 	EventBus.emit(&"hand_full", {})
 	var cap := int(DB.balance.get_value("tutorial.queue_max", 0))
 	assert_eq(Run.tutorial.pending.size(), cap, "max %d oczekujacych" % cap)
@@ -199,29 +199,29 @@ func test_queue_cap_and_ttl() -> void:
 	assert_eq(Run.tutorial.pending.size(), 0, "po ttl kolejki przepadaja")
 	assert_eq(rec.of("tutorial_dropped").back()["reason"], "expired")
 	assert_eq(rec.count("tutorial_shown"), 0)
-	assert_false(bool(Meta.tutorial_flags.get("FIRST_KEY", false)), "przepadla kwestia – bez flagi")
+	assert_false(bool(Meta.tutorial_flags.get("FIRST_SCAR_FOUND", false)), "przepadla kwestia – bez flagi")
 
 
 func test_screen_entry_waits_for_its_screen() -> void:
 	_quiet_life()
-	Meta.tutorial_flags["FIRST_BACKROOM"] = true
-	var e := _entry("FIRST_KEY")
-	e["screen"] = "backroom"
-	EventBus.emit(&"key_gained", {"count": 1, "keys": 1, "source": "test"})
+	Meta.tutorial_flags["FIRST_ROOM_BUILD"] = true
+	var e := _entry("FIRST_SCAR_FOUND")
+	e["screen"] = "build"
+	EventBus.emit(&"scar_found", {"amount": 1, "source": "test", "total": 1})
 	GameAPI.advance(3)
-	assert_eq(rec.count("tutorial_shown"), 0, "kwestia ekranu Zaplecza czeka na Zaplecze")
-	GameAPI.decide({"id": "open_backroom"})
+	assert_eq(rec.count("tutorial_shown"), 0, "kwestia ekranu budowy czeka na ten ekran")
+	GameAPI.decide({"id": "open_build"})
 	GameAPI.advance(2)
-	assert_has(_shown(), "FIRST_KEY")
+	assert_has(_shown(), "FIRST_SCAR_FOUND")
 	GameAPI.decide({"id": "close_screen"})
 
 
 func test_menu_pause_holds_tutorial() -> void:
 	_quiet_life()
 	GameAPI.decide({"id": "open_menu"})
-	EventBus.emit(&"key_gained", {"count": 1, "keys": 1, "source": "test"})
+	EventBus.emit(&"scar_found", {"amount": 1, "source": "test", "total": 1})
 	GameAPI.advance(5)
 	assert_eq(rec.count("tutorial_shown"), 0, "menu pauzy – samouczek czeka")
 	GameAPI.decide({"id": "resume"})
 	GameAPI.advance(2)
-	assert_eq(_shown(), ["FIRST_KEY"])
+	assert_eq(_shown(), ["FIRST_SCAR_FOUND"])

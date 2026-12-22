@@ -1,7 +1,7 @@
 # Zrzuty kontrolne Piwnicy v4 (Grafik, przegląd 13.11 – Z05, Z06, Z07-UI, Z09-UI, Z10, Z14, Z22): prawdziwa gra
 # (main.tscn), stan przez GameAPI. Stany: `cellar` (start), `full` (pełne pierścienie, fala ze stratą → `−N`),
 # `tips` (rząd małych walut z podpowiedziami-nazwami pokazanymi na zrzucie – nakładka sondy, jak `.tip` makiety),
-# `door` (przycisk BACKROOM w panelu po najechaniu). Bez zapisu Meta i ustawień.
+# Bez zapisu Meta i ustawień.
 # Użycie: godot --path . --resolution 1920x1080 res://tests/scenes/z01_capture.tscn -- --probe=z05 --state=full
 #   --out=<plik>.png
 extends Node
@@ -42,10 +42,6 @@ func _setup() -> void:
 	var cellar := get_tree().root.find_child("Cellar", true, false)
 	if _state == "tips" and cellar != null:
 		_show_tips(cellar)
-	if _state == "door" and cellar != null:  # 19.11: drzwi zastąpił przycisk BACKROOM w panelu – najechanie
-		var b := cellar.find_child("Backroom", true, false) as Control
-		if b != null:
-			b.mouse_entered.emit()
 
 
 ## Podpowiedzi małych walut na zrzucie: plakietka `bone` z nazwą pod każdą (tekst = tooltip_text plakietki).

@@ -12,7 +12,7 @@
 #   ostatnim kroku film kończy się sam.
 #   --tour=1 – film: po kolei wszystkie zakładki; --reveal=1 – film: zakup Ziarna Kwarcu odtajnia następny wpis
 #   (rama znika, wpis pisze się na maszynie), potem zakładka z wpisem odtajnionym w międzyczasie;
-#   --stone=hover|pressed – stan kamienia resetu.
+#   --stone=hover|pressed – stan pola RESET.
 extends Node
 
 const SCREEN := preload("res://scenes/screens/scar_tree/scar_tree.tscn")

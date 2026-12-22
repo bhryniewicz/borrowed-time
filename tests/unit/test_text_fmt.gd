@@ -21,7 +21,8 @@ func test_formats() -> void:
 
 func test_sources_and_override() -> void:
 	assert_eq(TextFmt.value("counter.discount_pct"), DB.balance.get_value("counter.discount_pct"))
-	assert_almost_eq(float(TextFmt.value("streak.window_s*backroom.sacrifice.ear.value")), 6.4, 0.0001)
+	assert_almost_eq(float(TextFmt.value("streak.window_s*counter.discount_pct")),
+		float(DB.balance.get_value("streak.window_s")) * float(DB.balance.get_value("counter.discount_pct")), 0.0001)
 	var def := DB.machine(&"blood_jar")
 	assert_eq(int(TextFmt.value("@series_size", def)), 2)
 	assert_eq(int(TextFmt.value("@effect.count", DB.counter_item(&"quartz"))), 1)

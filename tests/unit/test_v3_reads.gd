@@ -37,15 +37,13 @@ func test_demon_phase_from_data() -> void:
 
 func test_cellar_panel_fields() -> void:
 	var p: Dictionary = Run.snapshot()["cellar_panel"]
-	for k: String in ["build", "schematics", "helpers", "demon", "envelopes", "scar_tree", "backroom"]:
+	for k: String in ["build", "schematics", "helpers", "demon", "envelopes", "scar_tree"]:
 		assert_true(p.has(k), k)
 	assert_eq(int(p["build"]["slots_total"]), Run.slots_total)
 	assert_eq(int(p["build"]["slots_free"]), Run.slots_total - Run.slots_used)
 	assert_eq(int(p["scar_tree"]["scars"]), Meta.scars)
 	assert_false(p.has("next_wave"), "NEXT WAVE usuniete 19.12.2026")
 	assert_eq(p["envelopes"]["n"], 1, "przed zakupem – numer pierwszego zakupu")
-	assert_eq(int(p["backroom"]["count"]), int(p["backroom"]["trophies"])
-		+ int(p["backroom"]["alembic_ready"]))
 	var dn: Dictionary = p["demon"]["next"]
 	assert_true(["fine_print", "schematic_offer", "counter_restock"].has(str(dn.get("kind", ""))))
 

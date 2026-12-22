@@ -1,4 +1,4 @@
-# Piwnica v3 J4 (autor 09.11.2026): linie stanu 6 kart kategorii prawego panelu i drzwi Zaplecza
+# Piwnica v3 J4 (autor 09.11.2026): linie stanu 6 kart kategorii prawego panelu
 # (NEXT WAVE usuniete 19.12.2026 – autor: licznik fali bez sensu; zegar fal zostaje wewnetrzny w ChuteSystem).
 # Tylko odczyt z istniejacych systemow – bez nowych zasad, bez losowania, bez zdarzen. Snapshot: run.cellar_panel.
 # Specyfikacja: docs/mechaniki/API.md §4 (cellar_panel). UI (Grafik) niczego nie liczy – bierze gotowe pola.
@@ -12,7 +12,7 @@ const DEMON_RESTOCK: StringName = &"counter_restock"
 static func to_json() -> Dictionary:
 	return {
 		"build": build_json(), "schematics": schematics_json(), "helpers": helpers_json(), "demon": demon_json(),
-		"envelopes": envelopes_json(), "scar_tree": scar_tree_json(), "backroom": backroom_json(),
+		"envelopes": envelopes_json(), "scar_tree": scar_tree_json(),
 	}
 
 
@@ -116,15 +116,3 @@ static func scar_tree_json() -> Dictionary:
 		if bool(ScarTreeSystem.can_buy(d.id)["ok"]):
 			afford += 1
 	return {"scars": Meta.scars, "affordable": afford, "buy_in_life": false}
-
-
-## Drzwi BACKROOM n: rzeczy czekajace na decyzje/odbior na Zapleczu – nowe Trofea (od wizyty
-## w Hakowni), gotowe kotly Alembiku. count = suma; skladniki osobno.
-static func backroom_json() -> Dictionary:
-	var tro := Run.trophies.unseen if Run.trophies != null else 0
-	var alc := 0
-	if Run.survivors != null:
-		for c: Dictionary in (Run.survivors.alembic_json()["cauldrons"] as Array):
-			if c.has("result"):
-				alc += 1
-	return {"count": tro + alc, "trophies": tro, "alembic_ready": alc}

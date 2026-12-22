@@ -43,13 +43,12 @@ func step() -> void:
 		_life_seed = int(st.get("seed", -1))
 		_seen_at.clear()
 		_last_place_s = -1.0e9
-		_start_keys()
 	# build_first: najpierw budowa (start zycia – pierwsze ofiary ida juz do Maszyny swojej rodziny)
 	if bool(params.get("build_first", false)):
 		_build(st)
 		st = state()
 	var n := 0
-	# M6: `attention_s` – gracz kładzie ofiary najwyżej co tyle sekund (zajęty Ladą/Zapleczem; pomocnik pracuje
+	# M6: `attention_s` – gracz kładzie ofiary najwyżej co tyle sekund (zajęty Sklepem; pomocnik pracuje
 	# w tym czasie sam). 0 = co krok (1 s).
 	var now_s := float(st.get("seconds", 0.0))
 	var attentive := now_s - _last_place_s >= float(params.get("attention_s", 0.0)) or now_s < _last_place_s
@@ -216,23 +215,6 @@ func _build(st: Dictionary) -> void:
 
 # ---------------------------------------------------------------- ekonomia M4 (ponad BotBase)
 
-## Dodatki Analityka do polityki `economy` (BotBase.economy_step robi reszte): `debug_keys: n` – n Kluczy na start
-## zycia (akcja debug_add_key, tylko z --allow-debug; zastepuje Karte KEY do M8), uzyte od razu wg `keys` (przed
-## pierwsza budowa – Warsztat liczy sie od startu), `sacrifice: [part]` + `sacrifice_below_sand_s` – Rzeznia
-## (D249, od startu) w kolejnosci listy, gdy piasek < prog (po jednej sztuce na krok; czesc z kilkoma sztukami
-## wraca, poki zostaly). Glowa tylko z `sacrifice_head: true` (BotBase.allow_head) – domyslnie bot jej nie oddaje.
-func _start_keys() -> void:
-	var eco := economy()
-	for i in int(eco.get("debug_keys", 0)):
-		for a in legal_of(&"debug_add_key"):
-			decide(a)
-	for t: Variant in eco.get("keys", []):
-		for a in legal_of(&"use_key"):
-			if String(a["params"]["target"]) == String(t):
-				decide(a)
-				break
-
-
 ## 21.12.2026 – polityka `schematics` to tylko budowa tier II/III po bonusie automatu (BotBase.schematic_step robi
 ## reels_step + _build_from). `params.schematics_patch` – klucze nakladane na polityke profilu (sweep jednego klucza
 ## dla kazdego bota).
@@ -292,68 +274,6 @@ func helper_policy() -> Dictionary:
 	return pol
 
 
-## M7 (Analityk): rozszerzona polityka Trofeów – gdy `trophies` ma któryś z kluczy niżej, zamiast BotBase.trophy_step:
-## hang_before_s – wieszaj tylko do tej sekundy życia (potem pal; Haki też kupuje tylko do niej); burn_below_sand_s –
-## przy piasku poniżej pal wszystko z tacy (nie wieszaj); hold: true – zwykłe Trofea czekają na tacy (bank czasu,
-## piąte i tak spala się samo) i płoną dopiero poniżej burn_below_sand_s; unhang_below_sand_s – poniżej zdejmij
-## i spal jedno powieszone na krok (piasek = `trophies.burn_sand_s` × `trophies.unhang_burn_mult` z balance.json);
-## specjalne (poza Klepsydrą) pal od razu, chyba że hang_specials: true.
-## Różaniec, Haki (hook_mult), Tłum (crowd_mult, crowd_min_helpers) – jak BotBase.
-const TROPHY_EXT_KEYS := ["hang_before_s", "burn_below_sand_s", "unhang_below_sand_s", "hold", "hang_specials"]
-
-
-func trophy_step() -> void:
-	var pol := trophy_policy()
-	var ext := false
-	for k: String in TROPHY_EXT_KEYS:
-		ext = ext or pol.has(k)
-	if not ext:
-		super()
-		return
-	var st := state()
-	var now := float(st.get("seconds", 0.0))
-	var sand := float(st.get("sand_s", 0.0))
-	var picks := legal_of(&"rosary_pick")
-	if not picks.is_empty():
-		var want := str(pol.get("rosary_class", ""))
-		var chosen := _first(picks.filter(func(a: Dictionary) -> bool: return String(a["params"]["class"]) == want))
-		decide(chosen if not chosen.is_empty() else picks[0])
-	var early := now < float(pol.get("hang_before_s", 1.0e9))
-	var low := pol.has("burn_below_sand_s") and sand < float(pol["burn_below_sand_s"])
-	var hook := _first(legal_of(&"buy_hook"))
-	if pol.has("hook_mult") and early and not hook.is_empty() and float(state().get("blood", 0)) \
-			>= float((hook["cost"] as Dictionary).get("blood", 0)) * float(pol["hook_mult"]):
-		decide(hook)
-	var tray: Array = (state().get("trophies", {}) as Dictionary).get("tray", [])
-	for t: Variant in tray:
-		var td := t as Dictionary
-		var tid := int(td.get("id", -1))
-		var special := bool(td.get("special", false))
-		var burn := _first(legal_of(&"trophy_burn").filter(func(a: Dictionary) -> bool:
-			return int(a["params"]["trophy"]) == tid))
-		if special and not bool(pol.get("hang_specials", false)):
-			_try(burn)
-			continue
-		if bool(pol.get("hang", false)) and early and not low:
-			var hang := _first(legal_of(&"trophy_hang").filter(func(a: Dictionary) -> bool:
-				return int(a["params"]["trophy"]) == tid))
-			if not hang.is_empty():
-				decide(hang)
-				continue
-		if bool(pol.get("hold", false)) and not low:
-			continue
-		_try(burn)
-	if pol.has("unhang_below_sand_s") and float(state().get("sand_s", 0.0)) < float(pol["unhang_below_sand_s"]):
-		_try(_first(legal_of(&"trophy_unhang_burn")))
-	var helpers := int((state().get("helpers", {}) as Dictionary).get("count", 0))
-	# Z08 (D220): Tlum tylko w Ladzie – buy_counter {item: crowd}; Sito wypadlo ze sklepu 21.12.2026.
-	if pol.has("crowd_mult") and helpers >= int(pol.get("crowd_min_helpers", 0)):
-		var a := _counter_action("crowd")
-		if not a.is_empty() and float(state().get("blood", 0)) \
-				>= float((a["cost"] as Dictionary).get("blood", 0)) * float(pol["crowd_mult"]):
-			decide(a)
-
-
 ## M7: `params.trophies_patch` – klucze nakładane na politykę `trophies` (profil albo DEFAULT_TROPHIES BotBase).
 func trophy_policy() -> Dictionary:
 	var pol: Dictionary = super()
@@ -370,25 +290,6 @@ func economy() -> Dictionary:
 		eco = eco.duplicate()
 		eco.merge(params["economy_patch"], true)
 	return eco
-
-
-## 21.12.2026: `scrapyard_when_tier23: true` (zamiast `scrapyard: true`) – Zlomowisko dopiero, gdy bonus automatu
-## odblokowal schemat tier II/III (Zlom potrzebny tylko pod tier II/III; snapshot schematics.nodes[]: state bought,
-## tier, source ≠ start).
-func economy_step() -> void:
-	super()
-	var eco := economy()
-	if bool(eco.get("scrapyard_when_tier23", false)) and _has_tier23_schematic():
-		for a in legal_of(&"build_room"):
-			decide(a)
-	allow_head = bool(eco.get("sacrifice_head", false))
-	if eco.has("sacrifice") and float(state().get("sand_s", 0.0)) < float(eco.get("sacrifice_below_sand_s", 0.0)):
-		var acts := legal_of(&"sacrifice")
-		for part: Variant in eco["sacrifice"]:
-			for a in acts:
-				if String(a["params"].get("part", "")) == String(part):
-					decide(a)
-					return
 
 
 ## M8 (D110): `envelopes.reroll` profilu – kiedy bot używa REROLL (Free Reroll, 1 na życie):
@@ -415,13 +316,3 @@ func envelope_policy() -> Dictionary:
 		pol = pol.duplicate()
 		pol.merge(params["envelopes_patch"], true)
 	return pol
-
-
-func _has_tier23_schematic() -> bool:
-	var nodes: Variant = state().get("schematics", {}).get("nodes", [])
-	if nodes is Array:
-		for n: Variant in nodes:
-			if n is Dictionary and str(n.get("state", "")) == "bought" and int(n.get("tier", 1)) >= 2 \
-					and str(n.get("source", "")) != "start":
-				return true
-	return false

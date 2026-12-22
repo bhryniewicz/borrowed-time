@@ -1,6 +1,6 @@
 extends GutTest
-# M7 headless (§12): bot krwawy wiesza Trofea (trophy_step – polityka DEFAULT_TROPHIES), determinizm dziennika
-# z Trofeami, rzadkimi, Naznaczonymi, Latami, Tlumem i Sitem.
+# M7 headless (§12): determinizm dziennika z rzadkimi, Naznaczonymi, Latami i Tlumem
+# (trophy_step bota = zakup Tlumu; Trofea usuniete 22.12.2026).
 
 const TMP := preload("res://tests/tmp_paths.gd")
 
@@ -48,10 +48,8 @@ func _life(seed: int, max_s: float) -> Dictionary:
 	return GameAPI.last_summary
 
 
-func test_bloody_bot_hangs_trophies() -> void:
+func test_bloody_bot_life() -> void:
 	var s := _life(7, 300.0)
-	assert_gt(int(s["trophies_total"]), 2)
-	assert_gt(int(s["trophies_hung"]), 0, "krwawy wiesza")
 	assert_true(s.has("rare_victims"))
 	assert_true(s.has("crowd_level"))
 
@@ -69,5 +67,4 @@ func test_determinism_m7() -> void:
 	DB.reset_overrides()
 	var b := _logged(log_b)
 	assert_gt(a.length(), 1000)
-	assert_eq(a, b, "ten sam seed → identyczny JSONL (Trofea, Naznaczeni, Lata)")
-	assert_true(a.contains("trophy_added"))
+	assert_eq(a, b, "ten sam seed → identyczny JSONL (Naznaczeni, Lata)")

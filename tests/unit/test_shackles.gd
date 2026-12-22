@@ -200,9 +200,9 @@ func test_dry_well() -> void:
 
 func test_once_per_life_hook() -> void:
 	rec = Recorder.new(["effect_triggered"])
-	assert_true(fx.apply_effect({"type": "once_per_life", "event": "key_gained", "uses": 2,
+	assert_true(fx.apply_effect({"type": "once_per_life", "event": "scar_found", "uses": 2,
 		"effect": {"type": "add_blood", "value": 5}}, &"perk:test"))
 	for i in 4:
-		Run.add_keys(1, &"test")
+		EventBus.emit(&"scar_found", {"amount": 1, "source": "test", "total": 1})
 	assert_eq(Run.blood, 10, "2 uzycia na zycie")
 	assert_eq(fx.hooks.size(), 0, "hook znika po ostatnim uzyciu")

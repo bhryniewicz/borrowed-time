@@ -40,10 +40,6 @@ func _setup(loot_mult: float) -> MachineDef:
 	# Passa +50% (stopien 10 × 0,05)
 	Run.streak.level = roundi(0.5 / float(DB.balance.get_value("streak.step", 0.05)))
 	Run.streak.last_kill_tick = Run.life_time_ticks
-	# Haki +10%
-	for i in 2:
-		var t := Run.trophies.add(&"common", null, -1)
-		Run.trophies.hang(t.id)
 	# Kat +15%
 	var h := Run.helpers.add(&"executioner", HelperSystem.ORIGIN_RECRUIT)
 	Run.helpers.assign(h, m.id, false)
@@ -53,41 +49,29 @@ func _setup(loot_mult: float) -> MachineDef:
 func test_additive_percent_bonuses() -> void:
 	var d := _setup(1.0)
 	var v := Run.victims.make_victim(&"hardened", &"plain")
-	var pct: float = Run.streak.bonus() + Run.trophies.hooks_bonus() + Run.resolve._helper_blood_pct(m) \
+	var pct: float = Run.streak.bonus() + Run.resolve._helper_blood_pct(m) \
 		+ d.loot_bonus_pct
-	assert_almost_eq(pct, 1.25, 0.0001, "0,5 + 0,1 + 0,15 + 0,5")
+	assert_almost_eq(pct, 1.15, 0.0001, "0,5 + 0,15 + 0,5")
 	var blood := Run.resolve._blood(m, d, v, 1.0)
-	# 20 × 2,25 = 45
-	assert_eq(blood, ResolveSystem.round_currency(20 * 2.25))
-	assert_eq(blood, 45)
+	# 20 × 2,15 = 43 -> zaokraglenie waluty
+	assert_eq(blood, ResolveSystem.round_currency(20 * 2.15))
 
 
 func test_machine_and_garnet_multiply() -> void:
 	var d := _setup(1.6)
 	var v := Run.victims.make_victim(&"hardened", &"plain")
-	# loot_mult Maszyny mnozy: 20 × 1,6 × 2,25 = 72 -> 70
-	assert_eq(Run.resolve._blood(m, d, v, 1.0), ResolveSystem.round_currency(20 * 1.6 * 2.25))
-	# Granat (+0,5) – do tej samej sumy (mechaniki/02 §2.3): × (2,25 + 0,5)
+	# loot_mult Maszyny mnozy: 20 × 1,6 × 2,15
+	assert_eq(Run.resolve._blood(m, d, v, 1.0), ResolveSystem.round_currency(20 * 1.6 * 2.15))
+	# Granat (+0,5) – do tej samej sumy (mechaniki/02 §2.3): × (2,15 + 0,5)
 	m.crystal = &"garnet"
 	var garnet := Run.resolve._crystal(m, &"loot_bonus_pct")
 	assert_gt(garnet, 0.0)
-	assert_eq(Run.resolve._blood(m, d, v, 1.0), ResolveSystem.round_currency(20 * 1.6 * (2.25 + garnet)))
+	assert_eq(Run.resolve._blood(m, d, v, 1.0), ResolveSystem.round_currency(20 * 1.6 * (2.15 + garnet)))
 
 
 func test_multiplicative_model_ab() -> void:
 	var d := _setup(1.0)
 	DB.balance.override("resolve.bonus_model", "multiplicative")
 	var v := Run.victims.make_victim(&"hardened", &"plain")
-	var exp := 20 * 1.5 * 1.1 * 1.15 * 1.5
+	var exp := 20 * 1.5 * 1.15 * 1.5
 	assert_eq(Run.resolve._blood(m, d, v, 1.0), ResolveSystem.round_currency(exp))
-
-
-func test_hooks_only_blood() -> void:
-	var d := _fixture(1.0)
-	d.family = &"penance"
-	m = Run.machines.build(d.id, true)
-	for i in 2:
-		Run.trophies.hang(Run.trophies.add(&"common", null, -1).id)
-	var v := Run.victims.make_victim(&"light", &"plain")
-	assert_eq(Run.resolve._souls(m, d, v, 1.0), ResolveSystem.round_currency(15 * 1.5),
-		"Haki nie ruszaja Dusz (tylko premia Maszyny +50%)")

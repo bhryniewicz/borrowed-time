@@ -43,10 +43,6 @@ func test_build_does_not_pause() -> void:
 	_open_and_check("open_build", &"build")
 
 
-func test_backroom_does_not_pause() -> void:
-	_open_and_check("open_backroom", &"backroom")
-
-
 func test_envelope_session_does_not_pause() -> void:
 	var r := GameAPI.decide({"id": "buy_envelope", "params": {"envelope": "grey"}})
 	assert_true(bool(r["ok"]), "buy_envelope")

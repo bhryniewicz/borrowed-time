@@ -19,8 +19,8 @@ signal closed
 
 enum St { HIDDEN, IN, OPEN, PICK, OUT }
 
-const PITCH := 584.0
-const TOP := 130.0  # górna krawędź druków w kadrze 1080 – pod nimi zostaje pasek perków
+const PITCH := 620.0
+const TOP := 150.0  # w kadrze 1080; uniesiony druk zostaje pod sztandarem, pod drukami pasek perków
 const FRAME_H := 1080.0
 const DIM_A := 0.72
 const DIM_S := 0.25

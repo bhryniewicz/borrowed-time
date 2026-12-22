@@ -1,16 +1,18 @@
 # CreditHourTerm – jeden warunek na druku działu kadr: kratka, ikona, nazwa z ceną (`label_key` ze snapshotu) i zdanie
-# skutku. Niespełniony warunek jest wyszarzony i nie da się go zaznaczyć; najechanie / fokus pokazuje dymek z powodem
+# skutku. Niespełniony warunek jest wyszarzony i nie da się go zaznaczyć; najechanie / fokus dopisuje powód
 # (`why`). Klik, Enter albo numer → `chosen`. Nic nie liczy.
 class_name CreditHourTerm
 extends Control
 
 signal chosen(id: String)
 
-const SIZE := Vector2(804, 98)
+const SIZE := Vector2(828, 98)
 const BOX := Rect2(16, 27, 44, 44)
 const ICON := Rect2(80, 13, 92, 72)
 const NAME_X := 192.0
-const TIP_W := 236.0
+const NAME_PX := 36
+const TEXT_PX := 23
+const WHY_W := 210.0  # powód blokady przy prawej krawędzi
 const OFF_A := 0.42
 const ICONS := {"blood": &"icon_blood", "shackle": &"counter_item_shackles"}
 
@@ -46,8 +48,12 @@ func _init(p_term: Dictionary, run: Dictionary) -> void:
 	icon.size = ICON.size
 	_content.add_child(icon)
 	var label := tr(str(term.get("label_key", ""))).format(term.get("label_args", {}))
-	_content.add_child(LevelPaper.ink(label, 32, Pal.VOID, Rect2(NAME_X, 10, SIZE.x - NAME_X - 12, 44)))
-	_content.add_child(LevelPaper.body(_desc(run), Pal.SCAB_DEEP, Rect2(NAME_X, 54, SIZE.x - NAME_X - 12, 32)))
+	var title := LevelPaper.ink(label, NAME_PX, Pal.INK, Rect2(NAME_X, 14, SIZE.x - NAME_X - 12, 44))
+	DocFont.apply(title, NAME_PX)
+	_content.add_child(title)
+	var desc := LevelPaper.body(_desc(run), Pal.SCAB_DEEP, Rect2(NAME_X, 57, SIZE.x - NAME_X - 12, 32))
+	DocFont.apply(desc, TEXT_PX)
+	_content.add_child(desc)
 	mouse_entered.connect(_set_hover.bind(true))
 	mouse_exited.connect(_set_hover.bind(false))
 	focus_entered.connect(_refresh)
@@ -65,8 +71,14 @@ func available() -> bool:
 func _ready() -> void:
 	if available():
 		return
-	_tip = LevelPaper.tip(LevelPaper.why(term.get("why", {})), TIP_W)
-	_tip.position = Vector2(SIZE.x - TIP_W - 16, 27)
+	var why := LevelPaper.ink(LevelPaper.why(term.get("why", {})), TEXT_PX, Pal.SCAB,
+		Rect2(SIZE.x - WHY_W - 16, 0, WHY_W, SIZE.y), HORIZONTAL_ALIGNMENT_RIGHT)
+	why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	why.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	why.size = Vector2(WHY_W, SIZE.y)
+	why.visible = false
+	DocFont.apply(why, TEXT_PX, true)
+	_tip = why
 	add_child(_tip)
 
 

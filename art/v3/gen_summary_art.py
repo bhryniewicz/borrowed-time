@@ -4,8 +4,8 @@
 ROBOCZE (status `placeholder`) – docelowo grafika autora.
   bg      assets/sprites/v3/summary/summary-bg-{win,fail}.png  960×540 – TYMCZASOWO ilustracje postaci autora, odbite
           (postać w lewej, odsłoniętej części ekranu), rozmyte i przyciemnione; docelowo dyrektor działu.
-  report  assets/ui/form/form_report.png  800×830 RGBA – druk raportu: papier i pasek jak druki Ocalonego
-          (gen_work_form.Form), pasek PREMIA, linijki, przerywane pole pieczątki. Teksty rysuje gra.
+  report  assets/ui/form/form_report{,_fail}.png  800×866 RGBA – druk raportu po wygranej / przegranej: arkusz jak
+          druki poziomów (firm_sheet), kreski działów, przerywane pole pieczątki. Teksty rysuje gra.
   best    assets/ui/stamp/record_stamp_{en,pl}.png – „BEST” / „REKORD”, tusz i ramka jak undevil_stamp.
 
 Użycie: python3 art/v3/gen_summary_art.py [bg report best]
@@ -13,8 +13,7 @@ Użycie: python3 art/v3/gen_summary_art.py [bg report best]
 import sys
 from pathlib import Path
 
-import numpy as np
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
+from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -35,34 +34,25 @@ def build_bg() -> None:
 
 # ---------------------------------------------------------------- druk raportu
 
-BAND = (248, 274)  # pasek PREMIA (y0, y1) – SummarySheet / LifeSummaryScreen
+REPORT = (800, 866)  # SummarySheet.SIZE
+RULES = (150, 298)  # kreski: pod czasem zlecenia, pod tytułem PREMIA (LifeSummaryScreen)
+TOTAL_H = 212  # stopka: kreska 6 px pod `h - TOTAL_H`
+STAMP = (478, 672, 778, 818)  # pole pieczątki = SummarySheet.FIELD
+SHEETS = {"form_report": (117, 11), "form_report_fail": (119, 27)}  # wygrana i przegrana: (papier, brzegi)
 
 
 def build_report() -> None:
-    import gen_work_form as wf
-    wf.XM = 16  # paski 22…778: równe marginesy; linia marginesu przy samej krawędzi
+    import firm_sheet as fs
+    w, h = REPORT
 
-    class Report(wf.Form):
-        TOP = 2  # papier zaczyna się ok. 18 px nad paskiem firmy
-        FIELD = (300, 150)
+    def ink(d):
+        for y in RULES:
+            fs.rule(d, 28, w - 22, y)
+        fs.field(d, *STAMP)
 
-        def __init__(self):
-            super().__init__(800, 117, True)
-            self.HT, self.HB = 296, 198  # pierwsza linijka wierszy, stopka z polem pieczątki
-
-    form = Report()
-    w, h = form.W, 830
-    img = form.paper(h)
-    ink = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(ink)
-    x0, x1 = wf.XM + 6, w - 22
-    d.rectangle([x0, 146, x1, 147], fill=wf.PRINT + (210,))  # pod czasem zlecenia
-    d.rectangle([x0, 150, x1, 150], fill=wf.PRINT + (150,))
-    d.rectangle([x0, BAND[0], x1, BAND[1]], fill=wf.PRINT + (235,))
-    a = np.asarray(ink.getchannel("A")).astype(float) * (0.72 + 0.4 * wf.pw.pnoise(h, w, 0.8, 131))
-    ink.putalpha(Image.fromarray(a.clip(0, 255).astype(np.uint8)))
-    img.alpha_composite(ink)
-    img.save(ROOT / "assets/ui/form/form_report.png", optimize=True)
+    for name, (seed, tear) in SHEETS.items():
+        img = fs.printed(fs.paper(w, h, seed, foot=TOTAL_H), seed + 14, ink)
+        fs.torn(img, tear).save(ROOT / f"assets/ui/form/{name}.png", optimize=True)
 
 
 # ---------------------------------------------------------------- pieczątka rekordu

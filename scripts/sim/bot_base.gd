@@ -19,9 +19,6 @@ var allow_screens: bool = false
 ## M12: true = legal() zwraca tez akcje kind "menu" (open_menu, resume, main_menu, quit, continue_run,
 ## skip/reset_tutorial). Domyslnie bot ich nie widzi – symulacja nie wchodzi do menu (test zapisu wola je wprost).
 var allow_menu: bool = false
-## D249: true = legal() zwraca tez sacrifice Glowy (preview.head, Rzeznia). Domyslnie bot NIGDY nie oddaje Glowy
-## (zamyka reszte czesci albo – jako ostatnia – konczy zycie body_gone); strategia, ktora tego chce, ustawia true.
-var allow_head: bool = false
 ## Automat 3×3: true = legal() zwraca tez akcje kind "reels" (pull_lever) – dotyczy tylko botow wybierajacych akcje z
 ## listy (bot_random). Boty strategii graja na automacie wlasna polityka `params.reels` (reels_step) i biora akcje
 ## z all_actions(), wiec allow_reels zostaje false (losowanie po liscie zmienialoby przebiegi regresji).
@@ -36,24 +33,23 @@ var cache_reads: bool = true
 var _cache_key: Array = []
 var _cache_actions: Array[Dictionary] = []
 var _cache_state: Dictionary = {}
-## M4: polityka Lady/Zaplecza/krysztalow (economy_step) – `params.economy` profilu bota strategii (Analityk),
+## M4: polityka Lady/krysztalow (economy_step) – `params.economy` profilu bota strategii (Analityk),
 ## a gdy go brak – DEFAULT_ECONOMY[bot_name]. Pusta = bot nie uzywa Lady (bot random wybiera akcje sam).
 ## Klucze: discount_below_sand_s + discount_blood_mult (Upust, gdy piasek < prog i Krew >= cena × mult – M4 §7 p. 12),
-## scrapyard (BUILD gdy stac), crystals: [id] (kupuj z oferty, gdy stac; w sklepie od 21.12.2026 tylko quartz;
+## crystals: [id] (kupuj z oferty, gdy stac; w sklepie od 21.12.2026 tylko quartz;
 ## z crystals_for_slots: true tylko gdy zapas < wolne sloty krysztalu na posadzce – Q-090b),
-## insert: [id] (kolejnosc wkladania do wolnych slotow), keys: [cel] (kolejnosc uzycia Klucza).
+## insert: [id] (kolejnosc wkladania do wolnych slotow).
 ## 21.12.2026: sklep ma 6 towarow (discount, crowd, quartz, floor_slot, bloodletting, hour_vial) – polityki
-## Okupu, Szalu, Laski, Granatu, najmu i Sita usuniete. Oba domyslne profile stawiaja Zlomowisko (tier II/III z bonusu
-## automatu kosztuja Zlom – D14).
+## Okupu, Szalu, Laski, Granatu, najmu i Sita usuniete.
+## 22.12.2026: Zlomowisko i Klucze usuniete z gry (polityki scrapyard, keys, sacrifice tez).
 const DEFAULT_ECONOMY := {
 	"bloody": {
-		"scrapyard": true, "discount_below_sand_s": 60, "discount_blood_mult": 2,
+		"discount_below_sand_s": 60, "discount_blood_mult": 2,
 		"crystals": ["quartz"], "crystals_for_slots": true, "insert": ["quartz", "garnet", "onyx", "opal"],
-		"keys": ["workshop", "slot"],
 	},
 	"soulful": {
-		"scrapyard": true, "crystals_for_slots": true,
-		"insert": ["quartz", "garnet", "opal", "onyx"], "keys": ["workshop", "slot"],
+		"crystals_for_slots": true,
+		"insert": ["quartz", "garnet", "opal", "onyx"],
 	},
 }
 
@@ -87,14 +83,11 @@ const DEFAULT_HELPERS := {
 }
 
 
-## M7: polityka Trofeow, Hakow i Zsypu (trophy_step) – `params.trophies` profilu bota strategii (Analityk), a gdy go
-## brak – DEFAULT_TROPHIES[bot_name]. Pusta = bot nic nie robi (Trofea spalaja sie same przy pelnej tacy).
-## Klucze: hang (true = wieszaj, gdy jest wolny Hak, reszte pal; false = pal wszystko od razu), hook_mult (kup Hak,
-## gdy Krew >= cena × mult; brak = nie kupuj), crowd_mult (kup poziom Tlumu, gdy Krew >= cena × mult; sklep
-## 21.12.2026 – Sito wypadlo), crowd_min_helpers (Tlum tylko z tyloma pomocnikami – kamien M7 §7 p. 7).
+## M7: polityka Tlumu (trophy_step – nazwa kroku i klucza `params.trophies` zostaje dla profili; Trofea i Haki
+## usuniete 22.12.2026). Klucze: crowd_mult (kup poziom Tlumu, gdy Krew >= cena × mult), crowd_min_helpers
+## (Tlum tylko z tyloma pomocnikami – kamien M7 §7 p. 7). Brak DEFAULT_TROPHIES[bot_name] = bot nic nie robi.
 const DEFAULT_TROPHIES := {
-	"bloody": {"hang": true, "hook_mult": 2, "crowd_mult": 2, "crowd_min_helpers": 1},
-	"soulful": {"hang": false},
+	"bloody": {"crowd_mult": 2, "crowd_min_helpers": 1},
 }
 
 
@@ -139,8 +132,7 @@ func legal() -> Array[Dictionary]:
 	return all_actions().filter(func(a: Dictionary) -> bool:
 		return bool(a["enabled"]) and (allow_debug or a["kind"] != GameAPI.KIND_DEBUG) \
 			and (allow_screens or a["kind"] != GameAPI.KIND_SCREEN) and (allow_menu or a["kind"] != GameAPI.KIND_MENU) \
-			and (allow_reels or a["kind"] != ReelSystem.KIND) \
-			and (allow_head or a["id"] != &"sacrifice" or not bool((a.get("preview", {}) as Dictionary).get("head", false))))
+			and (allow_reels or a["kind"] != ReelSystem.KIND))
 
 
 ## Legalne akcje o danym id (np. &"place_victim"); kazda ma "preview" z lupem/szansa (API.md §2).
@@ -233,7 +225,7 @@ func pact_policy() -> String:
 	return PACT_NONE
 
 
-## M4: jeden krok ekonomii (runner wola po step()): Lada, Zaplecze, krysztaly, Klucze – tylko przez akcje.
+## M4: jeden krok ekonomii (runner wola po step()): Lada, krysztaly – tylko przez akcje.
 func economy_step() -> void:
 	var eco := economy()
 	if eco.is_empty():
@@ -243,9 +235,6 @@ func economy_step() -> void:
 		var a := _counter_action("discount")
 		if not a.is_empty() and float(st.get("blood", 0)) >= float(a["cost"].get("blood", 0)) \
 				* float(eco.get("discount_blood_mult", 1.0)):
-			decide(a)
-	if bool(eco.get("scrapyard", false)):
-		for a in legal_of(&"build_room"):
 			decide(a)
 	for c: Variant in eco.get("crystals", []):
 		if bool(eco.get("crystals_for_slots", false)) and _crystal_stock(state()) >= _free_crystal_slots(state()):
@@ -258,18 +247,13 @@ func economy_step() -> void:
 				decide(a)
 				inserts = legal_of(&"insert_crystal")
 				break
-	for t: Variant in eco.get("keys", []):
-		for a in legal_of(&"use_key"):
-			if String(a["params"]["target"]) == String(t):
-				decide(a)
-				break
 	counter_extra_step(eco)
 
 
 ## Q-294 (feedback 14.11): nowe pozycje Lady i zajmowanie miejsc – wszystkie klucze `economy` domyslnie WYLACZONE
 ## (brak klucza = zachowanie sprzed Q-294, regresje bez zmian). Tylko akcje buy_counter / build_machine z listy.
 ## floor_slot: true|n – +1 SLOT, gdy Krew >= cena × floor_slot_mult (domyslnie 2); n = najwyzej tyle zakupow
-##   w zyciu (snapshot backroom.bought_slots), true = do limitu posadzki (why floor_full).
+##   w zyciu (snapshot floor.bought_slots), true = do limitu posadzki (why floor_full).
 ## bloodletting: true|n – Upust Krwi, gdy Krew >= cena × bloodletting_mult (domyslnie 2); n = najwyzej tyle
 ##   poziomow (snapshot counter.items[].uses), true = do limitu pozycji.
 ## fill_slots: [machine] – gdy jest wolne miejsce, zbuduj pierwsza dostepna Maszyne z listy (kolejnosc), gdy
@@ -281,7 +265,7 @@ const COUNTER_EXTRA_MULT := 2.0
 func counter_extra_step(eco: Dictionary) -> void:
 	if eco.has("floor_slot") and Run.is_alive:
 		var cap := _cap_of(eco["floor_slot"])
-		var bought := int((state().get("backroom", {}) as Dictionary).get("bought_slots", 0))
+		var bought := int((state().get("floor", {}) as Dictionary).get("bought_slots", 0))
 		var fs := _counter_action("floor_slot")
 		if bought < cap and _blood_covers(fs, float(eco.get("floor_slot_mult", COUNTER_EXTRA_MULT))):
 			decide(fs)
@@ -565,25 +549,11 @@ static func _free_machines_for(st: Dictionary, cls: String) -> int:
 	return n
 
 
-## M7: jeden krok Trofeow, Hakow i Zsypu (runner wola po helper_step). Tylko akcje i snapshot (wym. 4).
+## M7: jeden krok zakupu Tlumu (runner wola po helper_step). Tylko akcje i snapshot (wym. 4).
 func trophy_step() -> void:
 	var pol := trophy_policy()
 	if pol.is_empty():
 		return
-	var hook := _first(legal_of(&"buy_hook"))
-	if pol.has("hook_mult") and not hook.is_empty() and float(state().get("blood", 0)) \
-			>= float((hook["cost"] as Dictionary).get("blood", 0)) * float(pol["hook_mult"]):
-		decide(hook)
-	var tray: Array = (state().get("trophies", {}) as Dictionary).get("tray", [])
-	for t: Variant in tray:
-		var tid := int((t as Dictionary).get("id", -1))
-		var hang := _first(legal_of(&"trophy_hang").filter(func(a: Dictionary) -> bool:
-			return int(a["params"]["trophy"]) == tid))
-		if bool(pol.get("hang", false)) and not hang.is_empty():
-			decide(hang)
-			continue
-		_try(_first(legal_of(&"trophy_burn").filter(func(a: Dictionary) -> bool:
-			return int(a["params"]["trophy"]) == tid)))
 	var helpers := int((state().get("helpers", {}) as Dictionary).get("count", 0))
 	# Z08 (D220): Tlum tylko w Ladzie – buy_counter {item: crowd}; Sito wypadlo ze sklepu 21.12.2026.
 	if pol.has("crowd_mult") and helpers >= int(pol.get("crowd_min_helpers", 0)):
@@ -594,7 +564,7 @@ func trophy_step() -> void:
 
 
 ## P-100 A: polityka Koryta (trough_step) – `params.trough` profilu bota (Analityk); brak klucza = TROUGH_DEFAULT.
-## Klucze: pick: "auto" | "time" | "frenzy" | "trophy" ("auto" = time, gdy piasek < auto_time_below_s, inaczej
+## Klucze: pick: "auto" | "time" | "frenzy" ("auto" = time, gdy piasek < auto_time_below_s, inaczej
 ## frenzy), deepen: bool (trough_deepen, gdy Krew >= cena + deepen_blood_margin). Progi to parametry bota (nie balans
 ## gry) – domyslne w TROUGH_DEFAULT, nadpisywalne w profilu. Przy wylaczonym Korycie akcji nie ma – krok nic nie robi.
 const TROUGH_AUTO := "auto"

@@ -58,7 +58,7 @@ func test_override_def_unknown_returns_false() -> void:
 func test_override_list_element_field() -> void:
 	var b := Balance.from_dict({"life": {"scar_sources": [
 		{"id": "alembic_onyx", "chance": 0.5}, {"id": "alembic_opal", "chance": 0.5},
-		{"id": "trophy_special", "chance": 0.5}]}})
+		{"id": "third_source", "chance": 0.5}]}})
 	b.override("life.scar_sources.2.chance", 0.1)
 	assert_eq((b.get_value("life.scar_sources") as Array).size(), 3, "lista cala")
 	assert_eq(b.get_value("life.scar_sources.2.chance"), 0.1)
@@ -71,8 +71,8 @@ func test_override_list_element_field() -> void:
 
 
 func test_override_list_element_in_db() -> void:
-	DB.balance.override("life.scar_sources.trophy_special.chance", 0.1)
+	DB.balance.override("life.scar_sources.alembic_opal.chance", 0.1)
 	var list: Array = DB.balance.get_value("life.scar_sources", [])
 	assert_gt(list.size(), 1, "pozostale zrodla Blizn zostaja (Q-139 d)")
 	assert_eq(DB.balance.get_value("life.scar_sources.alembic_onyx.chance"), 0.5)
-	assert_eq(DB.balance.get_value("life.scar_sources.trophy_special.chance"), 0.1)
+	assert_eq(DB.balance.get_value("life.scar_sources.alembic_opal.chance"), 0.1)

@@ -14,11 +14,9 @@ const STATS_PATH := "res://data/stats.json"
 const EFFECTS_PATH := "res://data/effects_catalog.json"
 const TUTORIAL_PATH := "res://data/tutorial.json"
 const COUNTER_ITEMS_PATH := "res://data/counter_items.json"
-const SACRIFICES_PATH := "res://data/sacrifices.json"
 ## M6: tabela Alembiku (P3).
 const ALEMBIC_TABLE_PATH := "res://data/alembic_table.json"
-## M7: rodzaje Trofeow (Z1, Z2) i poziomy Tlumu (O2).
-const TROPHIES_PATH := "res://data/trophies.json"
+## M7: poziomy Tlumu (O2).
 const CHUTE_UPGRADES_PATH := "res://data/chute_upgrades.json"
 const CHUTE_PATHS: Array[StringName] = [&"crowd"]
 ## M9: Kregi (L5) – data/circles.json -> "circles"; DB.circle(n) scala dziedziczone pola + balance.json → circles.<n>.
@@ -35,7 +33,7 @@ const AUDIO_PATH := "res://data/audio.json"
 const INTRO_PATH := "res://data/intro.json"
 ## Kategorie definicji (= foldery w data/). Puste/nieistniejace foldery sa dozwolone.
 const CATEGORIES: Array[StringName] = [
-	&"machines", &"crystals", &"parts", &"victims", &"helpers", &"rooms", &"characters",
+	&"machines", &"crystals", &"parts", &"victims", &"helpers", &"characters",
 	&"schematics", &"envelopes", &"fate_cards", &"perks", &"shackles", &"pacts",
 ]
 
@@ -54,14 +52,11 @@ var tutorial: Array = []
 var audio: Dictionary = {}
 ## M12: plansze intro (data/intro.json -> slides) – czyta ekran intro (Grafik).
 var intro: Array = []
-## M4: pozycje Lady (data/counter_items.json -> "items", CounterSystem) i Rzeznia – czesci ciala
-## (D249, data/sacrifices.json -> "parts", BackroomSystem).
+## M4: towary Sklepu (data/counter_items.json -> "items", CounterSystem).
 var counter_items: Array = []
-var sacrifices: Array = []
 ## M6: rodzaj Ocalonego -> {wynik: waga %} (data/alembic_table.json -> "tables").
 var alembic_tables: Dictionary = {}
-## M7: data/trophies.json -> "kinds" (TrophySystem); data/chute_upgrades.json -> {crowd: [poziom]}.
-var trophy_kinds: Array = []
+## M7: data/chute_upgrades.json -> {crowd: [poziom]}.
 var chute_upgrades: Dictionary = {}
 ## M9: data/circles.json -> "circles" (posortowane po id).
 var circles: Array = []
@@ -88,9 +83,7 @@ func reload() -> void:
 	audio = _load_whole(AUDIO_PATH)
 	intro = _load_list(INTRO_PATH, "slides")
 	counter_items = _load_list(COUNTER_ITEMS_PATH, "items")
-	sacrifices = _load_list(SACRIFICES_PATH, "parts")
 	alembic_tables = _load_dict(ALEMBIC_TABLE_PATH, "tables")
-	trophy_kinds = _load_list(TROPHIES_PATH, "kinds")
 	levels = _load_whole(LEVELS_PATH)
 	circles = _load_list(CIRCLES_PATH, "circles")
 	circles.sort_custom(func(a: Variant, b: Variant) -> bool: return int(a.get("id", 0)) < int(b.get("id", 0)))
@@ -159,10 +152,6 @@ func perk(id: StringName) -> Resource:
 
 func crystal(id: StringName) -> Resource:
 	return get_def(&"crystals", id)
-
-
-func room(id: StringName) -> Resource:
-	return get_def(&"rooms", id)
 
 
 func schematic(id: StringName) -> Resource:
@@ -237,14 +226,6 @@ static func whole_num(v: float) -> Variant:
 	return s
 
 
-## M7: rodzaj Trofeum z data/trophies.json ({} = nieznany).
-func trophy_kind(kind: StringName) -> Dictionary:
-	for e: Variant in trophy_kinds:
-		if e is Dictionary and StringName(str((e as Dictionary).get("kind", ""))) == kind:
-			return e
-	return {}
-
-
 ## M7: liczba poziomow sciezki Zsypu (crowd) – poziom 0 = baza z balance.json.
 func chute_max_level(path: StringName) -> int:
 	return (chute_upgrades.get(path, []) as Array).size()
@@ -266,14 +247,6 @@ func chute_level(path: StringName, level: int) -> Dictionary:
 func counter_item(id: StringName) -> Dictionary:
 	for e: Variant in counter_items:
 		if e is Dictionary and StringName(str(e.get("id", ""))) == id:
-			return e
-	return {}
-
-
-## Czesc ciala Rzezni po id ({} = brak).
-func sacrifice(part: StringName) -> Dictionary:
-	for e: Variant in sacrifices:
-		if e is Dictionary and StringName(str(e.get("part", ""))) == part:
 			return e
 	return {}
 
@@ -613,8 +586,8 @@ func _validate_effect(e: Variant, catalog: Dictionary, stat_kinds: Dictionary) -
 	return out
 
 
-## M4: pozycje Lady (unikalne id, efekt z katalogu, sciezki balance.json istnieja, klucze tekstow), Kaplica (stat
-## istnieje), klucze tekstow krysztalow, czesci i pomieszczen.
+## M4: pozycje Lady (unikalne id, efekt z katalogu, sciezki balance.json istnieja, klucze tekstow), klucze tekstow
+## krysztalow i czesci.
 func _validate_m4() -> Array[String]:
 	var out: Array[String] = []
 	var keys := _string_keys()
@@ -647,23 +620,7 @@ func _validate_m4() -> Array[String]:
 		var offer := str(it.get("offer", ""))
 		if offer != "" and crystal(StringName(offer)) == null:
 			out.append("%s: offer '%s' – brak krysztalu w data/crystals/" % [where, offer])
-	for sp: Variant in sacrifices:
-		if not sp is Dictionary:
-			continue
-		var where2 := "sacrifices.json '%s'" % sp.get("part", "")
-		var st := str((sp.get("effect", {}) as Dictionary).get("stat", ""))
-		var head := bool(sp.get("head", false))
-		if not stat_ids.has(st) and not (head and st == ""):
-			out.append("%s: nieznany stat '%s'" % [where2, st])
-		if head and not (sp.get("effect", {}) as Dictionary).is_empty():
-			out.append("%s: glowa (head: true) bez efektu kary (D249)" % where2)
-		for num: Variant in [sp.get("sand_s", 0), sp.get("count", 1), (sp.get("effect", {}) as Dictionary).get("value", 0)]:
-			if (num is String or num is StringName) and not balance.has_value(String(num)):
-				out.append("%s: sciezka '%s' nie istnieje w balance.json" % [where2, num])
-		for field: String in ["name_key", "penalty_key"]:
-			if not keys.has(str(sp.get(field, ""))):
-				out.append("%s: klucz '%s' nie istnieje w strings.csv" % [where2, sp.get(field, "")])
-	for category: StringName in [&"crystals", &"parts", &"rooms"]:
+	for category: StringName in [&"crystals", &"parts"]:
 		for res: Resource in all(category):
 			for field: StringName in [&"name_key", &"desc_key"]:
 				if not field in res:
@@ -671,17 +628,12 @@ func _validate_m4() -> Array[String]:
 				var key := str(res.get(field))
 				if key != "" and not keys.has(key):
 					out.append("%s/%s: klucz '%s' nie istnieje w strings.csv" % [category, res.get(&"id"), key])
-			if category == &"rooms":
-				for e: Variant in res.get(&"on_open_effects"):
-					out.append_array(_validate_paths("rooms/%s" % res.get(&"id"), e))
-				out.append_array(_validate_paths("rooms/%s" % res.get(&"id"), res.get(&"build_cost")))
-				out.append_array(_validate_paths("rooms/%s" % res.get(&"id"), res.get(&"produce")))
 	return out
 
 
 ## M5: schematy (Maszyna istnieje i zgadza sie rodzina/tier, poprzednicy istnieja; cost/goal martwe od 21.12.2026),
 ## kazda Maszyna ma schemat, Maszyna startowa ma schemat); Q-095: kazde {x} w EN i PL ma wpis desc_args, zrodla
-## istnieja, formaty znane (Maszyny, Lada, Kaplica).
+## istnieja, formaty znane (Maszyny, Sklep).
 func _validate_m5() -> Array[String]:
 	var out: Array[String] = []
 	var has_schem := {}
@@ -722,9 +674,6 @@ func _desc_holders() -> Array:
 	for it: Variant in counter_items:
 		if it is Dictionary:
 			out.append(["counter_items.json '%s'" % it.get("id", ""), it, "desc_key", "desc_args"])
-	for sp: Variant in sacrifices:
-		if sp is Dictionary:
-			out.append(["sacrifices.json '%s'" % sp.get("part", ""), sp, "penalty_key", "desc_args"])
 	for e: Variant in tutorial:
 		if e is Dictionary:
 			out.append(["tutorial.json '%s'" % e.get("flag", ""), e, "key", "args"])
@@ -739,9 +688,6 @@ func _desc_holders() -> Array:
 	for hd: Resource in all(&"helpers"):
 		if str(hd.get(&"desc_key")) != "":
 			out.append(["helpers/%s" % hd.get(&"id"), hd, "desc_key", "desc_args"])
-	for tk: Variant in trophy_kinds:
-		if tk is Dictionary:
-			out.append(["trophies.json '%s'" % tk.get("kind", ""), tk, "desc_key", "desc_args"])
 	# Q-111 (M8): perki i krysztaly (opis per rodzina – holder CrystalDef.desc_holder).
 	for pd: Resource in all(&"perks"):
 		if str(pd.get(&"desc_key")) != "":
@@ -805,7 +751,7 @@ func _string_row(key: String) -> Array:
 	return []
 
 
-## Wartosci tekstowe zaczynajace sie od sekcji balance.json (counter., backroom., crystals.) musza istniec.
+## Wartosci tekstowe zaczynajace sie od sekcji balance.json (counter., floor., crystals.) musza istniec.
 func _validate_paths(where: String, v: Variant) -> Array[String]:
 	var out: Array[String] = []
 	if v is Dictionary:
@@ -816,7 +762,7 @@ func _validate_paths(where: String, v: Variant) -> Array[String]:
 			out.append_array(_validate_paths(where, x))
 	elif v is String and balance != null:
 		var head := (v as String).get_slice(".", 0)
-		if (v as String).contains(".") and head in ["counter", "backroom", "crystals"] and not balance.has_value(v):
+		if (v as String).contains(".") and head in ["counter", "floor", "crystals"] and not balance.has_value(v):
 			out.append("%s: brak sciezki '%s' w balance.json" % [where, v])
 	return out
 
@@ -1165,41 +1111,9 @@ func _validate_m6() -> Array[String]:
 	return out
 
 
-## M7: Trofea (rodzaje unikalne, efekty spalenia z katalogu implemented, liczby = liczba albo sciezka balance.json,
-## klucze tekstow, Szczegolni maja rodzaj), poziomy Tlumu (pola, ceny = chute.ring_prices).
+## M7: poziomy Tlumu (pola, ceny = chute.ring_prices).
 func _validate_m7() -> Array[String]:
 	var out: Array[String] = []
-	var keys := _string_keys()
-	var seen := {}
-	for e: Variant in trophy_kinds:
-		if not e is Dictionary:
-			out.append("trophies.json: wpis nie jest obiektem")
-			continue
-		var kind := str((e as Dictionary).get("kind", ""))
-		if kind == "" or seen.has(kind):
-			out.append("trophies.json: pusty albo zdublowany rodzaj '%s'" % kind)
-		seen[kind] = true
-		for f: String in ["name_key", "desc_key"]:
-			if not keys.has(str((e as Dictionary).get(f, ""))):
-				out.append("trophies.json '%s': klucz '%s' nie istnieje w strings.csv" % [kind, e.get(f, "")])
-		var burn: Variant = (e as Dictionary).get("burn", [])
-		if not burn is Array or (burn as Array).is_empty():
-			out.append("trophies.json '%s': brak efektow burn" % kind)
-			continue
-		for b: Variant in burn:
-			if not b is Dictionary or not EffectSystem.is_implemented(StringName(str((b as Dictionary).get("type", "")))):
-				out.append("trophies.json '%s': efekt spoza katalogu albo nie implemented" % kind)
-				continue
-			for k: Variant in b:
-				var v: Variant = (b as Dictionary)[k]
-				if k != "type" and v is String and not balance.has_value(v):
-					out.append("trophies.json '%s': brak sciezki '%s' w balance.json" % [kind, v])
-		if not EffectSystem.is_implemented(StringName("trophy_burn:%s" % kind)):
-			out.append("trophies.json '%s': brak trophy_burn:%s (implemented) w effects_catalog.json" % [kind, kind])
-	for v2: Resource in all(&"victims"):
-		var ts := str(v2.get(&"trophy_special"))
-		if ts != "" and not seen.has(ts):
-			out.append("victims/%s: trophy_special '%s' spoza trophies.json" % [v2.get(&"id"), ts])
 	var need := {&"crowd": ["cost", "currency", "rings", "wave", "interval_s", "value_mult"]}
 	for path in CHUTE_PATHS:
 		for lv in range(1, chute_max_level(path) + 1):

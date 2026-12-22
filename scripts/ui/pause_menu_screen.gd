@@ -3,8 +3,8 @@
 # stan z menu_json() i available_actions().
 # Wygląd (22.12.2026, autor: „tak samo jak ekran główny, nie na żadnym papirusie”): przyciemniona gra, na środku
 # sztandar `PAUSED` (ScreenBannerCenter) i pod nim te same pozycje co w menu głównym (MenuTextButton – sam napis,
-# bordowa kreska pod wybraną; mysz = najechanie, klawiatura / pad = fokus). Pod RESUME mała linia `THE SAND STANDS ·
-# m:ss`, jak dopisek pod CONTINUE. Ikona menu w rogu zostaje na swoim miejscu w stanie „otwarte”.
+# bordowa kreska pod wybraną; mysz = najechanie, klawiatura / pad = fokus).
+# Ikona menu w rogu zostaje na swoim miejscu w stanie „otwarte”.
 # Wejście 0,25 s: zanik, sztandar i pozycje zjeżdżają na miejsce; wyjście: duch gaśnie i zsuwa się o 8 px (0,12 s);
 # „Ogranicz ruch” – tylko zanik.
 # Pozycje: RESUME (`resume`), SETTINGS (ekran ustawień), SAVE · MAIN MENU (`main_menu` – zablokowane z `why_disabled`
@@ -84,7 +84,6 @@ func _rebuild() -> void:
 		row.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		if id == &"resume":
 			row.primary = true
-			row.sub = _sand_text()
 		if id == &"settings":
 			row.pressed.connect(func() -> void: get_tree().call_group(&"main", &"show_screen", &"settings"))
 		else:
@@ -114,9 +113,6 @@ func _rebuild() -> void:
 	_rows[clampi(had, 0, _rows.size() - 1)].grab_focus.call_deferred()
 	_layout.call_deferred()
 
-
-func _sand_text() -> String:
-	return tr("UI_PAUSE_SAND").format({"time": Hourglass.format_mmss(Run.sand_ticks)})
 
 
 ## Sztandar i lista na środku całego ekranu; ikona menu w rogu (z HudMenuCorner, gdy jest – ta sama pozycja na ekranie).

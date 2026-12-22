@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Karta pracownika na wyborze postaci (Grafik, 22.12.2026, ROBOCZE): ten sam papier i bordowy pasek co druki
-UNDEVIL INC. (gen_work_form.Form); trzy układy rubryk do wyboru autora. Teksty rysuje gra (CharInfoBody).
+"""Karta pracownika na wyborze postaci (Grafik, 22.12.2026, ROBOCZE): ten sam papier, bordowy pasek i oderwana góra
+i dół co druki zleceń poziomów (gen_level_orders); trzy układy rubryk (w grze układ 1). Teksty i cień rysuje gra
+(CharInfoBody). `sheet` składa też druki działu kadr (gen_credit_hour).
 
   assets/ui/form/form_worker_1.png  – moc + ładunki w jednej linii, pod spodem dwie kolumny: zalety | wady
   assets/ui/form/form_worker_2.png  – karta personalna: wiersze rubryk, etykiety po lewej
@@ -12,62 +13,62 @@ Użycie: python3 art/v3/gen_char_forms.py
 import numpy as np
 from PIL import Image, ImageDraw
 
+import gen_level_orders as lo
 import gen_work_form as wf
 
 W = 600
-X0, X1 = wf.XM + 6, W - 22
+MARGIN = 22  # linia marginesu – jak na druku poziomu
+X0, X1 = MARGIN + 6, W - 22
 STRONG, SOFT = wf.PRINT + (210,), wf.PRINT + (150,)
 
 
-class Card(wf.Form):
-    def __init__(self, seed):
-        super().__init__(W, seed, False)
-        self.HT, self.HB = 5000, -5000  # bez linijek i stopki – rubryki rysuje `build`
+def sheet(w, h, seed, draw=None, margin=MARGIN):
+    """Druk w×h: papier i pasek jak zlecenie poziomu; `seed` – plamy i kształt rozdarcia, `draw` – kreski tuszem."""
+    class Blank(wf.Form):
+        TOP = BOT = -14  # bez perforacji – górę i dół wyrywa torn_ends
+
+        def __init__(self):
+            super().__init__(w, seed, False)
+            self.HT, self.HB = h, -60  # bez linijek i stopki – kreski rysuje `draw`
+
+    wf.XM = margin
+    img = Blank().paper(h)
+    if draw is not None:
+        ink = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        draw(ImageDraw.Draw(ink))
+        a = np.asarray(ink.getchannel("A")) * np.clip(0.62 + 0.5 * lo.noise(w, h, 2, seed + 9), 0, 1)  # nierówny druk
+        ink.putalpha(Image.fromarray(a.astype(np.uint8)))
+        img.alpha_composite(ink)
+    return lo.torn_ends(img, seed)
 
 
-def build(name, h, seed, draw):
-    img = Card(seed).paper(h)
-    ink = Image.new("RGBA", (W, h), (0, 0, 0, 0))
-    draw(ImageDraw.Draw(ink))
-    a = np.asarray(ink.getchannel("A")).astype(float) * (0.72 + 0.4 * wf.pw.pnoise(h, W, 0.8, seed + 9))
-    ink.putalpha(Image.fromarray(a.clip(0, 255).astype(np.uint8)))
-    img.alpha_composite(ink)
-    img.save(wf.FORM / f"{name}.png", optimize=True)
-    print(name, img.size)
-
-
-def double(d, y):
-    d.rectangle([X0, y, X1, y + 1], fill=STRONG)
-    d.rectangle([X0, y + 4, X1, y + 4], fill=SOFT)
+def rule(d, y, x0=X0, x1=X1, col=STRONG):
+    d.rectangle([x0, y, x1, y + 1], fill=col)
 
 
 def one(d):
-    double(d, 100)
-    d.rectangle([X0, 264, X1, 290], fill=wf.PRINT + (235,))  # pasek ZALETY | WADY
-    d.rectangle([310, 264, 311, 290], fill=(0, 0, 0, 0))
-    d.rectangle([310, 296, 311, 416], fill=SOFT)
-    d.rectangle([X0, 424, X1, 425], fill=STRONG)
+    rule(d, 262)
+    d.rectangle([302, 276, 303, 428], fill=SOFT)
+    rule(d, 440)
 
 
 def two(d):
-    ys = [106, 266, 320, 406, 492]
-    for y in ys:
-        d.rectangle([X0, y, X1, y + 1], fill=STRONG)
-    d.rectangle([190, 53, 191, 673], fill=SOFT)
-    d.rectangle([X0, 673, X1, 674], fill=STRONG)
+    for y in (106, 266, 320, 406, 492):
+        rule(d, y)
+    d.rectangle([186, 58, 187, 650], fill=SOFT)
 
 
 def three(d):
-    d.rectangle([444, 53, 445, 162], fill=STRONG)  # pole ładunków przy pasku
-    d.rectangle([444, 161, X1, 162], fill=STRONG)
-    d.rectangle([X0, 176, X0 + 5, 262], fill=wf.PRINT + (235,))  # wyróżniony akapit mocy
-    d.rectangle([X0 + 6, 176, X1, 262], fill=wf.PRINT + (26,))
-    double(d, 276)
-    d.rectangle([X0, 354, X1, 354], fill=wf.RULE + (200,))
-    d.rectangle([X0, 428, X1, 429], fill=STRONG)
+    wf.Form._dashes(d, 440, 66, 570, 170)  # pole ładunków
+    d.rectangle([X0, 184, X0 + 5, 272], fill=wf.PRINT + (235,))  # wyróżniony akapit mocy
+    rule(d, 284)
+    rule(d, 360, col=SOFT)
+    rule(d, 436)
 
 
 if __name__ == "__main__":
-    build("form_worker_1", 582, 211, one)
-    build("form_worker_2", 692, 217, two)
-    build("form_worker_3", 574, 223, three)
+    for name, h, seed, draw in (("form_worker_1", 620, 211, one), ("form_worker_2", 692, 217, two),
+                                ("form_worker_3", 610, 223, three)):
+        img = sheet(W, h, seed, draw)
+        img.save(wf.FORM / f"{name}.png", optimize=True)
+        print(name, img.size)

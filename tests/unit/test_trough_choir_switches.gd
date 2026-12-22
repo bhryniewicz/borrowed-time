@@ -2,7 +2,7 @@ extends GutTest
 # P-099 pkt 3 / P-100 A (przelaczniki do pomiaru Analityka, domyslnie wylaczone):
 # (1) siec Choru – usunieta razem z Chorem 21.12.2026.
 # (2) akcje Koryta trough_pick / trough_deepen (tylko przy trough.enabled).
-# (3) BotBase.trough_step() – polityka params.trough (auto/time/frenzy/trophy, deepen).
+# (3) BotBase.trough_step() – polityka params.trough (auto/time/frenzy, deepen).
 
 
 class TroughBot extends BotBase:
@@ -111,16 +111,16 @@ func test_bot_auto_picks_frenzy_and_deepens() -> void:
 	assert_eq(Run.trough.level, 1, "deepen: Krew >= cena + 50")
 
 
-func test_bot_policy_trophy_no_deepen() -> void:
+func test_bot_policy_frenzy_no_deepen() -> void:
 	DB.balance.override("trough.enabled", true)
 	_start()
 	var bot := TroughBot.new(1)
 	bot.cache_reads = false
-	bot.params = {"trough": {"pick": "trophy", "deepen": false}}
+	bot.params = {"trough": {"pick": "frenzy", "deepen": false}}
 	_open_offer()
 	Run.earn(&"blood", Run.trough.deepen_price() * 10, &"test")
 	bot.trough_step()
-	assert_eq(int(Run.trough.picks.get("trophy", 0)), 1)
+	assert_eq(int(Run.trough.picks.get("frenzy", 0)), 1)
 	assert_eq(Run.trough.level, 0, "deepen false – nie kupuje")
 
 

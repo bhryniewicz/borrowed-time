@@ -6,12 +6,8 @@
 # anuluje. Zaznaczenie to stan UI, nie gry. Klik Maszyny bez zaznaczenia → dymek z `DISMANTLE`.
 # Maszyny (22.12.2026, decyzja autora): stary Warsztat (BuildScreen) usunięty – wejście tylko zębatką w prawym panelu
 # (zakładka MASZYNY, PanelTabs). Akcja `open_build` logiki nie ma własnego ekranu → `_redirect_build`.
-# M4: ekrany-nakładki pola gry (RoomLayer 1416×960): Lada (`counter`, pauza w akcji), Zaplecze (`backroom`),
-# Lombard Ciała (`pawnshop`, D249), Złomowisko (`scrapyard` – okno-stub) – stos jak Run.screens:
-# `screen_opened` dokłada ekran,
-# `screen_closed {id}` zdejmuje; `CLOSE`/`BACK`/Esc → `decide(close_screen)` (Esc najpierw zamyka okno Klucza).
 # M5: odbicie Słoja (`machine_backfired`) → `MachineView.show_backfire`; podesty bryl 2/4 Gniazd rysuje FloorView.
-# M6: ekran Alembiku (`alembic` – nakładka pola, czas płynie), pomocnicy na posadzce; klik pomocnika → HelperPopup
+# M6: pomocnicy na posadzce; klik pomocnika → HelperPopup
 # (Esc / klik obok zamyka).
 # M8: stół Koperty (`envelope` – pełny ekran na warstwie TopLayer, pauza w akcji `buy_envelope`/`open_offer`),
 # przycisk `HAND n/m` i okno Ręki (`run.hand.open` – akcje `open_hand`/`close_hand`/`play_card`, czas płynie),
@@ -20,8 +16,8 @@
 # (`reels_spun.survivor_routed` = "souls") → toast „+n DUSZ” po pokazie wygranej.
 # M10: toast `×2!` nad Maszyną (`cycle_doubled`). Drzewko Maszyny usunięte 22.12.2026.
 # v3 J4 (09.11.2026, pakiety J4-F + J4-P; wzorzec `Screens/cellar-j4/*`): rama pola cienka z nitami (0,0) 1532×968,
-# świat we wnętrzu (8,8) 1520×952 (skala tła WORLD_K = 1520 / 1425), tablica 424×48, NEXT WAVE w rogu pola, drzwi
-# BACKROOM i zamknięte schody LEVEL 2 na polu, `PAUSED` na polu zamiast pasków; dolny pas (0,968): wachlarz Ręki,
+# świat we wnętrzu (8,8) 1520×952 (skala tła WORLD_K = 1520 / 1425), tablica 424×48, NEXT WAVE w rogu pola,
+# `PAUSED` na polu zamiast pasków; dolny pas (0,968): wachlarz Ręki,
 # przyciski ofert (OfferSlot); prawy panel SidePanelJ4 (1548…1920); Ręka otwarta =
 # pełnoekranowa nakładka YOUR HAND nad panelem. Stary panel, rury, okno Ręki i dolny pasek v4 odpięte.
 # 17.12.2026 (decyzja autora): wachlarz Ręki i nakładka YOUR HAND zdjęte z Piwnicy (system kart w logice bez zmian) –
@@ -31,21 +27,12 @@
 # do dołu ekranu (0,0) 1532×1080 w ramie 4 px `ink`, bez dolnego paska, schodów `LEVEL 2` i tablicy strefy; tło świata
 # `cellar_floor_v4` (skala świata ≈ 1 – pokrycie pola); timer fali czerwony nad Zsypem + `−N` straconych
 # (J4WaveBadge); słup 32 px z łańcuchem (J4Beam, x 1532) i panel-ściana 356 px; Ręka zawsze 3 rewersy – pusta
-# tylko się trzęsie; bez demona i jego dymków (autor 23.12.2026); Zaplecze tylko przez
-# przycisk BACKROOM w prawym panelu (19.11 – zamiast drzwi na polu) albo `Tab` (akcja InputMap
-# `toggle_backroom`, Q-281); łup
+# tylko się trzęsie; bez demona i jego dymków (autor 23.12.2026); łup
 # zabitej ofiary wylatuje do liczników Krwi/Dusz panelu (`machine_cycle_finished`, bez ruchu przy „Ogranicz ruch”).
+# 22.12.2026 (decyzja autora): Zaplecze, Lombard, Klucze, Warsztat, Haki, Piec i Trofea usunięte (z nakładkami pola).
 # Komponenty same czytają stan (Run.snapshot(), Hourglass, Settings) i słuchają EventBus; nic tu nie liczy reguł.
 extends Control
 
-## id ekranu z `screen_opened` → scena nakładki pola gry (M4)
-const ROOM_SCREENS := {
-	"backroom": "res://scenes/screens/backroom/backroom_screen.tscn",
-	"pawnshop": "res://scenes/screens/pawnshop/pawnshop_screen.tscn",  # D249 (zastąpił Kaplicę)
-	"scrapyard": "res://scenes/screens/backroom/room_stub.tscn",
-	"alembic": "res://scenes/screens/alembic/alembic_screen.tscn",
-	"hooks": "res://scenes/screens/hooks/hooks_screen.tscn",
-}
 ## v4 (Z05): tło świata = `cellar_floor_v4` 1548×1080 px pliku (× display_scale w układzie świata), lewy górny róg
 ## tła w ekranie (0,0) jak w makiecie – FieldClip leży w (FIELD_IN, FIELD_IN) pola, stąd przesunięcie.
 ## Układ paska ogólnych perków (17.12): `&"bottom"` – rząd na dole pola, `&"side"` – kolumna przy prawej krawędzi
@@ -68,10 +55,6 @@ const PLAY_H := 1080.0  # Z01/Z05: wysokość PlayField w projekcie 1920×1080 (
 ## Z09: łup zabitej ofiary wylatuje do licznika w panelu – kroki całymi pikselami (ruch klatkami, bez interpolacji)
 const FLY_STEPS := 8
 const FLY_STEP_S := 0.05
-## LAST CHANCE nad ramą Zaplecza (RoomFrameV3 jest `top_level` i przykrywa pole): prawy dolny róg pola treści ramy
-const OFFER_SLOT_AT := Vector2(1240, 984)  # przyciski ofert na dolnym pasie Piwnicy
-const OFFER_SLOT_IN_ROOM := Vector2(1588, 800)  # nad ramą Zaplecza, nad LAST CHANCE
-const FIELD_TOAST_ROOM_Y := 96  # toast pola nad ramą Zaplecza (pod jej górnym paskiem)
 const POPUP := preload("res://scenes/ui/components/machine_popup.tscn")
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
 const SCAR_POP := preload("res://scenes/ui/components/scar_pop.tscn")
@@ -79,10 +62,6 @@ const SCAR_POP_AT := Vector2(1640, 40)  # bez Maszyny: przy klepsydrze w prawym 
 const DRAG_PX := 8.0  # próg przeciągania (px ekranu)
 const TOAST_Y := -64  # dymki wyniku nad Maszyną (nad `+N`)
 const TOAST_STEP := -36
-const TROPHY_POP := preload("res://scenes/ui/components/trophy_pop.tscn")
-const TROPHY_POP_S := 3.0  # plakietka `+1 TROPHY` nad Maszyną (s; klik → Hakownia)
-const TROPHY_POP_GAP := 12  # obok Maszyny z prawej (nad nią stoją dymki wyniku i plakietki ofiar)
-const TROPHY_POP_Y := 24
 ## Sprzątanie ekranu głównego (autor 19.12.2026): licznik do następnej fali nad Zsypem (bramą ofiar) ukryty –
 ## czas gry (klepsydra w prawym panelu) zostaje. Licznik straconych `−N` pod nim zostaje.
 const SHOW_WAVE_TIMER := false
@@ -93,7 +72,6 @@ const SHOW_WAVE_TIMER := false
 @onready var _wall: WallView = %Wall
 @onready var _walkers: Control = %Walkers
 @onready var _overlay: Control = %Overlay
-@onready var _room_layer: Control = %RoomLayer
 
 var _selected := -1
 var _sel_machine := -1  # Z12: zaznaczona Maszyna (klik Maszyny → klik ofiary)
@@ -109,15 +87,12 @@ var _popup: MachinePopup = null
 var _shake_t := 0.0
 var _world_pos := Vector2.ZERO
 var _toasts: Array[Dictionary] = []  # {node, t, machine, slot}
-var _rooms: Array[Dictionary] = []  # stos nakładek M4: {id, node}
 var _top_layer: Control  # ekrany pełnoekranowe nad prawym panelem (Koperta, wybór Kajdan)
 var _helper_popup: HelperPopup = null  # M6
-var _tray_full_msg := ""  # M7: auto-spalenie (przed `trophy_added` tego samego Trofeum) – dymek przy plakietce
 @onready var _wave: J4WaveBadge = %WaveBadge
 var _credit_offer: CreditHourOffer  # weksel na ścianie (Godzina na kredyt, 22.12.2026)
 var _perk_strip: PerkStrip
 var _perk_sig := ""
-var _room_frame_shown := false
 var _envelope: Control = null
 var _shackle_pick: Control = null  # M9: okno wyboru Kajdan
 var _routed_souls := 0  # Dusze za Ocalonych bez wolnej opcji – toast po pokazie wygranej
@@ -169,13 +144,9 @@ func _ready() -> void:
 	EventBus.victim_placed.connect(_on_victim_placed)
 	EventBus.machine_cycle_finished.connect(_on_cycle_finished)
 	EventBus.trial_resolved.connect(_on_trial_resolved)
-	EventBus.trophy_added.connect(_on_trophy_added)
 	EventBus.cycle_doubled.connect(func(p: Dictionary) -> void:  # M10: DOUBLE – łup ofiary ×2
 		_toast(int(p.get("machine", -1)), tr("UI_DOUBLE_TOAST"),
 			&"icon_blood" if int(p.get("blood", 0)) > 0 else &"icon_soul"))
-	EventBus.trophy_auto_burnt.connect(func(p: Dictionary) -> void:
-		_tray_full_msg = tr("UI_TRAY_FULL_MSG").format({"name": TrophyBits.name_of({"kind": str(p.get("kind", ""))}),
-			"effect": _burn_text(p)}))
 	EventBus.helper_fetching.connect(func(p: Dictionary) -> void:  # Q-123: `walk` po ofiarę i z powrotem
 		_floor.helper_walk(int(p.get("helper", -1)), _wall.victim_feet(int(p.get("victim", -1))),
 			float(p.get("fetch_s", 0.0))))
@@ -214,7 +185,6 @@ func _process(delta: float) -> void:
 		_wave.sync(snap, delta)
 		_sync_perks(snap)
 		_credit_offer.sync(snap.get("credit", {}))
-		_sync_room_frame()
 		if _selected >= 0 and _wall.victim_feet(_selected) == Vector2.INF:
 			_cancel()
 	if _targets_dirty and _selected >= 0:
@@ -410,7 +380,7 @@ func _on_trial_resolved(p: Dictionary) -> void:
 	_toast(int(p.get("machine", -1)), "%d%%" % pct, &"icon_soul" if bool(p.get("survived", false)) else &"icon_blood")
 
 
-## Dymek nad Maszyną (Próba `50%`, `+1 TROPHY`) na `ui.loot_pop_s`.
+## Dymek nad Maszyną (Próba `50%`) na `ui.loot_pop_s`.
 func _toast(machine_id: int, text: String, icon_id: StringName) -> void:
 	var v := _floor.view(machine_id)
 	if v == null:
@@ -490,33 +460,6 @@ func _tick_toasts(delta: float) -> void:
 			_toasts.erase(t)
 
 
-### M7: TrophyPop `+1 TROPHY` (ikona, nazwa; specjalne `!`) nad Maszyną; pełna taca → dymek `TRAY FULL · … BURNT`.
-func _on_trophy_added(p: Dictionary) -> void:
-	var mid := int(p.get("machine", -1))
-	var v := _floor.view(mid)
-	if _tray_full_msg != "":
-		_toast(mid, _tray_full_msg, &"icon_trophy")
-		_tray_full_msg = ""
-	if v == null:
-		return
-	var pop := TROPHY_POP.instantiate() as TrophyPop
-	pop.set_trophy(p.get("trophy", {}))
-	_overlay.add_child(pop)
-	var top := _overlay.get_global_transform().affine_inverse() * v.global_position
-	pop.position = Vector2(top.x + MachineView.SIZE.x + TROPHY_POP_GAP, top.y + TROPHY_POP_Y)
-	_toasts.append({"node": pop, "t": TROPHY_POP_S, "machine": -1, "slot": 0})
-
-
-## Efekt spalenia słownie: specjalne – TROPHY_<KIND>_EFFECT, zwykłe – piasek PO limicie zabójstw z payloadu
-## (`sand_s`, ` · CAP` przy `sand_capped` – P-050 A, F9).
-static func _burn_text(p: Dictionary) -> String:
-	if bool(p.get("special", false)):
-		return TrophyBits.effect_of({"kind": str(p.get("kind", ""))}, p)
-	if TrophyBits.has_sand(p):
-		return TrophyBits.sand_text(p)
-	return "+" + TextFmt.fmt(DB.balance.get_value("trophies.burn_sand_s", 0), "mmss")
-
-
 # M3: `+n` Blizny przy źródle (nad Maszyną z payloadu albo przy klepsydrze) – ScarPop, bez licznika w HUD.
 func _on_scar_found(p: Dictionary) -> void:
 	var pop := SCAR_POP.instantiate() as ScarPop
@@ -541,7 +484,7 @@ func _place_perk_strip() -> void:
 ## Płytki perków: perki Blizn (`Meta.perks_owned` → PerkDef) i noszone Kajdany (`run.years_state.shackles`); pusto →
 ## zestaw demonstracyjny. Pasek tylko na samej Piwnicy (nakładki pola sięgają dołu).
 func _sync_perks(snap: Dictionary) -> void:
-	_perk_strip.visible = _rooms.is_empty() and _envelope == null
+	_perk_strip.visible = _envelope == null
 	var shackles: Array = (snap.get("years_state", {}) as Dictionary).get("shackles", [])
 	var sig := str(Meta.perks_owned) + JSON.stringify(shackles) + TranslationServer.get_locale()
 	if sig == _perk_sig:
@@ -556,25 +499,6 @@ func _sync_perks(snap: Dictionary) -> void:
 		if sh is Dictionary:
 			items.append(PerkStrip.shackle_item(sh))
 	_perk_strip.set_items(items if not items.is_empty() else PerkStrip.demo_items())
-
-
-## E3: rama Zaplecza (RoomFrameV3, `top_level`) ma własny dolny pas i przykrywa Piwnicę. Gdy widoczna:
-## przyciski ofert wyniesione nad ramę (`top_level`, prawy dolny róg pola treści ramy); toasty pola
-## też nad ramą (`_field_toast`). Stół Koperty jest na TopLayer – rama wtedy sama się chowa.
-func _sync_room_frame() -> void:
-	var shown := false
-	for r: Dictionary in _rooms:
-		var f: Variant = r.get("frame", null)
-		if f != null and is_instance_valid(f) and (f as CanvasItem).is_visible_in_tree():
-			shown = true
-			break
-	if shown == _room_frame_shown:
-		return
-	_room_frame_shown = shown
-	var slot := %OfferSlot as Control
-	slot.top_level = shown
-	var ex := Vector2(0, ScreenFit.extra(self).y)  # Z01: rama Zaplecza (top_level) ma dolny pas przy dole ekranu
-	slot.position = OFFER_SLOT_IN_ROOM + ex if shown else OFFER_SLOT_AT
 
 
 # --- dymek Maszyny ------------------------------------------------------------------------------------------------
@@ -687,9 +611,6 @@ func _on_screen_opened(p: Dictionary) -> void:
 	if sid == "envelope":
 		_open_envelope()
 		return
-	if ROOM_SCREENS.has(sid):
-		_open_room_screen(sid)
-		return
 	if sid == "build":
 		_redirect_build.call_deferred(str(p.get("machine", "")))
 
@@ -712,31 +633,6 @@ func _on_screen_closed(p: Dictionary) -> void:
 		return
 	if sid == "envelope":
 		_close_envelope()
-		return
-	for i in range(_rooms.size() - 1, -1, -1):
-		if str(_rooms[i]["id"]) == sid:
-			(_rooms[i]["node"] as Node).queue_free()
-			_rooms.remove_at(i)
-			break
-	if not _rooms.is_empty():
-		(_rooms.back()["node"] as CanvasItem).visible = true
-
-
-## Nakładka M4 na szczycie stosu; poprzednia (np. mapa pod Kaplicą) ukryta, Złomowisko-stub nad mapą.
-func _open_room_screen(sid: String) -> void:
-	_cancel()
-	_close_popup()
-	var path: String = ROOM_SCREENS[sid]
-	var node := (load(path) as PackedScene).instantiate() as Control
-	if node.has_method(&"setup"):
-		node.call(&"setup", {"room": sid})
-	if node.has_signal(&"close_requested"):
-		node.connect(&"close_requested", func() -> void: GameAPI.decide({"id": "close_screen"}))
-	if not _rooms.is_empty() and sid != "scrapyard":
-		(_rooms.back()["node"] as CanvasItem).visible = false
-	_room_layer.add_child(node)
-	var frames := node.find_children("*", "RoomFrameV3", true, false)
-	_rooms.append({"id": sid, "node": node, "frame": frames[0] if not frames.is_empty() else null})
 
 
 ## M9: wybór Kajdan na TopLayer (nad każdą nakładką pola), w ramie pola gry (współrzędne PlayField).
@@ -785,9 +681,6 @@ func _field_toast(text: String, icon_id: StringName) -> void:
 	_overlay.add_child(pnl)
 	pnl.reset_size()
 	pnl.position = Vector2(roundf((_play.size.x - pnl.size.x) * 0.5), FIELD_TOAST_Y)
-	if _room_frame_shown:  # E3: nad ramą Zaplecza, środek ekranu
-		pnl.top_level = true
-		pnl.position = Vector2(roundf((get_viewport_rect().size.x - pnl.size.x) * 0.5), FIELD_TOAST_ROOM_Y)
 	_toasts.append({"node": pnl, "t": FIELD_TOAST_S, "machine": -1, "slot": 0})
 
 
@@ -806,12 +699,6 @@ func _close_envelope() -> void:
 		_envelope = null
 
 
-func _close_rooms() -> void:
-	for r in _rooms:
-		(r["node"] as Node).queue_free()
-	_rooms.clear()
-
-
 ## M12: cel wstrząsu ScreenFX = CanvasLayer z ekranami (całe piksele, max 2 px; off przy reduce_motion / shake off).
 func _bind_screen_fx() -> void:
 	if ScreenFX.instance == null:
@@ -825,7 +712,6 @@ func _bind_screen_fx() -> void:
 
 func _on_life_started(_p: Dictionary) -> void:
 	_credit_offer.reset()
-	_close_rooms()
 	_close_envelope()
 	_close_shackle_pick()
 	_routed_souls = 0
@@ -849,42 +735,14 @@ func _gui_input(e: InputEvent) -> void:
 			_close_popup()
 
 
-## Z14: `Tab` przełącza Piwnica / Zaplecze – mapa Zaplecza na szczycie stosu → `close_screen`, sama Piwnica →
-## `open_backroom` (gdy akcja dostępna). Inne ekrany (Lada, Koperta, wybór Kajdan…) – bez reakcji.
-## Akcja InputMap `toggle_backroom` (Tab – Q-281). W `_input` (przed GUI): Tab to też `ui_focus_next`, więc gdy
-## fokus ma przycisk (np. PlaqueButton), GUI zjadłoby zdarzenie – obsługujemy je tutaj (recenzja 13.11).
-func _input(e: InputEvent) -> void:
-	if not e.is_action_pressed(&"toggle_backroom") or e.is_echo() or not is_visible_in_tree():
-		return
-	if not Run.is_alive or _envelope != null or _shackle_pick != null:
-		return
-	if not _rooms.is_empty():
-		if str(_rooms.back()["id"]) == "backroom":
-			GameAPI.decide({"id": "close_screen"})
-			get_viewport().set_input_as_handled()
-		return
-	for a: Dictionary in GameAPI.available_actions():
-		if a["id"] == &"open_backroom" and bool(a.get("enabled", false)):
-			GameAPI.decide({"id": "open_backroom"})
-			get_viewport().set_input_as_handled()
-			return
-
-
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and (e as InputEventMouseButton).pressed \
 			and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_RIGHT:
 		_cancel()
 		_close_popup()
 	elif e.is_action_pressed(&"ui_cancel"):
-		var top: Node = _rooms.back()["node"] if not _rooms.is_empty() else null
 		if _envelope != null or _shackle_pick != null:
 			pass  # stół Koperty i wybór Kajdan zamyka tylko ich własny wybór (bez `close_screen`)
-		elif top is BackroomScreen and (top as BackroomScreen).has_popup():
-			(top as BackroomScreen).close_key_popup()
-		elif top != null and top.has_method(&"has_popup") and bool(top.call(&"has_popup")):
-			top.call(&"close_popup")
-		elif not _rooms.is_empty():
-			GameAPI.decide({"id": "close_screen"})
 		elif _popup != null or _helper_popup != null:
 			_close_popup()
 		elif _selected >= 0:

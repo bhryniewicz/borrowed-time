@@ -1,6 +1,7 @@
 # AlembicList – druk szans Alembiku na całą szerokość pola, pod sztandarem (autor 22.12.2026): papier o wyrwanych
 # brzegach jak druki poziomów (`form_odds`, gen: art/v3/gen_alembic_still.py), bordowy pasek z firmą i symbolem druku,
-# tytuł i w jednym rzędzie wszystkie wyniki – ikona, % i nazwa (F9). Pismo: krój dokumentów (DocFont).
+# tytuł i w jednym rzędzie wszystkie wyniki – ikona, % i nazwa (F9). Pismo i stopnie jak na druku poziomu
+# (LevelOrderForm.TYPE: `title`, `text`).
 # Tabela ze snapshotu (`alembic.tables`), nic nie liczy.
 class_name AlembicList
 extends Control
@@ -11,11 +12,11 @@ const W := 1286.0
 const BAND_Y := 23.0
 const BODY := Rect2(36, 58, 1290, 78)  # pole pod paskiem
 const TITLE_W := 236.0
-const TITLE_PX := 28
+const TITLE_PX := 50  # = LevelOrderForm.TYPE.title
 const ICON := 56.0
 const ICON_GAP := 12.0
 const PCT_PX := 38
-const NAME_PX := 22
+const NAME_PX := 23  # = LevelOrderForm.TYPE.text
 const NAME_MIN_PX := 16
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
@@ -43,9 +44,8 @@ func fill(table: Dictionary) -> void:
 		c.queue_free()
 	_head(tr("UI_FORM_COMPANY"), HORIZONTAL_ALIGNMENT_LEFT)
 	_head(tr("UI_FORM_NO_ALEMBIC"), HORIZONTAL_ALIGNMENT_RIGHT)
-	var title := _put(tr("UI_ALEMBIC_ODDS_TITLE"), TITLE_PX, true, Pal.INK, Rect2(BODY.position, Vector2(TITLE_W, BODY.size.y)))
-	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	title.add_theme_constant_override(&"line_spacing", -2)
+	_put(tr("UI_ALEMBIC_ODDS_TITLE"), TITLE_PX, Pal.INK,
+		Rect2(BODY.position + Vector2(0, 5), Vector2(TITLE_W - 16.0, BODY.size.y)))
 	var results := table.keys().filter(func(k: Variant) -> bool: return roundi(float(table[k])) > 0)
 	if results.is_empty():
 		return
@@ -62,8 +62,8 @@ func _cell(res: String, pct: int, x: float, w: float) -> void:
 	_cells.add_child(ic)
 	var tx := x + 16 + ICON + ICON_GAP
 	var tw := w - (tx - x) - 4.0
-	_put("%d%%" % pct, PCT_PX, true, Pal.SCAB, Rect2(tx, BODY.position.y + 7, tw, 42))
-	_put(SurvivorBits.result_text(res), NAME_PX, false, Pal.INK, Rect2(tx, BODY.position.y + 47, tw, 28))
+	_put("%d%%" % pct, PCT_PX, Pal.SCAB, Rect2(tx, BODY.position.y + 7, tw, 42))
+	_put(SurvivorBits.result_text(res), NAME_PX, Pal.INK, Rect2(tx, BODY.position.y + 47, tw, 28))
 
 
 func _head(text: String, align: HorizontalAlignment) -> void:
@@ -73,13 +73,12 @@ func _head(text: String, align: HorizontalAlignment) -> void:
 
 
 ## Napis krojem dokumentów, wyśrodkowany w pionie; za długi jest zmniejszany do pola.
-func _put(text: String, px: int, bold: bool, col: Color, r: Rect2) -> Label:
+func _put(text: String, px: int, col: Color, r: Rect2) -> Label:
 	var l := LevelPaper.ink(text, px, col, r)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var f := DocFont.apply(l, px, bold)
-	if px == NAME_PX:
-		while px > NAME_MIN_PX and f.get_string_size(text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > r.size.x:
-			px -= 1
-		l.add_theme_font_size_override(&"font_size", px)
+	var f := DocFont.apply(l, px)
+	while px > NAME_MIN_PX and f.get_string_size(text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > r.size.x:
+		px -= 1
+	l.add_theme_font_size_override(&"font_size", px)
 	_cells.add_child(l)
 	return l

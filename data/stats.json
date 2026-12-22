@@ -79,7 +79,7 @@
       "kind": "add",
       "owner": "floor",
       "balance": "floor.slots_start",
-      "note": "M4 · M2 · perki/00 §4.2 · Fifth Slot +1; Klucz +1 SLOT (D1, M8) dokłada do Run.slots_total, nie do statu"
+      "note": "M4 · M2 · perki/00 §4.2 · Fifth Slot +1; Sklep +1 SLOT dokłada do Run.slots_total, nie do statu"
     },
     {
       "id": "scrap_start",
@@ -98,7 +98,7 @@
       "max": 1.5,
       "kind": "mult",
       "owner": "machine",
-      "note": "M11 · M2 · mnożnik CZASU pracy (<1 = szybciej) · drzewko SPEED, Pact of Hours ×0.85, Noga z Lombardu Ciała ×1.1 każda (D249), Naoliwione Tryby ×0.8 (M2: machine_speed_mult – nazwa z perki/00 §4.2) · M10: min 0.5 → 0.25 (perki/02 §2.3: tor SPEED −43% z NOTABLE i KEYSTONE + Kwarc + Szał – cykl nie krótszy niż 1/4) · ROBOCZE"
+      "note": "M11 · M2 · mnożnik CZASU pracy (<1 = szybciej) · drzewko SPEED, Pact of Hours ×0.85, Naoliwione Tryby ×0.8 (M2: machine_speed_mult – nazwa z perki/00 §4.2) · M10: min 0.5 → 0.25 (perki/02 §2.3: tor SPEED −43% z NOTABLE i KEYSTONE + Kwarc + Szał – cykl nie krótszy niż 1/4) · ROBOCZE"
     },
     {
       "id": "machine_cycle_mult_verdict",
@@ -144,7 +144,7 @@
       "max": 1.5,
       "kind": "mult",
       "owner": "machine",
-      "note": "D14b · SLOWNIK §12 · M4: czyta MachineSystem.build_cost · Warsztat ×0.85 (mult, room:workshop – balance backroom.workshop_build_sand_mult), Palec z Lombardu Ciała ×1.1 każdy (D249; wcześniej Kaplica ×1.25) – tylko piasek budowy, decyzja autora 2026-11-03 (op layer – składa się mnożąco z Warsztatem: 0.85 × 1.1 = 0.935, M4 §6 · ROBOCZE)"
+      "note": "M4: czyta MachineSystem.build_cost – mnożnik piasku budowy; 22.12.2026: Warsztat i Lombard usunięte, na razie nic go nie zmienia"
     },
     {
       "id": "build_cost_mult_verdict",
@@ -307,15 +307,6 @@
       "note": "F9 · twardy limit – nigdy nie zmieniany efektem (min = max)"
     },
     {
-      "id": "trophy_chance_add",
-      "default": 0,
-      "min": 0,
-      "max": 30,
-      "kind": "add",
-      "owner": "resolve",
-      "note": "K1 · M2 · punkty procentowe · drzewko TROPHY % (M10) · M6: Kat w Próbie +helpers.executioner_trophy_pts per Maszyna (ResolveSystem, nie przez ten stat) · M10: czyta ResolveSystem na żywo (TROPHY % +2…+3 pkt)"
-    },
-    {
       "id": "survivor_chance_add",
       "dead": true,
       "default": 0,
@@ -333,7 +324,7 @@
       "kind": "add",
       "owner": "streak",
       "balance": "streak.window_s",
-      "note": "K2 · D61 · M2 · 8 s (było 4) – zatwierdzone przez autora 2026-11-02 (D66, P-023, Q-056), robocze do M13 · Ucho z Lombardu Ciała (D249) = mult 0.8 każde (2 uszy → 4,8 s) · zakres 2–10 pod sweep"
+      "note": "K2 · D61 · M2 · 8 s (było 4) – zatwierdzone przez autora 2026-11-02 (D66, P-023, Q-056), robocze do M13 · zakres 2–10 pod sweep"
     },
     {
       "id": "survivor_chance_mult",
@@ -344,16 +335,6 @@
       "kind": "mult",
       "owner": "resolve",
       "note": "perki/00 §4.5 · M3 (Q-047) · czyta ResolveSystem od M3 (szansa Ocalonego = min((baza + survivor_chance_add) × mult, cap)) · Pact of the Flock ×1.5 (M6), Opal ×2 (M6) · ROBOCZE"
-    },
-    {
-      "id": "trophy_chance_cap",
-      "default": 0.9,
-      "min": 0.9,
-      "max": 0.9,
-      "kind": "add",
-      "owner": "resolve",
-      "balance": "resolve.trophy_chance_cap",
-      "note": "perki/02 §5 propozycja · M3 (Q-047) · twardy limit (min = max), czyta ResolveSystem · ROBOCZE"
     },
     {
       "id": "trial_survive_floor",
@@ -426,7 +407,7 @@
       "max": 2.0,
       "kind": "mult",
       "owner": "machine",
-      "note": "D224 (Q50, 14.11): tempo pracy Maszyny, przy której stoi aktywny pomocnik (przypisany, nie UNPAID) – MachineSystem.speed × mult (jak Szał, w work_acc; snapshot machines[].speed) · Dłoń z Lombardu Ciała ×0.85 każda (D249) · zastępuje helper_speed_mult w zawartości: Steady Hand; w drzewku D269 tylko warunkowo drive_keystone ZMIANA NOCNA (cond_stat_mod, planned) – liczby przepisuje Projektant · ROBOCZE"
+      "note": "D224 (Q50, 14.11): tempo pracy Maszyny, przy której stoi aktywny pomocnik (przypisany, nie UNPAID) – MachineSystem.speed × mult (jak Szał, w work_acc; snapshot machines[].speed) · zastępuje helper_speed_mult w zawartości: Steady Hand; w drzewku D269 tylko warunkowo drive_keystone ZMIANA NOCNA (cond_stat_mod, planned) – liczby przepisuje Projektant · ROBOCZE"
     },
     {
       "id": "helper_slots_start",
@@ -464,24 +445,6 @@
       "kind": "add",
       "owner": "hand",
       "note": "D18 · perki/00 §4.7 · M3 rejestr, M8: czyta HandSystem.slots() · Deeper Pockets +1"
-    },
-    {
-      "id": "backroom_upgrade_price_mult",
-      "default": 1.0,
-      "min": 0.7,
-      "max": 1.3,
-      "kind": "mult",
-      "owner": "backroom",
-      "note": "perki/00 §4.3 · M3 rejestr, czytelnik M4 (BackroomSystem: cena BUILD Złomowiska; ulepszenia Chóru/Alembiku/Haków – M6/M7) · Master's Workshop ×0.7 · ROBOCZE"
-    },
-    {
-      "id": "room_scrapyard_built_at_start",
-      "default": 0,
-      "min": 0,
-      "max": 1,
-      "kind": "flag",
-      "owner": "backroom",
-      "note": "perki/00 §4.3 · flaga (flag_set) · Master's Workshop · czyta BackroomSystem (M4): Złomowisko zbudowane od startu (room_built source perk)"
     },
     {
       "id": "black_first_safe",
@@ -530,15 +493,6 @@
       "note": "MARTWY od 21.12.2026 (Chór usunięty; zostaje dla danych Projektanta, które go nazywają) · mechaniki/06 §2.3 · M6: miejsca Chóru = choir_slots_start + kupione + choir_slots_add (Ciepły Chór / WARM CHOIR +1, max 2 – M8; nie podnosi ceny kolejnych) · max miejsc z kupna survivors.choir_slots_max · Z15 (decyzja autora 14.11.2026 (feedback)): max 2 → 3 · ROBOCZE"
     },
     {
-      "id": "sacrifice_first_sand_mult",
-      "default": 1.0,
-      "min": 1.0,
-      "max": 3.0,
-      "kind": "mult",
-      "owner": "backroom",
-      "note": "D249 · mnożnik piasku za PIERWSZĄ sprzedaną część ciała w życiu (Lombard Ciała; BackroomSystem.sand_for – też podgląd akcji sacrifice i snapshot) · Chapel Key → stat_mod mult 1.5 (+50%, przeróbka perka – Projektant) · ROBOCZE"
-    },
-    {
       "id": "quiet_sand_pct",
       "default": 0,
       "min": 0,
@@ -546,26 +500,6 @@
       "kind": "add",
       "owner": "hourglass",
       "note": "D8c · M4 · Cichy Piasek (karta M8: 2 × −2%) – tempo × (1 − quiet_sand_pct), własny limit −4%,"
-    },
-    {
-      "id": "hook_bonus_each",
-      "default": 0.05,
-      "min": 0,
-      "max": 0.15,
-      "kind": "add",
-      "owner": "trophy",
-      "balance": "trophies.hook_bonus",
-      "note": "Z1 · M7 · premia Krwi za każde powieszone Trofeum (do sumy premii – ResolveSystem, model resolve.bonus_model) · A/B 0.05 vs 0.10 (Analityk) · ROBOCZE"
-    },
-    {
-      "id": "tray_max",
-      "default": 4,
-      "min": 2,
-      "max": 8,
-      "kind": "add",
-      "owner": "trophy",
-      "balance": "trophies.tray_max",
-      "note": "Z1 · M7 · pojemność tacy w Hakowni (piąte spala najstarsze) · ROBOCZE"
     },
     {
       "id": "rare_pct_add",
@@ -739,15 +673,6 @@
       "note": "Z5 (decyzja autora 14.11.2026 (feedback)): szansa 0–1 na +1 skazańca w fali (Rng strumień chute; bez rzutu przy 0) · ROBOCZE"
     },
     {
-      "id": "hooks_add",
-      "default": 0,
-      "min": 0,
-      "max": 3,
-      "kind": "add",
-      "owner": "trophy",
-      "note": "Z6 (decyzja autora 14.11.2026 (feedback)): dodatkowe Haki na Trofea (trophies.hooks_start + hooks_add + kupione, w limicie trophies.hooks_max) · ROBOCZE"
-    },
-    {
       "id": "free_build_first",
       "default": 0,
       "min": 0,
@@ -809,7 +734,7 @@
       "max": 1.7,
       "kind": "mult",
       "owner": "resolve",
-      "note": "Z12 (decyzja autora 14.11.2026 (feedback)): mnoży dodatnie premie pomocnika (Kat: premia Krwi i pkt Trofeum, Spowiednik: pkt Próby); kara Kata w Próbie bez zmian; capy szans bez zmian (F9) · ROBOCZE"
+      "note": "Z12 (decyzja autora 14.11.2026 (feedback)): mnoży dodatnie premie pomocnika (Kat: premia Krwi, Spowiednik: pkt Próby); kara Kata w Próbie bez zmian; capy szans bez zmian (F9) · ROBOCZE"
     },
     {
       "id": "salvage_scrap",
@@ -848,24 +773,6 @@
       "owner": "survivor",
       "dead": true,
       "note": "MARTWY od 21.12.2026 (Chór usunięty; zostaje dla danych Projektanta, które go nazywają) · D256 T5 (decyzja autora 15.11.2026 (D255+)) · limit wlewów Hymnu Chóru na życie (propozycja: 10) · ROBOCZE"
-    },
-    {
-      "id": "trophy_burn_bonus_sand_s",
-      "default": 0,
-      "min": 0,
-      "max": 60,
-      "kind": "add",
-      "owner": "trophy",
-      "note": "D256 T7 Klepsydra z Popiołu (decyzja autora 15.11.2026 (D255+)) · +s piasku za każde spalone Trofeum (trophy_burnt, także auto i zdjęte z Haka) ponad zwykły efekt Pieca, najwyżej trophy_burn_bonus_uses razy w życiu; Hourglass.add_sand źródłem ash_hourglass – poza limitem zabójstw (D228). Dane: perk Drzewa Blizn (stat_mod) · ROBOCZE"
-    },
-    {
-      "id": "trophy_burn_bonus_uses",
-      "default": 0,
-      "min": 0,
-      "max": 20,
-      "kind": "add",
-      "owner": "trophy",
-      "note": "D256 T7 (decyzja autora 15.11.2026 (D255+)) · limit wlewów Klepsydry z Popiołu na życie (propozycja: 5) · ROBOCZE"
     }
   ]
 }

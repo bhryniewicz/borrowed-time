@@ -182,14 +182,15 @@ func test_bloody_bot_life() -> void:
 
 
 func test_determinism_with_machines() -> void:
-	# Przebieg seed 9 / bot 4 z piaskiem 3:00 (sprzed D238) – przy 10:00 bot losowy rozbiera Maszyne i nie kladzie.
+	# Przebieg seed 9 / bot 5 (22.12.2026: krotsza lista akcji)
+	# z piaskiem 3:00 (sprzed D238) – przy 10:00 bot losowy rozbiera Maszyne i nie kladzie.
 	DB.balance.override("hourglass.start_sand", 180)
 	EventBus.enable_log(log_a)
-	_play_life(9, 4)
+	_play_life(9, 5)
 	EventBus.disable_log()
 	_reset_between_lives()
 	EventBus.enable_log(log_b)
-	_play_life(9, 4)
+	_play_life(9, 5)
 	EventBus.disable_log()
 	var a := FileAccess.get_file_as_string(log_a)
 	assert_eq(a, FileAccess.get_file_as_string(log_b))

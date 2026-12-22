@@ -1,8 +1,9 @@
-# CreditHourForm – druk wniosku 60-H na ekranie działu kadr: papier `form_credit` (ilustracja, filtr liniowy,
-# art/v3/gen_credit_hour.py), teksty UI pikselowe. Na druku: pracownik, powód, przyznany czas, trzy warunki
-# (CreditHourTerm), pole podpisu (CreditHourSign) i pole pieczątki. Przebieg: zaznaczony warunek → klik w pole podpisu →
-# podpis tuszem → stempel spada (te same czasy co SurvivorForm) → w chwili uderzenia sygnał `stamped`, zostaje odcisk.
-# „Ogranicz ruch”: druk i podpis od razu gotowe, bez stempla i drgań. Nic nie liczy – dane ze snapshotu.
+# CreditHourForm – wniosek o nadgodziny (`WNIOSEK N-1`) na ekranie działu kadr, w stylu druku poziomu
+# (LevelOrderForm): papier `form_credit` (art/v3/gen_credit_hour.py) o oderwanych brzegach, pismo maszynowe
+# (DocFont). Na druku: pracownik, powód, przyznany czas, trzy warunki (CreditHourTerm), pole podpisu (CreditHourSign)
+# i pole pieczątki. Przebieg: zaznaczony warunek → klik w pole podpisu → podpis tuszem → stempel spada (te same czasy
+# co SurvivorForm) → w chwili uderzenia sygnał `stamped`, zostaje odcisk. „Ogranicz ruch”: druk i podpis od razu
+# gotowe, bez stempla i drgań. Nic nie liczy – dane ze snapshotu.
 class_name CreditHourForm
 extends Control
 
@@ -10,20 +11,25 @@ signal stamped(term: String)
 
 const ART := &"form_credit"
 const SIZE := Vector2(880, 892)
-const TEXT_X := 60.0
-const TEXT_W := 798.0
-const FIELD_X := 330.0  # lewa krawędź wpisanych wartości
-const HEAD := Rect2(60, 23, 790, 24)
-const TITLE := Rect2(60, 56, 798, 42)
-const WHO_Y := 114.0
-const WHY_Y := 152.0
-const HOURS := Rect2(60, 194, 798, 84)
-const BAND := Rect2(60, 283, 790, 24)
+const TEXT_X := 36.0
+const TEXT_W := 814.0
+const FIELD_X := 280.0  # lewa krawędź wpisanych wartości
+const HEAD := Rect2(36, 23, 814, 24)
+const TITLE := Rect2(36, 57, 814, 58)
+const WHO_Y := 115.0
+const WHY_Y := 153.0
+const HOURS := Rect2(36, 196, 814, 80)
+const PICK := Rect2(36, 283, 814, 34)
 const TERMS_Y := 320.0
 const TERM_H := 104.0
-const CAPTION_Y := 652.0
-const SIGN := Rect2(60, 690, 448, 160)  # gen_credit_hour.py: SIGN, SEAL
-const SEAL := Rect2(558, 690, 300, 160)
+const CAPTION_Y := 642.0
+const SIGN := Rect2(36, 676, 448, 160)  # gen_credit_hour.py: SIGN, SEAL
+const SEAL := Rect2(550, 676, 300, 160)
+# Pismo jak na druku poziomu (LevelOrderForm.TYPE): tytuł, liczba, etykieta, opis.
+const TITLE_PX := 50
+const VALUE_PX := 58
+const NOTE_PX := 26
+const TEXT_PX := 23
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
 const SLIDE_S := 0.42
@@ -59,34 +65,34 @@ func _init() -> void:
 	add_child(_body)
 	var tex := UiAssets.texture(ART, Vector2i(SIZE))
 	var shade := LevelPaper.art(tex, Rect2(SHADOW, SIZE))
-	shade.self_modulate = Color(Pal.INK, SHADOW_A)
+	shade.self_modulate = Color(Pal.VOID, SHADOW_A)
 	_body.add_child(shade)
 	_body.add_child(LevelPaper.art(tex, Rect2(Vector2.ZERO, SIZE)))
 
 
 func setup(run: Dictionary) -> void:
 	var credit: Dictionary = run.get("credit", {})
-	_text(tr("UI_FORM_COMPANY"), 16, Pal.BONE, HEAD)
-	_text(tr("UI_CREDIT_FORM_NO"), 16, Pal.BONE_SHADE, HEAD, HORIZONTAL_ALIGNMENT_RIGHT)
-	_text(tr("UI_CREDIT_FORM_NAME"), 32, Pal.VOID, TITLE)
+	_band(tr("UI_FORM_COMPANY"), HORIZONTAL_ALIGNMENT_LEFT)
+	_band(tr("UI_CREDIT_FORM_NO"), HORIZONTAL_ALIGNMENT_RIGHT)
+	_text(tr("UI_CREDIT_FORM_NAME"), TITLE_PX, Pal.INK, TITLE)
 	_field(WHO_Y, "UI_CREDIT_WHO", _who())
 	_field(WHY_Y, "UI_CREDIT_WHY", tr("UI_CREDIT_REASON"))
-	_text(tr("UI_CREDIT_HOURS"), 16, Pal.SCAB, HOURS)
-	_text("+" + Hourglass.format_seconds(roundi(float(credit.get("sand_s", 0.0)))), 64, Pal.VOID,
-		Rect2(FIELD_X, HOURS.position.y, 330, HOURS.size.y))
+	_text(tr("UI_CREDIT_HOURS"), TEXT_PX, Pal.VOID, HOURS, true)
+	_text("+" + Hourglass.format_seconds(roundi(float(credit.get("sand_s", 0.0)))), VALUE_PX, Pal.INK,
+		Rect2(FIELD_X, HOURS.position.y + 5, 330, HOURS.size.y), true)
 	var glass := UiAssets.boxed(&"ui_hourglass_small", Vector2(56, 64))
 	glass.position = Vector2(TEXT_X + TEXT_W - 64, HOURS.position.y + 10)
 	glass.size = Vector2(56, 64)
 	_body.add_child(glass)
-	_text(tr("UI_CREDIT_PICK"), 16, Pal.BONE, BAND)
+	_text(tr("UI_CREDIT_PICK"), NOTE_PX, Pal.SCAB, PICK, true)
 	for t: Dictionary in credit.get("terms", []):
 		var row := CreditHourTerm.new(t, run)
 		row.position = Vector2(TEXT_X - 6, TERMS_Y + TERM_H * terms.size())
 		row.chosen.connect(pick)
 		terms.append(row)
 		_body.add_child(row)
-	_text(tr("UI_CREDIT_SIGN_LABEL"), 16, Pal.SCAB, Rect2(SIGN.position.x, CAPTION_Y, SIGN.size.x, 28))
-	_text(tr("UI_CREDIT_OFFICE"), 16, Pal.SCAB, Rect2(SEAL.position.x, CAPTION_Y, SEAL.size.x, 28))
+	_text(tr("UI_CREDIT_SIGN_LABEL"), TEXT_PX, Pal.VOID, Rect2(SIGN.position.x, CAPTION_Y, SIGN.size.x, 32), true)
+	_text(tr("UI_CREDIT_OFFICE"), TEXT_PX, Pal.VOID, Rect2(SEAL.position.x, CAPTION_Y, SEAL.size.x, 32), true)
 	_sign = CreditHourSign.new()
 	_sign.position = SIGN.position
 	_sign.size = SIGN.size
@@ -114,17 +120,21 @@ func _build_seal() -> void:
 
 
 func _field(y: float, key: String, value: String) -> void:
-	_text(tr(key), 16, Pal.SCAB, Rect2(TEXT_X, y, FIELD_X - TEXT_X, 38))
-	var l := UiBits.label(value, &"LabelBody", Pal.VOID)
+	_text(tr(key), TEXT_PX, Pal.VOID, Rect2(TEXT_X, y + 1, FIELD_X - TEXT_X, 38), true)
+	_text(value, TEXT_PX, Pal.SCAB_DEEP, Rect2(FIELD_X, y + 1, TEXT_X + TEXT_W - FIELD_X, 38)).uppercase = false
+
+
+## Napis na bordowym pasku (Silkscreen 16, jak druk poziomu).
+func _band(s: String, align: HorizontalAlignment) -> void:
+	var l := LevelPaper.ink(s, 16, Pal.BONE, HEAD, align)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.position = Vector2(FIELD_X, y)
-	l.size = Vector2(TEXT_X + TEXT_W - FIELD_X, 38)
 	_body.add_child(l)
 
 
-func _text(s: String, px: int, col: Color, r: Rect2, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
-	var l := LevelPaper.ink(s, px, col, r, align)
+func _text(s: String, px: int, col: Color, r: Rect2, bold := false) -> Label:
+	var l := LevelPaper.ink(s, px, col, r)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	DocFont.apply(l, px, bold)
 	_body.add_child(l)
 	return l
 

@@ -321,29 +321,6 @@
       "status": "missing",
       "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
-    "trophy_drop": {
-      "file": "res://assets/sfx/v2/trophy_drop.wav",
-      "bus": "SFX",
-      "volume_db": -5,
-      "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
-    },
-    "trophy_burn": {
-      "file": "res://assets/sfx/trophy_burn.wav",
-      "bus": "SFX",
-      "volume_db": -4,
-      "pitch_var": 0.05,
-      "status": "placeholder"
-    },
-    "hook_hang": {
-      "file": "res://assets/sfx/v2/hook_hang.wav",
-      "bus": "SFX",
-      "volume_db": -5,
-      "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
-    },
     "choir_income": {
       "file": "res://assets/sfx/v2/choir_income.wav",
       "bus": "SFX",
@@ -827,10 +804,7 @@
     "main_menu": "menu_loop",
     "credits": "menu_loop",
     "cellar": "cellar_loop",
-    "backroom": "backroom_loop",
     "counter": "backroom_loop",
-    "hooks": "backroom_loop",
-    "pawnshop": "backroom_loop",
     "alembic": "backroom_loop",
     "life_summary": "summary_loop",
     "scar_tree": "summary_loop",
@@ -931,9 +905,6 @@
     "card_played": "hand_play",
     "counter_bought": "counter_buy",
     "crystal_inserted": "crystal_insert",
-    "trophy_added": "trophy_drop",
-    "trophy_burnt": "trophy_burn",
-    "trophy_hung": "hook_hang",
     "alembic_ready": "alembic_ready",
     "helper_recruited": "helper_recruit",
     "unrest_stage": "unrest",

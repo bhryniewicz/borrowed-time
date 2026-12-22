@@ -1,7 +1,7 @@
 # Szczegół Maszyny – dymek obok Maszyny w Piwnicy (E6, D187: tylko wygląd v3 na istniejących danych; wzorce
 # Screens/machine-detail/*.webp, flow/04-machine-detail). Karta 520 px: plakietki rodziny i tieru (`VERDICT II`,
 # `KILLS -> BLOOD`), scena z ilustracją Maszyny v3, nazwa, reguła z liczbami (`TextFmt`), kafle
-# STATS (cykl, cykle w tym życiu, ostatni łup), szanse (Próba `p_survive`, Słój `40 / 45 / 15`, Trofeum / Ocalenie /
+# STATS (cykl, cykle w tym życiu, ostatni łup), szanse (Próba `p_survive`, Słój `40 / 45 / 15`, Ocalenie /
 # ×2, pomocnik, tempo – F9), GNIAZDA KRYSZTAŁU (osadzony: kamień + efekt dla rodziny; pusty: `CHOOSE A CRYSTAL` –
 # kryształy z zapasu, `SET` = akcja `insert_crystal`), `DISMANTLE · +n SCRAP` (akcja `dismantle`, zablokowana →
 # `WHY_*`). Tier IV, wytrzymałość, naprawa i przenoszenie z wzorca – odrzucone (D187), nie pokazujemy.
@@ -133,7 +133,7 @@ func _tile(title: String, value: Control) -> PanelContainer:
 	return t
 
 
-## Szanse liczbami (F9): Słój / Próba, Trofeum · Ocalenie · ×2, pomocnik przy Maszynie.
+## Szanse liczbami (F9): Słój / Próba, Ocalenie · ×2, pomocnik przy Maszynie.
 func _odds_lines(m: Dictionary) -> Array[String]:
 	var out: Array[String] = []
 	if m.has("p_backfire"):
@@ -343,15 +343,12 @@ func place_near(machine_rect: Rect2, bounds: Rect2) -> void:
 	position = Vector2(roundf(x), roundf(y))
 
 
-## M10: `TROPHY 5% · ×2 3%` – `trophy_chance`, `double_chance` (0–1) ze snapshotu
-## Maszyny / preview `place_victim`; zero pomijane (np. Pokuta bez Trofeum, brak DOUBLE).
+## M10: `×2 3%` – `double_chance` (0–1) ze snapshotu Maszyny / preview `place_victim`; zero pomijane.
 static func chances_text(m: Dictionary) -> String:
-	var parts: Array[String] = []
-	for pair: Array in [["trophy_chance", "UI_CHANCE_TROPHY_FMT"], ["double_chance", "UI_CHANCE_DOUBLE_FMT"]]:
-		var v := float(m.get(pair[0], 0.0))
-		if v > 0.0:
-			parts.append(TranslationServer.translate(pair[1]).format({"p": TextFmt.fmt(v * 100.0, "num")}))
-	return " · ".join(parts)
+	var v := float(m.get("double_chance", 0.0))
+	if v <= 0.0:
+		return ""
+	return TranslationServer.translate("UI_CHANCE_DOUBLE_FMT").format({"p": TextFmt.fmt(v * 100.0, "num")})
 
 
 static func _num(s: float) -> String:

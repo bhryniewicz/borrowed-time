@@ -1,28 +1,30 @@
-# ShopItemNote – druczek opisu towaru w sklepie (autor 23.12.2026: zamiast papirusu mały dokument firmowy):
-# papier druków UNDEVIL INC. (`shop_note_wide` / `shop_note_tall`, gen: art/v3/gen_shop_note.py), na bordowym pasku
-# firma i stały numer przedmiotu (21-<miejsce towaru w data/counter_items.json>, reset sklepu 21-00), pod nim nazwa
-# (z prawej powód blokady) i opis. Bez pieczątek, pól i ceny (cena stoi na kamieniu). Pismo: DocFont.
+# ShopItemNote – druczek opisu towaru w sklepie: mały druk UNDEVIL INC. w stylu druków poziomów (22.12.2026; papier
+# `shop_note_wide` / `shop_note_tall`, gen: art/v3/gen_shop_note.py). Na bordowym pasku firma i stały numer
+# `KWIT S-<miejsce towaru w data/counter_items.json>` (reset sklepu S-00), pod nim nazwa krojem tytułu (z prawej powód
+# blokady) i opis. Bez pieczątek, pól i ceny (cena stoi na kamieniu).
 # Miejsce (`place`): `&"stone"` – szeroki druczek tuż pod najechanym kamieniem; `&"wall"` – wyższy, zawsze w tym
 # samym miejscu na ścianie z lewej. Wejście: wysuwa się skokami spod kamienia; „Ogranicz ruch” – od razu.
 class_name ShopItemNote
 extends Control
 
 const SHEETS := {&"stone": &"shop_note_wide", &"wall": &"shop_note_tall"}
-const SIZES := {&"stone": Vector2(620, 198), &"wall": Vector2(430, 254)}
+const SIZES := {&"stone": Vector2(620, 204), &"wall": Vector2(430, 256)}
 const WALL_AT := Vector2(40, 150)
 ## geometria pliku (gen_shop_note.py)
-const ROW := 28.0
-const HEAD := 92.0
-const FOOT := 22.0
-const PAD := Vector2(34, 30)  # tekst od lewej / prawej krawędzi pliku
-const BAR := Vector2(23, 28)  # y (krój siedzi wysoko – 3 px niżej niż pasek), wysokość
-const NAME := Vector2(54, 32)  # y, wysokość wiersza nazwy
-const HEAD_PX := 18
-const NAME_PX := 24
-const BODY_PX := 20
+const ROW := 26.0
+const HEAD := 98.0
+const FOOT := 26.0
+const PAD := Vector2(36, 30)  # tekst od lewej / prawej krawędzi pliku
+const BAR := Vector2(23, 24)  # y, wysokość napisów na pasku
+const NAME := Vector2(48, 60)  # y, wysokość wiersza nazwy (zapas nad literami – kreski Ś, Ń nie są ucinane)
+const BAR_PX := 16
+const NAME_PX := 36
+const NAME_MIN_PX := 26
+const WHY_PX := 22
+const BODY_PX := 23
 const WHY_GAP := 16.0
-const SHADOW := Vector2(6, 8)
-const SHADOW_A := 0.55
+const SHADOW := Vector2(8, 10)
+const SHADOW_A := 0.6
 const OPEN_S := 0.12
 const STEP_PX := 6.0
 const RESET_NO := 0
@@ -51,21 +53,28 @@ func _init(where := &"stone") -> void:
 	add_child(_sheet)
 	var w := _sheet.size.x - PAD.x - PAD.y
 	var bar := Rect2(PAD.x, BAR.x, w, BAR.y)
-	_firm = _label(HEAD_PX, Pal.BONE, bar, true)
-	_no = _label(HEAD_PX, Pal.BONE, bar)
-	_no.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_name = _label(NAME_PX, Pal.VOID, Rect2(PAD.x, NAME.x, w, NAME.y), true)
+	_firm = _bar_label(bar, HORIZONTAL_ALIGNMENT_LEFT)
+	_no = _bar_label(bar, HORIZONTAL_ALIGNMENT_RIGHT)
+	_name = _label(NAME_PX, Pal.INK, Rect2(PAD.x, NAME.x, w, NAME.y))
 	_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_name.clip_text = true
-	_why = _label(HEAD_PX, Pal.BLOOD, Rect2(PAD.x, NAME.x, w, NAME.y), true)
+	_why = _label(WHY_PX, Pal.BLOOD, Rect2(PAD.x, NAME.x, w, NAME.y), true)
 	_why.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_desc = _label(BODY_PX, Pal.VOID, Rect2(PAD.x, HEAD, w, _sheet.size.y - HEAD - FOOT))
+	_desc = _label(BODY_PX, Pal.SCAB_DEEP, Rect2(PAD.x, HEAD, w, _sheet.size.y - HEAD - FOOT))
 	_desc.name = "Desc"
 	_desc.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var f := _desc.get_theme_font(&"font")
 	_desc.add_theme_constant_override(&"line_spacing", int(ROW - f.get_height(BODY_PX)))
 	visible = false
+
+
+## Napis na bordowym pasku – jak na druku poziomu.
+func _bar_label(r: Rect2, align: HorizontalAlignment) -> Label:
+	var l := LevelPaper.ink("", BAR_PX, Pal.BONE, r, align)
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_sheet.add_child(l)
+	return l
 
 
 func _label(px: int, col: Color, r: Rect2, bold := false) -> Label:
@@ -93,9 +102,19 @@ func fill(no: int, title: String, desc: String, why: String) -> void:
 	_no.text = tr("UI_SHOP_ITEM_NO_FMT").format({"n": "%02d" % no})
 	_name.text = title.to_upper()
 	_why.text = why.to_upper()
-	var ww := _why.get_theme_font(&"font").get_string_size(_why.text, HORIZONTAL_ALIGNMENT_LEFT, -1, HEAD_PX).x
+	var ww := _why.get_theme_font(&"font").get_string_size(_why.text, HORIZONTAL_ALIGNMENT_LEFT, -1, WHY_PX).x
 	_name.size.x = _why.size.x - (ww + WHY_GAP if why != "" else 0.0)
+	_fit_name()
 	_desc.text = desc
+
+
+## Długa nazwa (albo obok powodu blokady) – mniejszym stopniem.
+func _fit_name() -> void:
+	var f := _name.get_theme_font(&"font")
+	var px := NAME_PX
+	while px > NAME_MIN_PX and f.get_string_size(_name.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > _name.size.x:
+		px -= 1
+	_name.add_theme_font_size_override(&"font_size", px)
 
 
 ## Linijki opisu mieszczące się na druczku / zajęte (testy).
@@ -149,5 +168,5 @@ func _slide(k: float) -> void:
 
 func _draw_sheet() -> void:
 	var tex := UiAssets.texture(SHEETS[place], Vector2i(_sheet.size))
-	_sheet.draw_texture_rect(tex, Rect2(SHADOW, _sheet.size), false, Color(Pal.INK, SHADOW_A))
+	_sheet.draw_texture_rect(tex, Rect2(SHADOW, _sheet.size), false, Color(Pal.VOID, SHADOW_A))
 	_sheet.draw_texture_rect(tex, Rect2(Vector2.ZERO, _sheet.size), false)

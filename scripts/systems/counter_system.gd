@@ -30,7 +30,7 @@ const WHY_NO_TARGET: StringName = &"no_target"
 const WHY_NO_CURRENCY: StringName = &"no_currency"
 ## Reset sklepu: krysztaly pelne i w puli nie ma nic spoza polki.
 const WHY_NOTHING_TO_RESET: StringName = &"nothing_to_reset"
-## Feedback 14.11.2026 (C): +1 SLOT przy pelnej posadzce (limit backroom.key_slot_max_spots wspolny z Kluczem).
+## Feedback 14.11.2026 (C): +1 SLOT przy pelnej posadzce (limit floor.max_slots).
 const WHY_FLOOR_FULL: StringName = &"floor_full"
 ## Pola efektu z liczbami (moga byc sciezkami balance.json).
 const NUMERIC_FIELDS: Array[String] = ["value", "duration_s", "count"]
@@ -183,7 +183,7 @@ func _item_block(id: StringName) -> StringName:
 	var lim := limit_of(id)
 	if (lim > 0 and int(uses.get(id, 0)) >= lim) or price(id) < 0:
 		return WHY_LIMIT
-	if type == &"add_floor_slot" and (Run.backroom == null or Run.slots_total >= Run.backroom.max_spots()):
+	if type == &"add_floor_slot" and (Run.floor_sys == null or Run.slots_total >= Run.floor_sys.max_slots()):
 		return WHY_FLOOR_FULL
 	return &""
 

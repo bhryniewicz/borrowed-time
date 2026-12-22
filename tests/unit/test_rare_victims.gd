@@ -17,7 +17,7 @@ func before_each() -> void:
 	GameAPI.sim_mode = true
 	Meta.reset()
 	GameAPI.start_life({"seed": 74})
-	rec = Recorder.new(["victim_died", "trophy_added", "trophy_dropped"])
+	rec = Recorder.new(["victim_died"])
 
 
 func after_each() -> void:
@@ -62,29 +62,6 @@ func test_innocent_x1_5() -> void:
 	var v := _v(&"innocent")
 	assert_almost_eq(v.work_time_mult, 1.5, 0.0001)
 	assert_eq(v.rare_kind(), &"innocent")
-
-
-func test_special_always_special_trophy() -> void:
-	var m := Run.machines.build(&"sand_cage", true)
-	for id: StringName in SPECIALS:
-		m.victims.append(_v(id))
-		Run.resolve.resolve(m)
-		m.victims.clear()
-	var kinds: Array = rec.call(&"of", "trophy_added").map(func(p: Dictionary) -> String: return str(p["kind"]))
-	assert_eq(kinds, SPECIALS.values().map(func(k: StringName) -> String: return String(k)))
-	for p: Dictionary in rec.call(&"of", "trophy_added"):
-		assert_true(bool(p["special"]))
-	assert_eq(Run.trophies_pending, SPECIALS.size())
-
-
-func test_special_trial_death_special_trophy() -> void:
-	DB.override_def("machines/key_chest", "trial_base_survive", 0)
-	DB.balance.override("resolve.trial_survive_min", 0.0)
-	var m := Run.machines.build(&"key_chest", true)
-	m.victims.append(_v(&"special_usurer"))
-	var o: Dictionary = Run.resolve.resolve(m)[0]
-	assert_eq(o["outcome"], "died")
-	assert_eq(o["trophy_kind"], "purse")
 
 
 func test_helpers_skip_rare() -> void:

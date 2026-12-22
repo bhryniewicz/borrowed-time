@@ -28,6 +28,7 @@ const RULES: Array[StringName] = [&"wheel_streak", &"cage_slow", &"coil_fixed", 
 @export var cost_sand_s: float = 0.0
 @export var cost_blood: int = 0
 @export var cost_souls: int = 0
+## 22.12.2026: tymczasowo 0 wszedzie – Zlomowisko usuniete, zdobywanie Zlomu na Maszynie dojdzie pozniej.
 @export var cost_scrap: int = 0
 @export var cost_crystal_any: int = 0
 ## Czas pracy od wejscia ofiary do wyniku (M11). ROBOCZE.
@@ -42,8 +43,6 @@ const RULES: Array[StringName] = [&"wheel_streak", &"cage_slow", &"coil_fixed", 
 @export_range(0.0, 1.0) var loot_bonus_pct: float = 0.0
 ## Proba: bazowa szansa przezycia w punktach procentowych (0–100). ROBOCZE: tier I 50 (balans.md §7).
 @export_range(0, 100) var trial_base_survive: int = 0
-## Szansa na Trofeum przy smierci (pkt). K1: Proba tier I 30; Wyrok tier I 0.
-@export_range(0, 100) var trophy_chance: int = 0
 ## Mnoznik lupu Maszyny (Zelazna Panna 1.6 – M5). Tier I: 1.0.
 @export var loot_mult: float = 1.0
 ## Regula szczegolna (M5: wheel_streak, cage_slow, coil_fixed, jar_backfire). Tier I: pusta.
@@ -86,8 +85,8 @@ func _validate() -> PackedStringArray:
 		out.append("UWAGA: regula bez rule_key")
 	if tier >= 2 and crystal_slots == 0:
 		out.append("UWAGA: tier II+ bez slotu krysztalu (mechaniki/04 §2.4)")
-	if tier >= 2 and (cost_blood + cost_souls <= 0 or cost_scrap <= 0):
-		out.append("tier II+ kosztuje walute i Zlom (D14, M5 §6)")
+	if tier >= 2 and cost_blood + cost_souls <= 0:
+		out.append("tier II+ kosztuje walute (M5 §6)")
 	if family == &"trial" and trial_base_survive <= 0:
 		out.append("Proba bez trial_base_survive")
 	if work_time_s <= 0.0:

@@ -1,12 +1,11 @@
 # Stan biezacego zycia + instancje systemow (RefCounted) wolane w stalej kolejnosci z tick().
 # Czas tylko w tickach (TICK = DB.balance.tick_seconds). Zadnych wezlow, _process, Timer, Time (wym. 1, 2).
-# Kolejnosc ticku: Hourglass -> Years -> Chute -> Machine -> Resolve -> Survivor -> Helper -> Backroom
+# Kolejnosc ticku: Hourglass -> Years -> Chute -> Machine -> Resolve -> Survivor -> Helper
 #   -> Counter -> Envelope -> Schematic -> Demon -> Tutorial -> Life (docs/mechaniki/ARCHITEKTURA.md §Tick).
 #   M2: Hourglass (osobno, pierwszy) -> effects -> chute -> machines (-> resolve) -> survivors -> streak
 #   M6: survivors (Alembik) -> helpers (pomocnicy) przed streak.
-#   M7: years_sys (Kajdany) zaraz po effects; trophies (bez timerow) po helpers.
-#   -> trough (P-100 A: Koryto, wylaczone domyslnie) -> backroom (M4: produkcja Zlomowiska)
-#   -> counter (M4: odnowienie oferty) -> envelopes (M8: Drobny Druk)
+#   M7: years_sys (Kajdany) zaraz po effects.
+#   -> trough (P-100 A: Koryto, wylaczone domyslnie) -> counter (M4: odnowienie oferty) -> envelopes (M8: Drobny Druk)
 #   -> credit (22.12.2026: oferta pozyczki) -> schematics -> demon -> tutorial -> life. HandSystem (M8)
 #   nie tickuje (Run.hand).
 #   victims/floor/resolve/profile nie tickuja (wolane przez chute/machines).
@@ -45,7 +44,6 @@ var slots_used: int = 0
 ## Zapas krysztalow: id -> liczba (M4). crystals_machines_only – osobny zapas tylko do Maszyn (Quartz Seed, S4).
 var crystals: Dictionary = {}
 var crystals_machines_only: Dictionary = {}
-var keys: int = 0
 var kills: int = 0
 var spared: int = 0
 ## Lup zarobiony w zyciu (Waga, metryki) – tylko przychody, bez wydatkow.
@@ -53,8 +51,6 @@ var blood_total_earned: int = 0
 var souls_total_earned: int = 0
 ## Z10 (feedback 14.11.2026): Krew zebrana od ostatniej zamiany na piasek (stat blood_to_sand_s).
 var blood_sand_acc: int = 0
-## Trofea z zabojstw w tym zyciu (M2 licznik; M7: taca i Haki – Run.trophies).
-var trophies_pending: int = 0
 var free_envelopes: int = 0
 ## Otwarte ekrany decyzji (stos id, np. [&"build"]) – akcje open_build / close_screen. Pauza: Hourglass.
 var screens: Array[StringName] = []
@@ -74,16 +70,14 @@ var survivors: SurvivorSystem = null
 var helpers: HelperSystem = null
 var resolve: ResolveSystem = null
 var machines: MachineSystem = null
-## M4: Zaplecze (pomieszczenia, klucze, Kaplica) i Lada Demona.
-var backroom: BackroomSystem = null
+## M4: Sklep.
 var counter: CounterSystem = null
 ## 22.12.2026: Godzina na kredyt (jedna oferta na zycie).
 var credit: CreditSystem = null
 ## M5: Stol kreslarski (schematy, cele, oferta demona).
 var schematics: SchematicSystem = null
-## M7: Trofea (taca, Haki, Piec).
+## M9: Kajdany.
 var years_sys: YearsSystem = null
-var trophies: TrophySystem = null
 ## M8: Koperty i Karty Losu, Reka.
 var envelopes: EnvelopeSystem = null
 var hand: HandSystem = null
@@ -107,13 +101,11 @@ func start(opts: Dictionary = {}) -> void:
 	slots_used = 0
 	crystals = {}
 	crystals_machines_only = {}
-	keys = 0
 	kills = 0
 	spared = 0
 	blood_total_earned = 0
 	blood_sand_acc = 0
 	souls_total_earned = 0
-	trophies_pending = 0
 	free_envelopes = 0
 	screens = []
 	run_seed = int(opts.get("seed", 0))
@@ -138,19 +130,16 @@ func start(opts: Dictionary = {}) -> void:
 	survivors = SurvivorSystem.new(effects)
 	helpers = HelperSystem.new(effects)
 	years_sys = YearsSystem.new()
-	trophies = TrophySystem.new(effects)
 	resolve = ResolveSystem.new(effects, streak, profile)
 	resolve.helpers = helpers
-	resolve.trophies = trophies
 	resolve.trough = trough
 	machines = MachineSystem.new(floor_sys, effects, resolve)
-	backroom = BackroomSystem.new(effects, floor_sys)
 	counter = CounterSystem.new(effects)
 	credit = CreditSystem.new()
 	schematics = SchematicSystem.new()
 	envelopes = EnvelopeSystem.new(effects, demon)
 	hand = HandSystem.new(effects)
-	systems = [effects, years_sys, chute, machines, survivors, helpers, trophies, streak, trough, backroom, counter,
+	systems = [effects, years_sys, chute, machines, survivors, helpers, streak, trough, counter,
 		envelopes, credit, schematics, demon, tutorial, life]
 	is_alive = true
 
@@ -168,7 +157,6 @@ func start_floor() -> void:
 		machines.build(start_id, true)
 	survivors.start_life()
 	helpers.start_life()
-	backroom.start_life()
 	counter.start_life()
 	envelopes.start_life()
 	chute.start_life()
@@ -269,14 +257,6 @@ func take_crystal_general(id: StringName, target: StringName = &"schematic") -> 
 	return true
 
 
-## M4: +n kluczy (debug F8; karta KEY – M8) -> key_gained.
-func add_keys(n: int, source: StringName) -> void:
-	if n <= 0:
-		return
-	keys += n
-	EventBus.emit(&"key_gained", {"count": n, "keys": keys, "source": String(source)})
-
-
 func currency_value(currency: StringName) -> int:
 	match currency:
 		&"blood":
@@ -363,12 +343,10 @@ func snapshot() -> Dictionary:
 		"slots_used": slots_used,
 		"crystals": crystals.duplicate(true),
 		"crystals_machines_only": crystals_machines_only.duplicate(true),
-		"keys": keys,
 		"kills": kills,
 		"spared": spared,
 		"blood_total": blood_total_earned,
 		"souls_total": souls_total_earned,
-		"trophies_pending": trophies_pending,
 		"screen": String(screen()),
 		"floor": floor_sys.to_json() if floor_sys != null else {},
 		"machines": machines.to_json() if machines != null else [],
@@ -385,13 +363,11 @@ func snapshot() -> Dictionary:
 		"scars_found": life.scars_found if life != null else 0,
 		"rescues_left": effects.rescues_left() if effects != null else 0,
 		"chips": effects.active_chips() if effects != null else [],
-		"backroom": backroom.to_json() if backroom != null else {},
 		"counter": counter.to_json() if counter != null else {},
 		"credit": credit.to_json() if credit != null else {},
 		"schematics": schematics.to_json() if schematics != null else {},
 		"years_state": years_sys.to_json() if years_sys != null else {},
 		"free_envelopes": free_envelopes,
-		"trophies": trophies.to_json() if trophies != null else {},
 		"envelopes": envelopes.to_json() if envelopes != null else {},
 		"hand": hand.to_json() if hand != null else {},
 		"demon": demon.state_json() if demon != null else {},

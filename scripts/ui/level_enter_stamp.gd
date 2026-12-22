@@ -46,6 +46,7 @@ const FALL_DY := 620.0
 const SHAKE: Array[Vector2] = [Vector2(0, 12), Vector2(-8, -7), Vector2(6, 5), Vector2(-4, 3), Vector2(2, -2),
 	Vector2(-1, 1)]
 const SHAKE_STEP := 0.028
+const SHADE_RINGS := 7
 const DROPS := 26
 const DROP_LIFE := 0.42
 const DROP_GRAV := 2600.0
@@ -218,7 +219,7 @@ func _apply_play() -> void:
 	var calm := Settings.reduce_motion
 	_dim.color.a = DIM_A * clampf(_age / DIM_S, 0.0, 1.0)
 	if _old != null:
-		_old.modulate.a = lerpf(1.0, OLD_INK, clampf(_age / DIM_S, 0.0, 1.0))
+		_old.modulate.a = OLD_INK if calm else lerpf(1.0, OLD_INK, clampf(_t / DIM_S, 0.0, 1.0))
 	if calm:
 		_form.position = _from
 		_form.scale = _from_s
@@ -283,10 +284,13 @@ func _shake() -> Vector2:
 
 ## Cień stempla na druku przed uderzeniem i lecące krople tuszu po nim.
 func _draw_fx() -> void:
+	if Settings.reduce_motion:
+		return
 	if _t >= FALL_AT and _t < HIT_AT:
 		var f := pow((_t - FALL_AT) / (HIT_AT - FALL_AT), 2.4)
 		_fx.draw_set_transform(_mark() + Vector2(0, 22), 0.0, Vector2(1.0, 0.5))
-		_fx.draw_circle(Vector2.ZERO, lerpf(200.0, 125.0, f), Color(Pal.INK, 0.45 * f))
+		for i in SHADE_RINGS:  # miękki brzeg z kilku warstw
+			_fx.draw_circle(Vector2.ZERO, lerpf(210.0, 125.0, f) * (1.0 - i * 0.07), Color(Pal.INK, 0.11 * f))
 		_fx.draw_set_transform(Vector2.ZERO)
 	var d := _t - UP_AT
 	if d < 0.0 or d > DROP_LIFE:

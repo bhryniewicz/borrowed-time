@@ -2,14 +2,13 @@
 # Napelnienie: zabojstwo z Krwia (ResolveSystem._kill -> on_kill);
 # drenaz: kazde ocalenie (ResolveSystem._spare -> on_spare) × spare_drain. Pelne -> oferta 1 z 3 (akcja trough_pick)
 # na offer_s czasu zycia, potem auto auto_option. Poziomy: akcja trough_deepen (Krew, deepen_prices).
-# Gra nie stoi (D237): oferta nie pauzuje. Kolejnosc ticku: po streak, przed backroom (Run.systems).
+# Gra nie stoi (D237): oferta nie pauzuje. Kolejnosc ticku: po streak (Run.systems).
 # Wszystkie liczby: DB.balance trough.* (ROBOCZE). Specyfikacja: docs/mechaniki/02_krew_i_dusze.md §Koryto, API.md.
 class_name TroughSystem
 extends RefCounted
 
 const OPT_TIME: StringName = &"time"
 const OPT_FRENZY: StringName = &"frenzy"
-const OPT_TROPHY: StringName = &"trophy"
 const SOURCE: StringName = &"trough"
 const WHY_DISABLED: StringName = &"trough_disabled"
 const WHY_OFFER_OPEN: StringName = &"offer_open"
@@ -126,7 +125,7 @@ func actions() -> Array[Dictionary]:
 		var preview := {
 			"time_stop_s": time_stop_s(), "frenzy_s": float(DB.balance.get_value("trough.frenzy_s", 0.0)),
 			"frenzy_speed": float(DB.balance.get_value("trough.frenzy_speed", 1.0)),
-			"trophies": int(DB.balance.get_value("trough.trophy_count", 0)), "offer_left_s": offer_left_s(),
+			"offer_left_s": offer_left_s(),
 			"level": level,
 		}
 		for o in options():
@@ -199,13 +198,6 @@ func pick(option: StringName, auto: bool = false) -> Dictionary:
 			frenzy_until_tick = Run.life_time_ticks + DB.balance.s_to_ticks(fs)
 			res["frenzy_s"] = fs
 			res["frenzy_speed"] = float(DB.balance.get_value("trough.frenzy_speed", 1.0))
-		OPT_TROPHY:
-			var kind := StringName(str(DB.balance.get_value("trough.trophy_kind", TrophySystem.KIND_COMMON)))
-			var n := int(DB.balance.get_value("trough.trophy_count", 0))
-			for i in n:
-				if Run.trophies != null:
-					Run.trophies.add(kind)
-			res["trophies"] = n
 	offered = false
 	offer_left_ticks = 0
 	picks[String(option)] = int(picks.get(String(option), 0)) + 1

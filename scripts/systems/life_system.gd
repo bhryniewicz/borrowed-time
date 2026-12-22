@@ -109,7 +109,7 @@ func before_death() -> bool:
 	return true
 
 
-## Blizna znaleziona w zyciu (zrodla z balance.json → life.scar_sources; docelowo Trofeum M7, Alembik M6 – D6).
+## Blizna znaleziona w zyciu (zrodla z balance.json → life.scar_sources; Alembik – D6).
 func add_found(amount: int, source: StringName, machine: int = -1) -> void:
 	if amount <= 0 or not Run.is_alive:
 		return

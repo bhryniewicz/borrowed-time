@@ -1,19 +1,20 @@
-# StaffFileAccount – świadectwo Udziałów pod zdjęciem w AKTACH PRACOWNIKA, na całą szerokość kolumny: podpis, ikona
-# i tuż przy niej duża liczba (DocFont), a na prawym końcu papieru leży kamień resetu (StaffFileStone; opis w dymku
-# ekranu). Liczba przelicza się po zmianie, przy braku środków mignie `alarm`.
+# StaffFileAccount – kwit Udziałów pod zdjęciem w AKTACH PRACOWNIKA, na całą szerokość kolumny, w stylu druków
+# poziomów: wyrwana góra i dół, bordowy pasek `UDZIAŁY 6-U`, ikona i tuż przy niej duża liczba (DocFont), a po
+# prawej papierowe pole RESET (StaffFileButton; opis w dymku ekranu). Liczba przelicza się po zmianie, przy braku
+# środków mignie `alarm`.
 class_name StaffFileAccount
 extends Control
 
-const SIZE := Vector2(406, 152)  # widoczny papier: x 3…403, y 3…143 (gen_staff_file.py: ACCOUNT)
+const SIZE := Vector2(406, 210)  # widoczny papier: x 3…403 (gen_staff_file.py: ACCOUNT)
 const TEXT_X := 30.0
 const ICON := 66.0
-const LINE_Y := 94.0  # środek ikony i liczby
+const LINE_Y := 118.0  # środek ikony i liczby
 const NUM_GAP := 10.0
-const STONE_AT := Vector2(263, 24)
+const RESET := Rect2(256, 66, 120, 106)
 const BLINK_STEP := 0.12
 const COUNT_S := 0.35  # ROBOCZE
 
-var reset: StaffFileStone
+var reset: StaffFileButton
 var _num: Label
 var _value := -1
 var _tw: Tween
@@ -25,17 +26,17 @@ func _init() -> void:
 	size = SIZE
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(StaffFileBits.paper(&"staff_file_account", SIZE))
-	StaffFileBits.put(self, StaffFileBits.typed(tr("HUD_SCARS").to_upper(), 24, Pal.SCAB, true),
-		Rect2(TEXT_X + 2.0, 27, 220, 28))
+	StaffFileBits.band(self, SIZE.x, tr("UI_FILE_NO_SHARES"), TEXT_X)
 	var ic := UiAssets.boxed(&"icon_shares", Vector2(ICON, ICON))
 	ic.position = Vector2(TEXT_X, LINE_Y - ICON * 0.5)
 	add_child(ic)
 	var x := TEXT_X + ICON + NUM_GAP
-	_num = StaffFileBits.put(self, StaffFileBits.number(Pal.VOID), Rect2(x, LINE_Y - 33.0, STONE_AT.x - x, 76))
+	_num = StaffFileBits.put(self, StaffFileBits.number(Pal.VOID), Rect2(x, LINE_Y - 33.0, RESET.position.x - x, 76))
 	_num.name = "Number"
-	reset = StaffFileStone.new()
+	reset = StaffFileButton.create(tr("UI_FILE_RESET"), RESET.size, &"staff_reset_icon")
+	reset.name = "Reset"
 	reset.focus_mode = Control.FOCUS_NONE
-	reset.position = STONE_AT
+	reset.position = RESET.position
 	add_child(reset)
 
 

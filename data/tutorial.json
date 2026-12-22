@@ -81,10 +81,6 @@
           "hint_target": "side_panel"
         },
         {
-          "key": "TUT_INTRO_12",
-          "hint_target": "backroom_button"
-        },
-        {
           "key": "TUT_INTRO_13",
           "hint_target": "hand_button"
         },
@@ -426,44 +422,6 @@
       ]
     },
     {
-      "flag": "FIRST_BACKROOM",
-      "key": "TUT_FIRST_BACKROOM",
-      "event": "screen_opened",
-      "delay_s": 0,
-      "milestone": "M4",
-      "match": {
-        "id": "backroom"
-      },
-      "priority": 15,
-      "screen": "backroom",
-      "hint_target": "room_map",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "steps": [
-        {
-          "key": "TUT_FIRST_BACKROOM",
-          "hint_target": "room_map"
-        },
-        {
-          "key": "TUT_FIRST_BACKROOM_2",
-          "hint_target": "room_map"
-        },
-        {
-          "key": "TUT_FIRST_BACKROOM_3",
-          "hint_target": "keys"
-        },
-        {
-          "key": "TUT_FIRST_BACKROOM_4",
-          "hint_target": "room_scrapyard"
-        },
-        {
-          "key": "TUT_FIRST_BACKROOM_5",
-          "hint_target": "room_back"
-        }
-      ]
-    },
-    {
       "flag": "FIRST_CRYSTAL",
       "key": "TUT_FIRST_CRYSTAL",
       "event": "crystal_gained",
@@ -485,96 +443,6 @@
           "hint_target": "tab_crystals"
         }
       ]
-    },
-    {
-      "flag": "FIRST_KEY",
-      "key": "TUT_FIRST_KEY",
-      "event": "key_gained",
-      "delay_s": 0,
-      "milestone": "M4",
-      "priority": 10,
-      "screen": "any",
-      "hint_target": "keys",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "steps": [
-        {
-          "key": "TUT_FIRST_KEY",
-          "hint_target": "keys"
-        },
-        {
-          "key": "TUT_FIRST_KEY_2",
-          "hint_target": "keys"
-        }
-      ]
-    },
-    {
-      "flag": "FIRST_WORKSHOP",
-      "key": "TUT_FIRST_WORKSHOP",
-      "event": "room_opened",
-      "delay_s": 0,
-      "milestone": "M4",
-      "match": {
-        "room": "workshop"
-      },
-      "priority": 10,
-      "screen": "any",
-      "hint_target": "room_workshop",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "args": {
-        "pct": [
-          "backroom.workshop_build_sand_mult",
-          "inv_pct"
-        ]
-      },
-      "steps": [
-        {
-          "key": "TUT_FIRST_WORKSHOP",
-          "hint_target": "room_workshop"
-        }
-      ]
-    },
-    {
-      "flag": "FIRST_PAWNSHOP",
-      "key": "TUT_FIRST_PAWNSHOP",
-      "event": "screen_opened",
-      "delay_s": 0,
-      "milestone": "M4",
-      "match": {
-        "id": "pawnshop"
-      },
-      "priority": 15,
-      "screen": "pawnshop",
-      "hint_target": "pawnshop_block",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "steps": [
-        {
-          "key": "TUT_FIRST_PAWNSHOP",
-          "hint_target": "pawnshop_block"
-        },
-        {
-          "key": "TUT_FIRST_PAWNSHOP_2",
-          "hint_target": "pawnshop_head"
-        }
-      ]
-    },
-    {
-      "flag": "FIRST_SACRIFICE",
-      "key": "TUT_FIRST_SACRIFICE",
-      "event": "body_part_sacrificed",
-      "delay_s": 0,
-      "milestone": "M4",
-      "priority": 10,
-      "screen": "any",
-      "hint_target": "",
-      "skippable": true,
-      "once_per": "game",
-      "modal": false
     },
     {
       "flag": "FIRST_RESTOCK",
@@ -697,14 +565,14 @@
       "milestone": "M6",
       "priority": 10,
       "screen": "any",
-      "hint_target": "tab_rooms",
+      "hint_target": "",
       "skippable": true,
       "once_per": "game",
       "modal": true,
       "steps": [
         {
           "key": "TUT_FIRST_ALEMBIC_READY",
-          "hint_target": "tab_rooms"
+          "hint_target": ""
         }
       ]
     },
@@ -752,56 +620,6 @@
           "hint_target": "helper_card"
         }
       ]
-    },
-    {
-      "flag": "FIRST_TROPHY",
-      "key": "TUT_FIRST_TROPHY",
-      "event": "trophy_added",
-      "delay_s": 1,
-      "milestone": "M7",
-      "priority": 10,
-      "screen": "any",
-      "hint_target": "trophy_tray",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "args": {
-        "pct": [
-          "stat:hook_bonus_each",
-          "pct"
-        ],
-        "s": [
-          "trophies.burn_sand_s",
-          "mmss"
-        ],
-        "tray": [
-          "stat:tray_max",
-          "int"
-        ]
-      },
-      "steps": [
-        {
-          "key": "TUT_FIRST_TROPHY",
-          "hint_target": "trophy_tray"
-        },
-        {
-          "key": "TUT_FIRST_TROPHY_2",
-          "hint_target": "backroom_button"
-        }
-      ]
-    },
-    {
-      "flag": "FIRST_TRAY_FULL",
-      "key": "TUT_FIRST_TRAY_FULL",
-      "event": "trophy_auto_burnt",
-      "delay_s": 0,
-      "milestone": "M7",
-      "priority": 10,
-      "screen": "any",
-      "hint_target": "trophy_tray",
-      "skippable": true,
-      "once_per": "game",
-      "modal": false
     },
     {
       "flag": "FIRST_SPECIAL_VICTIM",
@@ -866,47 +684,6 @@
         {
           "key": "TUT_FIRST_MARKED",
           "hint_target": "victim"
-        }
-      ]
-    },
-    {
-      "flag": "FIRST_SPECIAL_TROPHY",
-      "key": "TUT_FIRST_SPECIAL_TROPHY",
-      "event": "trophy_added",
-      "delay_s": 1,
-      "milestone": "M7",
-      "match": {
-        "special": true
-      },
-      "priority": 10,
-      "screen": "any",
-      "hint_target": "trophy_tray",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "steps": [
-        {
-          "key": "TUT_FIRST_SPECIAL_TROPHY",
-          "hint_target": "trophy_tray"
-        }
-      ]
-    },
-    {
-      "flag": "FIRST_HOOK",
-      "key": "TUT_FIRST_HOOK",
-      "event": "trophy_hung",
-      "delay_s": 0,
-      "milestone": "M7",
-      "priority": 10,
-      "screen": "any",
-      "hint_target": "hooks",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "steps": [
-        {
-          "key": "TUT_FIRST_HOOK",
-          "hint_target": "hooks"
         }
       ]
     },
@@ -1283,126 +1060,6 @@
           "hint_target": "build_confirm"
         }
       ]
-    },
-    {
-      "flag": "FIRST_ROOM_ALEMBIC",
-      "key": "TUT_FIRST_ROOM_ALEMBIC_1",
-      "event": "screen_opened",
-      "delay_s": 0,
-      "milestone": "D250",
-      "match": {
-        "id": "alembic"
-      },
-      "priority": 15,
-      "screen": "alembic",
-      "hint_target": "alembic_kettle",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "steps": [
-        {
-          "key": "TUT_FIRST_ROOM_ALEMBIC_1",
-          "hint_target": "alembic_kettle"
-        },
-        {
-          "key": "TUT_FIRST_ROOM_ALEMBIC_2",
-          "hint_target": "alembic_table"
-        },
-        {
-          "key": "TUT_FIRST_ROOM_ALEMBIC_3",
-          "hint_target": "alembic_stock"
-        }
-      ],
-      "args": {
-        "t": [
-          "survivors.alembic_time_s",
-          "mmss"
-        ]
-      }
-    },
-    {
-      "flag": "FIRST_ROOM_HOOKS",
-      "key": "TUT_FIRST_ROOM_HOOKS_1",
-      "event": "screen_opened",
-      "delay_s": 0,
-      "milestone": "D250",
-      "match": {
-        "id": "hooks"
-      },
-      "priority": 15,
-      "screen": "hooks",
-      "hint_target": "trophy_tray",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "steps": [
-        {
-          "key": "TUT_FIRST_ROOM_HOOKS_1",
-          "hint_target": "trophy_tray"
-        },
-        {
-          "key": "TUT_FIRST_ROOM_HOOKS_2",
-          "hint_target": "hooks_rack"
-        },
-        {
-          "key": "TUT_FIRST_ROOM_HOOKS_3",
-          "hint_target": "furnace"
-        },
-        {
-          "key": "TUT_FIRST_ROOM_HOOKS_4",
-          "hint_target": "hooks_summary"
-        }
-      ],
-      "args": {
-        "tray": [
-          "stat:tray_max",
-          "int"
-        ],
-        "pct": [
-          "stat:hook_bonus_each",
-          "pct"
-        ],
-        "s": [
-          "trophies.burn_sand_s",
-          "mmss"
-        ]
-      }
-    },
-    {
-      "flag": "FIRST_ROOM_SCRAPYARD",
-      "key": "TUT_FIRST_ROOM_SCRAPYARD_1",
-      "event": "screen_opened",
-      "delay_s": 0,
-      "milestone": "D250",
-      "match": {
-        "id": "scrapyard"
-      },
-      "priority": 15,
-      "screen": "scrapyard",
-      "hint_target": "scrap",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "steps": [
-        {
-          "key": "TUT_FIRST_ROOM_SCRAPYARD_1",
-          "hint_target": "scrap"
-        },
-        {
-          "key": "TUT_FIRST_ROOM_SCRAPYARD_2",
-          "hint_target": "room_back"
-        }
-      ],
-      "args": {
-        "n": [
-          "backroom.scrapyard_amount",
-          "int"
-        ],
-        "every": [
-          "backroom.scrapyard_every_s",
-          "mmss"
-        ]
-      }
     },
     {
       "flag": "FIRST_ROOM_ENVELOPE",

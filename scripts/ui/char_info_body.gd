@@ -1,5 +1,6 @@
-# CharInfoBody – karta pracownika na wyborze postaci: druk UNDEVIL INC. (papier i bordowy pasek jak raport i druki
-# Ocalonego), numer `002-<kolejność postaci>`. Treść: moc klasy z liczbą ładunków, zalety i wady liczbami, notka.
+# CharInfoBody – karta pracownika na wyborze postaci w stylu druku poziomu (LevelOrderForm): oderwana góra i dół,
+# bordowy pasek z oznaczeniem `AKTA OSOBOWE P-0<kolejność postaci>`, pismo maszynowe (DocFont) w stopniach druku
+# poziomu. Treść: moc klasy z liczbą ładunków, zalety i wady liczbami, notka.
 # Układ rubryk (`layout`, warianty do wyboru autora 22.12.2026; papier `form_worker_<n>`, art/v3/gen_char_forms.py):
 #   1 – MOC KLASY i ŁADUNKI w jednej linii, nazwa i opis mocy, dwie kolumny zalety | wady, notka;
 #   2 – karta personalna: wiersze z etykietą po lewej (stanowisko, moc, ładunki, zalety, wady, uwagi);
@@ -10,14 +11,20 @@ class_name CharInfoBody
 extends RefCounted
 
 const W := 600.0
-const HEIGHTS := {1: 582.0, 2: 692.0, 3: 574.0}  # wysokości plików papieru
+const HEIGHTS := {1: 620.0, 2: 692.0, 3: 610.0}  # wysokości plików papieru
 const PAPER_PREFIX := "form_worker_"
 const SHADOW := Vector2(8, 10)
-const SHADOW_A := 0.55
-const X := 60.0  # tekst: od – do (px druku)
+const SHADOW_A := 0.6
+const X := 36.0  # tekst: od – do (px druku)
 const X_END := 570.0
-const LINE := 28.0  # Pixelify 22 / 28
-const HEAD := Rect2(X, 22, X_END - X, 26)
+const HEAD := Rect2(X, 23, X_END - X, 24)
+# Pismo jak na druku poziomu (LevelOrderForm.TYPE): tytuł, liczba, etykieta, opis.
+const TITLE_PX := 50
+const VALUE_PX := 58
+const NOTE_PX := 26
+const TEXT_PX := 23
+const MIN_PX := 18
+const LINE := 26.0  # wiersz opisu
 
 static var layout := 1
 
@@ -36,16 +43,15 @@ static func paper() -> Control:
 	var px := paper_size()
 	var tex := UiAssets.texture(StringName(PAPER_PREFIX + str(layout)), Vector2i(px))
 	n.draw.connect(func() -> void:
-		n.draw_texture_rect(tex, Rect2(SHADOW, px), false, Color(Pal.INK, SHADOW_A))
+		n.draw_texture_rect(tex, Rect2(SHADOW, px), false, Color(Pal.VOID, SHADOW_A))
 		n.draw_texture_rect(tex, Rect2(Vector2.ZERO, px), false))
 	return n
 
 
 static func fill(body: Control, c: Dictionary) -> void:
 	var head := _row(body)
-	_ink(head, body.tr("UI_FORM_COMPANY"), 16, Pal.BONE, HEAD)
-	_ink(head, body.tr("UI_CHAR_WORKER_FMT").format({"n": int(c.get("order", 0))}), 16, Pal.BONE_SHADE, HEAD,
-		HORIZONTAL_ALIGNMENT_RIGHT)
+	_band(head, body.tr("UI_FORM_COMPANY"), HORIZONTAL_ALIGNMENT_LEFT)
+	_band(head, body.tr("UI_CHAR_WORKER_FMT").format({"n": int(c.get("order", 0))}), HORIZONTAL_ALIGNMENT_RIGHT)
 	match layout:
 		2:
 			_personal(body, c)
@@ -81,20 +87,33 @@ static func _row(body: Control) -> Control:
 	return n
 
 
-## Napis Silkscreen tuszem w polu `r` (środek w pionie); za długi – najbliższy mniejszy krok 40 / 32 / 24 / 16.
-static func _ink(n: Control, t: String, size: int, col: Color, r: Rect2, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
-	var l := silk(t, size, col)
-	var f := l.get_theme_font(&"font", &"LabelPlaque")
-	for s: int in [64, 48, 40, 32, 24, 16]:
-		if s <= size:
-			l.add_theme_font_size_override(&"font_size", s)
-			if f.get_string_size(t.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, s).x <= r.size.x:
-				break
+## Napis na bordowym pasku (Silkscreen 16, jak druk poziomu).
+static func _band(n: Control, t: String, align: HorizontalAlignment) -> void:
+	_place(n, silk(t, 16, Pal.BONE), HEAD, align, VERTICAL_ALIGNMENT_CENTER)
+
+
+## Wersaliki tuszem w polu `r` (środek w pionie); za długie – mniejszy stopień, aż się zmieszczą.
+static func _ink(n: Control, t: String, px: int, col: Color, r: Rect2, bold := false,
+		align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
+	var l := silk(t, px, col)
+	var f := DocFont.apply(l, px, bold)
+	while px > MIN_PX and f.get_string_size(t.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > r.size.x:
+		px -= 2
+	l.add_theme_font_size_override(&"font_size", px)
 	return _place(n, l, r, align, VERTICAL_ALIGNMENT_CENTER)
 
 
 static func _body_text(n: Control, t: String, col: Color, r: Rect2) -> Label:
-	return _place(n, text(t, col, r.size.x), r, HORIZONTAL_ALIGNMENT_LEFT, VERTICAL_ALIGNMENT_TOP)
+	return _place(n, _doc(t, col, r.size.x), r, HORIZONTAL_ALIGNMENT_LEFT, VERTICAL_ALIGNMENT_TOP)
+
+
+## Zdanie krojem opisu druku poziomu.
+static func _doc(t: String, col: Color, w: float) -> Label:
+	var l := text(t, col, w)
+	DocFont.apply(l, TEXT_PX)
+	l.add_theme_constant_override(&"line_spacing", LevelOrderForm.TEXT_LEAD)
+	CharBits.text_shadow(l, Color(Pal.INK, 0.0), 0)
+	return l
 
 
 static func _place(n: Control, l: Label, r: Rect2, align: HorizontalAlignment, v_align: VerticalAlignment) -> Label:
@@ -146,22 +165,18 @@ static func _mod(c: Dictionary, kind: String) -> Dictionary:
 
 
 static func _mod_color(kind: String) -> Color:
-	return Pal.VOID if kind == "boon" else Pal.SCAB
+	return Pal.INK if kind == "boon" else Pal.SCAB
 
 
-## Nazwa cechy (16, zawijana) i dopisek (22) od `at` w dół; `mid_h` > 0 – razem wyśrodkowane w tej wysokości.
+## Nazwa cechy (wersaliki, zawijana) i dopisek od `at` w dół; `mid_h` > 0 – razem wyśrodkowane w tej wysokości.
 static func _mod_text(n: Control, m: Dictionary, at: Vector2, w: float, mid_h := 0.0) -> void:
-	var col := UiBits.vbox(2)
+	var col := UiBits.vbox(0)
 	col.alignment = BoxContainer.ALIGNMENT_CENTER if mid_h > 0.0 else BoxContainer.ALIGNMENT_BEGIN
-	var lbl := silk(str(m["lbl"]), 16, Pal.VOID)
-	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	lbl.custom_minimum_size = Vector2(w, 0)
-	CharBits.text_shadow(lbl, Color(Pal.INK, 0.0), 0)
+	var lbl := _doc(str(m["lbl"]), Pal.INK, w)
+	lbl.uppercase = true
 	col.add_child(lbl)
 	if str(m["sub"]) != "":
-		var sub := text(str(m["sub"]), Pal.ASH_LIGHT, w)
-		CharBits.text_shadow(sub, Color(Pal.INK, 0.0), 0)
-		col.add_child(sub)
+		col.add_child(_doc(str(m["sub"]), Pal.SCAB_DEEP, w))
 	n.add_child(col)
 	col.position = at
 	col.size = Vector2(w, mid_h)
@@ -172,67 +187,68 @@ static func _mod_text(n: Control, m: Dictionary, at: Vector2, w: float, mid_h :=
 static func _columns(body: Control, c: Dictionary) -> void:
 	var w := X_END - X
 	var top := _row(body)
-	_ink(top, body.tr("UI_CS_CLASS_POWER"), 24, Pal.SCAB, Rect2(X, 60, 260, 36))
-	var num := _ink(top, _charges(c), 40, Pal.VOID, Rect2(X_END - 90, 58, 90, 40), HORIZONTAL_ALIGNMENT_RIGHT)
-	var num_w := num.get_theme_font(&"font").get_string_size(num.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 40).x
-	_ink(top, body.tr("UI_CS_CHARGES"), 24, Pal.SCAB, Rect2(X + 260, 60, w - 260 - num_w - 14, 36),
+	_ink(top, body.tr("UI_CS_CLASS_POWER"), NOTE_PX, Pal.VOID, Rect2(X, 64, 250, 40), true)
+	var num := _ink(top, _charges(c), VALUE_PX, Pal.INK, Rect2(X_END - 90, 62, 90, 52), true,
+		HORIZONTAL_ALIGNMENT_RIGHT)
+	var num_w := DocFont.BOLD.get_string_size(num.text, HORIZONTAL_ALIGNMENT_LEFT, -1, VALUE_PX).x
+	_ink(top, body.tr("UI_CS_CHARGES"), NOTE_PX, Pal.VOID, Rect2(X + 250, 64, w - 250 - num_w - 14, 40), true,
 		HORIZONTAL_ALIGNMENT_RIGHT)
 	var power := _row(body)
-	_ink(power, _power_name(c), 40, Pal.VOID, Rect2(X, 114, w, 48))
-	_body_text(power, _power_desc(c), Pal.VOID, Rect2(X, 168, w, LINE * 3))
+	_ink(power, _power_name(c), TITLE_PX, Pal.INK, Rect2(X, 114, w, 58))
+	_body_text(power, _power_desc(c), Pal.SCAB_DEEP, Rect2(X, 174, w, LINE * 3))
 	var mods := _row(body)
 	var x := X
 	for kind: String in ["boon", "bane"]:
-		var cw := 240.0
-		_ink(mods, body.tr("UI_CS_%sS" % kind.to_upper()), 16, Pal.BONE, Rect2(x, 264, cw, 26))
+		var cw := 250.0
+		_ink(mods, body.tr("UI_CS_%sS" % kind.to_upper()), NOTE_PX, Pal.VOID, Rect2(x, 269, cw, 34), true)
 		var m := _mod(c, kind)
 		if m.is_empty():
-			_ink(mods, body.tr("UI_CS_NONE"), 24, Pal.ASH_LIGHT, Rect2(x, 304, cw, 48))
+			_ink(mods, body.tr("UI_CS_NONE"), NOTE_PX, Pal.SCAB_DEEP, Rect2(x, 312, cw, 48))
 		elif str(m["val"]) == "":
-			_body_text(mods, str(m["lbl"]), Pal.VOID, Rect2(x, 304, cw, LINE * 3))
+			_body_text(mods, str(m["lbl"]), Pal.INK, Rect2(x, 316, cw, LINE * 4))
 		else:
-			_ink(mods, str(m["val"]), 48, _mod_color(kind), Rect2(x, 300, cw, 52))
-			_mod_text(mods, m, Vector2(x, 358), cw)
-		x = 324.0
-	_body_text(_row(body), _note(c), Pal.ASH_LIGHT, Rect2(X, 436, w, LINE * 4))
+			_ink(mods, str(m["val"]), VALUE_PX, _mod_color(kind), Rect2(x, 313, cw, 52), true)
+			_mod_text(mods, m, Vector2(x, 370), cw)
+		x = 320.0
+	_body_text(_row(body), _note(c), Pal.SCAB_DEEP, Rect2(X, 454, w, LINE * 5))
 
 
 # --- układ 2: karta personalna ---
 
 static func _personal(body: Control, c: Dictionary) -> void:
-	const VX := 206.0
+	const VX := 202.0
 	var w := X_END - VX
 	_rubric(body, "UI_CS_POSITION", 53, 53, func(n: Control) -> void:
-		_ink(n, CharBits.tr_key(str(c.get("name_key", ""))), 24, Pal.VOID, Rect2(VX, 53, w, 53)))
+		_ink(n, CharBits.tr_key(str(c.get("name_key", ""))), NOTE_PX, Pal.INK, Rect2(VX, 56, w, 50)))
 	_rubric(body, "UI_CS_CLASS_POWER", 108, 48, func(n: Control) -> void:
-		_ink(n, _power_name(c), 32, Pal.VOID, Rect2(VX, 110, w, 44))
-		_body_text(n, _power_desc(c), Pal.VOID, Rect2(VX, 152, w, LINE * 4)))
+		_ink(n, _power_name(c), 34, Pal.INK, Rect2(VX, 112, w, 44))
+		_body_text(n, _power_desc(c), Pal.SCAB_DEEP, Rect2(VX, 154, w, LINE * 4)))
 	_rubric(body, "UI_CS_CHARGES", 268, 52, func(n: Control) -> void:
-		_ink(n, _charges(c), 40, Pal.VOID, Rect2(VX, 268, w, 52)))
+		_ink(n, _charges(c), 42, Pal.INK, Rect2(VX, 272, w, 48), true))
 	var y := 322.0
 	for kind: String in ["boon", "bane"]:
 		_rubric(body, "UI_CS_%sS" % kind.to_upper(), y, 84, func(n: Control) -> void:
 			_mod_line(n, _mod(c, kind), kind, Vector2(VX, y), Vector2(w, 84), 112))
 		y += 86.0
 	_rubric(body, "UI_CS_NOTES", 494, 48, func(n: Control) -> void:
-		_body_text(n, _note(c), Pal.ASH_LIGHT, Rect2(VX, 500, w, LINE * 6)))
+		_body_text(n, _note(c), Pal.SCAB_DEEP, Rect2(VX, 500, w, LINE * 6)))
 
 
 static func _rubric(body: Control, key: String, y: float, h: float, build: Callable) -> void:
 	var n := _row(body)
-	_ink(n, body.tr(key), 16, Pal.SCAB, Rect2(X, y, 126, h))
+	_ink(n, body.tr(key), TEXT_PX, Pal.VOID, Rect2(X, y, 144, h), true)
 	build.call(n)
 
 
-## Cecha w jednym wierszu: liczba 32 w polu `val_w`, obok nazwa z dopiskiem.
+## Cecha w jednym wierszu: liczba w polu `val_w`, obok nazwa z dopiskiem.
 static func _mod_line(n: Control, m: Dictionary, kind: String, at: Vector2, size: Vector2, val_w: float) -> void:
 	if m.is_empty():
-		_ink(n, n.tr("UI_CS_NONE"), 24, Pal.ASH_LIGHT, Rect2(at, size))
+		_ink(n, n.tr("UI_CS_NONE"), NOTE_PX, Pal.SCAB_DEEP, Rect2(at, size))
 		return
 	if str(m["val"]) == "":
-		_body_text(n, str(m["lbl"]), Pal.VOID, Rect2(at, size))
+		_body_text(n, str(m["lbl"]), Pal.INK, Rect2(at, size))
 		return
-	_ink(n, str(m["val"]), 32, _mod_color(kind), Rect2(at, Vector2(val_w, size.y)))
+	_ink(n, str(m["val"]), 42, _mod_color(kind), Rect2(at, Vector2(val_w, size.y)), true)
 	_mod_text(n, m, at + Vector2(val_w + 12, 0), size.x - val_w - 12, size.y)
 
 
@@ -241,12 +257,12 @@ static func _mod_line(n: Control, m: Dictionary, kind: String, at: Vector2, size
 static func _ledger(body: Control, c: Dictionary) -> void:
 	var w := X_END - X
 	var top := _row(body)
-	_ink(top, body.tr("UI_CS_CLASS_POWER"), 16, Pal.SCAB, Rect2(X, 66, 370, 24))
-	_ink(top, _power_name(c), 40, Pal.VOID, Rect2(X, 96, 374, 52))
-	_ink(top, _charges(c), 64, Pal.VOID, Rect2(446, 58, 132, 70), HORIZONTAL_ALIGNMENT_CENTER)
-	_ink(top, body.tr("UI_CS_CHARGES"), 16, Pal.SCAB, Rect2(446, 132, 132, 24), HORIZONTAL_ALIGNMENT_CENTER)
-	_body_text(_row(body), _power_desc(c), Pal.VOID, Rect2(X + 12, 178, w - 12, LINE * 3))
-	var y := 284.0
+	_ink(top, body.tr("UI_CS_CLASS_POWER"), NOTE_PX, Pal.VOID, Rect2(X, 66, 390, 34), true)
+	_ink(top, _power_name(c), TITLE_PX, Pal.INK, Rect2(X, 108, 390, 58))
+	_ink(top, _charges(c), VALUE_PX, Pal.INK, Rect2(442, 74, 126, 58), true, HORIZONTAL_ALIGNMENT_CENTER)
+	_ink(top, body.tr("UI_CS_CHARGES"), 20, Pal.VOID, Rect2(442, 136, 126, 26), true, HORIZONTAL_ALIGNMENT_CENTER)
+	_body_text(_row(body), _power_desc(c), Pal.SCAB_DEEP, Rect2(X + 8, 190, w - 8, LINE * 3))
+	var y := 288.0
 	for kind: String in ["boon", "bane"]:
 		var n := _row(body)
 		var mark := Control.new()
@@ -254,9 +270,9 @@ static func _ledger(body: Control, c: Dictionary) -> void:
 		mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		mark.draw.connect(_draw_mark.bind(mark, kind == "boon"))
 		n.add_child(mark)
-		_mod_line(n, _mod(c, kind), kind, Vector2(X + 44, y), Vector2(w - 44, 68), 150)
-		y += 74.0
-	_body_text(_row(body), _note(c), Pal.ASH_LIGHT, Rect2(X, 438, w, LINE * 4))
+		_mod_line(n, _mod(c, kind), kind, Vector2(X + 44, y), Vector2(w - 44, 70), 150)
+		y += 76.0
+	_body_text(_row(body), _note(c), Pal.SCAB_DEEP, Rect2(X, 446, w, LINE * 5))
 
 
 ## Znak ✓ / ✗ w kwadracie 28 px (siatka 4 px).

@@ -1,6 +1,6 @@
 # Rozstrzyganie cyklu Maszyny (M2, K1, O3, M10): Wyrok -> smierc (Krew), Pokuta -> przezycie (Dusze),
-# Proba -> Rng "trials" z szansa p (lup ×trial_loot_mult). Ofiara jednej waluty w zlej Maszynie -> nic
-# (bez Trofeum); +1 s i Passa za zabojstwo zostaja. Trofeum: Rng "loot". Ocalenie na Maszynie nie daje Ocalonego
+# Proba -> Rng "trials" z szansa p (lup ×trial_loot_mult). Ofiara jednej waluty w zlej Maszynie -> nic;
+# +1 s i Passa za zabojstwo zostaja. Ocalenie na Maszynie nie daje Ocalonego
 # (22.12.2026: Ocaleni tylko z automatu).
 # Lup = round_currency(wycena × rodzina × def.loot_mult × (1 + Σ premii) × blood_mult[×_verdict]), min min_loot
 # (gdy wycena > 0). Σ premii = stala premia Maszyny (MachineDef.loot_bonus_pct – Z09/D218 zamiast Grzechu) + Passa
@@ -16,12 +16,10 @@
 # smierc z normalna Krwia + −jar_backfire_s piasku z progiem curse_floor_s – jak Onyks, D83). Wszystko strumien trials.
 # M6: pomocnik przy Maszynie (HelperSystem.active_at – przypisany, nie UNPAID): Proba ±helpers.trial_points (D16,
 # D91 – Spowiednik +, Kat −; w trial_chance – ta sama liczba w UI), Kat +(executioner_blood_mult − 1) do sumy premii
-# Krwi w swojej Maszynie (Wyrok i Proba, takze ofiary gracza – ROBOCZE), +executioner_trophy_pts pkt Trofeum w Probie.
-# M7: model premii resolve.bonus_model (additive – jedna suma: Passa, Haki, Kat, premia Maszyny, Granat, Kolowrot;
+# Krwi w swojej Maszynie (Wyrok i Proba, takze ofiary gracza – ROBOCZE).
+# M7: model premii resolve.bonus_model (additive – jedna suma: Passa, Kat, premia Maszyny, Granat, Kolowrot;
 # ROBOCZE;
-# multiplicative – Π(1 + p) tylko do A/B). Haki: +TrophySystem.hooks_bonus() do sumy premii Krwi. Trofea do
-# TrophySystem.add: Szczegolny – zawsze specjalne (VictimDef.trophy_special, bez rzutu), Naznaczony w Wyroku tier >=
-# trophies.marked_min_tier – Klepsydra ZAMIAST zwyklego rzutu (ROBOCZE), inaczej rzut.
+# multiplicative – Π(1 + p) tylko do A/B). Trofea, Haki i Piec usuniete 22.12.2026.
 # M8 (Karty Losu): trial_fixed_chance >= 0 (set – Dwie Strony Monety 0.5, Ostatnia Proba 0) = szansa dokladnie ta
 # liczba (pomocnik, krysztaly, Laski, Kwarc, Onyks nie dzialaja – mechaniki/10 §2.9); card_loot_mult (stat_ctx z
 # kontekstem {currency, family}) mnozy lup; po kazdej ofierze zuzycie ladunkow: trial (tylko rzut – role stale Cewki
@@ -31,7 +29,7 @@
 # Feedback 14.11.2026: Z8 – co n-ty cykl Maszyny (stat cycle_double_every_n, m.cycles + 1) podwojny bez rzutu;
 # double_cycle_sand_s – +s piasku za kazdy podwojny lup (Hourglass.add_kill_sand – limit zabojstw). Z9 –
 # trial_death_souls_pct: smierc w Probie (takze odbicie Sloja) daje % Dusz z wyceny ofiary (premia lupu, nie szansy –
-# F9). Z12 – helper_bonus_mult mnozy DODATNIE premie pomocnika (Kat: Krew i pkt Trofeum, Spowiednik: pkt Proby);
+# F9). Z12 – helper_bonus_mult mnozy DODATNIE premie pomocnika (Kat: Krew, Spowiednik: pkt Proby);
 # kara Kata w Probie bez zmian; capy szans bez zmian.
 # Specyfikacja: docs/mechaniki/02_krew_i_dusze.md §2.2–2.4, 03_maszyny.md §2.1, §2.9, §11, 08 §2.7.
 # Instancja: Run.resolve.
@@ -39,7 +37,6 @@ class_name ResolveSystem
 extends RefCounted
 
 const TRIALS: StringName = &"trials"
-const LOOT: StringName = &"loot"
 const CRYSTALS: StringName = &"crystals"
 ## M10: strumien DOUBLE i zrodlo doplaty.
 const UPGRADE: StringName = &"upgrade"
@@ -65,8 +62,6 @@ var streak: StreakSystem
 var profile: RunProfile
 ## M6: pomocnicy (ustawiane w Run.start po utworzeniu HelperSystem; null = brak premii).
 var helpers: HelperSystem = null
-## M7: Trofea (taca, Haki) – ustawiane w Run.start; null = brak.
-var trophies: TrophySystem = null
 ## P-100 A: Koryto (napelnianie zabojstwem, drenaz ocaleniem; null / trough.enabled false = nic).
 var trough: TroughSystem = null
 ## M5: kontekst biezacej ofiary w grupie (series_index, series_size, rule) – dopisywany do payloadu victim_died/spared.
@@ -140,8 +135,7 @@ func verdict_closed(def: MachineDef, trial: bool) -> bool:
 func preview(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst) -> Dictionary:
 	var def := DB.machine(m.def_id) as MachineDef
 	var out := {"family": String(def.family), "crystal": String(m.crystal),
-		"double_chance": effects.stat(&"double_cycle_chance_pct"),
-		"trophy_chance": trophy_chance(m, def, def.family == &"trial") if def.family != &"penance" else 0.0}
+		"double_chance": effects.stat(&"double_cycle_chance_pct")}
 	match def.family:
 		&"verdict":
 			out["blood"] = 0 if verdict_closed(def, false) else _blood(m, def, v, 1.0)
@@ -372,69 +366,30 @@ func _kill(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victim
 		# P-100 A: Koryto – zabojstwo z Krwia (stopien Passy po zabojstwie).
 		if trough != null:
 			trough.on_kill()
-	var trophy := false
-	var trophy_kind := &""
 	if not nothing:
 		Run.earn(&"blood", blood, &"machine", m.id)
-		trophy_kind = _trophy_kind(def, v, trial)
-		if trophy_kind != &"":
-			trophy = true
-		else:
-			var chance := trophy_chance(m, def, trial)
-			if chance > 0.0:
-				trophy = Rng.roll(LOOT, chance)
-			if trophy:
-				trophy_kind = TrophySystem.KIND_COMMON
 	var extra := _crystal_on_kill(m, v, trial)
 	var o := {
 		"victim": v.id, "machine": m.id, "def": String(def.id), "family": String(def.family), "tier": def.tier,
 		"weight": String(v.weight_id), "look": String(v.look), "outcome": "died",
-		"blood": blood, "value_blood": v.blood, "trophy": trophy, "streak_level": level,
+		"blood": blood, "value_blood": v.blood, "streak_level": level,
 		"machine_bonus_pct": def.loot_bonus_pct, "trial": trial, "kill_bonus_s": bonus_s,
 		"reason": String(REASON_WRONG_CURRENCY) if nothing else "",
 		"crystal": String(m.crystal), "onyx_x3": x3, "crystal_souls": int(extra["souls"]),
 		"backfire_s": extra["backfire_s"], "series_bonus_pct": extra_pct,
 		"helper_class": _helper_class(m), "placed_by": String(m.placed_by), "helper_bonus_pct": _helper_blood_pct(m),
-		"trophy_helper_pts": _helper_trophy_pts(m) if trial else 0.0,
-		"trophy_kind": String(trophy_kind), "rare_kind": String(v.rare_kind()), "special": String(v.special_id),
-		"marked": v.marked, "hooks_bonus_pct": _hooks_pct(), "bonus_model": _bonus_model(), "closed": closed,
+		"rare_kind": String(v.rare_kind()), "special": String(v.special_id),
+		"marked": v.marked, "bonus_model": _bonus_model(), "closed": closed,
 	}
 	o.merge(_ctx)
 	EventBus.emit(&"victim_died", o.duplicate())
 	if v.marked and not closed:
 		_marked_resolved(m, def, v, &"kill")
-	if trophy:
-		Run.trophies_pending += 1
-		EventBus.emit(&"trophy_dropped", {"machine": m.id, "victim": v.id, "kind": String(trophy_kind),
-			"pending": Run.trophies_pending, "family": String(def.family), "tier": def.tier})
-		if trophies != null:
-			trophies.add(trophy_kind, v, m.id)
 	return o
 
 
-## Szansa Trofeum zwyklego (0–1) przy zabojstwie: (def.trophy_chance + trophy_chance_add + Kat w Probie) / 100,
-## max trophy_chance_cap. Jedno zrodlo dla rzutu i UI (F9; M10 drzewko TROPHY %).
-func trophy_chance(m: MachineSystem.MachineInst, def: MachineDef, trial: bool) -> float:
-	return minf((float(def.trophy_chance) + effects.stat(&"trophy_chance_add")
-		+ (_helper_trophy_pts(m) if trial else 0.0)) / PCT, effects.stat(&"trophy_chance_cap"))
-
-
-## Rodzaj Trofeum bez rzutu: Szczegolny -> jego specjalne (zawsze); Naznaczony w Wyroku tier >= marked_min_tier ->
-## Klepsydra (zamiast zwyklego – ROBOCZE). "" = zwykly rzut.
-func _trophy_kind(def: MachineDef, v: VictimSystem.VictimInst, trial: bool) -> StringName:
-	if v.special_id != &"":
-		var vd := DB.victim(v.weight_id)
-		var ts := StringName(str(vd.get(&"trophy_special"))) if vd != null else &""
-		if ts != &"":
-			return ts
-	if v.marked and not trial and def.family == &"verdict" \
-			and def.tier >= int(DB.balance.get_value("trophies.marked_min_tier", 0)):
-		return TrophySystem.KIND_MARKED
-	return &""
-
-
-## Naznaczony rozstrzygniety (kill / spare) -> marked_resolved. Od 22.12.2026 bez Lat: nagroda = Trofeum
-## marked_hourglass (_trophy_kind).
+## Naznaczony rozstrzygniety (kill / spare) -> marked_resolved. Od 22.12.2026 bez Lat
+## i bez Trofeum (tylko zdarzenie).
 func _marked_resolved(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.VictimInst,
 		outcome: StringName) -> void:
 	EventBus.emit(&"marked_resolved", {
@@ -479,7 +434,7 @@ func _blood(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victi
 	if v.blood <= 0:
 		return 0
 	var parts: Array[float] = [streak.bonus(), _crystal(m, &"loot_bonus_pct"), extra_pct, _helper_blood_pct(m),
-		_hooks_pct(), def.loot_bonus_pct]
+		def.loot_bonus_pct]
 	var mult := effects.stat(&"blood_mult") * effects.stat_ctx(&"card_loot_mult",
 		{"currency": "blood", "family": String(def.family)})
 	if def.family == &"verdict":
@@ -516,11 +471,6 @@ static func _bonus_model() -> String:
 	return str(DB.balance.get_value("resolve.bonus_model", "additive"))
 
 
-## Haki (M7): + hook_bonus_each × powieszone do sumy premii Krwi.
-func _hooks_pct() -> float:
-	return trophies.hooks_bonus() if trophies != null else 0.0
-
-
 func _final(value: float) -> int:
 	return maxi(round_currency(value), int(DB.balance.get_value("resolve.min_loot", 0)))
 
@@ -545,12 +495,6 @@ func _helper_blood_pct(m: MachineSystem.MachineInst) -> float:
 	if def == null or def.loot_mult_blood == "":
 		return 0.0
 	return (def.num(&"loot_mult_blood", 1.0) - 1.0) * _helper_mult()
-
-
-## Kat w Probie: +executioner_trophy_pts pkt szansy Trofeum przy smierci.
-func _helper_trophy_pts(m: MachineSystem.MachineInst) -> float:
-	var def := _helper_def(m)
-	return def.num(&"trophy_pts") * _helper_mult() if def != null else 0.0
 
 
 func _helper_class(m: MachineSystem.MachineInst) -> String:

@@ -4,7 +4,7 @@
 # „hint_pulse”; Animator może podmienić na taśmę). reduce_motion → ramka statyczna. Znika po `ttl_s`, po kliknięciu
 # w cel albo przy następnej podpowiedzi. Mapowanie id → węzeł: elementy UI zapisują się do grupy `hint_<id>`
 # (TutorialHint.tag). Brak węzła (ekran zamknięty / element jeszcze bez tagu) = nic się nie dzieje.
-# Cel przykryty otwartą nakładką/ekranem (np. podpowiedź `screen: any` z celem w Piwnicy, gdy otwarte Zaplecze) –
+# Cel przykryty otwartą nakładką/ekranem (np. podpowiedź `screen: any` z celem w Piwnicy, gdy otwarta Koperta) –
 # ramka się nie rysuje; podpowiedź czeka do zamknięcia nakładki (`screen_closed`) i wtedy pokazuje się z resztą ttl.
 class_name TutorialHint
 extends Control
@@ -44,7 +44,7 @@ func _ready() -> void:
 	# Menu (pauza/główne) i każda zmiana ekranu routera zasłaniają cel – podświetlenie znika.
 	EventBus.menu_opened.connect(func(_p: Dictionary) -> void: _clear())
 	EventBus.screen_changed.connect(func(_p: Dictionary) -> void: _clear())
-	# Nakładki pola gry (Lombard, Zaplecze…): otwarta – ramka nad przykrytym celem znika (podpowiedź czeka);
+	# Nakładki pola gry (Koperta…): otwarta – ramka nad przykrytym celem znika (podpowiedź czeka);
 	# zamknięta – odłożona podpowiedź wraca.
 	EventBus.screen_opened.connect(func(_p: Dictionary) -> void: _recheck.call_deferred())
 	EventBus.screen_closed.connect(func(_p: Dictionary) -> void: _retry_pending.call_deferred())

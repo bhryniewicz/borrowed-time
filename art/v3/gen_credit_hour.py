@@ -7,11 +7,13 @@ brzegi, czerwone płomienie, płaskie plamy farby (filtr Kuwahary) i mgła u do�
 Wyjście:
   assets/sprites/v3/credit_hour/credit-hour-bg.png  1920×1080 – urzędnik działu kadr przy biurku (postać w lewej
                                                     połowie, prawa strona spokojna – leży na niej druk),
-  assets/sprites/v3/credit_hour/credit-hour-offer.png + -halo.png – weksel na gwoździu (przycisk oferty w Piwnicy)
-                                                    i poświata najechania (HALO px z każdej strony); credit-hour-nail.png – sam gwóźdź,
+  assets/sprites/v3/credit_hour/credit-hour-nail.png – gwóźdź, na którym wisi kwit,
   assets/sprites/v3/credit_hour/credit-hour-quill.png – pióro, którym podpisuje się wniosek,
-  assets/ui/form/form_credit.png  880×892 – druk wniosku 60-H: papier i pasek jak druki Ocalonego (gen_work_form.Form),
-                                                    pasek warunków, pole podpisu i przerywane pole pieczątki.
+  druki – papier, pasek i oderwane brzegi jak zlecenia poziomów (gen_char_forms.sheet):
+  assets/ui/form/form_credit.png  880×892 – wniosek N-1: kreski rubryk, przerywane pola podpisu i pieczątki,
+  assets/sprites/v3/credit_hour/credit-hour-offer.png 184×216 + -halo.png – kwit N-0 (przycisk oferty w Piwnicy)
+                                                    i poświata najechania (HALO px z każdej strony),
+  assets/ui/form/form_credit_tip.png 380×212 – dymek kwitu.
 Teksty rysuje gra (UI, tokeny `Pal`).
 Użycie: python3 art/v3/gen_credit_hour.py [bg form sprites]
 """
@@ -30,7 +32,7 @@ from gen_circle_arts import poly, smooth  # noqa: E402 – rysunek kształtów (
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets/sprites/v3/credit_hour"
 W, H = 1920, 1080
-HALO = 40
+HALO = 28
 RAMP_X = [0.0, 0.14, 0.32, 0.55, 0.78, 1.0]
 RAMP = np.array([(9, 8, 12), (21, 18, 26), (41, 33, 51), (70, 56, 84), (108, 90, 124), (160, 140, 172)], float) / 255.0
 YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -374,32 +376,7 @@ def lit_edges(col, m, w, amt, light=(0.62, 0.53, 0.68), d=(-3, -4)):
     return col * (1 - e) + np.array(light, np.float32) * e
 
 
-def paper(w, h, seed, amp=7):
-    """Papier druku: ciepły, z plamami, postrzępiony brzeg."""
-    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
-    n1, n2 = fbm(26, seed, w=w, h=h), fbm(26, seed + 5, w=w, h=h)
-    d = np.minimum(np.minimum(x + (n1 - .5) * amp * 2, w - x + (n1 - .5) * amp * 2), np.minimum(y + (n2 - .5) * amp * 2, h - y + (n2 - .5) * amp * 2))
-    a = np.clip((d - amp) / 1.6, 0, 1)
-    v = 0.80 + 0.20 * (fbm(170, seed + 9, w=w, h=h) - .5) + 0.05 * (fbm(4, seed + 11, 3, w=w, h=h, octaves=2) - .5)
-    v *= 0.76 + 0.24 * np.clip((d - amp) / 46, 0, 1)
-    return np.stack([v * 0.90, v * 0.79, v * 0.80], -1), a
-
-
 def sprites():
-    # weksel na gwoździu – przycisk oferty (teksty i pasek czasu rysuje gra)
-    w, h = 220, 260
-    p, pa = paper(180, 212, 71, 4)
-    col, al = np.zeros((h, w, 3), np.float32), np.zeros((h, w), np.float32)
-    al[36:248, 20:200], col[36:248, 20:200] = pa, p
-    curl = crop(w, h, lambda d, k: poly(d, k, [(200, 206), (200, 252), (156, 252)]))
-    al *= 1 - curl
-    fold = crop(w, h, lambda d, k: poly(d, k, [(200, 206), (156, 248), (164, 212)]))
-    col = col * (1 - fold[..., None]) + np.array((0.42, 0.33, 0.36)) * fold[..., None]
-    al = np.maximum(al, fold)
-    # dziurka po gwoździu; sam gwóźdź osobno – kartka z niego spada
-    hole = crop(w, h, lambda d, k: d.ellipse((104 * k, 48 * k, 116 * k, 60 * k), fill=255))
-    al = al * (1 - hole)
-    rgba(col, al, "credit-hour-offer.png", True)
     nail = crop(36, 36, lambda d, k: d.ellipse((5 * k, 5 * k, 31 * k, 31 * k), fill=255))
     rgba(lit_edges(ramp(np.full((36, 36), 0.24)), nail, 4, 1.6), nail, "credit-hour-nail.png")
     # pióro: dutka z grotem w (6, h − 6), chorągiewka w prawo-górę
@@ -419,45 +396,38 @@ def sprites():
     rgba(col, np.maximum(fm, shaft), "credit-hour-quill.png")
 
 
-# --------------------------------------------------------------- druk wniosku
+# --------------------------------------------------------------- druki (px = scripts/ui/credit_hour_form.gd, _offer.gd)
 
 FORM_W, FORM_H = 880, 892
+RULES = (112, 276, 636)  # pod tytułem, nad warunkami, nad podpisem i pieczątką
 FIELDS = (152, 190)  # linijki: pracownik, powód
-BAND = (282, 308)  # pasek WARUNEK
-FOOT = 636  # kreska nad podpisem i pieczątką
-SIGN = (60, 690, 508, 850)  # pole podpisu (linia 34 px nad dołem)
-SEAL = (558, 690, 858, 850)  # przerywane pole pieczątki (300×160)
+SIGN = (36, 676, 484, 836)  # przerywane pole podpisu (linia 34 px nad dołem)
+SEAL = (550, 676, 850, 836)  # przerywane pole pieczątki
+OFFER = (184, 216)
+NAIL = (92, 13)  # dziurka po gwoździu = CreditHourOffer.PIVOT
+TIP = (380, 212)
 
 
 def form():
+    import gen_char_forms as cf
     import gen_work_form as wf
 
-    class Request(wf.Form):
-        """Papier, pasek firmy i kreski tytułu z gen_work_form; bez linijek co 28 px – układ druku dorysowany niżej."""
+    def draw(d):
+        x0, x1 = cf.X0, FORM_W - 22
+        for y in RULES:
+            cf.rule(d, y, x0, x1)
+        for y in FIELDS:
+            d.line([(x0, y), (x1, y)], fill=wf.RULE + (220,), width=1)
+        for box in (SIGN, SEAL):
+            wf.Form._dashes(d, *box)
+        d.rectangle([SIGN[0] + 24, SIGN[3] - 34, SIGN[2] - 24, SIGN[3] - 33], fill=wf.PRINT + (225,))
 
-        FIELD = (SEAL[2] - SEAL[0], SEAL[3] - SEAL[1])
-
-        def __init__(self):
-            super().__init__(FORM_W, 173, True)
-            self.HT, self.HB, self.HM = 114, FORM_H - FOOT, 5000
-
-        def _dashes(self, d, *_a):  # pole pieczątki rysuje form()
-            pass
-
-    img = Request().paper(FORM_H)
-    ink = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(ink)
-    x0, x1 = wf.XM + 6, FORM_W - 22
-    for y in FIELDS:
-        d.line([(x0, y), (x1, y)], fill=wf.RULE + (200,), width=1)
-    d.rectangle([x0, BAND[0], x1, BAND[1]], fill=wf.PRINT + (235,))
-    d.rectangle([x0, BAND[1] + 3, x1, BAND[1] + 4], fill=wf.PRINT + (200,))
-    d.rectangle([SIGN[0], SIGN[3] - 34, SIGN[2], SIGN[3] - 33], fill=wf.PRINT + (225,))
-    wf.Form._dashes(d, *SEAL)
-    a = np.asarray(ink.getchannel("A")).astype(float)
-    ink.putalpha(Image.fromarray((a * (0.72 + 0.4 * wf.pw.pnoise(FORM_H, FORM_W, 0.8, 44))).clip(0, 255).astype(np.uint8)))
-    img.alpha_composite(ink)
+    img = cf.sheet(FORM_W, FORM_H, 173, draw)
     img.save(ROOT / "assets/ui/form/form_credit.png", optimize=True)
+    cf.sheet(*TIP, 239, margin=16).save(ROOT / "assets/ui/form/form_credit_tip.png", optimize=True)
+    a = np.asarray(cf.sheet(*OFFER, 271, margin=16), np.float32) / 255.0
+    hole = crop(*OFFER, lambda d, k: d.ellipse([(v + r) * k for r in (-4, 4) for v in NAIL], fill=255))
+    rgba(a[..., :3], a[..., 3] * (1 - hole), "credit-hour-offer.png", True)
     print("form_credit.png", img.size)
 
 

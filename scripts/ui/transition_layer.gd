@@ -40,8 +40,7 @@ const BAR_PITCH := 112.0
 ## id ekranu (screen_opened/closed) → animacja (D185 przypisanie).
 const ANIM_BY_SCREEN := {
 	"scar_tree": &"ink",
-	"envelope": &"veil", "backroom": &"veil", "pawnshop": &"veil", "alembic": &"veil",
-	"hooks": &"veil", "scrapyard": &"veil",
+	"envelope": &"veil",
 	"hand": &"veil",
 	# zakładki prawego panelu (PanelTabs): krata piwnicy (17.12.2026, zamiast żaluzji)
 	"tab_machines": GATE, "tab_shop": GATE, "tab_alembic": GATE,

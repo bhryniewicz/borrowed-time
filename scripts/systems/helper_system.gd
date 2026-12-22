@@ -543,7 +543,7 @@ func helper_json(h: HelperInst) -> Dictionary:
 			"every_s": def.num(&"upkeep_every_s"), "next_s": DB.balance.ticks_to_s(maxi(0, h.upkeep_left_ticks)),
 		},
 		"trial_pts": def.trial_pts(), "blood_bonus_pct": maxf(0.0, def.num(&"loot_mult_blood", 1.0) - 1.0),
-		"trophy_pts": def.num(&"trophy_pts"), "families": def.families.map(func(f: StringName) -> String:
+		"families": def.families.map(func(f: StringName) -> String:
 			return String(f)),
 		"name_key": def.name_key, "icon_id": String(def.icon_id), "art_id": String(def.art_id),
 	}

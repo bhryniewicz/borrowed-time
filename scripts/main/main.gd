@@ -34,7 +34,7 @@ const ESC_LOCKED: Array[StringName] = [&"content_warning", &"intro", &"main_menu
 	&"character_select", CreditHourScreen.ID]
 const DEBUG_KEYS := {
 	KEY_F1: &"debug_add_sand", KEY_F2: &"debug_remove_sand", KEY_F3: &"debug_pause", KEY_F4: &"debug_end_life",
-	KEY_F6: &"debug_end_life", KEY_F7: &"debug_add_scars", KEY_F8: &"debug_add_key", KEY_F9: &"debug_add_crystals",
+	KEY_F6: &"debug_end_life", KEY_F7: &"debug_add_scars", KEY_F9: &"debug_add_crystals",
 }
 const GROUP_MAIN := &"main"
 

@@ -25,14 +25,16 @@ const TITLE_Y := 17.0
 # pismo maszynowe (px)
 const NAME_PX := 31
 const NOTE_PX := 21
+const NEED_PX := 27  # lista wymagań pod ramą BRAK UPRAWNIEŃ – jeden wiersz, dłuższa mniejszym stopniem
+const NEED_MIN_PX := 21
 const PRICE_PX := 43
 const ACT_PX := 28
-const CELL_PX := 23
+const CELL_PX := 26
 const CELL_MIN_PX := 16
 const DESC_MIN_PX := 21
 const TIGHT := 8.0  # luz pod najdłuższym wpisem
 const SIT := 3.0  # litery kroju siedzą wysoko – napisy na osi wiersza o tyle niżej
-const NOTE_Y := 77.0  # uwaga pod utajnionym opisem
+const NOTE_Y := 79.0  # uwaga pod utajnionym opisem
 const GAP := 24.0  # odstęp kolumn
 const PAD_R := 8.0
 const COIN := 33.0
@@ -130,6 +132,7 @@ func text_height() -> float:
 func fit() -> void:
 	var px := StaffFileBits.BODY_PX
 	_desc.add_theme_font_size_override(&"font_size", px)
+	_note.add_theme_font_size_override(&"font_size", need_px(_note.text, _text_w) if veiled() else NOTE_PX)
 	var h := text_height()
 	while h > H - TIGHT and px > DESC_MIN_PX:  # najdłuższy opis z uwagą – ciaśniejsze pismo
 		px -= 1
@@ -152,6 +155,14 @@ func fit() -> void:
 	_cell.size = CELL - Vector2(16, 0)
 	_home = (cell.get_center() - _stamp.size * 0.5).round()
 	_stamp.position = _home
+
+
+## Największy stopień, przy którym lista wymagań mieści się w jednym wierszu.
+static func need_px(text: String, w: float) -> int:
+	var px := NEED_PX
+	while px > NEED_MIN_PX and StaffFileBits.body_font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > w:
+		px -= 1
+	return px
 
 
 func veiled() -> bool:
@@ -182,7 +193,7 @@ func apply(n: Dictionary, need: Dictionary, missing: int, why: String, option: S
 	if own and option != "":
 		notes.append(option)
 	if many:
-		notes.append(str(need["text"]))
+		notes.append(str(need["list"]))
 	if bool(n.get("waiting", false)) and not off:
 		notes.append(tr("UI_NOT_YET_IN_GAME"))
 	_note.text = "\n".join(notes)

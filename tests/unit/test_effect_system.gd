@@ -154,7 +154,7 @@ func test_catalog_statuses() -> void:
 			"add_scrap"]:
 		assert_eq(status.get(id), "implemented", id)
 	# M4
-	for id in ["add_crystal_start", "add_crystal", "room_prebuilt", "room_open_start", "timed_stat_mod",
+	for id in ["add_crystal_start", "add_crystal", "timed_stat_mod",
 			"machine_boost_timed", "counter_item_unlock"]:
 		assert_eq(status.get(id), "implemented", id)
 	# M9
@@ -164,7 +164,7 @@ func test_catalog_statuses() -> void:
 	for id in ["sand_rate_mult_timed", "machine_speed_timed", "next_n_loot_mult", "delayed", "set", "shield_bad_card"]:
 		assert_eq(status.get(id), "implemented", id)
 	# M7
-	for id in ["free_envelope", "trophy_burn:common", "trophy_burn:marked_hourglass"]:
+	for id in ["free_envelope"]:
 		assert_eq(status.get(id), "implemented", id)
 
 

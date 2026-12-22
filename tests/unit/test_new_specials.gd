@@ -64,7 +64,7 @@ func test_roll_from_wave() -> void:
 		assert_true(seen.has(id), "%s wypada z fali" % id)
 
 
-func test_trophy_and_valuation() -> void:
+func test_specials_resolve() -> void:
 	var m := Run.machines.build(&"sand_cage", true)
 	for id: StringName in NEW:
 		var v := Run.victims.make_victim(id, &"plain")
@@ -74,7 +74,7 @@ func test_trophy_and_valuation() -> void:
 		m.victims.append(v)
 		var o: Dictionary = Run.resolve.resolve(m)[0]
 		m.victims.clear()
-		assert_eq(o["trophy_kind"], String(d.trophy_special), String(id))
+		assert_eq(o["outcome"], "died", String(id))
 
 
 func test_succubus_values() -> void:

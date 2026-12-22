@@ -5,6 +5,7 @@
 #   [--locale=pl] [--set=mix|upgrades|long] [--hover=1..3] [--motion=reduced] [--tour] [--all]
 #   --tour – film: wejście druków, najechania 1–3, wybór ulepszenia pieczątką, wyjście; potem koniec
 #   --all – kolejne trójki wszystkich perków z ikoną (co klatkę ALL_S), kolejność alfabetyczna; numer trójki w konsoli
+#   --docs – propozycje oznaczeń na pasku (DOCS), każdy druk z innym
 #   --field – kursor nad polem pieczątki druku --hover
 extends Node
 
@@ -24,10 +25,12 @@ const SETS := {
 }
 
 const ALL_S := 1.0
+const DOCS: Array[String] = ["PRZYWILEJ 7-{n}", "DODATEK SŁUŻBOWY 7-{n}", "KLAUZULA 7-{n}"]
 
 var _set := "mix"
 var _all := false
 var _field := false
+var _docs := false  # każdy druk z innym oznaczeniem na pasku
 var _hover := 0
 var _tour := false
 var _screen: PerkPickScreen
@@ -49,6 +52,8 @@ func _ready() -> void:
 				Settings.reduce_motion = v == "reduced"
 			"--all":
 				_all = true
+			"--docs":
+				_docs = true
 			"--field":
 				_field = true
 			"--tour":
@@ -79,6 +84,8 @@ func _run() -> void:
 	var list: Array = []
 	for o: Array in SETS[_set]:
 		list.append(_offer(o[0], o[1], o[2]))
+		if _docs:
+			(list.back() as Dictionary)["doc"] = DOCS[list.size() - 1]
 	_screen.open(list)
 	await _wait(1.0)
 	if _hover > 0:

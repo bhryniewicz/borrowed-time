@@ -8,10 +8,10 @@
 # i w połowie boków. Od góry: nisza z klepsydrą + tabliczka czasu (HourglassNiche, x 62 y 28), separator z rombem
 # (y 319), zasoby (ResourceRowJ4: Krew | Waga | Dusze, Gniazda, Złom), separator (y 427), wnęki kategorii.
 # 22.12.2026 (decyzja autora): lista kategorii BUILD / HELPERS / DEMON / ENVELOPES i stary Warsztat (BuildScreen)
-# usunięte – do Maszyn wchodzi się tylko zębatką (zakładka MASZYNY, PanelTabs). Z wnęk została karta
-# BACKROOM (`open_backroom`, też Tab); przy automacie schowana pod bębnami. Karta PERK TREE usunięta 22.12.2026
-# razem z drzewkiem Maszyny.
-# Liczby usunięte z panelu (KILLS, STREAK, CHOIR, numer życia, tempo, efekty, Trofea) – w podpowiedziach niszy
+# usunięte – do Maszyn wchodzi się tylko zębatką (zakładka MASZYNY, PanelTabs). Karty PERK TREE
+# i BACKROOM oraz kary części ciała (PenaltyStack) usunięte 22.12.2026 razem z drzewkiem Maszyny, Zapleczem
+# i Lombardem.
+# Liczby usunięte z panelu (KILLS, STREAK, CHOIR, numer życia, tempo, efekty) – w podpowiedziach niszy
 # i zasobów albo na liniach stanu kart (F9). UI tylko czyta stan (Run, Meta, snapshot, available_actions) i woła
 # GameAPI.decide – nic nie liczy, nic nie zapisuje.
 #
@@ -19,18 +19,15 @@
 # x 1507…1920) = grafika `side_panel_frame` (gotycka kamienna obudowa z łukiem, sztandarami i czaszką – pusta,
 # nieprzezroczysta, Nearest, bez skalowania; ta sama w obu trybach krwi). Zawartość w slotach ramy
 # (`assets/ui/side_panel/side-panel-slots.json`, SidePanelSlots): klepsydra + timer (HourglassNiche), Krew | Dusze
-# i 4 małe waluty (ResourceRowJ4), karty wnęk. Elementy bez slotu (decyzja autora 19.11): kary części
-# ciała (PenaltyStack, D249) – dwie kolumny we wnęce łuku po bokach
-# klepsydry (poprawka autora 19.11: nie na sztandarach). Słup J4Beam, ściana
+# i 4 małe waluty (ResourceRowJ4). Słup J4Beam, ściana
 # `cellar_side_wall_v4`, nisza i ramki kart usunięte; pod ramą (ekran wyższy niż 1080) – przyciemniona posadzka.
 #
 # v5 (paczka autora `panel-boczny`, 27–30.11.2026, PANEL_BOCZNY_INSTRUKCJA.md – kanon panelu): rama `side_panel_v5_*`
 # z `layout/panel-pusty-layout.png` (art/v3/gen_side_panel_v5.py; 385 px przy prawej krawędzi, lewe 28 px puste),
-# waluty Krew · Dusze · Gniazda (ResourceRowJ4), 2×3 + 1 wnęk z samą ikoną (CategoryCard) –
-# bez napisów, linii stanu i pinezek; nazwa i stan tylko w podpowiedzi. BACKROOM = wnęka z latarnią.
+# waluty Krew · Dusze · Gniazda (ResourceRowJ4).
 #
 # v6 automat (decyzja autora 16.12.2026): gdy sloty mają `_reels: true`, wnęki 3×3 należą na stałe do bębnów
-# (ReelGrid) – karty wnęk są ukryte (węzły istnieją), a wajcha
+# (ReelGrid), a wajcha
 # (ReelLever) leży na ramie w miejscu wyciętym z grafiki. v3 (makieta automatu zatwierdzona 16.12.2026): pokaz
 # wygranej rysują ReelGrid (taśmy, efekty linii, ramki pól) i ReelHud (plakietki, baner, nagrody lecące do liczników,
 # reakcja maszyny, wstrząs panelu), dźwięki – ReelSfx. Wajcha zablokowana od pociągnięcia do końca pokazu
@@ -48,32 +45,21 @@ const LAYOUT_C := true
 
 ## v6 (14.12): szerokość ramy z JSON slotów (`_width`; v5 – 413)
 var panel_w := frame_width()
-## ikony kategorii wpieczone w ramę (`_baked_cat_icons`) – karty bez własnej grafiki (podświetlenie rysuje CategoryCard)
-var _baked := bool(SidePanelSlots.meta("_baked_cat_icons", false))
-## Rama na całą wysokość (poprawka autora 19.11, art/v3/gen_side_panel.py): góra (łuk, zasoby, karty, miejsce na
-## BACKROOM) przypięta do góry, dół (łańcuchy, czaszka) do dołu, między nimi pas `fill` powtarzany w pionie
+## Rama na całą wysokość (poprawka autora 19.11, art/v3/gen_side_panel.py): góra (łuk, zasoby, wnęki)
+## przypięta do góry, dół (łańcuchy, czaszka) do dołu, między nimi pas `fill` powtarzany w pionie
 ## (gdy okno wyższe niż 1080). Piksele 1:1, Nearest, bez skalowania.
 ## v5 (pakiet 2, 27.11.2026): gotycka kamienna wnęka – art/v3/gen_side_panel_v5.py
 ## v6 (14.12.2026, obraz autora art/boczny.png): automat z wnękami 3×3 – art/v3/gen_side_panel_v6.py
 const FRAME_TOP := &"side_panel_v6_top"
 const FRAME_FILL := &"side_panel_v6_fill"
 const FRAME_BOTTOM := &"side_panel_v6_bottom"
-## D249 + poprawka autora 19.11: kary w dwóch kolumnach we wnęce łuku po bokach klepsydry (nie na sztandarach ramy);
-## szerokość kolumny i odsunięcie od rysunku klepsydry (rysunek zajmuje ok. 80 % szerokości slotu `hourglass`)
-const PENALTY_COL_W := 40
-const PENALTY_IN := 6  # kolumna wchodzi o tyle w slot klepsydry (pusty margines taśmy)
-const PENALTY_PER_COL := 3
-const STATUS_EVERY_S := 0.5  # odświeżanie stanu kart wnęk
 const SURVIVOR_CHOICE_SCENE := preload("res://scenes/ui/reel_survivor_choice.tscn")
 
 var _frame: TextureRect  # góra ramy
 var _fill: TextureRect
 var _bottom: TextureRect
-var _backroom: CategoryCard
 var _niche: HourglassNiche
 var _res: ResourceRowJ4
-var _grid: Control
-var _status_t := 0.0
 ## v6 automat: wnęki = bębny (`_reels` w JSON slotów)
 var _reels_on := bool(SidePanelSlots.meta("_reels", false))
 var _reels: ReelGrid
@@ -103,29 +89,12 @@ func _ready() -> void:
 	_crest.name = "Crest"
 	add_child(_crest)
 	_crest.place(hg)
-	for k in 2:  # D249: kary części ciała – kolumna z prawej (pierwsze 3), potem z lewej strony klepsydry
-		var pen := PenaltyStack.new()
-		pen.first = k * PENALTY_PER_COL
-		pen.limit = PENALTY_PER_COL
-		pen.stacked = true
-		pen.alignment = BoxContainer.ALIGNMENT_END
-		var x := hg.end.x - PENALTY_IN if k == 0 else hg.position.x + PENALTY_IN - PENALTY_COL_W
-		pen.position = Vector2(x, hg.position.y)
-		pen.size = Vector2(PENALTY_COL_W, hg.size.y)
-		add_child(pen)
-		if k == 1:
-			pen.name = "PenaltiesLeft"
 	_res = ResourceRowJ4.new()
 	_res.name = "Resources"
 	add_child(_res)
 	TutorialHint.tag(self, "side_panel")
-	_grid = Control.new()
-	_grid.name = "Cards"
-	_grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_grid)
 	if _reels_on:
 		_make_reels()
-	_make_backroom()
 	if SidePanelSlots.has("tab_machines"):
 		_tabs = PanelTabs.new()
 		_tabs.name = "Tabs"
@@ -133,7 +102,6 @@ func _ready() -> void:
 	add_child(HudMenuCorner.new())  # 18.12.2026: menu w prawym górnym rogu (wariant R1) = ta sama pauza co Esc
 	resized.connect(_fit)
 	_fit()
-	refresh_status()
 
 
 func _fit() -> void:
@@ -143,16 +111,8 @@ func _fit() -> void:
 	queue_redraw()
 
 
-func _process(delta: float) -> void:
-	_status_t -= delta
-	if _status_t <= 0.0:
-		_status_t = STATUS_EVERY_S
-		refresh_status()
-
-
 ## Bębny we wnękach + wajcha na ramie + reżyseria wygranej; wajcha zablokowana od pociągnięcia do końca pokazu.
 func _make_reels() -> void:
-	_grid.visible = false
 	var sfx := ReelSfx.new()
 	add_child(sfx)
 	_reels = ReelGrid.new()
@@ -244,23 +204,6 @@ func tabs() -> PanelTabs:
 	return _tabs
 
 
-func _action(action: StringName) -> Dictionary:
-	for a: Dictionary in GameAPI.available_actions():
-		if StringName(str(a.get("id", ""))) == action:
-			return a
-	return {}
-
-
-## Stan i podpowiedź wnęki BACKROOM (`run.cellar_panel`, API.md §4.11); UI nic nie liczy.
-func refresh_status() -> void:
-	_refresh_backroom()
-
-
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
-		refresh_status()
-
-
 func _piece(n: String, id: StringName) -> TextureRect:
 	var r := TextureRect.new()
 	r.name = n
@@ -285,30 +228,3 @@ func _place_frame() -> void:
 	_fill.position = Vector2(0, th)
 	_fill.size = Vector2(panel_w, maxf(0.0, h - bh - th))
 	_fill.visible = _fill.size.y > 0.0
-
-
-## BACKROOM – wnęka z latarnią (v5, pakiet 2; wcześniej tabliczka 19.11): `open_backroom` (to samo co dawne drzwi;
-## Tab dalej w cellar.gd). Licznik `run.cellar_panel.backroom.count` (Ocaleni na Progu + nowe Trofea + gotowe kotły)
-## > 0 → stan „wymaga uwagi” i liczba w podpowiedzi; zablokowana wg available_actions.
-func _make_backroom() -> void:
-	_backroom = CategoryCard.new()
-	_grid.add_child(_backroom)  # siatka schowana, gdy wnęki należą do bębnów
-	_backroom.setup(&"backroom", "UI_J4_BACKROOM", &"" if _baked else &"side_icon_lantern", "backroom")
-	_backroom.pressed.connect(func(_id: StringName) -> void: GameAPI.decide({"id": &"open_backroom", "params": {}}))
-	for h: String in ["backroom_button", "tab_rooms", "keys", "cat_backroom"]:  # samouczek modalny (D250)
-		TutorialHint.tag(_backroom, h)
-
-
-func _refresh_backroom() -> void:
-	if _backroom == null:
-		return
-	var br: Dictionary = ((Run.snapshot().get("cellar_panel", {}) as Dictionary).get("backroom", {})
-		if Run.is_alive else {})
-	var n := int(br.get("count", -1))
-	_backroom.marked = n > 0
-	var a := _action(&"open_backroom")
-	var ok := not a.is_empty() and bool(a.get("enabled", false))
-	_backroom.clickable = ok or a.is_empty()
-	var t := tr("UI_J4_BACKROOM_FMT").format({"n": n}) if n > 0 else tr("UI_J4_BACKROOM")
-	_backroom.tooltip_text = t if ok or a.is_empty() else "%s\n%s" % [t,
-		tr("WHY_%s" % str(a.get("why_disabled", "unknown")).to_upper())]

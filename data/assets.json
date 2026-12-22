@@ -329,7 +329,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_resource_icons.py (22.12.2026, wariant A pikselowy; B gładki: art/v3/src/resource_icons_gladkie)",
+      "source": "art/v3/gen_resource_icons_v3.py --install A (22.12.2026, dokładność ikon perków)",
       "display_scale": 0.375,
       "filter": "linear",
       "_old_size": [
@@ -349,7 +349,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_resource_icons_v2.py (22.12.2026, pikselowe; Złom A / duch A, inne propozycje: scrap_b, scrap_c, soul_b)",
+      "source": "art/v3/gen_resource_icons_v3.py --install A (22.12.2026, dokładność ikon perków)",
       "display_scale": 0.375,
       "filter": "linear",
       "_old_size": [
@@ -409,7 +409,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_resource_icons_v2.py --install anvil (22.12.2026; kowadło z młotem – motyw icon_perk_masters_workshop)",
+      "source": "art/v3/gen_resource_icons_v3.py --install A (22.12.2026, dokładność ikon perków)",
       "display_scale": 0.25,
       "filter": "linear",
       "_old_size": [
@@ -456,26 +456,6 @@
       "note": "v5: ikona 96×96 → 32 px na ekranie (⅓, filtr liniowy – brak pliku 32 px; listy ×1 = 16 px, ramki boxed 24–88 px)"
     },
     {
-      "id": "icon_key",
-      "file": "assets/sprites/v3/cellar/icon_key.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "ok",
-      "source": "v3: replace/B.SPRITES.cardIconKey.svg.png",
-      "display_scale": 0.25,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
       "id": "demon_portrait",
       "file": "assets/sprites/v3/cellar/demon_portrait.png",
       "size": [
@@ -494,19 +474,6 @@
         20
       ],
       "_old_scale": 3
-    },
-    {
-      "id": "icon_trophy",
-      "file": "assets/sprites/ui/icon_trophy.png",
-      "size": [
-        7,
-        9
-      ],
-      "scale": 3,
-      "frames": 1,
-      "category": "Zasoby",
-      "status": "placeholder",
-      "source": "art/src/icon_trophy.json"
     },
     {
       "id": "theme_9p_avatar",
@@ -1843,43 +1810,49 @@
       "id": "side_cur_v6_blood",
       "file": "assets/ui/side_panel/v6/cur/cur-blood.png",
       "size": [
-        22,
-        24
+        44,
+        48
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "ok",
-      "source": "art/v3/gen_resource_icons.py (22.12.2026, wariant A pikselowy; B gładki: art/v3/src/resource_icons_gladkie)",
-      "note": "ikona waluty Krew w ramce zasobów prawego panelu v6 (ResourceRowJ4); pixel art 21 tokenów, alfa 0/255, Nearest ×2"
+      "source": "art/v3/gen_resource_icons_v3.py --install A (22.12.2026, dokładność ikon perków)",
+      "note": "ikona waluty Krew w ramce zasobów prawego panelu v6 (ResourceRowJ4); pixel art 21 tokenów, alfa 0/255, 44×48 komórek, 1:1 na ekranie",
+      "display_scale": 1.0,
+      "filter": "linear"
     },
     {
       "id": "side_cur_v6_soul",
       "file": "assets/ui/side_panel/v6/cur/cur-soul.png",
       "size": [
-        22,
-        24
+        44,
+        48
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "ok",
-      "source": "art/v3/gen_resource_icons_v2.py (22.12.2026, pikselowe; Złom A / duch A, inne propozycje: scrap_b, scrap_c, soul_b)",
-      "note": "ikona waluty Dusze w ramce zasobów prawego panelu v6 (ResourceRowJ4); zielona (grace-dark/grace – Dusze = łaska), pixel art 21 tokenów, alfa 0/255, Nearest ×2"
+      "source": "art/v3/gen_resource_icons_v3.py --install A (22.12.2026, dokładność ikon perków)",
+      "note": "ikona waluty Dusze w ramce zasobów prawego panelu v6 (ResourceRowJ4); zielona (grace-dark/grace – Dusze = łaska), pixel art 21 tokenów, alfa 0/255, 44×48 komórek, 1:1 na ekranie",
+      "display_scale": 1.0,
+      "filter": "linear"
     },
     {
       "id": "side_cur_v6_slots",
       "file": "assets/ui/side_panel/v6/cur/cur-slots.png",
       "size": [
-        22,
-        24
+        44,
+        48
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "ok",
-      "source": "art/v3/gen_resource_icons_v2.py --install anvil (22.12.2026; kowadło z młotem – motyw icon_perk_masters_workshop)",
-      "note": "trzecia ikona w ramce zasobów prawego panelu v6 (ResourceRowJ4): kowadło z młotem = Złom (autor 22.12.2026: nie zębatka); pixel art 21 tokenów, alfa 0/255, Nearest ×2"
+      "source": "art/v3/gen_resource_icons_v3.py --install A (22.12.2026, dokładność ikon perków)",
+      "note": "trzecia ikona w ramce zasobów prawego panelu v6 (ResourceRowJ4): kowadło z młotem = Złom (autor 22.12.2026: nie zębatka); pixel art 21 tokenów, alfa 0/255, 44×48 komórek, 1:1 na ekranie",
+      "display_scale": 1.0,
+      "filter": "linear"
     },
     {
       "id": "reel_sym_big_blood",
@@ -2192,38 +2165,6 @@
       "note": "v5 panel: ikona wnęki w stanie „wymaga uwagi” (czerwona rampa) – ilustracja HD (filtr liniowy)"
     },
     {
-      "id": "side_icon_lantern",
-      "file": "assets/ui/side_panel/v5/icons_hd/backroom-lantern.png",
-      "size": [
-        66,
-        100
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "v5 panel: ikona wnęki kategorii (szara rampa kamienia) – ilustracja HD (filtr liniowy)"
-    },
-    {
-      "id": "side_icon_lantern_alert",
-      "file": "assets/ui/side_panel/v5/icons_hd/backroom-lantern-alert.png",
-      "size": [
-        66,
-        100
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "v5 panel: ikona wnęki w stanie „wymaga uwagi” (czerwona rampa) – ilustracja HD (filtr liniowy)"
-    },
-    {
       "id": "side_hourglass_v5",
       "file": "assets/ui/side_panel/v5/icons_hd/hourglass.png",
       "size": [
@@ -2266,7 +2207,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_resource_icons.py (22.12.2026, wariant A pikselowy; B gładki: art/v3/src/resource_icons_gladkie)",
+      "source": "art/v3/gen_resource_icons_v3.py --install A (22.12.2026, dokładność ikon perków)",
       "display_scale": 0.375,
       "filter": "linear",
       "_old_size": [
@@ -2326,7 +2267,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_resource_icons_v2.py (22.12.2026, pikselowe; Złom A / duch A, inne propozycje: scrap_b, scrap_c, soul_b)",
+      "source": "art/v3/gen_resource_icons_v3.py --install A (22.12.2026, dokładność ikon perków)",
       "display_scale": 0.375,
       "filter": "linear",
       "_old_size": [
@@ -5114,180 +5055,6 @@
       ]
     },
     {
-      "id": "icon_room_workshop",
-      "file": "assets/sprites/rooms/icon_room_workshop.png",
-      "size": [
-        16,
-        16
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/src/icon_room_workshop.json",
-      "note": "GRIDS.roomWorkshop (16×16): Warsztat (kowadło) – ROOMS, okno Klucza OPEN · WORKSHOP, chip −15% SAND"
-    },
-    {
-      "id": "icon_sacrifice_finger",
-      "file": "assets/sprites/rooms/icon_sacrifice_finger.png",
-      "size": [
-        16,
-        16
-      ],
-      "scale": 4,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/src/icon_sacrifice_finger.json",
-      "note": "GRIDS.sacrificeFinger: karta Kaplicy, krew pełna (kikut, krople) – ×4 w ramce"
-    },
-    {
-      "id": "icon_sacrifice_finger_mini",
-      "file": "assets/sprites/rooms/icon_sacrifice_finger_mini.png",
-      "size": [
-        8,
-        8
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/src/icon_sacrifice_finger_mini.json",
-      "note": "GRIDS.sacrificeFingerMini (8×8): PenaltyBadge w HUD, bez krwi (oba tryby)"
-    },
-    {
-      "id": "icon_sacrifice_ear",
-      "file": "assets/sprites/rooms/icon_sacrifice_ear.png",
-      "size": [
-        16,
-        16
-      ],
-      "scale": 4,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/src/icon_sacrifice_ear.json",
-      "note": "GRIDS.sacrificeEar: karta Kaplicy, krew pełna (kikut, krople) – ×4 w ramce"
-    },
-    {
-      "id": "icon_sacrifice_ear_mini",
-      "file": "assets/sprites/rooms/icon_sacrifice_ear_mini.png",
-      "size": [
-        8,
-        8
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/src/icon_sacrifice_ear_mini.json",
-      "note": "GRIDS.sacrificeEarMini (8×8): PenaltyBadge w HUD, bez krwi (oba tryby)"
-    },
-    {
-      "id": "icon_sacrifice_eye",
-      "file": "assets/sprites/rooms/icon_sacrifice_eye.png",
-      "size": [
-        16,
-        16
-      ],
-      "scale": 4,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/src/icon_sacrifice_eye.json",
-      "note": "GRIDS.sacrificeEye: karta Kaplicy, krew pełna (kikut, krople) – ×4 w ramce"
-    },
-    {
-      "id": "icon_sacrifice_eye_mini",
-      "file": "assets/sprites/rooms/icon_sacrifice_eye_mini.png",
-      "size": [
-        8,
-        8
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/src/icon_sacrifice_eye_mini.json",
-      "note": "GRIDS.sacrificeEyeMini (8×8): PenaltyBadge w HUD, bez krwi (oba tryby)"
-    },
-    {
-      "id": "icon_sacrifice_hand",
-      "file": "assets/sprites/rooms/icon_sacrifice_hand.png",
-      "size": [
-        16,
-        16
-      ],
-      "scale": 4,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/src/icon_sacrifice_hand.json",
-      "note": "GRIDS.sacrificeHand: karta Kaplicy, krew pełna (kikut, krople) – ×4 w ramce"
-    },
-    {
-      "id": "icon_sacrifice_hand_mini",
-      "file": "assets/sprites/rooms/icon_sacrifice_hand_mini.png",
-      "size": [
-        8,
-        8
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/src/icon_sacrifice_hand_mini.json",
-      "note": "GRIDS.sacrificeHandMini (8×8): PenaltyBadge w HUD, bez krwi (oba tryby)"
-    },
-    {
-      "id": "icon_sacrifice_leg_mini",
-      "file": "assets/sprites/rooms/icon_sacrifice_leg_mini.png",
-      "size": [
-        8,
-        8
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/src/icon_sacrifice_leg_mini.json",
-      "note": "D249 Noga (8×8 ×2): znaczek kary w HUD (PenaltyStack) i Lombardzie Ciała, bez krwi (oba tryby)"
-    },
-    {
-      "id": "icon_sacrifice_head_mini",
-      "file": "assets/sprites/rooms/icon_sacrifice_head_mini.png",
-      "size": [
-        8,
-        8
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/src/icon_sacrifice_head_mini.json",
-      "note": "D249 Głowa (8×8 ×2): znaczek kary w HUD (PenaltyStack) i Lombardzie Ciała, bez krwi (oba tryby)"
-    },
-    {
-      "id": "sacrifice_splash",
-      "file": "assets/sprites/v3/backroom/sacrifice-splash.png",
-      "size": [
-        231,
-        132
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Rooms/sacrifice-splash.svg",
-      "note": "GRIDS.sacrificeSplash (32×20): rozbryzg na oddanej karcie – tylko krew pełna (w reduced ukryty)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        32,
-        20
-      ]
-    },
-    {
       "id": "counter_desk",
       "file": "assets/sprites/v3/workshop/counter/counter.png",
       "size": [
@@ -5368,27 +5135,6 @@
       "_old_size": [
         14,
         12
-      ],
-      "_old_scale": 5
-    },
-    {
-      "id": "counter_item_ransom",
-      "file": "assets/sprites/v3/workshop/counter/item-ransom.png",
-      "size": [
-        220,
-        260
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Lada",
-      "status": "ok",
-      "source": "v3: assets/Counter/item-ransom.png",
-      "note": "towar ×5: Okup",
-      "display_scale": 0.25,
-      "filter": "linear",
-      "_old_size": [
-        11,
-        13
       ],
       "_old_scale": 5
     },
@@ -5498,472 +5244,6 @@
       "_old_scale": 3
     },
     {
-      "id": "map_floor",
-      "file": "assets/sprites/v3/backroom/map-floor.png",
-      "size": [
-        1416,
-        960
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-floor.png",
-      "note": "posadzka mapy 1416×960 – plik systemu jest już w skali ekranu (×1)",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "map_choir_0",
-      "file": "assets/sprites/v3/backroom/map-choir-0.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-choir-0.png",
-      "note": "Chór: ławy z 0 śpiewającymi (stan)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_choir_1",
-      "file": "assets/sprites/v3/backroom/map-choir-1.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-choir-1.png",
-      "note": "Chór: ławy z 1 śpiewającymi (stan)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_choir_2",
-      "file": "assets/sprites/v3/backroom/map-choir-2.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-choir-2.png",
-      "note": "Chór: ławy z 2 śpiewającymi (stan)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_choir_3",
-      "file": "assets/sprites/v3/backroom/map-choir-3.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-choir-3.png",
-      "note": "Chór: ławy z 3 śpiewającymi (stan)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_choir_4",
-      "file": "assets/sprites/v3/backroom/map-choir-4.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-choir-4.png",
-      "note": "Chór: ławy z 4 śpiewającymi (stan)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_choir_5",
-      "file": "assets/sprites/v3/backroom/map-choir-5.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-choir-5.png",
-      "note": "Chór: ławy z 5 śpiewającymi (stan)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_hooks_0",
-      "file": "assets/sprites/v3/backroom/map-hooks-0.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-hooks-0.png",
-      "note": "Haki z 0 Trofeami (stan)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_hooks_1",
-      "file": "assets/sprites/v3/backroom/map-hooks-1.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-hooks-1.png",
-      "note": "Haki z 1 Trofeami (stan)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_hooks_2",
-      "file": "assets/sprites/v3/backroom/map-hooks-2.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-hooks-2.png",
-      "note": "Haki z 2 Trofeami (stan)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_alembic",
-      "file": "assets/sprites/v3/backroom/map-alembic-0.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-alembic-0.png",
-      "note": "Alembik – klatka 0 (praca: animacja Animatora)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_furnace",
-      "file": "assets/sprites/v3/backroom/map-furnace-0.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-furnace-0.png",
-      "note": "Piec – klatka 0 (ogień: animacja Animatora)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_tray",
-      "file": "assets/sprites/v3/backroom/map-tray.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-tray.png",
-      "note": "Taca Trofeów",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_scrapyard",
-      "file": "assets/sprites/v3/backroom/map-scrapyard.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-scrapyard.png",
-      "note": "Złomowisko niezbudowane (zarys, BUILD)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_workshop",
-      "file": "assets/sprites/v3/backroom/map-workshop.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-workshop.png",
-      "note": "Warsztat zamknięty (kłódka)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_chapel",
-      "file": "assets/sprites/v3/backroom/map-chapel.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-chapel.png",
-      "note": "Kaplica zamknięta (kłódka)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_chapel_open",
-      "file": "assets/sprites/v3/backroom/map-chapel-open-0.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-chapel-open-0.png",
-      "note": "Kaplica otwarta – klatka 0 (świece: animacja Animatora)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_pawnshop",
-      "file": "assets/sprites/v3/backroom/map-chapel-open-0.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "v3: assets/Backroom/map-chapel-open-0.png",
-      "note": "D249 Lombard Ciała na mapie Zaplecza (otwarty od startu) – TYMCZASOWO obiekt Kaplicy (do narysowania: lada lombardu)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "alias_of": "map_chapel_open"
-    },
-    {
-      "id": "map_pawnshop_locked",
-      "file": "assets/sprites/v3/backroom/map-chapel.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "v3: assets/Backroom/map-chapel.png",
-      "note": "D249: stan zamknięty (Lombard jest od startu – tylko dla kompletu art_locked) – TYMCZASOWO Kaplica",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "alias_of": "map_chapel"
-    },
-    {
-      "id": "map_pawnshop_work",
-      "file": "assets/sprites/v3/backroom/map-chapel-open-0.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "v3: assets/Backroom/map-chapel-open-0.png",
-      "note": "D249: stan otwarty/pracujący (art_work) – TYMCZASOWO Kaplica otwarta",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "alias_of": "map_chapel_open"
-    },
-    {
-      "id": "map_door",
-      "file": "assets/sprites/v3/backroom/door.png",
-      "size": [
-        216,
-        360
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/door.png",
-      "note": "drzwi na ścianie (Próg – M6)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        36,
-        60
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_scrapyard_built",
-      "file": "assets/sprites/v3/backroom/map-scrapyard-built.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-scrapyard-built.png",
-      "note": "WŁASNE (DO NARYSOWANIA): Złomowisko zbudowane – hałda w rdzy, dźwig w żelazie; klatka 0 dla scrapyard_work",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_workshop_open",
-      "file": "assets/sprites/v3/backroom/map-workshop-open.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-workshop-open.png",
-      "note": "WŁASNE (DO NARYSOWANIA, D14b): Warsztat otwarty – kłódka zdjęta, szafka z narzędziami, blat z drewna",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
       "id": "icon_chip_frenzy",
       "file": "assets/sprites/v3/e6/chip_frenzy.png",
       "size": [
@@ -6006,236 +5286,6 @@
         16
       ],
       "_old_scale": 5
-    },
-    {
-      "id": "icon_chip_workshop",
-      "file": "assets/sprites/rooms/icon_room_workshop.png",
-      "size": [
-        16,
-        16
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/src/icon_room_workshop.json",
-      "alias_of": "icon_room_workshop",
-      "note": "EffectChip stały −15% SAND po otwarciu Warsztatu (D14b)"
-    },
-    {
-      "id": "icon_key_opt_workshop",
-      "file": "assets/sprites/rooms/icon_room_workshop.png",
-      "size": [
-        16,
-        16
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/src/icon_room_workshop.json",
-      "alias_of": "icon_room_workshop",
-      "note": "KeyChoicePopup: OPEN · WORKSHOP (D1), ×2"
-    },
-    {
-      "id": "icon_key_opt_slot",
-      "file": "assets/sprites/v3/resources/slot.png",
-      "size": [
-        112,
-        88
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zasoby",
-      "status": "ok",
-      "source": "v3: assets/Sprites/slot.png",
-      "alias_of": "icon_slot",
-      "note": "KeyChoicePopup: +1 SLOT (D1), ×2",
-      "display_scale": 0.25,
-      "filter": "linear",
-      "_old_size": [
-        14,
-        11
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "map_alembic_work",
-      "file": "assets/anim/map/map_alembic_work.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        288
-      ],
-      "frames": 6,
-      "fps": 6,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/map/map.tres",
-      "animations": [
-        "alembic_work"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-alembic-0.png, map-alembic-1.png, map-alembic-2.png, map-alembic-3.png, map-alembic-4.png, map-alembic-5.png",
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "map_chapel_candles",
-      "file": "assets/anim/map/map_chapel_candles.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        288
-      ],
-      "frames": 2,
-      "fps": 2,
-      "loop": true,
-      "durations": [
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/map/map.tres",
-      "animations": [
-        "chapel_candles"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-chapel-open-0.png, map-chapel-open-1.png",
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "map_chapel_unlock",
-      "file": "assets/anim/map/map_chapel_unlock.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        288
-      ],
-      "frames": 6,
-      "fps": 6,
-      "loop": false,
-      "durations": [
-        2,
-        1,
-        1,
-        1,
-        1,
-        2
-      ],
-      "hit_frame": 5,
-      "gore": "none",
-      "spriteframes": "assets/anim/map/map.tres",
-      "animations": [
-        "chapel_unlock"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/map/map_chapel_unlock.png (klatki 256, wycinek (24, 24, 231, 231) → 288×288 = kompozycja statyk map-* z G1)",
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "map_furnace_burn",
-      "file": "assets/anim/map/map_furnace_burn.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        288
-      ],
-      "frames": 4,
-      "fps": 4,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/map/map.tres",
-      "animations": [
-        "furnace_burn"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-furnace-0.png, map-furnace-1.png, map-furnace-2.png, map-furnace-3.png",
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "map_scrapyard_work",
-      "file": "assets/anim/map/map_scrapyard_work.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        288
-      ],
-      "frames": 4,
-      "fps": 4,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/map/map.tres",
-      "animations": [
-        "scrapyard_work"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/map/map_scrapyard_work.png (klatki 256, wycinek (24, 24, 231, 231) → 288×288 = kompozycja statyk map-* z G1)",
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "map_workshop_unlock",
-      "file": "assets/anim/map/map_workshop_unlock.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        288
-      ],
-      "frames": 6,
-      "fps": 6,
-      "loop": false,
-      "durations": [
-        2,
-        1,
-        1,
-        1,
-        1,
-        2
-      ],
-      "hit_frame": 5,
-      "gore": "none",
-      "spriteframes": "assets/anim/map/map.tres",
-      "animations": [
-        "workshop_unlock"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/map/map_workshop_unlock.png (klatki 256, wycinek (24, 24, 231, 231) → 288×288 = kompozycja statyk map-* z G1)",
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear"
     },
     {
       "id": "crystal_glint_garnet",
@@ -6560,28 +5610,6 @@
       "note": "Z08 (D220): towar Lady SITO – placeholder ikoną Sita 64 px; DO NARYSOWANIA towar Lady w skali towarów E6"
     },
     {
-      "id": "counter_ransom",
-      "file": "assets/sprites/v3/workshop/counter/item-ransom.png",
-      "size": [
-        220,
-        260
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Lada",
-      "status": "ok",
-      "source": "v3: assets/Counter/item-ransom.png",
-      "alias_of": "counter_item_ransom",
-      "note": "towar Lady (D186: grafiki bardziej szczegółowe) – display_scale z 0,25 na ~0,45",
-      "display_scale": 0.45,
-      "filter": "linear",
-      "_old_size": [
-        11,
-        13
-      ],
-      "_old_scale": 5
-    },
-    {
       "id": "counter_grace",
       "file": "assets/ui/shop/item_grace.png",
       "size": [
@@ -6840,139 +5868,6 @@
       "_old_scale": 2
     },
     {
-      "id": "chip_workshop",
-      "file": "assets/sprites/rooms/icon_room_workshop.png",
-      "size": [
-        16,
-        16
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/src/icon_room_workshop.json",
-      "alias_of": "icon_room_workshop",
-      "note": "M4 faza B: EffectChip Warsztatu (−15% piasku)"
-    },
-    {
-      "id": "sacrifice_finger_32",
-      "file": "assets/sprites/v3/backroom/sacrifice-finger.png",
-      "size": [
-        116,
-        90
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Rooms/sacrifice-finger.svg",
-      "alias_of": "icon_sacrifice_finger",
-      "note": "M4 faza B: id z data/sacrifices.json (chip.icon_id) – karta Kaplicy, plakietka kary",
-      "display_scale": 0.625,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ]
-    },
-    {
-      "id": "sacrifice_ear_32",
-      "file": "assets/sprites/v3/backroom/sacrifice-ear.png",
-      "size": [
-        87,
-        127
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Rooms/sacrifice-ear.svg",
-      "alias_of": "icon_sacrifice_ear",
-      "note": "M4 faza B: id z data/sacrifices.json (chip.icon_id) – karta Kaplicy, plakietka kary",
-      "display_scale": 0.625,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ]
-    },
-    {
-      "id": "sacrifice_eye_32",
-      "file": "assets/sprites/v3/backroom/sacrifice-eye.png",
-      "size": [
-        109,
-        126
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Rooms/sacrifice-eye.svg",
-      "alias_of": "icon_sacrifice_eye",
-      "note": "M4 faza B: id z data/sacrifices.json (chip.icon_id) – karta Kaplicy, plakietka kary",
-      "display_scale": 0.625,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ]
-    },
-    {
-      "id": "sacrifice_hand_32",
-      "file": "assets/sprites/v3/backroom/sacrifice-hand.png",
-      "size": [
-        112,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Rooms/sacrifice-hand.svg",
-      "alias_of": "icon_sacrifice_hand",
-      "note": "M4 faza B: id z data/sacrifices.json (chip.icon_id) – karta Kaplicy, plakietka kary",
-      "display_scale": 0.625,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ]
-    },
-    {
-      "id": "sacrifice_leg_32",
-      "file": "assets/sprites/v3/backroom/sacrifice-hand.png",
-      "size": [
-        112,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "v3: assets/Rooms/sacrifice-hand.svg",
-      "alias_of": "sacrifice_hand_32",
-      "note": "D249 Lombard Ciała: Noga – TYMCZASOWO grafika Dłoni (do narysowania: noga v3); chip.icon_id z data/sacrifices.json",
-      "display_scale": 0.625,
-      "filter": "linear"
-    },
-    {
-      "id": "sacrifice_head_32",
-      "file": "assets/sprites/v3/backroom/trophy-mask.png",
-      "size": [
-        110,
-        110
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "v3: assets/Backroom/trophy-mask.png",
-      "note": "D249 Lombard Ciała: Głowa – TYMCZASOWO maska Trofeum (twarz zakryta, zasada 13; do narysowania: głowa v3)",
-      "display_scale": 0.625,
-      "filter": "linear",
-      "alias_of": "trophy_mask"
-    },
-    {
       "id": "part_scrap_32",
       "file": "assets/sprites/ui/icon_scrap.png",
       "size": [
@@ -6986,204 +5881,6 @@
       "source": "art/src/icon_scrap.json",
       "alias_of": "icon_scrap",
       "note": "M4 faza B: id z data/parts (icon_id)"
-    },
-    {
-      "id": "map_choir",
-      "file": "assets/sprites/v3/backroom/map-choir-0.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-choir-0.png",
-      "alias_of": "map_choir_0",
-      "note": "M4 faza B: id z data/rooms (art_locked/art_idle)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_hooks",
-      "file": "assets/sprites/v3/backroom/map-hooks-0.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-hooks-0.png",
-      "alias_of": "map_hooks_0",
-      "note": "M4 faza B: id z data/rooms (art_locked/art_idle)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_workshop_locked",
-      "file": "assets/sprites/v3/backroom/map-workshop.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-workshop.png",
-      "alias_of": "map_workshop",
-      "note": "M4 faza B: id z data/rooms (art_locked/art_idle)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_chapel_locked",
-      "file": "assets/sprites/v3/backroom/map-chapel.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-chapel.png",
-      "alias_of": "map_chapel",
-      "note": "M4 faza B: id z data/rooms (art_locked/art_idle)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_scrapyard_locked",
-      "file": "assets/sprites/v3/backroom/map-scrapyard.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-scrapyard.png",
-      "alias_of": "map_scrapyard",
-      "note": "M4 faza B: id z data/rooms (art_locked/art_idle)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_choir_locked",
-      "file": "assets/sprites/v3/backroom/map-choir-0.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-choir-0.png",
-      "alias_of": "map_choir_0",
-      "note": "M4 faza B: id z data/rooms (art_locked/art_idle)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_alembic_locked",
-      "file": "assets/sprites/v3/backroom/map-alembic-0.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-alembic-0.png",
-      "alias_of": "map_alembic",
-      "note": "M4 faza B: id z data/rooms (art_locked/art_idle)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_furnace_locked",
-      "file": "assets/sprites/v3/backroom/map-furnace-0.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-furnace-0.png",
-      "alias_of": "map_furnace",
-      "note": "M4 faza B: id z data/rooms (art_locked/art_idle)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_hooks_locked",
-      "file": "assets/sprites/v3/backroom/map-hooks-0.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-hooks-0.png",
-      "alias_of": "map_hooks_0",
-      "note": "M4 faza B: id z data/rooms (art_locked/art_idle)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
     },
     {
       "id": "theme_9p_room_wall",
@@ -7379,144 +6076,6 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/src/theme_9p_select.json"
-    },
-    {
-      "id": "map_workshop_work",
-      "file": "assets/sprites/v3/backroom/map-workshop-open.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-workshop-open.png",
-      "alias_of": "map_workshop_open",
-      "note": "M4 faza B: id z data/rooms (art_work) – stan otwarty/pracujący bez taśmy (Q-088)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_chapel_work",
-      "file": "assets/sprites/v3/backroom/map-chapel-open-0.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-chapel-open-0.png",
-      "alias_of": "map_chapel_open",
-      "note": "M4 faza B: id z data/rooms (art_work) – stan otwarty/pracujący bez taśmy (Q-088)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_furnace_work",
-      "file": "assets/sprites/v3/backroom/map-furnace-0.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-furnace-0.png",
-      "alias_of": "map_furnace",
-      "note": "M4 faza B: id z data/rooms (art_work) – stan otwarty/pracujący bez taśmy (Q-088)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_choir_work",
-      "file": "assets/sprites/v3/backroom/map-choir-0.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-choir-0.png",
-      "alias_of": "map_choir_0",
-      "note": "M4 faza B: id z data/rooms (art_work) – stan otwarty/pracujący bez taśmy (Q-088)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "map_hooks_work",
-      "file": "assets/sprites/v3/backroom/map-hooks-0.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-hooks-0.png",
-      "alias_of": "map_hooks_0",
-      "note": "M4 faza B: id z data/rooms (art_work) – stan otwarty/pracujący bez taśmy (Q-088)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "icon_room_alembic",
-      "file": "assets/sprites/rooms/icon_room_alembic.png",
-      "size": [
-        16,
-        16
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/src/icon_room_alembic.json",
-      "note": "Alembik (miedziana kopuła, kocioł, płomień) – ROOMS, 16×16 ×2"
-    },
-    {
-      "id": "icon_room_choir",
-      "file": "assets/sprites/rooms/icon_room_choir.png",
-      "size": [
-        16,
-        16
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/src/icon_room_choir.json",
-      "note": "Chór (ławka z oparciem, świece) – ROOMS, mapa Zaplecza, 16×16 ×2"
     },
     {
       "id": "machine_acid_vat",
@@ -11012,254 +9571,6 @@
       "note": "pętla stania 8 kl. · 8 fps · 2.12 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Handlarz – 2,1 s + opadający worek"
     },
     {
-      "id": "hooks_hook",
-      "file": "assets/sprites/v3/backroom/hook.png",
-      "size": [
-        72,
-        136
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/hook.png",
-      "note": "hak 9×17 ×4 = 36×68 (ScreenHooks), Trofeum wisi od wiersza 13",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        9,
-        17
-      ],
-      "_old_scale": 4
-    },
-    {
-      "id": "furnace_cold",
-      "file": "assets/sprites/v3/backroom/furnace-cold.png",
-      "size": [
-        480,
-        480
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/furnace-cold.png",
-      "note": "Piec zimny 48×48 ×5 = 240×240",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 5
-    },
-    {
-      "id": "furnace_burn_0",
-      "file": "assets/sprites/v3/backroom/furnace-burn-0.png",
-      "size": [
-        480,
-        480
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/furnace-burn-0.png",
-      "note": "Piec pali – klatka 0 (taśma `furnace_burn` 4 kl. – Animator)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 5
-    },
-    {
-      "id": "trophy_tooth",
-      "file": "assets/sprites/v3/backroom/trophy-tooth.png",
-      "size": [
-        90,
-        100
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/trophy-tooth.png",
-      "note": "Ząb (zwykłe Trofeum); ×5 na haku i w karcie tacy, ×3–×4 na mapie i w +1 TROPHY",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        9,
-        10
-      ],
-      "_old_scale": 5
-    },
-    {
-      "id": "trophy_mask",
-      "file": "assets/sprites/v3/backroom/trophy-mask.png",
-      "size": [
-        110,
-        110
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/trophy-mask.png",
-      "note": "Maska (zwykłe Trofeum); ×5 na haku i w karcie tacy, ×3–×4 na mapie i w +1 TROPHY",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        11,
-        11
-      ],
-      "_old_scale": 5
-    },
-    {
-      "id": "trophy_hair",
-      "file": "assets/sprites/v3/backroom/trophy-hair.png",
-      "size": [
-        100,
-        130
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/trophy-hair.png",
-      "note": "Pukiel włosów (zwykłe Trofeum); ×5 na haku i w karcie tacy, ×3–×4 na mapie i w +1 TROPHY",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        10,
-        13
-      ],
-      "_old_scale": 5
-    },
-    {
-      "id": "trophy_clock",
-      "file": "assets/sprites/v3/backroom/trophy-clock.png",
-      "size": [
-        100,
-        110
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/trophy-clock.png",
-      "note": "Zegar – specjalne Trofeum Zegarmistrza; ×5 na haku i w karcie tacy, ×3–×4 na mapie i w +1 TROPHY",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        10,
-        11
-      ],
-      "_old_scale": 5
-    },
-    {
-      "id": "trophy_glass",
-      "file": "assets/sprites/v3/backroom/trophy-glass.png",
-      "size": [
-        90,
-        110
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/trophy-glass.png",
-      "note": "Klepsydra Naznaczonego (nie wisi, spalenie +2 lata); ×5 na haku i w karcie tacy, ×3–×4 na mapie i w +1 TROPHY",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        9,
-        11
-      ],
-      "_old_scale": 5
-    },
-    {
-      "id": "trophy_hammer",
-      "file": "assets/sprites/v3/backroom/trophy-hammer.png",
-      "size": [
-        100,
-        110
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/trophy-hammer.png",
-      "note": "Młot – specjalne Trofeum Kowala (spalenie: Złom); bez krwi – bez wariantu _reduced; ×5 jak Trofea systemu",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        11,
-        11
-      ]
-    },
-    {
-      "id": "trophy_purse",
-      "file": "assets/sprites/v3/backroom/trophy-purse.png",
-      "size": [
-        100,
-        110
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/trophy-purse.png",
-      "note": "Sakiewka – specjalne Trofeum Lichwiarza (spalenie: Krew); bez krwi – bez wariantu _reduced; ×5 jak Trofea systemu",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        11,
-        12
-      ]
-    },
-    {
-      "id": "trophy_deck",
-      "file": "assets/sprites/v3/backroom/trophy-deck.png",
-      "size": [
-        100,
-        110
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/trophy-deck.png",
-      "note": "Talia – specjalne Trofeum Hazardzisty (spalenie: darmowa Koperta); bez krwi – bez wariantu _reduced; ×5 jak Trofea systemu",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        11,
-        13
-      ]
-    },
-    {
-      "id": "trophy_rosary",
-      "file": "assets/sprites/v3/backroom/trophy-rosary.png",
-      "size": [
-        100,
-        110
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/trophy-rosary.png",
-      "note": "Różaniec – specjalne Trofeum Kapłana (spalenie: pomocnik z Chóru); bez krwi – bez wariantu _reduced; ×5 jak Trofea systemu",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        11,
-        15
-      ]
-    },
-    {
       "id": "icon_special_clockmaker",
       "file": "assets/sprites/v3/cellar/icon_special_clockmaker.png",
       "size": [
@@ -11428,32 +9739,6 @@
       "_old_scale": 2
     },
     {
-      "id": "theme_9p_trophy_card_rare",
-      "file": "assets/theme/9p_trophy_card_rare.png",
-      "size": [
-        15,
-        15
-      ],
-      "scale": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/theme/gen_theme.py",
-      "note": "Karta specjalnego Trofeum / +1 TROPHY ! (M7) – 9-patch z CSS makiety ScreenHooks"
-    },
-    {
-      "id": "theme_9p_trophy_card_on",
-      "file": "assets/theme/9p_trophy_card_on.png",
-      "size": [
-        15,
-        15
-      ],
-      "scale": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/theme/gen_theme.py",
-      "note": "Wybrana karta Trofeum (M7) – 9-patch z CSS makiety ScreenHooks"
-    },
-    {
       "id": "theme_9p_sum_blood",
       "file": "assets/theme/9p_sum_blood.png",
       "size": [
@@ -11478,120 +9763,6 @@
       "status": "placeholder",
       "source": "art/theme/gen_theme.py",
       "note": "Wykrzyknik specjalnego Trofeum (M7) – 9-patch z CSS makiety ScreenHooks"
-    },
-    {
-      "id": "furnace_burn",
-      "file": "assets/anim/furnace/furnace_burn.png",
-      "category": "Animacje",
-      "size": [
-        256,
-        256
-      ],
-      "frames": 4,
-      "fps": 6,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/furnace/furnace.tres",
-      "animations": [
-        "burn"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/furnace/furnace_burn.png",
-      "filter": "linear"
-    },
-    {
-      "id": "furnace_flare",
-      "file": "assets/anim/furnace/furnace_flare.png",
-      "category": "Animacje",
-      "size": [
-        256,
-        256
-      ],
-      "frames": 8,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        2
-      ],
-      "hit_frame": 1,
-      "gore": "none",
-      "spriteframes": "assets/anim/furnace/furnace.tres",
-      "animations": [
-        "flare"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/furnace/furnace_flare.png",
-      "filter": "linear"
-    },
-    {
-      "id": "trophy_pop_special",
-      "file": "assets/anim/trophy/trophy_pop_special.png",
-      "category": "Animacje",
-      "size": [
-        124,
-        136
-      ],
-      "frames": 5,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        2,
-        2,
-        2,
-        2,
-        3
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/trophy/trophy.tres",
-      "animations": [
-        "pop_special"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/trophy/trophy_pop_special.png",
-      "filter": "linear"
-    },
-    {
-      "id": "trophy_pop",
-      "file": "assets/anim/trophy/trophy_pop.png",
-      "category": "Animacje",
-      "size": [
-        111,
-        124
-      ],
-      "frames": 5,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        2,
-        2,
-        2,
-        2,
-        3
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/trophy/trophy.tres",
-      "animations": [
-        "pop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/trophy/trophy_pop.png",
-      "filter": "linear"
     },
     {
       "id": "plinth_2",
@@ -17622,14 +15793,14 @@
       "file": "assets/ui/form/form_worker_1.png",
       "size": [
         600,
-        582
+        620
       ],
       "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_char_forms.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Karta pracownika na wyborze postaci (CharInfoBody, układ 1): papier i pasek jak druki UNDEVIL INC. Bez tekstów.",
+      "note": "Karta pracownika „AKTA OSOBOWE P-0n” (CharInfoBody, układ 1): papier, pasek i oderwane brzegi jak druk poziomu. Bez tekstów.",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -17645,7 +15816,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_char_forms.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Karta pracownika na wyborze postaci (CharInfoBody, układ 2): papier i pasek jak druki UNDEVIL INC. Bez tekstów.",
+      "note": "Karta pracownika „AKTA OSOBOWE P-0n” (CharInfoBody, układ 2): papier, pasek i oderwane brzegi jak druk poziomu. Bez tekstów.",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -17654,14 +15825,14 @@
       "file": "assets/ui/form/form_worker_3.png",
       "size": [
         600,
-        574
+        610
       ],
       "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_char_forms.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Karta pracownika na wyborze postaci (CharInfoBody, układ 3): papier i pasek jak druki UNDEVIL INC. Bez tekstów.",
+      "note": "Karta pracownika „AKTA OSOBOWE P-0n” (CharInfoBody, układ 3): papier, pasek i oderwane brzegi jak druk poziomu. Bez tekstów.",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -34844,86 +33015,6 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-needle-chair (19.11.2026)",
       "note": "Maszyna w podglądzie Warsztatu – v6: idle w skali całkowitej"
-    },
-    {
-      "id": "backroom_panorama",
-      "file": "assets/sprites/v3/scenes/backroom-panorama.png",
-      "size": [
-        1880,
-        900
-      ],
-      "scale": 1,
-      "display_scale": 1.0,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Scenes/backroom-panorama.webp",
-      "note": "panorama krypty Zaplecza 1:1 od (20,90) – ekran Zaplecza (szyldy w UI)"
-    },
-    {
-      "id": "scene_choir",
-      "file": "assets/sprites/v3/scenes/scene-choir.png",
-      "size": [
-        760,
-        780
-      ],
-      "scale": 1,
-      "display_scale": 1.0,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Scenes/scene-choir.webp",
-      "note": "Chór – ilustracja lewego panelu (kadr 596×856, cover)"
-    },
-    {
-      "id": "scene_hooks",
-      "file": "assets/sprites/v3/scenes/scene-hooks.png",
-      "size": [
-        760,
-        780
-      ],
-      "scale": 1,
-      "display_scale": 1.0,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Scenes/scene-hooks.webp",
-      "note": "Hakownia i Piec – ilustracja lewego panelu (cover)"
-    },
-    {
-      "id": "scene_chapel",
-      "file": "assets/sprites/v3/scenes/scene-chapel.png",
-      "size": [
-        760,
-        780
-      ],
-      "scale": 1,
-      "display_scale": 1.0,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Scenes/scene-chapel.webp",
-      "note": "Kaplica – ołtarz, ilustracja lewego panelu (cover)"
-    },
-    {
-      "id": "alembic_scene_demon",
-      "file": "assets/sprites/v3/scenes/alembic-scene-demon.png",
-      "size": [
-        1520,
-        1560
-      ],
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v7 (10.11.2026): złożone art/v3/gen_demon_v7.py – v6 Scenes/alembic-scene-empty.webp + Demon/p1/full ×1,40 (oś 300)",
-      "note": "Alembik z Zawoalowanym – ilustracja lewego panelu (cover); koncept Alembiku do zmiany wg autora"
     },
     {
       "id": "choir_loft",
@@ -54017,7 +52108,7 @@
       "file": "assets/ui/shop/shop_note_wide.png",
       "size": [
         620,
-        198
+        204
       ],
       "scale": 1,
       "frames": 1,
@@ -54033,7 +52124,7 @@
       "file": "assets/ui/shop/shop_note_tall.png",
       "size": [
         430,
-        254
+        256
       ],
       "scale": 1,
       "frames": 1,
@@ -55053,7 +53144,23 @@
       "file": "assets/ui/form/form_report.png",
       "size": [
         800,
-        830
+        866
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Druk UNDEVIL INC. 800 px – raport ze zlecenia (SummarySheet): papier jak form_choice, pasek premii, pole pieczątki. Bez tekstów.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "form_report_fail",
+      "file": "assets/ui/form/form_report_fail.png",
+      "size": [
+        800,
+        866
       ],
       "scale": 1,
       "frames": 1,
@@ -55302,7 +53409,7 @@
       "file": "assets/sprites/v3/scar_tree/file-folder.png",
       "size": [
         1377,
-        922
+        930
       ],
       "scale": 1,
       "frames": 1,
@@ -55330,11 +53437,43 @@
       "filter": "linear"
     },
     {
+      "id": "staff_file_sheet_2",
+      "file": "assets/sprites/v3/scar_tree/file-sheet-2.png",
+      "size": [
+        1298,
+        860
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Akta pracownika: kartka działu (pasek firmy, 6 linijek, otwory na oczka); teksty rysuje gra.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "staff_file_sheet_3",
+      "file": "assets/sprites/v3/scar_tree/file-sheet-3.png",
+      "size": [
+        1298,
+        860
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Akta pracownika: kartka działu (pasek firmy, 6 linijek, otwory na oczka); teksty rysuje gra.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
       "id": "staff_file_account",
       "file": "assets/sprites/v3/scar_tree/file-account.png",
       "size": [
         406,
-        152
+        210
       ],
       "scale": 1,
       "frames": 1,
@@ -55350,7 +53489,7 @@
       "file": "assets/sprites/v3/scar_tree/file-reset.png",
       "size": [
         620,
-        448
+        492
       ],
       "scale": 1,
       "frames": 1,
@@ -55587,33 +53726,33 @@
       "id": "credit_hour_offer",
       "file": "assets/sprites/v3/credit_hour/credit-hour-offer.png",
       "size": [
-        220,
-        260
+        184,
+        216
       ],
       "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
       "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Weksel – przycisk oferty na ścianie Piwnicy; teksty i pasek czasu rysuje gra.",
+      "note": "Kwit „KREDYT N-0” – przycisk oferty na ścianie Piwnicy; papier jak druk poziomu; teksty i pasek czasu rysuje gra.",
       "filter": "linear",
-      "display_scale": 0.7
+      "display_scale": 1.0
     },
     {
       "id": "credit_hour_offer_halo",
       "file": "assets/sprites/v3/credit_hour/credit-hour-offer-halo.png",
       "size": [
-        300,
-        340
+        240,
+        272
       ],
       "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
       "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Poświata najechania weksla (40 px z każdej strony).",
+      "note": "Poświata najechania kwitu (28 px z każdej strony).",
       "filter": "linear",
-      "display_scale": 0.7
+      "display_scale": 1.0
     },
     {
       "id": "credit_hour_nail",
@@ -55659,7 +53798,23 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Druk wniosku 60-H: papier i pasek jak druki Ocalonego, pole podpisu i pieczątki.",
+      "note": "Wniosek o nadgodziny N-1: papier, pasek i oderwane brzegi jak druk poziomu, przerywane pola podpisu i pieczątki.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "form_credit_tip",
+      "file": "assets/ui/form/form_credit_tip.png",
+      "size": [
+        380,
+        212
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Dymek kwitu „KREDYT N-0” (CreditHourOffer): mały druk z paskiem. Bez tekstów.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -55947,7 +54102,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/cut_icon_sheet.py z art/v3/src/staff_tabs_wzorzec.png (generator, 22.12.2026 – ROBOCZE)",
-      "note": "Znak resetu na kamieniu przy Udziałach w Aktach (StaffFileStone)."
+      "note": "Znak resetu w papierowym polu RESET na kwicie Udziałów (StaffFileAccount)."
     },
     {
       "id": "staff_reset_stone",
@@ -55961,7 +54116,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_staff_file.py stone (z assets/sprites/v3/shop/shop-slot-frame.png, 22.12.2026 – ROBOCZE)",
-      "note": "Kamień resetu w Aktach (StaffFileStone): ramka towaru z Lady bez plakietki ceny.",
+      "note": "Dawny kamień resetu w Aktach – od 22.12.2026 nieużywany (papierowe pole RESET, StaffFileButton).",
       "display_scale": 0.8028,
       "filter": "linear"
     },
@@ -56158,11 +54313,123 @@
       "filter": "linear"
     },
     {
+      "id": "fate_sheet_1",
+      "file": "assets/ui/form/fate_sheet_1.png",
+      "size": [
+        436,
+        800
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_fate_decree.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Druk PRZYDZIAŁ O-1 (SurvivorForm): papier druków poziomów, przezroczyste okno na zdjęcie, przerywane pole pieczątki; bez tekstów i cienia.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "fate_sheet_2",
+      "file": "assets/ui/form/fate_sheet_2.png",
+      "size": [
+        436,
+        800
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_fate_decree.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Druk PRZYDZIAŁ O-2 (SurvivorForm): papier druków poziomów, przezroczyste okno na zdjęcie, przerywane pole pieczątki; bez tekstów i cienia.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "fate_sheet_3",
+      "file": "assets/ui/form/fate_sheet_3.png",
+      "size": [
+        436,
+        800
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_fate_decree.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Druk PRZYDZIAŁ O-3 (SurvivorForm): papier druków poziomów, przezroczyste okno na zdjęcie, przerywane pole pieczątki; bez tekstów i cienia.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "decree_sheet_1",
+      "file": "assets/ui/form/decree_sheet_1.png",
+      "size": [
+        436,
+        800
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_fate_decree.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Druk ROZPORZĄDZENIE 13-1 (DecreeForm): papier druków poziomów, przezroczyste okno na zdjęcie, przerywane pole pieczątki; bez tekstów i cienia.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "decree_sheet_2",
+      "file": "assets/ui/form/decree_sheet_2.png",
+      "size": [
+        436,
+        800
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_fate_decree.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Druk ROZPORZĄDZENIE 13-2 (DecreeForm): papier druków poziomów, przezroczyste okno na zdjęcie, przerywane pole pieczątki; bez tekstów i cienia.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "decree_sheet_3",
+      "file": "assets/ui/form/decree_sheet_3.png",
+      "size": [
+        436,
+        800
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_fate_decree.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Druk ROZPORZĄDZENIE 13-3 (DecreeForm): papier druków poziomów, przezroczyste okno na zdjęcie, przerywane pole pieczątki; bez tekstów i cienia.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "decree_sheet_4",
+      "file": "assets/ui/form/decree_sheet_4.png",
+      "size": [
+        436,
+        800
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_fate_decree.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Druk ROZPORZĄDZENIE 13-4 (DecreeForm): papier druków poziomów, przezroczyste okno na zdjęcie, przerywane pole pieczątki; bez tekstów i cienia.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
       "id": "perk_pick_sheet_1",
       "file": "assets/ui/form/perk_pick_sheet_1.png",
       "size": [
         540,
-        796
+        782
       ],
       "scale": 1,
       "frames": 1,
@@ -56178,7 +54445,7 @@
       "file": "assets/ui/form/perk_pick_sheet_2.png",
       "size": [
         540,
-        796
+        782
       ],
       "scale": 1,
       "frames": 1,
@@ -56194,7 +54461,7 @@
       "file": "assets/ui/form/perk_pick_sheet_3.png",
       "size": [
         540,
-        796
+        782
       ],
       "scale": 1,
       "frames": 1,
@@ -56206,500 +54473,516 @@
       "display_scale": 1.0
     },
     {
-      "id": "perk_pick_icon_borrowed_minute",
-      "file": "assets/ui/perk_pick/icons/perk_pick_icon_borrowed_minute.png",
+      "id": "perk_pick_icon_ash_hourglass",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_ash_hourglass.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_borrowed_minute.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
+    },
+    {
+      "id": "perk_pick_icon_borrowed_minute",
+      "file": "assets/ui/perk_pick/icons/perk_pick_icon_borrowed_minute.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
+      "filter": "nearest",
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_careful_hands",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_careful_hands.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_careful_hands.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_chalk_outline",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_chalk_outline.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_chalk_outline.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_chapel_key",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_chapel_key.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_chapel_key.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_cheap_envelopes",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_cheap_envelopes.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_cheap_envelopes.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_clockwork_heart",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_clockwork_heart.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_clockwork_heart.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_deep_reserve",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_deep_reserve.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_deep_reserve.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_deeper_pockets",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_deeper_pockets.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_deeper_pockets.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_fifth_slot",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_fifth_slot.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_fifth_slot.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_free_reroll",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_free_reroll.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_free_reroll.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_longer_queue",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_longer_queue.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_longer_queue.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_masters_workshop",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_masters_workshop.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_masters_workshop.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_mercy_ledger",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_mercy_ledger.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_mercy_ledger.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_one_more_chance",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_one_more_chance.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_one_more_chance.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_one_stays",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_one_stays.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_one_stays.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_open_door",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_open_door.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_open_door.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_pact_of_flesh",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_pact_of_flesh.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_pact_of_flesh.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_pact_of_hours",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_pact_of_hours.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_pact_of_hours.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_pact_of_the_flock",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_pact_of_the_flock.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_pact_of_the_flock.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_prayer_bones",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_prayer_bones.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_prayer_bones.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_quartz_seed",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_quartz_seed.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_quartz_seed.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_quick_recruit",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_quick_recruit.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_quick_recruit.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_richer_damned",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_richer_damned.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_richer_damned.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_ripe_sinners",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_ripe_sinners.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_ripe_sinners.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_sand_reserve",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_sand_reserve.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_sand_reserve.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_scrap_stash",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_scrap_stash.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_scrap_stash.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_slow_grains",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_slow_grains.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_slow_grains.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_steady_hand",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_steady_hand.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_steady_hand.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_third_hand",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_third_hand.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_third_hand.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_turned_glass",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_turned_glass.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/src/perk_icons_piksel_czerwien/icon_perk_turned_glass.png (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     },
     {
       "id": "perk_pick_icon_wax_seal",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_wax_seal.png",
       "size": [
-        128,
-        128
+        80,
+        80
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "assets/ui/reels/sym_seal.png przez art/v3/pixelize_palette.py (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; siatka 42 px, piksel 3 px) – kamienie paska mają własne icon_perk_*.",
+      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
-      "display_scale": 1.6667
+      "display_scale": 3.0
     }
   ]
 }

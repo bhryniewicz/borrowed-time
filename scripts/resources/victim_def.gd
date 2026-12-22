@@ -26,8 +26,6 @@ const ONLY_VALUES: Array[StringName] = [&"", &"blood", &"souls"]
 @export var glow: bool = false
 ## Szczegolny Potepiony (M7): clockmaker/smith/usurer/gambler/priest/heretic/peddler/succubus; pusty = zwykly.
 @export var special_id: StringName = &""
-## M7: rodzaj specjalnego Trofeum zabitego Szczegolnego (data/trophies.json: clock/hammer/purse/deck/rosary).
-@export var trophy_special: StringName = &""
 ## id grafiki w data/assets.json (warianty plain/mask/sack: <art_id>_<look>).
 @export var art_id: StringName = &""
 
@@ -50,8 +48,4 @@ func _validate() -> PackedStringArray:
 		out.append("brak name_key")
 	if special_id != &"" and not is_rare:
 		out.append("Szczegolny (special_id) musi byc is_rare (O5)")
-	if special_id != &"" and trophy_special == &"":
-		out.append("Szczegolny bez trophy_special (Z2)")
-	if special_id == &"" and trophy_special != &"":
-		out.append("trophy_special tylko dla Szczegolnych")
 	return out

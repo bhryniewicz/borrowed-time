@@ -68,19 +68,14 @@
     "make_room": true,
     "build_reserve_sand_s": 30
   },
-  "schematics_note": "21.12.2026 · schematy: tier I od startu, tier II–III tylko z bonusu automatu – polityka `schematics` = budowa tego, co bonus odblokował (BotBase.schematic_step → _build_from): build = sztuki tier II/III, make_room = rozbiórka niższego tieru pod Serię, build_reserve_sand_s. Złomowisko dopiero po schemacie tier II/III (economy.scrapyard_when_tier23). ROBOCZE – Analityk.",
+  "schematics_note": "21.12.2026 · schematy: tier I od startu, tier II–III tylko z bonusu automatu – polityka `schematics` = budowa tego, co bonus odblokował (BotBase.schematic_step → _build_from): build = sztuki tier II/III, make_room = rozbiórka niższego tieru pod Serię, build_reserve_sand_s. ROBOCZE – Analityk.",
   "economy": {
-    "scrapyard_when_tier23": true,
     "crystals_for_slots": true,
     "insert": [
       "garnet",
       "quartz",
       "opal",
       "onyx"
-    ],
-    "keys": [
-      "workshop",
-      "slot"
     ]
   },
   "helpers": {
@@ -101,10 +96,8 @@
   },
   "helpers_note": "M6 · polityka Ocalonych i pomocników (BotBase.helper_step + bot_strategy): survivor = kolejność opcji dla karty/Progu (recruit:<klasa> tylko przy wolnej Maszynie tej klasy), seats_mult/cauldrons_mult = zakup miejsca Chóru/kotła (Dusze ≥ cena × mult), leave = co zostawić pomocnikom (none/fetch/all). Najem na Ladzie wypadł ze sklepu 21.12.2026. ROBOCZE – Analityk.",
   "trophies": {
-    "hang": false,
-    "rosary_class": "confessor"
   },
-  "trophies_note": "M7 · polityka Trofeów, Haków, Różańca i Zsypu (BotBase.trophy_step + bot_strategy.trophy_step – klucze w tools/sim/bots.md): hang (wieszaj/pal), hook_mult (Hak, gdy Krew ≥ cena × mult), crowd_mult + crowd_min_helpers (Tłum), rosary_class. Sito wypadło ze sklepu 21.12.2026. route.special = trasa Szczególnych (rare_policy). ROBOCZE – Analityk.",
+  "trophies_note": "Tłum (BotBase.trophy_step): crowd_mult = kup poziom, gdy Krew ≥ cena × mult; crowd_min_helpers = najmniej pomocników. Trofea i Haki usunięte 22.12.2026. ROBOCZE – Analityk.",
   "envelopes": {
     "buy": [
       [

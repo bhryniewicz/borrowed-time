@@ -1,4 +1,4 @@
-# SurvivorForms – wybór losu Ocalonego na drukach UNDEVIL INC. (papirus C; autor 21.12.2026: „mechanika wyboru z 3
+# SurvivorForms – wybór losu Ocalonego na drukach UNDEVIL INC. (autor 21.12.2026: „mechanika wyboru z 3
 # papirusów – Alembik, Kat, Spowiednik”): przyciemnione pole gry, nagłówek z symbolem Ocalonego i tyle druków
 # (SurvivorForm) obok siebie, ile opcji (SurvivorOptions). Klasa bazowa – skąd Ocalony, kiedy otworzyć i pauzę
 # określa pochodna: ReelSurvivorChoice (automat, piasek stoi). Wybór = klik w druk albo klawisz jego numeru →
@@ -11,7 +11,7 @@ extends Control
 enum St { HIDDEN, IN, OPEN, PICK, OUT }
 
 const LAYER := 2
-const GAP := 28.0
+const GAP := 22.0
 const FORMS_TOP := 228.0  # górna krawędź druków w kadrze 1080
 const HEAD_Y := 26.0
 const IN_S := 0.25
@@ -23,6 +23,8 @@ const RM_FADE_S := 0.20
 const DIM_A := 0.78
 const SYM_ID := &"reel_sym_survivor"
 const SYM_BOX := 88.0
+const TITLE_PX := 64  # nagłówek krojem tytułu druku, podpis krojem opisu
+const SUB_PX := 26
 
 var state := St.HIDDEN
 var _t := 0.0
@@ -51,19 +53,21 @@ func _ready() -> void:
 	var sym := UiAssets.boxed(SYM_ID, Vector2(SYM_BOX, SYM_BOX))
 	sym.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_head.add_child(sym)
-	var title := UiBits.label(tr("UI_REEL_SURVIVOR_TITLE"), &"LabelTimer", Pal.BONE)
-	title.uppercase = true
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_color_override(&"font_shadow_color", Pal.SCAB)
-	_head.add_child(title)
-	_sub = UiBits.label("", &"LabelTitle", Pal.BONE_SHADE)
-	_sub.uppercase = true
-	_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_head.add_child(head_label(tr("UI_REEL_SURVIVOR_TITLE"), TITLE_PX, Pal.BONE))
+	_sub = head_label("", SUB_PX, Pal.BONE_SHADE)
 	_head.add_child(_sub)
 	_box = Control.new()
 	_box.name = "Forms"
 	_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_box)
+
+
+## Napis nagłówka nad drukami: krój dokumentów, jasny na przyciemnionym tle.
+static func head_label(s: String, px: int, col: Color, upper := true) -> Label:
+	var l := LevelPaper.ink(s, px, col, Rect2(), HORIZONTAL_ALIGNMENT_CENTER)
+	l.uppercase = upper
+	DocFont.apply(l, px)
+	return l
 
 
 # --- do nadpisania w pochodnych ---
@@ -104,11 +108,6 @@ func _show_forms() -> void:
 		f.visible = Settings.reduce_motion
 		_box.add_child(f)
 		_forms.append(f)
-	var desc_n := 1
-	for f in _forms:  # druki równe: linijek tyle, ile potrzebuje najdłuższy opis
-		desc_n = maxi(desc_n, f.desc_rows())
-	for f in _forms:
-		f.lay_out(desc_n)
 	_sub.text = _sub_text()
 	state = St.IN
 	_t = 0.0

@@ -9,8 +9,11 @@ class_name ShacklePickScreen
 extends SurvivorForms
 
 const EYE_BOX := Vector2(32, 32)
-const BODY_W := 1340.0
-const HEAD_DROP := 14.0  # bez symbolu nagłówek jest niższy – bliżej druków
+const BODY_W := 1370.0
+const BODY_PX := 22  # mniejszy, aż każde zdanie zmieści się w wierszu
+const BODY_MIN_PX := 19
+const HEAD_DROP := 10.0  # bez symbolu nagłówek jest niższy – bliżej druków
+const LINE_PX := 20
 const SIDE_PAD := 24.0
 
 var _title: Label
@@ -47,22 +50,18 @@ func _build_head() -> void:
 		_head.remove_child(c)
 		c.queue_free()
 	_head.add_theme_constant_override(&"separation", 4)
-	_title = UiBits.label("", &"LabelTimer", Pal.BONE)
-	_title.uppercase = true
-	_title.add_theme_color_override(&"font_shadow_color", Pal.SCAB)
-	_body = UiBits.label("", &"LabelBody", Pal.BONE_SHADE)
+	_title = head_label("", TITLE_PX, Pal.BONE)
+	_body = head_label("", BODY_PX, Pal.BONE_SHADE, false)
 	_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_body.custom_minimum_size.x = BODY_W
 	_body.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	for l: Label in [_title, _body]:
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_head.add_child(l)
 	var line := UiBits.hbox(10)
 	line.alignment = BoxContainer.ALIGNMENT_CENTER
 	_eye = UiAssets.boxed(&"icon_unrest_1", EYE_BOX)
 	line.add_child(_eye)
-	_sub = UiBits.label("", &"LabelLabel", Pal.FLESH)
-	_sub.uppercase = true
+	_sub = head_label("", LINE_PX, Pal.FLESH)
 	line.add_child(_sub)
 	_head.add_child(line)
 
@@ -83,10 +82,18 @@ func _open() -> void:
 	var key := ShackleBits.stage_key(view, stage)
 	UiAssets.fit(_eye, ShackleBits.unrest_icon(stage, key), EYE_BOX)
 	_title.text = tr("UI_DECREE_TITLE")
-	_body.text = tr("UI_DECREE_BODY")
+	_fill_body(tr("UI_DECREE_BODY"))
 	_cursor = -1
 	get_viewport().gui_release_focus()  # strzałki wybierają druk, nie przyciski pod nakładką
 	_show_forms()
+
+
+func _fill_body(s: String) -> void:
+	var px := BODY_PX
+	while px > BODY_MIN_PX and DocFont.REGULAR.get_multiline_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > BODY_W:
+		px -= 1
+	DocFont.apply(_body, px)
+	_body.text = s
 
 
 ## Linia stanu: etap Niepokoju, fala, a przy kilku wyborach z rzędu – który z ilu.
@@ -128,7 +135,6 @@ func _show_forms() -> void:
 	_clear_forms()
 	_picked = ""
 	_decided = false
-	var desc_n := 1
 	for i in _options.size():
 		var f := _new_form(_options[i])
 		f.chosen.connect(_on_chosen)
@@ -137,9 +143,6 @@ func _show_forms() -> void:
 		f.visible = Settings.reduce_motion
 		_box.add_child(f)
 		_forms.append(f)
-		desc_n = maxi(desc_n, f.desc_rows())
-	for f in _forms:
-		f.lay_out(desc_n)
 	_sub.text = _sub_text()
 	state = St.IN
 	_t = 0.0

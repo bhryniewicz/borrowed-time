@@ -4,7 +4,7 @@
 # Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/m5_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 8 -- --state=series|jar|
-#   pawnshop|chips|tab [--locale=pl] [--character=<id>]
+#   chips|tab [--locale=pl] [--character=<id>]
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -64,10 +64,6 @@ func _setup() -> void:
 						cellar.call(&"_open_popup", int(m["id"]))
 						var v: MachineView = cellar.get(&"_floor").view(int(m["id"]))
 						v.show_backfire(15.0)
-		"pawnshop":
-			_decide(&"open_backroom")
-			_decide(&"open_room", {"room": "pawnshop"})  # D249: Lombard Ciała od startu
-			_decide(&"sacrifice", {"part": "finger"})
 		"chips", "tab":
 			_decide(&"debug_buy_schematics")
 			_decide(&"dismantle", {"machine": _first_machine()})
@@ -77,7 +73,6 @@ func _setup() -> void:
 				if r is Dictionary:
 					_decide(&"place_victim", {"victim": (r as Dictionary)["id"], "machine": _first_machine()})
 			GameAPI.advance(DB.balance.s_to_ticks(15.0))
-			_decide(&"sacrifice", {"part": "ear"})
 			await _frames(2)
 
 

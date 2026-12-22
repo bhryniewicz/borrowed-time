@@ -42,7 +42,7 @@ static func from_dict(d: Dictionary) -> Balance:
 
 ## Wartosc po sciezce z kropkami, np. "time.tick_seconds". Brak = `default`.
 ## Q-139 d: segment na liscie = indeks ("life.scar_sources.2.chance") albo `id` elementu
-## ("life.scar_sources.trophy_special.chance").
+## ("life.scar_sources.alembic_onyx.chance").
 func get_value(path: String, default: Variant = null) -> Variant:
 	var node: Variant = data
 	for key in path.split("."):

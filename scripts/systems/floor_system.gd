@@ -1,7 +1,8 @@
 # Posadzka (M1, M4): 15 miejsc siatki (COLS × ROWS z balance floor), Gniazda jako licznik (Run.slots_total/used).
 # Zajmowanie: 1 miejsce; 2 Gniazda = 2 sasiednie w rzedzie; 4 = kwadrat 2×2 (M2 §5; mechaniki/03 §2.6 ROBOCZE).
 # Kolejnosc szukania: rzad po rzedzie od lewej (03 §2.4). Pozycje px dla UI: cell_to_px (balance floor.*).
-# Instancja: Run.floor. Nie tickuje.
+# Limit miejsc: floor.max_slots (nie wiecej niz siatka); +1 miejsce kupione w Sklepie: add_slot (efekt add_floor_slot).
+# Instancja: Run.floor_sys. Nie tickuje.
 class_name FloorSystem
 extends RefCounted
 
@@ -15,6 +16,8 @@ const SIZE_SQUARE := 4
 var cells: Array[int] = []
 var cols: int = 0
 var rows: int = 0
+## Miejsca kupione w Sklepie (+1 SLOT) w tym zyciu.
+var bought_slots: int = 0
 
 
 func _init() -> void:
@@ -39,10 +42,28 @@ func reset() -> void:
 	cells.clear()
 	cells.resize(cols * rows)
 	cells.fill(FREE)
+	bought_slots = 0
 
 
 func size() -> int:
 	return cells.size()
+
+
+## Limit Gniazd posadzki: min(floor.max_slots, miejsca siatki).
+func max_slots() -> int:
+	return mini(int(DB.balance.get_value("floor.max_slots", 0)), size())
+
+
+## +1 Gniazdo ze Sklepu (efekt add_floor_slot). false = posadzka pelna -> nic.
+## floor_slot_added {slots_total, source, bought, max, life_time_s}.
+func add_slot(source: StringName) -> bool:
+	if Run.slots_total >= max_slots():
+		return false
+	Run.slots_total += 1
+	bought_slots += 1
+	EventBus.emit(&"floor_slot_added", {"slots_total": Run.slots_total, "source": String(source),
+		"bought": bought_slots, "max": max_slots(), "life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks)})
+	return true
 
 
 func free_count() -> int:
@@ -88,7 +109,8 @@ func to_json() -> Dictionary:
 	for i in cells.size():
 		var p := cell_to_px(i)
 		out.append({"index": i, "x": p.x, "y": p.y, "machine": cells[i]})
-	return {"cols": cols, "rows": rows, "cells": out, "free": free_count()}
+	return {"cols": cols, "rows": rows, "cells": out, "free": free_count(),
+		"bought_slots": bought_slots, "slot_max": max_slots()}
 
 
 func _shape(r: int, c: int, slot_size: int) -> Array[int]:

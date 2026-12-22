@@ -34,27 +34,21 @@ const SCREEN_LIFE_SUMMARY: StringName = &"life_summary"
 const SCREEN_SCAR_TREE: StringName = &"scar_tree"
 const KIND_META: StringName = &"meta"
 const WHY_NO_PERKS: StringName = &"no_perks"
-## M4: Lada, Zaplecze (czas plynie – D237), krysztaly. Akcje kind counter/crystal/backroom widza boty.
+## M4: Sklep, krysztaly. Akcje kind counter/crystal widza boty.
 const KIND_COUNTER: StringName = &"counter"
 const KIND_CRYSTAL: StringName = &"crystal"
-const KIND_BACKROOM: StringName = &"backroom"
-const SCREEN_BACKROOM: StringName = &"backroom"
 ## M5: ekran oferty demona (Drobny Druk; bez pauzy – D237). Akcja kind schematic: schematics_mark_seen.
 const KIND_SCHEMATIC: StringName = &"schematic"
 const SCREEN_OFFER: StringName = &"offer"
 const WHY_NOT_YET: StringName = &"not_yet"
 const WHY_NO_CHOICE: StringName = &"no_choice"
 const WHY_CHOSEN: StringName = &"chosen"
-## D237 (14.11.2026): czas leci zawsze – ekrany zycia (build, counter, offer, backroom,
-## pomieszczenia) NIE pauzuja piasku. Pauza tylko: menu, tutorial_modal, shackles, debug.
-const WHY_NO_BACKROOM: StringName = &"no_backroom"
-const WHY_NO_ROOM_SCREEN: StringName = &"no_room_screen"
-const WHY_ROOM_CLOSED: StringName = &"room_closed"
+## D237 (14.11.2026): czas leci zawsze – ekrany zycia (build, offer) NIE pauzuja piasku. Pauza tylko: menu,
+## tutorial_modal, shackles, debug.
 ## M6: Alembik i pomocnicy – akcje kind survivor / helper widza boty.
 const KIND_SURVIVOR: StringName = &"survivor"
 const KIND_HELPER: StringName = &"helper"
-## M7: Trofea, Haki (kind trophy) i Tlum (kind chute) – widza je boty.
-const KIND_TROPHY: StringName = &"trophy"
+## M7: Tlum (kind chute) – widza je boty.
 const KIND_CHUTE: StringName = &"chute"
 ## M8: Koperty (kind envelope – zakup i sesja otwierania), Reka (kind hand), okno Reki (kind ui).
 const KIND_ENVELOPE: StringName = &"envelope"
@@ -85,10 +79,8 @@ const WHY_NO_RUN: StringName = &"no_run"
 const WHY_RUN_SUSPENDED: StringName = &"run_in_progress"
 const WHY_TUTORIAL_OFF: StringName = &"tutorial_off"
 const WHY_DECISION_OPEN: StringName = &"decision_open"
-## Kamienie, w ktorych ekrany pomieszczen dzialaja (open_room) – od M7 wszystkie (Hakownia/Piec).
-const ROOM_SCREEN_MILESTONES: Array[String] = ["M4", "M6", "M7"]
-## Prawdziwe smierci (dymki demona przechodza na kolejne zycie – Q-034b): koniec piasku i oddanie calego ciala (D249).
-const DEATH_REASONS: Array[StringName] = [&"sand_out", &"body_gone"]
+## Prawdziwe smierci (dymki demona przechodza na kolejne zycie – Q-034b): koniec piasku.
+const DEATH_REASONS: Array[StringName] = [&"sand_out"]
 
 ## > 0: advance() konczy zycie powodem &"max_ticks" po tylu tickach (runner: --max-ticks). 0 = bez limitu.
 var max_ticks: int = 0
@@ -266,7 +258,6 @@ func available_actions() -> Array[Dictionary]:
 		out.append(_action(&"debug_end_life", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_END_LIFE"))
 		out.append(_action(&"debug_add_scars", KIND_DEBUG, {"n": int(DB.balance.get_value("debug.scars_step", 0))}, {},
 			debug, &"" if debug else WHY_DEBUG_ONLY, "ACTION_DEBUG_ADD_SCARS"))
-		out.append(_action(&"debug_add_key", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_ADD_KEY"))
 		out.append(_action(&"debug_add_crystals", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_ADD_CRYSTALS"))
 		out.append(_action(&"debug_buy_schematics", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_BUY_SCHEMATICS"))
 		for c in range(1, DB.circle_count() + 1):
@@ -294,7 +285,6 @@ func available_actions() -> Array[Dictionary]:
 		_schematic_actions(out)
 		_survivor_actions(out)
 		_helper_actions(out)
-		_m7_actions(out)
 		_m8_actions(out)
 		out.append_array(Run.credit.actions())
 		out.append_array(Run.trough.actions() + Run.reels.actions())  # P-100 A Koryto (API.md §2.8); automat pull_lever
@@ -381,51 +371,9 @@ func _floor_actions(out: Array[Dictionary]) -> void:
 
 
 ## M4: sklep (buy_counter per pozycja – bez ekranu Lady od 21.12.2026; Szal – per Maszyna),
-## Zaplecze (open_backroom, open_room,
-## build_room, use_key per cel, sacrifice per czesc), krysztaly (insert_crystal per Maszyna ze slotem × krysztal
+## krysztaly (insert_crystal per Maszyna ze slotem × krysztal
 ## w zapasie; tylko pary z wolnym slotem i zapasem – jak place_victim).
 func _m4_actions(out: Array[Dictionary]) -> void:
-	var open := Run.screen() != &""
-	out.append(_action(&"open_backroom", KIND_SCREEN, {}, {}, not open, WHY_SCREEN_OPEN if open else &"",
-		"ACTION_OPEN_BACKROOM"))
-	var in_backroom := Run.screen() == SCREEN_BACKROOM
-	for res: Resource in DB.all(&"rooms"):
-		var rd := res as RoomDef
-		if rd == null:
-			continue
-		var why: StringName = &""
-		if not in_backroom:
-			why = WHY_NO_BACKROOM
-		elif rd.screen_id == &"":
-			why = WHY_NO_ROOM_SCREEN
-		elif not Run.backroom.is_open(rd.id):
-			why = WHY_ROOM_CLOSED
-		elif not ROOM_SCREEN_MILESTONES.has(rd.screen_milestone):
-			why = CounterSystem.WHY_NOT_YET
-		var ar := _action(&"open_room", KIND_SCREEN, {"room": String(rd.id)}, {}, why == &"", why, "ACTION_OPEN_ROOM")
-		ar["preview"] = {"screen": String(rd.screen_id), "milestone": rd.screen_milestone}
-		out.append(ar)
-		if rd.kind == BackroomSystem.KIND_BUILD:
-			var cb := Run.backroom.can_build(rd.id)
-			out.append(_action(&"build_room", KIND_BACKROOM, {"room": String(rd.id)}, Run.backroom.build_cost(rd),
-				bool(cb["ok"]), cb["why"], "ACTION_BUILD_ROOM"))
-	for t in Run.backroom.key_targets():
-		var ck := Run.backroom.can_use_key(t)
-		out.append(_action(&"use_key", KIND_BACKROOM, {"target": String(t)}, {"keys": 1}, bool(ck["ok"]), ck["why"],
-			"ACTION_USE_KEY"))
-	# D249 (Rzeznia): jedna akcja na rodzaj czesci, poki zostaly sztuki; po Glowie reszta why head_gone.
-	for sp: Variant in DB.sacrifices:
-		var part := StringName(str((sp as Dictionary).get("part", "")))
-		var left := Run.backroom.parts_left(part)
-		if left <= 0:
-			continue
-		var cs := Run.backroom.can_sacrifice(part)
-		var a := _action(&"sacrifice", KIND_BACKROOM, {"part": String(part)}, {}, bool(cs["ok"]), cs["why"],
-			"ACTION_SACRIFICE")
-		a["preview"] = {"sand_s": Run.backroom.sand_for(part), "left": left,
-			"count": BackroomSystem.part_count(part), "head": BackroomSystem.is_head(part),
-			"fatal": Run.backroom.is_fatal(part)}
-		out.append(a)
 	for it: Variant in Run.counter.shelf_items():
 		var item := StringName(str((it as Dictionary).get("id", "")))
 		var cur := str((it as Dictionary).get("currency", ""))
@@ -586,13 +534,6 @@ func decide(action: Dictionary) -> Dictionary:
 			result["scars"] = Meta.scars
 		&"open_build":
 			result = _open_screen(SCREEN_BUILD, str(params.get("machine", "")))
-		&"open_backroom":
-			result = _open_screen(SCREEN_BACKROOM, "")
-		&"open_room":
-			# M7: ekran pomieszczenia = RoomDef.screen_id (Piec otwiera Hakownie).
-			var rdef := DB.room(StringName(str(listed["params"]["room"]))) as RoomDef
-			result = _open_screen(rdef.screen_id if rdef != null and rdef.screen_id != &"" \
-				else StringName(str(listed["params"]["room"])), "")
 		&"close_screen":
 			var top: StringName = Run.screens.pop_back()
 			EventBus.emit(&"screen_closed", {"id": String(top)})
@@ -606,15 +547,6 @@ func decide(action: Dictionary) -> Dictionary:
 		&"insert_crystal":
 			result = Run.machines.insert_crystal(int(listed["params"]["machine"]),
 				StringName(str(listed["params"]["crystal"])))
-		&"build_room":
-			result = Run.backroom.build(StringName(str(listed["params"]["room"])))
-		&"use_key":
-			result = Run.backroom.use_key(StringName(str(listed["params"]["target"])))
-		&"sacrifice":
-			result = Run.backroom.sacrifice(StringName(str(listed["params"]["part"])))
-		&"debug_add_key":
-			Run.add_keys(1, &"debug")
-			result = {"keys": Run.keys}
 		&"debug_add_crystals":
 			for res: Resource in DB.all(&"crystals"):
 				Run.add_crystal(res.get(&"id"), 1, &"debug")
@@ -655,14 +587,6 @@ func decide(action: Dictionary) -> Dictionary:
 		&"helper_dismiss":
 			Run.helpers.dismiss(Run.helpers.get_helper(int(listed["params"]["helper"])))
 			result = {"helper": int(listed["params"]["helper"])}
-		&"trophy_hang":
-			result = Run.trophies.hang(int(listed["params"]["trophy"]))
-		&"trophy_burn":
-			result = Run.trophies.burn(int(listed["params"]["trophy"]))
-		&"trophy_unhang_burn":
-			result = Run.trophies.unhang_burn(int(listed["params"]["trophy"]))
-		&"buy_hook":
-			result = Run.trophies.buy_hook()
 		&"buy_envelope":
 			var bp2: Dictionary = listed["params"]
 			result = Run.envelopes.buy(StringName(str(bp2["envelope"])), bool(bp2.get("free", false)))
@@ -741,47 +665,6 @@ func _helper_actions(out: Array[Dictionary]) -> void:
 		out.append(_action(&"helper_unassign", KIND_HELPER, {"helper": h.id}, {}, assigned,
 			&"" if assigned else HelperSystem.WHY_UNASSIGNED, "ACTION_HELPER_UNASSIGN"))
 		out.append(_action(&"helper_dismiss", KIND_HELPER, {"helper": h.id}, {}, true, &"", "ACTION_HELPER_DISMISS"))
-
-
-## Pola piasku po limicie C3 w preview trophy_burn / trophy_unhang_burn (P-050 A, F9).
-func _burn_sand_preview(kind: StringName, unhung: bool) -> Dictionary:
-	var pv := TrophySystem.burn_preview(kind, unhung)
-	return {"sand_s": pv["sand_s"], "sand_requested_s": pv["sand_requested_s"], "sand_capped": pv["sand_capped"],
-		"sand_capped_s": pv["sand_capped_s"], "kill_capped": pv["kill_capped"], "kill_cap_left_s": pv["kill_cap_left_s"]}
-
-
-## M7: Trofea (trophy_hang / trophy_burn per Trofeum na tacy, trophy_unhang_burn per powieszone, buy_hook),
-## Z08 (D220): Tlum/kucie
-## pierscieni – tylko Lada (buy_counter crowd); buy_crowd usuniete.
-## Bez otwartego ekranu (Hakownia nie pauzuje; boty go nie otwieraja).
-func _m7_actions(out: Array[Dictionary]) -> void:
-	var tsys := Run.trophies
-	for t in tsys.tray:
-		var tj := tsys.trophy_json(t)
-		var ch := tsys.can_hang(t)
-		var a := _action(&"trophy_hang", KIND_TROPHY, {"trophy": t.id}, {}, bool(ch["ok"]), ch["why"],
-			"ACTION_TROPHY_HANG")
-		a["preview"] = {"trophy": tj, "bonus_pct": tsys.effects.stat(&"hook_bonus_each"),
-			"hooks_bonus_after": tsys.hooks_bonus() + tsys.effects.stat(&"hook_bonus_each")}
-		out.append(a)
-		var b := _action(&"trophy_burn", KIND_TROPHY, {"trophy": t.id}, {}, true, &"", "ACTION_TROPHY_BURN")
-		b["preview"] = {"trophy": tj, "effect": TrophySystem.burn_effects(t.kind)}
-		(b["preview"] as Dictionary).merge(_burn_sand_preview(t.kind, false))
-		out.append(b)
-	for t2 in tsys.hung:
-		var tj2 := tsys.trophy_json(t2)
-		var c := _action(&"trophy_unhang_burn", KIND_TROPHY, {"trophy": t2.id}, {}, true, &"",
-			"ACTION_TROPHY_UNHANG_BURN")
-		c["preview"] = {"trophy": tj2, "effect": TrophySystem.burn_effects(t2.kind, true),
-			"hooks_bonus_after": tsys.hooks_bonus() - tsys.effects.stat(&"hook_bonus_each")}
-		(c["preview"] as Dictionary).merge(_burn_sand_preview(t2.kind, true))
-		out.append(c)
-	var hc := tsys.next_hook_cost()
-	var ch2 := tsys.can_buy_hook()
-	var d := _action(&"buy_hook", KIND_TROPHY, {}, {"blood": hc} if hc >= 0 else {}, bool(ch2["ok"]), ch2["why"],
-		"ACTION_BUY_HOOK")
-	d["preview"] = {"next": tsys.hooks() + 1, "max": tsys.hooks_max()}
-	out.append(d)
 
 
 ## M8: Koperty w zakladce (buy_envelope per Koperta sklepu; darmowa z Talii – params free: true, cost {} = FREE –
@@ -973,7 +856,6 @@ func _settle() -> Dictionary:
 		"machines_built": Run.machines.built_count if Run.machines != null else 0,
 		"streak_max": Run.streak.max_reached if Run.streak != null else 0,
 		"survivors": Run.survivors.survivors_total if Run.survivors != null else 0,
-		"trophies": Run.trophies_pending,
 		"scales": String(Run.profile.scales_state()) if Run.profile != null else "even",
 		"perks": Meta.perks_owned.map(func(p: StringName) -> String: return String(p)),
 	}
@@ -1009,10 +891,9 @@ func _settle() -> Dictionary:
 	return summary
 
 
-## M7: pola podsumowania (Trofea, Haki, Lata, Zsyp, rzadcy, Naznaczeni) – API.md §4.5.
+## M7: pola podsumowania (Kajdany, Zsyp, rzadcy, Naznaczeni) – API.md §4.5.
 func _settle_m7(summary: Dictionary) -> void:
-	if Run.trophies != null:
-		Run.trophies.settle(summary)
+	summary["free_envelopes"] = Run.free_envelopes
 	if Run.years_sys != null:
 		Run.years_sys.settle(summary)
 	if Run.chute != null:
@@ -1024,7 +905,7 @@ func _settle_m7(summary: Dictionary) -> void:
 	summary.merge({"trough": Run.trough.summary()} if Run.trough != null and TroughSystem.enabled() else {})  # P-100 A
 
 
-## M4: pola podsumowania dla Analityka (Lada, Zaplecze, krysztaly) – API.md §4.5.
+## M4: pola podsumowania dla Analityka (Sklep, krysztaly) – API.md §4.5.
 func _settle_m4(summary: Dictionary) -> void:
 	if Run.counter != null:
 		summary["counter_spent"] = Run.counter.spent.duplicate()
@@ -1036,20 +917,6 @@ func _settle_m4(summary: Dictionary) -> void:
 		summary["sand_bought_s"] = DB.balance.ticks_to_s(Run.counter.sand_bought_ticks)
 	if Run.credit != null:
 		summary["credit"] = {"state": String(Run.credit.state), "term": Run.credit.taken_term}
-	if Run.backroom != null:
-		summary["keys_used"] = Run.backroom.keys_used.duplicate()
-		summary["keys_left"] = Run.keys
-		summary["sacrificed"] = Run.backroom.sacrificed.map(func(x: Dictionary) -> String: return str(x["part"]))
-		summary["sacrifice_sand_s"] = Run.backroom.sacrifice_sand_s()
-		summary["head_given"] = Run.backroom.head_given
-		summary["head_only"] = Run.backroom.head_only
-		var built_at: float = -1.0
-		if Run.backroom.opened_at.has(&"scrapyard"):
-			built_at = DB.balance.ticks_to_s(int(Run.backroom.opened_at[&"scrapyard"]))
-		summary["scrapyard_built_at_s"] = built_at
-		summary["rooms_open"] = Run.backroom.rooms.keys().filter(func(r: StringName) -> bool:
-			return Run.backroom.is_open(r) and (DB.room(r) as RoomDef).kind != BackroomSystem.KIND_START).map(
-				func(r: StringName) -> String: return String(r))
 	var unused := 0
 	for c: Variant in Run.crystals:
 		unused += int(Run.crystals[c])

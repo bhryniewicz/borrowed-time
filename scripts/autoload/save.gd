@@ -16,7 +16,7 @@ const FORMAT_VERSION := 1
 ## M12: zapis zycia w toku (osobny plik – save_meta go nie nadpisuje).
 const RUN_PATH := "user://run.json"
 ## 2 (22.12.2026): bez drzewka Maszyny – starsze zycie w toku odrzucane (run_dict_problem "version").
-const RUN_FORMAT_VERSION := 2
+const RUN_FORMAT_VERSION := 3
 
 ## false = save_meta() nic nie zapisuje (--sim, testy).
 var enabled: bool = true

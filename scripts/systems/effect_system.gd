@@ -5,8 +5,8 @@
 # Start zycia (M3): apply_life_start() naklada perki z Meta.perks_owned (+ aktywne Pakty i ich ceny).
 # Hooki (event_hook) lacza sie z EventBus przy nalozeniu i rozlaczaja w dispose() / remove_source().
 # Czas efektow na czas liczony w Run.life_time_ticks – stoi w pauzie (E6), plynie przy Zatrzymanej Klepsydrze.
-# M4: zetony EffectChip (mod z polem chip: Lada – Laska; Warsztat; kary Kaplicy) i boosty jednej Maszyny
-# (machine_boost_timed – Szal) z boost_started/boost_ended; typy add_crystal(_start), room_prebuilt, room_open_start,
+# M4: zetony EffectChip (mod z polem chip: Sklep – Laska) i boosty jednej Maszyny
+# (machine_boost_timed – Szal) z boost_started/boost_ended; typy add_crystal(_start),
 # timed_stat_mod, machine_boost_timed, counter_item_unlock. active_chips() -> HUD i boty.
 # M6: hire_helper (Run.helpers.hire), start_with_helper (start_helpers -> HelperSystem.start_life).
 # M7: free_envelope (Run.free_envelopes).
@@ -19,18 +19,18 @@
 # M9: periodic (co every_s czasu zycia efekt), once_per_life
 # (event_hook z limitem uses) – _apply_m9.
 # M10: cycle_double – _apply_m10.
-# Feedback 14.11.2026: add_floor_slot (Lada +1 SLOT – BackroomSystem.add_floor_slot).
+# Feedback 14.11.2026: add_floor_slot (Sklep +1 SLOT – FloorSystem.add_slot).
 # Specyfikacja: docs/mechaniki/API.md §EffectSystem, docs/perki/00 §5, docs/mechaniki/10 §5.
 class_name EffectSystem
 extends RefCounted
 
-## Typy M7 (Trofea) – _apply_m7.
+## Typy M7 (darmowa Koperta) – _apply_m7.
 const M7_TYPES: Array[StringName] = [&"free_envelope"]
 
 ## Typy M8 (Karty Losu, D109) – _apply_m8.
 const M8_TYPES: Array[StringName] = [&"sand_rate_mult_timed", &"machine_speed_timed", &"verdict_speed_timed",
 	&"next_n_loot_mult", &"next_n_verdict_kills_blood_mult", &"next_trial_points", &"streak_freeze_timed",
-	&"streak_reset", &"machine_stall_timed", &"summon_next_victim", &"shuffle_rings", &"delayed", &"set", &"add_key",
+	&"streak_reset", &"machine_stall_timed", &"summon_next_victim", &"shuffle_rings", &"delayed", &"set",
 	&"dismantle_weakest", &"shield_bad_card"]
 ## Typy M9 – _apply_m9.
 const M9_TYPES: Array[StringName] = [&"periodic", &"once_per_life"]
@@ -65,8 +65,6 @@ var rescues: Array[Dictionary] = []
 ## M4: boosty jednej Maszyny na czas: {id, machine, value, source, until_tick, chip}. Ten sam id na tej samej
 ## Maszynie odswieza; MachineSystem.speed(m) = Π value aktywnych boostow Maszyny.
 var machine_boosts: Array[Dictionary] = []
-## M4: pomieszczenia na start z efektow room_prebuilt / room_open_start: room -> "built" | "open" (+ source).
-var start_rooms: Dictionary = {}
 ## M4: pozycje Lady odblokowane efektem counter_item_unlock: item -> source.
 var unlocked_items: Dictionary = {}
 ## M6: pomocnicy na start zycia (start_with_helper – Pact of the Flock; M11 Zegarmistrz): [{class, perk, source}];
@@ -483,7 +481,7 @@ func apply_effect(effect_in: Dictionary, source: StringName) -> bool:
 		&"extra_life_minute_once":
 			rescues.append({"source": source, "value_s": float(effect.get("value", 0.0)), "used": false})
 			return true
-	# M4–M9: reszta typow (krysztaly, Zaplecze, Lada, pomocnicy, Trofea, Karty Losu, Kajdany).
+	# M4–M9: reszta typow (krysztaly, Sklep, pomocnicy, darmowe Koperty, Karty Losu, Kajdany).
 	if M9_TYPES.has(type) or M10_TYPES.has(type) or type == &"add_floor_slot":
 		return _apply_m9(type, effect, source)
 	return _apply_m4(type, effect, source)
@@ -532,7 +530,7 @@ func _apply_m8(type: StringName, effect: Dictionary, source: StringName) -> bool
 	return _apply_m8_actions(type, effect, source, chip, dur)
 
 
-## Typy M8 – akcje systemow (Passa, Maszyny, Zsyp, Klucz, zegary).
+## Typy M8 – akcje systemow (Passa, Maszyny, Zsyp, zegary).
 func _apply_m8_actions(type: StringName, effect: Dictionary, source: StringName, chip: Dictionary, dur: int) -> bool:
 	match type:
 		&"streak_freeze_timed":
@@ -559,10 +557,6 @@ func _apply_m8_actions(type: StringName, effect: Dictionary, source: StringName,
 				push_error("EffectSystem: delayed bez effect (%s)" % source)
 			return ok and add_timer(&"delayed", source, DB.balance.s_to_ticks(float(effect.get("delay_s", 0.0))),
 				chip, inner)
-		&"add_key":
-			var n := int(effect.get("value", 0))
-			Run.add_keys(n, source)
-			return n > 0
 		&"dismantle_weakest":
 			return Run.machines != null and Run.machines.dismantle_weakest(int(effect.get("min_tier",
 				DB.balance.get_value("cards.torn_down_min_tier", 0))), source)
@@ -573,8 +567,8 @@ func _apply_m8_actions(type: StringName, effect: Dictionary, source: StringName,
 func _apply_m9(type: StringName, effect: Dictionary, source: StringName) -> bool:
 	if M10_TYPES.has(type):
 		return _apply_m10(type, effect, source)
-	if type == &"add_floor_slot":  # Lada „+1 SLOT” – limit wspolny z Kluczem
-		return Run.backroom != null and Run.backroom.add_floor_slot(source)
+	if type == &"add_floor_slot":  # Sklep „+1 SLOT”
+		return Run.floor_sys != null and Run.floor_sys.add_slot(source)
 	match type:
 		&"periodic":
 			var inner: Variant = effect.get("effect", {})
@@ -591,7 +585,7 @@ func _apply_m9(type: StringName, effect: Dictionary, source: StringName) -> bool
 	return false
 
 
-## Typy M7 (Trofea).
+## Typy M7 (darmowa Koperta).
 func _apply_m7(type: StringName, effect: Dictionary) -> bool:
 	match type:
 		&"free_envelope":
@@ -603,7 +597,7 @@ func _apply_m7(type: StringName, effect: Dictionary) -> bool:
 	return false
 
 
-## Typy M4 (krysztaly, Zaplecze, Lada, zetony) i M6 (pomocnicy) – wydzielone z apply_effect.
+## Typy M4 (krysztaly, Sklep, zetony) i M6 (pomocnicy) – wydzielone z apply_effect.
 func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool:
 	if type == &"hire_helper" or type == &"start_with_helper" or type == &"chute_upgrade" or M7_TYPES.has(type) \
 			or M8_TYPES.has(type):
@@ -615,11 +609,6 @@ func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool
 				push_error("EffectSystem: nieznany krysztal '%s' (%s)" % [cid, source])
 				return false
 			Run.add_crystal(cid, int(effect.get("count", 1)), source, bool(effect.get("machines_only", false)))
-			return true
-		&"room_prebuilt", &"room_open_start":
-			start_rooms[StringName(str(effect.get("room", "")))] = {
-				"state": "built" if type == &"room_prebuilt" else "open", "source": source,
-			}
 			return true
 		&"timed_stat_mod":
 			var chip: Variant = effect.get("chip", {})
