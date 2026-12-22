@@ -31,7 +31,6 @@ func _ready() -> void:
 	Settings.persist = false
 	Settings.reduce_motion = str(_opt.get("motion", "")) == "reduced"
 	Save.enabled = false
-	Meta.tutorial_flags = {"FIRST_SCAR_TREE": true, "FIRST_PERK": true}
 	Meta.perks_owned.clear()
 	Meta.perks_paid = {}
 	var own: Array[StringName] = OWNED

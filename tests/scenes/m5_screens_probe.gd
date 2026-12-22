@@ -22,16 +22,13 @@ func _ready() -> void:
 		elif a.begins_with("--locale="):
 			TranslationServer.set_locale(a.get_slice("=", 1))  # zrzut wersji PL (np. dymek oferty)
 	Save.enabled = false
-	Meta.tutorial_flags = {}
 	Settings.persist = false  # Q-266: sonda/test nie zapisuje pliku gracza
-	Settings.tutorial_skip = true  # samouczek modalny nie zasłania ekranu sondy
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 
 
 func _setup() -> void:
 	GameAPI.start_life({"seed": 3, "character": _character} if _character != "" else {"seed": 3})
-	Meta.tutorial_flags = {}
 	Run.earn(&"blood", 260, &"probe")
 	Run.earn(&"souls", 120, &"probe")
 	Run.scrap = 9

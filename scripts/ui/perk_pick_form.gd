@@ -4,7 +4,7 @@
 # zestawu (`perk_pick_icon_<id>`, art/v3/gen_perk_pick_icons.py; brak – ikona z oferty), ×3, Nearest.
 # Pod zdjęciem, w jednym miejscu, stan oferty (zależnie od `level`):
 #   0  – „NOWY PERK”,
-#   >0 – ulepszenie: odcisk „ULEPSZENIE · POZIOM 1 → 2”, a tuż pod opisem wiersz „było → będzie”.
+#   >0 – ulepszenie: odcisk „ULEPSZENIE · POZIOM 1 → 2”, a zamiast opisu duży wiersz „było → będzie”.
 # Oferta: {id, icon_id, name_key, desc_key albo desc, price?, level, next_level, was_text?, will_text?,
 # delta_text?, doc? (własne oznaczenie na pasku, {n} – numer druku)}
 # – teksty z liczbami gotowe od rodzica (TextFmt); druk niczego nie liczy.
@@ -18,36 +18,36 @@ extends Control
 signal chosen
 signal hit
 
-const SIZE := Vector2(540, 782)
+const SIZE := Vector2(540, 796)
 const SHEETS: Array[StringName] = [&"perk_pick_sheet_1", &"perk_pick_sheet_2", &"perk_pick_sheet_3"]
 const X := 36.0
 const W := 474.0
 const HEAD_Y := 23.0
-const KIND := Rect2(36, 358, 474, 37)  # „NOWY PERK” albo odcisk ulepszenia
+const KIND := Rect2(36, 335, 474, 37)  # „NOWY PERK” albo odcisk ulepszenia
 const KIND_PX := 25
 const KIND_DEG := -1.2
 const KIND_PAD := 14.0
 const ICON_SET := "perk_pick_icon_"  # dokładniejszy zestaw ikon (assets/ui/perk_pick/icons)
 const ICON_PX := 3.0  # piksel ikony na ekranie
 const ICON_BOX := 240.0  # całe płótno ikony (80 px ×3)
-const ICON_C := Vector2(273, 206)
-const TITLE := Rect2(36, 409, 474, 54)
+const ICON_C := Vector2(273, 191)
+const TITLE := Rect2(36, 394, 474, 54)
 const TITLE_PX := 46
 const TITLE_MIN_PX := 30
-const DESC := Rect2(36, 462, 474, 126)  # opis i zaraz pod nim wiersz „było → będzie”
+const DESC := Rect2(36, 460, 474, 126)  # nowy perk: opis; ulepszenie: wiersz „było → będzie”
 const DESC_PX := 23
 const DESC_MIN_PX := 19
-const DELTA_H := 46.0
-const DELTA_GAP := 6.0
-const DELTA_PX := 36
+const DELTA_H := 66.0
+const DELTA_PX := 48  # największe pismo wiersza zmiany; długie wartości maleją do DELTA_MIN_PX
+const DELTA_MIN_PX := 36
 const NOTE_PX := 25
-const CAPTION_PX := 20
-const CAPTION_GAP := 11.0
+const CAPTION_PX := 25
+const CAPTION_MIN_PX := 19
 const ARROW_GAP := 8.0
 const ARROW_K := 0.95  # długość strzałki / rozmiar pisma
 const KIND_ARROW_GAP := 12.0  # w odcisku ulepszenia luźniej
 const KIND_ARROW_K := 1.1
-const FIELD := Rect2(143, 614, 260, 124)  # przerywane pole na papierze (gen_perk_pick.py)
+const FIELD := Rect2(143, 626, 260, 124)  # przerywane pole na papierze (gen_perk_pick.py)
 const FIELD_DASH := Vector2(12, 8)  # kreska, przerwa
 const FIELD_W := 4.0
 const FIELD_TINT := 0.1
@@ -63,7 +63,7 @@ const HOLD_S := 0.09
 const LIFT_S := 0.2
 const SHAKE: Array[Vector2] = [Vector2(3, 6), Vector2(-3, -3), Vector2(2, 3), Vector2(-1, -2), Vector2.ZERO]
 const SHAKE_STEP_S := 0.034
-const LIFT := 14.0
+const LIFT := 8.0
 const SHADOW := Vector2(8, 10)
 const SHADOW_UP := Vector2(14, 28)
 const SHADOW_A := 0.6
@@ -231,54 +231,52 @@ func _fill_text() -> void:
 	while px > TITLE_MIN_PX and _text_w(title, px, false) > TITLE.size.x:
 		px -= 2
 	_put(title, px, false, Pal.INK, TITLE).vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var change := is_upgrade() and str(offer.get("will_text", "")) != ""
-	var room := DESC.size.y - (DELTA_H + DELTA_GAP if change else 0.0)
-	var h := _fill_desc(room)
-	if change:
-		_fill_delta(DESC.position.y + h + DELTA_GAP)
+	if is_upgrade() and str(offer.get("will_text", "")) != "":
+		_fill_delta()
+	else:
+		_fill_desc()
 
 
-## Opis (i cena Paktu pod nim) zmniejszany, aż zmieści się w `room` px; zwraca zajętą wysokość.
-func _fill_desc(room: float) -> float:
+## Opis (i cena Paktu pod nim) zmniejszany, aż zmieści się w DESC.
+func _fill_desc() -> void:
 	var t := str(offer.get("desc", tr(str(offer.get("desc_key", "")))))
 	if str(offer.get("price", "")) != "":
 		t += "\n" + str(offer["price"])
-	var d := LevelPaper.body(t, Pal.SCAB_DEEP, DESC)
-	var px := DESC_PX
+	_put_wrapped(t, DESC, DESC_PX, DESC_MIN_PX)
+
+
+func _put_wrapped(t: String, box: Rect2, px: int, min_px: int) -> void:
+	var d := LevelPaper.body(t, Pal.SCAB_DEEP, box)
 	var f := DocFont.apply(d, px)
-	var h := _wrapped_h(f, t, px)
-	while px > DESC_MIN_PX and h > room:
+	while px > min_px and _wrapped_h(f, t, px) > box.size.y:
 		px -= 1
-		h = _wrapped_h(f, t, px)
 	d.add_theme_font_size_override(&"font_size", px)
 	d.add_theme_constant_override(&"line_spacing", 0)
 	_sheet.add_child(d)
-	return ceilf(h)
 
 
 static func _wrapped_h(f: Font, t: String, px: int) -> float:
 	return f.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, W, px).y
 
 
-## Wiersz „było → będzie” od wysokości `top`: stara wartość, strzałka, nowa wartość; obok, czego dotyczy.
-func _fill_delta(top: float) -> void:
+## Ulepszenie zamiast opisu: duże „było → będzie”, pod spodem, czego dotyczy.
+func _fill_delta() -> void:
 	var was := str(offer.get("was_text", ""))
 	var will := str(offer.get("will_text", ""))
+	var px := DELTA_PX
+	while px > DELTA_MIN_PX and _text_w(was, px) + _arrow_w(px) + _text_w(will, px) > W:
+		px -= 2
 	var row := Control.new()
 	row.name = "Delta"
-	row.position = Vector2(X, top)
+	row.position = DESC.position
 	row.size = Vector2(W, DELTA_H)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var f := DocFont.BOLD
-	var y := roundf((DELTA_H + f.get_ascent(DELTA_PX) - f.get_descent(DELTA_PX)) * 0.5) + 2.0
-	row.draw.connect(func() -> void: _draw_change(row, Vector2(0, y), was, will, DELTA_PX, Pal.FLESH_DARK))
+	var y := roundf((DELTA_H + f.get_ascent(px) - f.get_descent(px)) * 0.5) + 2.0
+	row.draw.connect(func() -> void: _draw_change(row, Vector2(0, y), was, will, px, Pal.FLESH_DARK))
 	_sheet.add_child(row)
-	var used := _text_w(was, DELTA_PX) + _arrow_w(DELTA_PX) + _text_w(will, DELTA_PX) + CAPTION_GAP
-	var c := LevelPaper.body(str(offer.get("delta_text", "")), Pal.SCAB_DEEP, Rect2(X + used, top, W - used, DELTA_H))
-	DocFont.apply(c, CAPTION_PX)
-	c.add_theme_constant_override(&"line_spacing", 0)
-	c.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_sheet.add_child(c)
+	var box := Rect2(DESC.position + Vector2(0, DELTA_H), DESC.size - Vector2(0, DELTA_H))
+	_put_wrapped(str(offer.get("delta_text", "")), box, CAPTION_PX, CAPTION_MIN_PX)
 
 
 ## Rysuje `was → will` od punktu `at` (linia pisma), `was` kolorem `from`, reszta krwią. Strzałki nie ma w kroju

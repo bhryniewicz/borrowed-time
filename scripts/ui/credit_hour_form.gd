@@ -14,8 +14,7 @@ const SIZE := Vector2(880, 892)
 const TEXT_X := 36.0
 const TEXT_W := 814.0
 const FIELD_X := 280.0  # lewa krawędź wpisanych wartości
-const HEAD := Rect2(36, 23, 814, 24)
-const TITLE := Rect2(36, 57, 814, 58)
+const TITLE := Rect2(36, 60, 814, 58)
 const WHO_Y := 115.0
 const WHY_Y := 153.0
 const HOURS := Rect2(36, 196, 814, 80)
@@ -72,8 +71,7 @@ func _init() -> void:
 
 func setup(run: Dictionary) -> void:
 	var credit: Dictionary = run.get("credit", {})
-	_band(tr("UI_FORM_COMPANY"), HORIZONTAL_ALIGNMENT_LEFT)
-	_band(tr("UI_CREDIT_FORM_NO"), HORIZONTAL_ALIGNMENT_RIGHT)
+	FormBand.add(_body, tr("UI_CREDIT_FORM_NO"), TEXT_X, TEXT_W)
 	_text(tr("UI_CREDIT_FORM_NAME"), TITLE_PX, Pal.INK, TITLE)
 	_field(WHO_Y, "UI_CREDIT_WHO", _who())
 	_field(WHY_Y, "UI_CREDIT_WHY", tr("UI_CREDIT_REASON"))
@@ -122,13 +120,6 @@ func _build_seal() -> void:
 func _field(y: float, key: String, value: String) -> void:
 	_text(tr(key), TEXT_PX, Pal.VOID, Rect2(TEXT_X, y + 1, FIELD_X - TEXT_X, 38), true)
 	_text(value, TEXT_PX, Pal.SCAB_DEEP, Rect2(FIELD_X, y + 1, TEXT_X + TEXT_W - FIELD_X, 38)).uppercase = false
-
-
-## Napis na bordowym pasku (Silkscreen 16, jak druk poziomu).
-func _band(s: String, align: HorizontalAlignment) -> void:
-	var l := LevelPaper.ink(s, 16, Pal.BONE, HEAD, align)
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_body.add_child(l)
 
 
 func _text(s: String, px: int, col: Color, r: Rect2, bold := false) -> Label:

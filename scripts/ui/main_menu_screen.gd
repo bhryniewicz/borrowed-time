@@ -67,7 +67,7 @@ func _ready() -> void:
 	_buttons.size = Vector2(BTN_COL_W, (BTN_MID - BTN_TOP) * 2)
 	add_child(_buttons)
 	_rebuild()
-	for s: Signal in [EventBus.run_cleared, EventBus.tutorial_reset, EventBus.run_saved]:
+	for s: Signal in [EventBus.run_cleared, EventBus.run_saved]:
 		s.connect(func(_p: Dictionary) -> void: _rebuild.call_deferred())
 	EventBus.settings_changed.connect(_on_settings)
 	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
@@ -79,7 +79,7 @@ func _notification(what: int) -> void:
 
 
 func _on_settings(p: Dictionary) -> void:
-	if str(p.get("key", "")) in ["tutorial_skip", "reduce_motion"]:
+	if str(p.get("key", "")) == "reduce_motion":
 		_rebuild.call_deferred()
 
 

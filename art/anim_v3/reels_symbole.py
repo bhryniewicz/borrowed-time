@@ -88,7 +88,7 @@ class Sym:
                 sz = ndimage.sum(g, lab, range(1, n + 1))
                 if sz.max() >= 60:
                     self.halo = lab == (1 + int(np.argmax(sz)))
-        if sym != "soul":                           # zielone resztki klucza tła poza duszą i aureolą
+        if sym not in ("soul", "crown"):            # zielone resztki klucza tła poza duszą, aureolą i klejnotami
             bad = g & ~self.halo
             if bad.any():
                 a[bad, :3] = P.nearest(a[bad][:, :3].astype(float), [k for k in names if k not in GREEN]
@@ -145,8 +145,10 @@ class Sym:
         out = a.copy()
         red = ["void", "scab-deep", "scab-dark", "scab", "blood", "alarm", "bone-shade"]
         bone = ["void", "ash-light", "flesh-dark", "flesh", "bone-shade", "bone"]
+        steel = ["void", "panel", "ash-light", "bone-shade", "bone"]      # korona stalowa (22.12.2026)
         green = ["void", "grace-dark", "grace", "bone-shade", "bone"]
-        r = green if self.sym == "soul" else red if self.sym in ("blood", "crown", "seal") else bone
+        r = green if self.sym == "soul" else red if self.sym in ("blood", "seal") else steel \
+            if self.sym == "crown" else bone
         for i in range(1, len(r)):
             out[m & is_tok(a, r[i]), :3] = tok(r[min(i + steps, len(r) - 1)])
         return out
@@ -539,7 +541,7 @@ def win_frames(S, big):
                 R._over_pm(pm, R._radial(AX, AY, 58 if big else 50, glow_c, ga * (1.15 if big else 1.0)))
         R._over_pm(pm, win_symbol(S, base, f, hu, big).astype(np.float32))
         out.append(P.quantize_image(R._pm_to_u8(pm), alarm=sym in ("blood", "crown", "seal", "skull"),
-                                    grace=sym in ("soul", "survivor")))
+                                    grace=sym in ("soul", "survivor", "crown")))
     out[-1] = place(S.a)
     return out
 

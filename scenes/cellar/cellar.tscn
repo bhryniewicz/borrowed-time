@@ -124,16 +124,6 @@ grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
 
-[node name="OfferSlot" type="Control" parent="BottomLayer"]
-unique_name_in_owner = true
-layout_mode = 3
-anchors_preset = 0
-offset_left = 1240.0
-offset_top = 984.0
-offset_right = 1240.0
-offset_bottom = 984.0
-mouse_filter = 2
-
 [node name="SidePanel" parent="." instance=ExtResource("4_panel")]
 unique_name_in_owner = true
 layout_mode = 1

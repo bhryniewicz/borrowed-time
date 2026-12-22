@@ -222,58 +222,12 @@
       "status": "placeholder",
       "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – zdobycie schematu – kulminacja 0,30 s"
     },
-    "offer_show": {
-      "file": "res://assets/sfx/v2/offer_show.wav",
-      "bus": "SFX",
-      "volume_db": -5,
-      "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
-    },
-    "envelope_buy": {
-      "file": "res://assets/sfx/envelope_buy.wav",
-      "bus": "SFX",
-      "volume_db": -5,
-      "pitch_var": 0.05,
-      "status": "placeholder"
-    },
-    "envelope_tear": {
-      "file": "res://assets/sfx/envelope_tear.wav",
-      "bus": "SFX",
-      "volume_db": -4,
-      "pitch_var": 0.05,
-      "status": "placeholder"
-    },
     "card_flip": {
       "file": "res://assets/sfx/card_flip.wav",
       "bus": "SFX",
       "volume_db": -5,
       "pitch_var": 0.05,
       "status": "placeholder"
-    },
-    "card_r4": {
-      "file": "res://assets/sfx/v2/card_r4.wav",
-      "bus": "SFX",
-      "volume_db": -4,
-      "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
-    },
-    "card_r5": {
-      "file": "res://assets/sfx/v2/card_r5.wav",
-      "bus": "SFX",
-      "volume_db": -3,
-      "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
-    },
-    "card_r6": {
-      "file": "res://assets/sfx/v2/card_r6.wav",
-      "bus": "SFX",
-      "volume_db": -2,
-      "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "card_r7": {
       "file": "res://assets/sfx/v2/card_r7.wav",
@@ -283,25 +237,10 @@
       "status": "missing",
       "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
-    "card_bad": {
-      "file": "res://assets/sfx/v2/card_bad.wav",
-      "bus": "SFX",
-      "volume_db": -3,
-      "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
-    },
     "card_burn": {
       "file": "res://assets/sfx/card_burn.wav",
       "bus": "SFX",
       "volume_db": -5,
-      "pitch_var": 0.05,
-      "status": "placeholder"
-    },
-    "hand_play": {
-      "file": "res://assets/sfx/hand_play.wav",
-      "bus": "SFX",
-      "volume_db": -4,
       "pitch_var": 0.05,
       "status": "placeholder"
     },
@@ -809,8 +748,7 @@
     "life_summary": "summary_loop",
     "scar_tree": "summary_loop",
     "character_unlock": "summary_loop",
-    "character_select": "summary_loop",
-    "pact_choice": "summary_loop"
+    "character_select": "summary_loop"
   },
   "triggers": {
     "alarm_started": "alarm_enter",
@@ -877,32 +815,6 @@
         "source": "buy"
       }
     },
-    "demon_offer_shown": "offer_show",
-    "envelope_bought": "envelope_buy",
-    "envelope_torn": "envelope_tear",
-    "card_revealed": [
-      {
-        "sound": "card_bad",
-        "where": {
-          "is_bad": true
-        }
-      },
-      {
-        "by": "rarity",
-        "map": {
-          "4": "card_r4",
-          "5": "card_r5",
-          "6": "card_r6",
-          "7": "card_r7"
-        },
-        "default": "card_flip",
-        "where": {
-          "is_bad": false
-        }
-      }
-    ],
-    "card_burned": "card_burn",
-    "card_played": "hand_play",
     "counter_bought": "counter_buy",
     "crystal_inserted": "crystal_insert",
     "alembic_ready": "alembic_ready",

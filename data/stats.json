@@ -420,42 +420,6 @@
       "balance": "helpers.slots_start"
     },
     {
-      "id": "envelope_price_blood_mult",
-      "default": 1.0,
-      "min": 0.7,
-      "max": 1.5,
-      "kind": "mult",
-      "owner": "envelope",
-      "note": "perki/00 §4.7 · M3 rejestr, M8: czyta EnvelopeSystem.price (Krew) · Cheap Envelopes ×0.9, Pact of the Flock ×1.25 (cena)"
-    },
-    {
-      "id": "envelope_reroll_uses",
-      "default": 0,
-      "min": 0,
-      "max": 1,
-      "kind": "add",
-      "owner": "envelope",
-      "note": "perki/00 §4.7 · M3 rejestr, M8: czyta EnvelopeSystem (REROLL na życie) · Free Reroll +1"
-    },
-    {
-      "id": "hand_slots",
-      "default": 2,
-      "min": 2,
-      "max": 3,
-      "kind": "add",
-      "owner": "hand",
-      "note": "D18 · perki/00 §4.7 · M3 rejestr, M8: czyta HandSystem.slots() · Deeper Pockets +1"
-    },
-    {
-      "id": "black_first_safe",
-      "default": 0,
-      "min": 0,
-      "max": 1,
-      "kind": "flag",
-      "owner": "envelope",
-      "note": "perki/00 §4.7 · flaga (flag_set) · Wax Seal · M8: czyta EnvelopeSystem (pierwsza Czarna bez złej)"
-    },
-    {
       "id": "helper_carryover",
       "default": 0,
       "min": 0,
@@ -525,35 +489,8 @@
       "min": 0.5,
       "max": 2.0,
       "kind": "mult",
-      "owner": "envelope",
-      "note": "D111 · M8 · Demon Pamięta ×1.25 przez 1:00 (curse) · mnoży walutę cen: Koperty (także piasek Czarnej), Lada, budowa Maszyn (Krew/Dusze), schematy (Krew/Dusze); piasek-opłata, Złom i kryształy bez zmian · ROBOCZE zakres"
-    },
-    {
-      "id": "envelope_price_mult",
-      "default": 1.0,
-      "min": 0.5,
-      "max": 3.0,
-      "kind": "mult",
-      "owner": "envelope",
-      "note": "M8 · Lichwa (USURY) ×1.5 na następną płatną Kopertę (stat_mod z charges 1, on envelope_buy) · Lichwa z Kajdan / Demon Pamięta +25% (M9) · ROBOCZE"
-    },
-    {
-      "id": "extra_bad_per_envelope",
-      "default": 0,
-      "min": 0,
-      "max": 3,
-      "kind": "add",
-      "owner": "envelope",
-      "note": "D111 · M8 hook, czytelnik EnvelopeSystem (Szara/Czerwona/Popielata/Czarna: +n złych kart; Drobny Druk bez zmian – ROBOCZE) · Kajdany Fałszywe Koperty (M9)"
-    },
-    {
-      "id": "envelopes_disabled",
-      "default": 0,
-      "min": 0,
-      "max": 1,
-      "kind": "flag",
-      "owner": "envelope",
-      "note": "D111 · M8 hook (flag_set): zakładka ENVELOPES wyłączona (buy_envelope why disabled_by_shackle), Drobny Druk nie przychodzi · Ostatnie Kajdany Demon nie gra (M9)"
+      "owner": "counter",
+      "note": "D111 · M8 · mnoży walutę cen: Lada, budowa Maszyn (Krew/Dusze), schematy (Krew/Dusze); piasek-opłata, Złom i kryształy bez zmian · ROBOCZE zakres"
     },
     {
       "id": "card_loot_mult",
@@ -572,15 +509,6 @@
       "kind": "add",
       "owner": "machine",
       "note": "M8 · Kruchy Kryształ: > 0 = następny włożony kryształ pęka (stat_mod charges 1, on crystal_insert); bez kryształów żeton wisi do końca życia"
-    },
-    {
-      "id": "bad_card_shield",
-      "default": 0,
-      "min": 0,
-      "max": 5,
-      "kind": "add",
-      "owner": "envelope",
-      "note": "D109 · M8 · Lak (shield_bad_card): > 0 = następna zła karta przy TAKE nie działa (spala się), zużywa ładunek (on bad_card) · zasięg i zużycie ROBOCZE"
     },
     {
       "id": "helper_upkeep_mult_executioner",

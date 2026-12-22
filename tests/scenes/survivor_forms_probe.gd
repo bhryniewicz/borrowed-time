@@ -31,10 +31,8 @@ func _ready() -> void:
 			Settings.reduce_motion = true
 		elif a == "--off":
 			_off = true
-	(load("res://scripts/systems/tutorial_system.gd") as GDScript).set(&"modal_enabled", false)
 	Save.enabled = false
 	Settings.persist = false
-	Meta.tutorial_flags = {}
 	TranslationServer.set_locale(lang)
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
@@ -62,9 +60,6 @@ func _forms() -> SurvivorForms:
 
 func _process(delta: float) -> void:
 	_t += delta
-	for n in find_children("*", "Control", true, false):
-		if n is TutorialHint:
-			(n as CanvasItem).visible = false
 	if _done == 0 and _t >= OPEN_AT:
 		_done = 1
 	var f := _forms()

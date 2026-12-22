@@ -39,7 +39,6 @@ func _ready() -> void:
 	Save.enabled = _state == "menu_save"
 	Save.clear_run(&"test")
 	Meta.reset()
-	Meta.tutorial_flags = {}
 	if _state == "plaque":
 		_plaques()
 		return

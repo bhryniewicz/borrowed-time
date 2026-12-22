@@ -31,7 +31,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	MenuBits.backdrop(self)
 	_slides = DB.intro if DB.intro is Array else []
-	var cps := float(DB.balance.get_value("tutorial.blip_chars_per_s", 33.0))
+	var cps := float(DB.balance.get_value("ui.blip_chars_per_s", 33.0))
 	_char_s = 1.0 / cps if cps > 0.0 else 0.03
 	_build()
 	_show(0)

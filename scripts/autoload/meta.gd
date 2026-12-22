@@ -1,12 +1,12 @@
 # Stan trwaly (miedzy zyciami). to_dict()/load_from_dict() symetryczne (wym. 8): --meta=plik.json w symulacji.
 # Zapis: Save (user://save.json). Specyfikacja: docs/mechaniki/API.md §Meta.
-# Schemat 2 (M3): active_pact, best_life_s, totals.trials_won. Schemat 3 (M5): perk_choices, last_life_top_family.
+# Pola active_pact, pact_circle, tutorial_flags usuniete 22.12.2026 (w starych zapisach ignorowane).
+# Schemat 2 (M3): best_life_s, totals.trials_won. Schemat 3 (M5): perk_choices, last_life_top_family.
 # Schemat 4 (M6): carried_helper (One Stays – klasa pomocnika na nastepne zycie).
 # Schemat 5 (M9): wins (wygrane poziomy);
 # circle_unlocked – od schematu 7 liczone z levels_closed.
-# Schemat 6 (M11): last_character (ostatnio wybrana postac), pact_circle (Krag, na ktorym wybrano Pakt na
-# ScreenPactChoice; 0 = brak wyboru), character_goals {recruited_total, lives_by_character}; Skazaniec zawsze
-# w characters_unlocked (stary zapis bez postaci = Skazaniec).
+# Schemat 6 (M11): last_character (ostatnio wybrana postac), character_goals
+# {recruited_total, lives_by_character}; Skazaniec zawsze w characters_unlocked (stary zapis bez postaci = Skazaniec).
 # Schemat 7 (21.12.2026, poziomy trudnosci – LevelSystem): levels_closed ["krag:poziom"], level_best {"krag:poziom":
 # {wave, time_s}}, circles_seen [krag], last_circle, last_level.
 # circle_unlocked = odczyt z levels_closed (najwyzszy otwarty Krag); setter
@@ -36,11 +36,7 @@ var characters_unlocked: Array[StringName] = [DEFAULT_CHARACTER]
 var character_goals: Dictionary = {}
 ## M11: ostatnio wybrana postac (begin_life / play_as) – zaznaczona na ekranie wyboru, domyslna dla begin_life {}.
 var last_character: StringName = DEFAULT_CHARACTER
-## M11 (D13, D13b): Krag, dla ktorego gracz wybral Pakt na ScreenPactChoice (pact_choose); 0 = brak wyboru.
-## Wybor trwa cala gre na tym Kregu; nowy Krag albo reset drzewa (Pakt niewyryty) – ekran wraca.
-var pact_circle: int = 0
 var machines_known: Array[StringName] = []
-var tutorial_flags: Dictionary = {}
 ## Zamkniete poziomy "krag:poziom" (LevelSystem.key) – kolejnosc zamykania.
 var levels_closed: Array[String] = []
 ## Rekordy poziomow: "krag:poziom" -> {wave: int, time_s: float}.
@@ -67,8 +63,6 @@ var circle_unlocked: int:
 		last_circle = maxi(1, n)
 		last_level = 1
 var totals: Dictionary = {}
-## Aktywny Pakt od Kregu V (L5, D13b – wybor na ScreenPactChoice w M11); &"" = brak. Reset drzewa czysci.
-var active_pact: StringName = &""
 ## Najdluzsze zycie (czas bez pauz, s) – podsumowanie (M3).
 var best_life_s: float = 0.0
 ## M5: wybory w perkach (id perka -> opcja), np. pact_of_the_flock -> "confessor" (akcja choose_perk_option).
@@ -93,9 +87,7 @@ func reset() -> void:
 	characters_unlocked = [DEFAULT_CHARACTER]
 	character_goals = {}
 	last_character = DEFAULT_CHARACTER
-	pact_circle = 0
 	machines_known = []
-	tutorial_flags = {}
 	levels_closed = []
 	level_best = {}
 	level_times = {}
@@ -103,7 +95,6 @@ func reset() -> void:
 	levels_seen = []
 	last_circle = 1
 	last_level = 1
-	active_pact = &""
 	best_life_s = 0.0
 	perk_choices = {}
 	last_life_top_family = &""
@@ -125,9 +116,7 @@ func to_dict() -> Dictionary:
 		"characters_unlocked": _names_to_strings(characters_unlocked),
 		"character_goals": character_goals.duplicate(true),
 		"last_character": String(last_character),
-		"pact_circle": pact_circle,
 		"machines_known": _names_to_strings(machines_known),
-		"tutorial_flags": tutorial_flags.duplicate(true),
 		"circle_unlocked": circle_unlocked,
 		"levels_closed": levels_closed.duplicate(),
 		"level_best": level_best.duplicate(true),
@@ -137,7 +126,6 @@ func to_dict() -> Dictionary:
 		"last_circle": last_circle,
 		"last_level": last_level,
 		"totals": totals.duplicate(true),
-		"active_pact": String(active_pact),
 		"best_life_s": best_life_s,
 		"perk_choices": perk_choices.duplicate(true),
 		"last_life_top_family": String(last_life_top_family),
@@ -171,19 +159,12 @@ func load_from_dict(src: Dictionary) -> void:
 	last_character = StringName(str(d.get("last_character", String(DEFAULT_CHARACTER))))
 	if not characters_unlocked.has(last_character):
 		last_character = DEFAULT_CHARACTER
-	pact_circle = maxi(0, int(d.get("pact_circle", 0)))
 	machines_known = _strings_to_names(d.get("machines_known", []))
-	tutorial_flags = {}
-	var flags: Variant = d.get("tutorial_flags", {})
-	if flags is Dictionary:
-		for key: Variant in flags:
-			tutorial_flags[str(key)] = bool(flags[key])
 	_load_levels(d)
 	var t: Variant = d.get("totals", {})
 	if t is Dictionary:
 		for key: Variant in t:
 			totals[str(key)] = int(t[key])
-	active_pact = StringName(str(d.get("active_pact", "")))
 	best_life_s = float(d.get("best_life_s", 0.0))
 	perk_choices = {}
 	var pc: Variant = d.get("perk_choices", {})
@@ -246,18 +227,16 @@ static func _closed_below(n: int) -> Array[String]:
 ## 8 -> 9 (23.12.2026): levels_seen = zamkniete poziomy (reszta do namalowania).
 ## 7 -> 8 (22.12.2026): level_times z level_best zamknietych poziomow (rekord na ostatniej fali).
 ## 6 -> 7 (21.12.2026): Kregi ponizej dawnego circle_unlocked = 3/3, ostatni wybor = dawny najwyzszy Krag, poziom 1.
-## 5 -> 6 (M11): characters_unlocked [condemned] (gdy brak), character_goals {}, last_character condemned,
-## pact_circle 0 (wybor Paktu na Kregu V+ jeszcze raz – ScreenPactChoice).
+## 5 -> 6 (M11): characters_unlocked [condemned] (gdy brak), character_goals {}, last_character condemned.
 ## 4 -> 5 (M9): wins 0 (dawne best_years ignorowane od 22.12.2026).
 ## 3 -> 4 (M6): carried_helper "".
 ## 2 -> 3 (M5): perk_choices {}, last_life_top_family "".
-## 1 -> 2 (M3): active_pact "", best_life_s 0,
+## 1 -> 2 (M3): best_life_s 0,
 ## totals.trials_won 0, perks_paid dla wyrytych bez ceny = 0 (zwrot przy resecie 0).
 static func migrate(src: Dictionary) -> Dictionary:
 	var d := src.duplicate(true)
 	var from := int(d.get("schema", 1))
 	if from < 2:
-		d["active_pact"] = str(d.get("active_pact", ""))
 		d["best_life_s"] = float(d.get("best_life_s", 0.0))
 		var t: Dictionary = d.get("totals", {}) if d.get("totals", {}) is Dictionary else {}
 		t["trials_won"] = int(t.get("trials_won", 0))
@@ -285,7 +264,6 @@ static func migrate(src: Dictionary) -> Dictionary:
 		d["characters_unlocked"] = ch if ch is Array and not (ch as Array).is_empty() else [String(DEFAULT_CHARACTER)]
 		d["character_goals"] = d.get("character_goals", {}) if d.get("character_goals", {}) is Dictionary else {}
 		d["last_character"] = str(d.get("last_character", String(DEFAULT_CHARACTER)))
-		d["pact_circle"] = int(d.get("pact_circle", 0))
 		d["schema"] = 6
 	if int(d.get("schema", 1)) < 7:
 		var top := clampi(int(d.get("circle_unlocked", 1)), 1, DB.circle_count())

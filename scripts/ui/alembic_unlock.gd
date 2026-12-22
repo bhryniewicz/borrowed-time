@@ -1,9 +1,9 @@
 # AlembicUnlock – animacja otwarcia komory Alembiku (~1,6 s). Oś czasu (s):
-# 0,00–0,38 napięcie – kłódka i połowy łańcucha drżą coraz mocniej, plakietka ceny znika;
-# 0,38 PĘKNIĘCIE – połowy łańcucha opadają na zaczepach (sprężyna z dobiciem), kłódka spada (grawitacja, obrót),
-#   odbija się od posadzki i znika, ogniwa lecą w górę i na boki, kłąb pyłu; wstrząs 6 px (`setup(shake)`);
-# 0,62–0,95 kolba bucha zielonym żarem (AlembicSlot.flare), do 1,55 przygasa do pustej, łańcuch znika.
-# „Ogranicz ruch”: kłódka, łańcuch i plakietka znikają od razu, bez cząstek i wstrząsu.
+# 0,00–0,38 napięcie – kłódka drży coraz mocniej, plakietka ceny znika;
+# 0,38 PĘKNIĘCIE – kłódka spada (grawitacja, obrót), odbija się od posadzki i znika, odłamki lecą w górę i na boki,
+#   kłąb pyłu; wstrząs 6 px (`setup(shake)`);
+# 0,62–0,95 wnęka rozjaśnia się zielonym żarem (AlembicSlot.flare) i wyłania się pusty alembik, do 1,55 żar gaśnie.
+# „Ogranicz ruch”: od razu pusty alembik, bez cząstek i wstrząsu.
 class_name AlembicUnlock
 extends Control
 
@@ -20,8 +20,6 @@ var _shake: Callable
 var _slot: AlembicSlot
 var _floor := 0.0
 var _t := 0.0
-var _chains: Array[TextureRect] = []
-var _chain_at: Array[Vector2] = []
 var _lock: TextureRect
 var _lock_at := Vector2.ZERO
 var _fx: Control
@@ -34,17 +32,13 @@ var _snapped := false
 var _done := false
 
 
-## Przejmuje plakietkę, kłódkę i łańcuch zamkniętej komory `slot` (kopie rysowane tutaj, w układzie sceny).
+## Przejmuje plakietkę, kłódkę zamkniętej komory `slot` (kopia rysowana tutaj, w układzie sceny).
 func setup(shake: Callable, slot: AlembicSlot, floor_y: float) -> void:
 	_shake = shake
 	_slot = slot
 	_floor = floor_y
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for c in slot.chains:
-		var copy := _adopt(c)
-		_chains.append(copy)
-		_chain_at.append(copy.position)
 	_lock = _adopt(slot.lock)
 	_lock_at = _lock.position
 	plaque = slot.take_price()
@@ -53,8 +47,7 @@ func setup(shake: Callable, slot: AlembicSlot, floor_y: float) -> void:
 	_fx.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_fx.draw.connect(_draw_fx)
 	add_child(_fx)
-	for c: Control in [_lock, _chains[0], _chains[1]]:
-		c.visible = not Settings.reduce_motion
+	_lock.visible = not Settings.reduce_motion
 
 
 func _adopt(src: TextureRect) -> TextureRect:
@@ -90,23 +83,16 @@ func _process(d: float) -> void:
 		var amp := 0.5 + 3.0 * (_t / T_SNAP)
 		var j := int(_t * 40.0)
 		var by := Vector2(roundf((_h(j, 1.0) - 0.5) * 2.0 * amp), roundf((_h(j, 2.0) - 0.5) * 2.0 * amp))
-		_chains[0].position = _chain_at[0] + Vector2(0, by.y)
-		_chains[1].position = _chain_at[1] + Vector2(0, -by.y)
 		_lock.position = _lock_at + by
 	else:
 		if not _snapped:
 			_snap()
-		var ts := _t - T_SNAP
-		var spring := 1.0 - exp(-5.5 * ts) * cos(11.0 * ts)
-		for i in 2:
-			_chains[i].position = _chain_at[i]
-			_chains[i].rotation = deg_to_rad(74.0 if i == 0 else -74.0) * spring
-			_chains[i].modulate.a = clampf((T_END - _t) / 0.3, 0.0, 1.0)
 		_lock_fall(d)
 	if _t >= T_BURST:
 		var up := clampf((_t - T_BURST) / (T_PEAK - T_BURST), 0.0, 1.0)
 		var down := clampf((_t - T_PEAK) / (T_END - T_PEAK), 0.0, 1.0)
 		_slot.flare(up * up * (1.0 - down))
+		_slot.show_still(up)
 	_step_particles(d)
 	_fx.queue_redraw()
 	if _t >= T_END + 0.05:
@@ -192,4 +178,5 @@ func _draw_fx() -> void:
 func _finish() -> void:
 	_done = true
 	_slot.flare(0.0)
+	_slot.show_still(1.0)
 	finished.emit()

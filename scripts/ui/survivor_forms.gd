@@ -3,7 +3,7 @@
 # (SurvivorForm) obok siebie, ile opcji (SurvivorOptions). Klasa bazowa – skąd Ocalony, kiedy otworzyć i pauzę
 # określa pochodna: ReelSurvivorChoice (automat, piasek stoi). Wybór = klik w druk albo klawisz jego numeru →
 # `GameAPI.decide` w chwili uderzenia pieczątki.
-# Oś czasu: IN – przyciemnienie i druki co STAGGER_S; OPEN; PICK – stempel, odrzucone druki wjeżdżają z powrotem;
+# Oś czasu: IN – przyciemnienie i druki od dołu co STAGGER_S; OPEN; PICK – stempel, odrzucone druki zjeżdżają w dół;
 # OUT – zanik. „Ogranicz ruch”: tylko przenikanie RM_FADE_S. UI nic nie liczy.
 class_name SurvivorForms
 extends Control
@@ -12,7 +12,7 @@ enum St { HIDDEN, IN, OPEN, PICK, OUT }
 
 const LAYER := 2
 const GAP := 22.0
-const FORMS_TOP := 228.0  # górna krawędź druków w kadrze 1080
+const FORMS_TOP := 240.0  # górna krawędź druków w kadrze 1080
 const HEAD_Y := 26.0
 const IN_S := 0.25
 const STAGGER_S := 0.10
@@ -145,7 +145,7 @@ func _step(delta: float) -> void:
 		if f.hovering and f.interactive and f.available():
 			hot = f
 	for f in _forms:
-		f.muted = hot != null and hot != f
+		f.muted = (hot != null and hot != f) or (state in [St.PICK, St.OUT] and str(f.opt["key"]) != _picked)
 	_animate()
 
 

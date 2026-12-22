@@ -14,7 +14,6 @@ func before_each() -> void:
 	GameAPI.sim_mode = true
 	Meta.reset()
 	GameAPI.start_life({"seed": 256})
-	Run.tutorial.skip_all()
 	rec = Recorder.new(["counter_bought", "sand_added", "kill_bonus_capped"])
 
 
@@ -73,11 +72,3 @@ func test_hour_vial_prices_limit_and_sand() -> void:
 	assert_eq(_counter_action("hour_vial")["why_disabled"], CounterSystem.WHY_LIMIT)
 	assert_almost_eq(float(Run.counter.to_json()["sand_bought_s"]), add * lim, 0.01)
 	assert_eq(rec.call(&"count", "kill_bonus_capped"), 0, "wlew nie przechodzi przez limit zabojstw")
-
-
-# --- T6: Dluga Noc ---------------------------------------------------------------------
-
-func test_long_night_plays_fallback() -> void:
-	var s0 := Run.sand_ticks
-	assert_true(Run.envelopes.apply_card(EnvelopeSystem.card_def(&"long_night")))
-	assert_gt(Run.sand_ticks, s0, "Garsc Piasku")

@@ -1,7 +1,6 @@
 extends GutTest
-## D237 (14.11.2026): czas leci zawsze – ekrany decyzji (build, counter, envelope; Stol i oferta
-## schematu usuniete 21.12.2026) nie pauzuja piasku. Pauza zostaje tylko dla menu, tutorial_modal, shackles,
-## demon_scene, game_end, debug.
+## D237 (14.11.2026): czas leci zawsze – ekrany decyzji (build, counter) nie pauzuja piasku.
+## Pauza zostaje tylko dla menu, shackles, demon_scene, game_end, debug.
 
 
 func before_each() -> void:
@@ -9,8 +8,6 @@ func before_each() -> void:
 	GameAPI.max_ticks = 0
 	Meta.reset()
 	GameAPI.start_life({"seed": 21})
-	Run.tutorial.skip_all()
-	Run.demon.clear()
 	Run.blood = 5000
 	Run.souls = 5000
 
@@ -43,13 +40,6 @@ func test_build_does_not_pause() -> void:
 	_open_and_check("open_build", &"build")
 
 
-func test_envelope_session_does_not_pause() -> void:
-	var r := GameAPI.decide({"id": "buy_envelope", "params": {"envelope": "grey"}})
-	assert_true(bool(r["ok"]), "buy_envelope")
-	assert_true(Run.envelopes.busy(), "sesja otwarta")
-	_assert_flows("envelope")
-
-
 func test_menu_still_pauses() -> void:
 	assert_true(bool(GameAPI.decide({"id": "open_menu", "params": {}})["ok"]))
 	assert_true(Hourglass.is_paused_by(&"menu"))
@@ -58,10 +48,10 @@ func test_menu_still_pauses() -> void:
 	assert_eq(Run.sand_ticks, s, "menu: piasek stoi")
 
 
-func test_pause_reasons_only_overlays_menu_tutorial_debug() -> void:
+func test_pause_reasons_only_overlays_menu_debug() -> void:
 	# reels_bonus / reels_survivor: tryb bonus i wybor losu Ocalonego z automatu (zyczenie autora 16–17.12.2026;
 	# logika ReelPause, nie w zapisie zycia); *_anim: pauzy animacji UI automatu (nie w zapisie zycia)
-	var expected: Array[StringName] = [&"shackles", &"menu", &"tutorial_modal", &"debug",
+	var expected: Array[StringName] = [&"shackles", &"menu", &"debug",
 		&"reels_bonus", &"reels_survivor", &"reels_bonus_anim", &"reels_survivor_anim"]
 	expected.append(&"credit")
 	expected.sort()

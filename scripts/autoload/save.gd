@@ -16,7 +16,8 @@ const FORMAT_VERSION := 1
 ## M12: zapis zycia w toku (osobny plik – save_meta go nie nadpisuje).
 const RUN_PATH := "user://run.json"
 ## 2 (22.12.2026): bez drzewka Maszyny – starsze zycie w toku odrzucane (run_dict_problem "version").
-const RUN_FORMAT_VERSION := 3
+## 4 (22.12.2026): bez Kopert, kart, Reki, Paktow do wyboru i samouczka.
+const RUN_FORMAT_VERSION := 4
 
 ## false = save_meta() nic nie zapisuje (--sim, testy).
 var enabled: bool = true
@@ -166,9 +167,6 @@ func run_to_dict() -> Dictionary:
 	var pauses: Dictionary = (hg.get("_pauses", {}) as Dictionary).duplicate()
 	pauses.erase(&"menu")
 	pauses.erase("menu")
-	# D250: okno samouczka sie nie zapisuje (TutorialSystem.after_load wklada kwestie z powrotem do kolejki).
-	pauses.erase(TutorialSystem.PAUSE_MODAL)
-	pauses.erase(String(TutorialSystem.PAUSE_MODAL))
 	# Pauzy automatu: logiki (wracaja ze stanu ReelSystem – ReelPause.sync po wczytaniu) i animacji UI (UI wklada je
 	# z powrotem po run_loaded) – w zapisie zostalyby wiszace albo podwojone.
 	for r: StringName in [Hourglass.PAUSE_REELS_BONUS, Hourglass.PAUSE_REELS_SURVIVOR, Hourglass.PAUSE_REELS_BONUS_ANIM,

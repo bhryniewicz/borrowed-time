@@ -66,17 +66,11 @@ func test_pact_price_applied() -> void:
 	assert_true(sources.has("perk:pact_of_hours"))
 
 
-func test_pact_inactive_from_circle_5() -> void:
-	# M11 D13c: jedyny wyryty Pakt na Kregu V wlacza sie sam (bez ekranu wyboru).
-	_start(["pact_of_hours"], 5)
-	assert_almost_eq(Hourglass.sand_s(), 540.0, 0.0001, "Krag V, 1 Pakt – dziala sam (D13c)")
-	GameAPI.end_life(&"test")
-	# NO PACT wybrany na tym Kregu (pact_choose "") – ani efekt, ani cena.
-	Meta.active_pact = &""
-	Meta.pact_circle = 5
-	_start(["pact_of_hours"], 5)
-	assert_almost_eq(Hourglass.sand_s(), 600.0, 0.0001, "Krag V, NO PACT – ani efekt, ani cena")
-	Meta.pact_circle = 0
+## 22.12.2026: ekran wyboru Paktu usuniety – kazdy wyryty Pakt dziala na kazdym Kregu (efekt i cena).
+func test_pacts_all_active_in_circle_5() -> void:
+	_start(["pact_of_hours", "pact_of_flesh"], 5)
+	assert_almost_eq(Hourglass.sand_s(), 540.0, 0.0001, "cena Paktu Godzin")
+	assert_almost_eq(Run.effects.stat(&"sand_rate_mult"), 1.1, 0.0001, "cena Paktu Ciala")
 
 
 func test_event_hook_machine_built_adds_sand() -> void:
@@ -150,11 +144,11 @@ func test_stop_sand_timed_is_not_pause() -> void:
 
 
 func test_flag_set_and_remove() -> void:
-	_start(["wax_seal"])
-	assert_true(Run.effects.has_flag(&"black_first_safe"))
+	_start(["one_stays"])
+	assert_true(Run.effects.has_flag(&"helper_carryover"))
+	assert_false(Run.effects.has_flag(&"helpers_disabled"))
+	assert_eq(Run.effects.remove_source(&"perk:one_stays"), 1)
 	assert_false(Run.effects.has_flag(&"helper_carryover"))
-	assert_eq(Run.effects.remove_source(&"perk:wax_seal"), 1)
-	assert_false(Run.effects.has_flag(&"black_first_safe"))
 	assert_false(Run.effects.set_flag(&"start_sand", true, &"test:x"), "stat liczbowy to nie flaga")
 	assert_push_error("nie jest flaga")
 
@@ -175,7 +169,7 @@ func test_unknown_perk_id_skipped() -> void:
 
 
 func test_remove_all_on_reset() -> void:
-	_start(["sand_reserve", "clockwork_heart", "borrowed_minute", "wax_seal"])
+	_start(["sand_reserve", "clockwork_heart", "borrowed_minute", "one_stays"])
 	var fx := Run.effects
 	assert_eq(fx.remove_all("perk:"), 4, "mod + hook + ratunek + flaga")
 	assert_eq(fx.hooks.size(), 0)

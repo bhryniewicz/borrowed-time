@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Druki PRZYDZIAŁU Ocalonego i ROZPORZĄDZEŃ w stylu druków poziomów (Grafik, 22.12.2026 – ROBOCZE).
 
-Wyjście (assets/ui/form/), 436×800, bez tekstów i cienia:
+Wyjście (assets/ui/form/), 436×764, bez tekstów i cienia:
   fate_sheet_{1,2,3}.png      – los Ocalonego (scripts/ui/survivor_form.gd),
   decree_sheet_{1,2,3,4}.png  – rozporządzenia (scripts/ui/decree_form.gd).
 Papier, bordowy pasek, wyrwana góra i dół, brzeg zdjęcia, kreska stopki i przerywane pole pieczątki – funkcje
@@ -19,9 +19,9 @@ import gen_level_orders as lo
 import gen_work_form as wf
 
 OUT = Path(__file__).resolve().parents[2] / "assets/ui/form"
-W, H = 436, 800  # = SurvivorForm.SIZE
+W, H = 436, 764  # = SurvivorForm.SIZE
 PHOTO = (28, 64, 414, 386)  # = SurvivorForm.PHOTO
-FIELD = (194, 624, 402, 742)  # = SurvivorForm.FIELD
+FIELD = (117, 588, 325, 706)  # = SurvivorForm.FIELD
 FOOT = 206  # kreska stopki: y = H - FOOT + 6
 SETS = {"fate_sheet": (3, 300), "decree_sheet": (4, 500)}  # liczba arkuszy, ziarno
 

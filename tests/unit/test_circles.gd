@@ -19,7 +19,6 @@ func after_each() -> void:
 
 func _life(circle: int) -> YearsSystem:
 	GameAPI.start_life({"seed": 101, "circle": circle})
-	Run.tutorial.skip_all()
 	Hourglass.add_sand(DB.balance.s_to_ticks(3000.0), &"debug")
 	return Run.years_sys
 

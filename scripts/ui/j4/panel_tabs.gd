@@ -5,7 +5,7 @@
 # - MACHINES (17.12.2026 – nowy MachinesScreen – jedyne wejście do Maszyn), SHOP, ALEMBIC → ekran-zakładka
 #   UI (bez akcji GameAPI – nic nie zmienia w stanie gry, czas płynie,
 #   D237): scena z SCREENS instancjonowana tutaj na JEDYNEJ warstwie zakładek (CanvasLayer 2 – nad Piwnicą, pod
-#   przejściem i samouczkiem; ekran zakładki nie tworzy własnej), przejście z TransitionLayer (`tab_<id>`) przy
+#   przejściem; ekran zakładki nie tworzy własnej), przejście z TransitionLayer (`tab_<id>`) przy
 #   otwarciu i zamknięciu.
 # Kontrakt sceny zakładki (18.12.2026 – jeden dla MASZYN, SKLEPU i ALEMBIKU): korzeń `Control`, rysuje pole gry
 # (x 0 … 1920 − SidePanelJ4.frame_width(), prawy panel zostaje widoczny i klikalny – przyciski zakładek przełączają),
@@ -42,13 +42,10 @@ const SCREENS := {
 const LAYER := 2
 ## Stan przycisków zależy też od czasu – rzadki zegar obok zdarzeń EventBus.
 const RARE_S := 1.0
-## Cele samouczka wskazujące budowę → przycisk MACHINES (jedyne wejście do Maszyn).
-const MACHINES_HINTS: Array[String] = ["cat_build", "build_button", "tab_build"]
-
 ## otwarta zakładka-ekran (&"" – żadna)
 var open_tab: StringName = &""
 
-## żywe instancje – odczyt `is_open()` (TutorialHint chowa ramkę pod otwartą zakładką)
+## żywe instancje – odczyt `is_open()`
 static var _live: Array[PanelTabs] = []
 
 var _buttons: Dictionary = {}
@@ -68,9 +65,6 @@ func _ready() -> void:
 		b.setup(t[0], t[1], SidePanelSlots.rect(t[3]))
 		b.pressed.connect(_on_pressed.bind(t[0]))
 		_buttons[t[0]] = b
-	if _buttons.has(&"machines"):
-		for h: String in MACHINES_HINTS:
-			TutorialHint.tag(_buttons[&"machines"], h)
 	_layer = CanvasLayer.new()
 	_layer.name = "TabLayer"
 	_layer.layer = LAYER
@@ -193,7 +187,7 @@ func _on_state(_p: Dictionary) -> void:
 	_dirty = true
 
 
-## Wybór w automacie / pauza (np. Koperta) – zakładka ustępuje.
+## Wybór w automacie / pauza – zakładka ustępuje.
 func _on_block_check(_p: Dictionary) -> void:
 	_dirty = true
 	if _screen != null and blocked() != "":

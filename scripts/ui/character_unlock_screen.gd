@@ -5,6 +5,8 @@
 # na środku sam napis `+ NEW CHARACTER UNLOCKED +` pismem maszynowym (DocFont, bez tabliczki); w prawym dolnym rogu
 # tylko jedna tabliczka `CONTINUE` (bez „zagraj jako”). Klik / Enter / Esc / Spacja w trakcie malowania – obraz od razu
 # gotowy; dopiero następne naciśnięcie przechodzi dalej.
+# Dopiero gdy obraz jest gotowy, z lewej wsuwa się karta pracownika nowej postaci – ten sam druk co na wyborze postaci
+# (CharInfoBody.card, ruch CharEnterPanel; „Ogranicz ruch” – od razu).
 # Pokazywana po rozliczeniu, przed podsumowaniem (kolejka `start_flow.unlocks_pending`). Bez demona.
 # Akcja: `continue_unlock`.
 class_name CharacterUnlockScreen
@@ -20,6 +22,7 @@ var args: Dictionary = {}
 var _c: Dictionary = {}
 var _art: CharPaintStage
 var _banner: ScreenBannerBig
+var _info: Control
 var _ui: Array[CanvasItem] = []
 
 
@@ -45,8 +48,13 @@ func _ready() -> void:
 	_art = CharPaintStage.new()
 	_art.size = Vector2(1920, 1080)
 	add_child(_art)
-	TutorialHint.tag(_art, "character_portrait")  # samouczek modalny (D250)
 	_banner = ScreenBannerBig.attach_big(self, str(_c.get("name_key", "")))
+	_info = CharInfoBody.card()
+	_info.position = CharacterSelectScreen.INFO_POS
+	_info.visible = false
+	ScreenFit.mark(_info, &"start", &"start")
+	add_child(_info)
+	CharInfoBody.fill(_info.get_node(^"Body") as Control, _c)
 	var caption := _caption()
 	add_child(caption)
 	caption.size = caption.get_combined_minimum_size()
@@ -59,11 +67,11 @@ func _ready() -> void:
 	ScreenFit.mark(b, &"end", &"end")
 	add_child(b)
 	b.position = Vector2(1920 - MARGIN, 1080 - MARGIN) - b.size
-	TutorialHint.tag(b, "character_begin")  # samouczek modalny (D250)
 	_ui = [_banner, caption, b]
 	for c in _ui:
 		c.visible = false
 	_art.ui_cue.connect(_show_ui)
+	_art.finished.connect(_show_info)
 	_art.paint(str(_c.get("id", "")))  # niewidzialna ręka maluje postać
 	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
@@ -99,6 +107,16 @@ func _show_ui() -> void:
 			continue
 		c.modulate.a = 0.0
 		create_tween().tween_property(c, "modulate:a", 1.0, UI_FADE_S)
+
+
+## Obraz gotowy – karta z mocą klasy, ładunkami, zaletami i wadami.
+func _show_info() -> void:
+	_info.visible = true
+	var fx := CharEnterPanel.new(_info, _info.get_node(^"Body") as Control, CharacterSelectScreen.INFO_POS.x)
+	if Settings.reduce_motion:
+		fx.settle()
+	else:
+		fx.slide_in()
 
 
 ## W trakcie malowania – najpierw dokończ obraz; potem dalej.

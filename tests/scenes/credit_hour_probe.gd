@@ -18,11 +18,9 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		_opt[a.get_slice("=", 0).trim_prefix("--")] = a.get_slice("=", 1)
 	Save.enabled = false
-	Meta.tutorial_flags = {}
 	Settings.persist = false
 	if _opt.has("locale"):
 		Settings.set_value(&"locale", str(_opt["locale"]))
-	Settings.set_value(&"tutorial_skip", true)
 	Settings.reduce_motion = str(_opt.get("motion", "")) == "reduced"
 	add_child(MAIN.instantiate())
 	_run.call_deferred()

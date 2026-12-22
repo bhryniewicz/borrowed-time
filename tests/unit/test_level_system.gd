@@ -5,7 +5,6 @@ extends GutTest
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const Flow := preload("res://tests/fixtures/flow.gd")
-const BotBloody := preload("res://scripts/sim/bots/bot_bloody.gd")
 
 var rec: RefCounted = null
 
@@ -165,7 +164,6 @@ func test_sand_tempo_per_level() -> void:
 func test_shackles_on_waves() -> void:
 	DB.balance.override("levels.waves.1.1", 70)
 	_begin(1, 1)
-	Run.tutorial.skip_all()
 	assert_eq(LevelSystem.shackle_waves(1, 1), [11, 21, 31, 40, 50, 60] as Array[int], "rowno co 1/7 fal (ceil)")
 	rec = Recorder.new(["unrest_stage", "shackle_offer"])
 	Run.chute.waves = 10
@@ -185,7 +183,6 @@ func test_shackle_pause_resumes_alembic() -> void:
 	DB.balance.override("hourglass.start_sand", 900)
 	DB.balance.override("levels.shackle_wave_pcts", [0.143])  # jeden etap
 	_begin(1, 1)
-	Run.tutorial.skip_all()
 	Run.survivors.brew(Run.survivors.spawn(10))
 	Run.chute.waves = LevelSystem.shackle_waves(1, 1)[0]
 	Run.years_sys.on_wave()
@@ -202,9 +199,6 @@ func test_shackle_pause_resumes_alembic() -> void:
 ## Oferta pomija tylko tresc bez dzialania (stat martwy); przerobione karty z powrotem w grze.
 func test_dead_content_not_offered() -> void:
 	_begin(1, 1)
-	for id: StringName in [&"warm_choir", &"decade_returned", &"lost_year", &"year_reclaimed", &"long_night",
-			&"snuffed_candle", &"candour", &"gentle_hands"]:
-		assert_true(Run.envelopes.allowed(EnvelopeSystem.card_def(id)), String(id))
 	for id: StringName in [&"cold_choir", &"rusted_gears", &"short_fuse"]:
 		assert_true(Run.years_sys.wearable().has(YearsSystem.shackle(id)), String(id))
 	assert_true(EffectSystem.is_dead_stat(&"survivor_chance_add"))
@@ -366,17 +360,17 @@ func test_meta_roundtrip() -> void:
 	assert_eq([Meta.last_circle, Meta.last_level], [1, 2])
 
 
-## Cala sciezka z botem: krotki poziom wygrywa sie sama gra (Kajdany po drodze domyka bot).
-func test_bot_closes_short_level() -> void:
-	DB.balance.override("levels.waves.1.1", 14)
+## Cala sciezka: krotki poziom wygrywa sie sama gra (Kajdany po drodze domyka bot, piasek dosypany).
+func test_short_level_closes_by_itself() -> void:
+	DB.balance.override("levels.waves.1.1", 3)
 	_begin(1, 1)
-	var bot: BotBase = BotBloody.new(7)
+	Hourglass.add_sand(DB.balance.s_to_ticks(3000.0), &"debug")
+	var bot := BotBase.new(7)
 	GameAPI.max_ticks = DB.balance.s_to_ticks(900.0)
 	while Run.is_alive:
 		GameAPI.advance(DB.balance.s_to_ticks(1.0))
-		for f: StringName in [&"tutorial_step", &"years_step", &"step", &"envelope_step", &"helper_step"]:
-			if Run.is_alive:
-				bot.call(f)
+		if Run.is_alive:
+			bot.years_step()
 	assert_eq(GameAPI.last_summary["reason"], "level_closed")
 	assert_true(bool(GameAPI.last_summary["won"]))
 	assert_eq(LevelSystem.state(1, 2), "open")

@@ -7,9 +7,6 @@ ACTION_DEBUG_END_LIFE,END JOB (DEBUG),ZAKOŃCZ ZLECENIE (DEBUG)
 ACTION_DEBUG_ADD_SAND,+60 S (DEBUG),+60 S (DEBUG)
 ACTION_DEBUG_REMOVE_SAND,-60 S (DEBUG),-60 S (DEBUG)
 ACTION_DEBUG_PAUSE,PAUSE (DEBUG),PAUZA (DEBUG)
-ACTION_DISMISS_SPEECH,DISMISS,ZAMKNIJ
-TUT_FIRST_ALARM,Słyszysz? Zostało mniej niż {s} s piasku. Kup czas albo giń.,Słyszysz? Zostało mniej niż {s} s piasku. Kup czas albo giń.
-TUT_FIRST_DEATH,Piasek się skończył. Zawsze się kończy.,Piasek się skończył. Zawsze się kończy.
 HUD_KILLS_TIP,"Kills add sand, at most {cap} per minute.","Zabójstwa dodają piasek, najwyżej {cap} na minutę."
 HUD_BLOOD,BLOOD,KREW
 HUD_SOULS,SOULS,DUSZE
@@ -17,7 +14,6 @@ HUD_STREAK,STREAK,PASSA
 HUD_SLOTS,SLOTS USED / ALL,GNIAZDA ZAJĘTE / WSZYSTKIE
 HUD_SCRAP,SCRAP,ZŁOM
 HUD_SPECIAL,SPECIAL DAMNED KEPT / PLACES,SZCZEGÓLNI POTĘPIENI / MIEJSCA
-HUD_SCARS,SHARES,UDZIAŁY
 HUD_SCALES,THE SCALES,WAGA
 HUD_SCALES_EVEN,50 / 50,50 / 50
 HUD_PLAQUE_ALARM,LAST GRAINS,OSTATNIE ZIARNA
@@ -29,7 +25,6 @@ HUD_SPEECH_HINT,CLICK TO CLOSE,KLIKNIJ · ZAMKNIJ
 TAB_MACHINES,MACHINES,MASZYNY
 TAB_CRYSTALS,CRYSTALS,KRYSZTAŁY
 TAB_HELPERS,HELPERS,POMOCNICY
-TAB_ENVELOPES,ENVELOPES,KOPERTY
 TAB_DEMON,DEMON,DEMON
 UI_NOT_YET,NOT YET,JESZCZE NIE
 MACHINE_KEY_CHEST_NAME,KEY CHEST,SKRZYNIA KLUCZY
@@ -64,16 +59,6 @@ HUD_SCALES_BLOODY,BLOODY {pct}%,KRWAWY {pct}%
 HUD_SCALES_SOULFUL,SOULFUL {pct}%,DUSZNY {pct}%
 HUD_PLAQUE_HUNGRY,HUNGRY · BLOOD,GŁODNY · KREW
 HUD_PLAQUE_INTRIGUED,INTRIGUED · SOULS,ZACIEKAWIONY · DUSZE
-TUT_FIRST_WAVE,"Pierwsi już wiszą. Kliknij Maszynę, potem tę ofiarę. Każda sekunda zwłoki to piasek wyrzucony w błoto.","Pierwsi już wiszą. Kliknij Maszynę, potem tę ofiarę. Każda sekunda zwłoki to piasek wyrzucony w błoto."
-TUT_FIRST_PLACE,"Pasek nad Maszyną to jej praca. Gdy się zapełni, poznasz wynik. W tym czasie łap następnych.","Pasek nad Maszyną to jej praca. Gdy się zapełni, poznasz wynik. W tym czasie łap następnych."
-TUT_FIRST_LOOT,"Łup trafia tutaj. Krew wydawaj od razu, Dusze odkładaj – kupują rzeczy, które zostają.","Łup trafia tutaj. Krew wydawaj od razu, Dusze odkładaj – kupują rzeczy, które zostają."
-TUT_FIRST_LOOT_2,"Każde zabójstwo dosypuje {kill} s piasku, ale najwyżej {cap} s na minutę. Samym zabijaniem śmierci nie oszukasz.","Każde zabójstwo dosypuje {kill} s piasku, ale najwyżej {cap} s na minutę. Samym zabijaniem śmierci nie oszukasz."
-TUT_FIRST_BUILD,"Nowa Maszyna zajęła Gniazda. Gdy ich zabraknie, nic więcej nie postawisz – chyba że dokupisz Gniazdo w Sklepie.","Nowa Maszyna zajęła Gniazda. Gdy ich zabraknie, nic więcej nie postawisz – chyba że dokupisz Gniazdo w Sklepie."
-TUT_FIRST_BUILD_2,Każda kolejna Maszyna tego samego tieru kosztuje {growth} więcej. Rozbiórka w szczegółach Maszyny zwraca część Złomu.,Każda kolejna Maszyna tego samego tieru kosztuje {growth} więcej. Rozbiórka w szczegółach Maszyny zwraca część Złomu.
-TUT_FIRST_TRIAL_RESULT,"Wynik Próby. Szansę miałeś w szczegółach Maszyny. Śmierć daje Krew, przeżycie – Dusze i czasem Ocalonego.","Wynik Próby. Szansę miałeś w szczegółach Maszyny. Śmierć daje Krew, przeżycie – Dusze i czasem Ocalonego."
-TUT_FIRST_STREAK,"Passa. Zabijaj jedno po drugim, a każda Krew rośnie o {step}%. Przerwa dłuższa niż {win} s – Passa umiera.","Passa. Zabijaj jedno po drugim, a każda Krew rośnie o {step}%. Przerwa dłuższa niż {win} s – Passa umiera."
-TUT_FULL_FLOOR,Nie było wolnego pierścienia – te ofiary przepadły. Fale się nie czekają.,Nie było wolnego pierścienia – te ofiary przepadły. Fale się nie czekają.
-TUT_FULL_FLOOR_2,"Więcej pierścieni wykujesz w moim sklepie – to Tłum. Zmieni też to, co spada.","Więcej pierścieni wykujesz w moim sklepie – to Tłum. Zmieni też to, co spada."
 UI_BUILD,BUILD,ZBUDUJ
 UI_BUILD_TITLE,BUILD A MACHINE,ZBUDUJ MASZYNĘ
 UI_BUILD_HINT,Pick a machine. It goes to the first free place on the floor.,Wybierz Maszynę. Stanie na pierwszym wolnym miejscu posadzki.
@@ -121,7 +106,6 @@ WHY_SCREEN_OPEN,ALREADY OPEN,JUŻ OTWARTE
 WHY_NO_SCREEN,NOTHING OPEN,NIC NIE OTWARTE
 WHY_NO_LIFE,NO JOB,BRAK ZLECENIA
 WHY_DEBUG_ONLY,DEBUG ONLY,TYLKO DEBUG
-WHY_NO_SPEECH,NOTHING SAID,DEMON MILCZY
 SCARS_MINUTES_FMT,{m} minutes × {k},{m} min × {k}
 SCARS_FOUND,Found in the cellar,Znalezione w piwnicy
 SCARS_BONUS_FIRST_SURVIVOR,First survivor,Pierwszy Ocalony
@@ -132,14 +116,6 @@ DEMON_DEATH_2,Down you go. Up you come. Again.,W dół. W górę. Jeszcze raz.
 DEMON_DEATH_3,"The sand is patient. You, less so.",Piasek jest cierpliwy. Ty mniej.
 DEMON_DEATH_4,Dead again. You're getting good at it.,Znowu martwy. Zaczynasz być w tym dobry.
 DEMON_DEATH_5,Every scar is a lesson. Most of mine were fun.,Każda blizna to lekcja. Moje były głównie zabawne.
-TUT_FIRST_SUMMARY,"Udziały to jedyne, co zabierasz ze zlecenia. Dostajesz je za przetrwane minuty i pierwsze razy.","Udziały to jedyne, co zabierasz ze zlecenia. Dostajesz je za przetrwane minuty i pierwsze razy."
-TUT_FIRST_SUMMARY_2,"Tu widzisz, ile wytrzymałeś i skąd przyszedł każdy Udział. Następnym razem wytrzymaj dłużej.","Tu widzisz, ile wytrzymałeś i skąd przyszedł każdy Udział. Następnym razem wytrzymaj dłużej."
-TUT_FIRST_SUMMARY_3,Wydaj je w Aktach pracownika – kliknij „AKTA”. Perki zostają na zawsze.,Wydaj je w Aktach pracownika – kliknij „AKTA”. Perki zostają na zawsze.
-TUT_FIRST_SCAR_TREE,Akta pracownika. Perki rosną od korzenia – kupisz tylko te połączone z już wyrytymi.,Akta pracownika. Perki rosną od korzenia – kupisz tylko te połączone z już wyrytymi.
-TUT_FIRST_SCAR_TREE_2,"Najedź na perk, by zobaczyć cenę. Przytrzymaj, by wyryć. Każdy wyryty perk podnosi cenę następnych.","Najedź na perk, by zobaczyć cenę. Przytrzymaj, by wyryć. Każdy wyryty perk podnosi cenę następnych."
-TUT_FIRST_SCAR_TREE_3,„RESET TREE” zwraca wszystkie Udziały za darmo. Eksperymentuj – i tak wygram.,„RESET TREE” zwraca wszystkie Udziały za darmo. Eksperymentuj – i tak wygram.
-TUT_FIRST_PERK,No proszę. Teraz cząstka mnie żyje w tobie. Perk zadziała od następnego zlecenia – i w każdym kolejnym.,No proszę. Teraz cząstka mnie żyje w tobie. Perk zadziała od następnego zlecenia – i w każdym kolejnym.
-TUT_FIRST_SCAR_FOUND,Udział znaleziony w trakcie zlecenia. Trafia prosto do puli – wydasz go po śmierci.,Udział znaleziony w trakcie zlecenia. Trafia prosto do puli – wydasz go po śmierci.
 PERK_SAND_RESERVE_NAME,SAND RESERVE,ZAPAS PIASKU
 PERK_SAND_RESERVE_DESC,Every job starts with +{s} sand.,Każde zlecenie zaczyna się z +{s} piasku.
 PERK_SLOW_GRAINS_NAME,BLOOD HOURGLASS,KLEPSYDRA KRWI
@@ -223,7 +199,6 @@ UI_REPORT_NO_FMT,REPORT R-{circle}-{level},RAPORT R-{circle}-{level}
 UI_SUMMARY_TIME,JOB TIME,CZAS ZLECENIA
 UI_SUMMARY_BONUS,BONUS,PREMIA
 UI_NEXT_STEP,NEXT,DALEJ
-UI_DEMON,DEMON,DEMON
 UI_ROW_SUB_MINUTES,MINUTES SURVIVED,PRZETRWANE MINUTY
 UI_TOTAL,TOTAL,RAZEM
 UI_THIS_LIFE,THIS JOB,TO ZLECENIE
@@ -271,9 +246,6 @@ CRYSTAL_ONYX_TRIAL_DESC,"Trial: {rolls} rolls, survival if any hits (never above
 CRYSTAL_OPAL_VERDICT_DESC,Verdict: every kill also gives {souls} Soul.,Wyrok: każde zabójstwo daje też Dusze: {souls}.
 CRYSTAL_OPAL_PENANCE_DESC,Penance: no effect.,Pokuta: bez efektu.
 CRYSTAL_OPAL_TRIAL_DESC,Trial: no effect.,Próba: bez efektu.
-TUT_FIRST_CRYSTAL,Kryształ. Leży w „BUILD”. Włóż go w gniazdo Maszyny tier II lub wyższej – podwójny klik Maszyny pokaże gniazdo.,Kryształ. Leży w „BUILD”. Włóż go w gniazdo Maszyny tier II lub wyższej – podwójny klik Maszyny pokaże gniazdo.
-TUT_FIRST_RESTOCK,Lada się odnowiła – towary z limitem wróciły. Następna dostawa za {restock}.,Lada się odnowiła – towary z limitem wróciły. Następna dostawa za {restock}.
-TUT_FIRST_CRYSTAL_2,"Efekt zależy od rodziny Maszyny. Raz włożony zostaje – rozbierzesz Maszynę, kryształ pęknie.","Efekt zależy od rodziny Maszyny. Raz włożony zostaje – rozbierzesz Maszynę, kryształ pęknie."
 COUNTER_DISCOUNT_NAME,BLEED OUT,UPUST
 COUNTER_DISCOUNT_DESC,+{sand} sand for {pct}% of your blood (at least {min}); +{step}% each time.,+{sand} piasku za {pct}% twojej Krwi (min. {min}); +{step}% za każdym razem.
 COUNTER_DISCOUNT_SAY,Bleed a little. Live a little.,Upuść trochę. Pożyj trochę.
@@ -297,7 +269,6 @@ UI_CAT_TIME,TIME,CZAS
 UI_CAT_BOOST,BOOST,DOPALACZ
 UI_CAT_CRYSTAL,CRYSTAL,KRYSZTAŁ
 UI_CAT_HELPER,HELPER,POMOCNIK
-UI_THE_DEMON,THE DEMON,DEMON
 UI_PAID_IN_BLOOD,PAID IN BLOOD,PŁATNE KRWIĄ
 UI_PAID_IN_SOULS,PAID IN SOULS,PŁATNE DUSZAMI
 UI_RANSOM_NOW_FMT,NOW -{now}% · MAX -{max}%,TERAZ -{now}% · MAKS. -{max}%
@@ -319,7 +290,6 @@ UI_PRODUCE_EVERY_FMT,+{n} SCRAP EVERY {every} · NEXT {t},+{n} ZŁOMU CO {every}
 UI_SAND_NOW,SAND NOW,PIASEK TERAZ
 UI_UNTIL_DEATH,UNTIL DEATH,DO ŚMIERCI
 UI_GIVEN,GIVEN,ODDANE
-UI_DEMON_NOTE,"Time, crystals and boosts. The sand keeps falling at the counter.","Czas, kryształy i dopalacze. Przy Ladzie piasek dalej spada."
 UI_TIME_STOPS,THE SAND KEEPS FALLING,PIASEK DALEJ SPADA
 MACHINE_IRON_MAIDEN_NAME,IRON MAIDEN,ŻELAZNA PANNA
 MACHINE_IRON_MAIDEN_DESC,"Spikes close from both sides: always death, Blood {loot}, +{bonus}% loot.","Kolce zamykają się z obu stron: zawsze śmierć, Krew {loot}, +{bonus}% łupu."
@@ -345,16 +315,9 @@ MACHINE_COIL_OF_FATE_DESC,"Takes {n}: Souls {mult} for the living, Blood {mult} 
 MACHINE_COIL_OF_FATE_RULE,"Order decides: the first always dies, the second always lives, the third gets {p}% to live (with two, the second rolls).","Kolejność decyduje: pierwszy zawsze ginie, drugi zawsze żyje, trzeci ma {p}% na przeżycie (przy dwóch losuje drugi)."
 CHIP_SLOW_SAND,SLOW SAND,WOLNY PIASEK
 ACTION_DEBUG_BUY_SCHEMATICS,ALL SCHEMATICS (DEBUG),WSZYSTKIE SCHEMATY (DEBUG)
-ACTION_OPEN_OFFER,DEMON'S OFFER,OFERTA DEMONA
 ACTION_SCHEMATICS_MARK_SEEN,SEEN,OBEJRZANE
 ACTION_CHOOSE_PERK_OPTION,CHOOSE,WYBIERZ
 SCHEM_GOAL_FAMILY_FMT,{family} VICTIMS {n}/{max},OFIARY – {family} {n}/{max}
-SCHEM_GOAL_LOOT_VERDICT_FMT,+ TROPHY {n}/{max},+ TROFEUM {n}/{max}
-SCHEM_GOAL_LOOT_PENANCE_FMT,+ SURVIVOR {n}/{max},+ OCALONY {n}/{max}
-SCHEM_GOAL_LOOT_TRIAL_FMT,+ TROPHY OR SURVIVOR {n}/{max},+ TROFEUM LUB OCALONY {n}/{max}
-TUT_FIRST_SERIES,"Maszyna z Serią rusza, gdy włożysz kilka ofiar – pełna płaci więcej. Nie każ jej czekać za długo, bo ruszy sama.","Maszyna z Serią rusza, gdy włożysz kilka ofiar – pełna płaci więcej. Nie każ jej czekać za długo, bo ruszy sama."
-TUT_FIRST_TIER3,Ta duża. Tier III – najdroższy i najlepszy. Karm ją dobrze.,Ta duża. Tier III – najdroższy i najlepszy. Karm ją dobrze.
-TUT_FIRST_BACKFIRE,Słój czasem odgryza i zabiera ci piasek. Ryzyko masz wypisane w szczegółach Maszyny. Mówiłem.,Słój czasem odgryza i zabiera ci piasek. Ryzyko masz wypisane w szczegółach Maszyny. Mówiłem.
 UI_SLOTS_PL_FMT,{n} SLOTS,{n} GNIAZDA
 UI_SCHEM_STARTING,STARTING,STARTOWA
 UI_SCHEM_NOT_THIS_LIFE,NOT IN THIS JOB,NIE W TYM ZLECENIU
@@ -371,8 +334,6 @@ WHY_GOAL,COMPLETE THE GOAL,SPEŁNIJ CEL
 WHY_NOT_ON_SHELF,NOT ON THE SHELF,NIE MA NA PÓŁCE
 WHY_NOTHING_TO_RESET,THE SHELF IS FULL,PÓŁKA PEŁNA
 WHY_NO_OFFER,NO OFFER,BRAK OFERTY
-WHY_NOT_OFFERED,NOT OFFERED,NIE W OFERCIE
-WHY_BAD_CRYSTALS,WRONG CRYSTALS,ZŁE KRYSZTAŁY
 WHY_NO_CHOICE,NO CHOICE,BEZ WYBORU
 WHY_CHOSEN,CHOSEN,WYBRANE
 ACTION_ALEMBIC_BUY_CAULDRON,BUY KETTLE,KUP KOCIOŁ
@@ -381,16 +342,12 @@ ACTION_HELPER_ASSIGN,ASSIGN,PRZYPISZ
 ACTION_HELPER_UNASSIGN,OFF THE MACHINE,ZDEJMIJ Z MASZYNY
 ACTION_HELPER_DISMISS,DISMISS,ZWOLNIJ
 ACTION_CARRY_HELPER,KEEP,ZATRZYMAJ
-WHY_SPECIAL_SEAT_FULL,SPECIAL PLACE TAKEN,MIEJSCE SZCZEGÓLNEGO ZAJĘTE
 WHY_NO_CAULDRON,NO FREE KETTLE,BRAK WOLNEGO KOTŁA
 WHY_HELPERS_FULL,NO FREE SLOT,BRAK WOLNEGO MIEJSCA
 WHY_NO_FREE_MACHINE,NO FREE MACHINE,BRAK WOLNEJ MASZYNY
-WHY_MAX_SEATS,NO MORE PLACES,WIĘCEJ MIEJSC NIE MA
 WHY_MAX_CAULDRONS,NO MORE KETTLES,WIĘCEJ KOTŁÓW NIE MA
 WHY_EMPTY,KETTLE EMPTY,KOCIOŁ PUSTY
 WHY_NOT_READY,STILL DRIPPING,JESZCZE SIĘ SĄCZY
-WHY_CHAMBER_LOCKED,CHAMBER LOCKED,KOMORA ZAMKNIĘTA
-WHY_CHAMBER_BUSY,CHAMBER BUSY,KOMORA ZAJĘTA
 ALEMBIC_OCCUPANT_SURVIVOR,SURVIVOR,OCALONY
 WHY_WRONG_FAMILY,WRONG MACHINE,ZŁA MASZYNA
 WHY_MACHINE_TAKEN,MACHINE TAKEN,MASZYNA ZAJĘTA
@@ -400,11 +357,6 @@ HELPER_EXECUTIONER_NAME,EXECUTIONER,KAT
 HELPER_EXECUTIONER_DESC,"Drags the next Damned into his Verdict or Trial: more Blood, worse odds, paid in Blood.","Wlecze kolejnego Potępionego do swojego Wyroku albo Próby: więcej Krwi, gorsze szanse, płacisz Krwią."
 HELPER_CONFESSOR_NAME,CONFESSOR,SPOWIEDNIK
 HELPER_CONFESSOR_DESC,"Leads the next Damned into his Penance or Trial: better odds, paid in sand.","Prowadzi kolejnego Potępionego do swojej Pokuty albo Próby: lepsze szanse, płacisz piaskiem."
-TUT_FIRST_ALEMBIC,"Do kotła. Za {t} odbierzesz w zakładce ALEMBIK kryształ. Co skapnie, zależy od tego, kto wszedł.","Do kotła. Za {t} odbierzesz w zakładce ALEMBIK kryształ. Co skapnie, zależy od tego, kto wszedł."
-TUT_FIRST_ALEMBIC_READY,"Alembik przestał kapać. Wejdź do zakładki ALEMBIK i odbierz, co z niego zostało.","Alembik przestał kapać. Wejdź do zakładki ALEMBIK i odbierz, co z niego zostało."
-TUT_FIRST_RECRUIT,Pomocnik. Stoi przy Maszynie i sam kładzie na niej zwykłe ofiary. Rzadkich nie tknie – te są twoje.,Pomocnik. Stoi przy Maszynie i sam kładzie na niej zwykłe ofiary. Rzadkich nie tknie – te są twoje.
-TUT_FIRST_RECRUIT_2,"W „HELPERS” przestawisz go do innej Maszyny. Kat pije Krew, Spowiednik je piasek – płać, bo stanie.","W „HELPERS” przestawisz go do innej Maszyny. Kat pije Krew, Spowiednik je piasek – płać, bo stanie."
-TUT_FIRST_UNPAID,"Nie masz czym mu zapłacić, więc stoi. Kat chce Krwi, Spowiednik – piasku. Za darmo nie pracuje nikt.","Nie masz czym mu zapłacić, więc stoi. Kat chce Krwi, Spowiednik – piasku. Za darmo nie pracuje nikt."
 UI_KIND_COMMON,SURVIVOR,OCALONY
 UI_KIND_SPECIAL,SPECIAL,SZCZEGÓLNY
 UI_KIND_INNOCENT,INNOCENT,NIEWINNY
@@ -463,10 +415,6 @@ VICTIM_SPECIAL_PEDDLER_NAME,RELIC PEDDLER,HANDLARZ RELIKWII
 VICTIM_SPECIAL_SUCCUBUS_NAME,SUCCUBUS,SUKKUB
 UI_MARKED_FMT,MARKED {p}%,NAZNACZENI {p}%
 UI_RARE_FMT,RARE {p}%,RZADCY {p}%
-TUT_FIRST_SPECIAL_VICTIM,"Ten świeci na czerwono – to ktoś szczególny. Pomocnicy go nie tkną. Zabity zapłaci jak każdy, ocalony trafi do Alembiku.","Ten świeci na czerwono – to ktoś szczególny. Pomocnicy go nie tkną. Zabity zapłaci jak każdy, ocalony trafi do Alembiku."
-TUT_FIRST_INNOCENT,"Niewinny. Wart dużo – i zabity, i ocalony. Decyzja należy tylko do ciebie.","Niewinny. Wart dużo – i zabity, i ocalony. Decyzja należy tylko do ciebie."
-TUT_FIRST_MARKED,"Klepsydra na plakietce – Naznaczony. Niesie Lata: zabij go albo ocal, a część trafi do ciebie.","Klepsydra na plakietce – Naznaczony. Niesie Lata: zabij go albo ocal, a część trafi do ciebie."
-TUT_FIRST_CROWD,"Tłum: więcej ofiar w fali, ale każda warta mniej. Nadążysz?","Tłum: więcej ofiar w fali, ale każda warta mniej. Nadążysz?"
 UI_PCT_FMT,+{pct}%,+{pct}%
 UI_KILL_LIMIT_LINE_FMT,KILL LIMIT {left} LEFT,LIMIT ZABÓJSTW: ZOSTAŁO {left}
 UI_OWN_EFFECT,! OWN EFFECT,! WŁASNY EFEKT
@@ -480,285 +428,14 @@ UI_WAVE_EVERY_FMT,{n} EVERY {t},{n} CO {t}
 UI_MAX,MAX,MAKS.
 UI_MARKED_STREAM_FMT,+{n} IN {t} ({i}/{max}),+{n} ZA {t} ({i}/{max})
 UI_VICTIM_PTS_FMT,SPECIAL DAMNED: {pts} PTS IN THE TRIAL,SZCZEGÓLNY: {pts} PKT W PRÓBIE
-UI_ENV_TEAR,TEAR IT OPEN,ROZERWIJ
-UI_ENV_TEAR_HINT,CLICK TO TEAR IT OPEN,"KLIKNIJ, BY ROZERWAĆ"
-UI_ENV_TITLE_FMT,THE {name} ENVELOPE,KOPERTA: {name}
-UI_ENV_MODE_ALL,{n} CARDS · ALL ARE YOURS,KARTY: {n} · WSZYSTKIE TWOJE
-UI_ENV_MODE_ONE,PICK ONE · THE OTHERS BURN,WYBIERZ JEDNĄ · RESZTA SPŁONIE
-UI_ENV_MODE_BLIND,ONE CARD · BLIND,JEDNA KARTA · W CIEMNO
-UI_ENV_MODE_SIGN,SIGN FOR BOTH · OR FOR NONE,PODPISZ OBIE · ALBO ŻADNEJ
-UI_ENV_ROW_CARDS_FMT,{n} CARDS,KARTY: {n}
-UI_ENV_ROW_PICK_FMT,PICK 1 OF {n},WYBÓR 1 Z {n}
-UI_ENV_ROW_ONE,1 CARD,1 KARTA
-UI_ENV_NOTE,THE ODDS ARE NOT SHOWN · RARITY APPEARS ONLY AFTER A CARD TURNS,SZANSE SĄ UKRYTE · RZADKOŚĆ WIDAĆ DOPIERO PO ODWRÓCENIU KARTY
-UI_ENV_CLICK_BUY,CLICK = BUY,KLIK = KUP
-UI_ENV_NO_FMT,NO. {n},NR {n}
-UI_ENV_FINE_PRINT_NEXT_FMT,FINE PRINT · FROM THE DEMON · NEXT {t},DROBNY DRUK · OD DEMONA · ZA {t}
-UI_FREE_FMT,FREE ×{n},ZA DARMO ×{n}
-UI_REVEAL_ALL,REVEAL ALL,ODKRYJ WSZYSTKIE
-UI_REROLL_FMT,REROLL ×{n},LOSUJ PONOWNIE ×{n}
-UI_TAKE,TAKE,WEŹ
-UI_TAKE_PICKED,TAKE THE PICKED,WEŹ WYBRANĄ
-UI_SIGN,SIGN,PODPISZ
-UI_REFUSE,REFUSE,ODMÓW
-UI_DISCARD,DISCARD,SPAL
-UI_CARD_CLICK_REVEAL,CLICK TO REVEAL,"KLIKNIJ, BY ODKRYĆ"
-UI_CARD_BAD,BAD CARD,ZŁA KARTA
-UI_CARD_CLICK_PICK,CLICK TO PICK,"KLIKNIJ, BY WYBRAĆ"
-UI_CARD_PICKED,PICKED,WYBRANA
-UI_CARD_BURNED,BURNED,SPALONA
-UI_CARD_TAKEN,TAKEN,WZIĘTA
-UI_CARD_HIDDEN_SEALS_FMT,HIDDEN · {n} SEALS,UKRYTA · PIECZĘCIE: {n}
-UI_CARD_CLAUSE_FMT,CLAUSE · {text},KLAUZULA · {text}
-UI_CARD_FALLBACK_FMT,IF NONE: {name},JEŚLI BRAK: {name}
-WHY_CARD_NOT_READY,CARD NOT READY,KARTA NIEGOTOWA
-WHY_CARD_FAILED,NO TARGET,BRAK CELU
-UI_TIMING_HAND,HAND,RĘKA
-UI_TIMING_LIFE,JOB,ZLECENIE
-UI_TIMING_NOW,NOW,TERAZ
-UI_HAND_TITLE,HAND,RĘKA
-UI_HAND_BTN_FMT,HAND {n}/{m},RĘKA {n}/{m}
-UI_HAND_HINT_FMT,{n} / {m} · CLICK A CARD TO PLAY IT,"{n} / {m} · KLIKNIJ KARTĘ, BY JĄ ZAGRAĆ"
-UI_HAND_SIDE_FMT,HAND · {n} / {m},RĘKA · {n} / {m}
-UI_HAND_PERK_SLOT,+1 SLOT FROM A PERK,+1 SLOT Z PERKA
-UI_HAND_EMPTY,EMPTY,PUSTE
-UI_HAND_LOCKED,+1 SLOT · STAFF FILE PERK,+1 SLOT · PERK Z AKT
-UI_HAND_FULL,HAND IS FULL · PICK ONE TO DISCARD,RĘKA PEŁNA · WYBIERZ KARTĘ DO SPALENIA
-UI_HAND_IN,IN HAND,W RĘCE
-UI_HAND_NEW,NEW,NOWA
-UI_PLAY_NOW,CLICK · PLAY NOW,KLIK · ZAGRAJ
-UI_GOES_TO_CHUTE,GOES TO · THE CHUTE,TRAFIA · DO ZSYPU
-UI_SIGNED_WITH_DEMON,SIGNED WITH · THE DEMON,PODPISANA · Z DEMONEM
 UI_PLAYED_FMT,{name} · PLAYED,{name} · ZAGRANA
-UI_FINE_PRINT,FINE PRINT,DROBNY DRUK
-UI_FINE_PRINT_SUB,THE DEMON OFFERS · CLICK TO READ,"DEMON PROPONUJE · KLIKNIJ, BY PRZECZYTAĆ"
-UI_ACTIVE_EFFECTS,ACTIVE EFFECTS,AKTYWNE EFEKTY
-UI_UNDER_HOURGLASS,UNDER THE HOURGLASS,POD KLEPSYDRĄ
 UI_CHIP_CHARGES_FMT,{n}×,{n}×
 UI_CHIP_DEBT_FMT,{amt} IN {t},{amt} ZA {t}
-UI_ENV_REROLL_NOTE_FMT,REROLLS LEFT THIS JOB · {n},PRZELOSOWANIA W TYM ZLECENIU · {n}
 UI_MACHINE_STALLED_FMT,STALLED {t},STOI {t}
 UI_MACHINE_DOOMED,DOOMED,DO ROZBIÓRKI
 UI_SUMMONED_FMT,SUMMONED · {w},PRZYZWANY · {w}
-ACTION_BUY_ENVELOPE,BUY,KUP
-ACTION_TEAR_ENVELOPE,TEAR IT OPEN,ROZERWIJ
-ACTION_REVEAL_CARD,REVEAL,ODSŁOŃ
-ACTION_REVEAL_ALL,REVEAL ALL,ODSŁOŃ WSZYSTKIE
-ACTION_PICK_CARD,PICK,WYBIERZ
-ACTION_REROLL_ENVELOPE,REROLL,PRZELOSUJ
-ACTION_TAKE_ENVELOPE,TAKE,WEŹ
-ACTION_DISCARD_FOR_HAND,BURN,SPAL
-ACTION_SIGN_FINE_PRINT,SIGN,PODPISZ
-ACTION_REFUSE_FINE_PRINT,REFUSE,ODMÓW
-ACTION_PLAY_CARD,PLAY NOW,ZAGRAJ
-ACTION_OPEN_HAND,HAND,RĘKA
-ACTION_CLOSE_HAND,CLOSE,ZAMKNIJ
-WHY_DISABLED_BY_SHACKLE,THE DEMON WON'T DEAL,DEMON NIE GRA
-WHY_ENVELOPE_OPEN,ENVELOPE OPEN,KOPERTA OTWARTA
-WHY_NO_FREE,NO FREE ENVELOPE,BRAK DARMOWEJ
-WHY_NOT_SHOP,NOT FOR SALE,NIE NA SPRZEDAŻ
-WHY_NO_REROLL,NO REROLL,BRAK PRZELOSOWANIA
 WHY_PICKED,ALREADY PICKED,JUŻ WYBRANO
-WHY_NO_SESSION,NO ENVELOPE,BRAK KOPERTY
 WHY_TAKEN,TAKEN,WZIĘTE
-WHY_HAND_OPEN,HAND OPEN,RĘKA OTWARTA
-WHY_HAND_CLOSED,HAND CLOSED,RĘKA ZAMKNIĘTA
-TUT_FIRST_ENVELOPE_OPEN,"Rozerwana. Karty działają od razu albo idą do Ręki. Co było w środku, wiesz dopiero teraz.","Rozerwana. Karty działają od razu albo idą do Ręki. Co było w środku, wiesz dopiero teraz."
-TUT_FIRST_BAD_CARD,"Zła karta. Boli krótko – żeton u góry pola pokazuje, ile jeszcze. Nic z Koperty nie trwa wiecznie.","Zła karta. Boli krótko – żeton u góry pola pokazuje, ile jeszcze. Nic z Koperty nie trwa wiecznie."
-TUT_FIRST_HAND_CARD,"Ta karta czeka w Ręce, w lewym dolnym rogu. Kliknij „HAND”, wybierz kartę i „PLAY”, kiedy zechcesz.","Ta karta czeka w Ręce, w lewym dolnym rogu. Kliknij „HAND”, wybierz kartę i „PLAY”, kiedy zechcesz."
-TUT_FIRST_HAND_CARD_2,"Ręka ma {n} miejsca. Gdy jest pełna, nowa karta każe ci coś spalić.","Ręka ma {n} miejsca. Gdy jest pełna, nowa karta każe ci coś spalić."
-TUT_FIRST_PLAY_CARD,Zagrane. Bez odwrotu.,Zagrane. Bez odwrotu.
-TUT_FIRST_ASH,"Popielata, za Dusze. Wybierasz jedną Łaskę – zostaje do końca zlecenia. Cena stoi na karcie. Bez sztuczek. Tym razem.","Popielata, za Dusze. Wybierasz jedną Łaskę – zostaje do końca zlecenia. Cena stoi na karcie. Bez sztuczek. Tym razem."
-TUT_FIRST_BLACK,"Czarna – płacisz kawałkiem życia. Jedna karta w ciemno, często zła, ale tylko tu trafisz Onyks i Opal.","Czarna – płacisz kawałkiem życia. Jedna karta w ciemno, często zła, ale tylko tu trafisz Onyks i Opal."
-TUT_FIRST_FINE_PRINT,"Drobny Druk – moja oferta. Dobra karta leży odkryta, zła zakryta. Pieczęcie mówią, jak bardzo zaboli.","Drobny Druk – moja oferta. Dobra karta leży odkryta, zła zakryta. Pieczęcie mówią, jak bardzo zaboli."
-TUT_FIRST_FINE_PRINT_2,„SIGN” – bierzesz obie. „REFUSE” – nic. Oferta zniknie za {ttl} s.,„SIGN” – bierzesz obie. „REFUSE” – nic. Oferta zniknie za {ttl} s.
-TUT_FIRST_HAND_FULL,Ręka pełna. Wybierz kartę do spalenia – może to być ta nowa.,Ręka pełna. Wybierz kartę do spalenia – może to być ta nowa.
-TUT_FIRST_BLESSING,"Łaska. Trwa do końca zlecenia, a żeton u góry pola przypomina, co daje – i jaką klauzulę podpisałeś.","Łaska. Trwa do końca zlecenia, a żeton u góry pola przypomina, co daje – i jaką klauzulę podpisałeś."
-TUT_FIRST_RARITY_7,…Ta była moja. Była.,…Ta była moja. Była.
-ENV_GREY_SHORT,GREY,SZARA
-ENV_GREY_NAME,THE GREY ENVELOPE,SZARA KOPERTA
-ENV_GREY_DESC,"Cheap paper, cheap luck.","Tani papier, tanie szczęście."
-ENV_SAY_GREY,"Small change, small surprises.","Drobne, to i niespodzianki drobne."
-ENV_RED_SHORT,RED,CZERWONA
-ENV_RED_NAME,THE RED ENVELOPE,CZERWONA KOPERTA
-ENV_RED_DESC,Sealed with something that isn't wax.,"Zapieczętowana czymś, co nie jest woskiem."
-ENV_SAY_RED,Go on. Tear the red.,Śmiało. Rozerwij czerwień.
-ENV_ASH_SHORT,ASH,POPIELATA
-ENV_ASH_NAME,THE ASH ENVELOPE,POPIELATA KOPERTA
-ENV_ASH_DESC,"Bought with Souls. You keep one, the rest burn.","Kupiona za Dusze. Zostaje jedna, reszta płonie."
-ENV_SAY_ASH,Choose. The other two never existed.,Wybierz. Tamtych dwóch nigdy nie było.
-ENV_BLACK_SHORT,BLACK,CZARNA
-ENV_BLACK_NAME,THE BLACK ENVELOPE,CZARNA KOPERTA
-ENV_BLACK_DESC,Paid in sand. Opened in the dark.,Płacisz piaskiem. Otwierasz w ciemno.
-ENV_SAY_BLACK,No peeking. That's the whole fun.,Bez podglądania. W tym cała zabawa.
-ENV_FINE_PRINT_SHORT,FINE PRINT,DROBNY DRUK
-ENV_FINE_PRINT_NAME,FINE PRINT,DROBNY DRUK
-ENV_FINE_PRINT_DESC,The demon's own paper. Sign for both or for none.,Papier samego demona. Podpisz obie albo żadnej.
-ENV_SAY_FINE_PRINT,Just a signature.,Tylko podpis.
-CARD_KIND_TIME,TIME,CZAS
-CARD_KIND_PARTS,SCRAP,ZŁOM
-CARD_KIND_CRYSTAL,CRYSTAL,KRYSZTAŁ
-CARD_KIND_CURRENCY,CURRENCY,WALUTA
-CARD_KIND_BOON,BOON,WZMOCNIENIE
-CARD_KIND_BLESSING,BLESSING,ŁASKA
-CARD_KIND_SUMMON,SUMMON,PRZYZWANIE
-CARD_KIND_PACT,PACT,PAKT
-CARD_KIND_KEY,KEY,KLUCZ
-CARD_KIND_CURSE,CURSE,PRZEKLEŃSTWO
-CARD_A_FEW_GRAINS_NAME,A FEW GRAINS,ZIARENKA
-CARD_A_FEW_GRAINS_DESC,+{s} sand.,+{s} piasku.
-CARD_HANDFUL_OF_SAND_NAME,HANDFUL OF SAND,GARŚĆ PIASKU
-CARD_HANDFUL_OF_SAND_DESC,+{s} sand.,+{s} piasku.
-CARD_BORROWED_HOUR_NAME,BORROWED HOUR,POŻYCZONA GODZINA
-CARD_BORROWED_HOUR_DESC,+{s} sand.,+{s} piasku.
-CARD_STILLED_GLASS_NAME,STILLED GLASS,ZASTYGŁE SZKŁO
-CARD_STILLED_GLASS_DESC,The sand stops for {s}; Machines keep working.,Piasek stoi {s}; Maszyny pracują dalej.
-CARD_SCRAP_NAME,SCRAP,ZŁOM
-CARD_SCRAP_DESC,+{n} Scrap.,+{n} Złomu.
-CARD_SCRAP_HEAP_NAME,SCRAP HEAP,KUPKA ZŁOMU
-CARD_SCRAP_HEAP_DESC,+{n} Scrap.,+{n} Złomu.
-CARD_SCRAP_HANDFUL_NAME,SCRAP HANDFUL,GARŚĆ ZŁOMU
-CARD_SCRAP_HANDFUL_DESC,+{n} Scrap.,+{n} Złomu.
-CARD_SCRAP_CRATE_NAME,SCRAP CRATE,SKRZYNIA ZŁOMU
-CARD_SCRAP_CRATE_DESC,+{n} Scrap.,+{n} Złomu.
-CARD_QUARTZ_NAME,QUARTZ,KWARC
-CARD_QUARTZ_DESC,+{n} Quartz.,+{n} Kwarc.
-CARD_GARNET_NAME,GARNET,GRANAT
-CARD_GARNET_DESC,+{n} Garnet.,+{n} Granat.
-CARD_ONYX_NAME,ONYX,ONYKS
-CARD_ONYX_DESC,+{n} Onyx.,+{n} Onyks.
-CARD_OPAL_NAME,OPAL,OPAL
-CARD_OPAL_DESC,+{n} Opal.,+{n} Opal.
-CARD_BLOOD_RUSH_NAME,BLOOD RUSH,KRWAWY ZASTRZYK
-CARD_BLOOD_RUSH_DESC,+{n} Blood.,+{n} Krwi.
-CARD_TITHE_NAME,TITHE,DZIESIĘCINA
-CARD_TITHE_DESC,+{n} Souls.,+{n} Dusz.
-CARD_OILED_GEARS_NAME,OILED GEARS,NAOLIWIONE TRYBY
-CARD_OILED_GEARS_DESC,All Machines work {pct}% faster for {s}.,Maszyny pracują {pct}% szybciej przez {s}.
-CARD_FULL_HANDS_NAME,FULL HANDS,PEŁNA GARŚĆ
-CARD_FULL_HANDS_DESC,Next {n} loots: +{pct}% each.,Następne łupy ({n}): +{pct}% każdy.
-CARD_STROKE_OF_LUCK_NAME,STROKE OF LUCK,ŁUT SZCZĘŚCIA
-CARD_STROKE_OF_LUCK_DESC,Next Trial: +{pts} pts to survive.,Następna Próba: +{pts} pkt do przeżycia.
-CARD_BUTCHERS_HOOK_NAME,BUTCHER'S HOOK,RZEŹNICKI HAK
-CARD_BUTCHERS_HOOK_DESC,Next {n} Verdict kills: +{pct}% Blood.,Następne zabójstwa Wyrokiem ({n}): +{pct}% Krwi.
-CARD_WHETSTONE_NAME,WHETSTONE,OSTRZAŁKA
-CARD_WHETSTONE_DESC,Verdicts work {pct}% faster for {s}.,Wyroki pracują {pct}% szybciej przez {s}.
-CARD_HOT_STREAK_NAME,HOT STREAK,GORĄCA PASSA
-CARD_HOT_STREAK_DESC,Your Streak cannot fade for {s}.,Passa nie wygasa przez {s}.
-CARD_WAX_NAME,WAX,LAK
-CARD_WAX_DESC,Shields you from the next bad card.,Chroni przed następną złą kartą.
-CARD_QUIET_SAND_NAME,QUIET SAND,CICHY PIASEK
-CARD_QUIET_SAND_DESC,Sand falls {pct}% slower.,Piasek sypie się {pct}% wolniej.
-CARD_CANDOUR_NAME,CANDOUR,SZCZEROŚĆ
-CARD_CANDOUR_DESC,Helper upkeep costs {pct}% less.,Utrzymanie pomocników {pct}% taniej.
-CARD_WARM_CHOIR_NAME,WARM CAULDRON,CIEPŁY KOCIOŁ
-CARD_WARM_CHOIR_DESC,The Alembic simmers {pct}% faster.,Alembik sączy {pct}% szybciej.
-CARD_MERCY_OF_TRIALS_NAME,MERCY OF TRIALS,ŁASKA PRÓB
-CARD_MERCY_OF_TRIALS_DESC,All Trials: +{pts} pts to survive.,Próby: +{pts} pkt do przeżycia.
-CARD_MOURNING_VEIL_NAME,MOURNING VEIL,ŻAŁOBNY WELON
-CARD_MOURNING_VEIL_DESC,Penance gives +{pct}% Souls.,Pokuta daje +{pct}% Dusz.
-CARD_ATONEMENT_NAME,ATONEMENT,ODKUPIENIE
-CARD_ATONEMENT_DESC,Each Survivor: +{s} sand.,Każdy Ocalony: +{s} piasku.
-CARD_SHUFFLE_THE_LINE_NAME,SHUFFLE THE LINE,PRZETASUJ KOLEJKĘ
-CARD_SHUFFLE_THE_LINE_DESC,The Damned on the rings are dragged off; a fresh one drops onto every ring.,Potępieni z pierścieni znikają; na każdy pierścień spada nowy.
-CARD_CALL_THE_WICKED_NAME,CALL THE WICKED,WEZWIJ CIĘŻKIEGO
-CARD_CALL_THE_WICKED_DESC,"The next Damned from the Chute is Heavy, worth {m}.","Następny Potępiony: Ciężki, wart {m}."
-CARD_CALL_THE_INNOCENT_NAME,CALL THE INNOCENT,WEZWIJ NIEWINNEGO
-CARD_CALL_THE_INNOCENT_DESC,Next Damned is Innocent.,Następny ze Zsypu: Niewinny.
-CARD_TWO_FACED_COIN_NAME,TWO-FACED COIN,DWIE STRONY MONETY
-CARD_TWO_FACED_COIN_DESC,"Next {n} Trials: exactly {p}% to survive, loot {m}.","Próby ({n}): dokładnie {p}% przeżycia, łup {m}."
-CARD_LONG_NIGHT_NAME,LONG NIGHT,DŁUGA NOC
-CARD_LONG_NIGHT_DESC,"+{sand} of sand now, but it falls {m} faster for {s}.","+{sand} piasku teraz, ale sypie się {m} szybciej przez {s}."
-CARD_LAST_TRIAL_NAME,LAST TRIAL,OSTATNIA PRÓBA
-CARD_LAST_TRIAL_DESC,Next Trial pays {m} Blood; the Damned always dies.,"Następna Próba: {m} Krwi, Potępiony zawsze ginie."
-CARD_BLOOD_BOND_NAME,BLOOD BOND,KRWAWY WEKSEL
-CARD_BLOOD_BOND_DESC,+{n} Blood now; Penance Machines stop for {s}.,+{n} Krwi teraz; Maszyny Pokuty stoją {s}.
-CARD_DEMONS_LOAN_NAME,DEMON'S LOAN,POŻYCZKA DEMONA
-CARD_DEMONS_LOAN_DESC,+{give} sand now; after {after} the demon takes {take}.,+{give} piasku; po {after} demon bierze {take}.
-CARD_THE_KEY_NAME,THE KEY,KLUCZ
-CARD_THE_KEY_DESC,+{n} KEY · open a room or +{slot} SLOT.,+{n} KLUCZ · otwórz pomieszczenie albo +{slot} SLOT.
-CARD_YEAR_RECLAIMED_NAME,TOOL CRATE,SKRZYNKA NARZĘDZI
-CARD_YEAR_RECLAIMED_DESC,+{n} Quartz and +{s} Scrap.,+{n} Kwarc i +{s} Złomu.
-CARD_DECADE_RETURNED_NAME,DEMON’S PURSE,SAKIEWKA DEMONA
-CARD_DECADE_RETURNED_DESC,"+{b} Blood, +{s} Souls and +{n} Scrap.","+{b} Krwi, +{s} Dusz i +{n} Złomu."
-CARD_LOOSE_SAND_NAME,LOOSE SAND,SYPKI PIASEK
-CARD_LOOSE_SAND_DESC,−{s} sand.,−{s} piasku.
-CARD_JAMMED_NAME,JAMMED,ZACIĘCIE
-CARD_JAMMED_DESC,A working Machine stops for {s}.,Losowa pracująca Maszyna stoi {s}.
-CARD_USURY_NAME,PRICE GOUGE,ZDZIERSTWO
-CARD_USURY_DESC,Your next Envelope costs {pct}% more.,Następna Koperta kosztuje {pct}% więcej.
-CARD_HASTE_NAME,HASTE,POŚPIECH
-CARD_HASTE_DESC,The sand falls {m} faster for {s}.,Piasek sypie się {m} szybciej przez {s}.
-CARD_HASTE_CLAUSE,HASTE {m} · {s},POŚPIECH {m} · {s}
-CARD_HARDENED_HEARTS_NAME,HARDENED HEARTS,ZATWARDZIAŁOŚĆ
-CARD_HARDENED_HEARTS_DESC,Next {n} Trials: −{pts} pts to survive.,Następne Próby ({n}): −{pts} pkt do przeżycia.
-CARD_HARDENED_HEARTS_CLAUSE,TRIALS ({n}) −{pts} PTS,PRÓBY ({n}) −{pts} PKT
-CARD_SNUFFED_CANDLE_NAME,SNUFFED CANDLE,ZGASZONA ŚWIECA
-CARD_SNUFFED_CANDLE_DESC,Machines give {pct}% fewer Souls for {s}.,Maszyny dają {pct}% mniej Dusz przez {s}.
-CARD_SNUFFED_CANDLE_CLAUSE,SINGER FLEES,ŚPIEWAK UCIEKA
-CARD_CLOTTING_NAME,CLOTTING,KRZEPNIĘCIE
-CARD_CLOTTING_DESC,Your Streak drops to zero.,Passa spada do zera.
-CARD_CLOTTING_CLAUSE,STREAK LOST,PASSA PRZEPADA
-CARD_BRITTLE_CRYSTAL_NAME,BRITTLE CRYSTAL,KRUCHY KRYSZTAŁ
-CARD_BRITTLE_CRYSTAL_DESC,The next crystal you set into a Machine shatters.,Następny kryształ włożony do Maszyny pęka.
-CARD_DEMONS_HUNGER_NAME,DEMON'S HUNGER,GŁÓD DEMONA
-CARD_DEMONS_HUNGER_DESC,−{s} sand (never below {floor}).,−{s} piasku (nigdy poniżej {floor}).
-CARD_LOST_YEAR_NAME,LOST NIGHT,STRACONA NOC
-CARD_LOST_YEAR_DESC,−{s} sand and your Streak drops to zero.,"−{s} piasku, a Passa spada do zera."
-CARD_TORN_DOWN_NAME,TORN DOWN,ROZBIÓRKA
-CARD_TORN_DOWN_DESC,Weakest tier II+ Machine razed with its crystal.,Najsłabsza Maszyna tier II+ ginie z kryształem.
-CARD_DEMON_REMEMBERS_NAME,DEMON REMEMBERS,DEMON PAMIĘTA
-CARD_DEMON_REMEMBERS_DESC,All prices +{pct}% for {s}.,Wszystkie ceny +{pct}% przez {s}.
-CARD_BLOOD_DROPS_NAME,A FEW DROPS,KILKA KROPEL
-CARD_BLOOD_DROPS_DESC,+{n} Blood.,+{n} Krwi.
-CARD_STRAY_SOUL_NAME,STRAY SOUL,ZBŁĄKANA DUSZA
-CARD_STRAY_SOUL_DESC,+{n} Souls.,+{n} Dusz.
-CARD_ALMS_NAME,ALMS,JAŁMUŻNA
-CARD_ALMS_DESC,+{n} Souls.,+{n} Dusz.
-CARD_STEADY_CANDLES_NAME,STEADY CANDLES,RÓWNE ŚWIECE
-CARD_STEADY_CANDLES_DESC,Penance works {pct}% faster for {s}.,Pokuta pracuje {pct}% szybciej przez {s}.
-CARD_CENSER_SMOKE_NAME,CENSER SMOKE,DYM KADZIDŁA
-CARD_CENSER_SMOKE_DESC,Next {n} Penance loots: +{pct}% Souls.,Łupy Pokuty ({n}): +{pct}% Dusz.
-CARD_CRIMSON_VOW_NAME,CRIMSON VOW,KRWAWE ŚLUBY
-CARD_CRIMSON_VOW_DESC,Verdicts give +{pct}% Blood.,Wyroki dają +{pct}% Krwi.
-CARD_GENTLE_HANDS_NAME,GENTLE HANDS,ŁAGODNE DŁONIE
-CARD_GENTLE_HANDS_DESC,A Trial death also pays {pct}% of its worth in Souls.,Śmierć w Próbie daje też {pct}% wyceny ofiary w Duszach.
-CARD_HELD_BREATH_NAME,HELD BREATH,WSTRZYMANY ODDECH
-CARD_HELD_BREATH_DESC,The sand stops for {s}; Machines keep working.,Piasek stoi {s}; Maszyny pracują dalej.
-CARD_BLOOD_TIDE_NAME,BLOOD TIDE,KRWAWY PRZYPŁYW
-CARD_BLOOD_TIDE_DESC,+{n} Blood.,+{n} Krwi.
-CARD_SOUL_TIDE_NAME,SOUL TIDE,PRZYPŁYW DUSZ
-CARD_SOUL_TIDE_DESC,+{n} Souls.,+{n} Dusz.
-CARD_STOLEN_EVENING_NAME,STOLEN EVENING,SKRADZIONY WIECZÓR
-CARD_STOLEN_EVENING_DESC,+{s} sand.,+{s} piasku.
-CARD_CRYSTAL_HOARD_NAME,CRYSTAL HOARD,STOS KRYSZTAŁÓW
-CARD_CRYSTAL_HOARD_DESC,+{a} Onyx and +{b} Opal.,+{a} Onyks i +{b} Opal.
-CARD_NICKED_BLADE_NAME,NICKED BLADE,SZCZERBATE OSTRZE
-CARD_NICKED_BLADE_DESC,Verdicts work {pct}% slower for {s}.,Wyroki pracują {pct}% wolniej przez {s}.
-CARD_DAMP_WICKS_NAME,DAMP WICKS,WILGOTNE KNOTY
-CARD_DAMP_WICKS_DESC,Penance works {pct}% slower for {s}.,Pokuta pracuje {pct}% wolniej przez {s}.
-CARD_DRY_CHUTE_NAME,DRY CHUTE,SUCHY ZSYP
-CARD_DRY_CHUTE_DESC,Waves take {pct}% longer for {s}.,Fale spadają {pct}% rzadziej przez {s}.
-CARD_RUST_NAME,RUST,RDZA
-CARD_RUST_DESC,All Machines work {pct}% slower for {s}.,Maszyny pracują {pct}% wolniej przez {s}.
-CARD_SHAKING_HANDS_NAME,SHAKING HANDS,DRŻĄCE RĘCE
-CARD_SHAKING_HANDS_DESC,Next {n} Trials: −{pts} pts to survive.,Następne Próby ({n}): −{pts} pkt do przeżycia.
-CARD_LEAKING_GLASS_NAME,LEAKING GLASS,CIEKNĄCE SZKŁO
-CARD_LEAKING_GLASS_DESC,−{s} sand.,−{s} piasku.
-CARD_CLOGGED_CHUTE_NAME,CLOGGED CHUTE,ZAPCHANY ZSYP
-CARD_CLOGGED_CHUTE_DESC,Waves take {pct}% longer for {s}.,Fale spadają {pct}% rzadziej przez {s}.
-CARD_PALE_SINNERS_NAME,PALE SINNERS,BLADZI GRZESZNICY
-CARD_PALE_SINNERS_DESC,Machines give {pct}% less Blood and Souls for {s}.,Maszyny dają {pct}% mniej Krwi i Dusz przez {s}.
-CARD_LOCKED_BLADES_NAME,LOCKED BLADES,ZABLOKOWANE OSTRZA
-CARD_LOCKED_BLADES_DESC,All Verdict Machines stop for {s}.,Wszystkie Maszyny Wyroku stoją {s}.
-CARD_CHOKED_CENSERS_NAME,CHOKED CENSERS,ZDŁAWIONE KADZIDŁA
-CARD_CHOKED_CENSERS_DESC,All Penance Machines stop for {s}.,Wszystkie Maszyny Pokuty stoją {s}.
-CARD_CRACKED_GLASS_NAME,CRACKED GLASS,PĘKNIĘTE SZKŁO
-CARD_CRACKED_GLASS_DESC,The sand falls {m} faster for {s}.,Piasek sypie się {m} szybciej przez {s}.
-CARD_SEIZED_GEARS_NAME,SEIZED GEARS,ZATARTE TRYBY
-CARD_SEIZED_GEARS_DESC,All Machines stop for {s}.,Wszystkie Maszyny stoją {s}.
-CARD_BLED_DRY_NAME,BLED DRY,WYKRWAWIENIE
-CARD_BLED_DRY_DESC,Machines give {pct}% less Blood and Souls for {s}.,Maszyny dają {pct}% mniej Krwi i Dusz przez {s}.
 UI_UNREST_CALM,CALM,SPOKÓJ
 UI_UNREST_WATCHFUL,WATCHFUL,CZUJNOŚĆ
 UI_UNREST_UNEASY,UNEASY,NIEPOKÓJ
@@ -775,34 +452,29 @@ UI_ARMED,ARMED,UZBROJONA
 WHY_IS_FINAL,CANNOT BE BROKEN,NIE DO ZERWANIA
 WHY_NO_SHACKLE,NO SHACKLES,BRAK KAJDAN
 WHY_ARMED,ARMED,UZBROJONA
-WHY_NO_ALARM,ONLY WHEN THE SAND RUNS LOW,TYLKO GDY PIASKU MAŁO
 ACTION_PICK_SHACKLE,TAKE THIS ONE,BIORĘ TE
 ACTION_DEBUG_SET_CIRCLE,SET CIRCLE (DEBUG),USTAW KRĄG (DEBUG)
 CIRCLE_1_RULE,Survive every wave. The demon locks chains on you along the way.,Przetrwaj wszystkie fale. Demon po drodze zakłada ci Kajdany.
 CIRCLE_2_RULE,Longer jobs: more waves to survive than in the Circle before.,Dłuższe zlecenia: więcej fal do przetrwania niż w poprzednim Kręgu.
 CIRCLE_3_RULE,Longer jobs: more waves to survive than in the Circle before.,Dłuższe zlecenia: więcej fal do przetrwania niż w poprzednim Kręgu.
 CIRCLE_4_RULE,Longer jobs: more waves to survive than in the Circle before.,Dłuższe zlecenia: więcej fal do przetrwania niż w poprzednim Kręgu.
-CIRCLE_5_RULE,Longer jobs. Only {shackle_choices} shackle cards to choose from. Only one Pact works.,Dłuższe zlecenia. Tylko {shackle_choices} karty Kajdan do wyboru. Działa tylko jeden Pakt.
-CIRCLE_6_RULE,"Longer jobs still. {shackle_choices} shackle cards to choose from, one Pact.","Zlecenia jeszcze dłuższe. Karty Kajdan do wyboru: {shackle_choices}, jeden Pakt."
-CIRCLE_7_RULE,"Longer jobs still. {shackle_choices} shackle cards to choose from, one Pact.","Zlecenia jeszcze dłuższe. Karty Kajdan do wyboru: {shackle_choices}, jeden Pakt."
-CIRCLE_8_RULE,"Longer jobs still. {shackle_choices} shackle cards to choose from, one Pact.","Zlecenia jeszcze dłuższe. Karty Kajdan do wyboru: {shackle_choices}, jeden Pakt."
-CIRCLE_9_RULE,"Longer jobs still. {shackle_choices} shackle cards to choose from, one Pact.","Zlecenia jeszcze dłuższe. Karty Kajdan do wyboru: {shackle_choices}, jeden Pakt."
-TUT_FIRST_UNREST,"Mój Niepokój rośnie z każdą przetrwaną falą. Im dalej zajdziesz, tym mocniej przeszkadzam – i zakładam ci kolejne Kajdany.","Mój Niepokój rośnie z każdą przetrwaną falą. Im dalej zajdziesz, tym mocniej przeszkadzam – i zakładam ci kolejne Kajdany."
-TUT_FIRST_SHACKLE_PICKED,Noś je z godnością. Zostają do śmierci.,Noś je z godnością. Zostają do śmierci.
+CIRCLE_5_RULE,Longer jobs. Only {shackle_choices} shackle cards to choose from.,Dłuższe zlecenia. Tylko {shackle_choices} karty Kajdan do wyboru.
+CIRCLE_6_RULE,"Longer jobs still. {shackle_choices} shackle cards to choose from.","Zlecenia jeszcze dłuższe. Karty Kajdan do wyboru: {shackle_choices}."
+CIRCLE_7_RULE,"Longer jobs still. {shackle_choices} shackle cards to choose from.","Zlecenia jeszcze dłuższe. Karty Kajdan do wyboru: {shackle_choices}."
+CIRCLE_8_RULE,"Longer jobs still. {shackle_choices} shackle cards to choose from.","Zlecenia jeszcze dłuższe. Karty Kajdan do wyboru: {shackle_choices}."
+CIRCLE_9_RULE,"Longer jobs still. {shackle_choices} shackle cards to choose from.","Zlecenia jeszcze dłuższe. Karty Kajdan do wyboru: {shackle_choices}."
 SHACKLE_HEAVY_SAND_NAME,HEAVY SAND,CIĘŻKI PIASEK
 SHACKLE_HEAVY_SAND_DESC,The sand falls {v} faster.,Piasek sypie się {v} szybciej.
 SHACKLE_SHORT_FUSE_NAME,SHORT FUSE,KRÓTSZY LONT
 SHACKLE_SHORT_FUSE_DESC,"The sand falls {v}% faster and the alarm sounds {a} sooner.","Piasek sypie się {v}% szybciej, a alarm włącza się {a} wcześniej."
 SHACKLE_USURY_NAME,USURY,LICHWA
-SHACKLE_USURY_DESC,"Envelopes, Counter goods, Machines and schematics cost {v}% more.","Koperty, towary z Lady, Maszyny i schematy kosztują {v}% więcej."
+SHACKLE_USURY_DESC,"Counter goods, Machines and schematics cost {v}% more.","Towary z Lady, Maszyny i schematy kosztują {v}% więcej."
 SHACKLE_DRY_VEINS_NAME,DRY VEINS,SUCHE ŻYŁY
 SHACKLE_DRY_VEINS_DESC,Kills return at most {c} s of sand per minute.,Zabójstwa oddają najwyżej {c} s piasku na minutę.
 SHACKLE_DULL_BLADES_NAME,DULL BLADES,TĘPE OSTRZA
 SHACKLE_DULL_BLADES_DESC,Verdict Machines work {v}% longer.,Maszyny Wyroku pracują {v}% dłużej.
 SHACKLE_COLD_CHOIR_NAME,COLD CENSERS,ZIMNE KADZIELNICE
 SHACKLE_COLD_CHOIR_DESC,Penance Machines work {v}% longer.,Maszyny Pokuty pracują {v}% dłużej.
-SHACKLE_FORGED_ENVELOPES_NAME,FORGED ENVELOPES,FAŁSZYWE KOPERTY
-SHACKLE_FORGED_ENVELOPES_DESC,Every Envelope except Fine Print holds +{n} bad card.,Każda Koperta poza Drobnym Drukiem ma złe karty: +{n}.
 SHACKLE_CROOKED_DIE_NAME,CROOKED DIE,KRZYWA KOŚĆ
 SHACKLE_CROOKED_DIE_DESC,Trials give {v}% less loot.,Próby dają {v}% mniej łupu.
 SHACKLE_RUSTED_GEARS_NAME,RUSTED GEARS,ZARDZEWIAŁE TRYBY
@@ -854,10 +526,8 @@ ACTION_CHOOSE_CHARACTER,CHOOSE,WYBIERZ
 ACTION_BACK_TO_CHARACTERS,BACK,WSTECZ
 ACTION_CONTINUE_UNLOCK,CONTINUE,DALEJ
 ACTION_PLAY_AS,PLAY AS,ZAGRAJ JAKO
-ACTION_PACT_CHOOSE,SEAL THE PACT,PIECZĘTUJ PAKT
 WHY_UNKNOWN_CHARACTER,UNKNOWN CHARACTER,NIEZNANA POSTAĆ
 WHY_PACT_CHOICE,CHOOSE YOUR PACT FIRST,NAJPIERW WYBIERZ PAKT
-WHY_NO_PACT_CHOICE,NO PACT TO CHOOSE,BRAK PAKTU DO WYBORU
 WHY_WRONG_SCREEN,NOT HERE,NIE TUTAJ
 CHAR_UNLOCK_LIVES_AS,Jobs to play as {name}: {n}.,Zlecenia do rozegrania jako {name}: {n}.
 CHAR_CONDEMNED_NAME,THE CONDEMNED,SKAZANIEC
@@ -894,53 +564,6 @@ CHAR_CLOCKMAKER_LOCKED_HINT,Someone who has died many times over.,"Ktoś, kto um
 GOAL_LIVES_FMT,AFTER JOBS {current} / {target},PO ZLECENIACH {current} / {target}
 GOAL_RECRUITED_FMT,RECRUIT SURVIVORS {current} / {target},ZWERBUJ OCALONYCH {current} / {target}
 GOAL_SURVIVE_FMT,SURVIVE {target} · {current} / {target},PRZETRWAJ {target} · {current} / {target}
-TUT_FIRST_CHARACTER_SELECT,"Masz przyjaciół. Kliknij kamień i wybierz, kto zejdzie na dół tym razem.","Masz przyjaciół. Kliknij kamień i wybierz, kto zejdzie na dół tym razem."
-TUT_FIRST_CHARACTER_SELECT_2,"Każda postać ma jeden plus, jeden minus i inną Maszynę startową. Wszyscy kończą tak samo.","Każda postać ma jeden plus, jeden minus i inną Maszynę startową. Wszyscy kończą tak samo."
-TUT_FIRST_CHARACTER_SELECT_3,„BEGIN” zaczyna zlecenie wybraną postacią.,„BEGIN” zaczyna zlecenie wybraną postacią.
-TUT_PACT_CHOICE_FIRST,"Piąty Krąg, a ty wciąż chcesz się targować. Pakt to obietnica na cały Krąg: daje dużo, ale ma cenę.","Piąty Krąg, a ty wciąż chcesz się targować. Pakt to obietnica na cały Krąg: daje dużo, ale ma cenę."
-TUT_PACT_CHOICE_FIRST_2,Wybierz jeden i przypieczętuj. Tylko jeden się trzyma – do końca Kręgu.,Wybierz jeden i przypieczętuj. Tylko jeden się trzyma – do końca Kręgu.
-TUT_PACT_CHOICE_FIRST_3,"Możesz też nie wybrać nic. Bez darów, bez ceny. Nudne, ale uczciwe.","Możesz też nie wybrać nic. Bez darów, bez ceny. Nudne, ale uczciwe."
-TUT_INTRO_1,"Witaj w mojej piwnicy. Ta klepsydra to twoje życie: piasek to czas i waluta naraz. Masz {sand}. Sypie się bez przerwy, a gdy dojdzie do zera – umierasz.","Witaj w mojej piwnicy. Ta klepsydra to twoje życie: piasek to czas i waluta naraz. Masz {sand}. Sypie się bez przerwy, a gdy dojdzie do zera – umierasz."
-TUT_INTRO_2,"To Zsyp. Falami spadają nim Potępieni – twoje ofiary. Licznik nad kratą mówi, kiedy runie następna fala.","To Zsyp. Falami spadają nim Potępieni – twoje ofiary. Licznik nad kratą mówi, kiedy runie następna fala."
-TUT_INTRO_3,"Ofiary wiszą na pierścieniach w ścianie. Masz ich {rings}. Kto nie znajdzie wolnego pierścienia, przepada – więc opróżniaj ścianę.","Ofiary wiszą na pierścieniach w ścianie. Masz ich {rings}. Kto nie znajdzie wolnego pierścienia, przepada – więc opróżniaj ścianę."
-TUT_INTRO_4,"Twoja Maszyna. Kliknij ją, potem kliknij ofiarę wskazaną strzałką – albo przeciągnij ofiarę na Maszynę. Resztę zrobi sama.","Twoja Maszyna. Kliknij ją, potem kliknij ofiarę wskazaną strzałką – albo przeciągnij ofiarę na Maszynę. Resztę zrobi sama."
-TUT_INTRO_5,"Napis „PULL!” znaczy, że Maszyna stoi, a ofiary czekają. Podwójny klik otwiera jej szczegóły: szanse, łup i gniazdo kryształu.","Napis „PULL!” znaczy, że Maszyna stoi, a ofiary czekają. Podwójny klik otwiera jej szczegóły: szanse, łup i gniazdo kryształu."
-TUT_INTRO_6,"Maszyny mają trzy rodziny. Wyrok zabija – daje Krew. Pokuta męczy – daje Dusze. Próba to los: śmierć albo przeżycie, za to łup {mult}.","Maszyny mają trzy rodziny. Wyrok zabija – daje Krew. Pokuta męczy – daje Dusze. Próba to los: śmierć albo przeżycie, za to łup {mult}."
-TUT_INTRO_7,"Twoja startowa to Próba. Szansę przeżycia zawsze widzisz liczbą. Oszukuję w słowach, nigdy w liczbach.","Twoja startowa to Próba. Szansę przeżycia zawsze widzisz liczbą. Oszukuję w słowach, nigdy w liczbach."
-TUT_INTRO_8,"Krew kupuje „teraz”: Koperty, wzmocnienia, czas. Dusze kupują „później”: kotły, Maszyny, ulepszenia. Potrzebujesz obu.","Krew kupuje „teraz”: Koperty, wzmocnienia, czas. Dusze kupują „później”: kotły, Maszyny, ulepszenia. Potrzebujesz obu."
-TUT_INTRO_9,"Slots tell you how many Machines fit. You have {slots}, and bigger Machines take several. Build new ones in „BUILD”; schematics drop only from the bonus on the reel machine.","Gniazda mówią, ile Maszyn się zmieści. Masz {slots}, a większe Maszyny zajmują kilka. Nowe kupisz w „BUILD”, a schematy wypadają tylko z bonusu na automacie."
-TUT_INTRO_10,"Musisz przetrwać wszystkie fale zlecenia. Po drodze, na oznaczonych falach, zakładam ci Kajdany – wybierasz, które.","Musisz przetrwać wszystkie fale zlecenia. Po drodze, na oznaczonych falach, zakładam ci Kajdany – wybierasz, które."
-TUT_INTRO_11,"Reszta panelu: „HELPERS” – pomocnicy, „DEMON” – moja Lada, „ENVELOPES” – Koperty z Kartami Losu.","Reszta panelu: „HELPERS” – pomocnicy, „DEMON” – moja Lada, „ENVELOPES” – Koperty z Kartami Losu."
-TUT_INTRO_13,"W lewym dolnym rogu jest Ręka – karty z Kopert, które zagrasz, kiedy zechcesz. Na dolnym pasku odzywam się ja. Słuchaj uważnie.","W lewym dolnym rogu jest Ręka – karty z Kopert, które zagrasz, kiedy zechcesz. Na dolnym pasku odzywam się ja. Słuchaj uważnie."
-TUT_INTRO_14,"Gdy piasek się skończy, zostaną ci Udziały. Wydasz je w Aktach pracownika na perki, które zostają na zawsze. Do roboty.","Gdy piasek się skończy, zostaną ci Udziały. Wydasz je w Aktach pracownika na perki, które zostają na zawsze. Do roboty."
-TUT_FIRST_ROOM_BUILD_1,"Budowa. Tu stawiasz Maszyny rodziny, którą wybrałeś. Na liście są tylko te, których schemat masz w tym zleceniu.","Budowa. Tu stawiasz Maszyny rodziny, którą wybrałeś. Na liście są tylko te, których schemat masz w tym zleceniu."
-TUT_FIRST_ROOM_BUILD_2,"Szczegóły Maszyny: czas cyklu, łup, szanse i gniazdo kryształu. Porównaj, zanim zapłacisz.","Szczegóły Maszyny: czas cyklu, łup, szanse i gniazdo kryształu. Porównaj, zanim zapłacisz."
-TUT_FIRST_ROOM_BUILD_3,"Koszt: piasek, a od tieru II także waluta, Złom i Gniazda. Tier I płacisz samym piaskiem.","Koszt: piasek, a od tieru II także waluta, Złom i Gniazda. Tier I płacisz samym piaskiem."
-TUT_FIRST_ROOM_BUILD_4,„BUILD” stawia Maszynę na posadzce od razu. Każda sztuka jest płatna osobno.,„BUILD” stawia Maszynę na posadzce od razu. Każda sztuka jest płatna osobno.
-TUT_FIRST_ROOM_ENVELOPE_1,"Koperta. Płacisz cenę, a co w środku – nie powiem. Nigdy.","Koperta. Płacisz cenę, a co w środku – nie powiem. Nigdy."
-TUT_FIRST_ROOM_ENVELOPE_2,"Pięć Kopert: Szara – tania, Czerwona – za Krew, Popielata – za Dusze, Czarna – za piasek, a Drobny Druk sam ci podsunę.","Pięć Kopert: Szara – tania, Czerwona – za Krew, Popielata – za Dusze, Czarna – za piasek, a Drobny Druk sam ci podsunę."
-TUT_FIRST_ROOM_ENVELOPE_3,Kliknij „TEAR IT OPEN” i weź karty. Większość działa od razu – efekt zobaczysz w żetonach u góry pola.,Kliknij „TEAR IT OPEN” i weź karty. Większość działa od razu – efekt zobaczysz w żetonach u góry pola.
-TUT_FIRST_ROOM_ENVELOPE_4,"Karty Ofiar i Paktów idą do Ręki. Zagrasz je później, kiedy zechcesz.","Karty Ofiar i Paktów idą do Ręki. Zagrasz je później, kiedy zechcesz."
-TUT_FIRST_ROOM_HAND_1,"Twoja Ręka. Kliknij kartę, potem „PLAY” – zagra się od razu. Piasek leci, gdy się zastanawiasz.","Twoja Ręka. Kliknij kartę, potem „PLAY” – zagra się od razu. Piasek leci, gdy się zastanawiasz."
-TUT_FIRST_ROOM_HAND_2,"Ręka ma {n} miejsca. Karty czekają w niej do końca zlecenia, więc nie chomikuj ich bez końca.","Ręka ma {n} miejsca. Karty czekają w niej do końca zlecenia, więc nie chomikuj ich bez końca."
-TUT_FIRST_ROOM_SHACKLES_1,"Kajdany. Twoje Lata mnie niepokoją, więc zakładam ci łańcuch. Wybierz jeden – wszystkie pasują.","Kajdany. Twoje Lata mnie niepokoją, więc zakładam ci łańcuch. Wybierz jeden – wszystkie pasują."
-TUT_FIRST_ROOM_SHACKLES_2,Karty dobieram do twojego stylu gry. Wybrane Kajdany zostają do śmierci.,Karty dobieram do twojego stylu gry. Wybrane Kajdany zostają do śmierci.
-TUT_FIRST_CARD_TIME_1,"Karta Czasu: piasek wraca od razu albo na chwilę przestaje spadać. Żeton u góry pola pokazuje, ile jeszcze.","Karta Czasu: piasek wraca od razu albo na chwilę przestaje spadać. Żeton u góry pola pokazuje, ile jeszcze."
-TUT_FIRST_CARD_TIME_2,"Zatrzymany piasek to nie pauza – fale spadają, Maszyny pracują. Wykorzystaj to.","Zatrzymany piasek to nie pauza – fale spadają, Maszyny pracują. Wykorzystaj to."
-TUT_FIRST_CARD_PARTS_1,Scrap from a card. It goes into tier II and higher Machines. The counter is here.,Złom z karty. Idzie na Maszyny tier II i wyższe. Licznik masz tutaj.
-TUT_FIRST_CARD_CRYSTAL_1,A crystal from a card. Find it in „BUILD”. Set it in the slot of a tier II or higher Machine.,Kryształ z karty. Znajdziesz go w „BUILD”. Włóż w gniazdo Maszyny tier II lub wyższej.
-TUT_FIRST_CARD_CURRENCY_1,"Krew albo Dusze prosto do sakiewki. Nic więcej – wydaj je, zanim piasek się skończy.","Krew albo Dusze prosto do sakiewki. Nic więcej – wydaj je, zanim piasek się skończy."
-TUT_FIRST_CARD_BOON_1,"Wzmocnienie działa krótko. Żeton u góry pola pokazuje, co działa i ile jeszcze – wykorzystaj, póki trwa.","Wzmocnienie działa krótko. Żeton u góry pola pokazuje, co działa i ile jeszcze – wykorzystaj, póki trwa."
-TUT_FIRST_CARD_SUMMON_1,"Karta Ofiary czeka w Ręce. Zagrana zmienia to, co spadnie Zsypem – na przykład wezwie Ciężkiego albo Niewinnego.","Karta Ofiary czeka w Ręce. Zagrana zmienia to, co spadnie Zsypem – na przykład wezwie Ciężkiego albo Niewinnego."
-TUT_FIRST_CARD_SUMMON_2,"Zagraj ją, gdy masz wolny pierścień i Maszynę gotową na gościa.","Zagraj ją, gdy masz wolny pierścień i Maszynę gotową na gościa."
-TUT_FIRST_CARD_PACT_1,"Pakt w Ręce. Najpierw daje, potem na chwilę zabiera – opis mówi dokładnie co i kiedy.","Pakt w Ręce. Najpierw daje, potem na chwilę zabiera – opis mówi dokładnie co i kiedy."
-TUT_FIRST_CARD_PACT_2,"Zagraj go, gdy stać cię na cenę. Ja swoje zawsze odbieram.","Zagraj go, gdy stać cię na cenę. Ja swoje zawsze odbieram."
-ACTION_TUTORIAL_NEXT,NEXT,DALEJ
-WHY_TUTORIAL_MODAL,TUTORIAL OPEN,SAMOUCZEK OTWARTY
-PACT_SAY_PACT_OF_HOURS,"Time, cheaper. Every job starts a little shorter. Fair, no?","Czas, taniej. Każde zlecenie zaczyna się trochę krócej. Uczciwie, prawda?"
-PACT_SAY_PACT_OF_FLESH,Every body pays twice. And your sand runs faster. You won't notice. At first.,Każde ciało płaci dwa razy. A twój piasek sypie się szybciej. Nie zauważysz. Na początku.
-PACT_SAY_PACT_OF_THE_FLOCK,"Help from the first grain. Envelopes cost more, and a ring goes dark.","Pomoc od pierwszego ziarnka. Koperty droższe, a jeden pierścień gaśnie."
-PACT_SAY_NONE,"No promise, no price. Brave. Or cheap.","Bez obietnicy, bez ceny. Odważnie. Albo tanio."
 UI_CHARACTER_FMT,CHARACTER {n} / {max},POSTAĆ {n} / {max}
 UI_NEW,NEW,NOWA
 UI_UNLOCK,UNLOCK,ODBLOKOWANIE
@@ -952,24 +575,9 @@ UI_BANE_NONE_DESC,No strings attached. Yet.,Bez haczyków. Na razie.
 UI_STARTS_WITH,STARTS WITH,ZACZYNA Z
 UI_STYLE,STYLE,STYL
 UI_LIFE_FMT,JOB {n},ZLECENIE {n}
-UI_KEY_CHOOSE,CHOOSE,WYBÓR
-UI_KEY_ENTER,ENTER,ENTER
 UI_NEW_CHARACTER_UNLOCKED,NEW CHARACTER UNLOCKED,NOWA POSTAĆ ODBLOKOWANA
 UI_GOALS_MET,GOALS MET,CELE SPEŁNIONE
 UI_NOW_AVAILABLE,NOW AVAILABLE IN CHARACTER SELECT,DOSTĘPNA TERAZ W WYBORZE POSTACI
-UI_CHOOSE_PACT,CHOOSE YOUR PACT,WYBIERZ PAKT
-UI_PACT_SUB,"From the fifth circle only one pact binds you. The others sleep, and their prices with them.","Od piątego kręgu wiąże cię tylko jeden pakt. Pozostałe śpią, a ich ceny razem z nimi."
-UI_PACT_KIND,PACT · THREE PATHS MEET,PAKT · SPOTKANIE TRZECH ŚCIEŻEK
-UI_PACT_GIVES,WHAT IT GIVES,CO DAJE
-UI_PACT_PRICE,THE PRICE · ALWAYS,CENA · ZAWSZE
-UI_PACT_CLICK,CLICK TO CHOOSE,"KLIKNIJ, BY WYBRAĆ"
-UI_PACT_CHOSEN,CHOSEN · SEAL IT BELOW,WYBRANY · PIECZĘĆ PONIŻEJ
-UI_NO_PACT,NO PACT · NO PRICE,BEZ PAKTU · BEZ CENY
-UI_SEAL_PACT,SEAL THE PACT,PRZYPIECZĘTUJ PAKT
-UI_GO_WITHOUT,CONTINUE WITHOUT A PACT,GRAJ BEZ PAKTU
-UI_PACTS_CARVED_FMT,PACTS CARVED {n} / {max},WYRYTE PAKTY {n} / {max}
-UI_KEY_SEAL,SEAL,PIECZĘĆ
-UI_KEY_NO_PACT,NO PACT,BEZ PAKTU
 UI_BRANCH_HOURGLASS,HOURGLASS,KLEPSYDRA
 UI_BRANCH_MACHINES,MACHINES,MASZYNY
 UI_BRANCH_DRAFTSMAN,DRAFTSMAN,KREŚLARZ
@@ -986,12 +594,9 @@ ACTION_RESUME,RESUME,WRÓĆ DO GRY
 ACTION_MAIN_MENU,MAIN MENU,MENU GŁÓWNE
 ACTION_QUIT,QUIT,WYJDŹ
 ACTION_CONTINUE_RUN,CONTINUE,KONTYNUUJ
-ACTION_SKIP_TUTORIAL,TUTORIAL OFF,SAMOUCZEK WYŁ.
-ACTION_RESET_TUTORIAL,RESET TUTORIAL,RESETUJ SAMOUCZEK
 WHY_NO_RUN,NO SAVED JOB,BRAK ZAPISANEGO ZLECENIA
 WHY_RUN_IN_PROGRESS,JOB IN PROGRESS,ZLECENIE W TOKU
 WHY_DECISION_OPEN,FINISH THE DECISION FIRST,NAJPIERW DOKOŃCZ DECYZJĘ
-WHY_TUTORIAL_OFF,TUTORIAL IS OFF,SAMOUCZEK WYŁĄCZONY
 UI_MENU_TAGLINE,You are living on borrowed time.,Żyjesz na pożyczonym czasie.
 UI_MENU_CONTINUE,CONTINUE,KONTYNUUJ
 UI_MENU_BEGIN,BEGIN,ZACZNIJ
@@ -1028,9 +633,6 @@ UI_OFF,OFF,WYŁ.
 UI_SETTINGS_REDUCE_MOTION,REDUCE MOTION,OGRANICZ RUCH
 UI_SETTINGS_SCREEN_SHAKE,SCREEN SHAKE,WSTRZĄSY
 UI_SETTINGS_LANGUAGE,LANGUAGE,JĘZYK
-UI_SETTINGS_TUTORIAL,TUTORIAL,SAMOUCZEK
-UI_SETTINGS_TUTORIAL_OFF,TURN OFF,WYŁĄCZ
-UI_SETTINGS_TUTORIAL_RESET,RESET,OD NOWA
 UI_SETTINGS_FULLSCREEN,FULLSCREEN,PEŁNY EKRAN
 UI_SETTINGS_WINDOW_SIZE,WINDOW SIZE,ROZMIAR OKNA
 UI_SETTINGS_WINDOW_FS,ONLY IN A WINDOW,TYLKO W OKNIE
@@ -1074,51 +676,14 @@ HUD_J4_FAM_PENANCE_SUB,SPARE > SOULS,OCALENIE > DUSZE
 HUD_J4_FAM_VERDICT_DESC,Death pays Blood.,Śmierć płaci Krwią.
 HUD_J4_FAM_TRIAL_DESC,Walk out or bleed.,Wyjdź albo krwaw.
 HUD_J4_FAM_PENANCE_DESC,Mercy pays Souls.,Litość płaci Duszami.
-UI_J4_HAND_FAN_FMT,HAND {n},RĘKA {n}
-UI_J4_HAND_TITLE,YOUR HAND,TWOJA RĘKA
-UI_J4_HAND_SUB_FMT,{n} / {m} · PICK ONE TO PLAY · TIME KEEPS RUNNING,{n} / {m} · WYBIERZ JEDNĄ · CZAS PŁYNIE
-UI_J4_HAND_PLAY,PLAY,ZAGRAJ
-UI_J4_HAND_NONE,NO CARDS · ENVELOPES FILL YOUR HAND,BRAK KART · RĘKĘ NAPEŁNIAJĄ KOPERTY
-UI_J4_HAND_CLOSE,CLOSE THE HAND,ZAMKNIJ RĘKĘ
 HUD_J4_PAUSED,PAUSED,PAUZA
 HUD_J4_UPKEEP_FMT,UPKEEP {t},UTRZYMANIE {t}
 HUD_J4_HELPERS_FMT,HIRED {n},NAJĘCI {n}
 HUD_J4_FINE_PRINT_FMT,DEAL {t},UMOWA {t}
 HUD_J4_ENV_FMT,{name} · NO. {n},{name} · NR {n}
 SCHEM_GOAL_FULL_FMT,Kill or spare {max} victims in {family} machines,Zabij lub ocal {max} ofiar w Maszynach: {family}
-UI_RARITY_1,COMMON,POSPOLITA
-UI_RARITY_2,UNCOMMON,NIEPOSPOLITA
-UI_RARITY_3,RARE,RZADKA
-UI_RARITY_4,EPIC,EPICKA
-UI_RARITY_5,MYTHIC,MITYCZNA
-UI_RARITY_6,INFERNAL,PIEKIELNA
-UI_RARITY_7,DEMONIC,DEMONICZNA
-UI_RARITY_CAPTION_FMT,{n} {name},{n} {name}
-UI_RARITY_LEGEND,RARITY,RZADKOŚĆ
-UI_RARITY_LEGEND_BAD,BAD · CRACKED FRAME,ZŁA · PĘKNIĘTA RAMKA
-UI_RARITY_LEGEND_HIDDEN,HIDDEN UNTIL A CARD TURNS,UKRYTA DO ODWRÓCENIA KARTY
-UI_ENV_CLICK_TEAR,CLICK TO TEAR IT OPEN,"KLIKNIJ, BY ROZERWAĆ"
-UI_ENV_INSIDE_FMT,{n} CARDS INSIDE · FACE DOWN,KART W ŚRODKU: {n} · ZAKRYTE
-UI_ENV_INSIDE_ONE,1 CARD INSIDE · FACE DOWN,1 KARTA W ŚRODKU · ZAKRYTA
-UI_ENV_LEFT_NAME_FMT,{name} ENVELOPE,KOPERTA {name}
-UI_ENV_LEFT_CLOSED_FMT,INSIDE · {n} CARDS FACE DOWN,W ŚRODKU · ZAKRYTE KARTY: {n}
-UI_ENV_LEFT_CLOSED_ONE,INSIDE · 1 CARD FACE DOWN,W ŚRODKU · 1 ZAKRYTA KARTA
-UI_ENV_LEFT_TORN_FMT,TORN OPEN · {n} CARDS OUT,ROZERWANA · WYJĘTE KARTY: {n}
-UI_ENV_LEFT_TORN_ONE,TORN OPEN · 1 CARD OUT,ROZERWANA · 1 KARTA WYJĘTA
-UI_ENV_LEFT_PICK_FMT,TORN OPEN · PICK 1 OF {n},ROZERWANA · WYBIERZ 1 Z {n}
-UI_ENV_LEFT_HAND,TAKEN · HAND IS FULL,WZIĘTA · RĘKA PEŁNA
-UI_ENV_SLOTS_FMT,{used}/{total} SLOTS,GNIAZDA {used}/{total}
-UI_ENV_BACK_LOCKED,TAKE THE CARDS FIRST,NAJPIERW WEŹ KARTY
-UI_ENV_KEY_SPACE,SPACE,SPACJA
-UI_ENV_KEY_R,R,R
-UI_ENV_KEY_ESC,ESC,ESC
-UI_ENV_KEY_REROLL,REROLL,LOSUJ PONOWNIE
-UI_ENV_KEY_MENU,MENU,MENU
 UI_UNLOCKED_WORD,UNLOCKED,ODBLOKOWANE
-UI_PACT_N_FMT,PACT {n} / {max},PAKT {n} / {max}
-UI_PACTS_CARVED,PACTS CARVED,WYRYTE PAKTY
 UI_SOURCES_FMT,{n} SOURCES,ŹRÓDŁA: {n}
-UI_DEMON_COUNTER,THE DEMON · COUNTER,DEMON · LADA
 UI_BUILD_CRUMB_FMT,CELLAR › BUILD A MACHINE › {fam},PIWNICA › ZBUDUJ MASZYNĘ › {fam}
 UI_BUILD_SUB,MACHINES ARE BUILT HERE,TU POWSTAJĄ MASZYNY
 UI_BUILD_SLOTS_FMT,{used}/{total} SLOTS,{used}/{total} GNIAZD
@@ -1173,11 +738,6 @@ CHAR_PENITENT_BOON_DESC,Penance machines are cheaper to build.,Maszyny Pokuty ta
 CHAR_PENITENT_BANE_TITLE,Verdicts +{pct}% cost,Wyroki +{pct}% kosztu
 CHAR_PENITENT_BANE_DESC,Every death weighs on the purse.,Każda śmierć ciąży sakiewce.
 UI_STARTS_WITH_DESC_FMT,A {family} machine already stands in the cellar.,Maszyna z rodziny {family} już stoi w piwnicy.
-TUT_FIRST_CHARACTER_UNLOCK_1,"Ktoś nowy chce zejść do mojej piwnicy. Przed następnym zleceniem wybierzesz, kto umrze tym razem.","Ktoś nowy chce zejść do mojej piwnicy. Przed następnym zleceniem wybierzesz, kto umrze tym razem."
-UI_TUT_NEXT,DALEJ,DALEJ
-UI_TUT_DONE,ROZUMIEM,ROZUMIEM
-UI_TUT_COUNT_FMT,{i}/{n},{i}/{n}
-UI_TUT_WHO,DEMON,DEMON
 COUNTER_HOUR_VIAL_NAME,HOUR VIAL,FIOLKA GODZINY
 COUNTER_HOUR_VIAL_DESC,"Pours {sand} of sand back into the glass. {cost} blood, each next {mult}; up to {max} per job.","Dolewa {sand} piasku do szkła. {cost} Krwi, każda kolejna {mult}; do {max} na zlecenie."
 COUNTER_HOUR_VIAL_SAY,Bottled hours. Sip slowly.,Godziny w butelce. Pij powoli.
@@ -1196,13 +756,11 @@ COUNTER_PRESS_SAY,Squeeze harder. Something always comes out.,Ściśnij mocniej.
 COUNTER_SOUL_WICK_NAME,SOUL WICK,KNOT DUSZY
 COUNTER_SOUL_WICK_DESC,"Burns {sand} of sand out of a soul. {cost} souls, each next {mult}; up to {max} per job.","Wypala {sand} piasku z duszy. {cost} Dusz, każdy kolejny {mult}; do {max} na zlecenie."
 COUNTER_SOUL_WICK_SAY,A soul burns longer than any candle.,Dusza pali się dłużej niż każda świeca.
-COUNTER_CREDIT_HOUR_NAME,HOUR ON CREDIT,GODZINA NA KREDYT
 UI_CREDIT_TERM_BLOOD,{n} BLOOD,{n} KRWI
 UI_CREDIT_TERM_CRYSTAL,CRYSTAL ×{n},KRYSZTAŁ ×{n}
 UI_CREDIT_TERM_SHACKLE,RANDOM SHACKLES ×{n},LOSOWE KAJDANY ×{n}
 UI_CREDIT_TITLE,HUMAN RESOURCES,DZIAŁ KADR
 UI_CREDIT_FORM_NO,REQUEST N-1,WNIOSEK N-1
-UI_CREDIT_OFFER_NO,CREDIT N-0,KREDYT N-0
 UI_CREDIT_FORM_NAME,OVERTIME REQUEST,WNIOSEK O NADGODZINY
 UI_CREDIT_WHO,EMPLOYEE,PRACOWNIK
 UI_CREDIT_WHY,REASON,POWÓD
@@ -1218,8 +776,6 @@ UI_CREDIT_SIGN_HERE,SIGN HERE,PODPISZ TUTAJ
 UI_CREDIT_SIGN_FIRST,TICK A TERM FIRST,NAJPIERW ZAZNACZ WARUNEK
 UI_CREDIT_OFFICE,OFFICE USE,WYPEŁNIA URZĄD
 UI_CREDIT_LEAVE,Leave without signing and the offer is gone for good.,"Wyjdziesz bez podpisu, a oferta przepadnie na dobre."
-UI_CREDIT_ON_CREDIT,ON CREDIT,NA KREDYT
-UI_CREDIT_TIP,"{sand} of sand now, paid up front. One offer, there is no second.","{sand} piasku od ręki, płatne z góry. Jedna oferta, drugiej nie będzie."
 WHY_OFFER_GONE,THE OFFER IS GONE,OFERTA PRZEPADŁA
 WHY_ALREADY_TAKEN,ALREADY TAKEN,JUŻ WZIĘTA
 ACTION_CREDIT_OPEN,OPEN THE LOAN,OTWÓRZ POŻYCZKĘ
@@ -1513,11 +1069,8 @@ UI_BRANCH_JUNCTION,ANNEXES,ANEKSY
 UI_BRANCH_PACT,PACTS,PAKTY
 UI_BRANCH_CAPSTONE,FINAL CLAUSE,OSTATNIA KLAUZULA
 UI_FORM_COMPANY,UNDEVIL INC.,UNDEVIL INC.
-UI_FORM_NO_FMT,FORM 9-{n},DRUK 9-{n}
 UI_FORM_NO_ALEMBIC,RECIPE A-1,RECEPTURA A-1
 UI_ALEMBIC_ODDS_TITLE,ODDS,SZANSE
-UI_FORM_APPROVED,APPROVED,PRZYJĘTO
-UI_FORM_REFUSED,REFUSED,ODMOWA
 UI_FATE_NO_FMT,PLACEMENT O-{n},PRZYDZIAŁ O-{n}
 UI_FATE_ALEMBIC,ALEMBIC,ALEMBIK
 UI_FATE_ALEMBIC_DESC,Distil him. What is left of him is Souls or a crystal.,Przedestyluj go. Zostaną z niego Dusze albo kryształ.
@@ -1525,13 +1078,11 @@ UI_FATE_EXECUTIONER,EXECUTIONER,KAT
 UI_FATE_EXECUTIONER_DESC,He works for you now and drags the Damned under the blade.,Odtąd pracuje dla ciebie i wlecze Potępionych pod ostrze.
 UI_FATE_CONFESSOR,CONFESSOR,SPOWIEDNIK
 UI_FATE_CONFESSOR_DESC,He works for you now and leads the Damned to penance.,Odtąd pracuje dla ciebie i prowadzi Potępionych do pokuty.
-UI_FATE_READY_IN_FMT,READY IN {t},GOTOWE ZA {t}
 UI_DECREE_TITLE,IRREGULARITIES!,NIEPRAWIDŁOWOŚCI!
 UI_DECREE_BODY,"The inspection found that the company is overdoing it. Permitted suffering limits were exceeded, with evident enthusiasm.\nOversight is imposing sanctions. Please select the directive you will comply with.","Kontrola wykazała, że firma przesadza z pracą. Dopuszczalne normy cierpienia przekroczono, i to z wyraźnym zapałem.\nNadzór nakłada sankcje. Proszę wskazać rozporządzenie, do którego się zastosujecie."
 UI_DECREE_SUB_FMT,OVERSIGHT: {stage} · WAVE {n} · BINDING UNTIL DEATH,NADZÓR: {stage} · FALA {n} · OBOWIĄZUJE DO ŚMIERCI
 UI_DECREE_SUB_MANY_FMT,OVERSIGHT: {stage} · WAVE {n} · DIRECTIVE {i} OF {count} · BINDING UNTIL DEATH,NADZÓR: {stage} · FALA {n} · ROZPORZĄDZENIE {i} Z {count} · OBOWIĄZUJE DO ŚMIERCI
 UI_DECREE_NO_FMT,DIRECTIVE 13-{n},ROZPORZĄDZENIE 13-{n}
-UI_DECREE_ACK,ACKNOWLEDGED,PRZYJĘTO DO WIADOMOŚCI
 UI_PERK_PICK_TITLE,Discretionary Bonus,Premia uznaniowa
 UI_PERK_PICK_DOC_FMT,BENEFIT 7-{n},BENEFIT 7-{n}
 UI_PERK_PICK_NEW,NEW PERK,NOWY PERK
@@ -1540,3 +1091,27 @@ UI_PERK_PICK_LEVEL_FMT,LEVEL {n},POZIOM {n}
 UI_PERK_PICK_DEMO_SAND,sand at the start of a job,piasku na start zlecenia
 UI_PERK_PICK_DEMO_SOULS,Souls from Penance,Dusz z Pokuty
 UI_PERK_PICK_DEMO_TRIAL,pts chance to survive a Trial,pkt szansy na przeżycie Próby
+UI_MACHINES_FLOOR,CELLAR SLOTS,GNIAZDA PIWNICY
+UI_MACHINES_FREE_FMT,FREE {n} / {total},WOLNE {n} / {total}
+UI_MACHINES_SLOT_FREE,Free slot · pick a machine below,Wolne gniazdo · wybierz Maszynę niżej
+UI_MACHINES_SLOT_SEALED,Sealed · +1 SLOT is sold in the shop,Zamurowane · +1 GNIAZDO kupisz w sklepie
+UI_MSHEET_NO_FMT,MACHINE SHEET M-{n},KARTA MASZYNY M-{n}
+UI_MSHEET_AT_ONCE,Victims at once,Ofiar naraz
+UI_MSHEET_SERIES_FMT,"{n}, waits {t}","{n}, czeka {t}"
+UI_MSHEET_SURVIVAL,Chance to live,Szansa przeżycia
+UI_MSHEET_ALWAYS_DIE,always dies,zawsze ginie
+UI_MSHEET_ALWAYS_LIVE,always lives,zawsze żyje
+UI_MSHEET_ROLE_DIE,dies,ginie
+UI_MSHEET_ROLE_LIVE,lives,żyje
+UI_MSHEET_BACKFIRE_FMT,"{p}, backfire {b}%","{p}, odbicie {b}%"
+UI_MSHEET_LOOT,Loot per victim,Łup za ofiarę
+UI_MSHEET_SLOTS,Takes slots,Zajmuje gniazd
+UI_MSHEET_CRYSTAL,Crystal socket,Gniazdo kryształu
+UI_MSHEET_NONE,none,brak
+UI_MSHEET_SECONDS_FMT,{s} s,{s} s
+UI_MSHEET_COST,BUILDING COST,KOSZT BUDOWY
+UI_MSHEET_BUILT,STANDS IN THE CELLAR,STOI W PIWNICY
+UI_MSHEET_FROM_BONUS,Not sold. Drops only from the bonus on the reel machine.,Nie do kupienia. Wypada tylko z bonusu na automacie.
+UI_MSHEET_CYCLE,Cycle time,Czas cyklu
+UI_MSHEET_CYCLES,Cycles done,Cykli
+UI_MSHEET_LAST_LOOT,Last loot,Ostatni łup

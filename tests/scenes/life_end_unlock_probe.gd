@@ -29,7 +29,6 @@ func _start() -> void:
 	tree.current_scene = null
 	Settings.content_warning_seen = true
 	Settings.intro_seen = true
-	Settings.tutorial_skip = true
 	for a in OS.get_cmdline_user_args():
 		var v := a.get_slice("=", 1)
 		if a.begins_with("--sand="):
@@ -51,7 +50,6 @@ func _run() -> void:
 		get_tree().quit(1)
 		return
 	Meta.lives_played = 1
-	Settings.tutorial_skip = true
 	await _wait(2.5)  # animacja nabicia logo połyka pierwszy klik
 	await _press(menu._buttons.get_node_or_null("NewLife") as Control)
 	await _wait(1.0)

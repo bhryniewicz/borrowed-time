@@ -126,21 +126,6 @@ func test_removed_actions_rejected() -> void:
 	assert_eq(JSON.stringify(Run.snapshot()), before, "stan bez zmian")
 
 
-## D: brak oferty schematu – czas zycia plynie, nic sie nie pojawia; open_offer tylko dla Drobnego Druku.
-func test_no_schematic_offer_over_time() -> void:
-	Hourglass.add_sand(DB.balance.s_to_ticks(3000.0), &"test")
-	Run.effects.set_flag(&"envelopes_disabled", true, &"test")
-	rec = Recorder.new(["demon_offer_shown", "schematic_bought"])
-	GameAPI.advance(DB.balance.s_to_ticks(1000.0))
-	assert_eq(rec.call(&"count", "demon_offer_shown"), 0)
-	assert_eq(rec.call(&"count", "schematic_bought"), 0)
-	assert_eq(Run.snapshot()["demon"]["offer"], {})
-	var ao := _action(&"open_offer", {})
-	assert_false(ao["enabled"])
-	assert_eq(ao["why_disabled"], GameAPI.WHY_NO_OFFER)
-	assert_eq(ao["preview"]["type"], "")
-
-
 func test_snapshot_schematics() -> void:
 	var s: Dictionary = GameAPI.snapshot()["run"]["schematics"]
 	assert_eq((s["nodes"] as Array).size(), SchematicSystem.all_defs().size())

@@ -4,7 +4,6 @@ extends GutTest
 
 const Flow := preload("res://tests/fixtures/flow.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
-const BotBloody := preload("res://scripts/sim/bots/bot_bloody.gd")
 
 var rec: RefCounted = null
 
@@ -30,7 +29,6 @@ func after_each() -> void:
 
 func _start(life_seed: int) -> void:
 	GameAPI.start_life({"seed": life_seed})
-	Run.tutorial.skip_all()
 
 
 func _b(path: String) -> float:
@@ -190,19 +188,6 @@ func test_state_survives_save() -> void:
 	assert_eq(Save.apply_run_dict(JSON.parse_string(JSON.stringify(d))), "")
 	assert_eq(String(Run.credit.state), "offered")
 	assert_eq(Run.credit.timer_ticks, left)
-
-
-func test_bot_takes_cheapest() -> void:
-	var bot: BotBase = BotBloody.new(3)
-	_offer()
-	Run.blood = 0
-	Run.crystals = {}
-	bot.economy_step()
-	assert_eq(String(Run.credit.state), "offered", "nie stac – bot nie bierze Kajdan")
-	Run.blood = 1000
-	bot.cache_reads = false
-	bot._credit_step({})
-	assert_eq(Run.credit.taken_term, "blood")
 
 
 func test_deterministic() -> void:

@@ -2,14 +2,13 @@
 # even, nastroj demona hungry / intrigued / neutral (zmiana -> scales_changed); (2) M9: tagi stylu dla Kajdan –
 # suma wag zdarzen per tag (balance.json → profile.weights: klucz -> {tag, w}); udzial = waga tagu / suma wszystkich
 # 6 tagow (Q-166 p. 10); top_tag() – Ostatnie Kajdany. Zdarzenia: victim_died / victim_spared (+ trial), victim_placed
-# (pomocnik), counter_bought (Upust), envelope_bought (Czarna / inna), fine_print_signed,
+# (pomocnik), counter_bought (Upust),
 # schematic_bought, machine_built (nie darmowa). counts – surowe liczby ofiar per tag (M2, Waga).
 # Specyfikacja: docs/mechaniki/11_lata_kajdany_final.md §2.5, 02_krew_i_dusze.md §1. Instancja: Run.profile.
 class_name RunProfile
 extends RefCounted
 
 const TAGS: Array[StringName] = [&"kill", &"spare", &"gamble", &"automation", &"time", &"economy"]
-const BLACK: StringName = &"black"
 
 ## Surowe liczniki zdarzen per tag (bez wag).
 var counts: Dictionary = {}
@@ -29,8 +28,6 @@ func _init() -> void:
 	_listen(&"victim_spared", _on_spared)
 	_listen(&"victim_placed", _on_placed)
 	_listen(&"counter_bought", _on_counter)
-	_listen(&"envelope_bought", _on_envelope)
-	_listen(&"fine_print_signed", _on_fine_print)
 	_listen(&"schematic_bought", _on_schematic)
 	_listen(&"machine_built", _on_built)
 
@@ -195,14 +192,6 @@ func _on_counter(p: Dictionary) -> void:
 	var item := str(p.get("item", ""))
 	if item == "discount":
 		record(StringName(item))
-
-
-func _on_envelope(p: Dictionary) -> void:
-	record(&"black_envelope" if StringName(str(p.get("envelope", ""))) == BLACK else &"envelope")
-
-
-func _on_fine_print(_p: Dictionary) -> void:
-	record(&"fine_print_signed")
 
 
 ## Zdobycie schematu (bonus automatu) – bez schematow startowych (tier I) i debug.

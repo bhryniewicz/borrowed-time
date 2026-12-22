@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=127 format=3]
+[gd_resource type="SpriteFrames" load_steps=120 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/anim/shackle_lock/shackle_lock_blind_confessor.png" id="1"]
 [ext_resource type="Texture2D" path="res://assets/anim/shackle_lock/shackle_lock_cold_choir.png" id="2"]
@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" path="res://assets/anim/shackle_lock/shackle_lock_final_house_closed.png" id="10"]
 [ext_resource type="Texture2D" path="res://assets/anim/shackle_lock/shackle_lock_final_mutiny.png" id="11"]
 [ext_resource type="Texture2D" path="res://assets/anim/shackle_lock/shackle_lock_final_slaughterhouse_shut.png" id="12"]
-[ext_resource type="Texture2D" path="res://assets/anim/shackle_lock/shackle_lock_forged_envelopes.png" id="13"]
 [ext_resource type="Texture2D" path="res://assets/anim/shackle_lock/shackle_lock_heavy_sand.png" id="14"]
 [ext_resource type="Texture2D" path="res://assets/anim/shackle_lock/shackle_lock_rusted_gears.png" id="15"]
 [ext_resource type="Texture2D" path="res://assets/anim/shackle_lock/shackle_lock_short_fuse.png" id="16"]
@@ -376,36 +375,6 @@ filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_72"]
 atlas = ExtResource("12")
-region = Rect2(1190, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_73"]
-atlas = ExtResource("13")
-region = Rect2(0, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_74"]
-atlas = ExtResource("13")
-region = Rect2(238, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_75"]
-atlas = ExtResource("13")
-region = Rect2(476, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_76"]
-atlas = ExtResource("13")
-region = Rect2(714, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_77"]
-atlas = ExtResource("13")
-region = Rect2(952, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_78"]
-atlas = ExtResource("13")
 region = Rect2(1190, 0, 238, 238)
 filter_clip = true
 
@@ -839,29 +808,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_73")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_74")
-}, {
-"duration": 2.0,
-"texture": SubResource("AtlasTexture_75")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_76")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_77")
-}, {
-"duration": 4.0,
-"texture": SubResource("AtlasTexture_78")
-}],
-"loop": false,
-"name": &"forged_envelopes",
-"speed": 12.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_79")
 }, {
 "duration": 1.0,
@@ -988,7 +934,6 @@ metadata/hit_frame = {
 "final_house_closed": 2,
 "final_mutiny": 2,
 "final_slaughterhouse_shut": 2,
-"forged_envelopes": 2,
 "heavy_sand": 2,
 "rusted_gears": 2,
 "short_fuse": 2,

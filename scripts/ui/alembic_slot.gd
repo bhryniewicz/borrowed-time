@@ -1,8 +1,9 @@
-# AlembicSlot – jedna komora w ladzie ekranu Alembiku: we wnęce stoi mały alembik (pixel art ×4, tokeny; autor
+# AlembicSlot – jedna komora w ladzie ekranu Alembiku: we wnęce stoi mały alembik (pixel art ×2, tokeny; autor
 # 22.12.2026 – zamiast klatki z płomieniem). Położenie z assets/sprites/v3/alembic_room/alembic-room.json. Bez
 # przycisków – klika się samą komorę. Stany (wpis `run.alembic.chambers[]` znormalizowany przez AlembicTabScreen):
-#  - `locked`  – zgaszona kolba za łańcuchem i kłódką, nad nią plakietka ceny w Duszach (tylko następna do kupienia);
-#                klik otwiera, a gdy nie można – kłódka trzyma (powód w dymku),
+#  - `locked`  – sama zaciemniona wnęka z kłódką (`level_glyph_locked`, jak na zablokowanym druku poziomu), nad nią
+#                plakietka ceny w Duszach (tylko następna do kupienia); klik otwiera, a gdy nie można – kłódka trzyma
+#                (powód w dymku),
 #  - `empty`   – ciemna kolba bez płynu; po wskazaniu napis PUSTA,
 #  - `brewing` – poziom płynu w kolbie = postęp, bąbelki, słaba poświata; po wskazaniu nad komorą `m:ss`,
 #  - `ready`   – pełna, jaskrawa, poświata pulsuje (PULSE_S); wskazana świeci mocniej, klik odbiera.
@@ -12,14 +13,13 @@ extends Control
 
 signal pressed(idx: int)
 
-const FRAME := Vector2(48, 46)  # klatka `alembic_still`
-const PX := 4.0
+const FRAME := Vector2(96, 92)  # klatka `alembic_still`
+const PX := 2.0
 const FRAMES := 4  # kolumny: klatki bąbelków
-const LEVELS := 20  # wiersze 1…LEVELS = poziom płynu; 0 – pusta
+const LEVELS := 36  # wiersze 1…LEVELS = poziom płynu; 0 – pusta
 const ROW_READY := LEVELS + 1
-const ROW_LOCKED := LEVELS + 2
 const FOOT_GAP := 9.0
-const BULB := Vector2(19, 27)  # środek bańki (px klatki) – stąd świeci
+const BULB := Vector2(37, 54)  # środek bańki (px klatki) – stąd świeci
 const FX_FPS := 6.0
 const BURST_S := 0.6
 const PULSE_S := 1.6
@@ -31,17 +31,19 @@ const GLOW_HOVER := 1.0
 const HOVER_ZOOM := 1.3
 const HOVER_K := 9.0  # szybkość narastania poświaty po wskazaniu
 const CAPTION_Y := 760.0  # napis po wskazaniu, na nadprożu (px pola)
-const LOCK := 84.0
-const LOCK_Y := 74.0
-const CHAIN_Y := 52.0
+const LOCK := 126.0
+const LOCK_Y := 60.0
+const SHADE_A := 0.62  # zaciemnienie zamkniętej wnęki
+const SHADE_PAD := Vector4(14, 8, 14, 10)  # otwór wnęki w polu komory: lewo, góra, prawo, dół
+const SHADE_STEP := 9.0  # schodki łuku wnęki
 
 var idx := 0
 var center := false
 var chamber: Dictionary = {}
 var lock: TextureRect
-var chains: Array[TextureRect] = []
 var _work: TextureRect
 var _still: Control
+var _shade: Control
 var _glow: Control
 var _price: Control
 var _caption: Label
@@ -78,15 +80,8 @@ func setup(index: int, geo: Dictionary) -> void:
 	_glow.material = m
 	_glow.draw.connect(func() -> void:
 		_glow.draw_texture_rect(UiAssets.texture(&"alembic_still_glow"), Rect2(Vector2.ZERO, _glow.size), false))
-	var chain := UiAssets.texture(&"alembic_still_chain")
-	var cs := Vector2(chain.get_size()) * PX
-	for side in 2:
-		var c := LevelPaper.art(chain, Rect2(Vector2(0.0 if side == 0 else size.x - cs.x, CHAIN_Y), cs))
-		c.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		c.flip_h = side == 1
-		c.pivot_offset = Vector2(0.0 if side == 0 else cs.x, 10.0)
-		add_child(c)
-		chains.append(c)
+	_shade = _layer("Shade", size, CanvasItem.TEXTURE_FILTER_NEAREST)
+	_shade.draw.connect(_draw_shade)
 	lock = LevelPaper.art(LevelPaper.scaled(&"level_glyph_locked", Vector2i(LOCK, LOCK)),
 		Rect2(roundf((size.x - LOCK) * 0.5), LOCK_Y, LOCK, LOCK))
 	lock.name = "Lock"
@@ -131,8 +126,10 @@ func sync(ch: Dictionary, act: Dictionary, price: Dictionary) -> void:
 	_flare = 0.0
 	var shut := _state() == "locked"
 	lock.visible = shut
-	for c in chains:
-		c.visible = shut
+	_still.visible = not shut
+	_still.modulate.a = 1.0
+	_shade.visible = shut
+	_shade.modulate.a = 1.0
 	tooltip_text = "%s · %s\n%s" % [tr("UI_ALEMBIC_TAB_CHAMBER_FMT").format({"n": AlembicTabScreen.ROMAN[idx % 3]}),
 		tr("UI_ALEMBIC_TAB_STATE_LOCKED"), str(act["tip"])] if shut else ""
 	_can = bool(act["on"])
@@ -182,17 +179,23 @@ func _set_price(p: Dictionary) -> void:
 	_price = box
 
 
-## Plakietka, kłódka i łańcuch oddane animacji odblokowania; kolba zostaje, już otwarta.
+## Plakietka i kłódka oddane animacji odblokowania; wnęka jeszcze ciemna.
 func take_price() -> Control:
 	var p := _price
 	_price = null
 	_freed = true
 	lock.visible = false
-	for c in chains:
-		c.visible = false
+	_caption.visible = false
 	tooltip_text = ""
-	_still.queue_redraw()
 	return p
+
+
+## Odsłonięcie po otwarciu: 0 – ciemna wnęka, 1 – jasna, z pustym alembikiem (AlembicUnlock).
+func show_still(k: float) -> void:
+	_shade.modulate.a = 1.0 - k
+	_still.visible = k > 0.0
+	_still.modulate.a = k
+	_still.queue_redraw()
 
 
 ## Zielony żar po otwarciu komory (0…1) – steruje AlembicUnlock.
@@ -268,11 +271,19 @@ func _row() -> int:
 			return clampi(1 + int(float(chamber.get("progress", 0.0)) * float(LEVELS)), 1, LEVELS)
 		"ready":
 			return ROW_READY
-		"locked":
-			return 0 if _freed else ROW_LOCKED
 	return 0
 
 
 func _draw_still() -> void:
 	_still.draw_texture_rect_region(UiAssets.texture(&"alembic_still"), Rect2(Vector2.ZERO, FRAME * PX),
 		Rect2(FRAME * Vector2(posmod(_step + idx, FRAMES), _row()), FRAME))
+
+
+## Cień w otworze wnęki – kształt schodkowego łuku z malowanego tła.
+func _draw_shade() -> void:
+	var r := Rect2(SHADE_PAD.x, SHADE_PAD.y, size.x - SHADE_PAD.x - SHADE_PAD.z, size.y - SHADE_PAD.y - SHADE_PAD.w)
+	var col := Color(Pal.VOID_DEEP, SHADE_A)
+	for i in 3:
+		var inset := SHADE_STEP * float(3 - i)
+		_shade.draw_rect(Rect2(r.position + Vector2(inset, SHADE_STEP * i), Vector2(r.size.x - inset * 2.0, SHADE_STEP)), col)
+	_shade.draw_rect(Rect2(r.position + Vector2(0, SHADE_STEP * 3.0), r.size - Vector2(0, SHADE_STEP * 3.0)), col)

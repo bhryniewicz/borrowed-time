@@ -283,7 +283,7 @@ func test_start_below_threshold_starts_alarm() -> void:
 func test_snapshot_fields() -> void:
 	Hourglass.push_pause(&"debug")
 	var r: Dictionary = GameAPI.snapshot()["run"]
-	for k in ["sand_s", "rate", "alarm", "paused", "pause_reasons", "stopped_s", "life_time_s", "blood", "speech"]:
+	for k in ["sand_s", "rate", "alarm", "paused", "pause_reasons", "stopped_s", "life_time_s", "blood"]:
 		assert_true(r.has(k), "snapshot.run.%s" % k)
 	assert_true(r["paused"])
 	assert_eq(r["pause_reasons"], ["debug"])

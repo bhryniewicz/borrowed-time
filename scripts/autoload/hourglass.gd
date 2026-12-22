@@ -1,15 +1,15 @@
 # Klepsydra (M1): piasek w tickach, stos pauz, mnozniki tempa, Zatrzymana Klepsydra, +1 s za zabojstwo z limitem,
 # alarm z histereza, sand_out przy 0. Bez Timer/delta/Time – tylko Run.tick() i GameAPI (wym. 1, 2).
 # Stan piasku zyje w Run.sand_ticks (dziennik JSONL czyta go w kazdej linii); zmiany tylko metodami tego pliku.
-# Pauza != zatrzymanie: pauza (push_pause) stoi wszystko poza Demon/Tutorial; stop_for_ticks stoi tylko piasek
+# Pauza != zatrzymanie: pauza (push_pause) stoi wszystko; stop_for_ticks stoi tylko piasek
 # – Maszyny, fale i efekty na czas plyna. Specyfikacja: docs/mechaniki/01_klepsydra_i_czas.md, API.md.
 extends Node
 
 ## Powody pauzy (mechaniki/01 §2.2 + debug). Nieznany powod = ostrzezenie, ale pauza dziala.
-## D237 (14.11.2026): czas leci zawsze – ekrany decyzji (build, counter, offer, envelope)
-## nie pauzuja; zostaja nakladka Kajdan, menu, modal samouczka i debug.
+## D237 (14.11.2026): czas leci zawsze – ekrany decyzji (build, counter)
+## nie pauzuja; zostaja nakladka Kajdan, menu, automat, pozyczka i debug.
 const PAUSE_REASONS: Array[StringName] = [
-	&"shackles", &"menu", &"tutorial_modal", &"debug", &"reels_bonus",
+	&"shackles", &"menu", &"debug", &"reels_bonus",
 	&"reels_survivor", &"reels_bonus_anim", &"reels_survivor_anim", &"credit",
 ]
 ## Ekran Godziny na kredyt (CreditSystem, 22.12.2026).

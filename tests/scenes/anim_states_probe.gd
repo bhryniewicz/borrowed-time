@@ -51,7 +51,6 @@ func _ready() -> void:
 		Settings.content_warning_seen = true
 		Settings.intro_seen = true
 		Save.enabled = false
-		Meta.tutorial_flags = {}
 		add_child(MAIN.instantiate())
 		_start_life.call_deferred()
 		return

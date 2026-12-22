@@ -1,6 +1,7 @@
 # Ustawienia gracza -> user://settings.cfg (osobno od zapisu gry). Zmiana: set_value(key, v) -> stosuje od razu,
 # zapisuje plik od razu (persist) i emituje settings_changed {key, value}. Systemy nie czytaja
-# reduce_motion, screen_shake (to sprawa komponentow UI, D51); logika czyta tylko tutorial_skip (TutorialSystem).
+# reduce_motion, screen_shake (to sprawa komponentow UI, D51); klucze spoza KEYS w starym pliku (np. tutorial_skip)
+# sa ignorowane.
 # Wczytuje boot.gd, nie _ready (testy i symulacja nie dotykaja
 # pliku gracza). Ustawienia nie sa decyzja gry: UI wola set_value bezposrednio (wyjatek od GameAPI.decide, M12 §2).
 # Specyfikacja: docs/mechaniki/ustawienia_i_zapis.md §2, API.md §1.
@@ -25,7 +26,7 @@ const VOLUME_BUSES := {
 const KEYS: Array[StringName] = [
 	&"reduce_motion", &"screen_shake", &"volume_master", &"volume_music", &"volume_sfx",
 	&"volume_voice", &"volume_clock", &"locale", &"fullscreen", &"scale_mode", &"window_size", &"vsync", &"debug_log",
-	&"tutorial_skip", &"content_warning_seen", &"intro_seen",
+	&"content_warning_seen", &"intro_seen",
 ]
 
 var path: String = PATH
@@ -53,8 +54,6 @@ var window_size: String = DEFAULT_WINDOW_SIZE
 var vsync: bool = true
 ## Dziennik zdarzen do user://logs/<seed>.jsonl w grze z ekranem (M0 §7.7).
 var debug_log: bool = false
-## M12: TUTORIAL OFF – kwestie samouczka nie padaja i flagi sie nie zapisuja (14 §10.2).
-var tutorial_skip: bool = false
 ## M12: ostrzezenie o tresciach (raz na instalacje) i intro (raz) – przeplyw startu w scripts/main/main.gd.
 var content_warning_seen: bool = false
 var intro_seen: bool = false
@@ -122,7 +121,6 @@ func reset() -> void:
 	window_size = DEFAULT_WINDOW_SIZE
 	vsync = true
 	debug_log = false
-	tutorial_skip = false
 	content_warning_seen = false
 	intro_seen = false
 

@@ -8,8 +8,6 @@
 #   film (wszystkie): godot --path . res://tests/scenes/fiends_ingame_probe.tscn --write-movie X.avi --fixed-fps 60
 #   druga paczka (20.12, demony v2 – Paleta 1, `fiend2_*` z art/v3/cut_fiends_v2_proba.py --install): dodaj `--pack=v2`
 #   (7 zestawów: 3 demony + ofiara medium/Kapłan; szerokie – Bestia 1, Upadły, Lucyfer – MIĘDZY sąsiadami).
-# Powitalny dymek demona sonda zamyka akcją `dismiss_speech` (jak klik gracza), a ramkę podpowiedzi samouczka
-# (`TutorialHint`) ukrywa przezroczystością – żeby nie zasłaniały postaci.
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -55,9 +53,7 @@ func _ready() -> void:
 		elif a.begins_with("--shot="):
 			_shot = a.get_slice("=", 1)
 	Save.enabled = false
-	Meta.tutorial_flags = {}
 	Settings.persist = false
-	(load("res://scripts/systems/tutorial_system.gd") as GDScript).set(&"modal_enabled", false)
 	_build_sets()
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
@@ -114,16 +110,12 @@ func _next() -> void:
 	for w: StringName in sets[_set]:
 		Run.chute.summon(w, 1.0, &"probe")
 	Run.chute.shuffle_rings(&"probe")
-	Meta.tutorial_flags = {}
 
 
 func _process(delta: float) -> void:
 	if _set < 0:
 		return
 	_t += delta
-	if Run.demon != null and not Run.demon.current.is_empty():
-		GameAPI.decide({"id": &"dismiss_speech", "params": {}})
-	_hide_hints(self)
 	if _only >= 0:
 		if _shot != "" and not _shot_done and _t >= SHOT_AFTER_S:
 			_shot_done = true
@@ -134,11 +126,3 @@ func _process(delta: float) -> void:
 	if _t >= SET_S:
 		_t -= SET_S
 		_next()
-
-
-func _hide_hints(n: Node) -> void:
-	for c: Node in n.get_children():
-		if c is TutorialHint:
-			(c as Control).modulate = Color(1, 1, 1, 0)
-		else:
-			_hide_hints(c)

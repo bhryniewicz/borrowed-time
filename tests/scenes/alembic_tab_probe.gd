@@ -4,7 +4,8 @@
 # `--still=start|mixed` – stały stan do zrzutu: start (jedna komora warzy, boczne zamknięte, nie stać na nic) albo
 # mixed (gotowa / warzy się / pusta); `--do=hover|click` – dodatkowo ruch na komorze `--at=<nr>` (domyślnie 0).
 # `--still=one` – gotowa / warzy się / zamknięta z ceną, na którą stać. `--still=brew` – film: jedna komora warzy
-# w przyspieszeniu do gotowej, najechanie, odbiór. Użycie: godot --path . res://tests/scenes/alembic_tab_probe.tscn \
+# w przyspieszeniu do gotowej, najechanie, odbiór, otwarcie komory.
+# Użycie: godot --path . res://tests/scenes/alembic_tab_probe.tscn \
 #   --write-movie <out>.avi --fixed-fps 30 [-- --motion=reduced] [--locale=pl] [--still=mixed]
 extends Node
 
@@ -20,7 +21,6 @@ var _rush := false  # przyspieszone warzenie (film)
 
 
 func _ready() -> void:
-	(load("res://scripts/systems/tutorial_system.gd") as GDScript).set(&"modal_enabled", false)
 	for a in OS.get_cmdline_user_args():
 		if a == "--motion=reduced":
 			Settings.reduce_motion = true
@@ -34,7 +34,6 @@ func _ready() -> void:
 			_at = int(a.get_slice("=", 1))
 	Save.enabled = false
 	Settings.persist = false
-	Meta.tutorial_flags = {}
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 	_steps = [
@@ -46,7 +45,8 @@ func _ready() -> void:
 		var target := "Chamber_%d" % _at
 		if _still == "brew":
 			_steps = [[0.2, "still"], [0.5, "click_tab"], [1.4, "hover", target], [2.6, "away"], [2.8, "rush"],
-				[9.0, "hover", target], [10.6, "click", target], [13.4, "quit"]]
+				[9.0, "hover", target], [10.6, "click", target],
+				[13.2, "hover", "Chamber_1"], [14.0, "click", "Chamber_1"], [17.0, "quit"]]
 		elif _do != "":
 			_steps.append([2.2, "hover", target])
 			if _do == "click":

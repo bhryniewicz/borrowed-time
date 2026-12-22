@@ -38,9 +38,8 @@ func _ready() -> void:
 		elif a.begins_with("--plan="):
 			for x in a.get_slice("=", 1).split(",", false):
 				_plan.append(int(x))
-	(load("res://scripts/systems/tutorial_system.gd") as GDScript).set(&"modal_enabled", false)
 	Save.enabled = false
-	Settings.persist = false  # skip_tutorial nie zapisuje ustawień gracza
+	Settings.persist = false
 	add_child(MAIN.instantiate())
 	EventBus.reels_spun.connect(func(p: Dictionary) -> void:
 		if not Settings.reduce_motion:  # pokazane pociągnięcia (przewijane – bez wpisu)
@@ -59,18 +58,11 @@ func _ready() -> void:
 
 func _setup() -> void:
 	GameAPI.start_life({"seed": _seed})
-	for a in GameAPI.available_actions():  # bez ramek podpowiedzi samouczka na filmiku
-		if a["id"] == &"skip_tutorial" and bool(a.get("enabled", false)):
-			GameAPI.decide({"id": "skip_tutorial", "params": a.get("params", {})})
 
 
 func _process(delta: float) -> void:
-	if Engine.get_process_frames() % 10 == 0:  # ramki podpowiedzi samouczka zasłaniają bębny
-		for n in find_children("*", "Control", true, false):
-			if n is TutorialHint:
-				(n as CanvasItem).visible = false
 	if _lever == null:
-		for n in get_tree().get_nodes_in_group(&"hint_lever"):
+		for n in get_tree().root.find_children("*", "ReelLever", true, false):
 			_lever = n as ReelLever
 		if _lever != null:
 			_reels = _lever.get_parent().find_child("Reels", false, false) as ReelGrid

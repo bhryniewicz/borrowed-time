@@ -10,15 +10,12 @@ const STEP_S := 1.0
 const EXIT_OK := 0
 const EXIT_BAD_ARGS := 2
 const EXIT_FILE := 3
-## D250 (--tutorial): skip (domyslnie – wszystkie flagi ustawione, samouczek nie pada), modal (okna samouczka; bot
-## klika tutorial_next – BotBase.tutorial_step), legacy (kwestie jak przed D250 – dymki demona bez okna).
-const TUTORIAL_MODES: Array[String] = ["skip", "modal", "legacy"]
 
 var _opts: Dictionary = {
 	"sim": false, "seed": 1, "lives": 1, "bot": "random", "bot_seed": null, "log_events": "",
 	"overrides": [], "overrides_file": "", "meta": "", "character": "condemned", "circle": 0, "level": 0,
 	"max_ticks": DEFAULT_MAX_TICKS, "verbose": false, "allow_debug": false, "override_defs": [],
-	"allow_locked": false, "tutorial": "skip",
+	"allow_locked": false,
 }
 
 
@@ -71,14 +68,6 @@ func run(args: PackedStringArray) -> int:
 		if not EventBus.enable_log(_abs_path(_opts["log_events"])):
 			return EXIT_FILE
 		EventBus.verbose = bool(_opts["verbose"])
-	var modal_was := TutorialSystem.modal_enabled
-	match String(_opts["tutorial"]):
-		"skip":
-			TutorialSystem.mark_all_seen()
-		"modal":
-			TutorialSystem.modal_enabled = true
-		"legacy":
-			TutorialSystem.modal_enabled = false
 	var base_seed := int(_opts["seed"])
 	var bot_seed := int(_opts["bot_seed"]) if _opts["bot_seed"] != null else base_seed
 	var bot := _make_bot(String(_opts["bot"]), bot_seed)
@@ -86,10 +75,8 @@ func run(args: PackedStringArray) -> int:
 		printerr("headless_runner: nieznany bot '%s'" % _opts["bot"])
 	var played := _play_lives(bot, base_seed) if bot != null else {"ok": false}
 	if not bool(played["ok"]):
-		TutorialSystem.modal_enabled = modal_was
 		EventBus.disable_log()
 		return EXIT_BAD_ARGS
-	TutorialSystem.modal_enabled = modal_was
 	var lives: Array = played["lives"]
 	var ticks_total: int = played["ticks_total"]
 	EventBus.disable_log()
@@ -104,7 +91,6 @@ func run(args: PackedStringArray) -> int:
 		"def_overrides": DB.def_overrides(),
 		"allow_debug": bool(_opts["allow_debug"]),
 		"allow_locked": bool(_opts["allow_locked"]),
-		"tutorial": String(_opts["tutorial"]),
 		"character": String(_opts["character"]),
 		"max_ticks": int(_opts["max_ticks"]),
 		"ticks_total": ticks_total,
@@ -116,13 +102,8 @@ func run(args: PackedStringArray) -> int:
 
 
 ## Petla zyc: begin_life (stan between_lives; seed zycia = seed + numer w sesji) → advance 1 s + bot.years_step()
-## (M9: nakladka Kajdan) + bot.step()
-## + bot.envelope_step() (M8: stol Koperty, Drobny Druk, Reka, zakup)
-## + bot.economy_step() (M4: Sklep wg polityki bota) + bot.schematic_step() (M5: Stol, oferta, tier II/III)
-## + bot.helper_step() (M6: Ocaleni, Alembik, pomocnicy) + bot.trophy_step() (M7: Tlum)
-## + bot.trough_step() (P-100 A: Koryto – trough_pick / trough_deepen; przy wylaczonym Korycie nic) →
-## life_settled → bot.on_life_settled (zakupy na Drzewie Blizn, M3 – takze po ostatnim zyciu).
-## {ok, lives: [summary + perks_bought, scars_left], ticks_total}.
+## (M9: nakladka Kajdan) + bot.step() → life_settled → bot.on_life_settled (zakupy na Drzewie Blizn, M3 – takze po
+## ostatnim zyciu). {ok, lives: [summary + perks_bought, scars_left], ticks_total}.
 func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
 	bot.allow_debug = bool(_opts["allow_debug"])
 	var lives: Array = []
@@ -131,37 +112,19 @@ func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
 		# Bez --circle / --level: najwyzszy otwarty poziom (LevelSystem; po wygranej – nastepny).
 		var params := {"seed": base_seed + i, "character": _opts["character"]}
 		params.merge(_level_params())
-		# M11: wybor Paktu na Kregu V+ (pact_choose wg polityki bota) przed begin_life.
 		bot.between_step()
 		var started := GameAPI.decide({"id": "begin_life", "params": params})
-		if bool(started.get("ok", false)) and not Run.is_alive:
-			bot.between_step()  # ekran pact_choice po begin_life – wybor rusza zycie
-			started["ok"] = Run.is_alive
 		if not bool(started.get("ok", false)):
 			printerr("headless_runner: begin_life odrzucone: %s" % started)
 			return {"ok": false}
 		var step := DB.balance.s_to_ticks(STEP_S)
 		while Run.is_alive:
 			GameAPI.advance(maxi(1, step))
-			# D250: okno samouczka (--tutorial=modal) – bot je zamyka przed innymi krokami.
-			bot.tutorial_step()
 			# M9: nakladka Kajdan pauzuje gre – bot domyka ja przed innymi krokami.
 			if Run.is_alive:
 				bot.years_step()
 			if Run.is_alive:
 				bot.step()
-			if Run.is_alive:
-				bot.envelope_step()
-			if Run.is_alive:
-				bot.economy_step()
-			if Run.is_alive:
-				bot.schematic_step()
-			if Run.is_alive:
-				bot.helper_step()
-			if Run.is_alive:
-				bot.trophy_step()
-			if Run.is_alive:
-				bot.trough_step()
 		var summary := GameAPI.last_summary.duplicate(true)
 		# M11: plansze odblokowania postaci (continue_unlock) przed zakupami na Drzewie Blizn.
 		bot.between_step()
@@ -200,10 +163,6 @@ func _parse_args(args: PackedStringArray) -> String:
 				if not value.is_valid_int():
 					return "%s wymaga liczby calkowitej (jest '%s')" % [key, value]
 				_opts[key.trim_prefix("--").replace("-", "_")] = value.to_int()
-			"--tutorial":
-				if not TUTORIAL_MODES.has(value):
-					return "--tutorial ma wartosc %s (jest '%s')" % [TUTORIAL_MODES, value]
-				_opts["tutorial"] = value
 			"--bot", "--character", "--meta", "--log-events":
 				if value == "":
 					return "%s wymaga wartosci" % key
@@ -268,11 +227,6 @@ func _make_bot(bot_name: String, bot_seed: int) -> BotBase:
 			return BotRandom.new(bot_seed)
 		"idle", "none":
 			return BotBase.new(bot_seed)
-	for candidate in ["res://scripts/sim/bots/bot_%s.gd" % bot_name, "res://scripts/sim/bot_%s.gd" % bot_name]:
-		if ResourceLoader.exists(candidate):
-			var script := load(candidate) as GDScript
-			if script != null:
-				return script.new(bot_seed) as BotBase
 	return null
 
 

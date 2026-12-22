@@ -20,7 +20,6 @@ func _ready() -> void:
 		if a.begins_with("--state="):
 			_state = a.get_slice("=", 1)
 	Save.enabled = false
-	Meta.tutorial_flags = {"FIRST_SCAR_TREE": true, "FIRST_PERK": true}
 	Meta.scars = 34
 	Meta.lives_played = 11
 	Meta.perks_owned.clear()

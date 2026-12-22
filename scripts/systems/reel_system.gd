@@ -7,7 +7,7 @@
 # Wyplaty: Krew/Dusze przez Run.earn (currency_changed), piasek przez Hourglass.add_sand (sand_added) – zrodlo "reels".
 # Moc klasy (czaszka; ReelClassPower w polu class_power, akcja reels_class_power): uzbrojone efekty rozlicza
 # spin_normal (_armed_effect), Cofnij beben – _respin. Opis regul: scripts/systems/reel_class_power.gd.
-# Logika natychmiastowa (animacja, blokada wajchy i dzwieki – UI). Nie tickuje (poza Run.systems, jak HandSystem).
+# Logika natychmiastowa (animacja, blokada wajchy i dzwieki – UI). Nie tickuje (poza Run.systems).
 # Wszystkie liczby: DB.balance reels.* (ROBOCZE). Zdarzenie reels_spun.
 # Maszyna bonusowa (reels.bonus, zyczenie autora 16.12.2026): zwykly spin z trafiona linia 3×
 # reels.bonus.triggers.sym_line (czaszka; decyzja autora 22.12.2026, wild jej nie zastepuje; "" = wylaczone)

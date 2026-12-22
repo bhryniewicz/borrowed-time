@@ -9,9 +9,7 @@ const MAIN := preload("res://scenes/main/main.tscn")
 
 func _ready() -> void:
 	Save.enabled = false
-	Meta.tutorial_flags = {}
 	Settings.persist = false
-	(load("res://scripts/systems/tutorial_system.gd") as GDScript).set(&"modal_enabled", false)  # bez okna samouczka
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 
@@ -21,4 +19,3 @@ func _setup() -> void:
 	for w: StringName in [&"special_heretic", &"special_priest", &"special_peddler", &"medium"]:
 		Run.chute.summon(w, 1.0, &"probe")
 	Run.chute.shuffle_rings(&"probe")
-	Meta.tutorial_flags = {}

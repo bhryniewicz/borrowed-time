@@ -157,7 +157,7 @@ func _can_buy(id: String) -> bool:
 	return bool((_buys.get(id, {}) as Dictionary).get("enabled", false))
 
 
-## Pierwszy wpis, który można kupić (samouczek go wskazuje) – ekran otwiera się tak, żeby był widoczny.
+## Pierwszy wpis, który można kupić – ekran otwiera się tak, żeby był widoczny.
 func _first_open() -> String:
 	for k in tab_keys():
 		for id in ids_of(k):
@@ -200,11 +200,9 @@ func _build_file() -> void:
 			r.hovered.connect(_on_row_hover.bind(id))
 			r.picked.connect(press)
 			r.stamped.connect(_shake)
-			TutorialHint.tag(r, "perk_%s" % id)
 			list.append(r)
 			_rows[id] = r
 		_page.add_page(StaffFilePage.new(keys[i], i + 1, list))
-	TutorialHint.tag(_page, "perk_root")  # samouczek FIRST_SCAR_TREE: krok „od czego zacząć” = cała kartka
 	_photo = UiAssets.boxed(&"staff_file_photo", PHOTO)
 	_photo.name = "Photo"
 	_photo.position = Vector2(MARGIN, PAPER.position.y)
@@ -231,7 +229,6 @@ func open_tab(key: String, smooth := true) -> void:
 	if smooth:
 		AudioHub.play("card_flip")
 	_page.show_page(key, smooth)
-	_mark_view()
 
 
 ## Kartka leży na wierzchu: odsłania wpisy odblokowane, gdy nie było jej widać.
@@ -284,15 +281,6 @@ func _hide_tip() -> void:
 		_tip = null
 
 
-## Cel samouczka `scar_perk_open` = tylko dostępne wiersze otwartej kartki.
-func _mark_view() -> void:
-	for id: String in _rows:
-		var r: StaffFileRow = _rows[id]
-		r.remove_from_group(&"hint_scar_perk_open")
-		if r.state == &"open" and _tab_of(_nodes[id]) == tab:
-			TutorialHint.tag(r, "scar_perk_open")
-
-
 func _sync(animate: bool) -> void:
 	_account.show_value(int(_tree.get("scars", 0)), animate)
 	_account.reset.disabled = not _can_buy("__reset")
@@ -307,7 +295,6 @@ func _sync(animate: bool) -> void:
 		for id in (_page.pages[k] as StaffFilePage).arrange(shown):
 			if animate and k == tab and not Settings.reduce_motion:
 				(_rows[id] as StaffFileRow).fade_in()
-	_mark_view()
 
 
 # --- wejście na ekran ---
@@ -466,9 +453,6 @@ func _build_hud() -> void:
 	_account.reset.mouse_entered.connect(_on_reset_point.bind(true))
 	_account.reset.mouse_exited.connect(_on_reset_point.bind(false))
 	_stage.add_child(_account)
-	TutorialHint.tag(_account, "scar_tree_scars")
-	TutorialHint.tag(_account, "scars")
-	TutorialHint.tag(_account.reset, "scar_tree_reset")
 	var back := ArrowButton.back()
 	back.focus_mode = Control.FOCUS_NONE
 	back.pressed.connect(_close)

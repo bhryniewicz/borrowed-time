@@ -20,7 +20,6 @@ var _title: Label
 var _body: Label
 var _eye: TextureRect
 var _cursor := -1  # druk wskazany klawiaturą / padem
-var _hint: Control  # obszar druków dla podpowiedzi samouczka
 
 
 ## Kontrakt ekranów Piwnicy – ten bierze wszystko ze snapshotu.
@@ -36,11 +35,6 @@ func _ready() -> void:
 	position = Vector2.ZERO
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_build_head()
-	_hint = Control.new()
-	_hint.name = "HintArea"
-	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_hint)
-	TutorialHint.tag(_hint, "shackle_cards")  # samouczek modalny (D250)
 	EventBus.shackle_offer.connect(func(_p: Dictionary) -> void: _open())
 	_open()
 
@@ -214,5 +208,3 @@ func _animate() -> void:
 	var at := Vector2(roundf(f.position.x + (f.size.x - w) * 0.5), _forms[0].position.y)
 	_box.scale = Vector2.ONE * k
 	_box.position = Vector2(roundf(f.get_center().x * (1.0 - k)), roundf(at.y * (1.0 - k)))
-	_hint.position = _box.position + at * k
-	_hint.size = Vector2(w, _forms[0].size.y) * k

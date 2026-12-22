@@ -36,7 +36,7 @@ func after_each() -> void:
 
 
 func test_keys_complete() -> void:
-	for k: String in ["tutorial_skip", "content_warning_seen", "intro_seen", "window_size", "vsync", "volume_voice",
+	for k: String in ["content_warning_seen", "intro_seen", "window_size", "vsync", "volume_voice",
 			"screen_shake", "reduce_motion", "locale", "scale_mode", "fullscreen"]:
 		assert_has(Settings.KEYS, StringName(k), k)
 	assert_eq(Settings.to_dict().size(), Settings.KEYS.size())
@@ -126,12 +126,10 @@ func test_volumes_clamped_and_on_bus() -> void:
 
 func test_persist_immediately() -> void:
 	Settings.persist = true
-	Settings.set_value(&"tutorial_skip", true)
 	Settings.set_value(&"intro_seen", true)
 	assert_true(FileAccess.file_exists(test_cfg), "zapis od razu")
 	Settings.reset()
 	assert_true(Settings.load_settings())
-	assert_true(Settings.tutorial_skip)
 	assert_true(Settings.intro_seen)
 	assert_false(Settings.content_warning_seen)
 

@@ -3,7 +3,7 @@
 # zostaja (kontrakt UI).
 # ChuteSystem po kazdej fali wola on_wave(): osiagniety prog LevelSystem.shackle_waves(Krag, poziom) = etap Niepokoju
 # (raz na zycie) -> stage_counts[etap] wyborow Kajdan (data/circles.json). Oferta 1 z shackle_choices w pauzie shackles;
-# GameAPI.available_actions = tylko pick_shackle. Nie otwiera sie w trakcie stolu Koperty (EnvelopeSystem.busy).
+# GameAPI.available_actions = tylko pick_shackle.
 # Tagi oferty: balance.json → years.style_* / general_tags. Kajdany z Godziny na kredyt: wear_random().
 class_name YearsSystem
 extends RefCounted
@@ -43,7 +43,7 @@ func _init() -> void:
 		stages_done.append(false)
 
 
-## Tickuje takze w pauzie – otwiera zalegla oferte (np. po stole Koperty).
+## Tickuje takze w pauzie – otwiera zalegla oferte.
 func runs_in_pause() -> bool:
 	return true
 
@@ -113,9 +113,9 @@ func overlay() -> StringName:
 	return OVERLAY_PICK if not offer.is_empty() else &""
 
 
-## Otwiera oferte Kajdan z kolejki, gdy zadna nie trwa i nie ma stolu Koperty.
+## Otwiera oferte Kajdan z kolejki, gdy zadna nie trwa.
 func _maybe_open() -> void:
-	if Run.is_alive and offer.is_empty() and (Run.envelopes == null or not Run.envelopes.busy()):
+	if Run.is_alive and offer.is_empty():
 		while not pending.is_empty():
 			if _open_offer():
 				break

@@ -5,7 +5,7 @@
 #  - hit_stop(s): zamraza wezly z grupy "hit_stop" (AnimatedSprite2D, GPUParticles2D, AnimationPlayer – speed_scale
 #    0) na ui.hit_stop_s czasu rzeczywistego. **Engine.time_scale nigdy** – logika (GameLoop, Run.tick) idzie dalej.
 # Wylaczone: Settings.screen_shake == false albo Settings.reduce_motion (wstrzas i hit-stop). Wyzwalacze:
-# balance.json → ui.fx_triggers (zdarzenie EventBus → {shake_px, hit_stop, min_rarity?}). Wlasny RNG kierunku
+# balance.json → ui.fx_triggers (zdarzenie EventBus → {shake_px, hit_stop}). Wlasny RNG kierunku
 # (kosmetyka, poza strumieniami gry). Spec: docs/mechaniki/ustawienia_i_zapis.md §6.
 class_name ScreenFX
 extends Node
@@ -70,16 +70,12 @@ static func hit_stop_now() -> void:
 		instance.hit_stop()
 
 
-## Efekt dla zdarzenia (czysta funkcja – testy): {shake_px, hit_stop} albo {} (brak wyzwalacza / za niska rzadkosc).
-static func fx_for(event: StringName, payload: Dictionary) -> Dictionary:
+## Efekt dla zdarzenia (czysta funkcja – testy): {shake_px, hit_stop} albo {} (brak wyzwalacza).
+static func fx_for(event: StringName, _payload: Dictionary) -> Dictionary:
 	var triggers: Variant = DB.balance.get_value("ui.fx_triggers", {})
 	if not triggers is Dictionary or not (triggers as Dictionary).has(String(event)):
 		return {}
 	var t: Dictionary = (triggers as Dictionary)[String(event)]
-	if t.has("min_rarity") and int(payload.get("rarity", 0)) < int(t["min_rarity"]):
-		return {}
-	if bool(payload.get("is_bad", false)) and t.has("min_rarity"):
-		return {}
 	return {"shake_px": int(t.get("shake_px", 0)), "hit_stop": bool(t.get("hit_stop", false))}
 
 

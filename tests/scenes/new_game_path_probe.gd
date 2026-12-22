@@ -1,5 +1,5 @@
 # Sonda nagrania ścieżki „New Game” na czystym zapisie: startuje prawdziwy boot.tscn i klika myszą po kolei
-# (ostrzeżenie → intro → menu → NEW LIFE → postać → teczki → druk → pieczątka → Piwnica → okna samouczka → pierwsza
+# (ostrzeżenie → intro → menu → NEW LIFE → postać → teczki → druk → pieczątka → Piwnica → pierwsza
 # ofiara na Maszynę). Niczego nie ustawia
 # w Settings/Meta – czysty stan daje osobny katalog użytkownika (XDG_DATA_HOME). Log kroków: linie `NGP t=…`.
 # Użycie: XDG_DATA_HOME=<pusty> xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
@@ -76,7 +76,7 @@ func _move() -> void:
 	_cursor.add_child(edge)
 	_cursor.position = Vector2(1500, 900)
 	layer.add_child(_cursor)
-	for sig: StringName in [&"screen_changed", &"tutorial_step", &"tutorial_closed", &"life_started", &"victim_arrived",
+	for sig: StringName in [&"screen_changed", &"life_started", &"victim_arrived",
 			&"machine_cycle_started", &"menu_opened", &"screen_opened", &"screen_closed"]:
 		EventBus.connect(sig, _on_event.bind(sig))
 	_log("start boot")
@@ -134,7 +134,6 @@ func _run() -> void:
 	var nl := menu._buttons.get_node_or_null("NewLife") as Control
 	await _press(nl)
 	if _done:
-		Settings.tutorial_skip = true  # samouczek ma już za sobą
 		Meta.levels_closed = ["1:1"] as Array[String]
 		Meta.level_times = {"1:1": 872.0}
 		Meta.circles_seen = [1] as Array[int]
@@ -150,39 +149,25 @@ func _run() -> void:
 		await _wait(2.5 if _film else 1.0)
 		get_tree().quit()
 		return
-	# 5. Piwnica + samouczek + pierwsze decyzje
+	# 5. Piwnica + pierwsze decyzje
 	var placed := 0
 	var play_t := 0.0
 	var first_free_t := -1.0
 	while play_t < _play_s:
-		var modal := _find(TutorialModal) as TutorialModal
-		if modal != null and modal.visible and not modal.step.is_empty():
-			await _wait(1.7)
-			if is_instance_valid(modal._next) and not modal.step.is_empty():
-				if modal._line.visible_characters >= 0:
-					await _press(modal._next)  # dopisuje tekst
-					await _wait(1.4)
-				else:
-					await _wait(0.6)
-				await _press(modal._next)
-				await _wait(0.25)
-			continue
 		if first_free_t < 0.0 and Run.is_alive:
 			first_free_t = (Engine.get_process_frames() - _f0) / FPS
-			_log("FIRST FREE CONTROL (no modal) sand=%s" % [GameAPI.snapshot().get("sand", "?")])
+			_log("FIRST FREE CONTROL sand=%s" % [GameAPI.snapshot().get("sand", "?")])
 		# pierwsza decyzja: Maszyna → ofiara
 		if placed < 2 and _has_place():
-			var m := _first_in_group(&"hint_machine")
-			var v := _first_in_group(&"hint_victim")
+			var m := _first_visible("MachineView")
+			var v := _first_visible("Damned")
 			if m != null and v != null:
 				await _wait(0.8)
-				await _click_at(TutorialModal.target_rect(m).get_center())
+				await _click_at(m.get_global_rect().get_center())
 				await _wait(0.9)
-				if _find_modal_open():
-					continue
-				v = _first_in_group(&"hint_victim")
+				v = _first_visible("Damned")
 				if v != null:
-					await _click_at(TutorialModal.target_rect(v).get_center())
+					await _click_at((v as Damned)._sprite.get_global_rect().get_center())
 					placed += 1
 					_log("DECISION place attempt %d" % placed)
 				await _wait(0.5)
@@ -278,11 +263,6 @@ func _shot(shot_name: String) -> void:
 	get_viewport().get_texture().get_image().save_png("%s/%s_%s.png" % [_shots, shot_name, Settings.locale])
 
 
-func _find_modal_open() -> bool:
-	var modal := _find(TutorialModal) as TutorialModal
-	return modal != null and modal.visible and not modal.step.is_empty()
-
-
 func _has_place() -> bool:
 	for a in GameAPI.available_actions():
 		if a["id"] == &"place_victim" and bool(a.get("enabled", false)):
@@ -290,9 +270,9 @@ func _has_place() -> bool:
 	return false
 
 
-func _first_in_group(g: StringName) -> Control:
-	for n: Node in get_tree().get_nodes_in_group(g):
-		if n is Control and (n as Control).is_visible_in_tree() and TutorialModal.target_rect(n as Control).has_area():
+func _first_visible(type_name: String) -> Control:
+	for n: Node in get_tree().root.find_children("*", type_name, true, false):
+		if n is Control and (n as Control).is_visible_in_tree() and (n as Control).get_global_rect().has_area():
 			return n as Control
 	return null
 

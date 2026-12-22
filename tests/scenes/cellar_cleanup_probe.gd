@@ -11,7 +11,6 @@ var _lang := "pl"
 
 
 func _ready() -> void:
-	(load("res://scripts/systems/tutorial_system.gd") as GDScript).set(&"modal_enabled", false)
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="):
 			_shots = a.get_slice("=", 1)
@@ -19,16 +18,9 @@ func _ready() -> void:
 			_lang = a.get_slice("=", 1)
 	Save.enabled = false
 	Settings.persist = false
-	Meta.tutorial_flags = {}
 	TranslationServer.set_locale(_lang)
 	add_child(MAIN.instantiate())
 	_run.call_deferred()
-
-
-func _process(_d: float) -> void:
-	for n in find_children("*", "Control", true, false):
-		if n is TutorialHint:
-			(n as CanvasItem).visible = false
 
 
 func _wait(s: float) -> void:
@@ -46,7 +38,6 @@ func _act(id: StringName) -> bool:
 func _run() -> void:
 	await _wait(0.3)
 	GameAPI.start_life({"seed": 14, "character": "clockmaker"})
-	_act(&"skip_tutorial")
 	await _wait(1.5)
 	_shot("1_pusta")
 	for i in 4:

@@ -11,7 +11,6 @@ func before_each() -> void:
 	Flow.reset_between()
 	Settings.set_value(&"reduce_motion", true)
 	GameAPI.start_life({"seed": 5})
-	Run.tutorial.skip_all()
 	Run.credit._offer()
 
 

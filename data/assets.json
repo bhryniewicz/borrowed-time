@@ -329,7 +329,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_resource_icons_v3.py --install A (22.12.2026, dokładność ikon perków)",
+      "source": "art/v3/gen_symbols_pixel.py --licznik (22.12.2026, ten sam rysunek co symbol automatu)",
       "display_scale": 0.375,
       "filter": "linear",
       "_old_size": [
@@ -349,7 +349,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_resource_icons_v3.py --install A (22.12.2026, dokładność ikon perków)",
+      "source": "art/v3/gen_symbols_pixel.py --licznik (22.12.2026, ten sam rysunek co symbol automatu)",
       "display_scale": 0.375,
       "filter": "linear",
       "_old_size": [
@@ -379,26 +379,6 @@
       "_old_scale": 2
     },
     {
-      "id": "icon_slot",
-      "file": "assets/sprites/v3/cellar/icon_slot.png",
-      "size": [
-        112,
-        88
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zasoby",
-      "status": "ok",
-      "source": "v3: replace/B.SPRITES.slot.svg.png",
-      "display_scale": 0.25,
-      "filter": "linear",
-      "_old_size": [
-        14,
-        11
-      ],
-      "_old_scale": 2
-    },
-    {
       "id": "icon_scrap",
       "file": "assets/sprites/v3/cellar/icon_scrap.png",
       "size": [
@@ -409,7 +389,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_resource_icons_v3.py --install A (22.12.2026, dokładność ikon perków)",
+      "source": "art/v3/gen_symbols_pixel.py --licznik (22.12.2026, ten sam rysunek co symbol automatu)",
       "display_scale": 0.25,
       "filter": "linear",
       "_old_size": [
@@ -454,26 +434,6 @@
       "filter": "linear",
       "_old_scale": 2,
       "note": "v5: ikona 96×96 → 32 px na ekranie (⅓, filtr liniowy – brak pliku 32 px; listy ×1 = 16 px, ramki boxed 24–88 px)"
-    },
-    {
-      "id": "demon_portrait",
-      "file": "assets/sprites/v3/cellar/demon_portrait.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
-      "display_scale": 0.375,
-      "filter": "linear",
-      "_old_size": [
-        20,
-        20
-      ],
-      "_old_scale": 3
     },
     {
       "id": "theme_9p_avatar",
@@ -922,14 +882,14 @@
       "id": "reel_sym_blood",
       "file": "assets/ui/reels/sym_blood.png",
       "size": [
-        80,
-        80
+        84,
+        84
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "display_scale": 1,
       "filter": "linear",
       "accent": "blood",
@@ -946,7 +906,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "display_scale": 1,
       "filter": "linear",
       "accent": "grace",
@@ -963,7 +923,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "display_scale": 1,
       "filter": "linear",
       "accent": "bone",
@@ -980,7 +940,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "display_scale": 1,
       "filter": "linear",
       "accent": "ash-light",
@@ -990,14 +950,14 @@
       "id": "reel_sym_crown",
       "file": "assets/ui/reels/sym_crown.png",
       "size": [
-        72,
-        72
+        84,
+        84
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "display_scale": 1,
       "filter": "linear",
       "accent": "alarm",
@@ -1014,7 +974,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "display_scale": 1,
       "filter": "linear",
       "accent": "flesh",
@@ -1031,7 +991,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "display_scale": 1,
       "filter": "linear",
       "accent": "scab",
@@ -1041,14 +1001,14 @@
       "id": "reel_sym_survivor",
       "file": "assets/ui/reels/sym_survivor.png",
       "size": [
-        98,
-        98
+        84,
+        84
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "display_scale": 1,
       "filter": "linear",
       "accent": "grace",
@@ -1810,15 +1770,15 @@
       "id": "side_cur_v6_blood",
       "file": "assets/ui/side_panel/v6/cur/cur-blood.png",
       "size": [
-        44,
-        48
+        66,
+        60
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "ok",
-      "source": "art/v3/gen_resource_icons_v3.py --install A (22.12.2026, dokładność ikon perków)",
-      "note": "ikona waluty Krew w ramce zasobów prawego panelu v6 (ResourceRowJ4); pixel art 21 tokenów, alfa 0/255, 44×48 komórek, 1:1 na ekranie",
+      "source": "art/v3/gen_symbols_pixel.py --licznik (22.12.2026, ten sam rysunek co symbol automatu)",
+      "note": "ikona waluty Krew w ramce zasobów prawego panelu v6 (ResourceRowJ4); pixel art 21 tokenów, alfa 0/255, 22×20 komórek po 3 px, 1:1 jak symbole bębna",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -1826,15 +1786,15 @@
       "id": "side_cur_v6_soul",
       "file": "assets/ui/side_panel/v6/cur/cur-soul.png",
       "size": [
-        44,
-        48
+        66,
+        60
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "ok",
-      "source": "art/v3/gen_resource_icons_v3.py --install A (22.12.2026, dokładność ikon perków)",
-      "note": "ikona waluty Dusze w ramce zasobów prawego panelu v6 (ResourceRowJ4); zielona (grace-dark/grace – Dusze = łaska), pixel art 21 tokenów, alfa 0/255, 44×48 komórek, 1:1 na ekranie",
+      "source": "art/v3/gen_symbols_pixel.py --licznik (22.12.2026, ten sam rysunek co symbol automatu)",
+      "note": "ikona waluty Dusze w ramce zasobów prawego panelu v6 (ResourceRowJ4); zielona (grace-dark/grace – Dusze = łaska), pixel art 21 tokenów, alfa 0/255, 22×20 komórek po 3 px, 1:1 jak symbole bębna",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -1842,15 +1802,15 @@
       "id": "side_cur_v6_slots",
       "file": "assets/ui/side_panel/v6/cur/cur-slots.png",
       "size": [
-        44,
-        48
+        66,
+        60
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "ok",
-      "source": "art/v3/gen_resource_icons_v3.py --install A (22.12.2026, dokładność ikon perków)",
-      "note": "trzecia ikona w ramce zasobów prawego panelu v6 (ResourceRowJ4): kowadło z młotem = Złom (autor 22.12.2026: nie zębatka); pixel art 21 tokenów, alfa 0/255, 44×48 komórek, 1:1 na ekranie",
+      "source": "art/v3/gen_symbols_pixel.py --licznik (22.12.2026, ten sam rysunek co symbol automatu)",
+      "note": "trzecia ikona w ramce zasobów prawego panelu v6 (ResourceRowJ4): kowadło z młotem = Złom (autor 22.12.2026: nie zębatka); pixel art 21 tokenów, alfa 0/255, 22×20 komórek po 3 px, 1:1 jak symbole bębna",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -2207,7 +2167,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_resource_icons_v3.py --install A (22.12.2026, dokładność ikon perków)",
+      "source": "art/v3/gen_symbols_pixel.py --licznik (22.12.2026, ten sam rysunek co symbol automatu)",
       "display_scale": 0.375,
       "filter": "linear",
       "_old_size": [
@@ -2267,7 +2227,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_resource_icons_v3.py --install A (22.12.2026, dokładność ikon perków)",
+      "source": "art/v3/gen_symbols_pixel.py --licznik (22.12.2026, ten sam rysunek co symbol automatu)",
       "display_scale": 0.375,
       "filter": "linear",
       "_old_size": [
@@ -5200,48 +5160,6 @@
         13
       ],
       "_old_scale": 5
-    },
-    {
-      "id": "demon_counter_centre",
-      "file": "assets/sprites/v3/workshop/counter/demon-p1-bust-c.png",
-      "size": [
-        888,
-        960
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-counter-centre.png",
-      "note": "demon za Ladą, popiersie fazy 1 (400×432 na Ladzie – D186)",
-      "display_scale": 0.45,
-      "filter": "linear",
-      "_old_size": [
-        74,
-        80
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "bg_counter",
-      "file": "assets/sprites/v3/workshop/counter/bg-counter.png",
-      "size": [
-        1416,
-        960
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: replace/A.ScreenAlembic.bg.counter.png",
-      "note": "tło 472×320 ×3 = 1416×960 w polu gry",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        472,
-        320
-      ],
-      "_old_scale": 3
     },
     {
       "id": "icon_chip_frenzy",
@@ -9807,1598 +9725,6 @@
       "_old_scale": 3
     },
     {
-      "id": "card_art_a_few_grains",
-      "file": "assets/sprites/v3/cards/art/a_few_grains.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.a_few_grains.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_handful_of_sand",
-      "file": "assets/sprites/v3/cards/art/handful_of_sand.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.handful_of_sand.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_borrowed_hour",
-      "file": "assets/sprites/v3/cards/art/borrowed_hour.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.borrowed_hour.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_stilled_glass",
-      "file": "assets/sprites/v3/cards/art/stilled_glass.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.stilled_glass.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_scrap",
-      "file": "assets/sprites/v3/cards/art/scrap.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.scrap.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_scrap_heap",
-      "file": "assets/sprites/v3/cards/art/scrap_heap.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.scrap_heap.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_mechanism",
-      "file": "assets/sprites/v3/cards/art/mechanism.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.mechanism.art.png",
-      "note": "stary motyw (Mechanizm – D14): DO NARYSOWANIA",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_tinkers_crate",
-      "file": "assets/sprites/v3/cards/art/tinkers_crate.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.tinkers_crate.art.png",
-      "note": "stary motyw (Mechanizm – D14): DO NARYSOWANIA",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_quartz",
-      "file": "assets/sprites/v3/cards/art/quartz.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.quartz.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_garnet",
-      "file": "assets/sprites/v3/cards/art/garnet.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.garnet.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_onyx",
-      "file": "assets/sprites/v3/cards/art/onyx.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.onyx.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_opal",
-      "file": "assets/sprites/v3/cards/art/opal.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.opal.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_blood_rush",
-      "file": "assets/sprites/v3/cards/art/blood_rush.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.blood_rush.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_tithe",
-      "file": "assets/sprites/v3/cards/art/tithe.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.tithe.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_oiled_gears",
-      "file": "assets/sprites/v3/cards/art/oiled_gears.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.oiled_gears.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_full_hands",
-      "file": "assets/sprites/v3/cards/art/full_hands.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.full_hands.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_stroke_of_luck",
-      "file": "assets/sprites/v3/cards/art/stroke_of_luck.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.stroke_of_luck.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_butchers_hook",
-      "file": "assets/sprites/v3/cards/art/butchers_hook.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.butchers_hook.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_whetstone",
-      "file": "assets/sprites/v3/cards/art/whetstone.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.whetstone.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_hot_streak",
-      "file": "assets/sprites/v3/cards/art/hot_streak.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.hot_streak.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_quiet_sand",
-      "file": "assets/sprites/v3/cards/art/quiet_sand.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.quiet_sand.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_candour",
-      "file": "assets/sprites/v3/cards/art/candour.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.candour.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_warm_cell",
-      "file": "assets/sprites/v3/cards/art/warm_cell.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.warm_cell.art.png",
-      "note": "stary motyw (Cela → Chór): DO NARYSOWANIA",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_mercy_of_trials",
-      "file": "assets/sprites/v3/cards/art/mercy_of_trials.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.mercy_of_trials.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_mourning_veil",
-      "file": "assets/sprites/v3/cards/art/mourning_veil.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.mourning_veil.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_atonement",
-      "file": "assets/sprites/v3/cards/art/atonement.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.atonement.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_shuffle_the_line",
-      "file": "assets/sprites/v3/cards/art/shuffle_the_line.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.shuffle_the_line.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_call_the_wicked",
-      "file": "assets/sprites/v3/cards/art/call_the_wicked.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.call_the_wicked.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_call_the_innocent",
-      "file": "assets/sprites/v3/cards/art/call_the_innocent.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.call_the_innocent.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_two_faced_coin",
-      "file": "assets/sprites/v3/cards/art/two_faced_coin.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.two_faced_coin.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_last_trial",
-      "file": "assets/sprites/v3/cards/art/last_trial.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.last_trial.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_blood_bond",
-      "file": "assets/sprites/v3/cards/art/blood_bond.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.blood_bond.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_demons_loan",
-      "file": "assets/sprites/v3/cards/art/demons_loan.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.demons_loan.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "icon_card_long_night",
-      "file": "assets/sprites/v3/cards/art/demons_loan.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "placeholder",
-      "source": "v3: replace/B.FATE_CARDS.demons_loan.art.png",
-      "note": "D256 T6 Długa Noc (karta pact Czerwonej Koperty) – placeholder ilustracją Pożyczki Demona 216×144; DO NARYSOWANIA: noc / klepsydra pod księżycem, dług Daniny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "alias_of": "card_art_demons_loan"
-    },
-    {
-      "id": "card_art_the_key",
-      "file": "assets/sprites/v3/cards/art/the_key.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.the_key.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_year_reclaimed",
-      "file": "assets/sprites/v3/cards/art/year_reclaimed.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.year_reclaimed.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_decade_returned",
-      "file": "assets/sprites/v3/cards/art/decade_returned.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.decade_returned.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_loose_sand",
-      "file": "assets/sprites/v3/cards/art/loose_sand.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.loose_sand.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_jammed",
-      "file": "assets/sprites/v3/cards/art/jammed.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.jammed.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_usury",
-      "file": "assets/sprites/v3/cards/art/usury.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.usury.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_haste",
-      "file": "assets/sprites/v3/cards/art/haste.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.haste.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_hardened_hearts",
-      "file": "assets/sprites/v3/cards/art/hardened_hearts.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.hardened_hearts.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_snuffed_candle",
-      "file": "assets/sprites/v3/cards/art/snuffed_candle.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.snuffed_candle.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_clotting",
-      "file": "assets/sprites/v3/cards/art/clotting.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.clotting.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_brittle_crystal",
-      "file": "assets/sprites/v3/cards/art/brittle_crystal.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.brittle_crystal.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_demons_hunger",
-      "file": "assets/sprites/v3/cards/art/demons_hunger.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.demons_hunger.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_lost_year",
-      "file": "assets/sprites/v3/cards/art/lost_year.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.lost_year.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_torn_down",
-      "file": "assets/sprites/v3/cards/art/torn_down.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.torn_down.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_demon_remembers",
-      "file": "assets/sprites/v3/cards/art/demon_remembers.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.demon_remembers.art.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_frame_r1",
-      "file": "assets/sprites/v3/cards/frames/card_frame_r1.png",
-      "size": [
-        240,
-        344
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/hd/cards_frames.png [0,0,240,344]",
-      "note": "ramka/rewers 120×172 ×2 = 240×344 (okno ilustracji przezroczyste: 6,18 108×72)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        120,
-        172
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_frame_r2",
-      "file": "assets/sprites/v3/cards/frames/card_frame_r2.png",
-      "size": [
-        240,
-        344
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/hd/cards_frames.png [244,0,240,344]",
-      "note": "ramka/rewers 120×172 ×2 = 240×344 (okno ilustracji przezroczyste: 6,18 108×72)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        120,
-        172
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_frame_r3",
-      "file": "assets/sprites/v3/cards/frames/card_frame_r3.png",
-      "size": [
-        240,
-        344
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/hd/cards_frames.png [488,0,240,344]",
-      "note": "ramka/rewers 120×172 ×2 = 240×344 (okno ilustracji przezroczyste: 6,18 108×72)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        120,
-        172
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_frame_r4",
-      "file": "assets/sprites/v3/cards/frames/card_frame_r4.png",
-      "size": [
-        240,
-        344
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/hd/cards_frames.png [732,0,240,344]",
-      "note": "ramka/rewers 120×172 ×2 = 240×344 (okno ilustracji przezroczyste: 6,18 108×72)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        120,
-        172
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_frame_r5",
-      "file": "assets/sprites/v3/cards/frames/card_frame_r5.png",
-      "size": [
-        240,
-        344
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/hd/cards_frames.png [976,0,240,344]",
-      "note": "ramka/rewers 120×172 ×2 = 240×344 (okno ilustracji przezroczyste: 6,18 108×72)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        120,
-        172
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_frame_r6",
-      "file": "assets/sprites/v3/cards/frames/card_frame_r6.png",
-      "size": [
-        240,
-        344
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/hd/cards_frames.png [1220,0,240,344]",
-      "note": "ramka/rewers 120×172 ×2 = 240×344 (okno ilustracji przezroczyste: 6,18 108×72)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        120,
-        172
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_frame_r7",
-      "file": "assets/sprites/v3/cards/frames/card_frame_r7.png",
-      "size": [
-        240,
-        344
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/hd/cards_frames.png [1464,0,240,344]",
-      "note": "ramka/rewers 120×172 ×2 = 240×344 (okno ilustracji przezroczyste: 6,18 108×72)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        120,
-        172
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_frame_bad_r1",
-      "file": "assets/sprites/v3/cards/frames/card_frame_bad_r1.png",
-      "size": [
-        240,
-        344
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/hd/cards_frames.png [1708,0,240,344]",
-      "note": "ramka/rewers 120×172 ×2 = 240×344 (okno ilustracji przezroczyste: 6,18 108×72)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        120,
-        172
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_frame_bad_r2",
-      "file": "assets/sprites/v3/cards/frames/card_frame_bad_r2.png",
-      "size": [
-        240,
-        344
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/hd/cards_frames.png [1952,0,240,344]",
-      "note": "ramka/rewers 120×172 ×2 = 240×344 (okno ilustracji przezroczyste: 6,18 108×72)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        120,
-        172
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_frame_bad_r3",
-      "file": "assets/sprites/v3/cards/frames/card_frame_bad_r3.png",
-      "size": [
-        240,
-        344
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/hd/cards_frames.png [0,348,240,344]",
-      "note": "ramka/rewers 120×172 ×2 = 240×344 (okno ilustracji przezroczyste: 6,18 108×72)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        120,
-        172
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_frame_bad_r4",
-      "file": "assets/sprites/v3/cards/frames/card_frame_bad_r4.png",
-      "size": [
-        240,
-        344
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/hd/cards_frames.png [244,348,240,344]",
-      "note": "ramka/rewers 120×172 ×2 = 240×344 (okno ilustracji przezroczyste: 6,18 108×72)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        120,
-        172
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_frame_bad_r5",
-      "file": "assets/sprites/v3/cards/frames/card_frame_bad_r5.png",
-      "size": [
-        240,
-        344
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/hd/cards_frames.png [488,348,240,344]",
-      "note": "ramka/rewers 120×172 ×2 = 240×344 (okno ilustracji przezroczyste: 6,18 108×72)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        120,
-        172
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_frame_bad_r6",
-      "file": "assets/sprites/v3/cards/frames/card_frame_bad_r6.png",
-      "size": [
-        240,
-        344
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/hd/cards_frames.png [732,348,240,344]",
-      "note": "ramka/rewers 120×172 ×2 = 240×344 (okno ilustracji przezroczyste: 6,18 108×72)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        120,
-        172
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_back",
-      "file": "assets/sprites/v3/cards/frames/card_back.png",
-      "size": [
-        240,
-        344
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/hd/cards_frames.png [976,348,240,344]",
-      "note": "ramka/rewers 120×172 ×2 = 240×344 (okno ilustracji przezroczyste: 6,18 108×72)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        120,
-        172
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_back_seal1",
-      "file": "assets/sprites/v3/cards/frames/card_back_seal1.png",
-      "size": [
-        240,
-        344
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/hd/cards_frames.png [1220,348,240,344]",
-      "note": "ramka/rewers 120×172 ×2 = 240×344 (okno ilustracji przezroczyste: 6,18 108×72)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        120,
-        172
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_back_seal2",
-      "file": "assets/sprites/v3/cards/frames/card_back_seal2.png",
-      "size": [
-        240,
-        344
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/hd/cards_frames.png [1464,348,240,344]",
-      "note": "ramka/rewers 120×172 ×2 = 240×344 (okno ilustracji przezroczyste: 6,18 108×72)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        120,
-        172
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_back_seal3",
-      "file": "assets/sprites/v3/cards/frames/card_back_seal3.png",
-      "size": [
-        240,
-        344
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/hd/cards_frames.png [1708,348,240,344]",
-      "note": "ramka/rewers 120×172 ×2 = 240×344 (okno ilustracji przezroczyste: 6,18 108×72)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        120,
-        172
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "env_grey",
-      "file": "assets/sprites/v3/cards/envelopes/env_grey.png",
-      "size": [
-        132,
-        92
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/CardArt/envelopes-fx/env-grey-lg.png",
-      "note": "Koperta na stole 66×46 ×3 = 198×138 (zamknięta; rozerwanie – taśma Animatora)",
-      "filter": "linear",
-      "display_scale": 1.5,
-      "_old_size": [
-        66,
-        46
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "env_red",
-      "file": "assets/sprites/v3/cards/envelopes/env_red.png",
-      "size": [
-        132,
-        92
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/CardArt/envelopes-fx/env-red-lg.png",
-      "note": "Koperta na stole 66×46 ×3 = 198×138 (zamknięta; rozerwanie – taśma Animatora)",
-      "filter": "linear",
-      "display_scale": 1.5,
-      "_old_size": [
-        66,
-        46
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "env_ash",
-      "file": "assets/sprites/v3/cards/envelopes/env_ash.png",
-      "size": [
-        132,
-        92
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/CardArt/envelopes-fx/env-ash-lg.png",
-      "note": "Koperta na stole 66×46 ×3 = 198×138 (zamknięta; rozerwanie – taśma Animatora)",
-      "filter": "linear",
-      "display_scale": 1.5,
-      "_old_size": [
-        66,
-        46
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "env_black",
-      "file": "assets/sprites/v3/cards/envelopes/env_black.png",
-      "size": [
-        132,
-        92
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/CardArt/envelopes-fx/env-black-lg.png",
-      "note": "Koperta na stole 66×46 ×3 = 198×138 (zamknięta; rozerwanie – taśma Animatora)",
-      "filter": "linear",
-      "display_scale": 1.5,
-      "_old_size": [
-        66,
-        46
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "env_fine_print",
-      "file": "assets/sprites/v3/cards/envelopes/env_fine_print.png",
-      "size": [
-        132,
-        92
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/CardArt/envelopes-fx/env-fine_print-lg.png",
-      "note": "Koperta na stole 66×46 ×3 = 198×138 (zamknięta; rozerwanie – taśma Animatora)",
-      "filter": "linear",
-      "display_scale": 1.5,
-      "_old_size": [
-        66,
-        46
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "env_grey_small",
-      "file": "assets/sprites/v3/cards/envelopes/env_grey_small.png",
-      "size": [
-        68,
-        48
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/CardArt/envelopes-fx/env-grey-sm.png",
-      "note": "ikona Koperty 34×24 ×2 (EnvelopeRow, FINE PRINT)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        34,
-        24
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "env_red_small",
-      "file": "assets/sprites/v3/cards/envelopes/env_red_small.png",
-      "size": [
-        68,
-        48
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/CardArt/envelopes-fx/env-red-sm.png",
-      "note": "ikona Koperty 34×24 ×2 (EnvelopeRow, FINE PRINT)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        34,
-        24
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "env_ash_small",
-      "file": "assets/sprites/v3/cards/envelopes/env_ash_small.png",
-      "size": [
-        68,
-        48
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/CardArt/envelopes-fx/env-ash-sm.png",
-      "note": "ikona Koperty 34×24 ×2 (EnvelopeRow, FINE PRINT)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        34,
-        24
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "env_black_small",
-      "file": "assets/sprites/v3/cards/envelopes/env_black_small.png",
-      "size": [
-        68,
-        48
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/CardArt/envelopes-fx/env-black-sm.png",
-      "note": "ikona Koperty 34×24 ×2 (EnvelopeRow, FINE PRINT)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        34,
-        24
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "env_fine_print_small",
-      "file": "assets/sprites/v3/cards/envelopes/env_fine_print_small.png",
-      "size": [
-        68,
-        48
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/CardArt/envelopes-fx/env-fine_print-sm.png",
-      "note": "ikona Koperty 34×24 ×2 (EnvelopeRow, FINE PRINT)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        34,
-        24
-      ],
-      "_old_scale": 2
-    },
-    {
       "id": "icon_effect_key",
       "file": "assets/sprites/v3/cards/icons/icon_effect_key.png",
       "size": [
@@ -11437,2274 +9763,6 @@
       "_old_size": [
         16,
         16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_loan",
-      "file": "assets/sprites/v3/cards/icons/icon_effect_debt.png",
-      "size": [
-        32,
-        32
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/hd/effect_icons.png [144,0,32,32]",
-      "alias_of": "icon_effect_debt",
-      "note": "DEMON'S LOAN – dług (= icon_effect_debt)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_oil",
-      "file": "assets/sprites/v3/cards/chips/chip_oil.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_oil.png (128->64 Lanczos)",
-      "note": "OILED GEARS – zębatka `panel`/`ash-light` + kropla oleju (drewno/lakier)",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_hands",
-      "file": "assets/sprites/v3/cards/chips/chip_hands.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_hands.png (128->64 Lanczos)",
-      "note": "FULL HANDS – otwarta dłoń `flesh` (łup ×1,25 na n Maszyn)",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_luck",
-      "file": "assets/sprites/v3/cards/chips/chip_luck.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_luck.png (128->64 Lanczos)",
-      "note": "STROKE OF LUCK – kość `bone` z oczkami `void-2` (+pkt Próby)",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_hook",
-      "file": "assets/sprites/v3/cards/chips/chip_hook.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_hook.png (128->64 Lanczos)",
-      "note": "BUTCHER'S HOOK – hak `ash-light` z kroplami `blood` (ładunki Wyroku); `_reduced` bez krwi",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_whetstone",
-      "file": "assets/sprites/v3/cards/chips/chip_whetstone.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_whetstone.png (128->64 Lanczos)",
-      "note": "WHETSTONE – ostrze `ash-light` na osełce (drewno)",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_streak",
-      "file": "assets/sprites/v3/cards/chips/chip_streak.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_streak.png (128->64 Lanczos)",
-      "note": "HOT STREAK – płomień `blood`/`flesh` (Passa)",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_quiet",
-      "file": "assets/sprites/v3/cards/chips/chip_quiet.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_quiet.png (128->64 Lanczos)",
-      "note": "QUIET SAND – klepsydra (Łaska: piasek wolniej)",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_candour",
-      "file": "assets/sprites/v3/cards/chips/chip_candour.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_candour.png (128->64 Lanczos)",
-      "note": "CANDOUR – kaptur Spowiednika z oczami `grace` (rekrutacja taniej)",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_cell",
-      "file": "assets/sprites/v3/cards/chips/chip_cell.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_cell.png (128->64 Lanczos)",
-      "note": "WARM CHOIR (warm_cell) – świeca `bone` (+1 miejsce w Chórze)",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_mercy",
-      "file": "assets/sprites/v3/cards/chips/chip_mercy.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_mercy.png (128->64 Lanczos)",
-      "note": "MERCY OF TRIALS – moneta Próby `flesh` z plusem `grace`",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_veil",
-      "file": "assets/sprites/v3/cards/chips/chip_veil.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_veil.png (128->64 Lanczos)",
-      "note": "MOURNING VEIL – welon `panel` nad duszą `bone`",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_atonement",
-      "file": "assets/sprites/v3/cards/chips/chip_atonement.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_atonement.png (128->64 Lanczos)",
-      "note": "ATONEMENT – dusza `bone` z iskrą `grace`",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_stilled",
-      "file": "assets/sprites/v3/cards/chips/chip_stilled.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_stilled.png (128->64 Lanczos)",
-      "note": "STILLED GLASS – klepsydra z kłódką (Zatrzymana Klepsydra)",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_wax",
-      "file": "assets/sprites/v3/cards/chips/chip_wax.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_wax.png (128->64 Lanczos)",
-      "note": "D109 LAK (`shield_bad_card`) – pieczęć lakowa `blood`/`scab` z tarczą; żeton `WAX 1×`",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "theme_9p_slot_dashed",
-      "file": "assets/theme/9p_slot_dashed.png",
-      "size": [
-        12,
-        12
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/src/theme_9p_slot_dashed.json",
-      "note": "9-patch 3/3/3/3, krawędzie Tile (kreska 3 / przerwa 3)"
-    },
-    {
-      "id": "card_art_missing",
-      "file": "",
-      "size": [
-        108,
-        72
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "missing",
-      "source": "",
-      "note": "ilustracja nowych kart D107 (ok. 22 warianty) – DO NARYSOWANIA; FateCard rysuje placeholder Pal"
-    },
-    {
-      "id": "card_art_atonement_loop",
-      "file": "assets/anim/card/card_art_atonement_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_atonement_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-atonement-strip.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_art_blood_bond_loop",
-      "file": "assets/anim/card/card_art_blood_bond_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_blood_bond_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-blood_bond-strip.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_art_borrowed_hour_loop",
-      "file": "assets/anim/card/card_art_borrowed_hour_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_borrowed_hour_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-borrowed_hour-strip.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_art_brittle_crystal_loop",
-      "file": "assets/anim/card/card_art_brittle_crystal_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_brittle_crystal_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-brittle_crystal-strip.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_art_decade_returned_loop",
-      "file": "assets/anim/card/card_art_decade_returned_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_decade_returned_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-decade_returned-strip.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_art_demon_remembers_loop",
-      "file": "assets/anim/card/card_art_demon_remembers_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_demon_remembers_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-demon_remembers-strip.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_art_demons_hunger_loop",
-      "file": "assets/anim/card/card_art_demons_hunger_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_demons_hunger_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-demons_hunger-strip.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_art_demons_loan_loop",
-      "file": "assets/anim/card/card_art_demons_loan_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_demons_loan_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-demons_loan-strip.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_art_last_trial_loop",
-      "file": "assets/anim/card/card_art_last_trial_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_last_trial_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-last_trial-strip.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_art_lost_year_loop",
-      "file": "assets/anim/card/card_art_lost_year_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_lost_year_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-lost_year-strip.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_art_onyx_loop",
-      "file": "assets/anim/card/card_art_onyx_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_onyx_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-onyx-strip.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_art_opal_loop",
-      "file": "assets/anim/card/card_art_opal_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_opal_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-opal-strip.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_art_stilled_glass_loop",
-      "file": "assets/anim/card/card_art_stilled_glass_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_stilled_glass_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-stilled_glass-strip.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_art_the_key_loop",
-      "file": "assets/anim/card/card_art_the_key_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_the_key_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-the_key-strip.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_art_torn_down_loop",
-      "file": "assets/anim/card/card_art_torn_down_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_torn_down_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-torn_down-strip.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_art_year_reclaimed_loop",
-      "file": "assets/anim/card/card_art_year_reclaimed_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_year_reclaimed_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-year_reclaimed-strip.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_burn",
-      "file": "assets/anim/card/card_burn.png",
-      "category": "Animacje",
-      "size": [
-        240,
-        344
-      ],
-      "frames": 10,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": 9,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "burn"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/envelopes-fx/fx-burn.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_flip",
-      "file": "assets/anim/card/card_flip.png",
-      "category": "Animacje",
-      "size": [
-        148,
-        213
-      ],
-      "frames": 6,
-      "fps": 25,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 3,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "flip"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/card/card_flip.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_hesitate_r7",
-      "file": "assets/anim/card/card_hesitate_r7.png",
-      "category": "Animacje",
-      "size": [
-        178,
-        243
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "hesitate_r7"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/card/card_hesitate_r7.png (margines 15/15 px = kadr efektu)",
-      "filter": "linear"
-    },
-    {
-      "id": "card_hesitate",
-      "file": "assets/anim/card/card_hesitate.png",
-      "category": "Animacje",
-      "size": [
-        178,
-        243
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "hesitate"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/card/card_hesitate.png (margines 15/15 px = kadr efektu)",
-      "filter": "linear"
-    },
-    {
-      "id": "card_reveal_bad",
-      "file": "assets/anim/card/card_reveal_bad.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        392
-      ],
-      "frames": 8,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        2
-      ],
-      "hit_frame": 1,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "reveal_bad"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/envelopes-fx/fx-reveal_bad.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_reveal_r1",
-      "file": "assets/anim/card/card_reveal_r1.png",
-      "category": "Animacje",
-      "size": [
-        188,
-        256
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 1,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "reveal_r1"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/card/card_reveal_r1.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_reveal_r2",
-      "file": "assets/anim/card/card_reveal_r2.png",
-      "category": "Animacje",
-      "size": [
-        188,
-        256
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 1,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "reveal_r2"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/card/card_reveal_r2.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_reveal_r3",
-      "file": "assets/anim/card/card_reveal_r3.png",
-      "category": "Animacje",
-      "size": [
-        188,
-        256
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 1,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "reveal_r3"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/card/card_reveal_r3.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_reveal_r4",
-      "file": "assets/anim/card/card_reveal_r4.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        392
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 1,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "reveal_r4"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/envelopes-fx/fx-reveal_r4.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_reveal_r5",
-      "file": "assets/anim/card/card_reveal_r5.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        392
-      ],
-      "frames": 8,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        2
-      ],
-      "hit_frame": 1,
-      "gore": "full",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "reveal_r5"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/envelopes-fx/fx-reveal_r5.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_reveal_r6",
-      "file": "assets/anim/card/card_reveal_r6.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        392
-      ],
-      "frames": 10,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        2
-      ],
-      "hit_frame": 1,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "reveal_r6"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/envelopes-fx/fx-reveal_r6.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_reveal_r7",
-      "file": "assets/anim/card/card_reveal_r7.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        392
-      ],
-      "frames": 12,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        2,
-        1,
-        1,
-        2,
-        1,
-        1,
-        2,
-        1,
-        1,
-        2,
-        2
-      ],
-      "hit_frame": 1,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "reveal_r7"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/envelopes-fx/fx-reveal_r7.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_seal_break_1",
-      "file": "assets/anim/card/card_seal_break_1.png",
-      "category": "Animacje",
-      "size": [
-        148,
-        213
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        2,
-        2,
-        2,
-        2,
-        2,
-        1
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "seal_break_1"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/card/card_seal_break_1.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_seal_break_2",
-      "file": "assets/anim/card/card_seal_break_2.png",
-      "category": "Animacje",
-      "size": [
-        148,
-        213
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        2,
-        2,
-        2,
-        2,
-        2,
-        1
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "seal_break_2"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/card/card_seal_break_2.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_seal_break_3",
-      "file": "assets/anim/card/card_seal_break_3.png",
-      "category": "Animacje",
-      "size": [
-        148,
-        213
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        2,
-        2,
-        2,
-        2,
-        2,
-        1
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "seal_break_3"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/card/card_seal_break_3.png",
-      "filter": "linear"
-    },
-    {
-      "id": "env_ash_open",
-      "file": "assets/anim/env/env_ash_open.png",
-      "category": "Animacje",
-      "size": [
-        132,
-        180
-      ],
-      "frames": 8,
-      "fps": 10,
-      "loop": false,
-      "durations": [
-        3,
-        2,
-        2,
-        1,
-        2,
-        1,
-        1,
-        5
-      ],
-      "hit_frame": 1,
-      "gore": "none",
-      "spriteframes": "assets/anim/env/env.tres",
-      "animations": [
-        "ash_open"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/envelopes-fx/env-ash-open.png",
-      "filter": "linear"
-    },
-    {
-      "id": "env_black_idle",
-      "file": "assets/anim/env/env_black_idle.png",
-      "category": "Animacje",
-      "size": [
-        132,
-        92
-      ],
-      "frames": 4,
-      "fps": 4,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/env/env.tres",
-      "animations": [
-        "black_idle"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/envelopes-fx/env-black-idle.png",
-      "filter": "linear"
-    },
-    {
-      "id": "env_black_open",
-      "file": "assets/anim/env/env_black_open.png",
-      "category": "Animacje",
-      "size": [
-        132,
-        180
-      ],
-      "frames": 8,
-      "fps": 10,
-      "loop": false,
-      "durations": [
-        3,
-        2,
-        2,
-        1,
-        2,
-        1,
-        1,
-        5
-      ],
-      "hit_frame": 1,
-      "gore": "none",
-      "spriteframes": "assets/anim/env/env.tres",
-      "animations": [
-        "black_open"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/envelopes-fx/env-black-open.png",
-      "filter": "linear"
-    },
-    {
-      "id": "env_fine_print_open",
-      "file": "assets/anim/env/env_fine_print_open.png",
-      "category": "Animacje",
-      "size": [
-        132,
-        180
-      ],
-      "frames": 8,
-      "fps": 10,
-      "loop": false,
-      "durations": [
-        3,
-        2,
-        2,
-        1,
-        2,
-        1,
-        1,
-        5
-      ],
-      "hit_frame": 1,
-      "gore": "none",
-      "spriteframes": "assets/anim/env/env.tres",
-      "animations": [
-        "fine_print_open"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/envelopes-fx/env-fine_print-open.png",
-      "filter": "linear"
-    },
-    {
-      "id": "env_grey_open",
-      "file": "assets/anim/env/env_grey_open.png",
-      "category": "Animacje",
-      "size": [
-        132,
-        180
-      ],
-      "frames": 8,
-      "fps": 10,
-      "loop": false,
-      "durations": [
-        3,
-        2,
-        2,
-        1,
-        2,
-        1,
-        1,
-        5
-      ],
-      "hit_frame": 1,
-      "gore": "none",
-      "spriteframes": "assets/anim/env/env.tres",
-      "animations": [
-        "grey_open"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/envelopes-fx/env-grey-open.png",
-      "filter": "linear"
-    },
-    {
-      "id": "env_red_open",
-      "file": "assets/anim/env/env_red_open.png",
-      "category": "Animacje",
-      "size": [
-        132,
-        180
-      ],
-      "frames": 8,
-      "fps": 10,
-      "loop": false,
-      "durations": [
-        3,
-        2,
-        2,
-        1,
-        2,
-        1,
-        1,
-        5
-      ],
-      "hit_frame": 1,
-      "gore": "none",
-      "spriteframes": "assets/anim/env/env.tres",
-      "animations": [
-        "red_open"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/envelopes-fx/env-red-open.png",
-      "filter": "linear"
-    },
-    {
-      "id": "chip_stall",
-      "file": "assets/sprites/v3/cards/chips/chip_stall.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_stall.png (128->64 Lanczos)",
-      "note": "STALL – zębatka z klinem (M8 faza B, Q-159)",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_slow_machines",
-      "file": "assets/sprites/v3/cards/chips/chip_slow_machines.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_slow_machines.png (128->64 Lanczos)",
-      "note": "SLOW MACHINES – zardzewiała zębatka (M8 faza B, Q-159)",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_slow_chute",
-      "file": "assets/sprites/v3/cards/chips/chip_slow_chute.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_slow_chute.png (128->64 Lanczos)",
-      "note": "SLOW CHUTE – lej z zatyczką (M8 faza B, Q-159)",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_thin_loot",
-      "file": "assets/sprites/v3/cards/chips/chip_thin_loot.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_thin_loot.png (128->64 Lanczos)",
-      "note": "THIN LOOT – pół kropli krwi (M8 faza B, Q-159)",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_haste",
-      "file": "assets/sprites/v3/cards/chips/chip_haste.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_haste.png (128->64 Lanczos)",
-      "note": "HASTE – klepsydra z liniami pędu (M8 faza B, Q-159)",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_hardened",
-      "file": "assets/sprites/v3/cards/chips/chip_hardened.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_hardened.png (128->64 Lanczos)",
-      "note": "HARDENED – kamienne serce (M8 faza B, Q-159)",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_usury",
-      "file": "assets/sprites/v3/cards/chips/chip_usury.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_usury.png (128->64 Lanczos)",
-      "note": "USURY – kropla krwi i strzałka w górę (M8 faza B, Q-159)",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_brittle",
-      "file": "assets/sprites/v3/cards/chips/chip_brittle.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_brittle.png (128->64 Lanczos)",
-      "note": "BRITTLE – pęknięty kryształ (M8 faza B, Q-159)",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_remembers",
-      "file": "assets/sprites/v3/cards/chips/chip_remembers.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_remembers.png (128->64 Lanczos)",
-      "note": "DEMON REMEMBERS – oko demona (M8 faza B, Q-159)",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_scrap_handful",
-      "file": "assets/sprites/v3/cards/art/mechanism.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.mechanism.art.png",
-      "note": "alias ilustracji atlasu `mechanism` (stary motyw – DO NARYSOWANIA, Q-159)",
-      "alias_of": "card_art_mechanism",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_scrap_crate",
-      "file": "assets/sprites/v3/cards/art/tinkers_crate.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.tinkers_crate.art.png",
-      "note": "alias ilustracji atlasu `tinkers_crate` (stary motyw – DO NARYSOWANIA, Q-159)",
-      "alias_of": "card_art_tinkers_crate",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_warm_choir",
-      "file": "assets/sprites/v3/cards/art/warm_cell.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: replace/B.FATE_CARDS.warm_cell.art.png",
-      "note": "alias ilustracji atlasu `warm_cell` (stary motyw – DO NARYSOWANIA, Q-159)",
-      "alias_of": "card_art_warm_cell",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_blood_drops",
-      "file": "assets/sprites/v3/cards/art/blood_drops.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-blood_drops.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_stray_soul",
-      "file": "assets/sprites/v3/cards/art/stray_soul.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-stray_soul.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_alms",
-      "file": "assets/sprites/v3/cards/art/alms.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-alms.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_steady_candles",
-      "file": "assets/sprites/v3/cards/art/steady_candles.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-steady_candles.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_censer_smoke",
-      "file": "assets/sprites/v3/cards/art/censer_smoke.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-censer_smoke.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_crimson_vow",
-      "file": "assets/sprites/v3/cards/art/crimson_vow.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-crimson_vow.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_gentle_hands",
-      "file": "assets/sprites/v3/cards/art/gentle_hands.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-gentle_hands.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_held_breath",
-      "file": "assets/sprites/v3/cards/art/held_breath.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-held_breath.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_blood_tide",
-      "file": "assets/sprites/v3/cards/art/blood_tide.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-blood_tide.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_soul_tide",
-      "file": "assets/sprites/v3/cards/art/soul_tide.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-soul_tide.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_stolen_evening",
-      "file": "assets/sprites/v3/cards/art/stolen_evening.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-stolen_evening.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_crystal_hoard",
-      "file": "assets/sprites/v3/cards/art/crystal_hoard.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-crystal_hoard.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_nicked_blade",
-      "file": "assets/sprites/v3/cards/art/nicked_blade.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-nicked_blade.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_damp_wicks",
-      "file": "assets/sprites/v3/cards/art/damp_wicks.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-damp_wicks.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_dry_chute",
-      "file": "assets/sprites/v3/cards/art/dry_chute.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-dry_chute.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_rust",
-      "file": "assets/sprites/v3/cards/art/rust.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-rust.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_shaking_hands",
-      "file": "assets/sprites/v3/cards/art/shaking_hands.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-shaking_hands.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_leaking_glass",
-      "file": "assets/sprites/v3/cards/art/leaking_glass.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-leaking_glass.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_clogged_chute",
-      "file": "assets/sprites/v3/cards/art/clogged_chute.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-clogged_chute.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_pale_sinners",
-      "file": "assets/sprites/v3/cards/art/pale_sinners.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-pale_sinners.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_locked_blades",
-      "file": "assets/sprites/v3/cards/art/locked_blades.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-locked_blades.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_choked_censers",
-      "file": "assets/sprites/v3/cards/art/choked_censers.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-choked_censers.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_cracked_glass",
-      "file": "assets/sprites/v3/cards/art/cracked_glass.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-cracked_glass.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_seized_gears",
-      "file": "assets/sprites/v3/cards/art/seized_gears.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-seized_gears.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_bled_dry",
-      "file": "assets/sprites/v3/cards/art/bled_dry.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-bled_dry.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "card_art_wax",
-      "file": "assets/sprites/v3/cards/art/wax.png",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3-cards: assets/CardArt/fate/fate-wax.png",
-      "note": "ilustracja karty 108×72 ×2 (okno ramki 216×144); v3 – dostarczona przez autora 09.11.2026",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
       ],
       "_old_scale": 2
     },
@@ -13788,28 +9846,6 @@
       "source": "v3: assets/Cards/game/chip_streak.png (128->64 Lanczos)",
       "note": "Szkarłatny Ślub – domyślny żeton `chip_<id karty>`; tymczasowo grafika `chip_streak` – DO NARYSOWANIA (Q-159 b)",
       "alias_of": "chip_streak",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_gentle_hands",
-      "file": "assets/sprites/v3/cards/chips/chip_hands.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_hands.png (128->64 Lanczos)",
-      "note": "Łagodne Ręce – domyślny żeton `chip_<id karty>`; tymczasowo grafika `chip_hands` – DO NARYSOWANIA (Q-159 b)",
-      "alias_of": "chip_hands",
       "filter": "linear",
       "display_scale": 0.5,
       "_old_size": [
@@ -13936,27 +9972,6 @@
       "status": "ok",
       "source": "v3: assets/Years/shackle-dull-blades.png",
       "note": "Kajdany dull_blades (tag kill) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)",
-      "display_scale": 0.1667,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "icon_shackle_forged_envelopes",
-      "file": "assets/sprites/v3/years/icon_shackle_forged_envelopes.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "ok",
-      "source": "v3: assets/Years/shackle-forged-envelopes.png",
-      "note": "Kajdany forged_envelopes (tag gamble) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)",
       "display_scale": 0.1667,
       "filter": "linear",
       "_old_size": [
@@ -14344,43 +10359,6 @@
       "_old_scale": 2
     },
     {
-      "id": "icon_circle",
-      "file": "assets/sprites/v3/years/icon_circle.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "ok",
-      "source": "v3: assets/Years/circle.png",
-      "note": "Krąg – lej schodkami 24×24 (×4 na ekranie NEW CIRCLE UNLOCKED); numer Kręgu pisze UI (M9)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        24
-      ],
-      "_old_scale": 4
-    },
-    {
-      "id": "demon_portrait_angry",
-      "file": "assets/sprites/v3/demon/demon_portrait_angry.png",
-      "size": [
-        192,
-        192
-      ],
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
-      "note": "gniew w dymku, faza 3 (v7); kadr 60×60 jak dawny 20×20 ×3",
-      "scale": 1,
-      "display_scale": 0.3125,
-      "filter": "linear"
-    },
-    {
       "id": "shackle_lock_heavy_sand",
       "file": "assets/anim/shackle_lock/shackle_lock_heavy_sand.png",
       "category": "Animacje",
@@ -14581,35 +10559,6 @@
       ],
       "status": "ok",
       "source": "v3: assets/Animations/shackle_lock/shackle_lock_cold_choir.png",
-      "filter": "linear"
-    },
-    {
-      "id": "shackle_lock_forged_envelopes",
-      "file": "assets/anim/shackle_lock/shackle_lock_forged_envelopes.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
-      "animations": [
-        "forged_envelopes"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/shackle_lock/shackle_lock_forged_envelopes.png",
       "filter": "linear"
     },
     {
@@ -15869,69 +11818,6 @@
       "filter": "linear"
     },
     {
-      "id": "pact_seal_pact_of_hours",
-      "file": "assets/sprites/ui/pact_seal_pact_of_hours.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "ok",
-      "source": "v3: assets/Characters/game/pact-seal-pact-of-hours.png",
-      "note": "M11 · pieczęć Paktu (klepsydra) 24×24 ×3 = 72×72 (PactCard)",
-      "filter": "linear",
-      "display_scale": 0.375,
-      "_old_size": [
-        24,
-        24
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "pact_seal_pact_of_flesh",
-      "file": "assets/sprites/ui/pact_seal_pact_of_flesh.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "ok",
-      "source": "v3: assets/Characters/game/pact-seal-pact-of-flesh.png",
-      "note": "M11 · pieczęć Paktu (maska) 24×24 ×3 = 72×72 (PactCard)",
-      "filter": "linear",
-      "display_scale": 0.375,
-      "_old_size": [
-        24,
-        24
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "pact_seal_pact_of_the_flock",
-      "file": "assets/sprites/ui/pact_seal_pact_of_the_flock.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "ok",
-      "source": "v3: assets/Characters/game/pact-seal-pact-of-the-flock.png",
-      "note": "M11 · pieczęć Paktu (kaptur z aureolą) 24×24 ×3 = 72×72 (PactCard)",
-      "filter": "linear",
-      "display_scale": 0.375,
-      "_old_size": [
-        24,
-        24
-      ],
-      "_old_scale": 3
-    },
-    {
       "id": "theme_9p_char_win",
       "file": "assets/theme/9p_char_win.png",
       "size": [
@@ -16212,93 +12098,6 @@
       "note": "M11 · 9-patch: klawisz podpowiedzi"
     },
     {
-      "id": "pact_seal_pact_of_hours_stamp",
-      "file": "assets/anim/pact_seal/pact_seal_pact_of_hours_stamp.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        2,
-        2,
-        3,
-        2,
-        2,
-        1
-      ],
-      "hit_frame": 2,
-      "gore": "full",
-      "spriteframes": "assets/anim/pact_seal/pact_seal.tres",
-      "animations": [
-        "pact_of_hours_stamp"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/pact_seal/pact_seal_pact_of_hours_stamp.png",
-      "filter": "linear"
-    },
-    {
-      "id": "pact_seal_pact_of_flesh_stamp",
-      "file": "assets/anim/pact_seal/pact_seal_pact_of_flesh_stamp.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        2,
-        2,
-        3,
-        2,
-        2,
-        1
-      ],
-      "hit_frame": 2,
-      "gore": "full",
-      "spriteframes": "assets/anim/pact_seal/pact_seal.tres",
-      "animations": [
-        "pact_of_flesh_stamp"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/pact_seal/pact_seal_pact_of_flesh_stamp.png",
-      "filter": "linear"
-    },
-    {
-      "id": "pact_seal_pact_of_the_flock_stamp",
-      "file": "assets/anim/pact_seal/pact_seal_pact_of_the_flock_stamp.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        2,
-        2,
-        3,
-        2,
-        2,
-        1
-      ],
-      "hit_frame": 2,
-      "gore": "full",
-      "spriteframes": "assets/anim/pact_seal/pact_seal.tres",
-      "animations": [
-        "pact_of_the_flock_stamp"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/pact_seal/pact_seal_pact_of_the_flock_stamp.png",
-      "filter": "linear"
-    },
-    {
       "id": "theme_9p_check_box",
       "file": "assets/theme/9p_check_box.png",
       "size": [
@@ -16543,85 +12342,6 @@
       "filter": "linear"
     },
     {
-      "id": "card_frame_holo_loop",
-      "file": "assets/anim/card/card_frame_holo_loop.png",
-      "category": "Animacje",
-      "size": [
-        240,
-        344
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "status": "ok",
-      "source": "v3: assets/Cards/hd/cards_frame_holo.png",
-      "note": "ramka rz. 7 (nie zła): klatka 0 = statyka card_frame_r7 (240×344); kadr ekranowy jak ramka (CardBits.CARD)",
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "frame_holo_loop"
-      ]
-    },
-    {
-      "file": "assets/sprites/v3/meta/pact_art_pact_of_hours.png",
-      "size": [
-        1200,
-        600
-      ],
-      "scale": 1,
-      "status": "ok",
-      "source": "v3: assets/Scenes/pact-hours.webp",
-      "id": "pact_art_pact_of_hours",
-      "frames": 1,
-      "category": "Ekrany",
-      "filter": "linear",
-      "display_scale": 0.3883
-    },
-    {
-      "file": "assets/sprites/v3/meta/pact_art_pact_of_flesh.png",
-      "size": [
-        1200,
-        600
-      ],
-      "scale": 1,
-      "status": "ok",
-      "source": "v3: assets/Scenes/pact-flesh.webp",
-      "id": "pact_art_pact_of_flesh",
-      "frames": 1,
-      "category": "Ekrany",
-      "filter": "linear",
-      "display_scale": 0.3883
-    },
-    {
-      "file": "assets/sprites/v3/meta/pact_art_pact_of_the_flock.png",
-      "size": [
-        1200,
-        600
-      ],
-      "scale": 1,
-      "status": "ok",
-      "source": "v3: assets/Scenes/pact-flock.webp",
-      "id": "pact_art_pact_of_the_flock",
-      "frames": 1,
-      "category": "Ekrany",
-      "filter": "linear",
-      "display_scale": 0.3883
-    },
-    {
       "file": "assets/sprites/v3/meta/life_summary_demon.png",
       "size": [
         760,
@@ -16637,21 +12357,6 @@
       "display_scale": 0.4615
     },
     {
-      "id": "meta_backdrop",
-      "file": "assets/sprites/v3/meta/meta_backdrop.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "v7 (10.11.2026): life_summary_demon (Lada + p3) cover 1920, blur 16, ×0,31 – tło Końca życia i Paktu (G3)",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
       "id": "menu_demon_mini",
       "category": "Ekrany",
       "file": "assets/sprites/v3/menu/menu_demon_mini.png",
@@ -16665,166 +12370,6 @@
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
       "note": "v3 miniatura dialogu demona (mówi) – awatar intro 108×108",
       "filter": "linear"
-    },
-    {
-      "file": "assets/sprites/v3/years/demon/demon_veiled_mini_angry_p2.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear",
-      "frames": 1,
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
-      "note": "Zawoalowany faza 2, miniatura dialogu – portret Wyboru Kajdan (96 px)",
-      "id": "demon_veiled_mini_angry_p2",
-      "category": "Postacie"
-    },
-    {
-      "id": "j4f_hand_disc",
-      "file": "assets/sprites/v3/j4f/hand_disc.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "generated (gen_j4f.py) wg assets/UI/hand-fan-button.png",
-      "note": "tarcza przycisku Ręki-wachlarza 288 → 144 px (lewy dolny róg, środek ≈ (98,1003))"
-    },
-    {
-      "id": "j4f_hand_card_back",
-      "file": "assets/sprites/v3/j4f/hand_card_back.png",
-      "size": [
-        108,
-        160
-      ],
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/UI/hand-fan-button.png (środkowa karta)",
-      "note": "rewers karty w wachlarzu 108×160 → 54×80 (boczne obrócone ±16° w scenie)"
-    },
-    {
-      "id": "j4f_hand_close_card",
-      "file": "assets/sprites/v3/j4f/hand_close_card.png",
-      "size": [
-        128,
-        172
-      ],
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/UI/close-x.png (tło wycięte)",
-      "note": "karta zamknięcia Ręki (czerwona z X) 128×172 → 64×86, zamiast wachlarza przy otwartej Ręce"
-    },
-    {
-      "id": "j4f_demon_mini_neutral_p1",
-      "file": "assets/sprites/v3/j4f/demon_mini_neutral_p1.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "display_scale": 0.4375,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
-      "note": "awatar demona na dolnym pasku, faza 1 (D183), neutral; 192 → 84 px"
-    },
-    {
-      "id": "j4f_demon_mini_speaking_p1",
-      "file": "assets/sprites/v3/j4f/demon_mini_speaking_p1.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "display_scale": 0.4375,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
-      "note": "awatar demona na dolnym pasku, faza 1 (D183), speaking; 192 → 84 px"
-    },
-    {
-      "id": "j4f_demon_mini_neutral_p2",
-      "file": "assets/sprites/v3/j4f/demon_mini_neutral_p2.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "display_scale": 0.4375,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
-      "note": "awatar demona na dolnym pasku, faza 2 (D183), neutral; 192 → 84 px"
-    },
-    {
-      "id": "j4f_demon_mini_speaking_p2",
-      "file": "assets/sprites/v3/j4f/demon_mini_speaking_p2.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "display_scale": 0.4375,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
-      "note": "awatar demona na dolnym pasku, faza 2 (D183), speaking; 192 → 84 px"
-    },
-    {
-      "id": "j4f_demon_mini_neutral_p3",
-      "file": "assets/sprites/v3/j4f/demon_mini_neutral_p3.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "display_scale": 0.4375,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
-      "note": "awatar demona na dolnym pasku, faza 3 (D183), neutral; 192 → 84 px"
-    },
-    {
-      "id": "j4f_demon_mini_speaking_p3",
-      "file": "assets/sprites/v3/j4f/demon_mini_speaking_p3.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "display_scale": 0.4375,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
-      "note": "awatar demona na dolnym pasku, faza 3 (D183), speaking; 192 → 84 px"
     },
     {
       "id": "transition_sand",
@@ -16987,358 +12532,6 @@
       "note": "Zawoalowany faza 3, cała postać – koniec gry THE CIRCLE IS CLOSED (prawa strona, 600×960)"
     },
     {
-      "id": "demon_veiled_mini_angry_p1",
-      "file": "assets/sprites/v3/years/demon/demon_veiled_mini_angry_p1.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
-      "note": "Zawoalowany faza 1, miniatura dialogu (awatar w dymku)"
-    },
-    {
-      "id": "demon_veiled_mini_angry_p3",
-      "file": "assets/sprites/v3/years/demon/demon_veiled_mini_angry_p3.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
-      "note": "Zawoalowany faza 3, miniatura dialogu – Scena Demona, koniec gry, plansza Kręgu"
-    },
-    {
-      "id": "card_art_crimson_vow_loop",
-      "file": "assets/anim/card/card_art_crimson_vow_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "full",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_crimson_vow_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-crimson_vow-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)"
-    },
-    {
-      "id": "card_art_gentle_hands_loop",
-      "file": "assets/anim/card/card_art_gentle_hands_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_gentle_hands_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-gentle_hands-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)"
-    },
-    {
-      "id": "card_art_held_breath_loop",
-      "file": "assets/anim/card/card_art_held_breath_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_held_breath_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-held_breath-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)"
-    },
-    {
-      "id": "card_art_blood_tide_loop",
-      "file": "assets/anim/card/card_art_blood_tide_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "full",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_blood_tide_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-blood_tide-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)"
-    },
-    {
-      "id": "card_art_soul_tide_loop",
-      "file": "assets/anim/card/card_art_soul_tide_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_soul_tide_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-soul_tide-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)"
-    },
-    {
-      "id": "card_art_stolen_evening_loop",
-      "file": "assets/anim/card/card_art_stolen_evening_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_stolen_evening_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-stolen_evening-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)"
-    },
-    {
-      "id": "card_art_crystal_hoard_loop",
-      "file": "assets/anim/card/card_art_crystal_hoard_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_crystal_hoard_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-crystal_hoard-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)"
-    },
-    {
-      "id": "card_art_cracked_glass_loop",
-      "file": "assets/anim/card/card_art_cracked_glass_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_cracked_glass_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-cracked_glass-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)"
-    },
-    {
-      "id": "card_art_seized_gears_loop",
-      "file": "assets/anim/card/card_art_seized_gears_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_seized_gears_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-seized_gears-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)"
-    },
-    {
-      "id": "card_art_bled_dry_loop",
-      "file": "assets/anim/card/card_art_bled_dry_loop.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "full",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_bled_dry_loop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/CardArt/fate/fate-bled_dry-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)"
-    },
-    {
       "id": "reel_win_blood",
       "file": "assets/anim/reels/reel_win_blood.png",
       "category": "Animacje",
@@ -17424,7 +12617,7 @@
         "win_blood"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_blood na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = pęknięcie kropli i błysk (T_BURST). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -17593,7 +12786,7 @@
         "win_blood_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_blood na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = pęknięcie kropli i błysk (T_BURST). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -17720,7 +12913,7 @@
         "idle_blood"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -17809,7 +13002,7 @@
         "win_soul"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_soul na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = fala uderzenia, dusza się wyrywa (U_ANT). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -17979,7 +13172,7 @@
         "win_soul_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_soul na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = fala uderzenia, dusza się wyrywa (U_ANT). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -18114,7 +13307,7 @@
         "idle_soul"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -18203,7 +13396,7 @@
         "win_skull"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_skull na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = cios – biała płytka, pęknięcia (A_). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -18373,7 +13566,7 @@
         "win_skull_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_skull na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = cios – biała płytka, pęknięcia (A_). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -18503,7 +13696,7 @@
         "idle_skull"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -18593,7 +13786,7 @@
         "win_key"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_key na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = klucz wbija się w zamek (T_A+SLAM); klik obrotu kl. 12, pęknięcie łańcucha kl. 18. Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -18761,7 +13954,7 @@
         "win_key_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_key na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = klucz wbija się w zamek (T_A+SLAM); klik obrotu kl. 12, pęknięcie łańcucha kl. 18. Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -18891,7 +14084,7 @@
         "idle_key"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -18980,7 +14173,7 @@
         "win_crown"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_crown na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk uderzenia, promienie (P_ANT). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -19154,7 +14347,7 @@
         "win_crown_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_crown na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk uderzenia, promienie (P_ANT). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -19305,7 +14498,7 @@
         "idle_crown"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -19393,7 +14586,7 @@
         "win_hourglass"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_hourglass na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk po obrocie o 180° (_hit_u). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -19563,7 +14756,7 @@
         "win_hourglass_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_hourglass na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk po obrocie o 180° (_hit_u). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -19681,7 +14874,7 @@
         "idle_hourglass"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -19769,7 +14962,7 @@
         "win_seal"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_seal na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk laku i fala uderzeniowa (u 0,15). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -19940,7 +15133,7 @@
         "win_seal_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_seal na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk laku i fala uderzeniowa (u 0,15). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -20106,7 +15299,7 @@
         "win_survivor"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_survivor na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = łańcuchy pękają – błysk kością, ogniwa lecą, postać wyrywa się w górę (u 0,15). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -20274,7 +15467,7 @@
         "win_survivor_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_survivor na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = łańcuchy pękają – błysk kością, ogniwa lecą, postać wyrywa się w górę (u 0,15). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -20397,7 +15590,7 @@
         "idle_seal"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -20441,7 +15634,7 @@
         "idle_survivor"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel",
+      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -49651,8 +44844,8 @@
         70
       ],
       "anchor": [
-        36.7,
-        49.2
+        36.2,
+        45.0
       ],
       "scale": 1,
       "display_scale": 1,
@@ -50471,166 +45664,6 @@
       "status": "placeholder",
       "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
       "note": "przegroda boczna – DZIAŁA (wnętrze środkowej przegrody przeskalowane do bocznego otworu; lewa i prawa); pozycja slots[].pos w alembic-room.json",
-      "display_scale": 1.1477,
-      "filter": "linear"
-    },
-    {
-      "id": "alembic_slot_door_l",
-      "file": "assets/sprites/v3/alembic_room/alembic-slot-door-l.png",
-      "size": [
-        214,
-        186
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
-      "note": "przegroda lewa – ZAMKNIĘTA: drzwiczki z łańcuchem i kołatką (piksele autora); pudełko slots[].pos",
-      "display_scale": 1.1477,
-      "filter": "linear"
-    },
-    {
-      "id": "alembic_slot_door_plain_l",
-      "file": "assets/sprites/v3/alembic_room/alembic-slot-door-plain-l.png",
-      "size": [
-        214,
-        186
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
-      "note": "animacja odblokowania (lewa): drzwiczki bez łańcucha i kołatki (zamalowane) – zjeżdżają w dół",
-      "display_scale": 1.1477,
-      "filter": "linear"
-    },
-    {
-      "id": "alembic_slot_chain_a_l",
-      "file": "assets/sprites/v3/alembic_room/alembic-slot-chain-a-l.png",
-      "size": [
-        214,
-        186
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
-      "note": "animacja odblokowania (lewa): lewa połowa łańcucha (pudełko drzwiczek, zaczep chain_anchor_a)",
-      "display_scale": 1.1477,
-      "filter": "linear"
-    },
-    {
-      "id": "alembic_slot_chain_b_l",
-      "file": "assets/sprites/v3/alembic_room/alembic-slot-chain-b-l.png",
-      "size": [
-        214,
-        186
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
-      "note": "animacja odblokowania (lewa): prawa połowa łańcucha (pudełko drzwiczek, zaczep chain_anchor_b)",
-      "display_scale": 1.1477,
-      "filter": "linear"
-    },
-    {
-      "id": "alembic_slot_ring_l",
-      "file": "assets/sprites/v3/alembic_room/alembic-slot-ring-l.png",
-      "size": [
-        214,
-        186
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
-      "note": "animacja odblokowania (lewa): kołatka z uchwytem (pudełko drzwiczek, ring_center)",
-      "display_scale": 1.1477,
-      "filter": "linear"
-    },
-    {
-      "id": "alembic_slot_door_r",
-      "file": "assets/sprites/v3/alembic_room/alembic-slot-door-r.png",
-      "size": [
-        214,
-        186
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
-      "note": "przegroda prawa – ZAMKNIĘTA: drzwiczki z łańcuchem i kołatką (piksele autora); pudełko slots[].pos",
-      "display_scale": 1.1477,
-      "filter": "linear"
-    },
-    {
-      "id": "alembic_slot_door_plain_r",
-      "file": "assets/sprites/v3/alembic_room/alembic-slot-door-plain-r.png",
-      "size": [
-        214,
-        186
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
-      "note": "animacja odblokowania (prawa): drzwiczki bez łańcucha i kołatki (zamalowane) – zjeżdżają w dół",
-      "display_scale": 1.1477,
-      "filter": "linear"
-    },
-    {
-      "id": "alembic_slot_chain_a_r",
-      "file": "assets/sprites/v3/alembic_room/alembic-slot-chain-a-r.png",
-      "size": [
-        214,
-        186
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
-      "note": "animacja odblokowania (prawa): lewa połowa łańcucha (pudełko drzwiczek, zaczep chain_anchor_a)",
-      "display_scale": 1.1477,
-      "filter": "linear"
-    },
-    {
-      "id": "alembic_slot_chain_b_r",
-      "file": "assets/sprites/v3/alembic_room/alembic-slot-chain-b-r.png",
-      "size": [
-        214,
-        186
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
-      "note": "animacja odblokowania (prawa): prawa połowa łańcucha (pudełko drzwiczek, zaczep chain_anchor_b)",
-      "display_scale": 1.1477,
-      "filter": "linear"
-    },
-    {
-      "id": "alembic_slot_ring_r",
-      "file": "assets/sprites/v3/alembic_room/alembic-slot-ring-r.png",
-      "size": [
-        214,
-        186
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
-      "note": "animacja odblokowania (prawa): kołatka z uchwytem (pudełko drzwiczek, ring_center)",
       "display_scale": 1.1477,
       "filter": "linear"
     },
@@ -53727,14 +48760,14 @@
       "file": "assets/sprites/v3/credit_hour/credit-hour-offer.png",
       "size": [
         184,
-        216
+        206
       ],
       "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
       "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Kwit „KREDYT N-0” – przycisk oferty na ścianie Piwnicy; papier jak druk poziomu; teksty i pasek czasu rysuje gra.",
+      "note": "Kwit kredytu – przycisk oferty na ścianie Piwnicy; świstek papieru druków bez nadruku; teksty i pasek czasu rysuje gra.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -53743,7 +48776,7 @@
       "file": "assets/sprites/v3/credit_hour/credit-hour-offer-halo.png",
       "size": [
         240,
-        272
+        262
       ],
       "scale": 1,
       "frames": 1,
@@ -53803,86 +48836,6 @@
       "display_scale": 1.0
     },
     {
-      "id": "form_credit_tip",
-      "file": "assets/ui/form/form_credit_tip.png",
-      "size": [
-        380,
-        212
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Dymek kwitu „KREDYT N-0” (CreditHourOffer): mały druk z paskiem. Bez tekstów.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "form_choice_page",
-      "file": "assets/ui/form/form_choice_page.png",
-      "size": [
-        430,
-        666
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_work_form.py (proceduralnie z makiety, 21.12.2026 – ROBOCZE)",
-      "note": "druk UNDEVIL INC. (papirus wersja C) 430 px – wybór losu Ocalonego; nagłówek + 20 linijek 28 px, gra ucina na linijce (WorkForm)",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "form_choice_foot",
-      "file": "assets/ui/form/form_choice_foot.png",
-      "size": [
-        430,
-        160
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_work_form.py (proceduralnie z makiety, 21.12.2026 – ROBOCZE)",
-      "note": "dół druku wyboru losu: prostokątne pole na pieczątkę 236×124 (przerywana ramka), perforacja",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "form_list_page",
-      "file": "assets/ui/form/form_list_page.png",
-      "size": [
-        344,
-        628
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_work_form.py (proceduralnie z makiety, 21.12.2026 – ROBOCZE)",
-      "note": "druk UNDEVIL INC. (papirus wersja C) 344 px bez tytułu – szanse Alembiku; pasek nagłówka + 20 linijek 28 px, gra ucina na linijce (WorkForm)",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "form_list_foot",
-      "file": "assets/ui/form/form_list_foot.png",
-      "size": [
-        344,
-        34
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_work_form.py (proceduralnie z makiety, 21.12.2026 – ROBOCZE)",
-      "note": "druk UNDEVIL INC. (papirus wersja C) 344 px bez opłaty – lista Alembiku; stopka doklejana pod ostatnią linijką (WorkForm)",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
       "id": "form_photo_alembic",
       "file": "assets/ui/form/form_photo_alembic.png",
       "size": [
@@ -53925,7 +48878,7 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "grafika autora (22.12.2026): art/v3/src/form_photo_confessor_autor.webp, kadr + art/v3/tint_scene_violet.py, ramka z makiety",
+      "source": "grafika autora (22.12.2026): art/v3/src/form_photo_confessor_autor.webp, czerwień → zieleń łaski (art/v3/src/form_photo_confessor_zielony.png), kadr, ramka z makiety",
       "note": "zdjęcie przypięte do druku losu Ocalonego: Spowiednik",
       "display_scale": 1.0,
       "filter": "linear"
@@ -53947,68 +48900,20 @@
       "filter": "linear"
     },
     {
-      "id": "form_decree_foot",
-      "file": "assets/ui/form/form_decree_foot.png",
-      "size": [
-        430,
-        160
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_decree_forms.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "stopka druku rozporządzenia (węższe pole pieczątki)",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "form_photo_decree_frame",
-      "file": "assets/ui/form/form_photo_decree_frame.png",
-      "size": [
-        346,
-        290
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_decree_forms.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "odbitka z pustym oknem na ikonę rozporządzenia",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
       "id": "alembic_still",
       "file": "assets/sprites/v3/alembic_room/alembic-still.png",
       "size": [
-        192,
-        1058
+        384,
+        3496
       ],
-      "scale": 4,
+      "scale": 2,
       "frames": 1,
       "category": "Zaplecze",
       "status": "placeholder",
       "source": "art/v3/gen_alembic_still.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "mały alembik w komorze: siatka klatek 48×46 px (×4) – kolumny 0–3 bąbelki, wiersze 0 pusta, 1–20 poziom płynu = postęp, 21 gotowa, 22 zamknięta; tnie AlembicSlot",
+      "note": "mały alembik w komorze: siatka klatek 96×92 px (×2) – kolumny 0–3 bąbelki, wiersze 0 pusta, 1–36 poziom płynu = postęp, 37 gotowa; tnie AlembicSlot",
       "filter": "nearest",
-      "display_scale": 4.0
-    },
-    {
-      "id": "alembic_still_chain",
-      "file": "assets/sprites/v3/alembic_room/alembic-still-chain.png",
-      "size": [
-        33,
-        11
-      ],
-      "scale": 4,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_still.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "połowa łańcucha zamkniętej komory (prawa = odbicie), ×4",
-      "filter": "nearest",
-      "display_scale": 4.0
+      "display_scale": 2.0
     },
     {
       "id": "alembic_still_glow",
@@ -54027,52 +48932,20 @@
       "display_scale": 1.0
     },
     {
-      "id": "form_odds",
-      "file": "assets/ui/form/form_odds.png",
+      "id": "form_recipe",
+      "file": "assets/ui/form/form_recipe.png",
       "size": [
-        1354,
-        156
+        360,
+        338
       ],
       "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_alembic_still.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "druk szans Alembiku na szerokość pola: papier, bordowy pasek, brzegi wyrwane jak level_order_sheet; bez tekstów i cienia",
+      "note": "mały druk szans Alembiku (róg ekranu): papier, bordowy pasek, brzegi wyrwane jak level_order_sheet; bez tekstów i cienia",
       "filter": "linear",
       "display_scale": 1.0
-    },
-    {
-      "id": "alembic_cage",
-      "file": "assets/sprites/v3/alembic_room/alembic-cage.png",
-      "size": [
-        200,
-        208
-      ],
-      "scale": 1,
-      "frames": 8,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_work_form.py (proceduralnie z makiety, 21.12.2026 – ROBOCZE)",
-      "note": "relikwiarz-klatka w przegrodzie Alembiku (makieta A2): klatki 0–6 = zapalone nity (postęp), 7 = gotowe; licznik na stopie rysuje gra",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "alembic_cage_glow",
-      "file": "assets/sprites/v3/alembic_room/alembic-cage-glow.png",
-      "size": [
-        200,
-        208
-      ],
-      "scale": 1,
-      "frames": 8,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_work_form.py (proceduralnie z makiety, 21.12.2026 – ROBOCZE)",
-      "note": "światło relikwiarza-klatki (blend ADD), klatki jak alembic_cage",
-      "display_scale": 1.0,
-      "filter": "linear"
     },
     {
       "id": "menu_office",
@@ -54103,22 +48976,6 @@
       "status": "placeholder",
       "source": "art/v3/cut_icon_sheet.py z art/v3/src/staff_tabs_wzorzec.png (generator, 22.12.2026 – ROBOCZE)",
       "note": "Znak resetu w papierowym polu RESET na kwicie Udziałów (StaffFileAccount)."
-    },
-    {
-      "id": "staff_reset_stone",
-      "file": "assets/ui/staff_file/reset_stone.png",
-      "size": [
-        142,
-        122
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py stone (z assets/sprites/v3/shop/shop-slot-frame.png, 22.12.2026 – ROBOCZE)",
-      "note": "Dawny kamień resetu w Aktach – od 22.12.2026 nieużywany (papierowe pole RESET, StaffFileButton).",
-      "display_scale": 0.8028,
-      "filter": "linear"
     },
     {
       "id": "ui_arrow_fwd",
@@ -54317,7 +49174,7 @@
       "file": "assets/ui/form/fate_sheet_1.png",
       "size": [
         436,
-        800
+        764
       ],
       "scale": 1,
       "frames": 1,
@@ -54333,7 +49190,7 @@
       "file": "assets/ui/form/fate_sheet_2.png",
       "size": [
         436,
-        800
+        764
       ],
       "scale": 1,
       "frames": 1,
@@ -54349,7 +49206,7 @@
       "file": "assets/ui/form/fate_sheet_3.png",
       "size": [
         436,
-        800
+        764
       ],
       "scale": 1,
       "frames": 1,
@@ -54365,7 +49222,7 @@
       "file": "assets/ui/form/decree_sheet_1.png",
       "size": [
         436,
-        800
+        764
       ],
       "scale": 1,
       "frames": 1,
@@ -54381,7 +49238,7 @@
       "file": "assets/ui/form/decree_sheet_2.png",
       "size": [
         436,
-        800
+        764
       ],
       "scale": 1,
       "frames": 1,
@@ -54397,7 +49254,7 @@
       "file": "assets/ui/form/decree_sheet_3.png",
       "size": [
         436,
-        800
+        764
       ],
       "scale": 1,
       "frames": 1,
@@ -54413,7 +49270,7 @@
       "file": "assets/ui/form/decree_sheet_4.png",
       "size": [
         436,
-        800
+        764
       ],
       "scale": 1,
       "frames": 1,
@@ -54429,7 +49286,7 @@
       "file": "assets/ui/form/perk_pick_sheet_1.png",
       "size": [
         540,
-        782
+        796
       ],
       "scale": 1,
       "frames": 1,
@@ -54445,7 +49302,7 @@
       "file": "assets/ui/form/perk_pick_sheet_2.png",
       "size": [
         540,
-        782
+        796
       ],
       "scale": 1,
       "frames": 1,
@@ -54461,7 +49318,7 @@
       "file": "assets/ui/form/perk_pick_sheet_3.png",
       "size": [
         540,
-        782
+        796
       ],
       "scale": 1,
       "frames": 1,
@@ -54983,6 +49840,201 @@
       "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
       "display_scale": 3.0
+    },
+    {
+      "id": "slot_kind_lit",
+      "file": "assets/ui/machines/slots/slot_kind_lit.png",
+      "size": [
+        186,
+        165
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_slots.py (22.12.2026 – ROBOCZE)",
+      "note": "Wnęka rodzaju Maszyny – dostępna (światło w środku). Ekran MASZYNY (MachineSlot).",
+      "filter": "nearest"
+    },
+    {
+      "id": "slot_kind_dark",
+      "file": "assets/ui/machines/slots/slot_kind_dark.png",
+      "size": [
+        186,
+        165
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_slots.py (22.12.2026 – ROBOCZE)",
+      "note": "Wnęka rodzaju Maszyny – niedostępna. Ekran MASZYNY (MachineSlot).",
+      "filter": "nearest"
+    },
+    {
+      "id": "slot_kind_bars",
+      "file": "assets/ui/machines/slots/slot_kind_bars.png",
+      "size": [
+        186,
+        165
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_slots.py (22.12.2026 – ROBOCZE)",
+      "note": "Krata z kłódką na wnękę bez schematu. Ekran MASZYNY (MachineSlot).",
+      "filter": "nearest"
+    },
+    {
+      "id": "slot_floor_1",
+      "file": "assets/ui/machines/slots/slot_floor_1.png",
+      "size": [
+        94,
+        100
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_slots.py (22.12.2026 – ROBOCZE)",
+      "note": "Gniazdo Piwnicy zajęte – Maszyna na 1 miejsce. Ekran MASZYNY (MachineSlot).",
+      "filter": "nearest"
+    },
+    {
+      "id": "slot_floor_2",
+      "file": "assets/ui/machines/slots/slot_floor_2.png",
+      "size": [
+        192,
+        100
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_slots.py (22.12.2026 – ROBOCZE)",
+      "note": "Gniazdo Piwnicy zajęte – 2 miejsca. Ekran MASZYNY (MachineSlot).",
+      "filter": "nearest"
+    },
+    {
+      "id": "slot_floor_4",
+      "file": "assets/ui/machines/slots/slot_floor_4.png",
+      "size": [
+        388,
+        100
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_slots.py (22.12.2026 – ROBOCZE)",
+      "note": "Gniazdo Piwnicy zajęte – 4 miejsca. Ekran MASZYNY (MachineSlot).",
+      "filter": "nearest"
+    },
+    {
+      "id": "slot_floor_empty",
+      "file": "assets/ui/machines/slots/slot_floor_empty.png",
+      "size": [
+        94,
+        100
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_slots.py (22.12.2026 – ROBOCZE)",
+      "note": "Wolne gniazdo Piwnicy. Ekran MASZYNY (MachineSlot).",
+      "filter": "nearest"
+    },
+    {
+      "id": "slot_floor_sealed",
+      "file": "assets/ui/machines/slots/slot_floor_sealed.png",
+      "size": [
+        94,
+        100
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_slots.py (22.12.2026 – ROBOCZE)",
+      "note": "Gniazdo jeszcze niedostępne (zamurowane). Ekran MASZYNY (MachineSlot).",
+      "filter": "nearest"
+    },
+    {
+      "id": "slot_lintel",
+      "file": "assets/ui/machines/slots/slot_lintel.png",
+      "size": [
+        780,
+        30
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_slots.py (22.12.2026 – ROBOCZE)",
+      "note": "Belka nagłówka rzędu gniazd. Ekran MASZYNY (MachineSlot).",
+      "filter": "nearest"
+    },
+    {
+      "id": "machine_sheet_verdict",
+      "file": "assets/ui/form/machine_sheet_verdict.png",
+      "size": [
+        540,
+        1030
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Druk KARTA MASZYNY M-nn (MachineSheet): papier druków poziomów, zdjęcie pustej hali, pole pieczątki; bez tekstów i cienia.",
+      "filter": "linear"
+    },
+    {
+      "id": "machine_sheet_trial",
+      "file": "assets/ui/form/machine_sheet_trial.png",
+      "size": [
+        540,
+        1030
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Druk KARTA MASZYNY M-nn (MachineSheet): papier druków poziomów, zdjęcie pustej hali, pole pieczątki; bez tekstów i cienia.",
+      "filter": "linear"
+    },
+    {
+      "id": "machine_sheet_penance",
+      "file": "assets/ui/form/machine_sheet_penance.png",
+      "size": [
+        540,
+        1030
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Druk KARTA MASZYNY M-nn (MachineSheet): papier druków poziomów, zdjęcie pustej hali, pole pieczątki; bez tekstów i cienia.",
+      "filter": "linear"
+    },
+    {
+      "id": "machine_sheet_prize",
+      "file": "assets/ui/form/machine_sheet_prize.png",
+      "size": [
+        540,
+        400
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Odcinek KARTY MASZYNY z siatką pod rysunek tuszem – nagroda ZDOBYTO SCHEMAT! (ReelBonusPrize).",
+      "filter": "linear"
     }
   ]
 }

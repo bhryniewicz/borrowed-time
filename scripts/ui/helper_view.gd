@@ -55,7 +55,6 @@ var _machine := -1
 
 
 func _ready() -> void:
-	TutorialHint.tag(self, "helper_card")
 	size = SIZE
 	custom_minimum_size = SIZE
 	mouse_filter = Control.MOUSE_FILTER_IGNORE

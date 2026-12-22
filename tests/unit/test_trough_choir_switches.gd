@@ -2,11 +2,6 @@ extends GutTest
 # P-099 pkt 3 / P-100 A (przelaczniki do pomiaru Analityka, domyslnie wylaczone):
 # (1) siec Choru – usunieta razem z Chorem 21.12.2026.
 # (2) akcje Koryta trough_pick / trough_deepen (tylko przy trough.enabled).
-# (3) BotBase.trough_step() – polityka params.trough (auto/time/frenzy, deepen).
-
-
-class TroughBot extends BotBase:
-	var params: Dictionary = {}
 
 
 func before_each() -> void:
@@ -81,53 +76,3 @@ func test_trough_pick_only_with_offer() -> void:
 	assert_true(Run.trough.frenzy_active())
 	assert_false(Run.trough.offered)
 	assert_eq(_ids(&"trough_pick").size(), 0, "po wyborze oferta zamknieta")
-
-
-# --- (3) bot ---
-
-func test_bot_auto_picks_time_when_low_sand() -> void:
-	DB.balance.override("trough.enabled", true)
-	_start()
-	var bot := TroughBot.new(1)
-	bot.cache_reads = false
-	_open_offer()
-	Hourglass.remove_sand(Run.sand_ticks - DB.balance.s_to_ticks(60.0), &"debug")
-	bot.trough_step()
-	assert_false(Run.trough.offered)
-	assert_eq(int(Run.trough.picks.get("time", 0)), 1, "auto: piasek < 120 s -> time")
-
-
-func test_bot_auto_picks_frenzy_and_deepens() -> void:
-	DB.balance.override("trough.enabled", true)
-	_start()
-	var bot := TroughBot.new(1)
-	bot.cache_reads = false
-	Hourglass.add_sand(DB.balance.s_to_ticks(300.0), &"debug")
-	_open_offer()
-	var price := Run.trough.deepen_price()
-	Run.earn(&"blood", price + int(BotBase.TROUGH_DEFAULT["deepen_blood_margin"]), &"test")
-	bot.trough_step()
-	assert_eq(int(Run.trough.picks.get("frenzy", 0)), 1, "auto: piasek >= 120 s -> frenzy")
-	assert_eq(Run.trough.level, 1, "deepen: Krew >= cena + 50")
-
-
-func test_bot_policy_frenzy_no_deepen() -> void:
-	DB.balance.override("trough.enabled", true)
-	_start()
-	var bot := TroughBot.new(1)
-	bot.cache_reads = false
-	bot.params = {"trough": {"pick": "frenzy", "deepen": false}}
-	_open_offer()
-	Run.earn(&"blood", Run.trough.deepen_price() * 10, &"test")
-	bot.trough_step()
-	assert_eq(int(Run.trough.picks.get("frenzy", 0)), 1)
-	assert_eq(Run.trough.level, 0, "deepen false – nie kupuje")
-
-
-func test_bot_noop_when_disabled() -> void:
-	_start()
-	var bot := TroughBot.new(1)
-	bot.cache_reads = false
-	var n := EventBus.emitted
-	bot.trough_step()
-	assert_eq(EventBus.emitted, n, "wylaczone Koryto – zadnej akcji")

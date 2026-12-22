@@ -11,9 +11,8 @@ Wyjście:
   assets/sprites/v3/credit_hour/credit-hour-quill.png – pióro, którym podpisuje się wniosek,
   druki – papier, pasek i oderwane brzegi jak zlecenia poziomów (gen_char_forms.sheet):
   assets/ui/form/form_credit.png  880×892 – wniosek N-1: kreski rubryk, przerywane pola podpisu i pieczątki,
-  assets/sprites/v3/credit_hour/credit-hour-offer.png 184×216 + -halo.png – kwit N-0 (przycisk oferty w Piwnicy)
+  assets/sprites/v3/credit_hour/credit-hour-offer.png 184×206 + -halo.png – kwit bez nadruku (przycisk oferty w Piwnicy)
                                                     i poświata najechania (HALO px z każdej strony),
-  assets/ui/form/form_credit_tip.png 380×212 – dymek kwitu.
 Teksty rysuje gra (UI, tokeny `Pal`).
 Użycie: python3 art/v3/gen_credit_hour.py [bg form sprites]
 """
@@ -403,9 +402,8 @@ RULES = (112, 276, 636)  # pod tytułem, nad warunkami, nad podpisem i pieczątk
 FIELDS = (152, 190)  # linijki: pracownik, powód
 SIGN = (36, 676, 484, 836)  # przerywane pole podpisu (linia 34 px nad dołem)
 SEAL = (550, 676, 850, 836)  # przerywane pole pieczątki
-OFFER = (184, 216)
-NAIL = (92, 13)  # dziurka po gwoździu = CreditHourOffer.PIVOT
-TIP = (380, 212)
+OFFER = (184, 206)
+NAIL = (92, 22)  # dziurka po gwoździu = CreditHourOffer.PIVOT
 
 
 def form():
@@ -424,8 +422,7 @@ def form():
 
     img = cf.sheet(FORM_W, FORM_H, 173, draw)
     img.save(ROOT / "assets/ui/form/form_credit.png", optimize=True)
-    cf.sheet(*TIP, 239, margin=16).save(ROOT / "assets/ui/form/form_credit_tip.png", optimize=True)
-    a = np.asarray(cf.sheet(*OFFER, 271, margin=16), np.float32) / 255.0
+    a = np.asarray(cf.scrap(*OFFER, 271), np.float32) / 255.0
     hole = crop(*OFFER, lambda d, k: d.ellipse([(v + r) * k for r in (-4, 4) for v in NAIL], fill=255))
     rgba(a[..., :3], a[..., 3] * (1 - hole), "credit-hour-offer.png", True)
     print("form_credit.png", img.size)

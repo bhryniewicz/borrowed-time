@@ -12,7 +12,6 @@ const PCT := 100.0
 const NUM_SNAP := 0.01
 const STATS_PATH := "res://data/stats.json"
 const EFFECTS_PATH := "res://data/effects_catalog.json"
-const TUTORIAL_PATH := "res://data/tutorial.json"
 const COUNTER_ITEMS_PATH := "res://data/counter_items.json"
 ## M6: tabela Alembiku (P3).
 const ALEMBIC_TABLE_PATH := "res://data/alembic_table.json"
@@ -34,7 +33,7 @@ const INTRO_PATH := "res://data/intro.json"
 ## Kategorie definicji (= foldery w data/). Puste/nieistniejace foldery sa dozwolone.
 const CATEGORIES: Array[StringName] = [
 	&"machines", &"crystals", &"parts", &"victims", &"helpers", &"characters",
-	&"schematics", &"envelopes", &"fate_cards", &"perks", &"shackles", &"pacts",
+	&"schematics", &"perks", &"shackles",
 ]
 
 var balance: Balance = null
@@ -46,8 +45,6 @@ var stats: Array = []
 var stat_index: Dictionary = {}
 ## Wpisy z data/effects_catalog.json -> "effects".
 var effects: Array = []
-## Wpisy z data/tutorial.json -> "entries" (TutorialSystem).
-var tutorial: Array = []
 ## M12: data/audio.json (sounds, music, screen_music, triggers, buses) – tylko Audio/UI.
 var audio: Dictionary = {}
 ## M12: plansze intro (data/intro.json -> slides) – czyta ekran intro (Grafik).
@@ -79,7 +76,6 @@ func reload() -> void:
 		if st is Dictionary:
 			stat_index[StringName(str((st as Dictionary).get("id", "")))] = st
 	effects = _load_list(EFFECTS_PATH, "effects")
-	tutorial = _load_list(TUTORIAL_PATH, "entries")
 	audio = _load_whole(AUDIO_PATH)
 	intro = _load_list(INTRO_PATH, "slides")
 	counter_items = _load_list(COUNTER_ITEMS_PATH, "items")
@@ -366,7 +362,6 @@ func validate() -> Array[String]:
 		for msg in balance._validate():
 			out.append("balance.json: " + msg)
 	out.append_array(_validate_stats())
-	out.append_array(_validate_tutorial())
 	out.append_array(_validate_audio())
 	out.append_array(_validate_intro())
 	out.append_array(_validate_m2())
@@ -375,7 +370,6 @@ func validate() -> Array[String]:
 	out.append_array(_validate_m5())
 	out.append_array(_validate_m6())
 	out.append_array(_validate_m7())
-	out.append_array(_validate_m8())
 	out.append_array(_validate_m9())
 	out.append_array(_validate_m11())
 	out.append_array(LevelSystem.validate(_string_keys()))
@@ -404,52 +398,6 @@ func _validate_stats() -> Array[String]:
 			out.append("stats.json '%s': brak %s w balance.json" % [e.get("id"), path])
 		elif not balance.overrides.has(path) and not is_equal_approx(float(v), float(e.get("default", 0.0))):
 			out.append("stats.json '%s': default %s != balance.json %s = %s" % [e.get("id"), e.get("default"), path, v])
-	return out
-
-
-## data/tutorial.json: flaga i klucz unikalne, klucz w strings.csv, zdarzenie ma sygnal w EventBus.
-func _validate_tutorial() -> Array[String]:
-	var out: Array[String] = []
-	var keys := _string_keys()
-	var seen: Dictionary = {}
-	for e: Variant in tutorial:
-		if not e is Dictionary:
-			out.append("tutorial.json: wpis nie jest obiektem")
-			continue
-		var flag := str(e.get("flag", ""))
-		if flag == "" or seen.has(flag):
-			out.append("tutorial.json: pusta albo zdublowana flaga '%s'" % flag)
-		seen[flag] = true
-		if e.has("key") or not e.has("steps"):
-			if not keys.has(str(e.get("key", ""))):
-				out.append("tutorial.json '%s': klucz '%s' nie istnieje w strings.csv" % [flag, e.get("key")])
-		# D250: okno samouczka – modal bool, steps [{key, hint_target}] (niepuste, klucze w strings.csv).
-		if e.has("modal") and typeof(e["modal"]) != TYPE_BOOL:
-			out.append("tutorial.json '%s': modal nie jest bool" % flag)
-		if e.has("steps"):
-			if not e["steps"] is Array or (e["steps"] as Array).is_empty():
-				out.append("tutorial.json '%s': steps nie jest niepusta lista" % flag)
-			else:
-				for st: Variant in e["steps"]:
-					if not st is Dictionary:
-						out.append("tutorial.json '%s': krok nie jest obiektem" % flag)
-						continue
-					if not keys.has(str((st as Dictionary).get("key", ""))):
-						out.append("tutorial.json '%s': klucz kroku '%s' nie istnieje w strings.csv"
-							% [flag, (st as Dictionary).get("key")])
-					if typeof((st as Dictionary).get("hint_target", "")) != TYPE_STRING:
-						out.append("tutorial.json '%s': hint_target kroku nie jest tekstem" % flag)
-		if not EventBus.has_signal(StringName(str(e.get("event", "")))):
-			out.append("tutorial.json '%s': zdarzenie '%s' bez sygnalu w EventBus" % [flag, e.get("event")])
-		# M12: pola kolejki z priorytetem (mechaniki/14 §10.2).
-		if e.has("priority") and typeof(e["priority"]) != TYPE_INT and typeof(e["priority"]) != TYPE_FLOAT:
-			out.append("tutorial.json '%s': priority nie jest liczba" % flag)
-		if str(e.get("once_per", "game")) != "game":
-			out.append("tutorial.json '%s': once_per = '%s' – tylko game (T1)" % [flag, e.get("once_per")])
-		if e.has("skippable") and typeof(e["skippable"]) != TYPE_BOOL:
-			out.append("tutorial.json '%s': skippable nie jest bool" % flag)
-		if e.has("hint_target") and typeof(e["hint_target"]) != TYPE_STRING:
-			out.append("tutorial.json '%s': hint_target nie jest tekstem" % flag)
 	return out
 
 
@@ -674,17 +622,6 @@ func _desc_holders() -> Array:
 	for it: Variant in counter_items:
 		if it is Dictionary:
 			out.append(["counter_items.json '%s'" % it.get("id", ""), it, "desc_key", "desc_args"])
-	for e: Variant in tutorial:
-		if e is Dictionary:
-			out.append(["tutorial.json '%s'" % e.get("flag", ""), e, "key", "args"])
-			# D250: kazdy krok okna z args wpisu.
-			var steps: Variant = (e as Dictionary).get("steps", [])
-			if steps is Array:
-				for st: Variant in steps:
-					if st is Dictionary and str((st as Dictionary).get("key", "")) != str(e.get("key", "")):
-						out.append(["tutorial.json '%s' krok" % e.get("flag", ""),
-							{"key": (st as Dictionary).get("key", ""), "args": (e as Dictionary).get("args", {})},
-							"key", "args"])
 	for hd: Resource in all(&"helpers"):
 		if str(hd.get(&"desc_key")) != "":
 			out.append(["helpers/%s" % hd.get(&"id"), hd, "desc_key", "desc_args"])
@@ -698,10 +635,6 @@ func _desc_holders() -> Array:
 			continue
 		for fam: Variant in c.desc_key_by_family:
 			out.append(["crystals/%s/%s" % [c.id, fam], c.desc_holder(StringName(str(fam))), "desc_key", "desc_args"])
-	# M8: Karty Losu i Koperty.
-	for fc: Resource in all(&"fate_cards"):
-		if str(fc.get(&"desc_key")) != "":
-			out.append(["fate_cards/%s" % fc.get(&"id"), fc, "desc_key", "desc_args"])
 	# M9: Kajdany.
 	for sd: Resource in all(&"shackles"):
 		if str(sd.get(&"desc_key")) != "":
@@ -765,111 +698,6 @@ func _validate_paths(where: String, v: Variant) -> Array[String]:
 		if (v as String).contains(".") and head in ["counter", "floor", "crystals"] and not balance.has_value(v):
 			out.append("%s: brak sciezki '%s' w balance.json" % [where, v])
 	return out
-
-
-## M8: Karty Losu i Koperty – efekty z katalogu (status implemented, inaczej UWAGA), klucze tekstow, fallback_card,
-## clause_cards, cap_stat istnieja; kazdy kubelek (Koperta, rzadkosc z waga > 0, dobra/zla) ma karte; regula glebokosci
-## D107 (>= 4 przy wadze >= 25%, >= 3 przy 5–25%, >= 1 przy < 5%) – UWAGA (Projektant rozbudowuje pule).
-func _validate_m8() -> Array[String]:
-	var out: Array[String] = []
-	var keys := _string_keys()
-	var catalog := {}
-	for e: Variant in effects:
-		if e is Dictionary:
-			catalog[str(e.get("id", ""))] = str(e.get("status", ""))
-	var stat_kinds := {}
-	for e: Variant in stats:
-		if e is Dictionary:
-			stat_kinds[str(e.get("id", ""))] = str(e.get("kind", ""))
-	for res: Resource in all(&"fate_cards"):
-		var c := res as FateCardDef
-		if c == null:
-			continue
-		var where := "fate_cards/%s" % c.id
-		for e2: Dictionary in c.effects:
-			for msg in _validate_effect(e2, catalog, stat_kinds):
-				out.append("%s: %s" % [where, msg])
-			for t in _effect_types(e2):
-				# Efekt planned jest dozwolony, gdy karta ma zastepcza (gra wtedy fallback – Dluga Noc, 21.12.2026).
-				if catalog.get(t, "") != "implemented" and c.fallback_card == &"":
-					out.append("UWAGA: %s: typ '%s' nie jest implemented – efekt pominiety" % [where, t])
-		for field: StringName in [&"name_key", &"desc_key"]:
-			var key := str(c.get(field))
-			if key != "" and not keys.has(key):
-				out.append("%s: klucz '%s' nie istnieje w strings.csv" % [where, key])
-		if c.fallback_card != &"" and get_def(&"fate_cards", c.fallback_card) == null:
-			out.append("%s: fallback_card '%s' – brak karty" % [where, c.fallback_card])
-		if c.cap_stat != &"" and not stat_kinds.has(String(c.cap_stat)):
-			out.append("%s: cap_stat '%s' – brak statu" % [where, c.cap_stat])
-	for res2: Resource in all(&"envelopes"):
-		var env := res2 as EnvelopeDef
-		if env == null:
-			continue
-		var where2 := "envelopes/%s" % env.id
-		for field2: StringName in [&"name_key", &"desc_key", &"say_key"]:
-			var key2 := str(env.get(field2))
-			if key2 != "" and not keys.has(key2):
-				out.append("%s: klucz '%s' nie istnieje w strings.csv" % [where2, key2])
-		for cc in env.clause_cards:
-			if get_def(&"fate_cards", cc) == null:
-				out.append("%s: clause_cards '%s' – brak karty" % [where2, cc])
-		if all(&"fate_cards").is_empty():
-			continue
-		for b: Array in envelope_buckets(env):
-			var need := depth_needed(float(b[2]))
-			var have := bucket_size(env.id, int(b[0]), bool(b[1]))
-			if have <= 0:
-				out.append("UWAGA: %s: pusty kubelek rz. %d (%s) – losowanie zejdzie do sasiedniej rzadkosci" % [
-					where2, b[0], "zle" if b[1] else "dobre"])
-			elif have < need:
-				out.append("UWAGA: %s: kubelek rz. %d (%s) ma %d kart, D107 wymaga %d" % [
-					where2, b[0], "zle" if b[1] else "dobre", have, need])
-	return out
-
-
-## Kubelki Koperty: [rzadkosc, zla, udzial wagi 0–1] (wagi > 0).
-func envelope_buckets(env: EnvelopeDef) -> Array:
-	var out: Array = []
-	var tables: Array = []
-	if not env.outcomes.is_empty():
-		for o: Dictionary in env.outcomes:
-			tables.append([bool(o.get("bad", false)), EnvelopeDef.weights_of(o.get("rarities", {}))])
-	elif env.pick == &"all_or_nothing":
-		tables.append([false, env.good_weights()])
-		var sr := {}
-		for k: Variant in env.seal_rarities:
-			for r: Variant in env.seal_rarities[k]:
-				sr[int(r)] = 1.0
-		tables.append([true, sr])
-	else:
-		tables.append([false, env.good_weights()])
-		if env.bad_chance > 0.0:
-			tables.append([true, env.bad_weights()])
-	for t: Array in tables:
-		var w: Dictionary = t[1]
-		var total := 0.0
-		for k2: Variant in w:
-			total += float(w[k2])
-		for k3: Variant in w:
-			if float(w[k3]) > 0.0 and total > 0.0:
-				out.append([int(k3), t[0], float(w[k3]) / total])
-	return out
-
-
-## D107: minimalna liczba kart w kubelku o danym udziale wagi.
-static func depth_needed(share: float) -> int:
-	if share >= 0.25:
-		return 4
-	return 3 if share >= 0.05 else 1
-
-
-func bucket_size(env_id: StringName, rarity: int, bad: bool) -> int:
-	var n := 0
-	for res: Resource in all(&"fate_cards"):
-		var c := res as FateCardDef
-		if c != null and c.rarity == rarity and c.is_bad == bad and c.pool_tags.has(env_id):
-			n += 1
-	return n
 
 
 ## Typy efektu z typami zagniezdzonymi (event_hook → effect).

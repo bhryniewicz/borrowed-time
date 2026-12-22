@@ -24,9 +24,6 @@ func _main() -> void:
 	var settings := root.get_node(^"/root/Settings")
 	settings.set(&"persist", false)
 	settings.set(&"path", TMP.path("test_settings.cfg"))
-	# D250: okna samouczka wylaczone w testach (kwestie jak dymki – stare testy nie czekaja na tutorial_next).
-	# Testy okna (test_tutorial_modal.gd) wlaczaja je w before_each i przywracaja w after_each.
-	(load("res://scripts/systems/tutorial_system.gd") as GDScript).set(&"modal_enabled", false)
 	var config: Variant = load("res://addons/gut/gut_config.gd").new()
 	var opts: Dictionary = config.get(&"options")
 	opts["dirs"] = TEST_DIRS

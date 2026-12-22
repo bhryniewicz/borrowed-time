@@ -1,12 +1,12 @@
 # SurvivorForm – jeden druk wyboru losu Ocalonego (PRZYDZIAŁ O-n), wygląd druków poziomów (autor 22.12.2026): arkusz
 # `fate_sheet_N` (art/v3/gen_fate_decree.py – poszarpany papier, bordowy pasek, przerywane pole pieczątki; każdy numer
-# ma inny brzeg) z otworem na zdjęcie, które leży pod papierem. Niżej nazwa, wiersz z liczbami (czas / utrzymanie),
-# jedno zdanie skutku i PRZYJĘTO z polem pieczątki. Pismo: krój dokumentów (DocFont). Opcja = słownik
-# z SurvivorOptions – druk nie zna listy opcji; nieznana dostaje nazwę z danych i puste zdjęcie.
-# Niedostępny: druk przygaszony, ODMOWA i w polu pieczątki odcisk z powodem.
-# Ruch: `unfold` – kartka wysuwa się z góry jak z drukarki (UNFOLD_S); najechanie – pozostałe druki przygasają,
-# a w polu pieczątki widać jej blady ślad; `stamp` – stempel spada, w chwili uderzenia sygnał `hit`,
-# zostaje odcisk; `withdraw` – odrzucony druk wjeżdża z powrotem. „Ogranicz ruch” – od razu stan końcowy.
+# ma inny brzeg) z otworem na zdjęcie, które leży pod papierem. Niżej nazwa, jedno zdanie skutku i samo pole
+# pieczątki – bez wiersza z ceną / czasem i bez PRZYJĘTO (autor 22.12.2026: „to jest nieważne”). Pismo: krój
+# dokumentów (DocFont). Opcja = słownik z SurvivorOptions – druk nie zna listy opcji; nieznana dostaje nazwę z danych
+# i puste zdjęcie. Niedostępny: druk przygaszony, a w polu pieczątki czerwony odcisk z powodem.
+# Wybór: klik w dowolne miejsce druku. Ruch: `unfold` – druk wjeżdża spod dolnej krawędzi ekranu; najechanie – druk
+# unosi się i pokazuje blady ślad pieczęci, pozostałe przygasają; `stamp` – stempel spada, w chwili uderzenia sygnał
+# `hit`, zostaje odcisk; `withdraw` – odrzucony druk zjeżdża w dół. „Ogranicz ruch” – od razu stan końcowy.
 class_name SurvivorForm
 extends Control
 
@@ -14,21 +14,18 @@ signal chosen(key: String)
 signal hit
 
 # układ arkusza – te same liczby co w gen_fate_decree.py
-const SIZE := Vector2(436, 800)
+const SIZE := Vector2(436, 764)
 const PHOTO := Rect2(28, 64, 386, 322)
 const PIC := Rect2(32, 67, 378, 315)  # zdjęcie pod papierem: tyle, ile widać w wydartym otworze
-const FIELD := Rect2(194, 624, 208, 118)  # przerywane pole pieczątki
+const FIELD := Rect2(117, 588, 208, 118)  # przerywane pole pieczątki
 const SHEETS: Array[StringName] = [&"fate_sheet_1", &"fate_sheet_2", &"fate_sheet_3"]
 const X := 36.0
 const W := 370.0
 const HEAD_Y := 23.0
 const TITLE := Rect2(36, 401, 370, 58)
-const NOTE := Rect2(36, 457, 370, 30)
-const DESC_END := 592.0  # opis kończy się nad kreską stopki
-const ACK_W := 140.0
+const DESC := Rect2(36, 459, 370, 97)  # do kreski stopki
 const TITLE_PX := 50  # stopnie pisma jak LevelOrderForm.TYPE
 const TITLE_MIN_PX := 28
-const NOTE_PX := 26
 const DESC_PX := 23
 const DESC_MIN_PX := 18
 const DESC_LEAD := 2
@@ -36,12 +33,14 @@ const FIT_MIN_PX := 16
 const PHOTO_CUT := 8.0  # ramka i zszywki starej odbitki `form_photo_*` zostają poza kadrem
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
-const UNFOLD_S := 0.38
+const LIFT := 14.0  # uniesienie i cień wskazanego druku jak na drukach poziomów
+const SHADOW_UP := Vector2(14, 28)
+const LIFT_PER_S := 9.0
+const UNFOLD_S := 0.34
 const FALL_S := 0.15
 const HOLD_S := 0.09
 const LIFT_S := 0.20
 const WITHDRAW_S := 0.28
-const STEP_PX := 6.0  # wysuwanie skokami (drukarka)
 const STAMP_PAD := 7.0
 const STAMP_DEG := -6.0
 const WHY_PX := 28
@@ -60,8 +59,10 @@ var muted := false
 var _anim := &""  # &"unfold" | &"stamp" | &"withdraw" | &"" (spoczynek)
 var _t := 0.0
 var _hit_sent := false
-var _clip: Control
-var _sheet: Control  # papier z treścią (przesuwany przy wysuwaniu)
+var _raise := 0.0  # 0 – leży, 1 – uniesiony
+var _body: Control  # druk razem z cieniem (jazda i uniesienie)
+var _shadow: TextureRect
+var _sheet: Control  # papier z treścią
 var _ghost: TextureRect
 var _tool: TextureRect
 
@@ -72,14 +73,12 @@ func _init(option: Dictionary = {}) -> void:
 	size = SIZE
 	custom_minimum_size = SIZE
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	# papier wysuwa się w oknie przycinania (zapas na cień)
-	_clip = _layer(self, "Clip")
-	_clip.size = SIZE + SHADOW
-	_sheet = _layer(_clip, "Sheet")
+	_body = _layer(self, "Body")
+	_sheet = _layer(_body, "Sheet")
 	_tool = UiAssets.boxed(&"undevil_stamp_tool", TOOL)
 	_tool.size = TOOL
 	_tool.visible = false
-	add_child(_tool)
+	_body.add_child(_tool)
 	mouse_entered.connect(func() -> void:
 		hovering = true
 		if interactive and available():
@@ -108,10 +107,6 @@ func _doc_text(no: int) -> String:
 	return tr("UI_FATE_NO_FMT").format({"n": no})
 
 
-func _ack_text() -> String:
-	return tr("UI_FORM_APPROVED")
-
-
 func _photo_texture() -> Texture2D:
 	var cut := AtlasTexture.new()
 	cut.atlas = UiAssets.texture(StringName("form_photo_%s" % str(opt.get("photo", "blank"))), Vector2i(PHOTO.size))
@@ -124,9 +119,9 @@ func _photo_texture() -> Texture2D:
 func _build() -> void:
 	var no := int(opt.get("no", 1))
 	var paper := UiAssets.texture(_sheets()[posmod(no - 1, _sheets().size())], Vector2i(SIZE))
-	var shade := LevelPaper.art(paper, Rect2(SHADOW, SIZE))
-	shade.modulate = Color(Pal.VOID, SHADOW_A)
-	_sheet.add_child(shade)
+	_shadow = LevelPaper.art(paper, Rect2(SHADOW, SIZE))
+	_shadow.modulate = Color(Pal.VOID, SHADOW_A)
+	_sheet.add_child(_shadow)
 	_sheet.add_child(LevelPaper.rect(PHOTO, Pal.VOID))
 	var photo := LevelPaper.art(_photo_texture(), PIC)
 	photo.name = "Photo"
@@ -137,14 +132,8 @@ func _build() -> void:
 	_sheet.add_child(LevelPaper.art(paper, Rect2(Vector2.ZERO, SIZE)))
 	_head(tr("UI_FORM_COMPANY"), HORIZONTAL_ALIGNMENT_LEFT)
 	_head(_doc_text(no), HORIZONTAL_ALIGNMENT_RIGHT)
-	_line(str(opt.get("name", "")), TITLE_PX, false, Pal.INK, TITLE)
-	var y := NOTE.position.y
-	var note := str(opt.get("line", ""))
-	if note != "":
-		var poor := str(opt.get("why", "")) == "no_sand"
-		_line(note, NOTE_PX, true, Pal.BLOOD if poor else Pal.SCAB, NOTE)
-		y = NOTE.end.y
-	_desc(Rect2(X, y + 2.0, W, DESC_END - y - 2.0))
+	_title(str(opt.get("name", "")))
+	_desc(DESC)
 	_foot()
 
 
@@ -154,11 +143,12 @@ func _head(s: String, align: HorizontalAlignment) -> void:
 	_sheet.add_child(l)
 
 
-## Jeden wiersz krojem dokumentów, zmniejszany, aż zmieści się w szerokości pola.
-func _line(s: String, px: int, bold: bool, col: Color, r: Rect2) -> void:
-	var l := LevelPaper.ink(s, px, col, r)
-	var f := DocFont.apply(l, px, bold)
-	while px > TITLE_MIN_PX and _text_w(f, s.to_upper(), px) > r.size.x:
+## Nazwa w jednym wierszu, zmniejszana, aż zmieści się w szerokości pola.
+func _title(s: String) -> void:
+	var px := TITLE_PX
+	var l := LevelPaper.ink(s, px, Pal.INK, TITLE)
+	var f := DocFont.apply(l, px)
+	while px > TITLE_MIN_PX and _text_w(f, s.to_upper(), px) > TITLE.size.x:
 		px -= 2
 	l.add_theme_font_size_override(&"font_size", px)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -174,12 +164,6 @@ func _desc(r: Rect2) -> void:
 
 
 func _foot() -> void:
-	var s := _ack_text() if available() else tr("UI_FORM_REFUSED")
-	var box := Vector2(ACK_W, FIELD.size.y)
-	var l := LevelPaper.body(s.to_upper(), Pal.INK, Rect2(Vector2(X, FIELD.position.y), box))
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_fit(l, s.to_upper(), NOTE_PX, FIT_MIN_PX, true, box)
-	_sheet.add_child(l)
 	if not available():
 		_why_stamp()
 		return
@@ -283,6 +267,8 @@ func _send_hit() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	var up := _anim == &"stamp" or (_anim == &"" and _lit())
+	_raise = move_toward(_raise, 1.0 if up and not Settings.reduce_motion else 0.0, delta * LIFT_PER_S)
 	match _anim:
 		&"unfold":
 			if _t >= UNFOLD_S:
@@ -293,22 +279,34 @@ func _process(delta: float) -> void:
 	_apply()
 
 
+func _lit() -> bool:
+	return hovering and interactive and available()
+
+
+## Droga od miejsca druku pod dolną krawędź ekranu (px druku – ekran bywa pomniejszony).
+func _way_out() -> float:
+	if not is_inside_tree():
+		return SIZE.y
+	var g := get_global_transform_with_canvas()
+	return maxf(SIZE.y, (get_viewport_rect().size.y - g.origin.y) / maxf(0.01, g.get_scale().y) + SHADOW_UP.y)
+
+
 func _apply() -> void:
-	var up := 0.0  # o ile kartka jest schowana (px w górę)
+	var away := 0.0  # 0 – na miejscu, 1 – cały pod dolną krawędzią ekranu
 	match _anim:
 		&"unfold":
-			var k := clampf(_t / UNFOLD_S, 0.0, 1.0)
-			up = size.y * (1.0 - (1.0 - pow(1.0 - k, 2.0)))
+			away = pow(1.0 - clampf(_t / UNFOLD_S, 0.0, 1.0), 3.0)
 		&"withdraw":
-			up = size.y * pow(clampf(_t / WITHDRAW_S, 0.0, 1.0), 2.0)
+			away = pow(clampf(_t / WITHDRAW_S, 0.0, 1.0), 2.0)
 		&"gone":
-			up = size.y
-	up = roundf(up / STEP_PX) * STEP_PX
-	_sheet.position = Vector2(0, -up)
-	_clip.visible = up < size.y
-	var lit := hovering and interactive and available()
+			away = 1.0
+	_body.position = Vector2(0, roundf(away * _way_out() - LIFT * smoothstep(0.0, 1.0, _raise)))
+	_body.visible = away < 1.0
+	if _shadow != null:
+		_shadow.position = SHADOW.lerp(SHADOW_UP, _raise)
+	var lit := _lit()
 	var dim := DIM_OFF if not available() else (DIM_OTHER if muted and _anim != &"stamp" else 0.0)
-	_clip.modulate = LevelPaper.shade(dim)
+	_sheet.modulate = LevelPaper.shade(dim)
 	var stamped := _anim == &"stamp" and _hit_sent and (Settings.reduce_motion or _t >= FALL_S + HOLD_S)
 	if _ghost != null:
 		_ghost.visible = stamped or lit

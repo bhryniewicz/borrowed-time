@@ -1,6 +1,6 @@
 # Sonda ekranu ROZPORZĄDZEŃ (wybór Kajdan, 23.12.2026): prawdziwa gra (main.tscn) z ofertą do zrzutu / filmu.
 # `--hover=i` – najechany druk, `--pick=i` – klik druku po PICK_AT, `--cards=n` – liczba druków (0 = z danych Kręgu),
-# `--picks=n` – wybory z rzędu, `--stage=n`, `--lang=pl|en`, `--rm`.
+# `--picks=n` – wybory z rzędu, `--stage=n`, `--lang=pl|en`, `--rm`, `--cursor` – kursor na filmie, jedzie płynnie.
 # Użycie: godot --path . res://tests/scenes/decree_probe.tscn --write-movie <out>.avi --fixed-fps 30 \
 #   --quit-after 200 -- --lang=pl --hover=0 --pick=1
 extends Node
@@ -9,26 +9,43 @@ const MAIN := preload("res://scenes/main/main.tscn")
 const OPEN_AT := 1.0
 const HOVER_AT := 2.4
 const PICK_AT := 4.2
+const REST := Vector2(1240, 640)
+const CURSOR_K := 9.0
 
 var _arg := {"hover": "-1", "pick": "-1", "cards": "0", "picks": "1", "stage": "1", "lang": "en"}
 var _t := 0.0
 var _opened := false
 var _clicked := false
+var _cursor: Node2D
 
 
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a == "--rm":
 			Settings.reduce_motion = true
+		elif a == "--cursor":
+			_add_cursor()
 		elif a.begins_with("--") and "=" in a:
 			_arg[a.get_slice("=", 0).trim_prefix("--")] = a.get_slice("=", 1)
-	(load("res://scripts/systems/tutorial_system.gd") as GDScript).set(&"modal_enabled", false)
 	Save.enabled = false
 	Settings.persist = false
-	Meta.tutorial_flags = {}
 	TranslationServer.set_locale(str(_arg["lang"]))
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
+
+
+func _add_cursor() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 120
+	add_child(layer)
+	_cursor = Node2D.new()
+	_cursor.position = REST
+	_cursor.draw.connect(func() -> void:
+		var pts := PackedVector2Array([Vector2(0, 0), Vector2(0, 30), Vector2(8, 23), Vector2(13, 34), Vector2(18, 32),
+			Vector2(13, 21), Vector2(23, 21)])
+		_cursor.draw_colored_polygon(Geometry2D.offset_polygon(pts, 3.0)[0], Pal.INK)
+		_cursor.draw_colored_polygon(pts, Pal.BONE))
+	layer.add_child(_cursor)
 
 
 func _setup() -> void:
@@ -50,9 +67,6 @@ func _offer() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
-	for n in find_children("*", "Control", true, false):
-		if n is TutorialHint:
-			(n as CanvasItem).visible = false
 	if not _opened and _t >= OPEN_AT:
 		_opened = true
 		_offer()
@@ -65,6 +79,9 @@ func _process(delta: float) -> void:
 	if at < 0 or at >= forms.size():
 		return
 	var p := forms[at].get_global_transform_with_canvas() * (forms[at].size * 0.5)
+	if _cursor != null:
+		_cursor.position = _cursor.position.lerp(p, 1.0 - exp(-CURSOR_K * delta))
+		p = _cursor.position
 	var click := pick >= 0 and _t >= PICK_AT and not _clicked
 	_clicked = _clicked or click
 	_mouse(p, click)

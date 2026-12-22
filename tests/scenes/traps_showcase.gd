@@ -15,9 +15,7 @@ var _ready_run := false
 
 func _ready() -> void:
 	Save.enabled = false
-	Meta.tutorial_flags = {}
 	Settings.persist = false
-	Settings.tutorial_skip = true
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 
@@ -39,7 +37,6 @@ func _setup() -> void:
 			trial += 1
 		var h := Run.helpers.add(cls, &"showcase")
 		GameAPI.decide({"id": "helper_assign", "params": {"helper": h.id, "machine": int(m["id"])}})
-	Meta.tutorial_flags = {}
 	_ready_run = true
 
 

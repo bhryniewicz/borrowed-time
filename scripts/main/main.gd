@@ -1,5 +1,5 @@
 # Korzen gry z ekranem: router ekranow, staly krok, F11, Audio, ScreenFX, przeplyw startu i menu (M12).
-# M1–M11: po life_settled ekran podsumowania (life_summary) → SCAR TREE → BEGIN LIFE (przeplyw postaci i Paktu wg
+# M1–M11: po life_settled ekran podsumowania (life_summary) → SCAR TREE → BEGIN LIFE (przeplyw postaci wg
 # GameAPI.between_screen – logika decyduje, router tylko pokazuje). Debug F1–F4, F6–F9 – tylko build debug
 # (OS.is_debug_build()), wylacznie przez GameAPI.decide (te same akcje co boty z --allow-debug); w release akcji
 # debug nie ma na liscie GameAPI.available_actions().
@@ -18,7 +18,6 @@ const FLOW_SCREENS := {
 	&"circle_unlock": "res://scenes/screens/level_select/circle_unlock.tscn",
 	&"character_select": "res://scenes/screens/character_select/character_select.tscn",
 	&"level_select": "res://scenes/screens/level_select/level_select.tscn",
-	&"pact_choice": "res://scenes/screens/pact_choice/pact_choice.tscn",
 }
 ## M12: ekrany menu (Grafik, kamien §5) – id -> scena.
 const MENU_SCREENS := {
@@ -175,13 +174,9 @@ func _on_screen_closed(p: Dictionary) -> void:
 		router.back()
 	elif FLOW_SCREENS.has(id) and router.current() == id:
 		router.back()
-	# Ekran Paktu bez wyboru postaci (1 odblokowana) – zycie startuje od razu.
-	if id == GameAPI.SCREEN_PACT_CHOICE and GameAPI.between_screen != GameAPI.SCREEN_CHARACTER_SELECT \
-			and GameAPI.state == GameAPI.STATE_BETWEEN_LIVES:
-		GameAPI.decide({"id": "begin_life"})
 
 
-## Ekran przeplywu M11 (plansza odblokowania, wybor postaci, wybor Paktu). Brak sceny – ta sama akcja logiki.
+## Ekran przeplywu M11 (plansza odblokowania, wybor postaci). Brak sceny – ta sama akcja logiki.
 func _show_flow(id: StringName, args: Dictionary) -> void:
 	var args2 := args.duplicate()
 	args2["selected"] = String(CharacterSystem.default_character())

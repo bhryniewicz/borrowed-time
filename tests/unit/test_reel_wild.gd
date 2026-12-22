@@ -7,7 +7,6 @@ func before_each() -> void:
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true
 	Meta.reset()
-	TutorialSystem.mark_all_seen()
 	GameAPI.start_life({"seed": 100})
 	Run.sand_ticks = DB.balance.s_to_ticks(100000.0)
 	DB.balance.override("reels.bonus.spins", 0)

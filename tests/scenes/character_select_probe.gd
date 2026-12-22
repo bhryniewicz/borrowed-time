@@ -71,10 +71,8 @@ func _ready() -> void:
 		elif a.begins_with("--press="):
 			_press = float(v)
 	Settings.persist = false
-	Settings.tutorial_skip = true
 	Save.enabled = false
 	Meta.reset()
-	Meta.tutorial_flags = {}
 	Meta.lives_played = 2
 	Meta.best_life_s = 312
 	Meta.character_goals = {"recruited_total": 6, "lives_by_character": {"condemned": 1, "penitent": 1}}

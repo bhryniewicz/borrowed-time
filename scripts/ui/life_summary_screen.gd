@@ -7,7 +7,7 @@
 # drukiem jeden przycisk (ArrowButton → `next_life`). Dane tylko z payloadu `life_settled` (= GameAPI.last_summary) –
 # nic nie liczy. Wejście: czerń → tło → druk → przycisk. Gdy nad podsumowaniem stoi plansza odblokowania postaci,
 # wejście czeka na jej zamknięcie. Klik / Enter / Esc / Spacja w trakcie – od razu gotowy ekran; tak samo „Ogranicz
-# ruch” i otwarty krok samouczka. Na gotowym ekranie `ui_accept` = przycisk „dalej”.
+# ruch”. Na gotowym ekranie `ui_accept` = przycisk „dalej”.
 class_name LifeSummaryScreen
 extends Control
 
@@ -105,7 +105,6 @@ func _ready() -> void:
 	_banner.modulate.a = 0.0
 	_build_next(page)
 	EventBus.screen_closed.connect(func(_p: Dictionary) -> void: _try_enter.call_deferred())
-	EventBus.tutorial_shown.connect(func(_p: Dictionary) -> void: _finish_for_tutorial.call_deferred())
 	_try_enter()
 	ScreenFit.attach(page)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
@@ -120,7 +119,7 @@ func _try_enter() -> void:
 	if not _waiting or not is_inside_tree() or _covered():
 		return
 	_waiting = false
-	if Settings.reduce_motion or not GameAPI.tutorial_active().is_empty():
+	if Settings.reduce_motion:
 		_finish_all()
 		return
 	_art_tw = create_tween()
@@ -152,11 +151,6 @@ func _finish_all() -> void:
 	_banner.modulate.a = 1.0
 	_next_btn.modulate.a = 1.0
 	_sheet.finish()
-
-
-func _finish_for_tutorial() -> void:
-	if not _waiting and not _done and not GameAPI.tutorial_active().is_empty():
-		_finish_all()
 
 
 static func _mmss(s: float) -> String:
@@ -195,21 +189,6 @@ func _build_sheet(page: Control) -> void:
 	_total()
 	if _won():
 		_sheet.add_stamp(LevelPaper.stamp(SummarySheet.FIELD.grow(-STAMP_PAD), STAMP_TILT), STAMP_WAIT_S, 0.0)
-	# samouczek modalny (D250): stałe pola
-	var top := BONUS_Y - 42.0
-	_zone(Rect2(SummarySheet.BAND_X, top, SummarySheet.SIZE.x - 2.0 * SummarySheet.BAND_X,
-		RULE_Y + RULE_H * (ROWS_MAX * 2 - 2) + 14.0 - top), ["summary_scars", "scars"])
-	_zone(TOTAL.grow(6), ["summary_score"])
-
-
-func _zone(r: Rect2, tags: Array) -> void:
-	var z := Control.new()
-	z.position = r.position
-	z.size = r.size
-	z.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_sheet.body().add_child(z)
-	for t: String in tags:
-		TutorialHint.tag(z, t)
 
 
 ## Napis tuszem (bez cienia); Silkscreen wielkimi literami.
@@ -327,9 +306,8 @@ func _build_next(page: Control) -> void:
 	_next_btn.focus_mode = Control.FOCUS_NONE  # jedyny przycisk – `ui_accept` obsługuje ekran
 	_next_btn.pressed.connect(func() -> void: GameAPI.decide({"id": "next_life"}))
 	_next_btn.position = Vector2(1920 - MARGIN, 1080 - MARGIN) - _next_btn.size
-	_next_btn.modulate.a = 0.0  # niewidoczny, ale na miejscu – cel samouczka ma prostokąt
+	_next_btn.modulate.a = 0.0  # niewidoczny, ale na miejscu
 	_next_btn.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	TutorialHint.tag(_next_btn, "scar_tree_button")  # krok samouczka wskazywał usunięty przycisk Drzewa Blizn
 	ScreenFit.mark(_next_btn, &"end", &"end")
 	page.add_child(_next_btn)
 
@@ -353,5 +331,5 @@ func _unhandled_input(e: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 	if busy():
 		_finish_all()
-	elif accept and GameAPI.tutorial_active().is_empty():
+	elif accept:
 		_next_btn.activate()

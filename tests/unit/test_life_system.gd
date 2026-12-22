@@ -19,8 +19,7 @@ func before_each() -> void:
 	Meta.reset()
 	tree = PerkTree.new()
 	tree.install()
-	rec = Recorder.new(["borrowed_minute_used", "sand_added", "scar_found", "scars_changed", "life_settled",
-		"demon_speech", "tutorial_shown"])
+	rec = Recorder.new(["borrowed_minute_used", "sand_added", "scar_found", "scars_changed", "life_settled"])
 
 
 func after_each() -> void:
@@ -86,8 +85,6 @@ func test_borrowed_minute_once() -> void:
 	assert_almost_eq(float(used["amount_s"]), 60.0, 0.001)
 	assert_eq(used["left"], 0)
 	assert_eq(rec.of("sand_added")[-1]["source"], "perk:borrowed_minute")
-	var said: Array = rec.of("demon_speech").filter(func(x: Dictionary) -> bool: return x["kind"] != "tutorial")
-	assert_eq(said.size(), 0, "21.12.2026: demon nie komentuje Borrowed Minute")
 	GameAPI.advance(DB.balance.s_to_ticks(61.0))
 	assert_false(Run.is_alive, "drugie zero – smierc")
 	assert_eq(rec.count("borrowed_minute_used"), 1)
@@ -197,13 +194,10 @@ func test_state_between_lives_actions() -> void:
 	assert_eq(snap["summary"]["life"], 1)
 
 
-func test_death_line_flavor_after_first_summary() -> void:
+func test_death_line_flavor() -> void:
 	var s1 := _idle_life(1, 60.0)
-	assert_eq(s1["demon_key"], "TUT_FIRST_SUMMARY")
-	assert_eq(s1["demon_flag"], "FIRST_SUMMARY")
-	var s2 := _idle_life(2, 60.0)
-	assert_true(String(s2["demon_key"]).begins_with("DEMON_DEATH_"))
-	var n := int(String(s2["demon_key"]).trim_prefix("DEMON_DEATH_"))
+	assert_true(String(s1["demon_key"]).begins_with("DEMON_DEATH_"))
+	var n := int(String(s1["demon_key"]).trim_prefix("DEMON_DEATH_"))
 	assert_between(n, 1, int(DB.balance.get_value("life.death_lines", 0)))
 
 
@@ -213,15 +207,13 @@ func test_flavor_stream_does_not_touch_game_state() -> void:
 	GameAPI.advance(200)
 	var a := Run.snapshot()
 	GameAPI.end_life(&"test")
-	Meta.tutorial_flags = {}
 	GameAPI.start_life({"seed": 11})
 	for i in 50:
 		Rng.randi_range(&"flavor", 1, 5)
 	GameAPI.advance(200)
 	var b := Run.snapshot()
-	for k in ["life", "speech", "tutorial"]:  # numer zycia i dymki przeniesione z poprzedniego testu – poza porownaniem
-		a.erase(k)
-		b.erase(k)
+	a.erase("life")  # numer zycia – poza porownaniem
+	b.erase("life")
 	assert_eq(JSON.stringify(a), JSON.stringify(b))
 
 

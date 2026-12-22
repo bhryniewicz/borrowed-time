@@ -9,9 +9,6 @@ func _run() -> void:
 	await _wait(0.3)
 	_panel = _find(get_tree().root)
 	GameAPI.start_life({"seed": 2})
-	for a in GameAPI.available_actions():
-		if a["id"] == &"skip_tutorial" and bool(a.get("enabled", false)):
-			GameAPI.decide({"id": "skip_tutorial", "params": a.get("params", {})})
 	await _wait(1.0)
 	if _shots == "":
 		await _film()

@@ -26,10 +26,8 @@ func _ready() -> void:
 	Settings.persist = false
 	Settings.content_warning_seen = true
 	Settings.intro_seen = true
-	Settings.tutorial_skip = true  # D250: samouczek modalny przykrywał zrzut
 	Save.enabled = false
 	Meta.reset()
-	Meta.tutorial_flags = {}
 	_setup_meta()
 	add_child(MAIN.instantiate())
 	_after.call_deferred()

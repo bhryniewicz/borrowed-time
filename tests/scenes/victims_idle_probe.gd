@@ -19,9 +19,7 @@ var _set := -1
 
 func _ready() -> void:
 	Save.enabled = false
-	Meta.tutorial_flags = {}
 	Settings.persist = false
-	(load("res://scripts/systems/tutorial_system.gd") as GDScript).set(&"modal_enabled", false)
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 
@@ -36,7 +34,6 @@ func _next() -> void:
 	for w: StringName in SETS[_set]:
 		Run.chute.summon(w, 1.0, &"probe")
 	Run.chute.shuffle_rings(&"probe")
-	Meta.tutorial_flags = {}
 
 
 func _process(delta: float) -> void:

@@ -140,7 +140,6 @@ func _timer_pos() -> Vector2:
 
 
 func _ready() -> void:
-	TutorialHint.tag(self, "hourglass")
 	for s: Signal in [EventBus.sand_changed, EventBus.sand_rate_changed, EventBus.alarm_started,
 			EventBus.alarm_ended, EventBus.pause_changed, EventBus.life_started, EventBus.settings_changed]:
 		s.connect(func(_p: Dictionary) -> void: refresh())

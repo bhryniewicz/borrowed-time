@@ -14,7 +14,6 @@ var helper: Dictionary = {}
 
 
 func _ready() -> void:
-	TutorialHint.tag(self, "helper_detail")  # samouczek modalny (D250)
 	theme_type_variation = &"PanelTip"
 	custom_minimum_size = Vector2(WIDTH, 0)
 	mouse_filter = Control.MOUSE_FILTER_STOP

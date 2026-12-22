@@ -5,7 +5,6 @@ extends GutTest
 const SCENE := preload("res://scenes/screens/scar_tree/scar_tree.tscn")
 
 var screen: ScarTreeScreen
-var _flags: Dictionary
 var _save_enabled := true
 var _persist := true
 
@@ -20,8 +19,6 @@ func before_each() -> void:
 	Settings.reset()
 	GameAPI.end_life(&"test")
 	Meta.reset()
-	_flags = Meta.tutorial_flags.duplicate()
-	Meta.tutorial_flags = {"FIRST_SCAR_TREE": true, "FIRST_PERK": true}
 	Meta.scars = 1000
 	screen = SCENE.instantiate() as ScarTreeScreen
 	add_child_autofree(screen)
@@ -30,7 +27,6 @@ func before_each() -> void:
 
 func after_each() -> void:
 	Meta.reset()
-	Meta.tutorial_flags = _flags
 	Settings.reset()
 	Save.enabled = _save_enabled
 	Settings.persist = _persist
@@ -106,10 +102,9 @@ func _check_fit(r: StaffFileRow, loc: String) -> void:
 
 
 func test_starts_with_open_perk_in_view() -> void:
-	var hints := get_tree().get_nodes_in_group(&"hint_scar_perk_open")
-	assert_gt(hints.size(), 0, "cel samouczka jest na ekranie")
-	for r: Node in hints:
-		assert_true(_page(screen.tab).shown.has((r as StaffFileRow).id), "cel samouczka tylko z otwartej kartki")
+	var open := _in_state(&"open")
+	assert_ne(open, "", "jest perk do kupienia")
+	assert_true(_page(screen.tab).shown.has(screen._first_open()), "pierwszy dostępny perk na otwartej kartce")
 	assert_true((screen.find_child("Tab_" + screen.tab, true, false) as StaffFileTab).active, "języczek podświetlony")
 
 
@@ -324,3 +319,16 @@ func test_keyboard_moves_and_buys() -> void:
 	screen._step_tab(1)
 	assert_ne(screen.tab, before, "prawo – następna kartka")
 	assert_eq(screen.hover, _page(screen.tab).shown[0], "pierwszy wiersz nowej kartki")
+
+
+## 22.12.2026: perki bez efektu (status placeholder) nie mają wierszy w aktach.
+func test_perks_without_effect_hidden() -> void:
+	var hidden := 0
+	for r: Resource in DB.all(&"perks"):
+		var def := r as PerkDef
+		if def.status == &"placeholder":
+			hidden += 1
+			assert_false(screen._rows.has(String(def.id)), String(def.id))
+		else:
+			assert_true(screen._rows.has(String(def.id)), String(def.id))
+	assert_gt(hidden, 0)

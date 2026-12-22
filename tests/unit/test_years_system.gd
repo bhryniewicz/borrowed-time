@@ -15,8 +15,6 @@ func before_each() -> void:
 	GameAPI.max_ticks = 0
 	Meta.reset()
 	GameAPI.start_life({"seed": 91})
-	Run.tutorial.skip_all()
-	Run.demon.clear()
 	ys = Run.years_sys
 	Hourglass.add_sand(DB.balance.s_to_ticks(3000.0), &"debug")
 

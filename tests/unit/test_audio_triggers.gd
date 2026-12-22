@@ -21,12 +21,10 @@ func test_every_trigger_maps_existing_sound() -> void:
 	var errs := DB.validate().filter(func(m: String) -> bool: return m.begins_with("audio.json"))
 	assert_eq(errs, [])
 	var sounds: Dictionary = DB.audio["sounds"]
-	assert_gt(sounds.size(), 55, "~60 dzwiekow (kamien M12 §2)")
+	assert_gt(sounds.size(), 45)
 	assert_eq((DB.audio["music"] as Dictionary).size(), 4, "4 petle")
 	for m: Resource in DB.all(&"machines"):
 		assert_true(sounds.has("machine_%s_work" % m.get(&"id")), "dzwiek pracy %s" % m.get(&"id"))
-	for r in ["card_r4", "card_r5", "card_r6", "card_r7"]:
-		assert_true(sounds.has(r), "D8j: osobne dzwieki rzadkosci")
 
 
 func test_every_sound_file_exists() -> void:
@@ -46,9 +44,6 @@ func test_every_sound_file_exists() -> void:
 
 
 func test_resolve_mapping() -> void:
-	assert_eq(AudioHub.resolve(&"card_revealed", {"rarity": 6, "is_bad": false}), ["card_r6"])
-	assert_eq(AudioHub.resolve(&"card_revealed", {"rarity": 2, "is_bad": false}), ["card_flip"])
-	assert_eq(AudioHub.resolve(&"card_revealed", {"rarity": 5, "is_bad": true}), ["card_bad"])
 	assert_eq(AudioHub.resolve(&"machine_cycle_started", {"def": "sand_cage"}), ["machine_sand_cage_work"])
 	assert_eq(AudioHub.resolve(&"victim_arrived", {"rare": false, "marked": true}), ["victim_marked"])
 	assert_eq(AudioHub.resolve(&"victim_arrived", {"rare": false, "marked": false}), ["victim_fall"])
@@ -89,10 +84,10 @@ func test_no_rng_stream_used() -> void:
 	Rng.set_seed(77)
 	var before := JSON.stringify(Rng.state())
 	var path := "res://__test_stream.wav"
-	(DB.audio["sounds"] as Dictionary)["card_r6"]["file"] = path
+	(DB.audio["sounds"] as Dictionary)["counter_buy"]["file"] = path
 	hub.set(&"_streams", {path: AudioStreamWAV.new()})
 	for i in 50:
-		EventBus.emit(&"card_revealed", {"rarity": 6, "is_bad": false})
+		EventBus.emit(&"counter_bought", {"item": "discount"})
 		hub.set(&"_last_ms", {})
 	hub.play_music("cellar_loop")
 	assert_gt(hub.played, 0)

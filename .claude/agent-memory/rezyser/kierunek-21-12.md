@@ -107,3 +107,19 @@
 - Gra zmienia kierunek: do usunięcia Zaplecze, Lombard Ciała, Klucze, Warsztat, Haki i Piec, drzewko Maszyny, dane kart, boty do balansu i ich testy. Zostają ikony i opisy perków. Złom będzie zdobywany na Maszynie. Perki: wybór z 3 druków (nowy / ulepszenie poziomu).
 - Plansza odblokowania postaci: tylko „Nowa postać odblokowana” + nazwa.
 - Higgsfield: saldo 0 kredytów (22.12) – autor chce go używać do ikon, gdy będą kredyty.
+
+## Decyzje autora 22.12.2026 – druga część dnia
+
+- **Usuwanie (autor: „totalnie”):** drzewko Maszyny, Zaplecze/Lombard/Klucze/Warsztat/Haki/Piec/Trofea – zrobione (commity bd8d0b6, cfbf70d). Etap 3 w toku: Koperty/Karty Losu/Ręka, **cały widok Paktów**, **wszystkie samouczki z demonem** („cały ten motyw nie będzie używany”), boty balansu. Ikony i opisy perków zostają.
+- **Wszystkie druki w jednym stylu** = druk poziomu z teczki (poszarpany kremowy papier, bordowy pasek „UNDEVIL INC.” + własne oznaczenie, tytuł/opis krojem `DocFont`). Wspólne zasady dla agentów: scratchpad `druki/WSPOLNE.md` (odtworzyć z tego opisu, jeśli zniknie). Akcje przez pole stempla, bez kamiennych przycisków na papierze.
+- **Start poziomu:** kliknięty druk wychodzi naprzód, stempel, gra – bez osobnej kartki (zrobione).
+- **Pauza:** jak menu główne, sztandar „Pauza”, bez papirusu, bez „Piasek stoi” (zrobione; „wygląda zajebiście”).
+- **Wybór perka:** zdjęcie na górze, „Nowy perk”/pieczątka ulepszenia pod zdjęciem, bez „Poziom 1 z 3”, wybór stemplem; nazwy robocze: sztandar „Premia Uznaniowa”, pasek „BENEFIT 7-n” (autor jeszcze nie wybrał).
+- **Los Ocalonego:** bez wiersza kosztu/czasu i bez „Przyjęto”; klik w cały druk; pieczątka po wyborze (świadomy wyjątek od „ceny zawsze widoczne”).
+- **Zasoby:** Złom = kowadło z młotem; ikony mają być dokładne jak ikony perków („mniej pikselowe”); duch – autor wciąż niezadowolony, czeka arkusz 4 propozycji. Krew i Dusze: ten sam rysunek w liczniku i na bębnie automatu.
+- **Korona na automacie:** nie czerwona – szara z klejnotami (robocza wersja w `poprawki/symbole/`, jeszcze nie w grze).
+- **Spowiednik:** poprzednia grafika autora przemalowana na zieleń łaski, wariant A (delikatne światło) – w grze (`art/v3/src/form_photo_confessor_zielony.png`). **Kat:** nowa grafika autora „zbyt generyczna” – potrzebna inna poza (nowa generacja).
+- **Kwit kredytu:** sam kwit z „+1:00” i licznikiem, bez opisu obok. **Plansza odblokowania postaci:** po namalowaniu pokazać kartę pracownika.
+- **Ekran Maszyn:** gniazda + druk „co robi / jak działa” – w pracy.
+- **Higgsfield:** 0,25 kredytu, plan darmowy, generowanie odrzucane – autor wielokrotnie prosi o użycie; za każdym razem mówić wprost i robić ręcznie.
+- Autor: „uruchom o wiele więcej agentów”.

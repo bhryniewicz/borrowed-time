@@ -20,8 +20,6 @@ func before_each() -> void:
 	Meta.reset()
 	Fx.install()
 	GameAPI.start_life({"seed": 93})
-	Run.tutorial.skip_all()
-	Run.demon.clear()
 	ys = Run.years_sys
 	fx = Run.effects
 	Hourglass.add_sand(DB.balance.s_to_ticks(3000.0), &"debug")
@@ -43,7 +41,7 @@ func _wear(id: StringName) -> void:
 func test_all_defs_valid() -> void:
 	var defs := YearsSystem.all_shackles()
 	assert_eq(defs.size(), DB.all(&"shackles").size())
-	assert_eq(defs.filter(func(d: ShackleDef) -> bool: return d.is_final).size(), 6)
+	assert_eq(defs.filter(func(d: ShackleDef) -> bool: return d.is_final).size(), 5)
 	for d in defs:
 		assert_eq(d._validate().size(), 0, "%s: %s" % [d.id, d._validate()])
 		for e in d.effects:
@@ -78,11 +76,6 @@ func test_dry_veins() -> void:
 func test_dull_blades() -> void:
 	_wear(&"dull_blades")
 	assert_almost_eq(fx.stat(&"machine_cycle_mult_verdict"), 1.3, 0.0001)
-
-
-func test_forged_envelopes() -> void:
-	_wear(&"forged_envelopes")
-	assert_eq(int(fx.stat(&"extra_bad_per_envelope")), 1)
 
 
 func test_crooked_die() -> void:
@@ -154,12 +147,6 @@ func test_deaf_sinners() -> void:
 	m.family = coil.family
 	fx.add_mod(&"trial_survive_add", &"add", 30.0, &"test")
 	assert_almost_eq(Run.resolve.trial_chance(m, null), 0.4, 0.0001, "Proba max 40%")
-
-
-func test_demon_folds() -> void:
-	_wear(&"demon_folds")
-	assert_true(fx.has_flag(&"envelopes_disabled"))
-	assert_eq(Run.envelopes.can_buy(&"grey")["why"], EnvelopeSystem.WHY_DISABLED)
 
 
 ## Q-184 (P-059 A, P-065): Bunt = utrzymanie obu klas ×3, pomocnicy pracuja (bez helpers_disabled).

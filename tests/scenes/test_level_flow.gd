@@ -16,7 +16,6 @@ func before_each() -> void:
 	Settings.reset()
 	Settings.persist = false
 	Settings.reduce_motion = true
-	Settings.tutorial_skip = true
 	Settings.content_warning_seen = true
 	Settings.intro_seen = true
 	Save.enabled = false
@@ -86,22 +85,6 @@ func _click(c: Control, double := false) -> void:
 	e.pressed = true
 	e.double_click = double
 	c._gui_input(e)
-
-
-func test_order_opens_pact_choice_from_circle_with_one_pact_rule() -> void:
-	_do("next_life")
-	(_top() as CharacterSelectScreen)._begin()
-	Meta.circle_unlocked = 9
-	for id: Variant in DB.balance.get_value("scar_tree.pact_order", []):
-		Meta.perks_owned.append(StringName(str(id)))
-	assert_true(ScarTreeSystem.pact_choice_needed(5))
-	var s := _top() as LevelSelectScreen
-	s._data = LevelEnterFlow.levels()
-	s._open_circle(5, false)
-	s.form(1).activate()
-	await wait_until(func() -> bool: return _router().current() == &"pact_choice", 5.0)
-	assert_eq(_router().current(), &"pact_choice")
-	assert_false(Run.is_alive)
 
 
 func _sample(closed: Array) -> LevelSelectScreen:

@@ -13,10 +13,7 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--state="):
 			_state = a.get_slice("=", 1)
-		if a == "--no-tutorial":  # zrzut bez okna samouczka (przyciemnienie + pauza)
-			(load("res://scripts/systems/tutorial_system.gd") as GDScript).set(&"modal_enabled", false)
 	Save.enabled = false
-	Meta.tutorial_flags = {}  # pierwsza kwestia demona na dolnym pasku
 	if _state == "reduced":
 		Settings.persist = false  # Q-266: sonda/test nie zapisuje pliku gracza
 		Settings.reduce_motion = true

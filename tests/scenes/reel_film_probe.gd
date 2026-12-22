@@ -75,7 +75,6 @@ func _ready() -> void:
 			var parsed: Variant = JSON.parse_string(kv.get_slice("=", 1))
 			DB.balance.override(kv.get_slice("=", 0), parsed if parsed != null else kv.get_slice("=", 1))
 	TranslationServer.set_locale(lang)
-	(load("res://scripts/systems/tutorial_system.gd") as GDScript).set(&"modal_enabled", false)
 	Save.enabled = false
 	Settings.persist = false
 	if _inject != "":  # podmiana payloadu – kod sondy bonusu (przed main.tscn, żeby zobaczyć payload przed UI)
@@ -110,9 +109,6 @@ func _exit_tree() -> void:
 
 func _setup() -> void:
 	GameAPI.start_life({"seed": _seed})
-	for a in GameAPI.available_actions():
-		if a["id"] == &"skip_tutorial" and bool(a.get("enabled", false)):
-			GameAPI.decide({"id": "skip_tutorial", "params": a.get("params", {})})
 
 
 func _mark(n: String) -> void:
@@ -120,12 +116,8 @@ func _mark(n: String) -> void:
 
 
 func _process(delta: float) -> void:
-	if Engine.get_process_frames() % 10 == 0:
-		for n in find_children("*", "Control", true, false):
-			if n is TutorialHint:
-				(n as CanvasItem).visible = false
 	if _lever == null:
-		for n in get_tree().get_nodes_in_group(&"hint_lever"):
+		for n in get_tree().root.find_children("*", "ReelLever", true, false):
 			_lever = n as ReelLever
 		if _lever != null:
 			_reels = _lever.get_parent().find_child("Reels", false, false) as ReelGrid

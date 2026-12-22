@@ -14,7 +14,6 @@ const RANGE_MAX := 1
 const SECONDS_PER_MINUTE := 60.0
 
 var effects: EffectSystem
-var demon: DemonSystem
 ## Liczniki zycia do podsumowania i premii.
 var trials_won: int = 0
 var trials_total: int = 0
@@ -31,9 +30,8 @@ var _sources: Array[Dictionary] = []
 var _sources_by_event: Dictionary = {}
 
 
-func _init(effect_system: EffectSystem, demon_system: DemonSystem) -> void:
+func _init(effect_system: EffectSystem) -> void:
 	effects = effect_system
-	demon = demon_system
 	_listen(&"trial_resolved", _on_trial)
 	_listen(&"victim_died", _on_processed)
 	_listen(&"victim_spared", _on_processed)
@@ -68,13 +66,6 @@ func dispose() -> void:
 ## Start zycia: piasek = start_sand (staty po efektach startu).
 func on_life_start() -> void:
 	Hourglass.start_life(DB.balance.s_to_ticks(effects.stat(&"start_sand")))
-
-
-## Po life_started (zdarzenia startu juz w dzienniku): kwestia samouczka przeniesiona z poprzedniego zycia
-## (np. TUT_FIRST_DEATH) wychodzi od razu.
-func after_life_started() -> void:
-	if demon != null:
-		demon.show_pending()
 
 
 func tick(_ticks: int = 1) -> void:
@@ -180,24 +171,18 @@ func settle(summary: Dictionary) -> Dictionary:
 	s["scars_after"] = Meta.scars
 	s["best_life_s"] = Meta.best_life_s
 	s["new_best"] = new_best
-	var line := _death_line()
-	s["demon_key"] = line["key"]
-	s["demon_flag"] = line["flag"]
+	s["demon_key"] = _death_line()
 	if total != 0:
 		EventBus.emit(&"scars_changed", {"delta": total, "scars": Meta.scars, "source": "life"})
 	return s
 
 
-## Kwestia demona na podsumowaniu: pierwszy raz TUT_FIRST_SUMMARY (samouczek), potem DEMON_DEATH_n ze strumienia
-## flavor (nie rusza strumieni gry).
-func _death_line() -> Dictionary:
-	var key := TutorialSystem.trigger_meta(&"FIRST_SUMMARY")
-	if key != "":
-		return {"key": key, "flag": "FIRST_SUMMARY"}
+## Kwestia demona na podsumowaniu: DEMON_DEATH_n ze strumienia flavor (nie rusza strumieni gry).
+func _death_line() -> String:
 	var n := int(DB.balance.get_value("life.death_lines", 0))
 	if n <= 0:
-		return {"key": "", "flag": ""}
-	return {"key": "DEMON_DEATH_%d" % Rng.randi_range(&"flavor", 1, n), "flag": ""}
+		return ""
+	return "DEMON_DEATH_%d" % Rng.randi_range(&"flavor", 1, n)
 
 
 ## when = {pole: [min|null, max|null]} – wszystkie pola summary w zakresach.

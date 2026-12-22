@@ -11,8 +11,6 @@ var log_b: String = TMP.path("test_life_b.jsonl")
 func before_each() -> void:
 	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
 	EventBus.disable_log()
-	if Run.demon != null:
-		Run.demon.clear()
 	GameAPI.max_ticks = 0
 	Meta.reset()
 
@@ -28,8 +26,6 @@ func after_each() -> void:
 ## dymkow demona (dymki przechodza do nastepnego zycia z carried: true – Q-034b – wiec sa stanem wejscia).
 func _reset_between_lives() -> void:
 	Meta.reset()
-	if Run.demon != null:
-		Run.demon.clear()
 
 
 ## Cale zycie tak jak runner: advance(1 s gry) + krok bota, do life_settled.

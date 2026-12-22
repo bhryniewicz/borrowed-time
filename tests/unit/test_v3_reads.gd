@@ -10,8 +10,6 @@ func before_each() -> void:
 	GameAPI.max_ticks = 0
 	Meta.reset()
 	GameAPI.start_life({"seed": 5})
-	Run.tutorial.skip_all()
-	Run.demon.clear()
 	ys = Run.years_sys
 
 
@@ -37,33 +35,11 @@ func test_demon_phase_from_data() -> void:
 
 func test_cellar_panel_fields() -> void:
 	var p: Dictionary = Run.snapshot()["cellar_panel"]
-	for k: String in ["build", "schematics", "helpers", "demon", "envelopes", "scar_tree"]:
+	for k: String in ["build", "schematics", "helpers", "demon", "scar_tree"]:
 		assert_true(p.has(k), k)
 	assert_eq(int(p["build"]["slots_total"]), Run.slots_total)
 	assert_eq(int(p["build"]["slots_free"]), Run.slots_total - Run.slots_used)
 	assert_eq(int(p["scar_tree"]["scars"]), Meta.scars)
 	assert_false(p.has("next_wave"), "NEXT WAVE usuniete 19.12.2026")
-	assert_eq(p["envelopes"]["n"], 1, "przed zakupem – numer pierwszego zakupu")
 	var dn: Dictionary = p["demon"]["next"]
-	assert_true(["fine_print", "schematic_offer", "counter_restock"].has(str(dn.get("kind", ""))))
-
-
-func test_cellar_panel_envelope_number_after_buy() -> void:
-	Run.blood = 5000
-	Hourglass.add_sand(DB.balance.s_to_ticks(600.0), &"debug")
-	var first := EnvelopeSystem.shop_defs()[0].id
-	GameAPI.decide({"id": "buy_envelope", "params": {"envelope": String(first)}})
-	var e: Dictionary = Run.snapshot()["cellar_panel"]["envelopes"]
-	assert_true(bool(e["open"]))
-	assert_eq(e["envelope"], String(first))
-	assert_eq(int(e["n"]), 1, "sesja – numer otwarcia")
-	for i in 10:
-		var st := str(Run.envelopes.session.get("state", ""))
-		if st == "":
-			break
-		var acts := GameAPI.available_actions().filter(func(a: Dictionary) -> bool:
-			return a["kind"] == GameAPI.KIND_ENVELOPE and bool(a["enabled"]) and a["id"] != &"reroll_envelope")
-		GameAPI.decide({"id": acts[acts.size() - 1]["id"], "params": acts[acts.size() - 1]["params"]})
-	e = Run.snapshot()["cellar_panel"]["envelopes"]
-	assert_false(bool(e["open"]))
-	assert_eq(int(e["n"]), 2, "po zakupie – NO. 2 nastepnego zakupu tej Koperty")
+	assert_eq(str(dn.get("kind", "")), "counter_restock")

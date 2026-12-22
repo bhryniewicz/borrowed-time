@@ -1,24 +1,23 @@
-# Jedyne wejscie decyzji (wym. 4, 5): UI, pomocnicy, samouczek i boty wolaja tylko GameAPI.
+# Jedyne wejscie decyzji (wym. 4, 5): UI, pomocnicy i boty wolaja tylko GameAPI.
 # decide(action: Dictionary) -> {ok, reason, result} (D45); available_actions() -> pelny ksztalt akcji.
 # Kontrakt akcji, zdarzen i snapshotu: docs/mechaniki/API.md.
 # Stany (M3): in_life (Run.is_alive) / between_lives (po rozliczeniu albo przed pierwszym zyciem). Miedzy zyciami
 # ekrany life_summary → (scar_tree) i akcje buy_perk, reset_tree, open/close_scar_tree, begin_life.
 # 21.12.2026 (StartFlow – scripts/systems/start_flow.gd): po rozliczeniu [character_unlock × n] → [circle_unlock × n]
 # (continue_unlock) → life_summary → (scar_tree) → next_life → character_select (choose_character) → level_select
-# (back_to_characters) → begin_life {character?, circle?, level?} → [pact_choice, Krag V+] → zycie.
+# (back_to_characters) → begin_life {character?, circle?, level?} → zycie.
 # M12: stan menu (STATE_MENU): menu glowne (main_menu_open – start gry, po MAIN MENU) i menu pauzy (menu_open,
-# pauza &"menu"); w menu tylko akcje kind "menu" (open_menu, resume, main_menu, quit, continue_run,
-# skip_tutorial, reset_tutorial) + start zycia / Drzewo Blizn z menu glownego. Zycie w toku: suspend() (zapis,
+# pauza &"menu"); w menu tylko akcje kind "menu" (open_menu, resume, main_menu, quit, continue_run)
+# + start zycia / Drzewo Blizn z menu glownego. Zycie w toku: suspend() (zapis,
 # systemy zdjete bez rozliczenia), resume_from_save(d) (CONTINUE). Akcje debug tylko w buildzie debug / symulacji.
 extends Node
 
 const REASON_NOT_AVAILABLE: StringName = &"not_available"
 const WHY_NO_LIFE: StringName = &"no_life"
+const WHY_NO_OFFER: StringName = &"no_offer"
 const WHY_DEBUG_ONLY: StringName = &"debug_only"
-const WHY_NO_SPEECH: StringName = &"no_speech"
 const KIND_DEBUG: StringName = &"debug"
 const KIND_WAIT: StringName = &"wait"
-const KIND_UI: StringName = &"ui"
 ## Akcje otwierajace/zamykajace ekrany decyzji (bez pauzy od D237). BotBase.legal() pomija je domyslnie (M2 §7: boty w
 ## headless nie otwieraja ekranu Budowy – build_machine jest dostepne bezposrednio).
 const KIND_SCREEN: StringName = &"screen"
@@ -37,37 +36,26 @@ const WHY_NO_PERKS: StringName = &"no_perks"
 ## M4: Sklep, krysztaly. Akcje kind counter/crystal widza boty.
 const KIND_COUNTER: StringName = &"counter"
 const KIND_CRYSTAL: StringName = &"crystal"
-## M5: ekran oferty demona (Drobny Druk; bez pauzy – D237). Akcja kind schematic: schematics_mark_seen.
+## M5: akcja kind schematic: schematics_mark_seen.
 const KIND_SCHEMATIC: StringName = &"schematic"
-const SCREEN_OFFER: StringName = &"offer"
 const WHY_NOT_YET: StringName = &"not_yet"
 const WHY_NO_CHOICE: StringName = &"no_choice"
 const WHY_CHOSEN: StringName = &"chosen"
-## D237 (14.11.2026): czas leci zawsze – ekrany zycia (build, offer) NIE pauzuja piasku. Pauza tylko: menu,
-## tutorial_modal, shackles, debug.
+## D237 (14.11.2026): czas leci zawsze – ekrany zycia (build) NIE pauzuja piasku. Pauza tylko: menu,
+## shackles, debug i pauzy automatu.
 ## M6: Alembik i pomocnicy – akcje kind survivor / helper widza boty.
 const KIND_SURVIVOR: StringName = &"survivor"
 const KIND_HELPER: StringName = &"helper"
 ## M7: Tlum (kind chute) – widza je boty.
 const KIND_CHUTE: StringName = &"chute"
-## M8: Koperty (kind envelope – zakup i sesja otwierania), Reka (kind hand), okno Reki (kind ui).
-const KIND_ENVELOPE: StringName = &"envelope"
-const KIND_HAND: StringName = &"hand"
-const WHY_NO_OFFER: StringName = &"no_offer"
-const WHY_NO_SESSION: StringName = &"no_session"
-const WHY_NOT_READY: StringName = &"not_ready"
-const WHY_HAND_CLOSED: StringName = &"hand_closed"
-const WHY_HAND_OPEN: StringName = &"hand_open"
 ## M9: Kajdany (kind shackle – widza je boty).
 const KIND_SHACKLE: StringName = &"shackle"
-## M11: ekrany miedzy zyciami (between_screen) i powody why_disabled postaci / Paktu.
+## M11: ekrany miedzy zyciami (between_screen) i powody why_disabled postaci.
 const SCREEN_CHARACTER_UNLOCK: StringName = &"character_unlock"
 const SCREEN_CHARACTER_SELECT: StringName = &"character_select"
-const SCREEN_PACT_CHOICE: StringName = &"pact_choice"
 ## 21.12.2026: wybor Kregu i poziomu, plansza nowego Kregu.
 const SCREEN_LEVEL_SELECT: StringName = &"level_select"
 const SCREEN_CIRCLE_UNLOCK: StringName = &"circle_unlock"
-const WHY_NO_PACT_CHOICE: StringName = &"no_pact_choice"
 const WHY_SCREEN: StringName = &"wrong_screen"
 ## M12 – menu, zapis zycia (ustawienia_i_zapis.md §4).
 const KIND_MENU: StringName = &"menu"
@@ -77,10 +65,7 @@ const MENU_MAIN: StringName = &"main"
 const PAUSE_MENU: StringName = &"menu"
 const WHY_NO_RUN: StringName = &"no_run"
 const WHY_RUN_SUSPENDED: StringName = &"run_in_progress"
-const WHY_TUTORIAL_OFF: StringName = &"tutorial_off"
 const WHY_DECISION_OPEN: StringName = &"decision_open"
-## Prawdziwe smierci (dymki demona przechodza na kolejne zycie – Q-034b): koniec piasku.
-const DEATH_REASONS: Array[StringName] = [&"sand_out"]
 
 ## > 0: advance() konczy zycie powodem &"max_ticks" po tylu tickach (runner: --max-ticks). 0 = bez limitu.
 var max_ticks: int = 0
@@ -89,15 +74,13 @@ var sim_mode: bool = false
 ## Podsumowanie ostatniego rozliczonego zycia (life_settled).
 var last_summary: Dictionary = {}
 ## Ekran miedzy zyciami: life_summary / scar_tree / "" (przed pierwszym zyciem albo w zyciu);
-## M11: character_unlock (kolejka pending_unlocks), pact_choice, character_select; 21.12.2026: circle_unlock
+## M11: character_unlock (kolejka pending_unlocks), character_select; 21.12.2026: circle_unlock
 ## (kolejka pending_circles), level_select.
 var between_screen: StringName = &""
 ## M11: postacie odblokowane w ostatnim rozliczeniu, ktorych plansze jeszcze czekaja (pierwsza = biezaca).
 var pending_unlocks: Array[StringName] = []
 ## Kregi otwarte w ostatnim rozliczeniu – plansze po postaciach (pierwszy = biezacy).
 var pending_circles: Array[int] = []
-## begin_life czekajace na wybor Paktu (StartFlow): {character, circle, level, seed?}; {} = brak.
-var pending_begin: Dictionary = {}
 ## M11: true = begin_life {character} przyjmuje tez zablokowane postacie (symulacja --allow-locked).
 var allow_locked: bool = false
 ## M11: > 0 = Krag (i poziom) kolejnych zyc ustalony z gory (runner --circle / --level) – bez blokady odblokowan.
@@ -129,11 +112,6 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 	menu_open = false
 	main_menu_open = false
 	_tree_from_menu = false
-	# Dymki demona (samouczek) przechodza na nowe zycie tylko po prawdziwej smierci (DEATH_REASONS; np.
-	# TUT_FIRST_DEATH).
-	# Q-034b: biezacy dymek konczy sie w starym zyciu zdarzeniem demon_speech_ended {reason: carried}, a w nowym
-	# wraca demon_speech z carried: true (metryki dymkow licza tylko carried == false).
-	var carry: Array = Run.demon.hand_over() if Run.demon != null and DEATH_REASONS.has(Run.end_reason) else []
 	var overrides: Variant = opts.get("overrides", {})
 	if overrides is Dictionary:
 		for path: Variant in overrides:
@@ -157,14 +135,12 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 		"character": character,
 		"circle": circle,
 		"level": maxi(1, level),
-		"demon_carry": carry,
 	})
 	last_summary = {}
 	between_screen = &""
 	pending_unlocks = []
 	pending_circles = []
-	pending_begin = {}
-	# M11: kolejnosc efektow startu – postac (character:<id>) → perki → Pakty (12 §2.6, 16 §2.3).
+	# M11: kolejnosc efektow startu – postac (character:<id>) → perki (12 §2.6).
 	var char_effects := CharacterSystem.apply(Run.effects, Run.character)
 	var perks: Array = []
 	for p in Run.effects.apply_life_start():
@@ -183,11 +159,9 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 		"perks": perks,
 		"character_effects": char_effects,
 		"start_machine": String(CharacterSystem.start_machine(Run.character)),
-		"pacts": ScarTreeSystem.active_pacts(Run.circle).map(func(x: StringName) -> String: return String(x)),
 	})
 	Hourglass.announce()
 	Run.start_floor()
-	Run.life.after_life_started()
 	Save.reset_autosave()
 	return {"ok": true, "life": Run.life_index, "seed": life_seed}
 
@@ -239,13 +213,7 @@ func available_actions() -> Array[Dictionary]:
 	if menu_open and alive:
 		GameMenu.pause_actions(out)
 		return out
-	if TutorialSystem.modal_active():  # D250: okno samouczka – tylko tutorial_next (+ Esc / quit)
-		GameMenu.tutorial_modal_actions(out, alive)
-		return out
 	out.append(_action(&"noop", KIND_WAIT, {}, {}, alive, why, "ACTION_NOOP"))
-	var has_speech := alive and Run.demon != null and not Run.demon.current.is_empty()
-	out.append(_action(&"dismiss_speech", KIND_UI, {}, {}, has_speech,
-		&"" if has_speech else (why if not alive else WHY_NO_SPEECH), "ACTION_DISMISS_SPEECH"))
 	var debug := OS.is_debug_build() or sim_mode
 	var dbg_ok := alive and debug
 	var dbg_why: StringName = &"" if dbg_ok else (why if not alive else WHY_DEBUG_ONLY)
@@ -272,10 +240,6 @@ func available_actions() -> Array[Dictionary]:
 		_overlay_actions(only)
 		only.append(_action(&"open_menu", KIND_MENU, {}, {}, true, &"", "ACTION_OPEN_MENU"))
 		return only
-	if alive and Run.envelopes != null and Run.envelopes.busy():
-		# M8: stol Koperty – tylko akcje sesji (kamien M8 §7 p. 11); od D237 piasek leci w trakcie sesji.
-		_session_actions(out)
-		return out
 	if alive and Run.credit != null and Run.credit.is_open():
 		out.append_array(Run.credit.actions())  # ekran Godziny na kredyt – tylko wziac albo zamknac
 		return out
@@ -285,18 +249,12 @@ func available_actions() -> Array[Dictionary]:
 		_schematic_actions(out)
 		_survivor_actions(out)
 		_helper_actions(out)
-		_m8_actions(out)
 		out.append_array(Run.credit.actions())
 		out.append_array(Run.trough.actions() + Run.reels.actions())  # P-100 A Koryto (API.md §2.8); automat pull_lever
 	if not alive:
 		_between_actions(out)
 		GameMenu.common_actions(out, true)
 	return out
-
-
-## D250: otwarte okno samouczka (pola jak tutorial_step) albo {} – UI sprawdza po otwarciu ekranu.
-func tutorial_active() -> Dictionary:
-	return TutorialSystem.active_json()
 
 
 ## M3, miedzy zyciami: begin_life, open/close_scar_tree, reset_tree, buy_perk (kazda definicja perka, takze
@@ -417,16 +375,8 @@ func _m4_actions(out: Array[Dictionary]) -> void:
 			out.append(ai)
 
 
-## Oferta demona na ekranie oferty (open_offer – bez pauzy, D237): od 21.12.2026 tylko Drobny Druk (Stol kreslarski
-## i oferta schematu usuniete – decyzja autora). schematics_mark_seen – zakladka Maszyn: nowe schematy z bonusu.
+## schematics_mark_seen – zakladka Maszyn: nowe schematy z bonusu.
 func _schematic_actions(out: Array[Dictionary]) -> void:
-	var open := Run.screen() != &""
-	var fp := Run.envelopes != null and Run.envelopes.fine_print_active()
-	var can_open := fp and not open
-	var ao := _action(&"open_offer", KIND_SCREEN, {}, {}, can_open,
-		&"" if can_open else (WHY_NO_OFFER if not fp else WHY_SCREEN_OPEN), "ACTION_OPEN_OFFER")
-	ao["preview"] = {"type": "fine_print" if fp else ""}
-	out.append(ao)
 	out.append(Run.schematics.mark_seen_action())  # schematics_mark_seen {} (+ ids w decide)
 
 
@@ -467,13 +417,9 @@ static func perk_options(def: PerkDef) -> Array[String]:
 func decide(action: Dictionary) -> Dictionary:
 	var id := StringName(str(action.get("id", "")))
 	var params: Dictionary = action.get("params", {}) if action.get("params", {}) is Dictionary else {}
-	if id == &"pact_choose" and params.has("pact") and params["pact"] == null:
-		params = params.duplicate()
-		params["pact"] = ""
 	var listed := StartFlow.begin_listed(params) if id == &"begin_life" else _find_listed(id, params)
 	if listed.is_empty() or not bool(listed.get("enabled", false)):
 		var why: String = String(listed.get("why_disabled", &"")) if not listed.is_empty() else "unlisted"
-		why = String(TutorialSystem.WHY_MODAL) if listed.is_empty() and TutorialSystem.modal_active() else why
 		EventBus.emit(&"action", {"id": String(id), "params": params, "ok": false, "reason": why})
 		return {"ok": false, "reason": String(REASON_NOT_AVAILABLE), "result": {"why_disabled": why}}
 	EventBus.emit(&"action", {"id": String(id), "params": params, "ok": true})
@@ -481,10 +427,6 @@ func decide(action: Dictionary) -> Dictionary:
 	match id:
 		&"noop":
 			pass
-		&"dismiss_speech":
-			result = {"dismissed": Run.demon.dismiss()}
-		&"tutorial_next":
-			result = TutorialSystem.next()
 		&"debug_add_sand":
 			Hourglass.add_sand(DB.balance.s_to_ticks(float(listed["params"]["s"])), &"debug")
 			result = {"sand_s": Hourglass.sand_s()}
@@ -507,15 +449,14 @@ func decide(action: Dictionary) -> Dictionary:
 		&"begin_life":
 			result = StartFlow.begin(params)
 		&"next_life", &"choose_character", &"back_to_characters", &"circle_seen", &"level_seen", \
-				&"continue_unlock", &"play_as", &"pact_choose":
+				&"continue_unlock", &"play_as":
 			result = StartFlow.decide(id, listed["params"])
 		&"open_scar_tree":
 			_tree_from_menu = main_menu_open
 			main_menu_open = false
 			between_screen = SCREEN_SCAR_TREE
 			EventBus.emit(&"screen_opened", {"id": String(SCREEN_SCAR_TREE), "machine": ""})
-			result = {"screen": String(SCREEN_SCAR_TREE),
-				"tutorial_key": TutorialSystem.trigger_meta(&"FIRST_SCAR_TREE")}
+			result = {"screen": String(SCREEN_SCAR_TREE)}
 		&"close_scar_tree":
 			between_screen = SCREEN_LIFE_SUMMARY if not last_summary.is_empty() and not _tree_from_menu else &""
 			EventBus.emit(&"screen_closed", {"id": String(SCREEN_SCAR_TREE)})
@@ -527,8 +468,7 @@ func decide(action: Dictionary) -> Dictionary:
 		&"buy_perk":
 			var perk := StringName(str(listed["params"]["perk"]))
 			var price := ScarTreeSystem.buy(perk)
-			result = {"perk": String(perk), "price": price, "scars": Meta.scars,
-				"tutorial_key": TutorialSystem.trigger_meta(&"FIRST_PERK")}
+			result = {"perk": String(perk), "price": price, "scars": Meta.scars}
 		&"reset_tree":
 			result = ScarTreeSystem.reset()
 			result["scars"] = Meta.scars
@@ -556,8 +496,6 @@ func decide(action: Dictionary) -> Dictionary:
 				if not d.legendary:
 					Run.schematics.grant(d.id, SchematicSystem.SOURCE_DEBUG)
 			result = {"bought": Run.schematics.bought.size()}
-		&"open_offer":
-			result = Run.envelopes.open_fine_print()
 		&"schematics_mark_seen":
 			result = Run.schematics.mark_seen(params.get("ids", null))
 		&"choose_perk_option":
@@ -587,36 +525,6 @@ func decide(action: Dictionary) -> Dictionary:
 		&"helper_dismiss":
 			Run.helpers.dismiss(Run.helpers.get_helper(int(listed["params"]["helper"])))
 			result = {"helper": int(listed["params"]["helper"])}
-		&"buy_envelope":
-			var bp2: Dictionary = listed["params"]
-			result = Run.envelopes.buy(StringName(str(bp2["envelope"])), bool(bp2.get("free", false)))
-		&"tear_envelope":
-			result = Run.envelopes.tear()
-		&"reveal_card":
-			result = Run.envelopes.reveal(int(listed["params"]["index"]))
-		&"reveal_all":
-			result = {"cards": Run.envelopes.reveal_all()}
-		&"pick_card":
-			result = Run.envelopes.pick(int(listed["params"]["index"]))
-		&"reroll_envelope":
-			result = Run.envelopes.reroll()
-		&"take_envelope":
-			result = Run.envelopes.take()
-		&"discard_for_hand":
-			result = Run.envelopes.discard_for_hand(int(listed["params"]["index"]))
-		&"sign_fine_print":
-			result = Run.envelopes.sign()
-		&"refuse_fine_print":
-			result = Run.envelopes.refuse()
-		&"play_card":
-			result = Run.hand.play(int(listed["params"]["index"]))
-			if not bool(result.get("ok", true)):
-				return {"ok": false, "reason": String(result["why"]), "result": {}}
-		&"open_hand", &"close_hand":
-			Run.hand.window_open = id == &"open_hand"
-			EventBus.emit(&"screen_opened" if Run.hand.window_open else &"screen_closed",
-				{"id": "hand", "machine": ""} if Run.hand.window_open else {"id": "hand"})
-			result = {"open": Run.hand.window_open}
 		&"pick_shackle":
 			result = Run.years_sys.pick_shackle(StringName(str(listed["params"]["shackle"])))
 		&"debug_set_circle":
@@ -625,8 +533,7 @@ func decide(action: Dictionary) -> Dictionary:
 			result = {"circle_unlocked": Meta.circle_unlocked}
 		&"trough_pick", &"trough_deepen": result = Run.trough.decide(id, listed["params"])
 		&"pull_lever", &"reels_survivor_pick", &"reels_class_power": result = Run.reels.decide(id, listed["params"])
-		&"open_menu", &"resume", &"main_menu", &"quit", &"continue_run", &"skip_tutorial", \
-				&"reset_tutorial":
+		&"open_menu", &"resume", &"main_menu", &"quit", &"continue_run":
 			var m := GameMenu.decide(id)
 			if m.has("ok"):
 				return m
@@ -665,84 +572,6 @@ func _helper_actions(out: Array[Dictionary]) -> void:
 		out.append(_action(&"helper_unassign", KIND_HELPER, {"helper": h.id}, {}, assigned,
 			&"" if assigned else HelperSystem.WHY_UNASSIGNED, "ACTION_HELPER_UNASSIGN"))
 		out.append(_action(&"helper_dismiss", KIND_HELPER, {"helper": h.id}, {}, true, &"", "ACTION_HELPER_DISMISS"))
-
-
-## M8: Koperty w zakladce (buy_envelope per Koperta sklepu; darmowa z Talii – params free: true, cost {} = FREE –
-## D89, D111), Drobny Druk (sign/refuse bez otwierania stolu – boty), Reka (play_card per karta, open/close_hand).
-func _m8_actions(out: Array[Dictionary]) -> void:
-	var env := Run.envelopes
-	for e in EnvelopeSystem.shop_defs():
-		# Darmowa (Talia) przed platna: _find_listed dopasowuje params {envelope, free: true} do niej, a {envelope}
-		# (bez free) – do platnej.
-		if Run.free_envelopes > 0 and EnvelopeSystem.free_choices().has(String(e.id)):
-			var cf := env.can_buy(e.id, true)
-			var af := _action(&"buy_envelope", KIND_ENVELOPE, {"envelope": String(e.id), "free": true}, {},
-				bool(cf["ok"]), cf["why"], "ACTION_BUY_ENVELOPE")
-			af["preview"] = {"free": Run.free_envelopes, "name_key": e.name_key, "mode": String(e.pick),
-				"cards": e.card_count, "bought": int(env.bought.get(e.id, 0))}
-			out.append(af)
-		var cb := env.can_buy(e.id)
-		var a := _action(&"buy_envelope", KIND_ENVELOPE, {"envelope": String(e.id)}, env.price(e.id), bool(cb["ok"]),
-			cb["why"], "ACTION_BUY_ENVELOPE")
-		a["preview"] = {"bought": int(env.bought.get(e.id, 0)), "name_key": e.name_key, "mode": String(e.pick),
-			"cards": e.card_count, "free": Run.free_envelopes if EnvelopeSystem.free_choices().has(String(e.id)) else 0}
-		out.append(a)
-	var fp := env.fine_print_active()
-	var why_fp: StringName = &"" if fp else WHY_NO_OFFER
-	var sa := _action(&"sign_fine_print", KIND_ENVELOPE, {}, {}, fp, why_fp, "ACTION_SIGN_FINE_PRINT")
-	if fp:
-		sa["preview"] = {"seals": int(env.fp_offer["seals"]), "left_s": env.fp_left_s()}
-	out.append(sa)
-	out.append(_action(&"refuse_fine_print", KIND_ENVELOPE, {}, {}, fp, why_fp, "ACTION_REFUSE_FINE_PRINT"))
-	var hs := Run.hand
-	for i in hs.cards.size():
-		var cp := hs.can_play(i)
-		var ap := _action(&"play_card", KIND_HAND, {"index": i}, {}, bool(cp["ok"]), cp["why"], "ACTION_PLAY_CARD")
-		var d := EnvelopeSystem.card_def(hs.cards[i]["card"])
-		ap["preview"] = d.to_json() if d != null else {}
-		out.append(ap)
-	out.append(_action(&"open_hand", KIND_UI, {}, {}, not hs.window_open, WHY_HAND_OPEN if hs.window_open else &"",
-		"ACTION_OPEN_HAND"))
-	out.append(_action(&"close_hand", KIND_UI, {}, {}, hs.window_open, &"" if hs.window_open else WHY_HAND_CLOSED,
-		"ACTION_CLOSE_HAND"))
-
-
-## M8: stol Koperty – tear_envelope (stan closed, v3), reveal_card per zakryta karta, reveal_all, pick_card
-## (Popielata), reroll_envelope (perk), take_envelope, discard_for_hand per karta rzedu (pelna Reka), sign/refuse.
-func _session_actions(out: Array[Dictionary]) -> void:
-	var env := Run.envelopes
-	var st: StringName = env.session.get("state", &"")
-	var n: int = (env.session.get("cards", []) as Array).size()
-	if st == EnvelopeSystem.ST_SIGN:
-		out.append(_action(&"sign_fine_print", KIND_ENVELOPE, {}, {}, true, &"", "ACTION_SIGN_FINE_PRINT"))
-		out.append(_action(&"refuse_fine_print", KIND_ENVELOPE, {}, {}, true, &"", "ACTION_REFUSE_FINE_PRINT"))
-		return
-	if st == EnvelopeSystem.ST_CLOSED:
-		# v3: Koperta zamknieta na stole – tylko CLICK TO TEAR IT OPEN (reroll/TAKE dopiero po rozerwaniu).
-		out.append(_action(&"tear_envelope", KIND_ENVELOPE, {}, {}, true, &"", "ACTION_TEAR_ENVELOPE"))
-		return
-	if st == EnvelopeSystem.ST_HAND_FULL:
-		for i in env.discard_options():
-			out.append(_action(&"discard_for_hand", KIND_ENVELOPE, {"index": i}, {}, true, &"", "ACTION_DISCARD_FOR_HAND"))
-		return
-	var any_hidden := false
-	for i in n:
-		var ok := env.can_reveal(i)
-		any_hidden = any_hidden or ok
-		if ok:
-			out.append(_action(&"reveal_card", KIND_ENVELOPE, {"index": i}, {}, true, &"", "ACTION_REVEAL_CARD"))
-	out.append(_action(&"reveal_all", KIND_ENVELOPE, {}, {}, any_hidden, &"" if any_hidden else WHY_NOT_READY,
-		"ACTION_REVEAL_ALL"))
-	if st == EnvelopeSystem.ST_PICK:
-		for i2 in n:
-			out.append(_action(&"pick_card", KIND_ENVELOPE, {"index": i2}, {}, true, &"", "ACTION_PICK_CARD"))
-	var cr := env.can_reroll()
-	var ar := _action(&"reroll_envelope", KIND_ENVELOPE, {}, {}, bool(cr["ok"]), cr["why"], "ACTION_REROLL_ENVELOPE")
-	ar["preview"] = {"left": maxi(0, int(Run.effects.stat(&"envelope_reroll_uses")) - env.reroll_used)}
-	out.append(ar)
-	var ready := env.can_take()
-	out.append(_action(&"take_envelope", KIND_ENVELOPE, {}, {}, ready, &"" if ready else WHY_NOT_READY,
-		"ACTION_TAKE_ENVELOPE"))
 
 
 ## M6, miedzy zyciami: One Stays – wybor klasy pomocnika na nastepne zycie (opcje z podsumowania).
@@ -817,12 +646,11 @@ func snapshot() -> Dictionary:
 	return {
 		"state": String(state), "screen": String(between_screen), "run": Run.snapshot(), "meta": Meta.to_dict(),
 		"overlay": String(overlay()),
-		"summary": last_summary.duplicate(true), "scar_tree": ScarTreeSystem.to_json(Run.circle),
+		"summary": last_summary.duplicate(true), "scar_tree": ScarTreeSystem.to_json(),
 		"circle_rules": _circle_rules_json(),
 		"characters": CharacterSystem.to_json(), "start_flow": StartFlow.to_json(),
 		"levels": LevelSystem.to_json(),
 		"menu": menu_json(),
-		"tutorial": tutorial_active(),
 		"actions": _actions_json(),
 	}
 
@@ -867,10 +695,6 @@ func _settle() -> Dictionary:
 	if Run.helpers != null:
 		Run.helpers.settle(summary)
 	_settle_m7(summary)
-	if Run.envelopes != null:
-		Run.envelopes.settle(summary)
-	if Run.hand != null:
-		Run.hand.settle(summary)
 	# M3: Blizny, liczniki, premie, Meta (scars, lives_played, totals, best_life_s, machines_known) – LifeSystem.
 	if Run.life != null:
 		summary = Run.life.settle(summary)
@@ -893,7 +717,6 @@ func _settle() -> Dictionary:
 
 ## M7: pola podsumowania (Kajdany, Zsyp, rzadcy, Naznaczeni) – API.md §4.5.
 func _settle_m7(summary: Dictionary) -> void:
-	summary["free_envelopes"] = Run.free_envelopes
 	if Run.years_sys != null:
 		Run.years_sys.settle(summary)
 	if Run.chute != null:

@@ -1,16 +1,15 @@
 # Stan biezacego zycia + instancje systemow (RefCounted) wolane w stalej kolejnosci z tick().
 # Czas tylko w tickach (TICK = DB.balance.tick_seconds). Zadnych wezlow, _process, Timer, Time (wym. 1, 2).
 # Kolejnosc ticku: Hourglass -> Years -> Chute -> Machine -> Resolve -> Survivor -> Helper
-#   -> Counter -> Envelope -> Schematic -> Demon -> Tutorial -> Life (docs/mechaniki/ARCHITEKTURA.md §Tick).
+#   -> Counter -> Credit -> Schematic -> Life.
 #   M2: Hourglass (osobno, pierwszy) -> effects -> chute -> machines (-> resolve) -> survivors -> streak
 #   M6: survivors (Alembik) -> helpers (pomocnicy) przed streak.
 #   M7: years_sys (Kajdany) zaraz po effects.
-#   -> trough (P-100 A: Koryto, wylaczone domyslnie) -> counter (M4: odnowienie oferty) -> envelopes (M8: Drobny Druk)
-#   -> credit (22.12.2026: oferta pozyczki) -> schematics -> demon -> tutorial -> life. HandSystem (M8)
-#   nie tickuje (Run.hand).
-#   victims/floor/resolve/profile nie tickuja (wolane przez chute/machines).
-#   Pauza (Hourglass.is_paused()) zatrzymuje systemy z runs_in_pause() == false; Demon i Tutorial tickuja dalej
-#   (dymki znikaja, samouczek nie czeka). tick_count plynie zawsze, life_time_ticks tylko poza pauza.
+#   -> trough (P-100 A: Koryto, wylaczone domyslnie) -> counter (M4: odnowienie oferty)
+#   -> credit (22.12.2026: oferta pozyczki) -> schematics -> life.
+#   victims/floor/resolve/profile/demon nie tickuja (wolane przez chute/machines).
+#   Pauza (Hourglass.is_paused()) zatrzymuje systemy z runs_in_pause() == false. tick_count plynie zawsze,
+#   life_time_ticks tylko poza pauza.
 # Zmiany stanu tylko przez GameAPI i systemy. Specyfikacja: docs/mechaniki/API.md §Run.
 # M12 (D29): zapis zycia w toku – Save.run_to_dict() koduje pola Run, Hourglass i kazdego systemu (SaveCodec);
 #   Save.on_tick() na koncu ticku liczy autosave.
@@ -51,14 +50,12 @@ var blood_total_earned: int = 0
 var souls_total_earned: int = 0
 ## Z10 (feedback 14.11.2026): Krew zebrana od ostatniej zamiany na piasek (stat blood_to_sand_s).
 var blood_sand_acc: int = 0
-var free_envelopes: int = 0
 ## Otwarte ekrany decyzji (stos id, np. [&"build"]) – akcje open_build / close_screen. Pauza: Hourglass.
 var screens: Array[StringName] = []
 ## Systemy RefCounted z metoda tick(ticks: int); kolejnosc listy = kolejnosc ticku.
 var systems: Array = []
 var effects: EffectSystem = null
 var demon: DemonSystem = null
-var tutorial: TutorialSystem = null
 var life: LifeSystem = null
 var floor_sys: FloorSystem = null
 var victims: VictimSystem = null
@@ -78,17 +75,13 @@ var credit: CreditSystem = null
 var schematics: SchematicSystem = null
 ## M9: Kajdany.
 var years_sys: YearsSystem = null
-## M8: Koperty i Karty Losu, Reka.
-var envelopes: EnvelopeSystem = null
-var hand: HandSystem = null
 ## P-100 A: Koryto (trough.enabled, domyslnie wylaczone).
 var trough: TroughSystem = null
 ## Automat 3×3 w prawym panelu (pull_lever; nie tickuje – poza systems, bez wplywu na gre).
 var reels: ReelSystem = null
 
 
-## Zeruje stan zycia i buduje systemy. opts: seed, life_index, character, circle, level,
-## demon_carry (dymki z poprzedniego).
+## Zeruje stan zycia i buduje systemy. opts: seed, life_index, character, circle, level.
 func start(opts: Dictionary = {}) -> void:
 	dispose_systems()
 	tick_count = 0
@@ -106,7 +99,6 @@ func start(opts: Dictionary = {}) -> void:
 	blood_total_earned = 0
 	blood_sand_acc = 0
 	souls_total_earned = 0
-	free_envelopes = 0
 	screens = []
 	run_seed = int(opts.get("seed", 0))
 	life_index = int(opts.get("life_index", Meta.lives_played + 1))
@@ -116,10 +108,8 @@ func start(opts: Dictionary = {}) -> void:
 	level_sand_mult = LevelSystem.sand_mult(level)
 	end_reason = &""
 	effects = EffectSystem.new()
-	var carry: Variant = opts.get("demon_carry", [])
-	demon = DemonSystem.new(carry if carry is Array else [])
-	tutorial = TutorialSystem.new(demon)
-	life = LifeSystem.new(effects, demon)
+	demon = DemonSystem.new()
+	life = LifeSystem.new(effects)
 	floor_sys = FloorSystem.new()
 	victims = VictimSystem.new(effects)
 	chute = ChuteSystem.new(victims, effects)
@@ -137,10 +127,8 @@ func start(opts: Dictionary = {}) -> void:
 	counter = CounterSystem.new(effects)
 	credit = CreditSystem.new()
 	schematics = SchematicSystem.new()
-	envelopes = EnvelopeSystem.new(effects, demon)
-	hand = HandSystem.new(effects)
 	systems = [effects, years_sys, chute, machines, survivors, helpers, streak, trough, counter,
-		envelopes, credit, schematics, demon, tutorial, life]
+		credit, schematics, life]
 	is_alive = true
 
 
@@ -158,7 +146,6 @@ func start_floor() -> void:
 	survivors.start_life()
 	helpers.start_life()
 	counter.start_life()
-	envelopes.start_life()
 	chute.start_life()
 
 
@@ -214,7 +201,7 @@ func spend(currency: StringName, amount: int, source: StringName) -> bool:
 	return true
 
 
-## M4: krysztaly do zapasu (Lada, perk Quartz Seed, karty M8) -> crystal_gained. machines_only = zapas tylko do
+## M4: krysztaly do zapasu (Lada, perk Quartz Seed) -> crystal_gained. machines_only = zapas tylko do
 ## Maszyn (nie do schematow – S4).
 func add_crystal(id: StringName, count: int, source: StringName, machines_only: bool = false) -> void:
 	if count <= 0:
@@ -358,7 +345,6 @@ func snapshot() -> Dictionary:
 		"survivors": survivors.survivors_json() if survivors != null else {},
 		"alembic": survivors.alembic_json() if survivors != null else {},
 		"helpers": helpers.to_json() if helpers != null else {},
-		"speech": demon.current_json() if demon != null else {},
 		"effects": effects.mods_json() if effects != null else [],
 		"scars_found": life.scars_found if life != null else 0,
 		"rescues_left": effects.rescues_left() if effects != null else 0,
@@ -367,13 +353,9 @@ func snapshot() -> Dictionary:
 		"credit": credit.to_json() if credit != null else {},
 		"schematics": schematics.to_json() if schematics != null else {},
 		"years_state": years_sys.to_json() if years_sys != null else {},
-		"free_envelopes": free_envelopes,
-		"envelopes": envelopes.to_json() if envelopes != null else {},
-		"hand": hand.to_json() if hand != null else {},
 		"demon": demon.state_json() if demon != null else {},
 		"demon_phase": demon.phase() if demon != null else 1,
 		"cellar_panel": CellarPanel.to_json() if is_alive and machines != null else {},
-		"tutorial": tutorial.to_json() if tutorial != null else {},
 	}
 	d.merge(Hourglass.snapshot())
 	return d

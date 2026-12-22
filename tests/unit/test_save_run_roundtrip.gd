@@ -7,7 +7,6 @@ const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
 
 const TMP := preload("res://tests/tmp_paths.gd")
 
-const BotBalanced := preload("res://scripts/sim/bots/bot_balanced.gd")
 var _run_path: String = TMP.path("test_run_roundtrip.json")
 var meta_path: String = TMP.path("test_save_roundtrip.json")
 var dir: String = TMP.path("test_save_roundtrip")
@@ -46,17 +45,17 @@ func after_each() -> void:
 	Settings.reset()
 
 
-## Krok bota jak sim_session (1 s gry + polityki) – zycie z Maszynami, Ocalonymi, Kopertami, pomocnikami.
+## Krok bota jak sim_session (1 s gry + wybor Kajdan) – zycie z Maszynami i pomocnikami.
 func _play(bot: BotBase, seconds: float) -> void:
 	var steps := int(seconds)
 	for i in steps:
 		if not Run.is_alive:
 			return
 		GameAPI.advance(DB.balance.s_to_ticks(1.0))
-		for m: StringName in [&"years_step", &"step", &"envelope_step", &"economy_step", &"schematic_step",
-				&"helper_step", &"trophy_step"]:
-			if Run.is_alive:
-				bot.call(m)
+		if Run.is_alive:
+			bot.years_step()
+		if Run.is_alive:
+			bot.step()
 
 
 static func _state_text(d: Dictionary) -> String:
@@ -69,7 +68,7 @@ static func _json_roundtrip(d: Dictionary) -> Dictionary:
 
 func test_all_systems_to_from_dict_identity() -> void:
 	GameAPI.start_life({"seed": 3})
-	var bot: BotBase = BotBalanced.new(3)
+	var bot: BotBase = BotRandom.new(3)
 	_play(bot, 120.0)
 	assert_true(Run.is_alive, "zycie trwa po 2 min")
 	assert_gt(Run.machines.instances.size(), 0)
@@ -82,7 +81,7 @@ func test_all_systems_to_from_dict_identity() -> void:
 	assert_eq(hash(_state_text(d2)), hash(text1), "hash pol systemow po round-tripie")
 	assert_eq(JSON.stringify(Run.snapshot()), snap_before, "snapshot identyczny")
 	var roots := Save.run_roots()
-	assert_true(roots.has("effects") and roots.has("machines") and roots.has("tutorial"), "korzenie = systemy Run")
+	assert_true(roots.has("effects") and roots.has("machines") and roots.has("life"), "korzenie = systemy Run")
 	for name: String in roots:
 		assert_true((d1["state"] as Dictionary).size() > 0, name)
 
@@ -94,7 +93,7 @@ func test_continue_deterministic() -> void:
 	_fresh()
 	EventBus.enable_log(a_path)
 	GameAPI.start_life({"seed": 5})
-	var bot_a: BotBase = BotBalanced.new(5)
+	var bot_a: BotBase = BotRandom.new(5)
 	_play(bot_a, 140.0)
 	var a_alive := Run.is_alive
 	var a_snap := JSON.stringify(Run.snapshot())
@@ -105,7 +104,7 @@ func test_continue_deterministic() -> void:
 	_fresh()
 	EventBus.enable_log(b_path)
 	GameAPI.start_life({"seed": 5})
-	var bot_b: BotBase = BotBalanced.new(5)
+	var bot_b: BotBase = BotRandom.new(5)
 	_play(bot_b, 70.0)
 	var d := _json_roundtrip(Save.run_to_dict())
 	assert_true(bool(GameAPI.resume_from_save(d)["ok"]))
@@ -132,8 +131,6 @@ func test_continue_deterministic() -> void:
 func _fresh() -> void:
 	if Run.is_alive:
 		GameAPI.end_life(&"test")
-	if Run.demon != null:
-		Run.demon.clear()
 	Meta.reset()
 
 
@@ -157,7 +154,7 @@ func test_fx_do_not_change_logic() -> void:
 	_fresh()
 	EventBus.enable_log(p1)
 	GameAPI.start_life({"seed": 9})
-	_play(BotBalanced.new(9), 90.0)
+	_play(BotRandom.new(9), 90.0)
 	EventBus.disable_log()
 	_fresh()
 	Settings.screen_shake = true
@@ -165,7 +162,7 @@ func test_fx_do_not_change_logic() -> void:
 	add_child_autofree(fx)
 	EventBus.enable_log(p2)
 	GameAPI.start_life({"seed": 9})
-	_play(BotBalanced.new(9), 90.0)
+	_play(BotRandom.new(9), 90.0)
 	EventBus.disable_log()
 	assert_gt(fx.shakes, 0, "wstrzasy wyzwolone")
 	assert_eq(Engine.time_scale, 1.0, "Engine.time_scale nietkniety")
@@ -223,7 +220,7 @@ func test_migration_stub() -> void:
 func test_main_menu_saves_and_continue_restores() -> void:
 	Save.enabled = true
 	GameAPI.start_life({"seed": 4})
-	var bot: BotBase = BotBalanced.new(4)
+	var bot: BotBase = BotRandom.new(4)
 	_play(bot, 30.0)
 	var tick := Run.tick_count
 	var sand := Run.sand_ticks

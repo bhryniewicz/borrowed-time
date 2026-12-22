@@ -40,7 +40,6 @@ func _ready() -> void:
 		elif a == "--entry":
 			_entry = true
 	TranslationServer.set_locale(lang)
-	(load("res://scripts/systems/tutorial_system.gd") as GDScript).set(&"modal_enabled", false)
 	Save.enabled = false
 	Settings.persist = false
 	_plan = _parse(spec)
@@ -50,9 +49,6 @@ func _ready() -> void:
 
 func _setup() -> void:
 	GameAPI.start_life({"seed": 1})
-	for a in GameAPI.available_actions():
-		if a["id"] == &"skip_tutorial" and bool(a.get("enabled", false)):
-			GameAPI.decide({"id": "skip_tutorial", "params": a.get("params", {})})
 
 
 static func _parse(spec: String) -> Array:
@@ -97,10 +93,6 @@ func _process(delta: float) -> void:
 			if n is ReelGrid:
 				_grid = n as ReelGrid
 		return
-	if Engine.get_process_frames() % 10 == 0:
-		for n in find_children("*", "Control", true, false):
-			if n is TutorialHint:
-				(n as CanvasItem).visible = false
 	if _grid.busy():
 		_t = 0.0
 		return

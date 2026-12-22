@@ -19,7 +19,6 @@ func _ready() -> void:
 			TranslationServer.set_locale(a.get_slice("=", 1))
 	Save.enabled = false
 	Settings.persist = false
-	Meta.tutorial_flags = {}
 	Settings.reduce_motion = false
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
@@ -27,7 +26,6 @@ func _ready() -> void:
 
 func _setup() -> void:
 	GameAPI.start_life({"seed": 3})
-	Meta.tutorial_flags = {}
 	Run.earn(&"blood", 485, &"probe")
 	Run.earn(&"souls", 120, &"probe")
 	Run.earn(&"scrap", 5, &"probe")

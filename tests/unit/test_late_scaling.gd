@@ -26,7 +26,7 @@ func test_same_tier_machine_x13() -> void:
 	assert_almost_eq(float(c1["sand_s"]), float(c0["sand_s"]) * g, 0.01)
 	assert_eq(int(c1["blood"]), ResolveSystem.round_currency(def.cost_blood * Run.effects.stat(&"build_cost_mult_verdict")
 		* Run.effects.stat(&"price_mult_all") * g))
-	assert_eq(int(c1["scrap"]), roundi(def.cost_scrap * g))
+	assert_eq(int(c1.get("scrap", 0)), roundi(def.cost_scrap * g))
 	# tier I nie liczy Maszyn tier II
 	var t1 := DB.machine(Run.machines.instances[0].def_id) as MachineDef
 	assert_eq(t1.tier, 1)

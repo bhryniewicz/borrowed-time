@@ -1,12 +1,10 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/main/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://scripts/main/game_loop.gd" id="2_loop"]
 [ext_resource type="Script" path="res://scripts/main/screen_router.gd" id="3_router"]
 [ext_resource type="Script" path="res://scripts/main/debug_overlay.gd" id="4_debug"]
-[ext_resource type="Script" path="res://scripts/ui/tutorial_hint.gd" id="5_hint"]
 [ext_resource type="PackedScene" path="res://scenes/ui/transition_layer.tscn" id="6_tr"]
-[ext_resource type="Script" path="res://scripts/ui/tutorial_modal.gd" id="7_tut"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -21,24 +19,6 @@ screens_parent = NodePath("../Screens")
 [node name="Transition" parent="ScreenRouter" instance=ExtResource("6_tr")]
 
 [node name="Screens" type="CanvasLayer" parent="."]
-
-[node name="Overlay" type="CanvasLayer" parent="."]
-layer = 10
-
-[node name="TutorialHint" type="Control" parent="Overlay"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("5_hint")
-
-[node name="TutorialModal" type="CanvasLayer" parent="."]
-process_mode = 3
-layer = 20
-script = ExtResource("7_tut")
 
 [node name="Debug" type="CanvasLayer" parent="."]
 layer = 100

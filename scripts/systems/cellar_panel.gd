@@ -1,18 +1,17 @@
-# Piwnica v3 J4 (autor 09.11.2026): linie stanu 6 kart kategorii prawego panelu
+# Piwnica v3 J4 (autor 09.11.2026): linie stanu kart kategorii prawego panelu
 # (NEXT WAVE usuniete 19.12.2026 – autor: licznik fali bez sensu; zegar fal zostaje wewnetrzny w ChuteSystem).
 # Tylko odczyt z istniejacych systemow – bez nowych zasad, bez losowania, bez zdarzen. Snapshot: run.cellar_panel.
 # Specyfikacja: docs/mechaniki/API.md §4 (cellar_panel). UI (Grafik) niczego nie liczy – bierze gotowe pola.
 class_name CellarPanel
 extends RefCounted
 
-const DEMON_FINE_PRINT: StringName = &"fine_print"
 const DEMON_RESTOCK: StringName = &"counter_restock"
 
 
 static func to_json() -> Dictionary:
 	return {
 		"build": build_json(), "schematics": schematics_json(), "helpers": helpers_json(), "demon": demon_json(),
-		"envelopes": envelopes_json(), "scar_tree": scar_tree_json(),
+		"scar_tree": scar_tree_json(),
 	}
 
 
@@ -61,51 +60,13 @@ static func helpers_json() -> Dictionary:
 	return {"count": hs.list.size(), "next": best, "alert": unpaid}
 
 
-## DEMON: najblizsze zdarzenie demona z czasem. Demon nie pobiera utrzymania („UPKEEP” z makiety) – najblizsze
-## odpowiedniki: oferta Drobnego Druku, odnowienie oferty Lady (oferta schematu usunieta 21.12.2026). kind =
-## fine_print | counter_restock; offer_open = oferta wlasnie wisi (dymek z przyciskiem).
+## DEMON: odnowienie oferty Sklepu (kind counter_restock) i faza wygladu.
 static func demon_json() -> Dictionary:
-	var cands: Array = []
-	if Run.envelopes != null and Run.envelopes.fp_next_tick > 0 \
-			and not (Run.effects != null and Run.effects.has_flag(&"envelopes_disabled")):
-		cands.append([DEMON_FINE_PRINT, DB.balance.ticks_to_s(maxi(0, Run.envelopes.fp_next_tick - Run.life_time_ticks))])
-	if Run.counter != null:
-		cands.append([DEMON_RESTOCK, DB.balance.ticks_to_s(maxi(0, Run.counter.restock_left_ticks))])
 	var next := {}
-	for c: Array in cands:
-		if next.is_empty() or float(c[1]) < float(next["left_s"]):
-			next = {"kind": String(c[0]), "left_s": float(c[1])}
-	var offer: Dictionary = Run.demon.state_json()["offer"] if Run.demon != null else {}
-	return {"next": next, "offer_open": not offer.is_empty(), "offer": offer,
-		"phase": Run.demon.phase() if Run.demon != null else 1}
-
-
-## ENVELOPES: typ i numer Koperty – otwarta sesja (numer otwarcia), inaczej ostatnio kupiona (numer nastepnego
-## zakupu), inaczej pierwsza dostepna w sklepie; free = darmowe z Talii.
-static func envelopes_json() -> Dictionary:
-	var env := Run.envelopes
-	if env == null:
-		return {"envelope": "", "n": 0, "free": 0, "alert": false}
-	var id: StringName = &""
-	var n := 0
-	var open := not env.session.is_empty()
-	if open:
-		id = env.session["envelope"]
-		n = int(env.opened.get(id, 0))
-	elif env.last_bought != &"":
-		id = env.last_bought
-		n = int(env.bought.get(id, 0)) + 1
-	else:
-		for e in EnvelopeSystem.shop_defs():
-			if bool(env.can_buy(e.id)["ok"]):
-				id = e.id
-				break
-		if id == &"" and not EnvelopeSystem.shop_defs().is_empty():
-			id = EnvelopeSystem.shop_defs()[0].id
-		n = int(env.bought.get(id, 0)) + 1
-	var d := EnvelopeSystem.env_def(id) if id != &"" else null
-	return {"envelope": String(id), "n": n, "name_key": d.name_key if d != null else "", "open": open,
-		"free": Run.free_envelopes, "alert": Run.free_envelopes > 0 or env.fine_print_active()}
+	if Run.counter != null:
+		next = {"kind": String(DEMON_RESTOCK),
+			"left_s": DB.balance.ticks_to_s(maxi(0, Run.counter.restock_left_ticks))}
+	return {"next": next, "phase": Run.demon.phase() if Run.demon != null else 1}
 
 
 ## PERK TREE: Blizny (Meta) i liczba perkow, na ktore stac. Drzewo w trakcie zycia tylko do odczytu – snapshot

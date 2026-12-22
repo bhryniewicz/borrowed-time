@@ -77,7 +77,7 @@ static func defs() -> Array[PerkDef]:
 	out.append(flock)
 	out.append(make(&"one_more_chance", &"capstone", 0, 80, [{"type": "extra_life_minute_once", "value": 30}],
 		[&"pact_of_hours", &"pact_of_flesh", &"pact_of_the_flock"], 2, &"waiting_for_effect"))
-	out.append(make(&"wax_seal", &"gamble", 4, 24, [{"type": "flag_set", "flag": "black_first_safe", "value": true}],
+	out.append(make(&"one_stays", &"helpers", 4, 24, [{"type": "flag_set", "flag": "helper_carryover", "value": true}],
 		[], 0, &"waiting_for_effect"))
 	return out
 

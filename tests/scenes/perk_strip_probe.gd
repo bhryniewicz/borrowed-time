@@ -20,11 +20,9 @@ const STEPS_V2 := [[3.2, "up", -1], [4.0, "up", -2], [4.8, "hover", -3], [5.6, "
 const STEPS_HOVER := [[1.5, "hover", 3]]
 const STEPS_V3 := [[2.4, "hover", 0], [2.8, "hover", 1], [3.2, "hover", 2], [3.6, "hover", 3], [4.2, "leave", 0],
 	[4.8, "upi", 0], [5.8, "upi", 4], [6.8, "upi", 4], [7.8, "upi", 7], [8.8, "hover", 7], [9.4, "leave", 0]]
-const DISMISS_EVERY_S := 0.5
 
 var _t := 0.0
 var _next := 0
-var _dismiss_t := 0.0
 var _real := false
 var _side := false
 var _steps: Array = STEPS
@@ -52,7 +50,6 @@ func _ready() -> void:
 		if a == "--reduced":
 			Settings.persist = false
 			Settings.reduce_motion = true
-	(load("res://scripts/systems/tutorial_system.gd") as GDScript).set(&"modal_enabled", false)
 	Save.enabled = false
 	if _real:
 		Meta.perks_owned = [&"sand_reserve", &"slow_grains", &"borrowed_minute", &"steady_hand", &"wax_seal",
@@ -70,12 +67,6 @@ func _setup() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
-	_dismiss_t += delta
-	if _dismiss_t >= DISMISS_EVERY_S:  # dymek demona chowa pasek – w sondzie odprawiamy kwestie
-		_dismiss_t = 0.0
-		for a: Dictionary in GameAPI.available_actions():
-			if a["id"] == &"dismiss_speech" and bool(a.get("enabled", false)):
-				GameAPI.decide({"id": "dismiss_speech"})
 	var strip := _strip()
 	if strip != null and strip.single_dot != _single:
 		strip.single_dot = _single

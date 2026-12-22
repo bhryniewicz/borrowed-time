@@ -1,4 +1,4 @@
-# Przejścia ekranów v3 (D185, E7): nakładka nad wszystkimi ekranami (CanvasLayer, warstwa nad Overlay samouczka).
+# Przejścia ekranów v3 (D185, E7): nakładka nad wszystkimi ekranami (CanvasLayer).
 # Słucha EventBus screen_opened / screen_closed i gra taśmę Animatora (assets/anim/transition/transition.tres:
 # sand 450 ms, ink 400 ms, veil 450 ms, hourglass 700 ms; kadr 640×360 skalowany do widocznego okna, LINEAR).
 # Ekran pod spodem zmienia się od razu (Piwnica/router reagują na to samo zdarzenie), dlatego nakładka chwyta
@@ -40,13 +40,9 @@ const BAR_PITCH := 112.0
 ## id ekranu (screen_opened/closed) → animacja (D185 przypisanie).
 const ANIM_BY_SCREEN := {
 	"scar_tree": &"ink",
-	"envelope": &"veil",
-	"hand": &"veil",
 	# zakładki prawego panelu (PanelTabs): krata piwnicy (17.12.2026, zamiast żaluzji)
 	"tab_machines": GATE, "tab_shop": GATE, "tab_alembic": GATE,
 }
-## Ręka – veil przyspieszony (450 → 300 ms).
-const SPEED_BY_SCREEN := {"hand": 1.5}
 ## Zapas na twardy limit blokady (s) ponad czas taśmy (czas klatek, ten sam co taśmy – nie zegar ścienny).
 const BLOCK_MARGIN_S := 0.05
 
@@ -122,7 +118,7 @@ func play_for(id: String, dir := -1) -> bool:
 			if opening:
 				_tab_open[id] = true
 		return play_gate(opening)
-	return play(ANIM_BY_SCREEN[id], float(SPEED_BY_SCREEN.get(id, 1.0)))
+	return play(ANIM_BY_SCREEN[id])
 
 
 ## Krata zakładek: `opening` – wejście do zakładki, inaczej powrót (krócej, cichszy stuk).

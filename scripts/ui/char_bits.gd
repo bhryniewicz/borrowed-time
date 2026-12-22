@@ -1,5 +1,5 @@
-# Klocki ekranów M11 (wybór postaci, plansza odblokowania, wybór Paktu – spec docs/grafika/ekrany/character_select.md,
-# character_unlock.md, pact_choice.md): żetony górnego paska, klawisze podpowiedzi, kropka rodziny, dither ×3,
+# Klocki ekranów M11 (wybór postaci, plansza odblokowania):
+# żetony górnego paska, klawisze podpowiedzi, kropka rodziny, dither ×3,
 # nazwa z auto-zmniejszeniem. Tylko formatowanie danych ze snapshotu (`characters[]`, API §4.9) –
 # nic nie liczy.
 class_name CharBits

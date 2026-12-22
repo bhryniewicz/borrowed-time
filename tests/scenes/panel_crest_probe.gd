@@ -26,7 +26,6 @@ var _extra: Array = []  # [[postać, ziarno]]
 
 
 func _ready() -> void:
-	(load("res://scripts/systems/tutorial_system.gd") as GDScript).set(&"modal_enabled", false)
 	for a in OS.get_cmdline_user_args():
 		if a == "--motion=reduced":
 			Settings.reduce_motion = true
@@ -43,7 +42,6 @@ func _ready() -> void:
 	EventBus.reels_class_power_resolved.connect(func(p: Dictionary) -> void: print("probe: resolved %s" % p))
 	Save.enabled = false
 	Settings.persist = false
-	Meta.tutorial_flags = {}
 	add_child(MAIN.instantiate())
 	var layer := CanvasLayer.new()
 	layer.layer = 120
@@ -53,13 +51,6 @@ func _ready() -> void:
 	_cursor.draw.connect(_draw_cursor)
 	layer.add_child(_cursor)
 	_run.call_deferred()
-
-
-func _process(_d: float) -> void:
-	if Engine.get_process_frames() % 10 == 0:
-		for n in find_children("*", "Control", true, false):
-			if n is TutorialHint:
-				(n as CanvasItem).visible = false
 
 
 func _wait(s: float) -> void:
@@ -85,9 +76,6 @@ func _run() -> void:
 func _life(id: String, deny: bool) -> void:
 	GameAPI.start_life({"seed": int(_seeds[id]), "character": id,
 		"overrides": {"reels.class_power.%s.max" % id: int(MAXES[id])}})
-	for a in GameAPI.available_actions():
-		if a["id"] == &"skip_tutorial" and bool(a.get("enabled", false)):
-			GameAPI.decide({"id": "skip_tutorial", "params": a.get("params", {})})
 	Run.sand_ticks = DB.balance.s_to_ticks(1800.0)
 	print("probe: %s %s" % [id, _cp()])
 	await _wait(0.8)

@@ -1,18 +1,7 @@
-# Drobne klocki Piwnicy J4 (pakiet J4-F): faza demona (D183, `run.demon_phase`), etykiety, kwadracik „coś czeka”.
+# Drobne klocki Piwnicy J4 (pakiet J4-F): etykiety, kwadracik „coś czeka”.
 # Nic nie liczy reguł.
 class_name J4Bits
 extends RefCounted
-
-
-## Faza demona 1–3 ze snapshotu (`run.demon_phase`, API.md §4.11 – mapowanie z etapu Niepokoju robi DemonSystem).
-static func demon_phase(snap: Dictionary) -> int:
-	return clampi(int(snap.get("demon_phase", 1)), 1, 3)
-
-
-## Id grafiki awatara: miniatura fazy v7 (`j4f_demon_mini_<nastrój>_p<n>`).
-static func demon_mini(phase: int, speaking := false) -> StringName:
-	return StringName("j4f_demon_mini_%s_p%d" % ["speaking" if speaking else "neutral",
-		clampi(phase, 1, 3)])
 
 
 static func label(text: String, variation: StringName = &"LabelLabel", color: Variant = null) -> Label:

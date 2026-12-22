@@ -9,7 +9,6 @@ func before_each() -> void:
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true
 	Meta.reset()
-	TutorialSystem.mark_all_seen()
 	_events = []
 	GameAPI.start_life({"seed": 100})
 	# duzo spinow w testach – piasek ponad koszt, zeby zycie nie skonczylo sie w petli

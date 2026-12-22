@@ -5,11 +5,10 @@
 #                     DEMON'S VOICE,
 #   VIDEO           – dźwignie (LeverToggle): FULLSCREEN, VSYNC, INTEGER SCALE, REDUCE MOTION, SCREEN SHAKE; WINDOW SIZE
 #                     (lista); krew zawsze pełna (D270 – bez ustawienia),
-#   CONTROLS        – klawisze (tylko odczyt), LANGUAGE (lista), TUTORIAL (`skip_tutorial` / `reset_tutorial`),
+#   CONTROLS        – klawisze (tylko odczyt), LANGUAGE (lista),
 #   CREDITS         – lista twórców (CreditsScreen.fill – ta sama co napisy końcowe po NEW CIRCLE UNLOCKED).
 # Na dole: numer buildu (`application/config/version`, brak → WORKING BUILD; D211 – jedyne miejsce buildu) i BACK.
 # Każda kontrolka → Settings.set_value(key, v) – zapis od razu, `settings_changed` (ruch reaguje na żywo).
-# Samouczek przez akcje `skip_tutorial` / `reset_tutorial` (zmieniają stan gry – kontrakt API §2.7).
 class_name SettingsScreen
 extends Control
 
@@ -41,7 +40,6 @@ func _ready() -> void:
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void:
 		if not _busy:
 			_rebuild.call_deferred())
-	EventBus.tutorial_reset.connect(func(_p: Dictionary) -> void: _rebuild.call_deferred())
 	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
 
@@ -238,29 +236,6 @@ func _build_controls() -> void:
 		langs.append(l2)
 		names.append(LOCALE_NAMES.get(l2, l2.to_upper()))
 	_row("UI_SETTINGS_LANGUAGE", _option(&"locale", langs, names))
-	var tut := UiBits.hbox(12)
-	var state := UiBits.label(tr("UI_OFF") if Settings.tutorial_skip else tr("UI_ON"), &"LabelTitle",
-		Pal.FLESH if Settings.tutorial_skip else Pal.BONE)
-	state.custom_minimum_size = Vector2(72, 0)
-	tut.add_child(state)
-	tut.add_child(_action_plaque(&"skip_tutorial", "UI_SETTINGS_TUTORIAL_OFF"))
-	tut.add_child(_action_plaque(&"reset_tutorial", "UI_SETTINGS_TUTORIAL_RESET"))
-	_row("UI_SETTINGS_TUTORIAL", tut)
-
-
-## Tabliczka akcji GameAPI (enabled / why_disabled z listy akcji; brak akcji – ukryta).
-func _action_plaque(id: StringName, key: String) -> PlaqueButton:
-	var a := MenuBits.find(id)
-	var b := PlaqueButton.make(tr(key), Vector2(220, 64))
-	b.seal = false
-	b.visible = not a.is_empty()
-	b.disabled = a.is_empty() or not bool(a.get("enabled", false))
-	b.tooltip_text = MenuBits.why_text(a)
-	b.pressed.connect(func() -> void:
-		var act := MenuBits.find(id)
-		if not act.is_empty() and bool(act.get("enabled", false)):
-			GameAPI.decide({"id": id, "params": act.get("params", {})}))
-	return b
 
 
 func _build_credits() -> void:

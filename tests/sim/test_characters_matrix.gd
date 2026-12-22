@@ -1,10 +1,9 @@
 extends GutTest
-# M11 §12 (headless): 5 postaci × bot krwawy × seed 1 – kazde zycie konczy sie (--allow-locked), argument
+# M11 §12 (headless): 5 postaci × bot losowy × seed 1 – kazde zycie konczy sie (--allow-locked), argument
 # --allow-locked w runnerze, ten sam seed + postac = identyczny dziennik.
 
 const TMP := preload("res://tests/tmp_paths.gd")
 
-const BotBloody := preload("res://scripts/sim/bots/bot_bloody.gd")
 const SESSION := "res://scripts/sim/sim_session.gd"
 var log_a: String = TMP.path("test_m11_a.jsonl")
 var log_b: String = TMP.path("test_m11_b.jsonl")
@@ -15,8 +14,6 @@ func before_each() -> void:
 	EventBus.disable_log()
 	if Run.is_alive:
 		GameAPI.end_life(&"test")
-	if Run.demon != null:
-		Run.demon.clear()
 	GameAPI.max_ticks = 0
 	GameAPI.allow_locked = true
 	Meta.reset()
@@ -32,25 +29,23 @@ func after_each() -> void:
 
 
 func _life(character: String, seed: int) -> Dictionary:
-	var bot: BotBase = BotBloody.new(seed)
+	var bot: BotBase = BotRandom.new(seed)
 	bot.between_step()
 	var r := GameAPI.decide({"id": "begin_life", "params": {"seed": seed, "character": character}})
 	assert_true(r["ok"], "begin_life %s" % character)
 	GameAPI.max_ticks = DB.balance.s_to_ticks(MAX_S)
 	while Run.is_alive:
 		GameAPI.advance(DB.balance.s_to_ticks(1.0))
-		for f: StringName in [&"years_step", &"step", &"envelope_step", &"economy_step", &"schematic_step",
-				&"helper_step", &"trophy_step"]:
-			if Run.is_alive:
-				bot.call(f)
+		if Run.is_alive:
+			bot.years_step()
+		if Run.is_alive:
+			bot.step()
 	return GameAPI.last_summary
 
 
-func test_five_characters_bloody_seed1() -> void:
+func test_five_characters_seed1() -> void:
 	for c in ["condemned", "butcher", "penitent", "gambler", "clockmaker"]:
 		Meta.reset()
-		if Run.demon != null:
-			Run.demon.clear()
 		var s := _life(c, 1)
 		assert_eq(s["character"], c)
 		assert_true(["sand_out", "max_ticks"].has(str(s["reason"])), "%s: zycie sie konczy (%s)" % [c, s["reason"]])
@@ -71,8 +66,6 @@ func test_determinism_m11() -> void:
 	var a := _life("clockmaker", 7)
 	EventBus.disable_log()
 	Meta.reset()
-	if Run.demon != null:
-		Run.demon.clear()
 	EventBus.enable_log(log_b)
 	var b := _life("clockmaker", 7)
 	EventBus.disable_log()

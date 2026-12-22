@@ -17,7 +17,6 @@ const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
 const X := 36.0  # tekst: od – do (px druku)
 const X_END := 570.0
-const HEAD := Rect2(X, 23, X_END - X, 24)
 # Pismo jak na druku poziomu (LevelOrderForm.TYPE): tytuł, liczba, etykieta, opis.
 const TITLE_PX := 50
 const VALUE_PX := 58
@@ -48,10 +47,24 @@ static func paper() -> Control:
 	return n
 
 
+## Cała karta (wybór postaci, plansza odblokowania): papier i nad nim pusta treść `Body` – wypełnia ją `fill`.
+static func card() -> Control:
+	var info := Control.new()
+	info.name = "Info"
+	info.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	info.size = paper_size() + SHADOW
+	info.add_child(paper())
+	var body := Control.new()
+	body.name = "Body"
+	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	body.size = paper_size()
+	info.add_child(body)
+	return info
+
+
 static func fill(body: Control, c: Dictionary) -> void:
 	var head := _row(body)
-	_band(head, body.tr("UI_FORM_COMPANY"), HORIZONTAL_ALIGNMENT_LEFT)
-	_band(head, body.tr("UI_CHAR_WORKER_FMT").format({"n": int(c.get("order", 0))}), HORIZONTAL_ALIGNMENT_RIGHT)
+	FormBand.add(head, body.tr("UI_CHAR_WORKER_FMT").format({"n": int(c.get("order", 0))}), X, X_END - X)
 	match layout:
 		2:
 			_personal(body, c)
@@ -85,11 +98,6 @@ static func _row(body: Control) -> Control:
 	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	body.add_child(n)
 	return n
-
-
-## Napis na bordowym pasku (Silkscreen 16, jak druk poziomu).
-static func _band(n: Control, t: String, align: HorizontalAlignment) -> void:
-	_place(n, silk(t, 16, Pal.BONE), HEAD, align, VERTICAL_ALIGNMENT_CENTER)
 
 
 ## Wersaliki tuszem w polu `r` (środek w pionie); za długie – mniejszy stopień, aż się zmieszczą.
@@ -187,11 +195,11 @@ static func _mod_text(n: Control, m: Dictionary, at: Vector2, w: float, mid_h :=
 static func _columns(body: Control, c: Dictionary) -> void:
 	var w := X_END - X
 	var top := _row(body)
-	_ink(top, body.tr("UI_CS_CLASS_POWER"), NOTE_PX, Pal.VOID, Rect2(X, 64, 250, 40), true)
-	var num := _ink(top, _charges(c), VALUE_PX, Pal.INK, Rect2(X_END - 90, 62, 90, 52), true,
+	_ink(top, body.tr("UI_CS_CLASS_POWER"), NOTE_PX, Pal.VOID, Rect2(X, 69, 250, 40), true)
+	var num := _ink(top, _charges(c), VALUE_PX, Pal.INK, Rect2(X_END - 90, 68, 90, 52), true,
 		HORIZONTAL_ALIGNMENT_RIGHT)
 	var num_w := DocFont.BOLD.get_string_size(num.text, HORIZONTAL_ALIGNMENT_LEFT, -1, VALUE_PX).x
-	_ink(top, body.tr("UI_CS_CHARGES"), NOTE_PX, Pal.VOID, Rect2(X + 250, 64, w - 250 - num_w - 14, 40), true,
+	_ink(top, body.tr("UI_CS_CHARGES"), NOTE_PX, Pal.VOID, Rect2(X + 250, 69, w - 250 - num_w - 14, 40), true,
 		HORIZONTAL_ALIGNMENT_RIGHT)
 	var power := _row(body)
 	_ink(power, _power_name(c), TITLE_PX, Pal.INK, Rect2(X, 114, w, 58))

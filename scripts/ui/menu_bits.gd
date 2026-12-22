@@ -168,6 +168,6 @@ static func mmss(s: float) -> String:
 
 
 ## Blip demona przy pisaniu – wyrzucony 21.12.2026 (decyzja autora: pikselowe „pikanie” głosu demona niepotrzebne;
-## pliki w assets/sfx/_nieuzywane/). Funkcja zostaje jako no-op, bo wołają ją dymki (intro, samouczek, pasek demona).
+## pliki w assets/sfx/_nieuzywane/). Funkcja zostaje jako no-op, bo woła ją intro.
 static func blip(_text: String, _idx: int) -> void:
 	pass

@@ -20,7 +20,7 @@ from cut_perk_icons import CELLS
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets/ui/perk_pick/icons"
-CANVAS, MAX, FIELD = 80, 72, 60  # FIELD – pożądany pierwiastek z pola ramki ikony
+CANVAS, MAX, FIELD = 80, 67, 57  # FIELD – pożądany pierwiastek z pola ramki ikony
 TOK = {t["name"]: tuple(int(t["value"][i:i + 2], 16) for i in (1, 3, 5))
        for t in json.load(open(ROOT / "assets/palette/tokens.json"))["color"]["tokens"] if len(t["value"]) == 7}
 # rampy: (jasność źródła, od której zaczyna się odcień, token)

@@ -4,6 +4,9 @@
 # Użycie: godot --path . res://tests/scenes/machines_tab_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 3 -- [--hover=<machine_id>] [--poor] [--sweep] [--all] [--locale=pl]
 #   --hover – najechanie i klik w eksponat (wybór: scena + karta-pergamin z BUILD albo stanem bez schematu);
+#   --build=a,b – te Maszyny stoją już w Piwnicy; --slots=n – tyle odblokowanych gniazd;
+#   --inst=<machine_id> – karta stojącej sztuki; --four=<machine_id> – jej koszt dostaje czwarty składnik (Złom);
+#   --hot – samo najechanie, bez kliku;
 #   --all – wszystkie schematy odblokowane (komplet ikon Maszyn);
 #   --poor – bez dosypanych zasobów; --sweep (film): kursor po kilku Maszynach (najechanie, wybór), BUILD na karcie
 #   gotowej, powrót do Piwnicy.
@@ -20,6 +23,11 @@ var _poor := false
 var _sweep := false
 var _all := false
 var _locale := ""
+var _stand: PackedStringArray = []
+var _slots := 0
+var _inst := &""
+var _four := &""
+var _hot := false
 var _t := 0.0
 var _steps: Array = []
 var _cursor: Control
@@ -27,10 +35,19 @@ var _target := Vector2(700, 1000)
 
 
 func _ready() -> void:
-	(load("res://scripts/systems/tutorial_system.gd") as GDScript).set(&"modal_enabled", false)
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--hover="):
 			_hover = StringName(a.get_slice("=", 1))
+		elif a.begins_with("--build="):
+			_stand = a.get_slice("=", 1).split(",")
+		elif a.begins_with("--slots="):
+			_slots = int(a.get_slice("=", 1))
+		elif a.begins_with("--inst="):
+			_inst = StringName(a.get_slice("=", 1))
+		elif a.begins_with("--four="):
+			_four = StringName(a.get_slice("=", 1))
+		elif a == "--hot":
+			_hot = true
 		elif a == "--poor":
 			_poor = true
 		elif a == "--all":
@@ -40,11 +57,9 @@ func _ready() -> void:
 		elif a.begins_with("--locale="):
 			_locale = a.get_slice("=", 1)
 	Save.enabled = false
-	Meta.tutorial_flags = {}
 	Settings.persist = false
 	if _locale != "":
 		Settings.set_value(&"locale", _locale)
-	Settings.set_value(&"tutorial_skip", true)
 	add_child(MAIN.instantiate())
 	_build.call_deferred()
 
@@ -57,6 +72,17 @@ func _build() -> void:
 		Run.scrap = 10
 	if _all:
 		GameAPI.decide({"id": "debug_buy_schematics"})
+	if _slots > 0:
+		Run.slots_total = _slots
+	for id in _stand:
+		Run.schematics.grant(StringName(id), &"debug")
+		Run.machines.build(StringName(id), true)
+	if _four != &"":
+		(DB.machine(_four) as MachineDef).cost_scrap = 6  # dziś Złom jest wyzerowany w danych – próba miejsca
+	var seen: Array = []
+	for n: Dictionary in (Run.snapshot().get("schematics", {}) as Dictionary).get("nodes", []):
+		seen.append(str(n.get("id", "")))
+	GameAPI.decide({"id": "schematics_mark_seen", "params": {"ids": seen}})
 	var tabs := find_children("*", "PanelTabs", true, false)[0] as PanelTabs
 	tabs.open(&"machines")
 	if _sweep:
@@ -67,7 +93,7 @@ func _build() -> void:
 		_cursor = _Cursor.new()
 		_cursor.position = _target
 		layer.add_child(_cursor)
-	elif _hover != &"":
+	elif _hover != &"" or _inst != &"":
 		_hover_later.call_deferred()
 
 
@@ -75,8 +101,15 @@ func _hover_later() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var ms := _screen()
-	if ms != null:
-		ms.call(&"hover", _hover)
+	if ms == null:
+		return
+	if _inst != &"":
+		for m in Run.machines.instances:
+			if m.def_id == _inst:
+				ms.call(&"press", _inst, m.id)
+		return
+	ms.call(&"hover", _hover)
+	if not _hot:
 		ms.call(&"press", _hover)
 
 

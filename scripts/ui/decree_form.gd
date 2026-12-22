@@ -1,6 +1,6 @@
 # DecreeForm – jeden druk ROZPORZĄDZENIA (dawna karta Kajdan; autor 23.12.2026: „nie kajdany, tylko rozporządzenia, że
 # przesadzamy z naszą pracą”). Układ, pismo i ruch druku losu Ocalonego (SurvivorForm), własne arkusze `decree_sheet_N`
-# i oznaczenie ROZPORZĄDZENIE 13-n; bez wiersza z liczbami (są w opisie), w stopce PRZYJĘTO DO WIADOMOŚCI.
+# i oznaczenie ROZPORZĄDZENIE 13-n; liczby są w opisie, w stopce samo pole pieczątki.
 # Zdjęcie = wycinek ikony z danych (ShackleDef.icon, bez jej czerwonej ramki).
 # Opcja: {key, no, name, desc, icon, enabled, why, why_text}.
 class_name DecreeForm
@@ -17,10 +17,6 @@ func _sheets() -> Array[StringName]:
 
 func _doc_text(no: int) -> String:
 	return tr("UI_DECREE_NO_FMT").format({"n": no})
-
-
-func _ack_text() -> String:
-	return tr("UI_DECREE_ACK")
 
 
 func _photo_texture() -> Texture2D:

@@ -1,8 +1,8 @@
 # Ekrany jako dzieci CanvasLayer/Screens w main.tscn. show(id) instancjuje ekran z rejestru, back() wraca o poziom
 # (Esc). Router nie pauzuje piasku (D237: czas leci zawsze; pauzy menu/nakladek robi logika).
 # instances_created – licznik instancji (test headless: zycie bez zadnej sceny).
-# M12: kazda zmiana ekranu na szczycie -> EventBus screen_changed {id, from, depth} (muzyka per ekran – Audio,
-# Analityk/samouczek). Esc (ui_cancel): back(); na ekranie bazowym zdarzenie idzie dalej (main.gd – menu pauzy).
+# M12: kazda zmiana ekranu na szczycie -> EventBus screen_changed {id, from, depth} (muzyka per ekran – Audio).
+# Esc (ui_cancel): back(); na ekranie bazowym zdarzenie idzie dalej (main.gd – menu pauzy).
 # E7 (D185): dziecko `Transition` (scenes/ui/transition_layer.tscn) – przejścia v3 nad ekranami; słucha EventBus
 # screen_opened/closed samo, API routera bez zmian, pauza piasku bez zmian.
 class_name ScreenRouter

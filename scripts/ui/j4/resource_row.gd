@@ -8,7 +8,7 @@
 # Krew/Dusze i rząd małych walut
 # z v4 usunięte (§6).
 # 18.12.2026 (decyzje autora): ikony walut nie są już wpieczone w ramę – malowane sprite'y 22×24 ×2 (Nearest, 21
-# tokenów; od 22.12.2026 art/v3/gen_resource_icons_v3.py, 44×48 ×1, trzecia = Złom: kowadło)
+# tokenów; od 22.12.2026 art/v3/gen_symbols_pixel.py: rysunki symboli automatu, 66×60 ×1)
 # nad slotem liczby, mniejsze niż dawne, z większym
 # odstępem od górnej krawędzi ramki (kolumna = slot poszerzony w górę o ikonę).
 # `blood_anchor` / `souls_anchor` – cel wylatujących liczb łupu (cellar.gd, Z09).
@@ -18,15 +18,15 @@ extends Control
 
 const NUM_SIZE := 24
 const NUM_SHADOW := 2
-const ICON_GAP_V6 := 6  # dół ikony → góra slotu liczby (ikony rysowane przez grę, v6)
+const ICON_GAP_V6 := 0  # dół ikony → góra slotu liczby (ikony rysowane przez grę, v6)
 ## 18.12.2026 (autor: „padding bottom na liczby minimalnie większy”): liczba o tyle px wyżej niż środek slotu
 const NUM_LIFT := 3
 const REFRESH_S := 0.5
-## [klucz, id ikony, klucz nazwy w podpowiedzi, slot ramy, cele samouczka]
+## [klucz, id ikony, klucz nazwy w podpowiedzi, slot ramy]
 const COLS := [
-	[&"blood", &"side_cur_v6_blood", "HUD_BLOOD", "cur_blood", ["blood", "streak"]],
-	[&"souls", &"side_cur_v6_soul", "HUD_SOULS", "cur_souls", ["souls"]],
-	[&"slots", &"side_cur_v6_slots", "HUD_SLOTS_NAME", "cur_slots", ["slots"]],
+	[&"blood", &"side_cur_v6_blood", "HUD_BLOOD", "cur_blood"],
+	[&"souls", &"side_cur_v6_soul", "HUD_SOULS", "cur_souls"],
+	[&"slots", &"side_cur_v6_slots", "HUD_SLOTS_NAME", "cur_slots"],
 ]
 ## ikony w ramie (v6 do 18.12.2026) – gra rysuje tylko liczby
 var _baked := bool(SidePanelSlots.meta("_baked_cur_icons", false))
@@ -55,11 +55,6 @@ func _init() -> void:
 		_cols[c[0]] = _make_col(c[0], c[1], c[2], Rect2(r.position - box.position - Vector2(0, top),
 			r.size + Vector2(0, top)))
 		_cols[c[0]]["num_h"] = r.size.y
-		for h: String in c[4]:
-			TutorialHint.tag(_cols[c[0]]["box"], h)
-	TutorialHint.tag(self, "currency")
-	TutorialHint.tag(self, "scrap")
-	TutorialHint.tag(self, "scars")
 
 
 ## Kolumna: obszar slotu (podpowiedź, najechanie), ikona natywna (Nearest) wyśrodkowana nad liczbą.

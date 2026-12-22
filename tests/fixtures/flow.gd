@@ -8,7 +8,6 @@ extends RefCounted
 static func reset_between() -> void:
 	GameAPI.pending_unlocks = []
 	GameAPI.pending_circles = []
-	GameAPI.pending_begin = {}
 	GameAPI.last_summary = {}
 	GameAPI.between_screen = &""
 

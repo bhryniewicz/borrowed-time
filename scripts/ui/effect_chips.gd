@@ -1,4 +1,4 @@
-# Żetony efektów na stole Koperty (M4/M8): snapshot `run.chips` (EffectSystem.active_chips) – czasowe `NAME m:ss`
+# Żetony efektów (M4/M8): snapshot `run.chips` (EffectSystem.active_chips) – czasowe `NAME m:ss`
 # (Szał z numerem Maszyny, Łaska) i trwałe. Pusty → ukryty. Nic nie liczy.
 class_name EffectChips
 extends PanelContainer
@@ -11,7 +11,6 @@ var _sig := ""
 
 
 func _ready() -> void:
-	TutorialHint.tag(self, "effect_chips")
 	theme_type_variation = &"PanelSectionVoid"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_flow = HFlowContainer.new()
@@ -51,7 +50,7 @@ func _chip(c: Dictionary) -> Control:
 	var p := UiBits.panel(&"PanelChipBad" if str(c.get("kind", "")) == "bad" else &"PanelChipGood")
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	var row := UiBits.hbox(8)
-	# ikona 32 px na ekranie (pixel art 16×16 ×2 albo żeton v3 64×64 liniowo – CardBits.fit)
+	# ikona 32 px na ekranie (pixel art 16×16 ×2 albo żeton v3 64×64 liniowo – CardBits.sprite)
 	# (dawniej: ikona 16×16 ×2 = 32 px – jak `.bt-chip` systemu designu i makieta ScreenCellar (gap 8))
 	row.add_child(CardBits.sprite(StringName(str(c.get("icon_id", ""))), CardBits.CHIP))
 	var text := tr(str(c.get("label_key", ""))).format(c.get("args", {}))

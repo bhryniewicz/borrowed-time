@@ -25,7 +25,7 @@ func _ready() -> void:
 
 
 func refresh() -> void:
-	# Nad otwartym ekranem (Lada, Koperta, Stół…) napis zasłaniałby jego treść – tylko na samym polu; przy menu pauzy
+	# Nad otwartym ekranem (Lada…) napis zasłaniałby jego treść – tylko na samym polu; przy menu pauzy
 	# (papirus na środku) też schowany – wystawał zza papirusu.
 	if not is_inside_tree():
 		return

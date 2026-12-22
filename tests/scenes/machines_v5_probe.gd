@@ -39,9 +39,7 @@ func _ready() -> void:
 		elif a == "--motion=reduced":
 			Settings.reduce_motion = true
 	Save.enabled = false
-	Meta.tutorial_flags = {}
 	Settings.persist = false
-	Settings.tutorial_skip = true
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 
@@ -77,7 +75,6 @@ func _setup() -> void:
 			if v >= 0 and m["state"] == "idle":
 				GameAPI.decide({"id": "place_victim", "params": {"victim": v, "machine": int(m["id"])}})
 		GameAPI.advance(DB.balance.s_to_ticks(_wait if _wait > 0.0 else 5.6))  # tuż przed końcem cyklu (6 s)
-	Meta.tutorial_flags = {}
 
 
 func _first_victim() -> int:

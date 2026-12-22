@@ -20,7 +20,6 @@ func _ready() -> void:
 			var xy := a.get_slice("=", 1).split(",")
 			_overrides["floor.origin_px"] = [int(xy[0]), int(xy[1])]
 	Save.enabled = false
-	Meta.tutorial_flags = {}
 	Settings.persist = false  # Q-266: sonda/test nie zapisuje pliku gracza
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
@@ -50,7 +49,6 @@ func _setup() -> void:
 					GameAPI.decide({"id": "place_victim", "params": {"victim": v, "machine": cage}})
 				GameAPI.advance(DB.balance.s_to_ticks(8.0))
 				await get_tree().process_frame
-	Meta.tutorial_flags = {}
 
 
 func _cellar() -> Node:

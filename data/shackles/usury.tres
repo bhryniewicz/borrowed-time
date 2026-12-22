@@ -13,4 +13,4 @@ is_final = false
 targets_profile = &""
 effects = Array[Dictionary]([{"type": "stat_mod", "stat": "price_mult_all", "op": "mult", "value": "shackles.usury.value"}])
 icon = &"icon_shackle_usury"
-note = "L4 · mechaniki/11 §2.7 · price_mult_all (Koperty, Lada, budowa, schematy; ceny w latach bez zmian – ROBOCZE) · tag economy · kolizja nazwy z kartą CARD_USURY (M8) – KOLEJKA · ROBOCZE"
+note = "L4 · mechaniki/11 §2.7 · price_mult_all (Lada, budowa, schematy; ceny w latach bez zmian – ROBOCZE) · tag economy · kolizja nazwy z kartą CARD_USURY (M8) – KOLEJKA · ROBOCZE"

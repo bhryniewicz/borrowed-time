@@ -11,27 +11,13 @@ const DAMNED := preload("res://scenes/ui/components/damned.tscn")
 const CELLAR := "res://scenes/cellar/cellar.tscn"
 
 
-## Kopia flag samouczka sprzed pliku – test_bonus_trigger_starts_banner woła mark_all_seen().
-var _tutorial_flags: Dictionary = {}
-var _tutorial_skip: bool = false
-
-
 func before_all() -> void:
 	Settings.set(&"persist", false)
-	_tutorial_flags = Meta.tutorial_flags.duplicate(true)
-	_tutorial_skip = Settings.tutorial_skip
 
 
-## Stan globalny (Settings, Meta) nie przecieka do kolejnych plików testów: tutorial_skip=true wyłączał kwestie
-## samouczka w test_character_flow / test_pact_choice uruchamianych po tym pliku.
 func after_each() -> void:
 	Settings.set_value(&"reduce_motion", false)
-	Settings.set_value(&"tutorial_skip", _tutorial_skip)
 	DB.reset_overrides()
-
-
-func after_all() -> void:
-	Meta.tutorial_flags = _tutorial_flags
 
 
 func test_perk_strip_tiles_hover_and_reduce_motion() -> void:
@@ -230,10 +216,7 @@ func test_cellar_has_no_demon_and_no_stats_tip() -> void:
 	GameAPI.start_life({"seed": 3})
 	var cellar := (load(CELLAR) as PackedScene).instantiate() as Control
 	add_child_autofree(cellar)
-	EventBus.demon_speech.emit({"kind": "tutorial", "key": "TUT_FIRST_DEATH", "args": {}})
 	await get_tree().process_frame
-	for n: Node in cellar.find_children("*", "Label", true, false):
-		assert_ne((n as Label).text, tr("TUT_FIRST_DEATH"), "kwestia demona nigdzie w Piwnicy")
 	assert_null(cellar.find_child("DemonBar", true, false))
 	var niche := cellar.find_children("*", "HourglassNiche", true, false)[0] as Control
 	assert_eq(niche.tooltip_text, "", "bez dymka ze statystykami przy bębnach")
@@ -274,13 +257,11 @@ func test_panel_tabs_three_buttons_in_arches() -> void:
 	ms.press(locked)
 	assert_eq(ms.focus, locked, "klik eksponatu = wybór na karcie")
 	assert_false(ms.can_build(locked), "bez schematu – nie da się zbudować")
-	assert_null(ms.find_child("Build", true, false), "bez przycisku BUILD")
-	var lb := ms.find_child("Locked", true, false) as BaseButton
-	assert_not_null(lb, "zablokowany przycisk na karcie")
-	assert_true(lb.disabled, "przycisk nieaktywny")
+	assert_null(ms.find_child("Build", true, false), "bez pola pieczątki")
+	assert_not_null(ms.find_child("Why", true, false), "czerwony odcisk z powodem na karcie")
 	var hint := ms.find_child("FromBonus", true, false) as Label
 	assert_not_null(hint, "informacja, skąd schemat")
-	assert_eq(hint.text, tr("UI_MACHINES_SCHEM_FROM_BONUS"), "schemat tylko z bonusu na automacie")
+	assert_eq(hint.text, tr("UI_MSHEET_FROM_BONUS"), "schemat tylko z bonusu na automacie")
 	assert_null(ms.find_child("GetSchematic", true, false), "bez ZDOBĄDŹ SCHEMAT")
 	assert_eq(tabs.open_tab, &"machines", "żadnego przejścia do sklepu")
 	tabs.close()
@@ -402,7 +383,6 @@ func test_class_power_crest_pips_click_and_power_fx() -> void:
 ## przywołania (MachineSummonFx – materiał na grafice Maszyny); Maszyna startowa (darmowa) bez efektu.
 func test_machine_buy_closes_tab_and_starts_summon_fx() -> void:
 	Save.enabled = false
-	Settings.set_value(&"tutorial_skip", true)
 	GameAPI.start_life({"seed": 3})
 	Run.earn(&"blood", 2000, &"test")
 	Run.earn(&"souls", 2000, &"test")
@@ -420,16 +400,18 @@ func test_machine_buy_closes_tab_and_starts_summon_fx() -> void:
 	assert_eq(tabs.open_tab, &"machines")
 	var ms := tabs.find_child("MachinesScreen", true, false) as MachinesScreen
 	ms.refresh()
-	# 21.12.2026: stary układ – klik eksponatu (Hit_<id>) wybiera, BUILD na karcie-pergaminie buduje
+	# 22.12.2026: klik wnęki (Hit_<id>) wybiera, pieczątka w polu karty MachineSheet buduje
 	assert_not_null(ms.find_child("Hit_iron_maiden", true, false), "pole kliku Maszyny")
 	assert_true(ms.can_build(&"iron_maiden"), "Maszyna do kupienia")
 	ms.press(&"iron_maiden")
 	assert_eq(ms.focus, &"iron_maiden", "wybrana na karcie")
 	var build := ms.find_child("Build", true, false) as BaseButton
-	assert_not_null(build, "przycisk BUILD na karcie")
+	assert_not_null(build, "pole pieczątki na karcie")
 	assert_false(build.disabled, "BUILD aktywny")
 	var n := Run.machines.instances.size()
 	build.pressed.emit()
+	build.pressed.emit()  # drugi klik w trakcie stempla nic nie robi
+	await wait_seconds(1.2)  # stempel spada, odcisk, dopiero potem budowa
 	assert_eq(Run.machines.instances.size(), n + 1, "Maszyna zbudowana (GameAPI.decide)")
 	assert_eq(tabs.open_tab, &"", "po zakupie zakładka się zamyka – ekran główny")
 	var mid: int = Run.machines.instances[-1].id
@@ -598,8 +580,6 @@ func test_panel_tabs_active_state() -> void:
 ## BANNER_READY_S komunikatu.
 func test_bonus_trigger_starts_banner() -> void:
 	Save.enabled = false
-	Settings.set_value(&"tutorial_skip", true)
-	TutorialSystem.mark_all_seen()
 	GameAPI.start_life({"seed": 3})
 	Run.sand_ticks = DB.balance.s_to_ticks(100000.0)
 	var p := SidePanelJ4.new()
@@ -676,6 +656,46 @@ func test_new_schematic_highlight_and_mark_seen() -> void:
 	tabs.close()
 	tabs.refresh()
 	assert_false(tabs.button(&"machines").fresh, "zakładka bez sygnału po obejrzeniu")
+	GameAPI.decide({"id": "debug_end_life"})
+
+
+## 22.12.2026: gniazda i karta Maszyny – wszystkie gniazda Piwnicy naraz, najechanie pokazuje kartę, klik ją wybiera,
+## stojąca sztuka ma kartę bez pola budowy, cztery koszty mieszczą się na papierze.
+func test_machine_slots_and_sheet() -> void:
+	Save.enabled = false
+	GameAPI.start_life({"seed": 3})
+	var ms := MachinesScreen.new()
+	ms.size = Vector2(1920, 1080)
+	add_child_autofree(ms)
+	await get_tree().process_frame
+	ms.refresh()
+	var used := 0
+	for s: MachineSlot in ms._floor.values():
+		used += s.cells
+	assert_eq(used, Run.slots_used, "stojące Maszyny zajmują tyle miejsc, ile mają gniazd")
+	assert_eq(ms._empty.size(), Run.slots_total - Run.slots_used, "wolne gniazda")
+	assert_eq(ms.find_children("Sealed_*", "", true, false).size(), Run.floor_sys.max_slots() - Run.slots_total,
+		"zamurowane – reszta do limitu")
+	ms.press(&"sand_cage")
+	assert_eq(ms.sheet().def.id, &"sand_cage")
+	ms.hover(&"glass_walk")
+	assert_eq(ms.sheet().def.id, &"glass_walk", "najechanie pokazuje kartę")
+	ms.hover(&"")
+	assert_eq(ms.sheet().def.id, &"sand_cage", "po zejściu wraca wybrana klikiem")
+	var inst: int = Run.machines.instances[0].id
+	ms.press(Run.machines.instances[0].def_id, inst)
+	assert_true(ms.sheet().built(), "karta stojącej sztuki")
+	assert_null(ms.sheet().find_child("Build", true, false), "stojącej nie buduje się drugi raz z jej karty")
+	var sheet := MachineSheet.new()
+	add_child_autofree(sheet)
+	sheet.setup(DB.machine(&"great_wheel") as MachineDef, 4, {"cost": {"sand_s": 599.0, "blood": 9999, "souls": 9999,
+		"scrap": 99}, "enabled": true, "why_disabled": ""}, {}, true)
+	for i in 4:
+		var l := sheet.find_child("Cost_%d" % i, true, false) as Label
+		assert_not_null(l, "koszt %d" % i)
+		var w := l.get_theme_font(&"font").get_string_size(l.text, 0, -1, l.get_theme_font_size(&"font_size")).x
+		assert_true(l.position.x + w <= MachineSheet.FIELD.position.x and l.position.y + l.size.y <= MachineSheet.SIZE.y,
+			"koszt %d mieści się na papierze" % i)
 	GameAPI.decide({"id": "debug_end_life"})
 
 

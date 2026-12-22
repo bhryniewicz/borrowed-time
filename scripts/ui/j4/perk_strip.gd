@@ -351,6 +351,8 @@ func _unhandled_input(e: InputEvent) -> void:
 static func demo_items(count := DEMO_COUNT) -> Array:
 	var perks: Array = []
 	for r: Resource in DB.all(&"perks"):
+		if StringName(str(r.get(&"status"))) == &"placeholder":
+			continue  # perk bez efektu (22.12.2026) – nie pokazujemy
 		if str(r.get(&"icon_id")) != "" and UiAssets.has(StringName(str(r.get(&"icon_id")))):
 			perks.append(perk_item(r))
 	_mix(perks)

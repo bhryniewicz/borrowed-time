@@ -4,11 +4,10 @@ extends GutTest
 const TMP := preload("res://tests/tmp_paths.gd")
 
 const PerkTree := preload("res://tests/fixtures/perk_tree.gd")
-const BLOODY := "res://scripts/sim/bots/bot_bloody.gd"
 var log_a: String = TMP.path("test_three_lives_a.jsonl")
 var log_b: String = TMP.path("test_three_lives_b.jsonl")
 var meta_file: String = TMP.path("test_konto_srednie.json")
-## Kolejnosc zakupow jak profil `krwawy` z kamienia (Klepsydra → Maszyny → Ofiary).
+## Kolejnosc zakupow miedzy zyciami (Klepsydra → Maszyny → Ofiary).
 const PRIORITY := ["sand_reserve", "fifth_slot", "longer_queue", "slow_grains", "borrowed_minute", "deep_reserve"]
 
 var tree: PerkTree
@@ -32,12 +31,9 @@ func after_each() -> void:
 	Meta.reset()
 
 
-## Jak runner (sim_session): begin_life przez decide, advance 1 s + bot.step, potem bot.on_life_settled.
+## Jak runner (sim_session): begin_life przez decide, advance 1 s + bot.step, potem zakupy perkow wg PRIORITY.
 func _play(lives: int, base_seed: int) -> Array:
-	if Run.demon != null:
-		Run.demon.clear()  # bez dymkow przeniesionych z poprzedniego testu
-	var bot: BotBase = (load(BLOODY) as GDScript).new(base_seed)
-	bot.perk_priority = PRIORITY
+	var bot := BotRandom.new(base_seed)
 	GameAPI.max_ticks = 24000
 	var out: Array = []
 	for i in lives:
@@ -52,12 +48,21 @@ func _play(lives: int, base_seed: int) -> Array:
 				bot.step()
 		var s := GameAPI.last_summary.duplicate(true)
 		bot.between_step()
-		s["perks_bought"] = bot.on_life_settled(s)
+		s["perks_bought"] = _buy_perks()
 		out.append(s)
 	return out
 
 
-func test_three_lives_bloody_bot_buys_perks() -> void:
+## Zakupy przez GameAPI, dopoki stac na ktorys perk z listy; zwraca kupione id.
+func _buy_perks() -> Array:
+	var out: Array = []
+	for id: String in PRIORITY:
+		if bool(GameAPI.decide({"id": "buy_perk", "params": {"perk": id}})["ok"]):
+			out.append(id)
+	return out
+
+
+func test_three_lives_buy_perks() -> void:
 	var lives := _play(3, 1)
 	assert_eq(lives.size(), 3)
 	assert_eq(Meta.lives_played, 3)

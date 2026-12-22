@@ -72,8 +72,6 @@ static func terms() -> Array:
 func _should_offer() -> bool:
 	if terms().is_empty() or Run.chute == null or Run.chute.waves < int(DB.balance.get_value("credit.offer.min_wave", 0)):
 		return false
-	if Run.envelopes != null and Run.envelopes.busy():
-		return false  # stol Koperty zaslania Piwnice – oferta poczeka
 	return Hourglass.sand_s() < float(DB.balance.get_value("credit.offer.sand_below_s", 0.0))
 
 

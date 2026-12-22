@@ -69,11 +69,11 @@ func test_state_roundtrip() -> void:
 	Rng.randf(&"victims")
 	Rng.randf(&"trials")
 	var st := Rng.state()
-	var expected := [Rng.randf(&"victims"), Rng.randf(&"trials"), Rng.randf(&"envelopes")]
+	var expected := [Rng.randf(&"victims"), Rng.randf(&"trials"), Rng.randf(&"stall")]
 	Rng.set_seed(12345)
 	Rng.restore(JSON.parse_string(JSON.stringify(st)))
 	assert_eq(Rng.master_seed(), 99)
-	assert_eq([Rng.randf(&"victims"), Rng.randf(&"trials"), Rng.randf(&"envelopes")], expected)
+	assert_eq([Rng.randf(&"victims"), Rng.randf(&"trials"), Rng.randf(&"stall")], expected)
 
 
 func test_roll_matches_probability() -> void:

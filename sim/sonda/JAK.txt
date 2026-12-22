@@ -1,8 +1,0 @@
-Sonda czasu gracza (Analityk, 17.12.2026). Zero zmian w kodzie gry.
-1. Kopia repo do scratchpadu (bez .git/art/promo/docs), w kopii: godot --headless --path . --import
-2. probe_session.gd + probe_runner.gd -> <kopia>/probe/ (extends res://scripts/sim/sim_session.gd)
-   Env: PROBE_OUT (probka available_actions co 1 s), PROBE_PLACE=value|first|random (auto-kladzenie;
-   z BT_BOT_PARAMS={"attention_s":1e12} bot nie kladzie), PROBE_REELS=on (+ _RESERVE s, _EVERY s, _PICK).
-3. drive.py <partia> jobs.json --procs 3 (SNAP = <katalog drive.py>/snap) -> runs/<partia>/*.json (zredukowane)
-4. analyze.py / phase.py / econ.py <partia>; compare.py (warianty vs bot, te same seedy); plot.py -> PNG.
-Pulapka: w sh -c nie uzywac pgrep -f z wlasnym wzorcem (dopasowuje sam siebie) – czekac na PID albo plik logu.

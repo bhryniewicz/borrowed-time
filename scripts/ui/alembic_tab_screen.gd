@@ -1,7 +1,7 @@
 # AlembicTabScreen – ekran ALEMBIKU (zakładka prawego panelu). 21.12.2026: przebudowany wg makiety A2 (wybór autora) –
 # malowane tło autora z JEDNĄ kolbą (`alembic_room_bg`), pod nią lada z trzema przegrodami = komory (AlembicSlot: mały
 # alembik – pod kłódką z ceną / pusty / z płynem rosnącym jak postęp / gotowy, świecący), w lewym górnym rogu sztandar
-# ScreenBanner, pod nim na całą szerokość druk UNDEVIL INC. (AlembicList) z szansami wyników (22.12.2026). Prawy panel
+# ScreenBanner, w prawym górnym mały druk UNDEVIL INC. (AlembicList) z szansami wyników (22.12.2026). Prawy panel
 # zostaje; warstwa PanelTabs (bez własnej CanvasLayer).
 # Bez przycisków (autor 21.12.2026): klik w gotową przegrodę zbiera, w zamkniętą z ceną – otwiera, pusta i warząca nie
 # reagują. Ocalonego wkłada się drukiem losu (SurvivorForms), nie tutaj. Wyjście: ikona zakładki w panelu albo Esc.
@@ -26,7 +26,7 @@ const CHAMBERS := 3
 const ROMAN: Array[String] = ["I", "II", "III"]
 ## kocioł → indeks przegrody w alembic-room.json (slots: lewa, środek, prawa)
 const SLOT_OF: Array[int] = [1, 0, 2]
-const LIST_Y := 122.0  # druk szans pod sztandarem
+const LIST_M := 24.0  # druk szans: odstęp od prawego górnego rogu pola
 const LIVE_S := 0.25
 const GAIN_S := 2.0  # napis łupu nad komorą
 const GAIN_FADE := 0.25  # końcówka, w której gaśnie (ułamek GAIN_S)
@@ -182,7 +182,7 @@ func refresh() -> void:
 		return
 	_read()
 	_list.fill((_al.get("tables", {}) as Dictionary).get("common", {}))
-	_list.position = Vector2(roundf((_field.size.x - _list.size.x) * 0.5), LIST_Y)
+	_list.position = Vector2(_field.size.x - LIST_M - _list.size.x, LIST_M)
 	for ch: Dictionary in _chambers:
 		if _unlock == null:  # w trakcie otwierania przegrody widok zmienia dopiero koniec animacji
 			_fill_slot(ch)

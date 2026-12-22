@@ -1,8 +1,8 @@
 # SurvivorOptions – opcje losu Ocalonego do pokazania na drukach (SurvivorForm), zbudowane WYŁĄCZNIE z akcji
 # `GameAPI.available_actions()`: `reels_survivor_pick` (cel = `params.target`). Ile akcji, tyle druków – lista celów
 # nie jest tu wpisana; ORDER to tylko kolejność (Alembik, Kat, Spowiednik – autor 21.12.2026), nieznane na końcu.
-# Liczby w `line`: `preview` akcji, snapshot Alembiku, utrzymanie (HelperDef).
-# Opcja: {key, no, name, desc, photo, line, enabled, why, why_text, action}.
+# Bez ceny i czasu (autor 22.12.2026: „to jest nieważne”).
+# Opcja: {key, no, name, desc, photo, enabled, why, why_text, action}.
 class_name SurvivorOptions
 extends RefCounted
 
@@ -36,29 +36,12 @@ static func _sorted(list: Array[Dictionary]) -> Array[Dictionary]:
 static func _option(key: String, a: Dictionary) -> Dictionary:
 	var why := str(a.get("why_disabled", "")) if not bool(a.get("enabled", false)) else ""
 	var o := {"key": key, "no": 1, "enabled": bool(a.get("enabled", false)), "why": why,
-		"why_text": SurvivorBits.why(a) if why != "" else "", "action": a, "line": "", "photo": "blank"}
+		"why_text": SurvivorBits.why(a) if why != "" else "", "action": a, "photo": "blank"}
 	o["name"] = _tr_or("UI_FATE_%s" % key.to_upper(), _tr_or(str(a.get("label_key", "")), key.replace("_", " ")))
 	o["desc"] = _tr_or("UI_FATE_%s_DESC" % key.to_upper(), "")
 	if UiAssets.has(StringName("form_photo_%s" % key)):
 		o["photo"] = key
-	if key == "alembic":
-		o["line"] = _alembic_line(a.get("preview", {}))
-	elif DB.helper(StringName(key)) is HelperDef:
-		o["line"] = _helper_line(DB.helper(StringName(key)) as HelperDef)
 	return o
-
-
-## Mały tytuł: czas warzenia Alembiku – z podglądu akcji, a dla automatu ze snapshotu.
-static func _alembic_line(pv: Dictionary) -> String:
-	var t := float(pv.get("time_s", SurvivorBits.alembic().get("time_s", 0.0)))
-	return _t("UI_FATE_READY_IN_FMT").format({"t": SurvivorBits.mmss(t)})
-
-
-## Mały tytuł: utrzymanie pomocnika (ten sam format co lista pomocników).
-static func _helper_line(def: HelperDef) -> String:
-	return SurvivorBits.upkeep_text({"upkeep": {"currency": String(def.upkeep_currency),
-		"amount": Run.helpers.upkeep_amount(def) if Run.helpers != null else 0.0,
-		"every_s": def.num(&"upkeep_every_s")}})
 
 
 static func _t(key: String) -> String:

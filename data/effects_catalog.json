@@ -176,7 +176,7 @@
       "status": "implemented",
       "owner": "machine",
       "milestone": "M8",
-      "note": "M8 · target: random_active (domyślnie – Zacięcie: losowa Maszyna w stanie active, strumień envelopes; brak – efekt nie działa → fallback_card) | verdict | penance | trial (Krwawy Weksel: cała rodzina stoi) | all. Stojąca Maszyna nie posuwa cyklu ani czekania Serii; ofiary przyjmuje → machine_stalled · test_cards_effects.gd · M9: stream? – strumień Rng losowania Maszyny (domyślnie envelopes; Kajdany Zardzewiałe Tryby: shackles)"
+      "note": "M8 · target: random_active (domyślnie – Zacięcie: losowa Maszyna w stanie active, strumień stall; brak – efekt nie działa) | verdict | penance | trial (Krwawy Weksel: cała rodzina stoi) | all. Stojąca Maszyna nie posuwa cyklu ani czekania Serii; ofiary przyjmuje → machine_stalled · test_cards_effects.gd · M9: stream? – strumień Rng losowania Maszyny (domyślnie envelopes; Kajdany Zardzewiałe Tryby: shackles)"
     },
     {
       "id": "summon_next_victim",
@@ -243,7 +243,7 @@
       "status": "implemented",
       "owner": "effect",
       "milestone": "M3",
-      "note": "Flaga do końca życia (perki/00 §5.1 'flag'); flag = wpis stats.json z kind flag (black_first_safe, helper_carryover); value domyślnie true. Odczyt EffectSystem.has_flag(id) – czytelnicy w M4/M6/M8, więc perk z samą flagą bez czytelnika = waiting_for_effect. Test: test_effect_system.gd"
+      "note": "Flaga do końca życia (perki/00 §5.1 'flag'); flag = wpis stats.json z kind flag (helper_carryover); value domyślnie true. Odczyt EffectSystem.has_flag(id) – czytelnicy w M4/M6/M8, więc perk z samą flagą bez czytelnika = waiting_for_effect. Test: test_effect_system.gd"
     },
     {
       "id": "event_hook",
@@ -592,17 +592,6 @@
       "note": "Słój Krwi: jeden rzut randf(trials): < p przeżycie, < p + b odbicie (b = min(resolve.jar_backfire_pct/100, 1 − p)), reszta śmierć. Odbicie = śmierć z Krwią + −resolve.jar_backfire_s piasku z progiem curse_floor_s (jak Onyks, D83) → machine_backfired · test_special_rules.gd, test_series.gd · ROBOCZE"
     },
     {
-      "id": "free_envelope",
-      "kind": "instant",
-      "params": [
-        "value"
-      ],
-      "status": "implemented",
-      "owner": "run",
-      "milestone": "M7",
-      "note": "Run.free_envelopes += value (licznik FREE ENVELOPE n; użycie – M8, ROBOCZE: nie podnosi licznika ceny, Czarna też)"
-    },
-    {
       "id": "dismantle_weakest",
       "kind": "instant",
       "params": [
@@ -611,19 +600,7 @@
       "status": "implemented",
       "owner": "machine",
       "milestone": "M8",
-      "note": "Rozbiórka (D8e): najsłabsza Maszyna tier ≥ min_tier (2) – najniższy tier, potem najtańsza (Krew+Dusze), remis → najstarsza; zero zwrotu, kryształ przepada, schemat zostaje, pomocnik bez Maszyny; w cyklu (active/occupied) – rozbiórka po końcu cyklu (łup wpada, ROBOCZE) → machine_dismantled {cause: curse}; brak → false → fallback_card (Głód Demona) · test_cards_effects.gd"
-    },
-    {
-      "id": "shield_bad_card",
-      "kind": "stat_mod",
-      "params": [
-        "charges?",
-        "chip?"
-      ],
-      "status": "implemented",
-      "owner": "envelope",
-      "milestone": "M8",
-      "note": "D109 · Lak: jawna tarcza na następną złą kartę – stat bad_card_shield +1 z charges (domyślnie 1) on bad_card; przy TAKE zła karta się nie stosuje (card_shielded), ładunek zużyty; klauzula Popielatej nie jest złą kartą (ROBOCZE) · test_cards_effects.gd"
+      "note": "Rozbiórka (D8e): najsłabsza Maszyna tier ≥ min_tier (2) – najniższy tier, potem najtańsza (Krew+Dusze), remis → najstarsza; zero zwrotu, kryształ przepada, schemat zostaje, pomocnik bez Maszyny; w cyklu (active/occupied) – rozbiórka po końcu cyklu (łup wpada, ROBOCZE) → machine_dismantled {cause: curse}; brak → false · test_cards_effects.gd"
     },
     {
       "id": "cycle_double",

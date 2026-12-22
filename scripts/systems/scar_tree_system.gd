@@ -1,5 +1,5 @@
-# Drzewo Blizn (B2–B3, L5): zakup perkow za Blizny miedzy zyciami, reset z pelnym zwrotem, aktywne Pakty.
-# Stan wylacznie w Meta (perks_owned, perks_paid, scars, active_pact) – system nie ma wlasnego stanu ani ticku.
+# Drzewo Blizn (B2–B3, L5): zakup perkow za Blizny miedzy zyciami, reset z pelnym zwrotem.
+# Stan wylacznie w Meta (perks_owned, perks_paid, scars) – system nie ma wlasnego stanu ani ticku.
 # Wolany tylko przez GameAPI (akcje buy_perk, reset_tree); UI nigdy nie zapisuje Meta (wym. 4).
 # Cena = base_cost + perks_owned.size() × scar_tree.price_step_per_perk. Specyfikacja: mechaniki/00 §10, API.md.
 class_name ScarTreeSystem
@@ -25,7 +25,7 @@ static func def_of(id: StringName) -> PerkDef:
 static func all_defs() -> Array[PerkDef]:
 	var out: Array[PerkDef] = []
 	for r: Resource in DB.all(&"perks"):
-		if r is PerkDef:
+		if r is PerkDef and (r as PerkDef).status != &"placeholder":
 			out.append(r as PerkDef)
 	return out
 
@@ -116,78 +116,18 @@ static func refund_total() -> int:
 	return sum
 
 
-## Reset calego drzewa: zawsze darmowy, pelny zwrot (B3), active_pact czyszczony. Zwraca {count, refund}.
+## Reset calego drzewa: zawsze darmowy, pelny zwrot (B3). Zwraca {count, refund}.
 static func reset() -> Dictionary:
 	var count := Meta.perks_owned.size()
 	var refund := refund_total()
 	Meta.scars += refund
 	Meta.perks_owned.clear()
 	Meta.perks_paid.clear()
-	Meta.active_pact = &""
-	# M11 (mechaniki/16 §2.1): Pakt zniknal – ekran wyboru Paktu wraca przy nastepnym starcie (>= 2 wyryte).
-	Meta.pact_circle = 0
 	Save.save_meta()
 	if refund != 0:
 		EventBus.emit(&"scars_changed", {"delta": refund, "scars": Meta.scars, "source": "tree_reset"})
 	EventBus.emit(&"tree_reset", {"count": count, "refund": refund, "scars": Meta.scars})
 	return {"count": count, "refund": refund}
-
-
-## Kregi z jednym aktywnym Paktem (L5): circles.json one_active_pact (dziedziczone od Kregu V – mechaniki/16 §5;
-## --override=circles.<n>.one_active_pact); gdy pola brak – scar_tree.one_active_pact_from_circle (0 = nigdy).
-static func one_pact_rule(circle: int) -> bool:
-	var c := DB.circle(circle)
-	if c.has("one_active_pact"):
-		return bool(c["one_active_pact"])
-	var from := int(DB.balance.get_value("scar_tree.one_active_pact_from_circle", 0))
-	return from > 0 and circle >= from
-
-
-## Wyryte Pakty w kolejnosci kart ScreenPactChoice (scar_tree.pact_order; reszta po kolejnosci wyrycia).
-static func carved_pacts() -> Array[StringName]:
-	var owned: Array[StringName] = []
-	for id: StringName in Meta.perks_owned:
-		var def := def_of(id)
-		if def != null and def.is_pact():
-			owned.append(id)
-	var out: Array[StringName] = []
-	var order: Variant = DB.balance.get_value("scar_tree.pact_order", [])
-	if order is Array:
-		for o: Variant in order:
-			if owned.has(StringName(str(o))):
-				out.append(StringName(str(o)))
-	for id2 in owned:
-		if not out.has(id2):
-			out.append(id2)
-	return out
-
-
-## M11 (D13, D13b, D13c): ekran wyboru Paktu potrzebny przed zyciem na Kregu `circle` – regula jednego Paktu,
-## >= 2 wyryte i brak wyboru dla tego Kregu (Meta.pact_circle) albo wybrany Pakt juz niewyryty (reset drzewa).
-static func pact_choice_needed(circle: int) -> bool:
-	if not one_pact_rule(circle):
-		return false
-	var carved := carved_pacts()
-	if carved.size() < int(DB.balance.get_value("scar_tree.pact_choice_min_carved", 0)):
-		return false
-	if Meta.pact_circle != circle:
-		return true
-	return Meta.active_pact != &"" and not carved.has(Meta.active_pact)
-
-
-## Pakty dzialajace w zyciu na Kregu `circle` (efekty i ceny – EffectSystem.apply_life_start): ponizej Kregu
-## z regula L5 – wszystkie wyryte; od niego Meta.active_pact (o ile wyryty; ScreenPactChoice – pact_choose),
-## a przy dokladnie 1 wyrytym bez wyboru – ten jeden sam (D13c). NO PACT (&"") – zadne efekty i zadne ceny.
-static func active_pacts(circle: int) -> Array[StringName]:
-	var carved := carved_pacts()
-	if not one_pact_rule(circle):
-		return carved
-	if Meta.active_pact != &"" and carved.has(Meta.active_pact):
-		return [Meta.active_pact] as Array[StringName]
-	if not carved.is_empty() and carved.size() < int(DB.balance.get_value("scar_tree.pact_choice_min_carved", 0)) \
-			and Meta.pact_circle != circle:
-		return carved
-	return [] as Array[StringName]
 
 
 ## Dane wezla dla UI/botow (typy JSON) – tooltip: cena z rozbiciem, wymagania, status efektu.
@@ -209,14 +149,11 @@ static func node_json(def: PerkDef) -> Dictionary:
 
 
 ## Stan drzewa (snapshot.scar_tree): saldo, liczba wyrytych / wszystkich, zwrot resetu, wezly.
-static func to_json(circle: int = 1) -> Dictionary:
+static func to_json() -> Dictionary:
 	var nodes: Array = []
 	for def in all_defs():
 		nodes.append(node_json(def))
-	var pacts: Array = []
-	for p in active_pacts(circle):
-		pacts.append(String(p))
 	return {
 		"scars": Meta.scars, "perks_count": Meta.perks_owned.size(), "perks_max": nodes.size(),
-		"refund": refund_total(), "active_pact": String(Meta.active_pact), "active_pacts": pacts, "nodes": nodes,
+		"refund": refund_total(), "nodes": nodes,
 	}

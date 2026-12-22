@@ -58,7 +58,6 @@ func _ready() -> void:
 				_field = true
 			"--tour":
 				_tour = true
-	(load("res://scripts/systems/tutorial_system.gd") as GDScript).set(&"modal_enabled", false)
 	add_child(MAIN.instantiate())
 	_run.call_deferred()
 

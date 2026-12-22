@@ -38,14 +38,12 @@ func _v1() -> Dictionary:
 func test_v1_to_v2_adds_perks() -> void:
 	var m := Meta.migrate(_v1())
 	assert_eq(int(m["schema"]), Meta.SCHEMA_VERSION)
-	assert_eq(m["active_pact"], "")
 	assert_eq(m["best_life_s"], 0.0)
 	assert_eq(m["totals"]["trials_won"], 0)
 	assert_eq(m["perks_paid"], {"sand_reserve": 4, "fifth_slot": 0}, "wyryty bez ceny – zwrot 0")
 	Meta.load_from_dict(_v1())
 	assert_eq(Meta.scars, 17)
 	assert_eq(Meta.perks_owned, [&"sand_reserve", &"fifth_slot"] as Array[StringName])
-	assert_eq(Meta.active_pact, &"")
 	assert_eq(int(Meta.totals["trials_won"]), 0)
 	assert_eq(Meta.to_dict()["schema"], Meta.SCHEMA_VERSION)
 
@@ -67,7 +65,6 @@ func test_roundtrip_v2() -> void:
 	Meta.lives_played = 7
 	Meta.perks_owned = [&"sand_reserve", &"pact_of_hours"]
 	Meta.perks_paid = {"sand_reserve": 4, "pact_of_hours": 61}
-	Meta.active_pact = &"pact_of_hours"
 	Meta.best_life_s = 412.5
 	Meta.totals["trials_won"] = 6
 	var d := Meta.to_dict()
@@ -77,7 +74,6 @@ func test_roundtrip_v2() -> void:
 	assert_true(Save.save_meta())
 	Meta.reset()
 	assert_true(Save.load_meta())
-	assert_eq(Meta.active_pact, &"pact_of_hours")
 	assert_almost_eq(Meta.best_life_s, 412.5, 0.0001)
 	assert_eq(Meta.perks_owned.size(), 2)
 
@@ -174,14 +170,12 @@ func test_v5_save_without_characters_loads_as_condemned() -> void:
 	assert_eq(Meta.characters_unlocked, [&"condemned"] as Array[StringName])
 	assert_eq(Meta.last_character, &"condemned")
 	assert_eq(Meta.character_goals, {})
-	assert_eq(Meta.pact_circle, 0)
-	assert_eq(Meta.active_pact, &"pact_of_hours")
 	assert_true(Save.save_meta())
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(test_path))
 	assert_eq(int(d["meta"]["schema"]), Meta.SCHEMA_VERSION)
 	assert_eq(d["meta"]["last_character"], "condemned")
-	assert_eq(int(d["meta"]["pact_circle"]), 0)
-	assert_false((d["meta"] as Dictionary).has("best_years"), "22.12.2026: dawne pole Lat ignorowane")
+	for k: String in ["best_years", "active_pact", "pact_circle", "tutorial_flags"]:
+		assert_false((d["meta"] as Dictionary).has(k), "22.12.2026: dawne pole %s ignorowane" % k)
 
 
 ## 7 -> 8: czas zamkniecia z level_best tylko dla zamknietego poziomu z rekordem na ostatniej fali.

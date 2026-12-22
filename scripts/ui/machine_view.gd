@@ -110,8 +110,6 @@ var _blink_t := 0.0
 
 
 func _ready() -> void:
-	TutorialHint.tag(self, "machine")
-	TutorialHint.tag(self, "machine_start")  # D250: seria / start Maszyny – cel to sama Maszyna
 	size = SIZE
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND

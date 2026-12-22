@@ -59,7 +59,6 @@ func _ready() -> void:
 		elif a.begins_with("--trial-layout="):  # układ planszy Próby (TrialTitle.IDS), domyślnie „inter”
 			ReelBonusBanner.layout_id = v
 	TranslationServer.set_locale(_lang)
-	(load("res://scripts/systems/tutorial_system.gd") as GDScript).set(&"modal_enabled", false)
 	Save.enabled = false
 	Settings.persist = false
 	# przed main.tscn – handler sondy dostaje payload przed UI (podmiana tylko przy --inject)
@@ -82,9 +81,6 @@ func _ready() -> void:
 
 func _setup() -> void:
 	GameAPI.start_life({"seed": _seed})
-	for a in GameAPI.available_actions():
-		if a["id"] == &"skip_tutorial" and bool(a.get("enabled", false)):
-			GameAPI.decide({"id": "skip_tutorial", "params": a.get("params", {})})
 
 
 func _on_bonus_spun(p: Dictionary) -> void:
@@ -144,12 +140,8 @@ func _mark(n: String) -> void:
 
 
 func _process(delta: float) -> void:
-	if Engine.get_process_frames() % 10 == 0:
-		for n in find_children("*", "Control", true, false):
-			if n is TutorialHint:
-				(n as CanvasItem).visible = false
 	if _lever == null:
-		for n in get_tree().get_nodes_in_group(&"hint_lever"):
+		for n in get_tree().root.find_children("*", "ReelLever", true, false):
 			_lever = n as ReelLever
 		if _lever != null:
 			_reels = _lever.get_parent().find_child("Reels", false, false) as ReelGrid

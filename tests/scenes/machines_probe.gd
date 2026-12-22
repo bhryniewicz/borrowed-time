@@ -13,10 +13,8 @@ var _panel: SidePanelJ4
 
 
 func _ready() -> void:
-	(load("res://scripts/systems/tutorial_system.gd") as GDScript).set(&"modal_enabled", false)
 	Save.enabled = false
 	Settings.persist = false
-	Meta.tutorial_flags = {}
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 	_steps = [

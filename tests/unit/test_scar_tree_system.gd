@@ -22,7 +22,7 @@ func before_each() -> void:
 	Meta.characters_unlocked = [&"condemned", &"butcher"] as Array[StringName]  # bez planszy odblokowania po 1. zyciu
 	tree = PerkTree.new()
 	tree.install()
-	rec = Recorder.new(["perk_carved", "tree_reset", "scars_changed", "tutorial_shown", "screen_opened",
+	rec = Recorder.new(["perk_carved", "tree_reset", "scars_changed", "screen_opened",
 		"screen_closed", "action"])
 
 
@@ -133,8 +133,8 @@ func test_why_disabled_order() -> void:
 	assert_eq(ScarTreeSystem.can_buy(&"sand_reserve")["why"], &"no_scars")
 	assert_eq(ScarTreeSystem.can_buy(&"nope")["why"], &"unknown")
 	Meta.scars = 100
-	assert_true(ScarTreeSystem.can_buy(&"wax_seal")["ok"], "waiting_for_effect nie blokuje zakupu")
-	assert_eq(_listed("buy_perk", "wax_seal")["preview"]["waiting"], true)
+	assert_true(ScarTreeSystem.can_buy(&"one_stays")["ok"], "waiting_for_effect nie blokuje zakupu")
+	assert_eq(_listed("buy_perk", "one_stays")["preview"]["waiting"], true)
 
 
 func test_state_names() -> void:
@@ -144,30 +144,6 @@ func test_state_names() -> void:
 	assert_eq(ScarTreeSystem.state(&"slow_grains"), &"locked")
 	_buy("sand_reserve")
 	assert_eq(ScarTreeSystem.state(&"sand_reserve"), &"carved")
-
-
-func test_active_pacts_below_circle_5_all() -> void:
-	Meta.perks_owned = [&"sand_reserve", &"pact_of_hours", &"pact_of_flesh"]
-	assert_eq(ScarTreeSystem.active_pacts(1), [&"pact_of_hours", &"pact_of_flesh"] as Array[StringName])
-	assert_eq(ScarTreeSystem.active_pacts(4).size(), 2)
-
-
-func test_active_pact_circle_5_one() -> void:
-	Meta.perks_owned = [&"pact_of_hours", &"pact_of_flesh"]
-	assert_eq(ScarTreeSystem.active_pacts(5), [] as Array[StringName], "NO PACT – zadne")
-	Meta.active_pact = &"pact_of_flesh"
-	assert_eq(ScarTreeSystem.active_pacts(5), [&"pact_of_flesh"] as Array[StringName])
-	Meta.active_pact = &"pact_of_the_flock"
-	assert_eq(ScarTreeSystem.active_pacts(6), [] as Array[StringName], "aktywny, ale niewyryty – nie dziala")
-
-
-func test_reset_clears_active_pact() -> void:
-	Meta.perks_owned = [&"pact_of_hours"]
-	Meta.perks_paid = {"pact_of_hours": 60}
-	Meta.active_pact = &"pact_of_hours"
-	ScarTreeSystem.reset()
-	assert_eq(Meta.active_pact, &"")
-	assert_eq(Meta.scars, 60)
 
 
 func test_meta_actions_only_between_lives() -> void:
@@ -190,22 +166,11 @@ func test_open_close_scar_tree() -> void:
 	assert_false(_listed("close_scar_tree")["enabled"])
 	var r := GameAPI.decide({"id": "open_scar_tree"})
 	assert_true(r["ok"])
-	assert_eq(r["result"]["tutorial_key"], "TUT_FIRST_SCAR_TREE")
 	assert_eq(GameAPI.between_screen, &"scar_tree")
 	assert_eq(rec.of("screen_opened")[0]["id"], "scar_tree")
-	var shown: Dictionary = rec.of("tutorial_shown")[-1]
-	for k: String in ["flag", "key", "target"]:
-		assert_eq(shown[k], {"flag": "FIRST_SCAR_TREE", "key": "TUT_FIRST_SCAR_TREE", "target": "scar_tree"}[k])
 	assert_false(_listed("open_scar_tree")["enabled"])
 	assert_true(GameAPI.decide({"id": "close_scar_tree"})["ok"])
 	assert_eq(GameAPI.between_screen, &"life_summary")
-	assert_eq(GameAPI.decide({"id": "open_scar_tree"})["result"]["tutorial_key"], "", "kwestia raz na gre")
-
-
-func test_first_perk_tutorial() -> void:
-	Meta.scars = 20
-	assert_eq(_buy("sand_reserve")["result"]["tutorial_key"], "TUT_FIRST_PERK")
-	assert_eq(_buy("fifth_slot")["result"]["tutorial_key"], "")
 
 
 func test_begin_life_action_starts_life_with_seed() -> void:

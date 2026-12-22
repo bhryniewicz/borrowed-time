@@ -9,7 +9,7 @@
 # machines.series_wait_s od pierwszej ofiary (niepelna grupa); czas pracy grupy = work_time × max(mult ofiar).
 # Budowa tylko z kupionym schematem (SchematicSystem; Maszyna bez definicji schematu – tier I wolny, fixture testow).
 # Slot krysztalu tylko tier II+ (floor.debug_crystal_tier1 false – Q-092c).
-# M8 (Karty Losu): stall(target, ticks) – Zaciecie (losowa Maszyna active, strumien envelopes), Krwawy Weksel (cala
+# M8: stall(target, ticks) – Zaciecie (losowa Maszyna active, strumien stall), Krwawy Weksel (cala
 # rodzina) – stojaca Maszyna nie posuwa cyklu ani czekania Serii (machine_stalled); Kruchy Krysztal (stat
 # crystal_brittle > 0 – wlozony krysztal peka, ladunek on crystal_insert); dismantle_weakest (Rozbiorka, D8e – bez
 # zwrotu; w cyklu – po koncu cyklu, cause curse); price_mult_all (Demon Pamieta) na Krwi/Duszach budowy.
@@ -98,8 +98,8 @@ var placed_total: int = 0
 var family_stall_until: Dictionary = {}
 ## Z7: budowy bez piasku zuzyte w zyciu (stat free_build_first).
 var free_builds_used: int = 0
-## M8: strumien losowania celu Zaciecia (Karty Losu – jedno zrodlo envelopes).
-const ENVELOPES_STREAM: StringName = &"envelopes"
+## M8: domyslny strumien losowania celu Zaciecia (stall).
+const STALL_STREAM: StringName = &"stall"
 const STALL_RANDOM_ACTIVE: StringName = &"random_active"
 const STALL_ALL: StringName = &"all"
 
@@ -579,11 +579,11 @@ func stalled_s(m: MachineInst) -> float:
 	return DB.balance.ticks_to_s(maxi(0, until - Run.life_time_ticks))
 
 
-## Postoj: random_active (losowa Maszyna active – strumien `stream`, domyslnie envelopes; M9 Kajdany: shackles;
+## Postoj: random_active (losowa Maszyna active – strumien `stream`, domyslnie stall; M9 Kajdany: shackles;
 ## brak -> false), rodzina (verdict/penance/trial)
 ## albo all. Zeton (chip) w EffectSystem.timers. -> machine_stalled {machine (−1 = rodzina), family, target, stall_s}.
 func stall(target: StringName, ticks: int, source: StringName, chip: Dictionary = {},
-		stream: StringName = ENVELOPES_STREAM) -> bool:
+		stream: StringName = STALL_STREAM) -> bool:
 	if ticks <= 0:
 		return false
 	var until := Run.life_time_ticks + ticks

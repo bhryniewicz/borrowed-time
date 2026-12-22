@@ -32,7 +32,7 @@ const STATUSES: Array[StringName] = [&"implemented", &"waiting_for_effect", &"pl
 @export var requires_any: int = 0
 ## [{"type": "stat_mod", "stat": "start_sand", "op": "add", "value": 30}, …]
 @export var effects: Array[Dictionary] = []
-## Tylko Pakty: cena dzialajaca zawsze (od Kregu V tylko aktywny Pakt – Meta.active_pact, L5).
+## Tylko Pakty: cena dzialajaca zawsze (kazdy wyryty Pakt, od 22.12.2026 na kazdym Kregu).
 @export var price_effects: Array[Dictionary] = []
 ## id ikony 24×24 w data/assets.json (icon_perk_<id>).
 @export var icon_id: StringName = &""

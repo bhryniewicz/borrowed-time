@@ -133,7 +133,6 @@ func test_old_save_defaults_condemned() -> void:
 	Meta.load_from_dict({"schema": 5, "scars": 40, "lives_played": 7, "perks_owned": ["sand_reserve"]})
 	assert_eq(Meta.characters_unlocked, [&"condemned"] as Array[StringName], "stary zapis = Skazaniec")
 	assert_eq(Meta.last_character, &"condemned")
-	assert_eq(Meta.pact_circle, 0)
 	assert_eq(int(Meta.to_dict()["schema"]), Meta.SCHEMA_VERSION)
 	assert_eq(Meta.lives_played, 7)
 	var s := _life()

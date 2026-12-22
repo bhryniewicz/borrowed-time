@@ -19,7 +19,6 @@ func after_each() -> void:
 	CharEnterFx.alive = true
 	CharEnterFx.confirm_fx = true
 	GameAPI.end_life(&"test")
-	TutorialSystem.drop_active(&"test")  # okno samouczka z rozpoczętego życia blokowałoby kolejne testy
 	GameAPI.pending_unlocks.clear()  # rozliczenie życia mogło otworzyć planszę odblokowania – blokuje begin_life
 	GameAPI.between_screen = &""
 	Meta.reset()

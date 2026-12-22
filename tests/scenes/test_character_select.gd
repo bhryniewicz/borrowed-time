@@ -160,6 +160,18 @@ func test_begin_is_plain_arrow() -> void:
 	assert_false(b._tip.visible)
 
 
+func test_begin_on_stone_axis() -> void:
+	var s := _screen("butcher")
+	var tile := (s.get_node("Stones") as CharStoneRow).tiles()[0]
+	for ex: Vector2 in [Vector2.ZERO, Vector2(0, 120), Vector2(640, 0)]:
+		ScreenFit.apply(s, ex)
+		s._fill()  # zmiana postaci nie cofa dopasowania
+		var axis := tile.global_position.y + CharStoneRow.OUTLINE + CharStoneRow.STONE.y * 0.5
+		var b := s.get_node("BeginLife") as Control
+		assert_almost_eq(b.position.y + b.size.y * 0.5, axis, 1.0, "oś kamieni %s" % ex)
+		assert_eq(b.position.x + b.size.x, 1920.0 + ex.x - CharacterSelectScreen.MARGIN)
+
+
 func test_one_light_colour_per_character() -> void:
 	var want := {"condemned": Pal.BONE, "butcher": Pal.ALARM, "penitent": Pal.ALARM, "gambler": Pal.GRACE,
 		"clockmaker": Pal.GRACE}
@@ -293,9 +305,14 @@ func test_unlock_paints_then_continue_skips_first() -> void:
 	add_child_autofree(u)
 	assert_true(u._art.busy(), "malowanie trwa")
 	assert_false(u._banner.visible, "sztandar dopiero pod koniec malowania")
+	assert_false(u._info.visible, "karta dopiero na gotowym obrazie")
 	u._continue()  # pierwsze naciśnięcie – tylko dokończ obraz
 	assert_false(u._art.busy(), "pominięcie – obraz gotowy")
 	assert_true(u._banner.visible, "sztandar po pominięciu")
+	assert_true(u._info.visible, "karta pracownika po namalowaniu")
+	var texts := u._info.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+	assert_has(texts, tr("UI_CREST_GAMBLER_NAME"))
+	assert_has(texts, tr("UI_CHAR_WORKER_FMT").format({"n": 4}))
 
 
 func test_paint_map_and_track_exist() -> void:

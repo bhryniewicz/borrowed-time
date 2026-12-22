@@ -15,7 +15,6 @@ var _hold := 0.0  # --hold=S: tyle sekund kadru głównego przed czaszkami (film
 
 
 func _ready() -> void:
-	(load("res://scripts/systems/tutorial_system.gd") as GDScript).set(&"modal_enabled", false)
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="):
 			_shots = a.get_slice("=", 1)
@@ -29,16 +28,9 @@ func _ready() -> void:
 			_spins = int(a.get_slice("=", 1))
 	Save.enabled = false
 	Settings.persist = false
-	Meta.tutorial_flags = {}
 	TranslationServer.set_locale(_lang)
 	add_child(MAIN.instantiate())
 	_run.call_deferred()
-
-
-func _process(_d: float) -> void:
-	for n in find_children("*", "Control", true, false):
-		if n is TutorialHint:
-			(n as CanvasItem).visible = false
 
 
 func _wait(s: float) -> void:
@@ -49,9 +41,6 @@ func _run() -> void:
 	await _wait(0.3)
 	_panel = _find(get_tree().root)
 	GameAPI.start_life({"seed": 2, "character": "clockmaker"})
-	for a in GameAPI.available_actions():
-		if a["id"] == &"skip_tutorial" and bool(a.get("enabled", false)):
-			GameAPI.decide({"id": "skip_tutorial", "params": a.get("params", {})})
 	await _wait(0.5)
 	for i in _spins:
 		_fast_spin()

@@ -9,26 +9,21 @@
 # M5: odbicie Słoja (`machine_backfired`) → `MachineView.show_backfire`; podesty bryl 2/4 Gniazd rysuje FloorView.
 # M6: pomocnicy na posadzce; klik pomocnika → HelperPopup
 # (Esc / klik obok zamyka).
-# M8: stół Koperty (`envelope` – pełny ekran na warstwie TopLayer, pauza w akcji `buy_envelope`/`open_offer`),
-# przycisk `HAND n/m` i okno Ręki (`run.hand.open` – akcje `open_hand`/`close_hand`/`play_card`, czas płynie),
-# toast `NAME · PLAYED`, przycisk `FINE PRINT 0:20` na dolnym pasku (oferta demona `run.demon.offer`).
+# 22.12.2026: Koperty, karty, Ręka, Drobny Druk i samouczek usunięte z gry.
 # M9: Wybór Kajdan (`shackle_pick` po ustalonej fali) – okno na polu gry. Ocalony z automatu bez wolnej opcji
 # (`reels_spun.survivor_routed` = "souls") → toast „+n DUSZ” po pokazie wygranej.
 # M10: toast `×2!` nad Maszyną (`cycle_doubled`). Drzewko Maszyny usunięte 22.12.2026.
 # v3 J4 (09.11.2026, pakiety J4-F + J4-P; wzorzec `Screens/cellar-j4/*`): rama pola cienka z nitami (0,0) 1532×968,
 # świat we wnętrzu (8,8) 1520×952 (skala tła WORLD_K = 1520 / 1425), tablica 424×48, NEXT WAVE w rogu pola,
-# `PAUSED` na polu zamiast pasków; dolny pas (0,968): wachlarz Ręki,
-# przyciski ofert (OfferSlot); prawy panel SidePanelJ4 (1548…1920); Ręka otwarta =
-# pełnoekranowa nakładka YOUR HAND nad panelem. Stary panel, rury, okno Ręki i dolny pasek v4 odpięte.
-# 17.12.2026 (decyzja autora): wachlarz Ręki i nakładka YOUR HAND zdjęte z Piwnicy (system kart w logice bez zmian) –
-# w ich miejscu na dole pola rząd kamiennych płytek ogólnych perków (PerkStrip: perki Blizn + Kajdany; pusto → zestaw
-# demonstracyjny). 18.12: pasek stoi zawsze.
+# `PAUSED` na polu zamiast pasków; prawy panel SidePanelJ4 (1548…1920).
+# 17.12.2026 (decyzja autora): na dole pola rząd kamiennych płytek ogólnych perków (PerkStrip: perki Blizn +
+# Kajdany; pusto → zestaw demonstracyjny). 18.12: pasek stoi zawsze.
 # Piwnica v4 (przegląd 13.11 – Z05, Z06, Z10, Z14, Z22; Z07/Z09 – UI; D222, makieta ScreenCellar-v4 1:1): pole gry
 # do dołu ekranu (0,0) 1532×1080 w ramie 4 px `ink`, bez dolnego paska, schodów `LEVEL 2` i tablicy strefy; tło świata
 # `cellar_floor_v4` (skala świata ≈ 1 – pokrycie pola); timer fali czerwony nad Zsypem + `−N` straconych
-# (J4WaveBadge); słup 32 px z łańcuchem (J4Beam, x 1532) i panel-ściana 356 px; Ręka zawsze 3 rewersy – pusta
-# tylko się trzęsie; bez demona i jego dymków (autor 23.12.2026); łup
-# zabitej ofiary wylatuje do liczników Krwi/Dusz panelu (`machine_cycle_finished`, bez ruchu przy „Ogranicz ruch”).
+# (J4WaveBadge); słup 32 px z łańcuchem (J4Beam, x 1532) i panel-ściana 356 px;
+# bez demona i jego dymków (autor 23.12.2026); łup zabitej ofiary wylatuje do liczników Krwi/Dusz panelu
+# (`machine_cycle_finished`, bez ruchu przy „Ogranicz ruch”).
 # 22.12.2026 (decyzja autora): Zaplecze, Lombard, Klucze, Warsztat, Haki, Piec i Trofea usunięte (z nakładkami pola).
 # Komponenty same czytają stan (Run.snapshot(), Hourglass, Settings) i słuchają EventBus; nic tu nie liczy reguł.
 extends Control
@@ -44,8 +39,6 @@ const FIELD_IN := 4.0
 ## Poprawka autora 19.11: lewy brzeg ramy panelu (od chipów w dół) jest przezroczysty – tło świata sięga tyle px
 ## pod panel (FieldClip szerszy od pola; skala świata liczona bez tego zapasu, mysz i układ pola bez zmian).
 const UNDER_PANEL := 32.0
-## M8: stół otwierania Koperty – pełny ekran nad prawym panelem (własny panel boczny)
-const ENVELOPE_SCREEN := "res://scenes/screens/envelope/envelope_open_screen.tscn"
 ## M9: wybór Kajdan – okno na polu gry
 const SHACKLE_SCREEN := "shackle_pick"
 const SHACKLE_SCENE := "res://scenes/screens/shackles/shackle_pick.tscn"
@@ -87,20 +80,18 @@ var _popup: MachinePopup = null
 var _shake_t := 0.0
 var _world_pos := Vector2.ZERO
 var _toasts: Array[Dictionary] = []  # {node, t, machine, slot}
-var _top_layer: Control  # ekrany pełnoekranowe nad prawym panelem (Koperta, wybór Kajdan)
+var _top_layer: Control  # ekrany pełnoekranowe nad prawym panelem (wybór Kajdan)
 var _helper_popup: HelperPopup = null  # M6
 @onready var _wave: J4WaveBadge = %WaveBadge
 var _credit_offer: CreditHourOffer  # weksel na ścianie (Godzina na kredyt, 22.12.2026)
 var _perk_strip: PerkStrip
 var _perk_sig := ""
-var _envelope: Control = null
 var _shackle_pick: Control = null  # M9: okno wyboru Kajdan
 var _routed_souls := 0  # Dusze za Ocalonych bez wolnej opcji – toast po pokazie wygranej
 var _flies: Array[Dictionary] = []  # Z09: {node, from, to, i, t}
 
 
 func _ready() -> void:
-	TutorialHint.tag(_play, "play_field")  # samouczek modalny (D250): całe pole gry
 	($PlayField/FieldClip as Control).offset_right = UNDER_PANEL
 	_fit_world()
 	# Z01: pole rośnie z ekranem (aspect=expand) – tło świata je pokrywa
@@ -118,16 +109,12 @@ func _ready() -> void:
 	_credit_offer = CreditHourOffer.new()
 	_play.add_child(_credit_offer)
 	_play.move_child(_credit_offer, _overlay.get_index())  # pod dymkami i nakładkami pola
-	var fp := FinePrintButton.new()
-	fp.live = true
-	%OfferSlot.add_child(fp)
-	fp.position = Vector2.ZERO
 	_wave.show_timer = SHOW_WAVE_TIMER
 	_perk_strip = PerkStrip.new()
 	_perk_strip.layout = PERK_STRIP_LAYOUT
 	var bottom := $BottomLayer as Control
 	bottom.add_child(_perk_strip)
-	bottom.move_child(_perk_strip, 0)  # pod przyciskami ofert
+	bottom.move_child(_perk_strip, 0)
 	_place_perk_strip()
 	bottom.resized.connect(_place_perk_strip)
 	EventBus.machine_backfired.connect(func(p: Dictionary) -> void:
@@ -484,7 +471,6 @@ func _place_perk_strip() -> void:
 ## Płytki perków: perki Blizn (`Meta.perks_owned` → PerkDef) i noszone Kajdany (`run.years_state.shackles`); pusto →
 ## zestaw demonstracyjny. Pasek tylko na samej Piwnicy (nakładki pola sięgają dołu).
 func _sync_perks(snap: Dictionary) -> void:
-	_perk_strip.visible = _envelope == null
 	var shackles: Array = (snap.get("years_state", {}) as Dictionary).get("shackles", [])
 	var sig := str(Meta.perks_owned) + JSON.stringify(shackles) + TranslationServer.get_locale()
 	if sig == _perk_sig:
@@ -493,7 +479,7 @@ func _sync_perks(snap: Dictionary) -> void:
 	var items: Array = []
 	for pid: StringName in Meta.perks_owned:
 		var d := DB.perk(pid)
-		if d != null and str(d.get(&"icon_id")) != "":
+		if d != null and d.status != &"placeholder" and str(d.get(&"icon_id")) != "":
 			items.append(PerkStrip.perk_item(d))
 	for sh: Variant in shackles:
 		if sh is Dictionary:
@@ -608,9 +594,6 @@ func _on_screen_opened(p: Dictionary) -> void:
 	if sid == SHACKLE_SCREEN:
 		_open_shackle_pick()
 		return
-	if sid == "envelope":
-		_open_envelope()
-		return
 	if sid == "build":
 		_redirect_build.call_deferred(str(p.get("machine", "")))
 
@@ -630,9 +613,6 @@ func _on_screen_closed(p: Dictionary) -> void:
 	var sid := str(p.get("id", ""))
 	if sid == SHACKLE_SCREEN:
 		_close_shackle_pick()
-		return
-	if sid == "envelope":
-		_close_envelope()
 
 
 ## M9: wybór Kajdan na TopLayer (nad każdą nakładką pola), w ramie pola gry (współrzędne PlayField).
@@ -684,21 +664,6 @@ func _field_toast(text: String, icon_id: StringName) -> void:
 	_toasts.append({"node": pnl, "t": FIELD_TOAST_S, "machine": -1, "slot": 0})
 
 
-## M8: stół Koperty (pełny ekran, TopLayer) – otwiera go akcja `buy_envelope` / `open_offer` (`screen_opened`).
-func _open_envelope() -> void:
-	_cancel()
-	_close_popup()
-	_close_envelope()
-	_envelope = (load(ENVELOPE_SCREEN) as PackedScene).instantiate() as Control
-	_top_layer.add_child(_envelope)
-
-
-func _close_envelope() -> void:
-	if _envelope != null:
-		_envelope.queue_free()
-		_envelope = null
-
-
 ## M12: cel wstrząsu ScreenFX = CanvasLayer z ekranami (całe piksele, max 2 px; off przy reduce_motion / shake off).
 func _bind_screen_fx() -> void:
 	if ScreenFX.instance == null:
@@ -712,7 +677,6 @@ func _bind_screen_fx() -> void:
 
 func _on_life_started(_p: Dictionary) -> void:
 	_credit_offer.reset()
-	_close_envelope()
 	_close_shackle_pick()
 	_routed_souls = 0
 	_close_popup()
@@ -741,8 +705,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		_cancel()
 		_close_popup()
 	elif e.is_action_pressed(&"ui_cancel"):
-		if _envelope != null or _shackle_pick != null:
-			pass  # stół Koperty i wybór Kajdan zamyka tylko ich własny wybór (bez `close_screen`)
+		if _shackle_pick != null:
+			pass  # wybór Kajdan zamyka tylko jego własny wybór (bez `close_screen`)
 		elif _popup != null or _helper_popup != null:
 			_close_popup()
 		elif _selected >= 0:

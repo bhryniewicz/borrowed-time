@@ -65,7 +65,7 @@ func test_tr_keys_in_code_exist() -> void:
 	for d in CODE_DIRS:
 		_files(d, "gd", files)
 	var re := RegEx.create_from_string("\\btr\\(\\s*\"([A-Z][A-Z0-9_]+)\"\\s*\\)")
-	var label_re := RegEx.create_from_string("\"((?:ACTION|WHY|DEMON|TUT)_[A-Z0-9_]+)\"")
+	var label_re := RegEx.create_from_string("\"((?:ACTION|WHY|DEMON)_[A-Z0-9_]+)\"")
 	var missing: Array[String] = []
 	for path in files:
 		var text := FileAccess.get_file_as_string(path)
@@ -81,15 +81,15 @@ func test_tr_keys_in_code_exist() -> void:
 
 func test_new_m12_keys() -> void:
 	for k in ["ACTION_OPEN_MENU", "ACTION_RESUME", "ACTION_MAIN_MENU", "ACTION_QUIT", "ACTION_CONTINUE_RUN",
-			"ACTION_CHOOSE_CHARACTER", "ACTION_BACK_TO_CHARACTERS", "ACTION_SKIP_TUTORIAL", "ACTION_RESET_TUTORIAL",
-			"WHY_NO_RUN", "WHY_RUN_IN_PROGRESS", "WHY_DECISION_OPEN", "WHY_TUTORIAL_OFF"]:
+			"ACTION_CHOOSE_CHARACTER", "ACTION_BACK_TO_CHARACTERS",
+			"WHY_NO_RUN", "WHY_RUN_IN_PROGRESS", "WHY_DECISION_OPEN"]:
 		assert_true(_rows.has(k), k)
 
 
 func test_data_text_keys_exist() -> void:
 	var errs := DB.validate().filter(func(m: String) -> bool:
 		return m.contains("strings.csv") and not m.begins_with("UWAGA"))
-	assert_eq(errs, [], "klucze danych (.tres, tutorial.json) w strings.csv")
+	assert_eq(errs, [], "klucze danych (.tres) w strings.csv")
 
 
 ## Ostrzezenie: literaly tekstu w scenach (text = "…" z literami, nie klucz CSV) – lista dla Grafika (kamien §2).

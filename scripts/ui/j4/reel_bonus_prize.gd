@@ -41,6 +41,8 @@
 # (BigEventDiagTitle – „ZDOBYTO” małe nad linią, „SCHEMAT!” wielkie; początek linii DIAG_LINE_OFF względem środka
 # zwoju, napis zachodzi na dolne rogi zwoju). Wejście/wyjście bez zmian (biały wybuch, wyskok, tusz, wyjście);
 # brak atlasu Grenze → tytuł jak v6 (BigEventFx, styl `white`).
+# v8 (22.12.2026, autor: jeden styl druków): zamiast zwoju wypada odcinek KARTY MASZYNY M-nn (`machine_sheet_prize`,
+# ten sam papier i pasek co MachineSheet); tusz Maszyny, wybuch, napis i lot żetonu bez zmian. Brak grafiki → zwój.
 class_name ReelBonusPrize
 extends Node
 
@@ -155,6 +157,12 @@ const TILT_SKEW := 0.0  # było -0.10
 const TILT_SQUASH := 1.0  # było 0.96
 const TILT_IN := Vector2(0.10, 0.55)
 const TILT_OUT_S := 0.25
+## v8: karta Maszyny zamiast zwoju – grafika, rozmiar, pasek z numerem, zwinięcie w żeton przy wyjściu (s)
+const CARD_ID := &"machine_sheet_prize"
+const CARD_SIZE := Vector2(540, 400)
+const CARD_HEAD := Rect2(36, 40, 474, 16)  # linia pisma paska
+const CARD_SHADOW := Vector2(8, 10)
+const CARD_OUT_S := 0.30
 const INK_SHADER := preload("res://shaders/schem_ink_reveal.gdshader")
 const DEDITHER_SHADER := preload("res://shaders/scroll_dedither.gdshader")
 
@@ -175,6 +183,9 @@ var _big := BigEventFx.new()
 var _big_on := false
 var _diag: BigEventDiagTitle  # v7: tytuł C1 po przekątnej (Grenze)
 var _diag_on := false
+var _card: Node2D  # v8: karta Maszyny pod tuszem (dziecko _under, bez filtra kratki)
+var _card_k := 1.0  # skala przy wyjściu (1 → 0)
+var _machine := &""
 var _ink: Node2D  # Maszyna tuszem na pergaminie (dziecko _under, liniowo, mnożenie)
 var _ink_mat: ShaderMaterial
 var _ink_id := &""
@@ -224,6 +235,12 @@ func _attach() -> void:
 	_big.attach(_light_l, _big_l)
 	_diag = BigEventDiagTitle.new()
 	_big_l.add_child(_diag)
+	_card = Node2D.new()
+	_card.name = "MachineCard"
+	_card.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_card.visible = false
+	_card.draw.connect(_draw_card)
+	_under.add_child(_card)
 	_ink = Node2D.new()
 	_ink.name = "SchematicInk"
 	_ink.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -376,6 +393,7 @@ func prepare(pr: Dictionary, names: Dictionary) -> void:
 		for id: Variant in pr.get("ids", []):
 			if _ink_id == &"" and UiAssets.has_file(StringName(INK_ID % str(id))):
 				_ink_id = StringName(INK_ID % str(id))
+				_machine = StringName(str(id))
 	if not _v2:
 		_patch_hits()
 	_frames.request(_ids.values())
@@ -517,7 +535,7 @@ func stop() -> void:
 	if _shaking and _shake_host != null:
 		_shake_host.position = _shake_base
 		_shaking = false
-	for n: CanvasItem in [_under, _under_px, _fly, _over, _num, _mult, _title, _dim_l, _light_l, _big_l, _ink]:
+	for n: CanvasItem in [_under, _under_px, _fly, _over, _num, _mult, _title, _dim_l, _light_l, _big_l, _ink, _card]:
 		if n != null:
 			n.visible = false
 	_big.hide()
@@ -804,6 +822,7 @@ func _draw_item_v2(t: float) -> void:
 	_under.draw_set_transform_matrix(xf)
 	_draw_item_v2_frames(t)
 	_under.draw_set_transform_matrix(Transform2D.IDENTITY)
+	_update_card(t, xf)
 	_update_ink(t, xf)
 
 
@@ -816,6 +835,8 @@ func _draw_item_v2_frames(t: float) -> void:
 		return
 	var tape_ink := _ids.has("ink_loop") and _ink_id == &""  # taśmy tuszu animatora – gdy brak rysunku schem_ink
 	var out := float(_tl["out"])
+	if _card_on() and t < out + CARD_OUT_S:  # v8: do zwinięcia karty taśm zwoju nie widać
+		return
 	if t >= out:
 		var i := _frames.index_at(_id("icon_out"), t - out, false, true)
 		if i >= 0:
@@ -837,6 +858,39 @@ func _draw_item_v2_frames(t: float) -> void:
 		_blit(_under, "icon_loop", _frames.frame(_id("icon_loop"), t - loop0, true))
 		if tape_ink:
 			_blit(_under, "ink_loop", _frames.frame_n(_id("ink_loop"), 0))
+
+
+## v8: karta Maszyny – od wybuchu do wyjścia; na wyjściu zwija się do środka i oddaje miejsce taśmie żetonu.
+func _card_on() -> bool:
+	return _big_on and _ink_id != &"" and UiAssets.has_file(CARD_ID)
+
+
+func _update_card(t: float, xf: Transform2D) -> void:
+	if _card == null:
+		return
+	var rm := Settings.reduce_motion
+	var out := float(_tl["out"])
+	var from := _blast_t() + 2.0 * BigEventFx.BLAST_FRAME_S
+	_card.visible = _card_on() and (rm or (t >= from and t < out + CARD_OUT_S))
+	if not _card.visible:
+		return
+	var u := 0.0 if rm else clampf((t - out) / CARD_OUT_S, 0.0, 1.0)
+	_card_k = 1.0 - u * u * 0.8
+	_card.modulate.a = _fade() if rm else 1.0 - u * u * u
+	_card.transform = xf
+	_card.queue_redraw()
+
+
+func _draw_card() -> void:
+	var tex := UiAssets.texture(CARD_ID, Vector2i(CARD_SIZE))
+	_card.draw_set_transform(_pos("icon_loop"), 0.0, Vector2.ONE * _card_k)
+	var at := -CARD_SIZE * 0.5
+	_card.draw_texture_rect(tex, Rect2(at + CARD_SHADOW, CARD_SIZE), false, Color(Pal.VOID_DEEP, 0.6))
+	_card.draw_texture_rect(tex, Rect2(at, CARD_SIZE), false)
+	var f := _num.get_theme_font(&"font", &"LabelLabel")
+	var no := tr("UI_MSHEET_NO_FMT").format({"n": "%02d" % MachinesScreen.number_of(_machine)}).to_upper()
+	for h: Array in [[tr("UI_FORM_COMPANY"), HORIZONTAL_ALIGNMENT_LEFT], [no, HORIZONTAL_ALIGNMENT_RIGHT]]:
+		_card.draw_string(f, at + CARD_HEAD.position, h[0], h[1], CARD_HEAD.size.x, 16, Pal.BONE)
 
 
 ## v6: wyskok zwoju z wybuchu – skala wokół środka SCROLL_POP0 → 1 ze sprężyną, od końca klatek uderzeniowych.
@@ -1035,13 +1089,16 @@ func _draw_static() -> void:
 	if _v2:
 		var xf := _tilt_xf(_tilt_k(0.0)) * _scroll_xf()
 		_under.draw_set_transform_matrix(xf)
-		if _ids.has("static"):
+		if _card_on():
+			pass  # v8: karta Maszyny (_update_card) zamiast zwoju
+		elif _ids.has("static"):
 			_blit(_under, "static", UiAssets.texture(_id("static")), al)
 		else:
 			_blit(_under, "icon_loop", _frames.frame_n(_id("icon_loop"), 0), al)
 		if _ids.has("ink_loop") and _ink_id == &"":
 			_blit(_under, "ink_loop", _frames.frame_n(_id("ink_loop"), 0), al)
 		_under.draw_set_transform_matrix(Transform2D.IDENTITY)
+		_update_card(0.0, xf)
 		_update_ink(0.0, xf)
 		return
 	for key: String in ["plate_loop", "ring_loop", "icon_loop"]:

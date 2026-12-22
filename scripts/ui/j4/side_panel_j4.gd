@@ -7,7 +7,7 @@
 # pola – pakiet J4-F). Rama panelu: ink 4, panel 4, ink 2, flesh-dark 3, ink 2, wnętrze void-2, nity ash-light w rogach
 # i w połowie boków. Od góry: nisza z klepsydrą + tabliczka czasu (HourglassNiche, x 62 y 28), separator z rombem
 # (y 319), zasoby (ResourceRowJ4: Krew | Waga | Dusze, Gniazda, Złom), separator (y 427), wnęki kategorii.
-# 22.12.2026 (decyzja autora): lista kategorii BUILD / HELPERS / DEMON / ENVELOPES i stary Warsztat (BuildScreen)
+# 22.12.2026 (decyzja autora): lista kategorii BUILD / HELPERS / DEMON i stary Warsztat (BuildScreen)
 # usunięte – do Maszyn wchodzi się tylko zębatką (zakładka MASZYNY, PanelTabs). Karty PERK TREE
 # i BACKROOM oraz kary części ciała (PenaltyStack) usunięte 22.12.2026 razem z drzewkiem Maszyny, Zapleczem
 # i Lombardem.
@@ -92,7 +92,6 @@ func _ready() -> void:
 	_res = ResourceRowJ4.new()
 	_res.name = "Resources"
 	add_child(_res)
-	TutorialHint.tag(self, "side_panel")
 	if _reels_on:
 		_make_reels()
 	if SidePanelSlots.has("tab_machines"):

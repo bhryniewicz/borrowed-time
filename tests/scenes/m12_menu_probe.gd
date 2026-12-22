@@ -8,7 +8,7 @@
 #   (otwarta decyzja – MAIN MENU zablokowane), corner (menu w rogu: najechanie, klik, góra/dół, Esc), center (menu na
 #   środku: najechanie, klik w ikonę, najechanie po pozycjach, klik w ikonę),
 #   pause_hover (najechana druga pozycja), pause_tour (film: ikona → pozycje myszą → klawiatura → Esc),
-#   credits, hint (podświetlenie celu `hourglass`), hint_chute.
+#   credits.
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -31,7 +31,6 @@ func _ready() -> void:
 	Save.enabled = _state in ["menu_save", "confirm"]
 	Save.clear_run(&"test")
 	Meta.reset()
-	Meta.tutorial_flags = {}
 	Meta.scars = 34
 	if _state in ["menu_save", "confirm"]:
 		Meta.circle_unlocked = 3
@@ -68,7 +67,6 @@ func _after() -> void:
 		"credits":
 			get_tree().call_group(&"main", &"show_screen", &"credits")
 		"corner":  # 18.12.2026: menu w rogu (HudMenuCorner) – najechanie, klik, nawigacja, Esc
-			Settings.tutorial_skip = true
 			await _start_life()
 			await _wait(1.0)
 			var c := get_tree().get_first_node_in_group(HudMenuCorner.GROUP) as Control
@@ -84,7 +82,6 @@ func _after() -> void:
 				await _wait(0.8)
 			_key(KEY_ESCAPE)
 		"center":  # 19.12.2026: menu na środku – najechanie na ikonę, klik, najechanie po pozycjach, klik w ikonę
-			Settings.tutorial_skip = true
 			await _start_life()
 			await _wait(1.0)
 			var c := get_tree().get_first_node_in_group(HudMenuCorner.GROUP) as Control
@@ -111,15 +108,9 @@ func _after() -> void:
 			Hourglass.push_pause(&"probe")  # dowolna otwarta decyzja – zapis zablokowany
 			await _wait(0.3)
 			GameAPI.decide({"id": "open_menu"})
-		"hint", "hint_chute":
-			await _start_life()
-			await _wait(0.6)
-			EventBus.emit(&"tutorial_hint", {"flag": "PROBE", "target": "hourglass" if _state == "hint" else "chute",
-				"ttl_s": 10.0})
 
 
 func _pause_shots() -> void:
-	Settings.tutorial_skip = true
 	await _start_life()
 	await _wait(1.0)
 	var c := get_tree().get_first_node_in_group(HudMenuCorner.GROUP) as Control

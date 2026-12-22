@@ -1,23 +1,25 @@
-# AlembicList – druk szans Alembiku na całą szerokość pola, pod sztandarem (autor 22.12.2026): papier o wyrwanych
-# brzegach jak druki poziomów (`form_odds`, gen: art/v3/gen_alembic_still.py), bordowy pasek z firmą i symbolem druku,
-# tytuł i w jednym rzędzie wszystkie wyniki – ikona, % i nazwa (F9). Pismo i stopnie jak na druku poziomu
-# (LevelOrderForm.TYPE: `title`, `text`).
-# Tabela ze snapshotu (`alembic.tables`), nic nie liczy.
+# AlembicList – mały druk szans Alembiku w prawym górnym rogu pola (autor 22.12.2026: „w rogu, jedno pod drugim”):
+# papier o wyrwanych brzegach jak druki poziomów (`form_recipe`, gen: art/v3/gen_alembic_still.py), bordowy pasek
+# z firmą i symbolem druku, tytuł, pod nim wyniki jeden pod drugim – ikona, % i nazwa (F9). Pismo i stopnie jak na druku
+# poziomu (LevelOrderForm.TYPE). Tabela ze snapshotu (`alembic.tables`), nic nie liczy.
 class_name AlembicList
 extends Control
 
-const SIZE := Vector2(1354, 156)
+const SIZE := Vector2(360, 338)
 const X := 36.0
-const W := 1286.0
+const W := 294.0
 const BAND_Y := 23.0
-const BODY := Rect2(36, 58, 1290, 78)  # pole pod paskiem
-const TITLE_W := 236.0
+const TITLE := Rect2(36, 57, 294, 58)
 const TITLE_PX := 50  # = LevelOrderForm.TYPE.title
-const ICON := 56.0
-const ICON_GAP := 12.0
-const PCT_PX := 38
+const LIST := Rect2(36, 118, 294, 195)
+const ROW := 39.0  # przy większej liczbie wyników wiersze się zagęszczają
+const ICON := 34.0
+const PCT_X := 46.0
+const PCT_W := 82.0
+const NAME_X := 138.0
+const PCT_PX := 32
 const NAME_PX := 23  # = LevelOrderForm.TYPE.text
-const NAME_MIN_PX := 16
+const MIN_PX := 16
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
 
@@ -28,7 +30,7 @@ func _init() -> void:
 	name = "AlembicList"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	size = SIZE
-	var paper := UiAssets.texture(&"form_odds", Vector2i(SIZE))
+	var paper := UiAssets.texture(&"form_recipe", Vector2i(SIZE))
 	var shadow := LevelPaper.art(paper, Rect2(SHADOW, SIZE))
 	shadow.modulate = Color(Pal.VOID, SHADOW_A)
 	add_child(shadow)
@@ -44,26 +46,18 @@ func fill(table: Dictionary) -> void:
 		c.queue_free()
 	_head(tr("UI_FORM_COMPANY"), HORIZONTAL_ALIGNMENT_LEFT)
 	_head(tr("UI_FORM_NO_ALEMBIC"), HORIZONTAL_ALIGNMENT_RIGHT)
-	_put(tr("UI_ALEMBIC_ODDS_TITLE"), TITLE_PX, Pal.INK,
-		Rect2(BODY.position + Vector2(0, 5), Vector2(TITLE_W - 16.0, BODY.size.y)))
+	_put(tr("UI_ALEMBIC_ODDS_TITLE"), TITLE_PX, Pal.INK, TITLE)
 	var results := table.keys().filter(func(k: Variant) -> bool: return roundi(float(table[k])) > 0)
-	if results.is_empty():
-		return
-	var step := (BODY.size.x - TITLE_W) / float(results.size())
+	var step := minf(ROW, LIST.size.y / maxf(1.0, results.size()))
 	for i in results.size():
-		_cell(str(results[i]), roundi(float(table[results[i]])), BODY.position.x + TITLE_W + step * i, step)
-
-
-func _cell(res: String, pct: int, x: float, w: float) -> void:
-	x = roundf(x)
-	_cells.add_child(LevelPaper.rect(Rect2(x, BODY.position.y + 6, 2, BODY.size.y - 14), Color(Pal.SCAB, 0.45)))
-	var ic := UiAssets.boxed(AlembicTabScreen.result_icon(res), Vector2(ICON, ICON))
-	ic.position = Vector2(x + 16, BODY.position.y + roundf((BODY.size.y - ICON) * 0.5))
-	_cells.add_child(ic)
-	var tx := x + 16 + ICON + ICON_GAP
-	var tw := w - (tx - x) - 4.0
-	_put("%d%%" % pct, PCT_PX, Pal.SCAB, Rect2(tx, BODY.position.y + 7, tw, 42))
-	_put(SurvivorBits.result_text(res), NAME_PX, Pal.INK, Rect2(tx, BODY.position.y + 47, tw, 28))
+		var res := str(results[i])
+		var y := roundf(LIST.position.y + step * i)
+		_cells.add_child(LevelPaper.rect(Rect2(X, y, W, 1), Color(Pal.SCAB, 0.45)))
+		var ic := UiAssets.boxed(AlembicTabScreen.result_icon(res), Vector2(ICON, ICON))
+		ic.position = Vector2(X, y + roundf((step - ICON) * 0.5))
+		_cells.add_child(ic)
+		_put("%d%%" % roundi(float(table[results[i]])), PCT_PX, Pal.SCAB, Rect2(X + PCT_X, y + 3, PCT_W, step))
+		_put(SurvivorBits.result_text(res), NAME_PX, Pal.INK, Rect2(X + NAME_X, y + 2, W - NAME_X, step))
 
 
 func _head(text: String, align: HorizontalAlignment) -> void:
@@ -73,12 +67,12 @@ func _head(text: String, align: HorizontalAlignment) -> void:
 
 
 ## Napis krojem dokumentów, wyśrodkowany w pionie; za długi jest zmniejszany do pola.
-func _put(text: String, px: int, col: Color, r: Rect2) -> Label:
+func _put(text: String, px: int, col: Color, r: Rect2) -> void:
 	var l := LevelPaper.ink(text, px, col, r)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var f := DocFont.apply(l, px)
-	while px > NAME_MIN_PX and f.get_string_size(text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > r.size.x:
+	while px > MIN_PX and f.get_string_size(text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > r.size.x:
 		px -= 1
 	l.add_theme_font_size_override(&"font_size", px)
+	l.size = r.size
 	_cells.add_child(l)
-	return l

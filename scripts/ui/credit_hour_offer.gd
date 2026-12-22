@@ -1,28 +1,25 @@
-# CreditHourOffer – przycisk oferty „Godzina na kredyt” w Piwnicy: mały kwit `KREDYT N-0` na gwoździu na tylnej
-# ścianie (papier, pasek i pismo jak druk poziomu, art/v3/gen_credit_hour.py; bez stempelka), na nim kwota i czas do
-# końca oferty (pasek + m:ss). Pojawia się, gdy snapshot.credit.state = `offered`; klik / Enter / `C` →
+# CreditHourOffer – przycisk oferty „Godzina na kredyt” w Piwnicy: świstek na gwoździu na tylnej ścianie (papier i
+# pismo jak na drukach, ale bez nadruku i oznaczenia – to nie wniosek; art/v3/gen_credit_hour.py), na nim kwota i
+# czas do końca oferty (pasek + m:ss). Pojawia się, gdy snapshot.credit.state = `offered`; klik / Enter / `C` →
 # `credit_open`. Gdy czas minie, oferta przepadnie albo zostanie wzięta – kartka odpada z gwoździa i blaknie (po
 # powrocie z ekranu działu kadr). „Ogranicz ruch” – samo krótkie wyblaknięcie. Stan czyta z Piwnicy (`sync`), nic nie
 # liczy.
 class_name CreditHourOffer
 extends Control
 
-const SIZE := Vector2(184, 216)
+const SIZE := Vector2(184, 206)
 const AT := Vector2(808, 36)  # wnęka tylnej ściany między sztandarami
-const PIVOT := Vector2(92, 13)  # gwóźdź (gen_credit_hour.py: NAIL)
+const PIVOT := Vector2(92, 22)  # gwóźdź (gen_credit_hour.py: NAIL)
 const NAIL := 22.0
 const HALO_PAD := 28.0  # gen_credit_hour.py: HALO
-const BAND := Rect2(22, 23, 140, 24)
+const LIFT := Vector2(-2, -4)  # wskazany kwit odchodzi od ściany
+const SHADOW := Vector2(5, 7)
 const HALO_A := 0.75
-const BAR := Rect2(30, 130, 124, 12)
+const BAR := Rect2(32, 116, 120, 12)
 const LOW_S := 6.0
 const IN_S := 0.45
 const OUT_S := 0.95
 const FADE_S := 0.3
-const TIP := Vector2(380, 212)  # `form_credit_tip`
-const TIP_GAP := 20.0
-const TIP_X := 30.0
-const TIP_W := 324.0
 const SHADOW_A := 0.6
 const KEY := KEY_C
 
@@ -32,12 +29,11 @@ var _left := 0.0
 var _total := 1.0
 var _hover := false
 var _paper: Control
+var _shade: TextureRect
 var _nail: TextureRect
 var _halo: TextureRect
 var _sum: Label
 var _time: Label
-var _tip: Control
-var _tip_text: Label
 
 
 func _init() -> void:
@@ -55,7 +51,10 @@ func _init() -> void:
 	_halo = _art(&"credit_hour_offer_halo", Rect2(Vector2.ZERO, SIZE).grow(HALO_PAD))
 	_halo.modulate.a = 0.0
 	_paper.add_child(_halo)
-	_sheet(_paper, &"credit_hour_offer", SIZE, Vector2(5, 7))
+	_shade = _art(&"credit_hour_offer", Rect2(SHADOW, SIZE))
+	_shade.self_modulate = Color(Pal.VOID, SHADOW_A)
+	_paper.add_child(_shade)
+	_paper.add_child(_art(&"credit_hour_offer", Rect2(Vector2.ZERO, SIZE)))
 	var ink := Control.new()
 	ink.size = SIZE
 	ink.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -71,61 +70,20 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	_band(_paper, "UI_CREDIT_OFFER_NO", BAND, HORIZONTAL_ALIGNMENT_CENTER)
-	_sum = _line(46, true, Pal.INK, Rect2(0, 61, SIZE.x, 48))
-	_line(20, false, Pal.SCAB_DEEP, Rect2(0, 104, SIZE.x, 24)).text = tr("UI_CREDIT_ON_CREDIT")
-	_time = _line(32, true, Pal.SCAB, Rect2(0, 148, SIZE.x, 34))
-	_build_tip()
+	_sum = _line(46, Pal.INK, Rect2(0, 58, SIZE.x, 50))
+	_time = _line(36, Pal.SCAB, Rect2(0, 136, SIZE.x, 38))
 
 
 static func _art(id: StringName, r: Rect2) -> TextureRect:
 	return LevelPaper.art(UiAssets.texture(id), r)
 
 
-## Papier z cieniem jak pod drukiem poziomu.
-static func _sheet(parent: Control, id: StringName, px: Vector2, shadow: Vector2) -> void:
-	var shade := _art(id, Rect2(shadow, px))
-	shade.self_modulate = Color(Pal.VOID, SHADOW_A)
-	parent.add_child(shade)
-	parent.add_child(_art(id, Rect2(Vector2.ZERO, px)))
-
-
-## Napis na bordowym pasku (Silkscreen 16, jak druk poziomu).
-func _band(parent: Control, key: String, r: Rect2, align: HorizontalAlignment) -> void:
-	var l := LevelPaper.ink(tr(key), 16, Pal.BONE, r, align)
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	parent.add_child(l)
-
-
-func _line(px: int, bold: bool, col: Color, r: Rect2) -> Label:
+func _line(px: int, col: Color, r: Rect2) -> Label:
 	var l := LevelPaper.ink("", px, col, r, HORIZONTAL_ALIGNMENT_CENTER)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	DocFont.apply(l, px, bold)
+	DocFont.apply(l, px, true)
 	_paper.add_child(l)
 	return l
-
-
-## Dymek po wskazaniu: mały druk z tym samym oznaczeniem, tytułem i warunkiem oferty.
-func _build_tip() -> void:
-	_tip = Control.new()
-	_tip.name = "Tip"
-	_tip.size = TIP
-	_tip.position = Vector2(SIZE.x + TIP_GAP, 0)
-	_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_tip.visible = false
-	add_child(_tip)
-	_sheet(_tip, &"form_credit_tip", TIP, Vector2(8, 10))
-	var head := Rect2(TIP_X, BAND.position.y, TIP_W, BAND.size.y)
-	_band(_tip, "UI_FORM_COMPANY", head, HORIZONTAL_ALIGNMENT_LEFT)
-	_band(_tip, "UI_CREDIT_OFFER_NO", head, HORIZONTAL_ALIGNMENT_RIGHT)
-	var title := LevelPaper.ink(tr("COUNTER_CREDIT_HOUR_NAME") + " [%s]" % OS.get_keycode_string(KEY), 26, Pal.INK,
-		Rect2(TIP_X, 64, TIP_W, 32))
-	DocFont.apply(title, 24, true)
-	_tip.add_child(title)
-	_tip_text = LevelPaper.body("", Pal.SCAB_DEEP, Rect2(TIP_X, 98, TIP_W, 80))
-	DocFont.apply(_tip_text, 23)
-	_tip_text.add_theme_constant_override(&"line_spacing", LevelOrderForm.TEXT_LEAD)
-	_tip.add_child(_tip_text)
 
 
 ## `credit` – run.credit ze snapshotu, wołane co klatkę przez Piwnicę.
@@ -134,11 +92,9 @@ func sync(credit: Dictionary) -> void:
 		"offered":
 			_total = maxf(0.001, float(credit.get("timer_total_s", 1.0)))
 			_left = float(credit.get("timer_s", 0.0))
-			var sand := Hourglass.format_seconds(roundi(float(credit.get("sand_s", 0.0))))
-			_sum.text = "+" + sand
+			_sum.text = "+" + Hourglass.format_seconds(roundi(float(credit.get("sand_s", 0.0))))
 			_time.text = Hourglass.format_seconds(ceili(_left))
 			_time.add_theme_color_override(&"font_color", Pal.BLOOD if _left <= LOW_S else Pal.SCAB)
-			_tip_text.text = tr("UI_CREDIT_TIP").format({"sand": sand})
 			_paper.get_node(^"Ink").queue_redraw()
 			if _phase == &"" or _phase == &"out":
 				_go(&"in")
@@ -166,7 +122,6 @@ func _go(phase: StringName) -> void:
 		release_focus()
 	mouse_filter = Control.MOUSE_FILTER_IGNORE if phase == &"out" else Control.MOUSE_FILTER_STOP
 	_refresh()
-	_apply()
 
 
 func _active() -> bool:
@@ -181,10 +136,12 @@ func _set_hover(v: bool) -> void:
 
 
 func _refresh() -> void:
-	var lit := _active() and (_hover or has_focus())
-	_halo.modulate.a = HALO_A if lit else 0.0
-	if _tip != null:
-		_tip.visible = lit
+	_halo.modulate.a = HALO_A if _lit() else 0.0
+	_apply()
+
+
+func _lit() -> bool:
+	return _active() and (_hover or has_focus())
 
 
 func press() -> void:
@@ -236,7 +193,9 @@ func _apply() -> void:
 				rot = deg_to_rad(16.0) * smoothstep(0.0, 0.6, k)
 				dy = 150.0 * pow(maxf(0.0, k - 0.22) / 0.78, 2.0)
 	_paper.rotation = rot
-	_paper.position = Vector2(dy * 0.12, dy)
+	var lift := LIFT if _lit() and not calm else Vector2.ZERO
+	_paper.position = Vector2(dy * 0.12, dy) + lift
+	_shade.position = SHADOW - lift * 1.5
 	_paper.modulate.a = a
 	_nail.modulate.a = a if _phase != &"out" else 1.0 - smoothstep(0.7, 1.0, _t / OUT_S)
 

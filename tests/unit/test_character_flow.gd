@@ -39,7 +39,6 @@ func test_first_start_opens_select() -> void:
 	assert_true(r["ok"])
 	assert_false(Run.is_alive)
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_SELECT)
-	assert_eq(r["result"]["tutorial_key"], "", "jedna postac – bez kwestii o wyborze")
 
 
 func test_full_flow_to_life() -> void:
@@ -49,7 +48,6 @@ func test_full_flow_to_life() -> void:
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LIFE_SUMMARY)
 	var r := GameAPI.decide({"id": "next_life"})
 	assert_eq(r["result"]["screen"], "character_select")
-	assert_eq(r["result"]["tutorial_key"], "TUT_FIRST_CHARACTER_SELECT")
 	assert_eq(GameAPI.snapshot()["screen"], "character_select")
 	assert_eq(GameAPI.snapshot()["start_flow"]["step"], "character")
 	assert_false(bool(_listed(&"back_to_characters")["enabled"]), "poza teczkami – niedostepne")

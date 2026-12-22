@@ -3,7 +3,7 @@
 # ilustracja, filtr liniowy, gen_summary_art.py.
 # Wejście wg jednego zegara `_t`: kartka wyjeżdża z góry jak z drukarki, potem kolejno piszą się teksty (`type`,
 # SummaryTypewriter), czas nabija się od zera (`count`), a pieczątki (`add_stamp`) spadają i drgają kartką. Chwile
-# ustala kolejność wywołań. `finish()` – od razu stan końcowy (klik, „Ogranicz ruch”, samouczek).
+# ustala kolejność wywołań. `finish()` – od razu stan końcowy (klik, „Ogranicz ruch”).
 # Tylko wygląd – treść buduje LifeSummaryScreen.
 class_name SummarySheet
 extends Control

@@ -1,20 +1,19 @@
 # Efekty i staty. Instancja na zycie: Run.effects. Systemy czytaja staty przez Run.effects.stat(&"id").
 # Typy efektow: data/effects_catalog.json (implemented: stat_mod, add_sand_instant – M1; M3: stop_sand_timed,
 # add_blood/add_souls/add_scrap, flag_set, event_hook, extra_life_minute_once). Typ planned/nieznany = jedno
-# ostrzezenie na typ, efekt pominiety. Zrodlo zawsze z prefiksem: perk:<id>, pact:<id> (cena Paktu), card:<id>…
-# Start zycia (M3): apply_life_start() naklada perki z Meta.perks_owned (+ aktywne Pakty i ich ceny).
+# ostrzezenie na typ, efekt pominiety. Zrodlo zawsze z prefiksem: perk:<id>, pact:<id> (cena Paktu)…
+# Start zycia (M3): apply_life_start() naklada perki z Meta.perks_owned (+ ceny Paktow).
 # Hooki (event_hook) lacza sie z EventBus przy nalozeniu i rozlaczaja w dispose() / remove_source().
 # Czas efektow na czas liczony w Run.life_time_ticks – stoi w pauzie (E6), plynie przy Zatrzymanej Klepsydrze.
 # M4: zetony EffectChip (mod z polem chip: Sklep – Laska) i boosty jednej Maszyny
 # (machine_boost_timed – Szal) z boost_started/boost_ended; typy add_crystal(_start),
 # timed_stat_mod, machine_boost_timed, counter_item_unlock. active_chips() -> HUD i boty.
 # M6: hire_helper (Run.helpers.hire), start_with_helper (start_helpers -> HelperSystem.start_life).
-# M7: free_envelope (Run.free_envelopes).
 # 21.12.2026: is_dead / any_dead – efekt bez dzialania w obecnej grze (stat z "dead": true w stats.json)
-# – karty, Kajdany i wezly z nim nie sa oferowane.
-# M8 (Karty Losu): mody na ladunki (charges + on + where – zuzywa system-wlasciciel przez consume(on, ctx)), op set,
+# – Kajdany z nim nie sa oferowane.
+# M8: mody na ladunki (charges + on + where – zuzywa system-wlasciciel przez consume(on, ctx)), op set,
 # stat_ctx (mody z where liczone w kontekscie lupu), zegary bez statu (timers: Goraca Passa, Pozyczka – delayed,
-# zeton z licznikiem) i typy M8_TYPES (_apply_m8). Liczby w efekcie moga byc sciezka balance.json (cards.*) –
+# zeton z licznikiem) i typy M8_TYPES (_apply_m8). Liczby w efekcie moga byc sciezka balance.json –
 # resolve_numbers() przed wykonaniem (--override dziala).
 # M9: periodic (co every_s czasu zycia efekt), once_per_life
 # (event_hook z limitem uses) – _apply_m9.
@@ -24,14 +23,11 @@
 class_name EffectSystem
 extends RefCounted
 
-## Typy M7 (darmowa Koperta) – _apply_m7.
-const M7_TYPES: Array[StringName] = [&"free_envelope"]
-
-## Typy M8 (Karty Losu, D109) – _apply_m8.
+## Typy M8 (efekty na czas i ladunki, D109) – _apply_m8. Karty Losu usuniete 22.12.2026; typy zostaja jako klocki.
 const M8_TYPES: Array[StringName] = [&"sand_rate_mult_timed", &"machine_speed_timed", &"verdict_speed_timed",
 	&"next_n_loot_mult", &"next_n_verdict_kills_blood_mult", &"next_trial_points", &"streak_freeze_timed",
 	&"streak_reset", &"machine_stall_timed", &"summon_next_victim", &"shuffle_rings", &"delayed", &"set",
-	&"dismantle_weakest", &"shield_bad_card"]
+	&"dismantle_weakest"]
 ## Typy M9 – _apply_m9.
 const M9_TYPES: Array[StringName] = [&"periodic", &"once_per_life"]
 ## Typy M10 – _apply_m10.
@@ -40,13 +36,11 @@ const M10_TYPES: Array[StringName] = [&"cycle_double"]
 const NUMERIC_KEYS: Array[String] = ["value", "duration_s", "n", "charges", "delay_s", "value_mult", "min_tier",
 	"count", "every_s", "uses", "mult"]
 ## Zdarzenia zuzycia ladunkow (stat_mod charges + on) – kto woluje consume(): ResolveSystem (loot, trial),
-## EnvelopeSystem (envelope_buy, bad_card), MachineSystem (crystal_insert).
+## MachineSystem (crystal_insert).
 const ON_LOOT: StringName = &"loot"
 const ON_TRIAL: StringName = &"trial"
-const ON_ENVELOPE_BUY: StringName = &"envelope_buy"
 const ON_CRYSTAL_INSERT: StringName = &"crystal_insert"
-const ON_BAD_CARD: StringName = &"bad_card"
-const CHARGE_EVENTS: Array[StringName] = [&"loot", &"trial", &"envelope_buy", &"crystal_insert", &"bad_card"]
+const CHARGE_EVENTS: Array[StringName] = [&"loot", &"trial", &"crystal_insert"]
 
 ## Ostrzezenia o typach planned/nieznanych – raz na typ w procesie.
 static var _warned: Dictionary = {}
@@ -481,7 +475,7 @@ func apply_effect(effect_in: Dictionary, source: StringName) -> bool:
 		&"extra_life_minute_once":
 			rescues.append({"source": source, "value_s": float(effect.get("value", 0.0)), "used": false})
 			return true
-	# M4–M9: reszta typow (krysztaly, Sklep, pomocnicy, darmowe Koperty, Karty Losu, Kajdany).
+	# M4–M9: reszta typow (krysztaly, Sklep, pomocnicy, efekty na czas i ladunki, Kajdany).
 	if M9_TYPES.has(type) or M10_TYPES.has(type) or type == &"add_floor_slot":
 		return _apply_m9(type, effect, source)
 	return _apply_m4(type, effect, source)
@@ -492,8 +486,7 @@ func _apply_m10(_type: StringName, effect: Dictionary, source: StringName) -> bo
 	return add_mod(&"double_cycle_chance_pct", &"add", float(effect.get("value", 0.0)), source)
 
 
-## Typy M8 (Karty Losu). false = efekt nie zadzialal (brak celu) – EnvelopeSystem/HandSystem stosuje wtedy
-## FateCardDef.fallback_card (Zgaszona Swieca → Sypki Piasek, Rozbiorka → Glod Demona).
+## Typy M8 (na czas, na ladunki). false = efekt nie zadzialal (brak celu).
 func _apply_m8(type: StringName, effect: Dictionary, source: StringName) -> bool:
 	var chip_v: Variant = effect.get("chip", {})
 	var chip: Dictionary = chip_v if chip_v is Dictionary else {}
@@ -524,9 +517,6 @@ func _apply_m8(type: StringName, effect: Dictionary, source: StringName) -> bool
 			if charges > 0 and on == &"":
 				on = ON_TRIAL
 			return add_mod(StringName(str(effect.get("stat", ""))), &"set", v, source, dur, chip, charges, on)
-		&"shield_bad_card":
-			return add_mod(&"bad_card_shield", &"add", 1.0, source, 0, chip, maxi(1, int(effect.get("charges", 1))),
-				ON_BAD_CARD)
 	return _apply_m8_actions(type, effect, source, chip, dur)
 
 
@@ -544,7 +534,7 @@ func _apply_m8_actions(type: StringName, effect: Dictionary, source: StringName,
 			return Run.streak != null
 		&"machine_stall_timed":
 			return Run.machines != null and Run.machines.stall(StringName(str(effect.get("target", "random_active"))),
-				dur, source, chip, StringName(str(effect.get("stream", MachineSystem.ENVELOPES_STREAM))))
+				dur, source, chip, StringName(str(effect.get("stream", MachineSystem.STALL_STREAM))))
 		&"summon_next_victim":
 			return Run.chute != null and Run.chute.summon(StringName(str(effect.get("weight", ""))),
 				float(effect.get("value_mult", 1.0)), source)
@@ -558,8 +548,7 @@ func _apply_m8_actions(type: StringName, effect: Dictionary, source: StringName,
 			return ok and add_timer(&"delayed", source, DB.balance.s_to_ticks(float(effect.get("delay_s", 0.0))),
 				chip, inner)
 		&"dismantle_weakest":
-			return Run.machines != null and Run.machines.dismantle_weakest(int(effect.get("min_tier",
-				DB.balance.get_value("cards.torn_down_min_tier", 0))), source)
+			return Run.machines != null and Run.machines.dismantle_weakest(int(effect.get("min_tier", 0)), source)
 	return false
 
 
@@ -585,21 +574,9 @@ func _apply_m9(type: StringName, effect: Dictionary, source: StringName) -> bool
 	return false
 
 
-## Typy M7 (darmowa Koperta).
-func _apply_m7(type: StringName, effect: Dictionary) -> bool:
-	match type:
-		&"free_envelope":
-			var n := int(effect.get("value", 0))
-			if n <= 0:
-				return false
-			Run.free_envelopes += n
-			return true
-	return false
-
-
 ## Typy M4 (krysztaly, Sklep, zetony) i M6 (pomocnicy) – wydzielone z apply_effect.
 func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool:
-	if type == &"hire_helper" or type == &"start_with_helper" or type == &"chute_upgrade" or M7_TYPES.has(type) \
+	if type == &"hire_helper" or type == &"start_with_helper" or type == &"chute_upgrade" \
 			or M8_TYPES.has(type):
 		return _apply_m6(type, effect, source)
 	match type:
@@ -638,8 +615,6 @@ func _chute_upgrade(effect: Dictionary, source: StringName) -> bool:
 ## Typy M6 (pomocnicy): hire_helper – najem z Lady (CounterSystem dopisuje price/currency/machine do efektu),
 ## start_with_helper – pomocnik na start (HelperSystem.start_life czyta start_helpers).
 func _apply_m6(type: StringName, effect: Dictionary, source: StringName) -> bool:
-	if M7_TYPES.has(type):
-		return _apply_m7(type, effect)
 	if M8_TYPES.has(type):
 		return _apply_m8(type, effect, source)
 	if type == &"chute_upgrade":
@@ -652,18 +627,17 @@ func _apply_m6(type: StringName, effect: Dictionary, source: StringName) -> bool
 	return true
 
 
-## Start zycia (M3): perki z Meta.perks_owned (zrodlo perk:<id>), aktywne Pakty (ScarTreeSystem.active_pacts)
-## + ich ceny (zrodlo pact:<id>). Perk nieznany – jedno ostrzezenie, pominiety; placeholder – pominiety.
+## Start zycia (M3): perki z Meta.perks_owned (zrodlo perk:<id>); wyryty Pakt takze cena (price_effects, zrodlo
+## pact:<id>). Perk nieznany – jedno ostrzezenie, pominiety; placeholder – pominiety.
 ## M9 Kajdany, M11 postac. Zwraca id nalozonych perkow.
 func apply_life_start() -> Array[StringName]:
 	var applied: Array[StringName] = []
-	var active := ScarTreeSystem.active_pacts(Run.circle)
 	for id: StringName in Meta.perks_owned:
 		var def := DB.get_def(&"perks", id) as PerkDef
 		if def == null:
 			_warn_once("perk:" + id, "EffectSystem: wyryty perk '%s' bez definicji w data/perks/ – pominiety" % id)
 			continue
-		if def.status == &"placeholder" or (def.is_pact() and not active.has(id)):
+		if def.status == &"placeholder":
 			continue
 		for e in def.effects:
 			apply_effect(e, StringName("perk:%s" % id))

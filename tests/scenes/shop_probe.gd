@@ -54,11 +54,9 @@ func _ready() -> void:
 		elif a.begins_with("--hover="):
 			_hover = int(a.get_slice("=", 1))
 	Save.enabled = false
-	Meta.tutorial_flags = {}
 	Settings.persist = false
 	if _locale != "":
 		Settings.set_value(&"locale", _locale)  # po persist = false – nie zapisuje ustawień gracza
-	Settings.set_value(&"tutorial_skip", true)  # samouczek modalny blokuje akcje (D250)
 	add_child(MAIN.instantiate())
 	_run.call_deferred()
 

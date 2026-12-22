@@ -5,7 +5,7 @@
 # (CharStoneRow: glif postaci, zablokowana – czarny kamień ze znakiem zapytania) – wybór tylko klikiem w kamień,
 # bez strzałek na ekranie. Na zablokowaną postać nie da się wejść (decyzja autora 21.12): najechanie albo klik w
 # ciemny kamień pokazuje nad nim tylko podpowiedź „musisz wypełnić cele” z warunkiem; klawiatura ją omija.
-# W prawym dolnym rogu mały przycisk startu (ArrowButton).
+# Przy prawej krawędzi, w osi kamieni, mały przycisk startu (ArrowButton).
 # Zmiana postaci (CharArtStage, CharEnterFx): cięcie przez czerń w motywie postaci, „żywa”
 # ilustracja i zasłona po starcie; „Ogranicz ruch” – przenikanie. Treść sztandaru i tabliczki podmienia się w trakcie
 # przejścia, gdy ekran jest zakryty. Klawiatura / pad (← → / A D, Enter) zostają. Sygnały
@@ -36,7 +36,6 @@ var _body: Control
 var _stones: CharStoneRow
 var _tip: PanelContainer  # podpowiedź zablokowanej postaci
 var _begin_btn: ArrowButton
-var _tut: Label
 var _panel_fx: CharEnterPanel
 var _curtain: CharEnterCurtain
 
@@ -62,22 +61,12 @@ func _ready() -> void:
 	_art = CharArtStage.new()
 	_art.size = Vector2(1920, 1080)
 	add_child(_art)
-	TutorialHint.tag(_art, "character_portrait")  # samouczek modalny (D250)
 	_banner = ScreenBannerBig.attach_big(self, "")
 	_build_info()
 	_build_stones()
 	_build_begin()
-	_tut = UiBits.label("", &"LabelBody", Pal.BONE_SHADE)
-	CharBits.text_shadow(_tut, Pal.INK, 2)
-	_tut.position = Vector2(MARGIN, 1080 - MARGIN - 30)
-	_tut.size = Vector2(560, 30)
-	_tut.clip_text = true
-	_tut.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	ScreenFit.mark(_tut, &"start", &"end")
-	add_child(_tut)
 	_panel_fx = CharEnterPanel.new(_info, _body, INFO_POS.x)
 	_art.swapped.connect(_on_swapped)
-	EventBus.tutorial_shown.connect(_on_tutorial)
 	_art.show_character(str(_cur().get("id", "")), false)
 	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
@@ -129,12 +118,6 @@ func _on_swapped() -> void:
 		_panel_fx.settle()
 
 
-func _on_tutorial(p: Dictionary) -> void:
-	# D250: kwestia modalna idzie przez okno samouczka – bez dubla w wierszu na dole
-	if str(p.get("flag", "")) == "FIRST_CHARACTER_SELECT" and not bool(p.get("modal", false)):
-		_tut.text = tr(str(p.get("key", "")))
-
-
 # --- kamienie i start ---
 
 func _build_stones() -> void:
@@ -151,7 +134,6 @@ func _build_stones() -> void:
 	_stones.picked.connect(pick)
 	_stones.hovered.connect(_show_tip)
 	ScreenFit.mark(_stones, &"center", &"end")
-	TutorialHint.tag(_stones, "character_thumbs")  # samouczek modalny (D250): wybór postaci
 
 
 ## Podpowiedź nad kamieniem zablokowanej postaci `i` („musisz wypełnić cele” + warunek); inny indeks – chowa.
@@ -198,15 +180,16 @@ func _goal_text(i: int) -> String:
 	return tr(str(hint.get("key", ""))).format(fmt)
 
 
-## Mały przycisk startu w prawym dolnym rogu; Enter / A uruchamia go bez fokusu.
+## Mały przycisk startu przy prawej krawędzi, w osi kamieni postaci; Enter / A uruchamia go bez fokusu.
 func _build_begin() -> void:
 	_begin_btn = ArrowButton.forward("UI_BEGIN")
 	_begin_btn.name = "BeginLife"
 	_begin_btn.focus_mode = Control.FOCUS_NONE
 	_begin_btn.pressed.connect(_begin)
+	var axis := _stones.position.y + CharStoneRow.OUTLINE + CharStoneRow.STONE.y * 0.5  # środek kamieni bez cienia
+	_begin_btn.position = Vector2(1920 - MARGIN - _begin_btn.size.x, roundf(axis - _begin_btn.size.y * 0.5))
 	ScreenFit.mark(_begin_btn, &"end", &"end")
 	add_child(_begin_btn)
-	TutorialHint.tag(_begin_btn, "character_begin")  # samouczek modalny (D250)
 
 
 func _fill_begin(c: Dictionary) -> void:
@@ -216,7 +199,6 @@ func _fill_begin(c: Dictionary) -> void:
 	_begin_btn.caption = "" if on else why
 	_begin_btn.disabled = not on
 	_begin_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if on else Control.CURSOR_ARROW
-	_begin_btn.position = Vector2(1920 - MARGIN, 1080 - MARGIN) - _begin_btn.size
 
 
 func _can_begin(id: String) -> bool:
@@ -291,20 +273,11 @@ func _input(event: InputEvent) -> void:
 
 ## Karta pracownika pod sztandarem: papier (stoi), na nim wiersze treści.
 func _build_info() -> void:
-	_info = Control.new()
-	_info.name = "Info"
-	_info.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_info = CharInfoBody.card()
 	_info.position = INFO_POS
-	_info.size = CharInfoBody.paper_size() + CharInfoBody.SHADOW
-	_info.add_child(CharInfoBody.paper())
-	_body = Control.new()
-	_body.name = "Body"
-	_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_body.size = CharInfoBody.paper_size()
-	_info.add_child(_body)
+	_body = _info.get_node(^"Body") as Control
 	ScreenFit.mark(_info, &"start", &"start")
 	add_child(_info)
-	TutorialHint.tag(_info, "character_info")  # samouczek modalny (D250)
 
 
 ## Podmiana treści (sztandar, tabliczka, start) – w połowie przejścia.

@@ -17,10 +17,8 @@ func test_to_dict_load_from_dict_identity() -> void:
 	Meta.perks_paid = {"sand_reserve": 15}
 	Meta.characters_unlocked = [&"condemned", &"gambler"]
 	Meta.machines_known = [&"sand_cage"]
-	Meta.tutorial_flags = {"first_wave": true}
 	Meta.circle_unlocked = 2
 	Meta.totals["kills"] = 10
-	Meta.active_pact = &"pact_of_flesh"
 	Meta.best_life_s = 245.5
 	Meta.perk_choices = {"pact_of_the_flock": "confessor"}
 	Meta.last_life_top_family = &"penance"

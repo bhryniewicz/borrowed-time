@@ -5,8 +5,8 @@ class_name GameMenu
 extends RefCounted
 
 
-## Menu glowne: continue_run, start zycia (next_life / begin_life jak miedzy zyciami – StartFlow), Drzewo Blizn, quit,
-## samouczek. Akcje Drzewa (buy_perk) – na ekranie Drzewa (po open_scar_tree), nie w menu.
+## Menu glowne: continue_run, start zycia (next_life / begin_life jak miedzy zyciami – StartFlow), Drzewo Blizn, quit.
+## Akcje Drzewa (buy_perk) – na ekranie Drzewa (po open_scar_tree), nie w menu.
 static func main_actions(out: Array[Dictionary]) -> void:
 	var info := Save.run_info()
 	var has := not info.is_empty()
@@ -19,7 +19,7 @@ static func main_actions(out: Array[Dictionary]) -> void:
 	common_actions(out, false)
 
 
-## Menu pauzy: resume, main_menu (zapis – tylko gdy wolno zapisac), quit, samouczek.
+## Menu pauzy: resume, main_menu (zapis – tylko gdy wolno zapisac), quit.
 static func pause_actions(out: Array[Dictionary]) -> void:
 	out.append(GameAPI._action(&"resume", GameAPI.KIND_MENU, {}, {}, true, &"", "ACTION_RESUME"))
 	var block := save_block()
@@ -27,51 +27,26 @@ static func pause_actions(out: Array[Dictionary]) -> void:
 	mm["preview"] = {"saves": block == &""}
 	out.append(mm)
 	out.append(GameAPI._action(&"quit", GameAPI.KIND_MENU, {}, {}, true, &"", "ACTION_QUIT"))
-	tutorial_actions(out)
 
 
-## Wspolne: main_menu (miedzy zyciami), quit, samouczek.
+## Wspolne: main_menu (miedzy zyciami), quit.
 static func common_actions(out: Array[Dictionary], between: bool) -> void:
 	if between:
 		out.append(GameAPI._action(&"main_menu", GameAPI.KIND_MENU, {}, {}, true, &"", "ACTION_MAIN_MENU"))
 	out.append(GameAPI._action(&"quit", GameAPI.KIND_MENU, {}, {}, true, &"", "ACTION_QUIT"))
-	tutorial_actions(out)
 
 
-## D250: okno samouczka otwarte – tutorial_next {preview: krok}; w zyciu open_menu (menu pauzy: TUTORIAL OFF
-## zamyka okno), miedzy zyciami quit + skip/reset_tutorial.
-static func tutorial_modal_actions(out: Array[Dictionary], alive: bool) -> void:
-	var a := GameAPI._action(&"tutorial_next", TutorialSystem.KIND_ACTION, {}, {}, true, &"", "ACTION_TUTORIAL_NEXT")
-	a["preview"] = TutorialSystem.active_json()
-	out.append(a)
-	if alive:
-		out.append(GameAPI._action(&"open_menu", GameAPI.KIND_MENU, {}, {}, true, &"", "ACTION_OPEN_MENU"))
-		return
-	out.append(GameAPI._action(&"quit", GameAPI.KIND_MENU, {}, {}, true, &"", "ACTION_QUIT"))
-	tutorial_actions(out)
-
-
-static func tutorial_actions(out: Array[Dictionary]) -> void:
-	var off := Settings.tutorial_skip
-	out.append(GameAPI._action(&"skip_tutorial", GameAPI.KIND_MENU, {}, {}, not off,
-		GameAPI.WHY_TUTORIAL_OFF if off else &"", "ACTION_SKIP_TUTORIAL"))
-	out.append(GameAPI._action(&"reset_tutorial", GameAPI.KIND_MENU, {}, {}, true, &"", "ACTION_RESET_TUTORIAL"))
-
-
-## Powod, dla ktorego nie wolno teraz zapisac zycia ("" = wolno): brak zycia, wygrana, nakladka Kajdan, stol Koperty,
+## Powod, dla ktorego nie wolno teraz zapisac zycia ("" = wolno): brak zycia, wygrana, nakladka Kajdan,
 ## otwarty ekran (takze Stol bez pauzy – Krag III), pauza inna niz menu (D29: bez zapisu w pauzach decyzji).
 static func save_block() -> StringName:
 	if not Run.is_alive or Run.machines == null:
 		return GameAPI.WHY_NO_LIFE
 	if Run.years_sys != null and Run.years_sys.overlay() != &"":
 		return GameAPI.WHY_DECISION_OPEN
-	if Run.envelopes != null and Run.envelopes.busy():
-		return GameAPI.WHY_DECISION_OPEN
 	if not Run.screens.is_empty():
 		return GameAPI.WHY_DECISION_OPEN
 	for r in Hourglass.pause_reasons():
-		# D250: okno samouczka nie blokuje zapisu (okno sie nie zapisuje – wraca po wczytaniu).
-		if r != GameAPI.PAUSE_MENU and r != TutorialSystem.PAUSE_MODAL:
+		if r != GameAPI.PAUSE_MENU:
 			return GameAPI.WHY_DECISION_OPEN
 	return &""
 
@@ -94,20 +69,6 @@ static func decide(id: StringName) -> Dictionary:
 				enter_main(&"continue_failed")
 				return {"ok": false, "reason": "load_failed", "result": res}
 			return {"result": res}
-		&"skip_tutorial":
-			Settings.set_value(&"tutorial_skip", true)
-			TutorialSystem.skip_active()
-			if Run.tutorial != null:
-				Run.tutorial.clear_queue(&"skipped")
-			if Run.demon != null and not Run.demon.current.is_empty() \
-					and Run.demon.current["kind"] == DemonSystem.KIND_TUTORIAL:
-				Run.demon.dismiss()
-			return {"result": {"tutorial_skip": true}}
-		&"reset_tutorial":
-			var cleared := TutorialSystem.reset_flags()
-			Settings.set_value(&"tutorial_skip", false)
-			Save.save_meta()
-			return {"result": {"cleared": cleared}}
 	return {"ok": false, "reason": "unknown_menu_action", "result": {}}
 
 
@@ -151,7 +112,6 @@ static func _to_main_menu() -> Dictionary:
 		return {"saved": saved, "menu": String(GameAPI.MENU_MAIN)}
 	GameAPI.pending_unlocks = []
 	GameAPI.pending_circles = []
-	GameAPI.pending_begin = {}
 	enter_main(&"between_lives")
 	return {"saved": false, "menu": String(GameAPI.MENU_MAIN)}
 
@@ -202,7 +162,6 @@ static func resume_from_save(d: Dictionary) -> Dictionary:
 	GameAPI.last_summary = {}
 	GameAPI.pending_unlocks = []
 	GameAPI.pending_circles = []
-	GameAPI.pending_begin = {}
 	Save.reset_autosave()
 	EventBus.emit(&"run_loaded", {"life": Run.life_index, "tick": Run.tick_count, "sand_s": Hourglass.sand_s(),
 		"character": String(Run.character), "circle": Run.circle, "level": Run.level, "codec_ok": why == ""})
@@ -210,7 +169,7 @@ static func resume_from_save(d: Dictionary) -> Dictionary:
 
 
 ## Stan menu dla UI i botow (snapshot.menu): {open: "" | pause | main, can_save, why_no_save, has_run, run,
-## circles_unlocked, tutorial_skip, first_life}. Kregi i poziomy – snapshot.levels.
+## circles_unlocked}. Kregi i poziomy – snapshot.levels.
 static func to_json() -> Dictionary:
 	var block := save_block()
 	var open := ""
@@ -220,6 +179,5 @@ static func to_json() -> Dictionary:
 		open = String(GameAPI.MENU_PAUSE)
 	return {
 		"open": open, "can_save": block == &"", "why_no_save": String(block), "has_run": Save.has_run(),
-		"run": Save.run_info(), "circles_unlocked": Meta.circle_unlocked, "tutorial_skip": Settings.tutorial_skip,
-		"first_life": TutorialSystem.is_first_life(),
+		"run": Save.run_info(), "circles_unlocked": Meta.circle_unlocked,
 	}

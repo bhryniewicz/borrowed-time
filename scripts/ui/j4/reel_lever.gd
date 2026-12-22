@@ -102,7 +102,6 @@ func _ready() -> void:
 	UiAssets.apply_filter(_knob, KNOB)
 	_knob.offset = SidePanelSlots.rect("lever_knob").position - area.position - kc
 	add_child(_knob)
-	TutorialHint.tag(self, "lever")
 	# najechanie: tylko drgnięcie drążka (HOVER_DEG) – bez rozjaśniania gałki poza paletę (17.12.2026)
 	mouse_entered.connect(func() -> void: _hover_t = 0.0)
 	_make_cost()
