@@ -5,6 +5,7 @@
 #   [--char=<id>] [--locked=<id,id>] [--unlock=<id>] [--tour=<id,id,…>] [--hold=<s>] [--hover=<id>] \
 #   [--locale=pl] [--motion=reduced]
 #   [--alive=0|1] [--confirm-fx=0|1] [--begin=1] [--press=<s>]
+#   [--begin-style=0..3] [--title-font=0..3] [--panel=1|2] [--glow=1|2]  – próbki wyglądu (22.12.2026)
 #   --alive   – żywa ilustracja, --confirm-fx=1 zasłona
 #   --begin   – po trasie naciśnij start (film zatwierdzenia), wyjście 0,5 s po rozpoczęciu życia
 #   --press   – odstęp klików trasy (domyślnie jak --hold; mały = przerywanie wejść)
@@ -56,6 +57,14 @@ func _ready() -> void:
 			CharEnterFx.confirm_fx = v != "0"
 		elif a.begins_with("--begin="):
 			_begin = v != "0"
+		elif a.begins_with("--begin-style="):
+			CharBeginButton.style = int(v)
+		elif a.begins_with("--title-font="):
+			CharTitleFont.style = int(v)
+		elif a.begins_with("--panel="):
+			CharInfoBody.layout = int(v)
+		elif a.begins_with("--glow="):
+			CharStoneRow.glow = int(v)
 		elif a.begins_with("--press="):
 			_press = float(v)
 	Settings.persist = false

@@ -3,7 +3,7 @@
 # bez pauzy). Rama pełnoekranowa RoomFrameV3 (górny pasek z zasobami, dolny pas Piwnicy J4 z demonem). Na panoramie
 # tabliczki BackroomRoomSign (stan ze snapshotu `run.backroom.rooms`, taca `run.trophies`, Próg `run.survivors`)
 # i niewidoczne pola kliknięcia nad pomieszczeniami. Klik tabliczki/pomieszczenia → wybór (obrys `blood`) + okno opisu
-# (nazwa · ROOM, opis, miniatura obiektu mapy wg stanu: `map_choir_<n>` wg śpiewających, `map_hooks_<n>` wg Trofeów,
+# (nazwa · ROOM, opis, miniatura obiektu mapy wg stanu: `map_hooks_<n>` wg Trofeów,
 # kotły Alembiku) z przyciskiem: ENTER → `open_room`, zamknięte → okno Klucza (`use_key`), do zbudowania → `build_room`,
 # Próg → okno Progu (ThresholdPanel). Drugi klik wybranej tabliczki = ten sam przycisk. Na dole żetony `KEYS n`
 # (okno Klucza) i `HELPERS n / m`. Nic nie liczy: ceny, produkcja, stany – ze snapshotu i available_actions.
@@ -19,11 +19,10 @@ const WIN_W := 428
 const THUMB := Vector2(96, 96)
 const THR_TAGS: Array[Vector2] = [Vector2(230, 712), Vector2(342, 712)]  # ceny pod postaciami panoramy
 ## Samouczek modalny (D250): dodatkowe cele pomieszczeń mapy (poza `room_<id>`) – rejestr docs/grafika/hint_targets.md
-const SPOT_HINTS := {"choir": ["choir"], "alembic": ["alembic"], "tray": ["trophy_tray"], "hooks": ["hooks"],
+const SPOT_HINTS := {"alembic": ["alembic"], "tray": ["trophy_tray"], "hooks": ["hooks"],
 	"chapel": ["chapel"], "furnace": ["furnace"], "threshold": ["threshold_room"]}
 ## pomieszczenie → [środek X tabliczki, góra tabliczki, pole kliknięcia (ekran)]
 const SPOTS := {
-	"choir": [266, 152, Rect2(20, 90, 480, 330)],
 	"alembic": [820, 132, Rect2(572, 120, 496, 584)],
 	"tray": [1286, 188, Rect2(1170, 180, 230, 240)],
 	"pawnshop": [1646, 152, Rect2(1420, 90, 480, 330)],  # D249: Lombard Ciała (od startu) na miejscu Kaplicy
@@ -208,7 +207,7 @@ func _sync_threshold() -> void:
 		tag.position = Vector2(roundf(THR_TAGS[i].x - tag.size.x * 0.5), THR_TAGS[i].y)
 
 
-## Linia stanu tabliczki: LOCKED · KEY / BUILD 60 15 / produkcja / stan Chóru, kotłów, Haków, Pieca.
+## Linia stanu tabliczki: LOCKED · KEY / BUILD 60 15 / produkcja / stan kotłów, Haków, Pieca.
 func _status(r: Dictionary, acts: Array) -> Control:
 	var state := str(r.get("state", ""))
 	if state == "locked":
@@ -231,8 +230,6 @@ func _status(r: Dictionary, acts: Array) -> Control:
 			line = _hooks_line()
 		"furnace":
 			line = _furnace_line()
-		"choir":
-			line = _choir_line()
 		"alembic":
 			line = _alembic_line()
 		"workshop":
@@ -387,7 +384,7 @@ func _desc(id: String, r: Dictionary) -> String:
 	return tr(str(r.get("desc_key", "")))
 
 
-## Miniatura obiektu mapy wg stanu (tylko wybór tekstury): Chór wg śpiewających (0–5), Haki wg Trofeów (0–2),
+## Miniatura obiektu mapy wg stanu (tylko wybór tekstury): Haki wg Trofeów (0–2),
 ## Alembik/Piec – praca, zamknięte – `art_locked`.
 func _thumb(id: String, r: Dictionary) -> StringName:
 	match id:
@@ -398,10 +395,6 @@ func _thumb(id: String, r: Dictionary) -> StringName:
 		"alembic", "furnace":  # taśmy pracy to obiekty animowane – w miniaturze obiekt statyczny
 			var lk := str(r.get("state", "")) == "locked"
 			return StringName("map_%s_locked" % id) if lk else StringName("map_%s" % id)
-		"choir":
-			if str(r.get("state", "")) != "locked":
-				var n := int(SurvivorBits.choir().get("count", 0))
-				return StringName("map_choir_%d" % clampi(n, 0, 5))
 		"hooks":
 			if str(r.get("state", "")) != "locked":
 				var hung := (TrophyBits.state().get("hung", []) as Array).filter(func(x: Variant) -> bool:
@@ -542,14 +535,6 @@ func _hooks_line() -> String:
 	var hung := (st.get("hung", []) as Array).filter(func(x: Variant) -> bool: return x is Dictionary).size()
 	return "%d / %d · %s" % [hung, int(st.get("hooks", 0)),
 		tr("UI_PCT_FMT").format({"pct": TextFmt.fmt(st.get("bonus", 0.0), "pct")})]
-
-
-## `2 / 3 · +10 / 20S` – głosy / miejsca i dochód Chóru.
-func _choir_line() -> String:
-	var ch := SurvivorBits.choir()
-	var n := int(ch.get("count", ch.get("choir_count", 0)))
-	return tr("UI_CHOIR_LINE_FMT").format({"n": n, "max": int(ch.get("seats", ch.get("choir_slots", 0))),
-		"inc": int(ch.get("income", 0)), "s": int(float(ch.get("every_s", 0.0)))})
 
 
 ## `1 / 2 KETTLES BUSY` (+ `· READY`, gdy coś czeka na zebranie).

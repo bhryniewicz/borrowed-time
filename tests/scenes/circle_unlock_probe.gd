@@ -1,4 +1,4 @@
-# Sonda planszy odblokowania Kręgu (Grafik, 21.12.2026 – makieta, bez GameAPI).
+# Sonda planszy odblokowania Kręgu (Grafik, 21.12.2026).
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/circle_unlock_probe.tscn --write-movie <out>.avi --fixed-fps 60 -- \
 #   [--circle=1..9] [--hold=<s>] [--locale=pl] [--motion=reduced]
@@ -24,7 +24,6 @@ func _ready() -> void:
 	Save.enabled = false
 	var s := SCREEN.instantiate() as CircleUnlockScreen
 	s.setup({"circle": circle})
-	s.continue_pressed.connect(func() -> void: print("probe circle_unlock: continue"))
 	add_child(s)
 	await get_tree().create_timer(hold).timeout
 	get_tree().quit()

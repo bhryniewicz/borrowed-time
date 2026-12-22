@@ -263,7 +263,7 @@ func _satisfied(n: StringName, seen: Dictionary) -> bool:
 	if seen.has(n):
 		return false
 	var nd := def_of(n)
-	if nd == null or not nd.planned:
+	if nd == null or not is_planned(nd):
 		return false
 	var next := seen.duplicate()
 	next[n] = true
@@ -275,7 +275,14 @@ func _passes(n: StringName) -> bool:
 	if installed.has(n):
 		return true
 	var nd := def_of(n)
-	return nd != null and nd.planned and reachable(nd)
+	return nd != null and is_planned(nd) and reachable(nd)
+
+
+## Wezel niekupowalny: planned w danych (D269) albo tylko martwe efekty (Chor, Okup – "dead" w stats.json, 21.12.2026).
+static func is_planned(d: MachineNodeDef) -> bool:
+	if d.planned:
+		return true
+	return d.effects.is_empty() and d.stat != &"" and EffectSystem.is_dead_stat(d.stat)
 
 
 ## Z1: brakujace wymagania wezla (tooltip – kwadraciki jak w Drzewie Blizn): [{id, installed, planned}]; D269:
@@ -284,7 +291,7 @@ func requirements(d: MachineNodeDef) -> Array:
 	var out: Array = []
 	for n in d.requires_all:
 		var nd := def_of(n)
-		out.append({"id": String(n), "installed": installed.has(n), "planned": nd != null and nd.planned})
+		out.append({"id": String(n), "installed": installed.has(n), "planned": nd != null and is_planned(nd)})
 	return out
 
 
@@ -300,7 +307,7 @@ func _state_of(id: StringName, d: MachineNodeDef, c: Dictionary) -> StringName:
 		return STATE_INSTALLED
 	if d == null or not reachable(d):
 		return STATE_LOCKED
-	if d.planned:
+	if is_planned(d):
 		return STATE_PLANNED
 	return STATE_AVAILABLE if _poor_why(c if not c.is_empty() else cost(id)) == &"" else STATE_POOR
 
@@ -527,7 +534,7 @@ func to_json() -> Dictionary:
 	for d in all_defs():
 		var c := cost(d.id)  # raz na wezel (snapshot co krok bota) – state, price, currency z tej samej ceny
 		nodes.append({"id": String(d.id), "state": String(_state_of(d.id, d, c)), "price": int(c["sand_s"]),
-			"cost": c, "currency": String(_currency_of(c)), "style": String(d.style), "planned": d.planned,
+			"cost": c, "currency": String(_currency_of(c)), "style": String(d.style), "planned": is_planned(d),
 			"active": active(d), "counter": counter(d)})
 	return {
 		"installed": installed.map(func(n: StringName) -> String: return String(n)),

@@ -3,6 +3,7 @@
 # Kolejnosc przy zerze (mechaniki/01 §2.7, D25): before_death() – Borrowed Minute (extra_life_minute_once, M3),
 # Ostatnia Szansa (M9: zapas z Lady – YearsSystem.fire_last_chance); nalezna Scena Demona (M9: Scena, potem smierc);
 # potem GameAPI.end_life(&"sand_out"). Zero w pauzie albo przy otwartej nakladce Lat czeka na jej koniec.
+# Wygrana poziomu (21.12.2026): ChuteSystem.cleared → end_life(level_closed) przed sprawdzeniem piasku.
 # Wzor Blizn (D6 – ROBOCZE, dobiera Analityk): floor(minuty × scars_per_minute) + floor(lata × scars_per_year)
 # + premie first_bonuses + znalezione. Liczby: balance.json → life. Specyfikacja: mechaniki/00 §10, API.md.
 class_name LifeSystem
@@ -78,6 +79,10 @@ func after_life_started() -> void:
 
 
 func tick(_ticks: int = 1) -> void:
+	# 21.12.2026: wszystkie fale poziomu przeszly = wygrana (takze gdy piasek konczy sie w tym samym ticku).
+	if Run.is_alive and Run.chute != null and Run.chute.cleared:
+		GameAPI.end_life(LevelSystem.REASON_CLOSED)
+		return
 	if not Run.is_alive or not Hourglass.is_out():
 		return
 	var ys := Run.years_sys

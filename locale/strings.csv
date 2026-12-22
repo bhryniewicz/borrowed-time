@@ -19,7 +19,6 @@ HUD_KILLS_TIP,"Kills add sand, at most {cap} per minute.","Zabójstwa dodają pi
 HUD_BLOOD,BLOOD,KREW
 HUD_SOULS,SOULS,DUSZE
 HUD_STREAK,STREAK,PASSA
-HUD_CHOIR,CHOIR,CHÓR
 HUD_SLOTS,SLOTS USED / ALL,GNIAZDA ZAJĘTE / WSZYSTKIE
 HUD_SCRAP,SCRAP,ZŁOM
 HUD_TROPHIES,TROPHIES ON HOOKS / HOOKS,TROFEA NA HAKACH / HAKI
@@ -39,7 +38,6 @@ TAB_HELPERS,HELPERS,POMOCNICY
 TAB_ENVELOPES,ENVELOPES,KOPERTY
 TAB_ROOMS,ROOMS,POMIESZCZENIA
 TAB_DEMON,DEMON,DEMON
-UI_LAST_CHANCE,LAST CHANCE,OSTATNIA SZANSA
 UI_NOT_YET,NOT YET,JESZCZE NIE
 MACHINE_KEY_CHEST_NAME,KEY CHEST,SKRZYNIA KLUCZY
 MACHINE_KEY_CHEST_DESC,"One key fits, they guess: {p}% they walk out for Souls {mult}, the rest bleed for Blood {mult}.","Pasuje jeden klucz, oni zgadują: {p}% wychodzi za Dusze {mult}, reszta wykrwawia się za Krew {mult}."
@@ -65,6 +63,8 @@ WHY_NO_SOULS,NO SOULS,BRAK DUSZ
 WHY_NO_SLOTS,NO SLOTS,BRAK GNIAZD
 WHY_NO_PLACE,FLOOR FULL,POSADZKA PEŁNA
 WHY_LOCKED,LOCKED,ZABLOKOWANE
+WHY_CIRCLE_LOCKED,CIRCLE LOCKED,KRĄG ZAMKNIĘTY
+WHY_LEVEL_LOCKED,LEVEL LOCKED,POZIOM ZAMKNIĘTY
 WHY_BUSY,WORKING,PRACUJE
 HUD_STREAK_FMT,STREAK ×{m},PASSA ×{m}
 HUD_SCALES_BLOODY,BLOODY {pct}%,KRWAWY {pct}%
@@ -100,7 +100,6 @@ UI_NOTHING_HERE,NOTHING HERE,NIC TU
 UI_TRIAL_ODDS_FMT,{p}% LIVE,{p}% PRZEŻYJE
 UI_TRIAL_FMT,TRIAL {p}%,PRÓBA {p}%
 UI_TROPHY_DROP,+1 TROPHY,+1 TROFEUM
-UI_SURVIVOR_CHOIR,SURVIVOR > CHOIR,OCALONY > CHÓR
 UI_SURVIVOR_LOST,SURVIVOR · CHOIR FULL,OCALONY · CHÓR PEŁNY
 UI_CYCLE_FMT,CYCLE {s}S,CYKL {s}S
 UI_LAST_LOOT,LAST,OSTATNIO
@@ -115,12 +114,11 @@ UI_TIER_3,III,III
 UI_NO_CRYSTAL_SLOT,NO CRYSTAL SLOT,BEZ GNIAZDA KRYSZTAŁU
 UI_VALUE_ONLY_BLOOD,BLOOD ONLY,TYLKO KREW
 UI_VALUE_ONLY_SOULS,SOULS ONLY,TYLKO DUSZE
-HUD_CHOIR_FMT,+{n} / {s}S,+{n} / {s}S
 HUD_KILLS_N,KILLS {n},ZABÓJSTWA {n}
 ACTION_BUY_PERK,CARVE,WYRYJ
 ACTION_RESET_TREE,RESET TREE,RESETUJ DRZEWO
 ACTION_BEGIN_LIFE,BEGIN,ROZPOCZNIJ
-ACTION_OPEN_SCAR_TREE,SCAR TREE,DRZEWO BLIZN
+ACTION_OPEN_SCAR_TREE,STAFF FILE,AKTA
 ACTION_CLOSE_SCAR_TREE,BACK,WRÓĆ
 ACTION_DEBUG_ADD_SCARS,+50 SCARS (DEBUG),+50 BLIZN (DEBUG)
 WHY_OWNED,CARVED,WYRYTY
@@ -221,7 +219,7 @@ PERK_ONE_MORE_CHANCE_DESC,Last Chance ({y} years) can save you +{n} more time ea
 PERK_ASH_HOURGLASS_NAME,ASH HOURGLASS,KLEPSYDRA Z POPIOŁU
 PERK_ASH_HOURGLASS_DESC,"Each Trophy burned in the Furnace pours {s} of sand back into the glass, up to {n} times per life.","Każde Trofeum spalone w Piecu dolewa {s} piasku, do {n} razy na życie."
 UI_BEGIN,BEGIN,ROZPOCZNIJ
-UI_SCAR_TREE,SCAR TREE,DRZEWO BLIZN
+UI_SCAR_TREE,STAFF FILE,AKTA
 UI_TIP_PACT_NOTE,"DIFFICULTY 5+: ONE ACTIVE PACT, CHOSEN BEFORE EACH LIFE","KRĄG 5+: JEDEN AKTYWNY PAKT, WYBIERANY PRZED ŻYCIEM"
 UI_TIP_REQ_FMT,REQUIRES · {have} / {n},WYMAGA · {have} / {n}
 UI_TIP_PAID,PAID,ZAPŁACONO
@@ -234,6 +232,7 @@ UI_RESET_ALL,RESET ALL,RESETUJ WSZYSTKO
 UI_LIFE_ENDED_FMT,LIFE {n} · ENDED,ŻYCIE {n} · KONIEC
 UI_NEW_BEST,NEW BEST,NOWY REKORD
 UI_SAND_RAN_OUT,THE SAND RAN OUT,PIASEK SIĘ SKOŃCZYŁ
+UI_JOB_CLOSED,JOB CLOSED,ZLECENIE ZAMKNIĘTE
 UI_LIFE_CUT_SHORT,LIFE CUT SHORT,ŻYCIE PRZERWANE
 UI_TIME_SURVIVED,TIME SURVIVED,PRZETRWANY CZAS
 UI_DEMON,DEMON,DEMON
@@ -315,8 +314,6 @@ CRYSTAL_ONYX_TRIAL_DESC,"Trial: {rolls} rolls, survival if any hits (never above
 CRYSTAL_OPAL_VERDICT_DESC,Verdict: every kill also gives {souls} Soul.,Wyrok: każde zabójstwo daje też Dusze: {souls}.
 CRYSTAL_OPAL_PENANCE_DESC,Penance: +{pts} pts to the Survivor chance.,Pokuta: +{pts} pkt do szansy na Ocalonego.
 CRYSTAL_OPAL_TRIAL_DESC,Trial: Survivor chance {m} (never above {cap}%).,Próba: szansa na Ocalonego {m} (nigdy ponad {cap}%).
-ROOM_CHOIR_NAME,CHOIR,CHÓR
-ROOM_CHOIR_DESC,"The spared sing here. Souls, slowly.","Tu śpiewają ocaleni. Dusze, powoli."
 ROOM_ALEMBIC_NAME,ALEMBIC,ALEMBIK
 ROOM_ALEMBIC_DESC,Distil a survivor into something harder.,Przedestyluj ocalonego w coś twardszego.
 ROOM_HOOKS_NAME,HOOKS,HAKOWNIA
@@ -406,7 +403,6 @@ UI_PRODUCE_EVERY_FMT,+{n} SCRAP EVERY {every} · NEXT {t},+{n} ZŁOMU CO {every}
 UI_TRAY,TRAY,TACA
 UI_SAND_STILL_FALLS_FMT,THE SAND STILL FALLS · {n} WAITING,PIASEK WCIĄŻ SYPIE · CZEKA {n}
 UI_NAV_BACKROOM,< BACKROOM,< ZAPLECZE
-UI_NAV_CHOIR,THE CHOIR,CHÓR
 UI_NAV_ALEMBIC,THE ALEMBIC,ALEMBIK
 UI_NAV_HOOKS,HOOKS & FURNACE,HAKOWNIA I PIEC
 UI_USE_KEY,USE A KEY,UŻYJ KLUCZA
@@ -488,18 +484,14 @@ WHY_NOT_OFFERED,NOT OFFERED,NIE W OFERCIE
 WHY_BAD_CRYSTALS,WRONG CRYSTALS,ZŁE KRYSZTAŁY
 WHY_NO_CHOICE,NO CHOICE,BEZ WYBORU
 WHY_CHOSEN,CHOSEN,WYBRANE
-ACTION_SURVIVOR_CHOIR,CHOIR,CHÓR
 ACTION_SURVIVOR_ALEMBIC,ALEMBIC,ALEMBIK
 ACTION_SURVIVOR_RECRUIT,RECRUIT,REKRUTUJ
-ACTION_CHOIR_RECRUIT,RECRUIT,REKRUTUJ
-ACTION_CHOIR_BUY_SEAT,+1 PLACE,+1 MIEJSCE
 ACTION_ALEMBIC_BUY_CAULDRON,BUY KETTLE,KUP KOCIOŁ
 ACTION_ALEMBIC_COLLECT,COLLECT,ODBIERZ
 ACTION_HELPER_ASSIGN,ASSIGN,PRZYPISZ
 ACTION_HELPER_UNASSIGN,OFF THE MACHINE,ZDEJMIJ Z MASZYNY
 ACTION_HELPER_DISMISS,DISMISS,ZWOLNIJ
 ACTION_CARRY_HELPER,KEEP,ZATRZYMAJ
-WHY_CHOIR_FULL,CHOIR FULL,CHÓR PEŁNY
 WHY_SPECIAL_SEAT_FULL,SPECIAL PLACE TAKEN,MIEJSCE SZCZEGÓLNEGO ZAJĘTE
 WHY_NO_CAULDRON,NO FREE KETTLE,BRAK WOLNEGO KOTŁA
 WHY_CANT_RECRUIT,SPECIALS CAN'T BE RECRUITED,SZCZEGÓLNYCH NIE DA SIĘ ZWERBOWAĆ
@@ -523,8 +515,6 @@ HELPER_CONFESSOR_NAME,CONFESSOR,SPOWIEDNIK
 HELPER_CONFESSOR_DESC,"Leads the next Damned into his Penance or Trial: better odds, paid in sand.","Prowadzi kolejnego Potępionego do swojej Pokuty albo Próby: lepsze szanse, płacisz piaskiem."
 TUT_FIRST_SURVIVOR,"Ocalony. Przeżył – teraz jest twój. Masz {s} s na decyzję, potem sam poszuka wolnego kotła.","Ocalony. Przeżył – teraz jest twój. Masz {s} s na decyzję, potem sam poszuka wolnego kotła."
 TUT_FIRST_SURVIVOR_2,Alembik – wygotujesz z niego kryształ. Kat albo Spowiednik – zostanie twoim pomocnikiem za {cost} piasku.,Alembik – wygotujesz z niego kryształ. Kat albo Spowiednik – zostanie twoim pomocnikiem za {cost} piasku.
-TUT_FIRST_AUTO_CHOIR,Za wolno. Ocalony sam powlókł się do Chóru. Zawsze tak robią.,Za wolno. Ocalony sam powlókł się do Chóru. Zawsze tak robią.
-TUT_FIRST_CHOIR,Słyszysz? Śpiewa. Co {s} s dostajesz {n} Dusz – i tak do końca życia.,Słyszysz? Śpiewa. Co {s} s dostajesz {n} Dusz – i tak do końca życia.
 TUT_FIRST_ALEMBIC,"Do kotła. Za {t} odbierzesz na Zapleczu kryształ. Co skapnie, zależy od tego, kto wszedł.","Do kotła. Za {t} odbierzesz na Zapleczu kryształ. Co skapnie, zależy od tego, kto wszedł."
 TUT_FIRST_ALEMBIC_READY,"Alembik przestał kapać. Wejdź na Zaplecze i odbierz, co z niego zostało.","Alembik przestał kapać. Wejdź na Zaplecze i odbierz, co z niego zostało."
 TUT_FIRST_RECRUIT,Pomocnik. Stoi przy Maszynie i sam kładzie na niej zwykłe ofiary. Rzadkich nie tknie – te są twoje.,Pomocnik. Stoi przy Maszynie i sam kładzie na niej zwykłe ofiary. Rzadkich nie tknie – te są twoje.
@@ -547,12 +537,9 @@ UI_HELPER_WORKING,WORKING,PRACUJE
 UI_HELPER_IDLE,READY,GOTOWY
 UI_RECRUIT_FMT,RECRUIT · {t},REKRUTUJ · {t}
 UI_SURVIVOR,SURVIVOR,OCALONY
-UI_CHOIR_FULL,CHOIR FULL,CHÓR PEŁNY
 UI_NO_KETTLE,NO FREE KETTLE,BRAK WOLNEGO KOTŁA
 UI_ALEMBIC_FMT,ALEMBIC · {t},ALEMBIK · {t}
-UI_CHOIR_PLUS_FMT,CHOIR +{n}/{s}S,CHÓR +{n}/{s}S
 UI_DECIDE_IN,DECIDE · {t},DECYDUJ · {t}
-UI_TO_CHOIR_IN,TO THE CHOIR IN {t},DO CHÓRU ZA {t}
 UI_TO_ALEMBIC_IN,TO THE ALEMBIC IN {t},DO ALEMBIKU ZA {t}
 UI_TO_THRESHOLD_IN,TO THE THRESHOLD IN {t},NA PRÓG ZA {t}
 ALEMBIC_RESULT_SOULS_X3,SOULS ×3,DUSZE ×3
@@ -563,37 +550,23 @@ ALEMBIC_RESULT_OPAL,OPAL,OPAL
 ALEMBIC_RESULT_SOULS_FMT,SOULS ×{mult},DUSZE ×{mult}
 ALEMBIC_TABLE_ROW_FMT,{result} {pct}%,{result} {pct}%
 ALEMBIC_TABLE_SEP, · , · 
-CHOIR_SPECIAL_CLOCKMAKER_DESC,"Sings for time, not Souls: +{sand} sand every {every}.","Śpiewa za czas, nie za Dusze: +{sand} piasku co {every}."
-CHOIR_SPECIAL_SMITH_DESC,Hammers instead of singing: +{scrap} Scrap every {every}.,Kuje zamiast śpiewać: +{scrap} Złomu co {every}.
-CHOIR_SPECIAL_USURER_DESC,"Counts your Souls: +{pct}% of them every {every}, at most {cap} Souls.","Liczy twoje Dusze: +{pct}% z nich co {every}, najwyżej {cap} Dusz."
-CHOIR_SPECIAL_GAMBLER_DESC,"Whispers to the coin: +{pts} pts survival in every Trial, cap {cap}%.","Szepcze do monety: +{pts} pkt przeżycia w każdej Próbie, limit {cap}%."
-CHOIR_SPECIAL_PRIEST_DESC,Absolves your recruits: recruiting a Survivor costs no sand.,Rozgrzesza twoich rekrutów: rekrutacja Ocalonego nie kosztuje piasku.
-CHOIR_SPECIAL_HERETIC_DESC,Bleeds for the wrong god: +{blood} Blood every {every}.,Krwawi dla niewłaściwego boga: +{blood} Krwi co {every}.
-CHOIR_SPECIAL_PEDDLER_DESC,"Sells you back your own relics: +{souls} Souls every {every}.","Odsprzedaje ci twoje relikwie: +{souls} Dusz co {every}."
-CHOIR_SPECIAL_SUCCUBUS_DESC,"Takes her tithe in both coins: +{blood} Blood and +{souls} Souls every {every}.","Pobiera dziesięcinę w obu walutach: +{blood} Krwi i +{souls} Dusz co {every}."
 UI_ASSIGN_FMT,ASSIGN · {m},PRZYPISZ · {m}
 UI_UNASSIGN,UNASSIGN,ODWOŁAJ
 UI_DISMISS,DISMISS,ZWOLNIJ
 UI_THRESHOLD,THE THRESHOLD,PRÓG
-UI_THRESHOLD_SUB_CHOIR,{n} WAITING · RARE ONES NEVER JOIN BY THEMSELVES,CZEKA {n} · RZADCY NIGDY NIE DOŁĄCZAJĄ SAMI
 UI_THRESHOLD_SUB_ALEMBIC,{n} WAITING · NO KETTLE TAKES THEM BY ITSELF,CZEKA {n} · ŻADEN KOCIOŁ NIE WEŹMIE ICH SAM
 UI_THRESHOLD_EMPTY,Nobody waits at the threshold.,Na progu nikt nie czeka.
 UI_THRESHOLD_MAP_SUB,RARE ONES AND OVERFLOW WAIT HERE,TU CZEKAJĄ RZADCY I NADMIAR
 UI_MORE_FMT,+{n} MORE,+{n} WIĘCEJ
 UI_FROM_FMT,FROM {m},Z: {m}
-UI_THE_CHOIR,THE CHOIR,CHÓR
-UI_CHOIR_SUB_FMT,SOULS ONLY · EACH SURVIVOR +{n} SOULS / {s}S,TYLKO DUSZE · KAŻDY OCALONY +{n} DUSZ / {s}S
 UI_EMPTY,EMPTY,PUSTE
 UI_LOCKED,LOCKED,ZAMKNIĘTE
 UI_SPECIAL_SEAT_FMT,SPECIAL {n} / {max},SZCZEGÓLNY {n} / {max}
-UI_CHOIR_RECRUIT_TIP,CLICK · RECRUIT HIM,KLIKNIJ · ZWERBUJ GO
 UI_PLUS_PLACE,+1 PLACE ·,+1 MIEJSCE ·
-UI_CHOIR_SINGS,THE CHOIR SINGS,CHÓR ŚPIEWA
 UI_VOICES_FMT,{n} / {max} VOICES,{n} / {max} GŁOSÓW
 UI_SOULS,SOULS,DUSZE
 UI_NEXT_FMT,NEXT IN {t},NASTĘPNE ZA {t}
 UI_HELPERS_RECRUITED_FMT,HELPERS RECRUITED {n},ZWERBOWANI POMOCNICY {n}
-UI_CHOIR_HELP,"Click a singer to recruit him. Those at the threshold wait for you: choir, alembic or recruit.","Kliknij śpiewającego, żeby go zwerbować. Ci na Progu czekają na ciebie: Chór, Alembik albo rekrutacja."
 UI_THE_ALEMBIC,THE ALEMBIC,ALEMBIK
 UI_ALEMBIC_SUB_FMT,SOULS ONLY · A SURVIVOR BECOMES A CRYSTAL · ABOUT {t},TYLKO DUSZE · OCALONY STAJE SIĘ KRYSZTAŁEM · OKOŁO {t}
 UI_LEFT_FMT,{t} LEFT,ZOSTAŁO {t}
@@ -609,10 +582,8 @@ UI_YOUR_CRYSTALS,YOUR CRYSTALS,TWOJE KRYSZTAŁY
 UI_ALEMBIC_CRYSTALS_NOTE,Set them into tier II+ machines in the Cellar.,Osadź je w Maszynach tier II+ w Piwnicy.
 UI_HELPERS_FMT,HELPERS {n} / {max},POMOCNICY {n} / {max}
 UI_NO_HELPERS,"No helpers yet. Recruit a survivor, or hire one at the Counter.",Jeszcze bez pomocników. Zwerbuj Ocalonego albo wynajmij na Ladzie.
-HUD_CHOIR_SEATS_FMT,CHOIR {n}/{seats}+{sp},CHÓR {n}/{seats}+{sp}
 UI_AT_THRESHOLD_FMT,{n} AT THE THRESHOLD,{n} NA PROGU
 UI_WAITING_FMT,{n} WAITING,CZEKA {n}
-UI_CHOIR_LINE_FMT,{n} / {max} · +{inc} / {s}S,{n} / {max} · +{inc} / {s}S
 UI_KETTLES_BUSY_FMT,{n} / {max} KETTLES BUSY,{n} / {max} KOTŁY ZAJĘTE
 UI_DECIDE,DECIDE,DECYDUJ
 VICTIM_SPECIAL_CLOCKMAKER_NAME,CLOCKMAKER,ZEGARMISTRZ
@@ -634,14 +605,13 @@ TROPHY_PURSE_EFFECT,+{blood} Blood,+{blood} Krwi
 TROPHY_DECK_NAME,THE DECK,TALIA
 TROPHY_DECK_EFFECT,Free Envelope ×{n},Darmowa Koperta ×{n}
 TROPHY_ROSARY_NAME,THE ROSARY,RÓŻANIEC
-TROPHY_ROSARY_EFFECT,A Choir singer becomes your helper for free; empty Choir: +{sand} sand,Śpiewak z Chóru zostaje twoim pomocnikiem za darmo; pusty Chór: +{sand} piasku
+TROPHY_ROSARY_EFFECT,+{sand} sand (kill limit),+{sand} piasku (limit zabójstw)
 TROPHY_MARKED_HOURGLASS_NAME,MARKED GLASS,KLEPSYDRA NAZNACZONEGO
 TROPHY_MARKED_HOURGLASS_EFFECT,+{years} Years; it cannot be hung,Lata +{years}; nie da się jej powiesić
 ACTION_TROPHY_HANG,HANG,POWIEŚ
 ACTION_TROPHY_BURN,BURN,SPAL
 ACTION_TROPHY_UNHANG_BURN,TAKE DOWN & BURN,ZDEJMIJ I SPAL
 ACTION_BUY_HOOK,+1 HOOK,+1 HAK
-ACTION_ROSARY_PICK,FREE HELPER,DARMOWY POMOCNIK
 HUD_YEARS,YEARS,LATA
 UI_MARKED_FMT,MARKED {p}%,NAZNACZENI {p}%
 UI_RARE_FMT,RARE {p}%,RZADCY {p}%
@@ -686,11 +656,9 @@ UI_TRAY_SPECIAL,! SPECIAL,! SPECJALNE
 UI_YEARS_FMT,YEARS {n},LATA {n}
 UI_THE_CHUTE,THE CHUTE,ZSYP
 UI_CROWD_LEVEL_FMT,CROWD {n} / {max},TŁUM {n} / {max}
-UI_SIEVE_LEVEL_FMT,SIEVE {n} / {max},SITO {n} / {max}
 UI_WAVE_EVERY_FMT,{n} EVERY {t},{n} CO {t}
 UI_MAX,MAX,MAKS.
 UI_DEMON_SAY_HOOKS,"Hang what they left behind, or burn it for time.","Powieś, co po nich zostało, albo spal to za czas."
-UI_DEMON_SAY_CHOIR,Let them sing for me. Their voices pay in Souls.,Niech śpiewają dla mnie. Ich głosy płacą Duszami.
 UI_DEMON_SAY_ALEMBIC,"Pour a man in, pour a stone out. Do not ask how.","Wlej człowieka, wylej kamień. Nie pytaj jak."
 UI_MARKED_STREAM_FMT,+{n} IN {t} ({i}/{max}),+{n} ZA {t} ({i}/{max})
 UI_MARKED_YEARS_FMT,MARKED · KILL: +{kill} YEARS · SPARE: +{spare} YEARS,NAZNACZONY · ZABÓJSTWO: +{kill} LAT · OCALENIE: +{spare} LAT
@@ -1023,14 +991,9 @@ UI_END_CREDITS,CREDITS,NAPISY
 UI_END_CREDITS_LINES,BORROWED TIME · MADE IN GODOT 4\nFONTS · SILKSCREEN · PIXELIFY SANS (OFL)\nTHE DEMON · STILL WAITING,BORROWED TIME · ZROBIONE W GODOT 4\nFONTY · SILKSCREEN · PIXELIFY SANS (OFL)\nDEMON · WCIĄŻ CZEKA
 UI_CONTINUE_CAPS,CONTINUE,DALEJ
 UI_ARMED,ARMED,UZBROJONA
-UI_LAST_CHANCE_BUY_FMT,{n} YEARS · ONCE A LIFE,{n} LAT · RAZ NA ŻYCIE
-UI_LAST_CHANCE_ARMED_FMT,AT 0:00 · +{t},PRZY 0:00 · +{t}
-UI_LAST_CHANCE_USED,USED THIS LIFE,ZUŻYTA W TYM ŻYCIU
-UI_LAST_CHANCE_NO_YEARS_FMT,NEED {n} YEARS,POTRZEBA {n} LAT
 UI_SEALED,SEALED,ZAPIECZĘTOWANE
 UI_BLOODY_HOUR_FMT,+{n} YEAR · BLOODY HOUR,+{n} ROK · KRWAWA GODZINA
 UI_SHACKLE_BROKEN_FMT,{name} · BROKEN,{name} · ZERWANE
-UI_LAST_CHANCE_FIRED_FMT,LAST CHANCE · +{t},OSTATNIA SZANSA · +{t}
 UI_CIRCLE_AWAITS_FMT,CIRCLE {n} AWAITS,KRĄG {n} CZEKA
 UI_PICK_SHACKLE,PICK THE SHACKLES TO BREAK,WYBIERZ KAJDANY DO ZERWANIA
 UI_SEAL_NEXT,SEAL ON THE NEXT MARK,PIECZĘĆ NA NASTĘPNEJ KRESCE
@@ -1057,6 +1020,8 @@ CIRCLE_4_RULE,The demon's scene takes {scene_pct}% of the Threshold from your ye
 CIRCLE_5_RULE,Only {shackle_choices} shackle cards to choose from. Only one Pact works.,Tylko {shackle_choices} karty Kajdan do wyboru. Działa tylko jeden Pakt.
 CIRCLE_6_RULE,{marked_cut_pct}% fewer Marked fall. Prices in years are {years_price_pct}% higher.,O {marked_cut_pct}% mniej Naznaczonych spada. Ceny w latach są o {years_price_pct}% wyższe.
 CIRCLE_7_RULE,The demon locks {final_shackles} Final Shackles on you at his scene.,Na Scenie Demona zakłada ci {final_shackles} Ostatnie Kajdany.
+CIRCLE_8_RULE,The Threshold rises to {threshold} years.,Próg rośnie do {threshold} lat.
+CIRCLE_9_RULE,The Threshold rises to {threshold} years.,Próg rośnie do {threshold} lat.
 TUT_FIRST_UNREST,"Mój Niepokój rośnie z twoimi Latami. Im bliżej Progu, tym mocniej przeszkadzam – i tym gorsze Kajdany.","Mój Niepokój rośnie z twoimi Latami. Im bliżej Progu, tym mocniej przeszkadzam – i tym gorsze Kajdany."
 TUT_FIRST_SHACKLE_PICKED,Noś je z godnością. Zostają do śmierci.,Noś je z godnością. Zostają do śmierci.
 TUT_FIRST_BLOOD_HOUR,"Krwawa Godzina. Zabijałeś bez przerwy, więc dostajesz Lata: +{y}. Lubię rytm.","Krwawa Godzina. Zabijałeś bez przerwy, więc dostajesz Lata: +{y}. Lubię rytm."
@@ -1417,6 +1382,8 @@ UI_UT_STAT_MACHINE_CYCLE_MULT_VERDICT,VERDICT CYCLE,CYKL WYROKU
 UI_UT_STAT_WAVE_RUSH_ON_EMPTY,EMPTY-RING RUSH,FALA DO PUSTYCH
 UI_UT_STAT_WAVE_RUSH_ON_TRIAL,TRIAL RUSH,FALA PO PRÓBIE
 ACTION_NEXT_LIFE,BEGIN,ROZPOCZNIJ
+ACTION_CHOOSE_CHARACTER,CHOOSE,WYBIERZ
+ACTION_BACK_TO_CHARACTERS,BACK,WSTECZ
 ACTION_CONTINUE_UNLOCK,CONTINUE,DALEJ
 ACTION_PLAY_AS,PLAY AS,ZAGRAJ JAKO
 ACTION_PACT_CHOOSE,SEAL THE PACT,PIECZĘTUJ PAKT
@@ -1484,9 +1451,6 @@ TUT_FIRST_ROOM_BUILD_1,"Budowa. Tu stawiasz Maszyny rodziny, którą wybrałeś.
 TUT_FIRST_ROOM_BUILD_2,"Szczegóły Maszyny: czas cyklu, łup, szanse i gniazdo kryształu. Porównaj, zanim zapłacisz.","Szczegóły Maszyny: czas cyklu, łup, szanse i gniazdo kryształu. Porównaj, zanim zapłacisz."
 TUT_FIRST_ROOM_BUILD_3,"Koszt: piasek, a od tieru II także waluta, Złom i Gniazda. Tier I płacisz samym piaskiem.","Koszt: piasek, a od tieru II także waluta, Złom i Gniazda. Tier I płacisz samym piaskiem."
 TUT_FIRST_ROOM_BUILD_4,„BUILD” stawia Maszynę na posadzce od razu. Każda sztuka jest płatna osobno.,„BUILD” stawia Maszynę na posadzce od razu. Każda sztuka jest płatna osobno.
-TUT_FIRST_ROOM_CHOIR_1,"Chór. Każdy Ocalony, który tu śpiewa, daje {n} Dusz co {s} s – do końca życia.","Chór. Każdy Ocalony, który tu śpiewa, daje {n} Dusz co {s} s – do końca życia."
-TUT_FIRST_ROOM_CHOIR_2,Miejsc jest mało. Wolne miejsce kupisz tutaj – kolejne są coraz droższe.,Miejsc jest mało. Wolne miejsce kupisz tutaj – kolejne są coraz droższe.
-TUT_FIRST_ROOM_CHOIR_3,Rzadcy Ocaleni czekają na Progu. Wpuść ich do Chóru sam – nie zrobią tego bez ciebie.,Rzadcy Ocaleni czekają na Progu. Wpuść ich do Chóru sam – nie zrobią tego bez ciebie.
 TUT_FIRST_ROOM_ALEMBIC_1,"Alembik. Wlej Ocalonego do kotła, a po {t} wygotuje się z niego kryształ.","Alembik. Wlej Ocalonego do kotła, a po {t} wygotuje się z niego kryształ."
 TUT_FIRST_ROOM_ALEMBIC_2,"Stół mówi, co może wyjść – rzadki Ocalony daje lepszy kryształ. Gotowy odbierasz przyciskiem „COLLECT”.","Stół mówi, co może wyjść – rzadki Ocalony daje lepszy kryształ. Gotowy odbierasz przyciskiem „COLLECT”."
 TUT_FIRST_ROOM_ALEMBIC_3,Your crystals. Set them in the slot of a tier II or higher Machine.,Twoje kryształy. Włożysz je w gniazdo Maszyny tier II lub wyższej.
@@ -1570,7 +1534,6 @@ ACTION_RESUME,RESUME,WRÓĆ DO GRY
 ACTION_MAIN_MENU,MAIN MENU,MENU GŁÓWNE
 ACTION_QUIT,QUIT,WYJDŹ
 ACTION_CONTINUE_RUN,CONTINUE,KONTYNUUJ
-ACTION_SELECT_CIRCLE,CIRCLE,KRĄG
 ACTION_SKIP_TUTORIAL,TUTORIAL OFF,SAMOUCZEK WYŁ.
 ACTION_RESET_TUTORIAL,RESET TUTORIAL,RESETUJ SAMOUCZEK
 WHY_NO_RUN,NO SAVED LIFE,BRAK ZAPISANEGO ŻYCIA
@@ -1580,7 +1543,7 @@ WHY_TUTORIAL_OFF,TUTORIAL IS OFF,SAMOUCZEK WYŁĄCZONY
 UI_MENU_TAGLINE,You are living on borrowed time.,Żyjesz na pożyczonym czasie.
 UI_MENU_CONTINUE,CONTINUE,KONTYNUUJ
 UI_MENU_BEGIN,BEGIN,ZACZNIJ
-UI_MENU_SCAR_TREE,SCAR TREE,DRZEWO BLIZN
+UI_MENU_SCAR_TREE,STAFF FILE,AKTA
 UI_MENU_CIRCLE,CIRCLE,KRĄG
 UI_MENU_SETTINGS,SETTINGS,USTAWIENIA
 UI_MENU_CREDITS,CREDITS,TWÓRCY
@@ -1648,7 +1611,7 @@ UI_CREDITS_EMPTY,The list of credits is still being written.,Lista twórców jes
 UI_CREDITS_FONTS,FONTS,FONTY
 UI_KEY_CONFIRM,Confirm,Potwierdź
 HUD_J4_CAT_BUILD,BUILD,BUDOWA
-HUD_J4_CAT_PERK_TREE,PERK TREE,DRZEWO BLIZN
+HUD_J4_CAT_PERK_TREE,STAFF FILE,AKTA
 HUD_J4_FREE_FMT,{n} FREE,WOLNE {n}
 HUD_J4_BOUGHT_FMT,{n}/{max} OWNED,{n}/{max} MASZ
 HUD_J4_TALK_FMT,TALK {t},ROZMOWA {t}
@@ -1658,7 +1621,7 @@ HUD_J4_OFFER_FMT,OFFER {t},OFERTA {t}
 HUD_J4_SIGN_FMT,SIGN {t},PODPIS {t}
 HUD_J4_SALE_FMT,{n} ON SALE,{n} W SKLEPIE
 HUD_J4_SCARS_FMT,{n} SCARS,BLIZNY {n}
-HUD_J4_TREE_BETWEEN,The Scar Tree opens between lives.,Drzewo Blizn otwiera się między życiami.
+HUD_J4_TREE_BETWEEN,The Staff File opens between lives.,Akta otwierają się między życiami.
 HUD_J4_FAM_VERDICT_SUB,KILLS > BLOOD,ZABÓJSTWA > KREW
 HUD_J4_FAM_PENANCE_SUB,SPARE > SOULS,OCALENIE > DUSZE
 HUD_J4_FAM_VERDICT_DESC,Death pays Blood.,Śmierć płaci Krwią.
@@ -1776,7 +1739,6 @@ UI_BR_BACK_CELLAR,BACK TO THE CELLAR,WRÓĆ DO PIWNICY
 UI_BR_SLOTS,SLOTS,GNIAZDA
 UI_BR_CRUMB_FMT,BACKROOM › {room},ZAPLECZE › {room}
 UI_BR_HINT_MAP,CLICK A ROOM TO ENTER,KLIKNIJ POMIESZCZENIE
-UI_BR_HINT_CHOIR,"CLICK A GUEST, THEN A SEAT","KLIKNIJ GOŚCIA, POTEM MIEJSCE"
 UI_BR_HINT_ALEMBIC,"CLICK A GUEST, THEN POUR HIM IN","KLIKNIJ GOŚCIA, POTEM WLEJ GO"
 UI_BR_HINT_HOOKS,"CLICK A TROPHY, THEN A HOOK OR THE FIRE","KLIKNIJ TROFEUM, POTEM HAK ALBO OGIEŃ"
 UI_BR_ROOM,ROOM,POMIESZCZENIE
@@ -1787,8 +1749,6 @@ UI_BR_HELPERS_FMT,HELPERS {n} / {max},POMOCNICY {n} / {max}
 UI_BR_TROPHIES_FMT,{n} / {max} TROPHIES,TROFEA {n} / {max}
 UI_BR_TRAY_DESC,What the dead leave behind waits here. Hang it or burn it in the Hooks.,"Tu czeka, co zostało po zmarłych. Powieś albo spal w Hakowni."
 UI_BR_KETTLE_FMT,KETTLE {n},KOCIOŁ {n}
-UI_BR_CHOIR_WHO,THE ORGANIST,ORGANISTA
-UI_BR_CHOIR_CAP,"He keeps them singing. When a voice cracks, he finds a new one.","Pilnuje, żeby śpiewali. Gdy głos pęknie, znajduje nowy."
 UI_BR_ALEMBIC_WHO,THE VEILED ONE,ZAWOALOWANY
 UI_BR_ALEMBIC_CAP,"He watches the kettles himself. What goes in is his; what comes out, he lends you.","Sam pilnuje kotłów. Co wchodzi, jest jego; co wychodzi, tylko ci pożycza."
 UI_BR_HOOKS_WHO,THE HOOKS & FURNACE,HAKOWNIA I PIEC
@@ -1797,7 +1757,6 @@ UI_BR_SINGING,SINGING,ŚPIEWA
 UI_BR_FREE_SEAT,FREE SEAT,WOLNE MIEJSCE
 UI_BR_DOOR,DOOR,DRZWI
 UI_BR_RARE_NOTE,RARE ONES NEVER JOIN BY THEMSELVES,RZADCY NIGDY NIE DOŁĄCZAJĄ SAMI
-UI_BR_CHOIR_HELP,"Click a singer to recruit him. Click someone at the threshold, then a free seat.","Kliknij śpiewającego, by go zwerbować. Kliknij kogoś na Progu, potem wolne miejsce."
 UI_BR_VOICES,VOICES,GŁOSY
 UI_BR_SOULS,SOULS,DUSZE
 UI_BR_HELPERS_RECRUITED,HELPERS RECRUITED,ZWERBOWANI POMOCNICY
@@ -1816,10 +1775,6 @@ UI_BR_UNTIL_DEATH,UNTIL DEATH,DO ŚMIERCI
 UI_BR_FURNACE_SIGN_FMT,BURNS +{t},SPALA +{t}
 UI_DROP_TROPHY,DROP A TROPHY,WRZUĆ TROFEUM
 UI_BR_HOOKS_TITLE,THE HOOKS & FURNACE,HAKOWNIA I PIEC
-UI_MENU_CIRCLE_TITLE,CHOOSE YOUR CIRCLE,WYBIERZ KRĄG
-UI_MENU_CIRCLE_START,DESCEND,ZEJDŹ
-UI_MENU_CIRCLE_LOCKED,LOCKED,ZABLOKOWANY
-UI_MENU_CIRCLE_STAGES_FMT,SHACKLES AT {pcts}% OF THE THRESHOLD,KAJDANY PRZY {pcts}% PROGU
 UI_LOOT_BONUS_FMT,+{n}% LOOT,+{n}% ŁUPU
 HUD_SLOTS_NAME,SLOTS,GNIAZDA
 UI_WAVE_LOST_TIP,LOST IN THE LAST WAVE – NO FREE RING,STRACENI W OSTATNIEJ FALI – BRAK WOLNEGO PIERŚCIENIA
@@ -1828,8 +1783,6 @@ UI_CAT_CHUTE,CHUTE,ZSYP
 UI_MD_PANEL_TITLE,MACHINE,MASZYNA
 UI_CAT_FLOOR,FLOOR,POSADZKA
 UI_CAT_SOULS,SOULS,DUSZE
-UI_TEMPER_LEVEL_FMT,TEMPER {n},HART {n}
-UI_TEMPER_TIP_FMT,TEMPERED · LEVEL {n},HARTOWANA · POZIOM {n}
 UI_CREDIT_COST_FMT,+{pct}% ×{n},+{pct}% ×{n}
 UI_UT_STATE_LOCKED_REQ,LOCKED · NEEDS BOTH SIDE COGS,ZABLOKOWANA · POTRZEBA OBU BOCZNYCH
 UI_FLOOR_SLOTS_FMT,FLOOR SLOTS {n} / {max},MIEJSCA NA POSADZCE {n} / {max}
@@ -1954,14 +1907,12 @@ UI_ALEMBIC_TAB_TITLE,THE ALEMBIC,ALEMBIK
 UI_ALEMBIC_TAB_SUB_FMT,{n}/{max} BREWING · ABOUT {t} EACH,{n}/{max} WARZY SIĘ · OK. {t} KAŻDA
 UI_ALEMBIC_TAB_CHAMBERS,CHAMBERS,KOMORY
 UI_ALEMBIC_TAB_CHAMBERS_SUB,A SURVIVOR GOES IN · SOMETHING COMES OUT,OCALONY WCHODZI · COŚ WYCHODZI
-UI_ALEMBIC_TAB_BREWING_FMT,{n}/{max} IN USE,{n}/{max} ZAJĘTE
 UI_ALEMBIC_TAB_CHAMBER_FMT,CHAMBER {n},KOMORA {n}
 UI_ALEMBIC_TAB_STATE_EMPTY,EMPTY,PUSTA
 UI_ALEMBIC_TAB_STATE_BREWING,BREWING,WARZY
 UI_ALEMBIC_TAB_STATE_READY,READY,GOTOWE
 UI_ALEMBIC_TAB_STATE_LOCKED,LOCKED,ZAMKNIĘTA
 UI_ALEMBIC_TAB_PICK_FIRST,Pick a Survivor below.,Wybierz Ocalonego niżej.
-UI_ALEMBIC_TAB_PUT_IN,PUT IN,WŁÓŻ
 UI_ALEMBIC_TAB_PUT_INTO_FMT,PUT IN CHAMBER {n},WŁÓŻ DO KOMORY {n}
 UI_ALEMBIC_TAB_INTO_FMT,→ CHAMBER {n},→ KOMORA {n}
 UI_ALEMBIC_TAB_NO_FREE,NO FREE CHAMBER,KOMORY ZAJĘTE
@@ -1970,18 +1921,10 @@ UI_ALEMBIC_TAB_COLLECT,COLLECT,ZBIERZ
 UI_ALEMBIC_TAB_UNLOCK,UNLOCK,OTWÓRZ
 UI_ALEMBIC_TAB_LOCKED_HINT,Open the chamber before it first.,Najpierw otwórz poprzednią komorę.
 UI_ALEMBIC_TAB_IN,IN!,W ŚRODKU!
-UI_ALEMBIC_TAB_WHO,WHO GOES IN,KOGO WŁOŻYĆ
 UI_ALEMBIC_TAB_WHO_SUB,SURVIVORS ONLY,TYLKO OCALENI
 UI_ALEMBIC_TAB_WAITING_FMT,{n} WAITING,CZEKA: {n}
-UI_ALEMBIC_TAB_MORE_FMT,+{n} MORE,+{n} WIĘCEJ
-UI_ALEMBIC_TAB_NOBODY,"Nobody waits. Survivors from the Machines show up here.","Nikt nie czeka. Ocaleni z Maszyn pojawią się tutaj."
-UI_ALEMBIC_TAB_WHERE_CARD,AT A MACHINE,PRZY MASZYNIE
-UI_ALEMBIC_TAB_WHERE_THRESHOLD,THRESHOLD,PRÓG
-UI_ALEMBIC_TAB_KIND_SURVIVOR,SURVIVOR,OCALONY
 UI_ALEMBIC_TAB_WORTH_FMT,WORTH {n} SOULS,WART {n} DUSZ
-UI_ALEMBIC_TAB_BREWS_FMT,BREWS {t},WARZY SIĘ {t}
 UI_ALEMBIC_STASH,THE HOARD,SKARBIEC
-UI_ALEMBIC_TAB_OUT,WHAT COMES OUT,CO WYJDZIE
 UI_ALEMBIC_TAB_HINT,"Pick a chamber on the left (or click an empty one) and put the Survivor in. The result is drawn when it's done.","Wskaż komorę z lewej (albo kliknij pustą) i włóż Ocalonego. Wynik losuje się na końcu warzenia."
 UI_PERK_STRIP_KIND_PERK,SCAR PERK,PERK BLIZN
 UI_PERK_STRIP_KIND_SHACKLE,SHACKLES · CURSE,KAJDANY · KLĄTWA
@@ -2016,7 +1959,8 @@ UI_CREST_WON,PAID TWICE!,PODWÓJNIE!
 UI_CREST_LOST,TAKEN,PRZEPADŁO
 UI_CS_CLASS_POWER,CLASS POWER,MOC KLASY
 UI_CS_CHARGES_FMT,{n} CHARGES,ŁADUNKI: {n}
-UI_CS_STARTS_WITH_FMT,STARTS WITH · {machine},ZACZYNA Z · {machine}
+UI_CS_FIRM,UNDEVIL INC.,UNDEVIL INC.
+UI_CS_PUNCH_CARD,PUNCH THE CARD,ODBIJ KARTĘ
 UI_CS_NO_MODS,NO BOON · NO BANE,BEZ PLUSA · BEZ MINUSA
 UI_CS_BUTCHER_BOON_VAL,-{pct}%,-{pct}%
 UI_CS_BUTCHER_BOON_LBL,VERDICT MACHINES,MASZYNY WYROKU
@@ -2052,24 +1996,18 @@ UI_LEVEL_2_DESC,He knows why we came. He will not leave quietly.,"Wie, po co prz
 UI_LEVEL_3_DESC,Nothing of him stays in this Circle. Not even the walls.,Nic z niego nie zostanie w tym Kręgu. Nawet ściany.
 UI_LEVEL_SAND_LBL,SAND FALLS,PIASEK SPADA
 UI_LEVEL_SAND_SUB,hourglass speed,tempo klepsydry
-UI_LEVEL_WAVE_LBL,DAMNED PER WAVE,POTĘPIENI NA FALĘ
-UI_LEVEL_WAVE_SUB,from the Chute,ze Zsypu
-UI_LEVEL_PAY,UNDEVIL INC. PAYS,UNDEVIL INC. PŁACI
-UI_LEVEL_PAY_FMT,SCARS ×{m},BLIZNY ×{m}
-UI_LEVEL_STAMP,UNDEVIL INC.,UNDEVIL INC.
+UI_LEVEL_WAVES_LBL,WAVES TO SURVIVE,FALE DO PRZETRWANIA
+UI_LEVEL_WAVES_SUB,then you are done,i po robocie
 UI_LEVEL_UNLOCK_FMT,CLOSE {level} ONCE,ZAMKNIJ RAZ: {level}
-UI_LEVEL_BEGIN,DESCEND,ZEJDŹ
+UI_CIRCLE_UNLOCK_FMT,CLOSE ALL 3 ORDERS IN CIRCLE {n},ZAMKNIJ 3 ZLECENIA W KRĘGU {n}
 UI_LEVEL_BOARD_TITLE,CIRCLES OF HELL,KRĘGI PIEKŁA
-UI_LEVEL_UNKNOWN,????,????
 UI_LEVEL_ORDER,WORK ORDER,ZLECENIE
-UI_LEVEL_FORM_FMT,FORM 9-{n},DRUK 9-{n}
 UI_LEVEL_CLOSED,CLOSED,ZAMKNIĘTE
 UI_LEVEL_STAMP_HERE,STAMP HERE,NA PIECZĘĆ
 UI_LEVEL_BEST,YOUR BEST,TWÓJ REKORD
 UI_LEVEL_BEST_FMT,WAVE {n},FALA {n}
 UI_LEVEL_BEST_NONE,NONE YET,JESZCZE BRAK
-UI_LEVEL_NO_CLEARANCE,NO CLEARANCE,BRAK UPRAWNIEŃ
-UI_LEVEL_SAVE_FMT,SAVE · {circle} · {level} · WAVE {n},ZAPIS · {circle} · {level} · FALA {n}
+UI_LEVEL_SAVE_FMT,SAVE · {circle} · {level},ZAPIS · {circle} · {level}
 UI_LEVEL_RESUME,RESUME,WZNÓW
 UI_CIRCLE_TITLE_1,CIRCLE I · LIMBO,KRĄG I · OTCHŁAŃ
 UI_CIRCLE_TITLE_2,CIRCLE II · LUST,KRĄG II · ŻĄDZA
@@ -2094,29 +2032,28 @@ UI_STAMP_PLACE,LOCATION,MIEJSCE
 UI_STAMP_JOB,JOB,ROBOTA
 UI_STAMP_NOTE,Valid once stamped. No refunds.,Ważne po przybiciu pieczęci. Bez zwrotów.
 UI_FILE_TITLE,PERSONNEL FILE,AKTA PRACOWNIKA
-UI_FILE_FORM,UNDEVIL INC. · FORM 9-S,UNDEVIL INC. · DRUK 9-S
-UI_FILE_COL_PERK,PERMANENT BENEFIT,ŚWIADCZENIE STAŁE
+UI_FILE_FORM,UNDEVIL INC. · FORM 9-S · PERMANENT BENEFITS,UNDEVIL INC. · DRUK 9-S · ŚWIADCZENIA STAŁE
+UI_FILE_CELL_MANY,FIRST: LIST ON THE LEFT,NAJPIERW: LISTA OBOK
+UI_FILE_ACT,APPROVE,ZATWIERDŹ
+UI_FILE_ACT_MACHINES,PROCURE,DOKUP
+UI_FILE_ACT_DRAFTSMAN,COMMISSION,ZAMÓW
+UI_FILE_ACT_HELPERS,HIRE,ZATRUDNIJ
+UI_FILE_ACT_JUNCTION,ATTACH,DOŁĄCZ
+UI_FILE_ACT_PACT,SIGN,PODPISZ
 UI_FILE_COL_PRICE,PRICE,CENA
 UI_FILE_COL_STAMP,APPROVAL,PIECZĘĆ
-UI_FILE_CELL_OPEN,CLICK HERE,KLIKNIJ TU
 UI_FILE_CELL_SHORT_FMT,{n} SHORT,BRAKUJE {n}
 UI_FILE_RESET,RESET,RESET
-UI_FILE_OWNED,YOURS FOREVER,TWOJE NA ZAWSZE
-UI_FILE_CLICK,CLICK THE LINE TO TAKE IT,"KLIKNIJ WIERSZ, ŻEBY WZIĄĆ"
-UI_FILE_SHORT_FMT,YOU NEED {n} MORE,BRAKUJE CI {n}
 UI_FILE_REQ_FMT,FIRST: {list},NAJPIERW: {list}
 UI_FILE_REQ_ANY_FMT,FIRST ANY {n} OF: {list},NAJPIERW DOWOLNE {n}: {list}
 UI_FILE_PACT_PRICE,The price:,Cena:
 UI_FILE_OPTION_PICK,CLICK TO CHOOSE THE HELPER,"KLIKNIJ, BY WYBRAĆ POMOCNIKA"
-UI_FILE_IDLE,Pick a line on the form. The company stamps it and it is yours in every life.,Wybierz wiersz formularza. Firma go podstempluje i masz to w każdym życiu.
 UI_BRANCH_JUNCTION,ANNEXES,ANEKSY
 UI_BRANCH_PACT,PACTS,PAKTY
 UI_BRANCH_CAPSTONE,FINAL CLAUSE,OSTATNIA KLAUZULA
 UI_FORM_COMPANY,UNDEVIL INC.,UNDEVIL INC.
-UI_FORM_NO,FORM 9-C,DRUK 9-C
-UI_FORM_NUMBER_FMT,NO. {n},NR {n}
-UI_FORM_FEE,FEE,OPŁATA
-UI_FORM_SIGNED,SIGNED,PODPIS
+UI_FORM_NO_FMT,FORM 9-{n},DRUK 9-{n}
+UI_FORM_NO_ALEMBIC,FORM 7-A,DRUK 7-A
 UI_FORM_APPROVED,APPROVED,PRZYJĘTO
 UI_FATE_ALEMBIC,ALEMBIC,ALEMBIK
 UI_FATE_ALEMBIC_DESC,Distil him. What is left of him is Souls or a crystal.,Przedestyluj go. Zostaną z niego Dusze albo kryształ.
@@ -2124,10 +2061,8 @@ UI_FATE_EXECUTIONER,EXECUTIONER,KAT
 UI_FATE_EXECUTIONER_DESC,He works for you now and drags the Damned under the blade.,Odtąd pracuje dla ciebie i wlecze Potępionych pod ostrze.
 UI_FATE_CONFESSOR,CONFESSOR,SPOWIEDNIK
 UI_FATE_CONFESSOR_DESC,He works for you now and leads the Damned to penance.,Odtąd pracuje dla ciebie i prowadzi Potępionych do pokuty.
-UI_FATE_CHOIR,CHOIR,CHÓR
 UI_FATE_READY_IN_FMT,READY IN {t},GOTOWE ZA {t}
-UI_FATE_WORKS_FMT,WORKS: {list},PRACA: {list}
-UI_ALEMBIC_TAB_HAVE,HAVE,MASZ
+UI_FATE_COST_FMT,{t} OF SAND,{t} PIASKU
 UI_CREDITMOCK_FOOT,MOCKUP · REPAYMENT TERMS ARE A PROPOSAL,MAKIETA · WARUNKI SPŁATY TO PROPOZYCJA
 UI_CREDITMOCK_TITLE,HOUR ON CREDIT,GODZINA NA KREDYT
 UI_CREDITMOCK_B_TITLE,HUMAN RESOURCES,DZIAŁ KADR

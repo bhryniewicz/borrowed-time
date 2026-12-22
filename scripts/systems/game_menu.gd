@@ -5,7 +5,7 @@ class_name GameMenu
 extends RefCounted
 
 
-## Menu glowne: continue_run, start zycia (next_life / begin_life jak miedzy zyciami), Drzewo Blizn, Krag, quit,
+## Menu glowne: continue_run, start zycia (next_life / begin_life jak miedzy zyciami – StartFlow), Drzewo Blizn, quit,
 ## samouczek. Akcje Drzewa (buy_perk) – na ekranie Drzewa (po open_scar_tree), nie w menu.
 static func main_actions(out: Array[Dictionary]) -> void:
 	var info := Save.run_info()
@@ -14,7 +14,7 @@ static func main_actions(out: Array[Dictionary]) -> void:
 		"ACTION_CONTINUE_RUN")
 	c["preview"] = info
 	out.append(c)
-	GameAPI._start_actions(out)
+	StartFlow.start_actions(out)
 	out.append(GameAPI._action(&"open_scar_tree", GameAPI.KIND_SCREEN, {}, {}, true, &"", "ACTION_OPEN_SCAR_TREE"))
 	common_actions(out, false)
 
@@ -30,16 +30,8 @@ static func pause_actions(out: Array[Dictionary]) -> void:
 	tutorial_actions(out)
 
 
-## Wspolne: select_circle (1..Meta.circle_unlocked), main_menu (miedzy zyciami), quit, samouczek.
+## Wspolne: main_menu (miedzy zyciami), quit, samouczek.
 static func common_actions(out: Array[Dictionary], between: bool) -> void:
-	var cur := GameAPI.next_circle()
-	for n in range(1, maxi(1, Meta.circle_unlocked) + 1):
-		var chosen := n == cur
-		var a := GameAPI._action(&"select_circle", GameAPI.KIND_MENU, {"circle": n}, {}, not chosen,
-			GameAPI.WHY_CHOSEN if chosen else &"", "ACTION_SELECT_CIRCLE")
-		a["preview"] = {"circle": n, "rule_key": str(DB.circle(n).get("rule_key", "")),
-			"rule_args": DB.circle_rule_args(n)}
-		out.append(a)
 	if between:
 		out.append(GameAPI._action(&"main_menu", GameAPI.KIND_MENU, {}, {}, true, &"", "ACTION_MAIN_MENU"))
 	out.append(GameAPI._action(&"quit", GameAPI.KIND_MENU, {}, {}, true, &"", "ACTION_QUIT"))
@@ -85,7 +77,7 @@ static func save_block() -> StringName:
 
 
 ## Akcje menu (decide): {result} albo {ok: false, reason, result} (blad wczytania).
-static func decide(id: StringName, listed: Dictionary) -> Dictionary:
+static func decide(id: StringName) -> Dictionary:
 	match id:
 		&"open_menu":
 			return {"result": _open_pause()}
@@ -102,11 +94,6 @@ static func decide(id: StringName, listed: Dictionary) -> Dictionary:
 				enter_main(&"continue_failed")
 				return {"ok": false, "reason": "load_failed", "result": res}
 			return {"result": res}
-		&"select_circle":
-			var n := int(listed["params"]["circle"])
-			Settings.set_value(&"circle", n)
-			EventBus.emit(&"circle_selected", {"circle": n, "unlocked": Meta.circle_unlocked})
-			return {"result": {"circle": n}}
 		&"skip_tutorial":
 			Settings.set_value(&"tutorial_skip", true)
 			TutorialSystem.skip_active()
@@ -163,6 +150,8 @@ static func _to_main_menu() -> Dictionary:
 		enter_main(&"pause_menu")
 		return {"saved": saved, "menu": String(GameAPI.MENU_MAIN)}
 	GameAPI.pending_unlocks = []
+	GameAPI.pending_circles = []
+	GameAPI.pending_begin = {}
 	enter_main(&"between_lives")
 	return {"saved": false, "menu": String(GameAPI.MENU_MAIN)}
 
@@ -193,12 +182,13 @@ static func suspend() -> Dictionary:
 	GameAPI.last_summary = {}
 	GameAPI.between_screen = &""
 	GameAPI.pending_unlocks = []
+	GameAPI.pending_circles = []
 	EventBus.emit(&"run_suspended", info)
 	return info
 
 
 ## CONTINUE: odtwarza zycie z zapisu (Save.run_to_dict) i je wznawia: run_loaded {life, tick, sand_s, character,
-## circle, codec_ok}. Bez powitania demona (21.12.2026) – dziennik jak ciagly przebieg.
+## circle, level, codec_ok}. Bez powitania demona (21.12.2026) – dziennik jak ciagly przebieg.
 static func resume_from_save(d: Dictionary) -> Dictionary:
 	if Run.is_alive:
 		suspend()
@@ -211,14 +201,16 @@ static func resume_from_save(d: Dictionary) -> Dictionary:
 	GameAPI.between_screen = &""
 	GameAPI.last_summary = {}
 	GameAPI.pending_unlocks = []
+	GameAPI.pending_circles = []
+	GameAPI.pending_begin = {}
 	Save.reset_autosave()
 	EventBus.emit(&"run_loaded", {"life": Run.life_index, "tick": Run.tick_count, "sand_s": Hourglass.sand_s(),
-		"character": String(Run.character), "circle": Run.circle, "codec_ok": why == ""})
+		"character": String(Run.character), "circle": Run.circle, "level": Run.level, "codec_ok": why == ""})
 	return {"ok": true, "life": Run.life_index, "tick": Run.tick_count}
 
 
 ## Stan menu dla UI i botow (snapshot.menu): {open: "" | pause | main, can_save, why_no_save, has_run, run,
-## circle, circle_setting, circles_unlocked, tutorial_skip, first_life}.
+## circles_unlocked, tutorial_skip, first_life}. Kregi i poziomy – snapshot.levels.
 static func to_json() -> Dictionary:
 	var block := save_block()
 	var open := ""
@@ -228,20 +220,6 @@ static func to_json() -> Dictionary:
 		open = String(GameAPI.MENU_PAUSE)
 	return {
 		"open": open, "can_save": block == &"", "why_no_save": String(block), "has_run": Save.has_run(),
-		"run": Save.run_info(), "circle": GameAPI.next_circle(), "circle_setting": Settings.circle,
-		"circles_unlocked": Meta.circle_unlocked, "tutorial_skip": Settings.tutorial_skip,
-		"first_life": TutorialSystem.is_first_life(), "circles": circles_json(),
+		"run": Save.run_info(), "circles_unlocked": Meta.circle_unlocked, "tutorial_skip": Settings.tutorial_skip,
+		"first_life": TutorialSystem.is_first_life(),
 	}
-
-
-## v3 (wybor Kregu w menu): wszystkie Kregi z danych – {circle, unlocked, chosen, threshold, stage_pcts (ulamki),
-## rule_key, rule_args}. Zablokowane tylko do pokazania (select_circle jest tylko dla odblokowanych).
-static func circles_json() -> Array:
-	var out: Array = []
-	var cur := GameAPI.next_circle()
-	for n in range(1, DB.circle_count() + 1):
-		var c := DB.circle(n)
-		out.append({"circle": n, "unlocked": n <= maxi(1, Meta.circle_unlocked), "chosen": n == cur,
-			"threshold": float(c.get("threshold", 0.0)), "stage_pcts": (c.get("stage_pcts", []) as Array).duplicate(),
-			"rule_key": str(c.get("rule_key", "")), "rule_args": DB.circle_rule_args(n)})
-	return out

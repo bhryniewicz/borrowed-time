@@ -10,7 +10,7 @@
 # `screen_opened` dokłada ekran,
 # `screen_closed {id}` zdejmuje; `CLOSE`/`BACK`/Esc → `decide(close_screen)` (Esc najpierw zamyka okno Klucza).
 # M5: odbicie Słoja (`machine_backfired`) → `MachineView.show_backfire`; podesty bryl 2/4 Gniazd rysuje FloorView.
-# M6: ekrany Chóru i Alembiku (`choir`, `alembic` – nakładki pola, czas płynie), karty Ocalonych przy Maszynach
+# M6: ekran Alembiku (`alembic` – nakładka pola, czas płynie), karty Ocalonych przy Maszynach
 # (warstwa Walkers nad ścianą), pomocnicy na posadzce; klik pomocnika → HelperPopup (Esc / klik obok zamyka).
 # M8: stół Koperty (`envelope` – pełny ekran na warstwie TopLayer, pauza w akcji `buy_envelope`/`open_offer`),
 # przycisk `HAND n/m` i okno Ręki (`run.hand.open` – akcje `open_hand`/`close_hand`/`play_card`, czas płynie),
@@ -46,7 +46,6 @@ const ROOM_SCREENS := {
 	"backroom": "res://scenes/screens/backroom/backroom_screen.tscn",
 	"pawnshop": "res://scenes/screens/pawnshop/pawnshop_screen.tscn",  # D249 (zastąpił Kaplicę)
 	"scrapyard": "res://scenes/screens/backroom/room_stub.tscn",
-	"choir": "res://scenes/screens/choir/choir_screen.tscn",
 	"alembic": "res://scenes/screens/alembic/alembic_screen.tscn",
 	"hooks": "res://scenes/screens/hooks/hooks_screen.tscn",
 }
@@ -84,7 +83,6 @@ const PLAY_H := 1080.0  # Z01/Z05: wysokość PlayField w projekcie 1920×1080 (
 const FLY_STEPS := 8
 const FLY_STEP_S := 0.05
 ## LAST CHANCE nad ramą Zaplecza (RoomFrameV3 jest `top_level` i przykrywa pole): prawy dolny róg pola treści ramy
-const LAST_CHANCE_IN_ROOM := Vector2(1444, 886)
 const OFFER_SLOT_AT := Vector2(1240, 984)  # przyciski ofert na dolnym pasie Piwnicy
 const OFFER_SLOT_IN_ROOM := Vector2(1588, 800)  # nad ramą Zaplecza, nad LAST CHANCE
 const YEARS_TOAST_ROOM_Y := 96  # toast Lat nad ramą Zaplecza (pod jej górnym paskiem)
@@ -196,11 +194,6 @@ func _ready() -> void:
 		_tray_full_msg = tr("UI_TRAY_FULL_MSG").format({"name": TrophyBits.name_of({"kind": str(p.get("kind", ""))}),
 			"effect": _burn_text(p)}))
 	EventBus.rosary_offered.connect(func(_p: Dictionary) -> void: _rosary.refresh())
-	EventBus.survivor_appeared.connect(func(p: Dictionary) -> void:
-		# M6 (Q-121): `to: card` – Ocalony staje przy Maszynie z kartą (SurvivorCard), bez dymka `CHOIR FULL`;
-		# dymek tylko, gdy system od razu wysłał go do Chóru (`to: choir`).
-		if str(p.get("to", "")) == "choir":
-			_toast(int(p.get("machine", -1)), tr("UI_SURVIVOR_CHOIR"), &"icon_soul"))
 	EventBus.helper_fetching.connect(func(p: Dictionary) -> void:  # Q-123: `walk` po ofiarę i z powrotem
 		_floor.helper_walk(int(p.get("helper", -1)), _wall.victim_feet(int(p.get("victim", -1))),
 			float(p.get("fetch_s", 0.0))))
@@ -219,9 +212,6 @@ func _ready() -> void:
 		sh["is_final"] = false
 		_years_toast(tr("UI_SHACKLE_BROKEN_FMT").format({"name": ShackleBits.shackle_name(sh)}),
 			ShackleBits.icon_id(sh)))
-	EventBus.last_chance_used.connect(func(p: Dictionary) -> void:
-		_years_toast(tr("UI_LAST_CHANCE_FIRED_FMT").format({"t": TextFmt.fmt(p.get("sand_s", 0), "mmss")}),
-			&"ui_hourglass_small"))
 	for s: Signal in [EventBus.machine_state_changed, EventBus.streak_changed, EventBus.victims_revalued,
 			EventBus.machine_built, EventBus.machine_dismantled]:
 		s.connect(func(_p: Dictionary) -> void: _targets_dirty = true)
@@ -443,7 +433,7 @@ func _on_trial_resolved(p: Dictionary) -> void:
 	_toast(int(p.get("machine", -1)), "%d%%" % pct, &"icon_soul" if bool(p.get("survived", false)) else &"icon_blood")
 
 
-## Dymek nad Maszyną (Próba `50%`, `+1 TROPHY`, `SURVIVOR → CHOIR`) na `ui.loot_pop_s`.
+## Dymek nad Maszyną (Próba `50%`, `+1 TROPHY`) na `ui.loot_pop_s`.
 func _toast(machine_id: int, text: String, icon_id: StringName) -> void:
 	var v := _floor.view(machine_id)
 	if v == null:
@@ -597,7 +587,7 @@ func _sync_perks(snap: Dictionary) -> void:
 
 ## E3: rama Zaplecza (RoomFrameV3, `top_level`) ma własny dolny pas z demonem i przykrywa Piwnicę. Gdy widoczna:
 ## pasek demona Piwnicy wyciszony i schowany (jeden dymek, jedne blipy), Ręka zamknięta (jej nakładka byłaby pod ramą),
-## LAST CHANCE i przyciski ofert wyniesione nad ramę (`top_level`, prawy dolny róg pola treści ramy); toasty Lat
+## Przyciski ofert wyniesione nad ramę (`top_level`, prawy dolny róg pola treści ramy); toasty Lat
 ## też nad ramą (`_years_toast`). Stół Koperty jest na TopLayer – rama wtedy sama się chowa.
 func _sync_room_frame() -> void:
 	var shown := false
@@ -606,7 +596,7 @@ func _sync_room_frame() -> void:
 		if f != null and is_instance_valid(f) and (f as CanvasItem).is_visible_in_tree():
 			shown = true
 			break
-	# v4 (Z05): pole do dołu ekranu – nakładka pola (Lada, Chór…) ma własnego demona; dymek Piwnicy pod nią schowany
+	# v4 (Z05): pole do dołu ekranu – nakładka pola (Zaplecze…) ma własnego demona; dymek Piwnicy pod nią schowany
 	var rooms := not _rooms.is_empty()
 	if not shown and _demon_bar.visible == rooms:
 		_demon_bar.visible = not rooms
@@ -620,16 +610,6 @@ func _sync_room_frame() -> void:
 	slot.top_level = shown
 	var ex := Vector2(0, ScreenFit.extra(self).y)  # Z01: rama Zaplecza (top_level) ma dolny pas przy dole ekranu
 	slot.position = OFFER_SLOT_IN_ROOM + ex if shown else OFFER_SLOT_AT
-	var lc := $PlayField/LastChance as Control
-	lc.top_level = shown
-	if shown:
-		lc.position = LAST_CHANCE_IN_ROOM + ex
-	else:
-		lc.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-		lc.offset_left = -490.0
-		lc.offset_top = -230.0
-		lc.offset_right = -50.0
-		lc.offset_bottom = -144.0
 
 
 # --- dymek Maszyny ------------------------------------------------------------------------------------------------
@@ -964,7 +944,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		elif top is BackroomScreen and (top as BackroomScreen).has_popup():
 			(top as BackroomScreen).close_key_popup()
 		elif top != null and top.has_method(&"has_popup") and bool(top.call(&"has_popup")):
-			top.call(&"close_popup")  # M6: wybór klasy w Chórze / Alembiku / na Progu
+			top.call(&"close_popup")  # M6: wybór klasy w Alembiku / na Progu
 		elif _build != null or not _rooms.is_empty():
 			GameAPI.decide({"id": "close_screen"})
 		elif _popup != null or _helper_popup != null:

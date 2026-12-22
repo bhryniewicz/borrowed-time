@@ -65,6 +65,7 @@ func test_use_key_slot_from_card_key() -> void:
 
 
 func test_all_open_leaves_slot_and_year_options() -> void:
+	DB.balance.override("years.enabled", true)  # 21.12.2026: Lata wylaczone w danych – test starej mechaniki
 	for t in Run.backroom.key_targets():
 		if t != BackroomSystem.TARGET_SLOT and t != BackroomSystem.TARGET_YEAR:
 			Run.add_keys(1, &"test")

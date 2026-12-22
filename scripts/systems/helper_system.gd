@@ -185,20 +185,18 @@ func add(cls: StringName, origin: StringName) -> HelperInst:
 	return h
 
 
-## Rekrutacja Ocalonego (akcje survivor_recruit / choir_recruit): −piasek, pomocnik, auto-assign.
+## Rekrutacja Ocalonego (akcja survivor_recruit, automat): −piasek, pomocnik, auto-assign.
 ## machine >= 0 – Maszyna wskazana przez gracza (gdy pasuje). Zwraca {helper, survivor, cost_s, machine}.
-## M7: free = true – Rozaniec (bez piasku; helper_recruited {free: true}).
-func recruit(survivor_id: int, from_choir: bool, cls: StringName, machine: int = -1, free: bool = false) -> Dictionary:
-	var where := SurvivorSystem.AT_CHOIR
-	var s0 := Run.survivors.choir_member(survivor_id) if from_choir else Run.survivors.pending(survivor_id)
-	if s0 != null:
-		where = s0.state
+## free = true – bez piasku (automat; helper_recruited {free: true}).
+func recruit(survivor_id: int, cls: StringName, machine: int = -1, free: bool = false) -> Dictionary:
+	var s0 := Run.survivors.pending(survivor_id)
+	var where: StringName = s0.state if s0 != null else &""
 	var cost := 0.0 if free else recruit_cost_s()
 	if not free and free_hires_left() > 0:
 		use_free_hire()
 	if cost > 0.0:
 		Hourglass.remove_sand(DB.balance.s_to_ticks(cost), SOURCE_RECRUIT)
-	var s := Run.survivors.take_for_recruit(survivor_id, from_choir, cls)
+	var s := Run.survivors.take_for_recruit(survivor_id, cls)
 	var h := add(cls, ORIGIN_RECRUIT)
 	recruits += 1
 	EventBus.emit(&"helper_recruited", {

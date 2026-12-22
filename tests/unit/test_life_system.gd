@@ -11,6 +11,7 @@ var rec: Recorder
 
 
 func before_each() -> void:
+	DB.balance.override("levels.waves.1.1", 0)  # poziom bez konca: bez Kajdan od fal i bez wygranej
 	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
 	EventBus.disable_log()
 	GameAPI.end_life(&"test")
@@ -72,6 +73,7 @@ func test_settle_scars_formula() -> void:
 
 ## M9 (D69, D105): Blizny = floor(minuty × 1,0) + floor(lata × 0,5); lata z czasu 1/min -> 9 min = 9 lat -> 4.
 func test_settle_scars_years() -> void:
+	DB.balance.override("years.enabled", true)  # 21.12.2026: Lata wylaczone w danych – test starej mechaniki
 	assert_almost_eq(float(DB.balance.get_value("life.scars_per_minute")), 1.0, 0.0001, "D69: wraca 1,0")
 	var py := float(DB.balance.get_value("life.scars_per_year"))
 	var s := _idle_life(1, 540.0)

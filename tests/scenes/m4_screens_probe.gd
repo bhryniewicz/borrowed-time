@@ -60,13 +60,10 @@ func _setup() -> void:
 					_decide(&"sacrifice", {"part": "head"})
 		"crystal":
 			_decide(&"insert_crystal", {"crystal": "quartz", "machine": _first_machine()})
-			_decide(&"buy_counter", {"item": "frenzy", "machine": _first_machine()})
 			await _frames(3)
 			var cellar := _find(get_tree().root, "Cellar")
 			cellar.call(&"_open_popup", _first_machine())
 		"tab_crystals", "tab_rooms", "chips":
-			_decide(&"buy_counter", {"item": "frenzy", "machine": _first_machine()})
-			_decide(&"buy_counter", {"item": "grace"})
 			_decide(&"sacrifice", {"part": "ear"})
 			_decide(&"sacrifice", {"part": "finger"})
 			_decide(&"sacrifice", {"part": "finger"})

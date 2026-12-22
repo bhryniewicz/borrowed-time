@@ -169,7 +169,7 @@ func _finish_for_tutorial() -> void:
 
 
 func _title_key() -> String:
-	return {"sand_out": "UI_SAND_RAN_OUT", "game_won": "UI_DEAL_PAID",
+	return {"sand_out": "UI_SAND_RAN_OUT", "game_won": "UI_DEAL_PAID", "level_closed": "UI_JOB_CLOSED",
 		"body_gone": "UI_BODY_GONE"}.get(str(summary.get("reason", "sand_out")), "UI_LIFE_CUT_SHORT")
 
 

@@ -22,7 +22,7 @@ const FADE_S := 0.2
 const ART_PREFIX := "char_screen_"
 
 var _mat: ShaderMaterial
-var _fog_mat: ShaderMaterial
+var _fade_mat: ShaderMaterial
 var _enter_mat: ShaderMaterial
 var _alive_rect: ColorRect
 var _alive_mat: ShaderMaterial
@@ -44,11 +44,9 @@ func _init() -> void:
 	_mat = ShaderMaterial.new()
 	_mat.shader = SHADER
 	_mat.set_shader_parameter(&"ink", Pal.INK)
-	_mat.set_shader_parameter(&"fog_light", Pal.VOID_DEEP)
 	_mat.set_shader_parameter(&"progress", 1.0)
-	_mat.set_shader_parameter(&"fade_only", true)
 	material = _mat
-	_fog_mat = _mat
+	_fade_mat = _mat
 	_enter_mat = ShaderMaterial.new()
 	_enter_mat.shader = ENTER_SHADER
 	_enter_mat.set_shader_parameter(&"ink", Pal.INK)
@@ -78,8 +76,6 @@ func show_character(char_id: String, animate: bool) -> void:
 	_use_material(cut, char_id)
 	_mat.set_shader_parameter(&"has_old", old != null)
 	_mat.set_shader_parameter(&"old_tex", old)
-	var ts := Vector2(tex.get_size())
-	_mat.set_shader_parameter(&"aspect", ts.x / maxf(1.0, ts.y))  # pole mgły w proporcjach ilustracji
 	texture = tex
 	_update_alive_art(char_id)
 	if not animate:
@@ -114,7 +110,7 @@ func reset_push() -> void:
 
 
 func _use_material(cut: bool, char_id: String) -> void:
-	_mat = _enter_mat if cut else _fog_mat
+	_mat = _enter_mat if cut else _fade_mat
 	material = _mat
 	_mat.set_shader_parameter(&"fig", CharEnterFx.figure(char_id))
 	if not cut:

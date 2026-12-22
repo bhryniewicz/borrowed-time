@@ -29,8 +29,8 @@ const CUT_S := 0.15
 const COUNT_S: Array[float] = [0.40, 0.55]
 const AMOUNT_FONT := 32
 const AMOUNT_SCALE := 1.0
-const ORDER: Array[String] = ["blood", "souls", "sand", "bonus", "survivor"]
-const RES_KEY := {"blood": "blood", "souls": "souls", "sand": "sand", "bonus": "seal", "survivor": "survivor"}
+const ORDER: Array[String] = ["blood", "souls", "sand", "survivor"]
+const RES_KEY := {"blood": "blood", "souls": "souls", "sand": "sand", "survivor": "survivor"}
 
 ## prawy panel (SidePanelJ4) – bębny i środek pola gry
 var panel: Control
@@ -253,8 +253,6 @@ func _row(raw: String, v: float) -> Array:
 	match raw:
 		"sand":
 			num = "+" + Hourglass.format_seconds(roundi(v))
-		"bonus":
-			num = "%d×" % roundi(v)
 		"survivor":
 			num = "+%d" % roundi(v)
 		_:
@@ -275,8 +273,6 @@ static func _scheme(raw: String) -> Array:
 			return [Pal.GRACE, Pal.GRACE_DARK, Pal.GRACE]
 		"sand":
 			return [Pal.FLESH, Pal.FLESH_DARK, Pal.BONE_SHADE]
-		"bonus":
-			return [Pal.SCAB, Pal.SCAB, Pal.BLOOD]
 	return [Pal.BLOOD, Pal.BLOOD, Pal.ALARM]
 
 

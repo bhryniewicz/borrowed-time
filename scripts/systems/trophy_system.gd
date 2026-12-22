@@ -5,8 +5,7 @@
 # +stat hook_bonus_each Krwi z kazdego zabojstwa (ResolveSystem – do sumy premii), spal (efekty z data/trophies.json
 # kinds.<rodzaj>.burn, zrodlo trophy:<rodzaj>), zdejmij i spal (jedna akcja). Haki: trophies.hooks_start (2)
 # + kupione trophies.hook_costs (50/100/150 Krwi) do trophies.hooks_max (5). Wszystko na jedno zycie.
-# Rozaniec: efekt choir_to_helper_free -> rosary_pending wyborow (akcja rosary_pick {member, class} – czlonek Choru
-# zostaje pomocnikiem za darmo); pusty Chor -> fallback_sand_s piasku od razu (ROBOCZE).
+# Rozaniec (21.12.2026, Chor usuniety): spalenie = sam piasek (dawny wariant przy pustym Chorze).
 # Plakietka ROOMS: unseen (nowe od ostatniej wizyty) i unseen_special – zerowane, gdy otwarto ekran Hakowni.
 # Czas plynie (Hakownia bez pauzy). Specyfikacja: docs/mechaniki/08 §2.1, §2.7, API.md. Instancja: Run.trophies.
 class_name TrophySystem
@@ -19,7 +18,6 @@ const WHY_NO_HOOK: StringName = &"no_hook"
 const WHY_CANT_HANG: StringName = &"cant_hang"
 const WHY_MAX_HOOKS: StringName = &"max_hooks"
 const WHY_NO_BLOOD: StringName = &"no_blood"
-const WHY_NO_ROSARY: StringName = &"no_rosary"
 const SOURCE_PREFIX := "trophy:"
 ## D256 T7: zrodlo piasku Klepsydry z Popiolu (sand_added.source).
 const SOURCE_ASH: StringName = &"ash_hourglass"
@@ -49,7 +47,6 @@ var hung: Array[TrophyInst] = []
 var hooks_bought: int = 0
 var unseen: int = 0
 var unseen_special: int = 0
-var rosary_pending: int = 0
 ## Liczniki do metryk (podsumowanie).
 var total: int = 0
 var hung_total: int = 0
@@ -340,48 +337,6 @@ func _free_hook_index() -> int:
 	return hung.size()
 
 
-# --- Rozaniec ---------------------------------------------------------------------------------------------------
-
-## Efekt choir_to_helper_free (EffectSystem): +n wyborow albo, przy pustym Chorze, piasek od razu. true = wybor.
-func offer_rosary(n: int, fallback_sand_s: float, source: StringName) -> bool:
-	var members := rosary_members()
-	if members.is_empty():
-		if fallback_sand_s > 0.0:
-			Hourglass.add_sand(DB.balance.s_to_ticks(fallback_sand_s), source)
-		EventBus.emit(&"rosary_offered", {"pending": rosary_pending, "fallback_s": fallback_sand_s, "members": 0})
-		return false
-	rosary_pending += maxi(1, n)
-	EventBus.emit(&"rosary_offered", {"pending": rosary_pending, "fallback_s": 0.0, "members": members.size()})
-	return true
-
-
-## Czlonkowie Choru, ktorych Rozaniec moze uwolnic (miejsca zwykle – Szczegolny nie, P5).
-func rosary_members() -> Array:
-	return Run.survivors.choir.duplicate() if Run.survivors != null else []
-
-
-## cls – klasa (feedback 14.11.2026: wolna Maszyna rodziny klasy – HelperSystem.can_add_class); &"" – bez klasy.
-func can_rosary_pick(cls: StringName = &"") -> Dictionary:
-	if rosary_pending <= 0:
-		return _no(WHY_NO_ROSARY)
-	if Run.helpers == null:
-		return _no(HelperSystem.WHY_HELPERS_FULL)
-	if cls != &"":
-		return Run.helpers.can_add_class(cls)
-	if not Run.helpers.can_add():
-		return _no(HelperSystem.WHY_HELPERS_FULL)
-	return _ok()
-
-
-## Czlonek Choru -> pomocnik za darmo (HelperSystem.recruit free).
-func rosary_pick(member: int, cls: StringName) -> Dictionary:
-	rosary_pending -= 1
-	var r := Run.helpers.recruit(member, true, cls, -1, true)
-	EventBus.emit(&"rosary_used", {"member": member, "class": String(cls), "helper": int(r.get("helper", -1)),
-		"pending": rosary_pending})
-	return r
-
-
 # --- plakietka i stan -------------------------------------------------------------------------------------------
 
 func _on_screen_opened(p: Dictionary) -> void:
@@ -457,7 +412,7 @@ func to_json() -> Dictionary:
 		"hooks_bonus": hooks_bonus(), "bonus": hooks_bonus(), "unseen": unseen, "unseen_special": unseen_special,
 		"ash_sand_s": effects.stat(&"trophy_burn_bonus_sand_s"), "ash_uses": ash_uses,
 		"ash_uses_max": roundi(effects.stat(&"trophy_burn_bonus_uses")),
-		"rosary_pending": rosary_pending, "total": total,
+		"total": total,
 		"burn_kill_capped": bool(DB.balance.get_value("trophies.burn_kill_capped", false)),
 		"kill_cap_s": Hourglass.kill_cap_s(), "kill_cap_left_s": Hourglass.kill_cap_left_s(),
 	}

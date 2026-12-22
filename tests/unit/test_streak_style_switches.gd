@@ -158,6 +158,7 @@ func test_break_on_spare_sources_cli_value_parses_array() -> void:
 
 
 func test_marked_years_per_level_off() -> void:
+	DB.balance.override("years.enabled", true)  # 21.12.2026: Lata wylaczone w danych – test starej mechaniki
 	_start()
 	_build_streak(LEVEL)
 	var v := Run.victims.make_victim(&"heavy", &"plain")
@@ -168,6 +169,7 @@ func test_marked_years_per_level_off() -> void:
 
 
 func test_marked_years_per_level_on() -> void:
+	DB.balance.override("years.enabled", true)  # 21.12.2026: Lata wylaczone w danych – test starej mechaniki
 	var per := 0.25
 	DB.balance.override("streak.marked_years_per_level", per)
 	_start()

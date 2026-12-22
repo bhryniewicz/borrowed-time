@@ -348,8 +348,11 @@ func _pick_card(e: EnvelopeDef, bad: bool, r: int, used: Dictionary) -> FateCard
 	return null
 
 
-## Czy karta moze wypasc: limit w zyciu (Laski 2 – D8b) i wlasny limit statu (Cichy Piasek – D8c).
+## Czy karta moze wypasc: karta bez martwych efektow (Chor, Lata – 21.12.2026), limit w zyciu
+## (Laski 2 – D8b) i wlasny limit statu (Cichy Piasek – D8c).
 func allowed(c: FateCardDef) -> bool:
+	if EffectSystem.any_dead(c.effects):
+		return false
 	var lim := c.life_limit()
 	if lim > 0 and int(blessings_taken.get(c.id, 0)) >= lim:
 		return false

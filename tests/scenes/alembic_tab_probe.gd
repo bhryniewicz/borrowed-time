@@ -1,9 +1,9 @@
-# Sonda ekranu Alembiku (makieta A2; Grafik, 21.12.2026): prawdziwa gra (main.tscn), klik myszą w trzecią zakładkę →
-# WŁÓŻ → OTWÓRZ drugą komorę (alembic_buy_cauldron) → drugi Ocalony → warzenie przyspieszone (GameAPI.advance, tylko
-# sonda) → ZBIERZ ×2 → Esc. Ocaleni na Progu podstawieni przez SurvivorSystem (tylko sonda, bez zapisu).
-# `--still=start|mixed` – zamiast filmu stały stan do zrzutu: start (jedna komora warzy, boczne zamknięte, nie stać na
-# nic) albo mixed (gotowa / warzy się / pusta). Użycie: godot --path . res://tests/scenes/alembic_tab_probe.tscn \
-#   --write-movie <out>.avi --fixed-fps 60 [-- --motion=reduced] [--locale=pl] [--still=mixed]
+# Sonda ekranu Alembiku (makieta A2 bez przycisków; Grafik, 21.12.2026): prawdziwa gra (main.tscn), klik myszą w trzecią
+# zakładkę → stan mieszany (warzy się / gotowa / zamknięta) → klik gotowej przegrody zbiera → klik zamkniętej otwiera →
+# Esc. Ocaleni na Progu podstawieni przez SurvivorSystem (tylko sonda, bez zapisu).
+# `--still=start|mixed` – stały stan do zrzutu: start (jedna komora warzy, boczne zamknięte, nie stać na nic) albo
+# mixed (gotowa / warzy się / pusta). Użycie: godot --path . res://tests/scenes/alembic_tab_probe.tscn \
+#   --write-movie <out>.avi --fixed-fps 30 [-- --motion=reduced] [--locale=pl] [--still=mixed]
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -12,7 +12,6 @@ const WEIGHTS: Array[StringName] = [&"medium", &"light", &"heavy", &"light", &"m
 var _t := 0.0
 var _steps: Array = []
 var _panel: SidePanelJ4
-var _ff := false
 var _still := ""
 
 
@@ -31,9 +30,8 @@ func _ready() -> void:
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 	_steps = [
-		[1.0, "hover_tab"], [1.6, "click_tab"], [3.4, "click", "Cand_1"], [4.4, "click", "PutIn_0"],
-		[5.8, "click", "Unlock_1"], [8.6, "click", "PutIn_1"], [9.8, "ff_on"], [13.0, "ff_off"],
-		[13.8, "click", "Collect_0"], [15.4, "click", "Chamber_1"], [17.4, "esc"], [18.4, "quit"],
+		[0.4, "film"], [1.0, "hover_tab"], [1.6, "click_tab"], [5.0, "hover", "Chamber_1"], [6.2, "click", "Chamber_1"],
+		[8.4, "hover", "Chamber_2"], [9.2, "click", "Chamber_2"], [12.4, "esc"], [13.2, "quit"],
 	]
 	if _still != "":
 		_steps = [[0.8, "click_tab"], [1.6, "still"]]
@@ -56,8 +54,6 @@ func _setup() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
-	if _ff and Run.is_alive:
-		GameAPI.advance(DB.balance.s_to_ticks(6.0))
 	while not _steps.is_empty() and _t >= float(_steps[0][0]):
 		_run(_steps.pop_front())
 
@@ -71,24 +67,21 @@ func _run(s: Array) -> void:
 		"click_tab":
 			_move(_tab_center())
 			_click(_tab_center())
-		"click":
+		"hover", "click":
 			var n := get_tree().root.find_child(str(s[2]), true, false) as Control
 			if n != null:
 				var at := n.get_global_rect().get_center()
 				_move(at)
-				_click(at)
+				if str(s[1]) == "click":
+					_click(at)
 			else:
 				push_warning("alembic_tab_probe: brak %s" % s[2])
-		"ff_on":
-			_ff = true
-		"ff_off":
-			_ff = false
 		"esc":
 			var k := InputEventAction.new()
 			k.action = &"ui_cancel"
 			k.pressed = true
 			Input.parse_input_event(k)
-		"still":
+		"film", "still":
 			_make_still()
 		"quit":
 			get_tree().quit()
@@ -97,8 +90,8 @@ func _run(s: Array) -> void:
 func _make_still() -> void:
 	var sv := Run.survivors
 	Run.souls = 100 if _still == "start" else 480
-	if _still == "mixed":
-		for i in 2:
+	if _still != "start":
+		for i in (2 if _still == "mixed" else 1):
 			GameAPI.decide({"id": "alembic_buy_cauldron", "params": {}})
 		sv.decide(sv.threshold[0].id, SurvivorSystem.CHOICE_ALEMBIC, 1)
 		sv.cauldrons[1].left_ticks = 1

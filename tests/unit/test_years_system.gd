@@ -14,6 +14,7 @@ var ys: YearsSystem
 
 
 func before_each() -> void:
+	DB.balance.override("years.enabled", true)  # 21.12.2026: Lata wylaczone w danych – test starej mechaniki
 	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
 	LegacyBalance.four_stages()  # 4 etapy 1/1/2/2 (Pieczec przy 2 Kajdanach); 6 etapow – test_feedback_14_11
 	EventBus.disable_log()
@@ -154,7 +155,8 @@ func test_offer_two_style_one_general() -> void:
 	assert_eq(cards.size(), 3)
 	var tags: Array = cards.map(func(c: StringName) -> String: return String(YearsSystem.shackle(c).tag))
 	assert_true(tags[0] == "kill", "pierwsza ze stylu nr 1: %s" % [tags])
-	assert_true(tags[1] == "spare", "druga ze stylu nr 2: %s" % [tags])
+	# 21.12.2026: jedyne Kajdany stylu spare (cold_choir) sa martwe – miejsce stylu nr 2 zajmuje inna.
+	assert_true(tags[1] in ["kill", "time", "economy"], "druga: %s" % [tags])
 	assert_true(tags[2] in ["time", "economy"], "trzecia ogolna: %s" % [tags])
 
 
@@ -170,8 +172,7 @@ func test_offer_spare_fallback_to_general() -> void:
 	_profile({"spare": 100})
 	var cards := ys.offer_shackles(3)
 	var tags: Array = cards.map(func(c: StringName) -> String: return String(YearsSystem.shackle(c).tag))
-	assert_eq(tags[0], "spare")
-	assert_true(tags[1] in ["time", "economy"], "spare ma 1 karte – uzupelnienie z ogolnej (Q-166 p. 6)")
+	assert_true(tags[0] in ["time", "economy"], "spare: 0 zywych kart – uzupelnienie z ogolnej (Q-166 p. 6)")
 	assert_eq(cards.size(), 3)
 
 

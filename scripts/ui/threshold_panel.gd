@@ -1,6 +1,6 @@
-# Próg – THE THRESHOLD (M6 §2; makiety ScreenChoir / ScreenAlembic – lewy dół, ScreenBackroom – drzwi; spec
-# docs/grafika/ekrany/choir.md §Próg). Ocaleni, którzy czekają bez limitu na decyzję gracza (rzadcy po 30 s, zwykli,
-# gdy Chór i kotły pełne): sekcja `PanelDark` z nagłówkiem `THE THRESHOLD · n WAITING · <dopisek>` i kartami
+# Próg – THE THRESHOLD (M6 §2; makiety ScreenAlembic – lewy dół, ScreenBackroom – drzwi; spec
+# Próg). Ocaleni, którzy czekają bez limitu na decyzję gracza (rzadcy po 30 s, zwykli,
+# gdy kotły pełne): sekcja `PanelDark` z nagłówkiem `THE THRESHOLD · n WAITING · <dopisek>` i kartami
 # (ofiara z opaską ×3, rodzaj 24, wycena w Duszach, skąd – Maszyna) z jednym przyciskiem `DECIDE` → druki losu
 # (SurvivorPick – te same co przy karcie; opcje z akcji `survivor_*`).
 # Karta rzadkiego – ramka `alarm` (bez pulsu: Próg nie odlicza). Nic nie liczy.
@@ -10,8 +10,8 @@ extends PanelContainer
 const CARD_W := 312
 const MAX_CARDS := 3
 
-## dopisek nagłówka (klucz): Chór – `UI_THRESHOLD_SUB_CHOIR`, Alembik – `UI_THRESHOLD_SUB_ALEMBIC`
-var sub_key := "UI_THRESHOLD_SUB_CHOIR"
+## dopisek nagłówka (klucz)
+var sub_key := "UI_THRESHOLD_SUB_ALEMBIC"
 var width := 1010.0
 ## ile kart naraz (reszta `+n MORE`) – Alembik ma obok panel kryształów, więc mniej
 var max_cards := MAX_CARDS

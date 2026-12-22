@@ -12,6 +12,7 @@ var rec: RefCounted = null
 
 
 func before_each() -> void:
+	DB.balance.override("levels.waves.1.1", 0)  # poziom bez konca: bez Kajdan od fal i bez wygranej
 	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
 	# D255: struktura drzewka testowana w dawnym trybie ceny w piasku (A/B); ceny w walutach –
 	# tests/unit/test_upgrade_tree_currency.gd.
@@ -125,8 +126,9 @@ func test_cross_pipes_only_even_rings() -> void:
 	DB.balance.override("upgrade_tree.join_rule", "any_neighbor")
 	for n in ["floor_hk_0", "floor_hk_1", "floor_hk_2"]:
 		assert_true(bool(_buy(n)["ok"]), n)
-	assert_eq(Run.upgrades.state(&"floor_ch_2"), UpgradeTreeSystem.STATE_AVAILABLE, "v2: poprzecznie z hk_2")
-	assert_eq(Run.upgrades.state(&"floor_ch_1"), UpgradeTreeSystem.STATE_LOCKED, "k=1 bez rury poprzecznej")
+	assert_eq(Run.upgrades.state(&"floor_ch_2"), UpgradeTreeSystem.STATE_PLANNED,
+		"v2: poprzecznie z hk_2 (wezel Choru martwy)")
+	assert_true(bool(_buy("floor_sc_1")["ok"]) or Run.upgrades.state(&"floor_sc_2") == UpgradeTreeSystem.STATE_PLANNED)
 	DB.balance.override("upgrade_tree.join_rule", "requires_all")
 	assert_eq(Run.upgrades.state(&"floor_ch_2"), UpgradeTreeSystem.STATE_LOCKED, "Z1: ze srodka nie w bok")
 
@@ -140,8 +142,8 @@ func test_keystone_requires_lane_end() -> void:
 	assert_eq(Run.upgrades.state(&"drive_keystone"), UpgradeTreeSystem.STATE_PLANNED,
 		"any_lane_end (v2) – NIGHT SHIFT osiagalny, ale planowany (D269)")
 	# floor: konce torow ch_4 / hk_4 / sc_4 planowane – planowany koniec toru przepuszcza (nie blokuje toru).
-	for n2: String in ["floor_ch_0", "floor_ch_1", "floor_ch_2"]:
-		assert_true(bool(_buy(n2)["ok"]), n2)
+	# 21.12.2026: floor_ch_1..3 – martwe wezly Choru, licza sie jak planowane.
+	assert_true(bool(_buy("floor_ch_0")["ok"]), "floor_ch_0")
 	assert_eq(Run.upgrades.state(&"floor_ch_3"), UpgradeTreeSystem.STATE_PLANNED)
 	assert_eq(Run.upgrades.state(&"floor_ch_4"), UpgradeTreeSystem.STATE_PLANNED)
 	assert_eq(Run.upgrades.state(&"floor_keystone"), UpgradeTreeSystem.STATE_AVAILABLE, "przez planowane ch_3, ch_4")

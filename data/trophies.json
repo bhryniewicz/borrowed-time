@@ -34,9 +34,9 @@
     },
     {
       "kind": "rosary", "special": true, "hang": true, "from_special": "priest",
-      "burn": [{"type": "choir_to_helper_free", "value": "trophies.special.rosary_helpers", "fallback_sand_s": "trophies.special.rosary_fallback_sand_s"}],
+      "burn": [{"type": "add_sand_instant", "value": "trophies.special.rosary_sand_s"}],
       "art_id": "trophy_rosary", "name_key": "TROPHY_ROSARY_NAME", "desc_key": "TROPHY_ROSARY_EFFECT",
-      "desc_args": {"sand": ["@burn.0.fallback_sand_s", "mmss"]}
+      "desc_args": {"sand": ["@burn.0.value", "mmss"]}
     },
     {
       "kind": "marked_hourglass", "special": true, "hang": false,

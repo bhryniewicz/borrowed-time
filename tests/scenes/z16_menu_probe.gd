@@ -47,7 +47,8 @@ func _after() -> void:
 	await _wait(0.4)
 	match _state:
 		"menu_save":
-			GameAPI.decide({"id": "next_life", "params": {"seed": 7}})
+			GameAPI.decide({"id": "next_life"})
+			GameAPI.decide({"id": "begin_life", "params": {"seed": 7}})
 			await _wait(1.6)
 			GameAPI.decide({"id": "open_menu"})
 			await _wait(0.2)

@@ -127,10 +127,11 @@ func pause_reasons() -> Array[StringName]:
 
 # --- tempo ---------------------------------------------------------------------------------------------------
 
-## Tempo w s/s = stat sand_rate_mult × (1 − quiet_sand_pct) × Π mnozniki z push_rate_mult.
+## Tempo w s/s = stat sand_rate_mult × (1 − quiet_sand_pct) × tempo poziomu (Run.level_sand_mult) × Π mnozniki
+## z push_rate_mult.
 ## Cichy Piasek (quiet_sand_pct, D8c) ma wlasny limit w rejestrze.
 func rate() -> float:
-	var r := _stat(&"sand_rate_mult") * (1.0 - _stat(&"quiet_sand_pct"))
+	var r := _stat(&"sand_rate_mult") * (1.0 - _stat(&"quiet_sand_pct")) * Run.level_sand_mult
 	for id: StringName in _rate_mults:
 		r *= float(_rate_mults[id])
 	return maxf(r, 0.0)

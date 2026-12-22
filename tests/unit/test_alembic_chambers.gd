@@ -9,6 +9,7 @@ var rec: RefCounted = null
 
 
 func before_each() -> void:
+	DB.balance.override("levels.waves.1.1", 0)  # poziom bez konca: bez Kajdan od fal i bez wygranej
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true

@@ -1,6 +1,6 @@
 # CharEnterFx – ustawienia i dobór efektów wejścia postaci na ekranie wyboru (21.12.2026):
-# po kliku w kamień cięcie przez czerń w motywie postaci („Ogranicz ruch” – zwykłe przenikanie z shadera
-# mgły); `alive` – oddech kadru, mgła i żar; `confirm_fx` – duża zasłona po „play life”.
+# po kliku w kamień cięcie przez czerń w motywie postaci („Ogranicz ruch” – zwykłe przenikanie);
+# `alive` – oddech kadru, mgła i żar; `confirm_fx` – duża zasłona po „play life”.
 # Kolory postaci tylko z Pal. Tylko wygląd.
 class_name CharEnterFx
 extends RefCounted

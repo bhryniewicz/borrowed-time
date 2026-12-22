@@ -16,7 +16,7 @@ const TUTORIAL_MODES: Array[String] = ["skip", "modal", "legacy"]
 
 var _opts: Dictionary = {
 	"sim": false, "seed": 1, "lives": 1, "bot": "random", "bot_seed": null, "log_events": "",
-	"overrides": [], "overrides_file": "", "meta": "", "character": "condemned", "circle": 0,
+	"overrides": [], "overrides_file": "", "meta": "", "character": "condemned", "circle": 0, "level": 0,
 	"max_ticks": DEFAULT_MAX_TICKS, "verbose": false, "allow_debug": false, "override_defs": [],
 	"allow_locked": false, "tutorial": "skip",
 }
@@ -34,6 +34,7 @@ func run(args: PackedStringArray) -> int:
 	# M11: --allow-locked – begin_life przyjmuje tez zablokowane postacie (macierz postac × bot).
 	GameAPI.allow_locked = bool(_opts["allow_locked"])
 	GameAPI.forced_circle = maxi(0, int(_opts["circle"]))
+	GameAPI.forced_level = maxi(0, int(_opts["level"]))
 	# Nadpisania tylko w pamieci (wym. 7): najpierw plik, potem --override, potem --override-def.
 	# Klucz z "/" ("machines/sand_cage.work_time_s") = definicja .tres (DB.override_def), inaczej balance (Q-019a).
 	if _opts["overrides_file"] != "":
@@ -118,7 +119,7 @@ func run(args: PackedStringArray) -> int:
 ## (M9: nakladka Lat – Kajdany, Scena, koniec gry; Klucz na rok) + bot.step()
 ## + bot.envelope_step() (M8: stol Koperty, Drobny Druk, Reka, zakup)
 ## + bot.economy_step() (M4: Lada/Zaplecze wg polityki bota) + bot.schematic_step() (M5: Stol, oferta, tier II/III)
-## + bot.helper_step() (M6: Ocaleni, Chor, Alembik, pomocnicy) + bot.trophy_step() (M7: Trofea, Haki, Tlum)
+## + bot.helper_step() (M6: Ocaleni, Alembik, pomocnicy) + bot.trophy_step() (M7: Trofea, Haki, Tlum)
 ## + bot.upgrade_step() (M10: drzewko Maszyny – buy_upgrade wg upgrade_policy)
 ## + bot.trough_step() (P-100 A: Koryto – trough_pick / trough_deepen; przy wylaczonym Korycie nic) →
 ## life_settled → bot.on_life_settled (zakupy na Drzewie Blizn, M3 – takze po ostatnim zyciu).
@@ -128,13 +129,15 @@ func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
 	var lives: Array = []
 	var ticks_total := 0
 	for i in int(_opts["lives"]):
-		# --circle=0 (domyslnie) = Krag z Meta.circle_unlocked (po wygranej – nastepny; Q-166 p. 14).
+		# Bez --circle / --level: najwyzszy otwarty poziom (LevelSystem; po wygranej – nastepny).
 		var params := {"seed": base_seed + i, "character": _opts["character"]}
-		if int(_opts["circle"]) > 0:
-			params["circle"] = _opts["circle"]
+		params.merge(_level_params())
 		# M11: wybor Paktu na Kregu V+ (pact_choose wg polityki bota) przed begin_life.
 		bot.between_step()
 		var started := GameAPI.decide({"id": "begin_life", "params": params})
+		if bool(started.get("ok", false)) and not Run.is_alive:
+			bot.between_step()  # ekran pact_choice po begin_life – wybor rusza zycie
+			started["ok"] = Run.is_alive
 		if not bool(started.get("ok", false)):
 			printerr("headless_runner: begin_life odrzucone: %s" % started)
 			return {"ok": false}
@@ -172,6 +175,13 @@ func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
 	return {"ok": true, "lives": lives, "ticks_total": ticks_total}
 
 
+## Krag i poziom zycia: --circle / --level (bez blokady przy podanym Kregu), brakujace = najwyzszy otwarty.
+func _level_params() -> Dictionary:
+	var top := LevelSystem.highest_open()
+	var c := int(_opts["circle"]) if int(_opts["circle"]) > 0 else int(top["circle"])
+	return {"circle": c, "level": int(_opts["level"]) if int(_opts["level"]) > 0 else LevelSystem.highest_in(c)}
+
+
 func _parse_args(args: PackedStringArray) -> String:
 	for arg in args:
 		var key := arg
@@ -189,7 +199,7 @@ func _parse_args(args: PackedStringArray) -> String:
 				_opts["allow_debug"] = true
 			"--allow-locked":
 				_opts["allow_locked"] = true
-			"--seed", "--lives", "--bot-seed", "--circle", "--max-ticks":
+			"--seed", "--lives", "--bot-seed", "--circle", "--level", "--max-ticks":
 				if not value.is_valid_int():
 					return "%s wymaga liczby calkowitej (jest '%s')" % [key, value]
 				_opts[key.trim_prefix("--").replace("-", "_")] = value.to_int()

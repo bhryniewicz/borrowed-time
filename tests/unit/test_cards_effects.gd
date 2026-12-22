@@ -191,6 +191,7 @@ func test_jammed_random_active() -> void:
 
 
 func test_demons_loan_floor_5s() -> void:
+	DB.balance.override("levels.shackle_wave_pcts", [])  # bez pauzy na wybor Kajdan od numeru fali
 	var s0 := Run.sand_ticks
 	_card(&"demons_loan")
 	assert_eq(Run.sand_ticks - s0, DB.balance.s_to_ticks(120.0), "+2:00")
@@ -212,18 +213,12 @@ func test_loan_paused_timer_stops() -> void:
 	Hourglass.pop_pause(&"debug")
 
 
-func test_snuffed_candle_choir_and_fallback() -> void:
-	rec = Recorder.new(["card_fallback", "choir_left"])
+func test_snuffed_candle_plays_fallback() -> void:
+	rec = Recorder.new(["card_fallback"])
 	var s0 := Run.sand_ticks
 	_card(&"snuffed_candle")
-	assert_eq(rec.count("card_fallback"), 1, "pusty Chór → Sypki Piasek")
+	assert_eq(rec.count("card_fallback"), 1, "bez Chóru → Sypki Piasek")
 	assert_lt(Run.sand_ticks, s0)
-	var s := SurvivorSystem.SurvivorInst.new()
-	s.id = 77
-	Run.survivors.choir.append(s)
-	_card(&"snuffed_candle")
-	assert_eq(rec.of("choir_left")[0]["reason"], "snuffed")
-	assert_eq(Run.survivors.choir.size(), 0)
 
 
 func test_brittle_next_crystal() -> void:
@@ -301,6 +296,7 @@ func test_hot_streak_and_clotting() -> void:
 
 
 func test_years_cards() -> void:
+	DB.balance.override("years.enabled", true)  # 21.12.2026: Lata wylaczone w danych – test starej mechaniki
 	_card(&"decade_returned")
 	assert_eq(Run.years, 10.0)
 	_card(&"lost_year")

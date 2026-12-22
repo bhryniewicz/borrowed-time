@@ -119,7 +119,8 @@ func _after() -> void:
 
 
 func _start_life() -> void:
-	GameAPI.decide({"id": "next_life", "params": {"seed": 7}})
+	GameAPI.decide({"id": "next_life"})
+	GameAPI.decide({"id": "begin_life", "params": {"seed": 7}})
 	await _wait(0.3)
 
 

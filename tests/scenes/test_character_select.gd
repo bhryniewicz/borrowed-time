@@ -1,6 +1,7 @@
 # Wybór postaci (Grafik, 21.12.2026 – ilustracja na cały ekran, sztandar, kamienie postaci): klik w kamień wybiera
 # postać (bez strzałek na ekranie), klawiatura przechodzi z zawijaniem i omija zablokowane, zablokowanej nie da się
-# wybrać (tylko podpowiedź nad kamieniem), start woła `begin_life {character}`; plansza odblokowania ma tylko CONTINUE.
+# wybrać (tylko podpowiedź nad kamieniem), start woła `choose_character` (→ teczki); plansza
+# odblokowania ma tylko CONTINUE.
 extends GutTest
 
 const SCENE := preload("res://scenes/screens/character_select/character_select.tscn")
@@ -124,7 +125,7 @@ func test_locked_start_selection_falls_back() -> void:
 	assert_false((s.get_node("BeginLife") as Button).disabled)
 
 
-func test_begin_life_calls_action_with_character() -> void:
+func test_begin_opens_level_select_with_character() -> void:
 	var s := _screen("condemned")
 	_click_stone(s, "butcher")
 	var b := s.get_node("BeginLife") as Button
@@ -132,10 +133,35 @@ func test_begin_life_calls_action_with_character() -> void:
 	var rec := EventRecorder.new(["character_selected"])
 	b.pressed.emit()
 	rec.stop()
-	assert_true(Run.is_alive, "start życia")
-	assert_eq(Run.character, &"butcher", "begin_life {character: butcher}")
+	assert_false(Run.is_alive, "życie dopiero po wyborze poziomu")
+	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LEVEL_SELECT)
+	assert_eq(Meta.last_character, &"butcher")
 	assert_eq(rec.events.size(), 1)
-	assert_eq(str(rec.events[0]["p"].get("source", "")), "begin_life")
+	assert_eq(str(rec.events[0]["p"].get("source", "")), "choose_character")
+
+
+func test_begin_styles_keep_text_and_start() -> void:
+	for v in [0, 1, 2, 3]:
+		CharBeginButton.style = v
+		CharTitleFont.style = v
+		var s := _screen("butcher")
+		var b := s.get_node("BeginLife") as Button
+		assert_eq(b.text, tr("UI_BEGIN"), "napis, styl %d" % v)
+		assert_false(b.disabled)
+		assert_true(Rect2(0, 0, 1920, 1080).encloses(Rect2(b.position, b.size)), "w kadrze, styl %d" % v)
+	CharBeginButton.style = 0
+	CharTitleFont.style = 0
+
+
+func test_info_panel_has_charges_without_start_machine() -> void:
+	for v in [1, 2]:
+		CharInfoBody.layout = v
+		var s := _screen("butcher")
+		var texts := s._body.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+		var n := int((s._cur()["class_power"] as Dictionary)["max"])
+		assert_has(texts, tr("UI_CS_CHARGES_FMT").format({"n": n}))
+		assert_does_not_have(texts, tr(str(DB.machine(StringName(str(s._cur()["start_machine"]))).get("name_key"))))
+	CharInfoBody.layout = 1
 
 
 func test_unlock_screen_has_only_continue() -> void:
@@ -146,6 +172,17 @@ func test_unlock_screen_has_only_continue() -> void:
 	assert_eq(buttons.size(), 1, "tylko jeden przycisk")
 	assert_eq(buttons[0].name, &"Continue")
 	assert_eq(u._banner.title_key, "CHAR_BUTCHER_NAME")
+
+
+func test_continue_after_unlock_preselects_new_character() -> void:
+	GameAPI.pending_unlocks = [&"butcher"] as Array[StringName]
+	GameAPI.between_screen = GameAPI.SCREEN_CHARACTER_UNLOCK
+	var u: CharacterUnlockScreen = UNLOCK.instantiate()
+	u.setup({"character": "butcher"})
+	add_child_autofree(u)
+	u._art.skip()
+	u._continue()
+	assert_eq(GameAPI.snapshot()["start_flow"]["selected"]["character"], "butcher")
 
 
 func test_unlock_paints_then_continue_skips_first() -> void:

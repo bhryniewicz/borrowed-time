@@ -4,10 +4,12 @@
 #   dolnym rogu. BACK / `ui_cancel` cofa o krok, z kroku 1 – `back_pressed`.
 # Klawiatura i pad: `ui_left/right/up/down` (i WASD) – teczka albo druk, `ui_accept` – otwórz / zejdź.
 # Na dole opcjonalny pasek wznowienia przerwanej gry (`resume_pressed`; z klawiatury strzałką w dół z drugiego rzędu).
-# Reguły: poziom 1 otwarty, następny po zamknięciu poprzedniego; Krąg otwiera się po zamknięciu 3 poziomów
-# poprzedniego, więc każdy Krąg przed ostatnim otwartym jest zrobiony w całości.
+# Reguły (co otwarte, zamknięte, zrobione) i liczby daje logika – `snapshot().levels` (LevelEnterFlow.levels()); ekran
+# tylko pokazuje. Zatwierdzenie druku wysyła `chosen` raz i blokuje wejście, dopóki przepływ (LevelEnterFlow:
+# pieczątka → begin_life) nie zdejmie ekranu albo nie zawoła `release()`.
+# Pierwsze wejście po odblokowaniu Kręgu: zdjęcie na jego teczce maluje się pędzlem (LevelEnterFlow.unseen_circle).
 # Przejście: teczki gasną, mini art wchodzi z lekkiego zbliżenia, druki wsuwają się od dołu po kolei (STEP_S);
-# „Ogranicz ruch” – od razu. Niepodpięte do GameAPI: LEVELS, BEST i SAVE to treść PRZYKŁADOWA do czasu danych Mechanika.
+# „Ogranicz ruch” – od razu.
 class_name LevelSelectScreen
 extends Control
 
@@ -15,7 +17,6 @@ signal chosen(level: int)  # Krąg w `circle`
 signal back_pressed
 signal resume_pressed
 
-const CIRCLES := 9
 const ROW := 5
 const GAP := 24.0
 const BOARD_Y := 134.0
@@ -26,33 +27,24 @@ const BOARD_DIM := 0.1
 const ART_DIM := 0.4
 const STEP_S := 0.32
 const STAGGER_S := 0.07
+const FADE_IN_S := 0.25  # wyjście z czerni po zasłonie wyboru postaci
 const SLIDE := 90.0
 const MARGIN := 32.0
 const BACK_SIZE := Vector2(240, 75)
 const BEGIN_SIZE := Vector2(400, 75)
 const RESUME := Rect2(320, 980, 1120, 64)
-const ON_RESUME := CIRCLES + 1  # wskaźnik na pasku wznowienia
+const ON_RESUME := 100  # wskaźnik na pasku wznowienia
 const DIRS: Dictionary = {&"ui_left": Vector2i.LEFT, &"ui_right": Vector2i.RIGHT, &"ui_up": Vector2i.UP,
 	&"ui_down": Vector2i.DOWN}
 const WASD: Dictionary = {KEY_A: Vector2i.LEFT, KEY_D: Vector2i.RIGHT, KEY_W: Vector2i.UP, KEY_S: Vector2i.DOWN}
-
-const LEVELS: Array[Dictionary] = [
-	{"n": 1, "sand": 1.0, "wave": 0, "pay": 1.0},
-	{"n": 2, "sand": 1.2, "wave": 1, "pay": 1.5},
-	{"n": 3, "sand": 1.4, "wave": 2, "pay": 2.0},
-]
-const BEST: Dictionary = {1: {"t": "14:32", "wave": 21}, 2: {"t": "9:05", "wave": 13}, 3: {"t": "6:48", "wave": 9}}
-const SAVE: Dictionary = {"circle": 1, "level": 2, "wave": 7}
 
 var circle := 0  # 0 = krok 1
 var level := 0  # 0 = nic nie wybrane
 var cursor := 1  # wskazana teczka 1…9 albo ON_RESUME
 var _args: Dictionary = {}
-var _open := 1  # ostatni otwarty Krąg
-var _all_done := 0  # Kręgi 1…n zrobione w całości
-var _closed: Array[int] = []  # zamknięte poziomy ostatniego otwartego Kręgu
-var _locked: Array[int] = []
+var _data: Dictionary = {}  # snapshot().levels
 var _busy := false
+var _sent := false  # druk zatwierdzony – pieczątka w toku, ekran nie przyjmuje wejścia
 var _stick := {}  # akcja → gałka wychylona (jeden krok na wychylenie)
 var _banner: ScreenBanner
 var _art: TextureRect
@@ -65,9 +57,7 @@ var _forms: Array[LevelOrderForm] = []
 var _begin: PlaqueButton
 
 
-## `circles_open` (ostatni otwarty Krąg), `all_done` (Kręgi 1…n zrobione w całości), `closed` [zamknięte poziomy
-## ostatniego otwartego Kręgu], `locked` (puste = z reguły), `selected` (poziom), `step` 1|2, `circle` (krok 2;
-## domyślnie ostatni otwarty), `resume` bool.
+## `levels` – dane zamiast snapshotu (sondy, testy); `step` 2 – od razu druki Kręgu `circle` z poziomem `level`.
 func setup(p_args: Dictionary) -> void:
 	_args = p_args
 
@@ -75,12 +65,9 @@ func setup(p_args: Dictionary) -> void:
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	_all_done = clampi(int(_args.get("all_done", 0)), 0, CIRCLES)
-	_open = clampi(maxi(int(_args.get("circles_open", 1)), _all_done + 1), 1, CIRCLES)
-	for v: Variant in _args.get("closed", []):
-		_closed.append(int(v))
-	for v: Variant in _args.get("locked", []):
-		_locked.append(int(v))
+	_data = _args.get("levels", {})
+	if _data.is_empty():
+		_data = LevelEnterFlow.levels()
 	add_child(_full_art(&"level_select_bg"))
 	_art = _full_art(&"circle_art_1")
 	_art.pivot_offset = _art.size * 0.5
@@ -92,14 +79,15 @@ func _ready() -> void:
 	_desk = _layer("Desk")
 	_build_board()
 	_build_buttons()
-	if bool(_args.get("resume", false)):
+	if not _resume_data().is_empty():
 		_build_resume()
 	_banner = ScreenBanner.attach(self, "UI_LEVEL_BOARD_TITLE")
-	_point(_open)
+	_point(clampi(int(_data.get("circle", 1)), 1, maxi(1, _cases.size())))
 	if int(_args.get("step", 1)) == 2:
-		_open_circle(clampi(int(_args.get("circle", _open)), 1, _open), false)
+		_open_circle(int(_args.get("circle", cursor)), false)
 	else:
 		_show_step(false)
+		_paint_new()
 	ScreenFit.attach(self)
 
 
@@ -113,20 +101,50 @@ func form(n: int) -> LevelOrderForm:
 
 
 func pick(n: int) -> void:
-	if n < 1 or n > _forms.size() or _forms[n - 1].locked:
+	if _sent or n < 1 or n > _forms.size() or _forms[n - 1].locked:
 		return
 	level = n
 	for f in _forms:
 		f.select(f.level == n)
 
 
-## Zamknięte poziomy Kręgu `n`.
-func closed_levels(n: int) -> Array[int]:
-	if n < _open or n <= _all_done:
-		return [1, 2, 3]
-	if n == _open:
-		return _closed
-	return []
+## Ekran znów przyjmuje wejście (życie nie ruszyło).
+func release() -> void:
+	_sent = false
+
+
+## Wpis Kręgu `n` ze snapshotu.
+func circle_data(n: int) -> Dictionary:
+	for c: Dictionary in _data.get("circles", []):
+		if int(c.get("circle", 0)) == n:
+			return c
+	return {}
+
+
+## Zapis do wznowienia {circle, level}; {} – brak.
+func _resume_data() -> Dictionary:
+	var r: Variant = _data.get("resume")
+	return r if r is Dictionary else {}
+
+
+func level_name_key(p_circle: int, p_level: int) -> String:
+	for lv: Dictionary in circle_data(p_circle).get("levels", []):
+		if int(lv.get("level", 0)) == p_level:
+			return str(lv.get("name_key", ""))
+	return ""
+
+
+## Czerń po zasłonie wyboru postaci schodzi z ekranu.
+func fade_in() -> void:
+	if Settings.reduce_motion:
+		return
+	var black := LevelPaper.rect(Rect2(0, 0, 1920, 1080), Pal.INK)
+	black.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	black.z_index = CharEnterCurtain.Z
+	add_child(black)
+	var tw := create_tween()
+	tw.tween_property(black, "color:a", 0.0, FADE_IN_S)
+	tw.tween_callback(black.queue_free)
 
 
 # --- budowa ---
@@ -145,12 +163,13 @@ func _full_art(id: StringName) -> TextureRect:
 
 
 func _build_board() -> void:
-	for i in CIRCLES:
+	var circles: Array = _data.get("circles", [])
+	for i in circles.size():
 		var row := 0 if i < ROW else 1
-		var count := ROW if row == 0 else CIRCLES - ROW
+		var count := mini(ROW, circles.size()) if row == 0 else circles.size() - ROW
 		var w := count * LevelCaseCard.SIZE.x + (count - 1) * GAP
 		var c := LevelCaseCard.new()
-		c.setup(i + 1, i < _open, closed_levels(i + 1))
+		c.setup(circles[i])
 		c.position = Vector2(roundf((1920.0 - w) * 0.5) + (i - row * ROW) * (LevelCaseCard.SIZE.x + GAP),
 			BOARD_Y + row * ROW_H)
 		c.picked.connect(_open_circle.bind(true))
@@ -159,26 +178,26 @@ func _build_board() -> void:
 		_cases.append(c)
 
 
+## Nowy Krąg na tablicy: jego teczka maluje się raz.
+func _paint_new() -> void:
+	var n := LevelEnterFlow.unseen_circle(_data)
+	if n >= 1 and n <= _cases.size():
+		LevelEnterFlow.mark_seen(n)
+		_cases[n - 1].paint()
+
+
 func _build_orders() -> void:
 	UiBits.clear(_desk)
 	_forms.clear()
-	var closed := closed_levels(circle)
-	var w := 3 * LevelOrderForm.SIZE.x + 2 * ORDER_GAP
-	for lv: Dictionary in LEVELS:
-		var n := int(lv["n"])
+	var levels: Array = circle_data(circle).get("levels", [])
+	var w := levels.size() * (LevelOrderForm.SIZE.x + ORDER_GAP) - ORDER_GAP
+	for i in levels.size():
 		var f := LevelOrderForm.new()
-		f.setup(lv, {"circle": circle, "locked": _is_locked(n, closed), "closed": closed.has(n),
-			"best": BEST[n] if closed.has(n) else {}})
-		f.position = Vector2(roundf((1920.0 - w) * 0.5) + (n - 1) * (LevelOrderForm.SIZE.x + ORDER_GAP), ORDERS_Y)
+		f.setup(circle, StringName(str(circle_data(circle).get("art_id", ""))), levels[i], levels[0])
+		f.position = Vector2(roundf((1920.0 - w) * 0.5) + i * (LevelOrderForm.SIZE.x + ORDER_GAP), ORDERS_Y)
 		f.picked.connect(pick)
 		_desk.add_child(f)
 		_forms.append(f)
-
-
-func _is_locked(n: int, closed: Array[int]) -> bool:
-	if not _locked.is_empty():
-		return _locked.has(n)
-	return n > 1 and not closed.has(n - 1)
 
 
 func _build_buttons() -> void:
@@ -191,7 +210,7 @@ func _build_buttons() -> void:
 	back.position = Vector2(MARGIN, 1080 - MARGIN - back.size.y)
 	ScreenFit.mark(back, &"start", &"end")
 	add_child(back)
-	_begin = PlaqueButton.make(tr("UI_LEVEL_BEGIN"), BEGIN_SIZE, true)
+	_begin = PlaqueButton.make(tr("UI_BEGIN"), BEGIN_SIZE, true)
 	_begin.name = "Begin"
 	_begin.focus_mode = Control.FOCUS_NONE
 	_begin.pressed.connect(_confirm)
@@ -228,14 +247,16 @@ func _build_resume() -> void:
 	_resume.add_child(LevelPaper.rect(r, Pal.INK))
 	_resume.add_child(LevelPaper.rect(r.grow(-3), Pal.VOID_2))
 	_resume.add_child(LevelPaper.rect(Rect2(3, 3, 8, r.size.y - 6), Pal.BLOOD))
-	var text := tr("UI_LEVEL_SAVE_FMT").format({"circle": LevelPaper.circle_part(int(SAVE["circle"]), 0),
-		"level": tr("UI_LEVEL_%d_NAME" % int(SAVE["level"])), "n": int(SAVE["wave"])})
+	var sv := _resume_data()
+	var lv_name := tr(level_name_key(int(sv.get("circle", 1)), int(sv.get("level", 1))))
+	var text := tr("UI_LEVEL_SAVE_FMT").format({"circle": tr("UI_CIRCLE_FMT").format(
+		{"n": CharBits.to_roman(int(sv.get("circle", 1)))}), "level": lv_name})
 	_resume.add_child(LevelPaper.ink(text, 24, Pal.BONE, Rect2(30, 17, r.size.x - 290, 30)))
 	var b := PlaqueButton.make(tr("UI_LEVEL_RESUME"), Vector2(230, 64))
 	b.name = "ResumeButton"
 	b.seal = false
 	b.focus_mode = Control.FOCUS_NONE
-	b.pressed.connect(resume_pressed.emit)
+	b.pressed.connect(_resume_now)
 	b.mouse_entered.connect(_point.bind(ON_RESUME))
 	_resume.add_child(b)
 	b.size = b.get_combined_minimum_size().max(Vector2(230, 64))
@@ -247,23 +268,25 @@ func _build_resume() -> void:
 # --- kroki ---
 
 func _open_circle(n: int, animate: bool) -> void:
-	if _busy:
+	var c := circle_data(n)
+	if _busy or _sent or not bool(c.get("unlocked", false)):
 		return
 	circle = n
 	level = 0
 	_point(n)
-	_art.texture = UiAssets.texture(StringName("circle_art_%d" % n), Vector2i(1920, 1080))
+	_art.texture = UiAssets.texture(StringName(str(c.get("art_id", ""))), Vector2i(1920, 1080))
 	_build_orders()
-	var want := int(_args.get("selected", 0))
+	var last := int(_data.get("level", 0)) if n == int(_data.get("circle", 0)) else 0  # ostatnio wybrany
+	var want := int(_args.get("level", last))
 	for f in _forms:  # bez wskazania: pierwszy otwarty, jeszcze niezamknięty poziom
-		if want == 0 and not f.locked and not closed_levels(n).has(f.level):
+		if want == 0 and not f.locked and not f.closed:
 			want = f.level
 	pick(maxi(1, want))
 	_show_step(animate)
 
 
 func _back() -> void:
-	if _busy:
+	if _busy or _sent:
 		return
 	if circle == 0:
 		back_pressed.emit()
@@ -274,13 +297,20 @@ func _back() -> void:
 
 
 func _confirm() -> void:
-	if circle > 0 and level > 0 and not _busy:
+	if circle > 0 and level > 0 and not _busy and not _sent:
+		_sent = true
 		chosen.emit(level)
+
+
+func _resume_now() -> void:
+	if not _busy and not _sent:
+		_sent = true
+		resume_pressed.emit()
 
 
 func _show_step(animate: bool) -> void:
 	var orders := circle > 0
-	_banner.set_title("UI_CIRCLE_TITLE_%d" % circle if orders else "UI_LEVEL_BOARD_TITLE")
+	_banner.set_title(str(circle_data(circle).get("name_key", "")) if orders else "UI_LEVEL_BOARD_TITLE")
 	_begin.visible = orders
 	_place_begin()
 	if not animate or Settings.reduce_motion:
@@ -334,7 +364,7 @@ func _input(event: InputEvent) -> void:
 		return
 	var dir := _dir(event)
 	if dir != Vector2i.ZERO:
-		if _busy:
+		if _busy or _sent:
 			pass
 		elif circle > 0:
 			_step_orders(dir.x)
@@ -371,9 +401,9 @@ func _step_board(d: Vector2i) -> void:
 	if cursor == ON_RESUME:
 		to = ROW + 1 if d == Vector2i.UP else cursor
 	elif d.x != 0:
-		to = clampi(cursor + d.x, 1, CIRCLES)
+		to = clampi(cursor + d.x, 1, _cases.size())
 	elif d.y > 0 and cursor <= ROW:
-		to = mini(cursor + ROW, CIRCLES)
+		to = mini(cursor + ROW, _cases.size())
 	elif d.y > 0 and _resume != null:
 		to = ON_RESUME
 	elif d.y < 0 and cursor > ROW:
@@ -381,7 +411,7 @@ func _step_board(d: Vector2i) -> void:
 	_point(to)
 
 
-## Druk obok; zablokowany nie daje się wybrać – szarpie pasem z kłódką.
+## Druk obok; zablokowany nie daje się wybrać – szarpie kłódką.
 func _step_orders(dx: int) -> void:
 	var f := form(level + dx) if dx != 0 and level + dx >= 1 else null
 	if f == null:
@@ -393,12 +423,12 @@ func _step_orders(dx: int) -> void:
 
 
 func _accept() -> void:
-	if _busy:
+	if _busy or _sent:
 		return
 	if circle > 0:
 		_confirm()
 	elif cursor == ON_RESUME:
-		resume_pressed.emit()
+		_resume_now()
 	else:
 		case_card(cursor).activate()
 

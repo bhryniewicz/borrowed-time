@@ -70,8 +70,6 @@ func test_desc_holders_cover_m6() -> void:
 	var names: Array = []
 	for h: Array in DB._desc_holders():
 		names.append(str(h[0]))
-	for sp: Variant in DB.choir_specials:
-		assert_has(names, "choir_specials.json '%s'" % (sp as Dictionary).get("special", ""))
 	for hd: Resource in DB.all(&"helpers"):
 		assert_has(names, "helpers/%s" % hd.get(&"id"))
 
@@ -88,12 +86,6 @@ func test_array_index_in_path() -> void:
 	var spec := {"sand": ["@effects.0.value", "mmss"], "every": ["@effects.0.every_s", "mmss"]}
 	assert_eq(TextFmt.args(spec, h), {"sand": "0:05", "every": "1:00"})
 	assert_eq(TextFmt.spec_errors({"a": ["@effects.3.value", "int"]}, h).size(), 1)
-
-
-func test_choir_special_desc_resolves() -> void:
-	for sp: Variant in DB.choir_specials:
-		var t := TextFmt.text(sp)
-		assert_false(t.contains("{") or t.contains("?"), t)
 
 
 func test_perk_and_crystal_desc_args_q111() -> void:

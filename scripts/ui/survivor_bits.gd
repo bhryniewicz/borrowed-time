@@ -1,8 +1,8 @@
-# Klocki UI M6 (Ocaleni, Chór, Alembik, Próg, pomocnicy): jeden punkt odczytu stanu M6 ze snapshotu + akcji
+# Klocki UI M6 (Ocaleni, Alembik, Próg, pomocnicy): jeden punkt odczytu stanu M6 ze snapshotu + akcji
 # i wspólne widoki (ofiara z opaską, ikona/sprite klasy, cena piasku `0:15` / `FREE` – D89).
 # Kontrakt odczytu: docs/mechaniki/API.md §2.1 i §4.1 (M6): `run.survivors {cards, threshold}` (wpis `surv`),
-# `run.choir`, `run.alembic`, `run.helpers {list, slots}`, `machines[].helper*`; akcje `survivor_*` (karta i Próg),
-# `choir_*`, `alembic_*`, `helper_*` z available_actions.
+# `run.alembic`, `run.helpers {list, slots}`, `machines[].helper*`; akcje `survivor_*` (karta i Próg),
+# `alembic_*`, `helper_*` z available_actions.
 # Faza B: tylko prawdziwy stan (`Run.snapshot()`, `GameAPI.available_actions()`) – bez stanu podstawianego.
 # UI nic nie liczy: liczby, ceny i powody blokad – z danych.
 class_name SurvivorBits
@@ -56,10 +56,6 @@ static func helper_class(h: Dictionary) -> StringName:
 	return StringName(str(h.get("class", "executioner")))
 
 
-static func choir() -> Dictionary:
-	return state().get("choir", {})
-
-
 static func alembic() -> Dictionary:
 	return state().get("alembic", {})
 
@@ -93,7 +89,7 @@ static func find(acts: Array, ids: Array, match: Dictionary = {}) -> Dictionary:
 	return {}
 
 
-## Akcja decyzji o Ocalonym (`choir` / `alembic` / `recruit`) – ta sama przy Maszynie i na Progu (`survivor_*`,
+## Akcja decyzji o Ocalonym (`alembic` / `recruit`) – ta sama przy Maszynie i na Progu (`survivor_*`,
 ## API §2.1); `cls` – klasa przy rekrutacji.
 static func survivor_action(acts: Array, survivor_id: int, what: String, cls := &"") -> Dictionary:
 	var m := {"survivor": survivor_id}
@@ -109,7 +105,7 @@ static func decide(a: Dictionary) -> Dictionary:
 	return GameAPI.decide({"id": a["id"], "params": a.get("params", {})})
 
 
-## Tekst powodu blokady: `WHY_<WHY>` (np. `WHY_CHOIR_FULL`); brak klucza → powód wielkimi literami bez `_`.
+## Tekst powodu blokady: `WHY_<WHY>` (np. `WHY_NO_SAND`); brak klucza → powód wielkimi literami bez `_`.
 static func why(a: Dictionary) -> String:
 	var w := str(a.get("why_disabled", "unknown")).to_upper()
 	var key := "WHY_%s" % w

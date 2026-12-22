@@ -12,6 +12,7 @@ var rec: Recorder = null
 
 
 func before_each() -> void:
+	DB.balance.override("years.enabled", true)  # 21.12.2026: Lata wylaczone w danych – test starej mechaniki
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()

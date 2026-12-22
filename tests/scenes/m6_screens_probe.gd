@@ -1,11 +1,11 @@
 # Zrzuty kontrolne M6 faza B (Grafik) na PRAWDZIWYM stanie: karta Ocalonego przy Maszynie (zwykły i rzadki),
 # okno klasy, pomocnicy przy Maszynach (kadr taśm, WAITING / UNPAID, droga po ofiarę), popup Próby z punktami
-# pomocnika, ekrany Chóru i Alembiku, Próg na mapie Zaplecza i okno Progu, zakładka HELPERS, kafel Dusz
-# `CHOIR n/3+1`, `!n` na ROOMS – w prawdziwej grze (main.tscn). Stan przez GameAPI (start_life, decide, advance);
+# pomocnika, ekran Alembiku, Próg na mapie Zaplecza i okno Progu, zakładka HELPERS,
+# `!n` na ROOMS – w prawdziwej grze (main.tscn). Stan przez GameAPI (start_life, decide, advance);
 # Ocaleni powstają tą samą funkcją systemu co po ocaleniu w Maszynie (`SurvivorSystem.on_survivor`, jak testy GUT),
 # zasoby wpisane tylko w tej scenie (jak Run.earn w m5_screens_probe). Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/m6_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
-#   --quit-after 30 -- --state=cellar|choice|choir|alembic|backroom|threshold|helpers|reduced|walk [--locale=pl]
+#   --quit-after 30 -- --state=cellar|choice|alembic|backroom|threshold|helpers|reduced|walk [--locale=pl]
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -41,17 +41,15 @@ func _setup() -> void:
 	var trial := _mid("key_chest")
 	var verdict := _mid("sand_cage")
 	var penance := _mid("glass_walk")
-	# pomocnicy z Lady (najem – prawdziwa ścieżka), przypisani: Kat → Wyrok, Spowiednik → Próba
-	_decide(&"buy_counter", {"item": "hire_executioner"})
+	# pomocnicy z rekrutacji Ocalonych, przypisani: Kat → Wyrok, Spowiednik → Próba
+	_decide(&"survivor_recruit", {"survivor": _spawn(verdict, &"light").id, "class": "executioner"})
 	if _state != "choice":  # okno klasy z wolnym miejscem pomocnika
-		_decide(&"buy_counter", {"item": "hire_confessor"})
+		_decide(&"survivor_recruit", {"survivor": _spawn(verdict, &"light").id, "class": "confessor"})
 	for h: Dictionary in _helpers():
 		var to := verdict if str(h["class"]) == "executioner" else trial
 		if int(h["machine"]) != to:
 			_decide(&"helper_assign", {"helper": int(h["id"]), "machine": to})
-	# Chór: dwóch zwykłych; Alembik: zwykły (gotowy po 3:00) + Szczególny w drugim kotle (w połowie)
-	for w in [&"light", &"heavy"]:
-		_decide(&"survivor_choir", {"survivor": _spawn(verdict, w).id})
+	# Alembik: zwykły (gotowy po 3:00) + Szczególny w drugim kotle (w połowie)
 	_decide(&"survivor_alembic", {"survivor": _spawn(penance, &"light").id})
 	await _advance(90.0)
 	_decide(&"alembic_buy_cauldron")
@@ -72,8 +70,6 @@ func _setup() -> void:
 				await _advance(float((h["upkeep"] as Dictionary)["next_s"]) + 0.05)
 		for hid: int in back:
 			_decide(&"helper_assign", {"helper": hid, "machine": back[hid]})
-	if _state != "cellar":  # wolne miejsce w Chórze – przycisk CHOIR aktywny
-		_decide(&"choir_buy_seat")
 	if _state == "cellar":  # ofiara przy pierścieniu do podświetlenia Prób
 		for i in 40:
 			if _ring_victims() > 0:
@@ -81,7 +77,7 @@ func _setup() -> void:
 			await _advance(0.5)
 	# karty przy Maszynach: zwykły (15 s) i rzadki Niewinny (30 s)
 	var card := _spawn(verdict, &"light")
-	if _state in ["choice", "choir", "alembic", "backroom", "threshold"]:
+	if _state in ["choice", "alembic", "backroom", "threshold"]:
 		_spawn(penance, &"innocent")
 	await _frames(3)
 	var cellar := _find(get_tree().root, "Cellar")
@@ -95,7 +91,7 @@ func _setup() -> void:
 			var c: Node = (fl.get(&"_cards") as Dictionary).get(card.id)
 			if c != null:
 				c.call(&"_open_choice")
-		"choir", "alembic":
+		"alembic":
 			_decide(&"open_backroom")
 			await _frames(2)
 			_decide(&"open_room", {"room": _state})

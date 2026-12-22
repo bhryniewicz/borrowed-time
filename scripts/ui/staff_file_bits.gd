@@ -44,18 +44,25 @@ static func effect(n: Dictionary) -> String:
 	return t
 
 
-## `NAJPIERW: …` – brakujące perki z listy wymagań (`nodes`: id → węzeł); "" gdy nic nie brakuje.
-static func requirement(n: Dictionary, nodes: Dictionary) -> String:
+## Brakujące wymagania (`nodes`: id → węzeł): {count, text `NAJPIERW: …`}; {} gdy nic nie brakuje.
+static func requirement(n: Dictionary, nodes: Dictionary) -> Dictionary:
 	var miss: PackedStringArray = []
 	for r: Dictionary in n.get("requires", []):
 		if not bool(r.get("carved", false)):
 			miss.append(title(nodes.get(str(r["perk"]), {})))
 	if miss.is_empty():
-		return ""
+		return {}
 	var any := int(n.get("requires_any", 0))
-	if any > 0:
-		return CharBits.tr_key("UI_FILE_REQ_ANY_FMT", {"n": any, "list": " / ".join(miss)})
-	return CharBits.tr_key("UI_FILE_REQ_FMT", {"list": " + ".join(miss)})
+	var text := CharBits.tr_key("UI_FILE_REQ_FMT", {"list": " + ".join(miss)}) if any <= 0 \
+		else CharBits.tr_key("UI_FILE_REQ_ANY_FMT", {"n": any, "list": " / ".join(miss)})
+	return {"count": miss.size(), "text": text}
+
+
+## Firmowe słowo zgody w pustym polu pieczątki – zależy od działu (`UI_FILE_ACT_<DZIAŁ>`), domyślnie `APPROVE`.
+static func action_word(branch: String) -> String:
+	var key := "UI_FILE_ACT_" + branch.to_upper()
+	var t := str(TranslationServer.translate(key))
+	return t if t != key else str(TranslationServer.translate("UI_FILE_ACT"))
 
 
 ## Opcja kupionego perka (dziś tylko Pakt Trzody: `HELPER · {class}`) z podpowiedzią klikania; "" – bez wyboru.

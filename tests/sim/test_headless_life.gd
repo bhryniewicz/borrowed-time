@@ -111,6 +111,7 @@ func test_tick_1s_only_verbose() -> void:
 
 ## Bot bezczynny (M2: losowy buduje i zabija, wiec zyje inaczej niz start_sand) – czysta Klepsydra (D238: 600 s).
 func test_idle_bot_dies_at_start_sand() -> void:
+	DB.balance.override("levels.waves.1.1", 0)  # bez Kajdan od fal (Peknieta Klepsydra przyspiesza piasek)
 	EventBus.enable_log(log_a)
 	GameAPI.max_ticks = 0
 	var bot := BotBase.new(5)
@@ -200,6 +201,7 @@ func test_determinism_with_machines() -> void:
 
 
 func test_override_start_sand_changes_length() -> void:
+	DB.balance.override("levels.waves.1.1", 0)  # poziom bez konca: bez Kajdan od fal i bez wygranej
 	GameAPI.max_ticks = 0
 	GameAPI.start_life({"seed": 1, "overrides": {"hourglass.start_sand": 120}})
 	GameAPI.advance(DB.balance.s_to_ticks(300.0))

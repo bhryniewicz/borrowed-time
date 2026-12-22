@@ -107,7 +107,7 @@ func _continue() -> void:
 	if _art.busy():
 		_art.skip()
 		return
-	GameAPI.decide({"id": "continue_unlock"})
+	GameAPI.decide({"id": "play_as", "params": {"character": str(args.get("character", ""))}})  # zaznacza nową postać
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -118,11 +118,8 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not is_visible_in_tree():
+	if not is_visible_in_tree() or event.is_echo():
 		return
-	var k := event as InputEventKey
-	if k == null or not k.pressed or k.echo:
-		return
-	if k.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_ESCAPE, KEY_SPACE]:
+	if event.is_action_pressed(&"ui_accept") or event.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_continue()

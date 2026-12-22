@@ -71,6 +71,8 @@ func _after() -> void:
 		for a: Dictionary in GameAPI.available_actions():
 			if a["id"] == &"next_life" and a.get("enabled", true):
 				GameAPI.decide({"id": "next_life"})
+				if not _state.begins_with("select"):
+					GameAPI.decide({"id": "begin_life"})  # Pakt: Krąg V → pact_choice; reszta: życie
 				await _wait(0.3)
 				break
 	match _state:

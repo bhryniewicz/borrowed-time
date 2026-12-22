@@ -15,7 +15,7 @@ func before_each() -> void:
 	Meta.reset()
 	GameAPI.start_life({"seed": 71})
 	rec = Recorder.new(["trophy_added", "trophy_auto_burnt", "trophy_burnt", "trophy_hung", "hook_bought",
-		"trophy_special_unseen", "years_changed", "scar_found", "rosary_offered", "rosary_used", "helper_recruited"])
+		"trophy_special_unseen", "years_changed", "scar_found", "helper_recruited"])
 
 
 func after_each() -> void:
@@ -122,6 +122,8 @@ func test_burn_sand_override() -> void:
 
 
 func test_burn_special_effects() -> void:
+	DB.balance.override("years.enabled", true)  # 21.12.2026: Lata wylaczone w danych – test starej mechaniki
+	DB.balance.override("levels.waves.1.1", 0)
 	# Zegar +clock_sand_s
 	var sand := Run.sand_ticks
 	Run.trophies.burn(_add(&"clock").id)
@@ -146,11 +148,11 @@ func test_burn_special_effects() -> void:
 	assert_almost_eq(Run.years - y0, 2.0, 0.0001)
 	var yc: Array = rec.call(&"of", "years_changed")
 	assert_eq(yc[yc.size() - 1]["source"], "trophy:marked_hourglass")
-	# Rozaniec przy pustym Chorze: fallback +0:20
+	# Rozaniec: +0:20 (limit zabojstw wykorzystal juz Zegar)
+	DB.balance.override("trophies.burn_kill_capped", false)
 	sand = Run.sand_ticks
 	Run.trophies.burn(_add(&"rosary").id)
-	assert_eq(Run.sand_ticks - sand, DB.balance.s_to_ticks(float(_b("trophies.special.rosary_fallback_sand_s"))))
-	assert_eq(Run.trophies.rosary_pending, 0)
+	assert_eq(Run.sand_ticks - sand, DB.balance.s_to_ticks(float(_b("trophies.special.rosary_sand_s"))))
 	for p: Dictionary in rec.call(&"of", "trophy_burnt"):
 		assert_true(bool(p["special"]), "specjalne: %s" % p["kind"])
 
@@ -313,30 +315,6 @@ func test_reset_per_life() -> void:
 	assert_eq(Run.trophies.hung.size(), 0)
 	assert_eq(Run.trophies.hooks(), int(_b("trophies.hooks_start")))
 	assert_eq(Run.years, 0.0)
-
-
-func test_rosary_fallback() -> void:
-	Run.trophies.burn(_add(&"rosary").id)
-	var p: Dictionary = rec.call(&"of", "rosary_offered")[0]
-	assert_eq(int(p["members"]), 0)
-	assert_almost_eq(float(p["fallback_s"]), float(_b("trophies.special.rosary_fallback_sand_s")), 0.001)
-	assert_true(GameAPI.available_actions().filter(func(x: Dictionary) -> bool:
-		return x["id"] == &"rosary_pick").is_empty())
-
-
-func test_rosary_pick_free_helper() -> void:
-	var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"plain"))
-	Run.survivors.decide(s.id, SurvivorSystem.CHOICE_CHOIR)
-	Run.trophies.burn(_add(&"rosary").id)
-	assert_eq(Run.trophies.rosary_pending, 1)
-	var sand := Run.sand_ticks
-	var r := _act("rosary_pick", {"member": s.id, "class": "executioner"})
-	assert_true(bool(r["ok"]))
-	assert_eq(Run.helpers.list.size(), 1)
-	assert_eq(Run.survivors.choir.size(), 0)
-	assert_eq(Run.sand_ticks, sand, "za darmo – bez piasku")
-	assert_true(bool(rec.call(&"of", "helper_recruited")[0]["free"]))
-	assert_eq(Run.trophies.rosary_pending, 0)
 
 
 func test_special_unseen_cleared_on_hooks_screen() -> void:

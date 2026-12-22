@@ -1,5 +1,5 @@
 extends GutTest
-# M11 §12: przeplyw startu (H1) – swieze konto bez ekranu, wybor po pierwszym odblokowaniu, zablokowana nie
+# M11 §12, 21.12.2026: przeplyw startu (StartFlow) – postac → teczka → zycie, zablokowana nie
 # startuje (poza --allow-locked), PLAY AS zaznacza postac, Zegarmistrz ze Skrzynia Kluczy i Katem (D22b).
 
 const EventRecorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -32,38 +32,53 @@ func _unlock_butcher() -> void:
 	GameAPI.end_life(&"test")
 
 
-func test_first_start_no_select() -> void:
-	assert_eq(GameAPI.start_flow_json()["next"], "cellar")
-	var rec := EventRecorder.new(["screen_opened", "character_selected"])
-	var r := GameAPI.decide({"id": "next_life", "params": {"seed": 4}})
-	rec.stop()
+## 21.12.2026: wybor postaci zawsze (takze na swiezym koncie), potem teczki Kregow.
+func test_first_start_opens_select() -> void:
+	assert_eq(StartFlow.to_json()["step"], "none")
+	var r := GameAPI.decide({"id": "next_life"})
 	assert_true(r["ok"])
-	assert_true(Run.is_alive, "swieze konto: od razu zycie")
-	assert_eq(Run.character, &"condemned")
-	assert_eq(Run.run_seed, 4)
-	assert_eq(rec.events.filter(func(e: Dictionary) -> bool: return e["e"] == &"screen_opened").size(), 0,
-		"bez ekranu wyboru")
+	assert_false(Run.is_alive)
+	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_SELECT)
+	assert_eq(r["result"]["tutorial_key"], "", "jedna postac – bez kwestii o wyborze")
 
 
-func test_select_after_first_unlock() -> void:
+func test_full_flow_to_life() -> void:
 	_unlock_butcher()
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_UNLOCK)
 	GameAPI.decide({"id": "continue_unlock"})
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LIFE_SUMMARY)
-	assert_eq(GameAPI.start_flow_json()["next"], "character_select")
 	var r := GameAPI.decide({"id": "next_life"})
 	assert_eq(r["result"]["screen"], "character_select")
 	assert_eq(r["result"]["tutorial_key"], "TUT_FIRST_CHARACTER_SELECT")
+	assert_eq(GameAPI.snapshot()["screen"], "character_select")
+	assert_eq(GameAPI.snapshot()["start_flow"]["step"], "character")
+	assert_false(bool(_listed(&"back_to_characters")["enabled"]), "poza teczkami – niedostepne")
+	var c := GameAPI.decide({"id": "choose_character", "params": {"character": "butcher"}})
+	assert_eq(c["result"]["screen"], "level_select")
+	assert_eq(GameAPI.snapshot()["screen"], "level_select")
+	assert_eq(GameAPI.snapshot()["start_flow"]["step"], "level")
+	assert_eq(GameAPI.snapshot()["start_flow"]["selected"], {"character": "butcher", "circle": 1, "level": 1})
+	assert_true(bool(GameAPI.decide({"id": "back_to_characters"})["ok"]))
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_SELECT)
-	assert_false(Run.is_alive)
-	var b := GameAPI.decide({"id": "begin_life", "params": {"character": "butcher", "seed": 5}})
+	GameAPI.decide({"id": "choose_character", "params": {"character": "butcher"}})
+	var rec := EventRecorder.new(["level_selected"])
+	var b := GameAPI.decide({"id": "begin_life", "params": {"circle": 1, "level": 1, "seed": 5}})
+	rec.stop()
 	assert_true(b["ok"])
+	assert_eq(rec.events[0]["p"], {"circle": 1, "level": 1})
 	assert_eq(Run.character, &"butcher")
+	assert_eq(Run.run_seed, 5)
 	assert_eq(Run.machines.instances[0].def_id, &"sand_cage")
 	assert_eq(Meta.last_character, &"butcher", "ostatnia postac zapamietana")
 	GameAPI.end_life(&"test")
 	var cj := CharacterSystem.character_json(CharacterSystem.def_of(&"butcher"))
 	assert_false(bool(cj["new"]), "NEW znika po pierwszym zyciu")
+
+
+func test_choose_locked_rejected() -> void:
+	var r := GameAPI.decide({"id": "choose_character", "params": {"character": "butcher"}})
+	assert_false(r["ok"])
+	assert_eq(r["result"]["why_disabled"], CharacterSystem.WHY_LOCKED)
 
 
 func test_new_badge_until_played() -> void:
@@ -100,9 +115,7 @@ func test_play_as_preselects() -> void:
 	assert_eq(Meta.last_character, &"butcher")
 	assert_eq(rec.events[0]["p"], {"character": "butcher", "source": "play_as", "locked": false})
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LIFE_SUMMARY, "potem podsumowanie")
-	var flow := GameAPI.start_flow_json()
-	assert_eq(flow["next"], "character_select", "po podsumowaniu ekran wyboru…")
-	assert_eq(flow["selected"], "butcher", "…z zaznaczonym Rzeznikiem")
+	assert_eq(StartFlow.to_json()["selected"]["character"], "butcher", "zaznaczony Rzeznik")
 	GameAPI.decide({"id": "begin_life", "params": {"seed": 9}})
 	assert_eq(Run.character, &"butcher", "begin_life {} = ostatnia postac")
 

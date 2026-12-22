@@ -4,9 +4,6 @@
 class_name DemonTab
 extends VBoxContainer
 
-## pozycje skrótu (kolejność makiety: czas, potem doładowania i kryształy)
-const SHORT: Array[String] = ["discount", "ransom", "frenzy", "grace", "quartz", "garnet"]
-
 var _dirty := true
 
 
@@ -37,7 +34,7 @@ func refresh() -> void:
 	var items := {}
 	for it: Dictionary in (Run.snapshot().get("counter", {}) as Dictionary).get("items", []):
 		items[str(it["id"])] = it
-	for id in SHORT:
+	for id in ShopScreen.WARES:
 		if items.has(id):
 			add_child(_row(items[id]))
 	var note := UiBits.label(tr("UI_DEMON_NOTE"), &"LabelBody")

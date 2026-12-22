@@ -106,12 +106,12 @@ func test_determinism_three_lives() -> void:
 	EventBus.disable_log()
 	assert_eq(JSON.stringify(a), JSON.stringify(b))
 	assert_eq(JSON.stringify(Meta.to_dict()), meta_a)
-	# Dwie pierwsze linie (akcja begin_life, M11 character_selected) maja naglowek t/sand/life poprzedniego zycia
+	# Trzy pierwsze linie (begin_life, character_selected, level_selected) maja naglowek t/sand/life poprzedniego zycia
 	# (innego w a i b) – poza porownaniem.
-	var la := FileAccess.get_file_as_string(log_a).split("\n", true, 2)
-	var lb := FileAccess.get_file_as_string(log_b).split("\n", true, 2)
-	assert_gt(la[2].length(), 0)
-	assert_eq(la[2], lb[2], "ten sam seed + ten sam bot = identyczny JSONL 3 zyc")
+	var la := FileAccess.get_file_as_string(log_a).split("\n", true, 3)
+	var lb := FileAccess.get_file_as_string(log_b).split("\n", true, 3)
+	assert_gt(la[3].length(), 0)
+	assert_eq(la[3], lb[3], "ten sam seed + ten sam bot = identyczny JSONL 3 zyc")
 	var lines := EventLog.read(log_a)
 	assert_eq(EventLog.count(lines, "life_settled"), 3)
 	assert_eq(EventLog.count(lines, "perk_carved"), Meta.perks_owned.size())

@@ -45,7 +45,7 @@ func _begin_enabled() -> bool:
 func test_screen_hidden_below_circle5() -> void:
 	_carve([HOURS, FLESH] as Array[StringName], 4)
 	assert_false(ScarTreeSystem.pact_choice_needed(4))
-	assert_ne(GameAPI.start_flow_json()["next"], "pact_choice")
+	assert_false(bool(StartFlow.to_json()["pact_choice"]))
 	assert_eq(_picks(), [])
 	assert_eq(ScarTreeSystem.active_pacts(4), [HOURS, FLESH] as Array[StringName], "ponizej V – wszystkie")
 	assert_true(_begin_enabled())
@@ -70,21 +70,31 @@ func test_only_carved_pacts_listed() -> void:
 	_carve([FLOCK, HOURS] as Array[StringName])
 	assert_true(ScarTreeSystem.pact_choice_needed(5))
 	assert_eq(_picks(), ["pact_of_hours", "pact_of_the_flock", ""], "kolejnosc kart + NO PACT")
-	assert_false(_begin_enabled(), "begin_life czeka na wybor Paktu")
-	assert_eq(GameAPI.start_flow_json()["next"], "pact_choice")
+	assert_true(_begin_enabled(), "begin_life otwiera ekran Paktu")
+	assert_true(bool(StartFlow.to_json()["pact_choice"]))
 
 
-func test_next_life_opens_pact_then_select() -> void:
+## 21.12.2026: Pakt po wyborze poziomu (begin_life), przed Piwnica; wybor rusza zycie z tymi samymi polami.
+func test_begin_life_opens_pact_then_life() -> void:
 	_carve([HOURS, FLESH] as Array[StringName])
-	Meta.characters_unlocked.append(&"butcher")
-	var r := GameAPI.decide({"id": "next_life"})
-	assert_eq(r["result"]["screen"], "pact_choice", "Krag V: ekran Paktu przed wyborem postaci")
+	var r := GameAPI.decide({"id": "begin_life", "params": {"circle": 5, "level": 1, "seed": 77}})
+	assert_true(r["ok"])
+	assert_false(Run.is_alive, "najpierw Pakt")
+	assert_eq(r["result"]["screen"], "pact_choice")
 	assert_eq(r["result"]["tutorial_key"], "TUT_PACT_CHOICE_FIRST")
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_PACT_CHOICE)
-	var c := GameAPI.decide({"id": "pact_choose", "params": {"pact": "pact_of_hours"}})
-	assert_true(c["ok"])
-	assert_eq(c["result"]["screen"], "character_select")
-	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_SELECT)
+	assert_true(bool(GameAPI.decide({"id": "pact_choose", "params": {"pact": "pact_of_hours"}})["ok"]))
+	assert_true(Run.is_alive)
+	assert_eq([Run.circle, Run.level, Run.run_seed], [5, 1, 77])
+	assert_eq(ScarTreeSystem.active_pacts(5), [HOURS] as Array[StringName])
+
+
+## Krag ponizej V przy odblokowanym V: bez ekranu Paktu.
+func test_lower_circle_skips_pact() -> void:
+	_carve([HOURS, FLESH] as Array[StringName])
+	assert_true(GameAPI.decide({"id": "begin_life", "params": {"circle": 2, "level": 3, "seed": 1}})["ok"])
+	assert_true(Run.is_alive)
+	assert_eq([Run.circle, Run.level], [2, 3])
 
 
 func test_choice_persists_across_lives() -> void:
@@ -169,6 +179,6 @@ func test_no_pact_choice_disabled_without_screen() -> void:
 
 func test_forced_circle_for_runner() -> void:
 	_carve([HOURS, FLESH] as Array[StringName], 1)
-	assert_false(ScarTreeSystem.pact_choice_needed(GameAPI.next_circle()))
+	assert_false(ScarTreeSystem.pact_choice_needed(StartFlow.pact_circle()))
 	GameAPI.forced_circle = 5
 	assert_eq(_picks(), ["pact_of_hours", "pact_of_flesh", ""], "--circle=5: wybor dla Kregu V")

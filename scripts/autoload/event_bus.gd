@@ -104,7 +104,7 @@ signal trough_deepened(payload: Dictionary)
 ## cost: {sand (s)}, mode "normal", bonus_triggered (wyzwalacz reels.bonus.triggers: tier >= tier_min albo
 ## linia sym_line -> tryb bonus), bonus_spins (darmowe spiny bonusu po tym spinie), survivor_pending (Ocaleni
 ## z automatu czekajacy na wybor po tym spinie – linia res "survivor", amount = liczba), survivor_routed: [miejsce
-## choir|alembic|threshold] (Ocaleni skierowani domyslna trasa, gdy zadna z 3 opcji nie byla dostepna), trigger_sym,
+## alembic|threshold] (Ocaleni skierowani domyslna trasa, gdy zadna z 3 opcji nie byla dostepna), trigger_sym,
 ## streak, okrzyk: shout_tier 0–4, shout_mult (×N, 0 = brak), shout_mult_src ("streak" seria | "payout" wyplata linii
 ## >= tier4_payout_x × baza; "" gdy mult 0), shout_streak; respin: respin, respin_reel,
 ## full_total, class_power}. Przy bonus_triggered / survivor_pending > 0 pauza logiki (Hourglass.PAUSE_REELS_BONUS /
@@ -210,21 +210,13 @@ signal machine_backfired(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal perk_option_chosen(payload: Dictionary)
 
-# M6 – Ocaleni, Chor, Alembik, pomocnicy (API.md §3)
+# M6 – Ocaleni, Alembik, pomocnicy (API.md §3)
 @warning_ignore("unused_signal")
 signal survivor_decided(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal survivor_auto_routed(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal survivor_to_threshold(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal choir_joined(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal choir_left(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal choir_income(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal choir_seat_bought(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal alembic_started(payload: Dictionary)
 @warning_ignore("unused_signal")
@@ -274,10 +266,9 @@ signal trophy_burnt(payload: Dictionary)
 signal hook_bought(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal trophy_special_unseen(payload: Dictionary)
+## MARTWE od 21.12.2026 (Chor usuniety, nikt nie emituje) – zostaje, poki slucha go cellar.gd (RosaryPanel).
 @warning_ignore("unused_signal")
 signal rosary_offered(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal rosary_used(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal years_changed(payload: Dictionary)
 @warning_ignore("unused_signal")
@@ -403,6 +394,26 @@ signal character_selected(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal pact_chosen(payload: Dictionary)
 
+# 21.12.2026 – poziomy trudnosci Kregow (LevelSystem, StartFlow).
+## Wybor zatwierdzony (begin_life): {circle, level}.
+@warning_ignore("unused_signal")
+signal level_selected(payload: Dictionary)
+## Wszystkie fale przeszly (rozliczenie): {circle, level, first, waves, time_s}.
+@warning_ignore("unused_signal")
+signal level_closed(payload: Dictionary)
+## Nowy poziom tego samego Kregu: {circle, level}.
+@warning_ignore("unused_signal")
+signal level_unlocked(payload: Dictionary)
+## Wszystkie poziomy Kregu zamkniete (cala teczka): {circle}.
+@warning_ignore("unused_signal")
+signal circle_done(payload: Dictionary)
+## Obrazek teczki Kregu namalowany pierwszy raz: {circle}.
+@warning_ignore("unused_signal")
+signal circle_seen(payload: Dictionary)
+## Nastepny Krag otwarty (plansza circle_unlock): {circle}.
+@warning_ignore("unused_signal")
+signal circle_unlocked(payload: Dictionary)
+
 # M12 – samouczek, menu, zapis zycia w toku (API.md §3.m12)
 @warning_ignore("unused_signal")
 signal tutorial_hint(payload: Dictionary)
@@ -431,8 +442,6 @@ signal run_loaded(payload: Dictionary)
 signal run_cleared(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal run_suspended(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal circle_selected(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal quit_requested(payload: Dictionary)
 

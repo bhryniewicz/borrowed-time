@@ -14,6 +14,9 @@
 #     shackles), demon_scene (3 kroki continue_scene, pauza demon_scene), game_end (continue_end, pauza game_end).
 #     Nie otwieraja sie w trakcie stolu Koperty (EnvelopeSystem.busy) – czekaja na jego koniec (mechaniki/11 §3).
 # Ostatnia Szansa (Q-166 p. 3): zakup = uzbrojenie (last_chance_stock), dziala w LifeSystem.before_death.
+# 21.12.2026 (decyzja autora): Lata WYLACZONE – years.enabled false w balance.json (enabled()): nic ich nie dodaje,
+# nie odejmuje ani nie wyplaca, Scena, Ostatnie Kajdany i wygrana Progiem nie zachodza. Kajdany (etapy Niepokoju) ida
+# wtedy od numeru fali: on_wave() z ChuteSystem, progi LevelSystem.shackle_waves(Krag, poziom).
 # Specyfikacja: docs/mechaniki/11_lata_kajdany_final.md, API.md §3 (M9). Instancja: Run.years_sys.
 class_name YearsSystem
 extends RefCounted
@@ -113,6 +116,11 @@ func _init() -> void:
 		stages_sealed.append(false)
 
 
+## Czy Lata sa w grze (years.enabled; 21.12.2026 – false).
+static func enabled() -> bool:
+	return bool(DB.balance.get_value("years.enabled", false))
+
+
 ## Tickuje takze w pauzie (otwiera zalegle nakladki); czas, strumienie i Krwawa Godzina – tylko poza pauza.
 func runs_in_pause() -> bool:
 	return true
@@ -128,7 +136,7 @@ func dispose() -> void:
 func tick(_ticks: int = 1) -> void:
 	if not Run.is_alive:
 		return
-	if not Hourglass.is_paused():
+	if enabled() and not Hourglass.is_paused():
 		_tick_time()
 		_tick_streams()
 		_tick_blood_hour()
@@ -199,7 +207,7 @@ static func time_rate(life_s: float) -> float:
 
 ## +n lat (n > 0) -> years_changed {years, delta, source, peak, threshold, over_cap}; peak; progi/Scena/wygrana.
 func add_years(n: float, source: StringName) -> float:
-	if n <= 0.0 or not Run.is_alive or won:
+	if n <= 0.0 or not Run.is_alive or won or not enabled():
 		return Run.years
 	Run.years += n
 	Run.years_peak = maxf(Run.years_peak, Run.years)
@@ -211,7 +219,7 @@ func add_years(n: float, source: StringName) -> float:
 
 ## −n lat (Utracony Rok, Zlodziej Lat, Scena) – nie ponizej 0, peak bez zmian -> years_changed {delta < 0}.
 func remove_years(n: float, source: StringName) -> float:
-	if n <= 0.0 or not Run.is_alive:
+	if n <= 0.0 or not Run.is_alive or not enabled():
 		return Run.years
 	var taken := minf(n, Run.years)
 	Run.years -= taken
@@ -252,7 +260,7 @@ func _emit_changed(delta: float, source: StringName) -> void:
 
 ## Strumien lat: +amount co every_s czasu zycia, count razy (pierwsza wyplata po every_s). Zwraca id strumienia.
 func add_stream(amount: float, every_s: float, count: int, source: StringName, victim: int = -1) -> int:
-	if amount <= 0.0 or count <= 0:
+	if amount <= 0.0 or count <= 0 or not enabled():
 		return -1
 	var every := maxi(1, DB.balance.s_to_ticks(every_s))
 	var st := {
@@ -308,6 +316,24 @@ func stage_years(i: int) -> float:
 	return float(stage_pcts()[i]) * threshold
 
 
+## Progi etapow w falach (Lata wylaczone) – LevelSystem.shackle_waves; [] przy Latach albo poziomie bez konca.
+func stage_waves() -> Array[int]:
+	return ([] as Array[int]) if enabled() else LevelSystem.shackle_waves(Run.circle, Run.level)
+
+
+## Etap i osiagniety: Lata (peak >= prog) albo – przy wylaczonych Latach – numer fali.
+func _stage_due(i: int, wave_marks: Array[int]) -> bool:
+	if enabled():
+		return Run.years_peak + EPS >= stage_years(i)
+	return i < wave_marks.size() and Run.chute != null and Run.chute.waves >= wave_marks[i]
+
+
+## ChuteSystem po kazdej fali: Kajdany od numeru fali (Lata wylaczone).
+func on_wave() -> void:
+	if not enabled() and Run.is_alive:
+		_check()
+
+
 func _scene_cut() -> int:
 	return floori(float(circle.get("scene_pct", 0.0)) * threshold + EPS)
 
@@ -315,8 +341,9 @@ func _scene_cut() -> int:
 ## Progi Niepokoju (od peak, raz na zycie), Scena (peak >= Prog), wygrana (po Scenie years >= Prog).
 func _check() -> void:
 	var counts := stage_counts()
+	var wave_marks := stage_waves()
 	for i in stage_pcts().size():
-		if stages_done[i] or Run.years_peak + EPS < stage_years(i):
+		if stages_done[i] or not _stage_due(i, wave_marks):
 			continue
 		stages_done[i] = true
 		unrest_stage = i + 1
@@ -334,12 +361,13 @@ func _check() -> void:
 		EventBus.emit(&"unrest_stage", {
 			"stage": unrest_stage, "label": String(_label_of(unrest_stage)), "label_key": label_key(unrest_stage),
 			"stages": stage_pcts().size(), "years": Run.years, "peak": Run.years_peak, "threshold": threshold, "shackles": count,
+			"wave": Run.chute.waves if Run.chute != null else 0,
 			"sealed": stages_sealed[i], "seal_choice": seal_choice,
 			"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks),
 		})
 		for n in count:
 			pending.append({"stage": unrest_stage, "n": n + 1, "of": count, "seal": seal_choice})
-	if scene_state == 0 and threshold > 0.0 and Run.years_peak + EPS >= threshold:
+	if enabled() and scene_state == 0 and threshold > 0.0 and Run.years_peak + EPS >= threshold:
 		scene_state = SCENE_DUE
 	_maybe_open()
 
@@ -400,7 +428,7 @@ func _open_next() -> void:
 	if scene_state == SCENE_DUE and not Hourglass.is_out():
 		_start_scene(false)
 		return
-	if scene_state == SCENE_DONE and not won and threshold > 0.0 and Run.years + EPS >= threshold:
+	if enabled() and scene_state == SCENE_DONE and not won and threshold > 0.0 and Run.years + EPS >= threshold:
 		_win()
 
 
@@ -444,7 +472,7 @@ func styles() -> Array[StringName]:
 func offer_shackles(choices: int) -> Array[StringName]:
 	var pool: Array[ShackleDef] = []
 	for d in all_shackles():
-		if not d.is_final and not _is_worn(d.id):
+		if not d.is_final and not _is_worn(d.id) and not EffectSystem.any_dead(d.effects):
 			pool.append(d)
 	var general: Array[StringName] = []
 	for t: Variant in DB.balance.get_value("years.general_tags", []):
@@ -700,7 +728,8 @@ func _win() -> void:
 	var max_circle := DB.circle_count()
 	var next := mini(Run.circle + 1, max_circle)
 	var before := Meta.circle_unlocked
-	Meta.circle_unlocked = maxi(Meta.circle_unlocked, next)
+	if next > before:
+		Meta.circle_unlocked = next
 	Meta.wins += 1
 	Hourglass.push_pause(OVERLAY_END)
 	var nc := DB.circle(next)
@@ -837,7 +866,10 @@ func to_json() -> Dictionary:
 			cj["style"] = st.has(cd.tag)
 			cards.append(cj)
 	var next := stages_done.find(false)
+	var wave_marks := stage_waves()
 	return {
+		"enabled": enabled(), "stage_waves": wave_marks,
+		"next_stage_wave": wave_marks[next] if next >= 0 and next < wave_marks.size() else -1,
 		"years": Run.years, "whole": whole_years(), "peak": Run.years_peak, "years_peak": Run.years_peak,
 		"threshold": threshold, "circle": Run.circle, "stage": unrest_stage,
 		"label": String(_label_of(unrest_stage)), "label_key": label_key(unrest_stage),

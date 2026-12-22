@@ -6,7 +6,7 @@
 # Użycie: godot --path . res://tests/scenes/m7_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 10 -- --state=<stan> [--locale=pl] [--motion=reduced]
 # Stany: hooks, hooks_sel, hooks_empty, hooks_burn, cellar, cellar_rings, trial, trial5,
-#   rosary, plinth, choir, hooks_cap (limit zabójstw zużyty do 0:07 – Piec ucięty: `+0:07 · CAP`, Q-143)
+#   rosary, plinth, hooks_cap (limit zabójstw zużyty do 0:07 – Piec ucięty: `+0:07 · CAP`, Q-143)
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -83,9 +83,7 @@ func _setup() -> void:
 				_decide(&"build_machine", {"machine": "key_chest"})
 			await _frames(2)
 			_find(get_tree().root, "Cellar").call(&"_select", _ring_id(0))
-		"rosary":  # Chór z dwoma śpiewakami, spalony Różaniec → wybór (rosary_offered)
-			for w in [&"light", &"heavy"]:
-				_decide(&"survivor_choir", {"survivor": _spawn(m0, w).id})
+		"rosary":  # spalony Różaniec → wybór (rosary_offered)
 			var r := _trophy(&"rosary", &"medium", &"plain", m0, &"priest")
 			_decide(&"trophy_burn", {"trophy": r})
 		"plinth":  # bryły 2 i 4 Gniazd na posadzce
@@ -93,10 +91,6 @@ func _setup() -> void:
 			_decide(&"debug_buy_schematics")
 			_decide(&"build_machine", {"machine": "acid_vat"})
 			_decide(&"build_machine", {"machine": "great_wheel"})
-		"choir":  # Q-132: demon ze stałym miejscem i tekst Szczególnego na ekranie Chóru
-			_decide(&"open_backroom")
-			await _frames(2)
-			_decide(&"open_room", {"room": "choir"})
 	await _frames(2)
 
 

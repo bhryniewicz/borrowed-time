@@ -1,6 +1,6 @@
 extends GutTest
 # D256 (decyzja autora 15.11.2026): czas za waluty – Fiolka Godziny, Godzina na Kredyt (zablokowana od
-# 21.12.2026 – splata do decyzji), Hymn Choru (choir_join_sand_s), Klepsydra z Popiolu (trophy_burn_bonus_sand_s).
+# 21.12.2026 – splata do decyzji), Klepsydra z Popiolu (trophy_burn_bonus_sand_s).
 # Wszystkie wlewy skonczone (D228) i poza limitem zabojstw kill_bonus_cap_s_per_min.
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -15,7 +15,7 @@ func before_each() -> void:
 	Meta.reset()
 	GameAPI.start_life({"seed": 256})
 	Run.tutorial.skip_all()
-	rec = Recorder.new(["counter_bought", "sand_added", "choir_joined", "trophy_burnt", "kill_bonus_capped"])
+	rec = Recorder.new(["counter_bought", "sand_added", "trophy_burnt", "kill_bonus_capped"])
 
 
 func after_each() -> void:
@@ -92,36 +92,6 @@ func test_long_night_plays_fallback() -> void:
 
 
 # --- T5 / T7 ----------------------------------------------------------------------------------------------------
-
-func test_choir_hymn_limited_and_uncapped() -> void:
-	Run.effects.add_mod(&"choir_join_sand_s", &"add", 15.0, &"node:test")
-	Run.effects.add_mod(&"choir_join_sand_uses", &"add", 2.0, &"node:test")
-	_fill_kill_cap()
-	var got: Array[float] = []
-	for i in 3:
-		var s0 := Run.sand_ticks
-		var inst := SurvivorSystem.SurvivorInst.new()
-		inst.id = 900 + i
-		inst.kind = SurvivorSystem.KIND_COMMON
-		Run.survivors.call(&"_join_choir", inst)
-		got.append(DB.balance.ticks_to_s(Run.sand_ticks - s0))
-	assert_almost_eq(got[0], 15.0, 0.01)
-	assert_almost_eq(got[1], 15.0, 0.01)
-	assert_almost_eq(got[2], 0.0, 0.01, "limit choir_join_sand_uses")
-	var j: Array = rec.call(&"of", "choir_joined")
-	assert_almost_eq(float(j[0]["hymn_sand_s"]), 15.0, 0.01)
-	assert_eq(int(j[2]["hymn_uses"]), 2)
-	assert_eq(int(Run.survivors.to_json()["hymn_uses_max"]), 2)
-
-
-func test_choir_hymn_off_by_default() -> void:
-	var s0 := Run.sand_ticks
-	var inst := SurvivorSystem.SurvivorInst.new()
-	inst.id = 950
-	inst.kind = SurvivorSystem.KIND_COMMON
-	Run.survivors.call(&"_join_choir", inst)
-	assert_eq(Run.sand_ticks, s0)
-
 
 func test_ash_hourglass_on_burn() -> void:
 	Run.effects.add_mod(&"trophy_burn_bonus_sand_s", &"add", 10.0, &"perk:test")

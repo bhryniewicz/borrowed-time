@@ -179,6 +179,6 @@ func test_v5_save_without_characters_loads_as_condemned() -> void:
 	assert_almost_eq(Meta.best_years, 21.0, 0.001)
 	assert_true(Save.save_meta())
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(test_path))
-	assert_eq(int(d["meta"]["schema"]), 6)
+	assert_eq(int(d["meta"]["schema"]), Meta.SCHEMA_VERSION)
 	assert_eq(d["meta"]["last_character"], "condemned")
 	assert_eq(int(d["meta"]["pact_circle"]), 0)

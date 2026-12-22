@@ -3,8 +3,8 @@
 
 ROBOCZE (`placeholder`) – proceduralnie, do podmiany w ComfyUI. Bez tekstów: napisy, tabelę i zakładki rysuje gra.
   desk-bg.png     960×540   biurko w ciemności, dwie poświaty świec
-  file-sheet.png  1336×920  skórzana teczka z arkuszem akt (papier, plamy, ślady kubka)
-  file-photo.png  240×296   zdjęcie służbowe (kadr z char_screen_condemned)
+  file-sheet.png  1262×920  skórzana teczka z arkuszem akt (papier, plamy, ślady kubka)
+  file-photo.png  480×592   zdjęcie służbowe (kadr z char_screen_condemned)
 
 Uruchom: python3 art/v3/gen_staff_file.py
 Wynik: assets/sprites/v3/scar_tree/
@@ -99,7 +99,7 @@ def desk():
 
 
 def sheet():
-    W, H = 1336, 920
+    W, H = 1262, 920
     P = 24  # margines na cień
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     rgba = np.zeros((H, W, 4), np.float32)
@@ -128,7 +128,7 @@ def sheet():
     pap = mix(bone, shade, np.clip(n1 * 1.5 - 0.35, 0, 1))
     pap = mix(pap, fl, smooth(42, 0, pd + (noise(H, W, 40, 46) - 0.5) * 50) * 0.6)
     pap *= (0.965 + 0.06 * n2)[..., None]
-    for (sx, sy, r) in ((1180, 800, 58), (250, 846, 36)):  # ślady kubka
+    for (sx, sy, r) in ((1106, 800, 58), (250, 846, 36)):  # ślady kubka
         d = np.abs(np.hypot(xx - sx, yy - sy) - r)
         pap = mix(pap, fl, smooth(5, 1, d) * 0.35 * smooth(0.3, 0.6, noise(H, W, 30, int(sx))))
     over(pap, p)
@@ -137,16 +137,16 @@ def sheet():
 
 def photo():
     src = Image.open(os.path.join(REPO, "assets/sprites/characters/screen/char_screen_condemned.png")).convert("RGB")
-    im = src.crop((900, 190, 1420, 790)).resize((208, 240), Image.LANCZOS)
+    im = src.crop((900, 190, 1420, 790)).resize((416, 480), Image.LANCZOS)
     a = np.asarray(im, np.float32) / 255
     a = np.clip(a * 1.9 + 0.02, 0, 1)
     a = mix(a, a.mean(-1, keepdims=True) * np.float32((1.0, 0.86, 0.9)), 0.55)
-    W, H = 240, 296
+    W, H = 480, 592
     out = np.zeros((H, W, 4), np.float32)
     out[..., :3] = (0.94, 0.87, 0.86)
-    out[..., :3] *= (0.94 + 0.08 * noise(H, W, 40, 2))[..., None]
+    out[..., :3] *= (0.94 + 0.08 * noise(H, W, 80, 2))[..., None]
     out[..., 3] = 1
-    out[16:256, 16:224, :3] = a
+    out[32:512, 32:448, :3] = a
     save("file-photo.png", out)
 
 

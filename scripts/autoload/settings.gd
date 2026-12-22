@@ -1,7 +1,7 @@
 # Ustawienia gracza -> user://settings.cfg (osobno od zapisu gry). Zmiana: set_value(key, v) -> stosuje od razu,
 # zapisuje plik od razu (persist) i emituje settings_changed {key, value}. Systemy nie czytaja
-# reduce_motion, screen_shake (to sprawa komponentow UI, D51); logika czyta tylko tutorial_skip (TutorialSystem)
-# i circle (GameAPI.next_circle – wybor Kregu, D133). Wczytuje boot.gd, nie _ready (testy i symulacja nie dotykaja
+# reduce_motion, screen_shake (to sprawa komponentow UI, D51); logika czyta tylko tutorial_skip (TutorialSystem).
+# Wczytuje boot.gd, nie _ready (testy i symulacja nie dotykaja
 # pliku gracza). Ustawienia nie sa decyzja gry: UI wola set_value bezposrednio (wyjatek od GameAPI.decide, M12 §2).
 # Specyfikacja: docs/mechaniki/ustawienia_i_zapis.md §2, API.md §1.
 extends Node
@@ -25,7 +25,7 @@ const VOLUME_BUSES := {
 const KEYS: Array[StringName] = [
 	&"reduce_motion", &"screen_shake", &"volume_master", &"volume_music", &"volume_sfx",
 	&"volume_voice", &"volume_clock", &"locale", &"fullscreen", &"scale_mode", &"window_size", &"vsync", &"debug_log",
-	&"tutorial_skip", &"content_warning_seen", &"intro_seen", &"circle",
+	&"tutorial_skip", &"content_warning_seen", &"intro_seen",
 ]
 
 var path: String = PATH
@@ -58,8 +58,6 @@ var tutorial_skip: bool = false
 ## M12: ostrzezenie o tresciach (raz na instalacje) i intro (raz) – przeplyw startu w scripts/main/main.gd.
 var content_warning_seen: bool = false
 var intro_seen: bool = false
-## M12 (D133): Krag kolejnych zyc wybrany w menu; 0 = najwyzszy odblokowany (Meta.circle_unlocked).
-var circle: int = 0
 
 
 func _init() -> void:
@@ -127,7 +125,6 @@ func reset() -> void:
 	tutorial_skip = false
 	content_warning_seen = false
 	intro_seen = false
-	circle = 0
 
 
 ## Intencja UI: zmienia jedno ustawienie, stosuje i zapisuje od razu. Nieznany klucz = blad, false.
@@ -237,7 +234,5 @@ func _assign(key: StringName, value: Variant) -> void:
 		&"window_size":
 			var w := str(value)
 			window_size = w if WINDOW_SIZES.has(w) else DEFAULT_WINDOW_SIZE
-		&"circle":
-			circle = maxi(0, int(value))
 		_:
 			set(key, bool(value))

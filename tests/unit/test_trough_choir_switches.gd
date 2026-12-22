@@ -1,11 +1,8 @@
 extends GutTest
 # P-099 pkt 3 / P-100 A (przelaczniki do pomiaru Analityka, domyslnie wylaczone):
-# (1) survivors.choir_network_pct – dochod Choru × (1 + x × liczba glow w Chorze); 0 = bez zmian.
+# (1) siec Choru – usunieta razem z Chorem 21.12.2026.
 # (2) akcje Koryta trough_pick / trough_deepen (tylko przy trough.enabled).
 # (3) BotBase.trough_step() – polityka params.trough (auto/time/frenzy/trophy, deepen).
-
-const PCT: float = 0.1
-const MEMBERS: int = 5
 
 
 class TroughBot extends BotBase:
@@ -28,13 +25,6 @@ func _start() -> void:
 	GameAPI.start_life({"seed": 100})
 
 
-func _fill_choir(n: int) -> void:
-	for i in n:
-		var s := SurvivorSystem.SurvivorInst.new()
-		s.id = 900 + i
-		Run.survivors.choir.append(s)
-
-
 func _ids(id: StringName) -> Array[Dictionary]:
 	return GameAPI.available_actions().filter(func(a: Dictionary) -> bool: return a["id"] == id)
 
@@ -44,37 +34,6 @@ func _open_offer() -> void:
 	DB.balance.override("trough.fill_kill", float(Run.trough.cap()))
 	Run.trough.on_kill()
 	assert_true(Run.trough.offered, "oferta otwarta")
-
-
-# --- (1) siec Choru ---
-
-func test_network_default_zero() -> void:
-	assert_eq(float(DB.balance.get_value("survivors.choir_network_pct", -1.0)), 0.0, "kanon K2: 0")
-	_start()
-	_fill_choir(MEMBERS)
-	assert_eq(Run.survivors.network_mult(), 1.0, "0 -> mnoznik 1")
-	var base := float(DB.balance.get_value("survivors.choir_income", 0)) * Run.effects.stat(&"choir_income_mult")
-	assert_almost_eq(Run.survivors.member_income(SurvivorSystem.KIND_COMMON), base, 0.0001)
-
-
-func test_network_on_scales_income() -> void:
-	_start()
-	_fill_choir(MEMBERS)
-	var off := Run.survivors.income()
-	DB.balance.override("survivors.choir_network_pct", PCT)
-	var mult := 1.0 + PCT * MEMBERS
-	assert_almost_eq(Run.survivors.network_mult(), mult, 0.0001)
-	var raw := float(DB.balance.get_value("survivors.choir_income", 0)) * MEMBERS \
-		* Run.effects.stat(&"choir_income_mult") * mult
-	var step := float(DB.balance.get_value("resolve.round_to", 1))
-	var want := int(floorf(raw / step + ResolveSystem.EPS) * step) if step > 0.0 else floori(raw)
-	assert_eq(Run.survivors.income(), want, "Σ × (1 + x × glowy), potem zaokraglenie")
-	assert_gt(Run.survivors.income(), off)
-	assert_almost_eq(float(Run.survivors.to_json()["network_mult"]), mult, 0.0001, "snapshot run.choir")
-
-
-func test_network_cli_override_parses() -> void:
-	assert_eq(Balance.parse_cli_value("0.1"), 0.1, "--override=survivors.choir_network_pct=0.1")
 
 
 # --- (2) akcje Koryta ---

@@ -1,8 +1,7 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/cellar.gd" id="1_cellar"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/j4/side_panel_j4.tscn" id="4_panel"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud/last_chance_button.tscn" id="6_lc"]
 [ext_resource type="PackedScene" path="res://scenes/cellar/floor.tscn" id="8_floor"]
 [ext_resource type="PackedScene" path="res://scenes/cellar/wall.tscn" id="9_wall"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/field_frame_j4.tscn" id="10_frame"]
@@ -120,20 +119,6 @@ offset_top = 4.0
 offset_right = 1476.0
 offset_bottom = 964.0
 mouse_filter = 2
-
-[node name="LastChance" parent="PlayField" instance=ExtResource("6_lc")]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -490.0
-offset_top = -230.0
-offset_right = -50.0
-offset_bottom = -144.0
-grow_horizontal = 0
-grow_vertical = 0
 
 [node name="FieldFrame" parent="PlayField" instance=ExtResource("10_frame")]
 layout_mode = 1

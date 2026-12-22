@@ -1,19 +1,16 @@
 # Zrzuty kontrolne M9 – faza A (Grafik): pasek Lat i Kajdany w HUD, wybór Kajdan (1 z 3, Pieczęć – D24, Krąg V
-# 2 karty), Scena Demona (3 kroki), koniec gry (zdenerwowany demon → NEW CIRCLE UNLOCKED), Ostatnia Szansa
-# (`buy` / `ARMED`), arkusz ikon i kart Kajdan.
+# 2 karty), Scena Demona (3 kroki), koniec gry (zdenerwowany demon → NEW CIRCLE UNLOCKED), arkusz ikon i kart Kajdan.
 # FAZA A: logika M9 (YearsSystem, ShackleDef, Kręgi) powstaje równolegle u Mechanika – ekrany dostają tu
 # PRZYKŁADOWE widoki (`set_view`) zgodne z kontraktem z docs/grafika/ekrany/shackles.md §Dane (prośba Q-170).
 # Teksty Kajdan/kwestii (Projektant) – tymczasowe tłumaczenie tylko w tej scenie (`_sample_tr`), gdy klucza
 # jeszcze nie ma w locale/strings.csv. Kod gry nie ma żadnych danych przykładowych.
 # Użycie: godot --path . res://tests/scenes/m9_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 12 -- --state=<stan> [--locale=pl] [--motion=reduced]
-# Stany: hud, hud_late, pick, pick_seal, pick_two, scene1, scene2, scene3, end, circle, last_chance, sheet,
-#   sheet_final
+# Stany: hud, hud_late, pick, pick_seal, pick_two, scene1, scene2, scene3, end, circle, sheet, sheet_final
 # FAZA B – stany `live_*` NA PRAWDZIWYM STANIE: gra (main.tscn) + akcje GameAPI (`debug_add_years`, `pick_shackle`,
-# `seal_pick`, `buy_counter`, `continue_scene`, `continue_end`, `use_last_chance`) – bez widoków przykładowych:
+# `seal_pick`, `continue_scene`, `continue_end`) – bez widoków przykładowych:
 #   live_hud (pasek Lat + 2 Kajdany), live_pick (pierwsza trójka), live_seal (Pieczęć na etapie z 2 Kajdanami),
-#   live_scene1..3 (Scena Demona), live_end / live_circle (koniec gry), live_summary (podsumowanie z latami),
-#   live_last_chance (alarm: LAST CHANCE i ARMED).
+#   live_scene1..3 (Scena Demona), live_end / live_circle (koniec gry), live_summary (podsumowanie z latami).
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -21,7 +18,6 @@ const PICK := preload("res://scenes/screens/shackles/shackle_pick.tscn")
 const SCENE := preload("res://scenes/screens/demon_scene/demon_scene.tscn")
 const END := preload("res://scenes/screens/game_end/game_end.tscn")
 const BAR := preload("res://scenes/ui/hud/years_bar.tscn")
-const LAST := preload("res://scenes/ui/hud/last_chance_button.tscn")
 
 ## Kajdany przykładowe (id/tag/liczby z perki/03 §5; robocze) – [id, tag, NAME, DESC]
 const SHACKLES := [
@@ -158,19 +154,6 @@ func _setup() -> void:
 				"rule_key": "CIRCLE_2_RULE", "rule_args": DB.circle_rule_args(2), "time_s": 2834, "years_peak": 100,
 				"shackles": 6, "life": 17})
 			_layer.add_child(ge)
-		"last_chance":
-			_bar(_years_view(38.0, 1, [true, false, false, false], [_sh(SHACKLES[1])]))
-			var lc := _find(get_tree().root, "LastChance")
-			if lc != null:
-				lc.call(&"show_view", {"visible": true, "state": "armed", "sand_s": 60})
-			var buy := LAST.instantiate()
-			buy.position = Vector2(1008, 760)
-			_layer.add_child(buy)
-			buy.call(&"show_view", {"visible": true, "state": "buy", "years": 12})
-			var no := LAST.instantiate()
-			no.position = Vector2(1008, 660)
-			_layer.add_child(no)
-			no.call(&"show_view", {"visible": true, "state": "no_years", "years": 12})
 		"sheet", "sheet_final":
 			_sheet(_state == "sheet_final")
 	await _wait(1.0)
@@ -241,7 +224,6 @@ func _live() -> void:
 			_resolve_picks()
 			_years()
 			_resolve_picks()
-			_d("buy_counter", {"item": "seal"})
 			_years(2)
 		"live_scene1", "live_scene2", "live_scene3", "live_end", "live_circle", "live_summary":
 			for i in 4:
@@ -261,23 +243,8 @@ func _live() -> void:
 			elif _state == "live_summary":
 				await _wait(0.3)
 				_d("continue_end")
-		"live_last_chance":
-			_years()
-			_resolve_picks()
-			for i in 12:
-				if Hourglass.alarm:
-					break
-				_d("debug_remove_sand", _first(&"debug_remove_sand").get("params", {}))
-			await _wait(0.6)
-			_shot_lc()
 	await _wait(1.6)
 	_check_braces()
-
-
-## Ostatnia Szansa: zrzut pośredni nie jest możliwy w jednym przebiegu – uzbrojenie dopiero przy `--armed`.
-func _shot_lc() -> void:
-	if "--armed" in OS.get_cmdline_user_args():
-		_d("use_last_chance")
 
 
 func _find_type(n: Node, cls: String) -> Node:

@@ -19,7 +19,7 @@ func before_each() -> void:
 	Settings.persist = false
 	Settings.reset()
 	Meta.reset()
-	rec = Recorder.new(["settings_changed", "circle_selected"])
+	rec = Recorder.new(["settings_changed"])
 
 
 func after_each() -> void:
@@ -37,7 +37,7 @@ func after_each() -> void:
 
 func test_keys_complete() -> void:
 	for k: String in ["tutorial_skip", "content_warning_seen", "intro_seen", "window_size", "vsync", "volume_voice",
-			"circle", "screen_shake", "reduce_motion", "locale", "scale_mode", "fullscreen"]:
+			"screen_shake", "reduce_motion", "locale", "scale_mode", "fullscreen"]:
 		assert_has(Settings.KEYS, StringName(k), k)
 	assert_eq(Settings.to_dict().size(), Settings.KEYS.size())
 
@@ -128,34 +128,12 @@ func test_persist_immediately() -> void:
 	Settings.persist = true
 	Settings.set_value(&"tutorial_skip", true)
 	Settings.set_value(&"intro_seen", true)
-	Settings.set_value(&"circle", 2)
 	assert_true(FileAccess.file_exists(test_cfg), "zapis od razu")
 	Settings.reset()
 	assert_true(Settings.load_settings())
 	assert_true(Settings.tutorial_skip)
 	assert_true(Settings.intro_seen)
-	assert_eq(Settings.circle, 2)
 	assert_false(Settings.content_warning_seen)
-
-
-func test_circle_select_bounds() -> void:
-	Meta.characters_unlocked = [&"condemned", &"butcher"] as Array[StringName]  # bez planszy odblokowania po 1. zyciu
-	Meta.circle_unlocked = 3
-	GameAPI.start_life({"seed": 1})
-	GameAPI.end_life(&"test")
-	var sel: Array = GameAPI.available_actions().filter(func(a: Dictionary) -> bool: return a["id"] == &"select_circle")
-	assert_eq(sel.map(func(a: Dictionary) -> int: return int(a["params"]["circle"])), [1, 2, 3])
-	assert_eq(GameAPI.next_circle(), 3, "domyslnie najwyzszy odblokowany (D133)")
-	assert_true(bool(GameAPI.decide({"id": "select_circle", "params": {"circle": 2}})["ok"]))
-	assert_eq(Settings.circle, 2)
-	assert_eq(GameAPI.next_circle(), 2)
-	assert_eq(rec.of("circle_selected")[0], {"circle": 2, "unlocked": 3})
-	assert_eq(GameAPI.decide({"id": "select_circle", "params": {"circle": 4}})["reason"], "not_available")
-	GameAPI.decide({"id": "begin_life"})
-	assert_eq(Run.circle, 2, "zycie na wybranym Kregu")
-	GameAPI.end_life(&"test")
-	Meta.circle_unlocked = 1
-	assert_eq(GameAPI.next_circle(), 1, "wybor powyzej odblokowanego = najwyzszy")
 
 
 ## Q-266: proces z testu/sondy albo --sim nie zapisuje prawdziwego pliku gracza (nawet przy persist = true).

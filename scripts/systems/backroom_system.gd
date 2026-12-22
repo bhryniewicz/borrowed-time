@@ -171,7 +171,8 @@ func key_targets() -> Array[StringName]:
 		if def != null and def.kind == KIND_KEY and state(def.id) == LOCKED:
 			out.append(def.id)
 	out.append(TARGET_SLOT)
-	out.append(TARGET_YEAR)
+	if YearsSystem.enabled():
+		out.append(TARGET_YEAR)
 	return out
 
 
@@ -200,7 +201,7 @@ func can_use_key(target: StringName) -> Dictionary:
 			return {"ok": true, "why": &""}
 		TARGET_YEAR:
 			# M7: add_years implemented (licznik Lat), ale Klucz → +1 YEAR dopiero z Progiem (M9 – mechaniki/08 §2.6).
-			if not EffectSystem.is_implemented(&"add_years") or not DB.milestone_ready(key_year_milestone()):
+			if not YearsSystem.enabled() or not DB.milestone_ready(key_year_milestone()):
 				return _no(WHY_NOT_YET)
 			return {"ok": true, "why": &""}
 	var def := DB.room(target) as RoomDef

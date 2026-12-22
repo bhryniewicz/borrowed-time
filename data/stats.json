@@ -552,16 +552,8 @@
       "max": 3,
       "kind": "add",
       "owner": "survivor",
-      "note": "mechaniki/06 §2.3 · M6: miejsca Chóru = choir_slots_start + kupione + choir_slots_add (Ciepły Chór / WARM CHOIR +1, max 2 – M8; nie podnosi ceny kolejnych) · max miejsc z kupna survivors.choir_slots_max · Z15 (decyzja autora 14.11.2026 (feedback)): max 2 → 3 · ROBOCZE"
-    },
-    {
-      "id": "choir_income_mult",
-      "default": 1.0,
-      "min": 0.5,
-      "max": 1.5,
-      "kind": "mult",
-      "owner": "survivor",
-      "note": "mechaniki/06 §2.3 · M6: dochód Chóru × mult, zaokr. do 5 w dół (Zimny Chór / COLD CHOIR ×0.7 – Kajdany M9) · ROBOCZE"
+      "dead": true,
+      "note": "MARTWY od 21.12.2026 (Chór usunięty; zostaje dla danych Projektanta, które go nazywają) · mechaniki/06 §2.3 · M6: miejsca Chóru = choir_slots_start + kupione + choir_slots_add (Ciepły Chór / WARM CHOIR +1, max 2 – M8; nie podnosi ceny kolejnych) · max miejsc z kupna survivors.choir_slots_max · Z15 (decyzja autora 14.11.2026 (feedback)): max 2 → 3 · ROBOCZE"
     },
     {
       "id": "souls_to_sand_mult",
@@ -598,6 +590,7 @@
       "kind": "add",
       "owner": "counter",
       "balance": "counter.ransom_cap",
+      "dead": true,
       "note": "MARTWY od 21.12.2026 (Okup usunięty ze sklepu – nic go nie czyta; zostaje dla danych, które go zmieniają – do decyzji) · C6 · M4 · limit spowolnienia z Okupu (baza 0.15 = −15%). M9 (Q-180, P-059 A, P-063 B – D83): już nie twardy limit – Kajdany obniżają (np. Zimny Chór ×0.33 → 5%, min 0), późne perki/węzły drzewka Maszyny (M10) podnoszą do max 0.30; P-069 A (D83, 07.11): max 0.40 (8 stopni × 0.05; przy kill_bonus_cap_s_per_min 30 odpływ netto nadal ≥ 0,1 s/s – 0,60 − 30/60 – bez nieskończonego życia) · ROBOCZE (zakres)"
     },
     {
@@ -907,7 +900,8 @@
       "max": 60,
       "kind": "add",
       "owner": "survivor",
-      "note": "D256 T5 Hymn Chóru (decyzja autora 15.11.2026 (D255+)) · +s piasku za każdego Ocalonego wchodzącego do Chóru (choir_joined, także Szczególny), najwyżej choir_join_sand_uses razy w życiu; Hourglass.add_sand źródłem choir_hymn – poza limitem zabójstw (wlew skończony, D228). Dane: extra węzła SURVIVOR k=3 (stat_mod / upgrade_stat_mod) · ROBOCZE"
+      "dead": true,
+      "note": "MARTWY od 21.12.2026 (Chór usunięty; zostaje dla danych Projektanta, które go nazywają) · D256 T5 Hymn Chóru (decyzja autora 15.11.2026 (D255+)) · +s piasku za każdego Ocalonego wchodzącego do Chóru (choir_joined, także Szczególny), najwyżej choir_join_sand_uses razy w życiu; Hourglass.add_sand źródłem choir_hymn – poza limitem zabójstw (wlew skończony, D228). Dane: extra węzła SURVIVOR k=3 (stat_mod / upgrade_stat_mod) · ROBOCZE"
     },
     {
       "id": "choir_join_sand_uses",
@@ -916,7 +910,8 @@
       "max": 20,
       "kind": "add",
       "owner": "survivor",
-      "note": "D256 T5 (decyzja autora 15.11.2026 (D255+)) · limit wlewów Hymnu Chóru na życie (propozycja: 10) · ROBOCZE"
+      "dead": true,
+      "note": "MARTWY od 21.12.2026 (Chór usunięty; zostaje dla danych Projektanta, które go nazywają) · D256 T5 (decyzja autora 15.11.2026 (D255+)) · limit wlewów Hymnu Chóru na życie (propozycja: 10) · ROBOCZE"
     },
     {
       "id": "trophy_burn_bonus_sand_s",

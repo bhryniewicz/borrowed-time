@@ -13,7 +13,7 @@ boty: [krwawy, duszny]
 meta: { profil: nowe }
 krag: 1
 tryb: szybki
-seedy: [1000, 1001, 1002, 1003]
+seedy: [1000, 1001, 1002, 1003, 2000, 2001, 2002, 2003]
 zycia_na_sesje: 1
 metryki: [life_length_s, blood_total, souls_total, years_gained, scars_per_life, loot_per_min, blood_per_min, souls_per_min,
           machine_idle_share, tier2_first_at_s, tier3_first_at_s, tier2_built, tier3_built, tier23_built_n, tier23_loot_share,

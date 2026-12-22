@@ -14,6 +14,7 @@ var fx: EffectSystem
 
 
 func before_each() -> void:
+	DB.balance.override("years.enabled", true)  # 21.12.2026: Lata wylaczone w danych – test starej mechaniki
 	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
@@ -93,7 +94,6 @@ func test_dull_blades() -> void:
 func test_cold_choir() -> void:
 	var before := fx.stat(&"ransom_cap")
 	_wear(&"cold_choir")
-	assert_almost_eq(fx.stat(&"choir_income_mult"), 1.0, 0.0001)
 	assert_lt(fx.stat(&"ransom_cap"), before)
 
 

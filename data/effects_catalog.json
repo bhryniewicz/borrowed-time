@@ -687,19 +687,6 @@
       "note": "Słój Krwi: jeden rzut randf(trials): < p przeżycie, < p + b odbicie (b = min(resolve.jar_backfire_pct/100, 1 − p)), reszta śmierć. Odbicie = śmierć z Krwią + −resolve.jar_backfire_s piasku z progiem curse_floor_s (jak Onyks, D83) → machine_backfired · test_special_rules.gd, test_series.gd · ROBOCZE"
     },
     {
-      "id": "souls_interest",
-      "kind": "instant",
-      "params": [
-        "value",
-        "cap",
-        "every_s"
-      ],
-      "status": "implemented",
-      "owner": "survivor",
-      "milestone": "M7",
-      "note": "Lichwiarz w Chórze (data/choir_specials.json): co every_s +value × posiadane Dusze, w dół do resolve.round_to, max cap; 0 przy 0 Dusz → Run.earn(souls, źródło choir:usurer) · test_choir_specials.gd"
-    },
-    {
       "id": "years_stream",
       "kind": "instant",
       "params": [
@@ -722,18 +709,6 @@
       "owner": "run",
       "milestone": "M7",
       "note": "Talia (THE DECK): Run.free_envelopes += value (licznik FREE ENVELOPE n; użycie – M8, ROBOCZE: nie podnosi licznika ceny, Czarna też) · test_trophy_system.gd"
-    },
-    {
-      "id": "choir_to_helper_free",
-      "kind": "instant",
-      "params": [
-        "value",
-        "fallback_sand_s"
-      ],
-      "status": "implemented",
-      "owner": "trophy",
-      "milestone": "M7",
-      "note": "Różaniec (THE ROSARY): +value wyborów rosary_pick {member, class} (członek Chóru → pomocnik za darmo, HelperSystem.recruit free); pusty Chór (bez zwykłych członków) → +fallback_sand_s piasku od razu (ROBOCZE) · test_trophy_system.gd"
     },
     {
       "id": "trophy_burn:common",
@@ -787,7 +762,7 @@
       "status": "implemented",
       "owner": "trophy",
       "milestone": "M7",
-      "note": "Spalenie Trofeum rosary w Piecu: choir_to_helper_free trophies.special.rosary_helpers / rosary_fallback_sand_s – data/trophies.json kinds.rosary.burn · test_trophy_system.gd · ROBOCZE"
+      "note": "Spalenie Trofeum rosary w Piecu: add_sand_instant trophies.special.rosary_sand_s (Chór usunięty 21.12.2026) – data/trophies.json kinds.rosary.burn"
     },
     {
       "id": "trophy_burn:marked_hourglass",
@@ -797,78 +772,6 @@
       "owner": "trophy",
       "milestone": "M7",
       "note": "Spalenie Trofeum marked_hourglass w Piecu: add_years trophies.special.marked_years (+2; nie da się powiesić) – data/trophies.json kinds.marked_hourglass.burn · test_trophy_system.gd · ROBOCZE"
-    },
-    {
-      "id": "choir_special:clockmaker",
-      "kind": "choir_special",
-      "params": [],
-      "status": "implemented",
-      "owner": "survivor",
-      "milestone": "M7",
-      "note": "Szczególny clockmaker na miejscu Szczególnego w Chórze (P2): add_sand_instant 5 co 60 s – data/choir_specials.json; do końca życia (ROBOCZE: Szczególny nie opuszcza Chóru) · test_choir_specials.gd"
-    },
-    {
-      "id": "choir_special:smith",
-      "kind": "choir_special",
-      "params": [],
-      "status": "implemented",
-      "owner": "survivor",
-      "milestone": "M7",
-      "note": "Szczególny smith na miejscu Szczególnego w Chórze (P2): add_scrap 5 co 120 s – data/choir_specials.json; do końca życia (ROBOCZE: Szczególny nie opuszcza Chóru) · test_choir_specials.gd"
-    },
-    {
-      "id": "choir_special:usurer",
-      "kind": "choir_special",
-      "params": [],
-      "status": "implemented",
-      "owner": "survivor",
-      "milestone": "M7",
-      "note": "Szczególny usurer na miejscu Szczególnego w Chórze (P2): souls_interest 5% Dusz co 60 s, max 25 – data/choir_specials.json; do końca życia (ROBOCZE: Szczególny nie opuszcza Chóru) · test_choir_specials.gd"
-    },
-    {
-      "id": "choir_special:gambler",
-      "kind": "choir_special",
-      "params": [],
-      "status": "implemented",
-      "owner": "survivor",
-      "milestone": "M7",
-      "note": "Szczególny gambler na miejscu Szczególnego w Chórze (P2): stat_mod trial_survive_add +5 (do końca życia) – data/choir_specials.json; do końca życia (ROBOCZE: Szczególny nie opuszcza Chóru) · test_choir_specials.gd"
-    },
-    {
-      "id": "choir_special:priest",
-      "kind": "choir_special",
-      "params": [],
-      "status": "implemented",
-      "owner": "survivor",
-      "milestone": "M7",
-      "note": "Szczególny priest na miejscu Szczególnego w Chórze (P2): stat_mod recruit_cost_mult ×0 (rekrutacja FREE – D89) – data/choir_specials.json; do końca życia (ROBOCZE: Szczególny nie opuszcza Chóru) · test_choir_specials.gd"
-    },
-    {
-      "id": "choir_special:heretic",
-      "kind": "choir_special",
-      "params": [],
-      "status": "implemented",
-      "owner": "survivor",
-      "milestone": "M7",
-      "note": "Szczególny heretic na miejscu Szczególnego w Chórze (P2): add_blood 10 co 60 s – data/choir_specials.json; istniejący typ (20.12, autor: wartości dowolne – ROBOCZE) · test_rare_victims.gd"
-    },
-    {
-      "id": "choir_special:peddler",
-      "kind": "choir_special",
-      "params": [],
-      "status": "implemented",
-      "owner": "survivor",
-      "milestone": "M7",
-      "note": "Szczególny peddler na miejscu Szczególnego w Chórze (P2): add_souls 10 co 60 s – data/choir_specials.json; istniejący typ (20.12, autor: wartości dowolne – ROBOCZE) · test_rare_victims.gd"
-    },
-    {
-      "id": "choir_special:succubus",
-      "kind": "choir_special",
-      "params": [],
-      "status": "implemented",
-      "owner": "survivor",
-      "milestone": "M7",
-      "note": "Szczególny succubus na miejscu Szczególnego w Chórze (P2): add_blood 5 + add_souls 5 co 60 s – data/choir_specials.json; istniejące typy (20.12, autor: wartości dowolne – ROBOCZE) · test_new_specials.gd"
     },
     {
       "id": "add_key",
@@ -885,10 +788,10 @@
       "id": "choir_remove_random",
       "kind": "instant",
       "params": [],
-      "status": "implemented",
+      "status": "planned",
       "owner": "survivor",
       "milestone": "M8",
-      "note": "Zgaszona Świeca: jeden zwykły członek Chóru (nie Szczególny) ucieka – strumień envelopes → choir_left {reason: snuffed}; pusty Chór → efekt nie działa (false) → FateCardDef.fallback_card (Sypki Piasek – mechaniki/10 ROBOCZE) · test_cards_effects.gd"
+      "note": "MARTWE od 21.12.2026 (Chór usunięty, kod wycięty) – wpis zostaje dla karty snuffed_candle (gra zastępczą); usuń razem z kartą (Projektant) · Zgaszona Świeca: jeden zwykły członek Chóru (nie Szczególny) ucieka – strumień envelopes → choir_left {reason: snuffed}; pusty Chór → efekt nie działa (false) → FateCardDef.fallback_card (Sypki Piasek – mechaniki/10 ROBOCZE) · test_cards_effects.gd"
     },
     {
       "id": "dismantle_weakest",

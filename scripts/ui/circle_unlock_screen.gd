@@ -1,15 +1,12 @@
-# Plansza odblokowania Kręgu (ScreenCircleUnlock) – MAKIETA (21.12.2026, życzenie autora): jak odblokowanie postaci,
+# Plansza odblokowania Kręgu (ScreenCircleUnlock) (21.12.2026, życzenie autora): jak odblokowanie postaci,
 # ale mini art Kręgu w ramie na środku, malowany pędzlem tym samym efektem co postacie
 # (CharPaintStage: najpierw całość w szarościach, potem kolor). Sztandar
 # `CIRCLE n · NAZWA` w lewym górnym rogu, pod obrazem napis NEW CIRCLE UNLOCKED i jedno zdanie opisu, w prawym
 # dolnym rogu tylko CONTINUE. Tło: ten sam mini art rozmyty i przygaszony – najpierw szary, potem w kolorze.
-# Klik / Enter / Esc / Spacja w trakcie malowania – obraz od razu gotowy; następne naciśnięcie →
-# `continue_pressed`.
-# Niepodpięta do logiki gry (bez GameAPI). „Ogranicz ruch” – przenikanie bez pędzla.
+# Klik / Enter / Esc / Spacja / pad w trakcie malowania – obraz od razu gotowy; następne naciśnięcie →
+# `continue_unlock` (ta sama kolejka plansz co postacie). „Ogranicz ruch” – przenikanie bez pędzla.
 class_name CircleUnlockScreen
 extends Control
-
-signal continue_pressed
 
 const MARGIN := 32
 const ART_POS := Vector2(400, 158)
@@ -158,7 +155,7 @@ func _continue() -> void:
 	if _art.busy():
 		_art.skip()
 	else:
-		continue_pressed.emit()
+		GameAPI.decide({"id": "continue_unlock"})
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -169,9 +166,8 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	var k := event as InputEventKey
-	if k == null or not k.pressed or k.echo or not is_visible_in_tree():
+	if not is_visible_in_tree() or event.is_echo():
 		return
-	if k.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_ESCAPE, KEY_SPACE]:
+	if event.is_action_pressed(&"ui_accept") or event.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_continue()

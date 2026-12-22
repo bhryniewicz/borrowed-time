@@ -45,9 +45,6 @@ func refresh() -> void:
 	if ch.has("crowd_level"):
 		_col.add_child(_level_row(&"icon_crowd", tr("UI_CROWD_LEVEL_FMT").format({"n": int(ch["crowd_level"]),
 			"max": int(ch.get("crowd_max", 0))}), null))
-	if ch.has("sieve_level"):
-		_col.add_child(_level_row(&"icon_sieve", tr("UI_SIEVE_LEVEL_FMT").format({"n": int(ch["sieve_level"]),
-			"max": int(ch.get("sieve_max", 0))}), null))
 	if ch.has("rare_pct"):
 		_col.add_child(_level_row(&"icon_weight_innocent", tr("UI_RARE_FMT").format(
 			{"p": TextFmt.fmt(ch["rare_pct"], "num")}), null))

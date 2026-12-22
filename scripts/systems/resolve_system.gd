@@ -70,8 +70,6 @@ const SRC_TRIAL := "trial"
 const SPARE_BLOCK_SOURCE: StringName = &"source"
 const SPARE_BLOCK_STREAK: StringName = &"streak"
 const SPARE_BLOCK_PENANCE_OFF: StringName = &"penance_off"
-## Q-325 (P-099 D2): raty zastapione Latami Naznaczonego w Chorze (victims.marked_choir_years_every_s > 0).
-const SPARE_BLOCK_CHOIR: StringName = &"choir"
 
 var effects: EffectSystem
 var streak: StreakSystem
@@ -477,20 +475,16 @@ func _marked_years(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSyste
 			if years != null:
 				years.add_years(amount, &"marked_kill")
 		&"spare":
-			if SurvivorSystem.marked_choir_on():
-				# Q-325 (P-103, P-099 D2): przelacznik wlaczony – ZAMIAST rat Lata daje Ocalony w Chorze
-				# (SurvivorSystem._marked_choir_tick); marked_resolved {outcome spare, stream false, spare_block choir}.
-				block = SPARE_BLOCK_CHOIR
-			else:
-				if years != null:
-					years.add_stream(float(DB.balance.get_value("victims.marked_spare_years_each", 0.0)),
-						float(DB.balance.get_value("victims.marked_spare_every_s", 0.0)),
-						int(DB.balance.get_value("victims.marked_spare_count", 0)),
-						&"marked_spare" if def.family == &"trial" else &"marked_penance", v.id)
-				stream = true
+			if years != null:
+				years.add_stream(float(DB.balance.get_value("victims.marked_spare_years_each", 0.0)),
+					float(DB.balance.get_value("victims.marked_spare_every_s", 0.0)),
+					int(DB.balance.get_value("victims.marked_spare_count", 0)),
+					&"marked_spare" if def.family == &"trial" else &"marked_penance", v.id)
+			stream = YearsSystem.enabled()
 	var d := {
 		"victim": v.id, "machine": m.id, "def": String(def.id), "family": String(def.family), "tier": def.tier,
-		"outcome": String(outcome), "years": amount if outcome == &"kill" else 0.0, "stream": stream,
+		"outcome": String(outcome), "years": amount if outcome == &"kill" and YearsSystem.enabled() else 0.0,
+		"stream": stream,
 		"stream_years": float(DB.balance.get_value("victims.marked_spare_years_each", 0.0))
 			* int(DB.balance.get_value("victims.marked_spare_count", 0)) if stream else 0.0,
 		"weight": String(v.weight_id),

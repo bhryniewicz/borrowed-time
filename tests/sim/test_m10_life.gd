@@ -8,6 +8,7 @@ const BotBloody := preload("res://scripts/sim/bots/bot_bloody.gd")
 
 
 func before_each() -> void:
+	DB.balance.override("levels.waves.1.1", 0)  # poziom bez konca: bez Kajdan od fal i bez wygranej
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
@@ -82,6 +83,7 @@ func _logged(seed: int, path: String) -> String:
 	# Bez dymkow przeniesionych z poprzedniego zycia (carry tylko po sand_out).
 	GameAPI.start_life({"seed": seed})
 	GameAPI.end_life(&"test")
+	preload("res://tests/fixtures/flow.gd").skip_unlocks()
 	EventBus.enable_log(path)
 	_life(BotBloody.new(seed), seed, 300.0)
 	EventBus.disable_log()

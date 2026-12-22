@@ -3,11 +3,9 @@
 # ze slotu `reel_i`, jak PerkStrip / ReelGrid), przyciemniony mnożnikiem; na nim glif postaci (`char_glyph_<id>`:
 # klucz, tasak, krzyż, trzy karty, zegar). Postać zablokowana – kamień prawie czarny i duży znak zapytania
 # (`char_glyph_unknown`). Wybór tylko klikiem w kamień (sygnał `picked`) – bez strzałek.
-# Stany (tylko Pal): zwykły – obrys `void` 2, cień `ink`; najechany – obrys `bone-shade`, kamień uniesiony o
-# HOVER_LIFT, jaśniejszy; wybrany – kamień pełnej jasności, obrys `bone` 3, uniesiony o SEL_LIFT, pod nim belka
-# `bone`. „Ogranicz ruch” – bez unoszenia (tylko obrys i belka). Nic nie liczy.
-# `press_fx` (wejście postaci, CharEnterFx) – wybrany kamień najpierw wciska się w posadzkę (PRESS_DY),
-# potem odskakuje w górę do SEL_LIFT.
+# Wybrany kamień = tylko miękkie światło dookoła, jak przy towarze w sklepie (aureola `char_stone_halo` ZA kamieniem,
+# decyzja autora 22.12.2026) – bez unoszenia, ramki i belki. Najechany – ta sama poświata, słabsza. Natężenie: `glow`.
+# „Ogranicz ruch” – poświata bez zanikania. Nic nie liczy.
 class_name CharStoneRow
 extends Control
 
@@ -18,32 +16,27 @@ const STONE := Vector2(104, 132)
 const GAP := 24
 const CHAMFER := 12.0
 const OUTLINE := 2.0
-const SEL_OUTLINE := 3.0
 const SHADOW := Vector2(5, 5)
-const HOVER_LIFT := 6.0
-const SEL_LIFT := 12.0
-const PRESS_DY := -5.0  # wciśnięcie poniżej spoczynku (px)
-const PRESS_IN_S := 0.05
-const PRESS_OUT_S := 0.22
-const BAR_H := 6.0
-const BAR_GAP := 10.0  # od dolnej krawędzi kamienia (w spoczynku) do belki wybranego
+const HALO_ID := &"char_stone_halo"
+const HALO_PAD := 44.0  # px aureoli wokół kamienia (gen_char_begin.py)
+const HALO_A := {1: 1.3, 2: 2.4}  # krycie aureoli wybranego: 1 – delikatne, 2 – wyraźne
+const HALO_HOVER := 0.45  # najechany – ułamek krycia wybranego
+const LIT := 1.03  # rozjaśnienie wybranego kamienia (jak ramka towaru w sklepie)
+const FADE_S := 0.12
 const GLYPH := 84.0
 const STONE_ID := &"side_panel_v6_top"
 const STONE_SLOTS := 9
-const DIM_IDLE := 0.42  # przyciemnienie kamienia (lerp bieli do `void-deep`): zwykły
-const DIM_HOVER := 0.22
+const DIM_IDLE := 0.2  # przyciemnienie kamienia (lerp bieli do `void-deep`)
 const DIM_LOCKED := 0.86
-const GLYPH_IDLE := 0.78  # jasność glifu niewybranego kamienia
 const GLYPH_PREFIX := "char_glyph_"
 const UNKNOWN_ID := &"char_glyph_unknown"
 
-## `false` – zablokowany kamień nie wygląda na klikalny (strzałka kursora, bez unoszenia).
+static var glow := 1  # natężenie poświaty (klucz HALO_A) – próbki do wyboru autora
+
+## `false` – zablokowany kamień nie wygląda na klikalny (strzałka kursora, bez poświaty).
 var locked_pickable := true
 
-var press_fx := false
-
-var _lift := SEL_LIFT  # uniesienie wybranego kamienia (animowane przy press_fx)
-var _press_tw: Tween
+var _halo: Array[float] = []  # bieżące krycie poświaty każdego kamienia
 var _items: Array = []  # [{id, unlocked}]
 var _sel := 0
 var _hover := -1
@@ -65,20 +58,23 @@ static func row_width(n: int) -> float:
 	return n * (STONE.x + OUTLINE * 2.0) + maxi(0, n - 1) * GAP
 
 
-## Wysokość pola rzędu (kamień z uniesieniem, obrysem, cieniem i belką).
+## Wysokość pola rzędu (kamień z obrysem i cieniem).
 static func row_height() -> float:
-	return SEL_LIFT + STONE.y + OUTLINE * 2.0 + BAR_GAP + BAR_H
+	return STONE.y + OUTLINE * 2.0 + SHADOW.y
 
 
 func set_items(items: Array, selected: int) -> void:
 	_items = items
 	_sel = selected
+	set_process(true)
 	for t in _tiles:
 		t.queue_free()
 	_tiles.clear()
 	size = Vector2(row_width(items.size()), row_height())
 	custom_minimum_size = size
+	_halo.clear()
 	for i in items.size():
+		_halo.append(0.0)
 		var t := Control.new()
 		t.name = "Stone_%s" % str((items[i] as Dictionary).get("id", i))
 		t.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -99,21 +95,35 @@ func _pickable(i: int) -> bool:
 
 func select(i: int) -> void:
 	_sel = i
-	if _press_tw != null:
-		_press_tw.kill()
-	_lift = SEL_LIFT
-	if press_fx and not Settings.reduce_motion:
-		_press_tw = create_tween()
-		_press_tw.tween_method(_set_lift, HOVER_LIFT, PRESS_DY, PRESS_IN_S)
-		_press_tw.tween_method(_set_lift, PRESS_DY, SEL_LIFT, PRESS_OUT_S).set_trans(Tween.TRANS_BACK) \
-			.set_ease(Tween.EASE_OUT)
 	_redraw()
 
 
-func _set_lift(v: float) -> void:
-	_lift = v
-	if _sel < _tiles.size():
-		_tiles[_sel].queue_redraw()
+## Docelowe krycie poświaty kamienia `i`.
+func _halo_to(i: int) -> float:
+	var full := float(HALO_A.get(glow, HALO_A[1]))
+	if i == _sel:
+		return full
+	return full * HALO_HOVER if i == _hover and _pickable(i) else 0.0
+
+
+func _process(delta: float) -> void:
+	var busy := false
+	for i in _halo.size():
+		var to := _halo_to(i)
+		_halo[i] = to if Settings.reduce_motion else move_toward(_halo[i], to, delta / FADE_S)
+		busy = busy or not is_equal_approx(_halo[i], to)
+	set_process(busy)
+	queue_redraw()
+
+
+## Poświaty rysuje rząd (pod wszystkimi kamieniami), żeby nie kładły się na sąsiadach.
+func _draw() -> void:
+	if not UiAssets.has(HALO_ID):
+		return
+	var tex := UiAssets.texture(HALO_ID)
+	for i in _tiles.size():
+		if _halo[i] > 0.0:
+			draw_texture(tex, _tiles[i].position - Vector2.ONE * HALO_PAD, Color(1.0, 1.0, 1.0, _halo[i]))
 
 
 func selected() -> int:
@@ -136,6 +146,7 @@ func _on_exit(i: int) -> void:
 
 
 func _redraw() -> void:
+	set_process(true)
 	for t in _tiles:
 		t.queue_redraw()
 
@@ -159,22 +170,14 @@ func _draw_tile(t: Control, i: int) -> void:
 	var it: Dictionary = _items[i]
 	var unlocked := bool(it.get("unlocked", false))
 	var sel := i == _sel
-	var hov := i == _hover and not sel
-	var lift := 0.0
-	if not Settings.reduce_motion:
-		lift = _lift if sel else (HOVER_LIFT if hov and _pickable(i) else 0.0)
-	var outer := Rect2(Vector2(0, SEL_LIFT - lift), STONE + Vector2.ONE * OUTLINE * 2.0)
-	# cień na posadzce zostaje w miejscu spoczynku – uniesiony kamień „odrywa się” od cienia
-	var rest := Rect2(Vector2(0, SEL_LIFT), outer.size)
-	var shadow := rest.position + Vector2(SHADOW.x, maxf(SHADOW.y, -lift))
-	t.draw_colored_polygon(_chamfer(Rect2(shadow, rest.size), CHAMFER + OUTLINE), Pal.INK)
-	var edge := Pal.BONE if sel else (Pal.BONE_SHADE if hov else Pal.VOID)
-	var ow := SEL_OUTLINE if sel else OUTLINE
-	t.draw_colored_polygon(_chamfer(outer, CHAMFER + OUTLINE), edge)
-	var inner := outer.grow(-ow)
+	var outer := Rect2(Vector2.ZERO, STONE + Vector2.ONE * OUTLINE * 2.0)
+	t.draw_colored_polygon(_chamfer(Rect2(SHADOW, outer.size), CHAMFER + OUTLINE), Pal.INK)
+	t.draw_colored_polygon(_chamfer(outer, CHAMFER + OUTLINE), Pal.VOID)
+	var inner := outer.grow(-OUTLINE)
 	var pts := _chamfer(inner, CHAMFER)
-	var dim := DIM_LOCKED if not unlocked else (0.0 if sel else (DIM_HOVER if hov else DIM_IDLE))
-	var tint := Color.WHITE.lerp(Pal.VOID_DEEP, dim)
+	var tint := Color.WHITE.lerp(Pal.VOID_DEEP, DIM_IDLE if unlocked else DIM_LOCKED)
+	var lit := LIT if sel else 1.0
+	tint = Color(tint.r * lit, tint.g * lit, tint.b * lit)
 	if _stone != null:
 		var src := SidePanelSlots.rect("reel_%d" % (i % STONE_SLOTS)).grow(-2.0)
 		var tsz := _stone.get_size()
@@ -189,9 +192,4 @@ func _draw_tile(t: Control, i: int) -> void:
 	if UiAssets.has(gid):
 		var tex := UiAssets.texture(gid, Vector2i(int(GLYPH), int(GLYPH)))
 		var gsz := Vector2(GLYPH, GLYPH)
-		var gc := Color.WHITE if sel or hov or not unlocked else Color(GLYPH_IDLE, GLYPH_IDLE, GLYPH_IDLE)
-		t.draw_texture_rect(tex, Rect2((inner.get_center() - gsz * 0.5).round(), gsz), false, gc)
-	if sel:
-		var bar := Rect2(Vector2(CHAMFER, rest.end.y + BAR_GAP), Vector2(outer.size.x - CHAMFER * 2.0, BAR_H))
-		t.draw_rect(Rect2(bar.position + Vector2(2, 2), bar.size), Pal.INK)
-		t.draw_rect(bar, Pal.BONE)
+		t.draw_texture_rect(tex, Rect2((inner.get_center() - gsz * 0.5).round(), gsz), false)

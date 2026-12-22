@@ -13,6 +13,8 @@
 #   wyprzedany / limit – ikona przygaszona (`DIM`) i kłódka przy cenie;
 # - najechanie: aureola `shop_slot_halo` ZA ramką (przygaszona, wersja c) + lekko rozjaśniona ramka, u dołu rozwija się
 #   od środka papirus `shop_parchment` z nazwą (· powód blokady) i opisem – bez ceny (cena stale na ramce).
+# - prawy górny róg pola: jedna tabliczka resetu sklepu (akcja `counter_reset`) – cena ikoną i liczbą, pod spodem
+#   powód blokady (`why_disabled`, np. pełna półka).
 # Klik w ramkę = kupno (`GameAPI.decide({"id": "buy_counter", "params": {"item": …}})`); udany zakup – krótki rozbłysk
 # aureoli. UI tylko czyta (`GameAPI.available_actions()`, `Run.snapshot()`), nic nie liczy. Piasek płynie (D237).
 # „Ogranicz ruch” – bez przejść.
@@ -41,6 +43,7 @@ const TIP_OPEN_S := 0.15
 ## Okno ramki: ikona towaru wpasowana z marginesem.
 const ICON_INSET := Vector2(10, 8)
 const RARE_S := 1.0
+const RESET_SIZE := Vector2(300, 75)
 ## Przygaszenie zamkniętego towaru (mnożnik koloru – token `flesh-dark`).
 const DIM := Pal.FLESH_DARK
 ## Ikony walut ceny (klucz `cost` akcji → id grafiki); `sand_s` – piasek `m:ss`.
@@ -51,6 +54,9 @@ const COST_ICONS := [["blood", &"icon_blood"], ["souls", &"icon_soul"], ["scrap"
 
 var _field: Control
 var _row: Control
+var _reset: PlaqueButton
+var _reset_col: VBoxContainer
+var _reset_act: Dictionary = {}
 var _geo: Dictionary = {}
 var _items: Array[Dictionary] = []  # wystawione towary: {key, name, desc, art, cost, act, why}
 var _slots: Array[Dictionary] = []  # {key, ctrl, frame, halo}
@@ -93,6 +99,7 @@ func _ready() -> void:
 	_field.add_child(bg)
 	_row = _layer("Row")
 	_build_tip()
+	_build_reset()
 	ScreenBanner.attach(_field, "SCREEN_TITLE_SHOP")  # sztandar nazwy ekranu (lewy górny róg)
 	TabBits.watch(_on_event)
 	refresh.call_deferred()
@@ -147,11 +154,12 @@ func refresh() -> void:
 		return
 	_read()
 	var sig := str(_items.map(func(it: Dictionary) -> String:
-		return "%s:%s:%s" % [it["key"], str(it["cost"]), str(it["why"])]))
+		return "%s:%s:%s" % [it["key"], str(it["cost"]), str(it["why"])])) + str(_reset_act)
 	if sig == _sig:
 		return
 	_sig = sig
 	_fill_row()
+	_fill_reset()
 	if _hover_key != "" and _slot_index(_hover_key) >= 0:
 		_apply_hover(_hover_key, true)  # przebudowa pod kursorem – stan najechania zostaje
 	else:
@@ -168,7 +176,10 @@ func _read() -> void:
 	for it: Dictionary in (Run.snapshot().get("counter", {}) as Dictionary).get("items", []):
 		by_item[str(it.get("id", ""))] = it
 	var by_act := {}
+	_reset_act = {}
 	for a: Dictionary in acts:
+		if a["id"] == &"counter_reset":
+			_reset_act = a
 		var p: Dictionary = a.get("params", {})
 		if a["id"] == &"buy_counter" and p.size() == 1:
 			by_act[str(p.get("item", ""))] = a
@@ -386,6 +397,56 @@ func _slot_index(key: String) -> int:
 		if str(_slots[i]["key"]) == key:
 			return i
 	return -1
+
+
+# --- reset sklepu --------------------------------------------------------------------------------------------------
+
+func _build_reset() -> void:
+	_reset_col = UiBits.vbox(0)
+	_reset_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_reset = PlaqueButton.with_content(_reset_col, int(RESET_SIZE.y), false, false)
+	_reset.name = "Reset"
+	_reset.custom_minimum_size.x = RESET_SIZE.x
+	_reset.focus_mode = Control.FOCUS_NONE
+	_reset.pressed.connect(_on_reset)
+	_field.add_child(_reset)
+	_reset.minimum_size_changed.connect(func() -> void: _place_reset.call_deferred())
+
+
+## Napis i cena w jednym wierszu, pod nimi powód blokady.
+func _fill_reset() -> void:
+	_reset.visible = not _reset_act.is_empty()
+	if _reset_act.is_empty():
+		return
+	var on := bool(_reset_act.get("enabled", false))
+	var why := "" if on else str(_reset_act.get("why_disabled", ""))
+	_reset.disabled = not on
+	UiBits.clear(_reset_col)
+	var row := UiBits.hbox(14)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_child(_shadowed(tr(str(_reset_act.get("label_key", ""))), &"LabelTitle", Pal.BONE if on else Pal.FLESH))
+	for ci: Array in COST_ICONS:
+		var v := float((_reset_act.get("cost", {}) as Dictionary).get(str(ci[0]), 0.0))
+		if v > 0.0:
+			_price_pair(row, [ci[0], ci[1], v], why, not on, false)
+	_reset_col.add_child(row)
+	if why != "":
+		var w := _shadowed(tr("WHY_%s" % why.to_upper()), &"LabelLabel", Pal.FLESH)
+		w.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_reset_col.add_child(w)
+	_place_reset.call_deferred()
+
+
+## Prawy górny róg pola gry; szerokość rośnie z treścią.
+func _place_reset() -> void:
+	_reset.size = _reset.get_combined_minimum_size().max(RESET_SIZE)
+	_reset.position = Vector2(_field.size.x - MARGIN - _reset.size.x, MARGIN)
+
+
+func _on_reset() -> void:
+	GameAPI.decide({"id": "counter_reset"})
+	_sig = ""
+	refresh()
 
 
 # --- najechanie, papirus, zakup -----------------------------------------------------------------------------------

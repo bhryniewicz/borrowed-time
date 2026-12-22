@@ -447,7 +447,7 @@
         },
         {
           "key": "TUT_FIRST_BACKROOM_2",
-          "hint_target": "room_choir"
+          "hint_target": "room_map"
         },
         {
           "key": "TUT_FIRST_BACKROOM_3",
@@ -694,51 +694,6 @@
         {
           "key": "TUT_FIRST_SURVIVOR_2",
           "hint_target": "survivor_card"
-        }
-      ]
-    },
-    {
-      "flag": "FIRST_AUTO_CHOIR",
-      "key": "TUT_FIRST_AUTO_CHOIR",
-      "event": "survivor_auto_routed",
-      "delay_s": 0,
-      "milestone": "M6",
-      "match": {
-        "to": "choir"
-      },
-      "priority": 10,
-      "screen": "any",
-      "hint_target": "choir",
-      "skippable": true,
-      "once_per": "game",
-      "modal": false
-    },
-    {
-      "flag": "FIRST_CHOIR",
-      "key": "TUT_FIRST_CHOIR",
-      "event": "choir_joined",
-      "delay_s": 1,
-      "milestone": "M6",
-      "priority": 10,
-      "screen": "any",
-      "hint_target": "choir",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "args": {
-        "n": [
-          "survivors.choir_income",
-          "int"
-        ],
-        "s": [
-          "survivors.choir_every_s",
-          "int"
-        ]
-      },
-      "steps": [
-        {
-          "key": "TUT_FIRST_CHOIR",
-          "hint_target": "choir"
         }
       ]
     },
@@ -1495,46 +1450,6 @@
           "hint_target": "build_confirm"
         }
       ]
-    },
-    {
-      "flag": "FIRST_ROOM_CHOIR",
-      "key": "TUT_FIRST_ROOM_CHOIR_1",
-      "event": "screen_opened",
-      "delay_s": 0,
-      "milestone": "D250",
-      "match": {
-        "id": "choir"
-      },
-      "priority": 15,
-      "screen": "choir",
-      "hint_target": "choir",
-      "skippable": true,
-      "once_per": "game",
-      "modal": true,
-      "steps": [
-        {
-          "key": "TUT_FIRST_ROOM_CHOIR_1",
-          "hint_target": "choir"
-        },
-        {
-          "key": "TUT_FIRST_ROOM_CHOIR_2",
-          "hint_target": "choir_tiles"
-        },
-        {
-          "key": "TUT_FIRST_ROOM_CHOIR_3",
-          "hint_target": "choir_threshold"
-        }
-      ],
-      "args": {
-        "n": [
-          "survivors.choir_income",
-          "int"
-        ],
-        "s": [
-          "survivors.choir_every_s",
-          "int"
-        ]
-      }
     },
     {
       "flag": "FIRST_ROOM_ALEMBIC",

@@ -3,3 +3,4 @@
 - [Slot prototyp 14.12](slot-prototyp-14-12.md) — slot: model A/B/C/D + Bęben Zsypu; 15.12 A1 profile Maszyn; A3 postacie ±10 pp; A2 combo (suma mnożników, śnieżka startu, dżokery za tanie)
 - [Czas gracza 17.12](czas-gracza-17-12.md) — kładzenie = taśma 10/min, auto-kładzenie ±, automat −35…−50% życia (sink), Kajdany 3/37, skok 5:00; sonda w sim/sonda/
 - [Schematy z bonusu 21.12](schematy-z-bonusu-21-12.md) — boty grają na automacie, schemat 0,40%/spin (huge2) vs 0,047% (huge3), automat −13% życia przy 30 s/spin, regresja automat; otwarte: test ransom
+- [Bonus 4–5% 21.12](bonus-4-5-22-12.md) — A: linia czaszek + waga 3,7 = 4,66%; schemat 1 na 69 obrotów, zwrot 0,72 → 1,77; wild podwaja bonus

@@ -10,7 +10,6 @@ var rec: RefCounted = null
 func before_each() -> void:
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
-	DB.balance.override("survivors.choir_enabled", true)  # 21.12.2026: Chor wylaczony w danych
 	Meta.reset()
 	GameAPI.start_life({"seed": 41})
 	rec = Recorder.new(["victim_died", "victim_spared", "trial_resolved", "trophy_dropped", "survivor_appeared",
@@ -268,7 +267,7 @@ func test_trophy_roll_on_loot_stream() -> void:
 	assert_eq(Rng.state()["streams"]["loot"], before, "Wyrok tier I: szansa 0 – bez losowania")
 
 
-func test_survivor_card_then_choir() -> void:
+func test_survivor_appears_on_card() -> void:
 	var m: MachineSystem.MachineInst = Run.machines.instances[0]
 	for i in 100:
 		_run_cycle(m, &"medium")
@@ -276,11 +275,7 @@ func test_survivor_card_then_choir() -> void:
 	assert_gt(appeared.size(), 0)
 	assert_eq(appeared[0]["to"], "card", "M6: karta przy Maszynie")
 	GameAPI.advance(DB.balance.s_to_ticks(float(DB.balance.get_value("survivors.decide_s", 0))) + 1)
-	assert_eq(Run.choir_count, mini(appeared.size(), 3), "Chor: max 3 miejsca (P2)")
-	var souls := Run.souls
-	Run.survivors.choir_ticks = DB.balance.s_to_ticks(20.0) - 1
-	GameAPI.advance(1)
-	assert_eq(Run.souls - souls, 5 * Run.choir_count, "+5 Dusz / 20 s za czlonka")
+	assert_eq(Run.survivors.cards.size(), 0, "karty rozeszly sie po czasie")
 
 
 func test_profile_counts() -> void:

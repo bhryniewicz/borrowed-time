@@ -1,7 +1,7 @@
 # Headless zycie dla symulacji (F12). Nie laduje main.tscn; autoloady sa gotowe po pierwszej klatce.
 # godot --headless --path . -s scripts/sim/headless_runner.gd -- --sim --seed=42 --lives=3 --bot=random \
 #   --log-events=out.jsonl --override=time.tick_seconds=0.1 --overrides=f.json --meta=profile.json \
-#   --override-def=machines/<id>.<pole>=v --character=condemned --circle=1 [--bot-seed=N] [--max-ticks=24000]
+#   --override-def=machines/<id>.<pole>=v --character=condemned --circle=1 --level=1 [--bot-seed=N] [--max-ticks=24000]
 #   [--verbose] [--allow-debug] [--allow-locked]
 # Wynik: ostatnia linia stdout = JSON (ok, seed, bot, lives[summary], meta, overrides).
 # Kody: 0 OK, 1 blad skryptu, 2 zle argumenty, 3 blad pliku. Opis: docs/mechaniki/symulacja.md.

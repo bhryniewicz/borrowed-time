@@ -15,7 +15,9 @@ extends Node
 ## M11: sceny ekranow przeplywu (Grafik) – id = GameAPI.SCREEN_*.
 const FLOW_SCREENS := {
 	&"character_unlock": "res://scenes/screens/character_unlock/character_unlock.tscn",
+	&"circle_unlock": "res://scenes/screens/level_select/circle_unlock.tscn",
 	&"character_select": "res://scenes/screens/character_select/character_select.tscn",
+	&"level_select": "res://scenes/screens/level_select/level_select.tscn",
 	&"pact_choice": "res://scenes/screens/pact_choice/pact_choice.tscn",
 }
 ## M12: ekrany menu (Grafik, kamien §5) – id -> scena.
@@ -28,7 +30,8 @@ const MENU_SCREENS := {
 	&"credits": "res://scenes/screens/menu/credits.tscn",
 }
 ## Ekrany, ktorych Esc nie zdejmuje w routerze (obsluga w main.gd: pauza → resume, menu glowne – nic).
-const ESC_LOCKED: Array[StringName] = [&"content_warning", &"intro", &"main_menu", &"pause_menu"]
+const ESC_LOCKED: Array[StringName] = [&"content_warning", &"intro", &"main_menu", &"pause_menu",
+	&"character_select"]
 const DEBUG_KEYS := {
 	KEY_F1: &"debug_add_sand", KEY_F2: &"debug_remove_sand", KEY_F3: &"debug_pause", KEY_F4: &"debug_end_life",
 	KEY_F6: &"debug_end_life", KEY_F7: &"debug_add_scars", KEY_F8: &"debug_add_key", KEY_F9: &"debug_add_crystals",
@@ -56,6 +59,7 @@ func _ready() -> void:
 	for id2: StringName in MENU_SCREENS:
 		router.register(id2, MENU_SCREENS[id2])
 	router.esc_locked = ESC_LOCKED
+	LevelEnterFlow.attach(self)
 	router.show(&"cellar")
 	EventBus.life_settled.connect(_on_life_settled)
 	EventBus.screen_opened.connect(_on_screen_opened)
@@ -97,8 +101,7 @@ func _start_life_now() -> void:
 	var life_seed := Rng.random_seed()
 	if Settings.debug_log:
 		EventBus.enable_log("user://logs/%d.jsonl" % life_seed)
-	# M11: swieze konto (1 postac, Krag < V) – next_life startuje od razu Skazancem z tym seedem.
-	GameAPI.decide({"id": "next_life", "params": {"seed": life_seed}})
+	GameAPI.decide({"id": "begin_life", "params": {"seed": life_seed}})
 
 
 func _has_scene(id: StringName) -> bool:
@@ -151,6 +154,8 @@ func _on_life_settled(summary: Dictionary) -> void:
 	router.show(&"life_summary", summary)
 	if GameAPI.between_screen == GameAPI.SCREEN_CHARACTER_UNLOCK:
 		_show_flow(GameAPI.SCREEN_CHARACTER_UNLOCK, {"character": String(GameAPI.pending_unlocks[0])})
+	elif GameAPI.between_screen == GameAPI.SCREEN_CIRCLE_UNLOCK:
+		_show_flow(GameAPI.SCREEN_CIRCLE_UNLOCK, {"circle": GameAPI.pending_circles[0]})
 
 
 func _on_screen_opened(p: Dictionary) -> void:
@@ -182,10 +187,12 @@ func _show_flow(id: StringName, args: Dictionary) -> void:
 		return
 	push_warning("main: brak sceny %s – krok %s pominiety akcja logiki" % [FLOW_SCREENS[id], id])
 	match id:
-		GameAPI.SCREEN_CHARACTER_UNLOCK:
+		GameAPI.SCREEN_CHARACTER_UNLOCK, GameAPI.SCREEN_CIRCLE_UNLOCK:
 			GameAPI.decide.call_deferred({"id": "continue_unlock"})
 		GameAPI.SCREEN_CHARACTER_SELECT:
-			GameAPI.decide.call_deferred({"id": "begin_life", "params": {"character": args2["selected"]}})
+			GameAPI.decide.call_deferred({"id": "choose_character", "params": {"character": args2["selected"]}})
+		GameAPI.SCREEN_LEVEL_SELECT:
+			GameAPI.decide.call_deferred({"id": "begin_life"})
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -197,6 +204,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 	if event.is_action_pressed(&"toggle_fullscreen"):
 		Settings.set_value(&"fullscreen", not Settings.fullscreen)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed(&"ui_cancel") and router.current() == GameAPI.SCREEN_CHARACTER_SELECT:
+		# Esc z wyboru postaci: ekran spod spodu (podsumowanie) albo menu glowne (logika musi wrocic do stanu menu).
+		router.back()
+		if router.current() == &"main_menu":
+			GameAPI.enter_main_menu()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed(&"ui_cancel"):
 		# Esc na ekranie bazowym w zyciu = menu pauzy; w menu pauzy = RESUME (router tego ekranu nie zdejmuje).

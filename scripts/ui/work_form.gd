@@ -1,14 +1,14 @@
-# WorkForm – druk firmy UNDEVIL INC. (papirus „wersja C”, decyzja autora 21.12.2026): kartka z bloczka zleceń ze
-# spinaczem, paskiem nagłówka, linijkami co 28 px i postrzępioną perforacją. Papier = ilustracja (filtr liniowy, id
+# WorkForm – druk firmy UNDEVIL INC. (papirus „wersja C”, decyzja autora 21.12.2026): kartka z bloczka zleceń z
+# paskiem nagłówka, linijkami co 28 px i postrzępioną perforacją. Papier = ilustracja (filtr liniowy, id
 # `form_<kind>_page` + `form_<kind>_foot`, gen: art/v3/gen_work_form.py): strona jest ucinana na linijce `rows`,
 # pod nią stopka (szew chowa się pod nadrukowaną kreską). Teksty = UI pikselowe (tokeny Pal).
-# Rodzaje: `choice` 400 px (pole opłaty, podpis, miejsce na pieczątkę), `list` 344 px (sama lista).
+# Rodzaje: `choice` 430 px (tytuł, prostokątne pole na pieczątkę), `list` 344 px (sam pasek i lista). Bez spinaczy.
 # Treść dokładają klasy pochodne / rodzic do `body()` w prostokąt x TEXT_X … text_right(), wiersze `row_y(i)`.
 class_name WorkForm
 extends Control
 
 const ROW := 28.0
-const HEAD_H := 118.0
+const HEAD_H := {&"choice": 100.0, &"list": 62.0}
 const SEAM := 6.0
 const MAX_ROWS := 20
 const TEXT_X := 60.0
@@ -25,14 +25,13 @@ var _page: Texture2D
 var _foot: Texture2D
 var _sheet: Control  # papier z treścią (przesuwany przy wysuwaniu)
 var _paper: Control
-var _title: Label
 
 
 func _init(form_kind := &"choice") -> void:
 	kind = form_kind
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_page = UiAssets.texture(StringName("form_%s_page" % kind), Vector2i(400, 684))
-	_foot = UiAssets.texture(StringName("form_%s_foot" % kind), Vector2i(400, 130))
+	_page = UiAssets.texture(StringName("form_%s_page" % kind), Vector2i(430, 666))
+	_foot = UiAssets.texture(StringName("form_%s_foot" % kind), Vector2i(430, 160))
 	_sheet = Control.new()
 	_sheet.name = "Sheet"
 	_sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -46,13 +45,12 @@ func _init(form_kind := &"choice") -> void:
 	_resize()
 
 
-## Nagłówek druku: symbol formularza, wiersz „kogo dotyczy” / numer, tytuł.
-func set_head(form_no: String, subject: String, number: String, title: String) -> void:
+## Nagłówek druku: firma i symbol formularza na czerwonym pasku, pod nim tytuł (tylko `choice`).
+func set_head(form_no: String, title := "") -> void:
 	text(tr("UI_FORM_COMPANY"), &"LabelLabel", Pal.BONE, Rect2(TEXT_X, 23, text_w(), 24))
 	_right(text(form_no, &"LabelLabel", Pal.BONE_SHADE, Rect2(TEXT_X, 23, text_w(), 24)))
-	text(subject, &"LabelLabel", Pal.FLESH_DARK, Rect2(TEXT_X, 52, text_w(), 22))
-	_right(text(number, &"LabelLabel", Pal.FLESH_DARK, Rect2(TEXT_X, 52, text_w(), 22)))
-	_title = text(title, &"LabelTitle", Pal.VOID, Rect2(TEXT_X, 74, text_w(), 30))
+	if title != "":
+		text(title, &"LabelTitle", Pal.VOID, Rect2(TEXT_X, 56, text_w(), 30))
 
 
 func body() -> Control:
@@ -64,7 +62,7 @@ func text_w() -> float:
 
 
 func row_y(i: int) -> float:
-	return HEAD_H + ROW * float(i)
+	return float(HEAD_H[kind]) + ROW * float(i)
 
 
 ## Górna krawędź stopki (kreska pod ostatnią linijką).

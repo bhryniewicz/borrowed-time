@@ -1,6 +1,7 @@
 extends GutTest
 # M9 §12 (headless): konto pozne + bot krwawy, przyspieszone lata z czasu (--override years.time_rates) – zycie
-# dochodzi do Sceny Demona i drugiego Progu (wygrana) w jednym zyciu; Krag II odblokowany i automatycznie w nastepnym;
+# (Lata – stara mechanika, years.enabled true) dochodzi do Sceny Demona i drugiego Progu (wygrana) w jednym zyciu;
+# Krag II odblokowany i automatycznie w nastepnym;
 # determinizm (ten sam seed -> identyczny JSONL). Kajdany z fixture (format data/shackles/).
 
 const TMP := preload("res://tests/tmp_paths.gd")
@@ -13,6 +14,7 @@ const FAST_RATES := [[0, 60.0]]
 
 
 func before_each() -> void:
+	DB.balance.override("years.enabled", true)  # 21.12.2026: Lata wylaczone w danych – test starej mechaniki
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()

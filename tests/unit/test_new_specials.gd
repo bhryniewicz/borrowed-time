@@ -31,7 +31,6 @@ func test_loaded_and_valid() -> void:
 		assert_eq(String(d.art_id), "victim_%s" % d.special_id)
 		assert_eq(d.name_key, "VICTIM_SPECIAL_%s_NAME" % String(d.special_id).to_upper())
 		assert_ne(tr(d.name_key), d.name_key, "klucz w strings.csv")
-		assert_false(DB.choir_special(d.special_id).is_empty(), "wpis w choir_specials.json")
 	assert_eq(DB.validate().filter(func(e: String) -> bool: return e.contains("special_heretic") \
 		or e.contains("special_peddler") or e.contains("heretic") or e.contains("peddler") \
 		or e.contains("succubus")), [])
@@ -85,17 +84,6 @@ func test_succubus_values() -> void:
 	assert_eq(d.trial_points_add, -20)
 	assert_true(d.glow)
 	assert_eq(d.art_id, &"victim_succubus")
-	var cs: Dictionary = DB.choir_special(&"succubus")
-	var types := []
-	for e: Dictionary in cs["effects"]:
-		types.append(String(e["type"]))
-		var status := ""
-		for c: Dictionary in DB.effects:
-			if String(c.get("id", "")) == String(e["type"]):
-				status = String(c.get("status", ""))
-		assert_eq(status, "implemented", String(e["type"]))
-	assert_eq(types, ["add_blood", "add_souls"])
-	assert_ne(tr("CHOIR_SPECIAL_SUCCUBUS_DESC"), "CHOIR_SPECIAL_SUCCUBUS_DESC")
 
 
 func test_rare_share_sum_unchanged() -> void:

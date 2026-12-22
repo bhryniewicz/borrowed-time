@@ -2,8 +2,9 @@
 """Teczki Kręgów i druki zleceń – ekran wyboru poziomu (Grafik, 21.12.2026 – ROBOCZE).
 
 Wyjście (assets/ui/level_select/), każda grafika z marginesem M = 12 px na cień:
-  level_folder.png        364×412 – otwarta teczka: karton, zakładka po lewej, brzeg kartek w środku,
-  level_folder_sealed.png 364×412 – teczka zaplombowana: ciemny karton, sznur na krzyż, naklejka na `????`,
+  level_folder.png        364×412 – otwarta teczka: ciemny, zgaszony karton, zakładka po lewej,
+  level_folder_doc.png    178×174 – dokument schowany w teczce; gra rysuje go pod spodem i wysuwa u góry po prawej,
+  level_folder_sealed.png 364×412 – teczka zaplombowana: ciemny karton, sznur na krzyż przez środek,
   level_order_sheet.png   564×804 – pionowy druk zlecenia (papier jak undevil_work_order), bez tekstów.
 Teksty, mini art, pieczątki i kłódkę rysuje gra.
 Użycie: python3 art/v3/gen_level_orders.py
@@ -86,16 +87,12 @@ def folder(sealed):
     body = box(xx, yy, M, M + 32, M + 340, M + 388) + wob
     back = np.maximum(tab, body)
     a = np.clip(back / 1.2, 0, 1)
-    tint = (0.30, 0.285, 0.33) if sealed else (0.60, 0.47, 0.43)
+    tint = (0.30, 0.285, 0.33) if sealed else (0.285, 0.225, 0.24)
     layers = [((0, 0, 0), shadow(a)), (card(w, h, back, tint, 41 if sealed else 31), a)]
     if not sealed:
-        # kartki wystające zza przedniej okładki i fałda pod zakładką
-        for k, c in enumerate((0.62, 0.72)):
-            p = np.clip(box(xx, yy, M + 176 - k * 6, M + 22 + k * 5, M + 330 - k * 4, M + 60), 0, 1)
-            layers.insert(1, (np.array([1, 0.88, 0.85]) * c, p))
         layers.append(((0.08, 0.05, 0.06), 0.45 * np.exp(-((yy - M - 36) / 1.4) ** 2) * a))
     else:
-        for c0, ax in ((M + 170, xx), (M + 150, yy)):  # sznur na krzyż
+        for c0, ax in ((M + 170, xx), (M + 210, yy)):  # sznur na krzyż
             d = np.abs(ax - c0)
             other = yy if ax is xx else xx
             on = a * np.clip(body, 0, 1)
@@ -103,11 +100,22 @@ def folder(sealed):
             tw = 0.5 + 0.5 * np.sin((other + (ax - c0) * 1.4) * 0.75)
             rope = (0.34 + 0.30 * tw) * np.clip(1 - (d / 6.5) ** 2, 0, 1) ** 0.5
             layers.append((rope[..., None] * np.array([1.0, 0.80, 0.76]), np.clip(5.5 - d, 0, 1) * on))
-        lab = box(xx, yy, M + 58, M + 252, M + 282, M + 316) + 2 * (noise(w, h, 9, 8) - 0.5)
-        la = np.clip(lab / 1.2, 0, 1)
-        layers += [((0, 0, 0), shadow(la, 2, 4, 1.5, 0.5)),
-                   (card(w, h, lab, (0.50, 0.44, 0.45), 51), la)]
     save("level_folder_sealed.png" if sealed else "level_folder.png", layers, (h, w))
+
+
+def doc():
+    """Kartka z zapisanymi wierszami; dół chowa się za okładką."""
+    w, h = 154 + 2 * M, 150 + 2 * M
+    xx, yy = grid(w, h)
+    d = box(xx, yy, M, M, M + 154, M + 150) + 1.2 * (noise(w, h, 14, 61) - 0.5)
+    a = np.clip(d / 1.2, 0, 1)
+    layers = [((0, 0, 0), shadow(a)), (card(w, h, d, (0.60, 0.50, 0.49), 62), a)]
+    for k, n in enumerate((60, 126, 112, 122, 90, 118)):  # nagłówek i wiersze pisma
+        y0 = M + 9 + k * 9
+        on = np.clip(box(xx, yy, M + 14, y0, M + 14 + n, y0 + (4 if k == 0 else 2)), 0, 1)
+        gaps = 1.0 if k == 0 else (noise(w, h, 7, 70 + k) > 0.30)
+        layers.append(((0.35, 0.10, 0.12) if k == 0 else (0.16, 0.13, 0.15), 0.8 * on * gaps))
+    save("level_folder_doc.png", layers, (h, w))
 
 
 def sheet():
@@ -131,4 +139,5 @@ def sheet():
 if __name__ == "__main__":
     folder(False)
     folder(True)
+    doc()
     sheet()

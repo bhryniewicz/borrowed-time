@@ -6,6 +6,7 @@ const Fx := preload("res://tests/fixtures/shackle_fixtures.gd")
 
 
 func before_each() -> void:
+	DB.balance.override("years.enabled", true)  # 21.12.2026: Lata wylaczone w danych – test starej mechaniki
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
@@ -25,12 +26,12 @@ func _life(circle: int) -> YearsSystem:
 	return Run.years_sys
 
 
-func test_seven_circles() -> void:
-	assert_eq(DB.circle_count(), 7)
+func test_nine_circles() -> void:
+	assert_eq(DB.circle_count(), 9)
 	var th: Array = []
-	for n in range(1, 8):
+	for n in range(1, 10):
 		th.append(int(DB.circle(n)["threshold"]))
-	assert_eq(th, [100, 125, 150, 175, 200, 225, 250])
+	assert_eq(th, [100, 125, 150, 175, 200, 225, 250, 275, 300])
 
 
 func test_inherit() -> void:

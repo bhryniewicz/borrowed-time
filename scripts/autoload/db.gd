@@ -15,15 +15,16 @@ const EFFECTS_PATH := "res://data/effects_catalog.json"
 const TUTORIAL_PATH := "res://data/tutorial.json"
 const COUNTER_ITEMS_PATH := "res://data/counter_items.json"
 const SACRIFICES_PATH := "res://data/sacrifices.json"
-## M6: tabela Alembiku (P3) i efekty Szczegolnych w Chorze (P2; zrodlo M7).
+## M6: tabela Alembiku (P3).
 const ALEMBIC_TABLE_PATH := "res://data/alembic_table.json"
-const CHOIR_SPECIALS_PATH := "res://data/choir_specials.json"
 ## M7: rodzaje Trofeow (Z1, Z2) i poziomy Tlumu (O2).
 const TROPHIES_PATH := "res://data/trophies.json"
 const CHUTE_UPGRADES_PATH := "res://data/chute_upgrades.json"
 const CHUTE_PATHS: Array[StringName] = [&"crowd"]
 ## M9: Kregi (L5) – data/circles.json -> "circles"; DB.circle(n) scala dziedziczone pola + balance.json → circles.<n>.
 const CIRCLES_PATH := "res://data/circles.json"
+## 21.12.2026: poziomy trudnosci Kregow (LevelSystem) – fale, tempo piasku, progi Kajdan.
+const LEVELS_PATH := "res://data/levels.json"
 ## Wynik Alembiku, ktory nie jest krysztalem (Dusze × survivors.alembic_souls_mult).
 const ALEMBIC_SOULS: StringName = &"souls_x3"
 const ALEMBIC_KINDS: Array[StringName] = [&"common", &"special", &"innocent"]
@@ -43,6 +44,8 @@ var balance: Balance = null
 var defs: Dictionary = {}
 ## Wpisy z data/stats.json -> "stats".
 var stats: Array = []
+## id statu -> wpis (szybki odczyt pol dead / owner – EffectSystem.is_dead_stat).
+var stat_index: Dictionary = {}
 ## Wpisy z data/effects_catalog.json -> "effects".
 var effects: Array = []
 ## Wpisy z data/tutorial.json -> "entries" (TutorialSystem).
@@ -55,14 +58,15 @@ var intro: Array = []
 ## (D249, data/sacrifices.json -> "parts", BackroomSystem).
 var counter_items: Array = []
 var sacrifices: Array = []
-## M6: rodzaj Ocalonego -> {wynik: waga %} (data/alembic_table.json -> "tables"); efekty Szczegolnych w Chorze.
+## M6: rodzaj Ocalonego -> {wynik: waga %} (data/alembic_table.json -> "tables").
 var alembic_tables: Dictionary = {}
-var choir_specials: Array = []
 ## M7: data/trophies.json -> "kinds" (TrophySystem); data/chute_upgrades.json -> {crowd: [poziom]}.
 var trophy_kinds: Array = []
 var chute_upgrades: Dictionary = {}
 ## M9: data/circles.json -> "circles" (posortowane po id).
 var circles: Array = []
+## data/levels.json (caly slownik: levels, circles, shackle_wave_pcts) – czyta LevelSystem.
+var levels: Dictionary = {}
 ## "kategoria/id" -> {pole -> wartosc}; stosowane po scan().
 var _def_overrides: Dictionary = {}
 
@@ -75,15 +79,19 @@ func _ready() -> void:
 func reload() -> void:
 	load_balance()
 	stats = _load_list(STATS_PATH, "stats")
+	stat_index = {}
+	for st: Variant in stats:
+		if st is Dictionary:
+			stat_index[StringName(str((st as Dictionary).get("id", "")))] = st
 	effects = _load_list(EFFECTS_PATH, "effects")
 	tutorial = _load_list(TUTORIAL_PATH, "entries")
 	audio = _load_whole(AUDIO_PATH)
 	intro = _load_list(INTRO_PATH, "slides")
 	counter_items = _load_list(COUNTER_ITEMS_PATH, "items")
 	sacrifices = _load_list(SACRIFICES_PATH, "parts")
-	choir_specials = _load_list(CHOIR_SPECIALS_PATH, "specials")
 	alembic_tables = _load_dict(ALEMBIC_TABLE_PATH, "tables")
 	trophy_kinds = _load_list(TROPHIES_PATH, "kinds")
+	levels = _load_whole(LEVELS_PATH)
 	circles = _load_list(CIRCLES_PATH, "circles")
 	circles.sort_custom(func(a: Variant, b: Variant) -> bool: return int(a.get("id", 0)) < int(b.get("id", 0)))
 	chute_upgrades = {}
@@ -178,14 +186,6 @@ func alembic_weights(kind: StringName) -> Dictionary:
 		for r2: Variant in ov:
 			out[String(r2)] = float(ov[r2])
 	return out
-
-
-## M6: wpis Szczegolnego w Chorze ({} = brak).
-func choir_special(special: StringName) -> Dictionary:
-	for e: Variant in choir_specials:
-		if e is Dictionary and StringName(str(e.get("special", ""))) == special:
-			return e
-	return {}
 
 
 ## Pozycja Lady po id ({} = brak).
@@ -425,6 +425,7 @@ func validate() -> Array[String]:
 	out.append_array(_validate_m9())
 	out.append_array(_validate_m10())
 	out.append_array(_validate_m11())
+	out.append_array(LevelSystem.validate(_string_keys()))
 	for category: StringName in defs:
 		var bucket: Dictionary = defs[category]
 		for id: StringName in bucket:
@@ -730,7 +731,7 @@ func _validate_m5() -> Array[String]:
 
 
 ## [opis, holder, pole klucza, pole desc_args] – teksty z liczbami z danych
-## (Q-095 M5; M6 – Q-125: Szczegolni Choru, pomocnicy).
+## (Q-095 M5; M6 – Q-125: pomocnicy).
 func _desc_holders() -> Array:
 	var out: Array = []
 	for m: Resource in all(&"machines"):
@@ -754,9 +755,6 @@ func _desc_holders() -> Array:
 						out.append(["tutorial.json '%s' krok" % e.get("flag", ""),
 							{"key": (st as Dictionary).get("key", ""), "args": (e as Dictionary).get("args", {})},
 							"key", "args"])
-	for cs: Variant in choir_specials:
-		if cs is Dictionary:
-			out.append(["choir_specials.json '%s'" % cs.get("special", ""), cs, "desc_key", "desc_args"])
 	for hd: Resource in all(&"helpers"):
 		if str(hd.get(&"desc_key")) != "":
 			out.append(["helpers/%s" % hd.get(&"id"), hd, "desc_key", "desc_args"])
@@ -1189,7 +1187,7 @@ func _effect_known(t: StringName) -> bool:
 
 
 ## M6: tabela Alembiku (rodzaje, wyniki = souls_x3 albo krysztal, suma 100), pomocnicy (2 klasy, pozycja Lady
-## z typem hire_helper), Szczegolni w Chorze (typy efektow z katalogu), klucze tekstow pomocnikow.
+## z typem hire_helper), klucze tekstow pomocnikow.
 func _validate_m6() -> Array[String]:
 	var out: Array[String] = []
 	var keys := _string_keys()
@@ -1207,17 +1205,6 @@ func _validate_m6() -> Array[String]:
 			return str(k).begins_with("survivors.alembic_weights"))
 		if not overridden and absf(total - 100.0) > 0.001:
 			out.append("alembic_table.json %s: suma wag %s != 100" % [kind, total])
-	var catalog := {}
-	for e: Variant in effects:
-		if e is Dictionary:
-			catalog[str(e.get("id", ""))] = true
-	for sp: Variant in choir_specials:
-		if not sp is Dictionary:
-			out.append("choir_specials.json: wpis nie jest obiektem")
-			continue
-		for e2: Variant in (sp as Dictionary).get("effects", []):
-			if not e2 is Dictionary or not catalog.has(str((e2 as Dictionary).get("type", ""))):
-				out.append("choir_specials.json '%s': efekt spoza effects_catalog.json" % sp.get("special", ""))
 	for res: Resource in all(&"helpers"):
 		for field: StringName in [&"name_key", &"desc_key"]:
 			var key := str(res.get(field))

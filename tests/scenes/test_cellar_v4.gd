@@ -411,10 +411,15 @@ func test_panel_tabs_three_buttons_in_arches() -> void:
 	assert_not_null(al, "AlembicTabScreen w warstwie zakładek")
 	al.refresh()
 	assert_eq(al.find_children("Chamber_*", "", true, false).size(), AlembicTabScreen.CHAMBERS, "3 komory")
-	var back := tabs.find_child("Back", true, false) as Button
-	assert_not_null(back, "BACK na ekranie zakładki")
-	back.pressed.emit()
-	assert_eq(tabs.open_tab, &"", "BACK zamyka zakładkę")
+	assert_null(al.find_child("Back", true, false), "Alembik bez przycisku WRÓĆ (21.12.2026)")
+	var esc := InputEventAction.new()
+	esc.action = &"ui_cancel"
+	esc.pressed = true
+	al._input(esc)
+	assert_eq(tabs.open_tab, &"", "Esc zamyka zakładkę")
+	tabs.open(&"alembic")
+	tabs.button(&"alembic").pressed.emit()
+	assert_eq(tabs.open_tab, &"", "drugi klik ikony zakładki zamyka ekran")
 	GameAPI.decide({"id": "debug_end_life"})
 
 

@@ -13,6 +13,8 @@
 # F9), chute_upgraded.
 # M10 (drzewko Maszyny): RINGS (stat rings_start) od razu – sync_rings() po zakupie wezla (pusty pierscien; Q49 –
 # los wezla po D207 otwarty); DRAGNET – co n-ta fala (stat wave_size_every_nth) × chute.dragnet_wave_mult.
+# 21.12.2026: poziom ma skonczona liczbe fal (waves_total – LevelSystem.waves; 0 = bez konca). Po ostatniej fali nic juz
+# nie spada; gdy minie jej interwal, cleared = true i LifeSystem konczy zycie wygrana poziomu.
 # Specyfikacja: docs/mechaniki/05_ofiary_i_zsyp.md §2.1–2.3, §11. Instancja: Run.chute.
 class_name ChuteSystem
 extends RefCounted
@@ -25,6 +27,8 @@ var lost_last_wave: int = 0
 var lost_total: int = 0
 ## Fale od startu zycia (bez ofiar startowych).
 var waves: int = 0
+## Wszystkie fale poziomu przeszly (ostatnia odczekala swoj interwal).
+var cleared: bool = false
 var victims: VictimSystem
 var effects: EffectSystem
 ## M7: poziom Tlumu (0 = baza).
@@ -57,6 +61,7 @@ func start_life() -> void:
 	rings.clear()
 	rings.resize(rings_count())
 	waves = 0
+	cleared = false
 	lost_last_wave = 0
 	lost_total = 0
 	summons.clear()
@@ -68,9 +73,27 @@ func start_life() -> void:
 func tick(_ticks: int = 1) -> void:
 	if victims.update_progress():
 		_revalue_all()
+	if cleared:
+		return
 	wave_left_ticks -= 1
-	if wave_left_ticks <= 0:
+	if wave_left_ticks > 0:
+		return
+	if is_last_wave():
+		wave_left_ticks = 0
+		cleared = true
+	else:
 		spawn_wave()
+
+
+## Fale poziomu do przejscia (0 = bez konca).
+func waves_total() -> int:
+	return LevelSystem.waves(Run.circle, Run.level)
+
+
+## Ostatnia fala poziomu juz spadla.
+func is_last_wave() -> bool:
+	var total := waves_total()
+	return total > 0 and waves >= total
 
 
 func interval_ticks() -> int:
@@ -178,6 +201,8 @@ func spawn_wave() -> void:
 	var extra := 1 if wave_extra_pct() > 0.0 and Rng.roll(STREAM_CHUTE, wave_extra_pct()) else 0
 	_fall(n + extra, false, is_dragnet_wave(waves), extra)
 	wave_left_ticks = interval_ticks()
+	if Run.years_sys != null:
+		Run.years_sys.on_wave()
 
 
 ## Z5: szansa (0–1) na +1 skazanca w fali (stat wave_extra_chance_pct).
@@ -308,7 +333,9 @@ func to_json() -> Dictionary:
 	return {
 		"rings": r, "lost": lost_last_wave, "lost_total": lost_total, "free_rings": free_rings(),
 		"wave_interval_s": DB.balance.ticks_to_s(interval_ticks()),
-		"wave_size": wave_size(), "waves": waves, "progress_mult": victims.progress_mult(),
+		"wave_size": wave_size(), "waves": waves,
+		"waves_total": waves_total(), "last_wave": is_last_wave(), "cleared": cleared,
+		"progress_mult": victims.progress_mult(),
 		"dragnet_every": int(effects.stat(&"wave_size_every_nth")), "next_wave_size": wave_size_for(waves + 1),
 		"wave_extra_pct": wave_extra_pct() * VictimSystem.PCT,
 		"wave_lead": wave_lead().map(func(w: StringName) -> String: return String(w)),

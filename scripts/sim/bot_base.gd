@@ -16,7 +16,7 @@ var allow_debug: bool = false
 ## true = legal() zwraca tez akcje kind "screen" (open_build / close_screen). Domyslnie bot ich nie widzi
 ## (M2 §7: w headless build_machine jest dostepne bez ekranu Budowy).
 var allow_screens: bool = false
-## M12: true = legal() zwraca tez akcje kind "menu" (open_menu, resume, main_menu, quit, continue_run, select_circle,
+## M12: true = legal() zwraca tez akcje kind "menu" (open_menu, resume, main_menu, quit, continue_run,
 ## skip/reset_tutorial). Domyslnie bot ich nie widzi – symulacja nie wchodzi do menu (test zapisu wola je wprost).
 var allow_menu: bool = false
 ## D249: true = legal() zwraca tez sacrifice Glowy (preview.head, Rzeznia). Domyslnie bot NIGDY nie oddaje Glowy
@@ -79,18 +79,18 @@ const REELS_PICK_ORDER := ["alembic", "confessor", "executioner"]
 
 
 ## M6: polityka Ocalonych i pomocnikow (helper_step) – `params.helpers` profilu bota strategii (Analityk), a gdy go
-## brak – DEFAULT_HELPERS[bot_name]. Pusta = bot nie decyduje (Ocaleni ida sami: Chor → Alembik → Prog po 15 s).
-## Klucze: survivor: [opcja] – kolejnosc dla Ocalonego na karcie/Progu: "choir", "alembic", "recruit:<klasa>"
-## (rekrutacja tylko, gdy wolnych Maszyn tej klasy >= recruit_min_machines, domyslnie 1); seats_mult / cauldrons_mult
-## – kup miejsce Choru / kociol, gdy Dusze >= cena × mult; zawsze: odbior Alembiku, przypisanie wolnych pomocnikow
+## brak – DEFAULT_HELPERS[bot_name]. Pusta = bot nie decyduje (Ocaleni ida sami: Alembik → Prog po 15 s).
+## Klucze: survivor: [opcja] – kolejnosc dla Ocalonego na karcie/Progu: "alembic", "recruit:<klasa>"
+## (rekrutacja tylko, gdy wolnych Maszyn tej klasy >= recruit_min_machines, domyslnie 1); cauldrons_mult
+## – kup kociol, gdy Dusze >= cena × mult; zawsze: odbior Alembiku, przypisanie wolnych pomocnikow
 ## (pierwsza dozwolona Maszyna), Pact of the Flock bez wyboru klasy (gra wybiera wg Maszyny startowej).
 ## 21.12.2026: najem pomocnika (hire) wypadl razem z towarami Lady spoza sklepu – pomocnicy z Ocalonych.
 const DEFAULT_HELPERS := {
 	"bloody": {
-		"survivor": ["recruit:executioner", "choir", "alembic"],
+		"survivor": ["recruit:executioner", "alembic"],
 	},
 	"soulful": {
-		"survivor": ["choir", "alembic", "recruit:confessor"], "recruit_min_machines": 1, "seats_mult": 2,
+		"survivor": ["alembic", "recruit:confessor"], "recruit_min_machines": 1,
 		"cauldrons_mult": 3,
 	},
 }
@@ -100,11 +100,10 @@ const DEFAULT_HELPERS := {
 ## brak – DEFAULT_TROPHIES[bot_name]. Pusta = bot nic nie robi (Trofea spalaja sie same przy pelnej tacy).
 ## Klucze: hang (true = wieszaj, gdy jest wolny Hak, reszte pal; false = pal wszystko od razu), hook_mult (kup Hak,
 ## gdy Krew >= cena × mult; brak = nie kupuj), crowd_mult (kup poziom Tlumu, gdy Krew >= cena × mult; sklep
-## 21.12.2026 – Sito wypadlo), crowd_min_helpers (Tlum tylko z tyloma pomocnikami – kamien M7 §7 p. 7), rosary_class
-## (klasa z Rozanca; domyslnie pierwsza dozwolona). Zawsze (przy niepustej polityce): rosary_pick, gdy czeka wybor.
+## 21.12.2026 – Sito wypadlo), crowd_min_helpers (Tlum tylko z tyloma pomocnikami – kamien M7 §7 p. 7).
 const DEFAULT_TROPHIES := {
-	"bloody": {"hang": true, "hook_mult": 2, "crowd_mult": 2, "crowd_min_helpers": 1, "rosary_class": "executioner"},
-	"soulful": {"hang": false, "rosary_class": "confessor"},
+	"bloody": {"hang": true, "hook_mult": 2, "crowd_mult": 2, "crowd_min_helpers": 1},
+	"soulful": {"hang": false},
 }
 
 
@@ -272,12 +271,12 @@ func on_life_settled(_summary: Dictionary) -> Array:
 	return buy_perks(perk_priority_list())
 
 
-## M11: krok miedzy zyciami (runner wola po life_settled i przed begin_life): plansze odblokowania postaci
+## M11: krok miedzy zyciami (runner wola po life_settled i przed begin_life): plansze odblokowania postaci i Kregow
 ## (continue_unlock – bot ich nie oglada) i wybor Paktu na Kregu V+ (pact_choose wg pact_policy()).
 func between_step() -> void:
 	tutorial_step()
 	var guard := 0
-	while not legal_of(&"continue_unlock").is_empty() and guard < DB.all(&"characters").size():
+	while not legal_of(&"continue_unlock").is_empty() and guard < DB.all(&"characters").size() + DB.circle_count():
 		decide(legal_of(&"continue_unlock")[0])
 		guard += 1
 	var picks := legal_of(&"pact_choose")
@@ -589,7 +588,7 @@ func helper_step() -> void:
 			continue
 		seen[sid] = true
 		_decide_survivor(sid, pol)
-	for pair: Array in [["seats_mult", &"choir_buy_seat"], ["cauldrons_mult", &"alembic_buy_cauldron"]]:
+	for pair: Array in [["cauldrons_mult", &"alembic_buy_cauldron"]]:
 		if not pol.has(pair[0]):
 			continue
 		var a5 := _first(legal_of(pair[1]))
@@ -636,16 +635,11 @@ static func _free_machines_for(st: Dictionary, cls: String) -> int:
 	return n
 
 
-## M7: jeden krok Trofeow, Hakow, Rozanca i Zsypu (runner wola po helper_step). Tylko akcje i snapshot (wym. 4).
+## M7: jeden krok Trofeow, Hakow i Zsypu (runner wola po helper_step). Tylko akcje i snapshot (wym. 4).
 func trophy_step() -> void:
 	var pol := trophy_policy()
 	if pol.is_empty():
 		return
-	var picks := legal_of(&"rosary_pick")
-	if not picks.is_empty():
-		var want := str(pol.get("rosary_class", ""))
-		var chosen := _first(picks.filter(func(a: Dictionary) -> bool: return String(a["params"]["class"]) == want))
-		decide(chosen if not chosen.is_empty() else picks[0])
 	var hook := _first(legal_of(&"buy_hook"))
 	if pol.has("hook_mult") and not hook.is_empty() and float(state().get("blood", 0)) \
 			>= float((hook["cost"] as Dictionary).get("blood", 0)) * float(pol["hook_mult"]):

@@ -23,7 +23,7 @@
 # (pierwszy wolny kociol; wycena Dusz reels.survivor.souls_value). Dostepnosc jak przy karcie Ocalonego
 # (HelperSystem.can_add_class / wolny kociol). Dopoki pending > 0 w trybie normal, pull_lever wylaczone
 # (reels_survivor_pending); w trybie bonus najpierw bonus (wybor wylaczony – reels_bonus_first). Gdy przy spinie
-# zadna z 3 opcji nie jest dostepna, Ocalony idzie domyslna trasa karty (Chor → kociol → Prog; reels_spun
+# zadna z 3 opcji nie jest dostepna, Ocalony idzie domyslna trasa karty (kociol → Prog; reels_spun
 # .survivor_routed) – bez martwego punktu; to samo dla zaleglych, gdy opcje zgasly (pull_lever wtedy wlaczone).
 # Pauzy piasku (logika, ReelPause.sync po kazdej zmianie): tryb bonus -> Hourglass.PAUSE_REELS_BONUS, czekajacy
 # Ocalony (survivor_pending > 0) -> PAUSE_REELS_SURVIVOR; UI doklada tylko wlasne pauzy animacji (*_ANIM).
@@ -578,7 +578,7 @@ func pick_survivor(target: String) -> Dictionary:
 		p["cauldron"] = Run.survivors.free_cauldron()
 		Run.survivors.decide(s.id, SurvivorSystem.CHOICE_ALEMBIC)
 	else:
-		var r := Run.helpers.recruit(s.id, false, _helper_class(target), -1, true)
+		var r := Run.helpers.recruit(s.id, _helper_class(target), -1, true)
 		p["helper"] = int(r.get("helper", -1))
 	p["pending"] = survivor_pending
 	ReelPause.sync(self)
@@ -586,7 +586,7 @@ func pick_survivor(target: String) -> Dictionary:
 	return p
 
 
-## Ocalony domyslna trasa (brak dostepnej opcji) -> miejsce (choir / alembic / threshold).
+## Ocalony domyslna trasa (brak dostepnej opcji) -> miejsce (alembic / threshold).
 func _route_default() -> String:
 	var s := Run.survivors.spawn_external(survivor_souls_value(), true)
 	return String(s.state)

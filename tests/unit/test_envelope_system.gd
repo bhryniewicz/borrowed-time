@@ -12,6 +12,7 @@ var env: EnvelopeSystem
 
 
 func before_each() -> void:
+	DB.balance.override("levels.waves.1.1", 0)  # poziom bez konca: bez Kajdan od fal i bez wygranej
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
@@ -174,13 +175,14 @@ func test_ash_clause_double_and_penalty() -> void:
 	DB.balance.override("envelopes.recent_exclusion", false)
 	var e := EnvelopeSystem.env_def(&"ash")
 	e.clause_chance = 1.0
-	var cards := env._draw(e, false)
-	var with := cards.filter(func(w: Dictionary) -> bool: return str(w["clause"]) != "")
+	var with: Array = []
+	for i in 20:  # nie kazda karta moze miec klauzule (clause_ok)
+		with.append_array(env._draw(e, false).filter(func(w: Dictionary) -> bool: return str(w["clause"]) != ""))
 	assert_gt(with.size(), 0, "clause_ok + szansa 1 → klauzula")
 	rec = Recorder.new(["card_applied"])
 	var w: Dictionary = {}
-	for c in cards:
-		if str(c["clause"]) != "" and str(c["card"]) == "candour":
+	for c: Dictionary in with:
+		if str(c["card"]) == "candour":
 			w = c
 	if w.is_empty():
 		w = Fx.entry(&"candour")

@@ -41,7 +41,7 @@ const BAR_PITCH := 112.0
 const ANIM_BY_SCREEN := {
 	"build": &"sand", "upgrade_tree": &"sand",
 	"scar_tree": &"ink",
-	"envelope": &"veil", "backroom": &"veil", "pawnshop": &"veil", "choir": &"veil", "alembic": &"veil",
+	"envelope": &"veil", "backroom": &"veil", "pawnshop": &"veil", "alembic": &"veil",
 	"hooks": &"veil", "scrapyard": &"veil",
 	"hand": &"veil",
 	# zakładki prawego panelu (PanelTabs): krata piwnicy (17.12.2026, zamiast żaluzji)

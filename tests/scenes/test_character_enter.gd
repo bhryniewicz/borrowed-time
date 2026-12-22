@@ -1,5 +1,5 @@
 # Wejścia postaci na ekranie wyboru (Grafik, 21.12.2026 – CharEnterFx): cięcie w motywie postaci podmienia treść
-# i daje się przerwać, „Ogranicz ruch” wraca do przenikania, zasłona po „play life” opóźnia begin_life i da się pominąć.
+# i daje się przerwać, „Ogranicz ruch” wraca do przenikania, zasłona opóźnia choose_character i da się pominąć.
 extends GutTest
 
 const SCENE := preload("res://scenes/screens/character_select/character_select.tscn")
@@ -75,9 +75,9 @@ func test_confirm_curtain_delays_begin_and_can_be_skipped() -> void:
 	s._begin()
 	s._begin()  # drugie naciśnięcie nie dokłada zasłony
 	assert_signal_emit_count(s, "confirm_fx_started", 1)
-	assert_false(Run.is_alive, "życie dopiero po zasłonie")
+	assert_ne(GameAPI.between_screen, GameAPI.SCREEN_LEVEL_SELECT, "teczki dopiero po zasłonie")
 	s._curtain.skip()
-	assert_true(Run.is_alive, "pominięcie – start od razu")
+	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LEVEL_SELECT, "pominięcie – od razu")
 
 
 func test_confirm_curtain_finishes_by_itself() -> void:
@@ -85,7 +85,7 @@ func test_confirm_curtain_finishes_by_itself() -> void:
 	var s := _screen()
 	s._begin()
 	await wait_seconds(CharEnterCurtain.DUR_S + 0.3)
-	assert_true(Run.is_alive)
+	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LEVEL_SELECT)
 
 
 func test_failed_begin_removes_curtain() -> void:
@@ -95,7 +95,7 @@ func test_failed_begin_removes_curtain() -> void:
 	s._begin()
 	Meta.characters_unlocked.erase(&"butcher")  # w trakcie zasłony start przestaje być legalny
 	s._curtain.skip()
-	assert_false(Run.is_alive)
+	assert_ne(GameAPI.between_screen, GameAPI.SCREEN_LEVEL_SELECT)
 	assert_null(s._curtain, "zasłona nie zostaje nad ekranem")
 	s.pick(0)
 	assert_eq(str(s._cur().get("id", "")), "condemned", "wybór znowu działa")

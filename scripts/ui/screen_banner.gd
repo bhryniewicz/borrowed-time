@@ -33,6 +33,8 @@ var title_key: String = ""
 var _label: Label
 var _mid: Texture2D
 var _tail: Texture2D
+var _title_case := false
+var _text_dy := 0
 var _t := 0.0
 var _phase := -1
 var _mid_w := 0  # px grafiki: użyta długość pasa tkaniny (pod napis)
@@ -83,13 +85,33 @@ func _ready() -> void:
 ## Zmienia napis (klucz z locale/strings.csv) i dopasowuje długość tkaniny.
 func set_title(key: String) -> void:
 	title_key = key
-	_label.text = tr(key)
+	_label.text = _caption()
 	_relayout()
+
+
+## Inny font napisu (np. gotycki na wyborze postaci): `Jak W Tytule` zamiast WIELKICH LITER, `dy` – korekta pionowa px.
+func set_title_font(font: Font, size_px: int, dy := 0) -> void:
+	_title_case = true
+	_text_dy = dy
+	_label.uppercase = false
+	_label.add_theme_font_override(&"font", font)
+	_label.add_theme_font_size_override(&"font_size", size_px)
+	_label.text = _caption()
+	_relayout()
+
+
+func _caption() -> String:
+	if not _title_case:
+		return tr(title_key)
+	var words := PackedStringArray()
+	for w in tr(title_key).split(" ", false):
+		words.append(w.left(1).to_upper() + w.substr(1).to_lower())
+	return " ".join(words)
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED and title_key != "" and _label != null:
-		_label.text = tr(title_key)
+		_label.text = _caption()
 		_relayout()
 
 
@@ -111,7 +133,7 @@ func _relayout() -> void:
 		_mid_w = mini(_mid_w, _mid.get_width())
 	var h := _cloth_h()
 	_label.size = Vector2(text_w, h)
-	_label.position = Vector2(TEXT_PAD_L, TEXT_DY).round()
+	_label.position = Vector2(TEXT_PAD_L, TEXT_DY + _text_dy + (h - _label.size.y) * 0.5).round()
 	size = Vector2(ceilf(_mid_w * SCALE + _tail_w()), h + SHADOW.y + WAVE_AMP)
 	custom_minimum_size = size
 	queue_redraw()

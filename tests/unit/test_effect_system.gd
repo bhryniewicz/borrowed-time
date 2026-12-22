@@ -165,8 +165,8 @@ func test_catalog_statuses() -> void:
 	for id in ["sand_rate_mult_timed", "machine_speed_timed", "next_n_loot_mult", "delayed", "set", "shield_bad_card"]:
 		assert_eq(status.get(id), "implemented", id)
 	# M7
-	for id in ["souls_interest", "add_years", "years_stream", "free_envelope", "choir_to_helper_free",
-			"trophy_burn:common", "trophy_burn:marked_hourglass", "choir_special:usurer"]:
+	for id in ["add_years", "years_stream", "free_envelope",
+			"trophy_burn:common", "trophy_burn:marked_hourglass"]:
 		assert_eq(status.get(id), "implemented", id)
 
 

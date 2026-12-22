@@ -38,16 +38,6 @@ func test_demon_phase_from_data() -> void:
 	assert_eq(Run.demon.phase(), 2, "mapowanie z balance.json (wym. 7)")
 
 
-func test_menu_circles_list() -> void:
-	Meta.circle_unlocked = 2
-	var circles: Array = GameAPI.snapshot()["menu"]["circles"]
-	assert_eq(circles.size(), DB.circle_count())
-	assert_true(bool(circles[0]["unlocked"]) and bool(circles[1]["unlocked"]))
-	assert_false(bool(circles[2]["unlocked"]))
-	assert_eq(circles[1]["stage_pcts"], DB.circle(2)["stage_pcts"])
-	assert_true(circles[1].has("rule_args"))
-
-
 func test_cellar_panel_fields() -> void:
 	var p: Dictionary = Run.snapshot()["cellar_panel"]
 	for k: String in ["build", "schematics", "helpers", "demon", "envelopes", "scar_tree", "backroom"]:

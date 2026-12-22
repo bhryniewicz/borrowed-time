@@ -3,7 +3,7 @@
 # Kolejnosc ticku: Hourglass -> Years -> Chute -> Machine -> Resolve -> Survivor -> Helper -> Backroom
 #   -> Counter -> Envelope -> Schematic -> Demon -> Tutorial -> Life (docs/mechaniki/ARCHITEKTURA.md §Tick).
 #   M2: Hourglass (osobno, pierwszy) -> effects -> chute -> machines (-> resolve) -> survivors -> streak
-#   M6: survivors (karty, Chor, Alembik) -> helpers (pomocnicy) przed streak.
+#   M6: survivors (karty, Alembik) -> helpers (pomocnicy) przed streak.
 #   M7: years_sys (strumienie lat) zaraz po effects (Hourglass -> Years -> Chute); trophies (bez timerow) po helpers.
 #   -> trough (P-100 A: Koryto, wylaczone domyslnie) -> backroom (M4: produkcja Zlomowiska)
 #   -> counter (M4: odnowienie oferty) -> envelopes (M8: Drobny Druk)
@@ -31,6 +31,9 @@ var life_index: int = 0
 var is_alive: bool = false
 var character: StringName = Meta.DEFAULT_CHARACTER
 var circle: int = 1
+## Poziom trudnosci Kregu (1–3, LevelSystem) i jego mnoznik tempa piasku (Hourglass.rate).
+var level: int = 1
+var level_sand_mult: float = 1.0
 ## Powod konca zycia (pusty, gdy trwa).
 var end_reason: StringName = &""
 ## Zasoby zycia (M1: zera; rosna od M2+).
@@ -50,8 +53,6 @@ var blood_total_earned: int = 0
 var souls_total_earned: int = 0
 ## Z10 (feedback 14.11.2026): Krew zebrana od ostatniej zamiany na piasek (stat blood_to_sand_s).
 var blood_sand_acc: int = 0
-## Chor: czlonkowie na miejscach zwyklych (M6 – SurvivorSystem) i Trofea czekajace na tace (M7).
-var choir_count: int = 0
 ## Trofea z zabojstw w tym zyciu (M2 licznik; M7: taca i Haki – Run.trophies).
 var trophies_pending: int = 0
 ## M7: Lata; M9: Prog, Kajdany, Scena (YearsSystem). years_peak – najwyzszy stan w zyciu (progi i Scena od peak).
@@ -96,7 +97,8 @@ var trough: TroughSystem = null
 var reels: ReelSystem = null
 
 
-## Zeruje stan zycia i buduje systemy. opts: seed, life_index, character, circle, demon_carry (dymki z poprzedniego).
+## Zeruje stan zycia i buduje systemy. opts: seed, life_index, character, circle, level,
+## demon_carry (dymki z poprzedniego).
 func start(opts: Dictionary = {}) -> void:
 	dispose_systems()
 	tick_count = 0
@@ -115,7 +117,6 @@ func start(opts: Dictionary = {}) -> void:
 	blood_total_earned = 0
 	blood_sand_acc = 0
 	souls_total_earned = 0
-	choir_count = 0
 	trophies_pending = 0
 	years = 0.0
 	years_peak = 0.0
@@ -125,6 +126,8 @@ func start(opts: Dictionary = {}) -> void:
 	life_index = int(opts.get("life_index", Meta.lives_played + 1))
 	character = StringName(str(opts.get("character", Meta.DEFAULT_CHARACTER)))
 	circle = clampi(int(opts.get("circle", 1)), 1, maxi(1, DB.circle_count()))
+	level = clampi(int(opts.get("level", 1)), 1, maxi(1, LevelSystem.level_count()))
+	level_sand_mult = LevelSystem.sand_mult(level)
 	end_reason = &""
 	effects = EffectSystem.new()
 	var carry: Variant = opts.get("demon_carry", [])
@@ -360,6 +363,8 @@ func snapshot() -> Dictionary:
 		"is_alive": is_alive,
 		"character": String(character),
 		"circle": circle,
+		"level": level,
+		"level_sand_mult": level_sand_mult,
 		"end_reason": String(end_reason),
 		"life_time_s": DB.balance.ticks_to_s(life_time_ticks),
 		"blood": blood,
@@ -374,7 +379,6 @@ func snapshot() -> Dictionary:
 		"spared": spared,
 		"blood_total": blood_total_earned,
 		"souls_total": souls_total_earned,
-		"choir_count": choir_count,
 		"trophies_pending": trophies_pending,
 		"screen": String(screen()),
 		"floor": floor_sys.to_json() if floor_sys != null else {},
@@ -384,7 +388,6 @@ func snapshot() -> Dictionary:
 		"trough": trough.to_json() if trough != null else {},
 		"reels": reels.to_json() if reels != null else {},
 		"profile": profile.to_json() if profile != null else {},
-		"choir": survivors.to_json() if survivors != null else {},
 		"survivors": survivors.survivors_json() if survivors != null else {},
 		"alembic": survivors.alembic_json() if survivors != null else {},
 		"helpers": helpers.to_json() if helpers != null else {},

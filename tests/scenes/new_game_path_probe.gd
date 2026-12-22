@@ -1,8 +1,12 @@
 # Sonda nagrania ścieżki „New Game” na czystym zapisie: startuje prawdziwy boot.tscn i klika myszą po kolei
-# (ostrzeżenie → intro → menu → NEW LIFE → okna samouczka → pierwsza ofiara na Maszynę). Niczego nie ustawia
+# (ostrzeżenie → intro → menu → NEW LIFE → postać → teczki → druk → pieczątka → Piwnica → okna samouczka → pierwsza
+# ofiara na Maszynę). Niczego nie ustawia
 # w Settings/Meta – czysty stan daje osobny katalog użytkownika (XDG_DATA_HOME). Log kroków: linie `NGP t=…`.
 # Użycie: XDG_DATA_HOME=<pusty> xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
-#   res://tests/scenes/new_game_path_probe.tscn --write-movie X.avi --fixed-fps 60 [-- --locale=pl]
+#   res://tests/scenes/new_game_path_probe.tscn --write-movie X.avi --fixed-fps 30 \
+#   [-- --locale=pl] [--menu] [--back] [--play=<s>] [--shots=<katalog>]
+#   --menu – ostrzeżenie i intro już widziane; --back – po drodze: z druków do teczek, z teczek do postaci i znowu
+#   --play – sekundy gry w Piwnicy (0 – koniec po wejściu); --shots – zrzuty kluczowych kroków
 extends Node
 
 const BOOT := "res://scenes/main/boot.tscn"
@@ -12,6 +16,10 @@ var _f0 := 0
 var _cursor: Polygon2D
 var _play_s := 16.0
 var _speed := 1.0
+var _shots := ""
+var _go_back := false
+var _failed := false
+var _menu := false
 
 
 func _ready() -> void:
@@ -30,13 +38,21 @@ func _move() -> void:
 	_f0 = Engine.get_process_frames()
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--locale="):
-			Settings.locale = a.get_slice("=", 1)
+			Settings.set_value(&"locale", a.get_slice("=", 1))
 		elif a.begins_with("--speed="):
 			_speed = float(a.get_slice("=", 1))
 		elif a.begins_with("--play="):
 			_play_s = float(a.get_slice("=", 1))
+		elif a.begins_with("--shots="):
+			_shots = a.get_slice("=", 1)
+		elif a == "--back":
+			_go_back = true
+		elif a == "--menu":
+			_menu = true
+			Settings.content_warning_seen = true
+			Settings.intro_seen = true
 	var layer := CanvasLayer.new()
-	layer.layer = 120
+	layer.layer = LevelEnterStamp.LAYER + 1
 	add_child(layer)
 	_cursor = Polygon2D.new()
 	_cursor.polygon = PackedVector2Array([Vector2(0, 0), Vector2(0, 30), Vector2(8, 23), Vector2(14, 36),
@@ -51,7 +67,7 @@ func _move() -> void:
 	_cursor.position = Vector2(1500, 900)
 	layer.add_child(_cursor)
 	for sig: StringName in [&"screen_changed", &"tutorial_step", &"tutorial_closed", &"life_started", &"victim_arrived",
-			&"machine_cycle_started", &"menu_opened", &"screen_opened"]:
+			&"machine_cycle_started", &"menu_opened", &"screen_opened", &"screen_closed"]:
 		EventBus.connect(sig, _on_event.bind(sig))
 	_log("start boot")
 	tree.change_scene_to_file(BOOT)
@@ -72,7 +88,7 @@ func _log(s: String) -> void:
 
 func _run() -> void:
 	# 1. ostrzeżenie o treściach
-	var warn := await _wait_for(ContentWarningScreen, 6.0) as ContentWarningScreen
+	var warn := await _wait_for(ContentWarningScreen, 0.1 if _menu else 6.0) as ContentWarningScreen
 	if warn != null:
 		_log("SCREEN content_warning")
 		await _wait(3.0)
@@ -80,7 +96,7 @@ func _run() -> void:
 	else:
 		_log("content_warning NOT shown")
 	# 2. intro – plansze
-	var intro := await _wait_for(IntroScreen, 4.0) as IntroScreen
+	var intro := await _wait_for(IntroScreen, 0.1 if _menu else 4.0) as IntroScreen
 	if intro != null:
 		var n := intro._slides.size()
 		for i in n:
@@ -103,11 +119,21 @@ func _run() -> void:
 		get_tree().quit()
 		return
 	_log("SCREEN main_menu; buttons=%s" % [menu._buttons.get_children().map(func(c: Node) -> String: return c.name)])
-	await _wait(4.5)
+	await _wait(2.5)  # animacja nabicia logo połyka pierwszy klik
+	_shot("1_menu")
 	var nl := menu._buttons.get_node_or_null("NewLife") as Control
 	await _press(nl)
 	_log("clicked NEW LIFE; state=%s between=%s alive=%s" % [GameAPI.state, GameAPI.between_screen, Run.is_alive])
-	# 4. Piwnica + samouczek + pierwsze decyzje
+	await _choose_path()
+	if _failed:
+		_log("STOP: ścieżka przerwana")
+		get_tree().quit(1)
+		return
+	if _play_s <= 0.0:
+		await _wait(1.0)
+		get_tree().quit()
+		return
+	# 5. Piwnica + samouczek + pierwsze decyzje
 	var placed := 0
 	var play_t := 0.0
 	var first_free_t := -1.0
@@ -150,6 +176,75 @@ func _run() -> void:
 	_log("END placed=%d" % placed)
 	await _wait(0.5)
 	get_tree().quit()
+
+
+## 4. postać → teczki → druk → pieczątka → Piwnica.
+func _choose_path() -> void:
+	if not await _confirm_character():
+		return
+	var ls := await _wait_for(LevelSelectScreen, 4.0) as LevelSelectScreen
+	if ls == null:
+		_fail("brak ekranu teczek")
+		return
+	_log("SCREEN level_select; Kręgów=%d" % ls._cases.size())
+	await _wait(1.4)
+	_shot("3_teczki")
+	if _go_back:
+		await _press(ls.case_card(1))
+		await _wait(1.2)
+		await _press(ls.get_node(^"Back") as Control)  # druki → teczki
+		await _wait(1.0)
+		await _press(ls.get_node(^"Back") as Control)  # teczki → postacie
+		await _wait(0.8)
+		if is_instance_valid(ls) or not await _confirm_character():
+			_fail("powrót do postaci")
+			return
+		ls = await _wait_for(LevelSelectScreen, 4.0) as LevelSelectScreen
+		await _wait(1.0)
+	await _press(ls.case_card(1))
+	await _wait(1.8)
+	_shot("4_druki")
+	await _press(ls.get_node(^"Begin") as Control)
+	_log("clicked BEGIN; alive=%s" % Run.is_alive)
+	var stamp := await _wait_for(LevelEnterStamp, 2.0) as LevelEnterStamp
+	if stamp == null:
+		_fail("brak pieczątki")
+		return
+	await stamp.stamp_hit
+	_log("STAMP hit; alive=%s" % Run.is_alive)
+	await _wait(0.45)
+	_shot("5_pieczatka")
+	await stamp.revealed
+	_log("REVEALED; alive=%s circle=%s character=%s" % [Run.is_alive, Run.circle, Run.character])
+	if not Run.is_alive:
+		_fail("życie nie ruszyło")
+		return
+	await _wait(0.5)
+	_shot("6_piwnica")
+
+
+func _confirm_character() -> bool:
+	var cs := await _wait_for(CharacterSelectScreen, 4.0) as CharacterSelectScreen
+	if cs == null:
+		_fail("brak wyboru postaci")
+		return false
+	_log("SCREEN character_select; %s" % cs._cur().get("id", ""))
+	await _wait(1.6)
+	_shot("2_postac")
+	await _press(cs.get_node(^"BeginLife") as Control)
+	return true
+
+
+func _fail(s: String) -> void:
+	_failed = true
+	_log("FAIL " + s)
+
+
+func _shot(shot_name: String) -> void:
+	if _shots == "":
+		return
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("%s/%s_%s.png" % [_shots, shot_name, Settings.locale])
 
 
 func _find_modal_open() -> bool:

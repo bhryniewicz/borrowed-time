@@ -4,7 +4,7 @@
 # (UiBits.short_num: 1100 → „1.1k”), dokładna wartość w podpowiedzi; rozmiar 40 → 24 (do 5 znaków w slocie 94 px).
 # Krew, Dusze, Gniazda `used/total` (zębatka; w referencji `1/4` – rekomendacja Reżysera 27.11: liczba Maszyn /
 # Gniazd, nie Złom). Podpowiedź z SAMĄ nazwą waluty
-# (Z22) + szczegóły jak dotąd (Krew: Passa i Waga, Dusze: Chór). Lata – pasek YearsStripJ4 w gzymsie pod walutami
+# (Z22) + szczegóły jak dotąd (Krew: Passa i Waga). Lata – pasek YearsStripJ4 w gzymsie pod walutami
 # (slot `years_strip`); Blizny i Złom w podpowiedzi klepsydry (HourglassNiche). Pasek Krew/Dusze i rząd małych walut
 # z v4 usunięte (§6).
 # 18.12.2026 (decyzje autora): ikony walut nie są już wpieczone w ramę – malowane sprite'y 22×24 ×2 (Nearest, 21
@@ -112,9 +112,8 @@ func _make_col(key: StringName, icon: StringName, name_key: String, r: Rect2) ->
 
 func _ready() -> void:
 	for s: Signal in [EventBus.life_started, EventBus.currency_changed, EventBus.streak_changed,
-			EventBus.scales_changed, EventBus.machine_built, EventBus.machine_dismantled, EventBus.choir_joined,
-			EventBus.choir_left, EventBus.choir_seat_bought, EventBus.trophy_hung, EventBus.trophy_burnt,
-			EventBus.years_changed, EventBus.scars_changed]:
+			EventBus.scales_changed, EventBus.machine_built, EventBus.machine_dismantled, EventBus.trophy_hung,
+			EventBus.trophy_burnt, EventBus.years_changed, EventBus.scars_changed]:
 		s.connect(func(_p: Dictionary) -> void: _dirty = true)
 
 
@@ -195,12 +194,7 @@ func refresh() -> void:
 		zt = tr("HUD_SCALES_SOULFUL").format({"pct": roundi((1.0 - share) * 100.0)})
 	bt += "\n%s · %s" % [tr("HUD_SCALES"), zt]
 	(_cols[&"blood"]["box"] as Control).tooltip_text = bt
-	# Chór → podpowiedź Dusz (M6 `choir`)
-	var ch: Dictionary = snap.get("choir", {})
-	(_cols[&"souls"]["box"] as Control).tooltip_text = "%s %d\n%s · %s" % [tr("HUD_SOULS"), souls,
-		tr("HUD_CHOIR_SEATS_FMT").format({"n": int(ch.get("count", ch.get("choir_count", 0))),
-			"seats": int(ch.get("seats", ch.get("choir_slots", 0))), "sp": int(ch.get("special_seats", 0))}),
-		tr("HUD_CHOIR_FMT").format({"n": int(ch.get("income", 0)), "s": int(ch.get("every_s", 0))})]
+	(_cols[&"souls"]["box"] as Control).tooltip_text = "%s %d" % [tr("HUD_SOULS"), souls]
 	(_cols[&"slots"]["box"] as Control).tooltip_text = "%s · %d/%d" % [tr("HUD_SLOTS_NAME"), Run.slots_used,
 		Run.slots_total]
 

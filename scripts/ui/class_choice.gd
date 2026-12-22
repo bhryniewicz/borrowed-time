@@ -1,7 +1,7 @@
 # ClassChoice (system designu, komponent `ClassChoice`; M6 §2): mini-wybór klasy przy rekrutacji Ocalonego – z karty
-# przy Maszynie, z Progu i z ławy Chóru. Tytuł `RECRUIT · 0:15` (cena z akcji, 0 → `FREE` – D89), dwie opcje:
+# przy Maszynie i z Progu. Tytuł `RECRUIT · 0:15` (cena z akcji, 0 → `FREE` – D89), dwie opcje:
 # sprite pomocnika ×3, nazwa, rodziny Maszyn (z `HelperDef.families`, gdy jest), zablokowana → powód (`WHY_*`).
-# Klik opcji → `picked(action)` z pełną akcją (`survivor_recruit` / `threshold_recruit` / `choir_recruit`);
+# Klik opcji → `picked(action)` z pełną akcją (`survivor_recruit` / `threshold_recruit`);
 # `CANCEL` → `cancelled`. Nic nie liczy – ceny i blokady z available_actions.
 class_name ClassChoice
 extends PanelContainer

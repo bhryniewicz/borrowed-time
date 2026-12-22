@@ -115,9 +115,42 @@ static func outline(ci: CanvasItem, r: Rect2, col: Color, w: float) -> void:
 	ci.draw_rect(r, col, false, w)
 
 
-## Człon napisu `CIRCLE I · LIMBO`: 0 – numer, 1 – nazwa.
-static func circle_part(circle: int, part: int) -> String:
-	return String(TranslationServer.translate("UI_CIRCLE_TITLE_%d" % circle)).get_slice(" · ", part)
+## Sama nazwa Kręgu z napisu `CIRCLE I · LIMBO` (bez numeru; nazwa bez kropki – cała).
+static func circle_name(name_key: String) -> String:
+	var parts := String(TranslationServer.translate(name_key)).split(" · ")
+	return parts[parts.size() - 1]
+
+
+## Warunek blokady {key, args} jako zdanie: tekst w `args` to klucz tłumaczenia, `n` – numer Kręgu (rzymski).
+static func why(w: Dictionary) -> String:
+	var fmt: Dictionary = (w.get("args", {}) as Dictionary).duplicate()
+	for k: String in fmt:
+		if fmt[k] is String:
+			fmt[k] = String(TranslationServer.translate(fmt[k]))
+		elif k == "n":
+			fmt[k] = CharBits.to_roman(int(fmt[k]))
+	return String(TranslationServer.translate(str(w.get("key", "")))).format(fmt)
+
+
+## Dymek z warunkiem blokady (szerokość `w`) – ukryty, dopóki ktoś nie wskaże kłódki.
+static func tip(text: String, w: float) -> Control:
+	var l := ink(text, 16, Pal.BONE, Rect2(0, 0, w - 32, 0), HORIZONTAL_ALIGNMENT_CENTER)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = w - 32
+	var m := MarginContainer.new()
+	for side: String in ["left", "right", "top", "bottom"]:
+		m.add_theme_constant_override("margin_" + side, 12)
+	m.add_child(l)
+	var p := PanelContainer.new()
+	p.name = "Tip"
+	p.theme_type_variation = &"PanelTooltip"
+	p.custom_minimum_size.x = w
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.z_index = 5
+	p.visible = false
+	p.add_child(m)
+	return p
 
 
 ## Krótkie szarpnięcie w bok (odmowa: kłódka trzyma); „Ogranicz ruch” – bez ruchu.

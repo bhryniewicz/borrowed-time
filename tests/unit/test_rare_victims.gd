@@ -1,7 +1,6 @@
 extends GutTest
 # Rzadcy (M7 §12, O5, P2, P5, K1): Szczegolni 30/30, −15 pkt w Probie, ×2 czasu pracy, Niewinny ×1,5,
 # zabity Szczegolny = zawsze specjalne Trofeum, Szczegolny nie do rekrutacji, pomocnik pomija rzadkich,
-# Szczegolni w Chorze (efekty z choir_specials.json).
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const SPECIALS := {
@@ -113,58 +112,5 @@ func test_helpers_skip_rare() -> void:
 	assert_eq(Run.helpers.pick_victim(h, m).weight_id, &"heavy")
 
 
-func _seat_special(special: StringName) -> void:
-	var s := Run.survivors.on_survivor(Run.machines.instances[0], _v(StringName("special_%s" % special)))
-	Run.survivors.decide(s.id, SurvivorSystem.CHOICE_CHOIR)
-
-
 func _advance_s(s: float) -> void:
 	GameAPI.advance(DB.balance.s_to_ticks(s))
-
-
-func test_choir_specials_effects() -> void:
-	# Zegarmistrz: +0:05 co 60 s (rozne zycia – jedno miejsce Szczegolnego)
-	_seat_special(&"clockmaker")
-	var e: Dictionary = DB.choir_special(&"clockmaker")["effects"][0]
-	var before := Run.sand_ticks
-	_advance_s(float(e["every_s"]))
-	var drain := DB.balance.s_to_ticks(float(e["every_s"]) * Hourglass.rate())
-	assert_almost_eq(Run.sand_ticks - before, DB.balance.s_to_ticks(float(e["value"])) - drain, 2)
-	# Kowal: 5 Zlomu co 120 s
-	GameAPI.start_life({"seed": 75})
-	_seat_special(&"smith")
-	var e2: Dictionary = DB.choir_special(&"smith")["effects"][0]
-	var scrap := Run.scrap
-	_advance_s(float(e2["every_s"]))
-	assert_eq(Run.scrap - scrap, int(e2["value"]))
-	# Lichwiarz: 5% Dusz co 60 s, max 25
-	GameAPI.start_life({"seed": 76})
-	_seat_special(&"usurer")
-	Run.earn(&"souls", 200, &"test")
-	var e3: Dictionary = DB.choir_special(&"usurer")["effects"][0]
-	var souls := Run.souls
-	_advance_s(float(e3["every_s"]))
-	var step := float(DB.balance.get_value("resolve.round_to", 1))
-	assert_eq(Run.souls - souls, mini(int(floorf(souls * float(e3["value"]) / step) * step), int(e3["cap"])))
-	Run.earn(&"souls", 2000, &"test")
-	souls = Run.souls
-	_advance_s(float(e3["every_s"]))
-	assert_eq(Run.souls - souls, int(e3["cap"]), "max 25")
-	# Hazardzista: +5 pkt w Probach
-	GameAPI.start_life({"seed": 77})
-	var m := Run.machines.build(&"key_chest", true)
-	var p0 := Run.resolve.trial_chance(m, null)
-	_seat_special(&"gambler")
-	assert_almost_eq(Run.resolve.trial_chance(m, null) - p0, 0.05, 0.0001)
-	# Kaplan: rekrutacja FREE
-	GameAPI.start_life({"seed": 78})
-	assert_gt(Run.helpers.recruit_cost_s(), 0.0)
-	_seat_special(&"priest")
-	assert_eq(Run.helpers.recruit_cost_s(), 0.0)
-
-
-func test_souls_interest_zero_souls() -> void:
-	_seat_special(&"usurer")
-	var e3: Dictionary = DB.choir_special(&"usurer")["effects"][0]
-	_advance_s(float(e3["every_s"]))
-	assert_eq(Run.souls, 0)

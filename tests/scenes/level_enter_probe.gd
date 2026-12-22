@@ -6,6 +6,7 @@ extends Node
 
 const SELECT := preload("res://scenes/screens/level_select/level_select.tscn")
 const STAMP := preload("res://scenes/screens/level_select/level_enter_stamp.tscn")
+const SAMPLE := preload("res://tests/fixtures/levels_sample.gd")
 const CELLAR := "res://scenes/cellar/cellar.tscn"
 
 
@@ -26,7 +27,7 @@ func _ready() -> void:
 
 func _run(level: int) -> void:
 	var select := SELECT.instantiate() as Control
-	select.call(&"setup", {"selected": level, "step": 2, "closed": [1, 2]})
+	select.call(&"setup", {"levels": SAMPLE.make(0, [1, 2]), "step": 2, "level": level})
 	add_child(select)
 	await get_tree().create_timer(0.8).timeout
 	var stamp := STAMP.instantiate() as LevelEnterStamp

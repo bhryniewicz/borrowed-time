@@ -11,9 +11,8 @@ extends Control
 enum St { HIDDEN, IN, OPEN, PICK, OUT }
 
 const LAYER := 2
-const GAP := 34.0
-const FORMS_BOTTOM := 1030.0  # najniższa krawędź druków w kadrze 1080
-const FORMS_TOP := 236.0
+const GAP := 28.0
+const FORMS_TOP := 228.0  # górna krawędź druków w kadrze 1080 (pod paskiem czasu SurvivorPick)
 const HEAD_Y := 26.0
 const IN_S := 0.25
 const STAGGER_S := 0.10
@@ -106,13 +105,10 @@ func _show_forms() -> void:
 		_box.add_child(f)
 		_forms.append(f)
 	var desc_n := 1
-	var rows := 1
-	for f in _forms:
+	for f in _forms:  # druki równe: linijek tyle, ile potrzebuje najdłuższy opis
 		desc_n = maxi(desc_n, f.desc_rows())
-	for f in _forms:  # druki równe: linijek tyle, ile potrzebuje najdłuższy
-		rows = maxi(rows, f.need_rows() - f.desc_rows() + desc_n)
 	for f in _forms:
-		f.lay_out(rows, desc_n)
+		f.lay_out(desc_n)
 	_sub.text = _sub_text()
 	state = St.IN
 	_t = 0.0
@@ -255,8 +251,7 @@ func _animate() -> void:
 		total += s.size.x + GAP
 	var x := roundf(f.position.x + (f.size.x - total) * 0.5)
 	for s in _forms:
-		var y := roundf(maxf(FORMS_TOP, (FORMS_TOP + FORMS_BOTTOM - s.size.y) * 0.5))
-		s.position = Vector2(x, top + y)
+		s.position = Vector2(x, top + FORMS_TOP)
 		x += s.size.x + GAP
 	var rm := Settings.reduce_motion
 	var a := 1.0

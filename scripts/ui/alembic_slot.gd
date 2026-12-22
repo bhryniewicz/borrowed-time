@@ -1,11 +1,12 @@
 # AlembicSlot – jedna przegroda (komora) w ladzie ekranu Alembiku (makieta A2 „relikwiarz-klatka”, wybór autora
-# 21.12.2026). Położenie z assets/sprites/v3/alembic_room/alembic-room.json; pod przegrodą kamienny przycisk
-# (SlimStoneButton) albo podpis. Stany (wpis `run.alembic.chambers[]` znormalizowany przez AlembicTabScreen):
-#  - `locked`  – drzwiczki z łańcuchem; nad nimi plakietka ceny w Duszach, przycisk OTWÓRZ (powód blokady),
-#  - `empty`   – puste, ciemne wnętrze; gdy ktoś czeka – przycisk WŁÓŻ,
+# 21.12.2026). Położenie z assets/sprites/v3/alembic_room/alembic-room.json. Bez przycisków i podpisów
+# (autor 21.12.2026) – klika się samą przegrodę. Stany (wpis `run.alembic.chambers[]` znormalizowany przez
+# AlembicTabScreen):
+#  - `locked`  – drzwiczki z łańcuchem; nad nimi plakietka ceny w Duszach; klik otwiera (powód blokady w dymku),
+#  - `empty`   – puste, ciemne wnętrze; klik nic nie robi,
 #  - `brewing` – zielone wnętrze, klatka z płomieniem rosnącym z postępem (sześć nitów), na stopie `m:ss`,
-#  - `ready`   – pełny płomień, na stopie wynik (ikona + liczba), przycisk ZBIERZ; klik w klatkę też zbiera.
-# Światło klatki mruga skokowo (FX_FPS); „Ogranicz ruch” – stoi. Nic nie liczy.
+#  - `ready`   – pełny płomień, poświata wylewa się z przegrody i pulsuje (PULSE_S); bez licznika i liczb; klik zbiera.
+# Światło warzącej klatki mruga skokowo (FX_FPS); „Ogranicz ruch” – stoi. Nic nie liczy.
 class_name AlembicSlot
 extends Control
 
@@ -16,23 +17,22 @@ const STEPS := 6  # klatki 0–6 = zapalone nity, READY_FRAME = gotowe
 const READY_FRAME := 7
 const FOOT_GAP := 4.0
 const PLATE_C := Vector2(100, 189)  # środek tabliczki stopy (px klatki)
-const BTN_Y := 966.0
-const BTN_H := 75.0
 const FX_FPS := 6.0
 const BURST_S := 0.6
+const PULSE_S := 1.4  # oddech światła gotowej przegrody
+const HALO := 2.3  # poświata gotowej (× klatka) – wychodzi na kamień wokół
+const FLAME_C := Vector2(100, 134)  # środek płomienia (px klatki)
 
 var idx := 0
 var center := false
 var chamber: Dictionary = {}
 var _work: TextureRect
 var _cage: Control
-var _icon: TextureRect
 var _plate: Label
 var _door: TextureRect
 var _price: Control
 var _state_label: Label
-var _button: SlimStoneButton
-var _under: Label
+var _can := false
 var _step := -1
 var _t := 0.0
 var _burst := 0.0
@@ -68,8 +68,6 @@ func setup(index: int, geo: Dictionary) -> void:
 	glow.material = m
 	glow.draw.connect(_draw_glow.bind(glow))
 	_cage.add_child(glow)
-	_icon = UiAssets.boxed(&"icon_soul", Vector2(22, 22))
-	_cage.add_child(_icon)
 	_plate = UiBits.label("", &"LabelTitle", Pal.BONE)
 	_plate.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_cage.add_child(_plate)
@@ -79,10 +77,6 @@ func setup(index: int, geo: Dictionary) -> void:
 	_state_label = _shadowed(&"LabelTitle", Pal.FLESH_DARK)
 	_state_label.size = size
 	add_child(_state_label)
-	_under = _shadowed(&"LabelTitle", Pal.FLESH)
-	_under.position = Vector2(-20, BTN_Y - position.y)
-	_under.size = Vector2(size.x + 40, 48)
-	add_child(_under)
 	mouse_entered.connect(_set_hover.bind(true))
 	mouse_exited.connect(_set_hover.bind(false))
 
@@ -98,9 +92,9 @@ static func _shadowed(variation: StringName, col: Color) -> Label:
 	return l
 
 
-## Wygląd wg stanu komory. `button`: {name, text, enabled, primary, tip} albo {} (bez przycisku); `price`:
-## {souls, ok} plakietki nad drzwiczkami albo {}; `under` – podpis zamiast przycisku.
-func sync(ch: Dictionary, button: Dictionary, price: Dictionary, under: String) -> void:
+## Wygląd wg stanu komory. `act`: {on – klik coś robi, tip – co albo dlaczego nie}; `price`: {souls, ok} plakietki
+## nad drzwiczkami albo {}.
+func sync(ch: Dictionary, act: Dictionary, price: Dictionary) -> void:
 	chamber = ch
 	var st := str(ch["state"])
 	var lit := st == "brewing" or st == "ready"
@@ -110,13 +104,15 @@ func sync(ch: Dictionary, button: Dictionary, price: Dictionary, under: String) 
 		_door.visible = st == "locked"
 	_state_label.visible = st == "empty"
 	_state_label.text = tr("UI_ALEMBIC_TAB_STATE_EMPTY")
-	_under.text = under
+	_plate.visible = st == "brewing"
 	tooltip_text = "%s · %s" % [tr("UI_ALEMBIC_TAB_CHAMBER_FMT").format({"n": AlembicTabScreen.ROMAN[idx % 3]}),
 		tr("UI_ALEMBIC_TAB_STATE_%s" % st.to_upper())]
-	_set_button(button)
+	if str(act["tip"]) != "":
+		tooltip_text += "\n%s" % str(act["tip"])
+	_can = bool(act["on"])
 	_set_price(price)
-	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if bool(button.get("enabled", false)) \
-		else Control.CURSOR_ARROW
+	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if _can else Control.CURSOR_ARROW
+	_set_hover(_hover)
 	live(ch)
 
 
@@ -126,45 +122,11 @@ func live(ch: Dictionary) -> void:
 	var st := str(ch["state"])
 	if st != "brewing" and st != "ready":
 		return
-	_icon.visible = st == "ready"
-	if st == "ready":
-		UiAssets.fit(_icon, AlembicTabScreen.result_icon(str(ch["result"])), Vector2(22, 22))
-		_plate.text = "+%d" % (int(ch["souls"]) if int(ch["souls"]) > 0 else 1)
-	else:
-		_plate.text = SurvivorBits.mmss(float(ch["eta_s"]))
+	_plate.text = SurvivorBits.mmss(float(ch["eta_s"]))
 	var tw := _plate.get_minimum_size()
-	var iw := 28.0 if st == "ready" else 0.0
-	_icon.position = (PLATE_C - Vector2((tw.x + iw) * 0.5, 11)).round()
 	_plate.size = tw
-	_plate.position = (PLATE_C - Vector2((tw.x + iw) * 0.5 - iw, tw.y * 0.5 + 1.0)).round()
+	_plate.position = (PLATE_C - Vector2(tw.x * 0.5, tw.y * 0.5 + 1.0)).round()
 	_cage.queue_redraw()
-
-
-func _set_button(b: Dictionary) -> void:
-	if _button != null and (b.is_empty() or _button.name != str(b["name"])):
-		_button.name = "Old"
-		_button.queue_free()
-		_button = null
-	if b.is_empty():
-		return
-	if _button == null:
-		_button = SlimStoneButton.make_slim(str(b["text"]), Vector2(size.x + PlaqueButton.SHADOW, BTN_H))
-		_button.name = str(b["name"])
-		_button.focus_mode = Control.FOCUS_NONE
-		_button.pressed.connect(func() -> void: pressed.emit(idx))
-		add_child(_button)
-	_button.text = str(b["text"])
-	_button.disabled = not bool(b["enabled"])
-	_button.primary = bool(b.get("primary", false))
-	_button.tooltip_text = str(b.get("tip", ""))
-	var w := size.x + PlaqueButton.SHADOW
-	for style: StringName in [&"LabelPlaque", &"LabelTitle", &"LabelLabel"]:  # największy styl, który się mieści
-		_button.text_style = style
-		if _button.needed_width() <= w + 24.0:
-			break
-	_button.custom_minimum_size = Vector2(maxf(w, _button.needed_width()), BTN_H + PlaqueButton.SHADOW)
-	_button.reset_size()
-	_button.position = Vector2(roundf((size.x + PlaqueButton.SHADOW - _button.size.x) * 0.5), BTN_Y - position.y)
 
 
 ## Plakietka ceny na nadprożu nad drzwiczkami: ikona Dusz + liczba (brak środków – `alarm`).
@@ -198,7 +160,7 @@ func take_price() -> Control:
 	return p
 
 
-## Rozbłysk po włożeniu / zebraniu.
+## Rozbłysk po zebraniu.
 func burst() -> void:
 	if not Settings.reduce_motion:
 		_burst = BURST_S
@@ -206,7 +168,7 @@ func burst() -> void:
 
 func _set_hover(on: bool) -> void:
 	_hover = on
-	var lift := on and mouse_default_cursor_shape == Control.CURSOR_POINTING_HAND
+	var lift := on and _can
 	var tint := Color(1.18, 1.16, 1.16) if lift else Color.WHITE  # rozjaśnienie najechanej przegrody
 	_cage.self_modulate = tint
 	if _door != null:
@@ -217,19 +179,29 @@ func _gui_input(e: InputEvent) -> void:
 	var mb := e as InputEventMouseButton
 	if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
 		accept_event()
-		if _button != null and not _button.disabled:
+		if _can:
 			pressed.emit(idx)
+		elif str(chamber.get("state", "")) == "locked":
+			AudioHub.play("ui_error")
 
 
 func _process(delta: float) -> void:
 	_t += delta
 	_burst = maxf(0.0, _burst - delta)
+	var ready_now := str(chamber.get("state", "")) == "ready"
 	_work.modulate = Color.WHITE * (1.0 + _burst / BURST_S)
+	if ready_now:  # zieleń wnętrza jaśnieje bardziej niż kamień
+		_work.modulate *= Color(1.0, 1.1 + 0.35 * _pulse(), 1.0)
 	_work.modulate.a = 1.0
 	var s := 0 if Settings.reduce_motion else int(_t * FX_FPS)
-	if (s != _step or _burst > 0.0) and _cage.visible:
+	if (s != _step or _burst > 0.0 or ready_now) and _cage.visible:
 		_step = s
 		_cage.get_node("Glow").queue_redraw()
+
+
+## Oddech gotowej przegrody 0…1 („Ogranicz ruch” – stałe pełne światło).
+func _pulse() -> float:
+	return 1.0 if Settings.reduce_motion else 0.5 - 0.5 * cos(_t * TAU / PULSE_S)
 
 
 func _frame() -> int:
@@ -247,6 +219,12 @@ func _draw_glow(glow: Control) -> void:
 	if chamber.is_empty():
 		return
 	var a := 0.85 if Settings.reduce_motion else 0.72 + 0.28 * absf(sin(float(_step + idx * 3) * 1.7))
+	if str(chamber.get("state", "")) == "ready":
+		var src := Rect2(Vector2(CAGE.x * READY_FRAME, 0), CAGE)
+		var halo := CAGE * (HALO + 0.15 * _pulse())
+		glow.draw_texture_rect_region(UiAssets.texture(&"alembic_cage_glow"),
+			Rect2(FLAME_C - FLAME_C / CAGE * halo, halo), src, Color(1, 1, 1, 0.30 + 0.55 * _pulse()))
+		a = 0.6 + 0.4 * _pulse()
 	a = minf(1.0, a + _burst / BURST_S)
 	glow.draw_texture_rect_region(UiAssets.texture(&"alembic_cage_glow"), Rect2(Vector2.ZERO, CAGE),
 		Rect2(Vector2(CAGE.x * _frame(), 0), CAGE), Color(1, 1, 1, a))

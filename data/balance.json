@@ -98,10 +98,7 @@
     "marked_penance_spare": true,
     "_note_p101": "P-101 B · przełącznik wyłączności Lat dusznych (zlecenie autora 16.11.2026) · ROBOCZE. marked_spare_sources: skąd raty Lat za ocalonego Naznaczonego – \"penance\" (Pokuta, dodatkowo wymaga marked_penance_spare) i/lub \"trial\" (przeżyta Próba); [\"penance\", \"trial\"] = dziś; [\"penance\"] = tylko z Pokuty. marked_spare_requires_no_streak: true → raty tylko, gdy Passa w chwili ocalenia = 0 (stopień przed ewentualnym zerowaniem streak.break_on_spare). Zablokowane ocalenie = marked_resolved outcome lost + spare_block source|streak",
     "marked_spare_sources": ["penance", "trial"],
-    "marked_spare_requires_no_streak": false,
-    "_note_q325": "Q-325 (P-103, P-099 D2) · ROBOCZE · przełącznik Analityka, domyślnie wyłączony: marked_choir_years_every_s > 0 → Ocalony Naznaczony na miejscu Chóru daje +marked_choir_years Lat co x s czasu życia od wejścia do końca życia (dopóki siedzi w Chórze; źródło marked_choir, jedna wypłata ≤ years.source_cap_pct × Próg – L2) ZAMIAST rat (marked_resolved spare, stream false, spare_block choir); 0 = kanon (raty przy ocaleniu)",
-    "marked_choir_years_every_s": 0,
-    "marked_choir_years": 1
+    "marked_spare_requires_no_streak": false
   },
   "resolve": {
     "_note": "M2 · mechaniki/02 §2.2–2.3, 03 §2.1 · K1 + D60: trial_mult 1.15 (było 2.0) – zatwierdzone przez autora 2026-11-02 (D66, P-022, Q-056), wartość robocza do M13 · M10 Grzech (+50% / +20 pkt) usunięty – Z09 (D206, D218): zamiast niego stała premia Maszyny MachineDef.loot_bonus_pct (Żelazna Panna, Krzesło Igieł 0.07) i trial_base_survive Obroży 43 (było 40 + 20 pkt przy 1/7) – ROBOCZE, F8 (wielokrotności 5). round_mode nearest = decyzja autora 2026-11-02 (Q19 A). ROBOCZE: min_loot 5 (gdy wycena > 0), trial_survive_min 0.05 · trophy_chance_cap 0.9 (M3, Q-047 – propozycja perki/02 §5, ROBOCZE) · M5 reguły specjalne (M5 §5, §7 ROBOCZE – zatwierdzona rekomendacja Reżysera, D83): Słój Krwi odbicie 15 pkt z puli śmierci (40/45/15) = śmierć z normalną Krwią + −15 s piasku (próg curse_floor_s jak Onyks – D83), Wielki Kołowrót +20% do sumy premii za każde kolejne zabójstwo w grupie, Klatka Wstydu piasek ×0.8 (stat sand_rate_mult, mult) przez 10 s po cyklu – to samo źródło odświeża, Komora Oddechu szansa Ocalonego 10 pkt na każdą ocaloną ofiarę · M7: bonus_model additive (ROBOCZE, kamień M7 §2, mechaniki/02 §2.3 – Passa, Haki, Kat, premia Maszyny, Granat, Kołowrót w JEDNEJ sumie; loot_mult Maszyny mnoży); multiplicative = Π(1 + premia) – tylko do A/B Analityka",
@@ -122,23 +119,9 @@
     "bonus_model": "additive"
   },
   "survivors": {
-    "_note": "M6 · mechaniki/06 · P1 (karta 15 s zwykły / 30 s rzadki, potem Próg), P2 (Chór +5 Dusz / 20 s, Niewinny +15 – D10, 3 miejsca start, kolejne 50/100/150/200 do 7, 1 miejsce Szczególnego), P3 (Alembik 3:00, kotły 1 + 150/300, tabela data/alembic_table.json, Dusze ×3 wyceny z chwili ocalenia). ROBOCZE (D83, KOLEJKA M6): dochód Chóru wspólnym zegarem co choir_every_s czasu życia (nie per członek), wynik Alembiku losowany na końcu sączenia, Szczególny po przeżyciu zawsze Ocalonym (02 §3), Niewinny zawsze (K1). Blizna z Onyksu/Opalu – life.scar_sources (D6b 50%) · M10 CRUCIBLE (stat crystal_find_mult, baza 1): każdy stopień ponad 1 przesuwa crystal_find_shift_pts pkt wagi z souls_x3 po równo na crystal_find_targets (tylko tabele z souls_x3 – zwykli; ROBOCZE, perki/02 §2.2)",
+    "_note": "M6 · mechaniki/06 · P1 (karta 15 s zwykły / 30 s rzadki, potem Próg), Chór usunięty na stałe 21.12.2026, P3 (Alembik 3:00, kotły 1 + 150/300, tabela data/alembic_table.json, Dusze ×3 wyceny z chwili ocalenia). ROBOCZE (D83, KOLEJKA M6): wynik Alembiku losowany na końcu sączenia, Szczególny po przeżyciu zawsze Ocalonym (02 §3), Niewinny zawsze (K1). Blizna z Onyksu/Opalu – life.scar_sources (D6b 50%) · M10 CRUCIBLE (stat crystal_find_mult, baza 1): każdy stopień ponad 1 przesuwa crystal_find_shift_pts pkt wagi z souls_x3 po równo na crystal_find_targets (tylko tabele z souls_x3 – zwykli; ROBOCZE, perki/02 §2.2)",
     "decide_s": 15,
     "decide_rare_s": 30,
-    "_note_choir": "Decyzja autora 21.12.2026: los Ocalonego = Alembik / Kat / Spowiednik. Chór wyłączony flagą (kod SurvivorSystem zostaje); true przywraca 4. opcję survivor_choir, auto-trasę do Chóru, choir_buy_seat i choir_recruit · pytanie do autora, czy usunąć na stałe · ROBOCZE",
-    "choir_enabled": false,
-    "choir_income": 5,
-    "choir_income_innocent": 15,
-    "choir_every_s": 20,
-    "choir_slots_start": 3,
-    "choir_slots_max": 7,
-    "choir_seat_costs": [
-      50,
-      100,
-      150,
-      200
-    ],
-    "choir_special_seats": 1,
     "alembic_time_s": 180,
     "alembic_cauldrons_start": 1,
     "alembic_cauldron_costs": [
@@ -148,8 +131,7 @@
     "alembic_souls_mult": 3,
     "crystal_find_shift_pts": 10,
     "crystal_find_targets": ["quartz", "garnet"],
-    "_note_p099": "P-099 pkt 3 (D1 b, D3) / P-101 A · przełączniki do pomiaru Analityka (zlecenie autora 16.11.2026), domyślnie wyłączone · ROBOCZE. choir_network_pct: dochód Chóru × (1 + x × liczba głów w Chórze) przed choir_income_mult (0 = kanon K2, research D1 b: 0.1). first_contrite_survives: true → pierwsza Pokuta w życiu z Duszami (nie zła waluta) zawsze daje Ocalonego bez rzutu (victim_spared.first_contrite true); false = kanon K1",
-    "choir_network_pct": 0.0,
+    "_note_p099": "P-099 D3 · przełącznik do pomiaru Analityka (zlecenie autora 16.11.2026), domyślnie wyłączony · ROBOCZE. first_contrite_survives: true → pierwsza Pokuta w życiu z Duszami (nie zła waluta) zawsze daje Ocalonego bez rzutu (victim_spared.first_contrite true); false = kanon K1",
     "first_contrite_survives": false
   },
   "helpers": {
@@ -177,7 +159,7 @@
     }
   },
   "trophies": {
-    "_note": "M7 · mechaniki/08 §2.1, §2.7 · Z1 (taca 4, piąte spala najstarsze, Haki start 2 + 50/100/150 Krwi do 5, +5% Krwi na powieszone do sumy premii, Piec +0:10 w limicie C3 zabójstw – burn_sand_s 10 (P-052 B, D83 04.11; wcześniej 20 z Z1 +0:20 – zmiana kanonu Z1 u Kustosza), Zegar clock_sand_s 15 (P-052 B; wcześniej 30), burn_kill_capped true: P-050 A, D83 04.11; wcześniej P-044 B 5 s bez limitu), Z2 (specjalne Trofea), O6 (Klepsydra Naznaczonego – special.marked_years 0 od M9, P-058 H D83: Trofeum bez lat; było +2). Wszystko ROBOCZE. hook_bonus = baza statu hook_bonus_each (A/B 0.05 vs 0.10 – Analityk). special.* = liczby efektów spalenia z data/trophies.json (ścieżki – --override działa). rosary_fallback_sand_s: Różaniec przy pustym Chórze (ROBOCZE, kamień M7 §2). marked_min_tier: Klepsydra tylko z Wyroku tier ≥ 2, ZAMIAST zwykłego Trofeum (ROBOCZE, D83 – brief M7 Q4). Haki bez backroom_upgrade_price_mult (jak miejsca Chóru w M6 – ROBOCZE, KOLEJKA). burn_kill_capped (Q-139 a → P-050 A: true) – piasek add_sand_instant z Pieca (także Zegar) liczy się do limitu C3 zabójstw, podgląd akcji pokazuje piasek po limicie (F9); unhang_burn_mult – mnożnik liczb efektu przy trophy_unhang_burn (P-046/P-050: 1.0, w limicie bez znaczenia)",
+    "_note": "M7 · mechaniki/08 §2.1, §2.7 · Z1 (taca 4, piąte spala najstarsze, Haki start 2 + 50/100/150 Krwi do 5, +5% Krwi na powieszone do sumy premii, Piec +0:10 w limicie C3 zabójstw – burn_sand_s 10 (P-052 B, D83 04.11; wcześniej 20 z Z1 +0:20 – zmiana kanonu Z1 u Kustosza), Zegar clock_sand_s 15 (P-052 B; wcześniej 30), burn_kill_capped true: P-050 A, D83 04.11; wcześniej P-044 B 5 s bez limitu), Z2 (specjalne Trofea), O6 (Klepsydra Naznaczonego – special.marked_years 0 od M9, P-058 H D83: Trofeum bez lat; było +2). Wszystko ROBOCZE. hook_bonus = baza statu hook_bonus_each (A/B 0.05 vs 0.10 – Analityk). special.* = liczby efektów spalenia z data/trophies.json (ścieżki – --override działa). rosary_sand_s: Różaniec (Chór usunięty 21.12.2026 – sam piasek; ROBOCZE). marked_min_tier: Klepsydra tylko z Wyroku tier ≥ 2, ZAMIAST zwykłego Trofeum (ROBOCZE, D83 – brief M7 Q4). Haki bez backroom_upgrade_price_mult (jak miejsca Chóru w M6 – ROBOCZE, KOLEJKA). burn_kill_capped (Q-139 a → P-050 A: true) – piasek add_sand_instant z Pieca (także Zegar) liczy się do limitu C3 zabójstw, podgląd akcji pokazuje piasek po limicie (F9); unhang_burn_mult – mnożnik liczb efektu przy trophy_unhang_burn (P-046/P-050: 1.0, w limicie bez znaczenia)",
     "tray_max": 4,
     "burn_sand_s": 10,
     "burn_kill_capped": true,
@@ -196,8 +178,7 @@
       "hammer_scrap": 15,
       "purse_blood": 100,
       "deck_envelopes": 1,
-      "rosary_helpers": 1,
-      "rosary_fallback_sand_s": 20,
+      "rosary_sand_s": 20,
       "marked_years": 0
     }
   },
@@ -413,6 +394,8 @@
     "bled_s": 45
   },
   "years": {
+    "_note_off": "Decyzja autora 21.12.2026: Lata znikają. enabled false = nic ich nie dodaje, nie odejmuje i nie wypłaca; Scena Demona, Ostatnie Kajdany i wygrana Progiem nie zachodzą; Kajdany od numeru fali (data/levels.json shackle_wave_pcts). Kod YearsSystem zostaje.",
+    "enabled": false,
     "_note": "M9 · mechaniki/11 · L1–L6, Z7, D24, D25, D54, Q-166 (D83). Lata z czasu: time_rates [[od_s, lat/min]] wg czasu życia bez pauz (1 / 1,5 / 2 – L2), × stat years_time_mult; stoją w pauzie i przy Zatrzymanej Klepsydrze (D54, Hourglass.years_flowing). Progi, Scena, liczba kart – data/circles.json (Krąg). Oferta Kajdan: style_tags ≥ style_min_share (10% – L4) najwyżej 2 karty, general_tags 1 karta; brak kart w tagu → pula ogólna (Q-166 p. 6). final_default – Ostatnie Kajdany bez tagu (Pęknięta Klepsydra). Krwawa Godzina (Z7): Passa na max nieprzerwanie blood_hour_hold_s → +blood_hour_years, raz na blood_hour_cooldown_s. Części ciała nie dają Lat (D249 – dawne chapel_years_each usunięte). Lata z Naznaczonych – victims.marked_* (P-045, sweep Analityka). source_cap_pct – próg alarmu L2 (żadne źródło poza czasem > 10% Progu naraz) – tylko pole years_changed.over_cap (metryka), bez obcinania. Wszystko ROBOCZE.",
     "_note_d227": "D227 (autor 14.11.2026): Lata z samego upływu czasu znikają – time_rates [[0, 0]] (mechanizm zostaje jako dźwignia; dawniej [[0, 1.0], [600, 1.5], [1200, 2.0]] lat/min)",
     "time_rates": [[0, 0.0]],

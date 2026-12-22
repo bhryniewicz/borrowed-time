@@ -16,8 +16,6 @@
 # top −8; na planszy bez statystyk (dymek celu
 # z szansą i łupem nie jest już pokazywany – te liczby są w panelu szczegółów `MachineDetailPanel`, `odds_line`);
 # zaznaczenie Maszyny (klik Maszyny → potem klik ofiary) = obrys jak przy celu; podwójny klik → `double_pressed`.
-# Feedback 14.11 (Z14 L3, Q-292): Hartowanie – znacznik w lewym dolnym rogu płyty: po jednym rombie `bone` (obrys
-# `ink`) na poziom `machines[].temper`; podpowiedź `TEMPERED · LEVEL n` (pełne liczby w panelu szczegółów).
 # v6 (19.11.2026, D266, tools/art/machines_v6.py, paczka `borrowed-time-pulapki-i-tla 3`): wpis `style: v6` →
 # płótno 128×128 (podstawa (64, 126) pliku na V6_BASE płyty) rysowane ×`floor_scale` z manifestu (autor 19.11: +10%,
 # 1,1 → 141 px) z filtrem `floor_filter`; SpriteFrames z wpisu `art`: idle (1 kl.) / work (16 kl., 13 fps, pętla, z
@@ -47,23 +45,19 @@ const OUTLINE_OFF := Vector2(-2, -2)  # obrys 50×50 ×2 przesunięty o −1,−
 const CRYSTAL_RIGHT := -6  # makieta: right:-6, top: 35% wysokości bryły
 const CRYSTAL_TOP := 34
 const V3_PLATE_PX := 192.0  # bryła Maszyny HD v3 w pliku (192×192 → płyta 96×96)
-const TEMPER_AT := Vector2(4, 80)  # lewy dolny róg płyty 96×96
 const V6_BASE := Vector2(48, 94)  # v6: punkt płyty 96×96, na którym stoi podstawa płótna (2 px nad krawędzią)
 const V6_FOOT := Vector2(64, 126)  # v6: podstawa w płótnie 128×128 (paczka: środek dołu, y ≈ 125–127)
 const V6_FRAME := 128.0  # v6: płótno pliku (obrys ma margines (rozmiar − płótno) / 2)
 const IDLE_BLINK_S := 0.5  # puls bezczynności v6: obrys miga co tyle (zamiast taśmy idle_pulse v3)
-const TEMPER_PIP := 8  # romb 8×8 px ekranu (schodki 2 px), odstęp 2
 ## Sprzątanie ekranu (autor 19.12.2026: „pułapki bez statusów waiting itd.”): bez napisów stanu nad/pod Maszyną –
 ## `PULL!`, Seria `2/3 · WAITING 0:05`, `STALLED m:ss` / `DOOMED` – i bez migania obrysu po bezczynności.
-## Zostają: bryła, animacje, obrys celu/zaznaczenia, kryształ, romby Hartowania, łup `+N` i odbicie `−m:ss`.
+## Zostają: bryła, animacje, obrys celu/zaznaczenia, kryształ, łup `+N` i odbicie `−m:ss`.
 const SHOW_STATUS := false
 ## Pasek cyklu pracy (`progress` w stanie `active`) – też stan „pracuje”, ukryty razem ze statusami.
 const SHOW_CYCLE_BAR := false
 
 var machine_id := -1
 var machine: Dictionary = {}
-var _temper: Control
-var _temper_n := 0
 var art := &""
 var highlighted := false
 ## Z12: Maszyna zaznaczona (klik Maszyny, potem klik ofiary) – obrys.
@@ -177,12 +171,6 @@ func _ready() -> void:
 	_curse.resized.connect(func() -> void:
 		_curse.position = Vector2(roundf((SIZE.x - _curse.size.x) * 0.5), SIZE.y + 4))
 	add_child(_curse)
-	_temper = Control.new()
-	_temper.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_temper.position = TEMPER_AT
-	_temper.visible = false
-	_temper.draw.connect(_draw_temper)
-	add_child(_temper)
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _apply_visual(true))
 
 
@@ -237,32 +225,7 @@ func sync(m: Dictionary) -> void:
 	_sync_crystal(str(m.get("crystal", "")))
 	_sync_series(m, state)
 	_sync_curse(m)
-	_sync_temper(int(m.get("temper", 0)))
 	_apply_visual(false)
-
-
-## Hartowanie (Z14 L3): romby poziomu w rogu płyty; podpowiedź Maszyny z poziomem.
-func _sync_temper(n: int) -> void:
-	if n == _temper_n:
-		return
-	_temper_n = n
-	_temper.visible = n > 0
-	_temper.size = Vector2(n * (TEMPER_PIP + 2), TEMPER_PIP)
-	_temper.queue_redraw()
-	var def := DB.machine(StringName(str(machine.get("def", "")))) as MachineDef
-	var base := tr(def.name_key) if def != null else ""
-	tooltip_text = base if n <= 0 else "%s · %s" % [base, tr("UI_TEMPER_TIP_FMT").format({"n": n})]
-
-
-func _draw_temper() -> void:
-	for i in _temper_n:
-		var o := Vector2(i * (TEMPER_PIP + 2), 0)
-		# romb schodkami: obrys `ink`, wnętrze `bone`
-		_temper.draw_rect(Rect2(o + Vector2(2, 0), Vector2(4, 8)), Pal.INK)
-		_temper.draw_rect(Rect2(o + Vector2(0, 2), Vector2(8, 4)), Pal.INK)
-		_temper.draw_rect(Rect2(o + Vector2(2, 2), Vector2(4, 4)), Pal.BONE)
-		_temper.draw_rect(Rect2(o + Vector2(3, 1), Vector2(2, 6)), Pal.BONE)
-		_temper.draw_rect(Rect2(o + Vector2(1, 3), Vector2(6, 2)), Pal.BONE)
 
 
 ## M8: `DOOMED` (Rozbiórka czeka na koniec cyklu) albo `STALLED m:ss` (postój z karty) – ze snapshotu.

@@ -18805,6 +18805,176 @@
       "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): znak zapytania (postać zablokowana); pixel art 28 px ×3, tokeny palety, obrys ink."
     },
     {
+      "id": "begin_card",
+      "file": "assets/ui/char_select/begin_card.png",
+      "size": [
+        392,
+        132
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Próbka przycisku startu na wyborze postaci (CharBeginButton): karta zegarowa; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_card_off",
+      "file": "assets/ui/char_select/begin_card_off.png",
+      "size": [
+        392,
+        132
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Próbka przycisku startu na wyborze postaci (CharBeginButton): karta zegarowa, zablokowana; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_clock",
+      "file": "assets/ui/char_select/begin_clock.png",
+      "size": [
+        440,
+        68
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Próbka przycisku startu na wyborze postaci (CharBeginButton): czytnik kart; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_clock_hover",
+      "file": "assets/ui/char_select/begin_clock_hover.png",
+      "size": [
+        440,
+        68
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Próbka przycisku startu na wyborze postaci (CharBeginButton): czytnik, najechany; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_clock_off",
+      "file": "assets/ui/char_select/begin_clock_off.png",
+      "size": [
+        440,
+        68
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Próbka przycisku startu na wyborze postaci (CharBeginButton): czytnik, zablokowany; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_badge",
+      "file": "assets/ui/char_select/begin_badge.png",
+      "size": [
+        428,
+        188
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Próbka przycisku startu na wyborze postaci (CharBeginButton): identyfikator; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_badge_hover",
+      "file": "assets/ui/char_select/begin_badge_hover.png",
+      "size": [
+        428,
+        188
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Próbka przycisku startu na wyborze postaci (CharBeginButton): identyfikator, najechany; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_badge_off",
+      "file": "assets/ui/char_select/begin_badge_off.png",
+      "size": [
+        428,
+        188
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Próbka przycisku startu na wyborze postaci (CharBeginButton): identyfikator, zablokowany; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_seal",
+      "file": "assets/ui/char_select/begin_seal.png",
+      "size": [
+        156,
+        156
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Próbka przycisku startu na wyborze postaci (CharBeginButton): pieczęć lakowa; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_seal_hover",
+      "file": "assets/ui/char_select/begin_seal_hover.png",
+      "size": [
+        156,
+        156
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Próbka przycisku startu na wyborze postaci (CharBeginButton): pieczęć, najechana; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "begin_seal_off",
+      "file": "assets/ui/char_select/begin_seal_off.png",
+      "size": [
+        156,
+        156
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Próbka przycisku startu na wyborze postaci (CharBeginButton): pieczęć, zablokowana; pixel art ×2, tokeny palety."
+    },
+    {
+      "id": "char_stone_halo",
+      "file": "assets/ui/char_select/stone_halo.png",
+      "size": [
+        196,
+        224
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_begin.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "note": "Aureola ZA wybranym kamieniem postaci (CharStoneRow); kamień + 44 px z każdej strony, przepis jak shop_slot_halo.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
       "id": "pact_seal_pact_of_hours",
       "file": "assets/sprites/ui/pact_seal_pact_of_hours.png",
       "size": [
@@ -55383,6 +55553,22 @@
       "display_scale": 1.0
     },
     {
+      "id": "level_folder_doc",
+      "file": "assets/ui/level_select/level_folder_doc.png",
+      "size": [
+        178,
+        174
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_orders.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "Dokument schowany w otwartej teczce Kręgu – rysowany pod okładką, wysuwa się po wskazaniu teczki; margines 12 px na cień.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
       "id": "level_folder_sealed",
       "file": "assets/ui/level_select/level_folder_sealed.png",
       "size": [
@@ -55394,7 +55580,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_level_orders.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Zaplombowana teczka Kręgu (sznur na krzyż, naklejka na ????) – kłódkę i napisy rysuje gra; margines 12 px na cień.",
+      "note": "Zaplombowana teczka Kręgu (sznur na krzyż przez środek) – kłódkę i napisy rysuje gra; margines 12 px na cień.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -55522,6 +55708,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
+      "crops": [[0.5, 0.52, 1], [0.26, 0.66, 1.8], [0.66, 0.4, 2.0]],
       "note": "Mini art Kręgu 1 (Limbo): kolejka dusz do bladej bramy; akcent blady fiolet. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55538,6 +55725,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
+      "crops": [[0.5, 0.45, 1], [0.26, 0.36, 1.7], [0.5, 0.42, 2.1]],
       "note": "Mini art Kręgu 2 (Lust): dwie twarze przed pocałunkiem w wichrze; akcent róż. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55554,6 +55742,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
+      "crops": [[0.5, 0.6, 1], [0.5, 0.36, 1.8], [0.5, 0.68, 2.0]],
       "note": "Mini art Kręgu 3 (Gluttony): zębata paszcza w błocie pod deszczem; akcent żółć. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55570,6 +55759,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
+      "crops": [[0.5, 0.45, 1], [0.27, 0.55, 1.8], [0.47, 0.38, 2.0]],
       "note": "Mini art Kręgu 4 (Greed): dwaj Potępieni pchają na siebie ogromną monetę; akcent złoto. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55586,6 +55776,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
+      "crops": [[0.5, 0.55, 1], [0.18, 0.58, 1.7], [0.64, 0.55, 2.0]],
       "note": "Mini art Kręgu 5 (Wrath): ręce z krwawego bagna; akcent czerwień. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55602,6 +55793,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
+      "crops": [[0.5, 0.5, 1], [0.24, 0.52, 1.7], [0.49, 0.58, 2.0]],
       "note": "Mini art Kręgu 6 (Heresy): płonące grobowce; akcent ogień. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55618,6 +55810,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
+      "crops": [[0.5, 0.45, 1], [0.3, 0.5, 1.8], [0.58, 0.72, 2.0]],
       "note": "Mini art Kręgu 7 (Violence): las samobójców nad rzeką krwi; akcent ciemna krew. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55634,6 +55827,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
+      "crops": [[0.5, 0.48, 1], [0.76, 0.62, 1.8], [0.5, 0.46, 1.9]],
       "note": "Mini art Kręgu 8 (Fraud): uśmiechnięta maska opleciona wężem; akcent śniedź. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55650,6 +55844,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_circle_arts.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo ilustracje autora)",
+      "crops": [[0.5, 0.35, 1], [0.25, 0.7, 1.7], [0.5, 0.24, 2.0]],
       "note": "Mini art Kręgu 9 (Treachery): zamarznięci po szyje pod skrzydlatym cieniem; akcent lód. Plansza odblokowania Kręgu (1120×630) i miniatury ~320×180.",
       "filter": "linear",
       "display_scale": 1.1667
@@ -55674,7 +55869,7 @@
       "id": "staff_file_sheet",
       "file": "assets/sprites/v3/scar_tree/file-sheet.png",
       "size": [
-        1336,
+        1262,
         920
       ],
       "scale": 1,
@@ -55690,8 +55885,8 @@
       "id": "staff_file_photo",
       "file": "assets/sprites/v3/scar_tree/file-photo.png",
       "size": [
-        240,
-        296
+        480,
+        592
       ],
       "scale": 1,
       "frames": 1,
@@ -55699,22 +55894,22 @@
       "status": "placeholder",
       "source": "art/v3/gen_staff_file.py (proceduralnie, 21.12.2026 – ROBOCZE)",
       "note": "Akta pracownika: zdjęcie służbowe pod sztandarem.",
-      "display_scale": 0.8,
+      "display_scale": 0.8333,
       "filter": "linear"
     },
     {
       "id": "form_choice_page",
       "file": "assets/ui/form/form_choice_page.png",
       "size": [
-        400,
-        684
+        430,
+        666
       ],
       "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_work_form.py (proceduralnie z makiety, 21.12.2026 – ROBOCZE)",
-      "note": "druk UNDEVIL INC. (papirus wersja C) 400 px – wybór losu Ocalonego; nagłówek + 20 linijek 28 px, gra ucina na linijce (WorkForm)",
+      "note": "druk UNDEVIL INC. (papirus wersja C) 430 px – wybór losu Ocalonego; nagłówek + 20 linijek 28 px, gra ucina na linijce (WorkForm)",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -55722,15 +55917,15 @@
       "id": "form_choice_foot",
       "file": "assets/ui/form/form_choice_foot.png",
       "size": [
-        400,
-        130
+        430,
+        160
       ],
       "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_work_form.py (proceduralnie z makiety, 21.12.2026 – ROBOCZE)",
-      "note": "druk UNDEVIL INC. (papirus wersja C) 400 px – wybór losu Ocalonego; stopka doklejana pod ostatnią linijką (WorkForm)",
+      "note": "dół druku wyboru losu: prostokątne pole na pieczątkę 236×124 (przerywana ramka), perforacja",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -55739,14 +55934,14 @@
       "file": "assets/ui/form/form_list_page.png",
       "size": [
         344,
-        684
+        628
       ],
       "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_work_form.py (proceduralnie z makiety, 21.12.2026 – ROBOCZE)",
-      "note": "druk UNDEVIL INC. (papirus wersja C) 344 px bez opłaty – lista Alembiku; nagłówek + 20 linijek 28 px, gra ucina na linijce (WorkForm)",
+      "note": "druk UNDEVIL INC. (papirus wersja C) 344 px bez tytułu – szanse Alembiku; pasek nagłówka + 20 linijek 28 px, gra ucina na linijce (WorkForm)",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -55770,15 +55965,15 @@
       "id": "form_photo_alembic",
       "file": "assets/ui/form/form_photo_alembic.png",
       "size": [
-        306,
-        224
+        346,
+        290
       ],
       "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_work_form.py (proceduralnie z makiety, 21.12.2026 – ROBOCZE)",
-      "note": "zdjęcie przypięte do druku losu Ocalonego: kolba z tła Alembiku autora",
+      "note": "zdjęcie na druku losu: cała kolba Alembiku z tła autora, przemalowana malarsko (alembic_painting) – ROBOCZE",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -55786,8 +55981,8 @@
       "id": "form_photo_executioner",
       "file": "assets/ui/form/form_photo_executioner.png",
       "size": [
-        306,
-        224
+        346,
+        290
       ],
       "scale": 1,
       "frames": 1,
@@ -55802,8 +55997,8 @@
       "id": "form_photo_confessor",
       "file": "assets/ui/form/form_photo_confessor.png",
       "size": [
-        306,
-        224
+        346,
+        290
       ],
       "scale": 1,
       "frames": 1,
@@ -55818,8 +56013,8 @@
       "id": "form_photo_blank",
       "file": "assets/ui/form/form_photo_blank.png",
       "size": [
-        306,
-        224
+        346,
+        290
       ],
       "scale": 1,
       "frames": 1,

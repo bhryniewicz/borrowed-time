@@ -1,5 +1,5 @@
 {
-  "_howto": "7 Kręgów (L5, mechaniki/11 §2.10, kamień M9 §6). Krąg n dziedziczy wszystkie pola Kręgu n−1 i nadpisuje podane (DB.circle(n) scala). Pola: threshold (Próg lat), stage_pcts (progi Niepokoju jako % Progu – 6 etapów: WATCHFUL/UNEASY/TENSE/ANGRY/WRATHFUL/FURIOUS, decyzja autora 14.11.2026 (feedback); wcześniej 4), stage_counts (Kajdany na etap), scene_pct (Scena Demona zabiera floor(scene_pct × threshold) lat – Q-166 p. 12), shackle_choices (karty w wyborze Kajdan), marked_mult (szansa Naznaczonego ×), years_price_mult (ceny w latach × – Lada i reroll), final_shackles (Ostatnie Kajdany na Scenie: 1 / Krąg VII 2), one_active_pact (Krąg V+: jeden Pakt – ScarTreeSystem.active_pacts, ekran M11), rule_key (zasada na ekranie NEW CIRCLE UNLOCKED – locale/strings.csv). Nadpisanie w pamięci (wym. 7): --override=circles.<n>.<pole>=<wartość> (balance.json → circles.<n> scalane na wierzch). Wartości ROBOCZE (Lata §7).",
+  "_howto": "9 Kręgów (Dante; decyzja autora 21.12.2026 – wcześniej 7). Poziomy, fale i progi Kajdan: data/levels.json. threshold, stage_pcts, scene_pct, final_shackles, years_price_mult działają tylko przy balance.json years.enabled true (Lata wyłączone 21.12.2026); żywe pola: stage_counts, shackle_choices, marked_mult, one_active_pact. (L5, mechaniki/11 §2.10, kamień M9 §6). Krąg n dziedziczy wszystkie pola Kręgu n−1 i nadpisuje podane (DB.circle(n) scala). Pola: threshold (Próg lat), stage_pcts (progi Niepokoju jako % Progu – 6 etapów: WATCHFUL/UNEASY/TENSE/ANGRY/WRATHFUL/FURIOUS, decyzja autora 14.11.2026 (feedback); wcześniej 4), stage_counts (Kajdany na etap), scene_pct (Scena Demona zabiera floor(scene_pct × threshold) lat – Q-166 p. 12), shackle_choices (karty w wyborze Kajdan), marked_mult (szansa Naznaczonego ×), years_price_mult (ceny w latach × – Lada i reroll), final_shackles (Ostatnie Kajdany na Scenie: 1 / Krąg VII 2), one_active_pact (Krąg V+: jeden Pakt – ScarTreeSystem.active_pacts, ekran M11), rule_key (zasada na ekranie NEW CIRCLE UNLOCKED – locale/strings.csv). Nadpisanie w pamięci (wym. 7): --override=circles.<n>.<pole>=<wartość> (balance.json → circles.<n> scalane na wierzch). Wartości ROBOCZE (Lata §7).",
   "circles": [
     {"id": 1, "threshold": 100, "stage_pcts": [0.2, 0.4, 0.55, 0.7, 0.8, 0.9], "stage_counts": [1, 1, 1, 1, 1, 1], "scene_pct": 0.1,
      "shackle_choices": 3, "marked_mult": 1.0, "years_price_mult": 1.0, "final_shackles": 1,
@@ -14,6 +14,10 @@
     {"id": 6, "threshold": 225, "marked_mult": 0.75, "years_price_mult": 1.25, "rule_key": "CIRCLE_6_RULE",
      "note": "L5 · Naznaczeni −25%, ceny w latach +25% · ROBOCZE"},
     {"id": 7, "threshold": 250, "final_shackles": 2, "rule_key": "CIRCLE_7_RULE",
-     "note": "L5 · Ostatnie Kajdany podwójne · ROBOCZE"}
+     "note": "L5 · Ostatnie Kajdany podwójne · ROBOCZE"},
+    {"id": 8, "threshold": 275, "rule_key": "CIRCLE_8_RULE",
+     "note": "21.12.2026 · FRAUD · ekstrapolacja +25 na Krąg, reszta z VII · ROBOCZE"},
+    {"id": 9, "threshold": 300, "rule_key": "CIRCLE_9_RULE",
+     "note": "21.12.2026 · TREACHERY · ekstrapolacja +25 na Krąg, reszta z VII · ROBOCZE"}
   ]
 }

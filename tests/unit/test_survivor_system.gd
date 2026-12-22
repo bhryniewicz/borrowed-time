@@ -11,11 +11,10 @@ func before_each() -> void:
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true
-	DB.balance.override("survivors.choir_enabled", true)  # 21.12.2026: Chor wylaczony w danych
 	Meta.reset()
 	GameAPI.start_life({"seed": 61})
 	rec = Recorder.new(["survivor_appeared", "survivor_auto_routed", "survivor_to_threshold", "survivor_decided",
-		"choir_joined", "alembic_started"])
+		"alembic_started"])
 
 
 func after_each() -> void:
@@ -36,44 +35,27 @@ func _ticks(key: String) -> int:
 	return DB.balance.s_to_ticks(float(DB.balance.get_value(key, 0)))
 
 
-func test_card_15s_then_choir() -> void:
-	var s := _spawn()
-	assert_eq(Run.survivors.cards.size(), 1)
-	assert_eq(s.state, SurvivorSystem.AT_CARD)
-	GameAPI.advance(_ticks("survivors.decide_s") - 1)
-	assert_eq(Run.survivors.cards.size(), 1, "przed 15 s karta czeka")
-	GameAPI.advance(1)
-	assert_eq(Run.survivors.cards.size(), 0)
-	assert_eq(Run.survivors.choir.size(), 1)
-	assert_eq(Run.choir_count, 1)
-	assert_eq(rec.call(&"of", "survivor_auto_routed")[0]["to"], "choir")
-
-
 func test_rare_30s_then_threshold() -> void:
 	var s := _spawn(&"innocent")
 	assert_eq(s.kind, SurvivorSystem.KIND_INNOCENT)
 	GameAPI.advance(_ticks("survivors.decide_s") + 1)
-	assert_eq(Run.survivors.cards.size(), 1, "rzadki nie idzie sam do Choru")
+	assert_eq(Run.survivors.cards.size(), 1, "rzadki nie idzie sam do kotla")
 	GameAPI.advance(_ticks("survivors.decide_rare_s") - _ticks("survivors.decide_s"))
 	assert_eq(Run.survivors.threshold.size(), 1)
-	assert_eq(Run.survivors.choir.size(), 0)
 	var p: Dictionary = rec.call(&"of", "survivor_to_threshold")[0]
 	assert_eq(p["reason"], "rare_timeout")
 	assert_eq(int(Run.snapshot()["survivors"]["threshold_rare"]), 1, "!1 na ROOMS")
 
 
-func test_choir_full_goes_alembic() -> void:
-	for i in Run.survivors.seats():
-		Run.survivors.decide(_spawn().id, SurvivorSystem.CHOICE_CHOIR)
+## Bez decyzji: wolny kociol -> Alembik, zajety -> Prog.
+func test_card_15s_then_alembic() -> void:
 	_spawn()
 	GameAPI.advance(_ticks("survivors.decide_s"))
-	assert_eq(Run.survivors.cauldrons[0].survivor.state, SurvivorSystem.AT_ALEMBIC)
-	assert_eq(rec.call(&"of", "survivor_auto_routed").back()["to"], "alembic")
+	assert_eq(Run.survivors.cards.size(), 0)
+	assert_eq(rec.call(&"of", "survivor_auto_routed")[0]["to"], "alembic")
 
 
-func test_both_full_goes_threshold() -> void:
-	for i in Run.survivors.seats():
-		Run.survivors.decide(_spawn().id, SurvivorSystem.CHOICE_CHOIR)
+func test_full_cauldrons_go_threshold() -> void:
 	Run.survivors.decide(_spawn().id, SurvivorSystem.CHOICE_ALEMBIC)
 	_spawn()
 	GameAPI.advance(_ticks("survivors.decide_s"))
@@ -90,11 +72,9 @@ func test_card_does_not_block_machine() -> void:
 	assert_true(bool(GameAPI.decide({"id": "place_victim", "params": place[0]["params"]})["ok"]))
 
 
-func test_decide_choir_alembic_recruit() -> void:
-	var a := _spawn()
+func test_decide_alembic_recruit() -> void:
 	var b := _spawn()
 	var c := _spawn()
-	assert_true(bool(GameAPI.decide({"id": "survivor_choir", "params": {"survivor": a.id}})["ok"]))
 	assert_true(bool(GameAPI.decide({"id": "survivor_alembic", "params": {"survivor": b.id}})["ok"]))
 	var sand := Run.sand_ticks
 	var r := GameAPI.decide({"id": "survivor_recruit", "params": {"survivor": c.id, "class": "confessor"}})
@@ -103,7 +83,7 @@ func test_decide_choir_alembic_recruit() -> void:
 	assert_eq(Run.helpers.list.size(), 1)
 	assert_eq(Run.survivors.cards.size(), 0)
 	var choices: Array = rec.call(&"of", "survivor_decided").map(func(p: Dictionary) -> String: return p["choice"])
-	assert_eq(choices, ["choir", "alembic", "recruit"])
+	assert_eq(choices, ["alembic", "recruit"])
 	# Drugi kociol jest zajety → survivor_alembic disabled no_cauldron.
 	var d := _spawn()
 	var al := GameAPI.available_actions().filter(func(x: Dictionary) -> bool:
@@ -116,7 +96,7 @@ func test_threshold_decisions() -> void:
 	var s := _spawn(&"innocent")
 	GameAPI.advance(_ticks("survivors.decide_rare_s"))
 	assert_eq(Run.survivors.threshold.size(), 1)
-	var r := GameAPI.decide({"id": "survivor_choir", "params": {"survivor": s.id}})
+	var r := GameAPI.decide({"id": "survivor_alembic", "params": {"survivor": s.id}})
 	assert_true(bool(r["ok"]), "decyzja z Progu ta sama akcja")
 	assert_eq(Run.survivors.threshold.size(), 0)
 	assert_eq(rec.call(&"of", "survivor_decided")[0]["from"], "threshold")
@@ -170,53 +150,31 @@ func _card_route(id: int) -> String:
 ## Q-128: snapshot karty mowi, dokad Ocalony pojdzie po czasie karty – zgodnie z _timeout().
 func test_card_route_matches_timeout() -> void:
 	var a := _spawn()
-	assert_eq(_card_route(a.id), "choir")
+	assert_eq(_card_route(a.id), "alembic")
 	var rare := _spawn(&"innocent")
 	assert_eq(_card_route(rare.id), "threshold", "rzadki czeka na Progu")
-	Run.survivors.decide(a.id, SurvivorSystem.CHOICE_CHOIR)
-	for i in Run.survivors.seats() - 1:
-		Run.survivors.decide(_spawn().id, SurvivorSystem.CHOICE_CHOIR)
-	var b := _spawn()
-	assert_eq(_card_route(b.id), "alembic", "Chor pelny → Alembik")
 	Run.survivors.decide(_spawn().id, SurvivorSystem.CHOICE_ALEMBIC)
-	assert_eq(_card_route(b.id), "threshold", "Chor i kotly pelne → Prog")
+	assert_eq(_card_route(a.id), "threshold", "kotly pelne → Prog")
 	GameAPI.advance(_ticks("survivors.decide_s"))
 	assert_eq(rec.call(&"of", "survivor_auto_routed").back()["to"], "threshold")
 	for t: Dictionary in Run.snapshot()["survivors"]["threshold"]:
 		assert_eq(String(t["route"]), "threshold")
 
 
-## Q-128: dochod jednego czlonka Choru = baza rodzaju × choir_income_mult (bez zaokraglenia).
-func test_member_income_with_mult() -> void:
-	Run.survivors.decide(_spawn().id, SurvivorSystem.CHOICE_CHOIR)
-	var inn := _spawn(&"innocent")
-	Run.survivors.decide(inn.id, SurvivorSystem.CHOICE_CHOIR)
-	var base := float(DB.balance.get_value("survivors.choir_income", 0))
-	var base_inn := float(DB.balance.get_value("survivors.choir_income_innocent", 0))
-	Run.effects.add_mod(&"choir_income_mult", &"mult", 1.5, &"test:q128")
-	var mult := Run.effects.stat(&"choir_income_mult")
-	var ch: Dictionary = Run.snapshot()["choir"]
-	assert_almost_eq(float(ch["income_per_member"]), base * mult, 0.001)
-	assert_almost_eq(float(ch["income_per_innocent"]), base_inn * mult, 0.001)
-	for m: Dictionary in ch["members"]:
-		var want := base_inn if String(m["kind"]) == "innocent" else base
-		assert_almost_eq(float(m["income"]), want * mult, 0.001)
-	assert_gt(mult, 1.0, "modyfikator dziala")
-	Run.effects.remove_source(&"test:q128")
-
-
-## Decyzja autora 21.12.2026 (dane domyslne): los Ocalonego = Alembik / Kat / Spowiednik, bez Choru.
-func test_default_three_fates_without_choir() -> void:
-	DB.reset_overrides()
+## Decyzja autora 21.12.2026 (Chor usuniety na stale): los Ocalonego = Alembik / Kat / Spowiednik, bez Choru.
+func test_three_fates_without_choir() -> void:
 	var a := _spawn()
 	var acts := GameAPI.available_actions().filter(func(x: Dictionary) -> bool:
 		return x["kind"] == GameAPI.KIND_SURVIVOR and int(x["params"].get("survivor", -1)) == a.id)
 	var fates := acts.map(func(x: Dictionary) -> String: return str(x["params"].get("class", x["id"])))
 	fates.sort()
 	assert_eq(fates, ["confessor", "executioner", "survivor_alembic"])
-	for id: String in ["survivor_choir", "choir_buy_seat"]:
+	for id: String in ["survivor_choir", "choir_buy_seat", "choir_recruit", "rosary_pick"]:
 		assert_eq(GameAPI.decide({"id": id, "params": {"survivor": a.id}})["reason"], "not_available")
 	assert_eq(_card_route(a.id), "alembic", "bez decyzji: wolny kociol")
 	Run.survivors.decide(_spawn().id, SurvivorSystem.CHOICE_ALEMBIC)
 	assert_eq(_card_route(a.id), "threshold", "kociol zajety: Prog")
-	assert_false(bool(Run.snapshot()["choir"]["choir_enabled"]))
+	assert_false(Run.snapshot().has("choir"), "bez Choru w snapshocie")
+	assert_null(DB.balance.get_value("survivors.choir_income", null))
+	assert_null(DB.room(&"choir"))
+	assert_false(EventBus.has_signal(&"choir_joined"))

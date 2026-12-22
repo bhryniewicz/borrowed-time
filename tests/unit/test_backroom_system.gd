@@ -62,7 +62,7 @@ func _key_action(target: String) -> Dictionary:
 
 
 func test_start_states() -> void:
-	for r in [&"choir", &"alembic", &"hooks", &"furnace"]:
+	for r in [&"alembic", &"hooks", &"furnace"]:
 		assert_eq(Run.backroom.state(r), BackroomSystem.OPEN, r)
 	assert_eq(Run.backroom.state(&"scrapyard"), BackroomSystem.BUILDABLE)
 	assert_eq(Run.backroom.state(&"workshop"), BackroomSystem.LOCKED)
@@ -154,6 +154,7 @@ func test_use_key_slot_refused_when_floor_full() -> void:
 
 
 func test_use_key_year_active_from_m9() -> void:
+	DB.balance.override("years.enabled", true)  # 21.12.2026: Lata wylaczone w danych – test starej mechaniki
 	Run.add_keys(1, &"test")
 	var a := _key_action("year")
 	assert_false(a.is_empty(), "+1 YEAR widoczne")
@@ -383,7 +384,7 @@ func test_all_open_hides_room_options() -> void:
 	assert_true(Run.backroom.all_open())
 	var targets: Array = GameAPI.available_actions().filter(func(a: Dictionary) -> bool: return a["id"] == &"use_key") \
 		.map(func(a: Dictionary) -> String: return str(a["params"]["target"]))
-	assert_eq(targets, ["slot", "year"])
+	assert_eq(targets, ["slot"], "Lata wyłączone – bez +1 YEAR")
 
 
 func test_backroom_screen_no_pause_and_rooms() -> void:
@@ -394,8 +395,8 @@ func test_backroom_screen_no_pause_and_rooms() -> void:
 	assert_true(bool(r["ok"]), "Hakownia – M7")
 	assert_false(Hourglass.is_paused(), "Hakownia – czas płynie")
 	GameAPI.decide({"id": "close_screen", "params": {}})
-	assert_true(bool(GameAPI.decide({"id": "open_room", "params": {"room": "choir"}})["ok"]), "Chór – M6")
-	assert_false(Hourglass.is_paused(), "Chór – czas płynie")
+	assert_true(bool(GameAPI.decide({"id": "open_room", "params": {"room": "alembic"}})["ok"]), "Alembik – M6")
+	assert_false(Hourglass.is_paused(), "Alembik – czas płynie")
 	GameAPI.decide({"id": "close_screen", "params": {}})
 	assert_false(bool(GameAPI.decide({"id": "open_room", "params": {"room": "chapel"}})["ok"]), "Kaplicy nie ma")
 	assert_true(bool(GameAPI.decide({"id": "open_room", "params": {"room": "pawnshop"}})["ok"]), "Lombard Ciała od startu")

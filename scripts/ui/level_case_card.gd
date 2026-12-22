@@ -1,8 +1,10 @@
 # LevelCaseCard – teczka jednego Kręgu na tablicy Kręgów (wybór poziomu, krok 1).
-# Otwarta: numer na zakładce, zdjęcie (mini art `circle_art_<n>`), nazwa i trzy małe pola na pieczątki (zamknięty
-# poziom = odcisk `undevil_stamp`). Wszystkie trzy zamknięte: na zdjęciu przyklejona karta z dużą pieczątką – cała
-# teczka zrobiona. Zamknięty Krąg: ciemna teczka przewiązana sznurem, kłódka i `????` – bez obrazka i nazwy.
-# Wskazana (`point` – klawiatura, pad, mysz): +6 px w górę, obrys `bone-shade` 3, zamknięta – sam obrys `flesh-dark`.
+# Dane: wpis `levels.circles[]` ze snapshotu.
+# Otwarta: numer na zakładce, zdjęcie (mini art Kręgu), nazwa i jedno zdanie opisu. Krąg zrobiony (`done`): zdjęcie
+# przygasa, a na nim sam odcisk `undevil_stamp`. Stan trzech poziomów widać dopiero w środku (LevelOrderForm).
+# Zamknięty Krąg: ciemna teczka przewiązana sznurem z kłódką na środku; warunek w dymku po wskazaniu.
+# Wskazana (`point` – klawiatura, pad, mysz): z teczki u góry po prawej wysuwa się dokument, nic więcej.
+# `paint` – pierwsze wejście po odblokowaniu Kręgu: zdjęcie maluje się pędzlem (CharPaintStage).
 # Klik / `activate`: `picked` albo szarpnięcie kłódki.
 class_name LevelCaseCard
 extends Control
@@ -12,109 +14,115 @@ signal hovered(circle: int)
 
 const SIZE := Vector2(340, 388)
 const ART := Rect2(20, 52, 300, 169)
-const FIELD := Vector2(102, 60)  # pole małej pieczątki (odcisk ok. 2:1)
-const FIELD_Y := 294.0
-const DONE := Rect2(104, 102, 222, 116)  # karta z dużą pieczątką na zdjęciu
-const DONE_ROT := -7.0
-const LIFT := 6.0
+const DOC := Rect2(174, 20, 154, 150)  # dokument w teczce; wystaje 12 px nad okładkę
+const DOC_OUT := 34.0
+const DOC_S := 0.16
+const TITLE_Y := 250.0
+const DESC_Y := 294.0
+const STAMP_DEG := -7.0
+const STAMP_SHADE := 0.62  # zdjęcie pod pieczątką
 const LOCK := 84.0
+const LOCK_C := Vector2(170, 210)  # skrzyżowanie sznurów (gen_level_orders.py)
 const SEALED_DIM := 0.31  # zaplombowane w cieniu – otwarta teczka świeci jako jedyna
 
 var circle := 1
 var open := false
-var _body: Control
-var _edge: Control
+var art_id: StringName = &""
+var _doc: Control
+var _photo: Control
 var _lock: TextureRect
+var _tip: Control
 var _pointed := false
+var _tw: Tween
 
 
-## `closed` – numery zamkniętych poziomów tego Kręgu (1…3).
-func setup(p_circle: int, p_open: bool, closed: Array[int]) -> void:
-	circle = p_circle
-	open = p_open
+## `c` – {circle, name_key, desc_key?, art_id, unlocked, done, levels:[{level, state, unlock_why}]}.
+func setup(c: Dictionary) -> void:
+	circle = int(c.get("circle", 1))
+	open = bool(c.get("unlocked", false))
+	art_id = StringName(str(c.get("art_id", "")))
 	name = "Case_%d" % circle
 	size = SIZE
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if open else Control.CURSOR_ARROW
-	_body = _layer(self)
+	if open:
+		_doc = LevelPaper.backing(&"level_folder_doc", DOC.size)
+		_doc.name = "Doc"
+		_doc.position += DOC.position
+		add_child(_doc)
 	var back := LevelPaper.backing(&"level_folder" if open else &"level_folder_sealed", SIZE)
 	if not open:
 		back.modulate = LevelPaper.shade(SEALED_DIM)
-	_body.add_child(back)
-	_body.add_child(LevelPaper.ink(LevelPaper.circle_part(circle, 0), 16, Pal.VOID if open else Pal.FLESH_DARK,
-		Rect2(26, 10, 126, 20)))
+	add_child(back)
+	var tab := tr("UI_CIRCLE_FMT").format({"n": CharBits.to_roman(circle)})
+	add_child(LevelPaper.ink(tab, 16, Pal.FLESH if open else Pal.FLESH_DARK, Rect2(26, 10, 126, 20)))
 	if open:
-		_build_open(closed)
+		_build_open(c)
 	else:
-		_build_sealed()
-	_edge = _layer(_body)
-	_edge.draw.connect(func() -> void:
-		if _pointed:
-			LevelPaper.outline(_edge, Rect2(Vector2.ZERO, SIZE).grow(7), Pal.BONE_SHADE if open else Pal.FLESH_DARK, 3.0))
+		_build_sealed(c)
 	mouse_entered.connect(func() -> void: hovered.emit(circle))
 
 
-func _layer(parent: Node) -> Control:
-	var c := Control.new()
-	c.size = SIZE
-	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(c)
-	return c
+func _build_open(c: Dictionary) -> void:
+	add_child(LevelPaper.rect(Rect2(ART.position + Vector2(3, 5), ART.size).grow(4), Color(Pal.INK, 0.5)))
+	add_child(LevelPaper.rect(ART.grow(4), Pal.FLESH_DARK))
+	add_child(LevelPaper.rect(ART.grow(1), Pal.INK))
+	_photo = LevelPaper.art(LevelPaper.scaled(art_id, Vector2i(ART.size)), ART)
+	add_child(_photo)
+	add_child(LevelPaper.ink(LevelPaper.circle_name(str(c.get("name_key", ""))), 32, Pal.BONE,
+		Rect2(20, TITLE_Y, 300, 36)))
+	add_child(LevelPaper.body(tr(str(c.get("desc_key", "UI_CIRCLE_DESC_%d" % circle))), Pal.FLESH,
+		Rect2(20, DESC_Y, 304, 84)))
+	if bool(c.get("done", false)):  # cała teczka zrobiona
+		add_child(LevelPaper.rect(ART, Color(Pal.INK, STAMP_SHADE)))
+		var stamp := LevelPaper.stamp(ART.grow_individual(-24, -12, -24, -12), STAMP_DEG)
+		stamp.name = "Done"
+		add_child(stamp)
 
 
-func _build_open(closed: Array[int]) -> void:
-	_body.add_child(LevelPaper.rect(Rect2(ART.position + Vector2(3, 5), ART.size).grow(6), Color(Pal.INK, 0.5)))
-	_body.add_child(LevelPaper.rect(ART.grow(6), Pal.BONE_SHADE))
-	_body.add_child(LevelPaper.rect(ART.grow(1), Pal.INK))
-	_body.add_child(LevelPaper.art(LevelPaper.scaled(StringName("circle_art_%d" % circle), Vector2i(ART.size)), ART))
-	_body.add_child(LevelPaper.ink(LevelPaper.circle_part(circle, 1), 32, Pal.INK, Rect2(20, 238, 300, 36)))
-	for n: int in [1, 2, 3]:
-		var r := Rect2(Vector2(13 + (n - 1) * 106, FIELD_Y), FIELD)
-		_body.add_child(LevelPaper.rect(r, Color(Pal.VOID, 0.35)))
-		_body.add_child(LevelPaper.rect(r.grow(-2), Pal.BONE if closed.has(n) else Color(Pal.BONE_SHADE, 0.55)))
-		if closed.has(n):
-			_body.add_child(LevelPaper.stamp(r.grow(-2), [-4.0, 3.0, -2.0][n - 1]))
-		else:
-			_body.add_child(LevelPaper.ink(CharBits.to_roman(n), 32, Pal.FLESH_DARK,
-				Rect2(r.position + Vector2(0, 12), Vector2(FIELD.x, 36)), HORIZONTAL_ALIGNMENT_CENTER))
-	if closed.size() == 3:
-		_build_done()
-
-
-## Cała teczka zrobiona: karta papieru przyklejona na skos na zdjęciu i jedna duża pieczątka.
-func _build_done() -> void:
-	var slip := Control.new()
-	slip.name = "Done"
-	slip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	slip.position = DONE.position
-	slip.size = DONE.size
-	slip.pivot_offset = DONE.size * 0.5
-	slip.rotation_degrees = DONE_ROT
-	var r := Rect2(Vector2.ZERO, DONE.size)
-	slip.add_child(LevelPaper.rect(Rect2(Vector2(4, 5), r.size), Color(Pal.INK, 0.6)))
-	slip.add_child(LevelPaper.rect(r, Pal.VOID))
-	slip.add_child(LevelPaper.rect(r.grow(-2), Pal.BONE))
-	slip.add_child(LevelPaper.stamp(r.grow(-7), 0.0))
-	_body.add_child(slip)
-
-
-func _build_sealed() -> void:
+func _build_sealed(c: Dictionary) -> void:
 	_lock = LevelPaper.art(UiAssets.texture(&"level_glyph_locked", Vector2i(84, 84)),
-		Rect2(170 - LOCK * 0.5, 152 - LOCK * 0.5, LOCK, LOCK))
+		Rect2(LOCK_C - Vector2.ONE * LOCK * 0.5, Vector2.ONE * LOCK))
 	_lock.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_body.add_child(_lock)
-	_body.add_child(LevelPaper.ink(tr("UI_LEVEL_UNKNOWN"), 32, Pal.VOID, Rect2(58, 266, 224, 36),
-		HORIZONTAL_ALIGNMENT_CENTER))
+	add_child(_lock)
+	var levels: Array = c.get("levels", [])
+	if not levels.is_empty():
+		_tip = LevelPaper.tip(LevelPaper.why((levels[0] as Dictionary).get("unlock_why", {})), 300.0)
+		_tip.position = Vector2(20, LOCK_C.y + LOCK * 0.5 + 14)
+		add_child(_tip)
+
+
+## Zdjęcie maluje się od pustego gruntu; na końcu zostaje zwykłe zdjęcie.
+func paint() -> void:
+	if _photo == null:
+		return
+	var stage := CharPaintStage.new()
+	stage.name = "Paint"
+	stage.position = ART.position
+	stage.size = ART.size
+	_photo.add_sibling(stage)
+	stage.finished.connect(stage.queue_free)
+	stage.paint_art(art_id, Vector2i(ART.size))
 
 
 func point(on: bool) -> void:
 	if on == _pointed:
 		return
 	_pointed = on
-	_body.position.y = -LIFT if on and open else 0.0
 	if on:
 		AudioHub.play("ui_hover")
-	_edge.queue_redraw()
+	if _tip != null:
+		_tip.visible = on
+	if _doc == null:
+		return
+	var y := DOC.position.y - LevelPaper.TEX_M - (DOC_OUT if on else 0.0)
+	if _tw != null:
+		_tw.kill()
+	if Settings.reduce_motion or not is_inside_tree():
+		_doc.position.y = y
+		return
+	_tw = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_tw.tween_property(_doc, "position:y", y, DOC_S)
 
 
 ## Otwiera teczkę; zamknięta – odmowa.

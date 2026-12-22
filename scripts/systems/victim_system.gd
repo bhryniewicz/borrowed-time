@@ -53,7 +53,7 @@ class VictimInst:
 			"special": String(special_id), "marked": marked, "source": String(source), "rare_kind": String(rare_kind()),
 			"trial_points_add": trial_points_add, "work_time_mult": work_time_mult,
 			"summoned": summoned, "value_mult": value_mult,
-			"marked_years": {
+			"marked_years": {} if not YearsSystem.enabled() else {
 				# Q-308: + biezacy stopien Passy × streak.marked_years_per_level (domyslnie 0 – bez zmian).
 				"kill": StreakSystem.marked_years(float(DB.balance.get_value("victims.marked_kill_years", 0.0)),
 					Run.streak.level if Run.streak != null else 0),
@@ -62,17 +62,10 @@ class VictimInst:
 				"penance": _spare_years() if bool(DB.balance.get_value("victims.marked_penance_spare", false)) else 0.0,
 			} if marked else {},
 		}
-		# Q-325 (P-099 D2): przelacznik Lat w Chorze – raty 0 (wyzej), tu lata na wyplate i okres.
-		if marked and SurvivorSystem.marked_choir_on():
-			(j["marked_years"] as Dictionary)["choir"] = {"years": SurvivorSystem.marked_choir_amount(),
-				"every_s": float(DB.balance.get_value("victims.marked_choir_years_every_s", 0.0))}
 		return j
 
-	## Suma rat lat z ocalenia Naznaczonego (marked_spare_years_each × marked_spare_count); 0 przy Latach w Chorze
-	## (Q-325 – victims.marked_choir_years_every_s > 0).
+	## Suma rat lat z ocalenia Naznaczonego (marked_spare_years_each × marked_spare_count).
 	static func _spare_years() -> float:
-		if SurvivorSystem.marked_choir_on():
-			return 0.0
 		return float(DB.balance.get_value("victims.marked_spare_years_each", 0.0)) \
 			* int(DB.balance.get_value("victims.marked_spare_count", 0))
 
