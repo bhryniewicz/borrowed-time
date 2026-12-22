@@ -7,7 +7,8 @@
 #   zamurowane (jeszcze niedostępne – +1 GNIAZDO ze Sklepu); na belce liczba wolnych;
 # - niżej 12 wnęk rodzajów Maszyn, po jednym rzędzie na rodzinę (Wyrok / Próba / Pokuta).
 # Prawa kolumna – druk KARTA MASZYNY M-nn (MachineSheet): najechanie na gniazdo pokazuje jego kartę i zostawia ją na
-# wierzchu; klik wybiera na stałe – potem najechanie na inne tylko podgląda i karta wraca do wybranej. Pieczątka w polu karty = `build_machine`, po niej
+# wierzchu; klik wybiera na stałe – potem najechanie na inne tylko podgląda i karta wraca do wybranej.
+# Pieczątka w polu karty = `build_machine`, po niej
 # zakładka się zamyka i w Piwnicy rusza przywołanie (MachineSummonFx).
 # Wskazana Maszyna zaznacza u góry gniazda, które by zajęła; wolne gniazdo zaznacza Maszyny gotowe do budowy.
 #
@@ -440,7 +441,6 @@ func _fill_floor(free: int) -> void:
 		s.def = d
 		s.state = &"used"
 		s.crystal = StringName(str(m.get("crystal", "")))
-		s.tooltip_text = tr(d.name_key)
 		_wire(s, d.id, int(m["id"]))
 		_floor[int(m["id"])] = s
 		_place_cell(s, at, in_row, most)
@@ -496,7 +496,6 @@ func _kind_slot(d: MachineDef, at: Vector2) -> void:
 		s.state = &"blocked"
 		s.lack = LACK.get(str(a.get("why_disabled", "")), &"")
 	var nm := tr(d.name_key) if _known(d.id) else "???"
-	s.tooltip_text = "%s · %s" % [nm, _status(a)]
 	_wire(s, d.id, -1)
 	_kinds[d.id] = s
 	_slots.add_child(s)
@@ -509,12 +508,6 @@ func _kind_slot(d: MachineDef, at: Vector2) -> void:
 	l.add_theme_color_override(&"font_outline_color", Pal.VOID_DEEP)
 	l.add_theme_constant_override(&"outline_size", 6)
 	_slots.add_child(l)
-
-
-func _status(a: Dictionary) -> String:
-	if a.is_empty():
-		return tr("UI_NO_SCHEMATIC_SHORT")
-	return tr("UI_MACHINES_READY") if bool(a.get("enabled", false)) else MachineRow.why_text(a)
 
 
 func _wire(s: MachineSlot, id: StringName, inst: int) -> void:

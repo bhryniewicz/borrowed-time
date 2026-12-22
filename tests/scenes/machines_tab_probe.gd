@@ -60,7 +60,9 @@ func _ready() -> void:
 	Settings.persist = false
 	if _locale != "":
 		Settings.set_value(&"locale", _locale)
-	add_child(MAIN.instantiate())
+	var main := MAIN.instantiate()
+	(main.get_node("Debug") as CanvasLayer).visible = false  # tick/fps zasłania nazwy na zrzutach
+	add_child(main)
 	_build.call_deferred()
 
 

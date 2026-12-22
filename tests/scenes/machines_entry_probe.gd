@@ -1,7 +1,8 @@
 # Sonda wejścia do MASZYN (Grafik 22.12.2026): prawdziwa gra (main.tscn), prawdziwa mysz i klawiatura – kursor jedzie
 # do zębatki w prawym dolnym rogu, klik → zakładka MASZYNY, Esc → Piwnica. Bez zapisu Meta, bez samouczka.
 # Użycie: godot --path . res://tests/scenes/machines_entry_probe.tscn --write-movie <out>.avi --fixed-fps 30 \
-#   -- [--locale=pl] [--buy] [--open|--idle]   (do zrzutu, kończy --quit-after: --open – od razu otwarta, --idle – sama Piwnica)
+#   -- [--locale=pl] [--buy] [--open|--idle]
+#     (do zrzutu, kończy --quit-after: --open – od razu otwarta, --idle – sama Piwnica)
 # --buy – zamiast Esc: najechania na gniazda, wybór Klatki z Piaskiem, pieczątka na karcie, budowa w Piwnicy.
 extends Node
 
@@ -25,7 +26,9 @@ func _ready() -> void:
 			_buy = true
 		elif a == "--idle":
 			_idle = true
-	add_child(MAIN.instantiate())
+	var main := MAIN.instantiate()
+	(main.get_node("Debug") as CanvasLayer).visible = false  # tick/fps zasłania nazwy na zrzutach
+	add_child(main)
 	_run.call_deferred()
 
 
