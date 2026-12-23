@@ -22,6 +22,7 @@ uniform int kind = 0;
 uniform float angle = 0.0;    // nachylenie pociągnięć (rad; 0 – poziome, PI/2 – z góry na dół)
 uniform float bands = 5.0;    // liczba pociągnięć
 uniform float stagger = 0.3;  // opóźnienie ostatniego pociągnięcia (część przejścia)
+uniform float drawing = 1.0;  // siła rysunku motywu w farbie
 uniform float rough = 0.16;   // poszarpanie czoła farby
 
 const float ASPECT = 1.7778;
@@ -41,8 +42,9 @@ vec4 stroke(vec2 uv) {
 	vec2 q = (uv - 0.5) * vec2(ASPECT, 1.0);
 	if (kind == 1) {
 		vec2 d = (uv - CLOCK) * vec2(ASPECT, 1.0);
-		float a = fract(atan(d.x, -d.y) * dir / TAU + 1.0);
-		a = mix(a, floor(a * 24.0) / 24.0, 0.35);  // skok po kreskach tarczy
+		float ragged = (e_noise(vec2(length(d) * 60.0, 1.0)) - 0.5) * 0.03;  // początek pociągnięcia nie jest linią
+		float a = fract(atan(d.x, -d.y) * dir / TAU + ragged + 1.0);
+		a = mix(a, floor(a * 24.0) / 24.0, 0.15);  // skok po kreskach tarczy
 		return vec4(normalize(vec2(-d.y, d.x) + 1e-5) * dir, a, clamp(length(d) / 1.35, 0.0, 1.0));
 	}
 	if (kind == 2) {
@@ -65,11 +67,11 @@ vec3 arrival(vec4 s) {
 	float b = clamp(s.w * bands + wob, 0.0, bands - 0.001);
 	float idx = floor(b);
 	float f = abs(fract(b) * 2.0 - 1.0);
-	float hair = e_noise(vec2(s.w * 190.0, s.z * 3.0 + idx * 9.0));
-	float tuft = e_noise(vec2(s.w * 46.0 + idx * 3.0, s.z * 2.0));
+	float hair = e_noise(vec2(s.w * 150.0, s.z * 5.0 + idx * 9.0));
+	float tuft = e_noise(vec2(s.w * 26.0 + idx * 3.0, s.z * 3.0));
 	float late = idx / max(1.0, bands - 1.0) * stagger + 0.05 * e_hash(vec2(idx, 4.0));
 	float a = late + s.z * (0.95 - stagger - rough) + rough * (0.6 * tuft + 0.4 * hair) + 0.05 * f * f * f;
-	return vec3(a, mix(hair, tuft, 0.4), f);
+	return vec3(a, mix(hair, tuft, 0.62), f);
 }
 
 vec3 painted(vec2 uv) {
@@ -83,8 +85,9 @@ vec3 painted(vec2 uv) {
 	vec3 col = old_rgb(uv - along * near * (0.05 + 0.07 * r.y) * smoothstep(0.0, 0.1, t));
 	col *= 1.0 - 0.45 * near * smoothstep(0.0, 0.1, t);
 	// pas farby: smugi włosia, jasne czoło, rysunek motywu
-	float motif = texture(mask, uv).b;
-	vec3 paint = mix(accent_dark.rgb, accent.rgb, smoothstep(0.25, 0.8, r.y)) * (0.75 + 0.35 * r.y);
+	float motif = texture(mask, uv).b * drawing;
+	float pigment = 0.72 + 0.5 * e_fbm(uv * vec2(ASPECT, 1.0) * 7.0);  // farba kładzie się nierówno
+	vec3 paint = mix(accent_dark.rgb, accent.rgb, smoothstep(0.3, 0.95, r.y)) * (0.6 + 0.35 * r.y) * pigment;
 	paint = mix(paint, accent_rim.rgb, clamp(motif * 0.85 + exp(-max(since, 0.0) * 34.0) * 0.55 * r.y, 0.0, 1.0));
 	paint *= 1.0 - 0.35 * r.z * r.z * r.z;
 	col = mix(col, paint, smoothstep(0.0, 0.012, since));
@@ -94,7 +97,7 @@ vec3 painted(vec2 uv) {
 	vec2 frame = (uv - 0.5) / (1.0 + 2.0 * SLIDE * ease) + 0.5 + vec2(dir * SLIDE * ease * 0.9, 0.0) * -1.0;
 	vec3 art = texture(new_tex, frame_uv(clamp(frame, 0.0, 1.0))).rgb;
 	float wet = 1.0 - smoothstep(0.0, DRY, at);
-	art *= 1.0 + wet * (0.35 + 0.9 * r.y);
+	art *= 1.0 + wet * (0.3 + 0.7 * r.y);
 	art += accent.rgb * wet * wet * (0.1 + 0.3 * r.y * r.y + 0.35 * motif);
 	return mix(col, art, smoothstep(0.0, 0.05, at));
 }

@@ -47,6 +47,7 @@ func body() -> Control:
 func swap(dir: int, c: Dictionary) -> void:
 	var old := _page
 	_stop(old)
+	_finish_marks()  # przerwana kartka odchodzi z kompletem liczb i pieczątką
 	old.name = "PageOut"
 	_page = CharInfoBody.page()
 	_info.add_child(_page)
@@ -87,6 +88,10 @@ func settle() -> void:
 	_page.rotation = 0.0
 	_page.modulate = Color.WHITE
 	_lift(0.0, _page)
+	_finish_marks()
+
+
+func _finish_marks() -> void:
 	for l in _numbers():
 		l.scale = Vector2.ONE
 		l.modulate.a = 1.0

@@ -10,7 +10,8 @@
 # przy poprzedniej: nowa ilustracja jest malowana na starej (CharArtStage), karta przekładana jak kartka w aktach, na
 # końcu dobija się pieczątka (CharEnterPanel), litery imienia wymieniają się na wiszącym sztandarze, światło biegnie po
 # kamieniach. Następny wybór w trakcie nie czeka – zaczyna się od razu. Pierwsze wejście: obraz maluje się z czerni,
-# kartka, sztandar i kamienie wchodzą tym samym ruchem. „Ogranicz ruch” – przenikanie. Klawiatura / pad (← → / A D, Enter) zostają. Sygnały
+# kartka, sztandar i kamienie wchodzą tym samym ruchem. „Ogranicz ruch” – przenikanie.
+# Klawiatura / pad (← → / A D, Enter) zostają. Sygnały
 # `character_previewed` i `confirm_fx_started` to haki na dźwięk.
 # UI tylko czyta snapshot (`characters[]`, `class_power` {effect, max, chance, mult}) i woła
 # `choose_character {character}` → teczki Kręgów (enabled / why_disabled z available_actions).

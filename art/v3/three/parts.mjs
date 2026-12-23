@@ -84,7 +84,7 @@ function sculpt(fn, lo, hi, { n = 150, detail = null, rust = 0, wear = 1, seed =
 		// rdza siedzi w zagłębieniach i plamach; wypukłe krawędzie są wytarte do gołego metalu
 		const spot = noise(x * 1.9 + seed * 7, y * 1.9, z * 1.9) + .5 * noise(x * 5, y * 5 + seed, z * 5) + .16 * noise(x * 15, y * 15, z * 15 + seed);
 		const w = step(lap, .12, .75) * (.55 + .45 * step(noise(x * 7, y * 7, z * 7 + seed), -.4, .0)) * wear;
-		uv.push(clamp(step(spot + rust + max(0, -lap) * .7, .22, .5) - w * .6), clamp(w));
+		uv.push(clamp(step(spot + rust + .08 + max(0, -lap) * .7, .22, .5) - w * .6), clamp(w));
 	}
 	const quad = (p, a, b, c, d) => (v[p] < 0 ? idx.push(a, b, c, a, c, d) : idx.push(a, c, b, a, d, c));
 	for (let k = 1; k < C - 1; k++) for (let j = 1; j < B - 1; j++) for (let a = 1; a < A - 1; a++) {
@@ -117,14 +117,14 @@ const hex = s => new THREE.Color(s).convertLinearToSRGB().toArray();
 const mix = (a, b, t) => a.map((k, i) => k + (b[i] - k) * t);
 
 /** Stare żelazo: [goły metal, starta krawędź, rdza ciemna, rdza jasna]. */
-function metal(iron = '#444758', edge = '#f0e2dc', r0 = '#4a1f1a', r1 = '#b8552c', rough = .34) {
+function metal(iron = '#444758', edge = '#f0e2dc', r0 = '#6e2f1e', r1 = '#d06a34', rough = .34) {
 	const c = [iron, edge, r0, r1].map(hex);
 	const map = table((u, v) => mix(mix(c[0], mix(c[3], c[2], step(u, .45, 1)), step(u, .1, .6)), c[1], v), true);
 	const rm = table((u, v) => [0, rough + (.85 - rough) * step(u, .1, .6) - (rough - .2) * v, 1 - .85 * step(u, .15, .7)]);
 	return new THREE.MeshPhysicalMaterial({ map, roughnessMap: rm, metalnessMap: rm, roughness: 1, metalness: 1, side: THREE.DoubleSide });
 }
 const blood = () => new THREE.MeshPhysicalMaterial({
-	color: '#b4080e', roughness: .6, clearcoat: .7, clearcoatRoughness: .02, emissive: '#7a0004', emissiveIntensity: .7, side: THREE.DoubleSide,
+	color: '#8e050a', roughness: .6, clearcoat: 1, clearcoatRoughness: .02, emissive: '#7a0004', emissiveIntensity: .35, side: THREE.DoubleSide,
 });
 
 function put(parent, geo, mat, { at = [0, 0, 0], rot = [0, 0, 0], ink = 'facet' } = {}) {
@@ -186,6 +186,7 @@ const IRON_LIGHT = {
 	panels: [
 		{ dir: [-.75, 1.2, .5], w: .5, h: .5, col: '#fff2ec', i: 10 },
 		{ dir: [-.7, .3, 1], w: .12, h: .7, col: '#dfe2ff', i: 2.6 },
+		{ dir: [-.3, .5, 1], w: .05, h: .09, col: '#ffffff', i: 40 },
 		{ dir: [1, .3, -.35], w: .4, h: 1.4, col: '#a9b8ff', i: 9 },
 		{ dir: [-1, .1, -.5], w: .3, h: 1.2, col: '#ffd9cc', i: 6 },
 		{ dir: [.1, 1, -.6], w: 1.1, h: .4, col: '#dfe2ff', i: 3.5 },
@@ -245,7 +246,7 @@ function pile() {
 	const rough = s => { const a = hammered(.014, 6, s); return (x, y, z) => a(x, y, z) + .08 * step(noise(x * 4.5 + s, y * 4.5, z * 4.5), .36, .6); };
 	// zębatka wystaje zza sterty jak wschodzące słońce
 	const gr = gear(.74, 8, .15, .22, 0, .26);
-	put(g, sculpt(gr, [-1.05, -1.05, -.2], [1.05, 1.05, .2], { n: 230, detail: rough(4), rust: .1, seed: 4 }), metal('#3e404e'),
+	put(g, sculpt(gr, [-1.05, -1.05, -.2], [1.05, 1.05, .2], { n: 230, detail: rough(4), rust: .1, seed: 4 }), metal('#5e6076'),
 		{ at: [-.06, .16, -.3], rot: [-.1, .2, .12] });
 	const bo = bolt(.17, 1.15, .31, .14);
 	put(g, sculpt(bo, [-.42, -1.25, -.42], [.42, .4, .42], { n: 210, detail: rough(8), rust: -.12, seed: 8 }), metal('#62647a'),
@@ -269,7 +270,7 @@ function cross() {
 		{ at: [-.66, .66, -.2], rot: [.12, .3, .78] });
 	const sp = spike(.2, 2.15, .3), sd = rough(6), at = { at: [.68, .72, .2], rot: [.1, .35, -.78] };
 	put(g, sculpt(sp, [-.4, -2.25, -.4], [.4, .3, .4], { n: 260, detail: sd, rust: -.12, seed: 6 }), metal('#6a6b80'), at);
-	bloody(g, (x, y, z) => sp(x, y, z) + sd(x, y, z), (x, y, z) => y + 1.2 + .1 * sin(atan2(z, x) * 2 + 1), [-.35, -2.3, -.35], [.35, -.8, .35], .026, at);
+	bloody(g, (x, y, z) => sp(x, y, z) + sd(x, y, z), (x, y, z) => y + 1.18 + .16 * sin(atan2(z, x) * 5 + 1) * step(noise(x * 6, 3, z * 6), -.3, .3), [-.35, -2.3, -.35], [.35, -.8, .35], .026, at);
 	// nakrętka na gwincie, przy końcu śruby
 	const nut = (x, y, z) => max(prism(x, y + 1.42, z, 6, .36, .15, .05), .16 - hypot(x, z));
 	put(g, sculpt(nut, [-.48, -1.64, -.48], [.48, -1.2, .48], { n: 130, detail: rough(9), rust: .05, seed: 9 }), metal('#50526a'),

@@ -13,7 +13,7 @@ import numpy as np
 import finish_crystals as fc
 
 # ekspozycja, kontrast, nasycenie, siła kresek
-LOOK = {"anvil": (.45, 1.3, 1.25, .75), "pile": (.45, 1.3, 1.25, .75), "cross": (.45, 1.3, 1.25, .75)}
+LOOK = {"anvil": (.44, 1.42, 1.3, .9), "pile": (.44, 1.42, 1.3, .9), "cross": (.44, 1.42, 1.3, .9)}
 
 
 def edges(ink):
@@ -47,7 +47,7 @@ def main():
         f, ink = fc.load(raw, s)
         b = fc.bbox(ink)
         side = max(b[2] - b[0], b[3] - b[1])
-        for size, fill, outline, line in ((512, 484, .010, .0045), (128, 120, .024, .008), (48, 46, .034, .006)):
+        for size, fill, outline, line in ((512, 484, .010, .006), (128, 120, .024, .008), (48, 46, .034, .006)):
             fc.frame(fc.compose(f, ink, LOOK[s], outline, line, side), b, size, fill).save(out / f"{s}_{size}.png")
         print(s, "gotowe")
 

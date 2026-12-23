@@ -22,3 +22,15 @@ python3 finish_crystals.py /tmp/raw ../src/crystals_three
 - Wersje w `package.json` są przypięte celowo: nowsze `three-gpu-pathtracer` działa tylko na WebGPU.
 - Obrót kamienia: `tilt`, kadr: `size`, lampy: `panels` w funkcji kamienia; jasność i siła kresek: `LOOK` w `finish_crystals.py`.
 - Fiolety w wersji „paleta” Ametystu (`VIOLET`) są spoza 21 tokenów gry – to propozycja do decyzji autora.
+
+## Części (ikona Złomu / Gniazd, propozycja, 23.12.2026)
+
+`parts.mjs` – trzy warianty: `anvil` (kowadło z młotem), `pile` (sterta), `cross` (śruba i kolec); korzysta ze światła i renderu
+z `crystals.mjs`. Bryły są rzeźbione funkcją odległości, rdza i starcia w tabeli materiału. `finish_parts.py` – kreska i kadry 512 / 128 / 48.
+
+```
+NODE_PATH=$(npm root -g) node render_crystals.mjs /tmp/raw --entry=parts.mjs --stones=anvil,pile,cross --size=1024 --spp=8 --batches=8
+python3 finish_parts.py /tmp/raw ../src/parts_three
+```
+
+Pełny render: 6–8 min na wariant bez karty graficznej (`--size=512 --batches=5` – szkic w minutę).

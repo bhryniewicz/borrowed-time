@@ -6,8 +6,8 @@
 #   2 – karta personalna: wiersze z etykietą po lewej (stanowisko, moc, ładunki, zalety, wady, uwagi);
 #   3 – ładunki dużą liczbą w ramce przy pasku, moc jako wyróżniony akapit, cechy listą ze znakiem ✓ / ✗.
 # Karta = kartka (`page`: papier, odcisk UNDEVIL INC. pod tekstem, treść) w stałym węźle – CharEnterPanel przekłada
-# kartki jak w aktach. Liczby z PUNCH (ładunki, zalety, wady) dobijają się po położeniu kartki. Tylko formatowanie snapshotu –
-# nic nie liczy.
+# kartki jak w aktach. Liczby z PUNCH (ładunki, zalety, wady) dobijają się po położeniu kartki.
+# Tylko formatowanie snapshotu – nic nie liczy.
 class_name CharInfoBody
 extends RefCounted
 

@@ -4,8 +4,10 @@
 # ekrany używają zwykłego ScreenBanner.
 # Wejście `play_in()`: wjeżdża z lewej z przeciągnięciem i falą materiału, napis litera po literze; zejście
 # `play_out()`: wyjeżdża w lewo. Zmiana imienia na wiszącym sztandarze – `swap_title(key, dir)`: stare litery
-# zdmuchuje w stronę ruchu, nowe wpadają z drugiej strony, tkanina naciąga się do nowej długości. Bez animacji długość ustawia `set_title()`, gdy stary sztandar jest już za krawędzią.
-# „Ogranicz ruch” – przenikanie (`play_out` / `play_in`). Ruch dzieje się w środku węzła (`position` należy do ScreenFit).
+# zdmuchuje w stronę ruchu, nowe wpadają z drugiej strony, tkanina naciąga się do nowej długości.
+# Bez animacji długość ustawia `set_title()`, gdy stary sztandar jest już za krawędzią.
+# „Ogranicz ruch” – przenikanie (`play_out` / `play_in`).
+# Ruch dzieje się w środku węzła (`position` należy do ScreenFit).
 #
 # API:  ScreenBannerBig.attach_big(parent, "CHAR_BUTCHER_NAME") → banner.play_out() → set_title() → play_in()
 class_name ScreenBannerBig
@@ -54,7 +56,6 @@ var _char_x: PackedFloat32Array = []  # lewa krawędź liter (px ekranu)
 var _char_w: PackedFloat32Array = []
 var _old_chars: PackedStringArray = []  # litery poprzedniego imienia (w trakcie `swap_title`)
 var _old_x: PackedFloat32Array = []
-var _old_a: PackedFloat32Array = []  # ich widoczność w chwili zmiany (przerwana zmiana)
 var _old_cloth := 0
 var _dir := 1
 var _fs := BIG_FONT
@@ -92,20 +93,17 @@ func play_out() -> void:
 	_at = 0.0
 
 
-## Nowe imię na wiszącym sztandarze; `dir` 1 – litery lecą w lewo (następna postać), -1 – w prawo.
+## Nowe imię na wiszącym sztandarze (przerwana zmiana – poprzednie imię od razu całe, więc zawsze da się je czytać);
+## `dir` 1 – litery lecą w lewo (następna postać), -1 – w prawo.
 func swap_title(key: String, dir: int) -> void:
 	if _mode == Mode.HIDDEN or _mode == Mode.OUT:
 		set_title(key)
 		play_in()
 		return
-	var alpha := PackedFloat32Array()
-	for i in _chars.size():
-		alpha.append(_letter_alpha(i))
 	var cloth := _cloth_w()
 	_old_chars = _chars.duplicate()
 	_old_x = _char_x.duplicate()
 	set_title(key)
-	_old_a = alpha
 	_old_cloth = cloth
 	_dir = dir
 	_mode = Mode.SWAP
@@ -306,7 +304,7 @@ func _draw_text() -> void:
 		for i in _old_chars.size():
 			var k := _blow_k(i)
 			gone.append(Vector2(_old_x[i] - _dir * BLOW_DX * k * k, _base_y) + _shift(_old_x[i] / SC))
-			fade.append(_old_a[i] * (1.0 - k))
+			fade.append(1.0 - k)
 		_draw_letters(_old_chars, gone, fade)
 	var at := PackedVector2Array()
 	var alpha := PackedFloat32Array()

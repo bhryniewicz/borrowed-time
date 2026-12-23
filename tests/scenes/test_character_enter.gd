@@ -55,7 +55,44 @@ func test_cut_swaps_content_and_can_be_interrupted() -> void:
 	await wait_seconds(1.0)
 	assert_eq(s._banner.title_key, "CHAR_PENITENT_NAME", "treść po wejściu")
 	assert_eq(s._info.position.x, float(CharacterSelectScreen.MARGIN), "tabliczka na miejscu")
+	assert_eq(s._info.get_child_count(), 1, "stare kartki zniknęły")
+	var page := s._info.get_node(^"Page") as Control
+	assert_eq(page.position, Vector2.ZERO, "kartka leży równo")
+	assert_almost_eq(page.rotation, 0.0, 0.0001)
+	assert_eq(s._body, page.get_node(^"Body"), "treść = kartka na wierzchu")
+	for l: Label in s._body.find_children("*", "Label", true, false):
+		assert_eq(l.modulate.a, 1.0, "liczba dobita: %s" % l.text)
+		assert_eq(l.scale, Vector2.ONE)
+	assert_almost_eq((page.get_node(^"Stamp") as Control).modulate.a, CharInfoBody.STAMP_A, 0.001, "pieczątka")
 	assert_eq(s._banner.position.x, 0.0, "sztandar na miejscu")
+	assert_false(s._banner.busy())
+	assert_false(s._art.busy())
+
+
+func test_direction_follows_choice() -> void:
+	var s := _screen()
+	s.pick(2)
+	assert_eq(s._art._mat.get_shader_parameter(&"dir"), 1.0, "następna – z prawej")
+	s.pick(1)
+	assert_eq(s._art._mat.get_shader_parameter(&"dir"), -1.0, "poprzednia – z lewej")
+	var e := InputEventKey.new()
+	e.keycode = KEY_LEFT
+	e.pressed = true
+	s._input(e)
+	s._input(e)  # z pierwszej na ostatnią: kierunek klawisza, nie położenie kamieni
+	assert_eq(str(s._cur()["id"]), "penitent")
+	assert_eq(s._art._mat.get_shader_parameter(&"dir"), -1.0)
+
+
+func test_rapid_picks_do_not_queue() -> void:
+	var s := _screen()
+	for i in 12:
+		s.pick([1, 2, 0][i % 3])
+		await wait_seconds(0.05)
+	assert_eq(str(s._cur()["id"]), "condemned")
+	await wait_seconds(CharEnterFx.DURATION + 0.1)
+	assert_eq(s._banner.title_key, "CHAR_CONDEMNED_NAME")
+	assert_eq(s._info.get_child_count(), 1, "bez zaległych kartek")
 	assert_false(s._art.busy())
 
 

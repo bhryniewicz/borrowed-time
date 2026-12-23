@@ -8,8 +8,8 @@ class_name CharEnterFx
 extends RefCounted
 
 const DURATION := 0.6
-## Przerwanie przed tym ułamkiem: na ekranie nadal widać poprzednią ilustrację – od niej rusza następne malowanie.
-const KEEP_OLD := 0.25
+## Przerwanie przed tym ułamkiem (nic jeszcze nie namalowano) – następne malowanie rusza od poprzedniej ilustracji.
+const KEEP_OLD := 0.06
 const MOTIF_PREFIX := "char_enter_motif_"
 const NEUTRAL := &"condemned"  # zapas dla postaci bez własnego wpisu
 
@@ -23,11 +23,11 @@ const COL := {
 ## Pędzel postaci (uniformy shaders/char_enter_stage.gdshader): skazaniec – poziome, poszarpane smugi; rzeźnik – cztery
 ## skośne ciosy; pokutnik – pasy z góry na dół; hazardzista – wachlarz kart; zegarmistrz – po tarczy zegara.
 const BRUSH := {
-	&"condemned": {"kind": 0, "angle": 0.1, "bands": 6.0, "stagger": 0.26, "rough": 0.26},
-	&"butcher": {"kind": 0, "angle": 0.56, "bands": 4.0, "stagger": 0.4, "rough": 0.12},
-	&"penitent": {"kind": 0, "angle": PI / 2.0, "bands": 8.0, "stagger": 0.45, "rough": 0.16},
-	&"gambler": {"kind": 2, "angle": 0.0, "bands": 7.0, "stagger": 0.55, "rough": 0.04},
-	&"clockmaker": {"kind": 1, "angle": 0.0, "bands": 5.0, "stagger": 0.14, "rough": 0.12},
+	&"condemned": {"kind": 0, "angle": 0.1, "bands": 6.0, "stagger": 0.26, "rough": 0.26, "drawing": 0.3},
+	&"butcher": {"kind": 0, "angle": 0.56, "bands": 4.0, "stagger": 0.4, "rough": 0.12, "drawing": 1.0},
+	&"penitent": {"kind": 0, "angle": PI / 2.0, "bands": 8.0, "stagger": 0.45, "rough": 0.16, "drawing": 1.0},
+	&"gambler": {"kind": 2, "angle": 0.0, "bands": 7.0, "stagger": 0.55, "rough": 0.04, "drawing": 1.0},
+	&"clockmaker": {"kind": 1, "angle": 0.0, "bands": 5.0, "stagger": 0.14, "rough": 0.12, "drawing": 1.0},
 }
 ## Elipsa postaci na ilustracji (środek x, y, promień x, y w UV) – paralaksa postać / tło.
 const FIGURE := {
