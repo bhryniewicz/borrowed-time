@@ -62,7 +62,8 @@ def pack(files, name, width):
     for i, (im, _b, _s) in enumerate(ims):
         sheet.paste(im, pos[i])
     f = OUT / f"{name}.webp"
-    sheet.save(f, quality=90, method=4, exact=True)
+    sheet.save(f.with_suffix(".tmp"), "WEBP", quality=90, method=4, exact=True)
+    f.with_suffix(".tmp").replace(f)     # podmiana od razu – Godot nie zaimportuje pliku w połowie zapisu
     print(f.name, sheet.size, f"{f.stat().st_size / 1024:.0f} KB, karta {sheet.width * sheet.height * 4 / 1e6:.0f} MB")
     return [[*pos[i], *im.size, round(b[0] * s, 2), round(b[1] * s, 2), round(s, 4)] for i, (im, b, s) in enumerate(ims)]
 
