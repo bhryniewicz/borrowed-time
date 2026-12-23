@@ -1,8 +1,9 @@
 # AlembicTabScreen – ekran ALEMBIKU (zakładka prawego panelu). 21.12.2026: przebudowany wg makiety A2 (wybór autora) –
 # malowane tło autora z JEDNĄ kolbą (`alembic_room_bg`), pod nią lada z trzema przegrodami = komory (AlembicSlot: mały
 # alembik – pod kłódką / pusty / z płynem rosnącym jak postęp / gotowy, świecący), w lewym górnym rogu sztandar
-# ScreenBanner, w prawym górnym mały druk UNDEVIL INC. (AlembicList) z szansami wyników (22.12.2026). Prawy panel
-# zostaje; warstwa PanelTabs (bez własnej CanvasLayer).
+# ScreenBanner, w prawym górnym MAGAZYN (AlembicStore, 23.12.2026: co można wydobyć i ile tego jest). Dawny druk szans
+# (AlembicList) wraca przełącznikiem CORNER = &"odds"; szanse na życzenie – dymek po wskazaniu naczynia
+# (AlembicOddsTip, ODDS_ON_HOVER). Prawy panel zostaje; warstwa PanelTabs (bez własnej CanvasLayer).
 # Bez przycisków (autor 21.12.2026): klik w gotową przegrodę zbiera, w zamkniętą z ceną – otwiera, pusta i warząca nie
 # reagują. Ocalonego wkłada się drukiem losu (SurvivorForms), nie tutaj. Wyjście: ikona zakładki w panelu albo Esc.
 # Kolejność przegród: kocioł 0 – środek, 1 – lewa, 2 – prawa. Czas płynie (D237).
@@ -11,7 +12,8 @@
 # `GameAPI.available_actions()` – `alembic_collect`, `alembic_buy_cauldron` (enabled, why_disabled, cost, preview).
 # Akcje tylko `GameAPI.decide`. Nic nie liczy.
 # Odświeżanie: zdarzenia EventBus (`TabBits.EVENTS`); co LIVE_S sam postęp warzących się komór.
-# Ruch: otwarcie komory (AlembicUnlock), rozbłysk po zebraniu, wylot łupu; „Ogranicz ruch” – bez nich.
+# Ruch: otwarcie komory (AlembicUnlock), wydobycie jak wygrana na automacie (AlembicWinFx – przy samym naczyniu, potem
+# przelot do magazynu); „Ogranicz ruch” – bez nich.
 # API (kontrakt zakładki PanelTabs): `setup(args)` (przed add_child), sygnały `close_requested` (Esc / `close()` –
 # zwalnia host), `tab_requested`.
 class_name AlembicTabScreen
@@ -28,13 +30,22 @@ const ROMAN: Array[String] = ["I", "II", "III"]
 const SLOT_OF: Array[int] = [1, 0, 2]
 const LIST_M := 24.0  # druk szans: odstęp od prawego górnego rogu pola
 const LIVE_S := 0.25
-const GAIN_S := 2.0  # napis łupu nad komorą
-const GAIN_FADE := 0.25  # końcówka, w której gaśnie (ułamek GAIN_S)
-const GAIN_RISE := 56.0
+## róg ekranu: &"store" – magazyn, &"odds" – dawny druk szans
+const CORNER := &"store"
+const ODDS_ON_HOVER := true  # szanse na życzenie: dymek nad wskazanym naczyniem
+const ODDS_DELAY_S := 0.35
+const ODDS_GAP := 24.0  # dymek ponad wnęką
+
+static var corner: StringName = CORNER
 
 var _field: Control
 var _stage: Control  # scena przesuwana przy wstrząsie
 var _list: AlembicList
+var _store: AlembicStore
+var _odds: AlembicOddsTip
+var _odds_idx := -1
+var _odds_t := 0.0
+var _wins: Dictionary = {}  # kocioł → AlembicWinFx w toku
 var _slots: Array[AlembicSlot] = []
 var _geo: Dictionary = {}
 var _al: Dictionary = {}
@@ -80,10 +91,19 @@ func _ready() -> void:
 		var slot := AlembicSlot.new()
 		slot.setup(i, (_geo["slots"] as Array)[SLOT_OF[i]])
 		slot.pressed.connect(_on_chamber)
+		slot.mouse_entered.connect(_point.bind(i))
+		slot.mouse_exited.connect(_point.bind(-1))
 		_stage.add_child(slot)
 		_slots.append(slot)
-	_list = AlembicList.new()
-	_field.add_child(_list)
+	if corner == &"odds":
+		_list = AlembicList.new()
+		_field.add_child(_list)
+	_store = AlembicStore.new()
+	_store.visible = corner == &"store"
+	_field.add_child(_store)
+	_odds = AlembicOddsTip.new()
+	_odds.visible = false
+	_field.add_child(_odds)
 	ScreenBanner.attach(_field, "SCREEN_TITLE_ALEMBIC")
 	TabBits.watch(_on_event)
 	refresh()
@@ -115,7 +135,9 @@ func _process(delta: float) -> void:
 		if _chambers.any(func(ch: Dictionary) -> bool: return ch["state"] == "brewing"):
 			_read_chambers_live()
 			for ch: Dictionary in _chambers:
-				_slots[int(ch["idx"])].live(ch)
+				if not _wins.has(int(ch["idx"])):
+					_slots[int(ch["idx"])].live(ch)
+	_step_odds(delta)
 	if _shake > 0.0:  # wstrząs: scena całymi pikselami, wygasa
 		_shake_t += delta
 		var a := _shake * exp(-_shake_t * 14.0)
@@ -123,6 +145,29 @@ func _process(delta: float) -> void:
 			_shake = 0.0
 			a = 0.0
 		_stage.position = Vector2(roundf(sin(_shake_t * 91.0) * a), roundf(cos(_shake_t * 73.0) * a * 0.7))
+
+
+# --- szanse na życzenie ---------------------------------------------------------------------------------------------
+
+func _point(idx: int) -> void:
+	_odds_idx = idx
+	_odds_t = 0.0
+	_odds.visible = false
+
+
+## Dymek po ODDS_DELAY_S nad wskazanym otwartym naczyniem (tabela tego naczynia; pustego – zwykła).
+func _step_odds(delta: float) -> void:
+	if not ODDS_ON_HOVER or corner == &"odds" or _odds_idx < 0 or _odds.visible or _wins.has(_odds_idx):
+		return
+	_odds_t += delta
+	if _odds_t < ODDS_DELAY_S:
+		return
+	for ch: Dictionary in _chambers:
+		if int(ch["idx"]) == _odds_idx and str(ch["state"]) != "locked":
+			_odds.fill(ch["table"])
+			var s := _slots[_odds_idx]
+			_odds.position = (s.position + Vector2((s.size.x - _odds.size.x) * 0.5, -_odds.size.y - ODDS_GAP)).round()
+			_odds.visible = true
 
 
 func shake(px: float) -> void:
@@ -151,15 +196,19 @@ func _read() -> void:
 func _read_chambers() -> void:
 	_chambers.clear()
 	var src: Array = _al.get("chambers", _al.get("cauldrons", []))
+	var common: Dictionary = (_al.get("tables", {}) as Dictionary).get("common", {})
 	for i in src.size():
 		var c: Dictionary = src[i] if src[i] is Dictionary else {}
 		var st := str(c.get("state", "empty"))
 		if st == "working":
 			st = "brewing"
+		var pre: Dictionary = c["yield_preview"] if c.get("yield_preview") is Dictionary else {}
 		_chambers.append({"idx": int(c.get("idx", c.get("index", i))), "state": st,
+			"result": str(c.get("result", "")), "table": pre.get("table", common),
 			"progress": float(c.get("progress", 0.0)), "eta_s": float(c.get("eta_s", c.get("left_s", 0.0)))})
 	while _chambers.size() < CHAMBERS:
-		_chambers.append({"idx": _chambers.size(), "state": "locked", "progress": 0.0, "eta_s": 0.0})
+		_chambers.append({"idx": _chambers.size(), "state": "locked", "result": "", "table": {},
+			"progress": 0.0, "eta_s": 0.0})
 	if _chambers.size() > CHAMBERS:
 		_chambers.resize(CHAMBERS)
 
@@ -178,17 +227,35 @@ func _buy_action() -> Dictionary:
 
 
 func refresh() -> void:
-	if not Run.is_alive or _list == null:
+	if not Run.is_alive or _store == null:
 		return
 	_read()
-	_list.fill((_al.get("tables", {}) as Dictionary).get("common", {}))
-	_list.position = Vector2(_field.size.x - LIST_M - _list.size.x, LIST_M)
+	if _list != null:
+		_list.fill((_al.get("tables", {}) as Dictionary).get("common", {}))
+		_list.position = Vector2(_field.size.x - LIST_M - _list.size.x, LIST_M)
+	_fill_store()
 	for ch: Dictionary in _chambers:
-		if _unlock == null:  # w trakcie otwierania przegrody widok zmienia dopiero koniec animacji
+		# w trakcie otwierania przegrody widok zmienia dopiero koniec animacji; w trakcie wydobycia – samo wydobycie
+		if _unlock == null and not _wins.has(int(ch["idx"])):
 			_fill_slot(ch)
 
 
 # --- widok ----------------------------------------------------------------------------------------------------------
+
+## Magazyn: wszystkie wyniki z tabel (kolejność zwykłej) i ile tego gracz ma.
+func _fill_store() -> void:
+	var tables: Dictionary = _al.get("tables", {})
+	var results: Array[String] = []
+	var counts := {}
+	for kind: Variant in tables:
+		for res: Variant in (tables[kind] as Dictionary):
+			var key := AlembicStore.key_of(str(res))
+			if roundi(float(tables[kind][res])) > 0 and not results.has(key):
+				results.append(key)
+				counts[key] = Run.souls if key == AlembicStore.SOULS else Run.crystal_count(StringName(key))
+	_store.fill(results, counts)
+	_store.position = Vector2(_field.size.x - LIST_M - _store.size.x, 0.0 if AlembicStore.look == &"c" else LIST_M)
+
 
 ## Przegroda: czy klik coś robi, dymek z ceną – wg stanu i akcji.
 func _fill_slot(ch: Dictionary) -> void:
@@ -240,52 +307,40 @@ func _buy(idx: int) -> void:
 	_dirty = true
 
 
+## Wydobycie: pokaz przy naczyniu; decyzja pada w chwili trafienia (AlembicWinFx woła `_take`), żeby liczniki panelu
+## nie zdradziły wyniku wcześniej. Zamknięcie ekranu w napięciu nic nie traci – naczynie zostaje gotowe.
 func _collect(idx: int) -> void:
-	var a := _collect_action(idx)
-	if not bool(a.get("enabled", false)):
+	if _wins.has(idx) or not bool(_collect_action(idx).get("enabled", false)):
 		return
+	var res := ""
+	for ch: Dictionary in _chambers:
+		if int(ch["idx"]) == idx:
+			res = str(ch["result"])
+	var fx := AlembicWinFx.new()
+	fx.setup(_slots[idx], _store, res, _take.bind(idx))
+	_wins[idx] = fx
+	_odds.visible = false
+	fx.finished.connect(func() -> void:
+		fx.queue_free()
+		_wins.erase(idx)
+		refresh())
+	_field.add_child(fx)
+
+
+## Odbiór w kotle `idx`; zwraca ile dostał gracz (Dusze albo 1 kryształ), -1 – nie udało się.
+func _take(idx: int) -> int:
+	var a := _collect_action(idx)
+	if a.is_empty():
+		return -1
 	var r := GameAPI.decide({"id": a["id"], "params": a.get("params", {})})
-	if bool(r.get("ok", false)):
-		AudioHub.play("ui_click")
-		_slots[idx].burst()
-		var res: Dictionary = r.get("result", {}) if r.get("result", null) is Dictionary else {}
-		if str(res.get("crystal", "")) != "":
-			_gain(idx, str(res["crystal"]), "+1 %s" % SurvivorBits.result_text(str(res["crystal"])))
-		else:
-			var n := int(res.get("souls", 0))
-			_gain(idx, "", "+%d %s" % [n, tr(TextFmt.plural_key("UI_SOULS", n))])
-	refresh()
-
-
-## Co dostaliśmy: ikona, ilość i nazwa wyskakują nad komorą całymi pikselami i gasną („Ogranicz ruch” – od razu na
-## miejscu, znikają bez przejścia).
-func _gain(idx: int, res: String, what: String) -> void:
-	var box := UiBits.vbox(6)
-	box.name = "Gain"
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var ic := UiAssets.boxed(result_icon(res), Vector2(96, 96))  # skala całkowita kryształów
-	ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	box.add_child(ic)
-	var l := UiBits.label(what, &"LabelPlaque", Pal.BONE)
-	l.uppercase = true
-	l.add_theme_color_override(&"font_outline_color", Pal.VOID_DEEP)
-	l.add_theme_constant_override(&"outline_size", 10)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(l)
-	_stage.add_child(box)
-	box.reset_size()
-	var slot := _slots[idx]
-	var calm := Settings.reduce_motion
-	var to := (slot.position + Vector2((slot.size.x - box.size.x) * 0.5, -box.size.y - 16.0)).round()
-	box.position = to
-	var tw := box.create_tween()
-	if calm:
-		tw.tween_interval(GAIN_S)
-	else:
-		tw.tween_method(func(k: float) -> void:
-			box.position.y = to.y + roundf(GAIN_RISE * pow(1.0 - minf(1.0, k * 4.0), 3.0))
-			box.modulate.a = clampf((1.0 - k) / GAIN_FADE, 0.0, 1.0), 0.0, 1.0, GAIN_S)
-	tw.tween_callback(box.queue_free)
+	if not bool(r.get("ok", false)):
+		return -1
+	_read()
+	for ch: Dictionary in _chambers:
+		if int(ch["idx"]) == idx:
+			_fill_slot(ch)
+	var res: Dictionary = r["result"] if r.get("result") is Dictionary else {}
+	return 1 if str(res.get("crystal", "")) != "" else int(res.get("souls", 0))
 
 
 ## Ikona wyniku: kryształ `icon_crystal_<id>`, Dusze – `icon_soul`.

@@ -5,6 +5,9 @@
 # mixed (gotowa / warzy się / pusta); `--do=hover|click` – dodatkowo ruch na komorze `--at=<nr>` (domyślnie 0).
 # `--still=one` – gotowa / warzy się / zamknięta z ceną, na którą stać. `--still=brew` – film: jedna komora warzy
 # w przyspieszeniu do gotowej, najechanie, odbiór, otwarcie komory.
+# `--store=a|b|c` – wygląd magazynu, `--timer=a|b` – wygląd czasu, `--corner=odds` – dawny druk szans, `--win=souls_x3|
+# quartz|garnet|onyx|opal` – wynik gotowego naczynia (podstawiony tylko w sondzie), `--still=win` – film: gotowe
+# naczynie, najechanie, wydobycie; `--stock=n` – zapas kryształów na start.
 # Użycie: godot --path . res://tests/scenes/alembic_tab_probe.tscn \
 #   --write-movie <out>.avi --fixed-fps 30 [-- --motion=reduced] [--locale=pl] [--still=mixed]
 extends Node
@@ -17,6 +20,8 @@ var _panel: SidePanelJ4
 var _still := ""
 var _do := ""
 var _at := 0
+var _win := ""
+var _stock := 1
 var _rush := false  # przyspieszone warzenie (film)
 
 
@@ -30,6 +35,16 @@ func _ready() -> void:
 			_still = a.get_slice("=", 1)
 		elif a.begins_with("--do="):
 			_do = a.get_slice("=", 1)
+		elif a.begins_with("--store="):
+			AlembicStore.look = StringName(a.get_slice("=", 1))
+		elif a.begins_with("--timer="):
+			AlembicTimer.look = StringName(a.get_slice("=", 1))
+		elif a.begins_with("--corner="):
+			AlembicTabScreen.corner = StringName(a.get_slice("=", 1))
+		elif a.begins_with("--win="):
+			_win = a.get_slice("=", 1)
+		elif a.begins_with("--stock="):
+			_stock = int(a.get_slice("=", 1))
 		elif a.begins_with("--at="):
 			_at = int(a.get_slice("=", 1))
 	Save.enabled = false
@@ -47,6 +62,11 @@ func _ready() -> void:
 			_steps = [[0.2, "still"], [0.5, "click_tab"], [1.4, "hover", target], [2.6, "away"], [2.8, "rush"],
 				[9.0, "hover", target], [10.6, "click", target],
 				[13.2, "hover", "Chamber_1"], [14.0, "click", "Chamber_1"], [17.0, "quit"]]
+		elif _still == "win":
+			_steps = [[0.2, "still"], [0.5, "click_tab"], [1.6, "hover", target], [2.1, "click", target], [2.3, "away"],
+				[5.4, "quit"]]
+		elif _do == "store":
+			_steps.append([2.2, "hover", "Store_%s" % (_win if _win != "" else "garnet")])
 		elif _do != "":
 			_steps.append([2.2, "hover", target])
 			if _do == "click":
@@ -109,14 +129,16 @@ func _make_still() -> void:
 		sv.brew(sv.spawn(15))
 		return
 	if _still != "start":
-		for i in (2 if _still == "mixed" else 1):
+		for i in (2 if _still in ["mixed", "win"] else 1):
 			GameAPI.decide({"id": "alembic_buy_cauldron", "params": {}})
 		sv.brew(sv.spawn(15))
 		sv.cauldrons[0].left_ticks = 1
 		sv.tick(1)
+		if _win != "":
+			sv.cauldrons[0].result = StringName(_win)
 	var at := sv.brew(sv.spawn(15))
 	sv.cauldrons[at].left_ticks = DB.balance.s_to_ticks(100.0)
-	Run.crystals[&"quartz"] = 2
+	Run.crystals = {&"quartz": 2 * _stock, &"garnet": _stock}
 
 
 func _tab_center() -> Vector2:

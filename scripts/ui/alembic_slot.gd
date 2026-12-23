@@ -4,9 +4,9 @@
 #  - `locked`  – sama zaciemniona wnęka z kłódką (`level_glyph_locked`, jak na zablokowanym druku poziomu); klik
 #                otwiera, a gdy nie można – kłódka trzyma (cena i powód w dymku),
 #  - `empty`   – ciemna kolba bez płynu,
-#  - `brewing` – poziom płynu w kolbie = postęp, bąbelki, słaba poświata; nad komorą stale tabliczka z `m:ss`,
-#  - `ready`   – pełna, jaskrawa, na tabliczce znak i GOTOWE, poświata pulsuje (PULSE_S); wskazana
-#                świeci mocniej, klik odbiera.
+#  - `brewing` – poziom płynu w kolbie = postęp, bąbelki, słaba poświata; czas pokazuje AlembicTimer (w progu wnęki),
+#  - `ready`   – pełna, jaskrawa, bez żadnego napisu (autor 23.12.2026): poświata w barwie płynu stale i powoli
+#                pulsuje (PULSE_S), z szyi idą iskry; wskazana świeci mocniej, klik odbiera (AlembicWinFx).
 # Klatki zmieniają się skokowo (FX_FPS); „Ogranicz ruch” – stoi. Nic nie liczy.
 class_name AlembicSlot
 extends Control
@@ -21,23 +21,20 @@ const ROW_READY := LEVELS + 1
 const FOOT_GAP := 9.0
 const BULB := Vector2(37, 54)  # środek bańki (px klatki) – stąd świeci
 const FX_FPS := 6.0
-const BURST_S := 0.6
-const PULSE_S := 1.6
+const PULSE_S := 2.4
 const GLOW := 480.0  # bok poświaty na ekranie (skok 8 px jak malowane tło)
 const GLOW_WORK := 0.30
-const GLOW_READY := 0.62  # do GLOW_READY + GLOW_PULSE w rytmie oddechu
-const GLOW_PULSE := 0.22
+const GLOW_READY := 0.42  # do GLOW_READY + GLOW_PULSE w rytmie oddechu
+const GLOW_PULSE := 0.50
+const GLOW_STEP := 0.05  # poświata rośnie skokami
 const GLOW_HOVER := 1.0
 const HOVER_ZOOM := 1.3
 const HOVER_K := 9.0  # szybkość narastania poświaty po wskazaniu
-const PLATE_Y := 748.0  # tabliczka czasu na nadprożu (px pola)
-const PLATE_H := 40.0
-const PLATE_PAD := 14.0
-const PLATE_MIN_W := 108.0  # szerokość nie skacze ze zmianą cyfr
-const TICK: Array[Vector2] = [Vector2(0, 3), Vector2(1, 4), Vector2(2, 5), Vector2(3, 4), Vector2(4, 3), Vector2(5, 2),
-	Vector2(6, 1)]
-const TICK_PX := 3.0
-const TICK_W := 30.0  # ptaszek z odstępem
+const MOTES := 9  # iskry nad gotową kolbą
+const MOTE_S := 2.2  # tyle leci jedna
+const MOTE_RISE := 96.0
+const MOTE_PX := 3.0
+const DRAIN := 0.8  # przyciemnienie pustej kolby za pokazaną wygraną
 const LOCK := 126.0
 const LOCK_Y := 60.0
 const SHADE_A := 0.62  # zaciemnienie zamkniętej wnęki
@@ -52,15 +49,16 @@ var _work: TextureRect
 var _still: Control
 var _shade: Control
 var _glow: Control
-var _plate: Control
-var _time: Label
+var _motes: Control
+var _timer: AlembicTimer
 var _can := false
 var _step := -1
 var _t := 0.0
-var _burst := 0.0
 var _hover := false
 var _hover_k := 0.0
 var _flare := 0.0
+var _surge := 1.0  # mnożnik stałego światła w napięciu przed wydobyciem
+var _home := Vector2.ZERO
 var _freed := false  # kłódka oddana animacji odblokowania
 
 
@@ -70,11 +68,15 @@ func setup(index: int, geo: Dictionary) -> void:
 	name = "Chamber_%d" % index
 	position = Vector2(geo["pos"][0], geo["pos"][1]).round()
 	size = Vector2(geo["size"][0], geo["size"][1]).round()
+	_home = position
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_work = UiAssets.sprite(&"alembic_slot_work_c" if center else &"alembic_slot_work_side")
 	if center:
 		_work.position = (Vector2(geo["work_pos"][0], geo["work_pos"][1]) - position).round()
 	add_child(_work)
+	_timer = AlembicTimer.new()
+	_timer.setup(size)
+	add_child(_timer)
 	_still = _layer("Still", FRAME * PX, CanvasItem.TEXTURE_FILTER_NEAREST)
 	_still.position = Vector2(roundf((size.x - _still.size.x) * 0.5), size.y - _still.size.y - FOOT_GAP)
 	_still.draw.connect(_draw_still)
@@ -93,13 +95,8 @@ func setup(index: int, geo: Dictionary) -> void:
 	lock.name = "Lock"
 	lock.pivot_offset = Vector2(LOCK * 0.5, LOCK * 0.2)
 	add_child(lock)
-	_plate = _layer("Plate", Vector2(PLATE_MIN_W, PLATE_H), CanvasItem.TEXTURE_FILTER_NEAREST)
-	_plate.draw.connect(_draw_plate)
-	_time = UiBits.label("", &"LabelTitle", Pal.BONE)
-	_time.name = "Time"
-	_time.uppercase = true
-	_time.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_plate.add_child(_time)
+	_motes = _layer("Motes", size, CanvasItem.TEXTURE_FILTER_NEAREST)
+	_motes.draw.connect(_draw_motes)
 	mouse_entered.connect(func() -> void:
 		if _state() == "ready":
 			AudioHub.play("ui_hover")
@@ -141,10 +138,8 @@ func sync(ch: Dictionary, act: Dictionary) -> void:
 func live(ch: Dictionary) -> void:
 	chamber = ch
 	var st := _state()
-	_plate.visible = st == "brewing" or st == "ready"
-	if _plate.visible:
-		_set_plate(tr("UI_ALEMBIC_TAB_STATE_READY") if st == "ready" else SurvivorBits.mmss(float(ch["eta_s"])),
-			TICK_W if st == "ready" else 0.0)
+	_timer.sync(st, float(ch["progress"]), SurvivorBits.mmss(float(ch["eta_s"])))
+	_motes.visible = st == "ready"
 	_still.queue_redraw()
 	_light(0.0)
 
@@ -153,31 +148,35 @@ func _state() -> String:
 	return str(chamber.get("state", "empty"))
 
 
-## Napis tabliczki; `lead` – miejsce na znak gotowości przed napisem.
-func _set_plate(text: String, lead: float) -> void:
-	if _time.text == text:
-		return
-	_time.text = text
-	var tw := _time.get_minimum_size().x
-	_plate.size = Vector2(maxf(PLATE_MIN_W, tw + lead + PLATE_PAD * 2.0), PLATE_H)
-	_plate.position = Vector2(roundf((size.x - _plate.size.x) * 0.5), PLATE_Y - position.y)
-	_time.position = Vector2(roundf((_plate.size.x - tw - lead) * 0.5 + lead), 0)
-	_time.size = Vector2(tw, PLATE_H)
-	_plate.queue_redraw()
+## Światło gotowej kolby w napięciu: < 1 cofa się, > 1 wzbiera i rozlewa (AlembicWinFx).
+func surge(k: float) -> void:
+	_surge = k
 
 
-## Płaska tabliczka jak licznik Klepsydry w panelu: obrys `void`, żelazna ramka, ciemne wnętrze; gotowa – ptaszek.
-func _draw_plate() -> void:
-	var r := Rect2(Vector2.ZERO, _plate.size)
-	_plate.draw_rect(r, Pal.VOID)
-	_plate.draw_rect(r.grow(-1), Pal.ASH_LIGHT if _state() == "ready" else Pal.PANEL)
-	_plate.draw_rect(r.grow(-3), Pal.VOID)
-	_plate.draw_rect(r.grow(-4), Pal.VOID_DEEP)
-	if _state() != "ready":
-		return
-	var at := Vector2(_time.position.x - TICK_W, roundf((PLATE_H - 8.0 * TICK_PX) * 0.5))
-	for p in TICK:
-		_plate.draw_rect(Rect2(at + p * TICK_PX, Vector2(TICK_PX, TICK_PX * 2.0)), Pal.BONE)
+## Środek bańki (px sceny) – stąd wychodzi wygrana.
+func bulb() -> Vector2:
+	return _home + _still.position + BULB * PX
+
+
+## Drżenie i wstrząs całej komory (AlembicWinFx).
+func jolt(off: Vector2) -> void:
+	position = _home + off.round()
+
+
+## Pusta kolba przygaszona, gdy przed nią stoi wygrana.
+func drained(on: bool) -> void:
+	_still.modulate = Color.WHITE.lerp(Pal.VOID, DRAIN) if on else Color.WHITE
+
+
+## Iskry unoszące się z szyi gotowej kolby (kwadraty na siatce; „Ogranicz ruch” – stoją).
+func _draw_motes() -> void:
+	var from := _still.position + Vector2(BULB.x * PX, 24.0)
+	for i in MOTES:
+		var u := fposmod(_step / FX_FPS / MOTE_S + AlembicWinFx.rnd(i, 1.0), 1.0)
+		var x := (AlembicWinFx.rnd(i, 2.0) - 0.5) * (24.0 + 60.0 * u) + sin(u * 9.0 + i) * 6.0
+		var at := from + Vector2(x, 12.0 - MOTE_RISE * u)
+		var col := Pal.BONE if u < 0.25 else (Pal.GRACE if u < 0.7 else Pal.GRACE_DARK)
+		_motes.draw_rect(Rect2(at.snappedf(MOTE_PX), Vector2.ONE * MOTE_PX * (2.0 if u < 0.6 and i % 3 == 0 else 1.0)), col)
 
 
 ## Kłódka oddana animacji odblokowania; wnęka jeszcze ciemna.
@@ -195,15 +194,9 @@ func show_still(k: float) -> void:
 	_still.queue_redraw()
 
 
-## Zielony żar po otwarciu komory (0…1) – steruje AlembicUnlock.
+## Zielony żar (0…1) – otwarcie komory (AlembicUnlock) i wydobycie (AlembicWinFx).
 func flare(a: float) -> void:
 	_flare = a
-
-
-## Rozbłysk po odebraniu.
-func burst() -> void:
-	if not Settings.reduce_motion:
-		_burst = BURST_S
 
 
 func _set_hover(on: bool) -> void:
@@ -225,11 +218,12 @@ func _gui_input(e: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
-	_burst = maxf(0.0, _burst - delta)
 	var s := 0 if Settings.reduce_motion else int(_t * FX_FPS)
 	if s != _step:
 		_step = s
 		_still.queue_redraw()
+		_motes.queue_redraw()
+		_timer.pulse(_pulse())
 	_light(delta)
 
 
@@ -247,12 +241,13 @@ func _light(delta: float) -> void:
 		"ready":
 			room = 1.0
 			a = lerpf(GLOW_READY + GLOW_PULSE * _pulse(), GLOW_HOVER, _hover_k)
-	var extra := maxf(_burst / BURST_S, _flare)
-	_glow.modulate.a = minf(1.0, a + extra)
+	var extra := _flare
+	_glow.modulate.a = minf(1.0, snappedf(a, GLOW_STEP) * _surge + extra)
 	_glow.visible = _glow.modulate.a > 0.0
-	_glow.scale = Vector2.ONE * (lerpf(1.0, HOVER_ZOOM, maxf(_hover_k, extra)) if st == "ready" or extra > 0.0 else 0.8)
+	_glow.scale = Vector2.ONE * (lerpf(1.0, HOVER_ZOOM, maxf(_hover_k, extra)) * maxf(1.0, _surge)
+		if st == "ready" or extra > 0.0 else 0.8)
 	var k := 1.0 + 0.35 * _hover_k + extra * 0.6
-	_work.modulate = Color(k, k, k, maxf(room, minf(1.0, extra)))
+	_work.modulate = Color(k, k, k, maxf(room * minf(1.0, _surge), minf(1.0, extra)))
 	_work.visible = _work.modulate.a > 0.0
 
 

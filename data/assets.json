@@ -49775,6 +49775,118 @@
       "display_scale": 2.0
     },
     {
+      "id": "alembic_store_tile",
+      "file": "assets/ui/alembic_store/store_tile.png",
+      "size": [
+        120,
+        156
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_store.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "MAGAZYN wariant A: osobna kamienna tabliczka (nisza na symbol, pole na liczbę)",
+      "filter": "nearest",
+      "display_scale": 1.0
+    },
+    {
+      "id": "alembic_store_lintel",
+      "file": "assets/ui/alembic_store/store_lintel.png",
+      "size": [
+        648,
+        36
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_store.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "MAGAZYN wariant A: listwa z napisem",
+      "filter": "nearest",
+      "display_scale": 1.0
+    },
+    {
+      "id": "alembic_store_shelf",
+      "file": "assets/ui/alembic_store/store_shelf.png",
+      "size": [
+        648,
+        228
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_store.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "MAGAZYN wariant B: regał z pięcioma wnękami i plakietkami",
+      "filter": "nearest",
+      "display_scale": 1.0
+    },
+    {
+      "id": "alembic_store_hang",
+      "file": "assets/ui/alembic_store/store_hang.png",
+      "size": [
+        186,
+        102
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_store.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "MAGAZYN wariant C: tabliczka na łańcuchach",
+      "filter": "nearest",
+      "display_scale": 1.0
+    },
+    {
+      "id": "alembic_store_board",
+      "file": "assets/ui/alembic_store/store_board.png",
+      "size": [
+        186,
+        39
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_store.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "MAGAZYN wariant C: tabliczka z napisem",
+      "filter": "nearest",
+      "display_scale": 1.0
+    },
+    {
+      "id": "alembic_store_link",
+      "file": "assets/ui/alembic_store/store_link.png",
+      "size": [
+        15,
+        24
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_store.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "MAGAZYN wariant C: ogniwo łańcucha",
+      "filter": "nearest",
+      "display_scale": 1.0
+    },
+    {
+      "id": "alembic_still_sill",
+      "file": "assets/ui/alembic_store/still_sill.png",
+      "size": [
+        240,
+        54
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_store.py (proceduralnie, 23.12.2026 – ROBOCZE)",
+      "note": "kamienny próg wnęki naczynia z okienkiem zegara (AlembicTimer, wariant a)",
+      "filter": "nearest",
+      "display_scale": 1.0
+    },
+    {
       "id": "alembic_still_glow",
       "file": "assets/sprites/v3/alembic_room/alembic-still-glow.png",
       "size": [
