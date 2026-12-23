@@ -14,3 +14,14 @@ nie importuje), wpisy w `data/audio.json` mają `status: missing` (cisza), `demo
 `python3 tools/audio/gen_sfx.py [id…] [--list] [--review DIR]` (numpy/scipy, deterministyczny). Pliki zgrane z osią
 animacji (`reel_spin`, `reel_bonus_spin`, `win_*`, `bonus_trigger`, `big_shot`, `bonus_card_hit`, `schematic`) –
 czasy w docstringu generatora. Pętle (`spin_loop`, `payout_loop`) mają `edit/loop_mode=2` w imporcie.
+
+## Ekran główny, starodawne dźwięki ekranów, wizyta kontrolera (23.12.2026)
+
+Pliki w `ui/` (stereo, 16 bit, 44,1 kHz, ta sama normalizacja co wyżej), robocze, nikt ich jeszcze nie odsłuchał:
+- `python3 tools/audio/gen_menu_sfx.py` – `menu_start_1/2` (sygnał startu gry; stempel pada w 2,20 s pliku) i
+  `title_stamp_1/2` (stempel tytułu UNDEVIL INC., uderzenie od 0,00 s). Gra: `MainMenuScreen.sfx_start`,
+  `MenuTitle.sfx_hit`; muzyka menu wchodzi dopiero po wejściu (`AudioHub.hold_music`).
+- `python3 tools/audio/gen_old_sfx.py` – starodawny stempel `stamp_hit_1/2` (dawne pliki z 21.12 w `_nieuzywane/`),
+  kuźnia `forge_build` / `forge_dismantle` (id `build`, `dismantle`), `crystal_insert`, Alembik (`alembic_bubble`,
+  `alembic_bubble_loop` – pętla, jeszcze niepodpięta, `alembic_glass`, `alembic_win_1/2/3`, `alembic_fly`,
+  `alembic_land`), wizyta kontrolera (`controller_alarm`, `controller_sting_1/2`).

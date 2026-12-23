@@ -99,7 +99,7 @@ func setup(index: int, geo: Dictionary) -> void:
 	_motes.draw.connect(_draw_motes)
 	mouse_entered.connect(func() -> void:
 		if _state() == "ready":
-			AudioHub.play("ui_hover")
+			AudioHub.play("alembic_glass")
 		_set_hover(true))
 	mouse_exited.connect(func() -> void:
 		_set_hover(false))

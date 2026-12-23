@@ -34,7 +34,9 @@ const WET := 0.55  # o ile jaśniejszy świeży tusz
 const WET_S := 0.45
 const EMBER_EVERY := 0.45
 const EMBER_DELAY := 1.2  # pierwszy żar dopiero po wyschnięciu odcisku
-const SFX_HIT := "stamp_hit"
+
+## Dźwięk uderzenia (data/audio.json; 23.12.2026: własny stempel tytułu, warianty `title_stamp`, `title_stamp_2`).
+static var sfx_hit := "title_stamp"
 
 ## Przesunięcie kadru w tej klatce (menu przekazuje je tłu).
 var shake := Vector2.ZERO
@@ -83,11 +85,12 @@ func time() -> float:
 
 
 ## Uderzenie od nowa. „Ogranicz ruch” – od razu na miejscu.
-func stamp() -> void:
+## `lead` – tyle sekund ciemnego kadru przed lotem znaku (sygnał startu gry).
+func stamp(lead := 0.0) -> void:
 	if Settings.reduce_motion:
 		place()
 		return
-	_t = START_AT
+	_t = START_AT - lead
 	_hit = false
 	_playing = true
 	_parts.clear()
@@ -170,7 +173,7 @@ func _shake(after: float) -> Vector2:
 
 func _impact() -> void:
 	landed.emit()
-	AudioHub.play(SFX_HIT)
+	AudioHub.play(sfx_hit)
 
 
 func _idle() -> void:

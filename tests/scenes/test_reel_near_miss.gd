@@ -34,6 +34,7 @@ func _pull_until(grid: ReelGrid, ok: Callable) -> Dictionary:
 	for _i in SPINS:
 		Run.reels.survivor_pending = 0
 		Run.reels.mode = ReelSystem.MODE_NORMAL
+		Run.years_sys.visit = ControllerVisit.new()  # bez wizyty kontrolera – blokowałaby wajchę
 		Run.sand_ticks = DB.balance.s_to_ticks(100000.0)
 		if grid != null:
 			grid.skip_play()

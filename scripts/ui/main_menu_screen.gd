@@ -11,7 +11,9 @@
 # kamienie klas (domyślny), 2 ta sama z gotykiem (MenuStoneButton), 3 sam napis (MenuTextButton), 4 kwitek UNDEVIL
 # (MenuSlipButton). Żelazne tabliczki PlaqueButton zostają w oknie ABANDON i na innych ekranach.
 # Odłożone, nieużywane: siedziba firmy (MenuBackdropHq).
-# Start gry: znak spada i uderza (wstrząs kadru), potem kolejno wsuwają się przyciski – razem INTRO_S ≤ 1,5 s; klik,
+# Start gry: LEAD_S ciemnego biura z sygnałem startu (`sfx_start`, 23.12.2026), potem znak spada i uderza (wstrząs
+# kadru, dźwięk `MenuTitle.sfx_hit`) i kolejno wsuwają się przyciski – od lotu znaku INTRO_S ≤ 1,5 s; muzyka menu
+# wchodzi dopiero po wejściu (AudioHub.hold_music). Klik,
 # klawisz lub pad pomija (to wejście nie naciska przycisku). Tylko raz na uruchomienie gry: powrót do menu
 # z życia / Drzewa / Ustawień – wszystko od razu na miejscu. „Ogranicz ruch” – jak powrót.
 # Usunięte (D211): PEGI, numer buildu (dół Ustawień), CREDITS (zakładka Ustawień + napisy końcowe), podtytuł.
@@ -31,9 +33,13 @@ const BTN_STEP := 0.08
 const BTN_IN := 0.22
 const BTN_DROP := 26.0
 const INTRO_S := 1.4
+## Ciemny kadr przed lotem znaku (s) – tyle gra sygnał startu, zanim spadnie stempel (plik: stempel w LEAD_S + 0,30).
+const LEAD_S := 1.9
 
 ## Wariant przycisków: 1 kamień, 2 kamień + gotyk, 3 sam napis, 4 kwitek.
 static var btn_style := 3  # wybór autora 22.12.2026: sam napis + bordowa linia pod najechaną pozycją
+## Sygnał startu gry (data/audio.json; warianty `menu_start`, `menu_start_2`).
+static var sfx_start := "menu_start"
 static var skip_intro := false  # logo nabite już w tym uruchomieniu gry
 
 var _backdrop: MenuBackdrop
@@ -100,7 +106,9 @@ func _build_title() -> void:
 		return
 	skip_intro = true
 	_intro = true
-	_logo.stamp()
+	_logo.stamp(LEAD_S)
+	AudioHub.play(sfx_start)
+	AudioHub.hold_music(true)
 
 
 ## Start gry: wstrząs kadru z MenuTitle i kolejne wejścia przycisków (przezroczystość + zjazd BTN_DROP).
@@ -135,6 +143,9 @@ func _place_buttons(t: float) -> void:
 ## Koniec albo pominięcie startu: wszystko na miejscu.
 func _end_intro() -> void:
 	_intro = false
+	AudioHub.hold_music(false)
+	if _logo.time() < MenuTitle.HIT_AT:
+		AudioHub.stop(sfx_start)  # pominięte przed uderzeniem: sygnał milknie, stempel gra od razu
 	if _logo.playing():
 		_logo.place()
 	_backdrop.kick(Vector2.ZERO, 1.0)

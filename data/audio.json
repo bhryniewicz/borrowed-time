@@ -4,7 +4,6 @@
     "Master",
     "Music",
     "SFX",
-    "Voice",
     "Clock"
   ],
   "sounds": {
@@ -199,20 +198,20 @@
       "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "build": {
-      "file": "res://assets/sfx/v2/build.wav",
+      "file": "res://assets/sfx/ui/forge_build.wav",
       "bus": "SFX",
-      "volume_db": -4,
-      "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
+      "volume_db": -5,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – budowa Maszyny (machine_built): dwa uderzenia młota w kowadło 0,00 i 0,34 s, zgrzyt, łańcuch, osadzenie"
     },
     "dismantle": {
-      "file": "res://assets/sfx/v2/dismantle.wav",
+      "file": "res://assets/sfx/ui/forge_dismantle.wav",
       "bus": "SFX",
-      "volume_db": -4,
-      "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
+      "volume_db": -5,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – rozbiórka Maszyny (machine_dismantled): zgrzyt żelaza, łańcuch, części o kamień 0,30 s"
     },
     "schematic_buy": {
       "file": "res://assets/sfx/v2/schematic.wav",
@@ -253,12 +252,12 @@
       "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – kupno w sklepie; też uderzenie tabliczek automatu (ReelShout/ReelBonusPlaque SND_HIT)"
     },
     "crystal_insert": {
-      "file": "res://assets/sfx/v2/crystal_insert.wav",
+      "file": "res://assets/sfx/ui/crystal_insert.wav",
       "bus": "SFX",
-      "volume_db": -4,
-      "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
+      "volume_db": -5,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – kryształ w oprawę Maszyny (crystal_inserted): kamień w metal 0,03 s + zatrzask łap 0,09 s"
     },
     "choir_income": {
       "file": "res://assets/sfx/v2/choir_income.wav",
@@ -591,7 +590,7 @@
       "volume_db": -5,
       "pitch_var": 0.04,
       "status": "placeholder",
-      "note": "21.12.2026 nowe ekrany (tools/audio/gen_ui_sfx.py) – stempel w papier (wejście w poziom, pieczątka na papirusie); warianty: stamp_hit, stamp_hit_2"
+      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – ciężki drewniany stempel w papier czerpany na dębowym blacie, tusz, kamienna izba (druki, pieczątki, liczba wygranej w Alembiku); warianty: stamp_hit, stamp_hit_2; dawne pliki z 21.12 w assets/sfx/_nieuzywane/"
     },
     "stamp_hit_2": {
       "file": "res://assets/sfx/ui/stamp_hit_2.wav",
@@ -599,7 +598,7 @@
       "volume_db": -4,
       "pitch_var": 0.04,
       "status": "placeholder",
-      "note": "21.12.2026 nowe ekrany (tools/audio/gen_ui_sfx.py) – stempel, wariant 2 (niższy, więcej tuszu)"
+      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – stempel, wariant 2 (niższy, cięższy, więcej tuszu i skóry)"
     },
     "logo_slam": {
       "file": "res://assets/sfx/ui/logo_slam_1.wav",
@@ -616,6 +615,126 @@
       "pitch_var": 0.0,
       "status": "placeholder",
       "note": "21.12.2026 nowe ekrany (tools/audio/gen_ui_sfx.py) – nabicie logo, wariant 2 (cięższy, więcej pyłu)"
+    },
+    "menu_start": {
+      "file": "res://assets/sfx/ui/menu_start_1.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "23.12.2026 ekran główny (tools/audio/gen_menu_sfx.py) – sygnał startu gry: świetlówka → dzwonek recepcji w hali → narastający dron z chórem, urwany przed stemplem (stempel w 2,20 s pliku); warianty: menu_start, menu_start_2"
+    },
+    "menu_start_2": {
+      "file": "res://assets/sfx/ui/menu_start_2.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "23.12.2026 ekran główny (tools/audio/gen_menu_sfx.py) – sygnał startu, wariant 2: dalekopis wystukuje nagłówek → cisza → wdech wielkiej hali (stempel w 2,20 s pliku)"
+    },
+    "title_stamp": {
+      "file": "res://assets/sfx/ui/title_stamp_1.wav",
+      "bus": "SFX",
+      "volume_db": -2,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "23.12.2026 ekran główny (tools/audio/gen_menu_sfx.py) – stempel tytułu UNDEVIL INC. (uderzenie od 0,00 s, drugi akcent 0,16 s): papier i tusz + podziemny cios, żelazo, pół tonu chóru; warianty: title_stamp, title_stamp_2"
+    },
+    "title_stamp_2": {
+      "file": "res://assets/sfx/ui/title_stamp_2.wav",
+      "bus": "SFX",
+      "volume_db": -2,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "23.12.2026 ekran główny (tools/audio/gen_menu_sfx.py) – stempel tytułu, wariant 2: prasa pieczętna – cięższy, kowadło, łańcuch, pedał organów"
+    },
+    "alembic_bubble": {
+      "file": "res://assets/sfx/ui/alembic_bubble.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Alembik: pojedynczy syntetyczny bąbel; AlembicWinFx gra go coraz wyżej w napięciu przed wydobyciem (SND_TICK)"
+    },
+    "alembic_bubble_loop": {
+      "file": "res://assets/sfx/ui/alembic_bubble_loop.wav",
+      "bus": "SFX",
+      "volume_db": -16,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Alembik: pętla 4 s bulgotu gotowego naczynia (import: loop). NIEPODPIĘTA – potrzebny warunek „zakładka Alembiku otwarta i jest gotowe naczynie” (loop_triggers.while w scripts/main/audio.gd)"
+    },
+    "alembic_glass": {
+      "file": "res://assets/sfx/ui/alembic_glass.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Alembik: brzęk szkła przy najechaniu na gotowe naczynie (AlembicSlot)"
+    },
+    "alembic_win_1": {
+      "file": "res://assets/sfx/ui/alembic_win_1.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Alembik: wydobycie, zwykła wygrana – bulgot → korek + brzęk kryształu w 0,20 s pliku (AlembicWinFx.SND_HIT / SND_LEAD)"
+    },
+    "alembic_win_2": {
+      "file": "res://assets/sfx/ui/alembic_win_2.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Alembik: wydobycie, dobra wygrana – dwa kryształy, trafienie w 0,20 s pliku"
+    },
+    "alembic_win_3": {
+      "file": "res://assets/sfx/ui/alembic_win_3.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Alembik: wydobycie, najlepsza wygrana – cios, akord kryształów, misa; trafienie w 0,50 s, drugi brzęk 0,84 s pliku"
+    },
+    "alembic_fly": {
+      "file": "res://assets/sfx/ui/alembic_fly.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Alembik: lot wygranej do magazynu (0,38 s)"
+    },
+    "alembic_land": {
+      "file": "res://assets/sfx/ui/alembic_land.wav",
+      "bus": "SFX",
+      "volume_db": -7,
+      "pitch_var": 0.04,
+      "status": "placeholder",
+      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Alembik: lądowanie na kamiennej tabliczce magazynu"
+    },
+    "controller_alarm": {
+      "file": "res://assets/sfx/ui/controller_alarm.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Wizyta kontrolera (automat): syrena na korbę + dzwonek alarmowy, narasta 1,25 s (woła scripts/ui/controller_visit_fx.gd)"
+    },
+    "controller_sting": {
+      "file": "res://assets/sfx/ui/controller_sting_1.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Wizyta kontrolera: żądło przegranej – cios, dzwon, organy F–E–D w dół nad pedałem, stempel w 2,60 s; warianty: controller_sting, controller_sting_2"
+    },
+    "controller_sting_2": {
+      "file": "res://assets/sfx/ui/controller_sting_2.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Wizyta kontrolera: żądło, wariant 2 – dęte A–G–F–D w dół, stempel w 2,70 s"
     },
     "brush_stroke": {
       "file": "res://assets/sfx/ui/brush_stroke_1.wav",

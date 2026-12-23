@@ -4,6 +4,7 @@
 #   res://tests/scenes/main_menu_probe.tscn --write-movie <out>.avi --fixed-fps 60 -- \
 #   [--still=1] [--hover=N] [--skip=<s>] [--hold=<s>] [--locale=pl] [--motion=reduced]
 #   --still  – od razu stan po powrocie do menu (bez nabicia); --hover=N – fokus na N-tym przycisku (0…)
+#   --audio=1 – z dźwiękiem (AudioHub + muzyka menu, do filmu); --snd=2 – drugi wariant sygnału startu i stempla
 #   --skip   – klik pomijający po tylu sekundach; --hold – koniec po tylu sekundach (domyślnie 3)
 extends Node
 
@@ -23,6 +24,11 @@ func _ready() -> void:
 			Settings.reduce_motion = true
 		elif a == "--still=1":
 			MainMenuScreen.skip_intro = true
+		elif a == "--audio=1":
+			add_child(AudioHub.new())
+		elif a == "--snd=2":
+			MainMenuScreen.sfx_start = "menu_start_2"
+			MenuTitle.sfx_hit = "title_stamp_2"
 		elif a.begins_with("--hover="):
 			_hover = int(v)
 		elif a.begins_with("--skip="):
@@ -35,6 +41,8 @@ func _ready() -> void:
 	GameAPI.enter_main_menu()
 	var m := MENU.instantiate() as MainMenuScreen
 	add_child(m)
+	if AudioHub.instance != null:
+		AudioHub.instance.music_for("main_menu")
 	_run.call_deferred(m)
 
 

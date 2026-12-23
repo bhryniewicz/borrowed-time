@@ -55,17 +55,17 @@ const SPARK_V: Array[float] = [330.0, 420.0, 540.0]
 const SECOND_R := 54.0  # drugi wyrzut iskier rusza spoza ikony – nie zasłania jej
 const RAIN := 46
 const PULL := 34  # iskier zbiegających się w napięciu
-# --- dźwięk (istniejące wpisy data/audio.json; `lead` – ile przed uderzeniem trzeba puścić plik) ---
-const SND_TICK := "tick"
+# --- dźwięk (własne wpisy Alembiku w data/audio.json, 23.12.2026; `lead` – ile przed uderzeniem trzeba puścić plik) ---
+const SND_TICK := "alembic_bubble"
 const TICKS: Array[int] = [4, 5, 6]
 const TICK_PITCH := Vector2(0.8, 1.6)
 const TICK_DB := Vector2(-4.0, 5.0)
-const SND_HIT: Array[String] = ["reel_win_soul", "reel_win_key", "reel_win_crown"]
+const SND_HIT: Array[String] = ["alembic_win_1", "alembic_win_2", "alembic_win_3"]
 const SND_LEAD: Array[float] = [0.20, 0.20, 0.50]
 const SND_SLAM: Array[String] = ["stamp_hit", "stamp_hit", "stamp_hit_2"]
-const SND_FLY := "reel_payout"
+const SND_FLY := "alembic_fly"
 const FLY_DB: Array[float] = [-6.0, -3.0, 0.0]
-const SND_LAND := "stone_press"
+const SND_LAND := "alembic_land"
 
 var tier := 0
 var _slot: AlembicSlot

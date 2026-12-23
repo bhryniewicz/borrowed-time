@@ -326,8 +326,8 @@ def s_stone_press(rng):
 
 
 SOUNDS = {
-    "stamp_hit_1": (s_stamp_1, "stempel w papier na biurku – thunk + mokry klik tuszu (wariant 1)"),
-    "stamp_hit_2": (s_stamp_2, "stempel – niższy, więcej tuszu (wariant 2)"),
+    # stamp_hit_1 / stamp_hit_2: od 23.12.2026 robi je tools/audio/gen_old_sfx.py (starodawny stempel); dawne pliki
+    # z s_stamp_1 / s_stamp_2 leżą w assets/sfx/_nieuzywane/.
     "logo_slam_1": (s_logo_slam_1, "nabicie logo w mur – niski cios, pogłos, pył"),
     "logo_slam_2": (s_logo_slam_2, "nabicie logo – cięższe, dłuższy ogon, więcej pyłu"),
     "brush_stroke_1": (s_brush_stroke_1, "pociągnięcie pędzla (szary) – niskie"),
