@@ -11,7 +11,8 @@
 # `ReelGrid.play_finished`. Opcje: `avoid` (Array[Rect2], px ekranu – miejsca bez uderzeń), `floor` (Control na
 # posadzce pod Maszynami – tam osmalenia), `salt` (int, np. numer pociągnięcia). Nie blokuje myszy, nie zatrzymuje
 # piasku, nie zna logiki. Sygnały: `cast` (błysk), `struck(pos)` (każde uderzenie), `finished`.
-# Dźwięk (AudioHub): `skill_bolt_charge` (start), `skill_bolt_cast` (błysk), `skill_bolt_strike` (uderzenia).
+# Dźwięk (AudioHub): `skill_bolt_charge` (start), `skill_bolt_cast` (błysk), `skill_bolt_strike`,
+# `_2`, `_3` (uderzenia, na zmianę).
 # „Ogranicz ruch”: nieruchoma plansza – nazwa, kilka stojących piorunów, osmalenia; bez błysku, drżenia i fali.
 class_name ReelSkillFx
 extends CanvasLayer
@@ -28,7 +29,7 @@ const SMOKE := preload("res://shaders/skill_smoke.gdshader")
 const LAYER := 45
 
 # --- oś (s)
-const CELL_AT: Array[float] = [0.05, 0.27, 0.49]  # zapłon kolejnych pól
+const CELL_AT: Array[float] = [0.0, 0.36, 0.72]  # zapłon kolejnych pól = trzy iskrzenia w skill_bolt_charge
 const T_SUCK := 1.12
 const T_CAST := 1.27
 const FLASH_S := 0.34
@@ -53,6 +54,7 @@ const TITLE_PX := 232
 const SUB_PX := 32
 const SYM_X := 2.0
 const STRIKE_SFX_GAP := 0.08
+const STRIKE_SFX: Array[String] = ["skill_bolt_strike", "skill_bolt_strike_2", "skill_bolt_strike_3"]  # na zmianę
 
 var _t := -1.0
 var _rm := false
@@ -64,6 +66,7 @@ var _storm := ReelSkillStorm.new()
 var _done := {}
 var _next := 0
 var _sfx_t := -1.0
+var _hits := -1  # ile uderzeń zagrało (numer wariantu dźwięku)
 var _light_rect: ColorRect
 var _fx: Control
 var _cell_view: Control
@@ -172,6 +175,7 @@ func play(grid: ReelGrid, cells: Array[int], name_key: String, opts := {}) -> bo
 	_done.clear()
 	_next = 0
 	_sfx_t = -1.0
+	_hits = -1
 	_sub.text = tr("UI_SKILL_LABEL")
 	_title.set_font_lines([[tr(name_key), TITLE_PX]])
 	var field := FLOOR
@@ -247,9 +251,10 @@ func _tick_strikes() -> void:
 		if _t < T_STORM + float(s["t"]) + ReelSkillStorm.HIT_AT:
 			return
 		_next += 1
-		if _t - _sfx_t >= STRIKE_SFX_GAP or bool(s["big"]):
+		if _t - _sfx_t >= STRIKE_SFX_GAP:
 			_sfx_t = _t
-			AudioHub.play("skill_bolt_strike", {"volume_db": 0.0 if bool(s["big"]) else -5.0})
+			_hits += 1
+			AudioHub.play(STRIKE_SFX[_hits % STRIKE_SFX.size()], {"volume_db": 0.0 if bool(s["big"]) else -5.0})
 		struck.emit(s["pos"])
 
 
