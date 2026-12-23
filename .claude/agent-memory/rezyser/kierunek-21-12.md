@@ -152,3 +152,4 @@
 - Dźwięki ekranów (bulgot, kucie, stempel): STARODAWNE; bulgot Alembiku może być bardziej syntetyczny. Start gry: nowy sygnał „między korporacją a piekłem” + osobny dźwięk stempla tytułu.
 - Ikona części: wariant 3 (skrzyżowana śruba i kolec). Kwadraty postępu 1-2-3 w nagłówku zleceń usunięte.
 - Autor: wolno uruchamiać dowolnie wielu agentów, bez oglądania się na limit tygodniowy.
+- (23.12, dalej) „Godzina na kredyt”: nie nadgodziny, tylko PRZEDŁUŻENIE TERMINU zlecenia – firma się zgadza, wykonawca płaci karę umowną (teksty zmienione; „Dział Umów” – propozycja Reżysera, do potwierdzenia). Rozporządzenia: autor uważa, że 3 opcje to za dużo – czeka propozycja. Ekran Maszyn: cały do zrobienia, ale autor się zastanawia – NIC nie robić. Sklep „wybierz Maszynę”, kolejne lokacje, Akta (dział Hazard, ukryte perki) – później. Mały rulon nagrody zostaje. Głos demona w ustawieniach – usunąć.
