@@ -7,6 +7,7 @@ Użycie (z katalogu repo):
       potem: python3 art/anim_v3/reels_symbole.py --src=art/v3/src/reel_symbols_proba_piksel3
   python3 art/v3/gen_symbols_pixel.py --male        # te same rysunki przerysowane na 12×12 komórek (dymki łupu, ceny)
                                                     #   + duża ikona części z licznika (icon_scrap)
+  python3 art/v3/gen_symbols_pixel.py --zabojstwo   # icon_kill i icon_kill_s: pęknięta czaszka bez żuchwy z krwią
   python3 art/v3/gen_symbols_pixel.py --licznik     # Krew, Dusze: licznik, ceny, `_none` + wpisy manifestu
 na końcu: godot --headless --import"""
 import re
@@ -375,7 +376,53 @@ def small() -> None:
     place(im, 28, 22, 5).crop((-2, -1, 142, 111)).save(CELLAR + "icon_scrap.png")
 
 
+# Zabójstwo (dymek łupu, podsumowanie): pęknięta czaszka bez żuchwy, krew z oczodołu – nie symbol czaszki z automatu.
+KILL = {
+    "big": """
+....BBBBBBbb....
+..BBBBBBBVbbbb..
+.BBBBBBBVbbbbbF.
+.BBBBBBBVVbbbbF.
+BBBBBBBBBVbbbbbF
+BBBBBBBBVbbbbbbF
+BBBBBBBBBVbbbbbF
+BBVVVVBBbbVVVVbF
+BVVVVVVBbVVVVVVF
+BVVVVVVBbVVVVVVF
+BVVVVVBBbbVRRVVF
+bBVVVBBVVbbRrVbF
+.bBBBBVVVVbRrbF.
+..FbBBBbbbbRrF..
+...bBVbVbVbRr...
+...bBVbVbVRRrD..
+...FbVbVFVRrrD..
+...........rD...
+""",
+    "small": """
+..BBBBbb..
+.BBBBVbbF.
+BBBBVbbbbF
+BVVBBVVVbF
+BVVVBbVVVF
+BVVVBbVRVF
+bBBBVVbRrF
+.FbBbbbRr.
+..BVbVbRr.
+..bVbVF.r.
+""",
+}
+
+
+def kill() -> None:
+    FULL["_"] = KILL["big"]
+    place(art("_"), 20, 20, 4).save(RES + "killSkull.png")
+    FULL["_"] = KILL["small"]
+    place(art("_"), 12, 12, 1).save(CELLAR + "icon_kill_s.png")
+
+
 if __name__ == "__main__":
+    if "--zabojstwo" in sys.argv:
+        kill()
     if "--male" in sys.argv:
         small()
     if "--symbole" in sys.argv:

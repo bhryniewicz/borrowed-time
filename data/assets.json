@@ -949,7 +949,7 @@
       "status": "placeholder",
       "source": "art/v3/gen_reel_cell_masks.py (kształt czytany z side_panel_v6_top)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "cell_size": [111, 125],
       "origins": [[104, 235], [203, 235], [303, 235], [105, 345], [203, 345], [303, 345], [105, 452], [203, 452],
         [303, 452]],
@@ -965,7 +965,7 @@
       "status": "placeholder",
       "source": "art/v3/gen_reel_cell_masks.py (kształt czytany z side_panel_bonus_top)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "cell_size": [112, 343],
       "origins": [[105, 234], [203, 234], [303, 234]],
       "note": "maski 3 wysokich bębnów ramy bonusowej (23.12.2026) – ReelCellShape"
@@ -2311,14 +2311,29 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "ok",
-      "source": "v3: assets/Sprites/killSkull.png",
+      "source": "art/v3/gen_symbols_pixel.py --zabojstwo (23.12.2026; poprzednia: art/v3/src/icons_piksel/icon_kill_stara.png)",
       "display_scale": 0.375,
       "filter": "linear",
+      "small": "icon_kill_s",
       "_old_size": [
         10,
         10
       ],
       "_old_scale": 3
+    },
+    {
+      "id": "icon_kill_s",
+      "file": "assets/sprites/v3/cellar/icon_kill_s.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "source": "art/v3/gen_symbols_pixel.py --zabojstwo (23.12.2026, 12×12 komórek)",
+      "note": "mały kadr (< 40 px): dymek łupu; wybiera UiAssets po polu small wpisu icon_kill"
     },
     {
       "id": "icon_select_arrow",

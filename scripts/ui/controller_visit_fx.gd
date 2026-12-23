@@ -38,6 +38,7 @@ const RM_HOLD_S := 1.6
 const LAYER := 50
 const DATA := "res://assets/sprites/v3/controller/controller_burst.json"
 const BEACON := preload("res://shaders/controller_beacon.gdshader")
+const DOC_SHADER := preload("res://shaders/premul_clamp.gdshader")
 const FRAME := Vector2(1920, 1080)
 const TAPE_FPS := 60.0
 const FLY_N := 34
@@ -100,6 +101,9 @@ func _ready() -> void:
 	_glow = _canvas(_draw_glow, CanvasItemMaterial.BLEND_MODE_ADD)
 	_top = _canvas(_draw_props, CanvasItemMaterial.BLEND_MODE_PREMULT_ALPHA)
 	_doc = _canvas(_draw_doc, CanvasItemMaterial.BLEND_MODE_PREMULT_ALPHA)
+	var dm := ShaderMaterial.new()
+	dm.shader = DOC_SHADER
+	_doc.material = dm
 	_title = _label(TITLE_PX, 22)
 	_sub = _label(SUB_PX, 12)
 	_sub.add_theme_color_override(&"font_color", Pal.BONE_SHADE)

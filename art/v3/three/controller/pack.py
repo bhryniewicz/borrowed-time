@@ -12,8 +12,9 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from scipy import ndimage as nd
 
-HIT, TAPE, TOTAL = 34, 75, 77            # indeksy burst.js: uderzenie, koniec taśmy (dalej ostre klatki), wszystkie
+HIT, REST, TAPE, TOTAL = 34, 47, 75, 77  # indeksy burst.js: uderzenie, druk leży, koniec taśmy, wszystkie
 OUT = Path(__file__).resolve().parents[4] / "assets/sprites/v3/controller"
 MIN_A = 16                               # słabszy cień na brzegu nie poszerza kadru
 
@@ -24,10 +25,26 @@ def premul(im):
     return Image.fromarray(a.round().astype(np.uint8), "RGBA")
 
 
+def drop_ink(im):
+    """Druk leży nieruchomo przez pół sekundy – krople tuszu w powietrzu (czerwone, z dala od druku) nie mogą zawisnąć."""
+    a = np.asarray(im.convert("RGBA")).copy()
+    lab, n = nd.label(a[..., 3] > 70)
+    if n > 1:
+        size = np.bincount(lab.ravel(), minlength=n + 1)
+        red = nd.mean(a[..., 0] > 2.0 * a[..., 1] + 20, lab, range(n + 1))
+        bad = (size < size[1:].max() * 0.05) & (np.asarray(red) > 0.5)
+        bad[0] = False
+        a[nd.binary_dilation(bad[lab], iterations=6) & ((lab == 0) | bad[lab]) & (a[..., :3].max(-1) > 24)] = 0
+    return Image.fromarray(a, "RGBA")
+
+
 def pack(files, name, width):
     ims = []
     for f in files:
-        im = premul(Image.open(f))
+        im = Image.open(f)
+        if int(f.stem[2:]) in (*range(REST, TAPE), TOTAL - 1):
+            im = drop_ink(im)
+        im = premul(im)
         if im.width == 1440:             # taśma po uderzeniu: render z zapasem, w grze kadr 960×540
             im = im.resize((960, 540), Image.LANCZOS)
         ys, xs = np.where(np.asarray(im)[..., 3] > MIN_A)
@@ -45,7 +62,7 @@ def pack(files, name, width):
     for i, (im, _b, _s) in enumerate(ims):
         sheet.paste(im, pos[i])
     f = OUT / f"{name}.webp"
-    sheet.save(f, quality=86, method=4, exact=True)
+    sheet.save(f, quality=90, method=4, exact=True)
     print(f.name, sheet.size, f"{f.stat().st_size / 1024:.0f} KB, karta {sheet.width * sheet.height * 4 / 1e6:.0f} MB")
     return [[*pos[i], *im.size, round(b[0] * s, 2), round(b[1] * s, 2), round(s, 4)] for i, (im, b, s) in enumerate(ims)]
 

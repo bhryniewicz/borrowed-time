@@ -69,3 +69,27 @@ func test_offer_paper_follows_state() -> void:
 	o.sync({"state": "gone"})
 	await wait_seconds(0.6)
 	assert_false(o.visible, "kartka znika po przepadku oferty")
+
+
+## PROPOZYCJA klauzuli losowej §7: w grze wyłączona, w makiecie wynik idzie do atrapy, nie do logiki.
+func test_gamble_clause_is_off_by_default() -> void:
+	var s := _screen()
+	assert_null(s.form.clause)
+
+
+func test_gamble_mock_settles_outside_logic() -> void:
+	var got: Array = []
+	CreditHourScreen.mock_gamble = &"refuse"
+	CreditHourScreen.mock_win = false
+	CreditHourScreen.mock_settle = func(outcome: String, _term: String) -> void: got.append(outcome)
+	var s := _screen()
+	CreditHourScreen.mock_gamble = &""
+	s.form.sign_here()
+	assert_false(s.form.locked(), "bez zaznaczenia nie ma podpisu")
+	s.form.pick_at(3)
+	s.form.sign_here()
+	await wait_seconds(1.6)
+	assert_eq(got, ["refuse"])
+	assert_false(s.form.has_seal(), "odmowa bez pieczątki firmy")
+	assert_eq(str(Run.snapshot()["credit"]["state"]), "open")
+	CreditHourScreen.mock_settle = Callable()
