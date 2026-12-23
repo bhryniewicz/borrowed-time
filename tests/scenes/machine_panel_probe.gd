@@ -79,7 +79,7 @@ func _run() -> void:
 		var layer := CanvasLayer.new()
 		layer.layer = 60
 		add_child(layer)
-		_c = ProbeCursor.new()
+		_c = PanelProbeCursor.new()
 		_c.position = START
 		layer.add_child(_c)
 		await _wait(0.8)
@@ -197,7 +197,7 @@ func _click(double := false) -> void:
 
 
 ## Pikselowa strzałka kursora (tylko film sondy): bone z obrysem void, ×3.
-class ProbeCursor extends Control:
+class PanelProbeCursor extends Control:
 	const ROWS := ["X", "XX", "XOX", "XOOX", "XOOOX", "XOOOOX", "XOOOOOX", "XOOOXXXX", "XOXOX", "XX XOX", "X  XOX",
 		"    XX"]
 
