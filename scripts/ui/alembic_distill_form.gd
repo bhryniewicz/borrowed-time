@@ -58,7 +58,7 @@ func _desc(_r: Rect2) -> void:
 		var pct := "%d%%" % int(opt["pct"])
 		_put(pct, PCT_PX, Pal.BLOOD, Rect2(BIG.position + Vector2(0, 4), BIG.size))
 		x = roundf(_text_w(DocFont.BOLD, pct, PCT_PX)) + 14.0
-		var c := BIG.position + Vector2(x + NEXT_ICON * 0.5, BIG.size.y * 0.5)
+		var c := BIG.position + Vector2(x + NEXT_ICON * 0.5, BIG.size.y * 0.5 - 6.0)  # nad wierszem straty
 		_sheet.add_child(_gem(str(opt["gem"]), c, NEXT_ICON))
 		x += NEXT_ICON + 10.0
 	var px := LINE_PX

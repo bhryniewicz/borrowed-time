@@ -104,9 +104,6 @@ func _tour_flow() -> void:
 	for c: String in ["quartz", "garnet", "onyx", "opal"]:
 		await _go(_center(_panel_node("Crystal_%s" % c)))
 		await _wait(1.0)
-	_log("klik krysztalu, ktorego nie ma (onyks)")
-	await _press("Crystal_onyx")
-	await _wait(0.8)
 	_log("wziecie granatu")
 	await _press("Crystal_garnet")
 	await _wait(1.0)
@@ -120,25 +117,23 @@ func _tour_flow() -> void:
 	await _tab()
 	await _wait(1.2)
 	await _until_victim()
-	_log("Potepiony na Maszyne")
-	await _drag_victim(id)
-	_log("Maszyna pracuje")
-	await _until_idle(id, 14.0)
-	_log("lup")
+	_log("klik Potepionego, klik Maszyny")
+	await _click_victim(id)
+	_log("Maszyna pracuje: %s" % str(Run.machines.get_inst(id).state))
 	await _wait(2.6)
-	await _until_victim()
-	_log("drugi Potepiony i panel w trakcie pracy")
-	await _drag_victim(id)
+	await _open_from_floor(id)
+	await _wait(1.4)
+	_log("Rozbierz zablokowane=%s" % str((_panel_node("Dismantle") as BaseButton).disabled))
+	await _go(_center(_panel_node("Dismantle")))
+	await _wait(1.2)
+	await _tab()
+	_log("znow Piwnica, Krew %d" % Run.blood)
+	await _until_idle(id, 14.0)
+	_log("lup, Krew %d" % Run.blood)
 	await _wait(2.4)
 	await _open_from_floor(id)
-	await _wait(1.6)
-	var dis := _panel_node("Dismantle")
-	_log("Rozbierz zablokowane=%s" % str((dis as BaseButton).disabled))
-	await _go(_center(dis))
-	await _wait(1.5)
-	await _until_idle(id, 14.0)
-	await _wait(1.0)
-	_log("Rozbierz zablokowane=%s – klik" % str((_panel_node("Dismantle") as BaseButton).disabled))
+	await _wait(1.8)
+	_log("klik Rozbierz")
 	await _press("Dismantle", 0.5)
 	await _wait(2.6)
 	_log("po rozbiorce: Maszyny %s, krysztaly %s" % [str(_defs()), str(Run.snapshot()["crystals"])])
@@ -249,19 +244,18 @@ func _until_idle(id: int, most: float) -> void:
 		t += 0.1
 
 
-func _drag_victim(id: int) -> void:
+func _click_victim(id: int) -> void:
 	var d := _damned()
 	if d == null:
 		push_error("machines_tour_probe: brak Potepionego przy pierscieniu")
 		return
 	await _go(d.get_global_transform() * Vector2(0, -50))
 	await _wait(0.4)
-	_button(true)
-	await _wait(0.25)
-	await _go(_center(_view(id)), 0.9)
-	await _wait(0.2)
-	_button(false)
-	await _wait(0.1)
+	await _click()
+	await _wait(1.0)  # pasujące Maszyny w obrysie
+	await _go(_center(_view(id)))
+	await _wait(0.3)
+	await _click()
 
 
 static func _center(c: Control) -> Vector2:

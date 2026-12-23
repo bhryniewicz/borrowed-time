@@ -43,7 +43,7 @@ const LIGHT_BACK_S := 0.75
 const RM_FADE_S := 0.3
 const RM_HOLD_S := 2.2
 
-const FLASH_A := 0.55
+const FLASH_A := 0.50
 const FLASH_LIGHT := 3.4  # ile razy błysk rozjaśnia samą scenę (mnożenie obrazu, nie mgła)
 const SHAKE_PX := 9.0
 const FLOOR := Rect2(70, 420, 0, 480)  # gdzie biją pioruny: y od / do; x od lewej do automatu − 90
@@ -87,6 +87,10 @@ func _ready() -> void:
 	_light_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_light_rect.material = _mat(LIGHT, {&"c_cold": Pal.ASH_LIGHT, &"c_cloud": Pal.WALL_SEAM})
 	add_child(_light_rect)
+	# błysk pod wyładowaniami i pasem – nazwa nie może się w nim rozmyć
+	_flash = ColorRect.new()
+	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_flash)
 	_fx = Control.new()
 	_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_fx)
@@ -115,9 +119,6 @@ func _ready() -> void:
 	_sub.label_settings = ls
 	_fx.add_child(_sub)
 	_bolts = _canvas(_draw_bolts, _mat(BOLT, {&"c_core": Pal.BONE, &"c_halo": Pal.ASH_LIGHT}))
-	_flash = ColorRect.new()
-	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_flash)
 	visible = false
 	set_process(false)
 
@@ -166,6 +167,8 @@ func play(grid: ReelGrid, cells: Array[int], name_key: String, opts := {}) -> bo
 	_cells = cells
 	_opts = opts
 	_rm = Settings.reduce_motion
+	# nieruchome pioruny stoją za pasem (nazwa czytelna); zwykle wyładowania idą nad wszystkim
+	_fx.move_child(_bolts, _band.get_index() if _rm else _fx.get_child_count() - 1)
 	_done.clear()
 	_next = 0
 	_sfx_t = -1.0
@@ -339,7 +342,8 @@ func _apply() -> void:
 	m.set_shader_parameter(&"lights", li[0])
 	m.set_shader_parameter(&"bolts", li[1])
 	m.set_shader_parameter(&"wave", _wave(ts))
-	_flash.color = Color(Pal.BONE, 0.0 if _rm or _t < T_CAST else FLASH_A * pow(1.0 - _span(T_CAST, T_CAST + FLASH_S), 2.2))
+	var fl := 0.0 if _rm or _t < T_CAST else pow(1.0 - _span(T_CAST, T_CAST + FLASH_S), 2.2)
+	_flash.color = Color(Pal.BONE, FLASH_A * fl)
 	_place_text(vp)
 	for c: Control in [_cell_view, _halo, _smoke, _band, _bolts, _scorch]:
 		if is_instance_valid(c):
@@ -491,8 +495,8 @@ func _place_text(vp: Vector2) -> void:
 		for g in 3:
 			_title.ghosts.append({"pos": Vector2.ZERO, "sc": fit * lerpf(2.1, 1.0, p) * (1.0 + 0.10 * (g + 1)),
 				"col": Color(Pal.ASH_LIGHT, 0.35 * a * (1.0 - p))})
-	_title.look(0.0 if _rm else K.punch(ts, 0.12, 1.0, 0.09), -1.0 if _rm else _span(PLATE_IN + 0.45, PLATE_IN + 0.85) * 1.2,
-		0.9)
+	var sweep := -1.0 if _rm else _span(PLATE_IN + 0.45, PLATE_IN + 0.85) * 1.2
+	_title.look(0.0 if _rm else K.punch(ts, 0.12, 1.0, 0.09), sweep, 0.9)
 	_sub.reset_size()
 	_sub.position = Vector2(roundf(at.x - _sub.size.x * 0.5), roundf(at.y - PLATE_H * 0.5 + 12.0)).max(Vector2.ZERO)
 	_sub.modulate.a = a if _rm else a * _span(PLATE_IN + 0.18, PLATE_IN + 0.28)
@@ -539,8 +543,8 @@ func _draw_charge(step: int) -> void:
 		var fresh := exp(-(_t - from) / 0.12)
 		if fresh > 0.2 or K.hash01(step, i + 60) < 0.35 + 0.65 * _span(0.6, T_SUCK):
 			for j in 1 + int(_t > 0.85):
-				ReelSkillTape.link(_bolts, _tapes, &"skill_bolt_jump", (step * 5 + i * 3 + j * 7) % 16, _cell_mid(i), _cell_mid(i + 1),
-					0.75 + 0.6 * fresh + 0.3 * _span(0.6, T_SUCK), 1.6)
+				ReelSkillTape.link(_bolts, _tapes, &"skill_bolt_jump", (step * 5 + i * 3 + j * 7) % 16,
+					_cell_mid(i), _cell_mid(i + 1), 0.75 + 0.6 * fresh + 0.3 * _span(0.6, T_SUCK), 1.6)
 
 
 ## Krótki łuk po krawędzi pola: od rogu wzdłuż boku.
@@ -550,7 +554,8 @@ func _spark(mid: Vector2, q: int, power: float) -> void:
 	var d := Vector2.RIGHT.rotated(side * PI * 0.5)
 	var n := d.orthogonal()
 	var a := mid + d * half + n * half * (K.hash01(q, 21) * 1.6 - 0.8)
-	ReelSkillTape.link(_bolts, _tapes, &"skill_bolt_jump", q % 16, a, a + n * (34.0 if side % 2 == 0 else -34.0), 0.55 * minf(power, 1.2), 1.3)
+	ReelSkillTape.link(_bolts, _tapes, &"skill_bolt_jump", q % 16, a, a + n * (34.0 if side % 2 == 0 else -34.0),
+		0.55 * minf(power, 1.2), 1.3)
 
 
 func _draw_cast(step: int) -> void:
@@ -576,7 +581,8 @@ func _draw_cast(step: int) -> void:
 		for j in 2:
 			var fr := (step * 3 + i * 5 + j * 9) % 7 + 8 * j
 			var x0 := w * 0.5 * float(j) - 20.0
-			ReelSkillTape.link(_bolts, _tapes, &"skill_bolt_arc", fr, Vector2(x0, y + s * h2), Vector2(x0 + w * 0.5 + 40.0, y + s * h2), p, 0.5)
+			ReelSkillTape.link(_bolts, _tapes, &"skill_bolt_arc", fr, Vector2(x0, y + s * h2),
+				Vector2(x0 + w * 0.5 + 40.0, y + s * h2), p, 0.5)
 
 
 ## Ostatnie iskry: krótkie łuki przy świeżych osmaleniach.
@@ -591,4 +597,5 @@ func _draw_leftover() -> void:
 		var at: Vector2 = s["pos"]
 		var an := K.hash01(step + i, 77) * TAU
 		var d := Vector2(cos(an), sin(an) * 0.5) * (46.0 + 40.0 * K.hash01(step, i))
-		ReelSkillTape.link(_bolts, _tapes, &"skill_bolt_jump", (step + i * 5) % 16, at + d * 0.15, at + d, 0.8 * (1.0 - u / 1.9), 0.9)
+		ReelSkillTape.link(_bolts, _tapes, &"skill_bolt_jump", (step + i * 5) % 16, at + d * 0.15, at + d,
+			0.8 * (1.0 - u / 1.9), 0.9)
