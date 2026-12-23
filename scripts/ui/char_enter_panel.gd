@@ -1,7 +1,7 @@
 # CharEnterPanel – karta pracownika przekładana jak kartki w aktach (CharInfoBody.card). Następna postać: stara kartka
 # unosi się i odlatuje w lewo z obrotem, nowa leży już pod nią i wyrównuje się. Poprzednia postać: nowa kartka wraca z
-# lewej na wierzch, stara zostaje pod spodem. Potem dobijają się liczby (ładunki, zalety, wady) i na końcu pieczątka
-# UNDEVIL INC. – kartka drga. „Ogranicz ruch” – przenikanie kartek FADE_S.
+# lewej na wierzch, stara zostaje pod spodem. Potem dobijają się liczby (ładunki, zalety, wady).
+# „Ogranicz ruch” – przenikanie kartek FADE_S.
 # Nic się nie kolejkuje: przy następnej zmianie bieżąca kartka rusza z miejsca, w którym jest, a wcześniejsze dolatują
 # same i znikają. Rusza się tylko kartka w środku węzła karty (`position` karty należy do ScreenFit).
 class_name CharEnterPanel
@@ -22,12 +22,6 @@ const PUNCH_AT := 0.46  # pierwsza liczba
 const PUNCH_STEP := 0.09
 const PUNCH_S := 0.11
 const PUNCH_SCALE := 1.7
-const STAMP_AT := 0.8
-const STAMP_S := 0.08
-const STAMP_SCALE := 1.9
-const JOLT := Vector2(2, 5)  # drgnięcie kartki pod pieczątką
-const JOLT_ROT := -0.006
-const JOLT_S := 0.15
 
 var _info: Control
 var _page: Control
@@ -47,7 +41,7 @@ func body() -> Control:
 func swap(dir: int, c: Dictionary) -> void:
 	var old := _page
 	_stop(old)
-	_finish_marks()  # przerwana kartka odchodzi z kompletem liczb i pieczątką
+	_finish_marks()  # przerwana kartka odchodzi z kompletem liczb
 	old.name = "PageOut"
 	_page = CharInfoBody.page()
 	_info.add_child(_page)
@@ -69,7 +63,7 @@ func swap(dir: int, c: Dictionary) -> void:
 	_mark()
 
 
-## Pierwsze wejście: kartka spada na wierzch z lewej, potem liczby i pieczątka.
+## Pierwsze wejście: kartka spada na wierzch z lewej, potem liczby.
 func enter() -> void:
 	if Settings.reduce_motion:
 		settle()
@@ -95,9 +89,6 @@ func _finish_marks() -> void:
 	for l in _numbers():
 		l.scale = Vector2.ONE
 		l.modulate.a = 1.0
-	var stamp := _page.get_node(^"Stamp") as Control
-	stamp.scale = Vector2.ONE
-	stamp.modulate.a = CharInfoBody.STAMP_A
 
 
 # --- ruch kartek ---
@@ -148,24 +139,20 @@ func _tuck_under(p: Control) -> void:
 	tw.tween_callback(p.queue_free)
 
 
-## Liczby jedna po drugiej, potem pieczątka i drgnięcie kartki.
+## Liczby jedna po drugiej.
 func _mark() -> void:
 	var tw := _tween(_page, &"tw_mark").set_parallel(true)
 	var at := PUNCH_AT
 	for l in _numbers():
-		_press(tw, l, 1.0, PUNCH_SCALE, at, PUNCH_S)
+		_press(tw, l, PUNCH_SCALE, at, PUNCH_S)
 		at += PUNCH_STEP
-	_press(tw, _page.get_node(^"Stamp") as Control, CharInfoBody.STAMP_A, STAMP_SCALE, STAMP_AT, STAMP_S)
-	var hit := STAMP_AT + STAMP_S
-	tw.tween_property(_page, "position", Vector2.ZERO, JOLT_S).from(JOLT).set_delay(hit)
-	tw.tween_property(_page, "rotation", 0.0, JOLT_S).from(JOLT_ROT).set_delay(hit)
 
 
-static func _press(tw: Tween, c: Control, alpha: float, big: float, at: float, s: float) -> void:
+static func _press(tw: Tween, c: Control, big: float, at: float, s: float) -> void:
 	c.scale = Vector2.ONE * big
 	c.modulate.a = 0.0
 	tw.tween_property(c, "scale", Vector2.ONE, s).set_delay(at).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tw.tween_property(c, "modulate:a", alpha, s * 0.6).set_delay(at)
+	tw.tween_property(c, "modulate:a", 1.0, s * 0.6).set_delay(at)
 
 
 # --- pomocnicze ---

@@ -12225,6 +12225,22 @@
       "display_scale": 2.0
     },
     {
+      "id": "char_enter_blood_butcher",
+      "file": "assets/sprites/characters/enter/char_enter_blood_butcher.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_enter_masks.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Maska malowania ilustracji rzeźnika (R droga krwi od cięcia, G gęstość krwi, B łuk tasaka z rozbryzgiem i mgiełką); dane shadera, nie obraz.",
+      "filter": "linear",
+      "display_scale": 2.0
+    },
+    {
       "id": "char_enter_motif_penitent",
       "file": "assets/sprites/characters/enter/char_enter_motif_penitent.png",
       "size": [

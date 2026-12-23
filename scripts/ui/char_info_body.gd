@@ -5,7 +5,7 @@
 #   1 – MOC KLASY i ŁADUNKI w jednej linii, nazwa i opis mocy, dwie kolumny zalety | wady, notka;
 #   2 – karta personalna: wiersze z etykietą po lewej (stanowisko, moc, ładunki, zalety, wady, uwagi);
 #   3 – ładunki dużą liczbą w ramce przy pasku, moc jako wyróżniony akapit, cechy listą ze znakiem ✓ / ✗.
-# Karta = kartka (`page`: papier, odcisk UNDEVIL INC. pod tekstem, treść) w stałym węźle – CharEnterPanel przekłada
+# Karta = kartka (`page`: papier i treść) w stałym węźle – CharEnterPanel przekłada
 # kartki jak w aktach. Liczby z PUNCH (ładunki, zalety, wady) dobijają się po położeniu kartki.
 # Tylko formatowanie snapshotu – nic nie liczy.
 class_name CharInfoBody
@@ -28,11 +28,6 @@ const MIN_PX := 18
 const LINE := 26.0  # wiersz opisu
 const TRAIT_HEAD := Rect2(0, -10, 0, 34)  # nagłówek cechy względem początku notki
 
-const STAMP_ID := &"undevil_stamp"
-const STAMP_SIZE := Vector2(190, 190)  # plik kwadratowy, sam odcisk ma połowę wysokości
-const STAMP_AT := Vector2(478, 562)  # środek odcisku
-const STAMP_ROT := -0.13
-const STAMP_A := 0.42  # tusz pod tekstem – tekst zostaje czytelny
 const LIFT := &"lift"  # meta papieru: 0 leży, 1 w powietrzu (cień odjeżdża)
 const LIFT_SHADOW := Vector2(26, 34)
 const PUNCH := &"punch"  # meta etykiety liczby
@@ -76,7 +71,7 @@ static func card() -> Control:
 	return info
 
 
-## Jedna kartka akt: papier, odcisk pieczątki, treść `Body`. Obraca się wokół środka.
+## Jedna kartka akt: papier, treść `Body`. Obraca się wokół środka.
 static func page() -> Control:
 	var p := Control.new()
 	p.name = "Page"
@@ -84,18 +79,6 @@ static func page() -> Control:
 	p.size = paper_size()
 	p.pivot_offset = paper_size() * 0.5
 	p.add_child(paper())
-	var stamp := TextureRect.new()
-	stamp.name = "Stamp"
-	stamp.texture = UiAssets.texture(STAMP_ID)
-	stamp.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	stamp.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	stamp.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	stamp.size = STAMP_SIZE
-	stamp.pivot_offset = STAMP_SIZE * 0.5
-	stamp.position = STAMP_AT - STAMP_SIZE * 0.5
-	stamp.rotation = STAMP_ROT
-	stamp.modulate.a = STAMP_A
-	p.add_child(stamp)
 	var body := Control.new()
 	body.name = "Body"
 	body.mouse_filter = Control.MOUSE_FILTER_IGNORE

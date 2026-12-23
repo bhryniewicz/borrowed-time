@@ -46,9 +46,9 @@ func test_masks_exist_for_every_character() -> void:
 
 
 func test_cut_swaps_content_and_can_be_interrupted() -> void:
-	assert_between(CharArtStage.duration(), 0.9, 1.1, "wejście ok. 1 s")
+	assert_between(CharArtStage.duration(), 0.75, 0.9, "wejście ok. 0,8 s")
 	var hold := (CharEnterFx.OPEN_AT - CharEnterFx.COVER_END) * CharEnterFx.DURATION
-	assert_between(hold, 0.25, 0.35, "motyw stoi cały przez chwilę")
+	assert_between(hold, 0.2, 0.3, "motyw stoi cały przez chwilę")
 	var s := _screen()
 	watch_signals(s)
 	s.pick(1)
@@ -65,7 +65,6 @@ func test_cut_swaps_content_and_can_be_interrupted() -> void:
 	for l: Label in s._body.find_children("*", "Label", true, false):
 		assert_eq(l.modulate.a, 1.0, "liczba dobita: %s" % l.text)
 		assert_eq(l.scale, Vector2.ONE)
-	assert_almost_eq((page.get_node(^"Stamp") as Control).modulate.a, CharInfoBody.STAMP_A, 0.001, "pieczątka")
 	assert_eq(s._banner.position.x, 0.0, "sztandar na miejscu")
 	assert_false(s._banner.busy())
 	assert_false(s._art.busy())

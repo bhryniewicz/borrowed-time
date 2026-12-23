@@ -8,7 +8,7 @@
 # Przy prawej krawędzi, w osi kamieni, mały przycisk startu (ArrowButton).
 # Zmiana postaci (23.12.2026, całość CharEnterFx.DURATION) idzie cała w jedną stronę – w lewo przy następnej, w prawo
 # przy poprzedniej: nowa ilustracja jest malowana na starej (CharArtStage), karta przekładana jak kartka w aktach, na
-# końcu dobija się pieczątka (CharEnterPanel), litery imienia wymieniają się na wiszącym sztandarze, światło biegnie po
+# końcu dobijają się liczby (CharEnterPanel), litery imienia wymieniają się na wiszącym sztandarze, światło biegnie po
 # kamieniach. Następny wybór w trakcie nie czeka – zaczyna się od razu. Pierwsze wejście: obraz maluje się z czerni,
 # kartka, sztandar i kamienie wchodzą tym samym ruchem. „Ogranicz ruch” – przenikanie.
 # Klawiatura / pad (← → / A D, Enter) zostają. Sygnały

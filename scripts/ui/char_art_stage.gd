@@ -127,7 +127,7 @@ func _use_material(cut: bool, char_id: String, dir: int) -> void:
 		return
 	CharEnterFx.apply_colors(_mat, char_id)
 	_mat.set_shader_parameter(&"new_tex", UiAssets.texture(art_id(char_id), Vector2i(1920, 1080)))
-	_mat.set_shader_parameter(&"mask", CharEnterFx.motif(char_id))
+	_mat.set_shader_parameter(&"mask", CharEnterFx.stage_mask(char_id))
 	CharEnterFx.apply_brush(_mat, char_id, dir)
 
 

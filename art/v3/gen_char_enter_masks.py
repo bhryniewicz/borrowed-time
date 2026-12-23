@@ -6,6 +6,8 @@ Wyjście: assets/sprites/characters/enter/ (960×540, RGB, czytane w shaderach c
     R – kolejność zasłaniania czernią, G – kolejność odsłaniania, B – rysunek motywu świecący na czerni.
     condemned – kurtyna z łachmanów i rozdarcie, butcher – cięcie tasaka i drugie na krzyż, penitent – krzyż
     w ołowianym witrażu, gambler – rozsypane karty, clockmaker – wskazówki i zębate koło.
+  char_enter_blood_butcher.png – malowanie ilustracji rzeźnika (char_enter_stage, kind 3): R – droga krwi od cięcia,
+    G – gęstość krwi, B – jeden rozmyty łuk tasaka z rozbryzgiem i mgiełką.
 Użycie: python3 art/v3/gen_char_enter_masks.py [--preview <plik.png>]
 """
 import math
@@ -98,6 +100,58 @@ def butcher():
         dr.ellipse((px - q, py - q * 0.8, px + q, py + q * 0.8), fill=int(rng.uniform(120, 235)))
     b = np.maximum(b, np.asarray(im.resize((W // 2, H // 2), Image.BOX)) / 255)
     save("char_enter_motif_butcher.png", pace(r, 0.35), pace(g, 0.35), b)
+
+
+def butcher_blood():
+    """Zamach tasaka: łuk (środek i promień jak CUT / CUT_R w char_enter_stage), krew rozchodzi się od niego plamami."""
+    rng = np.random.default_rng(21)
+    cx, cy, rad0 = W / 2 - 0.55 * H, H / 2 + 1.25 * H, 1.5 * H
+    wx, wy = 90 * (noise(rng, 260) - 0.5), 90 * (noise(rng, 260) - 0.5)
+    dx, dy = XX - cx, YY - cy
+    rad, ang = np.hypot(dx, dy), np.arctan2(dx, -dy)
+    out = rad - rad0  # > 0 – na zewnątrz łuku, tam leci krew
+    s = np.clip((ang + 0.12) / 1.12, 0, 1)
+    body = np.clip(np.sin(math.pi * s ** 1.25), 0, 1)  # sierp: najgrubszy za połową, końce ostre
+    clouds = 0.55 * noise(rng, 330) + 0.3 * noise(rng, 120) + 0.15 * noise(rng, 44)
+    grain = 0.6 * noise(rng, 14) + 0.4 * noise(rng, 6)
+    # ostrze: brzeg zewnętrzny poszarpany, do środka rozmycie ruchu, krew na nim kładzie się kępami
+    edge = out + 26 * (noise(rng, 90) - 0.5) + 12 * (noise(rng, 24) - 0.5)
+    thick = 6 + 88 * body ** 1.3
+    blade = np.where(edge > 0, np.exp(-(edge / (4 + 12 * body)) ** 2), np.exp(-(edge / thick) ** 2))
+    clot = np.clip(1.5 * noise(rng, 110) + 0.7 * noise(rng, 30) - 0.55, 0, 1)
+    b = blade * np.clip(body * 3, 0, 1) * (0.25 + 0.75 * clot) * (0.75 + 0.25 * grain)
+    # mgiełka krwi wokół łuku
+    warp = np.hypot(dx + wx * 2, dy + wy * 2) - rad0
+    mist = np.exp(-np.abs(warp) / np.where(warp > 0, 170, 90)) * np.clip(clouds * 1.7 - 0.45, 0, 1)
+    b = np.maximum(b, 0.6 * mist * (0.25 + 0.75 * body) * (0.55 + 0.45 * grain))
+    # rozbryzg: grona kropel wyrzucone na zewnątrz i lekko w stronę zamachu; duże blisko, drobne daleko
+    im = Image.new("L", (W, H))
+    dr = ImageDraw.Draw(im)
+    for _ in range(22):
+        t0, reach = rng.uniform(0.0, 1.0), rng.uniform(70, 460)
+        for _ in range(int(rng.integers(30, 90))):
+            far = rng.uniform(0, 1) ** 1.6 * reach
+            t = t0 + rng.normal(0, 0.03 + 0.00022 * far)
+            d = rad0 + far * (1 if rng.random() < 0.82 else -0.45)
+            px, py = cx + d * math.sin(t), cy - d * math.cos(t)
+            q = min(17.0, rng.pareto(2.3) * 2.6 + 1.3) * (1 - 0.45 * far / 430)
+            v, tail = int(rng.uniform(95, 235)), rng.uniform(0, 3.2) if q > 3 else 0
+            for k in range(19):  # kropla ze zwężającym się ogonem w stronę cięcia
+                u = k / 18
+                kq = q * (1 - 0.85 * u ** 0.7)
+                kx, ky = px - math.sin(t + 0.5) * q * tail * u, py + math.cos(t + 0.5) * q * tail * u
+                dr.ellipse((kx - kq, ky - kq, kx + kq, ky + kq), fill=v)
+    drops = np.asarray(im.resize((W // 2, H // 2), Image.BOX)).astype(np.float32) / 255
+    # brzegi kropel poszarpane jak farba
+    jx, jy = 5 * (noise(rng, 22) - 0.5), 5 * (noise(rng, 22) - 0.5)
+    iy, ix = np.mgrid[0:SH[0], 0:SH[1]]
+    drops = ndimage.map_coordinates(drops, [iy + jy, ix + jx], order=1)
+    b = np.maximum(b, drops * (0.7 + 0.3 * noise(rng, 30)))
+    dist = np.abs(warp) / (0.8 * H)
+    r = 0.62 * dist + 0.38 * clouds * np.clip(dist * 5, 0.15, 1) + 0.05 * grain
+    r = pace(r, 0.45) - 0.22 * ndimage.gaussian_filter(drops, 1.0)  # krople wyprzedzają czoło
+    g = np.clip(0.75 * clouds + 0.35 * noise(rng, 60) * noise(rng, 24) + 0.12 * (grain - 0.5), 0, 1)
+    save("char_enter_blood_butcher.png", r, g, ndimage.gaussian_filter(b, 0.5))
 
 
 def penitent():
@@ -207,7 +261,7 @@ def clockmaker():
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for f in (condemned, butcher, penitent, gambler, clockmaker):
+    for f in (condemned, butcher, butcher_blood, penitent, gambler, clockmaker):
         f()
     if "--preview" in sys.argv:
         files = sorted(OUT.glob("*.png"))

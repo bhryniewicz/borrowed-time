@@ -4,7 +4,8 @@
 // postaci (maska char_enter_motif_<id>, kanał B) stoi cały przez chwilę, potem w tę samą stronę odsłania się nowy obraz –
 // mokry i jaśniejszy, zaraz schnie.
 // Własny ruch pędzla postaci (`kind`, `angle`, `bands`…, CharEnterFx.BRUSH): 0 – pociągnięcia pod kątem, 1 – po tarczy
-// zegara (w prawo / w lewo), 2 – wachlarz kart. „Ogranicz ruch” używa char_fog_transition (przenikanie).
+// zegara (w prawo / w lewo), 2 – wachlarz kart, 3 – jeden zamach tasaka po łuku, krew rozchodzi się od cięcia plamami
+// i mgiełką (maska char_enter_blood_butcher: R – droga krwi, G – gęstość). „Ogranicz ruch” używa char_fog_transition (przenikanie).
 // Kolory akcentu z tokenów Pal (CharEnterFx). Ilustracja świata (filtr liniowy), nie UI.
 shader_type canvas_item;
 #include "res://shaders/char_enter_common.gdshaderinc"
@@ -37,6 +38,8 @@ const float SLIDE = 0.03;  // dojazd nowego kadru (ułamek szerokości)
 const vec2 CLOCK = vec2(0.68, 0.42);  // środek tarczy w motywie zegarmistrza (UV)
 const vec2 FAN = vec2(0.62, 1.75);    // oś wachlarza kart (UV, pod ekranem)
 const float FAN_HALF = 0.95;          // połowa rozwarcia wachlarza (rad)
+const vec2 CUT = vec2(-0.55, 1.25);   // środek łuku tasaka (od środka ekranu, w wysokościach ekranu)
+const float SWING = 0.3;              // część krycia, w której ostrze przelatuje łuk
 
 vec3 old_rgb(vec2 uv) {
 	return has_old ? texture(old_tex, frame_uv(clamp(uv, 0.0, 1.0))).rgb : ink.rgb;
@@ -57,6 +60,11 @@ vec4 stroke(vec2 uv) {
 		float a = atan(d.x, -d.y) / FAN_HALF * 0.5 + 0.5;
 		return vec4(normalize(d), clamp((length(d) - 0.7) / 1.3, 0.0, 1.0), clamp(dir > 0.0 ? 1.0 - a : a, 0.0, 1.0));
 	}
+	if (kind == 3) {
+		vec2 d = q - CUT;
+		float a = clamp((atan(d.x, -d.y) + 0.35) / 1.6, 0.0, 1.0);
+		return vec4(normalize(vec2(-d.y, d.x)) * -dir, dir > 0.0 ? 1.0 - a : a, 0.0);
+	}
 	vec2 t = vec2(-dir * cos(angle), sin(angle));
 	vec2 c = vec2(dir * sin(angle), cos(angle));
 	float l = abs(t.x) * ASPECT + abs(t.y);
@@ -67,7 +75,11 @@ vec4 stroke(vec2 uv) {
 }
 
 // x – chwila dotarcia farby 0…~1, y – włosie 0…1, z – brzeg pociągnięcia 0…1
-vec3 arrival(vec4 s) {
+vec3 arrival(vec4 s, vec2 uv) {
+	if (kind == 3) {
+		vec2 m = texture(mask, uv).rg;
+		return vec3(0.02 + SWING * s.z + (1.0 - SWING) * m.r, m.g, 0.0);
+	}
 	float wob = (e_noise(vec2(s.z * 3.0, s.w * 7.0)) - 0.5) * (kind == 2 ? 0.0 : 0.5);
 	float b = clamp(s.w * bands + wob, 0.0, bands - 0.001);
 	float idx = floor(b);
@@ -82,6 +94,9 @@ vec3 arrival(vec4 s) {
 // rysunek motywu pogrubiony do czytelnej kreski; `fill` – wypełniony środek (krzyż pokutnika: R = 1, G = 0)
 float motif_at(vec2 uv) {
 	float b = texture(mask, uv).b;
+	if (kind == 3) {
+		return b * drawing;  // krople bez pogrubiania – kopie robiłyby wokół nich kropkowane obwódki
+	}
 	for (int k = 0; k < 8; k++) {
 		float a = float(k) * TAU / 8.0;
 		b = max(b, texture(mask, uv + vec2(cos(a), sin(a) * ASPECT) * THICK).b * 0.85);
@@ -92,7 +107,7 @@ float motif_at(vec2 uv) {
 
 vec3 painted(vec2 uv) {
 	vec4 s = stroke(uv);
-	vec3 r = arrival(s);
+	vec3 r = arrival(s, uv);
 	float cover = clamp(progress / cover_end, 0.0, 1.0);
 	float t = (1.0 - pow(1.0 - cover, 1.3)) * COVER_MAX;
 	float since = t - r.x;  // > 0 – farba już jest
