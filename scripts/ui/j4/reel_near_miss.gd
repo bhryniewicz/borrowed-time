@@ -395,6 +395,8 @@ func _draw_ui(ci: Control) -> void:
 		ReelCellShape.frame(ci, i, Pal.BONE if on else Pal.BLOOD)
 	if not _play.near_slow or _t < _stop():
 		for i: int in _play.near["targets"]:
+			if _lit().has(i):
+				continue
 			ReelCellShape.frame(ci, i, Pal.BLOOD if on else Pal.SCAB)
 
 

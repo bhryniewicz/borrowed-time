@@ -233,7 +233,7 @@ func _draw_face(a: float, good: bool) -> void:
 	var wide := _font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, WORD_PX).x
 	var sx := minf(1.0, WORD_W / maxf(wide, 1.0))
 	var col := Pal.VOID if good else Pal.BONE
-	var smear := 3 if _speed > SPEED * 0.45 else 1  # w pędzie napis się rozmywa
+	var smear := 5 if _speed > SPEED * 0.45 else 1  # w pędzie napis się rozmywa
 	for i in smear:
 		var b := a - i * _speed * STEP / 60.0 / smear
 		var lit := maxf(cos(b), 0.05)

@@ -162,7 +162,7 @@ func _ready() -> void:
 	_front.draw.connect(_draw_front)
 	add_child(_front)  # pod ikoną i liczbą – iskry ich nie zasłaniają
 	_icon = LevelPaper.art(UiAssets.texture(AlembicStore.icon_id(_key)), Rect2(_at, Vector2.ZERO))
-	_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_icon.texture_filter = AlembicStore.icon_filter(_key)
 	_icon.visible = false
 	add_child(_icon)
 	_num = _text(&"LabelPlaque", Pal.BONE)

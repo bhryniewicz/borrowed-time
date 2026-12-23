@@ -48,7 +48,6 @@ func _ready() -> void:
 	r.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(r)
 	_icon = LevelPaper.art(null, Rect2())
-	_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_icon.visible = false
 	add_child(_icon)
 	_plaque = ReelPlaque.new()
@@ -172,6 +171,7 @@ func _has(kind: StringName) -> bool:
 
 func _set_icon(key: String, c: Vector2, k: int) -> void:
 	_icon.texture = UiAssets.texture(AlembicStore.icon_id(key))
+	UiAssets.apply_filter(_icon, AlembicStore.icon_id(key))
 	_icon.size = Vector2.ONE * (28.0 if key == AlembicStore.SOULS else NATIVE) * float(k)
 	_icon.position = (c - _icon.size * 0.5).round()
 	_icon.visible = true

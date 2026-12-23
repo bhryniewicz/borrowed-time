@@ -14,6 +14,7 @@ func before_each() -> void:
 func after_each() -> void:
 	GameAPI.pending_unlocks.clear()
 	GameAPI.between_screen = &""
+	LifeSummaryScreen.gamble = {}
 
 
 func _screen(extra := {}) -> LifeSummaryScreen:
@@ -148,3 +149,33 @@ func test_report_waits_for_background() -> void:
 	s._sheet._process(60.0)
 	assert_false(s.busy(), "koniec wejścia odblokowuje przycisk")
 	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_STOP)
+
+
+# --- aneks „postaw premię” (propozycja; w grze wyłączony) ---
+
+func test_gamble_is_off_by_default() -> void:
+	var s := _screen({"won": true})
+	s._finish_all()
+	assert_null(s._annex)
+	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_STOP)
+
+
+func _gamble(stake: bool, won: bool) -> LifeSummaryScreen:
+	Settings.set_value(&"reduce_motion", true)
+	LifeSummaryScreen.gamble = {"stake": 22, "win": 44, "chance": 50, "stamp": "double", "won": won}
+	var s := _screen({"won": true, "scars_total": 22})
+	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_IGNORE, "„dalej” czeka na decyzję")
+	s._annex.choose(stake)
+	assert_false(s._annex.pending())
+	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_STOP)
+	return s
+
+
+func test_gamble_outcomes() -> void:
+	assert_eq(_gamble(false, true)._total_num.text, "+22", "BIORĘ – bez zmian")
+	var win := _gamble(true, true)
+	assert_eq(win._total_num.text, "+44")
+	assert_null(win._sheet.body().find_child("Strike", true, false))
+	var lost := _gamble(true, false)
+	assert_eq(lost._total_num.text, "+22")
+	assert_not_null(lost._sheet.body().find_child("Strike", true, false), "stara kwota skreślona")

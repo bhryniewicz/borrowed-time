@@ -703,7 +703,8 @@ func _draw_glow(sym: bool) -> void:
 			_glow.draw_texture_rect(tex, Rect2(p + o * GLOW_PX, sz), false, col)
 
 
-## Obwódki pól po krawędzi kamienia (UI, tokeny Pal; ReelCellShape): oczekiwanie na 3. kolumnę, trafione pola trwającego pokazu, łączniki w szczelinach.
+## Obwódki pól po krawędzi kamienia (UI, tokeny Pal; ReelCellShape): oczekiwanie na 3. kolumnę,
+## trafione pola trwającego pokazu, łączniki w szczelinach.
 func _draw_frames() -> void:
 	if _play == null:
 		return

@@ -116,6 +116,8 @@ func test_long_captions_fit_and_no_pixelify() -> void:
 					HORIZONTAL_ALIGNMENT_LEFT, -1, SettingsRow.PX).x
 				assert_lt(SettingsRow.LABEL_X + w, SettingsRow.ZONE_X - 30.0, r.text)
 			for n: Label in s.find_children("*", "Label", true, false):
+				if not n.is_visible_in_tree():
+					continue  # dymek przycisku „wróć” – tylko przy blokadzie
 				var f := n.get_theme_font(&"font")
 				assert_true(f == SettingsRow.silk() or f == ScreenBanner.title_font(), n.text)
 			s.free()

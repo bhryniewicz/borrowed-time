@@ -23,7 +23,7 @@ const GAP := 20  # odstęp od Maszyny (makieta: half + 20)
 const STAGE_H := 156
 const ART := Vector2(144, 144)
 const GEM := Vector2(40, 52)
-const GEM_SM := Vector2(28, 37)  # kamień w wierszu wyboru (kompaktowo – do 4 kryształów w polu)
+const GEM_SM := Vector2(32, 32)  # kamień w wierszu wyboru (kompaktowo – do 4 kryształów w polu)
 
 const SLIDE: Array[int] = [-160, -60, 0]  # Z12: wysuwanie z góry skokami
 const SLIDE_S := 0.05

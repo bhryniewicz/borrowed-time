@@ -63,7 +63,7 @@ func setup(levels: Array[String]) -> void:
 		_body.add_child(p)
 	for i in levels.size():
 		var ic := LevelPaper.art(UiAssets.texture(AlembicStore.icon_id(levels[i])), Rect2(Vector2.ZERO, _icon_px(i)))
-		ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		UiAssets.apply_filter(ic, AlembicStore.icon_id(levels[i]))
 		_body.add_child(ic)
 		_icons.append(ic)
 		var l := _label("", 24, Pal.BONE, Rect2(plate(i).position + TEXT.position, TEXT.size))

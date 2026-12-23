@@ -18,6 +18,7 @@ const FORM_POS := Vector2(1012, 22)
 const LEAVE_GAP := 24.0
 const UI_FADE_S := 0.25
 const REST_S := 0.7  # odcisk na druku przed powrotem do Piwnicy
+const GAMBLE_REST_S := 1.3  # po losowaniu jest więcej do przeczytania
 const OUT_S := 0.35
 
 # Klauzula losowa §7 (PROPOZYCJA 23.12.2026) – domyślnie wyłączona; włącza ją tylko sonda (`--gamble`).
@@ -138,7 +139,7 @@ func _on_screen_closed(p: Dictionary) -> void:
 	_closing = true
 	var tw := create_tween()
 	if form.has_seal() or form.outcome != "":
-		tw.tween_interval(REST_S)
+		tw.tween_interval(REST_S if form.outcome == "" else GAMBLE_REST_S)
 	tw.tween_property(self, "modulate:a", 0.0, OUT_S)
 	tw.tween_callback(_done)
 

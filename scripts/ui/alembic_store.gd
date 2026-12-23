@@ -82,9 +82,13 @@ static func key_of(res: String) -> String:
 	return SOULS if res == "" or res.begins_with(SOULS) else res
 
 
-## Symbol na siatce 3 px: kryształy 32×32 ×3, Dusze – rysunek z bębna automatu (ta sama siatka).
+## Symbol: kryształy – ilustracja 128 px w kadrze 96 px (filtr z manifestu), Dusze – ostry rysunek z bębna automatu.
 static func icon_id(key: String) -> StringName:
 	return &"reel_sym_soul" if key == SOULS else StringName("icon_crystal_%s" % key)
+
+
+static func icon_filter(key: String) -> CanvasItem.TextureFilter:
+	return CanvasItem.TEXTURE_FILTER_NEAREST if key == SOULS else UiAssets.texture_filter(icon_id(key))
 
 
 ## `results` – co można wydobyć (kolejność tabeli), `counts` – ile gracz ma.
@@ -255,7 +259,7 @@ class Cell:
 		_icon = TextureRect.new()
 		_icon.texture = UiAssets.texture(AlembicStore.icon_id(key))
 		_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_icon.texture_filter = AlembicStore.icon_filter(key)
 		_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var px := 84.0 if key == AlembicStore.SOULS else AlembicStore.ICON
 		_icon.size = Vector2(px, px)

@@ -1,7 +1,8 @@
 # CrystalGlint – mienienie kamienia kryształu (autor 23.12.2026: kryształ w oprawie „ma się mienić”): kamień stoi na
 # klatce 0 taśmy `crystal_glint_<id>`, co kilka sekund taśma przebiega raz i wraca do spoczynku. Spoczynek liczy ten
 # węzeł (nie taśma), z przesunięciem per kamień – kilka kamieni nie błyska razem. Przerwy z AlembicWinFx.rnd
-# (deterministyczne, bez strumieni gry; `salt` = numer gniazda). Małe kadry (< 64 px na ekranie) biorą
+# (deterministyczne, bez strumieni gry; `salt` = numer gniazda). Filtr z manifestu. Małe kadry (jak małe
+# ikony: < UiAssets.SMALL_BELOW px) biorą
 # `crystal_glint_s_<id>`; brak taśmy → zostaje ikona.
 # `auto = false` – błyska tylko na `flash()` (magazyn Alembiku wybiera kamień sam). „Ogranicz ruch” – klatka 0.
 # Inna taśma puszczona na tym węźle (`crystal_insert_<id>`) gra normalnie.
@@ -9,7 +10,6 @@ class_name CrystalGlint
 extends UiAnim
 
 const PREFIX := "crystal_glint_"
-const SMALL_BELOW := 64.0
 const FIRST_S := Vector2(0.5, 2.5)  # pierwszy błysk po pokazaniu
 const EVERY_S := Vector2(2.5, 5.0)  # przerwa między błyskami
 
@@ -28,7 +28,7 @@ func _init(p_target: TextureRect = null, p_auto := true) -> void:
 
 ## Id taśmy dla kryształu `id` pokazanego w pudełku o boku `px`; &"" – taśmy (jeszcze) nie ma.
 static func strip(id: StringName, px: float) -> StringName:
-	var s := StringName(PREFIX + ("s_" if px < SMALL_BELOW else "") + String(id))
+	var s := StringName(PREFIX + ("s_" if px < UiAssets.SMALL_BELOW else "") + String(id))
 	return s if UiAssets.sprite_frames(s) != null else &""
 
 
@@ -37,6 +37,7 @@ func start(id: StringName, px: float, salt := 0) -> bool:
 	var s := strip(id, px)
 	if s == &"" or not play(s):
 		return false
+	UiAssets.apply_filter(target, s)
 	_run = false
 	_n = 0
 	_salt = float(hash(String(id)) % 97 + salt * 31)

@@ -113,7 +113,9 @@ static func blocked() -> String:
 		return "screen"
 	if GameAPI.overlay() != &"":
 		return "overlay"
-	if not ReelNearMiss.secret and Run.reels != null and (Run.reels.mode != ReelSystem.MODE_NORMAL or Run.reels.survivor_pending > 0):
+	if ReelNearMiss.secret or Run.reels == null:
+		return ""
+	if Run.reels.mode != ReelSystem.MODE_NORMAL or Run.reels.survivor_pending > 0:
 		return "reels"
 	return ""
 

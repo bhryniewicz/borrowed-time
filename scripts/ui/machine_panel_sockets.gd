@@ -10,7 +10,7 @@ extends Control
 signal socket_pressed(index: int)
 
 const PX := Vector2(176, 176)
-const GEM := Vector2(96, 96)  # ikona 32×32 komórki → 3 px na komórkę
+const GEM := Vector2(96, 96)  # kadr kamienia (ilustracja 128 px)
 const FLASH := Vector2(144, 144)  # klatka taśmy błysku = 1,5 × pudełko kamienia
 const CLAW := Vector2(40, 48)
 const CLAW_IN := 14.0  # odsunięcie zamkniętej łapy od krawędzi kołnierza

@@ -50,6 +50,7 @@ const WAIVED_AT := Vector2(452, 428)
 const DENIED_AT := Vector2(452, 420)
 const DOUBLE_AT := Vector2(690, 0)  # y – z wiersza warunku
 const REFUSED_REST_S := 0.7
+const VOID_A := 0.45  # przygaszone warunki po umorzeniu
 
 var gamble: StringName = &""  # &"double" | &"refuse"
 var gamble_win := false  # wynik podany z zewnątrz (docelowo z logiki)
@@ -305,6 +306,9 @@ func _picked_row() -> CreditHourTerm:
 func _on_verdict() -> void:
 	_verdict_t = 0.0
 	AudioHub.play("stamp_hit")
+	if outcome == "win":  # warunki już nie obowiązują
+		for t in terms:
+			t.modulate.a = VOID_A
 	if outcome == "double":
 		_picked_row().strike(_picked_row().price(2))
 	elif outcome == "refuse":

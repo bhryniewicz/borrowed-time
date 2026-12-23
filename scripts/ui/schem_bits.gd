@@ -122,7 +122,8 @@ static func cost_chips(cost: Dictionary, why: String, big := true) -> HBoxContai
 static func cost_chip(icon_id: StringName, text: String, poor: bool, big := true) -> PanelContainer:
 	var c := box(Pal.VOID, 2, Vector4(6, 2, 8, 2), Pal.ALARM if poor else (Pal.INK if big else Pal.PANEL))
 	var r := UiBits.hbox(6)
-	r.add_child(UiAssets.boxed(icon_id, Vector2(24, 28)) if big else UiBits.icon(icon_id, 1))
+	var px := Vector2(32, 32) if String(icon_id).begins_with("icon_crystal_") else Vector2(24, 28)  # mały kamień: 32 px
+	r.add_child(UiAssets.boxed(icon_id, px) if big else UiBits.icon(icon_id, 1))
 	r.add_child(UiBits.label(text, &"LabelTitle" if big else &"LabelLabel", Pal.ALARM if poor else Pal.BONE))
 	c.add_child(r)
 	return c

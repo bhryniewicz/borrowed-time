@@ -47,7 +47,7 @@ func _gem(key: String, c: Vector2, px: float) -> TextureRect:
 	var native := 28.0 if key == AlembicStore.SOULS else 32.0
 	var s := Vector2.ONE * native * roundf(px / 32.0)
 	var g := LevelPaper.art(UiAssets.texture(AlembicStore.icon_id(key)), Rect2((c - s * 0.5).round(), s))
-	g.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	UiAssets.apply_filter(g, AlembicStore.icon_id(key))
 	return g
 
 
