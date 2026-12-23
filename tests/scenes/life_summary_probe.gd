@@ -7,6 +7,7 @@
 #   [--center=1]
 #   --rows – ile wierszy premii (1..5, domyślnie 5); --won=1 – po wygranej (pieczątka); --best=1 – rekord czasu
 #   --done=1 – od razu gotowy ekran; --quit – wyjście po s sekundach
+#   [--fail-stamp=none|torn|void] – pole pieczątki po przegranej (próbki; gra = none)
 #   --center=1 – wariant do porównania: druk na środku ekranu (tylko w sondzie)
 extends Node
 
@@ -41,6 +42,9 @@ func _ready() -> void:
 			best = true
 		elif a == "--done=1":
 			done = true
+		elif a.begins_with("--fail-stamp="):
+			assert(LifeSummaryScreen.FAIL_STAMPS.has(StringName(v)), "--fail-stamp: none | torn | void")
+			LifeSummaryScreen.fail_stamp = StringName(v)
 		elif a == "--center=1":
 			center = true
 		elif a.begins_with("--quit="):

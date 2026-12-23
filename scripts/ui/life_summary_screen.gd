@@ -24,6 +24,12 @@ const BEST_Y := 102.0  # środek pieczątki rekordu; w poziomie – nad polem pi
 const BEST_TILT := -5.0
 const STAMP_TILT := -4.0
 const STAMP_PAD := 10.0
+## Pole pieczątki po przegranej – próbki dla autora (sonda `--fail-stamp=`): `none` – puste (gra), `torn` – odcisk
+## ZERWANE / TERMINATED, `void` – pole przekreślone piórem i podpis maszynowy.
+const FAIL_STAMPS: Array[StringName] = [&"none", &"torn", &"void"]
+const TORN_TILT := -9.0
+const VOID_STROKES := &"report_void_strokes"
+const VOID_BASE_Y := 809.0  # linia podpisu, nad dolną kreską pola
 const STATS_ICON := Rect2(0, 168, 46, 50)  # ikona licznika
 const STATS_NUM_Y := 193.0
 const STATS_CAP_Y := 221.0
@@ -61,6 +67,8 @@ const ROW_SUB := {"minutes": "UI_ROW_SUB_MINUTES"}
 const STATS := [["UI_STAT_KILLED", "kills", &"icon_kill"], ["UI_STAT_SPARED", "spared", &"icon_soul"],
 	["UI_STAT_SURVIVORS", "survivors", &"icon_helper"],
 	["UI_STAT_MACHINES", "machines_built", &"cog_gear_normal_installed"]]
+
+static var fail_stamp := &"none"
 
 var summary: Dictionary = {}
 var _art: TextureRect
@@ -189,6 +197,10 @@ func _build_sheet(page: Control) -> void:
 	_total()
 	if _won():
 		_sheet.add_stamp(LevelPaper.stamp(SummarySheet.FIELD.grow(-STAMP_PAD), STAMP_TILT), STAMP_WAIT_S, 0.0)
+	elif fail_stamp == &"torn":
+		_word_stamp("TornStamp", "report_torn_stamp", SummarySheet.FIELD.get_center(), TORN_TILT, 0.0)
+	elif fail_stamp == &"void":
+		_void_field()
 
 
 ## Napis tuszem (bez cienia); Silkscreen wielkimi literami.
@@ -232,14 +244,34 @@ func _time() -> void:
 	_sheet.count(_typed("", T_BIG, SummarySheet.TEXT_X, TIME_Y), float(summary.get("time_s", 0.0)), _mmss, SLOT_TIME_S)
 	if not _won() or not bool(summary.get("new_best_time", false)):
 		return
-	var tex := UiAssets.texture(&"record_stamp_pl" if TranslationServer.get_locale().begins_with("pl")
-		else &"record_stamp_en")
+	_word_stamp("RecordStamp", "record_stamp", Vector2(SummarySheet.FIELD.get_center().x, BEST_Y), BEST_TILT,
+		SLOT_BEST_S)
+
+
+## Pieczątka ze słowem (`<art>_pl` / `<art>_en`) spada środkiem w `at`.
+func _word_stamp(node_name: String, art: String, at: Vector2, tilt: float, slot_s: float) -> void:
+	var lang := "pl" if TranslationServer.get_locale().begins_with("pl") else "en"
+	var tex := UiAssets.texture(StringName("%s_%s" % [art, lang]))
 	var px := tex.get_size()
-	var st := LevelPaper.art(tex, Rect2((Vector2(SummarySheet.FIELD.get_center().x, BEST_Y) - px * 0.5).round(), px))
-	st.name = "RecordStamp"
+	var st := LevelPaper.art(tex, Rect2((at - px * 0.5).round(), px))
+	st.name = node_name
 	st.pivot_offset = px * 0.5
-	st.rotation_degrees = BEST_TILT
-	_sheet.add_stamp(st, STAMP_WAIT_S, SLOT_BEST_S)
+	st.rotation_degrees = tilt
+	_sheet.add_stamp(st, STAMP_WAIT_S, slot_s)
+
+
+## Pole pieczątki skreślone piórem, w dole podpis maszynowy.
+func _void_field() -> void:
+	var f := SummarySheet.FIELD
+	var tex := UiAssets.texture(VOID_STROKES)
+	var px := tex.get_size()
+	var strokes := LevelPaper.art(tex, Rect2((f.get_center() - px * 0.5).round(), px))
+	strokes.name = "VoidStrokes"
+	_sheet.body().add_child(strokes)
+	_sheet.mark(strokes)
+	var l := _typed(tr("UI_SUMMARY_VOID"), T_LABEL, f.position.x, VOID_BASE_Y, Pal.SCAB)
+	l.position.x = roundf(f.get_center().x - l.size.x * 0.5)
+	_sheet.type([l], SLOT_TOTAL_S)
 
 
 ## Liczniki od marginesu do marginesu, odstępy równe.

@@ -36,7 +36,12 @@ const LIFT := &"lift"  # meta papieru: 0 leży, 1 w powietrzu (cień odjeżdża)
 const LIFT_SHADOW := Vector2(26, 34)
 const PUNCH := &"punch"  # meta etykiety liczby
 
+## Próbki koloru nadruku (sonda `--card=`; autor wybiera 23.12.2026): `mono` – czarny tusz (gra), `color` – nagłówki
+## rubryk bordo i ładunki czerwienią tuszu, `accent` – ładunki kolorem postaci.
+const PRINTS: Array[StringName] = [&"mono", &"color", &"accent"]
+
 static var layout := 1
+static var print_style := &"mono"
 
 
 static func paper_size() -> Vector2:
@@ -192,6 +197,21 @@ static func _place(n: Control, l: Label, r: Rect2, align: HorizontalAlignment, v
 	return l
 
 
+## Kolor nagłówków rubryk.
+static func _head_color() -> Color:
+	return Pal.VOID if print_style == &"mono" else Pal.SCAB
+
+
+static func _charges_color(c: Dictionary) -> Color:
+	match print_style:
+		&"color":
+			return Pal.BLOOD
+		&"accent":
+			var id := StringName(str(c.get("id", "")))
+			return CharEnterFx.COL.get(id, CharEnterFx.COL[CharEnterFx.NEUTRAL])["main"]
+	return Pal.INK
+
+
 static func _has_key(key: String) -> bool:
 	return TranslationServer.translate(key) != key
 
@@ -253,12 +273,12 @@ static func _mod_text(n: Control, m: Dictionary, at: Vector2, w: float, mid_h :=
 static func _columns(body: Control, c: Dictionary) -> void:
 	var w := X_END - X
 	var top := _row(body)
-	_ink(top, body.tr("UI_CS_CLASS_POWER"), NOTE_PX, Pal.VOID, Rect2(X, 64, 250, 40), true)
-	var num := _ink(top, _charges(c), VALUE_PX, Pal.INK, Rect2(X_END - 90, 62, 90, 52), true,
+	_ink(top, body.tr("UI_CS_CLASS_POWER"), NOTE_PX, _head_color(), Rect2(X, 64, 250, 40), true)
+	var num := _ink(top, _charges(c), VALUE_PX, _charges_color(c), Rect2(X_END - 90, 62, 90, 52), true,
 		HORIZONTAL_ALIGNMENT_RIGHT)
 	_punch(num)
 	var num_w := DocFont.BOLD.get_string_size(num.text, HORIZONTAL_ALIGNMENT_LEFT, -1, VALUE_PX).x
-	_ink(top, body.tr("UI_CS_CHARGES"), NOTE_PX, Pal.VOID, Rect2(X + 250, 64, w - 250 - num_w - 14, 40), true,
+	_ink(top, body.tr("UI_CS_CHARGES"), NOTE_PX, _head_color(), Rect2(X + 250, 64, w - 250 - num_w - 14, 40), true,
 		HORIZONTAL_ALIGNMENT_RIGHT)
 	var power := _row(body)
 	_ink(power, _power_name(c), TITLE_PX, Pal.INK, Rect2(X, 114, w, 58))
@@ -267,7 +287,7 @@ static func _columns(body: Control, c: Dictionary) -> void:
 	var x := X
 	for kind: String in ["boon", "bane"]:
 		var cw := 250.0
-		_ink(mods, body.tr("UI_CS_%sS" % kind.to_upper()), NOTE_PX, Pal.VOID, Rect2(x, 269, cw, 34), true)
+		_ink(mods, body.tr("UI_CS_%sS" % kind.to_upper()), NOTE_PX, _head_color(), Rect2(x, 269, cw, 34), true)
 		var m := _mod(c, kind)
 		if m.is_empty():
 			_ink(mods, body.tr("UI_CS_NONE"), NOTE_PX, Pal.SCAB_DEEP, Rect2(x, 312, cw, 48))
@@ -291,7 +311,7 @@ static func _personal(body: Control, c: Dictionary) -> void:
 		_ink(n, _power_name(c), 34, Pal.INK, Rect2(VX, 112, w, 44))
 		_body_text(n, _power_desc(c), Pal.SCAB_DEEP, Rect2(VX, 154, w, LINE * 4)))
 	_rubric(body, "UI_CS_CHARGES", 268, 52, func(n: Control) -> void:
-		_punch(_ink(n, _charges(c), 42, Pal.INK, Rect2(VX, 272, w, 48), true)))
+		_punch(_ink(n, _charges(c), 42, _charges_color(c), Rect2(VX, 272, w, 48), true)))
 	var y := 322.0
 	for kind: String in ["boon", "bane"]:
 		_rubric(body, "UI_CS_%sS" % kind.to_upper(), y, 84, func(n: Control) -> void:
@@ -303,7 +323,7 @@ static func _personal(body: Control, c: Dictionary) -> void:
 
 static func _rubric(body: Control, key: String, y: float, h: float, build: Callable) -> void:
 	var n := _row(body)
-	_ink(n, body.tr(key), TEXT_PX, Pal.VOID, Rect2(X, y, 144, h), true)
+	_ink(n, body.tr(key), TEXT_PX, _head_color(), Rect2(X, y, 144, h), true)
 	build.call(n)
 
 
@@ -324,10 +344,10 @@ static func _mod_line(n: Control, m: Dictionary, kind: String, at: Vector2, size
 static func _ledger(body: Control, c: Dictionary) -> void:
 	var w := X_END - X
 	var top := _row(body)
-	_ink(top, body.tr("UI_CS_CLASS_POWER"), NOTE_PX, Pal.VOID, Rect2(X, 66, 390, 34), true)
+	_ink(top, body.tr("UI_CS_CLASS_POWER"), NOTE_PX, _head_color(), Rect2(X, 66, 390, 34), true)
 	_ink(top, _power_name(c), TITLE_PX, Pal.INK, Rect2(X, 108, 390, 58))
-	_punch(_ink(top, _charges(c), VALUE_PX, Pal.INK, Rect2(442, 74, 126, 58), true, HORIZONTAL_ALIGNMENT_CENTER))
-	_ink(top, body.tr("UI_CS_CHARGES"), 20, Pal.VOID, Rect2(442, 136, 126, 26), true, HORIZONTAL_ALIGNMENT_CENTER)
+	_punch(_ink(top, _charges(c), VALUE_PX, _charges_color(c), Rect2(442, 74, 126, 58), true, HORIZONTAL_ALIGNMENT_CENTER))
+	_ink(top, body.tr("UI_CS_CHARGES"), 20, _head_color(), Rect2(442, 136, 126, 26), true, HORIZONTAL_ALIGNMENT_CENTER)
 	_body_text(_row(body), _power_desc(c), Pal.SCAB_DEEP, Rect2(X + 8, 190, w - 8, LINE * 3))
 	var y := 288.0
 	for kind: String in ["boon", "bane"]:
