@@ -1,23 +1,29 @@
-# Przejścia między ekranami z klatek 3D (eksperyment 23.12.2026). Klatki wyrenderowane poza grą w three.js
-# (art/v3/three/transitions/ – README tam); w grze to zwykłe tekstury z manifestu + dwa shadery Godota.
-#   gate    – żelazne wrota zatrzaskują się na ekranie (pieczęć z klepsydrą), po podmianie otwierają się w głąb;
-#   shatter – ekran pęka jak kryształ na bryły, które odlatują w głąb; na licach brył leży zrzut starego ekranu.
-# Użycie: dziecko dowolnego węzła; `play(&"gate", func() -> void: router.show(...))`. `on_covered` woła się raz, gdy
-# stary ekran jest w całości zakryty (gate – po zatrzaśnięciu, shatter – od razu pod zamrożonym zrzutem). Długie
-# ładowanie w `on_covered` nie zjada klatek (delta ograniczona do MAX_STEP). `prepare(kind)` wczytuje taśmy
-# w wątku z wyprzedzeniem, `release()` oddaje pamięć karty (ok. 60–90 MB na przejście).
+# Przejścia między ekranami z klatek 3D (23.12.2026). Klatki wyrenderowane poza grą w three.js
+# (art/v3/three/transitions/ – README tam); w grze to zwykłe tekstury z manifestu + shadery Godota.
+#   stamp  – ekran okazuje się zdjęciem na druku z teczki: stempel UNDEVIL uderza, teczka się zamyka i otwiera
+#            na nowym ekranie (po wyborze postaci / zatwierdzeniu);
+#   drawer – ekran jako akta wpada do szuflady szafy, szuflada się zatrzaskuje, z innej wyjeżdża nowy ekran;
+#   lift   – krata windy zasuwa się, kabina zjeżdża piętro niżej, krata odsłania nowy ekran (zjazd do Piwnicy);
+#   gate   – żelazne wrota (poprzednia fala, bez rozwoju).
+# Użycie: dziecko dowolnego węzła; `play(&"stamp", func() -> void: router.show(...))`. `on_covered` woła się raz, gdy
+# stary ekran jest w całości zakryty. Długie ładowanie w `on_covered` nie zjada klatek (delta ograniczona do
+# MAX_STEP). `prepare(kind)` wczytuje taśmy w wątku z wyprzedzeniem, `release()` oddaje pamięć karty (ok. 150–180 MB
+# na przejście biurowe). Sygnał `hit` = uderzenie (stempel / szuflada / krata) – miejsce na dźwięk; sam nic nie gra.
 # Settings.reduce_motion albo brak taśm → krótkie ściemnienie; headless → sama podmiana, bez obrazu.
 class_name SceneTransition3D
 extends CanvasLayer
 
+signal hit(kind: StringName)
 signal covered(kind: StringName)
 signal finished(kind: StringName)
 
 const GATE := &"gate"
-const SHATTER := &"shatter"
-const KINDS: Array[StringName] = [GATE, SHATTER]
+const STAMP := &"stamp"
+const DRAWER := &"drawer"
+const LIFT := &"lift"
+const KINDS: Array[StringName] = [GATE, STAMP, DRAWER, LIFT]
 
-## Klatki na sekundę taśm (czas trwania = liczba klatek / FPS).
+## Klatki na sekundę taśm; ruch ekranu, kamery i wstrząs liczone co klatkę gry.
 const FPS := 30.0
 ## Wrota: zamknięte po podmianie ekranu (s), zanim zaczną się otwierać.
 const GATE_HOLD_S := 0.28
@@ -25,23 +31,27 @@ const GATE_HOLD_S := 0.28
 const GATE_SHAKE_PX := 11.0
 const GATE_FLASH := 0.55
 const GATE_IMPACT_S := 0.2
-## Pęknięcie: klatki, w których obraz na bryłach zabarwia się na fiolet (od, do).
-const TINT_FROM := 8.0
-const TINT_TO := 22.0
+## Przejścia biurowe: zatrzymanie na ostrej klatce uderzenia i zakrycia (s).
+const HIT_STOP_S := {STAMP: 0.07, DRAWER: 0.0, LIFT: 0.0}
+const COVER_HOLD_S := {STAMP: 0.12, DRAWER: 0.1, LIFT: 0.0}
+## Wstrząs po uderzeniu: siła (px ekranu 1920), kierunek, rozbłysk, wygaszanie (s).
+const SHAKE_PX := {STAMP: 16.0, DRAWER: 15.0, LIFT: 7.0}
+const SHAKE_DIR := {STAMP: Vector2(0.35, 1.0), DRAWER: Vector2(0.2, 1.0), LIFT: Vector2(1.0, 0.25)}
+const HIT_FLASH := 0.16
+const SHAKE_S := 0.3
+## Taśma pokazuje ruch z części klatki (migawka three.js) – tyle samo rozmywa się ekran na kartce.
+const SHUTTER := 0.6
+## Wiersze danych na klatkę i liczby w wierszu (office.js, pack.py).
+const PATH_SUB := 4
+const PATH_W := 12
 ## „Ogranicz ruch”: ściemnienie i rozjaśnienie (s, każde).
 const FADE_S := 0.12
 ## Najdłuższy krok czasu przejścia (s) – po przycięciu na ładowaniu animacja nie przeskakuje.
 const MAX_STEP := 1.0 / 30.0
 const LAYER := 60
 
-const TEX := {
-	GATE: {&"sheet": &"transition_gate", &"shut": &"transition_gate_shut"},
-	SHATTER: {&"light": &"transition_shatter", &"ids": &"transition_shatter_ids", &"xf": &"transition_shatter_uv"},
-}
-const SHADERS := {
-	GATE: preload("res://shaders/scene_transition_gate.gdshader"),
-	SHATTER: preload("res://shaders/scene_transition_shatter.gdshader"),
-}
+const GATE_SHADER := preload("res://shaders/scene_transition_gate.gdshader")
+const PAGE_SHADER := preload("res://shaders/scene_transition_page.gdshader")
 
 var _rect: ColorRect
 var _kind: StringName = &""
@@ -49,7 +59,9 @@ var _fade := false
 var _t := 0.0
 var _covered_at := -1.0
 var _on_covered := Callable()
+var _hit_sent := false
 var _mats: Dictionary = {}
+var _paths: Dictionary = {}  # rodzaj → PackedFloat32Array (macierze, światło, warp)
 
 
 func _init() -> void:
@@ -85,9 +97,8 @@ func play(kind: StringName, on_covered := Callable()) -> bool:
 	_on_covered = on_covered
 	_t = 0.0
 	_covered_at = -1.0
+	_hit_sent = false
 	var mat: ShaderMaterial = null if Settings.reduce_motion else _material(kind)
-	if mat != null and kind == SHATTER and not _capture(mat):
-		mat = null
 	_fade = mat == null
 	_rect.material = mat
 	_rect.color = Color(Pal.INK, 0.0) if _fade else Color.WHITE
@@ -99,9 +110,9 @@ func play(kind: StringName, on_covered := Callable()) -> bool:
 
 ## Wczytuje taśmy przejścia w wątku (np. przy wejściu na ekran, z którego gracz zaraz wyjdzie).
 func prepare(kind: StringName) -> void:
-	if _mats.has(kind) or not TEX.has(kind):
+	if _mats.has(kind) or not KINDS.has(kind):
 		return
-	for id: StringName in (TEX[kind] as Dictionary).values():
+	for id: StringName in _tex_ids(kind).values():
 		if UiAssets.has_file(id):
 			ResourceLoader.load_threaded_request(_path(id))
 
@@ -111,10 +122,14 @@ func release() -> void:
 	if not active():
 		_rect.material = null
 		_mats.clear()
+		_paths.clear()
 
 
 func _process(delta: float) -> void:
 	_t += minf(delta, MAX_STEP)
+	if not _hit_sent and not _fade and _t >= _entry_f("hit_frame") / FPS:
+		_hit_sent = true
+		hit.emit(_kind)
 	if _covered_at < 0.0 and _t >= _cover_time():
 		_t = _cover_time()
 		_apply()
@@ -129,17 +144,20 @@ func _process(delta: float) -> void:
 	_apply()
 
 
-## Chwila pełnego zakrycia (s). Wrota: 1 klatka gry więcej, żeby obraz zatrzaśniętych wrót zdążył się pokazać.
+## Chwila podmiany ekranu (s): pełne zakrycie + 1 klatka taśmy, żeby jego obraz zdążył się pokazać.
 func _cover_time() -> float:
 	if _fade:
 		return FADE_S
-	return (_hit() + 1.0) / FPS if _kind == GATE else MAX_STEP
+	if _kind == GATE:
+		return (_entry_f("hit_frame") + 1.0) / FPS
+	return _entry_f("cover_frame") / FPS + float(HIT_STOP_S[_kind]) + MAX_STEP
 
 
 func _duration() -> float:
 	if _fade:
 		return FADE_S * 2.0
-	return _frames() / FPS + (GATE_HOLD_S if _kind == GATE else 0.0)
+	var hold := GATE_HOLD_S if _kind == GATE else float(HIT_STOP_S[_kind]) + float(COVER_HOLD_S[_kind])
+	return _entry_f("frames", 1.0) / FPS + hold
 
 
 func _apply() -> void:
@@ -154,20 +172,76 @@ func _apply() -> void:
 	if _kind == GATE:
 		_apply_gate(mat)
 		return
-	var f := minf(_t * FPS, _frames() - 1.0)
-	mat.set_shader_parameter(&"frame", floorf(f))
-	mat.set_shader_parameter(&"tint_k", smoothstep(TINT_FROM, TINT_TO, f))
+	_apply_page(mat)
+
+
+## Klatka taśmy z zatrzymaniami: x = klatka (z ułamkiem), y = numer ostrej klatki albo -1.
+func _page_frame() -> Vector2:
+	var t := _t
+	var i := 0
+	for h: Array in [["hit_frame", HIT_STOP_S], ["cover_frame", COVER_HOLD_S]]:
+		var at := _entry_f(h[0])
+		var hold := float((h[1] as Dictionary)[_kind])
+		if t < at / FPS:
+			break
+		if t < at / FPS + hold:
+			return Vector2(at, i)
+		t -= hold
+		i += 1
+	return Vector2(minf(t * FPS, _entry_f("frames", 1.0) - 0.001), -1.0)
+
+
+func _apply_page(mat: ShaderMaterial) -> void:
+	var ff := _page_frame()
+	var f := ff.x
+	var base := floorf(f)
+	mat.set_shader_parameter(&"still", ff.y)
+	mat.set_shader_parameter(&"frame", base)
+	mat.set_shader_parameter(&"lit", _path_at(f, 9))
+	var warp := Basis.IDENTITY
+	var a := _page(f)
+	var b := a
+	if ff.y < 0.0:
+		if _path_at(base, 10) > 0.5:  # ruch kamery nad kartką – taśma 30 kl./s dosuwana do bieżącej chwili
+			warp = _page(base + SHUTTER * 0.5).inverse() * _page(f + SHUTTER * 0.5)
+		else:
+			a = _page(base)
+			f = base
+		b = _page(f + SHUTTER)
+	mat.set_shader_parameter(&"warp", warp)
+	mat.set_shader_parameter(&"page_a", a)
+	mat.set_shader_parameter(&"page_b", b)
+	var at := _entry_f("hit_frame") / FPS
+	var k := clampf(1.0 - (_t - at) / SHAKE_S, 0.0, 1.0) if _t >= at else 0.0
+	k *= k
+	mat.set_shader_parameter(&"shake", (SHAKE_DIR[_kind] as Vector2) * cos((_t - at) * 85.0) * float(SHAKE_PX[_kind]) * k
+		/ Vector2(1920, 1080))
+	mat.set_shader_parameter(&"gain", 1.0 + HIT_FLASH * k)
+
+
+## Macierz piksel → miejsce na ekranie gry w chwili `f` (klatki).
+func _page(f: float) -> Basis:
+	return Basis(Vector3(_path_at(f, 0), _path_at(f, 1), _path_at(f, 2)),
+		Vector3(_path_at(f, 3), _path_at(f, 4), _path_at(f, 5)), Vector3(_path_at(f, 6), _path_at(f, 7), _path_at(f, 8)))
+
+
+func _path_at(f: float, col: int) -> float:
+	var d: PackedFloat32Array = _paths[_kind]
+	var rows := d.size() / PATH_W
+	var y := clampf(f * PATH_SUB, 0.0, rows - 1.0)
+	var i := mini(int(y), rows - 2)
+	return lerpf(d[i * PATH_W + col], d[(i + 1) * PATH_W + col], y - i)
 
 
 func _apply_gate(mat: ShaderMaterial) -> void:
-	var close_s := _hit() / FPS
+	var close_s := _entry_f("hit_frame") / FPS
 	var open_at := close_s + GATE_HOLD_S
 	mat.set_shader_parameter(&"is_shut", _t >= close_s and _t < open_at)
 	var f := _t * FPS
-	var last := _hit() - 1.0
+	var last := _entry_f("hit_frame") - 1.0
 	if _t >= open_at:
-		f = _hit() + (_t - open_at) * FPS
-		last = _frames() - 1.0
+		f = _entry_f("hit_frame") + (_t - open_at) * FPS
+		last = _entry_f("frames", 1.0) - 1.0
 	mat.set_shader_parameter(&"frame", minf(f, last))
 	mat.set_shader_parameter(&"last_frame", last)
 	var hit := clampf(1.0 - (_t - close_s) / GATE_IMPACT_S, 0.0, 1.0) if _t >= close_s else 0.0
@@ -180,51 +254,51 @@ func _apply_gate(mat: ShaderMaterial) -> void:
 func _finish() -> void:
 	var k := _kind
 	_rect.visible = false
-	if _rect.material != null and k == SHATTER:
-		(_rect.material as ShaderMaterial).set_shader_parameter(&"old_tex", null)
 	_kind = &""
 	_on_covered = Callable()
 	set_process(false)
 	finished.emit(k)
 
 
-## Ostatnia narysowana klatka gry (stary ekran) na lica brył.
-func _capture(mat: ShaderMaterial) -> bool:
-	var img := get_viewport().get_texture().get_image()
-	if img == null or img.is_empty():
-		return false
-	mat.set_shader_parameter(&"old_tex", ImageTexture.create_from_image(img))
-	return true
+## Uniform shadera → id grafiki w manifeście.
+func _tex_ids(kind: StringName) -> Dictionary:
+	var id := "transition_%s" % kind
+	if kind == GATE:
+		return {&"sheet": StringName(id), &"shut": StringName(id + "_shut")}
+	return {&"scene_tex": StringName(id), &"shade_tex": StringName(id + "_shade"), &"still_tex": StringName(id + "_still"),
+		&"path": StringName(id + "_path")}
 
 
 func _material(kind: StringName) -> ShaderMaterial:
 	if _mats.has(kind):
 		return _mats[kind]
 	var mat := ShaderMaterial.new()
-	mat.shader = SHADERS[kind]
-	for u: StringName in TEX[kind]:
-		var id: StringName = TEX[kind][u]
+	mat.shader = GATE_SHADER if kind == GATE else PAGE_SHADER
+	var ids := _tex_ids(kind)
+	for u: StringName in ids:
+		var id: StringName = ids[u]
 		if not UiAssets.has_file(id):
 			push_warning("SceneTransition3D: brak taśmy '%s' – zwykłe ściemnienie" % id)
 			return null
 		# poza pamięcią podręczną UiAssets, żeby release() naprawdę zwalniał dużą taśmę
 		var tex := _load(_path(id))
-		mat.set_shader_parameter(u, _as_floats(tex) if u == &"xf" else tex)
-	var main: StringName = (TEX[kind] as Dictionary).values()[0]
-	var fs := Vector2(UiAssets.frame_size(main))
-	var cols := float(UiAssets.entry(main).get("columns", 1))
-	mat.set_shader_parameter(&"frame_px", fs)
-	mat.set_shader_parameter(&"grid", Vector2(cols, ceilf(float(UiAssets.entry(main).get("frames", 1)) / cols)))
+		if u == &"path":
+			_paths[kind] = _floats(tex)
+		else:
+			mat.set_shader_parameter(u, tex)
+	var e := UiAssets.entry(ids.values()[0])
+	var cols := float(e.get("columns", 1))
+	mat.set_shader_parameter(&"frame_px", Vector2(UiAssets.frame_size(ids.values()[0])))
+	mat.set_shader_parameter(&"grid", Vector2(cols, ceilf(float(e.get("frames", 1)) / cols)))
 	_mats[kind] = mat
 	return mat
 
 
-## Macierze zapisane jako bajty float32 w RGBA8 → tekstura RGBAF (4 piksele pliku = 1 texel).
-func _as_floats(tex: Texture2D) -> Texture2D:
+## Liczby float32 zapisane bajtami w RGBA8 (1 piksel = 1 liczba).
+func _floats(tex: Texture2D) -> PackedFloat32Array:
 	var img := tex.get_image()
 	img.convert(Image.FORMAT_RGBA8)
-	return ImageTexture.create_from_image(Image.create_from_data(img.get_width() / 4, img.get_height(), false,
-		Image.FORMAT_RGBAF, img.get_data()))
+	return img.get_data().to_float32_array()
 
 
 func _load(path: String) -> Texture2D:
@@ -237,18 +311,10 @@ func _path(id: StringName) -> String:
 	return "res://" + String(UiAssets.entry(id).get("file", ""))
 
 
-func _main_id() -> StringName:
-	return (TEX[_kind] as Dictionary).values()[0]
-
-
 func _frame_px() -> Vector2i:
-	return UiAssets.frame_size(_main_id())
+	return UiAssets.frame_size(StringName("transition_%s" % _kind))
 
 
-func _frames() -> float:
-	return float(UiAssets.entry(_main_id()).get("frames", 1))
-
-
-## Pierwsza klatka otwierania (= liczba klatek zamykania) – `hit_frame` wpisu taśmy.
-func _hit() -> float:
-	return float(UiAssets.entry(_main_id()).get("hit_frame", 0))
+## Liczba z wpisu głównej taśmy (`frames`, `hit_frame`, `cover_frame`).
+func _entry_f(key: String, fallback := 0.0) -> float:
+	return float(UiAssets.entry(StringName("transition_%s" % _kind)).get(key, fallback))

@@ -51001,46 +51001,47 @@
       "note": "Wrota zamknięte – ostry obraz na czas podmiany ekranu."
     },
     {
-      "id": "transition_shatter",
-      "file": "assets/sprites/v3/transitions/transition_shatter.webp",
+      "id": "transition_stamp",
+      "file": "assets/sprites/v3/transitions/transition_stamp.webp",
       "size": [
         960,
         540
       ],
       "scale": 1,
       "frames": 36,
-      "columns": 4,
-      "hit_frame": 0,
+      "columns": 6,
+      "hit_frame": 10,
+      "cover_frame": 23,
       "category": "Przejścia",
       "status": "placeholder",
       "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "Pęknięcie: światło, boki brył i rysy na czerni (dodawane). Tylko przez SceneTransition3D."
+      "note": "Pieczątka na druku i teczka: scena bez ekranu gry; hit_frame – uderzenie, cover_frame – pełne zakrycie. Tylko przez SceneTransition3D."
     },
     {
-      "id": "transition_shatter_ids",
-      "file": "assets/sprites/v3/transitions/transition_shatter_ids.png",
+      "id": "transition_stamp_shade",
+      "file": "assets/sprites/v3/transitions/transition_stamp_shade.webp",
       "size": [
         960,
         540
       ],
       "scale": 1,
       "frames": 36,
-      "columns": 4,
+      "columns": 6,
       "category": "Przejścia",
       "status": "placeholder",
       "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "Pęknięcie: numer bryły w pikselu (dane, nie obraz: 0 pusto, 255 bok) – shader czyta bez filtra."
+      "note": "Pieczątka na druku i teczka: ile widać ekranu gry razem z cieniem (maska, nie obraz)."
     },
     {
-      "id": "transition_shatter_uv",
-      "file": "assets/sprites/v3/transitions/transition_shatter_uv.png",
+      "id": "transition_stamp_still",
+      "file": "assets/sprites/v3/transitions/transition_stamp_still.webp",
       "size": [
-        636,
-        36
+        3840,
+        2160
       ],
       "scale": 1,
       "frames": 1,
@@ -51049,7 +51050,159 @@
       "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Pęknięcie: macierze ekran → obraz starego ekranu (dane float32 w bajtach, nie obraz) – import bezstratny."
+      "note": "Pieczątka na druku i teczka: ostre klatki uderzenia i zakrycia (scena | cień, jedna pod drugą)."
+    },
+    {
+      "id": "transition_stamp_path",
+      "file": "assets/sprites/v3/transitions/transition_stamp_path.png",
+      "size": [
+        12,
+        145
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Przejścia",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Pieczątka na druku i teczka: tor kartki z ekranem (liczby float32 w bajtach, nie obraz) – import bezstratny."
+    },
+    {
+      "id": "transition_drawer",
+      "file": "assets/sprites/v3/transitions/transition_drawer.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 36,
+      "columns": 6,
+      "hit_frame": 15,
+      "cover_frame": 16,
+      "category": "Przejścia",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "Szuflada szafy na akta: scena bez ekranu gry; hit_frame – uderzenie, cover_frame – pełne zakrycie. Tylko przez SceneTransition3D."
+    },
+    {
+      "id": "transition_drawer_shade",
+      "file": "assets/sprites/v3/transitions/transition_drawer_shade.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 36,
+      "columns": 6,
+      "category": "Przejścia",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "Szuflada szafy na akta: ile widać ekranu gry razem z cieniem (maska, nie obraz)."
+    },
+    {
+      "id": "transition_drawer_still",
+      "file": "assets/sprites/v3/transitions/transition_drawer_still.webp",
+      "size": [
+        3840,
+        2160
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Przejścia",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Szuflada szafy na akta: ostre klatki uderzenia i zakrycia (scena | cień, jedna pod drugą)."
+    },
+    {
+      "id": "transition_drawer_path",
+      "file": "assets/sprites/v3/transitions/transition_drawer_path.png",
+      "size": [
+        12,
+        145
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Przejścia",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Szuflada szafy na akta: tor kartki z ekranem (liczby float32 w bajtach, nie obraz) – import bezstratny."
+    },
+    {
+      "id": "transition_lift",
+      "file": "assets/sprites/v3/transitions/transition_lift.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 36,
+      "columns": 6,
+      "hit_frame": 8,
+      "cover_frame": 15,
+      "category": "Przejścia",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "Winda między Kręgami: scena bez ekranu gry; hit_frame – uderzenie, cover_frame – pełne zakrycie. Tylko przez SceneTransition3D."
+    },
+    {
+      "id": "transition_lift_shade",
+      "file": "assets/sprites/v3/transitions/transition_lift_shade.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 36,
+      "columns": 6,
+      "category": "Przejścia",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "Winda między Kręgami: ile widać ekranu gry razem z cieniem (maska, nie obraz)."
+    },
+    {
+      "id": "transition_lift_still",
+      "file": "assets/sprites/v3/transitions/transition_lift_still.webp",
+      "size": [
+        3840,
+        2160
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Przejścia",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Winda między Kręgami: ostre klatki uderzenia i zakrycia (scena | cień, jedna pod drugą)."
+    },
+    {
+      "id": "transition_lift_path",
+      "file": "assets/sprites/v3/transitions/transition_lift_path.png",
+      "size": [
+        12,
+        145
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Przejścia",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Winda między Kręgami: tor kartki z ekranem (liczby float32 w bajtach, nie obraz) – import bezstratny."
     }
   ]
 }

@@ -182,9 +182,8 @@ static func _tween(p: Control, key := &"tw_move") -> Tween:
 
 static func _stop(p: Control) -> void:
 	for key: StringName in [&"tw_move", &"tw_mark"]:
-		var tw := p.get_meta(key, null) as Tween
-		if tw != null:
-			tw.kill()
+		if p.has_meta(key):
+			(p.get_meta(key) as Tween).kill()
 
 
 static func _dim() -> Color:

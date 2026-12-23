@@ -6,7 +6,8 @@
 # Wybrany kamień = samo podświetlenie w kolorze światła postaci (CharEnterFx.COL `glow`; autor 23.12.2026: bez ramek):
 # ciasna jasna obwódka światła tuż przy kamieniu (`char_stone_glow_rim`) i szeroka miękka poświata
 # (`char_stone_glow_soft`), lekko pulsująca. Najechany – słabsza wersja tej samej poświaty. „Ogranicz ruch” – od razu
-# i bez pulsu. Nic nie liczy.
+# i bez pulsu. Zmiana postaci: światło przebiega po kamieniach od starego do nowego, wybrany kamień ugina się i
+# odskakuje. `enter()` – kamienie wyskakują kolejno spod krawędzi ekranu. Nic nie liczy.
 class_name CharStoneRow
 extends Control
 
@@ -28,6 +29,14 @@ const PULSE_S := 2.2
 const PULSE := 0.22  # o tyle przygasa w pulsie
 const LIT := 1.18  # rozjaśnienie wybranego kamienia
 const FADE_S := 0.12
+const RUN_STEP := 0.035  # światło na kolejnym kamieniu
+const RUN_S := 0.16  # błysk jednego kamienia
+const RUN_GLOW := 0.6
+const PRESS_SCALE := 0.88
+const PRESS_S := 0.26
+const RISE_DY := 190.0  # wejście na ekran: spod dolnej krawędzi
+const RISE_S := 0.32
+const RISE_STEP := 0.045
 const GLYPH := 84.0
 const STONE_ID := &"side_panel_v6_top"
 const STONE_SLOTS := 9
@@ -41,6 +50,9 @@ var locked_pickable := true
 
 var _glow: Array[float] = []  # bieżąca siła poświaty każdego kamienia
 var _clock := 0.0
+var _run_t := INF  # czas od zmiany postaci (przebieg światła)
+var _run_from := 0
+var _press_tw: Tween
 var _items: Array = []  # [{id, unlocked}]
 var _sel := 0
 var _hover := -1
@@ -96,9 +108,48 @@ func _pickable(i: int) -> bool:
 	return locked_pickable or bool((_items[i] as Dictionary).get("unlocked", false))
 
 
-func select(i: int) -> void:
+## Zaznacza kamień `i`; `dir` ≠ 0 – ze światłem biegnącym od poprzedniego (przy zawinięciu listy bez przebiegu).
+func select(i: int, dir := 0) -> void:
+	_run_from = _sel
 	_sel = i
+	_run_t = 0.0 if signi(i - _run_from) == dir and dir != 0 and not Settings.reduce_motion else INF
+	if dir != 0 and not Settings.reduce_motion:
+		_press(i)
 	_redraw()
+
+
+## Wejście na ekran: kamienie wyskakują po kolei spod dolnej krawędzi.
+func enter() -> void:
+	if Settings.reduce_motion:
+		return
+	for i in _tiles.size():
+		_tiles[i].position.y = RISE_DY
+		var tw := _tiles[i].create_tween()
+		tw.tween_property(_tiles[i], "position:y", 0.0, RISE_S).set_delay(i * RISE_STEP) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func _press(i: int) -> void:
+	if _press_tw != null and _press_tw.is_running():
+		_press_tw.kill()
+		for t in _tiles:
+			t.scale = Vector2.ONE
+	var tile := _tiles[i]
+	tile.pivot_offset = STONE * 0.5 + Vector2.ONE * OUTLINE
+	tile.scale = Vector2.ONE * PRESS_SCALE
+	_press_tw = tile.create_tween()
+	_press_tw.tween_property(tile, "scale", Vector2.ONE, PRESS_S).set_trans(Tween.TRANS_BACK) \
+		.set_ease(Tween.EASE_OUT)
+
+
+## Siła poświaty z przebiegiem światła po kamieniach między starym a nowym.
+func _light(i: int) -> float:
+	var step := absi(i - _run_from)
+	var between := (i > mini(_sel, _run_from)) and (i < maxi(_sel, _run_from))
+	if _run_t == INF or not between:
+		return _glow[i]
+	var k := clampf((_run_t - step * RUN_STEP) / RUN_S, 0.0, 1.0)
+	return maxf(_glow[i], RUN_GLOW * sin(PI * k))
 
 
 ## Docelowa siła poświaty kamienia `i`.
@@ -110,6 +161,11 @@ func _glow_to(i: int) -> float:
 
 func _process(delta: float) -> void:
 	_clock += delta
+	if _run_t != INF:
+		_run_t += delta
+		_redraw()
+		if _run_t > _tiles.size() * RUN_STEP + RUN_S:
+			_run_t = INF
 	for i in _glow.size():
 		var to := _glow_to(i)
 		if is_equal_approx(_glow[i], to):
@@ -127,13 +183,14 @@ func _draw() -> void:
 	if not Settings.reduce_motion:
 		pulse -= PULSE * (0.5 - 0.5 * cos(_clock * TAU / PULSE_S))
 	for i in _tiles.size():
-		if _glow[i] <= 0.0:
+		var lit := _light(i)
+		if lit <= 0.0:
 			continue
 		var c := CharEnterFx.colors(str((_items[i] as Dictionary).get("id", "")))
 		var rim: Color = c["glow"]
 		var at := _tiles[i].position - Vector2.ONE * GLOW_PAD
-		draw_texture(UiAssets.texture(SOFT_ID), at, Color(rim.lerp(c["main"], SOFT_MIX), _glow[i] * pulse * GLOW))
-		draw_texture(UiAssets.texture(RIM_ID), at, Color(rim, _glow[i] * lerpf(1.0, pulse, 0.4) * GLOW))
+		draw_texture(UiAssets.texture(SOFT_ID), at, Color(rim.lerp(c["main"], SOFT_MIX), lit * pulse * GLOW))
+		draw_texture(UiAssets.texture(RIM_ID), at, Color(rim, lit * lerpf(1.0, pulse, 0.4) * GLOW))
 
 
 func selected() -> int:
@@ -179,12 +236,12 @@ func _draw_tile(t: Control, i: int) -> void:
 	var it: Dictionary = _items[i]
 	var unlocked := bool(it.get("unlocked", false))
 	var outer := Rect2(Vector2.ZERO, STONE + Vector2.ONE * OUTLINE * 2.0)
-	t.draw_colored_polygon(_chamfer(Rect2(SHADOW, outer.size), CHAMFER + OUTLINE), Color(Pal.INK, 1.0 - _glow[i]))
+	t.draw_colored_polygon(_chamfer(Rect2(SHADOW, outer.size), CHAMFER + OUTLINE), Color(Pal.INK, 1.0 - _light(i)))
 	t.draw_colored_polygon(_chamfer(outer, CHAMFER + OUTLINE), Pal.VOID)
 	var inner := outer.grow(-OUTLINE)
 	var pts := _chamfer(inner, CHAMFER)
 	var tint := Color.WHITE.lerp(Pal.VOID_DEEP, DIM_IDLE if unlocked else DIM_LOCKED)
-	var lit := lerpf(1.0, LIT, _glow[i])
+	var lit := lerpf(1.0, LIT, _light(i))
 	tint = Color(tint.r * lit, tint.g * lit, tint.b * lit)
 	if _stone != null:
 		var src := SidePanelSlots.rect("reel_%d" % (i % STONE_SLOTS)).grow(-2.0)

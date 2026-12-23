@@ -13,7 +13,7 @@ import numpy as np
 import finish_crystals as fc
 
 # ekspozycja, kontrast, nasycenie, siła kresek
-LOOK = {"anvil": (.8, 1.3, 1.2, .75), "pile": (.8, 1.3, 1.2, .75), "cross": (.8, 1.3, 1.2, .75)}
+LOOK = {"anvil": (.45, 1.3, 1.25, .75), "pile": (.45, 1.3, 1.25, .75), "cross": (.45, 1.3, 1.25, .75)}
 
 
 def edges(ink):

@@ -117,14 +117,14 @@ const hex = s => new THREE.Color(s).convertLinearToSRGB().toArray();
 const mix = (a, b, t) => a.map((k, i) => k + (b[i] - k) * t);
 
 /** Stare żelazo: [goły metal, starta krawędź, rdza ciemna, rdza jasna]. */
-function metal(iron = '#444758', edge = '#f0e2dc', r0 = '#331716', r1 = '#9a4526', rough = .34) {
+function metal(iron = '#444758', edge = '#f0e2dc', r0 = '#4a1f1a', r1 = '#b8552c', rough = .34) {
 	const c = [iron, edge, r0, r1].map(hex);
 	const map = table((u, v) => mix(mix(c[0], mix(c[3], c[2], step(u, .45, 1)), step(u, .1, .6)), c[1], v), true);
 	const rm = table((u, v) => [0, rough + (.85 - rough) * step(u, .1, .6) - (rough - .2) * v, 1 - .85 * step(u, .15, .7)]);
 	return new THREE.MeshPhysicalMaterial({ map, roughnessMap: rm, metalnessMap: rm, roughness: 1, metalness: 1, side: THREE.DoubleSide });
 }
 const blood = () => new THREE.MeshPhysicalMaterial({
-	color: '#8a060b', roughness: .6, clearcoat: .7, clearcoatRoughness: .02, emissive: '#7a0004', emissiveIntensity: .3, side: THREE.DoubleSide,
+	color: '#b4080e', roughness: .6, clearcoat: .7, clearcoatRoughness: .02, emissive: '#7a0004', emissiveIntensity: .7, side: THREE.DoubleSide,
 });
 
 function put(parent, geo, mat, { at = [0, 0, 0], rot = [0, 0, 0], ink = 'facet' } = {}) {
@@ -229,7 +229,7 @@ function anvil() {
 	put(h, sculpt(head, [-.35, -.45, -.35], [.35, .45, .35], { n: 120, rust: -.1, seed: 5 }), metal('#545668'));
 	const wood = metal('#5a2a22', '#a8604a', '#2a1314', '#6e2a22', .6);
 	wood.metalness = 0;
-	const grip = metal('#8a0d12', '#c8322c', '#4a080c', '#a01316', .45);
+	const grip = metal('#a80e14', '#e04038', '#5a080c', '#b81418', .45);
 	grip.metalness = 0;
 	const tilt = { rot: [0, 0, .34] };
 	const pole = (x, y, z) => max(hypot(y, z * 1.05) - .085 - .018 * step(x, .5, 1.3), -x - .3, x - 1.32) + .008 * noise(x * 3, y * 30, z * 30);

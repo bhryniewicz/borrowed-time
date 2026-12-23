@@ -6,9 +6,11 @@
 # bez strzałek na ekranie. Na zablokowaną postać nie da się wejść (decyzja autora 21.12): najechanie albo klik w
 # ciemny kamień pokazuje nad nim tylko podpowiedź „musisz wypełnić cele” z warunkiem; klawiatura ją omija.
 # Przy prawej krawędzi, w osi kamieni, mały przycisk startu (ArrowButton).
-# Zmiana postaci (CharArtStage, CharEnterFx): cięcie przez czerń w motywie postaci, „żywa”
-# ilustracja i zasłona po starcie; „Ogranicz ruch” – przenikanie. Treść sztandaru i tabliczki podmienia się w trakcie
-# przejścia, gdy ekran jest zakryty. Klawiatura / pad (← → / A D, Enter) zostają. Sygnały
+# Zmiana postaci (23.12.2026, całość CharEnterFx.DURATION) idzie cała w jedną stronę – w lewo przy następnej, w prawo
+# przy poprzedniej: nowa ilustracja jest malowana na starej (CharArtStage), karta przekładana jak kartka w aktach, na
+# końcu dobija się pieczątka (CharEnterPanel), litery imienia wymieniają się na wiszącym sztandarze, światło biegnie po
+# kamieniach. Następny wybór w trakcie nie czeka – zaczyna się od razu. Pierwsze wejście: obraz maluje się z czerni,
+# kartka, sztandar i kamienie wchodzą tym samym ruchem. „Ogranicz ruch” – przenikanie. Klawiatura / pad (← → / A D, Enter) zostają. Sygnały
 # `character_previewed` i `confirm_fx_started` to haki na dźwięk.
 # UI tylko czyta snapshot (`characters[]`, `class_power` {effect, max, chance, mult}) i woła
 # `choose_character {character}` → teczki Kręgów (enabled / why_disabled z available_actions).
@@ -23,6 +25,8 @@ const INFO_POS := Vector2(32, 222)
 const STONES_BOTTOM := 24
 const TIP_W := 420
 const TIP_PAD := 20
+const BEGIN_AT := 0.35  # pierwsze wejście: przycisk startu pojawia się po obrazie
+const BEGIN_S := 0.2
 const TIP_GAP := 12.0  # od górnej krawędzi kamienia
 
 var args: Dictionary = {}
@@ -38,6 +42,8 @@ var _tip: PanelContainer  # podpowiedź zablokowanej postaci
 var _begin_btn: ArrowButton
 var _panel_fx: CharEnterPanel
 var _curtain: CharEnterCurtain
+var _keep: Array[Resource] = []
+var _warm: PackedStringArray = []  # ilustracje wczytywane w tle – pierwsza zmiana postaci bez zacięcia
 
 
 func setup(p_args: Dictionary) -> void:
@@ -65,9 +71,10 @@ func _ready() -> void:
 	_build_info()
 	_build_stones()
 	_build_begin()
-	_panel_fx = CharEnterPanel.new(_info, _body, INFO_POS.x)
-	_art.swapped.connect(_on_swapped)
-	_art.show_character(str(_cur().get("id", "")), false)
+	_panel_fx = CharEnterPanel.new(_info)
+	_fill()
+	_enter()
+	_warm_up()
 	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
 
@@ -88,9 +95,39 @@ func _step(dir: int) -> int:
 	return _sel
 
 
-## Wybiera postać `i` (klik w kamień, klawiatura): kamień od razu, ilustracja i treść cięciem. Zablokowana –
-## bez zmiany, tylko podpowiedź nad kamieniem.
-func pick(i: int) -> void:
+## Pierwsze wejście na ekran.
+func _enter() -> void:
+	_art.show_character(str(_cur().get("id", "")), not Settings.reduce_motion)
+	_art.swapped.connect(_on_swapped)
+	_banner.play_in()
+	_panel_fx.enter()
+	_stones.enter()
+	if not Settings.reduce_motion:
+		_begin_btn.modulate.a = 0.0
+		_begin_btn.create_tween().tween_property(_begin_btn, "modulate:a", 1.0, BEGIN_S).set_delay(BEGIN_AT)
+
+
+## Wczytuje w tle ilustracje pozostałych postaci.
+func _warm_up() -> void:
+	for i in _chars.size():
+		var art := CharArtStage.art_id(str((_chars[i] as Dictionary).get("id", "")))
+		var file := str(UiAssets.entry(art).get("file", ""))
+		if i != _sel and _unlocked(i) and file != "":
+			_warm.append("res://" + file)
+			ResourceLoader.load_threaded_request(_warm[-1])
+
+
+func _process(_delta: float) -> void:
+	for path in _warm.duplicate():
+		if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			_warm.erase(path)
+			_keep.append(ResourceLoader.load_threaded_get(path))
+	set_process(not _warm.is_empty())
+
+
+## Wybiera postać `i` (klik w kamień, klawiatura). `dir` – strona ruchu: 1 następna, -1 poprzednia, 0 – z położenia
+## kamieni. Zablokowana – bez zmiany, tylko podpowiedź nad kamieniem.
+func pick(i: int, dir := 0) -> void:
 	if i < 0 or i >= _chars.size() or _curtain != null:
 		return
 	if not _unlocked(i):
@@ -98,24 +135,27 @@ func pick(i: int) -> void:
 		return
 	if i == _sel:
 		return
+	if dir == 0:
+		dir = signi(i - _sel)
 	_sel = i
-	_stones.select(i)
+	_stones.select(i, dir)
 	var c := _cur()
-	_banner.play_out()
 	if CharEnterFx.cuts():
-		_panel_fx.hide_out()
-	_art.show_character(str(c.get("id", "")), true)
+		_banner.swap_title(str(c.get("name_key", "")), dir)
+	else:
+		_banner.play_out()
+	_panel_fx.swap(dir, c)
+	_body = _panel_fx.body()
+	_fill_begin(c)
+	_art.show_character(str(c.get("id", "")), true, dir)
 	character_previewed.emit(str(c.get("id", "")))
 
 
-## Połowa przejścia: nowa treść; sztandar gra wejście, przy cięciu tabliczka wjeżdża z lewej.
+## Połowa przenikania („Ogranicz ruch”): stary sztandar zniknął, nowy się pojawia.
 func _on_swapped() -> void:
-	_fill()
-	_banner.play_in()
-	if _art.busy() and CharEnterFx.cuts():
-		_panel_fx.slide_in()
-	else:
-		_panel_fx.settle()
+	if not CharEnterFx.cuts():
+		_banner.set_title(str(_cur().get("name_key", "")))
+		_banner.play_in()
 
 
 # --- kamienie i start ---
@@ -248,9 +288,9 @@ func _input(event: InputEvent) -> void:
 	if k != null:
 		match k.keycode:
 			KEY_LEFT, KEY_A, KEY_Q:
-				pick(_step(-1))
+				pick(_step(-1), -1)
 			KEY_RIGHT, KEY_D, KEY_E:
-				pick(_step(1))
+				pick(_step(1), 1)
 			KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
 				_begin()
 			_:
@@ -259,9 +299,9 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventJoypadButton:
 		if event.is_action_pressed(&"ui_left"):
-			pick(_step(-1))
+			pick(_step(-1), -1)
 		elif event.is_action_pressed(&"ui_right"):
-			pick(_step(1))
+			pick(_step(1), 1)
 		elif event.is_action_pressed(&"ui_accept"):
 			_begin()
 		else:
@@ -275,12 +315,12 @@ func _input(event: InputEvent) -> void:
 func _build_info() -> void:
 	_info = CharInfoBody.card()
 	_info.position = INFO_POS
-	_body = _info.get_node(^"Body") as Control
+	_body = CharInfoBody.body_of(_info)
 	ScreenFit.mark(_info, &"start", &"start")
 	add_child(_info)
 
 
-## Podmiana treści (sztandar, tabliczka, start) – w połowie przejścia.
+## Cała treść od razu (sztandar, karta, start).
 func _fill() -> void:
 	var c := _cur()
 	_banner.set_title(str(c.get("name_key", "")))
