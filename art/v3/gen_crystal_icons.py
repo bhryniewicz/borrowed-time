@@ -5,6 +5,7 @@ Kwarc i Granat wycięte z gładkiego arkusza towarów (art/v3/src/shop_items_wzo
 perk_icons_wzorzec.png) i przepuszczone przez funkcje z gen_perk_pick_icons.py (rampy tokenów, usuwanie samotnych
 pikseli). Onyks i Opal rysowane tutaj wielokątami w tej samej manierze: tusz między fasetami, płaskie stopnie cienia,
 małe ostre refleksy. Siatka 64×64 (kamień ok. 60 px – tyle co przedmiot na ikonie perka), plik 128×128 (piksel ×2).
+Towary sklepu (assets/ui/shop/item_quartz.png, item_garnet.png): ten sam kamień tą samą drogą w siatce 96×96, piksel ×1.
 Poprzednie wersje: art/v3/src/crystals_stare/ (runda1, runda2). Użycie: python3 art/v3/gen_crystal_icons.py [katalog]
 """
 import sys
@@ -22,17 +23,19 @@ OUT = {
     "onyx": "assets/sprites/v3/resources/crystalOnyx.png",
     "opal": "assets/sprites/v3/resources/crystalOpal.png",
 }
+SHOP = {"quartz": "assets/ui/shop/item_quartz.png", "garnet": "assets/ui/shop/item_garnet.png"}
+SHOP_N, SHOP_MAX = 96, 84
 
 
 # rdzawe pęknięcia Kwarcu na arkuszu → chłodne szarości, jak na ikonie perka z kryształem
 GREY = {"alarm": "flesh-dark", "blood": "flesh-dark", "scab": "ash-light", "scab-dark": "ash-light", "scab-deep": "panel"}
 
 
-def finish(px, on):
+def finish(px, on, n=N):
     """Obrys 2 px void wokół (razem z konturem tuszu z rysunku ok. 3 px – jak na ikonach perków)."""
     h, w = on.shape
-    a = np.zeros((N, N, 4), np.uint8)
-    y, x = (N - h) // 2, (N - w) // 2
+    a = np.zeros((n, n, 4), np.uint8)
+    y, x = (n - h) // 2, (n - w) // 2
     a[y:y + h, x:x + w][on] = np.dstack([tidy(px, on), np.full(on.shape, 255, np.uint8)])[on]
     near = np.asarray(Image.fromarray(a[..., 3]).filter(ImageFilter.MaxFilter(3))) > 0
     q = np.pad(near, 1)
@@ -40,7 +43,7 @@ def finish(px, on):
     return Image.fromarray(a)
 
 
-def from_sheet(col, row, gain, swap=None):
+def from_sheet(col, row, gain, swap=None, n=N, most=MAX):
     """Ikona z arkusza towarów (4×3, tło-klucz zielone)."""
     a = np.asarray(Image.open(ROOT / "art/v3/src/shop_items_wzorzec.png").convert("RGB")).astype(float)
     h, w = a.shape[:2]
@@ -50,7 +53,7 @@ def from_sheet(col, row, gain, swap=None):
     rgb = np.where((al < 1)[..., None], np.array(TOK["void"], float), a)
     ys, xs = np.where(al > .5)
     box = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
-    k = MAX / max(box[2] - box[0], box[3] - box[1])
+    k = most / max(box[2] - box[0], box[3] - box[1])
     size = (round((box[2] - box[0]) * k), round((box[3] - box[1]) * k))
 
     def fit(v):
@@ -60,7 +63,7 @@ def from_sheet(col, row, gain, swap=None):
     px = tokens(small, gain)
     for old, new in (swap or {}).items():
         px[(px == TOK[old]).all(2)] = TOK[new]
-    return finish(px, alpha > .5)
+    return finish(px, alpha > .5, n)
 
 
 class Ink:
@@ -192,6 +195,9 @@ def main():
         assert set(cols) <= ok, f"{name}: kolor spoza palety"
         print(name, im.getbbox(), len(cols), "barw")
         im.resize((N * ZOOM, N * ZOOM), Image.NEAREST).save(out / f"{name}.png" if out else ROOT / OUT[name], optimize=True)
+    for name, args in (("quartz", (1, 2, 1.0, GREY)), ("garnet", (1, 1, 1.35))):
+        im = from_sheet(*args, n=SHOP_N, most=SHOP_MAX)
+        im.save(out / f"item_{name}.png" if out else ROOT / SHOP[name], optimize=True)
 
 
 if __name__ == "__main__":

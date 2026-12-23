@@ -39,6 +39,45 @@ func test_machine_desc_resolves() -> void:
 	assert_true(t.contains("15%") and t.contains(backfire), t)
 
 
+## Opis Proby podaje mnoznik, ktory liczy ResolveSystem: loot_mult Maszyny × resolve.trial_mult (22.12.2026, Sloj Krwi).
+func test_trial_desc_mult_matches_logic() -> void:
+	for res: Resource in DB.all(&"machines"):
+		var def := res as MachineDef
+		var mult := def.loot_mult
+		if def.family == &"trial":
+			mult *= float(DB.balance.get_value("resolve.trial_mult"))
+		var t := TextFmt.text(def)
+		var want := TextFmt.fmt(mult, "mult")
+		var re := RegEx.create_from_string("×[0-9.]+[0-9]|×[0-9]")
+		var found := re.search_all(t)
+		assert_gt(found.size(), 0, "%s: %s" % [def.id, t])
+		for m in found:
+			assert_eq(m.get_string(), want, "%s: %s" % [def.id, t])
+	DB.balance.override("resolve.trial_mult", 2.0)
+	assert_true(TextFmt.text(DB.machine(&"blood_jar")).contains("×3"), "opis idzie za --override")
+
+
+func test_plural_key() -> void:
+	var want := {0: "MANY", 1: "ONE", 2: "FEW", 4: "FEW", 5: "MANY", 11: "MANY", 12: "MANY", 14: "MANY", 21: "MANY",
+		22: "FEW", 45: "MANY", 102: "FEW", 112: "MANY", 1002: "FEW", -3: "FEW"}
+	for n: int in want:
+		assert_eq(TextFmt.plural_key("X", n), "X_" + str(want[n]), str(n))
+	assert_eq(TextFmt.plural_key("X", 1102, true), "X_MANY", "1.1k DUSZ")
+	assert_eq(TextFmt.plural_key("X", 3, true), "X_FEW")
+
+
+func test_plural_texts() -> void:
+	TranslationServer.set_locale("pl")
+	var got: Array = [1, 3, 45].map(func(n: int) -> String: return tr(TextFmt.plural_key("UI_SOULS", n)))
+	assert_eq(got, ["DUSZA", "DUSZE", "DUSZ"])
+	assert_eq(tr(TextFmt.plural_key("HUD_REEL_WIN_SOULS", 45, true)).format({"n": 45}), "+45 DUSZ")
+	assert_eq(tr(TextFmt.plural_key("HUD_REEL_WIN_SURVIVOR", 2)).format({"n": 2}), "+2 OCALENI")
+	assert_eq(tr("HUD_REEL_WIN_BLOOD_FMT").format({"n": 45}), "+45 KRWI")
+	TranslationServer.set_locale("en")
+	for n: int in [1, 3, 45]:
+		assert_eq(tr(TextFmt.plural_key("UI_SOULS", n)), "SOULS")
+
+
 func test_polish_decimal_comma() -> void:
 	TranslationServer.set_locale("pl")
 	assert_eq(TextFmt.fmt(1.25, "mult"), "×1,25")

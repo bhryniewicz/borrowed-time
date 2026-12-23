@@ -102,7 +102,11 @@ func _buy_in_tab(m: StringName, seq: bool, slow := 1.0) -> void:
 		push_error("machine_summon_probe: BUILD niedostępny dla %s" % m)
 		return
 	var before := Run.machines.instances.size()
-	ms.press(m)  # 20.12.2026: klik w Maszynę buduje (bez przycisku BUILD)
+	(ms.find_child("Build", true, false) as BaseButton).pressed.emit()  # 23.12.2026: pieczątka w panelu Maszyny
+	var t := 0.0
+	while Run.machines.instances.size() == before and t < 3.0:
+		await get_tree().process_frame
+		t += get_process_delta_time()
 	print("machine_summon_probe: zakładka po zakupie: '%s'" % _tabs.open_tab)
 	if Run.machines.instances.size() == before:
 		push_error("machine_summon_probe: zakup nie przeszedł")

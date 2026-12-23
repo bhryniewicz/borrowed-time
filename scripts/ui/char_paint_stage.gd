@@ -4,7 +4,9 @@
 # wpis MAP_ID w data/assets.json (pole `track` – JSON z art/v3/gen_char_paint_maps.py).
 # `paint()` – ilustracja postaci (`char_screen_<id>`), `paint_art()` – dowolna ilustracja 16:9 z manifestu (np. mini
 # art Kręgu): mapa skaluje się do węzła (UV), więc proporcje pędzla i czas są te same przy każdym rozmiarze.
-# `skip()` – od razu gotowy obraz. „Ogranicz ruch” – zwykłe przenikanie z gruntu (FADE_S). Tylko wygląd.
+# `paint_over()` – to samo, ale na przygaszonej poprzedniej ilustracji zamiast gruntu (przełączanie obrazów).
+# `speed` – tempo malowania. `skip()` – od razu gotowy obraz. „Ogranicz ruch” – zwykłe przenikanie z gruntu (FADE_S).
+# Tylko wygląd.
 class_name CharPaintStage
 extends TextureRect
 
@@ -14,6 +16,9 @@ signal finished
 const SHADER := preload("res://shaders/char_paint_reveal.gdshader")
 const MAP_ID := &"char_paint_map_h3"
 const FADE_S := 0.35
+const OVER_GAIN := 0.45  # jasność poprzedniej ilustracji pod świeżą farbą
+
+var speed := 1.0
 
 var _mat: ShaderMaterial
 var _strokes: Array = []
@@ -50,6 +55,19 @@ func paint(char_id: String) -> void:
 
 ## Zaczyna malować dowolną ilustrację 16:9 `art_id` (data/assets.json) o rozmiarze `art_size` px.
 func paint_art(art_id: StringName, art_size: Vector2i) -> void:
+	_mat.set_shader_parameter(&"over_gain", 0.0)
+	_begin(art_id, art_size)
+
+
+## Maluje następną ilustrację na poprzedniej (bez poprzedniej – jak `paint_art`).
+func paint_over(art_id: StringName, art_size: Vector2i) -> void:
+	var old := texture
+	_mat.set_shader_parameter(&"over_tex", old)
+	_mat.set_shader_parameter(&"over_gain", OVER_GAIN if old != null else 0.0)
+	_begin(art_id, art_size)
+
+
+func _begin(art_id: StringName, art_size: Vector2i) -> void:
 	texture = UiAssets.texture(art_id, art_size)
 	_t = 0.0
 	_cued = false
@@ -87,7 +105,7 @@ func skip() -> void:
 
 
 func _process(delta: float) -> void:
-	_t += delta
+	_t += delta * speed
 	_apply()
 
 

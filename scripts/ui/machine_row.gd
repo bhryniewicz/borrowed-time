@@ -112,6 +112,5 @@ static func why_text(action: Dictionary) -> String:
 			return TranslationServer.translate("UI_NO_SLOTS")
 		"no_scrap":  # brakująca różnica: cena − Złom w zapasie (Q-104)
 			var need := maxi(1, int((action.get("cost", {}) as Dictionary).get("scrap", 0)) - Run.scrap)
-			return TranslationServer.translate("UI_MISSING_FMT").format({"n": need,
-				"part": TranslationServer.translate("HUD_SCRAP")})
+			return TranslationServer.translate("UI_MPANEL_MISSING_SCRAP_FMT").format({"n": need})
 	return TranslationServer.translate("WHY_%s" % why.to_upper()) if why != "" else ""

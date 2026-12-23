@@ -69,6 +69,7 @@ var _rev: Array[bool] = [false, false, false]
 var respin_col := -1
 var _play: ReelPlay
 var _t := 0.0
+var _extra_s := 0.0
 var _spin_n := 0
 var _cue_i := 0  # indeks następnego punktu reżyserii
 var _cues: Array[Array] = []  # [t, name, data]
@@ -206,6 +207,7 @@ func _on_spun(p: Dictionary) -> void:
 	if _line_defs.is_empty():
 		_line_defs = (Run.snapshot().get("reels", {}) as Dictionary).get("lines", []) if Run.is_alive else []
 	_play = ReelPlay.from_payload(p)
+	_extra_s = _play.last_stop() - ReelPlay.STOPS_S[COLS - 1]
 	_t = 0.0
 	respin_col = clampi(int(p.get("respin_reel", 0)), 0, COLS - 1) if bool(p.get("respin", false)) else -1
 	_build_cues()
@@ -219,7 +221,9 @@ func _on_spun(p: Dictionary) -> void:
 				_rev[c] = false
 				continue
 			# respin – czas najdłuższej kolumny, ruch wstecz (wynik nad oknem: f[r + n])
-			var m := ReelMotion.make(COLS - 1 if respin_col >= 0 else c)
+			var mc := COLS - 1 if respin_col >= 0 else c
+			var near := _play.near_slow and c == int(_play.near["col"])
+			var m := ReelMotion.make_near(mc, _play) if near else ReelMotion.make(mc)
 			_motion[c] = m
 			_rev[c] = respin_col >= 0
 			var sg := -1 if _rev[c] else 1
@@ -227,10 +231,26 @@ func _on_spun(p: Dictionary) -> void:
 			for r in ROWS:
 				f[r] = str(_fixed[c].get(r, ""))  # poprzednia siatka w polach 0…2
 				f[r - sg * m.n] = str(g[r * COLS + c])  # wynik – po przejechaniu n wierszy
+			if near:
+				_plain_edges(f, m.n, sg)
 			_fixed[c] = f
 		spinning = true
 	spin_started.emit()
 	_redraw()
+
+
+## „Prawie trafione”: pola taśmy tuż przed i za wynikiem (widać je przy powolnym hamowaniu i szarpnięciu) nie udają
+## symbolu bonusu – jeśli symbol jest obok linii, to dlatego, że naprawdę wypadł.
+func _plain_edges(f: Dictionary, n: int, sg: int) -> void:
+	var bonus := str(_play.near["sym"])
+	for r: int in [-1, ROWS]:
+		var k := r - sg * n
+		var j := maxi(0, _symbols.find(_filler(int(_play.near["col"]), k)))
+		for i in _symbols.size():
+			var id := _symbols[(j + i) % _symbols.size()]
+			if id != bonus:
+				f[k] = id
+				break
 
 
 func _build_cues() -> void:
@@ -239,8 +259,8 @@ func _build_cues() -> void:
 	if not Settings.reduce_motion:
 		for c in COLS:
 			if respin_col < 0 or c == respin_col:
-				_cues.append([ReelPlay.STOPS_S[COLS - 1 if respin_col >= 0 else c], &"stop", {"col": c}])
-	_cues.append([ReelPlay.STOPS_S[COLS - 1] + ReelPlay.T_SETTLE, &"spun", {}])
+				_cues.append([_play.stops[COLS - 1 if respin_col >= 0 else c], &"stop", {"col": c}])
+	_cues.append([_play.rest_s(), &"spun", {}])
 	for sh in _play.shows:
 		_cues.append([float(sh["t0"]), &"show", {"show": sh}])
 		_cues.append([float(sh["t0"]) + _hit_s(sh), &"hit", {"show": sh}])
@@ -449,7 +469,7 @@ func skippable() -> bool:
 	if _play == null or spinning or not _play.has_wins() or _play.big_shot or _play.board_big:
 		return false
 	var p := _play.payload
-	return _t >= ReelPlay.STOPS_S[COLS - 1] + ReelPlay.T_SETTLE and str(p.get("mode", "normal")) != "bonus" \
+	return _t >= _play.rest_s() and str(p.get("mode", "normal")) != "bonus" \
 		and not bool(p.get("bonus_triggered", false)) and int(p.get("survivor_pending", 0)) <= 0
 
 
@@ -469,6 +489,11 @@ func play() -> ReelPlay:
 
 func play_time() -> float:
 	return _t
+
+
+## Ostatni bęben ostatniego pociągnięcia staje później o tyle s („prawie trafione”; także po końcu pokazu).
+func extra_s() -> float:
+	return _extra_s
 
 
 func busy() -> bool:
@@ -509,6 +534,11 @@ func _sym(c: int, k: int) -> String:
 	var f: Dictionary = _fixed[c]
 	if f.has(k):
 		return str(f[k])
+	return _filler(c, k)
+
+
+## Symbol taśmy między poprzednim a nowym wynikiem (stały wzór, bez losowania).
+func _filler(c: int, k: int) -> String:
 	if _symbols.is_empty():
 		return ""
 	return _symbols[posmod(k * 7 + c * 5 + _spin_n * 3, _symbols.size())]
@@ -740,10 +770,10 @@ static func _exit(r: Rect2, dir: Vector2) -> float:
 
 ## Oczekiwanie: dwie pierwsze kolumny zgodne na linii – pole trzeciej kolumny mruga coraz szybciej do zatrzymania.
 func _draw_anticipation() -> void:
-	if Settings.reduce_motion or _line_defs.is_empty() or respin_col >= 0:
+	if Settings.reduce_motion or _line_defs.is_empty() or respin_col >= 0 or _play.near_slow:  # near – ReelNearMiss
 		return
 	var t0 := ReelPlay.STOPS_S[1] + 0.06
-	var t1 := ReelPlay.STOPS_S[2]
+	var t1 := _play.last_stop()
 	if _t < t0 or _t >= t1:
 		return
 	var g: Array = _play.grid

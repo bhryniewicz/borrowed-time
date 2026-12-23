@@ -1,8 +1,7 @@
 # Ustawienia (Z17, D211; plan przeglądu §2 „Ustawienia i Credits”, spec docs/grafika/ekrany/menu.md §5). Otwierane
 # z ekranu startowego i z menu pauzy (`show_screen settings`, grupa `main`); Esc / BACK zamyka (router). Nakładka na
 # przyciemnieniu `void`, okno 1040×960. Zakładki-tabliczki (PlaqueButton w toggle_mode, Z15):
-#   SOUND (AUDIO)   – suwaki-łańcuchy z ciężarkiem (ChainSlider) MASTER / MUSIC / EFFECTS / CLOCK (Z18) /
-#                     DEMON'S VOICE,
+#   SOUND (AUDIO)   – suwaki-łańcuchy z ciężarkiem (ChainSlider) MASTER / MUSIC / EFFECTS / CLOCK (Z18),
 #   VIDEO           – dźwignie (LeverToggle): FULLSCREEN, VSYNC, INTEGER SCALE, REDUCE MOTION, SCREEN SHAKE; WINDOW SIZE
 #                     (lista); krew zawsze pełna (D270 – bez ustawienia),
 #   CONTROLS        – klawisze (tylko odczyt), LANGUAGE (lista),
@@ -17,8 +16,7 @@ const WIN_H := 960
 const LABEL_W := 400
 const ROW_H := 64
 const TABS: Array[StringName] = [&"audio", &"video", &"controls", &"credits"]
-const VOLUMES: Array[StringName] = [&"volume_master", &"volume_music", &"volume_sfx", &"volume_clock",
-	&"volume_voice"]
+const VOLUMES: Array[StringName] = [&"volume_master", &"volume_music", &"volume_sfx", &"volume_clock"]
 const LOCALE_NAMES := {"en": "ENGLISH", "pl": "POLSKI"}
 
 static var last_tab: StringName = &"audio"

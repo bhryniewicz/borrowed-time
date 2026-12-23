@@ -127,15 +127,20 @@ func _on_spun(p: Dictionary) -> void:
 	res_row.hold(&"blood", int(tot.get("blood", 0)))
 	res_row.hold(&"souls", int(tot.get("souls", 0)))
 	niche.hold_ticks(DB.balance.s_to_ticks(float(tot.get("sand", 0.0))))
-	# wstrząsy (makieta fx._impulses): dobicie wajchy, zatrzymania kolumn
+	# wstrząsy (makieta fx._impulses): dobicie wajchy; zatrzymania kolumn – punkt reżyserii `stop`
 	_imp.append(Vector4(0.0, 4.0, 0.20, 1.0))
-	for c in ReelPlay.STOPS_S.size():
-		_imp.append(Vector4(ReelPlay.STOPS_S[c], 2.0 if c < 2 else 3.0, 0.12, 1.0))
 
 
 func _on_cue(n: StringName, d: Dictionary) -> void:
 	var p := grid.play()
 	match n:
+		&"stop":
+			if p != null and not Settings.reduce_motion:
+				var c := int(d["col"])
+				var amp := 2.0 if c < 2 else 3.0
+				if p.near_slow and c == int(p.near["col"]):  # „prawie trafione”: trafienie mocniej, pudło – szarpnięcie
+					amp = 7.0 if bool(p.near["hit"]) else 4.0
+				_imp.append(Vector4(grid.play_time(), amp, 0.12, 1.0))
 		&"show":
 			var sh: Dictionary = d["show"]
 			if p != null and p.bonus_entry:
@@ -186,11 +191,11 @@ func _show_text(sh: Dictionary) -> String:
 		"blood":
 			return tr("HUD_REEL_WIN_BLOOD_FMT").format({"n": UiBits.short_num(int(amt))})
 		"souls":
-			return tr("HUD_REEL_WIN_SOULS_FMT").format({"n": UiBits.short_num(int(amt))})
+			return tr(TextFmt.plural_key("HUD_REEL_WIN_SOULS", int(amt), true)).format({"n": UiBits.short_num(int(amt))})
 		"sand":
 			return tr("HUD_REEL_WIN_SAND_FMT").format({"t": Hourglass.format_seconds(roundi(amt))})
 		"survivor":
-			return tr("HUD_REEL_WIN_SURVIVOR_FMT").format({"n": maxi(1, int(amt))})
+			return tr(TextFmt.plural_key("HUD_REEL_WIN_SURVIVOR", maxi(1, int(amt)))).format({"n": maxi(1, int(amt))})
 	return ""
 
 
@@ -213,8 +218,9 @@ func _sum_lines(p: ReelPlay, col: Color) -> Array:
 		out.append([tr("HUD_REEL_WIN_BLOOD_FMT").format({"n": UiBits.short_num(int(p.total_of("blood")))}), TEXT_FONT,
 			col])
 	if p.total_of("souls") > 0.0:
-		out.append([tr("HUD_REEL_WIN_SOULS_FMT").format({"n": UiBits.short_num(int(p.total_of("souls")))}), TEXT_FONT,
-			col])
+		var souls := int(p.total_of("souls"))
+		out.append([tr(TextFmt.plural_key("HUD_REEL_WIN_SOULS", souls, true)).format({"n": UiBits.short_num(souls)}),
+			TEXT_FONT, col])
 	if p.total_of("sand") > 0.0:
 		out.append([tr("HUD_REEL_WIN_SAND_FMT").format({"t": Hourglass.format_seconds(roundi(p.total_of("sand")))}),
 			TEXT_FONT, col])
@@ -223,7 +229,7 @@ func _sum_lines(p: ReelPlay, col: Color) -> Array:
 		if str(sh["res"]) == SURVIVOR_RES:
 			saved += maxi(1, int(sh["amount"]))
 	if saved > 0:
-		out.append([tr("HUD_REEL_WIN_SURVIVOR_FMT").format({"n": saved}), TEXT_FONT, col])
+		out.append([tr(TextFmt.plural_key("HUD_REEL_WIN_SURVIVOR", saved)).format({"n": saved}), TEXT_FONT, col])
 	return out
 
 

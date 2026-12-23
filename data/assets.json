@@ -332,11 +332,26 @@
       "source": "art/v3/gen_symbols_pixel.py --licznik (22.12.2026, ten sam rysunek co symbol automatu)",
       "display_scale": 0.375,
       "filter": "linear",
+      "small": "icon_blood_s",
       "_old_size": [
         8,
         10
       ],
       "_old_scale": 3
+    },
+    {
+      "id": "icon_blood_s",
+      "file": "assets/sprites/v3/cellar/icon_blood_s.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/gen_symbols_pixel.py --male (23.12.2026, rysunek z automatu na 12×12 komórek)",
+      "note": "mały kadr (< 40 px): dymek łupu, ceny; wybiera UiAssets po polu small wpisu icon_blood"
     },
     {
       "id": "icon_soul",
@@ -352,11 +367,26 @@
       "source": "art/v3/gen_symbols_pixel.py --licznik (22.12.2026, ten sam rysunek co symbol automatu)",
       "display_scale": 0.375,
       "filter": "linear",
+      "small": "icon_soul_s",
       "_old_size": [
         8,
         8
       ],
       "_old_scale": 3
+    },
+    {
+      "id": "icon_soul_s",
+      "file": "assets/sprites/v3/cellar/icon_soul_s.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/gen_symbols_pixel.py --male (23.12.2026, rysunek z automatu na 12×12 komórek)",
+      "note": "mały kadr (< 40 px): dymek łupu, ceny; wybiera UiAssets po polu small wpisu icon_soul"
     },
     {
       "id": "icon_scar",
@@ -392,11 +422,26 @@
       "source": "art/v3/gen_symbols_pixel.py --licznik (22.12.2026, ten sam rysunek co symbol automatu)",
       "display_scale": 0.25,
       "filter": "linear",
+      "small": "icon_scrap_s",
       "_old_size": [
         18,
         14
       ],
       "_old_scale": 2
+    },
+    {
+      "id": "icon_scrap_s",
+      "file": "assets/sprites/v3/cellar/icon_scrap_s.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/gen_symbols_pixel.py --male (23.12.2026, rysunek z automatu na 12×12 komórek)",
+      "note": "mały kadr (< 40 px): dymek łupu, ceny; wybiera UiAssets po polu small wpisu icon_scrap"
     },
     {
       "id": "icon_crystal_garnet",
@@ -2170,11 +2215,26 @@
       "source": "art/v3/gen_symbols_pixel.py --licznik (22.12.2026, ten sam rysunek co symbol automatu)",
       "display_scale": 0.375,
       "filter": "linear",
+      "small": "icon_blood_none_s",
       "_old_size": [
         8,
         10
       ],
       "_old_scale": 3
+    },
+    {
+      "id": "icon_blood_none_s",
+      "file": "assets/sprites/v3/resources/bloodNone_s.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/gen_symbols_pixel.py --male (23.12.2026, rysunek z automatu na 12×12 komórek)",
+      "note": "mały kadr (< 40 px): dymek łupu, ceny; wybiera UiAssets po polu small wpisu icon_blood_none"
     },
     {
       "id": "icon_kill",
@@ -2230,11 +2290,26 @@
       "source": "art/v3/gen_symbols_pixel.py --licznik (22.12.2026, ten sam rysunek co symbol automatu)",
       "display_scale": 0.375,
       "filter": "linear",
+      "small": "icon_soul_none_s",
       "_old_size": [
         8,
         8
       ],
       "_old_scale": 3
+    },
+    {
+      "id": "icon_soul_none_s",
+      "file": "assets/sprites/v3/resources/soulNone_s.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/gen_symbols_pixel.py --male (23.12.2026, rysunek z automatu na 12×12 komórek)",
+      "note": "mały kadr (< 40 px): dymek łupu, ceny; wybiera UiAssets po polu small wpisu icon_soul_none"
     },
     {
       "id": "icon_weight_innocent",
@@ -5211,7 +5286,7 @@
       "category": "Animacje",
       "size": [
         128,
-        168
+        128
       ],
       "frames": 4,
       "fps": 6,
@@ -5228,12 +5303,10 @@
       "animations": [
         "glint_garnet"
       ],
-      "status": "ok",
-      "source": "v3: assets/Animations/crystal/crystal_glint_garnet.png",
-      "_old_size": [
-        13,
-        17
-      ],
+      "status": "placeholder",
+      "source": "art/anim_v3/crystal_blysk.py z assets/sprites/v3/cellar/icon_crystal_garnet.png (23.12.2026 – ROBOCZE)",
+      "note": "kadr = kadr ikony; siatka 64×64 ×2, zmniejszana z mipmapami",
+      "display_scale": 0.25,
       "filter": "linear"
     },
     {
@@ -5242,7 +5315,7 @@
       "category": "Animacje",
       "size": [
         128,
-        168
+        128
       ],
       "frames": 4,
       "fps": 6,
@@ -5259,12 +5332,10 @@
       "animations": [
         "glint_onyx"
       ],
-      "status": "ok",
-      "source": "v3: assets/Animations/crystal/crystal_glint_onyx.png",
-      "_old_size": [
-        13,
-        17
-      ],
+      "status": "placeholder",
+      "source": "art/anim_v3/crystal_blysk.py z assets/sprites/v3/resources/crystalOnyx.png (23.12.2026 – ROBOCZE)",
+      "note": "kadr = kadr ikony; siatka 64×64 ×2, zmniejszana z mipmapami",
+      "display_scale": 0.25,
       "filter": "linear"
     },
     {
@@ -5273,7 +5344,7 @@
       "category": "Animacje",
       "size": [
         128,
-        168
+        128
       ],
       "frames": 4,
       "fps": 6,
@@ -5290,12 +5361,10 @@
       "animations": [
         "glint_opal"
       ],
-      "status": "ok",
-      "source": "v3: assets/Animations/crystal/crystal_glint_opal.png",
-      "_old_size": [
-        13,
-        17
-      ],
+      "status": "placeholder",
+      "source": "art/anim_v3/crystal_blysk.py z assets/sprites/v3/resources/crystalOpal.png (23.12.2026 – ROBOCZE)",
+      "note": "kadr = kadr ikony; siatka 64×64 ×2, zmniejszana z mipmapami",
+      "display_scale": 0.25,
       "filter": "linear"
     },
     {
@@ -5304,7 +5373,7 @@
       "category": "Animacje",
       "size": [
         128,
-        168
+        128
       ],
       "frames": 4,
       "fps": 6,
@@ -5321,133 +5390,319 @@
       "animations": [
         "glint_quartz"
       ],
-      "status": "ok",
-      "source": "v3: assets/Animations/crystal/crystal_glint_quartz.png",
-      "_old_size": [
-        13,
-        17
+      "status": "placeholder",
+      "source": "art/anim_v3/crystal_blysk.py z assets/sprites/v3/resources/crystalQuartz.png (23.12.2026 – ROBOCZE)",
+      "note": "kadr = kadr ikony; siatka 64×64 ×2, zmniejszana z mipmapami",
+      "display_scale": 0.25,
+      "filter": "linear"
+    },
+    {
+      "id": "crystal_insert_garnet",
+      "file": "assets/anim/crystal/crystal_insert_garnet.png",
+      "category": "Animacje",
+      "size": [
+        192,
+        192
       ],
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 3,
+      "gore": "none",
+      "spriteframes": "assets/anim/crystal/crystal.tres",
+      "animations": [
+        "insert_garnet"
+      ],
+      "status": "placeholder",
+      "source": "art/anim_v3/crystal_blysk.py z assets/sprites/v3/cellar/icon_crystal_garnet.png (23.12.2026 – ROBOCZE)",
+      "note": "wkładanie do oprawy; klatka = kadr ikony + 32 px z każdej strony, na ekranie pudełko 1,5 × pudełko kamienia, wspólny środek",
+      "display_scale": 0.25,
+      "filter": "linear"
+    },
+    {
+      "id": "crystal_insert_onyx",
+      "file": "assets/anim/crystal/crystal_insert_onyx.png",
+      "category": "Animacje",
+      "size": [
+        192,
+        192
+      ],
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 3,
+      "gore": "none",
+      "spriteframes": "assets/anim/crystal/crystal.tres",
+      "animations": [
+        "insert_onyx"
+      ],
+      "status": "placeholder",
+      "source": "art/anim_v3/crystal_blysk.py z assets/sprites/v3/resources/crystalOnyx.png (23.12.2026 – ROBOCZE)",
+      "note": "wkładanie do oprawy; klatka = kadr ikony + 32 px z każdej strony, na ekranie pudełko 1,5 × pudełko kamienia, wspólny środek",
+      "display_scale": 0.25,
+      "filter": "linear"
+    },
+    {
+      "id": "crystal_insert_opal",
+      "file": "assets/anim/crystal/crystal_insert_opal.png",
+      "category": "Animacje",
+      "size": [
+        192,
+        192
+      ],
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 3,
+      "gore": "none",
+      "spriteframes": "assets/anim/crystal/crystal.tres",
+      "animations": [
+        "insert_opal"
+      ],
+      "status": "placeholder",
+      "source": "art/anim_v3/crystal_blysk.py z assets/sprites/v3/resources/crystalOpal.png (23.12.2026 – ROBOCZE)",
+      "note": "wkładanie do oprawy; klatka = kadr ikony + 32 px z każdej strony, na ekranie pudełko 1,5 × pudełko kamienia, wspólny środek",
+      "display_scale": 0.25,
+      "filter": "linear"
+    },
+    {
+      "id": "crystal_insert_quartz",
+      "file": "assets/anim/crystal/crystal_insert_quartz.png",
+      "category": "Animacje",
+      "size": [
+        192,
+        192
+      ],
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 3,
+      "gore": "none",
+      "spriteframes": "assets/anim/crystal/crystal.tres",
+      "animations": [
+        "insert_quartz"
+      ],
+      "status": "placeholder",
+      "source": "art/anim_v3/crystal_blysk.py z assets/sprites/v3/resources/crystalQuartz.png (23.12.2026 – ROBOCZE)",
+      "note": "wkładanie do oprawy; klatka = kadr ikony + 32 px z każdej strony, na ekranie pudełko 1,5 × pudełko kamienia, wspólny środek",
+      "display_scale": 0.25,
       "filter": "linear"
     },
     {
       "id": "crystal_quartz_32",
-      "file": "assets/sprites/ui/icon_crystal_quartz.png",
+      "file": "assets/sprites/v3/resources/crystalQuartz.png",
       "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/gen_crystal_icons.py",
+      "alias_of": "icon_crystal_quartz",
+      "note": "id z data/crystals (icon_id) – Maszyna w Piwnicy, 32×32 px",
+      "display_scale": 0.25,
+      "filter": "linear",
+      "_old_size": [
         13,
         17
       ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Zasoby",
-      "status": "placeholder",
-      "source": "art/src/icon_crystal_quartz.json",
-      "alias_of": "icon_crystal_quartz",
-      "note": "M4 faza B: id z data/crystals (icon_id) – CrystalTile, Maszyna"
+      "_old_scale": 2
     },
     {
       "id": "crystal_quartz_16",
-      "file": "assets/sprites/ui/icon_crystal_quartz.png",
+      "file": "assets/sprites/v3/resources/crystalQuartz.png",
       "size": [
-        13,
-        17
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zasoby",
-      "status": "placeholder",
-      "source": "art/src/icon_crystal_quartz.json",
+      "status": "ok",
+      "source": "art/v3/gen_crystal_icons.py",
       "alias_of": "icon_crystal_quartz",
-      "note": "M4 faza B: id z data/crystals (art_id) – mała ikona"
+      "note": "id z data/crystals (art_id) – mała ikona 16×16 px",
+      "display_scale": 0.125,
+      "filter": "linear",
+      "_old_size": [
+        13,
+        17
+      ],
+      "_old_scale": 1
     },
     {
       "id": "crystal_garnet_32",
-      "file": "assets/sprites/ui/icon_crystal_garnet.png",
+      "file": "assets/sprites/v3/cellar/icon_crystal_garnet.png",
       "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/gen_crystal_icons.py",
+      "alias_of": "icon_crystal_garnet",
+      "note": "id z data/crystals (icon_id) – Maszyna w Piwnicy, 32×32 px",
+      "display_scale": 0.25,
+      "filter": "linear",
+      "_old_size": [
         13,
         17
       ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Zasoby",
-      "status": "placeholder",
-      "source": "art/src/icon_crystal_garnet.json",
-      "alias_of": "icon_crystal_garnet",
-      "note": "M4 faza B: id z data/crystals (icon_id) – CrystalTile, Maszyna"
+      "_old_scale": 2
     },
     {
       "id": "crystal_garnet_16",
-      "file": "assets/sprites/ui/icon_crystal_garnet.png",
+      "file": "assets/sprites/v3/cellar/icon_crystal_garnet.png",
       "size": [
-        13,
-        17
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zasoby",
-      "status": "placeholder",
-      "source": "art/src/icon_crystal_garnet.json",
+      "status": "ok",
+      "source": "art/v3/gen_crystal_icons.py",
       "alias_of": "icon_crystal_garnet",
-      "note": "M4 faza B: id z data/crystals (art_id) – mała ikona"
+      "note": "id z data/crystals (art_id) – mała ikona 16×16 px",
+      "display_scale": 0.125,
+      "filter": "linear",
+      "_old_size": [
+        13,
+        17
+      ],
+      "_old_scale": 1
     },
     {
       "id": "crystal_onyx_32",
-      "file": "assets/sprites/ui/icon_crystal_onyx.png",
+      "file": "assets/sprites/v3/resources/crystalOnyx.png",
       "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/gen_crystal_icons.py",
+      "alias_of": "icon_crystal_onyx",
+      "note": "id z data/crystals (icon_id) – Maszyna w Piwnicy, 32×32 px",
+      "display_scale": 0.25,
+      "filter": "linear",
+      "_old_size": [
         13,
         17
       ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Zasoby",
-      "status": "placeholder",
-      "source": "art/src/icon_crystal_onyx.json",
-      "alias_of": "icon_crystal_onyx",
-      "note": "M4 faza B: id z data/crystals (icon_id) – CrystalTile, Maszyna"
+      "_old_scale": 2
     },
     {
       "id": "crystal_onyx_16",
-      "file": "assets/sprites/ui/icon_crystal_onyx.png",
+      "file": "assets/sprites/v3/resources/crystalOnyx.png",
       "size": [
-        13,
-        17
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zasoby",
-      "status": "placeholder",
-      "source": "art/src/icon_crystal_onyx.json",
+      "status": "ok",
+      "source": "art/v3/gen_crystal_icons.py",
       "alias_of": "icon_crystal_onyx",
-      "note": "M4 faza B: id z data/crystals (art_id) – mała ikona"
+      "note": "id z data/crystals (art_id) – mała ikona 16×16 px",
+      "display_scale": 0.125,
+      "filter": "linear",
+      "_old_size": [
+        13,
+        17
+      ],
+      "_old_scale": 1
     },
     {
       "id": "crystal_opal_32",
-      "file": "assets/sprites/ui/icon_crystal_opal.png",
+      "file": "assets/sprites/v3/resources/crystalOpal.png",
       "size": [
-        13,
-        17
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Zasoby",
-      "status": "placeholder",
-      "source": "art/src/icon_crystal_opal.json",
-      "alias_of": "icon_crystal_opal",
-      "note": "M4 faza B: id z data/crystals (icon_id) – CrystalTile, Maszyna"
-    },
-    {
-      "id": "crystal_opal_16",
-      "file": "assets/sprites/ui/icon_crystal_opal.png",
-      "size": [
-        13,
-        17
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zasoby",
-      "status": "placeholder",
-      "source": "art/src/icon_crystal_opal.json",
+      "status": "ok",
+      "source": "art/v3/gen_crystal_icons.py",
       "alias_of": "icon_crystal_opal",
-      "note": "M4 faza B: id z data/crystals (art_id) – mała ikona"
+      "note": "id z data/crystals (icon_id) – Maszyna w Piwnicy, 32×32 px",
+      "display_scale": 0.25,
+      "filter": "linear",
+      "_old_size": [
+        13,
+        17
+      ],
+      "_old_scale": 2
+    },
+    {
+      "id": "crystal_opal_16",
+      "file": "assets/sprites/v3/resources/crystalOpal.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/gen_crystal_icons.py",
+      "alias_of": "icon_crystal_opal",
+      "note": "id z data/crystals (art_id) – mała ikona 16×16 px",
+      "display_scale": 0.125,
+      "filter": "linear",
+      "_old_size": [
+        13,
+        17
+      ],
+      "_old_scale": 1
     },
     {
       "id": "counter_discount",
@@ -5582,9 +5837,9 @@
       "frames": 1,
       "category": "Lada",
       "status": "placeholder",
-      "source": "art/v3/cut_icon_sheet.py z art/v3/src/shop_items_wzorzec.png (generator, 22.12.2026 – ROBOCZE; poprzednio assets/sprites/v3/e6/counter_crystal_quartz.png)",
+      "source": "art/v3/gen_crystal_icons.py (23.12.2026: ten sam kamień co ikona, siatka 96×96, piksel ×1)",
       "alias_of": "icon_crystal_quartz",
-      "note": "kryształ na półce Lady 64×84; na ekranie taśma `crystal_glint_{k}` (Animator), ten plik – klatka statyczna",
+      "note": "kryształ na półce sklepu – ten sam rysunek co icon_crystal_quartz",
       "display_scale": 1.0,
       "filter": "nearest",
       "_old_size": [
@@ -5604,9 +5859,9 @@
       "frames": 1,
       "category": "Lada",
       "status": "placeholder",
-      "source": "art/v3/cut_icon_sheet.py z art/v3/src/shop_items_wzorzec.png (generator, 22.12.2026 – ROBOCZE; poprzednio assets/sprites/v3/e6/counter_crystal_garnet.png)",
+      "source": "art/v3/gen_crystal_icons.py (23.12.2026: ten sam kamień co ikona, siatka 96×96, piksel ×1)",
       "alias_of": "icon_crystal_garnet",
-      "note": "kryształ na półce Lady 64×84; na ekranie taśma `crystal_glint_{k}` (Animator), ten plik – klatka statyczna",
+      "note": "kryształ na półce sklepu – ten sam rysunek co icon_crystal_garnet",
       "display_scale": 1.0,
       "filter": "nearest",
       "_old_size": [
@@ -50313,7 +50568,7 @@
       "id": "slot_floor_1",
       "file": "assets/ui/machines/slots/slot_floor_1.png",
       "size": [
-        94,
+        84,
         100
       ],
       "scale": 1,
@@ -50328,7 +50583,7 @@
       "id": "slot_floor_2",
       "file": "assets/ui/machines/slots/slot_floor_2.png",
       "size": [
-        192,
+        170,
         100
       ],
       "scale": 1,
@@ -50343,7 +50598,7 @@
       "id": "slot_floor_4",
       "file": "assets/ui/machines/slots/slot_floor_4.png",
       "size": [
-        388,
+        342,
         100
       ],
       "scale": 1,
@@ -50358,7 +50613,7 @@
       "id": "slot_floor_empty",
       "file": "assets/ui/machines/slots/slot_floor_empty.png",
       "size": [
-        94,
+        84,
         100
       ],
       "scale": 1,
@@ -50373,7 +50628,7 @@
       "id": "slot_floor_sealed",
       "file": "assets/ui/machines/slots/slot_floor_sealed.png",
       "size": [
-        94,
+        84,
         100
       ],
       "scale": 1,
@@ -50397,6 +50652,66 @@
       "status": "placeholder",
       "source": "art/v3/gen_machine_slots.py (22.12.2026 – ROBOCZE)",
       "note": "Belka nagłówka rzędu gniazd. Ekran MASZYNY (MachineSlot).",
+      "filter": "nearest"
+    },
+    {
+      "id": "mpanel_socket",
+      "file": "assets/ui/machines/panel/mpanel_socket.png",
+      "size": [
+        176,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_panel.py (23.12.2026 – ROBOCZE)",
+      "note": "Otwarta oprawa kryształu. Panel Maszyny (MachinePanel).",
+      "filter": "nearest"
+    },
+    {
+      "id": "mpanel_claw",
+      "file": "assets/ui/machines/panel/mpanel_claw.png",
+      "size": [
+        40,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_panel.py (23.12.2026 – ROBOCZE)",
+      "note": "Łapa oprawy (górna, reszta to obroty). Panel Maszyny (MachinePanel).",
+      "filter": "nearest"
+    },
+    {
+      "id": "mpanel_arm",
+      "file": "assets/ui/machines/panel/mpanel_arm.png",
+      "size": [
+        240,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_panel.py (23.12.2026 – ROBOCZE)",
+      "note": "Ramię łączące oprawę z Maszyną. Panel Maszyny (MachinePanel).",
+      "filter": "nearest"
+    },
+    {
+      "id": "mpanel_tray",
+      "file": "assets/ui/machines/panel/mpanel_tray.png",
+      "size": [
+        804,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_panel.py (23.12.2026 – ROBOCZE)",
+      "note": "Zasobnik kryształów: 4 przegródki i tabliczka. Panel Maszyny (MachinePanel).",
       "filter": "nearest"
     },
     {
@@ -50458,6 +50773,198 @@
       "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
       "note": "Odcinek KARTY MASZYNY z siatką pod rysunek tuszem – nagroda ZDOBYTO SCHEMAT! (ReelBonusPrize).",
       "filter": "linear"
+    },
+    {
+      "id": "machine_backdrop_acid_vat",
+      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_acid_vat.png",
+      "size": [
+        1548,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "kadr autora art/v3/src/level_art/kadry/a2_3.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Tło panelu Maszyny acid_vat (verdict): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
+    },
+    {
+      "id": "machine_backdrop_blood_jar",
+      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_blood_jar.png",
+      "size": [
+        1548,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "kadr autora art/v3/src/level_art/kadry/a1_4.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Tło panelu Maszyny blood_jar (trial): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
+    },
+    {
+      "id": "machine_backdrop_breath_chamber",
+      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_breath_chamber.png",
+      "size": [
+        1548,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "kadr autora art/v3/src/level_art/kadry/a2_9.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Tło panelu Maszyny breath_chamber (penance): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
+    },
+    {
+      "id": "machine_backdrop_cage_of_shame",
+      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_cage_of_shame.png",
+      "size": [
+        1548,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "kadr autora art/v3/src/level_art/kadry/a1_8.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Tło panelu Maszyny cage_of_shame (penance): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
+    },
+    {
+      "id": "machine_backdrop_clock_collar",
+      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_clock_collar.png",
+      "size": [
+        1548,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "kadr autora art/v3/src/level_art/kadry/a2_5.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Tło panelu Maszyny clock_collar (trial): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
+    },
+    {
+      "id": "machine_backdrop_coil_of_fate",
+      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_coil_of_fate.png",
+      "size": [
+        1548,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "kadr autora art/v3/src/level_art/kadry/a3_4.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Tło panelu Maszyny coil_of_fate (trial): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
+    },
+    {
+      "id": "machine_backdrop_glass_walk",
+      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_glass_walk.png",
+      "size": [
+        1548,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "kadr autora art/v3/src/level_art/kadry/a1_2.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Tło panelu Maszyny glass_walk (penance): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
+    },
+    {
+      "id": "machine_backdrop_great_wheel",
+      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_great_wheel.png",
+      "size": [
+        1548,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "kadr autora art/v3/src/level_art/kadry/a3_7.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Tło panelu Maszyny great_wheel (verdict): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
+    },
+    {
+      "id": "machine_backdrop_iron_maiden",
+      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_iron_maiden.png",
+      "size": [
+        1548,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "kadr autora art/v3/src/level_art/kadry/a2_6.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Tło panelu Maszyny iron_maiden (verdict): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
+    },
+    {
+      "id": "machine_backdrop_key_chest",
+      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_key_chest.png",
+      "size": [
+        1548,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "kadr autora art/v3/src/level_art/kadry/a2_8.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Tło panelu Maszyny key_chest (trial): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
+    },
+    {
+      "id": "machine_backdrop_needle_chair",
+      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_needle_chair.png",
+      "size": [
+        1548,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "kadr autora art/v3/src/level_art/kadry/a2_2.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Tło panelu Maszyny needle_chair (penance): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
+    },
+    {
+      "id": "machine_backdrop_sand_cage",
+      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_sand_cage.png",
+      "size": [
+        1548,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "kadr autora art/v3/src/level_art/kadry/a1_3.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Tło panelu Maszyny sand_cage (verdict): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
     }
   ]
 }

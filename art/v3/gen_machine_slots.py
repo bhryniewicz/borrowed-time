@@ -2,12 +2,12 @@
 """Gniazda ekranu MASZYNY – pixel art w tokenach palety (Grafik, 22.12.2026 – ROBOCZE).
 
 Wyjście (assets/ui/machines/slots/), alfa 0/255, tylko tokeny:
-  slot_kind_{lit,dark}.png     186×165 (62×55 ×3) – wnęka rodzaju Maszyny: kamienne węgary, ścięte nadproże, półka;
+  slot_kind_{lit,dark}.png     186×165 (62×55 ×3, na ekranie ×4/3) – wnęka rodzaju Maszyny: kamienne węgary, ścięte nadproże, półka;
                                `lit` – w środku pada światło (Maszyna dostępna), `dark` – ciemno,
   slot_kind_bars.png           186×165 – krata z kłódką na wnękę bez schematu,
-  slot_floor_{1,2,4}.png       94 / 192 / 388×100 (×2) – gniazdo Piwnicy zajęte przez Maszynę na 1, 2 albo 4 miejsca,
-  slot_floor_empty.png         94×100 – wolne gniazdo: ciemny dół z płytą i czterema kotwami,
-  slot_floor_sealed.png        94×100 – gniazdo jeszcze niedostępne: zamurowane, spięte klamrą,
+  slot_floor_{1,2,4}.png       84 / 170 / 342×100 (×2) – gniazdo Piwnicy zajęte przez Maszynę na 1, 2 albo 4 miejsca,
+  slot_floor_empty.png         84×100 – wolne gniazdo: ciemny dół z płytą i czterema kotwami,
+  slot_floor_sealed.png        84×100 – gniazdo jeszcze niedostępne: zamurowane, spięte klamrą,
   slot_lintel.png              780×30 (×2) – żelazna belka nagłówka rzędu.
 Rozmiary = MachinesScreen (KIND, CELL). Użycie: python3 art/v3/gen_machine_slots.py
 """
@@ -161,7 +161,7 @@ def bars():
 
 
 def floor_frame(cells, seed):
-    w = cells * 47 + (cells - 1) * 2
+    w = cells * 42 + cells - 1
     g = Px(w, 50, seed)
     jamb(g, 0, 4, 3, 45, 9)
     jamb(g, w - 4, 4, 3, 45, 10)
@@ -177,7 +177,7 @@ def floor_used(cells):
     g.hollow(4, 3, g.w - 8, 42, 3, True, 12 + 0.22 * g.w)
     sill(g, 44, 6)
     for c in range(1, cells):  # granice miejsc na półce – tyle gniazd zajmuje
-        x = c * 49 - 1
+        x = c * 43 - 1
         g.r(x - 1, 44, 2, 6, "void")
         for y in range(6, 42, 5):
             g.r(x - 1, y, 1, 2, "void-2")
@@ -187,51 +187,51 @@ def floor_used(cells):
 
 def floor_empty():
     g = floor_frame(1, 31)
-    g.hollow(4, 3, 39, 42, 3, False)
+    g.hollow(4, 3, 34, 42, 3, False)
     # płyta montażowa z kotwami w perspektywie, na niej pusty obrys Maszyny
-    g.r(9, 36, 29, 8, "void")
-    g.r(10, 36, 27, 7, "panel")
-    g.r(10, 36, 27, 1, "ash-light")
-    g.r(14, 38, 19, 3, "ink")
-    for x in (11, 34):
+    g.r(7, 36, 28, 8, "void")
+    g.r(8, 36, 26, 7, "panel")
+    g.r(8, 36, 26, 1, "ash-light")
+    g.r(12, 38, 18, 3, "ink")
+    for x in (9, 31):
         for y in (37, 41):
             g.r(x, y, 2, 1, "flesh")
-    for x in range(12, 36, 4):  # przerywany obrys – „tu stanie Maszyna”
+    for x in range(10, 32, 4):  # przerywany obrys – „tu stanie Maszyna”
         g.r(x, 12, 2, 1, "flesh-dark")
     for y in range(12, 34, 4):
-        g.r(12, y, 1, 2, "flesh-dark")
-        g.r(34, y, 1, 2, "flesh-dark")
+        g.r(10, y, 1, 2, "flesh-dark")
+        g.r(31, y, 1, 2, "flesh-dark")
     sill(g, 44, 6)
     g.chamfer(2)
     g.save("slot_floor_empty", 2)
 
 
 def floor_sealed():
-    g = Px(47, 50, 41)
+    g = Px(42, 50, 41)
     y, i = 0, 0
     while y < 50:
         h = min(10, 50 - y)
         x = -(i % 2) * 8
-        while x < 47:
+        while x < 42:
             w = 16
-            x0, x1 = max(0, x), min(47, x + w)
+            x0, x1 = max(0, x), min(42, x + w)
             if x1 - x0 > 3:
                 g.block(x0, y, x1 - x0, h, "void-2", "wall-seam", "void")
             x += w
         y += h
         i += 1
     for d in range(-1, 3):  # klamra na krzyż
-        for t in range(6, 41):
+        for t in range(4, 38):
             tok = "void" if d in (-1, 2) else ("panel" if d == 0 else "iron-shadow")
-            yy = 4 + int(t * 0.95)
+            yy = 5 + int(t * 0.95)
             g.p(t, yy + d, tok)
-            g.p(46 - t, yy + d, tok)
-    g.r(18, 20, 11, 11, "void")
-    g.r(19, 21, 9, 9, "panel")
-    g.r(19, 21, 9, 1, "ash-light")
-    g.r(19, 21, 1, 9, "ash-light")
-    g.r(22, 23, 3, 3, "void")
-    g.r(23, 25, 1, 3, "void")
+            g.p(41 - t, yy + d, tok)
+    g.r(16, 20, 10, 11, "void")
+    g.r(17, 21, 8, 9, "panel")
+    g.r(17, 21, 8, 1, "ash-light")
+    g.r(17, 21, 1, 9, "ash-light")
+    g.r(19, 23, 3, 3, "void")
+    g.r(20, 25, 1, 3, "void")
     g.chamfer(2)
     g.save("slot_floor_sealed", 2)
 

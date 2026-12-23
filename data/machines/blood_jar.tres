@@ -11,7 +11,7 @@ rule_key = "MACHINE_BLOOD_JAR_RULE"
 desc_args = {
 "n": ["@series_size", "int"],
 "p": ["@trial_base_survive", "int"],
-"mult": ["resolve.trial_mult", "mult"],
+"mult": ["@loot_mult*resolve.trial_mult", "mult"],
 "back": ["resolve.jar_backfire_pct", "int"],
 "s": ["resolve.jar_backfire_s", "mmss"]
 }

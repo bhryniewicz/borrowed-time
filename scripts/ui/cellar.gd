@@ -48,7 +48,6 @@ const PLAY_H := 1080.0  # Z01/Z05: wysokość PlayField w projekcie 1920×1080 (
 ## Z09: łup zabitej ofiary wylatuje do licznika w panelu – kroki całymi pikselami (ruch klatkami, bez interpolacji)
 const FLY_STEPS := 8
 const FLY_STEP_S := 0.05
-const POPUP := preload("res://scenes/ui/components/machine_popup.tscn")
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
 const SCAR_POP := preload("res://scenes/ui/components/scar_pop.tscn")
 const SCAR_POP_AT := Vector2(1640, 40)  # bez Maszyny: przy klepsydrze w prawym panelu (B4: bez licznika w HUD)
@@ -68,15 +67,11 @@ const SHOW_WAVE_TIMER := false
 
 var _selected := -1
 var _sel_machine := -1  # Z12: zaznaczona Maszyna (klik Maszyny → klik ofiary)
-var _detail_id := -1  # Z12: Maszyna w panelu szczegółów
-var _detail_t := 0.0
-var _detail_sig := ""
 var _press_victim := -1
 var _press_pos := Vector2.ZERO
 var _dragging := false
 var _ghost: Damned = null
 var _targets_dirty := false
-var _popup: MachinePopup = null
 var _shake_t := 0.0
 var _world_pos := Vector2.ZERO
 var _toasts: Array[Dictionary] = []  # {node, t, machine, slot}
@@ -181,7 +176,6 @@ func _process(delta: float) -> void:
 	_tick_shake(delta)
 	_tick_toasts(delta)
 	_tick_flies(delta)
-	_tick_detail(delta)
 
 
 # --- zaznaczenie i położenie ofiary ------------------------------------------------------------------------------
@@ -287,21 +281,19 @@ func _on_machine_pressed(machine_id: int) -> void:
 	_wall.set_eligible(ids)
 
 
-## Z12 (D221): podwójny klik Maszyny – panel szczegółów wysuwany na środku nad Piwnicą, bez pauzy (piasek leci):
-## statystyki (cykl, tempo, cykle, łup, szanse, premia), gniazda kryształu (`insert_crystal`), `DISMANTLE` (zwrot
-## jak dotąd). Wysuwa się skokami z góry (MachinePopup.slide_in; „Ogranicz ruch” – od razu). Esc / klik obok zamyka.
+## Podwójny klik Maszyny (23.12.2026): PANEL MASZYNY w zakładce MASZYNY, bez pauzy (piasek leci). Zakładki zajęte
+## (wybór w automacie, inny ekran) – tylko dźwięk odmowy.
 func _open_detail(machine_id: int) -> void:
 	_cancel()
-	_open_popup(machine_id)
-	if _popup == null:
+	_close_popup()
+	var v := _floor.view(machine_id)
+	var tabs := (%SidePanel as SidePanelJ4).tabs()
+	if v == null or tabs == null:
 		return
-	_detail_id = machine_id
-	_detail_t = 0.0
-	_detail_sig = ""
-	_popup.panel_mode = true
-	_popup.close_requested.connect(_close_popup)
-	_popup.setup(_floor.view(machine_id).machine, _action_for(&"dismantle", machine_id), _inserts_for(machine_id))
-	_popup.place_center.call_deferred(Rect2(%Field.position, %Field.size))
+	if PanelTabs.blocked() != "":
+		AudioHub.play("ui_error")
+		return
+	tabs.open(&"machines", {"machine": str(v.machine.get("def", "")), "inst": machine_id})
 
 
 func _tick_drag() -> void:
@@ -487,81 +479,9 @@ func _sync_perks(snap: Dictionary) -> void:
 	_perk_strip.set_items(items if not items.is_empty() else PerkStrip.demo_items())
 
 
-# --- dymek Maszyny ------------------------------------------------------------------------------------------------
-
-func _open_popup(machine_id: int) -> void:
-	_close_popup()
-	var v := _floor.view(machine_id)
-	if v == null:
-		return
-	var dis: Dictionary = {}
-	var inserts: Array = []
-	for a: Dictionary in GameAPI.available_actions():
-		if a["id"] == &"dismantle" and int(a["params"].get("machine", -1)) == machine_id:
-			dis = a
-		elif a["id"] == &"insert_crystal" and int(a["params"].get("machine", -1)) == machine_id:
-			inserts.append(a)
-	_popup = POPUP.instantiate() as MachinePopup
-	_overlay.add_child(_popup)
-	_popup.setup(v.machine, dis, inserts)
-	_popup.dismantle_requested.connect(_on_dismantle)
-	_popup.insert_requested.connect(func(mid: int, c: String) -> void:
-		GameAPI.decide({"id": "insert_crystal", "params": {"machine": mid, "crystal": c}})
-		if _detail_id >= 0:  # Z12: panel szczegółów zostaje – odświeżenie gniazda
-			_detail_sig = ""
-			_detail_t = 1.0
-		else:
-			_close_popup())
-	var inv := _overlay.get_global_transform().affine_inverse()
-	var r := Rect2(inv * v.global_position, MachineView.SIZE)
-	_popup.place_near.call_deferred(r, Rect2(%Field.position, %Field.size))
-
-
-## Z12: panel szczegółów odświeża liczby co 0,5 s (cykle, ostatni łup, szanse); Maszyna rozebrana – zamyka.
-func _tick_detail(delta: float) -> void:
-	if _popup == null or _detail_id < 0:
-		return
-	_detail_t += delta
-	if _detail_t < 0.5:
-		return
-	_detail_t = 0.0
-	var v := _floor.view(_detail_id)
-	if v == null:
-		_close_popup()
-		return
-	var m: Dictionary = v.machine.duplicate()
-	for k: String in ["progress", "work_left_ticks", "cooldown_left_ticks", "idle_ticks", "series_wait_left_s",
-			"stalled_s", "idle_long", "pull"]:
-		m.erase(k)
-	var dis := _action_for(&"dismantle", _detail_id)
-	var ins := _inserts_for(_detail_id)
-	var sig := JSON.stringify([m, dis.get("enabled", false), ins.size(), TranslationServer.get_locale()])
-	if sig == _detail_sig:
-		return
-	_detail_sig = sig
-	_popup.setup(v.machine, dis, ins)
-
-
-func _action_for(id: StringName, machine_id: int) -> Dictionary:
-	for a: Dictionary in GameAPI.available_actions():
-		if a["id"] == id and int(a["params"].get("machine", -1)) == machine_id:
-			return a
-	return {}
-
-
-func _inserts_for(machine_id: int) -> Array:
-	var out: Array = []
-	for a: Dictionary in GameAPI.available_actions():
-		if a["id"] == &"insert_crystal" and int(a["params"].get("machine", -1)) == machine_id:
-			out.append(a)
-	return out
-
+# --- dymek pomocnika ----------------------------------------------------------------------------------------------
 
 func _close_popup() -> void:
-	_detail_id = -1
-	if _popup != null:
-		_popup.queue_free()
-		_popup = null
 	if _helper_popup != null:
 		_helper_popup.queue_free()
 		_helper_popup = null
@@ -580,11 +500,6 @@ func _open_helper_popup(helper_id: int) -> void:
 	var inv := _overlay.get_global_transform().affine_inverse()
 	_helper_popup.place_near.call_deferred(Rect2(inv * hv.global_position, HelperView.SIZE),
 		Rect2(%Field.position, %Field.size))
-
-
-func _on_dismantle(machine_id: int) -> void:
-	GameAPI.decide({"id": "dismantle", "params": {"machine": machine_id}})
-	_close_popup()
 
 
 # --- ekrany gry --------------------------------------------------------------------------------------------------
@@ -648,7 +563,7 @@ func _on_reels_finished() -> void:
 		return
 	var n := _routed_souls * int(DB.balance.get_value("reels.survivor.souls_value", 0))
 	_routed_souls = 0
-	_field_toast(tr("HUD_REEL_SURVIVOR_SOULS_FMT").format({"n": n}), &"icon_soul")
+	_field_toast(tr(TextFmt.plural_key("HUD_REEL_SURVIVOR_SOULS", n)).format({"n": n}), &"icon_soul")
 
 
 ## Toast pola (PanelPull: ikona + tekst) u góry pola gry.
@@ -707,7 +622,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed(&"ui_cancel"):
 		if _shackle_pick != null:
 			pass  # wybór Kajdan zamyka tylko jego własny wybór (bez `close_screen`)
-		elif _popup != null or _helper_popup != null:
+		elif _helper_popup != null:
 			_close_popup()
 		elif _selected >= 0:
 			_cancel()

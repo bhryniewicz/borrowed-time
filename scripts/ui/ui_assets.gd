@@ -162,10 +162,14 @@ static func sprite(id: StringName, scale_override := 0) -> TextureRect:
 
 
 static func set_sprite(r: TextureRect, id: StringName, scale_override := 0) -> void:
+	var px := screen_size(id, scale_override)
+	if has_small(id, px):
+		fit_small(r, id, Vector2.ONE * _small_px(id) * maxi(1, roundi(px.y / _small_px(id))))
+		return
 	r.texture = texture(id)
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	r.stretch_mode = TextureRect.STRETCH_SCALE
-	r.custom_minimum_size = screen_size(id, scale_override)
+	r.custom_minimum_size = px
 	r.size = r.custom_minimum_size
 	apply_filter(r, id)
 
@@ -183,12 +187,51 @@ static func fit(r: TextureRect, id: StringName, box: Vector2, keep_aspect := tru
 	if is_pixel(id) and keep_aspect:
 		_fit_pixel(r, id, box)
 		return
+	if keep_aspect and has_small(id, box):
+		fit_small(r, id, box)
+		return
 	r.texture = texture(id, Vector2i(maxi(2, int(box.x / 2.0)), maxi(2, int(box.y / 2.0))))
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED if keep_aspect else TextureRect.STRETCH_SCALE
 	r.custom_minimum_size = box
 	r.size = box
 	apply_filter(r, id)
+
+
+## Ikona z osobnym rysunkiem na małe kadry (pole `small` wpisu: Krew, Dusze, Złom): poniżej SMALL_BELOW px duży
+## rysunek dawałby ułamek piksela.
+const SMALL_BELOW := 40.0
+
+
+static func has_small(id: StringName, px: Vector2) -> bool:
+	return entry(id).has("small") and minf(px.x, px.y) < SMALL_BELOW
+
+
+static func _small_px(id: StringName) -> int:
+	return frame_size(StringName(str(entry(id)["small"]))).y
+
+
+## Mały rysunek w największej skali całkowitej mieszczącej się w kadrze, wyśrodkowany na całych pikselach.
+static func fit_small(r: TextureRect, id: StringName, box: Vector2) -> void:
+	var sid := StringName(str(entry(id)["small"]))
+	var key := "%s@%dx%d" % [sid, int(box.x), int(box.y)]
+	if not _boxed.has(key):
+		var src := texture(sid, Vector2i(12, 12)).get_image()
+		if src.is_compressed():
+			src.decompress()
+		src.convert(Image.FORMAT_RGBA8)
+		var k := maxi(1, floori(minf(box.x / src.get_width(), box.y / src.get_height())))
+		src.resize(src.get_width() * k, src.get_height() * k, Image.INTERPOLATE_NEAREST)
+		var img := Image.create(maxi(int(box.x), src.get_width()), maxi(int(box.y), src.get_height()), false,
+			Image.FORMAT_RGBA8)
+		img.blit_rect(src, Rect2i(Vector2i.ZERO, src.get_size()), (img.get_size() - src.get_size()) / 2)
+		_boxed[key] = ImageTexture.create_from_image(img)
+	r.texture = _boxed[key]
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	r.custom_minimum_size = box
+	r.size = box
+	r.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 
 ## Sprite, który dla grafiki v3 mieści się w `fit` (px ekranu, proporcje zachowane); pixel art – skala całkowita

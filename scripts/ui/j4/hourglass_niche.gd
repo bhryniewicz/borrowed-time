@@ -100,6 +100,8 @@ func _make_spin() -> void:
 
 
 func _refresh_spin() -> void:
+	if ReelNearMiss.secret:
+		return
 	var a := {}
 	for x: Dictionary in GameAPI.available_actions():
 		if StringName(str(x.get("id", ""))) == SPIN_ACTION:
@@ -140,6 +142,7 @@ func _timer_pos() -> Vector2:
 
 
 func _ready() -> void:
+	add_to_group(ReelNearMiss.SECRET_GROUP)  # „prawie trafione”: pauza bonusu widoczna dopiero po rozstrzygnięciu
 	for s: Signal in [EventBus.sand_changed, EventBus.sand_rate_changed, EventBus.alarm_started,
 			EventBus.alarm_ended, EventBus.pause_changed, EventBus.life_started, EventBus.settings_changed]:
 		s.connect(func(_p: Dictionary) -> void: refresh())
@@ -183,7 +186,8 @@ func _process(delta: float) -> void:
 
 
 func refresh() -> void:
-	var st := &"alarm" if Hourglass.alarm else (&"paused" if Hourglass.is_paused() else &"normal")
+	var stopped := Hourglass.is_paused() and not ReelNearMiss.secret
+	var st := &"alarm" if Hourglass.alarm else (&"paused" if stopped else &"normal")
 	if st != _state:
 		_state = st
 		_show_glass(st == &"alarm")

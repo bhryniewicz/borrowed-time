@@ -65,6 +65,7 @@ const DIM_OFF := 0.24  # karta bez schematu
 const ENTER_S := 0.34  # pierwsza karta wjeżdża spod ekranu
 const SWAP_S := 0.16  # następna wsuwa się na poprzednią
 const SWAP_DY := 46.0
+const SIDE_DX := 600.0  # poza prawą krawędź pola gry
 
 var def: MachineDef
 var stamping := false
@@ -541,6 +542,25 @@ func enter(first: bool) -> void:
 	_tw.tween_property(_body, "position:y", 0.0, ENTER_S if first else SWAP_S).set_trans(Tween.TRANS_CUBIC) \
 		.set_ease(Tween.EASE_OUT)
 	_tw.tween_property(_body, "modulate:a", 1.0, SWAP_S * 0.5)
+
+
+## Karta wsuwa się z prawej krawędzi (panel Maszyny).
+func enter_side(delay := 0.0) -> void:
+	if Settings.reduce_motion:
+		return
+	_body.position.x = SIDE_DX
+	_tw = create_tween()
+	_tw.tween_property(_body, "position:x", 0.0, ENTER_S).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT) \
+		.set_delay(delay)
+
+
+## …i wysuwa się tą samą drogą.
+func leave_side(s: float) -> void:
+	retire()
+	if _tw != null:
+		_tw.kill()
+	_tw = create_tween()
+	_tw.tween_property(_body, "position:x", SIDE_DX, s).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
 
 ## Pieczątka w polu: stempel spada, zostaje odcisk, na końcu `stamped`.

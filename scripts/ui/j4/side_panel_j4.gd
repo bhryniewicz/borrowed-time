@@ -119,6 +119,10 @@ func _make_reels() -> void:
 	_lever = ReelLever.new()
 	_lever.sfx = sfx
 	add_child(_lever)
+	var near := ReelNearMiss.new()  # „prawie trafione” bonusu – nad bębnami i wajchą, pod okrzykami
+	near.grid = _reels
+	near.sfx = sfx
+	add_child(near)
 	_reel_hud = ReelHud.new()
 	_reel_hud.grid = _reels
 	_reel_hud.res_row = _res

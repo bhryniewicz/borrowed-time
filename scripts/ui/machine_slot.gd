@@ -1,21 +1,23 @@
 # MachineSlot – jedno gniazdo ekranu MASZYNY (pixel art, `slot_*` z art/v3/gen_machine_slots.py). Dwa rodzaje:
-# - wnęka rodzaju Maszyny (KIND, duża): stan `ready` – światło w środku, `blocked` – ciemno i plakietka z tym, czego
-#   brakuje (waluta albo puste gniazdo), `locked` – krata z kłódką i sylwetka; poziom I–III = romby na zworniku,
-#   pas koloru rodziny na półce, liczba zbudowanych `×n`;
+# - wnęka rodzaju Maszyny (KIND, duża; siatka 62×55 ×4 – grafiki ×3 rysowane ×4/3, piksele zostają całe): stan
+#   `ready` – światło w środku, `blocked` – ciemno i plakietka z tym, czego brakuje (waluta albo puste gniazdo),
+#   `locked` – krata z kłódką i sylwetka; poziom I–III = romby na zworniku, pas koloru rodziny na półce, liczba
+#   zbudowanych `×n`;
 # - gniazdo Piwnicy (CELL × liczba miejsc): `used` – Maszyna, `empty` – wolne (przerywany obrys), `sealed` – zamurowane.
 # Wyróżnienia: wybrane – ramka `bone`, najechane – `flesh`, `hint` – gniazda, które zajęłaby wskazana Maszyna
 # (`bone`; gdy się nie zmieści – `alarm`), `fresh` – światło i romb nowego schematu. Tylko wygląd – nic nie liczy.
 class_name MachineSlot
 extends Control
 
-const KIND := Vector2(186, 165)
-const CELL := Vector2(94, 100)
-const CELL_GAP := 4.0
+const KIND := Vector2(248, 220)
+const CELL := Vector2(84, 100)
+const CELL_GAP := 2.0
 const ICON_SRC := Rect2(1, 1, 126, 126)  # siatka 42×42 ×3 w pliku 128 px
-const ICON_AT := Vector2(30, 21)
+const ICON_AT := Vector2(40, 28)
+const ICON_KIND := 168.0  # siatka 42×42 ×4
 const ICON_CELL := 84.0  # ×2
 const GEM := Rect2(42, 56, 32, 32)  # kryształ w rogu gniazda: x od prawej krawędzi; 32 px = ikona 1:4
-const STRIP := Rect2(15, 153, 156, 6)
+const STRIP := Rect2(20, 204, 208, 8)
 const PLATE := 34.0
 const BREATH := Vector2(2.4, 0.22)  # oddech światła nowego schematu: okres (s), amplituda
 
@@ -88,25 +90,26 @@ func _tex(id: StringName) -> void:
 func _draw_kind() -> void:
 	_tex(&"slot_kind_lit" if state == &"ready" else &"slot_kind_dark")
 	if fresh > 0.0:
-		draw_texture_rect(TabBackdrop.soft_disc(), Rect2(28, 14, 130, 134), false, Color(Pal.BONE, 0.6 * fresh))
+		draw_texture_rect(TabBackdrop.soft_disc(), Rect2(37, 19, 174, 178), false, Color(Pal.BONE, 0.6 * fresh))
 	var tint := Color.WHITE
 	if state == &"blocked":
 		tint = Color.WHITE.lerp(Pal.VOID, 0.5)
 	elif state == &"locked":
 		tint = Color.WHITE.lerp(Pal.VOID, 0.35)
-	draw_texture_rect_region(UiAssets.texture(def.icon_id), Rect2(ICON_AT, ICON_SRC.size), ICON_SRC, tint)
+	draw_texture_rect_region(UiAssets.texture(def.icon_id), Rect2(ICON_AT, Vector2(ICON_KIND, ICON_KIND)), ICON_SRC,
+		tint)
 	if state == &"locked":
 		_tex(&"slot_kind_bars")
 	var fam: Color = Pal.FAMILY_FRAME.get(def.family, Pal.PANEL)
 	draw_rect(STRIP, fam if state != &"locked" else fam.lerp(Pal.VOID, 0.7))
-	_draw_tier(Vector2(KIND.x * 0.5, 11), 5.0, state != &"locked")
+	_draw_tier(Vector2(KIND.x * 0.5, 14), 6.0, state != &"locked")
 	if count > 0:
 		_draw_count()
 	if lack != &"":
 		_draw_lack()
 	if fresh > 0.0:
-		_diamond(Vector2(KIND.x - 20, 22), 11.0, Pal.INK)
-		_diamond(Vector2(KIND.x - 20, 22), 8.0, Pal.BONE)
+		_diamond(Vector2(KIND.x - 28, 30), 11.0, Pal.INK)
+		_diamond(Vector2(KIND.x - 28, 30), 8.0, Pal.BONE)
 
 
 func _draw_cell() -> void:
@@ -151,14 +154,14 @@ func _draw_count() -> void:
 	var f := get_theme_font(&"font", &"LabelLabel")
 	var s := "×%d" % count
 	var w := f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 18
-	var at := Vector2(KIND.x - w - 4, KIND.y - PLATE - 16)
+	var at := Vector2(KIND.x - w - 8, KIND.y - PLATE - 22)
 	_plate(at, w, Pal.BONE_SHADE)
 	draw_string(f, at + Vector2(9, 23), s, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Pal.BONE)
 
 
 ## Czego brakuje: ikona waluty albo puste gniazdo w ramce `alarm`.
 func _draw_lack() -> void:
-	var at := Vector2(4, KIND.y - PLATE - 16)
+	var at := Vector2(8, KIND.y - PLATE - 22)
 	_plate(at, PLATE, Pal.ALARM)
 	var box := Rect2(at + Vector2(6, 6), Vector2(PLATE - 12, PLATE - 12))
 	if lack == &"slot":

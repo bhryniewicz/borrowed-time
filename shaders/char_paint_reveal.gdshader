@@ -19,6 +19,9 @@ uniform float wet_gain = 0.95;
 uniform bool fade_only = false;
 uniform float fade = 1.0;
 uniform vec4 ground : source_color = vec4(0.051, 0.047, 0.059, 1.0);
+// zamiast gruntu przygaszona poprzednia ilustracja (`over_gain` > 0) – nowa maluje się na starej
+uniform sampler2D over_tex : filter_linear, repeat_disable;
+uniform float over_gain = 0.0;
 uniform vec2 tip_pos = vec2(-9999.0);
 uniform vec2 tip_dir = vec2(1.0, 0.0);
 uniform float tip_w = 200.0;
@@ -80,8 +83,9 @@ vec3 wet_color(vec3 img, float wet, float sh) {
 
 void fragment() {
 	vec4 img = texture(TEXTURE, UV);
+	vec3 under = over_gain > 0.0 ? texture(over_tex, UV).rgb * over_gain : ground.rgb;
 	if (fade_only) {
-		COLOR = vec4(mix(ground.rgb, img.rgb, clamp(fade, 0.0, 1.0)), 1.0);
+		COLOR = vec4(mix(under, img.rgb, clamp(fade, 0.0, 1.0)), 1.0);
 	} else if (t_sec >= duration) {
 		COLOR = vec4(img.rgb, 1.0);
 	} else {
@@ -93,7 +97,7 @@ void fragment() {
 		float sh = (g8 - g_hi * 16.0) / 15.0;
 		// grunt: ciemne płótno z ledwo widocznym splotem
 		float weave = vnoise(p * vec2(0.5, 0.05)) * 0.5 + vnoise(p * vec2(0.05, 0.5)) * 0.5;
-		vec3 col = ground.rgb * (0.85 + 0.3 * weave);
+		vec3 col = under * (0.85 + 0.3 * weave);
 		// pierwsze przejście: cały obraz bez koloru; świeża farba – połysk i smugi włosia, na czole najmocniej
 		float a2 = smoothstep(t2, t2 + soft, t_sec);
 		float wet = a2 * (1.0 - smoothstep(t2, t2 + wet_len, t_sec));

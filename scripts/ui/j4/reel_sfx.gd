@@ -30,8 +30,9 @@ func _exit_tree() -> void:
 	_streams.clear()
 
 
-## Gra dźwięk `id` od `from_s` sekundy pliku. false – brak wpisu/pliku albo tryb headless.
-func play(id: String, from_s := 0.0) -> bool:
+## Gra dźwięk `id` od `from_s` sekundy pliku; `pitch` i `gain_db` – odchyłka od wpisu (tyknięcia ReelNearMiss).
+## false – brak wpisu/pliku albo tryb headless.
+func play(id: String, from_s := 0.0, pitch := 1.0, gain_db := 0.0) -> bool:
 	var snd: Variant = (DB.audio.get("sounds", {}) as Dictionary).get(id, null)
 	if not snd is Dictionary or not _audible:
 		return false
@@ -45,7 +46,8 @@ func play(id: String, from_s := 0.0) -> bool:
 	p.stop()
 	p.stream = stream
 	p.bus = StringName(str((snd as Dictionary).get("bus", "SFX")))
-	p.volume_db = float((snd as Dictionary).get("volume_db", 0.0))
+	p.volume_db = float((snd as Dictionary).get("volume_db", 0.0)) + gain_db
+	p.pitch_scale = pitch
 	p.play(maxf(0.0, from_s))
 	return true
 

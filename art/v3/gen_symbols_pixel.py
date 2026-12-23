@@ -5,6 +5,7 @@ Użycie (z katalogu repo):
   python3 art/v3/gen_symbols_pixel.py --symbole     # art/v3/src/reel_symbols_proba_piksel3/sym_*.png (bez czaszki
                                                     #   i klepsydry – te po pixelize_palette.py są dobre)
       potem: python3 art/anim_v3/reels_symbole.py --src=art/v3/src/reel_symbols_proba_piksel3
+  python3 art/v3/gen_symbols_pixel.py --male        # te same rysunki przerysowane na 12×12 komórek (dymki łupu, ceny)
   python3 art/v3/gen_symbols_pixel.py --licznik     # Krew, Dusze, Złom: licznik, ceny, `_none` + wpisy manifestu
 na końcu: godot --headless --import"""
 import re
@@ -299,7 +300,68 @@ def counter() -> None:
     man.write_text(s)
 
 
+# Małe kadry (dymek łupu, ceny; poniżej 40 px): duży rysunek nie mieści się w całkowitej skali, więc jest osobny,
+# 10×10 + obrys. Wpisy `icon_*_s` w manifeście (skala 2), wybiera je UiAssets po polu `small` dużej ikony.
+SMALL = {
+    "blood": """
+...D....
+...rD...
+..DrrD..
+..RrrD..
+.DrrrrD.
+.RrrrrD.
+DRrrrrrD
+DrRrrrDD
+.DrrrDS.
+..DDDS..
+""",
+    "soul": """
+...gGGg...
+..gGGGGg..
+..GVGVGg..
+..GVGVGg..
+.gGGGGGGg.
+gGGGVGGGGg
+g.gGGGGg.g
+..gGGGGg..
+...gGGGGg.
+......gGg.
+""",
+    "anvil": """
+.Bba....rr
+.baaArrrrD
+.baaADDD..
+..........
+BBBBBBBBBB
+bbbaaaaaaA
+.faaaaaaA.
+...baaA...
+..bbaaaA..
+.bbaaaaaA.
+""",
+}
+SMALL_FILES = {CELLAR + "icon_blood_s.png": ("blood", False), CELLAR + "icon_soul_s.png": ("soul", False),
+               CELLAR + "icon_scrap_s.png": ("anvil", False), RES + "bloodNone_s.png": ("blood", True),
+               RES + "soulNone_s.png": ("soul", True)}
+
+
+def small() -> None:
+    for f, (name, none) in SMALL_FILES.items():
+        FULL["_"] = SMALL[name]
+        im = place(art("_"), 12, 12, 1)
+        if none:
+            im = strike(remap(im, GREY | {"scab-dark": "wall-seam"}), 0)
+            p = im.load()
+            for i in range(12):  # kreska z obrysem po obu stronach
+                for d in (-1, 1):
+                    if 0 <= 11 - i + d < 12:
+                        p[i, 11 - i + d] = VOID + (255,)
+        im.save(f)
+
+
 if __name__ == "__main__":
+    if "--male" in sys.argv:
+        small()
     if "--symbole" in sys.argv:
         symbols()
     if "--licznik" in sys.argv:

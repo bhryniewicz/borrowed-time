@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btqwtgytyo4tx"
-path="res://.godot/imported/icon_crystal_garnet.png-32328bcf3735b769298635b7f2c03388.ctex"
+uid="uid://bcngn0hqdojef"
+path="res://.godot/imported/machine_backdrop_key_chest.png-1657a93e2e845a16a956a87acafa7597.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ui/icon_crystal_garnet.png"
-dest_files=["res://.godot/imported/icon_crystal_garnet.png-32328bcf3735b769298635b7f2c03388.ctex"]
+source_file="res://assets/sprites/v3/machine_backdrops/machine_backdrop_key_chest.png"
+dest_files=["res://.godot/imported/machine_backdrop_key_chest.png-1657a93e2e845a16a956a87acafa7597.ctex"]
 
 [params]
 

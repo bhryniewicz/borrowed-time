@@ -3,6 +3,7 @@
 # (okno ok. 25 ms), scałkowana do tabeli przesunięcia. Pełna prędkość dobrana tak, żeby taśma przejechała dokładnie
 # N wierszy (+ przeskok); N – wielokrotność 3 (płytka w oknie po spinie = ta sama co przed). Po zatrzymaniu powrót
 # z przeskoku z gasnącym drganiem (T_SETTLE). Bez losowania.
+# „Prawie trafione” (make_near): długie hamowanie coraz wolniej, przy pudle inny przeskok i szarpnięcie (ReelNearMiss).
 class_name ReelMotion
 extends RefCounted
 
@@ -12,6 +13,10 @@ const SMOOTH_N := 15  # próbek okna wygładzania
 var n := 0  # przejechane wiersze
 var t0 := 0.0  # start kolumny
 var t1 := 0.0  # zatrzymanie kolumny
+var near := false  # długie hamowanie (ReelNearMiss.DEC_S)
+var over := ReelPlay.OVERSHOOT
+var settle := ReelPlay.T_SETTLE
+var jerk := 0.0  # szarpnięcie wstecz w czasie ustania (wiersze)
 var _o: PackedFloat32Array
 var _v: PackedFloat32Array
 
@@ -24,19 +29,36 @@ static func make(col: int) -> ReelMotion:
 	return m
 
 
+## Ostatni bęben „prawie trafione”: zatrzymanie i ustanie z pokazu `p`; pudło – wychylenie w stronę linii (symbolowi
+## zabrakło pola) albo cofnięcie (symbol przejechał).
+static func make_near(col: int, p: ReelPlay) -> ReelMotion:
+	var m := ReelMotion.new()
+	m.t0 = float(col) * ReelPlay.COL_STAGGER_S
+	m.t1 = p.last_stop()
+	m.near = true
+	m.settle = p.settle_s
+	if not bool(p.near["hit"]):
+		var side := int(p.near["near"])
+		m.jerk = ReelNearMiss.JERK_PASSED if side < 0 else ReelNearMiss.JERK
+		if side > 0:
+			m.over = ReelNearMiss.OVER_SHORT
+	m._solve()
+	return m
+
+
 func _solve() -> void:
 	var a: PackedFloat32Array = _integrate(0.0)[0]
 	var a1: PackedFloat32Array = _integrate(1.0)[0]
 	var o1 := a1[a1.size() - 1]
 	var a_end := a[a.size() - 1]
 	var b := o1 - a_end  # przesunięcie = a + b·vmax
-	var raw := a_end + b * ReelPlay.VREF - ReelPlay.OVERSHOOT
+	var raw := a_end + b * ReelPlay.VREF - over
 	n = maxi(3, roundi(raw / 3.0) * 3)
-	var vmax := (float(n) + ReelPlay.OVERSHOOT - a_end) / b
+	var vmax := (float(n) + over - a_end) / b
 	var res := _integrate(vmax)
 	_o = res[0]
 	_v = res[1]
-	var err := float(n) + ReelPlay.OVERSHOOT - _o[_o.size() - 1]
+	var err := float(n) + over - _o[_o.size() - 1]
 	for i in _o.size():  # domknięcie błędu numerycznego, liniowo
 		_o[i] += err * float(i) / float(_o.size() - 1)
 
@@ -45,9 +67,15 @@ func _integrate(vmax: float) -> Array:
 	var dur := t1 - t0
 	var keys: Array[Vector2] = [Vector2(0.0, 0.0),
 		Vector2(ReelPlay.T_ANT * 0.45, -2.0 * ReelPlay.ANT_ROWS / ReelPlay.T_ANT),
-		Vector2(ReelPlay.T_ANT, 0.0), Vector2(ReelPlay.T_ANT + ReelPlay.T_ACC, vmax),
-		Vector2(dur - ReelPlay.T_DEC, vmax), Vector2(dur - ReelPlay.T_DEC * 0.45, vmax * 0.52),
-		Vector2(dur, ReelPlay.V_END)]
+		Vector2(ReelPlay.T_ANT, 0.0), Vector2(ReelPlay.T_ANT + ReelPlay.T_ACC, vmax)]
+	if near:  # coraz wolniej, płynnie do V_END
+		for i in ReelNearMiss.DEC_KEYS + 1:
+			var u := float(i) / float(ReelNearMiss.DEC_KEYS)
+			keys.append(Vector2(dur - ReelNearMiss.DEC_S * (1.0 - u),
+				lerpf(ReelNearMiss.V_END, vmax, pow(1.0 - u, ReelNearMiss.DEC_POW))))
+	else:
+		keys.append_array([Vector2(dur - ReelPlay.T_DEC, vmax), Vector2(dur - ReelPlay.T_DEC * 0.45, vmax * 0.52),
+			Vector2(dur, ReelPlay.V_END)])
 	var cnt := int(round(dur / DT)) + 1
 	var v := PackedFloat32Array()
 	v.resize(cnt)
@@ -83,10 +111,10 @@ func offset(t: float) -> float:
 		return 0.0
 	if t < t1:
 		return _sample(_o, t - t0)
-	var x := (t - t1) / ReelPlay.T_SETTLE
+	var x := (t - t1) / settle
 	if x >= 1.0:
 		return float(n)
-	return float(n) + ReelPlay.OVERSHOOT * exp(-4.2 * x) * cos(1.5 * PI * x) * (1.0 - x)
+	return float(n) + over * exp(-4.2 * x) * cos(1.5 * PI * x) * (1.0 - x) - jerk * sin(PI * x) * (1.0 - x)
 
 
 ## Prędkość (wiersze/s) w chwili t.
@@ -97,7 +125,7 @@ func speed(t: float) -> float:
 
 
 func done(t: float) -> bool:
-	return t >= t1 + ReelPlay.T_SETTLE
+	return t >= t1 + settle
 
 
 static func _sample(arr: PackedFloat32Array, t: float) -> float:

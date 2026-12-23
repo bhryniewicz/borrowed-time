@@ -5,6 +5,10 @@
 # filmie; pociągnięcia pomiędzy sonda „przewija”: w jednej klatce woła GameAPI.decide({"id": "pull_lever"}) z
 # chwilowo włączonym „Ogranicz ruch” (bez animacji) i kończy pokaz (ReelGrid.skip_play) – koszt piasku jest
 # prawdziwy (timer spada o koszt × liczba przewiniętych). Bez `--plan` – SPINS kolejnych pociągnięć.
+# `--near=hit|miss|pass|far` („prawie trafione”, ReelNearMiss): bez wstrzykiwania – sonda szuka od `--seed` w górę
+# życia, w którym prawdziwy wynik jest taki (hit – bonus; miss – symbolowi zabrakło pola, pass – przejechał o pole,
+# far – pudło bez symbolu obok), i pokazuje zwykłe pociągnięcie przed nim oraz samo „prawie trafione”.
+# `--rm` – „Ogranicz ruch”, `--after=S` – ile s po ostatnim pociągnięciu (fanfara bonusu).
 # Użycie: xvfb-run -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/reel_spin_probe.tscn --write-movie <out>.avi --fixed-fps 60 --quit-after N -- --seed=S \
 #   --plan=a,b,c
@@ -17,11 +21,16 @@ const MOVE_S := 0.6
 const AFTER_S := 1.0
 const CLICK_S := 0.12
 const END_S := 1.0
+const NEAR_SEEDS := 4000
+const NEAR_SPINS := 8  # „prawie trafione” najpóźniej w tym pociągnięciu życia (piasek)
 const REST := Vector2(1240, 640)  # kursor odpoczywa nad polem gry
 
 var _seed := 1
 var _plan: Array[int] = []
 var _plan_i := 0
+var _near := ""
+var _rm := false
+var _after := END_S
 var _lever: ReelLever
 var _reels: ReelGrid
 var _cursor: Node2D
@@ -38,11 +47,20 @@ func _ready() -> void:
 		elif a.begins_with("--plan="):
 			for x in a.get_slice("=", 1).split(",", false):
 				_plan.append(int(x))
+		elif a.begins_with("--near="):
+			_near = a.get_slice("=", 1)
+		elif a.begins_with("--after="):
+			_after = float(a.get_slice("=", 1))
+		elif a == "--rm":
+			_rm = true
 	Save.enabled = false
 	Settings.persist = false
+	if _near != "":
+		_find_near()
+	Settings.reduce_motion = _rm
 	add_child(MAIN.instantiate())
 	EventBus.reels_spun.connect(func(p: Dictionary) -> void:
-		if not Settings.reduce_motion:  # pokazane pociągnięcia (przewijane – bez wpisu)
+		if not Settings.reduce_motion or _rm:  # pokazane pociągnięcia (przewijane – bez wpisu)
 			print("reel_spin_probe: spin %d tier %d wins %s total %s" % [int(p.get("spin_n", 0)), int(p.get("tier", 0)),
 				(p.get("wins", []) as Array).map(func(w: Dictionary) -> String: return str(w.get("sym", ""))),
 				p.get("total", {})]))
@@ -99,9 +117,37 @@ func _process(delta: float) -> void:
 			if x >= 1.0:
 				_next(0 if (_spins < SPINS or not _plan.is_empty()) else 5)
 		5:
-			if _t >= END_S:
+			if _t >= _after:
 				get_tree().quit()
 	_cursor.queue_redraw()
+
+
+## Szuka życia z żądanym „prawie trafionym” (te same decyzje co w grze) → `_seed` i `_plan`.
+func _find_near() -> void:
+	for s in range(_seed, _seed + NEAR_SEEDS):
+		GameAPI.start_life({"seed": s})
+		var before_ok := false
+		for k in NEAR_SPINS:
+			if not bool(Run.reels.can_spin()["ok"]) or Run.reels.mode != ReelSystem.MODE_NORMAL:
+				break
+			var p: Dictionary = GameAPI.decide({"id": "pull_lever"}).get("result", {})
+			var n := ReelNearMiss.from_payload(p)
+			var plain := (p.get("wins", []) as Array).is_empty()
+			if before_ok and not n.is_empty() and _near_kind(n) == _near and (_near == "hit" or plain):
+				_seed = s
+				_plan.assign([k, k + 1])
+				print("reel_spin_probe: --near=%s seed %d plan %s %s" % [_near, s, _plan, n])
+				GameAPI.end_life(&"test")
+				return
+			before_ok = n.is_empty() and plain
+		GameAPI.end_life(&"test")
+	push_error("reel_spin_probe: brak wyniku --near=%s" % _near)
+
+
+static func _near_kind(n: Dictionary) -> String:
+	if bool(n["hit"]):
+		return "hit"
+	return {1: "miss", -1: "pass"}.get(int(n["near"]), "far")
 
 
 ## Przewija pociągnięcia (prawdziwe decyzje, bez animacji), aż wykonano `done` pociągnięć w tym życiu.

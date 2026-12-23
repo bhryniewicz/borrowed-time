@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dt5t24rj8a6gw"
-path="res://.godot/imported/icon_crystal_opal.png-3bbe0bb552827262d5ee93f7874d60ec.ctex"
+uid="uid://duesyvmw2p1yg"
+path="res://.godot/imported/icon_blood_s.png-ca3f003385e2d331d5768034f1a8548d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ui/icon_crystal_opal.png"
-dest_files=["res://.godot/imported/icon_crystal_opal.png-3bbe0bb552827262d5ee93f7874d60ec.ctex"]
+source_file="res://assets/sprites/v3/cellar/icon_blood_s.png"
+dest_files=["res://.godot/imported/icon_blood_s.png-ca3f003385e2d331d5768034f1a8548d.ctex"]
 
 [params]
 

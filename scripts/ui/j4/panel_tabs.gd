@@ -75,6 +75,7 @@ func _ready() -> void:
 	for sig: StringName in [&"reels_spun", &"reels_bonus_spun", &"pause_changed"]:
 		if EventBus.has_signal(sig):
 			EventBus.connect(sig, _on_block_check)
+	add_to_group(ReelNearMiss.SECRET_GROUP)
 	TabBits.watch(_on_state)
 	refresh()
 
@@ -197,7 +198,7 @@ func _on_block_check(_p: Dictionary) -> void:
 ## Stan przycisków: nieaktywny, dopóki scena zakładki nie istnieje albo `blocked()`; MACHINES – bez
 ## znacznika (22.12.2026), tylko światło przy nowym schemacie; ALEMBIC – komora gotowa do zebrania.
 func refresh() -> void:
-	var block := blocked() != "" and _screen == null
+	var block := blocked() != "" and _screen == null and not ReelNearMiss.secret  # wynik jeszcze ukryty
 	var alive := Run.is_alive
 	for t: Array in TABS:
 		var b := button(t[0])

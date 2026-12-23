@@ -6,6 +6,7 @@
 # Kolejność: bębny stają STOPS_S (od lewej) → po WIN_DELAY_S pokazy wygranych po kolei (wpis `wins` = jeden pokaz;
 # 2,0 s przy jednej wygranej, 1,5 s przy kilku) → faza sumy TOTAL_S[tier] (licznik dolicza; tier 3 – Wielki Strzał).
 # UI nic nie liczy: kwoty, linie, pola i tier są z payloadu.
+# „Prawie trafione” (bonus o jeden symbol, `near`): ostatni bęben staje później – stałe w ReelNearMiss.
 class_name ReelPlay
 extends RefCounted
 
@@ -81,6 +82,12 @@ var board_big := false  # 2 linie naraz w polu wygranych (wygrane v2) – bez pe
 ## wejście w bonus (autor 19.12.2026: „wybuch 1 i 2 wybuch dla ostatecznej próby”): z pokazu zostaje tylko zalążek
 ## (wybuch 1) i klatki uderzeniowe (wybuch 2) – bez linii i podliczania; koniec pociągnięcia = wybuch 2
 var bonus_entry := false
+## chwile zatrzymania bębnów tego pociągnięcia (respin – ostatnia pozycja) i ustanie ostatniego
+var stops: Array[float] = STOPS_S.duplicate()
+var settle_s := T_SETTLE
+## „prawie trafione” (ReelNearMiss.from_payload; {} – nie zachodzi); `near_slow` – z wydłużonym ostatnim bębnem
+var near := {}
+var near_slow := false
 
 
 static func from_payload(p: Dictionary) -> ReelPlay:
@@ -93,21 +100,27 @@ static func from_payload(p: Dictionary) -> ReelPlay:
 	r.big_shot = ReelBigShot._wants(p)  # wygrane v2: pełny ekran od ReelWinFx.FULLSCREEN_MIN_LINES linii
 	r.board_big = BOARD_BIG_ON and not r.big_shot and r.tier >= 3 and str(p.get("mode", "normal")) != "bonus"
 	r.bonus_entry = r.big_shot and bool(p.get("bonus_triggered", false))
+	r.near = ReelNearMiss.from_payload(p)
+	r.near_slow = not r.near.is_empty() and not Settings.reduce_motion
+	if r.near_slow:
+		r.stops[r.stops.size() - 1] += ReelNearMiss.EXTRA_S
+		if not bool(r.near["hit"]):
+			r.settle_s = ReelNearMiss.SIGH_S
 	r._build()
 	return r
 
 
 func _build() -> void:
-	var t_stop := STOPS_S[STOPS_S.size() - 1]
+	var t_stop := last_stop()
 	if wins.is_empty():
-		end_s = t_stop + T_SETTLE
+		end_s = rest_s()
 		tw0 = end_s
 		tw1 = end_s
 		return
 	var huge := _huge()
 	show_s = BIG_LINE_S if big_shot or board_big else (SHOW_SINGLE_S if wins.size() == 1
 		else (SHOW_MULTI_S if not huge else (HUGE_LINE_MANY_S if wins.size() >= HUGE_MANY else HUGE_LINE_S)))
-	var t := t_stop + WIN_DELAY_S
+	var t := t_stop + (WIN_DELAY_S if settle_s <= T_SETTLE else settle_s)
 	big_s = t
 	if bonus_entry:
 		_build_entry(t + ReelBigShot.IMPACT_AT)
@@ -145,6 +158,16 @@ func _build_entry(th: float) -> void:
 	tw0 = th
 	tw1 = th + ENTRY_END_EPS_S
 	end_s = tw1
+
+
+## Zatrzymanie ostatniego bębna.
+func last_stop() -> float:
+	return stops[stops.size() - 1]
+
+
+## Wszystkie bębny ustały (po odbiciu od zapadki).
+func rest_s() -> float:
+	return last_stop() + settle_s
 
 
 ## Wielka wygrana zwykłego spinu pokazywana bez WIELKIEGO STRZAŁU (linie po kolei, krótsza oś).

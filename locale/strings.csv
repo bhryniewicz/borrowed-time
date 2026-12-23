@@ -178,7 +178,7 @@ PERK_PACT_OF_FLESH_GIVES,"Every kill also gives +{souls} Souls, every spare +{bl
 PERK_PACT_OF_FLESH_PRICE,Sand falls {price}% faster.,Piasek sypie się {price}% szybciej.
 PERK_PACT_OF_THE_FLOCK_NAME,PACT OF THE FLOCK,PAKT TRZODY
 PERK_PACT_OF_THE_FLOCK_GIVES,"Every job starts with a helper of your choice, and you earn {pct}% more Souls.",Każde zlecenie zaczyna się z pomocnikiem do wyboru i zarabiasz {pct}% więcej Dusz.
-PERK_PACT_OF_THE_FLOCK_PRICE,"Blood Envelopes cost {price}% more, and you have {rings} ring fewer.","Koperty za Krew kosztują {price}% więcej, a pierścieni jest o {rings} mniej."
+PERK_PACT_OF_THE_FLOCK_PRICE,You have {rings} ring fewer.,Pierścieni jest o {rings} mniej.
 PERK_PACT_OF_THE_FLOCK_OPTION_FMT,HELPER · {class},POMOCNIK · {class}
 PERK_ONE_MORE_CHANCE_NAME,ONE MORE CHANCE,JESZCZE JEDNA SZANSA
 PERK_ONE_MORE_CHANCE_DESC,"Once per job, when the sand runs out, you get {s} more (on top of Borrowed Minute).","Raz na zlecenie, gdy piasek się skończy, dostajesz jeszcze {s} (niezależnie od Pożyczonej Minuty)."
@@ -390,7 +390,9 @@ UI_LOCKED,LOCKED,ZAMKNIĘTE
 UI_SPECIAL_SEAT_FMT,SPECIAL {n} / {max},SZCZEGÓLNY {n} / {max}
 UI_PLUS_PLACE,+1 PLACE ·,+1 MIEJSCE ·
 UI_VOICES_FMT,{n} / {max} VOICES,{n} / {max} GŁOSÓW
-UI_SOULS,SOULS,DUSZE
+UI_SOULS_ONE,SOULS,DUSZA
+UI_SOULS_FEW,SOULS,DUSZE
+UI_SOULS_MANY,SOULS,DUSZ
 UI_NEXT_FMT,NEXT IN {t},NASTĘPNE ZA {t}
 UI_HELPERS_RECRUITED_FMT,HELPERS RECRUITED {n},ZWERBOWANI POMOCNICY {n}
 UI_LEFT_FMT,{t} LEFT,ZOSTAŁO {t}
@@ -643,7 +645,6 @@ UI_SETTINGS_VOLUME_MASTER,MASTER,GŁOŚNOŚĆ
 UI_SETTINGS_VOLUME_MUSIC,MUSIC,MUZYKA
 UI_SETTINGS_VOLUME_SFX,EFFECTS,EFEKTY
 UI_SETTINGS_VOLUME_CLOCK,CLOCK,ZEGAR
-UI_SETTINGS_VOLUME_VOICE,DEMON'S VOICE,GŁOS DEMONA
 UI_KEY_ESC,"Menu, close a window","Menu, zamknięcie okna"
 UI_KEY_F11,Fullscreen,Pełny ekran
 UI_KEY_LMB,"Pick up the damned, drop them on a machine","Weź potępionego, połóż na Maszynie"
@@ -785,7 +786,9 @@ ACTION_TROUGH_PICK,TAKE,WEŹ
 ACTION_TROUGH_DEEPEN,DEEPEN,POGŁĘB
 ACTION_PULL_LEVER,Pull the lever,Pociągnij wajchę
 HUD_LEVER_TIP,Pull the lever,Pociągnij wajchę
-HUD_REEL_SURVIVOR_SOULS_FMT,NO ROOM FOR THE SURVIVOR · +{n} SOULS,BRAK MIEJSCA DLA OCALONEGO · +{n} DUSZ
+HUD_REEL_SURVIVOR_SOULS_ONE,NO ROOM FOR THE SURVIVOR · +{n} SOULS,BRAK MIEJSCA DLA OCALONEGO · +{n} DUSZA
+HUD_REEL_SURVIVOR_SOULS_FEW,NO ROOM FOR THE SURVIVOR · +{n} SOULS,BRAK MIEJSCA DLA OCALONEGO · +{n} DUSZE
+HUD_REEL_SURVIVOR_SOULS_MANY,NO ROOM FOR THE SURVIVOR · +{n} SOULS,BRAK MIEJSCA DLA OCALONEGO · +{n} DUSZ
 WHY_REELS_DISABLED,SLOT MACHINE OFF,AUTOMAT WYŁĄCZONY
 WHY_REELS_SURVIVOR_PENDING,CHOOSE THE SURVIVOR'S FATE,WYBIERZ LOS OCALONEGO
 WHY_REELS_BONUS_FIRST,BONUS FIRST,NAJPIERW BONUS
@@ -797,8 +800,10 @@ WHY_NO_LAST_WIN,NO WIN TO STAKE,BRAK WYGRANEJ DO POSTAWIENIA
 WHY_NO_LAST_SPIN,NO SPIN TO REWIND,BRAK SPINU DO COFNIĘCIA
 WHY_NO_CHARACTER,NO CHARACTER,BRAK POSTACI
 ACTION_REELS_SURVIVOR_PICK,Choose fate,Wybierz los
-HUD_REEL_WIN_BLOOD_FMT,+{n} BLOOD,+{n} KREW
-HUD_REEL_WIN_SOULS_FMT,+{n} SOULS,+{n} DUSZ
+HUD_REEL_WIN_BLOOD_FMT,+{n} BLOOD,+{n} KRWI
+HUD_REEL_WIN_SOULS_ONE,+{n} SOULS,+{n} DUSZA
+HUD_REEL_WIN_SOULS_FEW,+{n} SOULS,+{n} DUSZE
+HUD_REEL_WIN_SOULS_MANY,+{n} SOULS,+{n} DUSZ
 HUD_REEL_WIN_SAND_FMT,+{t},+{t}
 HUD_REEL_BIGSHOT,BIG SHOT!,WIELKI STRZAŁ!
 HUD_REEL_BIGSHOT_AMOUNT_FMT,+{n},+{n}
@@ -826,7 +831,9 @@ UI_PANEL_TAB_MACHINES,MACHINES,MASZYNY
 UI_PANEL_TAB_MACHINES_TIP,"Workshop: machines, schematics, building","Warsztat: Maszyny, schematy, budowa"
 UI_PANEL_TAB_SHOP,SHOP,SKLEP
 UI_PANEL_TAB_SHOP_TIP,The demon's wares,Towary demona
-HUD_REEL_WIN_SURVIVOR_FMT,+{n} SURVIVOR,+{n} OCALONY
+HUD_REEL_WIN_SURVIVOR_ONE,+{n} SURVIVOR,+{n} OCALONY
+HUD_REEL_WIN_SURVIVOR_FEW,+{n} SURVIVOR,+{n} OCALENI
+HUD_REEL_WIN_SURVIVOR_MANY,+{n} SURVIVOR,+{n} OCALONYCH
 HUD_REEL_CHIP_SURVIVOR_FMT,+{n},+{n}
 HUD_REEL_CHIP_COUNT_FMT,{n}×,{n}×
 HUD_REEL_FX_UNIT_BLOOD,BLOOD,KRWI
@@ -1115,3 +1122,19 @@ UI_MSHEET_FROM_BONUS,Not sold. Drops only from the bonus on the reel machine.,Ni
 UI_MSHEET_CYCLE,Cycle time,Czas cyklu
 UI_MSHEET_CYCLES,Cycles done,Cykli
 UI_MSHEET_LAST_LOOT,Last loot,Ostatni łup
+UI_MPANEL_TRAY,CRYSTAL TRAY,ZASOBNIK KRYSZTAŁÓW
+UI_MPANEL_TRAY_HINT,Point at a crystal to see what it does in this machine.,"Wskaż kryształ, żeby zobaczyć, co robi w tej Maszynie."
+UI_MPANEL_TRAY_EMPTY,The tray is empty.,Zasobnik jest pusty.
+UI_MPANEL_SOCKET_EMPTY,EMPTY SOCKET,PUSTA OPRAWA
+UI_MPANEL_SOCKET_PICK,Take a crystal from the tray.,Weź kryształ z zasobnika.
+UI_MPANEL_SOCKET_PLACE,Click the socket to set it.,"Kliknij oprawę, żeby go osadzić."
+UI_MPANEL_SOCKET_LATER,A crystal can be set once the machine stands in the cellar.,"Kryształ osadzisz, gdy Maszyna stanie w Piwnicy."
+UI_MPANEL_SOCKET_NEVER,This machine takes no crystals.,Ta Maszyna nie przyjmuje kryształów.
+UI_MPANEL_LOST,LOST ON DISMANTLE,GINIE PRZY ROZBIÓRCE
+UI_MPANEL_BROKE,The crystal shattered in the socket.,Kryształ pękł w oprawie.
+UI_MPANEL_PREV,PREVIOUS MACHINE,POPRZEDNIA MASZYNA
+UI_MPANEL_NEXT,NEXT MACHINE,NASTĘPNA MASZYNA
+UI_MPANEL_COUNT_FMT,{n} / {total},{n} / {total}
+UI_MPANEL_BACK,ALL MACHINES,WSZYSTKIE MASZYNY
+UI_MPANEL_DISMANTLE,DISMANTLE,ROZBIERZ
+UI_MPANEL_MISSING_SCRAP_FMT,MISSING {n} SCRAP,BRAKUJE {n} ZŁOMU

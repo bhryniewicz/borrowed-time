@@ -19,6 +19,13 @@ const MULT_SIGN := "×"
 const SPEC_LEN := 2
 const DECIMALS := 2
 const STAT_PREFIX := "stat:"
+## Odmiana rzeczownika przy liczbie (plural_key): progi regul PL i prog skrotu "1.1k" (UiBits.short_num).
+const PLURAL_TENS := 10
+const PLURAL_HUNDRED := 100
+const PLURAL_FEW_MIN := 2
+const PLURAL_FEW_MAX := 4
+const PLURAL_TEEN := 1
+const PLURAL_SHORT_FROM := 1000
 
 
 ## Tekst klucza `field` definicji (np. desc_key) z podstawionymi liczbami z jej desc_args.
@@ -72,6 +79,23 @@ static func value(src: Variant, holder: Variant = null) -> Variant:
 	if s.is_valid_float():
 		return float(s)
 	return DB.balance.get_value(s, null)
+
+
+## Klucz tekstu odmienionego przy liczbie n: base + _ONE (1 DUSZA) / _FEW (2–4, 22–24: DUSZE) / _MANY (0, 5+, 12–14:
+## DUSZ). Reguly PL; w EN te same trzy klucze maja swoje brzmienie. shortened = liczba na ekranie przez
+## UiBits.short_num ("1.1k") – od 1000 zawsze _MANY.
+static func plural_key(base: String, n: int, shortened: bool = false) -> String:
+	var a := absi(n)
+	if a == 1:
+		return base + "_ONE"
+	if shortened and a >= PLURAL_SHORT_FROM:
+		return base + "_MANY"
+	var last := a % PLURAL_TENS
+	@warning_ignore("integer_division")
+	var tens := a % PLURAL_HUNDRED / PLURAL_TENS
+	if last >= PLURAL_FEW_MIN and last <= PLURAL_FEW_MAX and tens != PLURAL_TEEN:
+		return base + "_FEW"
+	return base + "_MANY"
 
 
 ## Biezaca wartosc statu (po efektach zycia) albo default ze stats.json; null = stat nieznany.

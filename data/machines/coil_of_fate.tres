@@ -11,7 +11,7 @@ rule_key = "MACHINE_COIL_OF_FATE_RULE"
 desc_args = {
 "n": ["@series_size", "int"],
 "p": ["@trial_base_survive", "int"],
-"mult": ["resolve.trial_mult", "mult"]
+"mult": ["@loot_mult*resolve.trial_mult", "mult"]
 }
 family = &"trial"
 tier = 3

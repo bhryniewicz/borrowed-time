@@ -203,7 +203,7 @@ func _fill_slot(ch: Dictionary) -> void:
 				act["on"] = bool(buy.get("enabled", false))
 				act["tip"] = tr("UI_ALEMBIC_TAB_UNLOCK") if act["on"] else SurvivorBits.why(buy)
 				var souls := int((buy.get("cost", {}) as Dictionary).get("souls", 0))
-				act["tip"] = "%d %s · %s" % [souls, tr("UI_SOULS"), act["tip"]]
+				act["tip"] = "%d %s · %s" % [souls, tr(TextFmt.plural_key("UI_SOULS", souls)), act["tip"]]
 		"ready":
 			act["on"] = bool(_collect_action(idx).get("enabled", false))
 			act["tip"] = tr("UI_ALEMBIC_TAB_COLLECT")
@@ -252,7 +252,8 @@ func _collect(idx: int) -> void:
 		if str(res.get("crystal", "")) != "":
 			_gain(idx, str(res["crystal"]), "+1 %s" % SurvivorBits.result_text(str(res["crystal"])))
 		else:
-			_gain(idx, "", "+%d %s" % [int(res.get("souls", 0)), tr("UI_SOULS")])
+			var n := int(res.get("souls", 0))
+			_gain(idx, "", "+%d %s" % [n, tr(TextFmt.plural_key("UI_SOULS", n))])
 	refresh()
 
 

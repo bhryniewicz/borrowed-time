@@ -196,7 +196,7 @@ static func draw_clock(fx: ReelPowerFx) -> void:
 	var col := PanelCrest.CLASS_COL[&"clockmaker"]
 	var m := fx.grid.motion_of(fx._rew_col)
 	var off := m.offset(fx.grid.play_time()) if m != null else 0.0
-	var stop := ReelPlay.STOPS_S[ReelGrid.COLS - 1] + ReelPlay.T_SETTLE
+	var stop := ReelPlay.STOPS_S[ReelGrid.COLS - 1] + ReelPlay.T_SETTLE + fx.grid.extra_s()
 	var a := clampf(fx._rew_t / 0.12, 0.0, 1.0)
 	if fx._rew_t > stop:
 		a = clampf(1.0 - (fx._rew_t - stop) / 0.5, 0.0, 1.0)
@@ -206,7 +206,7 @@ static func draw_clock(fx: ReelPowerFx) -> void:
 	fx._add.draw_rect(r.grow(4.0), Color(col, 0.10 * a))
 	draw_dial(fx, r.get_center(), 38.0, -off * 1.4, col, a)
 	# błysk przy zatrzymaniu
-	var fl := fx._rew_t - ReelPlay.STOPS_S[ReelGrid.COLS - 1]
+	var fl := fx._rew_t - ReelPlay.STOPS_S[ReelGrid.COLS - 1] - fx.grid.extra_s()
 	if fl >= 0.0 and fl < 0.35 and not Settings.reduce_motion:
 		var u := fl / 0.35
 		fx._add.draw_rect(r.grow(10.0 * u), Color(ReelFx.lit(col), 0.4 * (1.0 - u)), false, 4.0)

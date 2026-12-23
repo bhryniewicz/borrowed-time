@@ -9,7 +9,7 @@ name_key = "MACHINE_CLOCK_COLLAR_NAME"
 desc_key = "MACHINE_CLOCK_COLLAR_DESC"
 desc_args = {
 "p": ["@trial_base_survive", "int"],
-"mult": ["resolve.trial_mult", "mult"]
+"mult": ["@loot_mult*resolve.trial_mult", "mult"]
 }
 family = &"trial"
 tier = 2

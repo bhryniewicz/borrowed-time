@@ -3,20 +3,19 @@
 # była do kupienia. Bez zapisu Meta, bez samouczka.
 # Użycie: godot --path . res://tests/scenes/machines_tab_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 3 -- [--hover=<machine_id>] [--poor] [--sweep] [--all] [--locale=pl]
-#   --hover – najechanie i klik w eksponat (wybór: scena + karta-pergamin z BUILD albo stanem bez schematu);
+#   --hover – najechanie i klik w eksponat (panel Maszyny; więcej opcji: machine_panel_probe);
 #   --build=a,b – te Maszyny stoją już w Piwnicy; --slots=n – tyle odblokowanych gniazd;
-#   --inst=<machine_id> – karta stojącej sztuki; --four=<machine_id> – jej koszt dostaje czwarty składnik (Złom);
+#   --inst=<machine_id> – panel stojącej sztuki; --four=<machine_id> – jej koszt dostaje czwarty składnik (Złom);
 #   --hot – samo najechanie, bez kliku;
 #   --all – wszystkie schematy odblokowane (komplet ikon Maszyn);
-#   --poor – bez dosypanych zasobów; --sweep (film): kursor po kilku Maszynach (najechanie, wybór), BUILD na karcie
-#   gotowej, powrót do Piwnicy.
+#   --poor – bez dosypanych zasobów; --sweep (film): kursor po kilku Maszynach (najechanie), panel gotowej,
+#   pieczątka, powrót do Piwnicy.
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
-const SWEEP := [[1.2, "hover", &"sand_cage"], [1.7, "click", &"sand_cage"], [2.9, "hover", &"iron_maiden"],
-	[3.4, "click", &"iron_maiden"], [4.6, "hover", &"great_wheel"], [5.6, "hover", &"glass_walk"],
-	[6.1, "click", &"glass_walk"], [7.4, "hover", &"key_chest"], [7.9, "click", &"key_chest"],
-	[9.2, "build", &"key_chest"], [12.0, "quit", &""]]
+const SWEEP := [[1.2, "hover", &"sand_cage"], [2.3, "hover", &"iron_maiden"],
+	[3.4, "hover", &"great_wheel"], [4.4, "hover", &"key_chest"], [4.9, "click", &"key_chest"],
+	[8.0, "build", &"key_chest"], [11.5, "quit", &""]]
 
 var _hover := &""
 var _poor := false

@@ -25,6 +25,7 @@ const EDGE := 8.0  # dymek od krawędzi ekranu
 var kind := FWD
 var caption_key := ""
 var tip_at := Tip.SIDE
+var flip := false  # lustrzane odbicie grafiki (mały „następny”)
 ## Powód blokady – tekst dymku nieaktywnego przycisku.
 var caption := "":
 	set(v):
@@ -47,6 +48,13 @@ static func back(key := "UI_BACK") -> ArrowButton:
 static func back_small(key := "UI_BACK_TO_CELLAR") -> ArrowButton:
 	var b := _make(SMALL, key, "Back")
 	b.tip_at = Tip.BELOW
+	return b
+
+
+## Para małych strzałek „poprzedni / następny” (przełączanie kart); `next` – odbicie małej grafiki.
+static func step(next: bool, key: String) -> ArrowButton:
+	var b := _make(SMALL, key, "StepNext" if next else "StepPrev")
+	b.flip = next
 	return b
 
 
@@ -158,4 +166,6 @@ func _state() -> String:
 
 func _draw() -> void:
 	var id := StringName("ui_arrow_%s%s" % [kind, _state()])
+	if flip:
+		draw_set_transform(Vector2(diameter(), 0), 0.0, Vector2(-1, 1))
 	draw_texture_rect(UiAssets.texture(id), Rect2(Vector2.ZERO, Vector2.ONE * diameter()).grow(BLEED), false)

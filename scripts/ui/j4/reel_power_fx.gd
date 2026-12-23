@@ -798,14 +798,14 @@ func _timer_c() -> Vector2:
 func _tick_refund() -> void:
 	if _ref_t < 0.0:
 		return
-	if _ref_s > 0.0 and not _ref_done and (_ref_t >= REFUND_AT + GRAIN_FLY or Settings.reduce_motion):
+	if _ref_s > 0.0 and not _ref_done and (_ref_t >= _refund_at() + GRAIN_FLY or Settings.reduce_motion):
 		_ref_done = true
 		_release_held()
 		_pop.text = _plus(Hourglass.format_seconds(ceili(_ref_s)))
 		_pop.reset_size()
 		_pop.visible = true
 		_play("choir_income")
-	if _ref_t >= REFUND_AT + 1.6:
+	if _ref_t >= _refund_at() + 1.6:
 		_ref_t = -1.0
 		_pop.visible = false
 		if _spin_fx == "refund":
@@ -932,7 +932,7 @@ func _place_labels() -> void:
 	_preview_gamble()
 	# Pokutnik: +m:ss przy timerze
 	if _pop.visible:
-		var rise := 0.0 if Settings.reduce_motion else floorf((_ref_t - REFUND_AT - GRAIN_FLY) / 0.1) * 2.0
+		var rise := 0.0 if Settings.reduce_motion else floorf((_ref_t - _refund_at() - GRAIN_FLY) / 0.1) * 2.0
 		_pop.position = (_timer_c() + Vector2(-_pop.size.x * 0.5, -60.0 - rise)).round()
 
 
@@ -1013,7 +1013,7 @@ func _draw_grains() -> void:
 			var cr := grid.cell_rect(i % (ReelGrid.COLS * ReelGrid.ROWS))
 			a0 = cr.get_center() + Vector2(ReelFx._hash(i, 2) - 0.5, ReelFx._hash(i, 6) - 0.5) * cr.size * 0.5
 		var ctrl := a0.lerp(b, 0.5) + Vector2(40.0 + 50.0 * ReelFx._hash(i, 8), -30.0)
-		var st := REFUND_AT + float(i) / float(n) * 0.45
+		var st := _refund_at() + float(i) / float(n) * 0.45
 		var u := (_ref_t - st) / GRAIN_FLY
 		if u < 0.0 or u > 1.0:
 			continue
@@ -1023,7 +1023,7 @@ func _draw_grains() -> void:
 			SoftLight.disc(_add, a0, 14.0, Color(col, 0.25 * (1.0 - u / 0.25)))
 		SoftLight.disc(_add, p, 7.0, Color(col, 0.30))
 		_add.draw_circle(p, 2.0, Color(Pal.BONE_SHADE if i % 2 else Pal.FLESH, 0.9), true, -1.0, true)
-	var arr := _ref_t - REFUND_AT - GRAIN_FLY
+	var arr := _ref_t - _refund_at() - GRAIN_FLY
 	if arr >= 0.0 and arr < 0.5:
 		var v := arr / 0.5
 		_add.draw_arc(b, 20.0 + 90.0 * v, 0.0, TAU, 40, Color(col, 0.7 * (1.0 - v)), 4.0)
@@ -1046,7 +1046,12 @@ func _cells_of(wins: Array, res: String) -> Array[int]:
 
 ## Bębny stają (od reels_spun).
 func _stop_s() -> float:
-	return ReelPlay.STOPS_S[ReelGrid.COLS - 1] + ReelPlay.T_SETTLE
+	return ReelPlay.STOPS_S[ReelGrid.COLS - 1] + ReelPlay.T_SETTLE + (grid.extra_s() if grid != null else 0.0)
+
+
+## Start strugi zwrotu – po zatrzymaniu ostatniego bębna (także wydłużonego, ReelNearMiss).
+func _refund_at() -> float:
+	return REFUND_AT + (grid.extra_s() if grid != null else 0.0)
 
 
 func _ease(u: float) -> float:
@@ -1431,7 +1436,7 @@ func _grace_k() -> float:
 		return 1.0
 	if _ref_s <= 0.0:  # spin z wygraną – poświata gaśnie, gdy bębny stają
 		return 1.0 - _ease((_ref_t - _stop_s() + 0.2) / 0.5)
-	return 1.0 - _ease((_ref_t - REFUND_AT - 0.1) / 0.6)  # pusty spin – gaśnie, gdy ziarna odlecą
+	return 1.0 - _ease((_ref_t - _refund_at() - 0.1) / 0.6)  # pusty spin – gaśnie, gdy ziarna odlecą
 
 
 func _draw_grace() -> void:
@@ -1468,7 +1473,7 @@ func _finish_running() -> void:
 		_gam_t = GAMBLE_S
 		_tick_gamble()
 	if _ref_t >= 0.0:
-		_ref_t = REFUND_AT + 1.6
+		_ref_t = _refund_at() + 1.6
 		_tick_refund()
 	_release_held()
 	_cast_t = -1.0
