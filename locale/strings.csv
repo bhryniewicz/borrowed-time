@@ -261,7 +261,7 @@ COUNTER_DISCOUNT_NAME,BLEED OUT,UPUST
 COUNTER_DISCOUNT_DESC,+{sand} sand for {pct}% of your blood (at least {min}); +{step}% each time.,+{sand} piasku za {pct}% twojej Krwi (min. {min}); +{step}% za każdym razem.
 COUNTER_DISCOUNT_SAY,Bleed a little. Live a little.,Upuść trochę. Pożyj trochę.
 COUNTER_CROWD_NAME,FORGE A RING,WYKUJ PIERŚCIEŃ
-COUNTER_CROWD_DESC,"Crowd: one more ring in the wall and faster waves, but every sinner is worth less.","Tłum: jeden pierścień więcej w ścianie i szybsze fale, ale każdy grzesznik jest wart mniej."
+COUNTER_CROWD_DESC,"Crowd: one more ring in the wall and faster waves, but every Damned is worth less.","Tłum: jeden pierścień więcej w ścianie i szybsze fale, ale każdy Potępiony jest wart mniej."
 COUNTER_CROWD_SAY,"More rings, more meat. Cheaper meat.","Więcej pierścieni, więcej mięsa. Tańszego."
 COUNTER_QUARTZ_NAME,QUARTZ,KWARC
 COUNTER_QUARTZ_DESC,"+{count} quartz crystal. {n} on the shelf, fresh ones every {s}.","+{count} kryształ Kwarcu. {n} na półce, nowe co {s}."
@@ -974,7 +974,7 @@ UI_CS_PENITENT_BANE_VAL,+{pct}%,+{pct}%
 UI_CS_PENITENT_BANE_LBL,VERDICT MACHINES,MASZYNY WYROKU
 UI_CS_PENITENT_BANE_SUB,build cost,koszt budowy
 UI_CS_GAMBLER_BOON_VAL,+{pts} PTS,+{pts} PKT
-UI_CS_GAMBLER_BOON_LBL,SURVIVOR CHANCE,SZANSA NA OCALONEGO
+UI_CS_GAMBLER_BOON_LBL,TRIAL SURVIVAL,PRZEŻYCIE PRÓBY
 UI_CS_GAMBLER_BANE_VAL,+{pct}%,+{pct}%
 UI_CS_GAMBLER_BANE_LBL,SAND SPEED,TEMPO PIASKU
 UI_CS_GAMBLER_BANE_SUB,sand falls faster,sypie się szybciej

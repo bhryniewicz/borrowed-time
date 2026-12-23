@@ -4,9 +4,7 @@
 # (UiBits.short_num: 1100 → „1.1k”), dokładna wartość w podpowiedzi; rozmiar 40 → 24 (do 5 znaków w slocie 94 px).
 # Krew, Dusze, Gniazda `used/total` (zębatka; w referencji `1/4` – rekomendacja Reżysera 27.11: liczba Maszyn /
 # Gniazd, nie Złom). Podpowiedź z SAMĄ nazwą waluty
-# (Z22) + szczegóły jak dotąd (Krew: Passa i Waga). Pasek
-# Krew/Dusze i rząd małych walut
-# z v4 usunięte (§6).
+# (Z22) + dokładna wartość (Krew: także Passa). Pasek Krew/Dusze i rząd małych walut z v4 usunięte (§6).
 # 18.12.2026 (decyzje autora): ikony walut nie są już wpieczone w ramę – malowane sprite'y 22×24 ×2 (Nearest, 21
 # tokenów; od 22.12.2026 art/v3/gen_symbols_pixel.py: rysunki symboli automatu, 66×60 ×1)
 # nad slotem liczby, mniejsze niż dawne, z większym
@@ -86,8 +84,7 @@ func _make_col(key: StringName, icon: StringName, name_key: String, r: Rect2) ->
 
 func _ready() -> void:
 	for s: Signal in [EventBus.life_started, EventBus.currency_changed, EventBus.streak_changed,
-			EventBus.scales_changed, EventBus.machine_built, EventBus.machine_dismantled,
-			EventBus.scars_changed]:
+			EventBus.machine_built, EventBus.machine_dismantled, EventBus.scars_changed]:
 		s.connect(func(_p: Dictionary) -> void: _dirty = true)
 
 
@@ -147,21 +144,12 @@ func refresh() -> void:
 	_set_col(&"souls", UiBits.short_num(souls))
 	_set_col(&"slots", str(Run.slots_used))  # autor 18.12: sama liczba zajętych; limit w podpowiedzi
 	_place()
-	# Passa i strefa Wagi → podpowiedź Krwi (Q-037: mnożnik ze snapshotu)
+	# Passa → podpowiedź Krwi (Q-037: mnożnik ze snapshotu)
 	var streak: Dictionary = snap.get("streak", {})
 	var bt := "%s %d" % [tr("HUD_BLOOD"), blood]
 	if int(streak.get("level", 0)) > 0:
 		bt += "\n" + tr("HUD_STREAK_FMT").format({"m": "%.2f" % float(streak.get("mult", 1.0))})
 		bt += " · %s" % Hourglass.format_seconds(ceili(float(streak.get("left_s", 0.0))))
-	var prof: Dictionary = snap.get("profile", {})
-	var share := clampf(float(prof.get("blood_share", 0.5)), 0.0, 1.0)
-	var zone := str(prof.get("scales", "even"))
-	var zt := tr("HUD_SCALES_EVEN")
-	if zone == "bloody":
-		zt = tr("HUD_SCALES_BLOODY").format({"pct": roundi(share * 100.0)})
-	elif zone == "soulful":
-		zt = tr("HUD_SCALES_SOULFUL").format({"pct": roundi((1.0 - share) * 100.0)})
-	bt += "\n%s · %s" % [tr("HUD_SCALES"), zt]
 	(_cols[&"blood"]["box"] as Control).tooltip_text = bt
 	(_cols[&"souls"]["box"] as Control).tooltip_text = "%s %d" % [tr("HUD_SOULS"), souls]
 	(_cols[&"slots"]["box"] as Control).tooltip_text = "%s · %d/%d" % [tr("HUD_SLOTS_NAME"), Run.slots_used,

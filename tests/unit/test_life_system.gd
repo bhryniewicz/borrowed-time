@@ -112,14 +112,14 @@ func test_first_bonuses() -> void:
 	GameAPI.end_life(&"test")
 	var s := GameAPI.last_summary
 	var ids: Array = s["first_bonuses"].map(func(b: Dictionary) -> String: return b["id"])
-	assert_eq(ids, ["first_survivor", "no_wrong_currency", "three_machines"])
-	assert_eq(s["scars_bonus"], 6)
-	assert_eq(s["scar_rows"].size(), 4, "minuty + 3 premie")
+	assert_eq(ids, ["no_wrong_currency", "three_machines"], "Ocalony nie daje premii")
+	assert_eq(s["scars_bonus"], 4)
+	assert_eq(s["scar_rows"].size(), 3, "minuty + 2 premie")
 	GameAPI.start_life({"seed": 4})
 	Run.life.victims_processed = 4
 	Run.life.wrong_currency = 1
 	GameAPI.end_life(&"test")
-	assert_eq(GameAPI.last_summary["first_bonuses"], [], "zla waluta i 0 Ocalonych – bez premii")
+	assert_eq(GameAPI.last_summary["first_bonuses"], [], "zla waluta i za malo Maszyn – bez premii")
 
 
 func test_wrong_currency_counted_from_events() -> void:

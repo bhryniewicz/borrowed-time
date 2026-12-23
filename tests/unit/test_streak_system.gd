@@ -1,8 +1,11 @@
 extends GutTest
 # StreakSystem (K2, M2 §12): +1 stopien w oknie streak.window_s (dane),
 # zero po oknie bez zabojstwa, max 20, premia 5%/stopien.
+# W danych Passa jest wygaszona (max_level 0) – testy mechaniki wlaczaja ja nadpisaniem, test_off_in_data pilnuje 0.
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
+
+const MAX_LEVEL: int = 20
 
 var rec: RefCounted = null
 
@@ -11,6 +14,7 @@ func before_each() -> void:
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
+	DB.balance.override("streak.max_level", MAX_LEVEL)
 	GameAPI.start_life({"seed": 51})
 	rec = Recorder.new(["streak_changed"])
 
@@ -23,6 +27,21 @@ func _window_s() -> float:
 func after_each() -> void:
 	rec.call(&"stop")
 	GameAPI.end_life(&"test")
+	DB.reset_overrides()
+
+
+func test_off_in_data() -> void:
+	DB.reset_overrides()
+	assert_eq(int(DB.balance.get_value("streak.max_level", -1)), 0, "Passa wygaszona w danych")
+	var m := Run.machines.build(&"sand_cage", true)
+	for i in MAX_LEVEL:
+		m.victims.append(Run.victims.make_victim(&"hardened", &"plain"))
+		var o: Dictionary = Run.resolve.resolve(m)[0]
+		m.victims.clear()
+		assert_eq(int(o["blood"]), 20, "lup bez premii")
+		assert_eq(int(o["streak_level"]), 0)
+	assert_eq(Run.streak.to_json(), {"level": 0, "mult": 1.0, "bonus": 0.0, "left_s": 0.0, "max": 0})
+	assert_eq(rec.call(&"count", "streak_changed"), 0, "bez zdarzen")
 
 
 func test_increment_within_window() -> void:

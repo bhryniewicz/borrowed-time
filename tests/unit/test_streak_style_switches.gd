@@ -7,6 +7,8 @@ const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const PENANCE: StringName = &"needle_chair"
 const VERDICT: StringName = &"sand_cage"
 const LEVEL: int = 4
+## Passa wygaszona w danych (streak.max_level 0) – testy przelacznikow wlaczaja ja nadpisaniem.
+const MAX_LEVEL: int = 20
 
 var rec: RefCounted = null
 
@@ -16,6 +18,7 @@ func before_each() -> void:
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true
 	Meta.reset()
+	DB.balance.override("streak.max_level", MAX_LEVEL)
 
 
 func after_each() -> void:

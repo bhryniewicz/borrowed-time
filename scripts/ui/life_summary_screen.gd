@@ -2,12 +2,12 @@
 # Tło: `summary_bg_win` / `summary_bg_fail` wyłania się z czerni. Lewy górny róg: sztandar ZLECENIE ZAKOŃCZONE /
 # ZLECENIE ZERWANE (jeden tekst niezależnie od powodu przegranej), poza tym lewa strona pusta. Prawa: druk raportu
 # (SummarySheet) – pasek firmy `RAPORT R-<Krąg>-<poziom>` pikselowy, reszta pismem druków poziomów (DocFont):
-# czas zlecenia nabijany od zera (przy rekordzie poziomu pieczątka REKORD), 4 liczniki, tytuł PREMIA i wiersze
-# `summary.scar_rows` (bez ikon, z kropkami), suma i pole pieczątki – odcisk Undevil Inc. tylko po wygranej. Pod
-# drukiem jeden przycisk (ArrowButton → `next_life`). Dane tylko z payloadu `life_settled` (= GameAPI.last_summary) –
-# nic nie liczy. Wejście: czerń → tło → druk → przycisk. Gdy nad podsumowaniem stoi plansza odblokowania postaci,
-# wejście czeka na jej zamknięcie. Klik / Enter / Esc / Spacja w trakcie – od razu gotowy ekran; tak samo „Ogranicz
-# ruch”. Na gotowym ekranie `ui_accept` = przycisk „dalej”.
+# czas zlecenia nabijany od zera (przy rekordzie poziomu pieczątka REKORD), liczniki (zabici, Maszyny), tytuł PREMIA
+# i wiersze `summary.scar_rows` (bez ikon, z kropkami), suma i pole pieczątki – odcisk Undevil Inc. tylko
+# po wygranej. Pod drukiem jeden przycisk (ArrowButton → `next_life`). Dane tylko z payloadu `life_settled`
+# (= GameAPI.last_summary) – nic nie liczy. Wejście: czerń → tło → druk → przycisk. Gdy nad podsumowaniem stoi plansza
+# odblokowania postaci, wejście czeka na jej zamknięcie. Klik / Enter / Esc / Spacja w trakcie – od razu gotowy
+# ekran; tak samo „Ogranicz ruch”. Na gotowym ekranie `ui_accept` = przycisk „dalej”.
 class_name LifeSummaryScreen
 extends Control
 
@@ -64,8 +64,7 @@ const SHARES_BIG := Vector2(66, 66)
 const DOTS := SummaryTypewriter.DOTS
 const ROW_SUB := {"minutes": "UI_ROW_SUB_MINUTES"}
 ## [klucz, pole summary, ikona]
-const STATS := [["UI_STAT_KILLED", "kills", &"icon_kill"], ["UI_STAT_SPARED", "spared", &"icon_soul"],
-	["UI_STAT_SURVIVORS", "survivors", &"icon_helper"],
+const STATS := [["UI_STAT_KILLED", "kills", &"icon_kill"],
 	["UI_STAT_MACHINES", "machines_built", &"cog_gear_normal_installed"]]
 
 ## ANEKS „postaw premię” (SummaryGambleAnnex, propozycja 23.12.2026) – oferta z sondy `--gamble=1`; pusta = zdarzenia
@@ -300,24 +299,16 @@ func _void_field() -> void:
 	_sheet.type([l], SLOT_TOTAL_S)
 
 
-## Liczniki od marginesu do marginesu, odstępy równe.
+## Liczniki w równych kolumnach od lewego marginesu.
 func _stats() -> void:
-	var widths: Array[float] = []
-	var free := SummarySheet.TEXT_W
-	var f: Font = DocFont.REGULAR
-	for s: Array in STATS:
-		var num_w := DocFont.BOLD.get_string_size(_stat(s), HORIZONTAL_ALIGNMENT_LEFT, -1, int(T_STAT[0])).x
-		var cap_w := f.get_string_size(tr(s[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(T_CAP[0])).x
-		widths.append(STATS_ICON.size.x + STATS_GAP + ceilf(maxf(num_w, cap_w)))
-		free -= widths[-1]
-	var x := SummarySheet.TEXT_X
+	var col := floorf(SummarySheet.TEXT_W / STATS.size())
 	for i in STATS.size():
 		var s: Array = STATS[i]
+		var x := SummarySheet.TEXT_X + col * i
 		_icon(s[2], Rect2(STATS_ICON.position + Vector2(x, 0), STATS_ICON.size))
 		var tx := x + STATS_ICON.size.x + STATS_GAP
 		_sheet.type([_typed(_stat(s), T_STAT, tx, STATS_NUM_Y), _typed(tr(s[0]), T_CAP, tx, STATS_CAP_Y, Pal.SCAB)],
 			SLOT_STAT_S)
-		x = floorf(x + widths[i] + free / (STATS.size() - 1))
 
 
 func _stat(s: Array) -> String:

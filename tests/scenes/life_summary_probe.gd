@@ -5,7 +5,7 @@
 #   [--locale=pl] [--motion=reduced] [--rows=N] [--won=1] [--best=1]
 #   [--done=1] [--quit=<s>]
 #   [--center=1]
-#   --rows – ile wierszy premii (1..5, domyślnie 5); --won=1 – po wygranej (pieczątka); --best=1 – rekord czasu
+#   --rows – ile wierszy premii (1..4, domyślnie 4); --won=1 – po wygranej (pieczątka); --best=1 – rekord czasu
 #   --done=1 – od razu gotowy ekran; --quit – wyjście po s sekundach
 #   [--fail-stamp=none|torn|void] – pole pieczątki po przegranej (próbki; gra = none)
 #   [--gamble=1 --offer=double|half --pick=take|stake --result=win|lose] – aneks „postaw premię” (propozycja; w grze
@@ -16,7 +16,6 @@ extends Node
 const SCREEN := preload("res://scenes/screens/life_summary/life_summary.tscn")
 const ROWS := [
 	{"id": "minutes", "label_key": "SCARS_MINUTES_FMT", "args": {"m": 14, "k": 1.0}, "scars": 14},
-	{"id": "first_survivor", "label_key": "SCARS_BONUS_FIRST_SURVIVOR", "args": {}, "scars": 2},
 	{"id": "no_wrong_currency", "label_key": "SCARS_BONUS_NO_WRONG_CURRENCY", "args": {}, "scars": 2},
 	{"id": "three_machines", "label_key": "SCARS_BONUS_THREE_MACHINES", "args": {}, "scars": 3},
 	{"id": "found", "label_key": "SCARS_FOUND", "args": {}, "scars": 1},
@@ -79,8 +78,8 @@ func _ready() -> void:
 			"chance": int(OFFERS[offer]["chance"]), "stamp": offer, "won": result == "win"}
 	var s := SCREEN.instantiate() as LifeSummaryScreen
 	s.setup({"reason": "level_closed" if won else "sand_out", "won": won, "new_best_time": best, "circle": 1,
-		"level": 1, "time_s": 872.0, "scar_rows": rows, "scars_total": total, "kills": 128, "spared": 46,
-		"survivors": 7, "machines_built": 5})
+		"level": 1, "time_s": 872.0, "scar_rows": rows, "scars_total": total, "kills": 128,
+		"machines_built": 5})
 	add_child(s)
 	if center:
 		var holder := s.find_child("SheetHolder", true, false) as Control

@@ -238,17 +238,6 @@
     "scars_per_minute": 1.0,
     "first_bonuses": [
       {
-        "id": "first_survivor",
-        "scars": 2,
-        "label_key": "SCARS_BONUS_FIRST_SURVIVOR",
-        "when": {
-          "survivors": [
-            1,
-            null
-          ]
-        }
-      },
-      {
         "id": "no_wrong_currency",
         "scars": 2,
         "label_key": "SCARS_BONUS_NO_WRONG_CURRENCY",
@@ -417,7 +406,8 @@
     "_note": "M2 · mechaniki/02 §2.4 · K2 + D61: window_s 8 (było 4) – zatwierdzone przez autora 2026-11-02 (D66, P-023, Q-056), wartość robocza do M13 · +5%/stopień, max 20 = +100%). Zabójstwo bez Krwi (zła waluta) nie zmienia Passy – decyzja autora 2026-11-02 (Q20 B). ROBOCZE: Passa liczona przed podniesieniem stopnia",
     "window_s": 8,
     "step": 0.05,
-    "max_level": 20,
+    "max_level": 0,
+    "_note_off": "Wygaszenie 23.12.2026 (motyw Passy odchodzi razem ze starą rozgrywką): max_level 0 = Passa wyłączona – stopień nie rośnie, premia 0, brak streak_changed. Przywrócenie: 20 (= +100%).",
     "_note_q308": "Q-308 / P-099 (decyzja autora 15.11.2026: przełączniki rozdziału stylów do pomiaru Analityka) · ROBOCZE. break_on_spare: true → ocalenie (Pokuta i przeżyta Próba, także zła waluta) zeruje Passę i wygasza okno (streak_changed reason \"spare\"); false = kanon mechaniki/02 („Pokuta i ocalenie nigdy nie ruszają Passy”). · ROBOCZE",
     "break_on_spare": false,
     "_note_q322": "Q-322 / P-102 (analityk 19.11.2026, DECYZJE Propozycje: Próba zostaje w każdym runie) · ROBOCZE. break_on_spare_sources: które ocalenia zerują Passę przy break_on_spare true – \"penance\" (Pokuta), \"trial\" (przeżyta Próba). Domyślnie oba = zachowanie Q-308; [\"penance\"] = przeżyta Próba nie zrywa Passy. Bez znaczenia przy break_on_spare false",

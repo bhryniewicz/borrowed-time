@@ -77,6 +77,18 @@ func test_accept_on_ready_screen_goes_next() -> void:
 	assert_signal_emitted(s._next_btn, "pressed")
 
 
+func test_counters_killed_and_machines_only() -> void:
+	var s := _screen({"kills": 128, "spared": 46, "survivors": 7, "machines_built": 5})
+	s._finish_all()
+	var texts: Array[String] = []
+	for l: Node in s.find_children("*", "Label", true, false):
+		texts.append((l as Label).text)
+	for t: String in [tr("UI_STAT_KILLED"), tr("UI_STAT_MACHINES"), "128", "5"]:
+		assert_has(texts, t)
+	for t: String in [tr("UI_STAT_SPARED"), tr("UI_STAT_SURVIVORS"), "46", "7"]:
+		assert_does_not_have(texts, t)
+
+
 func test_single_button() -> void:
 	var s := _screen()
 	assert_eq(s.find_children("*", "BaseButton", true, false).size(), 1, "tylko „dalej”")

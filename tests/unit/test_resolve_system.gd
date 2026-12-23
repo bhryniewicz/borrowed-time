@@ -4,6 +4,9 @@ extends GutTest
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
+## Passa wygaszona w danych (streak.max_level 0) – testy Passy wlaczaja ja nadpisaniem.
+const STREAK_MAX: int = 20
+
 var rec: RefCounted = null
 
 
@@ -157,6 +160,7 @@ func test_wrong_currency_gives_nothing_but_kill_bonus() -> void:
 
 
 func test_wrong_currency_does_not_touch_streak() -> void:
+	DB.balance.override("streak.max_level", STREAK_MAX)
 	# Decyzja autora 2026-11-02 (Q20 = B): zla waluta ani nie podnosi, ani nie resetuje, ani nie odswieza okna Passy.
 	var m := _machine(&"sand_cage")
 	_run_cycle(m, &"hardened")
@@ -223,6 +227,7 @@ func test_no_sin_in_trial_chance() -> void:
 
 
 func test_streak_applied_before_increment() -> void:
+	DB.balance.override("streak.max_level", STREAK_MAX)
 	var m := _machine(&"sand_cage")
 	var blood: Array = []
 	for i in 3:
