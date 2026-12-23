@@ -68,6 +68,7 @@ var _reel_hud: ReelHud
 var _survivor_choice: ReelSurvivorChoice
 var _tabs: PanelTabs  # 3 zakładki w łukach pod licznikami (null bez slotów `tab_*`)
 var _crest: PanelCrest  # czaszka ramy w łuku nad bębnami = przycisk mocy klasy (kropki ładunku)
+var _hot: ReelHotView  # „Gorąca seria” (tylko postać z tą cechą)
 var _power_fx: ReelPowerFx  # efekty mocy klasy na maszynie
 
 
@@ -119,6 +120,9 @@ func _make_reels() -> void:
 	_lever = ReelLever.new()
 	_lever.sfx = sfx
 	add_child(_lever)
+	_hot = ReelHotView.new()  # „Gorąca seria” (Hazardzista) – pod przyciemnieniem „prawie trafione” i pokazami
+	_hot.grid = _reels
+	add_child(_hot)
 	var near := ReelNearMiss.new()  # „prawie trafione” bonusu – nad bębnami i wajchą, pod okrzykami
 	near.grid = _reels
 	near.sfx = sfx
@@ -161,6 +165,7 @@ func _make_reels() -> void:
 			_reels.skip_play())
 	# maszyna bonusowa – po sygnałach; jej komunikat przejmuje przyciemnienie Wielkiego Strzału
 	big_shot.bonus = ReelBonus.attach(self, _reels, _lever, _reel_hud, sfx, _res, _niche)
+	_hot.bonus = big_shot.bonus
 	# wybór losu Ocalonego (linia symboli `survivor`) – papirusy na środku pola gry, po pokazie i po bonusie
 	var choice_layer := CanvasLayer.new()
 	choice_layer.name = "SurvivorChoiceLayer"
@@ -195,6 +200,11 @@ func survivor_choice() -> ReelSurvivorChoice:
 ## Czaszka mocy klasy w łuku – dla sond i testów.
 func crest() -> PanelCrest:
 	return _crest
+
+
+## „Gorąca seria” na maszynie (null bez `_reels`) – dla sond i testów.
+func hot_view() -> ReelHotView:
+	return _hot
 
 
 ## Efekty mocy klasy na maszynie (null bez `_reels`) – dla sond i testów.

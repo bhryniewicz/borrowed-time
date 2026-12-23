@@ -132,6 +132,12 @@ func setup(v: Variant, list: Array) -> void:
 		_clip.size = WINDOW.size
 		_drum.size = Vector2(270, 299)
 		_drum.position = CENTER_A - WINDOW.position - (_drum.size / 2.0).floor()
+		var back := ColorRect.new()  # czarny szyb za bębnem, zanim zaciśnie się rama
+		back.color = Pal.VOID_DEEP
+		back.size = WINDOW.size
+		back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_clip.add_child(back)
+		_clip.move_child(back, 0)
 		_grab_columns()
 		_make_frame_a()
 	else:
@@ -447,7 +453,7 @@ func _draw_add() -> void:
 		for i in 12:
 			var a := TAU * i / 12.0 + _clock * 0.25
 			var w := 34.0 if i % 2 else 60.0
-			SoftLight.ray(_fx_add, c + Vector2(cos(a), sin(a)) * r * 0.25, Vector2(cos(a), sin(a)), r * (1.7 if i % 2 else 1.35),
+			SoftLight.ray(_fx_add, c + Vector2(cos(a), sin(a)) * r * 0.7, Vector2(cos(a), sin(a)), r * (1.7 if i % 2 else 1.35),
 				w * 0.4, w * r / 200.0, Color(_rare_color(), 0.34 * k))
 	if state == St.PAY and _bits.size() == 1 and not _once.has("end") and not Settings.reduce_motion:
 		SoftLight.disc(_fx_add, _bit_pos(_bits[0], _t), 150.0, Color(_rare_color(), 0.4))

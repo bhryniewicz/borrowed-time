@@ -4,7 +4,7 @@
 # do szerokości panelu – smugi, linie uderzenia i popiół nie wychodzą poza maszynę). Każdy pokaz linii ma swój okrzyk:
 # wjazd (poz. 1–2 – z lewej ze smugą krwi; 3–4 – wbicie z głębi ze smugą strupu i liniami uderzenia), rozżarzenie,
 # połysk, dryf w górę; wyjście – rozcięcie po skosie (1–2) / rozpad w popiół (3–4) przed następnym pokazem.
-# Pieczęć „×N” (eskalacja) obok słowa. Kwota – ReelWinBoard (pole u góry ekranu). Czasy z osi ReelPlay; dane tylko
+# Pieczęć „×N” (eskalacja, a w „Gorącej serii” – mnożnik wypłaty) obok słowa. Kwota – ReelWinBoard (pole u góry ekranu). Czasy z osi ReelPlay; dane tylko
 # z payloadu `reels_spun` (ReelGrid.play()) – UI nic nie liczy. „Ogranicz ruch”: zanik bez wjazdu, smug i cząstek.
 class_name ReelWinShout
 extends Control
@@ -91,6 +91,7 @@ func _begin(p: ReelPlay) -> void:
 	_parts.salt = int(p.payload.get("spin_n", 0)) + 31
 	var plan := ReelShout.plan_for(p.payload)
 	_shows.clear()
+	var hot := ReelWinBoard.hot_mult(p)
 	var n := p.shows.size()
 	for sh in p.shows:
 		var k := int(sh["k"])
@@ -102,7 +103,9 @@ func _begin(p: ReelPlay) -> void:
 		var t_x := (p.end_s - 0.05 - ex) if k == n - 1 else (float(sh["t1"]) + LEAD_S - GAP_S - ex)
 		_shows.append({"k": k, "t_s": t_s, "t_x": maxf(t_x, t_s + 0.3), "lvl": lvl, "strong": strong,
 			"res": str(ReelWinBoard.RES_KEY.get(str(sh["res"]), "blood")), "raw": str(sh["res"]),
-			"mult": int(pl.get("mult", 0))})
+			"mult": "×%d" % int(pl["mult"]) if int(pl.get("mult", 0)) >= 2 else ""})
+		if hot > 1.0:  # „Gorąca seria”: pieczęć = mnożnik tej wypłaty, nie eskalacja
+			_shows[-1]["mult"] = ReelHotView.mult_text(hot)
 	_cur = -1
 	visible = true
 
@@ -245,11 +248,11 @@ func _word_exit(strong: bool, u: float, fit: float, slot: Vector2) -> void:
 
 ## Pieczęć „×N” (eskalacja) – przy prawym górnym rogu słowa, w obrębie panelu.
 func _anim_mult(s: Dictionary, rm: bool) -> void:
-	var m := int(s["mult"])
-	if m < 2 or not ReelWinFxText.glyphs_ok("s", "×%d" % m):
+	var m := str(s["mult"])
+	if m == "" or not ReelWinFxText.glyphs_ok("s", m):
 		_mult.visible = false
 		return
-	_mult.set_row([{"glyph": "s", "text": "×%d" % m}])
+	_mult.set_row([{"glyph": "s", "text": m}])
 	var ts := _t - (float(s["t_s"]) + 0.2)
 	_mult.visible = ts >= 0.0
 	var sc := 1.15

@@ -52404,7 +52404,7 @@
       "status": "placeholder",
       "source": "art/v3/three/alembic_distill (three.js) → pack.py (23.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "Hazard Alembiku (propozycja, nie wpięte): zdjęcie na druk DESTYLUJ DALEJ (komórka 3 px)."
     },
     {

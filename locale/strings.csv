@@ -1232,3 +1232,8 @@ UI_DISTILL_YOURS,YOURS,MASZ
 UI_DISTILL_LOST,LOST,PRZEPADŁO
 UI_DISTILL_KEY_TAKE_FMT,COLLECT: {what},ODBIERZ: {what}
 UI_DISTILL_KEY_MORE_FMT,GO ON · {n}%,DALEJ · {n}%
+UI_HOT_NAME,HOT STREAK,GORĄCA SERIA
+UI_HOT_TIP,"{n} winning spins in a row light the streak. Each next win pays more Blood and Souls: from {start} up to {max}. An empty spin puts it out.","{n} wygrane zakręcenia z rzędu rozpalają serię. Każda kolejna wygrana daje więcej Krwi i Dusz: od {start} do {max}. Puste zakręcenie ją gasi."
+UI_HOT_PAY_FMT,HOT STREAK {mult}: {extra},GORĄCA SERIA {mult}: {extra}
+UI_HOT_SUM,STREAK BONUS,PREMIA Z SERII
+UI_HOT_OUT,STREAK LOST,SERIA ZGASŁA

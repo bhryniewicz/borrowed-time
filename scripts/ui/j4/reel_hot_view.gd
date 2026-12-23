@@ -1,0 +1,461 @@
+# ReelHotView – wygląd „Gorącej serii” na automacie (23.12.2026; tylko postać z tą cechą – Hazardzista).
+# Dane: snapshot `reels.hot_streak` (ReelHotStreak.to_json) – UI nic nie liczy i nie słucha reels_hot_*: przychodzą od
+# razu po pociągnięciu. Stan na maszynie (`shown`) zmienia się dopiero po pokazie zakręcenia (ReelNearMiss.secret,
+# ReelGrid.busy) – do tej chwili panel wygląda tak samo przy każdym wyniku.
+# * progiem pod bębnami biegnie tabliczka GORĄCA SERIA z żarnikami po bokach: jeden żarnik na wygraną potrzebną do serii;
+# * seria: szczeliny między kamieniami żarzą się (ReelCellShape), pod bębnami pali się ogień, na tabliczce mnożnik
+#   następnej wygranej; każdy stopień goręcej (scab → blood → alarm → bone), wyższy ogień i iskry w szczelinach;
+# * koniec: żar gaśnie od góry, dym, na tabliczce premia z całej serii (`series_extra`).
+# Gruby piksel 3 px, płaskie Pal.*, ruch klatkami FPS. „Ogranicz ruch”: stany bez ruchu, bez iskier i dymu.
+# W maszynie bonusowej (inna rama) całość schowana; zmiana stanu czeka na powrót zwykłych bębnów.
+class_name ReelHotView
+extends Control
+
+enum Fx { NONE, START, STEP, END }
+
+const PX := 3.0
+const FPS := 12.0
+## tabliczka na progu ramy (px panelu v6)
+const PLAQUE_C := Vector2(259, 592)
+const PLAQUE_H := 30.0
+const LAMP := 24.0  # żarnik 8 × 8 komórek
+const PAD := 6.0
+const NAME_PX := 16
+const MULT_PX := 32
+const MULT_POP: Array[int] = [56, 48, 40]  # rozmiary liczby po zmianie (klatka po klatce)
+const ICON := 24.0
+## ogień: podstawa i zakres nad progiem, wysokość (komórki) na stopień
+const FIRE := Rect2(108, 579, 303, 0)
+const FIRE_H: Array[float] = [0.0, 3.0, 5.0, 7.0, 10.0]
+const HEATS := 4  # stopnie wyglądu; więcej stopni w danych rozkłada się na te cztery
+## szczeliny pionowe (x), którymi lecą iskry
+const GAPS: Array[float] = [108.0, 207.0, 306.0, 408.0]
+const SPARKS_TOP := 236.0
+# --- czasy (s) ---
+const ROW_LAG_S := 0.13  # żar idzie rzędami: start od dołu, koniec od góry
+const ROW_IN_S := 0.20
+const ROW_OUT_S := 0.45
+const START_S := 0.9
+const STEP_S := 0.6
+const END_S := 2.6
+const SMOKE_S := 1.5
+const LAMP_S := 0.35  # błysk zapalanego żarnika
+const HIDE_S := 0.25
+const SHOW_DIM := 0.55  # żar słabszy w czasie pokazu linii – symbole ważniejsze
+const SMOKE_N := 26
+const BURST_N := 22
+
+const SND_START := "hot_start"
+const SND_STEP := "hot_step"
+const SND_END := "hot_end"
+
+## barwy stopnia: [szczelina, brzeg kamienia, ogień zewn., środek, rdzeń, ramka i liczba]
+const COLS: Array[Array] = [
+	[Pal.INK, Pal.INK, Pal.INK, Pal.INK, Pal.INK, Pal.ASH_LIGHT],
+	[Pal.SCAB, Pal.SCAB_DARK, Pal.SCAB_DARK, Pal.SCAB, Pal.BLOOD, Pal.SCAB],
+	[Pal.BLOOD, Pal.SCAB, Pal.SCAB, Pal.BLOOD, Pal.ALARM, Pal.BLOOD],
+	[Pal.ALARM, Pal.BLOOD, Pal.BLOOD, Pal.ALARM, Pal.BONE_SHADE, Pal.ALARM],
+	[Pal.ALARM, Pal.ALARM, Pal.BLOOD, Pal.ALARM, Pal.BONE, Pal.BONE],
+]
+## żarnik 8 × 8: # oprawa, o wnętrze (ciemne / żar), i rdzeń żaru
+const LAMP_MAP: Array[String] = [
+	"........", ".#....#.", "##oooo##", "#ooiioo#", "#oiiiio#", "#ooiioo#", ".##oo##.", "..####..",
+]
+
+var grid: ReelGrid
+var bonus: ReelBonus
+
+## Stan na maszynie = ostatni pokazany snapshot `reels.hot_streak`.
+var shown: Dictionary = {}
+
+var _dirty := true
+var _force := true
+var _fx := Fx.NONE
+var _fx_t := 0.0
+var _lamp_t := 99.0
+var _heat := 0  # stopień wyglądu; po końcu serii zostaje na czas gaśnięcia
+var _vis := 1.0
+var _clock := 0.0
+var _frame := -1
+var _layers: Array[Control] = []
+var _hit: Control
+
+
+func _init() -> void:
+	name = "ReelHotView"
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+func _ready() -> void:
+	var add := CanvasItemMaterial.new()
+	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	_layer("Heat", _draw_heat, add)
+	_layer("Fire", _draw_fire, null)
+	_layer("Plaque", _draw_plaque, null)
+	_hit = Control.new()
+	_hit.name = "Tip"
+	_hit.mouse_filter = Control.MOUSE_FILTER_PASS
+	add_child(_hit)
+	add_to_group(ReelNearMiss.SECRET_GROUP)
+	EventBus.reels_spun.connect(func(_p: Dictionary) -> void: refresh())
+	for s: Signal in [EventBus.life_started, EventBus.life_ended, EventBus.run_loaded]:
+		s.connect(func(_p: Dictionary) -> void:
+			_force = true
+			refresh())
+	_sync()
+
+
+func _layer(n: String, f: Callable, mat: Material) -> void:
+	var l := Control.new()
+	l.name = n
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.size = ReelGrid.LAYER_SIZE
+	l.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	l.material = mat
+	l.draw.connect(f.bind(l))
+	add_child(l)
+	_layers.append(l)
+
+
+## Stan gry mógł się zmienić – przejęcie w najbliższej klatce po końcu pokazu (grupa ReelNearMiss.SECRET_GROUP).
+func refresh() -> void:
+	_dirty = true
+
+
+## Wygląd dla testów: to, co gracz może z niego odczytać.
+func look() -> Array:
+	return [visible, shown.get("wins", 0), shown.get("active", false), shown.get("level", 0), shown.get("mult", 1.0),
+		_fx, _heat, _hit.tooltip_text]
+
+
+# --- stan ---
+
+func _waiting() -> bool:
+	return ReelNearMiss.secret or (grid != null and grid.busy() and not Settings.reduce_motion) or _in_bonus()
+
+
+func _in_bonus() -> bool:
+	return bonus != null and bonus.state != ReelBonus.St.IDLE
+
+
+func _process(delta: float) -> void:
+	if _dirty and (_force or not _waiting()):
+		_sync()
+	if not visible:
+		return
+	_clock += delta
+	_lamp_t += delta
+	_fx_t += delta
+	if _fx != Fx.NONE and _fx_t >= [0.0, START_S, STEP_S, END_S][_fx]:
+		_fx = Fx.NONE
+		_heat = heat_of(shown)
+	var hide_to := 0.0 if _in_bonus() and bonus.state != ReelBonus.St.PENDING else 1.0
+	_vis = hide_to if Settings.reduce_motion else move_toward(_vis, hide_to, delta / HIDE_S)
+	_hit.visible = _vis > 0.0
+	var f := int(_clock * FPS)
+	if f != _frame:
+		_frame = f
+		for l in _layers:
+			l.queue_redraw()
+
+
+func _sync() -> void:
+	var was := shown
+	shown = {}
+	if Run.is_alive and Run.reels != null:
+		shown = Run.reels.hot.to_json(Run.reels.streak)
+	var jump := _force or not bool(was.get("available", false))
+	_dirty = false
+	_force = false
+	visible = bool(shown.get("available", false))
+	_frame = -1
+	if not visible:
+		_set_fx(Fx.NONE, 0)
+		return
+	_tip()
+	if jump:
+		_set_fx(Fx.NONE, heat_of(shown))
+		return
+	var on := bool(shown["active"])
+	if on and not bool(was["active"]):
+		_set_fx(Fx.START, heat_of(shown))
+		AudioHub.play(SND_START)
+	elif on and int(shown["level"]) > int(was["level"]):
+		_set_fx(Fx.STEP, heat_of(shown))
+		AudioHub.play(SND_STEP)
+	elif not on and bool(was["active"]):
+		_set_fx(Fx.END, _heat)
+		AudioHub.play(SND_END)
+	elif int(shown["wins"]) > int(was["wins"]) and not on:
+		_lamp_t = 0.0
+
+
+func _set_fx(fx: Fx, heat: int) -> void:
+	_fx = fx
+	_fx_t = 0.0
+	_heat = heat
+
+
+## Stopień wyglądu 0..HEATS: pierwszy stopień serii = 1, najwyższy = HEATS.
+static func heat_of(s: Dictionary) -> int:
+	if not bool(s.get("active", false)):
+		return 0
+	var top := int(s.get("max_level", 1))
+	return HEATS if top <= 1 else 1 + roundi(float(int(s["level"]) - 1) * float(HEATS - 1) / float(top - 1))
+
+
+## „×3” z mnożnika.
+static func mult_text(m: float) -> String:
+	return "×%s" % DB.whole_num(m)
+
+
+func _tip() -> void:
+	_hit.tooltip_text = "%s\n%s" % [tr("UI_HOT_NAME"), tr("UI_HOT_TIP").format({"n": int(shown["wins_needed"]),
+		"start": mult_text(ReelHotStreak.mult_at(1)), "max": mult_text(ReelHotStreak.mult_at(int(shown["max_level"])))})]
+
+
+# --- pomocnicze ---
+
+func _still() -> bool:
+	return Settings.reduce_motion
+
+
+func _step() -> int:
+	return 0 if _still() else maxi(_frame, 0)
+
+
+## Siła żaru w rzędzie `row` 0..1 (start od dołu, koniec od góry).
+func _row_k(row: int) -> float:
+	if _still():
+		return 0.0 if _fx == Fx.END else 1.0
+	match _fx:
+		Fx.START:
+			return clampf((_fx_t - ROW_LAG_S * float(ReelGrid.ROWS - 1 - row)) / ROW_IN_S, 0.0, 1.0)
+		Fx.END:
+			return 1.0 - clampf((_fx_t - ROW_LAG_S * float(row)) / ROW_OUT_S, 0.0, 1.0)
+	return 1.0
+
+
+func _cell(ci: Control, p: Vector2, col: Color, w := 1.0, h := 1.0) -> void:
+	ci.draw_rect(Rect2((p / PX).floor() * PX, Vector2(w, h) * PX), Color(col, _vis))
+
+
+static func _h(a: int, b: int) -> float:
+	return ReelWinFxKit.hash01(a, b)
+
+
+# --- żar w szczelinach ---
+
+func _draw_heat(ci: Control) -> void:
+	if _heat <= 0:
+		return
+	var c: Array = COLS[_heat]
+	var dim := SHOW_DIM if grid != null and grid.busy() and not grid.spinning else 1.0
+	var flash := 0.0
+	if _fx == Fx.START or _fx == Fx.STEP:
+		flash = 0.0 if _still() else 1.0 - clampf(_fx_t / 0.4, 0.0, 1.0)
+	for i in ReelGrid.COLS * ReelGrid.ROWS:
+		var row := i / ReelGrid.COLS
+		var k := _row_k(row) * dim * _vis
+		if k <= 0.0:
+			continue
+		var fl := 1.0 if _still() else 0.78 + 0.22 * _h(i * 7 + 1, _step() / 2)
+		ReelCellShape.draw(ci, i, ReelCellShape.Part.HALO, Color(c[0], k * fl))
+		ReelCellShape.draw(ci, i, ReelCellShape.Part.GLOW, Color(c[1], k * fl))
+		if _heat >= HEATS:
+			ReelCellShape.draw(ci, i, ReelCellShape.Part.EDGE, Color(Pal.BONE_SHADE, k * (fl - 0.4)))
+		if flash > 0.0:
+			ReelCellShape.light(ci, i, Color(Pal.BONE, 0.7 * flash * k))
+
+
+# --- ogień, iskry, dym ---
+
+func _draw_fire(ci: Control) -> void:
+	if _heat <= 0:
+		return
+	var h := FIRE_H[_heat] * _row_k(ReelGrid.ROWS - 1)
+	if _fx == Fx.STEP and not _still():
+		h += 4.0 * (1.0 - _fx_t / STEP_S)
+	if h >= 1.0:
+		_flames(ci, h)
+	if _still():
+		return
+	if _fx == Fx.END:
+		_smoke(ci)
+		return
+	_rising(ci)
+	if _fx == Fx.START or _fx == Fx.STEP:
+		_burst(ci)
+
+
+## Języki ognia: kolumny komórek, trzy płaskie odcienie.
+func _flames(ci: Control, h: float) -> void:
+	var c: Array = COLS[_heat]
+	var f := _step()
+	for x in int(FIRE.size.x / PX):
+		var wave := 0.5 + 0.5 * sin(float(x) * 0.62 + float(f) * 0.55) * cos(float(x) * 0.23 - float(f) * 0.31)
+		var n := roundi(h * (0.25 + 0.55 * wave + 0.35 * (_h(x / 2, f) - 0.35)))
+		if n <= 0:
+			continue
+		var at := FIRE.position + Vector2(float(x) * PX, 0.0)
+		for part: Array in [[c[2], n], [c[3], int(n * 0.65)], [c[4], int(n * 0.3)]]:
+			var cells := int(part[1])
+			if cells > 0:
+				_cell(ci, at - Vector2(0, float(cells) * PX), part[0], 1.0, float(cells))
+
+
+## Iskry unoszące się szczelinami (od drugiego stopnia).
+func _rising(ci: Control) -> void:
+	var c: Array = COLS[_heat]
+	var n := (_heat - 1) * 6
+	for i in n:
+		var life := 1.4 + 1.2 * _h(i, 3)
+		var t := _clock / life + _h(i, 5)
+		var u := fposmod(t, 1.0)
+		var turn := int(floorf(t))
+		var y := lerpf(FIRE.position.y, SPARKS_TOP + 180.0 * _h(i, turn), u)
+		var x := GAPS[int(_h(i * 3, turn) * 3.99)] + 5.0 * sin(u * 9.0 + float(i))
+		_cell(ci, Vector2(x, y), c[4] if u < 0.35 else (c[3] if u < 0.7 else c[2]))
+
+
+## Wyrzut iskier z tabliczki (start, kolejny stopień).
+func _burst(ci: Control) -> void:
+	var c: Array = COLS[_heat]
+	for i in BURST_N + _heat * 5:
+		var life := 0.35 + 0.45 * _h(i, 11)
+		if _fx_t >= life:
+			continue
+		var u := _fx_t / life
+		var v := Vector2((_h(i, 12) - 0.5) * 520.0, -90.0 - 260.0 * _h(i, 13))
+		var p := PLAQUE_C + Vector2((_h(i, 14) - 0.5) * 180.0, -14.0) + v * _fx_t + Vector2(0, 260.0 * _fx_t * _fx_t)
+		var big := 2.0 if _h(i, 15) > 0.7 and u < 0.5 else 1.0
+		_cell(ci, p, Pal.BONE if u < 0.3 else (c[3] if u < 0.7 else c[2]), big, big)
+
+
+## Dym po zgaszeniu: kłęby z komórek, znikają przez dither.
+func _smoke(ci: Control) -> void:
+	for i in SMOKE_N:
+		var t := _fx_t - 0.35 * _h(i, 21)
+		var life := SMOKE_S * (0.6 + 0.4 * _h(i, 22))
+		if t < 0.0 or t >= life:
+			continue
+		var u := t / life
+		var from := Vector2(lerpf(FIRE.position.x, FIRE.end.x, _h(i, 23)), FIRE.position.y - 12.0)
+		if i % 2 == 0:
+			from = Vector2(GAPS[int(_h(i, 24) * 3.99)], lerpf(260.0, 560.0, _h(i, 25)))
+		var p := ((from + Vector2(8.0 * sin(t * 3.0 + float(i)), -75.0 * t)) / PX).floor()
+		var r := 1.5 + 3.0 * u + 1.5 * _h(i, 26)
+		var col := Pal.FLESH_DARK if u < 0.12 else (Pal.ASH_LIGHT if u < 0.55 else Pal.PANEL)
+		for y in range(-int(r), int(r) + 1):
+			for x in range(-int(r), int(r) + 1):
+				if Vector2(x, y).length() > r or (u > 0.35 and (int(p.x) + x + int(p.y) + y) % 2 != 0):
+					continue
+				if u > 0.7 and (int(p.y) + y) % 2 != 0:
+					continue
+				ci.draw_rect(Rect2((p + Vector2(x, y)) * PX, Vector2(PX, PX)), Color(col, _vis))
+
+
+# --- tabliczka ---
+
+## Treść tabliczki: [{t (tekst), px, col} | {icon}].
+func _parts() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if _fx == Fx.END:
+		var sum: Dictionary = shown.get("series_extra", {})
+		for res: Array in [["blood", &"icon_blood_s"], ["souls", &"icon_soul_s"]]:
+			var n := int(sum.get(res[0], 0))
+			if n > 0:
+				out.append({"t": "+" + UiBits.short_num(n), "px": NAME_PX, "col": Pal.BONE})
+				out.append({"icon": res[1]})
+		out.push_front({"t": tr("UI_HOT_SUM" if not out.is_empty() else "UI_HOT_OUT"), "px": NAME_PX,
+			"col": Pal.FLESH})
+		return out
+	var on := bool(shown["active"])
+	var lit := int(shown["wins"]) > 0
+	out.append({"t": tr("UI_HOT_NAME"), "px": NAME_PX, "col": Pal.BONE if on else (Pal.FLESH if lit else Pal.FLESH_DARK)})
+	if on:
+		var px := MULT_PX
+		var k := int(_fx_t * FPS)
+		if (_fx == Fx.STEP or _fx == Fx.START) and not _still() and k < MULT_POP.size():
+			px = MULT_POP[k]
+		out.append({"t": mult_text(float(shown["mult"])), "px": px, "col": Pal.BONE if _heat >= HEATS or px != MULT_PX
+			else Pal.ALARM, "w_px": MULT_PX})
+	return out
+
+
+func _part_w(p: Dictionary) -> float:
+	if p.has("icon"):
+		return ICON
+	return ceilf(ReelWinFxKit.font().get_string_size(str(p["t"]), HORIZONTAL_ALIGNMENT_LEFT, -1,
+		int(p.get("w_px", p["px"]))).x)
+
+
+func _draw_plaque(ci: Control) -> void:
+	if shown.is_empty() or _vis <= 0.0:
+		return
+	var parts := _parts()
+	var lamps := int(shown["wins_needed"]) if _fx != Fx.END else 0
+	var left := (lamps + 1) / 2
+	var w := PAD * 2.0 + float(lamps) * LAMP
+	for p in parts:
+		w += _part_w(p) + PAD
+	w = ceilf(w / (PX * 2.0)) * PX * 2.0
+	var r := Rect2((PLAQUE_C - Vector2(w, PLAQUE_H) * 0.5).round(), Vector2(w, PLAQUE_H))
+	_hit.position = r.position
+	_hit.size = r.size
+	var edge: Color = COLS[_heat if _fx != Fx.END else 0][5]
+	if not _still() and (_fx == Fx.START or _fx == Fx.STEP) and int(_fx_t * FPS) % 2 == 0:
+		edge = Pal.BONE
+	ci.draw_rect(r.grow(PX), Color(Pal.INK, _vis))
+	ci.draw_rect(r, Color(edge, _vis))
+	ci.draw_rect(r.grow(-PX), Color(Pal.VOID_DEEP, _vis))
+	var x := r.position.x + PAD
+	for i in left:
+		_draw_lamp(ci, Vector2(x, r.position.y + PX), i * 2)
+		x += LAMP
+	x += PAD * 0.5
+	for p in parts:
+		_draw_part(ci, p, Vector2(x, r.get_center().y))
+		x += _part_w(p) + PAD
+	x = r.end.x - PAD - LAMP * float(lamps - left)
+	for i in lamps - left:
+		_draw_lamp(ci, Vector2(x, r.position.y + PX), i * 2 + 1)
+		x += LAMP
+
+
+func _draw_part(ci: Control, p: Dictionary, at: Vector2) -> void:
+	if p.has("icon"):
+		ci.draw_texture_rect(UiAssets.texture(p["icon"]), Rect2(at - Vector2(0, ICON * 0.5), Vector2(ICON, ICON)), false,
+			Color(1, 1, 1, _vis))
+		return
+	var f := ReelWinFxKit.font()
+	var px := int(p["px"])
+	var grow := f.get_string_size(str(p["t"]), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x - _part_w(p)
+	var pos := Vector2(at.x - grow * 0.5, at.y + float(px) * 5.0 / 16.0).round()  # wersaliki = 5/8 rozmiaru
+	ci.draw_string(f, pos + Vector2(2, 2), str(p["t"]), HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color(Pal.INK, _vis))
+	ci.draw_string(f, pos, str(p["t"]), HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color(p["col"], _vis))
+
+
+## Żarnik `i`: ciemny węgiel albo żar z płomykiem (kolejno po wygranych; w serii wszystkie).
+func _draw_lamp(ci: Control, at: Vector2, i: int) -> void:
+	var on := bool(shown["active"]) or i < int(shown["wins"])
+	var c: Array = COLS[maxi(_heat, 2)]
+	var fresh := not _still() and _lamp_t < LAMP_S and i == int(shown["wins"]) - 1
+	for y in LAMP_MAP.size():
+		for x in LAMP_MAP[y].length():
+			var ch := LAMP_MAP[y][x]
+			if ch == ".":
+				continue
+			var col := Pal.ASH_LIGHT
+			if ch == "o":
+				col = c[3] if on else Pal.SCAB_DEEP
+			elif ch == "i":
+				col = c[4] if on else Pal.SCAB_DARK
+			if fresh and ch != "#":
+				col = Pal.BONE
+			ci.draw_rect(Rect2(at + Vector2(x, y) * PX, Vector2(PX, PX)), Color(col, _vis))
+	if not on:
+		return
+	for x in 4:  # płomyk nad oprawą
+		var tall := 1 + int(_h(x + i * 5, _step()) * (3.0 if not fresh else 6.0)) + (1 if x == 1 or x == 2 else 0)
+		ci.draw_rect(Rect2(at + Vector2(2 + x, 2 - tall) * PX, Vector2(1, tall) * PX), Color(c[3], _vis))

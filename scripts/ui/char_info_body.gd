@@ -1,6 +1,6 @@
 # CharInfoBody – karta pracownika na wyborze postaci w stylu druku poziomu (LevelOrderForm): oderwana góra i dół,
 # bordowy pasek z oznaczeniem `AKTA OSOBOWE P-0<kolejność postaci>`, pismo maszynowe (DocFont) w stopniach druku
-# poziomu. Treść: moc klasy z liczbą ładunków, zalety i wady liczbami, notka.
+# poziomu. Treść: moc klasy z liczbą ładunków, zalety i wady liczbami, cecha postaci albo notka.
 # Układ rubryk (`layout`, warianty do wyboru autora 22.12.2026; papier `form_worker_<n>`, art/v3/gen_char_forms.py):
 #   1 – MOC KLASY i ŁADUNKI w jednej linii, nazwa i opis mocy, dwie kolumny zalety | wady, notka;
 #   2 – karta personalna: wiersze z etykietą po lewej (stanowisko, moc, ładunki, zalety, wady, uwagi);
@@ -26,6 +26,7 @@ const NOTE_PX := 26
 const TEXT_PX := 23
 const MIN_PX := 18
 const LINE := 26.0  # wiersz opisu
+const TRAIT_HEAD := Rect2(0, -10, 0, 34)  # nagłówek cechy względem początku notki
 
 const STAMP_ID := &"undevil_stamp"
 const STAMP_SIZE := Vector2(190, 190)  # plik kwadratowy, sam odcisk ma połowę wysokości
@@ -268,6 +269,19 @@ static func _mod_text(n: Control, m: Dictionary, at: Vector2, w: float, mid_h :=
 	col.size = Vector2(w, mid_h)
 
 
+## Dół karty: cecha postaci (`trait_name_key` / `trait_key` – np. Gorąca seria Hazardzisty), a bez cechy – notka.
+static func _tail(body: Control, c: Dictionary, r: Rect2) -> void:
+	var n := _row(body)
+	if str(c.get("trait_key", "")) == "":
+		_body_text(n, _note(c), Pal.SCAB_DEEP, r)
+		return
+	n.name = "Trait"
+	_ink(n, CharBits.tr_key(str(c["trait_name_key"])), NOTE_PX, _head_color(), Rect2(r.position + TRAIT_HEAD.position,
+		Vector2(r.size.x, TRAIT_HEAD.size.y)), true)
+	_body_text(n, CharBits.tr_key(str(c["trait_key"]), c.get("trait_args", {})), Pal.SCAB_DEEP,
+		Rect2(r.position + Vector2(0, TRAIT_HEAD.end.y), r.size))
+
+
 # --- układ 1: moc i ładunki w linii, dwie kolumny ---
 
 static func _columns(body: Control, c: Dictionary) -> void:
@@ -297,7 +311,7 @@ static func _columns(body: Control, c: Dictionary) -> void:
 			_punch(_ink(mods, str(m["val"]), VALUE_PX, _mod_color(kind), Rect2(x, 313, cw, 52), true))
 			_mod_text(mods, m, Vector2(x, 370), cw)
 		x = 320.0
-	_body_text(_row(body), _note(c), Pal.SCAB_DEEP, Rect2(X, 454, w, LINE * 5))
+	_tail(body, c, Rect2(X, 454, w, LINE * 5))
 
 
 # --- układ 2: karta personalna ---
@@ -359,7 +373,7 @@ static func _ledger(body: Control, c: Dictionary) -> void:
 		n.add_child(mark)
 		_mod_line(n, _mod(c, kind), kind, Vector2(X + 44, y), Vector2(w - 44, 70), 150)
 		y += 76.0
-	_body_text(_row(body), _note(c), Pal.SCAB_DEEP, Rect2(X, 446, w, LINE * 5))
+	_tail(body, c, Rect2(X, 446, w, LINE * 5))
 
 
 ## Znak ✓ / ✗ w kwadracie 28 px (siatka 4 px).
