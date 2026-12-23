@@ -355,14 +355,17 @@ func _make_slot(key: String, n: String) -> Dictionary:
 	return {"key": key, "ctrl": slot, "frame": fr, "halo": halo, "tint": Color.WHITE}
 
 
-## Towar w oknie ramki: ikona wpasowana w okno.
+## Towar w oknie ramki: rysunek 1:1 (ostre, równe piksele), a gdy się nie mieści – wpasowany z marginesem.
 func _art(it: Dictionary, wr: Rect2) -> Control:
 	var id := StringName(str(it["art"]))
 	if id == &"":
 		return null
-	var icon := UiAssets.boxed(id, (wr.size - ICON_INSET).round())
+	var box := UiAssets.screen_size(id)
+	if box.x > wr.size.x or box.y > wr.size.y:
+		box = (wr.size - ICON_INSET).round()
+	var icon := UiAssets.boxed(id, box)
 	icon.name = "Art"
-	icon.position = (wr.position + ICON_INSET * 0.5).round()
+	icon.position = (wr.position + (wr.size - box) * 0.5).round()
 	return icon
 
 

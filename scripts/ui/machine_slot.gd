@@ -16,7 +16,7 @@ const ICON_SRC := Rect2(1, 1, 126, 126)  # siatka 42×42 ×3 w pliku 128 px
 const ICON_AT := Vector2(40, 28)
 const ICON_KIND := 168.0  # siatka 42×42 ×4
 const ICON_CELL := 84.0  # ×2
-const GEM := Rect2(42, 56, 32, 32)  # kryształ w rogu gniazda: x od prawej krawędzi; 32 px = ikona 1:4
+const GEM := Rect2(42, 56, 36, 36)  # kryształ w rogu gniazda: x od prawej krawędzi; mały rysunek 12×12 ×3
 const STRIP := Rect2(20, 204, 208, 8)
 const PLATE := 34.0
 const BREATH := Vector2(2.4, 0.22)  # oddech światła nowego schematu: okres (s), amplituda
@@ -26,7 +26,7 @@ var state := &"empty"
 var cells := 0  # 0 – wnęka rodzaju, 1/2/4 – gniazdo Piwnicy
 var count := 0
 var lack := &""  # ikona brakującej waluty; &"slot" – brak gniazd
-var crystal := &"":  # kryształ w gnieździe Maszyny – osobny węzeł, bo ikona ma filtr z mipmapami (reszta: Nearest)
+var crystal := &"":  # kryształ w gnieździe Maszyny – osobny węzeł (rysunek dobiera UiAssets)
 	set(v):
 		if v == crystal:
 			return

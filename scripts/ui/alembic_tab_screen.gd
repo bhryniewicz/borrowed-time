@@ -263,7 +263,7 @@ func _gain(idx: int, res: String, what: String) -> void:
 	var box := UiBits.vbox(6)
 	box.name = "Gain"
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var ic := UiAssets.boxed(result_icon(res), Vector2(80, 80))
+	var ic := UiAssets.boxed(result_icon(res), Vector2(96, 96))  # skala całkowita kryształów
 	ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	box.add_child(ic)
 	var l := UiBits.label(what, &"LabelPlaque", Pal.BONE)

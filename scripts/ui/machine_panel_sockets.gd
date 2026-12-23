@@ -10,8 +10,8 @@ extends Control
 signal socket_pressed(index: int)
 
 const PX := Vector2(176, 176)
-const GEM := Vector2(104, 104)
-const FLASH := Vector2(156, 156)  # klatka taśmy błysku = 1,5 × pudełko kamienia
+const GEM := Vector2(96, 96)  # ikona 32×32 komórki → 3 px na komórkę
+const FLASH := Vector2(144, 144)  # klatka taśmy błysku = 1,5 × pudełko kamienia
 const CLAW := Vector2(40, 48)
 const CLAW_IN := 14.0  # odsunięcie zamkniętej łapy od krawędzi kołnierza
 const CLAW_OPEN := -10.0
@@ -283,15 +283,15 @@ func fly_in(i: int, id: StringName, from: Vector2, broke: bool) -> void:
 func _flash(s: Control, id: StringName, g: TextureRect) -> void:
 	g.z_index = 0
 	s.move_child(g, 2)  # pod łapami
-	var glow := LevelPaper.art(TabBackdrop.soft_disc(), Rect2(PX * 0.5 - PX * 0.75, PX * 1.5))
-	glow.modulate = Color(Pal.BONE, 0.9)
-	s.add_child(glow)
-	var tw := glow.create_tween()
-	tw.tween_property(glow, "modulate:a", 0.0, 0.4)
-	tw.tween_callback(glow.queue_free)
 	var strip := StringName("crystal_insert_%s" % id)
 	var anim := g.get_child(0) as UiAnim
 	if UiAssets.sprite_frames(strip) == null:
+		var glow := LevelPaper.art(TabBackdrop.soft_disc(), Rect2(PX * 0.5 - PX * 0.75, PX * 1.5))
+		glow.modulate = Color(Pal.BONE, 0.9)
+		s.add_child(glow)
+		var tw := glow.create_tween()
+		tw.tween_property(glow, "modulate:a", 0.0, 0.4)
+		tw.tween_callback(glow.queue_free)
 		return
 	UiAssets.show_in(g, anim, strip, FLASH)
 	g.position = (PX - FLASH) * 0.5

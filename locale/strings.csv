@@ -1138,3 +1138,55 @@ UI_MPANEL_COUNT_FMT,{n} / {total},{n} / {total}
 UI_MPANEL_BACK,ALL MACHINES,WSZYSTKIE MASZYNY
 UI_MPANEL_DISMANTLE,DISMANTLE,ROZBIERZ
 UI_MPANEL_MISSING_SCRAP_FMT,MISSING {n} SCRAP,BRAKUJE {n} ZŁOMU
+UI_SHARES_TITLE,SHARE PRICE,KURS UDZIAŁÓW
+UI_SHARES_SHEET_FMT,SHARE PRICE · SHEET {n} OF {max},NOTOWANIA · ARKUSZ {n} Z {max}
+UI_SHARES_QUOTE_NO,QUOTE 7-K,NOTOWANIE 7-K
+UI_SHARES_CARD_NO_FMT,GRANT 7-{n},PRZYDZIAŁ 7-{n}
+UI_SHARES_TO_NEXT,To the next:,Do następnego:
+UI_SHARES_ALL,ALL,KOMPLET
+UI_SHARES_NEXT,NEXT,NASTĘPNY
+UI_SHARES_FORECAST,management forecast,prognoza zarządu
+UI_SHARES_ROW_AT,Shares needed,Próg udziałów
+UI_SHARES_ROW_MISSING,Still missing,Brakuje jeszcze
+UI_SHARES_WAITING,awaiting approval,czeka na zgodę
+UI_SHARES_SECRET_KIND,CONFIDENTIAL,TAJEMNICA SŁUŻBOWA
+UI_SHARES_SECRET_NAME,???,???
+UI_SHARES_SECRET_DESC,The board reveals only the nearest grants. Earn more shares.,Zarząd ujawnia tylko najbliższe przydziały. Zdobądź więcej udziałów.
+UI_SHARES_KIND_MACHINE,MACHINE,MASZYNA
+UI_SHARES_KIND_PERSON,EMPLOYEE,PRACOWNIK
+UI_SHARES_KIND_CRYSTAL,CRYSTAL,KRYSZTAŁ
+UI_SHARES_KIND_FORM,FORM,DRUK
+UI_SHARES_KIND_SYMBOL,REEL SYMBOL,SYMBOL BĘBNÓW
+UI_SHARES_KIND_HELPER,HELPER,POMOCNIK
+UI_SHARES_KIND_JOB,NEW CIRCLE,NOWY KRĄG
+UI_SHARES_SYM_SEAL,SEAL,PIECZĘĆ
+UI_SHARES_SYM_CROWN,CROWN,KORONA
+UI_SHARES_SYM_SURVIVOR,THE SPARED,OCALONY
+UI_SHARES_D_NEEDLE_CHAIR,Every confession hurts a little. Souls go up.,Każda spowiedź trochę boli. Dusze rosną.
+UI_SHARES_D_BUTCHER,Knows where to cut. The company asks no questions.,"Wie, gdzie ciąć. Firma nie zadaje pytań."
+UI_SHARES_D_GARNET,"Set in a Machine, it squeezes more out of every cycle.",Osadzony w Maszynie wyciska więcej z każdego cyklu.
+UI_SHARES_D_IRON_MAIDEN,Closes from both sides. Complaints not accepted.,Zamyka się z obu stron. Reklamacji nie przyjmujemy.
+UI_SHARES_D_CHEAP_ENVELOPES,A new form in the drawer. The first Envelope is on us.,Nowy druk w szufladzie. Pierwsza Koperta na koszt firmy.
+UI_SHARES_D_SEAL,A wax seal joins the reels.,Na bębny wchodzi woskowa pieczęć.
+UI_SHARES_D_PENITENT,Applied on his own. Asked for the worst hours.,Zgłosił się sam. Poprosił o najgorsze godziny.
+UI_SHARES_D_ACID_VAT,Takes two at once and leaves no paperwork.,Bierze dwóch naraz i nie zostawia papierów.
+UI_SHARES_D_SAND_RESERVE,Approval for a little more sand at the start of a job.,Zgoda na trochę więcej piasku na początku zlecenia.
+UI_SHARES_D_CAGE_OF_SHAME,Hangs in plain sight. Everyone leaves it changed.,Wisi na widoku. Każdy wychodzi z niej odmieniony.
+UI_SHARES_D_ONYX,"A risky stone: it can pay triple, it can bite.","Kamień z ryzykiem: potrafi potroić łup, potrafi ugryźć."
+UI_SHARES_D_CIRCLE_2,A client one floor below. The bedrooms need clearing.,Klient piętro niżej. Do oczyszczenia są sypialnie.
+UI_SHARES_D_FREE_REROLL,You may send one Envelope back and ask for another.,Możesz odesłać jedną Kopertę i poprosić o inną.
+UI_SHARES_D_CLOCK_COLLAR,"Tick, tock. Half of them hear the end.","Tik, tak. Połowa słyszy koniec."
+UI_SHARES_D_CONFESSOR,"A new post: a man who listens, so you do not have to.","Nowy etat: ktoś, kto słucha, żebyś ty nie musiał."
+UI_SHARES_D_GAMBLER,Paid in chips. He insisted.,Pensję bierze w żetonach. Sam nalegał.
+UI_SHARES_D_CROWN,A crown joins the reels. It changes hands quickly.,Na bębny wchodzi korona. Szybko zmienia właściciela.
+UI_SHARES_D_GREAT_WHEEL,Breaks several on one turn. Very efficient.,Łamie kilku na jednym obrocie. Bardzo wydajny.
+UI_SHARES_D_MASTERS_WORKSHOP,The Backroom gets its own budget.,Zaplecze dostaje własny budżet.
+UI_SHARES_D_BREATH_CHAMBER,Hold your breath. So do they.,Wstrzymaj oddech. Oni też.
+UI_SHARES_D_OPAL,It glows when someone dies. Nobody knows why.,"Świeci, gdy ktoś umiera. Nikt nie wie dlaczego."
+UI_SHARES_D_CIRCLE_5,A difficult client. Bring a helmet.,Trudny klient. Weź kask.
+UI_SHARES_D_BLOOD_JAR,Fills by itself. Sometimes it takes yours.,Napełnia się sam. Czasem twoją.
+UI_SHARES_D_CLOCKMAKER,He built his own assistant. The contract covers both.,Sam zbudował sobie asystenta. Umowa obejmuje obu.
+UI_SHARES_D_PACT_OF_FLESH,A strong contract. The price is in the small print.,Mocna umowa. Cena jest drobnym drukiem.
+UI_SHARES_D_SURVIVOR,One of the Spared joins the reels.,Na bębny wchodzi jeden z Ocalonych.
+UI_SHARES_D_COIL_OF_FATE,"Three seats, three endings. The order matters.","Trzy miejsca, trzy zakończenia. Liczy się kolejność."
+UI_SHARES_D_CIRCLE_9,The last floor. The client refuses to give a name.,Ostatnie piętro. Klient nie chce podać nazwiska.

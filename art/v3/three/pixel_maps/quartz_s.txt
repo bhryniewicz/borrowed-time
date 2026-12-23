@@ -1,0 +1,10 @@
+....BF....
+....BF....
+.B..bF..B.
+.bb.bF.BF.
+.bFBbFBbF.
+..bBbFbF..
+B.fBbFbf.B
+bbfbbFbfbF
+.bFbbFbFF.
+..fbFFff..

@@ -454,14 +454,30 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_crystal_icons.py (maniera ikon perków, siatka 64×64 ×2, tokeny; poprzednie: art/v3/src/crystals_stare/)",
+      "source": "art/v3/three/pixelize.py gra (render three.js → mapa pixel_maps/garnet.txt; 23.12.2026)",
       "display_scale": 0.25,
-      "filter": "linear",
+      "filter": "nearest",
       "_old_size": [
         13,
         17
       ],
-      "_old_scale": 2
+      "_old_scale": 2,
+      "small": "icon_crystal_garnet_s",
+      "note": "pixel art 32×32 komórki po 4 px pliku: 96 px na ekranie = komórka 3 px (jak Krew i Dusze); poniżej 40 px – rysunek 12×12 z pola small"
+    },
+    {
+      "id": "icon_crystal_garnet_s",
+      "file": "assets/sprites/v3/cellar/icon_crystal_garnet_s.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/three/pixelize.py gra (render three.js → mapa pixel_maps/garnet_s.txt; 23.12.2026)",
+      "note": "mały kadr (< 40 px): ceny, lista Alembiku, gniazdo w spisie; wybiera UiAssets po polu small wpisu icon_crystal_garnet"
     },
     {
       "id": "icon_helper",
@@ -1854,8 +1870,8 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "ok",
-      "source": "art/v3/gen_symbols_pixel.py --licznik (22.12.2026, ten sam rysunek co symbol automatu)",
-      "note": "trzecia ikona w ramce zasobów prawego panelu v6 (ResourceRowJ4): kowadło z młotem = Złom (autor 22.12.2026: nie zębatka); pixel art 21 tokenów, alfa 0/255, 22×20 komórek po 3 px, 1:1 jak symbole bębna",
+      "source": "art/v3/three/pixelize.py gra (render three.js → mapa pixel_maps/anvil.txt; 23.12.2026)",
+      "note": "trzecia ikona w ramce zasobów prawego panelu v6 (ResourceRowJ4): kowadło z młotem i krwią = Złom; pixel art 21 tokenów, alfa 0/255, 22×20 komórek po 3 px, kreska jak Krew i Dusze; poprzednia: art/v3/src/parts_przed_pikselem/",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -5000,15 +5016,30 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_crystal_icons.py (maniera ikon perków, siatka 64×64 ×2, tokeny; poprzednie: art/v3/src/crystals_stare/)",
-      "note": "pixel art zmniejszany z mipmapami: 32 px na ekranie = 1:4",
+      "source": "art/v3/three/pixelize.py gra (render three.js → mapa pixel_maps/quartz.txt; 23.12.2026)",
+      "note": "pixel art 32×32 komórki po 4 px pliku: 96 px na ekranie = komórka 3 px (jak Krew i Dusze); poniżej 40 px – rysunek 12×12 z pola small",
       "display_scale": 0.25,
-      "filter": "linear",
+      "filter": "nearest",
       "_old_size": [
         13,
         17
       ],
-      "_old_scale": 2
+      "_old_scale": 2,
+      "small": "icon_crystal_quartz_s"
+    },
+    {
+      "id": "icon_crystal_quartz_s",
+      "file": "assets/sprites/v3/resources/crystalQuartz_s.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/three/pixelize.py gra (render three.js → mapa pixel_maps/quartz_s.txt; 23.12.2026)",
+      "note": "mały kadr (< 40 px): ceny, lista Alembiku, gniazdo w spisie; wybiera UiAssets po polu small wpisu icon_crystal_quartz"
     },
     {
       "id": "icon_crystal_onyx",
@@ -5021,15 +5052,30 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_crystal_icons.py (maniera ikon perków, siatka 64×64 ×2, tokeny; poprzednie: art/v3/src/crystals_stare/)",
-      "note": "pixel art zmniejszany z mipmapami: 32 px na ekranie = 1:4",
+      "source": "art/v3/three/pixelize.py gra (render three.js → mapa pixel_maps/onyx.txt; 23.12.2026)",
+      "note": "pixel art 32×32 komórki po 4 px pliku: 96 px na ekranie = komórka 3 px (jak Krew i Dusze); poniżej 40 px – rysunek 12×12 z pola small",
       "display_scale": 0.25,
-      "filter": "linear",
+      "filter": "nearest",
       "_old_size": [
         13,
         17
       ],
-      "_old_scale": 2
+      "_old_scale": 2,
+      "small": "icon_crystal_onyx_s"
+    },
+    {
+      "id": "icon_crystal_onyx_s",
+      "file": "assets/sprites/v3/resources/crystalOnyx_s.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/three/pixelize.py gra (render three.js → mapa pixel_maps/onyx_s.txt; 23.12.2026)",
+      "note": "mały kadr (< 40 px): ceny, lista Alembiku, gniazdo w spisie; wybiera UiAssets po polu small wpisu icon_crystal_onyx"
     },
     {
       "id": "icon_crystal_opal",
@@ -5042,15 +5088,30 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_crystal_icons.py (maniera ikon perków, siatka 64×64 ×2, tokeny; poprzednie: art/v3/src/crystals_stare/)",
-      "note": "pixel art zmniejszany z mipmapami: 32 px na ekranie = 1:4",
+      "source": "art/v3/three/pixelize.py gra (render three.js → mapa pixel_maps/opal.txt; 23.12.2026)",
+      "note": "pixel art 32×32 komórki po 4 px pliku: 96 px na ekranie = komórka 3 px (jak Krew i Dusze); poniżej 40 px – rysunek 12×12 z pola small",
       "display_scale": 0.25,
-      "filter": "linear",
+      "filter": "nearest",
       "_old_size": [
         13,
         17
       ],
-      "_old_scale": 2
+      "_old_scale": 2,
+      "small": "icon_crystal_opal_s"
+    },
+    {
+      "id": "icon_crystal_opal_s",
+      "file": "assets/sprites/v3/resources/crystalOpal_s.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/three/pixelize.py gra (render three.js → mapa pixel_maps/opal_s.txt; 23.12.2026)",
+      "note": "mały kadr (< 40 px): ceny, lista Alembiku, gniazdo w spisie; wybiera UiAssets po polu small wpisu icon_crystal_opal"
     },
     {
       "id": "icon_confessor",
@@ -5305,9 +5366,9 @@
       ],
       "status": "placeholder",
       "source": "art/anim_v3/crystal_blysk.py z assets/sprites/v3/cellar/icon_crystal_garnet.png (23.12.2026 – ROBOCZE)",
-      "note": "kadr = kadr ikony; siatka 64×64 ×2, zmniejszana z mipmapami",
+      "note": "kadr = kadr ikony; siatka 32×32 komórki ×4 – na ekranie 96 px, komórka 3 px",
       "display_scale": 0.25,
-      "filter": "linear"
+      "filter": "nearest"
     },
     {
       "id": "crystal_glint_onyx",
@@ -5334,9 +5395,9 @@
       ],
       "status": "placeholder",
       "source": "art/anim_v3/crystal_blysk.py z assets/sprites/v3/resources/crystalOnyx.png (23.12.2026 – ROBOCZE)",
-      "note": "kadr = kadr ikony; siatka 64×64 ×2, zmniejszana z mipmapami",
+      "note": "kadr = kadr ikony; siatka 32×32 komórki ×4 – na ekranie 96 px, komórka 3 px",
       "display_scale": 0.25,
-      "filter": "linear"
+      "filter": "nearest"
     },
     {
       "id": "crystal_glint_opal",
@@ -5363,9 +5424,9 @@
       ],
       "status": "placeholder",
       "source": "art/anim_v3/crystal_blysk.py z assets/sprites/v3/resources/crystalOpal.png (23.12.2026 – ROBOCZE)",
-      "note": "kadr = kadr ikony; siatka 64×64 ×2, zmniejszana z mipmapami",
+      "note": "kadr = kadr ikony; siatka 32×32 komórki ×4 – na ekranie 96 px, komórka 3 px",
       "display_scale": 0.25,
-      "filter": "linear"
+      "filter": "nearest"
     },
     {
       "id": "crystal_glint_quartz",
@@ -5392,9 +5453,125 @@
       ],
       "status": "placeholder",
       "source": "art/anim_v3/crystal_blysk.py z assets/sprites/v3/resources/crystalQuartz.png (23.12.2026 – ROBOCZE)",
-      "note": "kadr = kadr ikony; siatka 64×64 ×2, zmniejszana z mipmapami",
+      "note": "kadr = kadr ikony; siatka 32×32 komórki ×4 – na ekranie 96 px, komórka 3 px",
       "display_scale": 0.25,
-      "filter": "linear"
+      "filter": "nearest"
+    },
+    {
+      "id": "crystal_glint_s_garnet",
+      "file": "assets/anim/crystal/crystal_glint_s_garnet.png",
+      "category": "Animacje",
+      "size": [
+        36,
+        36
+      ],
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        9,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/crystal/crystal.tres",
+      "animations": [
+        "glint_s_garnet"
+      ],
+      "status": "placeholder",
+      "source": "art/anim_v3/crystal_blysk.py z assets/sprites/v3/cellar/icon_crystal_garnet_s.png (23.12.2026 – ROBOCZE)",
+      "note": "błysk małego rysunku 12×12 ×3 – kryształ na Maszynie w Piwnicy (kadr 36 px, komórka 3 px)",
+      "display_scale": 1.0,
+      "filter": "nearest"
+    },
+    {
+      "id": "crystal_glint_s_onyx",
+      "file": "assets/anim/crystal/crystal_glint_s_onyx.png",
+      "category": "Animacje",
+      "size": [
+        36,
+        36
+      ],
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        9,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/crystal/crystal.tres",
+      "animations": [
+        "glint_s_onyx"
+      ],
+      "status": "placeholder",
+      "source": "art/anim_v3/crystal_blysk.py z assets/sprites/v3/resources/crystalOnyx_s.png (23.12.2026 – ROBOCZE)",
+      "note": "błysk małego rysunku 12×12 ×3 – kryształ na Maszynie w Piwnicy (kadr 36 px, komórka 3 px)",
+      "display_scale": 1.0,
+      "filter": "nearest"
+    },
+    {
+      "id": "crystal_glint_s_opal",
+      "file": "assets/anim/crystal/crystal_glint_s_opal.png",
+      "category": "Animacje",
+      "size": [
+        36,
+        36
+      ],
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        9,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/crystal/crystal.tres",
+      "animations": [
+        "glint_s_opal"
+      ],
+      "status": "placeholder",
+      "source": "art/anim_v3/crystal_blysk.py z assets/sprites/v3/resources/crystalOpal_s.png (23.12.2026 – ROBOCZE)",
+      "note": "błysk małego rysunku 12×12 ×3 – kryształ na Maszynie w Piwnicy (kadr 36 px, komórka 3 px)",
+      "display_scale": 1.0,
+      "filter": "nearest"
+    },
+    {
+      "id": "crystal_glint_s_quartz",
+      "file": "assets/anim/crystal/crystal_glint_s_quartz.png",
+      "category": "Animacje",
+      "size": [
+        36,
+        36
+      ],
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        9,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/crystal/crystal.tres",
+      "animations": [
+        "glint_s_quartz"
+      ],
+      "status": "placeholder",
+      "source": "art/anim_v3/crystal_blysk.py z assets/sprites/v3/resources/crystalQuartz_s.png (23.12.2026 – ROBOCZE)",
+      "note": "błysk małego rysunku 12×12 ×3 – kryształ na Maszynie w Piwnicy (kadr 36 px, komórka 3 px)",
+      "display_scale": 1.0,
+      "filter": "nearest"
     },
     {
       "id": "crystal_insert_garnet",
@@ -5425,9 +5602,9 @@
       ],
       "status": "placeholder",
       "source": "art/anim_v3/crystal_blysk.py z assets/sprites/v3/cellar/icon_crystal_garnet.png (23.12.2026 – ROBOCZE)",
-      "note": "wkładanie do oprawy; klatka = kadr ikony + 32 px z każdej strony, na ekranie pudełko 1,5 × pudełko kamienia, wspólny środek",
+      "note": "wkładanie do oprawy; klatka = kadr ikony + 8 komórek (32 px) z każdej strony, na ekranie 144 px (1,5 × pudełko kamienia), komórka 3 px, wspólny środek",
       "display_scale": 0.25,
-      "filter": "linear"
+      "filter": "nearest"
     },
     {
       "id": "crystal_insert_onyx",
@@ -5458,9 +5635,9 @@
       ],
       "status": "placeholder",
       "source": "art/anim_v3/crystal_blysk.py z assets/sprites/v3/resources/crystalOnyx.png (23.12.2026 – ROBOCZE)",
-      "note": "wkładanie do oprawy; klatka = kadr ikony + 32 px z każdej strony, na ekranie pudełko 1,5 × pudełko kamienia, wspólny środek",
+      "note": "wkładanie do oprawy; klatka = kadr ikony + 8 komórek (32 px) z każdej strony, na ekranie 144 px (1,5 × pudełko kamienia), komórka 3 px, wspólny środek",
       "display_scale": 0.25,
-      "filter": "linear"
+      "filter": "nearest"
     },
     {
       "id": "crystal_insert_opal",
@@ -5491,9 +5668,9 @@
       ],
       "status": "placeholder",
       "source": "art/anim_v3/crystal_blysk.py z assets/sprites/v3/resources/crystalOpal.png (23.12.2026 – ROBOCZE)",
-      "note": "wkładanie do oprawy; klatka = kadr ikony + 32 px z każdej strony, na ekranie pudełko 1,5 × pudełko kamienia, wspólny środek",
+      "note": "wkładanie do oprawy; klatka = kadr ikony + 8 komórek (32 px) z każdej strony, na ekranie 144 px (1,5 × pudełko kamienia), komórka 3 px, wspólny środek",
       "display_scale": 0.25,
-      "filter": "linear"
+      "filter": "nearest"
     },
     {
       "id": "crystal_insert_quartz",
@@ -5524,9 +5701,9 @@
       ],
       "status": "placeholder",
       "source": "art/anim_v3/crystal_blysk.py z assets/sprites/v3/resources/crystalQuartz.png (23.12.2026 – ROBOCZE)",
-      "note": "wkładanie do oprawy; klatka = kadr ikony + 32 px z każdej strony, na ekranie pudełko 1,5 × pudełko kamienia, wspólny środek",
+      "note": "wkładanie do oprawy; klatka = kadr ikony + 8 komórek (32 px) z każdej strony, na ekranie 144 px (1,5 × pudełko kamienia), komórka 3 px, wspólny środek",
       "display_scale": 0.25,
-      "filter": "linear"
+      "filter": "nearest"
     },
     {
       "id": "crystal_quartz_32",
@@ -5539,33 +5716,34 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_crystal_icons.py",
+      "source": "art/v3/three/pixelize.py gra (render three.js → mapa pixel_maps/quartz.txt; 23.12.2026)",
       "alias_of": "icon_crystal_quartz",
-      "note": "id z data/crystals (icon_id) – Maszyna w Piwnicy, 32×32 px",
+      "note": "id z data/crystals (icon_id) – Maszyna w Piwnicy, 32×32 px; pixel art 32×32 komórki po 4 px pliku: 96 px na ekranie = komórka 3 px (jak Krew i Dusze); poniżej 40 px – rysunek 12×12 z pola small",
       "display_scale": 0.25,
-      "filter": "linear",
+      "filter": "nearest",
       "_old_size": [
         13,
         17
       ],
-      "_old_scale": 2
+      "_old_scale": 2,
+      "small": "icon_crystal_quartz_s"
     },
     {
       "id": "crystal_quartz_16",
-      "file": "assets/sprites/v3/resources/crystalQuartz.png",
+      "file": "assets/sprites/v3/resources/crystalQuartz_s.png",
       "size": [
-        128,
-        128
+        12,
+        12
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_crystal_icons.py",
+      "source": "art/v3/three/pixelize.py gra (render three.js → mapa pixel_maps/quartz_s.txt; 23.12.2026)",
       "alias_of": "icon_crystal_quartz",
       "note": "id z data/crystals (art_id) – mała ikona 16×16 px",
-      "display_scale": 0.125,
-      "filter": "linear",
+      "display_scale": 1.0,
+      "filter": "nearest",
       "_old_size": [
         13,
         17
@@ -5583,33 +5761,34 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_crystal_icons.py",
+      "source": "art/v3/three/pixelize.py gra (render three.js → mapa pixel_maps/garnet.txt; 23.12.2026)",
       "alias_of": "icon_crystal_garnet",
-      "note": "id z data/crystals (icon_id) – Maszyna w Piwnicy, 32×32 px",
+      "note": "id z data/crystals (icon_id) – Maszyna w Piwnicy, 32×32 px; pixel art 32×32 komórki po 4 px pliku: 96 px na ekranie = komórka 3 px (jak Krew i Dusze); poniżej 40 px – rysunek 12×12 z pola small",
       "display_scale": 0.25,
-      "filter": "linear",
+      "filter": "nearest",
       "_old_size": [
         13,
         17
       ],
-      "_old_scale": 2
+      "_old_scale": 2,
+      "small": "icon_crystal_garnet_s"
     },
     {
       "id": "crystal_garnet_16",
-      "file": "assets/sprites/v3/cellar/icon_crystal_garnet.png",
+      "file": "assets/sprites/v3/cellar/icon_crystal_garnet_s.png",
       "size": [
-        128,
-        128
+        12,
+        12
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_crystal_icons.py",
+      "source": "art/v3/three/pixelize.py gra (render three.js → mapa pixel_maps/garnet_s.txt; 23.12.2026)",
       "alias_of": "icon_crystal_garnet",
       "note": "id z data/crystals (art_id) – mała ikona 16×16 px",
-      "display_scale": 0.125,
-      "filter": "linear",
+      "display_scale": 1.0,
+      "filter": "nearest",
       "_old_size": [
         13,
         17
@@ -5627,33 +5806,34 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_crystal_icons.py",
+      "source": "art/v3/three/pixelize.py gra (render three.js → mapa pixel_maps/onyx.txt; 23.12.2026)",
       "alias_of": "icon_crystal_onyx",
-      "note": "id z data/crystals (icon_id) – Maszyna w Piwnicy, 32×32 px",
+      "note": "id z data/crystals (icon_id) – Maszyna w Piwnicy, 32×32 px; pixel art 32×32 komórki po 4 px pliku: 96 px na ekranie = komórka 3 px (jak Krew i Dusze); poniżej 40 px – rysunek 12×12 z pola small",
       "display_scale": 0.25,
-      "filter": "linear",
+      "filter": "nearest",
       "_old_size": [
         13,
         17
       ],
-      "_old_scale": 2
+      "_old_scale": 2,
+      "small": "icon_crystal_onyx_s"
     },
     {
       "id": "crystal_onyx_16",
-      "file": "assets/sprites/v3/resources/crystalOnyx.png",
+      "file": "assets/sprites/v3/resources/crystalOnyx_s.png",
       "size": [
-        128,
-        128
+        12,
+        12
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_crystal_icons.py",
+      "source": "art/v3/three/pixelize.py gra (render three.js → mapa pixel_maps/onyx_s.txt; 23.12.2026)",
       "alias_of": "icon_crystal_onyx",
       "note": "id z data/crystals (art_id) – mała ikona 16×16 px",
-      "display_scale": 0.125,
-      "filter": "linear",
+      "display_scale": 1.0,
+      "filter": "nearest",
       "_old_size": [
         13,
         17
@@ -5671,33 +5851,34 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_crystal_icons.py",
+      "source": "art/v3/three/pixelize.py gra (render three.js → mapa pixel_maps/opal.txt; 23.12.2026)",
       "alias_of": "icon_crystal_opal",
-      "note": "id z data/crystals (icon_id) – Maszyna w Piwnicy, 32×32 px",
+      "note": "id z data/crystals (icon_id) – Maszyna w Piwnicy, 32×32 px; pixel art 32×32 komórki po 4 px pliku: 96 px na ekranie = komórka 3 px (jak Krew i Dusze); poniżej 40 px – rysunek 12×12 z pola small",
       "display_scale": 0.25,
-      "filter": "linear",
+      "filter": "nearest",
       "_old_size": [
         13,
         17
       ],
-      "_old_scale": 2
+      "_old_scale": 2,
+      "small": "icon_crystal_opal_s"
     },
     {
       "id": "crystal_opal_16",
-      "file": "assets/sprites/v3/resources/crystalOpal.png",
+      "file": "assets/sprites/v3/resources/crystalOpal_s.png",
       "size": [
-        128,
-        128
+        12,
+        12
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_crystal_icons.py",
+      "source": "art/v3/three/pixelize.py gra (render three.js → mapa pixel_maps/opal_s.txt; 23.12.2026)",
       "alias_of": "icon_crystal_opal",
       "note": "id z data/crystals (art_id) – mała ikona 16×16 px",
-      "display_scale": 0.125,
-      "filter": "linear",
+      "display_scale": 1.0,
+      "filter": "nearest",
       "_old_size": [
         13,
         17
@@ -5837,9 +6018,9 @@
       "frames": 1,
       "category": "Lada",
       "status": "placeholder",
-      "source": "art/v3/gen_crystal_icons.py (23.12.2026: ten sam kamień co ikona, siatka 96×96, piksel ×1)",
+      "source": "art/v3/three/pixelize.py gra (render three.js → mapa pixel_maps/quartz.txt; 23.12.2026)",
       "alias_of": "icon_crystal_quartz",
-      "note": "kryształ na półce sklepu – ten sam rysunek co icon_crystal_quartz",
+      "note": "kryształ na półce sklepu – ten sam rysunek co icon_crystal_quartz, 32×32 komórki po 3 px",
       "display_scale": 1.0,
       "filter": "nearest",
       "_old_size": [
@@ -5859,9 +6040,9 @@
       "frames": 1,
       "category": "Lada",
       "status": "placeholder",
-      "source": "art/v3/gen_crystal_icons.py (23.12.2026: ten sam kamień co ikona, siatka 96×96, piksel ×1)",
+      "source": "art/v3/three/pixelize.py gra (render three.js → mapa pixel_maps/garnet.txt; 23.12.2026)",
       "alias_of": "icon_crystal_garnet",
-      "note": "kryształ na półce sklepu – ten sam rysunek co icon_crystal_garnet",
+      "note": "kryształ na półce sklepu – ten sam rysunek co icon_crystal_garnet, 32×32 komórki po 3 px",
       "display_scale": 1.0,
       "filter": "nearest",
       "_old_size": [
@@ -51109,7 +51290,7 @@
       "file": "assets/sprites/v3/transitions/transition_drawer_still.webp",
       "size": [
         3840,
-        2160
+        1080
       ],
       "scale": 1,
       "frames": 1,
@@ -51177,7 +51358,7 @@
       "file": "assets/sprites/v3/transitions/transition_lift_still.webp",
       "size": [
         3840,
-        2160
+        1080
       ],
       "scale": 1,
       "frames": 1,
@@ -51203,6 +51384,214 @@
       "display_scale": 1.0,
       "filter": "linear",
       "note": "Winda między Kręgami: tor kartki z ekranem (liczby float32 w bajtach, nie obraz) – import bezstratny."
+    },
+    {
+      "id": "share_sheet_1",
+      "file": "assets/ui/share_track/share_sheet_1.png",
+      "size": [
+        1180,
+        760
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Kurs udziałów (propozycja): arkusz milimetrowy wykresu."
+    },
+    {
+      "id": "share_sheet_2",
+      "file": "assets/ui/share_track/share_sheet_2.png",
+      "size": [
+        1180,
+        760
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Kurs udziałów (propozycja): arkusz milimetrowy, inne brzegi."
+    },
+    {
+      "id": "share_sheet_3",
+      "file": "assets/ui/share_track/share_sheet_3.png",
+      "size": [
+        1180,
+        760
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Kurs udziałów (propozycja): arkusz milimetrowy, inne brzegi."
+    },
+    {
+      "id": "share_slip_1",
+      "file": "assets/ui/share_track/share_slip_1.png",
+      "size": [
+        160,
+        224
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Kurs udziałów (propozycja): karteczka kamienia milowego."
+    },
+    {
+      "id": "share_slip_2",
+      "file": "assets/ui/share_track/share_slip_2.png",
+      "size": [
+        160,
+        224
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Kurs udziałów (propozycja): karteczka, inny papier."
+    },
+    {
+      "id": "share_slip_3",
+      "file": "assets/ui/share_track/share_slip_3.png",
+      "size": [
+        160,
+        224
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Kurs udziałów (propozycja): karteczka, inny papier."
+    },
+    {
+      "id": "share_card",
+      "file": "assets/ui/share_track/share_card.png",
+      "size": [
+        600,
+        420
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Kurs udziałów (propozycja): karta-druk wskazanego kamienia."
+    },
+    {
+      "id": "share_quote",
+      "file": "assets/ui/share_track/share_quote.png",
+      "size": [
+        470,
+        170
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Kurs udziałów (propozycja): kwit z bieżącym kursem."
+    },
+    {
+      "id": "share_tape",
+      "file": "assets/ui/share_track/share_tape.png",
+      "size": [
+        1640,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Kurs udziałów (propozycja): taśma dalekopisu – minimapa."
+    },
+    {
+      "id": "share_stamp_en",
+      "file": "assets/ui/share_track/share_stamp_en.png",
+      "size": [
+        236,
+        62
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Kurs udziałów (propozycja): odcisk APPROVED."
+    },
+    {
+      "id": "share_stamp_pl",
+      "file": "assets/ui/share_track/share_stamp_pl.png",
+      "size": [
+        236,
+        62
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Kurs udziałów (propozycja): odcisk ZATWIERDZONO."
+    },
+    {
+      "id": "share_pin",
+      "file": "assets/ui/share_track/share_pin.png",
+      "size": [
+        39,
+        46
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Kurs udziałów (propozycja): pinezka (render three.js + tusz)."
+    },
+    {
+      "id": "share_pen",
+      "file": "assets/ui/share_track/share_pen.png",
+      "size": [
+        300,
+        247
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Kurs udziałów (propozycja): pióro we krwi – bieżący kurs (render three.js + tusz)."
     }
   ]
 }

@@ -34,3 +34,19 @@ python3 finish_parts.py /tmp/raw ../src/parts_three
 ```
 
 Pełny render: 6–8 min na wariant bez karty graficznej (`--size=512 --batches=5` – szkic w minutę).
+
+## Pikselizacja – ikony w grze (23.12.2026)
+
+Autor: gładkie rendery są za dokładne obok Krwi i Dusz. `pixelize.py` robi z renderu ikonę w ich kresce; w grze są tylko te wersje.
+
+- Wzorzec (licznik): komórka 3 px, płótno 22×20, bryła 3–5 płaskich tonów z tokenów, światło z lewej, jedna plama błysku,
+  obrys `void` 1 komórka z rogami, bez ditheringu, alfa 0/255.
+- `szkic` – ścianka = jeden ton (mediana z renderu), komórka = ścianka, która zajmuje jej najwięcej. Wynik to szkielet bryły i światła.
+- `pixel_maps/<id>.txt` – ostateczne mapy znaków, **narysowane ręcznie na szkicu** (na 20–30 komórkach automat gubi młot, fasety
+  i słoje). `_s` – osobny rysunek 12×12 na kadry poniżej 40 px. Zmiana ikony = edycja mapy.
+- `gotowe <katalog>` – PNG wszystkich map (kopia: `art/v3/src/icons_piksel/`); `gra` – prosto do `assets/` (lista `GAME`),
+  potem `godot --headless --import`.
+- Płótno kryształu 32×32 komórki ×4 = 128 px: na ekranie 96 px (komórka 3 px) – kadr musi być wielokrotnością 32.
+- Poprzednie ikony: `art/v3/src/crystals_przed_pikselem/`, `art/v3/src/parts_przed_pikselem/`. `art/v3/gen_crystal_icons.py`
+  i `gen_symbols_pixel.py --licznik` nadpisałyby nowe ikony starymi – kryształy i `cur-slots` rób już tylko stąd.
+- Nie w grze: `pile`, `cross`, `amethyst` (fiolety spoza 21 tokenów).
