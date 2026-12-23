@@ -36,7 +36,7 @@ func after_each() -> void:
 
 
 func test_keys_complete() -> void:
-	for k: String in ["content_warning_seen", "intro_seen", "window_size", "vsync", "volume_voice",
+	for k: String in ["content_warning_seen", "intro_seen", "window_size", "vsync",
 			"screen_shake", "reduce_motion", "locale", "scale_mode", "fullscreen"]:
 		assert_has(Settings.KEYS, StringName(k), k)
 	assert_eq(Settings.to_dict().size(), Settings.KEYS.size())
@@ -114,14 +114,26 @@ func test_fit_window_rect_unreachable_size_clipped() -> void:
 
 func test_volumes_clamped_and_on_bus() -> void:
 	AudioHub.ensure_buses()
-	Settings.set_value(&"volume_voice", 2.0)
-	assert_eq(Settings.volume_voice, 1.0)
+	Settings.set_value(&"volume_music", 2.0)
+	assert_eq(Settings.volume_music, 1.0)
 	Settings.set_value(&"volume_sfx", 0.5)
 	var idx := AudioServer.get_bus_index(&"SFX")
 	assert_gt(idx, 0, "szyna SFX istnieje")
 	assert_almost_eq(AudioServer.get_bus_volume_db(idx), linear_to_db(0.5), 0.01)
 	Settings.set_value(&"volume_sfx", 0.0)
 	assert_true(AudioServer.is_bus_mute(idx))
+
+
+func test_old_file_with_volume_voice_loads() -> void:
+	# 23.12.2026: ustawienie "glos demona" usuniete – stary plik wczytuje sie bez bledu, klucz ignorowany
+	var cfg := ConfigFile.new()
+	cfg.set_value("settings", "volume_voice", 0.3)
+	cfg.set_value("settings", "volume_sfx", 0.5)
+	assert_eq(cfg.save(test_cfg), OK)
+	assert_true(Settings.load_settings())
+	assert_false(Settings.KEYS.has(&"volume_voice"))
+	assert_false(Settings.to_dict().has("volume_voice"))
+	assert_eq(Settings.volume_sfx, 0.5, "pozostale klucze wczytane")
 
 
 func test_persist_immediately() -> void:

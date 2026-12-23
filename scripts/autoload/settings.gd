@@ -1,7 +1,7 @@
 # Ustawienia gracza -> user://settings.cfg (osobno od zapisu gry). Zmiana: set_value(key, v) -> stosuje od razu,
 # zapisuje plik od razu (persist) i emituje settings_changed {key, value}. Systemy nie czytaja
-# reduce_motion, screen_shake (to sprawa komponentow UI, D51); klucze spoza KEYS w starym pliku (np. tutorial_skip)
-# sa ignorowane.
+# reduce_motion, screen_shake (to sprawa komponentow UI, D51); klucze spoza KEYS w starym pliku
+# (np. tutorial_skip, volume_voice) sa ignorowane.
 # Wczytuje boot.gd, nie _ready (testy i symulacja nie dotykaja
 # pliku gracza). Ustawienia nie sa decyzja gry: UI wola set_value bezposrednio (wyjatek od GameAPI.decide, M12 §2).
 # Specyfikacja: docs/mechaniki/ustawienia_i_zapis.md §2, API.md §1.
@@ -19,13 +19,13 @@ const DEFAULT_WINDOW_SIZE := "1920x1080"
 const LOCALES: Array[String] = ["en", "pl"]
 ## Szyny audio (Audio, AudioServer) dla kluczy volume_*.
 const VOLUME_BUSES := {
-	&"volume_master": &"Master", &"volume_music": &"Music", &"volume_sfx": &"SFX", &"volume_voice": &"Voice",
+	&"volume_master": &"Master", &"volume_music": &"Music", &"volume_sfx": &"SFX",
 	&"volume_clock": &"Clock",
 }
 ## Klucze dozwolone w set_value (= nazwy pol).
 const KEYS: Array[StringName] = [
 	&"reduce_motion", &"screen_shake", &"volume_master", &"volume_music", &"volume_sfx",
-	&"volume_voice", &"volume_clock", &"locale", &"fullscreen", &"scale_mode", &"window_size", &"vsync", &"debug_log",
+	&"volume_clock", &"locale", &"fullscreen", &"scale_mode", &"window_size", &"vsync", &"debug_log",
 	&"content_warning_seen", &"intro_seen",
 ]
 
@@ -42,8 +42,6 @@ var screen_shake: bool = true
 var volume_master: float = 1.0
 var volume_music: float = 1.0
 var volume_sfx: float = 1.0
-## M12: blipy demona (szyna Voice).
-var volume_voice: float = 1.0
 ## Z18 (D211): tykanie zegara (szyna Clock) – suwak „Zegar” w Ustawieniach (AUDIO).
 var volume_clock: float = 1.0
 var locale: String = "en"
@@ -113,7 +111,6 @@ func reset() -> void:
 	volume_master = 1.0
 	volume_music = 1.0
 	volume_sfx = 1.0
-	volume_voice = 1.0
 	volume_clock = 1.0
 	locale = "en"
 	fullscreen = false
@@ -224,7 +221,7 @@ func _assign(key: StringName, value: Variant) -> void:
 		&"scale_mode":
 			var s := StringName(str(value))
 			scale_mode = s if SCALE_MODES.has(s) else &"fractional"
-		&"volume_master", &"volume_music", &"volume_sfx", &"volume_voice":
+		&"volume_master", &"volume_music", &"volume_sfx":
 			set(key, clampf(float(value), 0.0, 1.0))
 		&"locale":
 			var l := str(value)

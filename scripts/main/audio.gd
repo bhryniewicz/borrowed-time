@@ -4,7 +4,7 @@
 # audio – Audio tylko slucha EventBus i czyta stan (Hourglass.alarm, Run.is_alive) do tykania.
 # Zasady: pula balance.audio.pool_size odtwarzaczy SFX, ten sam dzwiek najwyzej co audio.throttle_ms, wlasny
 # RandomNumberGenerator (wariacja wysokosci) – nie rusza strumieni Rng gry; brakujacy plik = cisza bez bledu;
-# glosnosci = szyny Master/Music/SFX/Voice/Clock (Settings.apply_audio;
+# glosnosci = szyny Master/Music/SFX/Clock (Settings.apply_audio;
 # Clock – tykanie, Z18). Muzyka: przejscie skokami glosnosci w
 # audio.crossfade_steps krokach (bez krzywych). Spec: docs/mechaniki/ustawienia_i_zapis.md §5.
 class_name AudioHub
@@ -34,6 +34,7 @@ var _music: AudioStreamPlayer = null
 var _music_old: AudioStreamPlayer = null
 var _fade_step: int = 0
 var _fade_acc: float = 0.0
+var _music_held: bool = false
 var _streams: Dictionary = {}  # path -> AudioStream | null
 var _last_ms: Dictionary = {}  # id -> msec
 var _rng := RandomNumberGenerator.new()
@@ -171,6 +172,23 @@ func play_sound(id: String, opts: Dictionary = {}) -> bool:
 	if last_ids.size() > _pool.size():
 		last_ids.remove_at(0)
 	return true
+
+
+## Ucina grajacy dzwiek id (23.12.2026: sygnal startu przy pominieciu wejscia menu). Brak instancji / wpisu = nic.
+static func stop(id: String) -> void:
+	var snd: Variant = (DB.audio.get("sounds", {}) as Dictionary).get(id, null)
+	if instance == null or not snd is Dictionary:
+		return
+	var stream := instance._stream(str((snd as Dictionary).get("file", "")))
+	for p in instance._pool:
+		if stream != null and p.stream == stream:
+			p.stop()
+
+
+## Wstrzymuje wejscie muzyki (zostaje wyciszona, dopoki `on`) – wejscie menu: muzyka dopiero po stemplu tytulu.
+static func hold_music(on: bool) -> void:
+	if instance != null:
+		instance._music_held = on
 
 
 ## Indeks odtwarzacza z puli: pierwszy wolny od _next_player (dlugie dzwieki automatu, 3–12 s, nie sa ucinane
@@ -362,7 +380,7 @@ static func clock_audible() -> bool:
 
 func _step_fade(delta: float) -> void:
 	var steps := maxi(1, int(DB.balance.get_value("audio.crossfade_steps", 1)))
-	if _fade_step >= steps:
+	if _fade_step >= steps or _music_held:
 		return
 	_fade_acc += delta
 	var step_s := float(DB.balance.get_value("audio.crossfade_s", 0.0)) / steps

@@ -76,8 +76,6 @@ func test_volume_from_settings() -> void:
 	var idx := AudioServer.get_bus_index(&"Music")
 	assert_gt(idx, 0)
 	assert_almost_eq(AudioServer.get_bus_volume_db(idx), linear_to_db(0.25), 0.01)
-	Settings.set_value(&"volume_voice", 0.5)
-	assert_almost_eq(AudioServer.get_bus_volume_db(AudioServer.get_bus_index(&"Voice")), linear_to_db(0.5), 0.01)
 
 
 func test_no_rng_stream_used() -> void:
