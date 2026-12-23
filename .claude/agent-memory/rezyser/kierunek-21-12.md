@@ -139,3 +139,16 @@
 - Doprecyzowanie premisy (autor, 23.12): firma bierze na zlecenie budowle/miejsca i wypędza z nich wszystkie demony „lub inne rzeczy”. Miejscem zlecenia MOŻE być piekło (Kręgi), ale firma je CZYŚCI, nie zarządza nim. Lokacje nie muszą więc być tylko piekielne (budowle, krypty, katedry itd.).
 - Meta-postęp (autor, 23.12 noc): zamiast globalnych perków – punkty „udziałów” odblokowują kolejne rzeczy na OSI wyglądającej jak wykres kursu akcji firmy (linia stale w górę, ilustracja w tle). To ALTERNATYWA do obejrzenia; stary ekran globalnych perków zostaje. Zlecone Grafikowi jako sonda `share_track_probe`.
 - Światy (autor): 9 Kręgów piekła zostaje jako PIERWSZE zlecenie („akurat trafiło nam się piekło”), schodzimy coraz niżej; potem Czyściec, może Niebo i inne, mniej znane zaświaty z różnych wierzeń. Teczki autor chce zachować, ale w innej roli niż wybór poziomu – do wymyślenia. Rozgrywka to najważniejsza decyzja, „możliwe, że powinna być pierwsza”.
+
+## Odpowiedzi autora na stare pytania (23.12.2026, noc)
+- Druki wyboru (los Ocalonego, perk, dekret): pole stempla na środku jak jest; KLIK W CAŁY DRUK wybiera; jedyną animacją jest STEMPEL.
+- Akta – Reset: pole papierowe, nie kamień. Karta pracownika: autor chce zobaczyć obie wersje (mono / kolor nagłówków i liczby ładunków).
+- Raport przegranej: autor nie wiedział, o co chodzi w pytaniu o pieczęć – dostaje wyjaśnienie i 3 warianty do obejrzenia.
+- Krąg 9: tło do wymiany – autor sam wygeneruje nowe tło. Autor przemalowuje też 9 grafik Kręgów w zewnętrznym narzędziu (dostał pliki 960×540; docelowo 1920×1080).
+- Licznik pod ikoną części: ma pokazywać ILOŚĆ ZŁOMU (wdrożenie później); liczbę gniazd Maszyn autor „ogarnie gdzie indziej” – na razie nie ruszać.
+- Magazyn/szanse w Alembiku: prawy górny róg, tuż przy prawym panelu.
+- PAKTY: mechanika na ten moment do wyrzucenia. INTRO komiksowe z demonem: wylatuje; nowe intro będzie większą animacją, później. (Mechanik przygotowuje plan – wymagana akceptacja.)
+- Ulepszanie Maszyn / karta „Zbuduj”: do przemyślenia razem z ekranem, później.
+- Dźwięki ekranów (bulgot, kucie, stempel): STARODAWNE; bulgot Alembiku może być bardziej syntetyczny. Start gry: nowy sygnał „między korporacją a piekłem” + osobny dźwięk stempla tytułu.
+- Ikona części: wariant 3 (skrzyżowana śruba i kolec). Kwadraty postępu 1-2-3 w nagłówku zleceń usunięte.
+- Autor: wolno uruchamiać dowolnie wielu agentów, bez oglądania się na limit tygodniowy.
