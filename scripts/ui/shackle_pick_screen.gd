@@ -12,7 +12,8 @@ const EYE_BOX := Vector2(32, 32)
 const BODY_W := 1370.0
 const BODY_PX := 22  # mniejszy, aż każde zdanie zmieści się w wierszu
 const BODY_MIN_PX := 19
-const HEAD_DROP := 10.0  # bez symbolu nagłówek jest niższy – bliżej druków
+const DECREE_HEAD_Y := 36.0
+const DECREE_TOP := 240.0  # wyższy nagłówek (trzy wiersze) – druki niżej niż u Ocalonego
 const LINE_PX := 20
 const SIDE_PAD := 24.0
 
@@ -194,9 +195,16 @@ func _unhandled_input(e: InputEvent) -> void:
 
 # --- układ ---
 
+func _head_y() -> float:
+	return DECREE_HEAD_Y
+
+
+func _forms_top() -> float:
+	return DECREE_TOP
+
+
 func _animate() -> void:
 	super()
-	_head.position.y += HEAD_DROP
 	if _forms.is_empty():
 		return
 	var f := field_rect()

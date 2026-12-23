@@ -1,6 +1,8 @@
-# PerkPickScreen – nakładka „wybierz perk”: trzy druki przydziału (PerkPickForm) nad przyciemnioną Piwnicą (zlecenie
-# autora 22.12.2026). MAKIETA GOTOWA DO PODPIĘCIA: ekran nie zna źródła perków, nie woła GameAPI i nie zatrzymuje
-# piasku – robi to ten, kto go otwiera (pauza od `open()` do `closed`).
+# PerkPickScreen – nakładka „wybierz perk”: trzy druki przydziału (PerkPickForm) nad przyciemnionym polem gry (zlecenie
+# autora 22.12.2026); prawy panel z automatem zostaje odkryty, jak przy wyborze losu Ocalonego (23.12.2026).
+# MAKIETA GOTOWA DO PODPIĘCIA: ekran nie zna źródła perków, nie woła GameAPI i nie zatrzymuje piasku – robi to ten,
+# kto go otwiera (pauza od `open()` do `closed`). Klik w panel zatrzymuje ten ekran, ale Spacja nadal działa na wajchę
+# automatu – blokadę automatu zakłada razem z pauzą ten, kto otwiera.
 # Użycie:
 #   var s := preload("res://scenes/screens/perk_pick/perk_pick.tscn").instantiate() as PerkPickScreen
 #   warstwa.add_child(s); s.open(oferty)
@@ -19,7 +21,7 @@ signal closed
 
 enum St { HIDDEN, IN, OPEN, PICK, OUT }
 
-const PITCH := 620.0
+const GAP := SurvivorForms.GAP
 const TOP := 150.0  # w kadrze 1080; uniesiony druk zostaje pod sztandarem, pod drukami pasek perków
 const FRAME_H := 1080.0
 const DIM_A := 0.72
@@ -46,11 +48,11 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	visible = false
 	_dim = LevelPaper.rect(Rect2(Vector2.ZERO, size), Color(Pal.VOID_DEEP, DIM_A))
-	_dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_dim)
 	_box = Control.new()
 	_box.name = "Forms"
 	_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_box.clip_contents = true  # odrzucony druk nie wjeżdża na odkryty panel
 	add_child(_box)
 	ScreenBanner.attach(self, "UI_PERK_PICK_TITLE")
 	resized.connect(_place)
@@ -135,13 +137,22 @@ func _finish() -> void:
 	closed.emit()
 
 
+## Pole gry bez prawego panelu – tyle przyciemnia ekran i tu leżą druki.
+func field_rect() -> Rect2:
+	return Rect2(0, 0, maxf(0.0, size.x - float(SidePanelJ4.frame_width())), size.y)
+
+
 func _place() -> void:
+	var field := field_rect()
+	_dim.size = field.size
+	_box.size = field.size
 	if state != St.HIDDEN and state != St.OPEN:
 		return
-	var w := PITCH * (_forms.size() - 1) + PerkPickForm.SIZE.x
-	var at := Vector2((size.x - w) * 0.5, TOP + (size.y - FRAME_H) * 0.5).round()
+	var pitch := PerkPickForm.SIZE.x + GAP
+	var w := pitch * _forms.size() - GAP
+	var at := Vector2((field.size.x - w) * 0.5, TOP + (size.y - FRAME_H) * 0.5).round()
 	for i in _forms.size():
-		_forms[i].position = at + Vector2(PITCH * i, 0)
+		_forms[i].position = at + Vector2(pitch * i, 0)
 
 
 func _input(e: InputEvent) -> void:

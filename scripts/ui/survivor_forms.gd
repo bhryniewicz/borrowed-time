@@ -1,5 +1,5 @@
 # SurvivorForms – wybór losu Ocalonego na drukach UNDEVIL INC. (autor 21.12.2026: „mechanika wyboru z 3
-# papirusów – Alembik, Kat, Spowiednik”): przyciemnione pole gry, nagłówek z symbolem Ocalonego i tyle druków
+# papirusów – Alembik, Kat, Spowiednik”): przyciemnione pole gry, nagłówek (sam napis) i tyle druków
 # (SurvivorForm) obok siebie, ile opcji (SurvivorOptions). Klasa bazowa – skąd Ocalony, kiedy otworzyć i pauzę
 # określa pochodna: ReelSurvivorChoice (automat, piasek stoi). Wybór = klik w druk albo klawisz jego numeru →
 # `GameAPI.decide` w chwili uderzenia pieczątki.
@@ -12,8 +12,8 @@ enum St { HIDDEN, IN, OPEN, PICK, OUT }
 
 const LAYER := 2
 const GAP := 22.0
-const FORMS_TOP := 240.0  # górna krawędź druków w kadrze 1080
-const HEAD_Y := 26.0
+const FORMS_TOP := 182.0  # górna krawędź druków w kadrze 1080; dół druków nad paskiem perków
+const HEAD_Y := 44.0
 const IN_S := 0.25
 const STAGGER_S := 0.10
 const REJECT_AFTER_S := 0.10
@@ -21,8 +21,6 @@ const PICK_S := 1.0
 const OUT_S := 0.25
 const RM_FADE_S := 0.20
 const DIM_A := 0.78
-const SYM_ID := &"reel_sym_survivor"
-const SYM_BOX := 88.0
 const TITLE_PX := 64  # nagłówek krojem tytułu druku, podpis krojem opisu
 const SUB_PX := 26
 
@@ -50,9 +48,6 @@ func _ready() -> void:
 	_head.name = "Head"
 	_head.alignment = BoxContainer.ALIGNMENT_CENTER
 	add_child(_head)
-	var sym := UiAssets.boxed(SYM_ID, Vector2(SYM_BOX, SYM_BOX))
-	sym.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_head.add_child(sym)
 	_head.add_child(head_label(tr("UI_REEL_SURVIVOR_TITLE"), TITLE_PX, Pal.BONE))
 	_sub = head_label("", SUB_PX, Pal.BONE_SHADE)
 	_head.add_child(_sub)
@@ -71,6 +66,15 @@ static func head_label(s: String, px: int, col: Color, upper := true) -> Label:
 
 
 # --- do nadpisania w pochodnych ---
+
+## Górne krawędzie nagłówka i druków w kadrze 1080.
+func _head_y() -> float:
+	return HEAD_Y
+
+
+func _forms_top() -> float:
+	return FORMS_TOP
+
 
 ## Świeże opcje z akcji GameAPI.
 func _read_options() -> Array[Dictionary]:
@@ -250,7 +254,7 @@ func _animate() -> void:
 		total += s.size.x + GAP
 	var x := roundf(f.position.x + (f.size.x - total) * 0.5)
 	for s in _forms:
-		s.position = Vector2(x, top + FORMS_TOP)
+		s.position = Vector2(x, top + _forms_top())
 		x += s.size.x + GAP
 	var rm := Settings.reduce_motion
 	var a := 1.0
@@ -262,7 +266,7 @@ func _animate() -> void:
 	modulate.a = a
 	_head.reset_size()
 	_head.size.x = f.size.x
-	_head.position = Vector2(f.position.x, top + HEAD_Y)
+	_head.position = Vector2(f.position.x, top + _head_y())
 	if not rm and state == St.IN:  # nagłówek opada całymi pikselami
 		_head.position.y -= roundf(12.0 * (1.0 - a))
 	_dim.queue_redraw()

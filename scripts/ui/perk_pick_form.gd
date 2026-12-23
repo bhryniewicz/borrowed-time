@@ -18,23 +18,23 @@ extends Control
 signal chosen
 signal hit
 
-const SIZE := Vector2(540, 796)
+const SIZE := Vector2(436, 796)  # szerokość druku Ocalonego – trzy mieszczą się w polu gry
 const SHEETS: Array[StringName] = [&"perk_pick_sheet_1", &"perk_pick_sheet_2", &"perk_pick_sheet_3"]
 const X := 36.0
-const W := 474.0
+const W := 370.0
 const HEAD_Y := 23.0
-const KIND := Rect2(36, 335, 474, 37)  # „NOWY PERK” albo odcisk ulepszenia
-const KIND_PX := 25
+const KIND := Rect2(36, 335, 370, 37)  # „NOWY PERK” albo odcisk ulepszenia
+const KIND_PX := 22
 const KIND_DEG := -1.2
-const KIND_PAD := 14.0
+const KIND_PAD := 12.0
 const ICON_SET := "perk_pick_icon_"  # dokładniejszy zestaw ikon (assets/ui/perk_pick/icons)
 const ICON_PX := 3.0  # piksel ikony na ekranie
 const ICON_BOX := 240.0  # całe płótno ikony (80 px ×3)
-const ICON_C := Vector2(273, 191)
-const TITLE := Rect2(36, 394, 474, 54)
+const ICON_C := Vector2(221, 191)
+const TITLE := Rect2(36, 394, 370, 54)
 const TITLE_PX := 46
 const TITLE_MIN_PX := 30
-const DESC := Rect2(36, 460, 474, 126)  # nowy perk: opis; ulepszenie: wiersz „było → będzie”
+const DESC := Rect2(36, 460, 370, 126)  # nowy perk: opis; ulepszenie: wiersz „było → będzie”
 const DESC_PX := 23
 const DESC_MIN_PX := 19
 const DELTA_H := 66.0
@@ -47,7 +47,7 @@ const ARROW_GAP := 8.0
 const ARROW_K := 0.95  # długość strzałki / rozmiar pisma
 const KIND_ARROW_GAP := 12.0  # w odcisku ulepszenia luźniej
 const KIND_ARROW_K := 1.1
-const FIELD := Rect2(143, 626, 260, 124)  # przerywane pole na papierze (gen_perk_pick.py)
+const FIELD := Rect2(91, 626, 260, 124)  # przerywane pole na papierze (gen_perk_pick.py)
 const FIELD_DASH := Vector2(12, 8)  # kreska, przerwa
 const FIELD_W := 4.0
 const FIELD_TINT := 0.1
