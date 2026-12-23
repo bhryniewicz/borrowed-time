@@ -1,7 +1,8 @@
 # Sonda „Gorącej serii” (ReelHotView, dopisek w ReelWinBoard): Hazardzista, prawdziwe pociągnięcia z dobranym
 # ziarnem strumienia automatu (nic nie jest wstrzykiwane – UI dostaje zwykły payload `reels_spun`).
 # `--plan=` – kolejne wyniki po przecinku: `blood` / `soul` (dokładnie jedna linia tego symbolu), `blood2` (dwie linie),
-# `dud` (pudło bez „prawie trafione”), `near` (pudło z „prawie trafione”). `--tail=S` – ile s po ostatnim pokazie.
+# `dud` (pudło bez „prawie trafione”), `near` (pudło z „prawie trafione”),
+# `bonus` (wejście do maszyny bonusowej – tylko na końcu planu). `--tail=S` – ile s po ostatnim pokazie.
 # `--main` – cała gra zamiast panelu na pustym tle, `--rm` – „Ogranicz ruch”, `--lang=pl|en`.
 # Na stdout `PULL <i> <wynik> frame <klatka>` i `SHOWN …` (koniec pokazu).
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
@@ -108,6 +109,8 @@ func _fits(g: Array[String], want: String) -> bool:
 	var near := not ReelNearMiss.from_payload({"grid": g}).is_empty()
 	if not ControllerVisit.cells_in(g, ReelSystem.cols()).is_empty():
 		return false
+	if want == "bonus":
+		return Run.reels.bonus_triggered_by(wins)
 	if want == "dud" or want == "near":
 		return wins.is_empty() and near == (want == "near")
 	return not near and wins.size() == maxi(1, int(want.right(1))) \

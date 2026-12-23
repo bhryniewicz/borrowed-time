@@ -4,8 +4,9 @@
 # do szerokości panelu – smugi, linie uderzenia i popiół nie wychodzą poza maszynę). Każdy pokaz linii ma swój okrzyk:
 # wjazd (poz. 1–2 – z lewej ze smugą krwi; 3–4 – wbicie z głębi ze smugą strupu i liniami uderzenia), rozżarzenie,
 # połysk, dryf w górę; wyjście – rozcięcie po skosie (1–2) / rozpad w popiół (3–4) przed następnym pokazem.
-# Pieczęć „×N” (eskalacja, a w „Gorącej serii” – mnożnik wypłaty) obok słowa. Kwota – ReelWinBoard (pole u góry ekranu). Czasy z osi ReelPlay; dane tylko
-# z payloadu `reels_spun` (ReelGrid.play()) – UI nic nie liczy. „Ogranicz ruch”: zanik bez wjazdu, smug i cząstek.
+# Pieczęć „×N” (eskalacja, a w „Gorącej serii” – mnożnik wypłaty) obok słowa. Kwota – ReelWinBoard (pole u góry
+# ekranu). Czasy z osi ReelPlay; dane tylko z payloadu `reels_spun` (ReelGrid.play()) – UI nic nie liczy.
+# „Ogranicz ruch”: zanik bez wjazdu, smug i cząstek.
 class_name ReelWinShout
 extends Control
 

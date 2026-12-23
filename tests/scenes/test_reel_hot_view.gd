@@ -1,6 +1,6 @@
 extends GutTest
-# „Gorąca seria” na automacie (ReelHotView, 23.12.2026): wskaźnik tylko u postaci z tą cechą, stan zmienia się dopiero po
-# pokazie zakręcenia, żarniki → stopnie → koniec z premią, dopisek „×N” w polu wygranych.
+# „Gorąca seria” na automacie (ReelHotView, 23.12.2026): wskaźnik tylko u postaci z tą cechą, stan zmienia się
+# dopiero po pokazie zakręcenia, żarniki → stopnie → koniec z premią, dopisek „×N” w polu wygranych.
 
 const STEP := 0.05
 const LIMIT := 1200

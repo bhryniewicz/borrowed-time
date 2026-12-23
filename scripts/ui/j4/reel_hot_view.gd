@@ -2,7 +2,7 @@
 # Dane: snapshot `reels.hot_streak` (ReelHotStreak.to_json) – UI nic nie liczy i nie słucha reels_hot_*: przychodzą od
 # razu po pociągnięciu. Stan na maszynie (`shown`) zmienia się dopiero po pokazie zakręcenia (ReelNearMiss.secret,
 # ReelGrid.busy) – do tej chwili panel wygląda tak samo przy każdym wyniku.
-# * progiem pod bębnami biegnie tabliczka GORĄCA SERIA z żarnikami po bokach: jeden żarnik na wygraną potrzebną do serii;
+# * na progu pod bębnami tabliczka GORĄCA SERIA z żarnikami po bokach: jeden na wygraną potrzebną do serii;
 # * seria: szczeliny między kamieniami żarzą się (ReelCellShape), pod bębnami pali się ogień, na tabliczce mnożnik
 #   następnej wygranej; każdy stopień goręcej (scab → blood → alarm → bone), wyższy ogień i iskry w szczelinach;
 # * koniec: żar gaśnie od góry, dym, na tabliczce premia z całej serii (`series_extra`).
