@@ -123,3 +123,10 @@
 - **Ekran Maszyn:** gniazda + druk „co robi / jak działa” – w pracy.
 - **Higgsfield:** 0,25 kredytu, plan darmowy, generowanie odrzucane – autor wielokrotnie prosi o użycie; za każdym razem mówić wprost i robić ręcznie.
 - Autor: „uruchom o wiele więcej agentów”.
+
+## Decyzje autora 23.12.2026
+
+- **Panel Maszyny:** klik w Maszynę otwiera panel na całe lewe pole – malowane tło zależne od Maszyny, oprawy na kryształy, druk z opisem; wszystko animowane. Makieta zlecona 23.12.
+- **„Prawie trafione”** (near miss) – na pewno do bonusu automatu; zlecone 23.12. Tylko pokaz, bez zmiany szans.
+- **„Wizyta kontrolera”** – autor chce to jako WYDARZENIE W GRZE, ale NIE na automacie („pamiętaj o tym w przyszłości”). Pomysł wyjściowy (mój): pojawia się kontroler/druk firmowy z jednorazowym poleceniem, np. „przez minutę Krew ×2” albo „następny Ocalony za darmo”. Do zaprojektowania przy pracy nad rozgrywką – przypomnieć autorowi.
+- Pozostałe pomysły z 23.12 (mały bonus za 2 symbole, zacięty bęben, gorąca seria, Złoty Potępiony, hazard w Alembiku „podbij stawkę”, „podwój albo nic”, koło oprocentowania kredytu, kot w worku w sklepie, koło premii na koniec poziomu) – autor jeszcze nie wybrał.
