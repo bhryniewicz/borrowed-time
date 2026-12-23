@@ -1,0 +1,13 @@
+{
+  "name": "bt-three-render",
+  "private": true,
+  "type": "module",
+  "description": "Aparat do renderowania grafik poza grą (three.js + path tracing). Gra niczego stąd nie ładuje.",
+  "scripts": { "render": "node render_crystals.mjs" },
+  "dependencies": {
+    "esbuild": "^0.25.0",
+    "three": "0.170.0",
+    "three-gpu-pathtracer": "0.0.23",
+    "three-mesh-bvh": "0.7.8"
+  }
+}

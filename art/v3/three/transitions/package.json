@@ -1,0 +1,8 @@
+{
+  "name": "undevil-transitions",
+  "private": true,
+  "type": "module",
+  "description": "Aparat three.js: renderuje klatki przejsc miedzy ekranami (poza gra; gra dostaje tylko WebP/PNG)",
+  "scripts": { "gate": "node render.mjs gate", "shatter": "node render.mjs shatter" },
+  "dependencies": { "three": "0.188.0" }
+}

@@ -50965,6 +50965,91 @@
       "display_scale": 1.0,
       "filter": "linear",
       "note": "Tło panelu Maszyny sand_cage (verdict): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
+    },
+    {
+      "id": "transition_gate",
+      "file": "assets/sprites/v3/transitions/transition_gate.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 31,
+      "columns": 4,
+      "hit_frame": 12,
+      "category": "Przejścia",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "Wrota: klatki 0–11 zamykanie, 12–30 otwieranie; RGBA premultiplied, alfa = maska przejścia. Tylko przez SceneTransition3D."
+    },
+    {
+      "id": "transition_gate_shut",
+      "file": "assets/sprites/v3/transitions/transition_gate_shut.webp",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Przejścia",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Wrota zamknięte – ostry obraz na czas podmiany ekranu."
+    },
+    {
+      "id": "transition_shatter",
+      "file": "assets/sprites/v3/transitions/transition_shatter.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 36,
+      "columns": 4,
+      "hit_frame": 0,
+      "category": "Przejścia",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "Pęknięcie: światło, boki brył i rysy na czerni (dodawane). Tylko przez SceneTransition3D."
+    },
+    {
+      "id": "transition_shatter_ids",
+      "file": "assets/sprites/v3/transitions/transition_shatter_ids.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 36,
+      "columns": 4,
+      "category": "Przejścia",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "Pęknięcie: numer bryły w pikselu (dane, nie obraz: 0 pusto, 255 bok) – shader czyta bez filtra."
+    },
+    {
+      "id": "transition_shatter_uv",
+      "file": "assets/sprites/v3/transitions/transition_shatter_uv.png",
+      "size": [
+        636,
+        36
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Przejścia",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Pęknięcie: macierze ekran → obraz starego ekranu (dane float32 w bajtach, nie obraz) – import bezstratny."
     }
   ]
 }
