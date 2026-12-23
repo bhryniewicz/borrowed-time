@@ -115,7 +115,7 @@ DEMON_DEATH_1,That's it? My cat lasted longer.,To wszystko? Mój kot wytrzymał 
 DEMON_DEATH_2,Down you go. Up you come. Again.,W dół. W górę. Jeszcze raz.
 DEMON_DEATH_3,"The sand is patient. You, less so.",Piasek jest cierpliwy. Ty mniej.
 DEMON_DEATH_4,Dead again. You're getting good at it.,Znowu martwy. Zaczynasz być w tym dobry.
-DEMON_DEATH_5,Every scar is a lesson. Most of mine were fun.,Każda blizna to lekcja. Moje były głównie zabawne.
+DEMON_DEATH_5,Every share is a lesson. Most of mine paid dividends.,Każdy udział to lekcja. Moje głównie wypłacały dywidendy.
 PERK_SAND_RESERVE_NAME,SAND RESERVE,ZAPAS PIASKU
 PERK_SAND_RESERVE_DESC,Every job starts with +{s} sand.,Każde zlecenie zaczyna się z +{s} piasku.
 PERK_SLOW_GRAINS_NAME,BLOOD HOURGLASS,KLEPSYDRA KRWI
@@ -556,6 +556,8 @@ CHAR_GAMBLER_DESC,"He would stake his last grain on a stranger's pulse, and the 
 CHAR_GAMBLER_STYLE,LUCK,SZCZĘŚCIE
 CHAR_GAMBLER_BOON,+{pts} pts chance to survive a Trial.,+{pts} pkt szansy na przeżycie Próby.
 CHAR_GAMBLER_BANE,Your sand falls {pct}% faster.,Twój piasek sypie się {pct}% szybciej.
+CHAR_GAMBLER_TRAIT_NAME,HOT STREAK,GORĄCA SERIA
+CHAR_GAMBLER_TRAIT,"{n} winning spins in a row start a Hot Streak: each next win pays more Blood and Souls, from {start} up to {max}. An empty spin ends it.","{n} wygrane zakręcenia z rzędu zaczynają Gorącą serię: każda kolejna wygrana daje więcej Krwi i Dusz, od {start} do {max}. Puste zakręcenie ją kończy."
 CHAR_GAMBLER_LOCKED_HINT,Someone who lasts – or never stops trying.,"Ktoś, kto przetrwa – albo nie przestanie próbować."
 CHAR_CLOCKMAKER_NAME,THE CLOCKMASTER,ZEGARMISTRZ
 CHAR_CLOCKMAKER_MOTTO,Every gear needs a hand. Ideally someone else's.,Każdy tryb potrzebuje ręki. Najlepiej cudzej.
@@ -591,7 +593,7 @@ INTRO_PACT,You signed. They always sign. Every year you were going to live is mi
 INTRO_HOURGLASS,"In return, a glass of sand. A few minutes. It falls whether you watch or not.","W zamian klepsydra. Kilka minut. Sypie się, czy patrzysz, czy nie."
 INTRO_CELLAR,"My cellar. The damned fall through the chute, and my machines are hungry. Blood when they die, Souls when they suffer.","Moja piwnica. Potępieni spadają Zsypem, a moje Maszyny są głodne. Krew, gdy giną, Dusze, gdy cierpią."
 INTRO_YEARS,Work my orders for me. Clear them circle by circle and I'll have to let you go. That's the deal.,"Pracuj dla mnie. Zamknij moje zlecenia, Krąg po Kręgu, a będę musiał cię wypuścić. Taka umowa."
-INTRO_SCARS,"When the sand runs out, you die. Then you come back, with scars. I can wait.","Gdy piasek się skończy, umrzesz. Potem wrócisz – z bliznami. Ja mogę czekać."
+INTRO_SCARS,"When the sand runs out, you die. Then you come back, with shares. I can wait.","Gdy piasek się skończy, umrzesz. Potem wrócisz – z udziałami. Ja mogę czekać."
 ACTION_OPEN_MENU,MENU,MENU
 ACTION_RESUME,RESUME,WRÓĆ DO GRY
 ACTION_MAIN_MENU,MAIN MENU,MENU GŁÓWNE
