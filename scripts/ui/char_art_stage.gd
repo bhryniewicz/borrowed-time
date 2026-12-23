@@ -1,14 +1,16 @@
 # CharArtStage – ilustracja postaci na cały ekran (`char_screen_<id>`, 1920×1080, filtr liniowy). Zmiana postaci:
-# cięcie przez czerń w motywie postaci (CharEnterFx, shaders/char_enter_stage.gdshader); „Ogranicz ruch” – zwykłe
-# przenikanie FADE_S (shaders/char_fog_transition.gdshader). Tylko wygląd.
-# Przerwane wejście zaczyna od tej ilustracji, którą bardziej widać. CharEnterFx.alive – powolny oddech
+# nowa jest malowana na starej pociągnięciami w stronę wyboru, pędzlem i kolorem postaci (CharEnterFx,
+# shaders/char_enter_stage.gdshader); „Ogranicz ruch” – zwykłe przenikanie FADE_S
+# (shaders/char_fog_transition.gdshader). Tylko wygląd. Nic się nie kolejkuje: przerwane malowanie jest od razu gotowe
+# i następne rusza na nim (przerwane na samym początku – na poprzedniej ilustracji). CharEnterFx.alive – powolny oddech
 # kadru (±1 %, postać odrobinę mocniej niż tło) i nakładka mgły,
 # żaru i migotania ognia (shaders/char_enter_alive.gdshader).
+# Przy zmianie postaci pył i mgłę niesie podmuch w stronę ruchu, a kolor żaru przechodzi płynnie.
 # `push_in` – dojazd kadru przy zatwierdzeniu.
 class_name CharArtStage
 extends TextureRect
 
-signal swapped  # w trakcie przejścia (ekran zakryty) – moment podmiany treści UI
+signal swapped  # połowa przenikania („Ogranicz ruch”) – moment podmiany sztandaru; bez animacji – od razu
 
 const SHADER := preload("res://shaders/char_fog_transition.gdshader")
 const ENTER_SHADER := preload("res://shaders/char_enter_stage.gdshader")
@@ -19,6 +21,9 @@ const BREATH_AMP := 0.01
 const FIGURE_BREATH := 0.008
 const PUSH_IN := 0.07
 const FADE_S := 0.2
+const WIND := 0.55  # podmuch przy zmianie postaci (wysokości ekranu / s)
+const WIND_DROP := 3.2  # jak szybko słabnie (1/s)
+const EMBER_S := 0.45  # czas przejścia koloru żaru
 const ART_PREFIX := "char_screen_"
 
 var _mat: ShaderMaterial
@@ -33,6 +38,11 @@ var _push := 0.0
 var _push_tw: Tween
 var _tw: Tween
 var _old: Texture2D
+var _wind := 0.0
+var _wind_x := 0.0
+var _ember := Color.BLACK
+var _ember_to := Color.BLACK
+var _ember_step := 0.0
 
 
 func _init() -> void:
@@ -61,19 +71,19 @@ static func duration() -> float:
 	return CharEnterFx.DURATION if CharEnterFx.cuts() else FADE_S
 
 
-## Pokazuje ilustrację postaci `char_id`. `animate` – cięciem od obecnej (albo od czerni, gdy nic nie było);
-## `swapped` przychodzi, gdy ekran jest zakryty (bez animacji – od razu).
-func show_character(char_id: String, animate: bool) -> void:
+## Pokazuje ilustrację postaci `char_id`. `animate` – maluje ją na obecnej (albo na czerni, gdy nic nie było);
+## `dir` – strona wyboru: 1 następna (farba z prawej), -1 poprzednia (z lewej).
+func show_character(char_id: String, animate: bool, dir := 1) -> void:
 	var id := art_id(char_id)
 	var tex := UiAssets.texture(id, Vector2i(1920, 1080))
 	if _tw != null:
 		_tw.kill()
 	var old := texture
 	var cut := CharEnterFx.cuts()
-	if cut and _p < CharEnterFx.SWAP_AT:
-		old = _old  # przerwane na początku: na ekranie nadal głównie poprzednia ilustracja
+	if cut and _p < CharEnterFx.KEEP_OLD:
+		old = _old
 	_old = old
-	_use_material(cut, char_id)
+	_use_material(cut, char_id, dir)
 	_mat.set_shader_parameter(&"has_old", old != null)
 	_mat.set_shader_parameter(&"old_tex", old)
 	texture = tex
@@ -83,12 +93,12 @@ func show_character(char_id: String, animate: bool) -> void:
 		swapped.emit()
 		return
 	_set_progress(0.0)
+	_wind = -WIND * dir
 	var d := duration()
 	_tw = create_tween()
-	var at := CharEnterFx.SWAP_AT if cut else 0.5
-	_tw.tween_method(_set_progress, 0.0, at, d * at)
+	_tw.tween_method(_set_progress, 0.0, 0.5, d * 0.5)
 	_tw.tween_callback(func() -> void: swapped.emit())
-	_tw.tween_method(_set_progress, at, 1.0, d * (1.0 - at))
+	_tw.tween_method(_set_progress, 0.5, 1.0, d * 0.5)
 
 
 func busy() -> bool:
@@ -109,7 +119,7 @@ func reset_push() -> void:
 	_push = 0.0
 
 
-func _use_material(cut: bool, char_id: String) -> void:
+func _use_material(cut: bool, char_id: String, dir: int) -> void:
 	_mat = _enter_mat if cut else _fade_mat
 	material = _mat
 	_mat.set_shader_parameter(&"fig", CharEnterFx.figure(char_id))
@@ -118,7 +128,7 @@ func _use_material(cut: bool, char_id: String) -> void:
 	CharEnterFx.apply_colors(_mat, char_id)
 	_mat.set_shader_parameter(&"new_tex", UiAssets.texture(art_id(char_id), Vector2i(1920, 1080)))
 	_mat.set_shader_parameter(&"mask", CharEnterFx.motif(char_id))
-	_mat.set_shader_parameter(&"cut_shift", CharEnterFx.BUTCHER_SHIFT if char_id == "butcher" else 0.0)
+	CharEnterFx.apply_brush(_mat, char_id, dir)
 
 
 func _process(delta: float) -> void:
@@ -141,8 +151,13 @@ func _process(delta: float) -> void:
 	_alive_mat.set_shader_parameter(&"zoom", zoom)
 	_alive_mat.set_shader_parameter(&"breath", breath)
 	_alive_mat.set_shader_parameter(&"clock", _clock)
-	_alive_mat.set_shader_parameter(&"amount", smoothstep(0.8, 1.0, _p) if _tw != null and _tw.is_running() \
-		else move_toward(float(_alive_mat.get_shader_parameter(&"amount")), 1.0, delta * 2.0))
+	_wind *= exp(-WIND_DROP * delta)
+	_wind_x -= _wind * delta
+	_ember = _ember.lerp(_ember_to, clampf(delta / maxf(delta, _ember_step), 0.0, 1.0))
+	_ember_step = maxf(0.0, _ember_step - delta)
+	_alive_mat.set_shader_parameter(&"wind", _wind_x)
+	_alive_mat.set_shader_parameter(&"ember", _ember)
+	_alive_mat.set_shader_parameter(&"fire", smoothstep(0.7, 1.0, _p))
 
 
 func _build_alive() -> void:
@@ -157,6 +172,7 @@ func _build_alive() -> void:
 	_alive_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_alive_rect)
 	_update_alive_art(_char_id)
+	_ember = _ember_to
 
 
 func _update_alive_art(char_id: String) -> void:
@@ -165,7 +181,8 @@ func _update_alive_art(char_id: String) -> void:
 		return
 	_alive_mat.set_shader_parameter(&"art_tex", texture)
 	_alive_mat.set_shader_parameter(&"fig", CharEnterFx.figure(char_id))
-	_alive_mat.set_shader_parameter(&"ember", CharEnterFx.colors(char_id)["glow"])
+	_ember_to = CharEnterFx.colors(char_id)["glow"]
+	_ember_step = EMBER_S
 
 
 func _set_progress(v: float) -> void:

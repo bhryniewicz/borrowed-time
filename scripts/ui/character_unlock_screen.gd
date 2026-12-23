@@ -54,7 +54,7 @@ func _ready() -> void:
 	_info.visible = false
 	ScreenFit.mark(_info, &"start", &"start")
 	add_child(_info)
-	CharInfoBody.fill(_info.get_node(^"Body") as Control, _c)
+	CharInfoBody.fill(CharInfoBody.body_of(_info), _c)
 	var caption := _caption()
 	add_child(caption)
 	caption.size = caption.get_combined_minimum_size()
@@ -112,11 +112,7 @@ func _show_ui() -> void:
 ## Obraz gotowy – karta z mocą klasy, ładunkami, zaletami i wadami.
 func _show_info() -> void:
 	_info.visible = true
-	var fx := CharEnterPanel.new(_info, _info.get_node(^"Body") as Control, CharacterSelectScreen.INFO_POS.x)
-	if Settings.reduce_motion:
-		fx.settle()
-	else:
-		fx.slide_in()
+	CharEnterPanel.new(_info).enter()
 
 
 ## W trakcie malowania – najpierw dokończ obraz; potem dalej.

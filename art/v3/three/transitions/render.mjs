@@ -1,4 +1,4 @@
-// Render klatek przejścia: node render.mjs <gate|shatter> [--frames=0,5,12] [--samples=N] [--out=DIR]
+// Render klatek przejścia: node render.mjs <gate|stamp|drawer|lift> [--frames=0,5,12] [--samples=N] [--out=DIR]
 // THREE_DIR – katalog pakietu three (domyślnie ./node_modules/three), OUT – katalog wyników.
 import http from 'node:http';
 import fs from 'node:fs';
@@ -17,10 +17,11 @@ const arg = (n, d) => (process.argv.find((a) => a.startsWith(`--${n}=`)) || `--$
 const out = arg('out', path.join(here, 'out', kind));
 fs.mkdirSync(out, { recursive: true });
 
-const mime = { '.js': 'text/javascript', '.html': 'text/html' };
+const repo = path.join(here, '../../../..');
+const mime = { '.js': 'text/javascript', '.html': 'text/html', '.png': 'image/png', '.ttf': 'font/ttf' };
 const srv = http.createServer((q, r) => {
   const u = decodeURIComponent(q.url.split('?')[0]);
-  const f = u.startsWith('/three/') ? path.join(three, u.slice(7)) : path.join(here, u === '/' ? 'index.html' : u);
+  const f = u.startsWith('/three/') ? path.join(three, u.slice(7)) : u.startsWith('/game/') ? path.join(repo, u.slice(6)) : path.join(here, u === '/' ? 'index.html' : u);
   if (!fs.existsSync(f)) { r.writeHead(404); r.end(); return; }
   r.writeHead(200, { 'content-type': mime[path.extname(f)] || 'application/octet-stream' });
   fs.createReadStream(f).pipe(r);

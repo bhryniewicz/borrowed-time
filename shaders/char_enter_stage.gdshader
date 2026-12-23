@@ -1,6 +1,9 @@
-// Wejście postaci na ekranie wyboru (wybór autora 21.12.2026): cięcie przez czerń w motywie postaci – maska
-// char_enter_motif_<id>: R zasłanianie, G odsłanianie, B rysunek; `cut_shift` > 0 – połówki starej ilustracji
-// rozjeżdżają się wzdłuż cięcia (rzeźnik). „Ogranicz ruch” używa zamiast tego char_fog_transition (przenikanie).
+// Zmiana postaci na ekranie wyboru (23.12.2026): nowa ilustracja jest malowana na starej szerokimi pociągnięciami od
+// strony, w którą idzie wybór (`dir` 1 – następna: farba wchodzi z prawej, −1 – poprzednia: z lewej). Najpierw idzie
+// pas świeżej farby w kolorze postaci z rysunkiem jej motywu (maska char_enter_motif_<id>, kanał B), tuż za nim obraz –
+// mokry i jaśniejszy, zaraz schnie. Stara ilustracja jest przed czołem farby rozmazywana i spychana.
+// Własny ruch pędzla postaci (`kind`, `angle`, `bands`…, CharEnterFx.BRUSH): 0 – pociągnięcia pod kątem, 1 – po tarczy
+// zegara (w prawo / w lewo), 2 – wachlarz kart. „Ogranicz ruch” używa char_fog_transition (przenikanie).
 // Kolory akcentu z tokenów Pal (CharEnterFx). Ilustracja świata (filtr liniowy), nie UI.
 shader_type canvas_item;
 #include "res://shaders/char_enter_common.gdshaderinc"
@@ -12,45 +15,90 @@ uniform bool has_old = false;
 uniform float progress : hint_range(0.0, 1.0) = 1.0;
 uniform vec4 ink : source_color = vec4(0.0, 0.0, 0.0, 1.0);
 uniform vec4 accent : source_color = vec4(0.6, 0.1, 0.1, 1.0);
+uniform vec4 accent_dark : source_color = vec4(0.3, 0.05, 0.05, 1.0);
 uniform vec4 accent_rim : source_color = vec4(0.9, 0.2, 0.2, 1.0);
-uniform float cut_shift = 0.0;  // ułamek szerokości
-uniform float cut_angle = -0.5585;
+uniform float dir = 1.0;
+uniform int kind = 0;
+uniform float angle = 0.0;    // nachylenie pociągnięć (rad; 0 – poziome, PI/2 – z góry na dół)
+uniform float bands = 5.0;    // liczba pociągnięć
+uniform float stagger = 0.3;  // opóźnienie ostatniego pociągnięcia (część przejścia)
+uniform float rough = 0.16;   // poszarpanie czoła farby
+
+const float ASPECT = 1.7778;
+const float GAP = 0.2;   // o tyle obraz idzie za czołem farby
+const float DRY = 0.3;   // tyle schnie
+const float SLIDE = 0.03;  // dojazd nowego kadru (ułamek szerokości)
+const vec2 CLOCK = vec2(0.68, 0.42);  // środek tarczy w motywie zegarmistrza (UV)
+const vec2 FAN = vec2(0.62, 1.75);    // oś wachlarza kart (UV, pod ekranem)
+const float FAN_HALF = 0.95;          // połowa rozwarcia wachlarza (rad)
 
 vec3 old_rgb(vec2 uv) {
-	return has_old ? texture(old_tex, frame_uv(uv)).rgb : ink.rgb;
+	return has_old ? texture(old_tex, frame_uv(clamp(uv, 0.0, 1.0))).rgb : ink.rgb;
 }
 
-vec3 cut(vec2 uv) {
-	vec3 m = texture(mask, uv).rgb;
-	float tc = clamp(progress / 0.42, 0.0, 1.0);
-	float tr = clamp((progress - 0.46) / 0.54, 0.0, 1.0);
-	tc = tc * (1.55 - 0.55 * tc);  // ostry start, lekkie wyhamowanie
-	tr = tr * tr * (3.0 - 2.0 * tr) * 0.5 + tr * 0.5;
-	float cover = smoothstep(m.r - 0.006, m.r + 0.006, tc * 1.02 - 0.006);
-	float open = smoothstep(m.g - 0.006, m.g + 0.006, tr * 1.02 - 0.006);
-	// stara ilustracja: połówki rozjeżdżają się wzdłuż cięcia
-	vec2 dir = vec2(cos(cut_angle), sin(cut_angle) * 1.7778);
-	vec2 rel = (uv - 0.5) * vec2(1.7778, 1.0);
-	float side = sign(dot(rel, vec2(-sin(cut_angle), cos(cut_angle))));
-	vec3 col = old_rgb(clamp(uv + dir * side * cut_shift * tc, 0.0, 1.0));
-	col += accent_rim.rgb * exp(-max(m.r - tc, 0.0) * 40.0) * 0.4 * step(0.001, tc);
-	// czerń z rysunkiem motywu, który rozjarza się i gaśnie
-	float glow = smoothstep(0.0, 0.2, tc) * (1.0 - smoothstep(0.35, 0.95, tr));
-	vec3 dark = ink.rgb + mix(accent.rgb, accent_rim.rgb, m.b) * m.b * glow;
-	dark += accent.rgb * exp(-max(tc - m.r, 0.0) * 22.0) * 0.5 * (1.0 - tr) * step(tc, 0.999);
-	col = mix(col, dark, cover);
-	vec3 art = texture(new_tex, frame_uv((uv - 0.5) / (1.0 + 0.04 * (1.0 - tr)) + 0.5)).rgb;
-	float edge = exp(-max(tr * 1.02 - m.g, 0.0) * 26.0) * (1.0 - smoothstep(0.7, 1.0, tr));
-	art += accent_rim.rgb * edge * 0.6;
-	return mix(col, art, open);
+// xy – kierunek pociągnięcia (przestrzeń z proporcją), z – droga wzdłuż 0…1, w – pozycja w poprzek 0…1
+vec4 stroke(vec2 uv) {
+	vec2 q = (uv - 0.5) * vec2(ASPECT, 1.0);
+	if (kind == 1) {
+		vec2 d = (uv - CLOCK) * vec2(ASPECT, 1.0);
+		float a = fract(atan(d.x, -d.y) * dir / TAU + 1.0);
+		a = mix(a, floor(a * 24.0) / 24.0, 0.35);  // skok po kreskach tarczy
+		return vec4(normalize(vec2(-d.y, d.x) + 1e-5) * dir, a, clamp(length(d) / 1.35, 0.0, 1.0));
+	}
+	if (kind == 2) {
+		vec2 d = (uv - FAN) * vec2(ASPECT, 1.0);
+		float a = atan(d.x, -d.y) / FAN_HALF * 0.5 + 0.5;
+		return vec4(normalize(d), clamp((length(d) - 0.7) / 1.3, 0.0, 1.0), clamp(dir > 0.0 ? 1.0 - a : a, 0.0, 1.0));
+	}
+	vec2 t = vec2(-dir * cos(angle), sin(angle));
+	vec2 c = vec2(dir * sin(angle), cos(angle));
+	float l = abs(t.x) * ASPECT + abs(t.y);
+	float w = abs(c.x) * ASPECT + abs(c.y);
+	float across = dot(q, c) / w + 0.5;
+	// strome pociągnięcia układają się od strony wyboru
+	return vec4(t, dot(q, t) / l + 0.5, sin(angle) > 0.9 ? 1.0 - across : across);
+}
+
+// x – chwila dotarcia farby 0…~1, y – włosie 0…1, z – brzeg pociągnięcia 0…1
+vec3 arrival(vec4 s) {
+	float wob = (e_noise(vec2(s.z * 3.0, s.w * 7.0)) - 0.5) * (kind == 2 ? 0.0 : 0.5);
+	float b = clamp(s.w * bands + wob, 0.0, bands - 0.001);
+	float idx = floor(b);
+	float f = abs(fract(b) * 2.0 - 1.0);
+	float hair = e_noise(vec2(s.w * 190.0, s.z * 3.0 + idx * 9.0));
+	float tuft = e_noise(vec2(s.w * 46.0 + idx * 3.0, s.z * 2.0));
+	float late = idx / max(1.0, bands - 1.0) * stagger + 0.05 * e_hash(vec2(idx, 4.0));
+	float a = late + s.z * (0.95 - stagger - rough) + rough * (0.6 * tuft + 0.4 * hair) + 0.05 * f * f * f;
+	return vec3(a, mix(hair, tuft, 0.4), f);
+}
+
+vec3 painted(vec2 uv) {
+	vec4 s = stroke(uv);
+	vec3 r = arrival(s);
+	float t = (1.0 - pow(1.0 - progress, 1.45)) * (1.0 + GAP + DRY);
+	float since = t - r.x;  // > 0 – farba już jest
+	vec2 along = s.xy / vec2(ASPECT, 1.0);
+	// stara ilustracja: spychana i rozmazana tuż przed czołem, przygaszona
+	float near = exp(-max(-since, 0.0) * 9.0);
+	vec3 col = old_rgb(uv - along * near * (0.05 + 0.07 * r.y) * smoothstep(0.0, 0.1, t));
+	col *= 1.0 - 0.45 * near * smoothstep(0.0, 0.1, t);
+	// pas farby: smugi włosia, jasne czoło, rysunek motywu
+	float motif = texture(mask, uv).b;
+	vec3 paint = mix(accent_dark.rgb, accent.rgb, smoothstep(0.25, 0.8, r.y)) * (0.75 + 0.35 * r.y);
+	paint = mix(paint, accent_rim.rgb, clamp(motif * 0.85 + exp(-max(since, 0.0) * 34.0) * 0.55 * r.y, 0.0, 1.0));
+	paint *= 1.0 - 0.35 * r.z * r.z * r.z;
+	col = mix(col, paint, smoothstep(0.0, 0.012, since));
+	// obraz: dojeżdża w stronę ruchu, mokry – jaśniejszy, z resztką koloru w smugach
+	float at = since - GAP * (0.65 + 0.7 * r.y);
+	float ease = pow(1.0 - progress, 2.5);
+	vec2 frame = (uv - 0.5) / (1.0 + 2.0 * SLIDE * ease) + 0.5 + vec2(dir * SLIDE * ease * 0.9, 0.0) * -1.0;
+	vec3 art = texture(new_tex, frame_uv(clamp(frame, 0.0, 1.0))).rgb;
+	float wet = 1.0 - smoothstep(0.0, DRY, at);
+	art *= 1.0 + wet * (0.35 + 0.9 * r.y);
+	art += accent.rgb * wet * wet * (0.1 + 0.3 * r.y * r.y + 0.35 * motif);
+	return mix(col, art, smoothstep(0.0, 0.05, at));
 }
 
 void fragment() {
-	vec3 c;
-	if (progress >= 1.0) {
-		c = texture(TEXTURE, frame_uv(UV)).rgb;
-	} else {
-		c = cut(UV);
-	}
-	COLOR = vec4(c, 1.0);
+	COLOR = vec4(progress >= 1.0 ? texture(TEXTURE, frame_uv(UV)).rgb : painted(UV), 1.0);
 }

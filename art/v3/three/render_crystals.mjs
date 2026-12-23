@@ -1,5 +1,5 @@
 // Render kryształów poza grą. Użycie: node render_crystals.mjs <katalog_na_surowe> [--stones=a,b] [--size=1024]
-//   [--spp=40] [--batches=6] [--frames=16] [--fsize=320] [--fspp=30] [--still=0|1]
+//   [--spp=40] [--batches=6] [--frames=16] [--fsize=320] [--fspp=30] [--still=0|1] [--entry=parts.mjs]
 // Zapisuje surowe .f32 (światło liniowe) i .ink (maska + ścianki); obraz końcowy robi finish_crystals.py.
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -11,11 +11,11 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const here = path.dirname(fileURLToPath(import.meta.url));
 const out = process.argv[2];
-const o = { stones: 'quartz,garnet,onyx,opal,amethyst', size: 1024, spp: 40, batches: 6, frames: 0, fsize: 320, fspp: 30, still: 1 };
+const o = { stones: 'quartz,garnet,onyx,opal,amethyst', size: 1024, spp: 40, batches: 6, frames: 0, fsize: 320, fspp: 30, still: 1, entry: 'crystals.mjs' };
 for (const a of process.argv.slice(3)) { const [k, v] = a.slice(2).split('='); o[k] = isNaN(v) ? v : Number(v); }
 fs.mkdirSync(out, { recursive: true });
 
-const js = await esbuild.build({ entryPoints: [path.join(here, 'crystals.mjs')], bundle: true, write: false, format: 'iife' });
+const js = await esbuild.build({ entryPoints: [path.join(here, o.entry)], bundle: true, write: false, format: 'iife' });
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage();
 page.setDefaultTimeout(0);

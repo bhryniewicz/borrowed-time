@@ -12,6 +12,7 @@
 #   --alive   – żywa ilustracja, --confirm-fx=1 zasłona
 #   --begin   – po trasie naciśnij start (film zatwierdzenia), wyjście 0,5 s po rozpoczęciu życia
 #   --press   – odstęp klików trasy (domyślnie jak --hold; mały = przerywanie wejść)
+#   --burst   – po trasie szybka seria klików (co BURST_S) w te postacie, potem --hold s spokoju
 #   --char    – postać wybrana na starcie (domyślnie condemned)
 #   --locked  – postacie zablokowane (domyślnie żadna; „all” = wszystkie poza condemned)
 #   --unlock  – zamiast wyboru plansza odblokowania tej postaci
@@ -23,7 +24,10 @@ const SELECT := preload("res://scenes/screens/character_select/character_select.
 const UNLOCK := preload("res://scenes/screens/character_unlock/character_unlock.tscn")
 const ALL: Array[StringName] = [&"condemned", &"butcher", &"penitent", &"gambler", &"clockmaker"]
 
+const BURST_S := 0.1
+
 var _hold := 1.0
+var _burst: PackedStringArray = []
 var _tour: PackedStringArray = []
 var _hover := ""
 var _begin := false
@@ -54,6 +58,8 @@ func _ready() -> void:
 			unlock = v
 		elif a.begins_with("--tour="):
 			_tour = v.split(",", false)
+		elif a.begins_with("--burst="):
+			_burst = v.split(",", false)
 		elif a.begins_with("--hover="):
 			_hover = v
 		elif a.begins_with("--alive="):
@@ -105,12 +111,13 @@ func _run() -> void:
 		return
 	await _wait(_hold)
 	for id in _tour:
-		var t := _stone(id)
-		if t != null:
-			var p := t.get_global_rect().get_center()
-			_move(p)
-			_click(p)
+		_pick(id)
 		await _wait(_press if _press >= 0.0 else _hold)
+	for id in _burst:
+		_pick(id)
+		await _wait(BURST_S)
+	if not _burst.is_empty():
+		await _wait(_hold)
 	if _begin:
 		var b := _screen.get_node("BeginLife") as Control
 		_move(b.get_global_rect().get_center())
@@ -122,6 +129,14 @@ func _run() -> void:
 		await _wait(1.3)
 	print("probe character_select: tour done, selected=%s" % str((_screen as CharacterSelectScreen)._cur().get("id")))
 	get_tree().quit()
+
+
+func _pick(id: String) -> void:
+	var t := _stone(id)
+	if t != null:
+		var p := t.get_global_rect().get_center()
+		_move(p)
+		_click(p)
 
 
 func _stone(id: String) -> Control:
