@@ -194,6 +194,8 @@ func _process(delta: float) -> void:
 	_cue(&"alarm", 0.0, alarm, "controller_alarm")
 	_cue(&"burst", 0.0 if _rm else T_BURST, burst, "controller_sting")
 	_cue(&"hit", 0.0 if _rm else T_HIT, hit, "stamp_hit")
+	if _t >= T_HIT:
+		_tex.erase(&"controller_fly")  # lot skończony – ok. 60 MB karty wolne
 	_cue(&"forms", RM_FADE_S + RM_HOLD_S if _rm else T_FORMS, forms_due, "")
 	if _t >= total:
 		_t = -1.0
@@ -310,7 +312,8 @@ func _draw_symbol(a: float) -> void:
 			Color(Color.WHITE.darkened(0.82), a))
 		return
 	var p := 0.5 if _rm else _pulse()
-	_block.draw_rect(r, Color(Pal.BLOOD, 0.55 * p * a))
+	_block.draw_rect(r, Color(Pal.VOID, 0.75 * a))  # ciemne pole – czerwony symbol musi się od niego odcinać
+	_block.draw_rect(r, Color(Pal.SCAB_DARK, 0.8 * p * a))
 	_block.draw_rect(r.grow(1.0), Color(Pal.ALARM, (0.35 + 0.65 * p) * a), false, 4.0)
 	var s := tex.get_size() * (1.0 + PULSE_GROW * p)
 	if _frozen():

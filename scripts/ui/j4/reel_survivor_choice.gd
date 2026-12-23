@@ -8,9 +8,9 @@
 # z maszyny bonusowej (ReelBonus.state == IDLE). Ocalony odesłany zwykłą trasą (`reels_spun.survivor_routed`, gdy żadna
 # opcja nie jest dostępna) nie zwiększa `survivor_pending` – wtedy tylko pokaz linii i okrzyk. Dopóki wybór jest
 # otwarty, wajcha zablokowana (logika i tak nie wystawia `pull_lever`, dopóki `survivor_pending` > 0).
-# Piasek stoi, dopóki Ocalony czeka (logika: ReelSystem → `Hourglass.PAUSE_REELS_SURVIVOR`); UI trzyma własną pauzę
-# animacji (`PAUSE_REELS_SURVIVOR_ANIM`), dopóki druki są na ekranie (wyjście po wyborze) – nie trafia do zapisu
-# życia, po wczytaniu z `survivor_pending` > 0 wybór otwiera się znowu i wkłada ją z powrotem.
+# Piasek stoi tylko na czas decyzji (`Hourglass.PAUSE_REELS_SURVIVOR_ANIM`, decyzja autora 23.12.2026): od otwarcia
+# druków do uderzenia stempla; wyjście druków już kosztuje czas. Pauza nie trafia do zapisu życia, po wczytaniu
+# z `survivor_pending` > 0 wybór otwiera się znowu i wkłada ją z powrotem.
 # Kilku Ocalonych naraz – po wyborze druki wracają dla kolejnego. UI tylko czyta stan i woła GameAPI.
 class_name ReelSurvivorChoice
 extends SurvivorForms
@@ -130,12 +130,12 @@ func _open() -> void:
 
 
 func _after_decide(_ok: bool) -> void:
+	_pop_pause()
 	_refresh()
 
 
 func _after_close() -> void:
-	if _pending <= 0 or not Run.is_alive:
-		_pop_pause()  # kolejny Ocalony – piasek dalej stoi do następnego otwarcia
+	_pop_pause()
 	_wait = 0.0
 	if lever != null and grid != null:
 		lever.busy = grid.busy() or (bonus != null and bonus.state != ReelBonus.St.IDLE)

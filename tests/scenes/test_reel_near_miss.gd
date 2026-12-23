@@ -120,12 +120,13 @@ func test_reels_show_logic_result_on_hit_and_miss() -> void:
 		for r: int in [-1, 3]:
 			assert_ne(grid._sym(2, r - m.n), s, "pole obok wyniku nie udaje symbolu bonusu")
 		grid._process(STEP * 2.0)
-		grid.get_parent().get_node(^"ReelNearMiss")._process(0.0)
-		assert_false(ReelNearMiss.secret, "po zatrzymaniu wynik jawny")
+		assert_true(ReelNearMiss.secret, "panel nie zdradza wyniku do końca pokazu")
 		grid._process(pl.settle_s)
 		assert_false(grid.spinning)
 		assert_eq(_shown(grid), p["grid"], "spoczynek = wynik logiki (hit=%s)" % want)
 		assert_eq(pl.bonus_entry, want, "trafienie → fanfara bonusu")
+		grid._process(pl.end_s)
+		assert_false(ReelNearMiss.secret, "po pokazie wynik jawny")
 
 
 func test_ordinary_spin_keeps_timing() -> void:
@@ -133,6 +134,8 @@ func test_ordinary_spin_keeps_timing() -> void:
 	_pull_until(grid, func(n: Dictionary) -> bool: return n.is_empty())
 	assert_eq(grid.play().stops, ReelPlay.STOPS_S)
 	assert_eq(grid.extra_s(), 0.0)
+	assert_true(ReelNearMiss.secret, "zwykłe pociągnięcie też nie zdradza wyniku")
+	grid._process(grid.play().end_s)
 	assert_false(ReelNearMiss.secret)
 
 

@@ -12,7 +12,6 @@ var _box: J4Box
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_to_group(ReelNearMiss.SECRET_GROUP)
 	_box = J4Box.make([[Pal.INK, 4], [Pal.FLESH, 3]], Pal.VOID_2, 6, Vector4(20, 4, 20, 4))
 	_box.add_child(J4Bits.label(tr("HUD_J4_PAUSED"), &"LabelPlaque", Pal.BONE))
 	add_child(_box)
@@ -30,7 +29,6 @@ func refresh() -> void:
 	# (papirus na środku) też schowany – wystawał zza papirusu.
 	if not is_inside_tree():
 		return
-	visible = Run.is_alive and Hourglass.is_paused() and Run.screen() == &"" and not GameAPI.menu_open \
-		and not ReelNearMiss.secret  # „prawie trafione”: pauza bonusu nie zdradza wyniku
+	visible = Run.is_alive and Hourglass.is_paused() and Run.screen() == &"" and not GameAPI.menu_open
 	_box.reset_size()
 	_box.position = Vector2(roundf(CENTER_X - _box.size.x * 0.5), TOP)

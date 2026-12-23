@@ -125,7 +125,8 @@ func _on_spun(p: Dictionary) -> void:
 		return
 	var tot: Dictionary = p.get("total", {})
 	res_row.hold(&"blood", int(tot.get("blood", 0)))
-	res_row.hold(&"souls", int(tot.get("souls", 0)))
+	var routed := (p.get("survivor_routed", []) as Array).count(ReelSystem.ROUTE_SOULS)  # Ocalony → Dusze (też po pokazie)
+	res_row.hold(&"souls", int(tot.get("souls", 0)) + routed * ReelSystem.survivor_souls_value())
 	niche.hold_ticks(DB.balance.s_to_ticks(float(tot.get("sand", 0.0))))
 	# wstrząsy (makieta fx._impulses): dobicie wajchy; zatrzymania kolumn – punkt reżyserii `stop`
 	_imp.append(Vector4(0.0, 4.0, 0.20, 1.0))

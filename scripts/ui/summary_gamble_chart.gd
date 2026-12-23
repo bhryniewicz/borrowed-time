@@ -2,7 +2,8 @@
 # (wygrana) i dolna (zero), między nimi w prawdziwej proporcji poziom postawionej premii. Po prawej metka z aktualną
 # kwotą jeździ po osi i na końcu trafia w jeden z wyników. `run(won)` kreśli linię: szybko, potem coraz wolniej, stoi
 # w połowie i dopiero wtedy idzie w górę albo w dół – do tej chwili rysunek jest identyczny dla wygranej i przegranej
-# (żadnego „prawie się udało”). Wynik przychodzi z zewnątrz – tu niczego się nie losuje. „Ogranicz ruch” – od razu koniec.
+# (żadnego „prawie się udało”). Wynik przychodzi z zewnątrz – tu niczego się nie losuje. „Ogranicz ruch” – od razu
+# koniec.
 class_name SummaryGambleChart
 extends Control
 

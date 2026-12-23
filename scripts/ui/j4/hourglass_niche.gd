@@ -45,6 +45,7 @@ var _spin: Control  # tabliczka kosztu (null bez LAYOUT_C)
 var _spin_row: HBoxContainer
 var _spin_l: Label
 var _spin_t := 0.0
+var _was_secret := false
 var _bump_t := -1.0
 const BUMP_S := 0.42
 
@@ -100,7 +101,7 @@ func _make_spin() -> void:
 
 
 func _refresh_spin() -> void:
-	if ReelNearMiss.secret:
+	if ReelNearMiss.secret:  # do końca pokazu koszt stoi – znikanie / czerwień zdradzałyby bonus, Ocalonego, kontrolera
 		return
 	var a := {}
 	for x: Dictionary in GameAPI.available_actions():
@@ -142,7 +143,7 @@ func _timer_pos() -> Vector2:
 
 
 func _ready() -> void:
-	add_to_group(ReelNearMiss.SECRET_GROUP)  # „prawie trafione”: pauza bonusu widoczna dopiero po rozstrzygnięciu
+	add_to_group(ReelNearMiss.SECRET_GROUP)  # po pokazie pociągnięcia – od razu aktualny koszt
 	for s: Signal in [EventBus.sand_changed, EventBus.sand_rate_changed, EventBus.alarm_started,
 			EventBus.alarm_ended, EventBus.pause_changed, EventBus.life_started, EventBus.settings_changed]:
 		s.connect(func(_p: Dictionary) -> void: refresh())
@@ -154,10 +155,11 @@ func _notification(what: int) -> void:
 		refresh()
 
 
-## Automat: piasek wygrany (tiki) – nie pokazuj go, dopóki nie doleci (release_ticks).
+## Automat: piasek wygrany (tiki) – nie pokazuj go, dopóki nie doleci (release_ticks). Odświeżenie odroczone: logika
+## dolicza piasek dopiero po `reels_spun`, więc teraz pokazany byłby za niski (fałszywy alarm).
 func hold_ticks(n: int) -> void:
 	_held_ticks += maxi(0, n)
-	refresh()
+	refresh.call_deferred()
 
 
 func release_ticks(n: int) -> void:
@@ -185,9 +187,24 @@ func _process(delta: float) -> void:
 	refresh()
 
 
+## Alarm liczony z piasku POKAZANEGO (bez wstrzymanej wygranej), z tą samą histerezą co Hourglass – inaczej gasłby
+## w chwili pociągnięcia i zdradzał wygrany piasek.
+func _alarm_shown() -> bool:
+	if _held_ticks <= 0 or Hourglass.alarm:
+		return Hourglass.alarm
+	var limit := EffectSystem.base_value(&"alarm_threshold_s") if Run.effects == null \
+		else Run.effects.stat(&"alarm_threshold_s")
+	if _state == &"alarm":
+		limit += float(DB.balance.get_value("hourglass.alarm_hysteresis_s", 0.0))
+		return DB.balance.ticks_to_s(Run.sand_ticks - _held_ticks) <= limit
+	return DB.balance.ticks_to_s(Run.sand_ticks - _held_ticks) < limit
+
+
 func refresh() -> void:
-	var stopped := Hourglass.is_paused() and not ReelNearMiss.secret
-	var st := &"alarm" if Hourglass.alarm else (&"paused" if stopped else &"normal")
+	if _was_secret and not ReelNearMiss.secret:
+		_spin_t = 0.0  # koniec pokazu – koszt od razu
+	_was_secret = ReelNearMiss.secret
+	var st := &"alarm" if _alarm_shown() else (&"paused" if Hourglass.is_paused() else &"normal")
 	if st != _state:
 		_state = st
 		_show_glass(st == &"alarm")

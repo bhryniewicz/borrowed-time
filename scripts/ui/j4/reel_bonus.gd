@@ -14,9 +14,10 @@
 # po ostatnim spinie bonusu POWRÓT (kurtyna od góry zabiera czerwień) do zwykłej maszyny.
 # Pamięć: taśmy przemiany i komunikatu wczytywane w tle od chwili zdarzenia z czaszkami (wynik znany przed pokazem),
 # taśmy nagród – od chwili wyniku spinu bonusowego; zwalniane po użyciu (ReelBonusFrames.release).
-# Piasek: tryb bonus pauzuje logika (ReelSystem → Hourglass.PAUSE_REELS_BONUS); UI trzyma własną pauzę animacji
-# (`Hourglass.PAUSE_REELS_BONUS_ANIM`) od wyzwolenia do końca powrotu – czytanie komunikatu i pokaz nagród po ostatnim
-# spinie nie kosztują życia. Wczytanie zapisu / wejście w trybie bonus: od razu rama bonusowa + komunikat w pętli.
+# Piasek LECI przez cały bonus (decyzja autora 23.12.2026: animacje kosztują czas). `Hourglass.PAUSE_REELS_BONUS_ANIM`
+# to tylko znacznik „animacja trwa” (Hourglass.anim_running) od wyzwolenia do końca powrotu: czeka na niego wizyta
+# kontrolera, więc zdejmuje go każde wyjście – _to_idle (powrót, koniec życia, nowe życie) i _exit_tree.
+# Wczytanie zapisu / wejście w trybie bonus: od razu rama bonusowa + komunikat w pętli.
 # „Ogranicz ruch”: przenikanie ram, komunikat ze statycznych obrazów, wynik spinu od razu; „Wstrząs ekranu” wyłączony
 # – panel nie drży.
 class_name ReelBonus
@@ -24,7 +25,6 @@ extends Node
 
 enum St { IDLE, PENDING, MORPH, WAIT, SPIN, BACK }
 
-const PAUSE_REASON: StringName = &"reels_bonus_anim"  # = Hourglass.PAUSE_REELS_BONUS_ANIM
 const LEVER_ROD := &"side_panel_bonus_lever"
 const LEVER_KNOB := &"side_panel_bonus_lever_knob"
 const FRAME_IDS := [&"side_panel_bonus_top", &"side_panel_bonus_fill", &"side_panel_bonus_bottom"]
@@ -66,7 +66,7 @@ var _knob_glow: Sprite2D
 var _rod_normal: Texture2D
 var _knob_normal: Texture2D
 var _bonus_skin := false
-var _paused := false
+var _marked := false  # znacznik animacji zgłoszony
 var _from_shot := false  # wejście z Wielkiego Strzału (strugi krwi zamiast oczu czaszek i żarów)
 var _fired: Dictionary = {}
 var _knob_t := -1.0
@@ -118,9 +118,7 @@ func _initial_sync() -> void:
 
 
 func _exit_tree() -> void:
-	if _paused:
-		Hourglass.pop_pause(PAUSE_REASON)
-		_paused = false
+	_unmark()
 
 
 # --- węzły ---
@@ -232,11 +230,10 @@ func _snap_reels() -> Dictionary:
 func reset_from_snapshot(force := false) -> void:
 	var rs := _snap_reels()
 	if str(rs.get("mode", "")) != MODE_BONUS and not force:
-		if state != St.IDLE and state != St.PENDING:
+		if state != St.IDLE or _marked:
 			_to_idle()
 		return
-	_paused = Hourglass.is_paused_by(PAUSE_REASON)  # zapis życia tej pauzy nie trzyma – bez podwójnej / brakującej
-	_push_pause()
+	_mark()
 	var lng := ReelBonusBanner.lang_now()
 	frames.request(IDS_KEEP + ReelBonusBanner.anim_ids(lng) + [ReelBonusReels.IDLE_ID])
 	for id: StringName in IDS_KEEP + ReelBonusBanner.anim_ids(lng) + ReelBonusBanner.loop_ids(lng):
@@ -254,7 +251,7 @@ func _on_spun(p: Dictionary) -> void:
 	if not bool(p.get("bonus_triggered", false)):
 		return
 	state = St.PENDING
-	_push_pause()
+	_mark()
 	var lng := ReelBonusBanner.lang_now()
 	frames.request(IDS_IN + IDS_KEEP + ReelBonusBanner.anim_ids(lng) + [ReelBonusReels.IDLE_ID])
 	# żary lecą z pól wszystkich trafionych linii (wielka wygrana); oczy zapalają się tylko na polach linii czaszek
@@ -375,7 +372,7 @@ func _to_idle() -> void:
 		_knob_glow.visible = false
 	lever.busy = reels.busy()
 	_apply_shake(Vector2.ZERO)
-	_pop_pause()
+	_unmark()
 	frames.release_all()
 
 
@@ -387,16 +384,17 @@ func _show_layers(on: bool) -> void:
 	_reel_band.clip_contents = true
 
 
-func _push_pause() -> void:
-	if not _paused and Run.is_alive:
-		Hourglass.push_pause(PAUSE_REASON)
-		_paused = true
+## Znacznik „animacja bonusu trwa” (piasek leci). Zawsze zgłaszany od nowa: start życia czyści znaczniki Hourglass.
+func _mark() -> void:
+	if Run.is_alive:
+		Hourglass.push_pause(Hourglass.PAUSE_REELS_BONUS_ANIM)
+		_marked = true
 
 
-func _pop_pause() -> void:
-	if _paused:
-		Hourglass.pop_pause(PAUSE_REASON)
-		_paused = false
+func _unmark() -> void:
+	if _marked:
+		Hourglass.pop_pause(Hourglass.PAUSE_REELS_BONUS_ANIM)
+		_marked = false
 
 
 func _set_skin(bonus: bool) -> void:

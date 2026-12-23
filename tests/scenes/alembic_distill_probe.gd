@@ -1,9 +1,9 @@
-# Sonda PROPOZYCJI „hazard w Alembiku” (AlembicDistillFlow, 23.12.2026): prawdziwa gra, zakładka Alembik i gotowe naczynie;
-# klik w nie zamiast od razu wydawać wynik otwiera wybór: odbierz albo destyluj dalej (wielki bęben na automacie).
-# Szanse, strata i kolejność wyników są tylko tutaj (nie balans, nie wpięte w grę).
-# `--mode=a|b` – druki za każdym razem / klawisze pod bębnem; `--script=win,win,lose` – wymuszone wyniki kolejnych prób,
+# Sonda PROPOZYCJI „hazard w Alembiku” (AlembicDistillFlow, 23.12.2026): prawdziwa gra, zakładka Alembik i gotowe
+# naczynie; klik w nie zamiast od razu wydawać wynik otwiera wybór: odbierz albo destyluj dalej (wielki bęben na
+# automacie). Szanse, strata i kolejność wyników są tylko tutaj (nie balans, nie wpięte w grę).
+# `--mode=a|b` – druki za każdym razem / klawisze pod bębnem; `--script=win,win,lose` – wymuszone wyniki prób,
 # po ostatniej wygranej odbiór; `--start=souls|quartz|garnet|onyx|opal`; `--glow=1` – sam rozbłysk ikony zakładki
-# (ekran Maszyn w tle, zakładka Alembik zamknięta); `--still=forms|console|spin` – zrzut: stoi na danym etapie.
+# (zakładka Alembik zamknięta); `--still=forms|console` – stoi na tym etapie.
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/alembic_distill_probe.tscn --write-movie <out>.avi --fixed-fps 60 -- \
 #   --mode=a --script=win,win --start=quartz [--locale=pl] [--motion=reduced]

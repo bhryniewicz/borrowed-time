@@ -90,9 +90,11 @@ func _on_spun(p: Dictionary) -> void:
 	p["bonus_spins"] = 1 if st[7] == "bonus" else 0
 	p["trigger_sym"] = "skull" if st[7] == "bonus" else ""
 	p["survivor_pending"] = 0
-	p["survivor_routed"] = []
-	p["visit_cells"] = []
-	p["wild_cells"] = (st[6] as Array).duplicate()
+	for key: String in ["survivor_routed", "visit_cells", "wild_cells"]:  # w miejscu – logika ma tablice typowane
+		if p.get(key) is Array:
+			(p[key] as Array).clear()
+	if p.get("wild_cells") is Array:
+		(p["wild_cells"] as Array).append_array(st[6])
 	p["shout_tier"] = 0
 	p["shout_mult"] = 0
 	p["shout_streak"] = false

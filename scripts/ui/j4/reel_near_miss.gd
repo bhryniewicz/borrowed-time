@@ -12,8 +12,8 @@
 # = tyknięcie. Trafienie: mocny błysk linii i okna → fanfara bonusu (ReelBigShot). Pudło: szarpnięcie bębna
 # (ReelMotion.jerk; gdy symbol bonusu NAPRAWDĘ stoi pole obok – wychyla się w stronę linii) i poświata gaśnie w SIGH_S.
 # Widać tylko prawdziwy wynik; dociągnięte pola taśmy tuż obok wyniku nigdy nie udają symbolu bonusu (ReelGrid).
-# Do zatrzymania bębna UI nie zdradza wyniku (`secret`): pauza piasku, koszt wajchy, zakładki i ładunek mocy klasy
-# pokazują się dopiero po rozstrzygnięciu (grupa węzłów SECRET_GROUP dostaje `refresh`).
+# Panel nie zdradza wyniku (`secret`, decyzja autora 23.12.2026): od pociągnięcia do końca pokazu KAŻDEGO spinu koszt
+# wajchy, zakładki i ładunek mocy klasy stoją jak przed nim (grupa węzłów SECRET_GROUP dostaje na końcu `refresh`).
 # „Ogranicz ruch”: bez wydłużenia, przygaszenia i dźwięku – samo podświetlenie symboli przez RM_S.
 class_name ReelNearMiss
 extends Control
@@ -64,8 +64,8 @@ const SIGH_DB := -5.0
 const SECRET_GROUP: StringName = &"reel_secret"
 const SILHOUETTE := preload("res://shaders/reel_silhouette.gdshader")
 
-## Trwa „prawie trafione” bez rozstrzygnięcia – UI nie zdradza wyniku (HourglassNiche, PanelCrest, PanelTabs,
-## J4PausedField). Tylko wygląd: stan gry i pauzy bez zmian.
+## Trwa pokaz pociągnięcia – UI nie zdradza wyniku (HourglassNiche, PanelCrest, PanelTabs). Tylko wygląd: stan gry
+## bez zmian. „Ogranicz ruch”: wynik widać od razu, więc nic nie jest ukrywane.
 static var secret := false
 
 var grid: ReelGrid
@@ -164,7 +164,10 @@ func _ready() -> void:
 	_show(false)
 	if grid != null:
 		grid.spin_started.connect(_on_spin)
-	EventBus.life_started.connect(func(_p: Dictionary) -> void: _end())
+		grid.play_finished.connect(_set_secret.bind(false))
+	EventBus.life_started.connect(func(_p: Dictionary) -> void:
+		_end()
+		_set_secret(false))
 
 
 func _exit_tree() -> void:
@@ -190,6 +193,7 @@ func _show(on: bool) -> void:
 
 func _on_spin() -> void:
 	_end()
+	_set_secret(not Settings.reduce_motion)
 	var p := grid.play()
 	if p == null or p.near.is_empty():
 		return
@@ -199,17 +203,13 @@ func _on_spin() -> void:
 	_row = 0
 	_done.clear()
 	_show(true)
-	if p.near_slow:
-		_set_secret(true)
 
 
 func _end() -> void:
 	_play = null
 	_show(false)
-	_set_secret(false)
 
 
-## Ukryty wynik: węzły grupy odświeżają się w tej samej klatce (pauza piasku przychodzi przed `reels_spun`).
 func _set_secret(on: bool) -> void:
 	if secret == on:
 		return
@@ -219,6 +219,8 @@ func _set_secret(on: bool) -> void:
 
 
 func _process(delta: float) -> void:
+	if secret and not grid.busy():
+		_set_secret(false)
 	if _play == null:
 		return
 	if grid.play() != _play:
@@ -227,8 +229,6 @@ func _process(delta: float) -> void:
 	_t = grid.play_time()
 	_phase += delta * lerpf(PULSE_HZ.x, PULSE_HZ.y, tension())
 	if _play.near_slow:
-		if _t >= _stop():
-			_set_secret(false)
 		_sound()
 	for l in _layers:
 		l.queue_redraw()

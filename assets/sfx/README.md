@@ -25,3 +25,13 @@ Pliki w `ui/` (stereo, 16 bit, 44,1 kHz, ta sama normalizacja co wyżej), robocz
   kuźnia `forge_build` / `forge_dismantle` (id `build`, `dismantle`), `crystal_insert`, Alembik (`alembic_bubble`,
   `alembic_bubble_loop` – pętla, jeszcze niepodpięta, `alembic_glass`, `alembic_win_1/2/3`, `alembic_fly`,
   `alembic_land`), wizyta kontrolera (`controller_alarm`, `controller_sting_1/2`).
+
+## Automat – zestaw v3 „starodawny” (23.12.2026)
+
+Pliki w `v3/` (stereo, 16 bit, 44,1 kHz, ta sama normalizacja), robocze, nikt ich jeszcze nie odsłuchał. Generator:
+`python3 tools/audio/gen_reel_sfx.py [id…] [--list] [--review DIR]` (czasy zgrania z animacją – w docstringu).
+To alternatywa dla dźwięków automatu z `v2/` – stare pliki zostają. Wpisy w `data/audio.json` mają końcówkę `_v3`
+(np. `reel_win_blood_v3`), a klucz **`reel_set`** wybiera zestaw dla odtwarzaczy automatu (`ReelSfx`): `"v3"` – nowe,
+`""` – stare. Nowe w v3: osobny dźwięk każdego symbolu (`reel_win_<symbol>`), warstwy wielkości wygranej
+(`reel_win_tier_2/3`, dogrywane obok dźwięku symbolu), zapowiedź bonusu (`reel_bonus_tease_1/2/3` – symbol bonusu na
+kolejnym bębnie od lewej), ostatni bęben i zawód przy „prawie trafione” (`reel_stop_tense`, `reel_near_miss`).

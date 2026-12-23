@@ -689,7 +689,8 @@ func _draw_glow(sym: bool) -> void:
 		var tex := _tex.get(id) as Texture2D
 		if tex == null:
 			continue
-		var a := env * (0.9 if mo[0] == &"done" else 0.65 + 0.35 * (_total_pulse(i) if not Settings.reduce_motion else 0.0))
+		var pulse := _total_pulse(i) if not Settings.reduce_motion else 0.0
+		var a := env * (0.9 if mo[0] == &"done" else 0.65 + 0.35 * pulse)
 		var col := Color(ReelFx.lit(accent(str(mo[1]["sym"]))), a)
 		var sc := 1.0 + (0.06 * _total_pulse(i) if mo[0] == &"total" and not Settings.reduce_motion else 0.0)
 		var sz := tex.get_size() * sc

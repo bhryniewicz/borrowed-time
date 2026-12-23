@@ -8,6 +8,7 @@
 #   warunek → podpis → pieczątka → powrót; expire – czas oferty mija; leave – wyjście strzałką
 #   --gamble=double|refuse --result=win|lose – PROPOZYCJA klauzuli losowej (bez --gamble druk jak w grze);
 #   --play=1 – zaznacz GRAM O UMORZENIE; w `film` sam gra klauzulą. Rozliczenie udaje sonda (_settle).
+#   --light=1 – chowa Piwnicę pod drukiem (szybszy render filmu); --slow=1 – tempo filmu od gotowego druku
 #   --poor=1 – bez Krwi i kryształów (warunki zablokowane)
 extends Node
 
@@ -55,7 +56,13 @@ func _run() -> void:
 			GameAPI.decide({"id": "credit_open"})
 			await _wait(0.4)
 			_screen().skip()
-			await _acts(0.2)
+			if _opt.has("light"):
+				_hide_behind()
+			if _opt.has("slow"):
+				await _wait(1.0)
+				await _film_gamble()
+			else:
+				await _acts(0.2)
 		_:
 			await _wait(1.8)
 			_mouse(_offer().get_global_rect().get_center())
@@ -92,6 +99,21 @@ func _acts(gap: float) -> void:
 		_mouse(f.get_global_transform() * Vector2(290, 780))
 		await _wait(gap)
 		_click(f.get_global_transform() * Vector2(290, 780))
+
+
+## Piwnica pod drukiem jest zasłonięta – na czas ekranu nie trzeba jej rysować.
+func _hide_behind() -> void:
+	var hidden: Array[Node] = []
+	var n: Node = _screen()
+	while n.get_parent() != null and n.get_parent() != self:
+		for s in n.get_parent().get_children():
+			if s != n and (s is CanvasItem or s is CanvasLayer) and bool(s.get("visible")):
+				s.set("visible", false)
+				hidden.append(s)
+		n = n.get_parent()
+	EventBus.screen_closed.connect(func(_p: Dictionary) -> void:
+		for h in hidden:
+			h.set("visible", true), CONNECT_ONE_SHOT)
 
 
 ## Film klauzuli: (warunek) → GRAM → podpis → losowanie → Piwnica.

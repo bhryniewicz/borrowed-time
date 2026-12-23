@@ -232,7 +232,7 @@ static func pip_gap(n: int) -> int:
 
 
 func _sync_run() -> void:
-	if not follow_run or ReelNearMiss.secret:  # „prawie trafione” – ładunek nie zdradza wyniku
+	if not follow_run or ReelNearMiss.secret:  # trwa pokaz pociągnięcia – ładunek nie zdradza wyniku
 		return
 	var cp: Dictionary = {}
 	if Run.is_alive:

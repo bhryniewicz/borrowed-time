@@ -1,8 +1,9 @@
 # AlembicDistillFlow – PROPOZYCJA (23.12.2026, nie wpięta w grę): hazard przy odbiorze gotowego naczynia Alembiku.
 #   druki (ODBIERZ / DESTYLUJ DALEJ) → wielki bęben na automacie → sukces: kamień o poziom wyższy i znów wybór
 #   (z mniejszą szansą), porażka: naczynie pęka, przepada wszystko.
-# Dwa sposoby na wybór po udanej próbie: Mode.FORMS (A) – wracają dwa druki; Mode.CONSOLE (B) – dwa klawisze pod bębnem.
-# Nic nie losuje i nie zna szans: rodzic podaje `odds` (procent kolejnych prób, ostatni powtarza się) i trzy funkcje:
+# Dwa sposoby na wybór po udanej próbie: Mode.FORMS (A) – wracają dwa druki; Mode.CONSOLE (B) – dwa klawisze pod
+# bębnem. Nic nie losuje i nie zna szans: rodzic podaje `odds` (procent kolejnych prób, ostatni powtarza się) i trzy
+# funkcje:
 #   roll(próba) -> bool, take(kamień) -> int (ile dostał gracz), lose() – utrata zawartości.
 class_name AlembicDistillFlow
 extends CanvasLayer
@@ -171,7 +172,8 @@ func _lose() -> void:
 	_slot.surge(0.0)
 	lose.call()
 	_ladder.fail()
-	_fx.say([[tr("UI_DISTILL_LOST"), 32, Pal.FLESH], [had, 24, Pal.FLESH_DARK]], _drum.center() + Vector2(0, 112), Pal.ASH_LIGHT)
+	_fx.say([[tr("UI_DISTILL_LOST"), 32, Pal.FLESH], [had, 24, Pal.FLESH_DARK]],
+		_drum.center() + Vector2(0, 112), Pal.ASH_LIGHT)
 	await _wait(MOURN_S)
 	_fx.hush()
 	_slot.surge(1.0)

@@ -1,5 +1,5 @@
-# AlembicDistillFx – PROPOZYCJA (23.12.2026): efekty hazardu Alembiku na całym ekranie: iskry z naczynia do bębna, kamień
-# przed bębnem przeskakujący na wyższy poziom, przelot do drabinki / magazynu, pęknięcie naczynia i szary dym.
+# AlembicDistillFx – PROPOZYCJA (23.12.2026): efekty hazardu Alembiku na całym ekranie: iskry z naczynia do bębna,
+# kamień przed bębnem przeskakujący na wyższy poziom, przelot do drabinki / magazynu, pęknięcie naczynia i szary dym.
 # Światło, iskry i dym rysowane w widoku ×1/3 (640×360, Nearest) – jedna kratka = 3 px; kamień w skali całkowitej.
 # Tylko tokeny. „Ogranicz ruch”: bez iskier, błysków, dymu i lotu – kamień i napis od razu.
 class_name AlembicDistillFx
@@ -104,7 +104,8 @@ func ascend(at: Vector2, old: String, next: String, words: String, on_flash: Cal
 	var tier := AlembicWinFx.tier_of(next)
 	var cols := AlembicWinFx.colors(next)
 	AudioHub.play(["alembic_win_1", "alembic_win_2", "alembic_win_2"][tier])
-	_add(&"rays", at, 0.9 + 0.3 * tier, {"cols": cols, "n": 12 + tier * 2, "r": 78.0 + 14.0 * tier})
+	_add(&"rays", at, 0.9 + 0.3 * tier, {"cols": [Pal.BONE, Pal.GRACE, Pal.GRACE_DARK],
+		"n": 12 + tier * 2, "r": 78.0 + 14.0 * tier})
 	_add(&"sparks", at, 1.0, {"cols": cols, "n": 40 + tier * 20, "v": 150.0 + 20.0 * tier})
 	on_flash.call()
 	say([[words, 32, Pal.BONE]], at + Vector2(0, 118), Pal.GRACE_DARK)
@@ -267,7 +268,8 @@ func _draw_sparks(j: Dictionary, t: float) -> void:
 		var v := float(j["v"]) * (0.35 + 0.65 * AlembicWinFx.rnd(i, 23.0))
 		var p: Vector2 = j["at"] + Vector2.from_angle(a) * v * t * (1.0 - 0.45 * t) + Vector2(0, 250.0 * t * t)
 		var u := t / life
-		_dot(p, 3 if u < 0.25 and i % 3 == 0 else (2 if u < 0.6 else 1), j["cols"][0] if u < 0.3 else j["cols"][1 + i % 2])
+		_dot(p, 3 if u < 0.25 and i % 3 == 0 else (2 if u < 0.6 else 1),
+			j["cols"][0] if u < 0.3 else j["cols"][1 + i % 2])
 
 
 func _draw_trail(j: Dictionary, t: float) -> void:
@@ -306,7 +308,8 @@ func _draw_shards(j: Dictionary, t: float) -> void:
 		var tri := PackedVector2Array()
 		for s in 3:
 			tri.append((p + Vector2.from_angle(spin + s * TAU / 3.0) * r * (1.4 if s == 0 else 0.8)).floor())
-		_ink.draw_primitive(tri, PackedColorArray([[Pal.BONE_SHADE, Pal.ASH_LIGHT, Pal.FLESH][i % 3]]), PackedVector2Array())
+		_ink.draw_primitive(tri, PackedColorArray([[Pal.BONE_SHADE, Pal.ASH_LIGHT, Pal.FLESH][i % 3]]),
+			PackedVector2Array())
 
 
 ## Kłęby: rosną, wznoszą się i kruszeją do kratek.
@@ -319,7 +322,8 @@ func _draw_smoke(j: Dictionary, t: float) -> void:
 			if u <= 0.0 or u >= 1.0:
 				continue
 			var x := (AlembicWinFx.rnd(i, 93.0) - 0.5) * float(j["wide"]) * (1.0 + u)
-			var p: Vector2 = j["at"] + Vector2(x + 5.0 * sin(u * 5.0 + i), -78.0 * u * (0.6 + 0.4 * AlembicWinFx.rnd(i, 94.0)))
+			var up := 78.0 * u * (0.6 + 0.4 * AlembicWinFx.rnd(i, 94.0))
+			var p: Vector2 = j["at"] + Vector2(x + 5.0 * sin(u * 5.0 + i), -up)
 			var r := (4.0 + 7.0 * AlembicWinFx.rnd(i, 95.0)) * sin(PI * pow(u, 0.6))
 			if r < 1.0:
 				continue

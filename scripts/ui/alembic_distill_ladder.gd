@@ -1,6 +1,7 @@
-# AlembicDistillLadder – PROPOZYCJA (23.12.2026): drabinka stawek na łańcuchach obok automatu: od dołu Dusze, Kwarc, Granat,
-# Onyks, Opal. Szczebel gracza ma jasną ramkę i napis, przy wyższych stoi szansa każdego kolejnego kroku (od razu widać, że
-# maleje), niższe są zgaszone. Tabliczki – grafika magazynu (wariant na łańcuchach). Dane dostaje gotowe, nic nie liczy.
+# AlembicDistillLadder – PROPOZYCJA (23.12.2026): drabinka stawek na łańcuchach obok automatu: od dołu Dusze, Kwarc,
+# Granat, Onyks, Opal. Szczebel gracza ma jasną ramkę i napis, przy wyższych stoi szansa każdego kolejnego kroku (od
+# razu widać, że maleje), niższe są zgaszone. Tabliczki – grafika magazynu (wariant na łańcuchach). Dane dostaje
+# gotowe, nic nie liczy.
 class_name AlembicDistillLadder
 extends Control
 

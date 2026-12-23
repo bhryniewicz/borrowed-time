@@ -1,6 +1,6 @@
-# AlembicDistillConsole – PROPOZYCJA (23.12.2026), wariant B: pulpit pod wielkim bębnem. Wysuwa się spod belki na miejsce
-# liczników i ma dwa klawisze: „ODBIERZ: <kamień>” i „DALEJ · <szansa>%”. Klik, klawisze 1 / 2 albo strzałki
-# i zatwierdzenie. Sam wygląd i wybór – decyzję wykonuje rodzic (`chosen`).
+# AlembicDistillConsole – PROPOZYCJA (23.12.2026), wariant B: pulpit pod wielkim bębnem. Wysuwa się spod belki na
+# miejsce liczników i ma dwa klawisze: „ODBIERZ: <kamień>” i „DALEJ · <szansa>%”. Klik, klawisze 1 / 2 albo strzałki i
+# zatwierdzenie. Sam wygląd i wybór – decyzję wykonuje rodzic (`chosen`).
 class_name AlembicDistillConsole
 extends Control
 
@@ -159,7 +159,8 @@ class Pad:
 		if _art == null:
 			return
 		_art.modulate = (Color(1.45, 1.45, 1.45) if lit else Color.WHITE) if on else LevelPaper.shade(0.55)
-		_text.add_theme_color_override(&"font_color", Pal.FLESH_DARK if not on else (Pal.BONE if lit else Pal.BONE_SHADE))
+		var ink := Pal.BONE if lit else Pal.BONE_SHADE
+		_text.add_theme_color_override(&"font_color", ink if on else Pal.FLESH_DARK)
 
 	func press() -> void:
 		if not on:

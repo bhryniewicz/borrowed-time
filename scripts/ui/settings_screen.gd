@@ -2,8 +2,8 @@
 # i z menu pauzy (`show_screen settings`, grupa `main`); Esc / okrągły „wróć” zamyka (router).
 # Wygląd jak menu główne i pauza: na środku sztandar SETTINGS (ScreenBannerCenter), pod nim rząd zakładek (SettingsTab –
 # same napisy) i wiersze tekstu (SettingsRow), bez okna i tabliczek. Kroje: Grenze Gotisch + Silkscreen PL.
-# Tło: z menu głównego – to samo biuro (MenuBackdrop) przyciemnione; z pauzy – przyciemniona gra (przyciemnienie daje
-# menu pauzy pod spodem).
+# Tło: z menu głównego – to samo biuro (MenuBackdrop) przyciemnione; z pauzy – przyciemniona gra (menu pauzy
+# pod spodem chowa na ten czas swoje napisy).
 #   AUDIO    – suwaki MASTER / MUSIC / EFFECTS / CLOCK,
 #   VIDEO    – FULLSCREEN, WINDOW SIZE (tylko w oknie), VSYNC, INTEGER SCALE, REDUCE MOTION, SCREEN SHAKE; krew
 #              zawsze pełna (D270 – bez ustawienia),
@@ -35,6 +35,8 @@ const CREDIT_TITLE_PX := 40
 const CREDITS_H := 540.0
 const BACK_Y := 906.0
 const FOOT_Y := 1022.0
+## Dociemnienie gry ponad to, które daje menu pauzy pod spodem.
+const PAUSE_DIM := 0.4
 const IN_S := 0.25
 const TAB_S := 0.15
 
@@ -65,6 +67,8 @@ func _ready() -> void:
 	if had != null:
 		_return_to = had.get_path()
 	_tab = last_tab if last_tab in TABS else &"audio"
+	z_index = PauseMenuScreen.Z_TOP + 1
+	_dim_a = PAUSE_DIM
 	if not GameAPI.menu_open:
 		add_child(MenuBackdrop.new())
 		_dim_a = MenuBits.DIM_ALPHA
@@ -231,7 +235,7 @@ func _sync() -> void:
 # --- zakładki -----------------------------------------------------------------------------------------------------
 
 func _row(kind: SettingsRow.Kind, key: StringName, y: float) -> SettingsRow:
-	var r := SettingsRow.make(kind, key, tr("UI_SETTINGS_%s" % _label_key(key)))
+	var r := SettingsRow.of(kind, key, tr("UI_SETTINGS_%s" % _label_key(key)))
 	r.position = Vector2(0, y)
 	r.value = Settings.get(key)
 	if kind == SettingsRow.Kind.TOGGLE:
@@ -294,7 +298,7 @@ func _build_credits() -> void:
 	scroll.name = "Credits"
 	scroll.size = Vector2(SettingsRow.W, CREDITS_H)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	var list := UiBits.vbox(10)
+	var list := UiBits.vbox(18)
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(list)
 	for e: Array in CreditsScreen.entries():
@@ -303,8 +307,7 @@ func _build_credits() -> void:
 			title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			list.add_child(title)
 		for ln: String in e[1]:
-			var l := _gothic(ln, KEY_PX, Pal.BONE_SHADE)
-			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			var l := _print(ln, SettingsRow.VALUE_PX, Pal.BONE_SHADE)
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			list.add_child(l)
 	_body.add_child(scroll)

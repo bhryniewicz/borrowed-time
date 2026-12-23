@@ -43,7 +43,7 @@ var _drag := false
 var _click_x := -1.0  # klik myszą: miejsce; klawiatura / pad: -1
 
 
-static func make(p_kind: Kind, p_key: StringName, caption: String) -> SettingsRow:
+static func of(p_kind: Kind, p_key: StringName, caption: String) -> SettingsRow:
 	var r := SettingsRow.new()
 	r.kind = p_kind
 	r.key = p_key
@@ -194,7 +194,7 @@ func _draw_choice() -> void:
 	var col := _ink_color()
 	for side: float in [-1.0, 1.0]:
 		var x := ZONE_X + TRACK_PAD if side < 0.0 else W - TRACK_PAD
-		_chevron(Vector2(x, MID_Y), side, Pal.FLESH_DARK.lerp(Pal.BONE, _heat) if not disabled else col)
+		_chevron(Vector2(x, MID_Y), side, Pal.FLESH.lerp(Pal.BONE, _heat) if not disabled else col)
 	_value(labels[_index()], Rect2(ZONE_X, 0, W - ZONE_X, MID_Y * 2.0), col, 0)
 	if disabled and note != "":
 		_line(silk(), NOTE_PX, 0.62, note.to_upper(), Rect2(ZONE_X, MID_Y + 18.0, W - ZONE_X, NOTE_PX), Pal.FLESH_DARK,
@@ -227,19 +227,21 @@ func _value(s: String, r: Rect2, col: Color, align: int) -> void:
 ## Romb ze schodków UNIT px z obrysem `void`; `big` – znacznik suwaka.
 func _diamond(c: Vector2, col: Color, big := false) -> void:
 	var n := DIAMOND if big else DIAMOND - 2
-	for grow: float in [1.0, 0.0]:
+	var at := (c - Vector2.ONE * UNIT * 0.5).round()
+	for grow: float in [UNIT, 0.0]:
 		for i in range(-n, n + 1):
-			var half := float(n - absi(i)) + 0.5
-			draw_rect(Rect2(c.x - half * UNIT, c.y + (i - 0.5) * UNIT, half * 2.0 * UNIT, UNIT).grow(grow * UNIT),
-				Pal.VOID if grow > 0.0 else col)
+			var k := n - absi(i)
+			var r := Rect2(at + Vector2(-k, i) * UNIT, Vector2(k * 2 + 1, 1) * UNIT)
+			draw_rect(r.grow(grow), Pal.VOID if grow > 0.0 else col)
 
 
 ## Strzałka ‹ / › ze schodków UNIT px.
 func _chevron(c: Vector2, side: float, col: Color) -> void:
-	for pass_i in 2:
+	var at := (c - Vector2.ONE * UNIT * 0.5).round()
+	for grow: float in [UNIT, 0.0]:
 		for i in range(-3, 4):
-			var r := Rect2(c + Vector2(side * (1.5 - absi(i)) - 1.0, i - 0.5) * UNIT, Vector2(2, 1) * UNIT)
-			draw_rect(r.grow(UNIT) if pass_i == 0 else r, Pal.VOID if pass_i == 0 else col)
+			var r := Rect2(at + Vector2(side * (2 - absi(i)), i) * UNIT, Vector2(2, 1) * UNIT)
+			draw_rect(r.grow(grow), Pal.VOID if grow > 0.0 else col)
 
 
 static func silk() -> Font:

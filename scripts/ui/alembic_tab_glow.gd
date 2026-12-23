@@ -1,8 +1,8 @@
-# AlembicTabGlow – PROPOZYCJA (23.12.2026): gdy jakieś naczynie jest gotowe (`PanelTabButton.marked`), ikona Alembiku co
-# PERIOD_S rozbłyska na zielono: ikona zalewa się zielenią, w łuku zapala się żar, w górę idzie kilka iskier.
-# Między rozbłyskami ikona jest zwykła, szara. Otwarta zakładka nie błyska (gracz już tam jest).
-# Wpięcie jedną linią (PanelTabs, po utworzeniu przycisków): `AlembicTabGlow.attach(button(&"alembic"))`.
-# Siatka 3 px, tylko tokeny. „Ogranicz ruch” – ikona świeci na zielono stale, bez błysków i iskier.
+# AlembicTabGlow – PROPOZYCJA (23.12.2026): gdy jakieś naczynie jest gotowe (`PanelTabButton.marked`), ikona Alembiku
+# co PERIOD_S rozbłyska na zielono: ikona zalewa się zielenią, w łuku zapala się żar, w górę idzie kilka iskier.
+# Między rozbłyskami ikona jest zwykła, szara. Otwarta zakładka nie błyska (gracz już tam jest). Wpięcie jedną linią
+# (PanelTabs, po utworzeniu przycisków): `AlembicTabGlow.attach(button(&"alembic"))`. Siatka 3 px, tylko tokeny.
+# „Ogranicz ruch” – ikona świeci na zielono stale, bez błysków i iskier.
 class_name AlembicTabGlow
 extends Control
 

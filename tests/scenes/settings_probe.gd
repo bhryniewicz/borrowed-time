@@ -69,7 +69,7 @@ func _shots() -> void:
 	for i in 3:
 		await _key(KEY_DOWN, 0.2)
 	await _shot("po_fokus")
-	for k: Key in [KEY_DOWN, KEY_DOWN]:
+	for k: Key in [KEY_DOWN, KEY_DOWN, KEY_DOWN]:
 		await _key(k, 0.2)
 	await _shot("fokus_wroc")
 	Settings.fullscreen = true

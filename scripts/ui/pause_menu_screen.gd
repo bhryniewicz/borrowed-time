@@ -44,6 +44,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	z_index = Z_TOP  # nad elementami Piwnicy z z_index (np. kropki czaszki ramy); Ustawienia – o jeden wyżej
 	_plate = Control.new()
 	_plate.name = "Plate"
 	_plate.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -143,9 +144,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
-	# nad elementami Piwnicy z z_index (np. kropki czaszki ramy), ale pod ekranem otwartym z menu (Ustawienia)
 	var top := _is_top()
-	z_index = Z_TOP if top else 0
 	if _plate != null and _plate.visible != top:  # Ustawienia mają własny sztandar i napisy – te znikają
 		_plate.visible = top
 		if top:

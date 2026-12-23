@@ -1,7 +1,7 @@
-# AlembicDistillForm – PROPOZYCJA (23.12.2026): jeden z dwóch druków przy odbiorze naczynia (wygląd i stempel – SurvivorForm).
-# `take` – ODBIERZ: na zdjęciu kamień, który gracz ma, pod tytułem co i ile. `more` – DESTYLUJ DALEJ: na zdjęciu wielki bęben,
-# pod tytułem duża szansa i kamień o poziom wyższy, niżej wprost, co przepada przy porażce. Dane gotowe od rodzica:
-# opt = {key, no, name, enabled, why_text, gem, line, note, pct}.
+# AlembicDistillForm – PROPOZYCJA (23.12.2026): jeden z dwóch druków przy odbiorze naczynia (wygląd i stempel –
+# SurvivorForm). `take` – ODBIERZ: na zdjęciu kamień, który gracz ma, pod tytułem co i ile. `more` – DESTYLUJ DALEJ:
+# na zdjęciu wielki bęben, pod tytułem duża szansa i kamień o poziom wyższy, niżej wprost, co przepada przy porażce.
+# Dane gotowe od rodzica: opt = {key, no, name, enabled, why_text, gem, line, note, pct}.
 class_name AlembicDistillForm
 extends SurvivorForm
 
@@ -58,7 +58,8 @@ func _desc(_r: Rect2) -> void:
 		var pct := "%d%%" % int(opt["pct"])
 		_put(pct, PCT_PX, Pal.BLOOD, Rect2(BIG.position + Vector2(0, 4), BIG.size))
 		x = roundf(_text_w(DocFont.BOLD, pct, PCT_PX)) + 14.0
-		_sheet.add_child(_gem(str(opt["gem"]), BIG.position + Vector2(x + NEXT_ICON * 0.5, BIG.size.y * 0.5), NEXT_ICON))
+		var c := BIG.position + Vector2(x + NEXT_ICON * 0.5, BIG.size.y * 0.5)
+		_sheet.add_child(_gem(str(opt["gem"]), c, NEXT_ICON))
 		x += NEXT_ICON + 10.0
 	var px := LINE_PX
 	while px > 20 and _text_w(DocFont.BOLD, line, px) > BIG.size.x - x:

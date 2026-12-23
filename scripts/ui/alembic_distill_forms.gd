@@ -1,6 +1,6 @@
-# AlembicDistillForms – PROPOZYCJA (23.12.2026): dwa druki obok siebie na przyciemnionym polu (zachowanie – SurvivorForms:
-# wjazd od dołu, klik w druk albo klawisz 1 / 2, sam stempel, wygaszenie). `ask` pokazuje, `picked` oddaje wybór
-# po wygaszeniu. Nic nie decyduje.
+# AlembicDistillForms – PROPOZYCJA (23.12.2026): dwa druki obok siebie na przyciemnionym polu (zachowanie –
+# SurvivorForms: wjazd od dołu, klik w druk albo klawisz 1 / 2, sam stempel, wygaszenie). `ask` pokazuje, `picked`
+# oddaje wybór po wygaszeniu. Nic nie decyduje.
 class_name AlembicDistillForms
 extends SurvivorForms
 

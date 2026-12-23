@@ -1,9 +1,9 @@
-# AlembicDistillDrum – PROPOZYCJA (23.12.2026): bębny automatu zamieniają się w JEDEN wielki bęben destylacji. W oknie 3×3
-# stoi jedno wielkie pole: alembik (udało się) albo X (nie udało się); X-ów jest tym więcej, im mniejsza szansa – pas ma
-# FIELDS pól i dokładnie `odds` z nich to alembiki. Pod oknem pasek szansy: 100 kresek po 3 px, zielona = 1%.
-# Bryły z three.js (art/v3/three/alembic_distill/), obrót – shaders/alembic_distill_drum.gdshader.
-# Przebieg: open() → set_odds(%) → spin(wynik) → `landed(wynik)` → close() → `closed`. Wynik podaje logika przed startem,
-# bęben tylko go pokazuje. „Ogranicz ruch” – bez obrotu i wstrząsu, od razu właściwe pole.
+# AlembicDistillDrum – PROPOZYCJA (23.12.2026): bębny automatu zamieniają się w JEDEN wielki bęben destylacji. W oknie
+# 3×3 stoi jedno wielkie pole: alembik (udało się) albo X (nie udało się); X-ów jest tym więcej, im mniejsza szansa –
+# pas ma FIELDS pól i dokładnie `odds` z nich to alembiki. Pod oknem pasek szansy: 100 kresek po 3 px, zielona = 1%.
+# Bryły z three.js (art/v3/three/alembic_distill/), obrót – shaders/alembic_distill_drum.gdshader. Przebieg: open() →
+# set_odds(%) → spin(wynik) → `landed(wynik)` → close() → `closed`. Wynik podaje logika przed startem, bęben tylko go
+# pokazuje. „Ogranicz ruch” – bez obrotu i wstrząsu, od razu właściwe pole.
 class_name AlembicDistillDrum
 extends Control
 
@@ -244,7 +244,8 @@ func _process(delta: float) -> void:
 	_power = move_toward(_power, _power_to, delta * 3.0)
 	_flash = maxf(0.0, _flash - delta * 2.2)
 	_shake = maxf(0.0, _shake - delta * 26.0)
-	_root.position = Vector2(sin(_clock * 71.0), cos(_clock * 97.0)) * _shake if not Settings.reduce_motion else Vector2.ZERO
+	var still := Settings.reduce_motion
+	_root.position = Vector2.ZERO if still else Vector2(sin(_clock * 71.0), cos(_clock * 97.0)) * _shake
 	_step_pawl(delta)
 	_push()
 

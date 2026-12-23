@@ -53,6 +53,7 @@ var _layer: CanvasLayer
 var _screen: Control
 var _t := 0.0
 var _dirty := true
+var _was_secret := false
 
 
 func _ready() -> void:
@@ -103,7 +104,8 @@ func button(id: StringName) -> PanelTabButton:
 
 
 ## Czemu zakładki nie da się teraz otworzyć: inny ekran gry na stosie, wybór Kajdan, wybór w automacie (bonus,
-## papirusy Ocalonego) albo brak życia. "" – można. Tylko odczyt stanu.
+## papirusy Ocalonego – dopiero po pokazie pociągnięcia, wcześniej zdradzałoby to wynik) albo brak życia.
+## "" – można. Tylko odczyt stanu.
 static func blocked() -> String:
 	if not Run.is_alive:
 		return "dead"
@@ -111,7 +113,7 @@ static func blocked() -> String:
 		return "screen"
 	if GameAPI.overlay() != &"":
 		return "overlay"
-	if Run.reels != null and (Run.reels.mode != ReelSystem.MODE_NORMAL or Run.reels.survivor_pending > 0):
+	if not ReelNearMiss.secret and Run.reels != null and (Run.reels.mode != ReelSystem.MODE_NORMAL or Run.reels.survivor_pending > 0):
 		return "reels"
 	return ""
 
@@ -188,17 +190,25 @@ func _on_state(_p: Dictionary) -> void:
 	_dirty = true
 
 
-## Wybór w automacie / pauza – zakładka ustępuje.
+## Wybór w automacie / pauza – zakładka ustępuje (odroczone: ReelNearMiss.secret ustawia się w tym samym zdarzeniu;
+## po pokazie pociągnięcia – `refresh` grupy SECRET_GROUP).
 func _on_block_check(_p: Dictionary) -> void:
+	_check_block.call_deferred()
+
+
+func _check_block() -> void:
 	_dirty = true
 	if _screen != null and blocked() != "":
-		close.call_deferred()
+		close()
 
 
 ## Stan przycisków: nieaktywny, dopóki scena zakładki nie istnieje albo `blocked()`; MACHINES – bez
 ## znacznika (22.12.2026), tylko światło przy nowym schemacie; ALEMBIC – komora gotowa do zebrania.
 func refresh() -> void:
-	var block := blocked() != "" and _screen == null and not ReelNearMiss.secret  # wynik jeszcze ukryty
+	if _screen != null and _was_secret and not ReelNearMiss.secret:  # koniec pokazu – czekający wybór ma pierwszeństwo
+		_check_block.call_deferred()
+	_was_secret = ReelNearMiss.secret
+	var block := blocked() != "" and _screen == null
 	var alive := Run.is_alive
 	for t: Array in TABS:
 		var b := button(t[0])
@@ -208,7 +218,8 @@ func refresh() -> void:
 			&"machines":
 				b.disabled = block or not ResourceLoader.exists(SCREENS[&"machines"])
 				# nowy (nieobejrzany) schemat – białe światło w łuku (tylko odczyt stanu)
-				b.fresh = alive and Run.schematics != null and not Run.schematics.new_ids.is_empty()
+				if not ReelNearMiss.secret and not Hourglass.anim_running(Hourglass.PAUSE_REELS_BONUS_ANIM):
+					b.fresh = alive and Run.schematics != null and not Run.schematics.new_ids.is_empty()
 			&"alembic":  # znacznik = komora gotowa do zebrania
 				b.disabled = block or not ResourceLoader.exists(SCREENS[&"alembic"])
 				b.marked = alive and _any_enabled(&"alembic_collect")

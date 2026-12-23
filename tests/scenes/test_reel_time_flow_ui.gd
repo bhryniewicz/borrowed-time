@@ -64,6 +64,94 @@ func test_whole_bonus_costs_time() -> void:
 	assert_false(Hourglass.anim_running(Hourglass.PAUSE_REELS_BONUS_ANIM))
 
 
+## Wyglad panelu, ktory widzi gracz: licznik (tekst, alarm, pauza), koszt, zakladki, Krew i Dusze, czaszka mocy.
+func _look() -> Array:
+	var n := _panel.find_child("Timer", true, false).get_parent() as HourglassNiche
+	var res := _panel.find_children("Cur_*", "", true, false)
+	var tabs := _tabs()
+	return [n._timer.text, n._timer.get_theme_color(&"font_color"), n._state, n._spin.visible, n._spin_l.text,
+		n._spin_l.get_theme_color(&"font_color"), tabs.open_tab,
+		PanelTabs.TABS.map(func(t: Array) -> Array:
+			var b := tabs.button(t[0])
+			return [b.disabled, b.active, b.dimmed, b.fresh, b.marked]),
+		res.map(func(c: Node) -> String: return (c.find_children("*", "Label", true, false)[0] as Label).text),
+		_panel.crest().charge, _panel.crest().ready_now, _panel.lever().busy]
+
+
+func _tabs() -> PanelTabs:
+	return _panel.find_children("*", "PanelTabs", true, false)[0] as PanelTabs
+
+
+## Pudlo, wygrana piasku, bonus, Ocalony, Ocalony zamieniony na Dusze i kontroler: do zatrzymania bebnow panel
+## klatka w klatke taki sam (start przy alarmie, zakladka otwarta).
+func test_panel_looks_the_same_until_reels_stop() -> void:
+	var bags := {"pudlo": MISS, "bonus": SKULL, "ocalony": SURVIVOR,
+		"piasek": [{"id": "hourglass", "weight": 1, "res": "sand", "amount": 40, "grade": 1}],
+		"kontroler": [{"id": "visit", "weight": 1}]}
+	var alarm_s := EffectSystem.base_value(&"alarm_threshold_s")
+	for start_s: float in [1000.0, alarm_s + 1.0, alarm_s - 1.0]:
+		var want: Array = []
+		for k: String in bags:
+			GameAPI.start_life({"seed": 11})
+			_frame()
+			Run.sand_ticks = DB.balance.s_to_ticks(start_s + DB.balance.get_value("reels.cost_sand", 0.0))
+			GameAPI.advance(1)
+			_tabs().open(&"alembic")
+			assert_eq(_tabs().open_tab, &"alembic", "warunek testu")
+			for _i in 25:  # odswiezenia kosztu i zakladek
+				_frame()
+			_pull(bags[k])
+			await get_tree().process_frame  # wywolania odroczone
+			var got: Array = []
+			while _panel.reels().play() != null and _panel.reels().play_time() < ReelPlay.STOPS_S[2]:
+				assert_true(_frame(), "piasek leci (%s)" % k)
+				got.append(_look())
+			assert_gt(got.size(), 10)
+			if want.is_empty():
+				want = got
+			assert_eq(got.size(), want.size(), k)
+			for i in mini(got.size(), want.size()):
+				if str(got[i]) != str(want[i]):
+					fail_test("%s, start %s s, klatka %d: %s zamiast %s" % [k, start_s, i, got[i], want[i]])
+					break
+			GameAPI.end_life(&"test")
+
+
+func test_bonus_marker_is_always_cleared() -> void:
+	var mark := func() -> bool: return Hourglass.anim_running(Hourglass.PAUSE_REELS_BONUS_ANIM)
+	_pull(SKULL)
+	assert_true(mark.call(), "animacja bonusu trwa")
+	GameAPI.end_life(&"test")
+	assert_false(mark.call(), "koniec zycia zdejmuje znacznik")
+	GameAPI.start_life({"seed": 11})
+	Run.sand_ticks = DB.balance.s_to_ticks(1000.0)
+	_pull(SKULL)
+	GameAPI.start_life({"seed": 11})
+	assert_false(mark.call(), "nowe zycie w srodku bonusu")
+	assert_eq(_bonus().state, ReelBonus.St.IDLE)
+	Run.sand_ticks = DB.balance.s_to_ticks(1000.0)
+	_pull(SKULL)
+	assert_true(mark.call())
+	remove_child(_panel)
+	assert_false(mark.call(), "usuniety panel")
+	add_child(_panel)
+
+
+func test_survivor_forms_leave_while_time_flows() -> void:
+	_pull(SURVIVOR)
+	var ch := _panel.survivor_choice()
+	var n := 0
+	while ch.state != ReelSurvivorChoice.St.OPEN and n < LIMIT:
+		_frame()
+		n += 1
+	ch._on_chosen(str(ch._options[0]["key"]))
+	while ch.state == ReelSurvivorChoice.St.PICK and n < LIMIT:
+		_frame()
+		n += 1
+	assert_eq(ch.state, ReelSurvivorChoice.St.OUT)
+	assert_true(_frame(), "wyjscie drukow kosztuje czas")
+
+
 func test_miss_costs_time() -> void:
 	_pull(MISS)
 	var n := 0
