@@ -2,11 +2,10 @@
 // okładka teczki przewija się nad drukiem (COVER = pełne zakrycie), po podmianie odwija się i odsłania nowy ekran.
 import * as THREE from 'three';
 import { PAL, rng, fbm, envFrom } from './common.js';
-import { rig, img, canvas, ctex, fibre, surfaces, boxGeo, SCREEN, mixCam, span, smooth, inOut, outCubic, lerp }
+import { rig, img, PAPER, formTex, paperMat, canvas, ctex, fibre, surfaces, boxGeo, SCREEN, mixCam, span, smooth, inOut, outCubic, lerp }
   from './office.js';
 
 const HIT = 10, COVER = 23, END = 36;
-const PAPER = { x0: -10.7, x1: 10.7, y0: -13.4, y1: 7.5 };   // druk wokół ekranu 19,2 × 10,8
 const AT = { x: 4.3, y: -8.6, rot: 0.13, w: 9.6 };              // odcisk
 const FOLD = { x0: -11.9, x1: 12.0, y0: -14.6, y1: 8.7 };
 const VIEW = { tx: 1.6, ty: -4.3, tz: 0, dist: 31, tilt: 0.56, yaw: 0, roll: -0.035 };
@@ -24,8 +23,6 @@ export async function make() {
     'assets/ui/level_select/case/case_doc.png'].map(img));
   const plane = (w, h, mat, x, y, z, rot = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
     m.position.set(x, y, z); m.rotation.z = rot; m.receiveShadow = true; scene.add(m); return m; };
-  const paperMat = (map, o = {}) => new THREE.MeshStandardMaterial({ map, color: 0xf0e2d2, roughness: 0.92, metalness: 0,
-    envMapIntensity: 0.5, ...o });
 
   // --- biurko: deski z gry + słoje
   const dt = ctex(canvas(2048, 1152, (x, w, h) => { x.filter = 'brightness(1.5)'; x.drawImage(deskImg, 0, 0, w, h);
@@ -34,20 +31,8 @@ export async function make() {
     envMapIntensity: 0.25 }), 0, -4, -0.7);
   desk.castShadow = false;
 
-  // --- druk: papier z gry (nagłówek, włókna, poszarpany brzeg), ramka zdjęcia, pole pieczęci
-  const pw = PAPER.x1 - PAPER.x0, ph = PAPER.y1 - PAPER.y0, K = 96;
-  const px = (v) => (v - PAPER.x0) * K, py = (v) => (PAPER.y1 - v) * K;
-  const form = ctex(canvas(pw * K, ph * K, (x, w, h) => {
-    x.drawImage(sheet, 2, 1, 536, 802, 0, 0, w, h); 
-    x.strokeStyle = '#6e1719'; x.fillStyle = '#6e1719'; x.lineWidth = 5;
-    x.strokeRect(px(-9.6) - 10, py(5.4) - 10, 19.2 * K + 20, 10.8 * K + 20);
-    x.fillRect(px(-9.7), py(-6.15), 19.4 * K, 5);
-    x.globalAlpha = 0.55;
-    for (const y of [-7.6, -8.7, -9.8, -10.9]) { x.beginPath(); x.setLineDash([4, 9]); x.lineWidth = 4;
-      x.moveTo(px(-9.5), py(y)); x.lineTo(px(-1.2), py(y)); x.stroke(); }
-    x.globalAlpha = 0.9; x.setLineDash([34, 16]); x.lineWidth = 5;
-    x.strokeRect(px(-0.3), py(-6.75), 9.6 * K, 5.0 * K);
-  }));
+  // --- druk (leżą trzy, na wierzchu ten z ekranem)
+  const pw = PAPER.x1 - PAPER.x0, ph = PAPER.y1 - PAPER.y0, form = formTex(sheet);
   const formMat = paperMat(form, { alphaTest: 0.5, side: THREE.DoubleSide });
   const paper = plane(pw, ph, formMat, (PAPER.x0 + PAPER.x1) / 2, (PAPER.y0 + PAPER.y1) / 2, -0.03);
   paper.castShadow = true;
@@ -149,12 +134,12 @@ export async function make() {
   const red = new THREE.PointLight(PAL.alarm, 240, 40, 1.8); red.position.set(17, -14, 7); scene.add(red);
 
   function pose(f) {
-    const pull = inOut(span(f, 0, HIT - 1)), zoom = smooth(span(f, 15, COVER)), out = inOut(span(f, COVER + 1.5, END));
+    const pull = inOut(span(f, 0, HIT - 1)), zoom = smooth(span(f, 16.5, COVER)), out = inOut(span(f, COVER + 1.5, END));
     setCam(f <= COVER ? mixCam(mixCam(SCREEN, VIEW, pull), CLOSEUP, zoom) : mixCam(CLOSEUP, SCREEN, out));
     // stempel: spada z góry kadru, uderza w HIT, odskakuje i odjeżdża
-    const fall = Math.pow(span(f, 3.5, HIT), 2.3), up = span(f, HIT + 2.2, HIT + 8);
+    const fall = Math.pow(span(f, 3.5, HIT), 2.3), up = span(f, HIT + 1, HIT + 6);
     const hi = f < HIT ? 1 - fall : Math.pow(up, 1.7);
-    tool.visible = f > 3 && f < HIT + 8;
+    tool.visible = f > 3 && f < HIT + 6;
     tool.position.set(AT.x + hi * (f < HIT ? 5 : 16), AT.y + hi * (f < HIT ? -3 : 3), hi * 27);
     tool.rotation.set(hi * -0.35, hi * (f < HIT ? 0.5 : 0.8), AT.rot + hi * 0.5);
     const inked = f >= HIT;
@@ -165,7 +150,7 @@ export async function make() {
       drops.setMatrixAt(i, new THREE.Matrix4().makeScale(on, on, on).setPosition(d.p.x + d.v.x * t, d.p.y + d.v.y * t, z)); });
     drops.instanceMatrix.needsUpdate = true;
     // okładka: zamyka się z lewej na prawo, otwiera z powrotem
-    const shut = f <= COVER ? smooth(span(f, 12.5, COVER - 0.6)) : 1 - smooth(span(f, COVER + 0.6, COVER + 10));
+    const shut = f <= COVER ? smooth(span(f, 14.5, COVER - 0.1)) : 1 - smooth(span(f, COVER + 0.1, COVER + 9.5));
     const c = lerp(FOLD.x0 - 2.2, FOLD.x1 + 4.0, shut);
     curl(c, lerp(0.5, 3.1, Math.min(1, shut * 4)), 0.16);
     page.position.z = 0;

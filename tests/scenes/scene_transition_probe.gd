@@ -1,8 +1,8 @@
 # Sonda przejść 3D (SceneTransition3D, 23.12.2026): stary ekran → przejście → nowy ekran. Ekrany stawiane wprost
 # (bez main.tscn i bez zapisu): domyślnie menu główne → wybór postaci; zamiast nich można podać zrzuty PNG.
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
-#   res://tests/scenes/scene_transition_probe.tscn --write-movie <out>.avi --fixed-fps 60 -- --kind=gate|shatter \
-#   [--from=<png>] [--to=<png>] [--wait=<s>] [--locale=pl] [--motion=reduced]
+#   res://tests/scenes/scene_transition_probe.tscn --write-movie <out>.avi --fixed-fps 60 -- \
+#   --kind=stamp|drawer|lift|gate [--from=<png>] [--to=<png>] [--wait=<s>] [--locale=pl] [--motion=reduced]
 extends Node
 
 const MENU := preload("res://scenes/screens/menu/main_menu.tscn")
@@ -10,6 +10,7 @@ const SELECT := preload("res://scenes/screens/character_select/character_select.
 const TAIL_S := 0.6
 
 var _to := ""
+var _f0 := 0  # klatka startu przejścia (raport: uderzenie, zakrycie, koniec)
 var _screen: Node
 
 
@@ -41,10 +42,14 @@ func _ready() -> void:
 	add_child(tr3)
 	tr3.prepare(StringName(kind))
 	await get_tree().create_timer(wait).timeout
+	tr3.hit.connect(func(_k: StringName) -> void: print("probe: hit +%d" % (Engine.get_process_frames() - _f0)))
+	tr3.covered.connect(func(_k: StringName) -> void: print("probe: covered +%d" % (Engine.get_process_frames() - _f0)))
+	_f0 = Engine.get_process_frames()
 	var started := tr3.play(StringName(kind), _swap)
 	print("probe: kind=%s started=%s" % [kind, started])
 	if started:
 		await tr3.finished
+		print("probe: finished +%d" % (Engine.get_process_frames() - _f0))
 	await get_tree().create_timer(TAIL_S).timeout
 	get_tree().quit()
 

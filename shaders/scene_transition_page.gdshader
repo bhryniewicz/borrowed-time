@@ -24,7 +24,7 @@ uniform mat3 warp;
 uniform vec2 shake = vec2(0.0);
 uniform float gain = 1.0;
 
-const int TAPS = 6;
+const int TAPS = 12;
 
 vec3 page(vec2 p) {
 	vec2 sc = mix(cover, vec2(1.0), lit);

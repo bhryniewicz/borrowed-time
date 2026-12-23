@@ -32,7 +32,7 @@ const GATE_SHAKE_PX := 11.0
 const GATE_FLASH := 0.55
 const GATE_IMPACT_S := 0.2
 ## Przejścia biurowe: zatrzymanie na ostrej klatce uderzenia i zakrycia (s).
-const HIT_STOP_S := {STAMP: 0.07, DRAWER: 0.0, LIFT: 0.0}
+const HIT_STOP_S := {STAMP: 0.07, DRAWER: 0.0, LIFT: 0.05}
 const COVER_HOLD_S := {STAMP: 0.12, DRAWER: 0.1, LIFT: 0.0}
 ## Wstrząs po uderzeniu: siła (px ekranu 1920), kierunek, rozbłysk, wygaszanie (s).
 const SHAKE_PX := {STAMP: 16.0, DRAWER: 15.0, LIFT: 7.0}
@@ -182,6 +182,8 @@ func _page_frame() -> Vector2:
 	for h: Array in [["hit_frame", HIT_STOP_S], ["cover_frame", COVER_HOLD_S]]:
 		var at := _entry_f(h[0])
 		var hold := float((h[1] as Dictionary)[_kind])
+		if hold <= 0.0:  # bez zatrzymania – taśma nie ma tej ostrej klatki
+			continue
 		if t < at / FPS:
 			break
 		if t < at / FPS + hold:
@@ -289,6 +291,8 @@ func _material(kind: StringName) -> ShaderMaterial:
 	var e := UiAssets.entry(ids.values()[0])
 	var cols := float(e.get("columns", 1))
 	mat.set_shader_parameter(&"frame_px", Vector2(UiAssets.frame_size(ids.values()[0])))
+	if kind != GATE:
+		mat.set_shader_parameter(&"still_count", UiAssets.frame_size(ids[&"still_tex"]).y / 1080.0)
 	mat.set_shader_parameter(&"grid", Vector2(cols, ceilf(float(e.get("frames", 1)) / cols)))
 	_mats[kind] = mat
 	return mat

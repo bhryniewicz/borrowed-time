@@ -38,6 +38,25 @@ export function fibre(x, w, h, amount, seed, stretch = 3) {
   x.fillStyle = x.createPattern(c, 'repeat'); x.fillRect(0, 0, w / stretch * 2, h * 2); x.restore();
 }
 
+export const PAPER = { x0: -10.7, x1: 10.7, y0: -13.4, y1: 7.5 };   // druk wokół ekranu 19,2 × 10,8
+/** Druk: papier z gry (nagłówek, włókna, poszarpany brzeg), ramka zdjęcia, pole pieczęci. */
+export function formTex(sheet) {
+  const K = 96, px = (v) => (v - PAPER.x0) * K, py = (v) => (PAPER.y1 - v) * K;
+  return ctex(canvas((PAPER.x1 - PAPER.x0) * K, (PAPER.y1 - PAPER.y0) * K, (x, w, h) => {
+    x.drawImage(sheet, 2, 1, 536, 802, 0, 0, w, h);
+    x.strokeStyle = '#6e1719'; x.fillStyle = '#6e1719'; x.lineWidth = 5;
+    x.strokeRect(px(-9.6) - 10, py(5.4) - 10, 19.2 * K + 20, 10.8 * K + 20);
+    x.fillRect(px(-9.7), py(-6.15), 19.4 * K, 5);
+    x.globalAlpha = 0.55;
+    for (const y of [-7.6, -8.7, -9.8, -10.9]) { x.beginPath(); x.setLineDash([4, 9]); x.lineWidth = 4;
+      x.moveTo(px(-9.5), py(y)); x.lineTo(px(-1.2), py(y)); x.stroke(); }
+    x.globalAlpha = 0.9; x.setLineDash([34, 16]); x.lineWidth = 5;
+    x.strokeRect(px(-0.3), py(-6.75), 9.6 * K, 5.0 * K);
+  }));
+}
+export const paperMat = (map, o = {}) => new THREE.MeshStandardMaterial({ map, color: 0xf0e2d2, roughness: 0.92,
+  metalness: 0, envMapIntensity: 0.5, ...o });
+
 /** Żelazo / drewno z szumu. */
 export function surfaces() {
   const S = 512, a = fbm(S, 3, 4, 7), b = fbm(S, 9, 8, 6), c = fbm(S, 17, 32, 4);
@@ -79,6 +98,7 @@ export function rig({ exposure = 1.2, keyPos = [-8, 11, 15], keyInt = 4.2, domeI
   const key = mk(0xfff0e6, keyInt), dome = mk(0xb4a8c8, domeInt);
   const page = new THREE.Mesh(new THREE.PlaneGeometry(VIEW_W, VIEW_H), new THREE.MeshBasicMaterial({ color: 0 }));
   page.receiveShadow = true; scene.add(page);
+  const focus = new THREE.Vector3();         // środek świateł (cienie) – przesuwa go `pose`
   const uK = { value: 0 }, uN = { value: 1 };
   const shadeMat = new THREE.MeshLambertMaterial({ color: 0xffffff });
   shadeMat.onBeforeCompile = (s) => { s.uniforms.uK = uK; s.uniforms.uN = uN;
@@ -123,9 +143,10 @@ export function rig({ exposure = 1.2, keyPos = [-8, 11, 15], keyInt = 4.2, domeI
       const out = accumulate(renderer, n, (i, m) => {
         const st = pose(still ? f : f + (i + 0.5) / m * SHUTTER);
         key.position.set(...keyPos).add(new THREE.Vector3((r() - 0.5) * 3.4, (r() - 0.5) * 3.4, (r() - 0.5) * 3.4));
+        key.position.add(focus); key.target.position.copy(focus); dome.target.position.copy(focus);
         const an = (i * 0.381966 + r() * 0.1) * Math.PI * 2, el = 0.3 + ((i + 0.5) / m) * 1.0;
         const v = new THREE.Vector3(Math.cos(an) * Math.cos(el), Math.sin(an) * Math.cos(el), Math.sin(el));
-        dome.position.copy(v.multiplyScalar(40));
+        dome.position.copy(v.multiplyScalar(40)).add(focus);
         uK.value = st.k; uN.value = Math.PI / (keyBase + domeBase) * 0.97;
         const w = renderer.domElement.width, h = renderer.domElement.height;
         cam.setViewOffset(w, h, r() - 0.5, r() - 0.5, w, h);
@@ -168,5 +189,5 @@ export function rig({ exposure = 1.2, keyPos = [-8, 11, 15], keyInt = 4.2, domeI
       },
     };
   }
-  return { renderer, scene, cam, page, key, dome, setCam, api };
+  return { focus, renderer, scene, cam, page, key, dome, setCam, api };
 }
