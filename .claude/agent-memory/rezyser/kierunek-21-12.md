@@ -163,3 +163,15 @@
 - NA POTEM: panel Maszyn i ekran wyboru pułapek do całkowitej zmiany (ekrany pojedynczych pułapek obiecujące, ekran wyboru „tragiczny”) – nie ruszać bez prośby; wygląd wygranej na automacie do poprawy; „Rozbierz” – potwierdzenie, gdy w oprawie jest kryształ.
 - NARZĘDZIA GRAFIKI (autor, 23.12 noc): animacje z three.js wychodzą bardzo dobrze – NA RAZIE ZOSTAJEMY PRZY THREE.JS (render poza grą → PNG/taśmy); Higgsfield dopiero później. Dokładniejsze sprite'y Maszyn/postaci/efektów w Piwnicy = także przerysowanie ich animacji (duży koszt Animatora – planować razem).
 - ROZMYŚLANIA NA PRZYSZŁOŚĆ (autor, 23.12 noc; nie decyzja, nie wdrażać): firma wykonuje TYLKO ZLECENIA – nie jest związana z piekłem; „czyszczenie” różnych miejsc. Po 9 Kręgach możliwy CZYŚCIEC jako kolejne zlecenie (tam też mogą być demony), ewentualny zwrot fabularny: szukanie UPADŁYCH ANIOŁÓW. Rozgrywka piętrami – też „na później”. TERAZ priorytet: spójność graficzna całej gry i usunięcie pozostałości starej wersji.
+
+## Nowy gameplay – odpowiedzi autora na „Nowy kierunek rozgrywki” (23.12 noc, CZĘŚĆ 1 – autor dośle kolejne części; to rozmyślania, nic nie wdrażać)
+- Cała rozgrywka jest do przebudowania („nie ma co martwić się kosztem”). Zostaje tylko to, nad czym pracujemy w tej sesji (automat, druki, wygląd). Inne wersje gry (dynamika, nowa, nowa-fix, nowa-plus), stare konwencje i stare motywy – DO WYRZUCENIA (worktree są na komputerze autora; gałęzi zdalnych nie kasować bez osobnego potwierdzenia).
+- Sens: „Undevil” = oddemonianie; ofiar/demonów koniec końców się POZBYWAMY (ofiara-towar to ciekawy pomysł, ale nie rdzeń). Czy trasa pułapek – do sprawdzenia. Szyna z hakami – do zastanowienia.
+- Układ: FAZA KUPOWANIA/przygotowania + FAZA WALKI (fale). Bez chodzenia po pokojach piętra (za dużo pracy, pułapki się rozstawia) – piętro = fale do przejścia. Zsyp/spadanie ofiar – do wyrzucenia, będzie inaczej.
+- AUTOMAT (decyzja kierunkowa, „bardzo dobry pomysł, zapisać”): w fazie kupowania kręcimy po rzeczy na start; W CZASIE FALI kręcimy, żeby wywoływać WYDARZENIA NA MAPIE (pułapki szybciej, dodatkowa eksplozja, globalne efekty na potwory) – więcej ikon, ulepszalne. NIE jak Slotbound (automat nie tworzy jednostek). Odejść od „jazdy przez bramy”.
+- Pieczątki na obiegówce (różne Maszyny = większa wypłata) – autor prosi o rozwinięcie, do przemyślenia.
+- WAGA – do wyrzucenia. Pakty – motyw zostaje szerzej: pakty z demonami albo z „dobrymi”, dają różne rzeczy. „Pierwszy Pakt zamyka Łaski” – do zastanowienia.
+- ZEWNĘTRZNI ZLECENIODAWCY („genialny pomysł, zostawić”): w trakcie ekspedycji przychodzi inna firma z dodatkowym zleceniem – jest „dobra firma” i „zła firma”, wybór w trakcie gry; połączyć z Kręgami.
+- 9 Kręgów jako zjazd coraz niżej – zostaje jako motyw, szczegóły do przemyślenia. Kontrola co 3 Kręgi jako boss – NIE (wizyta kontrolera jest eventem); boss/finał Kręgu – coś innego, do wymyślenia.
+- Cel: każdy bieg inny, różne buildy (pod perki, pod pułapki, pod automat…). Uwaga „Krew wygrywa z Duszami” nieaktualna (inny gameplay).
+- Forma: autor woli opisy W PUNKTACH NA CZACIE niż artefakty („czytanie artefaktów jest ciężkie”).
