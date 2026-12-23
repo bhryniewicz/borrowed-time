@@ -46,13 +46,15 @@ func test_masks_exist_for_every_character() -> void:
 
 
 func test_cut_swaps_content_and_can_be_interrupted() -> void:
-	assert_lt(CharArtStage.duration(), 0.61, "wejście najwyżej 0,6 s")
+	assert_between(CharArtStage.duration(), 0.9, 1.1, "wejście ok. 1 s")
+	var hold := (CharEnterFx.OPEN_AT - CharEnterFx.COVER_END) * CharEnterFx.DURATION
+	assert_between(hold, 0.25, 0.35, "motyw stoi cały przez chwilę")
 	var s := _screen()
 	watch_signals(s)
 	s.pick(1)
 	s.pick(2)  # przerwanie w pierwszej klatce
 	assert_signal_emit_count(s, "character_previewed", 2)
-	await wait_seconds(1.0)
+	await wait_seconds(CharEnterFx.DURATION + 0.2)
 	assert_eq(s._banner.title_key, "CHAR_PENITENT_NAME", "treść po wejściu")
 	assert_eq(s._info.position.x, float(CharacterSelectScreen.MARGIN), "tabliczka na miejscu")
 	assert_eq(s._info.get_child_count(), 1, "stare kartki zniknęły")

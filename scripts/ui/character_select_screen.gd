@@ -26,7 +26,7 @@ const INFO_POS := Vector2(32, 222)
 const STONES_BOTTOM := 24
 const TIP_W := 420
 const TIP_PAD := 20
-const BEGIN_AT := 0.35  # pierwsze wejście: przycisk startu pojawia się po obrazie
+const BEGIN_AT := 0.7  # pierwsze wejście: przycisk startu pojawia się po obrazie
 const BEGIN_S := 0.2
 const TIP_GAP := 12.0  # od górnej krawędzi kamienia
 

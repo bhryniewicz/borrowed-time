@@ -8,26 +8,26 @@ class_name CharEnterPanel
 extends RefCounted
 
 const FADE_S := 0.2
-const FLY_S := 0.26  # odlot starej kartki
-const LAND_S := 0.32  # powrót kartki na wierzch
-const SETTLE_AT := 0.05  # nowa pod spodem zaczyna się wyrównywać
-const SETTLE_S := 0.3
-const TUCK_S := 0.14  # stara pod wierzchnią: wysuwa się i chowa z powrotem
+const FLY_S := 0.34  # odlot starej kartki
+const LAND_S := 0.42  # powrót kartki na wierzch
+const SETTLE_AT := 0.06  # nowa pod spodem zaczyna się wyrównywać
+const SETTLE_S := 0.4
+const TUCK_S := 0.18  # stara pod wierzchnią: wysuwa się i chowa z powrotem
 const AWAY := Vector2(-740, -46)  # poza lewą krawędzią ekranu
 const AWAY_ROT := -0.17
 const UNDER := Vector2(20, 16)
 const UNDER_ROT := 0.028
 const UNDER_DIM := 0.4  # przyciemnienie kartki pod spodem
-const PUNCH_AT := 0.25  # pierwsza liczba
-const PUNCH_STEP := 0.055
-const PUNCH_S := 0.09
+const PUNCH_AT := 0.46  # pierwsza liczba
+const PUNCH_STEP := 0.09
+const PUNCH_S := 0.11
 const PUNCH_SCALE := 1.7
-const STAMP_AT := 0.44
-const STAMP_S := 0.07
+const STAMP_AT := 0.8
+const STAMP_S := 0.08
 const STAMP_SCALE := 1.9
 const JOLT := Vector2(2, 5)  # drgnięcie kartki pod pieczątką
 const JOLT_ROT := -0.006
-const JOLT_S := 0.12
+const JOLT_S := 0.15
 
 var _info: Control
 var _page: Control

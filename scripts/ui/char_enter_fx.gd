@@ -7,7 +7,11 @@
 class_name CharEnterFx
 extends RefCounted
 
-const DURATION := 0.6
+const DURATION := 1.05
+## Odcinki przejścia (ułamek DURATION): farba kryje ekran do COVER_END, rysunek motywu stoi cały do OPEN_AT (ok. 0,3 s),
+## potem w tę samą stronę odsłania się nowa ilustracja.
+const COVER_END := 0.34
+const OPEN_AT := 0.62
 ## Przerwanie przed tym ułamkiem (nic jeszcze nie namalowano) – następne malowanie rusza od poprzedniej ilustracji.
 const KEEP_OLD := 0.06
 const MOTIF_PREFIX := "char_enter_motif_"
@@ -23,11 +27,11 @@ const COL := {
 ## Pędzel postaci (uniformy shaders/char_enter_stage.gdshader): skazaniec – poziome, poszarpane smugi; rzeźnik – cztery
 ## skośne ciosy; pokutnik – pasy z góry na dół; hazardzista – wachlarz kart; zegarmistrz – po tarczy zegara.
 const BRUSH := {
-	&"condemned": {"kind": 0, "angle": 0.1, "bands": 6.0, "stagger": 0.26, "rough": 0.26, "drawing": 0.3},
-	&"butcher": {"kind": 0, "angle": 0.56, "bands": 4.0, "stagger": 0.4, "rough": 0.12, "drawing": 1.0},
-	&"penitent": {"kind": 0, "angle": PI / 2.0, "bands": 8.0, "stagger": 0.45, "rough": 0.16, "drawing": 1.0},
-	&"gambler": {"kind": 2, "angle": 0.0, "bands": 7.0, "stagger": 0.55, "rough": 0.04, "drawing": 1.0},
-	&"clockmaker": {"kind": 1, "angle": 0.0, "bands": 5.0, "stagger": 0.14, "rough": 0.12, "drawing": 1.0},
+	&"condemned": {"kind": 0, "angle": 0.1, "bands": 6.0, "stagger": 0.26, "rough": 0.26, "drawing": 0.5, "fill": 0.0},
+	&"butcher": {"kind": 0, "angle": 0.56, "bands": 4.0, "stagger": 0.4, "rough": 0.12, "drawing": 1.0, "fill": 0.0},
+	&"penitent": {"kind": 0, "angle": PI / 2.0, "bands": 8.0, "stagger": 0.45, "rough": 0.16, "drawing": 1.0, "fill": 1.0},
+	&"gambler": {"kind": 2, "angle": 0.0, "bands": 7.0, "stagger": 0.55, "rough": 0.04, "drawing": 1.0, "fill": 0.0},
+	&"clockmaker": {"kind": 1, "angle": 0.0, "bands": 5.0, "stagger": 0.14, "rough": 0.12, "drawing": 1.0, "fill": 0.0},
 }
 ## Elipsa postaci na ilustracji (środek x, y, promień x, y w UV) – paralaksa postać / tło.
 const FIGURE := {
@@ -60,6 +64,8 @@ static func apply_brush(mat: ShaderMaterial, char_id: String, dir: int) -> void:
 	for k: String in b:
 		mat.set_shader_parameter(StringName(k), b[k])
 	mat.set_shader_parameter(&"dir", float(dir))
+	mat.set_shader_parameter(&"cover_end", COVER_END)
+	mat.set_shader_parameter(&"open_at", OPEN_AT)
 
 
 static func figure(char_id: String) -> Vector4:
