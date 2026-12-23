@@ -6,6 +6,10 @@ class_name CrystalDef
 extends Resource
 
 const FAMILIES: Array[StringName] = [&"verdict", &"penance", &"trial"]
+## Kilka krysztalow w jednej Maszynie (gniazda > 1): te efekty sie mnoza / licza najwyzsza wartosc, reszta sie sumuje.
+## ROBOCZE – dzis kazda Maszyna ma 1 gniazdo, wiec nic sie nie sklada.
+const STACK_MULT: Array[StringName] = [&"cycle_mult"]
+const STACK_MAX: Array[StringName] = [&"loot_x3_mult", &"backfire_s", &"survive_rolls"]
 
 @export var id: StringName = &""
 @export var name_key: String = ""
@@ -31,6 +35,13 @@ func value(family: StringName, effect: StringName, default: float = 0.0) -> floa
 		if e is Dictionary and StringName(str(e.get("effect", ""))) == effect:
 			return DB.balance.resolve_num(e.get("value", null), default)
 	return default
+
+
+## Zlozenie wartosci tego samego efektu z dwoch krysztalow.
+static func stack(effect: StringName, a: float, b: float) -> float:
+	if STACK_MULT.has(effect):
+		return a * b
+	return maxf(a, b) if STACK_MAX.has(effect) else a + b
 
 
 func has_effect(family: StringName, effect: StringName) -> bool:

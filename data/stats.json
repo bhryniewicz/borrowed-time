@@ -502,6 +502,15 @@
       "note": "M8 · łup z kart na ładunki (next_n_loot_mult / next_n_verdict_kills_blood_mult): mnożnik Krwi/Dusz z filtrem where {currency, family} (czytany z kontekstem łupu); Pełna Garść ×1.25, Rzeźnicki Hak ×1.5 (Wyrok, Krew), Dwie Strony Monety ×2 (Próba), Ostatnia Próba ×3 (Próba, Krew) · ROBOCZE"
     },
     {
+      "id": "crystal_slots_add",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "kind": "add",
+      "owner": "machine",
+      "note": "Autor 23.12.2026 · dodatkowe gniazda kryształu każdej Maszyny ponad MachineDef.crystal_slots (MachineSystem.crystal_slots_of) – dźwignia dla perka, dziś nic jej nie używa; czy będzie więcej gniazd – decyzja autora · ROBOCZE zakres"
+    },
+    {
       "id": "crystal_brittle",
       "default": 0,
       "min": 0,
@@ -701,6 +710,25 @@
       "owner": "survivor",
       "dead": true,
       "note": "MARTWY od 21.12.2026 (Chór usunięty; zostaje dla danych Projektanta, które go nazywają) · D256 T5 (decyzja autora 15.11.2026 (D255+)) · limit wlewów Hymnu Chóru na życie (propozycja: 10) · ROBOCZE"
+    },
+    {
+      "id": "reels_hot_streak",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "kind": "flag",
+      "owner": "reels",
+      "note": "Decyzja autora 23.12.2026 · flaga (flag_set) z cechy Hazardzisty (data/characters/gambler.tres traits): automat ma gorące serie (ReelHotStreak; liczby reels.hot_streak.*). Test: test_reel_hot_streak.gd · ROBOCZE"
+    },
+    {
+      "id": "reels_skip_anim",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "kind": "flag",
+      "owner": "reels",
+      "balance": "reels.skip_anim",
+      "note": "Decyzja autora 23.12.2026: animacje automatu kosztują czas, pomijanie da przyszły globalny perk · flaga (flag_set); logika jej nie używa, UI czyta snapshot reels.skip_anim. Perka jeszcze nie ma. Test: test_reel_time_flow.gd · ROBOCZE"
     }
   ]
 }

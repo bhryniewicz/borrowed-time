@@ -4,6 +4,7 @@
 # ChuteSystem po kazdej fali wola on_wave(): osiagniety prog LevelSystem.shackle_waves(Krag, poziom) = etap Niepokoju
 # (raz na zycie) -> stage_counts[etap] wyborow Kajdan (data/circles.json). Oferta 1 z shackle_choices w pauzie shackles;
 # GameAPI.available_actions = tylko pick_shackle.
+# Drugi wyzwalacz oferty: symbol kontrolera na automacie (ControllerVisit w polu visit; wpis pending z source, stage 0).
 # Tagi oferty: balance.json → years.style_* / general_tags. Kajdany z Godziny na kredyt: wear_random().
 class_name YearsSystem
 extends RefCounted
@@ -25,7 +26,7 @@ const WHY_NO_SHACKLE: StringName = &"no_shackle"
 var circle: Dictionary = {}
 var stages_done: Array[bool] = []
 var unrest_stage: int = 0
-## Kolejka wyborow: {stage, n, of}.
+## Kolejka wyborow: {stage, n, of, source? (controller)}.
 var pending: Array[Dictionary] = []
 ## Otwarta oferta: {cards: Array[String], stage, n, of} albo {}.
 var offer: Dictionary = {}
@@ -33,6 +34,8 @@ var offers_shown: int = 0
 ## Noszone Kajdany – id; log wyborow do metryk.
 var shackles: Array[StringName] = []
 var picks: Array[Dictionary] = []
+## Wizyta kontrolera (symbol na automacie).
+var visit: ControllerVisit = ControllerVisit.new()
 ## Ekran nakladki ogloszony przez screen_opened (Q-170).
 var _screen: StringName = &""
 
@@ -54,6 +57,7 @@ func dispose() -> void:
 
 func tick(_ticks: int = 1) -> void:
 	if Run.is_alive:
+		visit.tick()
 		_maybe_open()
 
 
@@ -105,6 +109,12 @@ func on_wave() -> void:
 		})
 		for n in count:
 			pending.append({"stage": unrest_stage, "n": n + 1, "of": count})
+	_maybe_open()
+
+
+## Wybor rozporzadzenia od kontrolera (ControllerVisit): poza etapami Niepokoju (stage 0).
+func open_visit_offer() -> void:
+	pending.append({"stage": 0, "n": 1, "of": 1, "source": ControllerVisit.SOURCE})
 	_maybe_open()
 
 
@@ -235,17 +245,19 @@ func _open_offer() -> bool:
 	var cards := offer_shackles(int(circle.get("shackle_choices", 0)))
 	if cards.is_empty():
 		pending.remove_at(0)
-		EventBus.emit(&"shackle_skipped", {"stage": int(p["stage"]), "n": int(p["n"]), "reason": "pool_empty"})
+		EventBus.emit(&"shackle_skipped", {"stage": int(p["stage"]), "n": int(p["n"]), "reason": "pool_empty",
+			"source": str(p.get("source", ""))})
 		return false
 	var ids: Array[String] = []
 	for c in cards:
 		ids.append(String(c))
-	offer = {"cards": ids, "stage": int(p["stage"]), "n": int(p["n"]), "of": int(p["of"])}
+	offer = {"cards": ids, "stage": int(p["stage"]), "n": int(p["n"]), "of": int(p["of"]),
+		"source": str(p.get("source", ""))}
 	offers_shown += 1
 	Hourglass.push_pause(OVERLAY_PICK)
 	EventBus.emit(&"shackle_offer", {
 		"cards": ids.duplicate(), "tags": cards.map(func(c: StringName) -> String: return String(shackle(c).tag)),
-		"stage": int(p["stage"]), "n": int(p["n"]), "of": int(p["of"]),
+		"stage": int(p["stage"]), "n": int(p["n"]), "of": int(p["of"]), "source": str(p.get("source", "")),
 		"profile": Run.profile.shares_json() if Run.profile != null else {},
 		"styles": styles().map(func(t: StringName) -> String: return String(t)),
 		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks),
@@ -270,7 +282,8 @@ func pick_shackle(id: StringName) -> Dictionary:
 		"shackle": String(id), "tag": String(d.tag), "stage": int(o["stage"]), "n": int(o["n"]), "of": int(o["of"]),
 		"cards": (o["cards"] as Array).duplicate(), "top_tag": String(top),
 		"top_share": Run.profile.share(top) if Run.profile != null and top != &"" else 0.0,
-		"in_style": styles().has(d.tag), "life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks),
+		"in_style": styles().has(d.tag), "source": str(o.get("source", "")),
+		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks),
 	}
 	picks.append(row)
 	EventBus.emit(&"shackle_picked", row.duplicate(true))
@@ -322,8 +335,9 @@ func to_json() -> Dictionary:
 		"shackles": shackles.map(_worn_json), "overlay": String(overlay()), "screen": String(_screen),
 		"pending_picks": pending.size(),
 		"offer": {"cards": cards, "stage": int(offer["stage"]), "n": int(offer["n"]), "of": int(offer["of"]),
-			"pick_index": int(offer["n"]), "pick_count": int(offer["of"])} if not offer.is_empty() else {},
-		"say_key": "SHACKLE_SAY_%d" % int(offer["stage"]) if not offer.is_empty() else "",
+			"pick_index": int(offer["n"]), "pick_count": int(offer["of"]),
+			"source": str(offer.get("source", ""))} if not offer.is_empty() else {},
+		"say_key": "SHACKLE_SAY_%d" % int(offer["stage"]) if int(offer.get("stage", 0)) > 0 else "",
 		"rule_key": str(circle.get("rule_key", "")), "rule_args": DB.circle_rule_args(Run.circle),
 	}
 

@@ -3,7 +3,7 @@
 # (wspólna lista: `fill`). Esc / BACK zamyka. Czyta data/credits.json, gdy istnieje (plik Kustosza; format ROBOCZY,
 # tolerancyjny):
 # {"sections": [{"title_key"|"title", "lines": ["tekst" | {"text_key"|"text"}]}]}. Brak pliku – pusty fallback
-# (UI_CREDITS_EMPTY). Fonty: Silkscreen, BT Silkscreen PL (Silkscreen + glify PL, Q-004) i Pixelify Sans (SIL OFL)
+# (UI_CREDITS_EMPTY). Fonty gry (FONT_LINES)
 # dopisane zawsze (licencje w assets/fonts).
 # v3 (09.11.2026) – brak renderu v3 dla credits; propozycja Grafika w stylu okien m12 (do oceny autora): nakładka
 # na przyciemnionym menu (półprzezroczysty `void`), okno 960×824 jak Ustawienia, tytuł z kreską `blood` (Z16: bez
@@ -12,6 +12,13 @@ class_name CreditsScreen
 extends Control
 
 const PATH := "res://data/credits.json"
+const FONT_LINES: Array[String] = [
+	"Grenze Gotisch – Omnibus-Type (SIL OFL 1.1)",
+	"Silkscreen – Jason Kottke (SIL OFL 1.1)",
+	"BT Silkscreen PL – Silkscreen + Polish glyphs (SIL OFL 1.1)",
+	"Special Elite – Astigmatic (Apache 2.0)",
+	"Pixelify Sans – Stefie Justprince (SIL OFL 1.1)",
+]
 
 
 func _ready() -> void:
@@ -77,35 +84,31 @@ func _build() -> void:
 	back.grab_focus.call_deferred()
 
 
-## Lista twórców do kontenera (Z17: zakładka CREDITS w Ustawieniach, napisy końcowe CreditsRoll i ten ekran):
-## sekcje z data/credits.json (tytuł LabelTitle `bone`, wiersze Pixelify `bone-shade`) + stała sekcja FONTS.
-## `center` – wyśrodkowane (napisy końcowe).
+## Treść listy: [tytuł, wiersze] – sekcje z data/credits.json (brak → UI_CREDITS_EMPTY) + stała sekcja FONTS.
+static func entries() -> Array:
+	var out: Array = []
+	for s: Variant in load_sections():
+		var lines: Array = []
+		for ln: Variant in ((s as Dictionary).get("lines", []) if s is Dictionary else []):
+			lines.append(_text(ln, "text_key", "text"))
+		out.append([_text(s, "title_key", "title"), lines])
+	if out.is_empty():
+		out.append(["", [String(TranslationServer.translate("UI_CREDITS_EMPTY"))]])
+	out.append([String(TranslationServer.translate("UI_CREDITS_FONTS")), FONT_LINES])
+	return out
+
+
+## Lista twórców do kontenera (napisy końcowe CreditsRoll i ten ekran; zakładka CREDITS w Ustawieniach układa
+## `entries()` sama): tytuł LabelTitle `bone`, wiersze Pixelify `bone-shade`. `center` – wyśrodkowane.
 static func fill(list: VBoxContainer, center := false) -> void:
 	var align := HORIZONTAL_ALIGNMENT_CENTER if center else HORIZONTAL_ALIGNMENT_LEFT
-	var sections := load_sections()
-	if sections.is_empty():
-		var e := MenuBits.body(TranslationServer.translate("UI_CREDITS_EMPTY"), Pal.FLESH)
-		e.horizontal_alignment = align
-		list.add_child(e)
-	for s: Variant in sections:
-		var title := _text(s, "title_key", "title")
-		if title != "":
-			var t := UiBits.label(title, &"LabelTitle", Pal.BONE)
+	for e: Array in entries():
+		if e[0] != "":
+			var t := UiBits.label(e[0], &"LabelTitle", Pal.BONE)
 			t.uppercase = true
 			t.horizontal_alignment = align
 			list.add_child(t)
-		var lines: Array = (s as Dictionary).get("lines", []) if s is Dictionary else []
-		for ln: Variant in lines:
-			var b := MenuBits.body(_text(ln, "text_key", "text"))
+		for ln: String in e[1]:
+			var b := MenuBits.body(ln)
 			b.horizontal_alignment = align
 			list.add_child(b)
-	var fonts := UiBits.label(TranslationServer.translate("UI_CREDITS_FONTS"), &"LabelTitle", Pal.BONE)
-	fonts.uppercase = true
-	fonts.horizontal_alignment = align
-	list.add_child(fonts)
-	for f: String in ["Silkscreen – Jason Kottke (SIL OFL 1.1)",
-			"BT Silkscreen PL – Silkscreen + Polish glyphs (SIL OFL 1.1)",
-			"Pixelify Sans – Stefie Justprince (SIL OFL 1.1)"]:
-		var fl := MenuBits.body(f)
-		fl.horizontal_alignment = align
-		list.add_child(fl)

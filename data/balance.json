@@ -21,7 +21,7 @@
     "tick_display_hz": 4
   },
   "floor": {
-    "_note": "M2 · mechaniki/03 §2.5–2.6 · M1 (siatka 160/180, 15 miejsc; autor 19.11: cell_w_px 204 – Maszyny v6 ×1,1 i pomocnicy obok nie nachodzą na siebie; 5 kolumn do x 1420), M4 (start 4 Gniazda). ROBOCZE: origin_px [400, 440] (makieta ScreenCellar Q-048 [400, 340] + 100 – autor 16.11 +60, 19.11 +40: Maszyny niżej) · M5 (Q-092c): debug_crystal_tier1 false – slot kryształu tylko tier II+; true działa wyłącznie w buildzie debug (narzędzie, --override) · autor 19.11: one_cell_per_machine true – każda Maszyna stoi w jednym miejscu siatki, slot_size liczy się tylko do Gniazd (false = para/kwadrat 2×2 jak dotąd) · max_slots – limit Gniazd posadzki dla +1 SLOT ze Sklepu (22.12.2026: przeniesione z backroom.key_slot_max_spots)",
+    "_note": "M2 · mechaniki/03 §2.5–2.6 · M1 (siatka 160/180, 15 miejsc; autor 19.11: cell_w_px 204 – Maszyny v6 ×1,1 i pomocnicy obok nie nachodzą na siebie; 5 kolumn do x 1420), M4 (start 4 Gniazda). ROBOCZE: origin_px [400, 440] (makieta ScreenCellar Q-048 [400, 340] + 100 – autor 16.11 +60, 19.11 +40: Maszyny niżej) · autor 19.11: one_cell_per_machine true – każda Maszyna stoi w jednym miejscu siatki, slot_size liczy się tylko do Gniazd (false = para/kwadrat 2×2 jak dotąd) · max_slots – limit Gniazd posadzki dla +1 SLOT ze Sklepu (22.12.2026: przeniesione z backroom.key_slot_max_spots)",
     "cols": 5,
     "rows": 3,
     "cell_w_px": 204,
@@ -32,7 +32,6 @@
     ],
     "slots_start": 4,
     "max_slots": 15,
-    "debug_crystal_tier1": false,
     "one_cell_per_machine": true
   },
   "run": {
@@ -457,6 +456,7 @@
     "cols": 3,
     "rows": 3,
     "cost_sand": 5,
+    "skip_anim": 0,
     "symbols": [
       {
         "id": "blood",
@@ -514,6 +514,13 @@
         "amount": 1,
         "grade": 3,
         "note": "Ocalony (życzenie autora 17.12.2026): linia 3× = amount Ocalonych do wyboru (reels_survivor_pick: Kat / Spowiednik / Alembik), bez waluty · ROBOCZE"
+      },
+      {
+        "id": "controller",
+        "weight": 0.01,
+        "visit": true,
+        "grade": 1,
+        "note": "Wizyta kontrolera (decyzja autora 23.12.2026): jeden na całej siatce = wybór rozporządzenia (ControllerVisit); nie płaci, wild go nie zastępuje w wygranej. Szansa na spin = 1 − (1 − waga/suma wag)^9 · waga ROBOCZE"
       }
     ],
     "wild": {
@@ -591,6 +598,18 @@
           "line_mult": 10
         }
       ]
+    },
+    "visit": {
+      "_note": "Wizyta kontrolera (ControllerVisit): delay_s – ile mija między controller_visit a otwarciem wyboru rozporządzenia, gdy UI nie gra własnej animacji; piasek w tym czasie leci (decyzja autora 23.12.2026) · ROBOCZE",
+      "delay_s": 3.0
+    },
+    "hot_streak": {
+      "_note": "Gorąca seria automatu (decyzja autora 23.12.2026: tylko Hazardzista – cecha CharacterDef.traits, flaga reels_hot_streak) · ReelHotStreak. wins_to_start wygranych pociągnięć pod rząd (pusty zeruje) włącza serię; kolejne wygrane płacą × mult (mult_start, potem +mult_step za każdą, do mult_max); pierwsze puste kończy. res = waluty z premią (bez piasku – D151: postać nie daje czasu). wins_to_start 0 = wyłączone. Szacunek: 28% pociągnięć wygrywa, seria raz na ok. 18 pociągnięć, ok. +11% Krwi i Dusz z linii automatu · ROBOCZE",
+      "wins_to_start": 2,
+      "mult_start": 2.0,
+      "mult_step": 1.0,
+      "mult_max": 5.0,
+      "res": ["blood", "souls"]
     },
     "class_power": {
       "_note": "Moc klasy na automacie (czaszka nad bebnami; zatwierdzone przez autora 18.12.2026) · ReelClassPower, akcja reels_class_power. Wpis per postac (Run.character): charge_on = regula ladowania (empty_spin pusty spin, spin kazdy, win_spin spin z wygrana, blood_line / souls_line kazda wygrana linia Krwi / Dusz), max = liczba kropek, effect = free_spin | blood_x2 (blood_mult, dodaje) | respin | va_banque (chance – jawna szansa) | refund. Ladunek tylko na zwyklych spinach, nie przy uzbrojonym efekcie · ROBOCZE calosc",

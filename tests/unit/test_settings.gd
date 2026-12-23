@@ -124,6 +124,21 @@ func test_volumes_clamped_and_on_bus() -> void:
 	assert_true(AudioServer.is_bus_mute(idx))
 
 
+func test_every_volume_key_keeps_fraction() -> void:
+	# 23.12.2026: volume_clock szedl przez bool() – kazda glosnosc > 0 dawala 100%
+	AudioHub.ensure_buses()
+	for key: StringName in Settings.VOLUME_BUSES:
+		Settings.set_value(key, 0.3)
+		assert_almost_eq(float(Settings.get(key)), 0.3, 0.0001, String(key))
+		Settings.set_value(key, 7.0)
+		assert_eq(float(Settings.get(key)), 1.0, String(key))
+	Settings.set_value(&"volume_clock", 0.3)
+	Settings.save_settings()
+	Settings.volume_clock = 1.0
+	assert_true(Settings.load_settings())
+	assert_almost_eq(Settings.volume_clock, 0.3, 0.0001, "po wczytaniu pliku")
+
+
 func test_old_file_with_volume_voice_loads() -> void:
 	# 23.12.2026: ustawienie "glos demona" usuniete – stary plik wczytuje sie bez bledu, klucz ignorowany
 	var cfg := ConfigFile.new()

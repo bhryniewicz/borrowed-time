@@ -36,7 +36,8 @@ func _pull() -> Dictionary:
 
 func test_spin_grid_size_and_known_symbols() -> void:
 	var known := ReelSystem.symbol_ids()
-	assert_eq(known, ["blood", "soul", "skull", "key", "crown", "hourglass", "seal", "survivor"] as Array[String])
+	assert_eq(known, ["blood", "soul", "skull", "key", "crown", "hourglass", "seal", "survivor", "controller"]
+		as Array[String])
 	for _i in 50:
 		var r := Run.reels.spin()
 		var g: Array = r["grid"]
@@ -242,7 +243,7 @@ func test_payload_contract_and_snapshot_last() -> void:
 	keys.sort()
 	assert_eq(keys, ["bonus_spins", "bonus_triggered", "cost", "grid", "lines", "mode", "shout_mult",
 		"shout_mult_src", "shout_streak", "shout_tier", "spin_n", "streak", "survivor_pending", "survivor_routed",
-		"tier", "total", "trigger_sym", "wild_cells", "wins"])
+		"tier", "total", "trigger_sym", "visit_cells", "wild_cells", "wins"])
 	assert_eq(r["mode"], "normal")
 	assert_eq((r["total"] as Dictionary).keys().size(), 3)
 	for k: String in ["blood", "souls", "sand"]:
@@ -264,18 +265,18 @@ func test_payload_contract_and_snapshot_last() -> void:
 	assert_true(JSON.stringify(_events[0]).length() > 0)
 
 
-func test_bonus_pause_known_and_not_saved() -> void:
-	assert_true(Hourglass.PAUSE_REASONS.has(Hourglass.PAUSE_REELS_BONUS))
-	Hourglass.push_pause(Hourglass.PAUSE_REELS_BONUS)
+func test_bonus_anim_marker_does_not_stop_sand_and_is_not_saved() -> void:
+	Hourglass.push_pause(Hourglass.PAUSE_REELS_BONUS_ANIM)
+	assert_false(Hourglass.is_paused(), "animacja bonusu kosztuje czas")
+	assert_true(Hourglass.anim_running(Hourglass.PAUSE_REELS_BONUS_ANIM))
 	var s := Hourglass.sand_ticks
 	GameAPI.advance(20)
-	assert_eq(Hourglass.sand_ticks, s, "pauza bonusu zatrzymuje piasek")
-	var d := Save.run_to_dict()
-	assert_eq(Save.apply_run_dict(d), "")
-	assert_false(Hourglass.is_paused_by(Hourglass.PAUSE_REELS_BONUS), "pauza UI nie wraca z zapisu")
-	Hourglass.push_pause(Hourglass.PAUSE_REELS_BONUS)
+	assert_eq(Hourglass.sand_ticks, s - 20, "piasek leci")
+	assert_eq(Save.apply_run_dict(Save.run_to_dict()), "")
+	assert_false(Hourglass.anim_running(Hourglass.PAUSE_REELS_BONUS_ANIM), "znacznik UI nie wraca z zapisu")
+	Hourglass.push_pause(Hourglass.PAUSE_REELS_BONUS_ANIM)
 	GameAPI.start_life({"seed": 5})
-	assert_false(Hourglass.is_paused(), "nowe zycie czysci pauze bonusu")
+	assert_false(Hourglass.anim_running(Hourglass.PAUSE_REELS_BONUS_ANIM), "nowe zycie czysci znacznik")
 
 
 # --- linie pionowe (zyczenie autora 19.12.2026: kolumna = jeden beben, reels.lines 5–7) ---------------------------

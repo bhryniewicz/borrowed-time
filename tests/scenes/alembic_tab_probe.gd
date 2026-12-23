@@ -7,7 +7,7 @@
 # w przyspieszeniu do gotowej, najechanie, odbiór, otwarcie komory.
 # `--store=a|b|c` – wygląd magazynu, `--timer=a|b` – wygląd czasu, `--corner=odds` – dawny druk szans, `--win=souls_x3|
 # quartz|garnet|onyx|opal` – wynik gotowego naczynia (podstawiony tylko w sondzie), `--still=win` – film: gotowe
-# naczynie, najechanie, wydobycie; `--stock=n` – zapas kryształów na start.
+# naczynie, najechanie, wydobycie; `--stock=n` – zapas kryształów na start, `--all` – po jednym każdym.
 # Użycie: godot --path . res://tests/scenes/alembic_tab_probe.tscn \
 #   --write-movie <out>.avi --fixed-fps 30 [-- --motion=reduced] [--locale=pl] [--still=mixed]
 extends Node
@@ -22,6 +22,7 @@ var _do := ""
 var _at := 0
 var _win := ""
 var _stock := 1
+var _all := false
 var _rush := false  # przyspieszone warzenie (film)
 
 
@@ -45,6 +46,8 @@ func _ready() -> void:
 			_win = a.get_slice("=", 1)
 		elif a.begins_with("--stock="):
 			_stock = int(a.get_slice("=", 1))
+		elif a == "--all":
+			_all = true
 		elif a.begins_with("--at="):
 			_at = int(a.get_slice("=", 1))
 	Save.enabled = false
@@ -139,6 +142,9 @@ func _make_still() -> void:
 	var at := sv.brew(sv.spawn(15))
 	sv.cauldrons[at].left_ticks = DB.balance.s_to_ticks(100.0)
 	Run.crystals = {&"quartz": 2 * _stock, &"garnet": _stock}
+	if _all:
+		for d: Resource in DB.all(&"crystals"):
+			Run.crystals[StringName(str(d.get("id")))] = _stock
 
 
 func _tab_center() -> Vector2:

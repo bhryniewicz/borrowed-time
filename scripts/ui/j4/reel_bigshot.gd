@@ -826,7 +826,7 @@ func _draw_pfx() -> void:
 	if _t < FREEZE_S:
 		for sh in _play.shows:
 			for c: Variant in sh["cells"]:
-				_pfx.draw_rect(grid.cell_rect(int(c)), Pal.BONE)
+				ReelCellShape.draw(_pfx, int(c), ReelCellShape.Part.FILL, Pal.BONE)
 	var fin2 := _fin()
 	_blit(_pfx, "window", _frame("window", _t - _start_for_hit("window", fin2)), _place("window"))
 	if _entry:  # wybuch 2: wybuch okna i jeden snop z iglic

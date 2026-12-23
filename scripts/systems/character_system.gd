@@ -229,6 +229,8 @@ static func character_json(def: CharacterDef) -> Dictionary:
 		"thumb_id": String(def.thumb_id),
 		"boon_icon": String(def.boon_icon), "bane_icon": String(def.bane_icon),
 		"class_power": ReelClassPower.info(String(def.id)),
+		"trait_name_key": def.trait_name_key, "trait_key": def.trait_key,
+		"trait_args": TextFmt.args(def.trait_args, def), "traits": _effects_json(def.traits),
 	}
 
 

@@ -8,6 +8,7 @@ class_name CreditHourForm
 extends Control
 
 signal stamped(term: String)
+signal refused  # klauzula losowa: odmowa, bez pieczątki firmy
 
 const ART := &"form_credit"
 const SIZE := Vector2(880, 892)
@@ -41,6 +42,19 @@ const TOOL_FALL := 230.0
 const SHAKE := [Vector2(3, 5), Vector2(-3, -3), Vector2(2, 3), Vector2(-2, -2), Vector2(1, 1)]
 const SHAKE_STEP_S := 0.034
 
+# Klauzula losowa §7 (PROPOZYCJA 23.12.2026) – tylko gdy `gamble` ustawione przed `setup`.
+const CLAUSE_AT := Vector2(36, 530)
+const TERMS_Y_TIGHT := 317.0
+const DATER_HOME := Vector2(443, 640)
+const WAIVED_AT := Vector2(452, 428)
+const DENIED_AT := Vector2(452, 420)
+const DOUBLE_AT := Vector2(690, 0)  # y – z wiersza warunku
+const REFUSED_REST_S := 0.7
+
+var gamble: StringName = &""  # &"double" | &"refuse"
+var gamble_win := false  # wynik podany z zewnątrz (docelowo z logiki)
+var outcome := ""  # po losowaniu: win | double | refuse
+var clause: CreditGambleClause
 var terms: Array[CreditHourTerm] = []
 var picked := ""
 var _body: Control
@@ -51,6 +65,11 @@ var _slide_t := -1.0  # < 0 – jeszcze schowany
 var _stamp_t := -1.0  # < 0 – stempel nie ruszył
 var _hit := false
 var _locked := false
+var _gambling := false
+var _hours: Label
+var _verdict: TextureRect
+var _dater: CreditGambleDater
+var _verdict_t := -1.0
 
 
 func _init() -> void:
@@ -78,7 +97,7 @@ func setup(run: Dictionary) -> void:
 	_field(WHO_Y, "UI_CREDIT_WHO", _who())
 	_field(WHY_Y, "UI_CREDIT_WHY", tr("UI_CREDIT_REASON"))
 	_text(tr("UI_CREDIT_HOURS"), TEXT_PX, Pal.VOID, HOURS, true)
-	_text("+" + Hourglass.format_seconds(roundi(float(credit.get("sand_s", 0.0)))), VALUE_PX, Pal.INK,
+	_hours = _text("+" + Hourglass.format_seconds(roundi(float(credit.get("sand_s", 0.0)))), VALUE_PX, Pal.INK,
 		Rect2(FIELD_X, HOURS.position.y + 5, 330, HOURS.size.y), true)
 	var glass := UiAssets.boxed(&"ui_hourglass_small", Vector2(56, 64))
 	glass.position = Vector2(TEXT_X + TEXT_W - 64, HOURS.position.y + 10)
@@ -86,8 +105,9 @@ func setup(run: Dictionary) -> void:
 	_body.add_child(glass)
 	_text(tr("UI_CREDIT_PICK"), NOTE_PX, Pal.SCAB, PICK, true)
 	for t: Dictionary in credit.get("terms", []):
-		var row := CreditHourTerm.new(t, run)
-		row.position = Vector2(TEXT_X - 6, TERMS_Y + TERM_H * terms.size())
+		var row := CreditHourTerm.new(t, run, gamble != &"")
+		row.position = Vector2(TEXT_X - 6, TERMS_Y + TERM_H * terms.size() if gamble == &"" \
+			else TERMS_Y_TIGHT + CreditHourTerm.TIGHT_H * terms.size())
 		row.chosen.connect(pick)
 		terms.append(row)
 		_body.add_child(row)
@@ -97,9 +117,11 @@ func setup(run: Dictionary) -> void:
 	_sign.position = SIGN.position
 	_sign.size = SIGN.size
 	_sign.pressed.connect(sign_here)
-	_sign.finished.connect(_drop_stamp)
+	_sign.finished.connect(_after_sign)
 	_body.add_child(_sign)
 	_build_seal()
+	if gamble != &"":
+		_build_gamble()
 
 
 func _who() -> String:
@@ -172,6 +194,11 @@ func pick(id: String) -> void:
 	picked = id
 	for t in terms:
 		t.on = t.id() == id
+		if t.on and clause != null:
+			clause.set_stake(t.price(2))
+	if clause != null:
+		_gambling = _gambling and gamble == &"double"
+		clause.mark(_gambling, gamble == &"double")
 	_sign.ready_to_sign = true
 	AudioHub.play("ui_click")
 
@@ -179,13 +206,15 @@ func pick(id: String) -> void:
 func pick_at(i: int) -> void:
 	if i < terms.size():
 		terms[i].press()
+	elif clause != null:
+		_pick_clause(true)
 
 
 ## Klik w pole podpisu: bez warunku – odmowa, z warunkiem – podpis i dalej samo.
 func sign_here() -> void:
 	if _locked:
 		return
-	if picked == "":
+	if picked == "" and not (_gambling and gamble == &"refuse"):
 		LevelPaper.jolt(_sign)
 		return
 	lock()
@@ -195,6 +224,8 @@ func sign_here() -> void:
 func focus_first(after: Control) -> void:
 	var chain: Array[Control] = []
 	chain.assign(terms)
+	if clause != null:
+		chain.append_array(clause.options())
 	chain.append(_sign)
 	chain.append(after)
 	for i in chain.size():
@@ -205,6 +236,94 @@ func focus_first(after: Control) -> void:
 		chain[i].focus_neighbor_left = up
 		chain[i].focus_neighbor_right = down
 	chain[0].grab_focus()
+
+
+# --- klauzula losowa §7 (propozycja) ---
+
+func _build_gamble() -> void:
+	clause = CreditGambleClause.new(gamble)
+	clause.position = CLAUSE_AT
+	clause.chosen.connect(_pick_clause)
+	_body.add_child(clause)
+	_dater = CreditGambleDater.new()
+	_dater.home = DATER_HOME
+	_dater.hit.connect(_on_verdict)
+	_dater.finished.connect(_after_verdict)
+	_body.add_child(_dater)
+
+
+func _pick_clause(yes: bool) -> void:
+	if _locked:
+		return
+	_gambling = yes
+	clause.mark(yes)
+	if gamble == &"refuse":  # gra zamiast warunku
+		picked = ""
+		for t in terms:
+			t.on = false
+		_sign.ready_to_sign = true
+	AudioHub.play("ui_click")
+
+
+func _after_sign() -> void:
+	if not _gambling:
+		_drop_stamp()
+		return
+	outcome = "win" if gamble_win else String(gamble)
+	var lang := "pl" if TranslationServer.get_locale().begins_with("pl") else "en"
+	var ids := {"win": "credit_waived_", "double": "credit_double_", "refuse": "credit_denied_"}
+	var id := StringName(str(ids[outcome]) + lang)
+	var tex := UiAssets.texture(id, Vector2i(600, 156))
+	var at := WAIVED_AT
+	var px := Vector2(tex.get_size())
+	var deg := -5.0
+	if outcome == "refuse":
+		at = DENIED_AT
+		deg = -9.0
+	elif outcome == "double":
+		at = Vector2(DOUBLE_AT.x, _picked_row().position.y + _picked_row().size.y * 0.5)
+		px = (px * 0.55).round()
+		_dater.strike_scale = 0.62
+	_verdict = LevelPaper.art(tex, Rect2((at - px * 0.5).round(), px))
+	_verdict.pivot_offset = px * 0.5
+	_verdict.rotation_degrees = deg
+	_verdict.visible = false
+	_body.add_child(_verdict)
+	_body.move_child(_verdict, _dater.get_index())
+	_dater.strike = at + Vector2(0, 28)
+	_dater.run(gamble_win, tr("UI_CREDIT_GAMBLE_FACE_WIN"),
+		tr("UI_CREDIT_GAMBLE_FACE_DOUBLE" if gamble == &"double" else "UI_CREDIT_GAMBLE_FACE_REFUSE"))
+
+
+func _picked_row() -> CreditHourTerm:
+	for t in terms:
+		if t.id() == picked:
+			return t
+	return terms[0]
+
+
+func _on_verdict() -> void:
+	_verdict_t = 0.0
+	AudioHub.play("stamp_hit")
+	if outcome == "double":
+		_picked_row().strike(_picked_row().price(2))
+	elif outcome == "refuse":
+		var y := _hours.position.y + _hours.size.y * 0.5
+		var line := Line2D.new()
+		line.points = [Vector2(FIELD_X - 12, y + 7), Vector2(FIELD_X + 70, y), Vector2(FIELD_X + 166, y - 5)]
+		line.width = 7.0
+		line.default_color = Pal.BLOOD
+		line.antialiased = true
+		_body.add_child(line)
+		_body.move_child(line, _hours.get_index() + 1)
+
+
+func _after_verdict() -> void:
+	if outcome == "refuse":
+		await get_tree().create_timer(REFUSED_REST_S).timeout
+		refused.emit()
+	else:
+		_drop_stamp()
 
 
 # --- ruch ---
@@ -233,6 +352,9 @@ func _drop_stamp() -> void:
 func _process(delta: float) -> void:
 	if _slide_t >= 0.0 and _slide_t < SLIDE_S:
 		_slide_t += delta
+	if _verdict_t >= 0.0:
+		_verdict_t += delta
+		_verdict.visible = _dater.lifted()
 	if _stamp_t >= 0.0:
 		_stamp_t += delta
 		_apply_stamp()
@@ -242,8 +364,9 @@ func _process(delta: float) -> void:
 func _apply_body() -> void:
 	var k := clampf(_slide_t / SLIDE_S, 0.0, 1.0)
 	var up := snappedf((SIZE.y + position.y + SHADOW.y) * pow(1.0 - k, 2.0), SLIDE_STEP)
-	var i := int((_stamp_t - SurvivorForm.FALL_S) / SHAKE_STEP_S)
-	var jolt: Vector2 = SHAKE[i] if _hit and i < SHAKE.size() and ScreenFX.enabled() else Vector2.ZERO
+	var i := int((_stamp_t - SurvivorForm.FALL_S) / SHAKE_STEP_S) if _hit else int(_verdict_t / SHAKE_STEP_S)
+	var hit := (_hit or _verdict_t >= 0.0) and i < SHAKE.size()
+	var jolt: Vector2 = SHAKE[i] if hit and ScreenFX.enabled() else Vector2.ZERO
 	_body.position = Vector2(0, -up) + jolt
 
 

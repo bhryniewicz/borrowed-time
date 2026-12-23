@@ -47,6 +47,7 @@ Autor: gładkie rendery są za dokładne obok Krwi i Dusz. `pixelize.py` robi z 
 - `gotowe <katalog>` – PNG wszystkich map (kopia: `art/v3/src/icons_piksel/`); `gra` – prosto do `assets/` (lista `GAME`),
   potem `godot --headless --import`.
 - Płótno kryształu 32×32 komórki ×4 = 128 px: na ekranie 96 px (komórka 3 px) – kadr musi być wielokrotnością 32.
-- Poprzednie ikony: `art/v3/src/crystals_przed_pikselem/`, `art/v3/src/parts_przed_pikselem/`. `art/v3/gen_crystal_icons.py`
-  i `gen_symbols_pixel.py --licznik` nadpisałyby nowe ikony starymi – kryształy i `cur-slots` rób już tylko stąd.
-- Nie w grze: `pile`, `cross`, `amethyst` (fiolety spoza 21 tokenów).
+- **Kryształy z tej siatki autor odrzucił (23.12.2026)** – w grze są znów wersje z `art/v3/gen_crystal_icons.py` i Ametyst
+  z `art/v3/gen_crystal_amethyst.py` (taśmy i małe ikony: `art/anim_v3/crystal_blysk.py`). Kopia grubej wersji:
+  `art/v3/src/icons_piksel/gruba_siatka/`. Stąd do gry idzie tylko `cur-slots` (`gen_symbols_pixel.py --licznik` by go nadpisał).
+- Nie w grze: `pile`, `cross`, wszystkie kryształy.

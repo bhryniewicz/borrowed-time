@@ -221,7 +221,7 @@ func _assign(key: StringName, value: Variant) -> void:
 		&"scale_mode":
 			var s := StringName(str(value))
 			scale_mode = s if SCALE_MODES.has(s) else &"fractional"
-		&"volume_master", &"volume_music", &"volume_sfx":
+		&"volume_master", &"volume_music", &"volume_sfx", &"volume_clock":
 			set(key, clampf(float(value), 0.0, 1.0))
 		&"locale":
 			var l := str(value)

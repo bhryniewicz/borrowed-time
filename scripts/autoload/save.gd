@@ -167,12 +167,9 @@ func run_to_dict() -> Dictionary:
 	var pauses: Dictionary = (hg.get("_pauses", {}) as Dictionary).duplicate()
 	pauses.erase(&"menu")
 	pauses.erase("menu")
-	# Pauzy automatu: logiki (wracaja ze stanu ReelSystem – ReelPause.sync po wczytaniu) i animacji UI (UI wklada je
-	# z powrotem po run_loaded) – w zapisie zostalyby wiszace albo podwojone.
-	for r: StringName in [Hourglass.PAUSE_REELS_BONUS, Hourglass.PAUSE_REELS_SURVIVOR, Hourglass.PAUSE_REELS_BONUS_ANIM,
-			Hourglass.PAUSE_REELS_SURVIVOR_ANIM]:
-		pauses.erase(r)
-		pauses.erase(String(r))
+	# Wybor Ocalonego z automatu: pauze wklada UI z powrotem po run_loaded – w zapisie zostalaby wiszaca.
+	pauses.erase(Hourglass.PAUSE_REELS_SURVIVOR_ANIM)
+	pauses.erase(String(Hourglass.PAUSE_REELS_SURVIVOR_ANIM))
 	hg["_pauses"] = pauses
 	var systems := {}
 	for name: Variant in roots:
@@ -219,7 +216,6 @@ func apply_run_dict(d: Dictionary) -> String:
 	codec.finish()
 	Rng.restore(d.get("rng", {}))
 	EventBus.unmute()
-	ReelPause.sync(Run.reels)
 	for e in codec.errors:
 		push_warning("Save.apply_run_dict: " + e)
 	return "" if codec.errors.is_empty() else "codec"

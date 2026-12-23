@@ -3,10 +3,12 @@
 # AudioHub.play nie ma przesunięcia startu (TODO: prośba do Reżysera/Mechanika – opcja `from` w AudioHub.play),
 # więc panel automatu ma własne odtwarzacze. Mapa id → plik, szyna, głośność: data/audio.json (DB.audio.sounds) –
 # te same wpisy co AudioHub; szyna SFX (głośność z Ustawień działa). Headless – cisza (jak AudioHub).
+# Zestaw dźwięków automatu (23.12.2026): `reel_set` w data/audio.json – "v3" gra wpis `<id>_v3`, gdy taki jest
+# (starodawny zestaw tools/audio/gen_reel_sfx.py), "" – stare dźwięki. Id tylko z nowego zestawu milczą w starym.
 class_name ReelSfx
 extends Node
 
-const POOL := 4
+const POOL := 6
 
 var _players: Array[AudioStreamPlayer] = []
 var _next := 0
@@ -30,10 +32,26 @@ func _exit_tree() -> void:
 	_streams.clear()
 
 
+## Wpis dźwięku `id` (z wybranego zestawu `reel_set`, gdy ma własny wpis `<id>_<zestaw>`); null – brak.
+static func entry(id: String) -> Variant:
+	var sounds: Dictionary = DB.audio.get("sounds", {})
+	var set_id := str(DB.audio.get("reel_set", ""))
+	return sounds.get(id, null) if set_id == "" else sounds.get("%s_%s" % [id, set_id], sounds.get(id, null))
+
+
+## Stopień zapowiedzi bonusu po zatrzymaniu bębna `col`: tyle kolejnych bębnów od lewej ma symbol `sym`
+## (0 – ten bęben go nie ma albo któryś wcześniejszy go nie miał). Siatka wierszami, `cols` bębnów.
+static func tease_level(grid: Array, col: int, cols: int, sym: String) -> int:
+	for c in (col + 1 if sym != "" and cols > 0 else 0):
+		if not range(c, grid.size(), cols).any(func(i: int) -> bool: return str(grid[i]) == sym):
+			return 0
+	return col + 1 if sym != "" and cols > 0 else 0
+
+
 ## Gra dźwięk `id` od `from_s` sekundy pliku; `pitch` i `gain_db` – odchyłka od wpisu (tyknięcia ReelNearMiss).
 ## false – brak wpisu/pliku albo tryb headless.
 func play(id: String, from_s := 0.0, pitch := 1.0, gain_db := 0.0) -> bool:
-	var snd: Variant = (DB.audio.get("sounds", {}) as Dictionary).get(id, null)
+	var snd: Variant = entry(id)
 	if not snd is Dictionary or not _audible:
 		return false
 	var path := str((snd as Dictionary).get("file", ""))
@@ -54,7 +72,7 @@ func play(id: String, from_s := 0.0, pitch := 1.0, gain_db := 0.0) -> bool:
 
 ## Zatrzymuje odtwarzacze grające dźwięk `id` (np. cisza przed hukiem Wielkiego Strzału).
 func stop(id: String) -> void:
-	var snd: Variant = (DB.audio.get("sounds", {}) as Dictionary).get(id, null)
+	var snd: Variant = entry(id)
 	if not snd is Dictionary:
 		return
 	var stream := _streams.get(str((snd as Dictionary).get("file", "")), null) as AudioStream

@@ -6,7 +6,7 @@
 # bezczynności (`idle_long`, taśma `idle_pulse`). Animacje Animatora z SpriteFrames `<art>`: idle / work
 # (krew zawsze pełna, D270), klatka wyniku = `hit_frame` (hit-stop tylko wizualny). Zabójstwo: `icon_kill` w dymku.
 # M4: kryształ w gnieździe na bryle (makieta ScreenCellar: ikona ×2 przy prawej krawędzi, 35% wysokości) z błyskiem
-# `crystal_glint_<id>` (taśma Animatora, „Ogranicz ruch” → klatka 0).
+# `crystal_glint_<id>` (taśma Animatora, „Ogranicz ruch” → klatka 0) – ukryty, `SHOW_CRYSTALS_ON_MACHINE`.
 # M5: Seria – dymek `2/3 · WAITING 0:05` (`victims_count`/`series_size`/`series_wait_left_s`, stan `occupied`),
 # odbicie Słoja (`machine_backfired`): taśma
 # `backfire` + `−0:15` `alarm` (liczba z payloadu); „Ogranicz ruch” – bez taśmy, sam napis.
@@ -42,6 +42,9 @@ const LOOT_Y_BUBBLE := -60  # nad dymkiem PULL! / podpowiedzią celu
 const HINT_BELOW_GAP := 6  # dymek celu pod Maszyną (naprzemiennie z sąsiadem)
 const LOOT_RISE := 3  # skok w górę całymi pikselami
 const OUTLINE_OFF := Vector2(-2, -2)  # obrys 50×50 ×2 przesunięty o −1,−1 px grafiki
+## Autor 23.12.2026: włożonego kryształu nie widać na Maszynie (posadzka i spis MASZYNY, MachineSlot) – tylko w panelu,
+## gdzie się go wkłada. `true` przywraca kamień z błyskiem.
+const SHOW_CRYSTALS_ON_MACHINE := false
 const CRYSTAL_RIGHT := -6  # makieta: right:-6, top: 35% wysokości bryły
 const CRYSTAL_TOP := 34
 const V3_PLATE_PX := 192.0  # bryła Maszyny HD v3 w pliku (192×192 → płyta 96×96)
@@ -51,7 +54,7 @@ const V6_FRAME := 128.0  # v6: płótno pliku (obrys ma margines (rozmiar − p�
 const IDLE_BLINK_S := 0.5  # puls bezczynności v6: obrys miga co tyle (zamiast taśmy idle_pulse v3)
 ## Sprzątanie ekranu (autor 19.12.2026: „pułapki bez statusów waiting itd.”): bez napisów stanu nad/pod Maszyną –
 ## `PULL!`, Seria `2/3 · WAITING 0:05`, `STALLED m:ss` / `DOOMED` – i bez migania obrysu po bezczynności.
-## Zostają: bryła, animacje, obrys celu/zaznaczenia, kryształ, łup `+N` i odbicie `−m:ss`.
+## Zostają: bryła, animacje, obrys celu/zaznaczenia, łup `+N` i odbicie `−m:ss`.
 const SHOW_STATUS := false
 ## Pasek cyklu pracy (`progress` w stanie `active`) – też stan „pracuje”, ukryty razem ze statusami.
 const SHOW_CYCLE_BAR := false
@@ -220,7 +223,7 @@ func sync(m: Dictionary) -> void:
 		_blink_t = 0.0
 		if pulsing and not _v6:
 			_pulse_anim.play(StringName("%s_idle_pulse" % art), &"idle_pulse")
-	_sync_crystal(str(m.get("crystal", "")))
+	_sync_crystal(str(m.get("crystal", "")) if SHOW_CRYSTALS_ON_MACHINE else "")
 	_sync_series(m, state)
 	_sync_curse(m)
 	_apply_visual(false)

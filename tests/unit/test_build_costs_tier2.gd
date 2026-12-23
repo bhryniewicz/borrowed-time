@@ -59,7 +59,6 @@ func test_tier1_costs_only_sand() -> void:
 	for d: MachineDef in DB.all(&"machines"):
 		if d.tier == 1:
 			assert_eq(Run.machines.build_cost(d).keys(), ["sand_s"], "tier I tylko piasek (D14): %s" % d.id)
-			assert_eq(d.crystal_slots, 0)
 
 
 func test_schematic_unlocks_only_no_free_unit() -> void:

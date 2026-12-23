@@ -20,6 +20,7 @@ const NUDGE_PX := 9.0
 const SPARKS: Array[int] = [8, 14, 24]
 const SPARK_S := 0.5
 const DIM := 0.72  # przyciemnienie symbolu, którego brak
+const GLINT_S := Vector2(1.6, 3.4)  # co tyle mieni się jeden z posiadanych kryształów (nigdy dwa naraz)
 const TIP_W := 372.0
 const TIP_GAP := 12.0
 const TIP_PAD := 15.0
@@ -48,12 +49,28 @@ var _order: Array[String] = []
 var _held: Dictionary = {}  # wynik → ile jeszcze leci
 var _tip: PanelContainer
 var _hover := ""
+var _glint_t := GLINT_S.x
+var _glint_last := ""
+var _glint_n := 0  # numer błysku – odstęp i wybór kamienia z AlembicWinFx.rnd (sam wygląd, bez Rng)
 
 
 func _init() -> void:
 	name = "AlembicStore"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+
+
+## Mienienie: co chwilę błyska jeden kamień, inny niż poprzednio (przy jednym posiadanym – co drugi raz).
+func _process(delta: float) -> void:
+	_glint_t -= delta
+	if _glint_t > 0.0:
+		return
+	_glint_n += 1
+	_glint_t = lerpf(GLINT_S.x, GLINT_S.y, AlembicWinFx.rnd(_glint_n, 7.0))
+	var can := _order.filter(func(k: String) -> bool: return k != _glint_last and (_cells[k] as Cell).can_glint())
+	_glint_last = str(can[int(AlembicWinFx.rnd(_glint_n, 8.0) * can.size())]) if not can.is_empty() else ""
+	if _glint_last != "":
+		(_cells[_glint_last] as Cell).glint()
 
 
 func _geo() -> Dictionary:
@@ -217,6 +234,7 @@ class Cell:
 	var _from := 0
 	var _icon: TextureRect
 	var _icon_at := Vector2.ZERO
+	var _glint: CrystalGlint
 	var _win: Control  # okienko liczby (przycina przewijanie)
 	var _new: Label
 	var _old: Label
@@ -248,6 +266,10 @@ class Cell:
 			_icon_at.y = roundf(AlembicStore.FLOOR_Y - px * foot)
 		_icon.position = _icon_at
 		add_child(_icon)
+		if key != AlembicStore.SOULS:
+			_glint = CrystalGlint.new(_icon, false)
+			_icon.add_child(_glint)
+			_glint.start(StringName(key), px)
 		_win = Control.new()
 		_win.clip_contents = true
 		_win.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -272,6 +294,13 @@ class Cell:
 
 	func icon_center() -> Vector2:
 		return _icon_at + _icon.size * 0.5
+
+	## Tylko kryształ, który gracz ma (wyszarzony nie błyska), i nie w trakcie przylotu.
+	func can_glint() -> bool:
+		return _glint != null and _shown > 0 and _t > 1.0
+
+	func glint() -> void:
+		_glint.flash()
 
 	func _text(n: int) -> String:
 		return UiBits.short_num(n) if _key == AlembicStore.SOULS else "×%s" % UiBits.short_num(n)

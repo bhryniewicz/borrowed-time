@@ -49,15 +49,23 @@ func test_menu_still_pauses() -> void:
 
 
 func test_pause_reasons_only_overlays_menu_debug() -> void:
-	# reels_bonus / reels_survivor: tryb bonus i wybor losu Ocalonego z automatu (zyczenie autora 16–17.12.2026;
-	# logika ReelPause, nie w zapisie zycia); *_anim: pauzy animacji UI automatu (nie w zapisie zycia)
-	var expected: Array[StringName] = [&"shackles", &"menu", &"debug",
-		&"reels_bonus", &"reels_survivor", &"reels_bonus_anim", &"reels_survivor_anim"]
-	expected.append(&"credit")
+	# decyzja autora 23.12.2026: automat nie pauzuje (krecenie, pokaz, bonus, wizyta kontrolera kosztuja czas);
+	# reels_survivor_anim = otwarte druki losu Ocalonego (decyzja), shackles = takze oferta kontrolera
+	var expected: Array[StringName] = [&"shackles", &"menu", &"debug", &"credit", &"reels_survivor_anim"]
 	expected.sort()
 	var got := Hourglass.PAUSE_REASONS.duplicate()
 	got.sort()
 	assert_eq(got, expected)
+
+
+func test_animation_markers_never_pause() -> void:
+	for r in Hourglass.FLOWING_ANIMS:
+		assert_false(Hourglass.PAUSE_REASONS.has(r), String(r))
+		Hourglass.push_pause(r)
+		assert_true(Hourglass.anim_running(r))
+		_assert_flows(String(r))
+		Hourglass.pop_pause(r)
+		assert_false(Hourglass.anim_running(r))
 
 
 func test_old_save_screen_pause_dropped() -> void:

@@ -1003,7 +1003,8 @@ func _validate_m11() -> Array[String]:
 			var t2: Variant = g.get("target", null)
 			if (t2 is String or t2 is StringName) and not balance.has_value(str(t2)):
 				out.append("%s: cel – brak %s w balance.json" % [where, t2])
-		for field: StringName in [&"name_key", &"motto_key", &"style_key", &"locked_hint_key", &"boon_key", &"bane_key"]:
+		for field: StringName in [&"name_key", &"motto_key", &"style_key", &"locked_hint_key", &"boon_key", &"bane_key",
+				&"trait_name_key", &"trait_key"]:
 			var key := str(d.get(field))
 			if key != "" and not keys.has(key):
 				out.append("%s: klucz '%s' nie istnieje w strings.csv" % [where, key])

@@ -1,5 +1,5 @@
 extends GutTest
-# Krysztaly (M4 §12): efekty per rodzina (Kwarc, Granat, Onyks, Opal), slot (tier I tylko debug), insert, rozbiorka,
+# Krysztaly (M4 §12): efekty per rodzina (Kwarc, Granat, Onyks, Opal), gniazda (kazda Maszyna >= 1), insert, rozbiorka,
 # zapas machines_only (Quartz Seed). Liczby z danych (balance.json → crystals), nie z testu.
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -11,8 +11,6 @@ func before_each() -> void:
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
-	# M5 (Q-092c): domyslnie slot tylko tier II+; efekty M4 testowane na Maszynach tier I narzedziem debug.
-	DB.balance.override("floor.debug_crystal_tier1", true)
 	GameAPI.start_life({"seed": 21})
 
 
@@ -189,20 +187,21 @@ func test_opal_verdict_soul() -> void:
 
 
 func test_insert_requires_slot() -> void:
-	DB.balance.override("floor.debug_crystal_tier1", false)
+	DB.override_def("machines/sand_cage", "crystal_slots", 0)
 	var m := _machine(&"sand_cage")
 	Run.add_crystal(&"quartz", 1, &"test")
 	assert_eq(Run.machines.can_insert(m.id, &"quartz")["why"], MachineSystem.WHY_NO_SLOT)
-	var listed := GameAPI.available_actions().filter(func(a: Dictionary) -> bool: return a["id"] == &"insert_crystal")
+	var listed := GameAPI.available_actions().filter(func(a: Dictionary) -> bool:
+		return a["id"] == &"insert_crystal" and int(a["params"]["machine"]) == m.id)
 	assert_eq(listed.size(), 0, "bez slotu brak akcji")
 	var r := GameAPI.decide({"id": "insert_crystal", "params": {"machine": m.id, "crystal": "quartz"}})
 	assert_false(bool(r["ok"]))
 	assert_eq(r["reason"], "not_available")
 
 
-func test_insert_debug_tier1_flag() -> void:
+func test_insert_tier1() -> void:
 	var m := _machine(&"sand_cage")
-	assert_eq(Run.machines.crystal_slots(m), 1, "debug build + floor.debug_crystal_tier1")
+	assert_eq(Run.machines.crystal_slots(m), 1, "tier I tez ma gniazdo")
 	Run.add_crystal(&"garnet", 1, &"test")
 	rec = Recorder.new(["crystal_inserted"])
 	var r := GameAPI.decide({"id": "insert_crystal", "params": {"machine": m.id, "crystal": "garnet"}})
@@ -223,6 +222,85 @@ func test_dismantle_destroys_crystal() -> void:
 	assert_eq(str(rec.call(&"of", "crystal_destroyed")[0]["crystal"]), "quartz")
 	assert_eq(str(rec.call(&"of", "machine_dismantled")[0]["crystal_lost"]), "quartz")
 	assert_eq(Run.crystal_count(&"quartz"), 0, "nie wraca do zapasu")
+
+
+# --- zasady autora 23.12.2026 -----------------------------------------------------------------------------------
+
+func _insert(m: MachineSystem.MachineInst, crystal: String) -> Dictionary:
+	return GameAPI.decide({"id": "insert_crystal", "params": {"machine": m.id, "crystal": crystal}})
+
+
+func test_every_machine_has_socket() -> void:
+	assert_gt(DB.all(&"machines").size(), 0)
+	for d: MachineDef in DB.all(&"machines"):
+		assert_gte(d.crystal_slots, 1, String(d.id))
+		assert_eq(Run.machines.crystal_slots_of(d), d.crystal_slots, "bez perkow = dane: %s" % d.id)
+
+
+func test_no_remove_or_swap_action() -> void:
+	var m := _machine(&"sand_cage", &"quartz")
+	Run.add_crystal(&"garnet", 1, &"test")
+	for a in GameAPI.available_actions():
+		if a["id"] == &"insert_crystal":
+			assert_ne(int(a["params"]["machine"]), m.id, "zajeta Maszyna bez akcji krysztalu")
+		elif String(a["id"]).contains("crystal"):
+			assert_eq(a["id"], &"debug_add_crystals", "jedyna inna akcja z krysztalem")
+
+
+func test_occupied_socket_rejects_insert() -> void:
+	var m := _machine(&"sand_cage", &"quartz")
+	Run.add_crystal(&"garnet", 1, &"test")
+	var r := _insert(m, "garnet")
+	assert_false(bool(r["ok"]))
+	assert_eq(str(r["result"]["why_disabled"]), String(MachineSystem.WHY_OCCUPIED))
+	assert_ne(tr("WHY_OCCUPIED"), "WHY_OCCUPIED", "powod ma tekst")
+	assert_eq(m.crystals(), [&"quartz"] as Array[StringName], "stary zostaje")
+	assert_eq(Run.crystal_count(&"garnet"), 1, "nowy zostaje w zapasie")
+
+
+func test_every_crystal_fits_every_family() -> void:
+	for def_id: StringName in [&"sand_cage", &"glass_walk", &"iron_maiden"]:
+		var m := _machine(def_id)
+		for c: Resource in DB.all(&"crystals"):
+			Run.add_crystal(c.get(&"id"), 1, &"test")
+			assert_true(Run.machines.can_insert(m.id, c.get(&"id"))["ok"], "%s w %s" % [c.get(&"id"), def_id])
+
+
+func test_slots_stat_adds_socket_and_dismantle_lists_all() -> void:
+	var m := _machine(&"sand_cage", &"quartz")
+	Run.effects.add_mod(&"crystal_slots_add", &"add", 1, &"test:slots")
+	Run.add_crystal(&"garnet", 2, &"test")
+	assert_true(bool(_insert(m, "garnet")["ok"]), "drugie gniazdo ze statu")
+	assert_false(bool(_insert(m, "garnet")["ok"]), "oba zajete")
+	assert_eq(Run.machines.work_ticks(m, _victim()), DB.balance.s_to_ticks(6.0 * _b("crystals.quartz_verdict_cycle")))
+	assert_eq(int(_resolve(m, _victim())["blood"]), 15, "dziala tez drugi krysztal")
+	rec = Recorder.new(["crystal_destroyed", "machine_dismantled"])
+	assert_true(bool(GameAPI.decide({"id": "dismantle", "params": {"machine": m.id}})["ok"]))
+	assert_eq(rec.call(&"count", "crystal_destroyed"), 2)
+	assert_eq(rec.call(&"of", "machine_dismantled")[0]["crystals_lost"], ["quartz", "garnet"] as Array[String])
+	assert_eq(Run.crystal_count(&"quartz"), 0)
+	assert_eq(Run.crystal_count(&"garnet"), 1, "tylko nieuzyty zostaje")
+
+
+func test_save_roundtrip_and_old_save() -> void:
+	var m := _machine(&"sand_cage", &"quartz")
+	Run.effects.add_mod(&"crystal_slots_add", &"add", 1, &"test:slots")
+	Run.add_crystal(&"garnet", 1, &"test")
+	_insert(m, "garnet")
+	var id := m.id
+	var d: Dictionary = JSON.parse_string(JSON.stringify(Save.run_to_dict()))
+	assert_eq(Save.apply_run_dict(d), "")
+	assert_eq(Run.machines.get_inst(id).crystals(), [&"quartz", &"garnet"] as Array[StringName])
+	# Stary zapis: bez pola crystals_extra.
+	var old: Dictionary = JSON.to_native(d["state"])
+	var dropped := 0
+	for inst: Dictionary in old["systems"]["machines"]["instances"]:
+		if (inst["f"] as Dictionary).erase("crystals_extra"):
+			dropped += 1
+	assert_gt(dropped, 0, "pole usuniete z zapisu")
+	d["state"] = JSON.from_native(old)
+	assert_eq(Save.apply_run_dict(d), "")
+	assert_eq(Run.machines.get_inst(id).crystals(), [&"quartz"] as Array[StringName])
 
 
 func test_machines_only_crystal_not_in_general_stock() -> void:

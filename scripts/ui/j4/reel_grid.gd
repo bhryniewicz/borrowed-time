@@ -41,7 +41,6 @@ const FLASH_GAIN := 0.075
 const DIM_TILE := 0.70  # nietrafione pola w czasie pokazu
 const DIM_SYM := 0.45
 const ENV_IN_S := 0.12
-const FRAME_W := 2.0  # ramka trafionego pola (UI)
 const GLOW_PX := 2.0  # obwódka trafionego symbolu (sylwetka)
 const TOTAL_PULSE_S := 0.60
 const ANTIC_BLINK := 4.5  # mrugnięcia/s ramek oczekiwania na trzecią kolumnę
@@ -703,7 +702,7 @@ func _draw_glow(sym: bool) -> void:
 			_glow.draw_texture_rect(tex, Rect2(p + o * GLOW_PX, sz), false, col)
 
 
-## Ramki pól (UI, tokeny Pal): oczekiwanie na 3. kolumnę, trafione pola trwającego pokazu, łączniki w szczelinach.
+## Obwódki pól po krawędzi kamienia (UI, tokeny Pal; ReelCellShape): oczekiwanie na 3. kolumnę, trafione pola trwającego pokazu, łączniki w szczelinach.
 func _draw_frames() -> void:
 	if _play == null:
 		return
@@ -721,7 +720,7 @@ func _draw_frames() -> void:
 		if tau < 0.13 and not Settings.reduce_motion:  # błysk na trafionych polach
 			var a := 0.5 if tau < 0.05 else (0.28 if tau < 0.09 else 0.12)
 			for c: int in sh["cells"]:
-				_ui.draw_rect(_rects[c], Color(Pal.BONE, a))
+				ReelCellShape.draw(_ui, c, ReelCellShape.Part.FILL, Color(Pal.BONE, a))
 		if int(sh["line"]) >= 0:
 			_connectors(sh["cells"], col)
 		for c: int in sh["cells"]:
@@ -740,11 +739,7 @@ func _draw_frames() -> void:
 
 
 func _frame(c: int, col: Color, double: bool) -> void:
-	var r := _rects[c].grow(2.0)
-	_ui.draw_rect(r.grow(1.0), Pal.INK, false, 1.0)
-	_ui.draw_rect(r.grow(-FRAME_W * 0.5 + 1.0), col, false, FRAME_W)
-	if double:
-		_ui.draw_rect(r.grow(-FRAME_W - 1.5), Pal.SCAB, false, 1.0)
+	ReelCellShape.frame(_ui, c, col, double)
 
 
 ## Łączniki w szczelinach między kolejnymi polami linii (nie zasłaniają symboli).

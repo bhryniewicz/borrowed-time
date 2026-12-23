@@ -156,6 +156,7 @@ var _pop: Label
 var _cast_t := -1.0
 var _cast_col: Color = Pal.BONE
 var _cast_rects: Array[Rect2] = []
+var _cast_cells: Array[int] = []  # pola celu – obwódka po krawędzi kamienia (ReelCellShape)
 var _grid_ids: Array = []  # symbole w oknach (snapshot reels.grid)
 var _last_cells: Array[int] = []  # pola ostatniej wygranej (snapshot reels.last_wins)
 var _spin_wins: Array = []  # wygrane bieżącego spinu (reels_spun)
@@ -1063,14 +1064,20 @@ func _ease(u: float) -> float:
 func _start_cast(fx: String, p: Dictionary) -> void:
 	_cast_col = _shout_col
 	_cast_rects.clear()
+	_cast_cells.clear()
 	match fx:
 		"respin":
-			_cast_rects.append(grid.column_rect(clampi(int(p.get("reel", 0)), 0, ReelGrid.COLS - 1)))
+			var col := clampi(int(p.get("reel", 0)), 0, ReelGrid.COLS - 1)
+			_cast_rects.append(grid.column_rect(col))
+			for row in ReelGrid.ROWS:
+				_cast_cells.append(row * ReelGrid.COLS + col)
 		"va_banque":
 			for c in _gam_cells:
 				_cast_rects.append(grid.cell_rect(c))
+				_cast_cells.append(c)
 	if _cast_rects.is_empty():
 		_cast_rects.append(grid.grid_rect())
+		_cast_cells.assign(range(ReelGrid.COLS * ReelGrid.ROWS))
 	_cast_t = 0.0 if not Settings.reduce_motion else -1.0
 
 
@@ -1108,7 +1115,8 @@ func _draw_cast() -> void:
 	for rc in _cast_rects:
 		SoftLight.vband(_add, Rect2(rc.position, Vector2(rc.size.x, rc.size.y * w)), Color(col, 0.34 * fade),
 			Color(col, 0.06 * fade))
-		SoftLight.rim(_add, rc, 9.0, Color(ReelFx.lit(col), 0.45 * fade))
+	for c in _cast_cells:
+		ReelCellShape.light(_add, c, Color(ReelFx.lit(col), 0.45 * fade))
 
 
 ## Przygaszenie (warstwa normalna): kolumny poza wybraną (wybór i cofnięcie Zegarmistrza), pola poza stawką
@@ -1130,7 +1138,7 @@ func _draw_dim() -> void:
 		var a2 := _ease(_gam_t / 0.3)
 		for i in ReelGrid.COLS * ReelGrid.ROWS:
 			if not _gam_cells.has(i):
-				_norm.draw_rect(grid.cell_rect(i), Color(Pal.VOID_DEEP, 0.5 * a2))
+				ReelCellShape.draw(_norm, i, ReelCellShape.Part.FILL, Color(Pal.VOID_DEEP, 0.5 * a2))
 
 
 # Skazaniec – żar -----------------------------------------------------------------------------------------------
@@ -1254,7 +1262,7 @@ func _draw_blood_glow() -> void:
 			continue
 		var r := grid.cell_rect(i)
 		SoftLight.disc(_add, r.get_center(), r.size.x * 0.62, Color(Pal.BLOOD, 0.30 * p))
-		SoftLight.rim(_add, r.grow(-2.0), 5.0, Color(Pal.ALARM, 0.22 * p))
+		ReelCellShape.light(_add, i, Color(Pal.ALARM, 0.22 * p))
 
 
 ## Zasób symbolu z danych (reels.symbols[].res) – tylko do wyróżnienia pól Krwi.
@@ -1315,13 +1323,13 @@ func _draw_pick_light() -> void:
 	var p := 1.0 if Settings.reduce_motion else 0.75 + 0.25 * sin(_t * 4.0)
 	if _hover_col < 0:
 		for c in ReelGrid.COLS:
-			SoftLight.rim(_add, grid.column_rect(c), 7.0, Color(col, 0.22 * p))
+			ReelCellShape.light_column(_add, c, Color(col, 0.22 * p))
 		return
 	var r := grid.column_rect(_hover_col)
 	for e: Vector2 in ReelHud.EYES:
 		SoftLight.cone(_add, e, r.position, Vector2(r.end.x, r.position.y), Color(col, 0.32 * p), 0.5)
 	SoftLight.vband(_add, r, Color(col, 0.26 * p), Color(col, 0.06 * p))
-	SoftLight.rim(_add, r, 8.0, Color(ReelFx.lit(col), 0.4 * p))
+	ReelCellShape.light_column(_add, _hover_col, Color(ReelFx.lit(col), 0.4 * p))
 
 
 ## Cofnięcie: wybrana kolumna jedzie wstecz (ReelGrid) – smugi światła w kierunku ruchu (w górę), poświata
@@ -1337,7 +1345,7 @@ func _draw_rewind() -> void:
 		a = 1.0 - _ease(_rew_t / 0.8)
 	if a <= 0.0:
 		return
-	SoftLight.rim(_add, r, 8.0, Color(col, 0.4 * a))
+	ReelCellShape.light_column(_add, _rew_col, Color(col, 0.4 * a))
 	SoftLight.vband(_add, r, Color(col, 0.04 * a), Color(col, 0.14 * a))
 	if not Settings.reduce_motion and _rew_t < stop:
 		var sp := 1.0 - _ease((_rew_t - stop + 0.5) / 0.5)  # zwalnia przed zatrzymaniem
@@ -1354,7 +1362,7 @@ func _draw_rewind() -> void:
 	var fl := _rew_t - stop
 	if fl >= 0.0 and fl < 0.45 and not Settings.reduce_motion:
 		var u := fl / 0.45
-		SoftLight.rim(_add, r.grow(6.0 * u), 10.0, Color(ReelFx.lit(col), 0.5 * (1.0 - u)))
+		ReelCellShape.light_column(_add, _rew_col, Color(ReelFx.lit(col), 0.5 * (1.0 - u)))
 		SoftLight.disc(_add, r.get_center(), r.size.y * 0.5, Color(col, 0.22 * (1.0 - u)), Vector2(0.6, 1.0))
 
 
@@ -1375,7 +1383,7 @@ func _draw_gamble_cells() -> void:
 		for c in _gam_cells:
 			var r := grid.cell_rect(c)
 			SoftLight.disc(_add, r.get_center(), r.size.x * 0.6, Color(col, (0.12 + 0.3 * beat)))
-			SoftLight.rim(_add, r, 6.0, Color(ReelFx.lit(col), 0.15 + 0.35 * beat))
+			ReelCellShape.light(_add, c, Color(ReelFx.lit(col), 0.15 + 0.35 * beat))
 		return
 	if not _gam_won:
 		return
@@ -1383,7 +1391,7 @@ func _draw_gamble_cells() -> void:
 	for c in _gam_cells:
 		var r := grid.cell_rect(c)
 		SoftLight.disc(_add, r.get_center(), r.size.x * (0.6 + 0.5 * u), Color(ReelFx.lit(col), 0.5 * (1.0 - u)))
-		SoftLight.rim(_add, r, 7.0, Color(col, 0.45 * fade))
+		ReelCellShape.light(_add, c, Color(col, 0.45 * fade))
 
 
 ## Przegrana Va banque: pola pękają (rysy rosną od środka), ciemnieją i sypią się popiołem w dół.
@@ -1396,7 +1404,8 @@ func _draw_cracks() -> void:
 	for c in _gam_cells:
 		var r := grid.cell_rect(c)
 		var ctr := r.get_center() + Vector2(ReelFx._hash(c, 61) - 0.5, ReelFx._hash(c, 62) - 0.5) * 12.0
-		_norm.draw_rect(r, Color(Pal.VOID_DEEP, (0.25 + 0.35 * _ease((bt - 0.2) / 0.6)) * fade))
+		ReelCellShape.draw(_norm, c, ReelCellShape.Part.FILL,
+			Color(Pal.VOID_DEEP, (0.25 + 0.35 * _ease((bt - 0.2) / 0.6)) * fade))
 		for k in 6:  # rysy – łamane od punktu uderzenia do brzegu pola
 			var ang := float(k) / 6.0 * TAU + ReelFx._hash(c * 7 + k, 63) * 0.8
 			var pts := PackedVector2Array([ctr])

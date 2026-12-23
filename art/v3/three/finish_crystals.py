@@ -21,7 +21,7 @@ VOID = np.array(TOK["void"]) / 255
 LOOK = {"quartz": (1.75, 1.25, 1.1, .6), "garnet": (1.6, 1.28, 1.05, .45), "onyx": (1.0, 1.1, 1.05, .35),
         "opal": (1.0, 1.1, 1.15, 0.), "amethyst": (2.1, 1.12, 1.12, .5)}
 # fiolety spoza 21 tokenów: PROPOZYCJA, przedłużenie fioletów z teł Maszyn (#3d2d3e, #4e374b)
-VIOLET = [(42, 31, 58), (74, 47, 110), (118, 74, 168), (168, 124, 214)]
+VIOLET = [(42, 32, 56), (77, 51, 108), (122, 82, 166), (176, 140, 214)]
 RAMP = {"quartz": ["panel", "ash-light", "flesh-dark", "flesh", "bone-shade", "bone"],
         "garnet": ["scab-deep", "scab-dark", "scab", "blood", "alarm", "bone"],
         "onyx": ["void-deep", "void", "void-2", "panel", "ash-light", "scab", "flesh", "bone-shade", "bone"],

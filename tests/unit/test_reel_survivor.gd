@@ -196,19 +196,14 @@ func test_pending_survives_save() -> void:
 	assert_eq(Run.reels.survivor_pending, pend)
 
 
-func test_survivor_pause_known_and_not_saved() -> void:
-	assert_true(Hourglass.PAUSE_REASONS.has(Hourglass.PAUSE_REELS_SURVIVOR))
-	assert_true(Hourglass.PAUSE_REASONS.has(Hourglass.PAUSE_REELS_SURVIVOR_ANIM))
-	# pauza bez czekajacego Ocalonego (np. wiszaca pauza animacji UI) nie wraca z zapisu
-	Hourglass.push_pause(Hourglass.PAUSE_REELS_SURVIVOR)
+func test_survivor_choice_pause_stops_sand_and_not_saved() -> void:
+	# druki na ekranie (UI) = decyzja: piasek stoi; po wczytaniu UI otwiera je i wklada pauze sam
 	Hourglass.push_pause(Hourglass.PAUSE_REELS_SURVIVOR_ANIM)
 	var s := Hourglass.sand_ticks
 	GameAPI.advance(20)
 	assert_eq(Hourglass.sand_ticks, s, "pauza wyboru zatrzymuje piasek")
-	var d := Save.run_to_dict()
-	assert_eq(Save.apply_run_dict(d), "")
-	assert_false(Hourglass.is_paused_by(Hourglass.PAUSE_REELS_SURVIVOR), "pending 0 – brak pauzy po wczytaniu")
-	assert_false(Hourglass.is_paused_by(Hourglass.PAUSE_REELS_SURVIVOR_ANIM), "pauza UI nie wraca z zapisu")
+	assert_eq(Save.apply_run_dict(Save.run_to_dict()), "")
+	assert_false(Hourglass.is_paused(), "pauza UI nie wraca z zapisu")
 
 
 func test_line_chance_per_spin() -> void:
@@ -255,26 +250,16 @@ static func _exact_chance(p: float) -> float:
 	return 1.0 - miss
 
 
-## Pauzy w _pauses (licznik per powod) – sprawdza brak podwojenia.
-func _pause_count(reason: StringName) -> int:
-	return int(Hourglass._pauses.get(reason, 0))
-
-
-func test_pending_survivor_pauses_sand_in_logic() -> void:
-	assert_false(Hourglass.is_paused())
+func test_pending_survivor_does_not_pause_before_choice_opens() -> void:
 	_force_survivor_spin()
-	assert_eq(_pause_count(Hourglass.PAUSE_REELS_SURVIVOR), 1, "logika wklada pauze przy czekajacym Ocalonym")
+	assert_gt(Run.reels.survivor_pending, 0)
+	assert_false(Hourglass.is_paused(), "pokaz linii Ocalonych kosztuje czas – licznik nie zdradza wyniku")
 	var s := Hourglass.sand_ticks
 	GameAPI.advance(40)
-	assert_eq(Hourglass.sand_ticks, s, "headless: piasek stoi jak u gracza")
-	while Run.reels.survivor_pending > 1:
+	assert_eq(Hourglass.sand_ticks, s - 40)
+	while Run.reels.survivor_pending > 0:
 		assert_true(bool(_pick("confessor")["ok"]))
-		assert_eq(_pause_count(Hourglass.PAUSE_REELS_SURVIVOR), 1, "kolejny Ocalony – pauza trwa, bez podwojenia")
-	assert_true(bool(_pick("executioner")["ok"]))
-	assert_false(Hourglass.is_paused_by(Hourglass.PAUSE_REELS_SURVIVOR), "ostatni wybor zdejmuje pauze")
 	assert_false(Hourglass.is_paused())
-	GameAPI.advance(40)
-	assert_lt(Hourglass.sand_ticks, s, "piasek znow leci")
 
 
 func test_routed_survivor_no_pause() -> void:
@@ -284,28 +269,7 @@ func test_routed_survivor_no_pause() -> void:
 	Run.survivors.cauldrons.clear()
 	_force_survivor_spin()
 	assert_eq(Run.reels.survivor_pending, 0)
-	assert_false(Hourglass.is_paused_by(Hourglass.PAUSE_REELS_SURVIVOR), "domyslna trasa – bez wyboru, bez pauzy")
-
-
-func test_survivor_pause_survives_save_once() -> void:
-	_force_survivor_spin()
-	var d := Save.run_to_dict()
-	assert_eq(Save.apply_run_dict(d), "")
-	assert_eq(_pause_count(Hourglass.PAUSE_REELS_SURVIVOR), 1, "po wczytaniu pauza raz (ze stanu)")
-	ReelPause.sync(Run.reels)
-	assert_eq(_pause_count(Hourglass.PAUSE_REELS_SURVIVOR), 1, "sync idempotentny")
-	while Run.reels.survivor_pending > 0:
-		assert_true(bool(_pick("confessor")["ok"]))
-	assert_false(Hourglass.is_paused())
-
-
-func test_survivor_pause_released_on_death() -> void:
-	_force_survivor_spin()
-	assert_true(Hourglass.is_paused_by(Hourglass.PAUSE_REELS_SURVIVOR))
-	GameAPI.end_life(&"test")
-	assert_false(Hourglass.is_paused_by(Hourglass.PAUSE_REELS_SURVIVOR), "brak wycieku po smierci")
-	GameAPI.start_life({"seed": 101})
-	assert_false(Hourglass.is_paused(), "nowe zycie bez pauzy automatu")
+	assert_false(Hourglass.is_paused(), "domyslna trasa – bez wyboru, bez pauzy")
 
 
 func test_pick_actions_preview() -> void:

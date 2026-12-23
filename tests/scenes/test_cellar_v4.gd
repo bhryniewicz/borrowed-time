@@ -707,7 +707,7 @@ func test_machine_slots_and_sheet() -> void:
 
 
 ## 23.12.2026: kryształ w panelu – klik w przegródkę podświetla oprawę, klik w oprawę = `insert_crystal`; bez zapasu
-## i na poziomie I nic się nie zmienia; rozbiórka wraca do spisu.
+## nic się nie zmienia; poziom I też ma oprawę; rozbiórka wraca do spisu.
 func test_machine_panel_crystal_and_dismantle() -> void:
 	Save.enabled = false
 	GameAPI.start_life({"seed": 3})
@@ -732,6 +732,8 @@ func test_machine_panel_crystal_and_dismantle() -> void:
 	assert_eq(Run.crystal_count(&"garnet"), 1, "zapas −1")
 	await wait_seconds(1.2)
 	assert_false(sockets.free_socket(0), "oprawa zajęta")
+	var gem := sockets.find_child("Gem", true, false) as TextureRect
+	assert_true(gem != null and gem.get_child(0) is CrystalGlint, "osadzony kamień mieni się w oprawie")
 	ms.refresh()
 	assert_true(ms.panel()._dismantle.visible, "stojącą można rozebrać")
 	ms.panel()._dismantle.pressed.emit()
@@ -740,10 +742,51 @@ func test_machine_panel_crystal_and_dismantle() -> void:
 	assert_null(ms.panel(), "po rozbiórce – spis")
 	var first: Object = Run.machines.instances[0]
 	ms.press(first.get(&"def_id"), int(first.get(&"id")))
-	sockets = ms.find_child("Sockets", true, false) as MachinePanelSockets
-	assert_eq((DB.machine(first.get(&"def_id")) as MachineDef).crystal_slots, 0, "startowa bez oprawy")
-	assert_true(ms.panel()._slots() == 0, "panel bez oprawy")
+	sockets = ms.panel().find_child("Sockets", true, false) as MachinePanelSockets
+	assert_eq(ms.panel()._slots(), 1, "startowa (poziom I) też ma oprawę")
+	assert_true(sockets.free_socket(0), "wolna oprawa")
 	GameAPI.decide({"id": "debug_end_life"})
+
+
+## 23.12.2026 (autor): kryształu nie widać na Maszynie w Piwnicy ani w spisie – tylko w panelu, gdzie się go wkłada.
+func test_no_crystal_on_machines() -> void:
+	assert_false(MachineView.SHOW_CRYSTALS_ON_MACHINE)
+	Save.enabled = false
+	GameAPI.start_life({"seed": 3})
+	var m: Dictionary = (Run.snapshot()["machines"][0] as Dictionary).duplicate()
+	m["crystal"] = "garnet"
+	var v := MachineView.new()
+	add_child_autofree(v)
+	v.setup(m)
+	assert_false(v._crystal.visible, "posadzka")
+	var s := MachineSlot.new(1)
+	s.crystal = &"garnet"
+	assert_null(s._gem, "spis MASZYNY")
+	s.free()
+	GameAPI.decide({"id": "debug_end_life"})
+
+
+## Mienienie: kamień stoi na klatce 0, `flash()` puszcza taśmę raz i wraca; „Ogranicz ruch” – stoi; bez taśmy – ikona.
+func test_crystal_glint() -> void:
+	var was := Settings.reduce_motion
+	Settings.reduce_motion = false
+	var g := UiAssets.boxed(&"icon_crystal_garnet", Vector2(96, 96))
+	var a := CrystalGlint.new(g, false)
+	g.add_child(a)
+	assert_true(a.start(&"garnet", 96.0), "taśma dużego kadru")
+	a._process(20.0)
+	assert_eq(a.frame(), 0, "bez flash() stoi")
+	a.flash()
+	assert_eq(a.frame(), 1)
+	for i in 200:
+		a._process(0.05)
+	assert_eq(a.frame(), 0, "jeden przebieg i spoczynek")
+	Settings.reduce_motion = true
+	a.flash()
+	assert_eq(a.frame(), 0, "Ogranicz ruch")
+	Settings.reduce_motion = was
+	assert_false(a.start(&"no_such_crystal", 30.0), "brak taśmy")
+	g.free()
 
 
 ## Zdobyty schemat v6 (Grafik 20.12.2026; autor: „wybuch biały, napis biały, schemat prosto, Maszyna rysowana na

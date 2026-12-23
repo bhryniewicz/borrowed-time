@@ -20,6 +20,11 @@ const UI_FADE_S := 0.25
 const REST_S := 0.7  # odcisk na druku przed powrotem do Piwnicy
 const OUT_S := 0.35
 
+# Klauzula losowa §7 (PROPOZYCJA 23.12.2026) – domyślnie wyłączona; włącza ją tylko sonda (`--gamble`).
+static var mock_gamble: StringName = &""  # &"double" | &"refuse"
+static var mock_win := false
+static var mock_settle := Callable()  # (wynik, warunek) – sonda rozlicza grę zamiast logiki
+
 var form: CreditHourForm
 var _art: CharPaintStage
 var _ui: Control
@@ -67,6 +72,9 @@ func _build_form() -> void:
 	form = CreditHourForm.new()
 	form.position = FORM_POS
 	form.stamped.connect(_on_stamped)
+	form.refused.connect(_on_stamped.bind(""))
+	form.gamble = mock_gamble
+	form.gamble_win = mock_win
 	form.setup(Run.snapshot())
 	ScreenFit.mark(form, &"end", &"start")
 	_ui.add_child(form)
@@ -105,6 +113,9 @@ func _process(_delta: float) -> void:
 
 func _on_stamped(term: String) -> void:
 	_next.disabled = true
+	if form.outcome != "":  # TODO(Mechanik): rozliczenie losowania w CreditSystem
+		mock_settle.call(form.outcome, term)
+		return
 	var r := GameAPI.decide({"id": "credit_take", "params": {"term": term}})
 	if not bool(r.get("ok", false)):
 		push_warning("credit_take %s: %s" % [term, r.get("reason", "")])
@@ -126,7 +137,7 @@ func _on_screen_closed(p: Dictionary) -> void:
 		return
 	_closing = true
 	var tw := create_tween()
-	if form.has_seal():
+	if form.has_seal() or form.outcome != "":
 		tw.tween_interval(REST_S)
 	tw.tween_property(self, "modulate:a", 0.0, OUT_S)
 	tw.tween_callback(_done)
@@ -172,7 +183,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			_next.grab_focus()
 	elif _is_nav(e):
 		form.focus_first(_next)
-	elif key != null and key.keycode >= KEY_1 and key.keycode <= KEY_3:
+	elif key != null and key.keycode >= KEY_1 and key.keycode <= (KEY_4 if form.clause != null else KEY_3):
 		form.pick_at(key.keycode - KEY_1)
 
 

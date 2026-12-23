@@ -25,15 +25,16 @@ func _draw() -> void:
 	if _heat > 0.0:
 		var half := (f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, PX).x * 0.5 + BAR_OUT) * _heat
 		var c := Vector2(SIZE.x * 0.5, BAR_Y + dy)
-		draw_colored_polygon(_stroke(c + Vector2(2, 3), half, BAR_H), Pal.INK)
-		draw_colored_polygon(_stroke(c, half, BAR_H), Pal.BLOOD)
+		draw_colored_polygon(brush(c + Vector2(2, 3), half, BAR_H), Pal.INK)
+		draw_colored_polygon(brush(c, half, BAR_H), Pal.BLOOD)
 	_line(f, PX, CAP, s, Rect2(0, dy - 2.0, SIZE.x, SIZE.y - 14.0), _ink_color(), 10, 3)
 	if sub != "":
 		_line(_font(&"LabelLabel", 0), SUB_PX, 0.62, sub.to_upper(), Rect2(0, BAR_Y + 12.0 + dy, SIZE.x, SUB_PX),
 			Pal.BONE_SHADE, 0, TEXT_SHADOW)
 
 
-static func _stroke(c: Vector2, half: float, h: float) -> PackedVector2Array:
+## Maźnięcie farbą o połowie szerokości `half` – wspólne z zakładkami i wierszami Ustawień.
+static func brush(c: Vector2, half: float, h: float) -> PackedVector2Array:
 	return PackedVector2Array([c + Vector2(-half, 1), c + Vector2(-half * 0.8, -h * 0.4),
 		c + Vector2(half * 0.7, -h * 0.5), c + Vector2(half, -1), c + Vector2(half * 0.85, h * 0.4),
 		c + Vector2(-half * 0.75, h * 0.5)])

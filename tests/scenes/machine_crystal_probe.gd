@@ -16,7 +16,7 @@ func _ready() -> void:
 
 
 func _setup() -> void:
-	GameAPI.start_life({"seed": 3, "overrides": {"floor.debug_crystal_tier1": true}})
+	GameAPI.start_life({"seed": 3})
 	_decide(&"debug_add_crystals")
 	for def: StringName in [&"iron_maiden", &"blood_jar", &"needle_chair"]:
 		Run.machines.build(def, true)

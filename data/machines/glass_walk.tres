@@ -15,6 +15,7 @@ tier = 1
 slot_size = 1
 cost_sand_s = 20.0
 work_time_s = 7.0
+crystal_slots = 1
 trial_base_survive = 0
 art_id = &"machine_glass_path"
 icon_id = &"icon_machine_glass_walk"

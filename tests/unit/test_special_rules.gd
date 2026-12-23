@@ -171,14 +171,13 @@ func test_clock_collar_base_43() -> void:
 	assert_almost_eq(float(pv["p_survive"]), 0.43, 0.0001, "40 + 20/7 ≈ 43 (Z09/D218)")
 
 
-func test_tier1_no_crystal_slot_release() -> void:
+func test_tier1_has_crystal_slot() -> void:
 	var start: MachineSystem.MachineInst = Run.machines.instances[0]
-	assert_false(bool(DB.balance.get_value("floor.debug_crystal_tier1", true)), "Q-092c")
-	assert_eq(Run.machines.crystal_slots(start), 0)
+	assert_eq(Run.machines.crystal_slots(start), 1, "autor 23.12.2026: kazda Maszyna")
 	var im := Run.machines.build(&"iron_maiden", true)
 	assert_eq(Run.machines.crystal_slots(im), 1)
 	Run.add_crystal(&"quartz", 1, &"test")
-	assert_eq(Run.machines.can_insert(start.id, &"quartz")["why"], MachineSystem.WHY_NO_SLOT)
+	assert_true(Run.machines.can_insert(start.id, &"quartz")["ok"])
 
 
 func test_quartz_iron_maiden_cycle_6s() -> void:

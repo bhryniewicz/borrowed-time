@@ -438,7 +438,7 @@ func _draw_layer(n: String, l: Control) -> void:
 		if n == "glow":
 			_draw_cell_glow(l, c, a, bool(cs["strong"]), float(st["flash"]), env, rm, st["glow"])
 		elif n == "frame":
-			_draw_frame(l, c, float(st["flash"]), env, st["glow"])
+			_draw_frame(l, cell, float(st["flash"]), env, st["glow"])
 
 
 ## Warstwy pokazu symbolu pola `cell` (w oknie pola – przycięte; Ocalony bez przycinania).
@@ -591,15 +591,10 @@ func _draw_cell_glow(l: Control, c: Vector2, a: float, big: bool, fl: float, env
 			l.draw_texture_rect(tex, Rect2(c - sz * 0.5, sz), false, Color(gc, 0.9 * (1.0 - u) * env))
 
 
-## Ramka trafienia (gładka, 2 px, na brzegu okna pola): `bone` w błysku, potem barwa symbolu
+## Obwódka trafienia po krawędzi kamienia (ReelCellShape): `bone` w błysku, potem barwa symbolu
 ## (ReelWinFxSym.glow_color).
-func _draw_frame(l: Control, c: Vector2, fl: float, env: float, gc: Color) -> void:
-	var half := Vector2(45, 51) + Vector2(3, 3)
-	var pts := PackedVector2Array([c - half, c + Vector2(half.x, -half.y), c + half, c + Vector2(-half.x, half.y),
-		c - half])
-	var col := (Pal.BONE if fl > 0.3 else gc)
-	l.draw_polyline(pts, Color(Pal.VOID_DEEP, 0.8 * env), 4.0, true)
-	l.draw_polyline(pts, Color(col, env), 2.0, true)
+func _draw_frame(l: Control, cell: int, fl: float, env: float, gc: Color) -> void:
+	ReelCellShape.draw(l, cell, ReelCellShape.Part.EDGE, Color(Pal.BONE if fl > 0.3 else gc, env))
 
 
 ## Rozbłysk mocnej linii (`fx_glow` rozciągnięty wzdłuż A–B) w chwili ostatniego trafienia.

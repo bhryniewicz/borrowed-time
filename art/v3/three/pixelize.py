@@ -30,12 +30,8 @@ DRAFT = {"anvil": (20, "AafFbB"), "pile": (20, "AafFbB"), "cross": (20, "AafFbB"
 A = "assets/"
 # plik w grze: mapa, płótno w komórkach (szer., wys.), piksel; komórka licznika 3 px = jak Krew i Dusze
 GAME = {A + "ui/side_panel/v6/cur/cur-slots.png": ("anvil", 22, 20, 3)}
-for _s, _f in {"quartz": "resources/crystalQuartz", "garnet": "cellar/icon_crystal_garnet", "onyx": "resources/crystalOnyx",
-               "opal": "resources/crystalOpal"}.items():
-    GAME[A + f"sprites/v3/{_f}.png"] = (_s, 32, 32, 4)  # 96 px na ekranie = komórka 3 px
-    GAME[A + f"sprites/v3/{_f}_s.png"] = (_s + "_s", 12, 12, 1)  # kadry < 40 px (pole `small` wpisu)
-for _s in ("quartz", "garnet"):
-    GAME[A + f"ui/shop/item_{_s}.png"] = (_s, 32, 32, 3)
+# Kryształy NIE idą stąd do gry: autor odrzucił grubą siatkę (23.12.2026). Obowiązują art/v3/gen_crystal_icons.py,
+# gen_crystal_amethyst.py i art/anim_v3/crystal_blysk.py; kopia tej wersji: art/v3/src/icons_piksel/gruba_siatka/.
 PARTS = ("anvil", "pile", "cross")
 
 

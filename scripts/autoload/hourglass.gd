@@ -9,29 +9,31 @@ extends Node
 ## D237 (14.11.2026): czas leci zawsze – ekrany decyzji (build, counter)
 ## nie pauzuja; zostaja nakladka Kajdan, menu, automat, pozyczka i debug.
 const PAUSE_REASONS: Array[StringName] = [
-	&"shackles", &"menu", &"debug", &"reels_bonus",
-	&"reels_survivor", &"reels_bonus_anim", &"reels_survivor_anim", &"credit",
+	&"shackles", &"menu", &"debug", &"reels_survivor_anim", &"credit",
 ]
+## Animacje automatu, ktore KOSZTUJA CZAS (decyzja autora 23.12.2026: licznik nie moze zdradzac wyniku, animacje
+## nie zatrzymuja piasku). UI moze je dalej zglaszac przez push_pause / pop_pause, ale to tylko znacznik „animacja
+## trwa” (anim_running) – bez pauzy i bez pause_changed. Czyta go ControllerVisit (oferta czeka na koniec pokazu).
+const FLOWING_ANIMS: Array[StringName] = [&"reels_bonus_anim", &"controller_anim"]
 ## Ekran Godziny na kredyt (CreditSystem, 22.12.2026).
 const PAUSE_CREDIT: StringName = &"credit"
-## Pauza logiki automatu: tryb bonus (ReelSystem.mode == "bonus"). Wklada i zdejmuje ReelPause.sync (ReelSystem,
-## Save.apply_run_dict), zdejmuje tez GameAPI.end_life; nie trafia do zapisu zycia (wraca ze stanu po wczytaniu).
-const PAUSE_REELS_BONUS: StringName = &"reels_bonus"
-## Pauza logiki automatu: Ocalony czeka na wybor (ReelSystem.survivor_pending > 0) – jak PAUSE_REELS_BONUS.
-const PAUSE_REELS_SURVIVOR: StringName = &"reels_survivor"
-## Pauzy animacji UI automatu (scripts/ui/j4/reel_bonus.gd – do konca powrotu z bonusu; reel_survivor_choice.gd –
-## papirusy na ekranie, do konca wyjscia). Wklada i zdejmuje UI; nie trafiaja do zapisu zycia.
-const PAUSE_REELS_BONUS_ANIM: StringName = &"reels_bonus_anim"
+## DECYZJA: druki losu Ocalonego z automatu sa na ekranie (scripts/ui/j4/reel_survivor_choice.gd). Wklada UI dopiero
+## przy otwarciu drukow – po calym pokazie spinu – i zdejmuje po wyborze; nie trafia do zapisu zycia.
 const PAUSE_REELS_SURVIVOR_ANIM: StringName = &"reels_survivor_anim"
+## Znaczniki z FLOWING_ANIMS (nazwy PAUSE_* zostaja dla UI): maszyna bonusowa (scripts/ui/j4/reel_bonus.gd)
+## i wizyta kontrolera (UI: od controller_visit do forms_due).
+const PAUSE_REELS_BONUS_ANIM: StringName = &"reels_bonus_anim"
+const PAUSE_CONTROLLER_ANIM: StringName = &"controller_anim"
 ## Zrodla odejmowania, ktore nie zabijaja (E2): piasek nie spada ponizej curse_floor_s.
 const SOURCE_CURSE: StringName = &"curse"
 ## Zrodlo bazowego dodatku za zabojstwo (C3).
 const SOURCE_KILL: StringName = &"kill"
 const CURSE_SOURCES: Array[StringName] = [SOURCE_CURSE]
 ## M12 (zapis zycia, SaveCodec): piasek zyje w Run.sand_ticks.
-const SAVE_SKIP: Array[StringName] = [&"sand_ticks"]
+const SAVE_SKIP: Array[StringName] = [&"sand_ticks", &"_anims"]
 
 var _pauses: Dictionary = {}  # StringName -> int (licznik per powod)
+var _anims: Dictionary = {}  # StringName -> true (trwajace animacje z FLOWING_ANIMS; piasek leci)
 var _rate_mults: Dictionary = {}  # StringName -> float
 var _stop_ticks: int = 0
 var _acc: float = 0.0
@@ -52,6 +54,7 @@ var sand_ticks: int:
 func reset() -> void:
 	var was_paused := is_paused()
 	_pauses.clear()
+	_anims.clear()
 	_rate_mults.clear()
 	_stop_ticks = 0
 	_acc = 0.0
@@ -83,6 +86,9 @@ func announce() -> void:
 # --- pauza -------------------------------------------------------------------------------------------------
 
 func push_pause(reason: StringName) -> void:
+	if FLOWING_ANIMS.has(reason):
+		_anims[reason] = true
+		return
 	if not PAUSE_REASONS.has(reason):
 		push_warning("Hourglass.push_pause: powod '%s' spoza PAUSE_REASONS (mechaniki/01 §2.2)" % reason)
 	var was := is_paused()
@@ -93,6 +99,9 @@ func push_pause(reason: StringName) -> void:
 
 ## Zdejmuje jedno wystapienie `reason`. Brak takiej pauzy = ostrzezenie, bez zmian.
 func pop_pause(reason: StringName) -> void:
+	if FLOWING_ANIMS.has(reason):
+		_anims.erase(reason)
+		return
 	if not _pauses.has(reason):
 		push_warning("Hourglass.pop_pause: brak pauzy '%s' na stosie" % reason)
 		return
@@ -116,6 +125,11 @@ func is_paused() -> bool:
 
 func is_paused_by(reason: StringName) -> bool:
 	return _pauses.has(reason)
+
+
+## Czy trwa animacja UI z FLOWING_ANIMS (piasek leci).
+func anim_running(reason: StringName) -> bool:
+	return _anims.has(reason)
 
 
 ## Powody pauzy w kolejnosci alfabetycznej (determinizm dziennika).

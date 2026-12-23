@@ -16,6 +16,7 @@ tier = 1
 slot_size = 1
 cost_sand_s = 20.0
 work_time_s = 5.0
+crystal_slots = 1
 trial_base_survive = 50
 art_id = &"machine_key_box"
 icon_id = &"icon_machine_key_chest"

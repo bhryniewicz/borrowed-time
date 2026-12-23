@@ -175,7 +175,6 @@ func end_life(reason: StringName = &"sand_out") -> Dictionary:
 	Run.is_alive = false
 	Run.end_reason = reason
 	Run.credit.release()
-	ReelPause.release()  # pauzy logiki automatu (bonus / Ocalony) nie przechodza za smierc
 	Save.clear_run(&"life_ended")
 	EventBus.emit(&"life_ended", {
 		"life": Run.life_index, "reason": String(reason), "ticks": Run.tick_count,
@@ -308,7 +307,7 @@ func _floor_actions(out: Array[Dictionary]) -> void:
 			if inst.def_id == md.id:
 				built += 1
 		a["preview"] = {"family": String(md.family), "tier": md.tier, "slot_size": md.slot_size,
-			"work_time_s": md.work_time_s, "series_size": md.series_size, "crystal_slots": md.crystal_slots,
+			"work_time_s": md.work_time_s, "series_size": md.series_size, "crystal_slots": Run.machines.crystal_slots_of(md),
 			"rule": String(md.special_rule), "loot_bonus_pct": md.loot_bonus_pct, "built": built,
 			"desc_args": TextFmt.args(md.desc_args, md)}
 		out.append(a)
@@ -363,7 +362,7 @@ func _m4_actions(out: Array[Dictionary]) -> void:
 		if Run.crystal_count(res2.get(&"id")) > 0:
 			stock.append(res2.get(&"id"))
 	for m2 in Run.machines.instances:
-		if Run.machines.crystal_slots(m2) <= 0 or m2.crystal != &"":
+		if m2.crystals().size() >= Run.machines.crystal_slots(m2):
 			continue
 		for cid in stock:
 			var ai := _action(&"insert_crystal", KIND_CRYSTAL, {"machine": m2.id, "crystal": String(cid)},
@@ -413,13 +412,22 @@ static func perk_options(def: PerkDef) -> Array[String]:
 	return out
 
 
+## Powod akcji spoza listy: insert_crystal ma wlasny (occupied, no_crystal…), reszta "unlisted".
+func _unlisted_why(id: StringName, params: Dictionary) -> String:
+	if id != &"insert_crystal" or Run.machines == null:
+		return "unlisted"
+	var can := Run.machines.can_insert(int(params.get("machine", 0)), StringName(str(params.get("crystal", ""))))
+	return String(can["why"]) if not bool(can["ok"]) else "unlisted"
+
+
 ## Wykonuje akcje z listy available_actions() (id + params zgodne, enabled). Inaczej {ok: false, reason: not_available}.
 func decide(action: Dictionary) -> Dictionary:
 	var id := StringName(str(action.get("id", "")))
 	var params: Dictionary = action.get("params", {}) if action.get("params", {}) is Dictionary else {}
 	var listed := StartFlow.begin_listed(params) if id == &"begin_life" else _find_listed(id, params)
 	if listed.is_empty() or not bool(listed.get("enabled", false)):
-		var why: String = String(listed.get("why_disabled", &"")) if not listed.is_empty() else "unlisted"
+		var why: String = String(listed.get("why_disabled", &"")) if not listed.is_empty() \
+			else _unlisted_why(id, params)
 		EventBus.emit(&"action", {"id": String(id), "params": params, "ok": false, "reason": why})
 		return {"ok": false, "reason": String(REASON_NOT_AVAILABLE), "result": {"why_disabled": why}}
 	EventBus.emit(&"action", {"id": String(id), "params": params, "ok": true})
@@ -749,8 +757,8 @@ func _settle_m4(summary: Dictionary) -> void:
 	var inserted := {}
 	if Run.machines != null:
 		for m in Run.machines.instances:
-			if m.crystal != &"":
-				inserted[String(m.crystal)] = int(inserted.get(String(m.crystal), 0)) + 1
+			for cid in m.crystals():
+				inserted[String(cid)] = int(inserted.get(String(cid), 0)) + 1
 	summary["crystals_inserted"] = inserted
 
 

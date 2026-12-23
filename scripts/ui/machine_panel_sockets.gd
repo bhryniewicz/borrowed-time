@@ -1,8 +1,8 @@
 # MachinePanelSockets – fizyczne oprawy kryształów przy Maszynie w panelu: ramię od bryły, kołnierz (`mpanel_socket`),
 # cztery łapy zaciskające się na kamieniu i tabliczka pod spodem (co siedzi w oprawie i co robi). Tyle opraw, ile
 # `crystal_slots`; Maszyna bez opraw (poziom I) – węzeł ukryty. `armed` – gracz trzyma kryształ, wolne oprawy świecą.
-# `fly_in()` – kryształ leci z zasobnika, taśma `crystal_insert_<id>` (błysk, potem `crystal_glint_<id>`), łapy się
-# zamykają; kruchy kryształ pęka.
+# `fly_in()` – kryształ leci z zasobnika, taśma `crystal_insert_<id>` (błysk), łapy się
+# zamykają; osadzony kamień mieni się (CrystalGlint); kruchy kryształ pęka.
 # „Ogranicz ruch” – od razu stan końcowy. Zapis tylko przez panel (`socket_pressed`).
 class_name MachinePanelSockets
 extends Control
@@ -107,7 +107,7 @@ func _add_socket(i: int) -> void:
 		return
 	s.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	if i == 0 and _crystal != &"":
-		s.add_child(_gem(_crystal, PX * 0.5))
+		s.add_child(_gem(_crystal, PX * 0.5, i))
 	for k in 4:
 		var hinge := Control.new()
 		hinge.name = "Claw_%d" % k
@@ -136,13 +136,13 @@ func _claw_at(closed: bool) -> Vector2:
 	return Vector2(-CLAW.x * 0.5, -PX.y * 0.5 + (CLAW_IN if closed else CLAW_OPEN))
 
 
-func _gem(id: StringName, at: Vector2) -> TextureRect:
+func _gem(id: StringName, at: Vector2, i: int) -> TextureRect:
 	var g := UiAssets.boxed(StringName("icon_crystal_%s" % id), GEM)
 	g.name = "Gem"
 	g.position = at - GEM * 0.5
-	var anim := UiAnim.new(g)
+	var anim := CrystalGlint.new(g)
 	g.add_child(anim)
-	anim.play(StringName("crystal_glint_%s" % id))  # refleks co chwilę; klatka = kadr ikony
+	anim.start(id, GEM.x, i)  # mieni się co kilka sekund; klatka = kadr ikony
 	return g
 
 
@@ -255,7 +255,7 @@ func fly_in(i: int, id: StringName, from: Vector2, broke: bool) -> void:
 		return
 	busy = true
 	_redraw()
-	var g := _gem(id, from - s.get_global_rect().position)
+	var g := _gem(id, from - s.get_global_rect().position, i)
 	g.z_index = 5
 	s.add_child(g)
 	var a := g.position

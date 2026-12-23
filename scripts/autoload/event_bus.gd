@@ -100,13 +100,16 @@ signal trough_deepened(payload: Dictionary)
 ## souls] (Ocaleni zamienieni na Dusze, gdy zadna z 3 opcji nie byla dostepna), trigger_sym,
 ## streak, okrzyk: shout_tier 0–4, shout_mult (×N, 0 = brak), shout_mult_src ("streak" seria | "payout" wyplata linii
 ## >= tier4_payout_x × baza; "" gdy mult 0), shout_streak; respin: respin, respin_reel,
-## full_total, class_power}. Przy bonus_triggered / survivor_pending > 0 pauza logiki (Hourglass.PAUSE_REELS_BONUS /
-## PAUSE_REELS_SURVIVOR, pause_changed) jest juz wlozona, gdy przychodzi to zdarzenie.
+## full_total, class_power, hot_streak (tylko postac z goraca seria – ReelHotStreak.on_spin: {mult na tym spinie, extra
+## {blood, souls} juz wliczone w total (wins[].amount bez premii), change ""|started|stepped|ended, level,
+## next_mult}), visit_cells (pola z symbolem kontrolera; przy respinie tylko nowe – niepuste = zaraz po wyplacie
+## przyjdzie controller_visit)}. Piasek leci dalej bez wzgledu na wynik (decyzja autora 23.12.2026) – zadnej pauzy
+## w chwili pociagniecia.
 @warning_ignore("unused_signal")
 signal reels_spun(payload: Dictionary)
 ## Wybor losu Ocalonego z automatu (akcja reels_survivor_pick; ReelSystem.pick_survivor): {target executioner|
 ## confessor|alembic, ok, survivor (id SurvivorInst), helper (id pomocnika albo -1), cauldron (indeks kotla albo -1),
-## pending (pozostali po wyborze)}. pending 0 -> pauza PAUSE_REELS_SURVIVOR juz zdjeta. Przed nim w tym samym
+## pending (pozostali po wyborze)}. Przed nim w tym samym
 ## wywolaniu: survivor_decided {from "reels"} + helper_added / helper_recruited {source "reels", free true} albo
 ## alembic_started.
 @warning_ignore("unused_signal")
@@ -115,8 +118,7 @@ signal reels_survivor_picked(payload: Dictionary)
 ## {grid: [3 id nagrod, beben 0..2], prizes: [{sym, reel (0..2), cells: [reel], res blood|souls|sand|schematic,
 ## amount (po mult), mult (1 albo line_mult przy trojce), ids (schematy)}], total: {blood, souls, sand (s),
 ## schematics: [id]}, triple (3 takie same), jackpot (trojka jackpot_sym), spins_left, spin_n, mode "bonus",
-## big (= jackpot, wielki pokaz)}. spins_left 0 -> tryb normal, pauza PAUSE_REELS_BONUS juz zdjeta (UI trzyma
-## wlasna PAUSE_REELS_BONUS_ANIM do konca powrotu).
+## big (= jackpot, wielki pokaz)}. spins_left 0 -> tryb normal. Piasek leci przez caly bonus.
 @warning_ignore("unused_signal")
 signal reels_bonus_spun(payload: Dictionary)
 ## Moc klasy na automacie (ReelClassPower; czaszka nad bebnami). Zmiana ladunku (spin, uzycie -> 0):
@@ -132,6 +134,17 @@ signal reels_class_power_used(payload: Dictionary)
 ## old_total}; va_banque {won, chance, amounts: {blood, souls, sand}} (od razu po used).
 @warning_ignore("unused_signal")
 signal reels_class_power_resolved(payload: Dictionary)
+## Goraca seria automatu (ReelHotStreak; cecha Hazardzisty; po reels_spun i wyplacie). Start: {level 1, mult nastepnej
+## wygranej, max_level, wins (ile wygranych pod rzad ja wlaczylo)}.
+@warning_ignore("unused_signal")
+signal reels_hot_started(payload: Dictionary)
+## Wyzszy stopien serii: {level, prev, mult nastepnej wygranej, max_level, at_max}. Na szczycie juz nie przychodzi.
+@warning_ignore("unused_signal")
+signal reels_hot_stepped(payload: Dictionary)
+## Koniec serii (pusty spin; koniec zycia go nie wysyla): {reason empty_spin, wins (wygrane z premia), extra
+## {blood, souls} – suma premii w serii}.
+@warning_ignore("unused_signal")
+signal reels_hot_ended(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal currency_changed(payload: Dictionary)
 @warning_ignore("unused_signal")
@@ -262,6 +275,12 @@ signal rings_shuffled(payload: Dictionary)
 # M9 – Lata, Niepokoj, Kajdany, Scena Demona, koniec gry, Ostatnia Szansa (API.md §3)
 @warning_ignore("unused_signal")
 signal unrest_stage(payload: Dictionary)
+## Wizyta kontrolera (ControllerVisit; symbol na automacie, po reels_spun i wyplacie; przy bonusie albo Ocalonym z tego
+## samego spinu – dopiero po nich): {cells (pola siatki 0–8), spin_n, offer (false = pula pusta, wyboru nie bedzie),
+## delay_s}. Piasek leci (animacja kosztuje czas); pauza dopiero z otwarciem wyboru: shackle_offer {source "controller",
+## stage 0} + screen_opened – po delay_s albo, gdy UI zglosi PAUSE_CONTROLLER_ANIM (push_pause), zaraz po pop_pause.
+@warning_ignore("unused_signal")
+signal controller_visit(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal shackle_offer(payload: Dictionary)
 @warning_ignore("unused_signal")

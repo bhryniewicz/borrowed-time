@@ -6,6 +6,8 @@
 #   [--locale=pl] [--motion=reduced]
 #   offer – oferta w Piwnicy (--hover – dymek); screen – od razu gotowy ekran; film – oferta → klik → malowanie →
 #   warunek → podpis → pieczątka → powrót; expire – czas oferty mija; leave – wyjście strzałką
+#   --gamble=double|refuse --result=win|lose – PROPOZYCJA klauzuli losowej (bez --gamble druk jak w grze);
+#   --play=1 – zaznacz GRAM O UMORZENIE; w `film` sam gra klauzulą. Rozliczenie udaje sonda (_settle).
 #   --poor=1 – bez Krwi i kryształów (warunki zablokowane)
 extends Node
 
@@ -22,6 +24,9 @@ func _ready() -> void:
 	if _opt.has("locale"):
 		Settings.set_value(&"locale", str(_opt["locale"]))
 	Settings.reduce_motion = str(_opt.get("motion", "")) == "reduced"
+	CreditHourScreen.mock_gamble = StringName(str(_opt.get("gamble", "")))
+	CreditHourScreen.mock_win = str(_opt.get("result", "win")) == "win"
+	CreditHourScreen.mock_settle = _settle
 	add_child(MAIN.instantiate())
 	_run.call_deferred()
 
@@ -60,6 +65,9 @@ func _run() -> void:
 			if show == "leave":
 				_click(Vector2(1700, 990))
 				return
+			if _opt.has("gamble"):
+				await _film_gamble()
+				return
 			for i in 3:
 				_mouse(_screen().form.terms[2 - i].get_global_rect().get_center())
 				await _wait(0.45)
@@ -77,10 +85,38 @@ func _acts(gap: float) -> void:
 	for t in f.terms:
 		if t.id() == str(_opt.get("tip", "")):
 			_mouse(t.get_global_rect().get_center())
+	if _opt.has("play") and f.clause != null:
+		_click(f.clause.gamble.get_global_rect().get_center())
+		await _wait(gap)
 	if _opt.has("sign"):
 		_mouse(f.get_global_transform() * Vector2(290, 780))
 		await _wait(gap)
 		_click(f.get_global_transform() * Vector2(290, 780))
+
+
+## Film klauzuli: (warunek) → GRAM → podpis → losowanie → Piwnica.
+func _film_gamble() -> void:
+	if str(_opt["gamble"]) == "double":
+		_opt["pick"] = "blood"
+	_mouse(_screen().form.terms[0].get_global_rect().get_center())
+	await _wait(0.5)
+	_opt["play"] = "1"
+	_opt["sign"] = "1"
+	await _acts(0.9)
+
+
+## Atrapa rozliczenia: prawdziwy kredyt, a sonda oddaje albo dobiera Krew. Odmowa = rezygnacja z oferty.
+func _settle(outcome: String, term: String) -> void:
+	if outcome == "refuse":
+		GameAPI.decide({"id": "credit_close"})
+		return
+	var before := Run.blood
+	GameAPI.decide({"id": "credit_take", "params": {"term": term if term != "" else "blood"}})
+	var paid := before - Run.blood
+	if outcome == "win":
+		Run.earn(&"blood", paid, &"probe")
+	else:
+		Run.spend(&"blood", paid, &"probe")
 
 
 func _offer() -> Control:

@@ -1,44 +1,108 @@
-# Ustawienia (Z17, D211; plan przeglądu §2 „Ustawienia i Credits”, spec docs/grafika/ekrany/menu.md §5). Otwierane
-# z ekranu startowego i z menu pauzy (`show_screen settings`, grupa `main`); Esc / BACK zamyka (router). Nakładka na
-# przyciemnieniu `void`, okno 1040×960. Zakładki-tabliczki (PlaqueButton w toggle_mode, Z15):
-#   SOUND (AUDIO)   – suwaki-łańcuchy z ciężarkiem (ChainSlider) MASTER / MUSIC / EFFECTS / CLOCK (Z18),
-#   VIDEO           – dźwignie (LeverToggle): FULLSCREEN, VSYNC, INTEGER SCALE, REDUCE MOTION, SCREEN SHAKE; WINDOW SIZE
-#                     (lista); krew zawsze pełna (D270 – bez ustawienia),
-#   CONTROLS        – klawisze (tylko odczyt), LANGUAGE (lista),
-#   CREDITS         – lista twórców (CreditsScreen.fill – ta sama co napisy końcowe po NEW CIRCLE UNLOCKED).
-# Na dole: numer buildu (`application/config/version`, brak → WORKING BUILD; D211 – jedyne miejsce buildu) i BACK.
+# Ustawienia (23.12.2026, autor: „tak jak główne menu – nie batony, tylko teksty”). Otwierane z ekranu startowego
+# i z menu pauzy (`show_screen settings`, grupa `main`); Esc / okrągły „wróć” zamyka (router).
+# Wygląd jak menu główne i pauza: na środku sztandar SETTINGS (ScreenBannerCenter), pod nim rząd zakładek (SettingsTab –
+# same napisy) i wiersze tekstu (SettingsRow), bez okna i tabliczek. Kroje: Grenze Gotisch + Silkscreen PL.
+# Tło: z menu głównego – to samo biuro (MenuBackdrop) przyciemnione; z pauzy – przyciemniona gra (przyciemnienie daje
+# menu pauzy pod spodem).
+#   AUDIO    – suwaki MASTER / MUSIC / EFFECTS / CLOCK,
+#   VIDEO    – FULLSCREEN, WINDOW SIZE (tylko w oknie), VSYNC, INTEGER SCALE, REDUCE MOTION, SCREEN SHAKE; krew
+#              zawsze pełna (D270 – bez ustawienia),
+#   CONTROLS – LANGUAGE i klawisze (tylko odczyt),
+#   CREDITS  – lista twórców (CreditsScreen.entries).
+# Na dole numer buildu (`application/config/version`, brak → WORKING BUILD; D211 – jedyne miejsce buildu).
 # Każda kontrolka → Settings.set_value(key, v) – zapis od razu, `settings_changed` (ruch reaguje na żywo).
+# Klawiatura / pad: ← → w zakładkach je zmienia, w wierszu – wartość; ↑ ↓ chodzi w kółko zakładki → wiersze → „wróć”.
+# „Ogranicz ruch”: samo pojawienie się, bez zjazdu.
 class_name SettingsScreen
 extends Control
 
-const WIN_W := 1040
-const WIN_H := 960
-const LABEL_W := 400
-const ROW_H := 64
 const TABS: Array[StringName] = [&"audio", &"video", &"controls", &"credits"]
 const VOLUMES: Array[StringName] = [&"volume_master", &"volume_music", &"volume_sfx", &"volume_clock"]
 const LOCALE_NAMES := {"en": "ENGLISH", "pl": "POLSKI"}
+## Klawisze: [napis klawisza (klucz albo tekst), opis].
+const KEYS: Array = [["ESC", "UI_KEY_ESC"], ["F11", "UI_KEY_F11"], ["UI_KEYCAP_LMB", "UI_KEY_LMB"],
+	["UI_KEYCAP_RMB", "UI_KEY_RMB"], ["ENTER", "UI_KEY_CONFIRM"], ["< >", "UI_KEY_ARROWS"]]
+
+const DESIGN := ScreenFit.DESIGN
+const BANNER_Y := 26.0
+const TABS_Y := 222.0
+const TAB_GAP := 26
+const BODY_Y := 336.0
+const HINT_GAP := 16.0
+const KEY_H := 50.0
+const KEY_PX := 32
+const CREDIT_TITLE_PX := 40
+const CREDITS_H := 540.0
+const BACK_Y := 906.0
+const FOOT_Y := 1022.0
+const IN_S := 0.25
+const TAB_S := 0.15
 
 static var last_tab: StringName = &"audio"
 
 var _tab: StringName = &"audio"
+var _dim: ColorRect
+var _dim_a := 0.0
+var _plate: Control
+var _banner: ScreenBannerCenter
 var _tabs_row: HBoxContainer
-var _body: VBoxContainer
-var _col: VBoxContainer
+var _tabs: Array[SettingsTab] = []
+var _body: Control
+var _rows: Array[SettingsRow] = []
+var _hint: Label
+var _back: ArrowButton
+var _t := 0.0  # wejście ekranu 0…1
+var _tab_t := 1.0  # wejście zakładki 0…1
 var _busy := false
+var _return_to := NodePath()  # fokus sprzed otwarcia
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	MenuBits.dim(self)
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var had := get_viewport().gui_get_focus_owner()
+	if had != null:
+		_return_to = had.get_path()
 	_tab = last_tab if last_tab in TABS else &"audio"
-	_col = MenuBits.window(self, WIN_W, 18, WIN_H)
+	if not GameAPI.menu_open:
+		add_child(MenuBackdrop.new())
+		_dim_a = MenuBits.DIM_ALPHA
+	_dim = MenuBits.dim(self)
+	_plate = Control.new()
+	_plate.name = "Plate"
+	_plate.size = DESIGN
+	_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_plate)
+	_banner = ScreenBannerCenter.attach_center(_plate, "UI_SETTINGS_TITLE")
+	_tabs_row = UiBits.hbox(TAB_GAP)
+	_tabs_row.name = "Tabs"
+	_tabs_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	_tabs_row.position = Vector2(0, TABS_Y)
+	_tabs_row.size = Vector2(DESIGN.x, SettingsTab.H)
+	_plate.add_child(_tabs_row)
+	_body = Control.new()
+	_body.name = "Body"
+	_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_body.position = Vector2(roundf((DESIGN.x - SettingsRow.W) * 0.5), BODY_Y)
+	_body.size = Vector2(SettingsRow.W, BACK_Y - BODY_Y)
+	_plate.add_child(_body)
+	_back = ArrowButton.back()
+	_back.position = Vector2(roundf((DESIGN.x - _back.diameter()) * 0.5), BACK_Y)
+	_back.pressed.connect(_close)
+	_plate.add_child(_back)
 	_rebuild()
+	resized.connect(_place)
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void:
 		if not _busy:
-			_rebuild.call_deferred())
-	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
+			_sync())
+
+
+## Fokus wraca tam, gdzie był (pozycja SETTINGS menu; po zmianie języka menu ma nowe przyciski o tych samych nazwach).
+func _exit_tree() -> void:
+	var c := get_tree().root.get_node_or_null(_return_to) as Control if not _return_to.is_empty() else null
+	if c != null and c.is_visible_in_tree():
+		c.grab_focus.call_deferred()
 
 
 func _notification(what: int) -> void:
@@ -46,50 +110,80 @@ func _notification(what: int) -> void:
 		_rebuild.call_deferred()
 
 
+## Całość od nowa (start, zmiana języka) – fokus zostaje na tym samym wierszu.
 func _rebuild() -> void:
 	if not is_inside_tree():
 		return
-	UiBits.clear(_col)
-	_col.add_child(MenuBits.title(tr("UI_SETTINGS_TITLE")))
-	_tabs_row = UiBits.hbox(16)
-	_tabs_row.alignment = BoxContainer.ALIGNMENT_BEGIN
+	var had := ""
+	for r in _rows:
+		if r.has_focus():
+			had = r.name
+	UiBits.clear(_tabs_row)
+	_tabs.clear()
 	for t: StringName in TABS:
-		var b := PlaqueButton.make(tr("UI_SETTINGS_TAB_%s" % String(t).to_upper()), Vector2(222, 64))
+		var b := SettingsTab.new()
 		b.name = "Tab_%s" % t
-		b.seal = false
-		b.toggle_mode = true
-		b.button_pressed = t == _tab
-		b.pressed.connect(func() -> void:
-			_tab = t
-			last_tab = t
-			_rebuild.call_deferred())
+		b.text = tr("UI_SETTINGS_TAB_%s" % String(t).to_upper())
+		b.active = t == _tab
+		b.pressed.connect(_show_tab.bind(t))
+		b.focus_entered.connect(_show_tab.bind(t))
 		_tabs_row.add_child(b)
-	_col.add_child(_tabs_row)
-	_body = UiBits.vbox(12)
-	_body.custom_minimum_size = Vector2(0, 600)
-	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_col.add_child(_body)
+		_tabs.append(b)
+	for i in _tabs.size():
+		_tabs[i].focus_neighbor_left = _tabs[i].get_path_to(_tabs[posmod(i - 1, _tabs.size())])
+		_tabs[i].focus_neighbor_right = _tabs[i].get_path_to(_tabs[(i + 1) % _tabs.size()])
+	_build_body()
+	_tab_t = 1.0
+	_place()
+	var row := _body.get_node_or_null(NodePath(had)) as Control if had != "" else null
+	(row if row != null else _tabs[TABS.find(_tab)]).grab_focus()
+
+
+func _show_tab(t: StringName) -> void:
+	if t == _tab:
+		return
+	_tab = t
+	last_tab = t
+	for i in _tabs.size():
+		_tabs[i].active = TABS[i] == t
+	_build_body()
+	_tab_t = 0.0
+	_place()
+
+
+func _build_body() -> void:
+	UiBits.clear(_body)
+	_rows.clear()
+	var y := 0.0
 	match _tab:
-		&"audio": _build_audio()
-		&"video": _build_video()
-		&"controls": _build_controls()
-		_: _build_credits()
-	var foot := UiBits.hbox(18)
-	var info := UiBits.vbox(4)
-	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var note := UiBits.label(tr("UI_SETTINGS_SAVED_NOTE"), &"LabelLabel", Pal.FLESH)
-	note.uppercase = true
-	info.add_child(note)
-	var build := UiBits.label(build_text(), &"LabelLabel", Pal.FLESH_DARK)
-	build.name = "Build"
-	build.uppercase = true
-	info.add_child(build)
-	foot.add_child(info)
-	var back := ArrowButton.back()
-	back.tip_at = ArrowButton.Tip.ABOVE
-	back.pressed.connect(_close)
-	foot.add_child(back)
-	_col.add_child(foot)
+		&"audio":
+			y = _build_audio()
+		&"video":
+			y = _build_video()
+		&"controls":
+			y = _build_controls()
+		_:
+			_build_credits()
+	_hint = _print("", SettingsRow.NOTE_PX, Pal.FLESH)
+	_hint.name = "Hint"
+	_hint.position = Vector2(0, y + HINT_GAP)
+	_hint.size = Vector2(SettingsRow.W, 0)
+	_body.add_child(_hint)
+	if _tab == &"controls":
+		_hint.text = tr("UI_SETTINGS_CONTROLS_NOTE")
+	_foot()
+	_sync()
+
+
+func _foot() -> void:
+	var l := _plate.get_node_or_null(^"Build") as Label
+	if l == null:
+		l = _print("", SettingsRow.NOTE_PX, Pal.FLESH_DARK)
+		l.name = "Build"
+		l.position = Vector2(0, FOOT_Y)
+		l.size = Vector2(DESIGN.x, 0)
+		_plate.add_child(l)
+	l.text = "%s · %s" % [tr("UI_SETTINGS_SAVED_NOTE"), build_text()]
 
 
 ## Numer buildu (D211: tylko na dole Ustawień): `application/config/version` z projektu, brak – WORKING BUILD.
@@ -104,145 +198,175 @@ func _close() -> void:
 	get_tree().call_group(&"main", &"close_screen")
 
 
-# --- wiersze ------------------------------------------------------------------------------------------------------
-
-func _row(label_key: String, ctrl: Control, hint_key := "") -> void:
-	var row := UiBits.hbox(16)
-	row.alignment = BoxContainer.ALIGNMENT_BEGIN
-	row.custom_minimum_size = Vector2(0, ROW_H)
-	var l := UiBits.label(tr(label_key), &"LabelTitle", Pal.BONE)
-	l.uppercase = true
-	l.custom_minimum_size = Vector2(LABEL_W, 0)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	row.add_child(l)
-	ctrl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(ctrl)
-	_body.add_child(row)
-	if hint_key != "":
-		var h := MenuBits.body(tr(hint_key), Pal.FLESH)
-		h.custom_minimum_size = Vector2(WIN_W - 96, 0)
-		_body.add_child(h)
-
+# --- wartości -----------------------------------------------------------------------------------------------------
 
 func _apply_setting(key: StringName, v: Variant) -> void:
 	_busy = true
 	Settings.set_value(key, v)
 	_busy = false
+	_sync()
 
 
-## Przełącznik-dźwignia (LeverToggle) dla klucza bool `Settings`.
-func _lever(key: StringName, on_key := "UI_ON") -> LeverToggle:
-	var lv := LeverToggle.new()
-	lv.name = "Lever_%s" % key
-	lv.on_text = tr(on_key)
-	lv.off_text = tr("UI_OFF")
-	lv.set_pressed_no_signal(bool(Settings.get(key)))
-	lv.toggled.connect(func(on: bool) -> void: _apply_setting(key, on))
-	return lv
-
-
-func _option(key: StringName, values: Array, labels: Array) -> OptionButton:
-	var o := OptionButton.new()
-	o.custom_minimum_size = Vector2(320, 56)
-	o.focus_mode = Control.FOCUS_ALL
-	var cur := str(Settings.get(key))
-	for i in values.size():
-		o.add_item(str(labels[i]), i)
-		if str(values[i]) == cur:
-			o.select(i)
-	o.item_selected.connect(func(i: int) -> void:
-		AudioHub.play("ui_click")
-		_apply_setting(key, values[i]))
-	return o
-
-
-## Suwak głośności – łańcuch z ciężarkiem (ChainSlider) + procent.
-func _slider(key: StringName) -> HBoxContainer:
-	var row := UiBits.hbox(16)
-	var s := ChainSlider.new()
-	s.name = "Chain_%s" % key
-	s.min_value = 0.0
-	s.max_value = 1.0
-	s.step = 0.1
-	s.value = float(Settings.get(key))
-	s.custom_minimum_size = Vector2(400, 56)
-	var pct := UiBits.label("%d%%" % roundi(s.value * 100.0), &"LabelTitle", Pal.BONE_SHADE)
-	pct.custom_minimum_size = Vector2(96, 0)
-	pct.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	s.value_changed.connect(func(v: float) -> void:
-		pct.text = "%d%%" % roundi(v * 100.0)
-		_apply_setting(key, v))
-	s.drag_ended.connect(func(_c: bool) -> void: AudioHub.play("ui_click"))
-	row.add_child(s)
-	row.add_child(pct)
-	return row
+## Wartości wierszy z `Settings`, blokada rozmiaru okna na pełnym ekranie, kolejność fokusu góra / dół w kółko.
+func _sync() -> void:
+	var stops: Array[Control] = [_tabs[TABS.find(_tab)]]
+	for r in _rows:
+		r.show_value(Settings.get(r.key))
+		if r.key == &"window_size":
+			r.set_locked(Settings.fullscreen)
+		if not r.disabled:
+			stops.append(r)
+	stops.append(_back)
+	for i in stops.size():
+		var up := stops[posmod(i - 1, stops.size())]
+		var down := stops[(i + 1) % stops.size()]
+		stops[i].focus_neighbor_top = stops[i].get_path_to(up)
+		stops[i].focus_neighbor_bottom = stops[i].get_path_to(down)
+		stops[i].focus_previous = stops[i].focus_neighbor_top
+		stops[i].focus_next = stops[i].focus_neighbor_bottom
+	_back.focus_neighbor_left = ^"."
+	_back.focus_neighbor_right = ^"."
 
 
 # --- zakładki -----------------------------------------------------------------------------------------------------
 
-func _build_audio() -> void:
-	# Z18: suwak „Zegar” (volume_clock, szyna Clock – tykanie w ostatnich 30 s) obok Muzyki i Efektów.
-	for k: StringName in VOLUMES:
-		_row("UI_SETTINGS_%s" % String(k).to_upper(), _slider(k))
+func _row(kind: SettingsRow.Kind, key: StringName, y: float) -> SettingsRow:
+	var r := SettingsRow.make(kind, key, tr("UI_SETTINGS_%s" % _label_key(key)))
+	r.position = Vector2(0, y)
+	r.value = Settings.get(key)
+	if kind == SettingsRow.Kind.TOGGLE:
+		r.labels = [tr("UI_ON"), tr("UI_OFF")]
+	r.picked.connect(func(v: Variant) -> void: _apply_setting(key, v))
+	_rows.append(r)
+	return r
 
 
-func _build_video() -> void:
-	_row("UI_SETTINGS_FULLSCREEN", _lever(&"fullscreen"))
-	var sizes: Array = []
-	for w: String in Settings.WINDOW_SIZES:
-		sizes.append(w)
-	var o := _option(&"window_size", sizes, sizes.map(func(x: String) -> String: return x.replace("x", " × ")))
-	o.disabled = Settings.fullscreen
-	o.tooltip_text = tr("UI_SETTINGS_WINDOW_FS") if Settings.fullscreen else ""
-	_row("UI_SETTINGS_WINDOW_SIZE", o)
-	_row("UI_SETTINGS_VSYNC", _lever(&"vsync"))
-	var lv := LeverToggle.new()
-	lv.name = "Lever_scale_mode"
-	lv.on_text = tr("UI_ON")
-	lv.off_text = tr("UI_OFF")
-	lv.set_pressed_no_signal(Settings.scale_mode == &"integer")
-	lv.toggled.connect(func(on: bool) -> void: _apply_setting(&"scale_mode", &"integer" if on else &"fractional"))
-	lv.tooltip_text = tr("UI_SETTINGS_INTEGER_SCALE_HINT")
-	_row("UI_SETTINGS_INTEGER_SCALE", lv)
-	_row("UI_SETTINGS_REDUCE_MOTION", _lever(&"reduce_motion"))
-	_row("UI_SETTINGS_SCREEN_SHAKE", _lever(&"screen_shake"))
+static func _label_key(key: StringName) -> String:
+	return {&"scale_mode": "INTEGER_SCALE", &"locale": "LANGUAGE"}.get(key, String(key).to_upper())
 
 
-func _build_controls() -> void:
-	for it: Array in [[["ESC"], "UI_KEY_ESC"], [["F11"], "UI_KEY_F11"],
-			[["LMB"], "UI_KEY_LMB"], [["RMB"], "UI_KEY_RMB"], [["ENTER"], "UI_KEY_CONFIRM"],
-			[["<", ">"], "UI_KEY_ARROWS"]]:
-		var row := UiBits.hbox(16)
-		row.alignment = BoxContainer.ALIGNMENT_BEGIN
-		var keys := UiBits.hbox(6)
-		keys.alignment = BoxContainer.ALIGNMENT_BEGIN
-		keys.custom_minimum_size = Vector2(200, 0)
-		for k: String in it[0]:
-			var kc := UiBits.panel(&"PanelKeycap")
-			kc.custom_minimum_size = Vector2(44, 40)
-			var l := UiBits.label(tr("UI_KEYCAP_" + k) if k in ["LMB", "RMB"] else k, &"LabelTitle", Pal.BONE)
-			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			kc.add_child(l)
-			keys.add_child(kc)
-		row.add_child(keys)
-		row.add_child(UiBits.label(tr(it[1]), &"LabelBody", Pal.BONE_SHADE))
-		_body.add_child(row)
-	_body.add_child(MenuBits.body(tr("UI_SETTINGS_CONTROLS_NOTE"), Pal.FLESH))
-	var langs: Array = []
-	var names: Array = []
-	for l2: String in Settings.LOCALES:
-		langs.append(l2)
-		names.append(LOCALE_NAMES.get(l2, l2.to_upper()))
-	_row("UI_SETTINGS_LANGUAGE", _option(&"locale", langs, names))
+func _build_audio() -> float:
+	for i in VOLUMES.size():
+		_body.add_child(_row(SettingsRow.Kind.SLIDER, VOLUMES[i], i * SettingsRow.H))
+	return VOLUMES.size() * SettingsRow.H
+
+
+func _build_video() -> float:
+	var y := 0.0
+	for key: StringName in [&"fullscreen", &"window_size", &"vsync", &"scale_mode", &"reduce_motion", &"screen_shake"]:
+		var size_row := key == &"window_size"
+		var r := _row(SettingsRow.Kind.CHOICE if size_row else SettingsRow.Kind.TOGGLE, key, y)
+		if size_row:
+			r.values = Array(Settings.WINDOW_SIZES)
+			for w: String in Settings.WINDOW_SIZES:
+				r.labels.append(w.replace("x", " × "))
+			r.note = tr("UI_SETTINGS_WINDOW_FS")
+		elif key == &"scale_mode":
+			r.values = [&"integer", &"fractional"]
+			r.hint = tr("UI_SETTINGS_INTEGER_SCALE_HINT")
+		_body.add_child(r)
+		y += SettingsRow.H
+	return y
+
+
+func _build_controls() -> float:
+	var lang := _row(SettingsRow.Kind.CHOICE, &"locale", 0.0)
+	lang.values = Array(Settings.LOCALES)
+	for l: String in Settings.LOCALES:
+		lang.labels.append(LOCALE_NAMES.get(l, l.to_upper()))
+	_body.add_child(lang)
+	var y := SettingsRow.H + 24.0
+	for it: Array in KEYS:
+		var what := _gothic(tr(it[1]), KEY_PX, Pal.BONE_SHADE)
+		what.position = Vector2(SettingsRow.LABEL_X, y)
+		what.size.y = KEY_H
+		_body.add_child(what)
+		var k := _print(tr(it[0]), SettingsRow.VALUE_PX, Pal.BONE)
+		k.position = Vector2(SettingsRow.ZONE_X, y)
+		k.size = Vector2(SettingsRow.W - SettingsRow.ZONE_X, KEY_H)
+		_body.add_child(k)
+		y += KEY_H
+	return y
 
 
 func _build_credits() -> void:
 	var scroll := ScrollContainer.new()
 	scroll.name = "Credits"
-	scroll.custom_minimum_size = Vector2(WIN_W - 96, 600)
+	scroll.size = Vector2(SettingsRow.W, CREDITS_H)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	var list := UiBits.vbox(12)
-	list.custom_minimum_size = Vector2(WIN_W - 112, 0)
+	var list := UiBits.vbox(10)
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(list)
-	CreditsScreen.fill(list)
+	for e: Array in CreditsScreen.entries():
+		if e[0] != "":
+			var title := _gothic(ScreenBanner.title_case(e[0]), CREDIT_TITLE_PX, Pal.BONE)
+			title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			list.add_child(title)
+		for ln: String in e[1]:
+			var l := _gothic(ln, KEY_PX, Pal.BONE_SHADE)
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			list.add_child(l)
 	_body.add_child(scroll)
+
+
+## Napis krojem menu (Grenze Gotisch) z obrysem i cieniem jak pozycje menu.
+static func _gothic(t: String, px: int, col: Color) -> Label:
+	var l := UiBits.label(t, &"LabelPlaque", col)
+	l.add_theme_font_override(&"font", ScreenBanner.title_font())
+	l.add_theme_font_size_override(&"font_size", px)
+	l.add_theme_color_override(&"font_outline_color", Pal.INK)
+	l.add_theme_constant_override(&"outline_size", 8)
+	return l
+
+
+## Drobny druk: Silkscreen PL, wyśrodkowany, z cieniem.
+static func _print(t: String, px: int, col: Color) -> Label:
+	var l := UiBits.label(t, &"LabelLabel", col)
+	l.add_theme_font_override(&"font", SettingsRow.silk())
+	l.add_theme_font_size_override(&"font_size", px)
+	l.add_theme_color_override(&"font_shadow_color", Pal.INK)
+	l.add_theme_constant_override(&"shadow_offset_x", 2)
+	l.add_theme_constant_override(&"shadow_offset_y", 2)
+	l.uppercase = true
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	return l
+
+
+# --- ruch i wejście -----------------------------------------------------------------------------------------------
+
+func _input(event: InputEvent) -> void:
+	for a: StringName in [&"ui_left", &"ui_right"]:
+		if event.is_action_pressed(a):
+			MenuItemButton.by_keys = true  # działa na tym, co ma fokus – więc go pokaż
+	if MenuItemButton.track_device(event, true):
+		get_viewport().set_input_as_handled()
+
+
+func _process(delta: float) -> void:
+	# przebudowa ekranu pod spodem (język, „Ogranicz ruch”) zabiera fokus – wraca tutaj
+	var f := get_viewport().gui_get_focus_owner()
+	if f == null or not is_ancestor_of(f):
+		_tabs[TABS.find(_tab)].grab_focus()
+	if _tab != &"controls":
+		_hint.text = ""
+		for r in _rows:
+			if r.pointed():
+				_hint.text = r.hint
+	if _t < 1.0 or _tab_t < 1.0:
+		_t = minf(1.0, _t + delta / IN_S)
+		_tab_t = minf(1.0, _tab_t + delta / TAB_S)
+		_place()
+
+
+## Układ 1920×1080 na środku ekranu (aspect expand); wejście: zanik + zjazd jak w menu pauzy.
+func _place() -> void:
+	if _plate == null:
+		return
+	var e := 1.0 - pow(1.0 - _t, 3.0)
+	var drop := 0.0 if Settings.reduce_motion else roundf(MainMenuScreen.BTN_DROP * (1.0 - e))
+	_dim.color.a = _dim_a * e
+	_plate.position = ((size - DESIGN) * 0.5).floor() - Vector2(0, drop)
+	_plate.modulate.a = e
+	_banner.position = Vector2(roundf((DESIGN.x - _banner.size.x) * 0.5), BANNER_Y)
+	_body.modulate.a = _tab_t

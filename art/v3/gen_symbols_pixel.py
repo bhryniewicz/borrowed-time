@@ -6,7 +6,8 @@ Użycie (z katalogu repo):
                                                     #   i klepsydry – te po pixelize_palette.py są dobre)
       potem: python3 art/anim_v3/reels_symbole.py --src=art/v3/src/reel_symbols_proba_piksel3
   python3 art/v3/gen_symbols_pixel.py --male        # te same rysunki przerysowane na 12×12 komórek (dymki łupu, ceny)
-  python3 art/v3/gen_symbols_pixel.py --licznik     # Krew, Dusze, Złom: licznik, ceny, `_none` + wpisy manifestu
+                                                    #   + duża ikona części z licznika (icon_scrap)
+  python3 art/v3/gen_symbols_pixel.py --licznik     # Krew, Dusze: licznik, ceny, `_none` + wpisy manifestu
 na końcu: godot --headless --import"""
 import re
 import sys
@@ -271,11 +272,10 @@ FILES = {
     CUR + "cur-slots.png": ("anvil", (22, 20), 3, False),
     CELLAR + "icon_blood.png": ("blood", (16, 20), 4, False),
     CELLAR + "icon_soul.png": ("soul", (16, 21), 3, False),
-    CELLAR + "icon_scrap.png": ("anvil", (28, 22), 5, False),
     RES + "bloodNone.png": ("blood", (16, 20), 4, True),
     RES + "soulNone.png": ("soul", (16, 21), 3, True),
 }
-SIZES = {"icon_soul.png": (64, 64), "soulNone.png": (64, 64), "icon_scrap.png": (144, 112)}  # rozmiar pliku bez zmian
+SIZES = {"icon_soul.png": (64, 64), "soulNone.png": (64, 64)}  # rozmiar pliku bez zmian
 
 
 def counter() -> None:
@@ -339,9 +339,22 @@ bbbaaaaaaA
 ..bbaaaA..
 .bbaaaaaA.
 """,
+    # skrzyżowana śruba i kolec – ten sam motyw co licznik części w prawym panelu (cur-slots.png, three/pixelize.py)
+    "parts": """
+.bb....BB.
+BbaA..Bbba
+baaA.BbaA.
+.AAaVbaA..
+...aBbA...
+...BbaA...
+..rbAVaa..
+.RrD.aBba.
+RrD..abaA.
+rD....AA..
+""",
 }
 SMALL_FILES = {CELLAR + "icon_blood_s.png": ("blood", False), CELLAR + "icon_soul_s.png": ("soul", False),
-               CELLAR + "icon_scrap_s.png": ("anvil", False), RES + "bloodNone_s.png": ("blood", True),
+               CELLAR + "icon_scrap_s.png": ("parts", False), RES + "bloodNone_s.png": ("blood", True),
                RES + "soulNone_s.png": ("soul", True)}
 
 
@@ -357,6 +370,9 @@ def small() -> None:
                     if 0 <= 11 - i + d < 12:
                         p[i, 11 - i + d] = VOID + (255,)
         im.save(f)
+    # duża ikona części = rysunek z licznika (22×20 komórek), rozmiar pliku bez zmian
+    im = Image.open(CUR + "cur-slots.png").convert("RGBA").resize((22, 20), Image.NEAREST)
+    place(im, 28, 22, 5).crop((-2, -1, 142, 111)).save(CELLAR + "icon_scrap.png")
 
 
 if __name__ == "__main__":

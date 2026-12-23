@@ -157,7 +157,7 @@ func why_disabled(reels: ReelSystem) -> StringName:
 		return WHY_NO_CHARACTER
 	if reels.mode == ReelSystem.MODE_BONUS:
 		return WHY_BONUS
-	if reels.survivor_pending > 0:
+	if reels.survivor_pending > 0 or Run.years_sys.visit.active():
 		return WHY_BUSY
 	if charge < max_charge():
 		return WHY_NOT_CHARGED

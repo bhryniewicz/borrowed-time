@@ -31,6 +31,11 @@ const GOAL_KINDS: Array[String] = ["lives_played", "recruited_total", "best_life
 ## Efekty plusa i minusa (typy z effects_catalog.json). Postac startowa (unlock {}) moze nie miec zadnego.
 @export var boon: Array[Dictionary] = []
 @export var bane: Array[Dictionary] = []
+## Cecha dodatkowa poza plusem i minusem (23.12.2026: goraca seria Hazardzisty) – efekty z katalogu i teksty.
+@export var traits: Array[Dictionary] = []
+@export var trait_name_key: String = ""
+@export var trait_key: String = ""
+@export var trait_args: Dictionary = {}
 ## Odblokowanie: {} = od startu (Skazaniec). Inaczej {mode: "any"|"all", goals: [{kind, target}]};
 ## target = liczba albo sciezka balance.json (characters.unlock.*). Sprawdzane tylko na life_settled (H3).
 @export var unlock: Dictionary = {}
@@ -61,11 +66,12 @@ func goals() -> Array[Dictionary]:
 	return out
 
 
-## Wszystkie efekty postaci (plus, potem minus).
+## Wszystkie efekty postaci (plus, minus, potem cecha).
 func effects() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	out.append_array(boon)
 	out.append_array(bane)
+	out.append_array(traits)
 	return out
 
 
@@ -97,6 +103,8 @@ func _validate() -> PackedStringArray:
 				out.append("unlock: warunek '%s' bez target" % g.get("kind", ""))
 	elif not boon.is_empty() or not bane.is_empty():
 		out.append("UWAGA: postac startowa z plusem/minusem (H2: Skazaniec brak/brak)")
+	if not traits.is_empty() and (trait_name_key == "" or trait_key == ""):
+		out.append("cecha (traits) bez trait_name_key / trait_key")
 	for e in effects():
 		if str(e.get("type", "")) == "":
 			out.append("efekt bez type")

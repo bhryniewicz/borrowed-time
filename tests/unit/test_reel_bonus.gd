@@ -225,6 +225,7 @@ func test_bonus_grants_schematic_through_game_api() -> void:
 	var pulls := 0
 	while got.is_empty() and pulls < 20000:
 		Run.reels.survivor_pending = 0  # Ocalony z automatu blokuje wajche – tu nie testowany
+		Run.years_sys.visit = ControllerVisit.new()  # wizyta kontrolera tak samo
 		assert_true(_pull()["ok"])
 		pulls += 1
 	EventBus.schematic_bought.disconnect(cb)
@@ -287,30 +288,24 @@ func test_bonus_mode_survives_save() -> void:
 	assert_eq(Run.reels.bonus_spins_left, ReelSystem.bonus_spins_cfg())
 
 
-func test_bonus_mode_pauses_sand_in_logic() -> void:
+func test_bonus_mode_costs_time() -> void:
 	DB.balance.override("reels.bonus.spins", 2)
-	assert_false(Hourglass.is_paused())
+	_only("big_blood")  # bez nagrody w piasku
 	_spin_until_bonus()
-	assert_true(Hourglass.is_paused_by(Hourglass.PAUSE_REELS_BONUS), "wejscie w bonus – pauza logiki")
-	var s := Hourglass.sand_ticks
-	GameAPI.advance(40)
-	assert_eq(Hourglass.sand_ticks, s, "headless: piasek stoi w bonusie")
-	assert_true(bool(_pull()["ok"]))
-	assert_eq(int(Hourglass._pauses.get(Hourglass.PAUSE_REELS_BONUS, 0)), 1, "kolejny spin – bez podwojenia")
-	assert_true(bool(_pull()["ok"]))
+	for left: int in [1, 0]:
+		assert_eq(Run.reels.mode, "bonus")
+		assert_false(Hourglass.is_paused(), "bonus nie zatrzymuje piasku (decyzja autora 23.12.2026)")
+		var s := Hourglass.sand_ticks
+		GameAPI.advance(40)
+		assert_eq(Hourglass.sand_ticks, s - 40)
+		assert_true(bool(_pull()["ok"]))
+		assert_eq(Run.reels.bonus_spins_left, left)
 	assert_eq(Run.reels.mode, "normal")
-	assert_false(Hourglass.is_paused_by(Hourglass.PAUSE_REELS_BONUS), "wyjscie z bonusu zdejmuje pauze")
 	assert_false(Hourglass.is_paused())
 
 
-func test_bonus_pause_survives_save_once_and_released_on_death() -> void:
+func test_loaded_bonus_does_not_pause() -> void:
 	_spin_until_bonus()
-	var d := Save.run_to_dict()
-	var st: Dictionary = JSON.to_native(d["state"])
-	var pz: Dictionary = (st["hourglass"] as Dictionary).get("_pauses", {})
-	assert_false(pz.has(Hourglass.PAUSE_REELS_BONUS) or pz.has(String(Hourglass.PAUSE_REELS_BONUS)), "nie w zapisie")
-	assert_true(Hourglass.is_paused_by(Hourglass.PAUSE_REELS_BONUS))
-	assert_eq(Save.apply_run_dict(d), "")
-	assert_eq(int(Hourglass._pauses.get(Hourglass.PAUSE_REELS_BONUS, 0)), 1, "po wczytaniu raz, ze stanu")
-	GameAPI.end_life(&"test")
-	assert_false(Hourglass.is_paused_by(Hourglass.PAUSE_REELS_BONUS), "brak wycieku po smierci")
+	assert_eq(Save.apply_run_dict(Save.run_to_dict()), "")
+	assert_eq(Run.reels.mode, "bonus")
+	assert_false(Hourglass.is_paused())

@@ -8,6 +8,8 @@
 #   --rows – ile wierszy premii (1..5, domyślnie 5); --won=1 – po wygranej (pieczątka); --best=1 – rekord czasu
 #   --done=1 – od razu gotowy ekran; --quit – wyjście po s sekundach
 #   [--fail-stamp=none|torn|void] – pole pieczątki po przegranej (próbki; gra = none)
+#   [--gamble=1 --offer=double|half --pick=take|stake --result=win|lose] – aneks „postaw premię” (propozycja; w grze
+#   wyłączony). Bez `--pick` oferta czeka na klik. Stawki i szanse w OFFERS są przykładowe, to nie balans.
 #   --center=1 – wariant do porównania: druk na środku ekranu (tylko w sondzie)
 extends Node
 
@@ -19,9 +21,16 @@ const ROWS := [
 	{"id": "three_machines", "label_key": "SCARS_BONUS_THREE_MACHINES", "args": {}, "scars": 3},
 	{"id": "found", "label_key": "SCARS_FOUND", "args": {}, "scars": 1},
 ]
+## Przykładowe zestawy: szansa [%], mnożnik premii
+const OFFERS := {"double": {"chance": 50, "mult": 2.0}, "half": {"chance": 65, "mult": 1.5}}
+const PICK_AFTER_S := 2.6  # tyle widać ofertę, zanim sonda wybierze
 
 
 func _ready() -> void:
+	var gamble := false
+	var offer := "double"
+	var pick := ""
+	var result := "win"
 	var n := ROWS.size()
 	var best := false
 	var done := false
@@ -45,6 +54,15 @@ func _ready() -> void:
 		elif a.begins_with("--fail-stamp="):
 			assert(LifeSummaryScreen.FAIL_STAMPS.has(StringName(v)), "--fail-stamp: none | torn | void")
 			LifeSummaryScreen.fail_stamp = StringName(v)
+		elif a == "--gamble=1":
+			gamble = true
+		elif a.begins_with("--offer="):
+			assert(OFFERS.has(v), "--offer: double | half")
+			offer = v
+		elif a.begins_with("--pick="):
+			pick = v
+		elif a.begins_with("--result="):
+			result = v
 		elif a == "--center=1":
 			center = true
 		elif a.begins_with("--quit="):
@@ -55,6 +73,10 @@ func _ready() -> void:
 	var total := 0
 	for r: Dictionary in rows:
 		total += int(r["scars"])
+	LifeSummaryScreen.gamble = {}
+	if gamble:
+		LifeSummaryScreen.gamble = {"stake": total, "win": roundi(total * float(OFFERS[offer]["mult"])),
+			"chance": int(OFFERS[offer]["chance"]), "stamp": offer, "won": result == "win"}
 	var s := SCREEN.instantiate() as LifeSummaryScreen
 	s.setup({"reason": "level_closed" if won else "sand_out", "won": won, "new_best_time": best, "circle": 1,
 		"level": 1, "time_s": 872.0, "scar_rows": rows, "scars_total": total, "kills": 128, "spared": 46,
@@ -65,6 +87,20 @@ func _ready() -> void:
 		holder.position = ((Vector2(1920, 1080) - SummarySheet.SIZE) * 0.5).round()
 	if done:
 		s.call(&"_finish_all")
+	if gamble and pick != "":
+		_auto_pick(s, pick == "stake")
 	if quit_s > 0.0:
 		await get_tree().create_timer(quit_s).timeout
 		get_tree().quit()
+
+
+## Wybór za gracza (filmy): po PICK_AFTER_S od pojawienia się pól – najpierw wskazanie, potem klik.
+func _auto_pick(s: LifeSummaryScreen, stake: bool) -> void:
+	var field: SummaryGambleField = s._annex._stake if stake else s._annex._take
+	while not field.active:
+		await get_tree().process_frame
+	await get_tree().create_timer(PICK_AFTER_S).timeout
+	field.mouse_entered.emit()
+	await get_tree().create_timer(0.5).timeout
+	field.mouse_exited.emit()
+	field.pressed.emit()

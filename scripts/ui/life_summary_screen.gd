@@ -68,13 +68,26 @@ const STATS := [["UI_STAT_KILLED", "kills", &"icon_kill"], ["UI_STAT_SPARED", "s
 	["UI_STAT_SURVIVORS", "survivors", &"icon_helper"],
 	["UI_STAT_MACHINES", "machines_built", &"cog_gear_normal_installed"]]
 
+## ANEKS „postaw premię” (SummaryGambleAnnex, propozycja 23.12.2026) – oferta z sondy `--gamble=1`; pusta = zdarzenia
+## nie ma (gra). Docelowo z payloadu `life_settled`, a wybór przez `GameAPI.decide()`.
+const ANNEX_POS := Vector2(500, 346)
+const COINS := 9  # udziały lecące z aneksu do RAZEM
+const COIN_PX := Vector2(40, 40)
+const COIN_S := 0.42
+const COIN_GAP_S := 0.045
+const STRIKE_S := 0.16
+
 static var fail_stamp := &"none"
+static var gamble := {}
 
 var summary: Dictionary = {}
 var _art: TextureRect
 var _art_tw: Tween
 var _banner: ScreenBanner
 var _sheet: SummarySheet
+var _annex: SummaryGambleAnnex
+var _total_num: Label
+var _total_icon: Control
 var _next_btn: ArrowButton
 var _waiting := true  # wejście jeszcze nie ruszyło (plansza odblokowania nad ekranem)
 var _done := false
@@ -147,6 +160,13 @@ func busy() -> bool:
 ## Raport gotowy – pojawia się przycisk; do tej chwili nie łapie myszy, więc klik pomijający wejście w niego nie trafia.
 func _on_report_done() -> void:
 	_done = true
+	if _annex != null and _annex.pending():
+		_annex.open()
+		return
+	_show_next()
+
+
+func _show_next() -> void:
 	_next_btn.mouse_filter = Control.MOUSE_FILTER_STOP
 	create_tween().tween_property(_next_btn, "modulate:a", 1.0, UI_FADE_S)
 
@@ -157,7 +177,8 @@ func _finish_all() -> void:
 		_art_tw.kill()
 	_art.modulate.a = 1.0
 	_banner.modulate.a = 1.0
-	_next_btn.modulate.a = 1.0
+	if _annex == null:
+		_next_btn.modulate.a = 1.0
 	_sheet.finish()
 
 
@@ -175,7 +196,11 @@ func _build_sheet(page: Control) -> void:
 	holder.size = SummarySheet.SIZE
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ScreenFit.mark(holder, &"end", &"center")
+	if not gamble.is_empty():
+		_build_annex(page)  # pod raportem
 	page.add_child(holder)
+	if _annex != null:
+		page.add_child(_annex.pins)
 	_sheet = SummarySheet.new(_won())
 	_sheet.finished.connect(_on_report_done)
 	holder.add_child(_sheet)
@@ -219,11 +244,12 @@ func _put(n: Control, l: Label, r: Rect2, align := HORIZONTAL_ALIGNMENT_LEFT) ->
 	l.size = r.size
 
 
-func _icon(id: StringName, box: Rect2) -> void:
+func _icon(id: StringName, box: Rect2) -> Control:
 	var t := UiAssets.boxed(id, box.size)
 	t.position = (box.position + (box.size - t.size) * 0.5).round()
 	_sheet.body().add_child(t)
 	_sheet.mark(t)
+	return t
 
 
 ## Pismo maszynowe na kartce: `x` – lewa (lub prawa, gdy `right`) krawędź, `base` – linia pisma, `st` – styl T_*.
@@ -328,7 +354,106 @@ func _row(base: float, r: Dictionary, slot_s: float) -> void:
 func _total() -> void:
 	var num := _typed("+" + str(int(summary.get("scars_total", 0))), T_BIG, SummarySheet.TEXT_X, TOTAL_Y)
 	_sheet.type([_typed(tr("UI_TOTAL"), T_LABEL, SummarySheet.TEXT_X, TOTAL_CAP_Y), num], SLOT_TOTAL_S)
-	_icon(SHARES, Rect2(Vector2(num.position.x + num.size.x + 14.0, TOTAL_Y - 54.0), SHARES_BIG))
+	_total_num = num
+	_total_icon = _icon(SHARES, Rect2(Vector2(_after_total(num), TOTAL_Y - 54.0), SHARES_BIG))
+
+
+func _after_total(num: Label) -> float:
+	return num.position.x + num.size.x + 14.0
+
+
+# --- aneks: postaw premię (propozycja) ---
+
+func _build_annex(page: Control) -> void:
+	_annex = SummaryGambleAnnex.new(gamble, _annex_no())
+	_annex.chosen.connect(func(stake: bool) -> void:
+		if stake:
+			_total_num.modulate.a = 0.35)  # kwota zawieszona do rozstrzygnięcia
+	_annex.closed.connect(_show_next)
+	_annex.settled.connect(_settle)
+	for n: Control in [_annex, _annex.pins]:
+		n.position = ANNEX_POS
+		ScreenFit.mark(n, &"end", &"center")
+	page.add_child(_annex)
+
+
+func _annex_no() -> String:
+	return tr("UI_SUMMARY_GAMBLE_NO_FMT").format({"circle": int(summary.get("circle", 1)),
+		"level": int(summary.get("level", 1))})
+
+
+## Pieczątka na aneksie uderzyła: RAZEM dostaje nową kwotę (wygrana) albo skreślenie i zero.
+func _settle(value: int, won: bool) -> void:
+	_total_num.modulate.a = 1.0
+	var note := tr("UI_SUMMARY_GAMBLE_AFTER_FMT").format({"no": _annex_no()})
+	var cap_w := DocFont.BOLD.get_string_size(tr("UI_TOTAL"), HORIZONTAL_ALIGNMENT_LEFT, -1, int(T_LABEL[0])).x
+	_typed(note, T_NOTE, SummarySheet.TEXT_X + cap_w + 14.0, TOTAL_CAP_Y, Pal.SCAB)
+	if won:
+		_pay_out(value)
+	else:
+		_write_off()
+
+
+func _pay_out(value: int) -> void:
+	var from := int(summary.get("scars_total", 0))
+	var end := func() -> void:
+		_total_num.text = "+%d" % value
+		_show_next()
+	if Settings.reduce_motion:
+		end.call()
+		return
+	var tw := create_tween()
+	for i in COINS:
+		var c := UiAssets.boxed(SHARES, COIN_PX)
+		c.modulate.a = 0.0
+		c.z_index = 2
+		_sheet.body().add_child(c)
+		var a := ANNEX_POS + SummaryGambleAnnex.PLOT_MID - SHEET_POS + Vector2(i * 23 % 90 - 45, i * 37 % 60 - 30)
+		var b := _total_icon.position + (SHARES_BIG - COIN_PX) * 0.5
+		var arc := Vector2(0, -70.0 - i * 17 % 60)
+		tw.parallel().tween_method(func(k: float) -> void:
+			c.position = a.lerp(b, k) + arc * 4.0 * k * (1.0 - k)
+			c.modulate.a = clampf(k * 8.0, 0.0, 1.0), 0.0, 1.0, COIN_S).set_delay(i * COIN_GAP_S) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		tw.parallel().tween_callback(func() -> void:
+			c.queue_free()
+			AudioHub.play("ui_click", {"volume_db": -4.0, "pitch": 0.9 + 0.07 * i})
+			_total_num.text = "+%d" % roundi(lerpf(from, value, float(i + 1) / COINS))) \
+			.set_delay(COIN_S + i * COIN_GAP_S)
+	tw.tween_callback(end)
+
+
+func _write_off() -> void:
+	var x := _after_total(_total_num) + 4.0
+	var strike := Control.new()  # skreślenie piórem przez starą kwotę
+	strike.name = "Strike"
+	strike.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	strike.set_meta(&"k", 1.0)
+	var a := Vector2(_total_num.position.x - 8.0, TOTAL_Y - 8.0)
+	var b := Vector2(_total_num.position.x + _total_num.size.x + 8.0, TOTAL_Y - 32.0)
+	strike.draw.connect(func() -> void:
+		var tip := a.lerp(b, float(strike.get_meta(&"k")))
+		strike.draw_line(a, tip, Pal.BLOOD, 6.0, true)
+		strike.draw_circle(a, 3.0, Pal.BLOOD, true, -1.0, true)
+		strike.draw_circle(tip, 3.0, Pal.BLOOD, true, -1.0, true))
+	_sheet.body().add_child(strike)
+	var zero := _typed("0", T_BIG, x, TOTAL_Y, Pal.BLOOD)
+	var end := func() -> void:
+		zero.visible = true
+		_total_icon.position.x = _after_total(zero)
+		_total_num.add_theme_color_override(&"font_color", Pal.FLESH_DARK)
+		_show_next()
+	if Settings.reduce_motion:
+		end.call()
+		return
+	zero.visible = false
+	AudioHub.play("papyrus_line", {"volume_db": 6.0})
+	var tw := create_tween()
+	tw.tween_method(func(k: float) -> void:
+		strike.set_meta(&"k", k)
+		strike.queue_redraw(), 0.0, 1.0, STRIKE_S)
+	tw.tween_interval(0.12)
+	tw.tween_callback(end)
 
 
 # --- przycisk „dalej” ---
@@ -348,12 +473,22 @@ func _build_next(page: Control) -> void:
 
 func _gui_input(e: InputEvent) -> void:
 	var mb := e as InputEventMouseButton
-	if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT and busy() and not _waiting:
+	if mb == null or not mb.pressed or mb.button_index != MOUSE_BUTTON_LEFT or _waiting:
+		return
+	if busy():
 		accept_event()
 		_finish_all()
+	elif _annex != null and _annex.skip():
+		accept_event()
 
 
 func _unhandled_input(e: InputEvent) -> void:
+	if _annex != null and _annex.pending() and not busy():
+		if e.is_action_pressed(&"ui_accept") or e.is_action_pressed(&"ui_left") or e.is_action_pressed(&"ui_right"):
+			get_viewport().set_input_as_handled()
+			if not _annex.skip():
+				_annex.focus_first()
+			return
 	var accept := e.is_action_pressed(&"ui_accept")
 	var cancel := e.is_action_pressed(&"ui_cancel")
 	if cancel:

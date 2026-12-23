@@ -6,6 +6,8 @@
     "SFX",
     "Clock"
   ],
+  "reel_set": "v3",
+  "_reel_set_note": "Zestaw dźwięków automatu (23.12.2026, do porównania przez autora): \"v3\" – ReelSfx gra wpis <id>_v3, gdy jest (starodawny zestaw tools/audio/gen_reel_sfx.py: osobny dźwięk każdego symbolu, warstwy reel_win_tier_2/3, zapowiedź bonusu reel_bonus_tease_1..3, reel_stop_tense, reel_near_miss); \"\" – stare dźwięki v2 (id tylko z v3 wtedy milczą, „prawie trafione” wraca do zastępczych). Dotyczy tylko odtwarzaczy automatu (ReelSfx), nie AudioHub.",
   "sounds": {
     "tick": {
       "file": "res://assets/sfx/v2/tick.wav",
@@ -583,6 +585,262 @@
       "pitch_var": 0.0,
       "status": "placeholder",
       "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – wbicie Karty Wyroku (ReelBonusTime.BANNER_HIT_SND), kulminacja 0,30"
+    },
+    "reel_spin_v3": {
+      "file": "res://assets/sfx/v3/reel_spin.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – wajcha i rozbieg: skrzyp, zapadka, dobicie z łańcuchem, koło zamachowe, stopy"
+    },
+    "reel_bonus_spin_v3": {
+      "file": "res://assets/sfx/v3/reel_bonus_spin.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – spin bonusowy: cięższe dobicie, wolne ciężkie bębny, 3 stopy"
+    },
+    "reel_stop_1_v3": {
+      "file": "res://assets/sfx/v3/reel_stop_1.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – stop bębna 1: suche drewno o szafę"
+    },
+    "reel_stop_2_v3": {
+      "file": "res://assets/sfx/v3/reel_stop_2.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – stop bębna 2: żelazo o żelazo, krótki brzęk"
+    },
+    "reel_stop_3_v3": {
+      "file": "res://assets/sfx/v3/reel_stop_3.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – stop bębna 3: najcięższy + mosiężny brzęk, zapadka dosiada"
+    },
+    "reel_stop_tense_v3": {
+      "file": "res://assets/sfx/v3/reel_stop_tense.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – ostatni bęben przy „prawie”: skrzyp, ciężki cios, łańcuch, dzwon"
+    },
+    "reel_near_miss_v3": {
+      "file": "res://assets/sfx/v3/reel_near_miss.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – „prawie”: zapadka nie zaskoczyła – ześlizg w dół, tępy stuk, wydech"
+    },
+    "tick_v3": {
+      "file": "res://assets/sfx/v3/tick.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – tyknięcie zapadki (napięcie przed ostatnim bębnem)"
+    },
+    "reel_win_blood_v3": {
+      "file": "res://assets/sfx/v3/reel_win_blood.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – Krew: trzy ciężkie mokre krople w miedzianą misę"
+    },
+    "reel_win_soul_v3": {
+      "file": "res://assets/sfx/v3/reel_win_soul.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – Dusze: szklany ton harmoniki + wydech"
+    },
+    "reel_win_skull_v3": {
+      "file": "res://assets/sfx/v3/reel_win_skull.wav",
+      "bus": "SFX",
+      "volume_db": -7,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – czaszka: trzy puste stuki kości + niski dzwon rurowy"
+    },
+    "reel_win_key_v3": {
+      "file": "res://assets/sfx/v3/reel_win_key.wav",
+      "bus": "SFX",
+      "volume_db": -7,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – klucz: zgrzyt w zamku, trzy zapadki, rygiel"
+    },
+    "reel_win_crown_v3": {
+      "file": "res://assets/sfx/v3/reel_win_crown.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – korona: mosiężny dzwon A + kwinta, trzy monety"
+    },
+    "reel_win_hourglass_v3": {
+      "file": "res://assets/sfx/v3/reel_win_hourglass.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – klepsydra: sypnięcie piasku + dwa brzęki szkła"
+    },
+    "reel_win_seal_v3": {
+      "file": "res://assets/sfx/v3/reel_win_seal.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – pieczęć: sygnet w gorący lak – docisk, syk, dwa mosiężne brzęki"
+    },
+    "reel_win_survivor_v3": {
+      "file": "res://assets/sfx/v3/reel_win_survivor.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – Ocalony: jeden dzwon kaplicy + westchnienie"
+    },
+    "reel_win_tier_2_v3": {
+      "file": "res://assets/sfx/v3/reel_win_tier_2.wav",
+      "bus": "SFX",
+      "volume_db": -11,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – warstwa średniej wygranej: niskie dęte D–A + monety"
+    },
+    "reel_win_tier_3_v3": {
+      "file": "res://assets/sfx/v3/reel_win_tier_3.wav",
+      "bus": "SFX",
+      "volume_db": -7,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – warstwa dużej wygranej: cios, akord organów, dzwon, monety"
+    },
+    "reel_wild_v3": {
+      "file": "res://assets/sfx/v3/reel_wild.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – wild na linii: docisk pieczęci + syk laku"
+    },
+    "reel_payout_v3": {
+      "file": "res://assets/sfx/v3/reel_payout.wav",
+      "bus": "SFX",
+      "volume_db": -11,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – wypłata: żetony i kostki na drewnianą tackę"
+    },
+    "reel_bonus_tease_1_v3": {
+      "file": "res://assets/sfx/v3/reel_bonus_tease_1.wav",
+      "bus": "SFX",
+      "volume_db": -11,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – zapowiedź bonusu 1: stuk kości + dzwon D3"
+    },
+    "reel_bonus_tease_2_v3": {
+      "file": "res://assets/sfx/v3/reel_bonus_tease_2.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – zapowiedź bonusu 2: wyżej (F3), cięższy cios, łańcuch"
+    },
+    "reel_bonus_tease_3_v3": {
+      "file": "res://assets/sfx/v3/reel_bonus_tease_3.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – zapowiedź bonusu 3: A3, cios, łańcuch, dęte, dzwon"
+    },
+    "reel_bonus_trigger_v3": {
+      "file": "res://assets/sfx/v3/reel_bonus_trigger.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – nakręcanie: miech, skrzyp, 3 zapadki, dzwon 0,62"
+    },
+    "reel_big_shot_v3": {
+      "file": "res://assets/sfx/v3/reel_big_shot.wav",
+      "bus": "SFX",
+      "volume_db": -1,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – wejście bonusu: cios, łańcuchy, fanfara rozstrojonych organów"
+    },
+    "reel_bonus_morph_v3": {
+      "file": "res://assets/sfx/v3/reel_bonus_morph.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – maszyna się otwiera: wrota, zębatki, łańcuch, rygiel 1,72"
+    },
+    "reel_bonus_win_big_blood_v3": {
+      "file": "res://assets/sfx/v3/reel_bonus_win_big_blood.wav",
+      "bus": "SFX",
+      "volume_db": -3,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – bonus – Krew: chlust do kotła, misa, krople"
+    },
+    "reel_bonus_win_big_souls_v3": {
+      "file": "res://assets/sfx/v3/reel_bonus_win_big_souls.wav",
+      "bus": "SFX",
+      "volume_db": -3,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – bonus – Dusze: szklany akord, chór, wydech"
+    },
+    "reel_bonus_win_big_sand_v3": {
+      "file": "res://assets/sfx/v3/reel_bonus_win_big_sand.wav",
+      "bus": "SFX",
+      "volume_db": -3,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – bonus – piasek: sypnięcie, szkło, dzwon"
+    },
+    "reel_bonus_win_schematic_v3": {
+      "file": "res://assets/sfx/v3/reel_bonus_win_schematic.wav",
+      "bus": "SFX",
+      "volume_db": -3,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – bonus – schemat: śruby o blachę, młotek"
+    },
+    "reel_bonus_win_scar_v3": {
+      "file": "res://assets/sfx/v3/reel_bonus_win_scar.wav",
+      "bus": "SFX",
+      "volume_db": -3,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – bonus – Blizna: ostrze, cięcie, niski języczek"
+    },
+    "reel_bonus_win_jackpot_v3": {
+      "file": "res://assets/sfx/v3/reel_bonus_win_jackpot.wav",
+      "bus": "SFX",
+      "volume_db": -2,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – bonus – jackpot: dzwony, organy, deszcz monet"
     },
     "stamp_hit": {
       "file": "res://assets/sfx/ui/stamp_hit_1.wav",

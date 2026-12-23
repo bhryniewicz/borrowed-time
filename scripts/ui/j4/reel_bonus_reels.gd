@@ -786,11 +786,7 @@ func _draw_frames() -> void:
 
 
 func _frame(c: int, col: Color, double: bool) -> void:
-	var r := _rects[c].grow(2.0)
-	_ui.draw_rect(r.grow(1.0), Pal.INK, false, 1.0)
-	_ui.draw_rect(r.grow(-0.5), col, false, 2.0)
-	if double:
-		_ui.draw_rect(r.grow(-3.5), Pal.SCAB, false, 1.0)
+	ReelCellShape.frame(_ui, c, col, double, ReelCellShape.BONUS)
 
 
 ## Żetony nagród lecące do liczników i iskry jackpota (nad panelem).

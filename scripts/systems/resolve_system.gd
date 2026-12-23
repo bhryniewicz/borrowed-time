@@ -514,10 +514,7 @@ func _crystal_pts(m: MachineSystem.MachineInst) -> float:
 
 ## Wartosc efektu krysztalu Maszyny w jej rodzinie (0/default bez krysztalu).
 func _crystal(m: MachineSystem.MachineInst, effect: StringName, default: float = 0.0) -> float:
-	if m == null or m.crystal == &"":
-		return default
-	var c := DB.crystal(m.crystal) as CrystalDef
-	return c.value(m.family, effect, default) if c != null else default
+	return m.crystal_value(effect, default) if m != null else default
 
 
 ## Po zabojstwie: Opal (Wyrok) +Dusze, Granat (Proba) Dusze = pct × wycena Dusz,
@@ -528,13 +525,13 @@ func _crystal_on_kill(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst, 
 	if trial and v.souls > 0:
 		souls += round_currency(v.souls * _crystal(m, &"cross_currency_pct"))
 	if souls > 0:
-		Run.earn(&"souls", souls, StringName("crystal:%s" % m.crystal), m.id)
+		Run.earn(&"souls", souls, m.crystal_source([&"souls_per_kill", &"cross_currency_pct"]), m.id)
 	var backfire := 0.0
 	var p_back := _crystal(m, &"backfire_chance")
 	if p_back > 0.0 and Rng.roll(CRYSTALS, p_back):
 		# D83 (Q25 B): odbicie nie zabija – prog curse_floor_s jak przeklenstwo (E2); zrodlo zostaje crystal:<id>.
 		var taken := Hourglass.remove_sand(DB.balance.s_to_ticks(_crystal(m, &"backfire_s")),
-			StringName("crystal:%s" % m.crystal), DB.balance.s_to_ticks(Run.effects.stat(&"curse_floor_s")))
+			m.crystal_source([&"backfire_chance"]), DB.balance.s_to_ticks(Run.effects.stat(&"curse_floor_s")))
 		backfire = DB.balance.ticks_to_s(taken)
 	return {"souls": souls, "backfire_s": backfire}
 
@@ -547,10 +544,10 @@ func _crystal_on_spare(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst,
 	if trial and v.blood > 0:
 		blood = round_currency(v.blood * _crystal(m, &"cross_currency_pct"))
 		if blood > 0:
-			Run.earn(&"blood", blood, StringName("crystal:%s" % m.crystal), m.id)
+			Run.earn(&"blood", blood, m.crystal_source([&"cross_currency_pct"]), m.id)
 	var sand_s := _crystal(m, &"sand_per_victim_s")
 	if sand_s > 0.0:
-		var src := StringName("crystal:%s" % m.crystal)
+		var src := m.crystal_source([&"sand_per_victim_s"])
 		if bool(DB.balance.get_value("crystals.quartz_penance_capped", false)):
 			sand_s = Hourglass.add_kill_sand(sand_s, src)
 		else:

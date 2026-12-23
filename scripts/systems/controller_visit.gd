@@ -1,0 +1,100 @@
+# Wizyta kontrolera (decyzja autora 23.12.2026): jeden symbol z polem "visit" gdziekolwiek na siatce zwyklego spinu
+# (takze w kolumnie po respinie) -> zewnetrzny kontroler naklada rozporzadzenie: ta sama oferta Kajdan co przy progach
+# (YearsSystem.open_visit_offer -> shackle_offer / pick_shackle). Drugi wyzwalacz obok progow fal; Niepokoj bez zmian.
+# Kolejnosc: reels_spun (visit_cells) -> wyplata spinu -> controller_visit -> delay_s -> shackle_offer + screen_opened.
+#  - kilka symboli naraz albo wizyta w toku = jedna wizyta;
+#  - bonus z tego samego spinu, wybor Ocalonego, otwarta oferta i inne pauzy maja pierwszenstwo: wizyta czeka (QUEUED);
+#  - pusta pula Kajdan: controller_visit {offer: false} i shackle_skipped, bez wyboru;
+#  - spin bonusowy ma wlasny worek – kontrolera tam nie ma.
+# Piasek leci od spinu do otwarcia oferty (decyzja autora 23.12.2026: animacje kosztuja czas), potem pauza shackles.
+# UI: w handlerze controller_visit zglasza PAUSE_CONTROLLER_ANIM (push_pause; tylko znacznik – Hourglass.anim_running)
+# i zdejmuje ja na forms_due – oferta czeka na to zamiast na delay_s. Bez UI (headless, boty) wystarcza delay_s
+# w tickach, wiec gra nigdy nie staje.
+# Stan = pole YearsSystem.visit (zapis zycia: SaveCodec). Liczby: reels.visit.*, waga symbolu w reels.symbols (ROBOCZE).
+class_name ControllerVisit
+extends RefCounted
+
+const SOURCE := "controller"
+const WHY_VISIT: StringName = &"controller_visit"
+const IDLE := "idle"
+const QUEUED := "queued"
+const SHOW := "show"
+
+var phase: String = IDLE
+## Pola siatki z symbolem kontrolera, numer spinu i ticki do otwarcia oferty.
+var cells: Array[int] = []
+var spin_n: int = 0
+var wait: int = 0
+
+
+## Czy symbol wzywa kontrolera (reels.symbols[].visit).
+static func is_visit_sym(id: String) -> bool:
+	return id != "" and bool(ReelSystem.symbol_def(id).get("visit", false))
+
+
+## Pola siatki z symbolem kontrolera; col >= 0 – tylko ta kolumna (respin).
+static func cells_in(g: Array, cols: int, col: int = -1) -> Array[int]:
+	var out: Array[int] = []
+	for i in g.size():
+		if is_visit_sym(str(g[i])) and (col < 0 or i % cols == col):
+			out.append(i)
+	return out
+
+
+func active() -> bool:
+	return phase != IDLE
+
+
+## Po wyplacie spinu: zglasza wizyte (visit_cells z reels_spun). Pusta lista albo wizyta w toku = nic.
+func request(at: Array[int], spin: int) -> void:
+	if at.is_empty() or active():
+		return
+	cells = at.duplicate()
+	spin_n = spin
+	phase = QUEUED
+	_try_begin()
+
+
+## Wolane z YearsSystem.tick (takze w pauzie).
+func tick() -> void:
+	if phase == QUEUED:
+		_try_begin()
+	elif phase == SHOW:
+		if Hourglass.anim_running(Hourglass.PAUSE_CONTROLLER_ANIM):
+			wait = 0  # animacja UI zastepuje delay_s: oferta zaraz po jej koncu
+		elif not _blocked():
+			wait -= 1
+			if wait <= 0:
+				_finish()
+
+
+## Pauza (inna decyzja, menu), bonus (takze jego animacja) i Ocalony maja pierwszenstwo. Ocalony bez dostepnej
+## opcji nie blokuje (nie ma czego wybrac).
+func _blocked() -> bool:
+	if Hourglass.is_paused() or Hourglass.anim_running(Hourglass.PAUSE_REELS_BONUS_ANIM):
+		return true
+	return Run.reels != null and (Run.reels.mode == ReelSystem.MODE_BONUS or Run.reels.survivor_waiting())
+
+
+func _try_begin() -> void:
+	if _blocked():
+		return
+	var delay := maxf(0.0, float(DB.balance.get_value("reels.visit.delay_s", 0.0)))
+	var offer := not Run.years_sys.wearable().is_empty()
+	phase = SHOW if offer else IDLE
+	wait = DB.balance.s_to_ticks(delay)
+	EventBus.emit(&"controller_visit", {"cells": cells.duplicate(), "spin_n": spin_n, "offer": offer,
+		"delay_s": delay if offer else 0.0})
+	if not offer:
+		EventBus.emit(&"shackle_skipped", {"stage": 0, "n": 1, "reason": "pool_empty", "source": SOURCE})
+
+
+func _finish() -> void:
+	phase = IDLE
+	Run.years_sys.open_visit_offer()  # od tej chwili pauza shackles
+
+
+## Snapshot reels.visit.
+func to_json() -> Dictionary:
+	return {"phase": phase, "cells": cells.duplicate() if active() else [], "left_s": DB.balance.ticks_to_s(wait)
+		if phase == SHOW else 0.0}

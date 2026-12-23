@@ -141,6 +141,10 @@ func _on_cue(n: StringName, d: Dictionary) -> void:
 				if p.near_slow and c == int(p.near["col"]):  # „prawie trafione”: trafienie mocniej, pudło – szarpnięcie
 					amp = 7.0 if bool(p.near["hit"]) else 4.0
 				_imp.append(Vector4(grid.play_time(), amp, 0.12, 1.0))
+				# zapowiedź bonusu: symbol bonusu na kolejnym bębnie od lewej – 1., 2., 3. coraz ciężej (zestaw v3)
+				var tease := ReelSfx.tease_level(p.grid, c, ReelSystem.cols(), ReelSystem.bonus_trigger_sym())
+				if tease > 0 and str(p.payload.get("mode", "normal")) != "bonus":
+					sfx.play("reel_bonus_tease_%d" % tease)
 		&"show":
 			var sh: Dictionary = d["show"]
 			if p != null and p.bonus_entry:
@@ -149,6 +153,7 @@ func _on_cue(n: StringName, d: Dictionary) -> void:
 			if not (sh.get("wild_cells", []) as Array).is_empty():
 				sfx.play("reel_wild")  # Pieczęć (wild) na linii (dźwięk v2, 21.12.2026)
 			if p != null:
+				sfx.play("reel_win_tier_%d" % p.tier, ReelPlay.SND_PREROLL_S)  # warstwa wielkości wygranej (zestaw v3)
 				_imp.append(Vector4(float(sh["t0"]), [4.0, 4.0, 5.0, 6.0][p.tier], 0.30, 0.0))
 		&"total":
 			if p == null:

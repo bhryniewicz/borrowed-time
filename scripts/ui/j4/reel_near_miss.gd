@@ -43,8 +43,7 @@ const DIM_CELL := 0.55  # przygaszenie stojących pól bez symbolu bonusu
 const PULSE_HZ := Vector2(1.8, 4.2)  # tętno symboli: początek → koniec
 const PULSE_SCALE := 0.07
 const GLOW_PX := 3.0
-const RIM_PAD := 24.0
-const FRAME_W := 3.0
+const WAVE_LAG := 0.22  # trafienie: opóźnienie błysku szczeliny na każde pole odległości od linii (część błysku)
 const EYE_RAYS: Array[float] = [-1.1, -0.4, 0.35, 1.05]
 const DIM_BOTTOM := 610.0  # od tej wysokości (px panelu) przygaszenie zanika – timer czytelny, zasoby i zakładki bez
 const DIM_FADE := 110.0
@@ -52,6 +51,8 @@ const DIM_FADE := 110.0
 const SND_SPIN := "reel_spin"
 const SND_TICK := "tick"
 const SND_SIGH := "folder_locked"
+const SND_STOP_TENSE := "reel_stop_tense"  # uderzenie w SND_STOP_LEAD_S pliku (tools/audio/gen_reel_sfx.py)
+const SND_MISS := "reel_near_miss"
 const HUSH_AFTER_S := 0.24  # szum bębnów cichnie tyle po zatrzymaniu przedostatniego
 const SND_STOP_FILE_S := 1.80  # stuk trzeciego bębna w pliku reel_spin
 const SND_STOP_LEAD_S := 0.08
@@ -286,9 +287,10 @@ func _sound() -> void:
 			var u := tension()
 			sfx.play(SND_TICK, 0.0, lerpf(TICK_PITCH.x, TICK_PITCH.y, u), lerpf(TICK_DB.x, TICK_DB.y, u))
 		_row = maxi(_row, row)
-	if _t >= stop - SND_STOP_LEAD_S and _once(&"stop"):
+	# zestaw v3 (ReelSfx `reel_set`): własny ciężki stop i własny „zawód”; brak wpisu – stare zastępcze dźwięki
+	if _t >= stop - SND_STOP_LEAD_S and _once(&"stop") and not sfx.play(SND_STOP_TENSE):
 		sfx.play(SND_SPIN, SND_STOP_FILE_S - SND_STOP_LEAD_S)
-	if _t >= stop and not bool(_play.near["hit"]) and _once(&"sigh"):
+	if _t >= stop and not bool(_play.near["hit"]) and _once(&"sigh") and not sfx.play(SND_MISS):
 		sfx.play(SND_SIGH, 0.0, SIGH_PITCH, SIGH_DB)
 
 
@@ -335,18 +337,7 @@ func _draw_dim(ci: Control) -> void:
 	var have := _have()
 	for i in ReelGrid.COLS * ReelGrid.ROWS:
 		if i % ReelGrid.COLS != int(_play.near["col"]) and not have.has(i):
-			ci.draw_colored_polygon(_cell_shape(i), Color(Pal.VOID_DEEP, DIM_CELL * v))
-
-
-## Okno pola ze ściętymi rogami (jak maska ReelGrid).
-func _cell_shape(i: int) -> PackedVector2Array:
-	var r := grid.cell_rect(i)
-	var k := ReelGrid.CHAMFER
-	var a := r.position
-	var b := r.end
-	return PackedVector2Array([Vector2(a.x + k, a.y), Vector2(b.x - k, a.y), Vector2(b.x, a.y + k),
-		Vector2(b.x, b.y - k), Vector2(b.x - k, b.y), Vector2(a.x + k, b.y), Vector2(a.x, b.y - k),
-		Vector2(a.x, a.y + k)])
+			ReelCellShape.draw(ci, i, ReelCellShape.Part.FILL, Color(Pal.VOID_DEEP, DIM_CELL * v))
 
 
 ## Poświata pól i oczy czaszki ramy (pod symbolami).
@@ -357,14 +348,13 @@ func _draw_light(ci: Control) -> void:
 	var u := tension()
 	var pl := _pulse()
 	for i in _lit():
-		var r := grid.cell_rect(i)
-		SoftLight.disc(ci, r.get_center(), r.size.x * 0.72, Color(Pal.BLOOD, v * (0.18 + 0.30 * pl)))
-		SoftLight.rim(ci, r, RIM_PAD, Color(Pal.BLOOD, v * (0.35 + 0.40 * pl)))
+		ReelCellShape.draw(ci, i, ReelCellShape.Part.FILL, Color(Pal.BLOOD, v * (0.12 + 0.20 * pl)))
+		ReelCellShape.light(ci, i, Color(Pal.BLOOD, v * (0.45 + 0.50 * pl)))
 	if not _play.near_slow:
 		return
 	if _t < _stop():
 		for i: int in _play.near["targets"]:
-			SoftLight.rim(ci, grid.cell_rect(i), RIM_PAD * 0.8, Color(Pal.BLOOD, v * (0.15 + 0.45 * u * pl)))
+			ReelCellShape.light(ci, i, Color(Pal.BLOOD, v * (0.20 + 0.60 * u * pl)))
 	var eye := v * (0.35 + 0.65 * u) * (0.85 + 0.15 * pl)
 	for k in ReelHud.EYES.size():
 		var e: Vector2 = ReelHud.EYES[k]
@@ -395,26 +385,21 @@ func _draw_symbols(sil: bool) -> void:
 			ci.draw_texture_rect(tex, Rect2(p + Vector2.from_angle(TAU * k / 8.0) * GLOW_PX, sz), false, col)
 
 
-## Ramki (UI): symbole, które już są, i pola, na które czekamy.
+## Obwódki po krawędzi kamienia (UI): symbole, które już są, i pola, na które czekamy.
 func _draw_ui(ci: Control) -> void:
 	var v := level()
 	if _play == null or v <= 0.3:
 		return
 	var on := Settings.reduce_motion or _pulse() >= 0.5
 	for i in _lit():
-		_frame(ci, i, Pal.BONE if on else Pal.BLOOD)
+		ReelCellShape.frame(ci, i, Pal.BONE if on else Pal.BLOOD)
 	if not _play.near_slow or _t < _stop():
 		for i: int in _play.near["targets"]:
-			_frame(ci, i, Pal.BLOOD if on else Pal.SCAB)
+			ReelCellShape.frame(ci, i, Pal.BLOOD if on else Pal.SCAB)
 
 
-func _frame(ci: Control, i: int, col: Color) -> void:
-	var r := grid.cell_rect(i).grow(2.0)
-	ci.draw_rect(r.grow(1.0), Pal.INK, false, 1.0)
-	ci.draw_rect(r.grow(1.0 - FRAME_W * 0.5), col, false, FRAME_W)
-
-
-## Trafienie: błysk mocniejszy niż zwykłe zatrzymanie bębna – okno, pola linii i rozchodząca się rama.
+## Trafienie: błysk mocniejszy niż zwykłe zatrzymanie bębna – kamienie linii, a szczelinami między wszystkimi
+## kamieniami rozchodzi się od nich fala światła.
 func _draw_flash(ci: Control) -> void:
 	if _play == null or not _play.near_slow or not bool(_play.near["hit"]):
 		return
@@ -423,10 +408,19 @@ func _draw_flash(ci: Control) -> void:
 		return
 	var u := d / HIT_FLASH_S
 	var f := (1.0 - u) * (1.0 - u)
-	var win := grid.grid_rect()
-	ci.draw_rect(win, Color(Pal.BONE, 0.38 * f))
-	SoftLight.rim(ci, win, 60.0, Color(Pal.BLOOD, f))
+	var lit: Array[int] = []
 	for i: int in _have() + (_play.near["targets"] as Array):
 		if str(_play.grid[i]) == str(_play.near["sym"]):
-			ci.draw_colored_polygon(_cell_shape(i), Color(Pal.BONE, 0.75 * f))
-	ci.draw_rect(win.grow(8.0 + 34.0 * u), Color(Pal.BONE, 0.9 * f), false, 4.0)
+			lit.append(i)
+	for i in ReelGrid.COLS * ReelGrid.ROWS:
+		if lit.has(i):
+			ReelCellShape.draw(ci, i, ReelCellShape.Part.FILL, Color(Pal.BONE, 0.75 * f))
+			ReelCellShape.light(ci, i, Color(Pal.BONE, 0.9 * f))
+			continue
+		ReelCellShape.draw(ci, i, ReelCellShape.Part.FILL, Color(Pal.BONE, 0.30 * f))
+		var far := ReelGrid.ROWS + ReelGrid.COLS
+		for j in lit:
+			far = mini(far, absi(i % ReelGrid.COLS - j % ReelGrid.COLS) + absi(i / ReelGrid.COLS - j / ReelGrid.COLS))
+		var w := clampf((u - WAVE_LAG * float(far - 1)) / (1.0 - WAVE_LAG * float(far - 1)), 0.0, 1.0)
+		if w > 0.0:
+			ReelCellShape.light(ci, i, Color(Pal.BLOOD.lerp(Pal.BONE, 1.0 - w), (1.0 - w) * (1.0 - w)))

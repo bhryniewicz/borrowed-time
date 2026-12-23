@@ -26,7 +26,7 @@ var state := &"empty"
 var cells := 0  # 0 – wnęka rodzaju, 1/2/4 – gniazdo Piwnicy
 var count := 0
 var lack := &""  # ikona brakującej waluty; &"slot" – brak gniazd
-var crystal := &"":  # kryształ w gnieździe Maszyny – osobny węzeł (rysunek dobiera UiAssets)
+var crystal := &"":  # kryształ w gnieździe Maszyny – osobny węzeł (ukryty: SHOW_CRYSTALS_ON_MACHINE)
 	set(v):
 		if v == crystal:
 			return
@@ -34,7 +34,7 @@ var crystal := &"":  # kryształ w gnieździe Maszyny – osobny węzeł (rysune
 		if _gem != null:
 			_gem.queue_free()
 			_gem = null
-		if v != &"" and cells > 0:
+		if v != &"" and cells > 0 and MachineView.SHOW_CRYSTALS_ON_MACHINE:
 			_gem = UiAssets.boxed(StringName("icon_crystal_%s" % v), GEM.size)
 			_gem.position = Vector2(size.x - GEM.position.x, GEM.position.y)
 			add_child(_gem)

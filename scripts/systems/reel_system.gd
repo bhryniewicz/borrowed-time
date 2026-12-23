@@ -7,6 +7,8 @@
 # Wyplaty: Krew/Dusze przez Run.earn (currency_changed), piasek przez Hourglass.add_sand (sand_added) – zrodlo "reels".
 # Moc klasy (czaszka; ReelClassPower w polu class_power, akcja reels_class_power): uzbrojone efekty rozlicza
 # spin_normal (_armed_effect), Cofnij beben – _respin. Opis regul: scripts/systems/reel_class_power.gd.
+# Goraca seria (Hazardzista; ReelHotStreak w polu hot): premia do wyplaty zwyklego spinu – reels_spun.hot_streak.
+# Symbol "visit" (kontroler; ControllerVisit, Run.years_sys.visit): 1 na siatce = wizyta i wybor rozporzadzenia.
 # Logika natychmiastowa (animacja, blokada wajchy i dzwieki – UI). Nie tickuje (poza Run.systems).
 # Wszystkie liczby: DB.balance reels.* (ROBOCZE). Zdarzenie reels_spun.
 # Maszyna bonusowa (reels.bonus, zyczenie autora 16.12.2026): zwykly spin z trafiona linia 3×
@@ -25,8 +27,10 @@
 # (reels_survivor_pending); w trybie bonus najpierw bonus (wybor wylaczony – reels_bonus_first). Gdy przy spinie
 # zadna z 3 opcji nie jest dostepna, Ocalony zamienia sie w Dusze (reels.survivor.souls_value; reels_spun
 # .survivor_routed "souls") – bez martwego punktu; to samo dla zaleglych, gdy opcje zgasly (pull_lever wtedy wlaczone).
-# Pauzy piasku (logika, ReelPause.sync po kazdej zmianie): tryb bonus -> Hourglass.PAUSE_REELS_BONUS, czekajacy
-# Ocalony (survivor_pending > 0) -> PAUSE_REELS_SURVIVOR; UI doklada tylko wlasne pauzy animacji (*_ANIM).
+# Piasek (decyzja autora 23.12.2026): automat NIGDY nie zatrzymuje czasu – krecenie, pokaz wygranej, „prawie trafione”
+# i caly bonus kosztuja czas, zeby licznik nie zdradzal wyniku. Pauza jest tylko przy decyzji: druki losu Ocalonego
+# na ekranie (UI, Hourglass.PAUSE_REELS_SURVIVOR_ANIM) i oferta rozporzadzen (YearsSystem, powod shackles).
+# Pomijanie animacji: flaga reels_skip_anim (stats.json) -> snapshot reels.skip_anim; czyta ja UI, zasad nie zmienia.
 # Okrzyki nad automatem (kontrakt art/anim_v3/reels_bonus_src/okrzyki/README.md „Eskalacja”; UI nie liczy regul):
 # streak = zwykle spiny z wygrana pod rzad (pusty zeruje, bonus nie rusza); shout_for() -> shout_tier 0–4,
 # shout_mult (pieczec ×N, 0 = brak), shout_mult_src (skad mult: streak|payout, "" = brak), shout_streak.
@@ -42,6 +46,8 @@ const MODE_BONUS := "bonus"
 ## Nagroda bonusu: darmowe odblokowanie schematu (SchematicSystem.grant, zrodlo reels).
 const RES_SCHEMATIC := "schematic"
 const ACTION_PULL: StringName = &"pull_lever"
+## Flaga: UI pomija animacje automatu (przyszly perk; snapshot reels.skip_anim).
+const FLAG_SKIP_ANIM: StringName = &"reels_skip_anim"
 ## kind akcji pull_lever – boty go pomijaja (BotBase.allow_reels), wiec automat nie zmienia przebiegu symulacji.
 const KIND: StringName = &"reels"
 const WHY_DISABLED: StringName = &"reels_disabled"
@@ -104,6 +110,8 @@ var streak: int = 0
 var last_shout: Dictionary = _no_shout()
 ## Moc klasy (czaszka nad bebnami; akcja reels_class_power; snapshot reels.class_power).
 var class_power: ReelClassPower = ReelClassPower.new()
+## Goraca seria (tylko postac z cecha reels_hot_streak; snapshot reels.hot_streak).
+var hot: ReelHotStreak = ReelHotStreak.new()
 
 
 static func enabled() -> bool:
@@ -118,6 +126,11 @@ static func rows() -> int:
 	return int(DB.balance.get_value("reels.rows", 0))
 
 
+## Czy UI ma pomijac animacje automatu (stat reels_skip_anim, baza reels.skip_anim).
+static func skip_anim() -> bool:
+	return Run.effects != null and Run.effects.has_flag(FLAG_SKIP_ANIM)
+
+
 ## Koszt spinu w sekundach piasku.
 static func cost_sand_s() -> float:
 	return maxf(0.0, float(DB.balance.get_value("reels.cost_sand", 0.0)))
@@ -130,6 +143,12 @@ static func symbol_ids() -> Array[String]:
 		if s is Dictionary:
 			out.append(str((s as Dictionary).get("id", "")))
 	return out
+
+
+## Symbole tasmy dla UI (snapshot reels.symbols): bez kontrolera – UI wypelnia nimi krecace sie bebny i siatke startowa
+## po rowno, wiec rzadki symbol wygladalby na czesty. Wylosowany kontroler jest w reels_spun.grid.
+static func _tape_ids() -> Array[String]:
+	return symbol_ids().filter(func(id: String) -> bool: return not ControllerVisit.is_visit_sym(id))
 
 
 ## Wagi symboli (kolejnosc jak symbol_ids).
@@ -236,8 +255,10 @@ func can_spin() -> Dictionary:
 		return {"ok": false, "why": WHY_DISABLED}
 	if mode == MODE_BONUS:
 		return {"ok": true, "why": &""}
-	if survivor_pending > 0 and _any_survivor_option():
+	if survivor_waiting():
 		return {"ok": false, "why": WHY_SURVIVOR_PENDING}
+	if Run.years_sys.visit.active():
+		return {"ok": false, "why": ControllerVisit.WHY_VISIT}
 	var cost_s := 0.0 if class_power.armed == ReelClassPower.FX_FREE_SPIN else cost_sand_s()
 	if Run.sand_ticks <= DB.balance.s_to_ticks(cost_s):
 		return {"ok": false, "why": WHY_NO_SAND}
@@ -282,23 +303,28 @@ func spin_normal() -> Dictionary:
 	var cp := _armed_effect(fx, cost_s)
 	spins += 1
 	streak = streak + 1 if not last_wins.is_empty() else 0
+	var hs := hot.on_spin(total_of(last_wins), not last_wins.is_empty(), streak)
+	for k: String in hs.get("extra", {}):
+		last_total[k] += hs["extra"][k]
 	var triggered := bonus_triggered_by(last_wins)
 	last_shout = shout_for(last_wins, last_tier, triggered, streak)
 	if triggered:
 		mode = MODE_BONUS
 		bonus_spins_left = bonus_spins_cfg()
 	_add_survivors(_survivors_in(last_wins), routed)
-	ReelPause.sync(self)
 	var payload := {
 		"grid": grid.duplicate(), "lines": hit_lines.duplicate(), "spin_n": spins, "wins": last_wins.duplicate(true),
 		"total": last_total.duplicate(), "tier": last_tier, "cost": {RES_SAND: cost_s}, "mode": MODE_NORMAL,
 		"bonus_triggered": triggered, "bonus_spins": bonus_spins_left, "survivor_pending": survivor_pending,
 		"survivor_routed": routed, "trigger_sym": _trigger_sym_of(last_wins) if triggered else "",
 		"streak": streak, "wild_cells": ReelWild.cells_of(last_wins),
+		"visit_cells": ControllerVisit.cells_in(grid, cols()),
 	}
 	payload.merge(last_shout)
 	if not cp.is_empty():
 		payload["class_power"] = cp
+	if not hs.is_empty():
+		payload["hot_streak"] = hs.duplicate(true)
 	EventBus.emit(&"reels_spun", payload)
 	_pay(last_total)
 	if not cp.is_empty():
@@ -307,6 +333,8 @@ func spin_normal() -> Dictionary:
 			Hourglass.add_sand(DB.balance.s_to_ticks(refund), ReelClassPower.SOURCE)
 		class_power.resolved(fx, cp)
 	class_power.on_spin(last_wins, fx)
+	hot.announce(hs)
+	Run.years_sys.visit.request(payload["visit_cells"], spins)
 	return payload.duplicate(true)
 
 
@@ -389,7 +417,6 @@ func _respin(reel: int) -> Dictionary:
 		bonus_spins_left = bonus_spins_cfg()
 	var routed: Array = []
 	_add_survivors(_survivors_in(last_wins) - old_surv, routed)
-	ReelPause.sync(self)
 	var cp := {"id": ReelClassPower.char_id(), "effect": ReelClassPower.FX_RESPIN, "reel": col, "paid": paid}
 	var payload := {
 		"grid": grid.duplicate(), "lines": hit_lines.duplicate(), "spin_n": spins, "wins": last_wins.duplicate(true),
@@ -398,12 +425,14 @@ func _respin(reel: int) -> Dictionary:
 		"survivor_pending": survivor_pending, "survivor_routed": routed,
 		"trigger_sym": _trigger_sym_of(last_wins) if triggered else "", "streak": streak, "respin": true,
 		"respin_reel": col, "class_power": cp, "wild_cells": ReelWild.cells_of(last_wins),
+		"visit_cells": ControllerVisit.cells_in(grid, c, col),
 	}
 	payload.merge(last_shout)
 	EventBus.emit(&"reels_spun", payload)
 	_pay(paid)
 	class_power.resolved(ReelClassPower.FX_RESPIN, {"reel": col, "grid": grid.duplicate(), "paid": paid,
 		"full_total": last_total.duplicate(), "old_total": old_total})
+	Run.years_sys.visit.request(payload["visit_cells"], spins)
 	return payload.duplicate(true)
 
 
@@ -453,13 +482,15 @@ func _survivor_preview(target: String) -> Dictionary:
 ## Stan do snapshot() (typy JSON). Opcje wyboru Ocalonego – tylko akcje reels_survivor_pick (actions()).
 func to_json() -> Dictionary:
 	return {
-		"enabled": enabled(), "cols": cols(), "rows": rows(), "symbols": symbol_ids(), "lines": line_defs(),
+		"enabled": enabled(), "cols": cols(), "rows": rows(), "symbols": _tape_ids(), "lines": line_defs(),
 		"grid": grid.duplicate(), "hit_lines": hit_lines.duplicate(), "spins": spins, "cost_sand": cost_sand_s(),
 		"last_wins": last_wins.duplicate(true), "last_total": last_total.duplicate(), "last_tier": last_tier,
 		"mode": mode, "bonus_spins_left": bonus_spins_left, "bonus_symbols": bonus_symbol_ids(),
 		"bonus_spin_n": bonus_spin_n, "last_bonus": last_bonus.duplicate(true),
 		"survivor_pending": survivor_pending,
 		"streak": streak, "class_power": class_power.to_json(),
+		"hot_streak": hot.to_json(streak), "visit": Run.years_sys.visit.to_json(),
+		"skip_anim": skip_anim(),
 	}.merged(last_shout)
 
 
@@ -554,6 +585,11 @@ static func _any_survivor_option() -> bool:
 	return false
 
 
+## Ocalony czeka na wybor, ktory da sie zrobic (blokuje wajche i wizyte kontrolera).
+func survivor_waiting() -> bool:
+	return survivor_pending > 0 and _any_survivor_option()
+
+
 static func survivor_souls_value() -> int:
 	return maxi(0, int(DB.balance.get_value("reels.survivor.souls_value", 0)))
 
@@ -577,7 +613,6 @@ func pick_survivor(target: String) -> Dictionary:
 		var r := Run.helpers.recruit(s, _helper_class(target))
 		p["helper"] = int(r.get("helper", -1))
 	p["pending"] = survivor_pending
-	ReelPause.sync(self)
 	EventBus.emit(&"reels_survivor_picked", p.duplicate(true))
 	return p
 
@@ -756,7 +791,6 @@ func spin_bonus() -> Dictionary:
 	bonus_spins_left = maxi(0, bonus_spins_left - 1)
 	if bonus_spins_left == 0:
 		mode = MODE_NORMAL
-	ReelPause.sync(self)
 	last_bonus = {
 		"grid": g.duplicate(), "prizes": prizes, "total": total, "triple": triple, "jackpot": jackpot,
 		"spins_left": bonus_spins_left, "spin_n": bonus_spin_n, "mode": MODE_BONUS, "big": jackpot,

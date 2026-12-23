@@ -144,7 +144,14 @@ func _input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	# nad elementami Piwnicy z z_index (np. kropki czaszki ramy), ale pod ekranem otwartym z menu (Ustawienia)
-	z_index = Z_TOP if _is_top() else 0
+	var top := _is_top()
+	z_index = Z_TOP if top else 0
+	if _plate != null and _plate.visible != top:  # Ustawienia mają własny sztandar i napisy – te znikają
+		_plate.visible = top
+		if top:
+			for r in _rows:
+				if r.name == &"Settings":
+					r.grab_focus()
 	if _t < 1.0:
 		_t = 1.0 if IN_S <= 0.0 else minf(1.0, _t + delta / IN_S)
 		_apply_t()
