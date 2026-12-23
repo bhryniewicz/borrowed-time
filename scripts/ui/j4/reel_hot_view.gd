@@ -26,7 +26,8 @@ const MULT_POP: Array[int] = [56, 48, 40]  # rozmiary liczby po zmianie (klatka 
 const ICON := 24.0
 ## ogień: podstawa i zakres nad progiem, wysokość (komórki) na stopień
 const FIRE := Rect2(108, 579, 303, 0)
-const FIRE_H: Array[float] = [0.0, 3.0, 5.0, 7.0, 10.0]
+const FIRE_H: Array[float] = [0.0, 4.0, 7.0, 10.0, 13.0]
+const TONGUE := 5  # odstęp języków ognia (komórki)
 const HEATS := 4  # stopnie wyglądu; więcej stopni w danych rozkłada się na te cztery
 ## szczeliny pionowe (x), którymi lecą iskry
 const GAPS: Array[float] = [108.0, 207.0, 306.0, 408.0]
@@ -41,8 +42,10 @@ const END_S := 2.6
 const SMOKE_S := 1.5
 const LAMP_S := 0.35  # błysk zapalanego żarnika
 const HIDE_S := 0.25
+const SEAM_FLAT := 0.75
+const SEAM_LIGHT := 0.45
 const SHOW_DIM := 0.55  # żar słabszy w czasie pokazu linii – symbole ważniejsze
-const SMOKE_N := 26
+const SMOKE_N := 18
 const BURST_N := 22
 
 const SND_START := "hot_start"
@@ -89,7 +92,8 @@ func _init() -> void:
 func _ready() -> void:
 	var add := CanvasItemMaterial.new()
 	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	_layer("Heat", _draw_heat, add)
+	_layer("Seams", _draw_heat.bind(SEAM_FLAT), null)  # płaska barwa w szczelinie, na niej światło
+	_layer("Heat", _draw_heat.bind(SEAM_LIGHT), add)
 	_layer("Fire", _draw_fire, null)
 	_layer("Plaque", _draw_plaque, null)
 	_hit = Control.new()
@@ -112,7 +116,7 @@ func _layer(n: String, f: Callable, mat: Material) -> void:
 	l.size = ReelGrid.LAYER_SIZE
 	l.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	l.material = mat
-	l.draw.connect(f.bind(l))
+	l.draw.connect(func() -> void: f.call(l))
 	add_child(l)
 	_layers.append(l)
 
@@ -246,26 +250,26 @@ static func _h(a: int, b: int) -> float:
 
 # --- żar w szczelinach ---
 
-func _draw_heat(ci: Control) -> void:
+func _draw_heat(ci: Control, gain: float) -> void:
 	if _heat <= 0:
 		return
 	var c: Array = COLS[_heat]
 	var dim := SHOW_DIM if grid != null and grid.busy() and not grid.spinning else 1.0
 	var flash := 0.0
-	if _fx == Fx.START or _fx == Fx.STEP:
+	if (_fx == Fx.START or _fx == Fx.STEP) and gain == SEAM_LIGHT:
 		flash = 0.0 if _still() else 1.0 - clampf(_fx_t / 0.4, 0.0, 1.0)
 	for i in ReelGrid.COLS * ReelGrid.ROWS:
 		var row := i / ReelGrid.COLS
-		var k := _row_k(row) * dim * _vis
+		var k := _row_k(row) * dim * _vis * gain
 		if k <= 0.0:
 			continue
 		var fl := 1.0 if _still() else 0.78 + 0.22 * _h(i * 7 + 1, _step() / 2)
 		ReelCellShape.draw(ci, i, ReelCellShape.Part.HALO, Color(c[0], k * fl))
 		ReelCellShape.draw(ci, i, ReelCellShape.Part.GLOW, Color(c[1], k * fl))
 		if _heat >= HEATS:
-			ReelCellShape.draw(ci, i, ReelCellShape.Part.EDGE, Color(Pal.BONE_SHADE, k * (fl - 0.4)))
+			ReelCellShape.draw(ci, i, ReelCellShape.Part.EDGE, Color(Pal.BONE_SHADE, k * (fl - 0.2)))
 		if flash > 0.0:
-			ReelCellShape.light(ci, i, Color(Pal.BONE, 0.7 * flash * k))
+			ReelCellShape.light(ci, i, Color(Pal.BONE, 1.5 * flash * k))
 
 
 # --- ogień, iskry, dym ---
@@ -288,18 +292,28 @@ func _draw_fire(ci: Control) -> void:
 		_burst(ci)
 
 
-## Języki ognia: kolumny komórek, trzy płaskie odcienie.
+## Języki ognia: trójkąty komórek, każdy liże w swoim rytmie; trzy płaskie odcienie od zewnątrz do rdzenia.
 func _flames(ci: Control, h: float) -> void:
 	var c: Array = COLS[_heat]
 	var f := _step()
-	for x in int(FIRE.size.x / PX):
-		var wave := 0.5 + 0.5 * sin(float(x) * 0.62 + float(f) * 0.55) * cos(float(x) * 0.23 - float(f) * 0.31)
-		var n := roundi(h * (0.25 + 0.55 * wave + 0.35 * (_h(x / 2, f) - 0.35)))
-		if n <= 0:
-			continue
+	var n := int(FIRE.size.x / PX)
+	var tall: Array[float] = []
+	tall.resize(n)
+	tall.fill(1.0)
+	for j in n / TONGUE + 1:
+		var beat := f / 2 + int(_h(j, 41) * 7.0)  # zmiana kształtu co 2 klatki, nie wszystkie naraz
+		var top := h * (0.35 + 0.65 * _h(j * 5 + 2, beat)) * (1.0 if f % 2 == 0 else 0.88)
+		var mid := float(j * TONGUE) + 3.0 * _h(j, 42)
+		var half := 2.5 + 2.0 * _h(j, 43)
+		var lean := (_h(j, beat + 9) - 0.5) * 2.0
+		for x in range(maxi(0, int(mid - half)), mini(n, int(mid + half) + 2)):
+			var d := absf(float(x) - mid - lean * 0.5) / half
+			if d < 1.0:
+				tall[x] = maxf(tall[x], top * (1.0 - d * d))
+	for x in n:
 		var at := FIRE.position + Vector2(float(x) * PX, 0.0)
-		for part: Array in [[c[2], n], [c[3], int(n * 0.65)], [c[4], int(n * 0.3)]]:
-			var cells := int(part[1])
+		for part: Array in [[c[2], tall[x]], [c[3], tall[x] * 0.7 - 1.0], [c[4], tall[x] * 0.4 - 1.5]]:
+			var cells := roundi(float(part[1]))
 			if cells > 0:
 				_cell(ci, at - Vector2(0, float(cells) * PX), part[0], 1.0, float(cells))
 
@@ -332,27 +346,45 @@ func _burst(ci: Control) -> void:
 		_cell(ci, p, Pal.BONE if u < 0.3 else (c[3] if u < 0.7 else c[2]), big, big)
 
 
-## Dym po zgaszeniu: kłęby z komórek, znikają przez dither.
+## Dym po zgaszeniu: kłęby (trzy koła komórek, jaśniejsze z lewej-góry), rosną, unoszą się i giną przez dither.
 func _smoke(ci: Control) -> void:
 	for i in SMOKE_N:
-		var t := _fx_t - 0.35 * _h(i, 21)
+		var t := _fx_t - 0.45 * _h(i, 21)
 		var life := SMOKE_S * (0.6 + 0.4 * _h(i, 22))
 		if t < 0.0 or t >= life:
 			continue
 		var u := t / life
-		var from := Vector2(lerpf(FIRE.position.x, FIRE.end.x, _h(i, 23)), FIRE.position.y - 12.0)
-		if i % 2 == 0:
-			from = Vector2(GAPS[int(_h(i, 24) * 3.99)], lerpf(260.0, 560.0, _h(i, 25)))
-		var p := ((from + Vector2(8.0 * sin(t * 3.0 + float(i)), -75.0 * t)) / PX).floor()
-		var r := 1.5 + 3.0 * u + 1.5 * _h(i, 26)
-		var col := Pal.FLESH_DARK if u < 0.12 else (Pal.ASH_LIGHT if u < 0.55 else Pal.PANEL)
-		for y in range(-int(r), int(r) + 1):
-			for x in range(-int(r), int(r) + 1):
-				if Vector2(x, y).length() > r or (u > 0.35 and (int(p.x) + x + int(p.y) + y) % 2 != 0):
-					continue
-				if u > 0.7 and (int(p.y) + y) % 2 != 0:
-					continue
-				ci.draw_rect(Rect2((p + Vector2(x, y)) * PX, Vector2(PX, PX)), Color(col, _vis))
+		var from := Vector2(lerpf(FIRE.position.x + 15.0, FIRE.end.x - 15.0, (float(i) + 0.5) / float(SMOKE_N)),
+			FIRE.position.y - 6.0)
+		if i % 3 == 0:
+			from = Vector2(GAPS[int(_h(i, 24) * 3.99)], lerpf(300.0, 560.0, _h(i, 25)))
+		var p := (from + Vector2(10.0 * sin(t * 2.2 + float(i)), -95.0 * t + 22.0 * t * t)) / PX
+		_puff(ci, p.floor(), 2.0 + 3.5 * sqrt(u), u, i)
+
+
+func _puff(ci: Control, p: Vector2, r: float, u: float, salt: int) -> void:
+	var balls: Array[Vector3] = [Vector3(0, 0, r)]  # x, y, promień (komórki)
+	for k in 2:
+		var side := -1.0 if k == 0 else 1.0
+		balls.append(Vector3(side * r * (0.7 + 0.4 * _h(salt, 31 + k)), r * (0.5 * _h(salt, 33 + k) - 0.1), r * 0.7))
+	var reach := ceili(r * 2.0)
+	for y in range(-reach, reach + 1):
+		for x in range(-reach, reach + 1):
+			var lit := false
+			var inside := false
+			for b in balls:
+				var d := Vector2(float(x) - b.x, float(y) - b.y)
+				if d.length() <= b.z:
+					inside = true
+					lit = lit or d.y + d.x * 0.4 < -b.z * 0.4
+			var at := p + Vector2(x, y)
+			var odd := (int(at.x) + int(at.y)) % 2 != 0
+			if not inside or (u > 0.45 and odd) or (u > 0.72 and int(at.y) % 2 != 0):
+				continue
+			var col := Pal.ASH_LIGHT if lit else Pal.PANEL
+			if u < 0.15:
+				col = Pal.FLESH_DARK if lit else Pal.ASH_LIGHT
+			ci.draw_rect(Rect2(at * PX, Vector2(PX, PX)), Color(col, _vis))
 
 
 # --- tabliczka ---
@@ -396,7 +428,7 @@ func _draw_plaque(ci: Control) -> void:
 	var parts := _parts()
 	var lamps := int(shown["wins_needed"]) if _fx != Fx.END else 0
 	var left := (lamps + 1) / 2
-	var w := PAD * 2.0 + float(lamps) * LAMP
+	var w := PAD * 2.0 + float(lamps) * LAMP + (PAD if lamps > 0 else 0.0)
 	for p in parts:
 		w += _part_w(p) + PAD
 	w = ceilf(w / (PX * 2.0)) * PX * 2.0
@@ -413,7 +445,7 @@ func _draw_plaque(ci: Control) -> void:
 	for i in left:
 		_draw_lamp(ci, Vector2(x, r.position.y + PX), i * 2)
 		x += LAMP
-	x += PAD * 0.5
+	x += PAD if lamps > 0 else 0.0
 	for p in parts:
 		_draw_part(ci, p, Vector2(x, r.get_center().y))
 		x += _part_w(p) + PAD

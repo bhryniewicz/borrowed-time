@@ -335,3 +335,19 @@ func test_paint_processes_only_while_painting() -> void:
 	early.paint("butcher")  # malowanie zlecone przed wejściem do drzewa też rusza
 	add_child_autofree(early)
 	assert_true(early.is_processing())
+
+
+## Cecha postaci (Gorąca seria) na dole karty zamiast notki; reszta postaci – notka.
+func test_card_shows_character_trait() -> void:
+	for c: Dictionary in GameAPI.snapshot()["characters"]:
+		var info := CharInfoBody.card()
+		add_child_autofree(info)
+		var body := CharInfoBody.body_of(info)
+		CharInfoBody.fill(body, c)
+		var row := body.get_node_or_null("Trait")
+		assert_eq(row != null, str(c.get("trait_key", "")) != "", str(c["id"]))
+		if row == null:
+			continue
+		var texts := row.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+		assert_has(texts, tr(str(c["trait_name_key"])))
+		assert_has(texts, tr(str(c["trait_key"])).format(c["trait_args"]))

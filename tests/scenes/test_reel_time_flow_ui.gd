@@ -75,7 +75,7 @@ func _look() -> Array:
 			var b := tabs.button(t[0])
 			return [b.disabled, b.active, b.dimmed, b.fresh, b.marked]),
 		res.map(func(c: Node) -> String: return (c.find_children("*", "Label", true, false)[0] as Label).text),
-		_panel.crest().charge, _panel.crest().ready_now, _panel.lever().busy]
+		_panel.crest().charge, _panel.crest().ready_now, _panel.lever().busy, _panel.hot_view().look()]
 
 
 func _tabs() -> PanelTabs:
@@ -115,6 +115,43 @@ func test_panel_looks_the_same_until_reels_stop() -> void:
 					fail_test("%s, start %s s, klatka %d: %s zamiast %s" % [k, start_s, i, got[i], want[i]])
 					break
 			GameAPI.end_life(&"test")
+
+
+## Hazardzista: przed seria (zapali sie zarnik / zacznie seria) i w serii (kolejny stopien / koniec) panel do konca
+## calego pokazu nie zdradza, czy pociagniecie wygralo.
+func test_hot_streak_looks_the_same_until_the_show_ends() -> void:
+	const WIN := [{"id": "blood", "weight": 1, "res": "blood", "amount": 6, "grade": 1}]
+	GameAPI.allow_locked = true
+	DB.balance.override("reels.bonus.spins", 0)
+	var need := ReelHotStreak.wins_needed()
+	for before: int in [0, need - 1, need, need + 1]:
+		var want: Array = []
+		for bag: Array in [MISS, WIN]:
+			GameAPI.start_life({"seed": 11, "character": &"gambler"})
+			Run.sand_ticks = DB.balance.s_to_ticks(1000.0)
+			for _i in before:
+				_pull(WIN)
+				_panel.reels().skip_play()
+				_frame()
+			for _i in 25:
+				_frame()
+			assert_eq(int(_panel.hot_view().shown["level"]), maxi(0, before - need + 1), "warunek testu")
+			var still := str(_panel.hot_view().shown)
+			_pull(bag)
+			var got: Array = []
+			while _panel.reels().busy() and got.size() < LIMIT:
+				_frame()
+				if not _panel.reels().busy():
+					break
+				assert_eq(str(_panel.hot_view().shown), still)
+				if _panel.reels().play_time() < ReelPlay.STOPS_S[2]:
+					got.append(_panel.hot_view().look())
+			assert_gt(got.size(), 10)
+			if want.is_empty():
+				want = got
+			assert_eq(str(got), str(want), "wygrane przed: %d" % before)
+			GameAPI.end_life(&"test")
+	GameAPI.allow_locked = false
 
 
 func test_bonus_marker_is_always_cleared() -> void:

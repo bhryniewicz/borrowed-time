@@ -401,7 +401,7 @@ func _start_bits() -> void:
 		var a := float(i) * 2.399
 		_bits.append({"t0": TOKEN_STEP_S * i if many else 0.0, "spread": Vector2(cos(a), sin(a)) * (26.0 + 9.0 * (i % 5)),
 			"bend": Vector2(-150.0 - 23.0 * (i % 4), 40.0 * ((i % 3) - 1)), "done": false})
-	if n == 1:  # pojedyncza nagroda schodzi z bębna – na polu zostaje sam napis
+	if n == 1 and not Settings.reduce_motion:  # pojedyncza nagroda schodzi z bębna – na polu zostaje sam napis
 		_icons[_hit].visible = false
 		_strip.render_target_update_mode = SubViewport.UPDATE_ONCE
 	sfx.play("reel_payout" if many else str(p.get("sound", "reel_payout")))
