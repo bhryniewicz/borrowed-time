@@ -35,8 +35,6 @@ const FOOT_Y := 638.0  # kreska stopki na papierze: y = 612
 const STAMP := Rect2(278, 636, 208, 118)  # przerywane pole na papierze (gen_level_orders.py)
 const STAMP_PAD := 7.0
 const STAMP_DEG := -6.0
-const DOT := 14.0
-const DOT_GAP := 6.0
 const LOCKED_DIM := 0.45  # zablokowany druk przyciemniony, na nim ciemna kłódka (autor 22.12.2026)
 const LOCK_DIM := 0.74
 const LOCK := 168.0  # `level_glyph_locked` ×LOCK_K – spina cały druk, nie samo zdjęcie
@@ -197,31 +195,14 @@ func _layer(parent: Node) -> Control:
 func _fill_head(circle: int) -> void:
 	_band = LevelPaper.rect(BAND, Color(Pal.BLOOD, 0.0))
 	_sheet.add_child(_band)
-	var dots_w := 3.0 * DOT + 2.0 * DOT_GAP
 	_head(tr("UI_FORM_COMPANY"), Pal.BONE, W, HORIZONTAL_ALIGNMENT_LEFT)
-	_head(tr("UI_LEVEL_ORDER_FMT").format({"circle": circle, "level": level}), Pal.BONE, W - dots_w - 14.0,
-		HORIZONTAL_ALIGNMENT_RIGHT)
-	var dots := _layer(_sheet)
-	dots.name = "Dots"
-	dots.draw.connect(func() -> void:
-		for k in 3:
-			var at := Vector2(X + W - dots_w + k * (DOT + DOT_GAP), BAND.get_center().y - DOT * 0.5).floor()
-			_draw_dot(dots, at, k < level))
+	_head(tr("UI_LEVEL_ORDER_FMT").format({"circle": circle, "level": level}), Pal.BONE, W, HORIZONTAL_ALIGNMENT_RIGHT)
 
 
 func _head(text: String, col: Color, w: float, align: HorizontalAlignment) -> void:
 	var l := LevelPaper.ink(text, 16, col, Rect2(X, 23, w, 24), align)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_sheet.add_child(l)
-
-
-## Pikselowa kropka na siatce 2 px: obrys zawsze, środek tylko pełnej.
-static func _draw_dot(ci: CanvasItem, at: Vector2, full: bool) -> void:
-	var s := DOT - 4.0
-	for r: Rect2 in [Rect2(2, 0, s, 2), Rect2(2, DOT - 2, s, 2), Rect2(0, 2, 2, s), Rect2(DOT - 2, 2, 2, s)]:
-		ci.draw_rect(Rect2(at + r.position, r.size), Pal.BONE)
-	if full:
-		ci.draw_rect(Rect2(at + Vector2(2, 2), Vector2(s, s)), Pal.BONE)
 
 
 func _fill_photo(circle: int) -> void:
