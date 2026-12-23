@@ -1,10 +1,11 @@
 # SurvivorForms – wybór losu Ocalonego na drukach UNDEVIL INC. (autor 21.12.2026: „mechanika wyboru z 3
 # papirusów – Alembik, Kat, Spowiednik”): przyciemnione pole gry, nagłówek (sam napis) i tyle druków
 # (SurvivorForm) obok siebie, ile opcji (SurvivorOptions). Klasa bazowa – skąd Ocalony, kiedy otworzyć i pauzę
-# określa pochodna: ReelSurvivorChoice (automat, piasek stoi). Wybór = klik w druk albo klawisz jego numeru →
-# `GameAPI.decide` w chwili uderzenia pieczątki.
-# Oś czasu: IN – przyciemnienie i druki od dołu co STAGGER_S; OPEN; PICK – stempel, odrzucone druki zjeżdżają w dół;
-# OUT – zanik. „Ogranicz ruch”: tylko przenikanie RM_FADE_S. UI nic nie liczy.
+# określa pochodna: ReelSurvivorChoice (automat, piasek stoi). Wybór = klik w dowolne miejsce druku, klawisz jego
+# numeru albo strzałki + zatwierdzenie (klawiatura / pad) → `GameAPI.decide` w chwili uderzenia pieczątki.
+# Oś czasu: IN – przyciemnienie i druki od dołu co STAGGER_S; OPEN; PICK – sam stempel, wszystkie druki leżą nieruchomo
+# (autor 23.12.2026: „tylko stempel animacją, nic więcej”); OUT – wygaszenie całego ekranu. „Ogranicz ruch”: odcisk od
+# razu, widać go PICK_RM_S, przenikanie RM_FADE_S. UI nic nie liczy.
 class_name SurvivorForms
 extends Control
 
@@ -16,8 +17,8 @@ const FORMS_TOP := 182.0  # górna krawędź druków w kadrze 1080; dół drukó
 const HEAD_Y := 44.0
 const IN_S := 0.25
 const STAGGER_S := 0.10
-const REJECT_AFTER_S := 0.10
-const PICK_S := 1.0
+const PICK_S := 1.0  # stempel i chwila z odciskiem
+const PICK_RM_S := 0.5
 const OUT_S := 0.25
 const RM_FADE_S := 0.20
 const DIM_A := 0.78
@@ -26,6 +27,7 @@ const SUB_PX := 26
 
 var state := St.HIDDEN
 var _t := 0.0
+var _cursor := -1  # druk wskazany ostatnio: strzałką albo myszą
 var _picked := ""
 var _decided := false
 var _options: Array[Dictionary] = []
@@ -81,6 +83,11 @@ func _read_options() -> Array[Dictionary]:
 	return []
 
 
+## Jeden druk opcji.
+func _new_form(o: Dictionary) -> SurvivorForm:
+	return SurvivorForm.new(o)
+
+
 ## Podpis pod nagłówkiem.
 func _sub_text() -> String:
 	return tr("UI_REEL_SURVIVOR_SUB")
@@ -105,10 +112,13 @@ func _show_forms() -> void:
 	_clear_forms()
 	_picked = ""
 	_decided = false
+	_cursor = -1
+	get_viewport().gui_release_focus()  # strzałki wybierają druk, nie przyciski pod nakładką
 	for i in _options.size():
-		var f := SurvivorForm.new(_options[i])
+		var f := _new_form(_options[i])
 		f.chosen.connect(_on_chosen)
-		f.hit.connect(_on_form_hit.bind(f))
+		f.hit.connect(_on_form_hit)
+		f.mouse_entered.connect(_point.bind(i, false))
 		f.visible = Settings.reduce_motion
 		_box.add_child(f)
 		_forms.append(f)
@@ -136,7 +146,7 @@ func _step(delta: float) -> void:
 				for f in _forms:
 					f.interactive = true
 		St.PICK:
-			if Settings.reduce_motion or _t >= PICK_S:
+			if _t >= (PICK_RM_S if Settings.reduce_motion else PICK_S):
 				_decide()
 				state = St.OUT
 				_t = 0.0
@@ -176,23 +186,13 @@ func _on_chosen(key: String) -> void:
 	for f in _forms:
 		f.interactive = false
 		if str(f.opt["key"]) == key:
-			f.move_to_front()
 			f.play(&"stamp")
 
 
-## Uderzenie pieczątki: decyzja i odrzucenie pozostałych druków.
-func _on_form_hit(f: SurvivorForm) -> void:
-	AudioHub.play("ui_lock")
+## Uderzenie pieczątki: decyzja. Pozostałe druki zostają na miejscu do wygaszenia ekranu.
+func _on_form_hit() -> void:
+	AudioHub.play("stamp_hit")
 	_decide()
-	for x in _forms:
-		if x == f:
-			continue
-		if Settings.reduce_motion:
-			x.visible = false
-			continue
-		var tw := create_tween()
-		tw.tween_interval(REJECT_AFTER_S)
-		tw.tween_callback(x.play.bind(&"withdraw"))
 
 
 func _option(key: String) -> Dictionary:
@@ -234,6 +234,40 @@ func _unhandled_key_input(e: InputEvent) -> void:
 	if i >= 0 and i < _forms.size():
 		get_viewport().set_input_as_handled()
 		_forms[i].press()
+
+
+## Wskazuje druk `i`; `sound` – ze strzałek (mysz ma własny dźwięk najechania).
+func _point(i: int, sound := true) -> void:
+	_cursor = i
+	for k in _forms.size():
+		_forms[k].hovering = k == i
+	if sound:
+		AudioHub.play("ui_hover")
+
+
+## Następny dostępny druk w stronę `dir`; bez wskazanego – pierwszy z tej strony.
+func _step_cursor(dir: int) -> void:
+	var n := _forms.size()
+	var i := _cursor if _cursor >= 0 else (-1 if dir > 0 else 0)
+	for k in n:
+		i = posmod(i + dir, n)
+		if _forms[i].available():
+			_point(i)
+			return
+
+
+func _unhandled_input(e: InputEvent) -> void:
+	if state != St.OPEN or _forms.is_empty():
+		return
+	if e.is_action_pressed(&"ui_right"):
+		_step_cursor(1)
+	elif e.is_action_pressed(&"ui_left"):
+		_step_cursor(-1)
+	elif e.is_action_pressed(&"ui_accept") and _cursor >= 0 and _forms[_cursor].hovering:
+		_forms[_cursor].press()
+	else:
+		return
+	get_viewport().set_input_as_handled()
 
 
 # --- układ i przenikanie ---

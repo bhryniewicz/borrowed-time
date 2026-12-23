@@ -3,7 +3,7 @@
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/perk_pick_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 14 -- \
 #   [--locale=pl] [--set=mix|upgrades|long] [--hover=1..3] [--motion=reduced] [--tour] [--all]
-#   --tour – film: wejście druków, najechania 1–3, wybór ulepszenia pieczątką, wyjście; potem koniec
+#   --tour – film: wejście druków, najechania 1–3, klik w środek druku 2, pieczątka, wyjście; potem koniec
 #   --all – kolejne trójki wszystkich perków z ikoną (co klatkę ALL_S), kolejność alfabetyczna; numer trójki w konsoli
 #   --docs – propozycje oznaczeń na pasku (DOCS), każdy druk z innym
 #   --field – kursor nad polem pieczątki druku --hover
@@ -58,6 +58,7 @@ func _ready() -> void:
 				_field = true
 			"--tour":
 				_tour = true
+				ProbeCursor.add_to(self, Vector2(1240, 640))
 	add_child(MAIN.instantiate())
 	_run.call_deferred()
 
@@ -94,10 +95,7 @@ func _run() -> void:
 	for n: int in [1, 3, 2]:
 		await _glide(_center(n), 0.35)
 		await _wait(0.75)
-	var b := _target(2)
-	await _glide(b, 0.35)
-	await _wait(0.35)
-	_click(b)
+	_click(_center(2))
 	await _screen.closed
 	await _wait(0.7)
 	get_tree().quit()

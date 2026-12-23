@@ -2,7 +2,7 @@
 # Bez demona i dymka – druki UNDEVIL INC. (DecreeForm) jak przy wyborze losu Ocalonego (SurvivorForms): tyle, ile kart
 # w `run.years_state.offer.cards`. U góry wpis z tytułem, uzasadnieniem i linią stanu (oko i etap Niepokoju, fala).
 # Nakładkę otwiera i zamyka Piwnica (screen_opened / screen_closed `shackle_pick`), piasek stoi (pauza `shackles`
-# z systemu). Wybór = klik w druk, klawisz numeru albo strzałki + zatwierdzenie (klawiatura / pad). Decyzja
+# z systemu). Wybór i sam stempel jako jedyna animacja – jak w SurvivorForms. Decyzja
 # `pick_shackle {shackle}` idzie dopiero po pieczątce i zaniku druków – po niej Piwnica zwalnia ten węzeł, a przy
 # kolejnym wyborze z rzędu (`shackle_offer`) druki wracają. UI tylko czyta stan i woła GameAPI.
 class_name ShacklePickScreen
@@ -20,7 +20,6 @@ const SIDE_PAD := 24.0
 var _title: Label
 var _body: Label
 var _eye: TextureRect
-var _cursor := -1  # druk wskazany klawiaturą / padem
 
 
 ## Kontrakt ekranów Piwnicy – ten bierze wszystko ze snapshotu.
@@ -78,8 +77,6 @@ func _open() -> void:
 	UiAssets.fit(_eye, ShackleBits.unrest_icon(stage, key), EYE_BOX)
 	_title.text = tr("UI_DECREE_TITLE")
 	_fill_body(tr("UI_DECREE_BODY"))
-	_cursor = -1
-	get_viewport().gui_release_focus()  # strzałki wybierają druk, nie przyciski pod nakładką
 	_show_forms()
 
 
@@ -126,25 +123,6 @@ func _new_form(o: Dictionary) -> SurvivorForm:
 	return DecreeForm.new(o)
 
 
-func _show_forms() -> void:
-	_clear_forms()
-	_picked = ""
-	_decided = false
-	for i in _options.size():
-		var f := _new_form(_options[i])
-		f.chosen.connect(_on_chosen)
-		f.hit.connect(_on_form_hit.bind(f))
-		f.mouse_entered.connect(_point.bind(i, false))
-		f.visible = Settings.reduce_motion
-		_box.add_child(f)
-		_forms.append(f)
-	_sub.text = _sub_text()
-	state = St.IN
-	_t = 0.0
-	visible = true
-	_animate()
-
-
 func _process(delta: float) -> void:
 	if state != St.HIDDEN:
 		_step(delta)
@@ -165,32 +143,6 @@ func _after_close() -> void:
 	if not bool(r.get("ok", false)):
 		push_warning("ShacklePickScreen: %s odrzucone (%s)" % [id, r])
 		_open()
-
-
-# --- klawiatura / pad ---
-
-## Wskazuje druk `i`; `sound` – z klawiatury (mysz ma własny dźwięk najechania).
-func _point(i: int, sound := true) -> void:
-	_cursor = i
-	for k in _forms.size():
-		_forms[k].hovering = k == i
-	if sound:
-		AudioHub.play("ui_hover")
-
-
-func _unhandled_input(e: InputEvent) -> void:
-	if state != St.OPEN or _forms.is_empty():
-		return
-	var n := _forms.size()
-	if e.is_action_pressed(&"ui_right"):
-		_point((_cursor + 1) % n)
-	elif e.is_action_pressed(&"ui_left"):
-		_point((_cursor - 1 + n) % n if _cursor >= 0 else n - 1)
-	elif e.is_action_pressed(&"ui_accept") and _cursor >= 0:
-		_forms[_cursor].press()
-	else:
-		return
-	get_viewport().set_input_as_handled()
 
 
 # --- układ ---

@@ -2,19 +2,23 @@
 # `--state=reel` – wybór z automatu (`survivor_pending` = 1). `--hover=i` – najechany druk, `--pick=i` – klik druku
 # po PICK_AT.
 # `--lang=pl|en`, `--rm`, `--off` – brak wolnych komór (druk Alembiku niedostępny).
+# `--cursor` – kursor na filmie, jedzie płynnie.
 # Użycie: godot --path . res://tests/scenes/survivor_forms_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 14 -- --state=reel --lang=pl
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
 const OPEN_AT := 1.0
-const PICK_AT := 2.6
+const PICK_AT := 3.4
+const REST := Vector2(1240, 640)
+const CURSOR_K := 9.0
 
 var _hover := -1
 var _pick := -1
 var _off := false
 var _t := 0.0
 var _done := 0
+var _cursor: ProbeCursor
 
 
 func _ready() -> void:
@@ -29,6 +33,8 @@ func _ready() -> void:
 			lang = v
 		elif a == "--rm":
 			Settings.reduce_motion = true
+		elif a == "--cursor":
+			_cursor = ProbeCursor.add_to(self, REST)
 		elif a == "--off":
 			_off = true
 	Save.enabled = false
@@ -65,10 +71,11 @@ func _process(delta: float) -> void:
 	var f := _forms()
 	if f == null or f.state != SurvivorForms.St.OPEN:
 		return
-	var at := _pick if _pick >= 0 and _t >= PICK_AT - 0.6 else _hover
+	var at := _pick if _pick >= 0 and _t >= PICK_AT - 0.9 else _hover
 	if at >= 0 and at < f.forms().size():
 		var s := f.forms()[at]
-		_mouse(s.get_global_transform_with_canvas() * (s.size * 0.5), false)
+		var p := s.get_global_transform_with_canvas() * (s.size * 0.5)
+		_mouse(p if _cursor == null else _cursor.toward(p, CURSOR_K, delta), false)
 	if _pick >= 0 and _done == 1 and _t >= PICK_AT:
 		_done = 2
 		var s2 := f.forms()[_pick]

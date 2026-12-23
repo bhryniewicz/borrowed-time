@@ -4,9 +4,10 @@
 # pieczątki – bez wiersza z ceną / czasem i bez PRZYJĘTO (autor 22.12.2026: „to jest nieważne”). Pismo: krój
 # dokumentów (DocFont). Opcja = słownik z SurvivorOptions – druk nie zna listy opcji; nieznana dostaje nazwę z danych
 # i puste zdjęcie. Niedostępny: druk przygaszony, a w polu pieczątki czerwony odcisk z powodem.
-# Wybór: klik w dowolne miejsce druku. Ruch: `unfold` – druk wjeżdża spod dolnej krawędzi ekranu; najechanie – druk
-# unosi się i pokazuje blady ślad pieczęci, pozostałe przygasają; `stamp` – stempel spada, w chwili uderzenia sygnał
-# `hit`, zostaje odcisk; `withdraw` – odrzucony druk zjeżdża w dół. „Ogranicz ruch” – od razu stan końcowy.
+# Wybór: klik w dowolne miejsce druku; jedyną animacją wyboru jest stempel (autor 23.12.2026) – `stamp`: spada, w chwili
+# uderzenia sygnał `hit`, zostaje odcisk, a druk ani drgnie. Wskazanie jest nieruchome: pole pieczątki zapala ramkę
+# i pokazuje blady ślad pieczęci, pozostałe druki są przygaszone. Wejście: `unfold` – druk wjeżdża spod dolnej
+# krawędzi ekranu. „Ogranicz ruch” – od razu stan końcowy.
 class_name SurvivorForm
 extends Control
 
@@ -33,14 +34,13 @@ const FIT_MIN_PX := 16
 const PHOTO_CUT := 8.0  # ramka i zszywki starej odbitki `form_photo_*` zostają poza kadrem
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
-const LIFT := 14.0  # uniesienie i cień wskazanego druku jak na drukach poziomów
-const SHADOW_UP := Vector2(14, 28)
-const LIFT_PER_S := 9.0
+const FIELD_DASH := Vector2(12, 8)  # nadruk ramki pola: kreska, przerwa (gen_work_form.py: _dashes)
+const FIELD_W := 4.0
+const FIELD_TINT := 0.1
 const UNFOLD_S := 0.34
 const FALL_S := 0.15
 const HOLD_S := 0.09
 const LIFT_S := 0.20
-const WITHDRAW_S := 0.28
 const STAMP_PAD := 7.0
 const STAMP_DEG := -6.0
 const WHY_PX := 28
@@ -56,13 +56,12 @@ var interactive := false
 var hovering := false
 ## najechany inny druk – ten przygasa
 var muted := false
-var _anim := &""  # &"unfold" | &"stamp" | &"withdraw" | &"" (spoczynek)
+var _anim := &""  # &"unfold" | &"stamp" | &"" (spoczynek)
 var _t := 0.0
 var _hit_sent := false
-var _raise := 0.0  # 0 – leży, 1 – uniesiony
-var _body: Control  # druk razem z cieniem (jazda i uniesienie)
-var _shadow: TextureRect
+var _body: Control  # druk razem z cieniem (wjazd)
 var _sheet: Control  # papier z treścią
+var _mark: Control  # ramka wskazanego pola pieczątki
 var _ghost: TextureRect
 var _tool: TextureRect
 
@@ -119,9 +118,9 @@ func _photo_texture() -> Texture2D:
 func _build() -> void:
 	var no := int(opt.get("no", 1))
 	var paper := UiAssets.texture(_sheets()[posmod(no - 1, _sheets().size())], Vector2i(SIZE))
-	_shadow = LevelPaper.art(paper, Rect2(SHADOW, SIZE))
-	_shadow.modulate = Color(Pal.VOID, SHADOW_A)
-	_sheet.add_child(_shadow)
+	var shadow := LevelPaper.art(paper, Rect2(SHADOW, SIZE))
+	shadow.modulate = Color(Pal.VOID, SHADOW_A)
+	_sheet.add_child(shadow)
 	_sheet.add_child(LevelPaper.rect(PHOTO, Pal.VOID))
 	var photo := LevelPaper.art(_photo_texture(), PIC)
 	photo.name = "Photo"
@@ -167,9 +166,29 @@ func _foot() -> void:
 	if not available():
 		_why_stamp()
 		return
+	_mark = _layer(_sheet, "Field")
+	_mark.position = FIELD.position
+	_mark.size = FIELD.size
+	_mark.draw.connect(func() -> void: draw_field(_mark))
 	_ghost = LevelPaper.stamp(FIELD.grow(-STAMP_PAD), STAMP_DEG)
 	_ghost.name = "Stamp"
 	_sheet.add_child(_ghost)
+
+
+## Wskazane pole: grubsze kreski na tych samych miejscach co nadruk i lekki tusz pod nimi.
+static func draw_field(ci: Control) -> void:
+	var r := Rect2(Vector2.ZERO, ci.size)
+	ci.draw_rect(r, Color(Pal.BLOOD, FIELD_TINT))
+	for horiz: bool in [true, false]:
+		var length := r.size.x if horiz else r.size.y
+		var n := roundi((length + FIELD_DASH.y) / (FIELD_DASH.x + FIELD_DASH.y))
+		var step := (length - FIELD_DASH.x) / (n - 1)
+		for i in n:
+			var p := roundf(i * step)
+			for q: float in [-1.0, (r.size.y if horiz else r.size.x) - FIELD_W + 2.0]:
+				var at := Vector2(p, q) if horiz else Vector2(q, p)
+				var dash := Vector2(FIELD_DASH.x, FIELD_W) if horiz else Vector2(FIELD_W, FIELD_DASH.x)
+				ci.draw_rect(Rect2(at, dash), Pal.BLOOD)
 
 
 ## Niedostępny druk: w polu pieczątki czerwony odcisk z powodem w podwójnej ramce.
@@ -255,7 +274,7 @@ func play(anim: StringName) -> void:
 		if anim == &"stamp":
 			_send_hit()
 		else:
-			_anim = &"" if anim == &"unfold" else &"gone"
+			_anim = &""
 	_apply()
 
 
@@ -267,8 +286,6 @@ func _send_hit() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
-	var up := _anim == &"stamp" or (_anim == &"" and _lit())
-	_raise = move_toward(_raise, 1.0 if up and not Settings.reduce_motion else 0.0, delta * LIFT_PER_S)
 	match _anim:
 		&"unfold":
 			if _t >= UNFOLD_S:
@@ -288,22 +305,15 @@ func _way_out() -> float:
 	if not is_inside_tree():
 		return SIZE.y
 	var g := get_global_transform_with_canvas()
-	return maxf(SIZE.y, (get_viewport_rect().size.y - g.origin.y) / maxf(0.01, g.get_scale().y) + SHADOW_UP.y)
+	return maxf(SIZE.y, (get_viewport_rect().size.y - g.origin.y) / maxf(0.01, g.get_scale().y) + SHADOW.y)
 
 
 func _apply() -> void:
 	var away := 0.0  # 0 – na miejscu, 1 – cały pod dolną krawędzią ekranu
-	match _anim:
-		&"unfold":
-			away = pow(1.0 - clampf(_t / UNFOLD_S, 0.0, 1.0), 3.0)
-		&"withdraw":
-			away = pow(clampf(_t / WITHDRAW_S, 0.0, 1.0), 2.0)
-		&"gone":
-			away = 1.0
-	_body.position = Vector2(0, roundf(away * _way_out() - LIFT * smoothstep(0.0, 1.0, _raise)))
+	if _anim == &"unfold":
+		away = pow(1.0 - clampf(_t / UNFOLD_S, 0.0, 1.0), 3.0)
+	_body.position = Vector2(0, roundf(away * _way_out()))
 	_body.visible = away < 1.0
-	if _shadow != null:
-		_shadow.position = SHADOW.lerp(SHADOW_UP, _raise)
 	var lit := _lit()
 	var dim := DIM_OFF if not available() else (DIM_OTHER if muted and _anim != &"stamp" else 0.0)
 	_sheet.modulate = LevelPaper.shade(dim)
@@ -311,6 +321,7 @@ func _apply() -> void:
 	if _ghost != null:
 		_ghost.visible = stamped or lit
 		_ghost.modulate.a = 1.0 if stamped else GHOST_A
+		_mark.visible = lit
 	_apply_tool()
 
 

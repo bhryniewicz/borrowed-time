@@ -9,10 +9,10 @@
 #   s.picked.connect(…)   # indeks oferty, w chwili uderzenia pieczątki – tu decyzja
 #   s.closed.connect(…)   # druki zniknęły – tu zdjęcie pauzy i usunięcie ekranu
 # Format oferty: nagłówek perk_pick_form.gd. Działa dla 1–3 ofert.
-# Przebieg: IN – druki wjeżdżają od dołu po kolei; OPEN – wskazany druk unosi się, wybór klikiem w pole pieczątki
-# albo klawiszem 1–3; PICK – pieczątka na wybranym, pozostałe odsuwają się na boki; OUT – wybrany zjeżdża na pasek
-# perków u dołu.
-# „Ogranicz ruch”: bez wjazdów i zjazdów, samo pojawienie się i zniknięcie.
+# Przebieg: IN – druki wjeżdżają od dołu po kolei; OPEN – wybór klikiem w dowolne miejsce druku, klawiszem 1–3 albo
+# strzałkami + zatwierdzeniem (klawiatura / pad); PICK – jedyną animacją jest pieczątka na wybranym, wszystkie druki
+# leżą nieruchomo (autor 23.12.2026); OUT – wygaszenie całego ekranu.
+# „Ogranicz ruch”: bez wjazdu, odcisk od razu, samo pojawienie się i zniknięcie.
 class_name PerkPickScreen
 extends Control
 
@@ -29,17 +29,14 @@ const DIM_S := 0.25
 const ENTER_DY := 960.0
 const ENTER_S := 0.42
 const STAGGER_S := 0.11
-const REJECT_DX := 420.0
-const REJECT_DEG := 5.0
-const REJECT_S := 0.4
-const REJECT_AFTER_S := 0.12
-const REST_S := 1.0  # wybrany druk z pieczątką zostaje na ekranie
-const LEAVE_S := 0.38
+const REST_S := 0.85  # druki z pieczątką na wybranym zostają na ekranie (razem ze spadaniem 1 s)
+const OUT_S := SurvivorForms.OUT_S
 
 var state := St.HIDDEN
 var offers: Array = []
 var _forms: Array[PerkPickForm] = []
 var _mouse := Vector2(-1, -1)
+var _cursor := -1  # wskazany druk (mysz albo strzałki)
 var _dim: ColorRect
 var _box: Control
 
@@ -52,7 +49,6 @@ func _ready() -> void:
 	_box = Control.new()
 	_box.name = "Forms"
 	_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_box.clip_contents = true  # odrzucony druk nie wjeżdża na odkryty panel
 	add_child(_box)
 	ScreenBanner.attach(self, "UI_PERK_PICK_TITLE")
 	resized.connect(_place)
@@ -68,6 +64,7 @@ func open(p_offers: Array) -> void:
 		f.queue_free()
 	_forms.clear()
 	state = St.HIDDEN
+	get_viewport().gui_release_focus()  # strzałki wybierają druk, nie przyciski pod nakładką
 	for i in offers.size():
 		var f := PerkPickForm.new()
 		f.setup(offers[i], i + 1)
@@ -79,7 +76,7 @@ func open(p_offers: Array) -> void:
 	visible = true
 	modulate.a = 1.0
 	if Settings.reduce_motion:
-		state = St.OPEN
+		_ready_to_pick()
 		return
 	state = St.IN
 	modulate.a = 0.0
@@ -90,44 +87,32 @@ func open(p_offers: Array) -> void:
 		_forms[i].position.y = y + ENTER_DY
 		tw.tween_property(_forms[i], "position:y", y, ENTER_S).set_delay(STAGGER_S * i)
 		tw.tween_callback(AudioHub.play.bind("card_flip")).set_delay(STAGGER_S * i)
-	tw.chain().tween_callback(func() -> void: state = St.OPEN)
+	tw.chain().tween_callback(_ready_to_pick)
 
 
-## Wybór druku `i` (pole pieczątki, klawisz 1–3).
+func _ready_to_pick() -> void:
+	state = St.OPEN
+	_cursor = _under_mouse()
+
+
+## Wybór druku `i` (klik w druk, klawisz 1–3, zatwierdzenie wskazanego).
 func pick(i: int) -> void:
 	if state != St.OPEN or i < 0 or i >= _forms.size():
 		return
 	state = St.PICK
 	for k in _forms.size():
 		_forms[k].enabled = false
-		_forms[k].point(k == i, false)
-	_forms[i].move_to_front()
+		_forms[k].point(k == i, k != i)
 	_forms[i].stamp()
 
 
 func _on_hit(i: int) -> void:
 	picked.emit(i)
-	var calm := Settings.reduce_motion
-	for k in _forms.size():
-		if k == i:
-			continue
-		var f := _forms[k]
-		if calm:
-			f.visible = false
-			continue
-		var side := signf(k - i)
-		f.pivot_offset = PerkPickForm.SIZE * 0.5
-		var tw := create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-		tw.tween_property(f, "position:x", f.position.x + side * REJECT_DX, REJECT_S).set_delay(REJECT_AFTER_S)
-		tw.tween_property(f, "rotation_degrees", side * REJECT_DEG, REJECT_S).set_delay(REJECT_AFTER_S)
-		tw.tween_property(f, "modulate:a", 0.0, REJECT_S).set_delay(REJECT_AFTER_S)
 	var out := create_tween()
 	out.tween_interval(REST_S)
 	out.tween_callback(func() -> void: state = St.OUT)
-	if not calm:
-		out.tween_property(_forms[i], "position:y", _forms[i].position.y + ENTER_DY, LEAVE_S) \
-			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-		out.parallel().tween_property(self, "modulate:a", 0.0, DIM_S).set_delay(LEAVE_S - DIM_S * 0.5)
+	if not Settings.reduce_motion:
+		out.tween_property(self, "modulate:a", 0.0, OUT_S)
 	out.tween_callback(_finish)
 
 
@@ -158,27 +143,37 @@ func _place() -> void:
 func _input(e: InputEvent) -> void:
 	if e is InputEventMouseMotion and visible:
 		_mouse = get_global_transform().affine_inverse() * (e as InputEventMouseMotion).position
+		_cursor = _under_mouse()
+
+
+func _under_mouse() -> int:
+	for i in _forms.size():
+		if Rect2(_forms[i].position, PerkPickForm.SIZE).has_point(_mouse):
+			return i
+	return -1
 
 
 func _process(_delta: float) -> void:
 	if state != St.OPEN:
 		return
-	var hot := -1
-	for i in _forms.size():  # pole z fokusem klawiatury też wskazuje swój druk
-		if _forms[i].field.has_focus():
-			hot = i
 	for i in _forms.size():
-		if Rect2(_forms[i].position, PerkPickForm.SIZE).has_point(_mouse):
-			hot = i
-	for i in _forms.size():
-		_forms[i].point(i == hot, hot >= 0 and i != hot)
+		_forms[i].point(i == _cursor, _cursor >= 0 and i != _cursor)
 
 
-func _unhandled_key_input(e: InputEvent) -> void:
-	var k := e as InputEventKey
-	if state != St.OPEN or k == null or not k.pressed or k.echo:
+func _unhandled_input(e: InputEvent) -> void:
+	if state != St.OPEN or _forms.is_empty():
 		return
-	var i := k.keycode - KEY_1
-	if i >= 0 and i < _forms.size():
-		get_viewport().set_input_as_handled()
-		pick(i)
+	var n := _forms.size()
+	var k := e as InputEventKey
+	var number := k.keycode - KEY_1 if k != null and k.pressed and not k.echo else -1
+	if e.is_action_pressed(&"ui_right"):
+		_cursor = (_cursor + 1) % n
+	elif e.is_action_pressed(&"ui_left"):
+		_cursor = posmod(_cursor - 1, n) if _cursor >= 0 else n - 1
+	elif e.is_action_pressed(&"ui_accept") and _cursor >= 0:
+		pick(_cursor)
+	elif number >= 0 and number < n:
+		pick(number)
+	else:
+		return
+	get_viewport().set_input_as_handled()

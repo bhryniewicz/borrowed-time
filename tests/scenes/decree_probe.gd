@@ -16,7 +16,7 @@ var _arg := {"hover": "-1", "pick": "-1", "cards": "0", "picks": "1", "stage": "
 var _t := 0.0
 var _opened := false
 var _clicked := false
-var _cursor: Node2D
+var _cursor: ProbeCursor
 
 
 func _ready() -> void:
@@ -24,7 +24,7 @@ func _ready() -> void:
 		if a == "--rm":
 			Settings.reduce_motion = true
 		elif a == "--cursor":
-			_add_cursor()
+			_cursor = ProbeCursor.add_to(self, REST)
 		elif a.begins_with("--") and "=" in a:
 			_arg[a.get_slice("=", 0).trim_prefix("--")] = a.get_slice("=", 1)
 	Save.enabled = false
@@ -32,20 +32,6 @@ func _ready() -> void:
 	TranslationServer.set_locale(str(_arg["lang"]))
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
-
-
-func _add_cursor() -> void:
-	var layer := CanvasLayer.new()
-	layer.layer = 120
-	add_child(layer)
-	_cursor = Node2D.new()
-	_cursor.position = REST
-	_cursor.draw.connect(func() -> void:
-		var pts := PackedVector2Array([Vector2(0, 0), Vector2(0, 30), Vector2(8, 23), Vector2(13, 34), Vector2(18, 32),
-			Vector2(13, 21), Vector2(23, 21)])
-		_cursor.draw_colored_polygon(Geometry2D.offset_polygon(pts, 3.0)[0], Pal.INK)
-		_cursor.draw_colored_polygon(pts, Pal.BONE))
-	layer.add_child(_cursor)
 
 
 func _setup() -> void:
@@ -80,8 +66,7 @@ func _process(delta: float) -> void:
 		return
 	var p := forms[at].get_global_transform_with_canvas() * (forms[at].size * 0.5)
 	if _cursor != null:
-		_cursor.position = _cursor.position.lerp(p, 1.0 - exp(-CURSOR_K * delta))
-		p = _cursor.position
+		p = _cursor.toward(p, CURSOR_K, delta)
 	var click := pick >= 0 and _t >= PICK_AT and not _clicked
 	_clicked = _clicked or click
 	_mouse(p, click)
