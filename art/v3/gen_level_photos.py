@@ -3,7 +3,7 @@
 
 Wejście: art/v3/src/level_art/arkusz_{1,2,3}.png – trzy arkusze 3×3 rozdzielone cienkimi jasnymi liniami.
 Wyjście: art/v3/src/level_art/kadry/a<arkusz>_<nr>.png – kadry bez linii podziału (nr 1–9 wierszami),
-         assets/sprites/v3/level_photos/level_photo_<Krąg>_<poziom>.png – 490×404 (= LevelOrderForm.PHOTO), sam kadr
+         assets/sprites/v3/level_photos/level_photo_<Krąg>_<poziom>.png – 490×388 (= LevelOrderForm.PHOTO), sam kadr
          i powiększenie Lanczos, kolory oryginału. Obszarpany brzeg (level_photo_edge_N) i malowanie dokłada gra.
 Zamiana obrazków między poziomami = zmiana PRZYDZIAL i ponowne uruchomienie. Wpisy manifestu już są.
 Użycie: python3 art/v3/gen_level_photos.py [<arkusz podglądowy>.png]
@@ -17,7 +17,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "art/v3/src/level_art"
 OUT = ROOT / "assets/sprites/v3/level_photos"
-PX = (490, 404)
+PX = (490, 388)
 CUT = 4  # px odcinane po obu stronach linii podziału
 
 # (Krąg, poziom): (arkusz, nr kadru, lewa krawędź kadru w px kadru źródłowego, co widać)
@@ -89,6 +89,7 @@ def main():
     for (circle, level), (s, n, x, _) in PRZYDZIAL.items():
         f = frames[s, n]
         w = round(f.height * PX[0] / PX[1])
+        x -= (w - round(f.height * PX[0] / 404)) // 2  # krawędzie w PRZYDZIAL dobrane dla pola 490×404; środek zostaje
         x = min(max(0, x), f.width - w)
         done[circle, level] = f.crop((x, 0, x + w, f.height)).resize(PX, Image.LANCZOS)
         done[circle, level].save(OUT / f"level_photo_{circle}_{level}.png", optimize=True)

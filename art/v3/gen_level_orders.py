@@ -8,7 +8,7 @@ Wyjście (assets/ui/level_select/), teczki i dokument z marginesem M = 12 px na 
   level_order_sheet{,_2,_3}.png 540×812 – druk zlecenia poziomu 1/2/3: papier i bordowy pasek wspólny z drukami
                           UNDEVIL INC. (gen_work_form.Form), góra i dół wyrwane, każdy druk inaczej; bez tekstów i cienia,
   level_order_foot.png    540×206 – stopka z rekordem: kreska i przerywane pole na pieczątkę; tylko na otwartych,
-  level_photo_edge_{1,2,3}.png 506×420 – obszarpany brzeg zdjęcia (margines EDGE_M): na zewnątrz rozdarcia papier
+  level_photo_edge_{1,2,3}.png 506×404 – obszarpany brzeg zdjęcia (margines EDGE_M): na zewnątrz rozdarcia papier
                           druku z tego samego miejsca, na linii jasne włókna, w środku pusto. Kładziony na zdjęcie.
 Teksty, mini art, pieczątki i kłódkę rysuje gra.
 Użycie: python3 art/v3/gen_level_orders.py
@@ -123,7 +123,8 @@ def doc():
 
 
 SHEET = (540, 812)
-PHOTO = (28, 64, 518, 468)  # = LevelOrderForm.PHOTO
+BAND = (32, 64)  # bordowy pasek, wiersze od–do = LevelOrderForm.BAND
+PHOTO = (28, 80, 518, 468)  # = LevelOrderForm.PHOTO
 FIELD = (278, 636, 486, 754)  # pole pieczątki = LevelOrderForm.STAMP
 FOOT = 206  # kreska stopki: y = 812 - FOOT + 6
 EDGE_M = 8
@@ -193,6 +194,7 @@ def sheets():
     wf.XM = 22  # linia marginesu i pasek bliżej lewej krawędzi niż na drukach Alembiku
 
     class Order(wf.Form):
+        BAND = BAND  # niżej i wyższy niż na pozostałych drukach (autor 23.12.2026)
         TOP = BOT = -14  # bez perforacji – górę i dół wyrywa torn_ends
 
         def __init__(self):

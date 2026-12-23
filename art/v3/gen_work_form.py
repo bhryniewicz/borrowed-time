@@ -41,6 +41,7 @@ class Form:
 
     HM, TOP, BOT = 28, 12, 10
     ROWS = 20
+    BAND = (22, 48)  # bordowy pasek nagłówka: górny i dolny wiersz; pod nim cienka kreska
     SEAM = 6  # kreska stopki leży SEAM px pod ostatnią linijką
 
     FIELD = (236, 124)  # pole pieczątki (WorkForm: SurvivorForm.FIELD)
@@ -74,8 +75,9 @@ class Form:
         while y < H - self.HB:
             d.line([(x0, y), (x1, y)], fill=RULE + (120,), width=1)
             y += hp
-        d.rectangle([x0, 22, x1, 48], fill=PRINT + (235,))
-        d.rectangle([x0, 51, x1, 52], fill=PRINT + (200,))
+        b0, b1 = self.BAND
+        d.rectangle([x0, b0, x1, b1], fill=PRINT + (235,))
+        d.rectangle([x0, b1 + 3, x1, b1 + 4], fill=PRINT + (200,))
         if self.stamp:  # podwójna kreska pod tytułem
             d.rectangle([x0, self.HT - 12, x1, self.HT - 11], fill=PRINT + (210,))
             d.rectangle([x0, self.HT - 8, x1, self.HT - 8], fill=PRINT + (150,))

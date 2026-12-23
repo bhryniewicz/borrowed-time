@@ -23,8 +23,8 @@ const SIZE := Vector2(540, 812)
 const SHEETS: Array[StringName] = [&"level_order_sheet", &"level_order_sheet_2", &"level_order_sheet_3"]
 const X := 36.0
 const W := 474.0
-const BAND := Rect2(28, 22, 490, 27)  # pasek nagłówka na papierze (gen_level_orders.py: sheet)
-const PHOTO := Rect2(28, 64, 490, 404)
+const BAND := Rect2(28, 32, 490, 33)  # pasek nagłówka na papierze (gen_level_orders.py: sheet)
+const PHOTO := Rect2(28, 80, 490, 388)
 const EDGE_M := 8.0  # margines grafiki brzegu wokół zdjęcia
 const TITLE_Y := 476.0
 const TITLE_MIN_PX := 32
@@ -200,7 +200,7 @@ func _fill_head(circle: int) -> void:
 
 
 func _head(text: String, col: Color, w: float, align: HorizontalAlignment) -> void:
-	var l := LevelPaper.ink(text, 16, col, Rect2(X, 23, w, 24), align)
+	var l := LevelPaper.ink(text, 16, col, Rect2(X, BAND.position.y, w, BAND.size.y), align)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_sheet.add_child(l)
 
