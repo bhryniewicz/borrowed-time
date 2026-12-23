@@ -38,9 +38,9 @@ const ACC_S := 0.55
 const SPEED := 13.0
 const CRUISE_MIN_S := 0.7
 const BRAKE := 14.0
-const BRAKE_POW := 2.7
+const BRAKE_POW := 2.4
 const EDGE := 0.42
-const HANG_S := 0.42
+const HANG_S := 0.34
 const PULL_S := 0.30
 const SETTLE_S := 0.45
 ## pokaz i wypłata (s)
@@ -90,6 +90,7 @@ var _icons: Array[TextureRect] = []
 var _frames: Array[TextureRect] = []
 var _cols: Array[TextureRect] = []
 var _pawl_node: Sprite2D
+var _rays: Control
 var _fx_add: Control
 var _fx: Control
 var _plaque: ReelPlaque
@@ -110,6 +111,8 @@ func setup(v: Variant, list: Array) -> void:
 	_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_dim.size = Vector2(panel_x, 1080)
 	_root.add_child(_dim)
+	_rays = _ctl(_root, "Rays")
+	_rays.draw.connect(_draw_rays)
 	_clip = _ctl(_root, "Clip")
 	_clip.clip_contents = true
 	_house = _ctl(_clip, "House")
@@ -162,6 +165,7 @@ func setup(v: Variant, list: Array) -> void:
 	_fx_add = _ctl(_root, "FxAdd")
 	_fx_add.material = CanvasItemMaterial.new()
 	(_fx_add.material as CanvasItemMaterial).blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	_rays.material = _fx_add.material
 	_fx_add.draw.connect(_draw_add)
 	_fx = _ctl(_root, "Fx")
 	_fx.draw.connect(_draw_fx)
@@ -236,6 +240,7 @@ func _process(delta: float) -> void:
 	_mat.set_shader_parameter(&"smear", _vel * 0.55 / 60.0 if state == St.SPIN else 0.0)
 	_mat.set_shader_parameter(&"flash", _flash)
 	_fx_add.queue_redraw()
+	_rays.queue_redraw()
 	_fx.queue_redraw()
 
 
@@ -446,17 +451,24 @@ func _draw_add() -> void:
 			SoftLight.disc(_fx_add, p, 26.0, Color(WARM, 0.6 * fl))
 	if _flash > 0.0:
 		SoftLight.disc(_fx_add, c, r * 1.7, Color(Pal.BONE if not _rare() else _rare_color(), 0.5 * _flash))
-	if (state == St.SHOW or state == St.PAY) and _rare() and not Settings.reduce_motion:
-		var k := smoothstep(0.1, 0.6, _t) if state == St.SHOW else clampf(1.0 - _t * 3.0, 0.0, 1.0)
-		if _once.has("end"):
-			k = 0.0
-		for i in 12:
-			var a := TAU * i / 12.0 + _clock * 0.25
-			var w := 34.0 if i % 2 else 60.0
-			SoftLight.ray(_fx_add, c + Vector2(cos(a), sin(a)) * r * 0.7, Vector2(cos(a), sin(a)), r * (1.7 if i % 2 else 1.35),
-				w * 0.4, w * r / 200.0, Color(_rare_color(), 0.34 * k))
 	if state == St.PAY and _bits.size() == 1 and not _once.has("end") and not Settings.reduce_motion:
 		SoftLight.disc(_fx_add, _bit_pos(_bits[0], _t), 150.0, Color(_rare_color(), 0.4))
+
+
+## Snopy rzadkiej nagrody – warstwa pod bębnem: światło wychodzi zza ramy, nie leży na polach.
+func _draw_rays() -> void:
+	if (state != St.SHOW and state != St.PAY) or not _rare() or Settings.reduce_motion:
+		return
+	var c := _center()
+	var r := 210.0 if variant == Variant.PANEL else 400.0
+	var k := smoothstep(0.1, 0.6, _t) if state == St.SHOW else clampf(1.0 - _t * 3.0, 0.0, 1.0)
+	if _once.has("end"):
+		k = 0.0
+	for i in 12:
+		var a := TAU * i / 12.0 + _clock * 0.25
+		var w := 34.0 if i % 2 else 60.0
+		SoftLight.ray(_rays, c + Vector2(cos(a), sin(a)) * r * 0.3, Vector2(cos(a), sin(a)), r * (1.7 if i % 2 else 1.35),
+			w * 0.4, w * r / 200.0, Color(_rare_color(), 0.34 * k))
 
 
 func _draw_fx() -> void:
@@ -570,8 +582,8 @@ func _burst(at: Vector2, n: int) -> void:
 	if Settings.reduce_motion:
 		return
 	for i in n:
-		var a := float(i) * 2.399 + _clock
-		var sp := 160.0 + 47.0 * (i % 7)
+		var a := fposmod(sin(i * 12.9898 + _clock) * 43758.55, 1.0) * TAU
+		var sp := 130.0 + 420.0 * fposmod(sin(i * 78.233 + _clock) * 9731.7, 1.0)
 		_sparks.append({"p": at, "v": Vector2(cos(a), sin(a) - 0.5) * sp, "age": 0.0, "life": 0.4 + 0.06 * (i % 6)})
 
 

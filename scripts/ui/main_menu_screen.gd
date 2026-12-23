@@ -2,14 +2,14 @@
 # i przyciski-tabliczki (PlaqueButton, Z15) na środku, jeden pod drugim:
 #   CONTINUE (`continue_run`; tylko gdy jest zapis – dwie linie: CONTINUE + `LIFE 7 · Watchmaker · 12:40`
 #            z nagłówka zapisu w `preview` akcji, bez portretu i bez słowa „sand”),
-#   NEW LIFE (`next_life`; bez zapisu pierwszy i wyróżniony; przy zapisie – okno ABANDON; dalej zawsze wybór postaci
-#            i teczki Kręgów – 21.12.2026, okno wyboru Kręgu usunięte),
+#   NEW LIFE (`next_life`; bez zapisu pierwszy i wyróżniony; przy zapisie – pytanie MenuConfirm;
+#            dalej zawsze wybór postaci i teczki Kręgów – 21.12.2026, okno wyboru Kręgu usunięte),
 #   STAFF FILE (`open_scar_tree`; runda 2 – decyzja autora 14.11, menu ma 5 tabliczek), SETTINGS
 #   (`show_screen settings`), QUIT (`quit`).
 # Wygląd: tło MenuBackdrop (biuro firmy), tytuł = ZNAK FIRMOWY „UNDEVIL INC.” (MenuTitle), czerwony tusz bez tła,
 # NABITY na ekran. Przyciski (22.12.2026) – cztery warianty do wyboru autora (`btn_style`): 1 kamienna tabliczka jak
 # kamienie klas (domyślny), 2 ta sama z gotykiem (MenuStoneButton), 3 sam napis (MenuTextButton), 4 kwitek UNDEVIL
-# (MenuSlipButton). Żelazne tabliczki PlaqueButton zostają w oknie ABANDON i na innych ekranach.
+# (MenuSlipButton). Żelazne tabliczki PlaqueButton zostają na innych ekranach.
 # Odłożone, nieużywane: siedziba firmy (MenuBackdropHq).
 # Start gry: LEAD_S ciemnego biura z sygnałem startu (`sfx_start`, 23.12.2026), potem znak spada i uderza (wstrząs
 # kadru, dźwięk `MenuTitle.sfx_hit`) i kolejno wsuwają się przyciski – od lotu znaku INTRO_S ≤ 1,5 s; muzyka menu
@@ -48,7 +48,7 @@ var _intro := false
 var _title: Control
 var _buttons: VBoxContainer
 var _glow: Control  # poświaty pod całą kolumną
-var _confirm: Control = null
+var _confirm: MenuConfirm = null
 
 
 func _ready() -> void:
@@ -257,7 +257,7 @@ static func save_line(info: Dictionary) -> String:
 	return " · ".join(parts)
 
 
-## Opis zapisanego życia w oknie ABANDON (ta sama linia co pod CONTINUE).
+## Opis zapisanego życia w pytaniu o porzucenie (ta sama linia co pod CONTINUE).
 func _run_line() -> String:
 	return save_line(MenuBits.find(&"continue_run").get("preview", {}))
 
@@ -276,40 +276,20 @@ func _begin() -> void:
 		GameAPI.decide({"id": "next_life", "params": a.get("params", {})})
 
 
-## Okno potwierdzenia: NEW LIFE przy zapisanym życiu = porzucenie bez rozliczenia (ROBOCZE, Q-224 b).
+## Pytanie przed NEW LIFE przy zapisanym życiu = porzucenie bez rozliczenia (ROBOCZE, Q-224 b). Pozycje menu
+## znikają na ten czas – na ekranie zostaje znak i pytanie.
 func _show_confirm() -> void:
-	_confirm = Control.new()
-	_confirm.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(_confirm)
-	MenuBits.dim(_confirm)
-	var col := MenuBits.window(_confirm, 760, 28, 0)
-	MenuBits.window_frame(col, Pal.BLOOD)
-	col.add_child(MenuBits.title(tr("UI_MENU_ABANDON_TITLE"), true))
-	col.add_child(MenuBits.body(tr("UI_MENU_ABANDON_BODY").format({"life": _run_line()})))
-	var row := UiBits.hbox(24)
-	row.alignment = BoxContainer.ALIGNMENT_BEGIN
-	var keep := PlaqueButton.make(tr("UI_MENU_ABANDON_KEEP"), Vector2(280, 64), true)
-	keep.pressed.connect(_close_confirm)
-	var go := PlaqueButton.make(tr("UI_MENU_ABANDON_GO"), Vector2(280, 64))
-	go.pressed.connect(func() -> void:
-		_close_confirm()
-		_begin())
-	row.add_child(keep)
-	row.add_child(go)
-	col.add_child(row)
-	keep.grab_focus.call_deferred()
+	_buttons.visible = false
+	_glow.visible = false
+	_confirm = MenuConfirm.ask(self, tr("UI_MENU_ABANDON_TITLE"),
+		tr("UI_MENU_ABANDON_BODY").format({"life": _run_line()}))
+	_confirm.answered.connect(_on_confirm)
 
 
-func _close_confirm() -> void:
-	AudioHub.play("ui_back")
-	if _confirm != null:
-		_confirm.queue_free()
-		_confirm = null
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed(&"ui_cancel"):
-		return
-	if _confirm != null:
-		_close_confirm()
-		get_viewport().set_input_as_handled()
+func _on_confirm(yes: bool) -> void:
+	_confirm = null
+	_buttons.visible = true
+	_glow.visible = true
+	(_buttons.get_node(^"NewLife") as Control).grab_focus()
+	if yes:
+		_begin()

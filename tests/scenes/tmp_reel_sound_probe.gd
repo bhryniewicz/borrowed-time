@@ -55,8 +55,7 @@ func _ready() -> void:
 
 func _setup() -> void:
 	GameAPI.start_life({"seed": 1})
-	for bus: String in ["Music", "Clock"]:
-		AudioServer.set_bus_mute(AudioServer.get_bus_index(bus), true)
+	AudioServer.set_bus_mute(AudioServer.get_bus_index("Music"), true)
 
 
 func _on_spun(p: Dictionary) -> void:
@@ -162,4 +161,4 @@ func _pull_next() -> void:
 
 func _mark(text: String) -> void:
 	_label.text = "%s  [%s]" % [text, "NOWE v3" if str(DB.audio.get("reel_set", "")) != "" else "STARE"]
-	print("MARK %.2f %s" % [Engine.get_frames_drawn() / 60.0, text])
+	print("MARK %.2f %s" % [Engine.get_frames_drawn() / 30.0, text])

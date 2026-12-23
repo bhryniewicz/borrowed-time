@@ -103,8 +103,6 @@ func _rebuild() -> void:
 			if t == "":
 				continue
 			var n := MenuBits.body(t)
-			n.add_theme_color_override(&"font_outline_color", Pal.INK)
-			n.add_theme_constant_override(&"outline_size", 6)
 			n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			n.custom_minimum_size = Vector2(COL_W, 0)
 			_col.add_child(n)

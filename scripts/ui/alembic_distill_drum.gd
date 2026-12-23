@@ -174,7 +174,7 @@ func open() -> void:
 	_bar = 0.0
 	set_process(true)
 	AudioHub.play("reel_bonus_morph_back", {"pitch": 0.8})
-	_process(0.0)
+	_place(1.0 if Settings.reduce_motion else 0.0)  # `opened` dopiero z _process – wołający zdąży zacząć czekać
 
 
 func spin(win: bool) -> void:

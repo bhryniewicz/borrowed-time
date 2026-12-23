@@ -88,9 +88,10 @@ func _start_flow() -> void:
 	if not Settings.content_warning_seen and _has_scene(&"content_warning"):
 		router.show(&"content_warning")
 		return
-	if not Settings.intro_seen and _has_scene(&"intro"):
-		router.show(&"intro")
-		return
+	# Stare intro (demon, pakt) wyłączone decyzją autora 23.12 – pliki zostają, flaga intro_seen nieruszana.
+	# if not Settings.intro_seen and _has_scene(&"intro"):
+	# 	router.show(&"intro")
+	# 	return
 	if _has_scene(&"main_menu"):
 		GameAPI.enter_main_menu()
 		return

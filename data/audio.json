@@ -629,7 +629,7 @@
     "reel_stop_tense_v3": {
       "file": "res://assets/sfx/v3/reel_stop_tense.wav",
       "bus": "SFX",
-      "volume_db": -4,
+      "volume_db": -7,
       "pitch_var": 0.0,
       "status": "placeholder",
       "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – ostatni bęben przy „prawie”: skrzyp, ciężki cios, łańcuch, dzwon"
@@ -637,7 +637,7 @@
     "reel_near_miss_v3": {
       "file": "res://assets/sfx/v3/reel_near_miss.wav",
       "bus": "SFX",
-      "volume_db": -6,
+      "volume_db": -8,
       "pitch_var": 0.0,
       "status": "placeholder",
       "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – „prawie”: zapadka nie zaskoczyła – ześlizg w dół, tępy stuk, wydech"
@@ -645,7 +645,7 @@
     "tick_v3": {
       "file": "res://assets/sfx/v3/tick.wav",
       "bus": "SFX",
-      "volume_db": -9,
+      "volume_db": -10,
       "pitch_var": 0.0,
       "status": "placeholder",
       "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – tyknięcie zapadki (napięcie przed ostatnim bębnem)"
@@ -757,7 +757,7 @@
     "reel_bonus_tease_2_v3": {
       "file": "res://assets/sfx/v3/reel_bonus_tease_2.wav",
       "bus": "SFX",
-      "volume_db": -8,
+      "volume_db": -9,
       "pitch_var": 0.0,
       "status": "placeholder",
       "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – zapowiedź bonusu 2: wyżej (F3), cięższy cios, łańcuch"
@@ -765,7 +765,7 @@
     "reel_bonus_tease_3_v3": {
       "file": "res://assets/sfx/v3/reel_bonus_tease_3.wav",
       "bus": "SFX",
-      "volume_db": -5,
+      "volume_db": -7,
       "pitch_var": 0.0,
       "status": "placeholder",
       "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – zapowiedź bonusu 3: A3, cios, łańcuch, dęte, dzwon"

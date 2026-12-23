@@ -1,15 +1,12 @@
-# Credits HD (M12, spec docs/grafika/ekrany/menu.md). Z17 (D211): w menu głównym nie ma już przycisku CREDITS –
-# lista żyje w zakładce CREDITS Ustawień i w napisach końcowych (CreditsRoll); ekran zostaje dla `show_screen credits`
-# (wspólna lista: `fill`). Esc / BACK zamyka. Czyta data/credits.json, gdy istnieje (plik Kustosza; format ROBOCZY,
-# tolerancyjny):
+# Twórcy – ekran dla `show_screen credits`. Menu główne nie ma tej pozycji (Z17, D211): na co dzień lista żyje
+# w zakładce CREDITS Ustawień (z `entries()`) i w napisach końcowych (CreditsRoll, `fill`).
+# 23.12.2026 – układ Ustawień (MenuPlateScreen): sztandar TWÓRCY, lista jako sam tekst (te same kroje i rozmiary co
+# zakładka), okrągły „wróć” na dole; z menu tło biura, z pauzy przyciemniona gra. Esc / „wróć” zamyka, ↑ ↓ przewija.
+# Czyta data/credits.json, gdy istnieje (format ROBOCZY, tolerancyjny):
 # {"sections": [{"title_key"|"title", "lines": ["tekst" | {"text_key"|"text"}]}]}. Brak pliku – pusty fallback
-# (UI_CREDITS_EMPTY). Fonty gry (FONT_LINES)
-# dopisane zawsze (licencje w assets/fonts).
-# v3 (09.11.2026) – brak renderu v3 dla credits; propozycja Grafika w stylu okien m12 (do oceny autora): nakładka
-# na przyciemnionym menu (półprzezroczysty `void`), okno 960×824 jak Ustawienia, tytuł z kreską `blood` (Z16: bez
-# obecnego `logo_mark` – logo powstaje w Z23), nazwy sekcji LabelTitle `bone`, wiersze Pixelify `bone-shade`.
+# (UI_CREDITS_EMPTY). Fonty gry (FONT_LINES) dopisane zawsze (licencje w assets/fonts).
 class_name CreditsScreen
-extends Control
+extends MenuPlateScreen
 
 const PATH := "res://data/credits.json"
 const FONT_LINES: Array[String] = [
@@ -19,22 +16,56 @@ const FONT_LINES: Array[String] = [
 	"Special Elite – Astigmatic (Apache 2.0)",
 	"Pixelify Sans – Stefie Justprince (SIL OFL 1.1)",
 ]
+const LIST_Y := 250.0
+const LIST_H := 620.0
+const SCROLL_STEP := 60
+
+var _scroll: ScrollContainer
+var _return_to := NodePath()  # fokus sprzed otwarcia
 
 
 func _ready() -> void:
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	mouse_filter = Control.MOUSE_FILTER_STOP
-	MenuBits.dim(self)
-	_build()
-	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
+	var had := get_viewport().gui_get_focus_owner()
+	if had != null:
+		_return_to = had.get_path()
+	z_index = PauseMenuScreen.Z_TOP + 1
+	office = not GameAPI.menu_open
+	super()
 
 
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
-		for c in get_children():
-			c.queue_free()
-		MenuBits.dim.call_deferred(self)
-		_build.call_deferred()
+## Fokus wraca tam, gdzie był (pozycja menu pod spodem).
+func _exit_tree() -> void:
+	var c := get_tree().root.get_node_or_null(_return_to) as Control if not _return_to.is_empty() else null
+	if c != null and c.is_visible_in_tree():
+		c.grab_focus.call_deferred()
+
+
+func _build() -> void:
+	_banner("UI_CREDITS_TITLE", SettingsScreen.BANNER_Y)
+	_scroll = ScrollContainer.new()
+	_scroll.name = "List"
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.size = Vector2(SettingsRow.W, LIST_H)
+	_center(_scroll, LIST_Y, SettingsRow.W)
+	var list := UiBits.vbox(18)
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.add_child(list)
+	fill(list)
+	var back := ArrowButton.back()
+	back.name = "Back"
+	back.position = Vector2(roundf((DESIGN.x - back.diameter()) * 0.5), SettingsScreen.BACK_Y)
+	back.pressed.connect(func() -> void:
+		AudioHub.play("ui_back")
+		get_tree().call_group(&"main", &"close_screen"))
+	_plate.add_child(back)
+	ring([back] as Array[Control], back)
+
+
+func _input(event: InputEvent) -> void:
+	super(event)
+	for a: Array in [[&"ui_up", -SCROLL_STEP], [&"ui_down", SCROLL_STEP]]:
+		if event.is_action_pressed(a[0], true):
+			_scroll.scroll_vertical += int(a[1])
 
 
 static func load_sections() -> Array:
@@ -55,35 +86,6 @@ static func _text(v: Variant, key_field: String, text_field: String) -> String:
 	return str(v)
 
 
-func _build() -> void:
-	var col := MenuBits.window(self, 960, 18, 824)
-	var head := UiBits.hbox(24)
-	head.alignment = BoxContainer.ALIGNMENT_BEGIN
-	var tt := MenuBits.title(tr("UI_CREDITS_TITLE"))
-	tt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tt.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	head.add_child(tt)
-	col.add_child(head)
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(864, 520)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	var list := UiBits.vbox(12)
-	list.custom_minimum_size = Vector2(860, 0)
-	scroll.add_child(list)
-	col.add_child(scroll)
-	fill(list)
-	var foot := UiBits.hbox(18)
-	foot.alignment = BoxContainer.ALIGNMENT_END
-	var back := ArrowButton.back()
-	back.tip_at = ArrowButton.Tip.ABOVE
-	back.pressed.connect(func() -> void:
-		AudioHub.play("ui_back")
-		get_tree().call_group(&"main", &"close_screen"))
-	foot.add_child(back)
-	col.add_child(foot)
-	back.grab_focus.call_deferred()
-
-
 ## Treść listy: [tytuł, wiersze] – sekcje z data/credits.json (brak → UI_CREDITS_EMPTY) + stała sekcja FONTS.
 static func entries() -> Array:
 	var out: Array = []
@@ -98,17 +100,16 @@ static func entries() -> Array:
 	return out
 
 
-## Lista twórców do kontenera (napisy końcowe CreditsRoll i ten ekran; zakładka CREDITS w Ustawieniach układa
-## `entries()` sama): tytuł LabelTitle `bone`, wiersze Pixelify `bone-shade`. `center` – wyśrodkowane.
-static func fill(list: VBoxContainer, center := false) -> void:
+## Lista twórców do kontenera (ten ekran i napisy końcowe CreditsRoll) – wygląd zakładki CREDITS w Ustawieniach.
+static func fill(list: VBoxContainer, center := true) -> void:
 	var align := HORIZONTAL_ALIGNMENT_CENTER if center else HORIZONTAL_ALIGNMENT_LEFT
 	for e: Array in entries():
 		if e[0] != "":
-			var t := UiBits.label(e[0], &"LabelTitle", Pal.BONE)
-			t.uppercase = true
+			var t := MenuBits.gothic(ScreenBanner.title_case(e[0]), SettingsScreen.CREDIT_TITLE_PX, Pal.BONE)
 			t.horizontal_alignment = align
 			list.add_child(t)
 		for ln: String in e[1]:
-			var b := MenuBits.body(ln)
-			b.horizontal_alignment = align
-			list.add_child(b)
+			var l := MenuBits.silk(ln, SettingsRow.VALUE_PX, Pal.BONE_SHADE)
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			l.horizontal_alignment = align
+			list.add_child(l)

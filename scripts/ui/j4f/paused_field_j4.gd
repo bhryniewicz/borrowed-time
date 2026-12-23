@@ -1,20 +1,25 @@
-# `PAUSED` na polu Piwnicy v3 J4 (pakiet J4-F; wzór `Screens/cellar-j4/paused`, `flow/15`): plakietka Silkscreen 32
-# `bone`, tło `void-2`, krawędź `flesh` 3 w obrysie `ink` 4, cień 6 – zamiast pasków 45° na polu (klepsydra
-# przygaszona w panelu – J4-P). Widoczna, gdy Hourglass.is_paused(). Środek x = środek pola (768), góra 430.
+# Napis PAUZA na polu gry: sam tekst krojem sztandarów (Grenze Gotisch, `bone`, obrys i cień `ink`) jak pozycje menu
+# głównego (23.12.2026, bez tabliczki). Widoczny, gdy Hourglass.is_paused(). Środek pola w poziomie, góra TOP.
 class_name J4PausedField
 extends Control
 
-const CENTER_X := 768.0
-const TOP := 430.0
+const TOP := 418.0
+const PX := 72
 
-var _box: J4Box
+var _label: Label
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_box = J4Box.make([[Pal.INK, 4], [Pal.FLESH, 3]], Pal.VOID_2, 6, Vector4(20, 4, 20, 4))
-	_box.add_child(J4Bits.label(tr("HUD_J4_PAUSED"), &"LabelPlaque", Pal.BONE))
-	add_child(_box)
+	_label = MenuBits.gothic(ScreenBanner.title_case(tr("HUD_J4_PAUSED")), PX, Pal.BONE)
+	_label.add_theme_color_override(&"font_shadow_color", Pal.INK)
+	_label.add_theme_constant_override(&"shadow_offset_x", 3)
+	_label.add_theme_constant_override(&"shadow_offset_y", 3)
+	_label.add_theme_constant_override(&"shadow_outline_size", 8)
+	add_child(_label)
+	var field := get_parent_control()
+	if field != null:
+		field.resized.connect(refresh)
 	EventBus.pause_changed.connect(func(_p: Dictionary) -> void: refresh())
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: refresh())
 	EventBus.screen_opened.connect(func(_p: Dictionary) -> void: refresh())
@@ -26,9 +31,11 @@ func _ready() -> void:
 
 func refresh() -> void:
 	# Nad otwartym ekranem (Lada…) napis zasłaniałby jego treść – tylko na samym polu; przy menu pauzy
-	# (papirus na środku) też schowany – wystawał zza papirusu.
+	# też schowany (ma własny sztandar).
 	if not is_inside_tree():
 		return
 	visible = Run.is_alive and Hourglass.is_paused() and Run.screen() == &"" and not GameAPI.menu_open
-	_box.reset_size()
-	_box.position = Vector2(roundf(CENTER_X - _box.size.x * 0.5), TOP)
+	var field := get_parent_control()
+	var mid := (field.size.x if field != null else ScreenFit.DESIGN.x) * 0.5
+	_label.reset_size()
+	_label.position = Vector2(roundf(mid - _label.size.x * 0.5), TOP)

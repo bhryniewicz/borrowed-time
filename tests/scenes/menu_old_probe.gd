@@ -50,7 +50,10 @@ func _after() -> void:
 			GameAPI.decide({"id": "open_menu"})
 		"roll":
 			var r := CreditsRoll.new()
-			get_tree().root.add_child(r)
+			var layer := CanvasLayer.new()
+			layer.layer = 100
+			add_child(layer)
+			layer.add_child(r)
 			r._y = 200.0
 		"tour":
 			await _tour()
@@ -60,7 +63,6 @@ func _tour() -> void:
 	await _wait(1.6)
 	await _press(KEY_DOWN)
 	await _press(KEY_ENTER, 1.4)  # menu główne
-	await _press(KEY_DOWN)
 	await _press(KEY_DOWN)
 	await _press(KEY_ENTER, 1.4)  # pytanie
 	await _press(KEY_LEFT)

@@ -153,12 +153,23 @@ static func title(text: String, alarm := false) -> VBoxContainer:
 	return box
 
 
-## Akapit Pixelify 22 z zawijaniem (PL dłuższe o 20–30%).
-static func body(text: String, color: Color = Pal.BONE_SHADE) -> Label:
-	var l := UiBits.label(text, &"LabelBody", color)
+## Akapit krojem maszynowym (Special Elite) z zawijaniem (PL dłuższe o 20–30%), z obrysem – czytelny na tle ekranu.
+static func body(text: String, color: Color = Pal.BONE_SHADE, px := 26) -> Label:
+	var l := StaffFileBits.typed(text, px, color)
+	l.add_theme_color_override(&"font_outline_color", Pal.INK)
+	l.add_theme_constant_override(&"outline_size", 6)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size = Vector2(1, 0)
 	return l
+
+
+## Napis krojem menu (Grenze Gotisch) i drobny druk (Silkscreen PL, wersaliki) – te same co w Ustawieniach.
+static func gothic(text: String, px: int, color: Color) -> Label:
+	return SettingsScreen._gothic(text, px, color)
+
+
+static func silk(text: String, px: int, color: Color) -> Label:
+	return SettingsScreen._print(text, px, color)
 
 
 ## Czas `m:ss` z sekund (zapis życia – podgląd CONTINUE; liczba z Save.run_info, UI tylko formatuje).
