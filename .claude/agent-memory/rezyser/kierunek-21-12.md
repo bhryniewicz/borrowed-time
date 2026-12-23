@@ -130,3 +130,8 @@
 - **„Prawie trafione”** (near miss) – na pewno do bonusu automatu; zlecone 23.12. Tylko pokaz, bez zmiany szans.
 - **„Wizyta kontrolera”** – autor chce to jako WYDARZENIE W GRZE, ale NIE na automacie („pamiętaj o tym w przyszłości”). Pomysł wyjściowy (mój): pojawia się kontroler/druk firmowy z jednorazowym poleceniem, np. „przez minutę Krew ×2” albo „następny Ocalony za darmo”. Do zaprojektowania przy pracy nad rozgrywką – przypomnieć autorowi.
 - Pozostałe pomysły z 23.12 (mały bonus za 2 symbole, zacięty bęben, gorąca seria, Złoty Potępiony, hazard w Alembiku „podbij stawkę”, „podwój albo nic”, koło oprocentowania kredytu, kot w worku w sklepie, koło premii na koniec poziomu) – autor jeszcze nie wybrał.
+
+## Zamiary autora 23.12.2026 (wieczór) – jeszcze bez decyzji
+- Autor rozważa dużą zmianę rdzenia w stronę roguelike: Maszyny jako pułapki na trasie ofiar, piętra z wyborem dobra/zła (święte/przeklęte przedmioty), mapa biegu, cel: dojście do Czyśćca; „żeby mega podobnie nie było”. Zlecił duży research i artefakt z podsumowaniem.
+- Autor pyta, czy postacie i Maszyny nie powinny być dokładniejsze graficznie, a opisy perków/przedmiotów mniej pikselowym krojem – research w toku.
+- Autor myśli o filmikach na TikTok itd. (później) i o wykupieniu planu płatnego w Higgsfieldzie – wtedy generowanie grafik (kryształy, Maszyny, tła) i klipów. Niczego nie publikować bez jego polecenia.
