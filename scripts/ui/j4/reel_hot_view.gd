@@ -51,6 +51,7 @@ const BURST_N := 22
 const SND_START := "hot_start"
 const SND_STEP := "hot_step"
 const SND_END := "hot_end"
+const SND_STEP_PITCH := 0.09  # każdy kolejny stopień serii gra `hot_step` o tyle wyżej
 
 ## barwy stopnia: [szczelina, brzeg kamienia, ogień zewn., środek, rdzeń, ramka i liczba]
 const COLS: Array[Array] = [
@@ -186,7 +187,7 @@ func _sync() -> void:
 		AudioHub.play(SND_START)
 	elif on and int(shown["level"]) > int(was["level"]):
 		_set_fx(Fx.STEP, heat_of(shown))
-		AudioHub.play(SND_STEP)
+		AudioHub.play(SND_STEP, {"pitch": 1.0 + SND_STEP_PITCH * maxi(0, int(shown["level"]) - 2)})
 	elif not on and bool(was["active"]):
 		_set_fx(Fx.END, _heat)
 		AudioHub.play(SND_END)

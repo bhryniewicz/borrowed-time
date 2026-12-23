@@ -7,11 +7,12 @@
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
-const PULL_AT := 4.2  # ofiary i przywołane Maszyny już stoją
+const PULL_AT := 2.6  # ofiary i przywołane Maszyny już stoją
+const SKIP_S := 14.0
 const END_S := 0.9
 const GRID: Array[String] = ["key", "hourglass", "blood", "skull", "soul", "crown", "soul", "key", "skull"]
 const LINES := {"row": [3, 4, 5], "diag": [0, 4, 8]}
-const MACHINES: Array[String] = ["iron_maiden", "key_chest", "clock_collar", "needle_chair", "great_wheel"]
+const MACHINES: Array[String] = ["iron_maiden", "key_chest", "clock_collar"]
 
 var _line := "row"
 var _salt := 3
@@ -56,6 +57,7 @@ func _setup() -> void:
 		Run.schematics.grant(StringName(m), &"debug")
 		var r := GameAPI.decide({"id": "build_machine", "params": {"machine": m}})
 		print("probe: build %s %s" % [m, r.get("ok")])
+	GameAPI.advance(DB.balance.s_to_ticks(SKIP_S))  # kolejna fala Potępionych już stoi
 
 
 func _process(delta: float) -> void:

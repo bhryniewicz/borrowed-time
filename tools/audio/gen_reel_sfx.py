@@ -28,6 +28,11 @@ Zgranie z osią animacji (sekundy pliku – te same miejsca co w plikach v2, kod
 - reel_big_shot: wejście bonusu – cios w 0,00 s, łańcuchy i wrota, fanfara rozstrojonych organów 0,30–2,9 s.
 - reel_bonus_morph: maszyna się otwiera – zgrzyt wrót, zębatki, łańcuch, zaryglowanie w MORPH_LOCK = 1,72 s.
 - reel_bonus_win_<nagroda>: kulminacja w PEAK = 0,30 s (ReelBonusPrize.SND_PEAK_S).
+
+Poza zestawem (id bez końcówki, gra je AudioHub): gorąca seria Hazardzisty `hot_start` / `hot_step` / `hot_end`
+(ReelHotView; `hot_step` kod gra coraz wyżej z poziomem) i umiejętność „pioruny” `skill_bolt_charge` (trzy symbole
+ładują się w 0,00 / 0,36 / 0,72 s, wdech w 1,10 s – ReelSkillFx.T_SUCK), `skill_bolt_cast` (trzask w 0,00 s + grzmot),
+`skill_bolt_strike` / `_2` / `_3` (krótkie uderzenie w posadzkę od 0,00 s – wołane seriami).
 """
 from __future__ import annotations
 
@@ -41,8 +46,8 @@ from dsp import (PLATE, SR, bp, empty, env_ad, fade, formant_voice, hp, lp, midi
                  place, reverb, rng_for, room_ir, soft_limit, st_loudness, strike, sweep_bp, t_of, thump, to_st,
                  write_wav)
 from gen_old_sfx import bubble, chain, crystal, creak, hammer, pipe  # noqa: E402
-from gen_sfx import bone, church_bell, click_metal, clunk, coin, handbell, riser, tubebell  # noqa: E402
-from gen_ui_sfx import smooth_rand, swell  # noqa: E402
+from gen_sfx import bone, church_bell, click_metal, clunk, coin, handbell, riser, tubebell, whoomp  # noqa: E402
+from gen_ui_sfx import crackle, smooth_rand, swell  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "assets", "sfx", "v3")
@@ -552,6 +557,105 @@ def s_reel_bonus_win_jackpot(rng):
     return reverb(b, ir("hall"), 0.32)
 
 
+# =========================================================== gorąca seria (Hazardzista)
+
+def embers(rng, dur: float, dens0: float, dens1: float) -> np.ndarray:
+    """Żar: trzaski węgli (gęstość dens0 → dens1 na sekundę) i cichy szum płomienia."""
+    n = n_of(dur)
+    x = crackle(n, rng, np.linspace(dens0, dens1, n), 900, 6000, grain=0.006) * 2.2
+    return x + lp(noise(n, rng), 500) * 0.12 * (0.6 + 0.4 * smooth_rand(n, rng, 9.0, 0.0, 1.0))
+
+
+def s_hot_start(rng):
+    """Zapłon: krzesiwo, buchnięcie ognia, kamień pęka od żaru, węgle trzaskają."""
+    b = place(empty(1.7), click_metal(rng, f0=3400, dec=0.03, amp=0.6, wood=0.0), 0.0)
+    b = place(b, whoomp(rng, 1.0, 1.0), 0.05)
+    b = place(b, cabinet(rng, 70, 0.8), 0.06)
+    b = place(b, to_st(embers(rng, 1.3, 60, 8)) * swell(n_of(1.3), 0.02, 0.6, 0.2)[:, None] * 0.6, 0.08)
+    b = place(b, organ(rng, (38, 45), 0.9, reed=0.6, sag=0.0, att=0.2, rel=0.5) * 0.25, 0.1)
+    return reverb(b, ir("stone"), 0.22)
+
+
+def s_hot_step(rng):
+    """Kolejny stopień: dmuchnięcie miecha, żar bucha, kowalskie „ting” (kod podnosi wysokość z poziomem)."""
+    b = place(empty(0.9), breath(rng, 0.3, 300, 1600, peak=0.7) * 0.6, 0.0)
+    b = place(b, whoomp(rng, 0.5, 0.6), 0.12)
+    b = place(b, hammer(rng, 1320, 0.4, 0.8) * 0.4, 0.13)
+    b = place(b, embers(rng, 0.5, 70, 10) * 0.5, 0.14)
+    return reverb(b, ir("stone"), 0.2)
+
+
+def s_hot_end(rng):
+    """Zgaśnięcie: woda na węgle – długi syk, para opada, ostatnie trzaski, kamień stygnie tępym stukiem."""
+    n = n_of(1.2)
+    hiss = hp(noise(n, rng), 3500) * env_ad(n, 0.015, 0.9) * (0.6 + 0.4 * smooth_rand(n, rng, 30.0, 0.0, 1.0))
+    b = place(empty(1.6), hiss * 0.5, 0.0)
+    b = place(b, breath(rng, 1.1, 1800, 350, peak=0.15) * 0.6, 0.02)
+    b = place(b, embers(rng, 0.9, 25, 2) * 0.35, 0.1)
+    b = place(b, cabinet(rng, 62, 0.7), 0.04)
+    return reverb(b, ir("stone"), 0.25)
+
+
+# =========================================================== umiejętność „pioruny”
+
+def zap(rng, dur: float, bright=1.0) -> np.ndarray:
+    """Suchy trzask wyładowania: ostry impuls + rwany, szeroki szum (iskra), bez tonu."""
+    n = n_of(dur)
+    gate = (smooth_rand(n, rng, 180.0, 0.0, 1.0) > 0.45) * 1.0
+    x = hp(noise(n, rng), 1200 / bright) * gate * env_ad(n, 0.0005, dur * 0.8)
+    x[:n_of(0.003)] += noise(n_of(0.003), rng) * 0.7
+    return lp(x, 9000 * bright)
+
+
+def thunder(rng, dur: float, amp=1.0) -> np.ndarray:
+    """Grzmot w kamiennej hali: niski, toczący się szum z kilkoma nawrotami."""
+    n = n_of(dur)
+    roll = 0.4 + 0.6 * smooth_rand(n, rng, 7.0, 0.0, 1.0)
+    return lp(noise(n, rng), 260) * roll * env_ad(n, 0.004, dur * 0.9) * 3.0 * amp
+
+
+def s_skill_bolt_charge(rng):
+    """Ładowanie: trzy symbole po kolei – iskrzenie coraz gęstsze i wyżej, szkło butelki lejdejskiej; wdech w 1,10 s."""
+    b = empty(1.35)
+    for i, tt in enumerate((0.0, 0.36, 0.72)):
+        n = n_of(0.5)
+        sp = crackle(n, rng, np.linspace(40, 160 + 80 * i, n), 1500, 8000, grain=0.003) * swell(n, 0.01, 0.1, 0.8)
+        b = place(b, sp * (1.2 + 0.4 * i), tt, pan=(i - 1) * 0.4)
+        b = place(b, glass_tone(rng, midi_hz(62 + 5 * i), 0.6, att=0.12) * 0.3, tt, pan=(i - 1) * 0.4)
+        b = place(b, pawl(rng, 2200 + 300 * i, 0.5), tt, pan=(i - 1) * 0.4)
+    b = place(b, breath(rng, 0.25, 400, 3200, peak=0.9) * 0.8, 1.10)
+    return reverb(b, ir("stone"), 0.18)[:n_of(1.38)]
+
+
+def s_skill_bolt_cast(rng):
+    """Błysk umiejętności: ostry trzask pioruna, buchnięcie, grzmot toczy się po hali."""
+    b = place(empty(2.2), zap(rng, 0.22, 1.2) * 1.2, 0.0)
+    b = place(b, thump(0.8, 140, 40, rng, body=0.4, noise_amt=0.5, nf=500) * 1.2, 0.005)
+    b = place(b, whoomp(rng, 0.8, 0.7), 0.02)
+    b = place(b, thunder(rng, 1.8), 0.03)
+    b = place(b, zap(rng, 0.12, 0.8) * 0.4, 0.16, pan=0.4)
+    return reverb(b, ir("hall"), 0.3)
+
+
+def _strike(rng, f: float, bright: float) -> np.ndarray:
+    b = place(empty(0.5), zap(rng, 0.07, bright), 0.0)
+    b = place(b, thump(0.3, f * 2.2, f, rng, body=0.11, noise_amt=0.7, nf=1200), 0.002)
+    b = place(b, bone(rng, dur=0.1, amp=0.3), 0.05 + 0.02 * bright, pan=0.3)  # odprysk posadzki
+    return reverb(b, ir("box"), 0.2)[:n_of(0.45)]
+
+
+def s_skill_bolt_strike(rng):
+    return _strike(rng, 82.0, 1.0)
+
+
+def s_skill_bolt_strike_2(rng):
+    return _strike(rng, 68.0, 0.8)
+
+
+def s_skill_bolt_strike_3(rng):
+    return _strike(rng, 96.0, 1.25)
+
+
 SOUNDS = {
     "reel_spin": (s_reel_spin, "wajcha i rozbieg: skrzyp, zapadka, dobicie z łańcuchem, koło zamachowe, stopy"),
     "reel_bonus_spin": (s_reel_bonus_spin, "spin bonusowy: cięższe dobicie, wolne ciężkie bębny, 3 stopy"),
@@ -585,6 +689,14 @@ SOUNDS = {
     "reel_bonus_win_schematic": (s_reel_bonus_win_schematic, "bonus – schemat: śruby o blachę, młotek"),
     "reel_bonus_win_scar": (s_reel_bonus_win_scar, "bonus – Blizna: ostrze, cięcie, niski języczek"),
     "reel_bonus_win_jackpot": (s_reel_bonus_win_jackpot, "bonus – jackpot: dzwony, organy, deszcz monet"),
+    "hot_start": (s_hot_start, "gorąca seria – start: krzesiwo, buchnięcie ognia, trzask węgli"),
+    "hot_step": (s_hot_step, "gorąca seria – kolejny stopień: miech, żar, kowalskie „ting”"),
+    "hot_end": (s_hot_end, "gorąca seria – koniec: syk wody na węglach, para, tępy stuk"),
+    "skill_bolt_charge": (s_skill_bolt_charge, "pioruny – ładowanie: trzy iskrzenia coraz wyżej, wdech 1,10"),
+    "skill_bolt_cast": (s_skill_bolt_cast, "pioruny – błysk: trzask, buchnięcie, grzmot po hali"),
+    "skill_bolt_strike": (s_skill_bolt_strike, "pioruny – uderzenie w posadzkę (krótkie)"),
+    "skill_bolt_strike_2": (s_skill_bolt_strike_2, "pioruny – uderzenie, wariant niższy"),
+    "skill_bolt_strike_3": (s_skill_bolt_strike_3, "pioruny – uderzenie, wariant jaśniejszy"),
 }
 
 # najdłuższy dopuszczalny plik [s] – ogon pogłosu ścinany miękko (pokaz linii trwa 1,1–2,0 s)

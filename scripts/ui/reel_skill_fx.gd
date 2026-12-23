@@ -38,17 +38,20 @@ const PLATE_IN := T_CAST + 0.05
 const PLATE_OUT := T_CAST + 1.02
 const PLATE_GONE := PLATE_OUT + 0.20
 const T_STORM := T_CAST + 1.06
-const FADE_S := 1.5
+const FADE_S := 1.6  # dym i stygnięcie; światło wraca szybciej (LIGHT_BACK_S)
+const LIGHT_BACK_S := 0.75
 const RM_FADE_S := 0.3
 const RM_HOLD_S := 2.2
 
-const FLASH_A := 0.80
+const FLASH_A := 0.55
+const FLASH_LIGHT := 3.4  # ile razy błysk rozjaśnia samą scenę (mnożenie obrazu, nie mgła)
 const SHAKE_PX := 9.0
 const FLOOR := Rect2(70, 420, 0, 480)  # gdzie biją pioruny: y od / do; x od lewej do automatu − 90
 const PLATE_Y := 455.0
-const PLATE_H := 236.0
-const TITLE_PX := 168
+const PLATE_H := 288.0
+const TITLE_PX := 232
 const SUB_PX := 32
+const SYM_X := 2.0
 const STRIKE_SFX_GAP := 0.08
 
 var _t := -1.0
@@ -89,7 +92,7 @@ func _ready() -> void:
 	add_child(_fx)
 	_cell_view = _canvas(_draw_cells, null)
 	_smoke = _canvas(func() -> void: _storm.draw_smoke(_smoke, _tapes, _t - T_STORM),
-		_mat(SMOKE, {&"c_smoke": Pal.PANEL, &"c_lit": Pal.BONE_SHADE}))
+		_mat(SMOKE, {&"c_smoke": Pal.ASH_LIGHT, &"c_lit": Pal.BONE_SHADE}))
 	var add := CanvasItemMaterial.new()
 	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	_halo = _canvas(_draw_halo, add)
@@ -197,6 +200,7 @@ func _put_scorch(floor_layer: Control) -> void:
 	_scorch = Control.new()
 	_scorch.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_scorch.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_scorch.size = Vector2(1920, 1080)  # rozmiar 0 bywa odcinany (jak warstwy ReelGrid)
 	_scorch.material = _mat(SCORCH, {&"c_soot": Pal.VOID_DEEP, &"c_hot": Pal.BONE, &"c_ember": Pal.ALARM})
 	_scorch.draw.connect(func() -> void:
 		var t := 9.0 if _rm else _t - T_STORM
@@ -278,6 +282,11 @@ func _fade() -> float:
 	return 1.0 - K.smooth(_span(_total() - FADE_S * 0.85, _total()))
 
 
+## Ciemność i chmura znikają szybciej niż dym i osmalenia.
+func _light_on() -> float:
+	return _fade() if _rm else 1.0 - K.smooth(_span(_total() - FADE_S, _total() - FADE_S + LIGHT_BACK_S))
+
+
 ## Żar pola nr `i` z trójki.
 func _heat(i: int) -> float:
 	if _rm:
@@ -298,7 +307,7 @@ func _apply() -> void:
 	for c: Control in [_light_rect, _fx, _cell_view, _halo, _smoke, _band, _bolts, _flash]:
 		c.size = vp
 	var ts := _t - T_STORM
-	var f := _fade()
+	var f := _light_on()
 	var shake := 0.0
 	if not _rm:
 		shake = maxf(_storm.shake(ts), exp(-(_t - T_CAST) / 0.13) if _t >= T_CAST else 0.0)
@@ -324,7 +333,7 @@ func _apply() -> void:
 	m.set_shader_parameter(&"shake", off)
 	var sheet := 0.0 if _rm else _storm.sheet(ts)
 	if not _rm and _t >= T_CAST:
-		sheet = maxf(sheet, 1.5 * exp(-(_t - T_CAST) / 0.30))
+		sheet = maxf(sheet, FLASH_LIGHT * exp(-(_t - T_CAST) / 0.20))
 	m.set_shader_parameter(&"sheet", sheet)
 	var li := _still_lights(f) if _rm else _storm.lights(ts)
 	m.set_shader_parameter(&"lights", li[0])
@@ -452,8 +461,14 @@ func _draw_band() -> void:
 		poly.append(bot[i])
 	_band.draw_colored_polygon(poly, Color(Pal.VOID_DEEP, 0.90 * a))
 	for line: PackedVector2Array in [top, bot]:
-		_band.draw_polyline(line, Color(Pal.ASH_LIGHT, a), 6.0, true)
-		_band.draw_polyline(line, Color(Pal.BONE, a), 2.0, true)
+		_band.draw_polyline(line, Color(Pal.ASH_LIGHT, a), 5.0, true)
+	var tex := _grid.sym_texture("bolt")  # ten sam symbol, który wypadł na bębnach – po obu stronach nazwy
+	var sz := tex.get_size() * SYM_X
+	var half := minf(_title.letters().x * _title.main_scale * 0.5 + 40.0 + sz.x * 0.5, w * 0.5 - sz.x * 0.5 - 20.0)
+	if _open() > 0.8:
+		for i in 2:
+			var c := Vector2(w * 0.5 + (half if i == 1 else -half), y + 20.0)
+			_band.draw_texture_rect(tex, Rect2((c - sz * 0.5).round(), sz), false, Color(Color.WHITE, _title.alpha))
 
 
 func _place_text(vp: Vector2) -> void:
@@ -466,7 +481,7 @@ func _place_text(vp: Vector2) -> void:
 	var ts := _t - (PLATE_IN + 0.05)
 	var p := 1.0 if _rm else K.out_expo(ts / 0.16)
 	var a := _fade() if _rm else clampf(ts / 0.04, 0.0, 1.0) * (1.0 - _span(PLATE_OUT, PLATE_OUT + 0.10))
-	var fit := minf(1.0, (_field_w() - 420.0) / maxf(1.0, _title.letters().x))
+	var fit := minf(1.0, (_field_w() - 460.0) / maxf(1.0, _title.letters().x))
 	_title.position = at + Vector2(0, 22)
 	_title.main_scale = fit * lerpf(2.1, 1.0, p)
 	_title.main_off = Vector2.ZERO
@@ -525,7 +540,7 @@ func _draw_charge(step: int) -> void:
 		if fresh > 0.2 or K.hash01(step, i + 60) < 0.35 + 0.65 * _span(0.6, T_SUCK):
 			for j in 1 + int(_t > 0.85):
 				ReelSkillTape.link(_bolts, _tapes, &"skill_bolt_jump", (step * 5 + i * 3 + j * 7) % 16, _cell_mid(i), _cell_mid(i + 1),
-					0.75 + 0.6 * fresh + 0.3 * _span(0.6, T_SUCK), 1.15)
+					0.75 + 0.6 * fresh + 0.3 * _span(0.6, T_SUCK), 1.6)
 
 
 ## Krótki łuk po krawędzi pola: od rogu wzdłuż boku.

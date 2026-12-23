@@ -586,6 +586,70 @@
       "status": "placeholder",
       "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – wbicie Karty Wyroku (ReelBonusTime.BANNER_HIT_SND), kulminacja 0,30"
     },
+    "hot_start": {
+      "file": "res://assets/sfx/v3/hot_start.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "23.12.2026 starodawne (tools/audio/gen_reel_sfx.py) – gorąca seria – start: krzesiwo, buchnięcie ognia, trzask węgli; ReelHotView – start gorącej serii"
+    },
+    "hot_step": {
+      "file": "res://assets/sfx/v3/hot_step.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "23.12.2026 starodawne (tools/audio/gen_reel_sfx.py) – gorąca seria – kolejny stopień: miech, żar, kowalskie „ting”; ReelHotView – kolejny stopień (kod podnosi wysokość z poziomem)"
+    },
+    "hot_end": {
+      "file": "res://assets/sfx/v3/hot_end.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "23.12.2026 starodawne (tools/audio/gen_reel_sfx.py) – gorąca seria – koniec: syk wody na węglach, para, tępy stuk; ReelHotView – koniec serii"
+    },
+    "skill_bolt_charge": {
+      "file": "res://assets/sfx/v3/skill_bolt_charge.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "23.12.2026 starodawne (tools/audio/gen_reel_sfx.py) – pioruny – ładowanie: trzy iskrzenia coraz wyżej, wdech 1,10; ReelSkillFx – start (symbole 0,00/0,36/0,72 s, wdech 1,10 s)"
+    },
+    "skill_bolt_cast": {
+      "file": "res://assets/sfx/v3/skill_bolt_cast.wav",
+      "bus": "SFX",
+      "volume_db": -3,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "23.12.2026 starodawne (tools/audio/gen_reel_sfx.py) – pioruny – błysk: trzask, buchnięcie, grzmot po hali; ReelSkillFx – błysk umiejętności"
+    },
+    "skill_bolt_strike": {
+      "file": "res://assets/sfx/v3/skill_bolt_strike.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.1,
+      "status": "placeholder",
+      "note": "23.12.2026 starodawne (tools/audio/gen_reel_sfx.py) – pioruny – uderzenie w posadzkę (krótkie); ReelSkillFx – uderzenia seriami (kod: najwyżej co 0,08 s; AudioHub: ten sam dźwięk najwyżej co audio.throttle_ms); wysokość losowo ±10% zamiast osobnych plików"
+    },
+    "skill_bolt_strike_2": {
+      "file": "res://assets/sfx/v3/skill_bolt_strike_2.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.1,
+      "status": "placeholder",
+      "note": "23.12.2026 starodawne (tools/audio/gen_reel_sfx.py) – pioruny – uderzenie, wariant niższy; wariant niższy – zapas, jeszcze nie wołany"
+    },
+    "skill_bolt_strike_3": {
+      "file": "res://assets/sfx/v3/skill_bolt_strike_3.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.1,
+      "status": "placeholder",
+      "note": "23.12.2026 starodawne (tools/audio/gen_reel_sfx.py) – pioruny – uderzenie, wariant jaśniejszy; wariant jaśniejszy – zapas, jeszcze nie wołany"
+    },
     "reel_spin_v3": {
       "file": "res://assets/sfx/v3/reel_spin.wav",
       "bus": "SFX",
@@ -984,7 +1048,7 @@
       "volume_db": -4,
       "pitch_var": 0.0,
       "status": "placeholder",
-      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Wizyta kontrolera: żądło przegranej – cios, dzwon, organy F–E–D w dół nad pedałem, stempel w 2,60 s; warianty: controller_sting, controller_sting_2"
+      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Wizyta kontrolera: żądło przegranej – cios (wybuch), dzwon, organy F–E–D w dół nad pedałem; akcent w 0,57 s = stempel „KONTROLA” (gra go kod: stamp_hit), bez własnego stempla w pliku; warianty: controller_sting, controller_sting_2"
     },
     "controller_sting_2": {
       "file": "res://assets/sfx/ui/controller_sting_2.wav",
@@ -992,7 +1056,7 @@
       "volume_db": -4,
       "pitch_var": 0.0,
       "status": "placeholder",
-      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Wizyta kontrolera: żądło, wariant 2 – dęte A–G–F–D w dół, stempel w 2,70 s"
+      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Wizyta kontrolera: żądło, wariant 2 – dęte A–G–F–D w dół, akcent w 0,57 s (stempel gra kod), bez własnego stempla"
     },
     "brush_stroke": {
       "file": "res://assets/sfx/ui/brush_stroke_1.wav",

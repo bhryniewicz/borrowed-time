@@ -1,20 +1,20 @@
 # ReelSkillStorm – część „NA MAPIE” umiejętności „Burza” (PROPOZYCJA, 23.12.2026): plan uderzeń i ich rysowanie.
-# Trzydzieści piorunów w seriach (jeden → pięć → siedem → … → finał), miejsca z haszu ziarna (bez losowania): każdy
+# 37 piorunów w seriach (jeden → sześć → dziewięć → … → finał), miejsca z haszu ziarna (bez losowania): każdy
 # kolejny daleko od ostatnich i obok przeszkód (`avoid`, px ekranu – np. Maszyny). Klatki: art/v3/three/skill_bolt/.
 # Czysty pokaz: niczego nie zabija i nie zna stanu gry. Czas `t` = sekundy od początku burzy; rysuje ReelSkillFx.
 class_name ReelSkillStorm
 extends RefCounted
 
 ## serie: [początek, ile piorunów, przez ile sekund, ile z nich wielkich]
-const VOLLEYS := [[0.0, 1, 0.0, 1], [0.38, 5, 0.24, 0], [0.88, 7, 0.32, 1], [1.38, 5, 0.22, 0], [1.72, 1, 0.0, 1],
-	[2.10, 9, 0.20, 3], [2.52, 2, 0.14, 0]]
+const VOLLEYS := [[0.0, 1, 0.0, 1], [0.38, 6, 0.26, 0], [0.88, 9, 0.34, 1], [1.40, 6, 0.22, 0], [1.74, 1, 0.0, 1],
+	[2.12, 12, 0.24, 3], [2.56, 2, 0.14, 0]]
 const DUR: Array[int] = [1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3]  # klatki pioruna w 1/60 s
 const HIT_AT := 2.0 / 60.0  # lider dochodzi do posadzki
 const HIT_FPS := 30.0
 const HIT_N := 14
 const LIGHT_TAU := 0.17
 const SMOKE_S := 1.9
-const SMOKE_PX := Vector2(210, 300)
+const SMOKE_PX := Vector2(290, 400)
 const HEAT_S := 1.5
 const BOLT_CELL := Vector2(512, 1024)
 const BOLT_FOOT := Vector2(256, 1000)
@@ -112,7 +112,7 @@ func lights(t: float, k := 1.0) -> Array[PackedVector4Array]:
 		if v < 0.02 or a.size() >= MAX_LIGHTS:
 			continue
 		var p: Vector2 = s["pos"]
-		a.append(Vector4(p.x, p.y, v * 2.3, 200.0 if bool(s["big"]) else 135.0))
+		a.append(Vector4(p.x, p.y, v * 2.7, 230.0 if bool(s["big"]) else 160.0))
 		b.append(Vector4(p.x + float(s["tilt"]) * p.y, p.x, p.y, v * 1.15))
 	while a.size() < MAX_LIGHTS:
 		a.append(Vector4.ZERO)
@@ -178,4 +178,4 @@ func draw_smoke(ci: CanvasItem, tapes: Dictionary, t: float) -> void:
 		var sz := SMOKE_PX * float(s["sc"])
 		var at: Vector2 = s["pos"]
 		ci.draw_texture_rect(tapes[&"white"], Rect2(at - Vector2(sz.x * 0.5, sz.y * 0.96), sz), false,
-			Color(u, _h(int(s["i"]), 91), lit, 0.8))
+			Color(u, _h(int(s["i"]), 91), lit, 0.95))

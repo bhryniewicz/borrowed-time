@@ -21,7 +21,8 @@ Zgranie z animacją:
 - crystal_insert: kamień siada w oprawie 0,03 s, łapy zatrzaskują się w CLAW_AT = 0,09 s.
 - forge_build: dwa uderzenia młota 0,00 i 0,34 s, łańcuch 0,62 s. forge_dismantle: zgrzyt 0,00 s, upadek 0,30 s.
 - controller_alarm: narasta od 0,00 do ok. 1,2 s (syrena na korbę + dzwonek alarmowy).
-- controller_sting_1/2: uderzenie 0,00 s, opadająca fraza, ciężki stempel w STING_STAMP = 2,60 / 2,70 s.
+- controller_sting_1/2: uderzenie 0,00 s (wybuch), akcent w STING_ACCENT = 0,57 s (stempel „KONTROLA” gra kod –
+  `stamp_hit`; w pliku wchodzi wtedy druga nuta i dzwon), dalej opadająca fraza. Bez własnego stempla w pliku.
 """
 from __future__ import annotations
 
@@ -46,7 +47,7 @@ LOOPS = ("alembic_bubble_loop",)
 WIN_AT = (0.20, 0.20, 0.50)
 WIN_SECOND = 0.34
 CLAW_AT = 0.09
-STING_STAMP = (2.60, 2.70)
+STING_ACCENT = 0.57  # ControllerVisitFx.FLY_S: wybuch → stempel „KONTROLA” (kod gra wtedy `stamp_hit`)
 
 _IR: dict = {}
 
@@ -382,16 +383,18 @@ def s_controller_alarm(rng):
     return fade(reverb(buf, ir("stone"), wet=0.22)[:n_of(dur + 0.35)], 0.003, 0.3)
 
 
-def _sting(rng, notes, lens, reed: float, stamp_at: float, bell_f: float, pedal: float):
+def _sting(rng, notes, lens, reed: float, bell_f: float, pedal: float):
     """Żądło przegranej: cios + dzwon → zstępująca fraza na rozstrojonych piszczałkach nad pedałem, ostatnia nuta
-    siada (miech się kończy) → ciężki stempel na dokumencie."""
+    siada (miech się kończy). Stempel „KONTROLA” gra kod osobno (`stamp_hit`, STING_ACCENT po starcie pliku) – tu
+    w tej chwili wchodzi druga nuta frazy i drugie uderzenie dzwonu, bez własnego stempla."""
     hit = thump(0.9, 110, 40, rng, body=0.6, noise_amt=0.5, nf=420)
     hit += 0.5 * bp(noise(n_of(0.9), rng), 400, 2400) * env_ad(n_of(0.9), 0.001, 0.1)
     buf = place(empty(), np.tanh(hit * 1.3) / 1.3, 0.0, gain=1.7)
     toll = modal(3.0, bell_f, BELL[0][:8], [d * 0.5 for d in BELL[1][:8]], BELL[2][:8], rng, drift=0.002)
     buf = place(buf, toll, 0.0, gain=0.3, pan=-0.15)
-    at = 0.22
+    at = STING_ACCENT - lens[0]
     total = sum(lens)
+    buf = place(buf, toll * np.exp(-t_of(len(toll)) / 0.5), STING_ACCENT, gain=0.22, pan=0.15)
     for i, (m, ln) in enumerate(zip(notes, lens)):
         last = i == len(notes) - 1
         p = pipe(rng, midi_hz(m), ln + 0.12, att=0.06, rel=0.5 if last else 0.14, reed=reed,
@@ -401,18 +404,17 @@ def _sting(rng, notes, lens, reed: float, stamp_at: float, bell_f: float, pedal:
     ped = pipe(rng, midi_hz(pedal), total + 0.3, att=0.2, rel=0.7, reed=0.0, sag=0.02)
     buf = place(buf, ped, 0.2, gain=0.42, pan=-0.05)
     buf = reverb(buf, ir("vault"), wet=0.38)
-    buf = place(buf, s_stamp_old(rng, f_handle=92.0, f_desk=130.0, ink=1.3, leather=1.4), stamp_at, gain=1.1)
-    return fade(buf[:n_of(stamp_at + 1.15)], 0.0, 0.45)
+    return fade(buf[:n_of(STING_ACCENT + total + 0.75)], 0.0, 0.45)
 
 
 def s_controller_sting_1(rng):
-    """Organy: F–E–D nad pedałem D (d-moll), trzy wolne kroki w dół, stempel w 2,60 s."""
-    return _sting(rng, (65, 64, 62), (0.62, 0.62, 1.05), 0.0, STING_STAMP[0], 73.42, 38)
+    """Organy: F–E–D nad pedałem D (d-moll), trzy wolne kroki w dół; druga nuta w 0,57 s (stempel z kodu)."""
+    return _sting(rng, (65, 64, 62), (0.45, 0.62, 1.05), 0.0, 73.42, 38)
 
 
 def s_controller_sting_2(rng):
-    """Dęte (języczkowe): A–G–F–D nad pedałem D, cztery kroki – ostatni skok w dół o tercję, stempel w 2,70 s."""
-    return _sting(rng, (57, 55, 53, 50), (0.45, 0.45, 0.5, 0.95), 0.55, STING_STAMP[1], 61.74, 38)
+    """Dęte (języczkowe): A–G–F–D nad pedałem D, cztery kroki, ostatni skok o tercję; druga nuta w 0,57 s."""
+    return _sting(rng, (57, 55, 53, 50), (0.45, 0.45, 0.5, 0.95), 0.55, 61.74, 38)
 
 
 SOUNDS = {
@@ -430,8 +432,8 @@ SOUNDS = {
     "alembic_fly": (s_alembic_fly, "lot wygranej do magazynu (0,38 s)"),
     "alembic_land": (s_alembic_land, "lądowanie na kamiennej tabliczce magazynu"),
     "controller_alarm": (s_controller_alarm, "wizyta kontrolera: syrena na korbę + dzwonek alarmowy, narasta 1,25 s"),
-    "controller_sting_1": (s_controller_sting_1, "przegrana: cios, dzwon, organy F–E–D w dół, stempel (2,60 s)"),
-    "controller_sting_2": (s_controller_sting_2, "przegrana: cios, dzwon, dęte A–G–F–D w dół, stempel (2,70 s)"),
+    "controller_sting_1": (s_controller_sting_1, "przegrana: cios, dzwon, organy F–E–D w dół, akcent 0,57 s"),
+    "controller_sting_2": (s_controller_sting_2, "przegrana: cios, dzwon, dęte A–G–F–D w dół, akcent 0,57 s"),
 }
 
 LOUD: dict = {}
