@@ -261,3 +261,4 @@
 - Daty w artefakcie „stan ustaleń” opisane jako 26–27.12 są błędne (to było 23–24.12); nagłówek poprawiony na 24.12.
 - Otwarte pytania: komplet w `docs/decyzje_otwarte.md` (34 numery) – generowany z sekcji decyzji artefaktu.
 - Znane, nieruszone: `cellar.gd:485` wstawia perki pokazowe przy pustej liście; brak „Porzuć zlecenie” w `pause_menu_screen.gd` (`ITEMS`); Złom nie ma źródeł ani cen (licznik = 0).
+- Autor (24.12 noc): sztandar piętra OK, EN zostaje „F-001”, napis minimalnie mniejszy (`PX` 58→52). Złom ma być liczony raczej w dziesiątkach, nie 1–2–3 (do balansu).
