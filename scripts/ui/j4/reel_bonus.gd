@@ -11,6 +11,9 @@
 # po ostatnim spinie bonusu POWRÓT (kurtyna od góry zabiera czerwień) do zwykłej maszyny.
 # Wielki bęben leży w paśmie `_reel_band` odsłanianym przez tę samą kurtynę co rama bonusowa: krwawe zmywanie zamienia
 # maszynę 3×3 w bęben jedną przemianą, powrót zabiera go tak samo (decyzja autora 24.12.2026; dawniej 3 wysokie bębny).
+# Reszta panelu (autor 24.12.2026): na czas bonusu zostają bęben z wajchą, zegar i przycisk menu. Liczniki i zakładki
+# zasłania dół maszyny (ReelBonusLower) w tym samym paśmie kurtyny, a po jej przejściu są ukryte (`visible` –
+# nieklikalne); wracają pod kurtyną powrotu. Licznik nagrody i klapa z ikoną MASZYN pokazują się tylko na chwilę dolotu.
 # Pamięć: taśmy przemiany i stempla wczytywane w tle od chwili zdarzenia z czaszkami (wynik znany przed pokazem);
 # zwalniane po użyciu (ReelBonusFrames.release).
 # Piasek LECI przez cały bonus (decyzja autora 23.12.2026: animacje kosztują czas). `Hourglass.PAUSE_REELS_BONUS_ANIM`
@@ -47,6 +50,7 @@ var frames := ReelBonusFrames.new()
 var morph := ReelBonusMorph.new()
 var banner: BonusStampEntry
 var drum: ReelBonusDrum
+var lower: ReelBonusLower
 
 var _backdrop: Control
 var _edge_light: PanelEdgeLight  # światło z panelu na pole (gładkie; dawniej łuna `poswiata` z ditherem)
@@ -58,6 +62,8 @@ var _low_band: Control
 var _low_lin: Control
 var _low_near: Control
 var _reel_band: Control
+var _lower_band: Control
+var _hidden: Array[CanvasItem] = []  # elementy panelu ukryte na czas bonusu
 var _top_lin: Control
 var _top_near: Control
 var _knob_glow: Sprite2D
@@ -111,12 +117,86 @@ func _ready() -> void:
 ## (ResourceLoader.load_threaded_get w ReelBonusFrames.get_sf) opróżnia kolejkę wywołań odroczonych – i wtedy
 ## skakało od razu do WAIT, gubiąc przemianę i stempel.
 func _initial_sync() -> void:
+	_raise_layers()
 	if state == St.IDLE:
 		reset_from_snapshot()
 
 
 func _exit_tree() -> void:
 	_unmark()
+
+
+## Dół maszyny i warstwy wierzchnie nad zakładkami (panel dokłada je po automacie); przycisk menu zostaje na wierzchu.
+func _raise_layers() -> void:
+	for n: Control in [_lower_band, _top_lin, _top_near, drum.hud, banner.flash]:
+		panel.move_child(n, -1)
+	for c in panel.get_children():
+		if c is HudMenuCorner:
+			panel.move_child(c, -1)
+			break
+
+
+# --- elementy panelu poza bonusem ---
+
+func _tabs() -> PanelTabs:
+	return panel.call("tabs") as PanelTabs if panel.has_method("tabs") else null
+
+
+## Kurtyna minęła element (dół maszyny go zasłania) – chowa go; `y` – dolna krawędź odsłoniętej ramy bonusowej.
+func _hide_passed(y: float) -> void:
+	for c: Control in [res_row, _tabs()]:
+		if c == null or not c.visible or y < _bottom_of(c):
+			continue
+		c.visible = false
+		_hidden.append(c)
+
+
+func _bottom_of(c: Control) -> float:
+	if c is PanelTabs:
+		var r := SidePanelSlots.rect("tab_machines")
+		return minf(c.position.y + r.end.y, ReelBonusMorph.PANEL_H)
+	return c.position.y + c.size.y
+
+
+## Wszystko wraca (jeszcze pod dołem maszyny, który zabiera kurtyna powrotu).
+func _show_hidden() -> void:
+	_set_hatch(false)
+	for c in _hidden:
+		if is_instance_valid(c):
+			c.visible = true
+	_hidden.clear()
+
+
+## Klapa nad przekładnią: z zakładek widać tylko ikonę MASZYN (cel lotu schematu), bez reakcji na mysz.
+func _set_hatch(on: bool) -> void:
+	var tabs := _tabs()
+	if tabs == null or not _hidden.has(tabs) or on == tabs.visible:
+		return
+	tabs.visible = on
+	tabs.z_index = 1 if on else 0
+	tabs.modulate.a = 1.0
+	for t: Array in PanelTabs.TABS:
+		var b := tabs.button(t[0])
+		if b != null:
+			b.visible = not on or t[0] == &"machines"
+			b.mouse_filter = Control.MOUSE_FILTER_IGNORE if on else Control.MOUSE_FILTER_STOP
+
+
+func _step_lower(delta: float) -> void:
+	if state != St.BACK:  # licznik nagrody zostaje, aż zabierze go kurtyna powrotu
+		lower.show_counter(drum.counter_due())
+	var tabs := _tabs()
+	if tabs != null:
+		var b := tabs.button(&"machines")
+		if b != null:
+			lower.hatch_at = tabs.position + b.get_transform() * b.icon_center()
+	lower.set_hatch(state == St.SPIN and drum.tab_due())
+	lower.advance(delta, drum.turn())
+	if state != St.SPIN or tabs == null:
+		return
+	_set_hatch(lower.hatch() > 0.0)
+	if tabs.visible:
+		tabs.modulate.a = lower.hatch()
 
 
 # --- węzły ---
@@ -188,6 +268,12 @@ func _build_layers() -> void:
 	pz.sfx = sfx
 	add_child(pz)
 	drum.prize = pz
+	var wb := _band("BonusLowerBand", _reel_band)  # nad licznikami i zakładkami (_raise_layers)
+	_lower_band = wb[0]
+	lower = ReelBonusLower.new()
+	lower.res_row = res_row
+	wb[1].add_child(lower)
+	drum.lower = lower
 	# wierzch panelu
 	_top_lin = _ctl("BonusTop", panel)
 	_top_lin.draw.connect(func() -> void: morph.draw_top(_top_lin, state == St.WAIT or state == St.SPIN))
@@ -228,6 +314,7 @@ func reset_from_snapshot(force := false) -> void:
 	for id: StringName in IDS_KEEP:
 		frames.get_sf(id)
 	drum.reset(rs)
+	lower.reset()
 	morph.t_in = -1.0
 	morph.t_out = -1.0
 	banner.start(BonusStampEntry.SETTLED)
@@ -274,6 +361,7 @@ func _start_morph() -> void:
 	for id: StringName in IDS_IN + IDS_KEEP:
 		frames.get_sf(id)
 	drum.reset(_snap_reels())
+	lower.reset()
 	morph.t_in = ReelBonusTime.ENTRY_MORPH_FROM if _from_shot else 0.0
 	morph.t_out = -1.0
 	_fired.clear()
@@ -282,7 +370,8 @@ func _start_morph() -> void:
 		# uderzenie stempla; dźwięk przemiany od miejsca pliku zgodnego z jej osią
 		banner.start_blast()
 		_fired[&"morph"] = true
-		sfx.play("reel_bonus_morph", maxf(0.0, morph.t_in - ReelBonusTime.SND_MORPH_AT))
+		sfx.play("reel_bonus_morph", maxf(0.0, morph.t_in - ReelBonusTime.SND_MORPH_AT), 1.0,
+			BonusStampEntry.MORPH_DB)
 	elif not Settings.reduce_motion:
 		sfx.play("reel_bonus_trigger", ReelBonusTime.SND_TRIGGER_FROM)
 	_from_shot = false
@@ -291,11 +380,13 @@ func _start_morph() -> void:
 func _enter_wait() -> void:
 	state = St.WAIT
 	_show_layers(true)
+	_hide_passed(INF)
 	_set_skin(true)
 	reels.visible = false
 	reel_hud.visible = false
 	_frame_band.clip_contents = false
 	_reel_band.clip_contents = false
+	_lower_band.clip_contents = false
 	_knob_t = 0.0 if _knob_t < 0.0 else _knob_t
 	frames.release(IDS_IN)
 
@@ -325,10 +416,12 @@ func _on_bonus_finished() -> void:
 	frames.get_sf(&"reel_morph_kurtyna_wy")
 	morph.t_out = 0.0
 	_fired.clear()
+	_show_hidden()
 	reels.visible = true
 	reel_hud.visible = true
 	_frame_band.clip_contents = true
 	_reel_band.clip_contents = true
+	_lower_band.clip_contents = true
 
 
 func _to_idle() -> void:
@@ -341,6 +434,9 @@ func _to_idle() -> void:
 	drum.stop()
 	_stop_loop()
 	_show_layers(false)
+	_show_hidden()
+	niche.clock_only = false
+	_set_crest_fade(1.0)
 	_set_skin(false)
 	reels.visible = true
 	reel_hud.visible = true
@@ -355,10 +451,11 @@ func _to_idle() -> void:
 
 func _show_layers(on: bool) -> void:
 	lever.hide_cost = on
-	for n: Control in [_frame_band, _low_band, _reel_band, _top_lin, _top_near, drum.hud]:
+	for n: Control in [_frame_band, _low_band, _reel_band, _lower_band, _top_lin, _top_near, drum.hud]:
 		n.visible = on
 	_frame_band.clip_contents = true
 	_reel_band.clip_contents = true
+	_lower_band.clip_contents = true
 
 
 ## Znacznik „animacja bonusu trwa” (piasek leci). Zawsze zgłaszany od nowa: start życia czyści znaczniki Hourglass.
@@ -424,6 +521,9 @@ func _process(delta: float) -> void:
 		lever.busy = true
 	drum.set_power(_drum_power())
 	drum.advance(delta)
+	if state == St.IDLE:
+		return
+	_step_lower(delta)
 	_knob(delta)
 	_layout()
 	_redraw()
@@ -478,10 +578,17 @@ func _layout() -> void:
 	var b := morph.band()
 	_set_band(_frame_band, b)
 	_set_band(_reel_band, b)
+	_set_band(_lower_band, b)
+	if state == St.MORPH and not Settings.reduce_motion:
+		_hide_passed(b.y)
+	var clock := SidePanelSlots.rect("timer").get_center().y
+	niche.clock_only = b.x < clock and b.y > clock  # koszt pociągnięcia znika z wajchą zwykłej maszyny
 	_set_band(_low_band, Vector2(b.y, 1080.0) if morph.entering() else Vector2(1080, 1080))
 	var a := morph.fade()
 	_frame_band.modulate.a = a
 	_reel_band.modulate.a = a
+	_lower_band.modulate.a = a
+	_set_crest_fade(1.0 - a if Settings.reduce_motion else 1.0)
 	for i in _frame_pieces.size():  # jak zwykła rama: góra, pas, dół (SidePanelJ4._place_frame)
 		var src := panel.get_node(["Frame", "Fill", "Bottom"][i]) as Control
 		_frame_pieces[i].position = src.position
@@ -499,6 +606,13 @@ func _place_banner(x0: float) -> void:
 	var dx := roundf((x0 - BonusStampEntry.DESIGN_FIELD_W) * 0.5)
 	banner.global_position = Vector2(dx, roundf((vh - 1080.0) * 0.5))
 	banner.field_right = x0 - dx
+
+
+## „Ogranicz ruch”: czaszka mocy klasy przenika razem z ramą (chowa się sama – PanelCrest.bonus_covers).
+func _set_crest_fade(a: float) -> void:
+	var c := panel.get_node_or_null(^"Crest") as CanvasItem
+	if c != null:
+		c.modulate.a = a
 
 
 func _set_band(band: Control, yy: Vector2) -> void:

@@ -1,23 +1,27 @@
 # CreditHourOffer – przycisk oferty „Godzina na kredyt” w Piwnicy: mały świstek na gwoździu tuż przy prawym panelu
 # (papier i pismo jak na drukach, ale bez nadruku i oznaczenia – to nie wniosek; art/v3/gen_credit_hour.py), na nim
-# kwota i czas do końca oferty (pasek + m:ss). Pojawia się, gdy snapshot.credit.state = `offered`; klik / Enter / `C`
-# → `credit_open`. Gdy czas minie, oferta przepadnie albo zostanie wzięta – kartka odpada z gwoździa i blaknie (po
-# powrocie z ekranu działu kadr). „Ogranicz ruch” – samo krótkie wyblaknięcie. Stan czyta z Piwnicy (`sync`), nic nie
-# liczy.
+# jedna liczba – kwota – i pasek czasu do końca oferty (bez odliczania cyframi, autor 24.12.2026): kurczy się, a przez
+# ostatnie LOW_S s pulsuje czerwienią („Ogranicz ruch” – stała czerwień). Pojawia się, gdy snapshot.credit.state =
+# `offered`; klik / Enter / `C` → `credit_open`. Gdy czas minie, oferta przepadnie albo zostanie wzięta – kartka odpada
+# z gwoździa i blaknie (po powrocie z ekranu działu kadr). „Ogranicz ruch” – samo krótkie wyblaknięcie. Stan czyta
+# z Piwnicy (`sync`), nic nie liczy.
 class_name CreditHourOffer
 extends Control
 
-const SIZE := Vector2(144, 162)
+const SIZE := Vector2(156, 128)
 const GAP := 14.0  # od lewej krawędzi prawego panelu
 const TOP := 28.0
-const PIVOT := Vector2(72, 20)  # gwóźdź (gen_credit_hour.py: NAIL)
+const PIVOT := Vector2(80, 22)  # gwóźdź (gen_credit_hour.py: NAIL)
 const NAIL := 18.0
 const HALO_PAD := 28.0  # gen_credit_hour.py: HALO
 const LIFT := Vector2(-2, -4)  # wskazany kwit odchodzi od ściany
 const SHADOW := Vector2(5, 7)
 const HALO_A := 0.9
-const BAR := Rect2(24, 90, 96, 10)
+const BAR := Rect2(30, 80, 100, 14)
+const BAR_EDGE := 2.0
+const BAR_GAP := 2.0  # papier między ramką a kreską – widać, ile już ubyło
 const LOW_S := 6.0
+const PULSE_S := 0.25
 const IN_S := 0.45
 const OUT_S := 0.95
 const FADE_S := 0.3
@@ -34,7 +38,6 @@ var _shade: TextureRect
 var _nail: TextureRect
 var _halo: TextureRect
 var _sum: Label
-var _time: Label
 
 
 func _init() -> void:
@@ -75,8 +78,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	_sum = _line(36, Pal.INK, Rect2(0, 44, SIZE.x, 40))
-	_time = _line(28, Pal.SCAB, Rect2(0, 106, SIZE.x, 30))
+	_sum = _line(38, Pal.INK, Rect2(2, 37, SIZE.x, 40))
 
 
 static func _art(id: StringName, r: Rect2) -> TextureRect:
@@ -98,8 +100,6 @@ func sync(credit: Dictionary) -> void:
 			_total = maxf(0.001, float(credit.get("timer_total_s", 1.0)))
 			_left = float(credit.get("timer_s", 0.0))
 			_sum.text = "+" + Hourglass.format_seconds(roundi(float(credit.get("sand_s", 0.0))))
-			_time.text = Hourglass.format_seconds(ceili(_left))
-			_time.add_theme_color_override(&"font_color", Pal.BLOOD if _left <= LOW_S else Pal.SCAB)
 			_paper.get_node(^"Ink").queue_redraw()
 			if _phase == &"" or _phase == &"out":
 				_go(&"in")
@@ -108,7 +108,8 @@ func sync(credit: Dictionary) -> void:
 		_:
 			var covered := not get_tree().get_nodes_in_group(CreditHourScreen.GROUP).is_empty()
 			if (_phase == &"in" or _phase == &"idle") and not covered:
-				_time.text = Hourglass.format_seconds(ceili(float(credit.get("timer_s", 0.0))))
+				_left = float(credit.get("timer_s", 0.0))
+				_paper.get_node(^"Ink").queue_redraw()
 				_go(&"out")
 
 
@@ -206,7 +207,9 @@ func _apply() -> void:
 
 
 func _draw_bar(c: Control) -> void:
-	c.draw_rect(BAR, Pal.VOID)
-	var inner := BAR.grow(-2)
+	var low := _left <= LOW_S
+	var lit := low and (Settings.reduce_motion or int(_left / PULSE_S) % 2 == 0)
+	c.draw_rect(BAR.grow(-BAR_EDGE * 0.5), Pal.VOID, false, BAR_EDGE)
+	var inner := BAR.grow(-BAR_EDGE - BAR_GAP)
 	inner.size.x = roundf(inner.size.x * clampf(_left / _total, 0.0, 1.0))
-	c.draw_rect(inner, Pal.BLOOD if _left <= LOW_S else Pal.FLESH)
+	c.draw_rect(inner, Pal.ALARM if lit else Pal.BLOOD if low else Pal.SCAB)

@@ -11,7 +11,8 @@
 # `ReelGrid.play_finished`. Opcje: `skill` (domyślnie &"storm"), `avoid` (Array[Rect2], px ekranu – Maszyny),
 # `floor` (Control na posadzce pod Maszynami), `salt` (int, np. numer pociągnięcia), `machines` (Array[Dictionary]
 # {art: TextureRect, anim: UiAnim} – bryły do mokrego połysku / poświaty i przyspieszenia), `ash` (bool – deszcz
-# czarnego popiołu zamiast krwi), `clock` (Rect2, px ekranu – tabliczka czasu, cel zegarków). Nie blokuje myszy, nie zatrzymuje piasku, nie zna logiki.
+# czarnego popiołu zamiast krwi), `clock` (Rect2, px ekranu – tabliczka czasu, cel zegarków).
+# Nie blokuje myszy, nie zatrzymuje piasku, nie zna logiki.
 # Sygnały: `cast` (błysk), `struck(pos)` (uderzenia), `time_paid(część)` (Nadgodziny – wołający
 # dolicza czas na zegarze), `finished`. Dźwięk (AudioHub): `sfx_*` umiejętności.
 # „Ogranicz ruch”: nieruchoma plansza – nazwa i stojący efekt; bez błysku, drżenia i fali.

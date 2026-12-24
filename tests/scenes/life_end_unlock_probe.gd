@@ -27,7 +27,6 @@ func _start() -> void:
 	get_parent().remove_child(self)
 	tree.root.add_child(self)
 	tree.current_scene = null
-	Settings.content_warning_seen = true
 	for a in OS.get_cmdline_user_args():
 		var v := a.get_slice("=", 1)
 		if a.begins_with("--sand="):

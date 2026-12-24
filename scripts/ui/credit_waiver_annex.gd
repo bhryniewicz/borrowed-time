@@ -1,9 +1,10 @@
 # CreditWaiverAnnex – ANEKS „Umorzenie kary” obok druku „Przedłużenie terminu” (autor 24.12.2026: tak samo jak na
-# raporcie zlecenia – SummaryGambleAnnex; ten sam papier, zszywki, pola i losowanie). MAKIETA: w grze wyłączony, dopóki
-# logika nie losuje oferty (CreditHourScreen.mock_annex). Wysuwa się spod druku po stemplu:
+# raporcie zlecenia – SummaryGambleAnnex; ten sam papier, zszywki, pola i losowanie). Wysuwa się spod druku po stemplu:
 #   PŁACĘ – stempel, aneks wraca pod druk (`closed`), kara bez zmian;
 #   GRAM  – stempel, losowanie, czerwona pieczątka wyniku (`settled` w chwili uderzenia): umorzenie albo kara ×2.
-# Wynik daje `decide(gamble: bool) -> {accepted, won}` w chwili wyboru – tu nic się nie losuje.
+# Szansa i obie kary stoją na aneksie liczbami. Gdy gracza nie stać na przegraną (`waiver.ok`), pole GRAM jest
+# wyszarzone, a pod słowem stoi powód; PŁACĘ działa. Wynik daje `bet() -> {accepted, won}` (`credit_waiver_bet`) w
+# chwili wyboru – tu nic się nie losuje.
 class_name CreditWaiverAnnex
 extends Control
 
@@ -18,16 +19,21 @@ const VERDICT_LOST := &"stamp_double"  # rogata czaszka ×2
 var pins := Control.new()  # zszywki – ekran kładzie je nad drukiem, w tym samym miejscu co aneks
 var pay: SummaryGambleField
 var gamble: SummaryGambleField
-var _decide: Callable
+var _bet: Callable
+var _blocked := false  # nie ma z czego zapłacić przegranej
 var _won := false
 var _state := &""  # &"" schowany | &"open" | &"draw" | &"done"
 var _body: Control
 var _chart: CreditWaiverChart
 
 
-## `amount` – kara (liczba), `price` – kara słownie („250 KRWI”), `chance` – szansa umorzenia w procentach.
-func _init(amount: int, price: String, chance: int, decide: Callable) -> void:
-	_decide = decide
+## `term` – wiersz run.credit.terms[] z zaznaczoną karą, `chance` – szansa umorzenia 0…1.
+func _init(term: Dictionary, chance: float, bet: Callable) -> void:
+	_bet = bet
+	var waiver: Dictionary = term.get("waiver", {})
+	var amount := int(term.get("amount", 0))
+	var loss := int(waiver.get("loss_amount", 0))
+	_blocked = not bool(waiver.get("ok", false))
 	name = "WaiverAnnex"
 	size = A.SIZE
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -48,24 +54,38 @@ func _init(amount: int, price: String, chance: int, decide: Callable) -> void:
 	_head(_tr("UI_CREDIT_WAIVER_NO"), HORIZONTAL_ALIGNMENT_RIGHT)
 	_typed(_tr("UI_CREDIT_WAIVER_DEPT"), A.DEPT_PX, Pal.SCAB, A.DEPT)
 	_typed(_tr("UI_CREDIT_WAIVER_TITLE"), A.TITLE_PX, Pal.INK, A.TITLE)
-	_typed(_tr("UI_CREDIT_WAIVER_RULE_FMT").format({"price": price}), A.RULE_PX, Pal.SCAB_DEEP, A.RULE)
-	_chart = CreditWaiverChart.new(amount, chance)
+	var rule := _tr("UI_CREDIT_WAIVER_RULE_FMT")
+	_typed(rule.format({"price": CreditHourTerm.price(waiver)}), A.RULE_PX, Pal.SCAB_DEEP, A.RULE)
+	_chart = CreditWaiverChart.new(amount, loss, roundi(chance * 100.0))
 	_chart.position = A.PLOT
 	_chart.ended.connect(_verdict)
 	_body.add_child(_chart)
-	pay = SummaryGambleField.new(A.TAKE, _tr("UI_CREDIT_WAIVER_PAY"), price)
-	gamble = SummaryGambleField.new(A.STAKE, _tr("UI_CREDIT_WAIVER_PLAY"), _tr("UI_CREDIT_WAIVER_PLAY_SUB"))
+	pay = SummaryGambleField.new(A.TAKE, _tr("UI_CREDIT_WAIVER_PAY"), CreditHourTerm.price(term))
+	gamble = SummaryGambleField.new(A.STAKE, _tr("UI_CREDIT_WAIVER_PLAY"),
+		LevelPaper.why(waiver.get("why", {})) if _blocked
+		else _tr("UI_CREDIT_WAIVER_PLAY_SUB_FMT").format({"n": loss}))
 	pay.name = "Pay"
 	gamble.name = "Gamble"
 	for f: SummaryGambleField in [pay, gamble]:
 		_body.add_child(f)
 		f.pressed.connect(choose.bind(f == gamble))
+	if _blocked:
+		_block()
 	pay.hit.connect(_leave)
 	gamble.hit.connect(func() -> void: _after(A.THINK_S, func() -> void: _chart.run(_won)))
 	for y in A.STAPLES:
 		var s := LevelPaper.art(UiAssets.texture(A.STAPLE, Vector2i(12, 44)), Rect2(A.STAPLE_X, y, 12, 44))
 		s.visible = false
 		pins.add_child(s)
+
+
+## Pole GRAM bez pokrycia: słowo wyszarzone, powód czytelny; klik – odmowa.
+func _block() -> void:
+	(gamble._words.get_child(0) as Label).modulate.a = SummaryGambleField.OFF_A
+	gamble.gui_input.connect(func(e: InputEvent) -> void:
+		var mb := e as InputEventMouseButton
+		if pay.active and mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+			LevelPaper.jolt(gamble))
 
 
 static func _tr(key: String) -> String:
@@ -114,17 +134,22 @@ func _pin(on: bool) -> void:
 
 func _activate(on: bool) -> void:
 	pay.active = on
-	gamble.active = on
+	gamble.active = on and not _blocked
+	if on and _blocked:
+		gamble.mouse_default_cursor_shape = Control.CURSOR_FORBIDDEN
 
 
 func choose(play: bool) -> void:
-	if not pay.active:
+	if not pay.active or (play and _blocked):
 		return
+	if play:
+		var r: Dictionary = _bet.call()
+		if not bool(r.get("accepted", false)):
+			LevelPaper.jolt(gamble)
+			return
+		_won = bool(r.get("won", false))
 	_activate(false)
 	_state = &"draw"
-	var r: Dictionary = _decide.call(play)
-	play = bool(r.get("accepted", false))
-	_won = bool(r.get("won", false))
 	(pay if play else gamble).reject()
 	(gamble if play else pay).stamp()
 

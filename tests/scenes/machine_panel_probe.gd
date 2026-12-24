@@ -1,14 +1,14 @@
-# Sonda PANELU MASZYNY (Grafik 23.12.2026): prawdziwa gra (main.tscn) i prawdziwa mysz – zębatka → spis → klik
-# w Maszynę → panel. Bez zapisu Meta, bez samouczka.
-# Użycie: godot --path . res://tests/scenes/machine_panel_probe.tscn --write-movie <out> --fixed-fps 5|30 \
+# Sonda PANELU STOJĄCEJ MASZYNY (Grafik 27.12.2026): prawdziwa gra (main.tscn) i prawdziwa mysz – dwuklik Maszyny na
+# posadzce (albo --tab: zębatka → spis → klik) → panel. Bez zapisu Meta, bez samouczka.
+# Użycie: godot --path . res://tests/scenes/machine_panel_probe.tscn --write-movie <out> --fixed-fps 5|30|60 \
 #   --quit-after N -- [opcje]
-#   --machine=<id>  Maszyna (domyślnie iron_maiden; brak schematu w ręku – panel niedostępnej), --list – tylko spis
-#                   z najechaniem na nią, --none – spis bez najechania
-#   --built=1       stoi w Piwnicy (panel stojącej sztuki), --floor=1 – otwarta dwuklikiem na posadzce
-#   --stand=a,b     dodatkowe stojące Maszyny, --have=a,b – schematy w ręku, --blood=n – zapas Krwi
-#   --crystals=quartz:2,garnet:1   zapas, --preset=<id> – kryształ już osadzony, --pick=<id> – wzięty z zasobnika
-#   --insert=1      włożenie pierwszego kryształu z listy, --next=1 – następna Maszyna, --build=1 – stempel
-#   --film=1        całość po kolei: spis → panel stojącej → kryształ → sąsiednia → spis → druga → stempel → Piwnica
+#   --machine=<id>  Maszyna (domyślnie iron_maiden; stoi), --stand=a,b – dodatkowe stojące Maszyny
+#   --slots=n       tyle gniazd kryształu ma ta Maszyna (podmiana w pamięci, tylko sonda)
+#   --crystals=quartz:2,garnet:1   zapas, --preset=a,b – kryształy już osadzone, --cycles=n – licznik i ostatni łup
+#   --open=1        klik w pierwszą wolną oprawę (zasobnik), --hover=<id> – wskazany kryształ, --insert=<id> – osadzony
+#   --next=1        klik w następną miniaturę, --hoverthumb=1
+#   --film=1        całość: wejście → oprawa → zasobnik → kryształ → zajęta oprawa → sąsiednia → kryształ → wyjście
+#   --shot=<png>    zapis ostatniej klatki i koniec (bez --write-movie, z --fixed-fps)
 #   --locale=pl|en, --motion=reduced
 extends Node
 
@@ -45,20 +45,23 @@ func _setup() -> void:
 	GameAPI.start_life({"seed": 3})
 	Run.earn(&"blood", int(_o["blood"]), &"probe")
 	Run.earn(&"souls", 100, &"probe")
-	for id in _list("have"):
-		Run.schematics.grant(StringName(id), &"debug")
+	if _o.has("slots"):
+		(DB.machine(StringName(str(_o["machine"]))) as MachineDef).crystal_slots = int(_o["slots"])
 	var stand := _list("stand")
-	if _o.has("built"):
-		stand.append(str(_o["machine"]))
+	stand.append(str(_o["machine"]))
 	for id in stand:
 		Run.schematics.grant(StringName(id), &"debug")
 		if not Run.machines.instances.any(func(m: Object) -> bool: return m.get(&"def_id") == StringName(id)):
 			Run.machines.build(StringName(id), true)
 	for c in _list("crystals"):
 		Run.add_crystal(StringName(c.get_slice(":", 0)), int(c.get_slice(":", 1)), &"probe")
-	if _o.has("preset"):
-		Run.add_crystal(StringName(str(_o["preset"])), 1, &"probe")
-		GameAPI.decide({"id": "insert_crystal", "params": {"machine": _inst(_o["machine"]), "crystal": _o["preset"]}})
+	for c in _list("preset"):
+		Run.add_crystal(StringName(c), 1, &"probe")
+		GameAPI.decide({"id": "insert_crystal", "params": {"machine": _inst(_o["machine"]), "crystal": c}})
+	if _o.has("cycles"):
+		var m := Run.machines.get_inst(_inst(_o["machine"]))
+		m.cycles = int(_o["cycles"])
+		m.last_loot = {"blood": 14, "souls": 0} if m.family != &"penance" else {"souls": 9}
 	var seen: Array = []
 	for n: Dictionary in (Run.snapshot().get("schematics", {}) as Dictionary).get("nodes", []):
 		seen.append(str(n.get("id", "")))
@@ -83,48 +86,89 @@ func _run() -> void:
 		_c.position = START
 		layer.add_child(_c)
 		await _wait(0.8)
-	if _o.has("floor"):
-		await _open_from_floor()
-	else:
+	if _o.has("tab"):
 		var tabs := find_children("*", "PanelTabs", true, false)[0] as PanelTabs
 		await _go(tabs.button(&"machines").get_global_rect().get_center())
 		await _click()
-	await _wait(1.0)
-	if _o.has("none"):
-		return
-	if not _o.has("floor"):
-		await _go(_slot_center(str(_o["machine"]), _o.has("built")))
-		await _wait(0.6)
-		if _o.has("list"):
-			return
-		await _click()
-	await _wait(2.6 if _film else 1.6)
-	if _o.has("pick"):
-		await _press_node("Crystal_%s" % _o["pick"])
-	if _o.has("insert"):
-		await _press_node("Crystal_%s" % str(_list("crystals")[0]).get_slice(":", 0))
-		await _wait(0.8)
-		await _press_node("Socket_0")
-		await _wait(1.8)
-	if _o.has("next"):
-		await _press_node("StepNext")
-		await _wait(2.4)
-	if _film:
-		await _press_node("Back")
 		await _wait(1.0)
-		await _go(_slot_center(str(_o.get("second", "blood_jar")), false))
-		await _wait(0.5)
+		var id := StringName(str(_o["machine"]))
+		_screen().pick((DB.machine(id) as MachineDef).family)
+		await _wait(0.6)
+		await _go(_screen().machine_rect(id).get_center())
 		await _click()
-		await _wait(2.6)
-	if _o.has("build") or _film:
-		var n := Run.machines.instances.size()
-		await _press_node("Build")
-		await _wait(4.0)
-		print("PROBE_PANEL machines ", n, " -> ", Run.machines.instances.size())
-	print("PROBE_PANEL crystal=", Run.snapshot()["machines"].map(func(m: Dictionary) -> String:
-		return "%s:%s" % [m["def"], m.get("crystal", "")]))
+	else:
+		await _open_from_floor()
+	await _wait(2.2 if _film else 1.8)
 	if _film:
+		await _play_film()
+		return
+	var sockets := _screen().panel().sheet().sockets
+	if _o.has("open") or _o.has("hover") or _o.has("insert"):
+		await _press_node("Socket_%d" % maxi(sockets.next_free(), 0))
+		await _wait(0.8)
+	if _o.has("hover"):
+		await _go(_node("Crystal_%s" % _o["hover"]).get_global_rect().get_center())
+	if _o.has("insert"):
+		await _press_node("Crystal_%s" % _o["insert"])
+		await _wait(1.8)
+		await _go(START)
+	if _o.has("next"):
+		await _press_thumb(1)
+		await _wait(1.0)
+	print("PROBE_PANEL ", _state())
+	if _o.has("shot"):
+		await _wait(0.4)
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(str(_o["shot"]))
 		get_tree().quit()
+
+
+func _play_film() -> void:
+	var ids := _list("crystals")
+	await _press_node("Socket_0")
+	await _wait(0.9)
+	await _press_node("Crystal_%s" % ids[0].get_slice(":", 0))
+	await _wait(2.6)
+	await _press_node("Socket_0")  # zajęta: na stałe
+	await _wait(2.2)
+	await _key(KEY_ESCAPE)
+	await _wait(0.8)
+	await _press_thumb(1)
+	await _wait(1.8)
+	await _press_node("Socket_0")
+	await _wait(0.8)
+	await _press_node("Crystal_%s" % ids[1].get_slice(":", 0))
+	await _wait(2.4)
+	await _press_node("Back")
+	await _wait(1.6)
+	print("PROBE_PANEL ", _state())
+	get_tree().quit()
+
+
+func _state() -> Array:
+	return Run.snapshot()["machines"].map(func(m: Dictionary) -> String: return "%s:%s" % [m["def"], m["crystals"]])
+
+
+func _node(id: String) -> Control:
+	return _screen().panel().sheet().find_child(id, true, false) as Control if id.begins_with("Socket") \
+		else _screen().panel().find_child(id, true, false) as Control
+
+
+## Miniatura o `delta` dalej niż bieżąca.
+func _press_thumb(delta: int) -> void:
+	var nav := _screen().panel().find_child("Nav", true, false) as MachinePanelNav
+	var ids := nav._ids
+	await _press_node("Thumb_%d" % ids[posmod(ids.find(nav._cur) + delta, ids.size())])
+
+
+func _key(code: Key) -> void:
+	for down: bool in [true, false]:
+		var e := InputEventKey.new()
+		e.keycode = code
+		e.physical_keycode = code
+		e.pressed = down
+		Input.parse_input_event(e)
+		await get_tree().process_frame
 
 
 func _open_from_floor() -> void:
@@ -140,14 +184,8 @@ func _screen() -> MachinesScreen:
 	return get_tree().root.find_child("MachinesScreen", true, false) as MachinesScreen
 
 
-func _slot_center(id: String, built: bool) -> Vector2:
-	var ms := _screen()
-	var s := ms.find_child(("Cell_%d" % _inst(id)) if built else ("Hit_%s" % id), true, false) as Control
-	return s.get_global_rect().get_center()
-
-
 func _press_node(id: String) -> void:
-	var n := _screen().panel().find_child(id, true, false) as Control
+	var n := _node(id)
 	if n == null:
 		push_error("machine_panel_probe: brak %s" % id)
 		return

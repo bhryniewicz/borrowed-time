@@ -1,11 +1,11 @@
 // Skórka prawego panelu na czas destylacji (AlembicDistillPanel) – osprzęt nakładany na kamień ramy v6 (pack_panel.py):
-//   panel     – 519×1080: miedziany bulaj z kolbą w łuku, kamienna wnęka bębna (otwór przezroczysty), rury, dwa gniazda
-//               klawiszy, mur i wnęka z aparaturą w cokole; cienie padają na ramę (ShadowMaterial),
+//   panel     – 519×1080: kamienna wnęka bębna (otwór przezroczysty), dwie rury, dwa gniazda klawiszy;
+//               cienie padają na ramę (ShadowMaterial). Wyryty symbol w łuku i mur cokołu dokłada pack_panel.py,
 //   key_<take|go>_<idle|hover|down|off> – klawisz 160×112 px w czterech stanach.
-// Rzut równoległy, 235 px na jednostkę, środek układu = środek bębna (259, 405) panelu.
+// Rzut równoległy, 235 px na jednostkę, początek układu = punkt (259, 405) panelu; bęben ma środek w (259, 401).
 import * as THREE from 'three';
 import { accumulate, toPng, envFrom, makeRenderer } from '/transitions/common.js';
-import { at, clamp, fbm3, metal, paint, rivet, shadows, smooth, stone, MAT } from './kit.js';
+import { at, clamp, fbm3, metal, paint, rivet, shadows, smooth, MAT } from './kit.js';
 
 const PX = 235, W = 519, H = 1080, CX = 259, CY = 405;
 const X = (x) => (x - CX) / PX, Y = (y) => (CY - y) / PX, U = (p) => p / PX;
@@ -85,85 +85,22 @@ function pipe(pts, rpx, flanges = [], kind = 'copper') {
   return g;
 }
 
-const glass = new THREE.MeshPhysicalMaterial({ color: 0xa9c9b0, roughness: 0.08, metalness: 0, transparent: true, opacity: 0.20, envMapIntensity: 2.2, depthWrite: false });
-const brew = new THREE.MeshStandardMaterial({ color: 0x2f7a3c, emissive: 0x4fae58, emissiveIntensity: 0.30, roughness: 0.35 });
-const brewTop = new THREE.MeshStandardMaterial({ color: 0x9be0a0, emissive: 0x7fd488, emissiveIntensity: 0.7, roughness: 0.3 });
-
-/** Kolba: bańka z płynem do poziomu `lv` (−1…1) i szyjką. Środek bańki (px), promień (px), wysokość szyjki. */
-function flask(xp, yp, rp, neck, lv, z, collar = 'copper') {
-  const g = new THREE.Group(), r = U(rp), th = Math.acos(lv);
-  g.add(new THREE.Mesh(new THREE.SphereGeometry(r * 0.88, 40, 30, 0, Math.PI * 2, th, Math.PI - th), brew));
-  const top = new THREE.Mesh(new THREE.CircleGeometry(r * 0.88 * Math.sin(th), 40), brewTop);
-  top.rotation.x = -Math.PI / 2; top.position.y = r * 0.88 * lv; g.add(top);
-  const prof = [];
-  for (let i = 0; i <= 40; i++) { const a = -Math.PI / 2 + (Math.PI * 0.86) * i / 40; prof.push(new THREE.Vector2(r * Math.cos(a), r * Math.sin(a))); }
-  const l = prof[prof.length - 1];
-  prof.push(new THREE.Vector2(l.x * 0.8, l.y + r * 0.12), new THREE.Vector2(l.x * 0.72, r + U(neck)));
-  const gl = new THREE.Mesh(new THREE.LatheGeometry(prof, 48), glass); gl.renderOrder = 2; g.add(gl);
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(r * 0.985, U(1.1), 10, 60), new THREE.MeshStandardMaterial({ color: 0xb9cdbd, roughness: 0.3, transparent: true, opacity: 0.55 }));
-  g.add(rim);
-  const hl = new THREE.Mesh(new THREE.TorusGeometry(r * 0.74, U(1.5), 8, 30, 0.9), new THREE.MeshBasicMaterial({ color: 0xe9f5ea, transparent: true, opacity: 0.8 }));
-  hl.rotation.z = 2.0; hl.position.z = r * 0.7; hl.renderOrder = 3; g.add(hl);
-  g.add(at(metal(new THREE.CylinderGeometry(l.x * 1.05, l.x * 1.15, U(8), 24), collar, 0), 0, r + U(neck), 0));
-  g.position.set(X(xp), Y(yp), z);
-  return g;
-}
-
-function medallion() {
-  const g = new THREE.Group(), c = [259, 121], z = 0.99;
-  g.add(at(new THREE.Mesh(new THREE.CircleGeometry(U(56), 80), new THREE.MeshStandardMaterial({ color: 0x0f1a14, roughness: 1 })), X(c[0]), Y(c[1]), 0.90));
-  const prof = [[49, 0.905], [50, 0.99], [53, 1.02], [58, 1.035], [63, 1.02], [66, 0.98], [66, 0.93]].reverse().map(([r, zz]) => new THREE.Vector2(U(r), zz));
-  g.add(at(metal(new THREE.LatheGeometry(prof, 120).rotateX(Math.PI / 2), 'copper', 0.002), X(c[0]), Y(c[1])));
-  for (let i = 0; i < 12; i++) { const a = (i + 0.5) * Math.PI / 6; g.add(at(rivet(U(3.4), 'brass'), X(c[0]) + U(58) * Math.cos(a), Y(c[1]) + U(58) * Math.sin(a), 1.034)); }
-  g.add(flask(249, 132, 27, 12, 0.12, z));
-  // dziób kolby: rurka w prawo i w dół do odbieralnika
-  g.add(pipe([[249, 84, z], [288, 88, z], [290, 128, z]], 3.4, [[290, 128]]));
-  g.add(flask(290, 143, 10, 2, -0.1, z));
-  g.add(at(metal(new THREE.BoxGeometry(U(84), U(5), U(16)), 'iron', 0), X(262), Y(162), z));
-  const l = new THREE.PointLight(0x74e080, 0.16, 1.2, 1.6); l.position.set(X(252), Y(126), 1.2); g.add(l);
-  return g;
-}
-
-/** Wnęka cokołu: kolba, wężownica w chłodnicy i odbieralnik – przygaszone, w głębi. */
-function still() {
-  const g = new THREE.Group(), z = 0.90, y = 914;
-  g.add(at(flat(240, 98, 14, 0x0c1410, 0.74), X(259), Y(890)));
-  g.add(at(metal(new THREE.BoxGeometry(U(236), U(6), U(24)), 'iron', 0.001), X(259), Y(934), z - 0.02));
-  g.add(flask(186, 903, 25, 8, 0.05, z));
-  g.add(pipe([[186, 864, z], [214, 858, z], [232, 868, z]], 4, [[186, 866]]));
-  const pts = [];
-  for (let i = 0; i <= 260; i++) { const t = i / 260, a = t * Math.PI * 2 * 5; pts.push(new THREE.Vector3(X(252) + U(17) * Math.cos(a), Y(866 + 52 * t), z + U(12) * Math.sin(a))); }
-  g.add(metal(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 300, U(3.2), 10), 'copper', 0));
-  for (const yy of [862, 928]) g.add(at(metal(new THREE.CylinderGeometry(U(23), U(23), U(5), 40), 'brass', 0), X(252), Y(yy), z));
-  g.add(pipe([[252, 924, z], [296, 924, z], [300, 886, z], [326, 880, z], [328, 892, z]], 3.4, [[328, 892]]));
-  g.add(flask(328, 912, 16, 3, -0.15, z));
-  const l = new THREE.PointLight(0x74e080, 0.10, 1.3, 1.6); l.position.set(X(190), Y(900), 1.25); g.add(l);
-  const l2 = new THREE.PointLight(0x74e080, 0.05, 1.0, 1.6); l2.position.set(X(328), Y(908), 1.2); g.add(l2);
-  return g;
-}
-
 const DEEP = [[21, 0.92], [20, 0.962], [14, 0.968], [11, 0.955], [0, 0.80]];
 const SOCK = [[9, 0.92], [8.5, 0.958], [5, 0.962], [3.5, 0.95], [0, 0.86]];
 
+const DRUM_Y = 401, KEY_Y = 771;
+
 function panel() {
   const g = new THREE.Group();
-  g.add(at(niche(262, 290, 20, DEEP, 1), 0, 0));
-  g.add(medallion());
-  g.add(pipe([[259, 184, 0.985], [259, 246, 0.985]], 8, [[259, 190], [259, 214], [259, 238]]));
-  for (const x of [132, 386]) g.add(pipe([[x, 562, 0.985], [x, 704, 0.985]], 7.5, [[x, 582], [x, 640], [x, 692]]));
-  for (const x of [181, 338]) g.add(at(niche(138, 92, 12, SOCK, x), X(x), Y(750)), at(flat(140, 94, 12, 0x090d0b, 0.85), X(x), Y(750)));
-  // mur cokołu zamiast trzech łuków – ciosy dookoła wnęki
-  const blocks = [[106, 826, 74, 17], [180, 826, 86, 17], [266, 826, 70, 17], [336, 826, 78, 17],
-    [106, 843, 30, 48], [106, 891, 30, 46], [382, 843, 32, 40], [382, 883, 32, 54],
-    [106, 937, 92, 24], [198, 937, 78, 24], [276, 937, 138, 24], [106, 961, 62, 44], [168, 961, 94, 44], [262, 961, 88, 44], [350, 961, 64, 44]];
-  blocks.forEach(([x, y, w, h], i) => g.add(at(stone(U(w - 3), U(h - 3), 0.16, i + 3, { r: 0.016, chip: 0.02, rough: 0.006 }),
-    X(x + w / 2), Y(y + h / 2), 0.835 + 0.008 * ((i * 5) % 3))));
-  g.add(at(niche(236, 94, 14, [[13, 0.90], [12.5, 0.965], [8, 0.97], [6, 0.955], [0, 0.78]], 5), X(259), Y(890)));
-  g.add(still());
-  for (const x of [181, 338]) g.add(pipe([[x, 799, 0.975], [x, 834, 0.975]], 6, [[x, 812], [x, 830]]));
+  g.add(at(niche(262, 316, 20, DEEP, 1), 0, Y(DRUM_Y)));
+  for (const x of [132, 386]) g.add(pipe([[x, 574, 0.985], [x, 725, 0.985]], 7.5, [[x, 594], [x, 654], [x, 713]]));
+  for (const x of [181, 338]) g.add(at(niche(138, 92, 12, SOCK, x), X(x), Y(KEY_Y)), at(flat(140, 94, 12, 0x090d0b, 0.85), X(x), Y(KEY_Y)));
   // mur łapie cienie; dziura w miejscu okna bębna
   const s = new THREE.Shape(); s.moveTo(X(-20), Y(1100)); s.lineTo(X(540), Y(1100)); s.lineTo(X(540), Y(-20)); s.lineTo(X(-20), Y(-20)); s.closePath();
-  s.holes.push(octoShape(U(141), U(155), U(26), THREE.Path));
+  const hole = new THREE.Path();
+  ring(U(141), U(168), U(26), 0, 1).forEach(([x, y], i) => (i ? hole.lineTo(x, y + Y(DRUM_Y)) : hole.moveTo(x, y + Y(DRUM_Y))));
+  hole.closePath();
+  s.holes.push(hole);
   const catcher = new THREE.Mesh(new THREE.ShapeGeometry(s), new THREE.ShadowMaterial({ opacity: 0.62 }));
   catcher.position.z = WALL - 0.015;
   g.add(catcher);

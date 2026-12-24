@@ -1,4 +1,4 @@
-# MenuPlateScreen – wspólna podstawa prostych ekranów w stylu menu głównego (23.12.2026): ostrzeżenie 18+, twórcy,
+# MenuPlateScreen – wspólna podstawa prostych ekranów w stylu menu głównego (23.12.2026): twórcy,
 # pytanie TAK / NIE. Tło biura (`office`) albo to, co jest pod spodem, przyciemnione; na nim płyta 1920×1080 na środku
 # ekranu, bez okna i tabliczek. Wejście jak w Ustawieniach: zanik + zjazd; „Ogranicz ruch” – sam zanik.
 # Klawiatura / pad odsłania fokus, mysz go chowa (MenuItemButton.track_device); fokus krąży tylko po `ring()`.
@@ -72,9 +72,10 @@ func _center(l: Control, y: float, w: float) -> void:
 	_plate.add_child(l)
 
 
-func _banner(key: String, y: float, scale_px := ScreenBannerCenter.SC) -> void:
-	var b := ScreenBannerCenter.attach_center(_plate, key, scale_px)
+func _banner(key: String, y: float) -> ScreenBannerCenter:
+	var b := ScreenBannerCenter.attach_center(_plate, key)
 	b.position = Vector2(roundf((DESIGN.x - b.size.x) * 0.5), y)
+	return b
 
 
 func _input(event: InputEvent) -> void:

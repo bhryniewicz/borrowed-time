@@ -6,7 +6,7 @@ extends RefCounted
 
 const DOTS := ". "  # powtarzany wzór kropek prowadzących
 const DOT_K := 0.12  # kropka kosztuje tyle co ułamek znaku – karetka przelatuje
-const SOUND := "ui_click"  # jak LevelTypewriter; własnego dźwięku czcionki nie ma
+const SOUND := "ui_click"  # własnego dźwięku czcionki nie ma
 const SOUND_DB := -9.0
 const SOUND_GAP_S := 0.05  # przy tym tempie stuk nie na każdy znak
 

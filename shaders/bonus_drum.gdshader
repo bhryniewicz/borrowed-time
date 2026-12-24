@@ -122,5 +122,5 @@ void fragment() {
 	// cień ramy: góra głębiej (światło z góry), boki, dół
 	float e = smoothstep(0.90, 0.66, v.y) * mix(0.55, 1.0, smoothstep(-0.90, -0.70, v.y))
 		* mix(0.45, 1.0, smoothstep(0.80, 0.70, abs(v.x)));
-	COLOR = vec4(c * mix(0.12, 1.0, e) * power, 1.0);
+	COLOR = vec4(c * mix(0.12, 1.0, e) * power, COLOR.a);  // alfa: przenikanie panelu („Ogranicz ruch”)
 }

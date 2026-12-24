@@ -66,7 +66,7 @@ func test_reduced_motion_shows_result_at_once() -> void:
 	var p := _throw("big_souls")
 	assert_eq(_drum().face(), int(p["field"]))
 	assert_true(_drum()._tokens.is_empty())
-	assert_lt(_run() * STEP, 3.0, "bez animacji, ale podpis zdąży się przeczytać")
+	assert_lt(_run() * STEP, 2.0, "bez animacji – krótka nieruchoma klatka")
 
 
 func test_schematic_plays_found_schematic() -> void:
@@ -111,8 +111,8 @@ func test_every_prize_has_its_own_show() -> void:
 	assert_eq(tapes.size(), 5, "pięć różnych animacji")
 
 
-## Autor 24.12.2026: pod pokazem widać, co wygraliśmy i dlaczego – z payloadu, w obu językach, bez surowych kluczy.
-func test_caption_says_what_and_why() -> void:
+## Autor 24.12.2026: pod pokazem tylko ikona i liczba (bez waluty i opisu), przy schemacie nazwa Maszyny.
+func test_caption_is_short() -> void:
 	Meta.scars = 100000
 	var lang := TranslationServer.get_locale()
 	for loc: String in ["pl", "en"]:
@@ -122,11 +122,11 @@ func test_caption_says_what_and_why() -> void:
 			_drum().reset(Run.snapshot()["reels"])
 			var p := _throw(id)
 			var what := ReelBonusPrizeCaption.what_text(p)
-			var why := ReelBonusPrizeCaption.why_text(p, id)
-			for s: String in [what, why]:
-				assert_false(s == "" or s.contains("HUD_") or s.contains("_NAME") or s.contains("{"), s)
+			assert_false(what == "" or what.contains("HUD_") or what.contains("_NAME") or what.contains("{"), what)
 			if str(p["res"]) in ["blood", "souls"]:
-				assert_string_contains(what, "+%d " % int(p["amount"]))
+				assert_eq(what, "+%d" % int(p["amount"]))
+			elif str(p["res"]) == "sand":
+				assert_eq(what, "+" + Hourglass.format_seconds(int(p["amount"])))
 			_run()
 	TranslationServer.set_locale(lang)
 
@@ -135,7 +135,7 @@ func test_fallback_plays_the_resource_it_pays() -> void:
 	var p := {"sym": "schematic", "res": "blood", "amount": 60, "ids": [], "field": 0,
 		"fields": [{"sym": "schematic", "res": "blood", "amount": 60, "fallback": true}]}
 	assert_eq(ReelBonusPrize.pick(p)["sym"], "big_blood")
-	assert_ne(ReelBonusPrizeCaption.why_text(p, "big_blood"), ReelBonusPrizeCaption.WHY_FALLBACK)
+	assert_eq(ReelBonusPrizeCaption.what_text(p), "+60")
 
 
 ## Autor 25.12.2026: na bębnie tylko symbole – osobny na każdą nagrodę, bez ikon zasobów, liczb i napisów.

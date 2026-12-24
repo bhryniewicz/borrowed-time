@@ -217,7 +217,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "v3: assets/Sprites/hourglassSmall.png",
+      "source": "art/v3/gen_watches.py --male (24.12.2026 – zegarek zamiast klepsydry; oryginał: art/v3/src/klepsydry_archiwum)",
       "display_scale": 0.375,
       "filter": "linear",
       "_old_size": [
@@ -728,7 +728,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "art/v3/gen_watches.py --symbol (24.12.2026 – zegarek zamiast klepsydry; oryginał: art/v3/src/klepsydry_archiwum)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "flesh",
@@ -1491,6 +1491,79 @@
       "source": "generator art/v3/gen_drum_symbols.py",
       "accent": "alarm",
       "note": "pole wielkiego bębna bonusu: rogaty Szef pod krawatem. accent = token barwy błysku"
+    },
+    {
+      "id": "reel_drum_prize_big_blood_paint",
+      "file": "assets/anim/reels_drum_prize/krew_wlew.webp",
+      "size": [
+        380,
+        372
+      ],
+      "anchor": [
+        190,
+        156
+      ],
+      "display_scale": 1.5,
+      "frames": 77,
+      "fps": 30,
+      "loop": false,
+      "hit_frame": 28,
+      "gore": "full",
+      "events": {
+        "hit": 28,
+        "slow": 48,
+        "out": 70,
+        "fill": 9,
+        "still": 44
+      },
+      "plate": "reel_drum_prize_plate_blood",
+      "glow": "reel_drum_prize_glow_blood",
+      "spriteframes": "assets/anim/reels_drum_prize/krew_wlew.tres",
+      "animations": [
+        "krew_wlew"
+      ],
+      "layer": "prize_scene",
+      "category": "Animacje",
+      "filter": "linear",
+      "status": "placeholder",
+      "source": "generator art/v3/gen_prize_blood.py",
+      "note": "malowany pokaz wygranej: krew wlewa się do słoja; tylko okno ze strugą i słojem, pod nim plansza `plate`, nad nim światło `glow`; alfa premultiplied"
+    },
+    {
+      "id": "reel_drum_prize_plate_blood",
+      "file": "assets/anim/reels_drum_prize/krew_plansza.webp",
+      "size": [
+        1040,
+        720
+      ],
+      "anchor": [
+        520,
+        360
+      ],
+      "display_scale": 1.5,
+      "category": "Animacje",
+      "filter": "linear",
+      "status": "placeholder",
+      "source": "generator art/v3/gen_prize_blood.py",
+      "note": "plansza pokazu Krwi: sala, kran i pusty słój Undevil Inc.; całe pole gry; alfa premultiplied"
+    },
+    {
+      "id": "reel_drum_prize_glow_blood",
+      "file": "assets/anim/reels_drum_prize/krew_blask.webp",
+      "size": [
+        520,
+        360
+      ],
+      "anchor": [
+        260,
+        180
+      ],
+      "display_scale": 3.0,
+      "category": "Animacje",
+      "filter": "linear",
+      "status": "placeholder",
+      "source": "generator art/v3/gen_prize_blood.py",
+      "note": "światło krwi na planszy (alfa 0 – samo światło), rośnie z poziomem w słoju"
     },
     {
       "id": "reel_drum_prize_big_blood",
@@ -2693,7 +2766,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-h2.png",
+      "source": "art/v3/gen_watches.py --perki (24.12.2026 – zegarek zamiast klepsydry; oryginał: art/v3/src/klepsydry_archiwum)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "nearest",
       "display_scale": 0.4219,
@@ -3476,7 +3549,7 @@
       "category": "Drzewka",
       "status": "ok",
       "note": "Q-063 (D17b): ikona zamiennika wolnego węzła, prymitywy ICON24 (art/scar_tree/export_mockup.js) – czeka na akceptację autora",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-jGH.png",
+      "source": "art/v3/gen_watches.py --perki (24.12.2026 – zegarek zamiast klepsydry; oryginał: art/v3/src/klepsydry_archiwum)",
       "filter": "nearest",
       "display_scale": 0.6563,
       "_old_size": [
@@ -6802,7 +6875,7 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "ok",
-      "source": "v3: assets/Counter/chip-slow-sand.png (pełne 128 px zamiast 64)",
+      "source": "art/v3/gen_watches.py --tusz (24.12.2026 – zegarek zamiast klepsydry; oryginał: art/v3/src/klepsydry_archiwum)",
       "filter": "linear",
       "display_scale": 0.25,
       "_old_size": [
@@ -8216,8 +8289,8 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "v3: assets/Resources/marked.png",
-      "note": "Naznaczony – klepsydra przy wycenie ofiary (niesie lata); 16×16 ×2, piasek `alarm` jak ikona Lat",
+      "source": "art/v3/gen_watches.py --tusz (24.12.2026 – zegarek zamiast klepsydry; oryginał: art/v3/src/klepsydry_archiwum)",
+      "note": "Naznaczony – zegarek przy wycenie ofiary (niesie lata); 16×16 ×2, wycinek tarczy `alarm` jak ikona Lat",
       "display_scale": 0.25,
       "filter": "linear",
       "_old_size": [
@@ -8426,7 +8499,7 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "ok",
-      "source": "v3: assets/Years/shackle-heavy-sand.png",
+      "source": "art/v3/gen_watches.py --tusz (24.12.2026 – zegarek zamiast klepsydry; oryginał: art/v3/src/klepsydry_archiwum)",
       "note": "Kajdany heavy_sand (tag time) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)",
       "display_scale": 0.1667,
       "filter": "linear",
@@ -8468,7 +8541,7 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "ok",
-      "source": "v3: assets/Years/shackle-short-fuse.png",
+      "source": "art/v3/gen_watches.py --tusz (24.12.2026 – zegarek zamiast klepsydry; oryginał: art/v3/src/klepsydry_archiwum)",
       "note": "Kajdany short_fuse (tag time) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)",
       "display_scale": 0.1667,
       "filter": "linear",
@@ -9322,6 +9395,22 @@
       "status": "placeholder",
       "source": "art/v3/gen_char_stone_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
       "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): znak zapytania (postać zablokowana); pixel art 28 px ×3, tokeny palety, obrys ink."
+    },
+    {
+      "id": "form_time_icon",
+      "file": "assets/ui/form/form_time_icon.png",
+      "size": [
+        75,
+        100
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_time_icon.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Zegarek kieszonkowy czarnym tuszem – znak czasu tuż za liczbą na drukach (czas = zegarek, nie klepsydra).",
+      "filter": "linear",
+      "display_scale": 0.5
     },
     {
       "id": "form_worker",
@@ -11661,7 +11750,7 @@
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
-      "frames": 58,
+      "frames": 60,
       "fps": 30,
       "loop": false,
       "durations": [
@@ -11722,7 +11811,9 @@
         1,
         1,
         1,
-        3
+        1,
+        1,
+        1
       ],
       "hit_frame": 14,
       "gore": "none",
@@ -11732,7 +11823,7 @@
       ],
       "status": "placeholder",
       "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
-      "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_hourglass na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk po obrocie o 180° (_hit_u). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
+      "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_hourglass na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk przy lądowaniu po podskoku (_hit_u). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
       "id": "reel_win_hourglass_over",
@@ -11814,7 +11905,7 @@
       ],
       "status": "placeholder",
       "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw hourglass: drżenie, obrót o 180° ze skokiem, piasek sypie w górę, smugi piasku po płytce, fala-romb, rozprysk ziaren; generator art/anim_v3/reels_win.py",
-      "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). nakładka NAD wszystkimi polami: efekty wychodzące poza pole (win_over); start razem z win_hourglass. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk po obrocie o 180° (_hit_u). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
+      "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). nakładka NAD wszystkimi polami: efekty wychodzące poza pole (win_over); start razem z win_hourglass. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk przy lądowaniu po podskoku (_hit_u). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
       "id": "reel_win_hourglass_big",
@@ -11831,7 +11922,7 @@
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
-      "frames": 58,
+      "frames": 60,
       "fps": 30,
       "loop": false,
       "durations": [
@@ -11892,7 +11983,9 @@
         1,
         1,
         1,
-        3
+        1,
+        1,
+        1
       ],
       "hit_frame": 15,
       "gore": "none",
@@ -11902,7 +11995,7 @@
       ],
       "status": "placeholder",
       "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
-      "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_hourglass na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk po obrocie o 180° (_hit_u). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
+      "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_hourglass na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk przy lądowaniu po podskoku (_hit_u). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
       "id": "reel_win_hourglass_big_over",
@@ -11984,7 +12077,7 @@
       ],
       "status": "placeholder",
       "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw hourglass: drżenie, obrót o 180° ze skokiem, piasek sypie w górę, smugi piasku po płytce, fala-romb, rozprysk ziaren; generator art/anim_v3/reels_win.py",
-      "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). nakładka NAD wszystkimi polami: efekty wychodzące poza pole (win_over); start razem z win_hourglass_big. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk po obrocie o 180° (_hit_u). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
+      "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). nakładka NAD wszystkimi polami: efekty wychodzące poza pole (win_over); start razem z win_hourglass_big. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk przy lądowaniu po podskoku (_hit_u). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
       "id": "reel_idle_hourglass",
@@ -12001,16 +12094,31 @@
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
-      "frames": 6,
+      "frames": 21,
       "fps": 100,
       "loop": true,
       "durations": [
-        8,
-        8,
-        8,
-        8,
-        8,
-        8
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        30,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        30,
+        100,
+        100
       ],
       "hit_frame": null,
       "gore": "none",
@@ -26266,7 +26374,7 @@
       "blend": "mix",
       "tint": null,
       "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
+      "source": "art/v3/gen_watches.py --symbol (24.12.2026 – zegarek zamiast klepsydry; oryginał: art/v3/src/klepsydry_archiwum)",
       "note": "ikonka waluty sand (gładka, przy kwocie). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
     },
     {
@@ -26880,56 +26988,150 @@
       "file": "assets/anim/reels_winfx/sym/hourglass_stream.png",
       "category": "Animacje",
       "size": [
-        12,
-        64
+        80,
+        92
       ],
       "anchor": [
-        6.0,
-        0.0
+        40.0,
+        46.0
       ],
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
-      "frames": 1,
+      "frames": 38,
       "place": {
         "space": "screen",
         "pos": "README wygrane_v2"
       },
       "layer": "winfx",
-      "blend": "add",
-      "tint": "alarm → blood",
+      "blend": "mix",
+      "tint": null,
       "symbol": "hourglass",
       "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "strużka żaru (kafel pionowy, przesuwaj UV w dół 120 px/s), od szyjki w dół; zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+      "source": "generator art/anim_v3/reels_symbole.py --only=hourglass (24.12.2026 – zegarek zamiast klepsydry)",
+      "note": "żetony czasu (małe tarcze) wylatują z koronki i spadają po bokach koperty; zaczep = środek pola; pas klatek pionowo, klatka = okno src o wysokości `size[1]` (ReelWinFxSym._strip). Piksel 3 px (żetony 2 px), tylko tokeny palety.",
+      "fps": 30.0,
+      "loop": false
     },
     {
       "id": "reel_winfx_sym_hourglass_heap",
       "file": "assets/anim/reels_winfx/sym/hourglass_heap.png",
       "category": "Animacje",
       "size": [
-        50,
-        20
+        80,
+        44
       ],
       "anchor": [
-        25.0,
-        15.0
+        40.0,
+        -2.0
       ],
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
-      "frames": 1,
+      "frames": 38,
       "place": {
         "space": "screen",
         "pos": "README wygrane_v2"
       },
       "layer": "winfx",
-      "blend": "add",
-      "tint": "alarm → blood → scab",
+      "blend": "mix",
+      "tint": null,
       "symbol": "hourglass",
       "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "kopczyk żaru w dolnej bańce (skala Y 0 → 1), zaczep = podstawa kopczyka (0, +24); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+      "source": "generator art/anim_v3/reels_symbole.py --only=hourglass (24.12.2026 – zegarek zamiast klepsydry)",
+      "note": "kupka żetonów czasu rosnąca u dołu pola, zgrana ze `stream`; ostatnia klatka = pełna kupka („Ogranicz ruch”); pas klatek pionowo, klatka = okno src o wysokości `size[1]` (ReelWinFxSym._strip). Piksel 3 px (żetony 2 px), tylko tokeny palety.",
+      "fps": 30.0,
+      "loop": false
+    },
+    {
+      "id": "reel_winfx_sym_hourglass_dial",
+      "file": "assets/anim/reels_winfx/sym/hourglass_dial.png",
+      "category": "Animacje",
+      "size": [
+        51,
+        51
+      ],
+      "anchor": [
+        27.0,
+        18.0
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "filter": "linear",
+      "frames": 36,
+      "place": {
+        "space": "screen",
+        "pos": "README wygrane_v2"
+      },
+      "layer": "winfx",
+      "blend": "mix",
+      "tint": null,
+      "symbol": "hourglass",
+      "status": "placeholder",
+      "source": "generator art/anim_v3/reels_symbole.py --only=hourglass (24.12.2026 – zegarek zamiast klepsydry)",
+      "note": "tarcza z rozkręconymi wskazówkami na statycznym zegarku; ostatnia klatka = wskazówki rysunku statycznego; pas klatek pionowo, klatka = okno src o wysokości `size[1]` (ReelWinFxSym._strip). Piksel 3 px (żetony 2 px), tylko tokeny palety.",
+      "fps": 24.0,
+      "loop": false
+    },
+    {
+      "id": "reel_winfx_sym_hourglass_stream_big",
+      "file": "assets/anim/reels_winfx/sym/hourglass_stream_big.png",
+      "category": "Animacje",
+      "size": [
+        80,
+        92
+      ],
+      "anchor": [
+        40.0,
+        46.0
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "filter": "linear",
+      "frames": 38,
+      "place": {
+        "space": "screen",
+        "pos": "README wygrane_v2"
+      },
+      "layer": "winfx",
+      "blend": "mix",
+      "tint": null,
+      "symbol": "hourglass",
+      "status": "placeholder",
+      "source": "generator art/anim_v3/reels_symbole.py --only=hourglass (24.12.2026 – zegarek zamiast klepsydry)",
+      "note": "jak `stream`, mocna wygrana: 11 żetonów; pas klatek pionowo, klatka = okno src o wysokości `size[1]` (ReelWinFxSym._strip). Piksel 3 px (żetony 2 px), tylko tokeny palety.",
+      "fps": 30.0,
+      "loop": false
+    },
+    {
+      "id": "reel_winfx_sym_hourglass_heap_big",
+      "file": "assets/anim/reels_winfx/sym/hourglass_heap_big.png",
+      "category": "Animacje",
+      "size": [
+        80,
+        44
+      ],
+      "anchor": [
+        40.0,
+        -2.0
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "filter": "linear",
+      "frames": 38,
+      "place": {
+        "space": "screen",
+        "pos": "README wygrane_v2"
+      },
+      "layer": "winfx",
+      "blend": "mix",
+      "tint": null,
+      "symbol": "hourglass",
+      "status": "placeholder",
+      "source": "generator art/anim_v3/reels_symbole.py --only=hourglass (24.12.2026 – zegarek zamiast klepsydry)",
+      "note": "jak `heap`, mocna wygrana: 11 żetonów; pas klatek pionowo, klatka = okno src o wysokości `size[1]` (ReelWinFxSym._strip). Piksel 3 px (żetony 2 px), tylko tokeny palety.",
+      "fps": 30.0,
+      "loop": false
     },
     {
       "id": "reel_winfx_sym_seal_melt",
@@ -27646,22 +27848,6 @@
       "filter": "linear"
     },
     {
-      "id": "ui_screen_banner_mid",
-      "file": "assets/ui/banner/flag-mid.png",
-      "size": [
-        460,
-        57
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_screen_banner.py – piksele lewego dolnego sztandaru ramy panelu (side-panel-top.png), obrócone o 90°",
-      "note": "Stary pas sztandaru – już nierysowany; AlembicTabScreen.cloth_top() mierzy z niego górną krawędź tkaniny. Do usunięcia razem z tym pomiarem (źródło: art/v3/src/banner/).",
-      "display_scale": 1.5,
-      "filter": "linear"
-    },
-    {
       "id": "ui_screen_banner_cloth",
       "file": "assets/ui/banner/banner-cloth.png",
       "size": [
@@ -27961,21 +28147,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/cut_icon_sheet.py z art/v3/src/padlock_wzorzec.png (generator, 22.12.2026 – ROBOCZE)",
-      "note": "Kłódka zamkniętego Kręgu (teczka) i zablokowanego poziomu (druk) na ekranie wyboru poziomu; pixel art 28 px ×3, tokeny palety, obrys ink."
-    },
-    {
-      "id": "level_glyph_open",
-      "file": "assets/ui/level_select/glyph_level_open.png",
-      "size": [
-        84,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_glyphs.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Ta sama kłódka otwarta (pałąk wyżej o 12 px) – odblokowanie druku zlecenia; pixel art ×3, tokeny palety, obrys ink."
+      "note": "Kłódka zablokowanej wnęki w Alembiku; pixel art 28 px ×3, tokeny palety, obrys ink."
     },
     {
       "id": "level_order_sheet",
@@ -28058,22 +28230,6 @@
       "display_scale": 1.0
     },
     {
-      "id": "level_case_sealed",
-      "file": "assets/ui/level_select/case/case_sealed.png",
-      "size": [
-        364,
-        412
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Teczka Kręgu związana sznurkiem, bez pieczęci; margines 12 px.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
       "id": "level_case_seal_1",
       "file": "assets/ui/level_select/case/case_seal_1.png",
       "size": [
@@ -28133,7 +28289,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Lakowa pieczęć zamkniętej teczki – Chciwość: klepsydra między stosami monet.",
+      "note": "Lakowa pieczęć zamkniętej teczki – Chciwość: zegarek między stosami monet.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -28277,7 +28433,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Odcisk tuszu na otwartej teczce (biały, kolor nadaje gra) – Chciwość: klepsydra między stosami monet.",
+      "note": "Odcisk tuszu na otwartej teczce (biały, kolor nadaje gra) – Chciwość: zegarek między stosami monet.",
       "filter": "linear",
       "display_scale": 0.5
     },
@@ -28586,6 +28742,70 @@
       "filter": "linear"
     },
     {
+      "id": "stamp_control_paper",
+      "file": "assets/ui/stamp/stamp_control_paper.png",
+      "size": [
+        480,
+        237
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_stamp_signs.py game (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Stempel bez słów, jeden dla wszystkich języków: kontrola – melonik i okulary, tusz na papier; wybrana kara (ChoiceOffers.shackles).",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "stamp_staff_folder",
+      "file": "assets/ui/stamp/stamp_staff_folder.png",
+      "size": [
+        480,
+        237
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_stamp_signs.py game (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Stempel bez słów, jeden dla wszystkich języków: dział umów – teczka z pieczęcią; pole stempla przedłużenia terminu (CreditHourSeal.STAMP).",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "stamp_staff_seal",
+      "file": "assets/ui/stamp/stamp_staff_seal.png",
+      "size": [
+        480,
+        237
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_stamp_signs.py game (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Stempel bez słów, jeden dla wszystkich języków: PROPOZYCJA działu umów – spinacz i pieczęć ze wstęgami (CreditHourSeal.STAMPS).",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "stamp_staff_sign",
+      "file": "assets/ui/stamp/stamp_staff_sign.png",
+      "size": [
+        480,
+        237
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_stamp_signs.py game (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Stempel bez słów, jeden dla wszystkich języków: PROPOZYCJA działu umów – zawijas podpisu i datownik (CreditHourSeal.STAMPS).",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
       "id": "stamp_waived",
       "file": "assets/ui/stamp/stamp_waived.png",
       "size": [
@@ -28630,22 +28850,6 @@
       "status": "placeholder",
       "source": "art/v3/gen_stamp_signs.py game (proceduralnie, 24.12.2026 – ROBOCZE)",
       "note": "Stempel bez słów, jeden dla wszystkich języków: podwójna kara – rogata czaszka ×2; aneks umorzenia (CreditWaiverAnnex).",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "stamp_record",
-      "file": "assets/ui/stamp/stamp_record.png",
-      "size": [
-        480,
-        237
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_stamp_signs.py game (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "note": "Stempel bez słów, jeden dla wszystkich języków: rekord – korona z rogami; raport po wygranej (LifeSummaryScreen).",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -29211,8 +29415,8 @@
       "id": "credit_hour_offer",
       "file": "assets/sprites/v3/credit_hour/credit-hour-offer.png",
       "size": [
-        144,
-        162
+        156,
+        128
       ],
       "scale": 1,
       "frames": 1,
@@ -29227,8 +29431,8 @@
       "id": "credit_hour_offer_halo",
       "file": "assets/sprites/v3/credit_hour/credit-hour-offer-halo.png",
       "size": [
-        200,
-        218
+        212,
+        184
       ],
       "scale": 1,
       "frames": 1,
@@ -29922,7 +30126,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_watches.py --perki (24.12.2026 – zegarek zamiast klepsydry; oryginał: art/v3/src/klepsydry_archiwum)",
       "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
       "display_scale": 3.0
@@ -29970,7 +30174,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "placeholder",
-      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_watches.py --perki (24.12.2026 – zegarek zamiast klepsydry; oryginał: art/v3/src/klepsydry_archiwum)",
       "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
       "filter": "nearest",
       "display_scale": 3.0
@@ -30111,6 +30315,156 @@
       "filter": "nearest"
     },
     {
+      "id": "mbuild_slot_a",
+      "file": "assets/ui/machines/build/slot_a.png",
+      "size": [
+        326,
+        700
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_build_slots.py (26.12.2026 – ROBOCZE)",
+      "note": "Ekran MASZYNY v2: płyta Maszyny, układ A (rząd 4), wnęka ze światłem.",
+      "filter": "nearest"
+    },
+    {
+      "id": "mbuild_slot_a_dark",
+      "file": "assets/ui/machines/build/slot_a_dark.png",
+      "size": [
+        326,
+        700
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_build_slots.py (26.12.2026 – ROBOCZE)",
+      "note": "Ekran MASZYNY v2: płyta A – nie stać.",
+      "filter": "nearest"
+    },
+    {
+      "id": "mbuild_slot_b",
+      "file": "assets/ui/machines/build/slot_b.png",
+      "size": [
+        524,
+        492
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_build_slots.py (26.12.2026 – ROBOCZE)",
+      "note": "Ekran MASZYNY v2: płyta Maszyny, układ B (2×2).",
+      "filter": "nearest"
+    },
+    {
+      "id": "mbuild_slot_b_dark",
+      "file": "assets/ui/machines/build/slot_b_dark.png",
+      "size": [
+        524,
+        492
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_build_slots.py (26.12.2026 – ROBOCZE)",
+      "note": "Ekran MASZYNY v2: płyta B – nie stać.",
+      "filter": "nearest"
+    },
+    {
+      "id": "mbuild_tab_a",
+      "file": "assets/ui/machines/build/tab_a.png",
+      "size": [
+        214,
+        188
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_build_slots.py (26.12.2026 – ROBOCZE)",
+      "note": "Ekran MASZYNY v2: kamienna tabliczka kategorii, układ A.",
+      "filter": "nearest"
+    },
+    {
+      "id": "mbuild_tab_b",
+      "file": "assets/ui/machines/build/tab_b.png",
+      "size": [
+        262,
+        290
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_build_slots.py (26.12.2026 – ROBOCZE)",
+      "note": "Ekran MASZYNY v2: kamienna tabliczka kategorii, układ B.",
+      "filter": "nearest"
+    },
+    {
+      "id": "mbuild_family_verdict",
+      "file": "assets/ui/machines/build/family_verdict.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_build_slots.py (26.12.2026 – ROBOCZE)",
+      "note": "Ekran MASZYNY v2: ikona kategorii WYROK – czaszka.",
+      "filter": "nearest"
+    },
+    {
+      "id": "mbuild_family_trial",
+      "file": "assets/ui/machines/build/family_trial.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_build_slots.py (26.12.2026 – ROBOCZE)",
+      "note": "Ekran MASZYNY v2: ikona kategorii PRÓBA – waga: kropla krwi i dusza.",
+      "filter": "nearest"
+    },
+    {
+      "id": "mbuild_family_penance",
+      "file": "assets/ui/machines/build/family_penance.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_build_slots.py (26.12.2026 – ROBOCZE)",
+      "note": "Ekran MASZYNY v2: ikona kategorii POKUTA – złożone dłonie w aureoli (3 propozycje: --propozycje).",
+      "filter": "nearest"
+    },
+    {
+      "id": "mbuild_lock",
+      "file": "assets/ui/machines/build/lock.png",
+      "size": [
+        88,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_build_slots.py (26.12.2026 – ROBOCZE)",
+      "note": "Ekran MASZYNY v2: kłódka na Maszynie bez schematu.",
+      "filter": "nearest"
+    },
+    {
       "id": "mpanel_socket",
       "file": "assets/ui/machines/panel/mpanel_socket.png",
       "size": [
@@ -30122,7 +30476,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_machine_panel.py (23.12.2026 – ROBOCZE)",
-      "note": "Otwarta oprawa kryształu. Panel Maszyny (MachinePanel).",
+      "note": "Otwarta oprawa kryształu na druku karty Maszyny (MachinePanelSockets).",
       "filter": "nearest"
     },
     {
@@ -30152,7 +30506,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_machine_panel.py (23.12.2026 – ROBOCZE)",
-      "note": "Ramię łączące oprawę z Maszyną. Panel Maszyny (MachinePanel).",
+      "note": "Ramię łączące oprawę z Maszyną. NIEUŻYWANE od 27.12.2026 (oprawy na druku karty).",
       "filter": "nearest"
     },
     {
@@ -30167,7 +30521,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_machine_panel.py (23.12.2026 – ROBOCZE)",
-      "note": "Zasobnik kryształów: 4 przegródki i tabliczka. Panel Maszyny (MachinePanel).",
+      "note": "Zasobnik kryształów: 5 przegródek i tabliczka, wysuwany po kliku w oprawę (MachinePanelTray).",
       "filter": "nearest"
     },
     {
@@ -30242,7 +30596,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Druk KARTA MASZYNY M-nn (MachineSheet): papier druków poziomów, zdjęcie pustej hali, pole pieczątki; bez tekstów i cienia.",
+      "note": "Druk KARTA MASZYNY M-nn (MachineSheet): papier druków poziomów, małe zdjęcie pustej hali, dwie kreski działów; bez tekstów i cienia.",
       "filter": "linear"
     },
     {
@@ -30257,7 +30611,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Druk KARTA MASZYNY M-nn (MachineSheet): papier druków poziomów, zdjęcie pustej hali, pole pieczątki; bez tekstów i cienia.",
+      "note": "Druk KARTA MASZYNY M-nn (MachineSheet): papier druków poziomów, małe zdjęcie pustej hali, dwie kreski działów; bez tekstów i cienia.",
       "filter": "linear"
     },
     {
@@ -30272,7 +30626,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Druk KARTA MASZYNY M-nn (MachineSheet): papier druków poziomów, zdjęcie pustej hali, pole pieczątki; bez tekstów i cienia.",
+      "note": "Druk KARTA MASZYNY M-nn (MachineSheet): papier druków poziomów, małe zdjęcie pustej hali, dwie kreski działów; bez tekstów i cienia.",
       "filter": "linear"
     },
     {
@@ -30956,6 +31310,84 @@
       "note": "Wielki bęben bonusu (ReelBonusDrum): zapadka; sworzeń w (146, 44)."
     },
     {
+      "id": "side_panel_bonus_lower",
+      "file": "assets/ui/side_panel/bonus/lower_frame.png",
+      "size": [
+        519,
+        520
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/bonus_panel (three.js) → pack.py (24.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Dół prawego panelu w bonusie (ReelBonusLower): wały obok zegara, okienko tabliczki, okno przekładni i mur; panel od y 560, otwory okien przezroczyste."
+    },
+    {
+      "id": "side_panel_bonus_gears",
+      "file": "assets/ui/side_panel/bonus/lower_gears.webp",
+      "size": [
+        1692,
+        664
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/bonus_panel (three.js) → pack.py (24.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Dół prawego panelu w bonusie (ReelBonusLower): przekładnia – 24 klatki na 3 zęby w siatce 6×4 (klatka 282×166)."
+    },
+    {
+      "id": "side_panel_bonus_plate",
+      "file": "assets/ui/side_panel/bonus/lower_plate.png",
+      "size": [
+        282,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/bonus_panel (three.js) → pack.py (24.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Dół prawego panelu w bonusie (ReelBonusLower): tabliczka – nazwa bonusu albo licznik nagrody."
+    },
+    {
+      "id": "side_panel_bonus_hatch",
+      "file": "assets/ui/side_panel/bonus/lower_hatch.png",
+      "size": [
+        112,
+        112
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/bonus_panel (three.js) → pack.py (24.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Dół prawego panelu w bonusie (ReelBonusLower): klapa pod ikonę zakładki MASZYNY na czas lotu schematu."
+    },
+    {
+      "id": "distill_drum_field",
+      "file": "assets/ui/alembic_distill/drum_field.png",
+      "size": [
+        200,
+        70
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/alembic_distill/gen_drum_field.py (24.12.2026 – ROBOCZE)",
+      "note": "Destylacja w Alembiku (AlembicDistillDrum): pole bębna 100×70 – z lewej zwykła tabliczka, z prawej ta sama z wykutym X. Tylko tokeny palety."
+    },
+    {
       "id": "distill_tape_win",
       "file": "assets/ui/alembic_distill/drum_win.webp",
       "size": [
@@ -30969,7 +31401,7 @@
       "source": "art/v3/three/alembic_distill (three.js) → pack.py (23.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Destylacja w Alembiku (AlembicDistillDrum): kamienna tabliczka na kryształ: 16 klatek na 45° obrotu w siatce 4×4 (klatka 338×374)."
+      "note": "NIEUŻYWANE od 24.12.2026 – bęben destylacji rysuje distill_drum_field; do usunięcia razem z plikiem."
     },
     {
       "id": "distill_tape_lose",
@@ -30985,7 +31417,7 @@
       "source": "art/v3/three/alembic_distill (three.js) → pack.py (23.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Destylacja w Alembiku (AlembicDistillDrum): tabliczka pęknięta z wykutym krwawym krzyżem (X): 16 klatek jak distill_tape_win."
+      "note": "NIEUŻYWANE od 24.12.2026 – bęben destylacji rysuje distill_drum_field; do usunięcia razem z plikiem."
     },
     {
       "id": "distill_pawl",
@@ -31017,7 +31449,7 @@
       "source": "art/v3/three/alembic_distill/panel.js (three.js) → pack_panel.py (24.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Destylacja w Alembiku (AlembicDistillPanel): skórka prawego panelu – kamień ramy v6 w zgniłej zieleni, bulaj z kolbą, wnęka bębna (otwór przezroczysty), gniazda klawiszy, wnęka z aparaturą. Podział jak side_panel_v6."
+      "note": "Destylacja w Alembiku (AlembicDistillPanel): skórka prawego panelu – kamień ramy v6 w zgniłej zieleni, kolba wyryta w łuku, wnęka bębna (otwór przezroczysty), gniazda klawiszy, pełny mur w cokole. Podział jak side_panel_v6."
     },
     {
       "id": "distill_panel_fill",

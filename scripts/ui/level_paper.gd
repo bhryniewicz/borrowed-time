@@ -133,19 +133,6 @@ static func why(w: Dictionary) -> String:
 	return String(TranslationServer.translate(str(w.get("key", "")))).format(fmt)
 
 
-## Dymek z warunkiem blokady (szerokość `w`) – ukryty, dopóki ktoś nie wskaże kłódki.
-static func tip(text: String, w: float) -> Control:
-	var l := UiTip.text(text, w - 32)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var p := UiTip.panel()
-	p.name = "Tip"
-	p.custom_minimum_size.x = w
-	p.z_index = 5
-	p.visible = false
-	p.add_child(l)
-	return p
-
-
 ## Krótkie szarpnięcie w bok (odmowa: kłódka trzyma); „Ogranicz ruch” – bez ruchu.
 static func jolt(c: Control) -> void:
 	AudioHub.play("ui_error")

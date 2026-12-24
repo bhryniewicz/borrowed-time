@@ -1,6 +1,6 @@
 # AbandonForm – druk „Porzucić zlecenie?” (24.12.2026, zamiast MenuConfirm): mały arkusz firmowy na środku
 # przyciemnionego ekranu. Papier `form_abandon` (art/v3/gen_abandon_form.py), tytuł krojem sztandarów, które zlecenie
-# przepadnie i jedno zdanie skutku pismem maszynowym (DocFont). Dwa pola: WRACAM DO PRACY (strzałka powrotu,
+# zostanie zerwane i jedno zdanie skutku pismem maszynowym (DocFont). Dwa pola: WRACAM DO PRACY (strzałka powrotu,
 # fokus na start; Esc) i PORZUĆ – po kliknięciu spada stempel, zostaje odcisk i dopiero wtedy idzie odpowiedź.
 # „Ogranicz ruch” – druk i odcisk od razu, bez stempla i drgań. Nic nie liczy i nie woła GameAPI.
 #   AbandonForm.ask(self, opis_zlecenia) → sygnał `answered(yes)`. Powrót zdejmuje druk; po „tak” druk zostaje

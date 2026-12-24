@@ -15,7 +15,7 @@
 # `character_previewed` i `confirm_fx_started` to haki na dźwięk.
 # UI tylko czyta snapshot (`characters[]`, `class_power` {effect, max, chance, mult}) i woła
 # `choose_character {character}` → od razu życie (enabled / why_disabled z available_actions). Zatwierdzenie zakrywa
-# przejście SceneTransition3D – zawsze stempel (brama lochu dopiero między piętrami): decyzja pada pod zakrytym ekranem, a
+# przejście SceneTransition3D – zawsze stempel (brama – między piętrami): decyzja pada pod zakrytym ekranem, a
 # odsłania się to, co przepływ pokaże dalej.
 class_name CharacterSelectScreen
 extends Control

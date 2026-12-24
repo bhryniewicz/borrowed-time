@@ -106,6 +106,7 @@ func _ready() -> void:
 	_credit_offer = CreditHourOffer.new()
 	_play.add_child(_credit_offer)
 	_play.move_child(_credit_offer, _overlay.get_index())  # pod dymkami i nakładkami pola
+	_play.move_child(FloorSign.attach(_play), _overlay.get_index())  # podpis lokacji przy wejściu na piętro
 	_wave.show_timer = SHOW_WAVE_TIMER
 	_perk_strip = PerkStrip.new()
 	_perk_strip.layout = PERK_STRIP_LAYOUT

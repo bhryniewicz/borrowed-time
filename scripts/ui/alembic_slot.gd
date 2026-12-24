@@ -4,7 +4,7 @@
 #  - `locked`  – sama zaciemniona wnęka z kłódką (`level_glyph_locked`, jak na zablokowanym druku poziomu); klik
 #                otwiera, a gdy nie można – kłódka trzyma (cena i powód w dymku),
 #  - `empty`   – ciemna kolba bez płynu,
-#  - `brewing` – poziom płynu w kolbie = postęp, bąbelki, słaba poświata; czas pokazuje AlembicTimer (linia dookoła),
+#  - `brewing` – poziom płynu w kolbie = postęp, bąbelki, słaba poświata, linia dookoła (AlembicTimer),
 #  - `ready`   – pełna, jaskrawa, bez napisu, z zieloną linią dookoła (AlembicTimer): poświata w barwie płynu stale
 #                i powoli pulsuje (PULSE_S), z szyi idą iskry; wskazana świeci mocniej, klik odbiera (AlembicWinFx).
 # Klatki zmieniają się skokowo (FX_FPS); „Ogranicz ruch” – stoi. Nic nie liczy.
@@ -137,11 +137,11 @@ func sync(ch: Dictionary, act: Dictionary) -> void:
 	live(ch)
 
 
-## Sam postęp i licznik (co ćwierć sekundy, bez przebudowy).
+## Sam postęp (co ćwierć sekundy, bez przebudowy).
 func live(ch: Dictionary) -> void:
 	chamber = ch
 	var st := _state()
-	_timer.sync(st, float(ch["progress"]), SurvivorBits.mmss(float(ch["eta_s"])))
+	_timer.sync(st, float(ch["progress"]))
 	_motes.visible = st == "ready"
 	_still.queue_redraw()
 	_light(0.0)

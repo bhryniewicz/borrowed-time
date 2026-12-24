@@ -1,5 +1,10 @@
 # Pokaz wygranej wielkiego bębna
 
+> **24.12.2026 – autor odrzucił pełne sceny 3D.** Nowy kierunek (pilotaż: Krew, czeka na akceptację): płaska ilustracja sali
+> i prosta animacja 2D – `art/v3/gen_prize_blood.py`. Wpis taśmy w manifeście ma wtedy `plate` (plansza), `glow` (światło)
+> i zdarzenie `fill`; gra rysuje je w `ReelBonusPrize._draw_plate()`, bez wstrząsów. Nie uruchamiaj `maluj.py krew
+> --manifest` – nadpisałby wpis nowej taśmy.
+
 three.js jest tylko aparatem poza grą. Dwa potoki obok siebie: **malowany** (docelowy, autor 24.12.2026: „mają być
 malowane, a nie pikselowe, i jeszcze dokładniejsze”) i **pikselowy** (stare sceny, grają, dopóki nie ma malowanej).
 Gra sama wybiera: jest wpis `reel_drum_prize_<id>_paint` w `data/assets.json` → malowana, nie ma → pikselowa.
@@ -8,11 +13,11 @@ Gra sama wybiera: jest wpis `reel_drum_prize_<id>_paint` w `data/assets.json` �
 
 | Plik sceny | Nagroda w grze (`id`) | Stan |
 | --- | --- | --- |
-| `scenes/krew.js` | `big_blood` | gotowa – WZÓR |
+| `scenes/krew.js` | `big_blood` | odrzucona 24.12.2026 (za mocne 3D) – w grze plansza 2D z `art/v3/gen_prize_blood.py` |
 | `scenes/dusze.js` | `big_souls` | do zrobienia |
 | `scenes/czas.js` | `big_sand` | do zrobienia |
-| `scenes/schemat.js` | `schematic` | do zrobienia (patrz „Schemat”) |
-| `scenes/szef.js` | `jackpot` | do zrobienia |
+| `scenes/schemat.js` | `schematic` | szkic, NIE w grze (autor odrzucił kierunek 24.12) |
+| `scenes/szef.js` | `jackpot` | odrzucona 24.12.2026 (za mocne 3D) – źródło zostaje, taśmy w grze nie ma |
 
 **Kto co rusza.** Autor sceny pisze WYŁĄCZNIE swój `scenes/<nagroda>.js` i dostaje z niego `<nagroda>.webp/.tres`
 w `assets/anim/reels_drum_prize/` oraz swój wpis `…_paint` (robi go `--manifest`). Wspólne pliki (`malarski.js`,
@@ -34,6 +39,10 @@ i zwalnia po pokazie – naraz jest jedna. `T` w scenie (s):
 Wejście z dymu (0,17 s) i wyjście w dym (0,27 s) robi `maluj.py` – scena ma być w pełni widoczna od klatki 0 do końca.
 Symbol z bębna dolatuje na środek i ginie w tym dymie, więc temat w pierwszych klatkach ma go przypominać.
 
+**Więcej prawdziwych klatek zamiast zwalniania:** gdy `out` − `hit` ≥ 1,38 s, gra nie rozciąga taśmy (pełne 30 kl./s po
+uderzeniu). Budżet pamięci trzyma wtedy mniejsza klatka – wpis `SIZE_SCENE` w `maluj.py` (Krew 640×500 × 74 kl. = 25,6 MB,
+Szef 704×550 × 77 kl. = 31 MB); malowanie i tak idzie w 768×600, a rozmiar na ekranie się nie zmienia.
+
 **Scena** eksportuje `make()` i zwraca `S.ready(T, (t) => { … })`; poza jest CZYSTĄ funkcją czasu `t` (klatki liczą
 się równolegle i nie po kolei; los tylko z `rng(ziarno)` przy budowie). Z kitu (`malarski.js`):
 - `stage({ tint, rim, key, exposure })` – kamera, światło z lewej-góry, barwna poświata z tyłu; `S.state` – `pos`, `look`
@@ -44,14 +53,17 @@ się równolegle i nie po kolei; los tylko z `rng(ziarno)` przy budowie). Z kitu
 - `S.puffs('back' | 'front', { soft })` – dym i mgiełka; `soft` = okrągłe światło; `add: 1` = samo światło;
 - `S.fluid({ deep, thin, spec, glow, layer })` – gęsty płyn z odcinków i kropel (krew; zielona ektoplazma to te same
   odcinki z innymi barwami); `strand(…)` – struga, `drops([...])` – rozbryzg; `S.puddle(…)` – kałuża;
-  `layer: 'front'` + `S.lens(x, y)` – krople na „obiektywie”.
+  `layer: 'front'` + `S.lens(x, y)` – krople na „obiektywie”;
+- krew – `plyny.js`: barwy `BLOOD` / `LENS` (`gore: 1` – ciemna, mokra, bez różu), `jet` (jęzor gruby u nasady, na końcu rwie
+  się na krople), `fan` (wachlarz jęzorów z płachtą, która się dziurawi), `splat` (plama na szkle z odpryskami i zaciekami).
 
-**Polecenia** (`THREE_DIR` = katalog pakietu `three`; Playwright z Chromium):
+**Polecenia** (`THREE_DIR` = katalog pakietu `three`; Playwright z Chromium). Gdy kilka scen liczy się naraz: `--jobs=1`,
+inaczej zabraknie pamięci:
 
 ```
 node maluj.mjs krew --out=/tmp/krew --frames=3,18,24,30,46 --samples=2     # próba: ok. 5 s na klatkę
 python3 maluj.py krew /tmp/krew --arkusz=/tmp/krew.png --co=1               # namalowany podgląd – OBEJRZYJ
-node maluj.mjs krew --out=/tmp/krew --samples=5                             # całość: 5–15 min
+node maluj.mjs krew --out=/tmp/krew --samples=5                             # całość: 5–15 min; przerwane → to samo z --dalej
 python3 maluj.py krew /tmp/krew --manifest                                  # taśma, .tres, .import, wpis w manifeście
 godot --headless --import
 ```
@@ -66,7 +78,7 @@ xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path 
 
 Test: `GUT_TESTS=res://tests/scenes/test_reel_bonus_drum.gd godot --headless -s tests/run.gd`.
 
-**Schemat.** Gra dokłada na wierzch rysunek Maszyny (`schem_ink_<id>`) i napis, a taśma stoi na klatce `hold`: `T` ma też
+**Schemat.** Gra dokłada na wierzch rysunek Maszyny (`schem_ink_<id>`), a taśma stoi na klatce `hold`: `T` ma też
 `hold`, a po `out` arkusz się zwija i symbol leci do zakładki MASZYNY. Arkusz musi więc stać na wprost, bez perspektywy,
 w tym samym miejscu co dziś: środek (700, 384), ok. 600×460 px gry; rysunek jest przesunięty o (−20, +30) od środka,
 wysoki na 324 px. Własne światło z gry (białe promienie) zostaje. `T` = { hit, hold, out, end }, bez `slow`.
@@ -103,5 +115,5 @@ python3 pack.py /tmp/raw --arkusz=/tmp/arkusz.png --co=3                        
 python3 pack.py /tmp/raw --manifest && godot --headless --import
 ```
 
-W grze: `scripts/ui/j4/reel_bonus_prize.gd` (lot z bębna, wybór taśmy, światło, tytuł schematu, tusz Maszyny) i podpis
+W grze: `scripts/ui/j4/reel_bonus_prize.gd` (lot z bębna, wybór taśmy, światło, tusz Maszyny) i podpis
 `reel_bonus_prize_caption.gd`, wołane przez `reel_bonus_drum.gd`.

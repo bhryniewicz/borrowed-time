@@ -21,9 +21,8 @@ func _ready() -> void:
 			TranslationServer.set_locale(a.get_slice("=", 1))
 		elif a == "--motion=reduced":
 			Settings.reduce_motion = true
-	# M12: bez ostrzeżenia (świeży HOME), bez zapisu ustawień
+	# M12: bez zapisu ustawień
 	Settings.persist = false
-	Settings.content_warning_seen = true
 	Save.enabled = false
 	Meta.reset()
 	_setup_meta()

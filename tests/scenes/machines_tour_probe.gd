@@ -4,7 +4,7 @@
 # Użycie: godot --path . res://tests/scenes/machines_tour_probe.tscn --write-movie <out>.avi --fixed-fps 60 \
 #   --quit-after 9000 -- [--mode=flow|all] [--locale=pl|en]
 #   flow – Piwnica → spis → karta → budowa → kryształ → praca → rozbiórka → Piwnica
-#   all  – wszystkie Maszyny po kolei w panelu, na końcu komplet w Piwnicy
+#   all  – trzy kategorie spisu z kompletem schematów, na końcu komplet w Piwnicy
 # Czas każdego kroku wypisuje jako `TOUR <s> <opis>`.
 extends Node
 
@@ -13,7 +13,7 @@ const START := Vector2(1080, 880)
 const MOVE_S := 0.65
 const NEW_MACHINE := "iron_maiden"
 const HAVE := ["iron_maiden", "clock_collar", "needle_chair", "great_wheel"]
-const LOCKED := "coil_of_fate"
+const LOCKED := "acid_vat"
 
 var _mode := "flow"
 var _at := START
@@ -74,27 +74,19 @@ func _tour_flow() -> void:
 	await _tab()
 	await _wait(1.8)
 	_log("najechania w spisie")
-	await _go(_center(_screen().find_child("Cell_%d" % int(Run.machines.instances[0].id), true, false)))
-	await _wait(1.0)
-	await _go(_center(_screen().find_child("Free_0", true, false)))
-	await _wait(1.2)
 	await _go(_center(_screen().find_child("Hit_great_wheel", true, false)))
 	await _wait(1.4)
 	await _go(_center(_screen().find_child("Hit_%s" % LOCKED, true, false)))
 	await _wait(1.0)
 	_log("klik Maszyny bez schematu")
 	await _click()
-	await _wait(3.0)
-	_log("powrot do spisu")
-	await _press("Back")
-	await _wait(1.0)
-	_log("klik Maszyny do budowy: %s" % NEW_MACHINE)
+	await _wait(1.4)
 	await _go(_center(_screen().find_child("Hit_%s" % NEW_MACHINE, true, false)))
+	await _wait(2.0)
+	_log("ZBUDUJ w spisie: %s" % NEW_MACHINE)
+	await _go(_screen().build_rect(StringName(NEW_MACHINE)).get_center())
 	await _wait(0.7)
 	await _click()
-	await _wait(3.4)
-	_log("stempel ZBUDUJ")
-	await _press("Build", 0.8)
 	await _wait(5.0)
 	var id := _inst(NEW_MACHINE)
 	_log("dwuklik zbudowanej (id %d)" % id)
@@ -150,17 +142,12 @@ func _tour_all() -> void:
 	await _tab()
 	_log("spis z kompletem schematow")
 	await _wait(2.6)
-	await _go(_center(_screen().find_child("Hit_sand_cage", true, false)))
-	await _wait(0.5)
-	await _click()
-	for i in DB.all(&"machines").size():
-		_log("%d %s" % [i + 1, String(_screen().panel().def().id)])
-		await _wait(0.5)
-		if i == 0:
-			await _go(_center(_panel_node("StepNext")))
+	for f: StringName in MachinesScreen.FAMS:
+		_log("kategoria %s" % f)
+		await _go(_center(_screen().family_tab(f)))
+		await _wait(0.3)
+		await _click()
 		await _wait(3.0)
-		if i < DB.all(&"machines").size() - 1:
-			await _click()
 	_log("wszystkie w Piwnicy")
 	while Run.floor_sys.add_slot(&"probe"):
 		pass

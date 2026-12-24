@@ -320,11 +320,21 @@ func test_banner_cloth_covers_longest_title() -> void:
 	assert_eq(tex.get_size(), Vector2(BannerCloth.MID_MAX + BannerCloth.TAIL, BannerCloth.HEIGHT) * BannerCloth.RES)
 	for locale: String in ["pl", "en"]:
 		TranslationServer.set_locale(locale)
-		for it: Array in [["UI_PAUSE_TITLE", ScreenBannerBig.SC], ["UI_SETTINGS_TITLE", ScreenBannerCenter.SMALL],
-				["UI_CREDITS_TITLE", ScreenBannerCenter.SMALL]]:
-			var b := ScreenBannerCenter.attach_center(self, it[0], it[1])
+		for key: String in ["UI_PAUSE_TITLE", "UI_SETTINGS_TITLE", "UI_CREDITS_TITLE"]:
+			var b := ScreenBannerCenter.attach_center(self, key)
 			autofree(b)
-			assert_true(b._len() * 2 - BannerCloth.TAIL <= tex.get_width() / BannerCloth.RES, str(it[0]))
+			assert_true(b._len() * 2 - BannerCloth.TAIL <= tex.get_width() / BannerCloth.RES, key)
+			var w := b._char_x[-1] + b._char_w[-1] - b._char_x[0]
+			assert_true(w <= b._mid_w * 2 * b.sc, "napis na pasie jednej długości: %s" % b._label.text)
+
+
+## Napis równo od góry i od dołu tkaniny – środek wersalików w jej środku, każdy rozmiar sztandaru.
+func test_banner_caps_in_the_middle_of_cloth() -> void:
+	for it: Array in [[ScreenBanner.SCALE, ScreenBanner.FONT_SIZE], [ScreenBannerBig.SC, ScreenBannerBig.BIG_FONT],
+			[ScreenBannerCenter.CENTER_SC, 67]]:
+		var cap := CharInfoBody.ink_box(BannerCloth.font(), it[1], "H")
+		var h: float = BannerCloth.HEIGHT * it[0]
+		assert_almost_eq(ScreenBanner.baseline(h, it[1]) + cap.get_center().y, h * 0.5, 1.6, str(it))
 	TranslationServer.set_locale("en")
 
 

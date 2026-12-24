@@ -34,7 +34,6 @@ func _ready() -> void:
 		elif a == "--motion=reduced":
 			Settings.reduce_motion = true
 	Settings.persist = false
-	Settings.content_warning_seen = true
 	Save.enabled = _state == "menu_save"
 	Save.clear_run(&"test")
 	Meta.reset()

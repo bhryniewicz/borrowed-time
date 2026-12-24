@@ -21,7 +21,6 @@ func _ready() -> void:
 		elif a.begins_with("--wait="):
 			_wait = float(a.get_slice("=", 1))
 	Settings.persist = false  # Q-266: sonda/test nie zapisuje pliku gracza
-	Settings.content_warning_seen = true  # bez ostrzeżenia nad ekranem (sondy m12 ustawiają swoje stany same)
 	if _probe == "life":  # Koniec życia: start, minuta piasku, debug_end_life → life_summary (wszystkie postacie
 		# już odblokowane – bez planszy odblokowania)
 		Save.enabled = false

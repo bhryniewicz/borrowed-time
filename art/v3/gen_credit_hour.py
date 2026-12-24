@@ -11,10 +11,10 @@ Wyjście:
   assets/sprites/v3/credit_hour/credit-hour-quill.png – pióro, którym podpisuje się wniosek,
   druki – papier, pasek i oderwane brzegi jak zlecenia poziomów (gen_char_forms.sheet):
   assets/ui/form/form_credit.png  880×892 – wniosek N-1: kreski rubryk, przerywane pole stempla,
-  assets/sprites/v3/credit_hour/credit-hour-offer.png 144×162 + -halo.png – kwit bez nadruku (przycisk oferty w Piwnicy)
+  assets/sprites/v3/credit_hour/credit-hour-offer.png 156×128 + -halo.png – kwit bez nadruku (przycisk oferty w Piwnicy)
                                                     i poświata najechania (HALO px z każdej strony),
 Teksty rysuje gra (UI, tokeny `Pal`).
-Użycie: python3 art/v3/gen_credit_hour.py [bg form sprites]
+Użycie: python3 art/v3/gen_credit_hour.py [bg form offer sprites]
 """
 import math
 import sys
@@ -398,12 +398,12 @@ def sprites():
 # --------------------------------------------------------------- druki (px = scripts/ui/credit_hour_form.gd, _offer.gd)
 
 FORM_W, FORM_H = 880, 892
-RULES = (132, 290, 650)  # pod tytułem, nad karami, nad polem stempla (autor 24.12.2026: tytuł dalej od paska)
-FIELDS = (166, 204)  # linijki: pracownik, powód
+RULES = (132, 300, 650)  # pod tytułem, nad karami, nad polem stempla (autor 24.12.2026: tytuł dalej od paska)
+FIELDS = (178, 224)  # linijki: wykonawca, powód – co 46 px, równo od linii tytułu (autor 24.12.2026)
 BAND = (30, 56)  # bordowy pasek = CreditHourForm.HEAD; 8 px niżej (autor 24.12.2026)
 SEAL = (36, 684, 850, 840)  # jedyne pole na dole: stempel (autor 24.12.2026: bez podpisu)
-OFFER = (144, 162)
-NAIL = (72, 20)  # dziurka po gwoździu = CreditHourOffer.PIVOT
+OFFER = (156, 128)
+NAIL = (80, 22)  # dziurka po gwoździu = CreditHourOffer.PIVOT
 
 
 def form():
@@ -420,13 +420,18 @@ def form():
 
     img = cf.sheet(FORM_W, FORM_H, 173, draw, band=BAND, wear=0.26)
     img.save(ROOT / "assets/ui/form/form_credit.png", optimize=True)
-    a = np.asarray(cf.scrap(*OFFER, 271), np.float32) / 255.0
+    print("form_credit.png", img.size)
+
+
+def offer():
+    import gen_char_forms as cf
+
+    a = np.asarray(cf.scrap(*OFFER, 345), np.float32) / 255.0
     hole = crop(*OFFER, lambda d, k: d.ellipse([(v + r) * k for r in (-4, 4) for v in NAIL], fill=255))
     rgba(a[..., :3], a[..., 3] * (1 - hole), "credit-hour-offer.png", True)
-    print("form_credit.png", img.size)
 
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for q in sys.argv[1:] or ["bg", "form", "sprites"]:
-        {"bg": bg, "form": form, "sprites": sprites}[q]()
+    for q in sys.argv[1:] or ["bg", "form", "offer", "sprites"]:
+        {"bg": bg, "form": form, "offer": offer, "sprites": sprites}[q]()

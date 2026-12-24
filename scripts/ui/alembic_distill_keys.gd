@@ -1,18 +1,19 @@
 # AlembicDistillKeys – jedyne dwa przyciski panelu destylacji, obok siebie w gniazdach pod zegarem (autor 24.12.2026):
-# dłoń z kryształem (bierz – kamień w miedzi) i alembik (destyluj – zielona emalia w miedzi). Bez napisów, tekst tylko
-# w dymku. Grafika z three.js, cztery stany: spoczynek, wskazany, wciśnięty, niedostępny (`distill_key_<id>_<stan>`).
-# W czasie losowania niedostępne, po zatrzymaniu zapalają się. Klik, klawisze 1 / 2 albo strzałki
-# i zatwierdzenie. Sam wygląd i wybór – decyzję wykonuje AlembicDistillFlow (`chosen`).
+# dłoń z kryształem (bierz – kamień w miedzi) i alembik (destyluj – zielona emalia w miedzi). Bez napisów; co robi
+# przycisk, mówi dymek (`tooltip_text`, wygląd UiTip), także gdy jest niedostępny. Grafika z three.js, cztery stany:
+# spoczynek, wskazany, wciśnięty, niedostępny (`distill_key_<id>_<stan>`). W czasie losowania niedostępne, po
+# zatrzymaniu zapalają się. Klik, klawisze 1 / 2 albo strzałki i zatwierdzenie. Sam wygląd i wybór – decyzję wykonuje
+# AlembicDistillFlow (`chosen`).
 class_name AlembicDistillKeys
 extends Control
 
 signal chosen(id: String)
 
 const IDS: Array[String] = ["take", "more"]
-const TEXTS: Array[String] = ["UI_DISTILL_KEY_TAKE", "UI_DISTILL_KEY_MORE"]
+const TEXTS: Array[String] = ["UI_DISTILL_KEY_TAKE_TIP", "UI_DISTILL_KEY_MORE_TIP"]
 const KEY_SIZE := Vector2(160, 112)  # grafika z cieniem
 const HIT := Rect2(11, 10, 138, 92)  # klikalne gniazdo w grafice
-const KEY_AT: Array[Vector2] = [Vector2(181, 750), Vector2(338, 750)]  # środki gniazd (px panelu)
+const KEY_AT: Array[Vector2] = [Vector2(181, 771), Vector2(338, 771)]  # środki gniazd (px panelu)
 const ART: Array[String] = ["distill_key_take_", "distill_key_go_"]
 const ICONS: Array[StringName] = [&"distill_ico_take", &"distill_ico_go"]
 const ICON_AT := Rect2(15, 10, 108, 72)  # komórka 3 px (układ gniazda)

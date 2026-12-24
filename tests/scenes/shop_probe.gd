@@ -3,7 +3,8 @@
 # rząd towarów z półki (bez zakładek i schematów). Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/shop_probe.tscn --write-movie <out>.avi --fixed-fps 60 \
 #   [-- --locale=pl] [--still] [--hover=i|reset] [--reset] [--target] [--reset-film] [--poor]
-#   [--shot=<png>] [--note=wall]
+#   [--shot=<png>] [--note=wall] [--hold=<s>]
+#   --hold=<s> – film: po zakupach sonda stoi w sklepie jeszcze <s> sekund (odsłuch tła zakładki), potem Esc.
 #   bez --still – film: wejście z Piwnicy (klik w ikonę sklepu), najechanie po ramkach, kupno towaru, najechanie na
 #   towar, którego nie stać, wyjście Esc (pikselowy kursor rysowany przez sondę).
 #   --still – sam sklep (zrzut); --hover=i – najechana i-ta ramka; --reset – po 1 s
@@ -25,6 +26,7 @@ var _poor := false
 var _shot := ""
 var _target_pick := false
 var _locale := ""
+var _hold := 0.0
 var _shop: ShopScreen
 var _tabs: PanelTabs
 var _cursor: _Cursor
@@ -35,6 +37,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--locale="):
 			_locale = a.get_slice("=", 1)
+		elif a.begins_with("--hold="):
+			_hold = float(a.get_slice("=", 1))
 		elif a == "--target":
 			_target_pick = true
 		elif a == "--reset":
@@ -118,6 +122,9 @@ func _run() -> void:
 	await _hover_at(4, 1.2)
 	await _click_slot(4)
 	await _wait(1.0)
+	if _hold > 0.0:
+		_shop.hover("")
+		await _wait(_hold)
 	await _leave()
 
 

@@ -116,6 +116,12 @@ func active() -> bool:
 	return _kind != &""
 
 
+## Czy trwa jakieś przejście z `arm` (gra je w korzeniu drzewa).
+static func covering(tree: SceneTree) -> bool:
+	return tree.root.get_children().any(func(n: Node) -> bool:
+		return n is SceneTransition3D and (n as SceneTransition3D).active())
+
+
 ## Uruchamia przejście; false = już trwa inne albo nieznany rodzaj (wtedy `on_covered` nie jest wołane).
 func play(kind: StringName, on_covered := Callable()) -> bool:
 	if active() or not KINDS.has(kind):

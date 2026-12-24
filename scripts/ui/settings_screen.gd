@@ -2,8 +2,8 @@
 # i z menu pauzy (`show_screen settings`, grupa `main`); Esc / okrągły „wróć” zamyka (router).
 # Wygląd jak menu główne i pauza: na środku mniejszy sztandar SETTINGS, pod nim rząd zakładek (SettingsTab –
 # same napisy) i wiersze tekstu (SettingsRow), bez okna i tabliczek. Kroje: Grenze Gotisch + Silkscreen PL.
-# Tło: z menu głównego – to samo biuro (MenuBackdrop) przyciemnione; z pauzy – przyciemniona gra (menu pauzy
-# pod spodem chowa na ten czas swoje napisy).
+# Tło zależy od tego, skąd wejście: z menu głównego – to samo biuro (MenuBackdrop) przyciemnione; z pauzy – gra
+# przyciemniona dokładnie jak w pauzie (menu pauzy pod spodem chowa na ten czas swoje napisy).
 #   AUDIO    – suwaki MASTER / MUSIC / EFFECTS / CLOCK (SettingsSlider),
 #   VIDEO    – FULLSCREEN, WINDOW SIZE (tylko w oknie), VSYNC, INTEGER SCALE, REDUCE MOTION, SCREEN SHAKE; krew
 #              zawsze pełna (D270 – bez ustawienia),
@@ -27,9 +27,9 @@ const DESIGN := ScreenFit.DESIGN
 # Pion: sztandar + zakładki + treść (LIST_H) razem na środku ekranu; miejsce wspólne dla wszystkich zakładek, żeby
 # nagłówek nie skakał przy przełączaniu.
 const BANNER_Y := 205.0
-const TABS_Y := 334.0
+const TABS_Y := 348.0
 const TAB_GAP := 26
-const BODY_Y := 430.0
+const BODY_Y := 444.0
 const LIST_H := SettingsRow.H * 6.0  # najdłuższa zakładka (OBRAZ)
 const AUDIO_TOP := 12.0
 const AUDIO_STEP := 108.0  # cztery suwaki rozstawione na wysokość LIST_H
@@ -41,8 +41,6 @@ const CREDITS_H := 510.0
 ## Okrągły „wróć” w lewym dolnym rogu ekranu – to samo miejsce co na Kursie udziałów.
 const BACK_AT := Vector2(44, 964)
 const FOOT_Y := 1022.0
-## Dociemnienie gry ponad to, które daje menu pauzy pod spodem.
-const PAUSE_DIM := 0.4
 const IN_S := 0.25
 const TAB_S := 0.15
 
@@ -74,7 +72,7 @@ func _ready() -> void:
 		_return_to = had.get_path()
 	_tab = last_tab if last_tab in TABS else &"audio"
 	z_index = PauseMenuScreen.Z_TOP + 1
-	_dim_a = PAUSE_DIM
+	_dim_a = 0.0  # z gry: Piwnicę widać tak jak w pauzie – przyciemnia ją menu pauzy pod spodem
 	if not GameAPI.menu_open:
 		add_child(MenuBackdrop.new())
 		_dim_a = MenuBits.DIM_ALPHA
@@ -84,7 +82,7 @@ func _ready() -> void:
 	_plate.size = DESIGN
 	_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_plate)
-	_banner = ScreenBannerCenter.attach_center(_plate, "UI_SETTINGS_TITLE", ScreenBannerCenter.SMALL)
+	_banner = ScreenBannerCenter.attach_center(_plate, "UI_SETTINGS_TITLE")
 	_tabs_row = UiBits.hbox(TAB_GAP)
 	_tabs_row.name = "Tabs"
 	_tabs_row.alignment = BoxContainer.ALIGNMENT_CENTER

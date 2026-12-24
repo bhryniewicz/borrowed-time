@@ -1,11 +1,10 @@
 # Sonda nagrania ścieżki „New Game” na czystym zapisie: startuje prawdziwy boot.tscn i klika myszą po kolei
-# (ostrzeżenie → menu → NEW LIFE → postać → stempel → Piwnica → pierwsza ofiara na Maszynę). Niczego nie ustawia
+# (menu → NEW LIFE → postać → stempel → Piwnica → pierwsza ofiara na Maszynę). Niczego nie ustawia
 # w Settings/Meta – czysty stan daje osobny katalog użytkownika (XDG_DATA_HOME). Log kroków: linie `NGP t=…`.
 # Użycie: XDG_DATA_HOME=<pusty> xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/new_game_path_probe.tscn --write-movie X.avi --fixed-fps 30 \
-#   [-- --locale=pl] [--menu] [--play=<s>] [--shots=<katalog>]
+#   [-- --locale=pl] [--play=<s>] [--shots=<katalog>]
 #   --skip-logo – menu od razu gotowe (bez czerni i lotu znaku)
-#   --menu – ostrzeżenie już widziane
 #   --play – sekundy gry w Piwnicy (0 – koniec po wejściu); --shots – zrzuty kluczowych kroków
 extends Node
 
@@ -18,7 +17,6 @@ var _play_s := 16.0
 var _speed := 1.0
 var _shots := ""
 var _failed := false
-var _menu := false
 
 
 func _ready() -> void:
@@ -46,9 +44,6 @@ func _move() -> void:
 			_shots = a.get_slice("=", 1)
 		elif a == "--skip-logo":
 			MainMenuScreen.skip_intro = true
-		elif a == "--menu":
-			_menu = true
-			Settings.content_warning_seen = true
 	var layer := CanvasLayer.new()
 	layer.layer = SceneTransition3D.LAYER + 1
 	add_child(layer)
@@ -85,15 +80,7 @@ func _log(s: String) -> void:
 
 
 func _run() -> void:
-	# 1. ostrzeżenie o treściach
-	var warn := await _wait_for(ContentWarningScreen, 0.1 if _menu else 6.0) as ContentWarningScreen
-	if warn != null:
-		_log("SCREEN content_warning")
-		await _wait(3.0)
-		await _press(warn._continue)
-	else:
-		_log("content_warning NOT shown")
-	# 2. menu główne
+	# 1. menu główne
 	var menu := await _wait_for(MainMenuScreen, 5.0) as MainMenuScreen
 	if menu == null:
 		_log("main_menu NOT shown")

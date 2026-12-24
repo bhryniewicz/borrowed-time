@@ -3,9 +3,7 @@
 # GameAPI.between_screen – logika decyduje, router tylko pokazuje). Debug F1–F4, F6–F9 – tylko build debug
 # (OS.is_debug_build()), wylacznie przez GameAPI.decide (te same akcje co boty z --allow-debug); w release akcji
 # debug nie ma na liscie GameAPI.available_actions().
-# M12 – start gry: ostrzezenie o tresciach (raz, Settings.content_warning_seen) → menu glowne
-# (GameAPI.enter_main_menu). Ekran ustawia flage przez Settings.set_value – main.gd slucha settings_changed i idzie
-# dalej. Brak sceny menu (przed Grafikiem) = jak M11: od razu zycie.
+# M12 – start gry: od razu menu glowne (GameAPI.enter_main_menu). Brak sceny menu = jak M11: od razu zycie.
 # Menu pauzy: Esc w zyciu → GameAPI.decide(open_menu) → menu_opened {kind: pause} → ekran pause_menu; RESUME
 # (resume) → menu_closed → zdjety. MAIN MENU → zapis + suspend → menu_opened {kind: main}. QUIT → quit_requested →
 # get_tree().quit(). CONTINUE (continue_run) → run_loaded → Piwnica. Ekrany UI otwieraja ekrany pomocnicze
@@ -15,20 +13,18 @@ extends Node
 ## M11: sceny ekranow przeplywu (Grafik) – id = GameAPI.SCREEN_*.
 const FLOW_SCREENS := {
 	&"character_unlock": "res://scenes/screens/character_unlock/character_unlock.tscn",
-	&"circle_unlock": "res://scenes/screens/level_select/circle_unlock.tscn",
 	&"character_select": "res://scenes/screens/character_select/character_select.tscn",
 	&"level_select": "res://scenes/screens/level_select/level_select.tscn",
 }
 ## M12: ekrany menu (Grafik, kamien §5) – id -> scena.
 const MENU_SCREENS := {
-	&"content_warning": "res://scenes/screens/menu/content_warning.tscn",
 	&"main_menu": "res://scenes/screens/menu/main_menu.tscn",
 	&"pause_menu": "res://scenes/screens/menu/pause_menu.tscn",
 	&"settings": "res://scenes/screens/menu/settings.tscn",
 	&"credits": "res://scenes/screens/menu/credits.tscn",
 }
 ## Ekrany, ktorych Esc nie zdejmuje w routerze (obsluga w main.gd: pauza → resume, menu glowne – nic).
-const ESC_LOCKED: Array[StringName] = [&"content_warning", &"main_menu", &"pause_menu",
+const ESC_LOCKED: Array[StringName] = [&"main_menu", &"pause_menu",
 	&"character_select", &"level_select", CreditHourScreen.ID]
 const DEBUG_KEYS := {
 	KEY_F1: &"debug_add_sand", KEY_F2: &"debug_remove_sand", KEY_F3: &"debug_pause", KEY_F4: &"debug_end_life",
@@ -69,7 +65,6 @@ func _ready() -> void:
 	EventBus.run_loaded.connect(func(_p: Dictionary) -> void: router.back_to_base())
 	EventBus.menu_opened.connect(_on_menu_opened)
 	EventBus.menu_closed.connect(_on_menu_closed)
-	EventBus.settings_changed.connect(_on_settings_changed)
 	EventBus.quit_requested.connect(func(_p: Dictionary) -> void: get_tree().quit())
 	if not Run.is_alive:
 		_start_flow()
@@ -93,13 +88,10 @@ func leave_start_flow() -> void:
 		StartFlow.back_to_summary()
 
 
-## Start gry: ostrzezenie (raz) → menu glowne; brak sceny menu – od razu zycie (jak M11).
+## Start gry: menu glowne; brak sceny menu – od razu zycie (jak M11).
 func _start_flow() -> void:
-	if not Settings.content_warning_seen and _has_scene(&"content_warning"):
-		router.show(&"content_warning")
-		return
 	# MIEJSCE NA NOWE INTRO (autor 24.12.2026): zagra tutaj przy KAZDYM starcie gry (bez flagi „widziane”), dowolny
-	# przycisk je pomija, a jego koniec wola to, co ponizej. Ostrzezenie wraca tu przez _on_settings_changed.
+	# przycisk je pomija, a jego koniec wola to, co ponizej.
 	if _has_scene(&"main_menu"):
 		GameAPI.enter_main_menu()
 		return
@@ -115,23 +107,6 @@ func _start_life_now() -> void:
 
 func _has_scene(id: StringName) -> bool:
 	return MENU_SCREENS.has(id) and ResourceLoader.exists(String(MENU_SCREENS[id]))
-
-
-## Q-228: flaga przeplywu startu ustawiona na true (content_warning_seen) albo &"" – inne klucze
-## i wartosci nie-bool (scale_mode "integer", locale, window_size, glosnosci float) nic nie robia; bool("integer")
-## to blad skryptu, dlatego sprawdzenie typu przed odczytem.
-static func start_flow_flag(p: Dictionary) -> StringName:
-	var key := StringName(str(p.get("key", "")))
-	if key != &"content_warning_seen":
-		return &""
-	var value: Variant = p.get("value", false)
-	return key if value is bool and value else &""
-
-
-func _on_settings_changed(p: Dictionary) -> void:
-	if start_flow_flag(p) != &"" and router.current() == &"content_warning":
-		router.back()
-		_start_flow()
 
 
 func _on_menu_opened(p: Dictionary) -> void:
@@ -157,8 +132,6 @@ func _on_life_settled(summary: Dictionary) -> void:
 	router.show(&"life_summary", summary)
 	if GameAPI.between_screen == GameAPI.SCREEN_CHARACTER_UNLOCK:
 		_show_flow(GameAPI.SCREEN_CHARACTER_UNLOCK, {"character": String(GameAPI.pending_unlocks[0])})
-	elif GameAPI.between_screen == GameAPI.SCREEN_CIRCLE_UNLOCK:
-		_show_flow(GameAPI.SCREEN_CIRCLE_UNLOCK, {"circle": GameAPI.pending_circles[0]})
 
 
 func _on_screen_opened(p: Dictionary) -> void:
@@ -206,7 +179,7 @@ func _show_flow(id: StringName, args: Dictionary) -> void:
 		return
 	push_warning("main: brak sceny %s – krok %s pominiety akcja logiki" % [FLOW_SCREENS[id], id])
 	match id:
-		GameAPI.SCREEN_CHARACTER_UNLOCK, GameAPI.SCREEN_CIRCLE_UNLOCK:
+		GameAPI.SCREEN_CHARACTER_UNLOCK:
 			GameAPI.decide.call_deferred({"id": "continue_unlock"})
 		GameAPI.SCREEN_CHARACTER_SELECT:
 			GameAPI.decide.call_deferred({"id": "choose_character", "params": {"character": args2["selected"]}})

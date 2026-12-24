@@ -1,11 +1,13 @@
 # BonusTitle – słowo ułożone z atlasu liter Grenze Gotisch (bonus_glyphs, art/v3/gen_bonus_title.py; 3 warstwy na
-# glif: back, inner, face) na łuku. Napis nazwy bonusu przy wejściu (BonusStampEntry). Pozycja i obrót każdej litery
+# glif: back, inner, face), prosto (FLAT) albo na łuku.
+# Napis nazwy bonusu przy wejściu (BonusStampEntry). Pozycja i obrót każdej litery
 # liczone z szerokości FAKTYCZNEGO tekstu (EN/PL).
 class_name BonusTitle
 extends RefCounted
 
 const META_JSON := "res://assets/ui/bonus_entry/bonus_glyphs.json"
 const ATLAS := &"bonus_glyphs"
+const FLAT := 0.0  # promień: bez łuku, litery prosto w jednej linii
 const CAP_EM := 0.63  # wersalik Grenze w em
 
 static var _meta: Dictionary = {}
@@ -26,7 +28,7 @@ static func _data() -> Dictionary:
 	return _meta
 
 
-## Układa `text` krojem `px` na łuku o promieniu `radius`; słowo dłuższe niż `max_w` dostaje mniejszy krój.
+## Układa `text` krojem `px` na łuku o promieniu `radius` (FLAT – prosto); dłuższe niż `max_w` dostaje mniejszy krój.
 func build(text: String, px: float, radius: float, max_w: float) -> void:
 	atlas = UiAssets.texture(ATLAS)
 	_r = radius
@@ -59,8 +61,9 @@ func _layout(text: String, px: float) -> void:
 		if not g.is_empty() and float((g["rect"] as Array)[2]) > 0.0:
 			var r: Array = g["rect"]
 			var off: Array = g["off"]
-			var at := Vector2(_r * sin(s / _r), _r * cos(s / _r) - _r)
-			_glyphs.append([Transform2D(-(s + adv[i] * 0.5) / _r, Vector2(k, k), 0.0, at - _anchor),
+			var at := Vector2(s, 0.0) if _r == FLAT else Vector2(_r * sin(s / _r), _r * cos(s / _r) - _r)
+			var rot := 0.0 if _r == FLAT else -(s + adv[i] * 0.5) / _r
+			_glyphs.append([Transform2D(rot, Vector2(k, k), 0.0, at - _anchor),
 				Rect2(float(r[0]), float(r[1]), float(r[2]), float(r[3])), float(g["step"]),
 				Vector2(float(off[0]), float(off[1]))])
 		s += adv[i]

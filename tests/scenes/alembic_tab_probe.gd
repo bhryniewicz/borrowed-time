@@ -3,6 +3,7 @@
 # Esc. Ocaleni na Progu podstawieni przez SurvivorSystem (tylko sonda, bez zapisu).
 # `--still=start|mixed` – stały stan do zrzutu: start (jedna komora warzy, boczne zamknięte, nie stać na nic) albo
 # mixed (gotowa / warzy się / pusta); `--do=hover|click` – dodatkowo ruch na komorze `--at=<nr>` (domyślnie 0).
+# `--still=levels` – trzy naczynia w toku: 15, 50 i 85%.
 # `--still=one` – gotowa / warzy się / zamknięta z ceną, na którą stać. `--still=brew` – film: jedna komora warzy
 # w przyspieszeniu do gotowej, najechanie, odbiór, otwarcie komory.
 # `--win=quartz|garnet|onyx|opal` – wynik gotowego naczynia (podstawiony tylko w sondzie), `--still=win` – film: gotowe
@@ -126,6 +127,13 @@ func _make_still() -> void:
 	Run.souls = 100 if _still == "start" else 480
 	if _still == "brew":
 		sv.brew(sv.spawn(15))
+		return
+	if _still == "levels":
+		for i in 2:
+			GameAPI.decide({"id": "alembic_buy_cauldron", "params": {}})
+		for left: float in [0.5, 0.85, 0.15]:  # środek, lewa, prawa
+			var c := sv.cauldrons[sv.brew(sv.spawn(15))]
+			c.left_ticks = int(c.total_ticks * left)
 		return
 	if _still != "start":
 		for i in (2 if _still in ["mixed", "win"] else 1):

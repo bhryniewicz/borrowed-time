@@ -2,8 +2,9 @@
 """KARTA MASZYNY M-nn – druk ekranu MASZYNY i nagroda „ZDOBYTO SCHEMAT!” (Grafik, 22.12.2026 – ROBOCZE).
 
 Wyjście (assets/ui/form/), bez tekstów i cienia:
-  machine_sheet_{verdict,trial,penance}.png 540×1030 – papier i pasek druków poziomów, wydarte zdjęcie z pustą halą
-      (światło w odcieniu rodziny; Maszynę stawia gra), dwie kreski działów i przerywane pole pieczątki u dołu,
+  machine_sheet_{verdict,trial,penance}.png 540×1030 – papier i pasek druków poziomów, małe wydarte zdjęcie z pustą
+      halą z lewej u góry (światło w odcieniu rodziny; Maszynę stawia gra), dwie kreski działów; dół pusty – gniazda
+      kryształów stawia gra (27.12.2026: karta stojącej Maszyny, bez pola pieczątki),
   machine_sheet_prize.png 540×400 – sam odcinek karty z paskiem i siatką kreślarską pod rysunek tuszem.
 Funkcje papieru, rozdarć i brzegu zdjęcia: gen_level_orders.py / gen_work_form.py. Współrzędne = MachineSheet.
 Użycie: python3 art/v3/gen_machine_sheet.py
@@ -19,9 +20,8 @@ import gen_work_form as wf
 
 OUT = Path(__file__).resolve().parents[2] / "assets/ui/form"
 W, H = 540, 1030  # = MachineSheet.SIZE
-PHOTO = (28, 70, 518, 356)  # = MachineSheet.PHOTO
-FIELD = (292, 872, 500, 986)  # = MachineSheet.FIELD
-RULES = (596, 830)  # kreski działów: nad „jak działa” i nad stopką
+PHOTO = (28, 70, 224, 262)  # = MachineSheet.PHOTO
+RULES = (378, 550)  # kreski działów: nad parametrami i nad gniazdami kryształów
 FLOOR = 0.85  # linia posadzki na zdjęciu
 PRIZE_H = 400
 PRIZE_XM = 18  # linia marginesu odcinka 4 px bliżej lewej krawędzi (autor 24.12.2026)
@@ -94,7 +94,6 @@ def main():
         def marks(d):
             for y in RULES:
                 d.rectangle([wf.XM + 6, y, W - 22, y + 1], fill=wf.PRINT + (210,))
-            wf.Form._dashes(d, *FIELD)
 
         worn(paper, marks, seed + 9)
         with_photo(paper, seed + 11, tint)

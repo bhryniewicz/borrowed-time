@@ -1,7 +1,8 @@
 # Twórcy – ekran dla `show_screen credits`. Menu główne nie ma tej pozycji (Z17, D211): na co dzień lista żyje
 # w zakładce CREDITS Ustawień (z `entries()`).
 # 23.12.2026 – układ Ustawień (MenuPlateScreen): sztandar TWÓRCY, lista jako sam tekst (nagłówki Grenze Gotisch,
-# reszta DocFont), okrągły „wróć” w lewym dolnym rogu; z menu tło biura, z pauzy przyciemniona gra.
+# reszta DocFont), okrągły „wróć” w lewym dolnym rogu; z menu tło biura, z pauzy gra
+# przyciemniona jak w pauzie. Sztandar i lista razem na środku ekranu w pionie.
 # Esc / „wróć” zamyka, ↑ ↓ przewija.
 # Czyta data/credits.json, gdy istnieje (format ROBOCZY, tolerancyjny):
 # {"sections": [{"title_key"|"title", "lines": ["tekst" | {"text_key"|"text"}]}]}. Brak pliku – pusty fallback
@@ -18,12 +19,14 @@ const FONT_LINES: Array[String] = [
 	"Pixelify Sans – Stefie Justprince (SIL OFL 1.1)",
 ]
 const LINE_PX := 26  # nazwiska i licencje: Special Elite
-const BANNER_Y := 120.0
-const LIST_Y := 262.0
-const LIST_H := 640.0
+const TOP_MIN := SettingsScreen.BANNER_Y  # sztandar najwyżej tu; krótsza lista – całość na środku ekranu
+const LIST_DY := 143.0  # lista pod sztandarem, jak zakładki Ustawień
+const LIST_H := 600.0
 const SCROLL_STEP := 60
 
 var _scroll: ScrollContainer
+var _list: VBoxContainer
+var _title: ScreenBannerCenter
 var _return_to := NodePath()  # fokus sprzed otwarcia
 
 
@@ -33,6 +36,8 @@ func _ready() -> void:
 		_return_to = had.get_path()
 	z_index = PauseMenuScreen.Z_TOP + 1
 	office = not GameAPI.menu_open
+	if not office:
+		_dim_a = 0.0  # przyciemnia menu pauzy pod spodem
 	super()
 
 
@@ -44,16 +49,18 @@ func _exit_tree() -> void:
 
 
 func _build() -> void:
-	_banner("UI_CREDITS_TITLE", BANNER_Y, ScreenBannerCenter.SMALL)
+	_title = _banner("UI_CREDITS_TITLE", TOP_MIN)
 	_scroll = ScrollContainer.new()
 	_scroll.name = "List"
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.size = Vector2(SettingsRow.W, LIST_H)
-	_center(_scroll, LIST_Y, SettingsRow.W)
-	var list := UiBits.vbox(18)
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_scroll.add_child(list)
-	fill(list)
+	_center(_scroll, TOP_MIN + LIST_DY, SettingsRow.W)
+	_list = UiBits.vbox(18)
+	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.add_child(_list)
+	fill(_list)
+	_list.minimum_size_changed.connect(_center_block)
+	_center_block()
 	var back := ArrowButton.back()
 	back.name = "Back"
 	back.pressed.connect(func() -> void:
@@ -62,6 +69,15 @@ func _build() -> void:
 	_plate.add_child(back)
 	back.position = SettingsScreen.back_at(size)
 	ring([back] as Array[Control], back)
+
+
+## Sztandar i lista jako jeden blok na środku; lista wyższa niż LIST_H przewija się od TOP_MIN.
+func _center_block() -> void:
+	var h := minf(_list.get_combined_minimum_size().y, LIST_H)
+	var top := maxf(TOP_MIN, roundf((DESIGN.y - LIST_DY - h) * 0.5))
+	_title.position.y = top
+	_scroll.position.y = top + LIST_DY
+	_scroll.size.y = h
 
 
 func _place() -> void:

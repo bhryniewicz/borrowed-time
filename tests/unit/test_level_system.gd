@@ -1,6 +1,6 @@
 extends GutTest
-# Poziomy trudnosci Kregow (decyzja autora 21.12.2026, LevelSystem): odblokowania 1 → 2 → 3 → nastepny Krag, powtorki,
-# odrzucanie zablokowanych, wygrana ostatnia fala, tempo piasku, Kajdany od numeru fali, rekordy, plansza Kregu,
+# Poziomy trudnosci Kregow (decyzje autora 21.12 i 26.12.2026, LevelSystem): wszystko otwarte od startu, bez planszy
+# Kregu, cel = pierwszy niezamkniety, powtorki, wygrana ostatnia fala, tempo piasku, Kajdany od numeru fali, rekordy,
 # migracja zapisu 6 → 7, ksztalt snapshot.levels, wylaczone Lata i martwa tresc.
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -18,7 +18,7 @@ func before_each() -> void:
 	GameAPI.forced_circle = 0
 	GameAPI.forced_level = 0
 	Meta.reset()
-	# Bez plansz postaci, zeby testy widzialy same Kregi.
+	# Bez plansz postaci.
 	Meta.characters_unlocked = [&"condemned", &"butcher", &"penitent", &"gambler", &"clockmaker"] as Array[StringName]
 
 
@@ -58,70 +58,81 @@ func test_data_valid() -> void:
 	assert_eq(LevelSystem.level_count(), 3)
 
 
-func test_unlock_chain() -> void:
-	assert_eq(_why(1, 2), "level_locked")
-	assert_eq(_why(2, 1), "circle_locked")
-	assert_eq(_why(10, 1), "unknown_level")
+func test_everything_open_from_start() -> void:
+	assert_eq(_why(DB.circle_count() + 1, 1), "unknown_level")
+	assert_eq(_why(1, LevelSystem.level_count() + 1), "unknown_level")
 	assert_false(Run.is_alive)
-	rec = Recorder.new(["level_closed", "level_unlocked", "circle_done", "circle_unlocked"])
-	var s := _close(1, 1)
-	assert_true(bool(s["won"]))
-	assert_true(bool(s["first_close"]))
-	assert_eq(int(s["level_unlocked"]), 2)
-	assert_eq(_why(1, 3), "level_locked")
+	for id: StringName in [&"begin_life", &"choose_level"]:
+		var listed := GameAPI.available_actions().filter(func(a: Dictionary) -> bool:
+			return a["id"] == id and (a["params"] as Dictionary).has("level"))
+		assert_eq(listed.size(), DB.circle_count() * LevelSystem.level_count(), String(id))
+		assert_true(listed.all(func(a: Dictionary) -> bool: return bool(a["enabled"])), String(id))
+	assert_true(_begin(9, 3)["ok"], "ostatni poziom na swiezym koncie")
+	assert_eq([Run.circle, Run.level], [9, 3])
+
+
+func test_target_follows_game_order() -> void:
+	assert_eq(LevelSystem.target(), {"circle": 1, "level": 1})
+	_close(2, 1)
+	assert_eq(LevelSystem.target(), {"circle": 1, "level": 1}, "wczesniejszy niezamkniety pierwszy")
+	rec = Recorder.new(["level_closed", "circle_done"])
+	_close(1, 1)
+	assert_eq(LevelSystem.target(), {"circle": 1, "level": 2})
 	_close(1, 2)
-	assert_eq(_why(2, 1), "circle_locked", "2/3 – Krag II dalej zamkniety")
-	s = _close(1, 3)
+	var s := _close(1, 3)
 	assert_true(bool(s["circle_done"]))
-	assert_eq(int(s["circle_unlocked"]), 2)
-	assert_eq(Meta.circle_unlocked, 2)
-	assert_eq(LevelSystem.target(), {"circle": 2, "level": 1}, "nastepne zycie na nowym Kregu")
+	assert_eq(LevelSystem.target(), {"circle": 2, "level": 2}, "2:1 juz zamkniety")
 	assert_eq(rec.call(&"count", "level_closed"), 3)
-	assert_eq(rec.call(&"of", "level_unlocked"), [{"circle": 1, "level": 2}, {"circle": 1, "level": 3}])
 	assert_eq(rec.call(&"of", "circle_done"), [{"circle": 1}])
-	assert_eq(rec.call(&"of", "circle_unlocked"), [{"circle": 2}])
-	Flow.skip_unlocks()
-	assert_true(_begin(2, 1)["ok"])
+	Meta.circle_unlocked = DB.circle_count()
+	for lv in range(1, LevelSystem.level_count() + 1):
+		Meta.levels_closed.append(LevelSystem.key(DB.circle_count(), lv))
+	assert_eq(LevelSystem.target(), {"circle": 9, "level": 3}, "wszystko zamkniete – ostatni")
 
 
 func test_repeat_closed_level() -> void:
 	_close(1, 1)
-	rec = Recorder.new(["level_closed", "level_unlocked"])
+	rec = Recorder.new(["level_closed"])
 	var s := _close(1, 1)
 	assert_true(bool(s["won"]))
 	assert_false(bool(s["first_close"]))
 	assert_eq(rec.call(&"of", "level_closed")[0]["first"], false)
-	assert_eq(rec.call(&"count", "level_unlocked"), 0)
 	assert_eq(Meta.levels_closed, ["1:1"] as Array[String])
-	assert_eq(LevelSystem.target(), {"circle": 1, "level": 1}, "powtorka zostaje wyborem domyslnym")
+	assert_eq(LevelSystem.target(), {"circle": 1, "level": 2}, "powtorka nie zmienia celu")
 
 
-func test_circle_unlock_plate_before_summary() -> void:
-	_close(1, 1)
-	_close(1, 2)
-	_close(1, 3)
-	assert_eq(GameAPI.snapshot()["screen"], "circle_unlock")
-	assert_false(_begin(2, 1)["ok"], "plansza czeka")
-	var a: Dictionary = GameAPI.available_actions().filter(func(x: Dictionary) -> bool:
-		return x["id"] == &"continue_unlock")[0]
-	assert_eq(int(a["preview"]["circle"]), 2)
-	assert_true(GameAPI.decide({"id": "continue_unlock"})["ok"])
+func test_no_circle_plate_after_life() -> void:
+	Meta.levels_closed = ["1:1", "1:2"] as Array[String]
+	var s := _close(1, 3)
+	assert_true(bool(s["circle_done"]))
+	assert_eq(int(s["circle_unlocked"]), 0)
 	assert_eq(GameAPI.snapshot()["screen"], "life_summary")
+	assert_eq(GameAPI.snapshot()["start_flow"]["circles_pending"], [])
+	assert_false(GameAPI.decide({"id": "continue_unlock"})["ok"], "nie ma czego domykac")
+	assert_true(_begin(2, 1)["ok"])
 
 
-func test_characters_plate_then_circle() -> void:
+func test_character_plate_then_summary() -> void:
 	Meta.levels_closed = ["1:1", "1:2"] as Array[String]
 	Meta.characters_unlocked = [&"condemned"] as Array[StringName]
 	Meta.scars = ShareTrackSystem.threshold("person", &"butcher")
 	_close(1, 3)
-	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_UNLOCK, "najpierw postac")
-	var guard := 0
-	while GameAPI.between_screen == GameAPI.SCREEN_CHARACTER_UNLOCK and guard < 9:
-		GameAPI.decide({"id": "continue_unlock"})
-		guard += 1
-	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CIRCLE_UNLOCK, "potem Krag")
-	GameAPI.decide({"id": "continue_unlock"})
-	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LIFE_SUMMARY)
+	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_UNLOCK)
+	Flow.skip_unlocks()
+	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LIFE_SUMMARY, "po postaciach od razu raport")
+
+
+## Zapis z czasow plansz Kregow: kolejka w slowniku jest pomijana, zaliczone poziomy zostaja.
+func test_old_save_with_circle_queue() -> void:
+	Meta.load_from_dict({"schema": 10, "circle_unlocked": 2, "levels_closed": ["1:1", "1:2", "1:3"],
+		"last_circle": 1, "last_level": 3, "pending_circles": [2], "circles_pending": [2]})
+	assert_false(StartFlow.unlock_pending())
+	assert_false(Meta.to_dict().has("pending_circles"))
+	assert_true(LevelSystem.is_done(1))
+	assert_true(GameAPI.decide({"id": "next_life"})["ok"])
+	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_SELECT)
+	assert_true(GameAPI.decide({"id": "choose_character", "params": {"character": "condemned"}})["ok"])
+	assert_eq([Run.circle, Run.level], [2, 1])
 
 
 func test_win_needs_last_wave_interval() -> void:
@@ -255,22 +266,23 @@ func test_snapshot_shape() -> void:
 	assert_true(bool(c1["unlocked"]))
 	assert_false(bool(c1["done"]))
 	assert_eq((c1["levels"] as Array).map(func(x: Dictionary) -> String: return x["state"]),
-		["closed", "open", "locked"])
-	assert_eq(c1["levels"][2]["unlock_why"], {"key": "UI_LEVEL_UNLOCK_FMT", "args": {"level": "UI_LEVEL_1_2_NAME"}})
+		["closed", "open", "open"])
+	assert_eq(c1["levels"][2]["unlock_why"], {})
 	assert_eq(c1["levels"][0]["name_key"], "UI_LEVEL_1_1_NAME")
 	assert_eq(lv["circles"][8]["levels"][2]["name_key"], "UI_LEVEL_9_3_NAME")
 	assert_eq(lv["circles"][8]["levels"][2]["desc_key"], "UI_LEVEL_9_3_DESC")
 	assert_eq(c1["levels"][0]["best"], null)
 	var c2: Dictionary = lv["circles"][1]
-	assert_false(bool(c2["unlocked"]))
-	assert_eq(c2["levels"][0]["unlock_why"]["key"], "UI_CIRCLE_UNLOCK_FMT")
-	assert_eq(int(c2["levels"][0]["unlock_why"]["args"]["n"]), 1)
+	assert_true(bool(c2["unlocked"]))
+	assert_eq(c2["levels"][0]["state"], "open")
+	assert_eq(c2["levels"][0]["unlock_why"], {})
+	assert_eq(int(GameAPI.snapshot()["menu"]["circles_unlocked"]), DB.circle_count())
 
 
-## Obrazek teczki malowany raz na Krag (takze I), trwale; zablokowany Krag odrzucony.
+## Obrazek teczki malowany raz na Krag (takze I), trwale; nieznany Krag odrzucony.
 func test_circle_seen_persists() -> void:
 	assert_false(bool(GameAPI.snapshot()["levels"]["circles"][0]["seen"]))
-	assert_false(GameAPI.decide({"id": "circle_seen", "params": {"circle": 2}})["ok"], "Krag II zamkniety")
+	assert_false(GameAPI.decide({"id": "circle_seen", "params": {"circle": 10}})["ok"], "nieznany Krag")
 	rec = Recorder.new(["circle_seen"])
 	assert_true(GameAPI.decide({"id": "circle_seen", "params": {"circle": 1}})["ok"])
 	assert_eq(rec.call(&"of", "circle_seen"), [{"circle": 1}])
@@ -280,8 +292,7 @@ func test_circle_seen_persists() -> void:
 	Meta.reset()
 	Meta.load_from_dict(d)
 	assert_eq(Meta.circles_seen, [1] as Array[int])
-	Meta.circle_unlocked = 2
-	assert_false(bool(GameAPI.snapshot()["levels"]["circles"][1]["seen"]), "nowy Krag – do namalowania")
+	assert_false(bool(GameAPI.snapshot()["levels"]["circles"][1]["seen"]), "Krag II – do namalowania")
 
 
 func _seen(circle: int, level: int) -> bool:
@@ -292,7 +303,7 @@ func _mark(circle: int, level: int) -> Dictionary:
 	return GameAPI.decide({"id": "level_seen", "params": {"circle": circle, "level": level}})
 
 
-## Druk poziomu malowany raz na poziom, trwale; tylko na level_select i tylko odblokowany (open / closed).
+## Druk poziomu malowany raz na poziom, trwale; tylko na level_select i tylko istniejacy.
 func test_level_seen_persists() -> void:
 	Meta.levels_closed = ["1:1"] as Array[String]
 	assert_eq(_mark(1, 1)["reason"], "not_available", "poza level_select")
@@ -301,10 +312,9 @@ func test_level_seen_persists() -> void:
 	GameAPI.decide({"id": "back_to_levels"})
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LEVEL_SELECT)
 	var listed := GameAPI.available_actions().filter(func(a: Dictionary) -> bool: return a["id"] == &"level_seen")
-	assert_eq(listed.map(func(a: Dictionary) -> Dictionary: return a["params"]),
-		[{"circle": 1, "level": 1}, {"circle": 1, "level": 2}])
-	for bad: Array in [[1, 3], [2, 1], [1, 9]]:
-		assert_eq(_mark(bad[0], bad[1])["reason"], "not_available", "%s zablokowany / nieznany" % [bad])
+	assert_eq(listed.size(), DB.circle_count() * LevelSystem.level_count(), "wszystkie nieobejrzane")
+	for bad: Array in [[10, 1], [1, 9]]:
+		assert_eq(_mark(bad[0], bad[1])["reason"], "not_available", "%s nieznany" % [bad])
 	rec = Recorder.new(["level_seen"])
 	assert_false(_seen(1, 2))
 	assert_true(_mark(1, 2)["ok"], "open")
@@ -329,24 +339,13 @@ func test_migration_8_to_9() -> void:
 	assert_false(_seen(1, 1), "nowy schemat – bez migracji")
 
 
-func test_actions_listed() -> void:
-	var n := 0
-	var on := 0
-	for a in GameAPI.available_actions():
-		if a["id"] == &"begin_life" and (a["params"] as Dictionary).has("level"):
-			n += 1
-			on += int(bool(a["enabled"]))
-	assert_eq(n, 27)
-	assert_eq(on, 1, "swieze konto: tylko I:1")
-
-
 func test_migration_6_to_7() -> void:
 	Meta.load_from_dict({"schema": 6, "circle_unlocked": 3, "scars": 11})
 	assert_eq(Meta.levels_closed, ["1:1", "1:2", "1:3", "2:1", "2:2", "2:3"] as Array[String])
 	assert_eq(Meta.circle_unlocked, 3)
 	assert_eq([Meta.last_circle, Meta.last_level], [3, 1])
 	assert_eq(LevelSystem.state(3, 1), "open")
-	assert_eq(LevelSystem.state(3, 2), "locked")
+	assert_eq(LevelSystem.target(), {"circle": 3, "level": 1})
 	assert_eq(Meta.scars, 11)
 
 
@@ -358,7 +357,8 @@ func test_meta_roundtrip() -> void:
 	Meta.load_from_dict(d)
 	assert_eq(Meta.levels_closed, ["1:1"] as Array[String])
 	assert_eq(int(Meta.level_best["1:1"]["wave"]), LevelSystem.waves(1, 1))
-	assert_eq([Meta.last_circle, Meta.last_level], [1, 2])
+	assert_eq([Meta.last_circle, Meta.last_level], [1, 1], "ostatnio grany")
+	assert_eq(LevelSystem.target(), {"circle": 1, "level": 2})
 
 
 ## Cala sciezka: krotki poziom wygrywa sie sama gra (Kajdany po drodze domyka bot, piasek dosypany).

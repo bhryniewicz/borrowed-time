@@ -4,11 +4,12 @@
 #   res://tests/scenes/credit_hour_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 30 -- \
 #   [--show=offer|screen|film|expire|leave] [--poor=1] [--hover=1] [--pick=<id>] [--tip=<id>] [--sign=1]
 #   [--locale=pl] [--motion=reduced]
-#   offer – oferta w Piwnicy (--hover – dymek); screen – od razu gotowy ekran; film – oferta → klik → malowanie →
+#   offer – oferta w Piwnicy (--hover – dymek); screen – od razu gotowy ekran; film – oferta → klik → zjazd druku →
 #   kara → pieczątka → powrót; expire – czas oferty mija; leave – wyjście strzałką
-#   --annex=1 --play=1 --result=win|lose – MAKIETA aneksu „Umorzenie kary” obok druku (bez --annex druk jak w grze);
-#   --play=1 – GRAM, --play=0 – PŁACĘ, bez --play aneks czeka. Rozliczenie udaje sonda (_settle).
-#   --spin=win|lose – odłożony datownik losujący (CreditGambleDater, nieużywany w grze) na druku
+#   po stemplu zawsze wysuwa się aneks „Umorzenie kary”: --play=1 – GRAM, --play=0 – PŁACĘ, bez --play aneks czeka
+#   --result=win|lose – wynik zakładu wymuszony ziarnem strumienia `credit` (_seed_credit), reszta to zwykła gra
+#   --blood=<n> – zapas Krwi (np. 300 – stać na karę, nie na przegraną)
+#   --seal=stamp_staff_seal|stamp_staff_sign|undevil_stamp – inny odcisk działu w polu stempla (CreditHourSeal.STAMPS)
 #   --slow=1 – film zaznaczania: najazd, kryształ, zmiana na Krew, stempel
 #   --light=1 – chowa Piwnicę pod drukiem (szybszy render filmu); --slow=1 – tempo filmu od gotowego druku
 #   --poor=1 – bez Krwi i kryształów (warunki zablokowane)
@@ -27,10 +28,8 @@ func _ready() -> void:
 	if _opt.has("locale"):
 		Settings.set_value(&"locale", str(_opt["locale"]))
 	Settings.reduce_motion = str(_opt.get("motion", "")) == "reduced"
-	if _annex_on():
-		CreditHourScreen.mock_annex = {"chance": CreditGambleDater.chance_pct()}  # 40% – robocza
-	CreditHourScreen.mock_win = str(_opt.get("result", "win")) == "win"
-	CreditHourScreen.mock_settle = _settle
+	if _opt.has("seal"):
+		CreditHourSeal.stamp_id = StringName(str(_opt["seal"]))
 	add_child(MAIN.instantiate())
 	_run.call_deferred()
 
@@ -38,8 +37,10 @@ func _ready() -> void:
 func _run() -> void:
 	GameAPI.start_life({"seed": 3})
 	if not _opt.has("poor"):
-		Run.earn(&"blood", 900, &"probe")
+		Run.earn(&"blood", int(_opt.get("blood", 900)), &"probe")
 		Run.crystals[&"quartz"] = 1
+	if _opt.has("result"):
+		_seed_credit(str(_opt["result"]) == "win")
 	var show := str(_opt.get("show", "screen"))
 	if show in ["film", "expire", "leave"]:
 		await _wait(0.8)
@@ -66,14 +67,15 @@ func _run() -> void:
 				await _film_pick()
 			else:
 				await _acts(0.2)
-			if _opt.has("spin"):
-				_spin()
 		_:
-			await _wait(1.8)
+			await _wait(1.0)
 			_mouse(_offer().get_global_rect().get_center())
-			await _wait(0.9)
+			await _wait(0.5)
 			_click(_offer().get_global_rect().get_center())
-			await _wait(3.4)
+			if _opt.has("light"):
+				await _wait(0.1)
+				_hide_behind()
+			await _wait(1.4)
 			if show == "leave":
 				_click(Vector2(1700, 990))
 				return
@@ -100,26 +102,13 @@ func _acts(gap: float) -> void:
 	_mouse(seal)
 	await _wait(gap)
 	_click(seal)
-	if _annex_on() and _opt.has("play"):
+	if _opt.has("play"):
 		await _wait(2.0 + gap)
 		var a := _screen().annex
 		var field := a.gamble if str(_opt["play"]) == "1" else a.pay
 		_mouse(field.get_global_rect().get_center())
 		await _wait(gap)
 		_click(field.get_global_rect().get_center())
-
-
-func _annex_on() -> bool:
-	return str(_opt.get("annex", "0")) == "1"
-
-
-## Odłożona animacja kręcenia – sama, na gotowym druku.
-func _spin() -> void:
-	var d := CreditGambleDater.new()
-	d.home = Vector2(443, 640)
-	d.strike = Vector2(443, 500)
-	_screen().form.add_child(d)
-	d.run(str(_opt["spin"]) == "win", tr("UI_CREDIT_GAMBLE_FACE_WIN"), tr("UI_CREDIT_GAMBLE_FACE_DOUBLE"))
 
 
 ## Piwnica pod drukiem jest zasłonięta – na czas ekranu nie trzeba jej rysować.
@@ -152,15 +141,14 @@ func _film_pick() -> void:
 	await _acts(0.8)
 
 
-## Atrapa rozliczenia: prawdziwy kredyt, a sonda oddaje albo dobiera Krew.
-func _settle(won: bool, term: String) -> void:
-	var before := Run.blood
-	GameAPI.decide({"id": "credit_take", "params": {"term": term}})
-	var paid := before - Run.blood
-	if won:
-		Run.earn(&"blood", paid, &"probe")
-	else:
-		Run.spend(&"blood", paid, &"probe")
+## Ziarno strumienia kredytu, przy którym najbliższy rzut o umorzenie da żądany wynik.
+func _seed_credit(win: bool) -> void:
+	var rng := Rng.stream(CreditSystem.STREAM)
+	for i in 1000:
+		rng.seed = i
+		if (rng.randf() < CreditSystem.waiver_chance()) == win:
+			rng.seed = i
+			return
 
 
 func _offer() -> Control:

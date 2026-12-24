@@ -7,7 +7,7 @@ ROBOCZE (status `placeholder`) – docelowo grafika autora.
   report  assets/ui/form/form_report{,_fail}.png  800×866 RGBA – druk raportu po wygranej / przegranej: arkusz jak
           druki poziomów (firm_sheet), kreski działów, przerywane pole pieczątki. Teksty rysuje gra.
   void    assets/ui/stamp/report_void_strokes.png – pole pieczątki skreślone piórem (próbka). Bez tekstu.
-Pieczątki rekordu i przegranej: gen_stamp_signs.py.
+Pieczątka przegranej: gen_stamp_signs.py.
 
 Użycie: python3 art/v3/gen_summary_art.py [bg report void]
 """

@@ -58,7 +58,7 @@ HIT = {  # u (czas/dur) chwili uderzenia pod dźwięk – z osi czasu zestawów
 HIT_NOTE = {
     "blood": "pęknięcie kropli i błysk (T_BURST)", "soul": "fala uderzenia, dusza się wyrywa (U_ANT)",
     "skull": "cios – biała płytka, pęknięcia (A_)", "key": "klucz wbija się w zamek (T_A+SLAM); klik obrotu kl. 12, pęknięcie łańcucha kl. 18",
-    "crown": "błysk uderzenia, promienie (P_ANT)", "hourglass": "błysk po obrocie o 180° (_hit_u)",
+    "crown": "błysk uderzenia, promienie (P_ANT)", "hourglass": "błysk przy lądowaniu po podskoku (_hit_u)",
     "seal": "błysk laku i fala uderzeniowa (u 0,15)",
     "survivor": "łańcuchy pękają – błysk kością, ogniwa lecą, postać wyrywa się w górę (u 0,15)",
 }

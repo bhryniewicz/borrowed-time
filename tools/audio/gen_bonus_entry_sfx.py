@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dźwięki wejścia w bonus „Trzynastka” (24.12.2026, BonusStampEntry). Czysta synteza, warsztat jak gen_win_sfx.py.
+"""Dźwięki wejścia w bonus (24.12.2026, BonusStampEntry). Czysta synteza, warsztat jak gen_win_sfx.py.
 
   python3 tools/audio/gen_bonus_entry_sfx.py [id…] [--list]      # → assets/sfx/v4/<id>.wav
 
@@ -8,6 +8,11 @@ Zgranie z obrazem (s pliku; chwile zagrania: BonusStampEntry.SOUNDS, oś = s od 
 - bonus_stamp_hit    – 0,00: żelazo i guma w kamienną posadzkę, mokry tusz, szafa automatu się trzęsie.
 - bonus_stamp_blast  – +0,05 (koniec hit-stopu): wybuch spod gumy, odłamki, dzwon D.
 - bonus_stamp_settle – +0,30: nazwa wbija się pod odcisk (NAME_HIT s pliku), kamyki i druki opadają, żar syczy.
+Zestaw B („nowe przejście”, d-moll jak muzyka gry; kończy się w D-dur jak pętla czekania reel_bonus_wait_loop):
+- bonus_entry_rise   – gra od −0,87 s: podciąg przez cień stempla, ucichnięcie na 30 ms przed uderzeniem.
+- bonus_entry_slam   – 0,00: niskie uderzenie z krótkim pogłosem, bez szumu wybuchu.
+- bonus_entry_win    – 0,00: przedtakt 0,12/0,23/0,34, akord d-moll 0,44 (napis wbity), B 0,72, C 0,96, D-dur 1,20
+  (start pętli czekania), deszcz monet, wybrzmienie pod pętlą.
 """
 from __future__ import annotations
 
@@ -22,7 +27,7 @@ from dsp import (PLATE, SR, bp, empty, env_ad, lp, midi_hz, modal, n_of, noise, 
                  strike, sweep_bp, t_of, thump, to_st, write_wav)
 from gen_old_sfx import chain  # noqa: E402
 from gen_reel_sfx import ROOT, cabinet, ir  # noqa: E402
-from gen_sfx import church_bell, coin  # noqa: E402
+from gen_sfx import church_bell, coin, handbell, tubebell  # noqa: E402
 
 OUT = os.path.join(ROOT, "assets", "sfx", "v4")
 LEAD = 0.87
@@ -86,11 +91,82 @@ def s_settle(rng):
     return reverb(b, ir("stone"), 0.24)
 
 
+# =========================================================== zestaw B
+
+def horn(rng, f, dur, amp=1.0):
+    """Róg/trąbka: harmoniczne, które jaśnieją z atakiem, lekkie vibrato, dwa rozstrojone głosy."""
+    n = n_of(dur)
+    t = t_of(n)
+    env = np.clip(t / 0.022, 0, 1) * np.exp(-t * 1.5 / dur) * np.clip((dur - t) / (0.35 * dur), 0, 1)
+    x = np.zeros(n)
+    for det in (0.9985, 1.0015):
+        ph = 2 * np.pi * np.cumsum(f * det * (1 + 0.003 * np.sin(2 * np.pi * 5.2 * t) * np.clip(t / 0.3, 0, 1))) / SR
+        for h in range(1, 11):
+            if h * f < 7000:
+                x += np.sin(h * ph + rng.uniform(0, 6.28)) / h ** 0.9 * env ** (1 + 0.28 * (h - 1))
+    return lp(x, 4200) * amp * 0.22
+
+
+def s_rise(rng):
+    n = n_of(LEAD)
+    k = np.linspace(0, 1, n)
+    air = sweep_bp(pink(n, rng), 180, 2300, q=2.2, blocks=64) * k ** 2.0 * 1.3
+    x = air
+    for m, g in ((38, 0.5), (45, 0.35), (50, 0.3), (57, 0.2)):                      # D–A wjeżdża o oktawę w górę
+        ph = 2 * np.pi * np.cumsum(midi_hz(m) * 2 ** (k ** 2.2)) / SR
+        x = x + (np.sin(ph) + 0.4 * np.sin(2 * ph) + 0.2 * np.sin(3 * ph)) * g * k ** 1.7 * 0.6
+    x = x * np.clip((LEAD - 0.03 - t_of(n)) / 0.02, 0, 1)
+    b = to_st(x)
+    for i in range(9):                                                             # dzwonki coraz gęściej w górę
+        at = 0.80 * (1 - (1 - i / 9) ** 1.7)
+        note = (62, 65, 69, 74, 77, 81, 86, 89, 93)[i]
+        b = place(b, handbell(rng, midi_hz(note), 0.3, 0.05 + 0.022 * i, 0.3), at, pan=-0.4 + 0.1 * i)
+    return b[:n] * np.clip((LEAD - 0.005 - t_of(n)) / 0.03, 0, 1)[:, None]
+
+
+def s_slam(rng):
+    b = place(empty(1.3), thump(1.0, 96, 36.7, rng, body=0.42, noise_amt=0.18, nf=260) * 1.5, 0.0)   # osiada na D1
+    b = place(b, modal(0.8, 128, PLATE[0], [d * 0.5 for d in PLATE[1]], PLATE[2], rng, detune=0.01), 0.0, gain=0.3)
+    b = place(b, strike(n_of(0.08), rng, bright=1900, dur=0.005), 0.0, gain=0.6)
+    b = place(b, church_bell(rng, midi_hz(38), 1.2, 0.35, 0.3), 0.0)
+    return reverb(b, ir("stone"), 0.2)
+
+
+def s_win(rng):
+    b = empty(3.8)
+    for i, (at, m) in enumerate(((0.12, 69), (0.23, 74), (0.34, 77))):             # przedtakt A–D–F
+        b = place(b, handbell(rng, midi_hz(m + 12), 0.7, 0.62 + 0.06 * i, 0.5), at, pan=-0.25 + 0.2 * i)
+        b = place(b, horn(rng, midi_hz(m), 0.15, 1.7), at)
+        b = place(b, thump(0.2, midi_hz(50), midi_hz(38), rng, body=0.08, noise_amt=0.2, nf=500), at, gain=0.35)
+    for at, bass, notes, dur, g in ((0.44, 38, (62, 69, 74, 81), 0.27, 1.0), (0.72, 34, (62, 65, 70, 77), 0.23, 0.9),
+                                    (0.96, 36, (64, 67, 72, 79), 0.23, 0.95),
+                                    (1.20, 38, (62, 66, 69, 74, 86), 1.9, 1.15)):
+        hit = thump(0.45, midi_hz(bass) * 1.7, midi_hz(bass), rng, body=0.22, noise_amt=0.2, nf=500)
+        b = place(b, hit, at, gain=0.7 * g)
+        b = place(b, horn(rng, midi_hz(bass + 12), dur * 1.2, 1.1 * g), at)
+        for j, m in enumerate(notes):
+            pan = -0.45 + 0.9 * j / (len(notes) - 1)
+            b = place(b, horn(rng, midi_hz(m), dur, 0.62 * g), at, pan=pan * 0.6)
+            b = place(b, tubebell(rng, midi_hz(m), 0.6 + dur, 0.15 * g, 0.5), at, pan=pan)
+        top = notes[-1] + (0 if notes[-1] > 84 else 12)
+        b = place(b, handbell(rng, midi_hz(top), 1.2, 0.34 * g, 0.6), at, pan=0.15)
+    for i, m in enumerate((74, 78, 81, 86, 90, 93)):                               # dzwonki w górę po akordzie D-dur
+        b = place(b, handbell(rng, midi_hz(m), 1.1, 0.20 - 0.015 * i, 0.5), 1.42 + 0.115 * i, pan=-0.4 + 0.16 * i)
+    for i in range(34):                                                            # deszcz monet, rzednie
+        at = 1.22 + 1.7 * (i / 34) ** 1.35 + rng.uniform(0, 0.03)
+        c = coin(rng, dur=0.25, amp=0.30 * (1 - 0.7 * i / 34), dark=0.85)
+        b = place(b, c, at, pan=rng.uniform(-0.8, 0.8))
+    return reverb(b, ir("hall"), 0.2)
+
+
 SOUNDS = {
     "bonus_stamp_fall": (s_fall, "świst opadającego stempla, urywa się w uderzeniu (0,87)"),
     "bonus_stamp_hit": (s_hit, "żelazny stempel w posadzkę: żelazo, guma, tusz, trzęsie się szafa"),
     "bonus_stamp_blast": (s_blast, "wybuch spod stempla, odłamki, dzwon D"),
     "bonus_stamp_settle": (s_settle, "nazwa wbija się (0,16), kamyki i druki opadają, żar syczy"),
+    "bonus_entry_rise": (s_rise, "B: podciąg D–A przez cień stempla, urywa się tuż przed uderzeniem"),
+    "bonus_entry_slam": (s_slam, "B: niskie uderzenie z krótkim pogłosem"),
+    "bonus_entry_win": (s_win, "B: fraza wygranej d–B–C–D-dur (0,44/0,72/0,96/1,20), dzwonki, monety"),
 }
 
 

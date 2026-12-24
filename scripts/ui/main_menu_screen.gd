@@ -2,8 +2,8 @@
 # i przyciski-tabliczki (PlaqueButton, Z15) na środku, jeden pod drugim:
 #   CONTINUE (`continue_run`; tylko gdy jest zapis – dwie linie: CONTINUE + `LIFE 7 · Watchmaker · 12:40`
 #            z nagłówka zapisu w `preview` akcji, bez portretu i bez słowa „sand”),
-#   NEW LIFE (`next_life`; bez zapisu pierwszy i wyróżniony; przy zapisie – druk AbandonForm;
-#            dalej zawsze wybór postaci i teczki Kręgów – 21.12.2026, okno wyboru Kręgu usunięte),
+#   NEW LIFE (`next_life`; bez zapisu pierwszy i wyróżniony; przy zapisie – druk AbandonForm
+#            i `abandon_run`: raport „Zlecenie zerwane”; dalej zawsze wybór postaci),
 #   STAFF FILE (`open_share_track`; runda 2 – decyzja autora 14.11, menu ma 5 tabliczek), SETTINGS
 #   (`show_screen settings`), QUIT (`quit`).
 # Wygląd: tło MenuBackdrop (biuro firmy), tytuł = ZNAK FIRMOWY „UNDEVIL INC.” (MenuTitle), czerwony tusz bez tła,
@@ -285,7 +285,7 @@ func _run_line() -> String:
 	return save_line(MenuBits.find(&"continue_run").get("preview", {}))
 
 
-## Start: przy zapisanym życiu najpierw ABANDON (porzucenie bez rozliczenia), inaczej od razu `next_life`.
+## Start: przy zapisanym życiu najpierw druk porzucenia, inaczej od razu `next_life`.
 func _on_begin() -> void:
 	if bool(GameAPI.menu_json().get("has_run", false)):
 		_show_confirm()
@@ -300,7 +300,17 @@ func _begin() -> bool:
 	return bool(GameAPI.decide({"id": "next_life", "params": a.get("params", {})}).get("ok", false))
 
 
-## Druk przed NEW LIFE przy zapisanym życiu = porzucenie bez rozliczenia (zapis znika przy starcie nowego życia).
+## Porzucenie zapisanego zlecenia: raport bez Udziałów (router pokazuje go po `life_settled`), z niego zwykła droga
+## do wyboru postaci. Zapisu nie da się wczytać – od razu nowe zlecenie, żeby zepsuty plik nie blokował gry.
+func _abandon() -> bool:
+	var a := MenuBits.find(&"abandon_run")
+	if not a.is_empty() and bool(a.get("enabled", false)):
+		if bool(GameAPI.decide({"id": "abandon_run", "params": a.get("params", {})}).get("ok", false)):
+			return true
+	return _begin()
+
+
+## Druk przed NEW LIFE przy zapisanym życiu; skutek „PORZUĆ” – `_abandon`.
 ## Pozycje menu i znak znikają na ten czas – na przyciemnionym ekranie zostaje sam druk.
 func _show_confirm() -> void:
 	_show_items(false)
@@ -315,9 +325,10 @@ func _show_items(on: bool) -> void:
 	create_tween().tween_property(_title, "modulate:a", 1.0 if on else 0.0, LOGO_FADE_S)
 
 
-## Po „porzuć” druk zostaje pod wyborem zlecenia; powrót albo nieudany start – pozycje menu wracają, fokus na KONTYNUUJ.
+## Po „porzuć” ekran zdejmuje router (raport); powrót albo nieudane porzucenie – pozycje menu wracają,
+## fokus na KONTYNUUJ.
 func _on_confirm(yes: bool) -> void:
-	if yes and _begin():
+	if yes and _abandon():
 		return
 	if yes:
 		_confirm.queue_free()

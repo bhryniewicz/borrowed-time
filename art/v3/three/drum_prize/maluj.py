@@ -31,7 +31,7 @@ W, H, FPS, COLS, SCALE = 768, 600, 30, 8, 1.8
 IN_S, OUT_S = 0.17, 0.27     # wejście z dymu, wyjście w dym (s)
 # id nagrody w grze i nieruchoma klatka „Ogranicz ruch” (s)
 PRIZE = {"krew": ("big_blood", 1.33), "dusze": ("big_souls", None), "czas": ("big_sand", None),
-    "schemat": ("schematic", None), "szef": ("jackpot", None)}
+    "schemat": ("schematic", None), "szef": ("jackpot", 1.93)}
 # pędzel na warstwę: rag – strzępienie brzegów (px), r – promień pędzla, smear – długość pociągnięcia, flat – ile plam
 # jasności zamiast gładkiego cieniowania, tone – ile barwy bierze rampa ilustracji (0 = barwa renderu)
 LOOK = {"back": {"rag": 2.0, "r": 6, "smear": 6, "flat": 0.45, "tone": 0.75},
@@ -39,6 +39,8 @@ LOOK = {"back": {"rag": 2.0, "r": 6, "smear": 6, "flat": 0.45, "tone": 0.75},
     "front": {"rag": 1.2, "r": 3, "smear": 3, "flat": 0.2, "tone": 0.6}}
 # odstępstwa pojedynczych scen, np. {"szef": {"body": {"flat": 0.4}}}
 LOOK_SCENE = {}
+# rozmiar klatki w taśmie, gdy scena ma więcej klatek po uderzeniu (bez zwalniania) – malowana i tak w 768×600
+SIZE_SCENE = {"krew": (640, 500), "szef": (704, 550)}
 
 
 def premul_brush(a, lk, k_noise):
@@ -116,12 +118,12 @@ def paint(job):
     return i, np.clip(out * dissolve(i / FPS, T) + 0.5, 0, 255).astype(np.uint8)
 
 
-def tres(k, n, img):
+def tres(k, n, img, w=W, h=H):
     s = [f'[gd_resource type="SpriteFrames" load_steps={n + 2} format=3]\n',
          f'[ext_resource type="Texture2D" path="res://{img}" id="1"]\n']
     for i in range(n):
         s.append(f'[sub_resource type="AtlasTexture" id="A{i}"]\natlas = ExtResource("1")\n'
-                 f"region = Rect2({i % COLS * W}, {i // COLS * H}, {W}, {H})\nfilter_clip = true\n")
+                 f"region = Rect2({i % COLS * w}, {i // COLS * h}, {w}, {h})\nfilter_clip = true\n")
     fr = ", ".join(f'{{\n"duration": 1.0,\n"texture": SubResource("A{i}")\n}}' for i in range(n))
     s.append(f'[resource]\nanimations = [{{\n"frames": [{fr}],\n"loop": false,\n"name": &"{k}",\n"speed": {FPS}.0\n}}]\n')
     (OUT / f"{k}.tres").write_text("\n".join(s))
@@ -161,13 +163,15 @@ def main():
         Image.fromarray(np.clip(np.concatenate(rows), 0, 255).astype(np.uint8)).save(opt["arkusz"])
         return
     assert len(ids) == n, f"brak klatek: {len(ids)} z {n}"
-    sheet = np.zeros((H * -(-n // COLS), W * COLS, 4), np.uint8)
+    w, h = SIZE_SCENE.get(scene, (W, H))
+    sheet = np.zeros((h * -(-n // COLS), w * COLS, 4), np.uint8)
     for i, a in done.items():
-        sheet[i // COLS * H:(i // COLS + 1) * H, i % COLS * W:(i % COLS + 1) * W] = a
+        sheet[i // COLS * h:(i // COLS + 1) * h, i % COLS * w:(i % COLS + 1) * w] = \
+            a if (w, h) == (W, H) else cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA)
     img = f"assets/anim/reels_drum_prize/{scene}.webp"
     # `exact` – barwa bez krycia (światło) musi przetrwać zapis
     Image.fromarray(sheet).save(ROOT / img, quality=90, alpha_quality=95, method=5, exact=True)
-    tres(scene, n, img)
+    tres(scene, n, img, w, h)
     imp = ROOT / (img + ".import")
     if not imp.exists():
         imp.write_text('[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[deps]\n\n'
@@ -179,8 +183,8 @@ def main():
     print(img, sheet.shape[1::-1], n, "kl.", f"{(ROOT / img).stat().st_size / 1e6:.1f} MB,",
           f"VRAM (BC3) {sheet.shape[0] * sheet.shape[1] / 1e6:.1f} MB", ev)
     if "manifest" in opt:
-        manifest({"id": f"reel_drum_prize_{pid}_paint", "file": img, "category": "Animacje", "size": [W, H],
-            "anchor": [W // 2, H // 2], "filter": "linear", "display_scale": SCALE, "frames": n, "fps": FPS, "loop": False,
+        manifest({"id": f"reel_drum_prize_{pid}_paint", "file": img, "category": "Animacje", "size": [w, h],
+            "anchor": [w // 2, h // 2], "filter": "linear", "display_scale": round(SCALE * W / w, 4), "frames": n, "fps": FPS, "loop": False,
             "hit_frame": ev["hit"], "gore": "full", "events": ev, "spriteframes": f"assets/anim/reels_drum_prize/{scene}.tres",
             "animations": [scene], "layer": "prize_scene", "status": "placeholder",
             "source": f"three.js: art/v3/three/drum_prize/scenes/{scene}.js",

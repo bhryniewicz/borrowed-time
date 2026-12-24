@@ -245,8 +245,7 @@ func test_panel_tabs_three_buttons_in_arches() -> void:
 	var ms := tabs.find_child("MachinesScreen", true, false) as MachinesScreen
 	assert_not_null(ms, "MachinesScreen w warstwie zakładek")
 	ms.refresh()
-	assert_eq(ms.find_children("Hit_*", "", true, false).size(), DB.machines_by_family(&"verdict").size()
-		+ DB.machines_by_family(&"trial").size() + DB.machines_by_family(&"penance").size(), "wszystkie Maszyny na półkach")
+	assert_eq(ms.find_children("Hit_*", "", true, false).size(), MachinesScreen.MAX_SLOTS, "Maszyny wybranej kategorii")
 	# 21.12.2026 (autor): schematów się nie kupuje – Maszyna bez schematu zablokowana, bez odesłania do sklepu
 	var locked := &""
 	for f: StringName in MachinesScreen.FAMS:
@@ -254,16 +253,12 @@ func test_panel_tabs_three_buttons_in_arches() -> void:
 			if locked == &"" and not ms._acts.has(d.id):
 				locked = d.id
 	assert_ne(locked, &"", "jest Maszyna bez schematu")
+	ms.pick((DB.machine(locked) as MachineDef).family)
 	ms.press(locked)
-	assert_not_null(ms.panel(), "klik eksponatu = panel Maszyny")
-	assert_eq(ms.sheet().def.id, locked, "karta klikniętej Maszyny")
+	assert_null(ms.panel(), "bez schematu nie ma wejścia w kartę (26.12.2026)")
 	assert_false(ms.can_build(locked), "bez schematu – nie da się zbudować")
-	assert_null(ms.find_child("Build", true, false), "bez pola pieczątki")
-	assert_not_null(ms.find_child("Why", true, false), "czerwony odcisk z powodem na karcie")
-	var hint := ms.find_child("FromBonus", true, false) as Label
-	assert_not_null(hint, "informacja, skąd schemat")
-	assert_eq(hint.text, tr("UI_MSHEET_FROM_BONUS"), "schemat tylko z bonusu na automacie")
-	assert_null(ms.find_child("GetSchematic", true, false), "bez ZDOBĄDŹ SCHEMAT")
+	assert_eq(ms.slot(locked).state, &"locked", "kłódka")
+	assert_false(ms.slot(locked).button().visible, "bez pola ZBUDUJ")
 	assert_eq(tabs.open_tab, &"machines", "żadnego przejścia do sklepu")
 	tabs.close()
 	assert_not_null(tabs.button(&"alembic"), "trzecia zakładka = ALEMBIK")
@@ -401,18 +396,10 @@ func test_machine_buy_closes_tab_and_starts_summon_fx() -> void:
 	assert_eq(tabs.open_tab, &"machines")
 	var ms := tabs.find_child("MachinesScreen", true, false) as MachinesScreen
 	ms.refresh()
-	# 23.12.2026: klik wnęki (Hit_<id>) otwiera panel, pieczątka w polu karty MachineSheet buduje
-	assert_not_null(ms.find_child("Hit_iron_maiden", true, false), "pole kliku Maszyny")
+	# 26.12.2026: buduje się wprost ze spisu – pole ZBUDUJ na slocie
 	assert_true(ms.can_build(&"iron_maiden"), "Maszyna do kupienia")
-	ms.press(&"iron_maiden")
-	assert_eq(ms.panel().def().id, &"iron_maiden", "panel wybranej Maszyny")
-	var build := ms.find_child("Build", true, false) as BaseButton
-	assert_not_null(build, "pole pieczątki na karcie")
-	assert_false(build.disabled, "BUILD aktywny")
 	var n := Run.machines.instances.size()
-	build.pressed.emit()
-	build.pressed.emit()  # drugi klik w trakcie stempla nic nie robi
-	await wait_seconds(1.2)  # stempel spada, odcisk, dopiero potem budowa
+	ms.slot(&"iron_maiden").button().pressed.emit()
 	assert_eq(Run.machines.instances.size(), n + 1, "Maszyna zbudowana (GameAPI.decide)")
 	assert_eq(tabs.open_tab, &"", "po zakupie zakładka się zamyka – ekran główny")
 	var mid: int = Run.machines.instances[-1].id
@@ -532,7 +519,7 @@ func _pull_available() -> bool:
 	return false
 
 
-## 18.12.2026 (autor: „nie mamy aktywnego taba”): przycisk otwartej zakładki AKTYWNY (żar w łuku, ikona `_lit`),
+## 18.12.2026 (autor: „nie mamy aktywnego taba”): przycisk otwartej zakładki AKTYWNY (ikona w kolorze sygnału),
 ## pozostałe przygaszone; najechanie dalej `_lit`; klik w aktywną zakładkę ją zamyka; zablokowany – `_off`.
 func test_panel_tabs_active_state() -> void:
 	Save.enabled = false
@@ -547,13 +534,11 @@ func test_panel_tabs_active_state() -> void:
 		assert_false(b.active, "bez otwartej zakładki nic nie jest aktywne (%s)" % t[0])
 		assert_false(b.dimmed, "bez otwartej zakładki nic nie jest przygaszone (%s)" % t[0])
 		assert_eq(b.tooltip_text, "", "bez podpowiedzi na zakładce (autor 19.12.2026) – %s" % t[0])
-		assert_false((b.get_node("Glow") as CanvasItem).visible, "światło tylko w aktywnej (%s)" % t[0])
 	tabs.button(&"shop").pressed.emit()
 	assert_eq(tabs.open_tab, &"shop")
 	assert_true(tabs.button(&"shop").active, "otwarta zakładka – stan aktywny")
-	assert_true((tabs.button(&"shop").get_node("Glow") as CanvasItem).visible, "aktywna – światło w łuku")
 	assert_false(tabs.button(&"shop").dimmed)
-	assert_eq(tabs.button(&"shop").icon_id(false), &"panel_tab_shop_lit", "aktywna – ikona `_lit` na stałe")
+	assert_eq(tabs.button(&"shop").icon_id(true), &"panel_tab_shop", "aktywna – zwykła ikona, koloruje ją TabSignal")
 	for id: StringName in [&"machines", &"alembic"]:
 		assert_false(tabs.button(id).active, "%s nieaktywna" % id)
 		assert_true(tabs.button(id).dimmed, "%s przygaszona, gdy inna zakładka otwarta" % id)
@@ -569,7 +554,6 @@ func test_panel_tabs_active_state() -> void:
 		assert_false(tabs.button(t[0]).dimmed)
 	Settings.set_value(&"reduce_motion", true)
 	tabs.open(&"alembic")
-	assert_false(tabs.button(&"alembic").is_processing(), "Ogranicz ruch – stan aktywny bez ruchu")
 	tabs.close()
 	tabs.button(&"shop").disabled = true
 	assert_eq(tabs.button(&"shop").icon_id(true), &"panel_tab_shop_off", "zablokowany – `_off`")
@@ -734,91 +718,29 @@ func test_tab_signal_motion_and_active_look() -> void:
 	assert_true(still, "otwarta wygrywa z sygnałem: bez kołysania i pulsu")
 
 
-## 23.12.2026: spis i panel Maszyny – wszystkie gniazda Piwnicy naraz, najechanie = etykieta, klik = panel z kartą,
-## stojąca sztuka ma kartę bez pola budowy, cztery koszty mieszczą się na papierze.
-func test_machine_slots_and_sheet() -> void:
-	Save.enabled = false
-	GameAPI.start_life({"seed": 3})
-	var ms := MachinesScreen.new()
-	ms.size = Vector2(1920, 1080)
-	add_child_autofree(ms)
-	await get_tree().process_frame
-	ms.refresh()
-	var used := 0
-	for s: MachineSlot in ms._floor.values():
-		used += s.cells
-	assert_eq(used, Run.slots_used, "stojące Maszyny zajmują tyle miejsc, ile mają gniazd")
-	assert_eq(ms._empty.size(), Run.slots_total - Run.slots_used, "wolne gniazda")
-	assert_eq(ms.find_children("Sealed_*", "", true, false).size(), Run.floor_sys.max_slots() - Run.slots_total,
-		"zamurowane – reszta do limitu")
-	assert_null(ms.panel(), "spis bez stałej karty")
-	ms.hover(&"glass_walk")
-	assert_not_null(ms.find_child("SlotTip", true, false), "najechanie = krótka etykieta")
-	assert_null(ms.sheet(), "…a nie karta")
-	ms.press(&"sand_cage")
-	assert_eq(ms.sheet().def.id, &"sand_cage", "klik otwiera panel z kartą")
-	ms.step(1)
-	assert_ne(ms.sheet().def.id, &"sand_cage", "strzałka – sąsiednia Maszyna")
-	ms.step(-1)
-	assert_eq(ms.sheet().def.id, &"sand_cage", "…i z powrotem")
-	ms.close_panel()
-	assert_null(ms.panel(), "powrót do spisu")
-	var inst: int = Run.machines.instances[0].id
-	ms.press(Run.machines.instances[0].def_id, inst)
-	assert_true(ms.sheet().built(), "karta stojącej sztuki")
-	assert_null(ms.sheet().find_child("Build", true, false), "stojącej nie buduje się drugi raz z jej karty")
-	var sheet := MachineSheet.new()
-	add_child_autofree(sheet)
-	sheet.setup(DB.machine(&"great_wheel") as MachineDef, 4, {"cost": {"sand_s": 599.0, "blood": 9999, "souls": 9999,
-		"scrap": 99}, "enabled": true, "why_disabled": ""}, {}, true)
-	for i in 4:
-		var l := sheet.find_child("Cost_%d" % i, true, false) as Label
-		assert_not_null(l, "koszt %d" % i)
-		var w := l.get_theme_font(&"font").get_string_size(l.text, 0, -1, l.get_theme_font_size(&"font_size")).x
-		assert_true(l.position.x + w <= MachineSheet.FIELD.position.x and l.position.y + l.size.y <= MachineSheet.SIZE.y,
-			"koszt %d mieści się na papierze" % i)
-	GameAPI.decide({"id": "debug_end_life"})
-
-
-## 23.12.2026: kryształ w panelu – klik w przegródkę podświetla oprawę, klik w oprawę = `insert_crystal`; bez zapasu
-## nic się nie zmienia; poziom I też ma oprawę; rozbiórka wraca do spisu.
-func test_machine_panel_crystal_and_dismantle() -> void:
+## 26.12.2026: karta Maszyny jest tylko dla stojącej sztuki; strzałki chodzą po stojących (spis – test_machines_list).
+func test_machine_card_steps_over_standing() -> void:
 	Save.enabled = false
 	GameAPI.start_life({"seed": 3})
 	Run.schematics.grant(&"iron_maiden", &"debug")
-	var id: int = Run.machines.build(&"iron_maiden", true).id
-	Run.add_crystal(&"garnet", 2, &"test")
+	Run.machines.build(&"iron_maiden", true)
 	var ms := MachinesScreen.new()
-	ms.setup({"machine": "iron_maiden", "inst": id})
 	ms.size = Vector2(1920, 1080)
 	add_child_autofree(ms)
 	await get_tree().process_frame
 	ms.refresh()
-	assert_not_null(ms.panel(), "setup z Maszyną otwiera od razu panel")
-	var tray := ms.find_child("Tray", true, false) as MachinePanelTray
-	var sockets := ms.find_child("Sockets", true, false) as MachinePanelSockets
-	tray.picked.emit(&"onyx")
-	assert_false(sockets.armed, "kryształu bez zapasu nie da się wziąć")
-	tray.picked.emit(&"garnet")
-	assert_true(sockets.armed, "wolna oprawa zaprasza")
-	sockets.socket_pressed.emit(0)
-	assert_eq(Run.machines.get_inst(id).crystal, &"garnet", "insert_crystal")
-	assert_eq(Run.crystal_count(&"garnet"), 1, "zapas −1")
-	await wait_seconds(1.2)
-	assert_false(sockets.free_socket(0), "oprawa zajęta")
-	var gem := sockets.find_child("Gem", true, false) as TextureRect
-	assert_true(gem != null and gem.get_child(0) is CrystalGlint, "osadzony kamień mieni się w oprawie")
-	ms.refresh()
-	assert_true(ms.panel()._dismantle.visible, "stojącą można rozebrać")
-	ms.panel()._dismantle.pressed.emit()
-	ms.refresh()
-	assert_null(Run.machines.get_inst(id), "rozebrana")
-	assert_null(ms.panel(), "po rozbiórce – spis")
-	var first: Object = Run.machines.instances[0]
-	ms.press(first.get(&"def_id"), int(first.get(&"id")))
-	sockets = ms.panel().find_child("Sockets", true, false) as MachinePanelSockets
-	assert_eq(ms.panel()._slots(), 1, "startowa (poziom I) też ma oprawę")
-	assert_true(sockets.free_socket(0), "wolna oprawa")
+	assert_null(ms.panel(), "spis bez stałej karty")
+	var a: int = Run.machines.instances[0].id
+	var b: int = Run.machines.instances[1].id
+	ms.press(Run.machines.instances[0].def_id, a)
+	assert_not_null(ms.panel(), "karta stojącej sztuki")
+	assert_eq(ms.focus_inst, a)
+	ms.step(1)
+	assert_eq(ms.focus_inst, b, "strzałka – następna stojąca")
+	ms.step(1)
+	assert_eq(ms.focus_inst, a, "…w kółko")
+	ms.close_panel()
+	assert_null(ms.panel(), "powrót do spisu")
 	GameAPI.decide({"id": "debug_end_life"})
 
 
@@ -865,7 +787,7 @@ func test_crystal_glint() -> void:
 
 ## Zdobyty schemat v6 (Grafik 20.12.2026; autor: „wybuch biały, napis biały, schemat prosto, Maszyna rysowana na
 ## papirusie”): każdy zwykły schemat ma rysunek tuszem `schem_ink_<id>`, pokaz bierze go zamiast okienka,
-## tytuł w stylu `white`, wybuch i akcenty napisu bez czerwieni.
+## wybuch bez czerwieni, bez wielkiego napisu.
 func test_schematic_prize_v6_ink_white_straight() -> void:
 	var red := [Pal.BLOOD, Pal.ALARM, Pal.SCAB, Pal.SCAB_DARK, Pal.SCAB_DEEP, Pal.FLESH, Pal.FLESH_DARK]
 	for f in DirAccess.get_files_at("res://data/schematics"):
@@ -877,11 +799,9 @@ func test_schematic_prize_v6_ink_white_straight() -> void:
 		assert_true(UiAssets.has_file(StringName("schem_ink_%s" % str(d.get("id")))), "rysunek tuszem: %s" % f)
 	var pz := ReelBonusPrize.new()
 	pz.prepare(ReelBonusPrize.pick({"sym": "schematic", "res": "schematic", "amount": 1, "ids": ["iron_maiden"]}))
-	assert_true(pz._big_on, "duże wydarzenie")
 	assert_eq(pz._ink_id, &"schem_ink_iron_maiden", "Maszyna tuszem na pergaminie")
-	assert_eq(pz._big.title_style, "white", "napis biały")
 	for c: Color in pz._big.blast_colors.values() + pz._big.accents.values():
-		assert_false(c in red, "wybuch i napis bez czerwieni: %s" % c.to_html())
+		assert_false(c in red, "wybuch bez czerwieni: %s" % c.to_html())
 	pz.stop()
 	pz.free()
 

@@ -139,10 +139,11 @@ export function stage({ tint = PAL.blood, rim = tint, key: keyI = 3.2, exposure 
   }
 
   // --- gęsty płyn: odcinki o zmiennej grubości zlewają się w jedną mokrą powierzchnię (wysokość → normalna → światło)
-  const fluids = [];
-  /** put(a, b, ra, rb, heat) – odcinek świata; heat 0…1 rozjaśnia. opt: deep/thin/spec/glow – barwy, layer, bump, cut. */
+  const fluids = []; let fluidNoise = null;
+  /** put(a, b, ra, rb, heat) – odcinek świata; heat 0…1 rozjaśnia. opt: deep/thin/spec/glow – barwy, layer, bump, cut.
+   *  gore: 1 – krew: barwa od `deep` (cień) do `thin` (światło), nigdy jaśniej; warp (px) i rag – postrzępiony brzeg plam. */
   function fluid({ layer = 'body', max = 2600, deep = 0x260205, thin = 0x860c10, spec = 0xe6cfd6, glow = 0xef1a1a, back: bk = 0.6,
-    bump = 1, cut = 0.3, alpha = 1, specK = 1 } = {}) {
+    bump = 1, cut = 0.3, alpha = 1, specK = 1, gore = 0, warp = 0, rag = 0 } = {}) {
     const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3));
     g.setIndex([0, 1, 2, 0, 2, 3]);
     const A = new THREE.InstancedBufferAttribute(new Float32Array(max * 4), 4), B = new THREE.InstancedBufferAttribute(new Float32Array(max * 4), 4),
@@ -167,19 +168,25 @@ export function stage({ tint = PAL.blood, rim = tint, key: keyI = 3.2, exposure 
     transparent: true, depthTest: false, depthWrite: false, ...ADD });
     const q = new THREE.Mesh(g, m), s = new THREE.Scene(); q.frustumCulled = false; s.add(q);
     const c3 = (c) => ({ value: new THREE.Vector3(...rgb(c)) });
-    const res = sh(`uniform sampler2D a; uniform vec2 px; uniform vec3 deep, thin, spec, glow; uniform float bk, bump, cut, al, sk;
+    const res = sh(`uniform sampler2D a; uniform vec2 px; uniform vec3 deep, thin, spec, glow; uniform float bk, bump, cut, al, sk, gore, warp, rag; uniform sampler2D nz;
       float ht(vec2 u) { vec4 c = texture2D(a, u); return sqrt(c.g + .0001) * 5.; }
-      void main() { vec4 c = texture2D(a, vUv); float m = smoothstep(cut, cut + .14, c.r); if (m < .003) discard;
-        vec2 g = vec2(0.); for (int i = 1; i <= 3; i++) { float s = float(i); g += vec2(ht(vUv + vec2(px.x * s, 0.)) - ht(vUv - vec2(px.x * s, 0.)),
-          ht(vUv + vec2(0., px.y * s)) - ht(vUv - vec2(0., px.y * s))) / (2. * s); } g /= 3.;
+      void main() { vec2 vv = vUv; float ct = cut;
+        if (warp > 0.) { vec2 q = vUv * vec2(3.2, 2.5); vec4 k1 = texture2D(nz, q), k2 = texture2D(nz, q * 3.1 + .37);
+          vv += ((k1.rg - .5) * 3. + (k2.rg - .5) * 1.4) * warp * px; ct = max(.12, cut + (k2.r - .5) * 1.6 * rag); }
+        vec4 c = texture2D(a, vv); float m = smoothstep(ct, ct + .14, c.r); if (m < .003) discard;
+        vec2 g = vec2(0.); for (int i = 1; i <= 3; i++) { float s = float(i); g += vec2(ht(vv + vec2(px.x * s, 0.)) - ht(vv - vec2(px.x * s, 0.)),
+          ht(vv + vec2(0., px.y * s)) - ht(vv - vec2(0., px.y * s))) / (2. * s); } g /= 3.;
         vec3 n = normalize(vec3(-g * bump, 1.)); vec3 L = normalize(vec3(-.5, .68, .55)), Hh = normalize(L + vec3(0., 0., 1.));
         float th = smoothstep(.1, 1.3, c.g), heat = c.b / max(c.r, .001);
         vec3 col = mix(thin, deep, th * .85) * (.22 + 1.1 * max(dot(n, L), 0.)) * (1. + heat * 1.6);
         float s = pow(max(dot(n, Hh), 0.), 48.); col += spec * s * .38 * sk; float r = pow(1. - n.z, 1.6);
         col += glow * r * bk * (.35 + .65 * smoothstep(-.2, .8, -n.y + abs(n.x) * .6)); col += glow * heat * .12;
+        if (gore > .5) { float lt = max(dot(n, L), 0.); col = mix(deep, thin, smoothstep(.12, .95, lt)) * (1. + heat * .6);
+          col += spec * pow(max(dot(n, Hh), 0.), 70.) * .3 * sk + glow * r * bk * smoothstep(-.1, .9, -n.y + abs(n.x) * .5); }
         float o = m * al; gl_FragColor = vec4(col * o, o); }`,
     { a: { value: null }, px: { value: new THREE.Vector2(1 / W, 1 / H) }, deep: c3(deep), thin: c3(thin), spec: c3(spec), glow: c3(glow), bk: { value: bk },
-      bump: { value: bump }, cut: { value: cut }, al: { value: alpha }, sk: { value: specK } }, PRE);
+      bump: { value: bump }, cut: { value: cut }, al: { value: alpha }, sk: { value: specK }, gore: { value: gore },
+      warp: { value: warp }, rag: { value: rag }, nz: { value: warp > 0 ? (fluidNoise ||= mapTex(256, (i) => [n1[i], n2[i], 0])) : null } }, PRE);
     let n = 0;
     const o = { layer, s, res, begin() { n = 0; }, put(a, b, ra, rb = ra, h = 0) { if (n >= max || Math.max(ra, rb) < 0.004) return;
       A.setXYZW(n, a.x, a.y, a.z, ra); B.setXYZW(n, b.x, b.y, b.z, rb); C.setX(n++, h); },

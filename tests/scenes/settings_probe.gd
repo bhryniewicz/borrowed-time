@@ -26,7 +26,6 @@ func _ready() -> void:
 		elif a == "--motion=reduced":
 			Settings.reduce_motion = true
 	Settings.persist = false
-	Settings.content_warning_seen = true
 	Settings.set_value(&"locale", "pl")
 	Save.enabled = false
 	Meta.reset()

@@ -1,10 +1,11 @@
 # Ekran końca życia (podsumowanie) – raport ze zlecenia Undevil Inc. (poprawki wg uwag autora z 23.12.2026).
-# Tło: `summary_bg_win` / `summary_bg_fail` wyłania się z czerni. Lewy górny róg: sztandar ZLECENIE ZAKOŃCZONE /
-# ZLECENIE ZERWANE (jeden tekst niezależnie od powodu przegranej), poza tym lewa strona pusta. Prawa: druk raportu
+# Tło: `summary_bg_win` / `summary_bg_fail` wyłania się z czerni. Lewy górny róg: sztandar wyniku (`_banner_key`)
+# – ZLECENIE ZAKOŃCZONE / NIEUDANE (przegrane do końca) / ZERWANE (porzucone), pod nim pusto. Prawa: druk raportu
 # (SummarySheet) – pasek firmy `RAPORT R-<Krąg>-<poziom>` pikselowy, reszta pismem druków poziomów (DocFont):
-# czas zlecenia nabijany od zera (przy rekordzie poziomu pieczątka z koroną), liczniki (zabici, Maszyny), tytuł PREMIA
+# czas zlecenia nabijany od zera, liczniki (zabici, Maszyny), tytuł PREMIA
 # i wiersze `summary.scar_rows` (bez ikon, z kropkami), suma i pole pieczątki – odcisk Undevil Inc.
-# po wygranej, skreślenie po przegranej. Pod drukiem jeden przycisk (ArrowButton → `open_share_track`: Kurs udziałów,
+# po wygranej, skreślenie po przegranej. Zlecenie porzucone: też skreślenie i liczniki, ale bez Udziałów i bez
+# aneksu premii (autor 24.12.2026). Pod drukiem jeden przycisk (ArrowButton → `open_share_track`: Kurs udziałów,
 # potem wybór Kręgu). Dane tylko z payloadu `life_settled`
 # (= GameAPI.last_summary) – nic nie liczy. Wejście: czerń → tło → druk → przycisk. Gdy nad podsumowaniem stoi plansza
 # odblokowania postaci, wejście czeka na jej zamknięcie. Klik / Enter / Esc / Spacja w trakcie – od razu gotowy
@@ -21,8 +22,6 @@ const SHEET_POS := Vector2(1080, 48)
 const HEAD_ROW := Rect2(SummarySheet.TEXT_X, 23, SummarySheet.TEXT_W, 24)  # napisy na czerwonym pasku
 const TIME_CAP_Y := 83.0  # linie pisma (dół liter)
 const TIME_Y := 139.0
-const BEST := Rect2(540, 60, 176, 86)  # pieczątka rekordu; w poziomie – nad polem pieczątki firmy
-const BEST_TILT := -5.0
 const STAMP_TILT := -4.0
 const STAMP_PAD := 10.0
 ## Pole pieczątki po przegranej: `torn` – odcisk skreślenia (gra, autor 24.12.2026); próbki z sondy
@@ -50,10 +49,9 @@ const T_NOTE := [20, false]
 const T_AMOUNT := [28, true]
 const T_STAT := [36, true]
 const T_BIG := [58, true]
-## s na element raportu – cała kartka (z wygraną i rekordem) ok. 3 s
+## s na element raportu – cała kartka (z wygraną) ok. 3 s
 const SLOT_CAP_S := 0.12
 const SLOT_TIME_S := 0.55
-const SLOT_BEST_S := 0.26
 const SLOT_STAT_S := 0.08
 const SLOT_ROWS_S := 0.85  # wszystkie wiersze razem
 const SLOT_ROW_MAX_S := 0.2
@@ -121,7 +119,7 @@ func _ready() -> void:
 	_art.modulate.a = 0.0
 	page.add_child(_art)
 	_build_sheet(page)
-	_banner = ScreenBanner.attach(page, "UI_SUMMARY_WON" if _won() else "UI_SUMMARY_LOST")
+	_banner = ScreenBanner.attach(page, _banner_key())
 	_banner.modulate.a = 0.0
 	_build_next(page)
 	EventBus.screen_closed.connect(func(_p: Dictionary) -> void: _try_enter.call_deferred())
@@ -131,6 +129,17 @@ func _ready() -> void:
 
 func _won() -> bool:
 	return bool(summary.get("won", false))
+
+
+func _abandoned() -> bool:
+	return str(summary.get("outcome", "")) == LevelSystem.OUTCOME_ABANDONED
+
+
+## Trzy wyniki – trzy sztandary (`summary.outcome`).
+func _banner_key() -> String:
+	if _won():
+		return "UI_SUMMARY_WON"
+	return "UI_SUMMARY_ABANDONED" if _abandoned() else "UI_SUMMARY_LOST"
 
 
 ## Wejście rusza, gdy nad ekranem nie stoi plansza odblokowania postaci: tło wyłania się z czerni, potem sztandar
@@ -265,15 +274,10 @@ func _typed(text: String, st: Array, x: float, base: float, col := Pal.INK, righ
 	return l
 
 
-## Czas zlecenia od zera; rekord czasu poziomu (`new_best_time`) → pieczątka z koroną.
+## Czas zlecenia od zera.
 func _time() -> void:
 	_sheet.type([_typed(tr("UI_SUMMARY_TIME"), T_LABEL, SummarySheet.TEXT_X, TIME_CAP_Y)], SLOT_CAP_S)
 	_sheet.count(_typed("", T_BIG, SummarySheet.TEXT_X, TIME_Y), float(summary.get("time_s", 0.0)), _mmss, SLOT_TIME_S)
-	if not _won() or not bool(summary.get("new_best_time", false)):
-		return
-	var st := LevelPaper.stamp(BEST, BEST_TILT, &"stamp_record")
-	st.name = "RecordStamp"
-	_sheet.add_stamp(st, STAMP_WAIT_S, SLOT_BEST_S)
 
 
 ## Pole pieczątki skreślone piórem, w dole podpis maszynowy.
@@ -334,7 +338,8 @@ func _row(base: float, r: Dictionary, slot_s: float) -> void:
 
 
 func _total() -> void:
-	var num := _typed("+" + str(int(summary.get("scars_total", 0))), T_BIG, SummarySheet.TEXT_X, TOTAL_Y)
+	var n := int(summary.get("scars_total", 0))
+	var num := _typed("+%d" % n if n > 0 else "0", T_BIG, SummarySheet.TEXT_X, TOTAL_Y)
 	_sheet.type([_typed(tr("UI_TOTAL"), T_LABEL, SummarySheet.TEXT_X, TOTAL_CAP_Y), num], SLOT_TOTAL_S)
 	_total_num = num
 	_total_icon = _icon(SHARES, Rect2(Vector2(_after_total(num), TOTAL_Y - 54.0), SHARES_BIG))
@@ -347,7 +352,7 @@ func _after_total(num: Label) -> float:
 # --- aneks: postaw premię ---
 
 func _offer() -> Dictionary:
-	return summary.get("gamble", {})
+	return {} if _abandoned() else summary.get("gamble", {})
 
 
 func _build_annex(page: Control) -> void:

@@ -7,12 +7,18 @@ extends Control
 
 signal pressed
 
+## Odcisk, który zostaje na druku – JEDYNE miejsce wyboru: podbija dział umów, nie firma (autor 24.12.2026).
+## Propozycje (art/v3/gen_stamp_signs.py): teczka, spinacz z pieczęcią, podpis z datownikiem; dawny – `undevil_stamp`.
+const STAMPS: Array[StringName] = [&"stamp_staff_folder", &"stamp_staff_seal", &"stamp_staff_sign", &"undevil_stamp"]
+const STAMP := &"stamp_staff_folder"
 const HINT_PX := 32
 const HINT_OFF_PX := 26
 const PULSE_S := 1.4
 const GHOST_A := 0.2
 const TILT := -4.0
 const PAD := 15.0
+
+static var stamp_id := STAMP  # inna propozycja tylko z sondy (`--seal=`)
 
 var ready_to_stamp := false:
 	set(v):
@@ -34,7 +40,7 @@ func _init(r: Rect2) -> void:
 	_hint = LevelPaper.ink("", HINT_PX, Pal.SCAB, Rect2(Vector2(0, 4), r.size), HORIZONTAL_ALIGNMENT_CENTER)
 	_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	add_child(_hint)
-	imprint = LevelPaper.stamp(Rect2(Vector2.ZERO, r.size).grow(-PAD), TILT)
+	imprint = LevelPaper.stamp(Rect2(Vector2.ZERO, r.size).grow(-PAD), TILT, stamp_id)
 	add_child(imprint)
 	mouse_entered.connect(_point.bind(true))
 	mouse_exited.connect(_point.bind(false))

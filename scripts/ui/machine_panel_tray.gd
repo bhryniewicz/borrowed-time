@@ -1,7 +1,8 @@
 # MachinePanelTray – zasobnik kryształów panelu Maszyny (`mpanel_tray`): przegródka na każdy rodzaj kryształu z liczbą
-# sztuk i tabliczka z działaniem wskazanego (albo wziętego) kryształu w tej Maszynie. Klik w przegródkę = prośba
-# `picked`; panel decyduje, czy kryształ da się wziąć (`selected`), czy przegródka się szarpie (`deny`).
-# Dane dostaje gotowe – nic nie liczy.
+# sztuk i tabliczka z działaniem wskazanego kryształu w tej Maszynie. Od 27.12.2026 (autor) schowany: `open()` wysuwa go
+# spod dolnej krawędzi po kliku w oprawę na druku, `close()` chowa. Klik w przegródkę = prośba `picked`; panel osadza
+# kryształ albo przegródka się szarpie (`deny`). `locked` – otwarty dla zajętej oprawy: kamienie przygaszone, tabliczka
+# mówi, że kryształ siedzi na stałe. Dane dostaje gotowe – nic nie liczy.
 class_name MachinePanelTray
 extends Control
 
@@ -15,44 +16,37 @@ const GEM_AT := Vector2(6, 24)
 const PLATE := Rect2(504, 51, 282, 147)
 const HEAD := Rect2(42, 12, 720, 27)
 const COUNT_Y := 112.0
-const LIFT := 8.0
+const LIFT := 8.0  # wskazany kamień unosi się
+const HIDE_DY := 60.0
+const FADE_S := 0.16
 const TEXT_PX := 22
 const TEXT_MIN_PX := 16
-const SLIDE_S := 0.26
+const SLIDE_S := 0.24
 
-var selected := &"":
-	set(v):
-		if v == selected:
-			return
-		selected = v
-		_apply()
+var is_open := false
+var locked := false
 
 var _hover := &""
 var _family := &""
-var _accepts := true
 var _stock: Dictionary = {}
-var _usable: Dictionary = {}
 var _cells: Dictionary = {}  # id → Control przegródki
 var _gems: Dictionary = {}  # id → TextureRect
 var _text: Control
+var _at := Vector2.ZERO  # miejsce wysuniętego
 var _tw: Tween
 
 
 func _init() -> void:
 	name = "Tray"
 	size = SIZE
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	visible = false
+	mouse_filter = Control.MOUSE_FILTER_STOP  # klik w sam zasobnik go nie zamyka
 
 
-## `stock` – id → liczba, `usable` – id kryształów, które można teraz włożyć (klucze),
-## `accepts` – czy Maszyna ma oprawę (bez niej kamienie przygaszone, a tabliczka mówi dlaczego).
-func setup(family: StringName, stock: Dictionary, usable: Dictionary, accepts: bool) -> void:
-	_accepts = accepts
+## `stock` – id → liczba sztuk.
+func setup(family: StringName, stock: Dictionary) -> void:
 	_family = family
 	_stock = stock
-	_usable = usable
-	if selected != &"" and not usable.has(selected):
-		selected = &""
 	UiBits.clear(self)
 	_cells.clear()
 	_gems.clear()
@@ -92,7 +86,7 @@ func _cell(id: StringName, i: int) -> void:
 	c.name = "Crystal_%s" % id
 	c.position = CELL.position + Vector2(STEP * i, 0)
 	c.size = CELL.size
-	c.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	c.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if _usable(id) else Control.CURSOR_FORBIDDEN
 	c.draw.connect(_draw_cell.bind(c, id))
 	c.mouse_entered.connect(_point.bind(id, true))
 	c.mouse_exited.connect(_point.bind(id, false))
@@ -101,10 +95,10 @@ func _cell(id: StringName, i: int) -> void:
 		if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
 			picked.emit(id))
 	add_child(c)
-	var n := int(_stock.get(String(id), _stock.get(id, 0)))
+	var n := _count(id)
 	var gem := UiAssets.boxed(StringName("icon_crystal_%s" % id), GEM)
 	gem.position = GEM_AT
-	gem.modulate = Color.WHITE if n > 0 and _accepts else Color.WHITE.lerp(Pal.VOID, 0.75)
+	gem.modulate = Color.WHITE if _usable(id) else Color.WHITE.lerp(Pal.VOID, 0.75)
 	c.add_child(gem)
 	var l := UiBits.label("×%d" % n, &"LabelTitle", Pal.BONE if n > 0 else Pal.FLESH_DARK)
 	l.position = Vector2(0, COUNT_Y)
@@ -115,7 +109,17 @@ func _cell(id: StringName, i: int) -> void:
 	_gems[id] = gem
 
 
+func _count(id: StringName) -> int:
+	return int(_stock.get(String(id), _stock.get(id, 0)))
+
+
+func _usable(id: StringName) -> bool:
+	return _count(id) > 0 and not locked
+
+
 func _point(id: StringName, on: bool) -> void:
+	if not is_open:
+		return
 	if on:
 		_hover = id
 		AudioHub.play("ui_hover")
@@ -127,13 +131,13 @@ func _point(id: StringName, on: bool) -> void:
 func _apply() -> void:
 	for id: StringName in _cells:
 		(_cells[id] as Control).queue_redraw()
-		(_gems[id] as Control).position = GEM_AT - Vector2(0, LIFT if id == selected else 0.0)
+		(_gems[id] as Control).position = GEM_AT - Vector2(0, LIFT if id == _hover and _usable(id) else 0.0)
 	_fill_text()
 
 
 func _draw_cell(c: Control, id: StringName) -> void:
-	var col := Pal.BONE if id == selected else (Pal.FLESH if id == _hover else Color(Pal.VOID, 0.0))
-	if col.a > 0.0:
+	if id == _hover and not locked:
+		var col := Pal.BONE if _usable(id) else Pal.FLESH_DARK
 		c.draw_rect(Rect2(Vector2.ZERO, CELL.size).grow(-1.5), col, false, 3.0)
 
 
@@ -142,17 +146,16 @@ func _fill_text() -> void:
 	if _text == null:
 		return
 	UiBits.clear(_text)
-	var id := _hover if _hover != &"" else selected
 	var y := 8.0
 	var body := tr("UI_MPANEL_TRAY_HINT" if _any() else "UI_MPANEL_TRAY_EMPTY")
-	if not _accepts:
-		body = tr("UI_MPANEL_SOCKET_NEVER")
-	elif id != &"":
-		var l := UiBits.label(name_of(id), &"LabelTitle", Pal.BONE)
+	if locked:
+		body = tr("UI_MPANEL_TRAY_LOCKED")
+	elif _hover != &"":
+		var l := UiBits.label(name_of(_hover), &"LabelTitle", Pal.BONE)
 		l.position = Vector2(12, y)
 		_text.add_child(l)
 		y += 32.0
-		body = effect_of(id, _family)
+		body = effect_of(_hover, _family)
 	var r := Rect2(12, y, PLATE.size.x - 24, PLATE.size.y - y - 4)
 	_text.add_child(fitted(body, Pal.BONE_SHADE, r))
 
@@ -207,18 +210,55 @@ func deny(id: StringName) -> void:
 		LevelPaper.jolt(_cells[id])
 
 
-## Szuflada wysuwa się spod dolnej krawędzi.
-func enter(delay: float) -> void:
+## Miejsce wysuniętego zasobnika.
+func place(at: Vector2) -> void:
+	_at = at
+	if is_open and (_tw == null or not _tw.is_running()):
+		position = at
+
+
+## Szuflada wysuwa się spod dolnej krawędzi; `p_locked` – oprawa jest już zajęta.
+func open(p_locked: bool) -> void:
+	is_open = true
+	locked = p_locked
+	_hover = &""
+	setup(_family, _stock)
+	visible = true
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	_restart()
 	if Settings.reduce_motion:
+		position = _at
+		modulate.a = 0.0
+		_tw.tween_property(self, "modulate:a", 1.0, FADE_S)
 		return
-	var y := position.y
-	position.y = y + SIZE.y + 60.0
-	_tw = create_tween()
-	_tw.tween_property(self, "position:y", y, SLIDE_S).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT) \
-		.set_delay(delay)
+	modulate.a = 1.0
+	position = _at + Vector2(0, SIZE.y + HIDE_DY)
+	_tw.tween_property(self, "position:y", _at.y, SLIDE_S).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
-func settle(at: Vector2) -> void:
+func close() -> void:
+	if not is_open:
+		return
+	is_open = false
+	_hover = &""
+	_restart()
+	if Settings.reduce_motion:
+		_tw.tween_property(self, "modulate:a", 0.0, FADE_S)
+	else:
+		_tw.tween_property(self, "position:y", _at.y + SIZE.y + HIDE_DY, SLIDE_S).set_trans(Tween.TRANS_CUBIC) \
+			.set_ease(Tween.EASE_IN)
+	_tw.tween_callback(hide)
+
+
+func _restart() -> void:
 	if _tw != null:
 		_tw.kill()
-	position = at
+	_tw = create_tween()
+
+
+## Kamień `id` właśnie wyleciał: jedna sztuka mniej na liczniku (stan z gry przyjdzie po osadzeniu).
+func take(id: StringName) -> void:
+	_stock = _stock.duplicate()
+	_stock[String(id)] = _count(id) - 1
+	_hover = &""
+	setup(_family, _stock)

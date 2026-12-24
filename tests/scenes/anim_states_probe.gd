@@ -48,7 +48,6 @@ func _ready() -> void:
 			Settings.load_settings()
 	Settings.persist = false
 	if _cellar:
-		Settings.content_warning_seen = true
 		Save.enabled = false
 		add_child(MAIN.instantiate())
 		_start_life.call_deferred()

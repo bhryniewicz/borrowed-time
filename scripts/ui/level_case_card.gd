@@ -1,10 +1,9 @@
 # LevelCaseCard – teczka jednego Kręgu na tablicy Kręgów (wybór poziomu, krok 1; wybór i uwagi autora 22.12.2026).
 # Dane: wpis `levels.circles[]` ze snapshotu. Każdy Krąg ma swój znak (gen_level_cases.py: GLYPHS).
-# Otwarta: ciemne pole z dużym znakiem Kręgu, nazwa ze znakiem odbitym tuszem i zdanie; bez numeru Kręgu, nazwy firmy
+# Teczka: ciemne pole z dużym znakiem Kręgu, nazwa ze znakiem odbitym tuszem i zdanie; bez numeru Kręgu, nazwy firmy
 # i stanu poziomów. Krąg zrobiony (`done`): pole przygasa, a na nim odcisk `undevil_stamp`.
-# Zamknięta: w cieniu, związana sznurkiem, na węźle lakowa pieczęć z tym samym znakiem; warunek w dymku po wskazaniu.
-# Wskazanie (`point` – klawiatura, pad, mysz): otwarta unosi się i wysuwa dokument, zamknięta trochę się rozjaśnia.
-# Klik / `activate`: `picked` albo szarpnięcie zamkniętej teczki. Grafiki: `level_case_*` (art/v3/gen_level_cases.py).
+# Wskazanie (`point` – klawiatura, pad, mysz): teczka unosi się i wysuwa dokument. Klik / `activate`: `picked`.
+# Wszystkie teczki są otwarte od startu (autor 24.12.2026). Grafiki: `level_case_*` (art/v3/gen_level_cases.py).
 class_name LevelCaseCard
 extends Control
 
@@ -29,52 +28,38 @@ const MARK_DEG := -8.0
 const MARK_GAP := 10.0
 const STAMP_DEG := -7.0
 const STAMP_SHADE := 0.62  # pole pod pieczątką
-const SEAL := 128.0  # grafika z marginesem, sama pieczęć ok. 92 px
-const SEAL_C := Vector2(170, 200)  # węzeł (gen_level_cases.py: KNOT)
-const SEAL_DIM := 0.6  # pieczęć przygasa słabiej niż teczka
-const DIM: Array[float] = [0.56, 0.38]  # zamknięta: spoczynek, wskazana
 const LIFT := 12.0
 const MOVE_S := 0.2
 const SHADOW_A := 0.75
 
 var circle := 1
-var open := false
 var _body: Control
 var _shadow: TextureRect
 var _doc: Control
 var _cover: Control
-var _dark: Control  # to, co przyciemnia zamknięcie (bez pieczęci)
-var _seal: TextureRect
-var _tip: Control
 var _pointed := false
 var _tw: Tween
 
 
-## `c` – {circle, name_key, desc_key?, unlocked, done, levels:[{level, state, unlock_why}]}.
+## `c` – {circle, name_key, desc_key?, done}.
 func setup(c: Dictionary) -> void:
 	circle = int(c.get("circle", 1))
-	open = bool(c.get("unlocked", false))
 	name = "Case_%d" % circle
 	size = SIZE
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if open else Control.CURSOR_ARROW
+	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_shadow = LevelPaper.art(UiAssets.texture(&"level_case_shadow", Vector2i(404, 452)),
 		Rect2(Vector2.ONE * -SHADOW_M, SIZE + Vector2.ONE * SHADOW_M * 2.0))
 	_shadow.modulate.a = SHADOW_A
 	add_child(_shadow)
 	_body = _layer(self)
-	if open:
-		_build_open(c)
-	else:
-		_build_sealed(c)
+	_build(c)
 	mouse_entered.connect(func() -> void: hovered.emit(circle, true))
 	mouse_exited.connect(func() -> void: hovered.emit(circle, false))
 	_apply(false)
 
 
-# --- otwarta ---
-
-func _build_open(c: Dictionary) -> void:
+func _build(c: Dictionary) -> void:
 	_add_board(_body, "back")
 	_doc = LevelPaper.backing(&"level_case_doc", DOC.size)
 	_doc.name = "Doc"
@@ -118,22 +103,6 @@ func _add_mark() -> void:
 	_cover.add_child(m)
 
 
-# --- zamknięta ---
-
-func _build_sealed(c: Dictionary) -> void:
-	_dark = _layer(_body)
-	_add_board(_dark, "sealed")
-	_seal = LevelPaper.art(UiAssets.texture(StringName("level_case_seal_%d" % circle), Vector2i(128, 128)),
-		Rect2(SEAL_C - Vector2.ONE * SEAL * 0.5, Vector2.ONE * SEAL))
-	_seal.name = "Seal"
-	_body.add_child(_seal)
-	var levels: Array = c.get("levels", [])
-	if not levels.is_empty():
-		_tip = LevelPaper.tip(LevelPaper.why((levels[0] as Dictionary).get("unlock_why", {})), 300.0)
-		_tip.position = Vector2(20, SEAL_C.y + SEAL * 0.5 + 4)
-		_body.add_child(_tip)
-
-
 # --- klocki ---
 
 func _layer(parent: Node) -> Control:
@@ -166,8 +135,6 @@ func point(on: bool) -> void:
 	_pointed = on
 	if on:
 		AudioHub.play("ui_hover")
-	if _tip != null:
-		_tip.visible = on
 	_apply(true)
 
 
@@ -175,20 +142,11 @@ func point(on: bool) -> void:
 func _apply(animate: bool) -> void:
 	var calm := Settings.reduce_motion
 	var move := _pointed and not calm
-	var goal := {}
-	if open:
-		goal = {
-			"_body:position:y": -LIFT if move else 0.0,
-			"_shadow:position": Vector2(5, 8) * (2.2 if move else 1.0) - Vector2.ONE * SHADOW_M,
-			"_doc:position:y": DOC.position.y - LevelPaper.TEX_M - (DOC_OUT if _pointed else 0.0),
-		}
-	else:
-		var dim := DIM[1 if _pointed else 0]
-		goal = {
-			"_shadow:position": Vector2(5, 8) - Vector2.ONE * SHADOW_M,
-			"_dark:modulate": LevelPaper.shade(dim),
-			"_seal:modulate": LevelPaper.shade(dim * SEAL_DIM),
-		}
+	var goal := {
+		"_body:position:y": -LIFT if move else 0.0,
+		"_shadow:position": Vector2(5, 8) * (2.2 if move else 1.0) - Vector2.ONE * SHADOW_M,
+		"_doc:position:y": DOC.position.y - LevelPaper.TEX_M - (DOC_OUT if _pointed else 0.0),
+	}
 	if _tw != null:
 		_tw.kill()
 	var tween := animate and not calm and is_inside_tree()
@@ -203,13 +161,10 @@ func _apply(animate: bool) -> void:
 			node.set_indexed(prop, goal[key])
 
 
-## Otwiera teczkę; zamknięta – odmowa.
+## Otwiera teczkę.
 func activate() -> void:
-	if open:
-		AudioHub.play("ui_click")
-		picked.emit(circle)
-	else:
-		LevelPaper.jolt(_body)
+	AudioHub.play("ui_click")
+	picked.emit(circle)
 
 
 func _gui_input(e: InputEvent) -> void:

@@ -2,10 +2,11 @@
 # przykładowymi (jak payload `life_settled`), bez rozgrywki. Bez zapisu Meta i ustawień.
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/life_summary_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 40 -- \
-#   [--locale=pl] [--motion=reduced] [--rows=N] [--won=1] [--best=1]
+#   [--locale=pl] [--motion=reduced] [--rows=N] [--won=1] [--abandoned=1]
 #   [--done=1] [--quit=<s>]
 #   [--center=1]
-#   --rows – ile wierszy premii (1..4, domyślnie 4); --won=1 – po wygranej (pieczątka); --best=1 – rekord czasu
+#   --rows – ile wierszy premii (1..4, domyślnie 4); --won=1 – po wygranej (pieczątka); --abandoned=1 –
+#   porzucone (bez wierszy i Udziałów)
 #   --done=1 – od razu gotowy ekran; --quit – wyjście po s sekundach
 #   [--fail-stamp=none|torn|void] – pole pieczątki po przegranej (gra = torn, reszta to próbki)
 #   [--gamble=1 --pick=take|stake --result=win|lose] – aneks „postaw premię” (oferta z danych
@@ -28,7 +29,7 @@ func _ready() -> void:
 	var pick := ""
 	var result := "win"
 	var n := ROWS.size()
-	var best := false
+	var abandoned := false
 	var done := false
 	var won := false
 	var center := false
@@ -43,8 +44,9 @@ func _ready() -> void:
 			n = clampi(int(v), 1, ROWS.size())
 		elif a == "--won=1":
 			won = true
-		elif a == "--best=1":
-			best = true
+		elif a == "--abandoned=1":
+			abandoned = true
+			n = 0
 		elif a == "--done=1":
 			done = true
 		elif a.begins_with("--fail-stamp="):
@@ -73,7 +75,8 @@ func _ready() -> void:
 		LifeSummaryScreen.mock_gamble = func(stake: bool) -> Dictionary:
 			return {"accepted": stake, "won": result == "win"}
 	var s := SCREEN.instantiate() as LifeSummaryScreen
-	s.setup({"reason": "level_closed" if won else "sand_out", "won": won, "new_best_time": best, "circle": 1,
+	var reason := "level_closed" if won else ("abandoned" if abandoned else "sand_out")
+	s.setup({"reason": reason, "outcome": LevelSystem.OUTCOME_ABANDONED if abandoned else "", "won": won, "circle": 1,
 		"level": 1, "time_s": 872.0, "scar_rows": rows, "scars_total": total, "kills": 128,
 		"machines_built": 5, "gamble": offer})
 	add_child(s)

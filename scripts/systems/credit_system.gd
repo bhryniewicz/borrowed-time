@@ -116,7 +116,8 @@ func term(id: String) -> Dictionary:
 	return {}
 
 
-## Krysztal do oddania: crystal_id z danych albo (puste) najtanszy w `stock` – najnizsza rzadkosc, remis – id. &"" = brak.
+## Krysztal do oddania: crystal_id z danych albo (puste) najtanszy w `stock` – najnizsza rzadkosc,
+## remis – id. &"" = brak.
 func _crystal_for(t: Dictionary, stock: Dictionary) -> StringName:
 	var need := int(t.get("amount", 1))
 	var fixed := StringName(str(t.get("crystal_id", "")))

@@ -1,80 +1,102 @@
-# FloorSign – podpis piętra na polu gry (makieta 24.12.2026): pas otwiera się, napis wjeżdża z lewej, stoi i wyjeżdża
-# w prawo. `play("Piętro −2", "Czyściec")` → `finished`. Nie zatrzymuje myszy ani piasku. „Ogranicz ruch” – bez jazdy.
+# FloorSign – podpis lokacji przy wejściu na piętro (24.12.2026): na chwilę u góry pola gry, pośrodku pola (prawy
+# panel odsłonięty) – pojawia się, stoi HOLD_S i znika. Nie zatrzymuje piasku ani myszy; pod przejściem między ekranami
+# czeka, aż przejście się skończy. Wygląd: LOOK – `a` sam napis (FloorSignPlain), `b` malowany sztandar
+# (FloorSignBanner), `c` druk firmowy na pinezce (FloorSignPaper).
+# Start życia sam zgłasza pierwszą lokację (piętro −1 + nazwa Kręgu); `announce(n, nazwa)` – inne piętro (wygrywa
+# ostatnie zgłoszenie). „Ogranicz ruch”: samo przenikanie.
 class_name FloorSign
 extends Control
 
 signal finished
 
-const HEIGHT := 212.0
-const IN_S := 0.4
-const HOLD_S := 1.7
-const OUT_S := 0.3
-const SLIDE := 260.0
-const DIM_A := 0.88
-const LINE_W := 4.0
-const LINE_PX := 34
-const NAME_PX := 96
+const LOOK := &"b"  # domyślny wariant
+const FIRST_FLOOR := 1
+const HOLD_S := 2.0
+const FADE_S := 0.25  # „Ogranicz ruch”
+
+static var look := LOOK  # sonda: --title=a|b|c
 
 var _t := -1.0
-var _band: Control
-var _text: VBoxContainer
-var _line: Label
-var _name: Label
+var _next: Array = []  # [numer piętra, nazwa] czekające na koniec przejścia
+var _view: FloorSignLook
+
+
+## Podpis nad zawartością pola gry.
+static func attach(field: Control) -> FloorSign:
+	var s := FloorSign.new()
+	s.name = "FloorSign"
+	field.add_child(s)
+	return s
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_band = Control.new()
-	_band.clip_contents = true
-	_band.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_band.draw.connect(_draw_band)
-	add_child(_band)
-	_text = UiBits.vbox(0)
-	_line = ChoiceFullscreen.head_label("", LINE_PX, Pal.FLESH)
-	_name = ChoiceFullscreen.head_label("", NAME_PX, Pal.BONE)
-	_text.add_child(_line)
-	_text.add_child(_name)
-	_band.add_child(_text)
-	visible = false
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	EventBus.life_started.connect(func(p: Dictionary) -> void:
+		announce(FIRST_FLOOR, LevelPaper.circle_name("UI_CIRCLE_TITLE_%d" % int(p.get("circle", 1)))))
+	EventBus.run_loaded.connect(func(_p: Dictionary) -> void: clear())
 
 
-func play(line: String, title: String) -> void:
-	_line.text = line
-	_name.text = title
-	_t = 0.0
-	visible = true
-	_place()
+func announce(floor_no: int, title: String) -> void:
+	clear()
+	_next = [floor_no, title]
+
+
+func clear() -> void:
+	_next = []
+	_t = -1.0
+	if _view != null:
+		_view.queue_free()
+		_view = null
 
 
 func _process(delta: float) -> void:
+	if not _next.is_empty() and not SceneTransition3D.covering(get_tree()):
+		_play(_next[0], _next[1])
+		return
 	if _t < 0.0:
 		return
 	_t += delta
-	if _t >= IN_S + HOLD_S + OUT_S:
-		_t = -1.0
-		visible = false
+	if _t >= _in_s() + HOLD_S + _out_s():
+		clear()
 		finished.emit()
 		return
 	_place()
 
 
+func _play(floor_no: int, title: String) -> void:
+	clear()
+	_view = _new_look()
+	add_child(_view)
+	_view.setup("−%d" % floor_no, title)
+	_t = 0.0
+	if _view.sound() != "" and not Settings.reduce_motion:
+		AudioHub.play(_view.sound())
+	_place()
+
+
+static func _new_look() -> FloorSignLook:
+	match look:
+		&"a":
+			return FloorSignPlain.new()
+		&"c":
+			return FloorSignPaper.new()
+	return FloorSignBanner.new()
+
+
 func _place() -> void:
-	var into := 1.0
-	var out := 0.0
-	if not Settings.reduce_motion:
-		into = 1.0 - pow(1.0 - clampf(_t / IN_S, 0.0, 1.0), 3.0)
-		out = pow(clampf((_t - IN_S - HOLD_S) / OUT_S, 0.0, 1.0), 2.0)
-	var h := roundf(HEIGHT * into * (1.0 - out))
-	_band.position = Vector2(0, roundf((size.y - h) * 0.5))
-	_band.size = Vector2(size.x, h)
-	_text.size.x = size.x
-	_text.position = Vector2(roundf(SLIDE * (into - 1.0 + out)), roundf((h - _text.get_minimum_size().y) * 0.5))
-	_text.modulate.a = into * (1.0 - out)
-	_band.queue_redraw()
+	var into := clampf(_t / _in_s(), 0.0, 1.0)
+	var out := clampf((_t - _in_s() - HOLD_S) / _out_s(), 0.0, 1.0)
+	_view.position = Vector2(roundf((size.x - _view.size.x) * 0.5), _view.top())
+	if Settings.reduce_motion:
+		_view.modulate.a = into * (1.0 - out)
+		return
+	_view.pose(into, out)
 
 
-func _draw_band() -> void:
-	var s := _band.size
-	_band.draw_rect(Rect2(Vector2.ZERO, s), Color(Pal.VOID_DEEP, DIM_A))
-	for y: float in [0.0, s.y - LINE_W]:
-		_band.draw_rect(Rect2(0, y, s.x, LINE_W), Pal.BLOOD)
+func _in_s() -> float:
+	return FADE_S if Settings.reduce_motion else _view.in_s()
+
+
+func _out_s() -> float:
+	return FADE_S if Settings.reduce_motion else _view.out_s()

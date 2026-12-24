@@ -1,8 +1,7 @@
 extends GutTest
-# 23.12.2026: ekrany w stylu menu głównego (MenuPlateScreen) – ostrzeżenie 18+, twórcy, druk porzucenia (AbandonForm).
+# 23.12.2026: ekrany w stylu menu głównego (MenuPlateScreen) – twórcy, druk porzucenia (AbandonForm).
 # Bez okien-ramek, a klawiatura działa jak dotąd: Enter = wybrana pozycja, Esc = powrót.
 
-const WARNING := preload("res://scenes/screens/menu/content_warning.tscn")
 const CREDITS := preload("res://scenes/screens/menu/credits.tscn")
 
 
@@ -17,18 +16,6 @@ func after_each() -> void:
 	Settings.reset()
 
 
-func test_warning_has_one_item_that_sets_flag() -> void:
-	var s := WARNING.instantiate() as ContentWarningScreen
-	add_child_autofree(s)
-	await wait_process_frames(2)
-	_no_windows(s)
-	assert_eq(s.find_children("*", "MenuTextButton", true, false).size(), 1, "jedna pozycja")
-	assert_true((s.get_node(^"Plate/Ok") as Control).has_focus())
-	assert_false(Settings.content_warning_seen)
-	_key(KEY_ENTER)
-	assert_true(Settings.content_warning_seen, "ROZUMIEM ustawia flagę")
-
-
 func test_credits_lists_entries() -> void:
 	var s := CREDITS.instantiate() as CreditsScreen
 	add_child_autofree(s)
@@ -38,6 +25,18 @@ func test_credits_lists_entries() -> void:
 	for line: String in CreditsScreen.FONT_LINES:
 		assert_has(texts, line)
 	assert_true((s.get_node(^"Plate/Back") as Control).has_focus())
+
+
+## Sztandar i lista razem na środku ekranu w pionie.
+func test_credits_block_is_centered() -> void:
+	var s := CREDITS.instantiate() as CreditsScreen
+	add_child_autofree(s)
+	await wait_process_frames(2)
+	var top := s._title.position.y
+	var bottom := s._scroll.position.y + s._scroll.size.y
+	assert_gte(top, CreditsScreen.TOP_MIN)
+	if top > CreditsScreen.TOP_MIN:
+		assert_almost_eq((top + bottom) * 0.5, CreditsScreen.DESIGN.y * 0.5, 1.0)
 
 
 func test_abandon_back() -> void:

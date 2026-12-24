@@ -1,9 +1,9 @@
-# Zrzuty kontrolne M12 (Grafik): ostrzeżenie, menu główne, ustawienia, pauza, credits, podświetlenie
+# Zrzuty kontrolne M12 (Grafik): menu główne, ustawienia, pauza, credits, podświetlenie
 # samouczka – NA PRAWDZIWYM STANIE: gra (main.tscn) + Settings/Meta ustawione przed startem (bez zapisu pliku
 # ustawień) + akcje GameAPI. Zapis życia (menu_save) – tylko z osobnym HOME (user:// w scratchpadzie).
 # Użycie: HOME=<scratch>/home godot --path . res://tests/scenes/m12_menu_probe.tscn --write-movie <out>.png \
 #   --fixed-fps 5 --quit-after 14 -- --state=<stan> [--locale=pl] [--motion=reduced]
-# Stany: warning, warning_pick (wybrana krew ograniczona), menu, menu_save (zapisane
+# Stany: menu, menu_save (zapisane
 #   życie, 3 Kręgi), confirm (BEGIN przy zapisie), settings_game|video|audio|controls, pause, pause_decision
 #   (otwarta decyzja – MAIN MENU zablokowane), pause_tip (to samo, kursor nad
 #   zablokowaną pozycją), corner (menu w rogu: najechanie, klik, góra/dół, Esc), center (menu na
@@ -27,7 +27,6 @@ func _ready() -> void:
 		elif a == "--motion=reduced":
 			Settings.reduce_motion = true
 	Settings.persist = false
-	Settings.content_warning_seen = not _state.begins_with("warning")
 	Save.enabled = _state in ["menu_save", "confirm"]
 	Save.clear_run(&"test")
 	Meta.reset()
@@ -44,8 +43,6 @@ func _after() -> void:
 		await _pause_shots()
 		return
 	match _state:
-		"warning_pick":
-			_key(KEY_RIGHT)
 		"menu_save", "confirm":
 			await _start_life()
 			await _wait(1.0)

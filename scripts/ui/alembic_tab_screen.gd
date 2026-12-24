@@ -32,10 +32,10 @@ const ROMAN: Array[String] = ["I", "II", "III"]
 ## kocioł → indeks przegrody w alembic-room.json (slots: lewa, środek, prawa)
 const SLOT_OF: Array[int] = [1, 0, 2]
 const STORE_M := 24.0  # magazyn: odstęp od prawej krawędzi pola; górna krawędź na linii tkaniny sztandaru
+const CLOTH_TOP := 8.0  # malowany sztandar (BannerCloth): od góry węzła do widocznej krawędzi tkaniny
 const LIVE_S := 0.25
 const SND_BUBBLE := "alembic_bubble_loop"  # bulgot w tle – cały czas na tym ekranie (głośność, wyciszenie: audio.json)
 
-static var _cloth_top := -1.0
 
 var _field: Control
 var _stage: Control  # scena przesuwana przy wstrząsie
@@ -46,7 +46,7 @@ var _slots: Array[AlembicSlot] = []
 var _geo: Dictionary = {}
 var _al: Dictionary = {}
 var _acts: Array = []
-var _chambers: Array = []  # znormalizowane: {idx, state, progress, eta_s}
+var _chambers: Array = []  # znormalizowane: {idx, state, result, progress}
 var _live_t := 0.0
 var _dirty := false
 var _unlock: AlembicUnlock = null
@@ -132,7 +132,7 @@ func _process(delta: float) -> void:
 	_live_t -= delta
 	if _live_t <= 0.0:
 		_live_t = LIVE_S
-		# sam postęp i `m:ss` (zmiana stanu przychodzi zdarzeniem)
+		# sam postęp (zmiana stanu przychodzi zdarzeniem)
 		if _chambers.any(func(ch: Dictionary) -> bool: return ch["state"] == "brewing"):
 			_read_chambers_live()
 			for ch: Dictionary in _chambers:
@@ -155,7 +155,7 @@ func shake(px: float) -> void:
 
 # --- dane -----------------------------------------------------------------------------------------------------------
 
-## Postęp komór ze snapshotu (licznik warzenia) – bez akcji.
+## Postęp komór ze snapshotu – bez akcji.
 func _read_chambers_live() -> void:
 	if not Run.is_alive:
 		return
@@ -180,9 +180,9 @@ func _read_chambers() -> void:
 			st = "brewing"
 		_chambers.append({"idx": int(c.get("idx", c.get("index", i))), "state": st,
 			"result": str(c.get("result", "")),
-			"progress": float(c.get("progress", 0.0)), "eta_s": float(c.get("eta_s", c.get("left_s", 0.0)))})
+			"progress": float(c.get("progress", 0.0))})
 	while _chambers.size() < CHAMBERS:
-		_chambers.append({"idx": _chambers.size(), "state": "locked", "result": "", "progress": 0.0, "eta_s": 0.0})
+		_chambers.append({"idx": _chambers.size(), "state": "locked", "result": "", "progress": 0.0})
 	if _chambers.size() > CHAMBERS:
 		_chambers.resize(CHAMBERS)
 
@@ -237,18 +237,7 @@ func _fill_store() -> void:
 	for key in results:
 		counts[key] = Run.crystal_count(StringName(key))
 	_store.fill(results, counts)
-	_store.position = Vector2(_field.size.x - STORE_M - _store.size.x, _banner.position.y + cloth_top()).round()
-
-
-## Górna krawędź widocznej tkaniny sztandaru (px ekranu od jego pozycji; grafika ma nad nią przezroczysty zapas).
-static func cloth_top() -> float:
-	if _cloth_top < 0.0:
-		_cloth_top = 0.0
-		if UiAssets.has(ScreenBanner.ID_MID):
-			var img := UiAssets.texture(ScreenBanner.ID_MID).get_image()
-			if img != null and not img.is_empty():
-				_cloth_top = roundf(img.get_used_rect().position.y * ScreenBanner.SCALE)
-	return _cloth_top
+	_store.position = Vector2(_field.size.x - STORE_M - _store.size.x, _banner.position.y + CLOTH_TOP).round()
 
 
 func _add_crystal(to: Array[String], id: String) -> void:

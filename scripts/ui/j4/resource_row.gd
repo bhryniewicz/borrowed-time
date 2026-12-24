@@ -68,7 +68,7 @@ func _make_col(key: StringName, icon: StringName, name_key: String, r: Rect2) ->
 	box.set_meta(&"name_key", name_key)
 	var ic := TextureRect.new()
 	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_fit_icon(ic, icon)
+	fit_icon(ic, icon, ICON_H)
 	ic.visible = not _baked  # v6 do 18.12: ikony walut w ramie
 	box.add_child(ic)
 	var l := UiBits.label("0", &"LabelTitle", Pal.BONE_SHADE)
@@ -84,8 +84,8 @@ func _make_col(key: StringName, icon: StringName, name_key: String, r: Rect2) ->
 	return {"box": box, "icon": ic, "label": l}
 
 
-## Ikona przycięta do widocznego rysunku i przeskalowana do wysokości ICON_H (filtr z manifestu).
-func _fit_icon(ic: TextureRect, id: StringName) -> void:
+## Ikona przycięta do widocznego rysunku i przeskalowana do wysokości `h` (filtr z manifestu; także ReelBonusLower).
+static func fit_icon(ic: TextureRect, id: StringName, h: float) -> void:
 	var tex := UiAssets.texture(id)
 	var used := Rect2(tex.get_image().get_used_rect()) if tex != null else Rect2()
 	if used.size.y <= 0.0:
@@ -97,7 +97,7 @@ func _fit_icon(ic: TextureRect, id: StringName) -> void:
 	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	ic.stretch_mode = TextureRect.STRETCH_SCALE
 	UiAssets.apply_filter(ic, id)
-	ic.custom_minimum_size = Vector2(roundf(used.size.x * ICON_H / used.size.y), ICON_H)
+	ic.custom_minimum_size = Vector2(roundf(used.size.x * h / used.size.y), h)
 	ic.size = ic.custom_minimum_size
 
 
@@ -123,6 +123,11 @@ func release(key: StringName, n: int) -> void:
 	if not Settings.reduce_motion:
 		_bump[key] = 0.0
 	_dirty = true
+
+
+## Ilość waluty `key` do pokazania (bez wygranej, która jeszcze nie doleciała).
+func shown(key: StringName) -> int:
+	return maxi(0, (Run.blood if key == &"blood" else Run.souls) - int(_held.get(key, 0)))
 
 
 func clear_held() -> void:
@@ -157,8 +162,8 @@ func souls_anchor() -> Vector2:
 
 func refresh() -> void:
 	var snap := Run.snapshot() if Run.is_alive else {}
-	var blood := maxi(0, Run.blood - int(_held[&"blood"]))
-	var souls := maxi(0, Run.souls - int(_held[&"souls"]))
+	var blood := shown(&"blood")
+	var souls := shown(&"souls")
 	_set_col(&"blood", UiBits.short_num(blood))
 	_set_col(&"souls", UiBits.short_num(souls))
 	_set_col(&"slots", str(Run.slots_used))  # autor 18.12: sama liczba zajętych; limit w podpowiedzi

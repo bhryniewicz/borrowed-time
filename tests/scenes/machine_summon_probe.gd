@@ -102,7 +102,7 @@ func _buy_in_tab(m: StringName, seq: bool, slow := 1.0) -> void:
 		push_error("machine_summon_probe: BUILD niedostępny dla %s" % m)
 		return
 	var before := Run.machines.instances.size()
-	(ms.find_child("Build", true, false) as BaseButton).pressed.emit()  # 23.12.2026: pieczątka w panelu Maszyny
+	ms.build(m)  # 26.12.2026: pole ZBUDUJ w spisie
 	var t := 0.0
 	while Run.machines.instances.size() == before and t < 3.0:
 		await get_tree().process_frame

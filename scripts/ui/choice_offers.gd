@@ -5,6 +5,7 @@ extends RefCounted
 
 const PERK_ICON := "perk_pick_icon_"  # dokładniejszy zestaw ikon perków
 const PHOTO_CUT := Rect2(0.025, 0.03, 0.95, 0.94)  # odbitka `form_photo_*` bez ramki i zszywek
+const SHACKLE_STAMP := &"stamp_control_paper"  # karę podbija kontroler, nie firma (autor 24.12.2026)
 const ICON_CUT := Rect2(0.07, 0.14, 0.86, 0.715)  # ikona Kajdan bez ramki kafla, na wysokość obiektu
 
 
@@ -43,8 +44,7 @@ static func survivor_head(line: String) -> Dictionary:
 ## `o` – opcja z SurvivorOptions.
 static func survivor(o: Dictionary) -> Dictionary:
 	return {"key": o["key"], "doc": _t("UI_FATE_NO_FMT"), "name": o["name"], "desc": o["desc"],
-		"photo": "form_photo_%s" % str(o["photo"]), "cut": PHOTO_CUT, "enabled": o["enabled"],
-		"why_text": o["why_text"]}
+		"photo": "form_photo_%s" % str(o["photo"]), "cut": PHOTO_CUT, "enabled": o["enabled"]}
 
 
 # --- nieprawidłowości (Kajdany z progu fali i po kontroli) ---
@@ -58,5 +58,6 @@ static func shackles() -> Array:
 	var out: Array = []
 	for c: Dictionary in (ShackleBits.shackle_state().get("offer", {}) as Dictionary).get("cards", []):
 		out.append({"key": str(c.get("id", "")), "doc": _t("UI_DECREE_NO_FMT"), "name": ShackleBits.shackle_name(c),
-			"desc": ShackleBits.shackle_desc(c), "photo": String(ShackleBits.icon_id(c)), "cut": ICON_CUT})
+			"desc": ShackleBits.shackle_desc(c), "photo": String(ShackleBits.icon_id(c)), "cut": ICON_CUT,
+			"stamp": SHACKLE_STAMP})
 	return out

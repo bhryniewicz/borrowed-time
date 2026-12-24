@@ -46,7 +46,7 @@ func test_first_start_opens_select() -> void:
 func test_new_life_starts_on_target_level() -> void:
 	Meta.levels_closed = ["1:1"] as Array[String]
 	Meta.last_circle = 1
-	Meta.last_level = 2
+	Meta.last_level = 1  # ostatnio grany juz zaliczony – start na nastepnym
 	GameAPI.enter_main_menu()
 	var r := GameAPI.decide({"id": "next_life"})
 	assert_eq(r["result"]["screen"], "character_select")
@@ -118,7 +118,7 @@ func test_optional_levels_flow_to_life() -> void:
 	GameAPI.decide({"id": "choose_level", "params": {"circle": 1, "level": 2}})
 	var saved: Dictionary = JSON.parse_string(JSON.stringify(Meta.to_dict()))
 	Meta.load_from_dict(saved)
-	assert_eq([Meta.last_circle, Meta.last_level], [1, 2], "wybrany poziom przetrwa zapis Meta")
+	assert_eq([Meta.last_circle, Meta.last_level], [1, 2], "wybrany poziom zapisany w Meta")
 	var rec := EventRecorder.new(["character_selected", "level_selected"])
 	var b := GameAPI.decide({"id": "choose_character", "params": {"character": "butcher"}})
 	rec.stop()
@@ -141,11 +141,29 @@ func test_choose_locked_rejected() -> void:
 	assert_eq(r["result"]["why_disabled"], CharacterSystem.WHY_LOCKED)
 
 
-func test_choose_locked_level_rejected() -> void:
-	var r := GameAPI.decide({"id": "choose_level", "params": {"circle": 1, "level": 2}})
+func test_choose_unknown_level_rejected() -> void:
+	var r := GameAPI.decide({"id": "choose_level", "params": {"circle": 1, "level": 9}})
 	assert_false(r["ok"])
-	assert_eq(r["result"]["why_disabled"], String(LevelSystem.WHY_LOCKED_LEVEL))
-	assert_eq(Meta.last_level, 1)
+	assert_eq(GameAPI.chosen_level, {})
+
+
+## Jawny wybor z akt powtarza zaliczony poziom; dotyczy jednego zycia, potem znowu nastepny niezaliczony.
+func test_choose_level_repeats_closed_once() -> void:
+	Meta.levels_closed = ["1:1", "1:2"] as Array[String]
+	assert_true(GameAPI.decide({"id": "choose_level", "params": {"circle": 1, "level": 1}})["ok"])
+	GameAPI.decide({"id": "choose_character", "params": {"character": "condemned"}})
+	assert_eq([Run.circle, Run.level], [1, 1])
+	GameAPI.end_life(LevelSystem.REASON_CLOSED)
+	GameAPI.decide({"id": "next_life"})
+	GameAPI.decide({"id": "choose_character", "params": {"character": "condemned"}})
+	assert_eq([Run.circle, Run.level], [1, 3])
+
+
+func test_leaving_selection_drops_chosen_level() -> void:
+	GameAPI.decide({"id": "choose_level", "params": {"circle": 4, "level": 2}})
+	assert_eq(LevelSystem.target(), {"circle": 4, "level": 2})
+	GameAPI.decide({"id": "back_from_characters"})
+	assert_eq(LevelSystem.target(), {"circle": 1, "level": 1})
 
 
 func test_new_badge_until_played() -> void:

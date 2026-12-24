@@ -340,21 +340,15 @@ signal level_selected(payload: Dictionary)
 ## Wszystkie fale przeszly (rozliczenie): {circle, level, first, waves, time_s}.
 @warning_ignore("unused_signal")
 signal level_closed(payload: Dictionary)
-## Nowy poziom tego samego Kregu: {circle, level}.
-@warning_ignore("unused_signal")
-signal level_unlocked(payload: Dictionary)
 ## Wszystkie poziomy Kregu zamkniete (cala teczka): {circle}.
 @warning_ignore("unused_signal")
 signal circle_done(payload: Dictionary)
 ## Obrazek teczki Kregu namalowany pierwszy raz: {circle}.
 @warning_ignore("unused_signal")
 signal circle_seen(payload: Dictionary)
-## Druk odblokowanego poziomu namalowany pierwszy raz: {circle, level}.
+## Druk poziomu namalowany pierwszy raz: {circle, level}.
 @warning_ignore("unused_signal")
 signal level_seen(payload: Dictionary)
-## Nastepny Krag otwarty (plansza circle_unlock): {circle}.
-@warning_ignore("unused_signal")
-signal circle_unlocked(payload: Dictionary)
 
 # M12 – menu, zapis zycia w toku (API.md §3.m12)
 @warning_ignore("unused_signal")

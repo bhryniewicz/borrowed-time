@@ -211,7 +211,7 @@ func _draw() -> void:
 	# ikona w łuku (środek nieco poniżej środka łuku – szpic u góry), skala całkowita
 	var open := active and not disabled and not _signal.hopping()
 	var sig := (fresh and not disabled) or open or _signal.hopping()
-	var icon := StringName("panel_tab_%s" % tab) if open else icon_id(lit or down != 0.0)
+	var icon := icon_id(lit or down != 0.0)
 	if sig:  # sygnał świeci tak samo przy innej otwartej (`_dim`) i zablokowanej (`_off`) zakładce
 		icon = StringName(String(icon).trim_suffix("_dim").trim_suffix("_off"))
 	var tex := UiAssets.texture(icon, ICON_SIZE)
@@ -246,11 +246,14 @@ func _draw() -> void:
 			else Pal.BONE_SHADE))
 
 
-## Id ikony w manifeście dla bieżącego stanu (`lit` – najechany / wciśnięty / fokus); otwarta zakładka: _draw).
+## Id ikony w manifeście dla bieżącego stanu (`lit` – najechany / wciśnięty / fokus);
+## otwarta zakładka – zwykła, koloruje ją TabSignal.
 func icon_id(lit: bool) -> StringName:
 	var base := "panel_tab_%s" % String(tab)
 	if disabled:
 		return StringName(base + "_off")
+	if active:
+		return StringName(base)
 	if marked and READY_TABS.has(tab):
 		base += "_ready"
 	if lit:

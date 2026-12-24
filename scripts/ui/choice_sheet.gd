@@ -1,12 +1,13 @@
 # ChoiceSheet – JEDEN druk wspólnego wyboru na cały ekran (ChoiceFullscreen; autor 24.12.2026): perk, los Ocalonego
 # i kara mają ten sam układ, różni je tylko treść. Arkusz `choice_sheet_N` (art/v3/gen_choice_sheet.py – te same
 # współrzędne): bordowy pasek, wydarte zdjęcie, nazwa, opis, kreska, pole pieczątki.
-# Oferta (ChoiceOffers): {doc, name, desc, photo, cut?, pixel?, enabled?, why_text?, kind?, level?, next_level?,
+# Oferta (ChoiceOffers): {doc, name, desc, photo, cut?, pixel?, enabled?, stamp?, kind?, level?, next_level?,
 # was_text?, will_text?, delta_text?} – teksty z liczbami gotowe, druk nic nie liczy. `photo` – id z manifestu,
 # `cut` – kadr (ułamki), `pixel` – ikona na mgle; `kind` – dopisek pod nazwą („NOWY PERK”); `level` > 0 –
-# ulepszenie: odcisk poziomu i duże „było → będzie” zamiast opisu (ChoiceChange).
+# ulepszenie: odcisk poziomu i duże „było → będzie” zamiast opisu (ChoiceChange); `stamp` – czyj odcisk zostaje po
+# wyborze (domyślnie znak firmy).
 # Wskazanie: ramka pola pieczątki, inne druki przygaszone – odcisk dopiero po kliknięciu. Niedostępny: przygaszony,
-# w polu odcisk skreślenia i powód.
+# w polu sam odcisk skreślenia, bez powodu (autor 24.12.2026).
 # Wybór: klik w dowolne miejsce druku; jedyna animacja to stempel – spada, w chwili uderzenia `hit`, druk ani drgnie.
 # „Ogranicz ruch” – odcisk od razu.
 class_name ChoiceSheet
@@ -33,8 +34,6 @@ const DESC_PX := 23
 const DESC_MIN_PX := 18
 const DESC_LEAD := 2
 const FIELD := Rect2(91, 626, 260, 124)
-const WHY := Rect2(X, 721, W, 24)  # powód odmowy na dole pola, odcisk skreślenia nad nim
-const WHY_PX := 20
 const FOG := &"choice_sheet_fog"
 const ICON_K := 3.0  # piksel ikony na ekranie
 const SHADOW := Vector2(8, 10)
@@ -42,6 +41,8 @@ const SHADOW_A := 0.6
 const MUTED := 0.3
 const OFF := 0.3
 const PHOTO_OFF := 0.55  # zdjęcie na niedostępnym druku dodatkowo przygaszone
+const STAMP := &"undevil_stamp"
+const STAMP_DENIED := &"stamp_denied"
 const STAMP_PAD := 7.0
 const STAMP_DEG := -5.0
 const TOOL := Vector2(170, 234)
@@ -233,16 +234,11 @@ func _fill_foot() -> void:
 	_field = _layer(FIELD, "Field")
 	_field.draw.connect(func() -> void: SurvivorForm.draw_field(_field))
 	_sheet.add_child(_field)
-	var box := FIELD.grow(-STAMP_PAD)
-	if not available():
-		box.end.y = WHY.position.y - 6.0
-	_print = LevelPaper.stamp(box, STAMP_DEG, &"undevil_stamp" if available() else &"stamp_denied")
+	var mark := StringName(str(opt.get("stamp", STAMP))) if available() else STAMP_DENIED
+	_print = LevelPaper.stamp(FIELD.grow(-STAMP_PAD), STAMP_DEG, mark)
 	_print.name = "Stamp"
 	_sheet.add_child(_print)
-	if not available():
-		_stamped = true
-		_one_line(str(opt.get("why_text", "")), WHY, WHY_PX, 16, true, Pal.BLOOD)
-		(_sheet.get_child(-1) as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_stamped = not available()
 	_tool = UiAssets.boxed(&"undevil_stamp_tool", TOOL)
 	_tool.size = TOOL
 	_tool.visible = false

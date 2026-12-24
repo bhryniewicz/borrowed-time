@@ -120,7 +120,8 @@ PERK_ONE_MORE_CHANCE_NAME,ONE MORE CHANCE,JESZCZE JEDNA SZANSA
 PERK_ONE_MORE_CHANCE_DESC,"Once per job, when the sand runs out, you get {s} more (on top of Overtime Minute).","Raz na zlecenie, gdy piasek się skończy, dostajesz jeszcze {s} (niezależnie od Minuty Nadgodzin)."
 UI_BEGIN,BEGIN,ROZPOCZNIJ
 UI_SUMMARY_WON,JOB DONE,ZLECENIE ZAKOŃCZONE
-UI_SUMMARY_LOST,JOB FAILED,ZLECENIE ZERWANE
+UI_SUMMARY_LOST,JOB FAILED,ZLECENIE NIEUDANE
+UI_SUMMARY_ABANDONED,JOB TERMINATED,ZLECENIE ZERWANE
 UI_REPORT_NO_FMT,REPORT R-{circle}-{level},RAPORT R-{circle}-{level}
 UI_SUMMARY_TIME,JOB TIME,CZAS ZLECENIA
 UI_SUMMARY_BONUS,BONUS,PREMIA
@@ -244,9 +245,6 @@ ACTION_HELPER_ASSIGN,ASSIGN,PRZYPISZ
 ACTION_HELPER_UNASSIGN,OFF THE MACHINE,ZDEJMIJ Z MASZYNY
 ACTION_HELPER_DISMISS,DISMISS,ZWOLNIJ
 ACTION_CARRY_HELPER,KEEP,ZATRZYMAJ
-WHY_NO_CAULDRON,NO FREE KETTLE,BRAK WOLNEGO KOTŁA
-WHY_HELPERS_FULL,NO FREE SLOT,BRAK WOLNEGO MIEJSCA
-WHY_NO_FREE_MACHINE,NO FREE MACHINE,BRAK WOLNEJ MASZYNY
 WHY_MAX_CAULDRONS,NO MORE KETTLES,WIĘCEJ KOTŁÓW NIE MA
 WHY_EMPTY,KETTLE EMPTY,KOCIOŁ PUSTY
 WHY_NOT_READY,STILL DRIPPING,JESZCZE SIĘ SĄCZY
@@ -309,7 +307,6 @@ UI_UNREST_TENSE,TENSE,NAPIĘCIE
 UI_UNREST_ANGRY,ANGRY,ZŁOŚĆ
 UI_UNREST_WRATHFUL,WRATHFUL,GNIEW
 UI_UNREST_FURIOUS,FURIOUS,FURIA
-UI_NEW_CIRCLE_UNLOCKED,NEW CIRCLE UNLOCKED,NOWY KRĄG ODBLOKOWANY
 UI_CIRCLE_FMT,CIRCLE {n},KRĄG {n}
 UI_CONTINUE_CAPS,CONTINUE,DALEJ
 WHY_IS_FINAL,CANNOT BE BROKEN,NIE DO ZERWANIA
@@ -416,7 +413,7 @@ UI_MENU_SETTINGS,SETTINGS,USTAWIENIA
 UI_MENU_QUIT,QUIT,WYJDŹ
 UI_MENU_NEW_LIFE,NEW JOB,NOWE ZLECENIE
 UI_MENU_ABANDON_TITLE,ABANDON YOUR JOB?,PORZUCIĆ ZLECENIE?
-UI_MENU_ABANDON_BODY,"Start a new job and this one is gone: no report, no Shares.","Gdy zaczniesz nowe, to zlecenie przepadnie: bez raportu i bez Udziałów."
+UI_MENU_ABANDON_BODY,This job will be terminated. You get a report and 0 Shares.,Zlecenie zostanie zerwane. Dostaniesz raport i 0 Udziałów.
 UI_MENU_ABANDON_KEEP,BACK TO WORK,WRACAM DO PRACY
 UI_MENU_ABANDON_NO,RESIGNATION R-1,REZYGNACJA R-1
 UI_MENU_ABANDON_GO,ABANDON,PORZUĆ
@@ -456,9 +453,6 @@ UI_KEY_ARROWS,Choose (characters),Wybór (postacie)
 UI_KEYCAP_LMB,LMB,LPM
 UI_KEYCAP_RMB,RMB,PPM
 UI_SETTINGS_CONTROLS_NOTE,Rebinding keys comes later.,Zmiana klawiszy – później.
-UI_WARN_TITLE,WARNING,OSTRZEŻENIE
-UI_WARN_BODY,"This game shows violence, blood and mutilation (PEGI 18), and it shows them plainly.","Ta gra zawiera przemoc, krew i okaleczenia (PEGI 18) i pokazuje je wprost."
-UI_WARN_OK,I UNDERSTAND,ROZUMIEM
 UI_CREDITS_TITLE,CREDITS,TWÓRCY
 UI_CREDITS_EMPTY,The list of credits is still being written.,Lista twórców jeszcze powstaje.
 UI_CREDITS_FONTS,FONTS,FONTY
@@ -510,10 +504,10 @@ UI_CREDIT_LEAVE,Leave without a stamp and the offer is gone.,"Wyjdziesz bez stem
 UI_CREDIT_WAIVER_NO,ANNEX N-1/A,ANEKS N-1/A
 UI_CREDIT_WAIVER_DEPT,CONTRACTS OFFICE OFFER,OFERTA DZIAŁU UMÓW
 UI_CREDIT_WAIVER_TITLE,PENALTY WAIVER,UMORZENIE KARY
-UI_CREDIT_WAIVER_RULE_FMT,At stake: {price}. No appeals.,W grze: {price}. Bez odwołania.
+UI_CREDIT_WAIVER_RULE_FMT,Lose: {price}. No appeals.,Przegrana: {price}. Bez odwołania.
 UI_CREDIT_WAIVER_PAY,I PAY,PŁACĘ
 UI_CREDIT_WAIVER_PLAY,I GAMBLE,GRAM
-UI_CREDIT_WAIVER_PLAY_SUB,0 or penalty ×2,0 albo kara ×2
+UI_CREDIT_WAIVER_PLAY_SUB_FMT,penalty: 0 or {n},kara: 0 albo {n}
 UI_CREDIT_GAMBLE_CLAUSE,RANDOM CLAUSE §7 · INTEREST-FREE,KLAUZULA LOSOWA §7 · BEZ ODSETEK
 UI_CREDIT_GAMBLE_PAY,I PAY,PŁACĘ
 UI_CREDIT_GAMBLE_PLAY,I GAMBLE FOR A WAIVER,GRAM O UMORZENIE
@@ -539,7 +533,6 @@ HUD_REEL_SURVIVOR_SOULS_FEW,NO ROOM FOR THE SURVIVOR · +{n} SOULS,BRAK MIEJSCA 
 HUD_REEL_SURVIVOR_SOULS_MANY,NO ROOM FOR THE SURVIVOR · +{n} SOULS,BRAK MIEJSCA DLA OCALONEGO · +{n} DUSZ
 WHY_REELS_DISABLED,SLOT MACHINE OFF,AUTOMAT WYŁĄCZONY
 WHY_REELS_SURVIVOR_PENDING,CHOOSE THE SURVIVOR'S FATE,WYBIERZ LOS OCALONEGO
-WHY_REELS_BONUS_FIRST,BONUS FIRST,NAJPIERW BONUS
 ACTION_REELS_CLASS_POWER,Unleash the skull,Uwolnij czaszkę
 WHY_NOT_CHARGED,NOT CHARGED,NIENAŁADOWANA
 WHY_REELS_BUSY,SLOT MACHINE BUSY,AUTOMAT ZAJĘTY
@@ -556,17 +549,9 @@ HUD_REEL_WIN_SAND_FMT,+{t},+{t}
 HUD_REEL_BIGSHOT,BIG SHOT!,WIELKI STRZAŁ!
 HUD_REEL_BIGSHOT_AMOUNT_FMT,+{n},+{n}
 HUD_REEL_PRIZE_AMOUNT_FMT,+{n},+{n}
-HUD_REEL_PRIZE_WHAT_SAND_FMT,+{t} TIME,+{t} CZASU
 HUD_REEL_PRIZE_WHAT_SCHEMATIC_FMT,SCHEMATIC: {name},SCHEMAT: {name}
-HUD_REEL_PRIZE_WHY_BIG_BLOOD,Three skulls called Hazard Pay. The drum stopped on the heart in the vise.,Trzy czaszki wywołały Trzynastkę. Bęben stanął na sercu w imadle.
-HUD_REEL_PRIZE_WHY_BIG_SOULS,Three skulls called Hazard Pay. The drum stopped on the briefcase of souls.,Trzy czaszki wywołały Trzynastkę. Bęben stanął na teczce z duszami.
-HUD_REEL_PRIZE_WHY_BIG_SAND,Three skulls called Hazard Pay. The drum stopped on the watch.,Trzy czaszki wywołały Trzynastkę. Bęben stanął na zegarku.
-HUD_REEL_PRIZE_WHY_SCHEMATIC,The drum stopped on the pinned drawing. You can now build this machine.,Bęben stanął na rysunku pod nożem. Tę Maszynę możesz już zbudować.
-HUD_REEL_PRIZE_WHY_JACKPOT,Top prize! The drum stopped on the Boss: {k} of {n} fields.,Główna wygrana! Bęben stanął na Szefie: {k} z {n} pól.
-HUD_REEL_PRIZE_WHY_FALLBACK,"The drum stopped on the drawing, but no schematic was left to win. Paid in kind.","Bęben stanął na rysunku, ale nie było schematu do zdobycia. Zapłata zastępcza."
-HUD_REEL_PRIZE_TITLE_SCHEMATIC,SCHEMATIC FOUND!,ZDOBYTO SCHEMAT!
 HUD_LEVER_COST_FMT,Pull the lever · costs {t},Pociągnij wajchę · koszt {t}
-HUD_REEL_BONUS_NAME,HAZARD PAY,TRZYNASTKA
+HUD_REEL_BONUS_NAME,BONUS,BONUS
 UI_SHOP_EMPTY,THE SHELF IS EMPTY,PÓŁKA JEST PUSTA
 UI_SHOP_ITEM_NO_FMT,SLIP S-{n},KWIT S-{n}
 UI_SHOP_RESET_DESC,Swaps the goods on the shelf and refills the stock. Costs more every time.,Wymienia towary na półce i uzupełnia zapas. Za każdym razem drożej.
@@ -736,8 +721,6 @@ UI_LEVEL_9_2_NAME,THAW,ODWILŻ
 UI_LEVEL_9_2_DESC,We turn the heating on. Old traitors start to surface.,Włączamy ogrzewanie. Na wierzch wychodzą starzy zdrajcy.
 UI_LEVEL_9_3_NAME,TERMINATION,KASACJA
 UI_LEVEL_9_3_DESC,"The landlord is struck off the register. Last one out, lights off.",Gospodarz wykreślony z rejestru. Ostatni gasi światło.
-UI_LEVEL_UNLOCK_FMT,CLOSE {level} ONCE,ZAMKNIJ RAZ: {level}
-UI_CIRCLE_UNLOCK_FMT,CLOSE 3 ORDERS IN THE PREVIOUS CIRCLE,ZAMKNIJ 3 ZLECENIA W POPRZEDNIM KRĘGU
 UI_LEVEL_BOARD_TITLE,CIRCLES OF HELL,KRĘGI PIEKŁA
 UI_LEVEL_ORDER_FMT,ORDER {circle}-{level},ZLECENIE {circle}-{level}
 UI_LEVEL_SAVE_FMT,SAVE · {circle} · {level},ZAPIS · {circle} · {level}
@@ -792,6 +775,8 @@ UI_MACHINES_FLOOR,CELLAR SLOTS,GNIAZDA PIWNICY
 UI_MACHINES_FREE_FMT,FREE {n} / {total},WOLNE {n} / {total}
 UI_MACHINES_SLOT_FREE,Free slot · pick a machine below,Wolne gniazdo · wybierz Maszynę niżej
 UI_MACHINES_SLOT_SEALED,Sealed · +1 SLOT is sold in the shop,Zamurowane · +1 GNIAZDO kupisz w sklepie
+UI_MACHINES_STANDS_FMT,STANDS ×{n},STOI ×{n}
+UI_MACHINES_OPEN_HINT,Click to open its sheet.,"Kliknij, żeby otworzyć jej kartę."
 UI_MSHEET_NO_FMT,MACHINE SHEET M-{n},KARTA MASZYNY M-{n}
 UI_MSHEET_AT_ONCE,Victims at once,Ofiar naraz
 UI_MSHEET_SERIES_FMT,"{n}, waits {t}","{n}, czeka {t}"
@@ -804,23 +789,26 @@ UI_MSHEET_BACKFIRE_FMT,"{p}, backfire {b}%","{p}, odbicie {b}%"
 UI_MSHEET_LOOT,Loot per victim,Łup za ofiarę
 UI_MSHEET_SLOTS,Takes slots,Zajmuje gniazd
 UI_MSHEET_CRYSTAL,Crystal socket,Gniazdo kryształu
+UI_MSHEET_CRYSTALS,Crystal sockets,Gniazda kryształów
 UI_MSHEET_NONE,none,brak
 UI_MSHEET_SECONDS_FMT,{s} s,{s} s
 UI_MSHEET_COST,BUILDING COST,KOSZT BUDOWY
 UI_MSHEET_BUILT,STANDS IN THE CELLAR,STOI W PIWNICY
 UI_MSHEET_FROM_BONUS,Not sold. Drops only from the bonus on the reel machine.,Nie do kupienia. Wypada tylko z bonusu na automacie.
 UI_MSHEET_CYCLE,Cycle time,Czas cyklu
-UI_MSHEET_CYCLES,Cycles done,Cykli
+UI_MSHEET_CYCLES,Cycles done,Wykonane cykle
 UI_MSHEET_LAST_LOOT,Last loot,Ostatni łup
 UI_MPANEL_TRAY,CRYSTAL TRAY,ZASOBNIK KRYSZTAŁÓW
-UI_MPANEL_TRAY_HINT,Point at a crystal to see what it does in this machine.,"Wskaż kryształ, żeby zobaczyć, co robi w tej Maszynie."
-UI_MPANEL_TRAY_EMPTY,The tray is empty.,Zasobnik jest pusty.
+UI_MPANEL_TRAY_HINT,Click a crystal to set it in the socket.,"Kliknij kryształ, żeby wszedł do oprawy."
+UI_MPANEL_TRAY_EMPTY,No crystals. The Alembic makes them.,Brak kryształów – powstają w Alembiku.
 UI_MPANEL_SOCKET_EMPTY,EMPTY SOCKET,PUSTA OPRAWA
+UI_MPANEL_SOCKET_OPEN,Click to choose a crystal.,"Kliknij, żeby wybrać kryształ."
+UI_MPANEL_TRAY_LOCKED,"This crystal is set for good. It cannot be removed or swapped, and it is lost on dismantle.","Kryształ siedzi na stałe. Nie da się go wyjąć ani zamienić, a przy rozbiórce ginie."
 UI_MPANEL_SOCKET_PICK,Take a crystal from the tray.,Weź kryształ z zasobnika.
 UI_MPANEL_SOCKET_PLACE,Click the socket to set it.,"Kliknij oprawę, żeby go osadzić."
 UI_MPANEL_SOCKET_LATER,A crystal can be set once the machine stands in the cellar.,"Kryształ osadzisz, gdy Maszyna stanie w Piwnicy."
 UI_MPANEL_SOCKET_NEVER,This machine takes no crystals.,Ta Maszyna nie przyjmuje kryształów.
-UI_MPANEL_LOST,LOST ON DISMANTLE,GINIE PRZY ROZBIÓRCE
+UI_MPANEL_LOST,CRYSTALS ARE LOST ON DISMANTLE,KRYSZTAŁ GINIE PRZY ROZBIÓRCE
 UI_MPANEL_BROKE,The crystal shattered in the socket.,Kryształ pękł w oprawie.
 UI_MPANEL_PREV,PREVIOUS MACHINE,POPRZEDNIA MASZYNA
 UI_MPANEL_NEXT,NEXT MACHINE,NASTĘPNA MASZYNA
@@ -881,14 +869,14 @@ UI_SHARES_D_CLOCKMAKER,He built his own assistant. The contract covers both.,Sam
 UI_SHARES_D_SURVIVOR,One of the Spared joins the reels.,Na bębny wchodzi jeden z Ocalonych.
 UI_SHARES_D_COIL_OF_FATE,"Three seats, three endings. The order matters.","Trzy miejsca, trzy zakończenia. Liczy się kolejność."
 UI_SHARES_D_CIRCLE_9,The last floor. The client refuses to give a name.,Ostatnie piętro. Klient nie chce podać nazwiska.
-UI_DISTILL_KEY_TAKE,TAKE,BIERZ
-UI_DISTILL_KEY_MORE,DISTIL,DESTYLUJ
-UI_FLOOR_TITLE,Business Trip,Delegacja służbowa
+UI_DISTILL_KEY_TAKE_TIP,Take the crystal. It goes to your store.,Bierzesz kryształ. Trafia do magazynu.
+UI_DISTILL_KEY_MORE_TIP,You play for a better crystal. On an X you lose this one.,"Grasz o lepszy kryształ. Przy X tracisz ten, który masz."
+UI_FLOOR_TITLE,Way Down,Zejście
 UI_FLOOR_LINE_FMT,Floor {n} is closed. Stamp one way down.,Piętro {n} zamknięte. Podbij jedno zejście.
 UI_FLOOR_LINE_ONE_FMT,"Floor {n} is closed. There is one way down, but it still needs a stamp.","Piętro {n} zamknięte. Droga jest jedna, ale podbić trzeba."
 UI_FLOOR_DOC_FMT,TRIP 4-{n},WYJAZD 4-{n}
 UI_FLOOR_NO_FMT,FLOOR {n},PIĘTRO {n}
-UI_FLOOR_CLOSED,CLOSED,ZAMKNIĘTE
+UI_FLOOR_WORD,FLOOR,PIĘTRO
 UI_FLOOR_GAIN,TRAVEL ALLOWANCE,DODATEK ZA WYJAZD
 UI_FLOOR_HOST_FMT,Host: {name},Gospodarz: {name}
 UI_FLOOR_GAIN_PERK_FMT,+{n} PERK,+{n} PERK
@@ -908,6 +896,6 @@ UI_FLOOR_CRYPT_HOST,Night Warden,nocny dozorca
 UI_FLOOR_ARCHIVE_NAME,ARCHIVE,ARCHIWUM
 UI_FLOOR_ARCHIVE_RULE,"Slower Machines, bigger loot.","Maszyny wolniejsze, łup większy."
 UI_FLOOR_ARCHIVE_HOST,Senior Archivist,starsza archiwistka
-UI_FLOOR_ABYSS_NAME,ABYSS,OTCHŁAŃ
+UI_FLOOR_ABYSS_NAME,CRYPTS,KRYPTY
 UI_FLOOR_ABYSS_RULE,Dark. You cannot see who falls.,"Ciemno. Nie widać, kto spada."
 UI_FLOOR_ABYSS_HOST,the Board,zarząd

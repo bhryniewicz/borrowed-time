@@ -1,14 +1,14 @@
-# Zrzuty i film ekranów przerobionych na styl menu głównego (23.12.2026): ostrzeżenie 18+, twórcy, druk
+# Zrzuty i film ekranów przerobionych na styl menu głównego (23.12.2026): twórcy, druk
 # „Porzucić zlecenie?”, pole gry w pauzie bez menu. Prawdziwa gra (main.tscn) i akcje GameAPI.
 # Użycie: HOME=<scratch> godot --path . tests/scenes/menu_old_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 15 -- --state=<stan> [--locale=pl] [--motion=reduced]
-# Stany: warning, credits, confirm, confirm_film, paused, pause_decision, tour
-#   (film: ostrzeżenie → menu → pytanie → twórcy).
+# Stany: credits, confirm, confirm_film, abandon_film, paused, pause_decision, tour
+#   (film: menu → pytanie → twórcy); abandon_film: gra → pauza → menu → druk → raport → wybór postaci.
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
 
-var _state := "warning"
+var _state := "credits"
 
 
 func _ready() -> void:
@@ -21,9 +21,8 @@ func _ready() -> void:
 		elif a == "--motion=reduced":
 			Settings.reduce_motion = true
 	Settings.persist = false
-	Settings.content_warning_seen = _state not in ["warning", "tour"]
 	MainMenuScreen.skip_intro = true
-	Save.enabled = _state in ["confirm", "confirm_film", "tour"]
+	Save.enabled = _state in ["confirm", "confirm_film", "abandon_film", "tour"]
 	Save.clear_run(&"test")
 	Meta.reset()
 	if _state == "tour":  # zapis do pytania o porzucenie, zanim ruszy przepływ startu
@@ -43,6 +42,17 @@ func _after() -> void:
 		"confirm_film":
 			await _saved_life()
 			await _abandon_film()
+		"abandon_film":
+			await _start_life()
+			await _wait(4.0)
+			GameAPI.decide({"id": "open_menu"})
+			await _wait(1.0)
+			GameAPI.decide({"id": "main_menu"})
+			await _abandon_film()
+			await _wait(6.5)
+			await _press(KEY_ENTER, 4.0)  # raport → Kurs udziałów
+			await _press(KEY_ESCAPE, 3.0)
+			get_tree().quit()
 		"paused":
 			await _start_life()
 			await _wait(1.0)
@@ -58,8 +68,6 @@ func _after() -> void:
 func _tour() -> void:
 	await _wait(1.6)
 	await _press(KEY_DOWN)
-	await _press(KEY_ENTER, 1.4)  # menu główne
-	await _press(KEY_DOWN)
 	await _press(KEY_ENTER, 1.4)  # pytanie
 	await _press(KEY_LEFT)
 	await _press(KEY_RIGHT)
@@ -69,7 +77,7 @@ func _tour() -> void:
 	await _press(KEY_ESCAPE, 1.0)
 
 
-## Druk porzucenia: otwarcie, wskazanie obu pól myszą, PORZUĆ → stempel → wybór zlecenia.
+## Druk porzucenia: otwarcie, wskazanie obu pól myszą, PORZUĆ → stempel → raport → Kurs → wybór postaci.
 func _abandon_film() -> void:
 	await _wait(0.8)
 	var menu := _find("MainMenuScreen") as MainMenuScreen

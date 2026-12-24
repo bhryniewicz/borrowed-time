@@ -530,6 +530,38 @@
       "status": "placeholder",
       "note": "24.12.2026 wejście w bonus ze stemplem (tools/audio/gen_bonus_entry_sfx.py, gra BonusStampEntry) – nazwa wbija się pod odcisk (0,16 s), odłamki i druki opadają"
     },
+    "reel_bonus_banner": {
+      "file": "res://assets/sfx/reels/reel_bonus_banner.wav",
+      "bus": "SFX",
+      "volume_db": 4,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "24.12.2026 przywrócona stara fanfara planszy bonusu (akord D-dur w 0,90 s pliku) – wejście w bonus, zestaw A (BonusStampEntry.SOUND_SET)"
+    },
+    "bonus_entry_rise": {
+      "file": "res://assets/sfx/v4/bonus_entry_rise.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "24.12.2026 wejście w bonus, zestaw B (tools/audio/gen_bonus_entry_sfx.py, BonusStampEntry.SOUND_SET) – podciąg do uderzenia (0,87 s)"
+    },
+    "bonus_entry_slam": {
+      "file": "res://assets/sfx/v4/bonus_entry_slam.wav",
+      "bus": "SFX",
+      "volume_db": -1,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "24.12.2026 wejście w bonus, zestaw B (tools/audio/gen_bonus_entry_sfx.py, BonusStampEntry.SOUND_SET) – niskie uderzenie stempla (0,00 s)"
+    },
+    "bonus_entry_win": {
+      "file": "res://assets/sfx/v4/bonus_entry_win.wav",
+      "bus": "SFX",
+      "volume_db": 0,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "24.12.2026 wejście w bonus, zestaw B (tools/audio/gen_bonus_entry_sfx.py, BonusStampEntry.SOUND_SET) – fraza wygranej: napis w 0,44 s, D-dur 1,20 s"
+    },
     "reel_bonus_wait_loop": {
       "file": "res://assets/sfx/reels/reel_bonus_wait_loop.wav",
       "bus": "SFX",
@@ -1320,10 +1352,10 @@
     "whisper_bed_loop": {
       "file": "res://assets/sfx/bed/whisper_bed_loop.wav",
       "bus": "SFX",
-      "volume_db": -16,
+      "volume_db": -25,
       "pitch_var": 0.0,
       "status": "placeholder",
-      "note": "24.12.2026 (tools/audio/gen_bed_sfx.py) – tło zakładki SKLEP: pętla 12 s bez szwu (import: loop) – nakładające się szepty BEZ SŁÓW (szum przez formanty) i oddechy. Włącza AudioHub.set_tab_bed (tab_beds)"
+      "note": "24.12.2026 (tools/audio/gen_bed_sfx.py) – tło zakładki SKLEP: pętla 50 s bez szwu (import: loop) – autor: „nie non-stop, leciutko, za wysokie”: cztery krótkie (2–3 s), niskie frazy szeptu BEZ SŁÓW (szum przez formanty, dolnoprzepustowy 2,4 kHz, bez „s”), między nimi 7–14 s samego cichego szmeru; −9 dB względem poprzedniej wersji. Włącza AudioHub.set_tab_bed (tab_beds)"
     }
   },
   "music": {
@@ -1341,7 +1373,6 @@
     }
   },
   "screen_music": {
-    "content_warning": "silence",
     "main_menu": "silence",
     "credits": "silence",
     "cellar": "cellar_loop",
@@ -1480,8 +1511,8 @@
         "run_suspended",
         "menu_opened"
       ],
-      "fade_s": 0.3,
-      "note": "24.12.2026: tło zakładki SKLEP (tab_beds) – menu gasi, powrót z menu włącza (AudioHub._on_menu_closed)"
+      "fade_s": 1.2,
+      "note": "24.12.2026: tło zakładki SKLEP (tab_beds) – menu gasi, powrót z menu włącza (AudioHub._on_menu_closed); wejście i wyjście łagodnie (1,2 s)"
     },
     "alembic_bubble_loop": {
       "stop": [

@@ -16,16 +16,13 @@ const FONT_PATH := "res://assets/fonts/GrenzeGotisch-Variable.ttf"
 const FONT_WEIGHT := 800
 const FONT_SIZE := 46                # wielka litera z kreską i ogonek (Ż + ą) mieszczą się w tkaninie z zapasem 10 px
 const FONT_MIN := 28
-const CAP_H := 0.62                  # wysokość wielkiej litery (część rozmiaru) – na niej stoi środek napisu
+const CAP_MID := 0.305               # środek wersalików nad linią bazową (część rozmiaru; mierzone z kroju)
 const SMALL_WORDS: Array[String] = ["of", "the", "and", "w", "z", "i", "do"]  # w środku tytułu małą literą
 const TEXT_PAD_L := 28               # px ekranu: odstęp napisu od lewej krawędzi ekranu
 const TEXT_PAD_R := 18               # px ekranu: odstęp napisu od początku postrzępionego końca
-const TEXT_DY := -1                  # korekta pionowa napisu (px ekranu)
 const SHADOW := Vector2(0, 6)        # cień sztandaru na ścianie (px ekranu)
 const SHADOW_A := 0.45
 const SPARE := 2.0                   # zapas wysokości węzła pod tkaniną (px ekranu)
-
-const ID_MID := &"ui_screen_banner_mid"  # stary pas; zostaje tylko dla AlembicTabScreen.cloth_top()
 
 static var _font: Font
 
@@ -122,6 +119,12 @@ func _tail_w() -> float:
 	return BannerCloth.TAIL * SCALE
 
 
+## Linia bazowa napisu `px` na tkaninie wysokiej na `h`: środek wielkich liter w środku tkaniny (kreski i ogonki się
+## nie liczą – mieszczą się w zapasie).
+static func baseline(h: float, px: int) -> float:
+	return roundf(h * 0.5 + CAP_MID * px)
+
+
 func _relayout() -> void:
 	if _label == null:
 		return
@@ -137,8 +140,7 @@ func _relayout() -> void:
 	var h := _cloth_h()
 	var line_h := font.get_height(fs)
 	_label.size = Vector2(text_w, line_h)
-	# linia bazowa tak, by środek wielkich liter wypadł w środku tkaniny (kreski i ogonki – w zapasie)
-	_label.position = Vector2(TEXT_PAD_L, TEXT_DY + (h + CAP_H * fs) * 0.5 - font.get_ascent(fs)).round()
+	_label.position = Vector2(TEXT_PAD_L, baseline(h, fs) - roundf(font.get_ascent(fs)))
 	size = Vector2(ceilf(_mid_w * SCALE + _tail_w()), h + SHADOW.y + SPARE)
 	custom_minimum_size = size
 	queue_redraw()

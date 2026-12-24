@@ -1,4 +1,4 @@
-# Wybór poziomu (LevelSelectScreen): teczki i druki z klawiatury / pada, zamknięty Krąg i druk nie dają się otworzyć.
+# Wybór poziomu (LevelSelectScreen): teczki i druki z klawiatury / pada, wszystkie otwarte.
 extends GutTest
 
 const SCENE := preload("res://scenes/screens/level_select/level_select.tscn")
@@ -30,21 +30,18 @@ func _act(s: LevelSelectScreen, action: StringName) -> void:
 func test_board_and_orders_by_actions() -> void:
 	var s := _screen({"levels": SAMPLE.make(1, [1])})
 	watch_signals(s)
-	assert_eq(s.cursor, 2, "wskaźnik na ostatnim otwartym Kręgu")
+	assert_eq(s.cursor, 2, "wskaźnik na bieżącym Kręgu")
 	_act(s, &"ui_down")
 	assert_eq(s.cursor, 2, "pierwszy ruch tylko pokazuje wskaźnik")
 	_act(s, &"ui_down")
 	assert_eq(s.cursor, 7)
 	_act(s, &"ui_accept")
-	assert_eq(s.circle, 0, "zamknięty Krąg nie otwiera się")
+	assert_eq(s.circle, 7, "każdy Krąg otwarty od startu")
+	_act(s, &"ui_cancel")
 	_act(s, &"ui_up")
 	_act(s, &"ui_accept")
 	assert_eq(s.circle, 2)
 	assert_eq(s.level, 2, "pierwszy niezamknięty poziom")
-	_act(s, &"ui_right")
-	_act(s, &"ui_accept")
-	assert_signal_not_emitted(s, "chosen", "zablokowany druk nie startuje")
-	_act(s, &"ui_left")
 	_act(s, &"ui_left")
 	_act(s, &"ui_accept")
 	_act(s, &"ui_accept")  # drugi Enter w trakcie pieczątki
@@ -75,7 +72,6 @@ func test_only_done_circle_has_stamp() -> void:
 	assert_eq(s._cases.size(), 9)
 	assert_not_null(s.case_card(2).find_child("Done", true, false))
 	assert_null(s.case_card(3).find_child("Done", true, false))
-	assert_false(s.case_card(4).open)
 
 
 func test_nothing_pointed_until_mouse_or_keys() -> void:
@@ -99,32 +95,14 @@ func _any_pointed(s: LevelSelectScreen) -> bool:
 	return s._cases.any(func(c: LevelCaseCard) -> bool: return c._pointed)
 
 
-func test_pointed_case_slides_document_and_sealed_shows_why() -> void:
+func test_pointed_case_slides_document() -> void:
 	var s := _screen({"levels": SAMPLE.make(1)})
 	var doc := s.case_card(2)._doc
 	var y := doc.position.y
 	_act(s, &"ui_left")
 	assert_eq(doc.position.y, y - LevelCaseCard.DOC_OUT)
-	var tip := s.case_card(3)._tip
-	assert_false(tip.visible)
 	_act(s, &"ui_right")
 	assert_eq(doc.position.y, y)
-	assert_true(tip.visible)
-	assert_string_contains((tip.find_children("*", "Label", true, false)[0] as Label).text,
-		tr("UI_CIRCLE_UNLOCK_FMT"))
-
-
-func test_locked_order_shows_only_blank_form() -> void:
-	var s := _screen({"levels": SAMPLE.make(3), "step": 2, "circle": 4})
-	var f := s.form(2)
-	assert_eq([f.photo, f.texts], [null, []], "bez zdjęcia i treści")
-	assert_not_null(f.blank_photo)
-	for l: Label in f.find_children("*", "Label", true, false):
-		assert_false(l.text in [tr("UI_LEVEL_4_2_NAME"), tr("UI_LEVEL_4_2_DESC")])
-	assert_null(f.find_child("Firm", true, false), "zablokowany druk bez stopki")
-	assert_eq(s.form(1).texts.size(), 2, "nazwa i opis – bez rekordu")
-	assert_null(s.form(1).find_child("Firm", true, false))
-	assert_null(s.form(1).blank_photo)
 
 
 ## Wszystkie nazwy (jeden wiersz), opisy (dwa wiersze) i nazwa firmy w stopce mieszczą się na druku, EN i PL.
@@ -147,9 +125,8 @@ func test_texts_fit() -> void:
 	TranslationServer.set_locale(was)
 
 
-## Każdy z 27 poziomów ma własne zdjęcie w rozmiarze pola i maluje się pędzlem do końca.
-func test_every_level_has_own_painted_photo() -> void:
-	Settings.set_value(&"reduce_motion", false)
+## Każdy z 27 poziomów ma własne zdjęcie w rozmiarze pola.
+func test_every_level_has_own_photo() -> void:
 	var seen: Array[Texture2D] = []
 	for c: Dictionary in SAMPLE.make(9)["circles"]:
 		for lv: Dictionary in c["levels"]:
@@ -162,26 +139,8 @@ func test_every_level_has_own_painted_photo() -> void:
 			assert_eq(f.photo.texture.get_size(), LevelOrderForm.PHOTO.size, id)
 			assert_false(f.photo.texture in seen, id)
 			seen.append(f.photo.texture)
-			var p := LevelPhotoPaint.new()
-			p.size = LevelOrderForm.PHOTO.size
-			f.add_child(p)
-			p.paint_photo(f.art_id)
-			assert_eq(p.texture, f.photo.texture, id)
-			assert_gt(p._strokes.size(), 0, "%s – pociągnięcia, nie przenikanie" % id)
-			assert_not_null(p._mat.get_shader_parameter(&"under_tex"), id)
-			p.skip()
-			assert_false(p.busy(), id)
 			f.free()
 	assert_eq(seen.size(), 27)
-
-
-func test_locked_order_dimmed_with_centred_lock() -> void:
-	var s := _screen({"levels": SAMPLE.make(), "step": 2, "circle": 1})
-	s.point_form(1)
-	var f := s.form(2)
-	assert_eq(f.lock.get_rect().get_center(), LevelOrderForm.SIZE * 0.5)
-	assert_eq(f._sheet.modulate, LevelPaper.shade(LevelOrderForm.LOCKED_DIM))
-	assert_eq(f.lock.modulate, LevelPaper.shade(LevelOrderForm.LOCK_DIM))
 
 
 ## Teczki: nazwa w jednym wierszu, opis w trzech, nic poza tym; każdy Krąg ma swój znak.
@@ -203,18 +162,6 @@ func test_case_texts_fit() -> void:
 			assert_not_null(card.find_child("Mark", true, false), what)
 			card.free()
 	TranslationServer.set_locale(was)
-
-
-func test_sealed_cases_have_own_seals_and_no_lock() -> void:
-	var s := _screen({"levels": SAMPLE.make()})
-	var seen: Array[Texture2D] = []
-	for n in range(2, 10):
-		var c := s.case_card(n)
-		assert_false(c._seal.texture in seen, "Krąg %d ma swoją pieczęć" % n)
-		seen.append(c._seal.texture)
-		assert_null(c.find_child("Lock", true, false))
-		assert_null(c.find_child("Title", true, false))
-		assert_eq(c._dark.modulate, LevelPaper.shade(LevelCaseCard.DIM[0]))
 
 
 func test_resume_bar_only_with_save() -> void:

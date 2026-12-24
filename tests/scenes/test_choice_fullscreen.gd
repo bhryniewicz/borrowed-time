@@ -168,6 +168,25 @@ func test_disabled_form_cannot_be_picked() -> void:
 	assert_signal_emitted_with_parameters(_screen, "picked", [1])
 
 
+## Kto podbija: karę kontroler, perk i los firma, niedostępny druk – samo skreślenie bez podpisu.
+func test_stamp_by_kind() -> void:
+	var box := ChoiceSheet.FIELD.grow(-ChoiceSheet.STAMP_PAD)
+	var tex := func(id: StringName) -> Texture2D:
+		var t := LevelPaper.stamp(box, 0.0, id)
+		autofree(t)
+		return t.texture
+	for k: Array in [["kary", ChoiceOffers.SHACKLE_STAMP], ["perk", ChoiceSheet.STAMP], ["ocalony", ChoiceSheet.STAMP]]:
+		_screen.open(SAMPLES.head(k[0]), SAMPLES.offers(k[0]))
+		for f in _screen.forms():
+			assert_eq(f._print.texture, tex.call(k[1]), k[0])
+	var labels: Array = []
+	for why: String in ["", "x"]:
+		_screen.open(SAMPLES.head("ocalony"), [SAMPLES.fate("alembic", why)])
+		labels.append(_screen.forms()[0].find_children("*", "Label", true, false).size())
+	assert_eq(_screen.forms()[0]._print.texture, tex.call(ChoiceSheet.STAMP_DENIED))
+	assert_eq(labels[0], labels[1], "niedostępny – bez dodatkowego napisu")
+
+
 ## Opisy i nazwy wszystkich perków i Kajdan mieszczą się na druku w obu językach.
 func test_texts_fit() -> void:
 	var was := TranslationServer.get_locale()

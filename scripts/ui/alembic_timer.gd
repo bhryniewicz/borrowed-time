@@ -1,25 +1,21 @@
-# AlembicTimer – czas warzenia wokół komory Alembiku (wybór autora 24.12.2026): gładka linia biegnie dookoła wnęki – od
-# lewego dołu, po łuku, do prawego dołu – i zapala się zielenią wraz z postępem; dokładny czas w tabliczce w prawym
-# dolnym rogu. Gotowe naczynie: cała linia świeci i spokojnie oddycha, tabliczka zostaje z boku, zalana płynem, bez
-# napisu. Dostaje gotowe dane, nic nie liczy. Linia jest efektem świata (antyaliasing), kolory tylko z tokenów.
+# AlembicTimer – czas warzenia wokół komory Alembiku (wybór autora 24.12.2026): gładka linia biegnie dookoła wnęki –
+# od lewego dołu, po łuku, do prawego dołu – i zapala się zielenią wraz z postępem. Gotowe naczynie: cała linia świeci
+# i spokojnie oddycha. Czasu liczbą nie ma (autor 24.12.2026: linia i poziom płynu wystarczą). Dostaje gotowe dane,
+# nic nie liczy. Linia jest efektem świata (antyaliasing), kolory tylko z tokenów.
 class_name AlembicTimer
 extends Control
 
-const G := 3.0
 const RING := Rect2(8, 5, -16, -8)  # odsunięcie linii od pola komory: x, y, zmiana szerokości i wysokości
 const ROUND := 30.0  # promień łuku wnęki
 const ARC_STEPS := 12
-const LINE := 5.0
-const EDGE := 11.0  # ciemne podłoże linii – czytelna na jasnym kamieniu
-const HALO := 13.0  # poświata zapalonej części
+const LINE := 8.0
+const EDGE := 14.0  # ciemne podłoże linii – czytelna na jasnym kamieniu
+const HALO := 19.0  # poświata zapalonej części
 const HALO_A := Vector2(0.25, 0.65)  # gotowa: najsłabsza i najsilniejsza w oddechu
-const TAG := Vector2(90, 39)
-const TAG_OUT := Vector2(12, 15)  # tyle tabliczka wystaje poza prawy dolny róg komory
 
 var _state := ""
 var _progress := 0.0
 var _pulse := 1.0
-var _time: Label
 var _path := PackedVector2Array()
 var _len := 0.0
 
@@ -31,17 +27,6 @@ func setup(slot_size: Vector2) -> void:
 	_path = _arch(Rect2(RING.position, size + RING.size))
 	for i in range(1, _path.size()):
 		_len += _path[i].distance_to(_path[i - 1])
-	_time = UiBits.label("", &"LabelTitle", Pal.BONE)
-	_time.name = "Time"
-	_time.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_time.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_time.position = _tag_rect().position
-	_time.size = TAG
-	add_child(_time)
-
-
-func _tag_rect() -> Rect2:
-	return Rect2((size - TAG + TAG_OUT).round(), TAG)
 
 
 ## Obrys wnęki: lewy bok od dołu, łuki rogów, prawy bok w dół.
@@ -69,8 +54,7 @@ func _part(k: float) -> PackedVector2Array:
 	return out
 
 
-func sync(state: String, progress: float, text: String) -> void:
-	_time.text = text if state == "brewing" else ""
+func sync(state: String, progress: float) -> void:
 	if state == _state and is_equal_approx(progress, _progress):
 		return
 	_state = state
@@ -97,13 +81,3 @@ func _draw() -> void:
 		draw_polyline(lit, Pal.GRACE_DARK.lerp(Pal.GRACE, 0.5 + 0.5 * _pulse) if ready_now else Pal.GRACE, LINE, true)
 		if not ready_now:  # czoło linii
 			draw_circle(lit[lit.size() - 1], LINE * 0.8, Pal.BONE, true, -1.0, true)
-	_draw_tag(ready_now)
-
-
-func _draw_tag(full: bool) -> void:
-	var t := _tag_rect()
-	draw_rect(t, Pal.VOID)
-	draw_rect(t.grow(-G), Pal.GRACE_DARK if full else Pal.PANEL)
-	draw_rect(t.grow(-G * 2.0), Pal.VOID_DEEP)
-	if full:
-		draw_rect(t.grow(-G * 3.0), Pal.GRACE_DARK.lerp(Pal.GRACE, _pulse))

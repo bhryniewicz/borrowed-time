@@ -5,7 +5,8 @@ class_name GameMenu
 extends RefCounted
 
 
-## Menu glowne: continue_run, abandon_run (zapisane zlecenie), start zycia (next_life / begin_life jak miedzy zyciami – StartFlow), Kurs udzialow, quit.
+## Menu glowne: continue_run, abandon_run (zapisane zlecenie),
+## start zycia (next_life / begin_life jak miedzy zyciami – StartFlow), Kurs udzialow, quit.
 static func main_actions(out: Array[Dictionary]) -> void:
 	var info := Save.run_info()
 	var has := not info.is_empty()
@@ -133,7 +134,6 @@ static func _to_main_menu() -> Dictionary:
 		enter_main(&"pause_menu")
 		return {"saved": saved, "menu": String(GameAPI.MENU_MAIN)}
 	GameAPI.pending_unlocks = []
-	GameAPI.pending_circles = []
 	enter_main(&"between_lives")
 	return {"saved": false, "menu": String(GameAPI.MENU_MAIN)}
 
@@ -164,7 +164,6 @@ static func suspend() -> Dictionary:
 	GameAPI.last_summary = {}
 	GameAPI.between_screen = &""
 	GameAPI.pending_unlocks = []
-	GameAPI.pending_circles = []
 	EventBus.emit(&"run_suspended", info)
 	return info
 
@@ -183,7 +182,6 @@ static func resume_from_save(d: Dictionary) -> Dictionary:
 	GameAPI.between_screen = &""
 	GameAPI.last_summary = {}
 	GameAPI.pending_unlocks = []
-	GameAPI.pending_circles = []
 	Save.reset_autosave()
 	EventBus.emit(&"run_loaded", {"life": Run.life_index, "tick": Run.tick_count, "sand_s": Hourglass.sand_s(),
 		"character": String(Run.character), "circle": Run.circle, "level": Run.level, "codec_ok": why == ""})
@@ -191,7 +189,7 @@ static func resume_from_save(d: Dictionary) -> Dictionary:
 
 
 ## Stan menu dla UI i botow (snapshot.menu): {open: "" | pause | main, can_save, why_no_save, has_run, run,
-## circles_unlocked}. Kregi i poziomy – snapshot.levels.
+## circles_unlocked (wszystkie)}. Kregi i poziomy – snapshot.levels.
 static func to_json() -> Dictionary:
 	var block := save_block()
 	var open := ""
@@ -201,5 +199,5 @@ static func to_json() -> Dictionary:
 		open = String(GameAPI.MENU_PAUSE)
 	return {
 		"open": open, "can_save": block == &"", "why_no_save": String(block), "has_run": Save.has_run(),
-		"run": Save.run_info(), "circles_unlocked": Meta.circle_unlocked,
+		"run": Save.run_info(), "circles_unlocked": DB.circle_count(),
 	}

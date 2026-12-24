@@ -4,6 +4,8 @@
 # `--script=win,win,lose` – wyniki kolejnych prób (po ostatniej wygranej bierze; puste = bierze pierwszy kryształ);
 # `--start=quartz|garnet|amethyst|onyx|opal`, `--amount=n`; `--still=n` – po n-tym losowaniu wskazuje klawisz i kończy;
 # `--keys` – sama plansza stanów klawiszy ×3 (zwykły, wskazany, wciśnięty, zablokowany);
+# `--tip=take|more` – przy `--still` wskazuje ten klawisz i czeka na dymek; `--long` – film: drugie naczynie dochodzi
+# na oczach gracza;
 # `--locale=pl|en`, `--motion=reduced`.
 extends Node
 
@@ -13,11 +15,16 @@ const MOVE_S := 0.45
 const LOOK_S := 0.8  # chwila Piwnicy przed wejściem w zakładkę
 const TAIL_S := 1.6
 const SHEET_K := 3.0
+const RUSH_S := 3.5
+const TIP_S := 1.6
+const RUSH_FROM := 0.6
 
 var _script: PackedStringArray = []
 var _start := &"quartz"
 var _amount := 1
 var _still := 0
+var _tip := "more"
+var _rush := false  # naczynie dochodzi w RUSH_S od RUSH_FROM pozostałego czasu
 var _tries := 0
 var _flow: AlembicDistillFlow
 var _cursor: Control
@@ -43,6 +50,10 @@ func _ready() -> void:
 				Settings.reduce_motion = v == "reduced"
 			"--still":
 				_still = int(v)
+			"--tip":
+				_tip = v
+			"--long":
+				_rush = true
 	Settings.persist = false
 	Save.enabled = false
 	add_child(MAIN.instantiate())
@@ -59,7 +70,8 @@ func _run() -> void:
 	sv.brew(sv.spawn(15))
 	var c := sv.cauldrons[0]
 	c.result = _start
-	c.left_ticks = DB.balance.s_to_ticks(1.2)
+	c.left_ticks = int(c.total_ticks * RUSH_FROM) if _rush else DB.balance.s_to_ticks(1.2)
+	get_viewport().gui_embed_subwindows = true  # dymki silnika na filmie
 	EventBus.alembic_ready.connect(_arrange)
 	var at := sv.brew(sv.spawn(15))
 	sv.cauldrons[at].left_ticks = DB.balance.s_to_ticks(100.0)
@@ -78,6 +90,13 @@ func _run() -> void:
 		_flow = get_tree().root.find_child("DistillFlow", true, false) as AlembicDistillFlow
 	_flow.waiting.connect(_choose)
 	_flow.finished.connect(_on_finished)
+
+
+func _process(delta: float) -> void:
+	if _rush and Run.is_alive and not Run.survivors.cauldrons.is_empty():
+		var c := Run.survivors.cauldrons[0]
+		if c.left_ticks > 1 and get_tree().root.find_child("Chamber_0", true, false) != null:
+			c.left_ticks = maxi(1, c.left_ticks - int(ceilf(c.total_ticks * RUSH_FROM * delta / RUSH_S)))
 
 
 ## Naczynie gotowe: podstawiony kryształ i taki stan strumienia, że próby wypadną wg scenariusza.
@@ -115,12 +134,15 @@ func _fits(c: SurvivorSystem.Cauldron) -> bool:
 func _choose() -> void:
 	_tries += 1
 	if _still == _tries:
-		await _go(_flow.keys().key("more").get_global_rect().get_center() + Vector2(30, 12), false)
+		await _go(_flow.keys().key(_tip).get_global_rect().get_center() + Vector2(30, 12), false)
 		await _wait(1.5)
 		get_tree().quit()
 		return
 	await _wait(THINK_S)
 	var pad := _flow.keys().key("more" if _tries <= _script.size() else "take")
+	if _rush:  # najpierw chwila na dymek
+		await _go(pad.get_global_rect().get_center() + Vector2(30, 12), false)
+		await _wait(TIP_S)
 	await _go(pad.get_global_rect().get_center() + Vector2(30, 12), true)
 
 

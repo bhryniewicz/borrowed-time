@@ -312,15 +312,21 @@ def coin(g, x, y, r):
     g.disc(x, y, r - 4.4)
 
 
-def g_greed(g):  # klepsydra między stosami monet
+def g_greed(g):  # zegarek między stosami monet (24.12.2026 – czas = zegarek, dawniej klepsydra)
     for s in (1, -1):
-        g.bar(-10.8, s * 19.5 - 2.6, 10.8, s * 19.5 + 2.6, 1.4)
-        g.poly([(-9.6, s * 16), (9.6, s * 16), (9, s * 9), (2.4, 0), (-2.4, 0), (-9, s * 9)])
-        g.poly([(-7.4, s * 14.4), (7.4, s * 14.4), (6.7, s * 9.8), (0, s * 2.2), (-6.7, s * 9.8)], False)
         for k in range(4 if s > 0 else 3):
-            g.bar(s * 16.6 - 4.1, 15.4 - 4.4 * k, s * 16.6 + 4.1, 18.8 - 4.4 * k, 1.5)
-    g.poly([(-5.6, -8.6), (5.6, -8.6), (0, -2.0)])
-    g.poly([(-7.2, 14), (7.2, 14), (0, 6.5)])
+            g.bar(s * 17.4 - 4.6, 16.4 - 4.6 * k, s * 17.4 + 4.6, 19.9 - 4.6 * k, 1.5)
+    g.disc(0, 4, 17.6, False)  # przerwa przed monetami
+    g.disc(0, 4, 15.6)
+    g.disc(0, 4, 12.2, False)
+    for x, y in ((0, -7), (0, 15), (11, 4), (-11, 4)):
+        g.line([(x * 0.98, 4 + (y - 4) * 0.98), (x * 0.78, 4 + (y - 4) * 0.78)], 2.0)
+    g.line([(0, 4), (0, -3.6)], 2.6)
+    g.line([(0, 4), (5.6, 7.3)], 3.2)
+    g.disc(0, 4, 2.2)
+    g.poly([(-3.2, -15), (3.2, -15), (3.2, -10.5), (-3.2, -10.5)])
+    g.disc(0, -18.2, 5)
+    g.disc(0, -18.2, 2.3, False)
 
 
 def g_greed_b(g):  # worek z monetami

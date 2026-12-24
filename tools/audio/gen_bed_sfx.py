@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tła ekranów-zakładek (24.12.2026, decyzja autora: na ekranie gra TYLKO jedno tło, muzyka gry znika):
-MASZYNY – kuźnia (`forge_bed_loop`), SKLEP – szepty (`whisper_bed_loop`); Alembik ma już bulgot
+MASZYNY – kuźnia (`forge_bed_loop`), SKLEP – rzadkie szepty (`whisper_bed_loop`); Alembik ma już bulgot
 (`alembic_bubble_loop`, gen_old_sfx.py). Czysta synteza (numpy + scipy), deterministyczna, bez sampli i bez melodii.
 
   python3 tools/audio/gen_bed_sfx.py [id…]     # → assets/sfx/bed/<id>.wav
@@ -12,8 +12,8 @@ okresach), a plik to okres środkowy. Koniec pliku przechodzi w początek tak sa
 Import: `edit/loop_mode=2` (jak alembic_bubble_loop.wav.import). Poziom jak bulgot: ta sama głośność
 krótkoterminowa TARGET_ST, miks w data/audio.json → volume_db.
 
-Szepty to NIE są słowa: szum (bez głosu) przez trzy rezonanse-formanty losowych samogłosek, sylaby o losowej
-długości, przed częścią z nich losowy szum spółgłoski (s / sz / h / zwarcie). Nic nie jest wzięte z żadnego języka.
+Szepty to NIE są słowa: szum (bez głosu) przez niskie rezonanse-formanty losowych samogłosek, sylaby o losowej
+długości, przed częścią z nich ciche „h”. Nic nie jest wzięte z żadnego języka.
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ from gen_reel_sfx import MAX_LIMIT_DB, PEAK_MAX, ROOT, TARGET_ST, ir  # noqa: E4
 
 OUT = os.path.join(ROOT, "assets", "sfx", "bed")
 FORGE_S = 10.0
-WHISPER_S = 12.0
+WHISPER_S = 50.0
 
 
 # =========================================================== klocki okresowe
@@ -109,79 +109,73 @@ def s_forge_bed_loop(rng):
 
 # =========================================================== szepty
 
-VOWELS = ((700, 1150, 2500), (450, 800, 2600), (325, 700, 2530), (500, 1800, 2500), (300, 2200, 2900),
-          (600, 1500, 2450), (400, 1100, 2400))
-CONS = ((4500, 8500, 0.07), (2200, 5200, 0.08), (900, 3200, 0.06), (0, 0, 0.0))  # s, sz, h, bez
+# Uwaga autora 24.12.2026: „szepty nie non-stop, tylko leciutko; za wysokie, denerwują ucho” → pomruk zza ściany:
+# niskie formanty (trzeci ledwie zaznaczony), bez syczących spółgłosek i suchych zwarć, całość przez dolnoprzepustowy WHISPER_LP,
+# krótkie frazy (2–4 s) rozdzielone 6–14 s samego cichego szmeru. Długa pętla zamiast timera w kodzie.
+VOWELS = ((620, 1050, 2100), (450, 800, 2200), (325, 700, 2150), (500, 1300, 2100), (300, 900, 2300),
+          (560, 1200, 2050), (400, 1000, 2000))
+WHISPER_LP = 2400.0
+# (start [s], długość [s]) fraz w pętli; przerwy 6,6–13,2 s (ostatnia przez szew – szew wypada w ciszy)
+EPISODES = ((4.0, 3.2), (15.5, 2.4), (24.5, 3.8), (38.0, 2.8))
 
 
 def syllable(rng, src: np.ndarray, dur: float, tract: float) -> np.ndarray:
-    """Jedna szeptana sylaba: wycinek szumu przez trzy formanty losowej samogłoski, przed nią czasem spółgłoska."""
+    """Jedna szeptana sylaba: wycinek szumu przez niskie formanty losowej samogłoski (trzeci ledwie zaznaczony), miękki atak; przed częścią
+    sylab ciche „h” (bez „s”/„sz” i bez zwarć – to one świszczały)."""
     n = n_of(dur)
     s0 = int(rng.integers(0, len(src) - n - 1))
     seg = src[s0:s0 + n]
     v = VOWELS[int(rng.integers(0, len(VOWELS)))]
     out = np.zeros(n)
-    for f, a in zip(v, (1.0, 0.7, 0.3)):
+    for f, a in zip(v, (1.0, 0.5, 0.12)):
         f = f * tract * rng.uniform(0.94, 1.06)
-        out += a * bp(seg, f * 0.88, f * 1.13) * 3.0
+        out += a * bp(seg, f * 0.86, f * 1.15) * 3.0
     k = np.linspace(0, 1, n)
-    env = np.sin(np.pi * k ** rng.uniform(0.55, 0.9)) ** 1.5
-    out *= env
-    lo, hi, cd = CONS[int(rng.integers(0, len(CONS)))]
-    if cd > 0.0:
-        m = min(n, n_of(cd * rng.uniform(0.7, 1.3)))
-        out[:m] += bp(seg[:m], lo, hi) * np.hanning(m) * rng.uniform(0.5, 1.1)
-    elif rng.random() < 0.5:  # zwarcie: krótki suchy impuls
-        m = min(n, n_of(0.008))
-        out[:m] += hp(seg[:m], 2500) * np.exp(-np.linspace(0, 7, m)) * 1.2
+    out *= np.sin(np.pi * k ** rng.uniform(0.7, 1.0)) ** 2  # wolniejszy atak niż dawniej (bez „stuknięć”)
+    if rng.random() < 0.35:
+        m = min(n, n_of(0.09 * rng.uniform(0.7, 1.3)))
+        out[:m] += bp(seg[:m], 500, 1500) * np.hanning(m) * rng.uniform(0.25, 0.5)
     return out
 
 
-def phrase(rng, src: np.ndarray, tract: float) -> np.ndarray:
-    """Szeptane „zdanie” bez słów: 3–8 sylab, tempo i siła losowe, końcówka cichnie."""
-    count = int(rng.integers(3, 9))
-    parts, at, total = [], 0.0, 0.0
-    for i in range(count):
-        d = rng.uniform(0.09, 0.24)
-        parts.append((at, syllable(rng, src, d, tract) * rng.uniform(0.5, 1.0) * (1.0 - 0.4 * i / count)))
-        at += d * rng.uniform(0.62, 0.95) + (rng.uniform(0.08, 0.3) if rng.random() < 0.15 else 0.0)
-        total = max(total, parts[-1][0] + d)
-    out = np.zeros(n_of(total) + 2)
+def phrase(rng, src: np.ndarray, tract: float, dur: float) -> np.ndarray:
+    """Szeptane „zdanie” bez słów o długości ~dur: sylaby jedna za drugą, siła losowa, końcówka cichnie."""
+    parts, at = [], 0.0
+    while at < dur - 0.3:
+        d = rng.uniform(0.14, 0.32)
+        parts.append((at, syllable(rng, src, d, tract) * rng.uniform(0.5, 1.0)))
+        at += d * rng.uniform(0.7, 1.0) + (rng.uniform(0.1, 0.3) if rng.random() < 0.15 else 0.0)
+    out = np.zeros(n_of(at + 0.4))
     for a, s in parts:
         out[n_of(a):n_of(a) + len(s)] += s
-    return out
+    out = out[:n_of(dur)]
+    k = np.linspace(0, 1, len(out))
+    return out * np.clip(k / 0.25, 0, 1) ** 2 * np.clip((1 - k) / 0.35, 0, 1) ** 2  # łagodne wejście i wyjście frazy
 
 
 def s_whisper_bed_loop(rng):
-    """Szepty zza ściany: siedem głosów (każdy inna „długość gardła”, inne miejsce w stereo) szepcze bez słów,
-    jeden na drugim; trzy wolne oddechy; cichy szmer pomieszczenia. Krótki kamienny pogłos."""
+    """Pomruk zza ściany: cztery krótkie frazy na 50 s (jeden głos, czasem cichszy drugi), między nimi sam cichy,
+    niski szmer pomieszczenia. Krótki kamienny pogłos, całość ściemniona filtrem dolnoprzepustowym."""
     n = n_of(WHISPER_S)
     t = np.arange(n) / SR
     src = noise(n_of(4.0), rng)
     buf = np.zeros((n, 2))
-    for v in range(7):
-        tract = 0.86 + 0.07 * v * rng.uniform(0.8, 1.2)
-        pan = -0.75 + 0.25 * v
-        near = rng.uniform(0.35, 1.0)
-        at = rng.uniform(0.0, 2.0)
-        while at < WHISPER_S:
-            ph = phrase(rng, src, tract)
-            if at + len(ph) / SR < WHISPER_S + 0.6:
-                wrap_place(buf, lp(ph, 3800 + 3500 * near), at, 0.5 * near, pan=pan)
-            at += len(ph) / SR + rng.uniform(0.4, 1.8)
-    for at, pan in ((1.4, -0.4), (5.6, 0.5), (9.3, 0.0)):  # oddechy: wdech w górę pasma, wydech w dół
-        m = n_of(1.5)
-        k = np.linspace(0, 1, m)
-        br = bp(noise(m, rng), 420, 1500) * np.sin(np.pi * k) ** 2 * (0.6 + 0.4 * np.sin(np.pi * k * 2))
-        wrap_place(buf, br, at, 0.22, pan=pan)
+    for i, (at, dur) in enumerate(EPISODES):
+        tract = rng.uniform(0.74, 0.92)
+        wrap_place(buf, phrase(rng, src, tract, dur), at, 0.5, pan=rng.uniform(-0.45, 0.45))
+        if i % 2 == 0:  # drugi, dalszy głos – wchodzi później, cichszy
+            d2 = dur * rng.uniform(0.5, 0.7)
+            wrap_place(buf, phrase(rng, src, tract * rng.uniform(0.86, 0.95), d2), at + rng.uniform(0.4, 0.8), 0.22,
+                       pan=rng.uniform(-0.6, 0.6))
     buf = per_reverb(buf, "stone", 0.32)
-    air = per_noise(n, rng, lambda x: bp(x, 180, 1400)) * (0.75 + 0.25 * np.sin(2 * np.pi * t / 6.0))
-    return buf + to_st(air) * 0.035
+    air = per_noise(n, rng, lambda x: bp(x, 110, 520)) * (0.75 + 0.25 * np.sin(2 * np.pi * t / 10.0))
+    x = buf + to_st(air) * 0.04
+    return mid(lp(tile3(x), WHISPER_LP, 4), n)  # okresowo – szew zostaje czysty
 
 
 SOUNDS = {
     "forge_bed_loop": (s_forge_bed_loop, "pętla 10 s: kuźnia w oddali – młot w kowadło, łańcuch, buczenie"),
-    "whisper_bed_loop": (s_whisper_bed_loop, "pętla 12 s: nakładające się szepty bez słów i oddechy"),
+    "whisper_bed_loop": (s_whisper_bed_loop, "pętla 50 s: cztery krótkie, niskie frazy szeptu bez słów, między nimi cisza"),
 }
 LOUD: dict = {}
 

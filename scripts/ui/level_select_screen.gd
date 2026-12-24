@@ -1,16 +1,14 @@
 # Wybór poziomu (ScreenLevelSelect, wybór autora 21.12.2026, uwagi 22.12.2026): dwa kroki w jednym ekranie.
-#   krok 1 „tablica Kręgów” – 9 teczek (LevelCaseCard, 5 + 4); zamknięty Krąg = teczka z kłódką, bez nazwy i obrazka,
+#   krok 1 „tablica Kręgów” – 9 teczek (LevelCaseCard, 5 + 4), wszystkie otwarte od startu,
 #   krok 2 „zlecenia” – trzy druki obok siebie (LevelOrderForm) na mocniej przygaszonym tle; klik w druk od razu
 #   startuje poziom. Przycisków nie ma – `ui_cancel` cofa o krok, z kroku 1 – `back_pressed`.
 # Dokumenty stoją na środku pola pod sztandarem. Klawiatura i pad: `ui_left/right/up/down` (i WASD) – teczka albo druk,
 # `ui_accept` – otwórz / zacznij. Nic nie jest wskazane, dopóki kursor na coś nie najedzie albo gracz nie użyje
 # klawiatury / pada (pierwszy ruch wskazuje domyślną teczkę lub druk, dopiero następny przesuwa).
 # Na dole opcjonalny pasek wznowienia przerwanej gry (`resume_pressed`; z klawiatury strzałką w dół z drugiego rzędu).
-# Reguły (co otwarte, zamknięte, zrobione) i liczby daje logika – `snapshot().levels` (LevelEnterFlow.levels()); ekran
+# Reguły (co zrobione) i liczby daje logika – `snapshot().levels` (LevelEnterFlow.levels()); ekran
 # tylko pokazuje. Wybór druku wysyła `chosen` raz i blokuje wejście, dopóki przepływ (LevelEnterFlow:
 # pieczątka → choose_level) nie zdejmie ekranu albo nie zawoła `release()`.
-# Druk odblokowany, a jeszcze niewidziany (LevelEnterFlow.take_unseen), wypełnia się raz: kłódka, malowanie, maszyna do
-# pisania (LevelOrderReveal); klik albo `ui_accept` w trakcie pomija animację i nic nie wybiera.
 # Przejście: teczki gasną, tło ciemnieje, druki wsuwają się od dołu po kolei (STEP_S);
 # „Ogranicz ruch” – od razu.
 class_name LevelSelectScreen
@@ -31,7 +29,6 @@ const STEP_S := 0.32
 const STAGGER_S := 0.07
 const FADE_IN_S := 0.25  # wyjście z czerni po zasłonie wyboru postaci
 const SLIDE := 90.0
-const REVEAL_GAP_S := 0.6  # odstęp, gdy naraz wypełnia się kilka druków
 const RESUME := Rect2(400, 992, 1120, 64)
 const ON_RESUME := 100  # wskaźnik na pasku wznowienia
 const FADE_Z := 60  # czerń po wyborze postaci – nad sztandarem (20)
@@ -103,14 +100,13 @@ func forms() -> Array[LevelOrderForm]:
 	return _forms
 
 
-## Wskazuje druk `n` (0 – żaden); pozostałe przygasają, gdy wskazany jest otwarty.
+## Wskazuje druk `n` (0 – żaden); pozostałe przygasają.
 func point_form(n: int) -> void:
 	if _sent:
 		return
 	level = n
-	var on := form(n) != null and not form(n).locked
 	for f in _forms:
-		f.point(f.level == n, on)
+		f.point(f.level == n, form(n) != null)
 
 
 ## Ekran znów przyjmuje wejście (życie nie ruszyło).
@@ -240,8 +236,7 @@ func _build_resume() -> void:
 # --- kroki ---
 
 func _open_circle(n: int, animate: bool) -> void:
-	var c := circle_data(n)
-	if _busy or _sent or not bool(c.get("unlocked", false)):
+	if _busy or _sent:
 		return
 	circle = n
 	level = 0
@@ -249,29 +244,13 @@ func _open_circle(n: int, animate: bool) -> void:
 	_point(n, _by_keys)  # po otwarciu myszą powrót do teczek nic nie zaznacza
 	_build_orders()
 	_want = int(_data.get("level", 0)) if n == int(_data.get("circle", 0)) else 0  # ostatnio wybrany
-	for f in _forms:  # inaczej pierwszy otwarty, jeszcze niezamknięty poziom
-		if _want == 0 and not f.locked and not f.closed:
+	for f in _forms:  # inaczej pierwszy niezamknięty poziom
+		if _want == 0 and not f.closed:
 			_want = f.level
 	_want = maxi(1, _want)
 	if _by_keys:
 		point_form(_want)
 	_show_step(animate)
-	LevelEnterFlow.mark_circle_seen(c)
-	var wait := STEP_S * 1.6 if animate else STEP_S
-	for f in _forms:
-		if LevelEnterFlow.take_unseen(n, c["levels"][f.level - 1]):
-			f.reveal(wait, f.level > 1)
-			wait += REVEAL_GAP_S
-
-
-## Kończy trwające wypełnianie druków; false – nic nie trwało.
-func _skip_reveal() -> bool:
-	var any := false
-	for f in _forms:
-		if circle > 0 and f.revealing():
-			f.skip_reveal()
-			any = true
-	return any
 
 
 func _back() -> void:
@@ -285,9 +264,9 @@ func _back() -> void:
 	_show_step(true)
 
 
-## Start poziomu `n`: raz, tylko z otwartego druku.
+## Start poziomu `n`: raz, tylko z kroku 2.
 func _start(n: int) -> void:
-	if circle == 0 or _busy or _sent or form(n) == null or form(n).locked:
+	if circle == 0 or _busy or _sent or form(n) == null:
 		return
 	point_form(n)
 	_sent = true
@@ -352,11 +331,6 @@ func _settle() -> void:
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
 		return
-	var mb := event as InputEventMouseButton
-	if mb != null:
-		if mb.pressed and not mb.double_click and mb.button_index == MOUSE_BUTTON_LEFT and not _busy and _skip_reveal():
-			get_viewport().set_input_as_handled()
-		return
 	var dir := _dir(event)
 	if dir != Vector2i.ZERO:
 		if _busy or _sent:
@@ -408,7 +382,7 @@ func _step_board(d: Vector2i) -> void:
 	_point(to, true)
 
 
-## Druk obok (także zablokowany – pokazuje warunek); pierwszy ruch wskazuje domyślny.
+## Druk obok; pierwszy ruch wskazuje domyślny.
 func _step_orders(dx: int) -> void:
 	if level == 0:
 		point_form(_want)
@@ -417,7 +391,7 @@ func _step_orders(dx: int) -> void:
 
 
 func _accept() -> void:
-	if _busy or _sent or _skip_reveal():
+	if _busy or _sent:
 		return
 	if circle > 0:
 		if level == 0:

@@ -3,7 +3,7 @@
 # Kontrakt akcji, zdarzen i snapshotu: docs/mechaniki/API.md.
 # Stany (M3): in_life (Run.is_alive) / between_lives (po rozliczeniu albo przed pierwszym zyciem). Miedzy zyciami
 # ekrany life_summary → (share_track) i akcje open/close_share_track, share_track_seen, begin_life.
-# 21.12.2026 (StartFlow – scripts/systems/start_flow.gd): po rozliczeniu [character_unlock × n] → [circle_unlock × n]
+# 21.12.2026 (StartFlow – scripts/systems/start_flow.gd): po rozliczeniu [character_unlock × n]
 # (continue_unlock) → life_summary → (share_track) → next_life → character_select (back_from_characters)
 # → choose_character → zycie na LevelSystem.target(); level_select (back_to_levels, choose_level) – poza droga do gry,
 # przyszly podglad akt. begin_life {character?, circle?, level?} – start od razu (boty).
@@ -55,9 +55,8 @@ const KIND_SHACKLE: StringName = &"shackle"
 ## M11: ekrany miedzy zyciami (between_screen) i powody why_disabled postaci.
 const SCREEN_CHARACTER_UNLOCK: StringName = &"character_unlock"
 const SCREEN_CHARACTER_SELECT: StringName = &"character_select"
-## 21.12.2026: wybor Kregu i poziomu, plansza nowego Kregu.
+## 21.12.2026: wybor Kregu i poziomu (teczki).
 const SCREEN_LEVEL_SELECT: StringName = &"level_select"
-const SCREEN_CIRCLE_UNLOCK: StringName = &"circle_unlock"
 const WHY_SCREEN: StringName = &"wrong_screen"
 ## M12 – menu, zapis zycia (ustawienia_i_zapis.md §4).
 const KIND_MENU: StringName = &"menu"
@@ -76,16 +75,15 @@ var sim_mode: bool = false
 ## Podsumowanie ostatniego rozliczonego zycia (life_settled).
 var last_summary: Dictionary = {}
 ## Ekran miedzy zyciami: life_summary / share_track / "" (przed pierwszym zyciem albo w zyciu);
-## M11: character_unlock (kolejka pending_unlocks), character_select; 21.12.2026: circle_unlock
-## (kolejka pending_circles), level_select.
+## M11: character_unlock (kolejka pending_unlocks), character_select; 21.12.2026: level_select.
 var between_screen: StringName = &""
 ## M11: postacie odblokowane w ostatnim rozliczeniu, ktorych plansze jeszcze czekaja (pierwsza = biezaca).
 var pending_unlocks: Array[StringName] = []
-## Kregi otwarte w ostatnim rozliczeniu – plansze po postaciach (pierwszy = biezacy).
-var pending_circles: Array[int] = []
+## Poziom wybrany jawnie w teczkach (choose_level): {circle, level} do startu zycia albo wyjscia z wyboru; {} = brak.
+var chosen_level: Dictionary = {}
 ## M11: true = begin_life {character} przyjmuje tez zablokowane postacie (symulacja --allow-locked).
 var allow_locked: bool = false
-## M11: > 0 = Krag (i poziom) kolejnych zyc ustalony z gory (runner --circle / --level) – bez blokady odblokowan.
+## M11: > 0 = Krag (i poziom) kolejnych zyc ustalony z gory (runner --circle / --level).
 var forced_circle: int = 0
 var forced_level: int = 0
 ## M12: menu pauzy otwarte (Esc w zyciu; pauza &"menu").
@@ -105,7 +103,7 @@ var state: StringName:
 
 
 ## Start zycia. opts: seed (brak = z zegara), character, circle, level (bez obu – LevelSystem.target;
-## sam circle – poziom 1; bez sprawdzania odblokowan, to robi begin_life), overrides {sciezka: wartosc} (DB.balance),
+## sam circle – poziom 1; blokade postaci sprawdza begin_life), overrides {sciezka: wartosc} (DB.balance),
 ## perks [id] – perki tego zycia (testy, symulacja).
 ## Trwajace zycie jest najpierw konczone powodem &"restarted".
 func start_life(opts: Dictionary = {}) -> Dictionary:
@@ -146,7 +144,7 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 	last_summary = {}
 	between_screen = &""
 	pending_unlocks = []
-	pending_circles = []
+	chosen_level = {}
 	# M11: kolejnosc efektow startu – postac (character:<id>) → perki (12 §2.6).
 	var char_effects := CharacterSystem.apply(Run.effects, Run.character)
 	var perks: Array = []
@@ -608,7 +606,7 @@ func snapshot() -> Dictionary:
 	}
 
 
-## Q-176: zasady wszystkich Kregow dla ekranow miedzy zyciami (NEW CIRCLE UNLOCKED, wybor Kregu):
+## Q-176: zasady wszystkich Kregow dla ekranow miedzy zyciami (wybor Kregu):
 ## [{circle, rule_key, rule_args (DB.circle_rule_args)}], kolejno 1..circle_count.
 func _circle_rules_json() -> Array:
 	var out: Array = []
@@ -656,11 +654,8 @@ func _settle() -> Dictionary:
 		Meta.lives_played += 1
 	# M11: cele postaci i odblokowania – wylacznie tutaj (H3: na life_settled); plansze przed podsumowaniem.
 	pending_unlocks = CharacterSystem.settle(summary)
-	# 21.12.2026: wygrana poziomu (summary.won), rekord, odblokowania – nowy Krag ma plansze po postaciach.
+	# 21.12.2026: wygrana poziomu (summary.won), rekord, zamkniete poziomy.
 	LevelSystem.settle(summary)
-	pending_circles = []
-	if int(summary["circle_unlocked"]) > 0:
-		pending_circles.append(int(summary["circle_unlocked"]))
 	Save.save_meta()
 	last_summary = summary
 	between_screen = StartFlow.screen_after_settle()

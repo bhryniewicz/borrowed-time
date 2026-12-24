@@ -41,7 +41,7 @@ static func _perk(id: String) -> Dictionary:
 
 
 static func fate(id: String, why := "") -> Dictionary:
-	return ChoiceOffers.survivor({"key": id, "photo": id, "enabled": why == "", "why_text": why,
+	return ChoiceOffers.survivor({"key": id, "photo": id, "enabled": why == "",
 		"name": TranslationServer.translate("UI_FATE_" + id.to_upper()),
 		"desc": TranslationServer.translate("UI_FATE_%s_DESC" % id.to_upper())})
 
@@ -50,4 +50,4 @@ static func _shackle(id: String) -> Dictionary:
 	var def := load("res://data/shackles/%s.tres" % id) as ShackleDef
 	return {"key": id, "doc": TranslationServer.translate("UI_DECREE_NO_FMT"),
 		"name": TranslationServer.translate(def.name_key), "desc": TextFmt.text(def), "photo": String(def.icon),
-		"cut": ChoiceOffers.ICON_CUT}
+		"cut": ChoiceOffers.ICON_CUT, "stamp": ChoiceOffers.SHACKLE_STAMP}

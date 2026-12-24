@@ -3,7 +3,8 @@
 legenda `ascii` z palette.json, tylko tokeny; obrys `void` 1 komórka dokładany automatycznie.
 Użycie (z katalogu repo):
   python3 art/v3/gen_symbols_pixel.py --symbole     # art/v3/src/reel_symbols_proba_piksel3/sym_*.png (bez czaszki
-                                                    #   i klepsydry – te po pixelize_palette.py są dobre)
+                                                    #   i klepsydry – te po pixelize_palette.py są dobre;
+                                                    #   czas = zegarek: art/v3/gen_watches.py --symbol, 24.12.2026)
       potem: python3 art/anim_v3/reels_symbole.py --src=art/v3/src/reel_symbols_proba_piksel3
   python3 art/v3/gen_symbols_pixel.py --male        # te same rysunki przerysowane na 12×12 komórek (dymki łupu, ceny)
                                                     #   + duża ikona części z licznika (icon_scrap)

@@ -55,8 +55,7 @@ func _init(p_term: Dictionary) -> void:
 	icon.position = ICON.position
 	icon.size = ICON.size
 	_content.add_child(icon)
-	var label := tr(str(term.get("label_key", ""))).format(term.get("label_args", {}))
-	_title = LevelPaper.ink(label, NAME_PX, Pal.INK, Rect2(NAME_X, NAME_DY, SIZE.x - NAME_X - 12, size.y))
+	_title = LevelPaper.ink(price(term), NAME_PX, Pal.INK, Rect2(NAME_X, NAME_DY, SIZE.x - NAME_X - 12, size.y))
 	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	DocFont.apply(_title, NAME_PX)
 	_content.add_child(_title)
@@ -95,12 +94,9 @@ func _icon() -> StringName:
 	return ICONS.get(str(term.get("kind", "")), &"icon_blood")
 
 
-## Cena tego warunku razy `k` (atrapa makiety aneksu – prawdziwą liczbę poda CreditSystem).
-func price(k: int) -> String:
-	var args: Dictionary = (term.get("label_args", {}) as Dictionary).duplicate()
-	if args.has("n"):
-		args["n"] = int(args["n"]) * k
-	return tr(str(term.get("label_key", ""))).format(args)
+## Kara słownie („250 KRWI”) z wiersza ze snapshotu: `terms[]` – zwykła, `terms[].waiver` – po przegranym zakładzie.
+static func price(row: Dictionary) -> String:
+	return String(TranslationServer.translate(str(row.get("label_key", "")))).format(row.get("label_args", {}))
 
 
 ## Wynik aneksu: stara kara skreślona i podsunięta wyżej, nowa (albo UMORZONO) pod spodem.
@@ -115,7 +111,7 @@ func strike(new_price: String) -> void:
 	line.default_color = Pal.BLOOD
 	line.antialiased = true
 	_content.add_child(line)
-	var next := LevelPaper.ink(new_price, 28, Pal.BLOOD, Rect2(NAME_X, size.y * 0.5 + 2, 400, 32))
+	var next := LevelPaper.ink(new_price, 28, Pal.BLOOD, Rect2(NAME_X, size.y * 0.5 + 8, 400, 32))
 	DocFont.apply(next, 28, true)
 	_content.add_child(next)
 

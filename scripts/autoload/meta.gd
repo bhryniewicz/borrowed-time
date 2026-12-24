@@ -9,7 +9,7 @@
 # {recruited_total, lives_by_character}; Skazaniec zawsze w characters_unlocked (stary zapis bez postaci = Skazaniec).
 # Schemat 7 (21.12.2026, poziomy trudnosci – LevelSystem): levels_closed ["krag:poziom"], level_best {"krag:poziom":
 # {wave, time_s}}, circles_seen [krag], last_circle, last_level.
-# circle_unlocked = odczyt z levels_closed (najwyzszy otwarty Krag); setter
+# circle_unlocked = odczyt z levels_closed (pierwszy niezrobiony Krag); setter
 # (debug, testy, migracja): Kregi ponizej n zamkniete w calosci, reszta czysta.
 # Schemat 8 (22.12.2026): level_times {"krag:poziom": s} – najkrotszy czas zamkniecia poziomu.
 # Schemat 9 (23.12.2026): levels_seen ["krag:poziom"] – druki poziomow juz namalowane (akcja level_seen).
@@ -43,15 +43,16 @@ var levels_closed: Array[String] = []
 var level_best: Dictionary = {}
 ## Najkrotszy czas ZAMKNIECIA poziomu [s]: "krag:poziom" -> float (brak = niezaliczony).
 var level_times: Dictionary = {}
-## Ostatnio wybrany Krag i poziom (begin_life; po pierwszym zamknieciu – nowo otwarty).
+## Ostatnio wybrany Krag i poziom (choose_level, begin_life, choose_character).
 var last_circle: int = 1
 ## Kregi, ktorych obrazek teczki gracz juz widzial malowany (akcja circle_seen; snapshot levels.circles[].seen).
 var circles_seen: Array[int] = []
-## Poziomy "krag:poziom", ktorych odblokowany druk gracz juz widzial malowany (akcja level_seen;
+## Poziomy "krag:poziom", ktorych druk gracz juz widzial malowany (akcja level_seen;
 ## snapshot levels.circles[].levels[].seen).
 var levels_seen: Array[String] = []
 var last_level: int = 1
-## Najwyzszy otwarty Krag – liczony z levels_closed.
+## Pierwszy Krag niezrobiony w calosci (wszystkie zrobione – ostatni), z levels_closed. Nazwa ze starego zapisu –
+## od 26.12.2026 nic nie blokuje.
 var circle_unlocked: int:
 	get:
 		var n := 1

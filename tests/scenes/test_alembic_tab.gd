@@ -1,5 +1,5 @@
-# Zakładka ALEMBIK (24.12.2026): rząd kryształów bez Dusz i bez szans, wydobycie odsłaniane przy naczyniu, brak napisu
-# na gotowym naczyniu, czas na linii wokół wnęki.
+# Zakładka ALEMBIK (24.12.2026): rząd kryształów bez Dusz i bez szans, wydobycie odsłaniane przy naczyniu, naczynia
+# bez liczb – postęp na linii wokół wnęki, co robią klawisze maszyny – w dymku.
 extends GutTest
 
 var _reduced := false
@@ -90,15 +90,27 @@ func test_no_odds_anywhere() -> void:
 	assert_eq(al.find_children("*", "AlembicList", true, false).size(), 0)
 
 
-func test_ready_has_no_caption_and_brewing_shows_time() -> void:
+func test_vessel_shows_progress_only_on_the_line() -> void:
 	var al := _screen(&"quartz")
-	var time := _slot(al).find_child("Time", true, false) as Label
-	assert_eq(time.text, "", "gotowe naczynie bez napisu")
+	var line := _slot(al).find_child("Timer", true, false) as AlembicTimer
+	assert_eq(line._state, "ready", "gotowe – cała linia")
 	GameAPI.decide({"id": "alembic_collect", "params": {"cauldron": 0}})
 	var sv := Run.survivors
 	sv.brew(sv.spawn(15))
+	sv.cauldrons[0].left_ticks /= 2
 	al.refresh()
-	assert_ne(time.text, "", "warzy się – czas w rogu")
+	assert_eq(line._state, "brewing")
+	assert_almost_eq(line._progress, 0.5, 0.01, "linia do połowy")
+	assert_eq(_slot(al).find_children("*", "Label", true, false).size(), 0, "bez czasu liczbą")
+
+
+func test_keys_explain_themselves() -> void:
+	var keys := AlembicDistillKeys.new()
+	add_child_autofree(keys)
+	for i in AlembicDistillKeys.IDS.size():
+		var pad := keys.key(AlembicDistillKeys.IDS[i])
+		assert_eq(pad.tooltip_text, AlembicDistillKeys.TEXTS[i])
+		assert_ne(tr(pad.tooltip_text), pad.tooltip_text, "tekst dymku istnieje")
 
 
 func test_first_draw_always_stops_on_the_crystal() -> void:
@@ -145,7 +157,7 @@ func test_strength_follows_rarity() -> void:
 
 func test_store_starts_on_the_banner_edge() -> void:
 	var al := _screen(&"quartz")
-	assert_eq(al._store.position.y, al._banner.position.y + AlembicTabScreen.cloth_top())
+	assert_eq(al._store.position.y, al._banner.position.y + AlembicTabScreen.CLOTH_TOP)
 	assert_gt(al._store.position.y, 30.0, "nie pod samą krawędzią ekranu")
 
 

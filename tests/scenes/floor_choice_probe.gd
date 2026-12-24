@@ -1,9 +1,11 @@
 # Makieta przejścia między piętrami (24.12.2026) nad prawdziwą grą – do obejrzenia i kliknięcia, bez logiki pięter:
 # piętro się kończy → wybór zejścia (FloorChoiceScreen) → stempel → brama lochu (SceneTransition3D) → Piwnica z
-# podpisem nowego piętra. „Nowe piętro” to po prostu nowe życie z innym ziarnem; dodatki z kart nic nie dają.
+# podpisem nowego piętra (FloorSign Piwnicy; gra toczy się pod nim).
+# „Nowe piętro” to po prostu nowe życie z innym ziarnem; dodatki z kart nic nie dają.
 # Gra ręczna: godot --path . res://tests/scenes/floor_choice_probe.tscn -- --loop=1
 # Opcje: [--cards=1|2|3] – od ilu przejść zacząć; [--loop=1] – kolejne piętra (3 → 2 → 1 → od nowa)
 #   [--rounds=n] – po tylu piętrach koniec; [--play=<s>] – ile trwa piętro; [--hover=0..2] – wskazany druk
+#   [--title=a|b|c] – wygląd podpisu (sam napis / sztandar / druk); [--only-title] – bez wyboru: samo wejście na −2
 #   [--film] – kursor sam gra: ciągnie dźwignię i klika druk PICKS; [--lang=pl|en] [--rm]
 extends Node
 
@@ -22,7 +24,6 @@ const MOCK := {
 const PICKS: Array[int] = [1, 0, 0]  # druk klikany na filmie
 const MAIN := preload("res://scenes/main/main.tscn")
 const CHOICE_LAYER := 50
-const SIGN_LAYER := 45
 const FIELD_X := 1401.0  # pole gry bez prawego panelu
 const REST := Vector2(1180, 700)
 const CURSOR_K := 9.0
@@ -30,9 +31,9 @@ const PAUSE := &"floor_mock"
 
 var _arg := {"cards": "3", "loop": "0", "rounds": "0", "play": "6", "hover": "-1", "lang": "pl"}
 var _film := false
+var _only_title := false
 var _floor := 1
 var _screen: FloorChoiceScreen
-var _sign: FloorSign
 var _cursor: ProbeCursor
 var _target := REST
 
@@ -43,19 +44,19 @@ func _ready() -> void:
 			Settings.reduce_motion = true
 		elif a == "--film":
 			_film = true
+		elif a == "--only-title":
+			_only_title = true
 		elif a.begins_with("--") and "=" in a:
 			_arg[a.get_slice("=", 0).trim_prefix("--")] = a.get_slice("=", 1)
 	Save.enabled = false
 	Settings.persist = false
 	TranslationServer.set_locale(str(_arg["lang"]))
+	FloorSign.look = StringName(str(_arg.get("title", FloorSign.LOOK)))
 	if _film:
 		_cursor = ProbeCursor.add_to(self, REST)
 	add_child(MAIN.instantiate())
 	_screen = FloorChoiceScreen.new()
 	_layer(CHOICE_LAYER).add_child(_screen)
-	_sign = FloorSign.new()
-	_layer(SIGN_LAYER).add_child(_sign)
-	_sign.size = Vector2(FIELD_X, 1080)
 	_run.call_deferred()
 
 
@@ -71,6 +72,12 @@ func _run() -> void:
 	var r := clampi(rounds.size() - int(_arg["cards"]), 0, rounds.size() - 1)
 	_floor += r
 	_new_life()
+	if _only_title:
+		_sign().announce(2, tr("UI_FLOOR_PURGATORY_NAME"))
+		await _sign().finished
+		await _wait(0.5)
+		get_tree().quit()
+		return
 	var done := 0
 	while true:
 		await _play_floor()
@@ -80,7 +87,8 @@ func _run() -> void:
 		if str(_arg["loop"]) != "1" or done == int(_arg["rounds"]):
 			break
 		r = (r + 1) % rounds.size()
-	await _wait(1.5)
+	await _sign().finished
+	await _wait(1.0)
 	get_tree().quit()
 
 
@@ -92,11 +100,9 @@ func _play_floor() -> void:
 			_target = (lever[0] as Control).get_global_rect().get_center()
 			await _wait(0.8)
 			GameAPI.decide({"id": "pull_lever"})
+			_target = REST  # dymek dźwigni nie zasłania zegara
 	await _wait(float(_arg["play"]))
 	Hourglass.push_pause(PAUSE)
-	AudioHub.play("stamp_hit")
-	_sign.play(_floor_name(_floor), tr("UI_FLOOR_CLOSED"))
-	await _sign.finished
 
 
 func _choose(places: Array) -> String:
@@ -127,13 +133,16 @@ func _descend(place: String) -> void:
 		_screen.drop()
 		_floor += 1
 		_new_life()
+		_sign().announce(_floor, tr("UI_FLOOR_%s_NAME" % place.to_upper()))
 		Hourglass.push_pause(PAUSE)
 	gate.play(SceneTransition3D.PORTCULLIS, swap)
 	_target = REST
 	await gate.finished
-	_sign.play(_floor_name(_floor), tr("UI_FLOOR_%s_NAME" % place.to_upper()))
-	await _sign.finished
 	Hourglass.pop_pause(PAUSE)
+
+
+func _sign() -> FloorSign:
+	return get_tree().root.find_children("*", "FloorSign", true, false)[0] as FloorSign
 
 
 func _new_life() -> void:

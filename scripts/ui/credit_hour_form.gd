@@ -15,15 +15,18 @@ const TEXT_X := 36.0
 const TEXT_W := 814.0
 const FIELD_X := 280.0  # lewa krawędź wpisanych wartości
 const HEAD := Rect2(36, 31, 814, 24)
-# Linie arkusza (gen_credit_hour.py): 132 pod tytułem, 166 i 204 wiersze, 290 nad karami, 650 nad polem stempla.
+# Linie arkusza (gen_credit_hour.py): 132 pod tytułem, 178 i 224 wiersze, 300 nad karami, 650 nad polem stempla.
 const TITLE := Rect2(36, 84, 814, 48)
-const WHO_Y := 132.0
-const WHY_Y := 167.0
-const HOURS := Rect2(36, 210, 814, 80)
-const PICK := Rect2(36, 314, 814, 34)
+const WHO_Y := 134.0
+const WHY_Y := 179.0
+const FIELD_H := 46.0
+const HOURS := Rect2(36, 228, 814, 75)
+const PICK := Rect2(36, 319, 814, 34)
 const TERMS_Y := 360.0
 const TERM_H := 92.0
-const WATCH := Vector2(72, 72)
+const WATCH := Vector2(37.5, 50)  # zegarek tuż za liczbą, stoi na jej linii (art/v3/gen_time_icon.py)
+const WATCH_GAP := 12.0
+const WATCH_Y := 5.0  # od góry wiersza HOURS
 const SEAL := Rect2(36, 684, 814, 156)  # gen_credit_hour.py: SEAL
 # Pismo jak na druku poziomu (LevelOrderForm.TYPE): tytuł, liczba, etykieta, opis.
 const TITLE_PX := 46
@@ -32,8 +35,8 @@ const NOTE_PX := 26
 const TEXT_PX := 23
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
-const SLIDE_S := 0.42
-const SLIDE_STEP := 6.0
+const SLIDE_S := 0.45
+const SETTLE := 0.6  # osiadanie: druk zjeżdża ok. 12 px za nisko i wraca
 const TOOL := Vector2(190, 261)
 const TOOL_FALL := 230.0
 const SHAKE := [Vector2(3, 5), Vector2(-3, -3), Vector2(2, 3), Vector2(-2, -2), Vector2(1, 1)]
@@ -75,12 +78,12 @@ func setup(run: Dictionary) -> void:
 	_field(WHO_Y, "UI_CREDIT_WHO", _who())
 	_field(WHY_Y, "UI_CREDIT_WHY", tr("UI_CREDIT_REASON"))
 	_text(tr("UI_CREDIT_HOURS"), TEXT_PX, Pal.VOID, HOURS, true)
-	_text("+" + Hourglass.format_seconds(roundi(float(credit.get("sand_s", 0.0)))), VALUE_PX, Pal.INK,
+	var hours := _text("+" + Hourglass.format_seconds(roundi(float(credit.get("sand_s", 0.0)))), VALUE_PX, Pal.INK,
 		Rect2(FIELD_X, HOURS.position.y + 5, 330, HOURS.size.y), true)
-	var watch := UiAssets.boxed(&"char_glyph_clockmaker", WATCH)
-	watch.position = Vector2(TEXT_X + TEXT_W - WATCH.x - 4, HOURS.position.y + 1)
-	watch.size = WATCH
-	_body.add_child(watch)
+	var end := FIELD_X + hours.get_theme_font(&"font").get_string_size(hours.text, HORIZONTAL_ALIGNMENT_LEFT, -1,
+		VALUE_PX).x
+	_body.add_child(LevelPaper.art(UiAssets.texture(&"form_time_icon"),
+		Rect2(Vector2(roundf(end) + WATCH_GAP, HOURS.position.y + WATCH_Y), WATCH)))
 	_text(tr("UI_CREDIT_PICK"), NOTE_PX, Pal.SCAB, PICK, true)
 	for t: Dictionary in credit.get("terms", []):
 		var row := CreditHourTerm.new(t)
@@ -104,8 +107,8 @@ func _who() -> String:
 
 
 func _field(y: float, key: String, value: String) -> void:
-	_text(tr(key), TEXT_PX, Pal.VOID, Rect2(TEXT_X, y + 1, FIELD_X - TEXT_X, 38), true)
-	_text(value, TEXT_PX, Pal.SCAB_DEEP, Rect2(FIELD_X, y + 1, TEXT_X + TEXT_W - FIELD_X, 38)).uppercase = false
+	_text(tr(key), TEXT_PX, Pal.VOID, Rect2(TEXT_X, y + 1, FIELD_X - TEXT_X, FIELD_H), true)
+	_text(value, TEXT_PX, Pal.SCAB_DEEP, Rect2(FIELD_X, y + 1, TEXT_X + TEXT_W - FIELD_X, FIELD_H)).uppercase = false
 
 
 ## Napis na bordowym pasku (Silkscreen 16, jak druk poziomu).
@@ -200,7 +203,10 @@ func focus_first(after: Control) -> void:
 
 # --- ruch ---
 
+## Zjazd z góry ekranu; po pominięciu wejścia nic nie robi.
 func slide_in() -> void:
+	if not sliding():
+		return
 	_slide_t = SLIDE_S if Settings.reduce_motion else 0.0
 	_body.visible = true
 	AudioHub.play("papyrus_unroll")
@@ -228,7 +234,8 @@ func _process(delta: float) -> void:
 
 func _apply_body() -> void:
 	var k := clampf(_slide_t / SLIDE_S, 0.0, 1.0)
-	var up := snappedf((SIZE.y + position.y + SHADOW.y) * pow(1.0 - k, 2.0), SLIDE_STEP)
+	var q := 1.0 - k
+	var up := roundf((SIZE.y + position.y + SHADOW.y) * q * q * ((SETTLE + 1.0) * q - SETTLE))
 	var i := int((_stamp_t - SurvivorForm.FALL_S) / SHAKE_STEP_S)
 	var jolt: Vector2 = SHAKE[i] if _hit and i < SHAKE.size() and ScreenFX.enabled() else Vector2.ZERO
 	_body.position = Vector2(0, -up) + jolt

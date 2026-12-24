@@ -1,11 +1,12 @@
-# AlembicDistillPanel – prawy panel na czas destylacji zamienia się w maszynę Alembiku (autor 24.12.2026): przejście
-# w języku wejścia w bonus (te same taśmy szczelin i kurtyny co ReelBonusMorph), ale w zieleni – shaders/alembic_morph.
+# AlembicDistillPanel – prawy panel na czas destylacji zamienia się w maszynę Alembiku (autor 24.12.2026): przejście w
+# języku wejścia w bonus (te same taśmy szczelin i kurtyny co ReelBonusMorph), ale w zieleni – shaders/alembic_morph.
 # Zostaje tylko zegar w swoim miejscu; waluty, wajcha, bębny, czaszka i zakładki znikają pod skórką
-# (`distill_panel_*`: kamień ramy v6 w zgniłej zieleni + szkło i miedź z three.js, art/v3/three/alembic_distill/).
-# Skórka zasłania cały panel i zatrzymuje mysz; elementy panelu chowane są z zewnątrz (`visible`) i wracają przy
-# powrocie. Bęben (AlembicDistillDrum) leży pod otworem kamiennej wnęki, klawisze (AlembicDistillKeys) – w gniazdach.
-# Przebieg: open() → `opened` → … → close() → `closed`. `dismiss()` – ekran Alembiku zamknięto w połowie: panel sam
-# wraca i zwalnia się. „Ogranicz ruch” – krótkie przenikanie, bez kurtyny, drżenia i pulsu.
+# (`distill_panel_*`: kamień ramy v6 w zgniłej zieleni, w łuku kolba wyryta w płycie, wnęka bębna, rury i gniazda
+# klawiszy z three.js – art/v3/three/alembic_distill/). Skórka zasłania cały panel i zatrzymuje mysz; elementy panelu
+# chowane są z zewnątrz (`visible`) i wracają przy powrocie. Bęben (AlembicDistillDrum) leży pod otworem kamiennej
+# wnęki, klawisze (AlembicDistillKeys) – w gniazdach. Przebieg: open() → `opened` → … → close() → `closed`.
+# `dismiss()` – ekran Alembiku zamknięto w połowie: panel sam wraca i zwalnia się. „Ogranicz ruch” – krótkie
+# przenikanie, bez kurtyny, drżenia i pulsu.
 class_name AlembicDistillPanel
 extends Control
 
@@ -23,13 +24,9 @@ const SKIN := [&"distill_panel_top", &"distill_panel_fill", &"distill_panel_bott
 const W := 519.0
 const H := 1080.0
 const Z := 8  # nad wszystkim w panelu (czaszka i napisy mocy klasy mają własne z)
-const MOUTH := Vector2(256, 126)  # czaszka w łuku / kolba w bulaju – tu wpada zawartość naczynia
-## światła skórki: środek, promień, siła
-const LIGHTS := [[MOUTH, 96.0, 0.20], [Vector2(186, 903), 74.0, 0.13], [Vector2(328, 912), 46.0, 0.09]]
-## bąble w kolbach: środek dna, pół szerokości, wysokość drogi
-const BUBBLES := [[Vector2(249, 152), 13.0, 22.0], [Vector2(186, 922), 12.0, 20.0]]
-const BUBBLE_N := 4
-const BUBBLE_S := 1.7
+const MOUTH := Vector2(258, 130)  # czaszka w łuku / wyryta kolba – tu wpada zawartość naczynia
+const CARVE_R := 72.0  # poświata w rowkach wyrytej kolby: promień i siła
+const CARVE_A := 0.09
 const BREATH_S := 3.2
 # --- przemiana (s) ---
 const CRACK_AT := 0.34  # iskry z naczynia dolatują do łuku
@@ -348,16 +345,7 @@ func _draw_curtain() -> void:
 
 func _draw_glow() -> void:
 	var still := Settings.reduce_motion
-	for i in LIGHTS.size():
-		var k := 1.0 if still else 1.0 + 0.28 * sin(TAU * _clock / BREATH_S + i * 1.7)
-		SoftLight.disc(_glow, LIGHTS[i][0], LIGHTS[i][1], Color(Pal.GRACE, float(LIGHTS[i][2]) * k))
+	var k := 1.0 if still else 1.0 + 0.28 * sin(TAU * _clock / BREATH_S)
+	SoftLight.disc(_glow, MOUTH, CARVE_R, Color(Pal.GRACE, CARVE_A * k))
 	if _flash > 0.0:
 		SoftLight.disc(_glow, AlembicDistillDrum.CENTER, 210.0, Color(_flash_color, 0.55 * _flash * _flash))
-	if still:
-		return
-	for i in BUBBLES.size() * BUBBLE_N:
-		var b: Array = BUBBLES[i % BUBBLES.size()]
-		var u := fposmod(_clock / BUBBLE_S + AlembicWinFx.rnd(i, 5.0), 1.0)
-		var x := (AlembicWinFx.rnd(i, 6.0) - 0.5) * 2.0 * float(b[1]) + sin(u * 9.0 + i) * 1.5
-		var p: Vector2 = b[0] + Vector2(x, -u * float(b[2]))
-		_glow.draw_rect(Rect2(p.round(), Vector2.ONE * (2.0 if i % 3 else 3.0)), Color(Pal.GRACE, 0.75))

@@ -1,13 +1,13 @@
 # CreditWaiverChart – losowanie na aneksie „Umorzenie kary”: to samo notowanie co na aneksie raportu
-# (SummaryGambleChart), tylko odczytane jako kara: górna szyna = kara umorzona (0), dolna = kara podwójna, metka
+# (SummaryGambleChart), tylko odczytane jako kara: górna szyna = kara umorzona (0), dolna = kara po przegranej, metka
 # pokazuje karę w tej chwili. Wynik przychodzi z zewnątrz.
 class_name CreditWaiverChart
 extends SummaryGambleChart
 
 
-## `amount` – kara z druku (sama liczba), `chance` – szansa umorzenia w procentach.
-func _init(amount: int, chance: int) -> void:
-	super({"stake": amount, "win": amount * 2, "chance": chance})
+## `amount` – kara z druku, `loss` – kara po przegranej (same liczby), `chance` – szansa umorzenia w procentach.
+func _init(amount: int, loss: int, chance: int) -> void:
+	super({"stake": amount, "win": loss, "chance": chance})
 
 
 func _outcome(_amount: String, chance: int, y: float) -> Control:

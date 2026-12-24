@@ -1,8 +1,8 @@
 # AlembicDistillDrum – bęben losujący maszyny Alembiku: taśma kamiennych tabliczek w kamiennej wnęce panelu
-# (AlembicDistillPanel, autor 24.12.2026). Jedno pole = tabliczka jak kafel magazynu: na niej sam kryształ albo –
-# na pękniętej – wykuty krwawy krzyż. Bez zielonego tła, napisów i szans; przy kilku sztukach `×N` na dole tabliczki.
+# (AlembicDistillPanel, autor 24.12.2026). Jedno pole = pixel-artowa tabliczka jak kafel magazynu, z kryształem albo –
+# na takiej samej – z wykutym X. Bez zielonego tła, napisów i szans; przy kilku sztukach `×N` na dole tabliczki.
 # Taśma (`fill`): w pierwszym losowaniu same kryształy, w kolejnych wszystkie kryształy i X-y – z każdą próbą gęściej
-# (sam wygląd, wynik daje logika przed startem). Bryły z three.js (art/v3/three/alembic_distill/drum.js), obrót –
+# (sam wygląd, wynik daje logika przed startem). Pole `distill_drum_field` (gen_drum_field.py), obrót –
 # shaders/alembic_distill_drum.gdshader. Przebieg: fill(próba) → spin(kryształ albo "") → `landed`.
 # „Ogranicz ruch” – bez obrotu i wstrząsu, od razu właściwe pole.
 class_name AlembicDistillDrum
@@ -18,13 +18,13 @@ const SEEN := 8  # shader zna pola −SEEN … SEEN − 1 od przedniego
 const KEEP := 2  # tyle pól wokół przedniego nie zmienia się przy nowej taśmie (widać je)
 const X_RUN_MAX := 3  # najwięcej X-ów między kryształami
 const CELL := 144  # komórka znaku w rzędzie shadera
-const ICON := 112  # kryształ na tabliczce (px ekranu)
-const CENTER := Vector2(259, 405)  # środek okna 3×3 (współrzędne panelu)
-const VIEW := Vector2(270, 299)
+const ICON := 120  # kryształ na tabliczce (px ekranu)
+const CENTER := Vector2(259, 401)  # środek okna bębna (współrzędne panelu)
+const VIEW := Vector2(270, 330)  # jak VIEW shadera: pełne komórki po 3 px
 const PIVOT := Vector2(150, 0)  # sworzeń zapadki od środka bębna
 const PAWL_C := Vector2(52, 20)
 const PAWL_MAX := 0.42
-const COUNT := Rect2(-80, 48, 160, 32)  # `×N` od środka bębna
+const COUNT := Rect2(-80, 57, 160, 32)  # `×N` od środka bębna
 ## obrót: cofnięcie, rozpęd, prędkość (pola/s), bieg, droga i kształt hamowania, zawahanie na kołku, dociągnięcie
 const WIND_S := 0.26
 const WIND := 0.20
@@ -72,8 +72,7 @@ func _init() -> void:
 func _ready() -> void:
 	_mat = ShaderMaterial.new()
 	_mat.shader = preload("res://shaders/alembic_distill_drum.gdshader")
-	for p: String in ["tape_win", "tape_lose"]:
-		_mat.set_shader_parameter(p, UiAssets.texture(StringName("distill_" + p)))
+	_mat.set_shader_parameter(&"field", UiAssets.texture(&"distill_drum_field"))
 	_mat.set_shader_parameter(&"syms", _symbols())
 	_mat.set_shader_parameter(&"sym_count", crystals.size() + 1)
 	_mat.set_shader_parameter(&"rim_color", Pal.GRACE)
@@ -101,7 +100,7 @@ func add_pawl(parent: Node) -> void:
 	parent.add_child(_pawl_node)
 
 
-## Kryształy w jednym rzędzie; komórka X pusta – krzyż jest wykuty w tabliczce.
+## Kryształy w jednym rzędzie; komórka X pusta – jest wykuty w tabliczce.
 func _symbols() -> Texture2D:
 	var out := Image.create_empty(CELL * (crystals.size() + 1), CELL, false, Image.FORMAT_RGBA8)
 	for i in crystals.size():
@@ -186,9 +185,10 @@ func shake() -> Vector2:
 	return Vector2(sin(_clock * 71.0), cos(_clock * 97.0)) * _hit
 
 
-## Znak przedniego pola przygasa, gdy przed nim stoi kamień.
+## Znak przedniego pola przygasa, gdy przed nim stoi kamień. Od razu – inaczej między nimi miga pusta tabliczka.
 func ghost(k: float) -> void:
 	_ghost = k
+	_push()
 
 
 func _process(delta: float) -> void:

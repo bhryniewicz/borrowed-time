@@ -10,6 +10,7 @@
 # Przebieg: reset() (spoczynek) → start(payload `reels_bonus_spun`) → obrót, zawahanie na ostatnim kołku, stop →
 #   pokaz wygranej na środku pola gry (ReelBonusPrize – taśma three.js osobna dla każdej nagrody), z niego
 #   żetony lecą do licznika (to samo doliczanie co wygrane linii – ReelHud), a schemat do zakładki MASZYNY
+#   (Krew i Dusze: na czas dolotu licznik pojawia się na tabliczce pod zegarem – ReelBonusLower, `counter_due`)
 # → `play_finished`. Czas podaje ReelBonus (advance). UI nic nie liczy – pole i kwoty są z payloadu.
 # „Ogranicz ruch”: bez obrotu, lotów i iskier – bęben od razu stoi na wylosowanym polu, pokaz = jedna klatka.
 class_name ReelBonusDrum
@@ -47,6 +48,8 @@ const SHOW_S := 0.75
 const SHOW_RARE_S := 1.25
 const HOLD_S := 0.60
 const RM_HOLD_S := 1.4
+const COUNTER_LEAD_S := 0.35  # licznik nagrody gotowy, zanim żetony ruszą
+const TAB_LEAD_S := 0.25
 const TOKENS := 8
 const TOKEN_FLY_S := 0.55  # ze środka pola gry (z bębna – ReelBonusTime.FLY_S)
 const TOKEN_STEP_S := 0.07
@@ -72,6 +75,8 @@ var niche: HourglassNiche
 var prize: ReelBonusPrize
 ## warstwa nad panelem (żetony, iskry)
 var hud: Control
+## licznik nagrody na tabliczce pod zegarem (ReelBonusLower) – cel lotu Krwi i Dusz
+var lower: ReelBonusLower
 
 var _st := St.REST
 var _t := 0.0
@@ -181,6 +186,35 @@ func make_hud(parent: Control) -> void:
 
 func busy() -> bool:
 	return _st != St.REST
+
+
+## Obrót bębna w polach (napęd przekładni ReelBonusLower).
+func turn() -> float:
+	return _turn
+
+
+## Waluta, której licznik ma być teraz widać: od COUNTER_LEAD_S przed wylotem żetonów do końca rundy; &"" – żadna.
+func counter_due() -> StringName:
+	var res := StringName(_res())
+	if not ReelBonusLower.ICONS.has(res):
+		return &""
+	match _st:
+		St.PRIZE:
+			return res if Settings.reduce_motion or _pz >= prize.pay_s() - COUNTER_LEAD_S else &""
+		St.SHOW:
+			return res if _t >= COUNTER_LEAD_S and not prize.prepared() else &""
+		St.PAY, St.HOLD:
+			return res
+	return &""
+
+
+## Schemat zaraz poleci do zakładki MASZYNY (i dopóki jej ikona reaguje).
+func tab_due() -> bool:
+	if _res() != SCHEMATIC or _pz < 0.0 or Settings.reduce_motion:
+		return false
+	if _st == St.HOLD:
+		return _t < HOLD_S - ReelBonusLower.HATCH_S
+	return _st == St.PRIZE and _pz >= prize.length_s() - ReelBonusPrize.ARRIVE_S - ReelBonusPrize.TAB_FLY_S - TAB_LEAD_S
 
 
 ## Ścianka na wprost (0…7).
@@ -531,6 +565,8 @@ func _token_pos(tk: Dictionary, u: float) -> Vector2:
 
 
 func _target() -> Vector2:
+	if lower != null and lower.counter() == StringName(_res()):
+		return lower.counter_point()
 	return SidePanelSlots.rect(str(RES_SLOT.get(_res(), "timer"))).get_center()
 
 

@@ -1,174 +1,175 @@
-# Sonda ekranu MASZYNY (MachinesScreen, Grafik 20.12.2026): prawdziwa gra (main.tscn), zakładka otwarta przez
-# PanelTabs (jak klik w ikonę MASZYN na prawym panelu – ikona w stanie aktywnym). Zasoby dosypane, żeby część Maszyn
-# była do kupienia. Bez zapisu Meta, bez samouczka.
+# Sonda ekranu MASZYNY (MachinesScreen): prawdziwa gra (main.tscn), zakładka otwarta przez PanelTabs. Zasoby dosypane,
+# żeby część Maszyn była do kupienia. Bez zapisu Meta, bez samouczka.
 # Użycie: godot --path . res://tests/scenes/machines_tab_probe.tscn --write-movie <out>.png --fixed-fps 5 \
-#   --quit-after 3 -- [--hover=<machine_id>] [--poor] [--sweep] [--all] [--locale=pl]
-#   --hover – najechanie i klik w eksponat (panel Maszyny; więcej opcji: machine_panel_probe);
+#   --quit-after 8 -- [opcje]
+#   --layout=a|b – wariant układu; --fam=verdict|trial|penance – wybrana kategoria;
+#   --hover=<machine_id> – najechanie (dymek; przełącza na kategorię tej Maszyny);
 #   --build=a,b – te Maszyny stoją już w Piwnicy; --slots=n – tyle odblokowanych gniazd;
-#   --inst=<machine_id> – panel stojącej sztuki; --four=<machine_id> – jej koszt dostaje czwarty składnik (Złom);
-#   --hot – samo najechanie, bez kliku;
-#   --all – wszystkie schematy odblokowane (komplet ikon Maszyn);
-#   --poor – bez dosypanych zasobów; --sweep (film): kursor po kilku Maszynach (najechanie), panel gotowej,
-#   pieczątka, powrót do Piwnicy.
+#   --inst=<machine_id> – karta stojącej sztuki; --all – wszystkie schematy; --have=a,b – te schematy w ręku;
+#   --poor – bez dosypanych zasobów; --blood=n, --souls=n – ile dosypać; --locale=pl|en; --motion=reduced;
+#   --film – prawdziwą myszą: Piwnica → zębatka → trzy kategorie → najechania → odmowa → ZBUDUJ → Piwnica z Maszyną
+#     (sama kończy nagranie; czas kroków wypisuje jako `FILM <s> <opis>`).
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
-const SWEEP := [[1.2, "hover", &"sand_cage"], [2.3, "hover", &"iron_maiden"],
-	[3.4, "hover", &"great_wheel"], [4.4, "hover", &"key_chest"], [4.9, "click", &"key_chest"],
-	[8.0, "build", &"key_chest"], [11.5, "quit", &""]]
+const START := Vector2(1080, 880)
+const MOVE_S := 0.55
+const FILM_HAVE := ["iron_maiden", "great_wheel", "clock_collar", "needle_chair"]
+const FILM_BUY := &"iron_maiden"
+const FILM_POOR := &"great_wheel"
 
-var _hover := &""
-var _poor := false
-var _sweep := false
-var _all := false
-var _locale := ""
-var _stand: PackedStringArray = []
-var _slots := 0
-var _inst := &""
-var _four := &""
-var _hot := false
-var _t := 0.0
-var _steps: Array = []
-var _cursor: Control
-var _target := Vector2(700, 1000)
+var _o: Dictionary = {}
+var _at := START
+var _f0 := 0
 
 
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
-		if a.begins_with("--hover="):
-			_hover = StringName(a.get_slice("=", 1))
-		elif a.begins_with("--build="):
-			_stand = a.get_slice("=", 1).split(",")
-		elif a.begins_with("--slots="):
-			_slots = int(a.get_slice("=", 1))
-		elif a.begins_with("--inst="):
-			_inst = StringName(a.get_slice("=", 1))
-		elif a.begins_with("--four="):
-			_four = StringName(a.get_slice("=", 1))
-		elif a == "--hot":
-			_hot = true
-		elif a == "--poor":
-			_poor = true
-		elif a == "--all":
-			_all = true
-		elif a == "--sweep":
-			_sweep = true
-		elif a.begins_with("--locale="):
-			_locale = a.get_slice("=", 1)
+		_o[a.trim_prefix("--").get_slice("=", 0)] = a.get_slice("=", 1) if "=" in a else "1"
 	Save.enabled = false
 	Settings.persist = false
-	if _locale != "":
-		Settings.set_value(&"locale", _locale)
+	if _o.has("locale"):
+		Settings.set_value(&"locale", _o["locale"])
+	if _o.get("motion", "") == "reduced":
+		Settings.set_value(&"reduce_motion", true)
+	if _o.has("layout"):
+		MachinesScreen.layout = StringName(str(_o["layout"]))
 	var main := MAIN.instantiate()
 	(main.get_node("Debug") as CanvasLayer).visible = false  # tick/fps zasłania nazwy na zrzutach
 	add_child(main)
 	_build.call_deferred()
 
 
+func _list(key: String) -> PackedStringArray:
+	return str(_o.get(key, "")).split(",", false)
+
+
 func _build() -> void:
 	GameAPI.start_life({"seed": 3})
-	if not _poor:
-		Run.earn(&"blood", 900, &"probe")
-		Run.earn(&"souls", 100, &"probe")
-		Run.scrap = 10
-	if _all:
+	AudioHub.hold_music(false)  # życie startuje w trakcie intra menu, które wstrzymało muzykę i już jej nie zwolni
+	var film := _o.has("film")
+	if not _o.has("poor"):
+		Run.earn(&"blood", int(_o.get("blood", "160" if film else "900")), &"probe")
+		Run.earn(&"souls", int(_o.get("souls", "60" if film else "100")), &"probe")
+	if _o.has("all"):
 		GameAPI.decide({"id": "debug_buy_schematics"})
-	if _slots > 0:
-		Run.slots_total = _slots
-	for id in _stand:
+	for id: String in _list("have") + (PackedStringArray(FILM_HAVE) if film else PackedStringArray()):
+		Run.schematics.grant(StringName(id), &"debug")
+	if _o.has("slots"):
+		Run.slots_total = int(_o["slots"])
+	for id in _list("build"):
 		Run.schematics.grant(StringName(id), &"debug")
 		Run.machines.build(StringName(id), true)
-	if _four != &"":
-		(DB.machine(_four) as MachineDef).cost_scrap = 6  # dziś Złom jest wyzerowany w danych – próba miejsca
 	var seen: Array = []
 	for n: Dictionary in (Run.snapshot().get("schematics", {}) as Dictionary).get("nodes", []):
 		seen.append(str(n.get("id", "")))
 	GameAPI.decide({"id": "schematics_mark_seen", "params": {"ids": seen}})
-	var tabs := find_children("*", "PanelTabs", true, false)[0] as PanelTabs
-	tabs.open(&"machines")
-	if _sweep:
-		_steps = SWEEP.duplicate()
-		var layer := CanvasLayer.new()
-		layer.layer = 10
-		add_child(layer)
-		_cursor = _Cursor.new()
-		_cursor.position = _target
-		layer.add_child(_cursor)
-	elif _hover != &"" or _inst != &"":
-		_hover_later.call_deferred()
-
-
-func _hover_later() -> void:
+	if film:
+		await _film()
+		return
+	_tabs().open(&"machines")
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var ms := _screen()
-	if ms == null:
-		return
-	if _inst != &"":
-		for m in Run.machines.instances:
-			if m.def_id == _inst:
-				ms.call(&"press", _inst, m.id)
-		return
-	ms.call(&"hover", _hover)
-	if not _hot:
-		ms.call(&"press", _hover)
+	if _o.has("fam"):
+		ms.pick(StringName(str(_o["fam"])))
+	for key: String in ["hover", "inst"]:
+		var id := StringName(str(_o.get(key, "")))
+		if id != &"":
+			ms.pick((DB.machine(id) as MachineDef).family)
+			if key == "hover":
+				ms.hover(id)
+			else:
+				ms.press(id)
 
 
-func _screen() -> Control:
-	return get_tree().root.find_child("MachinesScreen", true, false) as Control
+# --- film ----------------------------------------------------------------------------------------------------------
+
+func _film() -> void:
+	ProbeCursor.add_to(self, START)
+	_f0 = Engine.get_process_frames()
+	_log("Piwnica")
+	await _wait(1.6)
+	_log("klik zebatki")
+	await _go(_center(_tabs().button(&"machines")))
+	await _wait(0.4)
+	await _click()
+	await _wait(1.8)
+	for f: StringName in [&"trial", &"penance", &"verdict"]:
+		_log("kategoria %s" % f)
+		await _go(_center(_screen().family_tab(f)))
+		await _wait(0.25)
+		await _click()
+		await _wait(1.7)
+	_log("najechanie na bez schematu, klik – klodka")
+	await _go(_screen().machine_rect(&"acid_vat").get_center() + Vector2(0, -60))
+	await _wait(0.8)
+	await _click()
+	await _wait(0.9)
+	_log("najechanie: dymek z opisem")
+	await _go(_screen().machine_rect(FILM_BUY).get_center() + Vector2(0, -60))
+	await _wait(2.2)
+	_log("odmowa: nie stac")
+	await _go(_screen().build_rect(FILM_POOR).get_center())
+	await _wait(0.5)
+	await _click()
+	await _wait(0.7)
+	await _click()
+	await _wait(1.0)
+	_log("ZBUDUJ")
+	await _go(_screen().build_rect(FILM_BUY).get_center())
+	await _wait(0.5)
+	await _click()
+	_log("po klikniecu: zakladka '%s', Maszyny %d" % [_tabs().open_tab, Run.machines.instances.size()])
+	await _go(START)
+	await _wait(6.0)
+	_log("koniec")
+	get_tree().quit()
 
 
-func _process(d: float) -> void:
-	if not _sweep:
-		return
-	_t += d
-	while not _steps.is_empty() and _t >= float(_steps[0][0]):
-		var s: Array = _steps.pop_front()
-		var ms := _screen()
-		match String(s[1]):
-			"hover":
-				if ms != null:
-					ms.call(&"hover", s[2])
-			"click":
-				if ms != null:
-					ms.call(&"press", s[2])
-			"build":
-				var b := _build_button()
-				if b != null and not b.disabled:
-					b.pressed.emit()
-			"quit":
-				get_tree().quit()
-	# kursor leci do następnej Maszyny trochę przed najechaniem
-	var ms2 := _screen()
-	if ms2 != null and not _steps.is_empty() and String(_steps[0][1]) != "quit" \
-			and _t + 0.45 >= float(_steps[0][0]):
-		var r: Rect2 = ms2.call(&"machine_rect", _steps[0][2])
-		if String(_steps[0][1]) == "build" and _build_button() != null:
-			r = _build_button().get_global_rect()
-		if r.size.x > 0.0:
-			_target = r.position + r.size * Vector2(0.55, 0.5)
-	if _cursor != null:
-		_cursor.position = _cursor.position.lerp(_target, clampf(d * 9.0, 0.0, 1.0)).round()
+func _log(what: String) -> void:
+	print("FILM %.1f %s" % [(Engine.get_process_frames() - _f0) / 60.0, what])
 
 
-func _build_button() -> BaseButton:
-	var ms := _screen()
-	return ms.find_child("Build", true, false) as BaseButton if ms != null else null
+func _tabs() -> PanelTabs:
+	return find_children("*", "PanelTabs", true, false)[0] as PanelTabs
 
 
-## Pikselowa strzałka kursora (tylko film sondy): bone z obrysem void, ×3.
-class _Cursor extends Control:
-	const ROWS := ["X", "XX", "XOX", "XOOX", "XOOOX", "XOOOOX", "XOOOOOX", "XOOOXXXX", "XOXOX", "XX XOX", "X  XOX",
-		"    XX"]
+func _screen() -> MachinesScreen:
+	return get_tree().root.find_child("MachinesScreen", true, false) as MachinesScreen
 
-	func _init() -> void:
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	func _draw() -> void:
-		for y in ROWS.size():
-			var r: String = ROWS[y]
-			for x in r.length():
-				if r[x] == "X":
-					draw_rect(Rect2(x * 3, y * 3, 3, 3), Pal.VOID)
-				elif r[x] == "O":
-					draw_rect(Rect2(x * 3, y * 3, 3, 3), Pal.BONE)
+static func _center(c: Control) -> Vector2:
+	return c.get_global_transform() * (c.size * 0.5)
+
+
+func _wait(s: float) -> void:
+	var t := 0.0
+	while t < s:
+		await get_tree().process_frame
+		t += get_process_delta_time()
+
+
+func _go(to: Vector2) -> void:
+	var from := _at
+	var t := 0.0
+	while t < MOVE_S:
+		await get_tree().process_frame
+		t += get_process_delta_time()
+		_at = from.lerp(to, smoothstep(0.0, 1.0, minf(t / MOVE_S, 1.0))).round()
+		var e := InputEventMouseMotion.new()
+		e.position = _at
+		e.global_position = _at
+		Input.parse_input_event(e)
+
+
+func _click() -> void:
+	for down: bool in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.button_mask = MOUSE_BUTTON_MASK_LEFT if down else 0
+		e.position = _at
+		e.global_position = _at
+		e.pressed = down
+		Input.parse_input_event(e)
+		await _wait(0.07)

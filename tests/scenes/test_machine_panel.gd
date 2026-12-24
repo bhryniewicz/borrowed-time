@@ -1,0 +1,169 @@
+# Karta stojącej Maszyny (MachinePanel, 27.12.2026): otwiera się tylko dla stojącej sztuki, nie ma pola budowy, gniazda
+# kryształów są na druku; klik w oprawę wysuwa zasobnik, klik w kryształ osadza i zamyka, Esc zamyka bez zmian.
+extends GutTest
+
+var _ms: MachinesScreen
+
+
+func before_each() -> void:
+	Save.enabled = false
+	Settings.reduce_motion = false
+	GameAPI.start_life({"seed": 3})
+
+
+func after_each() -> void:
+	if Run.is_alive:
+		GameAPI.decide({"id": "debug_end_life"})
+
+
+func _stand(def: StringName) -> int:
+	Run.schematics.grant(def, &"debug")
+	return Run.machines.build(def, true).id
+
+
+func _open(def: StringName, inst: int) -> MachinePanel:
+	_ms = MachinesScreen.new()
+	_ms.setup({"machine": String(def), "inst": inst})
+	_ms.size = Vector2(1920, 1080)
+	add_child_autofree(_ms)
+	await get_tree().process_frame
+	_ms.refresh()
+	return _ms.panel()
+
+
+func _press(key: Key) -> void:
+	var e := InputEventKey.new()
+	e.keycode = key
+	e.physical_keycode = key
+	e.pressed = true
+	get_viewport().push_input(e)
+
+
+func _click(c: Control) -> void:
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.pressed = true
+	c.gui_input.emit(e)
+
+
+func test_only_for_standing_machine() -> void:
+	var p := MachinePanel.new()
+	add_child_autofree(p)
+	watch_signals(p)
+	p.open(Vector2(1401, 1080), {"def": DB.machine(&"iron_maiden"), "sheet_no": 3, "inst": {}, "inserts": {},
+		"dismantle": {}, "stock": {}})
+	assert_false(p.visible, "bez stojącej sztuki karty nie ma")
+	await get_tree().process_frame
+	assert_signal_emitted(p, "back_requested", "…tylko prośba o powrót")
+
+
+func test_sheet_has_no_building_and_shows_sockets() -> void:
+	var id := _stand(&"iron_maiden")
+	var p := await _open(&"iron_maiden", id)
+	assert_not_null(p, "setup ze stojącą Maszyną otwiera kartę")
+	for n: String in ["Build", "Stamp", "Why", "Cost_0", "Arm"]:
+		assert_null(p.find_child(n, true, false), "bez: %s" % n)
+	assert_not_null(p.find_child("Back", true, false), "wyjście z ekranu")
+	assert_eq(p.sheet().find_children("Socket_*", "", true, false).size(), 1, "tyle opraw, ile gniazd")
+	assert_false(p._tray.visible, "zasobnik schowany")
+	for n in [2, 3]:
+		var s := MachineSheet.new()
+		add_child_autofree(s)
+		s.setup(DB.machine(&"iron_maiden") as MachineDef, 3, {"crystal_slots": n, "crystals": ["garnet"]})
+		assert_eq(s.find_children("Socket_*", "", true, false).size(), n)
+		assert_true(s.sockets.occupied(0))
+		assert_eq(s.sockets.next_free(), 1, "następny kryształ – do pierwszej wolnej")
+
+
+func test_click_socket_then_crystal_sets_it_and_closes() -> void:
+	var id := _stand(&"iron_maiden")
+	Run.add_crystal(&"garnet", 2, &"test")
+	var p := await _open(&"iron_maiden", id)
+	var sockets := p.sheet().sockets
+	_click(sockets.find_child("Socket_0", true, false) as Control)
+	assert_true(p.tray_open(), "klik w oprawę wysuwa zasobnik")
+	assert_eq(sockets.active, 0, "oprawa zaznaczona")
+	_click(p.find_child("Crystal_onyx", true, false) as Control)
+	assert_true(p.tray_open(), "kryształu bez zapasu nie ma")
+	assert_eq(Run.machines.get_inst(id).crystals().size(), 0)
+	_click(p.find_child("Crystal_garnet", true, false) as Control)
+	await wait_seconds(MachinePanel.FLY_S + 0.15)
+	assert_eq(Run.machines.get_inst(id).crystal, &"garnet", "insert_crystal")
+	assert_eq(Run.crystal_count(&"garnet"), 1, "zapas −1")
+	assert_false(p.tray_open(), "zasobnik sam się chowa")
+	await wait_seconds(1.0)
+	assert_true(sockets.occupied(0), "oprawa zajęta")
+	var gem := sockets.find_child("Gem", true, false) as TextureRect
+	assert_true(gem != null and gem.get_child(0) is CrystalGlint, "osadzony kamień mieni się w oprawie")
+	_click(sockets.find_child("Socket_0", true, false) as Control)
+	assert_true(p.tray_open() and p._tray.locked, "zajęta: zasobnik mówi, że na stałe")
+	_click(p.find_child("Crystal_garnet", true, false) as Control)
+	assert_eq(Run.crystal_count(&"garnet"), 1, "zamiany nie ma")
+
+
+func test_escape_and_outside_click_close_tray_without_change() -> void:
+	var id := _stand(&"iron_maiden")
+	Run.add_crystal(&"garnet", 1, &"test")
+	var p := await _open(&"iron_maiden", id)
+	var socket := p.sheet().sockets.find_child("Socket_0", true, false) as Control
+	_click(socket)
+	_press(KEY_ESCAPE)
+	assert_false(p.tray_open(), "Esc chowa zasobnik")
+	assert_not_null(_ms.panel(), "…a karta zostaje")
+	_click(socket)
+	_click(p._catch)
+	assert_false(p.tray_open(), "klik obok chowa zasobnik")
+	assert_eq(Run.crystal_count(&"garnet"), 1, "zapas bez zmian")
+	_press(KEY_ESCAPE)
+	assert_null(_ms.panel(), "Esc bez zasobnika – powrót do spisu")
+
+
+func test_leaving_during_flight_keeps_choice() -> void:
+	var id := _stand(&"iron_maiden")
+	Run.add_crystal(&"garnet", 1, &"test")
+	var p := await _open(&"iron_maiden", id)
+	_click(p.sheet().sockets.find_child("Socket_0", true, false) as Control)
+	_click(p.find_child("Crystal_garnet", true, false) as Control)
+	assert_eq(Run.crystal_count(&"garnet"), 1, "w locie jeszcze nie zapisany")
+	_ms.close_panel()
+	assert_eq(Run.machines.get_inst(id).crystal, &"garnet", "wybór gracza nie ginie")
+
+
+func test_reduced_motion_sets_at_once() -> void:
+	Settings.reduce_motion = true
+	var id := _stand(&"iron_maiden")
+	Run.add_crystal(&"garnet", 1, &"test")
+	var p := await _open(&"iron_maiden", id)
+	_click(p.sheet().sockets.find_child("Socket_0", true, false) as Control)
+	_click(p.find_child("Crystal_garnet", true, false) as Control)
+	assert_null(p.find_child("FlyingGem", true, false), "bez lotu")
+	assert_eq(Run.machines.get_inst(id).crystal, &"garnet")
+	Settings.reduce_motion = false
+
+
+func test_nav_only_between_standing() -> void:
+	var first: Object = Run.machines.instances[0]
+	var p := await _open(first.get(&"def_id"), int(first.get(&"id")))
+	var nav := p.find_child("Nav", true, false) as MachinePanelNav
+	assert_false(nav.visible, "stoi jedna – nawigacji nie ma")
+	_press(KEY_RIGHT)
+	assert_eq(p.def().id, first.get(&"def_id"), "strzałka nie prowadzi do niezbudowanych")
+	var a := _stand(&"iron_maiden")
+	var b := _stand(&"sand_cage")
+	_ms.refresh()
+	assert_true(nav.visible)
+	assert_eq(nav.count(), 3, "miniatura na każdą stojącą")
+	_click(nav.find_child("Thumb_%d" % b, true, false) as Control)
+	assert_eq(int(p.inst()["id"]), b, "klik w miniaturę – ta sztuka")
+	_press(KEY_LEFT)
+	assert_eq(int(p.inst()["id"]), a, "strzałka – sąsiednia stojąca")
+
+
+func test_dismantle_returns_to_list() -> void:
+	var id := _stand(&"iron_maiden")
+	var p := await _open(&"iron_maiden", id)
+	assert_true(p._dismantle.visible, "stojącą można rozebrać")
+	p._dismantle.pressed.emit()
+	_ms.refresh()
+	assert_null(Run.machines.get_inst(id), "rozebrana")
+	assert_null(_ms.panel(), "po rozbiórce – spis")

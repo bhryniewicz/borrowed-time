@@ -99,8 +99,14 @@ func test_single_button() -> void:
 
 func test_banner_by_result() -> void:
 	assert_eq(_screen({"won": true})._banner.title_key, "UI_SUMMARY_WON")
-	for reason: String in ["sand_out", "abandoned"]:
-		assert_eq(_screen({"reason": reason})._banner.title_key, "UI_SUMMARY_LOST")
+	assert_eq(_screen({"outcome": LevelSystem.OUTCOME_FAILED})._banner.title_key, "UI_SUMMARY_LOST")
+	assert_eq(_screen({"outcome": LevelSystem.OUTCOME_ABANDONED})._banner.title_key, "UI_SUMMARY_ABANDONED")
+	for lang: String in ["en", "pl"]:
+		var t := TranslationServer.get_translation_object(lang)
+		var seen := {}
+		for key: String in ["UI_SUMMARY_WON", "UI_SUMMARY_LOST", "UI_SUMMARY_ABANDONED"]:
+			seen[String(t.get_message(key))] = true
+		assert_eq(seen.size(), 3, "trzy wyniki – trzy różne napisy (%s)" % lang)
 
 
 func _stamps(s: LifeSummaryScreen) -> Array:
@@ -108,11 +114,33 @@ func _stamps(s: LifeSummaryScreen) -> Array:
 
 
 func test_stamps_after_win_and_loss() -> void:
-	assert_eq(_stamps(_screen({"new_best_time": true})), ["TornStamp"], "przegrana – skreślenie, bez rekordu")
-	assert_eq(_stamps(_screen({"won": true})).size(), 1)
-	var both := _stamps(_screen({"won": true, "new_best_time": true}))
-	assert_eq(both.size(), 2)
-	assert_eq(both[0], "RecordStamp", "rekord najpierw, znak firmy na końcu")
+	assert_eq(_stamps(_screen({"new_best_time": true})), ["TornStamp"], "przegrana – skreślenie")
+	assert_eq(_stamps(_screen({"won": true, "new_best_time": true})).size(), 1, "sam znak firmy, bez rekordu")
+
+
+## Porzucone: skreślenie, liczniki i czas zostają, Udziałów 0, aneksu premii nie ma nawet z ofertą w danych.
+func test_abandoned_has_stats_but_no_shares() -> void:
+	var s := _screen({"reason": "abandoned", "outcome": LevelSystem.OUTCOME_ABANDONED, "kills": 128,
+		"scars_total": 0, "gamble": OFFER})
+	s._finish_all()
+	assert_eq(_stamps(s), ["TornStamp"])
+	assert_null(s._annex)
+	assert_eq(s._total_num.text, "0")
+	assert_has(_typed(s).map(func(l: Label) -> String: return l.text), "128")
+	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_STOP)
+
+
+## To samo z prawdziwego rozliczenia: akcja `abandon_run` w menu pauzy.
+func test_abandon_run_report() -> void:
+	GameAPI.start_life({"seed": 5})
+	GameAPI.decide({"id": "open_menu"})
+	assert_true(GameAPI.decide({"id": "abandon_run"})["ok"])
+	var s := _screen(GameAPI.last_summary)
+	s._finish_all()
+	assert_eq(_stamps(s), ["TornStamp"])
+	assert_eq(s._banner.title_key, "UI_SUMMARY_ABANDONED")
+	assert_null(s._annex)
+	assert_eq(s._total_num.text, "0")
 
 
 func test_numbers_end_on_exact_values() -> void:
@@ -135,7 +163,7 @@ func test_typing_is_fast_and_skippable() -> void:
 	var rows := []
 	for i in 9:
 		rows.append({"id": "minutes", "label_key": "SCARS_FOUND", "args": {}, "scars": i})
-	var s := _screen({"won": true, "new_best_time": true, "scar_rows": rows})
+	var s := _screen({"won": true, "scar_rows": rows})
 	assert_lt(s._sheet.duration(), 3.1, "kartka gotowa w ok. 3 s niezależnie od liczby wierszy")
 	s._sheet.play()
 	s._sheet._process(0.5)

@@ -157,8 +157,10 @@ GAIN = {"deep_reserve": 1.12, "longer_queue": 1.2, "masters_workshop": 1.2, "one
 
 def main():
     for i, name in enumerate(CELLS):
+        if name in ("slow_grains", "turned_glass"):  # klepsydry → zegarki: art/v3/gen_watches.py --perki (24.12.2026)
+            continue
         if name:
-            icon(cut(i), name, GAIN.get(name, 1.0), light_arrows if name == "turned_glass" else None)
+            icon(cut(i), name, GAIN.get(name, 1.0))
     icon(cut(0), "ash_hourglass", 1.0, ash)
     wax()
 

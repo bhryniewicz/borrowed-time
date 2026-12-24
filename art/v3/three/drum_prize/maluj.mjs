@@ -1,5 +1,5 @@
-// Klatki malowanej sceny: THREE_DIR=<pakiet three> node maluj.mjs krew --out=DIR [--frames=0,24,30] [--samples=6] [--jobs=4]
-// Zapisuje DIR/<klatka>.raw (trzy warstwy 768×600 RGBA premultiplied, od dołu) i DIR/data.json; potem maluj.py.
+// Klatki malowanej sceny: THREE_DIR=<pakiet three> node maluj.mjs krew --out=DIR [--frames=0,24,30] [--samples=6] [--jobs=4] [--dalej]
+// --dalej = tylko brakujące klatki. Zapisuje DIR/<klatka>.raw (trzy warstwy 768×600 RGBA premultiplied, od dołu) i DIR/data.json; potem maluj.py.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -33,12 +33,17 @@ const open = async () => {
   return page;
 };
 const first = await open(), info = await first.evaluate('({ T: api.T, frames: api.frames })');
-const list = arg('frames', '') ? arg('frames', '').split(',').map(Number) : [...Array(info.frames).keys()];
+const have = (i) => process.argv.includes('--dalej') && fs.existsSync(path.join(out, `${String(i).padStart(3, '0')}.raw`));
+const list = (arg('frames', '') ? arg('frames', '').split(',').map(Number) : [...Array(info.frames).keys()]).filter((i) => !have(i));
 fs.writeFileSync(path.join(out, 'data.json'), JSON.stringify(info));
-const t0 = Date.now(), pages = [first, ...await Promise.all([...Array(Math.min(jobs, list.length) - 1)].map(open))], todo = [...list];
+const t0 = Date.now(), pages = [first, ...await Promise.all([...Array(Math.max(0, Math.min(jobs, list.length) - 1))].map(open))], todo = [...list];
+let crashes = 0;
 await Promise.all(pages.map(async (page) => {
-  while (todo.length) { const i = todo.shift(), b = await page.evaluate(([k, n]) => api.frame(k, n), [i, samples]);
-    fs.writeFileSync(path.join(out, `${String(i).padStart(3, '0')}.raw`), Buffer.from(b, 'base64')); }
+  while (todo.length) { const i = todo.shift();
+    try { const b = await page.evaluate(([k, n]) => api.frame(k, n), [i, samples]);
+      fs.writeFileSync(path.join(out, `${String(i).padStart(3, '0')}.raw`), Buffer.from(b, 'base64'));
+    } catch (e) { if (++crashes > 12) throw e;      // brak pamięci zabija kartę przeglądarki – nowa karta, ta sama klatka
+      todo.unshift(i); await page.close().catch(() => {}); page = await open(); } }
 }));
 console.log(name, list.length, 'kl.', ((Date.now() - t0) / 1000).toFixed(0), 's');
 await br.close();

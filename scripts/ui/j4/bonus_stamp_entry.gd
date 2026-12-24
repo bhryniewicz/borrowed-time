@@ -1,4 +1,4 @@
-# BonusStampEntry – wejście w bonus na polu gry (autor 24.12.2026: stempel z wariantu A z nazwą „Trzynastka”): cień
+# BonusStampEntry – wejście w bonus na polu gry (autor 24.12.2026: stempel z wariantu A z nazwą bonusu): cień
 # rośnie → żelazny stempel wali w środek pola → wybuch spod gumy → odcisk bębna z czaszką i nazwa bonusu pod nim.
 # Reżyseruje ReelBonus: `charge(t)` w czasie skróconego pokazu wygranej (t < 0 – sekundy do uderzenia), `start_blast()`
 # w chwili uderzenia (= start przemiany panelu), `start(at)` bez stempla („Ogranicz ruch”, wczytany zapis), `leave()`
@@ -27,9 +27,8 @@ const BLAST_S := 1.0  # koniec taśmy wybuchu
 const CENTER_Y := 392.0  # środek odcisku (slam.js: UP)
 const STAMP_PX := Vector2(860, 424)
 const STAMP_DEG := -6.0
-const NAME_Y := 745.0  # środek wersalików w połowie nazwy
-const NAME_PX := 190.0
-const NAME_ARC := 2400.0
+const NAME_Y := 768.0  # środek wersalików; góra liter pod dolnym rogiem ramki odcisku
+const NAME_PX := 230.0
 const NAME_AT := 0.30
 const NAME_S := 0.16
 const TAPE_PX := Vector2(1600, 1200)
@@ -37,9 +36,18 @@ const OUT_S := 0.55
 const DIM := 0.62
 const SHAKE := Vector2(16, 0.34)  # px, s
 const RM_FADE_S := 0.30
-## dźwięki: id → początek na osi (s); kulminacje plików w tools/audio/gen_bonus_entry_sfx.py
-const SOUNDS := {"bonus_stamp_fall": -LEAD_S, "bonus_stamp_hit": 0.0, "bonus_stamp_blast": HOLD_S,
-	"bonus_stamp_settle": NAME_AT}
+## Zestaw dźwięków wejścia (autor wybiera z nagrań 24.12.2026): "a" – stare dzwonki, monety i fanfara,
+## "b" – podciąg, niskie uderzenie i od razu fraza wygranej przechodząca w pętlę czekania.
+const SOUND_SET := "b"
+## id → [początek na osi (s od uderzenia), od której sekundy pliku, głośność dB]; kulminacje plików:
+## tools/audio/gen_bonus_entry_sfx.py, fanfara reel_bonus_banner – akord w 0,90 s pliku (tu: pod napis)
+const SOUNDS := {
+	"a": {"bonus_stamp_fall": [-LEAD_S, 0.0, -4.0], "bonus_stamp_hit": [0.0, 0.0, -9.0],
+		"reel_big_shot": [0.0, 0.0, 0.0], "reel_bonus_banner": [NAME_AT, 0.86, 0.0]},
+	"b": {"bonus_entry_rise": [-LEAD_S, 0.0, 0.0], "bonus_entry_slam": [0.0, 0.0, 0.0],
+		"bonus_entry_win": [0.0, 0.0, 0.0]},
+}
+const MORPH_DB := -9.0  # wrota i zębatki przemiany panelu – pod frazą, nie na niej
 
 var sfx: ReelSfx
 var field_right := DESIGN_FIELD_W  # px (lokalnie) prawej krawędzi pola gry – ustawia ReelBonus co klatkę
@@ -48,6 +56,7 @@ var flash: Control  # błysk całego ekranu – warstwa na wierzchu panelu (doda
 var _t := -INF  # −INF – ukryty
 var _out := -1.0
 var _sent := {}
+var _late: Array[String] = []  # niepotrzebne taśmy, które wątek jeszcze wczytuje
 var _tape: Dictionary = {}  # id → Texture2D
 var _rows: Array = []
 var _word := BonusTitle.new()
@@ -120,6 +129,7 @@ static func _path(id: StringName) -> String:
 func request() -> void:
 	if Settings.reduce_motion:
 		return
+	_late.clear()  # znów potrzebne – odbierze je _take
 	for id: StringName in TAPES:
 		var p := _path(id)
 		if p != "" and not _tape.has(id) and not _pending(p):
@@ -145,12 +155,30 @@ func _take(wait: bool) -> void:
 			_tape[id] = ResourceLoader.load_threaded_get(p) if _pending(p) else load(p)
 
 
+## Zwalnia taśmy. Wczytany wątek trzeba odebrać, inaczej trzyma zasób; trwający odbierze `_process` – czekanie na
+## niego w środku zdarzenia (koniec życia tuż po trafieniu) kończyło się błędem ResourceLoader i przycięciem gry.
 func _release() -> void:
 	_tape.clear()
-	for id: StringName in TAPES:  # wątek trzeba odebrać, inaczej trzyma zasób
+	for id: StringName in TAPES:
 		var p := _path(id)
-		if p != "" and _pending(p):
+		if p != "" and _pending(p) and not _late.has(p):
+			_late.append(p)
+	_collect()
+
+
+func _collect() -> void:
+	for p: String in _late.duplicate():
+		var st := ResourceLoader.load_threaded_get_status(p)
+		if st == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			continue
+		if st == ResourceLoader.THREAD_LOAD_LOADED:
 			ResourceLoader.load_threaded_get(p)
+		_late.erase(p)
+	set_process(not _late.is_empty())
+
+
+func _process(_delta: float) -> void:
+	_collect()
 
 
 # --- sterowanie (ReelBonus) ---
@@ -163,7 +191,7 @@ func _show() -> void:
 	var txt := tr(NAME_KEY).to_upper()
 	if txt != _word_text:
 		_word_text = txt
-		_word.build(txt, NAME_PX, NAME_ARC, DESIGN_FIELD_W - 120.0)
+		_word.build(txt, NAME_PX, BonusTitle.FLAT, DESIGN_FIELD_W - 120.0)
 
 
 ## Czekanie na uderzenie: `t` < 0 – sekundy do niego (cień, smugi, opadający stempel).
@@ -241,12 +269,14 @@ func advance(delta: float) -> void:
 func _cues() -> void:
 	if Settings.reduce_motion or sfx == null:
 		return
-	for id: String in SOUNDS:
-		var late := _t - float(SOUNDS[id])
+	var cues: Dictionary = SOUNDS[SOUND_SET]
+	for id: String in cues:
+		var c: Array = cues[id]
+		var late := _t - float(c[0])
 		if late >= 0.0 and not _sent.has(id):
 			_sent[id] = true
 			if late < 0.25:  # wejście od środka osi (wczytany zapis) – bez dźwięku
-				sfx.play(id, late)
+				sfx.play(id, float(c[1]) + late, 1.0, float(c[2]))
 
 
 # --- układ ---

@@ -1,5 +1,5 @@
 # MachinePanelStage – duża Maszyna w panelu Maszyny: ta sama bryła co w Piwnicy ×4, na plamie cienia. Ruch: spoczynek
-# IDLE_S, potem taśma `work` (WORK_LOOPS obiegów) i znowu spoczynek. Bez schematu – sylwetka i kłódka.
+# IDLE_S, potem taśma `work` (WORK_LOOPS obiegów) i znowu spoczynek.
 # „Ogranicz ruch” – stoi. Pozycja węzła = punkt podstawy Maszyny. Tylko wygląd.
 class_name MachinePanelStage
 extends Control
@@ -27,7 +27,7 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
-func setup(def: MachineDef, locked: bool) -> void:
+func setup(def: MachineDef) -> void:
 	if _tw != null:
 		_tw.kill()
 	UiBits.clear(self)
@@ -43,22 +43,11 @@ func setup(def: MachineDef, locked: bool) -> void:
 	_anim = null
 	_working = false
 	_t = IDLE_S * 0.5
-	if locked:
-		_art.modulate = Pal.VOID_2
-		var lock := UiAssets.boxed(&"icon_lock_closed", Vector2(105, 120))
-		lock.position = Vector2(-52, -270)
-		add_child(lock)
-		return
 	_art.modulate = Color(MachineSheet.ART_LIT, MachineSheet.ART_LIT, MachineSheet.ART_LIT)
 	_anim = UiAnim.new(_art)
 	add_child(_anim)
 	_work_s = CellarArt.anim_seconds(_id, &"work") * WORK_LOOPS
 	_anim.play(_id, &"idle")
-
-
-## Górna krawędź bryły względem podstawy (px, ujemna).
-func top_y() -> float:
-	return (CellarArt.bbox(UiAssets.texture(_id), String(_id)).position.y - MachineSheet.ART_FOOT.y) * K
 
 
 ## Maszyna opada na posadzkę (wejście panelu).
@@ -81,7 +70,7 @@ func slide(dir: int) -> void:
 		return
 	var x := position.x
 	modulate.a = 0.0
-	position.x = x + SIDE * dir
+	position.x = x + SIDE * signi(dir)
 	_tw = create_tween().set_parallel()
 	_tw.tween_property(self, "position:x", x, SIDE_S * 2.0).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_tw.tween_property(self, "modulate:a", 1.0, SIDE_S)

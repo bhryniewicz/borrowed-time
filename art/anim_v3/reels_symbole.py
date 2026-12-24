@@ -11,6 +11,7 @@ Wyjście (jeden zestaw naraz):
   assets/anim/reels/reels.tres, wpisy reel_idle_* / reel_win_* w data/assets.json (edycja na tekście)
   assets/anim/reels_winfx/icon_{blood,souls,sand,seal,survivor}.png   ikony przy kwocie
   assets/anim/reels_winfx/sym/skull_eyes.png  żar oczodołów pokazu wygranej – trafia w oczodoły rysunku
+  assets/anim/reels_winfx/sym/hourglass_{dial,stream,heap}[_big].png   zegarek (24.12.2026): wskazówki i żetony czasu
   zaczep reel_winfx_sym_survivor_halo (data/assets.json)              rozbłysk trafia w aureolę rysunku
 Taśmy reel_win_*_over (cząstki, promienie – bez rysunku symbolu) zostają bez zmian, tak jak czasy i hit_frame.
 
@@ -45,7 +46,7 @@ W, H = R.CAN_W, R.CAN_H
 AX, AY = int(R.ANCHOR[0]), int(R.ANCHOR[1])
 GREEN = ("grace", "grace-dark")
 PAD = 8                                              # margines rysunku na wychylenia spoczynku
-PER = {"blood": 7.0, "soul": 3.7, "skull": 6.5, "key": 5.2, "crown": 21.2, "hourglass": 0.48, "seal": 3.4,
+PER = {"blood": 7.0, "soul": 3.7, "skull": 6.5, "key": 5.2, "crown": 21.2, "hourglass": 12.0, "seal": 3.4,
        "survivor": 4.2}
 ICONS = {"blood": "blood", "souls": "soul", "sand": "hourglass", "seal": "seal", "survivor": "survivor"}
 
@@ -152,6 +153,174 @@ class Sym:
         for i in range(1, len(r)):
             out[m & is_tok(a, r[i]), :3] = tok(r[min(i + steps, len(r) - 1)])
         return out
+
+
+# ------------------------------------------------------------------ zegarek (symbol `hourglass`, 24.12.2026)
+def watch(minute=0.0, hour=120.0, smear=0.0, second=None):
+    """Zegarek z gen_watches.sym_a (28×28 komórek po 3 px) ze wskazówkami pod dowolnym kątem (stopnie od koronki);
+    `smear` = kąt smugi za wskazówką minutową. Spoczynek (0, 120) = rysunek statyczny piksel w piksel."""
+    G = gen_watches()
+    a = G.Art(28, 30)
+    x, y = 13.5, 17.5
+    q = G.dial(a, x, y, 9.5, 2.0, hands=())
+    a.put(10, 3, G.RING)
+    face = a.ell(x, y, q, q)
+    if smear > 8:
+        for k0, k1, c in ((1.0, 0.0, "b"), (0.5, 0.0, "F")):
+            d = np.linspace(minute - min(smear, 300) * k0, minute - smear * k1, 24)
+            a.fill(a.poly((x, y), *[G.polar(x, y, v, q * 0.8) for v in d]) & face, c)
+    if second is not None:
+        a.fill(a.line([G.polar(x, y, second + 180, 2.0), G.polar(x, y, second, q * 0.88)], 1.0) & face, "r")
+    if minute % 360 == 0:
+        a.fill(a.box(13, 12, 14, 18), "V")
+    else:
+        a.fill(a.line([(x, y), G.polar(x, y, minute, 5.2)], 1.25) & face, "V")
+    if hour % 360 == 120:
+        a.fill(a.line([(x, y), (17.5, 20)], 1.6), "V")
+    else:
+        a.fill(a.line([(x, y), G.polar(x, y, hour, 4.4)], 1.6) & face, "V")
+    a.fill(a.box(13, 17, 14, 18), "V")
+    return np.asarray(G.place(G.cells(a), 28, 28, 3)).copy()
+
+
+def gen_watches():
+    sys.path.insert(0, os.path.join(REPO, "art", "v3"))
+    import gen_watches as G
+    return G
+
+
+COIN = ["..fff..", ".fBVBf.", "fBBVBBf", "fBBVVBa", "fBBBBBa", ".fBBBa.", "..aaa.."]   # żeton czasu, 2 px na komórkę
+
+
+def coin(kind):
+    """Żeton 18×18 px z obrysem: 0 pełny, 1 zwężony, 2 kant, 3 błysk lądowania."""
+    from scipy import ndimage as nd
+    G = gen_watches()
+    c = np.array([list(r) for r in COIN])
+    if kind == 1:
+        c = c[:, [0, 2, 3, 6]]
+    elif kind == 2:
+        c = np.array([list(r) for r in ("..", "BF", "BF", "BF", "bf", "bf", "..")])
+    elif kind == 3:
+        c = np.where(c != ".", "B", ".")
+    g = np.full((9, 9), ".")
+    o = (9 - c.shape[1]) // 2
+    g[1:8, o:o + c.shape[1]] = c
+    out = np.zeros((9, 9, 4), np.uint8)
+    out[nd.binary_dilation(g != ".", np.ones((3, 3)) if kind == 2 else None)] = tok4("void")
+    for k, t in G.KEYS.items():
+        out[g == k] = tok4(t)
+    return np.repeat(np.repeat(out, 2, 0), 2, 1)
+
+
+# pokaz wygranej (ReelWinFxSym, a = s od trafienia): wskazówki DIAL_T0…, żetony COIN_T0…; pas pionowych klatek
+DIAL_T0, DIAL_FPS, DIAL_N = 0.10, 24.0, 36
+COIN_T0, COIN_FPS, COIN_N = 0.46, 30.0, 38
+COIN_W, COIN_H, HEAP_H, HEAP_Y = 80, 92, 44, 2            # HEAP_Y = góra kadru kupki od środka pola
+PILE = [(0, 36), (-15, 36), (16, 36), (-30, 36), (31, 36), (-8, 26), (9, 26), (-23, 26), (24, 26)]
+PILE_BIG = PILE + [(-32, 16), (33, 16)]
+
+
+def hands_at(k):
+    """Kąty (minutowa, godzinowa, smuga) w ułamku k 0..1 rozkręcenia: szybki start, długie hamowanie, spoczynek."""
+    def e(v):
+        v = min(1.0, max(0.0, v))
+        v = v ** 0.8
+        return v * v * (3 - 2 * v)
+    m = 360 * 5 * e(k)
+    return m, 120 + 360 * e(k), m - 360 * 5 * e(k - 1.0 / DIAL_N)
+
+
+def write_watch_parts():
+    out = os.path.join(WINFX, "sym")
+    save = lambda im, n: Image.fromarray(im, "RGBA").save(os.path.join(out, "hourglass_%s.png" % n), optimize=True)  # noqa: E731
+    G = gen_watches()
+    a = G.Art(28, 28)
+    face = np.repeat(np.repeat(a.ell(13.5, 16.5, 6.5, 6.5), 3, 0), 3, 1)     # sama tarcza (bez koperty)
+    fr = []
+    for i in range(DIAL_N):
+        m, h, s = hands_at((i + 1) / DIAL_N)
+        w = watch(m if i < DIAL_N - 1 else 0, h if i < DIAL_N - 1 else 120, s)
+        w[~face] = 0
+        fr.append(w[8 * 3:25 * 3, 5 * 3:22 * 3])                              # 51×51, środek pola w (27, 18)
+    save(np.concatenate(fr), "dial")
+    for name, pile, step in (("", PILE, 0.075), ("_big", PILE_BIG, 0.055)):
+        rng = np.random.default_rng(5)
+        T = rng.uniform(0.34, 0.42, len(pile))
+        ph = rng.integers(0, 4, len(pile))
+        up = rng.uniform(4, 9, len(pile))
+        fly, heap = [], []
+        for i in range(COIN_N):
+            t = i / COIN_FPS
+            f = np.zeros((COIN_H, COIN_W, 4), np.uint8)
+            hp = np.zeros((HEAP_H, COIN_W, 4), np.uint8)
+
+            def put(im, c, x, y):
+                x, y = int(round(x)) - 9, int(round(y)) - 9
+                h, w = im.shape[:2]
+                x0, y0, x1, y1 = max(x, 0), max(y, 0), min(x + 18, w), min(y + 18, h)
+                if x1 > x0 and y1 > y0:
+                    s = c[y0 - y:y1 - y, x0 - x:x1 - x]
+                    im[y0:y1, x0:x1][s[..., 3] > 0] = s[s[..., 3] > 0]
+            for j in sorted(range(len(pile)), key=lambda j: pile[j][1]):
+                px, py = pile[j]
+                u = (t - j * step) / T[j]
+                if u < 0:
+                    continue
+                if u >= 1:
+                    put(hp, coin(3 if (u - 1) * T[j] < 1.4 / COIN_FPS else 0), px + COIN_W / 2, py - HEAP_Y)
+                    continue
+                y0 = -34.0                                   # z koronki: krótko w górę, potem spada po bokach koperty
+                g = 2 * (py - y0 + up[j] + 2 * math.sqrt(up[j] * (py - y0 + up[j])) + up[j])
+                v = math.sqrt(2 * g * up[j])
+                side = 1 if px > 0 or (px == 0 and j % 2) else -1
+                x = -1.5 + (px + 1.5) * (1 - (1 - u) ** 1.7) + side * 1.2 * (31 - abs(px)) * math.sin(math.pi * u) ** 0.8
+                y = y0 - v * u + 0.5 * g * u * u
+                y = min(y, py) if u > 0.5 else y
+                put(f, coin((0, 1, 2, 1)[(int(u * T[j] * 24) + ph[j]) % 4]), x + COIN_W / 2, y + COIN_H / 2)
+            fly.append(f)
+            heap.append(hp)
+        assert (np.array(heap[-1]) == np.array(heap[-3])).all(), "kupka nie zdążyła się ułożyć"
+        save(np.concatenate(fly), "stream" + name)
+        save(np.concatenate(heap), "heap" + name)
+    patch_watch_parts()
+
+
+def patch_watch_parts():
+    """Wpisy części zegarka w data/assets.json (edycja na tekście; nowe wpisy za `heap`)."""
+    raw = open(R.ASSETS, encoding="utf-8").read()
+    fps = "klatka = okno src o wysokości `size[1]` (ReelWinFxSym._strip)"
+    parts = [
+        ("stream", [COIN_W, COIN_H], [COIN_W / 2, COIN_H / 2], COIN_N, COIN_FPS,
+         "żetony czasu (małe tarcze) wylatują z koronki i spadają po bokach koperty; zaczep = środek pola; "),
+        ("heap", [COIN_W, HEAP_H], [COIN_W / 2, float(-HEAP_Y)], COIN_N, COIN_FPS,
+         "kupka żetonów czasu rosnąca u dołu pola, zgrana ze `stream`; ostatnia klatka = pełna kupka („Ogranicz ruch”); "),
+        ("dial", [51, 51], [27.0, 18.0], DIAL_N, DIAL_FPS,
+         "tarcza z rozkręconymi wskazówkami na statycznym zegarku; ostatnia klatka = wskazówki rysunku statycznego; "),
+        ("stream_big", [COIN_W, COIN_H], [COIN_W / 2, COIN_H / 2], COIN_N, COIN_FPS, "jak `stream`, mocna wygrana: 11 żetonów; "),
+        ("heap_big", [COIN_W, HEAP_H], [COIN_W / 2, float(-HEAP_Y)], COIN_N, COIN_FPS, "jak `heap`, mocna wygrana: 11 żetonów; "),
+    ]
+    ents = {e["id"]: e for e in json.loads(raw)["assets"]}
+    base = ents["reel_winfx_sym_hourglass_heap"]
+    last = "reel_winfx_sym_hourglass_heap"
+    for name, size, anchor, n, f, note in parts:
+        i_ = "reel_winfx_sym_hourglass_" + name
+        e = dict(base, id=i_, file="assets/anim/reels_winfx/sym/hourglass_%s.png" % name, size=size, anchor=anchor, frames=n,
+                 fps=f, loop=False, blend="mix", tint=None,
+                 source="generator art/anim_v3/reels_symbole.py --only=hourglass (24.12.2026 – zegarek zamiast klepsydry)",
+                 note=note + "pas klatek pionowo, " + fps + ". Piksel 3 px (żetony 2 px), tylko tokeny palety.")
+        body = "\n".join("    " + ln for ln in json.dumps(e, ensure_ascii=False, indent=2).split("\n"))
+        if i_ in ents:
+            i = raw.rindex("    {", 0, raw.index('"id": "%s"' % i_))
+            j = raw.index("\n    }", i) + 6
+            raw = raw[:i] + body + raw[j:]
+        else:
+            j = raw.index("\n    }", raw.index('"id": "%s"' % last)) + 6
+            raw = raw[:j] + ",\n" + body + raw[j:]
+        last = i_
+    json.loads(raw)
+    with open(R.ASSETS, "w", encoding="utf-8") as fh:
+        fh.write(raw)
 
 
 def star(a, cx, cy, r, px, col="bone", tip="bone-shade"):
@@ -279,20 +448,15 @@ def idle_seq(S):
                 if i >= 2:
                     star(b, x, prof[x] + 2, STAR_SEQ[i - 2], px)
                 seq.append((b, 7))
-    elif sym == "hourglass":                         # strużka ziaren od przewężenia do kopca
-        cx = (x0 + x1) // 2
-        lum = a[..., :3].astype(float).mean(-1)
-        top, bot = y0 + int((y1 - y0) * 0.42), y0 + int((y1 - y0) * 0.80)
-        seq = []
-        n, step = 6, 12
-        for i in range(n):
-            b = a.copy()
-            for y in range(top, bot):
-                q = (y - top - i * step // n) % step
-                for x in (cx - 1, cx):
-                    if q < 6 and a[y, x, 3] and lum[y, x] > 120:         # tylko po szkle, nie po obrysie
-                        b[y, x, :3] = tok("flesh-dark" if q > 2 else "flesh")
-            seq.append((b, 8))
+    elif sym == "hourglass":                         # sekundnik tyka co 1 s (12 kroków), raz na obieg błysk po szkle
+        def tick(k):
+            return np.pad(watch(second=k * 30.0 if k else None), ((PAD, PAD), (PAD, PAD), (0, 0)))
+        assert (tick(0) == a).all(), "gen_watches.sym_a rozjechał się z plikiem symbolu"
+        seq = [(tick(k), 100) for k in range(12)]
+        n = 8
+        face = np.hypot(xx - PAD - 40.5, yy - PAD - 49.5) < 31
+        lit = [sweep(tick(9), (i + 1) / (n + 1), 7) for i in range(n)]
+        seq[9:10] = [(tick(9), 30)] + [(np.where(face[..., None], b, tick(9)), 5) for b in lit] + [(tick(9), 30)]
     elif sym == "seal":                              # błysk laku po skosie, iskra na krawędzi
         n = 12
         seq = [(a, 250)]
@@ -449,15 +613,25 @@ def win_symbol(S, base, f, hu, big):
         s = 1 + 0.10 * lift + 0.2 * A * p
         return warp(flash(base, fl), s, s, 9 * math.sin(t * 6.2) * math.exp(-t / 0.9) * end, 0,
                     (-10 * A + 2 * math.sin(t * 5)) * lift)
-    if sym == "hourglass":                           # drży, obraca się o 180° i ląduje
-        a0 = 0.10
+    if sym == "hourglass":                           # drży, podskakuje, wskazówki wirują i hamują na swoich miejscach
+        a0 = 0.08
         if u < a0:
             return warp(base, dx=1.6 * math.sin(f * 2.6) * (u / a0))
+        k = min(1.0, (u - a0) / (0.86 - a0))
+        turns = 9 if big else 5
+
+        def ang(v):
+            v = min(1.0, max(0.0, v)) ** 0.8
+            return 360 * turns * v * v * (3 - 2 * v)
+        m = ang(k)
+        if k < 1:
+            base = R._u8_to_pm(place(watch(m, 120 + 360 * m / (360 * turns), m - ang(k - 1 / 44.0))))
+        hop = math.sin(math.pi * min(1.0, (u - a0) / (hu - a0))) if t < 0 else 0.0
         if t < 0:
-            r = 180 * ease(u, a0, hu)
-            return warp(base, 1.04, 1.04, r if r < 90 else r - 180, 0, -7 * math.sin(math.radians(r)))
+            return warp(base, 1.04, 1.04, 4 * math.sin(f * 1.9) * hop, 0, -(11 if big else 7) * hop)
         w = math.exp(-t / 0.13) * math.cos(t * 20)
-        return warp(flash(base, fl), 1 + 0.14 * A * w, 1 - 0.16 * A * w, pivot=foot)
+        ring = 2.5 * A * math.sin(t * 40) * math.exp(-t / 0.5)               # dzwoni jak budzik
+        return warp(flash(base, fl), 1 + 0.14 * A * w, 1 - 0.16 * A * w, ring, pivot=foot)
     if sym == "seal":                                # stempel: dociśnięcie, błysk laku, dwa ciężkie tętna
         if t < 0:
             return warp(base, 1 - 0.10 * pre, 1 - 0.10 * pre)
@@ -478,6 +652,36 @@ def win_symbol(S, base, f, hu, big):
                                   (1.15 if big else 1), tok("grace") / 255.0, min(0.9, g)))
     s = 1 + 0.16 * A * p + 0.05 * lift
     R._over_pm(out, warp(flash(base, fl), s, s, dy=dy))
+    return out
+
+
+def tile_watch(f, hu, big):
+    """Płytka zegarka (dawna sypała piasek): przyciemnienie, błysk trafienia, czerwone kreski minut zapalane po kole."""
+    x, y, w, h = R.rect()
+    cx, cy = R.center()
+    x0, x1 = (int(round(AX + (v - cx) * R.S)) for v in (x, x + w))
+    y0, y1 = (int(round(AY + (v - cy) * R.S)) for v in (y, y + h))
+    u = f / float(R.NFR)
+    t = (u - hu) * R.DUR
+    out = np.zeros((H, W, 4), np.float32)
+    end = 1 - ease(u, 0.8, 0.96)
+    yy, xx = (np.mgrid[0:H, 0:W] // 3 * 3 + 1.5).astype(np.float32)
+    m = (np.minimum(xx - x0, x1 - 1 - xx) >= 0) & (np.minimum(yy - y0, y1 - 1 - yy) >= 0) & \
+        (np.minimum(xx - x0, x1 - 1 - xx) + np.minimum(yy - y0, y1 - 1 - yy) >= 7)
+
+    def lay(name, al):
+        al = (al * m)[..., None].astype(np.float32)
+        R._over_pm(out, np.concatenate([al * (tok(name) / 255.0).astype(np.float32), al], -1))
+    lay("void-deep", 0.5 * ease(u, 0.0, 0.1) * end * np.ones((H, W)))
+    if t >= 0:
+        dx, dy = xx - AX + 1.5, yy - AY - 7.5
+        ang = np.degrees(np.arctan2(dx, -dy)) % 360
+        r = np.hypot(dx, dy)
+        on = min(1.0, t / 0.9) * 360
+        ray = (np.abs((ang + 15) % 30 - 15) * np.pi / 180 * r < (3.2 if big else 2.4)) & (r > 34) & (ang <= on + 1)
+        lay("blood", ray * 0.9 * end)
+        if t < 0.1:
+            lay("bone", (0.9 if big else 0.6) * (1 - t / 0.1) * np.ones((H, W)))
     return out
 
 
@@ -524,6 +728,8 @@ def win_frames(S, big):
         u = tau / R.DUR
         if sym == "key":
             pm = tile_key(f, hu)
+        elif sym == "hourglass":
+            pm = tile_watch(f, hu, big)
         else:
             b = []
             for bg in (0, 255):
@@ -606,6 +812,8 @@ def job(args):
             write_icon(S, icon)
     if sym == "skull":
         write_skull_eyes(S)
+    if sym == "hourglass":
+        write_watch_parts()
     runs = {"idle_%s" % sym: [(place(b), d) for b, d in idle_seq(S)]}
     for big in (False, True):
         runs["win_%s%s" % (sym, "_big" if big else "")] = R._merge_runs(win_frames(S, big))

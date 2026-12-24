@@ -80,4 +80,6 @@ func _new_hit() -> Control:
 	var ms := get_tree().root.find_child("MachinesScreen", true, false) as MachinesScreen
 	if ms == null or ms._new.is_empty():
 		return null
-	return ms.find_child("Hit_%s" % String(ms._new.keys()[0]), true, false) as Control
+	var id: StringName = ms._new.keys()[0]
+	ms.pick((DB.machine(id) as MachineDef).family)
+	return ms.slot(id)

@@ -9,8 +9,8 @@
 # i ramki (`glow`) oraz cząstki. Krew – kropla pęcznieje i pęka, krew zalewa płytkę i cieknie; dusza – szamocze się
 # w polu z powidokami w zielonym ogniu; czaszka – płytka gaśnie, czaszka kłapie szczęką (śmiech), oczodoły płoną,
 # pęka, lecą kości; klucz – wbija się, zgrzyt (błysk zębów), snop zimnego światła; korona – unosi się
-# lekko i kołysze na wirujących promieniach, fontanna ziaren; klepsydra – drży, podskakuje, obraca się o 180°,
-# piasek sypie; Ocalony – unosi się w słupie łaski.
+# lekko i kołysze na wirujących promieniach, fontanna ziaren; zegarek (`hourglass`, 24.12.2026) – drży, podskakuje,
+# wskazówki wirują, z koronki sypią się żetony czasu i układają w kupkę; Ocalony – unosi się w słupie łaski.
 # Poprawki autora 19.12.2026: pokaz symbolu NIE wychodzi poza swoje pole (ReelWinFx przycina warstwy i cząstki
 # do okna pola; tu – ruchy małe), wyjątek: Ocalony; dusza bez wyrywania w górę, klucz bez obrotu.
 class_name ReelWinFxSym
@@ -43,8 +43,15 @@ static func _cmd(id: StringName, col: Color, a: float, off := Vector2.ZERO, sc :
 	return {"id": id, "col": Color(col, clampf(a, 0.0, 1.0)), "off": off, "sc": sc, "rot": rot, "reveal": reveal}
 
 
-static func _lerp3(a: Color, b: Color, c: Color, u: float) -> Color:
-	return a.lerp(b, clampf(u * 2.0, 0.0, 1.0)) if u < 0.5 else b.lerp(c, clampf(u * 2.0 - 1.0, 0.0, 1.0))
+## Klatka pionowego pasa (`frames`, `fps` z manifestu) w chwili `t`; po ostatniej – ostatnia. `st` – ruch symbolu.
+static func _strip(id: StringName, t: float, st := {}) -> Dictionary:
+	var e := UiAssets.entry(id)
+	var n := maxi(1, int(e.get("frames", 1)))
+	var i := int(clampf(t * float(e.get("fps", 1.0)), 0.0, float(n - 1)))
+	var c := _cmd(id, Color.WHITE, 1.0, st.get("off", Vector2.ZERO), st.get("sc", Vector2.ONE), st.get("rot", 0.0),
+		1.0 / float(n))
+	c["scroll"] = -float(i * UiAssets.texture(id).get_height()) / float(n)
+	return c
 
 
 ## Barwa poświaty i ramki trafionego pola (tokeny Pal).
@@ -164,25 +171,23 @@ static func state(sym: String, a: float, big: bool, rm: bool) -> Dictionary:
 			front.append(_cmd(pid(sym, "drips"), Pal.BLOOD.lerp(Pal.SCAB, K.seg(t, 0.15, 2.0)), 0.55,
 				Vector2(0, -7.0 * lift), Vector2(1.0, 0.7) * ps, 0.0, rv))
 			st["tint"] = [Pal.SCAB_DEEP, 0.6 * K.out_cubic(K.seg(t, 0.0, 0.3))]
-		"hourglass":  # drży, podskakuje i obraca się o 180° w polu, piasek sypie
+		"hourglass":  # zegarek: drży, podskakuje, wskazówki wirują, z koronki sypią się żetony czasu na kupkę
+			var bg := "_big" if big else ""
 			if rm:
-				st["rot"] = PI
+				front.append(_strip(pid(sym, "heap" + bg), INF))
 			else:
-				var tremble := 3.0 * sin(a * 95.0) * (1.0 - K.seg(a, 0.1, 0.16))
 				var hop := sin(PI * K.seg(a, 0.14, 0.5))
-				st["off"] = Vector2(tremble, -5.0 * hop)
-				st["rot"] = PI * K.smooth(K.seg(a, 0.16, 0.46))
 				var land := K.punch(a, 0.5, 1.0, 0.08)
+				st["off"] = Vector2(3.0 * sin(a * 95.0) * (1.0 - K.seg(a, 0.1, 0.16)),
+					-5.0 * hop - 4.0 * K.smooth(K.seg(a, 0.6, 0.75)) * (1.0 - K.smooth(K.seg(a, 1.6, 1.8))))
+				st["rot"] = deg_to_rad(5.0) * sin(a * 40.0) * (hop + 0.6 * exp(-(a - 0.5) / 0.25) * K.seg(a, 0.5, 0.52))
 				st["sc"] = Vector2(s * (1.0 + 0.12 * land), s * (1.0 - 0.12 * land))
-			var sy := 0.6 if rm else K.seg(a, 0.5, 0.6) * (1.0 - K.seg(a, 1.5, 1.6))
-			if sy > 0.0:
-				var c := _cmd(pid(sym, "stream"), Pal.ALARM.lerp(Pal.FLESH, K.seg(t, 0.5, 2.0)), 0.9,
-					Vector2(0, -20.0), Vector2(1.0, 0.62 * sy))  # w szkle nowego rysunku (22.12.2026)
-				c["scroll"] = 0.0 if rm else a * 140.0
-				front.append(c)
-			var hy := 1.0 if rm else K.out_cubic(K.seg(a, 0.5, 1.6))
-			front.append(_cmd(pid(sym, "heap"), _lerp3(Pal.ALARM, Pal.FLESH, Pal.FLESH_DARK,
-				K.seg(t, 0.5, 2.0)), 1.0, Vector2(0, 21.0), Vector2(0.52, 0.8 * maxf(hy, 0.01))))
+				st["flash"] = maxf(float(st["flash"]), (0.7 if big else 0.45) * land)
+				if a >= 0.1 and a < 1.6:
+					front.append(_strip(pid(sym, "dial"), a - 0.1, st))
+				if a >= 0.46:
+					front.append(_strip(pid(sym, "heap" + bg), a - 0.46))
+					front.append(_strip(pid(sym, "stream" + bg), a - 0.46))
 			st["tint"] = [Pal.FLESH_DARK, 0.4 * K.out_cubic(K.seg(t, 0.4, 0.8))]
 		"survivor":  # Ocalony unosi się w słupie łaski, aureola, opada
 			var lift := K.out_cubic(K.seg(t, 0.08, 0.6)) * (1.0 - K.smooth(K.seg(t, 1.1, 1.6)))
@@ -231,8 +236,8 @@ static func bursts(sym: String, big: bool) -> Array:
 			out.append(_b(0.15, &"blood", 10 * m, Vector2.DOWN, 0.4, Vector2(40, 120), Vector2(0.6, 1.2), Vector2(2, 4),
 				Vector2(0, -10), Vector2(30, 4)))
 		"hourglass":
-			out.append(_b(0.5, &"grain", 30 * m, Vector2.UP, 0.9, Vector2(150, 400), Vector2(0.5, 1.0), Vector2(2, 4),
-				Vector2(0, 10)))
+			out.append(_b(0.5, &"spark", 10 * m, Vector2.UP, 1.2, Vector2(150, 400), Vector2(0.15, 0.4), Vector2(8, 14),
+				Vector2(0, -30)))
 			out.append(_b(0.5, &"ember", 10 * m, Vector2.UP, 0.5, Vector2(30, 90), Vector2(0.5, 1.0), Vector2(3, 6),
 				Vector2(0, 24)))
 		"survivor":

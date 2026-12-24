@@ -1,14 +1,14 @@
 # Poziomy trudnosci Kregow (decyzja autora 21.12.2026): 9 Kregow × 3 poziomy, dane data/levels.json (DB.levels).
 # Wygrana poziomu = przejscie wszystkich fal (ChuteSystem.cleared → LifeSystem → end_life(REASON_CLOSED)).
-# Poziom n otwiera n+1; nastepny Krag dopiero po zamknieciu WSZYSTKICH poziomow poprzedniego; zamkniete mozna
-# powtarzac. Rozni je tylko tempo piasku (sand_mult – Hourglass.rate) i ewentualnie liczba fal.
+# 26.12.2026 (decyzja autora): wszystkie Kregi i poziomy otwarte od startu, zamkniete mozna powtarzac; droga do gry
+# prowadzi na pierwszy niezamkniety (target), teczki to podglad zrobionych. Poziomy rozni tylko tempo piasku
+# (sand_mult – Hourglass.rate) i ewentualnie liczba fal.
 # Stan trwaly: Meta.levels_closed ("krag:poziom"), Meta.level_best, Meta.last_circle / last_level. System bez wlasnego
 # stanu i ticku (jak CharacterSystem). Nadpisania w pamieci: levels.waves.<k>.<p>, levels.sand_mult.<p>,
 # levels.shackle_wave_pcts (balance.override).
 class_name LevelSystem
 extends RefCounted
 
-const STATE_LOCKED := "locked"
 const STATE_OPEN := "open"
 const STATE_CLOSED := "closed"
 ## Powod konca zycia: wszystkie fale poziomu przeszly.
@@ -19,11 +19,7 @@ const REASON_ABANDONED: StringName = &"abandoned"
 const OUTCOME_COMPLETED := "completed"
 const OUTCOME_FAILED := "failed"
 const OUTCOME_ABANDONED := "abandoned"
-const WHY_LOCKED_CIRCLE: StringName = &"circle_locked"
-const WHY_LOCKED_LEVEL: StringName = &"level_locked"
 const WHY_UNKNOWN: StringName = &"unknown_level"
-const KEY_LEVEL_LOCK := "UI_LEVEL_UNLOCK_FMT"
-const KEY_CIRCLE_LOCK := "UI_CIRCLE_UNLOCK_FMT"
 ## Tytul i opis zlecenia – osobne dla kazdego Kregu i poziomu.
 const NAME_KEY_FMT := "UI_LEVEL_%d_%d_NAME"
 const DESC_KEY_FMT := "UI_LEVEL_%d_%d_DESC"
@@ -74,14 +70,18 @@ static func shackle_waves(circle: int, level: int) -> Array[int]:
 	return out
 
 
-# --- odblokowania -------------------------------------------------------------------------------------------------
+# --- stan poziomow -------------------------------------------------------------------------------------------------
 
 static func key(circle: int, level: int) -> String:
 	return "%d:%d" % [circle, level]
 
 
+static func is_circle(circle: int) -> bool:
+	return circle >= 1 and circle <= DB.circle_count()
+
+
 static func exists(circle: int, level: int) -> bool:
-	return circle >= 1 and circle <= DB.circle_count() and level >= 1 and level <= level_count()
+	return is_circle(circle) and level >= 1 and level <= level_count()
 
 
 static func is_closed(circle: int, level: int) -> bool:
@@ -96,28 +96,17 @@ static func is_done(circle: int) -> bool:
 	return level_count() > 0
 
 
-static func is_circle_unlocked(circle: int) -> bool:
-	return circle == 1 or (circle > 1 and circle <= DB.circle_count() and is_done(circle - 1))
-
-
 static func state(circle: int, level: int) -> String:
-	if is_closed(circle, level):
-		return STATE_CLOSED
-	if is_circle_unlocked(circle) and (level == 1 or is_closed(circle, level - 1)):
-		return STATE_OPEN
-	return STATE_LOCKED
+	return STATE_CLOSED if is_closed(circle, level) else STATE_OPEN
 
 
-## {ok, why}: unknown_level / circle_locked / level_locked. free – bez blokady (symulacja).
-static func can_play(circle: int, level: int, free: bool = false) -> Dictionary:
-	if not exists(circle, level):
-		return {"ok": false, "why": WHY_UNKNOWN}
-	if free or state(circle, level) != STATE_LOCKED:
-		return {"ok": true, "why": &""}
-	return {"ok": false, "why": WHY_LOCKED_LEVEL if is_circle_unlocked(circle) else WHY_LOCKED_CIRCLE}
+## {ok, why}: kazdy istniejacy poziom mozna grac; inaczej unknown_level.
+static func can_play(circle: int, level: int) -> Dictionary:
+	var ok := exists(circle, level)
+	return {"ok": ok, "why": &"" if ok else WHY_UNKNOWN}
 
 
-## Najwyzszy otwarty poziom Kregu (pierwszy niezamkniety; wszystko zamkniete – ostatni).
+## Pierwszy niezamkniety poziom Kregu (wszystko zamkniete – ostatni).
 static func highest_in(circle: int) -> int:
 	for lv in range(1, level_count() + 1):
 		if not is_closed(circle, lv):
@@ -125,24 +114,24 @@ static func highest_in(circle: int) -> int:
 	return maxi(1, level_count())
 
 
-## Najwyzszy otwarty poziom gry: {circle, level}.
+## Pierwszy niezamkniety poziom gry w kolejnosci Kregow (wszystko zamkniete – ostatni): {circle, level}.
 static func highest_open() -> Dictionary:
 	var c := maxi(1, Meta.circle_unlocked)
 	return {"circle": c, "level": highest_in(c)}
 
 
-## Poziom nastepnego zycia bez parametrow: wymuszony (runner --circle/--level), ostatnio wybrany (gdy otwarty),
-## inaczej najwyzszy otwarty.
+## Poziom nastepnego zycia bez parametrow: wymuszony (runner --circle/--level), wybrany w teczkach (choose_level),
+## inaczej pierwszy niezamkniety.
 static func target() -> Dictionary:
 	if GameAPI.forced_circle > 0:
 		return {"circle": GameAPI.forced_circle, "level": GameAPI.forced_level if GameAPI.forced_level > 0
 			else highest_in(GameAPI.forced_circle)}
-	if state(Meta.last_circle, Meta.last_level) != STATE_LOCKED and exists(Meta.last_circle, Meta.last_level):
-		return {"circle": Meta.last_circle, "level": Meta.last_level}
+	if not GameAPI.chosen_level.is_empty():
+		return GameAPI.chosen_level.duplicate()
 	return highest_open()
 
 
-## Uzupelnia brakujace pola {circle?, level?}: sam Krag -> ostatni poziom w tym Kregu albo najwyzszy otwarty.
+## Uzupelnia brakujace pola {circle?, level?}: sam Krag -> cel w tym Kregu albo pierwszy niezamkniety.
 static func resolve(params: Dictionary) -> Dictionary:
 	var t := target()
 	if not params.has("circle"):
@@ -162,9 +151,9 @@ static func outcome(reason: StringName) -> String:
 
 # --- rozliczenie --------------------------------------------------------------------------------------------------
 
-## Rozliczenie zycia (GameAPI._settle): rekord poziomu, przy wygranej zamkniecie i odblokowania -> level_closed
-## {circle, level, first}, level_unlocked {circle, level}, circle_done {circle}, circle_unlocked {circle}. Uzupelnia
-## summary: level, waves, waves_total, won, first_close, level_unlocked, circle_done, circle_unlocked (0 = brak).
+## Rozliczenie zycia (GameAPI._settle): rekord poziomu, przy wygranej zamkniecie -> level_closed
+## {circle, level, first}, circle_done {circle}. Uzupelnia summary: level, waves, waves_total, won, first_close,
+## circle_done; level_unlocked i circle_unlocked zawsze 0 (nic nie jest blokowane – pola dla zgodnosci).
 static func settle(summary: Dictionary) -> void:
 	var c := Run.circle
 	var lv := Run.level
@@ -185,7 +174,6 @@ static func settle(summary: Dictionary) -> void:
 	summary["new_best_time"] = _record_time(c, lv, DB.balance.ticks_to_s(Run.life_time_ticks))
 	Meta.wins += 1
 	var first := not is_closed(c, lv)
-	var was_locked := lv < level_count() and state(c, lv + 1) == STATE_LOCKED
 	if first:
 		Meta.levels_closed.append(key(c, lv))
 	summary["first_close"] = first
@@ -193,19 +181,9 @@ static func settle(summary: Dictionary) -> void:
 		"time_s": DB.balance.ticks_to_s(Run.life_time_ticks)})
 	if not first:
 		return
-	if was_locked and state(c, lv + 1) != STATE_LOCKED:
-		summary["level_unlocked"] = lv + 1
-		EventBus.emit(&"level_unlocked", {"circle": c, "level": lv + 1})
 	if is_done(c):
 		summary["circle_done"] = true
 		EventBus.emit(&"circle_done", {"circle": c})
-		if c < DB.circle_count() and is_circle_unlocked(c + 1):
-			summary["circle_unlocked"] = c + 1
-			EventBus.emit(&"circle_unlocked", {"circle": c + 1})
-	# Nastepne zycie domyslnie na nowo otwartym poziomie (powtorka zamknietego zostaje przy swoim).
-	var nxt := highest_open()
-	Meta.last_circle = int(nxt["circle"])
-	Meta.last_level = int(nxt["level"])
 
 
 ## Rekord poziomu: wyzsza fala, przy remisie krotszy czas. true = nowy rekord.
@@ -234,16 +212,16 @@ static func best_time(circle: int, level: int) -> float:
 	return float(Meta.level_times.get(key(circle, level), 0.0))
 
 
-## circle_seen: obrazek teczki otwartego Kregu zostal namalowany (raz na Krag, trwale) -> circle_seen {circle}.
+## circle_seen: obrazek teczki Kregu zostal namalowany (raz na Krag, trwale) -> circle_seen {circle}.
 static func mark_seen(circle: int) -> Dictionary:
-	if is_circle_unlocked(circle) and not Meta.circles_seen.has(circle):
+	if is_circle(circle) and not Meta.circles_seen.has(circle):
 		Meta.circles_seen.append(circle)
 		Save.save_meta()
 		EventBus.emit(&"circle_seen", {"circle": circle})
 	return {"circle": circle}
 
 
-## level_seen: druk odblokowanego poziomu zostal namalowany (raz na poziom, trwale) -> level_seen {circle, level}.
+## level_seen: druk poziomu zostal namalowany (raz na poziom, trwale) -> level_seen {circle, level}.
 static func mark_level_seen(circle: int, level: int) -> Dictionary:
 	if can_mark_level(circle, level):
 		Meta.levels_seen.append(key(circle, level))
@@ -252,24 +230,15 @@ static func mark_level_seen(circle: int, level: int) -> Dictionary:
 	return {"circle": circle, "level": level}
 
 
-## Poziom otwarty albo zamkniety, jeszcze nieobejrzany.
+## Istniejacy poziom, jeszcze nieobejrzany.
 static func can_mark_level(circle: int, level: int) -> bool:
-	return exists(circle, level) and state(circle, level) != STATE_LOCKED \
-		and not Meta.levels_seen.has(key(circle, level))
+	return exists(circle, level) and not Meta.levels_seen.has(key(circle, level))
 
 
 # --- odczyt dla UI i botow ----------------------------------------------------------------------------------------
 
-## Warunek odblokowania zablokowanego poziomu {key, args} – teksty w args to klucze tlumaczen; {} = nie zablokowany.
-static func unlock_why(circle: int, level: int) -> Dictionary:
-	if state(circle, level) != STATE_LOCKED:
-		return {}
-	if not is_circle_unlocked(circle):
-		return {"key": KEY_CIRCLE_LOCK, "args": {"circle": "UI_CIRCLE_TITLE_%d" % (circle - 1), "n": circle - 1}}
-	return {"key": KEY_LEVEL_LOCK, "args": {"level": NAME_KEY_FMT % [circle, level - 1]}}
-
-
 ## snapshot.levels: {circle, level (domyslny wybor), circles: […], resume: {circle, level} | null}.
+## circles[].unlocked zawsze true, levels[].unlock_why zawsze {} (nic nie jest blokowane – ksztalt dla UI teczek).
 static func to_json() -> Dictionary:
 	var t := target()
 	var circles: Array = []
@@ -278,11 +247,11 @@ static func to_json() -> Dictionary:
 		for lv in range(1, level_count() + 1):
 			var best: Variant = Meta.level_best.get(key(c, lv), null)
 			list.append({"level": lv, "name_key": NAME_KEY_FMT % [c, lv], "desc_key": DESC_KEY_FMT % [c, lv],
-				"state": state(c, lv), "unlock_why": unlock_why(c, lv), "sand_mult": sand_mult(lv),
+				"state": state(c, lv), "unlock_why": {}, "sand_mult": sand_mult(lv),
 				"waves": waves(c, lv), "best": (best as Dictionary).duplicate() if best is Dictionary else null,
 				"best_time_s": best_time(c, lv), "seen": Meta.levels_seen.has(key(c, lv))})
 		circles.append({"circle": c, "name_key": "UI_CIRCLE_TITLE_%d" % c, "art_id": "circle_art_%d" % c,
-			"unlocked": is_circle_unlocked(c), "done": is_done(c), "seen": Meta.circles_seen.has(c),
+			"unlocked": true, "done": is_done(c), "seen": Meta.circles_seen.has(c),
 			"levels": list})
 	var info := Save.run_info()
 	var resume: Variant = null

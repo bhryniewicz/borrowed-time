@@ -3,7 +3,7 @@
 # Użycie: godot --path . res://tests/scenes/machines_entry_probe.tscn --write-movie <out>.avi --fixed-fps 30 \
 #   -- [--locale=pl] [--buy] [--open|--idle]
 #     (do zrzutu, kończy --quit-after: --open – od razu otwarta, --idle – sama Piwnica)
-# --buy – zamiast Esc: najechania na gniazda, panel Klatki z Piaskiem, pieczątka na karcie, budowa w Piwnicy.
+# --buy – zamiast Esc: najechania na gniazda, ZBUDUJ na slocie Klatki z Piaskiem, budowa w Piwnicy.
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -67,24 +67,21 @@ func _run() -> void:
 	get_tree().quit()
 
 
-## Prawdziwą myszą: stojąca Maszyna → dwa rodzaje → bez schematu → klik wyboru → pole pieczątki → Piwnica.
+## Prawdziwą myszą: dwie bez schematu → Klatka z Piaskiem → ZBUDUJ → Piwnica.
 func _buy_tour(c: Control, from: Vector2) -> void:
 	await _move(c, from, from, 1.0)
 	var ms := get_tree().root.find_child("MachinesScreen", true, false) as MachinesScreen
-	var stops: Array[Vector2] = [(ms._floor.values()[0] as Control).get_global_rect().get_center()]
-	for id: StringName in [&"glass_walk", &"coil_of_fate", &"iron_maiden", &"sand_cage"]:
+	var stops: Array[Vector2] = []
+	for id: StringName in [&"iron_maiden", &"great_wheel", &"sand_cage"]:
 		stops.append(ms.machine_rect(id).get_center())
 	var at := from
 	for to in stops:
 		await _move(c, at, to, 0.6)
 		await _move(c, to, to, 1.1)
 		at = to
-	await _click(at)
-	await _move(c, at, at, 2.6)  # panel Maszyny się maluje
 	var n := Run.machines.instances.size()
-	var field := (ms.sheet().find_child("Build", true, false) as Control).get_global_rect().get_center()
+	var field := ms.build_rect(&"sand_cage").get_center()
 	await _move(c, at, field, 0.8)
-	print("PROBE_BUY sheet=", ms.sheet().def.id)
 	await _move(c, field, field, 0.6)
 	await _click(field)
 	await _move(c, field, field, 4.5)

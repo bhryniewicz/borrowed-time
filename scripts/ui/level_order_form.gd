@@ -5,13 +5,11 @@
 # o obszarpanych brzegach: `level_photo_edge_N` leży na zdjęciu i zakrywa je papierem druku aż do linii rozdarcia.
 # Niżej nazwa, jedno zdanie, a w stopce nazwa firmy i pole pieczątki – odcisk `undevil_stamp` tylko na zaliczonym
 # poziomie. Rekordu czasu na druku nie ma (autor 24.12.2026). Pismo: krój dokumentów (DocFont).
-# Klik = od razu start (`picked`); przycisku nie ma. Zablokowany: sam pusty formularz (LevelOrderBlank), przyciemniony
-# – bez stopki, bez zdjęcia, nazwy i opisu; kłódka na środku druku, warunek w dymku po wskazaniu,
-# klik szarpie kłódką. Góra i dół papieru są wyrwane, na każdym poziomie inaczej (SHEETS).
+# Klik = od razu start (`picked`); przycisku ani blokady nie ma (autor 24.12.2026).
+# Góra i dół papieru są wyrwane, na każdym poziomie inaczej (SHEETS).
 # Wskazanie ustawia ekran (`point`), wygląd wg `hover_style`:
 #   1 – druk unosi się, cień pod nim rośnie, pozostałe otwarte przygasają,
 #   2 – druki leżą lekko krzywo; wskazany wysuwa się do góry, prostuje, a jego pasek zapala się jaśniejszym bordo.
-# `reveal` – pierwszy raz po odblokowaniu: druk wypełnia się na oczach gracza (LevelOrderReveal).
 # Dane: wpis `levels.circles[].levels[]`.
 class_name LevelOrderForm
 extends Control
@@ -34,11 +32,6 @@ const FOOT := Rect2(0, 606, 540, 206)  # pole pieczątki (gen_level_orders.py)
 const STAMP := Rect2(278, 652, 208, 118)  # przerywane pole na papierze (gen_level_orders.py)
 const STAMP_PAD := 7.0
 const STAMP_DEG := -6.0
-const LOCKED_DIM := 0.45  # zablokowany druk przyciemniony, na nim ciemna kłódka (autor 22.12.2026)
-const LOCK_DIM := 0.74
-const LOCK := 168.0  # `level_glyph_locked` ×LOCK_K – spina cały druk, nie samo zdjęcie
-const LOCK_K := 2.0
-const TIP_W := 380.0
 const SHADOW_A := 0.6
 const MOVE_S := 0.14
 ## Warianty wskazania: uniesienie, cień (spoczynek / wskazany), przygaszenie (spoczynek / gdy wskazany inny), obroty.
@@ -59,37 +52,28 @@ const TEXT_LEAD := 2
 static var hover_style := 1
 
 var level := 1
-var locked := false
 var closed := false
 var art_id: StringName = &""
 var photo: TextureRect
-var ground: ColorRect  # ciemne podłoże zdjęcia
-var lock: TextureRect
-var texts: Array[Label] = []  # to, co wypisuje maszyna: nazwa, opis
-var blank_photo: LevelOrderBlank
-var blank_lines: LevelOrderBlank
+var texts: Array[Label] = []  # nazwa, opis
 var _body: Control
 var _shadow: TextureRect
 var _sheet: Control
-var _edge: TextureRect  # obszarpany brzeg zdjęcia – nad zdjęciem, malowaniem i pustym polem
+var _edge: TextureRect  # obszarpany brzeg zdjęcia
 var _band: ColorRect
-var _tip: Control
-var _filling := false  # wypełnia się – bez przygaszania, choć wskazany jest inny druk
 var _lit := false
 var _muted := false
 var _tw: Tween
 
 
-## `lv` – {level, name_key, desc_key, state, unlock_why}.
+## `lv` – {level, name_key, desc_key, state}.
 func setup(circle: int, lv: Dictionary) -> void:
 	level = int(lv.get("level", 1))
-	var state := str(lv.get("state", "locked"))
-	locked = state == "locked"
-	closed = state == "closed"
+	closed = str(lv.get("state", "")) == "closed"
 	name = "Order_%d" % level
 	size = SIZE
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	mouse_default_cursor_shape = Control.CURSOR_ARROW if locked else Control.CURSOR_POINTING_HAND
+	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_body = _layer(self)
 	_body.pivot_offset = SIZE * 0.5
 	var paper := UiAssets.texture(SHEETS[clampi(level, 1, SHEETS.size()) - 1], Vector2i(SIZE))
@@ -101,21 +85,13 @@ func setup(circle: int, lv: Dictionary) -> void:
 		_sheet.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR  # przekrzywione napisy bez schodków
 	_sheet.add_child(LevelPaper.art(paper, Rect2(Vector2.ZERO, SIZE)))
 	_fill_head(circle)
-	if not locked:
-		_sheet.add_child(LevelPaper.art(UiAssets.texture(&"level_order_foot", Vector2i(FOOT.size)), FOOT))
+	_sheet.add_child(LevelPaper.art(UiAssets.texture(&"level_order_foot", Vector2i(FOOT.size)), FOOT))
 	var edge_r := PHOTO.grow(EDGE_M)
 	_edge = LevelPaper.art(UiAssets.texture(StringName("level_photo_edge_%d" % level), Vector2i(edge_r.size)), edge_r)
 	_edge.name = "PhotoEdge"
 	_sheet.add_child(_edge)
-	if locked:
-		_add_blanks()
-		_add_lock()
-		_tip = LevelPaper.tip(LevelPaper.why(lv.get("unlock_why", {})), TIP_W)
-		_tip.position = Vector2((SIZE.x - TIP_W) * 0.5, (SIZE.y + LOCK) * 0.5 + 16)
-		_body.add_child(_tip)
-	else:
-		_fill_photo(circle)
-		_fill_text(lv)
+	_fill_photo(circle)
+	_fill_text(lv)
 	mouse_entered.connect(func() -> void: hovered.emit(level, true))
 	mouse_exited.connect(func() -> void: hovered.emit(level, false))
 	_apply(false)
@@ -125,57 +101,10 @@ func setup(circle: int, lv: Dictionary) -> void:
 func point(lit: bool, muted: bool) -> void:
 	if lit == _lit and muted == _muted:
 		return
-	if lit and not _lit and not locked:
+	if lit and not _lit:
 		AudioHub.play("ui_hover")
 	_lit = lit
 	_muted = muted
-	if _tip != null:
-		_tip.visible = lit
-	_apply(true)
-
-
-## Pierwszy raz odblokowany: po `delay_s` druk wypełnia się z pustego formularza; `with_lock` – najpierw spada kłódka.
-func reveal(delay_s: float, with_lock: bool) -> void:
-	_filling = true
-	_apply(false)
-	_add_blanks()
-	photo.visible = false
-	if with_lock:
-		_add_lock()
-	var r := LevelOrderReveal.new(self)
-	add_child(r)
-	r.start(delay_s, with_lock)
-
-
-func revealing() -> bool:
-	return _reveal() != null
-
-
-## Od razu gotowy druk.
-func skip_reveal() -> void:
-	if revealing():
-		_reveal().skip()
-
-
-func _reveal() -> LevelOrderReveal:
-	for c in get_children():
-		if c is LevelOrderReveal and not c.is_queued_for_deletion():
-			return c
-	return null
-
-
-## Stan po odsłonięciu (też pominiętym): bez pustych pól i kłódki.
-func settle() -> void:
-	for c: CanvasItem in [blank_photo, blank_lines, lock]:
-		if c != null:
-			c.queue_free()
-	blank_photo = null
-	blank_lines = null
-	lock = null
-	photo.visible = true
-	photo.modulate.a = 1.0
-	ground.modulate.a = 1.0
-	_filling = false
 	_apply(true)
 
 
@@ -204,8 +133,7 @@ func _head(text: String, col: Color, w: float, align: HorizontalAlignment) -> vo
 
 func _fill_photo(circle: int) -> void:
 	art_id = StringName("level_photo_%d_%d" % [circle, level])
-	ground = LevelPaper.rect(PHOTO, Pal.VOID)
-	_under_edge(ground)
+	_under_edge(LevelPaper.rect(PHOTO, Pal.VOID))
 	photo = LevelPaper.art(UiAssets.texture(art_id, Vector2i(PHOTO.size)), PHOTO)
 	photo.name = "Photo"
 	_under_edge(photo)
@@ -248,26 +176,6 @@ func lift() -> Vector2:
 	return _body.position
 
 
-## Pusty formularz: miejsce na zdjęcie, linia na nazwę, dwie na opis.
-func _add_blanks() -> void:
-	blank_photo = LevelOrderBlank.photo(PHOTO)
-	_under_edge(blank_photo)
-	var rows: Array[Rect2] = [Rect2(X, TITLE_Y + 52, W, 0), Rect2(X, DESC_Y + 24, W, 0), Rect2(X, DESC_Y + 52, W, 0)]
-	blank_lines = LevelOrderBlank.lines(rows)
-	_sheet.add_child(blank_lines)
-
-
-## Kłódka na środku całego druku.
-func _add_lock() -> void:
-	lock = LevelPaper.art(UiAssets.texture(&"level_glyph_locked", Vector2i(84, 84)),
-		Rect2((SIZE - Vector2.ONE * LOCK) * 0.5, Vector2.ONE * LOCK))
-	lock.name = "Lock"
-	lock.modulate = LevelPaper.shade(LOCK_DIM)
-	lock.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	lock.pivot_offset = lock.size * 0.5
-	_body.add_child(lock)
-
-
 ## Napis krojem dokumentów; `role` – wpis TYPE. Zdanie (text) się zawija, reszta to jeden wiersz zwężany do pola.
 func _put(text: String, role: String, col: Color, r: Rect2) -> Label:
 	var st: Dictionary = TYPE[role]
@@ -288,17 +196,14 @@ func _put(text: String, role: String, col: Color, r: Rect2) -> Label:
 
 func _apply(animate: bool) -> void:
 	var st: Dictionary = STYLES[hover_style]
-	var up := _lit and not locked
 	var calm := Settings.reduce_motion
-	var dim: float = 0.0 if up or _filling else (st["muted"] if _muted else st["idle"])
-	if locked and not _filling:
-		dim = LOCKED_DIM
+	var dim: float = 0.0 if _lit else (st["muted"] if _muted else st["idle"])
 	var goal := {
-		"_body:position:y": -float(st["lift"]) if up and not calm else 0.0,
-		"_body:rotation": 0.0 if up or calm else deg_to_rad(float(st["tilt"][(level - 1) % 3])),
-		"_shadow:position": st["shadow_up"] if up and not calm else st["shadow"],
+		"_body:position:y": -float(st["lift"]) if _lit and not calm else 0.0,
+		"_body:rotation": 0.0 if _lit or calm else deg_to_rad(float(st["tilt"][(level - 1) % 3])),
+		"_shadow:position": st["shadow_up"] if _lit and not calm else st["shadow"],
 		"_sheet:modulate": LevelPaper.shade(dim),
-		"_band:color:a": float(st["band"]) if up else 0.0,
+		"_band:color:a": float(st["band"]) if _lit else 0.0,
 	}
 	if _tw != null:
 		_tw.kill()
@@ -323,9 +228,6 @@ func _gui_input(e: InputEvent) -> void:
 		activate()
 
 
-## Wybór druku; zablokowany – odmowa.
+## Wybór druku.
 func activate() -> void:
-	if locked:
-		LevelPaper.jolt(lock)
-	else:
-		picked.emit(level)
+	picked.emit(level)

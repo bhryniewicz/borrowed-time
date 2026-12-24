@@ -16,7 +16,8 @@ func before_each() -> void:
 	GameAPI.sim_mode = true
 	Meta.reset()
 	_start(2212)
-	rec = Recorder.new(["credit_offered", "credit_taken", "credit_expired", "credit_declined", "shackle_picked",
+	rec = Recorder.new(["credit_offered", "credit_taken", "credit_expired", "credit_declined", "credit_waiver_offered",
+		"credit_waiver_resolved", "shackle_picked",
 		"screen_opened", "screen_closed"])
 
 
@@ -216,3 +217,147 @@ func test_deterministic() -> void:
 func test_removed_from_shop() -> void:
 	assert_true(DB.counter_item(&"credit_hour").is_empty())
 	assert_eq(DB.validate().filter(func(m: String) -> bool: return m.contains("credit")), [])
+
+
+# --- aneks „Umorzenie kary” (26.12.2026) ---------------------------------------------------------------------------
+
+func _bet(term: String, win: float) -> Dictionary:
+	DB.balance.override("credit.waiver.win_chance", win)
+	return _do("credit_waiver_bet", {"term": term})
+
+
+func _amount(term: String) -> int:
+	return int(Run.credit.term(term)["amount"])
+
+
+func test_waiver_offer_is_visible_in_numbers() -> void:
+	var mult := int(_b("credit.waiver.loss_mult"))
+	_offer()
+	assert_eq(_credit()["waiver"]["state"], "none")
+	assert_eq(_why(_bet("shackle", 0.5)), "no_screen")
+	Run.blood = _amount("blood") * mult
+	_do("credit_open")
+	assert_eq(rec.call(&"of", "credit_waiver_offered")[0]["loss_mult"], mult)
+	assert_eq(_credit()["waiver"], {"state": "available", "term": "", "chance": 0.5, "loss_mult": mult})
+	var row: Dictionary = _credit()["terms"][0]["waiver"]
+	assert_true(row["ok"])
+	assert_eq([row["loss_amount"], row["label_args"]], [_amount("blood") * mult, {"n": _amount("blood") * mult}])
+	var a: Dictionary = GameAPI.available_actions().filter(func(x: Dictionary) -> bool:
+		return x["id"] == &"credit_waiver_bet" and x["params"]["term"] == "blood")[0]
+	assert_true(a["enabled"])
+	assert_eq(a["preview"], {"kind": "blood", "chance": 0.5, "win_amount": 0, "loss_amount": _amount("blood") * mult})
+
+
+func test_waiver_needs_cover_for_loss() -> void:
+	_offer()
+	Run.blood = _amount("blood") * int(_b("credit.waiver.loss_mult")) - 1
+	Run.crystals = {&"quartz": 1}
+	_do("credit_open")
+	assert_eq(_why(_bet("blood", 0.5)), "no_currency")
+	assert_eq(_why(_bet("crystal", 0.5)), "no_crystal")
+	assert_eq(_credit()["terms"][0]["waiver"]["why"]["key"], "WHY_NO_CURRENCY")
+	assert_true(_take("blood")["ok"], "bez zakladu placi zwykla kare")
+	assert_eq(_credit()["waiver"]["state"], "declined")
+	assert_eq(rec.call(&"of", "credit_taken")[0]["waiver"], "declined")
+
+
+func test_waiver_won_takes_nothing() -> void:
+	_offer()
+	Run.blood = 1000
+	_do("credit_open")
+	var sand := Run.sand_ticks
+	var r: Dictionary = _bet("blood", 1.0)["result"]
+	assert_eq([r["accepted"], r["won"], r["penalty"]], [true, true, 0])
+	assert_eq([_credit()["state"], _credit()["waiver"]["state"]], ["open", "won"], "ekran czeka na credit_take")
+	assert_eq([Run.blood, Run.sand_ticks], [1000, sand])
+	assert_true(_take("blood")["ok"])
+	assert_eq(Run.blood, 1000)
+	assert_eq(Run.sand_ticks - sand, DB.balance.s_to_ticks(_b("credit.sand_s")))
+	var got: Dictionary = rec.call(&"of", "credit_taken")[0]
+	assert_eq([got["waiver"], got["amount"]], ["won", 0])
+	assert_false(Hourglass.is_paused())
+
+
+func test_waiver_is_final_and_single() -> void:
+	_offer()
+	Run.blood = 1000
+	_do("credit_open")
+	_bet("blood", 0.0)
+	assert_eq(_why(_bet("blood", 1.0)), "waiver_used")
+	assert_eq(_why(_take("shackle")), "waiver_used", "inna kara po przegranej niedostepna")
+	assert_eq(_why(_do("credit_close")), "waiver_used", "nie da sie uciec")
+	assert_eq(rec.call(&"count", "credit_waiver_resolved"), 1)
+	assert_ne(tr("WHY_WAIVER_USED"), "WHY_WAIVER_USED")
+	assert_ne(tr("ACTION_CREDIT_WAIVER_BET"), "ACTION_CREDIT_WAIVER_BET")
+
+
+func test_waiver_lost_doubles_each_penalty() -> void:
+	var mult := int(_b("credit.waiver.loss_mult"))
+	for id: String in ["blood", "crystal", "shackle"]:
+		GameAPI.end_life(&"test")
+		Flow.reset_between()
+		_start(31)
+		_offer()
+		Run.blood = 1000
+		Run.crystals = {&"onyx": 1, &"quartz": 1}
+		_do("credit_open")
+		assert_eq(_bet(id, 0.0)["result"]["penalty"], _amount(id) * mult)
+		assert_true(_take(id)["ok"], id)
+		var got: Dictionary = rec.call(&"of", "credit_taken")[-1]
+		assert_eq([got["waiver"], got["amount"]], ["lost", _amount(id) * mult])
+		match id:
+			"blood":
+				assert_eq(Run.blood, 1000 - _amount(id) * mult)
+			"crystal":
+				assert_eq(Run.crystals, {}, "dwie kary = dwa najtansze, takze roznych rodzajow")
+				assert_eq(got["crystals"], ["quartz", "onyx"])
+			"shackle":
+				var worn: Array = got["shackles"]
+				assert_eq([worn.size(), Run.years_sys.shackles.size()], [mult, mult])
+				assert_ne(worn[0], worn[1], "dwoje roznych Kajdan")
+
+
+func test_waiver_result_survives_save() -> void:
+	_offer()
+	Run.blood = 1000
+	_do("credit_open")
+	_bet("blood", 0.0)
+	var d := Save.run_to_dict()
+	assert_eq(Save.apply_run_dict(JSON.parse_string(JSON.stringify(d))), "")
+	assert_eq([_credit()["state"], _credit()["waiver"]["state"], _credit()["waiver"]["term"]], ["open", "lost", "blood"])
+	assert_true(_take("blood")["ok"])
+	assert_eq(Run.blood, 1000 - _amount("blood") * int(_b("credit.waiver.loss_mult")))
+
+
+func test_waiver_deterministic() -> void:
+	var got: Array = []
+	for i in 2:
+		GameAPI.end_life(&"test")
+		Flow.reset_between()
+		_start(77)
+		var seq: Array = []
+		for n in 20:
+			Run.credit._bet_waiver(Run.credit.term("blood"))
+			seq.append(Run.credit.waiver_state)
+		got.append(seq)
+	assert_eq(got[0], got[1])
+	assert_true(got[0].has(&"won") and got[0].has(&"lost"))
+
+
+func test_random_bot_settles_open_credit() -> void:
+	var bets := 0
+	for i in 20:
+		GameAPI.end_life(&"test")
+		Flow.reset_between()
+		_start(100 + i)
+		_offer()
+		Run.blood = 1000
+		_do("credit_open")
+		var bot := BotRandom.new(i)
+		bot.act_chance = 1.0
+		for n in 60:
+			if Run.credit.is_open():
+				bot.step()
+		assert_false(Run.credit.is_open(), "bot nie utknal na ekranie")
+		bets += int(Run.credit.waiver_settled())
+	assert_gt(bets, 0, "bot czasem gra o umorzenie")

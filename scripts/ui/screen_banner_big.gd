@@ -152,7 +152,7 @@ func _relayout() -> void:
 		_char_x.append(BIG_PAD_L * _k() + _width(font, text.left(i + 1)) - w)  # z kerningiem
 	_mid_w = ceili(maxf(MIN_CLOTH * _k(), _width(font, text) + (BIG_PAD_L + BIG_PAD_R) * _k()) / sc)
 	_mid_w = mini(_mid_w, BannerCloth.MID_MAX)
-	_base_y = roundf((_big_h() + CAP_H * _fs) * 0.5)
+	_base_y = baseline(_big_h(), _fs)
 	size = Vector2(_len() * sc, _big_h() + CLOTH_SHADOW.y * _k())
 	custom_minimum_size = size
 	queue_redraw()
