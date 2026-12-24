@@ -262,3 +262,4 @@
 - Otwarte pytania: komplet w `docs/decyzje_otwarte.md` (34 numery) – generowany z sekcji decyzji artefaktu.
 - Znane, nieruszone: `cellar.gd:485` wstawia perki pokazowe przy pustej liście; brak „Porzuć zlecenie” w `pause_menu_screen.gd` (`ITEMS`); Złom nie ma źródeł ani cen (licznik = 0).
 - Autor (24.12 noc): sztandar piętra OK, EN zostaje „F-001”, napis minimalnie mniejszy (`PX` 58→52). Złom ma być liczony raczej w dziesiątkach, nie 1–2–3 (do balansu).
+- Autor (24.12 noc, gameplay): czas na piętrze LOSOWY z przedziału (nie stały per piętro; może zależeć od biegu/obranej drogi). Wybór „czyszczę dalej / schodzę niżej” = osobny ekran wyboru w stylu ekranu perków (zlecony projekt). Okazja zejścia max 1–2 razy na piętro + zawsze po wyczyszczeniu całego piętra. Dłużej na piętrze = więcej fal = więcej Krwi, Dusz, Złomu i rozwoju kryształami.
