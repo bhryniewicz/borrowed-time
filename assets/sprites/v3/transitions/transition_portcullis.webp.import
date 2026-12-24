@@ -2,22 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dduvaqvhhijqq"
-path="res://.godot/imported/form_worker_2.png-74f08407f8abb0cba951c5ca34dbbf1a.ctex"
+uid="uid://bi2ut6vxd8yma"
+path="res://.godot/imported/transition_portcullis.webp-0b267fd5c216ad0e29af15c6ffaa2880.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/form/form_worker_2.png"
-dest_files=["res://.godot/imported/form_worker_2.png-74f08407f8abb0cba951c5ca34dbbf1a.ctex"]
+source_file="res://assets/sprites/v3/transitions/transition_portcullis.webp"
+dest_files=["res://.godot/imported/transition_portcullis.webp-0b267fd5c216ad0e29af15c6ffaa2880.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.86
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

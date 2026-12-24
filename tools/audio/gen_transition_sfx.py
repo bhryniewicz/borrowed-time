@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dźwięki przejść między ekranami (24.12.2026, SceneTransition3D): stempel z teczką i winda. Czysta synteza.
+"""Dźwięki przejść między ekranami (24.12.2026, SceneTransition3D): stempel z teczką, brama lochu, winda. Czysta synteza.
 
   python3 tools/audio/gen_transition_sfx.py            # wszystko → assets/sfx/ui/*.wav
   python3 tools/audio/gen_transition_sfx.py --list     # lista id i opisów
@@ -9,6 +9,10 @@ Format i normalizacja jak tools/audio/gen_ui_sfx.py; miks ustawia `volume_db` w 
 Oś czasu (klatki 30/s z data/assets.json, stałe w scene_transition_3d.gd; 0,00 = chwila zagrania):
 - transition_stamp_hit – uderzenie stempla (klatka 10). Okładka rusza w FLIP_AT, zatrzask w CLOSE_AT (kl. 23).
 - transition_stamp_open – podmiana ekranu: okładka odwija się po OPEN_AT, papier kładzie się w LAND_AT.
+- transition_portcullis_drop – start: łańcuch puszcza, brona leci w prowadnicach do SLAM_AT (klatka 7).
+- transition_portcullis_slam – kolce wbijają się w kamień, krata i łańcuchy dzwonią.
+- transition_portcullis_raise – podmiana ekranu: kołowrót szarpie kratę w górę, zapadka w chwilach NOTCHES, żar z dołu.
+Winda (nieużywana w grze od 24.12.2026, zastąpiła ją brama):
 - transition_lift_gate – start: krata sunie i trzaska w GATE_HIT (klatka 8).
 - transition_lift_ride – trzask kraty: szarpnięcie, silnik i łańcuch do podmiany ekranu, dalej gaśnie pod następnym.
 - transition_lift_arrive – podmiana ekranu: hamowanie, stuk zatrzymania w STOP_AT (klatka 25), krata odsuwa się.
@@ -29,6 +33,8 @@ FLIP_AT, CLOSE_AT = 0.22, 0.50
 OPEN_AT, LAND_AT = 0.10, 0.42
 GATE_HIT = 0.27
 STOP_AT = 0.30
+SLAM_AT = 0.235
+NOTCHES = [0.0, 0.07, 0.15, 0.23, 0.31]
 
 _IR: dict = {}
 
@@ -145,9 +151,53 @@ def s_lift_arrive(rng):
     return reverb(buf, ir("shaft"), wet=0.24)
 
 
+def s_portcullis_drop(rng):
+    buf = place(empty(), clang(rng, 300, 0.4), 0.0, gain=0.3)                       # puszczona zapadka
+    buf = place(buf, chain(rng, SLAM_AT + 0.05, 34.0), 0.01, gain=0.5)
+    n = n_of(SLAM_AT)
+    rush = sweep_bp(pink(n, rng), 260, 900, q=1.6, blocks=24) * np.linspace(0, 1, n) ** 1.6
+    scrape = sweep_bp(noise(n, rng), 900, 2100, q=6.0, blocks=24) * np.linspace(0.1, 1, n) ** 2
+    buf = place(place(buf, rush, 0.0, gain=0.8), scrape, 0.0, gain=0.3, pan=0.2)
+    return reverb(buf, ir("shaft"), wet=0.2)
+
+
+def s_portcullis_slam(rng):
+    buf = place(empty(), thump(0.9, 88, 30, rng, body=0.32, noise_amt=0.35, nf=320), 0.0, gain=1.2)
+    buf = place(buf, clang(rng, 118, 1.3), 0.0, gain=0.75)
+    for i in range(6):                                                              # groty jeden po drugim
+        at, d = 0.004 * i + rng.uniform(0, 0.006), 0.22
+        hit = 0.7 * strike(n_of(d), rng, bright=2400, dur=0.006) + 0.35 * ring(d, rng.uniform(330, 620), BAR, 0.16, rng)
+        buf = place(buf, hit, at, gain=0.4, pan=(i - 2.5) / 4)
+    grit = ui.crackle(n_of(0.35), rng, 160.0, 500, 2600) * env_ad(n_of(0.35), 0.002, 0.12)  # okruchy kamienia
+    buf = place(buf, grit, 0.02, gain=0.35)
+    buf = place(buf, chain(rng, 0.4, 19.0), 0.06, gain=0.22)
+    return reverb(buf, ir("shaft"), wet=0.28)
+
+
+def s_portcullis_raise(rng):
+    d = 0.46
+    n = n_of(d)
+    buf = empty()
+    for i, at in enumerate(NOTCHES):                                                # zapadka kołowrotu
+        k = thump(0.2, 150 - 8 * i, 80, rng, body=0.06, noise_amt=0.7, nf=900)
+        k = 0.8 * k + 0.5 * ring(0.2, 380 + 24 * i, BAR, 0.14, rng) + 0.6 * strike(len(k), rng, bright=2600, dur=0.004)
+        buf = place(buf, k, at, gain=0.75, pan=-0.25)
+    e = ui.swell(n, 0.02, 0.1, 0.45)
+    pull = 0.45 + 0.55 * np.abs(np.sin(np.pi * t_of(n) / 0.078))                    # szarpnięcia w takt zapadki
+    groan = sweep_bp(noise(n, rng), 330, 610, q=12.0, blocks=32) + 0.5 * sweep_bp(noise(n, rng), 1150, 1700, q=14.0, blocks=32)
+    buf = place(buf, groan * e * pull, 0.0, gain=0.75, pan=0.15)
+    buf = place(buf, chain(rng, d, 26.0), 0.01, gain=0.4)
+    m = n_of(0.95)
+    buf = place(buf, lp(pink(m, rng), 260) * ui.swell(m, 0.1, 0.4, 0.45), 0.05, gain=1.1)   # oddech z dołu schodów
+    return reverb(buf, ir("shaft"), wet=0.3)
+
+
 SOUNDS = {
     "transition_stamp_hit": (s_stamp_hit, "stempel w papier i biurko (0,00), okładka teczki zatrzaskuje się (0,50)"),
     "transition_stamp_open": (s_stamp_open, "teczka się otwiera, papier kładzie się (0,42)"),
+    "transition_portcullis_drop": (s_portcullis_drop, "łańcuch puszcza, brona leci w dół (uderzenie gra …_slam)"),
+    "transition_portcullis_slam": (s_portcullis_slam, "kolce wbijają się w kamienny próg (0,00), łańcuchy dzwonią"),
+    "transition_portcullis_raise": (s_portcullis_raise, "kołowrót i łańcuch podnoszą kratę (zapadki 0,00–0,31)"),
     "transition_lift_gate": (s_lift_gate, "krata windy sunie i zgrzyta (trzask gra transition_lift_ride)"),
     "transition_lift_ride": (s_lift_ride, "trzask kraty (0,00), silnik, łańcuch i jęk szybu"),
     "transition_lift_arrive": (s_lift_arrive, "hamowanie, stuk zatrzymania (0,30), krata się odsuwa"),
@@ -157,7 +207,7 @@ SOUNDS = {
 def main(argv: list[str]) -> None:
     if "--list" in argv:
         for k, (_, d) in SOUNDS.items():
-            print(f"{k:24s} {d}")
+            print(f"{k:28s} {d}")
         return
     ui.SOUNDS.update(SOUNDS)
     for sid in [a for a in argv if not a.startswith("-")] or list(SOUNDS):

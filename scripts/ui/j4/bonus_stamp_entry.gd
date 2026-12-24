@@ -9,7 +9,6 @@ class_name BonusStampEntry
 extends Control
 
 const DIR := "res://assets/sprites/v3/bonus_entry/"
-const SIGNS := "res://assets/ui/bonus_entry/"
 const BLAST := preload("res://shaders/bonus_blast.gdshader")
 const AURA := preload("res://shaders/bonus_aura.gdshader")
 const SLAM := preload("res://shaders/premul_clamp.gdshader")
@@ -38,6 +37,7 @@ var panel: Control
 var shot: ReelBigShot
 var banner: ReelBonusBanner
 var _t := -INF
+var _sent := {}
 var _out := -1.0
 var _tex := {}
 var _slam_rows: Array = []
@@ -58,10 +58,10 @@ func _ready() -> void:
 	size = Vector2(1920, 1080)
 	var seal := variant == "c"
 	_tex = {
-		"blast": load(DIR + ("bonus_blast_seal.webp" if seal else "bonus_blast.webp")),
-		"slam": load(DIR + ("bonus_wax.webp" if seal else "bonus_slam.webp")),
-		"mark": load(SIGNS + ("bonus_mark_drum.png" if seal else "bonus_stamp_%s.png" % sign_id)),
-		"seal": load(DIR + "bonus_seal.png"), "whole": load(DIR + "bonus_seal_whole.png"),
+		"blast": UiAssets.texture(&"bonus_blast_seal" if seal else &"bonus_blast"),
+		"slam": UiAssets.texture(&"bonus_wax" if seal else &"bonus_slam"),
+		"mark": UiAssets.texture(&"bonus_mark_drum" if seal else StringName("bonus_stamp_" + sign_id)),
+		"seal": UiAssets.texture(&"bonus_seal"), "whole": UiAssets.texture(&"bonus_seal_whole"),
 	}
 	_slam_rows = _json("bonus_wax.json" if seal else "bonus_slam.json")
 	_seal_rows = _json("bonus_seal.json")
@@ -131,11 +131,23 @@ func _process(delta: float) -> void:
 		_t = -INF
 		_out = -1.0
 	if visible:
+		if variant == "c":
+			_cue(-0.76, ReelBonusTime.BANNER_HIT_SND)  # pieczęć ląduje
+		else:
+			_cue(0.0, "stamp_hit")
 		_apply()
+	else:
+		_sent.clear()
 
 
-func _seg(a: float, b: float, t := INF) -> float:
-	return clampf(((_t if t == INF else t) - a) / (b - a), 0.0, 1.0)
+func _cue(at: float, snd: String) -> void:
+	if _t >= at and not _sent.has(snd):
+		_sent[snd] = true
+		AudioHub.play(snd)
+
+
+func _seg(a: float, b: float) -> float:
+	return clampf((_t - a) / (b - a), 0.0, 1.0)
 
 
 func _gone() -> float:
@@ -200,7 +212,8 @@ func _draw_blast() -> void:
 	m.set_shader_parameter(&"frame2", Vector2((i + 1) % 6, (i + 1) / 6))
 	m.set_shader_parameter(&"blend", f - i)
 	m.set_shader_parameter(&"gain", lerpf(1.0, 0.75, _seg(0.0, 0.4)))
-	_blast.draw_texture_rect(_tex["blast"], Rect2(_c() - TAPE_PX * 0.5, TAPE_PX), false,
+	var px := TAPE_PX * maxf(1.0, (1100.0 - _c().y) / (TAPE_PX.y * 0.5))  # sięga dołu pola także przy odcisku wyżej (B)
+	_blast.draw_texture_rect(_tex["blast"], Rect2(_c() - px * 0.5, px), false,
 		Color(Color.WHITE, 1.0 - smoothstep(30.0, 35.0, f)))
 
 
@@ -320,7 +333,7 @@ func _draw_slam() -> void:
 	var src := Rect2(f[0], f[1], f[2], f[3])
 	# taśma ma wysokość ekranu: poza chwilą uderzenia leży na nim równo, żeby jej brzeg nie ucinał stempla
 	var c := _c()
-	c.y = lerpf(c.y, 540.0, maxf(pow(_seg(0.0, -0.2), 0.5) if _t < 0.0 else 0.0, _seg(HOLD_S, 0.3)))
+	c.y = lerpf(c.y, 540.0, pow(_seg(0.0, -0.2), 0.2) if _t < 0.0 else _seg(HOLD_S, 0.16))
 	_slam.draw_texture_rect_region(_tex["slam"], Rect2(c + Vector2(f[4], f[5]) - Vector2(960, 540),
 		src.size * float(f[6])), src)
 

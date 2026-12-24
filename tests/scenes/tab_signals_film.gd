@@ -23,6 +23,7 @@ func _process(delta: float) -> void:
 	if not _closed and _st >= 1.8:
 		_closed = true
 		(find_children("*", "PanelTabs", true, false)[0] as PanelTabs).close()
+		_move(REST)
 		_mark("closed_fresh_%s" % str(_tab().fresh))
 	elif _st >= 4.2:
 		get_tree().quit()

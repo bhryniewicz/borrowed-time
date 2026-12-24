@@ -4,7 +4,7 @@
 # `attach(main)` w main.gd; ekran rozpoznaje po `screen_changed` routera. Decyzja idzie dopiero po animacji, raz –
 # ekran sam blokuje wejście po zatwierdzeniu druku (`release()`, gdy logika odmówi).
 # Wybór postaci → gra: przejście SceneTransition3D (gra je CharacterSelectScreen), rodzaj daje `passage_kind()`: zwykle
-# stempel, a przy zjeździe na głębszy poziom niż ostatnio grany w tej sesji – winda.
+# stempel, a przy zjeździe na głębszy poziom niż ostatnio grany w tej sesji – brama lochu.
 # Dane ekranu: `levels()` = `GameAPI.snapshot().levels`.
 class_name LevelEnterFlow
 extends Node
@@ -30,12 +30,13 @@ static func levels() -> Dictionary:
 	return GameAPI.snapshot().get("levels", {})
 
 
-## Przejście do gry po wyborze postaci: `lift`, gdy wybrany poziom leży głębiej niż ostatnio grany, inaczej `stamp`.
+## Przejście do gry po wyborze postaci: `portcullis`, gdy wybrany poziom leży głębiej niż ostatnio grany, inaczej
+## `stamp`.
 static func passage_kind() -> StringName:
 	var to: Dictionary = (GameAPI.snapshot().get("start_flow", {}) as Dictionary).get("selected", {})
 	if last_started.is_empty() or not _deeper(to, last_started):
 		return SceneTransition3D.STAMP
-	return SceneTransition3D.LIFT
+	return SceneTransition3D.PORTCULLIS
 
 
 static func _deeper(a: Dictionary, b: Dictionary) -> bool:

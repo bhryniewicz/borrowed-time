@@ -18,7 +18,7 @@ import gen_work_form as wf
 W, H = 436, 796  # = ChoiceSheet.SIZE
 PHOTO = (28, 72, 414, 386)  # = ChoiceSheet.PHOTO
 FIELD = (91, 626, 351, 750)  # = ChoiceSheet.FIELD
-RULES = (604,)
+RULES = (610,)
 
 
 class Sheet(ms.Sheet):

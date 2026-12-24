@@ -2,7 +2,7 @@
 # (bez main.tscn i bez zapisu): domyślnie menu główne → wybór postaci; zamiast nich można podać zrzuty PNG.
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/scene_transition_probe.tscn --write-movie <out>.avi --fixed-fps 60 -- \
-#   --kind=stamp|lift|gate [--from=<png>] [--to=<png>] [--wait=<s>] [--locale=pl] [--motion=reduced]
+#   --kind=stamp|portcullis|gate [--from=<png>] [--to=<png>] [--wait=<s>] [--locale=pl] [--motion=reduced]
 extends Node
 
 const MENU := preload("res://scenes/screens/menu/main_menu.tscn")

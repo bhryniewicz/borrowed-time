@@ -7,8 +7,6 @@
 class_name ControllerVisitFlow
 extends Node
 
-const PHOTO_CUT := Rect2(0.07, 0.07, 0.86, 0.86)  # ikona bez czerwonej ramki kafla
-
 var grid: ReelGrid
 var fx: ControllerVisitFx
 
@@ -17,7 +15,6 @@ var _waiting := false  # wizyta zgłoszona, bębny jeszcze w ruchu
 var _offer := false
 var _layer: CanvasLayer
 var _choice: ChoiceFullscreen
-var _ids: Array[String] = []
 var _picked := ""
 
 
@@ -85,26 +82,19 @@ func _on_forms_due() -> void:
 
 ## Kartki z bieżącej oferty.
 func open_cards() -> void:
-	var cards: Array = (ShackleBits.shackle_state().get("offer", {}) as Dictionary).get("cards", [])
-	if cards.is_empty():
+	var offers := ChoiceOffers.shackles()
+	if offers.is_empty():
 		return
 	fx.cards_open()
 	_drop_choice()
-	_ids.clear()
-	var offers: Array = []
-	for c: Dictionary in cards:
-		_ids.append(str(c.get("id", "")))
-		offers.append({"doc": tr("UI_DECREE_NO_FMT").format({"n": offers.size() + 1}),
-			"name": ShackleBits.shackle_name(c), "photo": String(ShackleBits.icon_id(c)), "cut": PHOTO_CUT,
-			"cols": [{"label": tr("UI_DECREE_LOSE"), "text": ShackleBits.shackle_desc(c), "bad": true}]})
 	_choice = ChoiceFullscreen.new()
 	_choice.name = "ControllerCards"
 	_layer.add_child(_choice)
 	_choice.picked.connect(func(i: int) -> void:
-		_picked = _ids[i]
-		fx.dismiss(PerkPickScreen.REST_S))
+		_picked = str(offers[i]["key"])
+		fx.dismiss(ChoiceFullscreen.REST_S))
 	_choice.closed.connect(_decide)
-	_choice.open({"title": tr("UI_VISIT_TITLE"), "line": tr("UI_VISIT_LINE")}, offers)
+	_choice.open(ChoiceOffers.shackle_head(true), offers)
 
 
 func _decide() -> void:

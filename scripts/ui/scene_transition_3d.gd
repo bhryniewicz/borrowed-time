@@ -3,14 +3,15 @@
 # tekstury z manifestu + shadery.
 #   stamp  – ekran okazuje się zdjęciem na druku z teczki: stempel UNDEVIL uderza, teczka się zamyka i otwiera
 #            na nowym ekranie (zatwierdzenie postaci);
-#   lift   – krata windy zasuwa się, kabina zjeżdża piętro niżej, krata odsłania nowy ekran (zjazd na głębszy poziom);
+#   portcullis – brama lochu: w kamiennym łuku spada krata z kolcami, za nią gaśnie stary ekran; krata idzie w górę,
+#            schodami w dół w czerwony poblask, a tam nowy ekran (zjazd na głębszy poziom);
 #   gate   – żelazne wrota (poprzednia fala, bez rozwoju).
 # Użycie: dziecko dowolnego węzła; `play(&"stamp", func() -> void: router.show(...))`. `on_covered` woła się raz, gdy
 # stary ekran jest w całości zakryty. Długie ładowanie w `on_covered` nie zjada klatek (delta ograniczona do
 # MAX_STEP). `prepare(kind)` wczytuje taśmy w wątku z wyprzedzeniem, `release()` oddaje pamięć karty (ok. 150–180 MB
 # na przejście biurowe). `arm(ekran, rodzaj)` = przejście do użycia raz: wczytuje się w tle, przy `play` przenosi się do
 # korzenia drzewa (przeżywa podmianę ekranów) i samo się usuwa. Sygnał `hit` = uderzenie
-# (stempel / krata); dźwięki: SOUNDS. `skip()` (klik, klawisz) – od razu do podmiany ekranu, drugi raz do końca.
+# (stempel / kolce kraty); dźwięki: SOUNDS. `skip()` (klik, klawisz) – od razu do podmiany ekranu, drugi raz do końca.
 # Settings.reduce_motion albo brak taśm → krótkie ściemnienie; headless → sama podmiana, bez obrazu.
 class_name SceneTransition3D
 extends CanvasLayer
@@ -21,8 +22,8 @@ signal finished(kind: StringName)
 
 const GATE := &"gate"
 const STAMP := &"stamp"
-const LIFT := &"lift"
-const KINDS: Array[StringName] = [GATE, STAMP, LIFT]
+const PORTCULLIS := &"portcullis"
+const KINDS: Array[StringName] = [GATE, STAMP, PORTCULLIS]
 
 ## Klatki na sekundę taśm; ruch ekranu, kamery i wstrząs liczone co klatkę gry.
 const FPS := 30.0
@@ -33,17 +34,17 @@ const GATE_SHAKE_PX := 11.0
 const GATE_FLASH := 0.55
 const GATE_IMPACT_S := 0.2
 ## Przejścia biurowe: zatrzymanie na ostrej klatce uderzenia i zakrycia (s).
-const HIT_STOP_S := {STAMP: 0.07, LIFT: 0.05}
-const COVER_HOLD_S := {STAMP: 0.12, LIFT: 0.0}
+const HIT_STOP_S := {STAMP: 0.07, PORTCULLIS: 0.05}
+const COVER_HOLD_S := {STAMP: 0.12, PORTCULLIS: 0.0}
 ## Wstrząs po uderzeniu: siła (px ekranu 1920), kierunek, rozbłysk, wygaszanie (s).
-const SHAKE_PX := {STAMP: 16.0, LIFT: 7.0}
-const SHAKE_DIR := {STAMP: Vector2(0.35, 1.0), LIFT: Vector2(1.0, 0.25)}
+const SHAKE_PX := {STAMP: 16.0, PORTCULLIS: 14.0}
+const SHAKE_DIR := {STAMP: Vector2(0.35, 1.0), PORTCULLIS: Vector2(0.15, 1.0)}
 const HIT_FLASH := 0.16
 const SHAKE_S := 0.3
 ## Taśma pokazuje ruch z części klatki (migawka three.js) – tyle samo rozmywa się ekran na kartce.
 const SHUTTER := 0.6
 ## Pędzel, którym malowany jest ekran leżący na kartce (px ekranu 1920) – miniatura ma być plamą, nie drukiem.
-const BRUSH_PX := {STAMP: 11.0, LIFT: 7.0}
+const BRUSH_PX := {STAMP: 11.0, PORTCULLIS: 9.0}
 ## Wiersze danych na klatkę i liczby w wierszu (office.js, pack.py).
 const PATH_SUB := 4
 const PATH_W := 12
@@ -51,7 +52,8 @@ const PATH_W := 12
 ## ładowaniu nie rozjechało obrazu z dźwiękiem.
 const SOUNDS := {
 	STAMP: {&"hit": "transition_stamp_hit", &"covered": "transition_stamp_open"},
-	LIFT: {&"start": "transition_lift_gate", &"hit": "transition_lift_ride", &"covered": "transition_lift_arrive"},
+	PORTCULLIS: {&"start": "transition_portcullis_drop", &"hit": "transition_portcullis_slam",
+		&"covered": "transition_portcullis_raise"},
 }
 ## Klik / klawisz pomija dopiero po chwili (s) – drugi klik z podwójnego kliknięcia przycisku nic nie robi.
 const SKIP_AFTER_S := 0.3

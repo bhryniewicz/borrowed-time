@@ -1,4 +1,4 @@
-// Render klatek przejścia: node render.mjs <gate|stamp|lift|descents> [--frames=0,5,12] [--samples=N] [--out=DIR]
+// Render klatek przejścia: node render.mjs <gate|stamp|portcullis|descents> [--frames=0,5,12] [--samples=N] [--out=DIR]
 // THREE_DIR – katalog pakietu three (domyślnie ./node_modules/three), OUT – katalog wyników.
 import http from 'node:http';
 import fs from 'node:fs';

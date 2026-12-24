@@ -1,51 +1,48 @@
-# CharInfoBody – karta pracownika na wyborze postaci w stylu druku poziomu (LevelOrderForm): oderwana góra i dół,
-# bordowy pasek z oznaczeniem `AKTA OSOBOWE P-0<kolejność postaci>`, pismo maszynowe (DocFont) w stopniach druku
-# poziomu. Treść: moc klasy z liczbą ładunków, zalety i wady liczbami, cecha postaci albo notka.
-# Układ rubryk (`layout`, warianty do wyboru autora 22.12.2026; papier `form_worker_<n>`, art/v3/gen_char_forms.py):
-#   1 – MOC KLASY i ŁADUNKI w jednej linii, nazwa i opis mocy, pod linią notka; zalet i wad karta nie pokazuje
-#       (autor 24.12.2026, na razie – układy 1, 4, 5; efekty postaci działają dalej);
-#   2 – karta personalna: wiersze z etykietą po lewej (stanowisko, moc, ładunki, zalety, wady, uwagi);
-#   3 – ładunki dużą liczbą w ramce przy pasku, moc jako wyróżniony akapit, cechy listą ze znakiem ✓ / ✗;
-#   4 / 5 – makiety typografii 24.12.2026 „porządek” / „przebudowa” (CharInfoDrafts), gra pokazuje 1.
-# Karta = kartka (`page`: papier i treść) w stałym węźle – CharEnterPanel przekłada
-# kartki jak w aktach. Liczby z PUNCH (ładunki, zalety, wady) dobijają się po położeniu kartki.
-# Tylko formatowanie snapshotu – nic nie liczy.
+# CharInfoBody – karta postaci na wyborze postaci i planszy odblokowania, w stylu druku poziomu (LevelOrderForm):
+# papier `form_worker` (art/v3/gen_char_forms.py) z oderwaną górą i dołem, bordowy pasek z oznaczeniem
+# `AKTA OSOBOWE P-0<kolejność postaci>`, pismo maszynowe (DocFont). Układ wybrany przez autora 24.12.2026:
+# nazwa mocy, a w tym samym wierszu po prawej liczba ładunków i czaszka znad bębnów (CharChargeSkull);
+# opis mocy; pod linią cecha postaci (np. Gorąca seria) albo pochylona notka. Etykiet „moc klasy” i „ładunki” nie ma
+# (słowo w dymku ikony), zalet i wad karta nie pokazuje – ich efekty działają dalej.
+# Karta = kartka (`page`: papier i treść) w stałym węźle – CharEnterPanel przekłada kartki jak w aktach. Liczba z PUNCH
+# dobija się po położeniu kartki. Tylko formatowanie snapshotu – nic nie liczy.
 class_name CharInfoBody
 extends RefCounted
 
 const W := 600.0
-const HEIGHTS := {1: 620.0, 2: 692.0, 3: 610.0, 4: 620.0, 5: 620.0}  # wysokości plików papieru
-const PAPER_PREFIX := "form_worker_"
+const H := 620.0
+const PAPER := &"form_worker"
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
 const X := 36.0  # tekst: od – do (px druku)
 const X_END := 570.0
 const HEAD := Rect2(X, 23, X_END - X, 24)
-# Pismo jak na druku poziomu (LevelOrderForm.TYPE): tytuł, liczba, etykieta, opis.
-const TITLE_PX := 50
-const VALUE_PX := 58
-const NOTE_PX := 26
-const TEXT_PX := 23
-const BIG_PX := 28  # opis mocy w układzie 1
-const BIG_LEAD := 7  # interlinia większego pisma
+const NAME := Rect2(X, 72, X_END - X, 64)  # wiersz: nazwa mocy, ikona i liczba ładunków
+const DESC := Rect2(X, 148, X_END - X, 184)
+const NOTE := Rect2(X, 348, X_END - X, 232)  # pod linią druku (y 340); notka na środku pola
+const TRAIT_HEAD := Rect2(X, 358, X_END - X, 36)
+const TRAIT := Rect2(X, 400, X_END - X, 180)
+const NAME_PX := 48
+const DESC_PX := 32
+const NOTE_PX := 30
+const TRAIT_HEAD_PX := 28
+const TRAIT_PX := 27
+const LEAD := 9  # interlinia
 const MIN_PX := 18
-const LINE := 26.0  # wiersz opisu
-const TRAIT_HEAD := Rect2(0, -10, 0, 34)  # nagłówek cechy względem początku notki
+const ICON_DY := -7.0  # środek wersalików leży nad środkiem wiersza pisma
+const ICON_GAP := 10.0
+const NAME_GAP := 14.0  # nazwa – liczba
+const SLANT := 0.2  # pochylenie notki
 
 const LIFT := &"lift"  # meta papieru: 0 leży, 1 w powietrzu (cień odjeżdża)
 const LIFT_SHADOW := Vector2(26, 34)
 const PUNCH := &"punch"  # meta etykiety liczby
 
-## Kolor nadruku: `color` (gra, wybór autora 24.12.2026) – nagłówki rubryk bordo i ładunki czerwienią tuszu, tak samo
-## u każdej postaci. Do porównania w sondzie (`--card=`): `mono` – czarny tusz, `accent` – ładunki kolorem postaci.
-const PRINTS: Array[StringName] = [&"mono", &"color", &"accent"]
-
-static var layout := 1
-static var print_style := &"color"
+static var _slanted: FontVariation
 
 
 static func paper_size() -> Vector2:
-	return Vector2(W, HEIGHTS[layout])
+	return Vector2(W, H)
 
 
 ## Papier z cieniem (cień wg meta LIFT, stoi pod treścią).
@@ -56,7 +53,7 @@ static func paper() -> Control:
 	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	n.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var px := paper_size()
-	var tex := UiAssets.texture(StringName(PAPER_PREFIX + str(layout)), Vector2i(px))
+	var tex := UiAssets.texture(PAPER, Vector2i(px))
 	n.draw.connect(func() -> void:
 		var lift := float(n.get_meta(LIFT, 0.0))
 		n.draw_texture_rect(tex, Rect2(SHADOW + LIFT_SHADOW * lift, px), false,
@@ -100,17 +97,10 @@ static func fill(body: Control, c: Dictionary) -> void:
 	var head := _row(body)
 	_band(head, body.tr("UI_FORM_COMPANY"), HORIZONTAL_ALIGNMENT_LEFT)
 	_band(head, body.tr("UI_CHAR_WORKER_FMT").format({"n": int(c.get("order", 0))}), HORIZONTAL_ALIGNMENT_RIGHT)
-	match layout:
-		2:
-			_personal(body, c)
-		3:
-			_ledger(body, c)
-		4:
-			CharInfoDrafts.tidy(body, c)
-		5:
-			CharInfoDrafts.rebuilt(body, c)
-		_:
-			_columns(body, c)
+	var power := _row(body)
+	_power(power, c)
+	_para(power, _power_desc(c), DESC_PX, Pal.INK, DESC)
+	_tail(_row(body), c)
 
 
 static func silk(t: String, size: int, col: Color) -> Label:
@@ -166,17 +156,20 @@ static func _punch(l: Label) -> void:
 	l.set_meta(PUNCH, true)
 
 
-static func _body_text(n: Control, t: String, col: Color, r: Rect2, px := TEXT_PX) -> Label:
-	return _place(n, _doc(t, col, r.size.x, px), r, HORIZONTAL_ALIGNMENT_LEFT, VERTICAL_ALIGNMENT_TOP)
-
-
-## Zdanie krojem opisu druku poziomu.
-static func _doc(t: String, col: Color, w: float, px := TEXT_PX) -> Label:
-	var l := text(t, col, w)
+## Akapit w polu `r`.
+static func _para(n: Control, t: String, px: int, col: Color, r: Rect2) -> Label:
+	var l := text(t, col, r.size.x)
 	DocFont.apply(l, px)
-	l.add_theme_constant_override(&"line_spacing", LevelOrderForm.TEXT_LEAD if px == TEXT_PX else BIG_LEAD)
-	CharBits.text_shadow(l, Color(Pal.INK, 0.0), 0)
-	return l
+	l.add_theme_constant_override(&"line_spacing", LEAD)
+	return _place(n, l, r, HORIZONTAL_ALIGNMENT_LEFT, VERTICAL_ALIGNMENT_TOP)
+
+
+static func _slant() -> Font:
+	if _slanted == null:
+		_slanted = FontVariation.new()
+		_slanted.base_font = DocFont.REGULAR
+		_slanted.variation_transform = Transform2D(Vector2(1, SLANT), Vector2(0, 1), Vector2.ZERO)
+	return _slanted
 
 
 static func _place(n: Control, l: Label, r: Rect2, align: HorizontalAlignment, v_align: VerticalAlignment) -> Label:
@@ -189,30 +182,36 @@ static func _place(n: Control, l: Label, r: Rect2, align: HorizontalAlignment, v
 	return l
 
 
-## Kolor nagłówków rubryk.
-static func _head_color() -> Color:
-	return Pal.VOID if print_style == &"mono" else Pal.SCAB
-
-
-static func _charges_color(c: Dictionary) -> Color:
-	match print_style:
-		&"color":
-			return Pal.BLOOD
-		&"accent":
-			var id := StringName(str(c.get("id", "")))
-			return CharEnterFx.COL.get(id, CharEnterFx.COL[CharEnterFx.NEUTRAL])["main"]
-	return Pal.INK
-
-
-static func _has_key(key: String) -> bool:
-	return TranslationServer.translate(key) != key
-
-
 # --- treść ze snapshotu ---
+
+## Nazwa mocy po lewej; liczba ładunków i czaszka mocy dosunięte do prawej na tej samej osi.
+static func _power(n: Control, c: Dictionary) -> void:
+	var icon := CharChargeSkull.new()
+	icon.position = Vector2(NAME.end.x - icon.size.x, NAME.get_center().y + ICON_DY - icon.size.y * 0.5).round()
+	icon.tooltip_text = n.tr("UI_CS_CHARGES")
+	n.add_child(icon)
+	var num_r := Rect2(NAME.position, Vector2(icon.position.x - ICON_GAP - X, NAME.size.y))
+	var num := _ink(n, _charges(c), NAME_PX, Pal.BLOOD, num_r, true, HORIZONTAL_ALIGNMENT_RIGHT)
+	_punch(num)
+	var num_w := DocFont.BOLD.get_string_size(num.text, HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_PX).x
+	_ink(n, _power_name(c), NAME_PX, Pal.INK, Rect2(NAME.position, num_r.size - Vector2(num_w + NAME_GAP, 0)))
+
+
+## Dół karty: cecha postaci (`trait_name_key` / `trait_key` – np. Gorąca seria Hazardzisty), a bez cechy – notka.
+static func _tail(n: Control, c: Dictionary) -> void:
+	if str(c.get("trait_key", "")) == "":
+		var l := _para(n, _note(c), NOTE_PX, Pal.SCAB_DEEP, NOTE)
+		l.add_theme_font_override(&"font", _slant())
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		return
+	n.name = "Trait"
+	_ink(n, CharBits.tr_key(str(c["trait_name_key"])), TRAIT_HEAD_PX, Pal.SCAB, TRAIT_HEAD, true)
+	_para(n, CharBits.tr_key(str(c["trait_key"]), c.get("trait_args", {})), TRAIT_PX, Pal.SCAB_DEEP, TRAIT)
+
 
 static func _note(c: Dictionary) -> String:
 	var key := "CHAR_%s_DESC" % str(c.get("id", "")).to_upper()
-	return CharBits.tr_key(key if _has_key(key) else str(c.get("motto_key", "")))
+	return CharBits.tr_key(key if TranslationServer.translate(key) != key else str(c.get("motto_key", "")))
 
 
 static func _power_name(c: Dictionary) -> String:
@@ -227,138 +226,3 @@ static func _power_desc(c: Dictionary) -> String:
 
 static func _charges(c: Dictionary) -> String:
 	return str(int((c.get("class_power", {}) as Dictionary).get("max", 0)))
-
-
-## Zaleta (`boon`) / wada (`bane`): {val, lbl, sub}; brak skrótu – `val` puste, `lbl` = pełne zdanie z danych
-## postaci; postać bez tej cechy – {}.
-static func _mod(c: Dictionary, kind: String) -> Dictionary:
-	if (c.get(kind, []) as Array).is_empty():
-		return {}
-	var kargs: Dictionary = c.get(kind + "_args", {})
-	var pre := "UI_CS_%s_%s" % [str(c.get("id", "")).to_upper(), kind.to_upper()]
-	var short := _has_key(pre + "_VAL")
-	return {"val": CharBits.tr_key(pre + "_VAL", kargs) if short else "",
-		"lbl": CharBits.tr_key(pre + "_LBL" if short else str(c.get(kind + "_key", "")), kargs),
-		"sub": CharBits.tr_key(pre + "_SUB", kargs) if short and _has_key(pre + "_SUB") else ""}
-
-
-static func _mod_color(kind: String) -> Color:
-	return Pal.INK if kind == "boon" else Pal.SCAB
-
-
-## Nazwa cechy (wersaliki, zawijana) i dopisek od `at` w dół; `mid_h` > 0 – razem wyśrodkowane w tej wysokości.
-static func _mod_text(n: Control, m: Dictionary, at: Vector2, w: float, mid_h := 0.0) -> void:
-	var col := UiBits.vbox(0)
-	col.alignment = BoxContainer.ALIGNMENT_CENTER if mid_h > 0.0 else BoxContainer.ALIGNMENT_BEGIN
-	var lbl := _doc(str(m["lbl"]), Pal.INK, w)
-	lbl.uppercase = true
-	col.add_child(lbl)
-	if str(m["sub"]) != "":
-		col.add_child(_doc(str(m["sub"]), Pal.SCAB_DEEP, w))
-	n.add_child(col)
-	col.position = at
-	col.size = Vector2(w, mid_h)
-
-
-## Dół karty: cecha postaci (`trait_name_key` / `trait_key` – np. Gorąca seria Hazardzisty), a bez cechy – notka.
-static func _tail(body: Control, c: Dictionary, r: Rect2, px := TEXT_PX) -> void:
-	var n := _row(body)
-	if str(c.get("trait_key", "")) == "":
-		_body_text(n, _note(c), Pal.SCAB_DEEP, r, px)
-		return
-	n.name = "Trait"
-	_ink(n, CharBits.tr_key(str(c["trait_name_key"])), NOTE_PX, _head_color(), Rect2(r.position + TRAIT_HEAD.position,
-		Vector2(r.size.x, TRAIT_HEAD.size.y)), true)
-	_body_text(n, CharBits.tr_key(str(c["trait_key"]), c.get("trait_args", {})), Pal.SCAB_DEEP,
-		Rect2(r.position + Vector2(0, TRAIT_HEAD.end.y), r.size), px)
-
-
-# --- układ 1: moc i ładunki w linii, opis, notka ---
-
-static func _columns(body: Control, c: Dictionary) -> void:
-	var w := X_END - X
-	var top := _row(body)
-	_ink(top, body.tr("UI_CS_CLASS_POWER"), NOTE_PX, _head_color(), Rect2(X, 76, 250, 40), true)
-	var num := _ink(top, _charges(c), VALUE_PX, _charges_color(c), Rect2(X_END - 90, 74, 90, 52), true,
-		HORIZONTAL_ALIGNMENT_RIGHT)
-	_punch(num)
-	var num_w := DocFont.BOLD.get_string_size(num.text, HORIZONTAL_ALIGNMENT_LEFT, -1, VALUE_PX).x
-	_ink(top, body.tr("UI_CS_CHARGES"), NOTE_PX, _head_color(), Rect2(X + 250, 76, w - 250 - num_w - 14, 40), true,
-		HORIZONTAL_ALIGNMENT_RIGHT)
-	var power := _row(body)
-	_ink(power, _power_name(c), VALUE_PX, Pal.INK, Rect2(X, 134, w, 64))
-	_body_text(power, _power_desc(c), Pal.SCAB_DEEP, Rect2(X, 210, w, 140), BIG_PX)
-	_tail(body, c, Rect2(X, 386, w, 150), BIG_PX - 2)
-
-
-# --- układ 2: karta personalna ---
-
-static func _personal(body: Control, c: Dictionary) -> void:
-	const VX := 202.0
-	var w := X_END - VX
-	_rubric(body, "UI_CS_POSITION", 53, 53, func(n: Control) -> void:
-		_ink(n, CharBits.tr_key(str(c.get("name_key", ""))), NOTE_PX, Pal.INK, Rect2(VX, 56, w, 50)))
-	_rubric(body, "UI_CS_CLASS_POWER", 108, 48, func(n: Control) -> void:
-		_ink(n, _power_name(c), 34, Pal.INK, Rect2(VX, 112, w, 44))
-		_body_text(n, _power_desc(c), Pal.SCAB_DEEP, Rect2(VX, 154, w, LINE * 4)))
-	_rubric(body, "UI_CS_CHARGES", 268, 52, func(n: Control) -> void:
-		_punch(_ink(n, _charges(c), 42, _charges_color(c), Rect2(VX, 272, w, 48), true)))
-	var y := 322.0
-	for kind: String in ["boon", "bane"]:
-		_rubric(body, "UI_CS_%sS" % kind.to_upper(), y, 84, func(n: Control) -> void:
-			_mod_line(n, _mod(c, kind), kind, Vector2(VX, y), Vector2(w, 84), 112))
-		y += 86.0
-	_rubric(body, "UI_CS_NOTES", 494, 48, func(n: Control) -> void:
-		_body_text(n, _note(c), Pal.SCAB_DEEP, Rect2(VX, 500, w, LINE * 6)))
-
-
-static func _rubric(body: Control, key: String, y: float, h: float, build: Callable) -> void:
-	var n := _row(body)
-	_ink(n, body.tr(key), TEXT_PX, _head_color(), Rect2(X, y, 144, h), true)
-	build.call(n)
-
-
-## Cecha w jednym wierszu: liczba w polu `val_w`, obok nazwa z dopiskiem.
-static func _mod_line(n: Control, m: Dictionary, kind: String, at: Vector2, size: Vector2, val_w: float) -> void:
-	if m.is_empty():
-		_ink(n, n.tr("UI_CS_NONE"), NOTE_PX, Pal.SCAB_DEEP, Rect2(at, size))
-		return
-	if str(m["val"]) == "":
-		_body_text(n, str(m["lbl"]), Pal.INK, Rect2(at, size))
-		return
-	_punch(_ink(n, str(m["val"]), 42, _mod_color(kind), Rect2(at, Vector2(val_w, size.y)), true))
-	_mod_text(n, m, at + Vector2(val_w + 12, 0), size.x - val_w - 12, size.y)
-
-
-# --- układ 3: ładunki w ramce, cechy listą ---
-
-static func _ledger(body: Control, c: Dictionary) -> void:
-	var w := X_END - X
-	var top := _row(body)
-	_ink(top, body.tr("UI_CS_CLASS_POWER"), NOTE_PX, _head_color(), Rect2(X, 66, 390, 34), true)
-	_ink(top, _power_name(c), TITLE_PX, Pal.INK, Rect2(X, 108, 390, 58))
-	_punch(_ink(top, _charges(c), VALUE_PX, _charges_color(c), Rect2(442, 74, 126, 58), true, HORIZONTAL_ALIGNMENT_CENTER))
-	_ink(top, body.tr("UI_CS_CHARGES"), 20, _head_color(), Rect2(442, 136, 126, 26), true, HORIZONTAL_ALIGNMENT_CENTER)
-	_body_text(_row(body), _power_desc(c), Pal.SCAB_DEEP, Rect2(X + 8, 190, w - 8, LINE * 3))
-	var y := 288.0
-	for kind: String in ["boon", "bane"]:
-		var n := _row(body)
-		var mark := Control.new()
-		mark.position = Vector2(X, y + 21)
-		mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		mark.draw.connect(_draw_mark.bind(mark, kind == "boon"))
-		n.add_child(mark)
-		_mod_line(n, _mod(c, kind), kind, Vector2(X + 44, y), Vector2(w - 44, 70), 150)
-		y += 76.0
-	_tail(body, c, Rect2(X, 446, w, LINE * 5))
-
-
-## Znak ✓ / ✗ w kwadracie 28 px (siatka 4 px).
-static func _draw_mark(n: Control, good: bool) -> void:
-	n.draw_rect(Rect2(0, 0, 28, 28), Pal.VOID if good else Pal.SCAB)
-	var dots: Array[Vector2i] = [Vector2i(1, 3), Vector2i(2, 4), Vector2i(3, 3), Vector2i(4, 2), Vector2i(5, 1)]
-	if not good:
-		dots = [Vector2i(1, 1), Vector2i(2, 2), Vector2i(3, 3), Vector2i(4, 4), Vector2i(5, 5), Vector2i(5, 1),
-			Vector2i(4, 2), Vector2i(2, 4), Vector2i(1, 5)]
-	for d in dots:
-		n.draw_rect(Rect2(d.x * 4, d.y * 4, 4, 4), Pal.BONE)

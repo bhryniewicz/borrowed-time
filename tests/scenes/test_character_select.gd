@@ -205,8 +205,7 @@ func test_big_banner_fits_names() -> void:
 			assert_true(b._char_x[-1] + b._char_w[-1] <= cloth, "imię na tkaninie: %s" % b._label.text)
 			assert_eq(b._fs, ScreenBannerBig.BIG_FONT, "bez zmniejszania: %s" % b._label.text)
 			assert_true(b.position.y + b.size.y <= s._info.position.y, "nie zachodzi na dokument")
-	for h: float in CharInfoBody.HEIGHTS.values():
-		assert_lt(s._info.position.y + h, s._stones.position.y, "dokument nad kamieniami")
+	assert_lt(s._info.position.y + CharInfoBody.H, s._stones.position.y, "dokument nad kamieniami")
 	TranslationServer.set_locale("en")
 
 
@@ -250,35 +249,50 @@ func test_unlock_caption_at_bottom_in_doc_font() -> void:
 func test_worker_card_fits_paper() -> void:
 	for locale: String in ["pl", "en"]:
 		TranslationServer.set_locale(locale)
-		for v: int in CharInfoBody.HEIGHTS:
-			CharInfoBody.layout = v
-			for c: Dictionary in GameAPI.snapshot()["characters"]:
-				var host := Control.new()
-				add_child_autofree(host)
-				CharInfoBody.fill(host, c)
-				await wait_process_frames(1)
-				for l: Label in host.find_children("*", "Label", true, false):
-					var r := l.get_global_rect()
-					assert_true(r.end.x <= CharInfoBody.W and r.end.y <= CharInfoBody.paper_size().y - 10.0,
-						"%s układ %d %s: %s" % [c["id"], v, locale, l.text])
-	CharInfoBody.layout = 1
+		for c: Dictionary in GameAPI.snapshot()["characters"]:
+			var host := Control.new()
+			add_child_autofree(host)
+			CharInfoBody.fill(host, c)
+			await wait_process_frames(1)
+			for l: Label in host.find_children("*", "Label", true, false):
+				var r := l.get_global_rect()
+				assert_true(r.end.x <= CharInfoBody.W and r.end.y <= CharInfoBody.H - 10.0,
+					"%s %s: %s" % [c["id"], locale, l.text])
 	TranslationServer.set_locale("en")
 
 
-func test_info_panel_has_charges_without_start_machine() -> void:
-	for v: int in CharInfoBody.HEIGHTS:
-		CharInfoBody.layout = v
-		var s := _screen("butcher")
-		var texts := s._body.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
-		var n := int((s._cur()["class_power"] as Dictionary)["max"])
-		assert_has(texts, tr("UI_CS_CHARGES"))
-		if v in [1, 4, 5]:  # zalet i wad karta na razie nie pokazuje (autor 24.12.2026)
-			for key: String in ["UI_CS_BOONS", "UI_CS_BANES", "UI_CS_NONE", "UI_CS_BUTCHER_BOON_LBL"]:
-				assert_does_not_have(texts, tr(key), "układ %d" % v)
-		assert_has(texts, str(n))
-		assert_has(texts, tr("UI_CHAR_WORKER_FMT").format({"n": 2}))
-		assert_does_not_have(texts, tr(str(DB.machine(StringName(str(s._cur()["start_machine"]))).get("name_key"))))
-	CharInfoBody.layout = 1
+## Ładunki: liczba i czaszka na osi nazwy mocy, po prawej, bez napisu; zalet i wad karta nie pokazuje.
+func test_card_shows_charges_as_icon_and_number() -> void:
+	for locale: String in ["pl", "en"]:
+		TranslationServer.set_locale(locale)
+		for c: Dictionary in GameAPI.snapshot()["characters"]:
+			var host := Control.new()
+			add_child_autofree(host)
+			CharInfoBody.fill(host, c)
+			var labels: Dictionary = {}
+			for l: Label in host.find_children("*", "Label", true, false):
+				labels[l.text] = l
+			for key: String in ["UI_CS_CHARGES", "UI_CS_CLASS_POWER", "UI_CS_BOONS", "UI_CS_BANES", "UI_CS_NONE"]:
+				assert_does_not_have(labels, tr(key))
+			var icon := host.find_children("Charges", "", true, false)[0] as CharChargeSkull
+			assert_eq(icon.tooltip_text, tr("UI_CS_CHARGES"))
+			var title := labels[tr("UI_CREST_%s_NAME" % str(c["id"]).to_upper())] as Label
+			var num := labels[str(int((c["class_power"] as Dictionary)["max"]))] as Label
+			var axis := title.get_rect().get_center().y
+			assert_almost_eq(num.get_rect().get_center().y, axis, 1.0, "liczba na osi nazwy")
+			assert_almost_eq(icon.get_rect().get_center().y - CharInfoBody.ICON_DY, axis, 1.0, "ikona na osi nazwy")
+			assert_true(num.get_rect().end.x < icon.position.x, "najpierw liczba, potem czaszka")
+			var num_w := DocFont.BOLD.get_string_size(num.text, HORIZONTAL_ALIGNMENT_LEFT, -1, CharInfoBody.NAME_PX).x
+			assert_true(title.get_rect().end.x < num.get_rect().end.x - num_w, "nazwa nie wchodzi na liczbę: %s" % title.text)
+			assert_eq(title.get_theme_font_size(&"font_size"), CharInfoBody.NAME_PX, "bez zmniejszania: %s" % title.text)
+	TranslationServer.set_locale("en")
+
+
+func test_info_panel_without_start_machine() -> void:
+	var s := _screen("butcher")
+	var texts := s._body.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+	assert_has(texts, tr("UI_CHAR_WORKER_FMT").format({"n": 2}))
+	assert_does_not_have(texts, tr(str(DB.machine(StringName(str(s._cur()["start_machine"]))).get("name_key"))))
 
 
 func test_unlock_screen_has_only_continue() -> void:

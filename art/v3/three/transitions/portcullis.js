@@ -92,8 +92,8 @@ export async function make() {
     for (const q of [-1, 1]) add(hall, new THREE.PlaneGeometry(0.5, SPRING - FLOOR), lit(t * 0.8, 1.2, stainT), q * (w + 0.25), y + (SPRING + FLOOR) / 2 - 0.1 * i, z + 0.05, 0.34, 0.8); });
   const NS = 9, z0 = PZ - 1.2, dz = (z0 - FAR + 1) / NS;
   for (let i = 0; i < NS; i++) {                          // stopień ciemny, krawędź łapie żar z dołu
-    const z = z0 - i * dz, y = FLOOR + yAt(z - dz), t = (i + 1) / NS, lip = 0.62;
-    for (const [d, at, k] of [[dz - lip, (dz - lip) / 2, 0.5], [lip, dz - lip / 2, 1.5]]) { const m = add(hall, new THREE.PlaneGeometry(9, d),
+    const z = z0 - i * dz, y = FLOOR + yAt(z - dz), t = (i + 1) / NS, lip = 0.75;
+    for (const [d, at, k] of [[dz - lip, (dz - lip) / 2, 0.32], [lip, dz - lip / 2, 2]]) { const m = add(hall, new THREE.PlaneGeometry(9, d),
       lit(0.2 + t * 0.7, k * (0.75 + 0.35 * t), stainT), 0, y, z - at, 0.3, 0.8); m.rotation.x = -Math.PI / 2; } }
   const last = add(hall, new THREE.PlaneGeometry(12, 24), lit(0.7, 0.6, stainT), 0, 0, FAR - 12.8, 0.4, 0.8); last.rotation.x = -Math.PI / 2;
   // zasłona przed ekranem: najpierw sama ciemność, na dole schodów – żar we mgle
@@ -114,14 +114,14 @@ export async function make() {
 
   dome.color.set(0x9a8cb4);
   function pose(f) {
-    const pull = 1 - Math.pow(1 - span(f, 0, HIT), 2.2), go = span(f, 14, END - 0.6), w = go * go * (3 - 2 * go);
+    const pull = 1 - Math.pow(1 - span(f, 0, HIT), 2.2), go = span(f, 15.5, END - 0.6), w = go * go * (3 - 2 * go);
     const old = f <= COVER;
     // kamera: w tył przez portal, krok do kraty, w dół schodami
-    const z = f <= 14 ? lerp(CAM_Z, 30, pull) - 1.6 * smooth(span(f, HIT, 14)) : lerp(28.4, ENDZ, w);
+    const z = f <= 15.5 ? lerp(CAM_Z, 30, pull) - 1.6 * smooth(span(f, HIT, 15.5)) : lerp(28.4, ENDZ, w);
     const y = lerp(0, -DROP, smooth(span(z, PZ - 1, ENDZ) || (z < PZ - 1 ? (PZ - 1 - z) / (PZ - 1 - ENDZ) : 0)))
       + 0.16 * Math.sin(f * 0.95) * smooth(span(f, 14, 18)) * (1 - smooth(span(f, 27, 33)));
-    const lift0 = old ? 0.35 * smooth(span(f, 1, HIT)) : 0.35 * (1 - smooth(span(f, 14, 24)));   // oko trochę wyżej przed bramą
-    const tl = -0.27 * smooth(span(f, 14, 20)) * (1 - smooth(span(f, 25, 33)));   // wzrok w dół schodów
+    const lift0 = old ? 0.35 * smooth(span(f, 1, HIT)) : 0.35 * (1 - smooth(span(f, 16, 25)));   // oko trochę wyżej przed bramą
+    const tl = -0.27 * smooth(span(f, 16, 22)) * (1 - smooth(span(f, 26, 34)));   // wzrok w dół schodów
     setCam({ tx: 0, ty: y + lift0 + CAM_Z * Math.sin(tl), tz: z - CAM_Z * Math.cos(tl), dist: CAM_Z, tilt: tl });
     // krata: spada, wbija się, szarpie zębatką w górę
     const fall = span(f, 1, HIT), up = span(f, COVER - 1, LIFTED), N = 5, st = up * N, notch = (Math.floor(st) + smooth(Math.min(1, (st % 1) * 1.5))) / N;
@@ -137,14 +137,14 @@ export async function make() {
     page.updateMatrixWorld(); last.position.y = FLOOR - DROP - 0.03 - 2 * smooth(span(f, 25, 33));   // próg usuwa się spod nowego ekranu
     veilA.position.copy(page.position).setZ(page.position.z + 0.15); veilA.material.opacity = smooth(span(f, HIT - 1, COVER - 0.7));
     veilB.position.copy(page.position).setZ(page.position.z + 0.15);
-    const g = smooth(span(f, COVER, COVER + 5)); veilB.material.color.setScalar(g); veilB.material.opacity = 1 - smooth(span(f, 23, 31));
+    const g = smooth(span(f, COVER, COVER + 5)); veilB.material.color.setScalar(g); veilB.material.opacity = 1 - smooth(span(f, 24, 31));
     dim.forEach(([m, c]) => { m.color.copy(c).multiplyScalar(g); });
     spill.intensity = 34 * g; back.position.z = old ? page.position.z - 0.5 : -40;
     dust.forEach((m) => { const [x, a, b] = m.userData.q; let o = 0, s = 0;
       for (const t0 of [HIT, COVER + 0.5]) if (f >= t0) { const t = (f - t0) / 9; if (t < 1) { o = 0.5 * (1 - t) * (1 - t); s = t; } }
       m.position.set(x * (1 + s * 0.7), FLOOR + 0.35 + s * (0.8 + a), PZ + 0.5 + b * 1.2 + s); m.scale.setScalar(0.6 + s * 1.6 + b * 0.5);
       m.material.opacity = o; m.visible = o > 0.01; });
-    return { k: old ? smooth(span(f, 0, 5)) : 1 - smooth(span(f, END - 7, END - 1)), warp: f > 31 };
+    return { k: old ? smooth(span(f, 0, 5)) : 1 - smooth(span(f, END - 7, END - 1)), warp: f > 33 };
   }
   return api({ frames: END, stills: [HIT], pose, samples: 24 });
 }

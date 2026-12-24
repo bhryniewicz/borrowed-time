@@ -821,8 +821,8 @@ HUD_REEL_FX_SHOUT_4_SOULS,AGONY!,MĘKA!
 HUD_REEL_FX_SHOUT_4_SAND,AGES!,WIEKI!
 HUD_REEL_FX_SHOUT_4_SURVIVOR,MIRACLE!,CUD!
 UI_REEL_SURVIVOR_TITLE,SURVIVOR!,OCALONY!
-UI_REEL_SURVIVOR_SUB,CHOOSE HIS FATE,WYBIERZ JEGO LOS
-UI_REEL_SURVIVOR_SUB_MANY_FMT,CHOOSE HIS FATE · {n} LEFT,WYBIERZ JEGO LOS · ZOSTAŁO {n}
+UI_REEL_SURVIVOR_SUB,He lived through it. Choose his fate.,Przeżył. Wybierz jego los.
+UI_REEL_SURVIVOR_SUB_MANY_FMT,He lived through it. Choose his fate. Survivors to place: {n}.,Przeżył. Wybierz jego los. Do przydzielenia: {n}.
 UI_REEL_SURVIVOR_EXECUTIONER,EXECUTIONER,KAT
 UI_REEL_SURVIVOR_EXECUTIONER_DESC,He kills for you now. Drags the next Damned under the blade.,Odtąd zabija za ciebie. Wlecze kolejnych pod ostrze.
 UI_REEL_SURVIVOR_CONFESSOR,CONFESSOR,SPOWIEDNIK
@@ -1026,9 +1026,11 @@ UI_DECREE_TITLE,IRREGULARITIES!,NIEPRAWIDŁOWOŚCI!
 UI_DECREE_BODY,"The inspection found that the company is overdoing it. Permitted suffering limits were exceeded, with evident enthusiasm.\nOversight is imposing sanctions. Please select the directive you will comply with.","Kontrola wykazała, że firma przesadza z pracą. Dopuszczalne normy cierpienia przekroczono, i to z wyraźnym zapałem.\nNadzór nakłada sankcje. Proszę wskazać rozporządzenie, do którego się zastosujecie."
 UI_VISIT_TITLE,Irregularities,Nieprawidłowości
 UI_VISIT_LINE,The inspector found violations. Choose the penalty.,Kontroler wykrył uchybienia. Wybierz karę.
+UI_DECREE_LINE,The company exceeded its suffering limits. Choose the penalty.,Firma przekroczyła normy cierpienia. Wybierz karę.
 UI_DECREE_NO_FMT,DIRECTIVE 13-{n},ROZPORZĄDZENIE 13-{n}
 UI_DECREE_LOSE,YOU LOSE,TRACISZ
 UI_PERK_PICK_TITLE,Discretionary Bonus,Premia uznaniowa
+UI_PERK_PICK_LINE,Good results do not go unnoticed. Choose one perk.,Dobre wyniki nie uszły uwadze. Wybierz jeden perk.
 UI_PERK_PICK_DOC_FMT,BENEFIT 7-{n},BENEFIT 7-{n}
 UI_PERK_PICK_NEW,NEW PERK,NOWY PERK
 UI_PERK_PICK_UPGRADE,UPGRADE,ULEPSZENIE

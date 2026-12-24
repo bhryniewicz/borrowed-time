@@ -1,9 +1,9 @@
-# Sonda MAKIETY wspólnego wyboru na cały ekran (ChoiceFullscreen, 24.12.2026) nad prawdziwą grą; oferty przykładowe
+# Sonda wspólnego wyboru na cały ekran (ChoiceFullscreen) nad prawdziwą grą; oferty z danych
 # (tests/fixtures/choice_samples.gd). Pauzę piasku na czas wyboru zakłada sonda – jak zrobi to ten, kto otworzy ekran.
 # Użycie: godot --path . res://tests/scenes/choice_fullscreen_probe.tscn --write-movie <out>.png --fixed-fps 5 \
-#   --quit-after 16 -- [--kind=perk|ocalony|rozporzadzenie|pietro] [--banner] [--lang=pl|en] [--count=1..3]
+#   --quit-after 16 -- [--kind=perk|ocalony|kary] [--lang=pl|en] [--count=1..4]
 #   [--hover=0..2] [--pick=0..2] [--rm] [--cursor]
-#   --banner – wariant B (sztandar), bez niej wariant A (napis i linia opisu); --cursor – kursor na filmie
+#   --cursor – kursor na filmie
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -17,7 +17,6 @@ const CURSOR_K := 9.0
 const PAUSE := &"choice_probe"
 
 var _arg := {"kind": "perk", "lang": "pl", "count": "3", "hover": "-1", "pick": "-1"}
-var _banner := false
 var _t := 0.0
 var _screen: ChoiceFullscreen
 var _clicked := false
@@ -28,8 +27,6 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a == "--rm":
 			Settings.reduce_motion = true
-		elif a == "--banner":
-			_banner = true
 		elif a == "--cursor":
 			_cursor = ProbeCursor.add_to(self, REST)
 		elif a.begins_with("--") and "=" in a:
@@ -61,7 +58,7 @@ func _open() -> void:
 	Hourglass.push_pause(PAUSE)
 	_screen.closed.connect(func() -> void: Hourglass.pop_pause(PAUSE))
 	var kind := str(_arg["kind"])
-	_screen.open(SAMPLES.head(kind, _banner), SAMPLES.offers(kind).slice(0, int(_arg["count"])))
+	_screen.open(SAMPLES.head(kind), SAMPLES.offers(kind, int(_arg["count"])))
 
 
 func _process(delta: float) -> void:

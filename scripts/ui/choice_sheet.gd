@@ -1,56 +1,60 @@
-# ChoiceSheet – MAKIETA jednego druku wspólnego wyboru na cały ekran (ChoiceFullscreen; Grafik, 24.12.2026, nie wpięta).
-# Rodzina druków UNDEVIL INC.: arkusz `choice_sheet_N` (art/v3/gen_choice_sheet.py – te same współrzędne), po lewej
-# zdjęcie, obok nazwa i opis, niżej jedna lub dwie kolumny skutku z dużą liczbą / hasłem, na dole pole pieczątki.
-# Oferta: {doc, name, desc, photo, cut?, pixel?, cols: [{label, big, text, bad?}]} – teksty z liczbami gotowe od
-# rodzica, druk nic nie liczy. `photo` – id z manifestu, `cut` – kadr (ułamki), `pixel` – ikona ×3 na mgle.
-# Wskazanie: ramka pola pieczątki, inne druki przygaszone – odcisk dopiero po kliknięciu.
-# Wybór: klik w dowolne miejsce druku; jedyna animacja to stempel – jak PerkPickForm. „Ogranicz ruch” – odcisk od razu.
+# ChoiceSheet – JEDEN druk wspólnego wyboru na cały ekran (ChoiceFullscreen; autor 24.12.2026): perk, los Ocalonego
+# i kara mają ten sam układ, różni je tylko treść. Arkusz `choice_sheet_N` (art/v3/gen_choice_sheet.py – te same
+# współrzędne): bordowy pasek, wydarte zdjęcie, nazwa, opis, kreska, pole pieczątki.
+# Oferta (ChoiceOffers): {doc, name, desc, photo, cut?, pixel?, enabled?, why_text?, kind?, level?, next_level?,
+# was_text?, will_text?, delta_text?} – teksty z liczbami gotowe, druk nic nie liczy. `photo` – id z manifestu,
+# `cut` – kadr (ułamki), `pixel` – ikona na mgle; `kind` – dopisek pod nazwą („NOWY PERK”); `level` > 0 –
+# ulepszenie: odcisk poziomu i duże „było → będzie” zamiast opisu (ChoiceChange).
+# Wskazanie: ramka pola pieczątki, inne druki przygaszone – odcisk dopiero po kliknięciu. Niedostępny: przygaszony,
+# w polu odcisk skreślenia i powód.
+# Wybór: klik w dowolne miejsce druku; jedyna animacja to stempel – spada, w chwili uderzenia `hit`, druk ani drgnie.
+# „Ogranicz ruch” – odcisk od razu.
 class_name ChoiceSheet
 extends Control
 
 signal chosen
 signal hit
 
-const SIZE := Vector2(600, 840)
+const SIZE := Vector2(436, 796)
 const SHEETS: Array[StringName] = [&"choice_sheet_1", &"choice_sheet_2", &"choice_sheet_3"]
-const PHOTO := Rect2(28, 72, 272, 282)
-const FIELD := Rect2(170, 656, 260, 134)
-const HEAD := Rect2(36, 31, 534, 24)
-const TITLE := Rect2(316, 76, 254, 88)  # do dwóch wierszy
-const TITLE_PX := 42
+const PHOTO := Rect2(28, 72, 386, 314)
+const PIC := Rect2(32, 75, 378, 307)  # zdjęcie pod papierem: tyle, ile widać w wydartym otworze
+const X := 36.0
+const W := 370.0
+const HEAD := Rect2(X, 31, W, 24)
+const TITLE := Rect2(X, 396, W, 58)
+const TITLE_PX := 50
 const TITLE_MIN_PX := 28
-const DESC_GAP := 8.0  # opis zaraz pod tytułem, do kreski działu
-const DESC_END := 362.0
+const KIND_H := 32.0
+const KIND_GAP := 9.0
+const KIND_PX := 22
+const DESC := Rect2(X, 456, W, 150)  # do kreski stopki; dopisek zabiera z góry KIND_H + KIND_GAP
 const DESC_PX := 23
 const DESC_MIN_PX := 18
-const COL_Y := 382.0
-const COL_H := 242.0
-const COL_W := 246.0
-const COL_X: Array[float] = [36.0, 320.0]
-const COL_WIDE := 530.0  # jedna kolumna na całą szerokość
-const COL_LINE := Rect2(300, 382, 2, 242)
-const COL_LINE_A := 0.55
-const LABEL_PX := 25
-const LABEL_MIN_PX := 19
-const BIG_Y := 34.0
-const BIG_PX := 64
-const BIG_MIN_PX := 36
-const TEXT_Y := 112.0
-const TEXT_PX := 25
-const TEXT_MIN_PX := 19
-const LOSE_TINT := 0.09
+const DESC_LEAD := 2
+const FIELD := Rect2(91, 626, 260, 124)
+const WHY := Rect2(X, 721, W, 24)  # powód odmowy na dole pola, odcisk skreślenia nad nim
+const WHY_PX := 20
 const FOG := &"choice_sheet_fog"
 const ICON_K := 3.0  # piksel ikony na ekranie
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
 const MUTED := 0.3
+const OFF := 0.3
+const PHOTO_OFF := 0.55  # zdjęcie na niedostępnym druku dodatkowo przygaszone
 const STAMP_PAD := 7.0
 const STAMP_DEG := -5.0
+const TOOL := Vector2(170, 234)
+const TOOL_FOOT := 26.0
+const TOOL_DROP := 230.0
+const FALL_S := 0.15
+const HOLD_S := 0.09
+const LIFT_S := 0.2
 
+var opt: Dictionary = {}
 var enabled := false:
 	set(v):
 		enabled = v
-		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if v else Control.CURSOR_ARROW
 		_apply()
 var _sheet: Control
 var _field: Control
@@ -59,40 +63,39 @@ var _tool: TextureRect
 var _lit := false
 var _muted := false
 var _stamped := false
+var _t := -1.0  # czas stempla; < 0 – nie stempluje
 
 
-## `no` – numer druku na ekranie (1…3).
+## `no` – numer druku na ekranie (1…4).
 func setup(offer: Dictionary, no: int) -> void:
+	opt = offer
 	name = "Choice_%d" % no
 	size = SIZE
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if available() else Control.CURSOR_FORBIDDEN
 	var paper := UiAssets.texture(SHEETS[(no - 1) % SHEETS.size()], Vector2i(SIZE))
 	var shadow := LevelPaper.art(paper, Rect2(SHADOW, SIZE))
 	shadow.modulate = Color(Pal.VOID, SHADOW_A)
 	add_child(shadow)
-	_sheet = Control.new()
-	_sheet.name = "Sheet"
-	_sheet.size = SIZE
-	_sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sheet = _layer(Rect2(Vector2.ZERO, SIZE), "Sheet")
 	add_child(_sheet)
 	_sheet.add_child(LevelPaper.rect(PHOTO, Pal.VOID))
-	_fill_photo(offer)
+	var photo := _layer(Rect2(Vector2.ZERO, SIZE), "Photo")
+	photo.modulate = LevelPaper.shade(0.0 if available() else PHOTO_OFF)
+	_sheet.add_child(photo)
+	_fill_photo(photo)
 	_sheet.add_child(LevelPaper.art(paper, Rect2(Vector2.ZERO, SIZE)))
 	for h: Array in [[tr("UI_FORM_COMPANY"), HORIZONTAL_ALIGNMENT_LEFT],
-			[str(offer.get("doc", "")), HORIZONTAL_ALIGNMENT_RIGHT]]:
+			[str(opt.get("doc", "")).format({"n": no}), HORIZONTAL_ALIGNMENT_RIGHT]]:
 		var l := LevelPaper.ink(h[0], 16, Pal.BONE, HEAD, h[1])
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_sheet.add_child(l)
-	var y := TITLE.position.y + DESC_GAP
-	y += _wrapped(str(offer.get("name", "")).to_upper(), TITLE, TITLE_PX, TITLE_MIN_PX, Pal.INK)
-	_wrapped(str(offer.get("desc", "")), Rect2(TITLE.position.x, y, TITLE.size.x, DESC_END - y), DESC_PX, DESC_MIN_PX,
-		Pal.SCAB_DEEP)
-	var cols: Array = offer.get("cols", [])
-	for i in mini(cols.size(), COL_X.size()):
-		_column(COL_X[i], COL_WIDE if cols.size() == 1 else COL_W, cols[i])
-	if cols.size() > 1:
-		_sheet.add_child(LevelPaper.rect(COL_LINE, Color(Pal.SCAB, COL_LINE_A)))
+	_fill_text()
 	_fill_foot()
+
+
+func available() -> bool:
+	return bool(opt.get("enabled", true))
 
 
 ## Wskazanie: `lit` – ten druk, `muted` – inny (ten przygasa).
@@ -111,17 +114,8 @@ func stamp() -> void:
 	if Settings.reduce_motion:
 		_land()
 		return
-	var foot := (FIELD.get_center() - Vector2(_tool.size.x * 0.5, _tool.size.y - PerkPickForm.TOOL_FOOT)).round()
-	_tool.position = foot - Vector2(0, PerkPickForm.TOOL_DROP)
-	_tool.visible = true
-	var tw := create_tween()
-	tw.tween_property(_tool, "position:y", foot.y, PerkPickForm.FALL_S).set_trans(Tween.TRANS_QUAD) \
-		.set_ease(Tween.EASE_IN)
-	tw.tween_callback(_land)
-	tw.tween_interval(PerkPickForm.HOLD_S)
-	tw.tween_property(_tool, "position:y", foot.y - PerkPickForm.TOOL_DROP * 0.7, PerkPickForm.LIFT_S)
-	tw.parallel().tween_property(_tool, "modulate:a", 0.0, PerkPickForm.LIFT_S).set_ease(Tween.EASE_IN)
-	tw.tween_callback(_tool.hide)
+	_t = 0.0
+	_place_tool()
 
 
 func _land() -> void:
@@ -131,97 +125,143 @@ func _land() -> void:
 	hit.emit()
 
 
+func _process(delta: float) -> void:
+	if _t < 0.0:
+		return
+	_t += delta
+	if not _stamped and _t >= FALL_S:
+		_land()
+	if _t >= FALL_S + HOLD_S + LIFT_S:
+		_t = -1.0
+	_place_tool()
+
+
+## Stempel: spada na pole pieczątki (przyspieszając), stoi HOLD_S, odskakuje w górę i znika.
+func _place_tool() -> void:
+	_tool.visible = _t >= 0.0
+	var dy := 0.0
+	var a := 1.0
+	if _t < FALL_S:
+		dy = -TOOL_DROP * (1.0 - pow(maxf(_t, 0.0) / FALL_S, 2.0))
+		a = clampf(_t / (FALL_S * 0.4), 0.0, 1.0)
+	elif _t > FALL_S + HOLD_S:
+		var g := (_t - FALL_S - HOLD_S) / LIFT_S
+		dy = -TOOL_DROP * 0.7 * g
+		a = 1.0 - g * g
+	_tool.position = (FIELD.get_center() - Vector2(TOOL.x * 0.5, TOOL.y - TOOL_FOOT) + Vector2(0, dy)).round()
+	_tool.modulate.a = a
+
+
 # --- treść ---
 
-func _fill_photo(offer: Dictionary) -> void:
-	var id := StringName(str(offer.get("photo", "")))
-	var tex := UiAssets.texture(id, Vector2i(PHOTO.size))
-	if bool(offer.get("pixel", false)):
-		_sheet.add_child(LevelPaper.art(UiAssets.texture(FOG, Vector2i(PHOTO.size)), PHOTO))
+func _fill_photo(to: Control) -> void:
+	var id := StringName(str(opt.get("photo", "")))
+	var tex := UiAssets.texture(id, Vector2i(PIC.size))
+	if bool(opt.get("pixel", false)):
+		to.add_child(LevelPaper.art(UiAssets.texture(FOG, Vector2i(PHOTO.size)), PHOTO))
 		var sz := tex.get_size() * ICON_K
-		var r := Rect2((PHOTO.get_center() - sz * 0.5).round(), sz)
+		var at := (PIC.get_center() - sz * 0.5).round()
 		for shade: bool in [true, false]:
-			var ic := LevelPaper.art(tex, Rect2(r.position + (Vector2(5, 6) if shade else Vector2.ZERO), sz))
+			var ic := LevelPaper.art(tex, Rect2(at + (Vector2(5, 6) if shade else Vector2.ZERO), sz))
 			ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 			ic.self_modulate = Pal.INK if shade else Color.WHITE
-			_sheet.add_child(ic)
+			to.add_child(ic)
 		return
 	var cut := AtlasTexture.new()
-	var part: Rect2 = offer.get("cut", Rect2(0, 0, 1, 1))
+	var part: Rect2 = opt.get("cut", Rect2(0, 0, 1, 1))
 	cut.atlas = tex
 	cut.region = Rect2(part.position * tex.get_size(), part.size * tex.get_size())
-	var t := LevelPaper.art(cut, PHOTO)
+	var t := LevelPaper.art(cut, PIC)
 	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	_sheet.add_child(t)
+	to.add_child(t)
 
 
-## Kolumna skutku: podpis, duże hasło i zdanie, czego dotyczy; `bad` – strata, na lekkim czerwonym tle.
-func _column(x: float, w: float, c: Dictionary) -> void:
-	var at := Vector2(x, COL_Y)
-	var bad := bool(c.get("bad", false))
-	var col := Pal.BLOOD if bad else Pal.INK
-	var big := str(c.get("big", ""))
-	if bad:
-		_sheet.add_child(LevelPaper.rect(Rect2(at - Vector2(8, 4), Vector2(w + 16, COL_H + 2)),
-			Color(Pal.BLOOD, LOSE_TINT)))
-	_line(str(c.get("label", "")), Rect2(at, Vector2(w, 32)), LABEL_PX, LABEL_MIN_PX, col)
-	if big != "":
-		_line(big, Rect2(at + Vector2(0, BIG_Y), Vector2(w, TEXT_Y - BIG_Y)), BIG_PX, BIG_MIN_PX, col)
-	var y := TEXT_Y if big != "" else BIG_Y + 8.0
-	_wrapped(str(c.get("text", "")), Rect2(at + Vector2(0, y), Vector2(w, COL_H - y)), TEXT_PX, TEXT_MIN_PX,
-		Pal.SCAB_DEEP)
+func _fill_text() -> void:
+	_one_line(str(opt.get("name", "")).to_upper(), TITLE, TITLE_PX, TITLE_MIN_PX, false, Pal.INK)
+	var box := DESC.grow_side(SIDE_TOP, -(KIND_H + KIND_GAP))
+	var level := int(opt.get("level", 0))
+	var row := Rect2(DESC.position, Vector2(W, KIND_H))
+	if level > 0:
+		_sheet.add_child(ChoiceChange.mark(row, level, int(opt.get("next_level", level + 1))))
+	elif str(opt.get("kind", "")) != "":
+		_one_line(str(opt["kind"]), row, KIND_PX, KIND_PX, true, Pal.INK)
+	else:
+		box = DESC
+	if level > 0 and str(opt.get("will_text", "")) != "":
+		var d := ChoiceChange.delta(box, str(opt.get("was_text", "")), str(opt["will_text"]))
+		_sheet.add_child(d)
+		box = box.grow_side(SIDE_TOP, -d.size.y)
+		_wrapped(str(opt.get("delta_text", "")), box)
+		return
+	_wrapped(str(opt.get("desc", "")), box)
 
 
-func _line(s: String, r: Rect2, px: int, min_px: int, col: Color) -> void:
-	while px > min_px and DocFont.BOLD.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > r.size.x:
+## Jeden wiersz, zmniejszany, aż zmieści się w szerokości `r`.
+func _one_line(s: String, r: Rect2, px: int, min_px: int, bold: bool, col: Color) -> void:
+	while px > min_px and ChoiceChange.text_w(s, px, bold) > r.size.x:
 		px -= 2
 	var l := LevelPaper.ink(s, px, col, r)
-	DocFont.apply(l, px, true)
+	DocFont.apply(l, px, bold)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_sheet.add_child(l)
 
 
-## Tekst zawijany, zmniejszany, aż zmieści się w `r`; zwraca wysokość pisma.
-func _wrapped(s: String, r: Rect2, px: int, min_px: int, col: Color) -> float:
-	var l := LevelPaper.body(s, col, r)
+## Tekst zawijany, zmniejszany, aż zmieści się w `r`.
+func _wrapped(s: String, r: Rect2) -> void:
+	var l := LevelPaper.body(s, Pal.SCAB_DEEP, r)
+	l.name = "Desc"
+	var px := DESC_PX
 	var f := DocFont.apply(l, px)
-	while px > min_px and not _fits(f, s, px, r.size):
+	while px > DESC_MIN_PX and not fits(f, s, px, r.size):
 		px -= 1
 	l.add_theme_font_size_override(&"font_size", px)
-	l.add_theme_constant_override(&"line_spacing", 0)
+	l.add_theme_constant_override(&"line_spacing", DESC_LEAD)
 	l.size = r.size
 	_sheet.add_child(l)
-	return ceilf(f.get_multiline_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, r.size.x, px).y)
 
 
-static func _fits(f: Font, s: String, px: int, box: Vector2) -> bool:
+## Czy tekst (i każde jego słowo) mieści się w polu pismem `px`.
+static func fits(f: Font, s: String, px: int, box: Vector2) -> bool:
 	for word in s.split(" "):
 		if f.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > box.x:
 			return false
-	return f.get_multiline_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, box.x, px).y <= box.y
+	var h := f.get_multiline_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, box.x, px).y
+	return h + DESC_LEAD * (roundf(h / f.get_height(px)) - 1.0) <= box.y
 
 
 func _fill_foot() -> void:
-	_field = Control.new()
-	_field.name = "Field"
-	_field.position = FIELD.position
-	_field.size = FIELD.size
-	_field.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_field = _layer(FIELD, "Field")
 	_field.draw.connect(func() -> void: SurvivorForm.draw_field(_field))
 	_sheet.add_child(_field)
-	_print = LevelPaper.stamp(FIELD.grow(-STAMP_PAD), STAMP_DEG)
+	var box := FIELD.grow(-STAMP_PAD)
+	if not available():
+		box.end.y = WHY.position.y - 6.0
+	_print = LevelPaper.stamp(box, STAMP_DEG, &"undevil_stamp" if available() else &"stamp_denied")
 	_print.name = "Stamp"
 	_sheet.add_child(_print)
-	_tool = UiAssets.boxed(&"undevil_stamp_tool", PerkPickForm.TOOL)
-	_tool.size = PerkPickForm.TOOL
+	if not available():
+		_stamped = true
+		_one_line(str(opt.get("why_text", "")), WHY, WHY_PX, 16, true, Pal.BLOOD)
+		(_sheet.get_child(-1) as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_tool = UiAssets.boxed(&"undevil_stamp_tool", TOOL)
+	_tool.size = TOOL
 	_tool.visible = false
 	add_child(_tool)
 	_apply()
 
 
+static func _layer(r: Rect2, id: String) -> Control:
+	var c := Control.new()
+	c.name = id
+	c.position = r.position
+	c.size = r.size
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return c
+
+
 func _gui_input(e: InputEvent) -> void:
 	var mb := e as InputEventMouseButton
-	if enabled and mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+	if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
 		accept_event()
 		chosen.emit()
 
@@ -231,4 +271,4 @@ func _apply() -> void:
 		return
 	_field.visible = _lit and enabled
 	_print.visible = _stamped
-	_sheet.modulate = LevelPaper.shade(MUTED if _muted else 0.0)
+	_sheet.modulate = LevelPaper.shade(OFF if not available() else (MUTED if _muted else 0.0))

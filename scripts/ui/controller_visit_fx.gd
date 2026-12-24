@@ -24,7 +24,7 @@ const TAPE_FPS := 60.0
 const STING_LEAD := 0.57  # tyle przed uderzeniem startuje żądło – jego akcent wypada razem ze stemplem
 const T_FORMS := 1.44  # kartki
 const MARK_OUT_S := 0.24  # odcisk gaśnie, robi miejsce nagłówkowi i kartkom
-const OUT_S := SurvivorForms.OUT_S
+const OUT_S := ChoiceFullscreen.OUT_S
 const RM_FORMS := 0.9  # „Ogranicz ruch”: tyle stoi odcisk na środku
 const DIM_IN_S := 0.18
 
@@ -299,7 +299,7 @@ func _place_form() -> void:
 func _draw_back() -> void:
 	var a := DIM_A * (1.0 if _rm else _span(0.0, DIM_IN_S)) * _fade()
 	if _cards_t >= 0.0:  # ekran kartek wnosi własne przyciemnienie – razem zawsze DIM_A
-		var under := DIM_A * (1.0 if _rm else clampf(_cards_t / PerkPickScreen.DIM_S, 0.0, 1.0))
+		var under := DIM_A * (1.0 if _rm else clampf(_cards_t / ChoiceFullscreen.DIM_S, 0.0, 1.0))
 		a = minf(a, 1.0 - (1.0 - DIM_A) / (1.0 - under))
 	_block.draw_rect(Rect2(Vector2.ZERO, _block.size).grow(40.0), Color(Pal.VOID_DEEP, a))
 

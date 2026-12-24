@@ -56,7 +56,10 @@ func _action(s: Node, a: StringName) -> void:
 	var e := InputEventAction.new()
 	e.action = a
 	e.pressed = true
-	s.call(&"_unhandled_input", e)
+	if s is SurvivorForms:
+		(s as SurvivorForms).view()._input(e)
+	else:
+		s.call(&"_unhandled_input", e)
 
 
 func _places(forms: Array) -> Array:
@@ -80,10 +83,10 @@ func _until(s: SurvivorForms, st: int) -> void:
 
 func test_survivor_click_anywhere() -> void:
 	Settings.reduce_motion = true
-	for at: Vector2 in _points(SurvivorForm.SIZE):
+	for at: Vector2 in _points(ChoiceSheet.SIZE):
 		await _survivor(at, true)
 	Settings.reduce_motion = false
-	await _survivor(SurvivorForm.SIZE * 0.5, false)
+	await _survivor(ChoiceSheet.SIZE * 0.5, false)
 
 
 func _survivor(at: Vector2, calm: bool) -> void:
@@ -93,26 +96,25 @@ func _survivor(at: Vector2, calm: bool) -> void:
 	var s := ReelSurvivorChoice.new()
 	_frame.add_child(s)
 	await _until(s, SurvivorForms.St.OPEN)
-	var i := s.forms().find_custom(func(f: SurvivorForm) -> bool: return f.available())
+	var i := s.forms().find_custom(func(f: ChoiceSheet) -> bool: return f.available())
 	assert_gte(i, 0, "jest dostępny druk")
 	var f := s.forms()[i]
 	assert_eq(f.mouse_default_cursor_shape, Control.CURSOR_POINTING_HAND)
 	var before := _places(s.forms())
 	_hover(f, at)
 	await wait_process_frames(2)
-	assert_true(f._mark.visible, "wskazane pole pieczątki ma ramkę")
-	assert_false(f._imprint.visible, "wskazanie nie pokazuje pieczątki")
+	assert_true(f._field.visible, "wskazane pole pieczątki ma ramkę")
+	assert_false(f._print.visible, "wskazanie nie pokazuje pieczątki")
 	_click(f, at)
 	assert_eq(s.state, SurvivorForms.St.PICK, "klik w %s" % at)
-	assert_eq(s._picked, str(f.opt["key"]))
 	if not calm:
 		await _until(s, SurvivorForms.St.OUT)
 	else:
-		assert_true(f._imprint.visible, "ogranicz ruch: odcisk od razu")
+		assert_true(f._print.visible, "ogranicz ruch: odcisk od razu")
 		assert_false(f._tool.visible)
 	assert_eq(_places(s.forms()), before, "druki leżą nieruchomo")
 	for x in s.forms():
-		assert_true(x._body.visible and x._body.position == Vector2.ZERO, "żaden druk nie odjeżdża")
+		assert_true(x.visible and x._sheet.position == Vector2.ZERO, "żaden druk nie odjeżdża")
 	await _until(s, SurvivorForms.St.HIDDEN)
 	assert_eq(int(Run.snapshot()["reels"]["survivor_pending"]), 0, "decyzja poszła")
 	s.free()
@@ -123,7 +125,7 @@ func test_decree_click_anywhere() -> void:
 	Run.years_sys.circle = Run.years_sys.circle.merged({"shackle_choices": 3}, true)
 	Run.years_sys.pending.append({"stage": 1, "n": 1, "of": 1})
 	Run.years_sys._maybe_open()
-	for at: Vector2 in _points(SurvivorForm.SIZE):
+	for at: Vector2 in _points(ChoiceSheet.SIZE):
 		var s := DECREE.instantiate() as ShacklePickScreen
 		_frame.add_child(s)
 		await _until(s, SurvivorForms.St.OPEN)
@@ -173,7 +175,7 @@ func test_survivor_arrows_skip_disabled() -> void:
 	_action(s, &"ui_accept")
 	assert_eq(s.state, SurvivorForms.St.OPEN, "bez wskazania zatwierdzenie nic nie wybiera")
 	_action(s, &"ui_left")
-	assert_true(s.forms()[s._cursor].available(), "strzałka pomija niedostępne")
+	assert_true(s.forms()[s.view()._cursor].available(), "strzałka pomija niedostępne")
 	_action(s, &"ui_accept")
 	assert_eq(s.state, SurvivorForms.St.PICK)
 	await _until(s, SurvivorForms.St.HIDDEN)

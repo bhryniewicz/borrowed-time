@@ -2,22 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://igrl0upw3t3j"
-path="res://.godot/imported/transition_lift.webp-ad15d3d863ed0a280fbc904223a1fe49.ctex"
+uid="uid://bj4838728r261"
+path="res://.godot/imported/transition_portcullis_path.png-c2e48ee847b838576e67d7ad1aa88f86.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/v3/transitions/transition_lift.webp"
-dest_files=["res://.godot/imported/transition_lift.webp-ad15d3d863ed0a280fbc904223a1fe49.ctex"]
+source_file="res://assets/sprites/v3/transitions/transition_portcullis_path.png"
+dest_files=["res://.godot/imported/transition_portcullis_path.png-c2e48ee847b838576e67d7ad1aa88f86.ctex"]
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
-compress/lossy_quality=0.86
+compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

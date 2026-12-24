@@ -55,11 +55,11 @@ void fragment() {
 	mat2 r1 = mat2(vec2(cos(time * 0.05), sin(time * 0.05)), vec2(-sin(time * 0.05), cos(time * 0.05)));
 	vec2 a1 = r1 * dir;
 	vec2 a2 = dir * r1;
-	float fan = n2(a1 * 4.6 + 13.0) * 0.6 + n2(a2 * 12.0 + 41.0) * 0.4;
-	float beam = smoothstep(0.47, 0.72, fan + brush * 0.10);
+	float fan = n2(a1 * 5.5 + 13.0) * 0.42 + n2(a2 * 15.0 + 41.0) * 0.36 + n2(a1 * 37.0 + 77.0) * 0.22;
+	float beam = smoothstep(0.46, 0.78, fan + brush * 0.08);
 	float breath = 0.90 + 0.10 * sin(time * 2.1);
-	float reach = (1.6 + 5.2 * fan * fan * 1.6) * breath;
-	float heat = (beam * 0.55 + 0.05) * smoothstep(0.15, 1.1, d + brush * 0.6) * smoothstep(reach, 0.0, d) * power;
+	float reach = (2.2 + 11.0 * fan * fan) * breath;
+	float heat = (beam * 0.62 + 0.05) * smoothstep(0.15, 1.1, d + brush * 0.6) * pow(smoothstep(reach, 0.0, d), 1.5) * power;
 	heat += 0.17 * exp(-abs(d - 0.45) * 1.9) * power * breath;  // żar na brzegu odcisku
 	// --- przed uderzeniem: smugi biegną do środka, coraz szybciej
 	float cell = atan(p.y, p.x) / TAU * 150.0;

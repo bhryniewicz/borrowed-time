@@ -1,7 +1,7 @@
-# Sonda karty pracownika: 5 postaci obok siebie w ×1 (CharInfoBody.layout – makiety typografii 24.12.2026). Wypisuje
+# Sonda karty pracownika: 5 postaci obok siebie w ×1 (CharInfoBody). Wypisuje
 # etykiety wychodzące poza swoje pole albo papier i nachodzące na siebie.
 # Użycie: xvfb-run … godot --rendering-driver opengl3 --path . \
-#   res://tests/scenes/char_note_probe.tscn -- --layout=1|4|5 --locale=pl|en --out=<plik.png>
+#   res://tests/scenes/char_note_probe.tscn -- --locale=pl|en --out=<plik.png>
 extends Node
 
 const GAP := 24
@@ -12,9 +12,7 @@ func _ready() -> void:
 	var out := ""
 	for a in OS.get_cmdline_user_args():
 		var v := a.get_slice("=", 1)
-		if a.begins_with("--layout="):
-			CharInfoBody.layout = int(v)
-		elif a.begins_with("--locale="):
+		if a.begins_with("--locale="):
 			TranslationServer.set_locale(v)
 		elif a.begins_with("--out="):
 			out = v

@@ -1,5 +1,6 @@
 # PerkPickScreen – nakładka „wybierz perk”: trzy druki przydziału (PerkPickForm) nad przyciemnionym polem gry (zlecenie
 # autora 22.12.2026); prawy panel z automatem zostaje odkryty, jak przy wyborze losu Ocalonego (23.12.2026).
+# WYCOFANY (24.12.2026): perk pokazuje wspólny ChoiceFullscreen + ChoiceOffers.perk; ten ekran żyje już tylko w testach.
 # MAKIETA GOTOWA DO PODPIĘCIA: ekran nie zna źródła perków, nie woła GameAPI i nie zatrzymuje piasku – robi to ten,
 # kto go otwiera (pauza od `open()` do `closed`). Klik w panel zatrzymuje ten ekran, ale Spacja nadal działa na wajchę
 # automatu – blokadę automatu zakłada razem z pauzą ten, kto otwiera.
@@ -21,7 +22,7 @@ signal closed
 
 enum St { HIDDEN, IN, OPEN, PICK, OUT }
 
-const GAP := SurvivorForms.GAP
+const GAP := 22.0
 const TOP := 150.0  # w kadrze 1080; uniesiony druk zostaje pod sztandarem, pod drukami pasek perków
 const FRAME_H := 1080.0
 const DIM_A := 0.72
@@ -30,7 +31,7 @@ const ENTER_DY := 960.0
 const ENTER_S := 0.42
 const STAGGER_S := 0.11
 const REST_S := 0.85  # druki z pieczątką na wybranym zostają na ekranie (razem ze spadaniem 1 s)
-const OUT_S := SurvivorForms.OUT_S
+const OUT_S := 0.25
 
 var state := St.HIDDEN
 var offers: Array = []

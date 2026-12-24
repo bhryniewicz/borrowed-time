@@ -2,20 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1k5er1mvyyyd"
-path="res://.godot/imported/form_worker_1.png-d4fe1526cff913ca071decaa8da35444.ctex"
+uid="uid://brhmhj0tni2t"
+path.s3tc="res://.godot/imported/char_enter_3d_clockmaker_b.webp-64012b5c333e7a7f2e4eb56c34fb6ec9.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://assets/ui/form/form_worker_1.png"
-dest_files=["res://.godot/imported/form_worker_1.png-d4fe1526cff913ca071decaa8da35444.ctex"]
+source_file="res://assets/anim/char_enter_3d/char_enter_3d_clockmaker_b.webp"
+dest_files=["res://.godot/imported/char_enter_3d_clockmaker_b.webp-64012b5c333e7a7f2e4eb56c34fb6ec9.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

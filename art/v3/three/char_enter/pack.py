@@ -11,7 +11,9 @@ char_enter_3d_<id>_path.png   ruch kawałków: wiersz = początek / koniec migaw
 Siatka 7 × 7 klatek 960×540. Import: taśma i maska VRAM Compressed (BC1), _id i _path bezstratne.
 """
 import json
+import shutil
 import sys
+import tempfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -37,6 +39,16 @@ def pieces(ids):
     if (ids > 0).any():
         ids = ids[tuple(nd.distance_transform_edt(ids == 0, return_distances=False, return_indices=True))]
     return ids[::2, ::2]
+
+
+def save(img, name, **opt):
+    """Zapis w jednym kroku – import Godota uruchomiony w trakcie nie trafi na połowę pliku."""
+    tmp = Path(tempfile.gettempdir()) / name
+    img.save(tmp, **opt)
+    part = OUT / f".{name}.part"
+    shutil.copyfile(tmp, part)
+    part.replace(OUT / name)
+    tmp.unlink()
 
 
 def frame(job):
@@ -66,17 +78,18 @@ def main():
                 if ids is not None:
                     g[y // 2:(y + H) // 2, x // 2:(x + W) // 2] = ids
         out = name + ("_b" if soft else "")
-        Image.fromarray(a).save(OUT / f"{out}.webp", quality=92, method=6)
-        Image.fromarray(b).save(OUT / f"{out}_mask.webp", lossless=True, quality=60, method=4, exact=True)
+        save(Image.fromarray(a), f"{out}.webp", quality=92, method=6)
+        save(Image.fromarray(b), f"{out}_mask.webp", lossless=True, quality=60, method=4, exact=True)
         parts = [out + ".webp", out + "_mask.webp"]
         if not soft:
             if ((g > 0) & (g < 255)).any():
-                Image.fromarray(g).save(OUT / f"{name}_id.png", optimize=True)
+                save(Image.fromarray(g), f"{name}_id.png", optimize=True)
                 parts.append(name + "_id.png")
             data = json.loads((d / "data.json").read_text())
             h = np.zeros((len(rgb) * 2, data["pieces"], 12), "<f4")
             h[..., :9] = data["homs"]
-            Image.fromarray(np.frombuffer(h.tobytes(), np.uint8).reshape(len(h), -1, 4), "RGBA").save(OUT / f"{name}_path.png")
+            raw = np.frombuffer(h.tobytes(), np.uint8).reshape(len(h), -1, 4)
+            save(Image.fromarray(raw, "RGBA"), f"{name}_path.png")
             parts.append(name + "_path.png")
         print(cid, len(rgb), "klatek,", " + ".join(f"{(OUT / s).stat().st_size / 1e6:.2f} MB" for s in parts), flush=True)
 

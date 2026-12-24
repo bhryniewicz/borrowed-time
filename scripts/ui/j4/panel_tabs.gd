@@ -57,6 +57,7 @@ static var _live: Array[PanelTabs] = []
 ## instancja Lady (nowa w każdym życiu)
 static var _seen_shop: Dictionary = {}
 static var _seen_ready: Dictionary = {}
+static var _seen_schem: Dictionary = {}  # do chwili, gdy ekran Maszyn odda `schematics_mark_seen`
 static var _seen_life := 0
 
 var _buttons: Dictionary = {}
@@ -244,7 +245,7 @@ func refresh() -> void:
 				b.disabled = block or not ResourceLoader.exists(SCREENS[&"machines"])
 				# nieobejrzany schemat – dopiero po pokazie, chyba że wcześniej doleciał (`announce`)
 				if not ReelNearMiss.secret and not Hourglass.anim_running(Hourglass.PAUSE_REELS_BONUS_ANIM):
-					var got := alive and Run.schematics != null and not Run.schematics.new_ids.is_empty()
+					var got := alive and _new_in(&"machines")
 					if got and not b.fresh and not b.active:
 						b.announce()
 					b.fresh = got
@@ -267,7 +268,7 @@ func _any_enabled(action: StringName) -> bool:
 	return false
 
 
-## Czy w SKLEPIE / ALEMBIKU jest coś, czego gracz nie widział; przy otwartej zakładce wszystko staje się widziane.
+## Czy w zakładce jest coś, czego gracz nie widział; przy otwartej zakładce wszystko staje się widziane.
 func _new_in(id: StringName) -> bool:
 	if Run.counter == null or Run.survivors == null:
 		return false
@@ -275,7 +276,17 @@ func _new_in(id: StringName) -> bool:
 		_seen_life = Run.counter.get_instance_id()
 		_seen_shop = {}
 		_seen_ready = {}
+		_seen_schem = {}
 	match id:
+		&"machines":
+			if Run.schematics == null:
+				return false
+			var ids := {}
+			for s: StringName in Run.schematics.new_ids:
+				ids[s] = true
+			if open_tab == id:
+				_seen_schem = ids
+			return not _seen_schem.has_all(ids.keys())
 		&"shop":
 			var stock := {}
 			for item in Run.counter.shelf:

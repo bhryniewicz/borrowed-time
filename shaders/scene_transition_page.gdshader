@@ -1,4 +1,4 @@
-// Przejścia biurowe (SceneTransition3D: stamp, lift). Ekran gry (żywy, z tego, co już narysowano pod spodem) leży
+// Przejścia biurowe (SceneTransition3D: stamp, portcullis). Ekran gry (żywy, z tego, co już narysowano pod spodem) leży
 // na kartce w scenie wyrenderowanej w three.js: kolor = scena + cień × ekran(macierz · piksel). Taśmy: `scene_tex` – scena
 // z czarną kartką, `shade_tex` – ile widać ekranu razem z cieniem. Macierze liczy skrypt co klatkę gry (60 kl./s).
 shader_type canvas_item;

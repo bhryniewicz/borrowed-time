@@ -123,7 +123,7 @@ func _run() -> void:
 		Meta.circles_seen = [1] as Array[int]
 		Meta.levels_seen = ["1:1"] as Array[String]
 		Meta.last_level = 2
-		LevelEnterFlow.last_started = {"circle": 1, "level": 1}  # grane przed chwilą → zjazd windą na 1-2
+		LevelEnterFlow.last_started = {"circle": 1, "level": 1}  # grane przed chwilą → brama lochu na 1-2
 	await _press(nl)
 	_log("clicked NEW LIFE; state=%s between=%s alive=%s" % [GameAPI.state, GameAPI.between_screen, Run.is_alive])
 	await _choose_path()

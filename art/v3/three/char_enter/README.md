@@ -17,7 +17,11 @@ Ilustracji NIE ma w klatkach: maska mówi, gdzie widać starą i nową, a macier
    Import: taśma i `_mask` jako VRAM Compressed (`compress/mode=2`, BC1, bez mipmap) – cała postać to ok. 25–32 MB
    pamięci karty zamiast 150; `_id` i `_path` bezstratne z `fix_alpha_border=false` (to dane, nie obraz).
 
-`aparat.js` – kamera, światła, maski, pękanie, lot odłamków. `kit.js` – szum, materiały, próbkowanie
+4. Wersja B (malowana jak stempel wejścia, słabiej): `python3 pack.py DIR --style=b` → `char_enter_3d_<id>_b*`; `_path`
+   i `_id` wspólne. Przełącznik: `CharEnter3D.DEFAULT_STYLE` (`a`/`b`), sonda `--style=a|b`. Po wyborze autora zbędny
+   zestaw i jego wpisy w manifeście usunąć (każdy to ok. 127 MB po imporcie).
+
+`malowanie.py` – pędzle wersji B (funkcje z `../transitions/paint.py`). `aparat.js` – kamera, światła, maski, pękanie, lot odłamków. `kit.js` – szum, materiały, próbkowanie
 (własna kopia z przejść ekranów). `kolory.py` – sprowadzenie klatek do palety: rampy z tokenów i barw zmierzonych na
 ilustracjach postaci, jasność nie wyższa niż ilustracji.
 `HIT` w skrypcie = `hit_frame` we wpisach `char_enter_3d_*` w `data/assets.json`. W grze: `scripts/ui/char_enter_3d.gd`

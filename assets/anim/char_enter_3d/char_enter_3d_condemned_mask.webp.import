@@ -3,11 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0qrverlfybd5"
-valid=false
+path.s3tc="res://.godot/imported/char_enter_3d_condemned_mask.webp-be5ae77b83a16485cf576b6a1e8fbc42.s3tc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
 
 [deps]
 
 source_file="res://assets/anim/char_enter_3d/char_enter_3d_condemned_mask.webp"
+dest_files=["res://.godot/imported/char_enter_3d_condemned_mask.webp-be5ae77b83a16485cf576b6a1e8fbc42.s3tc.ctex"]
 
 [params]
 

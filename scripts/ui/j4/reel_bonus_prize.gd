@@ -46,6 +46,7 @@ const VIG_STEPS := 6
 const VIG_W := 56.0
 const VIG_A := 0.30
 const LAND_SHAKE := [3.0, 0.12]
+const LAND_HOP_S := 0.2  # podskok ikony po rozbłysku lądowania (inaczej ginie pod nim)
 ## Oś czasu pokazu (s, czas animacji): karta z wybuchu (`impacts`), rysowanie tuszem `open` → `loop`, uderzenie napisu
 ## `big_hit`, wyjście w żeton `out`, lot `fly` … `arrive`; przyciemnienie gaśnie od `dim_out_at`.
 ## shakes: [t, px, s]; holds: [t, s] (hit-stop).
@@ -303,7 +304,7 @@ func update(a: float) -> void:
 
 ## Żeton wpadł do zakładki MASZYNY – jej ikona reaguje. „Ogranicz ruch” – bez lotu, ikona zapala się po pokazie.
 func _land() -> void:
-	if _landed or Settings.reduce_motion or _t() < float(TL["arrive"]) or not panel.has_method("tabs"):
+	if _landed or Settings.reduce_motion or _t() < float(TL["arrive"]) + LAND_HOP_S or not panel.has_method("tabs"):
 		return
 	_landed = true
 	var tabs: PanelTabs = panel.call("tabs")

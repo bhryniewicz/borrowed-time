@@ -4,7 +4,9 @@ three.js działa tu tylko jako aparat: renderuje klatki poza grą. Gra dostaje W
 
 - `gate` – żelazne wrota (starsze, bez rozwoju).
 - `stamp` – pieczątka na druku, teczka zamyka się i otwiera na nowym ekranie.
-- `lift` – krata windy, zjazd piętro niżej, wskaźnik Kręgów.
+- `portcullis` – brama lochu (zjazd na głębszy poziom): kamienny łuk, brona z kolcami spada i idzie w górę, schody w dół.
+  Korytarz to płaskie plany w mgle; `userData.tool` trzyma je w rampie `NIGHT` bez fioletowej mgły na wierzchu.
+- `lift` – krata windy: tylko źródło, w grze zastąpiona przez `portcullis` (taśmy usunięte 24.12.2026).
 
 Biurowe (`office.js`) używają grafik gry jako tekstur (druk, pieczęć, teczka, lak, znaki Kręgów, biurko). Ekran gry NIE jest
 w klatkach: na kartce leży żywy obraz, a klatki niosą scenę bez ekranu, maskę z cieniem i tor kartki (macierze).

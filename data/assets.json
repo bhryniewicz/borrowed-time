@@ -10324,56 +10324,8 @@
       "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): znak zapytania (postać zablokowana); pixel art 28 px ×3, tokeny palety, obrys ink."
     },
     {
-      "id": "form_worker_1",
-      "file": "assets/ui/form/form_worker_1.png",
-      "size": [
-        600,
-        620
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_forms.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Karta pracownika „AKTA OSOBOWE P-0n” (CharInfoBody, układ 1): papier, pasek i oderwane brzegi jak druk poziomu. Bez tekstów.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "form_worker_2",
-      "file": "assets/ui/form/form_worker_2.png",
-      "size": [
-        600,
-        692
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_forms.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Karta pracownika „AKTA OSOBOWE P-0n” (CharInfoBody, układ 2): papier, pasek i oderwane brzegi jak druk poziomu. Bez tekstów.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "form_worker_3",
-      "file": "assets/ui/form/form_worker_3.png",
-      "size": [
-        600,
-        610
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_forms.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Karta pracownika „AKTA OSOBOWE P-0n” (CharInfoBody, układ 3): papier, pasek i oderwane brzegi jak druk poziomu. Bez tekstów.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "form_worker_4",
-      "file": "assets/ui/form/form_worker_4.png",
+      "id": "form_worker",
+      "file": "assets/ui/form/form_worker.png",
       "size": [
         600,
         620
@@ -10383,23 +10335,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_char_forms.py (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "note": "Karta pracownika „AKTA OSOBOWE P-0n” (CharInfoBody, układ 4 – makieta „porządek”): papier, pasek i oderwane brzegi jak druk poziomu. Bez tekstów.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "form_worker_5",
-      "file": "assets/ui/form/form_worker_5.png",
-      "size": [
-        600,
-        620
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_forms.py (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "note": "Karta pracownika „AKTA OSOBOWE P-0n” (CharInfoBody, układ 5 – makieta „przebudowa”): papier, pasek i oderwane brzegi jak druk poziomu. Bez tekstów.",
+      "note": "Karta pracownika „AKTA OSOBOWE P-0n” (CharInfoBody): papier, pasek i oderwane brzegi jak druk poziomu. Bez tekstów.",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -37214,60 +37150,60 @@
       "id": "choice_sheet_fog",
       "file": "assets/ui/form/choice_sheet_fog.png",
       "size": [
-        272,
-        282
+        386,
+        314
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_choice_sheet.py (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "note": "MAKIETA (nie wpięta): zamglone tło zdjęcia pod pikselową ikonę perka na druku wyboru (ChoiceSheet).",
+      "note": "Zamglone tło zdjęcia pod pikselową ikonę perka na druku wyboru (ChoiceSheet).",
       "filter": "linear"
     },
     {
       "id": "choice_sheet_1",
       "file": "assets/ui/form/choice_sheet_1.png",
       "size": [
-        600,
-        840
+        436,
+        796
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_choice_sheet.py (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "note": "MAKIETA (nie wpięta): wspólny druk wyboru na cały ekran 1 (ChoiceSheet) – okno na zdjęcie, kreski działów, pole pieczątki.",
+      "note": "Wspólny druk wyboru na cały ekran 1 (ChoiceSheet: perk, Ocalony, nieprawidłowości) – okno na zdjęcie, kreska, pole pieczątki.",
       "filter": "linear"
     },
     {
       "id": "choice_sheet_2",
       "file": "assets/ui/form/choice_sheet_2.png",
       "size": [
-        600,
-        840
+        436,
+        796
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_choice_sheet.py (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "note": "MAKIETA (nie wpięta): wspólny druk wyboru na cały ekran 2 (ChoiceSheet) – okno na zdjęcie, kreski działów, pole pieczątki.",
+      "note": "Wspólny druk wyboru na cały ekran 2 (ChoiceSheet: perk, Ocalony, nieprawidłowości) – okno na zdjęcie, kreska, pole pieczątki.",
       "filter": "linear"
     },
     {
       "id": "choice_sheet_3",
       "file": "assets/ui/form/choice_sheet_3.png",
       "size": [
-        600,
-        840
+        436,
+        796
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_choice_sheet.py (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "note": "MAKIETA (nie wpięta): wspólny druk wyboru na cały ekran 3 (ChoiceSheet) – okno na zdjęcie, kreski działów, pole pieczątki.",
+      "note": "Wspólny druk wyboru na cały ekran 3 (ChoiceSheet: perk, Ocalony, nieprawidłowości) – okno na zdjęcie, kreska, pole pieczątki.",
       "filter": "linear"
     },
     {
@@ -37625,8 +37561,8 @@
       "note": "Pieczątka na druku i teczka: tor kartki z ekranem (liczby float32 w bajtach, nie obraz) – import bezstratny."
     },
     {
-      "id": "transition_lift",
-      "file": "assets/sprites/v3/transitions/transition_lift.webp",
+      "id": "transition_portcullis",
+      "file": "assets/sprites/v3/transitions/transition_portcullis.webp",
       "size": [
         960,
         540
@@ -37634,18 +37570,18 @@
       "scale": 1,
       "frames": 36,
       "columns": 6,
-      "hit_frame": 8,
-      "cover_frame": 15,
+      "hit_frame": 7,
+      "cover_frame": 12,
       "category": "Przejścia",
       "status": "placeholder",
-      "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
+      "source": "three.js (art/v3/three/transitions/ → portcullis.js, paint.py, pack.py, 24.12.2026)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "Winda między Kręgami: scena bez ekranu gry; hit_frame – uderzenie, cover_frame – pełne zakrycie. Tylko przez SceneTransition3D."
+      "note": "Brama lochu (zjazd na głębszy poziom): scena bez ekranu gry; hit_frame – uderzenie, cover_frame – pełne zakrycie. Tylko przez SceneTransition3D."
     },
     {
-      "id": "transition_lift_shade",
-      "file": "assets/sprites/v3/transitions/transition_lift_shade.webp",
+      "id": "transition_portcullis_shade",
+      "file": "assets/sprites/v3/transitions/transition_portcullis_shade.webp",
       "size": [
         960,
         540
@@ -37655,14 +37591,14 @@
       "columns": 6,
       "category": "Przejścia",
       "status": "placeholder",
-      "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
+      "source": "three.js (art/v3/three/transitions/ → portcullis.js, paint.py, pack.py, 24.12.2026)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "Winda między Kręgami: ile widać ekranu gry razem z cieniem (maska, nie obraz)."
+      "note": "Brama lochu (zjazd na głębszy poziom): ile widać ekranu gry razem z cieniem (maska, nie obraz)."
     },
     {
-      "id": "transition_lift_still",
-      "file": "assets/sprites/v3/transitions/transition_lift_still.webp",
+      "id": "transition_portcullis_still",
+      "file": "assets/sprites/v3/transitions/transition_portcullis_still.webp",
       "size": [
         3840,
         1080
@@ -37671,14 +37607,14 @@
       "frames": 1,
       "category": "Przejścia",
       "status": "placeholder",
-      "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
+      "source": "three.js (art/v3/three/transitions/ → portcullis.js, paint.py, pack.py, 24.12.2026)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Winda między Kręgami: ostre klatki uderzenia i zakrycia (scena | cień, jedna pod drugą)."
+      "note": "Brama lochu (zjazd na głębszy poziom): ostra klatka uderzenia (scena | cień)."
     },
     {
-      "id": "transition_lift_path",
-      "file": "assets/sprites/v3/transitions/transition_lift_path.png",
+      "id": "transition_portcullis_path",
+      "file": "assets/sprites/v3/transitions/transition_portcullis_path.png",
       "size": [
         12,
         145
@@ -37687,10 +37623,10 @@
       "frames": 1,
       "category": "Przejścia",
       "status": "placeholder",
-      "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
+      "source": "three.js (art/v3/three/transitions/ → portcullis.js, paint.py, pack.py, 24.12.2026)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Winda między Kręgami: tor kartki z ekranem (liczby float32 w bajtach, nie obraz) – import bezstratny."
+      "note": "Brama lochu (zjazd na głębszy poziom): tor kartki z ekranem (liczby float32 w bajtach, nie obraz) – import bezstratny."
     },
     {
       "id": "share_board",
@@ -38644,6 +38580,42 @@
       "note": "Zmiana bohatera, Skazaniec – łańcuch pęka: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
     },
     {
+      "id": "char_enter_3d_condemned_b",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_condemned_b.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 49,
+      "columns": 7,
+      "fps": 60,
+      "hit_frame": 18,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py --style=b, 24.12.2026 – ROBOCZE)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "WERSJA B (malowana, do wyboru autora). Zmiana bohatera, Skazaniec – łańcuch pęka: przedmioty 3D w palecie, bez ilustracji (pierwiastek jasności). Tylko przez CharEnter3D."
+    },
+    {
+      "id": "char_enter_3d_condemned_b_mask",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_condemned_b_mask.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 49,
+      "columns": 7,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py --style=b, 24.12.2026 – ROBOCZE)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "WERSJA B (malowana, do wyboru autora). Zmiana bohatera, Skazaniec – łańcuch pęka: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
+    },
+    {
       "id": "char_enter_3d_condemned_id",
       "file": "assets/anim/char_enter_3d/char_enter_3d_condemned_id.png",
       "size": [
@@ -38711,6 +38683,42 @@
       "display_scale": 2.0,
       "filter": "linear",
       "note": "Zmiana bohatera, Rzeźnik – cięcie tasaka: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
+    },
+    {
+      "id": "char_enter_3d_butcher_b",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_butcher_b.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 49,
+      "columns": 7,
+      "fps": 60,
+      "hit_frame": 16,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py --style=b, 24.12.2026 – ROBOCZE)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "WERSJA B (malowana, do wyboru autora). Zmiana bohatera, Rzeźnik – cięcie tasaka: przedmioty 3D w palecie, bez ilustracji (pierwiastek jasności). Tylko przez CharEnter3D."
+    },
+    {
+      "id": "char_enter_3d_butcher_b_mask",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_butcher_b_mask.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 49,
+      "columns": 7,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py --style=b, 24.12.2026 – ROBOCZE)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "WERSJA B (malowana, do wyboru autora). Zmiana bohatera, Rzeźnik – cięcie tasaka: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
     },
     {
       "id": "char_enter_3d_butcher_id",
@@ -38782,6 +38790,42 @@
       "note": "Zmiana bohatera, Pokutnik – witraż i krucyfiks: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
     },
     {
+      "id": "char_enter_3d_penitent_b",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_penitent_b.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 49,
+      "columns": 7,
+      "fps": 60,
+      "hit_frame": 22,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py --style=b, 24.12.2026 – ROBOCZE)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "WERSJA B (malowana, do wyboru autora). Zmiana bohatera, Pokutnik – witraż i krucyfiks: przedmioty 3D w palecie, bez ilustracji (pierwiastek jasności). Tylko przez CharEnter3D."
+    },
+    {
+      "id": "char_enter_3d_penitent_b_mask",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_penitent_b_mask.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 49,
+      "columns": 7,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py --style=b, 24.12.2026 – ROBOCZE)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "WERSJA B (malowana, do wyboru autora). Zmiana bohatera, Pokutnik – witraż i krucyfiks: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
+    },
+    {
       "id": "char_enter_3d_penitent_path",
       "file": "assets/anim/char_enter_3d/char_enter_3d_penitent_path.png",
       "size": [
@@ -38832,6 +38876,42 @@
       "display_scale": 2.0,
       "filter": "linear",
       "note": "Zmiana bohatera, Hazardzista – talia i kości: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
+    },
+    {
+      "id": "char_enter_3d_gambler_b",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_gambler_b.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 49,
+      "columns": 7,
+      "fps": 60,
+      "hit_frame": 23,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py --style=b, 24.12.2026 – ROBOCZE)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "WERSJA B (malowana, do wyboru autora). Zmiana bohatera, Hazardzista – talia i kości: przedmioty 3D w palecie, bez ilustracji (pierwiastek jasności). Tylko przez CharEnter3D."
+    },
+    {
+      "id": "char_enter_3d_gambler_b_mask",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_gambler_b_mask.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 49,
+      "columns": 7,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py --style=b, 24.12.2026 – ROBOCZE)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "WERSJA B (malowana, do wyboru autora). Zmiana bohatera, Hazardzista – talia i kości: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
     },
     {
       "id": "char_enter_3d_gambler_path",
@@ -38886,6 +38966,42 @@
       "note": "Zmiana bohatera, Zegarmistrz – zegarek z przysłoną: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
     },
     {
+      "id": "char_enter_3d_clockmaker_b",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_clockmaker_b.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 49,
+      "columns": 7,
+      "fps": 60,
+      "hit_frame": 20,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py --style=b, 24.12.2026 – ROBOCZE)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "WERSJA B (malowana, do wyboru autora). Zmiana bohatera, Zegarmistrz – zegarek z przysłoną: przedmioty 3D w palecie, bez ilustracji (pierwiastek jasności). Tylko przez CharEnter3D."
+    },
+    {
+      "id": "char_enter_3d_clockmaker_b_mask",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_clockmaker_b_mask.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 49,
+      "columns": 7,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py --style=b, 24.12.2026 – ROBOCZE)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "WERSJA B (malowana, do wyboru autora). Zmiana bohatera, Zegarmistrz – zegarek z przysłoną: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
+    },
+    {
       "id": "char_enter_3d_clockmaker_path",
       "file": "assets/anim/char_enter_3d/char_enter_3d_clockmaker_path.png",
       "size": [
@@ -38900,6 +39016,182 @@
       "display_scale": 1.0,
       "filter": "linear",
       "note": "Zmiana bohatera, Zegarmistrz – zegarek z przysłoną: ruch kawałków starej ilustracji (float32 w bajtach) – dane, import bezstratny."
+    },
+    {
+      "id": "bonus_blast",
+      "file": "assets/sprites/v3/bonus_entry/bonus_blast.webp",
+      "size": [
+        3840,
+        2880
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Efekty",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/bonus_entry/, 25.12.2026) – MAKIETA",
+      "display_scale": 2.5,
+      "filter": "linear",
+      "note": "Wybuch spod stempla, 36 klatek 6×6 bez barw (żar, światło dymu, krycie); kolor: shaders/bonus_blast. Tylko makieta BonusStampEntry (sonda bonus_stamp_probe)."
+    },
+    {
+      "id": "bonus_blast_seal",
+      "file": "assets/sprites/v3/bonus_entry/bonus_blast_seal.webp",
+      "size": [
+        3840,
+        2880
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Efekty",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/bonus_entry/, 25.12.2026) – MAKIETA",
+      "display_scale": 2.5,
+      "filter": "linear",
+      "note": "To samo spod okrągłej pieczęci. Tylko makieta BonusStampEntry (sonda bonus_stamp_probe)."
+    },
+    {
+      "id": "bonus_slam",
+      "file": "assets/sprites/v3/bonus_entry/bonus_slam.webp",
+      "size": [
+        4096,
+        4842
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Efekty",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/bonus_entry/, 25.12.2026) – MAKIETA",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "Stempel wali w środek pola, odłamki; klatki przycięte, położenia w bonus_slam.json. Tylko makieta BonusStampEntry (sonda bonus_stamp_probe)."
+    },
+    {
+      "id": "bonus_wax",
+      "file": "assets/sprites/v3/bonus_entry/bonus_wax.webp",
+      "size": [
+        4096,
+        3997
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Efekty",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/bonus_entry/, 25.12.2026) – MAKIETA",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "Odłamki laku po wybuchu pieczęci, położenia w bonus_wax.json. Tylko makieta BonusStampEntry (sonda bonus_stamp_probe)."
+    },
+    {
+      "id": "bonus_seal",
+      "file": "assets/sprites/v3/bonus_entry/bonus_seal.png",
+      "size": [
+        2048,
+        1085
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Efekty",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/bonus_entry/, 25.12.2026) – MAKIETA",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Pieczęć lakowa w 17 kawałkach, położenia w bonus_seal.json. Tylko makieta BonusStampEntry (sonda bonus_stamp_probe)."
+    },
+    {
+      "id": "bonus_seal_whole",
+      "file": "assets/sprites/v3/bonus_entry/bonus_seal_whole.png",
+      "size": [
+        800,
+        800
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Efekty",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/bonus_entry/, 25.12.2026) – MAKIETA",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Pieczęć lakowa w całości. Tylko makieta BonusStampEntry (sonda bonus_stamp_probe)."
+    },
+    {
+      "id": "bonus_stamp_drum",
+      "file": "assets/ui/bonus_entry/bonus_stamp_drum.png",
+      "size": [
+        960,
+        474
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_bonus_signs.py (25.12.2026) – MAKIETA",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Odcisk wejścia w bonus bez słów: bęben z czaszką. Tylko makieta BonusStampEntry (sonda bonus_stamp_probe)."
+    },
+    {
+      "id": "bonus_stamp_crown",
+      "file": "assets/ui/bonus_entry/bonus_stamp_crown.png",
+      "size": [
+        960,
+        474
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_bonus_signs.py (25.12.2026) – MAKIETA",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Odcisk wejścia w bonus bez słów: czaszka w koronie. Tylko makieta BonusStampEntry (sonda bonus_stamp_probe)."
+    },
+    {
+      "id": "bonus_stamp_sack",
+      "file": "assets/ui/bonus_entry/bonus_stamp_sack.png",
+      "size": [
+        960,
+        474
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_bonus_signs.py (25.12.2026) – MAKIETA",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Odcisk wejścia w bonus bez słów: worek ze znakiem zapytania. Tylko makieta BonusStampEntry (sonda bonus_stamp_probe)."
+    },
+    {
+      "id": "bonus_stamp_three",
+      "file": "assets/ui/bonus_entry/bonus_stamp_three.png",
+      "size": [
+        960,
+        474
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_bonus_signs.py (25.12.2026) – MAKIETA",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Odcisk wejścia w bonus bez słów: trzy czaszki. Tylko makieta BonusStampEntry (sonda bonus_stamp_probe)."
+    },
+    {
+      "id": "bonus_mark_drum",
+      "file": "assets/ui/bonus_entry/bonus_mark_drum.png",
+      "size": [
+        700,
+        420
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_bonus_signs.py (25.12.2026) – MAKIETA",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Wypalony znak bębna bez ramki (wariant z pieczęcią). Tylko makieta BonusStampEntry (sonda bonus_stamp_probe)."
     }
   ]
 }

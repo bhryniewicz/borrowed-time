@@ -19,6 +19,7 @@ func before_each() -> void:
 func after_each() -> void:
 	CharEnterFx.alive = true
 	CharEnterFx.confirm_fx = true
+	CharEnter3D.style = CharEnter3D.DEFAULT_STYLE
 	GameAPI.end_life(&"test")
 	GameAPI.pending_unlocks.clear()  # rozliczenie życia mogło otworzyć planszę odblokowania – blokuje begin_life
 	GameAPI.between_screen = &""
@@ -106,6 +107,18 @@ func test_3d_tapes_exist_and_match_duration() -> void:
 		assert_between(float(e["hit_frame"]), 1.0, float(e["frames"]) - 1.0, id)
 
 
+func test_both_styles_have_tapes_and_share_paths() -> void:
+	assert_eq(CharEnter3D.style, CharEnter3D.DEFAULT_STYLE)
+	CharEnter3D.style = "b"
+	for c: Dictionary in GameAPI.snapshot()["characters"]:
+		var id := str(c["id"])
+		for part: StringName in [&"sheet", &"mask"]:
+			var key := CharEnter3D.part_id(id, part)
+			assert_string_contains(String(key), "_b")
+			assert_true(UiAssets.has_file(key), String(key))
+		assert_eq(CharEnter3D.part_id(id, &"path"), StringName(CharEnter3D.PREFIX + id + "_path"))
+
+
 func test_3d_enter_plays_under_card_and_hits_once() -> void:
 	var s := _screen()
 	await wait_seconds(0.6)
@@ -171,7 +184,7 @@ func test_failed_begin_leaves_screen_usable() -> void:
 	assert_eq(str(s._cur().get("id", "")), "condemned", "wybór znowu działa")
 
 
-func test_passage_lift_only_when_going_deeper() -> void:
+func test_passage_portcullis_only_when_going_deeper() -> void:
 	var was := LevelEnterFlow.last_started
 	LevelEnterFlow.last_started = {}
 	assert_eq(LevelEnterFlow.passage_kind(), SceneTransition3D.STAMP, "pierwszy start w sesji")
@@ -181,5 +194,5 @@ func test_passage_lift_only_when_going_deeper() -> void:
 	assert_true(LevelEnterFlow._deeper({"circle": 2, "level": 1}, {"circle": 1, "level": 3}))
 	assert_false(LevelEnterFlow._deeper({"circle": 1, "level": 3}, {"circle": 2, "level": 1}))
 	LevelEnterFlow.last_started = {"circle": 0, "level": 1}
-	assert_eq(LevelEnterFlow.passage_kind(), SceneTransition3D.LIFT, "głębiej – winda")
+	assert_eq(LevelEnterFlow.passage_kind(), SceneTransition3D.PORTCULLIS, "głębiej – brama lochu")
 	LevelEnterFlow.last_started = was

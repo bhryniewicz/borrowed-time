@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "description": "Aparat three.js: renderuje klatki przejsc miedzy ekranami (poza gra; gra dostaje tylko WebP/PNG)",
-  "scripts": { "gate": "node render.mjs gate", "stamp": "node render.mjs stamp", "lift": "node render.mjs lift" },
+  "scripts": { "gate": "node render.mjs gate", "stamp": "node render.mjs stamp", "portcullis": "node render.mjs portcullis" },
   "dependencies": { "three": "0.188.0" }
 }

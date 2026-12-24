@@ -1100,6 +1100,30 @@
       "status": "placeholder",
       "note": "24.12.2026 przejścia między ekranami (tools/audio/gen_transition_sfx.py, gra SceneTransition3D) – teczka otwiera się na nowym ekranie"
     },
+    "transition_portcullis_drop": {
+      "file": "res://assets/sfx/ui/transition_portcullis_drop.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "note": "24.12.2026 przejścia między ekranami (tools/audio/gen_transition_sfx.py, gra SceneTransition3D) – brama lochu: łańcuch puszcza, brona leci w dół"
+    },
+    "transition_portcullis_slam": {
+      "file": "res://assets/sfx/ui/transition_portcullis_slam.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "note": "24.12.2026 przejścia między ekranami (tools/audio/gen_transition_sfx.py, gra SceneTransition3D) – brama lochu: kolce brony wbijają się w kamienny próg (0,00 s)"
+    },
+    "transition_portcullis_raise": {
+      "file": "res://assets/sfx/ui/transition_portcullis_raise.wav",
+      "bus": "SFX",
+      "volume_db": -7,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "note": "24.12.2026 przejścia między ekranami (tools/audio/gen_transition_sfx.py, gra SceneTransition3D) – brama lochu: kołowrót i łańcuch szarpią kratę w górę, oddech z dołu schodów"
+    },
     "transition_lift_gate": {
       "file": "res://assets/sfx/ui/transition_lift_gate.wav",
       "bus": "SFX",
