@@ -208,7 +208,8 @@ export class Drops {
       if (!q.visible) return;
       const vy = d.v[1] - this.g * a;
       const p = [d.p[0] + d.v[0] * a, d.p[1] + d.v[1] * a - this.g * a * a / 2, d.p[2] + d.v[2] * a];
-      const k = d.r * Math.min(1, (d.life - a) / (d.life * 0.35)) * (1 - suck * 0.7);
+      const k = d.r * Math.min(1, (d.life - a) / (d.life * 0.35)) * (1 - suck * 0.7)
+        * clamp((106 - Math.abs(p[0])) / 16) * clamp((p[1] + 78) / 12);  // przy brzegu taśmy maleją zamiast się uciąć
       q.position.set(lerp(p[0], c[0], suck), lerp(p[1], c[1], suck), lerp(p[2], c[2], suck));
       if (this.spin) { q.scale.setScalar(k); q.rotation.set(a * 9 + i, a * 7 + i * 2, a * 5); return; }
       const sp = Math.hypot(d.v[0], vy) * this.stretch;
