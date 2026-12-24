@@ -119,7 +119,7 @@ func _draw_marks() -> void:
 	for i in range(1, list.size()):  # łańcuch między znacznikami
 		var past := list[i - 1] % HORDE_CELL == PAST
 		_axis.draw_rect(Rect2(x0 + MARK_STEP * (i - 1) + 12.0, y - 1.0, MARK_STEP - 24.0, 2),
-			Pal.SCAB_DEEP if past else Pal.FLESH)
+			Pal.ASH_LIGHT if past else Pal.FLESH)
 	for i in list.size():
 		var c := list[i]
 		if _dim_now and c % HORDE_CELL == NOW:

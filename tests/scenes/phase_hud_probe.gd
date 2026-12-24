@@ -138,6 +138,7 @@ func _film() -> void:
 
 func _horda() -> void:
 	_skip_to(PhaseSystem.HORDE_READY, 4, 1)
+	_hud.sign_view.clear()  # film zaczyna się od paska fal
 	while not _hud.visible:
 		await get_tree().process_frame
 	await _wait(0.6)

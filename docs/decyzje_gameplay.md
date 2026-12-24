@@ -93,3 +93,18 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **ustalone:** Na początku wszystkie znaki są czarne. Zdobyty znak dostaje swój kolor (na przykład księga biała, krzyż zielony, coś czerwone). Najwyższy stopień jest „oprawiony krwią”.
 - **w pracy:** Wdrożenie graficzne na danych przykładowych.
 - **na potem:** Logika: za co dokładnie przyznaje się każdy znak.
+
+## Dopisane 25.12.2026 (rozmowa z autorem)
+
+### Postanowione
+- **Boss dostaje osobny czas.** Wejście na bossa ustawia na zegarze panelu odpowiedni czas na zabicie go; kto jest wystarczająco silny, zdąży. Wersja „walczysz czasem, który został” zostaje tylko do porównania w sondzie.
+- **Boss w grze:** krótka zapowiedź z nazwą u góry, potem sam pasek życia; czas wyłącznie na zegarze prawego panelu; pokonanie = stempel z demonem przekreślonym dwa razy; porażka = istniejący ekran końca zlecenia z pieczątką X.
+- **Bossów będzie wielu** – każdy z własną ilustracją i własnym sposobem działania. Na razie figury zastępcze i nazwy robocze.
+- **Ekran fal:** bez przycisku startu w rogu; pasek „co jest kiedy” jako mały bordowy sztandar; bardzo delikatna poświata (czerwona w walce, zielona w przygotowaniu).
+- **Między falami nie ma zakupów** – tylko szybkie decyzje.
+- **„Co dalej?”:** dwie karty, tytuł zwykłym pismem, czas stoi.
+
+### Potencjalne mechaniki (NIE wdrażać bez decyzji autora)
+- **Kaci i Spowiednicy – „posterunek i wypad”:** pomocnik stoi przy Maszynie albo wychodzi do walki; zwykłych stworów nie bije, poluje tylko mini-boss i boss; Kat: Dobicie, Spowiednik: Rozgrzeszenie; rany do końca piętra. Autor: duża mechanika, do przemyślenia.
+- **Pełna armia (autobattler):** koliduje z wcześniejszym założeniem pomocnika przy Maszynie; automat i tak buduje „armię” pułapek. Do rozstrzygnięcia: wariant z pomocnikami przy Maszynach albo bez.
+- **Limit liczby przedmiotów na bieg** – liczba do ustalenia.

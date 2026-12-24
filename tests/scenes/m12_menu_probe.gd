@@ -8,7 +8,8 @@
 #   (otwarta decyzja – MAIN MENU zablokowane), pause_tip (to samo, kursor nad
 #   zablokowaną pozycją), corner (menu w rogu: najechanie, klik, góra/dół, Esc), center (menu na
 #   środku: najechanie, klik w ikonę, najechanie po pozycjach, klik w ikonę),
-#   pause_hover (najechana druga pozycja), pause_hover_quit (najechane WYJDŹ), pause_tour (film: ikona → pozycje myszą → klawiatura → Esc),
+#   pause_hover (najechana druga pozycja), pause_hover_quit (najechane WYJDŹ),
+#   pause_tour (film: ikona → pozycje myszą → klawiatura → Esc),
 #   credits.
 extends Node
 
