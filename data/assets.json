@@ -42172,7 +42172,7 @@
       "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "MAKIETA zmiany bohatera, Skazaniec – łańcuch pęka: przedmioty 3D bez ilustracji. Tylko przez CharEnter3D."
+      "note": "Zmiana bohatera, Skazaniec – łańcuch pęka: przedmioty 3D w palecie, bez ilustracji (pierwiastek jasności). Tylko przez CharEnter3D."
     },
     {
       "id": "char_enter_3d_condemned_mask",
@@ -42189,7 +42189,24 @@
       "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "MAKIETA zmiany bohatera, Skazaniec – łańcuch pęka: maska (R stara ilustracja × światło, G numer kawałka, B nowa × cień) – dane, import bezstratny."
+      "note": "Zmiana bohatera, Skazaniec – łańcuch pęka: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
+    },
+    {
+      "id": "char_enter_3d_condemned_id",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_condemned_id.png",
+      "size": [
+        480,
+        270
+      ],
+      "scale": 1,
+      "frames": 49,
+      "columns": 7,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "display_scale": 4.0,
+      "filter": "nearest",
+      "note": "Zmiana bohatera, Skazaniec – łańcuch pęka: numer kawałka starej ilustracji w pikselu – dane, import bezstratny."
     },
     {
       "id": "char_enter_3d_condemned_path",
@@ -42205,7 +42222,7 @@
       "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "MAKIETA zmiany bohatera, Skazaniec – łańcuch pęka: ruch kawałków starej ilustracji (float32 w bajtach) – dane, import bezstratny."
+      "note": "Zmiana bohatera, Skazaniec – łańcuch pęka: ruch kawałków starej ilustracji (float32 w bajtach) – dane, import bezstratny."
     },
     {
       "id": "char_enter_3d_butcher",
@@ -42224,7 +42241,7 @@
       "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "MAKIETA zmiany bohatera, Rzeźnik – cięcie tasaka: przedmioty 3D bez ilustracji. Tylko przez CharEnter3D."
+      "note": "Zmiana bohatera, Rzeźnik – cięcie tasaka: przedmioty 3D w palecie, bez ilustracji (pierwiastek jasności). Tylko przez CharEnter3D."
     },
     {
       "id": "char_enter_3d_butcher_mask",
@@ -42241,7 +42258,7 @@
       "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "MAKIETA zmiany bohatera, Rzeźnik – cięcie tasaka: maska (R stara ilustracja × światło, G numer kawałka, B nowa × cień) – dane, import bezstratny."
+      "note": "Zmiana bohatera, Rzeźnik – cięcie tasaka: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
     },
     {
       "id": "char_enter_3d_butcher_path",
@@ -42257,7 +42274,7 @@
       "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "MAKIETA zmiany bohatera, Rzeźnik – cięcie tasaka: ruch kawałków starej ilustracji (float32 w bajtach) – dane, import bezstratny."
+      "note": "Zmiana bohatera, Rzeźnik – cięcie tasaka: ruch kawałków starej ilustracji (float32 w bajtach) – dane, import bezstratny."
     },
     {
       "id": "char_enter_3d_penitent",
@@ -42276,7 +42293,7 @@
       "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "MAKIETA zmiany bohatera, Pokutnik – witraż i krucyfiks: przedmioty 3D bez ilustracji. Tylko przez CharEnter3D."
+      "note": "Zmiana bohatera, Pokutnik – witraż i krucyfiks: przedmioty 3D w palecie, bez ilustracji (pierwiastek jasności). Tylko przez CharEnter3D."
     },
     {
       "id": "char_enter_3d_penitent_mask",
@@ -42293,7 +42310,7 @@
       "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "MAKIETA zmiany bohatera, Pokutnik – witraż i krucyfiks: maska (R stara ilustracja × światło, G numer kawałka, B nowa × cień) – dane, import bezstratny."
+      "note": "Zmiana bohatera, Pokutnik – witraż i krucyfiks: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
     },
     {
       "id": "char_enter_3d_penitent_path",
@@ -42309,7 +42326,7 @@
       "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "MAKIETA zmiany bohatera, Pokutnik – witraż i krucyfiks: ruch kawałków starej ilustracji (float32 w bajtach) – dane, import bezstratny."
+      "note": "Zmiana bohatera, Pokutnik – witraż i krucyfiks: ruch kawałków starej ilustracji (float32 w bajtach) – dane, import bezstratny."
     },
     {
       "id": "char_enter_3d_gambler",
@@ -42328,7 +42345,7 @@
       "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "MAKIETA zmiany bohatera, Hazardzista – talia i kości: przedmioty 3D bez ilustracji. Tylko przez CharEnter3D."
+      "note": "Zmiana bohatera, Hazardzista – talia i kości: przedmioty 3D w palecie, bez ilustracji (pierwiastek jasności). Tylko przez CharEnter3D."
     },
     {
       "id": "char_enter_3d_gambler_mask",
@@ -42345,7 +42362,7 @@
       "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "MAKIETA zmiany bohatera, Hazardzista – talia i kości: maska (R stara ilustracja × światło, G numer kawałka, B nowa × cień) – dane, import bezstratny."
+      "note": "Zmiana bohatera, Hazardzista – talia i kości: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
     },
     {
       "id": "char_enter_3d_gambler_path",
@@ -42361,7 +42378,7 @@
       "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "MAKIETA zmiany bohatera, Hazardzista – talia i kości: ruch kawałków starej ilustracji (float32 w bajtach) – dane, import bezstratny."
+      "note": "Zmiana bohatera, Hazardzista – talia i kości: ruch kawałków starej ilustracji (float32 w bajtach) – dane, import bezstratny."
     },
     {
       "id": "char_enter_3d_clockmaker",
@@ -42380,7 +42397,7 @@
       "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "MAKIETA zmiany bohatera, Zegarmistrz – zegarek z przysłoną: przedmioty 3D bez ilustracji. Tylko przez CharEnter3D."
+      "note": "Zmiana bohatera, Zegarmistrz – zegarek z przysłoną: przedmioty 3D w palecie, bez ilustracji (pierwiastek jasności). Tylko przez CharEnter3D."
     },
     {
       "id": "char_enter_3d_clockmaker_mask",
@@ -42397,7 +42414,7 @@
       "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "MAKIETA zmiany bohatera, Zegarmistrz – zegarek z przysłoną: maska (R stara ilustracja × światło, G numer kawałka, B nowa × cień) – dane, import bezstratny."
+      "note": "Zmiana bohatera, Zegarmistrz – zegarek z przysłoną: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
     },
     {
       "id": "char_enter_3d_clockmaker_path",
@@ -42413,7 +42430,7 @@
       "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "MAKIETA zmiany bohatera, Zegarmistrz – zegarek z przysłoną: ruch kawałków starej ilustracji (float32 w bajtach) – dane, import bezstratny."
+      "note": "Zmiana bohatera, Zegarmistrz – zegarek z przysłoną: ruch kawałków starej ilustracji (float32 w bajtach) – dane, import bezstratny."
     }
   ]
 }

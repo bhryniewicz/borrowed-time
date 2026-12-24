@@ -4,7 +4,8 @@
 # (kulminacje: trigger 0,62 s; morph 1,72 s; banner 0,90 s; spin – stopy 1,20 / 1,70 / 2,40 s; wygrane 0,30 s).
 #
 # Kolejność (propozycja Grafika, 16.12.2026): zwykły pokaz czaszek kończy się → przemiana (2,5 s) → komunikat wchodzi
-# w 1,3 s przemiany (pas i ciernie otwierają się, gdy kurtyna krwi spływa) → wajcha aktywna od klatki 60 komunikatu (3,3 s od startu przemiany), pętla oczekiwania.
+# w 1,3 s przemiany (pas i ciernie otwierają się, gdy kurtyna krwi spływa) → wajcha aktywna
+# od klatki 60 komunikatu (3,3 s od startu przemiany), pętla oczekiwania.
 # Rzut (t = 0 – zdarzenie reels_bonus_spun = dobicie wajchy): komunikat wychodzi 0,6 s, wielki bęben kręci się
 # i staje – czasy obrotu, pokazu i wypłaty w ReelBonusDrum; powrót maszyny 1,2 s.
 class_name ReelBonusTime

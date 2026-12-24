@@ -18,6 +18,7 @@
 #   --locked  – postacie zablokowane (domyślnie żadna; „all” = wszystkie poza condemned)
 #   --unlock  – zamiast wyboru plansza odblokowania tej postaci
 #   --tour    – po kolei klik w kamienie tych postaci co --hold s (film przejść), na końcu wyjście
+#   --mem=1   – po każdej zmianie wypisuje pamięć tekstur
 #   --hover   – kursor nad kamieniem tej postaci (stan najechania)
 extends Node
 
@@ -35,6 +36,7 @@ var _begin := false
 var _hover_begin := false
 var _no_begin := false
 var _press := -1.0
+var _mem := false
 var _screen: Control
 
 
@@ -78,6 +80,8 @@ func _ready() -> void:
 			CharInfoBody.print_style = StringName(v)
 		elif a.begins_with("--no-begin="):
 			_no_begin = v != "0"
+		elif a == "--mem=1":
+			_mem = true
 		elif a.begins_with("--press="):
 			_press = float(v)
 	Settings.persist = false
@@ -114,9 +118,11 @@ func _run() -> void:
 	if _tour.is_empty() and not _begin:
 		return
 	await _wait(_hold)
+	_print_mem("start")
 	for id in _tour:
 		_pick(id)
 		await _wait(_press if _press >= 0.0 else _hold)
+		_print_mem(id)
 	for id in _burst:
 		_pick(id)
 		await _wait(BURST_S)
@@ -133,6 +139,12 @@ func _run() -> void:
 		await _wait(1.3)
 	print("probe character_select: tour done, selected=%s" % str((_screen as CharacterSelectScreen)._cur().get("id")))
 	get_tree().quit()
+
+
+func _print_mem(what: String) -> void:
+	if _mem:
+		print("probe character_select: %s, tekstury %.1f MB" % [what,
+			Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0])
 
 
 func _pick(id: String) -> void:

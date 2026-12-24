@@ -30,7 +30,6 @@ const TITLE_MIN_PX := 28
 const DESC_PX := 23
 const DESC_MIN_PX := 18
 const DESC_LEAD := 2
-const FIT_MIN_PX := 16
 const PHOTO_CUT := 8.0  # ramka i zszywki starej odbitki `form_photo_*` zostają poza kadrem
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
@@ -43,7 +42,7 @@ const HOLD_S := 0.09
 const LIFT_S := 0.20
 const STAMP_PAD := 7.0
 const STAMP_DEG := -6.0
-const WHY := Rect2(36, 560, 370, 28)  # powód, między kreską stopki a polem
+const WHY := Rect2(36, 709, 370, 28)  # powód, pod polem
 const WHY_PX := 22
 const TOOL := Vector2(170, 234)
 const DIM_OTHER := 0.24
@@ -190,7 +189,7 @@ static func draw_field(ci: Control) -> void:
 				ci.draw_rect(Rect2(at, dash), Pal.BLOOD)
 
 
-## Niedostępny druk: w polu pieczątki odcisk skreślenia, powód dopisany nad nim pismem maszynowym.
+## Niedostępny druk: w polu pieczątki odcisk skreślenia, powód dopisany pod nim pismem maszynowym.
 func _why_stamp() -> void:
 	var mark := LevelPaper.stamp(FIELD.grow(-STAMP_PAD), STAMP_DEG, &"stamp_denied")
 	mark.name = "Why"

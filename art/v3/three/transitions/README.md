@@ -9,13 +9,16 @@ three.js działa tu tylko jako aparat: renderuje klatki poza grą. Gra dostaje W
 Biurowe (`office.js`) używają grafik gry jako tekstur (druk, pieczęć, teczka, lak, znaki Kręgów, biurko). Ekran gry NIE jest
 w klatkach: na kartce leży żywy obraz, a klatki niosą scenę bez ekranu, maskę z cieniem i tor kartki (macierze).
 
-Wygląd ma być ilustracją, nie renderem (autor, 24.12.2026): powierzchnie są malowane pędzlem (`strokes`, `surfaces().paint`),
-a `paint.py` maluje klatki – otoczenie (`zone`, z `mesh.userData.soft`) rozmyte, w plamach farby, mgle i kolorach teł gry,
-dokument / stempel / krata tylko ze zmiękczonymi brzegami. Siłę ustawia `LOOK` w `paint.py`.
+Wygląd ma być ilustracją, nie renderem (autor, 24.12.2026; „mniej szczegółowa, bardziej rozmazana, zobacz na ilustracje
+u nas”). Wzór: ekrany postaci – ciemne sylwetki o strzępionych brzegach na fioletowej mgle, płaskie światło w kilku plamach.
+- Bryły rekwizytów (stempel, krata) to płaskie plamy farby bez świateł (`matte`, `blot`); bez nitów, śrub i drobnego druku.
+- `paint.py` sklepuje wszystko w pociągnięcia i ściąga kolory do ramp `NIGHT` / `PAGE` / `REDS`; siła w `LOOK`.
+- Czytelny zostaje tylko znak firmy (`userData.keep` → zielony kanał `zone`).
+- Ekran leżący na kartce maluje shader `scene_transition_page.gdshader` (`BRUSH_PX` w `scene_transition_3d.gd`).
 
 1. `npm install` (albo `THREE_DIR=<katalog pakietu three>`), potrzebny Playwright z Chromium.
 2. `node render.mjs stamp` → `out/stamp/` (`--frames=0,5 --samples=4` = szybka próba; całość 5–15 min na procesorze).
-3. `python3 paint.py stamp out/stamp out/stamp_malowane` (tylko biurowe; ok. 1 min).
+3. `python3 paint.py stamp out/stamp out/stamp_malowane` (tylko biurowe; ok. 2 min).
 4. `python3 pack.py stamp out/stamp_malowane` → `assets/sprites/v3/transitions/`.
 5. `godot --headless --import`; ustawienia importu trzymają pliki `.import` (obrazy stratne 0,86, `_path` bezstratny
    z `fix_alpha_border=false` – to dane, nie obraz).

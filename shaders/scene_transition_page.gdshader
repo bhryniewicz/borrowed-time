@@ -64,7 +64,7 @@ vec3 painted(vec2 p) {
 			sq += dot(c, c);
 		}
 		m /= 8.0;
-		float w = 1.0 / (0.0004 + max(sq / 8.0 - dot(m, m), 0.0));
+		float w = 1.0 / (0.004 + max(sq / 8.0 - dot(m, m), 0.0));
 		w *= w;
 		num += m * w;
 		den += w;
@@ -83,7 +83,9 @@ void fragment() {
 		k = textureLod(still_tex, at + vec2(0.5, 0.0), 0.0).rgb;
 	} else {
 		vec3 w = warp * vec3(p, 1.0);
-		vec2 q = clamp(w.xy / w.z, 0.5 / frame_px, 1.0 - 0.5 / frame_px);
+		// poza kadrem taśmy odbicie, nie rozciągnięty brzeg (smugi przy szybkim ruchu kamery)
+		vec2 q = 1.0 - abs(1.0 - abs(w.xy / w.z));
+		q = clamp(q, 0.5 / frame_px, 1.0 - 0.5 / frame_px);
 		vec2 at = (vec2(mod(frame, grid.x), floor(frame / grid.x)) + q) / grid;
 		s = textureLod(scene_tex, at, 0.0).rgb;
 		k = textureLod(shade_tex, at, 0.0).rgb;
@@ -91,5 +93,8 @@ void fragment() {
 	// zapis stratny: prawie biały = pełny ekran, prawie czarny = zakryty
 	k = clamp((k - 0.012) / 0.976, 0.0, 1.0);
 	vec3 on_page = brush_px * lit > 0.5 ? mix(page(p), painted(p), smoothstep(0.0, 0.35, lit)) : page(p);
+	// najjaśniejsze miejsca ekranu schodzą do bieli namalowanego papieru
+	float bright = smoothstep(0.25, 0.85, dot(on_page, vec3(0.333))) * lit * step(0.5, brush_px);
+	on_page *= mix(vec3(1.0), vec3(0.76, 0.69, 0.71), bright);
 	COLOR = vec4((s + k * on_page) * gain, 1.0);
 }
