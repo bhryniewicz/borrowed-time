@@ -8,8 +8,8 @@
 # 2 klatki uderzeniowe na cały ekran → wbicie napisu na środku z promieniami → podpis „N LINIE NARAZ” → uniesienie
 # napisu na górę + tabliczka kwoty → linie (snopy, wybuchy pól, krople krwi, kometa do tabliczki, doliczanie) → finał →
 # topnienie napisu; gdy wielka wygrana włącza bonus (`bonus_triggered`) – 3 strugi krwi lecą do czaszki w łuku
-# panelu, a ich dolot = koniec pociągnięcia = start przemiany maszyny (ReelBonus); przyciemnienie przechodzi wtedy bez
-# przerwy w przyciemnienie komunikatu „SĄD CZASZEK” (ReelBonusBanner.dim). Bez bonusu – samo topnienie.
+# panelu, a ich dolot = koniec pociągnięcia = start przemiany maszyny (ReelBonus); bez bonusu – samo topnienie.
+# (Dziś ten pokaz nie gra – BIG_SHOT_ON; bonus ma własne wejście, niżej.)
 # Warstwy (od dołu): „pod” (Piwnica, pod panelem): przyciemnienie, fala po posadzce, rozpryski krwi,
 # zalążek, promienie napisu, tabliczka, napis, podpis, uderzenia napisu i tabliczki, kwota (Label, font gry);
 # w panelu: światła ramy, promienie okna, snopy z iglic, wybuchy pól i okna, zamarcie pól; „nad” (Piwnica, nad
@@ -19,11 +19,8 @@
 # na końcu napis gaśnie alfą, bez strug. Taśmy (~70 MB na język) wczytywane w tle od pociągnięcia (wynik jest
 # w payloadzie), tylko bieżący język; zwalniane po pokazie.
 # UI tylko czyta (payload reels_spun przez ReelGrid.play()); nic nie liczy – kwoty z `wins` / `total`.
-# Wejście w bonus (ReelPlay.bonus_entry; autor 19.12.2026: „wybuch 1 i 2 wybuch dla ostatecznej próby”): z pokazu
-# zostają tylko dwa uderzenia – zalążek na polu gry (wybuch 1) i klatki uderzeniowe (wybuch 2, rysowane kodem bez
-# napisu: w miejscu napisu sylwetka Karty Wyroku) z falą, kroplami i wybuchem okna; w chwili wybuchu 2 kończy się
-# pociągnięcie i ReelBonus wyłania z niego kartę „OSTATECZNA PRÓBA” (ReelBonusBanner.start_blast). Bez napisu
-# „WIELKI STRZAŁ!”, podpisu, tabliczki z kwotą, linii, komet i strug krwi.
+# Wejście w bonus (ReelPlay.bonus_entry): na polu gry gra stempel (BonusStampEntry, reżyseria ReelBonus); stąd zostaje
+# tylko panel w chwili uderzenia (IMPACT_AT): wybuch okna, snop z iglic, błysk ramy i wstrząs.
 class_name ReelBigShot
 extends Node
 
@@ -33,8 +30,8 @@ extends Node
 ## (ReelWinFx na bębnach, okrzyk ReelWinShout na nadprożu, suma w ReelWinBoard). Kod i taśmy zostają.
 const BIG_SHOT_ON := false
 ## wyjątek (autor 18.12.2026: „powinniśmy ją mieć z powrotem, bo jest wygrany bonus”): spin, który wyzwala bonus
-## (`bonus_triggered`), dostaje pełny dawny pokaz – zalążek, wbicie napisu, tabliczka z kwotą, strugi krwi do czaszki
-## (start przemiany w ReelBonus) – bez względu na liczbę linii. Inne wygrane – bez pokazu (BIG_SHOT_ON).
+## (`bonus_triggered`), zawsze gra wejście ze stemplem
+## (ReelPlay.bonus_entry) – bez względu na liczbę linii. Inne wygrane – bez pokazu (BIG_SHOT_ON).
 const BIG_SHOT_ON_BONUS := true
 const DIM_A := 0.55
 const DIM_IN_S := 0.2
@@ -75,13 +72,7 @@ const STREAM_TAIL_DT := 0.004
 const STREAM_LIFT: Array[float] = [32.0, 72.0, 112.0]
 const RM_FADE_S := 0.3
 const LINGER_MAX_S := 3.0  # po końcu pociągnięcia – najdłużej tyle czekamy na komunikat bonusu
-## wejście w bonus: klatki uderzeniowe wybuchu 2 rysowane kodem – kliny od środka karty (liczba, szerokość kątowa
-## min/maks, promień startu min/maks), dodatkowy wstrząs
-const ENTRY_WEDGES := 30
-const ENTRY_WEDGE_W := Vector2(0.025, 0.075)
-const ENTRY_WEDGE_R0 := Vector2(150.0, 300.0)
-const ENTRY_WEDGE_R1 := 2600.0
-const ENTRY_CARD := Vector2(260, 380)  # sylwetka karty, gdy komunikat nie podał prostokąta
+const ENTRY_TAIL_S := 1.2  # wejście w bonus: dogasanie panelu po uderzeniu
 # --- błysk, wstrząs (stonowane: szkic 30% / 34%; 9 / 3 / 3 / 12 px), światła ramy, promienie ---
 const FLASH_SLAM := [0.14, 0.10]  # [alfa, czas]
 const FLASH_FIN := [0.14, 0.10]
@@ -143,12 +134,14 @@ const ID := {
 const STATIC_KEYS := ["logo_static", "lrays_static", "plate"]
 ## taśmy wejścia – można zwolnić po wbiciu napisu
 const INTRO_KEYS := ["seed", "impact", "slam"]
+## taśmy wejścia w bonus (reszta pokazu nie gra)
+const ENTRY_KEYS := ["window", "spire", "glow"]
 
 var grid: ReelGrid
 var sfx: ReelSfx
 ## panel (rodzic) – warstwy „pod” / „nad” trafiają do jego rodzica (Piwnica)
 var panel: Control
-## maszyna bonusowa – jej komunikat przejmuje przyciemnienie (może być null)
+## maszyna bonusowa w tym samym panelu
 var bonus: ReelBonus
 
 var _under: Control
@@ -166,8 +159,8 @@ var _play: ReelPlay
 var _active := false
 var _t := 0.0
 var _linger := 0.0
-var _follow := false  # wielka wygrana włącza bonus – strugi i przekazanie przyciemnienia
-var _entry := false  # wejście w bonus: tylko wybuch 1 (zalążek) i wybuch 2 (klatki uderzeniowe), bez napisu i kwot
+var _follow := false  # wielka wygrana włącza bonus – strugi krwi do czaszki
+var _entry := false  # wejście w bonus: tylko panel w chwili uderzenia stempla
 var _intro_freed := false
 var _snd: Dictionary = {}
 var _px := SKETCH_PANEL_X
@@ -228,7 +221,7 @@ static func _wants(p: Dictionary) -> bool:
 	if str(p.get("mode", "normal")) == "bonus":
 		return false
 	if BIG_SHOT_ON_BONUS and bool(p.get("bonus_triggered", false)):
-		return true  # wejście w bonus – zawsze pełny pokaz (jak przed 18.12.2026)
+		return true  # wejście w bonus – zawsze (stempel, ReelPlay.bonus_entry)
 	if not BIG_SHOT_ON:
 		return false  # pokaz wyłączony z widoku (autor 18.12.2026) – wielka wygrana = linie po kolei
 	if ReelWinFx.WIN_FX_V2 and ReelWinFx.line_count(p) < ReelWinFx.FULLSCREEN_MIN_LINES:
@@ -250,18 +243,25 @@ func _on_spun(p: Dictionary) -> void:
 	if not _wants(p):
 		return
 	_stop()
+	_entry = bool(p.get("bonus_triggered", false))
 	_request()
 
 
 func _request() -> void:
 	_lang = "pl" if TranslationServer.get_locale().begins_with("pl") else "en"
-	if Settings.reduce_motion:
+	if _entry:
+		_frames.request([] if Settings.reduce_motion else _ids(ENTRY_KEYS))
+	elif Settings.reduce_motion:
 		_frames.request(_ids(["glow", "rays"]))
 	else:
 		_frames.request(_ids(ID.keys().filter(func(k: String) -> bool: return not STATIC_KEYS.has(k))))
 
 
 func _load_frames() -> void:
+	if _entry:
+		for k: String in ([] if Settings.reduce_motion else ENTRY_KEYS):
+			_frames.get_sf(_id(k))
+		return
 	for k: String in ID:
 		if STATIC_KEYS.has(k):
 			if Settings.reduce_motion:
@@ -344,7 +344,9 @@ func _tick() -> void:
 func _lingers() -> bool:
 	if _linger > LINGER_MAX_S:
 		return false
-	return _t < _parts.end_s() or _t < _streams_end() or _dim() > 0.0 or (_entry and _t < SLAM_AT)
+	if _entry:
+		return _t < IMPACT_AT + ENTRY_TAIL_S
+	return _t < _parts.end_s() or _t < _streams_end() or _dim() > 0.0
 
 
 func _begin(p: ReelPlay) -> void:
@@ -354,8 +356,8 @@ func _begin(p: ReelPlay) -> void:
 	_linger = 0.0
 	_snd.clear()
 	_intro_freed = false
-	_follow = bool(p.payload.get("bonus_triggered", false)) and not Settings.reduce_motion
 	_entry = p.bonus_entry
+	_follow = bool(p.payload.get("bonus_triggered", false)) and not Settings.reduce_motion and not _entry
 	_px = panel.position.x
 	_request()  # bez wczytania od pociągnięcia (np. wczytanie w trakcie) – dociąga synchronicznie
 	_load_frames()
@@ -385,14 +387,13 @@ func _stop() -> void:
 ## Dźwięk: narastanie (początek reel_bonus_trigger – trzy tyknięcia pod pierścienie zalążka), cisza przed strzałem,
 ## huk reel_big_shot (0,0 s pliku) we wbiciu napisu. Bez „Ogranicz ruch” – tylko huk.
 func _sounds() -> void:
-	if sfx == null:
+	if sfx == null or _entry:
 		return
 	var rm := Settings.reduce_motion
 	if not rm:
 		_cue(&"build", BUILDUP_AT, func(a: float) -> void: sfx.play("reel_bonus_trigger", a))
 		_cue(&"hush", BUILDUP_STOP, func(_a: float) -> void: sfx.stop("reel_bonus_trigger"))
-	# wejście w bonus: huk w wybuchu 2 (klatki uderzeniowe), nie we wbiciu napisu
-	_cue(&"huk", 0.0 if rm else (IMPACT_AT if _entry else SLAM_AT), func(a: float) -> void: sfx.play("reel_big_shot", a))
+	_cue(&"huk", 0.0 if rm else SLAM_AT, func(a: float) -> void: sfx.play("reel_big_shot", a))
 
 
 func _cue(key: StringName, at: float, f: Callable) -> void:
@@ -426,7 +427,7 @@ func _build(p: ReelPlay) -> void:
 		_imp.append(Vector3(l0 + CELL_AT + 0.03, SHAKE_LINE[0], SHAKE_LINE[1]))
 		_imp.append(Vector3(_arrive(sh), SHAKE_LINE[0], SHAKE_LINE[1]))
 	_imp.append(Vector3(fin, SHAKE_FIN[0], SHAKE_FIN[1]))
-	for i in FIN_DROPS:
+	for i in (0 if _entry else FIN_DROPS):
 		var u := float(i) / FIN_DROPS
 		_parts.spawn(_win_point(i + 500), fin + FIN_DROPS_S * u * u)
 
@@ -647,15 +648,11 @@ func _rm_fade() -> float:
 	return clampf(1.0 - (_t - _handoff()) / RM_FADE_S, 0.0, 1.0)
 
 
-## Przyciemnienie pola gry (alfa). Z bonusem trwa po pokazie i gaśnie w miarę wchodzenia komunikatu (komunikat
-## sam przejmuje przyciemnienie – ReelBonusBanner.dim).
+## Przyciemnienie pola gry (alfa); w wejściu w bonus robi je BonusStampEntry.
 func _dim() -> float:
-	if not _active:
+	if not _active or _entry:
 		return 0.0
 	var a := DIM_A * (1.0 if Settings.reduce_motion else minf(1.0, _t / DIM_IN_S))
-	if _follow and bonus != null and bonus.state != ReelBonus.St.IDLE:
-		var bd := bonus.banner.dim() if bonus.banner != null else 0.0
-		return minf(a, DIM_A * (1.0 - clampf(bd / ReelBonusTime.BANNER_DIM, 0.0, 1.0)))
 	if Settings.reduce_motion:
 		return a * _rm_fade()
 	var fin := _fin()
@@ -663,7 +660,7 @@ func _dim() -> float:
 
 
 func _draw_under() -> void:
-	if not _active:
+	if not _active or _entry:
 		return
 	var rm := Settings.reduce_motion
 	var dim := _dim()
@@ -675,12 +672,9 @@ func _draw_under() -> void:
 		_blit(_under, "wave", _frame("wave", wa), _place("wave") + Vector2(_px - SKETCH_PANEL_X, 0))
 	_parts.draw(_under, _t, false, _look)
 	if rm:
-		if not _entry:
-			_draw_static()
+		_draw_static()
 		return
 	_blit(_under, "seed", _frame("seed", _t - SEED_AT), _field(STAGE))
-	if _entry:
-		return  # wejście w bonus: po zalążku od razu wybuch 2 i karta (ReelBonusBanner)
 	var lc := _logo_c()
 	_draw_logo_rays(lc)
 	_draw_plate()
@@ -792,7 +786,7 @@ func _draw_pglow() -> void:
 
 
 func _glow_alpha() -> float:
-	if _entry:  # jeden błysk ramy w wybuchu 2
+	if _entry:  # jeden błysk ramy w uderzeniu
 		return GLOW_FIN * exp(-(_t - _fin()) / GLOW_TAU) if _t >= _fin() else 0.0
 	var peaks: Array[Vector2] = [Vector2(SLAM_AT, GLOW_SLAM), Vector2(_fin(), GLOW_FIN)]
 	for sh in _play.shows:
@@ -829,7 +823,7 @@ func _draw_pfx() -> void:
 				ReelCellShape.draw(_pfx, int(c), ReelCellShape.Part.FILL, Pal.BONE)
 	var fin2 := _fin()
 	_blit(_pfx, "window", _frame("window", _t - _start_for_hit("window", fin2)), _place("window"))
-	if _entry:  # wybuch 2: wybuch okna i jeden snop z iglic
+	if _entry:  # uderzenie stempla: wybuch okna i jeden snop z iglic
 		for side in 2:
 			_spire(side, _t - _start_for_hit("spire", fin2))
 		return
@@ -853,13 +847,10 @@ func _spire(side: int, a: float) -> void:
 
 
 func _draw_over() -> void:
-	if not _active:
+	if not _active or _entry:
 		return
 	_parts.draw(_over, _t, true, _look)
 	if Settings.reduce_motion:
-		return
-	if _entry:
-		_draw_entry_impact()
 		return
 	for sh in _play.shows:
 		_draw_comet(sh)
@@ -882,42 +873,6 @@ func _draw_over() -> void:
 			_over.draw_rect(_screen_rect(), _impact_bg[i] if i < _impact_bg.size() else Pal.VOID_DEEP)
 			_over.draw_texture_rect(tex, Rect2(_place("impact"), tex.get_size()
 				* UiAssets.display_scale(_id("impact"))), false)
-
-
-## Wybuch 2 wejścia w bonus: 2 klatki uderzeniowe na cały ekran jak w pokazie, ale bez napisu – kliny zbiegają się do
-## środka kadru Ostatecznej Próby, w miejscu napisu jego sylwetka (kl. 0: tło `bone`, kliny i kadr `void-deep`;
-## kl. 1 – odwrotnie),
-## potem krótki błysk `bone`; karta wyłania się z wybuchu w komunikacie (ReelBonusBanner.start_blast).
-func _draw_entry_impact() -> void:
-	var a := _t - IMPACT_AT
-	if a < 0.0:
-		return
-	if _t >= SLAM_AT:
-		var fl := float(FLASH_FIN[0]) * (1.0 - (_t - SLAM_AT) / float(FLASH_FIN[1]))
-		if fl > 0.0:
-			_over.draw_rect(_screen_rect(), Color(Pal.BONE, fl))
-		return
-	var i := mini(int(a * _fps("impact")), 1)
-	var bg := Pal.BONE if i == 0 else Pal.VOID_DEEP
-	var fg := Pal.VOID_DEEP if i == 0 else Pal.BONE
-	_over.draw_rect(_screen_rect(), bg)
-	var quad := _card_quad()
-	var c := (quad[0] + quad[2]) * 0.5
-	for k in ENTRY_WEDGES:
-		var ang := (float(k) + ReelBigShotParts.hash01(k, 41) * 0.8) / ENTRY_WEDGES * TAU
-		var w := lerpf(ENTRY_WEDGE_W.x, ENTRY_WEDGE_W.y, ReelBigShotParts.hash01(k, 42 + i))
-		var r0 := lerpf(ENTRY_WEDGE_R0.x, ENTRY_WEDGE_R0.y, ReelBigShotParts.hash01(k, 43 + i))
-		_over.draw_colored_polygon(PackedVector2Array([c + Vector2.from_angle(ang) * r0,
-			c + Vector2.from_angle(ang - w) * ENTRY_WEDGE_R1, c + Vector2.from_angle(ang + w) * ENTRY_WEDGE_R1]), fg)
-	_over.draw_colored_polygon(quad, fg)
-
-
-## Obrys kadru Ostatecznej Próby w spoczynku w układzie warstwy „nad” (zastępczo: prostokąt na środku pola gry).
-func _card_quad() -> PackedVector2Array:
-	if bonus != null and bonus.banner != null:
-		return _over.get_global_transform_with_canvas().affine_inverse() * bonus.banner.card_quad_canvas()
-	var r := Rect2(_field(STAGE) - ENTRY_CARD * 0.5, ENTRY_CARD)
-	return PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)])
 
 
 ## Prostokąt całego okna w układzie warstwy (z zapasem na wstrząs).

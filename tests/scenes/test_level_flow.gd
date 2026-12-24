@@ -1,5 +1,5 @@
-# Droga do poziomu na prawdziwym main.tscn (Grafik, 21.12.2026): start → teczki → druk → pieczątka →
-# wybór postaci (zawsze) → życie;
+# Droga do gry na prawdziwym main.tscn: start → wybór postaci → życie; teczki (poza drogą, `back_to_levels`) → druk →
+# pieczątka → wybór postaci;
 # powroty bez zawieszenia stanu; po życiu plansze postaci i Kręgu, dopiero potem podsumowanie.
 extends GutTest
 
@@ -48,10 +48,24 @@ func _do(id: String, params: Dictionary = {}) -> void:
 	assert_true(bool(GameAPI.decide({"id": id, "params": params}).get("ok", false)), id)
 
 
+func test_new_game_goes_straight_to_characters() -> void:
+	_do("next_life")
+	assert_eq(_router().current(), &"character_select", "bez teczek")
+	(_top() as CharacterSelectScreen)._begin()
+	assert_true(Run.is_alive)
+	assert_eq(_router().current(), &"cellar")
+
+
+## Teczki: z wyboru postaci (`back_to_levels`).
+func _open_levels() -> void:
+	_do("next_life")
+	_do("back_to_levels")
+
+
 func test_full_path_starts_chosen_level() -> void:
 	assert_eq(_router().current(), &"main_menu")
-	_do("next_life")
-	assert_eq(_router().current(), &"level_select", "teczki przed postacią")
+	_open_levels()
+	assert_eq(_router().current(), &"level_select")
 	var s := _top() as LevelSelectScreen
 	assert_eq(s._cases.size(), 9)
 	assert_null(s.find_child("Back", true, false), "bez przycisków")
@@ -162,19 +176,20 @@ func _act(s: LevelSelectScreen, action: StringName) -> void:
 
 func test_back_from_characters_and_from_folders() -> void:
 	_do("next_life")
-	_do("choose_level", {"circle": 1, "level": 1})
 	assert_eq(_router().current(), &"character_select")
 	var esc := InputEventAction.new()
 	esc.action = &"ui_cancel"
 	esc.pressed = true
 	_main._unhandled_input(esc)
-	assert_eq(_router().current(), &"level_select")
+	assert_eq(_router().current(), &"main_menu", "wstecz z postaci")
+	assert_true(GameAPI.main_menu_open)
+	_open_levels()
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LEVEL_SELECT)
 	(_top() as LevelSelectScreen)._back()
 	assert_eq(_router().current(), &"main_menu")
 	assert_true(GameAPI.main_menu_open, "logika wraca do stanu menu")
 	_do("next_life")
-	assert_eq(_router().current(), &"level_select")
+	assert_eq(_router().current(), &"character_select")
 
 
 func test_unlock_boards_before_summary() -> void:
@@ -196,13 +211,12 @@ func test_unlock_boards_before_summary() -> void:
 	assert_eq(_router().current(), &"circle_unlock")
 	var c := _top() as CircleUnlockScreen
 	assert_eq(int(c.args.get("circle", 0)), 2)
-	c._art.skip()
+	assert_not_null(c.get_node_or_null(^"Seal"))
 	c._continue()
 	assert_eq(_router().current(), &"life_summary")
-	_do("next_life")
+	_open_levels()
 	(_top() as LevelSelectScreen)._back()
 	assert_eq(_router().current(), &"life_summary", "wstecz z teczek po życiu")
 	assert_eq(str(GameAPI.snapshot()["screen"]), "life_summary", "logika też wraca do raportu")
 	_do("next_life")
-	_do("choose_level", {"circle": 1, "level": 1})
 	assert_eq(str((_top() as CharacterSelectScreen)._cur().get("id", "")), "butcher", "nowa postać zaznaczona")

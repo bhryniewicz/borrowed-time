@@ -11,8 +11,9 @@
 # `ReelGrid.play_finished`. Opcje: `skill` (domyślnie &"storm"), `avoid` (Array[Rect2], px ekranu – Maszyny),
 # `floor` (Control na posadzce pod Maszynami), `salt` (int, np. numer pociągnięcia), `machines` (Array[Dictionary]
 # {art: TextureRect, anim: UiAnim} – bryły do mokrego połysku / poświaty i przyspieszenia), `ash` (bool – deszcz
-# czarnego popiołu zamiast krwi). Nie blokuje myszy, nie zatrzymuje piasku, nie zna logiki.
-# Sygnały: `cast` (błysk), `struck(pos)` (uderzenia), `finished`. Dźwięk (AudioHub): `sfx_*` umiejętności.
+# czarnego popiołu zamiast krwi), `clock` (Rect2, px ekranu – tabliczka czasu, cel zegarków). Nie blokuje myszy, nie zatrzymuje piasku, nie zna logiki.
+# Sygnały: `cast` (błysk), `struck(pos)` (uderzenia), `time_paid(część)` (Nadgodziny – wołający
+# dolicza czas na zegarze), `finished`. Dźwięk (AudioHub): `sfx_*` umiejętności.
 # „Ogranicz ruch”: nieruchoma plansza – nazwa i stojący efekt; bez błysku, drżenia i fali.
 class_name ReelSkillFx
 extends CanvasLayer
@@ -20,6 +21,7 @@ extends CanvasLayer
 signal cast
 signal struck(pos: Vector2)
 signal finished
+signal time_paid(part: float)  # Nadgodziny: jaka część doliczanego czasu już doleciała do zegara (0…1, rośnie)
 
 const K := preload("res://scripts/ui/j4/reel_win_fx_kit.gd")
 const SHOWS := {
@@ -50,6 +52,7 @@ var _show: ReelSkillShow
 var _layers: Array[Control] = []  # warstwy bieżącej umiejętności
 var _over: Array[Control] = []  # z nich te nad pasem
 var _done := {}
+var _paid := 0.0
 var _light_rect: ColorRect
 var _fx: Control
 var _cell_view: Control
@@ -201,6 +204,7 @@ func play(grid: ReelGrid, cells: Array[int], name_key := "", options := {}) -> b
 		return false
 	if DisplayServer.get_name() == "headless":
 		cast.emit()
+		time_paid.emit(1.0)
 		finished.emit()
 		return true
 	prepare(StringName(options.get("skill", &"storm")))
@@ -209,6 +213,7 @@ func play(grid: ReelGrid, cells: Array[int], name_key := "", options := {}) -> b
 	_opts = options
 	_rm = Settings.reduce_motion
 	_done.clear()
+	_paid = 0.0
 	_show.tapes = ReelSkillTape.collect(_show.tape_ids())
 	_light_rect.material = _show.light_material()
 	_show.build()
@@ -229,7 +234,7 @@ func play(grid: ReelGrid, cells: Array[int], name_key := "", options := {}) -> b
 
 
 func _total() -> float:
-	return RM_FADE_S * 2.0 + RM_HOLD_S if _rm else _show.total()
+	return RM_FADE_S * 2.0 + _show.rm_hold_s if _rm else _show.total()
 
 
 func _process(delta: float) -> void:
@@ -241,10 +246,19 @@ func _process(delta: float) -> void:
 		cast.emit()
 	if not _rm:
 		_show.tick(map_time())
+	else:
+		_show.tick_still(_t)
 	if _t >= _total():
 		_end()
 		return
 	_apply()
+
+
+## Część czasu, która doleciała (rośnie do 1).
+func pay(part: float) -> void:
+	if part > _paid:
+		_paid = minf(part, 1.0)
+		time_paid.emit(_paid)
 
 
 static func _sfx(id: String) -> void:
@@ -260,6 +274,7 @@ func _once(id: StringName, at: float) -> bool:
 
 
 func _end() -> void:
+	pay(1.0)
 	_t = -1.0
 	visible = false
 	set_process(false)
@@ -290,7 +305,7 @@ func top_y() -> float:
 ## Obecność całości na końcu: 1 → 0 (przy „Ogranicz ruch” także wejście).
 func fade() -> float:
 	if _rm:
-		return minf(span(0.0, RM_FADE_S), 1.0 - span(RM_FADE_S + RM_HOLD_S, _total()))
+		return minf(span(0.0, RM_FADE_S), 1.0 - span(_total() - RM_FADE_S, _total()))
 	return 1.0 - K.smooth(span(_total() - _show.fade_s * 0.85, _total()))
 
 
@@ -421,15 +436,21 @@ func plate_y() -> float:
 	return y - (PLATE_Y - 60.0) * K.in_cubic(span(plate_out() + 0.08, plate_out() + 0.20))
 
 
+## Obecność nazwy przy „Ogranicz ruch”.
+func _still_plate() -> float:
+	var out := _show.rm_plate_s
+	return fade() * (1.0 if out <= 0.0 else 1.0 - span(out, out + RM_FADE_S))
+
+
 func plate_on() -> bool:
-	return _rm or (_t >= plate_in() and _t < plate_out() + 0.20)
+	return _still_plate() > 0.0 if _rm else _t >= plate_in() and _t < plate_out() + 0.20
 
 
 func _draw_band() -> void:
 	var h := PLATE_H * open()
 	if not plate_on() or h < 2.0:
 		return
-	var a := fade() if _rm else 1.0
+	var a := _still_plate() if _rm else 1.0
 	var w := field_w()
 	var y := plate_y()
 	var top := PackedVector2Array()
@@ -465,7 +486,7 @@ func _place_text(vp: Vector2) -> void:
 		return
 	var ts := _t - (plate_in() + 0.05)
 	var p := 1.0 if _rm else K.out_expo(ts / 0.16)
-	var a := fade() if _rm else clampf(ts / 0.04, 0.0, 1.0) * (1.0 - span(plate_out(), plate_out() + 0.10))
+	var a := _still_plate() if _rm else clampf(ts / 0.04, 0.0, 1.0) * (1.0 - span(plate_out(), plate_out() + 0.10))
 	var fit := minf(1.0, (field_w() - 460.0) / maxf(1.0, _title.letters().x))
 	_title.position = at + Vector2(0, 22)
 	_title.main_scale = fit * lerpf(2.1, 1.0, p)

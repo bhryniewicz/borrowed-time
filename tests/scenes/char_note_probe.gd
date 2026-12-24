@@ -1,21 +1,24 @@
 # Sonda karty pracownika: 5 postaci obok siebie w ×1 (CharInfoBody). Wypisuje
 # etykiety wychodzące poza swoje pole albo papier i nachodzące na siebie.
 # Użycie: xvfb-run … godot --rendering-driver opengl3 --path . \
-#   res://tests/scenes/char_note_probe.tscn -- --locale=pl|en --out=<plik.png>
+#   res://tests/scenes/char_note_probe.tscn -- --locale=pl|en --out=<plik.png> [--charges=<n>]
 extends Node
 
 const GAP := 24
-const BOTTOM := 592.0  # niżej oderwany brzeg papieru
+const BOTTOM := 540.0  # niżej oderwany brzeg papieru
 
 
 func _ready() -> void:
 	var out := ""
+	var charges := 0  # próba innej liczby ładunków
 	for a in OS.get_cmdline_user_args():
 		var v := a.get_slice("=", 1)
 		if a.begins_with("--locale="):
 			TranslationServer.set_locale(v)
 		elif a.begins_with("--out="):
 			out = v
+		elif a.begins_with("--charges="):
+			charges = int(v)
 	Settings.persist = false
 	Save.enabled = false
 	var chars := CharBits.characters(GameAPI.snapshot())
@@ -32,6 +35,9 @@ func _ready() -> void:
 		var card := CharInfoBody.card()
 		card.position = Vector2(GAP + step * i, GAP)
 		vp.add_child(card)
+		if charges > 0:
+			chars[i] = (chars[i] as Dictionary).duplicate(true)
+			chars[i]["class_power"]["max"] = charges
 		CharInfoBody.fill(CharInfoBody.body_of(card), chars[i])
 	for i in 6:
 		await get_tree().process_frame

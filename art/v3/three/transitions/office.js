@@ -230,8 +230,10 @@ export function rig({ exposure = 1.2, keyPos = [-8, 11, 15], keyInt = 4.2, domeI
       },
       data() {
         homs = [];
-        for (let i = 0; i <= frames * SUB; i++) { const st = pose(i / SUB); homs.push([...hom(), st.k, st.warp ? 1 : 0]); }
-        return { sub: SUB, homs };
+        const fog = [];                       // tylko brama: droga kamery w mgle (oktawy) dla paint.py
+        for (let i = 0; i <= frames * SUB; i++) { const st = pose(i / SUB); homs.push([...hom(), st.k, st.warp ? 1 : 0]);
+          if (st.fog !== undefined) fog.push(st.fog); }
+        return fog.length ? { sub: SUB, homs, fog } : { sub: SUB, homs };
       },
     };
   }

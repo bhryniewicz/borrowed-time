@@ -12,8 +12,9 @@
 # why_disabled, cost, preview).
 # Akcje tylko `GameAPI.decide`. Nic nie liczy.
 # Odświeżanie: zdarzenia EventBus (`TabBits.EVENTS`); co LIVE_S sam postęp warzących się komór.
-# Klik w gotowe naczynie od razu uruchamia maszynę losującą na automacie (AlembicDistillFlow, autor 24.12.2026):
-# kryształ, potem bierz albo destyluj dalej. W tym czasie widok naczynia stoi – inaczej zdradziłby wynik przed bębnem.
+# Klik w gotowe naczynie zamienia prawy panel w maszynę losującą (AlembicDistillFlow, autor 24.12.2026): przejście
+# przez zieleń, kryształ, potem bierz albo destyluj dalej. W tym czasie widok naczynia stoi –
+# inaczej zdradziłby wynik przed bębnem.
 # Ruch: otwarcie komory (AlembicUnlock), wydobycie jak wygrana na automacie (AlembicWinFx – przy samym naczyniu, potem
 # przelot do magazynu); „Ogranicz ruch” – bez nich.
 # API (kontrakt zakładki PanelTabs): `setup(args)` (przed add_child), sygnały `close_requested` (Esc / `close()` –
@@ -30,9 +31,11 @@ const CHAMBERS := 3
 const ROMAN: Array[String] = ["I", "II", "III"]
 ## kocioł → indeks przegrody w alembic-room.json (slots: lewa, środek, prawa)
 const SLOT_OF: Array[int] = [1, 0, 2]
-const STORE_M := 24.0  # magazyn: odstęp od prawej krawędzi pola; w pionie stoi na osi sztandaru
+const STORE_M := 24.0  # magazyn: odstęp od prawej krawędzi pola; górna krawędź na linii tkaniny sztandaru
 const LIVE_S := 0.25
 const SND_BUBBLE := "alembic_bubble_loop"  # bulgot w tle – cały czas na tym ekranie (głośność, wyciszenie: audio.json)
+
+static var _cloth_top := -1.0
 
 var _field: Control
 var _stage: Control  # scena przesuwana przy wstrząsie
@@ -49,6 +52,7 @@ var _dirty := false
 var _unlock: AlembicUnlock = null
 var _flow: AlembicDistillFlow = null
 var _flow_idx := -1
+var _tapes := ReelBonusFrames.new()  # taśmy przemiany panelu – wczytywane w tle, gdy naczynie jest gotowe
 var _shake := 0.0
 var _shake_t := 0.0
 
@@ -211,6 +215,8 @@ func refresh() -> void:
 		return
 	_read()
 	_fill_store()
+	if _chambers.any(func(ch: Dictionary) -> bool: return ch["state"] == "ready"):
+		_tapes.request(AlembicDistillPanel.TAPES)
 	for ch: Dictionary in _chambers:
 		# w trakcie otwierania przegrody widok zmienia dopiero koniec animacji; w trakcie wydobycia – samo wydobycie
 		if _unlock == null and not _held(int(ch["idx"])):
@@ -231,8 +237,18 @@ func _fill_store() -> void:
 	for key in results:
 		counts[key] = Run.crystal_count(StringName(key))
 	_store.fill(results, counts)
-	var axis := _banner.position.y + _banner.cloth_height() * 0.5
-	_store.position = Vector2(_field.size.x - STORE_M - _store.size.x, axis - _store.size.y * 0.5).round()
+	_store.position = Vector2(_field.size.x - STORE_M - _store.size.x, _banner.position.y + cloth_top()).round()
+
+
+## Górna krawędź widocznej tkaniny sztandaru (px ekranu od jego pozycji; grafika ma nad nią przezroczysty zapas).
+static func cloth_top() -> float:
+	if _cloth_top < 0.0:
+		_cloth_top = 0.0
+		if UiAssets.has(ScreenBanner.ID_MID):
+			var img := UiAssets.texture(ScreenBanner.ID_MID).get_image()
+			if img != null and not img.is_empty():
+				_cloth_top = roundf(img.get_used_rect().position.y * ScreenBanner.SCALE)
+	return _cloth_top
 
 
 func _add_crystal(to: Array[String], id: String) -> void:
@@ -299,7 +315,7 @@ func _distill(idx: int) -> void:
 		return
 	_flow_idx = idx
 	_flow = AlembicDistillFlow.new()
-	_flow.setup(_slots[idx], _store, _store.keys(), _field.get_global_rect().end.x)
+	_flow.setup(_slots[idx], _store, _store.keys(), _field.get_global_rect().end.x, _tapes)
 	add_child(_flow)
 	_flow.emptied.connect(func() -> void:
 		_flow_idx = -1

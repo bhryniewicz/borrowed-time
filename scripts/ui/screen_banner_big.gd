@@ -1,7 +1,6 @@
-# ScreenBannerBig – duży sztandar z imieniem postaci (wybór i odblokowanie postaci; decyzje autora 23.12.2026): ta
-# sama tkanina co ScreenBanner w powiększeniu ×3 Nearest (celowo rozpikselowana), pas tkaniny dopasowany długością do
-# imienia (najmniej MIN_CLOTH), wielki napis Grenze Gotisch rysowany literami w natywnej rozdzielczości (ostry). Inne
-# ekrany używają zwykłego ScreenBanner.
+# ScreenBannerBig – duży sztandar z imieniem postaci (wybór i odblokowanie postaci; decyzje autora 23–24.12.2026): ta
+# sama malowana tkanina co ScreenBanner, w skali ×3 (plik 1:1), pas dopasowany długością do imienia (najmniej
+# MIN_CLOTH), wielki napis Grenze Gotisch rysowany literami. Inne ekrany używają zwykłego ScreenBanner.
 # Wejście `play_in()`: wjeżdża z lewej z przeciągnięciem i falą materiału, napis litera po literze; zejście
 # `play_out()`: wyjeżdża w lewo. Zmiana imienia na wiszącym sztandarze – `swap_title(key, dir)`: stare litery
 # zdmuchuje w stronę ruchu, nowe wpadają z drugiej strony, tkanina naciąga się do nowej długości.
@@ -25,15 +24,13 @@ const MIN_CLOTH := 330.0  # najkrótszy pas tkaniny (px ekranu, bez końca)
 const OUTLINE := 16
 const TEXT_SHADOW := Vector2(0, 8)
 const CLOTH_SHADOW := Vector2(0, 12)
-const STRIP := 4  # szerokość paska tkaniny (px grafiki)
-const SEAM := 20  # tyle kolumn pasa przechodzi płynnie w koniec sztandaru (px grafiki)
 const OUT_S := 0.14
 const FADE_S := 0.12
 const IN_S := 0.44
 const SLIDE_S := 0.2
 const STRETCH := 42.0  # przeciągnięcie czubka
 const RIPPLE := 13.0
-const RIPPLE_FPS := 20.0
+const RIPPLE_SPEED := 34.0
 const TYPE_AT := 0.1  # pierwsza litera
 const TYPE_STEP := 0.022
 const SWAP_S := 0.56
@@ -76,7 +73,6 @@ static func attach_big(parent: Node, key: String) -> ScreenBannerBig:
 func _ready() -> void:
 	super()
 	position = Vector2(0, BIG_TOP)
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_label.visible = false
 
 
@@ -118,7 +114,6 @@ func busy() -> bool:
 
 
 func _process(delta: float) -> void:
-	super(delta)
 	if busy():
 		_step(delta)
 
@@ -141,9 +136,9 @@ func _step(delta: float) -> void:
 func _relayout() -> void:
 	if _label == null:
 		return
-	var font := title_font()
+	var font := BannerCloth.font()
 	var text := _label.text
-	var room := (_mid.get_width() * sc if _mid != null else INF) - (BIG_PAD_L + BIG_PAD_R) * _k()
+	var room := BannerCloth.MID_MAX * sc - (BIG_PAD_L + BIG_PAD_R) * _k()
 	_fs = roundi(BIG_FONT * _k())
 	while _fs > BIG_FONT_MIN * _k() and _width(font, text) > room:
 		_fs -= 2
@@ -156,8 +151,7 @@ func _relayout() -> void:
 		_char_w.append(w)
 		_char_x.append(BIG_PAD_L * _k() + _width(font, text.left(i + 1)) - w)  # z kerningiem
 	_mid_w = ceili(maxf(MIN_CLOTH * _k(), _width(font, text) + (BIG_PAD_L + BIG_PAD_R) * _k()) / sc)
-	if _mid != null:
-		_mid_w = mini(_mid_w, _mid.get_width())
+	_mid_w = mini(_mid_w, BannerCloth.MID_MAX)
 	_base_y = roundf((_big_h() + CAP_H * _fs) * 0.5)
 	size = Vector2(_len() * sc, _big_h() + CLOTH_SHADOW.y * _k())
 	custom_minimum_size = size
@@ -174,12 +168,12 @@ func _width(font: Font, t: String) -> float:
 
 
 func _big_h() -> float:
-	return (_mid.get_height() if _mid != null else 57) * sc
+	return BannerCloth.HEIGHT * sc
 
 
 ## Długość całego sztandaru (px grafiki).
 func _len() -> int:
-	return _cloth_w() + (_tail.get_width() if _tail != null else 62)
+	return _cloth_w() + BannerCloth.TAIL
 
 
 ## Bieżąca długość pasa tkaniny (px grafiki) – w trakcie zmiany imienia naciąga się z lekkim przerzutem.
@@ -187,8 +181,7 @@ func _cloth_w() -> int:
 	if _mode != Mode.SWAP:
 		return _mid_w
 	var k := _ease_back((_at - CLOTH_AT) / CLOTH_S)
-	var w := roundi(lerpf(_old_cloth, _mid_w, k))
-	return mini(w, _mid.get_width()) if _mid != null else w
+	return mini(roundi(lerpf(_old_cloth, _mid_w, k)), BannerCloth.MID_MAX)
 
 
 # --- ruch ---
@@ -216,18 +209,11 @@ func _shown() -> float:
 	return _ease_out(_at / SLIDE_S)
 
 
-## Przesunięcie (px ekranu, w pionie skokami piksela grafiki) kolumny `gx` (px grafiki).
+## Przesunięcie (px ekranu) kolumny `gx` (px grafiki); w spoczynku tkanina stoi.
 func _shift(gx: float) -> Vector2:
-	if Settings.reduce_motion:
+	if Settings.reduce_motion or not busy():
 		return Vector2.ZERO
-	var out := Vector2.ZERO
-	var cloth := _cloth_w()
-	if gx > cloth:  # spoczynek: czubek lekko wiewa
-		var tip := (gx - cloth) / float(_len() - cloth)
-		out.y = sin(float(_phase) * 0.9 - (gx - cloth) * 0.12) * sc * 1.3 * tip * tip
-	if busy():
-		out += _drag(clampf(gx / float(_len()), 0.0, 1.0))
-	return Vector2(roundf(out.x), roundf(out.y / sc) * sc)
+	return _drag(clampf(gx / float(_len()), 0.0, 1.0))
 
 
 ## Wjazd / wyjazd kolumny na `k` (0 – lewa krawędź, 1 – czubek): przeciągnięcie i gasnąca fala materiału.
@@ -236,10 +222,10 @@ func _drag(k: float) -> Vector2:
 	if _mode == Mode.IN:
 		var left := 1.0 - _at / IN_S
 		out.x += STRETCH * k * sin(PI * clampf((_at - SLIDE_S * 0.6) / 0.24, 0.0, 1.0))
-		out.y = sin(k * 8.0 - floorf(_at * RIPPLE_FPS) * 1.7) * RIPPLE * left * (0.25 + 0.75 * k)
+		out.y = sin(k * 8.0 - _at * RIPPLE_SPEED) * RIPPLE * left * (0.25 + 0.75 * k)
 	elif _mode == Mode.SWAP:  # fala biegnie w stronę ruchu
 		var fade := sin(PI * sqrt(clampf(_at / SWAP_S, 0.0, 1.0)))
-		out.y = sin(k * 7.0 + _dir * floorf(_at * RIPPLE_FPS) * 1.7) * SWAP_RIPPLE * fade * (0.15 + 0.85 * k)
+		out.y = sin(k * 7.0 + _dir * _at * RIPPLE_SPEED) * SWAP_RIPPLE * fade * (0.15 + 0.85 * k)
 	return out
 
 
@@ -274,34 +260,11 @@ func _draw() -> void:
 	for pass_i in 2:  # 0 – cień na ścianie, 1 – tkanina
 		var off := CLOTH_SHADOW * _k() if pass_i == 0 else Vector2.ZERO
 		var col := Color(Pal.INK, SHADOW_A) if pass_i == 0 else Color.WHITE
-		_strips(_mid, 0, _cloth_w(), off, col)
-		_strips(_tail, _cloth_w(), _len(), off, col)
-	_seam()
-	_draw_text()
-
-
-## Pas urywa się w dowolnym miejscu tkaniny – lustrzany początek końcówki narasta przed łączeniem i kryje szew.
-func _seam() -> void:
-	if _tail == null:
-		return
-	for j in SEAM:
-		var x := _cloth_w() - 1 - j
-		var s0 := _shift(x)
-		var dst := Rect2(Vector2(x * sc, 0) + s0, Vector2(sc + _shift(x + 1).x - s0.x, _big_h()))
-		draw_texture_rect_region(_tail, dst, Rect2(j, 0, 1, _tail.get_height()),
-			Color(Color.WHITE, 1.0 - float(j) / SEAM))
-
-
-## Paski tkaniny `tex` od `a` do `b` (px grafiki).
-func _strips(tex: Texture2D, a: int, b: int, off: Vector2, col: Color) -> void:
-	for x in range(a, b, STRIP):
-		var w := mini(STRIP, b - x)
-		var s0 := _shift(x)
-		var dst := Rect2(Vector2(x * sc, 0) + s0 + off, Vector2(w * sc + _shift(x + w).x - s0.x, _big_h()))
-		if tex != null:
-			draw_texture_rect_region(tex, dst, Rect2(x - a, 0, w, tex.get_height()), col)
+		if busy() and not Settings.reduce_motion:
+			BannerCloth.draw_shifted(self, _len(), sc, off, col, _shift)
 		else:
-			draw_rect(dst.grow_individual(0, -15, 0, -15), Pal.SCAB * col)
+			BannerCloth.draw(self, _len(), sc, off, col)
+	_draw_text()
 
 
 func _draw_text() -> void:
@@ -326,7 +289,7 @@ func _draw_text() -> void:
 
 ## Litery warstwami (cień, obrys, litera), żeby obrys nie wchodził na sąsiada.
 func _draw_letters(chars: PackedStringArray, at: PackedVector2Array, alpha: PackedFloat32Array) -> void:
-	var font := title_font()
+	var font := BannerCloth.font()
 	for pass_i in 3:
 		for i in chars.size():
 			var a := alpha[i]

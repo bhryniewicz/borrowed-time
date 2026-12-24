@@ -123,7 +123,7 @@ def desk():
 
 def cloth(h, w, seed):
     """Oprawa w barwie sztandaru ekranu (ScreenBanner): średnia i rozrzut z jego tkaniny."""
-    flag = np.asarray(Image.open(os.path.join(REPO, "assets/ui/banner/flag-mid.png")).convert("RGBA"), np.float32) / 255
+    flag = np.asarray(Image.open(os.path.join(REPO, "art/v3/src/banner/flag-mid.png")).convert("RGBA"), np.float32) / 255
     px = flag[flag[..., 3] > 0.8][:, :3]
     lo, hi = np.percentile(px, 4, axis=0), np.percentile(px, 96, axis=0) * 1.1
     n = 0.75 * noise(h, w, 60, seed, 5) + 0.25 * cv2.resize(noise(h, w // 14 + 2, 3, seed + 9), (w, h))

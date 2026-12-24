@@ -10,7 +10,9 @@ extends Node
 const MAIN := preload("res://scenes/main/main.tscn")
 const THINK_S := 0.8
 const MOVE_S := 0.45
+const LOOK_S := 0.8  # chwila Piwnicy przed wejściem w zakładkę
 const TAIL_S := 1.6
+const SHEET_K := 3.0
 
 var _script: PackedStringArray = []
 var _start := &"quartz"
@@ -64,7 +66,7 @@ func _run() -> void:
 	Run.crystals = {&"quartz": 2, &"garnet": 1}
 	_make_cursor()
 	var panel := get_tree().root.find_children("*", "SidePanelJ4", true, false)[0] as SidePanelJ4
-	await _wait(0.3)
+	await _wait(LOOK_S)
 	panel.tabs().open(&"alembic")
 	var slot := get_tree().root.find_child("Chamber_0", true, false) as AlembicSlot
 	while slot._state() != "ready":
@@ -126,15 +128,17 @@ func _sheet() -> void:
 	RenderingServer.set_default_clear_color(Pal.VOID)
 	for i in 4:
 		var row := AlembicDistillKeys.new()
-		row.scale = Vector2.ONE * 3.0
-		row.position = Vector2(560, 130 + 250 * i) - Vector2(0, AlembicDistillKeys.KEY_AT[0].y * 3.0)
+		row.scale = Vector2.ONE * SHEET_K
+		row.position = Vector2(1080, 135 + 270 * i) - Vector2(0, AlembicDistillKeys.KEY_AT[0].y * SHEET_K)
+		row.position.x -= AlembicDistillKeys.KEY_AT[0].x * SHEET_K
 		add_child(row)
 		for id: String in AlembicDistillKeys.IDS:
 			var pad := row.key(id)
 			pad.on = i < 3
 			pad.lit = i == 1 or i == 2
 			if i == 2:
-				pad._face.position.y = AlembicDistillKeys.PRESS_PX
+				pad._down = 1e9
+			pad._look()
 
 
 func _on_finished(result: String) -> void:

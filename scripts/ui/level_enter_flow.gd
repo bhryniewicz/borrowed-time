@@ -1,19 +1,15 @@
-# LevelEnterFlow – spina wybór poziomu (przed wyborem postaci): teczki Kręgów i klik w druk (LevelSelectScreen) →
+# LevelEnterFlow – spina wybór poziomu; od 24.12.2026 poza drogą do gry (Nowa gra → postać → życie), wejście
+# tylko z wyboru postaci akcją `back_to_levels`: teczki Kręgów i klik w druk (LevelSelectScreen) →
 # pieczątka wejścia (LevelEnterStamp: druk naprzód → uderzenie → czerń) → `choose_level {circle, level}` pod czernią →
 # rozjaśnienie na wyborze postaci.
 # `attach(main)` w main.gd; ekran rozpoznaje po `screen_changed` routera. Decyzja idzie dopiero po animacji, raz –
 # ekran sam blokuje wejście po zatwierdzeniu druku (`release()`, gdy logika odmówi).
-# Wybór postaci → gra: przejście SceneTransition3D (gra je CharacterSelectScreen), rodzaj daje `passage_kind()`: zwykle
-# stempel, a przy zjeździe na głębszy poziom niż ostatnio grany w tej sesji – brama lochu.
 # Dane ekranu: `levels()` = `GameAPI.snapshot().levels`.
 class_name LevelEnterFlow
 extends Node
 
 const SCREEN := &"level_select"
 const SETTLE_FRAMES := 2  # klatki czerni po podmianie ekranu – wybór postaci ma już pełny układ
-
-## Ostatnio rozpoczęty poziom {circle, level} w tej sesji ({} – jeszcze żaden).
-static var last_started: Dictionary = {}
 
 var _main: Node
 
@@ -28,21 +24,6 @@ static func attach(main: Node) -> LevelEnterFlow:
 
 static func levels() -> Dictionary:
 	return GameAPI.snapshot().get("levels", {})
-
-
-## Przejście do gry po wyborze postaci: `portcullis`, gdy wybrany poziom leży głębiej niż ostatnio grany, inaczej
-## `stamp`.
-static func passage_kind() -> StringName:
-	var to: Dictionary = (GameAPI.snapshot().get("start_flow", {}) as Dictionary).get("selected", {})
-	if last_started.is_empty() or not _deeper(to, last_started):
-		return SceneTransition3D.STAMP
-	return SceneTransition3D.PORTCULLIS
-
-
-static func _deeper(a: Dictionary, b: Dictionary) -> bool:
-	var ca := int(a.get("circle", 0))
-	var cb := int(b.get("circle", 0))
-	return ca > cb or (ca == cb and int(a.get("level", 0)) > int(b.get("level", 0)))
 
 
 ## Wejście w Krąg (`circle` – wpis `levels().circles[]`): logika zapisuje je raz (`circle_seen`).
@@ -73,7 +54,6 @@ static func _decide_listed(id: StringName, params: Dictionary) -> void:
 
 func _ready() -> void:
 	EventBus.screen_changed.connect(_on_screen_changed)
-	EventBus.level_selected.connect(func(p: Dictionary) -> void: last_started = p.duplicate())
 
 
 func _on_screen_changed(p: Dictionary) -> void:

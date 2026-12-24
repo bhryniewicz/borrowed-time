@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ZNAKI STEMPLA WEJŚCIA W BONUS (makieta, 25.12.2026) – rodzina A z gen_stamp_signs.py: ramka 2,06:1 + piktogram, bez słów.
+"""ZNAKI STEMPLA WEJŚCIA W BONUS (25.12.2026; w grze tylko `drum`, reszta to odrzucone propozycje) – rodzina A z gen_stamp_signs.py: ramka 2,06:1 + piktogram, bez słów.
 
   drum    wielki bęben: jedno okno z czaszką między dwiema wskazówkami (dokładnie to, w co zamienia się automat),
   crown   czaszka w koronie z rogami (rekord × czaszki, które wyzwalają bonus),
@@ -7,8 +7,9 @@
   three   trzy czaszki, środkowa największa (układ, który wyzwala bonus).
 Wyjście: assets/ui/bonus_entry/bonus_stamp_<znak>.png (960×474, tusz na ciemne tło), sam znak bez ramki
   bonus_mark_drum.png (700×420) i maska do pieczęci lakowej art/v3/three/bonus_entry/seal_mask.png.
-Użycie: python3 art/v3/gen_bonus_signs.py
+Użycie: python3 art/v3/gen_bonus_signs.py [--all]   (bez --all tylko odcisk z gry)
 """
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -98,10 +99,13 @@ def to_im(rgb, al):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for i, (n, pic) in enumerate(SIGNS.items()):
+    every = "--all" in sys.argv
+    for n, pic in (SIGNS if every else {"drum": SIGNS["drum"]}).items():
         g.sign_mask = lambda W, H, box, p=pic: s.mask_a(p, W, H, box)
         to_im(*g.imprint(960, 474, (7, 7, 953, 467), True, 85, g.INK_DARK, 0.7)).save(OUT / f"bonus_stamp_{n}.png", optimize=True)
         print(n)
+    if not every:
+        return
     g.sign_mask = lambda W, H, box: s.fit(drum(), W, H, box)  # wariant C: wypalony bęben bez ramki
     to_im(*g.imprint(700, 420, (20, 20, 680, 400), False, 85, g.INK_DARK, 0.7)).save(OUT / "bonus_mark_drum.png", optimize=True)
     m = s.fit(crown(), 1024, 1024, (212, 212, 812, 812))

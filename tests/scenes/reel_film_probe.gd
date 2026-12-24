@@ -62,8 +62,6 @@ func _ready() -> void:
 			_pick = v
 		elif a == "--rm":
 			Settings.reduce_motion = true
-		elif a.begins_with("--trial-layout="):  # układ planszy Próby (TrialTitle.IDS), domyślnie „inter”
-			ReelBonusBanner.layout_id = v
 		elif a.begins_with("--override="):  # balans w pamięci, np. --override=reels.symbols.seal.weight=40
 			var kv := a.trim_prefix("--override=")
 			var parsed: Variant = JSON.parse_string(kv.get_slice("=", 1))

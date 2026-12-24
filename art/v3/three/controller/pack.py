@@ -58,7 +58,7 @@ def pack(files, name, width):
             x, y, row = 0, y + row + 2, 0
         pos[i] = (x, y)
         x, row = x + w + 2, max(row, h)
-    sheet = Image.new("RGBA", (width, y + row))
+    sheet = Image.new("RGBA", (width, (y + row + 3) // 4 * 4))  # bloki BC7: 4 px
     for i, (im, _b, _s) in enumerate(ims):
         sheet.paste(im, pos[i])
     f = OUT / f"{name}.webp"

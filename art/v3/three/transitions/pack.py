@@ -40,7 +40,7 @@ def main():
         shade, name = sorted(src.glob("shade_*.png")), f"transition_{kind}"
         d = json.loads((src / "data.json").read_text())
         n = (len(d["homs"]) - 1) // d["sub"]
-        cols = 6
+        cols = 4 if kind == "portcullis" else 6      # 44 klatki = pełna siatka 4 × 11
         sheet(rgb[:n], "RGB", cols).save(OUT / f"{name}.webp", quality=84, method=6)
         sheet(shade[:n], "RGB", cols).save(OUT / f"{name}_shade.webp", quality=80, method=6)
         st = Image.new("RGB", (3840, 1080 * (len(rgb) - n)))

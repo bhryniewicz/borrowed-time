@@ -1,6 +1,6 @@
 // Pusty bęben destylacji (8 płaskich pól, w oknie widać jedno wielkie) na jeden krok obrotu: PHASES klatek co
-// 45° / PHASES. Dwa odlewy pól: `drum_win` – mosiądz i zielone szkło (alembik), `drum_lose` – osmolone, popękane
-// żelazo (X). Znaki dokłada shader w grze.
+// 45° / PHASES. Pola to kamienne tabliczki jak kafle magazynu (autor 24.12.2026): `drum_win` – pusta tabliczka, kryształ
+// dokłada shader w grze; `drum_lose` – tabliczka pęknięta, z wykutym krwawym krzyżem.
 import * as THREE from 'three';
 import { accumulate, toPng } from '/transitions/common.js';
 import { FIELDS, STEP, HALF, at, clamp, fbm3, noise3, metal, rivet, shadows, smooth, studio } from './kit.js';
@@ -22,32 +22,41 @@ function crack(x, y) {
   return b - a;
 }
 
+const TW = 86 / 235, TH = 93 / 235, CUT = 21 / 235;  // połowy tabliczki i ścięty róg (proporcje kafla magazynu)
+
+/** Krzyż wykuty w tabliczce: odległość do osi ramion (ujemna = w bruździe). */
+function cross(x, s) {
+  const u = (x + s) * 0.7071, v = (x - s) * 0.7071, L = 0.245, w = 0.043;
+  const arm = (a, b) => Math.max(Math.abs(b) - w * (1.05 - 0.45 * Math.abs(a) / L), Math.abs(a) - L);
+  return Math.min(arm(u, v), arm(v, u));
+}
+
 function relief(x, s, win) {
-  const n = fbm3(x * 9 + 3, s * 9 + 7, 1, 4), m = fbm3(x * 38, s * 38, 9, 3);
-  const bx = HW - 0.006, by = HALF - 0.04, cut = 0.07, ax = Math.abs(x), as = Math.abs(s);
-  const d = Math.min(bx - ax, by - as, (bx - ax + by - as - cut) * 0.7071), wF = 0.046;
-  if (d < 0) return { h: -0.012 + (m - 0.5) * 0.01, c: mix(hex(0x1a1920), hex(0x36343f), n), me: 0.7, ro: 0.65 };
-  if (d < wF) {
-    const u = d / wF, h = 0.034 * smooth(0, 0.25, u) * (1 - smooth(0.72, 1, u)) + 0.006;
-    const groove = smooth(0.08, 0.16, Math.abs(u - 0.5) * 2 - 0.1) * 0.004;
-    if (win) return { h: h + groove, c: mix(hex(0x5b3d28), hex(0xe2bc84), clamp(0.25 + h * 20 + (n - 0.5) * 0.8)), me: 1, ro: 0.28 + 0.25 * m };
-    return { h: h + (m - 0.5) * 0.005 + groove, c: mix(hex(0x2a2730), hex(0x746c74), clamp(n * 1.6 - 0.3)), me: 0.85, ro: 0.45 + 0.2 * m };
+  const n = fbm3(x * 9 + 3, s * 9 + 7, 1, 4), m = fbm3(x * 38, s * 38, 9, 3), ax = Math.abs(x), as = Math.abs(s);
+  const chip = smooth(0.56, 0.78, fbm3(x * 11 + 9, s * 11, 6, 3)) * 0.018;
+  const d = Math.min(TW - ax, TH - as, (TW - ax + TH - as - CUT) * 0.7071) - chip;
+  if (d < 0) {  // podkład bębna: ciemne żelazo z dwiema szynami
+    const rail = smooth(0.016, 0.008, Math.abs(ax - 0.435));
+    return { h: -0.055 + rail * 0.03 + (m - 0.5) * 0.008, c: mix(mix(hex(0x121116), hex(0x2a2832), n), hex(0x5d5a68), rail * 0.8), me: 0.6 + 0.4 * rail, ro: 0.6 - 0.2 * rail };
   }
-  const e = smooth(0, 0.05, d - wF);
-  if (win) {  // szkło nad zielonym żarem: krąg destylacji wyryty dookoła znaku
-    const r = Math.hypot(x, s), ring = Math.max(1 - Math.abs(r - 0.345) * 160, 1 - Math.abs(r - 0.322) * 200, 0);
-    const g = Math.exp(-r * r * 9);
-    const c = mix(hex(0x10241a), hex(0x3f7d49), clamp(g * 0.95 + (n - 0.5) * 0.5));
-    return { h: -0.02 - ring * 0.004 + (n - 0.5) * 0.004, c: mix(mix(hex(0x0b1512), c, e), hex(0x8fd694), ring * 0.4), me: 0.1, ro: 0.3 + 0.25 * m };
-  }
-  const cr = 1 - smooth(0.0, 0.055, crack(x * 5 + n * 0.9, s * 5 + m * 0.4));
-  const soot = Math.exp(-(x * x + s * s) * 8), rust = smooth(0.55, 0.75, fbm3(x * 6 + 40, s * 6, 2, 4));
-  const c = mix(mix(hex(0x34313b), hex(0x17161b), clamp(soot + (n - 0.5))), hex(0x5e2a22), rust * 0.55);
-  return { h: -0.02 - cr * 0.012 + (m - 0.5) * 0.006 + (n - 0.5) * 0.008, c: mix(mix(hex(0x131217), c, e), hex(0x060507), cr * 0.8), me: 0.35, ro: 0.72 };
+  const lip = smooth(0, 0.022, d), rim = lip * (1 - smooth(0.026, 0.036, d)), pit = smooth(0.70, 0.80, fbm3(x * 26, s * 26, 4, 2));
+  let h = -0.045 + 0.055 * lip + rim * 0.004 + (n - 0.5) * 0.004 + (m - 0.5) * 0.0025 - pit * 0.003;
+  let c = mix(hex(0x3a3a48), hex(0x545468), clamp((n - 0.3) * 1.5));
+  c = mix(c, hex(0x7f7f92), rim * 0.6);
+  c = mix(c, hex(0x1a191f), pit * 0.3);
+  if (win) return { h, c, me: 0, ro: 0.92 };
+  // tabliczka porażki: pęknięta, z krwawym krzyżem wykutym w kamieniu
+  const cr = 1 - smooth(0.0, 0.05, crack(x * 3.4 + n * 0.8 + 2, s * 3.4 + m * 0.3));
+  h -= cr * 0.014;
+  c = mix(mix(c, hex(0x26252e), 0.35), hex(0x08070a), cr * 0.85);
+  const q = cross(x, s) + (m - 0.5) * 0.012, cut = smooth(0.006, -0.022, q), stain = smooth(0.05, 0.0, q) * (0.25 + 0.5 * n);
+  h -= cut * 0.03;
+  c = mix(mix(c, hex(0x4a1012), stain), mix(hex(0x8a1212), hex(0xd01c1c), clamp(n * 1.5 - 0.2)), cut);
+  return { h, c, me: 0, ro: 0.92 - 0.25 * cut };
 }
 
 function facet(win) {
-  const nx = 260, ny = 216, g = new THREE.PlaneGeometry(HW * 2, HALF * 2, nx, ny), p = g.attributes.position;
+  const nx = 300, ny = 248, g = new THREE.PlaneGeometry(HW * 2, HALF * 2, nx, ny), p = g.attributes.position;
   const col = new Float32Array(p.count * 3), mr = new Uint8Array(p.count * 4);
   for (let i = 0; i < p.count; i++) {
     const f = relief(p.getX(i), p.getY(i), win);
@@ -62,8 +71,6 @@ function facet(win) {
   const grp = new THREE.Group();
   grp.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 1,
     roughnessMap: t, metalnessMap: t, envMapIntensity: win ? 1.15 : 0.9 })));
-  const cx = HW - 0.075, cy = HALF - 0.108;
-  for (const sx of [-1, 1]) for (const sy of [-1, 1]) grp.add(at(rivet(win ? 0.02 : 0.024, win ? 'brass' : 'iron'), sx * cx, sy * cy, 0.0));
   return grp;
 }
 
@@ -74,7 +81,7 @@ function rib(win) {  // wałek na złączu pól z obejmami
   g.add(metal(new THREE.LatheGeometry(pts, 24).rotateZ(Math.PI / 2), 'iron', 0.002));
   for (const x of [-0.42, -0.14, 0.14, 0.42]) {
     g.add(at(metal(new THREE.CylinderGeometry(0.042, 0.042, 0.05, 24).rotateZ(Math.PI / 2), 'iron', 0), x, 0, 0));
-    for (const s of [-1, 1]) g.add(at(metal(new THREE.TorusGeometry(0.038, 0.007, 10, 28).rotateY(Math.PI / 2), win ? 'brass' : 'copper', 0), x + s * 0.03, 0, 0));
+    for (const s of [-1, 1]) g.add(at(metal(new THREE.TorusGeometry(0.038, 0.007, 10, 28).rotateY(Math.PI / 2), 'iron', 0), x + s * 0.03, 0, 0));
   }
   return g;
 }
@@ -93,7 +100,7 @@ export function build(kinds) {
   }
   for (const s of [-1, 1]) {  // tarcze boczne i kołki zapadki (3 na pole)
     drum.add(at(metal(new THREE.CylinderGeometry(1.085, 1.085, 0.04, 160, 3).rotateZ(Math.PI / 2), 'iron', 0.003), s * (HW + 0.022), 0, 0));
-    drum.add(at(metal(new THREE.TorusGeometry(1.084, 0.011, 10, 160).rotateY(Math.PI / 2), 'copper', 0), s * (HW + 0.022), 0, 0));
+    drum.add(at(metal(new THREE.TorusGeometry(1.084, 0.011, 10, 160).rotateY(Math.PI / 2), 'iron', 0), s * (HW + 0.022), 0, 0));
     for (let i = 0; i < FIELDS * 3; i++) {
       const pg = new THREE.Group();
       pg.add(at(metal(new THREE.CylinderGeometry(0.014, 0.019, 0.1, 14), 'brass', 0), 0, 1.06, 0));

@@ -4,7 +4,7 @@
 # * `light` (Node2D, blend add) – POD przedmiotem wydarzenia: halo, gęste ostre promienie i szerokie miękkie
 #   (obrót w przeciwne strony), jasny środek, iskry, rozbłysk w chwili uderzenia tytułu, poświata pod tytułem;
 #   barwy z `light_colors` (domyślnie białe/kościane – jak promień przywołania Maszyn Próby);
-# * `text` (Node2D) – NAD przedmiotem: tytuł (styl `big` – jak „PRÓBA”) i podpis (styl `small` – jak „OSTATECZNA”).
+# * `text` (Node2D) – NAD przedmiotem: tytuł (styl `big` – duży) i podpis (styl `small` – mały).
 # Napisy składane z atlasu glifów (art/v3/gen_big_event.py → assets/ui/big_event/, wpisy `big_event_*`): krój i
 # warstwy 1:1 z tytułu komunikatu v6 (InterDisplay Black Italic, lico kość, obwódka krwi, obrys, wytłoczka) – działa
 # dla dowolnego tekstu (nazwy Maszyn, przyszłe eventy); znak spoza atlasu → zapas krojem BTSilkscreenPL.
@@ -15,8 +15,8 @@
 # v2 (20.12.2026, schemat – autor: „wybuch jak przy Ostatecznej Próbie, ale biały; napis cały biały z czarno-białą
 # ramką, lśniący; światło skupione”): styl napisu do wyboru (`title_style`, np. `white`), barwy akcentów napisu
 # (`accents` – echo, sylwetka nalotu, smuga), częstszy przelot + błyski-gwiazdki (`glints`), zestaw światła
-# (`light_set`: promienie, krycia, promień środka) i WYBUCH jak wybuch 2 wejścia Ostatecznej Próby (`blast`,
-# ReelBonusBanner._draw_blast + klatki uderzeniowe): 2 klatki na całe pole (`impact`, nad wszystkim), potem kolce
+# (`light_set`: promienie, krycia, promień środka) i WYBUCH jak dawne wejście w bonus (`blast`,
+# klatki uderzeniowe): 2 klatki na całe pole (`impact`, nad wszystkim), potem kolce
 # z obrysem, przerywany pierścień i odpryski (`blast`, pod przedmiotem) – barwy `blast_colors` (domyślnie białe).
 class_name BigEventFx
 extends RefCounted
@@ -54,7 +54,7 @@ const HIT_BOOST := 0.6
 const HIT_BOOST_S := 0.5
 const HIT_FLASH := Vector2(0.40, 0.13)  # krycie, s
 const ID_FOCUS := &"big_event_rays_focus"
-## wybuch (jak ReelBonusBanner BLAST_*): klatki uderzeniowe (s każda), czas, kolce, długość (długie, krótkie),
+## wybuch (liczby z dawnego wejścia w bonus): klatki uderzeniowe (s każda), czas, kolce, długość (długie, krótkie),
 ## półszerokość, pierścień (r od, r do, spłaszczenie), odpryski
 const BLAST_FRAME_S := 1.0 / 30.0
 const BLAST_S := 0.50
@@ -81,7 +81,7 @@ var rot := -4.0
 ## barwy światła (tokeny Pal): domyślnie białe/kościane – jak promień przywołania Maszyn Próby
 var light_colors := {"halo": Pal.BONE_SHADE, "rays": Pal.BONE_SHADE, "dense": Pal.BONE, "core": Pal.BONE,
 	"spark": Pal.BONE_SHADE, "title": Pal.BONE_SHADE}
-## styl atlasu tytułu (`big` – jak „PRÓBA”, `white` – biały z czarno-białą ramką); ustaw przed set_texts
+## styl atlasu tytułu (`big` – duży, `white` – biały z czarno-białą ramką); ustaw przed set_texts
 var title_style := "big"
 ## akcenty napisów: echo konturu po uderzeniu, ciemna sylwetka nalotu, smuga podpisu
 var accents := {"echo": Pal.BLOOD, "approach": Pal.SCAB_DARK, "ghost": Pal.BLOOD}
@@ -339,7 +339,7 @@ func _sparks(c: Vector2, t: float, k: float) -> void:
 
 # --- wybuch ---
 
-## Klatki uderzeniowe (jak `impact_*` i wybuch 2 Ostatecznej Próby): kl. 0 – tło bg0 z liniami pędu lines0 i ciemnym
+## Klatki uderzeniowe (jak `impact_*`): kl. 0 – tło bg0 z liniami pędu lines0 i ciemnym
 ## środkiem, kl. 1 – tło bg1 z jasnymi liniami lines1 i pierścieniem.
 func _draw_impact() -> void:
 	var i := 0 if _b < BLAST_FRAME_S else 1

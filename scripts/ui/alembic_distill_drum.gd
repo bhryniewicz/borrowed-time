@@ -1,36 +1,30 @@
-# AlembicDistillDrum – bębny automatu zamieniają się w JEDEN wielki bęben Alembiku: jedno pole = kryształ albo X.
+# AlembicDistillDrum – bęben losujący maszyny Alembiku: taśma kamiennych tabliczek w kamiennej wnęce panelu
+# (AlembicDistillPanel, autor 24.12.2026). Jedno pole = tabliczka jak kafel magazynu: na niej sam kryształ albo –
+# na pękniętej – wykuty krwawy krzyż. Bez zielonego tła, napisów i szans; przy kilku sztukach `×N` na dole tabliczki.
 # Taśma (`fill`): w pierwszym losowaniu same kryształy, w kolejnych wszystkie kryształy i X-y – z każdą próbą gęściej
-# (sam wygląd, wynik daje logika przed startem). W dolnej belce ramy klawisze bierz / destyluj (AlembicDistillKeys).
-# Bez paska i liczb szans (autor 24.12.2026). Bryły z three.js (art/v3/three/alembic_distill/), obrót –
-# shaders/alembic_distill_drum.gdshader. Przebieg: open() → `opened` → fill(próba) → spin(kryształ albo "") →
-# `landed` → close() → `closed`. „Ogranicz ruch” – bez obrotu i wstrząsu, od razu właściwe pole.
+# (sam wygląd, wynik daje logika przed startem). Bryły z three.js (art/v3/three/alembic_distill/drum.js), obrót –
+# shaders/alembic_distill_drum.gdshader. Przebieg: fill(próba) → spin(kryształ albo "") → `landed`.
+# „Ogranicz ruch” – bez obrotu i wstrząsu, od razu właściwe pole.
 class_name AlembicDistillDrum
 extends Control
 
-signal opened
 signal landed
-signal closed
 
-enum St { OFF, OPEN, IDLE, SPIN, CLOSE }
+enum St { IDLE, SPIN }
 
 const X := 0  # rodzaj pola: X; kryształ `crystals[i]` = i + 1
 const NEAR := 8  # najwyżej tyle pól dłużej szuka właściwego pola
 const SEEN := 8  # shader zna pola −SEEN … SEEN − 1 od przedniego
 const KEEP := 2  # tyle pól wokół przedniego nie zmienia się przy nowej taśmie (widać je)
 const X_RUN_MAX := 3  # najwięcej X-ów między kryształami
-const CELL := 144  # bok znaku na ekranie
+const CELL := 144  # komórka znaku w rzędzie shadera
+const ICON := 112  # kryształ na tabliczce (px ekranu)
 const CENTER := Vector2(259, 405)  # środek okna 3×3 (współrzędne panelu)
-const WINDOW := Rect2(108, 238, 302, 334)
 const VIEW := Vector2(270, 299)
-const FRAME_C := Vector2(190, 172)  # środek bębna w grafice ramy
-const UNIT := 235.0
 const PIVOT := Vector2(150, 0)  # sworzeń zapadki od środka bębna
 const PAWL_C := Vector2(52, 20)
 const PAWL_MAX := 0.42
-## wejście: kolumny symboli zapadają się, połówki ramy zaciskają
-const OPEN_S := 1.05
-const CLAMP_AT := 0.84
-const CLOSE_S := 0.75
+const COUNT := Rect2(-80, 48, 160, 32)  # `×N` od środka bębna
 ## obrót: cofnięcie, rozpęd, prędkość (pola/s), bieg, droga i kształt hamowania, zawahanie na kołku, dociągnięcie
 const WIND_S := 0.26
 const WIND := 0.20
@@ -44,10 +38,9 @@ const HANG_S := 0.46
 const PULL_S := 0.28
 const SETTLE_S := 0.45
 
-var state := St.OFF
-var panel_x := 1401.0
+var state := St.IDLE
+var power := 1.0  # światło wnętrza podczas przemiany panelu
 var crystals: Array[String] = []  # rodzaje na taśmie
-var keys: AlembicDistillKeys
 
 var _seq := PackedByteArray()
 var _t := 0.0
@@ -60,101 +53,72 @@ var _win := false
 var _pawl := 0.0
 var _pawl_v := 0.0
 var _last_tick := -1.0
-var _shake := 0.0
+var _hit := 0.0
 var _flash := 0.0
 var _power := 1.0
 var _power_to := 1.0
 var _ghost := 0.0
-var _clamped := false
 var _settle := 9.0
-var _root: Control
-var _clip: Control
-var _cols: Array[TextureRect] = []
-var _halves: Array[TextureRect] = []
 var _mat: ShaderMaterial
 var _pawl_node: Sprite2D
+var _count: Label
 
 
 func _init() -> void:
 	name = "DistillDrum"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	size = Vector2(1920, 1080)
-	visible = false
-	set_process(false)
 
 
 func _ready() -> void:
-	_root = _layer(self)
-	_clip = _layer(_root)
-	_clip.clip_contents = true
-	_clip.position = Vector2(panel_x, 0) + WINDOW.position
-	_clip.size = WINDOW.size
 	_mat = ShaderMaterial.new()
 	_mat.shader = preload("res://shaders/alembic_distill_drum.gdshader")
 	for p: String in ["tape_win", "tape_lose"]:
 		_mat.set_shader_parameter(p, UiAssets.texture(StringName("distill_" + p)))
 	_mat.set_shader_parameter(&"syms", _symbols())
 	_mat.set_shader_parameter(&"sym_count", crystals.size() + 1)
+	_mat.set_shader_parameter(&"rim_color", Pal.GRACE)
 	var view := ColorRect.new()
 	view.material = _mat
 	view.size = VIEW
-	view.position = (CENTER - WINDOW.position - VIEW * 0.5).round()
+	view.position = (CENTER - VIEW * 0.5).round()
 	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_clip.add_child(view)
-	var tex := UiAssets.texture(&"distill_frame")
-	var sz := tex.get_size()
-	for s in 2:  # dwie połówki ramy, każda w swoim przycięciu
-		var cl := _layer(_root)
-		cl.clip_contents = true
-		cl.position = center() - FRAME_C + Vector2(sz.x * 0.5 * s, 0)
-		cl.size = Vector2(sz.x * 0.5, sz.y)
-		var r := LevelPaper.art(tex, Rect2(Vector2(-sz.x * 0.5 * s, 0), sz))
-		cl.add_child(r)
-		_halves.append(r)
+	add_child(view)
+	_count = UiBits.label("", &"LabelTitle", Pal.BONE)
+	_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_count.position = CENTER + COUNT.position
+	_count.size = COUNT.size
+	add_child(_count)
+
+
+## Zapadka na krawędzi wnęki – w węźle nad skórką panelu.
+func add_pawl(parent: Node) -> void:
 	_pawl_node = Sprite2D.new()
 	_pawl_node.texture = UiAssets.texture(&"distill_pawl")
 	_pawl_node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_pawl_node.centered = false
 	_pawl_node.offset = -PAWL_C
-	_pawl_node.position = center() + PIVOT
-	_root.add_child(_pawl_node)
-	keys = AlembicDistillKeys.new()
-	keys.position = center()
-	keys.visible = false
-	_root.add_child(keys)
+	_pawl_node.position = CENTER + PIVOT
+	parent.add_child(_pawl_node)
 
 
-## Znaki w jednym rzędzie: X (komórki ×3) i kryształy w swoim rozmiarze.
+## Kryształy w jednym rzędzie; komórka X pusta – krzyż jest wykuty w tabliczce.
 func _symbols() -> Texture2D:
 	var out := Image.create_empty(CELL * (crystals.size() + 1), CELL, false, Image.FORMAT_RGBA8)
-	for i in crystals.size() + 1:
-		var id := &"distill_sym_lose" if i == X else AlembicStore.icon_id(crystals[i - 1])
-		var img := UiAssets.texture(id).get_image().duplicate() as Image
+	for i in crystals.size():
+		var img := UiAssets.texture(AlembicStore.icon_id(crystals[i])).get_image().duplicate() as Image
 		if img.is_compressed():
 			img.decompress()
+		img.clear_mipmaps()
 		img.convert(Image.FORMAT_RGBA8)
-		if i == X:
-			img.resize(CELL, CELL, Image.INTERPOLATE_NEAREST)
+		img.resize(ICON, ICON, Image.INTERPOLATE_LANCZOS)
 		var pad := (Vector2i(CELL, CELL) - img.get_size()) / 2
-		out.blit_rect(img, Rect2i(Vector2i.ZERO, img.get_size()), Vector2i(CELL * i, 0) + pad)
+		out.blit_rect(img, Rect2i(Vector2i.ZERO, img.get_size()), Vector2i(CELL * (i + 1), 0) + pad)
 	return ImageTexture.create_from_image(out)
-
-
-static func _layer(parent: Node) -> Control:
-	var c := Control.new()
-	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	c.size = Vector2(1920, 1080)
-	parent.add_child(c)
-	return c
 
 
 ## Środek bębna (px ekranu).
 func center() -> Vector2:
-	return Vector2(panel_x, 0) + CENTER
-
-
-func is_open() -> bool:
-	return state != St.OFF
+	return get_global_transform_with_canvas() * CENTER
 
 
 # --- taśma ----------------------------------------------------------------------------------------------------------
@@ -183,23 +147,10 @@ func _kind(field: int) -> int:
 
 # --- przebieg -------------------------------------------------------------------------------------------------------
 
-func open() -> void:
-	_grab_columns()
-	visible = true
-	state = St.OPEN
-	_t = 0.0
-	_clamped = false
-	_power = 0.0
-	_power_to = 1.0
-	_ghost = 0.0
-	set_process(true)
-	AudioHub.play("reel_bonus_morph_back", {"pitch": 0.8})
-	_place(1.0 if Settings.reduce_motion else 0.0)  # `opened` dopiero z _process – wołający zdąży zacząć czekać
-
-
 ## Obrót do kryształu `key`; "" – do X.
 func spin(key: String) -> void:
 	_win = key != ""
+	_count.text = ""
 	_t = 0.0
 	_ghost = 0.0
 	_power_to = 1.0
@@ -220,16 +171,19 @@ func spin(key: String) -> void:
 	AudioHub.play("reel_bonus_spin", {"pitch": 0.85})
 
 
-func close() -> void:
-	state = St.CLOSE
-	_t = 0.0
-	keys.close()
-	AudioHub.play("reel_bonus_morph_back")
-
-
 ## Światło wnętrza: 1 – pełne, 0 – zgasło (porażka).
 func light(k: float) -> void:
 	_power_to = k
+
+
+## Liczba sztuk na tabliczce (1 – bez napisu).
+func amount(n: int) -> void:
+	_count.text = "×%d" % n if n > 1 else ""
+
+
+## Drganie po zatrzymaniu (px) – panel drży cały.
+func shake() -> Vector2:
+	return Vector2(sin(_clock * 71.0), cos(_clock * 97.0)) * _hit
 
 
 ## Znak przedniego pola przygasa, gdy przed nim stoi kamień.
@@ -240,24 +194,8 @@ func ghost(k: float) -> void:
 func _process(delta: float) -> void:
 	_t += delta
 	_clock += delta
-	match state:
-		St.OPEN:
-			_place(1.0 if Settings.reduce_motion else clampf(_t / OPEN_S, 0.0, 1.0))
-			if _t >= OPEN_S or Settings.reduce_motion:
-				state = St.IDLE
-				opened.emit()
-		St.SPIN:
-			_step_spin(delta)
-		St.CLOSE:
-			var u := 1.0 if Settings.reduce_motion else clampf(_t / CLOSE_S, 0.0, 1.0)
-			_place(1.0 - u)
-			if u >= 1.0:
-				AudioHub.play("stone_press")
-				visible = false
-				state = St.OFF
-				set_process(false)
-				closed.emit()
-				return
+	if state == St.SPIN:
+		_step_spin(delta)
 	_settle += delta
 	if state == St.IDLE and _settle < SETTLE_S and not Settings.reduce_motion:  # dobicie po zatrzymaniu
 		_turn = _to + 0.05 * exp(-_settle * 9.0) * sin(_settle * 34.0)
@@ -265,9 +203,7 @@ func _process(delta: float) -> void:
 		_turn = roundf(_turn)
 	_power = move_toward(_power, _power_to, delta * 3.0)
 	_flash = maxf(0.0, _flash - delta * 2.2)
-	_shake = maxf(0.0, _shake - delta * 26.0)
-	var still := Settings.reduce_motion
-	_root.position = Vector2.ZERO if still else Vector2(sin(_clock * 71.0), cos(_clock * 97.0)) * _shake
+	_hit = maxf(0.0, _hit - delta * 26.0)
 	_step_pawl(delta)
 	_push()
 
@@ -280,51 +216,11 @@ func _push() -> void:
 	_mat.set_shader_parameter(&"kinds", kinds)
 	_mat.set_shader_parameter(&"frac", _turn - base)
 	_mat.set_shader_parameter(&"smear", _vel * 0.5 / 60.0 if state == St.SPIN else 0.0)
-	_mat.set_shader_parameter(&"power", snappedf(_power, 0.04))
+	_mat.set_shader_parameter(&"power", snappedf(_power * power, 0.04))
 	_mat.set_shader_parameter(&"ghost", _ghost)
 	_mat.set_shader_parameter(&"focus", 1.0 if state == St.IDLE and _settle < 99.0 and _ghost > 0.0 else 0.0)
 	_mat.set_shader_parameter(&"flash", _flash)
 	_mat.set_shader_parameter(&"flash_color", Pal.GRACE if _win else Pal.ALARM)
-
-
-# --- wejście i wyjście ----------------------------------------------------------------------------------------------
-
-func _place(u: float) -> void:
-	var t := u * OPEN_S
-	for i in _cols.size():  # drgnięcie, potem ciężki spadek
-		var x := clampf((t - 0.04 - 0.10 * i) / 0.46, 0.0, 1.0)
-		_cols[i].position.y = roundf((x * x * x * 0.96 + minf(x * 12.0, 1.0) * 0.04) * WINDOW.size.y)
-	var c := clampf((t - 0.56) / (CLAMP_AT - 0.56), 0.0, 1.0)
-	var off := roundf((1.0 - c * c * c) * 200.0)
-	_halves[0].position.x = -off
-	_halves[1].position.x = -_halves[1].size.x * 0.5 + off
-	var shut := t >= CLAMP_AT
-	_pawl_node.visible = shut
-	keys.visible = shut
-	if shut and not _clamped and state == St.OPEN:
-		_shake = 8.0
-		AudioHub.play("reel_bonus_card_hit", {"pitch": 0.85})
-	_clamped = shut
-
-
-## Kolumny okna 3×3: wycinek bieżącego obrazu automatu (kamień i stojące na nim symbole).
-func _grab_columns() -> void:
-	for c in _cols:
-		c.queue_free()
-	_cols.clear()
-	if DisplayServer.get_name() == "headless":
-		return
-	var img := get_viewport().get_texture().get_image()
-	if img == null:
-		return
-	var w := WINDOW.size.x / 3.0
-	for i in 3:
-		var x0 := roundi(w * i)
-		var r := Rect2i(Vector2i(_clip.position) + Vector2i(x0, 0),
-			Vector2i(roundi(w * (i + 1)) - x0, int(WINDOW.size.y)))
-		var t := LevelPaper.art(ImageTexture.create_from_image(img.get_region(r)), Rect2(Vector2(x0, 0), r.size))
-		_clip.add_child(t)
-		_cols.append(t)
 
 
 # --- obrót ----------------------------------------------------------------------------------------------------------
@@ -378,7 +274,7 @@ func _land() -> void:
 	_vel = 0.0
 	_settle = 0.0
 	_flash = 1.0
-	_shake = 9.0 if _win else 5.0
+	_hit = 6.0 if _win else 4.0
 	AudioHub.play("stone_press", {"pitch": 1.0 if _win else 0.7})
 	landed.emit()
 
@@ -392,4 +288,5 @@ func _step_pawl(delta: float) -> void:
 	if push > _pawl:
 		_pawl_v = maxf(0.0, _pawl_v)
 		_pawl = push
-	_pawl_node.rotation = -clampf(_pawl, -0.2, PAWL_MAX)
+	if _pawl_node != null:
+		_pawl_node.rotation = -clampf(_pawl, -0.2, PAWL_MAX)

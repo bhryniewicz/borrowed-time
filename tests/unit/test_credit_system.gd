@@ -183,7 +183,7 @@ func test_new_life_new_offer_and_pause_released() -> void:
 	_do("credit_open")
 	GameAPI.end_life(&"test")
 	assert_false(Hourglass.is_paused_by(&"credit"), "smierc zdejmuje pauze")
-	assert_eq(GameAPI.last_summary["credit"], {"state": "open", "term": ""})
+	assert_eq(GameAPI.last_summary["credit"], {"state": "open", "term": "", "waiver": "available"})
 	Flow.reset_between()
 	_start(5)
 	assert_eq(_credit()["state"], "none")

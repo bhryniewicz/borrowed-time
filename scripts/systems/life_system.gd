@@ -127,15 +127,18 @@ func settle(summary: Dictionary) -> Dictionary:
 	s["wrong_currency"] = wrong_currency
 	s["victims_processed"] = victims_processed
 	s["finished"] = int(str(s.get("reason", "")) == String(LevelSystem.REASON_CLOSED))
-	var scars_time := floori(minutes * per_min + ResolveSystem.EPS)
-	var rows: Array = [{
+	# Zlecenie zerwane (26.12.2026): statystyki zostaja, Udzialow brak – zadnych wierszy, premii ani oferty.
+	var paid := str(s.get("outcome", "")) != LevelSystem.OUTCOME_ABANDONED
+	var found := scars_found if paid else 0
+	var scars_time := floori(minutes * per_min + ResolveSystem.EPS) if paid else 0
+	var rows: Array = [] if not paid else [{
 		"id": "minutes", "label_key": "SCARS_MINUTES_FMT", "args": {"m": floori(minutes), "k": per_min},
 		"scars": scars_time,
 	}]
 	var bonus_total := 0
 	var bonuses: Array = []
 	var list: Variant = DB.balance.get_value("life.first_bonuses", [])
-	if list is Array:
+	if paid and list is Array:
 		for b: Variant in list:
 			if b is Dictionary and _matches((b as Dictionary).get("when", {}), s):
 				var n := int(b.get("scars", 0))
@@ -144,9 +147,9 @@ func settle(summary: Dictionary) -> Dictionary:
 					"scars": n}
 				bonuses.append({"id": row["id"], "scars": n})
 				rows.append(row)
-	if scars_found > 0:
-		rows.append({"id": "found", "label_key": "SCARS_FOUND", "args": {}, "scars": scars_found})
-	var total := maxi(0, scars_time + bonus_total + scars_found)
+	if found > 0:
+		rows.append({"id": "found", "label_key": "SCARS_FOUND", "args": {}, "scars": found})
+	var total := maxi(0, scars_time + bonus_total + found)
 	ShareGambleSystem.settle(s, total, s["finished"] == 1)  # Udzialy do kursu albo oferta „postaw premie”
 	Meta.lives_played += 1
 	for key: String in ["kills", "spared", "survivors", "trials_won"]:
@@ -164,7 +167,7 @@ func settle(summary: Dictionary) -> Dictionary:
 	s["scar_rows"] = rows
 	s["scars_time"] = scars_time
 	s["scars_bonus"] = bonus_total
-	s["scars_found"] = scars_found
+	s["scars_found"] = found
 	s["scars_found_log"] = found_log.duplicate(true)
 	s["scars_total"] = total
 	s["best_life_s"] = Meta.best_life_s

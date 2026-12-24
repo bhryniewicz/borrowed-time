@@ -199,7 +199,8 @@ signal counter_reset(payload: Dictionary)
 ## Godzina na kredyt (22.12.2026, CreditSystem): oferta {timer_s, sand_s, wave, life_time_s}.
 @warning_ignore("unused_signal")
 signal credit_offered(payload: Dictionary)
-## Wzieta {term, kind, amount, crystal, shackles, sand_s, life_time_s}.
+## Wzieta {term, kind, amount (pobrana kara), crystal, crystals, shackles, waiver: declined|won|lost, sand_s,
+## life_time_s}.
 @warning_ignore("unused_signal")
 signal credit_taken(payload: Dictionary)
 ## Timer minal {life_time_s}.
@@ -208,6 +209,12 @@ signal credit_expired(payload: Dictionary)
 ## Ekran zamkniety bez wziecia {timer_s, life_time_s}.
 @warning_ignore("unused_signal")
 signal credit_declined(payload: Dictionary)
+## Aneks „Umorzenie kary” dostepny (z otwarciem ekranu) {chance, loss_mult, life_time_s}.
+@warning_ignore("unused_signal")
+signal credit_waiver_offered(payload: Dictionary)
+## Zaklad rozstrzygniety {term, kind, accepted, won, state: won|lost, chance, amount, penalty, life_time_s}.
+@warning_ignore("unused_signal")
+signal credit_waiver_resolved(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal boost_started(payload: Dictionary)
 @warning_ignore("unused_signal")

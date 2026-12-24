@@ -1,5 +1,5 @@
 # Korzen gry z ekranem: router ekranow, staly krok, F11, Audio, ScreenFX, przeplyw startu i menu (M12).
-# M1–M11: po life_settled ekran podsumowania (life_summary) → Kurs udzialow → wybor Kregu (przeplyw wg
+# M1–M11: po life_settled ekran podsumowania (life_summary) → Kurs udzialow → wybor postaci (przeplyw wg
 # GameAPI.between_screen – logika decyduje, router tylko pokazuje). Debug F1–F4, F6–F9 – tylko build debug
 # (OS.is_debug_build()), wylacznie przez GameAPI.decide (te same akcje co boty z --allow-debug); w release akcji
 # debug nie ma na liscie GameAPI.available_actions().
@@ -180,7 +180,7 @@ func _on_screen_closed(p: Dictionary) -> void:
 
 
 ## Kurs udzialow (24.12.2026, zamiast Akt): dane ze snapshotu; dorysowany do konca -> share_track_seen, strzalka
-## wstecz -> close_share_track (logika decyduje: menu albo wybor Kregu).
+## wstecz -> close_share_track (logika decyduje: menu albo wybor postaci).
 func _show_share_track() -> void:
 	var scr := router.show(GameAPI.SCREEN_SHARE_TRACK, ShareTrackSystem.to_json()) as ShareTrackScreen
 	if scr == null:
@@ -225,7 +225,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		Settings.set_value(&"fullscreen", not Settings.fullscreen)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed(&"ui_cancel") and router.current() == GameAPI.SCREEN_CHARACTER_SELECT:
-		GameAPI.decide({"id": "back_to_levels"})
+		GameAPI.decide({"id": "back_from_characters"})
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed(&"ui_cancel"):
 		# Esc na ekranie bazowym w zyciu = menu pauzy; w menu pauzy = RESUME (router tego ekranu nie zdejmuje).

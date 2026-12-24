@@ -30,7 +30,7 @@ SS = 4  # nadpróbkowanie obrysu, cienia i fokusu
 
 # barwy jak na sztandarze z nazwą ekranu (autor 22.12.2026): tło – sama tkanina sztandaru, strzałka i pierścienie –
 # kolor napisu (ScreenBanner: `flesh`); wstecz wygląda tak samo, tylko mniejszy
-CLOTH = os.path.join(cb.REPO, "assets/ui/banner/flag-mid.png")
+CLOTH = os.path.join(cb.REPO, "art/v3/src/banner/flag-mid.png")
 CLOTH_K = 1.5 * 2  # skala tkaniny na sztandarze (ScreenBanner.SCALE) × zapis ×2
 # stan: (barwa znaku, jasność tkaniny); najechanie = tylko trochę jaśniejsze tło (autor: nic więcej)
 LOOK = {"": ("flesh", 1.0), "_hover": ("flesh", 1.4), "_press": ("flesh-dark", 0.62),

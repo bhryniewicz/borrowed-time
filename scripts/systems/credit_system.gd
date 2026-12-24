@@ -3,8 +3,13 @@
 # credit_open otwiera ekran credit_hour (pauza piasku &"credit" – timer oferty tez stoi), credit_take {term} spelnia od
 # razu JEDEN z warunkow credit.terms i dodaje credit.sand_s, credit_close = rezygnacja. Kazde zamkniecie jest
 # ostateczne.
+# Aneks „Umorzenie kary” (26.12.2026): na otwartym ekranie, raz na oferte, credit_waiver_bet {term} – rzut (strumien
+# credit, szansa credit.waiver.win_chance): wygrana = kara umorzona, przegrana = kara pobrana loss_mult razy. Zaklad
+# tylko rozstrzyga; kare pobiera i ekran zamyka credit_take tego samego warunku (jedyna wtedy dostepna akcja kredytu).
+# Zaklad wymaga pokrycia przegranej (zapas na loss_mult kar). waiver_state: none -> available -> won | lost | declined.
 # Bez dlugu i bez wyboru kwoty. Stan: none -> offered -> open -> taken | gone. Liczby: balance.json -> credit (ROBOCZE).
-# Zdarzenia: credit_offered, credit_taken, credit_expired, credit_declined. Instancja: Run.credit, snapshot run.credit.
+# Zdarzenia: credit_offered, credit_taken, credit_expired, credit_declined, credit_waiver_offered,
+# credit_waiver_resolved. Instancja: Run.credit, snapshot run.credit.
 class_name CreditSystem
 extends RefCounted
 
@@ -25,11 +30,22 @@ const WHY_OFFER_GONE: StringName = &"offer_gone"
 const WHY_ALREADY_TAKEN: StringName = &"already_taken"
 const WHY_NO_CRYSTAL: StringName = &"no_crystal"
 const LABEL_PREFIX := "UI_CREDIT_TERM_"
+const STREAM: StringName = &"credit"
+const ACTION_WAIVER: StringName = &"credit_waiver_bet"
+const WV_NONE: StringName = &"none"
+const WV_AVAILABLE: StringName = &"available"
+const WV_WON: StringName = &"won"
+const WV_LOST: StringName = &"lost"
+const WV_DECLINED: StringName = &"declined"
+const WHY_WAIVER_USED: StringName = &"waiver_used"
 
 var state: StringName = ST_NONE
 var timer_ticks: int = 0
 ## Id spelnionego warunku ("" = pozyczki nie bylo).
 var taken_term: String = ""
+var waiver_state: StringName = WV_NONE
+## Id warunku, o ktory zagrano ("" = bez zakladu).
+var waiver_term: String = ""
 
 
 func runs_in_pause() -> bool:
@@ -69,6 +85,15 @@ static func terms() -> Array:
 	return DB.balance.get_value("credit.terms", [])
 
 
+static func waiver_chance() -> float:
+	return float(DB.balance.get_value("credit.waiver.win_chance", 0.0))
+
+
+## Ile razy pobierana jest kara po przegranym zakladzie.
+static func waiver_loss_mult() -> int:
+	return int(DB.balance.get_value("credit.waiver.loss_mult", 1))
+
+
 func _should_offer() -> bool:
 	if terms().is_empty() or Run.chute == null or Run.chute.waves < int(DB.balance.get_value("credit.offer.min_wave", 0)):
 		return false
@@ -91,36 +116,74 @@ func term(id: String) -> Dictionary:
 	return {}
 
 
-## Krysztal do oddania: crystal_id z danych albo (puste) najtanszy posiadany – najnizsza rzadkosc, remis – id. Tylko
-## zapas ogolny (krysztaly "tylko do Maszyn" nie sa waluta). &"" = brak.
-func _crystal_for(t: Dictionary) -> StringName:
+## Krysztal do oddania: crystal_id z danych albo (puste) najtanszy w `stock` – najnizsza rzadkosc, remis – id. &"" = brak.
+func _crystal_for(t: Dictionary, stock: Dictionary) -> StringName:
 	var need := int(t.get("amount", 1))
 	var fixed := StringName(str(t.get("crystal_id", "")))
 	var best: CrystalDef = null
 	for res: Resource in DB.all(&"crystals"):
 		var d := res as CrystalDef
-		if d == null or (fixed != &"" and d.id != fixed) or int(Run.crystals.get(d.id, 0)) < need:
+		if d == null or (fixed != &"" and d.id != fixed) or int(stock.get(d.id, 0)) < need:
 			continue
 		if best == null or d.rarity < best.rarity:
 			best = d
 	return best.id if best != null else &""
 
 
-## Powod, dla ktorego warunku nie da sie teraz spelnic (&"" = da sie).
-func term_why(t: Dictionary) -> StringName:
+## Krysztaly oddawane przy karze pobranej `times` razy (kazda kara – najtanszy z tego, co zostalo); [] = nie starczy.
+## Tylko zapas ogolny (krysztaly "tylko do Maszyn" nie sa waluta).
+func _crystal_plan(t: Dictionary, times: int) -> Array[StringName]:
+	var stock := Run.crystals.duplicate()
+	var out: Array[StringName] = []
+	for i in times:
+		var c := _crystal_for(t, stock)
+		if c == &"":
+			return []
+		stock[c] = int(stock[c]) - int(t.get("amount", 1))
+		out.append(c)
+	return out
+
+
+## Powod, dla ktorego warunku nie da sie teraz spelnic `times` razy (&"" = da sie).
+func term_why(t: Dictionary, times: int = 1) -> StringName:
 	match StringName(str(t.get("kind", ""))):
 		KIND_BLOOD:
-			return &"" if Run.blood >= int(t.get("amount", 0)) else CounterSystem.WHY_NO_CURRENCY
+			return &"" if Run.blood >= int(t.get("amount", 0)) * times else CounterSystem.WHY_NO_CURRENCY
 		KIND_CRYSTAL:
-			return &"" if _crystal_for(t) != &"" else WHY_NO_CRYSTAL
+			return &"" if not _crystal_plan(t, times).is_empty() else WHY_NO_CRYSTAL
 		KIND_SHACKLE:
-			return &"" if Run.years_sys.wearable().size() >= int(t.get("amount", 1)) else YearsSystem.WHY_NO_SHACKLE
+			var need := int(t.get("amount", 1)) * times
+			return &"" if Run.years_sys.wearable().size() >= need else YearsSystem.WHY_NO_SHACKLE
 	return CounterSystem.WHY_UNKNOWN
+
+
+## Zaklad rozstrzygniety, kara jeszcze niepobrana albo juz pobrana.
+func waiver_settled() -> bool:
+	return waiver_state == WV_WON or waiver_state == WV_LOST
+
+
+## Ile razy credit_take pobierze kare: 0 po umorzeniu, loss_mult po przegranej, inaczej raz.
+func _penalty_times() -> int:
+	if waiver_state == WV_WON:
+		return 0
+	return waiver_loss_mult() if waiver_state == WV_LOST else 1
+
+
+## Powod blokady credit_take na otwartym ekranie: po zakladzie zostaje tylko warunek z zakladu (zawsze do wziecia).
+func _take_why(t: Dictionary) -> StringName:
+	if waiver_settled():
+		return &"" if str(t.get("id", "")) == waiver_term else WHY_WAIVER_USED
+	return term_why(t)
+
+
+## Powod blokady zakladu na otwartym ekranie: juz zagrano albo nie starczy na przegrana.
+func _waiver_why(t: Dictionary) -> StringName:
+	return WHY_WAIVER_USED if waiver_settled() else term_why(t, waiver_loss_mult())
 
 
 # --- akcje --------------------------------------------------------------------------------------------------------
 
-## credit_open, credit_take per warunek, credit_close – zawsze na liscie, z powodem blokady.
+## credit_open, credit_take i credit_waiver_bet per warunek, credit_close – zawsze na liscie, z powodem blokady.
 func actions() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var why_open := _closed_why(ST_OFFERED, GameAPI.WHY_NO_OFFER)
@@ -130,11 +193,24 @@ func actions() -> Array[Dictionary]:
 	var why_in := _closed_why(ST_OPEN, GameAPI.WHY_NO_SCREEN)
 	for t: Variant in terms():
 		var d: Dictionary = t
-		var why := why_in if why_in != &"" else term_why(d)
+		var why := why_in if why_in != &"" else _take_why(d)
 		out.append(GameAPI._action(&"credit_take", KIND_ACTION, {"term": str(d.get("id", ""))},
-			{str(d.get("kind", "")): int(d.get("amount", 0))}, why == &"", why, "ACTION_CREDIT_TAKE"))
-	out.append(GameAPI._action(&"credit_close", KIND_ACTION, {}, {}, why_in == &"", why_in, "ACTION_CREDIT_CLOSE"))
+			{str(d.get("kind", "")): int(d.get("amount", 0)) * _penalty_times()}, why == &"", why,
+			"ACTION_CREDIT_TAKE"))
+		out.append(_waiver_action(d, why_in))
+	var why_close := WHY_WAIVER_USED if why_in == &"" and waiver_settled() else why_in
+	out.append(GameAPI._action(&"credit_close", KIND_ACTION, {}, {}, why_close == &"", why_close, "ACTION_CREDIT_CLOSE"))
 	return out
+
+
+## credit_waiver_bet {term}; preview: szansa i obie kary liczbami.
+func _waiver_action(t: Dictionary, why_in: StringName) -> Dictionary:
+	var why := why_in if why_in != &"" else _waiver_why(t)
+	var a := GameAPI._action(ACTION_WAIVER, KIND_ACTION, {"term": str(t.get("id", ""))}, {}, why == &"", why,
+		"ACTION_CREDIT_WAIVER_BET")
+	a["preview"] = {"kind": str(t.get("kind", "")), "chance": waiver_chance(), "win_amount": 0,
+		"loss_amount": int(t.get("amount", 0)) * waiver_loss_mult()}
+	return a
 
 
 ## &"" gdy stan = wanted; inaczej already_taken / offer_gone / other.
@@ -154,32 +230,55 @@ func decide(id: StringName, params: Dictionary) -> Dictionary:
 			Run.screens.append(SCREEN)
 			Hourglass.push_pause(Hourglass.PAUSE_CREDIT)
 			EventBus.emit(&"screen_opened", {"id": String(SCREEN), "machine": ""})
+			waiver_state = WV_AVAILABLE
+			EventBus.emit(&"credit_waiver_offered", {"chance": waiver_chance(), "loss_mult": waiver_loss_mult(),
+				"life_time_s": _life_s()})
 			return {"screen": String(SCREEN)}
+		ACTION_WAIVER:
+			return _bet_waiver(term(str(params["term"])))
 		&"credit_take":
 			return _take(term(str(params["term"])))
 		&"credit_close":
 			state = ST_GONE
+			waiver_state = WV_DECLINED
 			EventBus.emit(&"credit_declined", {"timer_s": DB.balance.ticks_to_s(timer_ticks), "life_time_s": _life_s()})
 			_close_screen()
 			return {"screen": String(SCREEN)}
 	return {}
 
 
+## Rzut o umorzenie kary `t` -> credit_waiver_resolved. Kara i piasek dopiero w credit_take.
+func _bet_waiver(t: Dictionary) -> Dictionary:
+	var won := Rng.roll(STREAM, waiver_chance())
+	waiver_state = WV_WON if won else WV_LOST
+	waiver_term = str(t.get("id", ""))
+	var out := {"term": waiver_term, "kind": str(t.get("kind", "")), "accepted": true, "won": won,
+		"state": String(waiver_state), "chance": waiver_chance(), "amount": int(t.get("amount", 0)),
+		"penalty": int(t.get("amount", 0)) * _penalty_times(), "life_time_s": _life_s()}
+	EventBus.emit(&"credit_waiver_resolved", out.duplicate(true))
+	return out
+
+
 func _take(t: Dictionary) -> Dictionary:
 	var kind := StringName(str(t.get("kind", "")))
-	var amount := int(t.get("amount", 0))
-	var out := {"term": str(t.get("id", "")), "kind": String(kind), "amount": amount, "crystal": "", "shackles": [],
-		"sand_s": sand_s(), "life_time_s": _life_s()}
+	if not waiver_settled():
+		waiver_state = WV_DECLINED
+	var times := _penalty_times()
+	var amount := int(t.get("amount", 0)) * times
+	var out := {"term": str(t.get("id", "")), "kind": String(kind), "amount": amount, "crystal": "", "crystals": [],
+		"shackles": [], "waiver": String(waiver_state), "sand_s": sand_s(), "life_time_s": _life_s()}
 	state = ST_TAKEN
 	taken_term = str(out["term"])
 	match kind:
 		KIND_BLOOD:
 			Run.spend(&"blood", amount, SOURCE)
 		KIND_CRYSTAL:
-			var c := _crystal_for(t)
-			out["crystal"] = String(c)
-			for i in amount:
-				Run.take_crystal_general(c, SOURCE)
+			for c in _crystal_plan(t, times):
+				if out["crystal"] == "":
+					out["crystal"] = String(c)
+				for i in int(t.get("amount", 0)):
+					(out["crystals"] as Array).append(String(c))
+					Run.take_crystal_general(c, SOURCE)
 		KIND_SHACKLE:
 			for i in amount:
 				(out["shackles"] as Array).append(String(Run.years_sys.wear_random(SOURCE)))
@@ -203,7 +302,8 @@ func release() -> void:
 
 # --- odczyt -------------------------------------------------------------------------------------------------------
 
-## snapshot.run.credit: terms[].ok / why = czy warunek da sie spelnic teraz (niezaleznie od stanu oferty).
+## snapshot.run.credit: terms[].ok / why = czy warunek da sie spelnic teraz (niezaleznie od stanu oferty);
+## terms[].waiver = zaklad o ten warunek: ok / why (pokrycie przegranej) i kara po przegranej (label_key + label_args).
 func to_json() -> Dictionary:
 	var list: Array = []
 	for t: Variant in terms():
@@ -212,13 +312,24 @@ func to_json() -> Dictionary:
 		var kind := str(d.get("kind", ""))
 		var amount := int(d.get("amount", 0))
 		var row := {"id": str(d.get("id", "")), "kind": kind, "amount": amount,
-			"label_key": LABEL_PREFIX + kind.to_upper(), "label_args": {"n": amount}, "ok": why == &"",
-			"why": {"key": "WHY_" + String(why).to_upper(), "args": {}} if why != &"" else {"key": "", "args": {}}}
+			"label_key": LABEL_PREFIX + kind.to_upper(), "label_args": {"n": amount}, "ok": why == &"", "why": _why_json(why),
+			"waiver": _term_waiver_json(d, kind, amount)}
 		if StringName(kind) == KIND_CRYSTAL:
-			row["crystal"] = String(_crystal_for(d))
+			row["crystal"] = String(_crystal_for(d, Run.crystals))
 		list.append(row)
 	return {"state": String(state), "timer_s": DB.balance.ticks_to_s(timer_ticks), "timer_total_s": timer_total_s(),
-		"sand_s": sand_s(), "terms": list, "taken_term": taken_term}
+		"sand_s": sand_s(), "terms": list, "taken_term": taken_term, "waiver": {"state": String(waiver_state),
+			"term": waiver_term, "chance": waiver_chance(), "loss_mult": waiver_loss_mult()}}
+
+
+static func _why_json(why: StringName) -> Dictionary:
+	return {"key": "WHY_" + String(why).to_upper() if why != &"" else "", "args": {}}
+
+
+func _term_waiver_json(t: Dictionary, kind: String, amount: int) -> Dictionary:
+	var why := _waiver_why(t)
+	return {"ok": why == &"", "why": _why_json(why), "loss_amount": amount * waiver_loss_mult(),
+		"label_key": LABEL_PREFIX + kind.to_upper(), "label_args": {"n": amount * waiver_loss_mult()}}
 
 
 ## Bledy sekcji credit (DB.validate).
@@ -246,6 +357,8 @@ static func validate(keys: Dictionary) -> Array[String]:
 			out.append("balance.json credit.terms '%s': brak krysztalu '%s'" % [id, cid])
 	if sand_s() <= 0.0 or timer_total_s() <= 0.0:
 		out.append("balance.json credit: sand_s i offer.timer_s musza byc > 0")
+	if waiver_chance() <= 0.0 or waiver_chance() >= 1.0 or waiver_loss_mult() <= 1:
+		out.append("balance.json credit.waiver: win_chance w (0, 1), loss_mult > 1")
 	return out
 
 

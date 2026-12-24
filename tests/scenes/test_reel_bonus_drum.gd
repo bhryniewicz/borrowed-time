@@ -66,7 +66,7 @@ func test_reduced_motion_shows_result_at_once() -> void:
 	var p := _throw("big_souls")
 	assert_eq(_drum().face(), int(p["field"]))
 	assert_true(_drum()._tokens.is_empty())
-	assert_lt(_run() * STEP, 2.0)
+	assert_lt(_run() * STEP, 3.0, "bez animacji, ale podpis zdąży się przeczytać")
 
 
 func test_schematic_plays_found_schematic() -> void:
@@ -109,6 +109,33 @@ func test_every_prize_has_its_own_show() -> void:
 		assert_lt(_run(), LIMIT)
 		assert_false(_drum().prize.prepared(), "%s posprzątany" % id)
 	assert_eq(tapes.size(), 5, "pięć różnych animacji")
+
+
+## Autor 24.12.2026: pod pokazem widać, co wygraliśmy i dlaczego – z payloadu, w obu językach, bez surowych kluczy.
+func test_caption_says_what_and_why() -> void:
+	Meta.scars = 100000
+	var lang := TranslationServer.get_locale()
+	for loc: String in ["pl", "en"]:
+		TranslationServer.set_locale(loc)
+		for d: Dictionary in DB.balance.get_value("reels.bonus.symbols", []):
+			var id := str(d["id"])
+			_drum().reset(Run.snapshot()["reels"])
+			var p := _throw(id)
+			var what := ReelBonusPrizeCaption.what_text(p)
+			var why := ReelBonusPrizeCaption.why_text(p, id)
+			for s: String in [what, why]:
+				assert_false(s == "" or s.contains("HUD_") or s.contains("_NAME") or s.contains("{"), s)
+			if str(p["res"]) in ["blood", "souls"]:
+				assert_string_contains(what, "+%d " % int(p["amount"]))
+			_run()
+	TranslationServer.set_locale(lang)
+
+
+func test_fallback_plays_the_resource_it_pays() -> void:
+	var p := {"sym": "schematic", "res": "blood", "amount": 60, "ids": [], "field": 0,
+		"fields": [{"sym": "schematic", "res": "blood", "amount": 60, "fallback": true}]}
+	assert_eq(ReelBonusPrize.pick(p)["sym"], "big_blood")
+	assert_ne(ReelBonusPrizeCaption.why_text(p, "big_blood"), ReelBonusPrizeCaption.WHY_FALLBACK)
 
 
 ## Autor 25.12.2026: na bębnie tylko symbole – osobny na każdą nagrodę, bez ikon zasobów, liczb i napisów.

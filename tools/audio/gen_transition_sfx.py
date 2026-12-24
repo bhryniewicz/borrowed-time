@@ -30,7 +30,7 @@ OPEN_AT, LAND_AT = 0.10, 0.42
 GATE_HIT = 0.27
 STOP_AT = 0.30
 SLAM_AT = 0.235
-NOTCHES = [0.0, 0.07, 0.15, 0.23, 0.31]
+NOTCHES = [0.0, 0.07, 0.155, 0.255, 0.375]    # chwile z `ease` w portcullis.js
 
 _IR: dict = {}
 
@@ -142,7 +142,7 @@ def s_portcullis_slam(rng):
 
 
 def s_portcullis_raise(rng):
-    d = 0.46
+    d = NOTCHES[-1] + 0.15
     n = n_of(d)
     buf = empty()
     for i, at in enumerate(NOTCHES):                                                # zapadka kołowrotu
@@ -150,12 +150,12 @@ def s_portcullis_raise(rng):
         k = 0.8 * k + 0.5 * ring(0.2, 380 + 24 * i, BAR, 0.14, rng) + 0.6 * strike(len(k), rng, bright=2600, dur=0.004)
         buf = place(buf, k, at, gain=0.75, pan=-0.25)
     e = ui.swell(n, 0.02, 0.1, 0.45)
-    pull = 0.45 + 0.55 * np.abs(np.sin(np.pi * t_of(n) / 0.078))                    # szarpnięcia w takt zapadki
+    pull = 0.45 + 0.55 * np.abs(np.sin(np.pi * t_of(n) / 0.098))                    # szarpnięcia w takt zapadki
     groan = sweep_bp(noise(n, rng), 330, 610, q=12.0, blocks=32) + 0.5 * sweep_bp(noise(n, rng), 1150, 1700, q=14.0, blocks=32)
     buf = place(buf, groan * e * pull, 0.0, gain=0.75, pan=0.15)
-    buf = place(buf, chain(rng, d, 26.0), 0.01, gain=0.4)
-    m = n_of(0.95)
-    buf = place(buf, lp(pink(m, rng), 260) * ui.swell(m, 0.1, 0.4, 0.45), 0.05, gain=1.1)   # oddech z dołu schodów
+    buf = place(buf, chain(rng, d, 22.0), 0.01, gain=0.4)
+    m = n_of(1.2)
+    buf = place(buf, lp(pink(m, rng), 260) * ui.swell(m, 0.14, 0.5, 0.45), 0.08, gain=1.1)   # oddech z dołu schodów
     return reverb(buf, ir("shaft"), wet=0.3)
 
 
@@ -164,7 +164,7 @@ SOUNDS = {
     "transition_stamp_open": (s_stamp_open, "teczka się otwiera, papier kładzie się (0,42)"),
     "transition_portcullis_drop": (s_portcullis_drop, "łańcuch puszcza, brona leci w dół (uderzenie gra …_slam)"),
     "transition_portcullis_slam": (s_portcullis_slam, "kolce wbijają się w kamienny próg (0,00), łańcuchy dzwonią"),
-    "transition_portcullis_raise": (s_portcullis_raise, "kołowrót i łańcuch podnoszą kratę (zapadki 0,00–0,31)"),
+    "transition_portcullis_raise": (s_portcullis_raise, "kołowrót i łańcuch podnoszą kratę (zapadki 0,00–0,375)"),
 }
 
 

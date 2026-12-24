@@ -143,10 +143,10 @@ func test_strength_follows_rarity() -> void:
 	assert_eq(AlembicWinFx.tier_of("opal"), 2)
 
 
-func test_store_stands_on_the_banner_axis() -> void:
+func test_store_starts_on_the_banner_edge() -> void:
 	var al := _screen(&"quartz")
-	var axis := al._banner.position.y + al._banner.cloth_height() * 0.5
-	assert_almost_eq(al._store.get_rect().get_center().y, axis, 1.0)
+	assert_eq(al._store.position.y, al._banner.position.y + AlembicTabScreen.cloth_top())
+	assert_gt(al._store.position.y, 30.0, "nie pod samą krawędzią ekranu")
 
 
 func test_store_order_and_unknown_crystal_last() -> void:
@@ -208,24 +208,88 @@ func test_no_glint_in_reduced_motion() -> void:
 func test_distil_shows_the_whole_pool_and_x() -> void:
 	Settings.reduce_motion = true
 	_odds(1.0)
-	var al := _screen(&"opal")
+	var al := _screen(&"quartz")
 	var c := Run.survivors.cauldrons[0]
-	c.next_result = &"quartz"
+	c.next_result = &"onyx"
 	c.amount = 2
 	await _start(al)
 	_press(al, "more")
 	await wait_seconds(0.3)
 	await _keys(al)
 	var drum := al._flow._drum
-	assert_eq(drum.crystals.size(), 5, "bez kolejności – wszystkie kryształy")
+	assert_eq(drum.crystals.size(), 5, "przy Kwarcu cała pula")
 	for kind in drum.crystals.size() + 1:
 		assert_true(Array(drum._seq).has(kind), "na taśmie rodzaj %d" % kind)
-	assert_eq(drum.crystals[drum._kind(roundi(drum._turn)) - 1], "quartz", "staje na wyniku, także pospolitszym")
+	assert_eq(drum.crystals[drum._kind(roundi(drum._turn)) - 1], "onyx", "staje na wyniku")
+	assert_eq(drum._count.text, "×2", "ilość na tabliczce")
 	assert_eq(Run.crystals.size(), 0, "dopiero po wzięciu")
 	_press(al, "take")
 	await _end(al)
-	assert_eq(Run.crystal_count(&"quartz"), 2, "ilość z naczynia")
-	assert_eq(_count_text(al, "quartz"), "×2")
+	assert_eq(Run.crystal_count(&"onyx"), 2, "ilość z naczynia")
+	assert_eq(_count_text(al, "onyx"), "×2")
+
+
+## Skrajny przypadek: nic lepszego nie ma – na taśmie tylko ten kryształ i X.
+func test_best_crystal_tape_has_only_itself_and_x() -> void:
+	Settings.reduce_motion = true
+	_odds(1.0)
+	var al := _screen(&"opal")
+	await _start(al)
+	var drum := al._flow._drum
+	var pooled: Array = AlembicDistillFlow.read(0)["pool"]
+	assert_eq(drum.crystals.size(), pooled.size(), "taśma = pula ze stanu")
+	assert_eq(drum.crystals, ["opal"] as Array[String])
+	_press(al, "more")
+	await wait_seconds(0.3)
+	await _keys(al)
+	var kinds := {}
+	for k in drum._seq:
+		kinds[k] = true
+	assert_eq(kinds.size(), 2, "Opal i X")
+
+
+# --- panel ----------------------------------------------------------------------------------------------------------
+
+## Prawy panel gry: na czas destylacji zostaje tylko zegar i dwa klawisze, potem wszystko wraca.
+func test_panel_keeps_only_the_clock_and_gives_everything_back() -> void:
+	Settings.reduce_motion = true
+	var side := SidePanelJ4.new()
+	side.size = Vector2(519, 1080)
+	add_child_autofree(side)
+	var al := _screen(&"quartz")
+	var niche := side.get_node("HourglassNiche") as HourglassNiche
+	var parts: Array[Control] = [side.lever(), side.tabs(), side.get_node("Resources") as Control]
+	await _start(al)
+	var skin := al._flow.panel()
+	assert_eq(skin.get_parent(), side, "maszyna stoi w panelu gry")
+	for p in parts:
+		assert_false(p.is_visible_in_tree(), "%s znika" % p.name)
+	assert_gt(skin.z_index, side.crest().z_index, "skórka nad czaszką")
+	assert_eq(skin.mouse_filter, Control.MOUSE_FILTER_STOP, "panel pod spodem nieklikalny")
+	assert_true(niche._timer.is_visible_in_tree(), "czas zostaje")
+	assert_gt(niche.z_index, skin.z_index - 1, "czas nad skórką")
+	assert_true(niche.clock_only, "bez kosztu wajchy")
+	assert_eq(skin.find_children("Key_*", "", true, false).size(), 2, "tylko dwa klawisze")
+	_press(al, "take")
+	await _end(al)
+	await wait_seconds(0.2)
+	for p in parts:
+		assert_true(p.visible, "%s wraca" % p.name)
+	assert_false(niche.clock_only)
+	assert_eq(side.find_children("*", "AlembicDistillPanel", true, false).size(), 0)
+
+
+func test_closing_the_tab_returns_the_panel() -> void:
+	Settings.reduce_motion = true
+	var side := SidePanelJ4.new()
+	side.size = Vector2(519, 1080)
+	add_child_autofree(side)
+	var al := _screen(&"garnet")
+	await _start(al)
+	al._flow.queue_free()
+	await wait_seconds(0.8)
+	assert_true(side.lever().visible, "wajcha wraca")
+	assert_eq(side.find_children("*", "AlembicDistillPanel", true, false).size(), 0)
 
 
 func test_pool_comes_from_the_state() -> void:

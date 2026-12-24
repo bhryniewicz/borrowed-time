@@ -4,7 +4,7 @@
 #   stamp  – ekran okazuje się zdjęciem na druku z teczki: stempel UNDEVIL uderza, teczka się zamyka i otwiera
 #            na nowym ekranie (zatwierdzenie postaci);
 #   portcullis – brama lochu: w kamiennym łuku spada krata z kolcami, za nią gaśnie stary ekran; krata idzie w górę,
-#            schodami w dół w czerwony poblask, a tam nowy ekran (zjazd na głębszy poziom).
+#            schodami w dół w zgniłozieloną mgłę (czerwone tylko znicze), a tam nowy ekran (zjazd na głębszy poziom).
 # Użycie: dziecko dowolnego węzła; `play(&"stamp", func() -> void: router.show(...))`. `on_covered` woła się raz, gdy
 # stary ekran jest w całości zakryty. Długie ładowanie w `on_covered` nie zjada klatek (delta ograniczona do
 # MAX_STEP). `prepare(kind)` wczytuje taśmy w wątku z wyprzedzeniem, `release()` oddaje pamięć karty (ok. 150–180 MB

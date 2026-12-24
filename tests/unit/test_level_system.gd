@@ -297,6 +297,8 @@ func test_level_seen_persists() -> void:
 	Meta.levels_closed = ["1:1"] as Array[String]
 	assert_eq(_mark(1, 1)["reason"], "not_available", "poza level_select")
 	GameAPI.decide({"id": "next_life"})
+	assert_eq(_mark(1, 1)["reason"], "not_available", "wybor postaci to nie teczki")
+	GameAPI.decide({"id": "back_to_levels"})
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LEVEL_SELECT)
 	var listed := GameAPI.available_actions().filter(func(a: Dictionary) -> bool: return a["id"] == &"level_seen")
 	assert_eq(listed.map(func(a: Dictionary) -> Dictionary: return a["params"]),

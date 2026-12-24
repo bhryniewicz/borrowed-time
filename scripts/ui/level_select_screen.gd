@@ -1,6 +1,6 @@
 # Wybór poziomu (ScreenLevelSelect, wybór autora 21.12.2026, uwagi 22.12.2026): dwa kroki w jednym ekranie.
 #   krok 1 „tablica Kręgów” – 9 teczek (LevelCaseCard, 5 + 4); zamknięty Krąg = teczka z kłódką, bez nazwy i obrazka,
-#   krok 2 „zlecenia” – trzy druki obok siebie (LevelOrderForm) na przygaszonym mini arcie Kręgu; klik w druk od razu
+#   krok 2 „zlecenia” – trzy druki obok siebie (LevelOrderForm) na mocniej przygaszonym tle; klik w druk od razu
 #   startuje poziom. Przycisków nie ma – `ui_cancel` cofa o krok, z kroku 1 – `back_pressed`.
 # Dokumenty stoją na środku pola pod sztandarem. Klawiatura i pad: `ui_left/right/up/down` (i WASD) – teczka albo druk,
 # `ui_accept` – otwórz / zacznij. Nic nie jest wskazane, dopóki kursor na coś nie najedzie albo gracz nie użyje
@@ -11,7 +11,7 @@
 # pieczątka → choose_level) nie zdejmie ekranu albo nie zawoła `release()`.
 # Druk odblokowany, a jeszcze niewidziany (LevelEnterFlow.take_unseen), wypełnia się raz: kłódka, malowanie, maszyna do
 # pisania (LevelOrderReveal); klik albo `ui_accept` w trakcie pomija animację i nic nie wybiera.
-# Przejście: teczki gasną, mini art wchodzi z lekkiego zbliżenia, druki wsuwają się od dołu po kolei (STEP_S);
+# Przejście: teczki gasną, tło ciemnieje, druki wsuwają się od dołu po kolei (STEP_S);
 # „Ogranicz ruch” – od razu.
 class_name LevelSelectScreen
 extends Control
@@ -26,7 +26,7 @@ const FIELD_TOP := 118.0  # dół sztandaru; dokumenty wyśrodkowane w pionie od
 const ROW_H := 408.0
 const ORDER_GAP := 44.0
 const BOARD_DIM := 0.1
-const ART_DIM := 0.4
+const ORDERS_DIM := 0.55
 const STEP_S := 0.32
 const STAGGER_S := 0.07
 const FADE_IN_S := 0.25  # wyjście z czerni po zasłonie wyboru postaci
@@ -49,7 +49,6 @@ var _sent := false  # druk zatwierdzony – pieczątka w toku, ekran nie przyjmu
 var _shown := false  # teczka / pasek pod `cursor` ma efekt wskazania
 var _stick := {}  # akcja → gałka wychylona (jeden krok na wychylenie)
 var _banner: ScreenBanner
-var _art: TextureRect
 var _shade: ColorRect
 var _board: Control
 var _desk: Control
@@ -73,10 +72,6 @@ func _ready() -> void:
 	if _data.is_empty():
 		_data = LevelEnterFlow.levels()
 	add_child(_full_art(&"level_select_bg"))
-	_art = _full_art(&"circle_art_1")
-	_art.pivot_offset = _art.size * 0.5
-	_art.visible = false
-	add_child(_art)
 	_shade = LevelPaper.rect(Rect2(0, 0, 1920, 1080), Color(Pal.INK, BOARD_DIM))
 	add_child(_shade)
 	_board = _layer("Board")
@@ -252,7 +247,6 @@ func _open_circle(n: int, animate: bool) -> void:
 	level = 0
 	cursor = n
 	_point(n, _by_keys)  # po otwarciu myszą powrót do teczek nic nie zaznacza
-	_art.texture = UiAssets.texture(StringName(str(c.get("art_id", ""))), Vector2i(1920, 1080))
 	_build_orders()
 	_want = int(_data.get("level", 0)) if n == int(_data.get("circle", 0)) else 0  # ostatnio wybrany
 	for f in _forms:  # inaczej pierwszy otwarty, jeszcze niezamknięty poziom
@@ -324,18 +318,12 @@ func _show_step(animate: bool) -> void:
 	_busy = true
 	_board.visible = true
 	_desk.visible = true
-	_art.visible = true
 	var on := 1.0 if orders else 0.0
 	_board.modulate.a = on
-	_art.modulate.a = 1.0 - on
 	var tw := create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.tween_property(_board, "modulate:a", 1.0 - on, STEP_S * 0.6)
-	tw.tween_property(_shade, "color:a", ART_DIM if orders else BOARD_DIM, STEP_S)
-	tw.tween_property(_art, "modulate:a", on, STEP_S)
+	tw.tween_property(_shade, "color:a", ORDERS_DIM if orders else BOARD_DIM, STEP_S)
 	if orders:
-		_art.pivot_offset = _art.size * 0.5
-		_art.scale = Vector2(1.06, 1.06)
-		tw.tween_property(_art, "scale", Vector2.ONE, STEP_S * 2.0)
 		for i in _forms.size():
 			var f := _forms[i]
 			f.position.y = _orders_y + SLIDE
@@ -356,10 +344,7 @@ func _settle() -> void:
 	_board.modulate.a = 1.0
 	_desk.visible = orders
 	_desk.modulate.a = 1.0
-	_shade.color.a = ART_DIM if orders else BOARD_DIM
-	_art.visible = orders
-	_art.modulate.a = 1.0
-	_art.scale = Vector2.ONE
+	_shade.color.a = ORDERS_DIM if orders else BOARD_DIM
 
 
 # --- klawiatura i pad ---

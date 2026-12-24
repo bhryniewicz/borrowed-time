@@ -4,9 +4,11 @@
 # Stany (M3): in_life (Run.is_alive) / between_lives (po rozliczeniu albo przed pierwszym zyciem). Miedzy zyciami
 # ekrany life_summary → (share_track) i akcje open/close_share_track, share_track_seen, begin_life.
 # 21.12.2026 (StartFlow – scripts/systems/start_flow.gd): po rozliczeniu [character_unlock × n] → [circle_unlock × n]
-# (continue_unlock) → life_summary → (share_track) → next_life → level_select (choose_level) → character_select
-# (back_to_levels) → choose_character → zycie. begin_life {character?, circle?, level?} – start od razu (boty).
+# (continue_unlock) → life_summary → (share_track) → next_life → character_select (back_from_characters)
+# → choose_character → zycie na LevelSystem.target(); level_select (back_to_levels, choose_level) – poza droga do gry,
+# przyszly podglad akt. begin_life {character?, circle?, level?} – start od razu (boty).
 # 24.12.2026: gamble_shares {accept} na raporcie, gdy trwa oferta „postaw premie” (ShareGambleSystem).
+# 26.12.2026: abandon_run (menu glowne z zapisem, menu pauzy) – zlecenie zerwane: raport bez Udzialow (GameMenu).
 # M12: stan menu (STATE_MENU): menu glowne (main_menu_open – start gry, po MAIN MENU) i menu pauzy (menu_open,
 # pauza &"menu"); w menu tylko akcje kind "menu" (open_menu, resume, main_menu, quit, continue_run)
 # + start zycia / Kurs udzialow z menu glownego. Zycie w toku: suspend() (zapis,
@@ -92,6 +94,8 @@ var menu_open: bool = false
 var main_menu_open: bool = false
 ## Kurs udzialow otwarty z menu glownego (close_share_track wraca do menu).
 var _track_from_menu: bool = false
+## Wybor postaci otwarty z menu glownego (back_from_characters wraca do menu, inaczej do raportu).
+var _start_from_menu: bool = false
 ## in_life / between_lives / menu (M12) – tylko odczyt.
 var state: StringName:
 	get:
@@ -408,8 +412,8 @@ func decide(action: Dictionary) -> Dictionary:
 			result = {"scars": Meta.scars, "unlocks": fresh}
 		&"begin_life":
 			result = StartFlow.begin(params)
-		&"next_life", &"choose_level", &"choose_character", &"back_to_levels", &"circle_seen", \
-				&"level_seen", &"continue_unlock", &"play_as":
+		&"next_life", &"choose_level", &"choose_character", &"back_from_characters", &"back_to_levels", \
+				&"circle_seen", &"level_seen", &"continue_unlock", &"play_as":
 			result = StartFlow.decide(id, listed["params"])
 		&"gamble_shares":
 			result = ShareGambleSystem.resolve(bool(listed["params"]["accept"]))
@@ -433,7 +437,8 @@ func decide(action: Dictionary) -> Dictionary:
 		&"buy_counter":
 			var bp: Dictionary = listed["params"]
 			result = Run.counter.buy(StringName(str(bp["item"])), bp)
-		&"credit_open", &"credit_take", &"credit_close": result = Run.credit.decide(id, listed["params"])
+		&"credit_open", &"credit_take", &"credit_waiver_bet", &"credit_close":
+			result = Run.credit.decide(id, listed["params"])
 		&"counter_reset":
 			result = Run.counter.reset_offer()
 		&"insert_crystal":
@@ -481,7 +486,7 @@ func decide(action: Dictionary) -> Dictionary:
 			result = {"circle_unlocked": Meta.circle_unlocked}
 		&"trough_pick", &"trough_deepen": result = Run.trough.decide(id, listed["params"])
 		&"pull_lever", &"reels_survivor_pick", &"reels_class_power": result = Run.reels.decide(id, listed["params"])
-		&"open_menu", &"resume", &"main_menu", &"quit", &"continue_run":
+		&"open_menu", &"resume", &"main_menu", &"quit", &"continue_run", &"abandon_run":
 			var m := GameMenu.decide(id)
 			if m.has("ok"):
 				return m
@@ -623,6 +628,7 @@ func _settle() -> Dictionary:
 		"ticks": Run.tick_count,
 		"seconds": seconds,
 		"reason": String(Run.end_reason),
+		"outcome": LevelSystem.outcome(Run.end_reason),
 		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks),
 		"scars_gained": 0,
 		"kills": Run.kills,
@@ -687,7 +693,8 @@ func _settle_m4(summary: Dictionary) -> void:
 		summary["counter_resets"] = Run.counter.resets
 		summary["sand_bought_s"] = DB.balance.ticks_to_s(Run.counter.sand_bought_ticks)
 	if Run.credit != null:
-		summary["credit"] = {"state": String(Run.credit.state), "term": Run.credit.taken_term}
+		summary["credit"] = {"state": String(Run.credit.state), "term": Run.credit.taken_term,
+			"waiver": String(Run.credit.waiver_state)}
 	var unused := 0
 	for c: Variant in Run.crystals:
 		unused += int(Run.crystals[c])
@@ -739,8 +746,8 @@ func _actions_json() -> Array:
 	return out
 
 
-## Zamkniecie Kursu udzialow: z menu glownego -> z powrotem menu; po podsumowaniu zlecenia -> dalej, do wyboru Kregu
-## i poziomu (jak next_life); przed pierwszym zyciem -> "".
+## Zamkniecie Kursu udzialow: z menu glownego -> z powrotem menu; po podsumowaniu zlecenia -> dalej, do wyboru
+## postaci (jak next_life); przed pierwszym zyciem -> "".
 func _close_share_track() -> Dictionary:
 	between_screen = &""
 	EventBus.emit(&"screen_closed", {"id": String(SCREEN_SHARE_TRACK)})

@@ -5,6 +5,8 @@ three.js działa tu tylko jako aparat: renderuje klatki poza grą. Gra dostaje W
 - `gate` – żelazne wrota (starsze, bez rozwoju).
 - `stamp` – pieczątka na druku, teczka zamyka się i otwiera na nowym ekranie.
 - `portcullis` – brama lochu (zjazd na głębszy poziom): kamienny łuk, brona z kolcami spada i idzie w górę, schody w dół.
+  Głębia lochu jest zgniłozielona (rampa `GREENS`, `LOOK["portcullis"]["green"]`), czerwone tylko znicze. Ruch zwalnia
+  `ease` (klatka taśmy → chwila); zmiana `ease` = nowe `NOTCHES` w `tools/audio/gen_transition_sfx.py`.
   Korytarz to płaskie plany w mgle; `userData.tool` trzyma je w rampie `NIGHT` bez fioletowej mgły na wierzchu.
 - `lift` – krata windy: tylko źródło, w grze zastąpiona przez `portcullis` (taśmy usunięte 24.12.2026).
 

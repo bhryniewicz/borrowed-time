@@ -1,92 +1,90 @@
-# BonusStampEntry – MAKIETA wejścia w bonus (25.12.2026, autor: „wybuchy muszą być, tylko stempel i coś się może innego
-# dziać”). Nie wpięta w grę: podłącza ją sonda tests/scenes/bonus_stamp_probe.tscn, która chowa dzisiejszą planszę
-# (ReelBonusBanner, ReelBigShot). Czasy bierze z nich, więc kurtyna krwi, wajcha i dźwięki grają bez zmian.
-#   A „stamp”  – cień rośnie, żelazny stempel wali w środek pola, wybuch wychodzi spod gumy; zostaje odcisk bez słów;
-#   B „name”   – to samo, pod odciskiem krótka nazwa krojem wygranych;
-#   C „seal”   – pieczęć lakowa pęka od światła, wybucha; odłamki zawisają wokół wypalonego znaku bębna.
-# Taśmy: art/v3/three/bonus_entry/ (three.js poza grą). „Ogranicz ruch”: sam odcisk.
+# BonusStampEntry – wejście w bonus na polu gry (autor 24.12.2026: stempel z wariantu A z nazwą „Trzynastka”): cień
+# rośnie → żelazny stempel wali w środek pola → wybuch spod gumy → odcisk bębna z czaszką i nazwa bonusu pod nim.
+# Reżyseruje ReelBonus: `charge(t)` w czasie skróconego pokazu wygranej (t < 0 – sekundy do uderzenia), `start_blast()`
+# w chwili uderzenia (= start przemiany panelu), `start(at)` bez stempla („Ogranicz ruch”, wczytany zapis), `leave()`
+# po pociągnięciu wajchy. Oś `_t`: s od uderzenia.
+# Taśmy (art/v3/three/bonus_entry/, three.js poza grą) wczytuje w tle `request()` – od wyniku pociągnięcia, na długo
+# przed cieniem; zwalniane zaraz po odegraniu. Barwy tylko z `Pal` (shadery bonus_aura, bonus_blast).
+# „Ogranicz ruch”: odcisk i nazwa wchodzą przenikaniem, bez stempla, wybuchu, wstrząsu i żaru.
 class_name BonusStampEntry
 extends Control
 
-const DIR := "res://assets/sprites/v3/bonus_entry/"
 const BLAST := preload("res://shaders/bonus_blast.gdshader")
 const AURA := preload("res://shaders/bonus_aura.gdshader")
 const SLAM := preload("res://shaders/premul_clamp.gdshader")
+const SLAM_ROWS := "res://assets/sprites/v3/bonus_entry/bonus_slam.json"
+const TAPES := [&"bonus_blast", &"bonus_slam"]
+const MARK := &"bonus_stamp_drum"
+const NAME_KEY := "HUD_REEL_BONUS_NAME"
 
-const LEAD_S := 0.87  # pokaz przed uderzeniem (od zalążka dzisiejszego wejścia do klatek uderzeniowych)
-const HIT_F := 14
-const HOLD_S := 0.05
+const DESIGN_FIELD_W := 1401.0  # pole gry przy panelu 519 px
+const LEAD_S := 0.87  # pokaz przed uderzeniem
+const SETTLED := 4.0  # chwila osi po wszystkich wejściach (wczytany zapis)
+const READY_S := 0.58  # od kiedy można ciągnąć wajchę
+const HOLD_S := 0.05  # stempel stoi na polu (hit-stop)
+const HIT_F := 14  # klatka taśmy tuż przed uderzeniem
+const BLAST_S := 1.0  # koniec taśmy wybuchu
+const CENTER_Y := 392.0  # środek odcisku (slam.js: UP)
 const STAMP_PX := Vector2(860, 424)
 const STAMP_DEG := -6.0
-const MARK_PX := Vector2(640, 384)
-const SEAL_PX := 1200.0  # płótno pieczęci w kawałkach
-const SEAL_K := 0.47
-const CENTER_Y := {"a": 510.0, "b": 392.0, "c": 470.0}
-const NAME_Y := 745.0  # linia bazowa nazwy (środek łuku)
+const NAME_Y := 745.0  # środek wersalików w połowie nazwy
+const NAME_PX := 190.0
+const NAME_ARC := 2400.0
 const NAME_AT := 0.30
-const NAME_SIZE := 190.0
+const NAME_S := 0.16
 const TAPE_PX := Vector2(1600, 1200)
 const OUT_S := 0.55
 const DIM := 0.62
-const SHAKE := Vector2(16, 0.34)
+const SHAKE := Vector2(16, 0.34)  # px, s
+const RM_FADE_S := 0.30
+## dźwięki: id → początek na osi (s); kulminacje plików w tools/audio/gen_bonus_entry_sfx.py
+const SOUNDS := {"bonus_stamp_fall": -LEAD_S, "bonus_stamp_hit": 0.0, "bonus_stamp_blast": HOLD_S,
+	"bonus_stamp_settle": NAME_AT}
 
-var variant := "a"
-var sign_id := "drum"
-var title := ""
-var panel: Control
-var shot: ReelBigShot
-var banner: ReelBonusBanner
-var _t := -INF
-var _sent := {}
+var sfx: ReelSfx
+var field_right := DESIGN_FIELD_W  # px (lokalnie) prawej krawędzi pola gry – ustawia ReelBonus co klatkę
+var flash: Control  # błysk całego ekranu – warstwa na wierzchu panelu (dodaje ReelBonus)
+
+var _t := -INF  # −INF – ukryty
 var _out := -1.0
-var _tex := {}
-var _slam_rows: Array = []
-var _seal_rows: Array = []
-var _word: TrialTitle.Word
-var _dim: Control
+var _sent := {}
+var _tape: Dictionary = {}  # id → Texture2D
+var _rows: Array = []
+var _word := BonusTitle.new()
+var _word_text := ""
+var _root: Control
+var _dim_l: Control
 var _aura: ColorRect
 var _blast: Control
 var _marks: Control
 var _sparks: Control
 var _slam: Control
-var _flash: Control
 
 
-func _ready() -> void:
+func _init() -> void:
 	name = "BonusStampEntry"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	size = Vector2(1920, 1080)
-	var seal := variant == "c"
-	_tex = {
-		"blast": UiAssets.texture(&"bonus_blast_seal" if seal else &"bonus_blast"),
-		"slam": UiAssets.texture(&"bonus_wax" if seal else &"bonus_slam"),
-		"mark": UiAssets.texture(&"bonus_mark_drum" if seal else StringName("bonus_stamp_" + sign_id)),
-		"seal": UiAssets.texture(&"bonus_seal"), "whole": UiAssets.texture(&"bonus_seal_whole"),
-	}
-	_slam_rows = _json("bonus_wax.json" if seal else "bonus_slam.json")
-	_seal_rows = _json("bonus_seal.json")
-	if title != "":
-		_word = TrialTitle.Word.new()
-		_word.build(title, {"style": "big", "size": [NAME_SIZE, NAME_SIZE], "track": 2.0,
-			"arc": Vector3(0, 0, 2400)})
-	_dim = _layer(_draw_dim)
+	visible = false
+	_root = Control.new()
+	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_root)
+	_dim_l = _layer(_root, _draw_dim)
 	_aura = ColorRect.new()
 	_aura.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_aura.material = _mat(AURA, ["dark", "violet", "scab", "blood", "alarm", "bone"])
-	add_child(_aura)
-	_blast = _layer(_draw_blast, _mat(BLAST, ["dark", "violet", "wine", "scab", "blood", "alarm", "bone"]))
-	_marks = _layer(_draw_marks)
-	_sparks = _layer(_draw_sparks)
-	var sm := ShaderMaterial.new()
-	sm.shader = SLAM
-	_slam = _layer(_draw_slam, sm)
-	_flash = _layer(_draw_flash)
-	_flash.reparent.call_deferred(get_parent())  # błysk także na panelu automatu
-	visible = false
+	_root.add_child(_aura)
+	_blast = _layer(_root, _draw_blast, _mat(BLAST, ["dark", "violet", "wine", "scab", "blood", "alarm", "bone"]))
+	_marks = _layer(_root, _draw_marks)
+	_sparks = _layer(_root, _draw_sparks)
+	_slam = _layer(_root, _draw_slam, _mat(SLAM, []))
+	flash = _layer(null, _draw_flash)
+	flash.visible = false
 
 
-func _json(f: String) -> Array:
-	return JSON.parse_string(FileAccess.get_file_as_string(DIR + f))
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE and is_instance_valid(flash) and flash.get_parent() == null:
+		flash.free()
 
 
 func _mat(sh: Shader, cols: Array) -> ShaderMaterial:
@@ -99,206 +97,270 @@ func _mat(sh: Shader, cols: Array) -> ShaderMaterial:
 	return m
 
 
-func _layer(f: Callable, mat: Material = null) -> Control:
+func _layer(parent: Node, f: Callable, mat: Material = null) -> Control:
 	var c := Control.new()
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	c.size = size
 	c.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	c.material = mat
 	c.draw.connect(f)
-	add_child(c)
+	if parent != null:
+		parent.add_child(c)
 	return c
 
 
-# --- czas (s od uderzenia; przed nim ujemny) ---
+# --- taśmy ---
 
-func _process(delta: float) -> void:
-	var rm := Settings.reduce_motion
-	if shot._active and shot._entry and shot._t < ReelBigShot.IMPACT_AT + 0.2:
-		_t = shot._t - ReelBigShot.IMPACT_AT
-		_out = -1.0
-	elif rm and banner.active() and not visible:
-		_t = 0.0
-	elif _t > -INF:
-		_t += delta
-	if _t > 0.0 and banner._out_t >= 0.0 and _out < 0.0:
+static func _path(id: StringName) -> String:
+	var f := str(UiAssets.entry(id).get("file", ""))
+	return "res://" + f if f != "" and ResourceLoader.exists("res://" + f) else ""
+
+
+## Wczytanie w tle (wynik pociągnięcia znany – do uderzenia zostaje cały obrót bębnów).
+func request() -> void:
+	if Settings.reduce_motion:
+		return
+	for id: StringName in TAPES:
+		var p := _path(id)
+		if p != "" and not _tape.has(id) and not _pending(p):
+			ResourceLoader.load_threaded_request(p, "Texture2D")
+	if _rows.is_empty():
+		_rows = JSON.parse_string(FileAccess.get_file_as_string(SLAM_ROWS))
+
+
+func _pending(p: String) -> bool:
+	var st := ResourceLoader.load_threaded_get_status(p)
+	return st == ResourceLoader.THREAD_LOAD_IN_PROGRESS or st == ResourceLoader.THREAD_LOAD_LOADED
+
+
+## Odbiera gotowe taśmy; `wait` – czeka na wątek (dopiero w uderzeniu, gdy dysk nie zdążył).
+func _take(wait: bool) -> void:
+	for id: StringName in TAPES:
+		if _tape.has(id):
+			continue
+		var p := _path(id)
+		if p == "":
+			continue
+		if wait or ResourceLoader.load_threaded_get_status(p) == ResourceLoader.THREAD_LOAD_LOADED:
+			_tape[id] = ResourceLoader.load_threaded_get(p) if _pending(p) else load(p)
+
+
+func _release() -> void:
+	_tape.clear()
+	for id: StringName in TAPES:  # wątek trzeba odebrać, inaczej trzyma zasób
+		var p := _path(id)
+		if p != "" and _pending(p):
+			ResourceLoader.load_threaded_get(p)
+
+
+# --- sterowanie (ReelBonus) ---
+
+func _show() -> void:
+	visible = true
+	flash.visible = not Settings.reduce_motion
+	_out = -1.0
+	_sent.clear()
+	var txt := tr(NAME_KEY).to_upper()
+	if txt != _word_text:
+		_word_text = txt
+		_word.build(txt, NAME_PX, NAME_ARC, DESIGN_FIELD_W - 120.0)
+
+
+## Czekanie na uderzenie: `t` < 0 – sekundy do niego (cień, smugi, opadający stempel).
+func charge(t: float) -> void:
+	if t < -LEAD_S or t >= 0.0 or Settings.reduce_motion:
+		return
+	if not visible:
+		_show()
+	_t = t
+	_take(false)
+	_cues()
+	_apply()
+
+
+## Uderzenie: wybuch, odcisk, nazwa.
+func start_blast() -> void:
+	if not visible:
+		_show()
+	_t = 0.0
+	_take(true)
+	_cues()
+	_apply()
+
+
+## Bez stempla: odcisk i nazwa przenikaniem (od `at` s osi).
+func start(at := 0.0) -> void:
+	_show()
+	_t = at
+	if at < HOLD_S and sfx != null:
+		sfx.play("bonus_stamp_hit", 0.0, 1.0, -8.0)
+	_apply()
+
+
+func leave() -> void:
+	if active() and _out < 0.0:
 		_out = 0.0
+
+
+func hide_now() -> void:
+	_t = -INF
+	_out = -1.0
+	visible = false
+	flash.visible = false
+	_release()
+
+
+func active() -> bool:
+	return _t >= 0.0
+
+
+## s od uderzenia (−INF – ukryty).
+func time() -> float:
+	return _t
+
+
+func ready_for_pull() -> bool:
+	return _t >= READY_S or (active() and Settings.reduce_motion)
+
+
+func advance(delta: float) -> void:
+	if not active():
+		return
+	_t += delta
 	if _out >= 0.0:
 		_out += delta
-	visible = _t > -LEAD_S and _out < OUT_S
-	_flash.visible = visible
-	if _out >= OUT_S:
-		_t = -INF
-		_out = -1.0
-	if visible:
-		if variant == "c":
-			_cue(-0.76, ReelBonusTime.BANNER_HIT_SND)  # pieczęć ląduje
-		else:
-			_cue(0.0, "stamp_hit")
-		_apply()
-	else:
-		_sent.clear()
+		if _out >= (RM_FADE_S if Settings.reduce_motion else OUT_S):
+			hide_now()
+			return
+	if _t > BLAST_S and not _tape.is_empty():
+		_release()
+	_cues()
+	_apply()
 
 
-func _cue(at: float, snd: String) -> void:
-	if _t >= at and not _sent.has(snd):
-		_sent[snd] = true
-		AudioHub.play(snd)
+func _cues() -> void:
+	if Settings.reduce_motion or sfx == null:
+		return
+	for id: String in SOUNDS:
+		var late := _t - float(SOUNDS[id])
+		if late >= 0.0 and not _sent.has(id):
+			_sent[id] = true
+			if late < 0.25:  # wejście od środka osi (wczytany zapis) – bez dźwięku
+				sfx.play(id, late)
 
+
+# --- układ ---
 
 func _seg(a: float, b: float) -> float:
 	return clampf((_t - a) / (b - a), 0.0, 1.0)
 
 
 func _gone() -> float:
-	return smoothstep(0.0, 1.0, clampf(_out / OUT_S, 0.0, 1.0)) if _out >= 0.0 else 0.0
+	if _out < 0.0:
+		return 0.0
+	return smoothstep(0.0, RM_FADE_S if Settings.reduce_motion else OUT_S, _out)
 
 
-func _field_w() -> float:
-	return panel.position.x
+## Widoczność odcisku i nazwy (przenikanie przy „Ogranicz ruch” i przy wyjściu).
+func _live() -> float:
+	return (_seg(0.0, RM_FADE_S) if Settings.reduce_motion else 1.0) * (1.0 - _gone())
+
+
+## Pole gry (lokalnie, z zapasem na wstrząs): od lewej krawędzi okna do panelu.
+func _field() -> Rect2:
+	var o := global_position if is_inside_tree() else Vector2.ZERO
+	var vh := get_viewport_rect().size.y if is_inside_tree() else size.y
+	return Rect2(-o, Vector2(field_right + o.x, vh)).grow(40.0)
 
 
 func _c() -> Vector2:
-	return Vector2(roundf(_field_w() * 0.5), CENTER_Y[variant])
+	return Vector2(roundf(_field().get_center().x), CENTER_Y)
 
 
 func _apply() -> void:
 	var rm := Settings.reduce_motion
 	var sh := Vector2.ZERO
-	if _t > HOLD_S and not rm:
-		var k := pow(1.0 - _seg(HOLD_S, HOLD_S + SHAKE.y), 2.0)
-		sh = Vector2(sin(_t * 71.0) * 0.6, cos(_t * 88.0)) * SHAKE.x * k
-	position = sh
-	var seal := variant == "c"
-	var live := 1.0 - _gone()
-	_aura.position = Vector2(-40, -40)
-	_aura.size = Vector2(_field_w() + 80.0, 1160.0)
-	var m := _aura.material as ShaderMaterial
-	var pre := _seg(-LEAD_S, 0.0)
+	if _t > HOLD_S and not rm and Settings.screen_shake:
+		sh = Vector2(sin(_t * 71.0) * 0.6, cos(_t * 88.0)) * SHAKE.x * pow(1.0 - _seg(HOLD_S, HOLD_S + SHAKE.y), 2.0)
+	_root.position = sh
+	var f := _field()
+	_aura.position = f.position
+	_aura.size = f.size
 	var hit := _t >= 0.0
-	m.set_shader_parameter(&"rect_px", _aura.size)
-	m.set_shader_parameter(&"center_px", _c() - _aura.position)
-	m.set_shader_parameter(&"box", Vector2(2.5, 2.5) if seal else STAMP_PX * 0.005)
-	m.set_shader_parameter(&"tilt", 0.0 if seal else deg_to_rad(STAMP_DEG))
-	m.set_shader_parameter(&"roundness", 1.0 if seal else 0.0)
+	var pre := _seg(-LEAD_S, 0.0)
+	var m := _aura.material as ShaderMaterial
+	m.set_shader_parameter(&"rect_px", f.size)
+	m.set_shader_parameter(&"center_px", _c() - f.position)
+	m.set_shader_parameter(&"box", STAMP_PX * 0.005)
+	m.set_shader_parameter(&"tilt", deg_to_rad(STAMP_DEG))
 	m.set_shader_parameter(&"time", maxf(_t, 0.0))
 	m.set_shader_parameter(&"charge", 0.0 if hit else pre)
-	m.set_shader_parameter(&"shadow", 0.0 if hit or seal else pow(pre, 1.6))
-	m.set_shader_parameter(&"core", 0.0 if hit or not seal else pow(_seg(-0.68, 0.0), 1.8))
-	m.set_shader_parameter(&"power", 0.0 if rm else smoothstep(0.12, 0.75, _t) * live)
-	m.set_shader_parameter(&"scorch", (1.0 if rm else _seg(0.0, 0.12)) * live)
-	for c: Control in [_dim, _blast, _marks, _sparks, _slam, _flash]:
+	m.set_shader_parameter(&"shadow", 0.0 if hit else pow(pre, 1.6))
+	m.set_shader_parameter(&"power", 0.0 if rm else smoothstep(0.12, 0.75, _t) * _live())
+	m.set_shader_parameter(&"scorch", _live() if hit else 0.0)
+	for c: Control in [_dim_l, _blast, _marks, _sparks, _slam, flash]:
 		c.queue_redraw()
 
 
 # --- rysowanie ---
 
 func _draw_dim() -> void:
-	var k := (1.0 if Settings.reduce_motion else _seg(-LEAD_S, -LEAD_S + 0.25)) * (1.0 - _gone())
-	_dim.draw_rect(Rect2(-40, -40, _field_w() + 80.0, 1160), Color(Pal.VOID_DEEP, DIM * k))
+	var k := _live() * (1.0 if Settings.reduce_motion else _seg(-LEAD_S, -LEAD_S + 0.25))
+	_dim_l.draw_rect(_field(), Color(Pal.VOID_DEEP, DIM * k))
 
 
 ## Klatka taśmy wybuchu wg jej osi (0…11 co 1/60 s, dalej co 1/30 s) z przenikaniem do następnej.
 func _draw_blast() -> void:
-	if _t < 0.0 or Settings.reduce_motion:
+	var tex := _tape.get(&"bonus_blast") as Texture2D
+	if tex == null or Settings.reduce_motion:
+		return
+	if _t < 0.0:  # niewidoczny punkt w czasie cienia: shader i tekstura gotowe, zanim padnie uderzenie
+		_blast.draw_texture_rect(tex, Rect2(0, 0, 1, 1), false, Color(Color.WHITE, 0.0))
 		return
 	var f := _t * 60.0 if _t < 0.2 else 12.0 + (_t - 0.2) * 30.0
 	if f >= 35.0:
 		return
 	var m := _blast.material as ShaderMaterial
 	var i := int(f)
+	var px := TAPE_PX * maxf(1.0, (1100.0 - CENTER_Y) / (TAPE_PX.y * 0.5))  # sięga dołu pola
 	m.set_shader_parameter(&"cell", Vector2.ONE / 6.0)
 	m.set_shader_parameter(&"frame", Vector2(i % 6, i / 6))
 	m.set_shader_parameter(&"frame2", Vector2((i + 1) % 6, (i + 1) / 6))
 	m.set_shader_parameter(&"blend", f - i)
 	m.set_shader_parameter(&"gain", lerpf(1.0, 0.75, _seg(0.0, 0.4)))
-	var px := TAPE_PX * maxf(1.0, (1100.0 - _c().y) / (TAPE_PX.y * 0.5))  # sięga dołu pola także przy odcisku wyżej (B)
-	_blast.draw_texture_rect(_tex["blast"], Rect2(_c() - px * 0.5, px), false,
+	m.set_shader_parameter(&"size_px", px)
+	m.set_shader_parameter(&"box", STAMP_PX * 0.5)
+	m.set_shader_parameter(&"tilt", deg_to_rad(STAMP_DEG))
+	_blast.draw_texture_rect(tex, Rect2(_c() - px * 0.5, px), false,
 		Color(Color.WHITE, 1.0 - smoothstep(30.0, 35.0, f)))
 
 
-## Odcisk (gorący tuż po uderzeniu, potem stygnie), nazwa, pieczęć w kawałkach.
+## Odcisk (od razu w pełnym tuszu, chwilę rozżarzony) i nazwa.
 func _draw_marks() -> void:
-	var live := 1.0 - _gone()
-	if variant == "c":
-		_draw_mark(MARK_PX, 0.0, live)
-		_draw_seal(live)
-		return
-	_draw_mark(STAMP_PX, STAMP_DEG, live)
-	if _word != null and _t >= NAME_AT:
-		var u := _seg(NAME_AT, NAME_AT + 0.16)
-		var k := 1.0 if Settings.reduce_motion else lerpf(1.7, 1.0, 1.0 - pow(1.0 - u, 3.0))
-		k *= 1.0 + 0.04 * sin(_seg(NAME_AT + 0.16, NAME_AT + 0.34) * PI)
-		var a := (1.0 if Settings.reduce_motion else minf(u * 2.0, 1.0)) * live
-		_word.draw(_marks, Vector2(_c().x, NAME_Y), Vector2.ONE * k, Color(Color.WHITE, a))
-
-
-func _draw_mark(px: Vector2, deg: float, live: float) -> void:
 	if _t < 0.0:
 		return
-	var seal := variant == "c"
-	var hot := 0.0 if Settings.reduce_motion else exp(-_t * (2.4 if seal else 3.4))
-	var pulse := 0.0 if Settings.reduce_motion else 0.05 * sin(_t * 2.1)
-	var col := Color(1.0 + hot * 0.2 + pulse, 1.0 + hot * 7.0, 1.0 + hot * 7.0, live)
-	var k := 1.0 - 0.12 * _gone()
-	if seal and not Settings.reduce_motion:
-		k *= lerpf(0.72, 1.0, 1.0 - pow(1.0 - _seg(0.0, 0.3), 3.0))
-	_marks.draw_set_transform(_c(), deg_to_rad(deg), Vector2.ONE * k)
-	_marks.draw_texture_rect(_tex["mark"], Rect2(-px * 0.5, px), false, col)
+	var rm := Settings.reduce_motion
+	var live := _live()
+	var hot := 0.0 if rm else exp(-_t * 6.0)
+	var glow := 1.0 + hot * 0.25 + (0.0 if rm else 0.05 * sin(_t * 2.1))
+	_marks.draw_set_transform(_c(), deg_to_rad(STAMP_DEG), Vector2.ONE * (1.0 - 0.12 * (0.0 if rm else _gone())))
+	_marks.draw_texture_rect(UiAssets.texture(MARK), Rect2(-STAMP_PX * 0.5, STAMP_PX), false,
+		Color(glow, glow + hot, glow + hot, live))
 	_marks.draw_set_transform(Vector2.ZERO)
-
-
-## C: pieczęć spada, pęka od środka, wybucha; część odłamków leci w ekran, reszta zawisa wokół znaku.
-func _draw_seal(live: float) -> void:
-	if Settings.reduce_motion:
+	if not rm and _t < NAME_AT:
 		return
-	var c := _c()
-	var crack := _seg(-0.62, 0.0)
-	if _t < -0.62:
-		var u := _seg(-LEAD_S, -LEAD_S + 0.13)
-		var k := lerpf(1.55, 1.0, u * u) * SEAL_K * SEAL_PX
-		_marks.draw_texture_rect(_tex["whole"], Rect2(c - Vector2(k, k) * 0.5, Vector2(k, k)), false,
-			Color(Color.WHITE, minf(u * 2.0, 1.0)))
-		return
-	var drum_at := panel.position + Vector2(258, 405)
-	for i in _seal_rows.size():
-		var r: Array = _seal_rows[i]
-		var off := Vector2(r[6], r[7]) * SEAL_K
-		var dir := off.normalized() if off.length() > 4.0 else Vector2.from_angle(i * 2.4)
-		var h := _h(i)
-		var pos := c + off * (1.0 + 0.10 * pow(crack, 2.0))
-		var rot := (h - 0.5) * 0.10 * crack * crack
-		var k := SEAL_K
-		var a := 1.0
-		if _t < 0.0:
-			pos += Vector2(sin(_t * 150.0 + i), cos(_t * 171.0 + i * 2.0)) * 3.0 * pow(crack, 3.0)
-		else:
-			var fly := i % 3 == 0  # co trzeci odłamek leci prosto w ekran i znika
-			var e := 1.0 - exp(-_t * (5.0 if fly else 7.0))
-			var ring := Vector2(1.45, 0.92) * (330.0 + 130.0 * h)
-			var to := c + dir.rotated((h - 0.5) * 0.7) * (Vector2(1700, 1300) if fly else ring)
-			pos = (c + off).lerp(to, e)
-			rot += (h - 0.5) * (9.0 if fly else 5.0) * e + _t * (h - 0.5) * 0.25
-			k *= lerpf(1.0, 2.8 if fly else 0.42 + 0.30 * h, e)
-			pos += Vector2(sin(_t * 0.9 + i), cos(_t * 1.1 + i * 1.7)) * 9.0 * e
-			a = 1.0 - _seg(0.25, 0.5) if fly else 1.0
-			var g := _gone()  # wajcha pociągnięta – odłamki wciąga automat
-			pos = pos.lerp(drum_at, g * g)
-			k *= 1.0 - 0.6 * g
-			a *= live
-		if a <= 0.0:
-			continue
-		_marks.draw_set_transform(pos, rot, Vector2(k, k))
-		var tint := Color(1.0 + exp(-maxf(_t, 0.0) * 5.0) * 0.5 * crack, 1.0, 1.0, a)
-		_marks.draw_texture_rect_region(_tex["seal"], Rect2(r[4], r[5], r[2], r[3]), Rect2(r[0], r[1], r[2], r[3]), tint)
-	_marks.draw_set_transform(Vector2.ZERO)
+	var u := 1.0 if rm else _seg(NAME_AT, NAME_AT + NAME_S)
+	var k := lerpf(1.7, 1.0, 1.0 - pow(1.0 - u, 3.0))
+	if not rm:
+		k *= 1.0 + 0.04 * sin(_seg(NAME_AT + NAME_S, NAME_AT + NAME_S + 0.18) * PI)
+	_word.draw(_marks, Vector2(_c().x, NAME_Y), Vector2.ONE * k, Color(Color.WHITE, minf(u * 2.0, 1.0) * live))
 
 
 ## Żar unoszący się znad odcisku; po pociągnięciu wajchy ciągnie do bębna.
 func _draw_sparks() -> void:
 	if _t < 0.05 or Settings.reduce_motion:
 		return
-	var drum_at := panel.position + Vector2(258, 405)
+	var drum_at := Vector2(field_right, 0) + ReelBigShot.WINDOW_C
 	for i in 70:
 		var life := 1.1 + 1.6 * _h(i * 5 + 1)
 		var n := _t / life + _h(i * 5 + 2)
@@ -311,44 +373,42 @@ func _draw_sparks() -> void:
 		p = p.lerp(drum_at, pow(_gone(), 2.0))
 		var a := sin(u * PI) * (1.0 - _gone())
 		var w := 1.5 + 3.0 * _h(s + 6)
-		var col := Pal.BONE if _h(s + 8) > 0.85 else Pal.ALARM
 		_sparks.draw_circle(p, w * 2.6, Color(Pal.BLOOD, 0.22 * a), true, -1.0, true)
-		_sparks.draw_circle(p, w, Color(col, a), true, -1.0, true)
+		_sparks.draw_circle(p, w, Color(Pal.BONE if _h(s + 8) > 0.85 else Pal.ALARM, a), true, -1.0, true)
 
 
-## Taśma stempla (A, B) albo odłamków laku (C).
+## Taśma stempla: opadanie, HOLD_S na polu (ostatnia klatka), odlot z odłamkami.
 func _draw_slam() -> void:
-	if Settings.reduce_motion or _slam_rows.is_empty():
+	var tex := _tape.get(&"bonus_slam") as Texture2D
+	if tex == null or _rows.is_empty() or Settings.reduce_motion:
 		return
-	var last := _slam_rows.size() - 1
-	var i := int(maxf(_t - HOLD_S, 0.0) * 60.0)
-	if variant == "c":
-		if _t < 0.0 or i > last:
+	var last := _rows.size() - 1
+	var i := last
+	if _t < 0.0:
+		i = HIT_F + int(floorf(_t * 60.0))
+		if i < 0:  # niewidoczny punkt: tekstura w karcie, zanim stempel wejdzie w kadr
+			_slam.draw_texture_rect_region(tex, Rect2(0, 0, 1, 1), Rect2(0, 0, 1, 1), Color(Color.WHITE, 0.0))
 			return
-	else:
-		i = HIT_F + int(floorf(_t * 60.0)) if _t < 0.0 else (last if _t < HOLD_S else HIT_F + i)
-		if i < 0 or (i >= last and _t >= HOLD_S):
+	elif _t >= HOLD_S:
+		i = HIT_F + int((_t - HOLD_S) * 60.0)
+		if i >= last:
 			return
-	var f: Array = _slam_rows[i]
+	var f: Array = _rows[i]
 	var src := Rect2(f[0], f[1], f[2], f[3])
-	# taśma ma wysokość ekranu: poza chwilą uderzenia leży na nim równo, żeby jej brzeg nie ucinał stempla
-	var c := _c()
-	c.y = lerpf(c.y, 540.0, pow(_seg(0.0, -0.2), 0.2) if _t < 0.0 else _seg(HOLD_S, 0.16))
-	_slam.draw_texture_rect_region(_tex["slam"], Rect2(c + Vector2(f[4], f[5]) - Vector2(960, 540),
+	_slam.draw_texture_rect_region(tex, Rect2(Vector2(_c().x - 960.0 + float(f[4]), float(f[5])),
 		src.size * float(f[6])), src)
 
 
 ## Kulminacja: krótki błysk całego ekranu (kość → krew), także na panelu.
 func _draw_flash() -> void:
-	if _t < 0.0 or Settings.reduce_motion:
+	if _t < 0.0 or _t > 0.26 or Settings.reduce_motion:
 		return
-	var r := Rect2(-60, -60, 2040, 1200)
+	var r := flash.get_global_transform().affine_inverse() * flash.get_viewport_rect().grow(60.0)
 	var a := 1.0 - _seg(0.0, 0.05)
 	if a > 0.0:
-		_flash.draw_rect(r, Color(Pal.BONE, 0.42 * a))
+		flash.draw_rect(r, Color(Pal.BONE, 0.24 * a))
 	var b := 1.0 - _seg(0.03, 0.26)
-	if b > 0.0:
-		_flash.draw_rect(r, Color(Pal.ALARM, 0.20 * b * b))
+	flash.draw_rect(r, Color(Pal.ALARM, 0.20 * b * b))
 
 
 func _h(i: int) -> float:

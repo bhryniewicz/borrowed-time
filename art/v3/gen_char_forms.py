@@ -14,8 +14,8 @@ from PIL import Image, ImageDraw
 import gen_level_orders as lo
 import gen_work_form as wf
 
-W, H, SEED = 600, 620, 211
-LINE_Y = 340
+W, H, SEED = 600, 568, 211
+LINE_Y = 292
 MARGIN = 22  # linia marginesu – jak na druku poziomu
 X0, X1 = MARGIN + 6, W - 22
 STRONG = wf.PRINT + (210,)

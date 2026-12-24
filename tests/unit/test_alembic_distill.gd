@@ -1,6 +1,6 @@
 extends GutTest
 # Destylacja dalej w Alembiku (AlembicDistill, decyzja autora 23–24.12.2026): zbieram / gram dalej o calosc, bez
-# limitu prob, malejaca szansa, porazka = przepada wszystko; sukces = krysztal wg wag zastepuje zawartosc.
+# limitu prob, malejaca szansa, porazka = przepada wszystko; sukces = krysztal nie gorszy zastepuje zawartosc.
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
@@ -162,7 +162,7 @@ func test_shown_chance_matches_rolls() -> void:
 func test_results_match_weights() -> void:
 	Rng.set_seed(42)
 	var c := SurvivorSystem.Cauldron.new()
-	c.result = &"opal"
+	c.result = &"quartz"  # najgorszy – pula pelna
 	var rows: Array = DB.balance.get_value("survivors.distill.weights")
 	for level in rows.size() + 1:
 		c.level = level
@@ -177,6 +177,87 @@ func test_results_match_weights() -> void:
 		assert_eq(hits.size(), w.size())
 		for id: Variant in w:
 			assert_almost_eq(int(hits.get(id, 0)) / 10000.0, float(w[id]) / total, 0.015, "%d %s" % [level, id])
+
+
+## Pula naczynia = wiersz wag bez krysztalow gorszych niz zawartosc; snapshot pokazuje to samo.
+func test_pool_excludes_worse_crystals() -> void:
+	var order: Array = DB.balance.get_value("survivors.distill.rank")
+	_ready_with("quartz")
+	var c := Run.survivors.cauldrons[0]
+	for level in 5:
+		c.level = level
+		var row := AlembicDistill.weights(level)
+		for i in order.size():
+			c.result = StringName(str(order[i]))
+			var got := {}
+			for p: Dictionary in _state()["distill"]["pool"]:
+				got[p["crystal"]] = p["weight"]
+			assert_eq(got.size(), order.size() - i, "%s, poziom %d" % [order[i], level])
+			for id: Variant in order.slice(i):
+				assert_eq(float(got.get(id, 0.0)), float(row[id]), "waga %s bez zmian" % id)
+	c.result = &"opal"
+	var last: Array = _state()["distill"]["pool"]
+	assert_eq(last.size(), 1)
+	assert_eq(last[0]["crystal"], "opal")
+
+
+## 10 000 losowan na krysztal: nigdy gorszy, a czestosci = wagi po renormalizacji.
+func test_result_never_worse_than_vessel() -> void:
+	Rng.set_seed(42)
+	var order: Array = DB.balance.get_value("survivors.distill.rank")
+	var row := AlembicDistill.weights(0)
+	var c := SurvivorSystem.Cauldron.new()
+	for i in order.size():
+		c.result = StringName(str(order[i]))
+		var hits := {}
+		for _i in 10000:
+			AlembicDistill.roll_next(c)
+			hits[String(c.next_result)] = int(hits.get(String(c.next_result), 0)) + 1
+		var total := 0.0
+		for id: Variant in order.slice(i):
+			total += float(row[id])
+		for k in order.size():
+			var share := int(hits.get(order[k], 0)) / 10000.0
+			if k < i:
+				assert_eq(share, 0.0, "%s gorszy niz %s" % [order[k], order[i]])
+			else:
+				assert_almost_eq(share, float(row[order[k]]) / total, 0.015, "%s -> %s" % [order[i], order[k]])
+
+
+func _chain(rng_seed: int) -> Array[String]:
+	Rng.set_seed(rng_seed)
+	var c := SurvivorSystem.Cauldron.new()
+	c.result = &"quartz"
+	var out: Array[String] = []
+	for level in 12:
+		c.level = level
+		AlembicDistill.roll_next(c)
+		assert_gte(AlembicDistill.rank(c.next_result), AlembicDistill.rank(c.result), "jakosc nie spada")
+		c.result = c.next_result
+		out.append(String(c.result))
+	return out
+
+
+func test_chain_is_deterministic() -> void:
+	var seen := {}
+	for s in 20:
+		var a := _chain(s)
+		assert_eq(a, _chain(s), "ziarno %d" % s)
+		seen[str(a)] = true
+	assert_gt(seen.size(), 1, "rozne ziarna daja rozne ciagi")
+
+
+func test_old_save_with_worse_next_rerolls() -> void:
+	_ready_with("onyx")
+	Run.survivors.cauldrons[0].next_result = &"quartz"  # zapis sprzed reguly rank
+	assert_eq(Save.apply_run_dict(Save.run_to_dict()), "")
+	var next := StringName(str(_state()["distill"]["next"]["crystal"]))
+	assert_gte(AlembicDistill.rank(next), AlembicDistill.rank(&"onyx"))
+
+
+func test_validate_rank() -> void:
+	DB.balance.override("survivors.distill.rank", ["quartz", "garnet", "amethyst", "onyx", "onyx"])
+	assert_eq(AlembicDistill.validate().size(), 2, "zdublowany onyks i brak opalu")
 
 
 func test_own_stream() -> void:

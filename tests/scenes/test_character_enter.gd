@@ -182,17 +182,3 @@ func test_failed_begin_leaves_screen_usable() -> void:
 	assert_false(s._passage.active(), "nowe przejście czeka")
 	s.pick(0)
 	assert_eq(str(s._cur().get("id", "")), "condemned", "wybór znowu działa")
-
-
-func test_passage_portcullis_only_when_going_deeper() -> void:
-	var was := LevelEnterFlow.last_started
-	LevelEnterFlow.last_started = {}
-	assert_eq(LevelEnterFlow.passage_kind(), SceneTransition3D.STAMP, "pierwszy start w sesji")
-	LevelEnterFlow.last_started = {"circle": 1, "level": 1}
-	assert_eq(LevelEnterFlow.passage_kind(), SceneTransition3D.STAMP, "ten sam poziom")
-	assert_true(LevelEnterFlow._deeper({"circle": 1, "level": 2}, {"circle": 1, "level": 1}))
-	assert_true(LevelEnterFlow._deeper({"circle": 2, "level": 1}, {"circle": 1, "level": 3}))
-	assert_false(LevelEnterFlow._deeper({"circle": 1, "level": 3}, {"circle": 2, "level": 1}))
-	LevelEnterFlow.last_started = {"circle": 0, "level": 1}
-	assert_eq(LevelEnterFlow.passage_kind(), SceneTransition3D.PORTCULLIS, "głębiej – brama lochu")
-	LevelEnterFlow.last_started = was

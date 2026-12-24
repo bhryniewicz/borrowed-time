@@ -19,7 +19,7 @@
 # Ekran sam czyta stan i woła tylko
 # GameAPI.decide – nie rusza Hourglass.
 # 18.12.2026 (autor: „nie mamy aktywnego taba”): przycisk otwartej zakładki w stanie AKTYWNYM (wygląd: PanelTabButton
-# `active` / `style`), pozostałe przygaszone (`dimmed`); klik w aktywną zakładkę ją zamyka (wcześniej nic nie robił).
+# `active`), pozostałe przygaszone (`dimmed`); klik w aktywną zakładkę ją zamyka (wcześniej nic nie robił).
 # 24.12.2026 (autor): sygnał „coś tu czeka” = tylko ikona (`fresh`, TabSignal): ALEMBIK – gotowe naczynie, MASZYNY –
 # nieobejrzany schemat (`Run.schematics.new_ids`), SKLEP – towar, którego nie było przy ostatniej wizycie (nowe
 # piętro, odnowiony kryształ). Otwarcie zakładki gasi: „widziane” naczynia i towary pamięta UI (`_seen_*`, do końca

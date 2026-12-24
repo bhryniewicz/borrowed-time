@@ -17,8 +17,8 @@ const GAP := 8.0
 const OUTLINE := PerkStrip.OUTLINE
 const CHAMFER := PerkStrip.CHAMFER
 const SHADOW := PerkStrip.SHADOW
-const ICON := 72.0
-const ICON_TOP := 9.0
+const ICON := 60.0  # autor 24.12.2026: mniejszy kryształ na tabliczce (było 72)
+const ICON_TOP := 18.0
 const NUM := Rect2(6, 92, 84, 27)  # pole liczby pod obrazkiem (odstęp od kryształu – autor 24.12.2026)
 # --- czasy (s) ---
 const ROLL_S := 0.24  # liczba przewija się w okienku

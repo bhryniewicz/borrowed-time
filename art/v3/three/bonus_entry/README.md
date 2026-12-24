@@ -1,14 +1,16 @@
-# Wejście w bonus ze stemplem (makieta, 25.12.2026)
+# Wejście w bonus ze stemplem („TRZYNASTKA” / „HAZARD PAY”)
 
 three.js jako aparat poza grą; wspólny warsztat: `../controller/shot.js`, `../transitions/`.
 
-- `blast.js` – wybuch wolumetryczny (raymarching) + snopy światła + filtr Kuwahary; `blast` spod prostokąta stempla,
-  `blast_seal` spod okrągłej pieczęci. Taśma bez barw, kolor z palety nadaje `shaders/bonus_blast.gdshader`.
-- `slam.js` – `slam`: stempel, odłamki, skrawki druków; `wax`: same odłamki laku.
-- `seal.js` – pieczęć lakowa (jedna klatka), `pack.py` tnie ją na kawałki; pękanie i rozrzut robi kod.
-- znaki odcisków i `seal_mask.png`: `art/v3/gen_bonus_signs.py`.
+- `blast.js` – wybuch wolumetryczny (raymarching) spod prostokąta stempla + snopy światła + filtr Kuwahary. Taśma bez
+  barw, kolor z palety nadaje `shaders/bonus_blast.gdshader`.
+- `slam.js` – żelazny stempel (rodzina `../transitions/stamp.js`), odłamki, skrawki druków, krople tuszu.
+- `seal.js`, `seal_mask.png` – pieczęć z odrzuconej makiety (wariant C), gra jej nie używa.
+- znak odcisku: `art/v3/gen_bonus_signs.py`.
 
-1. `THREE_DIR=<pakiet three 0.188> node render.mjs <blast|blast_seal|slam|wax|seal> --out=<k>/<rodzaj>`
-2. `python3 pack.py <k>` → `assets/sprites/v3/bonus_entry/`, potem `godot --headless --import`.
+1. `THREE_DIR=<pakiet three 0.188> node render.mjs <blast|slam> --out=<k>/<rodzaj>`
+2. `python3 pack.py <k>` → `assets/sprites/v3/bonus_entry/`, potem `godot --headless --import`
+   (obie taśmy: import „VRAM Compressed” z „High Quality” – BC7).
 
-Pokaz: `scripts/ui/j4/bonus_stamp_entry.gd`, sonda `tests/scenes/bonus_stamp_probe.tscn` (`--variant=0|a|b|c`).
+W grze: `scripts/ui/j4/bonus_stamp_entry.gd` (reżyseria: `reel_bonus.gd`), dźwięki `tools/audio/gen_bonus_entry_sfx.py`,
+sonda `tests/scenes/bonus_stamp_probe.tscn`.

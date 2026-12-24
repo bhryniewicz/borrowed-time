@@ -1,5 +1,5 @@
-# AlembicDistillFx – efekty hazardu Alembiku na całym ekranie: iskry z naczynia do bębna,
-# rozbłysk kryształu, na którym stanął bęben, przelot do magazynu, pęknięcie naczynia i szary dym.
+# AlembicDistillFx – efekty destylacji na całym ekranie: iskry z naczynia do łuku panelu, wyskok kryształu z tabliczki,
+# na której stanął bęben, przelot do magazynu, pęknięcie naczynia i szary dym. Bez napisów.
 # Światło, iskry i dym rysowane w widoku ×1/3 (640×360, Nearest) – jedna kratka = 3 px; kamień w skali całkowitej.
 # Tylko tokeny. „Ogranicz ruch”: bez iskier, błysków, dymu i lotu – kamień i napis od razu.
 class_name AlembicDistillFx
@@ -7,12 +7,12 @@ extends Control
 
 const G := 3.0
 const VIEW := Vector2i(640, 360)
-const NATIVE := 32.0
 const FEED := 46
 const FEED_S := 0.55
-const POP_K := 4  # kamień przed bębnem: px ekranu na piksel rysunku
-const POP_S := 0.065
-const HOLD_S := 0.75
+const POP_S := 0.26  # kryształ wyskakuje z tabliczki i osiada
+const POP := 0.42
+const HOLD_S := 0.35
+const LAND := 60.0  # wielkość na tabliczce magazynu (AlembicStore.ICON)
 const FLY_S := 0.40
 const PUFFS := 30
 const SMOKE_S := 2.6
@@ -22,7 +22,6 @@ var _clock := 0.0
 var _view: SubViewport
 var _ink: Control
 var _icon: TextureRect
-var _plaque: ReelPlaque
 var _jobs: Array[Dictionary] = []  # {kind, t, len, at, …}
 
 
@@ -49,9 +48,6 @@ func _ready() -> void:
 	_icon = LevelPaper.art(null, Rect2())
 	_icon.visible = false
 	add_child(_icon)
-	_plaque = ReelPlaque.new()
-	_plaque.thick = 3
-	add_child(_plaque)
 
 
 func _process(delta: float) -> void:
@@ -81,48 +77,35 @@ func feed(from: Vector2, to: Vector2) -> void:
 	_add(&"feed", from, FEED_S + 0.6, {"to": (to / G).floor()})
 
 
-## Bęben stanął na krysztale: błysk, promienie w siłę rzadkości, ikona wyskakuje i osiada na polu.
+## Bęben stanął na krysztale: iskry w jego barwach i wyskok ikony z tabliczki.
 func reveal(key: String, at: Vector2) -> void:
 	var tier := AlembicWinFx.tier_of(key)
 	AudioHub.play(["alembic_win_1", "alembic_win_2", "alembic_win_2"][tier])
-	_add(&"rays", at, 0.9 + 0.3 * tier, {"cols": [Pal.BONE, Pal.GRACE, Pal.GRACE_DARK],
-		"n": 12 + tier * 2, "r": 78.0 + 14.0 * tier})
-	_add(&"sparks", at, 1.0, {"cols": AlembicWinFx.colors(key), "n": 40 + tier * 20, "v": 150.0 + 20.0 * tier})
+	_add(&"sparks", at, 1.0, {"cols": AlembicWinFx.colors(key), "n": 40 + tier * 20, "v": 130.0 + 20.0 * tier})
 	if not Settings.reduce_motion:
-		for k: int in [POP_K + 2, POP_K + 1]:
-			_set_icon(key, at, k)
-			await _wait(POP_S)
-		_set_icon(key, at, POP_K)
+		var t := 0.0
+		while t < POP_S:
+			_set_icon(key, at, AlembicDistillDrum.ICON * (1.0 + POP * sin(PI * pow(t / POP_S, 0.6))))
+			await get_tree().process_frame
+			t += get_process_delta_time()
+		_set_icon(key, at, AlembicDistillDrum.ICON)
 		await _wait(HOLD_S)
 	_icon.visible = false
 
 
-## Kamień leci z `from` do `to` łukiem, malejąc do ×3.
+## Kryształ leci z `from` do `to` łukiem, malejąc do wielkości na tabliczce magazynu.
 func fly(key: String, from: Vector2, to: Vector2) -> void:
-	_plaque.visible = false
 	if not Settings.reduce_motion:
 		AudioHub.play("alembic_fly")
 		_add(&"trail", from, FLY_S + 0.2, {"to": (to / G).floor(), "cols": AlembicWinFx.colors(key)})
 		var t := 0.0
 		while t < FLY_S:
 			var u := t / FLY_S
-			_set_icon(key, _arc(from, to, u * u * (1.6 - 0.6 * u)), POP_K if u < 0.3 else 3)
+			_set_icon(key, _arc(from, to, u * u * (1.6 - 0.6 * u)), lerpf(AlembicDistillDrum.ICON, LAND, u))
 			t += get_process_delta_time()
 			await get_tree().process_frame
 	_icon.visible = false
 	_add(&"sparks", to, 0.6, {"cols": AlembicWinFx.colors(key), "n": 14, "v": 90.0})
-
-
-func say(lines: Array, at: Vector2, border: Color) -> void:
-	_plaque.border = border
-	_plaque.set_lines(lines)
-	_plaque.place(at)
-	_plaque.visible = true
-
-
-func hush() -> void:
-	_plaque.visible = false
-	_icon.visible = false
 
 
 ## Naczynie pęka: rysy na bańce, odłamki szkła, szary dym.
@@ -137,10 +120,10 @@ func smoke(at: Vector2) -> void:
 	_add(&"smoke", at, SMOKE_S, {"n": 16, "wide": 30.0})
 
 
-func _set_icon(key: String, c: Vector2, k: int) -> void:
+func _set_icon(key: String, c: Vector2, px: float) -> void:
 	_icon.texture = UiAssets.texture(AlembicStore.icon_id(key))
 	UiAssets.apply_filter(_icon, AlembicStore.icon_id(key))
-	_icon.size = Vector2.ONE * NATIVE * float(k)
+	_icon.size = Vector2.ONE * roundf(px)
 	_icon.position = (c - _icon.size * 0.5).round()
 	_icon.visible = true
 
@@ -162,8 +145,6 @@ func _draw_jobs() -> void:
 		match j["kind"]:
 			&"feed":
 				_draw_feed(j, t)
-			&"rays":
-				_draw_rays(j, t / float(j["len"]))
 			&"sparks":
 				_draw_sparks(j, t)
 			&"trail":
@@ -189,30 +170,6 @@ func _draw_feed(j: Dictionary, t: float) -> void:
 			var q := maxf(0.0, k - 0.02 * s)
 			_dot(a.lerp(mid, q).lerp(mid.lerp(b, q), q), 3 - mini(2, s), Pal.BONE if s == 0 and i % 3 == 0
 				else (Pal.GRACE if s < 2 else Pal.GRACE_DARK))
-
-
-func _draw_rays(j: Dictionary, u: float) -> void:
-	var c: Vector2 = j["at"]
-	var n: int = j["n"]
-	var cols: Array = j["cols"]
-	var grow := 1.0 - pow(1.0 - minf(1.0, u * 6.0), 2.0)
-	var turn := floorf(u * 12.0) * 0.045
-	for layer in 3:
-		for i in n:
-			var a := TAU * (float(i) + 0.6 * (AlembicWinFx.rnd(i, 51.0) - 0.5)) / n + turn
-			var ln := float(j["r"]) * grow * (1.0 - 0.24 * layer) * (0.55 + 0.45 * AlembicWinFx.rnd(i, 52.0))
-			var wide := (0.09 + 0.09 * AlembicWinFx.rnd(i, 53.0)) * (1.0 - u * u) * (1.0 - 0.25 * layer)
-			var inner := float(j["r"]) * maxf(0.0, u - 0.3) * 1.3
-			if ln - inner < 3.0:
-				continue
-			var mid := maxf(inner, ln * 0.45)
-			var l := c + Vector2.from_angle(a - wide) * mid
-			var r := c + Vector2.from_angle(a + wide) * mid
-			for tip: float in [ln, inner]:
-				_ink.draw_primitive(PackedVector2Array([c + Vector2.from_angle(a) * tip, l, r]),
-					PackedColorArray([cols[2 - layer]]), PackedVector2Array())
-	if u < 0.10:
-		_ink.draw_circle(c, float(j["r"]) * 0.42, Pal.BONE)
 
 
 func _draw_sparks(j: Dictionary, t: float) -> void:

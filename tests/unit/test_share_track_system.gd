@@ -108,7 +108,7 @@ func test_seen_and_screen_after_report() -> void:
 	assert_false(_enabled(&"share_track_seen"), "nic nowego do dorysowania")
 	var c := GameAPI.decide({"id": "close_share_track"})
 	rec.stop()
-	assert_eq(c["result"]["screen"], "level_select", "po raporcie dalej do wyboru zlecenia")
+	assert_eq(c["result"]["screen"], "character_select", "po raporcie dalej do wyboru postaci")
 	assert_eq(rec.events.map(func(e: Dictionary) -> StringName: return e["e"]),
 		[&"screen_opened", &"share_track_seen", &"screen_closed", &"screen_opened"])
 

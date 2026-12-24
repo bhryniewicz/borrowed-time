@@ -66,7 +66,7 @@ func _ready() -> void:
 	b.pressed.connect(_continue)
 	ScreenFit.mark(b, &"end", &"end")
 	add_child(b)
-	b.position = Vector2(1920 - MARGIN, 1080 - MARGIN) - b.size
+	b.position = Vector2(1920 - CharacterSelectScreen.BEGIN_RIGHT, 1080 - MARGIN) - b.size
 	_ui = [_banner, caption, b]
 	for c in _ui:
 		c.visible = false

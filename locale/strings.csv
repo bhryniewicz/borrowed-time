@@ -406,6 +406,7 @@ ACTION_RESUME,RESUME,WRÓĆ DO GRY
 ACTION_MAIN_MENU,MAIN MENU,MENU GŁÓWNE
 ACTION_QUIT,QUIT,WYJDŹ
 ACTION_CONTINUE_RUN,CONTINUE,KONTYNUUJ
+ACTION_ABANDON_RUN,ABANDON THE JOB,PORZUĆ ZLECENIE
 WHY_NO_RUN,NO SAVED JOB,BRAK ZAPISANEGO ZLECENIA
 WHY_RUN_IN_PROGRESS,JOB IN PROGRESS,ZLECENIE W TOKU
 WHY_DECISION_OPEN,FINISH THE DECISION FIRST,NAJPIERW DOKOŃCZ DECYZJĘ
@@ -524,9 +525,11 @@ UI_CREDIT_GAMBLE_FACE_WIN,WAIVED,UMORZONO
 UI_CREDIT_GAMBLE_FACE_DOUBLE,FEE ×2,KARA ×2
 WHY_OFFER_GONE,THE OFFER IS GONE,OFERTA PRZEPADŁA
 WHY_ALREADY_TAKEN,ALREADY TAKEN,JUŻ WZIĘTA
+WHY_WAIVER_USED,THE BET IS SETTLED,ZAKŁAD ROZSTRZYGNIĘTY
 ACTION_CREDIT_OPEN,EXTEND THE DEADLINE,PRZEDŁUŻ TERMIN
 ACTION_CREDIT_TAKE,TAKE THE LOAN,WEŹ POŻYCZKĘ
 ACTION_CREDIT_CLOSE,LEAVE THE LOAN,ZREZYGNUJ Z POŻYCZKI
+ACTION_CREDIT_WAIVER_BET,GAMBLE FOR A WAIVER,GRAJ O UMORZENIE
 ACTION_TROUGH_PICK,TAKE,WEŹ
 ACTION_TROUGH_DEEPEN,DEEPEN,POGŁĘB
 ACTION_PULL_LEVER,Pull the lever,Pociągnij wajchę
@@ -553,10 +556,17 @@ HUD_REEL_WIN_SAND_FMT,+{t},+{t}
 HUD_REEL_BIGSHOT,BIG SHOT!,WIELKI STRZAŁ!
 HUD_REEL_BIGSHOT_AMOUNT_FMT,+{n},+{n}
 HUD_REEL_PRIZE_AMOUNT_FMT,+{n},+{n}
+HUD_REEL_PRIZE_WHAT_SAND_FMT,+{t} TIME,+{t} CZASU
+HUD_REEL_PRIZE_WHAT_SCHEMATIC_FMT,SCHEMATIC: {name},SCHEMAT: {name}
+HUD_REEL_PRIZE_WHY_BIG_BLOOD,Three skulls called Hazard Pay. The drum stopped on the heart in the vise.,Trzy czaszki wywołały Trzynastkę. Bęben stanął na sercu w imadle.
+HUD_REEL_PRIZE_WHY_BIG_SOULS,Three skulls called Hazard Pay. The drum stopped on the briefcase of souls.,Trzy czaszki wywołały Trzynastkę. Bęben stanął na teczce z duszami.
+HUD_REEL_PRIZE_WHY_BIG_SAND,Three skulls called Hazard Pay. The drum stopped on the watch.,Trzy czaszki wywołały Trzynastkę. Bęben stanął na zegarku.
+HUD_REEL_PRIZE_WHY_SCHEMATIC,The drum stopped on the pinned drawing. You can now build this machine.,Bęben stanął na rysunku pod nożem. Tę Maszynę możesz już zbudować.
+HUD_REEL_PRIZE_WHY_JACKPOT,Top prize! The drum stopped on the Boss: {k} of {n} fields.,Główna wygrana! Bęben stanął na Szefie: {k} z {n} pól.
+HUD_REEL_PRIZE_WHY_FALLBACK,"The drum stopped on the drawing, but no schematic was left to win. Paid in kind.","Bęben stanął na rysunku, ale nie było schematu do zdobycia. Zapłata zastępcza."
 HUD_REEL_PRIZE_TITLE_SCHEMATIC,SCHEMATIC FOUND!,ZDOBYTO SCHEMAT!
 HUD_LEVER_COST_FMT,Pull the lever · costs {t},Pociągnij wajchę · koszt {t}
-HUD_REEL_BONUS_BANNER_SMALL,FINAL,OSTATECZNA
-HUD_REEL_BONUS_BANNER_BIG,TRIAL,PRÓBA
+HUD_REEL_BONUS_NAME,HAZARD PAY,TRZYNASTKA
 UI_SHOP_EMPTY,THE SHELF IS EMPTY,PÓŁKA JEST PUSTA
 UI_SHOP_ITEM_NO_FMT,SLIP S-{n},KWIT S-{n}
 UI_SHOP_RESET_DESC,Swaps the goods on the shelf and refills the stock. Costs more every time.,Wymienia towary na półce i uzupełnia zapas. Za każdym razem drożej.
@@ -871,6 +881,33 @@ UI_SHARES_D_CLOCKMAKER,He built his own assistant. The contract covers both.,Sam
 UI_SHARES_D_SURVIVOR,One of the Spared joins the reels.,Na bębny wchodzi jeden z Ocalonych.
 UI_SHARES_D_COIL_OF_FATE,"Three seats, three endings. The order matters.","Trzy miejsca, trzy zakończenia. Liczy się kolejność."
 UI_SHARES_D_CIRCLE_9,The last floor. The client refuses to give a name.,Ostatnie piętro. Klient nie chce podać nazwiska.
-UI_DISTILL_LOST,LOST,PRZEPADŁO
 UI_DISTILL_KEY_TAKE,TAKE,BIERZ
 UI_DISTILL_KEY_MORE,DISTIL,DESTYLUJ
+UI_FLOOR_TITLE,Business Trip,Delegacja służbowa
+UI_FLOOR_LINE_FMT,Floor {n} is closed. Stamp one way down.,Piętro {n} zamknięte. Podbij jedno zejście.
+UI_FLOOR_LINE_ONE_FMT,"Floor {n} is closed. There is one way down, but it still needs a stamp.","Piętro {n} zamknięte. Droga jest jedna, ale podbić trzeba."
+UI_FLOOR_DOC_FMT,TRIP 4-{n},WYJAZD 4-{n}
+UI_FLOOR_NO_FMT,FLOOR {n},PIĘTRO {n}
+UI_FLOOR_CLOSED,CLOSED,ZAMKNIĘTE
+UI_FLOOR_GAIN,TRAVEL ALLOWANCE,DODATEK ZA WYJAZD
+UI_FLOOR_HOST_FMT,Host: {name},Gospodarz: {name}
+UI_FLOOR_GAIN_PERK_FMT,+{n} PERK,+{n} PERK
+UI_FLOOR_GAIN_TIME_FMT,+{n} TIME,+{n} CZASU
+UI_FLOOR_GAIN_CRYSTAL_FMT,+{n} CRYSTAL,+{n} KRYSZTAŁ
+UI_FLOOR_GAIN_SCHEMATIC_FMT,+{n} SCHEMATIC,+{n} SCHEMAT
+UI_FLOOR_GAIN_BLOOD_FMT,+{n} BLOOD,+{n} KRWI
+UI_FLOOR_HELL_NAME,HELL,PIEKŁO
+UI_FLOOR_HELL_RULE,Demons are slower but tougher.,Demony wolniejsze i twardsze.
+UI_FLOOR_HELL_HOST,Forge Manager,kierownik kuźni
+UI_FLOOR_PURGATORY_NAME,PURGATORY,CZYŚCIEC
+UI_FLOOR_PURGATORY_RULE,Fog. The Damned arrive late.,Mgła. Potępieni się spóźniają.
+UI_FLOOR_PURGATORY_HOST,Queue Supervisor,naczelnik kolejki
+UI_FLOOR_CRYPT_NAME,CATACOMBS,KATAKUMBY
+UI_FLOOR_CRYPT_RULE,Every corpse gets up once more.,Każdy trup wstaje jeszcze raz.
+UI_FLOOR_CRYPT_HOST,Night Warden,nocny dozorca
+UI_FLOOR_ARCHIVE_NAME,ARCHIVE,ARCHIWUM
+UI_FLOOR_ARCHIVE_RULE,"Slower Machines, bigger loot.","Maszyny wolniejsze, łup większy."
+UI_FLOOR_ARCHIVE_HOST,Senior Archivist,starsza archiwistka
+UI_FLOOR_ABYSS_NAME,ABYSS,OTCHŁAŃ
+UI_FLOOR_ABYSS_RULE,Dark. You cannot see who falls.,"Ciemno. Nie widać, kto spada."
+UI_FLOOR_ABYSS_HOST,the Board,zarząd

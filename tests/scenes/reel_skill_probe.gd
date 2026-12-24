@@ -26,6 +26,9 @@ var _salt := 3
 var _t := 0.0
 var _pulled := false
 var _fx: ReelSkillFx
+var _niche: HourglassNiche  # zegar panelu (overtime: czas rośnie z dolatującymi zegarkami)
+var _add_ticks := 0
+var _given := 0
 
 
 func _ready() -> void:
@@ -53,6 +56,7 @@ func _ready() -> void:
 	add_child(_fx)
 	_fx.cast.connect(_mark.bind(&"cast"))
 	_fx.struck.connect(func(p: Vector2) -> void: _mark(StringName("strike %d,%d" % [p.x, p.y])))
+	_fx.time_paid.connect(_on_paid)
 	_fx.finished.connect(func() -> void:
 		_mark(&"finished")
 		await get_tree().create_timer(END_S).timeout
@@ -102,8 +106,30 @@ func _on_spun(p: Dictionary) -> void:
 		_mark(&"charge")
 		var cells: Array[int] = []
 		cells.assign(LINES[_line])
+		if _skill == "overtime":
+			_grant()
 		_fx.play(grid, cells, "", {"skill": _skill, "salt": _salt, "avoid": _machines(), "ash": _ash, "machines": _art(),
-			"floor": get_tree().root.find_child("Decals", true, false)}), CONNECT_ONE_SHOT)
+			"floor": get_tree().root.find_child("Decals", true, false)}.merged(
+				{"clock": _niche.get_global_transform_with_canvas() * _niche.timer_rect} if _niche != null else {})),
+		CONNECT_ONE_SHOT)
+
+
+## Czas dopisany od razu, zegar pokazuje go dopiero z dolotem – jak wygrany piasek automatu.
+func _grant() -> void:
+	_niche = get_tree().root.find_child("Timer", true, false).get_parent() as HourglassNiche
+	_add_ticks = DB.balance.s_to_ticks(float(ReelSkillFx.SHOWS[&"overtime"].ADD_S))
+	_niche.hold_ticks(_add_ticks)
+	Hourglass.add_sand(_add_ticks, &"probe")
+
+
+func _on_paid(part: float) -> void:
+	if _niche == null:
+		return
+	var n := roundi(_add_ticks * part) - _given
+	_given += n
+	_niche.release_ticks(n)
+	if part >= 1.0:
+		_mark(StringName("paid %s" % Hourglass.format_seconds(ceili(Hourglass.sand_s()))))
 
 
 ## Prostokąty Maszyn na ekranie – pioruny biją obok nich.

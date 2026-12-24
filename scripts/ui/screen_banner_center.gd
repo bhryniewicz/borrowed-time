@@ -1,7 +1,7 @@
-# ScreenBannerCenter – duży sztandar tytułu na środku (menu pauzy, 22.12.2026): ta sama tkanina, krój i napis co
-# ScreenBannerBig, ale oba końce postrzępione – prawa połowa rysowana drugi raz w odbiciu, więc wzór tkaniny schodzi
-# się na środku bez szwu. Bez wjazdu z lewej (`play_in` / `play_out` nie używać) – ekran sam go odsłania.
-# „Ogranicz ruch” – końce nieruchome (ScreenBanner).
+# ScreenBannerCenter – sztandar tytułu na środku (menu pauzy, Ustawienia, twórcy): ta sama tkanina, krój i napis co
+# ScreenBannerBig, ale oba końce postrzępione – lewy to osobny kawałek (BannerCloth.draw_left), więc fałdy biegną przez
+# cały sztandar w jedną stronę, bez odbicia. Bez wjazdu z lewej (`play_in` / `play_out` nie używać) – ekran sam go
+# odsłania.
 #
 # API:  ScreenBannerCenter.attach_center(parent, "UI_PAUSE_TITLE"[, SMALL]) → `size` = cały sztandar,
 #       `position` ustawia ekran
@@ -28,7 +28,7 @@ func _relayout() -> void:
 	super()
 	if _label == null:
 		return
-	var w := _width(title_font(), _label.text)
+	var w := _width(BannerCloth.font(), _label.text)
 	for i in _char_x.size():
 		_char_x[i] = roundf(_char_x[i] - BIG_PAD_L * _k() - w * 0.5)
 	_mid_w = ceili(maxf(MIN_W * _k(), w + PAD * _k() * 2.0) * 0.5 / sc)
@@ -38,15 +38,10 @@ func _relayout() -> void:
 
 
 func _draw() -> void:
-	var mid := Vector2(size.x * 0.5, 0)
 	for pass_i in 2:  # 0 – cień, 1 – tkanina
 		var off := CLOTH_SHADOW * _k() if pass_i == 0 else Vector2.ZERO
 		var col := Color(Pal.INK, SHADOW_A) if pass_i == 0 else Color.WHITE
-		for side: float in [1.0, -1.0]:
-			draw_set_transform(mid, 0.0, Vector2(side, 1.0))
-			_strips(_mid, 0, _mid_w, off, col)
-			_strips(_tail, _mid_w, _len(), off, col)
-			if pass_i == 1:
-				_seam()
-	draw_set_transform(mid)
+		BannerCloth.draw(self, _len() * 2.0, sc, off, col, BannerCloth.TAIL)
+		BannerCloth.draw_left(self, sc, off, col, pass_i == 1)
+	draw_set_transform(Vector2(size.x * 0.5, 0))
 	_draw_text()

@@ -17,6 +17,8 @@ uniform float glare = 0.0;           // błysk odbicia karty
 uniform vec2 scan = vec2(0.0);       // x listwy światła (px), siła
 uniform vec4 tubes = vec4(0.0);      // siła czterech pasów jarzeniówek, od lewej
 uniform vec4 lamps[3];               // x, y klosza (px), kąt, siła
+uniform vec4 clock_px = vec4(0.0);    // środek i połowa boków tabliczki czasu (px)
+uniform float clock_on = 0.0;        // 0…1: tabliczka czasu wychodzi z mroku automatu
 uniform vec4 c_cold : source_color;
 uniform vec4 c_beam : source_color;
 uniform vec4 c_bone : source_color;
@@ -62,7 +64,9 @@ void fragment() {
 	vec2 slope = vec2(lum(uv + vec2(e.x, 0.0)) - lum(uv - vec2(e.x, 0.0)), lum(uv + vec2(0.0, e.y)) - lum(uv - vec2(0.0, e.y)));
 	float g = dot(src, vec3(0.299, 0.587, 0.114));
 	vec3 tint = c_cold.rgb / max(c_cold.r, max(c_cold.g, c_cold.b));
-	vec3 col = mix(src, g * tint * 1.25, cold * 0.80 * field) * mix(dim_panel, dim_field, field);
+	vec2 cq = max(abs(p - clock_px.xy) - clock_px.zw, vec2(0.0));
+	float panel = mix(dim_panel, 1.0, clock_on * exp(-dot(cq, cq) / 900.0));
+	vec3 col = mix(src, g * tint * 1.25, cold * 0.80 * field) * mix(panel, dim_field, field);
 	float relief = clamp(1.0 + (slope.x + slope.y) * 4.0, 0.3, 2.2);
 	vec3 body = src * 0.5 + g * 1.1 + 0.030;
 	// jarzeniówki: cztery zimne pasy światła w głąb sali

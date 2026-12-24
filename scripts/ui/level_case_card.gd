@@ -1,7 +1,7 @@
 # LevelCaseCard – teczka jednego Kręgu na tablicy Kręgów (wybór poziomu, krok 1; wybór i uwagi autora 22.12.2026).
 # Dane: wpis `levels.circles[]` ze snapshotu. Każdy Krąg ma swój znak (gen_level_cases.py: GLYPHS).
-# Otwarta: zdjęcie (mini art Kręgu), nazwa, obok niej znak odbity tuszem i jedno zdanie; bez numeru Kręgu, nazwy firmy
-# i stanu poziomów. Krąg zrobiony (`done`): zdjęcie przygasa, a na nim odcisk `undevil_stamp`.
+# Otwarta: ciemne pole z dużym znakiem Kręgu, nazwa ze znakiem odbitym tuszem i zdanie; bez numeru Kręgu, nazwy firmy
+# i stanu poziomów. Krąg zrobiony (`done`): pole przygasa, a na nim odcisk `undevil_stamp`.
 # Zamknięta: w cieniu, związana sznurkiem, na węźle lakowa pieczęć z tym samym znakiem; warunek w dymku po wskazaniu.
 # Wskazanie (`point` – klawiatura, pad, mysz): otwarta unosi się i wysuwa dokument, zamknięta trochę się rozjaśnia.
 # Klik / `activate`: `picked` albo szarpnięcie zamkniętej teczki. Grafiki: `level_case_*` (art/v3/gen_level_cases.py).
@@ -14,6 +14,7 @@ signal hovered(circle: int, on: bool)
 const SIZE := Vector2(340, 388)
 const BODY_Y := 32.0  # nad okładką wystaje tylko zakładka
 const ART := Rect2(20, 50, 300, 170)  # = ART w gen_level_cases.py
+const SIGN_PX := 132.0  # znak Kręgu na polu zdjęcia
 const DOC := Rect2(165, 40, 160, 330)  # obok zakładki
 const DOC_OUT := 34.0
 const SHADOW_M := 32.0
@@ -27,7 +28,7 @@ const MARK := Rect2(267, 232, 50, 50)  # znak Kręgu obok nazwy
 const MARK_DEG := -8.0
 const MARK_GAP := 10.0
 const STAMP_DEG := -7.0
-const STAMP_SHADE := 0.62  # zdjęcie pod pieczątką
+const STAMP_SHADE := 0.62  # pole pod pieczątką
 const SEAL := 128.0  # grafika z marginesem, sama pieczęć ok. 92 px
 const SEAL_C := Vector2(170, 200)  # węzeł (gen_level_cases.py: KNOT)
 const SEAL_DIM := 0.6  # pieczęć przygasa słabiej niż teczka
@@ -49,7 +50,7 @@ var _pointed := false
 var _tw: Tween
 
 
-## `c` – {circle, name_key, desc_key?, art_id, unlocked, done, levels:[{level, state, unlock_why}]}.
+## `c` – {circle, name_key, desc_key?, unlocked, done, levels:[{level, state, unlock_why}]}.
 func setup(c: Dictionary) -> void:
 	circle = int(c.get("circle", 1))
 	open = bool(c.get("unlocked", false))
@@ -82,8 +83,12 @@ func _build_open(c: Dictionary) -> void:
 	_cover = _layer(_body)
 	_add_board(_cover, "cover")
 	_cover.add_child(LevelPaper.rect(ART.grow(1), Pal.INK))
-	_cover.add_child(LevelPaper.art(LevelPaper.cropped(StringName(str(c.get("art_id", ""))), [0.5, 0.5, 1.0],
-		Vector2i(ART.size)), ART))
+	_cover.add_child(LevelPaper.rect(ART, Pal.VOID_2))
+	var sign_px := Vector2.ONE * SIGN_PX
+	var big := LevelPaper.art(UiAssets.texture(StringName("level_case_mark_%d" % circle), Vector2i(100, 100)),
+		Rect2((ART.get_center() - sign_px * 0.5).round(), sign_px))
+	big.modulate = Pal.FLESH_DARK
+	_cover.add_child(big)
 	var x := (SIZE.x - TEXT_W) * 0.5
 	var title := _type(LevelPaper.circle_name(str(c.get("name_key", ""))), TITLE_PX, true, Pal.INK,
 		Rect2(x, TITLE_Y, MARK.position.x - MARK_GAP - x, 40))

@@ -41,6 +41,15 @@ const SPIN_H := 16  # wysokość linii kosztu = ikona klepsydry (napis 16 wyśro
 const SPIN_PAD := 8
 const SPIN_GAP := 4  # dół cyfr → góra ikony kosztu (cień cyfr 3 px mieści się w odstępie)
 const SPIN_EVERY_S := 0.25
+## sam czas, bez linii kosztu (destylacja w Alembiku – AlembicDistillPanel)
+var clock_only := false:
+	set(v):
+		if v != clock_only:
+			clock_only = v
+			if _spin != null:
+				_spin_t = SPIN_EVERY_S
+				_refresh_spin()
+			refresh()
 var _spin: Control  # tabliczka kosztu (null bez LAYOUT_C)
 var _spin_row: HBoxContainer
 var _spin_l: Label
@@ -109,7 +118,7 @@ func _refresh_spin() -> void:
 			a = x
 			break
 	var cost := float((a.get("cost", {}) as Dictionary).get("sand_s", 0.0))
-	_spin.visible = cost > 0.0
+	_spin.visible = cost > 0.0 and not clock_only
 	_spin_l.text = Hourglass.format_seconds(ceili(cost))
 	var ok := not a.is_empty() and bool(a.get("enabled", false))
 	_spin_l.add_theme_color_override(&"font_color", Pal.BONE_SHADE if ok else Pal.FLESH_DARK)

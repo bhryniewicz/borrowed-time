@@ -27,24 +27,6 @@ static func scaled(id: StringName, px: Vector2i) -> Texture2D:
 	return out
 
 
-## Kadr ilustracji `[środek x, środek y (ułamki obrazu), zbliżenie]` w proporcjach i rozmiarze `px`.
-static func cropped(id: StringName, crop: Array, px: Vector2i) -> Texture2D:
-	var key := "%s%s@%dx%d" % [id, crop, px.x, px.y]
-	if _scaled.has(key):
-		return _scaled[key]
-	var img := UiAssets.texture(id, Vector2i(960, 540)).get_image()
-	if img.is_compressed():
-		img.decompress()
-	img.convert(Image.FORMAT_RGBA8)
-	var src := Vector2(img.get_size())
-	var part := Vector2(px) * minf(src.x / px.x, src.y / px.y) / maxf(1.0, float(crop[2]))
-	var at := (Vector2(crop[0], crop[1]) * src - part * 0.5).clamp(Vector2.ZERO, src - part)
-	img = img.get_region(Rect2i(at.round(), part.round()))
-	img.resize(px.x, px.y, Image.INTERPOLATE_LANCZOS)
-	_scaled[key] = ImageTexture.create_from_image(img)
-	return _scaled[key]
-
-
 ## Odcisk (`id`, domyślnie znak firmy) wpisany w `box`, obrócony; proporcje samego odcisku – puste brzegi pliku są
 ## przycinane.
 static func stamp(box: Rect2, deg: float, id := &"undevil_stamp") -> TextureRect:

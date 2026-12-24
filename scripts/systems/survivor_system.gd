@@ -110,10 +110,10 @@ func dispose() -> void:
 	pass
 
 
-## Po wczytaniu zapisu (SaveCodec): gotowe naczynie sprzed destylacji dostaje nastepny krysztal.
+## Po wczytaniu zapisu (SaveCodec): gotowe naczynie bez nastepnego krysztalu albo z gorszym (stary zapis) losuje go.
 func after_load() -> void:
 	for c in cauldrons:
-		if c.ready and c.next_result == &"":
+		if c.ready and not AlembicDistill.has_valid_next(c):
 			AlembicDistill.roll_next(c)
 
 

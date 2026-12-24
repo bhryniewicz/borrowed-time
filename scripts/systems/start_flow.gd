@@ -1,7 +1,8 @@
-# Przeplyw miedzy zyciami (24.12.2026, decyzja autora: teczka PRZED postacia): menu / podsumowanie → next_life →
-# level_select (teczki Kregow, druki poziomow) → choose_level {circle, level} → character_select (back_to_levels) →
-# choose_character {character} → zycie. begin_life {character?, circle?, level?, seed?} – start od razu, bez ekranow
-# (boty, runner, testy). Ekran wyboru Paktu usuniety 22.12.2026.
+# Przeplyw miedzy zyciami (24.12.2026, decyzja autora: gra idzie pietrami, bez wyboru poziomu): menu / podsumowanie →
+# next_life → character_select → choose_character {character} → zycie na poziomie LevelSystem.target(). Wstecz:
+# back_from_characters (menu albo raport – skad gracz przyszedl). begin_life {character?, circle?, level?, seed?} –
+# start od razu, bez ekranow (boty, runner, testy). Ekran wyboru Paktu usuniety 22.12.2026.
+# Poza droga do gry (przyszly podglad akt): level_select – back_to_levels z wyboru postaci, choose_level z powrotem.
 # Po rozliczeniu jedna kolejka plansz: postacie (character_unlock), potem Kregi (circle_unlock) – continue_unlock,
 # na koncu podsumowanie. Stan: GameAPI (between_screen, pending_unlocks, pending_circles) i Meta
 # (last_character, last_circle, last_level). Bez wezlow (jak GameMenu).
@@ -87,7 +88,7 @@ static func _pop_unlock() -> Dictionary:
 
 # --- akcje startu -------------------------------------------------------------------------------------------------
 
-## next_life, choose_level per poziom, choose_character per postac (start zycia), back_to_levels,
+## next_life, choose_level per poziom, choose_character per postac (start zycia), back_from_characters, back_to_levels,
 ## circle_seen per otwarty nieobejrzany Krag, level_seen per odblokowany nieobejrzany poziom (tylko na level_select),
 ## begin_life: {} (ostatni wybor), {character} per postac, {circle, level} per poziom. decide przyjmuje tez dowolne
 ## polaczenie pol – begin_listed().
@@ -103,8 +104,9 @@ static func start_actions(out: Array[Dictionary]) -> void:
 		ch["preview"] = b["preview"]
 		out.append(ch)
 	var on_chars := GameAPI.between_screen == GameAPI.SCREEN_CHARACTER_SELECT
-	out.append(GameAPI._action(&"back_to_levels", GameAPI.KIND_META, {}, {}, on_chars,
-		&"" if on_chars else GameAPI.WHY_SCREEN, "ACTION_BACK_TO_LEVELS"))
+	for back: StringName in [&"back_from_characters", &"back_to_levels"]:
+		out.append(GameAPI._action(back, GameAPI.KIND_META, {}, {}, on_chars,
+			&"" if on_chars else GameAPI.WHY_SCREEN, "ACTION_BACK_TO_LEVELS"))
 	for n in range(1, Meta.circle_unlocked + 1):
 		if not Meta.circles_seen.has(n):
 			out.append(GameAPI._action(&"circle_seen", GameAPI.KIND_META, {"circle": n}, {}, true, &"",
@@ -171,13 +173,16 @@ static func _resolve(params: Dictionary) -> Dictionary:
 
 static func decide(id: StringName, params: Dictionary) -> Dictionary:
 	match id:
-		&"next_life", &"back_to_levels":
-			GameAPI.main_menu_open = false
-			if id == &"back_to_levels":
-				EventBus.emit(&"screen_closed", {"id": String(GameAPI.SCREEN_CHARACTER_SELECT)})
+		&"next_life":
+			_leave_origin()
+			return _open(GameAPI.SCREEN_CHARACTER_SELECT)
+		&"back_from_characters":
+			return _back_from_characters()
+		&"back_to_levels":
+			EventBus.emit(&"screen_closed", {"id": String(GameAPI.SCREEN_CHARACTER_SELECT)})
 			return _open(GameAPI.SCREEN_LEVEL_SELECT)
 		&"choose_level":
-			GameAPI.main_menu_open = false
+			_leave_origin()
 			_remember_level(int(params["circle"]), int(params["level"]))
 			EventBus.emit(&"screen_closed", {"id": String(GameAPI.SCREEN_LEVEL_SELECT)})
 			return _open(GameAPI.SCREEN_CHARACTER_SELECT)
@@ -220,6 +225,25 @@ static func _open(id: StringName) -> Dictionary:
 	GameAPI.between_screen = id
 	EventBus.emit(&"screen_opened", {"id": String(id), "machine": ""})
 	return {"screen": String(id), "selected": String(CharacterSystem.default_character())}
+
+
+## Wejscie w wybor (postac / teczki): zapamietuje, czy gracz przyszedl z menu glownego, i zamyka stan menu.
+static func _leave_origin() -> void:
+	var choosing := GameAPI.between_screen == GameAPI.SCREEN_CHARACTER_SELECT \
+		or GameAPI.between_screen == GameAPI.SCREEN_LEVEL_SELECT
+	if not choosing:
+		GameAPI._start_from_menu = GameAPI.main_menu_open
+	GameAPI.main_menu_open = false
+
+
+## Wstecz z wyboru postaci: raport zycia, jesli stamtad przyszedl gracz, inaczej menu glowne.
+static func _back_from_characters() -> Dictionary:
+	GameAPI.between_screen = &"" if GameAPI._start_from_menu else _summary_screen()
+	EventBus.emit(&"screen_closed", {"id": String(GameAPI.SCREEN_CHARACTER_SELECT)})
+	if GameAPI.between_screen == &"":
+		GameMenu.enter_main(GameAPI.SCREEN_CHARACTER_SELECT)
+		return {"screen": "", "menu": String(GameAPI.MENU_MAIN)}
+	return {"screen": String(GameAPI.between_screen), "menu": ""}
 
 
 ## Wstecz z teczek bez akcji (main.leave_start_flow): na wierzchu znowu raport – logika tez wraca do raportu.

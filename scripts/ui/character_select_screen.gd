@@ -15,7 +15,7 @@
 # `character_previewed` i `confirm_fx_started` to haki na dźwięk.
 # UI tylko czyta snapshot (`characters[]`, `class_power` {effect, max, chance, mult}) i woła
 # `choose_character {character}` → od razu życie (enabled / why_disabled z available_actions). Zatwierdzenie zakrywa
-# przejście SceneTransition3D (rodzaj daje LevelEnterFlow.passage_kind): decyzja pada pod zakrytym ekranem, a
+# przejście SceneTransition3D – zawsze stempel (brama lochu dopiero między piętrami): decyzja pada pod zakrytym ekranem, a
 # odsłania się to, co przepływ pokaże dalej.
 class_name CharacterSelectScreen
 extends Control
@@ -24,7 +24,8 @@ signal character_previewed(id: String)  # wybrano kamień (podgląd) – dźwię
 signal confirm_fx_started(id: String)  # ruszyło przejście po „play life”
 
 const MARGIN := 32
-const INFO_POS := Vector2(32, 222)
+const INFO_POS := Vector2(32, 250)
+const BEGIN_RIGHT := 52  # przycisk startu od prawej krawędzi
 const STONES_BOTTOM := 24
 const TIP_W := 420
 const TIP_PAD := 20
@@ -45,7 +46,6 @@ var _tip: PanelContainer  # podpowiedź zablokowanej postaci
 var _begin_btn: ArrowButton
 var _panel_fx: CharEnterPanel
 var _passage: SceneTransition3D
-var _passage_kind: StringName
 var _keep: Array[Resource] = []
 var _warm: PackedStringArray = []  # ilustracje wczytywane w tle – pierwsza zmiana postaci bez zacięcia
 
@@ -250,7 +250,7 @@ func _build_begin() -> void:
 	_begin_btn.focus_mode = Control.FOCUS_NONE
 	_begin_btn.pressed.connect(_begin)
 	var axis := _stones.position.y + CharStoneRow.OUTLINE + CharStoneRow.STONE.y * 0.5  # środek kamieni bez cienia
-	_begin_btn.position = Vector2(1920 - MARGIN - _begin_btn.size.x, roundf(axis - _begin_btn.size.y * 0.5))
+	_begin_btn.position = Vector2(1920 - BEGIN_RIGHT - _begin_btn.size.x, roundf(axis - _begin_btn.size.y * 0.5))
 	ScreenFit.mark(_begin_btn, &"end", &"end")
 	add_child(_begin_btn)
 
@@ -268,7 +268,7 @@ func _can_begin(id: String) -> bool:
 	return _unlocked(_sel) and bool(CharBits.action(&"choose_character", "character", id).get("enabled", false))
 
 
-## Zatwierdzenie postaci; z CharEnterFx.confirm_fx pod przejściem (stempel / winda) – decyzja, gdy ekran jest zakryty.
+## Zatwierdzenie postaci; z CharEnterFx.confirm_fx pod przejściem (stempel) – decyzja, gdy ekran jest zakryty.
 func _begin() -> void:
 	var id := str(_cur().get("id", ""))
 	if _passage.active() or not _can_begin(id):
@@ -278,7 +278,7 @@ func _begin() -> void:
 		return
 	_begin_btn.close_tip()
 	confirm_fx_started.emit(id)
-	_passage.play(_passage_kind, _on_covered.bind(id))
+	_passage.play(SceneTransition3D.STAMP, _on_covered.bind(id))
 
 
 ## Akcja niedostępna / odrzucona – przejście odsłania z powrotem ten ekran i można wybierać dalej.
@@ -288,8 +288,7 @@ func _on_covered(id: String) -> void:
 
 
 func _arm_passage() -> void:
-	_passage_kind = LevelEnterFlow.passage_kind()
-	_passage = SceneTransition3D.arm(self, _passage_kind)
+	_passage = SceneTransition3D.arm(self, SceneTransition3D.STAMP)
 
 
 func _decide_begin(id: String) -> bool:

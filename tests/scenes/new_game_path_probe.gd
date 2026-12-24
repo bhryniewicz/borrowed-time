@@ -1,14 +1,11 @@
 # Sonda nagrania ścieżki „New Game” na czystym zapisie: startuje prawdziwy boot.tscn i klika myszą po kolei
-# (ostrzeżenie → menu → NEW LIFE → teczki → druk → pieczątka → postać → Piwnica → pierwsza
-# ofiara na Maszynę). Niczego nie ustawia
+# (ostrzeżenie → menu → NEW LIFE → postać → stempel → Piwnica → pierwsza ofiara na Maszynę). Niczego nie ustawia
 # w Settings/Meta – czysty stan daje osobny katalog użytkownika (XDG_DATA_HOME). Log kroków: linie `NGP t=…`.
 # Użycie: XDG_DATA_HOME=<pusty> xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/new_game_path_probe.tscn --write-movie X.avi --fixed-fps 30 \
-#   [-- --locale=pl] [--menu] [--back] [--play=<s>] [--shots=<katalog>] [--film] [--done=1] [--hover-style=1|2]
+#   [-- --locale=pl] [--menu] [--play=<s>] [--shots=<katalog>]
 #   --skip-logo – menu od razu gotowe (bez czerni i lotu znaku)
-#   --menu – ostrzeżenie już widziane; --back – po drodze: z postaci wstecz do teczek i znowu
-#   --done=1 – poziom 1-1 już zaliczony (rekord 14:32), druk 1-2 świeżo odblokowany; gracz bierze poziom 2
-#   --film – wolniejsze teczki i druki: malowanie, kursor po drukach
+#   --menu – ostrzeżenie już widziane
 #   --play – sekundy gry w Piwnicy (0 – koniec po wejściu); --shots – zrzuty kluczowych kroków
 extends Node
 
@@ -20,11 +17,8 @@ var _cursor: Polygon2D
 var _play_s := 16.0
 var _speed := 1.0
 var _shots := ""
-var _go_back := false
 var _failed := false
 var _menu := false
-var _film := false
-var _done := false  # poziom 1-1 zaliczony
 
 
 func _ready() -> void:
@@ -50,21 +44,13 @@ func _move() -> void:
 			_play_s = float(a.get_slice("=", 1))
 		elif a.begins_with("--shots="):
 			_shots = a.get_slice("=", 1)
-		elif a.begins_with("--hover-style="):
-			LevelOrderForm.hover_style = int(a.get_slice("=", 1))
-		elif a == "--done=1":
-			_done = true
-		elif a == "--film":
-			_film = true
-		elif a == "--back":
-			_go_back = true
 		elif a == "--skip-logo":
 			MainMenuScreen.skip_intro = true
 		elif a == "--menu":
 			_menu = true
 			Settings.content_warning_seen = true
 	var layer := CanvasLayer.new()
-	layer.layer = LevelEnterStamp.LAYER + 1
+	layer.layer = SceneTransition3D.LAYER + 1
 	add_child(layer)
 	_cursor = Polygon2D.new()
 	_cursor.polygon = PackedVector2Array([Vector2(0, 0), Vector2(0, 30), Vector2(8, 23), Vector2(14, 36),
@@ -117,13 +103,6 @@ func _run() -> void:
 	await _wait(2.5)  # animacja nabicia logo połyka pierwszy klik
 	_shot("1_menu")
 	var nl := menu._buttons.get_node_or_null("NewLife") as Control
-	if _done:
-		Meta.levels_closed = ["1:1"] as Array[String]
-		Meta.level_times = {"1:1": 872.0}
-		Meta.circles_seen = [1] as Array[int]
-		Meta.levels_seen = ["1:1"] as Array[String]
-		Meta.last_level = 2
-		LevelEnterFlow.last_started = {"circle": 1, "level": 1}  # grane przed chwilą → brama lochu na 1-2
 	await _press(nl)
 	_log("clicked NEW LIFE; state=%s between=%s alive=%s" % [GameAPI.state, GameAPI.between_screen, Run.is_alive])
 	await _choose_path()
@@ -132,7 +111,7 @@ func _run() -> void:
 		get_tree().quit(1)
 		return
 	if _play_s <= 0.0:
-		await _wait(2.5 if _film else 1.0)
+		await _wait(1.0)
 		get_tree().quit()
 		return
 	# 5. Piwnica + pierwsze decyzje
@@ -166,51 +145,8 @@ func _run() -> void:
 	get_tree().quit()
 
 
-## 4. teczki → druk → pieczątka → postać → Piwnica.
+## 4. postać → stempel → Piwnica.
 func _choose_path() -> void:
-	var ls := await _wait_for(LevelSelectScreen, 4.0) as LevelSelectScreen
-	if ls == null:
-		_fail("brak ekranu teczek")
-		return
-	_log("SCREEN level_select; Kręgów=%d" % ls._cases.size())
-	await _wait(1.4)
-	_shot("2_teczki")
-	if _film:
-		await _glide(ls.case_card(3))
-		await _wait(0.9)
-	await _press(ls.case_card(1))
-	if _film:  # cały druk: kłódka, malowanie, maszyna do pisania
-		await _wait(0.8)
-		await _move_to(Vector2(960, 1040))
-		while ls.form(2 if _done else 1).revealing():
-			await _wait(0.1)
-		await _wait(1.2)
-	else:
-		await _wait(1.8)
-		while ls.form(2 if _done else 1).revealing():  # klik w trakcie tylko pomija malowanie
-			await _wait(0.1)
-	_shot("3_druki")
-	if _film:
-		for n: int in [1, 3] if _done else [2, 1]:
-			await _glide(ls.form(n))
-			await _wait(0.9)
-	await _press(ls.form(2 if _done else 1))
-	_log("clicked order; alive=%s" % Run.is_alive)
-	var stamp := await _wait_for(LevelEnterStamp, 2.0) as LevelEnterStamp
-	if stamp == null:
-		_fail("brak pieczątki")
-		return
-	await stamp.stamp_hit
-	_log("STAMP hit; alive=%s" % Run.is_alive)
-	await _wait(0.45)
-	_shot("4_pieczatka")
-	await stamp.revealed
-	if _go_back:
-		_escape()  # postacie → teczki
-		await _wait(1.0)
-		if not GameAPI.decide({"id": "choose_level", "params": LevelSystem.target()}).get("ok", false):
-			_fail("powrót do teczek")
-			return
 	if not await _confirm_character():
 		return
 	var guard := 0.0
@@ -222,7 +158,7 @@ func _choose_path() -> void:
 		_fail("życie nie ruszyło")
 		return
 	await _wait(0.5)
-	_shot("6_piwnica")
+	_shot("3_piwnica")
 
 
 func _confirm_character() -> bool:
@@ -232,7 +168,7 @@ func _confirm_character() -> bool:
 		return false
 	_log("SCREEN character_select; %s" % cs._cur().get("id", ""))
 	await _wait(1.6)
-	_shot("5_postac")
+	_shot("2_postac")
 	await _press(cs.get_node(^"BeginLife") as Control)
 	return true
 
@@ -286,19 +222,6 @@ func _press(c: Control) -> void:
 		_log("press: no control")
 		return
 	await _click_at(c.get_global_rect().get_center())
-
-
-func _escape() -> void:
-	for down: bool in [true, false]:
-		var e := InputEventKey.new()
-		e.keycode = KEY_ESCAPE
-		e.physical_keycode = KEY_ESCAPE
-		e.pressed = down
-		get_tree().root.push_input(e)
-
-
-func _glide(c: Control) -> void:
-	await _move_to(c.get_global_rect().get_center() + Vector2(60, 90))
 
 
 func _move_to(at: Vector2) -> void:

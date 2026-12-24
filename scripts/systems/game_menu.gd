@@ -5,7 +5,7 @@ class_name GameMenu
 extends RefCounted
 
 
-## Menu glowne: continue_run, start zycia (next_life / begin_life jak miedzy zyciami – StartFlow), Kurs udzialow, quit.
+## Menu glowne: continue_run, abandon_run (zapisane zlecenie), start zycia (next_life / begin_life jak miedzy zyciami – StartFlow), Kurs udzialow, quit.
 static func main_actions(out: Array[Dictionary]) -> void:
 	var info := Save.run_info()
 	var has := not info.is_empty()
@@ -13,18 +13,23 @@ static func main_actions(out: Array[Dictionary]) -> void:
 		"ACTION_CONTINUE_RUN")
 	c["preview"] = info
 	out.append(c)
+	var ab := GameAPI._action(&"abandon_run", GameAPI.KIND_MENU, {}, {}, has, &"" if has else GameAPI.WHY_NO_RUN,
+		"ACTION_ABANDON_RUN")
+	ab["preview"] = info
+	out.append(ab)
 	StartFlow.start_actions(out)
 	out.append(GameAPI._action(&"open_share_track", GameAPI.KIND_SCREEN, {}, {}, true, &"", "ACTION_OPEN_SHARE_TRACK"))
 	common_actions(out, false)
 
 
-## Menu pauzy: resume, main_menu (zapis – tylko gdy wolno zapisac), quit.
+## Menu pauzy: resume, main_menu (zapis – tylko gdy wolno zapisac), abandon_run, quit.
 static func pause_actions(out: Array[Dictionary]) -> void:
 	out.append(GameAPI._action(&"resume", GameAPI.KIND_MENU, {}, {}, true, &"", "ACTION_RESUME"))
 	var block := save_block()
 	var mm := GameAPI._action(&"main_menu", GameAPI.KIND_MENU, {}, {}, block == &"", block, "ACTION_MAIN_MENU")
 	mm["preview"] = {"saves": block == &""}
 	out.append(mm)
+	out.append(GameAPI._action(&"abandon_run", GameAPI.KIND_MENU, {}, {}, true, &"", "ACTION_ABANDON_RUN"))
 	out.append(GameAPI._action(&"quit", GameAPI.KIND_MENU, {}, {}, true, &"", "ACTION_QUIT"))
 
 
@@ -62,13 +67,30 @@ static func decide(id: StringName) -> Dictionary:
 		&"quit":
 			return {"result": _quit()}
 		&"continue_run":
-			GameAPI.main_menu_open = false
-			var res := {"loaded": Save.load_run()}
-			if not bool(res["loaded"]):
-				enter_main(&"continue_failed")
-				return {"ok": false, "reason": "load_failed", "result": res}
-			return {"result": res}
+			return _load_saved()
+		&"abandon_run":
+			return _abandon()
 	return {"ok": false, "reason": "unknown_menu_action", "result": {}}
+
+
+## CONTINUE: zycie z zapisu; blad wczytania – z powrotem menu glowne.
+static func _load_saved() -> Dictionary:
+	GameAPI.main_menu_open = false
+	var res := {"loaded": Save.load_run()}
+	if not bool(res["loaded"]):
+		enter_main(&"continue_failed")
+		return {"ok": false, "reason": "load_failed", "result": res}
+	return {"result": res}
+
+
+## Porzucenie zlecenia (26.12.2026): zycie w toku albo zapisane (najpierw wczytane) konczy sie powodem abandoned –
+## raport ze statystykami (summary.outcome abandoned), 0 Udzialow, bez oferty „postaw premie”.
+static func _abandon() -> Dictionary:
+	if not Run.is_alive:
+		var loaded := _load_saved()
+		if loaded.has("ok"):
+			return loaded
+	return {"result": GameAPI.end_life(LevelSystem.REASON_ABANDONED)}
 
 
 ## Menu glowne (start gry z main.gd, MAIN MENU, powrot z Kursu udzialow) -> menu_opened {kind: main}.

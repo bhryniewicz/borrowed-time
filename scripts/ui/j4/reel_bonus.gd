@@ -3,24 +3,21 @@
 # zdarzenia `reels_spun.bonus_triggered`, `reels_bonus_spun`, snapshot `reels.mode`). UI tylko czyta i woła
 # GameAPI.decide (ta sama wajcha – akcja `pull_lever`, w trybie bonus darmowa).
 #
-# Przebieg (czasy – ReelBonusTime): trafienie bonusu → dwa uderzenia (ReelBigShot, ReelPlay.bonus_entry): zalążek na
-# polu gry (wybuch 1) → klatki uderzeniowe (wybuch 2) = start PRZEMIANY od ENTRY_MORPH_FROM i Karta Wyroku wyłania się
-# z wybuchu na środku pola (ReelBonusBanner.start_blast; przyciemnienie pola przechodzi w przyciemnienie
-# komunikatu); wyzwolenie linią `triggers.sym_line` – zwykły pokaz wygranej (ReelGrid/ReelHud) → PRZEMIANA od 0
-# (ReelBonusMorph: oczy czaszek, żary do łuku, szczeliny, kurtyna krwi odsłania ramę bonusową od góry, złoto stygnie,
-# łańcuchy) → w 1,3 s przemiany wchodzi KOMUNIKAT (ReelBonusBanner) na środku pola gry → od
-# klatki 60 komunikatu wajcha (skórka bonusowa, pulsujące pierścienie gałki) przyjmuje pociągnięcie, gra cicha pętla
-# oczekiwania → pociągnięcie: komunikat wychodzi, WIELKI BĘBEN (ReelBonusDrum) kręci się i staje na nagrodzie →
+# Przebieg (czasy – ReelBonusTime): trafienie bonusu → skrócony pokaz (ReelPlay.bonus_entry): cień stempla na polu gry
+# → UDERZENIE żelaznego stempla (BonusStampEntry) = start PRZEMIANY od ENTRY_MORPH_FROM (ReelBonusMorph: kurtyna krwi
+# odsłania ramę bonusową od góry, złoto stygnie, łańcuchy), z wybuchu zostaje odcisk i nazwa bonusu → po przemianie
+# wajcha (skórka bonusowa, pulsujące pierścienie gałki) przyjmuje pociągnięcie, gra cicha pętla
+# oczekiwania → pociągnięcie: odcisk gaśnie, WIELKI BĘBEN (ReelBonusDrum) kręci się i staje na nagrodzie →
 # po ostatnim spinie bonusu POWRÓT (kurtyna od góry zabiera czerwień) do zwykłej maszyny.
 # Wielki bęben leży w paśmie `_reel_band` odsłanianym przez tę samą kurtynę co rama bonusowa: krwawe zmywanie zamienia
 # maszynę 3×3 w bęben jedną przemianą, powrót zabiera go tak samo (decyzja autora 24.12.2026; dawniej 3 wysokie bębny).
-# Pamięć: taśmy przemiany i komunikatu wczytywane w tle od chwili zdarzenia z czaszkami (wynik znany przed pokazem);
+# Pamięć: taśmy przemiany i stempla wczytywane w tle od chwili zdarzenia z czaszkami (wynik znany przed pokazem);
 # zwalniane po użyciu (ReelBonusFrames.release).
 # Piasek LECI przez cały bonus (decyzja autora 23.12.2026: animacje kosztują czas). `Hourglass.PAUSE_REELS_BONUS_ANIM`
 # to tylko znacznik „animacja trwa” (Hourglass.anim_running) od wyzwolenia do końca powrotu: czeka na niego wizyta
 # kontrolera, więc zdejmuje go każde wyjście – _to_idle (powrót, koniec życia, nowe życie) i _exit_tree.
-# Wczytanie zapisu / wejście w trybie bonus: od razu rama bonusowa + komunikat w pętli.
-# „Ogranicz ruch”: przenikanie ram, komunikat ze statycznych obrazów, wynik spinu od razu; „Wstrząs ekranu” wyłączony
+# Wczytanie zapisu / wejście w trybie bonus: od razu rama bonusowa + odcisk z nazwą.
+# „Ogranicz ruch”: przenikanie ram, odcisku i nazwy, wynik spinu od razu; „Wstrząs ekranu” wyłączony
 # – panel nie drży.
 class_name ReelBonus
 extends Node
@@ -48,7 +45,7 @@ var niche: HourglassNiche
 var state := St.IDLE
 var frames := ReelBonusFrames.new()
 var morph := ReelBonusMorph.new()
-var banner: ReelBonusBanner
+var banner: BonusStampEntry
 var drum: ReelBonusDrum
 
 var _backdrop: Control
@@ -68,7 +65,7 @@ var _rod_normal: Texture2D
 var _knob_normal: Texture2D
 var _bonus_skin := false
 var _marked := false  # znacznik animacji zgłoszony
-var _from_shot := false  # wejście z Wielkiego Strzału (strugi krwi zamiast oczu czaszek i żarów)
+var _from_shot := false  # wejście ze stemplem (bez „Ogranicz ruch”)
 var _fired: Dictionary = {}
 var _knob_t := -1.0
 var _shake_base := Vector2.ZERO
@@ -112,7 +109,7 @@ func _ready() -> void:
 ## Pierwsze dopasowanie do snapshotu (odroczone z _ready). Pomijane, gdy panel zdążył już zareagować na zdarzenie
 ## automatu: wywołanie odroczone może się wykonać w środku przemiany – blokujące dociąganie taśm
 ## (ResourceLoader.load_threaded_get w ReelBonusFrames.get_sf) opróżnia kolejkę wywołań odroczonych – i wtedy
-## skakało od razu do WAIT, gubiąc przemianę i Kartę Wyroku z wybuchu 2.
+## skakało od razu do WAIT, gubiąc przemianę i stempel.
 func _initial_sync() -> void:
 	if state == St.IDLE:
 		reset_from_snapshot()
@@ -145,15 +142,14 @@ func _band(n: String, after: Node) -> Array[Control]:
 
 
 func _build_layers() -> void:
-	# scena pod panelem: łuna i komunikat (pierwsze dziecko panelu – rama panelu rysuje się nad nimi)
+	# scena pod panelem: łuna i stempel (pierwsze dziecko panelu – rama panelu rysuje się nad nimi)
 	_backdrop = _ctl("BonusBackdrop", panel)
 	panel.move_child(_backdrop, 0)
 	_edge_light = PanelEdgeLight.new()
 	_edge_light.name = "EdgeLight"
 	_backdrop.add_child(_edge_light)
-	banner = ReelBonusBanner.new()
-	banner.frames = frames
-	banner.visible = false
+	banner = BonusStampEntry.new()
+	banner.sfx = sfx
 	_backdrop.add_child(banner)
 	# rama bonusowa (nad zwykłą ramą, pod licznikami)
 	var bottom := panel.get_node("Bottom")
@@ -200,6 +196,7 @@ func _build_layers() -> void:
 	drum.make_hud(panel)
 	for n: Control in [_top_lin, _top_near, drum.hud]:
 		n.visible = false
+	panel.add_child(banner.flash)
 	# poświata gałki – dziecko gałki wajchy (jedzie z nią)
 	var knob := lever.find_child("Knob", true, false) as Sprite2D
 	var rod := lever.find_child("Rod", true, false) as Sprite2D
@@ -219,7 +216,7 @@ func _snap_reels() -> Dictionary:
 	return (Run.snapshot().get("reels", {}) as Dictionary) if Run.is_alive else {}
 
 
-## Wczytanie / nowe życie: tryb bonus ze snapshotu → od razu rama bonusowa i komunikat w pętli (bez wejścia).
+## Wczytanie / nowe życie: tryb bonus ze snapshotu → od razu rama bonusowa i odcisk (bez wejścia).
 func reset_from_snapshot(force := false) -> void:
 	var rs := _snap_reels()
 	if str(rs.get("mode", "")) != MODE_BONUS and not force:
@@ -227,16 +224,14 @@ func reset_from_snapshot(force := false) -> void:
 			_to_idle()
 		return
 	_mark()
-	var lng := ReelBonusBanner.lang_now()
-	frames.request(IDS_KEEP + ReelBonusBanner.anim_ids(lng))
-	for id: StringName in IDS_KEEP + ReelBonusBanner.anim_ids(lng) + ReelBonusBanner.loop_ids(lng):
+	frames.request(IDS_KEEP)
+	for id: StringName in IDS_KEEP:
 		frames.get_sf(id)
 	drum.reset(rs)
 	morph.t_in = -1.0
 	morph.t_out = -1.0
-	banner.start(ReelBonusTime.BANNER_READY_S + 2.0)
+	banner.start(BonusStampEntry.SETTLED)
 	_fired.clear()
-	_fired[&"banner"] = true
 	_enter_wait()
 
 
@@ -245,8 +240,8 @@ func _on_spun(p: Dictionary) -> void:
 		return
 	state = St.PENDING
 	_mark()
-	var lng := ReelBonusBanner.lang_now()
-	frames.request(IDS_IN + IDS_KEEP + ReelBonusBanner.anim_ids(lng))
+	frames.request(IDS_IN + IDS_KEEP)
+	banner.request()
 	# żary lecą z pól wszystkich trafionych linii (wielka wygrana); oczy zapalają się tylko na polach linii czaszek
 	var skull := str(DB.balance.get_value("reels.bonus.triggers.sym_line", ""))
 	if skull == "":
@@ -255,7 +250,7 @@ func _on_spun(p: Dictionary) -> void:
 	morph.ember_pts.clear()
 	_from_shot = ReelBigShot._wants(p) and not Settings.reduce_motion
 	if _from_shot:
-		return  # przemiana od wybuchu 2 (koniec skróconego pokazu Wielkiego Strzału – ReelPlay.bonus_entry)
+		return  # przemiana od uderzenia stempla (koniec skróconego pokazu – ReelPlay.bonus_entry)
 	for w: Variant in p.get("wins", []):
 		var d := w as Dictionary
 		if int(d.get("line", -1)) < 0:
@@ -284,13 +279,10 @@ func _start_morph() -> void:
 	_fired.clear()
 	_show_layers(true)
 	if _from_shot:
-		# wejście z wybuchu 2 (ReelBigShot): karta wyłania się z wybuchu na miejscu; dźwięki przemiany i komunikatu
-		# od miejsc plików zgodnych z ich osiami (kulminacje bez zmian względem obrazu)
+		# uderzenie stempla; dźwięk przemiany od miejsca pliku zgodnego z jej osią
 		banner.start_blast()
 		_fired[&"morph"] = true
-		_fired[&"banner"] = true
 		sfx.play("reel_bonus_morph", maxf(0.0, morph.t_in - ReelBonusTime.SND_MORPH_AT))
-		sfx.play("reel_bonus_banner", maxf(0.0, banner.time() - ReelBonusTime.BANNER_SND_AT))
 	elif not Settings.reduce_motion:
 		sfx.play("reel_bonus_trigger", ReelBonusTime.SND_TRIGGER_FROM)
 	_from_shot = false
@@ -396,17 +388,17 @@ func _set_skin(bonus: bool) -> void:
 # --- klatka ---
 
 func _process(delta: float) -> void:
+	if state == St.PENDING and _from_shot:
+		_charge_banner()
 	if state == St.IDLE or state == St.PENDING:
 		return
 	match state:
 		St.MORPH:
 			morph.t_in += delta
 			_cue(&"morph", ReelBonusTime.SND_MORPH_AT, morph.t_in, "reel_bonus_morph")
-			var rm := Settings.reduce_motion  # „Ogranicz ruch”: przenikanie ram i komunikat od razu
-			if morph.t_in >= (0.0 if rm else ReelBonusTime.BANNER_AT) and not banner.active():
+			var rm := Settings.reduce_motion  # „Ogranicz ruch”: przenikanie ram, odcisk od razu
+			if not banner.active():
 				banner.start()
-				for id: Variant in ReelBonusBanner.anim_ids(banner.lang):
-					frames.get_sf(StringName(str(id)))
 			var lever_y := SidePanelSlots.rect("lever").get_center().y
 			if morph.band().y >= lever_y:
 				_set_skin(true)
@@ -424,9 +416,7 @@ func _process(delta: float) -> void:
 				return
 	if banner.active():
 		banner.advance(delta)
-		var bt := banner.ready_for_pull()
-		_cue(&"banner", ReelBonusTime.BANNER_SND_AT, _banner_time(), "reel_bonus_banner")
-		if state == St.WAIT and bt and not _loop.playing:
+		if state == St.WAIT and banner.ready_for_pull() and not _loop.playing:
 			_start_loop()
 	if state == St.WAIT:
 		lever.busy = not banner.ready_for_pull() and banner.active()
@@ -446,8 +436,13 @@ func _drum_power() -> float:
 	return lerpf(0.4, 1.0, smoothstep(ReelBonusTime.GLOW_IN.x, ReelBonusTime.GLOW_IN.y, morph.t_in))
 
 
-func _banner_time() -> float:
-	return morph.t_in - ReelBonusTime.BANNER_AT if state == St.MORPH else 99.0
+## Cień i opadający stempel w czasie skróconego pokazu wygranej (koniec pokazu = uderzenie).
+func _charge_banner() -> void:
+	var p := reels.play()
+	if p == null or not p.bonus_entry:
+		return
+	_place_banner(panel.global_position.x)
+	banner.charge(reels.play_time() - p.end_s)
 
 
 ## Jednorazowy dźwięk w chwili `at` osi `t`.
@@ -478,7 +473,7 @@ func _knob(delta: float) -> void:
 	_knob_glow.modulate.a = clampf(t_in / ReelBonusTime.KNOB_IN_S, 0.0, 1.0)
 
 
-## Pasma odsłonięcia, drżenie panelu, kotwice sceny (komunikat na środku pola gry).
+## Pasma odsłonięcia, drżenie panelu, kotwice sceny (stempel na środku pola gry).
 func _layout() -> void:
 	var b := morph.band()
 	_set_band(_frame_band, b)
@@ -495,9 +490,13 @@ func _layout() -> void:
 	var sh := morph.shake() + drum.shake()
 	_apply_shake(sh)
 	_backdrop.position = -sh  # scena nie drży razem z panelem
-	var x0 := panel.global_position.x - sh.x
+	_place_banner(panel.global_position.x - sh.x)
+
+
+## Projekt wejścia (1401 × 1080) na środku pola gry; `x0` – lewa krawędź panelu bez drżenia.
+func _place_banner(x0: float) -> void:
 	var vh := panel.get_viewport_rect().size.y
-	var dx := roundf((x0 - ReelBonusBanner.DESIGN_FIELD_W) * 0.5)
+	var dx := roundf((x0 - BonusStampEntry.DESIGN_FIELD_W) * 0.5)
 	banner.global_position = Vector2(dx, roundf((vh - 1080.0) * 0.5))
 	banner.field_right = x0 - dx
 

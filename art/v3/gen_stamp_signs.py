@@ -6,7 +6,7 @@ Tusz, przetarcia, brzeg i ramka: `gen_undevil_stamp.imprint` (ten sam odcisk co 
   B  okrągły: pierścień „UNDEVIL INC.” dookoła, piktogram w środku,
   C  znak firmy w ramce 2,06:1 + wymienna pełna kratka z krótkim kodem (wycięty w tuszu).
 B i C – odrzucone, zostają do porównania. Zatwierdzone = `undevil_stamp` (gen_undevil_stamp.py).
-Użycie: python3 art/v3/gen_stamp_signs.py game                 → assets/ui/stamp/stamp_<znaczenie>.png
+Użycie: python3 art/v3/gen_stamp_signs.py game [znaczenie …]    → assets/ui/stamp/stamp_<znaczenie>.png
         python3 art/v3/gen_stamp_signs.py <katalog wyjściowy>  → odciski A, B i C
 """
 import math
@@ -224,28 +224,60 @@ def forfeit():  # moneta pęknięta na pół
     return a
 
 
-def hourglass(a, x, k=1.0, v=255):
-    p = lambda dx, dy: (x + dx * k, 350 + dy * k)
-    a.poly([p(-190, -300), p(190, -300), p(190, -232), p(-190, -232)], v)
-    a.poly([p(-190, 300), p(190, 300), p(190, 232), p(-190, 232)], v)
-    for s in (-1, 1):
-        a.poly([p(-146, s * 208)] + [p(*q) for q in curve((-146, s * 208), (-140, s * 90), (-30, s * 60), (-16, 0))] +
-               [p(*q) for q in curve((16, 0), (30, s * 60), (140, s * 90), (146, s * 208))], v)
-    a.poly([p(-104, -186), p(104, -186), p(76, -118), p(-76, -118)], 255 - v)
-    a.poly([p(0, 74), p(70, 164), p(-70, 164)], 255 - v)
+def watch(a, x, y, r, chain=True):
+    """Zegarek kieszonkowy jak symbol czasu na bębnie (reel_drum_big_sand): koronka, pałąk, godzina czwarta, łańcuszek.
+    W grze czas = zegarek, nie klepsydra (autor 24.12.2026)."""
+    p = lambda dx, dy: (x + dx * r, y + dy * r)
+    a.disc(x, y, r)
+    a.ring(x, y, r * 0.80, r * 0.085, v=0)  # szczelina koperta / tarcza
+    for i in range(12):
+        t = math.radians(i * 30)
+        d = (math.sin(t), -math.cos(t))
+        big = i % 3 == 0
+        a.line(p(d[0] * 0.68, d[1] * 0.68), p(d[0] * (0.50 if big else 0.59), d[1] * (0.50 if big else 0.59)),
+               r * (0.085 if big else 0.05), 0)
+    a.line(p(0, 0.08), p(0, -0.47), r * 0.10, 0, r * 0.075)  # minutowa
+    t = math.radians(120)
+    a.line(p(-0.06 * math.sin(t), 0.06 * math.cos(t)), p(0.40 * math.sin(t), -0.40 * math.cos(t)), r * 0.15, 0, r * 0.11)
+    a.disc(x, y, r * 0.10, 0)
+    a.rect(x - r * 0.17, y - r * 1.20, x + r * 0.17, y - r * 1.05)  # koronka
+    a.ring(x, y - r * 1.40, r * 0.19, r * 0.095)  # pałąk
+    if chain:  # ogniwa na przemian: płaskie (z dziurą) i bokiem
+        path = curve(p(-0.27, -1.44), p(-0.95, -1.62), p(-1.42, -1.15), p(-1.38, -0.50), p(-1.62, 0.05), p(-1.52, 0.52), n=400)
+        q = np.array(path)
+        s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(q, axis=0).T))])
+        n = 11
+        for i in range(n):
+            m, h = s[-1] * (i + 0.5) / n, s[-1] / n * (0.62 if i % 2 == 0 else 0.44)
+            u, v = [(np.interp(k, s, q[:, 0]), np.interp(k, s, q[:, 1])) for k in (m - h, m + h)]
+            if i % 2 == 0:
+                a.line(u, v, r * 0.07)
+            else:
+                link(a, u, v, r * 0.105)
 
 
-def extended():  # klepsydra i strzałki „dalej” (bez krzyża/plusa – czytałby się jak apteczka)
+def link(a, u, v, w):
+    """Płaskie ogniwo: wydłużone oczko z dziurą."""
+    dx, dy = v[0] - u[0], v[1] - u[1]
+    n = math.hypot(dx, dy)
+    ux, uy, cx, cy = dx / n, dy / n, (u[0] + v[0]) / 2, (u[1] + v[1]) / 2
+    t = np.linspace(0, 2 * math.pi, 40)
+    for k, val in ((1.0, 255), (0.48, 0)):
+        rx, ry = n * 0.5 - w * (1 - k) * 0.9 + w * 0.25, w * k
+        a.poly([(cx + ux * rx * math.cos(q) - uy * ry * math.sin(q), cy + uy * rx * math.cos(q) + ux * ry * math.sin(q)) for q in t], val)
+
+
+def overtime():  # zegarek i strzałki „dalej” (bez krzyża/plusa – czytałby się jak apteczka)
     a = Art()
-    hourglass(a, 420, 1.08)
-    for x in (690, 930):
-        a.poly([(x, 110), (x + 130, 110), (x + 310, 350), (x + 130, 590), (x, 590), (x + 180, 350)])
+    watch(a, 560, 430, 236)
+    for x in (850, 1070):
+        a.poly([(x, 215), (x + 116, 215), (x + 276, 430), (x + 116, 645), (x, 645), (x + 160, 430)])
     return a
 
 
-def glass_round():
+def watch_round():
     a = Art()
-    hourglass(a, 700)
+    watch(a, 700, 430, 236, chain=False)
     return a
 
 
@@ -296,11 +328,11 @@ SIGNS = [
     ("record", "7. REKORD", "REKORD / BEST", record, record),
     ("abandoned", "8. PORZUCONE", "PORZUCONE / ABANDONED", abandoned, c_exit),
     ("forfeit", "9. PREMIA PRZEPADŁA", "UMORZONO / WRITTEN OFF (premia)", forfeit, forfeit),
-    ("extended", "10. PRZEDŁUŻENIE", "ZMIANA PRZEDŁUŻONA", extended, glass_round),
+    ("overtime", "10. NADGODZINY", "ZMIANA PRZEDŁUŻONA", overtime, watch_round),
 ]
 
 
-ROUND = {"waived": c_cuff, "paid": sack_only, "double": double_round, "extended": glass_round}  # B: znaki o zwartym obrysie
+ROUND = {"waived": c_cuff, "paid": sack_only, "double": double_round, "overtime": watch_round}  # B: znaki o zwartym obrysie
 
 
 # ------------------------------------------------------------------ układy
@@ -383,7 +415,7 @@ def mask_c(code, W, H, box):
 
 
 SIGN = g.sign_mask
-DARK = ("control", "extended")
+DARK = ("control", "overtime")
 SEEDS = {"double": 85, "forfeit": 85}  # układ przetarć, który nie zjada znaku
 
 
@@ -403,9 +435,11 @@ def render(kind, sign, h=474, ink=g.INK, w=0):
     return Image.fromarray((np.clip(np.dstack([rgb, a]), 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
 
 
-def game():
+def game(only=()):
     """Kierunek A do gry: na papierze 480×237, na ciemnym tle (środek ekranu) 960×474 tuszem logo z menu."""
     for s in SIGNS[1:]:
+        if only and s[0] not in only:
+            continue
         dark = s[0] in DARK
         w, h = (960, 474) if dark else (480, 237)
         im = render("A", s[0], h, g.INK_DARK if dark else g.INK, w)
@@ -415,7 +449,7 @@ def game():
 
 if __name__ == "__main__":
     if sys.argv[1] == "game":
-        game()
+        game(sys.argv[2:])
         sys.exit()
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)

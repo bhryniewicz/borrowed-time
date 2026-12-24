@@ -18,7 +18,7 @@ const SHADER := preload("res://shaders/char_enter_3d.gdshader")
 const PREFIX := "char_enter_3d_"
 ## Zestaw taśm: "a" – ostre, "b" – malowane jak stempel wejścia, słabiej (do wyboru autora, 24.12.2026).
 ## `_path` i `_id` są wspólne. JEDYNY przełącznik wersji; bez taśmy B gra bierze A.
-const DEFAULT_STYLE := "a"
+const DEFAULT_STYLE := "b"
 const PARTS := {&"sheet": "", &"mask": "_mask", &"path": "_path", &"ids": "_id"}
 ## Klatki na sekundę taśm; 49 klatek = 0,82 s (CharEnterFx.DURATION).
 const FPS := 60.0

@@ -4,8 +4,7 @@
 const k = new URLSearchParams(location.search).get('kind');
 try {
   window.api = k === 'blast' ? (await import('./blast.js')).make([4.3, 2.12])
-    : k === 'blast_seal' ? (await import('./blast.js')).make([2.6, 2.6])
-    : k === 'seal' ? await (await import('./seal.js')).make() : await (await import('./slam.js')).make(k);
+    : await (await import('./slam.js')).make();
   window.ready = true;
 } catch (e) { window.failed = String(e && e.stack || e); }
 </script>

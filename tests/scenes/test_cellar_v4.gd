@@ -576,9 +576,8 @@ func test_panel_tabs_active_state() -> void:
 	GameAPI.decide({"id": "debug_end_life"})
 
 
-## 18.12.2026 (autor: „na ostatecznej próbie była mega fajna animacja”): trafienie bonusu zawsze kończy się
-## komunikatem „Karta Wyroku” (ReelBonusBanner) – także przy wyłączonym WIELKIM STRZALE; wajcha zablokowana do
-## BANNER_READY_S komunikatu.
+## 24.12.2026: trafienie bonusu zawsze kończy stempel (BonusStampEntry) – cień przed końcem pociągnięcia, uderzenie =
+## start przemiany panelu; wajcha zablokowana do końca przemiany.
 func test_bonus_trigger_starts_banner() -> void:
 	Save.enabled = false
 	GameAPI.start_life({"seed": 3})
@@ -604,20 +603,24 @@ func test_bonus_trigger_starts_banner() -> void:
 	assert_eq(bonus.state, ReelBonus.St.PENDING, "po trafieniu: pokaz linii, potem przemiana")
 	assert_false(p.reels().skippable(), "pokaz trafienia bonusu niepomijalny wajchą")
 	var rp := p.reels().play()
-	assert_true(rp.bonus_entry, "wejście w bonus – tylko wybuch 1 i 2, bez linii i podliczania")
-	assert_almost_eq(rp.end_s - rp.big_s, ReelBigShot.IMPACT_AT, 0.01, "koniec pociągnięcia = wybuch 2")
-	p.reels().skip_play()  # koniec pokazu (wybuch 2) → przemiana i Karta Wyroku z wybuchu
-	assert_eq(bonus.state, ReelBonus.St.MORPH, "po wybuchu 2 – przemiana maszyny")
+	assert_true(rp.bonus_entry, "wejście w bonus – bez linii i podliczania")
+	assert_almost_eq(rp.end_s - rp.big_s, ReelBigShot.IMPACT_AT, 0.01, "koniec pociągnięcia = uderzenie stempla")
+	assert_false(bonus.banner.active(), "przed uderzeniem odcisku nie ma")
+	bonus.banner.charge(-0.3)
+	assert_true(bonus.banner.visible, "cień i opadający stempel")
+	assert_false(bonus.banner.active())
+	p.reels().skip_play()  # koniec pokazu → uderzenie stempla i przemiana
+	assert_eq(bonus.state, ReelBonus.St.MORPH, "po uderzeniu – przemiana maszyny")
 	assert_true(p.lever().busy, "wajcha zablokowana w przemianie")
-	assert_true(bonus.banner.active(), "Karta Wyroku wyłania się z wybuchu 2 (bez czekania w przemianie)")
+	assert_true(bonus.banner.active(), "odcisk od razu w uderzeniu")
 	assert_false(bonus.banner.ready_for_pull())
 	var t := 0.0
 	while t < (ReelBonusTime.MORPH_S - ReelBonusTime.ENTRY_MORPH_FROM) + 0.2:
 		bonus._process(1.0 / 30.0)
 		t += 1.0 / 30.0
 	assert_eq(bonus.state, ReelBonus.St.WAIT)
-	assert_true(bonus.banner.ready_for_pull(), "komunikat gotowy – można ciągnąć")
-	assert_false(p.lever().busy, "wajcha czynna po wejściu tabliczki")
+	assert_true(bonus.banner.ready_for_pull(), "odcisk z nazwą stoi – można ciągnąć")
+	assert_false(p.lever().busy, "wajcha czynna po przemianie")
 	GameAPI.decide({"id": "debug_end_life"})
 
 
@@ -687,6 +690,48 @@ func test_tab_signals_shop_and_alembic() -> void:
 	tabs.refresh()
 	assert_true(tabs.button(&"shop").fresh, "nowe życie – znów nowy sklep")
 	GameAPI.decide({"id": "debug_end_life"})
+
+
+## 24.12.2026: sygnał rusza ikoną (każda zakładka inaczej i nie naraz), „Ogranicz ruch” zostawia sam kolor;
+## otwarta zakładka = ten sam kolor, nieruchomo.
+func test_tab_signal_motion_and_active_look() -> void:
+	var both := 0
+	var moved := {}
+	for i in 600:
+		var t := i / 60.0
+		var a := TabSignal.motion(&"alembic", t)
+		var s := TabSignal.motion(&"shop", t)
+		if a != Vector4.ZERO:
+			moved[&"alembic"] = true
+		if s != Vector4.ZERO:
+			moved[&"shop"] = true
+		if TabSignal.motion(&"machines", t).x > 0.0:
+			moved[&"machines"] = true
+		both += int(a != Vector4.ZERO and s != Vector4.ZERO)
+	assert_eq(moved.size(), 3, "każda ikona ma ruch")
+	assert_eq(both, 0, "butelka i worek nie ruszają się naraz")
+	var b := PanelTabButton.new()
+	add_child_autofree(b)
+	b.setup(&"alembic", "UI_PANEL_TAB_ALEMBIC", Rect2(0, 0, 70, 156))
+	var was := Settings.reduce_motion
+	Settings.reduce_motion = true
+	b.fresh = true
+	b._signal.place(UiAssets.texture(&"panel_tab_alembic", PanelTabButton.ICON_SIZE), Vector2.ZERO)
+	for i in 90:
+		b._signal._process(1.0 / 30.0)
+	assert_eq(float(b._signal._mat.get_shader_parameter(&"angle")), 0.0, "bez kołysania")
+	assert_eq(float(b._signal._mat.get_shader_parameter(&"glow")), 1.0, "bez pulsu")
+	Settings.reduce_motion = was
+	b.active = true
+	b.queue_redraw()
+	await wait_physics_frames(3)
+	var still := true
+	assert_true(b._signal.visible, "otwarta w kolorze sygnału")
+	for i in 120:
+		b._signal._process(1.0 / 30.0)
+		still = still and float(b._signal._mat.get_shader_parameter(&"angle")) == 0.0 \
+			and is_equal_approx(float(b._signal._mat.get_shader_parameter(&"glow")), TabSignal.OPEN_GLOW)
+	assert_true(still, "otwarta wygrywa z sygnałem: bez kołysania i pulsu")
 
 
 ## 23.12.2026: spis i panel Maszyny – wszystkie gniazda Piwnicy naraz, najechanie = etykieta, klik = panel z kartą,

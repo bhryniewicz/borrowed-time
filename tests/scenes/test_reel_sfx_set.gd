@@ -28,7 +28,7 @@ func test_entry_switches_with_set() -> void:
 	var sounds: Dictionary = DB.audio["sounds"]
 	DB.audio["reel_set"] = "v3"
 	assert_eq(ReelSfx.entry("reel_win_blood"), sounds["reel_win_blood_v3"])
-	assert_eq(ReelSfx.entry("reel_bonus_banner"), sounds["reel_bonus_banner"], "bez wpisu v3 – stary dźwięk")
+	assert_eq(ReelSfx.entry("reel_bonus_wait_loop"), sounds["reel_bonus_wait_loop"], "bez wpisu v3 – stary dźwięk")
 	assert_not_null(ReelSfx.entry("reel_near_miss"))
 	DB.audio["reel_set"] = ""
 	assert_eq(ReelSfx.entry("reel_win_blood"), sounds["reel_win_blood"])

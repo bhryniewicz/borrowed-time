@@ -1,5 +1,5 @@
 extends GutTest
-# M11 §12, 21.12.2026: przeplyw startu (StartFlow, 24.12.2026) – teczka → postac → zycie, zablokowana nie
+# M11 §12, 21.12.2026: przeplyw startu (StartFlow, 24.12.2026) – postac → zycie, zablokowana nie
 # startuje (poza --allow-locked), PLAY AS zaznacza postac, Zegarmistrz ze Skrzynia Kluczy i Katem (D22b).
 
 const EventRecorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -33,22 +33,76 @@ func _unlock_butcher() -> void:
 	GameAPI.end_life(&"test")
 
 
-## 24.12.2026: najpierw teczki Kregow, potem wybor postaci (zawsze, takze na swiezym koncie).
+## 24.12.2026: od razu wybor postaci (zawsze, takze na swiezym koncie), bez wyboru poziomu.
 func test_first_start_opens_select() -> void:
 	assert_eq(StartFlow.to_json()["step"], "none")
 	var r := GameAPI.decide({"id": "next_life"})
 	assert_true(r["ok"])
 	assert_false(Run.is_alive)
-	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LEVEL_SELECT)
+	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_SELECT)
 
 
-func test_full_flow_to_life() -> void:
+## Nowe zycie → character_select → choose_character → zycie na poziomie docelowym (LevelSystem.target).
+func test_new_life_starts_on_target_level() -> void:
+	Meta.levels_closed = ["1:1"] as Array[String]
+	Meta.last_circle = 1
+	Meta.last_level = 2
+	GameAPI.enter_main_menu()
+	var r := GameAPI.decide({"id": "next_life"})
+	assert_eq(r["result"]["screen"], "character_select")
+	var target := LevelSystem.target()
+	assert_eq(target, {"circle": 1, "level": 2})
+	assert_true(bool(GameAPI.decide({"id": "choose_character", "params": {"character": "condemned"}})["ok"]))
+	assert_true(Run.is_alive)
+	assert_eq({"circle": Run.circle, "level": Run.level}, target)
+	assert_eq(GameAPI.state, GameAPI.STATE_IN_LIFE)
+
+
+func test_new_life_respects_forced_level() -> void:
+	GameAPI.forced_circle = 2
+	GameAPI.forced_level = 3
+	GameAPI.decide({"id": "next_life"})
+	var r := GameAPI.decide({"id": "choose_character", "params": {"character": "condemned"}})
+	GameAPI.forced_circle = 0
+	GameAPI.forced_level = 0
+	assert_true(bool(r["ok"]))
+	assert_eq([Run.circle, Run.level], [2, 3])
+
+
+## Wstecz z wyboru postaci wraca tam, skad gracz przyszedl: menu glowne albo raport zycia.
+func test_back_from_characters() -> void:
+	assert_false(bool(_listed(&"back_from_characters")["enabled"]), "poza wyborem postaci – niedostepne")
+	GameAPI.start_life({"seed": 5})
+	GameAPI.end_life(&"test")
+	GameAPI.decide({"id": "main_menu"})
+	GameAPI.decide({"id": "next_life"})
+	var rec := EventRecorder.new(["screen_closed", "menu_opened"])
+	var m := GameAPI.decide({"id": "back_from_characters"})
+	rec.stop()
+	assert_eq(m["result"], {"screen": "", "menu": "main"}, "z menu – mimo starego raportu")
+	assert_true(GameAPI.main_menu_open)
+	assert_eq(rec.events.map(func(e: Dictionary) -> StringName: return e["e"]), [&"screen_closed", &"menu_opened"])
+	GameAPI.start_life({"seed": 6})
+	GameAPI.end_life(&"test")
+	GameAPI.decide({"id": "next_life"})
+	GameAPI.decide({"id": "back_to_levels"})
+	GameAPI.decide({"id": "choose_level", "params": {"circle": 1, "level": 1}})
+	var s := GameAPI.decide({"id": "back_from_characters"})
+	assert_eq(s["result"], {"screen": "life_summary", "menu": ""}, "z raportu – takze przez teczki")
+	assert_eq(GameAPI.snapshot()["screen"], "life_summary")
+	assert_false(GameAPI.main_menu_open)
+
+
+## Teczki poza droga do gry: back_to_levels z wyboru postaci, choose_level z powrotem do postaci.
+func test_optional_levels_flow_to_life() -> void:
 	_unlock_butcher()
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_UNLOCK)
 	GameAPI.decide({"id": "continue_unlock"})
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LIFE_SUMMARY)
 	var r := GameAPI.decide({"id": "next_life"})
-	assert_eq(r["result"]["screen"], "level_select")
+	assert_eq(r["result"]["screen"], "character_select")
+	assert_eq(GameAPI.snapshot()["start_flow"]["step"], "character")
+	assert_true(bool(GameAPI.decide({"id": "back_to_levels"})["ok"]))
 	assert_eq(GameAPI.snapshot()["screen"], "level_select")
 	assert_eq(GameAPI.snapshot()["start_flow"]["step"], "level")
 	assert_false(bool(_listed(&"back_to_levels")["enabled"]), "poza wyborem postaci – niedostepne")

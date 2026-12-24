@@ -10,29 +10,28 @@ class_name CharInfoBody
 extends RefCounted
 
 const W := 600.0
-const H := 620.0
+const H := 568.0
 const PAPER := &"form_worker"
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
 const X := 36.0  # tekst: od – do (px druku)
 const X_END := 570.0
 const HEAD := Rect2(X, 23, X_END - X, 24)
-const NAME := Rect2(X, 72, X_END - X, 64)  # wiersz: nazwa mocy, ikona i liczba ładunków
-const DESC := Rect2(X, 148, X_END - X, 184)
-const NOTE := Rect2(X, 348, X_END - X, 232)  # pod linią druku (y 340); notka na środku pola
-const TRAIT_HEAD := Rect2(X, 358, X_END - X, 36)
-const TRAIT := Rect2(X, 400, X_END - X, 180)
+const NAME := Rect2(X, 72, X_END - X, 64)  # wiersz: nazwa mocy, liczba ładunków i czaszka
+const DESC := Rect2(X, 146, X_END - X, 138)
+const NOTE := Rect2(X, 300, X_END - X, 232)  # pod linią druku (y 292); notka na środku pola
+const TRAIT_HEAD := Rect2(X, 314, X_END - X, 36)
+const TRAIT := Rect2(X, 356, X_END - X, 180)
 const NAME_PX := 48
-const DESC_PX := 32
+const DESC_PX := 27
 const NOTE_PX := 30
 const TRAIT_HEAD_PX := 28
 const TRAIT_PX := 27
 const LEAD := 9  # interlinia
 const MIN_PX := 18
 const ICON := &"icon_charge_skull"
-const ICON_SIZE := Vector2(40, 54)
-const ICON_DY := -7.0  # środek wersalików leży nad środkiem wiersza pisma
-const ICON_GAP := 10.0
+const ICON_SIZE := Vector2(30, 41)
+const ICON_GAP := 9.0  # od atramentu cyfry do czaszki
 const NAME_GAP := 24.0  # nazwa – liczba
 const SLANT := 0.2  # pochylenie notki
 
@@ -186,19 +185,44 @@ static func _place(n: Control, l: Label, r: Rect2, align: HorizontalAlignment, v
 
 # --- treść ze snapshotu ---
 
-## Nazwa mocy po lewej; liczba ładunków i czaszka mocy dosunięte do prawej na tej samej osi.
+## Nazwa mocy po lewej; liczba ładunków i czaszka przy prawej krawędzi. Środek czaszki i środek cyfr (sam atrament,
+## nie wiersz pisma) leżą na osi wersalików nazwy.
 static func _power(n: Control, c: Dictionary) -> void:
-	var at := Vector2(NAME.end.x - ICON_SIZE.x, NAME.get_center().y + ICON_DY - ICON_SIZE.y * 0.5).round()
-	var icon := LevelPaper.art(UiAssets.texture(ICON), Rect2(at, ICON_SIZE))
+	var cap := ink_box(DocFont.REGULAR, NAME_PX, "H")
+	var axis := NAME.position.y + (NAME.size.y - DocFont.REGULAR.get_height(NAME_PX)) * 0.5 \
+		+ DocFont.REGULAR.get_ascent(NAME_PX) + cap.get_center().y
+	var icon := LevelPaper.art(UiAssets.texture(ICON),
+		Rect2(Vector2(NAME.end.x - ICON_SIZE.x, axis - ICON_SIZE.y * 0.5).floor(), ICON_SIZE))
 	icon.name = "Charges"
 	icon.mouse_filter = Control.MOUSE_FILTER_PASS
 	icon.tooltip_text = n.tr("UI_CS_CHARGES")
 	n.add_child(icon)
-	var num_r := Rect2(NAME.position, Vector2(icon.position.x - ICON_GAP - X, NAME.size.y))
-	var num := _ink(n, _charges(c), NAME_PX, Pal.BLOOD, num_r, true, HORIZONTAL_ALIGNMENT_RIGHT)
+	var num := silk(_charges(c), NAME_PX, Pal.BLOOD)
+	DocFont.apply(num, NAME_PX, true)
+	var ink := ink_box(DocFont.BOLD, NAME_PX, num.text)
+	var mid := icon.position.y + ICON_SIZE.y * 0.5
+	var at := Vector2(icon.position.x - ICON_GAP - ink.end.x,
+		mid - ink.get_center().y - DocFont.BOLD.get_ascent(NAME_PX)).round()
+	_place(n, num, Rect2(at, num.get_minimum_size()), HORIZONTAL_ALIGNMENT_LEFT, VERTICAL_ALIGNMENT_TOP)
 	_punch(num)
-	var num_w := DocFont.BOLD.get_string_size(num.text, HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_PX).x
-	_ink(n, _power_name(c), NAME_PX, Pal.INK, Rect2(NAME.position, num_r.size - Vector2(num_w + NAME_GAP, 0)))
+	_ink(n, _power_name(c), NAME_PX, Pal.INK,
+		Rect2(NAME.position, Vector2(at.x + ink.position.x - NAME_GAP - X, NAME.size.y)))
+
+
+## Prostokąt samego atramentu napisu względem początku linii bazowej (y w górę ujemne).
+static func ink_box(font: Font, px: int, t: String) -> Rect2:
+	var ts := TextServerManager.get_primary_interface()
+	var line := TextLine.new()
+	line.add_string(t, font, px)
+	var box := Rect2()
+	var x := 0.0
+	for g: Dictionary in ts.shaped_text_get_glyphs(line.get_rid()):
+		var at := Vector2i(px, 0)
+		var r := Rect2(ts.font_get_glyph_offset(g["font_rid"], at, g["index"]) + Vector2(x, 0) + g["offset"],
+			ts.font_get_glyph_size(g["font_rid"], at, g["index"]))
+		box = r if box.size == Vector2.ZERO else box.merge(r)
+		x += float(g["advance"])
+	return box
 
 
 ## Dół karty: cecha postaci (`trait_name_key` / `trait_key` – np. Gorąca seria Hazardzisty), a bez cechy – notka.

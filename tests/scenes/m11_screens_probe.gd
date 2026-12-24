@@ -51,15 +51,13 @@ func _setup_meta() -> void:
 
 func _after() -> void:
 	await _wait(0.3)
-	# M12: gra startuje w menu głównym – BEGIN (`next_life`) prowadzi do teczek, potem do wyboru postaci
+	# M12: gra startuje w menu głównym – BEGIN (`next_life`) prowadzi do wyboru postaci
 	# (odblokowanie: najpierw życie z menu, potem `debug_end_life` – inaczej zrzut zostaje w menu)
 	if true:
 		for a: Dictionary in GameAPI.available_actions():
 			if a["id"] == &"next_life" and a.get("enabled", true):
 				GameAPI.decide({"id": "next_life"})
-				if _state.begins_with("select"):
-					GameAPI.decide({"id": "choose_level", "params": LevelSystem.target()})
-				else:
+				if not _state.begins_with("select"):
 					GameAPI.decide({"id": "begin_life"})
 				await _wait(0.3)
 				break

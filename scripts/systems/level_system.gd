@@ -13,6 +13,12 @@ const STATE_OPEN := "open"
 const STATE_CLOSED := "closed"
 ## Powod konca zycia: wszystkie fale poziomu przeszly.
 const REASON_CLOSED: StringName = &"level_closed"
+## Porzucenie zlecenia (akcja abandon_run).
+const REASON_ABANDONED: StringName = &"abandoned"
+## summary.outcome – wynik zlecenia dla raportu: ukonczone, przegrane do konca, zerwane.
+const OUTCOME_COMPLETED := "completed"
+const OUTCOME_FAILED := "failed"
+const OUTCOME_ABANDONED := "abandoned"
 const WHY_LOCKED_CIRCLE: StringName = &"circle_locked"
 const WHY_LOCKED_LEVEL: StringName = &"level_locked"
 const WHY_UNKNOWN: StringName = &"unknown_level"
@@ -145,6 +151,13 @@ static func resolve(params: Dictionary) -> Dictionary:
 	if params.has("level"):
 		return {"circle": c, "level": int(params["level"])}
 	return {"circle": c, "level": int(t["level"]) if int(t["circle"]) == c else highest_in(c)}
+
+
+## Wynik zlecenia z powodu konca zycia; tylko zerwane nie daje Udzialow (LifeSystem.settle).
+static func outcome(reason: StringName) -> String:
+	if reason == REASON_CLOSED:
+		return OUTCOME_COMPLETED
+	return OUTCOME_ABANDONED if reason == REASON_ABANDONED else OUTCOME_FAILED
 
 
 # --- rozliczenie --------------------------------------------------------------------------------------------------

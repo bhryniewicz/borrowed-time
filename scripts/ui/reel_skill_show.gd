@@ -31,6 +31,8 @@ var c_edge := Pal.ASH_LIGHT  # krawędź pasa, smuga liter
 var c_flash := Pal.BONE
 var torn := 20.0  # jak głęboko poszarpany pas (px); 0 = równe cięcie
 var band_up := true  # pas po zamknięciu ucieka w górę
+var rm_plate_s := 0.0  # „Ogranicz ruch”: nazwa schodzi po tylu s, potem sam efekt (0 – stoi do końca)
+var rm_hold_s := ReelSkillFx.RM_HOLD_S
 var over_when_still := false  # „Ogranicz ruch”: warstwy wierzchnie zostają nad pasem
 var sfx_charge := ""
 var sfx_cast := ""
@@ -62,6 +64,11 @@ func plan(_field: Rect2, _opts: Dictionary) -> void:
 
 ## Dźwięki i sygnały w trakcie części na mapie.
 func tick(_ts: float) -> void:
+	pass
+
+
+## Zdarzenia przy „Ogranicz ruch” (t – od startu pokazu).
+func tick_still(_t: float) -> void:
 	pass
 
 

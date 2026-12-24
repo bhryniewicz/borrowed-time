@@ -1,5 +1,5 @@
 // Wielki bęben destylacji (Alembik, AlembicDistillDrum): ośmioboczny walec z taśmy three.js (16 klatek na
-// 45°), w oknie widać jedno wielkie pole i skrawki sąsiednich. Punkt ekranu → punkt na ściance → to samo miejsce
+// 45°), w oknie widać jedną kamienną tabliczkę i skrawki sąsiednich. Punkt ekranu → punkt na ściance → to samo miejsce
 // w dwóch sąsiednich klatkach taśmy, więc obrót jest płynny przy każdej prędkości. Rodzaj pola (0 – X, dalej kryształy)
 // podaje `kinds` – pas znaków jest dłuższy niż obwód bębna. Geometria jak w art/v3/three/alembic_distill/kit.js.
 shader_type canvas_item;
@@ -15,6 +15,7 @@ uniform float power = 1.0;         // światło wnętrza (0 = zgaszone)
 uniform float focus = 0.0;         // przygaszenie pól innych niż przednie
 uniform float ghost = 0.0;         // przygaszenie znaku przedniego pola (kamień stoi przed nim)
 uniform float flash = 0.0;
+uniform vec4 rim_color : source_color = vec4(0.4, 0.7, 0.4, 1.0);  // odblask zieleni na brzegach wnęki
 uniform vec4 flash_color : source_color = vec4(1.0);
 
 const float STEP = 0.7853981634;
@@ -101,5 +102,6 @@ void fragment() {
 	// cień ramy: góra głębiej (światło z góry), dół i boki
 	float e = smoothstep(0.62, 0.42, v.y) * mix(0.6, 1.0, smoothstep(-0.62, -0.50, v.y))
 		* mix(0.5, 1.0, smoothstep(0.57, 0.50, abs(v.x)));
-	COLOR = vec4(c * mix(0.14, 1.0, e) * power, 1.0);
+	c = c * mix(0.14, 1.0, e) + c * rim_color.rgb * 0.7 * (1.0 - e);
+	COLOR = vec4(c * power, 1.0);
 }

@@ -1,0 +1,34 @@
+# Wybór zejścia na niższe piętro (makieta, FloorChoiceScreen): 1–3 druki na środku; po stemplu niewybrane spadają,
+# a ekran czeka na bramę – zamyka go dopiero `drop()`.
+extends GutTest
+
+
+func _offers(n: int) -> Array:
+	var out: Array = []
+	for i in n:
+		out.append({"doc": "4-{n}", "name": "Miejsce", "photo": "level_photo_3_2", "floor": "−2", "rule": "Zasada.",
+			"gain_icon": "icon_crystal_garnet", "gain": "+1", "host": "Gospodarz"})
+	return out
+
+
+func test_centred_and_waits_for_gate() -> void:
+	for n: int in [1, 2, 3]:
+		var s := FloorChoiceScreen.new()
+		add_child_autofree(s)
+		watch_signals(s)
+		s.open({"title": "t", "line": "l"}, _offers(n))
+		await wait_until(func() -> bool: return s.state == ChoiceFullscreen.St.OPEN, 3.0)
+		var f := s.forms()
+		assert_almost_eq((f[0].position.x + f[-1].position.x + ChoiceSheet.SIZE.x) * 0.5, 960.0, 1.0, "środek: %d" % n)
+		s.pick(n - 1)
+		await wait_for_signal(s.leaving, 4.0)
+		assert_signal_emitted_with_parameters(s, "leaving", [n - 1])
+		assert_eq(f[-1].position.y, ChoiceFullscreen.TOP, "wybrany stoi")
+		for i in n - 1:
+			assert_true(f[i].position.y > 1080.0, "niewybrany spadł")
+		await wait_seconds(0.4)
+		assert_true(s.visible)
+		assert_signal_emit_count(s, "leaving", 1)
+		assert_signal_not_emitted(s, "closed")
+		s.drop()
+		assert_false(s.visible)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Surowe klatki → grafiki gry: python3 pack.py <surowe> (wynik: assets/ui/alembic_distill/).
 
-Barwy cofnięte ku palecie panelu (kamień i żelazo – fioletowa szarość, szkło – zieleń `grace`), lekka redukcja tonów
+Barwy cofnięte ku palecie panelu (kamień i żelazo – chłodna szarość), lekka redukcja tonów
 z ditheringiem Bayera 4×4 (jak rama panelu), rozklejenie alfy. Taśma bębna: 16 klatek 338×374 w siatce 4×4 (WebP).
 """
 import sys
@@ -15,6 +15,7 @@ OUT = ROOT / "assets/ui/alembic_distill"
 B4 = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) + .5) / 16 - .5
 STEPS = 26
 LUM = np.array([.3, .59, .11])
+SLATE = np.array([.92, .98, 1.02])  # tabliczki chłodne jak kamień ramy
 
 
 def grade(c, gain=1.0):
@@ -47,7 +48,7 @@ def cut(raw, name, gain):
 
 
 def tape(raw, name, gain):
-    fr = [dither(grade(rgb(raw / f"{name}_{i:03d}.png"), gain)) for i in range(16)]
+    fr = [dither(np.clip(grade(rgb(raw / f"{name}_{i:03d}.png"), gain) * SLATE, 0, 1)) for i in range(16)]
     s = np.vstack([np.hstack(fr[r * 4:r * 4 + 4]) for r in range(4)])
     Image.fromarray((s * 255 + .5).astype(np.uint8)).save(OUT / f"{name}.webp", quality=90, method=6)
     print(name, s.shape)
@@ -56,9 +57,9 @@ def tape(raw, name, gain):
 if __name__ == "__main__":
     raw = Path(sys.argv[1])
     OUT.mkdir(parents=True, exist_ok=True)
-    for n, g in (("frame", 1.15), ("pawl", 1.3), ("key_go", 1.2), ("key_take", 1.25)):
+    for n, g in (("pawl", 1.1),):
         if (raw / f"{n}_000.png").exists():
             cut(raw, n, g)
-    for n, g in (("drum_win", 1.2), ("drum_lose", 1.35)):
+    for n, g in (("drum_win", 1.2), ("drum_lose", 1.2)):
         if (raw / f"{n}_015.png").exists():
             tape(raw, n, g)

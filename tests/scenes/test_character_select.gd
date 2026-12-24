@@ -170,7 +170,7 @@ func test_begin_on_stone_axis() -> void:
 		var axis := tile.global_position.y + CharStoneRow.OUTLINE + CharStoneRow.STONE.y * 0.5
 		var b := s.get_node("BeginLife") as Control
 		assert_almost_eq(b.position.y + b.size.y * 0.5, axis, 1.0, "oś kamieni %s" % ex)
-		assert_eq(b.position.x + b.size.x, 1920.0 + ex.x - CharacterSelectScreen.MARGIN)
+		assert_eq(b.position.x + b.size.x, 1920.0 + ex.x - CharacterSelectScreen.BEGIN_RIGHT)
 
 
 func test_one_light_colour_per_character() -> void:
@@ -278,13 +278,53 @@ func test_card_shows_charges_as_icon_and_number() -> void:
 			assert_eq(icon.tooltip_text, tr("UI_CS_CHARGES"))
 			var title := labels[tr("UI_CREST_%s_NAME" % str(c["id"]).to_upper())] as Label
 			var num := labels[str(int((c["class_power"] as Dictionary)["max"]))] as Label
-			var axis := title.get_rect().get_center().y
-			assert_almost_eq(num.get_rect().get_center().y, axis, 1.0, "liczba na osi nazwy")
-			assert_almost_eq(icon.get_rect().get_center().y - CharInfoBody.ICON_DY, axis, 1.0, "ikona na osi nazwy")
-			assert_true(num.get_rect().end.x < icon.position.x, "najpierw liczba, potem czaszka")
-			var num_w := DocFont.BOLD.get_string_size(num.text, HORIZONTAL_ALIGNMENT_LEFT, -1, CharInfoBody.NAME_PX).x
-			assert_true(title.get_rect().end.x <= num.get_rect().end.x - num_w - 24.0, "odstęp od liczby: %s" % title.text)
+			var axis := _ink_rect(title, "H").get_center().y
+			var ink := _ink_rect(num, num.text)
+			var skull := icon.get_rect()
+			assert_almost_eq(skull.get_center().y, axis, 1.0, "czaszka na osi nazwy")
+			assert_almost_eq(ink.get_center().y, skull.get_center().y, 0.75, "środek cyfry = środek czaszki")
+			assert_almost_eq(skull.position.x - ink.end.x, CharInfoBody.ICON_GAP, 0.75, "najpierw liczba, potem czaszka")
+			assert_true(title.get_rect().end.x <= ink.position.x - CharInfoBody.NAME_GAP + 1.0, "odstęp: %s" % title.text)
 			assert_eq(title.get_theme_font_size(&"font_size"), CharInfoBody.NAME_PX, "bez zmniejszania: %s" % title.text)
+	TranslationServer.set_locale("en")
+
+
+## Każda liczba, także dwucyfrowa, stoi w tym samym odstępie i na tej samej osi co czaszka.
+func test_charge_number_lines_up_with_skull() -> void:
+	var c: Dictionary = (GameAPI.snapshot()["characters"][0] as Dictionary).duplicate(true)
+	for n: int in [1, 3, 5, 7, 8, 10, 12, 47]:
+		c["class_power"]["max"] = n
+		var host := Control.new()
+		add_child_autofree(host)
+		CharInfoBody.fill(host, c)
+		var skull := (host.find_children("Charges", "TextureRect", true, false)[0] as TextureRect).get_rect()
+		for l: Label in host.find_children("*", "Label", true, false):
+			if l.text == str(n):
+				var ink := _ink_rect(l, l.text)
+				assert_almost_eq(ink.get_center().y, skull.get_center().y, 0.75, "oś: %d" % n)
+				assert_almost_eq(skull.position.x - ink.end.x, CharInfoBody.ICON_GAP, 0.75, "odstęp: %d" % n)
+
+
+## Sam atrament `t` w etykiecie jednowierszowej (px rodzica).
+func _ink_rect(l: Label, t: String) -> Rect2:
+	var f := l.get_theme_font(&"font")
+	var px := l.get_theme_font_size(&"font_size")
+	var top := (l.size.y - f.get_height(px)) * 0.5 if l.vertical_alignment == VERTICAL_ALIGNMENT_CENTER else 0.0
+	var box := CharInfoBody.ink_box(f, px, t)
+	return Rect2(l.position + Vector2(0, top + f.get_ascent(px)) + box.position, box.size)
+
+
+## Malowana tkanina jest kotwiczona czubkiem – plik wystarcza na najdłuższy pas z końcem, także z dwoma końcami.
+func test_banner_cloth_covers_longest_title() -> void:
+	var tex := UiAssets.texture(BannerCloth.TEX)
+	assert_eq(tex.get_size(), Vector2(BannerCloth.MID_MAX + BannerCloth.TAIL, BannerCloth.HEIGHT) * BannerCloth.RES)
+	for locale: String in ["pl", "en"]:
+		TranslationServer.set_locale(locale)
+		for it: Array in [["UI_PAUSE_TITLE", ScreenBannerBig.SC], ["UI_SETTINGS_TITLE", ScreenBannerCenter.SMALL],
+				["UI_CREDITS_TITLE", ScreenBannerCenter.SMALL]]:
+			var b := ScreenBannerCenter.attach_center(self, it[0], it[1])
+			autofree(b)
+			assert_true(b._len() * 2 - BannerCloth.TAIL <= tex.get_width() / BannerCloth.RES, str(it[0]))
 	TranslationServer.set_locale("en")
 
 

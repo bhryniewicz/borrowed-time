@@ -114,10 +114,11 @@
     "crystal_find_shift_pts": 10,
     "crystal_find_targets": ["quartz", "garnet"],
     "distill": {
-      "_note": "Destylacja dalej w Alembiku (decyzja autora 23–24.12.2026; AlembicDistill, akcja alembic_distill) · ROBOCZE. Gotowe naczynie: zbierasz albo grasz o całość, bez limitu prób; porażka = przepada wszystko. chances: szansa kolejnych prób w tym naczyniu (z zatwierdzonej makiety); po ostatniej wartości każda następna × chance_tail_mult, zaokrąglona do 1 pkt %, nie mniej niż chance_min. weights: przy sukcesie wynik jest losowany spośród WSZYSTKICH kryształów i zastępuje zawartość naczynia (sztuk bez zmian; decyzja autora 24.12.2026 – bez tabeli przejść); wiersz = próba (1., 2., …), po ostatnim wierszu obowiązuje ostatni; kolejność rzadkości jak w alembic_table.json (common), dalsze próby częściej dają cenniejsze. Wynik losowany z góry (po gotowości i po każdym sukcesie), żeby wczytanie zapisu nie dawało nowego rzutu.",
+      "_note": "Destylacja dalej w Alembiku (decyzja autora 23–24.12.2026; AlembicDistill, akcja alembic_distill) · ROBOCZE. Gotowe naczynie: zbierasz albo grasz o całość, bez limitu prób; porażka = przepada wszystko. chances: szansa kolejnych prób w tym naczyniu (z zatwierdzonej makiety); po ostatniej wartości każda następna × chance_tail_mult, zaokrąglona do 1 pkt %, nie mniej niż chance_min. weights: przy sukcesie wynik jest losowany spośród kryształów NIE GORSZYCH niż ten w naczyniu i zastępuje go (sztuk bez zmian; ten sam może wypaść; decyzja autora 24.12.2026), wagi gorszych przepadają; rank: kryształy od najgorszego do najlepszego (tylko destylacja); wiersz = próba (1., 2., …), po ostatnim wierszu obowiązuje ostatni; kolejność rzadkości jak w alembic_table.json (common), dalsze próby częściej dają cenniejsze. Wynik losowany z góry (po gotowości i po każdym sukcesie), żeby wczytanie zapisu nie dawało nowego rzutu.",
       "chances": [0.5, 0.35, 0.22, 0.12],
       "chance_tail_mult": 0.6,
       "chance_min": 0.01,
+      "rank": ["quartz", "garnet", "amethyst", "onyx", "opal"],
       "weights": [
         {"quartz": 40, "garnet": 22, "amethyst": 22, "onyx": 13, "opal": 3},
         {"quartz": 32, "garnet": 23, "amethyst": 23, "onyx": 16, "opal": 6},
@@ -191,6 +192,11 @@
       "sand_below_s": 120,
       "min_wave": 3,
       "timer_s": 20
+    },
+    "waiver": {
+      "_note": "Aneks „Umorzenie kary” (26.12.2026, credit_waiver_bet): win_chance – szansa, że kara jest darowana; loss_mult – ile razy kara jest pobierana po przegranej (krew ×2, dwa kryształy, dwoje Kajdan) · ROBOCZE",
+      "win_chance": 0.5,
+      "loss_mult": 2
     },
     "terms": [
       {

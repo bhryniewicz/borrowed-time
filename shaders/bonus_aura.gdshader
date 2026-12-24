@@ -7,11 +7,9 @@ uniform vec2 rect_px = vec2(1401.0, 1080.0);
 uniform vec2 center_px = vec2(700.0, 470.0);
 uniform vec2 box = vec2(4.3, 2.12);  // połowa odcisku (100 px = 1)
 uniform float tilt = 0.0;  // obrót odcisku (rad)
-uniform float roundness = 0.0;  // 1 – koło (pieczęć)
 uniform float time = 0.0;
 uniform float charge = 0.0;  // 0…1 przed uderzeniem
 uniform float shadow = 0.0;  // 0…1 cień spadającego stempla
-uniform float core = 0.0;  // 0…1 światło w szczelinach pieczęci
 uniform float power = 0.0;  // pętla po wybuchu
 uniform float scorch = 0.0;  // plama pod odciskiem
 uniform vec4 c_dark : source_color;
@@ -40,7 +38,7 @@ float fbm(vec2 p) {
 
 float sdf(vec2 p) {
 	vec2 q = abs(p) - box;
-	return mix(length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0), length(p) - box.x, roundness);
+	return length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0);
 }
 
 void fragment() {
@@ -69,7 +67,6 @@ void fragment() {
 	float streak = smoothstep(0.5, 0.0, abs(fract(cell) - 0.5) * (1.0 + 14.0 / max(l, 0.5) * 0.15) * 1.6)
 		* smoothstep(head, head + 0.05, l) * smoothstep(head + 0.5 + 2.6 * ph, head, l);
 	heat += streak * step(0.62, h2(vec2(id, 9.0))) * smoothstep(0.0, 0.25, charge) * 0.8 * step(power, 0.0);
-	heat += core * 2.6 * smoothstep(0.35, -0.5, d) + core * 0.9 * exp(-max(d, 0.0) * 1.1);
 	// --- cień stempla: rośnie i twardnieje
 	float sd = d + (1.0 - shadow) * 1.6 + brush * (1.6 - 1.2 * shadow);
 	float soft = 2.6 - 2.2 * shadow;

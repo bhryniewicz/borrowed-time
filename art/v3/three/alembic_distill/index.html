@@ -3,6 +3,6 @@
 <script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
 <script type="module">
 const k = new URLSearchParams(location.search).get('kind');
-try { window.api = await (await import(k.startsWith('drum') ? './drum.js' : './parts.js')).make(k); window.ready = true; }
+try { window.api = await (await import(k.startsWith('drum') ? './drum.js' : k === 'pawl' ? './parts.js' : './panel.js')).make(k); window.ready = true; }
 catch (e) { window.failed = String(e && e.stack || e); }
 </script>

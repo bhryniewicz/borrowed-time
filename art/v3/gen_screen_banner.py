@@ -23,7 +23,7 @@ from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "assets/ui/side_panel/v6/side-panel-top.png"
-OUT = ROOT / "assets/ui/banner"
+OUT = ROOT / "art/v3/src/banner"  # od 24.12.2026 sztandary w grze maluje three/banner – to wzór barwy
 PREVIEW = ROOT / "art/previews/screen_banner.png"
 
 FLAG_BOX = (36, 630, 102, 852)  # lewy dolny sztandar panelu (px ramy 519×1080), jak FLAG_BOXES[2] w gen_side_panel_v6

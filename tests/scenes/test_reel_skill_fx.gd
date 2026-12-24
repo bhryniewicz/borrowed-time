@@ -73,3 +73,21 @@ func test_headless_play_by_option() -> void:
 		var cells: Array[int] = [3, 4, 5]
 		assert_true(fx.play(null, cells, "", {"skill": id}))
 		assert_signal_emitted(fx, "finished")
+
+
+func test_overtime_time_reaches_clock_with_last_token() -> void:
+	var show: GDScript = ReelSkillFx.SHOWS[&"overtime"]
+	var last: float = show.land_at(show.TOKENS - 1)
+	assert_almost_eq(show._paid_at(show.land_at(0) - show.FLY_STEP), 0.0, 0.001, "nic przed dolotem")
+	assert_almost_eq(show._paid_at(last), 1.0, 0.001, "całość z ostatnim zegarkiem")
+	assert_eq(show.left_s(0.0), show.ADD_S)
+	assert_eq(show.left_s(last), 0)
+	assert_lt(last + show.LAST_S * 0.5, (show.new() as ReelSkillShow).map_s, "błysk przed wygaszeniem")
+
+
+func test_time_paid_in_full() -> void:
+	var fx := ReelSkillFx.new()
+	add_child_autofree(fx)
+	watch_signals(fx)
+	fx.play(null, [3, 4, 5] as Array[int], "", {"skill": &"overtime"})
+	assert_signal_emitted_with_parameters(fx, "time_paid", [1.0])

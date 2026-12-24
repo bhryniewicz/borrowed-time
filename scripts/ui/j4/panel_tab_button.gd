@@ -33,14 +33,12 @@
 # słabsze i z wyraźniejszym oddechem – inne niż czerwone światło AKTYWNEJ zakładki (aktywna ma pierwszeństwo).
 # 24.12.2026 (autor: „te tła na tabach wypadają”): `fresh` świeci wyłącznie IKONĄ (TabSignal), dla wszystkich trzech
 # zakładek, każda w swoim kolorze; światło w łuku (shader tab_light) usunięte.
-# 23.12.2026 (autor: „aktywna zakładka nie wygląda dobrze”): zamiast czerwonej kolumny światła stan AKTYWNY z grafiki
-# w kształcie wnęki (art/v3/gen_panel_tab_active.py), 3 warianty – statyczne `style`: 1 = wnęka wciśnięta i żar od
-# parapetu (domyślny), 2 = zapalone oko nad ikoną i linia pod nią, 3 = wysunięty jaśniejszy kamień. Pozostałe
-# zakładki (`dimmed`): wnęka w cieniu i ikona `_dim`.
 # 22.12.2026 (autor: „3 ikony… wszystkie jednokolorowe, ciemnoszare”): ikony 64×72 ×1 z arkuszy generatora
-# (art/v3/gen_panel_tab_mono.py) – szarości palety z ciemnym konturem; `_lit` (najechana / aktywna) rozjaśniona kością.
-# Najechanie: tylko ikona `_lit`, bez unoszenia. Aktywna: wariant 4 `ash` – szara poświata za ikoną,
-# bez czerwieni (autor: „tylko pomalowany”); 1–3 zostają.
+# (art/v3/gen_panel_tab_mono.py) – szarości palety z ciemnym konturem; `_lit` (najechana) rozjaśniona kością.
+# Najechanie: tylko ikona `_lit`, bez unoszenia.
+# 24.12.2026 (autor: „te wszystkie obrysy niedobrze wyglądają”; „kolory jak przy sygnale, tylko bez animacji”): OTWARTA
+# zakładka = ikona w kolorze swojego sygnału, nieruchoma, ze słabą stałą poświatą (TabSignal, `open`); CZEKA = ten sam
+# kolor, pulsująca poświata i ruch. Otwarta wygrywa z sygnałem. Pozostałe zakładki (`dimmed`): wnęka w cieniu, `_dim`.
 class_name PanelTabButton
 extends Button
 
@@ -61,14 +59,9 @@ const MOVE := 2
 const SHOW_LABEL := false
 ## zakładka, która przy `marked` pokazuje wariant `_ready`
 const READY_TABS: Array[StringName] = [&"alembic"]
-## grafika stanu aktywnego: wariant → przyrostek id, płótno i środek ikony na nim (px pliku), tempo żaru
-const STYLE_ART: Dictionary = {1: "ember", 2: "eye", 3: "slab", 4: "ash"}
+## cień wnęki (`_recess`): płótno i środek ikony na nim (px pliku)
 const ART_SIZE := Vector2i(48, 90)
 const ART_ICON := Vector2(24, 56)
-const EMBER_FPS := 5.0
-
-## wariant wyglądu aktywnej zakładki (1–4, sonda `--tab-style=`); 4 = bez czerwieni (22.12.2026)
-static var style := 4
 
 var tab: StringName = &""
 ## łuk (wnętrze) w układzie przycisku – ustawia PanelTabs
@@ -80,12 +73,11 @@ var marked := false:
 			marked = v
 			queue_redraw()
 
-## otwarta zakładka (grafika wariantu `style` we wnęce) – ustawia PanelTabs
+## otwarta zakładka (ikona w kolorze sygnału, nieruchoma) – ustawia PanelTabs
 var active := false:
 	set(v):
 		if active != v:
 			active = v
-			_update_glow()
 			queue_redraw()
 ## w zakładce czeka coś nowego (świeci ikona – TabSignal) – ustawia PanelTabs
 var fresh := false:
@@ -98,16 +90,12 @@ var dimmed := false:
 	set(v):
 		if dimmed != v:
 			dimmed = v
-			_update_glow()
+			_update_recess()
 			queue_redraw()
 
 var _label: Label
 var _back: TextureRect  # cień wnęki nieaktywnej zakładki
-var _glow: Control  # stan aktywny – widoczny tylko wtedy
-var _signal: TabSignal  # ikona, gdy `fresh`
-var _art: TextureRect
-var _atlas: AtlasTexture
-var _t := 0.0
+var _signal: TabSignal  # ikona, gdy `fresh` albo otwarta
 ## środek ikony w układzie przycisku (bez tabliczki)
 var _icon_c := Vector2()
 
@@ -122,75 +110,31 @@ func _init() -> void:
 	tooltip_text = ""
 	for sig: Signal in [mouse_entered, mouse_exited, button_down, button_up]:
 		sig.connect(_redraw_all)
-	# wszystko za ikoną (show_behind_parent): cień wnęki, a w `Glow` grafika stanu aktywnego
-	_back = _art_rect("Recess")
+	_back = TextureRect.new()
+	_back.name = "Recess"
+	_back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_back.size = Vector2(ART_SIZE * PX)
 	_back.show_behind_parent = true
 	_back.visible = false
 	add_child(_back)
-	_glow = Control.new()
-	_glow.name = "Glow"
-	_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_glow.show_behind_parent = true
-	_glow.visible = false
-	add_child(_glow)
-	_art = _art_rect("Active")
-	_atlas = AtlasTexture.new()
-	_atlas.region = Rect2(Vector2.ZERO, ART_SIZE)
-	_art.texture = _atlas
-	_glow.add_child(_art)
 	_signal = TabSignal.new()
 	add_child(_signal)
-	set_process(false)
-
-
-static func _art_rect(n: String) -> TextureRect:
-	var t := TextureRect.new()
-	t.name = n
-	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	t.size = Vector2(ART_SIZE * PX)
-	return t
 
 
 func _redraw_all() -> void:
 	queue_redraw()
-	_update_glow()
+	_update_recess()
 
 
-func _process(delta: float) -> void:
-	if Settings.reduce_motion:
-		_update_glow()
+## Cień wnęki, gdy otwarta jest inna zakładka.
+func _update_recess() -> void:
+	if _back == null or tab == &"":
 		return
-	_t += delta
-	_ember_frame()
-
-
-## Klatka żaru; warianty bez taśmy (jedna klatka) stoją.
-func _ember_frame() -> void:
-	var n := maxi(1, int(_atlas.atlas.get_width() / float(ART_SIZE.x))) if _atlas.atlas != null else 1
-	_atlas.region.position.x = float((int(_t * EMBER_FPS) % n) * ART_SIZE.x)
-
-
-## Widoczność i geometria grafiki wnęki; ruch tylko bez „Ogranicz ruch”.
-func _update_glow() -> void:
-	if _glow == null or tab == &"":
-		return
-	var on := active and not disabled
-	var still := Settings.reduce_motion
-	var at := (_icon_c if not SHOW_LABEL else arch.get_center()) - ART_ICON * PX
 	_back.visible = dimmed and not disabled
 	if _back.visible:
 		_back.texture = UiAssets.texture(StringName("panel_tab_%s_recess" % tab), ART_SIZE)
-		_back.position = at
-	_glow.visible = on
-	set_process(on and not still)
-	if not on:
-		return
-	if still:
-		_t = 0.0
-	_atlas.atlas = UiAssets.texture(StringName("panel_tab_%s_%s" % [tab, STYLE_ART[style]]), ART_SIZE)
-	_art.position = at
-	_ember_frame()
+		_back.position = (_icon_c if not SHOW_LABEL else arch.get_center()) - ART_ICON * PX
 
 
 ## Środek ikony (układ przycisku) – cel lotu zdobyczy.
@@ -263,10 +207,11 @@ func _draw() -> void:
 	var lit := not disabled and (mode != DRAW_NORMAL or has_focus())
 	var down := float(MOVE) if (mode == DRAW_PRESSED or mode == DRAW_HOVER_PRESSED) and not still else 0.0
 	lit = lit or (active and not disabled)
-	_update_glow()  # stan najechania / blokady znany dopiero tutaj
+	_update_recess()  # stan najechania / blokady znany dopiero tutaj
 	# ikona w łuku (środek nieco poniżej środka łuku – szpic u góry), skala całkowita
-	var sig := (fresh and not active and not disabled) or _signal.hopping()
-	var icon := icon_id(lit or down != 0.0)
+	var open := active and not disabled and not _signal.hopping()
+	var sig := (fresh and not disabled) or open or _signal.hopping()
+	var icon := StringName("panel_tab_%s" % tab) if open else icon_id(lit or down != 0.0)
 	if sig:  # sygnał świeci tak samo przy innej otwartej (`_dim`) i zablokowanej (`_off`) zakładce
 		icon = StringName(String(icon).trim_suffix("_dim").trim_suffix("_off"))
 	var tex := UiAssets.texture(icon, ICON_SIZE)
@@ -279,12 +224,8 @@ func _draw() -> void:
 	elif SidePanelJ4.LAYOUT_C:  # środek części łuku nad tabliczką
 		cy = (arch.position.y + plaque_rect().position.y) * 0.5 + ICON_DY_C
 	var o := Vector2(roundf(cx - isz.x * 0.5), roundf(cy - isz.y * 0.5)) + Vector2(0, down)
-	if active and not disabled and style == 1:  # wciśnięty kamień – ikona niżej, bliżej żaru
-		o.y += MOVE
-	elif active and not disabled and style == 3:  # wysunięty kamień – ikona wyżej
-		o.y -= MOVE
 	if sig:
-		_signal.place(tex, o)
+		_signal.place(tex, o, open)
 	else:
 		_signal.visible = false
 		draw_texture_rect(tex, Rect2(o, isz), false)
@@ -305,13 +246,13 @@ func _draw() -> void:
 			else Pal.BONE_SHADE))
 
 
-## Id ikony w manifeście dla bieżącego stanu (`lit` – najechany / wciśnięty / fokus; aktywna zakładka zawsze `_lit`).
+## Id ikony w manifeście dla bieżącego stanu (`lit` – najechany / wciśnięty / fokus); otwarta zakładka: _draw).
 func icon_id(lit: bool) -> StringName:
 	var base := "panel_tab_%s" % String(tab)
 	if disabled:
 		return StringName(base + "_off")
 	if marked and READY_TABS.has(tab):
 		base += "_ready"
-	if lit or active:
+	if lit:
 		return StringName(base + "_lit")
 	return StringName(base + "_dim") if dimmed else StringName(base)

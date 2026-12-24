@@ -85,7 +85,7 @@ func open(head: Dictionary, offers: Array) -> void:
 	_line.text = str(head.get("line", ""))
 	get_viewport().gui_release_focus()
 	for i in offers.size():
-		var f := ChoiceSheet.new()
+		var f := _new_sheet()
 		f.setup(offers[i], i + 1)
 		f.chosen.connect(pick.bind(i))
 		f.hit.connect(_on_hit.bind(i))
@@ -101,6 +101,11 @@ func open(head: Dictionary, offers: Array) -> void:
 	if Settings.reduce_motion:
 		_ready_to_pick()
 	_place()
+
+
+## Druk na ekranie; pochodny ekran może podać własny rodzaj.
+func _new_sheet() -> ChoiceSheet:
+	return ChoiceSheet.new()
 
 
 ## Zamknięcie z zewnątrz (koniec życia): od razu, bez `closed`.

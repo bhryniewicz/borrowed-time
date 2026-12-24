@@ -79,8 +79,8 @@ var end_s := 0.0  # koniec całego pociągnięcia (wajcha odblokowana)
 var big_shot := false  # pokaz WIELKIEGO STRZAŁU
 var big_s := 0.0  # start WIELKIEGO STRZAŁU
 var board_big := false  # 2 linie naraz w polu wygranych (wygrane v2) – bez pełnego ekranu
-## wejście w bonus (autor 19.12.2026: „wybuch 1 i 2 wybuch dla ostatecznej próby”): z pokazu zostaje tylko zalążek
-## (wybuch 1) i klatki uderzeniowe (wybuch 2) – bez linii i podliczania; koniec pociągnięcia = wybuch 2
+## wejście w bonus: skrócony pokaz bez linii i podliczania – na polu gry opada stempel (BonusStampEntry), koniec
+## pociągnięcia = uderzenie
 var bonus_entry := false
 ## chwile zatrzymania bębnów tego pociągnięcia (respin – ostatnia pozycja) i ustanie ostatniego
 var stops: Array[float] = STOPS_S.duplicate()
@@ -144,8 +144,8 @@ func _build() -> void:
 	end_s = tw1
 
 
-## Wejście w bonus: pokazy linii zerowej długości w chwili wybuchu 2 (`th`) – nagrody i dane zostają w `shows`,
-## nic się nie podlicza; koniec pociągnięcia (przemiana + Karta Wyroku z wybuchu) tuż po fazie sumy.
+## Wejście w bonus: pokazy linii zerowej długości w chwili uderzenia stempla (`th`) – nagrody i dane zostają w `shows`,
+## nic się nie podlicza; koniec pociągnięcia (przemiana panelu) tuż po fazie sumy.
 func _build_entry(th: float) -> void:
 	for k in wins.size():
 		var w: Dictionary = wins[k]
