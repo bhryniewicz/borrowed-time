@@ -109,6 +109,27 @@ func test_click_anywhere_picks() -> void:
 		assert_false(_screen.visible)
 
 
+## Strzałki + zatwierdzenie wybierają perk; po wyborze rusza się tylko stempel – druki leżą do wygaszenia.
+func test_perk_arrows_and_only_stamp_moves() -> void:
+	Settings.reduce_motion = false
+	watch_signals(_screen)
+	_screen.open(ChoiceOffers.perk_head(), SAMPLES.offers("perk"))
+	assert_true(await wait_until(func() -> bool: return _screen.state == ChoiceFullscreen.St.OPEN, 3.0))
+	var places := func() -> Array:
+		return _screen.forms().map(func(f: Control) -> Array: return [f.position, f.rotation, f.scale, f.visible])
+	var before: Array = places.call()
+	_pad(JOY_BUTTON_DPAD_RIGHT)
+	_pad(JOY_BUTTON_DPAD_RIGHT)
+	_pad(JOY_BUTTON_A)
+	assert_eq(_screen.state, ChoiceFullscreen.St.PICK, "strzałki + zatwierdzenie")
+	await wait_for_signal(_screen.picked, 2.0)
+	assert_signal_emitted_with_parameters(_screen, "picked", [1])
+	assert_true(await wait_until(func() -> bool: return _screen.state == ChoiceFullscreen.St.OUT, 3.0))
+	assert_eq(places.call(), before, "druki leżą nieruchomo do wygaszenia")
+	for f in _screen.forms():
+		assert_eq(f._sheet.position, Vector2.ZERO)
+
+
 func test_two_forms_and_number_keys() -> void:
 	watch_signals(_screen)
 	_screen.open(SAMPLES.head("kary"), SAMPLES.offers("kary", 2))

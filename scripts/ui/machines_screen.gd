@@ -480,7 +480,7 @@ func _show_tip() -> void:
 	elif a.is_empty():
 		line = tr("UI_NO_SCHEMATIC")
 	elif not bool(a.get("enabled", false)):
-		line = MachineRow.why_text(a)
+		line = MachineSheet.why_text(a)
 		col = Pal.ALARM
 	_tip = SchemBits.box(Pal.VOID, 3, Vector4(16, 8, 16, 10), Pal.INK)
 	_tip.name = "SlotTip"

@@ -5,7 +5,6 @@
 extends Node
 
 const SELECT := preload("res://scenes/screens/level_select/level_select.tscn")
-const STAMP := preload("res://scenes/screens/level_select/level_enter_stamp.tscn")
 const SAMPLE := preload("res://tests/fixtures/levels_sample.gd")
 const CELLAR := "res://scenes/cellar/cellar.tscn"
 
@@ -34,7 +33,7 @@ func _run(level: int) -> void:
 	await get_tree().create_timer(0.6).timeout
 	var form := select.call(&"form", level) as LevelOrderForm
 	form.activate()
-	var stamp := STAMP.instantiate() as LevelEnterStamp
+	var stamp := LevelEnterStamp.new()
 	add_child(stamp)
 	var t0 := Engine.get_process_frames()
 	stamp.stamp_hit.connect(func() -> void: print("probe level_enter: hit +%d kl." % (Engine.get_process_frames() - t0)))

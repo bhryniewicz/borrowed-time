@@ -1,5 +1,5 @@
 # Twórcy – ekran dla `show_screen credits`. Menu główne nie ma tej pozycji (Z17, D211): na co dzień lista żyje
-# w zakładce CREDITS Ustawień (z `entries()`) i w napisach końcowych (CreditsRoll, `fill`).
+# w zakładce CREDITS Ustawień (z `entries()`).
 # 23.12.2026 – układ Ustawień (MenuPlateScreen): sztandar TWÓRCY, lista jako sam tekst (nagłówki Grenze Gotisch,
 # reszta DocFont), okrągły „wróć” w lewym dolnym rogu; z menu tło biura, z pauzy przyciemniona gra.
 # Esc / „wróć” zamyka, ↑ ↓ przewija.
@@ -110,7 +110,7 @@ static func entries() -> Array:
 	return out
 
 
-## Lista twórców do kontenera (ten ekran i napisy końcowe CreditsRoll) – nagłówki Grenze Gotisch, tekst
+## Lista twórców do kontenera (ten ekran) – nagłówki Grenze Gotisch, tekst
 ## krojem druków (DocFont).
 static func fill(list: VBoxContainer, center := true) -> void:
 	var align := HORIZONTAL_ALIGNMENT_CENTER if center else HORIZONTAL_ALIGNMENT_LEFT

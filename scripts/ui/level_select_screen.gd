@@ -34,6 +34,7 @@ const SLIDE := 90.0
 const REVEAL_GAP_S := 0.6  # odstęp, gdy naraz wypełnia się kilka druków
 const RESUME := Rect2(400, 992, 1120, 64)
 const ON_RESUME := 100  # wskaźnik na pasku wznowienia
+const FADE_Z := 60  # czerń po wyborze postaci – nad sztandarem (20)
 const DIRS: Dictionary = {&"ui_left": Vector2i.LEFT, &"ui_right": Vector2i.RIGHT, &"ui_up": Vector2i.UP,
 	&"ui_down": Vector2i.DOWN}
 const WASD: Dictionary = {KEY_A: Vector2i.LEFT, KEY_D: Vector2i.RIGHT, KEY_W: Vector2i.UP, KEY_S: Vector2i.DOWN}
@@ -149,7 +150,7 @@ func fade_in() -> void:
 		return
 	var black := LevelPaper.rect(Rect2(0, 0, 1920, 1080), Pal.INK)
 	black.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	black.z_index = CharEnterCurtain.Z
+	black.z_index = FADE_Z
 	add_child(black)
 	var tw := create_tween()
 	tw.tween_property(black, "color:a", 0.0, FADE_IN_S)

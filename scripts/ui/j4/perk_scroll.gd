@@ -1,8 +1,8 @@
 # PerkScroll – papirus szczegółów perka nad paskiem perków Piwnicy (życzenie autora 17.12.2026: „szczegóły na
 # papirusie jak u Ocalonego / MINĘŁO 10 LAT”). Jeden ReelScroll (taśmy `reel_scroll_*`) używany tylko przez API
 # (setup / play / set_extra_lp / sygnał finished) – własna treść w jego warstwie `Clip/Content`:
-# ikona w ramce taśmy, nazwa, rodzaj (PERK / KAJDANY / PAKT), opis z liczbami (gotowy tekst
-# z TextFmt od PerkStrip), poziom („LEVEL 2/3”) i ewentualna cena Paktu. Za długi tekst wydłuża papirus (set_extra_lp).
+# ikona w ramce taśmy, nazwa, rodzaj (PERK / KAJDANY), opis z liczbami (gotowy tekst
+# z TextFmt od PerkStrip), poziom („LEVEL 2/3”) i ewentualna cena. Za długi tekst wydłuża papirus (set_extra_lp).
 # Sam węzeł to przezroczysta „łapka” na cały ekran (top_level) – gdy papirus jest otwarty, klik obok go zwija
 # (płytki paska leżą nad łapką, więc klik w inną płytkę przełącza papirus). Esc – PerkStrip.
 # „Ogranicz ruch”: bez rozwijania/zwijania – papirus od razu w spoczynku i od razu znika.
@@ -11,8 +11,7 @@ extends Control
 
 signal closed
 
-const KIND_KEY := {"perk": "UI_PERK_STRIP_KIND_PERK", "shackle": "UI_PERK_STRIP_KIND_SHACKLE",
-	"pact": "UI_PERK_STRIP_KIND_PACT"}
+const KIND_KEY := {"perk": "UI_PERK_STRIP_KIND_PERK", "shackle": "UI_PERK_STRIP_KIND_SHACKLE"}
 const PHASE := 0.37
 ## treść na pergaminie (px płótna 296×512): ikona w ramce taśmy, nazwa, rodzaj, opis
 const ICON_BOX := Rect2(64, 72, 168, 168)

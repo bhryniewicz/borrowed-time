@@ -130,19 +130,6 @@ static func state_text(h: Dictionary) -> String:
 	return TranslationServer.translate("UI_HELPER_IDLE")
 
 
-## Tabela losowań Alembiku liczbami (Q-126): `SOULS ×3 45% · QUARTZ 30% · …` – kolejność z danych, wagi 0 pominięte;
-## Dusze przez `ALEMBIC_RESULT_SOULS_FMT {mult}` (`run.alembic.souls_mult`).
-static func table_text(table: Dictionary) -> String:
-	var parts: Array[String] = []
-	for k: Variant in table:
-		var pct := roundi(float(table[k]))
-		if pct <= 0:
-			continue
-		parts.append(TranslationServer.translate("ALEMBIC_TABLE_ROW_FMT").format(
-			{"result": result_text(str(k)), "pct": pct}))
-	return TranslationServer.translate("ALEMBIC_TABLE_SEP").join(parts)
-
-
 ## Nazwa wyniku Alembiku: kryształ `ALEMBIC_RESULT_<ID>`, Dusze `SOULS ×{mult}`.
 static func result_text(res: String) -> String:
 	if res == "souls_x3":

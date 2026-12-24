@@ -331,13 +331,11 @@
     "autosave_every_s": 60
   },
   "audio": {
-    "_note": "M12 · kamień §5–7 · mechaniki/ustawienia_i_zapis.md §5: tylko odtwarzanie (logika gry tego nie czyta) – pool_size 16 odtwarzaczy SFX, throttle_ms 50 (ten sam dźwięk najwyżej co 50 ms), crossfade_steps 4 i crossfade_s 1 (muzyka przechodzi skokami głośności w 4 krokach, bez krzywych), tick_s 1 / alarm_tick_s 0.5 (tykanie poza alarmem / w alarmie), pitch_var 0.05 (domyślna wariacja wysokości ±5%, własny RNG audio poza strumieniami gry) · ROBOCZE",
+    "_note": "M12 · kamień §5–7 · mechaniki/ustawienia_i_zapis.md §5: tylko odtwarzanie (logika gry tego nie czyta) – pool_size 16 odtwarzaczy SFX, throttle_ms 50 (ten sam dźwięk najwyżej co 50 ms), crossfade_steps 4 i crossfade_s 1 (muzyka przechodzi skokami głośności w 4 krokach, bez krzywych), pitch_var 0.05 (domyślna wariacja wysokości ±5%, własny RNG audio poza strumieniami gry) · ROBOCZE",
     "pool_size": 16,
     "throttle_ms": 50,
     "crossfade_steps": 4,
     "crossfade_s": 1.0,
-    "tick_s": 1.0,
-    "alarm_tick_s": 0.5,
     "pitch_var": 0.05
   },
   "demon": {

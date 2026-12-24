@@ -1,8 +1,8 @@
 # Zrzuty i film ekranów przerobionych na styl menu głównego (23.12.2026): ostrzeżenie 18+, twórcy, druk
-# „Porzucić zlecenie?”, pole gry w pauzie bez menu, napisy końcowe. Prawdziwa gra (main.tscn) i akcje GameAPI.
+# „Porzucić zlecenie?”, pole gry w pauzie bez menu. Prawdziwa gra (main.tscn) i akcje GameAPI.
 # Użycie: HOME=<scratch> godot --path . tests/scenes/menu_old_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 15 -- --state=<stan> [--locale=pl] [--motion=reduced]
-# Stany: warning, credits, confirm, confirm_film, paused, pause_decision, roll, tour
+# Stany: warning, credits, confirm, confirm_film, paused, pause_decision, tour
 #   (film: ostrzeżenie → menu → pytanie → twórcy).
 extends Node
 
@@ -51,13 +51,6 @@ func _after() -> void:
 			await _start_life()
 			Hourglass.push_pause(&"probe")
 			GameAPI.decide({"id": "open_menu"})
-		"roll":
-			var r := CreditsRoll.new()
-			var layer := CanvasLayer.new()
-			layer.layer = 100
-			add_child(layer)
-			layer.add_child(r)
-			r._y = 200.0
 		"tour":
 			await _tour()
 

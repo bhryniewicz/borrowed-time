@@ -351,7 +351,7 @@ func _fill_foot() -> void:
 	_put(tr("UI_MSHEET_COST"), ROW_PX, true, Pal.INK, Rect2(X, FOOT_Y, 240, 30))
 	_fill_cost()
 	if not can_stamp():
-		_why_mark(MachineRow.why_text(_act))
+		_why_mark(why_text(_act))
 		return
 	var cap := _put(tr("UI_BUILD"), ROW_PX, true, Pal.BLOOD, Rect2(FIELD.position.x, FOOT_Y, FIELD.size.x, 26))
 	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -489,6 +489,18 @@ func _icon(id: StringName, r: Rect2) -> void:
 	var t := UiAssets.boxed(id, r.size)
 	t.position = r.position
 	_sheet.add_child(t)
+
+
+## Napis powodu blokady: `NO SLOTS`, `MISSING n SCRAP`, inaczej `WHY_*`.
+static func why_text(action: Dictionary) -> String:
+	var why := str(action.get("why_disabled", ""))
+	match why:
+		"no_slots":
+			return TranslationServer.translate("UI_NO_SLOTS")
+		"no_scrap":  # brakująca różnica: cena − Złom w zapasie (Q-104)
+			var need := maxi(1, int((action.get("cost", {}) as Dictionary).get("scrap", 0)) - Run.scrap)
+			return TranslationServer.translate("UI_MPANEL_MISSING_SCRAP_FMT").format({"n": need})
+	return TranslationServer.translate("WHY_%s" % why.to_upper()) if why != "" else ""
 
 
 static func _fit_rect(tex: Texture2D, r: Rect2) -> Rect2:

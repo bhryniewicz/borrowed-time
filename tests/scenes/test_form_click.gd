@@ -1,8 +1,8 @@
-# Druki „wybierz jeden” (los Ocalonego, perk, rozporządzenie; autor 23.12.2026): klik w DOWOLNE miejsce druku wybiera,
-# strzałki + zatwierdzenie też, a po wyborze rusza się tylko stempel – żaden druk nie zmienia miejsca.
+# Druki „wybierz jeden” (los Ocalonego, rozporządzenie; perk – test_choice_fullscreen; autor 23.12.2026): klik
+# w DOWOLNE miejsce druku wybiera, strzałki + zatwierdzenie też, a po wyborze rusza się tylko stempel – żaden druk
+# nie zmienia miejsca.
 extends GutTest
 
-const PERK := preload("res://scenes/screens/perk_pick/perk_pick.tscn")
 const DECREE := preload("res://scenes/screens/shackles/shackle_pick.tscn")
 const INSET := 24.0
 const PICK := 1
@@ -66,17 +66,6 @@ func _places(forms: Array) -> Array:
 	return forms.map(func(f: Control) -> Array: return [f.position, f.rotation, f.scale, f.visible])
 
 
-func _perks() -> PerkPickScreen:
-	var s := PERK.instantiate() as PerkPickScreen
-	_frame.add_child(s)
-	return s
-
-
-func _perk_offers() -> Array:
-	var one := {"id": "sand_reserve", "icon_id": "", "name_key": "PERK_SAND_RESERVE_NAME", "desc": "x", "level": 0}
-	return [one, one, one]
-
-
 func _until(s: SurvivorForms, st: int) -> void:
 	assert_true(await wait_until(func() -> bool: return s.state == st, 4.0), "stan ekranu %d" % st)
 
@@ -132,38 +121,6 @@ func test_decree_click_anywhere() -> void:
 		_click(s.forms()[PICK], at)
 		assert_eq(s._picked, str(s.forms()[PICK].opt["key"]), "klik w %s" % at)
 		s.free()  # przed końcem pauzy – oferta zostaje dla następnego punktu
-
-
-func test_perk_click_anywhere() -> void:
-	Settings.reduce_motion = true
-	var s := _perks()
-	watch_signals(s)
-	for at: Vector2 in _points(PerkPickForm.SIZE):
-		s.open(_perk_offers())
-		assert_eq(s.forms()[PICK].mouse_default_cursor_shape, Control.CURSOR_POINTING_HAND)
-		var before := _places(s.forms())
-		_click(s.forms()[PICK], at)
-		assert_eq(s.state, PerkPickScreen.St.PICK, "klik w %s" % at)
-		assert_signal_emitted_with_parameters(s, "picked", [PICK])
-		assert_eq(_places(s.forms()), before, "druki leżą nieruchomo")
-		await wait_for_signal(s.closed, 3.0)
-
-
-func test_perk_only_stamp_moves() -> void:
-	var s := _perks()
-	s.open(_perk_offers())
-	assert_true(await wait_until(func() -> bool: return s.state == PerkPickScreen.St.OPEN, 3.0))
-	var before := _places(s.forms())
-	_action(s, &"ui_right")
-	_action(s, &"ui_right")
-	_action(s, &"ui_accept")
-	assert_eq(s.state, PerkPickScreen.St.PICK, "strzałki + zatwierdzenie")
-	await wait_for_signal(s.picked, 2.0)
-	assert_signal_emitted_with_parameters(s, "picked", [PICK])
-	assert_true(await wait_until(func() -> bool: return s.state == PerkPickScreen.St.OUT, 3.0))
-	assert_eq(_places(s.forms()), before, "druki leżą nieruchomo do wygaszenia")
-	for f in s.forms():
-		assert_eq(f._sheet.position, Vector2.ZERO)
 
 
 func test_survivor_arrows_skip_disabled() -> void:

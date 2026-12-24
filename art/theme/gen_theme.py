@@ -94,41 +94,8 @@ INK4 = [("ink", 4)]
 NINE = {
     "panel": (boxed(18, 18, INK4 + [("panel", 3)], "void-2", True), (7, 7, 13, 13), (SH, SH),
               "PanelContainer: ink 4, ramka panel 3, środek void-2, cień 6"),
-    "panel_permanent": (boxed(18, 18, INK4 + [("scab", 3)], "void-2", True), (7, 7, 13, 13), (SH, SH),
-                        "PanelPermanent: ramka scab"),
-    "panel_dark": (boxed(12, 12, INK4, "void", False), (4, 4, 4, 4), (0, 0), "PanelDark: ink 4, środek void"),
-    "plaque": (boxed(20, 20, INK4 + [("scab", 4)], "void", True), (8, 8, 14, 14), (SH, SH),
-               "Tablica stanu: ink 4, scab 4, środek void, cień 6"),
-    "frame": (boxed(20, 20, INK4, "panel", True, ("ash-light", 4), ("void-2", 4)), (6, 8, 10, 14), (SH, SH),
-              "Rama pola gry (.cl-frame): ink 4, blik ash-light 4 u góry, void-2 4 u dołu, środek panel, cień 6"),
-    "frame_alarm": (boxed(20, 20, [("alarm", 4)], "panel", True, ("ash-light", 4), ("void-2", 4)), (6, 8, 10, 14),
-                    (SH, SH), "Rama pola gry w alarmie (.cl--alarm .cl-frame): krawędź alarm 4"),
-    "pipe_h": (pipe(True), (3, 3, 3, 3), (0, 0), "Rura pozioma ramy (.cl-pipe--h): 10 px"),
-    "pipe_v": (pipe(False), (3, 3, 3, 3), (0, 0), "Rura pionowa ramy (.cl-pipe--v): 10 px"),
-    "hud_head": (fill(4, 12, "panel", top=("ash-light", 4), bottom=("ink", 4)), (0, 4, 0, 4), (0, 0),
-                 "Klepsydra + KILLS w panelu (.cl-hg/.cl-cap): panel, blik ash-light 4, dół ink 4"),
-    "section_void": (fill(4, 8, "void", bottom=("ink", 4)), (0, 0, 0, 4), (0, 0),
-                     "Sekcja panelu (.cl-cur/.cl-res): void, dół ink 4"),
-    "section_dark": (fill(4, 8, "void-2", bottom=("ink", 4)), (0, 0, 0, 4), (0, 0),
-                     "Sekcja panelu (.cl-eye): void-2, dół ink 4"),
-    "tile": (boxed(10, 10, [("ink", 3)], "void-2", False), (3, 3, 3, 3), (0, 0), "Kafel zasobu (.cl-res>div)"),
-    "tile_scab": (boxed(12, 12, [("ink", 3), ("scab", 2)], "void-2", False), (5, 5, 5, 5), (0, 0),
-                  "Kafel Krwi / trwały (.cl-wal--blood, .perm): ramka scab 2"),
-    "tile_ash": (boxed(12, 12, [("ink", 3), ("ash-light", 2)], "void-2", False), (5, 5, 5, 5), (0, 0),
-                 "Kafel Dusz (.cl-wal--souls): ramka ash-light 2"),
-    "tab": (boxed(12, 12, [("ink", 3), ("panel", 3)], "void", 3), (6, 6, 9, 9), (3, 3),
-            "Zakładka panelu (.cl-tab): void, ink 3, ramka panel 3, cień 3"),
-    "tab_active": (boxed(12, 12, [("ink", 3), ("blood", 3)], "panel", 3), (6, 6, 9, 9), (3, 3),
-                   "Zakładka aktywna (.cl-tab.on): panel, ramka blood 3"),
     "meter_thin": (boxed(6, 6, [("ink", 2)], "void", False), (2, 2, 2, 2), (0, 0),
                    "Cienki pasek (.cl-cap .bar, .cl-streak): ink 2, tło void"),
-    "speech": (boxed(12, 12, INK4, "bone", 4), (4, 4, 8, 8), (4, 4), "Dymek demona (.cl-speech): bone, ink 4, cień 4"),
-    "avatar": (boxed(14, 14, INK4 + [("scab", 3)], "void", 4), (7, 7, 11, 11), (4, 4),
-               "Awatar demona (.vD .cl-demon): void, ink 4, ramka scab 3, cień 4"),
-    "last_chance": (boxed(20, 20, INK4, "alarm", True, None, ("blood", 4)), (6, 6, 10, 14), (SH, SH),
-                    "LastChanceButton: alarm, dół blood 4, cień 6"),
-    "last_chance_dim": (boxed(20, 20, INK4, "blood", True, None, ("scab", 4)), (6, 6, 10, 14), (SH, SH),
-                        "LastChanceButton dim/disabled: blood, dół scab 4"),
     "button_primary": (boxed(20, 20, INK4, "blood", True, ("alarm", 4), ("scab", 4)), (6, 8, 10, 14), (SH, SH),
                        "Button: ink 4, blik alarm 4 / scab 4, środek blood, cień 6"),
     "button_primary_hover": (boxed(20, 20, INK4, "alarm", True, None, ("scab", 4)), (6, 8, 10, 14), (SH, SH),
@@ -147,157 +114,27 @@ NINE = {
     "meter_fill_grace": (fill(4, 6, "grace", bottom=("grace-dark", 2)), (0, 0, 0, 2), (0, 0),
                          "fill grace + 2 px grace-dark u dołu"),
     # ---- M2: Piwnica (ściana, posadzka, Maszyny) – CSS makiety ScreenCellar / bundle.css systemu
-    "pull": (boxed(10, 10, [("ink", 3)], "bone", 3), (3, 3, 6, 6), (3, 3),
-             "Dymek PULL! / etykieta celu (.cl-pull, .cl-tgtlbl): bone, ink 3, cień 3"),
     "wave": (boxed(12, 12, [("ink", 3), ("panel", 2)], "void", 3), (5, 5, 8, 8), (3, 3),
              "Pasek fali NEXT WAVE (.cl-wave) i plakietka wyceny (.cl-val): void, ink 3, ramka panel 2, cień 3"),
-    "val_innocent": (boxed(12, 12, [("ink", 3), ("bone", 2)], "void", 3), (5, 5, 8, 8), (3, 3),
-                     "Plakietka wyceny Niewinnego (.cl-val.inn): ramka bone 2"),
-    "val_special": (boxed(12, 12, [("ink", 3), ("flesh", 2)], "void", 3), (5, 5, 8, 8), (3, 3),
-                    "Plakietka wyceny Szczególnego (.cl-val.spc): ramka flesh 2"),
     "meter_thin_dark": (boxed(6, 6, [("ink", 2)], "void-2", False), (2, 2, 2, 2), (0, 0),
                         "Pasek fali (.cl-wave .bar): ink 2, tło void-2"),
-    "ring_lock": (boxed(8, 8, [("ink", 2)], "void", False), (2, 2, 2, 2), (0, 0),
-                  "Plakietka pustego mocowania RING 40 (.cl-ringlock): void, ink 2"),
-    "mcard_verdict": (boxed(24, 24, INK4 + [("blood", 4)], "void-2", 4), (8, 8, 12, 12), (4, 4),
-                      "MachineCard Wyrok: void-2, ink 4, ramka rodziny blood 4, cień 4"),
-    "mcard_penance": (boxed(24, 24, INK4 + [("bone-shade", 4)], "void-2", 4), (8, 8, 12, 12), (4, 4),
-                      "MachineCard Pokuta: ramka bone-shade 4"),
-    "mcard_trial": (boxed(24, 24, INK4 + [("flesh", 4)], "void-2", 4), (8, 8, 12, 12), (4, 4),
-                    "MachineCard Próba: ramka flesh 4"),
-    "mcard_art": (boxed(10, 10, [("ink", 2), ("panel", 2)], "void", False), (4, 4, 4, 4), (0, 0),
-                  "MachineCard pole grafiki (.bt-mcard__art): void, ink 2, frame-neutral 2"),
-    "fam_verdict": (boxed(6, 6, [("ink", 2)], "blood", False), (2, 2, 2, 2), (0, 0),
-                    "Plakietka rodziny VERDICT · I (.bt-mcard__fam) i kwadracik rodziny: blood, ink 2"),
-    "fam_penance": (boxed(6, 6, [("ink", 2)], "bone-shade", False), (2, 2, 2, 2), (0, 0),
-                    "Plakietka rodziny PENANCE: bone-shade, ink 2 (tekst void)"),
-    "fam_trial": (boxed(6, 6, [("ink", 2)], "flesh", False), (2, 2, 2, 2), (0, 0),
-                  "Plakietka rodziny TRIAL: flesh, ink 2 (tekst void)"),
-    "pip": (boxed(10, 10, [("panel", 2)], "void", False), (2, 2, 2, 2), (0, 0),
-            "Gniazdo (SlotPips) puste: 10×10 void, ramka panel 2"),
-    "pip_on": (boxed(10, 10, [("ink", 2)], "bone-shade", False), (2, 2, 2, 2), (0, 0),
-               "Gniazdo (SlotPips) zajęte: bone-shade, ink 2"),
     # ---- M3: Koniec życia (ScreenLifeSummary) i Drzewo Blizn (ScreenScarTree) – CSS makiet systemu
-    "card_summary": (boxed(28, 28, INK4 + [("scab", 4), ("ink", 4)], "void-2", 8), (12, 12, 20, 20), (8, 8),
-                     "Karta podsumowania 1424×880 (.ls-card): void-2, ink 4, scab 4, ink 4, cień 8"),
-    "modal_scab": (boxed(24, 24, INK4 + [("scab", 4)], "void-2", 8), (8, 8, 16, 16), (8, 8),
-                   "Okno resetu drzewa (.st-modal .box): void-2, ink 4, ramka scab 4, cień 8"),
-    "score_scab": (boxed(18, 18, INK4 + [("scab", 4)], "void", False), (8, 8, 8, 8), (0, 0),
-                   "Wynik Blizn / saldo (.ls-score, .st-scars): void, ink 4, ramka scab 4"),
-    "section_inset": (boxed(16, 16, INK4 + [("panel", 3)], "void", False), (7, 7, 7, 7), (0, 0),
-                      "Lista wierszy, czas, kafel statystyki, pole ikony tooltipa (.ls-rows, .ls-time, .ls-stat, "
-                      ".st-tip .ib): void, ink 4, ramka panel 3"),
     "tip": (boxed(18, 18, [("void", 3)], "bone", 3, bevel_top=("scab", 3), bevel_bottom=("bone-shade", 3)),
             (3, 6, 6, 9), (3, 3),
             "Dymki Piwnicy i panelu (24.12.2026): karteczka jak druki firmy – papier bone, pasek scab u góry"),
-    "tooltip": (boxed(16, 16, INK4 + [("panel", 3)], "void", 8), (7, 7, 15, 15), (8, 8),
-                "PerkTooltip 520 (.st-tip): void, ink 4, ramka panel 3, cień 8 (pasek gałęzi rysuje scena)"),
-    "price_scab": (boxed(14, 14, [("ink", 3), ("scab", 3)], "void-2", False), (6, 6, 6, 6), (0, 0),
-                   "Cena Paktu w tooltipie (.st-tip .price): void-2, ink 3, ramka scab 3"),
-    "button_warn": (boxed(16, 16, INK4 + [("scab", 3)], "void", 4), (7, 7, 11, 11), (4, 4),
-                    "RESET TREE (.st-btn--warn): void, ink 4, ramka scab 3, cień 4, tekst alarm"),
-    "pill": (boxed(10, 10, [("ink", 2), ("flesh-dark", 2)], "void", False), (4, 4, 4, 4), (0, 0),
-             "Pigułka ceny węzła (.st-pill): void, ink 2, ramka flesh-dark 2"),
-    "pill_scab": (boxed(10, 10, [("ink", 2), ("scab", 2)], "void", False), (4, 4, 4, 4), (0, 0),
-                  "Pigułka za droga (.st-pill.poor) i nazwa Paktu (.st-goal): ramka scab 2"),
-    "pill_blood": (boxed(10, 10, [("ink", 2), ("blood", 2)], "void", False), (4, 4, 4, 4), (0, 0),
-                   "Nazwa wyrytego Paktu (.st-goal.on): ramka blood 2"),
-    "check": (boxed(14, 14, [("ink", 3), ("flesh-dark", 2)], "void", False), (5, 5, 5, 5), (0, 0),
-              "Kwadracik wymagania niespełnionego (.st-tip .ck): void, ink 3, ramka flesh-dark 2"),
-    "check_on": (boxed(14, 14, [("ink", 3)], "bone", False), (3, 3, 3, 3), (0, 0),
-                 "Kwadracik wymagania spełnionego (.st-tip .ck.on): bone, ink 3"),
-    "top_bar_scab": ([["void-2"] * 4 for _ in range(5)] + [["scab"] * 4 for _ in range(3)]
-                     + [["ink"] * 4 for _ in range(4)], (0, 0, 0, 7), (0, 0),
-                     "Górny pasek Drzewa Blizn 104 px (.st-top): void-2, dół scab 3 + ink 4"),
     # M4 – Lada, Zaplecze, kryształy, chipy, kary (CSS makiet ScreenDemonCounter/ScreenBackroom, bundle.css)
-    "room_wall": (boxed(12, 12, [("ink", 3), ("scab", 2)], "void", 3), (5, 5, 8, 8), (3, 3),
-                  "Napis działu na ścianie (.rm-wall: PAID IN BLOOD, THE ALEMBIC): void, ink 3, scab 2, cień 3"),
-    "crystal_tile": (boxed(14, 14, [("ink", 3), ("panel", 3)], "void", False), (6, 6, 6, 6), (0, 0),
-                     "CrystalTile (.bt-crystal): void, ink 3, wewn. panel 3"),
-    "crystal_gem_quartz": (boxed(14, 14, [("ink", 2), ("flesh-dark", 4)], "void", False), (6, 6, 6, 6), (0, 0),
-                           "Pole kryształu 64×64 – Kwarc (rzadkość 2): ramka flesh-dark 4 + ink 2"),
-    "crystal_gem_garnet": (boxed(14, 14, [("ink", 2), ("flesh", 4)], "void", False), (6, 6, 6, 6), (0, 0),
-                           "Pole kryształu – Granat (rz. 3): ramka flesh 4 + ink 2"),
-    "crystal_gem_onyx": (boxed(14, 14, [("ink", 2), ("blood", 4)], "void", False), (6, 6, 6, 6), (0, 0),
-                         "Pole kryształu – Onyks (rz. 4): ramka blood 4 + ink 2"),
-    "crystal_gem_opal": (boxed(14, 14, [("ink", 2), ("alarm", 4)], "scab", False), (6, 6, 6, 6), (0, 0),
-                         "Pole kryształu – Opal (rz. 5): ramka alarm 4 na scab + ink 2"),
-    "chip_good": (boxed(12, 12, [("ink", 3), ("bone-shade", 2)], "void", False), (5, 5, 5, 5), (0, 0),
-                  "EffectChip dobry (.bt-chip): void, ink 3, wewn. bone-shade 2"),
-    "chip_bad": (boxed(12, 12, [("ink", 3), ("alarm", 2)], "void", False), (5, 5, 5, 5), (0, 0),
-                 "EffectChip zły (.bt-chip--bad): void, ink 3, wewn. alarm 2"),
     "penalty": (boxed(8, 8, [("void", 2)], "scab", False), (2, 2, 2, 2), (0, 0),
                 "PenaltyBadge – plakietka kary w HUD (RoomsPanel): scab z obrysem void 2 (12×10 ×2)"),
     # M4 faza B – sceny Lady, Zaplecza i Kaplicy (CSS makiet: .rm-ptag, .rm-offer, .rm-part.given, .stamp, .ov-badge--run)
-    "ptag": (boxed(10, 10, [("ink", 3)], "bone", 3), (3, 3, 6, 6), (3, 3),
-             "Cena pod towarem Lady (.rm-ptag): bone, ink 3, cień 3"),
     "offer": (boxed(24, 24, INK4 + [("scab", 3)], "void-2", True), (7, 7, 13, 13), (SH, SH),
               "Karta towaru Lady / okno Klucza (.rm-offer): void-2, ink 4, wewn. scab 3, cień 6"),
-    "part_given": (boxed(18, 18, INK4 + [("flesh-dark", 3)], "void", True), (7, 7, 13, 13), (SH, SH),
-                   "Oddana część ciała (.rm-part.given): void, ink 4, wewn. flesh-dark 3, cień 6"),
-    "stamp": (boxed(8, 8, [("bone-shade", 2)], "scab", False), (2, 2, 2, 2), (0, 0),
-              "Pieczęć GIVEN (.rm-part .stamp): scab, wewn. bone-shade 2"),
-    "badge_run": (boxed(16, 16, INK4 + [("flesh-dark", 3)], "void", 4), (7, 7, 11, 11), (4, 4),
-                  "THE SAND STILL FALLS (.ov-badge--run): void, ink 4, wewn. flesh-dark 3, cień 4"),
-    "select": (boxed(8, 8, [("bone", 3)], None, False), (3, 3, 3, 3), (0, 0),
-               "Obrys wybranej opcji / towaru: bone 3, środek pusty"),
     # M6 – Ocaleni, Chór, Alembik, pomocnicy (karta SURVIVOR .cl-surv, nagłówek grace .rm-wall--grace)
-    "survivor": (boxed(18, 18, INK4 + [("grace", 3)], "void-2", True), (7, 7, 13, 13), (SH, SH),
-                 "Karta Ocalonego przy Maszynie (.cl-surv): void-2, ink 4, ramka grace 3, cień 6"),
-    "survivor_rare": (boxed(18, 18, INK4 + [("alarm", 3)], "void-2", True), (7, 7, 13, 13), (SH, SH),
-                      "Karta rzadkiego Ocalonego (puls alarm ↔ scab = PanelPermanent): ramka alarm 3"),
-    "tag_grace": (boxed(12, 12, [("ink", 3), ("grace", 2)], "void", 3), (5, 5, 8, 8), (3, 3),
-                  "Nagłówek Chóru/Alembiku SOULS ONLY (.rm-wall ramka grace): void, ink 3, grace 2, cień 3"),
     # M7 – Hakownia i Piec (.rm-card.tro, .rm-card.rare/.on, .rm-sum, .rm-drop, .rm-bang – makieta ScreenHooks)
-    "trophy_card_rare": (boxed(12, 12, [("ink", 3), ("alarm", 2)], "void", 3), (5, 5, 8, 8), (3, 3),
-                         "Karta specjalnego Trofeum / +1 TROPHY ! (.rm-card.rare, .rm-drop.sp): void, ink 3, alarm 2, cień 3"),
-    "trophy_card_on": (boxed(14, 14, [("ink", 3), ("bone", 3)], "panel", 3), (6, 6, 9, 9), (3, 3),
-                       "Wybrana karta Trofeum (.rm-card.on): panel, ink 3, bone 3, cień 3"),
-    "sum_blood": (boxed(12, 12, [("ink", 3), ("blood", 2)], "void", 3), (5, 5, 8, 8), (3, 3),
-                  "Suma Haków KILLS GIVE +n% / +1 TROPHY (.rm-sum, .rm-drop): void, ink 3, blood 2, cień 3"),
-    "bang": (boxed(8, 8, [("ink", 3)], "alarm", False), (3, 3, 3, 3), (0, 0),
-             "Wykrzyknik specjalnego Trofeum (.rm-bang): alarm, ink 3, tekst void"),
     # M11 – Postacie i wybór Paktu (bundle.css .bt-ch*, makiety ScreenCharacterSelect/Unlock/PactChoice)
-    "char_win": (boxed(28, 28, INK4 + [("panel", 4), ("ink", 4)], "void-2", 8), (12, 12, 20, 20), (8, 8),
-                 "Okno postaci 1260×884 / panel planszy (.cs-win, .cu-panel): void-2, ink 4, panel 4, ink 4, cień 8"),
-    "char_side": (boxed(20, 20, INK4 + [("panel", 4)], "void-2", 8), (8, 8, 16, 16), (8, 8),
-                  "CharacterSidePanel 520×884 (.bt-chside): void-2, ink 4, panel 4, cień 8"),
     "chip_scab": (boxed(10, 10, [("ink", 3), ("scab", 2)], "void", False), (5, 5, 5, 5), (0, 0),
                   "Żeton górnego paska (.cs-chip, .pc-chip): void, ink 3, scab 2"),
     "chip_panel": (boxed(10, 10, [("ink", 3), ("panel", 2)], "void", False), (5, 5, 5, 5), (0, 0),
                    "Tag postaci / warunek / żeton neutralny (.bt-chtag, .bt-chgoal, .pc-chip.neutral): void, ink 3, panel 2"),
-    "slot_dark": (boxed(10, 10, [("ink", 3), ("panel", 2)], "void-2", False), (5, 5, 5, 5), (0, 0),
-                  "Pole ikony plusa/minusa, kwadrat warunku, miniatura (.bt-chmod__ic, .bt-chgoal__box, .bt-chthumb)"),
-    "thumb_on": (boxed(12, 12, [("ink", 3), ("blood", 3)], "panel", False), (6, 6, 6, 6), (0, 0),
-                 "Wybrana miniatura (.bt-chthumb--on): panel, ink 3, blood 3"),
-    "count": (boxed(12, 12, [("ink", 3), ("panel", 2)], "void", 4), (5, 5, 9, 9), (4, 4),
-              "Licznik CHARACTER n / 5 (.cs-count): void, ink 3, panel 2, cień 4"),
-    "badge_bone": (boxed(8, 8, [("ink", 3)], "bone", 4), (3, 3, 7, 7), (4, 4),
-                   "Plakietka NEW (.cs-new): bone, ink 3, cień 4"),
-    "box_bone": (boxed(8, 8, [("ink", 3)], "bone", False), (3, 3, 3, 3), (0, 0),
-                 "Kwadrat spełnionego warunku, znak plusa (.bt-chgoal__box--ok, .bt-chmod--boon .sg): bone, ink 3"),
-    "box_scab": (boxed(8, 8, [("ink", 3)], "scab", False), (3, 3, 3, 3), (0, 0),
-                 "Znak minusa (.bt-chmod--bane .sg): scab, ink 3"),
-    "box_ink_void2": (boxed(8, 8, [("ink", 3)], "void-2", False), (3, 3, 3, 3), (0, 0),
-                      "Pasek postępu warunku (.bt-chgoal__meter): void-2, ink 3 (wypełnienie flesh – scena)"),
-    "box_ink_void": (boxed(8, 8, [("ink", 3)], "void", False), (3, 3, 3, 3), (0, 0),
-                     "Plakietka gałęzi na karcie Paktu (.c-br): void, ink 3"),
-    "arrow": (boxed(18, 18, INK4 + [("panel", 3)], "void", True), (7, 7, 13, 13), (SH, SH),
-              "SelectArrow 84×140 (.bt-charrow): void, ink 4, panel 3, cień 6"),
-    "arrow_hover": (boxed(18, 18, INK4 + [("blood", 3)], "void", True), (7, 7, 13, 13), (SH, SH),
-                    "SelectArrow – najechanie: ramka blood 3"),
-    "banner": (boxed(12, 12, INK4, "bone", 8), (4, 4, 12, 12), (8, 8),
-               "UnlockBanner (.bt-chbanner): bone, ink 4, cień 8"),
-    "plinth": (boxed(20, 20, INK4, "panel", True, ("ash-light", 4)), (4, 8, 10, 10), (SH, SH),
-               "Podest postaci (.bt-chp__plinth): panel, blik ash-light 4, ink 4, cień 6"),
-    "pact_card": (boxed(20, 20, INK4 + [("panel", 3)], "void-2", 8), (7, 7, 15, 15), (8, 8),
-                  "PactCard 480×600 (.card): void-2, ink 4, panel 3, cień 8"),
-    "pact_card_hover": (boxed(20, 20, INK4 + [("blood", 3)], "void-2", 8), (7, 7, 15, 15), (8, 8),
-                        "PactCard najechana (.card:hover): ramka blood 3"),
-    "pact_card_sel": (boxed(24, 24, INK4 + [("alarm", 3), ("scab", 3)], "void-2", 8), (10, 10, 18, 18), (8, 8),
-                      "PactCard wybrana (.card.sel): alarm 3 + scab 3 (kropkowana obwódka alarm – scena)"),
-    "keycap": (boxed(8, 8, [("ink", 2)], "void-2", False), (2, 2, 2, 2), (0, 0),
-               "Klawisz podpowiedzi (.pc-keys kbd): void-2, ink 2"),
 }
 
 # ---------------------------------------------------------------- M12: kontrolki ustawień
@@ -346,14 +183,6 @@ NINE.update({
               "PopupMenu OptionButton: ink 4, ramka panel 3, void-2, cień 6"),
     "popup_hover": (boxed(8, 8, [("bone", 3)], "panel", False), (3, 3, 3, 3), (0, 0),
                     "Wiersz PopupMenu pod kursorem: panel z ramką bone 3"),
-    "menu_window": (boxed(28, 28, INK4 + [("panel", 4), ("ink", 4)], "void-2", 8), (12, 12, 20, 20), (8, 8),
-                    "Okno menu (pauza, ustawienia, ostrzeżenie): ink 4, panel 4, ink 4, void-2, cień 8"),
-    "menu_alarm": (boxed(20, 20, INK4 + [("alarm", 4)], "void", False), (8, 8, 8, 8), (0, 0),
-                   "Znak „18” ostrzeżenia: ink 4, alarm 4, środek void"),
-    "choice": (boxed(20, 20, INK4 + [("panel", 3)], "void", False), (7, 7, 7, 7), (0, 0),
-               "Karta wyboru krwi (ostrzeżenie): ink 4, panel 3, void"),
-    "choice_on": (boxed(20, 20, INK4 + [("bone", 3)], "void-2", False), (7, 7, 7, 7), (0, 0),
-                  "Wybrana karta krwi: ink 4, bone 3, void-2"),
 })
 
 
@@ -488,34 +317,11 @@ def write_theme() -> None:
     BTN = (16, 12, 16, 12)
     BTN_P = (18, 14, 14, 10)  # wciśnięty: treść +2,+2
     sbt("sb_panel", "panel", P16)
-    sbt("sb_panel_perm", "panel_permanent", P16)
-    sbt("sb_panel_dark", "panel_dark", P16)
-    sbt("sb_plaque", "plaque", (24, 12, 24, 12))
-    sbt("sb_frame", "frame")
-    sbt("sb_frame_alarm", "frame_alarm")
-    sbt("sb_pipe_h", "pipe_h")
-    sbt("sb_pipe_v", "pipe_v")
-    sbt("sb_hud_head", "hud_head", (18, 16, 18, 16))
-    sbt("sb_section_void", "section_void", (14, 12, 14, 16))
-    sbt("sb_section_dark", "section_dark", (14, 8, 14, 14))
-    sbt("sb_tile", "tile", (9, 3, 9, 3))
-    sbt("sb_tile_perm", "tile_scab", (9, 3, 9, 3))
-    sbt("sb_side", "panel", (4, 4, 4, 4))
-    sbt("sb_tile_scab", "tile_scab", (13, 11, 13, 13))
-    sbt("sb_tile_ash", "tile_ash", (13, 11, 13, 13))
-    sbt("sb_tab", "tab")
-    sbt("sb_tab_active", "tab_active")
     sbt("sb_meter_thin", "meter_thin")
-    sbt("sb_speech", "speech", (18, 12, 18, 12))
-    sbt("sb_avatar", "avatar")
-    sbt("sb_last_chance", "last_chance", (16, 16, 16, 16))
-    sbt("sb_last_chance_dim", "last_chance_dim", (16, 16, 16, 16))
     sbt("sb_btn", "button_primary", BTN)
     sbt("sb_btn_hover", "button_primary_hover", BTN)
     sbt("sb_btn_pressed", "button_primary_pressed", BTN_P)
     sbt("sb_btn_disabled", "button_disabled", BTN)
-    sbt("sb_btn2", "button_secondary", BTN)
-    sbt("sb_btn2_hover", "button_secondary_hover", BTN)
     sbt("sb_meter_bg", "meter")
     sbt("sb_fill_sand", "meter_fill_sand")
     sbt("sb_fill_blood", "meter_fill_blood")
@@ -523,91 +329,16 @@ def write_theme() -> None:
     # M2: Piwnica (ściana, posadzka, Maszyny, ekran Budowy)
     sbt("sb_pull", "tip", (9, 7, 9, 6))
     sbt("sb_wave", "wave", (8, 4, 8, 6))
-    sbt("sb_val", "wave", (6, 2, 6, 2))
-    sbt("sb_val_innocent", "val_innocent", (6, 2, 6, 2))
-    sbt("sb_val_special", "val_special", (6, 2, 6, 2))
-    sbt("sb_ring_lock", "ring_lock", (6, 2, 6, 2))
-    sbt("sb_mcard_verdict", "mcard_verdict", (12, 10, 12, 10))
-    sbt("sb_mcard_penance", "mcard_penance", (12, 10, 12, 10))
-    sbt("sb_mcard_trial", "mcard_trial", (12, 10, 12, 10))
-    sbt("sb_mcard_art", "mcard_art", (4, 4, 4, 4))
-    sbt("sb_fam_verdict", "fam_verdict", (6, 2, 6, 2))
-    sbt("sb_fam_penance", "fam_penance", (6, 2, 6, 2))
-    sbt("sb_fam_trial", "fam_trial", (6, 2, 6, 2))
-    sbt("sb_pip", "pip")
-    sbt("sb_pip_on", "pip_on")
     sbt("sb_meter_dark", "meter_thin_dark")
     # M3: Koniec życia i Drzewo Blizn (content = padding CSS makiet + krawędzie)
-    sbt("sb_card_summary", "card_summary", (56, 48, 56, 44))
-    sbt("sb_modal_scab", "modal_scab", (36, 32, 36, 32))
-    sbt("sb_score_scab", "score_scab", (30, 22, 30, 22))
-    sbt("sb_score_scab_sm", "score_scab", (22, 8, 22, 8))
-    sbt("sb_inset", "section_inset", (24, 12, 24, 12))
-    sbt("sb_inset_time", "section_inset", (28, 16, 28, 16))
-    sbt("sb_inset_stat", "section_inset", (18, 14, 18, 14))
-    sbt("sb_inset_bare", "section_inset", (7, 7, 7, 7))
     sbt("sb_tooltip", "tip", (14, 13, 14, 12))  # jeden styl wszystkich dymków
-    sbt("sb_price_scab", "price_scab", (17, 12, 17, 12))
-    sbt("sb_pill", "pill", (4, 3, 8, 3))
-    sbt("sb_pill_poor", "pill_scab", (4, 3, 8, 3))
-    sbt("sb_goal", "pill_scab", (10, 6, 10, 6))
-    sbt("sb_goal_on", "pill_blood", (10, 6, 10, 6))
-    sbt("sb_check", "check")
-    sbt("sb_check_on", "check_on")
-    sbt("sb_top_bar_scab", "top_bar_scab", (28, 0, 28, 7))
     # M4: Lada, Zaplecze, Kaplica, kryształy, żetony, kary
-    sbt("sb_room_wall", "room_wall", (17, 11, 17, 11))
-    sbt("sb_crystal_tile", "crystal_tile", (12, 8, 12, 8))
-    for _c in ("quartz", "garnet", "onyx", "opal"):
-        sbt(f"sb_gem_{_c}", f"crystal_gem_{_c}", (6, 6, 6, 6))
-    sbt("sb_chip_good", "chip_good", (11, 5, 11, 5))
-    sbt("sb_chip_bad", "chip_bad", (11, 5, 11, 5))
     sbt("sb_penalty", "penalty", (6, 4, 6, 4))
-    sbt("sb_ptag", "ptag", (11, 5, 11, 5))
-    sbt("sb_ptag_done", "wave", (11, 5, 11, 5))
     sbt("sb_offer", "offer", (23, 21, 23, 21))
-    sbt("sb_offer_help", "panel", (23, 21, 23, 21))
-    sbt("sb_map_label", "wave", (15, 9, 15, 9))
-    sbt("sb_badge_run", "badge_run", (23, 10, 23, 10))
-    sbt("sb_part", "panel", (19, 21, 19, 23))
-    sbt("sb_part_given", "part_given", (19, 21, 19, 23))
-    sbt("sb_stamp", "stamp", (14, 6, 14, 6))
-    sbt("sb_select", "select")
-    sbt("sb_survivor", "survivor", (14, 12, 14, 12))
-    sbt("sb_survivor_rare", "survivor_rare", (14, 12, 14, 12))
-    sbt("sb_tag_grace", "tag_grace", (17, 11, 17, 11))
-    sbt("sb_icon_box", "mcard_art", (8, 8, 8, 8))
-    sbt("sb_trophy_card", "wave", (15, 10, 15, 12))
-    sbt("sb_trophy_card_rare", "trophy_card_rare", (15, 10, 15, 12))
-    sbt("sb_trophy_card_on", "trophy_card_on", (15, 10, 15, 12))
-    sbt("sb_sum_blood", "sum_blood", (17, 8, 17, 8))
-    sbt("sb_bang", "bang", (5, 0, 5, 0))
     # M11 – Postacie, wybór Paktu
-    sbt("sb_char_win", "char_win", (12, 12, 12, 12))
-    sbt("sb_char_side", "char_side", (8, 8, 8, 8))
     sbt("sb_chip_scab", "chip_scab", (14, 6, 14, 6))
     sbt("sb_chip_panel", "chip_panel", (10, 4, 10, 4))
-    sbt("sb_slot_dark", "slot_dark", (5, 5, 5, 5))
-    sbt("sb_thumb_on", "thumb_on", (3, 3, 3, 3))
-    sbt("sb_count", "count", (12, 6, 12, 6))
-    sbt("sb_badge_bone", "badge_bone", (12, 6, 12, 6))
-    sbt("sb_box_bone", "box_bone", (0, 0, 0, 0))
-    sbt("sb_box_scab", "box_scab", (0, 0, 0, 0))
-    sbt("sb_box_ink_void2", "box_ink_void2", (3, 3, 3, 3))
-    sbt("sb_box_ink_void", "box_ink_void", (10, 4, 10, 4))
-    sbt("sb_arrow", "arrow", (4, 4, 4, 4))
-    sbt("sb_arrow_hover", "arrow_hover", (4, 4, 4, 4))
-    sbt("sb_banner", "banner", (22, 12, 22, 12))
-    sbt("sb_plinth", "plinth", (0, 0, 0, 0))
-    sbt("sb_pact_card", "pact_card", (0, 0, 0, 0))
-    sbt("sb_pact_card_hover", "pact_card_hover", (0, 0, 0, 0))
-    sbt("sb_pact_card_sel", "pact_card_sel", (0, 0, 0, 0))
-    sbt("sb_pact_price", "score_scab", (16, 12, 16, 12))
-    sbt("sb_char_mod", "section_inset", (14, 12, 14, 12))
-    sbt("sb_goal_row", "chip_panel", (14, 14, 14, 14))
-    sbt("sb_keycap", "keycap", (6, 0, 6, 0))
     sbflat("sb_focus", border="bone", bw=3)
-    sbflat("sb_field", bg="void-2", border="void", bw=4)
     sbflat("sb_empty")
     # D239 (14.11): pasek cyklu Maszyny 64×3 – tor `panel` / wypełnienie `flesh`, 1 px cienia `void` u dołu,
     # bez ramki 9-patch (ta wymuszała min. 6 px, a ProgressBar rósł do wysokości fontu)
@@ -618,10 +349,6 @@ def write_theme() -> None:
     sbt("sb_slider_fill", "slider_fill", (0, 12, 0, 12))
     sbt("sb_popup", "popup", (8, 8, 8, 8))
     sbt("sb_popup_hover", "popup_hover", (12, 4, 12, 4))
-    sbt("sb_menu_window", "menu_window", (40, 32, 40, 32))
-    sbt("sb_menu_alarm", "menu_alarm", (14, 6, 14, 6))
-    sbt("sb_choice", "choice", (22, 18, 22, 18))
-    sbt("sb_choice_on", "choice_on", (22, 18, 22, 18))
     sbt("sb_opt", "button_secondary", (16, 10, 16, 10))
     sbt("sb_opt_hover", "button_secondary_hover", (16, 10, 16, 10))
 
@@ -650,37 +377,9 @@ def write_theme() -> None:
         "LabelBody/font_sizes/font_size = 22", 'LabelBody/fonts/font = ExtResource("f_body")',
         'LabelMuted/base_type = &"Label"', f"LabelMuted/colors/font_color = {col('flesh')}",
         "LabelMuted/font_sizes/font_size = 16", 'LabelMuted/fonts/font = ExtResource("f_s16")',
-        'LabelSpeech/base_type = &"Label"', f"LabelSpeech/colors/font_color = {col('void')}",
-        "LabelSpeech/constants/line_spacing = 0",
-        "LabelSpeech/font_sizes/font_size = 22", 'LabelSpeech/fonts/font = ExtResource("f_body")',
-        'LabelSpeechWho/base_type = &"Label"', f"LabelSpeechWho/colors/font_color = {col('blood')}",
-        "LabelSpeechWho/font_sizes/font_size = 16", 'LabelSpeechWho/fonts/font = ExtResource("f_s16")',
-        'LabelAlarm/base_type = &"Label"', f"LabelAlarm/colors/font_color = {col('alarm')}",
-        "LabelAlarm/font_sizes/font_size = 16", 'LabelAlarm/fonts/font = ExtResource("f_s16")',
         # Panele
         'Panel/styles/panel = SubResource("sb_panel")',
         'PanelContainer/styles/panel = SubResource("sb_panel")',
-        'PanelPermanent/base_type = &"PanelContainer"', 'PanelPermanent/styles/panel = SubResource("sb_panel_perm")',
-        'PanelDark/base_type = &"PanelContainer"', 'PanelDark/styles/panel = SubResource("sb_panel_dark")',
-        'PanelPlaque/base_type = &"PanelContainer"', 'PanelPlaque/styles/panel = SubResource("sb_plaque")',
-        'PanelFrame/base_type = &"Panel"', 'PanelFrame/styles/panel = SubResource("sb_frame")',
-        'PanelField/base_type = &"Panel"', 'PanelField/styles/panel = SubResource("sb_field")',
-        'PanelFrameAlarm/base_type = &"Panel"', 'PanelFrameAlarm/styles/panel = SubResource("sb_frame_alarm")',
-        'PipeH/base_type = &"Panel"', 'PipeH/styles/panel = SubResource("sb_pipe_h")',
-        'PipeV/base_type = &"Panel"', 'PipeV/styles/panel = SubResource("sb_pipe_v")',
-        'PanelHudHead/base_type = &"PanelContainer"', 'PanelHudHead/styles/panel = SubResource("sb_hud_head")',
-        'PanelSectionVoid/base_type = &"PanelContainer"',
-        'PanelSectionVoid/styles/panel = SubResource("sb_section_void")',
-        'PanelSectionDark/base_type = &"PanelContainer"',
-        'PanelSectionDark/styles/panel = SubResource("sb_section_dark")',
-        'PanelTile/base_type = &"PanelContainer"', 'PanelTile/styles/panel = SubResource("sb_tile")',
-        'PanelTilePerm/base_type = &"PanelContainer"', 'PanelTilePerm/styles/panel = SubResource("sb_tile_perm")',
-        'PanelSide/base_type = &"PanelContainer"', 'PanelSide/styles/panel = SubResource("sb_side")',
-        'PanelTileScab/base_type = &"PanelContainer"', 'PanelTileScab/styles/panel = SubResource("sb_tile_scab")',
-        'PanelTileAsh/base_type = &"PanelContainer"', 'PanelTileAsh/styles/panel = SubResource("sb_tile_ash")',
-        'PanelSpeech/base_type = &"PanelContainer"', 'PanelSpeech/styles/panel = SubResource("sb_speech")',
-        'PanelAvatar/base_type = &"PanelContainer"', 'PanelAvatar/styles/panel = SubResource("sb_avatar")',
-        'PanelBare/base_type = &"PanelContainer"', 'PanelBare/styles/panel = SubResource("sb_empty")',
         # Przyciski
         f"Button/colors/font_color = {col('bone')}", f"Button/colors/font_hover_color = {col('bone')}",
         f"Button/colors/font_pressed_color = {col('bone')}", f"Button/colors/font_focus_color = {col('bone')}",
@@ -691,17 +390,6 @@ def write_theme() -> None:
         'Button/styles/pressed = SubResource("sb_btn_pressed")',
         'Button/styles/hover_pressed = SubResource("sb_btn_pressed")',
         'Button/styles/disabled = SubResource("sb_btn_disabled")', 'Button/styles/focus = SubResource("sb_focus")',
-        'ButtonSecondary/base_type = &"Button"', 'ButtonSecondary/styles/normal = SubResource("sb_btn2")',
-        'ButtonSecondary/styles/hover = SubResource("sb_btn2_hover")',
-        'TabButton/base_type = &"Button"', 'TabButton/styles/normal = SubResource("sb_tab")',
-        'TabButton/styles/hover = SubResource("sb_tab")', 'TabButton/styles/pressed = SubResource("sb_tab_active")',
-        'TabButton/styles/hover_pressed = SubResource("sb_tab_active")',
-        'TabButton/styles/disabled = SubResource("sb_tab")', 'TabButton/styles/focus = SubResource("sb_focus")',
-        'ButtonLastChance/base_type = &"Button"', 'ButtonLastChance/styles/normal = SubResource("sb_last_chance")',
-        'ButtonLastChance/styles/hover = SubResource("sb_last_chance")',
-        'ButtonLastChance/styles/pressed = SubResource("sb_last_chance_dim")',
-        'ButtonLastChance/styles/disabled = SubResource("sb_last_chance_dim")',
-        f"ButtonLastChance/colors/font_disabled_color = {col('bone')}",
         # Paski
         'ProgressBar/styles/background = SubResource("sb_meter_bg")',
         'ProgressBar/styles/fill = SubResource("sb_fill_sand")',
@@ -721,103 +409,18 @@ def write_theme() -> None:
         # M2: plakietki i panele Piwnicy
         'PanelPull/base_type = &"PanelContainer"', 'PanelPull/styles/panel = SubResource("sb_pull")',
         'PanelWave/base_type = &"PanelContainer"', 'PanelWave/styles/panel = SubResource("sb_wave")',
-        'PanelVal/base_type = &"PanelContainer"', 'PanelVal/styles/panel = SubResource("sb_val")',
-        'PanelValInnocent/base_type = &"PanelContainer"', 'PanelValInnocent/styles/panel = SubResource("sb_val_innocent")',
-        'PanelValSpecial/base_type = &"PanelContainer"', 'PanelValSpecial/styles/panel = SubResource("sb_val_special")',
-        'PanelRingLock/base_type = &"PanelContainer"', 'PanelRingLock/styles/panel = SubResource("sb_ring_lock")',
-        'PanelMCardVerdict/base_type = &"PanelContainer"', 'PanelMCardVerdict/styles/panel = SubResource("sb_mcard_verdict")',
-        'PanelMCardPenance/base_type = &"PanelContainer"', 'PanelMCardPenance/styles/panel = SubResource("sb_mcard_penance")',
-        'PanelMCardTrial/base_type = &"PanelContainer"', 'PanelMCardTrial/styles/panel = SubResource("sb_mcard_trial")',
-        'PanelMCardArt/base_type = &"PanelContainer"', 'PanelMCardArt/styles/panel = SubResource("sb_mcard_art")',
-        'PanelFamVerdict/base_type = &"PanelContainer"', 'PanelFamVerdict/styles/panel = SubResource("sb_fam_verdict")',
-        'PanelFamPenance/base_type = &"PanelContainer"', 'PanelFamPenance/styles/panel = SubResource("sb_fam_penance")',
-        'PanelFamTrial/base_type = &"PanelContainer"', 'PanelFamTrial/styles/panel = SubResource("sb_fam_trial")',
-        'PanelPip/base_type = &"Panel"', 'PanelPip/styles/panel = SubResource("sb_pip")',
-        'PanelPipOn/base_type = &"Panel"', 'PanelPipOn/styles/panel = SubResource("sb_pip_on")',
-        'PanelTip/base_type = &"PanelContainer"', 'PanelTip/styles/panel = SubResource("sb_tooltip")',
-        'ButtonMachine/base_type = &"Button"', 'ButtonMachine/styles/normal = SubResource("sb_empty")',
-        'ButtonMachine/styles/hover = SubResource("sb_empty")', 'ButtonMachine/styles/pressed = SubResource("sb_empty")',
-        'ButtonMachine/styles/hover_pressed = SubResource("sb_empty")',
-        'ButtonMachine/styles/disabled = SubResource("sb_empty")', 'ButtonMachine/styles/focus = SubResource("sb_empty")',
         # M3: Koniec życia (ScreenLifeSummary) i Drzewo Blizn (ScreenScarTree)
-        'PanelCardSummary/base_type = &"PanelContainer"', 'PanelCardSummary/styles/panel = SubResource("sb_card_summary")',
-        'PanelModalScab/base_type = &"PanelContainer"', 'PanelModalScab/styles/panel = SubResource("sb_modal_scab")',
-        'PanelScoreScab/base_type = &"PanelContainer"', 'PanelScoreScab/styles/panel = SubResource("sb_score_scab")',
-        'PanelScoreScabSm/base_type = &"PanelContainer"',
-        'PanelScoreScabSm/styles/panel = SubResource("sb_score_scab_sm")',
-        'PanelInset/base_type = &"PanelContainer"', 'PanelInset/styles/panel = SubResource("sb_inset")',
-        'PanelInsetTime/base_type = &"PanelContainer"', 'PanelInsetTime/styles/panel = SubResource("sb_inset_time")',
-        'PanelInsetStat/base_type = &"PanelContainer"', 'PanelInsetStat/styles/panel = SubResource("sb_inset_stat")',
-        'PanelInsetBare/base_type = &"PanelContainer"', 'PanelInsetBare/styles/panel = SubResource("sb_inset_bare")',
         'PanelTooltip/base_type = &"PanelContainer"', 'PanelTooltip/styles/panel = SubResource("sb_tooltip")',
         # dymki silnika (`tooltip_text`) – ta sama karteczka
         'TooltipPanel/base_type = &"PopupPanel"', 'TooltipPanel/styles/panel = SubResource("sb_tooltip")',
         *label_tip("TooltipLabel", 20), *label_tip("LabelTip", 20), *label_tip("LabelTipHead", 22),
-        'PanelPriceScab/base_type = &"PanelContainer"', 'PanelPriceScab/styles/panel = SubResource("sb_price_scab")',
-        'PanelPill/base_type = &"PanelContainer"', 'PanelPill/styles/panel = SubResource("sb_pill")',
-        'PanelPillPoor/base_type = &"PanelContainer"', 'PanelPillPoor/styles/panel = SubResource("sb_pill_poor")',
-        'PanelGoal/base_type = &"PanelContainer"', 'PanelGoal/styles/panel = SubResource("sb_goal")',
-        'PanelGoalOn/base_type = &"PanelContainer"', 'PanelGoalOn/styles/panel = SubResource("sb_goal_on")',
-        'PanelCheck/base_type = &"Panel"', 'PanelCheck/styles/panel = SubResource("sb_check")',
-        'PanelCheckOn/base_type = &"Panel"', 'PanelCheckOn/styles/panel = SubResource("sb_check_on")',
-        'PanelTopBarScab/base_type = &"PanelContainer"', 'PanelTopBarScab/styles/panel = SubResource("sb_top_bar_scab")',
         # M4 – Lada, Zaplecze, Kaplica (ButtonWarn, ButtonMenu, ButtonPrimary, ButtonLg usunięte 15.11 – przyciski
         # tekstowe to PlaqueButton z tekstur assets/ui/buttons, scripts/ui/plaque_button.gd)
-        'PanelRoomWall/base_type = &"PanelContainer"', 'PanelRoomWall/styles/panel = SubResource("sb_room_wall")',
-        'PanelCrystalTile/base_type = &"PanelContainer"', 'PanelCrystalTile/styles/panel = SubResource("sb_crystal_tile")',
-        'PanelGemQuartz/base_type = &"PanelContainer"', 'PanelGemQuartz/styles/panel = SubResource("sb_gem_quartz")',
-        'PanelGemGarnet/base_type = &"PanelContainer"', 'PanelGemGarnet/styles/panel = SubResource("sb_gem_garnet")',
-        'PanelGemOnyx/base_type = &"PanelContainer"', 'PanelGemOnyx/styles/panel = SubResource("sb_gem_onyx")',
-        'PanelGemOpal/base_type = &"PanelContainer"', 'PanelGemOpal/styles/panel = SubResource("sb_gem_opal")',
-        'PanelChipGood/base_type = &"PanelContainer"', 'PanelChipGood/styles/panel = SubResource("sb_chip_good")',
-        'PanelChipBad/base_type = &"PanelContainer"', 'PanelChipBad/styles/panel = SubResource("sb_chip_bad")',
         'PanelPenalty/base_type = &"PanelContainer"', 'PanelPenalty/styles/panel = SubResource("sb_penalty")',
-        'PanelPtag/base_type = &"PanelContainer"', 'PanelPtag/styles/panel = SubResource("sb_ptag")',
-        'PanelPtagDone/base_type = &"PanelContainer"', 'PanelPtagDone/styles/panel = SubResource("sb_ptag_done")',
         'PanelOffer/base_type = &"PanelContainer"', 'PanelOffer/styles/panel = SubResource("sb_offer")',
-        'PanelOfferHelp/base_type = &"PanelContainer"', 'PanelOfferHelp/styles/panel = SubResource("sb_offer_help")',
-        'PanelMapLabel/base_type = &"PanelContainer"', 'PanelMapLabel/styles/panel = SubResource("sb_map_label")',
-        'PanelBadgeRun/base_type = &"PanelContainer"', 'PanelBadgeRun/styles/panel = SubResource("sb_badge_run")',
-        'PanelPart/base_type = &"PanelContainer"', 'PanelPart/styles/panel = SubResource("sb_part")',
-        'PanelPartGiven/base_type = &"PanelContainer"', 'PanelPartGiven/styles/panel = SubResource("sb_part_given")',
-        'PanelStamp/base_type = &"PanelContainer"', 'PanelStamp/styles/panel = SubResource("sb_stamp")',
-        'PanelSelect/base_type = &"PanelContainer"', 'PanelSelect/styles/panel = SubResource("sb_select")',
-        'PanelIconBox/base_type = &"PanelContainer"', 'PanelIconBox/styles/panel = SubResource("sb_icon_box")',
-        'PanelSurvivor/base_type = &"PanelContainer"', 'PanelSurvivor/styles/panel = SubResource("sb_survivor")',
-        'PanelSurvivorRare/base_type = &"PanelContainer"',
-        'PanelSurvivorRare/styles/panel = SubResource("sb_survivor_rare")',
-        'PanelTagGrace/base_type = &"PanelContainer"', 'PanelTagGrace/styles/panel = SubResource("sb_tag_grace")',
-        'PanelTrophyCard/base_type = &"PanelContainer"', 'PanelTrophyCard/styles/panel = SubResource("sb_trophy_card")',
-        'PanelTrophyCardRare/base_type = &"PanelContainer"',
-        'PanelTrophyCardRare/styles/panel = SubResource("sb_trophy_card_rare")',
-        'PanelTrophyCardOn/base_type = &"PanelContainer"',
-        'PanelTrophyCardOn/styles/panel = SubResource("sb_trophy_card_on")',
-        'PanelSumBlood/base_type = &"PanelContainer"', 'PanelSumBlood/styles/panel = SubResource("sb_sum_blood")',
-        'PanelBang/base_type = &"PanelContainer"', 'PanelBang/styles/panel = SubResource("sb_bang")',
         # M11 – Postacie, wybór Paktu
-        'PanelCharWin/base_type = &"PanelContainer"', 'PanelCharWin/styles/panel = SubResource("sb_char_win")',
-        'PanelCharSide/base_type = &"PanelContainer"', 'PanelCharSide/styles/panel = SubResource("sb_char_side")',
         'PanelChipScab/base_type = &"PanelContainer"', 'PanelChipScab/styles/panel = SubResource("sb_chip_scab")',
         'PanelChipPanel/base_type = &"PanelContainer"', 'PanelChipPanel/styles/panel = SubResource("sb_chip_panel")',
-        'PanelSlotDark/base_type = &"PanelContainer"', 'PanelSlotDark/styles/panel = SubResource("sb_slot_dark")',
-        'PanelThumbOn/base_type = &"PanelContainer"', 'PanelThumbOn/styles/panel = SubResource("sb_thumb_on")',
-        'PanelCount/base_type = &"PanelContainer"', 'PanelCount/styles/panel = SubResource("sb_count")',
-        'PanelBadgeBone/base_type = &"PanelContainer"', 'PanelBadgeBone/styles/panel = SubResource("sb_badge_bone")',
-        'PanelBoxBone/base_type = &"PanelContainer"', 'PanelBoxBone/styles/panel = SubResource("sb_box_bone")',
-        'PanelBoxScab/base_type = &"PanelContainer"', 'PanelBoxScab/styles/panel = SubResource("sb_box_scab")',
-        'PanelMeterBox/base_type = &"PanelContainer"', 'PanelMeterBox/styles/panel = SubResource("sb_box_ink_void2")',
-        'PanelBranchTag/base_type = &"PanelContainer"', 'PanelBranchTag/styles/panel = SubResource("sb_box_ink_void")',
-        'PanelArrow/base_type = &"PanelContainer"', 'PanelArrow/styles/panel = SubResource("sb_arrow")',
-        'PanelArrowHover/base_type = &"PanelContainer"', 'PanelArrowHover/styles/panel = SubResource("sb_arrow_hover")',
-        'PanelBanner/base_type = &"PanelContainer"', 'PanelBanner/styles/panel = SubResource("sb_banner")',
-        'PanelPlinth/base_type = &"PanelContainer"', 'PanelPlinth/styles/panel = SubResource("sb_plinth")',
-        'PanelPactCard/base_type = &"PanelContainer"', 'PanelPactCard/styles/panel = SubResource("sb_pact_card")',
-        'PanelPactCardHover/base_type = &"PanelContainer"', 'PanelPactCardHover/styles/panel = SubResource("sb_pact_card_hover")',
-        'PanelPactCardSel/base_type = &"PanelContainer"', 'PanelPactCardSel/styles/panel = SubResource("sb_pact_card_sel")',
-        'PanelPactPrice/base_type = &"PanelContainer"', 'PanelPactPrice/styles/panel = SubResource("sb_pact_price")',
-        'PanelCharMod/base_type = &"PanelContainer"', 'PanelCharMod/styles/panel = SubResource("sb_char_mod")',
-        'PanelGoalRow/base_type = &"PanelContainer"', 'PanelGoalRow/styles/panel = SubResource("sb_goal_row")',
-        'PanelKeycap/base_type = &"PanelContainer"', 'PanelKeycap/styles/panel = SubResource("sb_keycap")',
         # tekst ciemny na jasnych plakietkach (PULL!, rodzina Pokuta/Próba)
         'LabelDark/base_type = &"Label"', f"LabelDark/colors/font_color = {col('void')}",
         # M12 – OptionButton, PopupMenu, HSlider, CheckBox, okna menu
@@ -864,10 +467,6 @@ def write_theme() -> None:
         'CheckBox/styles/normal = SubResource("sb_empty")', 'CheckBox/styles/hover = SubResource("sb_empty")',
         'CheckBox/styles/pressed = SubResource("sb_empty")', 'CheckBox/styles/hover_pressed = SubResource("sb_empty")',
         'CheckBox/styles/disabled = SubResource("sb_empty")', 'CheckBox/styles/focus = SubResource("sb_focus")',
-        'PanelMenuWindow/base_type = &"PanelContainer"', 'PanelMenuWindow/styles/panel = SubResource("sb_menu_window")',
-        'PanelMenuAlarm/base_type = &"PanelContainer"', 'PanelMenuAlarm/styles/panel = SubResource("sb_menu_alarm")',
-        'PanelChoice/base_type = &"PanelContainer"', 'PanelChoice/styles/panel = SubResource("sb_choice")',
-        'PanelChoiceOn/base_type = &"PanelContainer"', 'PanelChoiceOn/styles/panel = SubResource("sb_choice_on")',
         "LabelDark/font_sizes/font_size = 16", 'LabelDark/fonts/font = ExtResource("f_s16")',
     ]
     n = len(ext) + len(subs) + 1

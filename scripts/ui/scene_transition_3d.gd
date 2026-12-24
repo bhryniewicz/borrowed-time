@@ -4,8 +4,7 @@
 #   stamp  – ekran okazuje się zdjęciem na druku z teczki: stempel UNDEVIL uderza, teczka się zamyka i otwiera
 #            na nowym ekranie (zatwierdzenie postaci);
 #   portcullis – brama lochu: w kamiennym łuku spada krata z kolcami, za nią gaśnie stary ekran; krata idzie w górę,
-#            schodami w dół w czerwony poblask, a tam nowy ekran (zjazd na głębszy poziom);
-#   gate   – żelazne wrota (poprzednia fala, bez rozwoju).
+#            schodami w dół w czerwony poblask, a tam nowy ekran (zjazd na głębszy poziom).
 # Użycie: dziecko dowolnego węzła; `play(&"stamp", func() -> void: router.show(...))`. `on_covered` woła się raz, gdy
 # stary ekran jest w całości zakryty. Długie ładowanie w `on_covered` nie zjada klatek (delta ograniczona do
 # MAX_STEP). `prepare(kind)` wczytuje taśmy w wątku z wyprzedzeniem, `release()` oddaje pamięć karty (ok. 150–180 MB
@@ -20,19 +19,12 @@ signal hit(kind: StringName)
 signal covered(kind: StringName)
 signal finished(kind: StringName)
 
-const GATE := &"gate"
 const STAMP := &"stamp"
 const PORTCULLIS := &"portcullis"
-const KINDS: Array[StringName] = [GATE, STAMP, PORTCULLIS]
+const KINDS: Array[StringName] = [STAMP, PORTCULLIS]
 
 ## Klatki na sekundę taśm; ruch ekranu, kamery i wstrząs liczone co klatkę gry.
 const FPS := 30.0
-## Wrota: zamknięte po podmianie ekranu (s), zanim zaczną się otwierać.
-const GATE_HOLD_S := 0.28
-## Wrota: wstrząs (px ekranu 1920) i rozbłysk po zatrzaśnięciu, czas wygaszania (s).
-const GATE_SHAKE_PX := 11.0
-const GATE_FLASH := 0.55
-const GATE_IMPACT_S := 0.2
 ## Przejścia biurowe: zatrzymanie na ostrej klatce uderzenia i zakrycia (s).
 const HIT_STOP_S := {STAMP: 0.07, PORTCULLIS: 0.05}
 const COVER_HOLD_S := {STAMP: 0.12, PORTCULLIS: 0.0}
@@ -63,7 +55,6 @@ const FADE_S := 0.12
 const MAX_STEP := 1.0 / 30.0
 const LAYER := 60
 
-const GATE_SHADER := preload("res://shaders/scene_transition_gate.gdshader")
 const PAGE_SHADER := preload("res://shaders/scene_transition_page.gdshader")
 
 var _rect: ColorRect
@@ -224,15 +215,13 @@ func _process(delta: float) -> void:
 func _cover_time() -> float:
 	if _fade:
 		return FADE_S
-	if _kind == GATE:
-		return (_entry_f("hit_frame") + 1.0) / FPS
 	return _entry_f("cover_frame") / FPS + float(HIT_STOP_S[_kind]) + MAX_STEP
 
 
 func _duration() -> float:
 	if _fade:
 		return FADE_S * 2.0
-	var hold := GATE_HOLD_S if _kind == GATE else float(HIT_STOP_S[_kind]) + float(COVER_HOLD_S[_kind])
+	var hold := float(HIT_STOP_S[_kind]) + float(COVER_HOLD_S[_kind])
 	return _entry_f("frames", 1.0) / FPS + hold
 
 
@@ -245,9 +234,6 @@ func _apply() -> void:
 	var fs := Vector2(_frame_px())
 	var k := maxf(win.x / fs.x, win.y / fs.y)
 	mat.set_shader_parameter(&"cover", win / (fs * k))
-	if _kind == GATE:
-		_apply_gate(mat)
-		return
 	_apply_page(mat)
 
 
@@ -311,24 +297,6 @@ func _path_at(f: float, col: int) -> float:
 	return lerpf(d[i * PATH_W + col], d[(i + 1) * PATH_W + col], y - i)
 
 
-func _apply_gate(mat: ShaderMaterial) -> void:
-	var close_s := _entry_f("hit_frame") / FPS
-	var open_at := close_s + GATE_HOLD_S
-	mat.set_shader_parameter(&"is_shut", _t >= close_s and _t < open_at)
-	var f := _t * FPS
-	var last := _entry_f("hit_frame") - 1.0
-	if _t >= open_at:
-		f = _entry_f("hit_frame") + (_t - open_at) * FPS
-		last = _entry_f("frames", 1.0) - 1.0
-	mat.set_shader_parameter(&"frame", minf(f, last))
-	mat.set_shader_parameter(&"last_frame", last)
-	var hit := clampf(1.0 - (_t - close_s) / GATE_IMPACT_S, 0.0, 1.0) if _t >= close_s else 0.0
-	hit *= hit
-	var a := (_t - close_s) * 95.0
-	mat.set_shader_parameter(&"shake", Vector2(sin(a * 0.7) * 0.4, cos(a)) * GATE_SHAKE_PX * hit / Vector2(1920, 1080))
-	mat.set_shader_parameter(&"gain", 1.0 + GATE_FLASH * hit)
-
-
 func _finish() -> void:
 	var k := _kind
 	_rect.visible = false
@@ -343,8 +311,6 @@ func _finish() -> void:
 ## Uniform shadera → id grafiki w manifeście.
 func _tex_ids(kind: StringName) -> Dictionary:
 	var id := "transition_%s" % kind
-	if kind == GATE:
-		return {&"sheet": StringName(id), &"shut": StringName(id + "_shut")}
 	return {&"scene_tex": StringName(id), &"shade_tex": StringName(id + "_shade"), &"still_tex": StringName(id + "_still"),
 		&"path": StringName(id + "_path")}
 
@@ -353,7 +319,7 @@ func _material(kind: StringName) -> ShaderMaterial:
 	if _mats.has(kind):
 		return _mats[kind]
 	var mat := ShaderMaterial.new()
-	mat.shader = GATE_SHADER if kind == GATE else PAGE_SHADER
+	mat.shader = PAGE_SHADER
 	var ids := _tex_ids(kind)
 	for u: StringName in ids:
 		var id: StringName = ids[u]
@@ -369,9 +335,8 @@ func _material(kind: StringName) -> ShaderMaterial:
 	var e := UiAssets.entry(ids.values()[0])
 	var cols := float(e.get("columns", 1))
 	mat.set_shader_parameter(&"frame_px", Vector2(UiAssets.frame_size(ids.values()[0])))
-	if kind != GATE:
-		mat.set_shader_parameter(&"brush_px", float(BRUSH_PX[kind]))
-		mat.set_shader_parameter(&"still_count", UiAssets.frame_size(ids[&"still_tex"]).y / 1080.0)
+	mat.set_shader_parameter(&"brush_px", float(BRUSH_PX[kind]))
+	mat.set_shader_parameter(&"still_count", UiAssets.frame_size(ids[&"still_tex"]).y / 1080.0)
 	mat.set_shader_parameter(&"grid", Vector2(cols, ceilf(float(e.get("frames", 1)) / cols)))
 	_mats[kind] = mat
 	return mat

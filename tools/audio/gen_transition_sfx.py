@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dźwięki przejść między ekranami (24.12.2026, SceneTransition3D): stempel z teczką, brama lochu, winda. Czysta synteza.
+"""Dźwięki przejść między ekranami (24.12.2026, SceneTransition3D): stempel z teczką, brama lochu. Czysta synteza.
 
   python3 tools/audio/gen_transition_sfx.py            # wszystko → assets/sfx/ui/*.wav
   python3 tools/audio/gen_transition_sfx.py --list     # lista id i opisów
@@ -12,10 +12,6 @@ Oś czasu (klatki 30/s z data/assets.json, stałe w scene_transition_3d.gd; 0,00
 - transition_portcullis_drop – start: łańcuch puszcza, brona leci w prowadnicach do SLAM_AT (klatka 7).
 - transition_portcullis_slam – kolce wbijają się w kamień, krata i łańcuchy dzwonią.
 - transition_portcullis_raise – podmiana ekranu: kołowrót szarpie kratę w górę, zapadka w chwilach NOTCHES, żar z dołu.
-Winda (nieużywana w grze od 24.12.2026, zastąpiła ją brama):
-- transition_lift_gate – start: krata sunie i trzaska w GATE_HIT (klatka 8).
-- transition_lift_ride – trzask kraty: szarpnięcie, silnik i łańcuch do podmiany ekranu, dalej gaśnie pod następnym.
-- transition_lift_arrive – podmiana ekranu: hamowanie, stuk zatrzymania w STOP_AT (klatka 25), krata odsuwa się.
 """
 from __future__ import annotations
 
@@ -102,10 +98,6 @@ def clang(rng, f0: float, dur: float = 0.9) -> np.ndarray:
     return x + 0.9 * thump(dur, 120, 52, rng, body=0.14, nf=700)
 
 
-def s_lift_gate(rng):
-    return reverb(rattle(rng, GATE_HIT, 26, 52), ir("shaft"), wet=0.2)
-
-
 def motor(rng, dur: float, f0: float, f1: float) -> np.ndarray:
     n = n_of(dur)
     k = np.linspace(0, 1, n)
@@ -124,31 +116,6 @@ def chain(rng, dur: float, rate: float) -> np.ndarray:
                     gain=rng.uniform(0.5, 0.9), pan=0.3 if i % 2 else -0.3)
         i += 1
     return buf
-
-
-def s_lift_ride(rng):
-    buf = place(empty(), clang(rng, 210), 0.0, gain=0.85)
-    d = 0.85
-    n = n_of(d)
-    env = np.interp(np.linspace(0, d, n), [0, 0.06, 0.2, 0.34, d], [0, 0.3, 1, 0.9, 0])
-    buf = place(buf, motor(rng, d, 46, 62) * env, 0.02, gain=0.3)
-    groan = sweep_bp(noise(n, rng), 260, 520, q=9.0, blocks=32) * env
-    buf = place(buf, groan, 0.05, gain=0.5, pan=0.15)
-    buf = place(buf, chain(rng, 0.5, 17.0), 0.09, gain=0.32)
-    return reverb(buf, ir("shaft"), wet=0.26)
-
-
-def s_lift_arrive(rng):
-    n = n_of(STOP_AT + 0.04)
-    k = np.linspace(1, 0, n)
-    buf = place(empty(), motor(rng, STOP_AT + 0.04, 60, 34) * k ** 0.6, 0.0, gain=0.3)
-    buf = place(buf, chain(rng, STOP_AT, 13.0), 0.0, gain=0.28)
-    brake = hp(sweep_bp(noise(n, rng), 1500, 820, q=11.0, blocks=24), 400) * ui.swell(n, 0.05, 0.03, 0.7)
-    buf = place(buf, brake, 0.0, gain=0.3, pan=-0.2)
-    buf = place(buf, clang(rng, 132, 1.1), STOP_AT, gain=0.9)                       # stuk zatrzymania
-    buf = place(buf, thump(0.6, 66, 34, rng, body=0.25, noise_amt=0.2, nf=260), STOP_AT, gain=0.8)
-    buf = place(buf, rattle(rng, 0.26, 46, 24), STOP_AT + 0.03, gain=0.55)          # krata się odsuwa
-    return reverb(buf, ir("shaft"), wet=0.24)
 
 
 def s_portcullis_drop(rng):
@@ -198,9 +165,6 @@ SOUNDS = {
     "transition_portcullis_drop": (s_portcullis_drop, "łańcuch puszcza, brona leci w dół (uderzenie gra …_slam)"),
     "transition_portcullis_slam": (s_portcullis_slam, "kolce wbijają się w kamienny próg (0,00), łańcuchy dzwonią"),
     "transition_portcullis_raise": (s_portcullis_raise, "kołowrót i łańcuch podnoszą kratę (zapadki 0,00–0,31)"),
-    "transition_lift_gate": (s_lift_gate, "krata windy sunie i zgrzyta (trzask gra transition_lift_ride)"),
-    "transition_lift_ride": (s_lift_ride, "trzask kraty (0,00), silnik, łańcuch i jęk szybu"),
-    "transition_lift_arrive": (s_lift_arrive, "hamowanie, stuk zatrzymania (0,30), krata się odsuwa"),
 }
 
 

@@ -405,14 +405,6 @@
       "status": "placeholder",
       "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – pomocnik dołącza: podpis automatu, dzwon"
     },
-    "years_up": {
-      "file": "res://assets/sfx/v2/years_up.wav",
-      "bus": "SFX",
-      "volume_db": -6,
-      "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
-    },
     "unrest": {
       "file": "res://assets/sfx/unrest.wav",
       "bus": "SFX",
@@ -435,14 +427,6 @@
       "pitch_var": 0.0,
       "status": "placeholder",
       "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – też śmierć (LifeSummaryScreen) i przyzwanie Maszyny"
-    },
-    "game_won": {
-      "file": "res://assets/sfx/v2/game_won.wav",
-      "bus": "SFX",
-      "volume_db": -5,
-      "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "ui_click": {
       "file": "res://assets/sfx/v2/ui_click.wav",
@@ -637,14 +621,6 @@
       "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – 0,2 s ciszy na początku (ReelPlay.SND_PREROLL_S); klasa symbolu 1/2/3 = mała/średnia/duża"
     },
     "reel_win_seal": {
-      "file": "res://assets/sfx/v2/win_big.wav",
-      "bus": "SFX",
-      "volume_db": -5,
-      "pitch_var": 0.0,
-      "status": "placeholder",
-      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – 0,2 s ciszy na początku (ReelPlay.SND_PREROLL_S); klasa symbolu 1/2/3 = mała/średnia/duża"
-    },
-    "reel_big_win": {
       "file": "res://assets/sfx/v2/win_big.wav",
       "bus": "SFX",
       "volume_db": -5,
@@ -1123,30 +1099,6 @@
       "pitch_var": 0.02,
       "status": "placeholder",
       "note": "24.12.2026 przejścia między ekranami (tools/audio/gen_transition_sfx.py, gra SceneTransition3D) – brama lochu: kołowrót i łańcuch szarpią kratę w górę, oddech z dołu schodów"
-    },
-    "transition_lift_gate": {
-      "file": "res://assets/sfx/ui/transition_lift_gate.wav",
-      "bus": "SFX",
-      "volume_db": -9,
-      "pitch_var": 0.02,
-      "status": "placeholder",
-      "note": "24.12.2026 przejścia między ekranami (tools/audio/gen_transition_sfx.py, gra SceneTransition3D) – zjazd: krata windy sunie i zgrzyta"
-    },
-    "transition_lift_ride": {
-      "file": "res://assets/sfx/ui/transition_lift_ride.wav",
-      "bus": "SFX",
-      "volume_db": -6,
-      "pitch_var": 0.02,
-      "status": "placeholder",
-      "note": "24.12.2026 przejścia między ekranami (tools/audio/gen_transition_sfx.py, gra SceneTransition3D) – zjazd: trzask kraty (0,00 s), silnik, łańcuch, jęk szybu"
-    },
-    "transition_lift_arrive": {
-      "file": "res://assets/sfx/ui/transition_lift_arrive.wav",
-      "bus": "SFX",
-      "volume_db": -6,
-      "pitch_var": 0.02,
-      "status": "placeholder",
-      "note": "24.12.2026 przejścia między ekranami (tools/audio/gen_transition_sfx.py, gra SceneTransition3D) – zjazd: hamowanie, stuk zatrzymania (0,30 s), krata się odsuwa"
     },
     "menu_start": {
       "file": "res://assets/sfx/ui/menu_start_1.wav",

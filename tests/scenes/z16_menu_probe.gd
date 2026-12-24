@@ -1,11 +1,11 @@
-# Zrzuty kontrolne Z15–Z17 (Grafik): ekran startowy (bez zapisu / z zapisem), Ustawienia (4 zakładki), napisy końcowe
-# (CreditsRoll), arkusz stanów tabliczki (PlaqueButton) – NA PRAWDZIWYM STANIE: gra (main.tscn) + akcje GameAPI.
+# Zrzuty kontrolne Z15–Z17 (Grafik): ekran startowy (bez zapisu / z zapisem), Ustawienia (4 zakładki),
+# arkusz stanów tabliczki (PlaqueButton) – NA PRAWDZIWYM STANIE: gra (main.tscn) + akcje GameAPI.
 # Zapis życia (menu_save) – tylko z osobnym HOME (user:// w scratchpadzie).
 # Użycie: HOME=<scratch>/home godot --path . res://tests/scenes/z16_menu_probe.tscn --write-movie <out>.png \
 #   --fixed-fps 5 --quit-after 16 -- --state=<stan> [--locale=pl] [--motion=reduced]
 # Przyciski menu (22.12.2026): --btn-style=1..4, --hover=N (N-ta pozycja jak pod kursorem), --bg-only (samo tło, bez
 # znaku i przycisków), --tour (prawdziwy kursor po pozycjach, potem klawiatura – film), --state=btn_states (arkusz).
-# Stany: menu, menu_save, settings_audio|video|controls|credits, roll (napisy końcowe), plaque (arkusz stanów).
+# Stany: menu, menu_save, settings_audio|video|controls|credits, plaque (arkusz stanów).
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -43,15 +43,6 @@ func _ready() -> void:
 		return
 	if _state == "btn_states":
 		_btn_states()
-		return
-	if _state == "roll":
-		var bg := ColorRect.new()
-		bg.color = Pal.VOID
-		bg.size = Vector2(1920, 1080)
-		add_child(bg)
-		var r := CreditsRoll.new()
-		r.set("_y", 240.0)  # zrzut w trakcie przewijania
-		add_child(r)
 		return
 	add_child(MAIN.instantiate())
 	_after.call_deferred()
