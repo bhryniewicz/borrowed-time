@@ -16,7 +16,7 @@ const SKETCH_PANEL_X := 1401.0
 const DIM := 0.60
 const DIM_IN_S := 0.15
 const DIM_OUT_S := 0.20
-const RM_S := 1.2
+const RM_S := 1.1
 const RM_FADE_S := 0.15
 const SND_PEAK_S := 0.30  # kulminacja plików reel_bonus_win_* (README audio)
 const SND_LATE_S := 0.25
@@ -235,7 +235,7 @@ func _setup_light() -> void:
 	var hot: Color = Pal.BONE if _sym == SCHEMATIC else main
 	_big.light_colors = {"halo": main, "rays": main, "dense": hot, "core": hot, "spark": main, "title": main}
 	_big.rays_dense = Vector3(1.0, 4.0, 1.0) if _sym == SCHEMATIC else Vector3(0.0, 0.0, 1.0)
-	_big.rays_wide = Vector3(0.35, -3.0, 0.75) if _sym in [SCHEMATIC, "big_sand"] else Vector3(0.0, 0.0, 1.0)
+	_big.rays_wide = Vector3(0.35, -3.0, 0.75) if _sym == SCHEMATIC else Vector3(0.0, 0.0, 1.0)
 	_big.light_a = Vector3(0.45, 1.0, 0.18) if _sym == SCHEMATIC else Vector3(0.40, 0.30, 0.0)
 	_big.blast_colors = {"spike": Pal.BONE, "spike2": Pal.BONE_SHADE, "outline": Pal.INK, "ring": Pal.BONE,
 		"chip": Pal.ASH_LIGHT, "chip2": Pal.INK, "bg0": Pal.BONE, "bg1": Pal.VOID_DEEP, "lines0": Pal.INK,

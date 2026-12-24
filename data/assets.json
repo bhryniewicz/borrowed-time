@@ -1890,7 +1890,7 @@
       "events": {
         "hit": 19,
         "out": 66,
-        "still": 34
+        "still": 58
       },
       "spriteframes": "assets/anim/reels_drum_prize/jackpot.tres",
       "animations": [
@@ -24478,7 +24478,7 @@
       ],
       "hit_frame": 1,
       "gore": "none",
-      "spriteframes": "assets/anim/reels_prize_v2/reels_prize_v2_schematic.tres",
+      "spriteframes": "assets/anim/reels_prize_v2/reels_prize_v2_arrive.tres",
       "animations": [
         "arrive"
       ],

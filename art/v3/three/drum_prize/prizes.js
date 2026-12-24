@@ -143,7 +143,7 @@ function sand() {
   const scene = new THREE.Scene(), T = { hit: 1.06, out: 1.4, end: 1.6 };
   const PY = 122, piv = grp(scene, 0, PY), w = M.watch(piv), all = grp(piv);
   const links = M.chain(all, 14), arc = grp(w.g), r = rng(9);
-  const trail = [...Array(3)].map((_, i) => add(w.g, new THREE.RingGeometry(9 + i * 3.4, 10.6 + i * 3.4, 40, 1, 0, 2.2), mat(['r', 'R', 'D'][i], K.FX, { flat: true }), 0, 0, 6));
+  const trail = [...Array(3)].map((_, i) => add(w.g, new THREE.RingGeometry(9 + i * 3.4, 10.6 + i * 3.4, 40, 1, 0, 1.2 + i * 0.25), mat(['D', 'r', 'R'][i], K.FX, { flat: true }), 0, 0, 6));
   const st = star(w.g), st2 = star(w.g), rg = ring(scene, 'B', 0.5), rg2 = ring(scene, 'F', 0.5);
   const bits = new Drops(scene, null, [...Array(44)].map((_, i) => { const a = i / 44 * 6.2832; const s = 90 + r() * 120; return { p: [Math.cos(a) * 34, Math.sin(a) * 34, 8],
     v: [Math.cos(a) * s, Math.sin(a) * s, 0], t0: T.hit, r: 0.9 + r(), life: 0.25 + r() * 0.25, m: mat('BbFR'[i % 4], K.FX, { flat: true }) }; }), { g: 60, geo: box(1.8, 1.8, 1.8, 0.1) });
@@ -157,7 +157,7 @@ function sand() {
     const k = seg(t, 0.16, T.hit), back = 1.1 * k * k * k * 6.2832 * 5;  // wskazówki cofają się coraz szybciej
     w.hands[1].rotation.z = back; w.hands[0].rotation.z = 2.18 + back / 5 * 0.861; w.hands[2].rotation.z = 0.9 + back * 1.7;
     if (b >= 0) { w.hands.forEach((h, i) => { h.rotation.z = wob(b, 9, 14) * 0.5 * (i + 1); }); }
-    trail.forEach((q, i) => { q.visible = k > 0.45 + i * 0.12 && b < 0; q.rotation.z = back + i * 0.9 - 2.2; });
+    trail.forEach((q, i) => { q.visible = k > 0.55 && b < 0; q.rotation.z = back + 1.57 - 1.2 - i * 0.25; });
     // łańcuch spada z góry ekranu, na końcu zostaje porwany w górę
     links.forEach((l, i) => { const a = seg(t, 0.0, 0.10); l.position.y = -PY + 50 + i * 6.2 + (1 - outC(a)) * 110 + inC(u) * 130; l.visible = true; });
     const s = u <= 0 ? 1 : u < 0.3 ? 1 + 0.1 * u / 0.3 : 1.1 * (1 - ((u - 0.3) / 0.7) ** 2) + 0.001;
@@ -243,7 +243,9 @@ function jackpot() {
     rays.forEach((a, i) => { a.rotation.z = i * 0.785 + (i % 2 ? 0 : 1.57); });
     return e; });
   const cone = [mat('r', K.FX, { flat: true, dither: 0.5 }), mat('D', K.FX, { flat: true, dither: 0.5 })];
-  const fan = grp(scene, 0, 2, -60), spokes = [...Array(16)].map((_, i) => { const s = new THREE.Shape(); s.moveTo(-1, 20); s.lineTo(1, 20); s.lineTo(i % 2 ? 7 : 12, 150); s.lineTo(i % 2 ? -7 : -12, 150);
+  const fan = grp(scene, 0, 2, -60), spokes = [...Array(16)].map((_, i) => { const s = new THREE.Shape(), w = i % 2 ? 7 : 11;
+    const an = i / 16 * 6.2832 - 0.3, L = Math.min(100 / Math.max(Math.abs(Math.sin(an)), 0.01), 72 / Math.max(Math.abs(Math.cos(an)), 0.01));
+    s.moveTo(-1, 20); s.lineTo(1, 20); s.lineTo(w * L / 130, L); s.lineTo(-w * L / 130, L);
     const q = add(fan, new THREE.ShapeGeometry(s), cone[i % 2], 0, 0, -i * 0.1); q.rotation.z = i / 16 * 6.2832; return q; });
   const red = mat(K.RED), burst = [];
   burst.push(...jets(r, 20, T.hit, 12, (i) => [i / 10, 165 + r() * 80], [0, 0, -14], 0.4));
@@ -271,8 +273,8 @@ function jackpot() {
     eyes.forEach((e) => { K.setColor(e.material, dark ? 'S' : null); e.scale.setScalar(dark ? 1.4 : lit ? 3.6 + Math.sin(t * 30) * 0.4 : 2.3); });
     const ga = t - (T.hit - 0.1);
     glare.forEach((e, i) => { const k = ga < 0 ? 0 : Math.max(1.5 * Math.sin(seg(ga, 0, 0.32) * Math.PI), 0); e.visible = k > 0.05; e.scale.setScalar(k + 0.001); e.rotation.z = ga * 0.5 * (i ? 1 : -1); });
-    fan.visible = hit && t < T.out; fan.rotation.z = -b * 0.35;
-    spokes.forEach((q, i) => { const k = backOut(seg(b, 0, 0.16)) * (1 - 0.35 * seg(b, 0.3, 0.9)) * (1 - seg(t, 1.95, T.out)); q.scale.set(k * (0.75 + 0.25 * Math.sin(t * 8 + i * 1.7)) + 0.001, 0.6 + 0.4 * k, 1); });
+    fan.visible = hit && t < T.out; fan.rotation.z = -b * 0.2;
+    spokes.forEach((q, i) => { const k = backOut(seg(b, 0, 0.16)) * (1 - 0.35 * seg(b, 0.3, 0.9)) * (1 - seg(t, 1.95, T.out)); q.scale.set(k * (0.75 + 0.25 * Math.sin(t * 8 + i * 1.7)) + 0.001, 0.7 + 0.3 * k, 1); });
     [rg, rg2].forEach((q, i) => { const e = seg(b, i * 0.06, 0.4 + i * 0.05); q.visible = e > 0 && e < 1; q.scale.setScalar(30 + 60 * outC(e)); q.position.z = -30; });
     const s = inC(u);
     dB.at(t, s); dR.at(t, s); dK.at(t, s);

@@ -60,8 +60,8 @@ const WARM := Color(1.0, 0.56, 0.30)  # światło wnętrza (warstwa ADD, nie kol
 const ICON_ID := "reel_drum_%s"
 ## zasób → `sym` nagrody z danych: symbol i dźwięk nagrody zastępczej schematu
 const RES_SYM := {"blood": "big_blood", "souls": "big_souls", "sand": "big_sand"}
-## symbol żetonu i slot licznika (te same co w ReelHud)
-const TOKEN_SYM := {"blood": &"reel_sym_blood", "souls": &"reel_sym_soul", "sand": &"reel_sym_hourglass"}
+## symbol żetonu (Czas – zegarek z bębna, bez klepsydry) i slot licznika (jak w ReelHud)
+const TOKEN_SYM := {"blood": &"reel_sym_blood", "souls": &"reel_sym_soul", "sand": &"reel_drum_big_sand"}
 const RES_SLOT := {"blood": "cur_blood", "souls": "cur_souls", "sand": "timer"}
 const SCHEMATIC := "schematic"
 
@@ -478,7 +478,7 @@ func _do_show() -> void:
 	_mat.set_shader_parameter(&"sweep", -2.0 if rm else remap(_t, 0.15, 0.75, -1.0, 1.2))
 	var rare := is_rare(_won())
 	if prize != null and prize.prepared():
-		if rm or _t >= SHOW_PRIZE_S:
+		if _t >= (ReelBonusTime.RM_BANNER_S if rm else SHOW_PRIZE_S):
 			_turn = float(_slot)
 			_pz = 0.0
 			_next(St.PRIZE)

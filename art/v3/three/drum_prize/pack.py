@@ -88,7 +88,7 @@ def main():
         assert (np.asarray(Image.open(ROOT / png).convert("RGBA"))[sheet < HOLE] == LUT[sheet[sheet < HOLE]]).all()
         tres(k, n, png)
         ev = {e: round(v * FPS) for e, v in T.items() if e != "end"}
-        still = {"jackpot": ev["hit"] + 15, "schematic": ev.get("hold", 0), "big_souls": 0}.get(k, 0)
+        still = {"jackpot": ev["out"] - 8, "schematic": ev.get("hold", 0), "big_souls": 0}.get(k, 0)
         rows.append({"id": f"reel_drum_prize_{k}", "file": png, "category": "Animacje", "size": [W, H],
                      "anchor": [W // 2, H // 2], "scale": PX, "frames": n, "fps": FPS, "loop": False,
                      "hit_frame": ev["hit"], "gore": GORE.get(k, "none"), "events": {**ev, "still": still},
