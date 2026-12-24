@@ -1,12 +1,12 @@
 # Petla pietra (24.12.2026, FALA 1 – sama logika, za flaga phase.enabled; domyslnie wylaczona). Pietro = depth
-# (nazwa „floor” to siatka Maszyn). Kolejnosc fal pietra: data/floors.json (DB.floors.plans), liczby: balance.json → phase.
+# (nazwa „floor” to siatka Maszyn). Plany fal: data/floors.json (DB.floors.plans), liczby: balance.json → phase.
 # Fazy: PREP_START -(odliczanie | start_wave)-> WAVE -(sala pusta)-> BREAK | HORDE_READY; BREAK -(odliczanie |
 #   start_wave)-> WAVE; HORDE_READY -(start_horde, bez limitu czasu fazy)-> HORDE -(boss padl i sala pusta)-> OFFER
 #   -(stay_floor)-> BREAK | -(descend_floor)-> pietro nizej (PREP_START). Bez oferty (limit descend_offers_max, ostatnie
 #   pietro) horda przechodzi od razu do nastepnego wpisu. Koniec planu: tylko zejscie; na ostatnim pietrze won = true
 #   -> LifeSystem konczy bieg wygrana.
-# Czas pietra losuje strumien Rng phase i wpisuje do Run.sand_ticks (reszta z poprzedniego pietra przepada); leci w kazdej
-#   fazie, stoi tylko na OFFER (phase.decision_pauses, pauza phase_offer). Przegrana = zwykle sand_out.
+# Czas pietra losuje strumien Rng phase i wpisuje do Run.sand_ticks (reszta z poprzedniego pietra przepada);
+#   leci w kazdej fazie, stoi tylko na OFFER (phase.decision_pauses, pauza phase_offer). Przegrana = zwykle sand_out.
 # Naplyw: co spawn_every_s wychodzi spawn_batch ofiar; bez wolnego pierscienia CZEKAJA w queue (nic nie przepada).
 # Boss: zwykla ofiara z polem boss, hp trzyma ten system. Kazdy cykl Maszyny zabiera phase.boss.hit i boss wraca na
 #   pierscien (boss_out czeka na wolny); ostatni cios rozlicza go jak kazda ofiare.
@@ -201,6 +201,13 @@ func actions() -> Array[Dictionary]:
 	out.append(_action(ACTION_START_WAVE, phase == PREP_START or phase == BREAK, WHY_WRONG_PHASE))
 	out.append(_action(ACTION_START_HORDE, phase == HORDE_READY, WHY_WRONG_PHASE))
 	return out
+
+
+## Debug (kind debug): przeskok fazy – lista debug w GameAPI.
+func debug_action(ok: bool, why: StringName) -> Dictionary:
+	var a := _action(ACTION_DEBUG_SKIP, ok, why)
+	a["kind"] = GameAPI.KIND_DEBUG
+	return a
 
 
 ## Wykonuje akcje z listy (GameAPI.decide sprawdzil enabled).

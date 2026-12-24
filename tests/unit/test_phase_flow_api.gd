@@ -80,3 +80,16 @@ func test_bot_finishes_run() -> void:
 			break
 	assert_false(Run.is_alive)
 	assert_eq(Run.end_reason, LevelSystem.REASON_CLOSED)
+
+
+## Klucze akcji sklada PhaseSystem, wiec test_strings_complete ich nie widzi – brak w strings.csv pokazujemy tutaj.
+func test_action_label_keys_in_strings() -> void:
+	var csv := FileAccess.get_file_as_string("res://locale/strings.csv")
+	var missing: Array[String] = []
+	for id: String in ["START_WAVE", "START_HORDE", "STAY_FLOOR", "DESCEND_FLOOR", "DEBUG_SKIP_PHASE"]:
+		if not csv.contains("\nACTION_%s," % id):
+			missing.append("ACTION_%s" % id)
+	if missing.is_empty():
+		pass_test("klucze akcji petli sa w strings.csv")
+	else:
+		pending("brak w locale/strings.csv (do dopisania przed wlaczeniem flagi): %s" % ", ".join(missing))

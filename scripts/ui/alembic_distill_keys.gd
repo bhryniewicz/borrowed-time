@@ -53,6 +53,9 @@ func open() -> void:
 	for k in _keys:
 		k.on = true
 	_point(-1)
+	for i in _keys.size():  # kursor już stoi na tabliczce
+		if is_visible_in_tree() and Rect2(Vector2.ZERO, KEY_SIZE).has_point(_keys[i].get_local_mouse_position()):
+			_point(i)
 	AudioHub.play("stone_press", {"pitch": 1.2, "volume_db": -4.0})
 
 

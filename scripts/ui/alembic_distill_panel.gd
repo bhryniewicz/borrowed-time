@@ -1,12 +1,12 @@
 # AlembicDistillPanel – prawy panel na czas destylacji zamienia się w maszynę Alembiku (autor 24.12.2026): przejście w
 # języku wejścia w bonus (te same taśmy szczelin i kurtyny co ReelBonusMorph), ale w zieleni – shaders/alembic_morph.
-# Zostaje tylko zegar w swoim miejscu; waluty, wajcha, bębny, czaszka i zakładki znikają pod skórką
-# (`distill_panel_*`: ten sam szary mur co główny panel, w łuku kolba wyryta w płycie, wnęka na dwie
-# tabliczki i proste rury, w których płynie neonowa zieleń – AlembicDistillPipes; art/v3/three/alembic_distill/). Skórka zasłania cały panel i zatrzymuje mysz; elementy panelu chowane są z zewnątrz
-# (`visible`) i wracają przy powrocie. Bęben (AlembicDistillDrum) leży pod otworem skórki, jego rama – nad nią;
-# klawisze (AlembicDistillKeys) – w gniazdach. Przebieg: open() → `opened` → … → close() → `closed`.
-# `dismiss()` – ekran Alembiku zamknięto w połowie: panel sam wraca i zwalnia się. „Ogranicz ruch” – krótkie
-# przenikanie, bez kurtyny, drżenia i pulsu.
+# Zostaje tylko zegar w swoim miejscu; waluty, wajcha, bębny, czaszka i zakładki znikają pod skórką (`distill_panel_*`:
+# ten sam szary mur co główny panel, w łuku kolba wyryta w płycie, wnęka na dwie tabliczki i proste rury, w których
+# płynie neonowa zieleń – AlembicDistillPipes; art/v3/three/alembic_distill/). Skórka zasłania cały panel i zatrzymuje
+# mysz; elementy panelu chowane są z zewnątrz (`visible`) i wracają przy powrocie. Bęben (AlembicDistillDrum) leży pod
+# otworem skórki, jego rama – nad nią; klawisze (AlembicDistillKeys) – w gniazdach. Przebieg: open() → `opened` → … →
+# close() → `closed`. `dismiss()` – ekran Alembiku zamknięto w połowie: panel sam wraca i zwalnia się. „Ogranicz ruch” –
+# krótkie przenikanie, bez kurtyny, drżenia i pulsu.
 class_name AlembicDistillPanel
 extends Control
 

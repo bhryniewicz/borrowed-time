@@ -31688,8 +31688,8 @@
       "status": "placeholder",
       "source": "art/v3/three/alembic_distill (three.js) → pipes.js → pack_panel.py (24.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
-      "filter": "nearest",
-      "note": "Mapa rur dla shaders/alembic_pipes.gdshader (nie do oglądania): R, G = droga wzdłuż rury, B = w poprzek, A = rura / poświata."
+      "filter": "linear",
+      "note": "Mapa danych dla shaders/alembic_pipes.gdshader, nie obrazek (shader czyta ją Nearest): R, G = droga wzdłuż rury, B = w poprzek, A = rura / poświata."
     },
     {
       "id": "distill_key_take_idle",

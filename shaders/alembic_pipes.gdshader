@@ -61,8 +61,9 @@ void fragment() {
 		}
 		COLOR = vec4(c, 1.0);
 	} else {
+		float soft = max(front, clamp(1.0 - (s - pulse) / 40.0, 0.0, 1.0) * step(pulse, s));  // bez ostrej krawędzi na murze
 		float fall = m.a * 255.0 / 200.0;
-		float g = fall * power * (0.17 + 0.13 * (0.5 + 0.5 * sin((s - flow) / SLUG * TAU - 0.9)) + 0.20 * heat + 0.42 * front);
+		float g = fall * power * (0.17 + 0.13 * (0.5 + 0.5 * sin((s - flow) / SLUG * TAU - 0.9)) + 0.20 * heat + 0.42 * soft);
 		COLOR = vec4(light.rgb * vec3(0.72, 1.12, 0.74) * g, 0.0);
 	}
 }

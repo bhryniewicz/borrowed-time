@@ -968,3 +968,8 @@ UI_STAY_BLOOD,BLOOD,KRWI
 UI_STAY_SOUL,SOULS,DUSZ
 UI_STAY_SCRAP,SCRAP,ZŁOMU
 UI_STAY_CRYSTAL,CRYSTAL,NA KRYSZTAŁ
+ACTION_START_WAVE,Start the wave,Zacznij falę
+ACTION_START_HORDE,Call the horde,Wezwij hordę
+ACTION_STAY_FLOOR,Stay on this floor,Zostań na piętrze
+ACTION_DESCEND_FLOOR,Go down,Zejdź niżej
+ACTION_DEBUG_SKIP_PHASE,Skip phase (debug),Pomiń fazę (debug)

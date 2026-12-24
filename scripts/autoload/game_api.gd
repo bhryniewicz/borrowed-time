@@ -234,7 +234,7 @@ func available_actions() -> Array[Dictionary]:
 		out.append(_action(&"debug_add_crystals", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_ADD_CRYSTALS"))
 		out.append(_action(&"debug_buy_schematics", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_BUY_SCHEMATICS"))
 		if PhaseSystem.on():
-			out.append(_action(PhaseSystem.ACTION_DEBUG_SKIP, KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_SKIP_PHASE"))
+			out.append(Run.phase.debug_action(dbg_ok, dbg_why))
 		for c in range(1, DB.circle_count() + 1):
 			var cur := Meta.circle_unlocked == c
 			out.append(_action(&"debug_set_circle", KIND_DEBUG, {"circle": c}, {}, debug and not cur,
