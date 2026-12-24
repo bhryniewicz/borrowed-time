@@ -1,5 +1,6 @@
 # Sonda stanów zakładek (22.12.2026): najechania, aktywne, inna otwarta, zablokowane + przejazd kursora do filmu.
 # Użycie: godot … res://tests/scenes/panel_tab_hover_probe.tscn [--write-movie X.avi --fixed-fps 60] -- [--shots=<kat>]
+# `--news` – film: na wszystkich trzech czeka coś nowego (puls i ruch ikon), pod koniec kursor najeżdża na sklep.
 # `--clock` – zamiast zakładek kadry zegara panelu (zwykły, mało czasu, dopisany czas, pauza) w obu krojach.
 extends "res://tests/scenes/panel_tab_active_probe.gd"
 
@@ -13,6 +14,10 @@ func _run() -> void:
 	await _wait(1.0)
 	if "--clock" in OS.get_cmdline_user_args():
 		await _clock()
+		get_tree().quit()
+		return
+	if "--news" in OS.get_cmdline_user_args():
+		await _news_film()
 		get_tree().quit()
 		return
 	if _shots == "":
@@ -37,8 +42,19 @@ func _run() -> void:
 	tabs.set_process(false)
 	for id in IDS:
 		tabs.button(id).fresh = true
-	await _wait(0.1)
-	_shot("fresh")
+	for k: Array in [["fresh", 0.0], ["fresh_low", 0.5]]:  # szczyt i dołek pulsu
+		await _pulse_at(float(k[1]))
+		_shot(k[0])
+	for id in IDS:
+		_move(_center(id))
+		await _wait(0.2)
+		await _pulse_at(0.0)
+		_shot("fresh_hover_%s" % id)
+	_move(Vector2(700, 600))
+	Settings.reduce_motion = true
+	await _wait(0.2)
+	_shot("fresh_still")
+	Settings.reduce_motion = false
 	for id in IDS:
 		tabs.button(id).fresh = false
 	tabs.set_process(true)
@@ -47,6 +63,13 @@ func _run() -> void:
 		_move(Vector2(700, 600))
 		await _wait(1.6)
 		_shot("active_%s" % id)
+	tabs.set_process(false)  # cały panel: otwarty Alembik, w sklepie czeka nowy towar
+	tabs.button(&"shop").fresh = true
+	await _wait(0.1)
+	await _pulse_at(0.0)
+	_shot("panel_new_open")
+	tabs.button(&"shop").fresh = false
+	tabs.set_process(true)
 	tabs.close()
 	await _wait(1.4)
 	tabs.set_process(false)
@@ -55,6 +78,24 @@ func _run() -> void:
 	await _wait(0.3)
 	_shot("off")
 	get_tree().quit()
+
+
+## Ustawia puls poświaty wszystkich zakładek na część `part` okresu (0 – szczyt, 0.5 – dołek) i czeka na klatkę.
+func _pulse_at(part: float) -> void:
+	await get_tree().process_frame
+	for id in IDS:
+		_panel.tabs().button(id)._signal._t = float(TabSignal.PULSE_S[id]) * part
+	await RenderingServer.frame_post_draw
+
+
+func _news_film() -> void:
+	_move(Vector2(700, 600))
+	_panel.tabs().set_process(false)
+	for id in IDS:
+		_panel.tabs().button(id).fresh = true
+	await _frames(270)
+	_move(_center(&"shop"))
+	await _frames(90)
 
 
 ## [nazwa, sekundy, stan]

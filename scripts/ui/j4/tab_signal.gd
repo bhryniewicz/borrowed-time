@@ -6,16 +6,18 @@
 # (próbkowanie Nearest, kąty skokowe) – bez rozmycia i bez nowych tekstur. Wspólny zegar i fazy – zakładki nie ruszają
 # razem. Kiedy świeci – PanelTabs (`PanelTabButton.fresh`); OTWARTA zakładka (`open` w `place`): ten sam
 # kolor, ale bez ruchu i pulsu, poświata stale słaba (OPEN_GLOW).
-# 24.12.2026 (autor: otwarta i „czeka coś nowego” były identyczne): kolor ma tylko OTWARTA zakładka; gdy coś czeka,
-# ikona rusza się dalej, ale szara (`quiet`), a sygnałem jest czerwony kamień w rogu tabliczki (PanelTabButton).
+# 24.12.2026 (autor: otwarta i „czeka coś nowego” były identyczne) sygnałem był przez chwilę czerwony kamień w rogu
+# tabliczki, a ikona była szara. Autor: czerwone „do wyrzucenia… coś nowego powinno się świecić” – dziś ikona ma pełny
+# kolor i wyraźny puls poświaty (PULSE_LOW … 1) z ruchem, a otwartą odróżnia bezruch, słaba stała poświata, wciśnięta
+# płyta i kreska w rowku.
 # `hop()` – reakcja na zdobycz: ikona podskakuje i błyska (MASZYNY przy lądowaniu schematu, ReelBonusPrize).
-# Rysuje ikonę ZAMIAST przycisku (przycisk podaje teksturę i miejsce). „Ogranicz ruch” – stały kolor i poświata.
+# Rysuje ikonę ZAMIAST przycisku (przycisk podaje teksturę i miejsce). „Ogranicz ruch” – stały kolor i pełna poświata.
 class_name TabSignal
 extends Control
 
 const SHADER := preload("res://shaders/tab_signal.gdshader")
 const PAD := 12
-const PULSE_LOW := 0.45  # najciemniejszy punkt pulsu poświaty (część siły)
+const PULSE_LOW := 0.2  # najciemniejszy punkt pulsu poświaty (część siły)
 const OPEN_GLOW := 0.3  # stała poświata otwartej zakładki (część siły sygnału)
 const STEPS := 0.1  # skok siły – bez płynnego rozmywania koloru
 ## okres pulsu poświaty (s) – różny, żeby zakładki nie pulsowały razem
@@ -67,7 +69,6 @@ var _at := Vector2.ZERO
 var _t := 0.0
 var _hop := -1.0
 var _open := false  # otwarta zakładka – sam kolor
-var _quiet := false  # czeka coś nowego: ikona rusza się w swoich szarościach, bez barwy i poświaty
 var _mat := ShaderMaterial.new()
 
 
@@ -91,10 +92,9 @@ func hop() -> void:
 		_hop = 0.0
 
 
-## Ikona `tex` w miejscu `at` (układ przycisku); `open` – otwarta zakładka: kolor bez ruchu; `quiet` – sam ruch, bez
-## koloru i poświaty (czeka coś nowego – barwę niesie znacznik w rogu). Woła PanelTabButton._draw.
-func place(tex: Texture2D, at: Vector2, open := false, quiet := false) -> void:
-	_quiet = quiet and not open
+## Ikona `tex` w miejscu `at` (układ przycisku); `open` – otwarta zakładka: kolor bez ruchu.
+## Woła PanelTabButton._draw.
+func place(tex: Texture2D, at: Vector2, open := false) -> void:
 	if _open and not open:
 		_t = 0.0
 	_open = open
@@ -131,10 +131,8 @@ func _apply() -> void:
 	for i in 5:
 		_mat.set_shader_parameter([&"low", &"mid", &"high", &"top", &"halo"][i], ramp[i])
 	var k := snappedf(_power(), STEPS)
-	# worek stale w pełnym kolorze: piasek przygaszony do szarości ikony traciłby barwę
-	var amount := 1.0 if _open or tab == &"shop" else 0.5 + 0.5 * k
-	_mat.set_shader_parameter(&"amount", 0.0 if _quiet else amount)
-	_mat.set_shader_parameter(&"glow", 0.0 if _quiet else k)
+	_mat.set_shader_parameter(&"amount", 1.0)  # kolor stale pełny – pulsuje sama poświata
+	_mat.set_shader_parameter(&"glow", k)
 	_mat.set_shader_parameter(&"flash", snappedf(clampf(1.0 - _hop / FLASH_S, 0.0, 1.0), STEPS) if hopping() else 0.0)
 	var m := Vector4.ZERO if _open or Settings.reduce_motion or hopping() else motion(tab, _clock)
 	_mat.set_shader_parameter(&"angle", deg_to_rad(m.x))
@@ -175,7 +173,7 @@ static func motion(id: StringName, t: float) -> Vector4:
 	return Vector4.ZERO
 
 
-## Siła sygnału 0…1 (poświata; kolor ikony nie schodzi poniżej połowy).
+## Siła sygnału 0…1 (poświata).
 func _power() -> float:
 	if _open:
 		return OPEN_GLOW

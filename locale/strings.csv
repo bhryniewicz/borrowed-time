@@ -1,5 +1,5 @@
 key,en,pl
-HUD_SAND,SAND,PIASEK
+HUD_SAND,TIME,CZAS
 UI_BACK,BACK,WRÓĆ
 ACTION_NOOP,WAIT,CZEKAJ
 ACTION_DEBUG_END_LIFE,END JOB (DEBUG),ZAKOŃCZ ZLECENIE (DEBUG)
@@ -12,7 +12,7 @@ HUD_SCRAP,SCRAP,ZŁOM
 MACHINE_KEY_CHEST_NAME,KEY CHEST,SKRZYNIA KLUCZY
 MACHINE_KEY_CHEST_DESC,"One key fits, they guess: {p}% they walk out for Souls {mult}, the rest bleed for Blood {mult}.","Pasuje jeden klucz, oni zgadują: {p}% wychodzi za Dusze {mult}, reszta wykrwawia się za Krew {mult}."
 MACHINE_SAND_CAGE_NAME,SAND CAGE,KLATKA Z PIASKIEM
-MACHINE_SAND_CAGE_DESC,"Sand from the demon's glass buries them: always death, Blood {loot}.","Piasek z klepsydry demona ich zasypuje: zawsze śmierć, Krew {loot}."
+MACHINE_SAND_CAGE_DESC,"The demon's sand buries them alive: always death, Blood {loot}.","Piasek demona zasypuje ich po czubek głowy: zawsze śmierć, Krew {loot}."
 MACHINE_GLASS_WALK_NAME,GLASS PATH,SZKLANA ŚCIEŻKA
 MACHINE_GLASS_WALK_DESC,"They walk the glass, ringing at every step: always live, Souls {loot}.","Idą po szkle i dzwonią przy każdym kroku: zawsze przeżywają, Dusze {loot}."
 WEIGHT_CONTRITE,CONTRITE,SKRUSZONY
@@ -26,7 +26,7 @@ ACTION_CLOSE_SCREEN,CLOSE,ZAMKNIJ
 ACTION_BUILD_MACHINE,BUILD,ZBUDUJ
 ACTION_DISMANTLE,DISMANTLE,ROZBIERZ
 ACTION_PLACE_VICTIM,PLACE,POŁÓŻ
-WHY_NO_SAND,NO SAND,BRAK PIASKU
+WHY_NO_SAND,NO TIME,BRAK CZASU
 WHY_NO_SCRAP,MISSING SCRAP,BRAK ZŁOMU
 WHY_NO_BLOOD,NO BLOOD,BRAK KRWI
 WHY_NO_SOULS,NO SOULS,BRAK DUSZ
@@ -71,7 +71,7 @@ SCARS_BONUS_THREE_MACHINES,Three machines built,Trzy Maszyny zbudowane
 SCARS_BONUS_FINISHED,Job finished,Zlecenie wykonane
 DEMON_DEATH_1,That's it? My cat lasted longer.,To wszystko? Mój kot wytrzymał dłużej.
 DEMON_DEATH_2,Down you go. Up you come. Again.,W dół. W górę. Jeszcze raz.
-DEMON_DEATH_3,"The sand is patient. You, less so.",Piasek jest cierpliwy. Ty mniej.
+DEMON_DEATH_3,"Time is patient. You, less so.",Czas jest cierpliwy. Ty mniej.
 DEMON_DEATH_4,Dead again. You're getting good at it.,Znowu martwy. Zaczynasz być w tym dobry.
 DEMON_DEATH_5,Every share is a lesson. Most of mine paid dividends.,Każdy udział to lekcja. Moje głównie wypłacały dywidendy.
 PERK_SAND_RESERVE_NAME,TIME RESERVE,ZAPAS CZASU
@@ -170,7 +170,7 @@ CRYSTAL_GARNET_NAME,GARNET,GRANAT
 CRYSTAL_ONYX_NAME,ONYX,ONYKS
 CRYSTAL_OPAL_NAME,OPAL,OPAL
 CRYSTAL_QUARTZ_VERDICT_DESC,Verdict: work time {cyc}.,Wyrok: czas pracy {cyc}.
-CRYSTAL_QUARTZ_PENANCE_DESC,Penance: every spared one gives +{sand} sand.,Pokuta: każdy ocalony daje +{sand} piasku.
+CRYSTAL_QUARTZ_PENANCE_DESC,Penance: every spared one gives +{sand} on the clock.,Pokuta: każdy ocalony daje +{sand} na zegarku.
 CRYSTAL_QUARTZ_TRIAL_DESC,Trial: +{pts} pts to survive.,Próba: +{pts} pkt do przeżycia.
 CRYSTAL_GARNET_VERDICT_DESC,Verdict: +{vloot}% Blood.,Wyrok: +{vloot}% Krwi.
 CRYSTAL_GARNET_PENANCE_DESC,Penance: +{ploot}% Souls.,Pokuta: +{ploot}% Dusz.
@@ -186,7 +186,7 @@ CRYSTAL_AMETHYST_VERDICT_DESC,"Verdict: +{loot}% Blood, work time {cyc}.","Wyrok
 CRYSTAL_AMETHYST_PENANCE_DESC,"Penance: +{loot}% Souls, work time {cyc}.","Pokuta: +{loot}% Dusz, czas pracy {cyc}."
 CRYSTAL_AMETHYST_TRIAL_DESC,"Trial: +{loot}% Blood or Souls, work time {cyc}.","Próba: +{loot}% Krwi albo Dusz, czas pracy {cyc}."
 COUNTER_DISCOUNT_NAME,BLEED OUT,UPUST
-COUNTER_DISCOUNT_DESC,+{sand} sand for {pct}% of your blood (at least {min}); +{step}% each time.,+{sand} piasku za {pct}% twojej Krwi (min. {min}); +{step}% za każdym razem.
+COUNTER_DISCOUNT_DESC,+{sand} on the clock for {pct}% of your blood (at least {min}); +{step}% each time.,+{sand} na zegarku za {pct}% twojej Krwi (min. {min}); +{step}% za każdym razem.
 COUNTER_DISCOUNT_SAY,Bleed a little. Live a little.,Upuść trochę. Pożyj trochę.
 COUNTER_CROWD_NAME,FORGE A RING,WYKUJ PIERŚCIEŃ
 COUNTER_CROWD_DESC,"Crowd: one more ring in the wall and faster waves, but every Damned is worth less.","Tłum: jeden pierścień więcej w ścianie i szybsze fale, ale każdy Potępiony jest wart mniej."
@@ -198,7 +198,7 @@ COUNTER_FLOOR_SLOT_NAME,+1 SLOT,+1 MIEJSCE
 COUNTER_FLOOR_SLOT_DESC,"One more spot for a machine on the floor. {cost} blood, each next one {mult}; up to {max} spots.","Jeszcze jedno miejsce na Maszynę na posadzce. {cost} Krwi, każde kolejne {mult}; do {max} miejsc."
 COUNTER_FLOOR_SLOT_SAY,Room for more. There is always room for more.,Miejsce na więcej. Zawsze jest miejsce na więcej.
 COUNTER_BLOODLETTING_NAME,BLOODLETTING,PUSZCZANIE KRWI
-COUNTER_BLOODLETTING_DESC,"Sand falls {pct}% slower until you die. {cost} blood, each next {mult}; up to {max} times.","Piasek spada o {pct}% wolniej do śmierci. {cost} Krwi, każde kolejne {mult}; do {max} razy."
+COUNTER_BLOODLETTING_DESC,"Your watch runs {pct}% slower until you die. {cost} blood, each next {mult}; up to {max} times.","Zegarek chodzi {pct}% wolniej do śmierci. {cost} Krwi, każde kolejne {mult}; do {max} razy."
 COUNTER_BLOODLETTING_SAY,A little blood buys a little time.,Trochę krwi kupuje trochę czasu.
 UI_BACK_TO_CELLAR,BACK TO THE CELLAR,WRÓĆ DO PIWNICY
 MACHINE_IRON_MAIDEN_NAME,IRON MAIDEN,ŻELAZNA PANNA
@@ -212,18 +212,18 @@ MACHINE_NEEDLE_CHAIR_NAME,NEEDLE CHAIR,KRZESŁO IGIEŁ
 MACHINE_NEEDLE_CHAIR_DESC,"Every needle a confession: always live, Souls {loot}, +{bonus}% loot.","Każda igła to spowiedź: zawsze przeżywają, Dusze {loot}, +{bonus}% łupu."
 MACHINE_CAGE_OF_SHAME_NAME,CAGE OF SHAME,KLATKA WSTYDU
 MACHINE_CAGE_OF_SHAME_DESC,"Shames {n} at once: always live, Souls {loot}.","Zawstydza {n} naraz: zawsze przeżywają, Dusze {loot}."
-MACHINE_CAGE_OF_SHAME_RULE,After each turn the sand falls {slow}% slower for {s}.,Po każdym cyklu piasek sypie się {slow}% wolniej przez {s}.
+MACHINE_CAGE_OF_SHAME_RULE,After each turn your watch runs {slow}% slower for {s}.,Po każdym cyklu zegarek chodzi {slow}% wolniej przez {s}.
 MACHINE_BREATH_CHAMBER_NAME,BREATH CHAMBER,KOMORA ODDECHU
 MACHINE_BREATH_CHAMBER_DESC,"Holds {n} breaths at once: always live, Souls {loot}.","Wstrzymuje {n} oddechy naraz: zawsze przeżywają, Dusze {loot}."
 MACHINE_CLOCK_COLLAR_NAME,CLOCK COLLAR,OBROŻA Z ZEGAREM
 MACHINE_CLOCK_COLLAR_DESC,"Tick, tock: {p}% they live for Souls {mult}, the rest die for Blood {mult}.","Tik, tak: {p}% przeżywa za Dusze {mult}, reszta ginie za Krew {mult}."
 MACHINE_BLOOD_JAR_NAME,BLOOD JAR,SŁÓJ KRWI
 MACHINE_BLOOD_JAR_DESC,"Fills {n} at once: {p}% they live for Souls {mult}, the rest die for Blood {mult}.","Napełnia {n} naraz: {p}% przeżywa za Dusze {mult}, reszta ginie za Krew {mult}."
-MACHINE_BLOOD_JAR_RULE,{back}% of the time it bites back: they die for Blood and you lose {s} of sand.,"W {back}% przypadków odbija: ginie za Krew, a ty tracisz {s} piasku."
+MACHINE_BLOOD_JAR_RULE,{back}% of the time it bites back: they die for Blood and you lose {s} of time.,"W {back}% przypadków odbija: ginie za Krew, a ty tracisz {s} czasu."
 MACHINE_COIL_OF_FATE_NAME,COIL OF FATE,CEWKA LOSU
 MACHINE_COIL_OF_FATE_DESC,"Takes {n}: Souls {mult} for the living, Blood {mult} for the dead.","Bierze {n}: Dusze {mult} za żywych, Krew {mult} za martwych."
 MACHINE_COIL_OF_FATE_RULE,"Order decides: the first always dies, the second always lives, the third gets {p}% to live (with two, the second rolls).","Kolejność decyduje: pierwszy zawsze ginie, drugi zawsze żyje, trzeci ma {p}% na przeżycie (przy dwóch losuje drugi)."
-CHIP_SLOW_SAND,SLOW SAND,WOLNY PIASEK
+CHIP_SLOW_SAND,SLOW WATCH,WOLNY ZEGAREK
 ACTION_DEBUG_BUY_SCHEMATICS,ALL SCHEMATICS (DEBUG),WSZYSTKIE SCHEMATY (DEBUG)
 ACTION_SCHEMATICS_MARK_SEEN,SEEN,OBEJRZANE
 UI_SLOTS_PL_FMT,{n} SLOTS,{n} GNIAZDA
@@ -258,10 +258,10 @@ WHY_UNASSIGNED,NOT ON A MACHINE,NIE STOI PRZY MASZYNIE
 HELPER_EXECUTIONER_NAME,EXECUTIONER,KAT
 HELPER_EXECUTIONER_DESC,"Drags the next Damned into his Verdict or Trial: more Blood, worse odds, paid in Blood.","Wlecze kolejnego Potępionego do swojego Wyroku albo Próby: więcej Krwi, gorsze szanse, płacisz Krwią."
 HELPER_CONFESSOR_NAME,CONFESSOR,SPOWIEDNIK
-HELPER_CONFESSOR_DESC,"Leads the next Damned into his Penance or Trial: better odds, paid in sand.","Prowadzi kolejnego Potępionego do swojej Pokuty albo Próby: lepsze szanse, płacisz piaskiem."
+HELPER_CONFESSOR_DESC,"Leads the next Damned into his Penance or Trial: better odds, paid in your time.","Prowadzi kolejnego Potępionego do swojej Pokuty albo Próby: lepsze szanse, płacisz własnym czasem."
 UI_NO_MACHINE,NO MACHINE,BEZ MASZYNY
 UI_UPKEEP_BLOOD_FMT,-{n} BLOOD / {s}S,-{n} KRWI / {s}S
-UI_UPKEEP_SAND_FMT,-{t} SAND / {s}S,-{t} PIASKU / {s}S
+UI_UPKEEP_SAND_FMT,-{t} TIME / {s}S,-{t} CZASU / {s}S
 UI_HELPER_TRIAL_FMT,TRIAL {pts},PRÓBA {pts}
 UI_HELPER_BLOOD_FMT,BLOOD {pct}%,KREW {pct}%
 UI_HELPER_PTS_FMT,{pts} {name},{pts} {name}
@@ -384,7 +384,7 @@ CHAR_GAMBLER_MOTTO,The house always pays. Eventually.,Dom zawsze płaci. W końc
 CHAR_GAMBLER_DESC,Signed his contract on a coin toss. He bets on every Trial and is sure the next pull will pay.,"Umowę podpisał po rzucie monetą. Obstawia każdą Próbę i wierzy, że następne pociągnięcie zapłaci."
 CHAR_GAMBLER_STYLE,LUCK,SZCZĘŚCIE
 CHAR_GAMBLER_BOON,+{pts} pts chance to survive a Trial.,+{pts} pkt szansy na przeżycie Próby.
-CHAR_GAMBLER_BANE,Your sand falls {pct}% faster.,Twój piasek sypie się {pct}% szybciej.
+CHAR_GAMBLER_BANE,Your watch runs {pct}% faster.,Twój zegarek chodzi {pct}% szybciej.
 CHAR_GAMBLER_TRAIT_NAME,HOT STREAK,GORĄCA SERIA
 CHAR_GAMBLER_TRAIT,"{n} winning spins in a row start a Hot Streak: each next win pays more Blood and Souls, from {start} up to {max}. An empty spin ends it.","{n} wygrane zakręcenia z rzędu zaczynają Gorącą serię: każda kolejna wygrana daje więcej Krwi i Dusz, od {start} do {max}. Puste zakręcenie ją kończy."
 CHAR_GAMBLER_LOCKED_HINT,Joins the staff after enough jobs as the Penitent.,Dołącza po dość wielu zleceniach Pokutnika.
@@ -471,7 +471,7 @@ CHAR_PENITENT_BOON_DESC,Penance machines are cheaper to build.,Maszyny Pokuty ta
 CHAR_PENITENT_BANE_TITLE,Verdicts +{pct}% cost,Wyroki +{pct}% kosztu
 CHAR_PENITENT_BANE_DESC,Every death weighs on the purse.,Każda śmierć ciąży sakiewce.
 COUNTER_HOUR_VIAL_NAME,HOUR VIAL,FIOLKA GODZINY
-COUNTER_HOUR_VIAL_DESC,"Pours {sand} of sand back into the glass. {cost} blood, each next {mult}; up to {max} per job.","Dolewa {sand} piasku do szkła. {cost} Krwi, każda kolejna {mult}; do {max} na zlecenie."
+COUNTER_HOUR_VIAL_DESC,"Winds {sand} back onto your watch. {cost} blood, each next {mult}; up to {max} per job.","Dokłada {sand} na zegarku. {cost} Krwi, każda kolejna {mult}; do {max} na zlecenie."
 COUNTER_HOUR_VIAL_SAY,Bottled hours. Sip slowly.,Godziny w butelce. Pij powoli.
 COUNTER_FRENZY_NAME,FRENZY,SZAŁ
 COUNTER_FRENZY_DESC,One machine works {boost}% faster for {s}.,Jedna Maszyna pracuje {boost}% szybciej przez {s}.
@@ -486,7 +486,7 @@ COUNTER_PRESS_NAME,BLOOD PRESS,PRASA KRWI
 COUNTER_PRESS_DESC,"Press blood into {souls} souls. {cost} blood, each next {mult}.","Wyciśnij z krwi {souls} Dusz. {cost} Krwi, każda kolejna {mult}."
 COUNTER_PRESS_SAY,Squeeze harder. Something always comes out.,Ściśnij mocniej. Zawsze coś wycieknie.
 COUNTER_SOUL_WICK_NAME,SOUL WICK,KNOT DUSZY
-COUNTER_SOUL_WICK_DESC,"Burns {sand} of sand out of a soul. {cost} souls, each next {mult}; up to {max} per job.","Wypala {sand} piasku z duszy. {cost} Dusz, każdy kolejny {mult}; do {max} na zlecenie."
+COUNTER_SOUL_WICK_DESC,"Burns {sand} of time out of a soul. {cost} souls, each next {mult}; up to {max} per job.","Wypala {sand} czasu z duszy. {cost} Dusz, każdy kolejny {mult}; do {max} na zlecenie."
 COUNTER_SOUL_WICK_SAY,A soul burns longer than any candle.,Dusza pali się dłużej niż każda świeca.
 UI_CREDIT_TERM_BLOOD,{n} BLOOD,{n} KRWI
 UI_CREDIT_TERM_CRYSTAL,CRYSTAL ×{n},KRYSZTAŁ ×{n}
@@ -560,7 +560,7 @@ UI_GEAR_EMPTY_DESC,Things you buy in the shop are listed here.,Tu trafiają prze
 UI_GEAR_SCOPE_FLOOR,For this floor,Na to piętro
 UI_GEAR_SCOPE_LIFE,Until the job ends,Do końca zlecenia
 UI_GEAR_OWNED_FMT,You have {n} of {max},Masz {n} z {max}
-UI_GEAR_D_BLOODLETTING,Each one slows the sand by {pct}%.,Każde spowalnia piasek o {pct}%.
+UI_GEAR_D_BLOODLETTING,Each one slows your watch by {pct}%.,Każde spowalnia zegarek o {pct}%.
 UI_GEAR_D_GRACE,Trials: +{pts} pts to survive.,Próby: +{pts} pkt do przeżycia.
 UI_GEAR_D_FRENZY,One machine works {boost}% faster.,Jedna Maszyna pracuje {boost}% szybciej.
 UI_SHOP_EMPTY,THE SHELF IS EMPTY,PÓŁKA JEST PUSTA
@@ -581,7 +581,7 @@ HUD_REEL_FX_UNIT_SOULS,SOULS,DUSZ
 HUD_REEL_FX_UNIT_SURVIVOR,SURVIVOR,OCALONY
 HUD_REEL_FX_SHOUT_1_BLOOD,SLICE!,CIACH!
 HUD_REEL_FX_SHOUT_1_SOULS,GROAN,JĘK
-HUD_REEL_FX_SHOUT_1_SAND,A GRAIN,ZIARNKO
+HUD_REEL_FX_SHOUT_1_SAND,A TICK,CHWILKA
 HUD_REEL_FX_SHOUT_2_BLOOD,GUSH!,CHLUST!
 HUD_REEL_FX_SHOUT_2_SOULS,LAMENT,LAMENT
 HUD_REEL_FX_SHOUT_2_SAND,BREATHER,ODDECH
@@ -626,7 +626,7 @@ UI_CREST_CLOCKMAKER_DESC,"Charges with every spin. Pick a reel and turn it back 
 UI_CREST_GAMBLER_NAME,ALL IN,VA BANQUE
 UI_CREST_GAMBLER_DESC,"Charges with wins. Stake your last win: {p}% it pays again · otherwise it is taken back.","Ładuje się wygranymi. Postaw ostatnią wygraną: {p}% – wypłaca drugi raz · inaczej przepada."
 UI_CREST_PENITENT_NAME,ABSOLUTION,ROZGRZESZENIE
-UI_CREST_PENITENT_DESC,"Charges with Soul lines. If the next spin wins nothing, its cost flows back into the hourglass.","Ładuje się liniami Dusz. Gdy następny spin nic nie wygra, koszt wraca do klepsydry."
+UI_CREST_PENITENT_DESC,"Charges with Soul lines. If the next spin wins nothing, its cost goes back onto your watch.","Ładuje się liniami Dusz. Gdy następny spin nic nie wygra, koszt wraca na zegarek."
 UI_CREST_READY,READY,GOTOWE
 UI_CREST_CHARGE_FMT,{n} / {max},{n} / {max}
 UI_CREST_ARMED,ARMED · NEXT SPIN,UZBROJONA · NASTĘPNY SPIN
@@ -692,8 +692,8 @@ UI_CS_PENITENT_BANE_SUB,build cost,koszt budowy
 UI_CS_GAMBLER_BOON_VAL,+{pts} PTS,+{pts} PKT
 UI_CS_GAMBLER_BOON_LBL,TRIAL SURVIVAL,PRZEŻYCIE PRÓBY
 UI_CS_GAMBLER_BANE_VAL,+{pct}%,+{pct}%
-UI_CS_GAMBLER_BANE_LBL,SAND SPEED,TEMPO PIASKU
-UI_CS_GAMBLER_BANE_SUB,sand falls faster,sypie się szybciej
+UI_CS_GAMBLER_BANE_LBL,WATCH SPEED,TEMPO ZEGARKA
+UI_CS_GAMBLER_BANE_SUB,watch runs faster,chodzi szybciej
 UI_CS_CLOCKMAKER_BOON_VAL,+1,+1
 UI_CS_CLOCKMAKER_BOON_LBL,EXECUTIONER,KAT
 UI_CS_CLOCKMAKER_BOON_SUB,from the start,od startu
@@ -806,7 +806,7 @@ UI_PERK_PICK_DOC_FMT,BENEFIT 7-{n},BENEFIT 7-{n}
 UI_PERK_PICK_NEW,NEW PERK,NOWY PERK
 UI_PERK_PICK_UPGRADE,UPGRADE,ULEPSZENIE
 UI_PERK_PICK_LEVEL_FMT,LEVEL {n},POZIOM {n}
-UI_PERK_PICK_DEMO_SAND,sand at the start of a job,piasku na start zlecenia
+UI_PERK_PICK_DEMO_SAND,time at the start of a job,czasu na start zlecenia
 UI_MACHINES_FLOOR,CELLAR SLOTS,GNIAZDA PIWNICY
 UI_MACHINES_FREE_FMT,FREE {n} / {total},WOLNE {n} / {total}
 UI_MACHINES_SLOT_FREE,Free slot · pick a machine below,Wolne gniazdo · wybierz Maszynę niżej
@@ -892,7 +892,7 @@ UI_SHARES_D_SCRAP_STASH,Approval for a little Scrap. Do not ask whose.,Zgoda na 
 UI_SHARES_D_SEAL,A wax seal joins the reels.,Na bębny wchodzi woskowa pieczęć.
 UI_SHARES_D_PENITENT,Applied on his own. Asked for the worst hours.,Zgłosił się sam. Poprosił o najgorsze godziny.
 UI_SHARES_D_ACID_VAT,Takes two at once and leaves no paperwork.,Bierze dwóch naraz i nie zostawia papierów.
-UI_SHARES_D_SAND_RESERVE,Approval for a little more sand at the start of a job.,Zgoda na trochę więcej piasku na początku zlecenia.
+UI_SHARES_D_SAND_RESERVE,Approval for a little more time at the start of a job.,Zgoda na trochę więcej czasu na początku zlecenia.
 UI_SHARES_D_CAGE_OF_SHAME,Hangs in plain sight. Everyone leaves it changed.,Wisi na widoku. Każdy wychodzi z niej odmieniony.
 UI_SHARES_D_ONYX,"A risky stone: it can pay triple, it can bite.","Kamień z ryzykiem: potrafi potroić łup, potrafi ugryźć."
 UI_SHARES_D_CIRCLE_2,A client one floor below. The bedrooms need clearing.,Klient piętro niżej. Do oczyszczenia są sypialnie.
@@ -968,6 +968,15 @@ UI_STAY_BLOOD,BLOOD,KRWI
 UI_STAY_SOUL,SOULS,DUSZ
 UI_STAY_SCRAP,SCRAP,ZŁOMU
 UI_STAY_CRYSTAL,CRYSTAL,NA KRYSZTAŁ
+UI_STAY_INFO_FMT,Floor {floor} · Wave {n} of {of},Piętro {floor} · Fala {n} z {of}
+UI_STAY_FLOOR_FMT,FLOOR {n},PIĘTRO {n}
+UI_STAY_NEXT_WAVE,NEXT WAVE,NASTĘPNA FALA
+UI_STAY_KIND_WAVE,REGULAR,ZWYKŁA
+UI_STAY_KIND_HORDE,HORDE,HORDA
+UI_STAY_DAMNED,DAMNED,POTĘPIENI
+UI_STAY_FLOOR_TIME,TIME DOWN THERE,CZAS NA DOLE
+UI_STAY_CHANCES,WAY DOWN,OKAZJA ZEJŚCIA
+UI_STAY_CHANCES_FMT,{n} of {of},{n} z {of}
 ACTION_START_WAVE,Start the wave,Zacznij falę
 ACTION_START_HORDE,Call the horde,Wezwij hordę
 ACTION_STAY_FLOOR,Stay on this floor,Zostań na piętrze

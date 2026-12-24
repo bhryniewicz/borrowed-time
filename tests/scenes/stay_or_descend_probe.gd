@@ -1,18 +1,15 @@
 # Sonda projektu „zostaję czy schodzę” (StayScreen) nad prawdziwą grą, na danych przykładowych – bez logiki pięter.
-# Gra ręczna: godot --path . res://tests/scenes/stay_or_descend_probe.tscn -- --variant=a
-# Opcje: [--variant=a|b] [--state=open|last|cleared] [--hover=0|1] – wskazany druk; [--pick=0|1] – stempel po chwili
+# Gra ręczna: godot --path . res://tests/scenes/stay_or_descend_probe.tscn -- --state=open
+# Opcje: [--state=open|horde|cleared] [--hover=0|1] – wskazany druk; [--pick=0|1] – stempel po chwili
 #   [--film] – kursor ogląda oba druki i klika „Schodzę”; [--time=<s>] – ile zostało; [--lang=pl|en] [--rm]
 # Bez --film i --hover: prawdziwa mysz i klawiatura, po decyzji ekran otwiera się od nowa.
 extends Node
 
-## DANE PRZYKŁADOWE (nie z gry).
+## DANE PRZYKŁADOWE (nie z gry) w kształcie PhaseOfferFlow.data().
 const MOCK := {
-	"floor_no": 1, "floor_name": "UI_FLOOR_ABYSS_NAME", "floor_photo": "level_photo_8_2", "wave": 4, "waves": 7,
-	"time_left": 160.0, "time_total": 360.0,
-	"next_wave": {"count": 14, "blood": 120, "soul": 45, "scrap": 30, "crystal": 25},
-	"have": {"blood": 340, "soul": 85, "scrap": 120, "crystal": 3},
-	"next": {"no": 2, "name": "UI_FLOOR_CRYPT_NAME", "photo": "level_photo_6_2", "rule": "UI_FLOOR_CRYPT_RULE",
-		"time_min": 240.0, "time_max": 420.0},
+	"floor_no": 1, "photo": "level_photo_1_1", "wave": 4, "waves": 7, "can_stay": true, "chance": 1, "chances": 2,
+	"next_wave": {"kind": "wave", "count": 14},
+	"next": {"no": 2, "photo": "level_photo_1_2", "time_min": 600.0, "time_max": 900.0},
 }
 const MAIN := preload("res://scenes/main/main.tscn")
 const LAYER := 50
@@ -21,7 +18,7 @@ const CURSOR_K := 9.0
 const START_S := 1.2
 const PAUSE := &"stay_mock"
 
-var _arg := {"variant": str(StayScreen.VARIANT), "state": "open", "hover": "-1", "pick": "-1", "lang": "pl"}
+var _arg := {"state": "open", "hover": "-1", "pick": "-1", "lang": "pl", "time": "160"}
 var _film := false
 var _screen := StayScreen.new()
 var _cursor: ProbeCursor
@@ -45,7 +42,6 @@ func _ready() -> void:
 	var over := CanvasLayer.new()
 	over.layer = LAYER
 	add_child(over)
-	_screen.variant = StringName(str(_arg["variant"]))
 	over.add_child(_screen)
 	_run.call_deferred()
 
@@ -56,9 +52,7 @@ func _run() -> void:
 		if l.get_script() != null and str((l.get_script() as Script).resource_path).ends_with("debug_overlay.gd"):
 			(l as Label).hide()
 	(get_tree().root.find_children("*", "FloorSign", true, false)[0] as Control).hide()
-	for c: String in ["blood", "soul", "scrap"]:
-		Run.earn(StringName({"soul": "souls"}.get(c, c)), int(MOCK["have"][c]), &"probe")
-	Run.sand_ticks = DB.balance.s_to_ticks(float(_data()["time_left"]) + START_S)
+	Run.sand_ticks = DB.balance.s_to_ticks(float(_arg["time"]) + START_S)
 	await _wait(START_S)
 	Hourglass.push_pause(PAUSE)
 	while true:
@@ -78,14 +72,11 @@ func _run() -> void:
 
 func _data() -> Dictionary:
 	var d := MOCK.duplicate(true)
-	d["chance"] = StringName(str(_arg["state"]))
-	if d["chance"] == &"cleared":
-		d["wave"] = d["waves"]
-	d["floor_name"] = tr(d["floor_name"])
-	for k: String in ["name", "rule"]:
-		d["next"][k] = tr(d["next"][k])
-	if _arg.has("time"):
-		d["time_left"] = float(_arg["time"])
+	match str(_arg["state"]):
+		"horde":
+			d["next_wave"]["kind"] = PhaseSystem.KIND_HORDE
+		"cleared":
+			d.merge({"wave": d["waves"], "can_stay": false}, true)
 	return d
 
 

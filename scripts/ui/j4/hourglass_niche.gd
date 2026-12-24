@@ -20,11 +20,11 @@ extends Control
 ## Krój czasu (24.12.2026, autor: „spróbuj na ten, co mamy w tytułach… Special”): true – maszynowy z druków
 ## (Special Elite), false – dawny pikselowy Silkscreen. Zmienna statyczna, żeby sonda mogła pokazać oba.
 static var typewriter := true
-const TYPE_SIZE := 46
-const TYPE_CELL := 28.0  # stałe pole cyfry (najszersza cyfra kroju ≈ 0,612 rozmiaru) – nic nie skacze przy zmianie
-const TYPE_COLON := 16.0
-const COLON_SIZE := 34  # dwukropek kroju jest ciężki – mniejszy, uniesiony na środek cyfr
-const COLON_UP := 6.0
+const TYPE_SIZE := 38  # autor 24.12: mniejszy, z oddechem od góry tabliczki
+const TYPE_CELL := 24.0  # stałe pole cyfry (najszersza cyfra kroju ≈ 0,612 rozmiaru) – nic nie skacze przy zmianie
+const TYPE_COLON := 13.0
+const COLON_SIZE := 28  # dwukropek kroju jest ciężki – mniejszy, uniesiony na środek cyfr
+const COLON_UP := 5.0
 const TYPE_CAP := 0.71  # wysokość cyfr Special Elite / rozmiar fontu
 const TYPE_OUTLINE := 4  # obrys `ink` (2 px z każdej strony)
 const TIMER_SIZE := 40

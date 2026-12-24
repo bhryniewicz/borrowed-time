@@ -120,8 +120,29 @@ func test_last_wave_leaves_only_the_way_down() -> void:
 	assert_true(FLOW.until(PhaseSystem.OFFER))
 	await wait_process_frames(2)
 	var s := _hud.offer.screen
-	assert_false(s.forms()[0].available())
-	assert_true(s.forms()[1].available())
+	assert_eq(s.options(), [StayScreen.DESCEND] as Array[StringName], "sama karta zejścia")
+	assert_eq(s.forms().size(), 1)
+	await _pick(s, 0)
+	assert_eq(Run.phase.depth, 2)
+	assert_true(_hud.sign_view.busy(), "od razu sztandar piętra")
+	assert_eq(GameAPI.overlay(), &"", "bez wyboru Paktu ani miejsca")
+
+
+func test_clock_stands_while_the_offer_is_open() -> void:
+	await _start()
+	assert_true(FLOW.until(PhaseSystem.OFFER))
+	await wait_process_frames(2)
+	assert_eq(_hud.offer.screen.state, ChoiceFullscreen.St.OPEN)
+	assert_true(Hourglass.is_paused_by(Hourglass.PAUSE_PHASE_OFFER))
+	var sand := Run.sand_ticks
+	GameAPI.advance(DB.balance.s_to_ticks(5.0))
+	await wait_process_frames(5)
+	assert_eq(Run.sand_ticks, sand, "piasek stoi")
+	assert_eq(Run.phase.phase, PhaseSystem.OFFER)
+	await _pick(_hud.offer.screen, 0)
+	assert_false(Hourglass.is_paused_by(Hourglass.PAUSE_PHASE_OFFER))
+	GameAPI.advance(DB.balance.s_to_ticks(1.0))
+	assert_lt(Run.sand_ticks, sand, "po wyborze znów leci")
 
 
 func test_reward_screen_picks_the_perk() -> void:

@@ -2,8 +2,8 @@
 # wyboru perka (ChoiceFullscreen + ChoiceOffers.perk) z `phase.reward.choices`, decyzja `pick_reward`.
 # „Co dalej?”: nakładka `phase_offer` (GameAPI.overlay) → StayScreen z danymi z `snapshot.run.phase.offer`,
 # po stemplu i zgaszeniu ekranu decyzja `stay_floor` / `descend_floor`. Zegar stoi, dopóki nakładka jest otwarta
-# (PhaseSystem). Czego logika nie podaje (spodziewany łup, nazwa i zasada piętra), tego na druku
-# nie ma. Piętro nosi nazwę Kręgu – jak na sztandarze przy wejściu (FloorSign).
+# (PhaseSystem). Czego logika nie podaje (spodziewany łup, nazwa i zasada piętra), tego na kartach nie ma.
+# Po zejściu od razu sztandar nowego piętra – bez wyboru miejsca (FloorChoiceScreen) i bez Paktów.
 class_name PhaseOfferFlow
 extends CanvasLayer
 
@@ -80,24 +80,13 @@ static func data(snap: Dictionary) -> Dictionary:
 	var p: Dictionary = snap.get("phase", {})
 	var o: Dictionary = p.get("offer", {})
 	var circle := int(snap.get("circle", 1))
-	var chance := &"open"
-	if not bool(o.get("can_stay", true)):
-		chance = &"cleared"
-	elif int(o.get("chance", 0)) >= int(o.get("chances", 0)):
-		chance = &"last"
-	var gems := 0
-	for n: Variant in (snap.get("crystals", {}) as Dictionary).values():
-		gems += int(n)
-	var place := LevelPaper.circle_name("UI_CIRCLE_TITLE_%d" % circle)
 	var depth := int(p.get("depth", 1))
 	var next := int(o.get("next_depth", depth + 1))
-	return {"floor_no": depth, "floor_name": place, "floor_photo": _photo(circle, depth),
-		"wave": int(p.get("wave", 0)), "waves": int(p.get("waves", 0)), "time_left": Hourglass.sand_s(),
-		"time_total": float(p.get("floor_time_s", 0.0)), "chance": chance, "next_wave": o.get("next_wave", {}),
-		"have": {"blood": int(snap.get("blood", 0)), "soul": int(snap.get("souls", 0)),
-			"scrap": int(snap.get("scrap", 0)), "crystal": gems},
-		"next": {"no": next, "name": place, "photo": _photo(circle, next),
-			"time_min": float(o.get("next_time_min_s", 0.0)), "time_max": float(o.get("next_time_max_s", 0.0))}}
+	return {"floor_no": depth, "photo": _photo(circle, depth), "wave": int(p.get("wave", 0)),
+		"waves": int(p.get("waves", 0)), "can_stay": bool(o.get("can_stay", true)) and not bool(o.get("final", false)),
+		"chance": int(o.get("chance", 0)), "chances": int(o.get("chances", 0)), "next_wave": o.get("next_wave", {}),
+		"next": {"no": next, "photo": _photo(circle, next), "time_min": float(o.get("next_time_min_s", 0.0)),
+			"time_max": float(o.get("next_time_max_s", 0.0))}}
 
 
 static func _photo(circle: int, depth: int) -> StringName:

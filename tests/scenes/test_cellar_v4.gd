@@ -612,15 +612,21 @@ func test_panel_tabs_active_state() -> void:
 	assert_true(tabs.button(&"machines").active)
 	assert_false(tabs.button(&"shop").active, "poprzednia zakładka traci stan aktywny")
 	assert_true(tabs.button(&"shop").dimmed)
-	# 24.12.2026 (autor): „czeka coś nowego” nie może wyglądać jak otwarta – znacznik w rogu, ikona bez koloru
+	# 24.12.2026 (autor): „czeka coś nowego” = świecąca ikona (bez czerwonego kamienia w rogu), otwarta – stały kolor
 	tabs.set_process(false)
 	for id: StringName in [&"machines", &"shop"]:
 		tabs.button(id).fresh = true
 	await get_tree().process_frame
 	await get_tree().process_frame
-	assert_true((tabs.button(&"shop").get_node(^"Stud") as Control).visible, "czeka – znacznik")
-	assert_false((tabs.button(&"machines").get_node(^"Stud") as Control).visible, "otwarta – bez znacznika")
-	assert_eq(tabs.button(&"shop").icon_id(false), &"panel_tab_shop_stone", "czeka – szara ikona jak w spoczynku")
+	for id: StringName in [&"machines", &"shop"]:
+		var sig := tabs.button(id)._signal
+		assert_null(tabs.button(id).get_node_or_null(^"Stud"), "bez znacznika w rogu (%s)" % id)
+		assert_true(sig.visible, "ikonę rysuje TabSignal (%s)" % id)
+		assert_eq(float(sig._mat.get_shader_parameter(&"amount")), 1.0, "ikona w kolorze (%s)" % id)
+		assert_eq(sig._tex, UiAssets.texture(StringName("panel_tab_%s" % id)), "zwykła ikona, nie szara (%s)" % id)
+	assert_false(tabs.button(&"shop")._signal._open, "czeka – ruch i puls")
+	assert_true(tabs.button(&"machines")._signal._open, "otwarta wygrywa – bez ruchu i pulsu")
+	assert_false(tabs.button(&"alembic")._signal.visible, "nic nie czeka – szara ikona spoczynku")
 	tabs.set_process(true)
 	tabs.button(&"machines").pressed.emit()  # klik w aktywną – zamyka
 	assert_eq(tabs.open_tab, &"", "klik w aktywną zakładkę ją zamyka")
@@ -781,6 +787,12 @@ func test_tab_signal_motion_and_active_look() -> void:
 	assert_eq(float(b._signal._mat.get_shader_parameter(&"angle")), 0.0, "bez kołysania")
 	assert_eq(float(b._signal._mat.get_shader_parameter(&"glow")), 1.0, "bez pulsu")
 	Settings.reduce_motion = was
+	var glows: Array[float] = []
+	for i in 90:
+		b._signal._process(1.0 / 30.0)
+		glows.append(float(b._signal._mat.get_shader_parameter(&"glow")))
+	assert_lt(float(glows.min()), TabSignal.OPEN_GLOW, "puls schodzi poniżej poświaty otwartej")
+	assert_eq(float(glows.max()), 1.0, "…i wraca do pełnej")
 	b.active = true
 	b.queue_redraw()
 	await wait_physics_frames(3)
