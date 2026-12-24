@@ -132,3 +132,32 @@ func test_reward_screen_picks_the_perk() -> void:
 	await _pick(_hud.offer.reward, 1)
 	assert_true(Run.perks.has(id))
 	assert_eq(Run.phase.phase, PhaseSystem.OFFER)
+
+
+func test_battle_reels_spin_on_the_lever() -> void:
+	await _start()
+	assert_true(FLOW.until(PhaseSystem.HORDE))
+	await wait_seconds(0.3)
+	var view := _cellar.find_child("BattleReels", true, false) as BattleReelView
+	var lever := view.get_parent().get_node("Lever") as ReelLever
+	var n := BattleReelSystem.charges_max()
+	assert_eq(view.charges(), n)
+	assert_has(BattleReelSystem.symbol_ids(), view.grid.symbol_at(0), "bębny pokazują symbole zaklęć")
+	assert_true(lever.pull(), "wajcha woła battle_pull")
+	assert_eq(Run.battle.charges, n - 1)
+	await wait_until(func() -> bool: return not view.grid.busy(), 4.0)
+	for i in Run.battle.grid.size():
+		assert_eq(view.grid.symbol_at(i), Run.battle.grid[i])
+
+
+func test_calls_name_the_spell_and_the_spare_time() -> void:
+	await _start()
+	_hud.calls.clear()
+	EventBus.emit(&"boss_clock_set", {"limit_s": 60.0, "surplus_s": 0.0, "bonus": 0})
+	assert_eq(_hud.calls.texts(), [] as Array[String], "bez nadwyżki nie ma karteczki")
+	EventBus.emit(&"boss_clock_set", {"limit_s": 60.0, "surplus_s": 5.0, "bonus": 7})
+	assert_eq(_hud.calls.texts(), ["+7 Krwi za zapas czasu"] as Array[String])
+	EventBus.emit(&"spell_cast", {"id": "mark", "count": 2, "applied": true, "duration_s": 10.0})
+	assert_eq(_hud.calls.texts().size(), 1, "nazwa dopiero po zatrzymaniu bębnów")
+	await wait_until(func() -> bool: return _hud.calls.texts().has("Piętno ×2"), 4.0)
+	assert_has(_hud.calls.texts(), "Piętno ×2")

@@ -19,8 +19,8 @@ const ENTER_STEPS: Array[int] = [-110, -60, -26, -8, 0]
 const STEP_S := 0.04
 const POLL_S := 0.2
 const BLINK_S := 0.6
-const GLOW_A := 0.42
-const GLOW_PULSE := 0.08
+const GLOW_A := 0.3
+const GLOW_PULSE := 0.06
 const GLOW_IN_S := 0.4
 const GLOW_STEP_S := 0.12  # skoki siły poświaty
 const PULSE_S := 2.4
@@ -35,6 +35,7 @@ var plaque := PhasePlaque.new()
 var boss := PhaseBossBar.new()
 var button: PlaqueButton
 var offer := PhaseOfferFlow.new()
+var calls := PhaseCalls.new()  # nazwy zaklęć automatu bitewnego, Krew za zapas czasu
 
 var _phase := &""
 var _t := 0.0  # od pokazania HUD-u
@@ -68,6 +69,7 @@ func _ready() -> void:
 	button.focus_mode = Control.FOCUS_NONE  # Enter obsługuje HUD
 	button.pressed.connect(start)
 	add_child(button)
+	add_child(calls)
 	add_child(offer)
 	resized.connect(_place)
 	_place()
@@ -108,6 +110,7 @@ func sync(snap: Dictionary, delta: float) -> void:
 		and not StringName(str(p.get("phase", ""))) in DECISIONS  # nie prześwituje pod „Co dalej?”
 	if not show_it:
 		visible = false
+		calls.clear()
 		return
 	if not visible:
 		visible = true
@@ -163,6 +166,8 @@ func _place() -> void:
 		dy = ENTER_STEPS[mini(int(_t / STEP_S), ENTER_STEPS.size() - 1)]
 	plaque.position = Vector2(roundf((size.x - PhasePlaque.SIZE.x) * 0.5), TOP + dy)
 	boss.position = Vector2(roundf((size.x - PhaseBossBar.SIZE.x) * 0.5), TOP + PhasePlaque.SIZE.y + BAR_GAP)
+	calls.size = Vector2(size.x, 0.0)
+	calls.position = Vector2(0.0, boss.position.y + PhaseBossBar.SIZE.y + BAR_GAP)
 	button.size = button.custom_minimum_size
 	button.position = (size - button.size - BUTTON_PAD).round()
 

@@ -3,16 +3,21 @@
 # Opcje: [--phase=prep_start|wave|break|horde_ready|horde|reward|offer] [--wave=<n>] – od której fali planu szukać fazy;
 #   [--depth=<n>] – piętro; [--machines=<n>] [--perks=<n>] [--lang=pl|en] [--rm] [--hover] – kursor na przycisku
 #   [--real] – plan i życie bossa z danych; bez tego krótkie fale (szybkie zrzuty) i boss na 5 trafień
-#   [--film] – ~20 s: start fali → przerwa → horda → „Co dalej?” → zejście
+#   [--spin] – w hordzie od razu kręci automatem bitewnym (wagi podkręcone, żeby trafiła się linia)
+#   [--film] – start fali → przerwa → horda z kręceniem → perk → „Co dalej?” → zejście
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
-const MACHINES: Array[String] = ["iron_maiden", "key_chest", "iron_maiden", "key_chest", "iron_maiden"]
+const MACHINE := "key_chest"  # na starcie odblokowana jest tylko ona
 const PLAN: Array[Dictionary] = [{"kind": "wave", "count": 4}, {"kind": "wave", "count": 4},
 	{"kind": "wave", "count": 3}, {"kind": "horde", "count": 4}, {"kind": "wave", "count": 4},
 	{"kind": "wave", "count": 4}, {"kind": "horde", "count": 5}]
-const FILM_PLAN: Array[Dictionary] = [{"kind": "wave", "count": 1}, {"kind": "horde", "count": 1},
-	{"kind": "wave", "count": 1}, {"kind": "wave", "count": 1}, {"kind": "horde", "count": 1}]
+const FILM_PLAN: Array[Dictionary] = [{"kind": "wave", "count": 1}, {"kind": "wave", "count": 1},
+	{"kind": "horde", "count": 1}, {"kind": "wave", "count": 1}, {"kind": "horde", "count": 1}]
+## Wagi do pokazu (bez --real): linia trafia się szybko.
+const SYMBOLS: Array[Dictionary] = [{"id": "bolt", "weight": 14, "spell": "bolt"},
+	{"id": "mark", "weight": 1, "spell": "mark"}, {"id": "frenzy", "weight": 1, "spell": "frenzy"},
+	{"id": "blood_rain", "weight": 4, "spell": "blood_rain"}, {"id": "overtime", "weight": 1, "spell": "overtime"}]
 const MAX_TICKS := 60000
 const REST := Vector2(1180, 700)
 const CURSOR_K := 7.0
@@ -45,12 +50,13 @@ func _setup() -> void:
 	var film := "--film" in _flags
 	if not "--real" in _flags:
 		DB.floors = {"plans": [FILM_PLAN if film else PLAN]}
-		over["phase.boss.mini_hp"] = 3 if film else 5
+		over["phase.boss.mini_hp"] = 7 if film else 5
+		over["battle_reels.symbols"] = SYMBOLS
 	GameAPI.start_life({"seed": 5, "overrides": over})
 	Run.earn(&"blood", 4000, &"probe")
 	Run.earn(&"souls", 4000, &"probe")
 	for i in int(_arg["machines"]):
-		GameAPI.decide({"id": "build_machine", "params": {"machine": MACHINES[i % MACHINES.size()]}})
+		GameAPI.decide({"id": "build_machine", "params": {"machine": MACHINE}})
 	for l: Node in get_tree().root.find_children("*", "Label", true, false):
 		if l.get_script() != null and str((l.get_script() as Script).resource_path).ends_with("debug_overlay.gd"):
 			(l as Label).hide()
@@ -61,6 +67,11 @@ func _setup() -> void:
 		_film()
 	else:
 		_skip_to(StringName(str(_arg["phase"])), int(_arg["wave"]), int(_arg["depth"]))
+		if "--spin" in _flags:
+			while not _hud.visible:  # sztandar piętra
+				await get_tree().process_frame
+			await _wait(0.6)
+			_lever().pull()
 		if "--hover" in _flags:
 			_target = _hud.button.get_global_rect().get_center()
 
@@ -86,9 +97,18 @@ func _skip_to(phase: StringName, wave: int, depth: int) -> void:
 func _film() -> void:
 	await _wait(3.9)
 	await _click_start()  # przygotowanie → fala 1
+	await _phase(PhaseSystem.BREAK)
+	await _wait(1.2)
+	await _click_start()
 	await _phase(PhaseSystem.HORDE_READY)
 	await _wait(1.4)
 	await _click_start()
+	_target = _lever().get_global_rect().get_center()
+	await _wait(1.2)
+	for i in 2:
+		_click()
+		await _wait(3.6)
+	_target = REST
 	await _phase(PhaseSystem.REWARD)
 	await _wait(0.9)
 	_target = _hud.offer.reward.forms()[1].get_global_rect().get_center() + Vector2(0, 250)
@@ -101,6 +121,10 @@ func _film() -> void:
 	_click()
 	await _wait(5.0)
 	get_tree().quit()
+
+
+func _lever() -> ReelLever:
+	return get_tree().root.find_child("Lever", true, false) as ReelLever
 
 
 func _click_start() -> void:

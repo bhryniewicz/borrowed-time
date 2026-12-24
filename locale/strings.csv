@@ -990,3 +990,11 @@ WHY_NO_CHARGE,NO CHARGE,BRAK ŁADUNKU
 WHY_LAST_MACHINE,YOUR LAST MACHINE,TO OSTATNIA MASZYNA
 WHY_WRONG_PHASE,NOT NOW,NIE TERAZ
 WHY_FLOOR_DONE,FLOOR CLEARED,PIĘTRO WYCZYSZCZONE
+UI_SPELL_BOLT_NAME,Bolt,Piorun
+UI_SPELL_MARK_NAME,Mark,Piętno
+UI_SPELL_FRENZY_NAME,Overdrive,Rozruch
+UI_SPELL_BLOOD_RAIN_NAME,Blood rain,Krwawy deszcz
+UI_SPELL_OVERTIME_NAME,Overtime,Nadgodziny
+UI_SPELL_BLAST_NAME,Blast,Wybuch
+UI_PHASE_SURPLUS_FMT,+{n} Blood for time left over,+{n} Krwi za zapas czasu
+UI_PHASE_CHARGES_FMT,Charges: {n}/{of}. Space spins the battle reels.,Ładunki: {n}/{of}. Spacja kręci automatem bitewnym.

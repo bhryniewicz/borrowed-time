@@ -124,6 +124,9 @@ func _make_reels() -> void:
 	_hot = ReelHotView.new()  # „Gorąca seria” (Hazardzista) – pod przyciemnieniem „prawie trafione” i pokazami
 	_hot.grid = _reels
 	add_child(_hot)
+	var battle := BattleReelView.new()  # automat bitewny pętli piętra (24.12.2026; poza trybem walki nic nie robi)
+	battle.grid = _reels
+	add_child(battle)
 	var near := ReelNearMiss.new()  # „prawie trafione” bonusu – nad bębnami i wajchą, pod okrzykami
 	near.grid = _reels
 	near.sfx = sfx

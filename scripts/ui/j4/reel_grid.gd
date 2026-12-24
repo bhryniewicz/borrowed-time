@@ -176,6 +176,20 @@ func _start_grid() -> Array:
 	return out
 
 
+## Automat bitewny (BattleReelView): inne symbole na taśmie, siatka spoczynku `g` (pusta – startowa).
+func show_symbols(ids: Array, g: Array) -> void:
+	_symbols.assign(ids)
+	for id: String in _symbols:
+		_load_sym(id)
+	_set_rest(g if g.size() == COLS * ROWS else _start_grid())
+	_redraw()
+
+
+## Zakręcenie do siatki `g` bez wygranych (linie i zaklęcia pokazuje BattleReelView).
+func spin_to(g: Array, spin_n: int) -> void:
+	_on_spun({"grid": g, "spin_n": spin_n})
+
+
 func _set_rest(g: Array) -> void:
 	for c in COLS:
 		_motion[c] = null
@@ -480,6 +494,11 @@ func skippable() -> bool:
 
 func accent(sym: String) -> Color:
 	return _accent.get(sym, Pal.BONE)
+
+
+## Symbol widoczny w polu `i` (kolumna stoi).
+func symbol_at(i: int) -> String:
+	return _cell_sym(i)
 
 
 func sym_texture(sym: String) -> Texture2D:

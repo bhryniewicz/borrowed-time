@@ -33548,6 +33548,74 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_phase_hud.py (24.12.2026 – ROBOCZE)"
+    },
+    {
+      "id": "reel_sym_mark",
+      "file": "assets/ui/reels/sym_seal.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "plik innego symbolu bębna (24.12.2026 – ZASTĘPCZE)",
+      "display_scale": 1,
+      "filter": "linear",
+      "accent": "scab",
+      "note": "Automat bitewny: Piętno – zastępczo pieczęć (sym_seal). Do narysowania."
+    },
+    {
+      "id": "reel_sym_frenzy",
+      "file": "assets/ui/reels/sym_key.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "plik innego symbolu bębna (24.12.2026 – ZASTĘPCZE)",
+      "display_scale": 1,
+      "filter": "linear",
+      "accent": "alarm",
+      "note": "Automat bitewny: Rozruch – zastępczo klucz (sym_key). Do narysowania."
+    },
+    {
+      "id": "reel_sym_blood_rain",
+      "file": "assets/ui/reels/sym_rain.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "plik innego symbolu bębna (24.12.2026 – ZASTĘPCZE)",
+      "display_scale": 1,
+      "filter": "linear",
+      "accent": "blood",
+      "note": "Automat bitewny: Krwawy deszcz – chmura z umiejętności Burza (sym_rain)."
+    },
+    {
+      "id": "reel_sym_blast",
+      "file": "assets/ui/reels/sym_skull.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "plik innego symbolu bębna (24.12.2026 – ZASTĘPCZE)",
+      "display_scale": 1,
+      "filter": "linear",
+      "accent": "bone",
+      "note": "Automat bitewny: Wybuch (waga 0) – zastępczo czaszka (sym_skull). Do narysowania."
     }
   ]
 }

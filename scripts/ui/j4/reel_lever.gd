@@ -185,13 +185,15 @@ func pull() -> bool:
 func _fire() -> void:
 	var a := _action()
 	if not a.is_empty() and bool(a.get("enabled", false)) and not busy:
-		GameAPI.decide({"id": ACTION, "params": a.get("params", {})})
+		GameAPI.decide({"id": a["id"], "params": a.get("params", {})})
 		pulled.emit()
 
 
+## Akcja wajchy: zwykłe pociągnięcie, w trybie walki pętli piętra – automat bitewny (24.12.2026).
 func _action() -> Dictionary:
+	var id := BattleReelSystem.ACTION_PULL if BattleReelSystem.active() else ACTION
 	for a: Dictionary in GameAPI.available_actions():
-		if StringName(str(a.get("id", ""))) == ACTION:
+		if StringName(str(a.get("id", ""))) == id:
 			return a
 	return {}
 
