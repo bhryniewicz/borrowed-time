@@ -257,7 +257,7 @@ func _hits(r: Rect2, placed: Array[Rect2]) -> bool:
 ## fade (Damned.play_walk). Ogranicz ruch – bez drogi.
 func walk(victim: Dictionary, from: Vector2, machine_id: int) -> void:
 	var v := view(machine_id)
-	if v == null or from == Vector2.INF or Settings.reduce_motion:
+	if v == null or from == Vector2.INF or Settings.reduce_motion or victim.has("boss"):  # boss: BossFigure stoi
 		return
 	var d := DAMNED.instantiate() as Damned
 	d.show_plaques = false

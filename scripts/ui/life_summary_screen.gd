@@ -128,6 +128,8 @@ func _ready() -> void:
 	_banner = ScreenBanner.attach(page, _banner_key())
 	_banner.modulate.a = 0.0
 	EventBus.screen_closed.connect(func(_p: Dictionary) -> void: _try_enter.call_deferred())
+	if BossEndStamp.playing != null:  # stempel po ostatnim bossie gra nad raportem
+		BossEndStamp.playing.finished.connect(_try_enter)
 	_try_enter()
 	ScreenFit.attach(page)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
@@ -148,7 +150,7 @@ func _banner_key() -> String:
 
 
 ## Wejście rusza, gdy nad ekranem nie stoi plansza odblokowania postaci: tło wyłania się z czerni, potem sztandar
-## i raport.
+## i raport. Tak samo czeka na stempel pokonanego bossa (BossEndStamp).
 func _try_enter() -> void:
 	if not _waiting or not is_inside_tree() or _covered():
 		return
@@ -163,7 +165,7 @@ func _try_enter() -> void:
 
 
 func _covered() -> bool:
-	return GameAPI.between_screen == GameAPI.SCREEN_CHARACTER_UNLOCK
+	return GameAPI.between_screen == GameAPI.SCREEN_CHARACTER_UNLOCK or BossEndStamp.playing != null
 
 
 func busy() -> bool:

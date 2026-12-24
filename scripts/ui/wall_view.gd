@@ -61,6 +61,7 @@ var _eligible: Dictionary = {}  # Z12: victim id → true (cele zaznaczonej Masz
 var _ring_count := -1
 var _tip: ChuteTip = null
 var _crowd_t := 0.0
+var _boss := BossFigure.new()  # pętla piętra: boss jako duża figura na polu, nie sprite przy pierścieniu
 var _forged := -1  # Z08: pierścień z `ring_forged` czekający na przebudowę (efekt po _build_rings)
 
 
@@ -84,6 +85,9 @@ func _ready() -> void:
 	_light.position = (_chute.position + Vector2(_chute.size.x * 0.5 - _light.size.x * 0.5, -40)).round()
 	add_child(_light)
 	_build_wave()
+	_boss.pressed.connect(func(id: int) -> void: victim_pressed.emit(id))
+	_boss.released.connect(func(id: int, gp: Vector2) -> void: victim_released.emit(id, gp))
+	add_child(_boss)  # pod ofiarami – te dochodzą później
 	EventBus.wave_fell.connect(_on_wave_fell)
 	EventBus.ring_forged.connect(func(p: Dictionary) -> void: _forged = int(p.get("index", -1)))
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: _reset())
@@ -142,6 +146,10 @@ func sync(chute: Dictionary, delta: float) -> void:
 			continue
 		var vid := int((v as Dictionary).get("id", -1))
 		seen[vid] = true
+		if (v as Dictionary).has("boss"):
+			_boss.on_ring(v)
+			_boss.selected = vid == _selected or _eligible.has(vid)
+			continue
 		var d: Damned = _victims.get(vid, null)
 		if d == null:
 			d = DAMNED.instantiate() as Damned
@@ -156,6 +164,8 @@ func sync(chute: Dictionary, delta: float) -> void:
 			d.set_victim(v)
 		d.position = Vector2(RING_X[i], VICTIM_FEET_Y)
 		d.selected = vid == _selected or _eligible.has(vid)
+	if _boss.victim_id >= 0 and not seen.has(_boss.victim_id):
+		_boss.release_ring()  # wszedł do Maszyny – figura stoi dalej
 	for vid: int in _victims.keys():
 		if not seen.has(vid):
 			(_victims[vid] as Node).queue_free()
@@ -281,12 +291,16 @@ func set_eligible(ids: Dictionary) -> void:
 
 ## Punkt stóp ofiary przy pierścieniu (start drogi do Maszyny) albo Vector2.INF.
 func victim_feet(victim_id: int) -> Vector2:
+	if victim_id >= 0 and victim_id == _boss.victim_id:
+		return _boss.position
 	var d: Damned = _victims.get(victim_id, null)
 	return d.position if d != null else Vector2.INF
 
 
 ## Dane ofiary przy pierścieniu (dla drogi do Maszyny).
 func victim_data(victim_id: int) -> Dictionary:
+	if victim_id >= 0 and victim_id == _boss.victim_id:
+		return _boss.data
 	var d: Damned = _victims.get(victim_id, null)
 	return d.victim if d != null else {}
 

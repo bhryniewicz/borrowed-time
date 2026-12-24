@@ -55,7 +55,8 @@ static func sample(n: int) -> Array[Dictionary]:
 	for id in SAMPLE_PERKS:
 		var p := PerkStrip.perk_item(DB.perk(id))
 		out.append({"id": p["id"], "icon_id": p["icon_id"], "name": TranslationServer.translate(p["name_key"]),
-			"desc": p["desc"], "count": 2 if id == SAMPLE_PERKS[1] else 1, "limit": 0, "scope": "life" if out.size() % 2 == 1 else "floor"})
+			"desc": p["desc"], "count": 2 if id == SAMPLE_PERKS[1] else 1, "limit": 0,
+			"scope": "life" if out.size() % 2 == 1 else "floor"})
 	return out.slice(0, n)
 
 

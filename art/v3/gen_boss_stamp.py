@@ -19,46 +19,47 @@ WEAR = 0.6
 CX = 700
 
 
+def at(x, y):
+    """Układ rysunku czaszki → płótno (cała wysokość piktogramu)."""
+    return CX + x * 1.32, 8 + (y + 62) * 1.0
+
+
 def both(a, pts, v=255):
     """Kształt i jego lustrzane odbicie."""
     for k in (-1, 1):
-        a.poly([(CX + k * x, y) for x, y in pts], v)
+        a.poly([at(k * x, y) for x, y in pts], v)
 
 
 def demon(a):
     c = s.curve
     # rogi: z boku czoła na zewnątrz i w górę, czubki do środka; karby u nasady
-    both(a, c((120, 158), (250, 190), (330, 120), (262, -62)) + c((262, -62), (440, 60), (420, 270), (176, 262)))
-    for x0, y0, x1, y1 in ((226, 118, 262, 268), (286, 92, 344, 236)):
-        a.line((CX + x0, y0), (CX + x1, y1), 15, 0)
-        a.line((CX - x0, y0), (CX - x1, y1), 15, 0)
+    both(a, c((110, 150), (240, 190), (312, 110), (236, -62)) + c((236, -62), (436, 50), (420, 280), (170, 270)))
+    for x0, y0, x1, y1 in ((222, 112, 250, 280), (276, 84, 330, 250)):
+        for k in (-1, 1):
+            a.line(at(k * x0, y0), at(k * x1, y1), 17, 0)
     # czaszka: sklepienie, skronie, kości policzkowe, szczęka
-    side = (c((0, 96), (120, 92), (196, 150), (196, 262)) + [(182, 306), (214, 352), (196, 420), (140, 452), (128, 520)])
-    a.poly([(CX + x, y) for x, y in side] + [(CX - x, y) for x, y in side[::-1]])
-    # brwi i oczodoły skośne, gniewne
-    both(a, [(34, 306), (62, 262), (164, 232), (170, 300), (138, 344), (62, 348)], 0)
-    both(a, [(82, 304), (128, 288), (120, 318), (94, 324)])  # źrenice-żar
-    a.poly([(CX, 160), (CX + 13, 216), (CX, 262), (CX - 13, 216)], 0)  # szczelina czoła
-    a.poly([(CX, 352), (CX + 36, 428), (CX + 9, 414), (CX, 428), (CX - 9, 414), (CX - 36, 428)], 0)  # nos
-    # zęby: równy rząd, kły dłuższe od reszty, pod spodem żuchwa
-    a.rect(CX - 128, 508, CX + 128, 524, 0)
-    for x in (-96, -56, -19, 19, 56, 96):
-        w, y = (22, 622) if abs(x) == 96 else (16, 574)
-        a.poly([(CX + x - w, 524), (CX + x + w, 524), (CX + x + w * 0.55, y - 14), (CX + x, y), (CX + x - w * 0.55, y - 14)])
-    both(a, [(150, 470), (178, 452), (168, 640), (96, 716), (0, 716), (0, 664), (74, 660), (132, 604)])
+    side = c((0, 92), (120, 88), (196, 146), (196, 262)) + [(180, 316), (212, 372), (190, 446), (142, 478), (134, 540)]
+    a.poly([at(x, y) for x, y in side] + [at(-x, y) for x, y in side[::-1]])
+    both(a, [(26, 286), (44, 232), (166, 172), (174, 244), (146, 300), (56, 326)], 0)  # oczodoły skośne, gniewne
+    both(a, [(72, 272), (136, 236), (126, 278), (88, 294)])  # żar w oczach
+    a.poly([at(0, 128), at(11, 176), at(0, 222), at(-11, 176)], 0)  # szczelina czoła
+    both(a, [(5, 398), (30, 446), (24, 462), (5, 452)], 0)  # nos
+    a.rect(*at(-134, 508), *at(134, 520), 0)
+    for x in (-108, -66, -22, 22, 66, 108):  # zęby: równy rząd, kły dłuższe
+        w, y = (22, 638) if abs(x) == 108 else (17, 584)
+        a.poly([at(x - w, 520), at(x + w, 520), at(x + w * 0.6, y - 26), at(x, y), at(x - w * 0.6, y - 26)])
 
 
 def boss_down():
     a = s.Art()
-    base = s.Art()
-    demon(base)
-    a.paste(base, 0, 0, 0, (CX, 350))
-    y = 436  # środek krzyża
-    for x0, y0, x1, y1 in ((120, 180, 1280, 692), (1280, 180, 120, 692)):
-        a.line((x0, y0), (x1, y1), 142, 0)
-    a.line((120, 180), (1280, 692), 74, w2=92)
-    a.line((1280, 180), (120, 692), 112, 0)  # druga belka przechodzi nad pierwszą
-    a.line((1280, 180), (120, 692), 74, w2=92)
+    demon(a)
+    p, q = (90, 262), (1310, 694)
+    r, t = (1310, 262), (90, 694)
+    for u, v in ((p, q), (r, t)):
+        a.line(u, v, 100, 0)
+    a.line(p, q, 58, w2=74)
+    a.line(r, t, 96, 0)  # druga belka przechodzi nad pierwszą
+    a.line(r, t, 58, w2=74)
     return a
 
 

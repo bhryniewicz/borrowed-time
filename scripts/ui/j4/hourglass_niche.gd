@@ -48,6 +48,14 @@ var _held_ticks := 0
 var clock_only := false
 var _bump_t := -1.0
 const BUMP_S := 0.42
+## Pętla piętra: zegar przycięty do czasu na bossa (`boss_clock_set`) – cyfry zbiegają skokami do nowego czasu
+## w czerwieni i chwilę mrugają. „Ogranicz ruch”: nowy czas od razu, sama czerwień.
+const DROP_S := 0.9
+const DROP_STEPS := 12
+const DROP_BLINK_S := 0.9
+const BLINK_S := 0.15
+var _drop_t := -1.0
+var _drop_ticks := 0  # o tyle czasu zegar spadł
 
 
 func _init() -> void:
@@ -113,7 +121,34 @@ func _ready() -> void:
 	for s: Signal in [EventBus.sand_changed, EventBus.sand_rate_changed, EventBus.alarm_started,
 			EventBus.alarm_ended, EventBus.pause_changed, EventBus.life_started, EventBus.settings_changed]:
 		s.connect(func(_p: Dictionary) -> void: refresh())
+	EventBus.boss_clock_set.connect(func(p: Dictionary) -> void: drop_from(float(p.get("surplus_s", 0.0))))
+	for s: Signal in [EventBus.life_started, EventBus.life_ended, EventBus.run_loaded]:
+		s.connect(func(_p: Dictionary) -> void: _drop_t = -1.0)
 	refresh()
+
+
+## Zegar został właśnie przycięty o `surplus_s` – pokaż przeskok (sam obraz, czas w logice już jest nowy).
+func drop_from(surplus_s: float) -> void:
+	if surplus_s <= 0.0:
+		return
+	_drop_ticks = DB.balance.s_to_ticks(surplus_s)
+	_drop_t = 0.0
+	refresh()
+
+
+## Ile czasu dolicza jeszcze pokaz przycięcia.
+func _drop_left() -> int:
+	if _drop_t < 0.0 or _drop_t >= DROP_S or Settings.reduce_motion:
+		return 0
+	var k := 1.0 - ceilf(_drop_t / DROP_S * DROP_STEPS) / DROP_STEPS
+	return roundi(_drop_ticks * k * k)
+
+
+## Czerwień cyfr po przycięciu: ciągła, gdy zbiegają, potem mruga.
+func _drop_lit() -> bool:
+	if _drop_t < 0.0:
+		return false
+	return _drop_t < DROP_S or Settings.reduce_motion or int((_drop_t - DROP_S) / BLINK_S) % 2 == 1
 
 
 func _notification(what: int) -> void:
@@ -140,11 +175,16 @@ func clear_held() -> void:
 
 
 func _process(delta: float) -> void:
-	if _bump_t < 0.0:
+	if _bump_t < 0.0 and _drop_t < 0.0:
 		return
-	_bump_t += delta
-	if _bump_t >= BUMP_S:
-		_bump_t = -1.0
+	if _bump_t >= 0.0:
+		_bump_t += delta
+		if _bump_t >= BUMP_S:
+			_bump_t = -1.0
+	if _drop_t >= 0.0:
+		_drop_t += delta
+		if _drop_t >= DROP_S + DROP_BLINK_S:
+			_drop_t = -1.0
 	refresh()
 
 
@@ -168,9 +208,10 @@ func refresh() -> void:
 		_show_glass(st == &"alarm")
 	_anim.paused = st == &"paused"
 	_glass.material = _mono_mat() if st == &"paused" else null  # pauza: klepsydra w szarości
-	_timer.text = Hourglass.format_mmss(maxi(0, Run.sand_ticks - _held_ticks))
+	_timer.text = Hourglass.format_mmss(maxi(0, Run.sand_ticks - _held_ticks) + _drop_left())
 	var bump := _bump_t >= 0.0
-	_timer.add_theme_color_override(&"font_color", Pal.ALARM if st == &"alarm" else (Pal.BONE if bump else Pal.BONE_SHADE))
+	_timer.add_theme_color_override(&"font_color", Pal.ALARM if st == &"alarm" or _drop_lit() \
+		else (Pal.BONE if bump else Pal.BONE_SHADE))
 	_timer.position = _timer_pos() + Vector2(0, -2 if bump and _bump_t < 0.16 else 0)
 	_timer.modulate = Color.WHITE.darkened(PAUSED_DIM) if st == &"paused" else Color.WHITE
 	_timer.tooltip_text = tr("HUD_SAND")

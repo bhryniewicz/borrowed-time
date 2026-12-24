@@ -33616,6 +33616,52 @@
       "filter": "linear",
       "accent": "bone",
       "note": "Automat bitewny: Wybuch (waga 0) – bomba z iskrą."
+    },
+    {
+      "id": "boss_mini",
+      "file": "assets/sprites/v3/cellar/boss_mini.png",
+      "size": [
+        76,
+        93
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/v3/gen_boss_figures.py (wycięte z arkuszy autora 20.12.2026 – ZASTĘPCZE)",
+      "note": "Zapasowa figura mini-bossa na polu (BossFigure); własny boss = wpis boss_<id>.",
+      "filter": "nearest"
+    },
+    {
+      "id": "boss_main",
+      "file": "assets/sprites/v3/cellar/boss_main.png",
+      "size": [
+        164,
+        101
+      ],
+      "scale": 4,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/v3/gen_boss_figures.py (wycięte z arkuszy autora 20.12.2026 – ZASTĘPCZE)",
+      "note": "Zapasowa figura głównego bossa na polu (BossFigure); własny boss = wpis boss_<id>.",
+      "filter": "nearest"
+    },
+    {
+      "id": "stamp_boss_down",
+      "file": "assets/ui/stamp/stamp_boss_down.png",
+      "size": [
+        960,
+        474
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_boss_stamp.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Stempel bez słów: boss pokonany – rogata czaszka przekreślona krzyżem; środek pola (BossEndStamp), tusz na ciemne tło.",
+      "display_scale": 1.0,
+      "filter": "linear"
     }
   ]
 }

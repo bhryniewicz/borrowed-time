@@ -1008,3 +1008,5 @@ UI_SPELL_BLAST_NAME,Blast,Wybuch
 UI_PHASE_LIMIT_FMT,LIMIT {t},LIMIT {t}
 UI_PHASE_SURPLUS_FMT,+{n} Blood for time left over,+{n} Krwi za zapas czasu
 UI_PHASE_CHARGES_FMT,Charges: {n}/{of}. Space spins the battle reels.,Ładunki: {n}/{of}. Spacja kręci automatem bitewnym.
+UI_BOSS_MINI_NAME,Junior Auditor,Młodszy audytor
+UI_BOSS_MAIN_NAME,Auditor General,Audytor generalny

@@ -1,7 +1,7 @@
 # GearSheet – druk „Wykaz wyposażenia” (WYKAZ W-1) na środku ekranu: lista posiadanych przedmiotów (GearItems) –
 # sama ikona na papierze, nazwa, działanie, dopisek „na to piętro” / „do końca zlecenia”, sztuki. Lista tylko do
-# czytania: wiersze nie reagują na mysz. Zamyka: klik w tło, X w rogu druku, Esc, a także inny ekran, wybór w automacie i koniec życia.
-# Rozgrywka pod spodem widoczna i przyciemniona; ekran jest od razu, bez malowania tła. Druk NIE zatrzymuje
+# czytania: wiersze nie reagują na mysz. Zamyka: klik w tło, X w rogu druku, Esc, a także inny ekran, wybór
+# w automacie i koniec życia. Rozgrywka pod spodem widoczna i przyciemniona; ekran jest od razu, bez malowania tła. Druk NIE zatrzymuje
 # czasu (decyzja autora): piasek leci także podczas czytania wykazu.
 # Papier: `form_gear` / `form_gear_tall` (art/v3/gen_gear_list.py).
 class_name GearSheet
@@ -185,15 +185,15 @@ class Row:
 		draw_rect(Rect2(0, size.y - 1, size.x, 1), Color(Pal.SCAB, 0.5))
 
 
-## Zamknięcie: sam czerwony „×” w stylu mnożnika serii na automacie (ReelHotView: te same glify, barwy, poświata
+## Zamknięcie: sam jasnoczerwony „×” w stylu mnożnika serii na automacie (ReelHotView: te same glify, barwy, poświata
 ## i przechył), na rogu papieru; najechany rośnie i się rozjaśnia, wciśnięty lekko przysiada.
 class CloseX:
 	extends Button
 
 	const GLYPH := "×"
-	const RED: Array[float] = [0.95, 0.80]  # czerwień lica: spoczynek, najechany
-	const GLOW: Array[float] = [0.35, 0.80]
-	const HOT := 0.22  # rozżarzenie najechanego
+	const RED: Array[float] = [0.80, 0.72]  # czerwień lica: spoczynek (jasny – wybór autora 24.12), najechany
+	const GLOW: Array[float] = [0.80, 1.0]
+	const HOT: Array[float] = [0.22, 0.36]  # rozżarzenie lica
 	const GROW: Array[float] = [1.0, 1.16]
 	const PRESS := 0.92
 	const FADE_S := 0.10
@@ -231,5 +231,5 @@ class CloseX:
 		_word.main_scale = sc
 		_word.main_off = NUDGE * sc
 		_word.tint(Pal.ALARM, lerpf(RED[0], RED[1], _k))
-		_word.look(HOT * _k, -1.0, lerpf(GLOW[0], GLOW[1], _k))
+		_word.look(lerpf(HOT[0], HOT[1], _k), -1.0, lerpf(GLOW[0], GLOW[1], _k))
 		_word.place_now()

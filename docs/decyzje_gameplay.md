@@ -108,3 +108,11 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Kaci i Spowiednicy – „posterunek i wypad”:** pomocnik stoi przy Maszynie albo wychodzi do walki; zwykłych stworów nie bije, poluje tylko mini-boss i boss; Kat: Dobicie, Spowiednik: Rozgrzeszenie; rany do końca piętra. Autor: duża mechanika, do przemyślenia.
 - **Pełna armia (autobattler):** koliduje z wcześniejszym założeniem pomocnika przy Maszynie; automat i tak buduje „armię” pułapek. Do rozstrzygnięcia: wariant z pomocnikami przy Maszynach albo bez.
 - **Limit liczby przedmiotów na bieg** – liczba do ustalenia.
+- **Kto na hordzie nie pokona nawet najmniejszego stwora – przegrywa.** Czas walk mocno ograniczony (walki bywają bardzo szybkie).
+- **Maszyna bitewna:** koncept zostaje (kręgi run OK), do zmiany przy wdrażaniu walki.
+- **Na razie dwie klasy pomocników:** Kat i Spowiednik.
+
+### Koncepty z makiety armii (zostają w kontekście, bez wdrażania)
+- Awans i poziomy (tiery) jednostek – bardzo dużo pracy.
+- Rezerwa jednostek – ekran w obecnej postaci nie zostanie.
+- Werbunek z Ocalonych – ocaloną duszę albo demona można zamienić w jednostkę.

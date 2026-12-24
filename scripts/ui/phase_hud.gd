@@ -72,6 +72,7 @@ func _ready() -> void:
 	add_child(spells)
 	add_child(calls)
 	add_child(offer)
+	BossIntro.attach(self)  # zapowiedź bossa i stempel pokonania
 	resized.connect(_place)
 	_place()
 
@@ -108,7 +109,8 @@ func sync(snap: Dictionary, delta: float) -> void:
 			p = _last
 		else:
 			_last = p
-			offer.sync(snap)
+			if BossEndStamp.playing == null:  # najpierw stempel, potem nagroda i „Co dalej?”
+				offer.sync(snap)
 	else:
 		hold.drop()
 		_last = {}

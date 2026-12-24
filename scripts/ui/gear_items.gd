@@ -12,6 +12,8 @@ extends RefCounted
 const LIFE_TYPES: Array[String] = ["stat_mod"]
 const SCOPE_KEYS := {"floor": "UI_GEAR_SCOPE_FLOOR", "life": "UI_GEAR_SCOPE_LIFE"}
 
+const EDGE_DARK := 0.25  # brzeg ikony ciemniejszy niż tyle = ma już kontur
+
 ## Dane przykładowe (sondy, testy); puste – stan gry.
 static var sample: Array[Dictionary] = []
 static var _rimmed := {}  # ikona z obrysem: id, rozmiar, kolor → Texture2D
@@ -94,11 +96,13 @@ static func icon(id: StringName, box: Rect2, rim: Color, w: int) -> TextureRect:
 	return LevelPaper.art(tex, Rect2((box.get_center() - tex.get_size() * 0.5).round(), tex.get_size()))
 
 
-## Wycinek `part` z obrysem `w` px w kolorze `rim`.
+## Wycinek `part` z obrysem `w` px w kolorze `rim`; ikona z własnym ciemnym konturem nie dostaje drugiego.
 static func _rim_art(img: Image, part: Rect2i, rim: Color, w: int) -> Texture2D:
 	var art := img.get_region(part)
 	art.convert(Image.FORMAT_RGBA8)
 	var whole := Rect2i(Vector2i.ZERO, art.get_size())
+	if _dark_edge(art):
+		return ImageTexture.create_from_image(art)
 	var shape := art.duplicate() as Image
 	for y in whole.size.y:
 		for x in whole.size.x:
@@ -110,3 +114,22 @@ static func _rim_art(img: Image, part: Rect2i, rim: Color, w: int) -> Texture2D:
 				out.blend_rect(shape, whole, Vector2i(w + dx, w + dy))
 	out.blend_rect(art, whole, Vector2i(w, w))
 	return ImageTexture.create_from_image(out)
+
+
+## Czy brzeg kształtu jest już ciemny (średnia jasność pikseli przy przezroczystości).
+static func _dark_edge(art: Image) -> bool:
+	var sum := 0.0
+	var n := 0
+	var whole := Rect2i(Vector2i.ZERO, art.get_size())
+	for y in whole.size.y:
+		for x in whole.size.x:
+			var c := art.get_pixel(x, y)
+			if c.a < 0.6:
+				continue
+			for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				var q := Vector2i(x, y) + d
+				if not whole.has_point(q) or art.get_pixelv(q).a < 0.3:
+					sum += c.get_luminance()
+					n += 1
+					break
+	return n > 0 and sum / n < EDGE_DARK

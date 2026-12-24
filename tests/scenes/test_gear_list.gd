@@ -167,7 +167,6 @@ func test_shop_tiles_follow_purchases() -> void:
 
 ## Teczka ma stałe miejsce: pasek perków zaczyna się daleko za nią (przy 12 płytkach bliżej) i mieści się w polu.
 func test_perk_strip_leaves_room_for_folder() -> void:
-	var f := _folder()
 	var strip := PerkStrip.new()
 	_host.add_child(strip)
 	var field := 1920.0 - SidePanelJ4.frame_width()

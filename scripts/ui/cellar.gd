@@ -379,6 +379,8 @@ func _tick_shake(delta: float) -> void:
 
 
 func _on_trial_resolved(p: Dictionary) -> void:
+	if _phase_hud.hold.defer(_on_trial_resolved.bind(p)):
+		return
 	var pct := roundi(float(p.get("p_survive", 0.0)) * 100.0)
 	_toast(int(p.get("machine", -1)), "%d%%" % pct, &"icon_soul" if bool(p.get("survived", false)) else &"icon_blood")
 

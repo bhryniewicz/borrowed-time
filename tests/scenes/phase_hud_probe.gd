@@ -6,6 +6,10 @@
 #   [--spin] – w hordzie od razu kręci automatem bitewnym (wagi podkręcone, żeby trafiła się linia)
 #   [--cast=mark,frenzy] – w hordzie rzuca same zaklęcia (trwające); [--limit=<s>] – limit zegara w ostatniej hordzie
 #   [--horda] – film: horda z kilkoma kręceniami, każde z linią innego zaklęcia (HORDA_SPELLS)
+#   [--boss=mini|main] – sama walka z bossem kończącym piętro (mini) albo zlecenie (main): zapowiedź → walka → stempel;
+#     [--boss-clock=limit|keep] – osobny czas na bossa (domyślnie) albo walka z tym, co zostało na zegarze;
+#     [--boss-hp=<n>] [--lose] – życie bossa; za mało czasu → raport; [--watch=1] – próba zegarka-tarczy (BossWatch);
+#     [--quit=<s>] – koniec po s od wejścia bossa
 #   [--film] – start fali → przerwa → horda z kręceniem → perk → „Co dalej?” → zejście
 extends Node
 
@@ -21,12 +25,15 @@ const SYMBOLS: Array[Dictionary] = [{"id": "bolt", "weight": 14, "spell": "bolt"
 	{"id": "mark", "weight": 1, "spell": "mark"}, {"id": "frenzy", "weight": 1, "spell": "frenzy"},
 	{"id": "blood_rain", "weight": 4, "spell": "blood_rain"}, {"id": "overtime", "weight": 1, "spell": "overtime"}]
 const HORDA_SPELLS: Array[String] = ["bolt", "mark", "frenzy", "bolt"]
+const BOSS_PLAN: Array[Dictionary] = [{"kind": "wave", "count": 1}, {"kind": "horde", "count": 4}]
+const BOSS_LIMIT_S := {"mini": 60.0, "main": 120.0}  # wersja `limit`; mini w danych ma dziś 0 (bez limitu)
+const LOSE_S := 5.0
 const MAX_TICKS := 60000
 const REST := Vector2(1180, 700)
 const CURSOR_K := 7.0
 
 var _arg := {"phase": "prep_start", "wave": "1", "depth": "1", "machines": "4", "perks": "0", "lang": "pl", "cast": "",
-	"limit": "0"}
+	"limit": "0", "boss": "", "boss-clock": "limit", "boss-hp": "6", "watch": "0", "quit": "0"}
 var _flags: Array[String] = []
 var _hud: PhaseHud
 var _cursor: ProbeCursor
@@ -61,6 +68,8 @@ func _setup() -> void:
 	if "--horda" in _flags:
 		over["phase.boss.mini_hp"] = 12
 		over["battle_reels.charge_every_s"] = 3
+	if _arg["boss"] != "":
+		_boss_setup(over)
 	GameAPI.start_life({"seed": 5, "overrides": over})
 	Run.earn(&"blood", 4000, &"probe")
 	Run.earn(&"souls", 4000, &"probe")
@@ -72,7 +81,11 @@ func _setup() -> void:
 	_hud = get_tree().root.find_child("PhaseHud", true, false) as PhaseHud
 	for id: StringName in PhaseReward.candidates().slice(0, int(_arg["perks"])):
 		Run.perks.append(id)
-	if film:
+	if _arg["watch"] == "1":
+		BossWatch.attach(_hud)
+	if _arg["boss"] != "":
+		_boss()
+	elif film:
 		_film()
 	elif "--horda" in _flags:
 		_horda()
@@ -87,6 +100,30 @@ func _setup() -> void:
 			Run.battle._cast(id, 1)
 		if "--hover" in _flags:
 			_target = _hud.plaque.get_global_rect().get_center()
+
+
+func _boss_setup(over: Dictionary) -> void:
+	var main := str(_arg["boss"]) == "main"
+	DB.floors = {"plans": [BOSS_PLAN]}
+	over["phase.depths"] = 1 if main else 2
+	var lose := "--lose" in _flags
+	for k: String in ["phase.boss.mini_hp", "phase.boss.main_hp"]:
+		over[k] = 99 if lose else int(_arg["boss-hp"])
+	var s := 0.0
+	if _arg["boss-clock"] == "limit":
+		s = LOSE_S if lose else float(BOSS_LIMIT_S[_arg["boss"]])
+	over["phase.boss.limit_s.%s" % ("main" if main else "mini_end")] = s
+
+
+func _boss() -> void:
+	_skip_to(PhaseSystem.HORDE_READY, 2, 1)
+	while not _hud.visible:
+		await get_tree().process_frame
+	await _wait(0.6)
+	GameAPI.decide({"id": PhaseSystem.ACTION_START_HORDE})
+	if float(_arg["quit"]) > 0.0:
+		await _wait(float(_arg["quit"]))
+		get_tree().quit()
 
 
 ## Przeskakuje fazy akcją debug (fale puste) aż do wskazanej; `wave` – numer wpisu planu, od którego się liczy.
