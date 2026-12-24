@@ -181,24 +181,12 @@ func _show_tip() -> void:
 		_tip = null
 	if _hover == "":
 		return
-	_tip = PanelContainer.new()
-	var flat := StyleBoxFlat.new()  # ta sama ramka co dymek szans i okienka zegara
-	flat.bg_color = Pal.VOID_DEEP
-	flat.border_color = Pal.PANEL
-	flat.set_border_width_all(int(G))
-	flat.set_content_margin_all(TIP_PAD)
-	_tip.add_theme_stylebox_override(&"panel", flat)
+	_tip = UiTip.panel()
 	_tip.name = "Tip"
-	_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tip.z_index = 5
 	var box := UiBits.vbox(6)
-	var head := UiBits.label(name_of(_hover), &"LabelTitle", Pal.BONE)
-	head.uppercase = true
-	box.add_child(head)
-	var body := UiBits.label(desc_of(_hover), &"LabelBody", Pal.BONE_SHADE)
-	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.custom_minimum_size.x = TIP_W - TIP_PAD * 2.0
-	box.add_child(body)
+	box.add_child(UiTip.head(name_of(_hover)))
+	box.add_child(UiTip.text(desc_of(_hover), TIP_W - TIP_PAD * 2.0))
 	_tip.add_child(box)
 	add_child(_tip)
 	_tip.reset_size()

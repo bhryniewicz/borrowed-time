@@ -160,8 +160,8 @@ def ripped(n, seed, deep):
     return prof, core
 
 
-def torn_ends(img, level):
-    """Oderwana góra i dół druku; każdy poziom ma własny brzeg."""
+def torn_ends(img, level, bottom=1.0):
+    """Oderwana góra i dół druku; każdy poziom ma własny brzeg. `bottom` < 1 – łagodniej wyrwany dół."""
     h, w = img.height, img.width
     arr = np.asarray(img).astype(np.float32) / 255.0
     rgb, a = arr[..., :3], arr[..., 3]
@@ -170,6 +170,8 @@ def torn_ends(img, level):
     for k, dist in enumerate((yy - 1.0, h - 9.0 - yy)):
         prof, core = ripped(w, 900 + level * 31 + k * 7, 7.5 if k == 0 else 11.0)
         prof = np.minimum(prof, 15.5 if k == 0 else 26.0)  # nad bordowym paskiem zostaje papier
+        if k == 1:
+            prof, core = prof * bottom, core * bottom ** 0.5
         ends.append((dist - prof[None, :].astype(np.float32), core[None, :].astype(np.float32)))
     face = np.minimum(*[d - c for d, c in ends])  # zadrukowana warstwa
     ply = np.minimum(*[d for d, _ in ends])  # rdzeń papieru – wystaje spod druku

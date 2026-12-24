@@ -120,7 +120,7 @@ PERK_SAND_RESERVE_NAME,SAND RESERVE,ZAPAS PIASKU
 PERK_SAND_RESERVE_DESC,Every job starts with +{s} sand.,Każde zlecenie zaczyna się z +{s} piasku.
 PERK_SLOW_GRAINS_NAME,BLOOD HOURGLASS,KLEPSYDRA KRWI
 PERK_SLOW_GRAINS_DESC,Every {n} Blood earned adds {s} s of sand (counts toward the kill limit).,Każde {n} zdobytej Krwi dokłada {s} s piasku (wlicza się do limitu zabójstw).
-PERK_BORROWED_MINUTE_NAME,BORROWED MINUTE,POŻYCZONA MINUTA
+PERK_BORROWED_MINUTE_NAME,OVERTIME MINUTE,MINUTA NADGODZIN
 PERK_BORROWED_MINUTE_DESC,"Once per job, when the sand runs out, you get {s} more.","Raz na zlecenie, gdy piasek się skończy, dostajesz jeszcze {s}."
 PERK_DEEP_RESERVE_NAME,DEEP RESERVE,GŁĘBOKI ZAPAS
 PERK_DEEP_RESERVE_DESC,Every job starts with +{s} more sand.,Każde zlecenie startuje z kolejnymi +{s} piasku.
@@ -129,7 +129,7 @@ PERK_FIFTH_SLOT_DESC,+{n} SLOT at the start of every job.,+{n} SLOT na start ka�
 PERK_SCRAP_STASH_NAME,SCRAP STASH,SKRYTKA ZŁOMU
 PERK_SCRAP_STASH_DESC,Every job starts with {n} Scrap.,Każde zlecenie zaczyna się z {n} Złomu.
 PERK_QUARTZ_SEED_NAME,QUARTZ SEED,ZIARNO KWARCU
-PERK_QUARTZ_SEED_DESC,"Every job starts with {n} Quartz, for Machines only, never for schematics.","Każde zlecenie zaczyna się z Kwarcem ({n}), tylko do Maszyn, nigdy do schematów."
+PERK_QUARTZ_SEED_DESC,Every job starts with {n} Quartz to fit into a Machine.,Każde zlecenie zaczyna się z Kwarcem ({n}) do wpięcia w Maszynę.
 PERK_CAREFUL_HANDS_NAME,SALVAGE RIGHT,PRAWO ZŁOMU
 PERK_CAREFUL_HANDS_DESC,"Dismantling a Machine returns {pct}% of the Blood and Souls it cost, and +{n} Scrap.",Rozbiórka Maszyny zwraca {pct}% zapłaconej Krwi i Dusz oraz +{n} Złomu.
 PERK_CHALK_OUTLINE_NAME,CHALK RITE,RYSUNEK KREDĄ
@@ -141,7 +141,7 @@ PERK_RIPE_SINNERS_DESC,The first Damned of every wave is Hardened (Blood only).,
 PERK_RICHER_DAMNED_NAME,RICHER DAMNED,BOGATSI POTĘPIENI
 PERK_RICHER_DAMNED_DESC,Damned in a mask or a sack give {pct}% more loot.,Potępieni w masce lub w worku dają {pct}% więcej łupu.
 PERK_OPEN_DOOR_NAME,PALE CROWD,BLADY TŁUM
-PERK_OPEN_DOOR_DESC,"Waves fall {pct}% faster, and Contrite Damned (Souls only) fall twice as often.","Fale spadają {pct}% szybciej, a Skruszeni (tylko Dusze) spadają dwa razy częściej."
+PERK_OPEN_DOOR_DESC,"Time between waves is {pct}% shorter, and Contrite Damned (Souls only) are twice as likely to fall.","Przerwy między falami są o {pct}% krótsze, a Skruszeni (tylko Dusze) spadają z dwa razy większą szansą."
 PERK_QUICK_RECRUIT_NAME,QUICK HANDS,SPRAWNE RĘCE
 PERK_QUICK_RECRUIT_DESC,A Machine with a helper works {pct}% faster.,Maszyna z pomocnikiem pracuje {pct}% szybciej.
 PERK_STEADY_HAND_NAME,HEAVY HAND,CIĘŻKA RĘKA
@@ -151,19 +151,19 @@ PERK_ONE_STAYS_DESC,One helper of your choice follows you into the next job.,Jed
 PERK_THIRD_HAND_NAME,THIRD HAND,TRZECIA RĘKA
 PERK_THIRD_HAND_DESC,Every job starts with a Confessor at work.,Każde zlecenie zaczyna się ze Spowiednikiem przy pracy.
 PERK_CHEAP_ENVELOPES_NAME,RED FIRST,CZERWONA NA POCZĄTEK
-PERK_CHEAP_ENVELOPES_DESC,"The first Envelope each job is free (the price shows free, the contents stay hidden).","Pierwsza Koperta w zleceniu jest za darmo (cena pokazuje „za darmo”, zawartość zostaje ukryta)."
+PERK_CHEAP_ENVELOPES_DESC,Does nothing: the department this perk served has been shut down.,"Nic nie daje: dział, któremu służył ten perk, zlikwidowano."
 PERK_DEEPER_POCKETS_NAME,DEEPER POCKETS,GŁĘBSZE KIESZENIE
-PERK_DEEPER_POCKETS_DESC,+{n} Hand slot.,+{n} slot Ręki.
+PERK_DEEPER_POCKETS_DESC,Does nothing: the department this perk served has been shut down.,"Nic nie daje: dział, któremu służył ten perk, zlikwidowano."
 PERK_FREE_REROLL_NAME,FREE REROLL,DRUGI LOS
-PERK_FREE_REROLL_DESC,{n} free Envelope reroll per job.,Darmowe przelosowanie Koperty na zlecenie: {n}.
+PERK_FREE_REROLL_DESC,Does nothing: the department this perk served has been shut down.,"Nic nie daje: dział, któremu służył ten perk, zlikwidowano."
 PERK_WAX_SEAL_NAME,WAX SEAL,WOSKOWA PIECZĘĆ
-PERK_WAX_SEAL_DESC,Your first Black Envelope each job cannot curse you.,Pierwsza Czarna Koperta w zleceniu nie może cię przekląć.
+PERK_WAX_SEAL_DESC,Does nothing: the department this perk served has been shut down.,"Nic nie daje: dział, któremu służył ten perk, zlikwidowano."
 PERK_CLOCKWORK_HEART_NAME,CLOCKWORK HEART,MECHANICZNE SERCE
-PERK_CLOCKWORK_HEART_DESC,Every Machine you build gives back {s} sand.,Każda zbudowana Maszyna oddaje {s} piasku.
+PERK_CLOCKWORK_HEART_DESC,Every Machine you build gives back {s} sand (free ones do not count).,Każda zbudowana Maszyna oddaje {s} piasku (darmowe się nie liczą).
 PERK_MASTERS_WORKSHOP_NAME,MASTER'S WORKSHOP,WARSZTAT MISTRZA
-PERK_MASTERS_WORKSHOP_DESC,"The Scrapyard stands built from the start, and Backroom upgrades cost {pct}% less.","Złomowisko stoi zbudowane od startu, a ulepszenia Zaplecza kosztują {pct}% mniej."
+PERK_MASTERS_WORKSHOP_DESC,Does nothing: the department this perk served has been shut down.,"Nic nie daje: dział, któremu służył ten perk, zlikwidowano."
 PERK_CHAPEL_KEY_NAME,PAWN TICKET,LOMBARDOWY KWIT
-PERK_CHAPEL_KEY_DESC,The first part you sell each job fetches +{n}% sand.,"Pierwsza część, którą sprzedasz w zleceniu, daje +{n}% piasku."
+PERK_CHAPEL_KEY_DESC,Does nothing: the department this perk served has been shut down.,"Nic nie daje: dział, któremu służył ten perk, zlikwidowano."
 PERK_MERCY_LEDGER_NAME,MERCY LEDGER,KSIĘGA ŁASKI
 PERK_MERCY_LEDGER_DESC,Penance pays {pct}% more Souls.,Pokuta daje {pct}% więcej Dusz.
 PERK_PRAYER_BONES_NAME,PRAYER BONES,MODLITEWNE KOŚCI
@@ -174,16 +174,16 @@ PERK_PACT_OF_HOURS_NAME,PACT OF HOURS,PAKT GODZIN
 PERK_PACT_OF_HOURS_GIVES,"The first kill on each Machine stops the sand for {stop}, and Machine cycles are {pct}% shorter.","Pierwsze zabójstwo na każdej Maszynie zatrzymuje piasek na {stop}, a cykle Maszyn są {pct}% krótsze."
 PERK_PACT_OF_HOURS_PRICE,Every job starts with {price} less sand.,Każde zlecenie zaczyna się z {price} piasku mniej.
 PERK_PACT_OF_FLESH_NAME,PACT OF FLESH,PAKT CIAŁA
-PERK_PACT_OF_FLESH_GIVES,"Every kill also gives +{souls} Souls, every spare +{blood} Blood, and waves fall {pct}% faster.","Każde zabójstwo daje też +{souls} Dusz, każde ocalenie +{blood} Krwi, a fale spadają {pct}% szybciej."
+PERK_PACT_OF_FLESH_GIVES,"Every kill also gives +{souls} Souls, every spare +{blood} Blood, and time between waves is {pct}% shorter.","Każde zabójstwo daje też +{souls} Dusz, każde ocalenie +{blood} Krwi, a przerwy między falami są o {pct}% krótsze."
 PERK_PACT_OF_FLESH_PRICE,Sand falls {price}% faster.,Piasek sypie się {price}% szybciej.
 PERK_PACT_OF_THE_FLOCK_NAME,PACT OF THE FLOCK,PAKT TRZODY
 PERK_PACT_OF_THE_FLOCK_GIVES,"Every job starts with a helper of your choice, and you earn {pct}% more Souls.",Każde zlecenie zaczyna się z pomocnikiem do wyboru i zarabiasz {pct}% więcej Dusz.
 PERK_PACT_OF_THE_FLOCK_PRICE,You have {rings} ring fewer.,Pierścieni jest o {rings} mniej.
 PERK_PACT_OF_THE_FLOCK_OPTION_FMT,HELPER · {class},POMOCNIK · {class}
 PERK_ONE_MORE_CHANCE_NAME,ONE MORE CHANCE,JESZCZE JEDNA SZANSA
-PERK_ONE_MORE_CHANCE_DESC,"Once per job, when the sand runs out, you get {s} more (on top of Borrowed Minute).","Raz na zlecenie, gdy piasek się skończy, dostajesz jeszcze {s} (niezależnie od Pożyczonej Minuty)."
+PERK_ONE_MORE_CHANCE_DESC,"Once per job, when the sand runs out, you get {s} more (on top of Overtime Minute).","Raz na zlecenie, gdy piasek się skończy, dostajesz jeszcze {s} (niezależnie od Minuty Nadgodzin)."
 PERK_ASH_HOURGLASS_NAME,ASH HOURGLASS,KLEPSYDRA Z POPIOŁU
-PERK_ASH_HOURGLASS_DESC,"Each Trophy burned in the Furnace pours {s} of sand back into the glass, up to {n} times per job.","Każde Trofeum spalone w Piecu dolewa {s} piasku, do {n} razy na zlecenie."
+PERK_ASH_HOURGLASS_DESC,Does nothing: the department this perk served has been shut down.,"Nic nie daje: dział, któremu służył ten perk, zlikwidowano."
 UI_BEGIN,BEGIN,ROZPOCZNIJ
 UI_SCAR_TREE,STAFF FILE,AKTA
 UI_TIP_PACT_NOTE,"DIFFICULTY 5+: ONE ACTIVE PACT, CHOSEN BEFORE EACH JOB","KRĄG 5+: JEDEN AKTYWNY PAKT, WYBIERANY PRZED ZLECENIEM"
@@ -482,7 +482,7 @@ SHACKLE_HEAVY_SAND_DESC,The sand falls {v} faster.,Piasek sypie się {v} szybcie
 SHACKLE_SHORT_FUSE_NAME,SHORT FUSE,KRÓTSZY LONT
 SHACKLE_SHORT_FUSE_DESC,"The sand falls {v}% faster and the alarm sounds {a} sooner.","Piasek sypie się {v}% szybciej, a alarm włącza się {a} wcześniej."
 SHACKLE_USURY_NAME,USURY,LICHWA
-SHACKLE_USURY_DESC,"Counter goods, Machines and schematics cost {v}% more.","Towary z Lady, Maszyny i schematy kosztują {v}% więcej."
+SHACKLE_USURY_DESC,"Everything in the Shop, and the Blood and Souls price of Machines, costs {v}% more.",Wszystko w Sklepie oraz cena Maszyn w Krwi i Duszach rośnie o {v}%.
 SHACKLE_DRY_VEINS_NAME,DRY VEINS,SUCHE ŻYŁY
 SHACKLE_DRY_VEINS_DESC,Kills return at most {c} s of sand per minute.,Zabójstwa oddają najwyżej {c} s piasku na minutę.
 SHACKLE_DULL_BLADES_NAME,DULL BLADES,TĘPE OSTRZA
@@ -497,12 +497,12 @@ SHACKLE_DEAF_EXECUTIONER_NAME,DEAF EXECUTIONER,GŁUCHY KAT
 SHACKLE_DEAF_EXECUTIONER_DESC,Each Executioner takes {n} Blood upkeep every {s}.,Każdy Kat bierze {n} Krwi utrzymania co {s}.
 SHACKLE_BLIND_CONFESSOR_NAME,BLIND CONFESSOR,ŚLEPY SPOWIEDNIK
 SHACKLE_BLIND_CONFESSOR_DESC,Each Confessor takes {n} of sand upkeep every {s}.,Każdy Spowiednik bierze {n} piasku utrzymania co {s}.
-SHACKLE_SAY_1,Already this far? Let me slow you down. Pick a chain.,Już tak daleko? Muszę cię spowolnić. Wybierz łańcuch.
-SHACKLE_SAY_2,You keep climbing. I keep forging. Choose.,Ty się wspinasz. Ja kuję. Wybieraj.
-SHACKLE_SAY_3,Now I am angry. More iron for you.,Teraz jestem zły. Więcej żelaza.
-SHACKLE_SAY_4,So close. So heavy. Wear these to the end.,Tak blisko. Tak ciężko. Noś je do końca.
-SHACKLE_SAY_5,Heavier now. You asked for it.,Teraz ciężej. Sam się prosiłeś.
-SHACKLE_SAY_6,The last of my patience. The last of your freedom.,Resztka mojej cierpliwości. Resztka twojej wolności.
+SHACKLE_SAY_1,Oversight has noticed you. Pick your sanction.,Nadzór was zauważył. Proszę wybrać sankcję.
+SHACKLE_SAY_2,Still over the limits. Another directive.,Nadal ponad normę. Kolejne rozporządzenie.
+SHACKLE_SAY_3,This is now a repeat offence. Choose.,To już recydywa. Proszę wybierać.
+SHACKLE_SAY_4,The report is nearly full. These stay on to the end.,Raport prawie pełny. Te zostają do końca.
+SHACKLE_SAY_5,Heavier sanctions. You asked for them.,Surowsze sankcje. Sami się prosiliście.
+SHACKLE_SAY_6,No more warnings. Choose.,Ostrzeżenia się skończyły. Proszę wybrać.
 STAT_HS_NAME,HELPER SPEED,TEMPO Z POMOCNIKIEM
 STAT_HS_DESC,Machines worked by a helper run +{v}% faster.,Maszyny obsługiwane przez pomocnika pracują +{v}% szybciej.
 STAT_SP_NAME,SPEED,SZYBKOŚĆ
@@ -546,37 +546,37 @@ WHY_WRONG_SCREEN,NOT HERE,NIE TUTAJ
 CHAR_UNLOCK_LIVES_AS,Jobs to play as {name}: {n}.,Zlecenia do rozegrania jako {name}: {n}.
 CHAR_CONDEMNED_NAME,THE CONDEMNED,SKAZANIEC
 CHAR_CONDEMNED_MOTTO,Nothing to lose. Nothing to give.,Nic do stracenia. Nic do oddania.
-CHAR_CONDEMNED_DESC,"No trade, no debts left to hide, no tricks – only the glass, the key and whatever falls down the chute.","Bez fachu, bez asów w rękawie – tylko klepsydra, klucz i to, co spadnie Zsypem."
+CHAR_CONDEMNED_DESC,"Hired straight off the gallows. No trade, no tricks – a hood, a key and whatever the chute drops on him.","Przyjęty prosto spod szubienicy. Bez fachu i sztuczek – kaptur, klucz i to, co spadnie Zsypem."
 CHAR_CONDEMNED_STYLE,PURE LUCK,CZYSTY LOS
 CHAR_BUTCHER_NAME,THE BUTCHER,RZEŹNIK
 CHAR_BUTCHER_MOTTO,Every cut pays in blood.,Każde cięcie płaci krwią.
-CHAR_BUTCHER_DESC,"He knows where to cut and what a blade is worth, but mercy was never a craft he learned.","Wie, gdzie ciąć i ile warte jest ostrze, ale miłosierdzia nigdy się nie wyuczył."
+CHAR_BUTCHER_DESC,Came from the slaughterhouse and kept the apron. Knows where to cut. Mercy is not in his job description.,"Przyszedł z rzeźni i został w fartuchu. Wie, gdzie ciąć. Miłosierdzia nie ma w zakresie obowiązków."
 CHAR_BUTCHER_STYLE,VERDICTS,WYROKI
 CHAR_BUTCHER_BOON,Verdict Machines cost {pct}% less to build.,Maszyny Wyroku kosztują {pct}% mniej przy budowie.
 CHAR_BUTCHER_BANE,Penance Machines cost {pct}% more to build.,Maszyny Pokuty kosztują {pct}% więcej przy budowie.
-CHAR_BUTCHER_LOCKED_HINT,Someone who keeps coming back to the block.,"Ktoś, kto wciąż wraca pod topór."
+CHAR_BUTCHER_LOCKED_HINT,Joins the staff after enough jobs as the Condemned.,Dołącza po dość wielu zleceniach Skazańca.
 CHAR_PENITENT_NAME,THE PENITENT,POKUTNIK
 CHAR_PENITENT_MOTTO,Pain is a prayer. Pray loud.,Ból to modlitwa. Módl się głośno.
 CHAR_PENITENT_STYLE,PENANCE,POKUTA
 CHAR_PENITENT_BOON,Penance Machines cost {pct}% less to build.,Maszyny Pokuty kosztują {pct}% mniej przy budowie.
 CHAR_PENITENT_BANE,Verdict Machines cost {pct}% more to build.,Maszyny Wyroku kosztują {pct}% więcej przy budowie.
-CHAR_PENITENT_LOCKED_HINT,Someone who takes the saved into service – or simply endures long enough.,"Ktoś, kto bierze ocalonych na służbę – albo po prostu wytrwa dość długo."
+CHAR_PENITENT_LOCKED_HINT,Joins the staff after enough jobs as the Butcher.,Dołącza po dość wielu zleceniach Rzeźnika.
 CHAR_GAMBLER_NAME,THE GAMBLER,HAZARDZISTA
 CHAR_GAMBLER_MOTTO,The house always pays. Eventually.,Dom zawsze płaci. W końcu.
-CHAR_GAMBLER_DESC,"He would stake his last grain on a stranger's pulse, and the glass drains faster while he waits to see.","Postawiłby ostatnie ziarno na cudzy puls, a klepsydra sypie się szybciej, gdy czeka na wynik."
+CHAR_GAMBLER_DESC,Signed his contract on a coin toss. He bets on every Trial and is sure the next pull will pay.,"Umowę podpisał po rzucie monetą. Obstawia każdą Próbę i wierzy, że następne pociągnięcie zapłaci."
 CHAR_GAMBLER_STYLE,LUCK,SZCZĘŚCIE
 CHAR_GAMBLER_BOON,+{pts} pts chance to survive a Trial.,+{pts} pkt szansy na przeżycie Próby.
 CHAR_GAMBLER_BANE,Your sand falls {pct}% faster.,Twój piasek sypie się {pct}% szybciej.
 CHAR_GAMBLER_TRAIT_NAME,HOT STREAK,GORĄCA SERIA
 CHAR_GAMBLER_TRAIT,"{n} winning spins in a row start a Hot Streak: each next win pays more Blood and Souls, from {start} up to {max}. An empty spin ends it.","{n} wygrane zakręcenia z rzędu zaczynają Gorącą serię: każda kolejna wygrana daje więcej Krwi i Dusz, od {start} do {max}. Puste zakręcenie ją kończy."
-CHAR_GAMBLER_LOCKED_HINT,Someone who lasts – or never stops trying.,"Ktoś, kto przetrwa – albo nie przestanie próbować."
+CHAR_GAMBLER_LOCKED_HINT,Joins the staff after enough jobs as the Penitent.,Dołącza po dość wielu zleceniach Pokutnika.
 CHAR_CLOCKMAKER_NAME,THE CLOCKMASTER,ZEGARMISTRZ
 CHAR_CLOCKMAKER_MOTTO,Every gear needs a hand. Ideally someone else's.,Każdy tryb potrzebuje ręki. Najlepiej cudzej.
-CHAR_CLOCKMAKER_DESC,"He built a hand that never tires, and it sends him the bill in blood.","Zbudował sobie rękę, która się nie męczy – a ona wystawia mu rachunek we krwi."
+CHAR_CLOCKMAKER_DESC,He built himself a workmate that never tires. The workmate sends him the bill in blood.,"Zbudował sobie kolegę z pracy, który się nie męczy. Kolega wystawia mu rachunek we krwi."
 CHAR_CLOCKMAKER_STYLE,AUTOMATION,AUTOMATYZACJA
 CHAR_CLOCKMAKER_BOON,Every job starts with an Executioner at the Key Chest.,Każde zlecenie zaczyna się z Katem przy Skrzyni Kluczy.
 CHAR_CLOCKMAKER_BANE,Your Executioner's upkeep is {mult}: {blood} Blood every {every}.,Utrzymanie twojego Kata {mult}: {blood} Krwi co {every}.
-CHAR_CLOCKMAKER_LOCKED_HINT,Someone who has died many times over.,"Ktoś, kto umarł już wiele razy."
+CHAR_CLOCKMAKER_LOCKED_HINT,Joins the staff after enough jobs as the Gambler.,Dołącza po dość wielu zleceniach Hazardzisty.
 GOAL_LIVES_FMT,AFTER JOBS {current} / {target},PO ZLECENIACH {current} / {target}
 GOAL_RECRUITED_FMT,RECRUIT SURVIVORS {current} / {target},ZWERBUJ OCALONYCH {current} / {target}
 GOAL_SURVIVE_FMT,SURVIVE {target} · {current} / {target},PRZETRWAJ {target} · {current} / {target}
@@ -748,7 +748,7 @@ UI_CAT_FLOOR,FLOOR,POSADZKA
 UI_CAT_SOULS,SOULS,DUSZE
 UI_CREDIT_COST_FMT,+{pct}% ×{n},+{pct}% ×{n}
 UI_FLOOR_SLOTS_FMT,FLOOR SLOTS {n} / {max},MIEJSCA NA POSADZCE {n} / {max}
-CHAR_PENITENT_DESC,"Bleeds for others. Builds for souls. Every soul he walks out of the cellar is a prayer the demon will never collect, and he pays for each one in his own blood.","Krwawi za innych. Buduje dla dusz. Każda dusza, którą wyprowadzi z piwnicy, to modlitwa, której demon nigdy nie zbierze – a za każdą płaci własną krwią."
+CHAR_PENITENT_DESC,Took the job to pay for his own sins. Builds for Penance without a word and haggles over every Verdict.,"Wziął tę robotę za własne winy. Pod Pokutę buduje bez słowa, o każdy Wyrok się targuje."
 CHAR_PENITENT_BOON_TITLE,Penance -{pct}% cost,Pokuta -{pct}% kosztu
 CHAR_PENITENT_BOON_DESC,Penance machines are cheaper to build.,Maszyny Pokuty taniej się buduje.
 CHAR_PENITENT_BANE_TITLE,Verdicts +{pct}% cost,Wyroki +{pct}% kosztu
@@ -1114,6 +1114,9 @@ UI_FATE_CONFESSOR,CONFESSOR,SPOWIEDNIK
 UI_FATE_CONFESSOR_DESC,He works for you now and leads the Damned to penance.,Odtąd pracuje dla ciebie i prowadzi Potępionych do pokuty.
 UI_SKILL_LABEL,SKILL,UMIEJĘTNOŚĆ
 UI_SKILL_STORM,STORM,BURZA
+UI_SKILL_RAIN,BLOOD RAIN,KRWAWY DESZCZ
+UI_SKILL_OVERTIME,OVERTIME,NADGODZINY
+UI_SKILL_OVERTIME_STAMP,SHIFT EXTENDED,ZMIANA PRZEDŁUŻONA
 UI_CONTROLLER_TITLE,INSPECTION!,KONTROLA!
 UI_CONTROLLER_SUB,CAUTION · AN EXTERNAL INSPECTOR IS ON SITE,UWAGA · NA TERENIE FIRMY PRZEBYWA KONTROLER
 UI_DECREE_TITLE,IRREGULARITIES!,NIEPRAWIDŁOWOŚCI!
@@ -1178,7 +1181,9 @@ UI_SHARES_ALL,ALL,KOMPLET
 UI_SHARES_NEXT,NEXT,NASTĘPNY
 UI_SHARES_FORECAST,management forecast,prognoza zarządu
 UI_SHARES_ROW_AT,Shares needed,Próg udziałów
+UI_SHARES_ROW_LEVEL,Price step,Próg kursu
 UI_SHARES_ROW_MISSING,Still missing,Brakuje jeszcze
+UI_SHARES_ROW_WITH,Together with: {list},Razem z: {list}
 UI_SHARES_WAITING,awaiting approval,czeka na zgodę
 UI_SHARES_SECRET_KIND,CONFIDENTIAL,TAJEMNICA SŁUŻBOWA
 UI_SHARES_SECRET_NAME,???,???
@@ -1241,3 +1246,6 @@ UI_HOT_TIP,"{n} winning spins in a row light the streak. Each next win pays more
 UI_HOT_PAY_FMT,HOT STREAK {mult}: {extra},GORĄCA SERIA {mult}: {extra}
 UI_HOT_SUM,STREAK BONUS,PREMIA Z SERII
 UI_HOT_OUT,STREAK LOST,SERIA ZGASŁA
+UI_REGFULL_LOSE,YOU LOSE,TRACISZ
+UI_REGFULL_GAIN,YOU GAIN,ZYSKUJESZ
+UI_REGFULL_NO_GAIN,Nothing. This is a penalty.,Nic. To jest kara.

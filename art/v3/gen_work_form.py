@@ -42,6 +42,8 @@ class Form:
     HM, TOP, BOT = 28, 12, 10
     ROWS = 20
     BAND = (22, 48)  # bordowy pasek nagłówka: górny i dolny wiersz; pod nim cienka kreska
+    WEAR = 0.0  # jasne przetarcia bordowego paska ponad zwykły nierówny druk (0 = bez dodatku)
+    TEX = 0  # wysokość faktury papieru; 0 = wysokość druku (niski druk ma wtedy zbite, ciemne plamy)
     SEAM = 6  # kreska stopki leży SEAM px pod ostatnią linijką
 
     FIELD = (236, 124)  # pole pieczątki (WorkForm: SurvivorForm.FIELD)
@@ -52,7 +54,7 @@ class Form:
 
     def paper(self, H):
         W, hp, s = self.W, self.HM, self.seed
-        rgb = pw.paper_rgb(H, W, H, s, **pc.PAPER, stain_k=0.5, fib_k=0.55, blot=(44.0, 40.0))
+        rgb = pw.paper_rgb(H, W, max(H, self.TEX), s, **pc.PAPER, stain_k=0.5, fib_k=0.55, blot=(44.0, 40.0))
         m = pw.mask_from_edges(H, W, pw.edge_profile(H, H, s + 1, 0.8, 0.4) + 3,
                                pw.edge_profile(H, H, s + 2, 0.8, 0.4) + 3)
         x, yy = np.arange(W), np.arange(H)[:, None] + 0.5
@@ -87,11 +89,22 @@ class Form:
             fw, fh = self.FIELD
             self._dashes(d, x1 - fw, y0 + 20, x1, y0 + 20 + fh)
         a = np.asarray(ink.getchannel("A")).astype(float)
-        ink.putalpha(Image.fromarray((a * (0.72 + 0.4 * pw.pnoise(H, W, 0.8, s + 7))).clip(0, 255).astype(np.uint8)))
+        a *= 0.72 + 0.4 * pw.pnoise(H, W, 0.8, s + 7)
+        if self.WEAR:
+            a[b0:b1 + 5] *= 1 - self.WEAR * self._worn(b1 + 5 - b0, W, s + 8)
+        ink.putalpha(Image.fromarray(a.clip(0, 255).astype(np.uint8)))
         img.alpha_composite(ink)
         inside = np.asarray(pw.to_rgba(rgb, m).getchannel("A")) > 0
         img.putalpha(Image.fromarray((np.asarray(img.getchannel("A")) * inside).astype(np.uint8)))
         return img
+
+    @staticmethod
+    def _worn(h, w, seed):
+        """Wytarty tusz 0..1: krótkie, jasne kreski wzdłuż paska, zbite w łaty, i drobne kropki papieru."""
+        thread = np.clip((pw.pnoise(h, w, (0.55, 3.2), seed) - 0.60) * 5.0, 0, 1)
+        speck = np.clip((pw.pnoise(h, w, 0.7, seed + 1) - 0.66) * 6.0, 0, 1)
+        patch = np.clip((pw.pnoise(h, w, (7, 22), seed + 2) - 0.25) * 2.0, 0.25, 1)
+        return np.clip(thread + 0.8 * speck, 0, 1) * patch
 
     @staticmethod
     def _dashes(d, x0, y0, x1, y1, dash=12, gap=8):

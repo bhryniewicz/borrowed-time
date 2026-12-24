@@ -6,7 +6,7 @@
 # składa ją z perków Blizn w `Meta.perks_owned` i Kajdan w `run.years_state.shackles`; pusta lista → losowy zestaw
 # demonstracyjny `demo_items()` – kolejność z hash(ziarno `Rng` + id)). Nic nie liczy.
 # Ruch (położenia całymi pikselami): wejście – płytki wjeżdżają od dołu po kolei; najechanie – płytka unosi się
-# o HOVER_LIFT i dostaje poświatę, nad nią krótka podpowiedź `PanelTooltip` (sama nazwa). Szczegóły – papirus
+# o HOVER_LIFT i dostaje poświatę, nad nią krótka podpowiedź UiTip (sama nazwa). Szczegóły – papirus
 # PerkScroll (ReelScroll): klik płytki albo najechanie dłuższe niż HOLD_S rozwija go nad paskiem (ikona, nazwa,
 # rodzaj, opis z liczbami, cena Paktu); klik obok / Esc / ponowny klik płytki zwija.
 # `reduce_motion`: bez wjazdu, bez uniesienia (tylko poświata), ulepszenie bez animacji.
@@ -42,7 +42,6 @@ const ENTER_STAGGER_S := 0.07
 const HOLD_S := 0.9  # najechanie tak długie rozwija papirus
 const SCROLL_GAP := 6.0  # papirus nad górną krawędzią płytek
 const TIP_GAP := 10
-const TIP_PAD := Vector2i(16, 12)
 const RIM_ID := CharStoneRow.RIM_ID
 const SOFT_ID := CharStoneRow.SOFT_ID
 const GLOW_PAD := CharStoneRow.GLOW_PAD
@@ -119,23 +118,11 @@ func _ready() -> void:
 		sb.texture = UiAssets.texture(id)
 		sb.set_texture_margin_all(GLOW_SLICE)
 		_glow_box[id] = sb
-	_tip = UiBits.panel(&"PanelTooltip")
-	_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tip = UiTip.panel()
 	_tip.top_level = true
 	_tip.z_index = 10
-	var pad := MarginContainer.new()
-	pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for k: String in ["left", "right"]:
-		pad.add_theme_constant_override("margin_" + k, TIP_PAD.x)
-	for k2: String in ["top", "bottom"]:
-		pad.add_theme_constant_override("margin_" + k2, TIP_PAD.y)
-	_tip.add_child(pad)
-	var col := UiBits.vbox(6)
-	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pad.add_child(col)
-	_tip_name = UiBits.label("", &"LabelTitle", Pal.BONE)
-	_tip_name.uppercase = true
-	col.add_child(_tip_name)
+	_tip_name = UiTip.text("")
+	_tip.add_child(_tip_name)
 	_tip.visible = false
 	add_child(_tip)
 	_scroll = PerkScroll.new()

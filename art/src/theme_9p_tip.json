@@ -1,0 +1,38 @@
+{
+ "id": "theme_9p_tip",
+ "out": "assets/theme/9p_tip.png",
+ "note": "Dymki Piwnicy i panelu (24.12.2026): karteczka jak druki firmy – papier bone, pasek scab u góry (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "b": "bone-shade",
+  "K": "ink",
+  "D": "scab",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "VVVVVVVVVVVVVVVVVV...",
+   "VVVVVVVVVVVVVVVVVV...",
+   "VVVVVVVVVVVVVVVVVV...",
+   "VVVDDDDDDDDDDDDVVVKKK",
+   "VVVDDDDDDDDDDDDVVVKKK",
+   "VVVDDDDDDDDDDDDVVVKKK",
+   "VVVBBBBBBBBBBBBVVVKKK",
+   "VVVBBBBBBBBBBBBVVVKKK",
+   "VVVBBBBBBBBBBBBVVVKKK",
+   "VVVBBBBBBBBBBBBVVVKKK",
+   "VVVBBBBBBBBBBBBVVVKKK",
+   "VVVBBBBBBBBBBBBVVVKKK",
+   "VVVbbbbbbbbbbbbVVVKKK",
+   "VVVbbbbbbbbbbbbVVVKKK",
+   "VVVbbbbbbbbbbbbVVVKKK",
+   "VVVVVVVVVVVVVVVVVVKKK",
+   "VVVVVVVVVVVVVVVVVVKKK",
+   "VVVVVVVVVVVVVVVVVVKKK",
+   "...KKKKKKKKKKKKKKKKKK",
+   "...KKKKKKKKKKKKKKKKKK",
+   "...KKKKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

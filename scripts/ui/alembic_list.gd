@@ -6,13 +6,13 @@ class_name AlembicList
 extends Control
 
 const SIZE := Vector2(376, 384)
-const X := 36.0
-const W := 310.0  # pasek nagłówka
-const LINE_W := 298.0
+const X := 28.0
+const W := 318.0  # pasek nagłówka
+const LINE_W := 306.0
 const BAND_Y := 23.0
-const TITLE := Rect2(36, 62, 298, 58)
+const TITLE := Rect2(28, 62, 306, 58)
 const TITLE_PX := 50  # = LevelOrderForm.TYPE.title
-const LIST := Rect2(36, 130, 298, 200)
+const LIST := Rect2(28, 130, 306, 200)
 const ROW := 40.0  # przy większej liczbie wyników wiersze się zagęszczają
 const ICON := 32.0
 const PCT_X := 40.0

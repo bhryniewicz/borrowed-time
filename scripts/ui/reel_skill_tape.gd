@@ -4,6 +4,7 @@
 class_name ReelSkillTape
 extends RefCounted
 
+## Taśmy „Burzy” (pozostałe umiejętności podają swoje listy: ReelSkillShow.tape_ids()).
 const IDS: Array[StringName] = [&"skill_bolt_0", &"skill_bolt_1", &"skill_bolt_2", &"skill_bolt_3", &"skill_bolt_hit",
 	&"skill_bolt_arc", &"skill_bolt_jump", &"skill_bolt_crawl", &"skill_bolt_scorch"]
 
@@ -12,18 +13,25 @@ static func path(id: StringName) -> String:
 	return "res://" + String(UiAssets.entry(id).get("file", ""))
 
 
-static func request() -> void:
-	for id in IDS:
+static func request(ids := IDS) -> void:
+	for id in ids:
 		if UiAssets.has_file(id):
 			ResourceLoader.load_threaded_request(path(id))
 
 
-static func collect() -> Dictionary:
+static func collect(ids := IDS) -> Dictionary:
 	var out := {}
-	for id in IDS:
+	for id in ids:
 		if UiAssets.has_file(id):
 			out[id] = ResourceLoader.load_threaded_get(path(id))
 	return out
+
+
+## Biały kafel – prostokąt z UV dla shaderów warstw.
+static func white() -> Texture2D:
+	var im := Image.create(2, 2, false, Image.FORMAT_L8)
+	im.fill(Color(1, 1, 1))
+	return ImageTexture.create_from_image(im)
 
 
 static func draw(ci: CanvasItem, tapes: Dictionary, id: StringName, f: int, at: Vector2, power: float) -> void:

@@ -152,22 +152,14 @@ static func why(w: Dictionary) -> String:
 
 ## Dymek z warunkiem blokady (szerokość `w`) – ukryty, dopóki ktoś nie wskaże kłódki.
 static func tip(text: String, w: float) -> Control:
-	var l := ink(text, 16, Pal.BONE, Rect2(0, 0, w - 32, 0), HORIZONTAL_ALIGNMENT_CENTER)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size.x = w - 32
-	var m := MarginContainer.new()
-	for side: String in ["left", "right", "top", "bottom"]:
-		m.add_theme_constant_override("margin_" + side, 12)
-	m.add_child(l)
-	var p := PanelContainer.new()
+	var l := UiTip.text(text, w - 32)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var p := UiTip.panel()
 	p.name = "Tip"
-	p.theme_type_variation = &"PanelTooltip"
 	p.custom_minimum_size.x = w
-	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.z_index = 5
 	p.visible = false
-	p.add_child(m)
+	p.add_child(l)
 	return p
 
 

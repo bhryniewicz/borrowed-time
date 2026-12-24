@@ -96,12 +96,12 @@ func _ready() -> void:
 	super()
 	UiAssets.linear(self)
 	set_notify_transform(true)
-	_tip = CharBits.box(Pal.VOID, Pal.INK, 3, 12)
+	_tip = UiTip.panel()
 	_tip.name = "ArrowTip"
 	_tip.visible = false
 	_tip.z_index = TIP_Z
 	_tip.top_level = true  # poza układem i przycięciem kontenera
-	_tip_label = StaffFileBits.silk("", 16, Pal.BONE)
+	_tip_label = UiTip.text("")
 	_tip.add_child(_tip_label)
 	add_child(_tip)
 	_fill_tip()

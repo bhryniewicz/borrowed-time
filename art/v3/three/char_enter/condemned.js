@@ -13,9 +13,10 @@ export async function make() {
   scene.environment = envFrom(R.renderer, 0x08070a, [[0xc9bccb, 5, [-9, 11, 9], 9, 5], [0x6b5a8c, 3, [13, 3, 7], 5, 9],
     [PAL.scab, 3, [3, -12, 7], 12, 5]]);
   scene.environmentIntensity = 0.75;
-  const iron = std([0.27, 0.255, 0.27], 0.9, { rust: 0.75, rustCol: [0.3, 0.125, 0.09], bumpScale: 7 });
+  const iron = std([0.27, 0.255, 0.27], 0.9, { rust: 0.6, rustCol: [0.22, 0.12, 0.1], bumpScale: 7 });
   const rough = std([0.2, 0.19, 0.22], 0.5, { rust: 0.2, bumpScale: 7, metalness: 0.25 });
-  const hotCore = new THREE.MeshStandardMaterial({ color: 0x3a1a12, emissive: 0xff7a48, emissiveIntensity: 2.2, roughness: 0.8 });
+  const hotCore = new THREE.MeshStandardMaterial({ color: 0x2c2628, emissive: 0xe0522a, emissiveIntensity: 1, roughness: 0.75, metalness: 0.4,
+    flatShading: true });
 
   // --- ogniwo: stadion z grubego drutu, spawane w połowie boku
   const half = (a0, a1, n) => { const L = 0.66, w = 0.78, p = [];
@@ -119,7 +120,7 @@ export async function make() {
   const sparks = swarm(scene, new THREE.OctahedronGeometry(0.03, 0), spark, [...Array(90)].map(() => { const a = r() * 6.283, q = rand(5, 30);
     return { born: HIT + r() * 1.5, p: C.clone().setZ(0.9), v: V(Math.cos(a) * q, Math.sin(a) * q, rand(2, 24)), axis: V(0, 1, 0), w: 0,
       g: 30, drag: 2.2, s: rand(0.5, 1.5), along: 0.16, life: rand(0.12, 0.42) }; }), true);
-  const flash = glow(scene, 0xffa27a, 9), heat = R.point(0xff7a48, 0, 12, [C.x, C.y, 2.2]);
+  const flash = glow(scene, 0xffa27a, 9), heat = R.point(0xf07848, 0, 9, [C.x, C.y, 2.2]);
 
   return R.api((f) => {
     chains(f);
@@ -135,11 +136,12 @@ export async function make() {
         fly(o.node, q, (f - HIT - o.lag) / 60); }
     }
     halves.forEach((h, i) => { h.visible = f >= HIT; const s = i ? 1 : -1;
-      fly(h, { p: C.clone().setZ(A.z), v: A.d.clone().multiplyScalar(s * 9).add(V(0, -s * 5, i ? 30 : 23)), axis: V(0.3, s * 0.6, 0.8 * s).normalize(),
-        w: 9, g: 10 }, tau); if (h.position.z > CAM_Z - 1.4) h.visible = false; h.scale.setScalar(A.scale); });
+      fly(h, { p: C.clone().setZ(A.z), v: A.d.clone().multiplyScalar(s * (i ? 17 : 21)).add(V(0, -s * 9, i ? 25 : 19)), axis: V(0.3, s * 0.6, 0.8 * s).normalize(),
+        w: 11, g: 14 }, tau); if (h.position.z > CAM_Z - 1.4) h.visible = false; h.scale.setScalar(A.scale); });
     chips(f); dust(f); frag(f); sparks(f);
     const strain = smooth(span(f, 12, HIT)) * (f < HIT ? 1 : 0), burst = f >= HIT ? Math.exp(-(f - HIT) * 0.3) : 0;
-    heat.intensity = strain * 26 + burst * 150; flash.position.set(C.x, C.y, 1.6);
+    heat.intensity = strain * 13 + burst * 95; hotCore.emissiveIntensity = 0.04 + 1.5 * Math.exp(-Math.max(0, f - HIT) * 0.17);
+    flash.position.set(C.x, C.y, 1.6);
     flash.material.opacity = strain * 0.16 + burst * 0.75; flash.scale.setScalar(3 + burst * 8);
   });
 }

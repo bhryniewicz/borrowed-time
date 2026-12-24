@@ -1,5 +1,5 @@
 # Sonda liczników prawego panelu (18.12.2026): prawdziwa gra (main.tscn), Krew / Dusze ustawione z argumentów
-# (`-- --blood=1100 --souls=25400`, `--sand_s=449` – czas w Klepsydrze), opcjonalnie
+# (`-- --blood=1100 --souls=25400 --slots=12`, `--sand_s=449` – czas w Klepsydrze), opcjonalnie
 # `--hover=machines|shop|alembic` (mysz nad zakładką).
 # Użycie: godot --path . res://tests/scenes/panel_numbers_probe.tscn --write-movie <out>.png --fixed-fps 5
 #   --quit-after 12 -- --blood=1100 --souls=6
@@ -34,6 +34,8 @@ func _process(delta: float) -> void:
 		Run.blood = int(_args["blood"])
 	if _args.has("souls"):
 		Run.souls = int(_args["souls"])
+	if _args.has("slots"):  # trzecia liczba (zajęte Gniazda)
+		Run.slots_used = int(_args["slots"])
 	if _args.has("sand_s"):  # czas w Klepsydrze (s) – zrzuty tabliczki timera przy dużych czasach
 		Run.sand_ticks = int(_args["sand_s"]) * DB.balance.ticks_per_second()
 	EventBus.currency_changed.emit({})

@@ -160,7 +160,7 @@ const TILT_OUT_S := 0.25
 ## v8: karta Maszyny zamiast zwoju – grafika, rozmiar, pasek z numerem, zwinięcie w żeton przy wyjściu (s)
 const CARD_ID := &"machine_sheet_prize"
 const CARD_SIZE := Vector2(540, 400)
-const CARD_HEAD := Rect2(36, 40, 474, 16)  # linia pisma paska
+const CARD_HEAD := Rect2(32, 40, 478, 16)  # linia pisma paska
 const CARD_SHADOW := Vector2(8, 10)
 const CARD_OUT_S := 0.30
 const INK_SHADER := preload("res://shaders/schem_ink_reveal.gdshader")

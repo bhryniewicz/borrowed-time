@@ -1,4 +1,4 @@
-# Tooltip Zsypu (M7 §8; brak makiety – styl PanelTooltip jak `.cl-tip` systemu): `THE CHUTE`, fala
+# Tooltip Zsypu (M7 §8; brak makiety – styl UiTip): `THE CHUTE`, fala
 # `2 EVERY 0:12`, Tłum `CROWD 1 / 4` i Sito `SIEVE 0 / 4` – tylko poziomy (Z08, D220: kucie i Sito kupuje się
 # w Ladzie – `buy_counter {item: crowd|sieve}`), `RARE 5%`, Naznaczeni `MARKED 9%`
 # (klepsydra; szansa dla następnej zwykłej ofiary – rośnie z pity). Dane: snapshot `chute` (M7); brak pola → wiersz
@@ -13,7 +13,7 @@ var _key := ""
 
 
 func _ready() -> void:
-	theme_type_variation = &"PanelContainer"
+	theme_type_variation = &"PanelTooltip"
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	custom_minimum_size = Vector2(W, 0)
 	_col = UiBits.vbox(8)
@@ -33,13 +33,13 @@ func refresh() -> void:
 		return
 	_key = key
 	UiBits.clear(_col)
-	_col.add_child(UiBits.label(tr("UI_THE_CHUTE"), &"LabelTitle"))
+	_col.add_child(UiTip.head(tr("UI_THE_CHUTE")))
 	var wave := HBoxContainer.new()
 	wave.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var wl := UiBits.label(tr("UI_NEXT_WAVE"), &"LabelLabel", Pal.BONE_SHADE)
+	var wl := UiTip.text(tr("UI_NEXT_WAVE"))
 	wl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	wave.add_child(wl)
-	wave.add_child(UiBits.label(tr("UI_WAVE_EVERY_FMT").format({"n": int(ch.get("wave_size", 0)),
+	wave.add_child(UiTip.text(tr("UI_WAVE_EVERY_FMT").format({"n": int(ch.get("wave_size", 0)),
 		"t": Hourglass.format_seconds(roundi(float(ch.get("wave_interval_s", 0.0))))})))
 	_col.add_child(wave)
 	if ch.has("crowd_level"):
@@ -57,7 +57,7 @@ func _level_row(icon: StringName, text: String, right: Control) -> HBoxContainer
 	var row := UiBits.hbox(8)
 	row.alignment = BoxContainer.ALIGNMENT_BEGIN
 	row.add_child(UiAssets.sprite(icon, 2))  # v3 (G5): ikony Ciężaru/Naznaczonego v3 w 32 px
-	var l := UiBits.label(text)
+	var l := UiTip.text(text)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(l)
 	if right != null:

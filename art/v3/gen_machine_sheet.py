@@ -19,20 +19,29 @@ import gen_work_form as wf
 
 OUT = Path(__file__).resolve().parents[2] / "assets/ui/form"
 W, H = 540, 1030  # = MachineSheet.SIZE
-PHOTO = (28, 62, 518, 356)  # = MachineSheet.PHOTO
+PHOTO = (28, 70, 518, 356)  # = MachineSheet.PHOTO
 FIELD = (292, 872, 500, 986)  # = MachineSheet.FIELD
 RULES = (596, 830)  # kreski działów: nad „jak działa” i nad stopką
 FLOOR = 0.85  # linia posadzki na zdjęciu
 PRIZE_H = 400
+PRIZE_XM = 18  # linia marginesu odcinka 4 px bliżej lewej krawędzi (autor 24.12.2026)
 SETS = {"verdict": (610, (96, 40, 50)), "trial": (640, (78, 66, 104)), "penance": (670, (98, 92, 104))}
 
 
 class Sheet(wf.Form):
     TOP = BOT = -14  # bez perforacji – górę i dół wyrywa torn_ends
+    BAND = (30, 56)  # = MachineSheet.HEAD_Y; 8 px niżej niż na małych drukach (autor 24.12.2026)
+    WEAR = 0.26
 
     def __init__(self, seed, h):
         super().__init__(W, seed, False)
         self.HT, self.HB = h, -60  # bez linijek i stopki
+
+
+class Prize(Sheet):
+    BAND = wf.Form.BAND
+    WEAR = 0.0
+    TEX = H  # ta sama skala plam co na karcie – niski odcinek nie ma ciemnej chmury na środku
 
 
 def hall(w, h, seed, tint):
@@ -91,13 +100,14 @@ def main():
         with_photo(paper, seed + 11, tint)
         lo.torn_ends(paper, seed % 97 + 10).save(OUT / f"machine_sheet_{fam}.png", optimize=True)
         print(f"machine_sheet_{fam}.png")
-    paper = Sheet(705, PRIZE_H).paper(PRIZE_H)
+    wf.XM = PRIZE_XM
+    paper = Prize(760, PRIZE_H).paper(PRIZE_H)
 
     def grid(d):
-        for x in range(40, W - 24, 26):
-            d.line([(x, 66), (x, PRIZE_H - 26)], fill=wf.PRINT + (70 if (x - 40) % 130 else 120,))
+        for x in range(PRIZE_XM + 18, W - 24, 26):
+            d.line([(x, 66), (x, PRIZE_H - 26)], fill=wf.PRINT + (70 if (x - PRIZE_XM - 18) % 130 else 120,))
         for y in range(66, PRIZE_H - 24, 26):
-            d.line([(40, y), (W - 24, y)], fill=wf.PRINT + (70 if (y - 66) % 130 else 120,))
+            d.line([(PRIZE_XM + 18, y), (W - 28, y)], fill=wf.PRINT + (70 if (y - 66) % 130 else 120,))
 
     worn(paper, grid, 714)
     lo.torn_ends(paper, 71).save(OUT / "machine_sheet_prize.png", optimize=True)

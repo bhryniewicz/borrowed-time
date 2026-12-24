@@ -1,7 +1,7 @@
 # HudMenuCorner – przycisk menu w prawym górnym rogu prawego panelu, 54 px od prawej krawędzi panelu, 12 px od góry
 # – obok prawej iglicy, nie zasłania czaszki ramy. 19.12.2026 (autor): zamiast klepsydry trzy kreski – pikselowa
 # ikona 44×44 (`hud_menu_button`, taśma 3 klatek: spoczynek / najechanie / wciśnięty-otwarte, Nearest), najechanie
-# + podpis `MENU · ESC` z lewej na płaskiej płytce. Klik = ta sama akcja co Esc w życiu (`open_menu` → pauza piasku
+# + podpis `MENU · ESC` z lewej w dymku UiTip. Klik = ta sama akcja co Esc w życiu (`open_menu` → pauza piasku
 # `menu` → PauseMenuScreen na środku ekranu). Widoczny tylko, gdy `open_menu` jest na liście i aktywne (jak Esc
 # w main.gd); przy otwartym menu chowa się – ikonę w stanie „otwarte” rysuje PauseMenuScreen nad przyciemnieniem.
 # UI tylko czyta stan i woła GameAPI.decide.
@@ -19,7 +19,7 @@ const GROUP := &"hud_menu_corner"
 var _hover := false
 var _down := false
 var _poll := 0.0
-var _tip: Label
+var _tip: PanelContainer
 
 
 func _init() -> void:
@@ -34,13 +34,9 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	_tip = UiBits.label(tr("HUD_MENU_CORNER_TIP"), &"LabelLabel", Pal.BONE)
+	_tip = UiTip.panel()
 	_tip.name = "Tip"
-	_tip.uppercase = true
-	_tip.add_theme_color_override(&"font_shadow_color", Pal.INK)
-	_tip.add_theme_constant_override(&"shadow_offset_x", 0)
-	_tip.add_theme_constant_override(&"shadow_offset_y", 2)
-	_tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_tip.add_child(UiTip.text(tr("HUD_MENU_CORNER_TIP")))
 	_tip.visible = false
 	add_child(_tip)
 	mouse_entered.connect(func() -> void:
@@ -64,7 +60,7 @@ func _ready() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED and _tip != null:
-		_tip.text = tr("HUD_MENU_CORNER_TIP")
+		(_tip.get_child(0) as Label).text = tr("HUD_MENU_CORNER_TIP")
 
 
 func _place() -> void:
@@ -100,9 +96,8 @@ func _sync_tip() -> void:
 	if _tip == null:
 		return
 	_tip.visible = _hover and visible
-	var w := _tip.get_minimum_size()
-	_tip.size = w
-	_tip.position = Vector2(-12.0 - w.x, (SIZE.y - w.y) * 0.5 + 2.0).round()
+	_tip.reset_size()
+	_tip.position = Vector2(-UiTip.GAP - _tip.size.x, (SIZE.y - _tip.size.y) * 0.5).round()
 	queue_redraw()
 
 
@@ -127,13 +122,6 @@ func open() -> void:
 
 
 func _draw() -> void:
-	if _hover and _tip != null and _tip.visible:
-		# płaska płytka pod podpisem (czytelność na kamieniu ramy): void-deep, obrys 1 px void, cień ink
-		var r := Rect2(_tip.position - Vector2(10, 6), _tip.size + Vector2(20, 10)).abs()
-		r = Rect2(r.position.round(), r.size.round())
-		draw_rect(Rect2(r.position + Vector2(4, 4), r.size), Pal.INK)
-		draw_rect(r, Pal.VOID_DEEP)
-		draw_rect(r, Pal.VOID, false, 1.0)
 	draw_icon(self, Rect2(Vector2.ZERO, SIZE), 2 if _down else (1 if _hover else 0))
 
 

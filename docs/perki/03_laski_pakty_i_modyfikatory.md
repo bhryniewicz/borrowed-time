@@ -1,6 +1,6 @@
 # Łaski, Pakty, wzmocnienia, Kajdany, postacie, kary – ściąga „wszystko, co zmienia liczby”
 
-> Kanon: `../DECYZJE.md` (E1–E7, L4, Z5, Z6, H2, P2, sekcja 3: Cela→Chór, Nawrócenie→rekrutacja, brak zakładów; 2.16: D8, D13, D13b, D16, D20, D22, D22b, D24, D31). Źródła (w `../zrodla/`): `Koperty.md` v2, `Lata.md` v3, `03_postacie.md`, `04_kolejka_ofiar_automatyzacja.md`. Staty i wzór składania: `00_zasady_projektowania_perkow.md` §4–5. Drzewo Blizn: `01_…`, drzewko Maszyny: `02_…`. Liczby robocze.
+> Kanon: `../DECYZJE.md` (E1–E7, L4, Z5, Z6, H2, P2, sekcja 3: Cela→Chór, Nawrócenie→rekrutacja, brak zakładów; 2.16: D8, D13, D13b, D16, D20, D22, D22b, D24, D31). Źródła (w `../zrodla/`): `Koperty.md` v2, `Lata.md` v3, `03_postacie.md`, `04_kolejka_ofiar_automatyzacja.md`. Staty i wzór składania: `00_zasady_projektowania_perkow.md` §4–5. Akta pracownika: `01_…`, drzewko Maszyny: `02_…`. Liczby robocze.
 
 Kolumny wspólne: **źródło** (skąd), **czas** (jak długo), **stat** (z rejestru), **stack** (czy to samo źródło sumuje się ze sobą; różne źródła zawsze sumują się wg wzoru 5.3), **HUD** (jak wygląda; `EffectChip` = żeton pod klepsydrą w prawym panelu, W1).
 
@@ -40,7 +40,7 @@ Pożyczka u Demona **zostaje** (D8f) – mieści się w „złe tylko na chwilę
 
 ---
 
-## 3. Pakty Drzewa Blizn (3, na zawsze; cena działa zawsze / od Kręgu V tylko aktywny)
+## 3. Pakty Akt pracownika (3, na zawsze; cena działa zawsze / od Kręgu V tylko aktywny)
 
 Pełny opis w `01_drzewo_blizn.md` §4. Tu tylko „co zmienia liczby”:
 
@@ -183,7 +183,7 @@ Krew ograniczona: ikony z opatrunkiem (`_reduced`). Lombard Ciała jest otwarty 
 | `curse` (Przekleństwo na czas) | `alarm` | ikona + licznik | pierwszy w rzędzie | końca licznika |
 | `shackle` (Kajdany) | `blood`; Ostatnie `alarm` większe | ikona | **osobny rząd** pod `LATA` | końca życia / Zerwania |
 | `sacrifice` (Lombard Ciała) | `scab` | mini-ikona części | obok Kajdan | końca życia |
-| `pact_tree` (aktywny Pakt Blizn od Kręgu V) | `alarm` cienka | ikona Paktu | początek rzędu Kajdan | zawsze |
+| `pact_tree` (aktywny Pakt Udziałów od Kręgu V) | `alarm` cienka | ikona Paktu | początek rzędu Kajdan | zawsze |
 | Haki, Okup, Chór, postęp życia, drzewko Maszyny | brak żetonu | widoczne w tooltipie tempa / kafli walut (`+10% HOOKS`, `−10% RANSOM`, `×1.25 · 10:00`) | prawy panel | – |
 
 Zasady: maks. 8 żetonów w rzędzie, dalej `+n` z tooltipem listy; klik w żeton = tooltip z pełnym rozbiciem źródeł (`StatBook.breakdown`); pauza zatrzymuje liczniki; „ogranicz ruch” wyłącza pulsowanie ostatnich 5 s. Każdy żeton ma `source_id`, żeby odświeżenie tej samej karty podmieniło licznik zamiast dodać drugi żeton.

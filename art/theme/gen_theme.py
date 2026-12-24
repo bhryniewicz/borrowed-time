@@ -1,24 +1,25 @@
 """Generator Theme HD: siatki 9-patchy (art/src/theme_9p_*.json) → PNG (assets/theme/9p_*.png),
 fonty (assets/fonts/silkscreen.tres, pixelify.tres) i assets/theme/main_theme.tres.
 
-Kolory WYŁĄCZNIE z art/palette.json (generowany z tokens.json przez tools/sync_palette.py) –
+Kolory WYŁĄCZNIE z assets/palette/palette.json (generowany z tokens.json przez tools/sync_palette.py) –
 w .tres trafiają dokładne wartości tokenów. Nie edytuj wygenerowanych plików ręcznie: zmień ten skrypt.
 
 ROBOCZE (D53): rozmiary 9-patchy. Ramka 4 px `ink` + wewnętrzna ramka 3 px + środek 4 px,
 twardy cień 6 px `ink` wtopiony w teksturę (prawo-dół, `expand_margin` 6) – patrz docs/grafika/typografia.md
 i docs/grafika/01_przeniesienie_do_godota.md §3.
 
-Użycie: python3 art/theme/gen_theme.py
+Użycie: python3 art/theme/gen_theme.py   (potem: godot --headless --import)
 """
 from __future__ import annotations
 
 import json
-import subprocess
 import sys
 from pathlib import Path
 
+from PIL import Image
+
 ROOT = Path(__file__).resolve().parents[2]
-PAL = json.loads((ROOT / "art/palette.json").read_text(encoding="utf-8"))["colors"]
+PAL = json.loads((ROOT / "assets/palette/palette.json").read_text(encoding="utf-8"))["colors"]
 SH = 6  # twardy cień (shadow-hard-lg)
 
 
@@ -198,6 +199,9 @@ NINE = {
     "section_inset": (boxed(16, 16, INK4 + [("panel", 3)], "void", False), (7, 7, 7, 7), (0, 0),
                       "Lista wierszy, czas, kafel statystyki, pole ikony tooltipa (.ls-rows, .ls-time, .ls-stat, "
                       ".st-tip .ib): void, ink 4, ramka panel 3"),
+    "tip": (boxed(18, 18, [("void", 3)], "bone", 3, bevel_top=("scab", 3), bevel_bottom=("bone-shade", 3)),
+            (3, 6, 6, 9), (3, 3),
+            "Dymki Piwnicy i panelu (24.12.2026): karteczka jak druki firmy – papier bone, pasek scab u góry"),
     "tooltip": (boxed(16, 16, INK4 + [("panel", 3)], "void", 8), (7, 7, 15, 15), (8, 8),
                 "PerkTooltip 520 (.st-tip): void, ink 4, ramka panel 3, cień 8 (pasek gałęzi rysuje scena)"),
     "price_scab": (boxed(14, 14, [("ink", 3), ("scab", 3)], "void-2", False), (6, 6, 6, 6), (0, 0),
@@ -367,7 +371,7 @@ NINE.update({
 })
 
 
-LETTERS = json.loads((ROOT / "art/palette.json").read_text(encoding="utf-8"))["letters"]
+LETTERS = json.loads((ROOT / "assets/palette/palette.json").read_text(encoding="utf-8"))["letters"]
 TOK2L = {v: k for k, v in LETTERS.items()}
 
 
@@ -385,6 +389,20 @@ def write_grids() -> list:
         p.write_text(json.dumps(src, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         srcs.append(p)
     return srcs
+
+
+def write_png(src: dict) -> None:
+    rows = src["frames"][0]
+    im = Image.new("RGBA", (len(rows[0]), len(rows)))
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row):
+            if src["legend"][c]:
+                h = PAL[src["legend"][c]].lstrip("#")
+                im.putpixel((x, y), (*(int(h[i:i + 2], 16) for i in (0, 2, 4)), 255))
+    out = ROOT / src["out"]
+    if out.exists() and Image.open(out).convert("RGBA").tobytes() == im.tobytes():
+        return  # bez zmian – nie ruszaj pliku
+    im.save(out)
 
 
 # ---------------------------------------------------------------- .tres
@@ -431,9 +449,20 @@ def write_fonts() -> None:
         'base_font = ExtResource("1_base")\n', encoding="utf-8")
 
 
+def label_tip(name: str, px: int) -> list:
+    """Tekst dymku: krój druków (Special Elite) tuszem na papierze; nagłówek – gruby odcisk."""
+    font = "f_type_bold" if name.endswith("Head") else "f_type"
+    return [f'{name}/base_type = &"Label"', f"{name}/colors/font_color = {col('void')}",
+            f"{name}/colors/font_shadow_color = Color(0, 0, 0, 0)",
+            f"{name}/constants/line_spacing = 0", f"{name}/constants/outline_size = 0",
+            f"{name}/font_sizes/font_size = {px}", f'{name}/fonts/font = ExtResource("{font}")']
+
+
 def write_theme() -> None:
     ext = ['[ext_resource type="FontVariation" path="res://assets/fonts/silkscreen.tres" id="f_silk"]',
-           '[ext_resource type="FontVariation" path="res://assets/fonts/pixelify.tres" id="f_body"]']
+           '[ext_resource type="FontVariation" path="res://assets/fonts/pixelify.tres" id="f_body"]',
+           '[ext_resource type="FontVariation" path="res://assets/fonts/typewriter.tres" id="f_type"]',
+           '[ext_resource type="FontVariation" path="res://assets/fonts/typewriter_bold.tres" id="f_type_bold"]']
     for size in SILK_TIGHT:
         ext.append(f'[ext_resource type="FontVariation" path="res://assets/fonts/silkscreen_{size}.tres" id="f_s{size}"]')
     for nid in NINE:
@@ -507,7 +536,7 @@ def write_theme() -> None:
     sbt("sb_fill_grace", "meter_fill_grace")
     sbt("sb_badge", "plaque_bone", (16, 8, 16, 8))
     # M2: Piwnica (ściana, posadzka, Maszyny, ekran Budowy)
-    sbt("sb_pull", "pull", (8, 4, 8, 4))
+    sbt("sb_pull", "tip", (9, 7, 9, 6))
     sbt("sb_wave", "wave", (8, 4, 8, 6))
     sbt("sb_val", "wave", (6, 2, 6, 2))
     sbt("sb_val_innocent", "val_innocent", (6, 2, 6, 2))
@@ -522,7 +551,6 @@ def write_theme() -> None:
     sbt("sb_fam_trial", "fam_trial", (6, 2, 6, 2))
     sbt("sb_pip", "pip")
     sbt("sb_pip_on", "pip_on")
-    sbt("sb_tip", "panel", (14, 12, 14, 12))
     sbt("sb_meter_dark", "meter_thin_dark")
     # M3: Koniec życia i Drzewo Blizn (content = padding CSS makiet + krawędzie)
     sbt("sb_card_summary", "card_summary", (56, 48, 56, 44))
@@ -533,7 +561,7 @@ def write_theme() -> None:
     sbt("sb_inset_time", "section_inset", (28, 16, 28, 16))
     sbt("sb_inset_stat", "section_inset", (18, 14, 18, 14))
     sbt("sb_inset_bare", "section_inset", (7, 7, 7, 7))
-    sbt("sb_tooltip", "tooltip", (4, 0, 4, 4))
+    sbt("sb_tooltip", "tip", (14, 13, 14, 12))  # jeden styl wszystkich dymków
     sbt("sb_price_scab", "price_scab", (17, 12, 17, 12))
     sbt("sb_pill", "pill", (4, 3, 8, 3))
     sbt("sb_pill_poor", "pill_scab", (4, 3, 8, 3))
@@ -724,7 +752,7 @@ def write_theme() -> None:
         'PanelFamTrial/base_type = &"PanelContainer"', 'PanelFamTrial/styles/panel = SubResource("sb_fam_trial")',
         'PanelPip/base_type = &"Panel"', 'PanelPip/styles/panel = SubResource("sb_pip")',
         'PanelPipOn/base_type = &"Panel"', 'PanelPipOn/styles/panel = SubResource("sb_pip_on")',
-        'PanelTip/base_type = &"PanelContainer"', 'PanelTip/styles/panel = SubResource("sb_tip")',
+        'PanelTip/base_type = &"PanelContainer"', 'PanelTip/styles/panel = SubResource("sb_tooltip")',
         'ButtonMachine/base_type = &"Button"', 'ButtonMachine/styles/normal = SubResource("sb_empty")',
         'ButtonMachine/styles/hover = SubResource("sb_empty")', 'ButtonMachine/styles/pressed = SubResource("sb_empty")',
         'ButtonMachine/styles/hover_pressed = SubResource("sb_empty")',
@@ -740,6 +768,9 @@ def write_theme() -> None:
         'PanelInsetStat/base_type = &"PanelContainer"', 'PanelInsetStat/styles/panel = SubResource("sb_inset_stat")',
         'PanelInsetBare/base_type = &"PanelContainer"', 'PanelInsetBare/styles/panel = SubResource("sb_inset_bare")',
         'PanelTooltip/base_type = &"PanelContainer"', 'PanelTooltip/styles/panel = SubResource("sb_tooltip")',
+        # dymki silnika (`tooltip_text`) – ta sama karteczka
+        'TooltipPanel/base_type = &"PopupPanel"', 'TooltipPanel/styles/panel = SubResource("sb_tooltip")',
+        *label_tip("TooltipLabel", 20), *label_tip("LabelTip", 20), *label_tip("LabelTipHead", 22),
         'PanelPriceScab/base_type = &"PanelContainer"', 'PanelPriceScab/styles/panel = SubResource("sb_price_scab")',
         'PanelPill/base_type = &"PanelContainer"', 'PanelPill/styles/panel = SubResource("sb_pill")',
         'PanelPillPoor/base_type = &"PanelContainer"', 'PanelPillPoor/styles/panel = SubResource("sb_pill_poor")',
@@ -867,11 +898,7 @@ def write_theme() -> None:
 def main() -> int:
     (ROOT / "assets/theme").mkdir(parents=True, exist_ok=True)
     for p in write_grids():
-        r = subprocess.run([sys.executable, str(ROOT / "tools/art/grid_to_png.py"), str(p), "--preview", "8"],
-                           capture_output=True, text=True)
-        if r.returncode:
-            print(r.stderr, file=sys.stderr)
-            return 1
+        write_png(json.loads(p.read_text(encoding="utf-8")))
     write_fonts()
     write_theme()
     print(f"Theme HD: {len(NINE)} 9-patchy, main_theme.tres, fonty silkscreen/pixelify.tres")

@@ -1,9 +1,11 @@
-[gd_resource type="Theme" load_steps=258 format=3]
+[gd_resource type="Theme" load_steps=260 format=3]
 
 ; GENEROWANY przez art/theme/gen_theme.py – nie edytuj ręcznie. Kolory = tokeny (art/palette.json).
 
 [ext_resource type="FontVariation" path="res://assets/fonts/silkscreen.tres" id="f_silk"]
 [ext_resource type="FontVariation" path="res://assets/fonts/pixelify.tres" id="f_body"]
+[ext_resource type="FontVariation" path="res://assets/fonts/typewriter.tres" id="f_type"]
+[ext_resource type="FontVariation" path="res://assets/fonts/typewriter_bold.tres" id="f_type_bold"]
 [ext_resource type="FontVariation" path="res://assets/fonts/silkscreen_16.tres" id="f_s16"]
 [ext_resource type="FontVariation" path="res://assets/fonts/silkscreen_24.tres" id="f_s24"]
 [ext_resource type="FontVariation" path="res://assets/fonts/silkscreen_32.tres" id="f_s32"]
@@ -59,6 +61,7 @@
 [ext_resource type="Texture2D" path="res://assets/theme/9p_modal_scab.png" id="t_modal_scab"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_score_scab.png" id="t_score_scab"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_section_inset.png" id="t_section_inset"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_tip.png" id="t_tip"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_tooltip.png" id="t_tooltip"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_price_scab.png" id="t_price_scab"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_button_warn.png" id="t_button_warn"]
@@ -535,15 +538,15 @@ expand_margin_right = 4.0
 expand_margin_bottom = 4.0
 
 [sub_resource type="StyleBoxTexture" id="sb_pull"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-texture = ExtResource("t_pull")
+content_margin_left = 9.0
+content_margin_top = 7.0
+content_margin_right = 9.0
+content_margin_bottom = 6.0
+texture = ExtResource("t_tip")
 texture_margin_left = 3.0
-texture_margin_top = 3.0
+texture_margin_top = 6.0
 texture_margin_right = 6.0
-texture_margin_bottom = 6.0
+texture_margin_bottom = 9.0
 expand_margin_right = 3.0
 expand_margin_bottom = 3.0
 
@@ -715,19 +718,6 @@ texture_margin_top = 2.0
 texture_margin_right = 2.0
 texture_margin_bottom = 2.0
 
-[sub_resource type="StyleBoxTexture" id="sb_tip"]
-content_margin_left = 14.0
-content_margin_top = 12.0
-content_margin_right = 14.0
-content_margin_bottom = 12.0
-texture = ExtResource("t_panel")
-texture_margin_left = 7.0
-texture_margin_top = 7.0
-texture_margin_right = 13.0
-texture_margin_bottom = 13.0
-expand_margin_right = 6.0
-expand_margin_bottom = 6.0
-
 [sub_resource type="StyleBoxTexture" id="sb_meter_dark"]
 content_margin_left = 0.0
 content_margin_top = 0.0
@@ -832,17 +822,17 @@ texture_margin_right = 7.0
 texture_margin_bottom = 7.0
 
 [sub_resource type="StyleBoxTexture" id="sb_tooltip"]
-content_margin_left = 4.0
-content_margin_top = 0.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-texture = ExtResource("t_tooltip")
-texture_margin_left = 7.0
-texture_margin_top = 7.0
-texture_margin_right = 15.0
-texture_margin_bottom = 15.0
-expand_margin_right = 8.0
-expand_margin_bottom = 8.0
+content_margin_left = 14.0
+content_margin_top = 13.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+texture = ExtResource("t_tip")
+texture_margin_left = 3.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 9.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
 
 [sub_resource type="StyleBoxTexture" id="sb_price_scab"]
 content_margin_left = 17.0
@@ -1903,7 +1893,7 @@ PanelPip/styles/panel = SubResource("sb_pip")
 PanelPipOn/base_type = &"Panel"
 PanelPipOn/styles/panel = SubResource("sb_pip_on")
 PanelTip/base_type = &"PanelContainer"
-PanelTip/styles/panel = SubResource("sb_tip")
+PanelTip/styles/panel = SubResource("sb_tooltip")
 ButtonMachine/base_type = &"Button"
 ButtonMachine/styles/normal = SubResource("sb_empty")
 ButtonMachine/styles/hover = SubResource("sb_empty")
@@ -1929,6 +1919,29 @@ PanelInsetBare/base_type = &"PanelContainer"
 PanelInsetBare/styles/panel = SubResource("sb_inset_bare")
 PanelTooltip/base_type = &"PanelContainer"
 PanelTooltip/styles/panel = SubResource("sb_tooltip")
+TooltipPanel/base_type = &"PopupPanel"
+TooltipPanel/styles/panel = SubResource("sb_tooltip")
+TooltipLabel/base_type = &"Label"
+TooltipLabel/colors/font_color = Color(0.105882, 0.101961, 0.113725, 1)
+TooltipLabel/colors/font_shadow_color = Color(0, 0, 0, 0)
+TooltipLabel/constants/line_spacing = 0
+TooltipLabel/constants/outline_size = 0
+TooltipLabel/font_sizes/font_size = 20
+TooltipLabel/fonts/font = ExtResource("f_type")
+LabelTip/base_type = &"Label"
+LabelTip/colors/font_color = Color(0.105882, 0.101961, 0.113725, 1)
+LabelTip/colors/font_shadow_color = Color(0, 0, 0, 0)
+LabelTip/constants/line_spacing = 0
+LabelTip/constants/outline_size = 0
+LabelTip/font_sizes/font_size = 20
+LabelTip/fonts/font = ExtResource("f_type")
+LabelTipHead/base_type = &"Label"
+LabelTipHead/colors/font_color = Color(0.105882, 0.101961, 0.113725, 1)
+LabelTipHead/colors/font_shadow_color = Color(0, 0, 0, 0)
+LabelTipHead/constants/line_spacing = 0
+LabelTipHead/constants/outline_size = 0
+LabelTipHead/font_sizes/font_size = 22
+LabelTipHead/fonts/font = ExtResource("f_type_bold")
 PanelPriceScab/base_type = &"PanelContainer"
 PanelPriceScab/styles/panel = SubResource("sb_price_scab")
 PanelPill/base_type = &"PanelContainer"

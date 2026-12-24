@@ -35,7 +35,30 @@ const TRACK: Array = [
 ]
 
 
+# Poziomy kursu: próg w udziałach i to, co odblokowuje. Nie każdy poziom coś daje, a niektóre dają 2–3 rzeczy naraz.
+const LEVELS: Array = [
+	[5, ["needle_chair"]], [15, ["butcher", "garnet"]], [30, []], [50, ["iron_maiden"]],
+	[75, ["cheap_envelopes", "seal", "penitent"]], [105, []], [140, []], [180, ["acid_vat"]],
+	[225, ["sand_reserve", "cage_of_shame"]], [275, []], [330, ["onyx", "circle_2", "free_reroll"]], [390, []],
+	[455, ["clock_collar"]], [525, ["confessor", "gambler"]], [600, []], [680, []],
+	[765, ["crown", "great_wheel", "masters_workshop"]], [855, []], [950, ["breath_chamber"]],
+	[1050, ["opal", "circle_5"]], [1155, []], [1265, ["blood_jar"]], [1380, []],
+	[1500, ["clockmaker", "pact_of_flesh", "survivor"]], [1625, []], [1755, ["coil_of_fate"]], [1890, []],
+	[2030, ["circle_9"]],
+]
+
+
+## Poziomy z rzeczami: `[{at, items: [{kind, id, icon, name_key, desc_key}, …]}, …]`.
 static func make() -> Array:
+	var by_id := {}
+	for it: Dictionary in make_flat():
+		by_id[it["id"]] = it
+	return LEVELS.map(func(l: Array) -> Dictionary:
+		return {"at": l[0], "items": (l[1] as Array).map(func(id: String) -> Dictionary: return by_id[id])})
+
+
+## Jeden próg = jedna rzecz (poprzedni koncept, wersja 1).
+static func make_flat() -> Array:
 	return TRACK.map(func(r: Array) -> Dictionary:
 		return {"kind": r[0], "id": r[1], "icon": r[2], "name_key": r[3], "at": r[4],
 			"desc_key": "UI_SHARES_D_" + str(r[1]).to_upper()})

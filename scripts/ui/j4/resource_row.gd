@@ -5,10 +5,9 @@
 # Krew, Dusze, Gniazda `used/total` (zębatka; w referencji `1/4` – rekomendacja Reżysera 27.11: liczba Maszyn /
 # Gniazd, nie Złom). Podpowiedź z SAMĄ nazwą waluty
 # (Z22) + dokładna wartość (Krew: także Passa). Pasek Krew/Dusze i rząd małych walut z v4 usunięte (§6).
-# 18.12.2026 (decyzje autora): ikony walut nie są już wpieczone w ramę – malowane sprite'y 22×24 ×2 (Nearest, 21
-# tokenów; od 22.12.2026 art/v3/gen_symbols_pixel.py: rysunki symboli automatu, 66×60 ×1)
-# nad slotem liczby, mniejsze niż dawne, z większym
-# odstępem od górnej krawędzi ramki (kolumna = slot poszerzony w górę o ikonę).
+# 18.12.2026 (decyzje autora): ikony walut nie są już wpieczone w ramę – malowane sprite'y (rysunki
+# symboli automatu, PNG 66×60) nad slotem liczby; od 24.12.2026 każda o widocznej wysokości ICON_H, z równym
+# odstępem od góry i dołu ramki (kolumna = slot poszerzony w górę o ikonę).
 # `blood_anchor` / `souls_anchor` – cel wylatujących liczb łupu (cellar.gd, Z09).
 # UI tylko czyta (Run, Meta, snapshot) – nic nie liczy.
 class_name ResourceRowJ4
@@ -16,9 +15,12 @@ extends Control
 
 const NUM_SIZE := 24
 const NUM_SHADOW := 2
-const ICON_GAP_V6 := 0  # dół ikony → góra slotu liczby (ikony rysowane przez grę, v6)
-## 18.12.2026 (autor: „padding bottom na liczby minimalnie większy”): liczba o tyle px wyżej niż środek slotu
-const NUM_LIFT := 3
+## 24.12.2026 (autor: „za mały padding z góry”): wspólna wysokość widocznego rysunku ikony (bez pustego marginesu
+## PNG); tylko ten wiersz – wpisy `side_cur_v6_*` w manifeście (także bęben bonusu) zostają 66×60
+const ICON_H := 46.0
+const ICON_GAP_V6 := 3  # dół ikony → góra slotu liczby (ikony rysowane przez grę, v6)
+## liczba o tyle px wyżej niż środek slotu (18.12.2026: 3; 24.12.2026: 6 – równy oddech nad ikoną i pod liczbą)
+const NUM_LIFT := 6
 const REFRESH_S := 0.5
 ## [klucz, id ikony, klucz nazwy w podpowiedzi, slot ramy]
 const COLS := [
@@ -49,13 +51,13 @@ func _init() -> void:
 	custom_minimum_size = box.size
 	for c: Array in COLS:
 		var r := SidePanelSlots.rect(c[3])
-		var top := 0.0 if _baked else UiAssets.screen_size(c[1]).y + ICON_GAP_V6  # kolumna z ikoną nad slotem
+		var top := 0.0 if _baked else ICON_H + ICON_GAP_V6  # kolumna z ikoną nad slotem
 		_cols[c[0]] = _make_col(c[0], c[1], c[2], Rect2(r.position - box.position - Vector2(0, top),
 			r.size + Vector2(0, top)))
 		_cols[c[0]]["num_h"] = r.size.y
 
 
-## Kolumna: obszar slotu (podpowiedź, najechanie), ikona natywna (Nearest) wyśrodkowana nad liczbą.
+## Kolumna: obszar slotu (podpowiedź, najechanie), ikona o wysokości ICON_H wyśrodkowana nad liczbą.
 func _make_col(key: StringName, icon: StringName, name_key: String, r: Rect2) -> Dictionary:
 	var box := Control.new()
 	box.name = "Cur_%s" % String(key)
@@ -66,7 +68,7 @@ func _make_col(key: StringName, icon: StringName, name_key: String, r: Rect2) ->
 	box.set_meta(&"name_key", name_key)
 	var ic := TextureRect.new()
 	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UiAssets.set_sprite(ic, icon)  # pixel art ×2 (Nearest) – rozmiar i filtr z manifestu
+	_fit_icon(ic, icon)
 	ic.visible = not _baked  # v6 do 18.12: ikony walut w ramie
 	box.add_child(ic)
 	var l := UiBits.label("0", &"LabelTitle", Pal.BONE_SHADE)
@@ -80,6 +82,23 @@ func _make_col(key: StringName, icon: StringName, name_key: String, r: Rect2) ->
 	box.mouse_exited.connect(func() -> void: l.add_theme_color_override(&"font_color", Pal.BONE_SHADE))
 	add_child(box)
 	return {"box": box, "icon": ic, "label": l}
+
+
+## Ikona przycięta do widocznego rysunku i przeskalowana do wysokości ICON_H (filtr z manifestu).
+func _fit_icon(ic: TextureRect, id: StringName) -> void:
+	var tex := UiAssets.texture(id)
+	var used := Rect2(tex.get_image().get_used_rect()) if tex != null else Rect2()
+	if used.size.y <= 0.0:
+		return
+	var at := AtlasTexture.new()
+	at.atlas = tex
+	at.region = used
+	ic.texture = at
+	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ic.stretch_mode = TextureRect.STRETCH_SCALE
+	UiAssets.apply_filter(ic, id)
+	ic.custom_minimum_size = Vector2(roundf(used.size.x * ICON_H / used.size.y), ICON_H)
+	ic.size = ic.custom_minimum_size
 
 
 func _ready() -> void:

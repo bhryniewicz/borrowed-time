@@ -10,7 +10,7 @@ Stan na 29.10.2026 (po drugiej rundzie decyzji D1, D13b, D14b, D17b, D22b). Plik
 
 | Warstwa | Waluta | Trwałość | Gdzie w grze | Plik danych | Ekran | Właściciel |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Drzewo Blizn** (32 perki) | Blizny | **na zawsze** (do resetu drzewa, zawsze darmowego) | między życiami | `data/perks/*.tres` (`PerkDef`) | `ScreenScarTree` | projektant perków |
+| **Akta pracownika** (32 perki) | Udziały | **na zawsze** (do resetu drzewa, zawsze darmowego) | między życiami | `data/perks/*.tres` (`PerkDef`) | `ScreenScarTree` | projektant perków |
 | **Drzewko Maszyny** (ok. 70 zębatek) | piasek | **na to życie**, reset po śmierci | w życiu, pauza decyzyjna | `data/upgrade_nodes/*.tres` (`MachineNodeDef`) | `ScreenUpgradeTree` | projektant perków (treść zatwierdzona D3, liczby robocze) |
 | **Schematy** (12 Maszyn) | waluta rodziny + piasek + Złom tier II–III (+ kryształ); tier I bez Złomu (D14) | na to życie, reset co życie; wiedza (sylwetki) zostaje | Stół kreślarski | `data/schematics/*.tres` | `ScreenSchematics` | projektant perków |
 | **Łaski, Wzmocnienia, Pakty z kart** | karty z Kopert (Krew / Dusze / piasek) | Łaska: do końca życia; Wzmocnienie: na czas; Pakt: daje, potem krótko zabiera | Koperty, Ręka | `data/fate_cards/*.tres` (`FateCardDef`) | stół otwierania, `HAND` | projektant perków |
@@ -18,7 +18,7 @@ Stan na 29.10.2026 (po drugiej rundzie decyzji D1, D13b, D14b, D17b, D22b). Plik
 
 Dodatkowo „ujemne perki”: **Kajdany** (Lata, do końca życia), **kary z Kaplicy** (do końca życia), **klauzule Popielatej** i **Przekleństwa** (jednorazowe albo ≤ 1:00). Wszystkie korzystają z tego samego rejestru statów i katalogu efektów – zebrane w `03_laski_pakty_i_modyfikatory.md`.
 
-**Rozgraniczenie Maszyna / Schematy (U1):** drzewko Maszyny = jak Maszyny pracują (premie); Schematy = jakie Maszyny wolno zbudować. Drzewo Blizn nie robi żadnego z tych dwóch wprost – daje start (zasoby, miejsca, flagi) i mnożniki.
+**Rozgraniczenie Maszyna / Schematy (U1):** drzewko Maszyny = jak Maszyny pracują (premie); Schematy = jakie Maszyny wolno zbudować. Akta pracownika nie robi żadnego z tych dwóch wprost – daje start (zasoby, miejsca, flagi) i mnożniki.
 
 ---
 
@@ -29,7 +29,7 @@ Dodatkowo „ujemne perki”: **Kajdany** (Lata, do końca życia), **kary z Kap
 3. **Nigdy nie odblokowuje schematów na start** (S5). Perk może: dać kryształ na start, spełnić cel tier II, obniżyć cenę, dać pierwszy schemat tier I za darmo – ale **zakup na Stole zawsze następuje w tym życiu**.
 4. **Nie dotyka zasad** (co robi Klepsydra, rodzina Maszyny, Zsyp). To mechanik. Projektant modyfikuje liczby i flagi.
 5. **Jedno zdanie z liczbą** w opisie EN i PL. Bez „trochę”, „nieco”.
-6. **Nie zabiera trwałego postępu** bez wyboru gracza („Śmierć to postęp”). Pakty Drzewa Blizn mają cenę, ale gracz wybiera, czy je wyryć (i od Kręgu V – który jest aktywny).
+6. **Nie zabiera trwałego postępu** bez wyboru gracza („Śmierć to postęp”). Pakty Akt pracownika mają cenę, ale gracz wybiera, czy je wyryć (i od Kręgu V – który jest aktywny).
 7. **Nie odwołuje się do rzeczy wycofanych**: zakładów w Próbach, Celi, Wypuszczenia, Nawrócenia, kolejki przy drzwiach, wytrzymałości, 7 części, plam krwi do zbierania (K6), Sali Prób, Archiwum. Lista zamienników w `DECYZJE.md` sekcja 3.
 8. **Szanuj obie ścieżki**: na 2 perki pod Krew ≥ 1 pod Dusze i odwrotnie; sprawdzane per gałąź i per warstwa.
 9. **Mnożniki blisko 1** (0,85–1,15 na poziom); wartości dodawane w wielokrotnościach 5 dla walut (F8), sekund dla piasku.
@@ -69,7 +69,7 @@ Dodatkowo „ujemne perki”: **Kajdany** (Lata, do końca życia), **kary z Kap
 | Start | Scrap Stash, Quartz Seed | `grant_on_life_start` |
 | Odblokowanie | Chapel Key, Master's Workshop | `flag` |
 | Ratunek | Borrowed Minute | `once_per_life` + `trigger` |
-| Kompromis | Pakty Drzewa Blizn, karty Pakt | dwa efekty, jeden ujemny |
+| Kompromis | Pakty Akt pracownika, karty Pakt | dwa efekty, jeden ujemny |
 | Synergia | Clockwork Heart (Maszyna → piasek) | `trigger on_event` |
 | Wiedza | (Sin Revealed usunięty – D17; zamiennik zapisuje od razu w danych projektant perków – D17b) | `flag` |
 
@@ -272,7 +272,7 @@ value(stat) = (base + Σ add) × (1 + Σ pct_bonus) × Π layer_mult
 @export var tier: int                      # 1–4 w gałęzi; 0 dla zbiegu/Paktu/szczytu
 @export var name_key: String               # PERK_SAND_RESERVE_NAME  (EN "Sand Reserve")
 @export var desc_key: String               # PERK_SAND_RESERVE_DESC
-@export var base_cost: int                 # Blizny; cena w grze = base_cost + Meta.perks_owned.size()
+@export var base_cost: int                 # Udziały; cena w grze = base_cost + Meta.perks_owned.size()
 @export var requires: Array[StringName]    # id perków
 @export var requires_any: int = 0          # Druga Szansa: 2 (dowolne 2 z requires)
 @export var effects: Array[Dictionary]     # efekty z katalogu (sekcja 5)

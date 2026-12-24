@@ -1,4 +1,4 @@
-# Drzewo Blizn – 32 perki globalne (35 minus 3 po schematach, 21.12) (na zawsze, za Blizny; po D2/D17 **4 węzły do wypełnienia – projektant perków zapisuje od razu do danych, D17b**)
+# Akta pracownika – 32 perki globalne (35 minus 3 po schematach, 21.12) (na zawsze, za Udziały; po D2/D17 **4 węzły do wypełnienia – projektant perków zapisuje od razu do danych, D17b**)
 
 > Kanon: `../DECYZJE.md` 2.10 (B1–B6), sekcja 3 (zamienniki), 2.16 (D1, D2, D6, D13, D13b, D17, D17b, D18, D19, D20). Źródło treści: `../zrodla/Perki_Drzewo_Blizn.md` (27.10, decyzje 25–27 z 28.10). **Efekty poniżej są przemapowane na aktualne mechaniki** (Zsyp zamiast kolejki, Chór zamiast Celi, Próby bez zakładów, rekrutacja zamiast Nawrócenia, Zaplecze zamiast Warsztatu-schematu). Treść perków robocza (Perki dec. 6, 22). Zasady składania efektów i rejestr statów: `00_zasady_projektowania_perkow.md`.
 
@@ -8,7 +8,7 @@
 
 | Zasada | Ustalenie | W kodzie |
 | --- | --- | --- |
-| Waluta | Tylko Blizny; wydawane tylko między życiami | `Meta.scars` |
+| Waluta | Tylko Udziały; wydawane tylko między życiami | `Meta.scars` |
 | Trwałość | Wyryty perk działa w każdym kolejnym życiu | `Meta.perks_owned` |
 | Cena | **`(base_cost + n) × 1,03^n`**, n = liczba wyrytych perków, zaokrąglenie do 1 (D226, 14.11; zastępuje `base_cost + n` z M3 B3 i `base_cost × 1,15^n` z D215) – np. perk 16 przy 10 wyrytych: (16 + 10) × 1,344 = **35**. `base_cost` w danych bez zmian; wzór liczy kod (`ScarTreeSystem.price()`, parametry `scar_tree.*` w `balance.json` – Mechanik, Q-278). Cena **tylko w tooltipie** (D209) – ROBOCZE | `ScarTree.price_of(id)` |
 | Reset | Całe drzewo naraz, **zawsze darmowy**, pełny zwrot | `ScarTree.reset_all()` |
@@ -17,7 +17,7 @@
 | Pakt (3) | Wymaga IV trzech sąsiednich gałęzi; ma **cenę** działającą zawsze | `price_effects` |
 | Krąg V+ | Na początku gry (osobny ekran `ScreenPactChoice`, po menu, przed wyborem postaci – D13, D13b; `../mechaniki/16_wybor_paktu.md`) gracz wybiera **jeden aktywny Pakt** albo `NO PACT`; wybór obowiązuje **całą grę na tym Kręgu** (nie co życie); pozostałe Pakty (i ich ceny) nie działają, `NO PACT` zeruje wszystkie. Ekran pokazuje tylko wyryte Pakty (do 3) jako karty `PactCard`; przy 0 wyrytych jest pomijany. Poniżej Kręgu V działają wszystkie wyryte | `Meta.active_pact` (`&""` = brak), akcja `pact_choose(id\|null)`, sygnał `pact_chosen(id)` (L5, D13, D13b) |
 | Druga Szansa | Szczyt: wymaga dowolnych 2 Paktów (`requires_any = 2`) | `last_chance_uses = 2` |
-| Blizny w życiu | **Bardzo rzadko** (D6): losowo (nie zawsze, szansa 50% ROBOCZE – D6b) ze spalenia specjalnego Trofeum, czasem z Alembiku (wynik Onyks/Opal → +1 z szansą 50%, D6b). Tylko krótkie `+1` przy zdarzeniu, bez licznika w HUD; suma jako „Found in the cellar” (B4). Wzór Blizn za życie dobiera Analityk po M3 | `scar_found(amount, source)` |
+| Udziały w życiu | **Bardzo rzadko** (D6): losowo (nie zawsze, szansa 50% ROBOCZE – D6b) ze spalenia specjalnego Trofeum, czasem z Alembiku (wynik Onyks/Opal → +1 z szansą 50%, D6b). Tylko krótkie `+1` przy zdarzeniu, bez licznika w HUD; suma jako „Found in the cellar” (B4). Wzór Udziałów za życie dobiera Analityk po M3 | `scar_found(amount, source)` |
 
 Krąg gałęzi (sąsiedztwo, zgodnie z ruchem wskazówek od góry): **Klepsydra → Maszyny → Kreślarz → Ofiary → Pomocnicy → Hazard → (Klepsydra)**.
 
@@ -25,11 +25,11 @@ Krąg gałęzi (sąsiedztwo, zgodnie z ruchem wskazówek od góry): **Klepsydra 
 
 ## 2. Katalog – perki w gałęziach (21)
 
-Kolumny: Poz. (I–IV; III = mocny, ośmiokąt), nazwa EN (w grze), efekt (po przemapowaniu), cena bazowa w Bliznach, stat z rejestru, id (`perk.<id>`), tag ikony (`icon_perk_<id>`). „Wymaga” = poprzedni węzeł gałęzi (I nie wymaga nic – korzeń „Pierwsza Blizna” jest darmowy i wyryty od startu).
+Kolumny: Poz. (I–IV; III = mocny, ośmiokąt), nazwa EN (w grze), efekt (po przemapowaniu), cena bazowa w Udziałach, stat z rejestru, id (`perk.<id>`), tag ikony (`icon_perk_<id>`). „Wymaga” = poprzedni węzeł gałęzi (I nie wymaga nic – korzeń „Pierwsza Udział” jest darmowy i wyryty od startu).
 
 ### 2.1 Klepsydra (`hourglass`) – czas · kolor `flesh`
 
-| Poz. | Nazwa EN | Efekt | Blizny | Stat / efekt | id | Ikona |
+| Poz. | Nazwa EN | Efekt | Udziały | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
 | I | **Sand Reserve** | Każde życie zaczyna się z +0:30 piasku | 8 | `add start_sand +30` | `sand_reserve` | `icon_perk_sand_reserve` |
 | II | **Blood Hourglass** (D240) | Co 100 zdobytej Krwi dokłada 3 s piasku (limit zabójstw 0:15/min) | 12 | `add blood_to_sand_s 3` | `slow_grains` | `icon_perk_slow_grains` |
@@ -40,7 +40,7 @@ Uwagi: Slow Grains **nie** liczy się do limitu Okupu/Cichego Piasku (`sand_slow
 
 ### 2.2 Maszyny (`machines`) – budowa · kolor `ash-light`
 
-| Poz. | Nazwa EN | Efekt | Blizny | Stat / efekt | id | Ikona |
+| Poz. | Nazwa EN | Efekt | Udziały | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
 | I | **Fifth Slot** | 5 Gniazd na start zamiast 4 | 10 | `add slots_start +1` | `fifth_slot` | `icon_perk_fifth_slot` |
 | II | **Scrap Stash** | 6 Złomu na start | 14 | `grant_on_life_start scrap 6` | `scrap_stash` | `icon_perk_scrap_stash` |
@@ -51,7 +51,7 @@ Uwagi: Kwarc z tagiem `machines_only` jest widoczny w zakładce `CRYSTALS` z pie
 
 ### 2.3 Kreślarz (`draftsman`) – budowa z rysunku · kolor `bone-shade`
 
-| Poz. | Nazwa EN | Efekt (przemapowany) | Blizny | Stat / efekt | id | Ikona |
+| Poz. | Nazwa EN | Efekt (przemapowany) | Udziały | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
 | I | **Chalk Rite** (D240) | Pierwsza budowa Maszyny w życiu bez piasku | 10 | `add free_build_first 1` | `chalk_outline` | `icon_perk_chalk_outline` |
 
@@ -59,7 +59,7 @@ Uwagi: decyzja autora 21.12: **Torn Corner, Remembered Drawing i Cheaper Ink usu
 
 ### 2.4 Ofiary (`victims`) – kto spada Zsypem · kolor `blood`
 
-| Poz. | Nazwa EN | Efekt (przemapowany) | Blizny | Stat / efekt | id | Ikona |
+| Poz. | Nazwa EN | Efekt (przemapowany) | Udziały | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
 | I | **Longer Queue** (PL: Dłuższy Zsyp) | +1 pierścień w ścianie (5 na start) – D17 | 8 | `add rings_start +1` | `longer_queue` | `icon_perk_longer_queue` |
 | II | **Red Crowd** (D240) | Pierwszy skazaniec każdej fali jest Zatwardziały (Krew-only) | 14 | `add wave_lead_hardened 1` | `ripe_sinners` | `icon_perk_ripe_sinners` |
@@ -71,7 +71,7 @@ Uwagi: Longer Queue nie zmienia ceny kolejnych pierścieni z Tłumu (pierścień
 
 ### 2.5 Pomocnicy (`helpers`) – Kat i Spowiednik · kolor `grace`
 
-| Poz. | Nazwa EN | Efekt (przemapowany) | Blizny | Stat / efekt | id | Ikona |
+| Poz. | Nazwa EN | Efekt (przemapowany) | Udziały | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
 | I | **First Hire Free** (D240) | Pierwszy najem pomocnika w życiu za 0 | 10 | `add hire_free_first 1` | `quick_recruit` | `icon_perk_quick_recruit` |
 | II | **Heavy Hand** (D240) | Premie klasowe pomocników +60% | 14 | `mult helper_bonus_mult 1.6` | `steady_hand` | `icon_perk_steady_hand` |
@@ -82,7 +82,7 @@ Uwagi: Quick Recruit składa się ze Szczerością (0.8 × 0.8 → wg wzoru 5.3:
 
 ### 2.6 Hazard (`gamble`) – Koperty i Próby · kolor `bone`
 
-| Poz. | Nazwa EN | Efekt (przemapowany) | Blizny | Stat / efekt | id | Ikona |
+| Poz. | Nazwa EN | Efekt (przemapowany) | Udziały | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
 | I | **Red First** (D240) | Pierwsza Koperta w życiu za darmo (zawartość ukryta) | 8 | `free_envelope 1` | `cheap_envelopes` | `icon_perk_cheap_envelopes` |
 | II | **Deeper Pockets** (zastępuje Loaded Help – D18) | +1 slot Ręki (2 → 3) | 14 | `add hand_slots +1` | `deeper_pockets` | `icon_perk_deeper_pockets` |
@@ -95,7 +95,7 @@ Uwagi: Cheap Envelopes nie dotyka Popielatej (Dusze) ani Czarnej (piasek) – E7
 
 ## 3. Zbiegi (6) – dwie sąsiednie gałęzie, wymagają III obu (Kreślarz: `chalk_outline`)
 
-| Nazwa EN | Gałęzie (wymaga) | Efekt (przemapowany) | Blizny | Stat / efekt | id | Ikona |
+| Nazwa EN | Gałęzie (wymaga) | Efekt (przemapowany) | Udziały | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Clockwork Heart** | Klepsydra + Maszyny (`borrowed_minute`, `quartz_seed`) | Każda zbudowana Maszyna oddaje 0:10 piasku | 28 | `trigger machine_built → instant sand +10` | `clockwork_heart` | `icon_perk_clockwork_heart` |
 | **Master's Workshop** | Maszyny + Kreślarz (`quartz_seed`, `chalk_outline`) | Złomowisko stoi zbudowane od startu; ulepszenia Zaplecza (miejsca Chóru, kotły, Haki) −30% `# ROBOCZE` (druga część) | 28 | `flag room_scrapyard_built_at_start`; `mult backroom_upgrade_price_mult 0.7` | `masters_workshop` | `icon_perk_masters_workshop` |
@@ -110,7 +110,7 @@ Uwagi: Clockwork Heart liczy też Maszynę startową? **Nie** – tylko `machine
 
 ## 4. Pakty (3) – trzy gałęzie, wymagają IV wszystkich; cena działa zawsze (od Kręgu V: tylko aktywny Pakt wybrany na `ScreenPactChoice` – D13b)
 
-| Nazwa EN | Gałęzie (wymaga) | Efekt | Cena (zawsze) | Blizny | Stat / efekt | id | Ikona |
+| Nazwa EN | Gałęzie (wymaga) | Efekt | Cena (zawsze) | Udziały | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Pact of Hours** | Klepsydra + Maszyny + Kreślarz (`deep_reserve`, `careful_hands`, `chalk_outline`) | Pierwsze zabójstwo każdej Maszyny zatrzymuje piasek na 15 s; cykle Maszyn −15% | Każde życie zaczyna się z 1:00 piasku mniej | 60 | `event_hook victim_killed{first_for_machine} → stop_sand_timed 15` (zatrzymanie, nie pauza – D54); `mult machine_cycle_mult 0.85`; cena: `add start_sand −60` | `pact_of_hours` | `icon_perk_pact_of_hours` |
 | **Pact of Flesh** | Kreślarz + Ofiary + Pomocnicy (`chalk_outline`, `open_door`, `third_hand`) | Każde zabójstwo daje też **+5 Dusz**, każde ocalenie **+5 Krwi** (D20, wielokrotności 5); fale 20% szybciej | Piasek sypie się 10% szybciej | 60 | `trigger victim_killed → instant souls +5`; `trigger victim_spared → instant blood +5`; `mult wave_interval_mult 0.8`; cena: `mult sand_rate_mult 1.10` | `pact_of_flesh` | `icon_perk_pact_of_flesh` |
@@ -124,7 +124,7 @@ Uwagi: źródło mówi „ofiary przychodzą 25% szybciej” dla Pact of Flesh �
 
 ## 5. Szczyt
 
-| Nazwa EN | Wymaga | Efekt | Blizny | Stat | id | Ikona |
+| Nazwa EN | Wymaga | Efekt | Udziały | Stat | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
 | **One More Chance** | dowolne 2 Pakty (`requires_any = 2`) | Ostatnia Szansa (12 lat) 2 razy na życie zamiast 1 | 80 | `set last_chance_uses 2` | `one_more_chance` | `icon_perk_one_more_chance` |
 
@@ -138,14 +138,14 @@ Uwagi: źródło mówi „ofiary przychodzą 25% szybciej” dla Pact of Flesh �
 - Dostępność: `is_open(id) = requires.all(owned)` albo (gdy `requires_any > 0`) `requires.count(owned) >= requires_any`.
 - Nakładanie na życie: `PerkSystem.apply(Meta.perks_owned)` na `life_started`, **przed** `CharacterSystem` (postać nadpisuje bazę, perki dodają) i przed `grant_on_life_start`. Pakty: `price_effects` nakładane tylko gdy `Meta.circle < 5` lub `id == Meta.active_pact`.
 - Wybór rodziny (Remembered Drawing) i klasy (Pact of the Flock), oraz pomocnika (One Stays): `Meta.perk_choices: Dictionary[StringName, StringName]`.
-- Blizny za życie (ROBOCZE – wzór dobiera Analityk po M3, D6): `scars = round(years × 0.5 + minutes × 1.0 + bonuses)`; `bonuses`: pierwszy Ocalony +2, pierwsze Trofeum +2, każda wygrana Próba tier III +1, `found_in_cellar` (suma `scar_found`). Źródła `scar_found` w życiu (D6, bardzo rzadko): spalenie specjalnego Trofeum +1 (`08`), wynik Alembiku Onyks/Opal +1 (`06`) – liczby ROBOCZE.
+- Udziały za życie (ROBOCZE – wzór dobiera Analityk po M3, D6): `scars = round(years × 0.5 + minutes × 1.0 + bonuses)`; `bonuses`: pierwszy Ocalony +2, pierwsze Trofeum +2, każda wygrana Próba tier III +1, `found_in_cellar` (suma `scar_found`). Źródła `scar_found` w życiu (D6, bardzo rzadko): spalenie specjalnego Trofeum +1 (`08`), wynik Alembiku Onyks/Opal +1 (`06`) – liczby ROBOCZE.
 
 ---
 
 ## 7. Ekrany (skrót; pełny opis u grafika: `../grafika/03_ekrany.md` §12–13)
 
 - **`ScreenLifeSummary`** – czerwone tło (`blood`, dither `scab`/`ink`), lecące klepsydry w 3 warstwach (12 fps, obroty skokami 90°, stoją przy „ogranicz ruch”). Karta 1424×880: `LIFE n · ENDED`, „THE SAND RAN OUT”, `TIME SURVIVED 12:40`; kolumny: demon / „Where the scars came from” (minuty, premie, Próby, ryzyko, found in the cellar, suma `alarm`) / wynik `+86` i `SCARS 34 > 120` + 4 kafle (zabici `blood`, ocaleni `grace`, Ocaleni `grace-dark`, Maszyny `ash-light`). Przyciski `SCAR TREE · 120 to spend`, `BEGIN LIFE n`. Bez paska Lat i Ostatniej Szansy. Tu też wybór pomocnika dla One Stays.
-- **Od 14.11 (D209, D210, Z04, Z13, Z19):** perk kupuje się **przytrzymaniem 0,6 s** (ramka wypełnia się krwią; krótkie kliknięcie nic nie kupuje, puszczenie anuluje; za mało Blizn – perk się trzęsie, licznik miga). **Cena tylko w tooltipie** (nazwa `PERK_<ID>_NAME`, efekt `PERK_<ID>_DESC` / Pakty `_GIVES` + `_PRICE`, cena; przy niedostępnym „Najpierw: …” z nazwami perków z `requires`). Znika: minimapa, tytuł i opis ekranu, `PERKS n / 34`, legenda, przyciski pomocy, cena pod perkiem. Zostaje: licznik Blizn, `< MENU`, `RESET TREE`, przeciąganie / strzałki / `C`. Korytarze krwi zamiast ran i szwów (D210). Opis niżej – stan sprzed 14.11, w częściach sprzecznych obowiązuje ten akapit.
+- **Od 14.11 (D209, D210, Z04, Z13, Z19):** perk kupuje się **przytrzymaniem 0,6 s** (ramka wypełnia się krwią; krótkie kliknięcie nic nie kupuje, puszczenie anuluje; za mało Udziałów – perk się trzęsie, licznik miga). **Cena tylko w tooltipie** (nazwa `PERK_<ID>_NAME`, efekt `PERK_<ID>_DESC` / Pakty `_GIVES` + `_PRICE`, cena; przy niedostępnym „Najpierw: …” z nazwami perków z `requires`). Znika: minimapa, tytuł i opis ekranu, `PERKS n / 34`, legenda, przyciski pomocy, cena pod perkiem. Zostaje: licznik Udziałów, `< MENU`, `RESET TREE`, przeciąganie / strzałki / `C`. Korytarze krwi zamiast ran i szwów (D210). Opis niżej – stan sprzed 14.11, w częściach sprzecznych obowiązuje ten akapit.
 - **`ScreenScarTree`** – pełnoekranowa mapa 2160×2100 (świat 720×700 ×3), przeciąganie / strzałki / `C` / ~~minimapa~~ (D209); układ promienisty, korzeń w środku, 6 gałęzi, linie ukośne i łuki; bez legendy i nazw gałęzi (znaki w tle: klepsydra, zębatka, pióro, maska, kaptur z aureolą, kość). Górny pasek `< MENU`, `PERKS n / 34`, saldo, `RESET TREE`. Kształty: koło (perk), ośmiokąt (III), romb (zbieg, obwódka 2 kolory), ośmiokąt z 8 kolcami (Pakt), mniejszy z kolcami (Druga Szansa). Przezroczystość ikon 100/60/28/50% (B5, jedyny wyjątek). Tooltip 520 px dla każdego węzła: pasek koloru, ikona ×3, nazwa 32 px, rodzaj i poziom, efekt, cena Paktu, wymagania z kwadracikami, koszt z rozbiciem, pasek akcji (`CLICK TO CARVE` / `NEED n MORE SCARS` / `CARVED · YOURS FOREVER`). Wyrycie: rana dorasta 0,5 s, błysk `bone`. Krew ograniczona: szew na `scab` bez `blood`.
 - 41 ikon 24×24 (34 perki + korzeń + 6 znaków); na mapie ×2, w tooltipie ×3; źródło `ICON24`.
 
@@ -159,9 +159,9 @@ Uwagi: źródło mówi „ofiary przychodzą 25% szybciej” dla Pact of Flesh �
 
 **Stan po M3 (02.11.2026):** 4 wolne węzły wypełnione (D17b) – Chalk Outline, Ripe Sinners, Prayer Bones, Turned Glass; dane w `data/perks/*.tres`, odrzuceni kandydaci: `2026-11-02-wolne-wezly.md`. **Stan po 29.10:** drzewo ma nadal **34 węzły**, ale **4 z nich są wolne**: Kept Sketch (Kreślarz I) i Sin Revealed (Ofiary II) – usunięte (D17); zbiegi Demon's Wager i Double or Nothing – poza MVP (D2). **Decyzja autora (D17b): projektant perków zapisuje od razu 4 najlepsze zamienniki do danych** (`data/perks/*.tres` + wiersze w tabelach wyżej), bez pokazywania kandydatów autorowi; zadanie w M3. Deeper Pockets zajął węzeł Loaded Help (D18). Ceny wolnych węzłów (5, 9, 28, 28) zostają jako robocze; od P-080 (09.11.2026): 10, 14, 28, 28.
 
-**Ceny bazowe (po P-080, 09.11.2026 – poziom I ×2, II ×1,5; III+ bez zmian):** gałęzie 60 + 64 + 62 + 62 + 66 + 62 = **376** (było 320); zbiegi 28+28+30+28+28+28 = **170**; Pakty **180**; szczyt **80** → **806 Blizn** (było 750 przed P-080, 772 przed P-037) (w tym 80 na 4 dawniej wolnych węzłach). ~~Dopłata +1 za każdy wyryty perk: 0+1+…+33 = 561 → pełne drzewo 1367~~ – **od 14.11 (D226): cena `(base_cost + n) × 1,03^n` → pełne drzewo ≈ **2 725 Blizn** (zakupy od najtańszych; od najdroższych ≈ 2 267), ×2,0 dawnej sumy. Przy 80–90 Bliznach za dobre życie: ok. **30 dobrych żyć** na całość (D6 „15–17 żyć” świadomie porzucone – D226); przy wzorze roboczym (lata × 0,5 + minuty) życie 10 (ok. 12 min, 40 lat) daje ~32 + premie – **rozbieżność z „80–90” rozstrzyga Analityk po M3** (D6).
+**Ceny bazowe (po P-080, 09.11.2026 – poziom I ×2, II ×1,5; III+ bez zmian):** gałęzie 60 + 64 + 62 + 62 + 66 + 62 = **376** (było 320); zbiegi 28+28+30+28+28+28 = **170**; Pakty **180**; szczyt **80** → **806 Udziałów** (było 750 przed P-080, 772 przed P-037) (w tym 80 na 4 dawniej wolnych węzłach). ~~Dopłata +1 za każdy wyryty perk: 0+1+…+33 = 561 → pełne drzewo 1367~~ – **od 14.11 (D226): cena `(base_cost + n) × 1,03^n` → pełne drzewo ≈ **2 725 Udziałów** (zakupy od najtańszych; od najdroższych ≈ 2 267), ×2,0 dawnej sumy. Przy 80–90 Udziałach za dobre życie: ok. **30 dobrych żyć** na całość (D6 „15–17 żyć” świadomie porzucone – D226); przy wzorze roboczym (lata × 0,5 + minuty) życie 10 (ok. 12 min, 40 lat) daje ~32 + premie – **rozbieżność z „80–90” rozstrzyga Analityk po M3** (D6).
 
-**Kolejność zakupów bota (do symulacji, ceny wg D226 `(base_cost + n) × 1,03^n`; w nawiasie dawne z dopłatą +1):** 1. Sand Reserve 8 (8) → 2. Longer Queue 9 (9) → 3. Cheap Envelopes 11 (10) → 4. Fifth Slot 14 (13) → 5. Quick Recruit 16 (14) → 6. Deeper Pockets 22 (19) … – życie 1 daje 7,5–9 Blizn (pomiar P-080), więc pierwszy perk po życiu 1 albo 2 (0,5–1 perku po życiu 1).
+**Kolejność zakupów bota (do symulacji, ceny wg D226 `(base_cost + n) × 1,03^n`; w nawiasie dawne z dopłatą +1):** 1. Sand Reserve 8 (8) → 2. Longer Queue 9 (9) → 3. Cheap Envelopes 11 (10) → 4. Fifth Slot 14 (13) → 5. Quick Recruit 16 (14) → 6. Deeper Pockets 22 (19) … – życie 1 daje 7,5–9 Udziałów (pomiar P-080), więc pierwszy perk po życiu 1 albo 2 (0,5–1 perku po życiu 1).
 
 **Rozstrzygnięte 29.10:** D2 (Loaded Help, Demon's Wager, Double or Nothing poza MVP – `POZA_MVP.md` P1), D17 (Kept Sketch i Sin Revealed usunięte; Longer Queue +1 pierścień, Open Door fale 15% szybciej), D17b (4 wolne węzły: projektant perków wpisuje zamienniki od razu do danych), D18 (Deeper Pockets zamiast Loaded Help, Ręka 2 → max 3), D19 (Chapel Key w zbiegu), D20 (Pact of Flesh +5/+5), D13b (`ScreenPactChoice` – ekran wyboru Paktu, `../mechaniki/16_wybor_paktu.md`).
 
@@ -178,6 +178,6 @@ Uwagi: źródło mówi „ofiary przychodzą 25% szybciej” dla Pact of Flesh �
 
 - Każdy z 34 perków zmienia dokładnie jeden mierzalny wynik w symulacji (długość życia, Krew/min, Dusze/min, Ocaleni/życie); perk z 0% wpływu → raport dlaczego.
 - Żaden perk poziomu I–II nie wydłuża życia > 60%; żaden Pakt netto (efekt − cena) nie jest ujemny dla stylu, pod który jest zaprojektowany, ani dodatni dla wszystkich stylów naraz.
-- Tempo (P-080, 09.11.2026): **10 min gry: 1–2 perki, po 5 życiach ≥ 2–3, po 10 ≥ 5–6** (≥ 7 po 10 życiach wraca, gdy krzywa życia dojdzie do D7 – M13); całe drzewo ~~w 15–17 dobrych życiach~~ – od 14.11 (D226) w ok. **30 dobrych (80–90 Blizn) życiach** (≈ 2 725 Blizn; ryzyko świadomie przyjęte przez autora) – przy wzorze roboczym Blizn. Za szybki początek drzewa łata cena poziomów I–II (P-080: I ×2, II ×1,5), koniec drzewa – mnożniki wzoru Blizn (Analityk, D6).
+- Tempo (P-080, 09.11.2026): **10 min gry: 1–2 perki, po 5 życiach ≥ 2–3, po 10 ≥ 5–6** (≥ 7 po 10 życiach wraca, gdy krzywa życia dojdzie do D7 – M13); całe drzewo ~~w 15–17 dobrych życiach~~ – od 14.11 (D226) w ok. **30 dobrych (80–90 Udziałów) życiach** (≈ 2 725 Udziałów; ryzyko świadomie przyjęte przez autora) – przy wzorze roboczym Udziałów. Za szybki początek drzewa łata cena poziomów I–II (P-080: I ×2, II ×1,5), koniec drzewa – mnożniki wzoru Udziałów (Analityk, D6).
 - Kolejność nakładania (perki → postać → `grant_on_life_start` → Pakty) daje te same wartości w `GameAPI.available_actions()` co w tooltipie (F9: liczba w UI = liczba w kodzie).
 - Open Door × Pact of Flesh × Tłum IV: `wave_interval_s` ≥ 7,5; Longer Queue + Tłum IV: `rings` ≤ 9 (mieszczą się na ścianie 180 px? – pytanie do grafika).

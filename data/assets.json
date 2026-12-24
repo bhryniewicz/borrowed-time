@@ -1138,6 +1138,34 @@
       "note": "PROPOZYCJA: symbol umiejętności „Burza” (3 w linii → ReelSkillFx). Logika automatu go jeszcze nie zna – podstawia go sonda reel_skill_probe"
     },
     {
+      "id": "reel_sym_rain",
+      "file": "assets/ui/reels/sym_rain.png",
+      "size": [84, 84],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_skill_symbols.py (24.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "accent": "bone",
+      "note": "PROPOZYCJA: symbol umiejętności „Burza” (3 w linii → ReelSkillFx). Logika automatu go jeszcze nie zna – podstawia go sonda reel_skill_probe"
+    },
+    {
+      "id": "reel_sym_overtime",
+      "file": "assets/ui/reels/sym_overtime.png",
+      "size": [84, 84],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_skill_symbols.py (24.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "accent": "bone",
+      "note": "PROPOZYCJA: symbol umiejętności „Burza” (3 w linii → ReelSkillFx). Logika automatu go jeszcze nie zna – podstawia go sonda reel_skill_probe"
+    },
+    {
       "id": "side_panel_bonus_top",
       "file": "assets/ui/side_panel/bonus/side-panel-top.png",
       "size": [
@@ -4065,6 +4093,19 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/src/theme_9p_section_inset.json"
+    },
+    {
+      "id": "theme_9p_tip",
+      "file": "assets/theme/9p_tip.png",
+      "size": [
+        21,
+        21
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_tip.json"
     },
     {
       "id": "theme_9p_tooltip",
@@ -51532,6 +51573,51 @@
       "filter": "nearest"
     },
     {
+      "id": "regulation_full_1",
+      "file": "assets/ui/form/regulation_full_1.png",
+      "size": [
+        600,
+        840
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_regulation_full.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "MAKIETA (nie wpięta): druk ROZPORZĄDZENIA na cały ekran 1 (RegulationSheet) – okno na zdjęcie, kolumny TRACISZ | ZYSKUJESZ, pole pieczątki.",
+      "filter": "linear"
+    },
+    {
+      "id": "regulation_full_2",
+      "file": "assets/ui/form/regulation_full_2.png",
+      "size": [
+        600,
+        840
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_regulation_full.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "MAKIETA (nie wpięta): druk ROZPORZĄDZENIA na cały ekran 2 (RegulationSheet) – okno na zdjęcie, kolumny TRACISZ | ZYSKUJESZ, pole pieczątki.",
+      "filter": "linear"
+    },
+    {
+      "id": "regulation_full_3",
+      "file": "assets/ui/form/regulation_full_3.png",
+      "size": [
+        600,
+        840
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_regulation_full.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "MAKIETA (nie wpięta): druk ROZPORZĄDZENIA na cały ekran 3 (RegulationSheet) – okno na zdjęcie, kolumny TRACISZ | ZYSKUJESZ, pole pieczątki.",
+      "filter": "linear"
+    },
+    {
       "id": "machine_sheet_verdict",
       "file": "assets/ui/form/machine_sheet_verdict.png",
       "size": [
@@ -52022,6 +52108,118 @@
       "note": "Winda między Kręgami: tor kartki z ekranem (liczby float32 w bajtach, nie obraz) – import bezstratny."
     },
     {
+      "id": "share_board",
+      "file": "assets/ui/share_track/share_board.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_share_track.py (24.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Kurs udziałów (propozycja): jeden druk na cały ekran (pasek firmy, margines, oderwane brzegi)."
+    },
+    {
+      "id": "share_grid",
+      "file": "assets/ui/share_track/share_grid.png",
+      "size": [
+        1600,
+        1200
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_share_track.py (24.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Kurs udziałów (propozycja): papier milimetrowy pola wykresu – kafel bez szwu."
+    },
+    {
+      "id": "share_v1_slip_1",
+      "file": "assets/ui/share_track/share_v1_slip_1.png",
+      "size": [
+        160,
+        224
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_share_track_v1.py (23.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Kurs udziałów (wersja 1, do porównania): karteczka kamienia milowego."
+    },
+    {
+      "id": "share_v1_slip_2",
+      "file": "assets/ui/share_track/share_v1_slip_2.png",
+      "size": [
+        160,
+        224
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_share_track_v1.py (23.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Kurs udziałów (wersja 1, do porównania): karteczka, inny papier."
+    },
+    {
+      "id": "share_v1_slip_3",
+      "file": "assets/ui/share_track/share_v1_slip_3.png",
+      "size": [
+        160,
+        224
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_share_track_v1.py (23.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Kurs udziałów (wersja 1, do porównania): karteczka, inny papier."
+    },
+    {
+      "id": "share_v1_card",
+      "file": "assets/ui/share_track/share_v1_card.png",
+      "size": [
+        600,
+        420
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_share_track_v1.py (23.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Kurs udziałów (wersja 1, do porównania): karta-druk wskazanego kamienia."
+    },
+    {
+      "id": "share_v1_quote",
+      "file": "assets/ui/share_track/share_v1_quote.png",
+      "size": [
+        470,
+        170
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_share_track_v1.py (23.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "Kurs udziałów (wersja 1, do porównania): kwit z bieżącym kursem."
+    },
+    {
       "id": "share_sheet_1",
       "file": "assets/ui/share_track/share_sheet_1.png",
       "size": [
@@ -52032,10 +52230,10 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_share_track_v1.py (23.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Kurs udziałów (propozycja): arkusz milimetrowy wykresu."
+      "note": "Kurs udziałów (wersja 1, do porównania): arkusz milimetrowy wykresu."
     },
     {
       "id": "share_sheet_2",
@@ -52048,10 +52246,10 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_share_track_v1.py (23.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Kurs udziałów (propozycja): arkusz milimetrowy, inne brzegi."
+      "note": "Kurs udziałów (wersja 1, do porównania): arkusz milimetrowy, inne brzegi."
     },
     {
       "id": "share_sheet_3",
@@ -52064,17 +52262,17 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_share_track_v1.py (23.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Kurs udziałów (propozycja): arkusz milimetrowy, inne brzegi."
+      "note": "Kurs udziałów (wersja 1, do porównania): arkusz milimetrowy, inne brzegi."
     },
     {
       "id": "share_slip_1",
       "file": "assets/ui/share_track/share_slip_1.png",
       "size": [
-        160,
-        224
+        168,
+        240
       ],
       "scale": 1,
       "frames": 1,
@@ -52089,8 +52287,8 @@
       "id": "share_slip_2",
       "file": "assets/ui/share_track/share_slip_2.png",
       "size": [
-        160,
-        224
+        168,
+        240
       ],
       "scale": 1,
       "frames": 1,
@@ -52105,8 +52303,8 @@
       "id": "share_slip_3",
       "file": "assets/ui/share_track/share_slip_3.png",
       "size": [
-        160,
-        224
+        168,
+        240
       ],
       "scale": 1,
       "frames": 1,
@@ -52121,8 +52319,8 @@
       "id": "share_card",
       "file": "assets/ui/share_track/share_card.png",
       "size": [
-        600,
-        420
+        560,
+        350
       ],
       "scale": 1,
       "frames": 1,
@@ -52160,10 +52358,10 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_share_track_v1.py (23.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Kurs udziałów (propozycja): taśma dalekopisu – minimapa."
+      "note": "Kurs udziałów (wersja 1, do porównania): taśma dalekopisu – minimapa."
     },
     {
       "id": "share_stamp_en",
@@ -52176,10 +52374,10 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_share_track_v1.py (23.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Kurs udziałów (propozycja): odcisk APPROVED."
+      "note": "Kurs udziałów (wersja 1, do porównania): odcisk APPROVED."
     },
     {
       "id": "share_stamp_pl",
@@ -52192,10 +52390,10 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_share_track_v1.py (23.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Kurs udziałów (propozycja): odcisk ZATWIERDZONO."
+      "note": "Kurs udziałów (wersja 1, do porównania): odcisk ZATWIERDZONO."
     },
     {
       "id": "share_pin",
@@ -52752,6 +52950,229 @@
       "count": 4,
       "anchor": [192, 112],
       "note": "Burza: osmalenie posadzki – 4 warianty; R = sadza, G = pęknięcia (shaders/skill_scorch.gdshader)"
+    },
+    {
+      "id": "clock_back",
+      "file": "assets/ui/clock/clock-back.png",
+      "size": [320, 320],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "MAKIETA zegar terminu (ClockNiche) – kamienna rozeta za zegarem (zakrywa czaszkę wypaloną w ramie panelu)"
+    },
+    {
+      "id": "clock_case",
+      "file": "assets/ui/clock/clock-case.png",
+      "size": [320, 320],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "MAKIETA zegar terminu (ClockNiche) – koperta zegarka z koronką i pałąkiem"
+    },
+    {
+      "id": "clock_dial_a_full",
+      "file": "assets/ui/clock/clock-dial-a-full.png",
+      "size": [320, 320],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "MAKIETA zegar terminu (ClockNiche) – A: pozostały czas"
+    },
+    {
+      "id": "clock_dial_a_spent",
+      "file": "assets/ui/clock/clock-dial-a-spent.png",
+      "size": [320, 320],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "MAKIETA zegar terminu (ClockNiche) – A: czas miniony"
+    },
+    {
+      "id": "clock_dial_a_alarm",
+      "file": "assets/ui/clock/clock-dial-a-alarm.png",
+      "size": [320, 320],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "MAKIETA zegar terminu (ClockNiche) – A: końcówka terminu"
+    },
+    {
+      "id": "clock_dial_b_full",
+      "file": "assets/ui/clock/clock-dial-b-full.png",
+      "size": [320, 320],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "MAKIETA zegar terminu (ClockNiche) – B: obręcz, pozostały czas"
+    },
+    {
+      "id": "clock_dial_b_spent",
+      "file": "assets/ui/clock/clock-dial-b-spent.png",
+      "size": [320, 320],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "MAKIETA zegar terminu (ClockNiche) – B: obręcz, czas miniony"
+    },
+    {
+      "id": "clock_dial_b_alarm",
+      "file": "assets/ui/clock/clock-dial-b-alarm.png",
+      "size": [320, 320],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "MAKIETA zegar terminu (ClockNiche) – B: obręcz, końcówka terminu"
+    },
+    {
+      "id": "clock_hand_a",
+      "file": "assets/ui/clock/clock-hand-a.png",
+      "size": [320, 320],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "MAKIETA zegar terminu (ClockNiche) – A: wskazówka na XII, oś (160, 168)"
+    },
+    {
+      "id": "clock_hand_b",
+      "file": "assets/ui/clock/clock-hand-b.png",
+      "size": [320, 320],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "MAKIETA zegar terminu (ClockNiche) – B: wskazówka na XII, oś (160, 168)"
+    },
+    {
+      "id": "clock_glass",
+      "file": "assets/ui/clock/clock-glass.png",
+      "size": [320, 320],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "MAKIETA zegar terminu (ClockNiche) – odblask szkła"
+    },
+    {
+      "id": "clock_glow",
+      "file": "assets/ui/clock/clock-glow.png",
+      "size": [320, 320],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "MAKIETA zegar terminu (ClockNiche) – poświata alarmu – sama jasność, barwi kod"
+    },
+    {
+      "id": "clock_move",
+      "file": "assets/ui/clock/clock-move.webp",
+      "size": [1120, 840],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "cell": [140, 140],
+      "cols": 8,
+      "count": 48,
+      "note": "MAKIETA zegar terminu (ClockNiche) – B: mechanizm, 48 klatek = 8 tyknięć, pętla; wstecz = cofanie czasu"
+    },
+    {
+      "id": "skill_rain_splash",
+      "file": "assets/sprites/v3/skill_rain/splash.png",
+      "size": [2304, 480],
+      "scale": 1,
+      "frames": 1,
+      "category": "Efekty",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/skill_fx/ → skill_bolt/render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "cell": [192, 160],
+      "cols": 12,
+      "count": 36,
+      "anchor": [96, 118],
+      "note": "Krwawy deszcz: rozbryzg kropli – 3 warianty × 12 klatek (30/s); R światło, G połysk, B krycie (shaders/skill_blood.gdshader)"
+    },
+    {
+      "id": "skill_rain_gush",
+      "file": "assets/sprites/v3/skill_rain/gush.png",
+      "size": [2816, 3920],
+      "scale": 1,
+      "frames": 1,
+      "category": "Efekty",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/skill_fx/ → skill_bolt/render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "cell": [1408, 560],
+      "cols": 2,
+      "count": 14,
+      "anchor": [1400, 250],
+      "note": "Krwawy deszcz: chlust z automatu przez pole gry – 14 klatek (24/s); kanały jak splash"
+    },
+    {
+      "id": "skill_shift_lamp",
+      "file": "assets/sprites/v3/skill_shift/lamp.png",
+      "size": [448, 192],
+      "scale": 1,
+      "frames": 1,
+      "category": "Efekty",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/skill_fx/ → skill_bolt/render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 3,
+      "filter": "nearest",
+      "cell": [56, 64],
+      "cols": 8,
+      "count": 24,
+      "anchor": [28, 24],
+      "note": "Nadgodziny: lampa alarmowa – 24 klatki = pół obrotu odbłyśnika"
     }
   ]
 }

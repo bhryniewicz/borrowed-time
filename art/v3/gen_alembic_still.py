@@ -283,7 +283,7 @@ def recipe():
     import gen_work_form as wf
 
     w, h = SHEET
-    old, wf.XM = wf.XM, 22
+    old, wf.XM = wf.XM, 14  # czerwone linie 8 px bliżej lewej krawędzi (autor 24.12.2026)
 
     class Slip(wf.Form):
         TOP = BOT = -14  # bez perforacji – brzegi wyrywa torn_ends
@@ -294,7 +294,7 @@ def recipe():
 
     img = Slip().paper(h)
     wf.XM = old
-    lo.torn_ends(img, 9).save(ROOT / "assets/ui/form/form_recipe.png", optimize=True)
+    lo.torn_ends(img, 9, 0.4).save(ROOT / "assets/ui/form/form_recipe.png", optimize=True)
     print("form_recipe", img.size)
 
 

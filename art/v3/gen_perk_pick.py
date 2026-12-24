@@ -18,7 +18,7 @@ import gen_work_form as wf
 
 OUT = Path(__file__).resolve().parents[2] / "assets/ui/form"
 W, H = 436, 796
-PHOTO = (28, 62, 414, 320)  # = PerkPickForm.PHOTO
+PHOTO = (28, 70, 414, 320)  # = PerkPickForm.PHOTO
 FIELD = (91, 626, 351, 750)  # = PerkPickForm.FIELD
 FOOT = 204  # kreska stopki: y = H - FOOT + 6
 SEED = 3  # brzegi inne niż na drukach poziomów
@@ -26,6 +26,8 @@ SEED = 3  # brzegi inne niż na drukach poziomów
 
 class Order(wf.Form):
     TOP = BOT = -14  # bez perforacji – górę i dół wyrywa torn_ends
+    BAND = (30, 56)  # = PerkPickForm.HEAD_Y; niżej, żeby nie dotykał oderwanej krawędzi (autor 24.12.2026)
+    WEAR = 0.26
 
     def __init__(self):
         super().__init__(W, 171, False)

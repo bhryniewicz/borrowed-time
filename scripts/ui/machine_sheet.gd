@@ -15,12 +15,12 @@ signal stamped
 
 # układ arkusza – te same liczby co w gen_machine_sheet.py
 const SIZE := Vector2(540, 1030)
-const PHOTO := Rect2(28, 62, 490, 294)
+const PHOTO := Rect2(28, 70, 490, 286)
 const FLOOR_Y := 330.0  # stopy Maszyny na zdjęciu
 const FIELD := Rect2(292, 872, 208, 114)
 const X := 36.0
 const W := 474.0
-const HEAD_Y := 23.0
+const HEAD_Y := 31.0
 const TITLE := Rect2(36, 364, 474, 54)
 const TITLE_PX := 46
 const TITLE_MIN_PX := 28

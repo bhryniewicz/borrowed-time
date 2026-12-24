@@ -1,4 +1,4 @@
-# Dymek pomocnika (M6 §5 `helper_view` – klik → popup; wzór MachinePopup `.cl-tip`, 300 px): ikona i klasa,
+# Dymek pomocnika (M6 §5 `helper_view` – klik → popup; wygląd UiTip, 300 px): ikona i klasa,
 # Maszyna (`NO MACHINE`), stan (`WORKING` / `FETCHING` / `WAITING` / `UNPAID`), utrzymanie (`−5 BLOOD / 30S`,
 # `−0:03 SAND / 30S`), premie (`TRIAL +10` · `BLOOD +15%` – z wpisu `run.helpers.list[]`), przyciski: `ASSIGN ·
 # <Maszyna>` (akcje `helper_assign` tego pomocnika – po jednej na zgodną Maszynę bez pomocnika), `UNASSIGN`,
@@ -14,9 +14,10 @@ var helper: Dictionary = {}
 
 
 func _ready() -> void:
-	theme_type_variation = &"PanelTip"
+	theme_type_variation = &"PanelTooltip"
 	custom_minimum_size = Vector2(WIDTH, 0)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	z_index = 20  # nad paskiem perków
 
 
 func setup(h: Dictionary, acts: Array) -> void:
@@ -28,13 +29,13 @@ func setup(h: Dictionary, acts: Array) -> void:
 	var head := UiBits.hbox(8)
 	head.alignment = BoxContainer.ALIGNMENT_BEGIN
 	head.add_child(SurvivorBits.class_icon(cls, 2))
-	head.add_child(UiBits.label(SurvivorBits.class_name_text(cls), &"LabelTitle"))
+	head.add_child(UiTip.head(SurvivorBits.class_name_text(cls)))
 	col.add_child(head)
-	col.add_child(UiBits.label("%s · %s" % [SurvivorBits.machine_name(int(h.get("machine", -1))),
-		SurvivorBits.state_text(h)], &"LabelLabel", Pal.BONE_SHADE))
+	col.add_child(UiTip.text("%s · %s" % [SurvivorBits.machine_name(int(h.get("machine", -1))),
+		SurvivorBits.state_text(h)]))
 	for t: String in [SurvivorBits.upkeep_text(h), SurvivorBits.bonus_text(h)]:
 		if t != "":
-			col.add_child(UiBits.label(t, &"LabelMuted"))
+			col.add_child(UiTip.text(t))
 	for a: Dictionary in acts:
 		if a.get("id") == &"helper_assign" and int((a.get("params", {}) as Dictionary).get("helper", -1)) == hid:
 			var m := int(a["params"].get("machine", -1))

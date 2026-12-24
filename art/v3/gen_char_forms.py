@@ -22,10 +22,12 @@ X0, X1 = MARGIN + 6, W - 22
 STRONG, SOFT = wf.PRINT + (210,), wf.PRINT + (150,)
 
 
-def sheet(w, h, seed, draw=None, margin=MARGIN):
+def sheet(w, h, seed, draw=None, margin=MARGIN, band=wf.Form.BAND, wear=0.0):
     """Druk w×h: papier i pasek jak zlecenie poziomu; `seed` – plamy i kształt rozdarcia, `draw` – kreski tuszem."""
     class Blank(wf.Form):
         TOP = BOT = -14  # bez perforacji – górę i dół wyrywa torn_ends
+        BAND = band
+        WEAR = wear
 
         def __init__(self):
             super().__init__(w, seed, False)

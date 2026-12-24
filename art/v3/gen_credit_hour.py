@@ -398,8 +398,9 @@ def sprites():
 # --------------------------------------------------------------- druki (px = scripts/ui/credit_hour_form.gd, _offer.gd)
 
 FORM_W, FORM_H = 880, 892
-RULES = (112, 276, 636)  # pod tytułem, nad warunkami, nad podpisem i pieczątką
+RULES = (118, 276, 636)  # pod tytułem, nad warunkami, nad podpisem i pieczątką
 FIELDS = (152, 190)  # linijki: pracownik, powód
+BAND = (30, 56)  # bordowy pasek = CreditHourForm.HEAD; 8 px niżej (autor 24.12.2026)
 SIGN = (36, 676, 484, 836)  # przerywane pole podpisu (linia 34 px nad dołem)
 SEAL = (550, 676, 850, 836)  # przerywane pole pieczątki
 OFFER = (144, 162)
@@ -420,7 +421,7 @@ def form():
             wf.Form._dashes(d, *box)
         d.rectangle([SIGN[0] + 24, SIGN[3] - 34, SIGN[2] - 24, SIGN[3] - 33], fill=wf.PRINT + (225,))
 
-    img = cf.sheet(FORM_W, FORM_H, 173, draw)
+    img = cf.sheet(FORM_W, FORM_H, 173, draw, band=BAND, wear=0.26)
     img.save(ROOT / "assets/ui/form/form_credit.png", optimize=True)
     a = np.asarray(cf.scrap(*OFFER, 271), np.float32) / 255.0
     hole = crop(*OFFER, lambda d, k: d.ellipse([(v + r) * k for r in (-4, 4) for v in NAIL], fill=255))

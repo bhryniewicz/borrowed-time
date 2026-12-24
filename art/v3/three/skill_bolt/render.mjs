@@ -7,11 +7,12 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
 
-const here = path.dirname(fileURLToPath(import.meta.url)), req = createRequire(import.meta.url);
+const base = path.dirname(fileURLToPath(import.meta.url)), req = createRequire(import.meta.url);
 let pw;
 try { pw = req('playwright'); } catch { pw = req(path.join(execSync('npm root -g').toString().trim(), 'playwright')); }
-const three = process.env.THREE_DIR || path.join(here, '../transitions/node_modules/three');
+const three = process.env.THREE_DIR || path.join(base, '../transitions/node_modules/three');
 const arg = (n, d) => (process.argv.find((a) => a.startsWith(`--${n}=`)) || `--${n}=${d}`).split('=')[1];
+const here = path.resolve(arg('dir', base));  // --dir: zestawy innej umiejętności (../skill_fx)
 const root = arg('out', path.join(here, 'out')), pick = arg('frames', '');
 const srv = http.createServer((q, r) => {
   const u = q.url.split('?')[0], f = u.startsWith('/three/') ? path.join(three, u.slice(7)) : path.join(here, u);

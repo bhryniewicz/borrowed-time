@@ -1,6 +1,7 @@
-# ShareTrackTape – minimapa: cały wykres na taśmie dalekopisu. Krew – osiągnięte, ołówek – prognoza, kreski – kamienie
+# WERSJA 1 (23.12.2026) – poprzedni koncept, zostaje do porównania na prośbę autora; nowy: share_track_axis.gd.
+# ShareTrackTapeV1 – minimapa: cały wykres na taśmie dalekopisu. Krew – osiągnięte, ołówek – prognoza, kreski – kamienie
 # milowe, ramka – to, co widać na ekranie. Klik i przeciąganie przewija arkusze (`scrubbed` 0…1).
-class_name ShareTrackTape
+class_name ShareTrackTapeV1
 extends Control
 
 signal scrubbed(u: float)

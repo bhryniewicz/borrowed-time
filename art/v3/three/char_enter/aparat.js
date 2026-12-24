@@ -30,7 +30,7 @@ function maskMat(chan, side) {
 }
 
 export function rig({ exposure = 1.1, keyPos = [-7, 11, 13], keyInt = 4, domeInt = 1.8, keyCol = 0xf2e2dc,
-  domeCol = 0x9c92b4, behind = -1.2 }) {
+  domeCol = 0x9c92b4, behind = -1.2, shine = 0.14 }) {
   const renderer = makeRenderer();
   renderer.setClearColor(0, 1);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -49,7 +49,7 @@ export function rig({ exposure = 1.1, keyPos = [-7, 11, 13], keyInt = 4, domeInt
   page.position.z = behind; page.receiveShadow = true; scene.add(page);
   const newMat = maskMat('vec3(0.,0.,1.)', THREE.FrontSide), oldMat = maskMat('vec3(1.,0.,0.)', THREE.FrontSide);
   // połysk kawałków starej ilustracji (szkliwo) – w spoczynku zero
-  const gloss = new THREE.MeshPhysicalMaterial({ color: 0, roughness: 0.42, specularIntensity: 0, envMapIntensity: 0 });
+  const gloss = new THREE.MeshPhysicalMaterial({ color: 0, roughness: 0.62, specularIntensity: 0, envMapIntensity: 0 });
   const pieces = [];                      // { mesh (front), node, rest (odwrotność spoczynku) }
 
   /** Kawałek starej ilustracji: `pts` – wielokąt w układzie ekranu, `side` – materiał grubości. */
@@ -121,7 +121,7 @@ export function rig({ exposure = 1.1, keyPos = [-7, 11, 13], keyInt = 4, domeInt
       key.position.set(keyPos[0] + j() * 3.5, keyPos[1] + j() * 3.5, keyPos[2] + j() * 3.5);
       const an = (i + r()) / m * 6.283 * 3, el = 0.3 + r() * 0.9;
       dome.position.set(Math.cos(an) * 14 * Math.cos(el), Math.sin(an) * 14 * Math.cos(el), 14 * Math.sin(el) + 3);
-      gloss.specularIntensity = state.oldLit; gloss.envMapIntensity = state.oldLit;
+      gloss.specularIntensity = state.whole ? 0 : state.oldLit * shine; gloss.envMapIntensity = state.whole ? 0 : 0.35;
       const cz = (l) => l.intensity * l.position.z / l.position.length();
       const nn = Math.PI / (cz(key) * keyLum + cz(dome) * domeLum);
       for (const x of [newMat, oldMat]) x.u.uN.value = nn;

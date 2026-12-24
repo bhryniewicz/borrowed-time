@@ -5,8 +5,8 @@ class_name AlembicOddsTip
 extends Control
 
 const COL := 78.0
-const H := 84.0
-const PAD := 12.0
+const H := 90.0
+const PAD := 14.0
 const ICON := 36.0
 const G := 3.0
 
@@ -27,7 +27,7 @@ func fill(table: Dictionary) -> void:
 		var ic := UiAssets.boxed(AlembicTabScreen.result_icon(str(k)), Vector2(ICON, ICON))
 		ic.position = Vector2(x + (COL - ICON) * 0.5, PAD)
 		add_child(ic)
-		var l := UiBits.label("%d%%" % pct, &"LabelTitle", Pal.BONE)
+		var l := UiTip.head("%d%%" % pct)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.position = Vector2(x, PAD + ICON + 2.0)
 		l.size = Vector2(COL, 28)
@@ -38,10 +38,7 @@ func fill(table: Dictionary) -> void:
 
 
 func _draw() -> void:
-	var r := Rect2(Vector2.ZERO, size)
-	draw_rect(r, Pal.VOID)
-	draw_rect(r.grow(-G), Pal.PANEL)
-	draw_rect(r.grow(-G * 2.0), Pal.VOID_DEEP)
+	draw_style_box(get_theme_stylebox(&"panel", &"PanelTooltip"), Rect2(Vector2.ZERO, size))
 	for i in 3:  # ogonek schodkami w stronę naczynia
 		var w := G * float(9 - i * 4)
-		draw_rect(Rect2(roundf((size.x - w) * 0.5), size.y - G + G * i, w, G), Pal.PANEL if i < 2 else Pal.VOID)
+		draw_rect(Rect2(roundf((size.x - w) * 0.5), size.y - G + G * i, w, G), Pal.VOID)

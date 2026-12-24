@@ -1,7 +1,8 @@
-# Sonda „umiejętności z automatu” – Burza (PROPOZYCJA, 23.12.2026): prawdziwa Piwnica z kilkoma Maszynami i ofiarami.
-# Pociągnięcie wajchy → trzy pioruny w linii → ReelSkillFx. Logika nie zna jeszcze symbolu: sonda podmienia siatkę
+# Sonda „umiejętności z automatu” (PROPOZYCJA, 23–24.12.2026): prawdziwa Piwnica z kilkoma Maszynami i ofiarami.
+# Pociągnięcie wajchy → trzy takie same symbole w linii → ReelSkillFx. Logika nie zna jeszcze symbolu: sonda podmienia siatkę
 # w payloadzie `reels_spun` (bez wygranych), zanim zobaczy go UI. Pokaz niczego w grze nie zmienia.
-# `--line=row|diag`, `--locale=pl|en`, `--motion=reduced`, `--salt=N` (inny rozkład uderzeń).
+# `--skill=storm|rain|overtime` (domyślnie storm; overtime kładzie też ofiary, żeby Maszyny pracowały),
+# `--blood=reduced` (deszcz popiołu), `--line=row|diag`, `--locale=pl|en`, `--motion=reduced`, `--salt=N` (inny rozkład uderzeń).
 # Na stdout `MARK <nazwa> <klatka>`. Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 \
 #   --path . res://tests/scenes/reel_skill_probe.tscn --write-movie <out>.avi --fixed-fps 60 -- --line=row
 extends Node
@@ -12,8 +13,13 @@ const SKIP_S := 14.0
 const END_S := 0.9
 const GRID: Array[String] = ["key", "hourglass", "blood", "skull", "soul", "crown", "soul", "key", "skull"]
 const LINES := {"row": [3, 4, 5], "diag": [0, 4, 8]}
+const SYMBOLS := {"storm": "bolt", "rain": "rain", "overtime": "overtime"}
+const PLACE_AT := 0.9  # overtime: ofiary idą do Maszyn tyle przed wajchą
 const MACHINES: Array[String] = ["iron_maiden", "key_chest", "clock_collar"]
 
+var _skill := "storm"
+var _ash := false
+var _placed := false
 var _line := "row"
 var _salt := 3
 var _t := 0.0
@@ -26,6 +32,10 @@ func _ready() -> void:
 		var v := a.get_slice("=", 1)
 		if a.begins_with("--line=") and LINES.has(v):
 			_line = v
+		elif a.begins_with("--skill=") and SYMBOLS.has(v):
+			_skill = v
+		elif a == "--blood=reduced":
+			_ash = true
 		elif a.begins_with("--locale="):
 			TranslationServer.set_locale(v)
 		elif a.begins_with("--salt="):
@@ -62,24 +72,36 @@ func _setup() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	if _skill == "overtime" and not _placed and _t >= PULL_AT - PLACE_AT:
+		_placed = true
+		_place()
 	if not _pulled and _t >= PULL_AT:
 		_pulled = true
 		_mark(&"pull")
-		_fx.prepare()
+		_fx.prepare(StringName(_skill))
 		print("probe: pull %s" % GameAPI.decide({"id": "pull_lever", "params": {}}).get("ok"))
+
+
+## Każda wolna Maszyna dostaje jednego Potępionego.
+func _place() -> void:
+	for _i in Run.machines.idle_machines().size():
+		for a: Dictionary in GameAPI.available_actions():
+			if str(a.get("id", "")) == "place_victim" and bool(a.get("enabled", false)):
+				print("probe: place %s" % GameAPI.decide({"id": "place_victim", "params": a["params"]}).get("ok"))
+				break
 
 
 func _on_spun(p: Dictionary) -> void:
 	var g: Array = GRID.duplicate()
 	for c: int in LINES[_line]:
-		g[c] = "bolt"
+		g[c] = SYMBOLS[_skill]
 	p.merge({"grid": g, "wins": [], "lines": [], "tier": 0, "bonus_triggered": false, "near_miss": {}}, true)
 	var grid := get_tree().root.find_child("Reels", true, false) as ReelGrid
 	grid.play_finished.connect(func() -> void:
 		_mark(&"charge")
 		var cells: Array[int] = []
 		cells.assign(LINES[_line])
-		_fx.play(grid, cells, "UI_SKILL_STORM", {"salt": _salt, "avoid": _machines(),
+		_fx.play(grid, cells, "", {"skill": _skill, "salt": _salt, "avoid": _machines(), "ash": _ash, "machines": _art(),
 			"floor": get_tree().root.find_child("Decals", true, false)}), CONNECT_ONE_SHOT)
 
 
@@ -89,6 +111,17 @@ func _machines() -> Array[Rect2]:
 	for n in get_tree().root.find_children("*", "MachineView", true, false):
 		var c := n as Control
 		out.append(c.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, c.size))
+	return out
+
+
+## Bryły Maszyn i ich animacje – mokry połysk, poświata, przyspieszenie.
+func _art() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for n in get_tree().root.find_children("*", "MachineView", true, false):
+		var art := (n as MachineView).art_node()
+		for a in n.find_children("*", "UiAnim", true, false):
+			if (a as UiAnim).target == art:
+				out.append({"art": art, "anim": a})
 	return out
 
 

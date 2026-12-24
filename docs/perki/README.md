@@ -5,13 +5,13 @@ Właściciel: Projektant perków. Kanon: `docs/DECYZJE.md`. Zasady i checklista:
 | Plik | Treść |
 | --- | --- |
 | `00_zasady_projektowania_perkow.md` | warstwy, zasady twarde, checklista §3, rejestr statów §4, typy efektów §5, wzór składania §5.3 |
-| `01_drzewo_blizn.md` | Drzewo Blizn (32 perki) |
+| `01_drzewo_blizn.md` | Akta pracownika (32 perki) |
 | `02_drzewko_maszyny.md` | drzewko Maszyny (70 zębatek) |
 | `03_laski_pakty_i_modyfikatory.md` | Łaski, Pakty z kart, Kajdany, modyfikatory postaci |
 | `klepsydra.md` | przegląd zawartości Klepsydry pod staty i efekty M1 (wyrażalne / brak typu / brak statu) |
 | `maszyny_i_ofiary.md` | przegląd gałęzi Maszyny i Ofiary (+ zbiegi, Pakty, karty Maszyn) pod staty i efekty M2; opisy `MACHINE_*_DESC` |
 | `schematy.md` | M5: treść 12 Maszyn (`MACHINE_*` z `desc_args`), cele i teksty celów, ceny schematów (profile `balance.json`), perki Kreślarza, `OFFER_SAY_*`, przegląd atrakcyjności tier II/III |
-| `pomocnicy.md` | M6: perki Pomocników i Pact of the Flock (`implemented`), teksty pomocników i kwestii `TUT_FIRST_*`, tabela Alembiku i format tooltipu, Szczególni w Chórze (`CHOIR_SPECIAL_*`), One Stays 16 Blizn (P-037 A, było 38) |
+| `pomocnicy.md` | M6: perki Pomocników i Pact of the Flock (`implemented`), teksty pomocników i kwestii `TUT_FIRST_*`, tabela Alembiku i format tooltipu, Szczególni w Chórze (`CHOIR_SPECIAL_*`), One Stays 16 Udziałów (P-037 A, było 38) |
 | `trofea_i_zsyp.md` | M7: 7 rodzajów Trofeów (teksty spalenia z `desc_args`), Haki vs Piec – hipoteza H-M7-1 dla Analityka, 5 Szczególnych (Trofeum / Chór), Tłum i Sito, przegląd perków Zsypu (Longer Queue, Open Door – nowe opisy), kwestie `TUT_FIRST_*` M7, P-042 (wariant latowy) |
 | `koperty_i_karty.md` | M8: 5 Kopert i 74 Karty Losu (D107 – kubełki Koperta × rzadkość × dobre/złe, 25 wariantów na istniejących typach, Lak D109), teksty `CARD_*`/`ENV_*` bez cyfr, ikony i żetony do narysowania, hipotezy dla Analityka |
 | `postacie.md` | M11: 5 postaci (motto, styl, plus/minus z liczbami z `balance.json → characters`, odblokowanie), teksty `CHAR_*`, ikony `icon_boon_*`/`icon_bane_*`, uzasadnienie H4 ±10%, kwestie demona `PACT_SAY_*` na `ScreenPactChoice` |
@@ -28,7 +28,7 @@ Właściciel: Projektant perków. Kanon: `docs/DECYZJE.md`. Zasady i checklista:
 
 | Co | Folder | Klasa |
 | --- | --- | --- |
-| Perki Drzewa Blizn (w tym Pakty, `branch = pact`) | `data/perks/` | `PerkDef` |
+| Perki Akt pracownika (w tym Pakty, `branch = pact`) | `data/perks/` | `PerkDef` |
 | Zębatki drzewka Maszyny | `data/upgrade_nodes/` (D36; dawna nazwa `data/machine_tree/` nieaktualna) | `MachineNodeDef` |
 | Karty Losu (w tym `kind = pact`) | `data/fate_cards/` | `FateCardDef` |
 | Koperty | `data/envelopes/` | wg `00_przeglad.md` §3.4 |
@@ -56,7 +56,7 @@ Kolumny `key,en,pl`; EN na ekranie, PL przez `tr()`; tekst z przecinkiem w cudzy
 
 ## Zmiany 22.12 (decyzje autora)
 
-Waluta Akt pracownika to „Udziały” (Shares), dawne Drzewo Blizn to „Akta pracownika” (Staff File); w tych dokumentach stare nazwy czytaj jako nowe (identyfikatory `scar*` bez zmian). Rozgrywka to „zlecenie”, nie „życie”.
+Waluta Akt pracownika to „Udziały” (Shares), a ekran perków to „Akta pracownika” (Staff File); nazwy plików i identyfikatory w kodzie (`scars`, `scar_tree`) zostały po staremu.
 
 Po usunięciu Lat, Chóru, Daniny, Okupu i Ostatniej Szansy (liczby ROBOCZE):
 

@@ -100,6 +100,7 @@ func _ready() -> void:
 	board.panel = %SidePanel
 	add_child(board)
 	move_child(board, _top_layer.get_index())
+	add_child(UiTip.new())  # dymki silnika: wygląd druków, nie zasłaniają wskazanego elementu
 	add_child(DebugKeys.new())  # F10 – kolejny Krąg (tylko build debug)
 	_credit_offer = CreditHourOffer.new()
 	_play.add_child(_credit_offer)
