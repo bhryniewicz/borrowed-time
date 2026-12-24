@@ -1,0 +1,139 @@
+# Sonda HUD-u faz (PhaseHud) w prawdziwej grze: włącza `phase.enabled` nadpisaniem i dochodzi do wskazanej fazy.
+# Gra ręczna: godot --path . res://tests/scenes/phase_hud_probe.tscn   (zwykłe piętro od przygotowania)
+# Opcje: [--phase=prep_start|wave|break|horde_ready|horde|reward|offer] [--wave=<n>] – od której fali planu szukać fazy;
+#   [--depth=<n>] – piętro; [--machines=<n>] [--perks=<n>] [--lang=pl|en] [--rm] [--hover] – kursor na przycisku
+#   [--real] – plan i życie bossa z danych; bez tego krótkie fale (szybkie zrzuty) i boss na 5 trafień
+#   [--film] – ~20 s: start fali → przerwa → horda → „Co dalej?” → zejście
+extends Node
+
+const MAIN := preload("res://scenes/main/main.tscn")
+const MACHINES: Array[String] = ["iron_maiden", "key_chest", "iron_maiden", "key_chest", "iron_maiden"]
+const PLAN: Array[Dictionary] = [{"kind": "wave", "count": 4}, {"kind": "wave", "count": 4},
+	{"kind": "wave", "count": 3}, {"kind": "horde", "count": 4}, {"kind": "wave", "count": 4},
+	{"kind": "wave", "count": 4}, {"kind": "horde", "count": 5}]
+const FILM_PLAN: Array[Dictionary] = [{"kind": "wave", "count": 1}, {"kind": "horde", "count": 1},
+	{"kind": "wave", "count": 1}, {"kind": "wave", "count": 1}, {"kind": "horde", "count": 1}]
+const MAX_TICKS := 60000
+const REST := Vector2(1180, 700)
+const CURSOR_K := 7.0
+
+var _arg := {"phase": "prep_start", "wave": "1", "depth": "1", "machines": "4", "perks": "0", "lang": "pl"}
+var _flags: Array[String] = []
+var _hud: PhaseHud
+var _cursor: ProbeCursor
+var _target := REST
+
+
+func _ready() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--") and "=" in a:
+			_arg[a.get_slice("=", 0).trim_prefix("--")] = a.get_slice("=", 1)
+		else:
+			_flags.append(a)
+	Save.enabled = false
+	Settings.persist = false
+	Settings.reduce_motion = "--rm" in _flags
+	TranslationServer.set_locale(str(_arg["lang"]))
+	add_child(MAIN.instantiate())
+	if "--film" in _flags:
+		_cursor = ProbeCursor.add_to(self, REST)
+	_setup.call_deferred()
+
+
+func _setup() -> void:
+	var over := {"phase.enabled": true}
+	var film := "--film" in _flags
+	if not "--real" in _flags:
+		DB.floors = {"plans": [FILM_PLAN if film else PLAN]}
+		over["phase.boss.mini_hp"] = 3 if film else 5
+	GameAPI.start_life({"seed": 5, "overrides": over})
+	Run.earn(&"blood", 4000, &"probe")
+	Run.earn(&"souls", 4000, &"probe")
+	for i in int(_arg["machines"]):
+		GameAPI.decide({"id": "build_machine", "params": {"machine": MACHINES[i % MACHINES.size()]}})
+	for l: Node in get_tree().root.find_children("*", "Label", true, false):
+		if l.get_script() != null and str((l.get_script() as Script).resource_path).ends_with("debug_overlay.gd"):
+			(l as Label).hide()
+	_hud = get_tree().root.find_child("PhaseHud", true, false) as PhaseHud
+	for id: StringName in PhaseReward.candidates().slice(0, int(_arg["perks"])):
+		Run.perks.append(id)
+	if film:
+		_film()
+	else:
+		_skip_to(StringName(str(_arg["phase"])), int(_arg["wave"]), int(_arg["depth"]))
+		if "--hover" in _flags:
+			_target = _hud.button.get_global_rect().get_center()
+
+
+## Przeskakuje fazy akcją debug (fale puste) aż do wskazanej; `wave` – numer wpisu planu, od którego się liczy.
+func _skip_to(phase: StringName, wave: int, depth: int) -> void:
+	for i in MAX_TICKS:
+		var p := Run.phase
+		if p.phase == phase and p.wave_idx + 1 >= wave and p.depth >= depth:
+			return
+		match p.phase:
+			PhaseSystem.REWARD:
+				GameAPI.decide({"id": PhaseReward.ACTION_PICK, "params": {"id": String(p.reward.choices[0])}})
+			PhaseSystem.OFFER:
+				var stay := not p.is_last_entry() and p.depth >= depth
+				GameAPI.decide({"id": PhaseSystem.ACTION_STAY if stay else PhaseSystem.ACTION_DESCEND})
+			_:
+				GameAPI.decide({"id": PhaseSystem.ACTION_DEBUG_SKIP})
+		GameAPI.advance(1)
+	push_warning("phase_hud_probe: nie doszło do fazy %s" % phase)
+
+
+func _film() -> void:
+	await _wait(3.9)
+	await _click_start()  # przygotowanie → fala 1
+	await _phase(PhaseSystem.HORDE_READY)
+	await _wait(1.4)
+	await _click_start()
+	await _phase(PhaseSystem.REWARD)
+	await _wait(0.9)
+	_target = _hud.offer.reward.forms()[1].get_global_rect().get_center() + Vector2(0, 250)
+	await _wait(0.7)
+	_click()
+	await _phase(PhaseSystem.OFFER)
+	await _wait(1.0)
+	_target = _hud.offer.screen.forms()[1].get_global_rect().get_center() + Vector2(0, 250)
+	await _wait(0.9)
+	_click()
+	await _wait(5.0)
+	get_tree().quit()
+
+
+func _click_start() -> void:
+	_target = _hud.button.get_global_rect().get_center()
+	await _wait(0.8)
+	_click()
+	await _wait(0.4)
+	_target = REST
+
+
+func _phase(phase: StringName) -> void:
+	while Run.is_alive and Run.phase.phase != phase:
+		await get_tree().process_frame
+
+
+func _click() -> void:
+	for down: bool in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.position = _cursor.at()
+		e.global_position = e.position
+		e.pressed = down
+		Input.parse_input_event(e)
+
+
+func _process(delta: float) -> void:
+	if _cursor == null and not "--hover" in _flags:
+		return
+	var m := InputEventMouseMotion.new()
+	m.position = _cursor.toward(_target, CURSOR_K, delta) if _cursor != null else _target
+	m.global_position = m.position
+	Input.parse_input_event(m)
+
+
+func _wait(s: float) -> void:
+	await get_tree().create_timer(s).timeout

@@ -35,6 +35,7 @@ const WHY_NO_MACHINE: StringName = &"no_machine"
 const WHY_NO_SLOT: StringName = &"no_slot"
 const WHY_OCCUPIED: StringName = &"occupied"
 const WHY_NO_CRYSTAL: StringName = &"no_crystal"
+const WHY_LAST_MACHINE: StringName = &"last_machine"
 
 
 ## Maszyna postawiona w zyciu.
@@ -299,11 +300,14 @@ func build(def_id: StringName, free_build: bool = false) -> MachineInst:
 	return m
 
 
+## Petla pietra: ostatniej Maszyny nie da sie rozebrac (last_machine) – bez niej fala nigdy by sie nie skonczyla.
 ## {ok, why}: istnieje i nie pracuje (ROBOCZE: bez rozbiorki w occupied/active – mechaniki/03 §2.8).
 func can_dismantle(inst_id: int) -> Dictionary:
 	var m := get_inst(inst_id)
 	if m == null:
 		return {"ok": false, "why": &"no_machine"}
+	if PhaseSystem.on() and instances.size() <= 1:
+		return {"ok": false, "why": WHY_LAST_MACHINE}
 	if m.state == ACTIVE or m.state == OCCUPIED:
 		return {"ok": false, "why": &"busy"}
 	return {"ok": true, "why": &""}
@@ -545,6 +549,17 @@ func to_json() -> Array:
 		d["helper_pts"] = resolver.helper_pts(m)
 		out.append(d)
 	return out
+
+
+## Natychmiastowy koniec cyklu wszystkich pracujacych Maszyn (stojace pomija). Zwraca ich liczbe.
+func finish_active() -> int:
+	var n := 0
+	for m: MachineInst in instances.duplicate():
+		if m.state == ACTIVE and not is_stalled(m):
+			n += 1
+			m.work_left_ticks = 0
+			_finish_cycle(m)
+	return n
 
 
 func _finish_cycle(m: MachineInst) -> void:

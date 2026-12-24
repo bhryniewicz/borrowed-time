@@ -1,12 +1,14 @@
-# StayScreen – PROJEKT (24.12.2026, nie wpięty w grę): po fali, gdy trafia się okazja zejścia – zostaję i czyszczę
-# piętro dalej czy schodzę niżej. Wspólny ekran wyboru (ChoiceFullscreen: klik w druk, ←/→ + Enter, 1–2, stempel),
-# tylko z malowanym sztandarem zamiast nagłówka. Pojawia się od razu; druki dojeżdżają jak przy perku.
+# StayScreen – ekran „Co dalej?” (24.12.2026; w grze otwiera go PhaseOfferFlow): po fali, gdy trafia się okazja zejścia
+# – zostaję i czyszczę piętro dalej czy schodzę niżej. Wspólny ekran wyboru (ChoiceFullscreen: klik w druk,
+# ←/→ + Enter, 1–2, stempel), tylko z malowanym sztandarem zamiast nagłówka. Pojawia się od razu; druki dojeżdżają
+# jak przy perku.
 # Dwa układy (`variant`): „a” – dwa druki obok siebie (StaySheet), „b” – jeden druk z zegarkiem pośrodku i dwoma polami
 # stempla (StayOrderHalf na `form_stay_order`).
 # `ask(dane)` → `decided(&"stay" | &"descend")` w chwili uderzenia stempla → `closed`.
 # Dane: {floor_no, floor_name, floor_photo, wave, waves, time_left, time_total (s), chance: &"open"|&"last"|&"cleared",
 #   next_wave: {count, blood, soul, scrap, crystal (%)}, have: {blood, soul, scrap, crystal},
 #   next: {no, name, photo, rule, time_min, time_max (s)}} – ekran nic nie liczy i nie woła GameAPI.
+# Brak kwoty w `next_wave` / `have` albo `rule` = wiersza nie ma; `next_wave.kind` „horde” – zapowiedź hordy.
 # `chance`: „last” – następne zejście dopiero po wyczyszczeniu piętra; „cleared” – wyczyszczone, zostać się nie da.
 class_name StayScreen
 extends ChoiceFullscreen
@@ -81,15 +83,18 @@ func drop() -> void:
 func _stay() -> Dictionary:
 	var w: Dictionary = _data["next_wave"]
 	var cleared := _chance() == &"cleared"
+	var wave := "UI_PHASE_NEXT_HORDE_FMT" if str(w.get("kind", "")) == PhaseSystem.KIND_HORDE else "UI_STAY_WAVE_FMT"
 	var cells: Array = []
 	for id: String in ICONS:
+		if not w.has(id):
+			continue
 		var fmt := "UI_STAY_CHANCE_FMT" if id == "crystal" else "UI_STAY_LOOT_FMT"
 		cells.append(_cell(id, tr("UI_STAY_NONE") if cleared else tr(fmt).format({"n": w[id]})))
 	return {"doc": tr("UI_STAY_DOC_FMT"), "photo": _data["floor_photo"], "name": tr("UI_STAY_STAY"),
 		"time": MenuBits.mmss(_data["time_left"]),
-		"sub": tr("UI_STAY_CLEARED") if cleared else tr("UI_STAY_WAVE_FMT").format({"n": w["count"]}),
-		"head": tr("UI_STAY_LOOT"), "cells": cells, "foot": "" if cleared else tr("UI_STAY_WARN"),
-		"last": _chance() == &"last", "left": float(_data["time_left"]) / float(_data["time_total"]),
+		"sub": tr("UI_STAY_CLEARED") if cleared else tr(wave).format({"n": w["count"]}),
+		"head": "" if cells.is_empty() else tr("UI_STAY_LOOT"), "cells": cells, "foot": "" if cleared else tr("UI_STAY_WARN"),
+		"last": _chance() == &"last", "left": _left(),
 		"enabled": not cleared}
 
 
@@ -99,8 +104,13 @@ func _descend() -> Dictionary:
 	for id: String in ICONS:
 		cells.append(_cell(id, str(_data["have"][id])))
 	return {"doc": tr("UI_STAY_DOC_FMT"), "photo": n["photo"], "name": tr("UI_STAY_DESCEND"),
-		"tag": _sign(n["no"], n["name"]), "sub": n["rule"], "head": tr("UI_STAY_TAKE"), "cells": cells,
+		"tag": _sign(n["no"], n["name"]), "sub": n.get("rule", ""), "head": tr("UI_STAY_TAKE"), "cells": cells,
 		"foot": tr("UI_STAY_NEW_TIME_FMT").format({"t": _new_time()}), "foot_icon": &"perk_pick_icon_borrowed_minute"}
+
+
+## Część czasu piętra, która została.
+func _left() -> float:
+	return clampf(float(_data["time_left"]) / maxf(1.0, float(_data["time_total"])), 0.0, 1.0)
 
 
 func _cell(id: String, text: String) -> Dictionary:
@@ -139,7 +149,7 @@ func _build_paper() -> void:
 	title.position.x = PAPER_TITLE.position.x
 	title.size.x = PAPER_TITLE.size.x
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	_paper.add_child(StayWatch.new(WATCH, float(_data["time_left"]) / float(_data["time_total"])))
+	_paper.add_child(StayWatch.new(WATCH, _left()))
 	_mid(tr("UI_STAY_LEFT"), LEFT_HEAD_Y, 24, 22, Pal.SCAB)
 	_mid(MenuBits.mmss(_data["time_left"]), LEFT_TIME_Y, 72, LEFT_TIME_PX, Pal.BLOOD)
 	if _chance() == &"last":

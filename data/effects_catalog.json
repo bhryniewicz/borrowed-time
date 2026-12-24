@@ -646,6 +646,42 @@
       "owner": "survivor",
       "milestone": "D269 etap 2 (N10)",
       "note": "D269 N10: skraca bieżące sączenie Alembiku o value s (np. event_hook choir_joined → CHÓR KARMI KOCIOŁ floor_ch_3). Do wdrożenia węzeł planned · ROBOCZE"
+    },
+    {
+      "id": "machines_finish_cycle",
+      "kind": "instant",
+      "params": [
+        "boss_hits"
+      ],
+      "status": "implemented",
+      "owner": "phase",
+      "milestone": "FALA 2",
+      "note": "Automat bitewny (Piorun, Wybuch): każda pracująca Maszyna od razu kończy cykl; boss dostaje razem boss_hits ciosów (dobija zawsze Maszyna). Nic, gdy żadna Maszyna nie pracuje. Test: test_battle_reel_system.gd"
+    },
+    {
+      "id": "machines_boost_timed",
+      "kind": "stat_mod",
+      "params": [
+        "boost",
+        "value",
+        "duration_s"
+      ],
+      "status": "implemented",
+      "owner": "machine",
+      "milestone": "FALA 2",
+      "note": "Automat bitewny (Rozruch): boost tempa jak machine_boost_timed, na wszystkich postawionych Maszynach. Test: test_battle_reel_system.gd"
+    },
+    {
+      "id": "mark_timed",
+      "kind": "stat_mod",
+      "params": [
+        "value",
+        "duration_s"
+      ],
+      "status": "implemented",
+      "owner": "phase",
+      "milestone": "FALA 2",
+      "note": "Automat bitewny (Piętno): boss dostaje od Maszyn × value (stat boss_damage_mult); bez bossa najcenniejszy stwór na pierścieniu schodzi z Maszyny value razy szybciej. Test: test_battle_reel_system.gd"
     }
   ]
 }

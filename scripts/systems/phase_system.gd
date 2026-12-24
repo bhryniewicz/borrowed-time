@@ -1,12 +1,15 @@
-# Petla pietra (24.12.2026, FALA 1 – sama logika, za flaga phase.enabled; domyslnie wylaczona). Pietro = depth
+# Petla pietra (24.12.2026, sama logika, za flaga phase.enabled; domyslnie wylaczona). Pietro = depth
 # (nazwa „floor” to siatka Maszyn). Plany fal: data/floors.json (DB.floors.plans), liczby: balance.json → phase.
 # Fazy: PREP_START -(odliczanie | start_wave)-> WAVE -(sala pusta)-> BREAK | HORDE_READY; BREAK -(odliczanie |
 #   start_wave)-> WAVE; HORDE_READY -(start_horde, bez limitu czasu fazy)-> HORDE -(boss padl i sala pusta)-> OFFER
 #   -(stay_floor)-> BREAK | -(descend_floor)-> pietro nizej (PREP_START). Bez oferty (limit descend_offers_max, ostatnie
 #   pietro) horda przechodzi od razu do nastepnego wpisu. Koniec planu: tylko zejscie; na ostatnim pietrze won = true
 #   -> LifeSystem konczy bieg wygrana.
+# FALA 2: po wygranej hordzie (przed OFFER) REWARD – wybor perka (PhaseReward, akcja pick_reward), potem dalej;
+#   mini-boss dolewa phase.boss.kill_bonus_s do zegara; limit bossa phase.boss.limit_s (main, mini_end = mini konczacy
+#   pietro, 0 = bez limitu) przycina zegar przy starcie hordy, nadwyzka -> Krew. Tryb battle: BattleReelSystem.
 # Czas pietra losuje strumien Rng phase i wpisuje do Run.sand_ticks (reszta z poprzedniego pietra przepada);
-#   leci w kazdej fazie, stoi tylko na OFFER (phase.decision_pauses, pauza phase_offer). Przegrana = zwykle sand_out.
+#   leci w kazdej fazie, stoi tylko na REWARD i OFFER (phase.decision_pauses). Przegrana = zwykle sand_out.
 # Naplyw: co spawn_every_s wychodzi spawn_batch ofiar; bez wolnego pierscienia CZEKAJA w queue (nic nie przepada).
 # Boss: zwykla ofiara z polem boss, hp trzyma ten system. Kazdy cykl Maszyny zabiera phase.boss.hit i boss wraca na
 #   pierscien (boss_out czeka na wolny); ostatni cios rozlicza go jak kazda ofiare.
@@ -21,6 +24,7 @@ const BREAK: StringName = &"break"
 const HORDE_READY: StringName = &"horde_ready"
 const HORDE: StringName = &"horde"
 const OFFER: StringName = &"offer"
+const REWARD: StringName = &"reward"
 const MODE_BATTLE: StringName = &"battle"
 const MODE_PREP: StringName = &"prep"
 const KIND_WAVE := "wave"
@@ -38,6 +42,8 @@ const WHY_WRONG_PHASE: StringName = &"wrong_phase"
 const WHY_FLOOR_DONE: StringName = &"floor_done"
 ## Powod zmiany piasku (sand_changed.reason).
 const SOURCE_FLOOR: StringName = &"floor_entered"
+const SOURCE_BOSS_KILL: StringName = &"boss_killed"
+const SOURCE_BOSS_CLOCK: StringName = &"boss_clock"
 
 var active: bool = false
 var depth: int = 0
@@ -70,6 +76,7 @@ var wave_started_tick: int = 0
 var lead_pending: bool = false
 ## Ostatnie pietro wyczyszczone – LifeSystem konczy bieg wygrana.
 var won: bool = false
+var reward: PhaseReward = PhaseReward.new()
 
 
 func _init() -> void:
@@ -128,12 +135,16 @@ func mode() -> StringName:
 
 ## Nakladka GameAPI (blokuje reszte akcji) = powod pauzy.
 func overlay() -> StringName:
-	return Hourglass.PAUSE_PHASE_OFFER if active and phase == OFFER else &""
+	if not active:
+		return &""
+	if phase == REWARD:
+		return Hourglass.PAUSE_PHASE_REWARD
+	return Hourglass.PAUSE_PHASE_OFFER if phase == OFFER else &""
 
 
-## Decyzja o zejsciu trzyma zegar: zero piasku czeka na jej koniec (LifeSystem).
+## Decyzja (perk, zejscie) trzyma zegar: zero piasku czeka na jej koniec (LifeSystem).
 func holds_clock() -> bool:
-	return overlay() != &"" and Hourglass.is_paused_by(Hourglass.PAUSE_PHASE_OFFER)
+	return overlay() != &"" and Hourglass.is_paused_by(overlay())
 
 
 static func plan_of(floor_depth: int) -> Array:
@@ -155,7 +166,7 @@ func is_last_entry() -> bool:
 
 ## Oferta teraz: {} poza OFFER.
 func offer_json() -> Dictionary:
-	if overlay() == &"":
+	if phase != OFFER:
 		return {}
 	var next: Dictionary = {} if is_last_entry() else plan[wave_idx + 1]
 	return {
@@ -173,8 +184,9 @@ func to_json() -> Dictionary:
 		"wave": wave_idx + 1, "waves": plan.size(), "left_s": DB.balance.ticks_to_s(phase_left_ticks),
 		"plan": plan.map(func(e: Dictionary) -> String: return str(e.get("kind", ""))),
 		"to_spawn": to_spawn, "queue": queue,
-		"boss": {"id": boss_id, "kind": String(boss_kind), "hp": boss_hp, "hp_max": boss_hp_max},
-		"offer": offer_json(), "floor_time_s": DB.balance.ticks_to_s(floor_time_ticks),
+		"boss": {"id": boss_id, "kind": String(boss_kind), "hp": boss_hp, "hp_max": boss_hp_max,
+			"limit_s": boss_limit_s()},
+		"offer": offer_json(), "reward": reward.to_json(), "floor_time_s": DB.balance.ticks_to_s(floor_time_ticks),
 		"floor_elapsed_s": DB.balance.ticks_to_s(Run.life_time_ticks - floor_started_tick),
 	}
 
@@ -188,12 +200,15 @@ func settle(summary: Dictionary) -> void:
 
 # --- akcje -----------------------------------------------------------------------------------------------------
 
-## start_wave i start_horde (poza swoja faza wylaczone: wrong_phase); na OFFER tylko stay_floor i descend_floor.
+## start_wave i start_horde (poza swoja faza wylaczone: wrong_phase); na REWARD tylko
+## pick_reward, na OFFER tylko stay_floor i descend_floor.
 func actions() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if not active:
 		return out
-	if overlay() != &"":
+	if phase == REWARD:
+		return reward.actions()
+	if phase == OFFER:
 		var stay := not is_last_entry()
 		out.append(_action(ACTION_STAY, stay, WHY_FLOOR_DONE))
 		out.append(_action(ACTION_DESCEND, true, &""))
@@ -211,8 +226,12 @@ func debug_action(ok: bool, why: StringName) -> Dictionary:
 
 
 ## Wykonuje akcje z listy (GameAPI.decide sprawdzil enabled).
-func decide(id: StringName) -> Dictionary:
+func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 	match id:
+		PhaseReward.ACTION_PICK:
+			release()
+			reward.pick(StringName(str(params["id"])))
+			_after_horde()
 		ACTION_START_WAVE, ACTION_START_HORDE:
 			_start_entry()
 		ACTION_STAY:
@@ -227,10 +246,11 @@ func decide(id: StringName) -> Dictionary:
 	return {"phase": String(phase), "depth": depth, "wave": wave_idx + 1}
 
 
-## Zdejmuje pauze oferty (decyzja, koniec zycia przy otwartej ofercie – GameAPI.end_life).
+## Zdejmuje pauze decyzji (wybor, koniec zycia przy otwartej ofercie – GameAPI.end_life).
 func release() -> void:
-	if Hourglass.is_paused_by(Hourglass.PAUSE_PHASE_OFFER):
-		Hourglass.pop_pause(Hourglass.PAUSE_PHASE_OFFER)
+	for why: StringName in [Hourglass.PAUSE_PHASE_REWARD, Hourglass.PAUSE_PHASE_OFFER]:
+		if Hourglass.is_paused_by(why):
+			Hourglass.pop_pause(why)
 
 
 ## MachineSystem na koncu cyklu, przed rozliczeniem: boss w Maszynie traci hp; zywy wychodzi z niej bez lupu.
@@ -240,11 +260,7 @@ func on_cycle(m: MachineSystem.MachineInst) -> void:
 	for v: VictimSystem.VictimInst in m.victims:
 		if v.id != boss_id:
 			continue
-		var before := boss_hp
-		boss_hp = maxi(0, boss_hp - int(_num("boss.hit")))
-		var p := {"victim": v.id, "kind": String(boss_kind), "machine": m.id, "damage": before - boss_hp, "hp": boss_hp,
-			"hp_max": boss_hp_max}
-		EventBus.emit(&"boss_hit", p)
+		_hit_boss(1, m.id)
 		if boss_hp > 0:
 			m.victims.erase(v)
 			boss_out = v
@@ -252,7 +268,54 @@ func on_cycle(m: MachineSystem.MachineInst) -> void:
 		bosses_killed += 1
 		EventBus.emit(&"boss_killed", {"victim": v.id, "kind": String(boss_kind), "machine": m.id, "depth": depth,
 			"time_s": DB.balance.ticks_to_s(Run.life_time_ticks - wave_started_tick)})
+		if boss_kind == BOSS_MINI:
+			Hourglass.add_sand(DB.balance.s_to_ticks(_num("boss.kill_bonus_s")), SOURCE_BOSS_KILL)
 		return
+
+
+## Ciosy w bossa (× stat boss_damage_mult). machine -1 = zaklecie: zostawia 1 hp, bo dobija i rozlicza Maszyna.
+func _hit_boss(hits: int, machine: int) -> void:
+	var before := boss_hp
+	var damage := maxi(1, roundi(_num("boss.hit") * hits * Run.effects.stat(&"boss_damage_mult")))
+	boss_hp = maxi(1 if machine < 0 else 0, boss_hp - damage)
+	EventBus.emit(&"boss_hit", {"victim": boss_id, "kind": String(boss_kind), "machine": machine,
+		"damage": before - boss_hp, "hp": boss_hp, "hp_max": boss_hp_max})
+
+
+# --- zaklecia automatu bitewnego (typy efektow EffectSystem) ------------------------------------------------------
+
+## Kazda pracujaca Maszyna konczy cykl; boss dostaje razem boss_hits ciosow (cykl z bossem w srodku liczy sie jako
+## jeden). false = zadna Maszyna nie pracuje – wtedy nic sie nie dzieje.
+func finish_cycles(boss_hits: int) -> bool:
+	var before := boss_hp
+	if Run.machines.finish_active() <= 0:
+		return false
+	var hits := boss_hits - (1 if boss_hp < before else 0)
+	if hits > 0 and boss_hp > 1:
+		_hit_boss(hits, -1)
+	return true
+
+
+## Pietno: boss dostaje od Maszyn × mult przez czas; bez bossa najcenniejszy stwor na pierscieniu schodzi z Maszyny
+## mult razy szybciej (zwykly stwor ma jeden cykl, wiec podwojny cios = polowa cyklu). false = brak celu.
+func mark_target(mult: float, ticks: int, source: StringName) -> bool:
+	if boss_hp > 0:
+		return Run.effects.add_mod(&"boss_damage_mult", &"mult", mult, source, ticks)
+	var best: VictimSystem.VictimInst = null
+	for v: VictimSystem.VictimInst in Run.chute.waiting():
+		if best == null or v.blood + v.souls > best.blood + best.souls:
+			best = v
+	if best == null or mult <= 0.0:
+		return false
+	best.work_time_mult /= mult
+	return true
+
+
+## Wolne pierscienie i bezczynne Maszyny biora nastepnych od razu (miedzy ciosami jednego zaklecia).
+func refill() -> void:
+	_land()
+	if bool(DB.balance.get_value("phase.auto_feed", false)):
+		_feed()
 
 
 # --- przejscia -------------------------------------------------------------------------------------------------
@@ -275,6 +338,7 @@ func _enter_floor(to: int) -> void:
 func _set_phase(to: StringName, left_s: float = 0.0) -> void:
 	phase = to
 	phase_left_ticks = DB.balance.s_to_ticks(left_s)
+	Run.battle.sync()
 	EventBus.emit(&"phase_changed", {"phase": String(phase), "mode": String(mode()), "depth": depth,
 		"wave": wave_idx + 1, "waves": plan.size(), "left_s": left_s})
 
@@ -299,6 +363,27 @@ func _start_entry() -> void:
 		"count": to_spawn})
 	if horde:
 		_spawn_boss(_boss_of(e))
+		_trim_clock()
+
+
+## Limit zegara biezacej hordy (0 = brak): boss glowny – main, mini-boss konczacy pietro – mini_end.
+func boss_limit_s() -> float:
+	if boss_kind == BOSS_MAIN:
+		return _num("boss.limit_s.main")
+	return _num("boss.limit_s.mini_end") if boss_kind == BOSS_MINI and is_last_entry() else 0.0
+
+
+## Limit „z przycieciem”: zegar ponad limit spada do limitu, nadwyzka -> Krew; ponizej limitu bez zmian (surplus_s 0).
+func _trim_clock() -> void:
+	var limit := boss_limit_s()
+	if limit <= 0.0:
+		return
+	var surplus := maxf(0.0, Hourglass.sand_s() - limit)
+	var bonus := ResolveSystem.round_currency(surplus * _num("boss.surplus_blood_per_s"))
+	if surplus > 0.0:
+		Hourglass.set_sand(DB.balance.s_to_ticks(limit), SOURCE_BOSS_CLOCK)
+		Run.earn(&"blood", bonus, SOURCE_BOSS_CLOCK)
+	EventBus.emit(&"boss_clock_set", {"limit_s": limit, "surplus_s": surplus, "bonus": bonus})
 
 
 func _entry_done() -> void:
@@ -306,13 +391,22 @@ func _entry_done() -> void:
 	EventBus.emit(&"wave_cleared", {"depth": depth, "wave": wave_idx + 1, "kind": KIND_HORDE if horde else KIND_WAVE,
 		"time_s": DB.balance.ticks_to_s(Run.life_time_ticks - wave_started_tick)})
 	_clear_boss()
-	var last_floor := depth >= depths_total
+	if is_last_entry() and depth >= depths_total:
+		won = true
+	elif not horde:
+		_next_entry()
+	elif reward.open():
+		_open_decision(REWARD)
+		reward.announce()
+	else:
+		_after_horde()
+
+
+## Po nagrodzie: oferta zejscia albo nastepny wpis.
+func _after_horde() -> void:
 	if is_last_entry():
-		if last_floor:
-			won = true
-		else:
-			_open_offer()
-	elif horde and not last_floor and descend_offers_used < _offers_max():
+		_open_offer()
+	elif depth < depths_total and descend_offers_used < _offers_max():
 		descend_offers_used += 1
 		_open_offer()
 	else:
@@ -328,10 +422,14 @@ func _next_entry() -> void:
 		_set_phase(BREAK, _num("break_s"))
 
 
-func _open_offer() -> void:
-	_set_phase(OFFER)
+func _open_decision(to: StringName) -> void:
+	_set_phase(to)
 	if bool(DB.balance.get_value("phase.decision_pauses", false)):
-		Hourglass.push_pause(Hourglass.PAUSE_PHASE_OFFER)
+		Hourglass.push_pause(overlay())
+
+
+func _open_offer() -> void:
+	_open_decision(OFFER)
 	EventBus.emit(&"descend_offered", offer_json().merged({"depth": depth, "left_s": Hourglass.sand_s()}))
 
 
@@ -462,6 +560,7 @@ static func validate() -> Array[String]:
 			out.append("%s: ostatni wpis musi byc horda" % where)
 	if _num("floor_time_s.min") <= 0.0 or _num("floor_time_s.max") < _num("floor_time_s.min"):
 		out.append("balance.json phase.floor_time_s: 0 < min <= max")
+	out.append_array(PhaseReward.validate())
 	for k: String in ["depths", "boss.mini_hp", "boss.main_hp", "boss.hit", "spawn_batch"]:
 		if _num(k) < 1.0:
 			out.append("balance.json phase.%s musi byc >= 1" % k)

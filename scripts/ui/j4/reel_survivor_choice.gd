@@ -85,6 +85,8 @@ func _can_open() -> bool:
 		return false
 	if grid != null and grid.busy():
 		return false
+	if GameAPI.overlay() in [Hourglass.PAUSE_PHASE_OFFER, Hourglass.PAUSE_PHASE_REWARD]:
+		return false  # najpierw decyzja pętli piętra (PhaseOfferFlow)
 	return bonus == null or bonus.state == ReelBonus.St.IDLE
 
 

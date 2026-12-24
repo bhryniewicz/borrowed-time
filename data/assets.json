@@ -33504,6 +33504,50 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "phase_plaque",
+      "file": "assets/ui/phase/phase_plaque.png",
+      "size": [
+        480,
+        96
+      ],
+      "scale": 1,
+      "display_scale": 1.0,
+      "filter": "nearest",
+      "frames": 1,
+      "note": "Tabliczka licznika fal (PhasePlaque).",
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_phase_hud.py (24.12.2026 – ROBOCZE)"
+    },
+    {
+      "id": "phase_marks",
+      "file": "assets/ui/phase/phase_marks.png",
+      "size": [
+        14,
+        15
+      ],
+      "scale": 2,
+      "frames": 6,
+      "note": "Znaczniki planu fal: fala / horda × miniona, bieżąca, przyszła (PhasePlaque).",
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_phase_hud.py (24.12.2026 – ROBOCZE)"
+    },
+    {
+      "id": "phase_boss_skull",
+      "file": "assets/ui/phase/phase_boss_skull.png",
+      "size": [
+        14,
+        15
+      ],
+      "scale": 4,
+      "frames": 1,
+      "note": "Czaszka przy pasku życia bossa (PhaseBossBar).",
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_phase_hud.py (24.12.2026 – ROBOCZE)"
     }
   ]
 }

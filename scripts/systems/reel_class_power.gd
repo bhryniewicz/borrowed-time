@@ -155,6 +155,8 @@ func take_armed() -> String:
 func why_disabled(reels: ReelSystem) -> StringName:
 	if char_id() == "":
 		return WHY_NO_CHARACTER
+	if BattleReelSystem.active():
+		return BattleReelSystem.WHY_BATTLE_MODE
 	if reels.mode == ReelSystem.MODE_BONUS:
 		return WHY_BONUS
 	if reels.survivor_pending > 0 or Run.years_sys.visit.active():

@@ -12,6 +12,9 @@ const TAG_H := 46.0
 const TAG_PX := 28
 const TAG_MIN_PX := 18
 const TAG_PAD := 16.0
+const DASH := Vector2(0.3, 0.1)  # kreska metki – części wysokości pisma
+const DASH_UP := 0.32
+const DASH_GAP := 2.0
 const TAG_W := 374.0  # najdłuższa metka
 const PLACE_OFF := 0.62  # przyciemnienie miejsca za zegarkiem
 const TIME_TAG := Rect2(24, 302, 126, 66)  # „zostało” i czas; zegarek stoi na prawo od metki
@@ -22,6 +25,11 @@ const SUB := Rect2(X, 450, W, 28)
 const SUB_PX := 23
 const HEAD_ROW := Rect2(X, 482, W, 20)
 const HEAD_PX := 18
+## Bez wiersza z ikonami: zdanie i dół treści bliżej siebie; bez zdania: ikony wyżej.
+const BARE_SUB := Rect2(X, 470, W, 36)
+const BARE_SUB_PX := 26
+const BARE_FOOT_DY := -50.0
+const BARE_CELLS_DY := -14.0
 const CELLS_Y := 501.0
 const CELL_ICON := Vector2(44, 40)  # 22×20 kratek ikony waluty po 2 px
 const CELL_TEXT_H := 36.0
@@ -49,9 +57,17 @@ func _fill_text() -> void:
 	else:
 		_tag(TAG_AT)
 	_say(str(opt.get("name", "")), TITLE, TITLE_PX, TITLE_MIN_PX, Pal.INK, true)
-	_say(str(opt.get("sub", "")), SUB, SUB_PX, SMALL_MIN, Pal.SCAB_DEEP)
-	_say(str(opt.get("head", "")), HEAD_ROW, HEAD_PX, SMALL_MIN, Pal.SCAB, true, true)
-	_cells(CELLS_Y, CELL_ICON, CELL_TEXT_H, CELL_PX)
+	var sub := str(opt.get("sub", ""))
+	if (opt.get("cells", []) as Array).is_empty():
+		_say(sub, BARE_SUB, BARE_SUB_PX, SMALL_MIN, Pal.SCAB_DEEP)
+		var up := Vector2(0, BARE_FOOT_DY)
+		_foot(Rect2(FOOT.position + up, FOOT.size), Rect2(MARK.position + up, MARK.size))
+		return
+	var dy := 0.0 if sub != "" else BARE_CELLS_DY
+	_say(sub, SUB, SUB_PX, SMALL_MIN, Pal.SCAB_DEEP)
+	_say(str(opt.get("head", "")), Rect2(HEAD_ROW.position + Vector2(0, dy), HEAD_ROW.size), HEAD_PX, SMALL_MIN,
+		Pal.SCAB, true, true)
+	_cells(CELLS_Y + dy, CELL_ICON, CELL_TEXT_H, CELL_PX)
 	_foot(FOOT, MARK)
 
 
@@ -63,7 +79,28 @@ func _tag(at: Vector2) -> void:
 		px -= 1
 	var r := Rect2(at, Vector2(ChoiceChange.text_w(s, px) + TAG_PAD * 2.0, TAG_H))
 	_plate(r)
-	_say(s, r, px, px, Pal.BONE, true, true, CENTER)
+	_sheet.add_child(_dashed(s, r, px))
+
+
+## Napis metki z krótkimi kreskami: myślnik kroju dokumentów jest szeroki jak litera, więc rysujemy go sami.
+static func _dashed(s: String, r: Rect2, px: int) -> Control:
+	var c := ChoiceSheet._layer(r, "TagText")
+	c.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	var parts := s.split("-")
+	var dash := Vector2(roundf(px * DASH.x), roundf(px * DASH.y))
+	var w := (dash.x + DASH_GAP * 2.0) * (parts.size() - 1)
+	for p in parts:
+		w += ChoiceChange.text_w(p, px)
+	c.draw.connect(func() -> void:
+		var x := roundf((c.size.x - w) * 0.5)
+		var y := ChoiceChange._baseline(c.size.y, px)
+		for i in parts.size():
+			if i > 0:
+				c.draw_rect(Rect2(Vector2(x + DASH_GAP, roundf(y - px * DASH_UP)), dash), Pal.BONE)
+				x += dash.x + DASH_GAP * 2.0
+			c.draw_string(DocFont.BOLD, Vector2(x, y), parts[i], LEFT, -1, px, Pal.BONE)
+			x += ChoiceChange.text_w(parts[i], px))
+	return c
 
 
 func _time_tag() -> void:

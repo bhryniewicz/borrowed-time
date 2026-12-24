@@ -255,6 +255,8 @@ static func tier_of(wins: Array) -> int:
 func can_spin() -> Dictionary:
 	if not enabled():
 		return {"ok": false, "why": WHY_DISABLED}
+	if BattleReelSystem.active():
+		return {"ok": false, "why": BattleReelSystem.WHY_BATTLE_MODE}
 	if mode == MODE_BONUS:
 		return {"ok": true, "why": &""}
 	if survivor_waiting():

@@ -10,6 +10,7 @@ extends Node
 ## nie pauzuja; zostaja nakladka Kajdan, menu, automat, pozyczka i debug.
 const PAUSE_REASONS: Array[StringName] = [
 	&"shackles", &"menu", &"debug", &"reels_survivor_anim", &"credit", &"floor_sign", &"phase_offer",
+	&"phase_reward",
 ]
 ## Animacje automatu, ktore KOSZTUJA CZAS (decyzja autora 23.12.2026: licznik nie moze zdradzac wyniku, animacje
 ## nie zatrzymuja piasku). UI moze je dalej zglaszac przez push_pause / pop_pause, ale to tylko znacznik „animacja
@@ -19,6 +20,8 @@ const FLOWING_ANIMS: Array[StringName] = [&"reels_bonus_anim", &"controller_anim
 const PAUSE_CREDIT: StringName = &"credit"
 ## Petla pietra (PhaseSystem): wybor „zostaje / schodze”. floor_sign = sztandar pietra (scripts/ui/floor_sign.gd).
 const PAUSE_PHASE_OFFER: StringName = &"phase_offer"
+## Petla pietra: wybor perka po hordzie (PhaseReward).
+const PAUSE_PHASE_REWARD: StringName = &"phase_reward"
 ## DECYZJA: druki losu Ocalonego z automatu sa na ekranie (scripts/ui/j4/reel_survivor_choice.gd). Wklada UI dopiero
 ## przy otwarciu drukow – po calym pokazie spinu – i zdejmuje po wyborze; nie trafia do zapisu zycia.
 const PAUSE_REELS_SURVIVOR_ANIM: StringName = &"reels_survivor_anim"

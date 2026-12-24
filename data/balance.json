@@ -444,7 +444,45 @@
     "boss": {
       "mini_hp": 5,
       "main_hp": 12,
-      "hit": 1
+      "hit": 1,
+      "_note": "FALA 2 · ROBOCZE. kill_bonus_s: dolewka zegara za mini-bossa. limit_s: limit zegara przy starcie hordy (main = boss główny, mini_end = mini-boss kończący piętro; 0 = bez limitu) – nadwyżka ponad limit × surplus_blood_per_s = Krew, zegar poniżej limitu bez zmian",
+      "kill_bonus_s": 30,
+      "limit_s": {
+        "mini_end": 0,
+        "main": 120
+      },
+      "surplus_blood_per_s": 0.5
+    },
+    "reward": {
+      "_note": "Wybór perka po wygranej hordzie (PhaseReward) · ROBOCZE. pool: tylko perki działające od razu w środku biegu (bez „na start”, pomocników i Gniazd). max_perks: autor 24.12 – najwyżej 8–10 perków na bieg",
+      "choices": 3,
+      "max_perks": 10,
+      "pool": [
+        "borrowed_minute", "one_more_chance", "careful_hands", "chalk_outline", "clockwork_heart", "mercy_ledger",
+        "prayer_bones", "turned_glass", "richer_damned", "ripe_sinners", "slow_grains", "quartz_seed"
+      ]
+    }
+  },
+  "battle_reels": {
+    "_note": "Automat bitewny (24.12.2026, BattleReelSystem, akcja battle_pull; tylko pętla piętra w trybie battle) · ROBOCZE całość. Siatka i linie jak w reels (cols, rows, lines), bez wilda. Kręcenie = 1 ładunek: komplet przy wejściu w tryb, potem +1 co charge_every_s. symbols: waga 0 = symbol zablokowany (blast – odblokowanie później). spells: effect z data/effects_catalog.json; n linii tego samego zaklęcia w jednym kręceniu = n razy mocniej (na czas: n razy dłużej). boss_hits: ciosy phase.boss.hit w bossa (dobija zawsze Maszyna)",
+    "enabled": true,
+    "charges_max": 3,
+    "charge_every_s": 10,
+    "symbols": [
+      {"id": "bolt", "weight": 1, "spell": "bolt"},
+      {"id": "mark", "weight": 1, "spell": "mark"},
+      {"id": "frenzy", "weight": 1, "spell": "frenzy"},
+      {"id": "blood_rain", "weight": 1, "spell": "blood_rain"},
+      {"id": "overtime", "weight": 1, "spell": "overtime"},
+      {"id": "blast", "weight": 0, "spell": "blast"}
+    ],
+    "spells": {
+      "bolt": {"effect": {"type": "machines_finish_cycle", "boss_hits": 1}},
+      "mark": {"effect": {"type": "mark_timed", "value": 2.0, "duration_s": 10}},
+      "frenzy": {"effect": {"type": "machines_boost_timed", "boost": "spell_frenzy", "value": 2.0, "duration_s": 10}},
+      "blood_rain": {"effect": {"type": "timed_stat_mod", "stat": "blood_mult", "op": "mult", "value": 2.0, "duration_s": 15}},
+      "overtime": {"effect": {"type": "add_sand_instant", "value": 10}},
+      "blast": {"effect": {"type": "machines_finish_cycle", "boss_hits": 3}}
     }
   },
   "streak": {

@@ -78,7 +78,8 @@ signal survivor_appeared(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal streak_changed(payload: Dictionary)
 # Petla pietra (PhaseSystem, phase.enabled – domyslnie wylaczona).
-## {phase, mode (prep|battle), depth, wave, waves, left_s} – phase: prep_start|wave|break|horde_ready|horde|offer.
+## {phase, mode (prep|battle), depth, wave, waves, left_s}; phase:
+## prep_start|wave|break|horde_ready|horde|reward|offer.
 @warning_ignore("unused_signal")
 signal phase_changed(payload: Dictionary)
 ## {depth, depths, waves, time_s (wylosowany czas pietra)}.
@@ -99,7 +100,7 @@ signal horde_ready(payload: Dictionary)
 ## {victim, kind, depth, hp, hp_max} – potem victim_arrived (takze po kazdym ciosie, gdy wraca).
 @warning_ignore("unused_signal")
 signal boss_spawned(payload: Dictionary)
-## {victim, kind, machine, damage, hp, hp_max}.
+## {victim, kind, machine (-1 = zaklecie), damage, hp, hp_max}.
 @warning_ignore("unused_signal")
 signal boss_hit(payload: Dictionary)
 ## {victim, kind, machine, depth, time_s}.
@@ -109,6 +110,22 @@ signal boss_killed(payload: Dictionary)
 ## next_wave {kind, count}, depth, left_s}.
 @warning_ignore("unused_signal")
 signal descend_offered(payload: Dictionary)
+## {limit_s, surplus_s (0 = zegar byl ponizej limitu, bez zmian), bonus (Krew za nadwyzke)} – start hordy z limitem.
+@warning_ignore("unused_signal")
+signal boss_clock_set(payload: Dictionary)
+## {choices: [id perka], depth, wave}.
+@warning_ignore("unused_signal")
+signal reward_offered(payload: Dictionary)
+## {id, depth, wave}.
+@warning_ignore("unused_signal")
+signal reward_picked(payload: Dictionary)
+# Automat bitewny (BattleReelSystem).
+## {grid [9 id], lines [indeksy reels.lines], spells [{id, count, lines}], charges (po kreceniu)} – przed spell_cast.
+@warning_ignore("unused_signal")
+signal battle_reels_spun(payload: Dictionary)
+## {id, count (ile linii), applied (false = nie bylo na czym dzialac), duration_s (0 = natychmiastowe), depth, wave}.
+@warning_ignore("unused_signal")
+signal spell_cast(payload: Dictionary)
 ## P-100 A: Koryto (TroughSystem, trough.enabled – domyslnie wylaczone).
 @warning_ignore("unused_signal")
 signal trough_filled(payload: Dictionary)

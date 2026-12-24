@@ -58,7 +58,7 @@ func test_break_counts_down_and_clock_flows() -> void:
 func test_full_run_order_and_win() -> void:
 	Flow.start()
 	assert_true(Flow.until(PhaseSystem.OFFER))
-	assert_eq(_phases(), ["prep_start", "wave", "horde_ready", "horde", "offer"])
+	assert_eq(_phases(), ["prep_start", "wave", "horde_ready", "horde", "reward", "offer"])
 	assert_true(Flow.act(&"stay_floor"))
 	assert_eq(Run.phase.phase, PhaseSystem.BREAK)
 	assert_true(Flow.until(PhaseSystem.OFFER))
@@ -169,3 +169,14 @@ func test_data_valid() -> void:
 	DB.reload()
 	assert_eq(PhaseSystem.validate(), [] as Array[String])
 	assert_false(PhaseSystem.enabled(), "flaga domyslnie wylaczona")
+
+
+func test_last_machine_stays() -> void:
+	Flow.start()
+	assert_eq(Run.machines.instances.size(), 1)
+	assert_eq(Flow.action(&"dismantle")["why_disabled"], MachineSystem.WHY_LAST_MACHINE)
+	Run.machines.build(Run.machines.instances[0].def_id, true)
+	assert_true(bool(Flow.action(&"dismantle")["enabled"]), "przy dwoch wolno")
+	Flow.stop()
+	GameAPI.start_life({"seed": 1})
+	assert_ne(Run.machines.can_dismantle(Run.machines.instances[0].id)["why"], MachineSystem.WHY_LAST_MACHINE)

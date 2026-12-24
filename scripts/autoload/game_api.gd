@@ -247,7 +247,7 @@ func available_actions() -> Array[Dictionary]:
 		_overlay_actions(only)
 		only.append(_action(&"open_menu", KIND_MENU, {}, {}, true, &"", "ACTION_OPEN_MENU"))
 		return only
-	# Petla pietra: oferta zejscia – jak nakladka Kajdan.
+	# Petla pietra: wybor perka po hordzie i oferta zejscia – jak nakladka Kajdan.
 	if alive and Run.phase != null and Run.phase.overlay() != &"":
 		var offer := Run.phase.actions()
 		offer.append(_action(&"open_menu", KIND_MENU, {}, {}, true, &"", "ACTION_OPEN_MENU"))
@@ -263,7 +263,8 @@ func available_actions() -> Array[Dictionary]:
 		_survivor_actions(out)
 		_helper_actions(out)
 		out.append_array(Run.credit.actions())
-		out.append_array(Run.trough.actions() + Run.reels.actions())  # P-100 A Koryto (API.md §2.8); automat pull_lever
+		# P-100 A Koryto (API.md §2.8); automat pull_lever; automat bitewny battle_pull.
+		out.append_array(Run.trough.actions() + Run.reels.actions() + Run.battle.actions())
 	if not alive:
 		_between_actions(out)
 		GameMenu.common_actions(out, true)
@@ -493,8 +494,9 @@ func decide(action: Dictionary) -> Dictionary:
 			result = {"circle_unlocked": Meta.circle_unlocked}
 		&"trough_pick", &"trough_deepen": result = Run.trough.decide(id, listed["params"])
 		&"pull_lever", &"reels_survivor_pick", &"reels_class_power": result = Run.reels.decide(id, listed["params"])
-		&"start_wave", &"start_horde", &"stay_floor", &"descend_floor", &"debug_skip_phase":
-			result = Run.phase.decide(id)
+		&"start_wave", &"start_horde", &"stay_floor", &"descend_floor", &"pick_reward", &"debug_skip_phase":
+			result = Run.phase.decide(id, listed["params"])
+		&"battle_pull": result = Run.battle.pull()
 		&"open_menu", &"resume", &"main_menu", &"quit", &"continue_run", &"abandon_run":
 			var m := GameMenu.decide(id)
 			if m.has("ok"):
@@ -598,7 +600,7 @@ func menu_json() -> Dictionary:
 	return GameMenu.to_json()
 
 
-## Biezaca nakladka: Kajdany (shackles), oferta zejscia (phase_offer) albo "" – UI i boty.
+## Biezaca nakladka: Kajdany (shackles), petla pietra (phase_reward, phase_offer) albo "" – UI i boty.
 func overlay() -> StringName:
 	if not Run.is_alive or Run.years_sys == null:
 		return &""

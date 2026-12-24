@@ -31,7 +31,7 @@ var gamble: bool = false
 ## Petla pietra: szansa zejscia przy ofercie, ktora pozwala zostac; wait_phases = nie skracaj przygotowania i przerw.
 var descend_chance: float = 0.5  # ROBOCZE
 var wait_phases: bool = false
-## Petla pietra: phase_guard = legal() pomija rozbiorke Maszyn (bez Maszyn fala sie nie konczy) i akcje za piasek, po
+## Petla pietra: phase_guard = legal() pomija rozbiorke Maszyn i akcje za piasek, po
 ## ktorych zostaloby mniej niz phase_sand_reserve_s. false = pelna losowosc: bot konczy bieg na 1. pietrze.
 var phase_guard: bool = true
 var phase_sand_reserve_s: float = 300.0  # ROBOCZE
@@ -121,11 +121,18 @@ func years_step() -> void:
 		decide(picks[0])
 
 
-## Petla pietra: domyka oferte zejscia (schodzi z szansa descend_chance; gdy nie da sie zostac – zawsze), od razu
+## Petla pietra: kreci automatem bitewnym, dopoki ma ladunek, bierze losowy perk po hordzie,
+## domyka oferte zejscia (schodzi z szansa descend_chance; gdy nie da sie zostac – zawsze), od razu
 ## wlacza horde i fale. Poza petla nic nie robi (rng stoi).
 func phase_step() -> void:
 	if not Run.is_alive or not PhaseSystem.on():
 		return
+	for i in BattleReelSystem.charges_max():
+		for a in legal_of(BattleReelSystem.ACTION_PULL):
+			decide(a)
+	var perks := legal_of(PhaseReward.ACTION_PICK)
+	if not perks.is_empty():
+		decide(perks[rng.randi_range(0, perks.size() - 1)])
 	if not legal_of(PhaseSystem.ACTION_DESCEND).is_empty():
 		var stay := legal_of(PhaseSystem.ACTION_STAY)
 		decide(legal_of(PhaseSystem.ACTION_DESCEND)[0] if stay.is_empty() or rng.randf() < descend_chance else stay[0])

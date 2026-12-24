@@ -32,6 +32,8 @@ const M8_TYPES: Array[StringName] = [&"sand_rate_mult_timed", &"machine_speed_ti
 const M9_TYPES: Array[StringName] = [&"periodic", &"once_per_life"]
 ## Typy M10 – _apply_m10.
 const M10_TYPES: Array[StringName] = [&"cycle_double"]
+## Typy zaklec automatu bitewnego (24.12.2026) – _apply_battle.
+const BATTLE_TYPES: Array[StringName] = [&"machines_finish_cycle", &"machines_boost_timed", &"mark_timed"]
 ## Pola efektu, ktore moga byc sciezka balance.json (resolve_numbers).
 const NUMERIC_KEYS: Array[String] = ["value", "duration_s", "n", "charges", "delay_s", "value_mult", "min_tier",
 	"count", "every_s", "uses", "mult"]
@@ -334,6 +336,8 @@ func active_chips() -> Array:
 			ct["debt_s"] = -float(te["value"])
 		timed.append(ct)
 	for b in machine_boosts:
+		if (b["chip"] as Dictionary).is_empty():
+			continue
 		var c2 := _chip_json(b["chip"], b["source"], int(b["until_tick"]), int(b["machine"]))
 		c2["id"] = str((b["chip"] as Dictionary).get("id", b["id"]))
 		c2["stat"] = ""
@@ -481,6 +485,22 @@ func apply_effect(effect_in: Dictionary, source: StringName) -> bool:
 	return _apply_m4(type, effect, source)
 
 
+## Zaklecia automatu bitewnego (dzialaja na Maszyny i bossa petli pietra). false = brak celu.
+func _apply_battle(type: StringName, effect: Dictionary, source: StringName) -> bool:
+	var value := float(effect.get("value", 0.0))
+	var dur := DB.balance.s_to_ticks(float(effect.get("duration_s", 0.0)))
+	match type:
+		&"machines_finish_cycle":
+			return Run.phase.finish_cycles(int(effect.get("boss_hits", 0)))
+		&"machines_boost_timed":
+			for m in Run.machines.instances:
+				add_machine_boost(StringName(str(effect.get("boost", ""))), m.id, value, source, dur)
+			return not Run.machines.instances.is_empty()
+		&"mark_timed":
+			return Run.phase.mark_target(value, dur, source)
+	return false
+
+
 ## Typy M10: cycle_double (+value do double_cycle_chance_pct).
 func _apply_m10(_type: StringName, effect: Dictionary, source: StringName) -> bool:
 	return add_mod(&"double_cycle_chance_pct", &"add", float(effect.get("value", 0.0)), source)
@@ -579,6 +599,8 @@ func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool
 	if type == &"hire_helper" or type == &"start_with_helper" or type == &"chute_upgrade" \
 			or M8_TYPES.has(type):
 		return _apply_m6(type, effect, source)
+	if BATTLE_TYPES.has(type):
+		return _apply_battle(type, effect, source)
 	match type:
 		&"add_crystal", &"add_crystal_start":
 			var cid := StringName(str(effect.get("crystal", "")))
@@ -632,14 +654,20 @@ func _apply_m6(type: StringName, effect: Dictionary, source: StringName) -> bool
 func apply_life_start() -> Array[StringName]:
 	var applied: Array[StringName] = []
 	for id: StringName in Run.perks:
-		var def := DB.get_def(&"perks", id) as PerkDef
-		if def == null:
-			_warn_once("perk:" + id, "EffectSystem: perk '%s' bez definicji w data/perks/ – pominiety" % id)
-			continue
-		for e in def.effects:
-			apply_effect(e, StringName("perk:%s" % id))
-		applied.append(id)
+		if apply_perk(id):
+			applied.append(id)
 	return applied
+
+
+## Efekty perka (zrodlo perk:<id>) – start zycia i nagroda po hordzie (PhaseReward). false = brak definicji.
+func apply_perk(id: StringName) -> bool:
+	var def := DB.get_def(&"perks", id) as PerkDef
+	if def == null:
+		_warn_once("perk:" + id, "EffectSystem: perk '%s' bez definicji w data/perks/ – pominiety" % id)
+		return false
+	for e in def.effects:
+		apply_effect(e, StringName("perk:%s" % id))
+	return true
 
 
 ## Aktywne modyfikatory w typach JSON (UI: EffectChip – M8; boty).

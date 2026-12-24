@@ -738,6 +738,15 @@
       "kind": "mult",
       "owner": "phase",
       "note": "Pętla piętra (24.12.2026): mnożnik wylosowanego czasu piętra (phase.floor_time_s), liczony przy wejściu na piętro · działa tylko przy phase.enabled. Test: test_floor_clock.gd · ROBOCZE zakres"
+    },
+    {
+      "id": "boss_damage_mult",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 4.0,
+      "kind": "mult",
+      "owner": "phase",
+      "note": "Pętla piętra (24.12.2026): mnożnik ciosów w bossa (phase.boss.hit) · zaklęcie Piętno. Test: test_battle_reel_system.gd · ROBOCZE zakres"
     }
   ]
 }

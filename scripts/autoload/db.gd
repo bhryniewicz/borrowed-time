@@ -377,6 +377,7 @@ func validate() -> Array[String]:
 	out.append_array(_validate_m11())
 	out.append_array(LevelSystem.validate(_string_keys()))
 	out.append_array(PhaseSystem.validate())
+	out.append_array(BattleReelSystem.validate())
 	out.append_array(ShareTrackSystem.validate(_string_keys()))
 	out.append_array(CreditSystem.validate(_string_keys()))
 	for category: StringName in defs:

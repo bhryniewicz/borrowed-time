@@ -78,6 +78,8 @@ var _toasts: Array[Dictionary] = []  # {node, t, machine, slot}
 var _top_layer: Control  # ekrany pełnoekranowe nad prawym panelem (wybór Kajdan)
 var _helper_popup: HelperPopup = null  # M6
 @onready var _wave: J4WaveBadge = %WaveBadge
+var _phase_hud: PhaseHud  # pętla piętra (phase.enabled): licznik fal, boss, start fali, „Co dalej?”
+var _board: ReelWinBoard
 var _credit_offer: CreditHourOffer  # weksel na ścianie (Godzina na kredyt, 22.12.2026)
 var _perk_strip: PerkStrip
 var _gear: GearFolder  # teczka przedmiotów z lewej strony paska perków
@@ -102,12 +104,18 @@ func _ready() -> void:
 	board.panel = %SidePanel
 	add_child(board)
 	move_child(board, _top_layer.get_index())
+	_board = board
 	add_child(UiTip.new())  # dymki silnika: wygląd druków, nie zasłaniają wskazanego elementu
 	add_child(DebugKeys.new())  # F10 – kolejny Krąg (tylko build debug)
 	_credit_offer = CreditHourOffer.new()
 	_play.add_child(_credit_offer)
 	_play.move_child(_credit_offer, _overlay.get_index())  # pod dymkami i nakładkami pola
-	_play.move_child(FloorSign.attach(_play), _overlay.get_index())  # podpis lokacji przy wejściu na piętro
+	var floor_sign := FloorSign.attach(_play)  # podpis lokacji przy wejściu na piętro
+	_play.move_child(floor_sign, _overlay.get_index())
+	_phase_hud = PhaseHud.new()
+	_phase_hud.sign_view = floor_sign
+	_play.add_child(_phase_hud)
+	_play.move_child(_phase_hud, _wave.get_index())  # nad światem, pod kwitem oferty, sztandarem i dymkami
 	_wave.show_timer = SHOW_WAVE_TIMER
 	_perk_strip = PerkStrip.new()
 	_perk_strip.layout = PERK_STRIP_LAYOUT
@@ -169,8 +177,12 @@ func _fit_world() -> void:
 
 
 func _process(delta: float) -> void:
-	if Run.is_alive:
+	if not Run.is_alive:
+		_phase_hud.sync({}, delta)
+	else:
 		var snap := SurvivorBits.state()  # = Run.snapshot()
+		_phase_hud.sync(snap, delta)
+		_board.position.y = _phase_hud.top_keep()
 		_floor.sync(snap.get("floor", {}), snap.get("machines", []), delta)
 		_wall.sync(snap.get("chute", {}), delta)
 		_wave.anchor = _play.get_global_transform().affine_inverse() * _wall.chute_center_global()
@@ -467,7 +479,7 @@ func _on_scar_found(p: Dictionary) -> void:
 ## Pasek na dole pola, wyśrodkowany w polu gry, ale nie na teczce.
 func _place_perk_strip() -> void:
 	var bottom := $BottomLayer as Control
-	_perk_strip.place(bottom.size.x - SidePanelJ4.frame_width(), GearFolder.KEEP)
+	_perk_strip.place(bottom.size.x - SidePanelJ4.frame_width() - PhaseHud.right_keep(), GearFolder.KEEP)
 
 
 ## Płytki perków: perki biegu (`run.perks` → PerkDef) i noszone Kajdany (`run.years_state.shackles`); pusto – nic.
@@ -588,7 +600,7 @@ func _field_toast(text: String, icon_id: StringName) -> void:
 	pnl.add_child(row)
 	_overlay.add_child(pnl)
 	pnl.reset_size()
-	pnl.position = Vector2(roundf((_play.size.x - pnl.size.x) * 0.5), FIELD_TOAST_Y)
+	pnl.position = Vector2(roundf((_play.size.x - pnl.size.x) * 0.5), maxf(FIELD_TOAST_Y, _phase_hud.top_keep() + 8.0))
 	_toasts.append({"node": pnl, "t": FIELD_TOAST_S, "machine": -1, "slot": 0})
 
 
@@ -605,6 +617,7 @@ func _bind_screen_fx() -> void:
 
 func _on_life_started(_p: Dictionary) -> void:
 	_credit_offer.reset()
+	_place_perk_strip()
 	_close_shackle_pick()
 	_routed_souls = 0
 	_close_popup()

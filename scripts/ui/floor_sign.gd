@@ -34,6 +34,9 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	EventBus.life_started.connect(func(p: Dictionary) -> void:
 		announce(FIRST_FLOOR, LevelPaper.circle_name("UI_CIRCLE_TITLE_%d" % int(p.get("circle", 1)))))
+	EventBus.floor_entered.connect(func(p: Dictionary) -> void:  # pętla piętra: zejście niżej w tym samym Kręgu
+		if int(p.get("depth", FIRST_FLOOR)) > FIRST_FLOOR:
+			announce(int(p["depth"]), LevelPaper.circle_name("UI_CIRCLE_TITLE_%d" % Run.circle)))
 	for sig: Signal in [EventBus.run_loaded, EventBus.life_ended]:
 		sig.connect(func(_p: Dictionary) -> void: clear())
 
@@ -45,6 +48,11 @@ func _exit_tree() -> void:
 func announce(floor_no: int, title: String) -> void:
 	clear()
 	_next = [floor_no, title]
+
+
+## Sztandar wisi albo czeka na koniec przejścia.
+func busy() -> bool:
+	return _t >= 0.0 or not _next.is_empty()
 
 
 func clear() -> void:

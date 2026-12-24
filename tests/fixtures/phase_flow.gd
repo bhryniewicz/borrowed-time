@@ -39,7 +39,8 @@ static func act_place() -> bool:
 	return not a.is_empty() and bool(GameAPI.decide({"id": a["id"], "params": a["params"]})["ok"])
 
 
-## Tickuje do fazy (start fal i hordy od razu); false = nie doszla w `max_s` sekund gry.
+## Tickuje do fazy (start fal i hordy od razu); po drodze bierze pierwszy perk nagrody;
+## false = nie doszla w `max_s` sekund gry.
 static func until(target: StringName, max_s: float = 400.0) -> bool:
 	for i in DB.balance.s_to_ticks(max_s):
 		if Run.phase.phase == target:
@@ -50,8 +51,17 @@ static func until(target: StringName, max_s: float = 400.0) -> bool:
 			act(id)
 			if Run.phase.phase == target:
 				return true
+		if Run.phase.phase == PhaseSystem.REWARD:
+			take_reward()
+			continue
 		GameAPI.advance(1)
 	return false
+
+
+## Pierwszy perk z nagrody po hordzie.
+static func take_reward() -> bool:
+	var a := action(PhaseReward.ACTION_PICK)
+	return not a.is_empty() and bool(GameAPI.decide({"id": a["id"], "params": a["params"]})["ok"])
 
 
 static func action(id: StringName) -> Dictionary:

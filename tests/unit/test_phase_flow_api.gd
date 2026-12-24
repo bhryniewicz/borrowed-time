@@ -86,7 +86,8 @@ func test_bot_finishes_run() -> void:
 func test_action_label_keys_in_strings() -> void:
 	var csv := FileAccess.get_file_as_string("res://locale/strings.csv")
 	var missing: Array[String] = []
-	for id: String in ["START_WAVE", "START_HORDE", "STAY_FLOOR", "DESCEND_FLOOR", "DEBUG_SKIP_PHASE"]:
+	for id: String in ["START_WAVE", "START_HORDE", "STAY_FLOOR", "DESCEND_FLOOR", "DEBUG_SKIP_PHASE",
+			"BATTLE_PULL", "PICK_REWARD"]:
 		if not csv.contains("\nACTION_%s," % id):
 			missing.append("ACTION_%s" % id)
 	if missing.is_empty():
