@@ -108,7 +108,7 @@ func _stamps(s: LifeSummaryScreen) -> Array:
 
 
 func test_stamps_after_win_and_loss() -> void:
-	assert_eq(_stamps(_screen({"new_best_time": true})), ["TornStamp"], "przegrana – ZERWANE, bez rekordu")
+	assert_eq(_stamps(_screen({"new_best_time": true})), ["TornStamp"], "przegrana – skreślenie, bez rekordu")
 	assert_eq(_stamps(_screen({"won": true})).size(), 1)
 	var both := _stamps(_screen({"won": true, "new_best_time": true}))
 	assert_eq(both.size(), 2)

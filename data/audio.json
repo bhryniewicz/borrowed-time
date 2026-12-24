@@ -948,21 +948,29 @@
       "status": "placeholder",
       "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – Ocalony: jeden dzwon kaplicy + westchnienie"
     },
-    "reel_win_tier_2_v3": {
-      "file": "res://assets/sfx/v3/reel_win_tier_2.wav",
+    "reel_win_tier_1_v3": {
+      "file": "res://assets/sfx/v4/reel_win_tier_1.wav",
       "bus": "SFX",
-      "volume_db": -11,
+      "volume_db": -9,
       "pitch_var": 0.0,
       "status": "placeholder",
-      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – warstwa średniej wygranej: niskie dęte D–A + monety"
+      "note": "24.12.2026 zestaw v4 (tools/audio/gen_win_sfx.py) – wygrana linia MAŁA (tier 1; nowy wpis – dotąd tier 1 nie miał warstwy): lekki cios w kowadło, dzwonek A5, 3 monety; 0,20 s ciszy na początku (ReelPlay.SND_PREROLL_S); gra obok dźwięku symbolu przy pokazie każdej linii (ReelHud)"
+    },
+    "reel_win_tier_2_v3": {
+      "file": "res://assets/sfx/v4/reel_win_tier_2.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "24.12.2026 zestaw v4 (tools/audio/gen_win_sfx.py) – wygrana linia ŚREDNIA (tier 2): cios, dzwon rurowy D4, dwa mosiężne dzwonki, 7 monet; 0,20 s ciszy na początku. Poprzedni plik: assets/sfx/v3/reel_win_tier_2.wav (niskie dęte + monety, −11 dB)"
     },
     "reel_win_tier_3_v3": {
-      "file": "res://assets/sfx/v3/reel_win_tier_3.wav",
+      "file": "res://assets/sfx/v4/reel_win_tier_3.wav",
       "bus": "SFX",
-      "volume_db": -7,
+      "volume_db": -6,
       "pitch_var": 0.0,
       "status": "placeholder",
-      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – warstwa dużej wygranej: cios, akord organów, dzwon, monety"
+      "note": "24.12.2026 zestaw v4 (tools/audio/gen_win_sfx.py) – wygrana linia DUŻA (tier 3): ciężki cios z blachą, dzwon D3, dzwonki, łańcuch, 16 monet; 0,20 s ciszy na początku. Poprzedni plik: assets/sfx/v3/reel_win_tier_3.wav (akord organów, −7 dB)"
     },
     "reel_wild_v3": {
       "file": "res://assets/sfx/v3/reel_wild.wav",
@@ -1013,12 +1021,12 @@
       "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – nakręcanie: miech, skrzyp, 3 zapadki, dzwon 0,62"
     },
     "reel_big_shot_v3": {
-      "file": "res://assets/sfx/v3/reel_big_shot.wav",
+      "file": "res://assets/sfx/v4/reel_big_shot.wav",
       "bus": "SFX",
       "volume_db": -1,
       "pitch_var": 0.0,
       "status": "placeholder",
-      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – wejście bonusu: cios, łańcuchy, fanfara rozstrojonych organów"
+      "note": "24.12.2026 zestaw v4 (tools/audio/gen_win_sfx.py) – WIELKI STRZAŁ (wejście bonusu, ReelBigShot): cios w 0,00 s, dwa dzwony D, łańcuchy, pięć dzwonków w górę od 0,30 s, deszcz monet, drugi cios 1,30 s. Poprzedni plik: assets/sfx/v3/reel_big_shot.wav (fanfara organów)"
     },
     "reel_bonus_morph_v3": {
       "file": "res://assets/sfx/v3/reel_bonus_morph.wav",
@@ -1363,6 +1371,54 @@
       "pitch_var": 0.04,
       "status": "placeholder",
       "note": "21.12.2026 nowe ekrany (tools/audio/gen_ui_sfx.py) – wciśnięcie kamienia wyboru postaci (osadzenie 0,09 s)"
+    },
+    "reel_line_step": {
+      "file": "res://assets/sfx/v4/reel_line_step.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "24.12.2026 zestaw v4 (tools/audio/gen_win_sfx.py) – zapalenie KOLEJNEJ linii przy kilku naraz (ReelHud, pokaz linii 2., 3.…): zapadka + mosiężny „ting” E5; kod gra coraz wyżej (ReelHud.STEP_SEMI półtonów na linię)"
+    },
+    "reel_count_tick": {
+      "file": "res://assets/sfx/v4/reel_count_tick.wav",
+      "bus": "SFX",
+      "volume_db": -16,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "24.12.2026 zestaw v4 (tools/audio/gen_win_sfx.py) – doliczenie do licznika: żeton doleciał (ReelHud._fly, ReelBonusDrum._do_pay) – 70 ms, cicho, bez ogona; kod lekko zmienia wysokość kolejnych"
+    },
+    "reel_drum_spin": {
+      "file": "res://assets/sfx/v4/reel_drum_spin.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "24.12.2026 zestaw v4 (tools/audio/gen_win_sfx.py) – wielki bęben bonusu – kręcenie: dobicie wajchy w 0,20 s pliku (ReelBonusTime.SND_SPIN_FROM), rozpęd, bieg, hamowanie do ~5 s; bez kołków (tyknięcia `tick` gra ReelBonusDrum w rytm obrotu)"
+    },
+    "reel_drum_stop": {
+      "file": "res://assets/sfx/v4/reel_drum_stop.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "24.12.2026 zestaw v4 (tools/audio/gen_win_sfx.py) – wielki bęben bonusu – zatrzymanie (ReelBonusDrum._lock): ciężki kołek o zapadkę w 0,00 s + stuk szafy"
+    },
+    "forge_bed_loop": {
+      "file": "res://assets/sfx/bed/forge_bed_loop.wav",
+      "bus": "SFX",
+      "volume_db": -15,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_bed_sfx.py) – tło zakładki MASZYNY: pętla 10 s bez szwu (import: loop) – kuźnia w oddali: młot w kowadło, łańcuch, buczenie paleniska, miech; bez melodii. Włącza AudioHub.set_tab_bed (tab_beds)"
+    },
+    "whisper_bed_loop": {
+      "file": "res://assets/sfx/bed/whisper_bed_loop.wav",
+      "bus": "SFX",
+      "volume_db": -16,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_bed_sfx.py) – tło zakładki SKLEP: pętla 12 s bez szwu (import: loop) – nakładające się szepty BEZ SŁÓW (szum przez formanty) i oddechy. Włącza AudioHub.set_tab_bed (tab_beds)"
     }
   },
   "music": {
@@ -1494,7 +1550,34 @@
     "tick",
     "alarm_loop"
   ],
+  "tab_beds": {
+    "_note": "24.12.2026 (autor: na ekranie gra tylko jedno tło, żadnych innych): zakładka-ekran prawego panelu (id z PanelTabs) → pętla tła z sounds + loop_triggers. Na czas zakładki z wpisem muzyka gry cichnie do zera w fade_s [s] i wraca po wyjściu (AudioHub.set_tab_bed – woła PanelTabs); pętla wchodzi i cichnie przez loop_triggers.<id>.fade_s. Bulgot Alembiku włącza też sam AlembicTabScreen (druga prośba nic nie dubluje).",
+    "fade_s": 0.3,
+    "loops": {
+      "machines": "forge_bed_loop",
+      "shop": "whisper_bed_loop",
+      "alembic": "alembic_bubble_loop"
+    }
+  },
   "loop_triggers": {
+    "forge_bed_loop": {
+      "stop": [
+        "life_ended",
+        "run_suspended",
+        "menu_opened"
+      ],
+      "fade_s": 0.3,
+      "note": "24.12.2026: tło zakładki MASZYNY (tab_beds) – menu gasi, powrót z menu włącza (AudioHub._on_menu_closed)"
+    },
+    "whisper_bed_loop": {
+      "stop": [
+        "life_ended",
+        "run_suspended",
+        "menu_opened"
+      ],
+      "fade_s": 0.3,
+      "note": "24.12.2026: tło zakładki SKLEP (tab_beds) – menu gasi, powrót z menu włącza (AudioHub._on_menu_closed)"
+    },
     "alembic_bubble_loop": {
       "stop": [
         "life_ended",

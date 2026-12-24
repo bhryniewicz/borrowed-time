@@ -2,7 +2,7 @@
 // piętro odjeżdża w górę, mija mur szybu (COVER = pełne zakrycie), z dołu przyjeżdża nowy ekran i krata go odsłania.
 import * as THREE from 'three';
 import { PAL, rng, envFrom, CAM_Z } from './common.js';
-import { rig, img, canvas, ctex, strokes, surfaces, boxGeo, SCREEN, mixCam, span, smooth, inOut, lerp } from './office.js';
+import { rig, img, canvas, ctex, strokes, surfaces, matte, boxGeo, SCREEN, mixCam, span, smooth, inOut, lerp } from './office.js';
 
 const HIT = 8, COVER = 16, STOP = 25, END = 36;
 const GAP = 19, TRAVEL = 10.8 + GAP;
@@ -19,23 +19,20 @@ export async function make() {
   const font = new FontFace('Grenze', 'url(/game/assets/fonts/GrenzeGotisch-Variable.ttf)', { weight: '100 900' });
   document.fonts.add(await font.load());
   const iron = paint(0x514e60, 0.14, { stains: 5 }), dark = paint(0x2f2d3a, 0.08, { stains: 9 });
-  const gateM = paint(0x5d596b, 0.3, { stains: 5, metalness: 0.25 }), brass = paint(0x5e3f3a, 0.3);
+  const gateM = matte(0x1d1924), brass = paint(0x4a2c30, 0.3);   // krata = ciemna sylwetka na tle mgły
   const SOFT = new Map([[gateM, 0.3], [iron, 0.75], [brass, 0.55]]); // krata to temat, kabina, wskaźnik i szyb – tło
   const add = (g, geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z);
-    m.castShadow = m.receiveShadow = true; m.userData.soft = SOFT.get(mat) ?? 0.9; g.add(m); return m; };
-  const riv = new THREE.SphereGeometry(0.14, 14, 9);
+    m.castShadow = m.receiveShadow = true; m.userData = { soft: SOFT.get(mat) ?? 0.9, tool: mat === gateM ? 1 : 0 }; g.add(m); return m; };
 
   // --- kabina: słupy, nadproże, próg (wszystko poza kadrem 1:1)
   for (const s of [-1, 1]) {
     add(scene, boxGeo(5, 30, 1.2, 0.08), dark, s * 12.35, 0, 0.35);
     add(scene, boxGeo(0.7, 30, 0.5, 0.12), iron, s * 10.15, 0, 1.6);
     add(scene, boxGeo(0.5, 30, 0.3, 0.08), iron, s * 12.6, 0, 1.6);
-    for (let y = -7; y < 9; y += 0.9) add(scene, riv, iron, s * 10.15, y, 2.2);
   }
   add(scene, boxGeo(30, 6, 1.2, 0.08), dark, 0, 8.65, 0.4);
   add(scene, boxGeo(20.6, 0.6, 0.5, 0.12), iron, 0, 5.95, 1.65);
   add(scene, boxGeo(30, 6, 1.6, 0.08), dark, 0, -8.7, 0.3);
-  for (let x = -9.4; x < 9.6; x += 0.94) if (Math.abs(x) > 3.4) add(scene, riv, iron, x, 5.95, 2.25);
 
   // --- wskaźnik pięter: półtarcza z numerami Kręgów i wskazówką
   const dial = new THREE.Group(); dial.position.set(0, 5.8, 2.3); dial.scale.setScalar(0.86); scene.add(dial);
@@ -49,11 +46,11 @@ export async function make() {
       strokes(x, w, h, { n: 700, seed: 5, len: [80, 260], wid: [30, 80], turn: 1.6, vary: 0.2 });
       x.fillStyle = '#1b1a1d'; x.strokeStyle = '#6e1719'; x.lineWidth = 10;
       x.beginPath(); x.arc(w / 2, h, 340, Math.PI, 0); x.stroke();
-      x.font = '700 84px Grenze'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.font = '700 108px Grenze'; x.textAlign = 'center'; x.textBaseline = 'middle';
       NUM.forEach((n, i) => { const a = Math.PI * (1 - (i + 0.5) / 9); x.save(); x.translate(w / 2 + Math.cos(a) * 465, h - Math.sin(a) * 465);
         x.rotate(Math.PI / 2 - a); x.fillText(n, 0, 0); x.restore(); }); })) }));
   face.material.emissiveMap = face.material.map; face.position.set(0, 1.45, 0.27); dial.add(face);
-  face.userData.soft = 0.5;                 // wskaźnik rozmyty jak reszta tła, ale numery Kręgów jeszcze się czyta
+  face.userData.soft = 0.12;                // cyfry Kręgów mniejszym pędzlem niż kabina – jeszcze się je czyta
   const needle = new THREE.Group(); needle.position.z = 0.42; dial.add(needle);
   const ns = new THREE.Shape([[-0.13, -0.2], [0.13, -0.2], [0.05, 2.1], [0, 2.5], [-0.05, 2.1]].map((p) => new THREE.Vector2(...p)));
   add(needle, new THREE.ExtrudeGeometry(ns, { depth: 0.06, bevelSize: 0.02, bevelThickness: 0.02 }),
@@ -72,7 +69,7 @@ export async function make() {
   const wy = -5.4 - GAP / 2;
   const wall = add(shaft, new THREE.PlaneGeometry(24, 18), brickM, 0, wy, -0.35); wall.castShadow = false;
   for (const [y, h, m] of [[-5.4 - 0.55, 1.1, iron], [-5.4 - GAP + 0.55, 1.1, iron]]) { add(shaft, boxGeo(24, h - 0.16, 0.25, 0.08), m, 0, y, -0.3);
-    for (let x = -11.5; x < 12; x += 1.15) add(shaft, riv, m, x, y, 0.06); }
+    }
   for (const x of [-8.2, 8.2]) { add(shaft, new THREE.CylinderGeometry(0.28, 0.28, GAP - 2, 16), iron, x, wy, -0.2);
     for (const y of [-6, 0, 6]) add(shaft, new THREE.CylinderGeometry(0.42, 0.42, 0.5, 16), brass, x, wy + y, -0.2); }
   const ink = add(shaft, new THREE.PlaneGeometry(12.6, 6.2), new THREE.MeshStandardMaterial({ transparent: true, depthWrite: false,
@@ -84,20 +81,18 @@ export async function make() {
 
   // --- krata harmonijkowa: słupki + nożyce, dwa skrzydła
   const NB = 6, LINK = 4.1, LV = [-4.3, -1.05, 2.2, 5.45];
-  const post = boxGeo(0.14, 11.6, 0.2, 0.03), lead = boxGeo(0.42, 11.6, 0.34, 0.06), link = boxGeo(LINK, 0.13, 0.05, 0.015);
+  const post = boxGeo(0.17, 11.6, 0.2, 0.03), lead = boxGeo(0.56, 11.6, 0.34, 0.06), link = boxGeo(LINK, 0.14, 0.05, 0.015);
   const wings = [-1, 1].map((s) => { const posts = [...Array(NB)].map((_, i) => add(scene, i === NB - 1 ? lead : post, gateM, 0, 0, 0.75));
     const links = []; for (let i = 0; i < NB - 1; i++) for (const y of LV) for (const d of [-1, 1]) links.push({ i, y, d,
       m: add(scene, link, gateM, 0, y, d > 0 ? 0.66 : 1.02) });
-    const pins = links.filter((l) => l.d > 0).map((l) => add(scene, riv, brass, 0, l.y, 1.12)); pins.forEach((p) => p.scale.setScalar(0.7));
     const knob = s < 0 ? add(scene, new THREE.SphereGeometry(0.34, 20, 14), brass, 0, -0.4, 1.4) : null;
-    return { s, posts, links, pins, knob }; });
+    return { s, posts, links, knob }; });
   function gate(shut) {                       // 0 – złożona za słupem, 1 – zwarta na środku
     for (const w of wings) { const w0 = lerp(0.14, 9.72 / (NB - 1), shut), base = lerp(11.5, 9.95, shut);
       const X = (i) => w.s * (base - i * w0);
       w.posts.forEach((p, i) => { p.position.x = X(i) + (i === NB - 1 ? w.s * 0.21 : 0); });
       const span2 = w0 * 1.0, an = Math.acos(Math.min(1, span2 / LINK * 1.02));
       w.links.forEach((l) => { l.m.position.x = (X(l.i) + X(l.i + 1)) / 2; l.m.rotation.z = l.d * an; });
-      w.links.filter((l) => l.d > 0).forEach((l, i) => { w.pins[i].position.x = l.m.position.x; });
       if (w.knob) w.knob.position.x = X(NB - 1) + 0.0; }
   }
 

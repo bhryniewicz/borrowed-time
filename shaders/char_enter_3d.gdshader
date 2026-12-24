@@ -2,19 +2,23 @@
 // macierz ruchu każdego z `path`) × światło + nowa ilustracja × cień. Obie ilustracje są żywe – nie ma ich w taśmie.
 shader_type canvas_item;
 render_mode unshaded;
+#include "res://shaders/char_enter_common.gdshaderinc"  // kadr ilustracji: zoom / breath / fig (nowa postać)
 
 uniform sampler2D sheet : filter_linear, repeat_disable;
 uniform sampler2D mask : filter_linear, repeat_disable;
+uniform sampler2D ids : filter_nearest, repeat_disable;  // numer kawałka starej ilustracji (tylko gdy się rozpada)
+uniform bool has_ids = false;
 uniform sampler2D path : filter_nearest, repeat_disable;
-uniform sampler2D old_tex : source_color, filter_linear, repeat_disable;
-uniform sampler2D new_tex : source_color, filter_linear, repeat_disable;
+uniform sampler2D old_tex : filter_linear, repeat_disable;
+uniform sampler2D new_tex : filter_linear, repeat_disable;
 uniform vec2 grid = vec2(7.0);
 uniform vec2 frame_px = vec2(960.0, 540.0);
 uniform float frame = 0.0;
-// Część klatki 16:9 widoczna w oknie (<= 1 na osi przyciętej), wstrząs (ułamek ekranu) i dojazd nowej ilustracji.
-uniform vec2 cover = vec2(1.0);
+uniform vec4 old_fig = vec4(0.62, 0.55, 0.28, 0.6);
+// Wstrząs (ułamek ekranu), dojazd nowej ilustracji i zanikanie przerwanej klatki.
 uniform vec2 shake = vec2(0.0);
-uniform float zoom = 1.0;
+uniform float push = 1.0;
+uniform float alpha = 1.0;
 
 const int BLUR = 6;
 
@@ -34,33 +38,42 @@ vec3 column(int id, int k, float s) {
 	return k == 0 ? a.xyz : (k == 1 ? vec3(a.w, b.xy) : vec3(b.zw, c.x));
 }
 
+vec3 old_art(vec2 uv) {
+	vec2 q = (clamp(uv, 0.0, 1.0) - 0.5) / zoom + 0.5;
+	float m = 1.0 - smoothstep(0.45, 1.25, length((q - old_fig.xy) / old_fig.zw));
+	return texture(old_tex, q - (q - vec2(old_fig.x, 1.0)) * breath * m).rgb;
+}
+
 // Stara ilustracja w miejscu `p` widziana przez kawałek `id`, rozmyta ruchem z czasu migawki.
 vec3 old_at(int id, vec2 p) {
 	if (id == 0 || id >= 255) {
-		return texture(old_tex, p).rgb;
+		return old_art(p);
 	}
 	vec3 o = vec3(0.0);
 	for (int i = 0; i < BLUR; i++) {
 		float s = (float(i) + 0.5) / float(BLUR);
 		vec3 q = mat3(column(id, 0, s), column(id, 1, s), column(id, 2, s)) * vec3(p, 1.0);
-		o += texture(old_tex, clamp(q.xy / q.z, 0.0, 1.0)).rgb;
+		o += old_art(q.xy / q.z);
 	}
 	return o / float(BLUR);
 }
 
 int id_at(ivec2 t) {
-	return int(texelFetch(mask, t, 0).g * 255.0 + 0.5);
+	return int(texelFetch(ids, t, 0).r * 255.0 + 0.5);
 }
 
 void fragment() {
-	vec2 p = (UV - 0.5) * cover + 0.5 - shake;
+	vec2 p = UV - shake;
 	vec2 at = cell(p);
-	vec3 m = texture(mask, at).rgb;
+	vec2 m = texture(mask, at).rg;  // stara × światło, nowa × cień
 	vec3 c = texture(sheet, at).rgb;
-	c += texture(new_tex, (p - 0.5) / zoom + 0.5).rgb * m.b;
-	if (m.r > 0.002) {
+	c *= c;  // taśma ma pierwiastek jasności – kompresja karty graficznej nie zjada cieni
+	c += texture(new_tex, frame_uv((p - 0.5) / push + 0.5)).rgb * m.g;
+	if (m.r > 0.002 && !has_ids) {
+		c += old_art(p) * m.r;
+	} else if (m.r > 0.002) {
 		// numeru kawałka nie wolno uśredniać – na styku dwóch kawałków miesza się ich obrazy (brzeg bez ząbków)
-		vec2 g = at * vec2(textureSize(mask, 0)) - 0.5;
+		vec2 g = at * vec2(textureSize(ids, 0)) - 0.5;
 		ivec2 t = ivec2(floor(g));
 		vec2 w = smoothstep(vec2(0.0), vec2(1.0), fract(g));
 		int a = id_at(t);
@@ -76,5 +89,5 @@ void fragment() {
 		}
 		c += o * m.r;
 	}
-	COLOR = vec4(c, 1.0);
+	COLOR = vec4(c, alpha);
 }

@@ -8,6 +8,9 @@
 # glosnosci = szyny Master/Music/SFX/Clock (Settings.apply_audio;
 # Clock – tykniecie konca czasu, Z18). Muzyka: przejscie skokami glosnosci w
 # audio.crossfade_steps krokach (bez krzywych). Spec: docs/mechaniki/ustawienia_i_zapis.md §5.
+# Tla zakladek (24.12.2026, autor: „tylko te dzwieki, zadne inne”): audio.json -> tab_beds.loops zakladka -> petla
+# (MASZYNY kuznia, SKLEP szepty, ALEMBIK bulgot). PanelTabs zglasza zakladke (set_tab_bed); na czas zakladki z tlem
+# muzyka gry cichnie do zera w tab_beds.fade_s i wraca po wyjsciu (gra dalej pod spodem – nie startuje od nowa).
 class_name AudioHub
 extends Node
 
@@ -36,6 +39,13 @@ var _music_old: AudioStreamPlayer = null
 var _fade_step: int = 0
 var _fade_acc: float = 0.0
 var _music_held: bool = false
+## Glosnosc muzyki z przejscia [dB] – przed wyciszeniem zakladki (_duck).
+var _music_db: float = MUTE_DB
+var _old_db: float = MUTE_DB
+## Otwarta zakladka z tlem ("" = zadna albo zakladka bez wpisu w tab_beds.loops).
+var bed_tab: String = ""
+## Mnoznik glosnosci muzyki gry: 1 = pelna, 0 = wyciszona przez zakladke z tlem.
+var _duck: float = 1.0
 var _streams: Dictionary = {}  # path -> AudioStream | null
 var _last_ms: Dictionary = {}  # id -> msec
 var _rng := RandomNumberGenerator.new()
@@ -79,6 +89,7 @@ func _ready() -> void:
 			_connections.append({"signal": name, "callable": c})
 	EventBus.screen_changed.connect(_on_screen_changed)
 	EventBus.quit_requested.connect(_on_quit_requested)
+	EventBus.menu_closed.connect(_on_menu_closed)
 	_connect_loops()
 
 
@@ -91,6 +102,8 @@ func _exit_tree() -> void:
 		EventBus.screen_changed.disconnect(_on_screen_changed)
 	if EventBus.quit_requested.is_connected(_on_quit_requested):
 		EventBus.quit_requested.disconnect(_on_quit_requested)
+	if EventBus.menu_closed.is_connected(_on_menu_closed):
+		EventBus.menu_closed.disconnect(_on_menu_closed)
 	if instance == self:
 		instance = null
 	_release_players()
@@ -118,6 +131,7 @@ func _release_players() -> void:
 	_loop_on.clear()
 	_streams.clear()
 	music_id = ""
+	bed_tab = ""
 
 
 ## Wyjscie z gry (quit_requested): cisza od tej klatki, nowe dzwieki juz nie graja. Movie Maker (--write-movie)
@@ -220,6 +234,7 @@ func play_music(id: String) -> void:
 	_music_old.stop()
 	if _music.playing and _audible:
 		_music_old.stream = _music.stream
+		_old_db = _music_db
 		_music_old.volume_db = _music.volume_db
 		_music_old.play(_music.get_playback_position())
 	_music.stop()
@@ -227,6 +242,7 @@ func play_music(id: String) -> void:
 	_fade_step = 0
 	_fade_acc = 0.0
 	if stream != null:
+		_music_db = MUTE_DB
 		_music.volume_db = MUTE_DB
 		if _audible:
 			_music.play()
@@ -411,6 +427,57 @@ func _on_screen_changed(p: Dictionary) -> void:
 
 func _process(delta: float) -> void:
 	_step_fade(delta)
+	_step_duck(delta)
+
+
+# --- tla zakladek (tab_beds) ----------------------------------------------------------------------------------
+
+## Zakladka-ekran otwarta ("" = zamknieta) – wola PanelTabs. Brak instancji = nic.
+static func set_tab_bed(tab: String) -> void:
+	if instance != null:
+		instance.tab_bed(tab)
+
+
+## Petla tla zakladki `tab` ("" = brak wpisu w tab_beds.loops).
+static func bed_of(tab: String) -> String:
+	var beds: Dictionary = DB.audio.get("tab_beds", {})
+	return str((beds.get("loops", {}) as Dictionary).get(tab, ""))
+
+
+## Przelacza tlo: petla poprzedniej zakladki cichnie (loop_triggers.<id>.fade_s), nowa wchodzi; muzyka gry
+## cichnie / wraca w _step_duck. Ta sama zakladka drugi raz = nic.
+func tab_bed(tab: String) -> void:
+	var was := bed_of(bed_tab)
+	var now := bed_of(tab)
+	bed_tab = tab if now != "" else ""
+	if was != "" and was != now:
+		fade_out_loop(was)
+	if now != "":
+		start_loop(now)
+
+
+## Wyciszenie muzyki gry pod tlem zakladki: 0 = cisza, 1 = pelna (testy).
+func music_duck() -> float:
+	return _duck
+
+
+## Menu gasi petle tla (loop_triggers.<id>.stop) – po powrocie tlo otwartej zakladki gra dalej.
+func _on_menu_closed(_p: Dictionary) -> void:
+	if bed_tab != "":
+		start_loop(bed_of(bed_tab))
+
+
+func _step_duck(delta: float) -> void:
+	var to := 0.0 if bed_tab != "" else 1.0
+	var fade_s := float((DB.audio.get("tab_beds", {}) as Dictionary).get("fade_s", 0.0))
+	_duck = move_toward(_duck, to, delta / fade_s) if fade_s > 0.0 else to
+	_music.volume_db = _ducked(_music_db)
+	if _music_old.playing:
+		_music_old.volume_db = _ducked(_old_db)
+
+
+func _ducked(db: float) -> float:
+	return maxf(MUTE_DB, db + linear_to_db(_duck)) if _duck > 0.0 else MUTE_DB
 
 
 func _step_fade(delta: float) -> void:
@@ -428,9 +495,9 @@ func _step_fade(delta: float) -> void:
 	if m is Dictionary:
 		target = float((m as Dictionary).get("volume_db", 0.0))
 	var k := float(_fade_step) / steps
-	_music.volume_db = lerpf(MUTE_DB, target, k) if k < 1.0 else target
+	_music_db = lerpf(MUTE_DB, target, k) if k < 1.0 else target
 	if _music_old.playing:
-		_music_old.volume_db = lerpf(_music_old.volume_db, MUTE_DB, k)
+		_old_db = lerpf(_old_db, MUTE_DB, k)
 		if k >= 1.0:
 			_music_old.stop()
 

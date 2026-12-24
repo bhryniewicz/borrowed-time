@@ -1,22 +1,26 @@
-# CharEnter3D – MAKIETA zmiany bohatera (24.12.2026, do oceny autora, niewpięta w ekran wyboru): trójwymiarowy przedmiot
-# wchodzącej postaci zabiera starą ilustrację i odsłania nową. Skazaniec – pękający łańcuch, Rzeźnik – cięcie tasaka,
+# CharEnter3D – zmiana bohatera na ekranie wyboru (24.12.2026, węzeł w CharArtStage): trójwymiarowy przedmiot wchodzącej
+# postaci zabiera starą ilustrację i odsłania nową. Skazaniec – pękający łańcuch, Rzeźnik – cięcie tasaka,
 # Pokutnik – witraż i krucyfiks, Hazardzista – talia i kości, Zegarmistrz – zegarek z przysłoną.
 # Klatki wyrenderowane poza grą w three.js (art/v3/three/char_enter/ – README tam); w grze to tekstury z manifestu
-# `char_enter_3d_<id>` (+ `_mask`, `_path`) i shaders/char_enter_3d.gdshader. Ilustracje są żywe, nie wypalone w taśmie.
-# Użycie: węzeł na cały ekran; `play(id, stara, nowa)`. Sygnał `hit` = uderzenie (miejsce na dźwięk).
-# Settings.reduce_motion albo brak taśm → zwykłe przenikanie. `prepare(id)` wczytuje taśmy w wątku z wyprzedzeniem.
+# `char_enter_3d_<id>` (+ `_mask`, `_path`, czasem `_id`) i shaders/char_enter_3d.gdshader. Ilustracje są żywe, nie
+# wypalone w taśmie. Taśmy czytają się w wątku i tylko te z `want()` (sąsiedzi wybranej postaci) zostają w pamięci.
+# `play()` w trakcie poprzedniego przejścia zaczyna od razu nowe, a przerwana klatka rozpływa się nad nim przez GHOST_S.
+# Taśma, której nie ma na czas (WAIT_S), → sygnał `missed` (scena robi zwykłe przenikanie), bez czekania na dysk.
 class_name CharEnter3D
-extends TextureRect
+extends ColorRect
 
-signal hit(char_id: String)
+signal started  # taśma gotowa, pierwsza klatka na ekranie
+signal hit(char_id: String)  # uderzenie (miejsce na dźwięk)
 signal finished(char_id: String)
+signal missed(char_id: String)
 
 const SHADER := preload("res://shaders/char_enter_3d.gdshader")
 const PREFIX := "char_enter_3d_"
-const PARTS := {&"sheet": "", &"mask": "_mask", &"path": "_path"}
-## Klatki na sekundę taśm; 49 klatek = 0,82 s.
+const PARTS := {&"sheet": "", &"mask": "_mask", &"path": "_path", &"ids": "_id"}
+## Klatki na sekundę taśm; 49 klatek = 0,82 s (CharEnterFx.DURATION).
 const FPS := 60.0
-const FADE_S := 0.2
+const WAIT_S := 0.12
+const GHOST_S := 0.1
 ## Najdłuższy krok (s) – po przycięciu na wczytywaniu ruch nie przeskakuje.
 const MAX_STEP := 1.0 / 30.0
 ## Wstrząs po uderzeniu: siła (px ekranu 1920), kierunek, wygaszanie (s).
@@ -27,129 +31,225 @@ const SHAKE_S := 0.26
 ## Nowa ilustracja dojeżdża od tylu ponad 1 do 1:1.
 const PUSH := 0.035
 
-var speed := 1.0  # sonda: zwolnione tempo
 var _id := ""
 var _t := 0.0
-var _fade := false
+var _wait := -1.0  # >= 0 – czekamy na taśmę
 var _hit_sent := false
 var _old: Texture2D
-var _over: TextureRect
-var _mats: Dictionary = {}
+var _new: Texture2D
+var _frames := 1.0
+var _hit_at := 0.0
+var _mat: ShaderMaterial
+var _ghost: ColorRect
+var _ghost_a := 0.0
+var _tapes: Dictionary = {}  # id → {uniform: Texture2D}
+var _wanted: PackedStringArray = []
+var _pending: Dictionary = {}  # ścieżka → postać (czyta się w wątku)
 
 
 func _init() -> void:
-	expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	stretch_mode = TextureRect.STRETCH_SCALE
+	name = "Enter3D"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	_over = TextureRect.new()
-	_over.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_over.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_over.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	_over.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_over.visible = false
-	add_child(_over)
+	visible = false
+	_ghost = ColorRect.new()
+	_ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ghost.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_ghost.visible = false
+	add_child(_ghost)
 
 
 func _ready() -> void:
-	set_process(active())  # Godot sam włącza _process przy wejściu do drzewa
+	set_process(active() or not _pending.is_empty())  # Godot sam włącza _process przy wejściu do drzewa
 
 
 func active() -> bool:
 	return _id != ""
 
 
-## Gra wejście postaci `char_id`; wywołane w trakcie poprzedniego – zaczyna od razu nowe.
-func play(char_id: String, old: Texture2D, new: Texture2D) -> void:
-	_id = char_id
-	_t = 0.0
-	_hit_sent = false
-	_old = old
-	texture = new
-	var mat: ShaderMaterial = null if Settings.reduce_motion else _material(char_id)
-	_fade = mat == null
-	material = mat
-	_over.visible = _fade
-	_over.texture = old
-	if mat != null:
-		mat.set_shader_parameter(&"old_tex", old)
-		mat.set_shader_parameter(&"new_tex", new)
-	_apply()
-	set_process(true)
+## Na ekranie jest już głównie nowa ilustracja (po uderzeniu).
+func past_hit() -> bool:
+	return active() and _wait < 0.0 and _t >= _hit_at
 
 
-func prepare(char_id: String) -> void:
-	if _mats.has(char_id):
-		return
-	for s: String in PARTS.values():
-		var id := StringName(PREFIX + char_id + s)
-		if UiAssets.has_file(id):
-			ResourceLoader.load_threaded_request(_path(id))
-
-
-## Oddaje pamięć taśm (ok. 150 MB na postać).
-func release() -> void:
-	if not active():
-		material = null
-		_mats.clear()
+## Postęp przejścia 0…1.
+func progress() -> float:
+	return clampf(_t / duration(), 0.0, 1.0) if active() else 1.0
 
 
 func duration() -> float:
-	return FADE_S if _fade else _num("frames", 1.0) / FPS
+	return _frames / FPS
+
+
+## Gra wejście postaci `char_id`; `old_fig` / `fig` – elipsy postaci na ilustracjach (CharEnterFx.figure).
+func play(char_id: String, old: Texture2D, new: Texture2D, old_fig: Vector4, fig: Vector4) -> void:
+	_leave_ghost()
+	_id = char_id
+	_t = 0.0
+	_wait = 0.0
+	_hit_sent = false
+	_old = old
+	_new = new
+	var e := UiAssets.entry(StringName(PREFIX + char_id))
+	_frames = maxf(1.0, float(e.get("frames", 1)))
+	_hit_at = float(e.get("hit_frame", 0)) / FPS
+	_mat = ShaderMaterial.new()
+	_mat.shader = SHADER
+	_mat.set_shader_parameter(&"old_fig", old_fig)
+	_mat.set_shader_parameter(&"fig", fig)
+	_request(char_id)
+	_poll()
+	_start_if_ready()
+	set_process(true)
+
+
+## Przerywa bez śladu (natychmiastowa zmiana, przenikanie).
+func stop() -> void:
+	_id = ""
+	_mat = null
+	material = null
+	visible = _ghost.visible
+
+
+## Taśmy tych postaci mają być w pamięci; pozostałe (poza graną) są zwalniane.
+func want(ids: PackedStringArray) -> void:
+	_wanted = ids
+	for k: String in _tapes.keys():
+		if not _needed(k):
+			_tapes.erase(k)
+	for id in ids:
+		_request(id)
+	set_process(true)
+
+
+## Kadr sceny („oddech” ilustracji) – taki sam jak pod spodem.
+func view(zoom: float, breath: float) -> void:
+	if _mat != null:
+		_mat.set_shader_parameter(&"zoom", zoom)
+		_mat.set_shader_parameter(&"breath", breath)
 
 
 func _process(delta: float) -> void:
-	_t += minf(delta, MAX_STEP) * speed
-	if not _fade and not _hit_sent and _t >= _num("hit_frame") / FPS:
+	_poll()
+	_fade_ghost(delta)
+	if not active():
+		set_process(_ghost.visible or not _pending.is_empty())
+		return
+	if _wait >= 0.0:
+		_wait += delta
+		_start_if_ready()
+		if _wait > WAIT_S:
+			var id := _id
+			stop()
+			missed.emit(id)
+		return
+	_t += minf(delta, MAX_STEP)
+	if not _hit_sent and _t >= _hit_at:
 		_hit_sent = true
 		hit.emit(_id)
 	if _t >= duration():
 		var id := _id
-		_id = ""
-		material = null
-		_over.visible = false
-		set_process(false)
+		stop()
+		if not _needed(id):
+			_tapes.erase(id)
 		finished.emit(id)
 		return
 	_apply()
 
 
-func _apply() -> void:
-	if _fade:
-		_over.modulate.a = 1.0 - clampf(_t / FADE_S, 0.0, 1.0)
+func _start_if_ready() -> void:
+	if not _tapes.has(_id):
 		return
-	var mat := material as ShaderMaterial
+	var tape: Dictionary = _tapes[_id]
+	for u: StringName in tape:
+		_mat.set_shader_parameter(u, tape[u])
+	_mat.set_shader_parameter(&"has_ids", tape.has(&"ids"))
+	_mat.set_shader_parameter(&"old_tex", _old)
+	_mat.set_shader_parameter(&"new_tex", _new)
+	var key := StringName(PREFIX + _id)
+	var cols := float(UiAssets.entry(key).get("columns", 1))
+	_mat.set_shader_parameter(&"grid", Vector2(cols, ceilf(_frames / cols)))
+	_mat.set_shader_parameter(&"frame_px", Vector2(UiAssets.frame_size(key)))
+	_wait = -1.0
+	material = _mat
+	color = Color.WHITE
+	visible = true
+	_apply()
+	started.emit()
+
+
+func _apply() -> void:
 	# +0,001: czas z sumy kroków 1/60 nie może cofnąć o klatkę przez zaokrąglenie
-	mat.set_shader_parameter(&"frame", minf(floorf(_t * FPS + 0.001), _num("frames", 1.0) - 1.0))
-	var fs := Vector2(UiAssets.frame_size(StringName(PREFIX + _id)))
-	var win := size if size.x > 0.0 else fs
-	mat.set_shader_parameter(&"cover", win / (fs * maxf(win.x / fs.x, win.y / fs.y)))
-	var at := _num("hit_frame") / FPS
-	var k := clampf(1.0 - (_t - at) / SHAKE_S, 0.0, 1.0) if _t >= at else 0.0
-	mat.set_shader_parameter(&"shake", (SHAKE_DIR.get(_id, Vector2.DOWN) as Vector2) * cos((_t - at) * 80.0)
+	_mat.set_shader_parameter(&"frame", minf(floorf(_t * FPS + 0.001), _frames - 1.0))
+	var k := clampf(1.0 - (_t - _hit_at) / SHAKE_S, 0.0, 1.0) if _t >= _hit_at else 0.0
+	_mat.set_shader_parameter(&"shake", (SHAKE_DIR.get(_id, Vector2.DOWN) as Vector2) * cos((_t - _hit_at) * 80.0)
 		* float(SHAKE_PX.get(_id, 0.0)) * k * k / Vector2(1920, 1080))
-	var u := clampf((_t - at) / (duration() - at), 0.0, 1.0)
-	mat.set_shader_parameter(&"zoom", 1.0 + PUSH * pow(1.0 - u, 3.0))
+	var u := clampf((_t - _hit_at) / (duration() - _hit_at), 0.0, 1.0)
+	_mat.set_shader_parameter(&"push", 1.0 + PUSH * pow(1.0 - u, 3.0))
 
 
-func _material(char_id: String) -> ShaderMaterial:
-	if _mats.has(char_id):
-		return _mats[char_id]
-	var mat := ShaderMaterial.new()
-	mat.shader = SHADER
+## Ostatnia klatka przerwanego przejścia rozpływa się nad nowym – bez skoku przy szybkim klikaniu.
+func _leave_ghost() -> void:
+	if not active() or _wait >= 0.0:
+		return
+	_ghost.material = _mat
+	_ghost.visible = true
+	_ghost_a = 1.0
+	# póki nowa taśma się czyta, ten węzeł nie rysuje nic własnego
+	material = null
+	color = Color(0, 0, 0, 0)
+
+
+func _fade_ghost(delta: float) -> void:
+	if not _ghost.visible:
+		return
+	_ghost_a -= minf(delta, MAX_STEP) / GHOST_S
+	(_ghost.material as ShaderMaterial).set_shader_parameter(&"alpha", clampf(_ghost_a, 0.0, 1.0))
+	if _ghost_a <= 0.0:
+		_ghost.visible = false
+		_ghost.material = null
+		visible = active()
+
+
+# --- pamięć taśm ---
+
+func _needed(char_id: String) -> bool:
+	return char_id == _id or _wanted.has(char_id)
+
+
+func _request(char_id: String) -> void:
+	if _tapes.has(char_id) or not UiAssets.has_file(StringName(PREFIX + char_id)):
+		return
+	for s: String in PARTS.values():
+		var id := StringName(PREFIX + char_id + s)
+		if UiAssets.has_file(id) and not _pending.has(_path(id)):
+			_pending[_path(id)] = char_id
+			ResourceLoader.load_threaded_request(_path(id))
+
+
+## Odbiera wczytane części; taśma trafia do `_tapes`, gdy jest cała. Niepotrzebna już – od razu do zwolnienia.
+func _poll() -> void:
+	var chars: Dictionary = {}
+	for path: String in _pending:
+		var id := str(_pending[path])
+		var done := ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_IN_PROGRESS
+		chars[id] = done and bool(chars.get(id, true))
+	for id: String in chars:
+		if chars[id]:
+			_collect(id)
+
+
+func _collect(char_id: String) -> void:
+	var tape: Dictionary = {}
 	for u: StringName in PARTS:
 		var id := StringName(PREFIX + char_id + String(PARTS[u]))
 		if not UiAssets.has_file(id):
-			push_warning("CharEnter3D: brak taśmy '%s' – zwykłe przenikanie" % id)
-			return null
-		var tex := _load(_path(id))  # poza pamięcią UiAssets, żeby release() naprawdę zwalniał
-		mat.set_shader_parameter(u, _floats(tex) if u == &"path" else tex)
-	var e := UiAssets.entry(StringName(PREFIX + char_id))
-	var cols := float(e.get("columns", 1))
-	mat.set_shader_parameter(&"grid", Vector2(cols, ceilf(float(e.get("frames", 1)) / cols)))
-	mat.set_shader_parameter(&"frame_px", Vector2(UiAssets.frame_size(StringName(PREFIX + char_id))))
-	_mats[char_id] = mat
-	return mat
+			continue
+		var tex := ResourceLoader.load_threaded_get(_path(id)) as Texture2D  # poza pamięcią UiAssets – ma się zwalniać
+		_pending.erase(_path(id))
+		if tex != null:
+			tape[u] = _floats(tex) if u == &"path" else tex
+	if _needed(char_id) and tape.has_all([&"sheet", &"mask", &"path"]):
+		_tapes[char_id] = tape
 
 
 ## Liczby float32 zapisane bajtami w RGBA8 (4 piksele pliku) → jeden piksel RGBAF.
@@ -160,15 +260,5 @@ func _floats(tex: Texture2D) -> ImageTexture:
 		Image.FORMAT_RGBAF, img.get_data()))
 
 
-func _load(path: String) -> Texture2D:
-	if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-		return ResourceLoader.load_threaded_get(path) as Texture2D
-	return load(path) as Texture2D
-
-
 func _path(id: StringName) -> String:
 	return "res://" + String(UiAssets.entry(id).get("file", ""))
-
-
-func _num(key: String, fallback := 0.0) -> float:
-	return float(UiAssets.entry(StringName(PREFIX + _id)).get(key, fallback))

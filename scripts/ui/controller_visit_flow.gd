@@ -1,6 +1,6 @@
 # ControllerVisitFlow – „Wizyta kontrolera” w grze (autor 24.12.2026): zdarzenie `controller_visit` → bębny dobiegają
 # końca razem z pokazem wygranej → wejście (ControllerVisitFx, wersja A) → kartki rozporządzeń na cały ekran
-# (ChoiceFullscreen; tyle, ile kart w `run.years_state.offer.cards`), bez tytułu – nad nimi zostaje sam odcisk.
+# (ChoiceFullscreen; tyle, ile kart w `run.years_state.offer.cards`), z nagłówkiem jak każdy wybór.
 # Od zdarzenia do kartek trzyma znacznik `Hourglass.PAUSE_CONTROLLER_ANIM` (piasek leci; oferta czeka na `forms_due`).
 # Wybór: pieczątka po kliknięciu → `pick_shackle`, gdy kartki zgasną. Przy pustej puli Kajdan samo wejście bez kartek.
 # Oferty z progów fal otwiera jak dotąd Piwnica (ShacklePickScreen); ona też woła `open_cards()`, gdy `owns_offer()`.
@@ -88,10 +88,7 @@ func open_cards() -> void:
 	var cards: Array = (ShackleBits.shackle_state().get("offer", {}) as Dictionary).get("cards", [])
 	if cards.is_empty():
 		return
-	if fx.active():
-		fx.cards_open()
-	else:
-		fx.park()
+	fx.cards_open()
 	_drop_choice()
 	_ids.clear()
 	var offers: Array = []
@@ -107,7 +104,7 @@ func open_cards() -> void:
 		_picked = _ids[i]
 		fx.dismiss(PerkPickScreen.REST_S))
 	_choice.closed.connect(_decide)
-	_choice.open({}, offers)
+	_choice.open({"title": tr("UI_VISIT_TITLE"), "line": tr("UI_VISIT_LINE")}, offers)
 
 
 func _decide() -> void:

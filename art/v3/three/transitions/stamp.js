@@ -1,8 +1,8 @@
 // PIECZĄTKA: ekran okazuje się zdjęciem na druku UNDEVIL leżącym w teczce; stempel uderza (HIT), odcisk i krople tuszu,
 // okładka teczki przewija się nad drukiem (COVER = pełne zakrycie), po podmianie odwija się i odsłania nowy ekran.
 import * as THREE from 'three';
-import { PAL, rng, fbm, envFrom } from './common.js';
-import { rig, img, PAPER, formTex, paperMat, canvas, ctex, strokes, surfaces, boxGeo, SCREEN, mixCam, span, smooth, inOut, outCubic, lerp }
+import { PAL, rng, envFrom } from './common.js';
+import { rig, img, PAPER, formTex, paperMat, canvas, ctex, strokes, boxGeo, SCREEN, mixCam, matte, blot, span, smooth, inOut, outCubic, lerp }
   from './office.js';
 
 const HIT = 10, COVER = 23, END = 36;
@@ -16,7 +16,7 @@ export async function make() {
   scene.environment = envFrom(renderer, 0x0a080c, [[0xe8d8d0, 5, [-9, 11, 10], 8, 5], [PAL.alarm, 2.6, [14, -8, 7], 7, 7],
     [0x8f86a8, 3, [10, 12, 4], 6, 4]]);
   scene.environmentIntensity = 0.4;
-  const { paint } = surfaces(), r = rng(4);
+  const r = rng(4);
   const [sheet, inkImg, kraft, deskImg, seal, doc] = await Promise.all(['assets/ui/level_select/level_order_sheet.png',
     'assets/ui/stamp/undevil_stamp.png', 'assets/ui/level_select/case/case_back.png',
     'art/v3/three/transitions/desk.png', 'assets/ui/level_select/case/case_seal_1.png',
@@ -43,7 +43,7 @@ export async function make() {
   // --- teczka: tył (nieruchomy) i okładka zawijana na walec
   const fw = FOLD.x1 - FOLD.x0, fh = FOLD.y1 - FOLD.y0;
   const kraftCanvas = (extra) => canvas(1840, 1794, (x, w, h) => { x.drawImage(kraft, 14, 52, 334, 340, 0, 0, w, h);
-    x.globalCompositeOperation = 'multiply'; x.fillStyle = '#8c7a80'; x.fillRect(0, 0, w, h);
+    x.globalCompositeOperation = 'multiply'; x.fillStyle = '#6a5a74'; x.fillRect(0, 0, w, h);
     x.globalCompositeOperation = 'source-over';
     strokes(x, w, h, { n: 2600, seed: 23, len: [120, 380], wid: [20, 60], dir: 0.5, turn: 0.5, vary: 0.24, alpha: 0.34 });
     if (extra) extra(x, w, h); });
@@ -58,8 +58,6 @@ export async function make() {
     x.save(); x.translate(cx(0.05), cy(-3.0)); x.rotate(-0.012);
     x.shadowColor = 'rgba(27,20,20,.75)'; x.shadowBlur = 16; x.shadowOffsetY = 7;
     x.drawImage(sheet, 30, 60, 480, 235, -7.4 * U, -3.9 * U, 14.8 * U, 7.8 * U); x.shadowColor = 'transparent';
-    x.strokeStyle = '#6e1719'; x.lineWidth = 4; x.strokeRect(-7.0 * U, -3.5 * U, 14 * U, 7 * U);
-    x.lineWidth = 2; x.strokeRect(-6.85 * U, -3.35 * U, 13.7 * U, 6.7 * U);
     x.rotate(-0.07); x.drawImage(inkImg, 0, 124, 480, 236, -5.9 * U, -2.9 * U, 11.8 * U, 5.8 * U); x.rotate(0.07);
     x.shadowColor = 'rgba(27,20,20,.8)'; x.shadowBlur = 14; x.shadowOffsetY = 8;
     x.drawImage(seal, 12, 14, 102, 98, 5.3 * U, 1.7 * U, 3.4 * U, 3.3 * U); x.restore();
@@ -67,7 +65,8 @@ export async function make() {
   // okładka maluje się jak tło, naklejka z odciskiem zostaje tematem
   const coverSoft = ctex(canvas(920, 897, (x, w, h) => { x.fillStyle = '#c8c8c8'; x.fillRect(0, 0, w, h); x.scale(0.5, 0.5);
     x.translate(cx(0.05), cy(-3.0)); x.filter = 'blur(5px)'; x.fillStyle = '#1c1c1c';
-    x.fillRect(-7.5 * U, -4.0 * U, 15 * U, 8 * U); x.fillRect(5.2 * U, 1.6 * U, 3.6 * U, 3.5 * U); }), false);
+    x.fillRect(-7.5 * U, -4.0 * U, 15 * U, 8 * U); x.fillRect(5.2 * U, 1.6 * U, 3.6 * U, 3.5 * U);
+    x.filter = 'blur(3px)'; x.rotate(-0.082); x.fillStyle = '#1cff00'; x.fillRect(-6.1 * U, -3.1 * U, 12.2 * U, 6.2 * U); }), false);
   const inside = ctex(kraftCanvas((x, w) => { x.save(); x.translate(w, 0); x.scale(-1, 1);
     x.shadowColor = 'rgba(27,20,20,.7)'; x.shadowBlur = 14; x.shadowOffsetY = 6;
     x.translate(cx(-1), cy(-2.4)); x.rotate(0.03); x.drawImage(doc, 12, 12, 160, 330, -5 * U, -8.6 * U, 9 * U, 17.2 * U);
@@ -93,52 +92,48 @@ export async function make() {
   }
 
   // --- odcisk i rozbryzg na druku
-  const inkMat = (map, o = {}) => new THREE.MeshStandardMaterial({ map, transparent: true, depthWrite: false, roughness: 0.35,
-    metalness: 0, envMapIntensity: 0.8, emissive: 0x5a0808, emissiveIntensity: 0.5, ...o });
+  const inkMat = (map, o = {}) => new THREE.MeshStandardMaterial({ map, transparent: true, depthWrite: false, roughness: 1,
+    metalness: 0, envMapIntensity: 0, emissive: 0x5a0808, emissiveIntensity: 0.5, ...o });
   const imprint = plane(AT.w, AT.w * 236 / 480, inkMat(ctex(canvas(1440, 708, (x, w, h) => {
     x.imageSmoothingQuality = 'high'; x.drawImage(inkImg, 0, 124, 480, 236, 0, 0, w, h); }))), AT.x, AT.y, 0.03, AT.rot);
+  imprint.userData = { soft: 0.1, keep: 1 };
   const splat = plane(22, 16, inkMat(ctex(canvas(1408, 1024, (x, w, h) => {
     const q = rng(19); x.fillStyle = '#ac1717'; x.translate(w / 2, h / 2);
-    for (let i = 0; i < 150; i++) {
-      const a = q() * Math.PI * 2, e = 1 + Math.pow(q(), 2.2) * 1.25, l = Math.pow(q(), 3) * 9 + 1.5;
+    for (let i = 0; i < 46; i++) {
+      const a = q() * Math.PI * 2, e = 1 + Math.pow(q(), 2.2) * 1.25, l = Math.pow(q(), 2) * 17 + 5;
       const bx = Math.cos(a) * 330 * e, by = Math.sin(a) * 175 * e;
       x.save(); x.translate(bx, by); x.rotate(a); x.beginPath(); x.ellipse(0, 0, l * (1 + q() * 2.4), l, 0, 0, 7); x.fill();
       if (q() < 0.2) { x.beginPath(); x.ellipse(l * 4 + 6, 0, l * 0.5, l * 0.4, 0, 0, 7); x.fill(); }
       x.restore(); } }))), AT.x, AT.y, 0.035, AT.rot);
 
-  // --- stempel: trzonek toczony (drewno bordo), żelazny kołnierz, podstawa, guma z tuszem
+  // --- stempel: trzy płaskie plamy farby (trzonek, wierzch, bok) – światło jest namalowane, nie policzone
   const tool = new THREE.Group(); scene.add(tool);
-  const wood = new THREE.MeshStandardMaterial({ color: 0x5c2020, roughness: 0.72, metalness: 0, envMapIntensity: 0.4 });
-  const iron = paint(0x4d4a5c, 0.09, { metalness: 0.3, roughness: 0.62 }), dark = paint(0x262430, 0.09, { stains: 3 });
-  const part = (geo, mat, z) => { const m = new THREE.Mesh(geo, mat); m.position.z = z; m.castShadow = m.receiveShadow = true;
-    m.userData.soft = 0.22; tool.add(m); return m; };
-  const rbox = (w, h, d, rad, bv) => { const s = new THREE.Shape(), a = w / 2 - rad, b = h / 2 - rad;
+  const part = (geo, mat, z) => { const m = new THREE.Mesh(geo, mat); m.position.z = z; m.castShadow = true;
+    m.userData = { soft: 0.2, tool: 1 }; tool.add(m); return m; };
+  const plate = (w, h, rad) => { const s = new THREE.Shape(), a = w / 2 - rad, b = h / 2 - rad;
     s.absarc(a, b, rad, 0, Math.PI / 2); s.absarc(-a, b, rad, Math.PI / 2, Math.PI);
-    s.absarc(-a, -b, rad, Math.PI, Math.PI * 1.5); s.absarc(a, -b, rad, Math.PI * 1.5, Math.PI * 2);
-    return new THREE.ExtrudeGeometry(s, { depth: d, bevelThickness: bv, bevelSize: bv, bevelSegments: 4, curveSegments: 10 }); };
-  part(rbox(10.0, 5.0, 0.3, 0.5, 0.05), new THREE.MeshStandardMaterial({ color: 0xac1717, roughness: 0.25,
-    emissive: 0x4a0505 }), 0.05);
-  part(rbox(10.3, 5.3, 1.15, 0.7, 0.12), dark, 0.5);
-  part(rbox(9.0, 4.3, 0.5, 0.7, 0.2), iron, 1.85);
-  const prof = [[0, 2.4], [1.9, 2.4], [1.95, 2.7], [1.75, 2.95], [1.55, 3.0], [1.62, 3.3], [1.35, 3.7], [1.0, 4.6], [0.86, 5.6],
-    [0.95, 6.7], [1.35, 7.8], [1.72, 8.8], [1.8, 9.6], [1.62, 10.4], [1.1, 11.0], [0.5, 11.25], [0, 11.3]];
-  const curve = new THREE.CatmullRomCurve3(prof.slice(5).map((p) => new THREE.Vector3(p[0], p[1], 0)));
+    s.absarc(-a, -b, rad, Math.PI, Math.PI * 1.5); s.absarc(a, -b, rad, Math.PI * 1.5, Math.PI * 2); return s; };
+  part(new THREE.ExtrudeGeometry(plate(10.1, 5.1, 0.6), { depth: 0.4, bevelEnabled: false }), matte(0x6e1722), 0.05);
+  part(new THREE.ExtrudeGeometry(plate(10.3, 5.3, 0.8), { depth: 1.9, bevelEnabled: false }), matte(0x17141c), 0.45);
+  const top = blot(512, 256, '#40394b', [[0.2, 0.25, 0.3, 0.3, '#665a72'], [0.62, 0.7, 0.34, 0.28, '#332d3b'],
+    [0.85, 0.85, 0.14, 0.2, '#4a2029']], 12);
+  top.repeat.set(1 / 9.8, 1 / 4.8); top.offset.set(0.5, 0.5);
+  part(new THREE.ShapeGeometry(plate(9.8, 4.8, 0.7), 10), matte(0, top), 2.36);
+  const prof = [[0, 2.4], [1.9, 2.4], [1.75, 2.95], [1.25, 3.9], [1.0, 4.8], [0.92, 5.6], [1.05, 6.7], [1.5, 7.8], [1.85, 8.8],
+    [1.9, 9.6], [1.65, 10.5], [1.0, 11.1], [0, 11.3]];
+  const curve = new THREE.CatmullRomCurve3(prof.slice(1).map((p) => new THREE.Vector3(p[0], p[1], 0)));
   const hp = curve.getPoints(60).map((p) => new THREE.Vector2(Math.max(0, p.x), p.y));
-  const h1 = part(new THREE.LatheGeometry(hp, 48), wood, 0); h1.rotation.x = Math.PI / 2;
-  const h2 = part(new THREE.LatheGeometry(prof.slice(0, 6).map((p) => new THREE.Vector2(...p)), 48), iron, 0);
-  h2.rotation.x = Math.PI / 2;
-  for (const [x, y] of [[-3.9, -1.5], [3.9, -1.5], [-3.9, 1.5], [3.9, 1.5]]) {
-    const v = part(new THREE.SphereGeometry(0.24, 16, 10), iron, 2.55); v.position.x = x; v.position.y = y; }
+  part(new THREE.LatheGeometry(hp, 48), matte(0, blot(512, 512, '#4e1b25', [[0.62, 0.16, 0.12, 0.13, '#8a2c34'],
+    [0.62, 0.62, 0.05, 0.2, '#6d232c'], [0.15, 0.6, 0.2, 0.6, '#29121b']], 9)), 0).rotation.x = Math.PI / 2;
 
   // --- krople tuszu
-  const N = 90, drops = new THREE.InstancedMesh(new THREE.SphereGeometry(0.17, 10, 8), new THREE.MeshStandardMaterial({
-    color: 0xb01414, roughness: 0.2, emissive: 0x500606 }), N);
+  const N = 34, drops = new THREE.InstancedMesh(new THREE.SphereGeometry(0.17, 10, 8), matte(0x8e1820), N);
   drops.castShadow = true; drops.frustumCulled = false; drops.userData.soft = 0.15; scene.add(drops);
   const dd = [...Array(N)].map(() => { const a = r() * Math.PI * 2, s = 10 + r() * 26;
     return { p: new THREE.Vector3(AT.x + Math.cos(a) * 4.8, AT.y + Math.sin(a) * 2.5, 0.2),
-      v: new THREE.Vector3(Math.cos(a) * s, Math.sin(a) * s, 6 + r() * 24), s: 0.35 + Math.pow(r(), 2) * 1.5 }; });
+      v: new THREE.Vector3(Math.cos(a) * s, Math.sin(a) * s, 6 + r() * 24), s: 0.9 + Math.pow(r(), 2) * 1.9 }; });
 
-  const red = new THREE.PointLight(PAL.alarm, 240, 40, 1.8); red.position.set(17, -14, 7); scene.add(red);
+  const red = new THREE.PointLight(PAL.alarm, 12, 40, 1.8); red.position.set(17, -14, 7); scene.add(red);
 
   function pose(f) {
     const pull = inOut(span(f, 0, HIT - 1)), zoom = smooth(span(f, 16.5, COVER)), out = inOut(span(f, COVER + 1.5, END));

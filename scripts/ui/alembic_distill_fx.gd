@@ -1,5 +1,5 @@
-# AlembicDistillFx – PROPOZYCJA (23.12.2026): efekty hazardu Alembiku na całym ekranie: iskry z naczynia do bębna,
-# kamień przed bębnem przeskakujący na wyższy poziom, przelot do drabinki / magazynu, pęknięcie naczynia i szary dym.
+# AlembicDistillFx – efekty hazardu Alembiku na całym ekranie: iskry z naczynia do bębna,
+# kamień przed bębnem przeskakujący na wyższy poziom, przelot do magazynu, pęknięcie naczynia i szary dym.
 # Światło, iskry i dym rysowane w widoku ×1/3 (640×360, Nearest) – jedna kratka = 3 px; kamień w skali całkowitej.
 # Tylko tokeny. „Ogranicz ruch”: bez iskier, błysków, dymu i lotu – kamień i napis od razu.
 class_name AlembicDistillFx
@@ -133,7 +133,7 @@ func fly(key: String, from: Vector2, to: Vector2) -> void:
 	_add(&"sparks", to, 0.6, {"cols": AlembicWinFx.colors(key), "n": 14, "v": 90.0})
 
 
-## Kamień przed bębnem z napisem (odbiór w wariancie B).
+## Kamień przed bębnem z napisem (odbiór po próbach).
 func show_gem(key: String, at: Vector2, words: String) -> void:
 	_set_icon(key, at, POP_K)
 	_add(&"sparks", at, 0.7, {"cols": AlembicWinFx.colors(key), "n": 22, "v": 120.0})
@@ -172,7 +172,7 @@ func _has(kind: StringName) -> bool:
 func _set_icon(key: String, c: Vector2, k: int) -> void:
 	_icon.texture = UiAssets.texture(AlembicStore.icon_id(key))
 	UiAssets.apply_filter(_icon, AlembicStore.icon_id(key))
-	_icon.size = Vector2.ONE * (28.0 if key == AlembicStore.SOULS else NATIVE) * float(k)
+	_icon.size = Vector2.ONE * NATIVE * float(k)
 	_icon.position = (c - _icon.size * 0.5).round()
 	_icon.visible = true
 

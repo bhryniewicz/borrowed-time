@@ -1,6 +1,7 @@
-# AlembicDistillForms – PROPOZYCJA (23.12.2026): dwa druki obok siebie na przyciemnionym polu (zachowanie –
+# AlembicDistillForms – dwa druki obok siebie na przyciemnionym polu (zachowanie –
 # SurvivorForms: wjazd od dołu, klik w druk albo klawisz 1 / 2, sam stempel, wygaszenie). `ask` pokazuje, `picked`
-# oddaje wybór po wygaszeniu. Nic nie decyduje.
+# oddaje wybór po wygaszeniu. Podpis pod nagłówkiem zwykłym pismem, nie wersalikami (autor 24.12.2026). Nic nie
+# decyduje.
 class_name AlembicDistillForms
 extends SurvivorForms
 
@@ -13,6 +14,11 @@ var _title := ""
 var _subtitle := ""
 
 
+func _ready() -> void:
+	super()
+	_sub.uppercase = false
+
+
 func ask(options: Array[Dictionary], title: String, sub: String) -> void:
 	_ready_options = options
 	_options = options
@@ -20,6 +26,12 @@ func ask(options: Array[Dictionary], title: String, sub: String) -> void:
 	_subtitle = sub
 	(_head.get_child(0) as Label).text = title
 	_show_forms()
+
+
+## Zatwierdzenie wskazanego druku (Spacja – AlembicDistillFlow).
+func accept() -> void:
+	if state == St.OPEN and _cursor >= 0 and _forms[_cursor].hovering:
+		_forms[_cursor].press()
 
 
 func form(key: String) -> SurvivorForm:

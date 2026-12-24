@@ -8,7 +8,7 @@
 # z wybuchu na środku pola (ReelBonusBanner.start_blast; przyciemnienie pola przechodzi w przyciemnienie
 # komunikatu); wyzwolenie linią `triggers.sym_line` – zwykły pokaz wygranej (ReelGrid/ReelHud) → PRZEMIANA od 0
 # (ReelBonusMorph: oczy czaszek, żary do łuku, szczeliny, kurtyna krwi odsłania ramę bonusową od góry, złoto stygnie,
-# łańcuchy, błysk medalionu) → w 1,3 s przemiany wchodzi KOMUNIKAT (ReelBonusBanner) na środku pola gry → od
+# łańcuchy) → w 1,3 s przemiany wchodzi KOMUNIKAT (ReelBonusBanner) na środku pola gry → od
 # klatki 60 komunikatu wajcha (skórka bonusowa, pulsujące pierścienie gałki) przyjmuje pociągnięcie, gra cicha pętla
 # oczekiwania → pociągnięcie: komunikat wychodzi, WIELKI BĘBEN (ReelBonusDrum) kręci się i staje na nagrodzie →
 # po ostatnim spinie bonusu POWRÓT (kurtyna od góry zabiera czerwień) do zwykłej maszyny.
@@ -63,7 +63,6 @@ var _low_near: Control
 var _reel_band: Control
 var _top_lin: Control
 var _top_near: Control
-var _top_add: Control
 var _knob_glow: Sprite2D
 var _rod_normal: Texture2D
 var _knob_normal: Texture2D
@@ -198,13 +197,8 @@ func _build_layers() -> void:
 	_top_lin.draw.connect(func() -> void: morph.draw_top(_top_lin, state == St.WAIT or state == St.SPIN))
 	_top_near = _ctl("BonusTopNear", panel, CanvasItem.TEXTURE_FILTER_NEAREST)
 	_top_near.draw.connect(func() -> void: morph.draw_top_near(_top_near))
-	_top_add = _ctl("BonusFlash", panel)
-	var add := CanvasItemMaterial.new()
-	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	_top_add.material = add
-	_top_add.draw.connect(func() -> void: morph.draw_flash(_top_add, panel.size.x))
 	drum.make_hud(panel)
-	for n: Control in [_top_lin, _top_near, _top_add, drum.hud]:
+	for n: Control in [_top_lin, _top_near, drum.hud]:
 		n.visible = false
 	# poświata gałki – dziecko gałki wajchy (jedzie z nią)
 	var knob := lever.find_child("Knob", true, false) as Sprite2D
@@ -369,7 +363,7 @@ func _to_idle() -> void:
 
 func _show_layers(on: bool) -> void:
 	lever.hide_cost = on
-	for n: Control in [_frame_band, _low_band, _reel_band, _top_lin, _top_near, _top_add, drum.hud]:
+	for n: Control in [_frame_band, _low_band, _reel_band, _top_lin, _top_near, drum.hud]:
 		n.visible = on
 	_frame_band.clip_contents = true
 	_reel_band.clip_contents = true
@@ -396,7 +390,7 @@ func _set_skin(bonus: bool) -> void:
 	var rod := lever.find_child("Rod", true, false) as Sprite2D
 	knob.texture = UiAssets.texture(LEVER_KNOB) if bonus else _knob_normal
 	rod.texture = UiAssets.texture(LEVER_ROD) if bonus else _rod_normal
-	lever.spin_sound = "reel_bonus_spin" if bonus else ""
+	lever.spin_sound = "reel_drum_spin" if bonus else ""
 
 
 # --- klatka ---
@@ -445,11 +439,11 @@ func _process(delta: float) -> void:
 	_redraw()
 
 
-## Światło w bębnie: spod kurtyny wychodzi przygaszony, zapala się z błyskiem finału przemiany.
+## Światło w bębnie: spod kurtyny wychodzi przygaszony i rozjaśnia się łagodnie razem z łuną (bez błysku).
 func _drum_power() -> float:
 	if state != St.MORPH or Settings.reduce_motion:
 		return 1.0
-	return lerpf(0.4, 1.0, smoothstep(ReelBonusTime.FLASH_T - 0.25, ReelBonusTime.FLASH_T + 0.1, morph.t_in))
+	return lerpf(0.4, 1.0, smoothstep(ReelBonusTime.GLOW_IN.x, ReelBonusTime.GLOW_IN.y, morph.t_in))
 
 
 func _banner_time() -> float:
@@ -526,7 +520,7 @@ func _apply_shake(off: Vector2) -> void:
 
 func _redraw() -> void:
 	_edge_light.boost = morph.glow() if state != St.IDLE and state != St.PENDING else 0.0
-	for c: Control in [_patches, _low_lin, _low_near, _top_lin, _top_near, _top_add]:
+	for c: Control in [_patches, _low_lin, _low_near, _top_lin, _top_near]:
 		c.queue_redraw()
 
 

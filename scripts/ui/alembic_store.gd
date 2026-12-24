@@ -12,14 +12,14 @@ extends Control
 
 const SOULS := "souls"
 const G := 3.0
-const TILE := Vector2(96, 120)  # kamień z obrysem
+const TILE := Vector2(96, 132)  # kamień z obrysem
 const GAP := 8.0
 const OUTLINE := PerkStrip.OUTLINE
 const CHAMFER := PerkStrip.CHAMFER
 const SHADOW := PerkStrip.SHADOW
 const ICON := 72.0
 const ICON_TOP := 9.0
-const NUM := Rect2(6, 79, 84, 27)  # pole liczby pod obrazkiem
+const NUM := Rect2(6, 92, 84, 27)  # pole liczby pod obrazkiem (odstęp od kryształu – autor 24.12.2026)
 # --- czasy (s) ---
 const ROLL_S := 0.24  # liczba przewija się w okienku
 const FLASH_S: Array[float] = [0.24, 0.36, 0.60]  # błysk tabliczki wg siły wygranej

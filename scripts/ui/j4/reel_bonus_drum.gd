@@ -461,7 +461,7 @@ func _lock() -> void:
 		_flash = 0.6
 		_hit = 10.0 if rare else 6.0
 		_burst(CENTER, 34 if rare else 18)
-	sfx.play("stone_press")
+	sfx.play("reel_drum_stop")
 	sfx.play("reel_bonus_card_hit", ReelBonusTime.BANNER_HIT_SND_AT)
 	if _res() != SCHEMATIC:
 		sfx.play("reel_bonus_win_%s" % sym_of(_won()), SND_PEAK_S)
@@ -503,7 +503,6 @@ func _build_tokens() -> void:
 			"ta": ReelBonusTime.FLY_S + TOKEN_STEP_S * i,
 			"from": from + Vector2(_h(i, 3) - 0.5, _h(i, 4) - 0.5) * 34.0,
 			"ctrl": from + Vector2(side * (14.0 + 26.0 * _h(i, 1)), -(24.0 + 34.0 * _h(i, 2)))})
-	sfx.play("reel_payout")
 
 
 func _do_pay() -> void:
@@ -512,6 +511,7 @@ func _do_pay() -> void:
 		last = maxf(last, float(tk["ta"]))
 		if not bool(tk["done"]) and _t >= float(tk["ta"]):
 			tk["done"] = true
+			sfx.play(ReelHud.SND_COUNT, 0.0, 1.0 + ReelHud.TICK_PITCH * (int(tk["k"]) % 4))  # doliczenie do licznika
 			if _res() == "sand":
 				niche.release_ticks(int(tk["share"]))
 			else:

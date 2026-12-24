@@ -4,9 +4,10 @@
 # * `low` (pod ramą bonusową odsłanianą od góry – pasmo [reveal, dół]): czaszka w łuku, oczy czaszek na bębnach,
 #   szczeliny żaru (×3 NEAREST),
 # * `patches` (w paśmie ramy bonusowej): łatki korony, kraty, tabliczki, łańcuchów; spoczynek – medalion i błyski,
-# * `top` (nad całym panelem): żary lecące do łuku, kurtyna krwi (×3 NEAREST), błysk finału, kapanie krwi,
-# * scena na lewo od panelu: błysk (draw_flash); łuna – PanelEdgeLight (gładkie światło, `boost` = glow(); od
+# * `top` (nad całym panelem): żary lecące do łuku, kurtyna krwi (×3 NEAREST), kapanie krwi,
+# * scena na lewo od panelu: łuna – PanelEdgeLight (gładkie światło, `boost` = glow(); od
 #   21.12.2026 zamiast taśmy `poswiata` ×3 NEAREST z ditherem).
+# Bez wybuchu na końcu przemiany (autor 24.12.2026): taśma `reel_morph_final`, błysk panelu i drżenie – nieużywane.
 # Czas: `t_in` (s od startu przemiany; −1 – brak), `t_out` (s od startu powrotu; −1 – brak), `idle_t` (spoczynek).
 # Losowość błysków i kropli tylko wizualna – z hasha indeksu (nie z Rng gry).
 class_name ReelBonusMorph
@@ -30,7 +31,6 @@ const DRIP_PHASE := 0.57
 const DRIP_FALL_S := 0.30
 const DRIP_FLOOR := 349.0
 const PANEL_H := 1080.0
-const FLASH_FIELD_W := 380.0
 const GLOW_IDLE := Vector3(0.60, 0.30, 1.4)  # alfa łuny: średnia, amplituda, okres
 ## łatki: [id, k0, krok, opóźnienie] – powrót wstecz: klatka max(0, k0 − krok·max(0, n − opóźnienie))
 ## 19.12.2026 (autor): bez łańcuchów zwisających po bokach bębnów – łatki `reel_morph_lancuch_p` / `_l` (taśmy zostają)
@@ -123,8 +123,6 @@ func shake() -> Vector2:
 		a = lerpf(1.0, 4.5, (ti - 0.50) / 0.40)
 	elif ti >= 0.90 and ti < 1.45:
 		a = 7.0 * pow(1.0 - (ti - 0.90) / 0.55, 2.0)
-	elif ti >= ReelBonusTime.FLASH_T and ti < ReelBonusTime.FLASH_T + 0.22:
-		a = 4.0 * (1.0 - (ti - ReelBonusTime.FLASH_T) / 0.22)
 	return Vector2(roundf(a * 0.45 * sin(TAU * 31.0 * ti)), roundf(a * sin(TAU * 23.0 * ti + 1.0)))
 
 
@@ -135,21 +133,9 @@ func glow() -> float:
 	if t_out >= 0.0:
 		return GLOW_IDLE.x * (1.0 - clampf(t_out / 0.45, 0.0, 1.0))
 	if t_in >= 0.0 and t_in < ReelBonusTime.MORPH_S:
-		var ti := t_in
-		if ti >= ReelBonusTime.FLASH_T:
-			var u := clampf((ti - ReelBonusTime.FLASH_T) / ReelBonusTime.GLOW_FLASH_S, 0.0, 1.0)
-			return lerpf(1.0, ReelBonusTime.GLOW_LVL, u)
 		var gi := ReelBonusTime.GLOW_IN
-		return ReelBonusTime.GLOW_LVL * clampf((ti - gi.x) / (gi.y - gi.x), 0.0, 1.0)
+		return ReelBonusTime.GLOW_LVL * clampf((t_in - gi.x) / (gi.y - gi.x), 0.0, 1.0)
 	return GLOW_IDLE.x + GLOW_IDLE.y * sin(TAU * idle_t / GLOW_IDLE.z)
-
-
-## Siła błysku finału 0..1.
-func flash() -> float:
-	if Settings.reduce_motion or t_in < 0.0 or t_out >= 0.0:
-		return 0.0
-	var d := t_in - ReelBonusTime.FLASH_T
-	return 1.0 - d / ReelBonusTime.FLASH_S if d >= 0.0 and d < ReelBonusTime.FLASH_S else 0.0
 
 
 # --- warstwy ---
@@ -254,7 +240,7 @@ func draw_top(ci: CanvasItem, resting: bool) -> void:
 				ReelBonusFrames.draw(ci, dr, frames.frame_n(dr, k2), Vector2(tip.x, DRIP_FLOOR + 2.0 - 20.0))
 
 
-## Nad panelem (×3 NEAREST): kurtyna krwi i błysk finału.
+## Nad panelem (×3 NEAREST): kurtyna krwi.
 func draw_top_near(ci: CanvasItem) -> void:
 	if Settings.reduce_motion:
 		return
@@ -270,20 +256,3 @@ func draw_top_near(ci: CanvasItem) -> void:
 	var tc := t_in - _start(cur)
 	if tc >= 0.0:
 		ReelBonusFrames.draw(ci, cur, frames.frame(cur, tc, false, true), Vector2.ZERO)
-	var fin := &"reel_morph_final"
-	var tf := t_in - _start(fin)
-	if tf >= 0.0:
-		ReelBonusFrames.draw(ci, fin, frames.frame(fin, tf, false, true), Vector2.ZERO)
-
-
-## Błysk (mieszanie addytywne): panel + pas sceny na lewo z kwadratowym zanikiem.
-func draw_flash(ci: CanvasItem, panel_w: float) -> void:
-	var f := flash()
-	if f <= 0.0:
-		return
-	ci.draw_rect(Rect2(0, 0, panel_w, PANEL_H), Color(Pal.BONE, 0.30 * f))
-	var steps := 8
-	for i in steps:
-		var x0 := -FLASH_FIELD_W * float(i + 1) / steps
-		var k := pow(1.0 - float(i) / steps, 2.0)
-		ci.draw_rect(Rect2(x0, 0, FLASH_FIELD_W / steps, PANEL_H), Color(Pal.BLOOD, 0.45 * f * k))

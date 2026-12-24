@@ -6,10 +6,10 @@
 # bez strzałek na ekranie. Na zablokowaną postać nie da się wejść (decyzja autora 21.12): najechanie albo klik w
 # ciemny kamień pokazuje nad nim tylko podpowiedź „musisz wypełnić cele” z warunkiem; klawiatura ją omija.
 # Przy prawej krawędzi, w osi kamieni, mały przycisk startu (ArrowButton).
-# Zmiana postaci (23.12.2026, całość CharEnterFx.DURATION) idzie cała w jedną stronę – w lewo przy następnej, w prawo
-# przy poprzedniej: nowa ilustracja jest malowana na starej (CharArtStage), karta przekładana jak kartka w aktach, na
-# końcu dobijają się liczby (CharEnterPanel), litery imienia wymieniają się na wiszącym sztandarze, światło biegnie po
-# kamieniach. Następny wybór w trakcie nie czeka – zaczyna się od razu. Pierwsze wejście: obraz maluje się z czerni,
+# Zmiana postaci (24.12.2026, całość CharEnterFx.DURATION): przejście 3D wchodzącej postaci pod kartą i kamieniami
+# (CharArtStage / CharEnter3D), a karta przekładana jak kartka w aktach (w lewo przy następnej, w prawo przy
+# poprzedniej), na końcu dobijają się liczby (CharEnterPanel), litery imienia wymieniają się na wiszącym sztandarze, światło biegnie po
+# kamieniach. Następny wybór w trakcie nie czeka – zaczyna się od razu. Pierwsze wejście: obraz wyłania się z czerni,
 # kartka, sztandar i kamienie wchodzą tym samym ruchem. „Ogranicz ruch” – przenikanie.
 # Klawiatura / pad (← → / A D, Enter) zostają. Sygnały
 # `character_previewed` i `confirm_fx_started` to haki na dźwięk.
@@ -79,6 +79,7 @@ func _ready() -> void:
 	_fill()
 	_enter()
 	_warm_up()
+	_prepare_art()
 	_arm_passage()
 	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
@@ -153,6 +154,7 @@ func pick(i: int, dir := 0) -> void:
 	_body = _panel_fx.body()
 	_fill_begin(c)
 	_art.show_character(str(c.get("id", "")), true, dir)
+	_prepare_art()
 	character_previewed.emit(str(c.get("id", "")))
 
 
@@ -177,8 +179,24 @@ func _build_stones() -> void:
 	_stones.position = Vector2(roundf((1920.0 - _stones.size.x) * 0.5),
 		1080.0 - STONES_BOTTOM - CharStoneRow.row_height())
 	_stones.picked.connect(pick)
-	_stones.hovered.connect(_show_tip)
+	_stones.hovered.connect(_on_hover)
 	ScreenFit.mark(_stones, &"center", &"end")
+
+
+## Przejścia 3D sąsiadów wybranej postaci (strzałki, najbliższe kamienie) i tej pod kursorem – tylko te są w pamięci.
+func _prepare_art(hovered := -1) -> void:
+	var ids: PackedStringArray = []
+	for i: int in [_step(1), _step(-1), hovered]:
+		var id := str((_chars[i] as Dictionary).get("id", "")) if _unlocked(i) else ""
+		if i != _sel and id != "" and not ids.has(id):
+			ids.append(id)
+	_art.prepare(ids)
+
+
+func _on_hover(i: int) -> void:
+	_show_tip(i)
+	if _unlocked(i):
+		_prepare_art(i)
 
 
 ## Podpowiedź nad kamieniem zablokowanej postaci `i` („musisz wypełnić cele” + warunek); inny indeks – chowa.

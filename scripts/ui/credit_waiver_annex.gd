@@ -12,8 +12,8 @@ signal closed
 
 const A := preload("res://scripts/ui/summary_gamble_annex.gd")  # wymiary i czasy wspólne z aneksem raportu
 const VERDICT := Vector2(300, 150)
-const VERDICT_WON := &"undevil_stamp"  # ROBOCZE: stempel zawsze czerwony (autor 24.12.2026), docelowo znak bez słów
-const VERDICT_LOST := "credit_double_"
+const VERDICT_WON := &"stamp_waived"  # rozpięte kajdany: kara darowana
+const VERDICT_LOST := &"stamp_double"  # rogata czaszka ×2
 
 var pins := Control.new()  # zszywki – ekran kładzie je nad drukiem, w tym samym miejscu co aneks
 var pay: SummaryGambleField
@@ -165,8 +165,7 @@ func _gone() -> void:
 func _verdict() -> void:
 	if not Settings.reduce_motion:
 		AudioHub.play("reel_payout_v3" if _won else "backfire")
-	var lang := "pl" if TranslationServer.get_locale().begins_with("pl") else "en"
-	var id: StringName = VERDICT_WON if _won else StringName(VERDICT_LOST + lang)
+	var id := VERDICT_WON if _won else VERDICT_LOST
 	var st := LevelPaper.stamp(Rect2(A.PLOT_MID - VERDICT * 0.5, VERDICT), A.VERDICT_TILT, id)
 	st.name = "Verdict"
 	st.visible = false

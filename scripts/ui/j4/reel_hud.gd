@@ -35,6 +35,13 @@ const SPARKS_T2 := 40
 ## symbol Ocalonego (wpis `wins.res`) i dźwięk zastępczy, dopóki data/audio.json nie ma `reel_win_survivor`
 const SURVIVOR_RES := "survivor"
 const SOUND_FALLBACK := {"survivor": "reel_win_soul"}
+## dźwięki wygranej v4 (24.12.2026): kolejna linia gra o STEP_SEMI półtonów wyżej (najwyżej STEP_MAX kroków),
+## doliczenie żetonu – cztery lekko różne wysokości w kółko (krok TICK_PITCH)
+const SND_STEP := "reel_line_step"
+const SND_COUNT := "reel_count_tick"
+const STEP_SEMI := 2.0
+const STEP_MAX := 7
+const TICK_PITCH := 0.03
 
 var grid: ReelGrid
 var res_row: ResourceRowJ4
@@ -153,14 +160,16 @@ func _on_cue(n: StringName, d: Dictionary) -> void:
 			sfx.play(win_sound(str(sh["sym"])), ReelPlay.SND_PREROLL_S)
 			if not (sh.get("wild_cells", []) as Array).is_empty():
 				sfx.play("reel_wild")  # Pieczęć (wild) na linii (dźwięk v2, 21.12.2026)
+			if int(sh.get("k", 0)) > 0:  # kolejna linia przy kilku naraz – seria w górę
+				sfx.play(SND_STEP, 0.0, pow(2.0, mini(int(sh["k"]), STEP_MAX) * STEP_SEMI / 12.0))
 			if p != null:
-				sfx.play("reel_win_tier_%d" % p.tier, ReelPlay.SND_PREROLL_S)  # warstwa wielkości wygranej (zestaw v3)
+				sfx.play("reel_win_tier_%d" % p.tier, ReelPlay.SND_PREROLL_S)  # wygrana linia mała/średnia/duża (v4)
 				_imp.append(Vector4(float(sh["t0"]), [4.0, 4.0, 5.0, 6.0][p.tier], 0.30, 0.0))
 		&"total":
 			if p == null:
 				return
-			if p.tier >= 1 and not p.bonus_entry:
-				sfx.play("reel_payout")  # wypłata: żetony/kości (dźwięk v2, 21.12.2026)
+			if p.tier >= 1 and not p.bonus_entry and Settings.reduce_motion:
+				sfx.play(SND_COUNT)  # bez lotu żetonów – jedno doliczenie; z lotem tyka każdy żeton (_fly)
 			if p.tier >= 2 and not p.big_shot and not ReelWinFx.owns(p):
 				_imp.append(Vector4(p.tw0, 6.0, 0.36, 0.0))
 				_spawn_sparks(p, SPARKS_T2, p.tw0 + 0.04, LINTEL, 0.6)
@@ -367,9 +376,12 @@ func _build_tokens(p: ReelPlay) -> void:
 
 
 func _fly(t: float) -> void:
+	var loud := grid.play() == null or not grid.play().bonus_entry  # wejście w bonus: gra tylko Wielki Strzał
 	for tk in _tokens:
 		if not bool(tk["done"]) and t >= float(tk["ta"]):
 			tk["done"] = true
+			if loud:
+				sfx.play(SND_COUNT, 0.0, 1.0 + TICK_PITCH * (int(tk["k"]) % 4))  # doliczenie do licznika
 			var res := str(tk["res"])
 			if res == "sand":
 				niche.release_ticks(int(tk["share"]))

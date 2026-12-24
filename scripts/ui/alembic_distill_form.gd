@@ -1,6 +1,6 @@
-# AlembicDistillForm – PROPOZYCJA (23.12.2026): jeden z dwóch druków przy odbiorze naczynia (wygląd i stempel –
-# SurvivorForm). `take` – ODBIERZ: na zdjęciu kamień, który gracz ma, pod tytułem co i ile. `more` – DESTYLUJ DALEJ:
-# na zdjęciu wielki bęben, pod tytułem duża szansa i kamień o poziom wyższy, niżej wprost, co przepada przy porażce.
+# AlembicDistillForm – jeden z dwóch druków przy odbiorze naczynia (wygląd i stempel – SurvivorForm; odcisk dopiero po
+# kliknięciu). `take` – ZBIERAM: na zdjęciu kryształ z naczynia, pod tytułem co i ile. `more` – GRAM DALEJ: na zdjęciu
+# wielki bęben, pod tytułem duża szansa i następny kryształ.
 # Dane gotowe od rodzica: opt = {key, no, name, enabled, why_text, gem, line, note, pct}.
 class_name AlembicDistillForm
 extends SurvivorForm
@@ -44,8 +44,7 @@ func _build() -> void:
 
 
 func _gem(key: String, c: Vector2, px: float) -> TextureRect:
-	var native := 28.0 if key == AlembicStore.SOULS else 32.0
-	var s := Vector2.ONE * native * roundf(px / 32.0)
+	var s := Vector2.ONE * px
 	var g := LevelPaper.art(UiAssets.texture(AlembicStore.icon_id(key)), Rect2((c - s * 0.5).round(), s))
 	UiAssets.apply_filter(g, AlembicStore.icon_id(key))
 	return g
@@ -58,7 +57,7 @@ func _desc(_r: Rect2) -> void:
 		var pct := "%d%%" % int(opt["pct"])
 		_put(pct, PCT_PX, Pal.BLOOD, Rect2(BIG.position + Vector2(0, 4), BIG.size))
 		x = roundf(_text_w(DocFont.BOLD, pct, PCT_PX)) + 14.0
-		var c := BIG.position + Vector2(x + NEXT_ICON * 0.5, BIG.size.y * 0.5 - 6.0)  # nad wierszem straty
+		var c := BIG.position + Vector2(x + NEXT_ICON * 0.5, BIG.size.y * 0.5 - 6.0)  # nad wierszem opisu
 		_sheet.add_child(_gem(str(opt["gem"]), c, NEXT_ICON))
 		x += NEXT_ICON + 10.0
 	var px := LINE_PX
@@ -66,8 +65,8 @@ func _desc(_r: Rect2) -> void:
 		px -= 1
 	_put(line, px, Pal.INK, Rect2(BIG.position + Vector2(x, 3), BIG.size - Vector2(x, 0)))
 	var note := str(opt["note"])
-	var l := LevelPaper.body(note, Pal.BLOOD if _more() else Pal.SCAB_DEEP, NOTE)
-	_fit(l, note, NOTE_PX, 15, _more(), NOTE.size)
+	var l := LevelPaper.body(note, Pal.SCAB_DEEP, NOTE)
+	_fit(l, note, NOTE_PX, 15, false, NOTE.size)
 	_sheet.add_child(l)
 
 

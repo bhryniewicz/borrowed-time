@@ -7,9 +7,8 @@ Papier i brzegi z firm_sheet (te same druki firmy), bez tekstów – napisy rysu
   share_v1_card.png           600×420   karta-druk wskazanego kamienia (pole ikony, kreski działów, pole pieczątki)
   share_v1_quote.png          470×170   kwit z bieżącym kursem
   share_tape.png           1640×104  taśma dalekopisu – minimapa
-  share_stamp_{en,pl}.png  236×62    odcisk APPROVED / ZATWIERDZONO
 
-Uruchom: python3 art/v3/gen_share_track_v1.py [sheet slip card quote tape stamp]
+Uruchom: python3 art/v3/gen_share_track_v1.py [sheet slip card quote tape]
 """
 import sys
 from pathlib import Path
@@ -19,7 +18,6 @@ from PIL import Image, ImageDraw
 
 import firm_sheet as fs
 import gen_level_orders as lo
-import gen_undevil_stamp as us
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets/ui/share_track"
@@ -27,7 +25,6 @@ SHEET, SLIP, CARD, QUOTE, TAPE = (1180, 760), (160, 224), (600, 420), (470, 170)
 CELL = 8  # kratka milimetrowa (ShareTrackChartV1.GRID = 5 kratek)
 CARD_ICON = (36, 72, 196, 232)  # ShareTrackCardV1.ICON
 CARD_FIELD = (330, 296, 570, 372)  # ShareTrackCardV1.STAMP
-STAMP = (236, 62)
 
 
 def save(img, name):
@@ -102,16 +99,7 @@ def tape():
     save(Image.fromarray((a * 255 + 0.5).astype(np.uint8), "RGBA"), "share_tape")
 
 
-def stamp():
-    w, h = STAMP
-    for loc, word in (("en", "APPROVED"), ("pl", "ZATWIERDZONO")):
-        us.sign_mask = lambda cw, ch, box, t=word: us._text(t, "BlackOpsOne-Regular.ttf", box, cw, ch, 24)
-        rgb, a = us.imprint(w, h, (3, 3, w - 3, h - 3), True, 83, us.INK, 0.45)
-        save(Image.fromarray((np.clip(np.dstack([rgb, a]), 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA"),
-             f"share_stamp_{loc}")
-
-
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for n in sys.argv[1:] or ["sheet", "slip", "card", "quote", "tape", "stamp"]:
+    for n in sys.argv[1:] or ["sheet", "slip", "card", "quote", "tape"]:
         globals()[n]()

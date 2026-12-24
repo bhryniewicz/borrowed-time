@@ -88,6 +88,8 @@ func _enter_tree() -> void:
 
 func _exit_tree() -> void:
 	_live.erase(self)
+	if _screen != null:
+		AudioHub.set_tab_bed("")
 
 
 ## Czy jakakolwiek zakładka-ekran (MACHINES/SHOP/ALEMBIC) jest otwarta. Zakładki nie emitują `screen_opened`
@@ -143,6 +145,7 @@ func open(id: StringName, args := {}) -> void:
 	_layer.add_child(node)
 	_screen = node
 	open_tab = id
+	AudioHub.set_tab_bed(String(id))  # tło zakładki, muzyka gry cichnie (audio.json → tab_beds)
 	refresh()
 	tab_opened.emit(id)
 
@@ -170,6 +173,7 @@ func _free_screen() -> void:
 		if is_instance_valid(_screen) and not _screen.is_queued_for_deletion():
 			_screen.queue_free()
 		_screen = null
+		AudioHub.set_tab_bed("")
 	open_tab = &""
 
 

@@ -47,9 +47,8 @@ const STAMP_PAD := 7.0
 const STAMP_DEG := -5.0
 const GHOST_A := 0.16
 const GHOST_HOT_A := 0.45
-const WHY_PX := 28
-const WHY_MIN_PX := 16
-const WHY_PAD := Vector2(14, 12)
+const WHY_PX := 24
+const WHY_MIN_PX := 13
 const TOOL := Vector2(170, 234)
 const TOOL_FOOT := 26.0
 const TOOL_DROP := 230.0
@@ -433,34 +432,24 @@ func _add_print(a: float) -> void:
 	_sheet.add_child(_print)
 
 
-## Czerwony odcisk z powodem w podwójnej ramce (jak na druku losu Ocalonego).
+## Odcisk skreślenia w polu pieczątki, powód dopisany nad nim pismem maszynowym.
 func _why_mark(text: String) -> void:
-	var r := FIELD.grow(-STAMP_PAD)
-	var mark := Control.new()
+	var mark := LevelPaper.stamp(FIELD.grow(-STAMP_PAD), STAMP_DEG, &"stamp_denied")
 	mark.name = "Why"
-	mark.position = r.position
-	mark.size = r.size
-	mark.pivot_offset = r.size * 0.5
-	mark.rotation_degrees = STAMP_DEG
 	mark.mouse_filter = Control.MOUSE_FILTER_STOP
 	mark.mouse_default_cursor_shape = Control.CURSOR_FORBIDDEN
 	mark.gui_input.connect(func(ev: InputEvent) -> void:
 		var mb := ev as InputEventMouseButton
 		if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
 			LevelPaper.jolt(mark))
-	mark.draw.connect(func() -> void:
-		for line: Array in [[1.5, 3.0], [6.0, 1.0]]:  # wygładzone – ramka stoi krzywo
-			var q := Rect2(Vector2.ZERO, mark.size).grow(-float(line[0]))
-			mark.draw_polyline(PackedVector2Array([q.position, Vector2(q.end.x, q.position.y), q.end,
-				Vector2(q.position.x, q.end.y), q.position, q.position + Vector2(2, 0)]), Pal.BLOOD, line[1], true))
+	_sheet.add_child(mark)
 	var s := text.to_upper()
-	var l := LevelPaper.body(s, Pal.BLOOD, Rect2(WHY_PAD, r.size - WHY_PAD * 2.0))
+	var px := WHY_PX
+	while px > WHY_MIN_PX and _text_w(s, px) > FIELD.size.x:
+		px -= 1
+	var l := _put(s, px, true, Pal.BLOOD, Rect2(FIELD.position.x, FOOT_Y, FIELD.size.x, 26))
 	l.name = "WhyText"
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_fit(l, s, WHY_PX, WHY_MIN_PX, true)
-	mark.add_child(l)
-	_sheet.add_child(mark)
 
 
 func _set_hot(on: bool) -> void:

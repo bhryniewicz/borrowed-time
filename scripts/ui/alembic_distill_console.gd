@@ -1,6 +1,6 @@
-# AlembicDistillConsole – PROPOZYCJA (23.12.2026), wariant B: pulpit pod wielkim bębnem. Wysuwa się spod belki na
-# miejsce liczników i ma dwa klawisze: „ODBIERZ: <kamień>” i „DALEJ · <szansa>%”. Klik, klawisze 1 / 2 albo strzałki i
-# zatwierdzenie. Sam wygląd i wybór – decyzję wykonuje rodzic (`chosen`).
+# AlembicDistillConsole – pulpit pod wielkim bębnem destylacji (AlembicDistillFlow). Wysuwa się spod belki na
+# miejsce liczników i ma dwa klawisze: „ZBIERAM: <kryształ ×n>” i „DALEJ · <szansa>%”. Klik, klawisze 1 / 2 albo
+# strzałki i zatwierdzenie. Sam wygląd i wybór – decyzję wykonuje rodzic (`chosen`).
 class_name AlembicDistillConsole
 extends Control
 
@@ -46,10 +46,9 @@ func setup(panel_x: float) -> void:
 		_keys.append(key)
 
 
-## `more_text` puste = nie ma już czego destylować (najwyższy kamień): klawisz zgaszony z napisem `none_text`.
-func open(take_text: String, more_text: String, none_text: String) -> void:
-	_keys[0].fill(take_text, true)
-	_keys[1].fill(more_text if more_text != "" else none_text, more_text != "")
+func open(take_text: String, more_text: String) -> void:
+	_keys[0].fill(take_text)
+	_keys[1].fill(more_text)
 	_busy = false
 	_open = true
 	visible = true
@@ -59,6 +58,12 @@ func open(take_text: String, more_text: String, none_text: String) -> void:
 
 func close() -> void:
 	_open = false
+
+
+## Zatwierdzenie wskazanego klawisza.
+func accept() -> void:
+	if _open and not _busy and _cursor >= 0:
+		_keys[_cursor].press()
 
 
 func key_node(id: String) -> Control:
@@ -97,9 +102,9 @@ func _unhandled_input(e: InputEvent) -> void:
 	if k != null and k.pressed and not k.echo and k.keycode in [KEY_1, KEY_2]:
 		_keys[k.keycode - KEY_1].press()
 	elif e.is_action_pressed(&"ui_down") or e.is_action_pressed(&"ui_up"):
-		_point(1 if e.is_action_pressed(&"ui_down") and _keys[1].on else 0)
+		_point(1 if e.is_action_pressed(&"ui_down") else 0)
 	elif e.is_action_pressed(&"ui_accept") and _cursor >= 0:
-		_keys[_cursor].press()
+		accept()
 	else:
 		return
 	get_viewport().set_input_as_handled()
@@ -113,10 +118,9 @@ class Pad:
 
 	const ROOM := 268.0
 
-	var on := true
 	var lit := false:
 		set(v):
-			lit = v and on
+			lit = v
 			_look()
 
 	var _id := ""
@@ -135,37 +139,31 @@ class Pad:
 		add_child(_face)
 		_art = LevelPaper.art(UiAssets.texture(art), Rect2(Vector2.ZERO, size))
 		_face.add_child(_art)
-		_text = AlembicDistillLadder._label("", 24, Pal.BONE, Rect2(Vector2.ZERO, size))
+		_text = AlembicDistillBoard.label("", 24, Pal.BONE, Rect2(Vector2.ZERO, size))
 		_text.add_theme_color_override(&"font_shadow_color", Pal.INK)
 		_text.add_theme_constant_override(&"shadow_offset_x", 2)
 		_text.add_theme_constant_override(&"shadow_offset_y", 2)
 		_face.add_child(_text)
 		mouse_entered.connect(func() -> void:
-			if on:
-				AudioHub.play("ui_hover")
+			AudioHub.play("ui_hover")
 			pointed.emit(self))
 		mouse_exited.connect(func() -> void: lit = false)
 
-	func fill(s: String, enabled: bool) -> void:
-		on = enabled
+	func fill(s: String) -> void:
 		_text.text = s
 		var f := _text.get_theme_font(&"font")
 		var fits := f.get_string_size(s.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x <= ROOM
 		_text.add_theme_font_size_override(&"font_size", 24 if fits else 16)
-		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if on else Control.CURSOR_FORBIDDEN
+		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		_look()
 
 	func _look() -> void:
 		if _art == null:
 			return
-		_art.modulate = (Color(1.45, 1.45, 1.45) if lit else Color.WHITE) if on else LevelPaper.shade(0.55)
-		var ink := Pal.BONE if lit else Pal.BONE_SHADE
-		_text.add_theme_color_override(&"font_color", ink if on else Pal.FLESH_DARK)
+		_art.modulate = Color(1.45, 1.45, 1.45) if lit else Color.WHITE
+		_text.add_theme_color_override(&"font_color", Pal.BONE if lit else Pal.BONE_SHADE)
 
 	func press() -> void:
-		if not on:
-			AudioHub.play("ui_error")
-			return
 		_down = 0.16
 		_face.position.y = AlembicDistillConsole.PRESS_PX
 		pressed.emit(_id)

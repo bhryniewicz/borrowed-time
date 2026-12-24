@@ -1,5 +1,5 @@
 // STEMPEL NA ŚRODKU EKRANU (24.12.2026): żelazny stempel wali w środek kadru, wstrząs, rozprysk tuszu i kurz. Bez odcisku –
-// ten rysuje gra (assets/ui/stamp/controller_stamp_<język>.png), dlatego taśma jest wspólna dla języków i wersji A/B.
+// ten rysuje gra (assets/ui/stamp/stamp_control.png), dlatego taśma jest wspólna dla języków i wersji A/B.
 // Oś w klatkach 60/s, HIT = uderzenie. Obrazy: 0…TIMES-1 – taśma, ostatnia – ostra klatka uderzenia.
 import * as THREE from 'three';
 import { rng, fbm } from '../transitions/common.js';

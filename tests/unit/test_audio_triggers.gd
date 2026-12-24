@@ -130,6 +130,63 @@ func test_alembic_bubble_follows_the_screen() -> void:
 	GameAPI.end_life(&"test")
 
 
+# --- tla zakladek (24.12.2026): jedno tlo na ekranie, muzyka gry znika ---------------------------------------
+
+func test_tab_beds_point_at_loops() -> void:
+	var loops: Dictionary = (DB.audio["tab_beds"] as Dictionary)["loops"]
+	for tab: StringName in PanelTabs.SCREENS:
+		var id := str(loops.get(String(tab), ""))
+		assert_true((DB.audio["sounds"] as Dictionary).has(id), "zakladka %s ma tlo" % tab)
+		assert_true((DB.audio["loop_triggers"] as Dictionary).has(id), "tlo %s ma odtwarzacz petli" % id)
+		var s := load(str(DB.audio["sounds"][id]["file"])) as AudioStreamWAV
+		assert_eq(s.loop_mode, AudioStreamWAV.LOOP_FORWARD, "%s zapetlony w imporcie" % id)
+
+
+func test_tab_bed_replaces_game_music() -> void:
+	const FORGE := "forge_bed_loop"
+	const WHISPER := "whisper_bed_loop"
+	hub.play_music("cellar_loop")
+	AudioHub.set_tab_bed("machines")
+	assert_true(hub.is_loop_playing(FORGE), "MASZYNY – kuznia")
+	for i in 40:
+		hub._process(0.02)
+	assert_eq(hub.music_duck(), 0.0, "muzyka gry wyciszona do zera")
+	assert_eq((hub.get(&"_music") as AudioStreamPlayer).volume_db, AudioHub.MUTE_DB)
+	assert_eq(hub.music_id, "cellar_loop", "muzyka gra dalej pod spodem")
+	AudioHub.set_tab_bed("")
+	AudioHub.set_tab_bed("shop")  # przelaczenie zakladki w jednej klatce (PanelTabs.open)
+	assert_false(hub.is_loop_playing(FORGE), "poprzednie tlo cichnie")
+	assert_true(hub.is_loop_playing(WHISPER), "SKLEP – szepty")
+	hub._process(0.02)
+	assert_eq(hub.music_duck(), 0.0, "przelaczenie nie wpuszcza muzyki")
+	EventBus.emit(&"menu_opened", {})
+	assert_false(hub.is_loop_playing(WHISPER), "menu – cisza")
+	EventBus.emit(&"menu_closed", {})
+	assert_true(hub.is_loop_playing(WHISPER), "powrot z menu")
+	AudioHub.set_tab_bed("")
+	assert_false(hub.is_loop_playing(WHISPER), "wyjscie – tlo cichnie")
+	for i in 40:
+		hub._process(0.02)
+	assert_eq(hub.music_duck(), 1.0, "muzyka wraca")
+	var target := float(DB.audio["music"]["cellar_loop"]["volume_db"])
+	assert_almost_eq((hub.get(&"_music") as AudioStreamPlayer).volume_db, target, 0.01)
+	EventBus.emit(&"menu_closed", {})
+	assert_false(hub.is_loop_playing(WHISPER), "bez zakladki tlo nie wraca")
+
+
+func test_alembic_tab_mutes_music_and_keeps_bubble() -> void:
+	AudioHub.set_tab_bed("alembic")
+	assert_true(hub.is_loop_playing("alembic_bubble_loop"))
+	var n := hub.played
+	AudioHub.set_loop("alembic_bubble_loop", true)  # AlembicTabScreen prosi o to samo
+	assert_eq(hub.played, n, "bulgot nie dubluje sie")
+	for i in 40:
+		hub._process(0.02)
+	assert_eq(hub.music_duck(), 0.0, "w Alembiku tylko bulgot")
+	AudioHub.set_tab_bed("")
+	assert_false(hub.is_loop_playing("alembic_bubble_loop"))
+
+
 # --- Q-226: petla alarmu (osobny odtwarzacz poza pula) ------------------------------------------------------
 
 func _loop_hub() -> AudioHub:

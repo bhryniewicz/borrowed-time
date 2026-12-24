@@ -1,4 +1,4 @@
-# Zmiana bohatera z three.js (makieta 24.12.2026)
+# Zmiana bohatera z three.js (24.12.2026, w grze na ekranie wyboru postaci)
 
 three.js działa tu tylko jako aparat: renderuje klatki poza grą. Gra dostaje WebP/PNG i shader Godota.
 Po jednym przejściu na wchodzącą postać, 49 klatek przy 60 kl./s (0,82 s):
@@ -14,9 +14,11 @@ Ilustracji NIE ma w klatkach: maska mówi, gdzie widać starą i nową, a macier
 1. `THREE_DIR=<katalog pakietu three>` (albo `npm install three` tutaj), potrzebny Playwright z Chromium.
 2. `node render.mjs condemned --out=DIR/condemned` (`--frames=0,18,30 --samples=4` = próba); wszystko: `sh run_all.sh DIR`.
 3. `python3 pack.py DIR` → `assets/anim/char_enter_3d/`, potem `godot --headless --import`.
-   Import: taśma stratna 0,9; `_mask` i `_path` bezstratne z `fix_alpha_border=false` (to dane, nie obraz).
+   Import: taśma i `_mask` jako VRAM Compressed (`compress/mode=2`, BC1, bez mipmap) – cała postać to ok. 25–32 MB
+   pamięci karty zamiast 150; `_id` i `_path` bezstratne z `fix_alpha_border=false` (to dane, nie obraz).
 
 `aparat.js` – kamera, światła, maski, pękanie, lot odłamków. `kit.js` – szum, materiały, próbkowanie
-(własna kopia z przejść ekranów). 
-`HIT` w skrypcie = `hit_frame` we wpisach `char_enter_3d_*` w `data/assets.json`. W grze: `scripts/ui/char_enter_3d.gd`,
-sonda `tests/scenes/char_enter_3d_probe.tscn`.
+(własna kopia z przejść ekranów). `kolory.py` – sprowadzenie klatek do palety: rampy z tokenów i barw zmierzonych na
+ilustracjach postaci, jasność nie wyższa niż ilustracji.
+`HIT` w skrypcie = `hit_frame` we wpisach `char_enter_3d_*` w `data/assets.json`. W grze: `scripts/ui/char_enter_3d.gd`
+(węzeł w `char_art_stage.gd`), film: `tests/scenes/character_select_probe.tscn -- --tour=…`.

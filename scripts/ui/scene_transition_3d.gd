@@ -42,6 +42,8 @@ const HIT_FLASH := 0.16
 const SHAKE_S := 0.3
 ## Taśma pokazuje ruch z części klatki (migawka three.js) – tyle samo rozmywa się ekran na kartce.
 const SHUTTER := 0.6
+## Pędzel, którym malowany jest ekran leżący na kartce (px ekranu 1920) – miniatura ma być plamą, nie drukiem.
+const BRUSH_PX := {STAMP: 11.0, LIFT: 7.0}
 ## Wiersze danych na klatkę i liczby w wierszu (office.js, pack.py).
 const PATH_SUB := 4
 const PATH_W := 12
@@ -366,6 +368,7 @@ func _material(kind: StringName) -> ShaderMaterial:
 	var cols := float(e.get("columns", 1))
 	mat.set_shader_parameter(&"frame_px", Vector2(UiAssets.frame_size(ids.values()[0])))
 	if kind != GATE:
+		mat.set_shader_parameter(&"brush_px", float(BRUSH_PX[kind]))
 		mat.set_shader_parameter(&"still_count", UiAssets.frame_size(ids[&"still_tex"]).y / 1080.0)
 	mat.set_shader_parameter(&"grid", Vector2(cols, ceilf(float(e.get("frames", 1)) / cols)))
 	_mats[kind] = mat

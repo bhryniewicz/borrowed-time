@@ -44,3 +44,15 @@ automatu). Rozstrzygnięcie gra warstwami: `machine_<def>_hit` (podpis Maszyny, 
 Reszta: `machine_<def>_work` (start cyklu), `alembic_win_1/2/3`, `alembic_land`, `alembic_ready`, `helper_recruit`,
 `streak_up`, `backfire`, `choir_income`, `card_r7`. `alarm_enter` – jedno tyknięcie zegara, gdy timer robi się
 czerwony (`alarm_started`, próg `hourglass.alarm_threshold_s`); tykania w pętli nie ma.
+
+## Tła zakładek, wygrywające linie v4, wielki bęben (24.12.2026)
+
+Robocze, nikt ich jeszcze nie odsłuchał.
+- `python3 tools/audio/gen_bed_sfx.py` → `bed/forge_bed_loop.wav` (MASZYNY: kuźnia w oddali, 10 s) i
+  `bed/whisper_bed_loop.wav` (SKLEP: szepty bez słów, 12 s). Pętle bez szwu z konstrukcji (warstwy okresowe), w
+  imporcie `edit/loop_mode=2`. Mapa zakładka → pętla: `data/audio.json → tab_beds`; na czas zakładki z tłem muzyka gry
+  cichnie do zera (`AudioHub.set_tab_bed`, woła `PanelTabs`). Alembik: `ui/alembic_bubble_loop.wav` (szew poprawiony).
+- `python3 tools/audio/gen_win_sfx.py` → `v4/`: wygrana linia mała / średnia / duża (`reel_win_tier_1/2/3`, wpisy
+  `…_v3` – klucze bez zmian), kolejna linia (`reel_line_step`), doliczenie do licznika (`reel_count_tick`), wielki
+  strzał (`reel_big_shot`), wielki bęben bonusu (`reel_drum_spin`, `reel_drum_stop`). Czasy zgrania – w docstringu.
+  Bez wpisu zostały: `v3/reel_win_tier_2.wav`, `v3/reel_win_tier_3.wav`, `v3/reel_big_shot.wav`.

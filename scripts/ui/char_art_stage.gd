@@ -1,19 +1,18 @@
-# CharArtStage – ilustracja postaci na cały ekran (`char_screen_<id>`, 1920×1080, filtr liniowy). Zmiana postaci:
-# nowa jest malowana na starej pociągnięciami w stronę wyboru, pędzlem i kolorem postaci (CharEnterFx,
-# shaders/char_enter_stage.gdshader); „Ogranicz ruch” – zwykłe przenikanie FADE_S
-# (shaders/char_fog_transition.gdshader). Tylko wygląd. Nic się nie kolejkuje: przerwane malowanie jest od razu gotowe
-# i następne rusza na nim (przerwane na samym początku – na poprzedniej ilustracji). CharEnterFx.alive – powolny oddech
-# kadru (±1 %, postać odrobinę mocniej niż tło) i nakładka mgły,
-# żaru i migotania ognia (shaders/char_enter_alive.gdshader).
+# CharArtStage – ilustracja postaci na cały ekran (`char_screen_<id>`, 1920×1080, filtr liniowy). Zmiana postaci
+# (24.12.2026): trójwymiarowy przedmiot wchodzącej postaci zabiera starą ilustrację i odsłania nową (CharEnter3D);
+# „Ogranicz ruch” albo brak taśmy na czas – zwykłe przenikanie FADE_S (shaders/char_fog_transition.gdshader), pierwsze
+# wejście – obraz wyłania się z czerni przez FIRST_S. Tylko wygląd. Nic się nie kolejkuje: następna zmiana rusza od
+# razu; przerwana przed uderzeniem – na poprzedniej ilustracji, po nim – na nowej.
+# CharEnterFx.alive – powolny oddech kadru (±1 %, postać odrobinę mocniej niż tło) i nakładka mgły, żaru i migotania
+# ognia (shaders/char_enter_alive.gdshader).
 # Przy zmianie postaci pył i mgłę niesie podmuch w stronę ruchu, a kolor żaru przechodzi płynnie.
-# `push_in` – dojazd kadru przy zatwierdzeniu.
+# `push_in` – dojazd kadru przy zatwierdzeniu. `prepare` – taśmy postaci, które można teraz wybrać.
 class_name CharArtStage
 extends TextureRect
 
 signal swapped  # połowa przenikania („Ogranicz ruch”) – moment podmiany sztandaru; bez animacji – od razu
 
 const SHADER := preload("res://shaders/char_fog_transition.gdshader")
-const ENTER_SHADER := preload("res://shaders/char_enter_stage.gdshader")
 const ALIVE_SHADER := preload("res://shaders/char_enter_alive.gdshader")
 const BREATH_S := 7.0
 const BREATH_MID := 1.011  # kadr oddycha w 1,001…1,021 – brzeg ilustracji nigdy nie wchodzi w ekran
@@ -21,14 +20,14 @@ const BREATH_AMP := 0.01
 const FIGURE_BREATH := 0.008
 const PUSH_IN := 0.07
 const FADE_S := 0.2
+const FIRST_S := 0.45
 const WIND := 0.55  # podmuch przy zmianie postaci (wysokości ekranu / s)
 const WIND_DROP := 3.2  # jak szybko słabnie (1/s)
 const EMBER_S := 0.45  # czas przejścia koloru żaru
 const ART_PREFIX := "char_screen_"
 
 var _mat: ShaderMaterial
-var _fade_mat: ShaderMaterial
-var _enter_mat: ShaderMaterial
+var _fx: CharEnter3D
 var _alive_rect: ColorRect
 var _alive_mat: ShaderMaterial
 var _char_id := ""
@@ -38,6 +37,7 @@ var _push := 0.0
 var _push_tw: Tween
 var _tw: Tween
 var _old: Texture2D
+var _old_id := ""
 var _wind := 0.0
 var _wind_x := 0.0
 var _ember := Color.BLACK
@@ -56,10 +56,12 @@ func _init() -> void:
 	_mat.set_shader_parameter(&"ink", Pal.INK)
 	_mat.set_shader_parameter(&"progress", 1.0)
 	material = _mat
-	_fade_mat = _mat
-	_enter_mat = ShaderMaterial.new()
-	_enter_mat.shader = ENTER_SHADER
-	_enter_mat.set_shader_parameter(&"ink", Pal.INK)
+	_fx = CharEnter3D.new()
+	_fx.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_fx.started.connect(_on_fx_started)
+	_fx.hit.connect(func(_id: String) -> void: swapped.emit())
+	_fx.missed.connect(func(_id: String) -> void: _fade(FADE_S))
+	add_child(_fx)
 
 
 static func art_id(char_id: String) -> StringName:
@@ -71,38 +73,57 @@ static func duration() -> float:
 	return CharEnterFx.DURATION if CharEnterFx.cuts() else FADE_S
 
 
-## Pokazuje ilustrację postaci `char_id`. `animate` – maluje ją na obecnej (albo na czerni, gdy nic nie było);
-## `dir` – strona wyboru: 1 następna (farba z prawej), -1 poprzednia (z lewej).
+## Taśmy przejść postaci, które można wybrać następnym ruchem; pozostałe są zwalniane z pamięci.
+func prepare(ids: PackedStringArray) -> void:
+	_fx.want(ids if CharEnterFx.cuts() else PackedStringArray())
+
+
+## Pokazuje ilustrację postaci `char_id`. `animate` – przejście z obecnej (albo z czerni, gdy nic nie było);
+## `dir` – strona wyboru (podmuch pyłu): 1 następna, -1 poprzednia.
 func show_character(char_id: String, animate: bool, dir := 1) -> void:
-	var id := art_id(char_id)
-	var tex := UiAssets.texture(id, Vector2i(1920, 1080))
+	var early := _old != null and busy() and not _fx.past_hit() and _p < 0.5
 	if _tw != null:
 		_tw.kill()
-	var old := texture
-	var cut := CharEnterFx.cuts()
-	if cut and _p < CharEnterFx.KEEP_OLD:
-		old = _old
-	_old = old
-	_use_material(cut, char_id, dir)
-	_mat.set_shader_parameter(&"has_old", old != null)
-	_mat.set_shader_parameter(&"old_tex", old)
-	texture = tex
+	if not early:
+		_old = texture
+		_old_id = _char_id
+	texture = UiAssets.texture(art_id(char_id), Vector2i(1920, 1080))
+	_mat.set_shader_parameter(&"has_old", _old != null)
+	_mat.set_shader_parameter(&"old_tex", _old)
 	_update_alive_art(char_id)
 	if not animate:
+		_fx.stop()
 		_set_progress(1.0)
+		_mat.set_shader_parameter(&"fig", CharEnterFx.figure(char_id))
 		swapped.emit()
 		return
-	_set_progress(0.0)
 	_wind = -WIND * dir
-	var d := duration()
-	_tw = create_tween()
-	_tw.tween_method(_set_progress, 0.0, 0.5, d * 0.5)
-	_tw.tween_callback(func() -> void: swapped.emit())
-	_tw.tween_method(_set_progress, 0.5, 1.0, d * 0.5)
+	if _old == null or not CharEnterFx.cuts():
+		_fx.stop()
+		_fade(FADE_S if _old != null or not CharEnterFx.cuts() else FIRST_S)
+		return
+	_set_progress(0.0)
+	_mat.set_shader_parameter(&"fig", CharEnterFx.figure(_old_id))
+	_fx.play(char_id, _old, texture, CharEnterFx.figure(_old_id), CharEnterFx.figure(char_id))
 
 
 func busy() -> bool:
-	return _tw != null and _tw.is_running()
+	return _fx.active() or (_tw != null and _tw.is_running())
+
+
+## Taśma gra na wierzchu – pod nią leży już nowa ilustracja.
+func _on_fx_started() -> void:
+	_mat.set_shader_parameter(&"progress", 1.0)
+	_mat.set_shader_parameter(&"fig", CharEnterFx.figure(_char_id))
+
+
+func _fade(s: float) -> void:
+	_set_progress(0.0)
+	_mat.set_shader_parameter(&"fig", CharEnterFx.figure(_char_id))
+	_tw = create_tween()
+	_tw.tween_method(_set_progress, 0.0, 0.5, s * 0.5)
+	_tw.tween_callback(func() -> void: swapped.emit())
+	_tw.tween_method(_set_progress, 0.5, 1.0, s * 0.5)
 
 
 ## Dojazd kadru w głąb (zatwierdzenie postaci).
@@ -119,18 +140,6 @@ func reset_push() -> void:
 	_push = 0.0
 
 
-func _use_material(cut: bool, char_id: String, dir: int) -> void:
-	_mat = _enter_mat if cut else _fade_mat
-	material = _mat
-	_mat.set_shader_parameter(&"fig", CharEnterFx.figure(char_id))
-	if not cut:
-		return
-	CharEnterFx.apply_colors(_mat, char_id)
-	_mat.set_shader_parameter(&"new_tex", UiAssets.texture(art_id(char_id), Vector2i(1920, 1080)))
-	_mat.set_shader_parameter(&"mask", CharEnterFx.stage_mask(char_id))
-	CharEnterFx.apply_brush(_mat, char_id, dir)
-
-
 func _process(delta: float) -> void:
 	var on := CharEnterFx.is_alive()
 	if on:
@@ -143,6 +152,9 @@ func _process(delta: float) -> void:
 		breath = FIGURE_BREATH * (0.5 + 0.5 * sin(_clock * TAU / BREATH_S - 0.9))
 	_mat.set_shader_parameter(&"zoom", zoom)
 	_mat.set_shader_parameter(&"breath", breath)
+	_fx.view(zoom, breath)
+	if _fx.active():
+		_p = _fx.progress()
 	if on and _alive_rect == null:
 		_build_alive()
 	if _alive_rect == null:

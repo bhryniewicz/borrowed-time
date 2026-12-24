@@ -24,14 +24,14 @@ function pip(x, k, cx, cy, s, flip = false) {           // 0 pik, 1 kier, 2 karo
 const PIPS = { 2: [[0, -1], [0, 1]], 3: [[0, -1], [0, 0], [0, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]],
   7: [[-1, -1], [1, -1], [0, -0.5], [-1, 0], [1, 0], [-1, 1], [1, 1]], 8: [[-1, -1], [1, -1], [0, -0.5], [-1, 0], [1, 0], [0, 0.5], [-1, 1], [1, 1]],
   9: [[-1, -1], [1, -1], [-1, -0.34], [1, -0.34], [0, 0], [-1, 0.34], [1, 0.34], [-1, 1], [1, 1]] };
-const W = 396, H = 564;
+const W = 396, H = 564, PAPER = '#76606a';
 function grime(x, seed) { const q = rng(seed); fibre(x, W, H, 0.3, seed, 1.4);
   const e = x.createRadialGradient(W / 2, H / 2, H * 0.28, W / 2, H / 2, H * 0.62); e.addColorStop(0, 'rgba(30,18,16,0)'); e.addColorStop(1, 'rgba(22,12,12,.85)');
   x.fillStyle = e; x.fillRect(0, 0, W, H);
   for (let i = 0; i < 5; i++) { const cx = q() * W, cy = q() * H, s = 30 + q() * 90, g = x.createRadialGradient(cx, cy, 0, cx, cy, s);
     g.addColorStop(0, `rgba(48,22,18,${0.12 + q() * 0.22})`); g.addColorStop(1, 'rgba(48,22,18,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); } }
 function face(n, k, seed) { return ctex(canvas(W, H, (x) => {
-  x.fillStyle = '#94806f'; x.fillRect(0, 0, W, H); const ink = k === 1 || k === 2 ? '#6e1719' : '#1b1a1d'; x.fillStyle = x.strokeStyle = ink;
+  x.fillStyle = PAPER; x.fillRect(0, 0, W, H); const ink = k === 1 || k === 2 ? '#6e1719' : '#1b1a1d'; x.fillStyle = x.strokeStyle = ink;
   const lab = { 1: 'A', 11: 'J', 12: 'Q', 13: 'K' }[n] || String(n); x.font = '700 74px Grenze'; x.textAlign = 'center';
   for (const f of [0, 1]) { x.save(); if (f) { x.translate(W, H); x.rotate(Math.PI); } x.fillText(lab, 44, 76); pip(x, k, 44, 112, 20); x.restore(); }
   if (n === 1) { x.lineWidth = 3; for (let i = 0; i < 24; i++) { const a = i / 24 * 6.283; x.beginPath(); x.moveTo(W / 2 + Math.cos(a) * 118, H / 2 + Math.sin(a) * 118);
@@ -40,26 +40,26 @@ function face(n, k, seed) { return ctex(canvas(W, H, (x) => {
     for (const f of [0, 1]) { x.save(); x.beginPath(); x.rect(96, 76, W - 192, H / 2 - 76); if (f) { x.translate(W, H); x.rotate(Math.PI); x.beginPath(); x.rect(96, 76, W - 192, H / 2 - 76); } x.clip();
       x.fillStyle = ink; x.beginPath(); x.moveTo(96, H / 2); x.quadraticCurveTo(110, 235, 160, 215); x.quadraticCurveTo(150, 118, W / 2, 98); x.quadraticCurveTo(W - 150, 118, W - 160, 215); x.quadraticCurveTo(W - 110, 235, W - 96, H / 2); x.fill();
       // kaptur bez twarzy
-      x.fillStyle = '#94806f'; x.beginPath(); x.moveTo(W / 2, 112); x.quadraticCurveTo(W / 2 + 50, 150, W / 2 + 36, 226); x.lineTo(W / 2 - 36, 226); x.quadraticCurveTo(W / 2 - 50, 150, W / 2, 112); x.fill();
+      x.fillStyle = PAPER; x.beginPath(); x.moveTo(W / 2, 112); x.quadraticCurveTo(W / 2 + 50, 150, W / 2 + 36, 226); x.lineTo(W / 2 - 36, 226); x.quadraticCurveTo(W / 2 - 50, 150, W / 2, 112); x.fill();
       x.fillStyle = '#100d0e'; x.beginPath(); x.moveTo(W / 2, 124); x.quadraticCurveTo(W / 2 + 38, 156, W / 2 + 26, 220); x.lineTo(W / 2 - 26, 220); x.quadraticCurveTo(W / 2 - 38, 156, W / 2, 124); x.fill();
-      x.strokeStyle = '#94806f'; x.lineWidth = 3; for (let i = 0; i < 5; i++) { x.beginPath(); x.moveTo(W / 2 - 70 + i * 35, H / 2); x.lineTo(W / 2 - 24 + i * 12, 232); x.stroke(); } x.restore(); } }
+      x.strokeStyle = PAPER; x.lineWidth = 3; for (let i = 0; i < 5; i++) { x.beginPath(); x.moveTo(W / 2 - 70 + i * 35, H / 2); x.lineTo(W / 2 - 24 + i * 12, 232); x.stroke(); } x.restore(); } }
   else for (const [a, b] of PIPS[n]) pip(x, k, W / 2 + a * 74, H / 2 + b * 178, 34, b > 0);
   grime(x, seed); })); }
-const back = () => ctex(canvas(W, H, (x) => { x.fillStyle = '#8d7a6c'; x.fillRect(0, 0, W, H); x.fillStyle = '#1c2a22'; x.fillRect(20, 20, W - 40, H - 40);
-  x.strokeStyle = '#4c6a4e'; x.lineWidth = 3; x.save(); x.beginPath(); x.rect(34, 34, W - 68, H - 68); x.clip();
+const back = () => ctex(canvas(W, H, (x) => { x.fillStyle = '#5c4a4e'; x.fillRect(0, 0, W, H); x.fillStyle = '#1f1b28'; x.fillRect(20, 20, W - 40, H - 40);
+  x.strokeStyle = '#443c58'; x.lineWidth = 3; x.save(); x.beginPath(); x.rect(34, 34, W - 68, H - 68); x.clip();
   for (let i = -20; i < 40; i++) for (const s of [1, -1]) { x.beginPath(); x.moveTo(i * 33, 0); x.lineTo(i * 33 + s * H * 0.7, H); x.stroke(); } x.restore();
-  x.lineWidth = 5; x.strokeRect(34, 34, W - 68, H - 68); x.fillStyle = '#1c2a22'; x.beginPath(); x.ellipse(W / 2, H / 2, 92, 124, 0, 0, 7); x.fill(); x.stroke();
-  x.fillStyle = '#5f845f'; x.beginPath(); x.moveTo(W / 2, H / 2 - 96); x.quadraticCurveTo(W / 2 + 74, H / 2, W / 2, H / 2 + 96); x.quadraticCurveTo(W / 2 - 74, H / 2, W / 2, H / 2 - 96); x.fill();
+  x.lineWidth = 5; x.strokeRect(34, 34, W - 68, H - 68); x.fillStyle = '#1f1b28'; x.beginPath(); x.ellipse(W / 2, H / 2, 92, 124, 0, 0, 7); x.fill(); x.stroke();
+  x.fillStyle = '#6e1719'; x.beginPath(); x.moveTo(W / 2, H / 2 - 96); x.quadraticCurveTo(W / 2 + 74, H / 2, W / 2, H / 2 + 96); x.quadraticCurveTo(W / 2 - 74, H / 2, W / 2, H / 2 - 96); x.fill();
   x.fillStyle = '#12100f'; x.beginPath(); x.ellipse(W / 2, H / 2, 13, 58, 0, 0, 7); x.fill(); grime(x, 91); }));
 
 export async function make() {
-  const R = rig({ exposure: 0.95, keyInt: 3.1, domeInt: 1.5, keyCol: 0xf0ddd0 }), { scene, state } = R, r = rng(23);
+  const R = rig({ exposure: 0.8, keyInt: 2.6, domeInt: 1.5 }), { scene, state } = R, r = rng(23);
   const font = new FontFace('Grenze', 'url(/game/assets/fonts/GrenzeGotisch-Variable.ttf)', { weight: '100 900' }); document.fonts.add(await font.load());
-  scene.environment = envFrom(R.renderer, 0x070807, [[0xc9bcb0, 4, [-9, 11, 9], 9, 5], [PAL.grace, 3, [13, 1, 7], 5, 9]]);
+  scene.environment = envFrom(R.renderer, 0x070807, [[0xb4a8c4, 3, [-9, 11, 9], 9, 5], [0x6b5a8c, 2.4, [13, 1, 7], 5, 9]]);
   scene.environmentIntensity = 0.45;
-  R.point(PAL.grace, 34, 20, [9, 5, 4]);
+  R.point(0x6b5a8c, 30, 20, [9, 5, 4]);
   const mat = (map) => new THREE.MeshStandardMaterial({ map, roughness: 0.78, metalness: 0 });
-  const backM = mat(back()), rim = new THREE.MeshStandardMaterial({ color: 0x5d4d43, roughness: 0.95 });
+  const backM = mat(back()), rim = new THREE.MeshStandardMaterial({ color: 0x43363c, roughness: 0.95 });
   const faces = [[1, 0], [12, 1], [7, 3], [13, 0], [9, 2], [5, 0], [11, 3], [3, 1], [8, 0], [1, 1], [2, 2], [13, 1]].map(([n, k], i) => mat(face(n, k, 50 + i)));
   // karta lekko wygięta; z = lico, tył osobną siatką
   const flat = (geo) => { const p = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < p.count; i++) { uv.setXY(i, p.getX(i) / CW + 0.5, p.getY(i) / CH + 0.5); } return geo; };
@@ -85,7 +85,7 @@ export async function make() {
     const d = c.p.clone().sub(V(5, -3, 0)), L = d.length() || 1; c.o0 = 25 + c.p.distanceTo(V(2.2, 0, 0)) * 0.42 - (c.z0 > 0.5 ? 1.5 : 0) + c.r * 1.2; d.multiplyScalar(1 / L);
     c.v = V(-9 - c.r * 15 + d.x * 9, 6 + c.r2 * 13 + d.y * 12, 20 + c.r * 26); c.w = 5 + c.r2 * 9; });
   // --- kości: jedna duża wpada na wierzch, druga mniejsza
-  const bone = new THREE.MeshStandardMaterial({ color: 0x8c7767, roughness: 0.6 }), dot = new THREE.MeshStandardMaterial({ color: 0x3a0b0c, roughness: 0.5 });
+  const bone = new THREE.MeshStandardMaterial({ color: 0x7a5c5e, roughness: 0.6 }), dot = new THREE.MeshStandardMaterial({ color: 0x2a0709, roughness: 0.5 });
   const die = (s) => { const g = new THREE.Group(), e = new THREE.BoxGeometry(1, 1, 1, 10, 10, 10), p = e.attributes.position;
     for (let i = 0; i < p.count; i++) { const v = V(p.getX(i), p.getY(i), p.getZ(i)), c = v.clone().clampScalar(-0.36, 0.36), d = v.clone().sub(c); if (d.length() > 0.14) d.setLength(0.14); v.copy(c).add(d); p.setXYZ(i, v.x, v.y, v.z); }
     e.computeVertexNormals(); const m = new THREE.Mesh(e, bone); m.castShadow = m.receiveShadow = true; g.add(m);
@@ -95,7 +95,7 @@ export async function make() {
     g.scale.setScalar(s); scene.add(g); return g; };
   const dice = [{ g: die(1.9), to: V(2.6, 0.4, 2.3), w: 9, v: V(-6, 7, 38), ax: V(1, 0.6, 0.3).normalize() }, { g: die(1.35), to: V(-1.6, -1.9, 2.1), w: -11, v: V(-16, 3, 33), ax: V(0.4, 1, -0.5).normalize() }];
   const bitG = new THREE.PlaneGeometry(0.16, 0.11);
-  const bits = swarm(scene, bitG, new THREE.MeshStandardMaterial({ color: 0x8c7868, side: THREE.DoubleSide, roughness: 1 }), [...Array(90)].map(() => ({ born: 21 + r() * 9,
+  const bits = swarm(scene, bitG, new THREE.MeshStandardMaterial({ color: 0x7a5c5e, side: THREE.DoubleSide, roughness: 1 }), [...Array(90)].map(() => ({ born: 21 + r() * 9,
     p: V((r() - 0.5) * 18, (r() - 0.5) * 10, 1), v: V(-14 * r(), 4 + 10 * r(), 5 + 22 * r()), axis: axis(r), w: 8 + 14 * r(), g: 16, drag: 1, s: 0.4 + r() * 1.3 })));
 
   return R.api((f) => {

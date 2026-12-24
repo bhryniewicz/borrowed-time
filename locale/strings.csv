@@ -1026,6 +1026,8 @@ UI_SKILL_OVERTIME_STAMP,SHIFT EXTENDED,ZMIANA PRZEDŁUŻONA
 UI_CONTROLLER_DOC,INSPECTION REPORT,PROTOKÓŁ KONTROLI
 UI_DECREE_TITLE,IRREGULARITIES!,NIEPRAWIDŁOWOŚCI!
 UI_DECREE_BODY,"The inspection found that the company is overdoing it. Permitted suffering limits were exceeded, with evident enthusiasm.\nOversight is imposing sanctions. Please select the directive you will comply with.","Kontrola wykazała, że firma przesadza z pracą. Dopuszczalne normy cierpienia przekroczono, i to z wyraźnym zapałem.\nNadzór nakłada sankcje. Proszę wskazać rozporządzenie, do którego się zastosujecie."
+UI_VISIT_TITLE,Irregularities,Nieprawidłowości
+UI_VISIT_LINE,The inspector found violations. Choose the penalty.,Kontroler wykrył uchybienia. Wybierz karę.
 UI_DECREE_NO_FMT,DIRECTIVE 13-{n},ROZPORZĄDZENIE 13-{n}
 UI_DECREE_LOSE,YOU LOSE,TRACISZ
 UI_PERK_PICK_TITLE,Discretionary Bonus,Premia uznaniowa
@@ -1131,16 +1133,13 @@ UI_SHARES_D_COIL_OF_FATE,"Three seats, three endings. The order matters.","Trzy 
 UI_SHARES_D_CIRCLE_9,The last floor. The client refuses to give a name.,Ostatnie piętro. Klient nie chce podać nazwiska.
 UI_DISTILL_TITLE,THE FLASK IS READY,NACZYNIE GOTOWE
 UI_DISTILL_TITLE_AGAIN,IT WORKED. AGAIN?,UDAŁO SIĘ. JESZCZE RAZ?
-UI_DISTILL_SUB,Collect it or risk everything for a better stone.,Odbierz albo zaryzykuj całość o lepszy kamień.
+UI_DISTILL_SUB,Collect the crystal or play on for the next one.,Zbierasz kryształ albo grasz dalej o następny.
 UI_DISTILL_DOC_FMT,DISTILLATION D-{n},DESTYLACJA D-{n}
-UI_DISTILL_TAKE,COLLECT,ODBIERZ
+UI_DISTILL_TAKE,COLLECT,ZBIERAM
 UI_DISTILL_TAKE_NOTE,Goes straight to the stash.,Trafia od razu do magazynu.
-UI_DISTILL_MORE,DISTIL ON,DESTYLUJ DALEJ
-UI_DISTILL_MORE_NOTE_FMT,If it fails you lose: {what}.,Nie uda się – tracisz: {what}.
-UI_DISTILL_TOP,THE BEST STONE,NAJLEPSZY KAMIEŃ
+UI_DISTILL_MORE,PLAY ON,GRAM DALEJ
+UI_DISTILL_MORE_NOTE,That is your chance of getting it.,Taką masz szansę go dostać.
 UI_DISTILL_CHANCE_FMT,CHANCE {n}%,SZANSA {n}%
-UI_DISTILL_LADDER,STAKES,STAWKA
-UI_DISTILL_YOURS,YOURS,MASZ
 UI_DISTILL_LOST,LOST,PRZEPADŁO
-UI_DISTILL_KEY_TAKE_FMT,COLLECT: {what},ODBIERZ: {what}
-UI_DISTILL_KEY_MORE_FMT,GO ON · {n}%,DALEJ · {n}%
+UI_DISTILL_KEY_TAKE_FMT,COLLECT: {what},ZBIERAM: {what}
+UI_DISTILL_KEY_MORE_FMT,PLAY ON · {n}%,DALEJ · {n}%

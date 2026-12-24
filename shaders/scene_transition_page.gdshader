@@ -24,7 +24,11 @@ uniform mat3 warp;
 uniform vec2 shake = vec2(0.0);
 uniform float gain = 1.0;
 
+// Obrazek na kartce malowany jak ilustracje (autor 24.12.2026): im mocniejsze światło sceny, tym szerszy pędzel.
+uniform float brush_px = 0.0;
+
 const int TAPS = 12;
+const int SIDES = 6;
 
 vec3 page(vec2 p) {
 	vec2 sc = mix(cover, vec2(1.0), lit);
@@ -36,6 +40,36 @@ vec3 page(vec2 p) {
 		sum += textureLod(screen_tex, clamp(uv, vec2(0.001), vec2(0.999)), 0.0).rgb;
 	}
 	return sum / float(TAPS);
+}
+
+vec3 page_at(vec2 p, float t) {
+	vec3 h = mix(page_a * vec3(p, 1.0), page_b * vec3(p, 1.0), t);
+	vec2 uv = (h.xy / h.z - 0.5) / mix(cover, vec2(1.0), lit) + 0.5;
+	return textureLod(screen_tex, clamp(uv, vec2(0.001), vec2(0.999)), 0.0).rgb;
+}
+
+// Plamy pędzla (Kuwahara): z sześciu wycinków koła wygrywają gładkie – druk się zlewa, granice plam zostają.
+vec3 painted(vec2 p) {
+	float r = brush_px * smoothstep(0.0, 1.0, lit);
+	vec3 num = vec3(0.0);
+	float den = 0.0;
+	for (int s = 0; s < SIDES; s++) {
+		vec3 m = vec3(0.0);
+		float sq = 0.0;
+		for (int i = 0; i < 8; i++) {
+			float d = r * sqrt((float(i) + 0.5) / 8.0);
+			float a = (float(s) + fract(float(i) * 0.618 + 0.3) * 1.3 - 0.15) * TAU / float(SIDES);
+			vec3 c = page_at(p + vec2(cos(a), sin(a)) * d / vec2(1920.0, 1080.0), fract(float(i) * 0.381966 + 0.2));
+			m += c;
+			sq += dot(c, c);
+		}
+		m /= 8.0;
+		float w = 1.0 / (0.0004 + max(sq / 8.0 - dot(m, m), 0.0));
+		w *= w;
+		num += m * w;
+		den += w;
+	}
+	return num / den;
 }
 
 void fragment() {
@@ -56,5 +90,6 @@ void fragment() {
 	}
 	// zapis stratny: prawie biały = pełny ekran, prawie czarny = zakryty
 	k = clamp((k - 0.012) / 0.976, 0.0, 1.0);
-	COLOR = vec4((s + k * page(p)) * gain, 1.0);
+	vec3 on_page = brush_px * lit > 0.5 ? mix(page(p), painted(p), smoothstep(0.0, 0.35, lit)) : page(p);
+	COLOR = vec4((s + k * on_page) * gain, 1.0);
 }

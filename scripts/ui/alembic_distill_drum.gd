@@ -1,4 +1,4 @@
-# AlembicDistillDrum – PROPOZYCJA (23.12.2026): bębny automatu zamieniają się w JEDEN wielki bęben destylacji. W oknie
+# AlembicDistillDrum – bębny automatu zamieniają się w JEDEN wielki bęben destylacji. W oknie
 # 3×3 stoi jedno wielkie pole: alembik (udało się) albo X (nie udało się); X-ów jest tym więcej, im mniejsza szansa –
 # pas ma FIELDS pól i dokładnie `odds` z nich to alembiki. Pod oknem pasek szansy: 100 kresek po 3 px, zielona = 1%.
 # Bryły z three.js (art/v3/three/alembic_distill/), obrót – shaders/alembic_distill_drum.gdshader. Przebieg: open() →
@@ -14,6 +14,7 @@ signal closed
 enum St { OFF, OPEN, IDLE, SPIN, CLOSE }
 
 const FIELDS := 100
+const NEAR := 14  # najwyżej tyle pól dłużej szuka właściwego pola (przy małej szansie alembik jest rzadki)
 const CENTER := Vector2(259, 405)  # środek okna 3×3 (współrzędne panelu)
 const WINDOW := Rect2(108, 238, 302, 334)
 const VIEW := Vector2(270, 299)
@@ -185,8 +186,10 @@ func spin(win: bool) -> void:
 	_from = _turn
 	var run := -WIND + SPEED * ACC_S * 0.5 + SPEED * CRUISE_S + BRAKE + EDGE
 	var at := ceili(_from + run)
-	while _kind(at) != win:
+	var near := at + NEAR
+	while _kind(at) != win and at < near:
 		at += 1
+	_seq[posmod(at, FIELDS)] = 1 if win else 0  # pole jeszcze poza oknem: przy małej szansie podjeżdża bliżej
 	_to = float(at)
 	state = St.SPIN
 	if Settings.reduce_motion:
@@ -291,6 +294,8 @@ func _grab_columns() -> void:
 	for c in _cols:
 		c.queue_free()
 	_cols.clear()
+	if DisplayServer.get_name() == "headless":
+		return
 	var img := get_viewport().get_texture().get_image()
 	if img == null:
 		return

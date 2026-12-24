@@ -110,7 +110,7 @@ func _field(id: String, key: String, r: Rect2, arrow: bool) -> Field:
 
 
 func _build_stamp() -> void:
-	_imprint = LevelPaper.stamp(QUIT.grow(-STAMP_PAD), STAMP_DEG)  # znak firmy – jeden dla wszystkich języków
+	_imprint = LevelPaper.stamp(QUIT.grow(-STAMP_PAD), STAMP_DEG, &"stamp_abandoned")
 	_imprint.name = "Stamp"
 	_imprint.visible = false
 	_sheet.add_child(_imprint)

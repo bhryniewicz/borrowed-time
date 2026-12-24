@@ -36,6 +36,16 @@ func test_entry_switches_with_set() -> void:
 	assert_null(ReelSfx.entry("reel_win_tier_2"))
 
 
+func test_win_line_set_v4_is_wired() -> void:
+	for id: String in ["reel_win_tier_1", "reel_win_tier_2", "reel_win_tier_3", "reel_big_shot", ReelHud.SND_STEP,
+			ReelHud.SND_COUNT, "reel_drum_spin", "reel_drum_stop"]:
+		var e: Variant = ReelSfx.entry(id)
+		assert_not_null(e, "wpis %s" % id)
+		var file := str((e as Dictionary).get("file", ""))
+		assert_true(file.begins_with("res://assets/sfx/v4/"), "%s z zestawu v4" % id)
+		assert_true(ResourceLoader.exists(file), "plik %s" % file)
+
+
 func test_tease_level_counts_reels_from_left() -> void:
 	var g := ["skull", "key", "soul", "key", "skull", "soul", "blood", "blood", "skull"]
 	assert_eq(ReelSfx.tease_level(g, 0, 3, "skull"), 1)

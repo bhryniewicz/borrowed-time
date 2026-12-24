@@ -1,12 +1,12 @@
 # ControllerVisitFx – wejście „Wizyty kontrolera” (autor 24.12.2026, wersja A w grze): na automacie wypadł kontroler
 # w meloniku. Cały ekran gaśnie razem z prawym panelem, z góry zjeżdżają dwa koguty, żelazny stempel wali w środek
-# i zostawia „KONTROLA” (EN „AUDIT”), nad odciskiem wychyla się kontroler – i od razu wjeżdżają kartki, a odcisk
-# zmniejszony zostaje nad nimi. Do kartek ok. 1,5 s. Poza stemplem żadnych napisów, taśm i znaków.
+# i zostawia odcisk z melonikiem i okularami (`stamp_control`). Widać tylko stempel i dwa koguty (autor 24.12.2026) –
+# żadnych postaci, napisów i znaków. Po ok. 1,5 s odcisk gaśnie, a na jego miejsce wjeżdżają kartki z nagłówkiem.
 # `variant = &"b"` (tylko sonda, porównanie): stempel pada na druk firmy (ControllerForm), który potem wylatuje górą.
 # `flares = false` – bez kogutów i ich światła. „Ogranicz ruch”: bez wstrząsu, kogutów i lotu – odcisk od razu.
 # Użycie: `prepare()` z wyprzedzeniem, `play(bębny, pole)`; na `forms_due` otworzyć kartki na warstwie CARDS_LAYER
 # i zawołać `cards_open()`, po wyborze `dismiss()`. Sam niczego nie losuje i nie decyduje (ControllerVisitFlow).
-# Taśma stempla: art/v3/three/controller/stamp.js; odcisk: art/v3/gen_controller_visit.py.
+# Taśma stempla: art/v3/three/controller/stamp.js; odcisk: art/v3/gen_stamp_signs.py.
 # Dźwięk: `controller_alarm` (start), `controller_sting` (akcent w chwili uderzenia), `stamp_hit`.
 class_name ControllerVisitFx
 extends CanvasLayer
@@ -22,17 +22,15 @@ const HIT_STOP_S := 0.06
 const HIT_F := 14  # klatki taśmy przed uderzeniem
 const TAPE_FPS := 60.0
 const STING_LEAD := 0.57  # tyle przed uderzeniem startuje żądło – jego akcent wypada razem ze stemplem
-const PEEK_AT := 0.86
-const PEEK_S := 0.13
 const T_FORMS := 1.44  # kartki
-const PARK_S := 0.24  # odcisk jedzie nad kartki, kontroler chowa się za ramkę
+const MARK_OUT_S := 0.24  # odcisk gaśnie, robi miejsce nagłówkowi i kartkom
 const OUT_S := SurvivorForms.OUT_S
 const RM_FORMS := 0.9  # „Ogranicz ruch”: tyle stoi odcisk na środku
 const DIM_IN_S := 0.18
 
 const LAYER := 50
 const CARDS_LAYER := LAYER + 1
-const TOP_LAYER := LAYER + 2  # odcisk, kontroler i stempel – nad kartkami
+const TOP_LAYER := LAYER + 2  # odcisk i stempel
 const SYMBOL := "controller"
 const SLAM := &"controller_slam"
 const SLAM_DATA := "res://assets/sprites/v3/controller/controller_slam.json"
@@ -42,18 +40,10 @@ const SLAM_SHADER := preload("res://shaders/premul_clamp.gdshader")
 const STAMP_PX := Vector2(960, 474)  # = MARK w stamp.js
 const STAMP_DEG := -6.0
 const CENTER := Vector2(960, 540)
-const PARK_C := Vector2(960, 106)
-const PARK_K := 0.37
-const PARK_DEG := -3.0
 const FORM_K := 0.68  # wersja B: odcisk w polu druku
 const PAPER_INK := 0.25  # tusz na papierze ciemniejszy niż na czarnym tle
 
 const DIM_A := ChoiceFullscreen.DIM_A
-const PULSES := 2.0
-const PULSE_GROW := 0.16
-const PULSE_S := 0.62
-const FACE_PX := 10.0  # piksel kontrolera nad stemplem
-const FACE_SRC := 3.0  # piksel symbolu w pliku
 const SIREN_PX := 168.0
 const SIREN_X := 112.0  # od lewej i od prawej krawędzi ekranu
 const SIREN_S := 0.8  # obrót
@@ -152,17 +142,7 @@ func play(grid: ReelGrid, cell: int) -> void:
 		_form = ControllerForm.new()
 		_over.add_child(_form)
 		_over.move_child(_form, 0)
-	_start(0.0)
-
-
-## Sam odcisk nad kartkami, bez wejścia (oferta wczytana z zapisu).
-func park() -> void:
-	if active() or DisplayServer.get_name() == "headless":
-		return
-	_start(T_FORMS + PARK_S)
-	for id: StringName in [&"alarm", &"sting", &"hit", &"forms"]:
-		_sent[id] = true
-	cards_open()
+	_start()
 
 
 ## Kartki otwarte na CARDS_LAYER: przyciemnienie przejmuje ich ekran, koguty gasną.
@@ -183,9 +163,9 @@ func stop() -> void:
 	_hide()
 
 
-func _start(at: float) -> void:
+func _start() -> void:
 	_rm = Settings.reduce_motion
-	_t = at
+	_t = 0.0
 	_cards_t = -1.0
 	_out = false
 	_sent.clear()
@@ -259,11 +239,11 @@ func _fade() -> float:
 	return 1.0 - clampf(_out_t / OUT_S, 0.0, 1.0) if _out else 1.0
 
 
-## 0 – odcisk na środku, 1 – nad kartkami.
-func _parked() -> float:
+## 0 – odcisk stoi na środku, 1 – zgasł, ustąpił kartkom.
+func _left() -> float:
 	if _rm:
 		return 1.0 if _t >= RM_FORMS else 0.0
-	return smoothstep(0.0, 1.0, _span(T_FORMS, T_FORMS + PARK_S))
+	return smoothstep(0.0, 1.0, _span(T_FORMS, T_FORMS + MARK_OUT_S))
 
 
 ## Koguty i ich światło: gasną, gdy wjeżdżają kartki.
@@ -307,7 +287,7 @@ func _place_form() -> void:
 	var k := 1.0 if _rm else 1.0 - pow(1.0 - _span(0.12, 0.52), 3.0)
 	var from := _cell_rect().get_center() if _cell >= 0 else _origin() + CENTER
 	var mid := from.lerp(_origin() + CENTER, k)
-	mid.y -= _parked() * (_origin().y + CENTER.y + ControllerForm.SIZE.y)
+	mid.y -= _left() * (_origin().y + CENTER.y + ControllerForm.SIZE.y)
 	_form.scale = Vector2.ONE * lerpf(0.08, 1.0, k)
 	_form.rotation = lerpf(-1.4, 0.0, k)
 	_form.position = mid - ControllerForm.SIZE * 0.5
@@ -322,25 +302,10 @@ func _draw_back() -> void:
 		var under := DIM_A * (1.0 if _rm else clampf(_cards_t / PerkPickScreen.DIM_S, 0.0, 1.0))
 		a = minf(a, 1.0 - (1.0 - DIM_A) / (1.0 - under))
 	_block.draw_rect(Rect2(Vector2.ZERO, _block.size).grow(40.0), Color(Pal.VOID_DEEP, a))
-	if _cell >= 0 and not _rm and _t < T_HIT:
-		_draw_symbol()
 
 
 func _cell_rect() -> Rect2:
 	return _grid.get_global_transform_with_canvas() * _grid.cell_rect(_cell)
-
-
-## Pole kontrolera pulsuje nad przygaszonym automatem, aż spadnie stempel.
-func _draw_symbol() -> void:
-	var r := _cell_rect()
-	var p := 0.5 - 0.5 * cos(minf(_t / PULSE_S, 1.0) * PULSES * TAU)
-	var tex := UiAssets.texture(&"reel_sym_controller", Vector2i(84, 84))
-	_block.draw_texture_rect(_grid.tile(_cell), r, false)
-	_block.draw_rect(r, Color(Pal.VOID, 0.75))
-	_block.draw_rect(r, Color(Pal.SCAB_DARK, 0.8 * p))
-	_block.draw_rect(r.grow(1.0), Color(Pal.ALARM, 0.35 + 0.65 * p), false, 4.0)
-	var s := tex.get_size() * (1.0 + PULSE_GROW * p)
-	_block.draw_texture_rect(tex, Rect2(r.get_center() - s * 0.5, s), false)
 
 
 func _draw_sirens() -> void:
@@ -360,44 +325,21 @@ func _draw_sirens() -> void:
 	_back.draw_set_transform(Vector2.ZERO)
 
 
-## Odcisk i kontroler wychylający się zza jego górnej krawędzi (ten sam przechył).
+## Odcisk na środku ekranu (wersja B: w polu druku).
 func _draw_marks() -> void:
 	if not _rm and _t < T_HIT:
 		return
-	var tex := UiAssets.texture(StringName("controller_stamp_" + _lang()), Vector2i(STAMP_PX))
-	var p := _parked()
-	var at := _origin() + CENTER.lerp(PARK_C, p)
-	var k := lerpf(1.0, PARK_K, p)
-	var deg := lerpf(STAMP_DEG, PARK_DEG, p)
-	var col := Color(Color.WHITE, _fade())
+	var tex := UiAssets.texture(&"stamp_control", Vector2i(STAMP_PX))
+	var at := _origin() + CENTER
+	var k := 1.0
+	var col := Color(Color.WHITE, _fade() * (1.0 - _left()))
 	if _form != null:
 		at = _form.position + ControllerForm.FIELD.get_center()
 		k = FORM_K
-		deg = STAMP_DEG
 		col = Color(Color.WHITE.darkened(PAPER_INK), _form.modulate.a)
-	_marks.draw_set_transform(at, deg_to_rad(deg), Vector2.ONE * k)
+	_marks.draw_set_transform(at, deg_to_rad(STAMP_DEG), Vector2.ONE * k)
 	_marks.draw_texture_rect(tex, Rect2(-STAMP_PX * 0.5, STAMP_PX), false, col)
-	if _form == null:
-		_draw_face(col)
 	_marks.draw_set_transform(Vector2.ZERO)
-
-
-func _draw_face(col: Color) -> void:
-	var up := 1.0 if _rm else _span(PEEK_AT, PEEK_AT + PEEK_S)
-	up = 1.0 - pow(1.0 - up, 3.0)
-	up *= 1.0 - _span(T_FORMS, T_FORMS + 0.1) if not _rm else 1.0 - _parked()
-	if up <= 0.0:
-		return
-	var tex := UiAssets.texture(&"reel_sym_controller", Vector2i(84, 84))
-	var used := Rect2(tex.get_image().get_used_rect())
-	var rows := roundf(used.size.y / FACE_SRC * up)  # całe piksele
-	var src := Rect2(used.position, Vector2(used.size.x, rows * FACE_SRC))
-	var sz := src.size * FACE_PX / FACE_SRC
-	_marks.draw_texture_rect_region(tex, Rect2(Vector2(-sz.x * 0.5, -STAMP_PX.y * 0.5 - sz.y + 8.0), sz), src, col)
-
-
-static func _lang() -> String:
-	return "pl" if TranslationServer.get_locale().begins_with("pl") else "en"
 
 
 ## Klatka taśmy: spadanie, zatrzymanie na ostrej klatce uderzenia, odskok z rozpryskiem tuszu i kurzem.

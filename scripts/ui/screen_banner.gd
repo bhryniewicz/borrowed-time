@@ -125,6 +125,11 @@ func _notification(what: int) -> void:
 		_relayout()
 
 
+## Wysokość samej tkaniny (px ekranu) – oś sztandaru to `position.y` + połowa.
+func cloth_height() -> float:
+	return _cloth_h()
+
+
 func _cloth_h() -> float:
 	return float(_mid.get_height()) * SCALE if _mid != null else 86.0
 

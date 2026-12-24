@@ -2,7 +2,8 @@
 # Mały druk działu inwestycji wysuwa się spod raportu w lewo i zostaje przypięty dwiema zszywkami (`pins` – leżą nad
 # raportem). Na nim notowanie premii (SummaryGambleChart: dwa możliwe wyniki z szansami) i dwa pola:
 #   BIORĘ   – stempel, zszywki puszczają, aneks chowa się pod raport (`closed`), nic więcej się nie zmienia;
-#   STAWIAM – stempel, kurs rusza, na końcu pieczątka WYPŁACONO / UMORZONO (`settled` w chwili uderzenia).
+#   STAWIAM – stempel, kurs rusza, na końcu pieczątka: worek z monetami i obok dopisek „×2” albo pęknięta moneta
+#             (`settled` w chwili uderzenia).
 # Oferta: {stake, win, chance [%]}. Wynik daje `decide(stake: bool) -> {accepted, won}` (ekran: GameAPI
 # gamble_shares) w chwili wyboru – tu nic się nie losuje. Klik w trakcie losowania – od razu wynik.
 class_name SummaryGambleAnnex
@@ -39,6 +40,11 @@ const STAPLE_GAP_S := 0.13
 const THINK_S := 0.28  # od stempla do ruszenia kursu
 const VERDICT_S := 0.3  # od wyniku do pieczątki
 const VERDICT_TILT := -7.0
+const VERDICT := Vector2(300, 150)
+const VERDICT_WON := &"stamp_paid"
+const VERDICT_LOST := &"stamp_forfeit"  # premia przepadła – co innego niż umorzona kara (`stamp_waived`)
+const MULT := Rect2(372, 226, 190, 72)  # dopisek obok pieczątki wygranej: ile razy premia
+const MULT_PX := 58
 const SHAKE_STEP_S := 0.034
 
 var pins := Control.new()  # zszywki – ekran kładzie je nad raportem, w tym samym miejscu co aneks
@@ -207,21 +213,29 @@ func _verdict() -> void:
 	var won := _won
 	if not Settings.reduce_motion:
 		AudioHub.play("reel_payout_v3" if won else "backfire")
-	var lang := "pl" if TranslationServer.get_locale().begins_with("pl") else "en"
-	var id := "summary_gamble_%s_%s" % ["double" if won else "lost", lang]
-	var tex := UiAssets.texture(StringName(id))
-	var px := tex.get_size()
-	var st := LevelPaper.art(tex, Rect2((PLOT_MID - px * 0.5).round(), px))
+	var st := LevelPaper.stamp(Rect2(PLOT_MID - VERDICT * 0.5, VERDICT), VERDICT_TILT,
+		VERDICT_WON if won else VERDICT_LOST)
 	st.name = "Verdict"
-	st.pivot_offset = px * 0.5
-	st.rotation_degrees = VERDICT_TILT
 	st.visible = false
 	_body.add_child(st)
 	_after(VERDICT_S, func() -> void: SummaryGambleField.fall(st, func() -> void:
 		_chart.settle()
+		if won:
+			_write_mult()
 		_shake(SummarySheet.SHEET_SHAKE)
 		_state = &"done"
 		settled.emit(int(_offer.get("win", 0)) if won else 0, won)))
+
+
+## Dopisek pismem maszynowym obok pieczątki: „×2”.
+func _write_mult() -> void:
+	var times := float(DB.balance.get_value("share_gamble.win_mult", 0.0))
+	var text := "×" + String.num(times, 2).trim_suffix(".0")
+	var l := LevelPaper.ink(text, MULT_PX, Pal.SCAB, MULT, HORIZONTAL_ALIGNMENT_CENTER)
+	l.name = "Mult"
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	DocFont.apply(l, MULT_PX, true)
+	_body.add_child(l)
 
 
 func _after(s: float, what: Callable) -> void:

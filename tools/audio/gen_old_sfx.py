@@ -449,9 +449,10 @@ def trim_tail(x: np.ndarray, floor_db: float = -66.0) -> np.ndarray:
 def render(sid: str) -> np.ndarray:
     x = SOUNDS[sid][0](rng_for(sid))
     x = to_st(x) if x.ndim == 1 else x
-    x = hp(x, 28)
-    if sid not in LOOPS:
-        x = fade(trim_tail(x), 0.0007, 0.0)
+    if sid in LOOPS:  # filtr na trzech okresach, brany środkowy – inaczej rozbieg filtru stuka na szwie pętli
+        x = hp(np.concatenate([x, x, x]), 28)[len(x):2 * len(x)]
+    else:
+        x = fade(trim_tail(hp(x, 28)), 0.0007, 0.0)
     g_loud = 10 ** ((TARGET_ST - st_loudness(x)) / 20)
     g_peak = 10 ** ((PEAK_MAX + MAX_LIMIT_DB) / 20) / (np.abs(x).max() + 1e-12)
     y = x * min(g_loud, g_peak)

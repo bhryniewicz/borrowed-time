@@ -107,13 +107,9 @@ static func icon_in(id: StringName, r: Rect2) -> TextureRect:
 	return t
 
 
-## Odcisk ZATWIERDZONO w bieżącym języku.
+## Odcisk zatwierdzenia – znak firmy.
 static func approved(r: Rect2, deg: float) -> TextureRect:
-	var id := &"share_stamp_pl" if TranslationServer.get_locale().begins_with("pl") else &"share_stamp_en"
-	var t := LevelPaper.art(LevelPaper.scaled(id, Vector2i(r.size)), r)
-	t.pivot_offset = r.size * 0.5
-	t.rotation_degrees = deg
-	return t
+	return LevelPaper.stamp(r, deg)
 
 
 static func _flat(col: Color) -> StyleBoxFlat:

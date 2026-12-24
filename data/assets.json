@@ -38678,104 +38678,8 @@
       "filter": "linear"
     },
     {
-      "id": "summary_gamble_double_en",
-      "file": "assets/ui/stamp/summary_gamble_double_en.png",
-      "size": [
-        300,
-        150
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_summary_gamble.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "PROPOZYCJA: pieczątka wygranej na aneksie „PAID OUT ×2”.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "summary_gamble_double_pl",
-      "file": "assets/ui/stamp/summary_gamble_double_pl.png",
-      "size": [
-        300,
-        150
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_summary_gamble.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "PROPOZYCJA: pieczątka wygranej na aneksie „WYPŁACONO ×2”.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "summary_gamble_half_en",
-      "file": "assets/ui/stamp/summary_gamble_half_en.png",
-      "size": [
-        300,
-        150
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_summary_gamble.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "PROPOZYCJA: pieczątka wygranej na aneksie „PAID OUT +50%”.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "summary_gamble_half_pl",
-      "file": "assets/ui/stamp/summary_gamble_half_pl.png",
-      "size": [
-        300,
-        150
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_summary_gamble.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "PROPOZYCJA: pieczątka wygranej na aneksie „WYPŁACONO +50%”.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "summary_gamble_lost_en",
-      "file": "assets/ui/stamp/summary_gamble_lost_en.png",
-      "size": [
-        324,
-        118
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_summary_gamble.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "PROPOZYCJA: pieczątka przegranej na aneksie „WRITTEN OFF”.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "summary_gamble_lost_pl",
-      "file": "assets/ui/stamp/summary_gamble_lost_pl.png",
-      "size": [
-        324,
-        118
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_summary_gamble.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "PROPOZYCJA: pieczątka przegranej na aneksie „UMORZONO”.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "report_torn_stamp_en",
-      "file": "assets/ui/stamp/report_torn_stamp_en.png",
+      "id": "stamp_denied",
+      "file": "assets/ui/stamp/stamp_denied.png",
       "size": [
         480,
         237
@@ -38784,14 +38688,30 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_summary_art.py (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "note": "Pieczątka „DENIED” w polu raportu po przegranej (LifeSummaryScreen); układ i tusz undevil_stamp, pod słowem linia bez INC.",
+      "source": "art/v3/gen_stamp_signs.py game (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Stempel bez słów, jeden dla wszystkich języków: odrzucone / zerwane – skreślenie; raport po przegranej (LifeSummaryScreen).",
       "display_scale": 1.0,
       "filter": "linear"
     },
     {
-      "id": "report_torn_stamp_pl",
-      "file": "assets/ui/stamp/report_torn_stamp_pl.png",
+      "id": "stamp_control",
+      "file": "assets/ui/stamp/stamp_control.png",
+      "size": [
+        960,
+        474
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_stamp_signs.py game (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Stempel bez słów, jeden dla wszystkich języków: kontrola – melonik i okulary; środek ekranu (ControllerVisitFx), tusz na ciemne tło.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "stamp_waived",
+      "file": "assets/ui/stamp/stamp_waived.png",
       "size": [
         480,
         237
@@ -38800,8 +38720,104 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_summary_art.py (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "note": "Pieczątka „ZERWANE” w polu raportu po przegranej (LifeSummaryScreen); układ i tusz undevil_stamp, pod słowem linia bez INC.",
+      "source": "art/v3/gen_stamp_signs.py game (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Stempel bez słów, jeden dla wszystkich języków: kara darowana – rozpięte kajdany; aneks umorzenia (CreditWaiverAnnex).",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "stamp_paid",
+      "file": "assets/ui/stamp/stamp_paid.png",
+      "size": [
+        480,
+        237
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_stamp_signs.py game (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Stempel bez słów, jeden dla wszystkich języków: wypłacono – worek i monety; aneks premii (SummaryGambleAnnex), mnożnik dopisany obok.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "stamp_double",
+      "file": "assets/ui/stamp/stamp_double.png",
+      "size": [
+        480,
+        237
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_stamp_signs.py game (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Stempel bez słów, jeden dla wszystkich języków: podwójna kara – rogata czaszka ×2; aneks umorzenia (CreditWaiverAnnex).",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "stamp_record",
+      "file": "assets/ui/stamp/stamp_record.png",
+      "size": [
+        480,
+        237
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_stamp_signs.py game (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Stempel bez słów, jeden dla wszystkich języków: rekord – korona z rogami; raport po wygranej (LifeSummaryScreen).",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "stamp_abandoned",
+      "file": "assets/ui/stamp/stamp_abandoned.png",
+      "size": [
+        480,
+        237
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_stamp_signs.py game (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Stempel bez słów, jeden dla wszystkich języków: porzucone – rozdarty druk; druk porzucenia (AbandonForm).",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "stamp_forfeit",
+      "file": "assets/ui/stamp/stamp_forfeit.png",
+      "size": [
+        480,
+        237
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_stamp_signs.py game (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Stempel bez słów, jeden dla wszystkich języków: premia przepadła – pęknięta moneta; aneks premii (SummaryGambleAnnex).",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "stamp_extended",
+      "file": "assets/ui/stamp/stamp_extended.png",
+      "size": [
+        960,
+        474
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_stamp_signs.py game (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Stempel bez słów, jeden dla wszystkich języków: przedłużenie – klepsydra i strzałki, tusz na ciemne tło; czeka na podpięcie (ReelSkillShiftShow).",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -38818,38 +38834,6 @@
       "status": "placeholder",
       "source": "art/v3/gen_summary_art.py (proceduralnie, 23.12.2026 – ROBOCZE)",
       "note": "Próbka: pole pieczątki skreślone piórem po przegranej (LifeSummaryScreen.fail_stamp = void). Bez tekstu.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "record_stamp_en",
-      "file": "assets/ui/stamp/record_stamp_en.png",
-      "size": [
-        196,
-        84
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Mała pieczątka rekordu „BEST” obok czasu zlecenia; tusz i ramka jak undevil_stamp.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "record_stamp_pl",
-      "file": "assets/ui/stamp/record_stamp_pl.png",
-      "size": [
-        252,
-        84
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Mała pieczątka rekordu „REKORD” obok czasu zlecenia; tusz i ramka jak undevil_stamp.",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -39568,102 +39552,6 @@
       "status": "placeholder",
       "source": "three.js (art/v3/three/dater/ → render.mjs + pack.py, 23.12.2026 – ROBOCZE)",
       "note": "PROPOZYCJA: bęben datownika, siatka 6 × 6 po 372×236: 18 faz pola jasnego, potem 18 bordowego; napisy rysuje gra.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "credit_waived_en",
-      "file": "assets/ui/stamp/credit_waived_en.png",
-      "size": [
-        470,
-        156
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_credit_gamble.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "PROPOZYCJA klauzuli losowej druku N-1: odcisk „umorzono (zielony tusz)”.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "credit_waived_pl",
-      "file": "assets/ui/stamp/credit_waived_pl.png",
-      "size": [
-        600,
-        156
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_credit_gamble.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "PROPOZYCJA klauzuli losowej druku N-1: odcisk „umorzono (zielony tusz)”.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "credit_denied_en",
-      "file": "assets/ui/stamp/credit_denied_en.png",
-      "size": [
-        470,
-        156
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_credit_gamble.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "PROPOZYCJA klauzuli losowej druku N-1: odcisk „odrzucono”.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "credit_denied_pl",
-      "file": "assets/ui/stamp/credit_denied_pl.png",
-      "size": [
-        640,
-        156
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_credit_gamble.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "PROPOZYCJA klauzuli losowej druku N-1: odcisk „odrzucono”.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "credit_double_en",
-      "file": "assets/ui/stamp/credit_double_en.png",
-      "size": [
-        420,
-        156
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_credit_gamble.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "PROPOZYCJA klauzuli losowej druku N-1: odcisk „kara ×2”.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "credit_double_pl",
-      "file": "assets/ui/stamp/credit_double_pl.png",
-      "size": [
-        470,
-        156
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_credit_gamble.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "PROPOZYCJA klauzuli losowej druku N-1: odcisk „kara ×2”.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -41593,38 +41481,6 @@
       "note": "Kurs udziałów (wersja 1, do porównania): taśma dalekopisu – minimapa."
     },
     {
-      "id": "share_stamp_en",
-      "file": "assets/ui/share_track/share_stamp_en.png",
-      "size": [
-        236,
-        62
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_share_track_v1.py (23.12.2026 – ROBOCZE)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Kurs udziałów (wersja 1, do porównania): odcisk APPROVED."
-    },
-    {
-      "id": "share_stamp_pl",
-      "file": "assets/ui/share_track/share_stamp_pl.png",
-      "size": [
-        236,
-        62
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_share_track_v1.py (23.12.2026 – ROBOCZE)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Kurs udziałów (wersja 1, do porównania): odcisk ZATWIERDZONO."
-    },
-    {
       "id": "share_pin",
       "file": "assets/ui/share_track/share_pin.png",
       "size": [
@@ -41734,7 +41590,7 @@
       "source": "art/v3/three/alembic_distill (three.js) → pack.py (23.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Hazard Alembiku (propozycja, nie wpięte): pole wygranej (alembik): 16 klatek na 45° obrotu w siatce 4×4 (klatka 338×374)."
+      "note": "Destylacja w Alembiku (AlembicDistillFlow): pole wygranej (alembik): 16 klatek na 45° obrotu w siatce 4×4 (klatka 338×374)."
     },
     {
       "id": "distill_tape_lose",
@@ -41750,7 +41606,7 @@
       "source": "art/v3/three/alembic_distill (three.js) → pack.py (23.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Hazard Alembiku (propozycja, nie wpięte): pole straty (X): 16 klatek jak distill_tape_win."
+      "note": "Destylacja w Alembiku (AlembicDistillFlow): pole straty (X): 16 klatek jak distill_tape_win."
     },
     {
       "id": "distill_frame",
@@ -41766,7 +41622,7 @@
       "source": "art/v3/three/alembic_distill (three.js) → pack.py (23.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Hazard Alembiku (propozycja, nie wpięte): rama okna 3×3 z korytkiem paska szansy; środek bębna w (190, 172)."
+      "note": "Destylacja w Alembiku (AlembicDistillFlow): rama okna 3×3 z korytkiem paska szansy; środek bębna w (190, 172)."
     },
     {
       "id": "distill_pawl",
@@ -41782,7 +41638,7 @@
       "source": "art/v3/three/alembic_distill (three.js) → pack.py (23.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Hazard Alembiku (propozycja, nie wpięte): zapadka; sworzeń w (52, 20)."
+      "note": "Destylacja w Alembiku (AlembicDistillFlow): zapadka; sworzeń w (52, 20)."
     },
     {
       "id": "distill_console",
@@ -41798,7 +41654,7 @@
       "source": "art/v3/three/alembic_distill (three.js) → pack.py (23.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Hazard Alembiku (propozycja, nie wpięte): wariant B: pulpit pod bębnem."
+      "note": "Destylacja w Alembiku (AlembicDistillFlow): wariant B: pulpit pod bębnem."
     },
     {
       "id": "distill_key_take",
@@ -41814,7 +41670,7 @@
       "source": "art/v3/three/alembic_distill (three.js) → pack.py (23.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Hazard Alembiku (propozycja, nie wpięte): wariant B: klawisz ODBIERZ."
+      "note": "Destylacja w Alembiku (AlembicDistillFlow): wariant B: klawisz ODBIERZ."
     },
     {
       "id": "distill_key_go",
@@ -41830,7 +41686,7 @@
       "source": "art/v3/three/alembic_distill (three.js) → pack.py (23.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Hazard Alembiku (propozycja, nie wpięte): wariant B: klawisz DALEJ."
+      "note": "Destylacja w Alembiku (AlembicDistillFlow): wariant B: klawisz DALEJ."
     },
     {
       "id": "distill_photo_wheel",
@@ -41846,7 +41702,7 @@
       "source": "art/v3/three/alembic_distill (three.js) → pack.py (23.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Hazard Alembiku (propozycja, nie wpięte): zdjęcie na druk DESTYLUJ DALEJ (komórka 3 px)."
+      "note": "Destylacja w Alembiku (AlembicDistillFlow): zdjęcie na druk DESTYLUJ DALEJ (komórka 3 px)."
     },
     {
       "id": "distill_sym_win",
@@ -41862,7 +41718,7 @@
       "source": "art/v3/three/alembic_distill/gen_symbols.py (23.12.2026 – ROBOCZE)",
       "display_scale": 3.0,
       "filter": "nearest",
-      "note": "Hazard Alembiku (propozycja, nie wpięte): znak pola: alembik (48×48 komórek ×3)."
+      "note": "Destylacja w Alembiku (AlembicDistillFlow): znak pola: alembik (48×48 komórek ×3)."
     },
     {
       "id": "distill_sym_lose",
@@ -41878,7 +41734,7 @@
       "source": "art/v3/three/alembic_distill/gen_symbols.py (23.12.2026 – ROBOCZE)",
       "display_scale": 3.0,
       "filter": "nearest",
-      "note": "Hazard Alembiku (propozycja, nie wpięte): znak pola: krzyż i rozbita kolba (48×48 komórek ×3)."
+      "note": "Destylacja w Alembiku (AlembicDistillFlow): znak pola: krzyż i rozbita kolba (48×48 komórek ×3)."
     },
     {
       "id": "controller_slam",
@@ -41892,32 +41748,6 @@
       "display_scale": 2.0,
       "filter": "linear",
       "note": "Wizyta kontrolera: stempel wali w środek ekranu, rozprysk tuszu; klatki przycięte, położenia w controller_slam.json. Tylko przez ControllerVisitFx."
-    },
-    {
-      "id": "controller_stamp_pl",
-      "file": "assets/ui/stamp/controller_stamp_pl.png",
-      "size": [960, 474],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_controller_visit.py (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Odcisk „KONTROLA” na środku ekranu (ControllerVisitFx); układ undevil_stamp bez INC., tusz na ciemne tło."
-    },
-    {
-      "id": "controller_stamp_en",
-      "file": "assets/ui/stamp/controller_stamp_en.png",
-      "size": [960, 474],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_controller_visit.py (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Odcisk „AUDIT” na środku ekranu (ControllerVisitFx); układ undevil_stamp bez INC., tusz na ciemne tło."
     },
     {
       "id": "controller_form",

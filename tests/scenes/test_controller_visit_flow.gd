@@ -43,6 +43,8 @@ func test_cards_and_pick() -> void:
 		flow.open_cards()
 		var c := flow.choice()
 		assert_eq(c.forms().size(), n, "%d kart z oferty" % n)
+		assert_eq(c._title.text, tr("UI_VISIT_TITLE"), "nagłówek jak przy każdym wyborze")
+		assert_ne(c._line.text, "", "i jedno zdanie opisu")
 		assert_gte(c.forms()[0].position.x, 0.0)
 		assert_lte(c.forms()[n - 1].position.x + ChoiceSheet.SIZE.x, 1920.0, "%d kart mieści się na ekranie" % n)
 		var id: Variant = Run.years_sys.offer["cards"][1]

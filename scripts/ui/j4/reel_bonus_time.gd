@@ -4,8 +4,7 @@
 # (kulminacje: trigger 0,62 s; morph 1,72 s; banner 0,90 s; spin – stopy 1,20 / 1,70 / 2,40 s; wygrane 0,30 s).
 #
 # Kolejność (propozycja Grafika, 16.12.2026): zwykły pokaz czaszek kończy się → przemiana (2,5 s) → komunikat wchodzi
-# w 1,3 s przemiany (pas i ciernie otwierają się, gdy kurtyna krwi spływa; litery wbijają się tuż po błysku złota
-# w 2,15 s) → wajcha aktywna od klatki 60 komunikatu (3,3 s od startu przemiany), pętla oczekiwania.
+# w 1,3 s przemiany (pas i ciernie otwierają się, gdy kurtyna krwi spływa) → wajcha aktywna od klatki 60 komunikatu (3,3 s od startu przemiany), pętla oczekiwania.
 # Rzut (t = 0 – zdarzenie reels_bonus_spun = dobicie wajchy): komunikat wychodzi 0,6 s, wielki bęben kręci się
 # i staje – czasy obrotu, pokazu i wypłaty w ReelBonusDrum; powrót maszyny 1,2 s.
 class_name ReelBonusTime
@@ -20,15 +19,12 @@ const EMBER_FLY_S := 0.20
 const EMBER_TRAIL := 4
 const ARCH_T := 0.50
 const CRACK_T := 0.50
-const FLASH_T := 2.15
-const FLASH_S := 0.20
 const GLOW_IN := Vector2(1.25, 2.05)  # łuna: liniowo 0 → GLOW_LVL
 const GLOW_LVL := 0.55
-const GLOW_FLASH_S := 0.35
 const KNOB_IN_T := 2.25
 const KNOB_IN_S := 0.25
 ## dźwięki przemiany: trigger od 0,12 s pliku (dzwon 0,62 s pliku = uderzenie czaszki w łuku 0,50 s); morph startuje
-## tak, żeby jego rozbłysk (1,72 s pliku) padł na błysk medalionu (2,15 s)
+## tak, żeby jego rozbłysk (1,72 s pliku) padł na 2,15 s przemiany (błysku w obrazie już nie ma)
 const SND_TRIGGER_FROM := 0.12
 const SND_MORPH_AT := 0.43
 ## wejście w bonus z wybuchu (autor 19.12.2026: „wybuch 1 i 2 wybuch dla ostatecznej próby”): pociągnięcie kończy

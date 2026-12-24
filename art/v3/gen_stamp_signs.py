@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""MAKIETA: rodzina stempli BEZ SŁÓW (znak graficzny zamiast napisu PL/EN) – trzy kierunki do wyboru autora.
+"""STEMPLE BEZ SŁÓW: jeden znak na znaczenie dla wszystkich języków. W grze kierunek A (wybór autora 24.12.2026).
 
 Tusz, przetarcia, brzeg i ramka: `gen_undevil_stamp.imprint` (ten sam odcisk co znak firmy), zawsze czerwony `INK`.
   A  prostokątna ramka 2,06:1, piktogram szablonowy, pod nim podwójna linia,
   B  okrągły: pierścień „UNDEVIL INC.” dookoła, piktogram w środku,
   C  znak firmy w ramce 2,06:1 + wymienna pełna kratka z krótkim kodem (wycięty w tuszu).
-Nic nie trafia do `assets/`. Użycie: python3 art/v3/gen_stamp_signs.py <katalog wyjściowy>
+B i C – odrzucone, zostają do porównania. Zatwierdzone = `undevil_stamp` (gen_undevil_stamp.py).
+Użycie: python3 art/v3/gen_stamp_signs.py game                 → assets/ui/stamp/stamp_<znaczenie>.png
+        python3 art/v3/gen_stamp_signs.py <katalog wyjściowy>  → odciski A, B i C
 """
 import math
 import sys
@@ -381,14 +383,15 @@ def mask_c(code, W, H, box):
 
 
 SIGN = g.sign_mask
+DARK = ("control", "extended")
 SEEDS = {"double": 85, "forfeit": 85}  # układ przetarć, który nie zjada znaku
 
 
-def render(kind, sign, h=474, ink=g.INK):
+def render(kind, sign, h=474, ink=g.INK, w=0):
     """Odcisk RGBA; h – wysokość px (A i C 2,06:1, B okrągły)."""
     i = [s[0] for s in SIGNS].index(sign)
     _, _, _, pic, code = SIGNS[i]
-    w = h if kind == "B" else round((h - 14) * 2.06) + 14
+    w = w or h if kind == "B" else w or round((h - 14) * 2.06) + 14
     if kind == "A" and pic is None:
         g.sign_mask = SIGN
     else:
@@ -400,7 +403,20 @@ def render(kind, sign, h=474, ink=g.INK):
     return Image.fromarray((np.clip(np.dstack([rgb, a]), 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
 
 
+def game():
+    """Kierunek A do gry: na papierze 480×237, na ciemnym tle (środek ekranu) 960×474 tuszem logo z menu."""
+    for s in SIGNS[1:]:
+        dark = s[0] in DARK
+        w, h = (960, 474) if dark else (480, 237)
+        im = render("A", s[0], h, g.INK_DARK if dark else g.INK, w)
+        im.save(g.OUT / f"stamp_{s[0]}.png", optimize=True)
+        print(f"stamp_{s[0]}.png")
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "game":
+        game()
+        sys.exit()
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
     for kind in "ABC":

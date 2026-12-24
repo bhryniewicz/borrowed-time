@@ -43,8 +43,8 @@ const HOLD_S := 0.09
 const LIFT_S := 0.20
 const STAMP_PAD := 7.0
 const STAMP_DEG := -6.0
-const WHY_PX := 28
-const WHY_PAD := Vector2(16, 12)
+const WHY := Rect2(36, 560, 370, 28)  # powód, między kreską stopki a polem
+const WHY_PX := 22
 const TOOL := Vector2(170, 234)
 const DIM_OTHER := 0.24
 const DIM_OFF := 0.3
@@ -190,28 +190,16 @@ static func draw_field(ci: Control) -> void:
 				ci.draw_rect(Rect2(at, dash), Pal.BLOOD)
 
 
-## Niedostępny druk: w polu pieczątki czerwony odcisk z powodem w podwójnej ramce.
+## Niedostępny druk: w polu pieczątki odcisk skreślenia, powód dopisany nad nim pismem maszynowym.
 func _why_stamp() -> void:
-	var mark := _layer(_sheet, "Why")
-	var r := FIELD.grow(-STAMP_PAD)
-	mark.position = r.position
-	mark.size = r.size
-	mark.pivot_offset = r.size * 0.5
-	mark.rotation_degrees = STAMP_DEG
-	mark.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	mark.draw.connect(func() -> void:
-		for line: Array in [[1.5, 3.0], [6.0, 1.0]]:  # wygładzone – ramka stoi krzywo
-			var q := Rect2(Vector2.ZERO, mark.size).grow(-float(line[0]))
-			var a := q.position
-			var b := q.end
-			mark.draw_polyline(PackedVector2Array([a, Vector2(b.x, a.y), b, Vector2(a.x, b.y), a,
-				Vector2(a.x + 2.0, a.y)]), Pal.BLOOD, line[1], true))
-	var s := str(opt.get("why_text", "")).to_upper()
-	var l := LevelPaper.body(s, Pal.BLOOD, Rect2(WHY_PAD, r.size - WHY_PAD * 2.0))
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var mark := LevelPaper.stamp(FIELD.grow(-STAMP_PAD), STAMP_DEG, &"stamp_denied")
+	mark.name = "Why"
+	_sheet.add_child(mark)
+	var l := LevelPaper.ink(str(opt.get("why_text", "")), WHY_PX, Pal.BLOOD, WHY, HORIZONTAL_ALIGNMENT_CENTER)
+	l.name = "WhyText"
+	DocFont.apply(l, WHY_PX, true)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_fit(l, s, WHY_PX, FIT_MIN_PX, true, l.size)
-	mark.add_child(l)
+	_sheet.add_child(l)
 
 
 ## Tekst zawijany: największy stopień od `px` w dół, przy którym całość (i każde słowo) mieści się w `box`.

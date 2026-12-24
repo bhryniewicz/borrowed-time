@@ -2,9 +2,9 @@
 # Tło: `summary_bg_win` / `summary_bg_fail` wyłania się z czerni. Lewy górny róg: sztandar ZLECENIE ZAKOŃCZONE /
 # ZLECENIE ZERWANE (jeden tekst niezależnie od powodu przegranej), poza tym lewa strona pusta. Prawa: druk raportu
 # (SummarySheet) – pasek firmy `RAPORT R-<Krąg>-<poziom>` pikselowy, reszta pismem druków poziomów (DocFont):
-# czas zlecenia nabijany od zera (przy rekordzie poziomu pieczątka REKORD), liczniki (zabici, Maszyny), tytuł PREMIA
+# czas zlecenia nabijany od zera (przy rekordzie poziomu pieczątka z koroną), liczniki (zabici, Maszyny), tytuł PREMIA
 # i wiersze `summary.scar_rows` (bez ikon, z kropkami), suma i pole pieczątki – odcisk Undevil Inc.
-# po wygranej, ZERWANE po przegranej. Pod drukiem jeden przycisk (ArrowButton → `open_share_track`: Kurs udziałów,
+# po wygranej, skreślenie po przegranej. Pod drukiem jeden przycisk (ArrowButton → `open_share_track`: Kurs udziałów,
 # potem wybór Kręgu). Dane tylko z payloadu `life_settled`
 # (= GameAPI.last_summary) – nic nie liczy. Wejście: czerń → tło → druk → przycisk. Gdy nad podsumowaniem stoi plansza
 # odblokowania postaci, wejście czeka na jej zamknięcie. Klik / Enter / Esc / Spacja w trakcie – od razu gotowy
@@ -21,11 +21,11 @@ const SHEET_POS := Vector2(1080, 48)
 const HEAD_ROW := Rect2(SummarySheet.TEXT_X, 23, SummarySheet.TEXT_W, 24)  # napisy na czerwonym pasku
 const TIME_CAP_Y := 83.0  # linie pisma (dół liter)
 const TIME_Y := 139.0
-const BEST_Y := 102.0  # środek pieczątki rekordu; w poziomie – nad polem pieczątki firmy
+const BEST := Rect2(540, 60, 176, 86)  # pieczątka rekordu; w poziomie – nad polem pieczątki firmy
 const BEST_TILT := -5.0
 const STAMP_TILT := -4.0
 const STAMP_PAD := 10.0
-## Pole pieczątki po przegranej: `torn` – odcisk ZERWANE / DENIED (gra, autor 24.12.2026); próbki z sondy
+## Pole pieczątki po przegranej: `torn` – odcisk skreślenia (gra, autor 24.12.2026); próbki z sondy
 ## (`--fail-stamp=`): `none` – puste, `void` – pole przekreślone piórem i podpis maszynowy.
 const FAIL_STAMPS: Array[StringName] = [&"none", &"torn", &"void"]
 const VOID_STROKES := &"report_void_strokes"
@@ -222,7 +222,7 @@ func _build_sheet(page: Control) -> void:
 	if _won():
 		_sheet.add_stamp(LevelPaper.stamp(SummarySheet.FIELD.grow(-STAMP_PAD), STAMP_TILT), STAMP_WAIT_S, 0.0)
 	elif fail_stamp == &"torn":
-		var torn := LevelPaper.stamp(SummarySheet.FIELD.grow(-STAMP_PAD), STAMP_TILT, _worded("report_torn_stamp"))
+		var torn := LevelPaper.stamp(SummarySheet.FIELD.grow(-STAMP_PAD), STAMP_TILT, &"stamp_denied")
 		torn.name = "TornStamp"
 		_sheet.add_stamp(torn, STAMP_WAIT_S, 0.0)
 	elif fail_stamp == &"void":
@@ -265,30 +265,15 @@ func _typed(text: String, st: Array, x: float, base: float, col := Pal.INK, righ
 	return l
 
 
-## Czas zlecenia od zera; rekord czasu poziomu (`new_best_time`) → pieczątka REKORD.
+## Czas zlecenia od zera; rekord czasu poziomu (`new_best_time`) → pieczątka z koroną.
 func _time() -> void:
 	_sheet.type([_typed(tr("UI_SUMMARY_TIME"), T_LABEL, SummarySheet.TEXT_X, TIME_CAP_Y)], SLOT_CAP_S)
 	_sheet.count(_typed("", T_BIG, SummarySheet.TEXT_X, TIME_Y), float(summary.get("time_s", 0.0)), _mmss, SLOT_TIME_S)
 	if not _won() or not bool(summary.get("new_best_time", false)):
 		return
-	_word_stamp("RecordStamp", "record_stamp", Vector2(SummarySheet.FIELD.get_center().x, BEST_Y), BEST_TILT,
-		SLOT_BEST_S)
-
-
-## Id grafiki ze słowem w języku gry.
-func _worded(art: String) -> StringName:
-	return StringName("%s_%s" % [art, "pl" if TranslationServer.get_locale().begins_with("pl") else "en"])
-
-
-## Pieczątka ze słowem (`<art>_pl` / `<art>_en`) spada środkiem w `at`.
-func _word_stamp(node_name: String, art: String, at: Vector2, tilt: float, slot_s: float) -> void:
-	var tex := UiAssets.texture(_worded(art))
-	var px := tex.get_size()
-	var st := LevelPaper.art(tex, Rect2((at - px * 0.5).round(), px))
-	st.name = node_name
-	st.pivot_offset = px * 0.5
-	st.rotation_degrees = tilt
-	_sheet.add_stamp(st, STAMP_WAIT_S, slot_s)
+	var st := LevelPaper.stamp(BEST, BEST_TILT, &"stamp_record")
+	st.name = "RecordStamp"
+	_sheet.add_stamp(st, STAMP_WAIT_S, SLOT_BEST_S)
 
 
 ## Pole pieczątki skreślone piórem, w dole podpis maszynowy.
