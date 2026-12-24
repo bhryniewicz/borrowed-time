@@ -1,8 +1,8 @@
 # AlembicDistillPanel – prawy panel na czas destylacji zamienia się w maszynę Alembiku (autor 24.12.2026): przejście w
 # języku wejścia w bonus (te same taśmy szczelin i kurtyny co ReelBonusMorph), ale w zieleni – shaders/alembic_morph.
 # Zostaje tylko zegar w swoim miejscu; waluty, wajcha, bębny, czaszka i zakładki znikają pod skórką
-# (`distill_panel_*`: kamień ramy v6 w zgniłej zieleni, w łuku kolba wyryta w płycie, rury i gniazda klawiszy –
-# art/v3/three/alembic_distill/). Skórka zasłania cały panel i zatrzymuje mysz; elementy panelu chowane są z zewnątrz
+# (`distill_panel_*`: ten sam szary mur co główny panel, w łuku kolba wyryta w płycie, wnęka na dwie
+# tabliczki i proste rury, w których płynie neonowa zieleń – AlembicDistillPipes; art/v3/three/alembic_distill/). Skórka zasłania cały panel i zatrzymuje mysz; elementy panelu chowane są z zewnątrz
 # (`visible`) i wracają przy powrocie. Bęben (AlembicDistillDrum) leży pod otworem skórki, jego rama – nad nią;
 # klawisze (AlembicDistillKeys) – w gniazdach. Przebieg: open() → `opened` → … → close() → `closed`.
 # `dismiss()` – ekran Alembiku zamknięto w połowie: panel sam wraca i zwalnia się. „Ogranicz ruch” – krótkie
@@ -26,7 +26,7 @@ const H := 1080.0
 const Z := 8  # nad wszystkim w panelu (czaszka i napisy mocy klasy mają własne z)
 const MOUTH := Vector2(258, 130)  # czaszka w łuku / wyryta kolba – tu wpada zawartość naczynia
 const CARVE_R := 72.0  # poświata w rowkach wyrytej kolby: promień i siła
-const CARVE_A := 0.09
+const CARVE_A := 0.05
 const BREATH_S := 3.2
 # --- przemiana (s) ---
 const CRACK_AT := 0.34  # iskry z naczynia dolatują do łuku
@@ -39,6 +39,7 @@ const SHAKE_PX := 5.0
 
 var drum: AlembicDistillDrum
 var keys: AlembicDistillKeys
+var pipes: AlembicDistillPipes
 var tapes: ReelBonusFrames  # wczytane w tle przez ekran Alembiku
 
 var _state := St.OFF
@@ -121,7 +122,13 @@ func _ready() -> void:
 		_inner.add_child(r)
 		_pieces.append(r)
 	drum.add_front(_inner)
+	pipes = AlembicDistillPipes.new()  # nad ramą bębna – poświata pada i na nią
+	pipes.reel = drum.get_node_or_null(^"StoneDrum") as StoneDrum
+	_inner.add_child(pipes)
 	keys = AlembicDistillKeys.new()
+	keys.chosen.connect(func(id: String) -> void:
+		if id == "more":
+			pipes.surge())
 	_inner.add_child(keys)
 	_glow = _layer("Glow", _inner, _draw_glow)
 	var add := CanvasItemMaterial.new()
@@ -197,8 +204,12 @@ func mouth() -> Vector2:
 	return get_global_transform_with_canvas() * MOUTH
 
 
-## Błysk światła na tabliczce, na której stanął bęben.
+## Błysk światła na tabliczce, na której stanął bęben; rury rozbłyskują, a przy porażce (`Pal.ALARM`) gasną.
 func flash(color: Color) -> void:
+	if color == Pal.ALARM:
+		pipes.die()
+	else:
+		pipes.win()
 	if not Settings.reduce_motion:
 		_flash = 1.0
 		_flash_color = color
@@ -231,6 +242,7 @@ func _process(delta: float) -> void:
 				if _leave_after:
 					queue_free()
 				return
+	pipes.power = drum.power
 	_layout()
 	_shake()
 	for c: Control in [_low, _glow, _top]:

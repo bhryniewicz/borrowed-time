@@ -3,8 +3,8 @@
 # ze slotu `reel_i`, to samo przyciemnienie, ścięte rogi, twardy cień `ink`, poświata `char_stone_glow_*`) – jeden dla
 # wszystkich poziomów; na nim duża ikona perka (przycięta do treści pliku, więc wielkość nie zależy od marginesów).
 # Dane: `set_items([{id, icon_id, name_key, desc_key, desc?, desc_args?, level?}])` – lista gotowa od rodzica (Piwnica
-# składa ją z perków biegu (`run.perks`) i Kajdan w `run.years_state.shackles`; pusta lista → losowy zestaw
-# demonstracyjny `demo_items()` – kolejność z hash(ziarno `Rng` + id)). Nic nie liczy.
+# składa ją z perków biegu (`run.perks`) i Kajdan w `run.years_state.shackles`; pusta lista – brak płytek; zestaw
+# pokazowy `demo_items()` jest tylko dla sond i testów). Nic nie liczy.
 # Ruch (położenia całymi pikselami): wejście – płytki wjeżdżają od dołu po kolei; najechanie – płytka unosi się
 # o HOVER_LIFT i dostaje poświatę, nad nią krótka podpowiedź UiTip (sama nazwa). Szczegóły – papirus
 # PerkScroll (ReelScroll): klik płytki albo najechanie dłuższe niż HOLD_S rozwija go nad paskiem (ikona, nazwa,
@@ -22,9 +22,8 @@ class_name PerkStrip
 extends Control
 
 const TILE := Vector2(92, 114)
-const GAP := 18  # między płytkami; ciasny pasek zwęża do GAP_MIN
-const GAP_MIN := 8
-const OFFER_KEEP := 176.0  # prawy skraj pola zostaje dla przycisków ofert (OfferSlot)
+# odstęp płytek; 10 perków (maksimum na bieg) mieści się z pełnym, więcej – ciaśniej, a w ostateczności na zakładkę
+const GAP := 18
 const EDGE_KEEP := 24.0
 const CHAMFER := 10.0
 const OUTLINE := 2.0
@@ -84,6 +83,7 @@ var _scroll: PerkScroll
 var _hold := 0.0
 var _stone: Texture2D
 var _field_w := 0.0
+var _left_keep := EDGE_KEEP  # miejsce teczki przedmiotów z lewej (GearFolder)
 var _sig := ""
 ## `&"bottom"` (rząd na dole pola) albo `&"side"` (kolumna przy prawej krawędzi pola) – zmiana przez `set_layout`.
 var layout: StringName = &"bottom"
@@ -132,8 +132,10 @@ func _ready() -> void:
 
 
 ## Szerokość pola gry (ekran − rama prawego panelu) – pasek wyśrodkowany w polu, przy dolnej krawędzi rodzica.
-func place(field_w: float) -> void:
+## `left_keep` – pas z lewej, w który płytki nie wchodzą.
+func place(field_w: float, left_keep := EDGE_KEEP) -> void:
 	_field_w = field_w
+	_left_keep = left_keep
 	_layout()
 
 
@@ -334,7 +336,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-## Losowy zestaw demonstracyjny (perki z danych; kolejność z ziarna życia – `_mix`).
+## Zestaw pokazowy dla sond i testów – gra go nie używa (perki z danych; kolejność z ziarna życia – `_mix`).
 static func demo_items(count := DEMO_COUNT) -> Array:
 	var perks: Array = []
 	for r: Resource in DB.all(&"perks"):
@@ -381,12 +383,12 @@ func _layout() -> void:
 	var fw := _field_w if _field_w > 0.0 else (p.size.x if p != null else 1920.0)
 	var n := _tiles.size()
 	var tw := TILE.x + OUTLINE * 2.0
-	var room := fw - OFFER_KEEP - EDGE_KEEP
+	var room := fw - EDGE_KEEP - SHADOW.x - _left_keep
 	var gap := float(GAP)
 	if n > 1:
-		gap = clampf(floorf((room - n * tw) / (n - 1)), GAP_MIN, GAP)
+		gap = minf(floorf((room - n * tw) / (n - 1)), GAP)
 	var w := n * tw + maxi(0, n - 1) * gap
-	var x0 := maxf(EDGE_KEEP, roundf(minf((fw - w) * 0.5, fw - OFFER_KEEP - w)))  # środek pola, ale przed ofertami
+	var x0 := maxf(_left_keep, roundf((fw - w) * 0.5))  # środek pola, ale za teczką
 	var y0 := h - BOTTOM_PAD - TILE.y - OUTLINE * 2.0
 	for i in n:
 		var t := _tiles[i]

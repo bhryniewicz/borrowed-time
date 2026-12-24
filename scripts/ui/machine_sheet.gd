@@ -209,16 +209,13 @@ func _currencies() -> Array:
 
 ## Pola [podpis, wartość, ikony przed wartością], po dwa w wierszu.
 func _cells() -> Array:
-	var once := str(def.series_size)
-	if def.series_size > 1:
-		once = tr("UI_MSHEET_SERIES_FMT").format({"n": def.series_size,
-			"t": TextFmt.fmt(TextFmt.value("machines.series_wait_s"), "mmss")})
+	var p := float(_inst.get("p_survive", float(def.trial_base_survive) / TextFmt.PCT))
 	var icons: Array = _currencies().map(func(c: Array) -> StringName: return c[0])
 	return [
 		[tr("UI_MSHEET_CYCLE"), tr("UI_MSHEET_SECONDS_FMT").format({"s": TextFmt.fmt(def.work_time_s, "num")}), []],
-		[tr("UI_MSHEET_AT_ONCE"), once, []],
-		[tr("UI_MSHEET_SURVIVAL"), _survival(), []],
-		[tr("UI_MSHEET_LOOT"), _loot(), icons],
+		[tr("UI_MSHEET_AT_ONCE"), at_once_text(def), []],
+		[tr("UI_MSHEET_SURVIVAL"), survival_text(def, p), []],
+		[tr("UI_MSHEET_LOOT"), loot_text(def), icons],
 		[tr("UI_MSHEET_CYCLES"), str(int(_inst.get("cycles", 0))), []],
 		_last_loot(),
 	]
@@ -236,40 +233,51 @@ func _last_loot() -> Array:
 	return [tr("UI_MSHEET_LAST_LOOT"), " / ".join(nums) if not nums.is_empty() else tr("UI_MSHEET_NONE"), icons]
 
 
+## Ile ofiar naraz; Maszyna seryjna – ile czeka na komplet.
+static func at_once_text(d: MachineDef) -> String:
+	if d.series_size < 2:
+		return str(d.series_size)
+	return _t("UI_MSHEET_SERIES_FMT").format({"n": d.series_size,
+		"t": TextFmt.fmt(TextFmt.value("machines.series_wait_s"), "mmss")})
+
+
 ## Szansa przeżycia: Wyrok i Pokuta są pewne, Próba w procentach (Cewka – kolejno dla każdej ofiary, Słój – z odbiciem).
-func _survival() -> String:
-	match def.family:
+static func survival_text(d: MachineDef, p: float) -> String:
+	match d.family:
 		&"verdict":
-			return tr("UI_MSHEET_ALWAYS_DIE")
+			return _t("UI_MSHEET_ALWAYS_DIE")
 		&"penance":
-			return tr("UI_MSHEET_ALWAYS_LIVE")
-	var p := float(_inst.get("p_survive", float(def.trial_base_survive) / TextFmt.PCT))
+			return _t("UI_MSHEET_ALWAYS_LIVE")
 	var pct := TextFmt.fmt(p, "pct") + "%"
-	match def.special_rule:
+	match d.special_rule:
 		ResolveSystem.RULE_COIL:
 			var out: Array[String] = []
-			for i in def.series_size:
-				match ResolveSystem.coil_role(i, def.series_size):
+			for i in d.series_size:
+				match ResolveSystem.coil_role(i, d.series_size):
 					ResolveSystem.ROLE_DIE:
-						out.append(tr("UI_MSHEET_ROLE_DIE"))
+						out.append(_t("UI_MSHEET_ROLE_DIE"))
 					ResolveSystem.ROLE_LIVE:
-						out.append(tr("UI_MSHEET_ROLE_LIVE"))
+						out.append(_t("UI_MSHEET_ROLE_LIVE"))
 					_:
 						out.append(pct)
 			return " / ".join(out)
 		ResolveSystem.RULE_JAR:
-			return tr("UI_MSHEET_BACKFIRE_FMT").format({"p": pct,
+			return _t("UI_MSHEET_BACKFIRE_FMT").format({"p": pct,
 				"b": TextFmt.fmt(TextFmt.value("resolve.jar_backfire_pct"), "int")})
 	return pct
 
 
 ## Mnożnik łupu za ofiarę i stała premia Maszyny.
-func _loot() -> String:
-	var src := "@loot_mult*resolve.trial_mult" if def.family == &"trial" else "@loot_mult"
-	var out := TextFmt.fmt(TextFmt.value(src, def), "mult")
-	if def.loot_bonus_pct > 0.0:
-		out += "  +%s%%" % TextFmt.fmt(def.loot_bonus_pct, "pct")
+static func loot_text(d: MachineDef) -> String:
+	var src := "@loot_mult*resolve.trial_mult" if d.family == &"trial" else "@loot_mult"
+	var out := TextFmt.fmt(TextFmt.value(src, d), "mult")
+	if d.loot_bonus_pct > 0.0:
+		out += "  +%s%%" % TextFmt.fmt(d.loot_bonus_pct, "pct")
 	return out
+
+
+static func _t(key: String) -> String:
+	return TranslationServer.translate(key)
 
 
 func _fill_table() -> void:

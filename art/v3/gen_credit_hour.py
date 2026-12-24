@@ -11,10 +11,11 @@ Wyjście:
   assets/sprites/v3/credit_hour/credit-hour-quill.png – pióro, którym podpisuje się wniosek,
   druki – papier, pasek i oderwane brzegi jak zlecenia poziomów (gen_char_forms.sheet):
   assets/ui/form/form_credit.png  880×1032 – wniosek N-1: kreski rubryk, przerywane pole stempla,
+  assets/ui/form/form_credit_warning.png 880×420 – ostrzeżenie: przegrana kończy zlecenie (CreditHourWarning),
   assets/sprites/v3/credit_hour/credit-hour-offer.png 156×128 + -halo.png – kwit bez nadruku (przycisk oferty w Piwnicy)
                                                     i poświata najechania (HALO px z każdej strony),
 Teksty rysuje gra (UI, tokeny `Pal`).
-Użycie: python3 art/v3/gen_credit_hour.py [bg form offer sprites]
+Użycie: python3 art/v3/gen_credit_hour.py [bg form warning offer sprites]
 """
 import math
 import sys
@@ -401,7 +402,7 @@ FORM_W, FORM_H = 880, 1032  # na całą wysokość ekranu, równy odstęp od gó
 RULES = (142, 348, 746)  # pod tytułem, nad karami, nad polem stempla (autor 24.12.2026: tytuł dalej od paska)
 FIELDS = (196, 250)  # linijki: wykonawca, powód – co 54 px, równo od linii tytułu (autor 24.12.2026)
 BAND = (30, 56)  # bordowy pasek = CreditHourForm.HEAD; 8 px niżej (autor 24.12.2026)
-SEAL = (520, 780, 850, 970)  # pole stempla po prawej; z lewej gra stawia opcję GRAM (CreditHourGamble)
+SEAL = (450, 780, 850, 970)  # pole stempla po prawej; z lewej gra stawia opcję GRAM (CreditHourGamble)
 OFFER = (156, 128)
 NAIL = (80, 22)  # dziurka po gwoździu = CreditHourOffer.PIVOT
 
@@ -423,6 +424,14 @@ def form():
     print("form_credit.png", img.size)
 
 
+def warning():
+    import gen_char_forms as cf
+
+    img = cf.sheet(FORM_W, 420, 211, lambda d: cf.rule(d, 142, cf.X0, FORM_W - 22), band=BAND, wear=0.26)
+    img.save(ROOT / "assets/ui/form/form_credit_warning.png", optimize=True)
+    print("form_credit_warning.png", img.size)
+
+
 def offer():
     import gen_char_forms as cf
 
@@ -433,5 +442,5 @@ def offer():
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for q in sys.argv[1:] or ["bg", "form", "offer", "sprites"]:
-        {"bg": bg, "form": form, "offer": offer, "sprites": sprites}[q]()
+    for q in sys.argv[1:] or ["bg", "form", "warning", "offer", "sprites"]:
+        {"bg": bg, "form": form, "warning": warning, "offer": offer, "sprites": sprites}[q]()

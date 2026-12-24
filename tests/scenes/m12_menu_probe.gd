@@ -105,7 +105,7 @@ func _after() -> void:
 				await _wait(0.6)
 				var pm := _find(PauseMenuScreen) as PauseMenuScreen
 				var e := InputEventMouseMotion.new()
-				e.position = pm.rows()[2].get_global_rect().get_center()
+				e.position = pm.rows()[3].get_global_rect().get_center()
 				e.global_position = e.position
 				Input.parse_input_event(e)
 

@@ -115,6 +115,8 @@ func slots() -> int:
 
 ## Limit miejsc dziala tylko przy helpers.slots_block (feedback 14.11.2026: domyslnie bez limitu).
 func can_add() -> bool:
+	if PhaseSystem.on():
+		return false  # petla pietra: pomocnicy wylaczeni
 	if not bool(DB.balance.get_value("helpers.slots_block", false)):
 		return true
 	return list.size() < slots()
@@ -187,6 +189,8 @@ func hire(cls: StringName, price: int = 0, currency: StringName = &"", machine: 
 ## M11: efekt postaci (zrodlo character:<id>, nakladany przed perkami – pierwszy na liscie) daje pomocnika
 ## origin character, przypisanego do Maszyny startowej (pierwsza instancja), gdy pasuje rodzina (D22b).
 func start_life() -> void:
+	if PhaseSystem.on():
+		return
 	for e: Dictionary in effects.start_helpers:
 		if not can_add():
 			break

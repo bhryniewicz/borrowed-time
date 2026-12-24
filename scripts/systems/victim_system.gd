@@ -39,6 +39,8 @@ class VictimInst:
 	## M8: przyzwana karta (Wezwij Ciezkiego/Niewinnego) – plakietka alarm; value_mult – wycena ×1.5 (Ciezki).
 	var summoned: bool = false
 	var value_mult: float = 1.0
+	## Petla pietra: "mini" / "main" / "" (hp – PhaseSystem).
+	var boss: StringName = &""
 
 	## "special" / "innocent" / "" (UI: poswiata, ramka alarm, ikona zawodu – M7).
 	func rare_kind() -> StringName:
@@ -54,6 +56,8 @@ class VictimInst:
 			"trial_points_add": trial_points_add, "work_time_mult": work_time_mult,
 			"summoned": summoned, "value_mult": value_mult,
 		}
+		if boss != &"":
+			j["boss"] = String(boss)
 		return j
 
 

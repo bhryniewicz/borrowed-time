@@ -114,7 +114,7 @@ func test_keys_explain_themselves() -> void:
 
 
 func test_first_draw_always_stops_on_the_crystal() -> void:
-	var al := _screen(&"opal")
+	var al := _screen(&"amethyst")
 	_slot(al).pressed.emit(0)
 	var drum := al._flow._drum
 	assert_false(Array(drum._seq).has(AlembicDistillDrum.X), "pierwsza taśma bez X")
@@ -122,20 +122,20 @@ func test_first_draw_always_stops_on_the_crystal() -> void:
 	_slot(al).pressed.emit(0)
 	assert_eq(al.find_children("DistillFlow", "", true, false).size(), 1, "drugi klik nie dubluje maszyny")
 	await _keys(al)
-	assert_eq(drum.crystals[drum.front_kind() - 1], "opal")
+	assert_eq(drum.crystals[drum.front_kind() - 1], "amethyst")
 	assert_false(Hourglass.is_paused(), "czas płynie")
-	assert_eq(Run.crystal_count(&"opal"), 0, "nic przed wzięciem")
+	assert_eq(Run.crystal_count(&"amethyst"), 0, "nic przed wzięciem")
 	for l: Label in al._flow.find_children("*", "Label", true, false):
 		assert_false(l.text.contains("%"), "bez szans: %s" % l.text)
 	for id: String in AlembicDistillKeys.IDS:
 		assert_eq(al._flow.keys().key(id).find_children("*", "Label", true, false).size(), 0, "ikona, nie napis")
 	_press(al, "take")
 	await wait_seconds(0.3)
-	assert_eq(Run.crystal_count(&"opal"), 1)
+	assert_eq(Run.crystal_count(&"amethyst"), 1)
 	al.refresh()
-	assert_eq(_count_text(al, "opal"), "×0", "licznik czeka na przylot")
+	assert_eq(_count_text(al, "amethyst"), "×0", "licznik czeka na przylot")
 	await _end(al)
-	assert_eq(_count_text(al, "opal"), "×1", "ikona doleciała")
+	assert_eq(_count_text(al, "amethyst"), "×1", "ikona doleciała")
 
 
 func test_closing_in_the_first_draw_keeps_the_vessel_ready() -> void:
@@ -241,23 +241,45 @@ func test_distil_shows_the_whole_pool_and_x() -> void:
 	assert_eq(_count_text(al, "onyx"), "×2")
 
 
-## Skrajny przypadek: nic lepszego nie ma – na taśmie tylko ten kryształ i X.
-func test_best_crystal_tape_has_only_itself_and_x() -> void:
-	Settings.reduce_motion = true
+## Najlepszy kryształ (Opal) nie czeka na wybór: sam leci do magazynu, licznik rośnie dopiero po przylocie.
+func test_best_crystal_goes_to_the_store_by_itself() -> void:
 	_odds(1.0)
-	var al := _screen(&"opal")
+	var al := _screen(&"garnet")
+	Run.survivors.cauldrons[0].next_result = &"opal"
 	await _start(al)
-	var drum := al._flow._drum
-	var pooled: Array = AlembicDistillFlow.read(0)["pool"]
-	assert_eq(drum.crystals.size(), pooled.size(), "taśma = pula ze stanu")
-	assert_eq(drum.crystals, ["opal"] as Array[String])
+	var results: Array[String] = []
+	al._flow.finished.connect(func(r: String) -> void: results.append(r))
 	_press(al, "more")
-	await wait_seconds(0.3)
+	await wait_for_signal(EventBus.alembic_distilled, 4.0)
+	assert_eq(Run.crystal_count(&"opal"), 1, "od razu w zapasie")
+	assert_eq(AlembicDistillFlow.read(0), {}, "naczynie puste")
+	al.refresh()
+	assert_eq(_count_text(al, "opal"), "×0", "licznik nie zdradza wyniku")
+	assert_eq(_slot(al)._state(), "ready", "naczynie na ekranie też nie")
 	await _keys(al)
-	var kinds := {}
-	for k in drum._seq:
-		kinds[k] = true
-	assert_eq(kinds.size(), 2, "Opal i X")
+	assert_null(al._flow, "bez klawiszy – od razu koniec")
+	assert_eq(results, ["taken"] as Array[String])
+	assert_eq(_count_text(al, "opal"), "×1")
+	assert_eq(_slot(al)._state(), "empty")
+	assert_eq(Run.crystal_count(&"opal"), 1, "bez drugiego odbioru")
+
+
+func test_pipes_die_on_x_and_stand_still_in_reduced_motion() -> void:
+	var p := AlembicDistillPanel.make(["quartz"] as Array[String], ReelBonusFrames.new())
+	add_child_autofree(p)
+	p.pipes.surge()
+	p.flash(Pal.GRACE)
+	p.pipes._process(0.1)
+	assert_gt(p.pipes._flow, 0.0, "płyn płynie")
+	assert_gt(p.pipes._heat, 0.0, "błysk wygranej")
+	p.flash(Pal.ALARM)
+	for i in 30:
+		p.pipes._process(0.1)
+	assert_almost_eq(p.pipes._life, AlembicDistillPipes.DEAD, 0.001, "zgasły")
+	Settings.reduce_motion = true
+	var at := p.pipes._flow
+	p.pipes._process(0.5)
+	assert_eq(p.pipes._flow, at, "„Ogranicz ruch” – stoi")
 
 
 # --- panel ----------------------------------------------------------------------------------------------------------

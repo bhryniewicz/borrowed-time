@@ -177,6 +177,8 @@ func styles() -> Array[StringName]:
 ## Pula Kajdan do zalozenia: bez dawnych Ostatnich (is_final), noszonych i z martwym efektem.
 func wearable() -> Array[ShackleDef]:
 	var pool: Array[ShackleDef] = []
+	if PhaseSystem.on():
+		return pool  # petla pietra: Kajdany wylaczone
 	for d in all_shackles():
 		if not d.is_final and not shackles.has(d.id) and not EffectSystem.any_dead(d.effects):
 			pool.append(d)

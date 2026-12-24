@@ -82,7 +82,7 @@ Boosty z Lady kupione drugi raz w trakcie działania: **odświeżają** licznik 
 
 | id | Kajdany PL / EN | Tag | Efekt (tekst na karcie, EN) | Efekt w danych | Liczby (`balance.json`) | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
-| `heavy_sand` | Ciężki Piasek / HEAVY SAND | `time` | The sand falls ×1.1 faster. | `stat_mod sand_rate_mult` mult | `shackles.heavy_sand.value` **1.1** (P-059 A: 1.2 → 1.1) | `icon_shackle_heavy_sand` |
+| `heavy_sand` | Spieszący Zegarek / RUSHING WATCH | `time` | The sand falls ×1.1 faster. | `stat_mod sand_rate_mult` mult | `shackles.heavy_sand.value` **1.1** (P-059 A: 1.2 → 1.1) | `icon_shackle_heavy_sand` |
 | `short_fuse` | Krótszy Lont / SHORT FUSE | `time` | The alarm sounds 0:30 sooner and Last Chance returns 0:30 less sand. | `stat_mod alarm_threshold_s` add; `stat_mod last_chance_sand_s` add | `alarm_add_s` +30 (30 → 60 s), `last_chance_add_s` −30 (1:00 → 0:30) | `icon_shackle_short_fuse` |
 | `usury` | Lichwa / USURY | `economy` | Envelopes, Counter goods, Machines and schematics cost 25% more. | `stat_mod price_mult_all` mult | `shackles.usury.value` 1.25 | `icon_shackle_usury` |
 | `year_thief` | Złodziej Lat / YEAR THIEF | `economy` | Every 2:00 the demon takes back 2 years. | `periodic {every_s, add_years}` | `year_thief.every_s` 120, `year_thief.years` −2 | `icon_shackle_year_thief` |

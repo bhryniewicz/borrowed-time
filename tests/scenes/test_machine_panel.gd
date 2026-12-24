@@ -1,8 +1,12 @@
 # Karta stojącej Maszyny (MachinePanel, 27.12.2026): otwiera się tylko dla stojącej sztuki, nie ma pola budowy, gniazda
 # kryształów są na druku; klik w oprawę wysuwa zasobnik, klik w kryształ osadza i zamyka, Esc zamyka bez zmian.
+# Karta to osobny ekran: powrót, Esc i rozbiórka prowadzą zawsze do Piwnicy (także po wejściu ze spisu).
 extends GutTest
 
+const CELLAR := "res://scenes/cellar/cellar.tscn"
+
 var _ms: MachinesScreen
+var _floor: FloorView
 
 
 func before_each() -> void:
@@ -117,7 +121,7 @@ func test_escape_and_outside_click_close_tray_without_change() -> void:
 	assert_false(p.tray_open(), "klik obok chowa zasobnik")
 	assert_eq(Run.crystal_count(&"garnet"), 1, "zapas bez zmian")
 	_press(KEY_ESCAPE)
-	assert_null(_ms.panel(), "Esc bez zasobnika – powrót do spisu")
+	assert_null(_ms.panel(), "Esc bez zasobnika – koniec karty")
 
 
 func test_leaving_during_flight_keeps_choice() -> void:
@@ -148,8 +152,11 @@ func test_nav_only_between_standing() -> void:
 	var p := await _open(first.get(&"def_id"), int(first.get(&"id")))
 	var nav := p.find_child("Nav", true, false) as MachinePanelNav
 	assert_false(nav.visible, "stoi jedna – nawigacji nie ma")
+	Run.schematics.grant(&"iron_maiden", &"debug")  # schemat jest, Maszyny nie ma
+	_ms.refresh()
 	_press(KEY_RIGHT)
 	assert_eq(p.def().id, first.get(&"def_id"), "strzałka nie prowadzi do niezbudowanych")
+	assert_false(nav.visible, "sam schemat strzałek nie daje")
 	var a := _stand(&"iron_maiden")
 	var b := _stand(&"sand_cage")
 	_ms.refresh()
@@ -163,6 +170,12 @@ func test_nav_only_between_standing() -> void:
 	_click(nav.find_child("Next", true, false) as Control)
 	_click(nav.find_child("Next", true, false) as Control)
 	assert_eq(int(p.inst()["id"]), int(first.get(&"id")), "w prawo z ostatniej – pierwsza")
+	var seen := {}
+	for i in 6:  # dwa pełne okrążenia
+		_press(KEY_RIGHT)
+		seen[int(p.inst()["id"])] = true
+		assert_not_null(Run.machines.get_inst(int(p.inst()["id"])), "zawsze zbudowana")
+	assert_eq(seen.size(), Run.machines.instances.size(), "…i każda z nich")
 
 
 func test_switch_shows_ready_backdrop_and_one_sheet() -> void:
@@ -182,7 +195,7 @@ func test_switch_shows_ready_backdrop_and_one_sheet() -> void:
 	assert_eq(p.sheet()._body.position, Vector2.ZERO, "nowy leży na miejscu")
 
 
-func test_dismantle_returns_to_list() -> void:
+func test_dismantle_asks_then_ends_card() -> void:
 	var id := _stand(&"iron_maiden")
 	var p := await _open(&"iron_maiden", id)
 	var row := p.sheet().dismantle
@@ -201,4 +214,99 @@ func test_dismantle_returns_to_list() -> void:
 	_click(row.find_child("Yes", true, false) as Control)
 	_ms.refresh()
 	assert_null(Run.machines.get_inst(id), "rozebrana")
-	assert_null(_ms.panel(), "po rozbiórce – spis")
+	assert_null(_ms.panel(), "po rozbiórce – koniec karty")
+
+
+# --- w prawdziwej Piwnicy ---------------------------------------------------------------------------------------------
+
+func _cellar() -> PanelTabs:
+	var cellar := (load(CELLAR) as PackedScene).instantiate()
+	add_child_autofree(cellar)
+	await get_tree().process_frame
+	_floor = cellar.find_child("Floor", true, false) as FloorView
+	return cellar.find_children("*", "PanelTabs", true, false)[0] as PanelTabs
+
+
+## Karta sztuki `inst`: ze spisu (karteczka „stoi: n”) albo wprost z posadzki.
+func _enter(tabs: PanelTabs, def: StringName, inst: int, from_list: bool) -> MachinePanel:
+	if from_list:
+		tabs.button(&"machines").pressed.emit()
+	else:
+		await get_tree().process_frame  # posadzka ustawia świeżo zbudowaną
+		(_floor.machine_double_pressed as Signal).emit(inst)
+	assert_eq(tabs.open_tab, &"machines")
+	_ms = tabs.find_child("MachinesScreen", true, false) as MachinesScreen
+	await get_tree().process_frame
+	_ms.refresh()
+	if from_list:
+		assert_false(_ms.is_card(), "spis to nie karta")
+		_ms.pick((DB.machine(def) as MachineDef).family)
+		_ms.slot(def).card_button().pressed.emit()
+	assert_true(_ms.is_card(), "karta otwarta")
+	return _ms.panel()
+
+
+func _in_cellar(tabs: PanelTabs, pauses: Array, how: String) -> void:
+	assert_eq(tabs.open_tab, &"", "%s – Piwnica, nie spis" % how)
+	assert_false(PanelTabs.is_open(), how)
+	assert_false(tabs.button(&"machines").active, "%s – zakładka zgaszona" % how)
+	assert_eq(Hourglass.pause_reasons(), pauses, "%s – bez pozostawionej pauzy" % how)
+	await get_tree().process_frame
+	assert_null(tabs.find_child("MachinesScreen", true, false), "%s – ekran zwolniony" % how)
+
+
+func test_back_and_escape_lead_to_cellar_from_both_entries() -> void:
+	var id := _stand(&"iron_maiden")
+	var tabs := await _cellar()
+	var pauses := Hourglass.pause_reasons()
+	for from_list: bool in [true, false]:
+		for esc: bool in [false, true]:
+			var p := await _enter(tabs, &"iron_maiden", id, from_list)
+			assert_eq(Hourglass.pause_reasons(), pauses, "karta nie zatrzymuje piasku")
+			if esc:
+				_press(KEY_ESCAPE)
+			else:
+				(p.find_child("Back", true, false) as ArrowButton).pressed.emit()
+			await _in_cellar(tabs, pauses, "%s, %s" % ["ze spisu" if from_list else "z posadzki",
+				"Esc" if esc else "przycisk"])
+
+
+func test_dismantle_leads_to_cellar_even_with_other_machines() -> void:
+	var tabs := await _cellar()
+	var pauses := Hourglass.pause_reasons()
+	for from_list: bool in [true, false]:
+		var id := _stand(&"iron_maiden")
+		assert_gt(Run.machines.instances.size(), 1, "zostaje sąsiednia Maszyna")
+		var p := await _enter(tabs, &"iron_maiden", id, from_list)
+		_click(p.find_child("Field", true, false) as Control)
+		_click(p.find_child("Yes", true, false) as Control)
+		assert_null(Run.machines.get_inst(id), "rozebrana")
+		await get_tree().process_frame
+		await get_tree().process_frame
+		await _in_cellar(tabs, pauses, "rozbiórka")
+
+
+func test_dismantle_last_machine_leads_to_cellar() -> void:
+	var tabs := await _cellar()
+	var pauses := Hourglass.pause_reasons()
+	var last: Object = Run.machines.instances[0]
+	assert_eq(Run.machines.instances.size(), 1, "warunek testu")
+	var p := await _enter(tabs, last.get(&"def_id"), int(last.get(&"id")), true)
+	_click(p.find_child("Field", true, false) as Control)
+	_click(p.find_child("Yes", true, false) as Control)
+	assert_eq(Run.machines.instances.size(), 0, "rozebrana ostatnia")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await _in_cellar(tabs, pauses, "ostatnia")
+
+
+func test_card_from_floor_keeps_new_schematic_signal() -> void:
+	var id := _stand(&"iron_maiden")
+	var tabs := await _cellar()
+	Run.schematics.grant(&"great_wheel", &"debug")
+	var fresh := Run.schematics.new_ids.duplicate()
+	assert_eq(fresh.size(), 2, "warunek testu: Maszyna z karty i ta druga")
+	await _enter(tabs, &"iron_maiden", id, false)
+	_press(KEY_ESCAPE)
+	await get_tree().process_frame
+	assert_eq(Run.schematics.new_ids, [fresh[1]] as Array[StringName], "spisu nie było – nowy schemat dalej nieobejrzany")

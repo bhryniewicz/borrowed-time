@@ -33,7 +33,7 @@ func _rich() -> void:
 
 func test_categories_show_at_most_four_machines() -> void:
 	var ms := await _open()
-	var field := Rect2(Vector2.ZERO, Vector2(1920 - SidePanelJ4.frame_width(), 1080))
+	var field := Rect2(Vector2.ZERO, ms._field.size)  # w headless okno jest wyższe niż 1080
 	for f: StringName in MachinesScreen.FAMS:
 		ms.pick(f)
 		await get_tree().process_frame
@@ -62,10 +62,11 @@ func test_category_stones_are_character_stones() -> void:
 	assert_almost_eq(stones.position.y + CharStoneRow.row_height(),
 		ms._field.size.y - MachinesScreen.STONES_BOTTOM, 1.0, "na dole")
 	stones.hovered.emit(1)
-	assert_not_null(ms.find_child("StoneTip", true, false), "nazwa w dymku")
-	stones.hovered.emit(-1)
+	stones.tiles()[1].mouse_entered.emit()
 	await get_tree().process_frame
-	assert_null(ms.find_child("StoneTip", true, false), "znika")
+	assert_eq(ms.find_children("*Tip*", "PanelContainer", true, false).size(), 0, "najechanie bez dymka")
+	for t: Control in stones.tiles():
+		assert_eq(t.tooltip_text, "", "ani dymka systemowego")
 
 
 func test_locked_has_no_price_and_no_entry() -> void:
@@ -191,20 +192,29 @@ func _mouse(vp: SubViewport, at: Vector2, press := 0) -> void:
 	vp.push_input(e, true)
 
 
-func test_refused_build_marks_missing() -> void:
+func test_refused_build_shows_red_number_and_frame() -> void:
 	Run.schematics.grant(&"iron_maiden", &"debug")
 	Run.spend(&"blood", Run.blood, &"test")
 	Run.spend(&"souls", Run.souls, &"test")
 	var ms := await _open()
 	var s := ms.slot(&"iron_maiden")
-	assert_eq(s.state, &"blocked")
+	assert_eq(s.state, &"poor")
 	for c: Array in s.costs:
 		assert_eq(c[2], c[0] != "sand_s", "brakuje wszystkiego poza czasem: %s" % c[0])
-	assert_eq(s.why, tr("WHY_NO_BLOOD"), "powód z logiki")
+		var num := s._print.get_children().filter(func(x: Node) -> bool: return x is Label and (x as Label).text == c[1])
+		assert_eq((num[0] as Label).get_theme_color(&"font_color"), Pal.BLOOD if c[2] else Pal.INK, "liczba: %s" % c[1])
+	assert_eq(s.why, "", "bez napisu „brak…”")
+	ms.hover(&"iron_maiden")
+	assert_false(s._stamp.visible, "bez zapowiedzi stempla")
 	var n := Run.machines.instances.size()
+	assert_false(s._frame.visible, "obwódka dopiero po kliknięciu")
 	s.build_pressed.emit(&"iron_maiden")
+	assert_true(s._frame.visible, "klik – czerwona obwódka")
 	assert_false(s.is_stamping(), "odmowa bez stempla")
 	assert_eq(Run.machines.instances.size(), n, "nic nie zbudowano")
+	s._process(MachinePermit.DENY_S)
+	assert_false(s._frame.visible, "obwódka gaśnie")
+	assert_eq(s._sheet.position, Vector2.ZERO, "druk wraca na miejsce")
 	Run.earn(&"blood", 500, &"test")
 	Run.earn(&"souls", 500, &"test")
 	DB.balance.override("floor.slots_block", true)
@@ -233,7 +243,7 @@ func test_tip_above_the_row() -> void:
 		await get_tree().process_frame
 		var tip := ms.find_child("SlotTip", true, false) as Control
 		assert_not_null(tip, "dymek z opisem")
-		assert_lt(tip.position.y + tip.size.y, MachinesScreen.SLOTS_Y, "nie zasłania druków")
+		assert_lt(tip.position.y + tip.size.y, ms.slot(id).position.y, "nie zasłania druków")
 		ms.hover(&"")
 		await get_tree().process_frame
 	assert_null(ms.find_child("SlotTip", true, false), "znika")
@@ -247,6 +257,43 @@ func test_tip_leaves_with_its_category() -> void:
 	assert_eq(ms.find_children("*SlotTip*", "", true, false).size(), 0, "bez osieroconego dymka")
 
 
-func test_permit_words_split_into_rows() -> void:
-	assert_eq(BuildPermitStamp.split("BUILD PERMIT", 2).size(), 2)
-	assert_eq(BuildPermitStamp.split("POZWOLENIE NA BUDOWĘ", 2)[0], "POZWOLENIE")
+func test_info_rows_fit_the_permit() -> void:
+	Run.schematics.grant(&"coil_of_fate", &"debug")
+	var ms := await _open()
+	for f: StringName in MachinesScreen.FAMS:
+		ms.pick(f)
+		for id: StringName in ms._kinds:
+			var s := ms.slot(id)
+			assert_between(s.info.size(), 1, MachinePermit.INFO_ROWS, "linie druku %s" % id)
+			for row: Array in s.info:
+				var w := MachinePermit._text_w(row[0], MachinePermit.INFO_MIN_PX, false) \
+					+ MachinePermit._text_w(row[1], MachinePermit.INFO_MIN_PX)
+				assert_lt(w, MachinePermit.W, "%s: %s" % [id, row])
+
+
+func test_row_centred_between_banner_and_stones() -> void:
+	var ms := await _open()
+	var r := Rect2(ms._slot_at(0, 4), MachinePermit.SIZE)
+	assert_almost_eq(r.position.y - MachinesScreen.TITLE_END.y, ms._stones.position.y - r.end.y, 1.0)
+
+
+func test_costs_centred_with_digits_on_the_icon_axis() -> void:
+	_rich()
+	var ms := await _open()
+	for id: StringName in [&"sand_cage", &"iron_maiden"]:
+		var s := ms.slot(id)
+		var row := Rect2()
+		for c: Control in s._print.get_children():
+			if MachinePermit.COST.intersects(Rect2(c.position, c.size)):
+				row = Rect2(c.position, c.size) if not row.has_area() else row.merge(Rect2(c.position, c.size))
+		assert_almost_eq(row.get_center().x, MachinePermit.COST.get_center().x, 1.0, "%s: koszt na środku" % id)
+	var f := DocFont.BOLD
+	var px := MachinePermit.COST_PX
+	var mid := (f.get_ascent(px) - f.get_descent(px)) * 0.5 - MachinePermit.DIGIT_MID * px
+	assert_almost_eq(mid + MachinePermit.digits_dy(px), 0.0, 0.5, "środek cyfr w osi ikony")
+
+
+func test_stamp_sits_inside_the_field() -> void:
+	var ms := await _open()
+	var s := ms.slot(&"sand_cage")
+	assert_true(MachinePermit.FIELD.encloses(s._stamp.get_transform() * Rect2(Vector2.ZERO, s._stamp.size)))

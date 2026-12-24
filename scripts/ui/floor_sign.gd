@@ -1,6 +1,8 @@
 # FloorSign – podpis lokacji przy wejściu na piętro (24.12.2026): na chwilę u góry pola gry, pośrodku pola (prawy
-# panel odsłonięty) – pojawia się, stoi HOLD_S i znika. Nie zatrzymuje piasku ani myszy; pod przejściem między ekranami
-# czeka, aż przejście się skończy. Wygląd: niski malowany sztandar „P-001 - Otchłań” (FloorSignBanner).
+# panel odsłonięty) – pojawia się, stoi HOLD_S i znika. Nie zatrzymuje myszy; pod przejściem między ekranami czeka,
+# aż przejście się skończy. Zegar stoi, dopóki sztandar wisi – powód `floor_sign` (PAUSE; decyzja autora 24.12.2026);
+# nie ma go jeszcze w Hourglass.PAUSE_REASONS, więc silnik wypisuje ostrzeżenie.
+# Wygląd: niski malowany sztandar „P-001 - Otchłań” (FloorSignBanner).
 # Start życia sam zgłasza pierwszą lokację (piętro −1 + nazwa Kręgu); `announce(n, nazwa)` – inne piętro (wygrywa
 # ostatnie zgłoszenie). „Ogranicz ruch”: samo przenikanie.
 class_name FloorSign
@@ -8,6 +10,7 @@ extends Control
 
 signal finished
 
+const PAUSE := &"floor_sign"
 const FIRST_FLOOR := 1
 const HOLD_S := 2.0
 const FADE_S := 0.25  # „Ogranicz ruch”
@@ -15,6 +18,7 @@ const FADE_S := 0.25  # „Ogranicz ruch”
 var _t := -1.0
 var _next: Array = []  # [numer piętra, nazwa] czekające na koniec przejścia
 var _view: FloorSignBanner
+var _held := false
 
 
 ## Podpis nad zawartością pola gry.
@@ -30,7 +34,12 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	EventBus.life_started.connect(func(p: Dictionary) -> void:
 		announce(FIRST_FLOOR, LevelPaper.circle_name("UI_CIRCLE_TITLE_%d" % int(p.get("circle", 1)))))
-	EventBus.run_loaded.connect(func(_p: Dictionary) -> void: clear())
+	for sig: Signal in [EventBus.run_loaded, EventBus.life_ended]:
+		sig.connect(func(_p: Dictionary) -> void: clear())
+
+
+func _exit_tree() -> void:
+	_release()
 
 
 func announce(floor_no: int, title: String) -> void:
@@ -39,11 +48,19 @@ func announce(floor_no: int, title: String) -> void:
 
 
 func clear() -> void:
+	_release()
 	_next = []
 	_t = -1.0
 	if _view != null:
 		_view.queue_free()
 		_view = null
+
+
+## Start życia zeruje pauzy Klepsydry – wtedy nie ma czego zdejmować.
+func _release() -> void:
+	if _held and Hourglass.is_paused_by(PAUSE):
+		Hourglass.pop_pause(PAUSE)
+	_held = false
 
 
 func _process(delta: float) -> void:
@@ -66,6 +83,9 @@ func _play(floor_no: int, title: String) -> void:
 	add_child(_view)
 	_view.setup(floor_no, title)
 	_t = 0.0
+	if Run.is_alive:
+		Hourglass.push_pause(PAUSE)
+		_held = true
 	if not Settings.reduce_motion:
 		AudioHub.play(FloorSignBanner.SOUND)
 	_place()

@@ -18,6 +18,7 @@
 #   ramka i plakietka z ceną, ikona odświeżenia `shop_reset*`. Logika odmawia (brak środków, półka pełna) – ikona
 #   wyszarzona, kamień lekko przygaszony (OFF_TINT), powód na druczku. Klik: ikona robi pełny obrót, stare ramki
 #   opadają, nowe wsuwają się po kolei (SWAP_*), kamień resetu stoi.
+# - posiadane przedmioty: rząd kafelków GearShelf w prawym górnym rogu (wyłącznik: GearShelf.ENABLED);
 # - klawiatura / pad: `ui_left` / `ui_right` – następna ramka, `ui_accept` (bez spacji – to wajcha automatu) – klik.
 # Klik w ramkę = kupno (`GameAPI.decide({"id": "buy_counter", "params": {"item": …}})`); udany zakup – krótki rozbłysk
 # aureoli. UI tylko czyta (`GameAPI.available_actions()`, `Run.snapshot()`), nic nie liczy. Piasek płynie (D237).
@@ -78,6 +79,7 @@ var _dirty := false
 var _hover_key := ""
 var _note: ShopItemNote
 var _note_key := ""
+var _gear: GearShelf  # posiadane przedmioty (null – wyłączone)
 
 
 ## Kontrakt PanelTabs; dawny argument `{"tab": "schematics"|"machines"}` nic nie zmienia – zawsze towary.
@@ -110,6 +112,7 @@ func _ready() -> void:
 	_note = ShopItemNote.new(note_place)
 	_field.add_child(_note)
 	ScreenBanner.attach(_field, "SCREEN_TITLE_SHOP")  # sztandar nazwy ekranu (lewy górny róg)
+	_gear = GearShelf.attach(_field)
 	TabBits.watch(_on_event)
 	refresh.call_deferred()
 
@@ -190,6 +193,8 @@ func _sand_priced() -> bool:
 func refresh() -> void:
 	if not Run.is_alive or _field == null:
 		return
+	if _gear != null:
+		_gear.refresh()
 	_read()
 	var sig := str(_items.map(func(it: Dictionary) -> String:
 		return "%s:%s:%s" % [it["key"], str(it["cost"]), str(it["why"])])) + str(_reset_act)

@@ -51,7 +51,8 @@ func test_sign_one_line_clear_of_credit_offer() -> void:
 	const FIELD_X := 1401.0  # pole gry bez prawego panelu
 	var free_x := FIELD_X - CreditHourOffer.GAP - CreditHourOffer.SIZE.x - CreditHourOffer.HALO_PAD
 	var keys: Array = range(1, 10).map(func(n: int) -> String: return "UI_CIRCLE_TITLE_%d" % n)
-	keys.append_array(["UI_FLOOR_HELL_NAME", "UI_FLOOR_PURGATORY_NAME", "UI_FLOOR_CRYPT_NAME", "UI_FLOOR_ARCHIVE_NAME"])
+	keys.append_array(["UI_FLOOR_HELL_NAME", "UI_FLOOR_PURGATORY_NAME", "UI_FLOOR_CRYPT_NAME", "UI_FLOOR_ARCHIVE_NAME",
+		"UI_FLOOR_ABYSS_NAME"])
 	var locale := TranslationServer.get_locale()
 	for lang: String in ["pl", "en"]:
 		TranslationServer.set_locale(lang)
@@ -63,3 +64,33 @@ func test_sign_one_line_clear_of_credit_offer() -> void:
 			assert_lt((FIELD_X + b.size.x) * 0.5, free_x, "obok kwitu oferty: " + b.line)
 			b.free()
 	TranslationServer.set_locale(locale)
+
+
+func test_clock_stands_while_sign_hangs() -> void:
+	for way: String in ["koniec", "ogranicz ruch", "queue_free", "inne piętro", "koniec życia"]:
+		Settings.reduce_motion = way == "ogranicz ruch"
+		var field: Control = add_child_autofree(Control.new())
+		var s := FloorSign.attach(field)
+		GameAPI.start_life({"seed": 3})
+		await wait_process_frames(2)
+		assert_true(Hourglass.is_paused_by(FloorSign.PAUSE), "wisi – czas stoi: " + way)
+		var sand := Run.sand_ticks
+		GameAPI.advance(DB.balance.s_to_ticks(1.0))
+		assert_eq(Run.sand_ticks, sand, "piasek stoi: " + way)
+		match way:
+			"queue_free":
+				s.queue_free()
+				await wait_process_frames(2)
+			"koniec życia":
+				GameAPI.end_life(&"test")
+			"inne piętro":
+				s.announce(2, "X")
+				await wait_process_frames(2)
+				assert_true(Hourglass.is_paused_by(FloorSign.PAUSE), "drugi sztandar")
+				s._process(FloorSign.HOLD_S + 2.0)
+			_:
+				s._process(FloorSign.HOLD_S + 2.0)
+		assert_false(Hourglass.is_paused_by(FloorSign.PAUSE), "pauza zdjęta: " + way)
+		GameAPI.end_life(&"test")
+		remove_child(field)
+	Settings.reduce_motion = false

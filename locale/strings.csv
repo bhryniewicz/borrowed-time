@@ -54,7 +54,7 @@ UI_TIER_1,I,I
 UI_TIER_2,II,II
 UI_TIER_3,III,III
 ACTION_BEGIN_LIFE,BEGIN,ROZPOCZNIJ
-ACTION_OPEN_SHARE_TRACK,SHARE PRICE,KURS UDZIAŁÓW
+ACTION_OPEN_SHARE_TRACK,SHARES,UDZIAŁY
 ACTION_GAMBLE_SHARES,STAKE THE BONUS,POSTAW PREMIĘ
 ACTION_KEEP_SHARES,TAKE THE BONUS,WEŹ PREMIĘ
 ACTION_CLOSE_SHARE_TRACK,BACK,WRÓĆ
@@ -74,14 +74,14 @@ DEMON_DEATH_2,Down you go. Up you come. Again.,W dół. W górę. Jeszcze raz.
 DEMON_DEATH_3,"The sand is patient. You, less so.",Piasek jest cierpliwy. Ty mniej.
 DEMON_DEATH_4,Dead again. You're getting good at it.,Znowu martwy. Zaczynasz być w tym dobry.
 DEMON_DEATH_5,Every share is a lesson. Most of mine paid dividends.,Każdy udział to lekcja. Moje głównie wypłacały dywidendy.
-PERK_SAND_RESERVE_NAME,SAND RESERVE,ZAPAS PIASKU
-PERK_SAND_RESERVE_DESC,Every job starts with +{s} sand.,Każde zlecenie zaczyna się z +{s} piasku.
-PERK_SLOW_GRAINS_NAME,BLOOD HOURGLASS,KLEPSYDRA KRWI
-PERK_SLOW_GRAINS_DESC,Every {n} Blood earned adds {s} s of sand (counts toward the kill limit).,Każde {n} zdobytej Krwi dokłada {s} s piasku (wlicza się do limitu zabójstw).
+PERK_SAND_RESERVE_NAME,TIME RESERVE,ZAPAS CZASU
+PERK_SAND_RESERVE_DESC,Every job starts with +{s} on the clock.,Każde zlecenie zaczyna się z +{s} na zegarku.
+PERK_SLOW_GRAINS_NAME,BLOOD WATCH,KRWAWY ZEGAREK
+PERK_SLOW_GRAINS_DESC,Every {n} Blood earned adds {s} s on the clock (counts toward the kill limit).,Każde {n} zdobytej Krwi dokłada {s} s na zegarku (wlicza się do limitu zabójstw).
 PERK_BORROWED_MINUTE_NAME,OVERTIME MINUTE,MINUTA NADGODZIN
-PERK_BORROWED_MINUTE_DESC,"Once per job, when the sand runs out, you get {s} more.","Raz na zlecenie, gdy piasek się skończy, dostajesz jeszcze {s}."
+PERK_BORROWED_MINUTE_DESC,"Once per job, when time runs out, you get {s} more.","Raz na zlecenie, gdy czas się skończy, dostajesz jeszcze {s}."
 PERK_DEEP_RESERVE_NAME,DEEP RESERVE,GŁĘBOKI ZAPAS
-PERK_DEEP_RESERVE_DESC,Every job starts with +{s} more sand.,Każde zlecenie startuje z kolejnymi +{s} piasku.
+PERK_DEEP_RESERVE_DESC,Every job starts with +{s} more on the clock.,Każde zlecenie startuje z kolejnymi +{s} na zegarku.
 PERK_FIFTH_SLOT_NAME,FIFTH SLOT,PIĄTE GNIAZDO
 PERK_FIFTH_SLOT_DESC,+{n} SLOT at the start of every job.,+{n} SLOT na start każdego zlecenia.
 PERK_SCRAP_STASH_NAME,SCRAP STASH,SKRYTKA ZŁOMU
@@ -91,7 +91,7 @@ PERK_QUARTZ_SEED_DESC,Every job starts with {n} Quartz to fit into a Machine.,Ka
 PERK_CAREFUL_HANDS_NAME,SALVAGE RIGHT,PRAWO ZŁOMU
 PERK_CAREFUL_HANDS_DESC,"Dismantling a Machine returns {pct}% of the Blood and Souls it cost, and +{n} Scrap.",Rozbiórka Maszyny zwraca {pct}% zapłaconej Krwi i Dusz oraz +{n} Złomu.
 PERK_CHALK_OUTLINE_NAME,CHALK RITE,RYSUNEK KREDĄ
-PERK_CHALK_OUTLINE_DESC,The first Machine you build each job costs no sand.,Pierwsza Maszyna zbudowana w zleceniu nie kosztuje piasku.
+PERK_CHALK_OUTLINE_DESC,The first Machine you build each job costs no time.,Pierwsza Maszyna zbudowana w zleceniu nie kosztuje czasu.
 PERK_LONGER_QUEUE_NAME,LONGER QUEUE,DŁUŻSZY ZSYP
 PERK_LONGER_QUEUE_DESC,"The wall has +{n} ring, on top of the Crowd.","Ściana ma +{n} pierścień, ponad Tłum."
 PERK_RIPE_SINNERS_NAME,RED CROWD,CZERWONY TŁUM
@@ -109,15 +109,15 @@ PERK_ONE_STAYS_DESC,One helper of your choice follows you into the next job.,Jed
 PERK_THIRD_HAND_NAME,THIRD HAND,TRZECIA RĘKA
 PERK_THIRD_HAND_DESC,Every job starts with a Confessor at work.,Każde zlecenie zaczyna się ze Spowiednikiem przy pracy.
 PERK_CLOCKWORK_HEART_NAME,CLOCKWORK HEART,MECHANICZNE SERCE
-PERK_CLOCKWORK_HEART_DESC,Every Machine you build gives back {s} sand (free ones do not count).,Każda zbudowana Maszyna oddaje {s} piasku (darmowe się nie liczą).
+PERK_CLOCKWORK_HEART_DESC,Every Machine you build gives back {s} of time (free ones do not count).,Każda zbudowana Maszyna oddaje {s} czasu (darmowe się nie liczą).
 PERK_MERCY_LEDGER_NAME,MERCY LEDGER,KSIĘGA ŁASKI
 PERK_MERCY_LEDGER_DESC,Penance pays {pct}% more Souls.,Pokuta daje {pct}% więcej Dusz.
 PERK_PRAYER_BONES_NAME,PRAYER BONES,MODLITEWNE KOŚCI
 PERK_PRAYER_BONES_DESC,Trials: +{pts} pts chance to survive.,Próby: +{pts} pkt szansy na przeżycie.
-PERK_TURNED_GLASS_NAME,TURNED GLASS,ODWRÓCONA KLEPSYDRA
-PERK_TURNED_GLASS_DESC,"Every death in a Trial gives {s} sand, within the kill sand limit of {cap} per minute.","Każda śmierć w Próbie daje {s} piasku, w limicie piasku za zabójstwa {cap} na minutę."
+PERK_TURNED_GLASS_NAME,TURNED HANDS,COFNIĘTE WSKAZÓWKI
+PERK_TURNED_GLASS_DESC,"Every death in a Trial gives {s} on the clock, within the kill time limit of {cap} per minute.","Każda śmierć w Próbie daje {s} czasu, w limicie czasu za zabójstwa {cap} na minutę."
 PERK_ONE_MORE_CHANCE_NAME,ONE MORE CHANCE,JESZCZE JEDNA SZANSA
-PERK_ONE_MORE_CHANCE_DESC,"Once per job, when the sand runs out, you get {s} more (on top of Overtime Minute).","Raz na zlecenie, gdy piasek się skończy, dostajesz jeszcze {s} (niezależnie od Minuty Nadgodzin)."
+PERK_ONE_MORE_CHANCE_DESC,"Once per job, when time runs out, you get {s} more (on top of Overtime Minute).","Raz na zlecenie, gdy czas się skończy, dostajesz jeszcze {s} (niezależnie od Minuty Nadgodzin)."
 UI_BEGIN,BEGIN,ROZPOCZNIJ
 UI_SUMMARY_WON,JOB DONE,ZLECENIE ZAKOŃCZONE
 UI_SUMMARY_LOST,JOB FAILED,ZLECENIE NIEUDANE
@@ -135,7 +135,8 @@ UI_SUMMARY_GAMBLE_TAKE_FMT,TAKE +{n},BIORĘ +{n}
 UI_SUMMARY_GAMBLE_TAKE_SUB,bonus as it stands,premia bez zmian
 UI_SUMMARY_GAMBLE_STAKE,STAKE IT,STAWIAM
 UI_SUMMARY_GAMBLE_STAKE_SUB_FMT,+{w} or 0,+{w} albo 0
-UI_SUMMARY_GAMBLE_ODDS_FMT,{p}%: +{w}. Otherwise 0.,{p}%: +{w}. Inaczej 0.
+UI_SUMMARY_GAMBLE_TAKE,TAKE IT,BIORĘ
+UI_SUMMARY_NEXT,Next: Shares,Dalej: Udziały
 UI_SUMMARY_GAMBLE_AFTER_FMT,AFTER {no},{no}
 UI_NEXT_STEP,NEXT,DALEJ
 UI_ROW_SUB_MINUTES,MINUTES SURVIVED,PRZETRWANE MINUTY
@@ -324,14 +325,14 @@ CIRCLE_6_RULE,"Longer jobs still. {shackle_choices} shackle cards to choose from
 CIRCLE_7_RULE,"Longer jobs still. {shackle_choices} shackle cards to choose from.","Zlecenia jeszcze dłuższe. Karty Kajdan do wyboru: {shackle_choices}."
 CIRCLE_8_RULE,"Longer jobs still. {shackle_choices} shackle cards to choose from.","Zlecenia jeszcze dłuższe. Karty Kajdan do wyboru: {shackle_choices}."
 CIRCLE_9_RULE,"Longer jobs still. {shackle_choices} shackle cards to choose from.","Zlecenia jeszcze dłuższe. Karty Kajdan do wyboru: {shackle_choices}."
-SHACKLE_HEAVY_SAND_NAME,HEAVY SAND,CIĘŻKI PIASEK
-SHACKLE_HEAVY_SAND_DESC,The sand falls {v} faster.,Piasek sypie się {v} szybciej.
+SHACKLE_HEAVY_SAND_NAME,RUSHING WATCH,SPIESZĄCY ZEGAREK
+SHACKLE_HEAVY_SAND_DESC,Your watch runs {v} faster.,Zegarek chodzi {v} szybciej.
 SHACKLE_SHORT_FUSE_NAME,SHORT FUSE,KRÓTSZY LONT
-SHACKLE_SHORT_FUSE_DESC,"The sand falls {v}% faster and the alarm sounds {a} sooner.","Piasek sypie się {v}% szybciej, a alarm włącza się {a} wcześniej."
+SHACKLE_SHORT_FUSE_DESC,"Your watch runs {v}% faster and the alarm sounds {a} sooner.","Zegarek chodzi {v}% szybciej, a alarm włącza się {a} wcześniej."
 SHACKLE_USURY_NAME,USURY,LICHWA
 SHACKLE_USURY_DESC,"Everything in the Shop, and the Blood and Souls price of Machines, costs {v}% more.",Wszystko w Sklepie oraz cena Maszyn w Krwi i Duszach rośnie o {v}%.
 SHACKLE_DRY_VEINS_NAME,DRY VEINS,SUCHE ŻYŁY
-SHACKLE_DRY_VEINS_DESC,Kills return at most {c} s of sand per minute.,Zabójstwa oddają najwyżej {c} s piasku na minutę.
+SHACKLE_DRY_VEINS_DESC,Kills return at most {c} s of time per minute.,Zabójstwa oddają najwyżej {c} s czasu na minutę.
 SHACKLE_DULL_BLADES_NAME,DULL BLADES,TĘPE OSTRZA
 SHACKLE_DULL_BLADES_DESC,Verdict Machines work {v}% longer.,Maszyny Wyroku pracują {v}% dłużej.
 SHACKLE_COLD_CHOIR_NAME,COLD CENSERS,ZIMNE KADZIELNICE
@@ -343,7 +344,7 @@ SHACKLE_RUSTED_GEARS_DESC,The gears rust: Machines worked by a helper run {v}% s
 SHACKLE_DEAF_EXECUTIONER_NAME,DEAF EXECUTIONER,GŁUCHY KAT
 SHACKLE_DEAF_EXECUTIONER_DESC,Each Executioner takes {n} Blood upkeep every {s}.,Każdy Kat bierze {n} Krwi utrzymania co {s}.
 SHACKLE_BLIND_CONFESSOR_NAME,BLIND CONFESSOR,ŚLEPY SPOWIEDNIK
-SHACKLE_BLIND_CONFESSOR_DESC,Each Confessor takes {n} of sand upkeep every {s}.,Każdy Spowiednik bierze {n} piasku utrzymania co {s}.
+SHACKLE_BLIND_CONFESSOR_DESC,Each Confessor takes {n} of time upkeep every {s}.,Każdy Spowiednik bierze {n} czasu utrzymania co {s}.
 SHACKLE_SAY_1,Oversight has noticed you. Pick your sanction.,Nadzór was zauważył. Proszę wybrać sankcję.
 SHACKLE_SAY_2,Still over the limits. Another directive.,Nadal ponad normę. Kolejne rozporządzenie.
 SHACKLE_SAY_3,This is now a repeat offence. Choose.,To już recydywa. Proszę wybierać.
@@ -409,15 +410,16 @@ WHY_NO_RUN,NO SAVED JOB,BRAK ZAPISANEGO ZLECENIA
 WHY_RUN_IN_PROGRESS,JOB IN PROGRESS,ZLECENIE W TOKU
 WHY_DECISION_OPEN,FINISH THE DECISION FIRST,NAJPIERW DOKOŃCZ DECYZJĘ
 UI_MENU_CONTINUE,CONTINUE,KONTYNUUJ
-UI_MENU_SHARE_TRACK,SHARE PRICE,KURS UDZIAŁÓW
+UI_MENU_SHARE_TRACK,SHARES,UDZIAŁY
 UI_MENU_SETTINGS,SETTINGS,USTAWIENIA
 UI_MENU_QUIT,QUIT,WYJDŹ
 UI_MENU_NEW_LIFE,NEW JOB,NOWE ZLECENIE
 UI_MENU_ABANDON_TITLE,JOB TERMINATION,ZERWANIE ZLECENIA
-UI_MENU_ABANDON_BODY,This job will be terminated. You get a report and 0 Shares.,Zlecenie zostanie zerwane. Dostaniesz raport i 0 Udziałów.
+UI_MENU_ABANDON_BODY,This job will be terminated. You get 0 Shares.,Zlecenie zostanie zerwane. Dostaniesz 0 Udziałów.
 UI_MENU_ABANDON_NO,RESIGNATION R-1,REZYGNACJA R-1
 UI_PAUSE_TITLE,PAUSED,PAUZA
 UI_PAUSE_RESUME,RESUME,WRÓĆ DO GRY
+UI_PAUSE_ABANDON,ABANDON JOB,PORZUĆ ZLECENIE
 UI_PAUSE_MAIN_MENU,SAVE · MAIN MENU,ZAPISZ · MENU
 UI_PAUSE_QUIT_AUTOSAVE,"A decision is open: quitting keeps the last autosave, from before it.","Decyzja jest otwarta: wyjście zostawia ostatni autozapis, sprzed niej."
 HUD_MENU_CORNER_TIP,MENU · ESC,MENU · ESC
@@ -500,8 +502,13 @@ UI_CREDIT_PICK,LATE PENALTY · TICK ONE,KARA UMOWNA · ZAZNACZ JEDNO
 UI_CREDIT_PICK_FIRST,TICK A PENALTY FIRST,NAJPIERW ZAZNACZ KARĘ
 UI_CREDIT_WAIVER_PAY,I PAY,PŁACĘ
 UI_ALL_OR_NOTHING,ALL OR NOTHING,WSZYSTKO ALBO NIC
-UI_CREDIT_WAIVER_RULE_FMT,{p}%: no penalty. Otherwise {price}.,{p}%: bez kary. Inaczej {price}.
 UI_CREDIT_WAIVER_WON,WAIVED,UMORZONO
+UI_CREDIT_WAIVER_END,JOB TERMINATED,KONIEC ZLECENIA
+UI_CREDIT_WARN_NO,NOTICE N-2,OSTRZEŻENIE N-2
+UI_CREDIT_WARN_TITLE,ARE YOU SURE?,NA PEWNO GRASZ?
+UI_CREDIT_WARN_BODY,You can't cover the double penalty. Lose and you fail the whole job.,Nie stać cię na podwójną karę. Przegrana to koniec całego zlecenia.
+UI_CREDIT_WARN_GO,I PLAY,GRAM
+UI_CREDIT_WARN_BACK,GO BACK,WRACAM
 UI_CREDIT_GAMBLE_CLAUSE,RANDOM CLAUSE §7 · INTEREST-FREE,KLAUZULA LOSOWA §7 · BEZ ODSETEK
 UI_CREDIT_GAMBLE_PAY,I PAY,PŁACĘ
 UI_CREDIT_GAMBLE_PLAY,I GAMBLE FOR A WAIVER,GRAM O UMORZENIE
@@ -546,6 +553,16 @@ HUD_REEL_PRIZE_AMOUNT_FMT,+{n},+{n}
 HUD_REEL_PRIZE_WHAT_SCHEMATIC_FMT,SCHEMATIC: {name},SCHEMAT: {name}
 HUD_LEVER_COST_FMT,Pull the lever · costs {t},Pociągnij wajchę · koszt {t}
 HUD_REEL_BONUS_NAME,SCATTER BONUS,SCATTER BONUS
+UI_GEAR_TITLE,EQUIPMENT LIST,WYKAZ WYPOSAŻENIA
+UI_GEAR_NO,LIST W-1,WYKAZ W-1
+UI_GEAR_EMPTY,NO EQUIPMENT,BRAK WYPOSAŻENIA
+UI_GEAR_EMPTY_DESC,Things you buy in the shop are listed here.,Tu trafiają przedmioty kupione w sklepie.
+UI_GEAR_SCOPE_FLOOR,For this floor,Na to piętro
+UI_GEAR_SCOPE_LIFE,Until the job ends,Do końca zlecenia
+UI_GEAR_OWNED_FMT,You have {n} of {max},Masz {n} z {max}
+UI_GEAR_D_BLOODLETTING,Each one slows the sand by {pct}%.,Każde spowalnia piasek o {pct}%.
+UI_GEAR_D_GRACE,Trials: +{pts} pts to survive.,Próby: +{pts} pkt do przeżycia.
+UI_GEAR_D_FRENZY,One machine works {boost}% faster.,Jedna Maszyna pracuje {boost}% szybciej.
 UI_SHOP_EMPTY,THE SHELF IS EMPTY,PÓŁKA JEST PUSTA
 UI_SHOP_ITEM_NO_FMT,SLIP S-{n},KWIT S-{n}
 UI_SHOP_RESET_DESC,Swaps the goods on the shelf and refills the stock. Costs more every time.,Wymienia towary na półce i uzupełnia zapas. Za każdym razem drożej.
@@ -634,6 +651,31 @@ UI_CS_BANES,DRAWBACKS,WADY
 UI_CS_NONE,NONE,BRAK
 UI_CS_POSITION,POSITION,STANOWISKO
 UI_CS_NOTES,NOTES,UWAGI
+UI_CS_MARK_HORNS,HORNS,ROGI
+UI_CS_MARK_HORNS_DESC,Bring down the boss of the first floor.,Pokonaj bossa pierwszego piętra.
+UI_CS_MARK_SKULL,SKULL,CZASZKA
+UI_CS_MARK_SKULL_DESC,Bring down the boss of the second floor.,Pokonaj bossa drugiego piętra.
+UI_CS_MARK_EYE,EYE,OKO
+UI_CS_MARK_EYE_DESC,Bring down the boss of the third floor.,Pokonaj bossa trzeciego piętra.
+UI_CS_MARK_CROWN,CROWN,KORONA
+UI_CS_MARK_CROWN_DESC,Bring down the final boss.,Pokonaj ostatniego bossa.
+UI_CS_MARK_GATE,WAY DOWN,ZEJŚCIE
+UI_CS_MARK_GATE_DESC,Reach the bottom by every way down.,Dotrzyj na dno każdą drogą zejścia.
+UI_CS_MARK_AXE,FULL CREW,PEŁNA OBSADA
+UI_CS_MARK_AXE_DESC,Finish a contract without losing a single helper.,Ukończ zlecenie bez straty pomocnika.
+UI_CS_MARK_DICE,ALL OR NOTHING,WSZYSTKO ALBO NIC
+UI_CS_MARK_DICE_DESC,Stake everything and win.,Postaw wszystko i wygraj.
+UI_CS_MARK_CRYSTAL,FULL SET,KOMPLET
+UI_CS_MARK_CRYSTAL_DESC,Gather every kind of crystal in one contract.,Zbierz każdy rodzaj kryształu w jednym zleceniu.
+UI_CS_MARK_WATCH,AHEAD OF TIME,PRZED CZASEM
+UI_CS_MARK_WATCH_DESC,Finish a contract with time to spare.,Ukończ zlecenie z zapasem czasu.
+UI_CS_MARK_SEAL,COMPANY SEAL,PIECZĘĆ FIRMY
+UI_CS_MARK_SEAL_DESC,Finish a contract at the highest stake.,Ukończ zlecenie o najwyższej stawce.
+UI_CS_MARK_HIDDEN,???,???
+UI_CS_MARK_HIDDEN_DESC,The file is silent on this one.,Akta o tym milczą.
+UI_CS_MARK_STATE_OFF,Not earned,Niezdobyty
+UI_CS_MARK_STATE_ON,Earned,Zdobyty
+UI_CS_MARK_STATE_BLOOD,Earned in blood,Zdobyty krwią
 UI_CHAR_WORKER_FMT,PERSONNEL FILE P-0{n},AKTA OSOBOWE P-0{n}
 UI_CS_BUTCHER_BOON_VAL,-{pct}%,-{pct}%
 UI_CS_BUTCHER_BOON_LBL,VERDICT MACHINES,MASZYNY WYROKU
@@ -769,7 +811,6 @@ UI_MACHINES_FLOOR,CELLAR SLOTS,GNIAZDA PIWNICY
 UI_MACHINES_FREE_FMT,FREE {n} / {total},WOLNE {n} / {total}
 UI_MACHINES_SLOT_FREE,Free slot · pick a machine below,Wolne gniazdo · wybierz Maszynę niżej
 UI_MACHINES_SLOT_SEALED,Sealed · +1 SLOT is sold in the shop,Zamurowane · +1 GNIAZDO kupisz w sklepie
-UI_BUILD_PERMIT,BUILD PERMIT,POZWOLENIE NA BUDOWĘ
 UI_PERMIT_NO_FMT,B-{n},B-{n}
 UI_PERMIT_STANDS_FMT,stands: {n},stoi: {n}
 UI_MACHINES_OPEN_HINT,Click to open its sheet.,"Kliknij, żeby otworzyć jej kartę."
@@ -817,7 +858,7 @@ UI_MPANEL_DISM_REFUND_FMT,Scrap back: {n},Zwrot Złomu: {n}
 UI_MPANEL_DISM_YES,YES,TAK
 UI_MPANEL_DISM_NO,NO,NIE
 UI_MPANEL_MISSING_SCRAP_FMT,MISSING {n} SCRAP,BRAKUJE {n} ZŁOMU
-UI_SHARES_TITLE,SHARE PRICE,KURS UDZIAŁÓW
+UI_SHARES_TITLE,SHARES,UDZIAŁY
 UI_SHARES_SHEET_FMT,SHARE PRICE · SHEET {n} OF {max},NOTOWANIA · ARKUSZ {n} Z {max}
 UI_SHARES_QUOTE_NO,QUOTE 7-K,NOTOWANIE 7-K
 UI_SHARES_CARD_NO_FMT,GRANT 7-{n},PRZYDZIAŁ 7-{n}
@@ -872,7 +913,7 @@ UI_SHARES_D_COIL_OF_FATE,"Three seats, three endings. The order matters.","Trzy 
 UI_SHARES_D_CIRCLE_9,The last floor. The client refuses to give a name.,Ostatnie piętro. Klient nie chce podać nazwiska.
 UI_DISTILL_KEY_TAKE_TIP,Take the crystal. It goes to your store.,Bierzesz kryształ. Trafia do magazynu.
 UI_DISTILL_KEY_MORE_TIP,You play for a better crystal. On an X you lose this one.,"Grasz o lepszy kryształ. Przy X tracisz ten, który masz."
-UI_FLOOR_TITLE,Way Down,Zejście
+UI_FLOOR_TITLE,Next level,Następny poziom
 UI_FLOOR_LINE_FMT,Floor {n} is closed. Stamp one way down.,Piętro {n} zamknięte. Podbij jedno zejście.
 UI_FLOOR_LINE_ONE_FMT,"Floor {n} is closed. There is one way down, but it still needs a stamp.","Piętro {n} zamknięte. Droga jest jedna, ale podbić trzeba."
 UI_FLOOR_DOC_FMT,TRIP 4-{n},WYJAZD 4-{n}
@@ -897,6 +938,33 @@ UI_FLOOR_CRYPT_HOST,Night Warden,nocny dozorca
 UI_FLOOR_ARCHIVE_NAME,ARCHIVE,ARCHIWUM
 UI_FLOOR_ARCHIVE_RULE,"Slower Machines, bigger loot.","Maszyny wolniejsze, łup większy."
 UI_FLOOR_ARCHIVE_HOST,Senior Archivist,starsza archiwistka
-UI_FLOOR_ABYSS_NAME,CRYPTS,KRYPTY
+UI_FLOOR_ABYSS_NAME,UNDERGROUND,PODZIEMIA
 UI_FLOOR_ABYSS_RULE,Dark. You cannot see who falls.,"Ciemno. Nie widać, kto spada."
 UI_FLOOR_ABYSS_HOST,the Board,zarząd
+UI_STAY_TITLE,WHAT NEXT?,CO DALEJ?
+UI_STAY_LINE_OPEN,There is a way down. Stamp one form.,Trafiło się zejście. Podbij jedno.
+UI_STAY_LINE_LAST,The next way down opens only once the floor is clean.,Następne zejście dopiero po wyczyszczeniu piętra.
+UI_STAY_LINE_CLEARED,The floor is clean. Nothing left to do here.,Piętro wyczyszczone. Nic tu już po tobie.
+UI_STAY_DOC_FMT,DECISION 5-{n},DECYZJA 5-{n}
+UI_STAY_ORDER_NO,DECISION 5-1,DECYZJA 5-1
+UI_STAY_WHERE_FMT,"{floor}, wave {n} of {of}","{floor}, fala {n} z {of}"
+UI_STAY_STAY,STAY,ZOSTAJĘ
+UI_STAY_DESCEND,GO DOWN,SCHODZĘ
+UI_STAY_LEFT_SHORT,LEFT,ZOSTAŁO
+UI_STAY_DONE_FMT,Wave {n} of {of} done.,Fala {n} z {of} za tobą.
+UI_STAY_LEFT,TIME LEFT,ZOSTAŁO CZASU
+UI_STAY_WAVE_FMT,Next wave: {n} Damned,Następna fala: {n} Potępionych
+UI_STAY_CLEARED,No more waves on this floor.,Na tym piętrze nie ma więcej fal.
+UI_STAY_LOOT,UP FOR GRABS,DO ZGARNIĘCIA
+UI_STAY_LOOT_FMT,~{n},~{n}
+UI_STAY_CHANCE_FMT,{n}%,{n}%
+UI_STAY_NONE,0,0
+UI_STAY_WARN,This way down may not come back.,Zejście może już nie wrócić.
+UI_STAY_LAST,LAST CHANCE TO GO DOWN,OSTATNIA OKAZJA ZEJŚCIA
+UI_STAY_TAKE,COMING WITH YOU,ZABIERASZ
+UI_STAY_NEW_TIME,TIME DOWN THERE,CZAS NA DOLE
+UI_STAY_NEW_TIME_FMT,Time down there: {t},Czas na dole: {t}
+UI_STAY_BLOOD,BLOOD,KRWI
+UI_STAY_SOUL,SOULS,DUSZ
+UI_STAY_SCRAP,SCRAP,ZŁOMU
+UI_STAY_CRYSTAL,CRYSTAL,NA KRYSZTAŁ

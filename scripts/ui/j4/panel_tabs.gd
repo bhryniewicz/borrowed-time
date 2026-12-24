@@ -67,6 +67,7 @@ var _screen: Control
 var _t := 0.0
 var _dirty := true
 var _was_secret := false
+var _was_card := false
 
 
 func _ready() -> void:
@@ -180,10 +181,17 @@ func open(id: StringName, args := {}) -> void:
 
 ## Klik w przycisk: otwarta zakładka – zamknij, inna – otwórz (przełącz).
 func _on_pressed(id: StringName) -> void:
-	if open_tab == id and _screen != null:
+	if open_tab == id and _screen != null and not _card():
 		close()
 	else:
+		if _card():  # karta Maszyny to osobny ekran – zębatka otwiera z niej spis
+			_free_screen()
 		open(id)
+
+
+## Na warstwie zakładki stoi karta zbudowanej Maszyny (osobny ekran), nie spis.
+func _card() -> bool:
+	return _screen is MachinesScreen and (_screen as MachinesScreen).is_card()
 
 
 func close() -> void:
@@ -215,6 +223,9 @@ func _process(delta: float) -> void:
 	_t -= delta
 	if _t <= 0.0:
 		_t = RARE_S
+		_dirty = true
+	if _card() != _was_card:
+		_was_card = _card()
 		_dirty = true
 	if _dirty:
 		_dirty = false
@@ -273,8 +284,8 @@ func refresh() -> void:
 				b.disabled = block or not ResourceLoader.exists(SCREENS.get(t[0], ""))
 				b.fresh = alive and _new_in(t[0])
 		b.tooltip_text = ""  # bez podpowiedzi (autor 19.12.2026: gracz ma wiedzieć sam)
-		b.active = open_tab == t[0] and _screen != null
-		b.dimmed = open_tab != &"" and not b.active
+		b.active = open_tab == t[0] and _screen != null and not _card()
+		b.dimmed = open_tab != &"" and not b.active and not _card()
 
 
 func _any_enabled(action: StringName) -> bool:
@@ -300,7 +311,7 @@ func _new_in(id: StringName) -> bool:
 			var ids := {}
 			for s: StringName in Run.schematics.new_ids:
 				ids[s] = true
-			if open_tab == id:
+			if open_tab == id and not _card():
 				_seen_schem = ids
 			return not _seen_schem.has_all(ids.keys())
 		&"shop":

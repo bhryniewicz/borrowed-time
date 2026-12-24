@@ -174,7 +174,7 @@ func test_begin_on_stone_axis() -> void:
 
 
 func test_one_light_colour_per_character() -> void:
-	var want := {"condemned": Pal.BONE, "butcher": Pal.ALARM, "penitent": Pal.ALARM, "gambler": Pal.GRACE,
+	var want := {"condemned": Pal.BONE, "butcher": Pal.ALARM, "penitent": Pal.GRACE, "gambler": Pal.BONE,
 		"clockmaker": Pal.GRACE}
 	for id: String in want:
 		assert_eq(CharEnterFx.colors(id)["glow"], want[id], id)
@@ -276,8 +276,8 @@ func test_card_shows_charges_as_icon_and_number() -> void:
 				assert_does_not_have(labels, tr(key))
 			var icon := host.find_children("Charges", "TextureRect", true, false)[0] as TextureRect
 			assert_eq(icon.tooltip_text, tr("UI_CS_CHARGES"))
+			assert_eq(icon.texture, UiAssets.texture(&"icon_charge_hood"), "jeden czarny kaptur dla każdej klasy")
 			var kind := PanelCrest.kind_of(StringName(str(c["id"])))
-			assert_eq(icon.texture, UiAssets.texture(StringName("icon_charge_hood_%s" % kind)), "kaptur w barwie klasy")
 			var stone: Color = CharEnterFx.colors(str(c["id"]))["glow"]
 			assert_eq(kind, {Pal.BONE: &"white", Pal.ALARM: &"red", Pal.GRACE: &"green"}[stone], "barwa jak kamień")
 			var title := labels[tr("UI_CREST_%s_NAME" % str(c["id"]).to_upper())] as Label

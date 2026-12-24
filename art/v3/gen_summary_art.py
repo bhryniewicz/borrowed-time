@@ -4,8 +4,9 @@
 ROBOCZE (status `placeholder`) – docelowo grafika autora.
   bg      assets/sprites/v3/summary/summary-bg-{win,fail}.png  960×540 – TYMCZASOWO ilustracje postaci autora, odbite
           (postać w lewej, odsłoniętej części ekranu), rozmyte i przyciemnione; docelowo dyrektor działu.
-  report  assets/ui/form/form_report{,_fail}.png  800×866 RGBA – druk raportu po wygranej / przegranej: arkusz jak
+  report  assets/ui/form/form_report{,_fail}.png  800×1032 RGBA – druk raportu po wygranej / przegranej: arkusz jak
           druki poziomów (firm_sheet), kreski działów, przerywane pole pieczątki. Teksty rysuje gra.
+          Do tego form_report{,_fail}_blank.png – wycinek tego samego papieru bez pola (pola wyboru premii).
   void    assets/ui/stamp/report_void_strokes.png – pole pieczątki skreślone piórem (próbka). Bez tekstu.
 Pieczątka przegranej: gen_stamp_signs.py.
 
@@ -35,10 +36,11 @@ def build_bg() -> None:
 
 # ---------------------------------------------------------------- druk raportu
 
-REPORT = (800, 866)  # SummarySheet.SIZE
-RULES = (150, 298)  # kreski: pod czasem zlecenia, pod tytułem PREMIA (LifeSummaryScreen)
-TOTAL_H = 212  # stopka: kreska 6 px pod `h - TOTAL_H`
-STAMP = (478, 672, 778, 818)  # pole pieczątki = SummarySheet.FIELD
+REPORT = (800, 1032)  # SummarySheet.SIZE
+RULES = (150, 298, 882)  # kreski: pod czasem zlecenia, pod tytułem PREMIA, nad stopką „dalej” (LifeSummaryScreen)
+TOTAL_H = 326  # RAZEM: kreska 6 px pod `h - TOTAL_H`
+STAMP = (478, 724, 778, 870)  # pole pieczątki = SummarySheet.FIELD
+BLANK = (470, 716, 786, 878)  # = SummarySheet.BLANK
 SHEETS = {"form_report": (117, 11), "form_report_fail": (119, 27)}  # wygrana i przegrana: (papier, brzegi)
 
 
@@ -46,14 +48,17 @@ def build_report() -> None:
     import firm_sheet as fs
     w, h = REPORT
 
-    def ink(d):
+    def ink(d, stamp=True):
         for y in RULES:
             fs.rule(d, 28, w - 22, y)
-        fs.field(d, *STAMP)
+        if stamp:
+            fs.field(d, *STAMP)
 
     for name, (seed, tear) in SHEETS.items():
         img = fs.printed(fs.paper(w, h, seed, foot=TOTAL_H), seed + 14, ink)
         fs.torn(img, tear).save(ROOT / f"assets/ui/form/{name}.png", optimize=True)
+        bare = fs.printed(fs.paper(w, h, seed, foot=TOTAL_H), seed + 14, lambda d: ink(d, False))
+        fs.torn(bare, tear).crop(BLANK).save(ROOT / f"assets/ui/form/{name}_blank.png", optimize=True)
 
 
 # ---------------------------------------------------------------- przegrana: pole pieczątki

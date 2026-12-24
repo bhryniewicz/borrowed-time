@@ -161,10 +161,10 @@ def skull(a, x, y):
     a.poly([(x, y + 66), (x + 28, y + 122), (x - 28, y + 122)], 0)
 
 
-def double():  # rogata czaszka ×2
+def double():  # rogata czaszka, w rogu mały dopisek ×2 (jak na bębnie; autor 24.12.2026)
     a = Art()
-    skull(a, 400, 400)
-    a.text("×2", (740, 90, 1340, 650), track=30)
+    skull(a, 700, 400)
+    a.text("×2", (985, 470, 1200, 650), track=24)
     return a
 
 

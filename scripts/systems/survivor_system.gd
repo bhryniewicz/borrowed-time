@@ -286,8 +286,8 @@ func can_collect(index: int) -> Dictionary:
 
 
 ## Odbior: krysztal (amount sztuk; 1 bez destylacji) do zapasu (zrodlo alembic); souls_x3 (stary zapis) – Dusze ×
-## alembic_souls_mult wyceny.
-func collect(index: int) -> Dictionary:
+## alembic_souls_mult wyceny. auto = bez decyzji gracza (najlepszy krysztal z destylacji).
+func collect(index: int, auto: bool = false) -> Dictionary:
 	var c := cauldrons[index]
 	var souls := 0
 	var crystal := ""
@@ -298,7 +298,7 @@ func collect(index: int) -> Dictionary:
 		crystal = String(c.result)
 		Run.add_crystal(c.result, c.amount, SOURCE_ALEMBIC)
 	var p := {"cauldron": index, "kind": String(c.survivor.kind), "result": String(c.result), "souls": souls,
-		"crystal": crystal, "amount": c.amount, "level": c.level}
+		"crystal": crystal, "amount": c.amount, "level": c.level, "auto": auto}
 	c.clear()
 	EventBus.emit(&"alembic_collected", p)
 	return p

@@ -124,6 +124,7 @@ func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
 			# M9: nakladka Kajdan pauzuje gre – bot domyka ja przed innymi krokami.
 			if Run.is_alive:
 				bot.years_step()
+				bot.phase_step()
 			if Run.is_alive:
 				bot.step()
 		# M11: plansze odblokowania (continue_unlock), oferta „postaw premie” – summary juz z ostatecznymi Udzialami.

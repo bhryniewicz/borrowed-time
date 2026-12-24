@@ -45,11 +45,11 @@ const DENY_SHAKE := 2.0  # drżenie kaptura przy odmowie (px)
 const CHARS: Array[StringName] = [&"condemned", &"butcher", &"clockmaker", &"gambler", &"penitent"]
 ## barwa klasy: white / red / green – jak światło kamienia na wyborze postaci (CharEnterFx.COL `glow`)
 const KIND := {
-	&"condemned": &"white", &"butcher": &"red", &"penitent": &"red", &"gambler": &"green", &"clockmaker": &"green",
+	&"condemned": &"white", &"butcher": &"red", &"penitent": &"green", &"gambler": &"white", &"clockmaker": &"green",
 }
 ## ta sama barwa jako token palety (rozbłysk przy użyciu, snopy ReelPowerFx)
 const CLASS_COL := {
-	&"condemned": Pal.BONE, &"butcher": Pal.BLOOD, &"penitent": Pal.BLOOD, &"gambler": Pal.GRACE,
+	&"condemned": Pal.BONE, &"butcher": Pal.BLOOD, &"penitent": Pal.GRACE, &"gambler": Pal.BONE,
 	&"clockmaker": Pal.GRACE,
 }
 

@@ -35,6 +35,8 @@ static func is_visit_sym(id: String) -> bool:
 ## Pola siatki z symbolem kontrolera; col >= 0 – tylko ta kolumna (respin).
 static func cells_in(g: Array, cols: int, col: int = -1) -> Array[int]:
 	var out: Array[int] = []
+	if PhaseSystem.on():
+		return out  # petla pietra: kontroler wylaczony
 	for i in g.size():
 		if is_visit_sym(str(g[i])) and (col < 0 or i % cols == col):
 			out.append(i)

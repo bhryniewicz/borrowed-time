@@ -26,8 +26,8 @@ uniform float coin_flash : hint_range(0.0, 1.0) = 0.0;
 uniform vec4 coin_color : source_color = vec4(1.0);
 
 // moneta na ikonie worka: pochylona elipsa z konturem (środek i odwrotność macierzy kształtu, px)
-const vec2 COIN = vec2(48.58, 57.88);
-const vec3 COIN_Q = vec3(0.00583, 0.00140, 0.00853);
+const vec2 COIN = vec2(45.54, 54.47);
+const vec3 COIN_Q = vec3(0.00820, 0.00197, 0.01200);
 
 bool in_coin(vec2 q) {
 	vec2 d = q - COIN;

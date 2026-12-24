@@ -2,13 +2,13 @@
 """Spis MASZYN v3 (autor 27.12.2026: Maszyny to dokumenty, kategorie to kamienie wyboru postaci) – ROBOCZE.
 
 Wyjście (assets/ui/machines/build/):
-  permit_{1..4}.png            druk B-nn 268×452: papier rodziny druków, pasek, wydarte okno na zdjęcie, kreska, pole
-                               stempla; bez tekstów i cienia (współrzędne = scripts/ui/machine_permit.gd)
+  permit_{1..4}.png            druk B-nn 300×568: papier rodziny druków, pasek, wydarte okno na zdjęcie, linie
+                               informacji, kreska, pole stempla; bez tekstów i cienia (współrzędne = scripts/ui/machine_permit.gd)
   permit_hall_{verdict,trial,penance}.png   pusta hala pod zdjęciem (gen_machine_sheet.hall)
   glyph_{verdict,trial,penance}.png  ikony kategorii 84×84 w skali i barwach glifów postaci (assets/ui/char_select/)
   permit_lock.png              kłódka na zdjęciu Maszyny bez schematu
-Wyjście (assets/ui/stamp/): build_permit_plate_{a,b}.png – odcisk „POZWOLENIE NA BUDOWĘ” 480×237 bez słów (słowa z tr()
-  wbija gra: BuildPermitStamp), build_permit_ink.png – farba pod słowa.
+Wyjście (assets/ui/stamp/): build_permit_plate_b.png – odcisk budowy 480×237 (BuildPermitStamp): ramka, linie i młot
+  na kole zębatym, bez słów.
 Użycie: python3 art/v3/gen_machine_permits.py [papier|glify|stempel …]
 """
 import sys
@@ -33,10 +33,11 @@ PAL = dict(zip(_n, (tuple(int(v) for v in c) for c in _c)))
 
 # --- druk -------------------------------------------------------------------------------------------------------------
 
-W, H = 268, 452  # = MachinePermit.SIZE
-PHOTO = (24, 52, 246, 200)  # = MachinePermit.PHOTO
-FIELD = (28, 322, 242, 426)  # = MachinePermit.FIELD
-RULE_Y = 312
+W, H = 300, 568  # = MachinePermit.SIZE
+PHOTO = (24, 52, 278, 212)  # = MachinePermit.PHOTO
+FIELD = (28, 442, 274, 542)  # = MachinePermit.FIELD
+RULE_Y = 432
+ROWS = (252, 22, 6)  # linie informacji: góra, wysokość wiersza, ile (= MachinePermit.INFO_Y, INFO_H, INFO_ROWS)
 
 
 class Sheet(ms.Sheet):
@@ -53,6 +54,10 @@ def papers():
     fd.PHOTO = PHOTO
 
     def marks(d):
+        for i in range(1, ROWS[2] + 1):
+            y = ROWS[0] + ROWS[1] * i - 1
+            for x in range(FIELD[0], FIELD[2], 4):
+                d.rectangle([x, y, x + 1, y], fill=wf.PRINT + (150,))
         d.rectangle([wf.XM + 6, RULE_Y, W - 22, RULE_Y + 1], fill=wf.PRINT + (190,))
         wf.Form._dashes(d, *FIELD)
 
@@ -275,24 +280,6 @@ def glyphs():
 SW, SH = 480, 237
 
 
-def crane():
-    """Budowa: szubieniczny żuraw z hakiem nad kołem zębatym."""
-    a = gs.Art()
-    a.rect(300, 20, 378, 640)  # maszt
-    a.rect(200, 628, 900, 700)  # ława
-    a.rect(300, 20, 830, 98)  # ramię
-    a.line((378, 300), (560, 98), 54)
-    a.line((700, 98), (700, 190), 24)  # lina
-    a.ring(700, 228, 42, 26, -200, 90)
-    cx, cy, r = 690, 452, 126
-    for i in range(8):
-        t = np.pi / 4 * i + np.pi / 8
-        a.line((cx, cy), (cx + (r + 42) * np.cos(t), cy + (r + 42) * np.sin(t)), 68)
-    a.disc(cx, cy, r)
-    a.disc(cx, cy, 54, 0)
-    return a
-
-
 def hammer():
     """Młot kowalski w poprzek koła zębatego."""
     a = gs.Art()
@@ -317,26 +304,18 @@ def imprint(mask, frame, seed, wear=0.8):
     return Image.fromarray((np.clip(np.dstack([rgb, a]), 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
 
 
-def plate_a(w, h, box):  # żuraw z lewej, słowa z prawej, pod nimi podwójna linia
+def plate(w, h, box):
+    """Linia – znak na całą wysokość ramki – linia."""
     x0, y0, x1, y1 = box
     bw, bh = x1 - x0, y1 - y0
-    m = gs.fit(crane(), w, h, (x0, y0 + bh * 0.02, x0 + bw * 0.33, y1))
-    return np.maximum(m, gs.rules(w, h, x0 + bw * 0.37, x1, y0, bh, ((0.86, 0.925), (0.96, 0.99))))
-
-
-def plate_b(w, h, box):  # znak na środku, słowa jednym wierszem na dole
-    x0, y0, x1, y1 = box
-    bw, bh = x1 - x0, y1 - y0
-    m = gs.fit(hammer(), w, h, (x0, y0 - bh * 0.03, x1, y0 + bh * 0.64))
-    for a, b in ((0.0, 0.30), (0.70, 1.0)):
-        m = np.maximum(m, gs.rules(w, h, x0 + bw * a, x0 + bw * b, y0, bh, ((0.30, 0.37), (0.41, 0.44))))
+    m = gs.fit(hammer(), w, h, (x0, y0 - bh * 0.05, x1, y1 + bh * 0.05))
+    for a, b in ((0.0, 0.25), (0.75, 1.0)):
+        m = np.maximum(m, gs.rules(w, h, x0 + bw * a, x0 + bw * b, y0, bh, ((0.42, 0.52), (0.565, 0.605))))
     return m
 
 
 def stamps():
-    imprint(plate_a, True, 311).save(STAMPS / "build_permit_plate_a.png", optimize=True)
-    imprint(plate_b, True, 331).save(STAMPS / "build_permit_plate_b.png", optimize=True)
-    imprint(lambda w, h, box: np.ones((h, w), np.float32), False, 351, 0.7).save(STAMPS / "build_permit_ink.png", optimize=True)
+    imprint(plate, True, 331).save(STAMPS / "build_permit_plate_b.png", optimize=True)
 
 
 if __name__ == "__main__":

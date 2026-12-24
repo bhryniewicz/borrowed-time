@@ -30,10 +30,11 @@ const TERM_H := 106.0
 const WATCH := Vector2(51, 50)  # zegarek tuż za liczbą, stoi na jej linii (art/v3/gen_time_icon.py)
 const WATCH_GAP := 12.0
 const WATCH_Y := 13.0  # od góry wiersza HOURS
-const SEAL := Rect2(520, 780, 330, 190)  # gen_credit_hour.py: SEAL
-const GAMBLE := Rect2(36, 780, 464, 190)
+const GAMBLE := Rect2(36, 780, 400, 190)  # oba pola równe (autor 24.12.2026)
+const SEAL := Rect2(450, 780, 400, 190)  # gen_credit_hour.py: SEAL
 const VERDICT_WON := &"stamp_waived"  # zerwane kajdany: kara umorzona
 const VERDICT_LOST := &"stamp_double"  # rogata czaszka ×2
+const VERDICT_END := &"stamp_abandoned"  # rozdarty druk: przegrana bez pokrycia kończy zlecenie
 # Pismo jak na druku poziomu (LevelOrderForm.TYPE): tytuł, liczba, etykieta, opis.
 const TITLE_PX := 46
 const VALUE_PX := 58
@@ -99,7 +100,7 @@ func setup(run: Dictionary) -> void:
 		row.chosen.connect(pick)
 		terms.append(row)
 		_body.add_child(row)
-	_gamble = CreditHourGamble.new(GAMBLE, credit.get("waiver", {}))
+	_gamble = CreditHourGamble.new(GAMBLE)
 	_gamble.pressed.connect(gamble_here)
 	_body.add_child(_gamble)
 	_seal = CreditHourSeal.new(SEAL)
@@ -202,10 +203,14 @@ func gamble_here() -> void:
 	gambled.emit(picked)
 
 
-## Po losowaniu spada jeden odcisk wyniku, a wiersz kary się zmienia: UMORZONO albo kara ×2 – w chwili uderzenia.
-func stamp_verdict(won: bool) -> void:
-	_verdict = tr("UI_CREDIT_WAIVER_WON") if won else CreditHourTerm.price(picked_term().term.get("waiver", {}))
-	_seal.use(VERDICT_WON if won else VERDICT_LOST)
+## Po losowaniu spada jeden odcisk wyniku, a w chwili uderzenia zmienia się wiersz kary: UMORZONO, kara ×2 albo
+## (`ends_run`) KONIEC ZLECENIA.
+func stamp_verdict(won: bool, ends_run := false) -> void:
+	if ends_run:
+		_verdict = tr("UI_CREDIT_WAIVER_END")
+	else:
+		_verdict = tr("UI_CREDIT_WAIVER_WON") if won else CreditHourTerm.price(picked_term().term.get("waiver", {}))
+	_seal.use(VERDICT_END if ends_run else (VERDICT_WON if won else VERDICT_LOST))
 	_drop()
 
 

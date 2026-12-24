@@ -1,15 +1,16 @@
 # MachinePermit – druk B-nn w spisie MASZYNY (autor 27.12.2026: „każda z Maszyn będzie dokumentem”): małe pozwolenie na
 # budowę z rodziny druków firmy. Papier `mbuild_permit_1…4` (art/v3/gen_machine_permits.py – te same współrzędne),
-# pismo DocFont. Od góry: pasek z numerem, wydarte zdjęcie (ta sama Maszyna, która stanie w Piwnicy), nazwa, rodzaj
-# z walutą, koszt ikonami, pole stempla.
-# Klik w cały druk = `build_pressed`; MachinesScreen woła `stamp()`: stempel spada, odcisk „POZWOLENIE NA BUDOWĘ”
-# (BuildPermitStamp) wypełnia pole, a po chwili `stamped` – dopiero wtedy budowa. Stany: `ready`, `blocked` (szare
-# pole z powodem z logiki, brakujący zasób czerwony w ramce), `locked` (sylwetka, kłódka, BRAK SCHEMATU).
+# pismo DocFont. Od góry: pasek z numerem, wydarte zdjęcie (ta sama Maszyna, która stanie w Piwnicy), nazwa, linie
+# informacji (INFO_ROWS, wolne czekają na przyszłe), koszt ikonami, pole stempla.
+# Klik w cały druk = `build_pressed`; MachinesScreen woła `stamp()`: stempel spada, odcisk (BuildPermitStamp)
+# w polu, a po chwili `stamped` – dopiero wtedy budowa. Stany: `ready`, `poor` (nie stać: czerwona liczba w cenie),
+# `blocked` (inny powód z logiki: szare pole z jego napisem), `locked` (sylwetka, kłódka, BRAK SCHEMATU).
+# Odmowa (`deny`): druk drga, a dookoła niego mruga czerwona obwódka (bez schematu – samo drgnięcie).
 # Karteczka „stoi: n” na zdjęciu otwiera kartę stojącej sztuki (`card_pressed`): rysunek jedzie z papierem, ale obszar
 # trafienia (TAG_HIT) leży na nieruchomym druku i mieści karteczkę opuszczoną i uniesioną. Kursor na niej – karteczka
 # czerwona, a zapowiedź stempla znika (ten klik nie buduje).
 # Najechanie: druk się prostuje i unosi (tylko rysunek `Body`; obszary trafienia stoją). „Ogranicz ruch” – druk leży
-# bez ruchu, odcisk od razu, bez wstrząsu.
+# bez ruchu, odcisk od razu, bez wstrząsu, obwódka bez mrugnięcia.
 # Tylko wygląd: dane podaje MachinesScreen (`show_state`).
 class_name MachinePermit
 extends Control
@@ -20,38 +21,46 @@ signal pointed(machine: StringName, on: bool)
 signal stamped(machine: StringName)
 
 # układ papieru – te same liczby co w gen_machine_permits.py
-const SIZE := Vector2(268, 452)
+const SIZE := Vector2(300, 568)
 const PAPERS := 4
-const PHOTO := Rect2(24, 52, 222, 148)
-const FIELD := Rect2(28, 322, 214, 104)
+const PHOTO := Rect2(24, 52, 254, 160)
+## Na zdjęciu wycinek tła Maszyny z jej karty (autor); `false` – pusta hala rodzaju.
+const PHOTO_BACKDROP := true
+const BACKDROP_PX := Vector2i(364, 254)  # całe tło 1548×1080 pomniejszone…
+const BACKDROP_AT := Vector2(0, 46)  # …i róg wycinka wielkości zdjęcia
+const FIELD := Rect2(28, 442, 246, 100)
 const X := 28.0
-const W := 214.0
+const W := 246.0
 const HEAD := Rect2(X, 19, W - 2, 24)
 const HEAD_PX := 16
-const TITLE := Rect2(X, 206, W, 32)
+const TITLE := Rect2(X, 217, W, 32)
 const TITLE_PX := 25
 const TITLE_MIN_PX := 16
-const KIND := Rect2(X, 238, W, 26)
-const KIND_PX := 18
-const KIND_ICON := Vector2(24, 24)  # mały rysunek 12×12 ×2
-const COST := Rect2(X, 268, W, 38)
+const INFO_Y := 252.0
+const INFO_H := 22.0
+const INFO_ROWS := 6  # tyle linii ma papier
+const INFO_PX := 15
+const INFO_MIN_PX := 11
+const INFO_GAP := 10.0  # podpis → wartość
+const COST := Rect2(X, 389, W, 38)
 const COST_PX := 23
 const COST_MIN_PX := 14
 const COST_ICON := Vector2(24, 24)
 const COST_GAP := 16.0
 const COST_GAP_MIN := 7.0  # cztery waluty w wierszu
+const DIGIT_MID := 0.35  # środek cyfry nad linią pisma (em)
 const COST_PAD := 4.0  # ikona → liczba
 const WHY_PX := 22
 const WHY_MIN_PX := 16
 const HINT_PX := 24
 const ART_PX := 128.0
 const ART_FOOT := Vector2(64, 126)  # podstawa bryły w płótnie
-const FLOOR_Y := 187.0  # stopy Maszyny na zdjęciu
+const FLOOR_Y := 199.0  # stopy Maszyny na zdjęciu
 const ART_K := 4.0 / 3.0  # siatka Maszyny ×3 → ×4, jak na karcie
 const ART_LIT := 1.4
 const LOCK := Vector2(44, 54)
-const TAG := Rect2(30, 166, 104, 28)  # „stoi: n” w rogu zdjęcia
-const TAG_HIT := Rect2(20, 144, 126, 62)  # obszar trafienia, z zapasem na uniesienie
+const TAG := Rect2(30, 178, 104, 28)  # „stoi: n” w rogu zdjęcia
+const TAG_HIT := Rect2(20, 156, 126, 62)  # obszar trafienia, z zapasem na uniesienie
 const TAG_PX := 18
 const TILT: Array[float] = [-1.3, 0.9, -0.7, 1.4]
 const LIFT := 10.0
@@ -59,15 +68,14 @@ const MOVE_S := 0.13
 const SHADOW := Vector2(6, 8)
 const SHADOW_UP := Vector2(10, 16)
 const SHADOW_A := 0.6
-const DIM := {&"ready": 0.10, &"blocked": 0.26, &"locked": 0.40}
+const DIM := {&"ready": 0.10, &"poor": 0.10, &"blocked": 0.26, &"locked": 0.40}
 const DIM_HOT := 0.10  # o tyle jaśniej pod kursorem
 const FIELD_OFF := 0.30  # szarość nieczynnego pola
 const BREATH := Vector2(2.4, 0.22)
-const STAMP_PAD := 3.0
 const STAMP_DEG := -2.0
 const GHOST_A := 0.22
-const TOOL := Vector2(150, 206)
-const TOOL_FOOT := 23.0
+const TOOL := Vector2(128, 176)
+const TOOL_FOOT := 20.0
 const TOOL_DROP := 210.0
 const FALL_S := 0.15
 const HOLD_S := 0.09
@@ -75,12 +83,18 @@ const LIFT_S := 0.2
 const READ_S := 0.42  # po uderzeniu: chwila na przeczytanie odcisku, potem budowa
 const SHAKE: Array[Vector2] = [Vector2(2, 4), Vector2(-2, -2), Vector2(1, 2), Vector2(-1, -1)]
 const SHAKE_STEP_S := 0.034
-const DENY_S := 0.28
+const DENY_S := 0.55  # tyle świeci czerwona obwódka
+const DENY_SHAKE_S := 0.28
 const DENY_PX := 8.0
+const DENY_BLINK := Vector2(0.14, 0.21)  # przerwa w świeceniu – jedno mrugnięcie
+const DENY_FRAME := 6.0
+
+static var photo_backdrop := PHOTO_BACKDROP  # inna wartość tylko z sondy
 
 var def: MachineDef
 var state := &"locked"
 var costs: Array = []  # [klucz waluty, tekst, brakuje]
+var info: Array = []  # [podpis, wartość]
 var why := ""
 var count := 0
 var fresh := 0.0:
@@ -110,6 +124,7 @@ var _tag_hot := false
 var _mark: Control
 var _field: Control
 var _stamp: BuildPermitStamp
+var _frame: Control  # czerwona obwódka odmowy
 var _tool: TextureRect
 var _tw: Tween
 var _t := -1.0  # czas stempla; < 0 – nie stempluje
@@ -150,8 +165,12 @@ func _init(p_def: MachineDef, no: int, place: int) -> void:
 	_field.position = FIELD.position
 	_field.size = FIELD.size
 	_field.draw.connect(_draw_field)
-	_stamp = BuildPermitStamp.new(FIELD.grow(-STAMP_PAD), STAMP_DEG)
+	_stamp = BuildPermitStamp.new(FIELD.get_center(), STAMP_DEG)
 	_sheet.add_child(_stamp)
+	_frame = _layer(_body, "DenyFrame")
+	_frame.visible = false
+	_frame.draw.connect(func() -> void:
+		_frame.draw_rect(Rect2(Vector2.ZERO, SIZE).grow(DENY_FRAME * 0.5), Pal.ALARM, false, DENY_FRAME))
 	_tool = UiAssets.boxed(&"undevil_stamp_tool", TOOL)
 	_tool.size = TOOL
 	_tool.visible = false
@@ -170,8 +189,7 @@ static func _layer(parent: Node, id: String) -> Control:
 
 ## Zdjęcie pod papierem: pusta hala, światło nowego schematu, Maszyna.
 func _fill_photo() -> void:
-	_sheet.add_child(LevelPaper.art(UiAssets.texture(StringName("mbuild_permit_hall_%s" % def.family),
-		Vector2i(PHOTO.size)), PHOTO))
+	_sheet.add_child(LevelPaper.art(_photo_room(), PHOTO))
 	_light = LevelPaper.art(TabBackdrop.soft_disc(), PHOTO.grow(-8))
 	_light.self_modulate = Color(Pal.BONE, 0.0)
 	_sheet.add_child(_light)
@@ -182,6 +200,15 @@ func _fill_photo() -> void:
 	_sheet.add_child(_art)
 	_anim = UiAnim.new(_art)
 	_art.add_child(_anim)
+
+
+func _photo_room() -> Texture2D:
+	if not photo_backdrop:
+		return UiAssets.texture(StringName("mbuild_permit_hall_%s" % def.family), Vector2i(PHOTO.size))
+	var cut := AtlasTexture.new()
+	cut.atlas = LevelPaper.scaled(StringName("machine_backdrop_%s" % def.id), BACKDROP_PX)
+	cut.region = Rect2(BACKDROP_AT, PHOTO.size)
+	return cut
 
 
 func _make_tag() -> void:
@@ -221,7 +248,8 @@ func is_stamping() -> bool:
 	return _t >= 0.0
 
 
-## `d`: state, title, count (ile stoi), why (powód odmowy, gotowy tekst), costs [[klucz waluty, tekst, brakuje]].
+## `d`: state, title, count (ile stoi), why (napis stanu `blocked`), info [[podpis, wartość]],
+## costs [[klucz waluty, tekst, brakuje]].
 func show_state(d: Dictionary) -> void:
 	if is_stamping():  # druk już podbity – stan sprzed budowy
 		return
@@ -230,8 +258,10 @@ func show_state(d: Dictionary) -> void:
 	count = d["count"]
 	why = d["why"]
 	costs = d["costs"]
+	info = d["info"]
 	var locked := state == &"locked"
-	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if state == &"ready" else Control.CURSOR_FORBIDDEN
+	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if state in [&"ready", &"poor"] \
+		else Control.CURSOR_FORBIDDEN
 	_art.modulate = Pal.VOID_DEEP if locked else Color(ART_LIT, ART_LIT, ART_LIT)
 	if locked:
 		_anim.stop()
@@ -275,17 +305,26 @@ func _land() -> void:
 	_apply(false)
 
 
-## Odmowa: druk drga („Ogranicz ruch” – tylko dźwięk).
+## Odmowa: czerwona obwódka i drgnięcie druku; bez schematu – samo drgnięcie.
 func deny() -> void:
 	AudioHub.play("ui_error" if state != &"locked" else "ui_lock")
-	if not Settings.reduce_motion:
-		_deny = 0.0
+	_deny = 0.0
+	_frame.visible = state != &"locked"
+
+
+func _step_deny(delta: float) -> void:
+	_deny = minf(DENY_S, _deny + delta)
+	var calm := Settings.reduce_motion
+	var blink := not calm and _deny >= DENY_BLINK.x and _deny < DENY_BLINK.y
+	_frame.visible = state != &"locked" and _deny < DENY_S and not blink
+	var k := 0.0 if calm else maxf(0.0, 1.0 - _deny / DENY_SHAKE_S)
+	_sheet.position = Vector2(DENY_PX * k * sin(_deny * 60.0), 0)
+	_frame.position = _sheet.position
 
 
 func _process(delta: float) -> void:
 	if _deny < DENY_S:
-		_deny = minf(DENY_S, _deny + delta)
-		_sheet.position = Vector2(DENY_PX * (1.0 - _deny / DENY_S) * sin(_deny * 60.0), 0)
+		_step_deny(delta)
 	if not is_stamping():
 		return
 	_t += delta
@@ -350,16 +389,12 @@ func _apply(animate: bool) -> void:
 func _fill_print() -> void:
 	UiBits.clear(_print)
 	_line(_title.to_upper(), TITLE, TITLE_PX, TITLE_MIN_PX, false, Pal.INK, HORIZONTAL_ALIGNMENT_LEFT)
-	var kind := _layer(_print, "Kind")
-	kind.draw.connect(_draw_kind.bind(kind))
-	for i in _currencies().size():
-		var ic := UiAssets.boxed(_currencies()[i][0], KIND_ICON)
-		ic.position = KIND.position + Vector2(_kind_x() + i * (KIND_ICON.x + 6.0), (KIND.size.y - KIND_ICON.y) * 0.5)
-		_print.add_child(ic)
+	for i in mini(info.size(), INFO_ROWS):
+		_fill_info(str(info[i][0]), str(info[i][1]), Rect2(X, INFO_Y + INFO_H * i, W, INFO_H))
 	if state == &"locked":
-		_line(tr("UI_NO_SCHEMATIC"), COST, COST_PX, COST_MIN_PX, true, Pal.SCAB_DEEP, HORIZONTAL_ALIGNMENT_LEFT)
+		_line(tr("UI_NO_SCHEMATIC"), COST, COST_PX, COST_MIN_PX, true, Pal.SCAB_DEEP, HORIZONTAL_ALIGNMENT_CENTER)
 	elif costs.is_empty():
-		_line(tr("UI_PRICE_FREE"), COST, COST_PX, COST_MIN_PX, true, Pal.INK, HORIZONTAL_ALIGNMENT_LEFT)
+		_line(tr("UI_PRICE_FREE"), COST, COST_PX, COST_MIN_PX, true, Pal.INK, HORIZONTAL_ALIGNMENT_CENTER)
 	else:
 		_fill_costs()
 
@@ -375,32 +410,38 @@ func _line(s: String, r: Rect2, px: int, min_px: int, bold: bool, col: Color, al
 	return l
 
 
-## Koszt w jednym wierszu: ikona i liczba; brakujący zasób czerwony, w ramce (nie tylko kolor).
+## Linia informacji: podpis z lewej, wartość z prawej; długa para – oba mniejszym stopniem.
+func _fill_info(label: String, value: String, r: Rect2) -> void:
+	var px := INFO_PX
+	while px > INFO_MIN_PX and _text_w(label, px, false) + INFO_GAP + _text_w(value, px) > r.size.x:
+		px -= 1
+	_line(label, r, px, px, false, Pal.SCAB_DEEP, HORIZONTAL_ALIGNMENT_LEFT)
+	_line(value, r, px, px, true, Pal.INK, HORIZONTAL_ALIGNMENT_RIGHT)
+
+
+## Koszt w jednym wierszu na środku druku: ikona i liczba w jednej osi; zasób, którego brakuje – liczba czerwona.
 func _fill_costs() -> void:
 	var px := COST_PX
 	var gap := COST_GAP
 	while _costs_w(px, gap) > W and (px > COST_MIN_PX or gap > COST_GAP_MIN):
 		px = maxi(COST_MIN_PX, px - 1)
 		gap = maxf(COST_GAP_MIN, gap - 1.0)
-	var x := 0.0
+	var x := roundf((W - _costs_w(px, gap)) * 0.5)
+	var dy := digits_dy(px)
 	for c: Array in costs:
 		var ic := UiAssets.boxed(_cost_icon(str(c[0])), COST_ICON)
 		ic.position = COST.position + Vector2(x, (COST.size.y - COST_ICON.y) * 0.5)
 		var w := _text_w(str(c[1]), px)
-		var r := Rect2(COST.position + Vector2(x + COST_ICON.x + COST_PAD, 0), Vector2(w, COST.size.y))
-		var poor := bool(c[2])
-		if poor:
-			var box := ReferenceRect.new()
-			box.editor_only = false
-			box.border_color = Pal.BLOOD
-			box.border_width = 2.0
-			box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			box.position = ic.position - Vector2(3, 5)
-			box.size = Vector2(COST_ICON.x + COST_PAD + w + 6.0, COST_ICON.y + 10.0)
-			_print.add_child(box)
+		var r := Rect2(COST.position + Vector2(x + COST_ICON.x + COST_PAD, dy), Vector2(w, COST.size.y))
 		_print.add_child(ic)
-		_line(str(c[1]), r, px, px, true, Pal.BLOOD if poor else Pal.INK, HORIZONTAL_ALIGNMENT_LEFT)
+		_line(str(c[1]), r, px, px, true, Pal.BLOOD if bool(c[2]) else Pal.INK, HORIZONTAL_ALIGNMENT_LEFT)
 		x += COST_ICON.x + COST_PAD + w + gap
+
+
+## O ile przesunąć etykietę, żeby środek samych cyfr (nie wiersza z ogonkami) wypadł w połowie pola.
+static func digits_dy(px: int) -> float:
+	var f := DocFont.BOLD
+	return roundf(DIGIT_MID * px - (f.get_ascent(px) - f.get_descent(px)) * 0.5)
 
 
 func _costs_w(px: int, gap: float) -> float:
@@ -417,40 +458,6 @@ static func _cost_icon(key: String) -> StringName:
 static func _text_w(s: String, px: int, bold := true) -> float:
 	var f: Font = DocFont.BOLD if bold else DocFont.REGULAR
 	return ceilf(f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x)
-
-
-## Czym płaci rodzaj: [ikona, klucz nazwy].
-func _currencies() -> Array:
-	var blood := [&"icon_blood", "HUD_BLOOD"]
-	var souls := [&"icon_soul", "HUD_SOULS"]
-	match def.family:
-		&"verdict":
-			return [blood]
-		&"penance":
-			return [souls]
-	return [blood, souls]
-
-
-func _fam_text() -> String:
-	return tr("UI_FAMILY_%s" % String(def.family).to_upper())
-
-
-func _kind_x() -> float:
-	return _text_w(_fam_text(), KIND_PX) + 36.0
-
-
-## `WYROK → [krew] KREW`; strzałka rysowana (nie ma jej w kroju maszyny). Próba – same dwie ikony.
-func _draw_kind(ci: Control) -> void:
-	var f := DocFont.BOLD
-	var y := KIND.position.y + roundf((KIND.size.y + f.get_ascent(KIND_PX) - f.get_descent(KIND_PX)) * 0.5)
-	ci.draw_string(f, Vector2(X, y), _fam_text(), HORIZONTAL_ALIGNMENT_LEFT, -1, KIND_PX, Pal.BLOOD)
-	var at := Vector2(X + _text_w(_fam_text(), KIND_PX) + 9.0, y - roundf(KIND_PX * 0.34))
-	ci.draw_rect(Rect2(at - Vector2(0, 1), Vector2(12, 2)), Pal.BLOOD)
-	ci.draw_colored_polygon(PackedVector2Array([at + Vector2(10, -5), at + Vector2(18, 0), at + Vector2(10, 5)]),
-		Pal.BLOOD)
-	if _currencies().size() == 1:
-		ci.draw_string(f, Vector2(X + _kind_x() + KIND_ICON.x + 5.0, y), tr(_currencies()[0][1]),
-			HORIZONTAL_ALIGNMENT_LEFT, -1, KIND_PX, Pal.INK)
 
 
 func _draw_mark() -> void:
@@ -476,10 +483,10 @@ func _draw_tag() -> void:
 
 func _draw_field() -> void:
 	var r := Rect2(Vector2.ZERO, FIELD.size)
-	if state == &"ready":
+	if state == &"ready" or state == &"poor":
 		if _hit or is_stamping():
 			return
-		if hot and not _tag_hot:
+		if state == &"ready" and hot and not _tag_hot:
 			SurvivorForm.draw_field(_field)
 		else:
 			_field_text(tr("UI_BUILD"), HINT_PX, Pal.FLESH_DARK)

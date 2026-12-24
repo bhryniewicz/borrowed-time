@@ -101,8 +101,8 @@ def to_im(rgb, al):
 
 
 def word_parts():
-    # pole znaku: y 67…407 px pliku; bęben nad linią z nazwą
-    g.sign_mask = lambda W, H, q: s.fit(drum(), W, H, (q[0], q[1] - (q[3] - q[1]) * 0.045, q[2], q[1] + (q[3] - q[1]) * 0.70))
+    # pole znaku: y 67…407 px pliku; bęben (188 px wysokości) dokładnie w osi odcisku, nad linią z nazwą
+    g.sign_mask = lambda W, H, q: s.fit(drum(), W, H, (W * 0.1, H * 0.196, W * 0.9, H * 0.593))
     to_im(*g.imprint(960, 474, (7, 7, 953, 467), True, 85, g.INK_DARK, 0.7)).save(OUT / "bonus_stamp_plate.png", optimize=True)
     print("plate")
     g.sign_mask = lambda W, H, q: np.ones((H, W), np.float32)

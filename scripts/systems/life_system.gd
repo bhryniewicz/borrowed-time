@@ -71,13 +71,16 @@ func on_life_start() -> void:
 
 func tick(_ticks: int = 1) -> void:
 	# 21.12.2026: wszystkie fale poziomu przeszly = wygrana (takze gdy piasek konczy sie w tym samym ticku).
-	if Run.is_alive and Run.chute != null and Run.chute.cleared:
+	# 24.12.2026: w petli pietra – wygrana z PhaseSystem (boss ostatniego pietra).
+	if Run.is_alive and ((Run.chute != null and Run.chute.cleared) or (PhaseSystem.on() and Run.phase.won)):
 		GameAPI.end_life(LevelSystem.REASON_CLOSED)
 		return
 	if not Run.is_alive or not Hourglass.is_out():
 		return
 	var ys := Run.years_sys
 	if ys != null and ys.overlay() != &"":
+		return
+	if PhaseSystem.on() and Run.phase.holds_clock():
 		return
 	if before_death():
 		return

@@ -77,6 +77,38 @@ signal trial_resolved(payload: Dictionary)
 signal survivor_appeared(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal streak_changed(payload: Dictionary)
+# Petla pietra (PhaseSystem, phase.enabled – domyslnie wylaczona).
+## {phase, mode (prep|battle), depth, wave, waves, left_s} – phase: prep_start|wave|break|horde_ready|horde|offer.
+@warning_ignore("unused_signal")
+signal phase_changed(payload: Dictionary)
+## {depth, depths, waves, time_s (wylosowany czas pietra)}.
+@warning_ignore("unused_signal")
+signal floor_entered(payload: Dictionary)
+## {from, to, left_s (przepadajacy czas)} – tuz przed floor_entered.
+@warning_ignore("unused_signal")
+signal floor_descended(payload: Dictionary)
+## {depth, wave, kind (wave|horde), count (bez bossa)}.
+@warning_ignore("unused_signal")
+signal wave_started(payload: Dictionary)
+## {depth, wave, kind, time_s}.
+@warning_ignore("unused_signal")
+signal wave_cleared(payload: Dictionary)
+## {depth, wave, count, boss (mini|main)} – czeka na start_horde bez limitu czasu fazy.
+@warning_ignore("unused_signal")
+signal horde_ready(payload: Dictionary)
+## {victim, kind, depth, hp, hp_max} – potem victim_arrived (takze po kazdym ciosie, gdy wraca).
+@warning_ignore("unused_signal")
+signal boss_spawned(payload: Dictionary)
+## {victim, kind, machine, damage, hp, hp_max}.
+@warning_ignore("unused_signal")
+signal boss_hit(payload: Dictionary)
+## {victim, kind, machine, depth, time_s}.
+@warning_ignore("unused_signal")
+signal boss_killed(payload: Dictionary)
+## {chance (ktora okazja), chances, final, can_stay, next_depth, next_time_min_s, next_time_max_s,
+## next_wave {kind, count}, depth, left_s}.
+@warning_ignore("unused_signal")
+signal descend_offered(payload: Dictionary)
 ## P-100 A: Koryto (TroughSystem, trough.enabled – domyslnie wylaczone).
 @warning_ignore("unused_signal")
 signal trough_filled(payload: Dictionary)
@@ -212,7 +244,8 @@ signal credit_declined(payload: Dictionary)
 ## Aneks „Umorzenie kary” dostepny (z otwarciem ekranu) {chance, loss_mult, life_time_s}.
 @warning_ignore("unused_signal")
 signal credit_waiver_offered(payload: Dictionary)
-## Zaklad rozstrzygniety {term, kind, accepted, won, state: won|lost, chance, amount, penalty, life_time_s}.
+## Zaklad rozstrzygniety {term, kind, accepted, won, state: won|lost, chance, amount, penalty,
+## ends_run (przegrana bez pokrycia: credit_take konczy zycie, life_ended.reason credit_gamble), life_time_s}.
 @warning_ignore("unused_signal")
 signal credit_waiver_resolved(payload: Dictionary)
 @warning_ignore("unused_signal")
@@ -238,7 +271,8 @@ signal survivor_decided(payload: Dictionary)
 signal alembic_started(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal alembic_ready(payload: Dictionary)
-## Odbior: {cauldron, kind, result, souls (tylko stary zapis), crystal, amount (sztuki), level (udane destylacje)}.
+## Odbior: {cauldron, kind, result, souls (tylko stary zapis), crystal, amount (sztuki), level (udane destylacje),
+## auto (true = najlepszy krysztal z destylacji, bez decyzji gracza)}.
 @warning_ignore("unused_signal")
 signal alembic_collected(payload: Dictionary)
 ## Destylacja dalej (AlembicDistill, akcja alembic_distill). Proba, przed rzutem: {cauldron, survivor, kind, try (1..),
@@ -246,7 +280,8 @@ signal alembic_collected(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal alembic_distill_started(payload: Dictionary)
 ## Wynik proby: {cauldron, survivor, kind, try, chance, success, from: {crystal, amount}, crystal, amount (w naczyniu
-## po probie; porazka "" i 0 – naczynie puste), level (udane proby), next, next_chance (porazka {} i 0)}.
+## po probie; porazka "" i 0 – naczynie puste), level (udane proby), next, next_chance (porazka {} i 0),
+## auto (true = najlepszy krysztal, zaraz potem alembic_collected; naczynie puste)}.
 @warning_ignore("unused_signal")
 signal alembic_distilled(payload: Dictionary)
 @warning_ignore("unused_signal")

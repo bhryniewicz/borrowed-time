@@ -2,16 +2,18 @@
 # żeby część Maszyn była do kupienia. Bez zapisu Meta, bez samouczka.
 # Użycie: godot --path . res://tests/scenes/machines_tab_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 8 -- [opcje]
-#   --fam=verdict|trial|penance – wybrana kategoria; --stone=<rodzina> – najechany kamień kategorii (dymek z nazwą);
+#   --fam=verdict|trial|penance – wybrana kategoria; --stone=<rodzina> – najechany kamień kategorii;
 #   --hover=<machine_id> – najechanie (dymek; przełącza na kategorię tej Maszyny);
 #   --tag=<machine_id> – prawdziwa mysz na karteczce „stoi: n” (z --build; --click: i klik – karta sztuki);
-#   --stamp=<machine_id> – klik w druk (stempel, budowa); --seal=a|b – który odcisk;
+#   --stamp=<machine_id> – klik w druk (stempel, budowa; z --poor: odmowa);
+#   --hall – na zdjęciach dawna pusta hala zamiast wycinków teł (MachinePermit.photo_backdrop);
 #   --cost_scrap=n – POKAZ: tyle Złomu w cenie każdej Maszyny (tylko w pamięci sondy, dane bez zmian);
 #   --build=a,b – te Maszyny stoją już w Piwnicy; --slots=n – tyle odblokowanych gniazd;
 #   --inst=<machine_id> – karta stojącej sztuki; --all – wszystkie schematy; --have=a,b – te schematy w ręku;
 #   --poor – bez dosypanych zasobów; --blood=n, --souls=n – ile dosypać; --locale=pl|en; --motion=reduced;
 #   --film – prawdziwą myszą: Piwnica → zębatka → trzy kategorie → najechania → odmowa → stempel → Piwnica z Maszyną
 #     (sama kończy nagranie; czas kroków wypisuje jako `FILM <s> <opis>`).
+#   --short – film bez kategorii i bez druku z kłódką: najechanie, odmowa, stempel;
 #   --hold=<s> – film: po wejściu w zakładkę sonda stoi jeszcze <s> sekund (odsłuch tła zakładki).
 extends Node
 
@@ -36,8 +38,7 @@ func _ready() -> void:
 		Settings.set_value(&"locale", _o["locale"])
 	if _o.get("motion", "") == "reduced":
 		Settings.set_value(&"reduce_motion", true)
-	if _o.has("seal"):
-		BuildPermitStamp.kind = str(_o["seal"])
+	MachinePermit.photo_backdrop = not _o.has("hall")
 	if _o.has("cost_scrap"):
 		for f: StringName in MachinesScreen.FAMS:
 			for d: MachineDef in DB.machines_by_family(f):
@@ -116,17 +117,19 @@ func _film() -> void:
 	await _wait(0.4)
 	await _click()
 	await _wait(1.2 + float(_o.get("hold", "0")))
-	for f: StringName in [&"trial", &"penance", &"verdict"]:
+	var short := _o.has("short")
+	for f: StringName in ([] if short else [&"trial", &"penance", &"verdict"]):
 		_log("kategoria %s" % f)
 		await _go(_center(_screen().family_tab(f)))
 		await _wait(0.2)
 		await _click()
 		await _wait(1.2)
-	_log("najechanie na bez schematu, klik – klodka")
-	await _go(_screen().machine_rect(&"acid_vat").get_center() + Vector2(0, -40))
-	await _wait(0.6)
-	await _click()
-	await _wait(0.7)
+	if not short:
+		_log("najechanie na bez schematu, klik – klodka")
+		await _go(_screen().machine_rect(&"acid_vat").get_center() + Vector2(0, -40))
+		await _wait(0.6)
+		await _click()
+		await _wait(0.7)
 	_log("najechanie: dymek z opisem")
 	await _go(_screen().machine_rect(FILM_BUY).get_center() + Vector2(0, -40))
 	await _wait(1.6)
@@ -142,7 +145,7 @@ func _film() -> void:
 	await _wait(0.6)
 	_log("po stemplu: zakladka '%s', Maszyny %d" % [_tabs().open_tab, Run.machines.instances.size()])
 	await _go(START)
-	await _wait(4.5)
+	await _wait(1.5 if short else 4.5)
 	_log("koniec")
 	get_tree().quit()
 

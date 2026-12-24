@@ -1,5 +1,5 @@
-# GambleDraw – losowanie „wszystko albo nic” (autor 24.12.2026): ekran gaśnie, a na środku kręci się sam bęben – ten sam
-# StoneDrum co w Alembiku i bonusie, w swojej ramie i z zapadką, bez szafy, wajchy i napisów. Używają go Dział Umów
+# GambleDraw – losowanie „wszystko albo nic” (autor 24.12.2026): ekran gaśnie, a obok druku kręci się sam bęben – ten
+# sam StoneDrum co w Alembiku i bonusie, w swojej ramie i z zapadką, bez szafy, wajchy i napisów. Używają go Dział Umów
 # (kajdany zerwane / czaszka ×2) i premia na raporcie (×2 / wykuty X). Pól jest tyle, ile wynosi szansa z danych.
 # Wynik przychodzi z zewnątrz (logika rozstrzyga przed startem) – tu nic się nie losuje: taśma ma stały układ, a bęben
 # staje na najbliższym możliwym polu z wynikiem. Przebieg: run(won) → przyciemnienie, obrót, wynik → `finished`.
@@ -11,7 +11,8 @@ signal finished
 
 const Z := 20  # nad sztandarem ekranu
 const DIM_A := 0.9
-const SIZE_X := 2  # bęben jest tu sam na ekranie, więc dwa razy większy niż w Alembiku (skala całkowita)
+## Kratka bębna 4 px ekranu zamiast 3 (= 1,33 rozmiaru z Alembiku): większy, a kratki dalej równe, z całych pikseli.
+const CELL_PX := 4.0
 const RING := 20  # pól na taśmie – podziałka szansy co 5%
 const WIN := 1
 const LOSE := 0
@@ -32,15 +33,18 @@ var _seq := PackedByteArray()
 var _dim: ColorRect
 var _group: CanvasGroup  # bęben znika jako całość
 var _drum: StoneDrum
+var _beside: Control
 
 
 ## `chance` – szansa wygranej 0…1; `win` / `lose` – znaki pól (id z assets.json), pusty `lose` – wykuty X.
-func _init(chance: float, win: StringName, lose := &"") -> void:
+## `beside` – druk po prawej: bęben staje pośrodku pola na lewo od niego (bez druku – na środku ekranu).
+func _init(chance: float, win: StringName, lose := &"", beside: Control = null) -> void:
 	name = "GambleDraw"
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	z_index = Z
 	_seq = strip(chance)
+	_beside = beside
 	_cross = lose == &""
 	_dim = ColorRect.new()
 	_dim.color = Pal.VOID_DEEP
@@ -52,7 +56,7 @@ func _init(chance: float, win: StringName, lose := &"") -> void:
 	_group.self_modulate.a = 0.0
 	add_child(_group)
 	_drum = StoneDrum.new()
-	_drum.scale = Vector2.ONE * SIZE_X
+	_drum.scale = Vector2.ONE * CELL_PX / StoneDrum.CELL
 	var signs: Array[Texture2D] = [null if _cross else UiAssets.texture(lose), UiAssets.texture(win)]
 	_drum.set_symbols(signs)
 	_drum.field_of = _field
@@ -114,7 +118,10 @@ func _field(at: int) -> Vector2i:
 
 
 func _center() -> void:
-	_drum.position = (size * 0.5).round()
+	var room := size
+	if _beside != null:
+		room.x = (get_global_transform().affine_inverse() * _beside.global_position).x
+	_drum.position = (room * 0.5).round()
 
 
 func _gui_input(e: InputEvent) -> void:

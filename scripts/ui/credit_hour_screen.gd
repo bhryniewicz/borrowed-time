@@ -2,9 +2,10 @@
 # urzędnika (`credit_hour_bg`, TYMCZASOWA) jest od razu cała (krótkie przenikanie, bez malowania pędzlem), a druk
 # wniosku N-1 (CreditHourForm) zjeżdża z góry: trzy kary, jedna spełnia się od razu. Jeden dokument (autor 24.12.2026):
 #   PŁACĘ (pole stempla) – pieczątka działu i `credit_take`;
-#   WSZYSTKO ALBO NIC    – `credit_waiver_bet` (wynik od razu), ekran gaśnie i na środku kręci się sam bęben
+#   WSZYSTKO ALBO NIC    – `credit_waiver_bet` (wynik od razu), ekran gaśnie i obok druku kręci się sam bęben
 #                          (GambleDraw), potem na druk spada odcisk wyniku i `credit_take` – karę 0 albo ×2
-#                          pobiera logika.
+#                          pobiera logika. Gdy gracza nie stać na przegraną (`lose_ends_run`), najpierw pyta
+#                          CreditHourWarning, a przegrana kończy zlecenie (osobny odcisk, potem raport).
 # W lewym dolnym rogu wspólny przycisk „wróć” (`credit_close`) – oferta przepada na dobre.
 # Dane: Run.snapshot().credit (CreditSystem). Czas stoi: pauzę `credit` trzyma logika od kliknięcia kartki do
 # rozstrzygnięcia, a ekran dokłada swoje wystąpienie tego samego powodu, aż zniknie – inaczej piasek leciałby już
@@ -28,7 +29,9 @@ const LOST_SIGN := &"gamble_sign_double"
 
 var form: CreditHourForm
 var drum: GambleDraw  # bęben – tylko na czas losowania
+var warning: CreditHourWarning  # pytanie przed zakładem, którego przegrana kończy zlecenie
 var _gambled := false
+var _ends_run := false  # przegrana bez pokrycia: `credit_take` kończy życie
 var _ui: Control
 var _next: PlaqueButton
 var _closing := false
@@ -52,7 +55,7 @@ func _ready() -> void:
 	_build_form()
 	_build_leave()
 	EventBus.screen_closed.connect(_on_screen_closed)
-	EventBus.life_ended.connect(func(_p: Dictionary) -> void: _release_time())
+	EventBus.life_ended.connect(_on_life_ended)
 	_hold_time()
 	ScreenFit.attach(self)
 	modulate.a = 0.0
@@ -78,6 +81,12 @@ func _release_time() -> void:
 	_held = false
 
 
+## Koniec życia (przegrana bez pokrycia): raport kładzie się na wierzch routera, a ten ekran ma wyższe Z – znika sam.
+func _on_life_ended(_p: Dictionary) -> void:
+	_release_time()
+	visible = false
+
+
 ## Druk jeszcze nie zjechał na miejsce.
 func busy() -> bool:
 	return form.sliding()
@@ -91,7 +100,7 @@ func _build_form() -> void:
 	form = CreditHourForm.new()
 	form.position = FORM_POS
 	form.stamped.connect(_take)
-	form.gambled.connect(_gamble)
+	form.gambled.connect(_ask)
 	form.setup(Run.snapshot())
 	ScreenFit.mark(form, &"end", &"start")
 	_ui.add_child(form)
@@ -117,11 +126,31 @@ func _commit(on := true) -> void:
 
 func _take(term: String) -> void:
 	_commit()
+	if _ends_run:  # raport wchodzi od razu po końcu życia – najpierw widać odcisk
+		await get_tree().create_timer(GAMBLE_REST_S).timeout
 	var r := GameAPI.decide({"id": "credit_take", "params": {"term": term}})
 	if not bool(r.get("ok", false)):
 		push_warning("credit_take %s: %s" % [term, r.get("reason", "")])
 		_commit(false)
 		form.reset()
+
+
+## Zakład, którego przegrana kończy zlecenie, najpierw pyta; „wracam” oddaje druk z zaznaczoną karą.
+func _ask(term: String) -> void:
+	if not bool((form.picked_term().term.get("waiver", {}) as Dictionary).get("lose_ends_run", false)):
+		_gamble(term)
+		return
+	_commit()
+	warning = CreditHourWarning.new()
+	warning.answered.connect(func(go: bool) -> void:
+		warning = null
+		if go:
+			_gamble(term)
+		else:
+			AudioHub.play("ui_back")
+			_commit(false)
+			form.reset())
+	add_child(warning)
 
 
 ## Gra: wynik zna już logika, bęben tylko do niego prowadzi; potem stempel na druku.
@@ -136,11 +165,12 @@ func _gamble(term: String) -> void:
 		return
 	_gambled = true
 	var won := bool(res.get("won", false))
-	drum = GambleDraw.new(float(res.get("chance", 0.0)), WON_SIGN, LOST_SIGN)
+	_ends_run = bool(res.get("ends_run", false))
+	drum = GambleDraw.new(float(res.get("chance", 0.0)), WON_SIGN, LOST_SIGN, form)
 	drum.finished.connect(func() -> void:
 		drum.queue_free()
 		drum = null
-		form.stamp_verdict(won))
+		form.stamp_verdict(won, _ends_run))
 	add_child(drum)
 	drum.run(won)
 
@@ -194,6 +224,12 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_pressed(&"toggle_fullscreen"):
 		return
 	get_viewport().set_input_as_handled()  # pod spodem jest żywa Piwnica (skróty, menu pauzy)
+	if warning != null:
+		if cancel:
+			warning.cancel()
+		elif _is_nav(e) or e.is_action_pressed(&"ui_accept"):
+			warning.focus_first()
+		return
 	if drum != null:
 		if e.is_action_pressed(&"ui_accept"):
 			drum.skip()

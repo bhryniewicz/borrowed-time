@@ -161,7 +161,7 @@ static func settle(summary: Dictionary) -> void:
 	var closed := Run.end_reason == REASON_CLOSED
 	summary["level"] = lv
 	summary["waves"] = reached
-	summary["waves_total"] = waves(c, lv)
+	summary["waves_total"] = Run.chute.waves_total() if Run.chute != null else waves(c, lv)
 	summary["won"] = closed or bool(summary.get("won", false))
 	summary["first_close"] = false
 	summary["level_unlocked"] = 0

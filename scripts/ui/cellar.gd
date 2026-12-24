@@ -17,7 +17,7 @@
 # świat we wnętrzu (8,8) 1520×952 (skala tła WORLD_K = 1520 / 1425), tablica 424×48, NEXT WAVE w rogu pola,
 # prawy panel SidePanelJ4 (1548…1920). Napis PAUZA na polu usunięty 24.12.2026 – pauzę widać tylko jako menu.
 # 17.12.2026 (decyzja autora): na dole pola rząd kamiennych płytek ogólnych perków (PerkStrip: perki Blizn +
-# Kajdany; pusto → zestaw demonstracyjny). 18.12: pasek stoi zawsze.
+# Kajdany). 24.12.2026 (autor): bez perków pasek jest pusty – zostaje sama teczka przedmiotów (GearFolder).
 # Piwnica v4 (przegląd 13.11 – Z05, Z06, Z10, Z14, Z22; Z07/Z09 – UI; D222, makieta ScreenCellar-v4 1:1): pole gry
 # do dołu ekranu (0,0) 1532×1080 w ramie 4 px `ink`, bez dolnego paska, schodów `LEVEL 2` i tablicy strefy; tło świata
 # `cellar_floor_v4` (skala świata ≈ 1 – pokrycie pola); timer fali czerwony nad Zsypem + `−N` straconych
@@ -33,7 +33,7 @@ extends Control
 ## Układ paska ogólnych perków (17.12): `&"bottom"` – rząd na dole pola, `&"side"` – kolumna przy prawej krawędzi
 ## pola (obok automatu). Przełącznik do porównania wersji – zmiana tej stałej wystarcza.
 const PERK_STRIP_LAYOUT := &"bottom"
-## 18.12.2026 (decyzja autora: perki na dole HUD-u – wersja docelowa): pasek stoi zawsze.
+## 18.12.2026 (decyzja autora: perki na dole HUD-u – wersja docelowa): pasek stoi zawsze (bez perków – pusty).
 const WORLD_BG := Vector2(1548, 1080)
 const FIELD_IN := 4.0
 ## Poprawka autora 19.11: lewy brzeg ramy panelu (od chipów w dół) jest przezroczysty – tło świata sięga tyle px
@@ -80,6 +80,7 @@ var _helper_popup: HelperPopup = null  # M6
 @onready var _wave: J4WaveBadge = %WaveBadge
 var _credit_offer: CreditHourOffer  # weksel na ścianie (Godzina na kredyt, 22.12.2026)
 var _perk_strip: PerkStrip
+var _gear: GearFolder  # teczka przedmiotów z lewej strony paska perków
 var _perk_sig := ""
 var _shackle_pick: Control = null  # M9: okno wyboru Kajdan
 var _visit: ControllerVisitFlow  # Wizyta kontrolera: wejście i kartki na cały ekran
@@ -113,6 +114,9 @@ func _ready() -> void:
 	var bottom := $BottomLayer as Control
 	bottom.add_child(_perk_strip)
 	bottom.move_child(_perk_strip, 0)
+	_gear = GearFolder.new()
+	_gear.host = _top_layer
+	bottom.add_child(_gear)
 	_place_perk_strip()
 	bottom.resized.connect(_place_perk_strip)
 	EventBus.machine_backfired.connect(func(p: Dictionary) -> void:
@@ -460,14 +464,14 @@ func _on_scar_found(p: Dictionary) -> void:
 
 # --- pasek ogólnych perków (17.12.2026, zamiast Ręki) -------------------------------------------------------------
 
-## Pasek na dole pola, wyśrodkowany w polu gry.
+## Pasek na dole pola, wyśrodkowany w polu gry, ale nie na teczce.
 func _place_perk_strip() -> void:
 	var bottom := $BottomLayer as Control
-	_perk_strip.place(bottom.size.x - SidePanelJ4.frame_width())
+	_perk_strip.place(bottom.size.x - SidePanelJ4.frame_width(), GearFolder.KEEP)
 
 
-## Płytki perków: perki biegu (`run.perks` → PerkDef) i noszone Kajdany (`run.years_state.shackles`); pusto →
-## zestaw demonstracyjny. Pasek tylko na samej Piwnicy (nakładki pola sięgają dołu).
+## Płytki perków: perki biegu (`run.perks` → PerkDef) i noszone Kajdany (`run.years_state.shackles`); pusto – nic.
+## Pasek tylko na samej Piwnicy (nakładki pola sięgają dołu).
 func _sync_perks(snap: Dictionary) -> void:
 	var shackles: Array = (snap.get("years_state", {}) as Dictionary).get("shackles", [])
 	var sig := str(Run.perks) + JSON.stringify(shackles) + TranslationServer.get_locale()
@@ -482,7 +486,7 @@ func _sync_perks(snap: Dictionary) -> void:
 	for sh: Variant in shackles:
 		if sh is Dictionary:
 			items.append(PerkStrip.shackle_item(sh))
-	_perk_strip.set_items(items if not items.is_empty() else PerkStrip.demo_items())
+	_perk_strip.set_items(items)
 
 
 # --- dymek pomocnika ----------------------------------------------------------------------------------------------

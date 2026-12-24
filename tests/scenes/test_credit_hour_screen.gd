@@ -157,7 +157,7 @@ func _texts(n: Node) -> String:
 	return " | ".join(out)
 
 
-func test_gamble_shows_numbers() -> void:
+func test_gamble_field_is_word_only() -> void:
 	Run.earn(&"blood", 1000, &"test")
 	var s := _screen()
 	assert_false(s.form._gamble.available(), "bez kary nie ma zakładu")
@@ -165,14 +165,13 @@ func test_gamble_shows_numbers() -> void:
 	assert_false(s.form.locked())
 	s.form.pick_at(0)
 	assert_true(s.form._gamble.available())
-	var shown := _texts(s.form._gamble)
-	for part: String in ["%d%%" % roundi(CreditSystem.waiver_chance() * 100.0),
-			str(_credit()["terms"][0]["waiver"]["loss_amount"])]:
-		assert_string_contains(shown, part)
 	for i in s.form.terms.size():
 		s.form.pick_at(i)
-		var rule := s.form._gamble.rule
-		assert_lte(rule.get_minimum_size().x, CreditHourForm.GAMBLE.size.x - 8.0, "zasada w ramce: " + rule.text)
+		if s.form._gamble.available():
+			assert_eq(s.form._gamble.rule.text, "", "sam napis, bez szansy i kary")
+	assert_eq(s.form._gamble.word.text.replace("\n", " "), tr("UI_ALL_OR_NOTHING"))
+	assert_lte(s.form._gamble.word.get_minimum_size().x, CreditHourForm.GAMBLE.size.x - 8.0, "napis w ramce")
+	assert_eq(CreditHourForm.GAMBLE.size, CreditHourForm.SEAL.size, "równe pola")
 
 
 func test_pay_takes_plain_penalty() -> void:
@@ -215,18 +214,58 @@ func test_lost_takes_double_penalty() -> void:
 	assert_string_contains(_texts(s.form.picked_term()), str(loss))
 
 
-func test_without_cover_only_pays() -> void:
+## Krwi tylko na zwykłą karę: przegrana kończyłaby zlecenie.
+func _uncovered(win: float) -> CreditHourScreen:
 	Run.spend(&"blood", Run.blood, &"test")
 	Run.earn(&"blood", _amount(), &"test")
-	var s := _picked(1.0)
-	assert_false(s.form._gamble.available())
-	assert_string_contains(_texts(s.form._gamble), tr("WHY_NO_CURRENCY"))
+	return _picked(win)
+
+
+func test_warning_before_bet_without_cover() -> void:
+	var s := _uncovered(1.0)
+	assert_true(s.form._gamble.available(), "zakład dostępny także bez pokrycia")
+	assert_eq(s.form._gamble.rule.text, "")
 	s.form.gamble_here()
-	assert_eq(_states(), ["open", "available"], "zakład bez pokrycia nie rusza")
+	assert_not_null(s.warning)
+	assert_eq(_states(), ["open", "available"], "najpierw pytanie, zakład jeszcze nie ruszył")
+	for lang: String in ["en", "pl"]:
+		var t := TranslationServer.get_translation_object(lang)
+		for key: String in ["UI_CREDIT_WARN_TITLE", "UI_CREDIT_WARN_BODY", "UI_CREDIT_WARN_GO", "UI_CREDIT_WARN_BACK"]:
+			assert_ne(String(t.get_message(key)), "", "%s (%s)" % [key, lang])
+	assert_eq(s.warning.back.size, s.warning.go.size, "równe pola")
+	s.warning.cancel()
+	assert_null(s.warning)
+	assert_eq(_states(), ["open", "available"])
+	assert_false(s.form.locked(), "druk znów wolny")
 	s.form.stamp_here()
 	await wait_seconds(0.2)
-	assert_eq(str(_credit()["state"]), "taken")
+	assert_eq(str(_credit()["state"]), "taken", "zwykłą karę dalej można zapłacić")
 	assert_eq(Run.blood, 0)
+
+
+func test_no_warning_with_cover() -> void:
+	Run.earn(&"blood", 1000, &"test")
+	var s := _picked(1.0)
+	s.form.gamble_here()
+	assert_null(s.warning)
+	assert_not_null(s.drum)
+
+
+func test_lost_without_cover_ends_the_job() -> void:
+	var s := _uncovered(0.0)
+	s.form.gamble_here()
+	s.warning.go.press()
+	assert_not_null(s.drum)
+	assert_eq(_states(), ["open", "lost"])
+	await _drawn(s)
+	await wait_seconds(0.2)
+	assert_true(Run.is_alive, "najpierw widać odcisk")
+	assert_string_contains(_texts(s.form.picked_term()), tr("UI_CREDIT_WAIVER_END"))
+	assert_eq(s.form._seal.find_children("*", "TextureRect", true, false).size(), 1, "jeden odcisk")
+	await wait_until(func() -> bool: return not Run.is_alive, 4.0)
+	assert_false(Run.is_alive)
+	assert_false(s.visible, "ekran nie zasłania raportu")
+	assert_eq(str(GameAPI.last_summary.get("reason", "")), String(CreditSystem.REASON_GAMBLE))
 
 
 func test_seal_keeps_one_imprint_on_the_right() -> void:
@@ -268,6 +307,18 @@ func test_drum_skip_gives_result_at_once() -> void:
 	assert_true(d.skip())
 	assert_true(d.landed())
 	assert_false(d.front_won())
+
+
+func test_drum_stands_beside_the_form_on_whole_pixels() -> void:
+	Settings.set_value(&"reduce_motion", true)
+	var s := _screen()
+	var d := GambleDraw.new(0.5, CreditHourScreen.WON_SIGN, CreditHourScreen.LOST_SIGN, s.form)
+	s.add_child(d)
+	d.run(true)
+	var px := d._drum.scale.x * StoneDrum.CELL
+	assert_almost_eq(px, roundf(px), 0.001, "kratka bębna = całe piksele")
+	assert_almost_eq(d._drum.position.x, CreditHourScreen.FORM_POS.x * 0.5, 1.0)
+	assert_lt(d._drum.position.x + 200.0 * d._drum.scale.x, CreditHourScreen.FORM_POS.x, "nie zasłania druku")
 
 
 # --- układ (autor 24.12.2026) ---

@@ -238,24 +238,90 @@ func test_waiver_offer_is_visible_in_numbers() -> void:
 	Run.blood = _amount("blood") * mult
 	_do("credit_open")
 	assert_eq(rec.call(&"of", "credit_waiver_offered")[0]["loss_mult"], mult)
-	assert_eq(_credit()["waiver"], {"state": "available", "term": "", "chance": 0.5, "loss_mult": mult})
+	assert_eq(_credit()["waiver"], {"state": "available", "term": "", "chance": 0.5, "loss_mult": mult,
+		"ends_run": false})
 	var row: Dictionary = _credit()["terms"][0]["waiver"]
 	assert_true(row["ok"])
 	assert_eq([row["loss_amount"], row["label_args"]], [_amount("blood") * mult, {"n": _amount("blood") * mult}])
 	var a: Dictionary = GameAPI.available_actions().filter(func(x: Dictionary) -> bool:
 		return x["id"] == &"credit_waiver_bet" and x["params"]["term"] == "blood")[0]
 	assert_true(a["enabled"])
-	assert_eq(a["preview"], {"kind": "blood", "chance": 0.5, "win_amount": 0, "loss_amount": _amount("blood") * mult})
+	assert_eq(a["preview"], {"kind": "blood", "chance": 0.5, "win_amount": 0, "loss_amount": _amount("blood") * mult,
+		"lose_ends_run": false})
 
 
-func test_waiver_needs_cover_for_loss() -> void:
+## Zapas o wlos za maly na przegrana zakladu o `id`.
+func _short_of(id: String) -> void:
+	Run.blood = _amount("blood") * int(_b("credit.waiver.loss_mult")) - 1
+	Run.crystals = {&"quartz": 1}
+	if id == "shackle":
+		var need := _amount("shackle") * int(_b("credit.waiver.loss_mult"))
+		while Run.years_sys.wearable().size() >= need:
+			Run.years_sys.wear_random(&"test")
+
+
+func _uncovered(id: String) -> void:
+	GameAPI.end_life(&"test")
+	Flow.reset_between()
+	_start(41)
+	_offer()
+	_short_of(id)
+	_do("credit_open")
+
+
+func _take_action(id: String) -> Dictionary:
+	return GameAPI.available_actions().filter(func(a: Dictionary) -> bool:
+		return a["id"] == &"credit_take" and a["params"]["term"] == id)[0]
+
+
+func test_uncovered_loss_ends_run() -> void:
+	var ended := Recorder.new(["life_ended"])
+	for id: String in ["blood", "crystal", "shackle"]:
+		_uncovered(id)
+		var rows: Array = _credit()["terms"].filter(func(x: Dictionary) -> bool: return x["id"] == id)
+		var row: Dictionary = rows[0]["waiver"]
+		assert_eq([row["ok"], row["lose_ends_run"]], [true, true], id)
+		var r: Dictionary = _bet(id, 0.0)["result"]
+		assert_eq([r["won"], r["ends_run"]], [false, true])
+		assert_true(Run.is_alive, "wynik najpierw widac, zycie konczy credit_take")
+		assert_true(_credit()["waiver"]["ends_run"])
+		assert_eq([_take_action(id)["cost"], _take_action(id)["preview"]], [{}, {"ends_run": true}])
+		assert_eq(_why(_do("credit_close")), "waiver_used")
+		var taken: int = rec.call(&"count", "credit_taken")
+		assert_true(_take(id)["result"]["ends_run"])
+		assert_false(Run.is_alive)
+		assert_false(Hourglass.is_paused_by(&"credit"))
+		assert_eq(ended.call(&"of", "life_ended")[-1]["reason"], "credit_gamble")
+		assert_eq([GameAPI.last_summary["reason"], GameAPI.last_summary["outcome"], GameAPI.last_summary["won"]],
+			["credit_gamble", LevelSystem.OUTCOME_FAILED, false])
+		assert_eq(rec.call(&"count", "credit_taken"), taken, "bez pozyczki")
+	ended.call(&"stop")
+
+
+func test_uncovered_win_is_free() -> void:
+	for id: String in ["blood", "crystal", "shackle"]:
+		_uncovered(id)
+		var before := [Run.blood, Run.crystals.duplicate(), Run.years_sys.shackles.size()]
+		assert_false(_bet(id, 1.0)["result"]["ends_run"])
+		assert_true(_take(id)["ok"])
+		assert_true(Run.is_alive)
+		assert_eq([Run.blood, Run.crystals, Run.years_sys.shackles.size()], before)
+
+
+func test_uncovered_loss_survives_save() -> void:
+	_uncovered("blood")
+	_bet("blood", 0.0)
+	assert_eq(Save.apply_run_dict(JSON.parse_string(JSON.stringify(Save.run_to_dict()))), "")
+	assert_true(_credit()["waiver"]["ends_run"])
+	_take("blood")
+	assert_false(Run.is_alive)
+
+
+func test_waiver_can_be_declined_without_cover() -> void:
 	_offer()
 	Run.blood = _amount("blood") * int(_b("credit.waiver.loss_mult")) - 1
 	Run.crystals = {&"quartz": 1}
 	_do("credit_open")
-	assert_eq(_why(_bet("blood", 0.5)), "no_currency")
-	assert_eq(_why(_bet("crystal", 0.5)), "no_crystal")
-	assert_eq(_credit()["terms"][0]["waiver"]["why"]["key"], "WHY_NO_CURRENCY")
 	assert_true(_take("blood")["ok"], "bez zakladu placi zwykla kare")
 	assert_eq(_credit()["waiver"]["state"], "declined")
 	assert_eq(rec.call(&"of", "credit_taken")[0]["waiver"], "declined")
@@ -351,7 +417,7 @@ func test_random_bot_settles_open_credit() -> void:
 		Flow.reset_between()
 		_start(100 + i)
 		_offer()
-		Run.blood = 1000
+		Run.blood = 1000 * (i % 2)  # co drugi bot bez pokrycia przegranej
 		_do("credit_open")
 		var bot := BotRandom.new(i)
 		bot.act_chance = 1.0

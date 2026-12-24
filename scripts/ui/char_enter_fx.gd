@@ -13,8 +13,8 @@ const NEUTRAL := &"condemned"  # zapas dla postaci bez własnego wpisu
 const COL := {
 	&"condemned": {"main": Pal.ASH_LIGHT, "dark": Pal.PANEL, "glow": Pal.BONE},
 	&"butcher": {"main": Pal.BLOOD, "dark": Pal.SCAB_DARK, "glow": Pal.ALARM},
-	&"penitent": {"main": Pal.SCAB, "dark": Pal.SCAB_DEEP, "glow": Pal.ALARM},
-	&"gambler": {"main": Pal.GRACE_DARK, "dark": Pal.VOID_2, "glow": Pal.GRACE},
+	&"penitent": {"main": Pal.GRACE_DARK, "dark": Pal.VOID_2, "glow": Pal.GRACE},
+	&"gambler": {"main": Pal.ASH_LIGHT, "dark": Pal.PANEL, "glow": Pal.BONE},
 	&"clockmaker": {"main": Pal.GRACE_DARK, "dark": Pal.VOID_2, "glow": Pal.GRACE},
 }
 ## Elipsa postaci na ilustracji (środek x, y, promień x, y w UV) – paralaksa postać / tło.

@@ -1,6 +1,6 @@
 extends GutTest
 # Zestaw dźwięków automatu (ReelSfx, 23.12.2026): `reel_set` w data/audio.json wybiera wpisy `<id>_<zestaw>`,
-# pusty zestaw = stare dźwięki; zapowiedź bonusu liczy kolejne bębny od lewej z symbolem bonusu.
+# pusty zestaw = stare dźwięki; zapowiedź bonusu – test_audio_triggers.gd.
 
 var _set: Variant
 
@@ -44,14 +44,3 @@ func test_win_line_set_v4_is_wired() -> void:
 		var file := str((e as Dictionary).get("file", ""))
 		assert_true(file.begins_with("res://assets/sfx/v4/"), "%s z zestawu v4" % id)
 		assert_true(ResourceLoader.exists(file), "plik %s" % file)
-
-
-func test_tease_level_counts_reels_from_left() -> void:
-	var g := ["skull", "key", "soul", "key", "skull", "soul", "blood", "blood", "skull"]
-	assert_eq(ReelSfx.tease_level(g, 0, 3, "skull"), 1)
-	assert_eq(ReelSfx.tease_level(g, 1, 3, "skull"), 2)
-	assert_eq(ReelSfx.tease_level(g, 2, 3, "skull"), 3)
-	g[4] = "key"
-	assert_eq(ReelSfx.tease_level(g, 1, 3, "skull"), 0, "ten bęben bez symbolu")
-	assert_eq(ReelSfx.tease_level(g, 2, 3, "skull"), 0, "łańcuch przerwany na środkowym")
-	assert_eq(ReelSfx.tease_level(g, 0, 3, ""), 0, "bonus wyłączony")

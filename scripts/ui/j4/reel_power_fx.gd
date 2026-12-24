@@ -7,7 +7,7 @@
 #
 # * Okrzyk (każda moc): ukośny pas „cut-in” przez okno bębnów w barwie klasy, linie prędkości, nazwa mocy (tr).
 # * Skazaniec (free_spin): łańcuchy oplatające wajchę pękają (ogniwa lecą z grawitacją, kłódka spada); do
-#   następnego spinu wajcha żarzy się, a koszt na tabliczce timera jest przekreślony z dopiskiem FREE.
+#   następnego spinu wajcha żarzy się, a pod tabliczką timera wisi „ZA DARMO” (bez kosztu – autor 24.12.2026).
 # * Rzeźnik (blood_x2): krew spływa z góry kolumn, bębny w krwawej poświacie z kapiącymi zaciekami, pieczęć „×2”
 #   w rogu okna; przy wypłacie Krwi pieczęć „×2” wbija się obok plakietki wygranej (+ dopłata z payloadu).
 # * Zegarmistrz (respin): tryb wyboru – kolumny w ramkach, pod kursorem jaśniejsza z zegarem; klik = decyzja,
@@ -23,7 +23,7 @@
 #
 # 18.12.2026 v2 (autor: „te efekty są dziwne”, „aureola do usunięcia”): JEDEN język dla wszystkich klas – przy
 # użyciu kaptur rzuca snop światła w barwie klasy w dół na bębny (SoftLight, miękka alfa), a bębny reagują:
-# * Skazaniec: okno bębnów rozżarza się (rama i pola), koszt pod tabliczką przekreślony; żar trwa do zatrzymania
+# * Skazaniec: okno bębnów rozżarza się (rama i pola), pod tabliczką „ZA DARMO”; żar trwa do zatrzymania
 #   bębnów następnego spinu i gaśnie.
 # * Rzeźnik: krew zalewa okno od góry i opada do krwawego nalotu z zaciekami, pola Krwi pulsują; przy wypłacie
 #   trafione pola Krwi podwajają się (duplikat symbolu zlewa się z oryginałem), pieczęć „×2 +N” w rogu okna.
@@ -105,7 +105,6 @@ var shake_target: Control
 var _t := 0.0
 var _poll := 0.0
 var _cp: Dictionary = {}
-var _cost_s := 0.0
 var _add: Control
 var _norm: Control
 var _picker: Control
@@ -129,7 +128,6 @@ var _stamp_t := -1.0
 var _extra := 0
 # Skazaniec
 var _free: Control
-var _free_l: Label
 # Zegarmistrz
 var picking := false
 var _hover_col := -1
@@ -275,11 +273,9 @@ func _armed() -> String:
 
 func _sync() -> void:
 	_cp = {}
-	_cost_s = 0.0
 	if Run.is_alive:
 		var rs: Dictionary = Run.snapshot().get("reels", {})
 		_cp = rs.get("class_power", {})
-		_cost_s = float(rs.get("cost_sand", 0.0))
 		_grid_ids = rs.get("grid", [])
 		if _gam_t < 0.0:
 			_last_cells = _cells_of(rs.get("last_wins", []), "")
@@ -587,32 +583,25 @@ func _fit_box(box: Control, l: Label) -> void:
 	box.pivot_offset = box.size * 0.5
 
 
-# --- Skazaniec: koszt przekreślony ---
+# --- Skazaniec: „ZA DARMO” ---
 
 func _make_free() -> void:
 	_free = Control.new()
-	_free.name = "FreeCost"
+	_free.name = "FreeBadge"
 	_free.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_free.visible = false
 	add_child(_free)
-	var row := UiBits.hbox(4)
-	row.name = "Row"
-	row.add_child(UiBits.icon(&"ui_hourglass_small", 2))
-	_free_l = UiBits.label("", &"LabelLabel", Pal.FLESH_DARK)
-	row.add_child(_free_l)
-	var fr := UiBits.label(tr("UI_CREST_FREE"), &"LabelLabel", Pal.BONE)
-	fr.name = "Free"
-	fr.uppercase = true
-	row.add_child(fr)
-	_free.add_child(row)
+	var l := UiBits.label(tr("UI_CREST_FREE"), &"LabelLabel", Pal.BONE)
+	l.uppercase = true
+	_free.add_child(l)
+	var ls := l.get_combined_minimum_size()
+	_free.size = Vector2(ceilf(ls.x) + 16.0, FREE_H)
+	l.position = ((_free.size - ls) * 0.5).round()
 	_free.draw.connect(func() -> void:
 		var r := Rect2(Vector2.ZERO, _free.size)
 		_free.draw_rect(r, Pal.INK)
 		_free.draw_rect(r.grow(-1), Pal.VOID_DEEP)
-		_free.draw_rect(Rect2(r.position + Vector2(1, r.size.y - 3), Vector2(r.size.x - 2, 2)), ReelFx.shade(_col()))
-		# przekreślenie starego kosztu (ikona + m:ss)
-		var w := _free_l.position.x + _free_l.size.x + row.position.x
-		_free.draw_line(Vector2(6, r.size.y * 0.5 + 2.0), Vector2(w + 2.0, r.size.y * 0.5 - 2.0), Pal.BLOOD, 2.0))
+		_free.draw_rect(Rect2(1, r.size.y - 3, r.size.x - 2, 2), ReelFx.shade(_col())))
 
 
 ## Pod tabliczką czasu (koszt 0 – linia kosztu w tabliczce znika, cyfry wracają na środek).
@@ -882,18 +871,10 @@ func _place_labels() -> void:
 		var s2 := lerpf(2.8, 1.0, u2 * u2)
 		_stamp.scale = Vector2(s2, s2)
 		_stamp.queue_redraw()
-	# Skazaniec: koszt FREE
-	var fr := _armed() == "free_spin"
-	_free.visible = fr and _cost_s > 0.0
+	# Skazaniec: „ZA DARMO”
+	_free.visible = _armed() == "free_spin"
 	if _free.visible:
-		_free_l.text = Hourglass.format_seconds(ceili(_cost_s))
-		var row := _free.get_node(^"Row") as HBoxContainer
-		row.reset_size()
-		var rs := row.get_combined_minimum_size()
-		_free.size = Vector2(rs.x + 16.0, FREE_H)
-		row.position = Vector2(8, roundf((_free.size.y - rs.y) * 0.5))
 		_free.position = (_free_rect_center() - _free.size * 0.5).round()
-		_free.queue_redraw()
 	# Zegarmistrz: napis wyboru
 	_pick_l.visible = picking
 	_pick_sub.visible = picking

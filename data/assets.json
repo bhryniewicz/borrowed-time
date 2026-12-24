@@ -555,7 +555,10 @@
     {
       "id": "side_panel_v6_top_arches",
       "file": "assets/ui/side_panel/v6/side-panel-top.png",
-      "size": [519, 956],
+      "size": [
+        519,
+        956
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
@@ -632,7 +635,10 @@
     {
       "id": "reel_cells",
       "file": "assets/ui/side_panel/cells/reel-cells.png",
-      "size": [999, 500],
+      "size": [
+        999,
+        500
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
@@ -640,9 +646,48 @@
       "source": "art/v3/gen_reel_cell_masks.py (kształt czytany z side_panel_v6_top)",
       "display_scale": 1,
       "filter": "linear",
-      "cell_size": [111, 125],
-      "origins": [[104, 235], [203, 235], [303, 235], [105, 345], [203, 345], [303, 345], [105, 452], [203, 452],
-        [303, 452]],
+      "cell_size": [
+        111,
+        125
+      ],
+      "origins": [
+        [
+          104,
+          235
+        ],
+        [
+          203,
+          235
+        ],
+        [
+          303,
+          235
+        ],
+        [
+          105,
+          345
+        ],
+        [
+          203,
+          345
+        ],
+        [
+          303,
+          345
+        ],
+        [
+          105,
+          452
+        ],
+        [
+          203,
+          452
+        ],
+        [
+          303,
+          452
+        ]
+      ],
       "note": "maski 9 kamiennych pól automatu (23.12.2026): wiersze fill / glow / halo / edge – ReelCellShape"
     },
     {
@@ -801,7 +846,10 @@
     {
       "id": "reel_sym_bolt",
       "file": "assets/ui/reels/sym_bolt.png",
-      "size": [84, 84],
+      "size": [
+        84,
+        84
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
@@ -815,7 +863,10 @@
     {
       "id": "reel_sym_rain",
       "file": "assets/ui/reels/sym_rain.png",
-      "size": [84, 84],
+      "size": [
+        84,
+        84
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
@@ -829,7 +880,10 @@
     {
       "id": "reel_sym_overtime",
       "file": "assets/ui/reels/sym_overtime.png",
-      "size": [84, 84],
+      "size": [
+        84,
+        84
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
@@ -967,7 +1021,7 @@
       "file": "assets/ui/side_panel/v6/tabs/tab-bay.png",
       "size": [
         314,
-        176
+        200
       ],
       "scale": 1,
       "frames": 1,
@@ -976,14 +1030,14 @@
       "source": "art/v3/gen_side_panel_tabs.py (24.12.2026, z pikseli ramy v6)",
       "display_scale": 1,
       "filter": "nearest",
-      "note": "wnęka zakładek prawego panelu: gzyms na dwóch kolumnach (PanelTabs, slot _tab_bay)"
+      "note": "wnęka zakładek prawego panelu: dwie kolumny pod belką liczników i parapet w linii cokołów (PanelTabs, slot _tab_bay)"
     },
     {
       "id": "panel_tab_stones",
       "file": "assets/ui/side_panel/v6/tabs/tab-stones.png",
       "size": [
         264,
-        544
+        516
       ],
       "scale": 1,
       "frames": 1,
@@ -993,6 +1047,22 @@
       "display_scale": 1,
       "filter": "nearest",
       "note": "kamienne tabliczki zakładek: 3 kolumny (MASZYNY, SKLEP, ALEMBIK) × 4 wiersze (spoczynek, najechana, wciśnięta / otwarta, zablokowana) – PanelTabButton"
+    },
+    {
+      "id": "panel_tab_stud",
+      "file": "assets/ui/side_panel/v6/tabs/tab-stud.png",
+      "size": [
+        18,
+        18
+      ],
+      "scale": 1,
+      "frames": 3,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_side_panel_tabs.py (24.12.2026)",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "znacznik „czeka coś nowego” w rogu tabliczki zakładki: czerwony kamień w oprawie, 3 klatki żaru (PanelTabButton)"
     },
     {
       "id": "panel_tab_machines_stone",
@@ -28644,7 +28714,7 @@
       "file": "assets/ui/form/form_report.png",
       "size": [
         800,
-        866
+        1032
       ],
       "scale": 1,
       "frames": 1,
@@ -28660,7 +28730,7 @@
       "file": "assets/ui/form/form_report_fail.png",
       "size": [
         800,
-        866
+        1032
       ],
       "scale": 1,
       "frames": 1,
@@ -28668,6 +28738,38 @@
       "status": "placeholder",
       "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
       "note": "Druk UNDEVIL INC. 800 px – raport ze zlecenia (SummarySheet): papier jak form_choice, pasek premii, pole pieczątki. Bez tekstów.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "form_report_blank",
+      "file": "assets/ui/form/form_report_blank.png",
+      "size": [
+        316,
+        162
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_summary_art.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Wycinek druku raportu bez pola pieczątki (SummarySheet.BLANK) – tło pól wyboru premii.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "form_report_fail_blank",
+      "file": "assets/ui/form/form_report_fail_blank.png",
+      "size": [
+        316,
+        162
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_summary_art.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Wycinek druku raportu bez pola pieczątki (SummarySheet.BLANK) – tło pól wyboru premii.",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -29486,6 +29588,68 @@
       "display_scale": 1.0
     },
     {
+      "id": "form_stay_order",
+      "file": "assets/ui/form/form_stay_order.png",
+      "size": [
+        1300,
+        796
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_stay_order.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "PROPOZYCJA: druk decyzji po fali, układ B (StayScreen): pasek, dwie połówki z polem stempla, środek na zegarek.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "form_gear",
+      "file": "assets/ui/form/form_gear.png",
+      "size": [
+        880,
+        720
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_gear_list.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Druk „Wykaz wyposażenia” (GearSheet): pasek i kreska pod tytułem.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "form_gear_tall",
+      "file": "assets/ui/form/form_gear_tall.png",
+      "size": [
+        880,
+        1000
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_gear_list.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Druk „Wykaz wyposażenia”, wyższy – dla wielu pozycji.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "gear_folder",
+      "file": "assets/ui/hud/gear_folder.png",
+      "size": [
+        56,
+        58
+      ],
+      "scale": 2,
+      "frames": 3,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_gear_list.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Aktówka przedmiotów obok paska perków (GearFolder); klatki: spoczynek, najechana, pusta. Pixel art, tokeny."
+    },
+    {
       "id": "form_abandon",
       "file": "assets/ui/form/form_abandon.png",
       "size": [
@@ -29542,6 +29706,22 @@
       "status": "placeholder",
       "source": "art/v3/gen_gamble_signs.py (24.12.2026 – ROBOCZE)",
       "note": "Znak na wspólny bęben (StoneDrum) w losowaniu „wszystko albo nic” (GambleDraw): ×2 – premia razy dwa (raport zlecenia). Tylko tokeny palety."
+    },
+    {
+      "id": "form_credit_warning",
+      "file": "assets/ui/form/form_credit_warning.png",
+      "size": [
+        880,
+        420
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_credit_hour.py warning (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Mały druk ostrzeżenia Działu Umów (CreditHourWarning): przegrana zakładu kończy zlecenie. Bez tekstów.",
+      "filter": "linear",
+      "display_scale": 1.0
     },
     {
       "id": "form_credit",
@@ -30354,68 +30534,68 @@
       "id": "mbuild_permit_1",
       "file": "assets/ui/machines/build/permit_1.png",
       "size": [
-        268,
-        452
+        300,
+        568
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_machine_permits.py (27.12.2026 – ROBOCZE)",
-      "note": "Ekran MASZYNY v3: druk B-nn (MachinePermit), papier 1 – okno na zdjęcie, kreska, pole stempla.",
+      "note": "Ekran MASZYNY v3: druk B-nn (MachinePermit), papier 1 – okno na zdjęcie, linie informacji, kreska, pole stempla.",
       "filter": "linear"
     },
     {
       "id": "mbuild_permit_2",
       "file": "assets/ui/machines/build/permit_2.png",
       "size": [
-        268,
-        452
+        300,
+        568
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_machine_permits.py (27.12.2026 – ROBOCZE)",
-      "note": "Ekran MASZYNY v3: druk B-nn (MachinePermit), papier 2 – okno na zdjęcie, kreska, pole stempla.",
+      "note": "Ekran MASZYNY v3: druk B-nn (MachinePermit), papier 2 – okno na zdjęcie, linie informacji, kreska, pole stempla.",
       "filter": "linear"
     },
     {
       "id": "mbuild_permit_3",
       "file": "assets/ui/machines/build/permit_3.png",
       "size": [
-        268,
-        452
+        300,
+        568
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_machine_permits.py (27.12.2026 – ROBOCZE)",
-      "note": "Ekran MASZYNY v3: druk B-nn (MachinePermit), papier 3 – okno na zdjęcie, kreska, pole stempla.",
+      "note": "Ekran MASZYNY v3: druk B-nn (MachinePermit), papier 3 – okno na zdjęcie, linie informacji, kreska, pole stempla.",
       "filter": "linear"
     },
     {
       "id": "mbuild_permit_4",
       "file": "assets/ui/machines/build/permit_4.png",
       "size": [
-        268,
-        452
+        300,
+        568
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_machine_permits.py (27.12.2026 – ROBOCZE)",
-      "note": "Ekran MASZYNY v3: druk B-nn (MachinePermit), papier 4 – okno na zdjęcie, kreska, pole stempla.",
+      "note": "Ekran MASZYNY v3: druk B-nn (MachinePermit), papier 4 – okno na zdjęcie, linie informacji, kreska, pole stempla.",
       "filter": "linear"
     },
     {
       "id": "mbuild_permit_hall_verdict",
       "file": "assets/ui/machines/build/permit_hall_verdict.png",
       "size": [
-        222,
-        148
+        254,
+        160
       ],
       "scale": 1,
       "frames": 1,
@@ -30429,8 +30609,8 @@
       "id": "mbuild_permit_hall_trial",
       "file": "assets/ui/machines/build/permit_hall_trial.png",
       "size": [
-        222,
-        148
+        254,
+        160
       ],
       "scale": 1,
       "frames": 1,
@@ -30444,8 +30624,8 @@
       "id": "mbuild_permit_hall_penance",
       "file": "assets/ui/machines/build/permit_hall_penance.png",
       "size": [
-        222,
-        148
+        254,
+        160
       ],
       "scale": 1,
       "frames": 1,
@@ -30505,7 +30685,7 @@
       "file": "assets/ui/machines/build/permit_lock.png",
       "size": [
         44,
-        54
+        58
       ],
       "scale": 1,
       "frames": 1,
@@ -30514,21 +30694,6 @@
       "source": "art/v3/gen_machine_permits.py (27.12.2026 – ROBOCZE)",
       "note": "Ekran MASZYNY v3: kłódka na zdjęciu Maszyny bez schematu.",
       "filter": "nearest"
-    },
-    {
-      "id": "build_permit_plate_a",
-      "file": "assets/ui/stamp/build_permit_plate_a.png",
-      "size": [
-        480,
-        237
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_machine_permits.py (27.12.2026 – ROBOCZE)",
-      "note": "Stempel „POZWOLENIE NA BUDOWĘ” bez słów (słowa z tr(), BuildPermitStamp): żuraw z kołem zębatym, słowa w dwóch wierszach – W GRZE.",
-      "filter": "linear"
     },
     {
       "id": "build_permit_plate_b",
@@ -30542,22 +30707,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_machine_permits.py (27.12.2026 – ROBOCZE)",
-      "note": "Stempel „POZWOLENIE NA BUDOWĘ” bez słów (słowa z tr(), BuildPermitStamp): młot na kole zębatym, słowa w jednym wierszu – propozycja.",
-      "filter": "linear"
-    },
-    {
-      "id": "build_permit_ink",
-      "file": "assets/ui/stamp/build_permit_ink.png",
-      "size": [
-        480,
-        237
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_machine_permits.py (27.12.2026 – ROBOCZE)",
-      "note": "Farba pod słowa stempla „POZWOLENIE NA BUDOWĘ” (BuildPermitStamp).",
+      "note": "Stempel budowy (BuildPermitStamp): ramka, linie, młot na kole zębatym; bez słów.",
       "filter": "linear"
     },
     {
@@ -31488,26 +31638,26 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/three/alembic_distill/panel.js (three.js) → pack_panel.py (24.12.2026 – ROBOCZE)",
+      "source": "art/v3/three/alembic_distill (three.js) → pipes.js → pack_panel.py (24.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Destylacja w Alembiku (AlembicDistillPanel): skórka prawego panelu – kamień ramy v6 w zgniłej zieleni, kolba wyryta w łuku, wnęka bębna (otwór przezroczysty), gniazda klawiszy, pełny mur w cokole. Podział jak side_panel_v6."
+      "filter": "nearest",
+      "note": "Destylacja w Alembiku (AlembicDistillPanel): skórka prawego panelu – ten sam szary mur co side_panel_v6 (bez wajchy, sztandarów i zakładek), kolba wyryta w łuku, otwór bębna przezroczysty, wnęka na dwie tabliczki, zgaszone rury (płyn: distill_pipes_flow)."
     },
     {
       "id": "distill_panel_fill",
       "file": "assets/ui/alembic_distill/panel_fill.png",
       "size": [
         519,
-        24
+        120
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/three/alembic_distill/panel.js (three.js) → pack_panel.py (24.12.2026 – ROBOCZE)",
+      "source": "art/v3/three/alembic_distill (three.js) → pack_panel.py (24.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Skórka panelu destylacji: pas powtarzany w pionie (okno wyższe niż 1080)."
+      "filter": "nearest",
+      "note": "Destylacja: powtarzany pas muru na oknie wyższym niż 16:9 (jak side-panel-fill-wall)."
     },
     {
       "id": "distill_panel_bottom",
@@ -31520,10 +31670,26 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/three/alembic_distill/panel.js (three.js) → pack_panel.py (24.12.2026 – ROBOCZE)",
+      "source": "art/v3/three/alembic_distill (three.js) → pack_panel.py (24.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Skórka panelu destylacji: cokół przypięty do dołu."
+      "filter": "nearest",
+      "note": "Destylacja: dolny pas skórki (cokół), przyklejony do dołu okna."
+    },
+    {
+      "id": "distill_pipes_flow",
+      "file": "assets/ui/alembic_distill/pipes_flow.png",
+      "size": [
+        519,
+        956
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/alembic_distill (three.js) → pipes.js → pack_panel.py (24.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "nearest",
+      "note": "Mapa rur dla shaders/alembic_pipes.gdshader (nie do oglądania): R, G = droga wzdłuż rury, B = w poprzek, A = rura / poświata."
     },
     {
       "id": "distill_key_take_idle",
@@ -31539,7 +31705,7 @@
       "source": "art/v3/three/alembic_distill/panel.js (three.js) → pack_panel.py (24.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Destylacja w Alembiku (AlembicDistillKeys): klawisz bierz (kamień w miedzi), stan: spoczynek."
+      "note": "NIEUŻYWANE od 24.12.2026 – przyciski destylacji to tabliczki panel_tab_stones; do usunięcia razem z plikiem."
     },
     {
       "id": "distill_key_take_hover",
@@ -31555,7 +31721,7 @@
       "source": "art/v3/three/alembic_distill/panel.js (three.js) → pack_panel.py (24.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Destylacja w Alembiku (AlembicDistillKeys): klawisz bierz (kamień w miedzi), stan: wskazany."
+      "note": "NIEUŻYWANE od 24.12.2026 – przyciski destylacji to tabliczki panel_tab_stones; do usunięcia razem z plikiem."
     },
     {
       "id": "distill_key_take_down",
@@ -31571,7 +31737,7 @@
       "source": "art/v3/three/alembic_distill/panel.js (three.js) → pack_panel.py (24.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Destylacja w Alembiku (AlembicDistillKeys): klawisz bierz (kamień w miedzi), stan: wciśnięty."
+      "note": "NIEUŻYWANE od 24.12.2026 – przyciski destylacji to tabliczki panel_tab_stones; do usunięcia razem z plikiem."
     },
     {
       "id": "distill_key_take_off",
@@ -31587,7 +31753,7 @@
       "source": "art/v3/three/alembic_distill/panel.js (three.js) → pack_panel.py (24.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Destylacja w Alembiku (AlembicDistillKeys): klawisz bierz (kamień w miedzi), stan: niedostępny."
+      "note": "NIEUŻYWANE od 24.12.2026 – przyciski destylacji to tabliczki panel_tab_stones; do usunięcia razem z plikiem."
     },
     {
       "id": "distill_key_go_idle",
@@ -31603,7 +31769,7 @@
       "source": "art/v3/three/alembic_distill/panel.js (three.js) → pack_panel.py (24.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Destylacja w Alembiku (AlembicDistillKeys): klawisz destyluj (zielona emalia w miedzi), stan: spoczynek."
+      "note": "NIEUŻYWANE od 24.12.2026 – przyciski destylacji to tabliczki panel_tab_stones; do usunięcia razem z plikiem."
     },
     {
       "id": "distill_key_go_hover",
@@ -31619,7 +31785,7 @@
       "source": "art/v3/three/alembic_distill/panel.js (three.js) → pack_panel.py (24.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Destylacja w Alembiku (AlembicDistillKeys): klawisz destyluj (zielona emalia w miedzi), stan: wskazany."
+      "note": "NIEUŻYWANE od 24.12.2026 – przyciski destylacji to tabliczki panel_tab_stones; do usunięcia razem z plikiem."
     },
     {
       "id": "distill_key_go_down",
@@ -31635,7 +31801,7 @@
       "source": "art/v3/three/alembic_distill/panel.js (three.js) → pack_panel.py (24.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Destylacja w Alembiku (AlembicDistillKeys): klawisz destyluj (zielona emalia w miedzi), stan: wciśnięty."
+      "note": "NIEUŻYWANE od 24.12.2026 – przyciski destylacji to tabliczki panel_tab_stones; do usunięcia razem z plikiem."
     },
     {
       "id": "distill_key_go_off",
@@ -31651,44 +31817,47 @@
       "source": "art/v3/three/alembic_distill/panel.js (three.js) → pack_panel.py (24.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Destylacja w Alembiku (AlembicDistillKeys): klawisz destyluj (zielona emalia w miedzi), stan: niedostępny."
+      "note": "NIEUŻYWANE od 24.12.2026 – przyciski destylacji to tabliczki panel_tab_stones; do usunięcia razem z plikiem."
     },
     {
       "id": "distill_ico_take",
       "file": "assets/ui/alembic_distill/ico_take.png",
       "size": [
-        36,
-        24
+        64,
+        72
       ],
       "scale": 1,
-      "frames": 1,
+      "frames": 6,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/three/alembic_distill/gen_key_icons.py (24.12.2026 – ROBOCZE)",
-      "display_scale": 3.0,
+      "source": "art/v3/three/alembic_distill (three.js) → icons.js → pack_icons.py (24.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
       "filter": "nearest",
-      "note": "Destylacja w Alembiku (AlembicDistillKeys): klawisz bierz: dłoń z kryształem (36×34 komórek ×3)."
+      "note": "Tabliczka „bierz” (AlembicDistillKeys): dłoń zaciska się. Arkusz 6×3: kolumny = klatki, wiersze = spoczynek, wskazana, niedostępna."
     },
     {
       "id": "distill_ico_go",
       "file": "assets/ui/alembic_distill/ico_go.png",
       "size": [
-        36,
-        24
+        64,
+        72
       ],
       "scale": 1,
-      "frames": 1,
+      "frames": 8,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/three/alembic_distill/gen_key_icons.py (24.12.2026 – ROBOCZE)",
-      "display_scale": 3.0,
+      "source": "art/v3/three/alembic_distill (three.js) → icons.js → pack_icons.py (24.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
       "filter": "nearest",
-      "note": "Destylacja w Alembiku (AlembicDistillKeys): klawisz destyluj: alembik (36×34 komórek ×3)."
+      "note": "Tabliczka „destyluj” (AlembicDistillKeys): mały alembik z ekranu Alembiku bulgocze. Arkusz 8×3: kolumny = klatki, wiersze = spoczynek, wskazana, niedostępna."
     },
     {
       "id": "controller_slam",
       "file": "assets/sprites/v3/controller/controller_slam.webp",
-      "size": [4096, 5784],
+      "size": [
+        4096,
+        5784
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Efekty",
@@ -31701,7 +31870,10 @@
     {
       "id": "controller_form",
       "file": "assets/ui/form/controller_form.png",
-      "size": [1040, 800],
+      "size": [
+        1040,
+        800
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Interfejs",
@@ -31731,7 +31903,10 @@
     {
       "id": "skill_bolt_0",
       "file": "assets/sprites/v3/skill_bolt/bolt_0.png",
-      "size": [2048, 3072],
+      "size": [
+        2048,
+        3072
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Efekty",
@@ -31739,16 +31914,25 @@
       "source": "three.js (art/v3/three/skill_bolt/ → render.mjs + pack.py, 23.12.2026)",
       "display_scale": 1,
       "filter": "linear",
-      "cell": [512, 1024],
+      "cell": [
+        512,
+        1024
+      ],
       "cols": 4,
       "count": 12,
-      "anchor": [256, 1000],
+      "anchor": [
+        256,
+        1000
+      ],
       "note": "Burza: piorun – sama jasność (1 kanał, gamma 2), barwę daje shaders/skill_bolt.gdshader; anchor = punkt uderzenia w klatce"
     },
     {
       "id": "skill_bolt_1",
       "file": "assets/sprites/v3/skill_bolt/bolt_1.png",
-      "size": [2048, 3072],
+      "size": [
+        2048,
+        3072
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Efekty",
@@ -31756,16 +31940,25 @@
       "source": "three.js (art/v3/three/skill_bolt/ → render.mjs + pack.py, 23.12.2026)",
       "display_scale": 1,
       "filter": "linear",
-      "cell": [512, 1024],
+      "cell": [
+        512,
+        1024
+      ],
       "cols": 4,
       "count": 12,
-      "anchor": [256, 1000],
+      "anchor": [
+        256,
+        1000
+      ],
       "note": "Burza: piorun – sama jasność (1 kanał, gamma 2), barwę daje shaders/skill_bolt.gdshader; anchor = punkt uderzenia w klatce"
     },
     {
       "id": "skill_bolt_2",
       "file": "assets/sprites/v3/skill_bolt/bolt_2.png",
-      "size": [2048, 3072],
+      "size": [
+        2048,
+        3072
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Efekty",
@@ -31773,16 +31966,25 @@
       "source": "three.js (art/v3/three/skill_bolt/ → render.mjs + pack.py, 23.12.2026)",
       "display_scale": 1,
       "filter": "linear",
-      "cell": [512, 1024],
+      "cell": [
+        512,
+        1024
+      ],
       "cols": 4,
       "count": 12,
-      "anchor": [256, 1000],
+      "anchor": [
+        256,
+        1000
+      ],
       "note": "Burza: piorun – sama jasność (1 kanał, gamma 2), barwę daje shaders/skill_bolt.gdshader; anchor = punkt uderzenia w klatce"
     },
     {
       "id": "skill_bolt_3",
       "file": "assets/sprites/v3/skill_bolt/bolt_3.png",
-      "size": [2048, 3072],
+      "size": [
+        2048,
+        3072
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Efekty",
@@ -31790,16 +31992,25 @@
       "source": "three.js (art/v3/three/skill_bolt/ → render.mjs + pack.py, 23.12.2026)",
       "display_scale": 1,
       "filter": "linear",
-      "cell": [512, 1024],
+      "cell": [
+        512,
+        1024
+      ],
       "cols": 4,
       "count": 12,
-      "anchor": [256, 1000],
+      "anchor": [
+        256,
+        1000
+      ],
       "note": "Burza: piorun – sama jasność (1 kanał, gamma 2), barwę daje shaders/skill_bolt.gdshader; anchor = punkt uderzenia w klatce"
     },
     {
       "id": "skill_bolt_hit",
       "file": "assets/sprites/v3/skill_bolt/hit.png",
-      "size": [3584, 1920],
+      "size": [
+        3584,
+        1920
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Efekty",
@@ -31807,16 +32018,25 @@
       "source": "three.js (art/v3/three/skill_bolt/ → render.mjs + pack.py, 23.12.2026)",
       "display_scale": 1,
       "filter": "linear",
-      "cell": [512, 320],
+      "cell": [
+        512,
+        320
+      ],
       "cols": 7,
       "count": 42,
-      "anchor": [256, 208],
+      "anchor": [
+        256,
+        208
+      ],
       "note": "Burza: uderzenie w posadzkę – 3 warianty × 14 klatek (30/s), sama jasność"
     },
     {
       "id": "skill_bolt_arc",
       "file": "assets/sprites/v3/skill_bolt/arc.png",
-      "size": [2048, 640],
+      "size": [
+        2048,
+        640
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Efekty",
@@ -31824,16 +32044,25 @@
       "source": "three.js (art/v3/three/skill_bolt/ → render.mjs + pack.py, 23.12.2026)",
       "display_scale": 1,
       "filter": "linear",
-      "cell": [512, 160],
+      "cell": [
+        512,
+        160
+      ],
       "cols": 4,
       "count": 16,
-      "anchor": [24, 80],
+      "anchor": [
+        24,
+        80
+      ],
       "note": "Burza: łuk przeskoku – 2 warianty × 8 klatek, sama jasność; końce łuku w (24, 80) i (488, 80)"
     },
     {
       "id": "skill_bolt_jump",
       "file": "assets/sprites/v3/skill_bolt/jump.png",
-      "size": [1280, 240],
+      "size": [
+        1280,
+        240
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Efekty",
@@ -31841,16 +32070,25 @@
       "source": "three.js (art/v3/three/skill_bolt/ → render.mjs + pack.py, 23.12.2026)",
       "display_scale": 1,
       "filter": "linear",
-      "cell": [160, 120],
+      "cell": [
+        160,
+        120
+      ],
       "cols": 8,
       "count": 16,
-      "anchor": [20, 60],
+      "anchor": [
+        20,
+        60
+      ],
       "note": "Burza: krótki przeskok między polami bębna i iskrzenie – 16 kształtów, sama jasność; końce w (20, 60) i (140, 60)"
     },
     {
       "id": "skill_bolt_crawl",
       "file": "assets/sprites/v3/skill_bolt/crawl.png",
-      "size": [2800, 2520],
+      "size": [
+        2800,
+        2520
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Efekty",
@@ -31858,16 +32096,25 @@
       "source": "three.js (art/v3/three/skill_bolt/ → render.mjs + pack.py, 23.12.2026)",
       "display_scale": 1,
       "filter": "linear",
-      "cell": [1400, 420],
+      "cell": [
+        1400,
+        420
+      ],
       "cols": 2,
       "count": 12,
-      "anchor": [1400, 245],
+      "anchor": [
+        1400,
+        245
+      ],
       "note": "Burza: wyładowanie z automatu przez całe pole, od prawej krawędzi – 12 klatek, sama jasność"
     },
     {
       "id": "skill_bolt_scorch",
       "file": "assets/sprites/v3/skill_bolt/scorch.png",
-      "size": [768, 448],
+      "size": [
+        768,
+        448
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Efekty",
@@ -31875,16 +32122,25 @@
       "source": "three.js (art/v3/three/skill_bolt/ → render.mjs + pack.py, 23.12.2026)",
       "display_scale": 1,
       "filter": "linear",
-      "cell": [384, 224],
+      "cell": [
+        384,
+        224
+      ],
       "cols": 2,
       "count": 4,
-      "anchor": [192, 112],
+      "anchor": [
+        192,
+        112
+      ],
       "note": "Burza: osmalenie posadzki – 4 warianty; R = sadza, G = pęknięcia (shaders/skill_scorch.gdshader)"
     },
     {
       "id": "clock_back",
       "file": "assets/ui/clock/clock-back.png",
-      "size": [320, 320],
+      "size": [
+        320,
+        320
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
@@ -31897,7 +32153,10 @@
     {
       "id": "clock_case",
       "file": "assets/ui/clock/clock-case.png",
-      "size": [320, 320],
+      "size": [
+        320,
+        320
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
@@ -31910,7 +32169,10 @@
     {
       "id": "clock_dial_a_full",
       "file": "assets/ui/clock/clock-dial-a-full.png",
-      "size": [320, 320],
+      "size": [
+        320,
+        320
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
@@ -31923,7 +32185,10 @@
     {
       "id": "clock_dial_a_spent",
       "file": "assets/ui/clock/clock-dial-a-spent.png",
-      "size": [320, 320],
+      "size": [
+        320,
+        320
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
@@ -31936,7 +32201,10 @@
     {
       "id": "clock_dial_a_alarm",
       "file": "assets/ui/clock/clock-dial-a-alarm.png",
-      "size": [320, 320],
+      "size": [
+        320,
+        320
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
@@ -31949,7 +32217,10 @@
     {
       "id": "clock_dial_b_full",
       "file": "assets/ui/clock/clock-dial-b-full.png",
-      "size": [320, 320],
+      "size": [
+        320,
+        320
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
@@ -31962,7 +32233,10 @@
     {
       "id": "clock_dial_b_spent",
       "file": "assets/ui/clock/clock-dial-b-spent.png",
-      "size": [320, 320],
+      "size": [
+        320,
+        320
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
@@ -31975,7 +32249,10 @@
     {
       "id": "clock_dial_b_alarm",
       "file": "assets/ui/clock/clock-dial-b-alarm.png",
-      "size": [320, 320],
+      "size": [
+        320,
+        320
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
@@ -31988,7 +32265,10 @@
     {
       "id": "clock_hand_a",
       "file": "assets/ui/clock/clock-hand-a.png",
-      "size": [320, 320],
+      "size": [
+        320,
+        320
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
@@ -32001,7 +32281,10 @@
     {
       "id": "clock_hand_b",
       "file": "assets/ui/clock/clock-hand-b.png",
-      "size": [320, 320],
+      "size": [
+        320,
+        320
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
@@ -32014,7 +32297,10 @@
     {
       "id": "clock_glass",
       "file": "assets/ui/clock/clock-glass.png",
-      "size": [320, 320],
+      "size": [
+        320,
+        320
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
@@ -32027,7 +32313,10 @@
     {
       "id": "clock_glow",
       "file": "assets/ui/clock/clock-glow.png",
-      "size": [320, 320],
+      "size": [
+        320,
+        320
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
@@ -32040,7 +32329,10 @@
     {
       "id": "clock_move",
       "file": "assets/ui/clock/clock-move.webp",
-      "size": [1120, 840],
+      "size": [
+        1120,
+        840
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
@@ -32048,7 +32340,10 @@
       "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
       "display_scale": 0.5,
       "filter": "linear",
-      "cell": [140, 140],
+      "cell": [
+        140,
+        140
+      ],
       "cols": 8,
       "count": 48,
       "note": "MAKIETA zegar terminu (ClockNiche) – B: mechanizm, 48 klatek = 8 tyknięć, pętla; wstecz = cofanie czasu"
@@ -32056,7 +32351,10 @@
     {
       "id": "skill_rain_splash",
       "file": "assets/sprites/v3/skill_rain/splash.png",
-      "size": [2304, 480],
+      "size": [
+        2304,
+        480
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Efekty",
@@ -32064,16 +32362,25 @@
       "source": "three.js (art/v3/three/skill_fx/ → skill_bolt/render.mjs + pack.py, 24.12.2026)",
       "display_scale": 1,
       "filter": "linear",
-      "cell": [192, 160],
+      "cell": [
+        192,
+        160
+      ],
       "cols": 12,
       "count": 36,
-      "anchor": [96, 118],
+      "anchor": [
+        96,
+        118
+      ],
       "note": "Krwawy deszcz: rozbryzg kropli – 3 warianty × 12 klatek (30/s); R światło, G połysk, B krycie (shaders/skill_blood.gdshader)"
     },
     {
       "id": "skill_rain_gush",
       "file": "assets/sprites/v3/skill_rain/gush.png",
-      "size": [2816, 3920],
+      "size": [
+        2816,
+        3920
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Efekty",
@@ -32081,16 +32388,25 @@
       "source": "three.js (art/v3/three/skill_fx/ → skill_bolt/render.mjs + pack.py, 24.12.2026)",
       "display_scale": 1,
       "filter": "linear",
-      "cell": [1408, 560],
+      "cell": [
+        1408,
+        560
+      ],
       "cols": 2,
       "count": 14,
-      "anchor": [1400, 250],
+      "anchor": [
+        1400,
+        250
+      ],
       "note": "Krwawy deszcz: chlust z automatu przez pole gry – 14 klatek (30/s); kanały jak splash"
     },
     {
       "id": "skill_shift_lamp",
       "file": "assets/sprites/v3/skill_shift/lamp.png",
-      "size": [448, 192],
+      "size": [
+        448,
+        192
+      ],
       "scale": 1,
       "frames": 1,
       "category": "Efekty",
@@ -32098,10 +32414,16 @@
       "source": "three.js (art/v3/three/skill_fx/ → skill_bolt/render.mjs + pack.py, 24.12.2026)",
       "display_scale": 3,
       "filter": "nearest",
-      "cell": [56, 64],
+      "cell": [
+        56,
+        64
+      ],
       "cols": 8,
       "count": 24,
-      "anchor": [28, 24],
+      "anchor": [
+        28,
+        24
+      ],
       "note": "Nadgodziny: lampa alarmowa – 24 klatki = pół obrotu odbłyśnika"
     },
     {
@@ -32640,7 +32962,7 @@
       "source": "art/v3/gen_bonus_signs.py --word (24.12.2026)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Odcisk wejścia w bonus: ramka i bęben, dolny pas wolny – linie i nazwę rysuje gra (BonusStampInk)."
+      "note": "Odcisk wejścia w bonus: ramka i mały bęben w osi, dolny pas wolny – nazwę w środku linii i kreski po bokach rysuje gra (BonusStampInk)."
     },
     {
       "id": "bonus_stamp_ink",
@@ -32674,16 +32996,514 @@
       "filter": "linear",
       "note": "Atlas liter nazwy bonusu (BonusTitle): Grenze Gotisch Black, 3 warstwy na glif, położenia w bonus_glyphs.json. Import BC7."
     },
-    {"id": "panel_hood_a", "file": "assets/ui/side_panel/hood/hood_a.png", "size": [400, 320], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "source": "three.js (art/v3/three/panel_hood/ → render.mjs + pack.py, 24.12.2026)", "display_scale": 0.5, "filter": "linear"},
-    {"id": "panel_hood_b", "file": "assets/ui/side_panel/hood/hood_b.png", "size": [200, 160], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "source": "three.js (art/v3/three/panel_hood/ → render.mjs + pack.py, 24.12.2026)", "display_scale": 1, "filter": "linear"},
-    {"id": "panel_hood_fx", "file": "assets/ui/side_panel/hood/hood_fx.png", "size": [400, 320], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "source": "three.js (art/v3/three/panel_hood/ → render.mjs + pack.py, 24.12.2026)", "display_scale": 0.5, "filter": "linear"},
-    {"id": "icon_charge_hood_off", "file": "assets/ui/form/icon_charge_hood_off.png", "size": [20, 22], "scale": 2, "frames": 1, "category": "Interfejs", "status": "ok", "source": "art/v3/gen_icon_charge_hood.py (pikselowa, tokeny palety, 24.12.2026)", "note": "Ładunek mocy klasy: zakapturzona postać z panelu (zgaszona)."},
-    {"id": "icon_charge_hood_white", "file": "assets/ui/form/icon_charge_hood_white.png", "size": [20, 22], "scale": 2, "frames": 1, "category": "Interfejs", "status": "ok", "source": "art/v3/gen_icon_charge_hood.py (pikselowa, tokeny palety, 24.12.2026)", "note": "Ładunek mocy klasy: zakapturzona postać z panelu (barwa klasy: biała)."},
-    {"id": "icon_charge_hood_red", "file": "assets/ui/form/icon_charge_hood_red.png", "size": [20, 22], "scale": 2, "frames": 1, "category": "Interfejs", "status": "ok", "source": "art/v3/gen_icon_charge_hood.py (pikselowa, tokeny palety, 24.12.2026)", "note": "Ładunek mocy klasy: zakapturzona postać z panelu (barwa klasy: czerwona)."},
-    {"id": "icon_charge_hood_green", "file": "assets/ui/form/icon_charge_hood_green.png", "size": [20, 22], "scale": 2, "frames": 1, "category": "Interfejs", "status": "ok", "source": "art/v3/gen_icon_charge_hood.py (pikselowa, tokeny palety, 24.12.2026)", "note": "Ładunek mocy klasy: zakapturzona postać z panelu (barwa klasy: zielona)."},
-    {"id": "panel_lamp_off", "file": "assets/ui/side_panel/hood/lamp_off.png", "size": [72, 72], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "source": "three.js (art/v3/three/panel_hood/ → render.mjs + pack.py, 24.12.2026)", "display_scale": 0.3333, "filter": "linear"},
-    {"id": "panel_lamp_white_on", "file": "assets/ui/side_panel/hood/lamp_white_on.png", "size": [72, 72], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "source": "three.js (art/v3/three/panel_hood/ → render.mjs + pack.py, 24.12.2026)", "display_scale": 0.3333, "filter": "linear"},
-    {"id": "panel_lamp_red_on", "file": "assets/ui/side_panel/hood/lamp_red_on.png", "size": [72, 72], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "source": "three.js (art/v3/three/panel_hood/ → render.mjs + pack.py, 24.12.2026)", "display_scale": 0.3333, "filter": "linear"},
-    {"id": "panel_lamp_green_on", "file": "assets/ui/side_panel/hood/lamp_green_on.png", "size": [72, 72], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "source": "three.js (art/v3/three/panel_hood/ → render.mjs + pack.py, 24.12.2026)", "display_scale": 0.3333, "filter": "linear"}
+    {
+      "id": "panel_hood_a",
+      "file": "assets/ui/side_panel/hood/hood_a.png",
+      "size": [
+        400,
+        320
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "source": "three.js (art/v3/three/panel_hood/ → render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "panel_hood_b",
+      "file": "assets/ui/side_panel/hood/hood_b.png",
+      "size": [
+        200,
+        160
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "source": "three.js (art/v3/three/panel_hood/ → render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 1,
+      "filter": "linear"
+    },
+    {
+      "id": "panel_hood_fx",
+      "file": "assets/ui/side_panel/hood/hood_fx.png",
+      "size": [
+        400,
+        320
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "source": "three.js (art/v3/three/panel_hood/ → render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 0.5,
+      "filter": "linear"
+    },
+    {
+      "id": "icon_charge_hood",
+      "file": "assets/ui/form/icon_charge_hood.png",
+      "size": [
+        20,
+        22
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "source": "art/v3/gen_icon_charge_hood.py (pikselowa, tokeny palety, 24.12.2026)",
+      "note": "Ładunek mocy klasy: czarny kaptur z pustką, jeden dla wszystkich klas."
+    },
+    {
+      "id": "panel_lamp_off",
+      "file": "assets/ui/side_panel/hood/lamp_off.png",
+      "size": [
+        72,
+        72
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "source": "three.js (art/v3/three/panel_hood/ → render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 0.3333,
+      "filter": "linear"
+    },
+    {
+      "id": "panel_lamp_white_on",
+      "file": "assets/ui/side_panel/hood/lamp_white_on.png",
+      "size": [
+        72,
+        72
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "source": "three.js (art/v3/three/panel_hood/ → render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 0.3333,
+      "filter": "linear"
+    },
+    {
+      "id": "panel_lamp_red_on",
+      "file": "assets/ui/side_panel/hood/lamp_red_on.png",
+      "size": [
+        72,
+        72
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "source": "three.js (art/v3/three/panel_hood/ → render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 0.3333,
+      "filter": "linear"
+    },
+    {
+      "id": "panel_lamp_green_on",
+      "file": "assets/ui/side_panel/hood/lamp_green_on.png",
+      "size": [
+        72,
+        72
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "source": "three.js (art/v3/three/panel_hood/ → render.mjs + pack.py, 24.12.2026)",
+      "display_scale": 0.3333,
+      "filter": "linear"
+    },
+    {
+      "id": "char_mark_horns_off",
+      "file": "assets/ui/char_marks/char_mark_horns_off.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_horns_on",
+      "file": "assets/ui/char_marks/char_mark_horns_on.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_horns_blood",
+      "file": "assets/ui/char_marks/char_mark_horns_blood.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_skull_off",
+      "file": "assets/ui/char_marks/char_mark_skull_off.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_skull_on",
+      "file": "assets/ui/char_marks/char_mark_skull_on.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_skull_blood",
+      "file": "assets/ui/char_marks/char_mark_skull_blood.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_eye_off",
+      "file": "assets/ui/char_marks/char_mark_eye_off.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_eye_on",
+      "file": "assets/ui/char_marks/char_mark_eye_on.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_eye_blood",
+      "file": "assets/ui/char_marks/char_mark_eye_blood.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_crown_off",
+      "file": "assets/ui/char_marks/char_mark_crown_off.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_crown_on",
+      "file": "assets/ui/char_marks/char_mark_crown_on.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_crown_blood",
+      "file": "assets/ui/char_marks/char_mark_crown_blood.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_gate_off",
+      "file": "assets/ui/char_marks/char_mark_gate_off.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_gate_on",
+      "file": "assets/ui/char_marks/char_mark_gate_on.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_gate_blood",
+      "file": "assets/ui/char_marks/char_mark_gate_blood.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_axe_off",
+      "file": "assets/ui/char_marks/char_mark_axe_off.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_axe_on",
+      "file": "assets/ui/char_marks/char_mark_axe_on.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_axe_blood",
+      "file": "assets/ui/char_marks/char_mark_axe_blood.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_dice_off",
+      "file": "assets/ui/char_marks/char_mark_dice_off.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_dice_on",
+      "file": "assets/ui/char_marks/char_mark_dice_on.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_dice_blood",
+      "file": "assets/ui/char_marks/char_mark_dice_blood.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_crystal_off",
+      "file": "assets/ui/char_marks/char_mark_crystal_off.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_crystal_on",
+      "file": "assets/ui/char_marks/char_mark_crystal_on.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_crystal_blood",
+      "file": "assets/ui/char_marks/char_mark_crystal_blood.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_watch_off",
+      "file": "assets/ui/char_marks/char_mark_watch_off.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_watch_on",
+      "file": "assets/ui/char_marks/char_mark_watch_on.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_watch_blood",
+      "file": "assets/ui/char_marks/char_mark_watch_blood.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_seal_off",
+      "file": "assets/ui/char_marks/char_mark_seal_off.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_seal_on",
+      "file": "assets/ui/char_marks/char_mark_seal_on.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    },
+    {
+      "id": "char_mark_seal_blood",
+      "file": "assets/ui/char_marks/char_mark_seal_blood.png",
+      "size": [
+        24,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
+    }
   ]
 }

@@ -129,9 +129,23 @@ func _on_menu_closed(p: Dictionary) -> void:
 func _on_life_settled(summary: Dictionary) -> void:
 	if GameAPI.state != GameAPI.STATE_BETWEEN_LIVES:
 		return
+	if str(summary.get("outcome", "")) == LevelSystem.OUTCOME_ABANDONED:
+		router.back_to_base()  # menu pauzy albo glowne z drukiem porzucenia
+		if GameAPI.between_screen == GameAPI.SCREEN_LIFE_SUMMARY:
+			_new_job_after_abandon.call_deferred()
+			return
 	router.show(&"life_summary", summary)
 	if GameAPI.between_screen == GameAPI.SCREEN_CHARACTER_UNLOCK:
 		_show_flow(GameAPI.SCREEN_CHARACTER_UNLOCK, {"character": String(GameAPI.pending_unlocks[0])})
+
+
+## Zerwane zlecenie (autor 24.12.2026): bez raportu i Udzialow, od razu wybor postaci. Ta sama droga co z menu
+## glownego (main_menu -> next_life), wiec wstecz z wyboru postaci wraca do menu. W tej samej klatce, co porzucenie.
+func _new_job_after_abandon() -> void:
+	if GameAPI.state != GameAPI.STATE_BETWEEN_LIVES:
+		return
+	GameAPI.decide({"id": "main_menu"})
+	GameAPI.decide({"id": "next_life"})
 
 
 func _on_screen_opened(p: Dictionary) -> void:

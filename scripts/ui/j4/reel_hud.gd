@@ -147,10 +147,8 @@ func _on_cue(n: StringName, d: Dictionary) -> void:
 				if p.near_slow and c == int(p.near["col"]):  # „prawie trafione”: trafienie mocniej, pudło – szarpnięcie
 					amp = 7.0 if bool(p.near["hit"]) else 4.0
 				_imp.append(Vector4(grid.play_time(), amp, 0.12, 1.0))
-				# zapowiedź bonusu: symbol bonusu na kolejnym bębnie od lewej – 1., 2., 3. coraz ciężej (zestaw v3)
-				var tease := ReelSfx.tease_level(p.grid, c, ReelSystem.cols(), ReelSystem.bonus_trigger_sym())
-				if tease > 0 and str(p.payload.get("mode", "normal")) != "bonus":
-					sfx.play("reel_bonus_tease_%d" % tease)
+				if c == ReelSfx.bonus_line_stop(p.payload, ReelSystem.cols()):
+					sfx.play(ReelSfx.SND_BONUS_LINE)
 		&"show":
 			var sh: Dictionary = d["show"]
 			if p != null and p.bonus_entry:

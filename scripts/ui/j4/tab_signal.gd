@@ -6,6 +6,8 @@
 # (próbkowanie Nearest, kąty skokowe) – bez rozmycia i bez nowych tekstur. Wspólny zegar i fazy – zakładki nie ruszają
 # razem. Kiedy świeci – PanelTabs (`PanelTabButton.fresh`); OTWARTA zakładka (`open` w `place`): ten sam
 # kolor, ale bez ruchu i pulsu, poświata stale słaba (OPEN_GLOW).
+# 24.12.2026 (autor: otwarta i „czeka coś nowego” były identyczne): kolor ma tylko OTWARTA zakładka; gdy coś czeka,
+# ikona rusza się dalej, ale szara (`quiet`), a sygnałem jest czerwony kamień w rogu tabliczki (PanelTabButton).
 # `hop()` – reakcja na zdobycz: ikona podskakuje i błyska (MASZYNY przy lądowaniu schematu, ReelBonusPrize).
 # Rysuje ikonę ZAMIAST przycisku (przycisk podaje teksturę i miejsce). „Ogranicz ruch” – stały kolor i poświata.
 class_name TabSignal
@@ -44,9 +46,10 @@ const COIN_FLASH_S := 0.65
 ## podskok: [czas (s), wysokość (px)] – dwa łuki, błysk gaśnie przez FLASH_S
 const HOPS := [[0.28, 18.0], [0.18, 6.0]]
 const FLASH_S := 0.4
-## oś obrotu na płótnie ikony 64×72 (px): środek zębatki, dno butelki / worka
+## oś obrotu na płótnie ikony 64×72 (px): środek zębatki, dno butelki, dno worka
 const GEAR_PIVOT := Vector2(32, 36)
 const BASE_PIVOT := Vector2(32, 68)
+const SACK_PIVOT := Vector2(32, 63)
 ## rampa: ciemny kontur, cień, światło, blik, poświata
 const KIND := {
 	&"alembic": [Pal.VOID, Pal.GRACE_DARK, Pal.GRACE, Pal.BONE, Pal.GRACE],
@@ -64,6 +67,7 @@ var _at := Vector2.ZERO
 var _t := 0.0
 var _hop := -1.0
 var _open := false  # otwarta zakładka – sam kolor
+var _quiet := false  # czeka coś nowego: ikona rusza się w swoich szarościach, bez barwy i poświaty
 var _mat := ShaderMaterial.new()
 
 
@@ -87,8 +91,10 @@ func hop() -> void:
 		_hop = 0.0
 
 
-## Ikona `tex` w miejscu `at` (układ przycisku); `open` – otwarta zakładka: kolor bez ruchu. Woła PanelTabButton._draw.
-func place(tex: Texture2D, at: Vector2, open := false) -> void:
+## Ikona `tex` w miejscu `at` (układ przycisku); `open` – otwarta zakładka: kolor bez ruchu; `quiet` – sam ruch, bez
+## koloru i poświaty (czeka coś nowego – barwę niesie znacznik w rogu). Woła PanelTabButton._draw.
+func place(tex: Texture2D, at: Vector2, open := false, quiet := false) -> void:
+	_quiet = quiet and not open
 	if _open and not open:
 		_t = 0.0
 	_open = open
@@ -126,12 +132,13 @@ func _apply() -> void:
 		_mat.set_shader_parameter([&"low", &"mid", &"high", &"top", &"halo"][i], ramp[i])
 	var k := snappedf(_power(), STEPS)
 	# worek stale w pełnym kolorze: piasek przygaszony do szarości ikony traciłby barwę
-	_mat.set_shader_parameter(&"amount", 1.0 if _open or tab == &"shop" else 0.5 + 0.5 * k)
-	_mat.set_shader_parameter(&"glow", k)
+	var amount := 1.0 if _open or tab == &"shop" else 0.5 + 0.5 * k
+	_mat.set_shader_parameter(&"amount", 0.0 if _quiet else amount)
+	_mat.set_shader_parameter(&"glow", 0.0 if _quiet else k)
 	_mat.set_shader_parameter(&"flash", snappedf(clampf(1.0 - _hop / FLASH_S, 0.0, 1.0), STEPS) if hopping() else 0.0)
 	var m := Vector4.ZERO if _open or Settings.reduce_motion or hopping() else motion(tab, _clock)
 	_mat.set_shader_parameter(&"angle", deg_to_rad(m.x))
-	_mat.set_shader_parameter(&"pivot", GEAR_PIVOT if tab == &"machines" else BASE_PIVOT)
+	_mat.set_shader_parameter(&"pivot", {&"machines": GEAR_PIVOT, &"shop": SACK_PIVOT}.get(tab, BASE_PIVOT))
 	_mat.set_shader_parameter(&"stretch", m.y)
 	_mat.set_shader_parameter(&"has_coin", tab == &"shop")
 	_mat.set_shader_parameter(&"coin_lift", m.z)

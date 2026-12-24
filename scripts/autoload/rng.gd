@@ -8,7 +8,7 @@ extends Node
 const STREAM_NAMES: Array[StringName] = [
 	&"victims", &"trials", &"loot", &"alembic", &"stall", &"marked", &"offers", &"shackles", &"upgrade",
 	&"scars", &"flavor", &"crystals", &"chute", &"reels", &"reels_bonus", &"shop", &"gamble",
-	&"distill", &"credit",
+	&"distill", &"credit", &"phase",
 ]
 
 var _master_seed: int = 0

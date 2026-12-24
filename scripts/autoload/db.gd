@@ -22,6 +22,7 @@ const CHUTE_PATHS: Array[StringName] = [&"crowd"]
 const CIRCLES_PATH := "res://data/circles.json"
 ## 21.12.2026: poziomy trudnosci Kregow (LevelSystem) – fale, tempo piasku, progi Kajdan.
 const LEVELS_PATH := "res://data/levels.json"
+const FLOORS_PATH := "res://data/floors.json"
 ## Kurs udzialow (24.12.2026): progi -> odblokowania; czyta ShareTrackSystem.
 const SHARE_TRACK_PATH := "res://data/share_track.json"
 ## Dawny wynik Alembiku (Dusze) – od 24.12.2026 zakazany w tabelach (_validate_m6), tylko gotowe kotly starych zapisow.
@@ -57,6 +58,8 @@ var chute_upgrades: Dictionary = {}
 var circles: Array = []
 ## data/levels.json (caly slownik: levels, circles, shackle_wave_pcts) – czyta LevelSystem.
 var levels: Dictionary = {}
+## data/floors.json (caly slownik: plans) – plany fal pieter, czyta PhaseSystem.
+var floors: Dictionary = {}
 ## data/share_track.json (caly slownik) – czyta ShareTrackSystem.
 var share_track: Dictionary = {}
 ## "kategoria/id" -> {pole -> wartosc}; stosowane po scan().
@@ -80,6 +83,7 @@ func reload() -> void:
 	counter_items = _load_list(COUNTER_ITEMS_PATH, "items")
 	alembic_tables = _load_dict(ALEMBIC_TABLE_PATH, "tables")
 	levels = _load_whole(LEVELS_PATH)
+	floors = _load_whole(FLOORS_PATH)
 	share_track = _load_whole(SHARE_TRACK_PATH)
 	circles = _load_list(CIRCLES_PATH, "circles")
 	circles.sort_custom(func(a: Variant, b: Variant) -> bool: return int(a.get("id", 0)) < int(b.get("id", 0)))
@@ -372,6 +376,7 @@ func validate() -> Array[String]:
 	out.append_array(_validate_m9())
 	out.append_array(_validate_m11())
 	out.append_array(LevelSystem.validate(_string_keys()))
+	out.append_array(PhaseSystem.validate())
 	out.append_array(ShareTrackSystem.validate(_string_keys()))
 	out.append_array(CreditSystem.validate(_string_keys()))
 	for category: StringName in defs:

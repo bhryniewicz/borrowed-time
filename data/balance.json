@@ -116,7 +116,7 @@
     "crystal_find_shift_pts": 10,
     "crystal_find_targets": ["quartz", "garnet"],
     "distill": {
-      "_note": "Destylacja dalej w Alembiku (decyzja autora 23–24.12.2026; AlembicDistill, akcja alembic_distill) · ROBOCZE. Gotowe naczynie: zbierasz albo grasz o całość, bez limitu prób; porażka = przepada wszystko. chances: szansa kolejnych prób w tym naczyniu (z zatwierdzonej makiety); po ostatniej wartości każda następna × chance_tail_mult, zaokrąglona do 1 pkt %, nie mniej niż chance_min. weights: przy sukcesie wynik jest losowany spośród kryształów NIE GORSZYCH niż ten w naczyniu i zastępuje go (sztuk bez zmian; ten sam może wypaść; decyzja autora 24.12.2026), wagi gorszych przepadają; rank: kryształy od najgorszego do najlepszego (tylko destylacja); wiersz = próba (1., 2., …), po ostatnim wierszu obowiązuje ostatni; kolejność rzadkości jak w alembic_table.json (common), dalsze próby częściej dają cenniejsze. Wynik losowany z góry (po gotowości i po każdym sukcesie), żeby wczytanie zapisu nie dawało nowego rzutu.",
+      "_note": "Destylacja dalej w Alembiku (decyzja autora 23–24.12.2026; AlembicDistill, akcja alembic_distill) · ROBOCZE. Gotowe naczynie: zbierasz albo grasz o całość, bez limitu prób; porażka = przepada wszystko. chances: szansa kolejnych prób w tym naczyniu (z zatwierdzonej makiety); po ostatniej wartości każda następna × chance_tail_mult, zaokrąglona do 1 pkt %, nie mniej niż chance_min. weights: przy sukcesie wynik jest losowany spośród kryształów NIE GORSZYCH niż ten w naczyniu i zastępuje go (sztuk bez zmian; ten sam może wypaść; decyzja autora 24.12.2026), wagi gorszych przepadają; rank: kryształy od najgorszego do najlepszego (tylko destylacja); wiersz = próba (1., 2., …), po ostatnim wierszu obowiązuje ostatni; kolejność rzadkości jak w alembic_table.json (common), dalsze próby częściej dają cenniejsze. Najlepszy kryształ (ostatni w rank) wylosowany w próbie od razu trafia do magazynu i kończy destylację. Wynik losowany z góry (po gotowości i po każdym sukcesie), żeby wczytanie zapisu nie dawało nowego rzutu.",
       "chances": [0.5, 0.35, 0.22, 0.12],
       "chance_tail_mult": 0.6,
       "chance_min": 0.01,
@@ -196,7 +196,7 @@
       "timer_s": 20
     },
     "waiver": {
-      "_note": "Aneks „Umorzenie kary” (26.12.2026, credit_waiver_bet): win_chance – szansa, że kara jest darowana; loss_mult – ile razy kara jest pobierana po przegranej (krew ×2, dwa kryształy, dwoje Kajdan) · ROBOCZE",
+      "_note": "Aneks „Umorzenie kary” (26.12.2026, credit_waiver_bet): win_chance – szansa, że kara jest darowana; loss_mult – ile razy kara jest pobierana po przegranej (krew ×2, dwa kryształy, dwoje Kajdan); gdy gracza na to nie stać, przegrana kończy życie · ROBOCZE",
       "win_chance": 0.5,
       "loss_mult": 2
     },
@@ -422,6 +422,30 @@
     "frenzy_speed": 1.5,
     "frenzy_s": 30,
     "frenzy_families": ["verdict", "trial"]
+  },
+  "phase": {
+    "_note": "Pętla piętra (24.12.2026, docs/decyzje_gameplay.md) · PhaseSystem, plany fal w data/floors.json. enabled false = dzisiejsza gra bez zmian; próba: --override=phase.enabled=true. floor_time_s 10–15 min (autor 24.12), break_s 15 (autor 24.12), descend_offers_max 2 (autor 24.12: 1–2 okazje zejścia). battle_phases: fazy trybu bitewnego. auto_feed: bezczynna Maszyna sama bierze ofiarę z pierścienia. decision_pauses: zegar stoi na wyborze zejścia. boss.hit: hp zabierane jednym cyklem Maszyny · ROBOCZE pozostałe liczby",
+    "enabled": false,
+    "depths": 3,
+    "floor_time_s": {
+      "min": 600,
+      "max": 900
+    },
+    "prep_start_s": 60,
+    "break_s": 15,
+    "spawn_batch": 2,
+    "spawn_every_s": 4,
+    "auto_feed": true,
+    "battle_phases": [
+      "horde"
+    ],
+    "descend_offers_max": 2,
+    "decision_pauses": true,
+    "boss": {
+      "mini_hp": 5,
+      "main_hp": 12,
+      "hit": 1
+    }
   },
   "streak": {
     "_note": "M2 · mechaniki/02 §2.4 · K2 + D61: window_s 8 (było 4) – zatwierdzone przez autora 2026-11-02 (D66, P-023, Q-056), wartość robocza do M13 · +5%/stopień, max 20 = +100%). Zabójstwo bez Krwi (zła waluta) nie zmienia Passy – decyzja autora 2026-11-02 (Q20 B). ROBOCZE: Passa liczona przed podniesieniem stopnia",

@@ -5,7 +5,7 @@
 # po pociągnięciu wajchy. Oś `_t`: s od uderzenia.
 # Taśmy (art/v3/three/bonus_entry/, three.js poza grą) wczytuje w tle `request()` – od wyniku pociągnięcia, na długo
 # przed cieniem; zwalniane zaraz po odegraniu. Barwy tylko z `Pal` (shadery bonus_aura, bonus_blast).
-# Nazwa bonusu jest częścią odcisku, na końcu linii stempla (BonusStampInk; decyzja autora 24.12.2026 – bez osobnego
+# Nazwa bonusu jest częścią odcisku, w środku linii stempla (BonusStampInk; decyzja autora 24.12.2026 – bez osobnego
 # napisu). Akord frazy wygranej (HEAT) trafia w dobicie: odcisk drga, nazwa rozżarza się, snopy błyskają.
 # „Ogranicz ruch”: odcisk i nazwa wchodzą przenikaniem, bez stempla, wybuchu, wstrząsu i żaru.
 class_name BonusStampEntry
@@ -27,7 +27,10 @@ const HIT_F := 14  # klatka taśmy tuż przed uderzeniem
 const BLAST_S := 1.0  # koniec taśmy wybuchu
 const CENTER_Y := 468.0  # środek odcisku
 const TAPE_CENTER := Vector2(960, 392)  # środek stempla w klatkach taśmy (slam.js: UP)
-const SCALE := 1.2  # odcisk i taśmy względem projektu STAMP_PX (stempel nadal wychodzi za górę ekranu)
+const SCALE := 1.05  # odcisk i taśmy względem projektu STAMP_PX
+const AIR_SCALE := 1.2  # stempel w locie i odłamki – kadr taśmy sięga góry ekranu
+const AIR_F := 4.0  # klatki taśmy między AIR_SCALE a SCALE przed uderzeniem i po nim
+const KNOB := Vector3(1095, 100, 129)  # gałka stojącego stempla w kadrze taśmy: środek, promień (szczyt poza kadrem)
 const HEAT := Vector3(0.36, 0.44, 0.55)  # s osi: początek i szczyt rozżarzenia (akord frazy), czas stygnięcia
 const STAMP_PX := Vector2(860, 424)
 const STAMP_DEG := -6.0
@@ -422,8 +425,11 @@ func _draw_slam() -> void:
 			return
 	var f: Array = _rows[i]
 	var src := Rect2(f[0], f[1], f[2], f[3])
-	var at := _c() + (Vector2(float(f[4]), float(f[5])) - TAPE_CENTER) * SCALE
-	_slam.draw_texture_rect_region(tex, Rect2(at, src.size * float(f[6]) * SCALE), src)
+	var k := SCALE if i == last else lerpf(SCALE, AIR_SCALE, minf(absf(i - HIT_F) / AIR_F, 1.0))
+	if i == last or i == HIT_F:  # kadr taśmy ucina szczyt gałki – dopełnienie pod klatką
+		_slam.draw_circle(_c() + (Vector2(KNOB.x, KNOB.y) - TAPE_CENTER) * k, KNOB.z * k, Pal.SCAB_DARK, true, -1.0, true)
+	var at := _c() + (Vector2(float(f[4]), float(f[5])) - TAPE_CENTER) * k
+	_slam.draw_texture_rect_region(tex, Rect2(at, src.size * float(f[6]) * k), src)
 
 
 ## Kulminacja: krótki błysk całego ekranu (kość → krew), także na panelu.

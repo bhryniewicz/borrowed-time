@@ -31,8 +31,8 @@ Kolumny: Poz. (I–IV; III = mocny, ośmiokąt), nazwa EN (w grze), efekt (po pr
 
 | Poz. | Nazwa EN | Efekt | Udziały | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
-| I | **Sand Reserve** | Każde życie zaczyna się z +0:30 piasku | 8 | `add start_sand +30` | `sand_reserve` | `icon_perk_sand_reserve` |
-| II | **Blood Hourglass** (D240) | Co 100 zdobytej Krwi dokłada 3 s piasku (limit zabójstw 0:15/min) | 12 | `add blood_to_sand_s 3` | `slow_grains` | `icon_perk_slow_grains` |
+| I | **Time Reserve** (d. Sand Reserve) | Każde życie zaczyna się z +0:30 piasku | 8 | `add start_sand +30` | `sand_reserve` | `icon_perk_sand_reserve` |
+| II | **Blood Watch** (D240, d. Blood Hourglass) | Co 100 zdobytej Krwi dokłada 3 s piasku (limit zabójstw 0:15/min) | 12 | `add blood_to_sand_s 3` | `slow_grains` | `icon_perk_slow_grains` |
 | III ★ | **Borrowed Minute** | Raz na życie: gdy piasek dojdzie do 0:00, dostajesz jeszcze 1:00 | 16 | `extra_life_minute_once` 60 (P M3; hak `LifeSystem.before_death`) | `borrowed_minute` | `icon_perk_borrowed_minute` |
 | IV | **Deep Reserve** | +1:00 piasku na start (sumuje się z Sand Reserve: razem 4:30) | 24 | `add start_sand +60` | `deep_reserve` | `icon_perk_deep_reserve` |
 
@@ -102,7 +102,7 @@ Uwagi: Cheap Envelopes nie dotyka Popielatej (Dusze) ani Czarnej (piasek) – E7
 | **Chapel Key** (PL/EN: Pawn Ticket / Lombardowy Kwit; id bez zmian, D249) | Kreślarz + Ofiary (`chalk_outline`, `richer_damned`) | Pierwsza część sprzedana w Lombardzie Ciała w życiu daje +50% piasku | 30 | `stat_mod sacrifice_first_sand_mult ×1,5` | `chapel_key` | `icon_perk_chapel_key` |
 | **Mercy Ledger** | Ofiary + Pomocnicy (`richer_damned`, `one_stays`) | +10 pkt szansy na Ocalonego (Próby i Pokuta II+) | 28 | `add survivor_chance_add +10` | `mercy_ledger` | `icon_perk_mercy_ledger` |
 | **Prayer Bones** (zamiennik Demon's Wager – D17b, M3) | Pomocnicy + Hazard (`one_stays`, `free_reroll`) | Próby: +10 pkt szansy na przeżycie (cap 95% nietykalny, bez zakładu) | 28 | `add trial_survive_add +10` | `prayer_bones` | `icon_perk_prayer_bones` |
-| **Turned Glass** (zamiennik Double or Nothing – D17b, M3) | Hazard + Klepsydra (`free_reroll`, `borrowed_minute`) | Każda śmierć w Próbie daje 0:05 piasku, w limicie piasku za zabójstwa 0:15/min (P-026; zła waluta nie liczy się) | 28 | `trigger victim_died {trial, reason=""} → instant sand +5` | `turned_glass` | `icon_perk_turned_glass` |
+| **Turned Hands** (d. Turned Glass) (zamiennik Double or Nothing – D17b, M3) | Hazard + Klepsydra (`free_reroll`, `borrowed_minute`) | Każda śmierć w Próbie daje 0:05 piasku, w limicie piasku za zabójstwa 0:15/min (P-026; zła waluta nie liczy się) | 28 | `trigger victim_died {trial, reason=""} → instant sand +5` | `turned_glass` | `icon_perk_turned_glass` |
 
 Uwagi: Clockwork Heart liczy też Maszynę startową? **Nie** – tylko `machine_built` z Budowy (Maszyna startowa jest `placed_at_start`). Master's Workshop: Warsztat w nowym modelu to pomieszczenie za kluczem, nie budowla, więc stara „budowle Warsztatu −30%” nie ma czego obniżać; Złomowisko = `BUILD` 60 Krwi + 15 Dusz (Z3), perk oszczędza tyle. Chapel Key: perk siedzi w zbiegu Kreślarz+Ofiary, podczas gdy Kolejka v3 §8 mówi „Kaplica w gałęzi Klepsydry” – **obowiązuje drzewo** (D19), wzmianka w Kolejce nie obowiązuje („dokładne miejsca do ustalenia”). Chapel Key nie zużywa klucza; karta `KEY` przy wszystkim otwartym daje do wyboru +1 Gniazdo albo +1 rok (D1 – Klucz to wybór pomieszczenie / Gniazdo / rok). Demon's Wager i Double or Nothing – poza MVP (D2): w MVP nie ma żadnego zakładu. Zbieg wyryty od startu na makiecie (Clockwork Heart) to tylko podgląd.
 

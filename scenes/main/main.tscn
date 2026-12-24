@@ -24,13 +24,9 @@ screens_parent = NodePath("../Screens")
 layer = 100
 
 [node name="DebugLabel" type="Label" parent="Debug"]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 8.0
-offset_top = -32.0
+offset_left = 28.0
+offset_top = 4.0
 offset_right = 600.0
-offset_bottom = -8.0
-grow_vertical = 0
+offset_bottom = 28.0
 mouse_filter = 2
 script = ExtResource("4_debug")

@@ -157,7 +157,7 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 		"character": String(Run.character),
 		"circle": Run.circle,
 		"level": Run.level,
-		"waves": LevelSystem.waves(Run.circle, Run.level),
+		"waves": Run.chute.waves_total(),
 		"sand_mult": Run.level_sand_mult,
 		"tick_seconds": DB.balance.tick_seconds,
 		"start_sand_s": Hourglass.sand_s(),
@@ -180,6 +180,7 @@ func end_life(reason: StringName = &"sand_out") -> Dictionary:
 	Run.is_alive = false
 	Run.end_reason = reason
 	Run.credit.release()
+	Run.phase.release()
 	Save.clear_run(&"life_ended")
 	EventBus.emit(&"life_ended", {
 		"life": Run.life_index, "reason": String(reason), "ticks": Run.tick_count,
@@ -232,6 +233,8 @@ func available_actions() -> Array[Dictionary]:
 			debug, &"" if debug else WHY_DEBUG_ONLY, "ACTION_DEBUG_ADD_SCARS"))
 		out.append(_action(&"debug_add_crystals", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_ADD_CRYSTALS"))
 		out.append(_action(&"debug_buy_schematics", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_BUY_SCHEMATICS"))
+		if PhaseSystem.on():
+			out.append(_action(PhaseSystem.ACTION_DEBUG_SKIP, KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_SKIP_PHASE"))
 		for c in range(1, DB.circle_count() + 1):
 			var cur := Meta.circle_unlocked == c
 			out.append(_action(&"debug_set_circle", KIND_DEBUG, {"circle": c}, {}, debug and not cur,
@@ -244,11 +247,17 @@ func available_actions() -> Array[Dictionary]:
 		_overlay_actions(only)
 		only.append(_action(&"open_menu", KIND_MENU, {}, {}, true, &"", "ACTION_OPEN_MENU"))
 		return only
+	# Petla pietra: oferta zejscia – jak nakladka Kajdan.
+	if alive and Run.phase != null and Run.phase.overlay() != &"":
+		var offer := Run.phase.actions()
+		offer.append(_action(&"open_menu", KIND_MENU, {}, {}, true, &"", "ACTION_OPEN_MENU"))
+		return offer
 	if alive and Run.credit != null and Run.credit.is_open():
 		out.append_array(Run.credit.actions())  # ekran Godziny na kredyt – tylko wziac albo zamknac
 		return out
 	if alive and Run.machines != null:
 		_floor_actions(out)
+		out.append_array(Run.phase.actions())
 		_m4_actions(out)
 		_schematic_actions(out)
 		_survivor_actions(out)
@@ -484,6 +493,8 @@ func decide(action: Dictionary) -> Dictionary:
 			result = {"circle_unlocked": Meta.circle_unlocked}
 		&"trough_pick", &"trough_deepen": result = Run.trough.decide(id, listed["params"])
 		&"pull_lever", &"reels_survivor_pick", &"reels_class_power": result = Run.reels.decide(id, listed["params"])
+		&"start_wave", &"start_horde", &"stay_floor", &"descend_floor", &"debug_skip_phase":
+			result = Run.phase.decide(id)
 		&"open_menu", &"resume", &"main_menu", &"quit", &"continue_run", &"abandon_run":
 			var m := GameMenu.decide(id)
 			if m.has("ok"):
@@ -587,9 +598,11 @@ func menu_json() -> Dictionary:
 	return GameMenu.to_json()
 
 
-## M9: biezaca nakladka Kajdan (shackles / "") – UI i boty.
+## Biezaca nakladka: Kajdany (shackles), oferta zejscia (phase_offer) albo "" – UI i boty.
 func overlay() -> StringName:
-	return Run.years_sys.overlay() if Run.is_alive and Run.years_sys != null else &""
+	if not Run.is_alive or Run.years_sys == null:
+		return &""
+	return Run.years_sys.overlay() if Run.years_sys.overlay() != &"" else Run.phase.overlay()
 
 
 ## Stan dla botow i UI: {state, screen, overlay, run, meta, summary, share_track, actions} (API.md §4).
@@ -647,6 +660,7 @@ func _settle() -> Dictionary:
 	if Run.helpers != null:
 		Run.helpers.settle(summary)
 	_settle_m7(summary)
+	Run.phase.settle(summary)
 	# M3: Blizny, liczniki, premie, Meta (scars, lives_played, totals, best_life_s, machines_known) – LifeSystem.
 	if Run.life != null:
 		summary = Run.life.settle(summary)

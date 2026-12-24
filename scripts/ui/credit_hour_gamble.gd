@@ -1,33 +1,24 @@
-# CreditHourGamble – opcja obok pola stempla na druku „Przedłużenie terminu” (autor 24.12.2026): WSZYSTKO ALBO NIC i pod
-# spodem zasada jednym wierszem – szansa i kara po przegranej, obie ze snapshotu (`credit.waiver`, `terms[].waiver`).
-# Bez zaznaczonej kary i bez pokrycia przegranej pole jest szare; w drugim przypadku zamiast zasady stoi powód.
+# CreditHourGamble – pole WSZYSTKO ALBO NIC obok pola stempla na druku „Przedłużenie terminu”: sam napis, bez szansy
+# i kary po przegranej (decyzja autora 24.12.2026, jak na raporcie i w Alembiku). Bez zaznaczonej kary i gdy logika nie
+# przyjmie zakładu (`terms[].waiver.ok`), pole jest szare; w drugim przypadku pod napisem stoi powód odmowy.
 class_name CreditHourGamble
 extends PaperChoice
 
-const WORD_PX := 40
-const WORD := Rect2(0, 52, 0, 50)
-const RULE := Rect2(0, 106, 0, 32)
-
-var _chance := 0.0
-var _mult := 1
+const WORD_PX := 42
+const WORD_DY := 6.0  # wielkie litery optycznie na środku pola
+const WHY := Rect2(0, 146, 0, 30)
 
 
-## `waiver` – run.credit.waiver ze snapshotu.
-func _init(r: Rect2, waiver: Dictionary) -> void:
-	super(r, WORD, WORD_PX, RULE)
+func _init(r: Rect2) -> void:
+	super(r, Rect2(Vector2(0, WORD_DY), r.size), WORD_PX, WHY)
 	name = "Gamble"
-	_chance = float(waiver.get("chance", 0.0))
-	_mult = int(waiver.get("loss_mult", 1))
-	word.text = String(TranslationServer.translate("UI_ALL_OR_NOTHING"))
+	word.text = two_lines(String(TranslationServer.translate("UI_ALL_OR_NOTHING")))
+	word.add_theme_constant_override(&"line_spacing", 1)
 	show_term({})
 
 
-## Zasada dla zaznaczonej kary (`terms[]`); pusty wiersz – kary jeszcze nie zaznaczono.
+## Zaznaczona kara (`terms[]`); pusta – jeszcze żadnej.
 func show_term(term: Dictionary) -> void:
 	var waiver: Dictionary = term.get("waiver", {})
 	enabled = bool(waiver.get("ok", false))
-	var text := LevelPaper.why(waiver.get("why", {})) if not term.is_empty() and not enabled else ""
-	if text == "":
-		text = String(TranslationServer.translate("UI_CREDIT_WAIVER_RULE_FMT")).format({"p": roundi(_chance * 100.0),
-			"price": "×%d" % _mult if term.is_empty() else CreditHourTerm.price(waiver)})
-	say(text)
+	say("" if enabled or term.is_empty() else LevelPaper.why(waiver.get("why", {})))

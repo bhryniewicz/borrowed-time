@@ -28,6 +28,13 @@ var allow_distill: bool = false
 var cache_reads: bool = true
 ## Oferta „postaw premie” na raporcie: false = bot zawsze odmawia, true = zawsze stawia (runner: --gamble).
 var gamble: bool = false
+## Petla pietra: szansa zejscia przy ofercie, ktora pozwala zostac; wait_phases = nie skracaj przygotowania i przerw.
+var descend_chance: float = 0.5  # ROBOCZE
+var wait_phases: bool = false
+## Petla pietra: phase_guard = legal() pomija rozbiorke Maszyn (bez Maszyn fala sie nie konczy) i akcje za piasek, po
+## ktorych zostaloby mniej niz phase_sand_reserve_s. false = pelna losowosc: bot konczy bieg na 1. pietrze.
+var phase_guard: bool = true
+var phase_sand_reserve_s: float = 300.0  # ROBOCZE
 var _cache_key: Array = []
 var _cache_actions: Array[Dictionary] = []
 var _cache_state: Dictionary = {}
@@ -48,7 +55,16 @@ func legal() -> Array[Dictionary]:
 		return bool(a["enabled"]) and (allow_debug or a["kind"] != GameAPI.KIND_DEBUG) \
 			and (allow_screens or a["kind"] != GameAPI.KIND_SCREEN) and (allow_menu or a["kind"] != GameAPI.KIND_MENU) \
 			and (allow_reels or a["kind"] != ReelSystem.KIND) \
-			and (allow_distill or a["kind"] != AlembicDistill.KIND))
+			and (allow_distill or a["kind"] != AlembicDistill.KIND) and _phase_allows(a))
+
+
+func _phase_allows(a: Dictionary) -> bool:
+	if not phase_guard or not PhaseSystem.on():
+		return true
+	if a["id"] == &"dismantle":
+		return false
+	var cost := float((a["cost"] as Dictionary).get("sand_s", 0.0))
+	return cost <= 0.0 or Hourglass.sand_s() - cost >= phase_sand_reserve_s
 
 
 ## Legalne akcje o danym id (np. &"place_victim"); kazda ma "preview" z lupem/szansa.
@@ -103,6 +119,21 @@ func years_step() -> void:
 		if picks.is_empty():
 			return
 		decide(picks[0])
+
+
+## Petla pietra: domyka oferte zejscia (schodzi z szansa descend_chance; gdy nie da sie zostac – zawsze), od razu
+## wlacza horde i fale. Poza petla nic nie robi (rng stoi).
+func phase_step() -> void:
+	if not Run.is_alive or not PhaseSystem.on():
+		return
+	if not legal_of(PhaseSystem.ACTION_DESCEND).is_empty():
+		var stay := legal_of(PhaseSystem.ACTION_STAY)
+		decide(legal_of(PhaseSystem.ACTION_DESCEND)[0] if stay.is_empty() or rng.randf() < descend_chance else stay[0])
+	var start := legal_of(PhaseSystem.ACTION_START_HORDE)
+	if start.is_empty() and not wait_phases:
+		start = legal_of(PhaseSystem.ACTION_START_WAVE)
+	if not start.is_empty():
+		decide(start[0])
 
 
 ## Wykonuje akcje przez GameAPI (tylko id + params).

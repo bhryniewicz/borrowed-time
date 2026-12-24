@@ -1,0 +1,33 @@
+{
+  "_howto": "Plany pięter nowej pętli (flaga phase.enabled w balance.json). plans[i] = piętro i + 1, kolejno wpisy {kind: wave | horde, count: liczba stworów bez bossa, boss?: mini | main}. Horda bez pola boss = mini; ostatni wpis ostatniego piętra (phase.depths) zawsze ma bossa głównego. Ostatni wpis piętra musi być hordą. Więcej pięter niż planów = powtarza się ostatni plan. Kod: scripts/systems/phase_system.gd.",
+  "_note": "ROBOCZE · układ 3 fale → horda → 2 fale → horda (plan architekta 24.12.2026); liczby do pomiaru Analityka.",
+  "plans": [
+    [
+      {"kind": "wave", "count": 8},
+      {"kind": "wave", "count": 10},
+      {"kind": "wave", "count": 12},
+      {"kind": "horde", "count": 16},
+      {"kind": "wave", "count": 14},
+      {"kind": "wave", "count": 16},
+      {"kind": "horde", "count": 22}
+    ],
+    [
+      {"kind": "wave", "count": 12},
+      {"kind": "wave", "count": 14},
+      {"kind": "wave", "count": 16},
+      {"kind": "horde", "count": 22},
+      {"kind": "wave", "count": 18},
+      {"kind": "wave", "count": 20},
+      {"kind": "horde", "count": 28}
+    ],
+    [
+      {"kind": "wave", "count": 16},
+      {"kind": "wave", "count": 18},
+      {"kind": "wave", "count": 20},
+      {"kind": "horde", "count": 28},
+      {"kind": "wave", "count": 22},
+      {"kind": "wave", "count": 24},
+      {"kind": "horde", "count": 34}
+    ]
+  ]
+}

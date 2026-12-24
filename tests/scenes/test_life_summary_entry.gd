@@ -96,6 +96,11 @@ func test_single_button() -> void:
 	var s := _screen()
 	assert_eq(s.find_children("*", "BaseButton", true, false).size(), 1, "tylko „dalej”")
 	assert_eq(s._next_btn.tip_text(), tr("UI_NEXT_STEP"), "napis w dymku")
+	assert_true(s._sheet.is_ancestor_of(s._next_btn), "strzałka stoi na druku")
+	assert_true(Rect2(Vector2.ZERO, SummarySheet.SIZE).encloses(s._next_btn.get_rect()))
+	assert_has(_typed(s).map(func(l: Label) -> String: return l.text), tr("UI_SUMMARY_NEXT"))
+	var below := 1080.0 - LifeSummaryScreen.SHEET_POS.y - SummarySheet.SIZE.y
+	assert_lt(absf(below - LifeSummaryScreen.SHEET_POS.y), 10.0, "równy odstęp od góry i dołu")
 
 
 func test_banner_by_result() -> void:
@@ -242,12 +247,24 @@ func test_drum_look_is_default_and_lives_on_the_report() -> void:
 	assert_true(s._sheet.is_ancestor_of(s._gamble), "bez drugiego dokumentu")
 	assert_eq(_stamps(s), [], "pole pieczątki czeka na wynik")
 	var g := s._gamble as SummaryGambleDrum
-	assert_string_contains(g._stake.rule.text, "50%")
-	assert_string_contains(g._stake.rule.text, "+44")
-	for l: Label in [g._stake.word, g._stake.rule, g._take.word]:
-		assert_lte(l.get_minimum_size().x, (l.get_parent() as Control).size.x - 8.0, "w ramce: " + l.text)
-	await _choose(s, true)
-	assert_eq(s._sheet.body().find_children("Verdict", "", true, false).size(), 1, "jedna pieczątka")
+	assert_eq(g._take.size, g._stake.size, "równe pola")
+	assert_eq(g._take.word.text, tr("UI_SUMMARY_GAMBLE_TAKE"))
+	assert_eq(g._stake.word.text.replace("\n", " "), tr("UI_ALL_OR_NOTHING"))
+	for f: PaperChoice in [g._take, g._stake]:
+		assert_eq(f.rule.text, "", "same napisy, bez szans i kwot")
+		assert_lte(f.word.get_minimum_size().x, f.size.x - 8.0, "w ramce: " + f.word.text)
+	var total := s._total_icon.get_rect().end.x
+	assert_gt(g._take.position.x, total, "pola nie zachodzą na RAZEM")
+
+
+func test_one_stamp_after_every_decision() -> void:
+	for stake: bool in [false, true]:
+		for won: bool in [true, false]:
+			var s := await _play(&"drum", stake, won)
+			assert_eq(s._sheet.body().find_children("Verdict", "", true, false).size(), 1, "jedna pieczątka")
+			assert_eq(_stamps(s), [], "bez zwykłej pieczątki raportu")
+			assert_false(s._gamble.is_visible_in_tree(), "pola zniknęły")
+			assert_false(s._sheet._blank.visible, "wróciło pole pieczątki")
 
 
 func test_gamble_decides_in_logic() -> void:

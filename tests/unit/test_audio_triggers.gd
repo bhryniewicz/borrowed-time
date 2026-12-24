@@ -265,3 +265,30 @@ func test_quit_requested_releases_players() -> void:
 	assert_ne(hub.music_id, "")
 	EventBus.quit_requested.emit({})
 	assert_eq(hub.music_id, "", "quit_requested: muzyka zdjeta od razu")
+
+
+## Autor 24.12.2026: dźwięk zapowiedzi bonusu tylko, gdy czaszki układają linię – na bębnie, który ją domyka.
+func test_bonus_announce_only_on_line() -> void:
+	var sym := ReelSystem.bonus_trigger_sym()
+	var n := ReelSystem.cols()
+	var stop_for := func(cells: Array, extra: Dictionary) -> int:
+		var g: Array = []
+		g.resize(n * ReelSystem.rows())
+		g.fill("")
+		for i: int in cells:
+			g[i] = sym
+		var wins := ReelSystem.wins_for(g)
+		var hit := ReelSystem.bonus_triggered_by(wins)
+		return ReelSfx.bonus_line_stop({"grid": g, "wins": wins, "bonus_triggered": hit,
+			"trigger_sym": sym if hit else ""}.merged(extra), n)
+	assert_eq(stop_for.call([], {}), -1, "bez czaszek")
+	assert_eq(stop_for.call([0], {}), -1, "jedna czaszka – cisza")
+	assert_eq(stop_for.call([0, 4], {}), -1, "dwie na linii – cisza")
+	assert_eq(stop_for.call([0, 4, 5], {}), -1, "czaszka na każdym bębnie, ale nie w linii – cisza")
+	var lines := ReelSystem.line_defs()
+	assert_gt(lines.size(), 0)
+	for cells: Array in lines:
+		var last: int = cells.map(func(i: int) -> int: return i % n).max()
+		assert_eq(stop_for.call(cells, {}), last, "linia %s – bęben domykający" % [cells])
+	assert_eq(stop_for.call(lines[0], {"respin": true, "respin_reel": 1}), 1, "Cofnij bęben – cofany")
+	assert_not_null(ReelSfx.entry(ReelSfx.SND_BONUS_LINE))

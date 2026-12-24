@@ -1,0 +1,461 @@
+# Petla pietra (24.12.2026, FALA 1 – sama logika, za flaga phase.enabled; domyslnie wylaczona). Pietro = depth
+# (nazwa „floor” to siatka Maszyn). Kolejnosc fal pietra: data/floors.json (DB.floors.plans), liczby: balance.json → phase.
+# Fazy: PREP_START -(odliczanie | start_wave)-> WAVE -(sala pusta)-> BREAK | HORDE_READY; BREAK -(odliczanie |
+#   start_wave)-> WAVE; HORDE_READY -(start_horde, bez limitu czasu fazy)-> HORDE -(boss padl i sala pusta)-> OFFER
+#   -(stay_floor)-> BREAK | -(descend_floor)-> pietro nizej (PREP_START). Bez oferty (limit descend_offers_max, ostatnie
+#   pietro) horda przechodzi od razu do nastepnego wpisu. Koniec planu: tylko zejscie; na ostatnim pietrze won = true
+#   -> LifeSystem konczy bieg wygrana.
+# Czas pietra losuje strumien Rng phase i wpisuje do Run.sand_ticks (reszta z poprzedniego pietra przepada); leci w kazdej
+#   fazie, stoi tylko na OFFER (phase.decision_pauses, pauza phase_offer). Przegrana = zwykle sand_out.
+# Naplyw: co spawn_every_s wychodzi spawn_batch ofiar; bez wolnego pierscienia CZEKAJA w queue (nic nie przepada).
+# Boss: zwykla ofiara z polem boss, hp trzyma ten system. Kazdy cykl Maszyny zabiera phase.boss.hit i boss wraca na
+#   pierscien (boss_out czeka na wolny); ostatni cios rozlicza go jak kazda ofiare.
+# active ustalane raz na zycie – przelaczenie flagi nie rusza trwajacego (ani zapisanego) biegu. Instancja: Run.phase.
+class_name PhaseSystem
+extends RefCounted
+
+const STREAM: StringName = &"phase"
+const PREP_START: StringName = &"prep_start"
+const WAVE: StringName = &"wave"
+const BREAK: StringName = &"break"
+const HORDE_READY: StringName = &"horde_ready"
+const HORDE: StringName = &"horde"
+const OFFER: StringName = &"offer"
+const MODE_BATTLE: StringName = &"battle"
+const MODE_PREP: StringName = &"prep"
+const KIND_WAVE := "wave"
+const KIND_HORDE := "horde"
+const BOSS_MINI: StringName = &"mini"
+const BOSS_MAIN: StringName = &"main"
+## Akcje GameAPI (kind phase).
+const KIND: StringName = &"phase"
+const ACTION_START_WAVE: StringName = &"start_wave"
+const ACTION_START_HORDE: StringName = &"start_horde"
+const ACTION_STAY: StringName = &"stay_floor"
+const ACTION_DESCEND: StringName = &"descend_floor"
+const ACTION_DEBUG_SKIP: StringName = &"debug_skip_phase"
+const WHY_WRONG_PHASE: StringName = &"wrong_phase"
+const WHY_FLOOR_DONE: StringName = &"floor_done"
+## Powod zmiany piasku (sand_changed.reason).
+const SOURCE_FLOOR: StringName = &"floor_entered"
+
+var active: bool = false
+var depth: int = 0
+var depths_total: int = 0
+var phase: StringName = &""
+var phase_left_ticks: int = 0
+## Indeks biezacego (albo nastepnego) wpisu planu.
+var wave_idx: int = 0
+## Wpisy pietra: {kind: wave|horde, count, boss? (mini|main)}.
+var plan: Array = []
+## Ofiary biezacej fali, ktore jeszcze nie wyszly.
+var to_spawn: int = 0
+var spawn_left_ticks: int = 0
+## Ofiary, ktore wyszly i czekaja na wolny pierscien.
+var queue: int = 0
+## Id ofiary-bossa (-1 = nie ma) i jej rodzaj.
+var boss_id: int = -1
+var boss_kind: StringName = &""
+var boss_hp: int = 0
+var boss_hp_max: int = 0
+## Boss poza sala – staje na pierwszym wolnym pierscieniu.
+var boss_out: VictimSystem.VictimInst = null
+var bosses_killed: int = 0
+var descend_offers_used: int = 0
+## Wylosowany czas pietra i chwila wejscia (Run.life_time_ticks).
+var floor_time_ticks: int = 0
+var floor_started_tick: int = 0
+var wave_started_tick: int = 0
+## Pierwsza grupa fali jeszcze nie wyszla (perki wave_lead_* dzialaja raz na fale).
+var lead_pending: bool = false
+## Ostatnie pietro wyczyszczone – LifeSystem konczy bieg wygrana.
+var won: bool = false
+
+
+func _init() -> void:
+	active = enabled()
+
+
+## Flaga w danych (dla nastepnego zycia); trwajace zycie – on().
+static func enabled() -> bool:
+	return bool(DB.balance.get_value("phase.enabled", false))
+
+
+## Biezace zycie toczy sie w petli pietra.
+static func on() -> bool:
+	return Run.phase != null and Run.phase.active
+
+
+func runs_in_pause() -> bool:
+	return false
+
+
+func dispose() -> void:
+	pass
+
+
+## Run.start_floor (po Zsypie): pierwsze pietro.
+func start_life() -> void:
+	if not active:
+		return
+	depths_total = maxi(1, int(_num("depths")))
+	_enter_floor(1)
+
+
+func tick(_ticks: int = 1) -> void:
+	if not active or won:
+		return
+	match phase:
+		PREP_START, BREAK:
+			phase_left_ticks -= 1
+			if phase_left_ticks <= 0:
+				_start_entry()
+		WAVE, HORDE:
+			_release()
+			_land()
+	if bool(DB.balance.get_value("phase.auto_feed", false)):
+		_feed()
+	if (phase == WAVE or phase == HORDE) and _is_clear():
+		_entry_done()
+
+
+# --- odczyt ----------------------------------------------------------------------------------------------------
+
+func mode() -> StringName:
+	var battle: Array = DB.balance.get_value("phase.battle_phases", [])
+	return MODE_BATTLE if battle.has(String(phase)) else MODE_PREP
+
+
+## Nakladka GameAPI (blokuje reszte akcji) = powod pauzy.
+func overlay() -> StringName:
+	return Hourglass.PAUSE_PHASE_OFFER if active and phase == OFFER else &""
+
+
+## Decyzja o zejsciu trzyma zegar: zero piasku czeka na jej koniec (LifeSystem).
+func holds_clock() -> bool:
+	return overlay() != &"" and Hourglass.is_paused_by(Hourglass.PAUSE_PHASE_OFFER)
+
+
+static func plan_of(floor_depth: int) -> Array:
+	var plans: Array = DB.floors.get("plans", [])
+	return plans[clampi(floor_depth, 1, plans.size()) - 1] if not plans.is_empty() else []
+
+
+## Wszystkie fale biegu (gdy gracz wyczysci kazde pietro do konca).
+func waves_in_run() -> int:
+	var n := 0
+	for d in range(1, maxi(1, int(_num("depths"))) + 1):
+		n += plan_of(d).size()
+	return n
+
+
+func is_last_entry() -> bool:
+	return wave_idx >= plan.size() - 1
+
+
+## Oferta teraz: {} poza OFFER.
+func offer_json() -> Dictionary:
+	if overlay() == &"":
+		return {}
+	var next: Dictionary = {} if is_last_entry() else plan[wave_idx + 1]
+	return {
+		"chance": descend_offers_used, "chances": _offers_max(), "final": is_last_entry(), "can_stay": not is_last_entry(),
+		"next_depth": depth + 1, "next_time_min_s": _time_s("min"), "next_time_max_s": _time_s("max"),
+		"next_wave": {"kind": str(next.get("kind", "")), "count": int(next.get("count", 0))},
+	}
+
+
+func to_json() -> Dictionary:
+	if not active:
+		return {"enabled": false}
+	return {
+		"enabled": true, "phase": String(phase), "mode": String(mode()), "depth": depth, "depths": depths_total,
+		"wave": wave_idx + 1, "waves": plan.size(), "left_s": DB.balance.ticks_to_s(phase_left_ticks),
+		"plan": plan.map(func(e: Dictionary) -> String: return str(e.get("kind", ""))),
+		"to_spawn": to_spawn, "queue": queue,
+		"boss": {"id": boss_id, "kind": String(boss_kind), "hp": boss_hp, "hp_max": boss_hp_max},
+		"offer": offer_json(), "floor_time_s": DB.balance.ticks_to_s(floor_time_ticks),
+		"floor_elapsed_s": DB.balance.ticks_to_s(Run.life_time_ticks - floor_started_tick),
+	}
+
+
+## Pole podsumowania zycia (life_settled.phase).
+func settle(summary: Dictionary) -> void:
+	if active:
+		summary["phase"] = {"depth": depth, "depths": depths_total, "phase": String(phase), "wave": wave_idx + 1,
+			"waves": plan.size(), "bosses": bosses_killed, "sand_left_s": Hourglass.sand_s()}
+
+
+# --- akcje -----------------------------------------------------------------------------------------------------
+
+## start_wave i start_horde (poza swoja faza wylaczone: wrong_phase); na OFFER tylko stay_floor i descend_floor.
+func actions() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if not active:
+		return out
+	if overlay() != &"":
+		var stay := not is_last_entry()
+		out.append(_action(ACTION_STAY, stay, WHY_FLOOR_DONE))
+		out.append(_action(ACTION_DESCEND, true, &""))
+		return out
+	out.append(_action(ACTION_START_WAVE, phase == PREP_START or phase == BREAK, WHY_WRONG_PHASE))
+	out.append(_action(ACTION_START_HORDE, phase == HORDE_READY, WHY_WRONG_PHASE))
+	return out
+
+
+## Wykonuje akcje z listy (GameAPI.decide sprawdzil enabled).
+func decide(id: StringName) -> Dictionary:
+	match id:
+		ACTION_START_WAVE, ACTION_START_HORDE:
+			_start_entry()
+		ACTION_STAY:
+			release()
+			_next_entry()
+		ACTION_DESCEND:
+			release()
+			EventBus.emit(&"floor_descended", {"from": depth, "to": depth + 1, "left_s": Hourglass.sand_s()})
+			_enter_floor(depth + 1)
+		ACTION_DEBUG_SKIP:
+			_skip()
+	return {"phase": String(phase), "depth": depth, "wave": wave_idx + 1}
+
+
+## Zdejmuje pauze oferty (decyzja, koniec zycia przy otwartej ofercie – GameAPI.end_life).
+func release() -> void:
+	if Hourglass.is_paused_by(Hourglass.PAUSE_PHASE_OFFER):
+		Hourglass.pop_pause(Hourglass.PAUSE_PHASE_OFFER)
+
+
+## MachineSystem na koncu cyklu, przed rozliczeniem: boss w Maszynie traci hp; zywy wychodzi z niej bez lupu.
+func on_cycle(m: MachineSystem.MachineInst) -> void:
+	if boss_hp <= 0:
+		return
+	for v: VictimSystem.VictimInst in m.victims:
+		if v.id != boss_id:
+			continue
+		var before := boss_hp
+		boss_hp = maxi(0, boss_hp - int(_num("boss.hit")))
+		var p := {"victim": v.id, "kind": String(boss_kind), "machine": m.id, "damage": before - boss_hp, "hp": boss_hp,
+			"hp_max": boss_hp_max}
+		EventBus.emit(&"boss_hit", p)
+		if boss_hp > 0:
+			m.victims.erase(v)
+			boss_out = v
+			return
+		bosses_killed += 1
+		EventBus.emit(&"boss_killed", {"victim": v.id, "kind": String(boss_kind), "machine": m.id, "depth": depth,
+			"time_s": DB.balance.ticks_to_s(Run.life_time_ticks - wave_started_tick)})
+		return
+
+
+# --- przejscia -------------------------------------------------------------------------------------------------
+
+func _enter_floor(to: int) -> void:
+	depth = to
+	plan = plan_of(depth).duplicate(true)
+	wave_idx = 0
+	descend_offers_used = 0
+	_clear_boss()
+	var s := Rng.randi_range(STREAM, int(_num("floor_time_s.min")), int(_num("floor_time_s.max")))
+	floor_time_ticks = DB.balance.s_to_ticks(s * Run.effects.stat(&"floor_time_mult"))
+	floor_started_tick = Run.life_time_ticks
+	Hourglass.set_sand(floor_time_ticks, SOURCE_FLOOR)
+	EventBus.emit(&"floor_entered", {"depth": depth, "depths": depths_total, "waves": plan.size(),
+		"time_s": DB.balance.ticks_to_s(floor_time_ticks)})
+	_set_phase(PREP_START, _num("prep_start_s"))
+
+
+func _set_phase(to: StringName, left_s: float = 0.0) -> void:
+	phase = to
+	phase_left_ticks = DB.balance.s_to_ticks(left_s)
+	EventBus.emit(&"phase_changed", {"phase": String(phase), "mode": String(mode()), "depth": depth,
+		"wave": wave_idx + 1, "waves": plan.size(), "left_s": left_s})
+
+
+## Biezacy wpis planu rusza; horda najpierw staje w HORDE_READY i czeka na gracza.
+func _start_entry() -> void:
+	var e: Dictionary = plan[wave_idx]
+	var horde := str(e.get("kind", "")) == KIND_HORDE
+	if horde and phase != HORDE_READY:
+		_set_phase(HORDE_READY)
+		EventBus.emit(&"horde_ready", {"depth": depth, "wave": wave_idx + 1, "count": int(e.get("count", 0)),
+			"boss": String(_boss_of(e))})
+		return
+	to_spawn = int(e.get("count", 0))
+	queue = 0
+	spawn_left_ticks = 0
+	lead_pending = true
+	wave_started_tick = Run.life_time_ticks
+	Run.chute.waves += 1
+	_set_phase(HORDE if horde else WAVE)
+	EventBus.emit(&"wave_started", {"depth": depth, "wave": wave_idx + 1, "kind": str(e.get("kind", "")),
+		"count": to_spawn})
+	if horde:
+		_spawn_boss(_boss_of(e))
+
+
+func _entry_done() -> void:
+	var horde := phase == HORDE
+	EventBus.emit(&"wave_cleared", {"depth": depth, "wave": wave_idx + 1, "kind": KIND_HORDE if horde else KIND_WAVE,
+		"time_s": DB.balance.ticks_to_s(Run.life_time_ticks - wave_started_tick)})
+	_clear_boss()
+	var last_floor := depth >= depths_total
+	if is_last_entry():
+		if last_floor:
+			won = true
+		else:
+			_open_offer()
+	elif horde and not last_floor and descend_offers_used < _offers_max():
+		descend_offers_used += 1
+		_open_offer()
+	else:
+		_next_entry()
+
+
+## Nastepny wpis planu: mala fala po przerwie, horda od razu w HORDE_READY.
+func _next_entry() -> void:
+	wave_idx += 1
+	if str((plan[wave_idx] as Dictionary).get("kind", "")) == KIND_HORDE:
+		_start_entry()
+	else:
+		_set_phase(BREAK, _num("break_s"))
+
+
+func _open_offer() -> void:
+	_set_phase(OFFER)
+	if bool(DB.balance.get_value("phase.decision_pauses", false)):
+		Hourglass.push_pause(Hourglass.PAUSE_PHASE_OFFER)
+	EventBus.emit(&"descend_offered", offer_json().merged({"depth": depth, "left_s": Hourglass.sand_s()}))
+
+
+## Debug: odliczanie i HORDE_READY – start; fala i horda – reszta znika, sala dokancza to, co jest w Maszynach.
+func _skip() -> void:
+	if phase == PREP_START or phase == BREAK or phase == HORDE_READY:
+		_start_entry()
+		return
+	to_spawn = 0
+	queue = 0
+	boss_out = null
+	boss_hp = 0
+	for v: VictimSystem.VictimInst in Run.chute.waiting():
+		Run.chute.take(v.id)
+
+
+# --- naplyw i boss ---------------------------------------------------------------------------------------------
+
+func _release() -> void:
+	if to_spawn <= 0:
+		return
+	spawn_left_ticks -= 1
+	if spawn_left_ticks > 0:
+		return
+	var n := mini(to_spawn, maxi(1, int(_num("spawn_batch"))))
+	to_spawn -= n
+	queue += n
+	spawn_left_ticks = DB.balance.s_to_ticks(_num("spawn_every_s"))
+
+
+## Wolne pierscienie: najpierw boss, potem kolejka.
+func _land() -> void:
+	if boss_out != null and Run.chute.land_victim(boss_out):
+		boss_out = null
+	if queue <= 0:
+		return
+	var n := Run.chute.spawn_batch(queue, lead_pending)
+	queue -= n
+	lead_pending = lead_pending and n <= 0
+
+
+## Bezczynne Maszyny (i niepelne Serie) biora ofiary z pierscieni od lewej.
+func _feed() -> void:
+	for m in Run.machines.idle_machines():
+		while m.victims.size() < m.series_size and (m.state == MachineSystem.IDLE or m.state == MachineSystem.OCCUPIED):
+			var waiting := Run.chute.waiting()
+			if waiting.is_empty():
+				return
+			Run.machines.place_from_ring(m, (waiting[0] as VictimSystem.VictimInst).id, MachineSystem.PLACED_BY_AUTO)
+
+
+func _is_clear() -> bool:
+	if to_spawn > 0 or queue > 0 or boss_out != null or boss_hp > 0 or not Run.chute.waiting().is_empty():
+		return false
+	return Run.machines.instances.all(func(m: MachineSystem.MachineInst) -> bool: return m.victims.is_empty())
+
+
+## Boss glowny = ostatni wpis ostatniego pietra; inaczej pole boss wpisu albo mini.
+func _boss_of(e: Dictionary) -> StringName:
+	if str(e.get("kind", "")) != KIND_HORDE:
+		return &""
+	if depth >= depths_total and is_last_entry():
+		return BOSS_MAIN
+	return StringName(str(e.get("boss", BOSS_MINI)))
+
+
+func _spawn_boss(kind: StringName) -> void:
+	var v := Run.victims.roll_victim()
+	v.boss = kind
+	boss_out = v
+	boss_id = v.id
+	boss_kind = kind
+	boss_hp_max = maxi(1, int(_num("boss.%s_hp" % kind)))
+	boss_hp = boss_hp_max
+	EventBus.emit(&"boss_spawned", {"victim": v.id, "kind": String(kind), "depth": depth, "hp": boss_hp,
+		"hp_max": boss_hp_max})
+
+
+func _clear_boss() -> void:
+	boss_id = -1
+	boss_kind = &""
+	boss_hp = 0
+	boss_hp_max = 0
+	boss_out = null
+
+
+# --- pomocnicze ------------------------------------------------------------------------------------------------
+
+func _offers_max() -> int:
+	return int(_num("descend_offers_max"))
+
+
+## Granica losowanego czasu pietra (po stacie floor_time_mult).
+func _time_s(edge: String) -> float:
+	return _num("floor_time_s.%s" % edge) * Run.effects.stat(&"floor_time_mult")
+
+
+static func _num(key: String) -> float:
+	return float(DB.balance.get_value("phase.%s" % key, 0.0))
+
+
+func _action(id: StringName, ok: bool, why: StringName) -> Dictionary:
+	return {"id": id, "kind": KIND, "params": {}, "cost": {}, "enabled": ok, "why_disabled": &"" if ok else why,
+		"label_key": "ACTION_%s" % String(id).to_upper()}
+
+
+## Bledy data/floors.json i phase.* (DB.validate).
+static func validate() -> Array[String]:
+	var out: Array[String] = []
+	var plans: Variant = DB.floors.get("plans", null)
+	if not plans is Array or (plans as Array).is_empty():
+		return ["floors.json: brak planow pieter (plans)"]
+	for i in (plans as Array).size():
+		var rows: Variant = plans[i]
+		var where := "floors.json pietro %d" % (i + 1)
+		if not rows is Array or (rows as Array).is_empty():
+			out.append("%s: pusty plan" % where)
+			continue
+		for e: Variant in rows:
+			if not e is Dictionary or not [KIND_WAVE, KIND_HORDE].has(str((e as Dictionary).get("kind", ""))):
+				out.append("%s: wpis bez kind wave|horde" % where)
+			elif int((e as Dictionary).get("count", 0)) <= 0:
+				out.append("%s: count musi byc > 0" % where)
+			elif not [String(BOSS_MINI), String(BOSS_MAIN)].has(str((e as Dictionary).get("boss", BOSS_MINI))):
+				out.append("%s: boss = mini | main" % where)
+		var last: Variant = (rows as Array).back()
+		if last is Dictionary and str((last as Dictionary).get("kind", "")) != KIND_HORDE:
+			out.append("%s: ostatni wpis musi byc horda" % where)
+	if _num("floor_time_s.min") <= 0.0 or _num("floor_time_s.max") < _num("floor_time_s.min"):
+		out.append("balance.json phase.floor_time_s: 0 < min <= max")
+	for k: String in ["depths", "boss.mini_hp", "boss.main_hp", "boss.hit", "spawn_batch"]:
+		if _num(k) < 1.0:
+			out.append("balance.json phase.%s musi byc >= 1" % k)
+	return out

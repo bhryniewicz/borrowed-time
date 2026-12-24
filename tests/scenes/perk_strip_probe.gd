@@ -58,9 +58,18 @@ func _ready() -> void:
 func _setup() -> void:
 	GameAPI.start_life({"seed": 3, "perks": ["sand_reserve", "slow_grains", "borrowed_minute", "steady_hand",
 		"chalk_outline"] if _real else []})
+	if not _real:
+		_demo.call_deferred()
 	for l: Node in get_tree().root.find_children("*", "Label", true, false):  # nakładka debug zasłania pasek
 		if l.get_script() != null and str((l.get_script() as Script).resource_path).ends_with("debug_overlay.gd"):
 			(l as Label).hide()
+
+
+## Zestaw pokazowy (gra bez perków ma pusty pasek).
+func _demo() -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_strip().set_items(PerkStrip.demo_items())
 
 
 func _process(delta: float) -> void:

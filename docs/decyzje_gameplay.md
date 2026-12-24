@@ -1,0 +1,95 @@
+# Decyzje – fale, walka i armia
+
+Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia”. Pełne raporty Badaczy: `.claude/agent-memory/badacz/`.
+
+## Otwarte pytania do Ciebie
+
+1. Kaci i Spowiednicy: posterunek przy Maszynie z wyjściem do walki w hordzie, czy pełna armia w rzędach? Rekomendacja Badacza: posterunek teraz, armia jako możliwy drugi etap.
+2. Zegar piętra leci także w przygotowaniu i w stopie przed hordą? Rekomendacja: tak, staje tylko na drukach wyboru – inaczej da się przygotowywać bez końca.
+3. Pierwsze przygotowanie na czas czy do startu na żądanie? Rekomendacja: na żądanie (zegar i tak leci).
+4. Zegar bossa: rekomendowany „limit z przycięciem” – jeden zegar piętra; przy wejściu na bossa nadwyżka ponad limit idzie w premię, a mniej czasu niż limit znaczy, że walczysz tym, co masz. Zgoda?
+5. Limit bossa głównego: 1:00 czy dłużej? Rekomendacja: 2:00, boss kończący zwykłe piętro 1:30 – przy 1:00 wychodzi tylko około 9 kręceń automatu.
+6. Czas, który został przy zejściu: przepada, przechodzi niżej czy zamienia się w premię? Rekomendacja: premia z limitem; niżej nowy losowy zegar.
+7. Czym płaci się za kręcenie automatem bitewnym? Rekomendacja: ładunki odnawiane czasem (zapas 3, jeden wraca co około 10 s).
+8. Pięć czy sześć symboli bitewnych na start? Rekomendacja: 5 (około 28% trafionych kręceń; przy 6 około 20%).
+9. Automat zmienia się w bitewny przy każdej małej fali czy tylko na granicy przygotowanie ↔ walka? Rekomendacja: tylko na granicy, około 6–7 razy na piętro.
+10. Perk po każdej fali czy tylko po hordzie i mini-bossie? Rekomendacja: tylko po dużych – 2–4 wybory na piętro.
+11. Który sposób wyróżnienia trybów? Rekomendacja Grafika: zegarek fal i kolce w ramie (D) z gasnącymi świecami z C.
+12. Gdzie stoi przycisk startu fali: na zegarku fal czy w prawym dolnym rogu pola przy dźwigni?
+13. Który zegar bossa (czerwona tarcza, kamienna wnęka, szpony) i która nazwa (Audytor Generalny, Prezes Otchłani, Główny Wierzyciel)?
+14. Czy „Lucyfer” z Twojego arkusza zostaje bossem docelowym?
+15. Ekran „Co dalej?”: dwa druki (A) czy jeden szeroki (B)? Rekomendacja: A.
+16. Który wygląd maszyny bitewnej? (makiety jeszcze w drodze)
+
+## Propozycja z badań – do Twojej decyzji
+
+- **propozycja:** Kolejność na piętrze: przygotowanie startowe → 2 małe fale (30–45 s, oddech 15 s) → przygotowanie → duża fala (mini-boss albo horda) → nagroda → powtórka → boss kończący piętro.
+- **propozycja:** Liczba fal zależy od wylosowanego zegara: 10 min to 7 fal i 1 okazja zejścia; 12:30 to 9 fal i 2 okazje; 15 min to 11 fal i 2 okazje.
+- **propozycja:** Okazja zejścia = zabity mini-boss. Po nim kolejno: łup, druk perka 1 z 3, dolewka czasu +0:30, dopiero potem „Co dalej?”.
+- **propozycja:** Automat bitewny wzmacnia Maszyny, zamiast bić sam: Piorun (każda Maszyna oddaje dodatkowy strzał), Wybuch, Piętno (najsilniejszy stwór dostaje podwójnie), Rozruch (Maszyny 2× szybciej), Krwawy deszcz (trafienia dają Krew), Nadgodziny (+0:10). Bez Maszyn pięć z sześciu zaklęć nie działa.
+- **propozycja:** Czasu nie da się zarabiać w przygotowaniu: symbol czasu jest tylko na automacie bitewnym.
+- **propozycja:** Wcześniejsze wezwanie małej fali w trakcie 15 s oddechu daje trochę Krwi za każdą pominiętą sekundę.
+- **propozycja:** Stwory wychodzą ze szczelin i idą do wolnego stanowiska przy Maszynie; nadmiar stoi w kolejce, więc długa kolejka mówi „mam za mało Maszyn”.
+- **propozycja:** Kaci i Spowiednicy, model „posterunek i wypad”: w małych falach wzmacniają Maszynę i są nietykalni; przed hordą wybierasz, kto idzie walczyć; poluje na nich tylko mini-boss i boss; rany zostają do końca piętra, zejście leczy; 3 etaty, najwyżej 5.
+
+## Wdrożenie – najmniejsza wersja
+
+- **w pracy:** Część 1, logika: fazy piętra, zegar piętra 10–15 min, kolejka stworów, Maszyny same biorą stwory, mini-boss z paskiem życia, akcje startu fali i hordy, zostaję albo schodzę. Za wyłączoną flagą – dzisiejsza gra bez zmian.
+- **potem:** Część 2: automat bitewny z zaklęciami, nagrody między falami, boss główny, licznik fal i przycisk hordy na ekranie, wpięty ekran „Co dalej?”.
+- **potem:** Część 3: animacja przemiany automatu, wyróżnienie trybu, włączenie nowej pętli w grze, pomiar Analityka.
+- **gotowe:** Makiety: cztery sposoby wyróżnienia trybów, walka z bossem i mini-bossem, armia na polu.
+
+## Pętla piętra
+
+- **ustalone:** Gra zostaje strategiczna. Bez zręcznościówki.
+- **ustalone:** Piętro składa się z fal. Licznik fal jest na górze ekranu.
+- **ustalone:** Pierwsze przygotowanie ma dłuższy, ograniczony czas. Potem można kręcić i budować do woli.
+- **ustalone:** Między małymi falami przerwa jest krótka, na przykład 15 sekund. Zegar leci, dobudowywać można także w trakcie fali – trzeba myśleć szybko.
+- **ustalone:** Przed dużą falą (horda, mini-boss) jest stop. Falę włącza gracz, kiedy chce.
+- **ustalone:** Stwory wchodzą z dołu i z boków ekranu i idą. Ich marsz na razie nie ma znaczenia – pułapki po prostu działają.
+- **ustalone:** Dłużej na piętrze znaczy więcej fal, a więc więcej Krwi, Dusz, Złomu i kryształów.
+- **ustalone:** Okazja zejścia niżej pojawia się raz albo dwa na piętro i zawsze po wyczyszczeniu piętra.
+- **ustalone:** Perki i nagrody dostaje się także między falami na piętrze, nie tylko między piętrami.
+- **w pracy:** Projekt całej pętli z przykładową osią czasu piętra i badaniem innych gier.
+- **w pracy:** Plan najmniejszej wersji do zbudowania, oparty na dzisiejszym kodzie.
+- **w pracy:** Pomiar dzisiejszej gry: ile fal, łupu i Maszyn mieści się w 10–15 minutach.
+
+## Dwa tryby: przygotowanie i horda
+
+- **ustalone:** Tryby muszą się wyraźnie różnić na ekranie.
+- **ustalone:** Na czas hordy automat zmienia się w bitewny, z animacją. W przygotowaniu wraca zwykły.
+- **w pracy:** Cztery makiety wyróżnienia trybów: poświata wokół pola gry, belka z osią fal, zmiana światła sceny i czwarta propozycja Grafika. Każda z licznikiem fal, odliczaniem i przyciskiem startu hordy.
+- **otwarte:** Który sposób wyróżnienia wybieramy i gdzie stoi przycisk startu fali.
+
+## Automat bitewny
+
+- **ustalone:** Bęben 3×3: dziewięć kamiennych tabliczek, jak we wspólnym bębnie.
+- **ustalone:** Pięć albo sześć symboli łączonych w trójki. Trójka odpala zaklęcie na mapę: wzmacnia nas albo działa na przeciwników.
+- **w pracy:** Dwie makiety wyglądu: „zbrojna” i „ołtarz egzorcysty”, każda ze scenorysem przemiany w czasie do sekundy.
+- **otwarte:** Czym płaci się za kręcenie w walce i jak często wolno kręcić.
+- **otwarte:** Lista zaklęć.
+
+## Zegar i bossowie
+
+- **ustalone:** Czas liczy zegarek. Na piętro losowo około 10–15 minut, zależnie od postaci i drogi. Zegar stoi, gdy wisi sztandar piętra.
+- **ustalone:** Na ostatnim piętrze trzeba pokonać głównego bossa w wyznaczonym czasie.
+- **ustalone:** Na niższych piętrach trzeba zabić co najmniej mini-bossa, żeby zejść.
+- **otwarte:** Zegar bossa: jeden zegar piętra, osobny krótki zegar po wejściu na bossa (na przykład minuta, porażka kończy bieg), czy baza plus część zaoszczędzonego czasu. Trzeba zamknąć drogę do nadużywania czasu.
+- **otwarte:** Czy mini-bossowie mają ten sam model zegara co boss główny.
+- **w pracy:** Makieta walki z bossem: wejście, pasek życia, trzy propozycje zegara bossa, wynik.
+
+## Kaci i Spowiednicy
+
+- **ustalone:** To postacie, które działają na piętrze. Można je ulepszać i mają specjalne umiejętności.
+- **ustalone:** Mogą zginąć. Zabite przez potwory znikają na stałe, bez odradzania.
+- **ustalone:** Kierunek: dodatkowa armia gracza, autobattler. Dokładanie ich do Maszyn jest drugą możliwością do porównania.
+- **w pracy:** Badanie i projekt: trzy modele (armia na mapie, obsługa przy Maszynach, połączenie), zestaw startowy i rekomendacja.
+- **w pracy:** Makieta: jednostki w hordzie, „Akta pracownika”, rozstawianie, werbunek z Ocalonych, licznik armii.
+- **otwarte:** Czy armia sprawia, że marsz stworów zaczyna mieć znaczenie.
+
+## Znaki ukończeń postaci
+
+- **ustalone:** Każda postać ma rząd znaków na dole swojego druku na ekranie wyboru postaci – bez dokładania nowego układu.
+- **ustalone:** Na początku wszystkie znaki są czarne. Zdobyty znak dostaje swój kolor (na przykład księga biała, krzyż zielony, coś czerwone). Najwyższy stopień jest „oprawiony krwią”.
+- **w pracy:** Wdrożenie graficzne na danych przykładowych.
+- **na potem:** Logika: za co dokładnie przyznaje się każdy znak.

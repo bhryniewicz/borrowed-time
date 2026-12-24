@@ -5,6 +5,9 @@
 # `rank`; decyzja autora 24.12.2026) zastepuje zawartosc; sztuk bez zmian (1), moze wypasc ten sam. Wynik nastepnego
 # sukcesu (Cauldron.next_result) jest losowany z gory i zapisany, wiec wczytanie nie daje nowego rzutu; UI go nie
 # pokazuje, beben bierze symbole z `pool`.
+# Najlepszy krysztal (ostatni w `rank`, dzis Opal; decyzja autora 24.12.2026) nie ma dalszej destylacji: wylosowany
+# w probie od razu trafia do zapasu (alembic_collected z auto = true) i naczynie jest puste; gotowy prosto z saczenia
+# czeka na odslone i ma tylko alembic_collect.
 # Strumien Rng &"distill" – nie przesuwa tabeli Alembiku. Stan w Cauldron, wiec zapis zycia obejmuje go sam.
 # Logika natychmiastowa; pokaz i ewentualna pauza na czas decyzji – UI.
 class_name AlembicDistill
@@ -14,7 +17,7 @@ const STREAM: StringName = &"distill"
 const ACTION: StringName = &"alembic_distill"
 ## kind akcji – boty go pomijaja (BotBase.allow_distill), wiec domyslnie zbieraja.
 const KIND: StringName = &"distill"
-## W naczyniu nie ma krysztalu (wynik souls_x3 ze starego zapisu) albo brak danych.
+## W naczyniu jest najlepszy krysztal, nie ma krysztalu (wynik souls_x3 ze starego zapisu) albo brak danych.
 const WHY_NO_DISTILL: StringName = &"no_distill"
 const PCT := 0.01
 
@@ -48,6 +51,12 @@ static func rank(crystal: StringName) -> int:
 	return order.find(String(crystal))
 
 
+## Najlepszy krysztal wg danych (ostatni w `rank`) – nie ma juz czego poprawiac.
+static func is_top(crystal: StringName) -> bool:
+	var order: Array = _cfg("rank", [])
+	return not order.is_empty() and rank(crystal) == order.size() - 1
+
+
 ## Wagi wyniku nastepnej proby naczynia: weights(c.level) bez krysztalow gorszych niz c.result.
 static func pool(c: SurvivorSystem.Cauldron) -> Dictionary:
 	var out := {}
@@ -73,10 +82,10 @@ static func pool_json(c: SurvivorSystem.Cauldron) -> Array[Dictionary]:
 	return out
 
 
-## Losuje wynik nastepnego sukcesu gotowego naczynia (wagi: pool).
+## Losuje wynik nastepnego sukcesu gotowego naczynia (wagi: pool); najlepszy krysztal nie ma nastepnego.
 static func roll_next(c: SurvivorSystem.Cauldron) -> void:
 	c.next_result = &""
-	if DB.crystal(c.result) == null:
+	if DB.crystal(c.result) == null or is_top(c.result):
 		return
 	var w := pool(c)
 	var v: Variant = Rng.pick_weighted(STREAM, w.keys(), w.values())
@@ -98,12 +107,13 @@ static func can_distill(sv: SurvivorSystem, index: int) -> Dictionary:
 	if not bool(ready["ok"]):
 		return ready
 	var c := sv.cauldrons[index]
-	if c.next_result == &"" or chance(c.level) <= 0.0:
+	if is_top(c.result) or c.next_result == &"" or chance(c.level) <= 0.0:
 		return {"ok": false, "why": WHY_NO_DISTILL}
 	return ready
 
 
 ## Jedna proba (sprawdz can_distill): alembic_distill_started, rzut, alembic_distilled. Zwraca payload wyniku.
+## Najlepszy krysztal: auto = true i zaraz po alembic_distilled odbior (alembic_collected, auto = true).
 static func distill(sv: SurvivorSystem, index: int) -> Dictionary:
 	var c := sv.cauldrons[index]
 	var p := chance(c.level)
@@ -115,7 +125,7 @@ static func distill(sv: SurvivorSystem, index: int) -> Dictionary:
 	sv.distill_stats["tries"] += 1
 	sv.distill_stats["wins" if won else "lost"] += 1
 	var out := base.merged({"success": won, "from": from, "crystal": "", "amount": 0, "level": c.level, "next": {},
-		"next_chance": 0.0})
+		"next_chance": 0.0, "auto": false})
 	if won:
 		var got := next_json(c)
 		c.result = c.next_result
@@ -124,10 +134,13 @@ static func distill(sv: SurvivorSystem, index: int) -> Dictionary:
 		out.merge(got, true)
 		out["level"] = c.level
 		out["next"] = next_json(c)
-		out["next_chance"] = chance(c.level)
+		out["auto"] = is_top(c.result)
+		out["next_chance"] = 0.0 if out["auto"] else chance(c.level)
 	else:
 		c.clear()
 	EventBus.emit(&"alembic_distilled", out)
+	if out["auto"]:
+		sv.collect(index, true)
 	return out
 
 
@@ -142,10 +155,12 @@ static func action(sv: SurvivorSystem, index: int) -> Dictionary:
 ## Snapshot alembic.chambers[].distill gotowego naczynia: {crystal, amount (co jest w naczyniu), level (udane proby),
 ## in_play (level > 0), try (numer nastepnej proby), chance (jej szansa 0..1), next {crystal, amount} | {}
 ## (wynik wylosowany z gory – nie pokazywac przed proba),
-## pool [{crystal, weight}] (wagi tej proby, bez krysztalow gorszych niz w naczyniu)}.
+## pool [{crystal, weight}] (wagi tej proby, bez krysztalow gorszych niz w naczyniu),
+## top (najlepszy krysztal: tylko odbior, chance 0, next {})}.
 static func to_json(c: SurvivorSystem.Cauldron) -> Dictionary:
 	return _stake(c.result, c.amount).merged({"level": c.level, "in_play": c.level > 0, "try": c.level + 1,
-		"chance": chance(c.level), "next": next_json(c), "pool": pool_json(c)})
+		"chance": 0.0 if is_top(c.result) else chance(c.level), "next": next_json(c), "pool": pool_json(c),
+		"top": is_top(c.result)})
 
 
 ## Bledy danych (DB.validate): szanse w (0, 1] i nierosnace, kazdy wiersz wag = wszystkie krysztaly z waga > 0,

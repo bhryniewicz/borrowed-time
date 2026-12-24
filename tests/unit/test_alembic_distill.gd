@@ -101,32 +101,77 @@ func test_win_raises_and_asks_again() -> void:
 
 func test_no_try_limit_and_result_replaces() -> void:
 	_odds(1.0)
-	_always("opal")
+	_always("onyx")
 	_ready_with("quartz")
 	for i in 20:
 		assert_true(bool(_do("alembic_distill")["ok"]), "proba %d" % (i + 1))
 	var d: Dictionary = _state()["distill"]
-	assert_eq(d["crystal"], "opal")
+	assert_eq(d["crystal"], "onyx")
 	assert_eq(int(d["level"]), 20)
 	assert_eq(int(d["amount"]), 1, "wynik zastepuje zawartosc, nie dodaje")
 	_do("alembic_collect")
-	assert_eq(Run.crystal_count(&"opal"), 1)
+	assert_eq(Run.crystal_count(&"onyx"), 1)
 	var ev: Dictionary = rec.call(&"of", "alembic_collected")[0]
 	assert_eq(int(ev["amount"]), 1)
 	assert_eq(int(ev["level"]), 20)
+	assert_false(bool(ev["auto"]))
 	assert_eq(_state()["state"], "empty")
+
+
+func _top() -> String:
+	return str((DB.balance.get_value("survivors.distill.rank") as Array)[-1])
+
+
+## Szczyt kolejnosci destylacji = krysztal o najwyzszym rarity w data/crystals.
+func test_top_matches_crystal_defs() -> void:
+	for res: Resource in DB.all(&"crystals"):
+		var d := res as CrystalDef
+		assert_eq(AlembicDistill.is_top(d.id), String(d.id) == _top())
+		assert_true(d.rarity < DB.crystal(StringName(_top())).rarity or AlembicDistill.is_top(d.id), String(d.id))
+
+
+func test_top_crystal_is_collected_at_once() -> void:
+	_odds(1.0)
+	_always(_top())
+	_ready_with("quartz")
+	var r: Dictionary = _do("alembic_distill")["result"]
+	assert_true(bool(r["success"]) and bool(r["auto"]))
+	assert_eq([r["crystal"], r["next"], r["next_chance"]], [_top(), {}, 0.0])
+	assert_eq(Run.crystals, {StringName(_top()): 1})
+	assert_eq(rec.call(&"of", "alembic_distilled")[0], r)
+	var got: Array = rec.call(&"of", "alembic_collected")
+	assert_eq(got.size(), 1)
+	assert_eq([got[0]["crystal"], got[0]["amount"], got[0]["level"], got[0]["auto"]], [_top(), 1, 1, true])
+	assert_eq(_state()["state"], "empty")
+	assert_false(bool(_act(&"alembic_collect")["enabled"]))
+	assert_false(bool(_act(&"alembic_distill")["enabled"]))
+	assert_true(bool(Run.survivors.can_alembic()["ok"]), "naczynie wolne")
+
+
+## Najlepszy prosto z saczenia: czeka na odslone, bez destylacji – takze po wczytaniu zapisu.
+func test_brewed_top_crystal_only_collects() -> void:
+	_ready_with(_top())
+	for loaded in 2:
+		var a := _act(&"alembic_distill")
+		assert_false(bool(a["enabled"]))
+		assert_eq(a["why_disabled"], AlembicDistill.WHY_NO_DISTILL)
+		var d: Dictionary = _state()["distill"]
+		assert_eq([d["top"], d["chance"], d["next"]], [true, 0.0, {}])
+		assert_eq(Save.apply_run_dict(Save.run_to_dict()), "")
+	assert_true(bool(_do("alembic_collect")["ok"]))
+	assert_eq(Run.crystal_count(StringName(_top())), 1)
 
 
 func test_loss_takes_everything() -> void:
 	_odds(1.0)
-	_always("opal")
-	_ready_with("onyx")
+	_always("onyx")
+	_ready_with("quartz")
 	_do("alembic_distill")
 	_odds(0.0001)
 	var souls := Run.souls
 	var r: Dictionary = _do("alembic_distill")["result"]
 	assert_false(bool(r["success"]))
-	assert_eq(r["from"]["crystal"], "opal")
+	assert_eq(r["from"]["crystal"], "onyx")
 	assert_eq(r["crystal"], "")
 	assert_eq(int(r["amount"]), 0)
 	assert_eq(_state()["state"], "empty")
@@ -207,7 +252,7 @@ func test_result_never_worse_than_vessel() -> void:
 	var order: Array = DB.balance.get_value("survivors.distill.rank")
 	var row := AlembicDistill.weights(0)
 	var c := SurvivorSystem.Cauldron.new()
-	for i in order.size():
+	for i in order.size() - 1:  # najlepszy nie ma nastepnej proby
 		c.result = StringName(str(order[i]))
 		var hits := {}
 		for _i in 10000:
@@ -231,6 +276,8 @@ func _chain(rng_seed: int) -> Array[String]:
 	var out: Array[String] = []
 	for level in 12:
 		c.level = level
+		if AlembicDistill.is_top(c.result):
+			break
 		AlembicDistill.roll_next(c)
 		assert_gte(AlembicDistill.rank(c.next_result), AlembicDistill.rank(c.result), "jakosc nie spada")
 		c.result = c.next_result

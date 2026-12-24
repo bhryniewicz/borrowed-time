@@ -1,17 +1,17 @@
 # SummaryGambleDrum – „wszystko albo nic” wprost na raporcie, bez drugiego dokumentu (autor 24.12.2026). W dolnym
-# pasie raportu, obok RAZEM, dwa pola: BIORĘ (premia bez zmian) i – w polu pieczątki – WSZYSTKO ALBO NIC z zasadą
-# liczbami z danych. Wybór gasi ekran i kręci samym bębnem (GambleDraw: ×2 albo wykuty X), a na pole z prawej spada
-# jedna pieczątka: worek (premia razy win_mult), pęknięta moneta (premia przepadła) albo – po BIORĘ – zwykła pieczątka
-# raportu. „Ogranicz ruch” – bez obrotu i spadania.
+# pasie raportu, obok RAZEM, dwa równe pola: BIORĘ (premia bez zmian) i WSZYSTKO ALBO NIC – same napisy, bez szans
+# i kwot (decyzja autora, jak w Alembiku). Na czas wyboru druk nie ma pola pieczątki (`SummarySheet.show_field`);
+# po wyborze pola znikają, wraca pole pieczątki. WSZYSTKO ALBO NIC gasi ekran i kręci samym bębnem (GambleDraw: ×2 albo
+# wykuty X), a na pole spada jedna pieczątka: worek (premia razy win_mult), pęknięta moneta (premia przepadła) albo –
+# po BIORĘ – zwykła pieczątka raportu. „Ogranicz ruch” – bez obrotu i spadania.
 class_name SummaryGambleDrum
 extends SummaryGamble
 
-const TAKE := Rect2(302, 672, 164, 146)
-const STAKE := SummarySheet.FIELD
-const WORD := Rect2(0, 13, 0, 86)
-const RULE := Rect2(0, 102, 0, 30)
-const WORD_PX := 34
-const RULE_PX := 22
+const BOX := Vector2(248, 146)
+const STAKE := Rect2(Vector2(530, 724), BOX)  # prawy brzeg = brzeg kresek druku
+const TAKE := Rect2(Vector2(270, 724), BOX)
+const WORD := Rect2(Vector2(0, 6), BOX)  # wielkie litery optycznie na środku pola
+const WORD_PX := 36
 const STAMP_PAD := 10.0
 const TILT := -4.0
 const IN_S := 0.2
@@ -37,20 +37,18 @@ func _init(offer: Dictionary, decide: Callable, host: Control, sheet: SummaryShe
 	size = SummarySheet.SIZE
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
-	_take = PaperChoice.new(TAKE, Rect2(0, 0, 0, TAKE.size.y), WORD_PX, Rect2(), RULE_PX, true)
+	_take = PaperChoice.new(TAKE, WORD, WORD_PX, Rect2(), 0, true)
 	_take.name = "Take"
-	_take.word.text = PaperChoice.two_lines(_tr("UI_SUMMARY_GAMBLE_TAKE_FMT").format({"n": int(offer["stake"])}))
+	_take.word.text = _tr("UI_SUMMARY_GAMBLE_TAKE")
 	_take.pressed.connect(choose.bind(false))
 	add_child(_take)
-	_stake = PaperChoice.new(STAKE, WORD, WORD_PX, RULE, RULE_PX)
+	_stake = PaperChoice.new(STAKE, WORD, WORD_PX)
 	_stake.name = "Stake"
 	_stake.word.text = PaperChoice.two_lines(_tr("UI_ALL_OR_NOTHING"))
-	_stake.say(_tr("UI_SUMMARY_GAMBLE_ODDS_FMT").format({"p": roundi(float(offer["chance"]) * 100.0),
-		"w": int(offer["win"])}))
 	_stake.pressed.connect(choose.bind(true))
 	add_child(_stake)
-	for l: Label in [_take.word, _stake.word]:
-		l.add_theme_constant_override(&"line_spacing", 1)
+	_stake.word.add_theme_constant_override(&"line_spacing", 1)
+	_sheet.show_field(false)
 
 
 static func _tr(key: String) -> String:
@@ -73,10 +71,11 @@ func choose(stake: bool) -> void:
 	get_viewport().gui_release_focus()  # Enter w trakcie losowania ma je pominąć
 	var accepted := _settle_in_logic(stake)
 	visible = false
+	_sheet.show_field(true)
 	if not accepted:
 		_drop(_plain, closed.emit)
 		return
-	drum = GambleDraw.new(float(_offer["chance"]), WIN_SIGN)
+	drum = GambleDraw.new(float(_offer["chance"]), WIN_SIGN, &"", _sheet)
 	drum.finished.connect(_verdict)
 	_host.add_child(drum)
 	drum.run(_won)
@@ -92,7 +91,7 @@ func focus_first() -> void:
 
 
 func verdict_mid() -> Vector2:
-	return STAKE.get_center()
+	return SummarySheet.FIELD.get_center()
 
 
 func _verdict() -> void:
@@ -102,9 +101,9 @@ func _verdict() -> void:
 		settled.emit(int(_offer["win"]) if _won else 0, _won))
 
 
-## Jedyna pieczątka raportu spada na pole z prawej.
+## Jedyna pieczątka raportu spada na jej pole.
 func _drop(id: StringName, done: Callable) -> void:
-	var st := LevelPaper.stamp(STAKE.grow(-STAMP_PAD), TILT, id)
+	var st := LevelPaper.stamp(SummarySheet.FIELD.grow(-STAMP_PAD), TILT, id)
 	st.name = "Verdict"
 	st.visible = false
 	_sheet.body().add_child(st)

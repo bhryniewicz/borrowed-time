@@ -14,6 +14,8 @@
 # M10: DRAGNET – co n-ta fala (stat wave_size_every_nth) × chute.dragnet_wave_mult.
 # 21.12.2026: poziom ma skonczona liczbe fal (waves_total – LevelSystem.waves; 0 = bez konca). Po ostatniej fali nic juz
 # nie spada; gdy minie jej interwal, cleared = true i LifeSystem konczy zycie wygrana poziomu.
+# 24.12.2026: w petli pietra (PhaseSystem.on) wlasny licznik fal stoi, nie ma ofiar startowych ani strat – ofiary
+# wpuszcza PhaseSystem (spawn_batch, land_victim); DRAGNET, interwal i rozmiar fali nie dzialaja.
 # Specyfikacja: docs/mechaniki/05_ofiary_i_zsyp.md §2.1–2.3, §11. Instancja: Run.chute.
 class_name ChuteSystem
 extends RefCounted
@@ -64,6 +66,9 @@ func start_life() -> void:
 	lost_last_wave = 0
 	lost_total = 0
 	summons.clear()
+	if PhaseSystem.on():
+		wave_left_ticks = 0
+		return
 	var n := int(DB.balance.get_value("chute.start_count", 0))
 	_fall(n, true)
 	wave_left_ticks = interval_ticks()
@@ -72,7 +77,7 @@ func start_life() -> void:
 func tick(_ticks: int = 1) -> void:
 	if victims.update_progress():
 		_revalue_all()
-	if cleared:
+	if cleared or PhaseSystem.on():
 		return
 	wave_left_ticks -= 1
 	if wave_left_ticks > 0:
@@ -86,6 +91,8 @@ func tick(_ticks: int = 1) -> void:
 
 ## Fale poziomu do przejscia (0 = bez konca).
 func waves_total() -> int:
+	if PhaseSystem.on():
+		return Run.phase.waves_in_run()
 	return LevelSystem.waves(Run.circle, Run.level)
 
 
@@ -195,6 +202,25 @@ func spawn_wave() -> void:
 		Run.years_sys.on_wave()
 
 
+## Petla pietra: do n ofiar na wolne pierscienie (reszta czeka u PhaseSystem). lead – pierwsza grupa fali
+## (perki wave_lead_*). Zwraca, ile stanelo.
+func spawn_batch(n: int, lead: bool) -> int:
+	var fit := mini(n, free_rings())
+	if fit > 0:
+		_fall(fit, false, false, 0, lead)
+	return maxi(0, fit)
+
+
+## Petla pietra: gotowa ofiara (boss) na pierwszy wolny pierscien. false = brak miejsca.
+func land_victim(v: VictimSystem.VictimInst) -> bool:
+	var k := rings.find(null)
+	if k < 0:
+		return false
+	_land(v, k)
+	_emit_arrived([k])
+	return true
+
+
 ## Z5: szansa (0–1) na +1 skazanca w fali (stat wave_extra_chance_pct).
 func wave_extra_pct() -> float:
 	return clampf(effects.stat(&"wave_extra_chance_pct"), 0.0, 1.0)
@@ -272,12 +298,14 @@ func summon(weight_id: StringName, value_mult: float, source: StringName) -> boo
 func shuffle_rings(source: StringName) -> bool:
 	var back: Array = []
 	for k in rings.size():
-		if rings[k] != null:
+		if rings[k] != null and (rings[k] as VictimSystem.VictimInst).boss == &"":  # boss zostaje na miejscu
 			back.append(rings[k])
 			rings[k] = null
 	var landed: Array = []
 	var ids: Array = []
 	for k in rings.size():
+		if rings[k] != null:
+			continue
 		var v := _next_victim()
 		_land(v, k)
 		landed.append(k)
@@ -331,11 +359,12 @@ func to_json() -> Dictionary:
 ## Fala (D204): n ofiar na wolne pierscienie od lewej (victim_arrived), nadwyzka przepada bez losowania. Fala
 ## (nie start) ustawia lost_last_wave (takze 0 – licznik −N znika po fali bez strat) i przy stracie emituje
 ## wave_lost. dragnet (Q-196): fala powiekszona przez DRAGNET – pole w wave_fell.
-func _fall(n: int, start: bool, dragnet: bool = false, extra: int = 0) -> void:
+func _fall(n: int, start: bool, dragnet: bool = false, extra: int = 0,
+		with_lead: bool = true) -> void:
 	var landed: Array = []
 	var ids: Array = []
 	var lost := 0
-	var lead := wave_lead() if not start else ([] as Array[StringName])
+	var lead := wave_lead() if with_lead and not start else ([] as Array[StringName])
 	for i in n:
 		var k := rings.find(null)
 		if k < 0:

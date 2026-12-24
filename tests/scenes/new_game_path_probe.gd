@@ -4,10 +4,12 @@
 # Użycie: XDG_DATA_HOME=<pusty> xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/new_game_path_probe.tscn --write-movie X.avi --fixed-fps 30 \
 #   [-- --locale=pl] [--play=<s>] [--shots=<katalog>]
+#   --quick – życie od razu z menu, bez wyboru postaci na początku (krótsze nagranie)
 #   --skip-logo – menu od razu gotowe (bez czerni i lotu znaku)
-#   --flow=enter|abandon|track|report – inne ścieżki (stan ekranów do pokazania autorowi, także 60 kl./s):
+#   --flow=enter|abandon|abandon_pause|track|report – inne ścieżki (stan ekranów do pokazania autorowi, także 60 kl./s):
 #     enter – jak wyżej, ale z najechaniem / zmianą postaci, bez grania; abandon – Piwnica → pauza → menu główne →
-#     „Nowe zlecenie” → druk porzucenia → raport → dalej; track – menu → Kurs udziałów → wstecz; report – życie
+#     „Nowe zlecenie” → druk porzucenia → wybór postaci; abandon_pause – pauza → „Porzuć zlecenie” → druk →
+#     rezygnacja → druk → stempel → wybór postaci; track – menu → Kurs udziałów → wstecz; report – życie
 #     z obciętym piaskiem → raport → Kurs udziałów (linia od --seen) → wybór postaci
 #   --shares=N [--seen=M] – łączne Udziały i ostatnio widziany kurs, ustawiane w pamięci po pokazaniu menu
 #   --play – sekundy gry w Piwnicy (0 – koniec po wejściu); --shots – zrzuty kluczowych kroków
@@ -25,6 +27,7 @@ var _failed := false
 var _flow := &""
 var _shares := -1
 var _seen := -1
+var _quick := false
 var _t := 0.0
 
 
@@ -62,6 +65,8 @@ func _move() -> void:
 			_shares = int(a.get_slice("=", 1))
 		elif a.begins_with("--seen="):
 			_seen = int(a.get_slice("=", 1))
+		elif a == "--quick":
+			_quick = true
 		elif a == "--skip-logo":
 			MainMenuScreen.skip_intro = true
 	var layer := CanvasLayer.new()
@@ -174,9 +179,13 @@ func _run_flow(menu: MainMenuScreen) -> void:
 		await _press(menu._buttons.get_node_or_null("ShareTrack") as Control)
 		await _watch_track()
 		return
-	await _press(menu._buttons.get_node_or_null("NewLife") as Control)
-	_log("klik NOWE ZLECENIE")
-	if not await _pick_character():
+	if _quick:
+		GameAPI.decide({"id": "next_life"})
+		GameAPI.decide({"id": "begin_life", "params": {"seed": 7}})
+	else:
+		await _press(menu._buttons.get_node_or_null("NewLife") as Control)
+		_log("klik NOWE ZLECENIE")
+	if not _quick and not await _pick_character():
 		return
 	var guard := 0.0
 	while not Run.is_alive and guard < 8.0:
@@ -191,12 +200,12 @@ func _run_flow(menu: MainMenuScreen) -> void:
 	match _flow:
 		&"enter":
 			await _wait(1.0)
-		&"abandon":
+		&"abandon", &"abandon_pause":
 			await _abandon_path()
 		&"report":
 			Hourglass.remove_sand(maxi(0, DB.balance.s_to_ticks(Hourglass.sand_s() - 3.0)), &"debug")
 			_log("piasek obcięty do 3 s")
-			await _report(true)
+			await _report()
 
 
 ## Wybór postaci: najechanie kolejnego kamienia, klik (odblokowany – zmiana postaci), ROZPOCZNIJ.
@@ -239,6 +248,9 @@ func _abandon_path() -> void:
 	_log("EKRAN pauza; pozycje=%s" % [pause.rows().map(func(b: Button) -> String: return b.text)])
 	await _wait(1.6)
 	_shot("5_pauza")
+	if _flow == &"abandon_pause":
+		await _abandon_in_pause(pause)
+		return
 	await _press(pause._col.get_node_or_null(^"MainMenu") as Control)
 	_log("klik ZAPISZ · MENU")
 	var menu := await _wait_for(MainMenuScreen, 5.0) as MainMenuScreen
@@ -260,11 +272,52 @@ func _abandon_path() -> void:
 	_shot("7b_druk_najechany")
 	await _press(form.seal)
 	_log("klik w pole stempla")
-	await _report(false)
+	await _after_abandon()
 
 
-## Raport: czeka na gotowy, potem DALEJ (z kursem albo do końca wyboru).
-func _report(with_track: bool) -> void:
+func _abandon_in_pause(pause: PauseMenuScreen) -> void:
+	for back: bool in [true, false]:
+		await _press(pause._col.get_node_or_null(^"AbandonRun") as Control)
+		_log("klik PORZUĆ ZLECENIE")
+		var form := await _wait_for(AbandonForm, 3.0) as AbandonForm
+		if form == null:
+			_fail("brak druku porzucenia")
+			return
+		await _wait(1.0)
+		_shot("6_druk")
+		if back:
+			await _click_at(Vector2(300, 900))
+			_log("klik obok druku; pozycje widać=%s" % pause.plate().visible)
+			await _wait(0.9)
+			_shot("6b_po_rezygnacji")
+			continue
+		await _move_to(form.seal.get_global_rect().get_center())
+		await _wait(0.5)
+		_shot("7_druk_najechany")
+		await _press(form.seal)
+		_log("klik w pole stempla")
+	await _after_abandon()
+
+
+## Po stemplu: klatki przejścia i gotowy wybór postaci, bez raportu.
+func _after_abandon() -> void:
+	var guard := 0.0
+	while Run.is_alive and guard < 5.0:
+		await get_tree().process_frame
+		guard += 1.0 / 60.0
+	for i in 5:
+		_log("po stemplu %d: ekran %s" % [i, GameAPI.between_screen])
+		await _shot("8_po_stemplu_%d" % i)
+		await _wait(0.12)
+	if await _wait_for(CharacterSelectScreen, 2.0) == null or _find(LifeSummaryScreen) != null:
+		_fail("po porzuceniu miał być sam wybór postaci")
+		return
+	await _wait(1.8)
+	_shot("9_wybor_postaci")
+
+
+## Raport: czeka na gotowy, potem DALEJ i kurs udziałów.
+func _report() -> void:
 	var summ := await _wait_for(LifeSummaryScreen, 20.0) as LifeSummaryScreen
 	if summ == null:
 		_fail("brak raportu")
@@ -277,11 +330,7 @@ func _report(with_track: bool) -> void:
 	_shot("8_raport")
 	await _press(summ._next_btn)
 	_log("klik DALEJ")
-	if with_track:
-		await _watch_track()
-	else:
-		await _wait(2.5)
-		_shot("9_po_raporcie")
+	await _watch_track()
 
 
 func _watch_track() -> void:

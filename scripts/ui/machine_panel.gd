@@ -1,10 +1,11 @@
 # MachinePanel – PANEL STOJĄCEJ MASZYNY na całe pole gry (autor 27.12.2026: „tylko widok wejścia, jeżeli ją otwieramy
-# faktycznie zbudowaną”). Otwiera go MachinesScreen: klik stojącej Maszyny w spisie albo podwójny klik Maszyny na
-# posadzce Piwnicy. Dane bez stojącej sztuki (`inst` puste) – panel się nie pokazuje i prosi o powrót.
+# faktycznie zbudowaną”). Otwiera go MachinesScreen: karteczka „stoi: n” w spisie albo podwójny klik Maszyny na
+# posadzce Piwnicy. Osobny ekran, nie część spisu: powrót, Esc i rozbiórka prowadzą zawsze do Piwnicy.
+# Dane bez stojącej sztuki (`inst` puste) – panel się nie pokazuje i prosi o powrót.
 #
 # Plan: tło – ilustracja `machine_backdrop_<id>`, od razu gotowa; z lewej duża Maszyna
 # (MachinePanelStage), po jej bokach strzałki do sąsiednich stojących Maszyn (MachinePanelNav); z prawej druk KARTA
-# MASZYNY (MachineSheet) z gniazdami kryształów i pozycją ROZBIÓRKA na dole. U góry sztandar z nazwą, powrót do spisu
+# MASZYNY (MachineSheet) z gniazdami kryształów i pozycją ROZBIÓRKA na dole. U góry sztandar z nazwą, powrót do Piwnicy
 # w lewym dolnym rogu (to samo miejsce co w Ustawieniach).
 #
 # Kryształ: klik w oprawę wysuwa zasobnik (MachinePanelTray) → klik w kryształ = lot do oprawy, `insert_crystal`
@@ -14,8 +15,8 @@
 #
 # Dane w słowniku od MachinesScreen (`panel_data`): def, sheet_no, inst, inserts, dismantle, stock; reszty nie czyta.
 # `step_requested(n)` – o n miejsc w kolejce stojących (kolejność snapshotu).
-# Wejście: tło i sztandar od razu, druk wsuwa się z prawej, Maszyna spada; wyjście – druk wyjeżdża, okno kurczy się do
-# druku w spisie. Zmiana Maszyny: tło od razu, stary druk zjeżdża w dół, nowy wsuwa się z prawej.
+# Wejście: tło i sztandar od razu, druk wsuwa się z prawej, Maszyna spada; wyjście – przejście zakładki do
+# Piwnicy. Zmiana Maszyny: tło od razu, stary druk zjeżdża w dół, nowy wsuwa się z prawej.
 # „Ogranicz ruch” – od razu stan końcowy, druk, zasobnik i kamień przenikają.
 class_name MachinePanel
 extends Control
@@ -34,15 +35,11 @@ const TRAY_AT := Vector2(16, 846)
 const NAV_DY := 186.0  # strzałki nad podstawą – środek bryły
 const FLY_S := 0.42
 const FLY_ARC := 150.0
-const LEAVE_S := 0.2
-const FRAME := 4.0
 
 var data: Dictionary = {}
 var leaving := false
 
-var _win: Control  # okno (kurczy się przy wyjściu); `_root` w nim stoi w miejscu
 var _root: Control
-var _frame: Control
 var _bg: TextureRect
 var _dim: ColorRect
 var _stage: MachinePanelStage
@@ -54,7 +51,6 @@ var _sheet: MachineSheet
 var _banner: ScreenBanner
 var _back: ArrowButton
 var _pending: Dictionary = {}  # kryształ w locie: {gem, i, id, params}
-var _tw: Tween
 var _fly: Tween
 
 
@@ -79,9 +75,8 @@ func open(field: Vector2, d: Dictionary, _from := Rect2()) -> void:
 
 
 func _build() -> void:
-	_win = _box(self, "Window", size)
-	_win.clip_contents = true
-	_root = _box(_win, "Content", size)
+	_root = _box(self, "Content", size)
+	_root.clip_contents = true
 	_root.add_child(LevelPaper.rect(Rect2(Vector2.ZERO, size), Pal.VOID_DEEP))
 	_bg = LevelPaper.art(null, Rect2(Vector2(-clampf(DESIGN.x - size.x, 0.0, BG_SHIFT), 0),
 		Vector2(maxf(DESIGN.x, size.x), maxf(DESIGN.y, size.y))))
@@ -94,7 +89,7 @@ func _build() -> void:
 	_root.add_child(_stage)
 	_sheets = _box(_root, "Sheets", size)
 	_banner = ScreenBanner.attach(_root, "")
-	_back = ArrowButton.back("UI_MPANEL_BACK")
+	_back = ArrowButton.back("UI_BACK_TO_CELLAR")
 	_back.focus_mode = Control.FOCUS_NONE
 	_back.pressed.connect(func() -> void: back_requested.emit())
 	_root.add_child(_back)  # pod zasobnikiem – wysunięty go przykrywa
@@ -106,8 +101,6 @@ func _build() -> void:
 	_tray = MachinePanelTray.new()
 	_tray.picked.connect(_on_crystal)
 	_root.add_child(_tray)
-	_frame = _box(self, "Frame", size)
-	_frame.draw.connect(_draw_frame)
 	_place()
 
 
@@ -362,47 +355,14 @@ func _exit_tree() -> void:
 		GameAPI.decide({"id": "insert_crystal", "params": _pending["params"]})
 
 
-# --- wejście i wyjście ------------------------------------------------------------------------------------------------
+# --- wyjście ----------------------------------------------------------------------------------------------------------
 
-func _set_window(r: Rect2) -> void:
-	_win.position = r.position
-	_win.size = r.size
-	_root.position = -r.position
-	_frame.position = r.position
-	_frame.size = r.size
-	_frame.queue_redraw()
-
-
-func _draw_frame() -> void:
-	if _frame.size.is_equal_approx(size):
-		return
-	var r := Rect2(Vector2.ZERO, _frame.size)
-	_frame.draw_rect(r.grow(FRAME * 0.5), Pal.INK, false, FRAME * 2.0)
-	_frame.draw_rect(r, Pal.BONE_SHADE, false, FRAME)
-
-
-func _grow(from: Rect2, to: Rect2, s: float) -> void:
-	if _tw != null:
-		_tw.kill()
-	_set_window(from)
-	_tw = create_tween()
-	_tw.tween_method(func(k: float) -> void:
-		var a := from.position.lerp(to.position, k)
-		_set_window(Rect2(a.round(), (from.end.lerp(to.end, k) - a).round())), 0.0, 1.0, s) \
-		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-
-
-## Zamknięcie: karta wysuwa się w prawo, okno kurczy się do `to`, potem węzeł znika.
-func leave(to: Rect2) -> void:
+## Zamknięcie: kryształ w locie trafia do oprawy, karta znika – przejście do Piwnicy gra host (PanelTabs).
+func leave() -> void:
 	if leaving:
 		return
 	_finish_flight()
 	leaving = true
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if _sheet == null or Settings.reduce_motion or not to.has_area():
-		visible = false
-		queue_free()
-		return
-	_sheet.leave_side(LEAVE_S)
-	_grow(Rect2(Vector2.ZERO, size), to, LEAVE_S * 1.4)
-	_tw.tween_callback(queue_free)
+	visible = false
+	queue_free()

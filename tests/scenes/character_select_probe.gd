@@ -19,6 +19,7 @@
 #   --tour    – po kolei klik w kamienie tych postaci co --hold s (film przejść), na końcu wyjście
 #   --style=a|b – wersja przejść między postaciami (a – ostra, b – malowana)
 #   --mem=1   – po każdej zmianie wypisuje pamięć tekstur
+#   --hover-mark=<id> – kursor nad znakiem ukończenia, --hide-marks=1 – niezdobyte jako „???”
 #   --hover   – kursor nad kamieniem tej postaci (stan najechania)
 extends Node
 
@@ -32,6 +33,7 @@ var _hold := 1.0
 var _burst: PackedStringArray = []
 var _tour: PackedStringArray = []
 var _hover := ""
+var _hover_mark := ""
 var _begin := false
 var _hover_begin := false
 var _no_begin := false
@@ -65,6 +67,10 @@ func _ready() -> void:
 			_burst = v.split(",", false)
 		elif a.begins_with("--hover="):
 			_hover = v
+		elif a.begins_with("--hover-mark="):
+			_hover_mark = v
+		elif a == "--hide-marks=1":
+			CharMarksRow.hide_all = true
 		elif a.begins_with("--alive="):
 			CharEnterFx.alive = v != "0"
 		elif a.begins_with("--confirm-fx="):
@@ -110,6 +116,9 @@ func _run() -> void:
 		var t := _stone(_hover)
 		if t != null:
 			_move(t.get_global_rect().get_center())
+	if _hover_mark != "":
+		await _wait(0.8)  # kartka już leży
+		_move((_screen._info.get_node("Page/Body/Marks/Mark_%s" % _hover_mark) as Control).get_global_rect().get_center())
 	if _hover_begin:
 		_move((_screen.get_node("BeginLife") as Control).get_global_rect().get_center())
 	if _tour.is_empty() and not _begin:

@@ -3,7 +3,7 @@
 # Użycie: HOME=<scratch> godot --path . tests/scenes/menu_old_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 15 -- --state=<stan> [--locale=pl] [--motion=reduced]
 # Stany: credits, confirm, confirm_film, abandon_film, paused, pause_decision, tour
-#   (film: menu → pytanie → twórcy); abandon_film: gra → pauza → menu → druk → raport → wybór postaci.
+#   (film: menu → pytanie → twórcy); abandon_film: gra → pauza → menu → druk → wybór postaci.
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -49,9 +49,7 @@ func _after() -> void:
 			await _wait(1.0)
 			GameAPI.decide({"id": "main_menu"})
 			await _abandon_film()
-			await _wait(6.5)
-			await _press(KEY_ENTER, 4.0)  # raport → Kurs udziałów
-			await _press(KEY_ESCAPE, 3.0)
+			await _wait(4.0)
 			get_tree().quit()
 		"paused":
 			await _start_life()
@@ -77,7 +75,7 @@ func _tour() -> void:
 	await _press(KEY_ESCAPE, 1.0)
 
 
-## Druk porzucenia: otwarcie, wskazanie strzałki i pola myszą, klik → stempel → raport → Kurs → wybór postaci.
+## Druk porzucenia: otwarcie, wskazanie strzałki i pola myszą, klik → stempel → wybór postaci.
 func _abandon_film() -> void:
 	await _wait(0.8)
 	var menu := _find("MainMenuScreen") as MainMenuScreen

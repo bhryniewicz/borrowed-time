@@ -3,7 +3,8 @@
 # taśma kamiennych tabliczek i dwa klawisze. Bez druków, szans i napisów:
 #   taśma rusza sama – pierwsze losowanie ZAWSZE staje na krysztale (tym, który jest w naczyniu), nie ma wtedy X
 #   → klawisze (dłoń = bierz, alembik = destyluj); destyluj: na taśmie wszystkie kryształy z puli i X;
-#   kryształ = znów wybór, bez limitu prób; X = naczynie pęka i jest puste. Po decyzji panel wraca tą samą drogą.
+#   kryształ = znów wybór, bez limitu prób; najlepszy (`auto`, dziś Opal) sam leci do magazynu, bez klawiszy;
+#   X = naczynie pęka i jest puste. Po decyzji panel wraca tą samą drogą.
 # Nic nie losuje i nie liczy: stan (`distill` komory) czyta z `Run.snapshot()`, decyzje to `GameAPI.decide`
 # alembic_distill / alembic_collect. Wynik zapada przed obrotem – bęben go tylko pokazuje; ekran nie odświeża w tym
 # czasie naczynia (AlembicTabScreen) do sygnału `emptied`. Zamknięcie zakładki w połowie nic nie zmienia: kryształ
@@ -20,6 +21,7 @@ signal finished(result: String)  # "taken" | "lost"
 const LAYER := PanelTabs.LAYER + 1  # nad zakładką i panelem, pod przejściami
 const START_S := 0.1
 const MOURN_S := 1.4  # cisza po porażce
+const AUTO_S := 0.3  # najlepszy kryształ chwilę stoi na tabliczce, zanim odleci
 
 var _idx := 0
 var _panel: AlembicDistillPanel
@@ -121,11 +123,21 @@ func run() -> void:
 			finished.emit("lost")
 			return
 		var res: Dictionary = r["result"]
+		var auto := bool(res.get("auto", false))
+		if auto:  # kryształ już jest w zapasie – licznik magazynu czeka na przylot
+			_store.hold(str(res["crystal"]), int(res["amount"]))
 		_drum.fill(int(res["try"]))
 		await _spin(str(res["crystal"]))
 		if not bool(res["success"]):
 			await _lose()
 			finished.emit("lost")
+			return
+		if auto:  # naczynie jest już puste, stan destylacji zniknął
+			_d = {"crystal": res["crystal"], "amount": res["amount"]}
+			await _show()
+			await _wait(AUTO_S)
+			await _bring()
+			finished.emit("taken")
 			return
 		_d = read(_idx)
 		await _show()
@@ -159,13 +171,20 @@ func _lose() -> void:
 	await _leave()
 
 
-## Odbiór: kryształ leci z bębna na tabliczkę magazynu.
+## Odbiór na decyzję gracza.
 func _collect() -> void:
 	var key := str(_d["crystal"])
 	var n := int(_d["amount"])
 	_store.hold(key, n)
 	if not bool(GameAPI.decide({"id": "alembic_collect", "params": {"cauldron": _idx}}).get("ok", false)):
 		push_warning("alembic_collect odrzucone")
+	await _bring()
+
+
+## Kryształ (już policzony w zapasie, wstrzymany w magazynie) leci z bębna na tabliczkę magazynu; panel wraca.
+func _bring() -> void:
+	var key := str(_d["crystal"])
+	var n := int(_d["amount"])
 	emptied.emit()
 	_slot.surge(1.0)
 	_drum.ghost(1.0)

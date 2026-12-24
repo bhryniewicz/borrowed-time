@@ -3,8 +3,8 @@ extends GutTest
 # Klik w ikonę → `open_menu` (piasek stoi, pauza `menu`) → PauseMenuScreen: przyciemniony cały ekran, płyta na
 # środku (sztandar + pozycje jak w menu głównym); Esc (main.gd) → `resume` (piasek rusza); klik w
 # przyciemnienie = `resume`; pozycje listy wołają te same akcje co dotąd
-# (resume, main_menu, quit; SETTINGS – ekran ustawień). Stamtąd też cała droga porzucenia: menu główne → druk →
-# `abandon_run` → raport „Zlecenie zerwane” → Kurs udziałów → wybór postaci.
+# (resume, main_menu, quit; SETTINGS – ekran ustawień). Stamtąd też cała droga porzucenia: wprost z pauzy (druk nad
+# pauzą) albo przez menu główne → druk → `abandon_run` → od razu wybór postaci (bez raportu).
 
 const MAIN := preload("res://scenes/main/main.tscn")
 const Flow := preload("res://tests/fixtures/flow.gd")
@@ -101,9 +101,10 @@ func test_rows_call_same_actions() -> void:
 		names.append(String(r.name))
 	for r in p.rows():
 		assert_true(r is MenuTextButton, "pozycja jak w menu głównym: %s" % r.name)
-	assert_eq(names, ["Resume", "Settings", "MainMenu", "Quit"] as Array[String], "pozycje jak w dawnym menu pauzy")
+	assert_eq(names, ["Resume", "Settings", "AbandonRun", "MainMenu", "Quit"] as Array[String])
+	assert_false(p.rows()[2].disabled, "PORZUĆ ZLECENIE dostępne w życiu")
 	assert_eq(tr("UI_PAUSE_MAIN_MENU").find("&"), -1, "bez „&” w napisie")
-	var mm := p.rows()[2]
+	var mm := p.rows()[3]
 	var a := MenuBits.find(&"main_menu")
 	assert_eq(mm.disabled, a.is_empty() or not bool(a.get("enabled", false)), "SAVE · MAIN MENU wg available_actions")
 	assert_false(MenuBits.find(&"quit").is_empty(), "QUIT na liście akcji menu")
@@ -182,33 +183,121 @@ func test_first_arrow_reveals_focus() -> void:
 	assert_false(MenuItemButton.by_keys, "mysz chowa fokus")
 
 
-## Pauza → SAVE · MAIN MENU → NOWE ZLECENIE → PORZUĆ: `abandon_run`, raport zerwanego, potem wybór postaci.
-func test_abandon_from_pause_ends_with_report() -> void:
+## Pauza → SAVE · MAIN MENU → NOWE ZLECENIE → PORZUĆ: `abandon_run`, od razu wybór postaci.
+func test_abandon_from_main_menu_goes_to_character_select() -> void:
 	var m := await _main()
 	Save.enabled = true
 	MainMenuScreen.skip_intro = true
 	GameAPI.decide({"id": "open_menu"})
 	await wait_process_frames(2)
-	_pause().rows()[2].pressed.emit()
+	_pause().rows()[3].pressed.emit()
 	await wait_process_frames(2)
 	assert_true(Save.has_run(), "zlecenie zapisane")
 	var menu := _on_screen("MainMenuScreen") as MainMenuScreen
 	(menu.get_node(^"Buttons/NewLife") as BaseButton).pressed.emit()
 	assert_not_null(menu._confirm, "druk porzucenia")
+	var shares := Meta.scars
 	menu._confirm.answered.emit(true)
+	await _assert_new_job(m, shares)
+
+
+## Pauza → PORZUĆ ZLECENIE: ten sam druk nad pauzą; Esc i klik obok papieru wracają do pauzy, życie trwa.
+func test_abandon_form_back_to_pause() -> void:
+	await _main()
+	var p := await _open_form()
+	for how: String in ["esc", "obok"]:
+		assert_false(p.plate().visible, "pozycje pauzy schowane pod drukiem")
+		if how == "esc":
+			for down: bool in [true, false]:
+				var e := InputEventKey.new()
+				e.keycode = KEY_ESCAPE
+				e.physical_keycode = KEY_ESCAPE
+				e.pressed = down
+				get_viewport().push_input(e)
+		else:
+			var paper := p._confirm._sheet.get_global_rect()
+			_click_dim(p._confirm, paper.get_center())
+			assert_not_null(p._confirm, "klik w papier poza polem nic nie robi")
+			_click_dim(p._confirm, paper.end + Vector2(40, 40))
+		await wait_process_frames(2)
+		assert_null(p._confirm, how)
+		assert_eq(p.find_children("*", "AbandonForm", true, false).size(), 0)
+		assert_eq(_pause(), p, "pauza została")
+		assert_true(p.plate().visible and p.rows()[2].has_focus(), "fokus wraca na PORZUĆ ZLECENIE")
+		assert_true(Run.is_alive and GameAPI.menu_open and Hourglass.is_paused_by(&"menu"))
+		p.rows()[2].pressed.emit()
+		await wait_process_frames(2)
+
+
+## Stempel na druku z pauzy: bez raportu i Udziałów, od razu wybór postaci; pauza zdjęta.
+func test_abandon_from_pause_goes_to_character_select() -> void:
+	var m := await _main()
+	MainMenuScreen.skip_intro = true
+	var shares := Meta.scars
+	var p := await _open_form()
+	p._confirm.seal.pressed.emit()
+	assert_true(Run.is_alive, "najpierw stempel")
+	await wait_seconds(1.3)
+	assert_null(_pause(), "ekran pauzy zdjęty")
+	assert_false(GameAPI.menu_open or Hourglass.is_paused_by(&"menu"), "pauza czasu zdjęta")
+	await _assert_new_job(m, shares)
+
+
+## Wybór postaci bez raportu po drodze, 0 Udziałów, wstecz = menu główne, wybór = nowe życie.
+func _assert_new_job(m: Node, shares: int) -> void:
 	await wait_process_frames(2)
+	assert_false(Run.is_alive)
 	assert_eq(str(GameAPI.last_summary.get("outcome", "")), LevelSystem.OUTCOME_ABANDONED)
+	assert_eq(Meta.scars, shares, "0 Udziałów")
 	assert_false(Save.has_run(), "zapisu już nie ma")
+	assert_null(_on_screen("LifeSummaryScreen"), "bez raportu")
+	assert_eq(_on_screen("AbandonForm"), null, "druk zdjęty")
+	assert_eq(m.router.current(), GameAPI.SCREEN_CHARACTER_SELECT)
+	GameAPI.decide({"id": "back_from_characters"})
+	await wait_process_frames(2)
+	assert_eq([m.router.current(), m.router.depth()], [&"main_menu", 2], "wstecz = menu główne")
+	GameAPI.decide({"id": "next_life"})
+	GameAPI.decide({"id": "choose_character", "params": {"character": "condemned"}})
+	await wait_process_frames(2)
+	assert_true(Run.is_alive)
+	assert_eq([m.router.current(), Hourglass.is_paused_by(&"menu")], [&"cellar", false])
+
+
+## Przegrane do końca zlecenie: raport, a DALEJ prowadzi wprost na Udziały z nową premią do dorysowania.
+func test_lost_job_report_leads_to_shares() -> void:
+	var m := await _main()
+	var seen := Meta.shares_seen
+	Run.life_time_ticks = DB.balance.s_to_ticks(600.0)
+	GameAPI.end_life(&"sand_out")
+	await wait_process_frames(2)
 	assert_eq(m.router.current(), &"life_summary")
-	assert_null(_on_screen("MainMenuScreen"), "menu z drukiem zdjęte")
 	var s := _on_screen("LifeSummaryScreen") as LifeSummaryScreen
-	assert_eq(s._banner.title_key, "UI_SUMMARY_ABANDONED")
-	assert_eq(s._total_num.text, "0")
 	s._finish_all()
 	s._next_btn.pressed.emit()
 	assert_eq(m.router.current(), GameAPI.SCREEN_SHARE_TRACK)
+	assert_gt(Meta.scars, seen, "premia już naliczona")
+	assert_eq(Meta.shares_seen, seen, "linia dopiero się dorysowuje")
+	assert_true((_on_screen("ShareTrackScreen") as ShareTrackScreen).playing())
 	GameAPI.decide({"id": "close_share_track"})
 	assert_eq(m.router.current(), GameAPI.SCREEN_CHARACTER_SELECT)
+
+
+func _open_form() -> PauseMenuScreen:
+	GameAPI.decide({"id": "open_menu"})
+	await wait_process_frames(3)
+	var p := _pause()
+	p.rows()[2].pressed.emit()
+	assert_not_null(p._confirm, "druk porzucenia")
+	await wait_seconds(AbandonForm.SLIDE_S + 0.1)
+	return p
+
+
+func _click_dim(f: AbandonForm, at: Vector2) -> void:
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.pressed = true
+	e.position = at
+	f._dim.gui_input.emit(e)
 
 
 ## Zapis, którego nie da się wczytać, nie blokuje nowego zlecenia.

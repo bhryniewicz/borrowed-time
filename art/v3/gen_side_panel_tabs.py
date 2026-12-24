@@ -6,12 +6,14 @@ Wszystko z pikseli samej ramy v6 (kafle bębnów, belka, kolumna, cegły), ści�
   PanelHood): gładki mur między filarami (widać go tylko na oknie
   wyższym niż 16:9, nad wnęką) i cokół bez podstaw kolumn. Oryginały z łukami (side-panel-{top,fill,bottom}.png)
   zostają nietknięte – czytają je inne generatory. `fill` = 120 px (dwa rzędy cegieł);
-* tabs/tab-bay.png – wnęka zakładek: gzyms na dwóch rozsuniętych kolumnach (te same kolumny co w łukach), ciemne tło;
+* tabs/tab-bay.png – wnęka zakładek: czwarty rząd okna bębnów – belka spod liczników jako nadproże, dwie rozsunięte
+  kolumny (te same co w łukach), parapet w linii cokołów filarów, ciemne tło;
   rysuje ją PanelTabs przy dolnej krawędzi panelu (BAY_Y);
 * tabs/tab-stones.png – arkusz 3 × 4: kolumny = MASZYNY, SKLEP, ALEMBIK (trzy różne kafle bębna), wiersze = spoczynek,
   najechana, wciśnięta / otwarta, zablokowana. Płyta stoi w komórce zawsze tak samo – przesunięcie robi gra;
 * tabs/tab-<id>-stone.png (i alembic-ready-stone) – ikony spoczynku: szare jak dotąd, z cienkim jaśniejszym brzegiem od
-  strony światła, żeby nie ginęły na kamieniu.
+  strony światła, żeby nie ginęły na kamieniu;
+* tabs/tab-stud.png – znacznik „czeka coś nowego”: 3 klatki 18 × 18 (żar rośnie).
 `--p2` – druga propozycja (trzy płytkie nisze z niskim łukiem) zamiast P1, zapis tylko do podanego katalogu.
 
   python3 art/v3/gen_side_panel_tabs.py [--p2 --out KATALOG] ; potem godot --headless --import
@@ -126,17 +128,31 @@ def column(h):
 
 
 def bay_p1():
+    """Czwarty rząd okna bębnów: belka spod liczników jest nadprożem, pod nią dwie kolumny, na dole parapet w jednej
+    linii z cokołami filarów (SILL_Y). Tło i cień wokół płyt jak między kaflami bębnów."""
     ix = DARK.copy()
-    ix[:856] = VD
-    fade = np.clip((880 - yy) / 26 + (rng.random((H, W)) - 0.5) * 0.9, 0, 2).round().astype(int)
-    ix = np.maximum(ix - fade, VD)                         # cień pod gzymsem
-    beam = IX[802:826, 104:416]
-    lint = np.concatenate([beam[:11], beam[17:]], 0)       # ta sama belka co pod licznikami, niższa
-    ix[832:832 + lint.shape[0], 104:416] = lint
-    ix[826:832] = VD
-    col = column(1002 - 850)
-    put(ix, col, 116 - 17, 850)
-    put(ix, col[:, ::-1], 406 - 17, 850)
+    fade = np.clip((858 - yy) / 16 + (rng.random((H, W)) - 0.5) * 0.9, 0, 2).round().astype(int)
+    ix = np.maximum(ix - fade, VD)                         # cień nadproża
+    holes = np.zeros((H, W), bool)
+    for c in P1_C:
+        holes |= octagon(c - ST_W // 2, STONE_Y, ST_W, ST_H, 9)
+    d = distance_transform_edt(~holes)
+    ix[d <= 6] = np.minimum(ix[d <= 6], IS)
+    ix[d <= 3] = VD
+    ix[826:830] = VD
+    col = column(SILL_Y - 830)
+    put(ix, col, 116 - 17, 830)
+    put(ix, col[:, ::-1], 406 - 17, 830)
+    # parapet: ta sama belka co między oknami panelu, pod nią cofnięty rząd bloków w cieniu
+    ix[SILL_Y - 2:SILL_Y] = VD
+    ix[SILL_Y:SILL_Y + 24, 104:416] = IX[802:826, 104:416]
+    y0 = SILL_Y + 24
+    ix[y0:Y1] = np.clip(ROCK[y0:Y1] - 1, VO, V2)
+    ix[y0:y0 + 3] = VD
+    ix[y0 + 3:y0 + 6] = IS
+    for a, b in [(214, 218), (303, 307)]:                  # spoiny w osi spoin cokołu
+        ix[y0:Y1, a:b] = VD
+    ix[Y1 - 2:Y1] = VD
     return ix
 
 
@@ -167,9 +183,11 @@ def bay_p2():
 
 
 # --- tabliczki ---
-ST_W, ST_H, SIDE = (78, 120, 7) if not P2 else (82, 106, 7)
+ST_W, ST_H, SIDE = (78, 120, 0) if not P2 else (82, 106, 7)
 CELL = (ST_W + 10, ST_H + SIDE + 9)                        # komórka arkusza: 4 px marginesu z lewej i góry
-P1_C, STONE_Y = [175, 261, 347], 864                    # środki tabliczek i góra płyty (px ramy)
+P1_C, STONE_Y = [175, 261, 347], 834                       # środki tabliczek i góra płyty (px ramy)
+BAY_Y = 802                                                # góra belki pod licznikami = góra obrazka wnęki
+SILL_Y = 961                                               # góra parapetu = góra cokołów filarów
 CELLS = [(115, 357), (215, 357), (315, 357)]               # pola bębna: lewy górny róg płyty (środkowy rząd)
 
 
@@ -184,17 +202,14 @@ def slab(i):
 
 
 def stone(i, state):
-    """Płyta w komórce: twardy cień, bok od dołu, obrys, lico. Wciśnięta: bez boku, cień wchodzi na lico z góry."""
+    """Płyta w komórce – kafel bębna z jego własną krawędzią, wpuszczony w mur (cień wokół ma wnęka). Wciśnięta:
+    ciemniejsza, cień nadproża wchodzi na lico."""
     cw, ch = CELL
     ix = np.full((H, W), -1)
     x, y, k = 4, 4, 9
-    down = state == "down"
-    side = 0 if down else SIDE
-    if not down:
-        ix[octagon(x + 4, y + 5, ST_W, ST_H + side, k)] = VD
-    ix[octagon(x - 2, y - 2, ST_W + 4, ST_H + side + 4, k + 1)] = VD
-    if side:
-        m = octagon(x, y, ST_W, ST_H + side, k)
+    ix[octagon(x - 2, y - 2, ST_W + 4, ST_H + SIDE + 4, k + 1)] = VD
+    if SIDE:
+        m = octagon(x, y, ST_W, ST_H + SIDE, k)
         ix[m] = np.clip(ROCK[m] - 1, VO, WS)
         ix[octagon(x, y, ST_W, ST_H + 2, k)] = VD
     face = octagon(x, y, ST_W, ST_H, k)
@@ -204,23 +219,18 @@ def stone(i, state):
     d = distance_transform_edt(face)
     soft = gaussian_filter(rng.standard_normal((H, W)), 3)
     edge = (d > 1) & (d <= 3)
-    body[(d <= 1)] = PA
-    lit = (xx - x + (yy - y) < (ST_W + ST_H) * 0.5) | (yy < y + 6)
-    body[edge & lit] = AL
-    body[edge & ~lit] = np.where(soft[edge & ~lit] > 0, PA, WS)
     if state == "hover":
         body = np.where(face & (d > 3), np.minimum(body + 1, AL), body)
-        body[edge & lit] = FD
-        body[edge & ~lit] = AL
+        body[edge] = np.where((xx - x + (yy - y) < (ST_W + ST_H) * 0.5)[edge], FD, AL)
     if state == "down":
-        body = np.maximum(body - 1, V2)
-        body[face & (yy < y + 5 + (soft > 0.03))] = IS     # cień muru na wciśniętej płycie
+        body = np.maximum(np.minimum(body, PA) - 1, V2)
+        body[face & (yy < y + 6 + (soft > 0.03))] = IS     # cień muru na wciśniętej płycie
         body[face & (xx < x + 3)] = IS
     if state == "off":
         body = np.maximum(np.minimum(body, PA) - 2, PS)
     ix[face] = body[face]
     # rowek na dole: pasek barwy otwartej zakładki rysuje gra
-    gx, gy = x + 15, y + ST_H - 17
+    gx, gy = x + 15, y + ST_H - 19
     ix[gy:gy + 7, gx:gx + ST_W - 30] = VD
     ix[gy + 7, gx:gx + ST_W - 30] = {"hover": FD, "off": V2}.get(state, AL)
     ix[gy + 1:gy + 6, gx + 1:gx + ST_W - 31] = IS
@@ -264,7 +274,9 @@ save(Image.fromarray(fill.astype(np.uint8), "RGB").convert("RGBA"), "side-panel-
 # wnęka (przezroczysta poza światłem między filarami)
 bay = bay_p2() if P2 else bay_p1()
 bay[~free] = -1
-save(rgba(bay[Y0:Y1, 104:418]), "tabs/tab-bay.png")
+if not P2:                                                 # nadproże: na 16:9 te same piksele co rama, na wyższym
+    bay[BAY_Y:Y0, 108:412] = IX[BAY_Y:Y0, 108:412]         # oknie wnęka zjeżdża z dołem ramy i niesie własną belkę
+save(rgba(bay[Y0 if P2 else BAY_Y:Y1, 104:418]), "tabs/tab-bay.png")
 
 # arkusz tabliczek
 sheet = np.full((CELL[1] * 4, CELL[0] * 3), -1)
@@ -291,16 +303,31 @@ for n in ["machines", "shop", "alembic", "alembic-ready"]:
     a[body & rim, :3] = RIM
     save(Image.fromarray(a), f"tabs/tab-{n}-stone.png")
 
+# znacznik „czeka coś nowego”: czerwony kamień w żelaznej oprawie wbity w róg tabliczki; 3 klatki – żar rośnie
+SR = 18
+sy, sx = np.mgrid[0:SR, 0:SR] + 0.5 - SR / 2
+sr = np.hypot(sx, sy)
+stud = np.zeros((SR, SR * 3, 4), np.uint8)
+for i, (lo, mid, hi) in enumerate([("scab-deep", "scab", "blood"), ("scab", "blood", "alarm"),
+                                   ("blood", "alarm", "flesh")]):
+    f = np.zeros((SR, SR, 4), np.uint8)
+    for m, n in [(sr <= 9, "void-deep"), ((sr <= 8) & (sx + sy <= 1), "flesh-dark"), ((sr <= 8) & (sx + sy > 1), "panel"),
+                 (sr <= 6.2, "void-deep"), (sr <= 5.2, lo), (np.hypot(sx + 0.8, sy + 0.8) <= 3.9, mid),
+                 (np.hypot(sx + 1.5, sy + 1.5) <= 1.6, hi)]:
+        f[m] = [int(TOK[n][k:k + 2], 16) for k in (1, 3, 5)] + [255]
+    stud[:, i * SR:(i + 1) * SR] = f
+save(Image.fromarray(stud), "tabs/tab-stud.png")
+
 # położenia dla gry (PanelTabs, PanelTabButton) – dopisane do slotów ramy; po gen_side_panel_v6.py uruchom ten skrypt
 if not P2 and OUT == SRC:
     f = SRC / "side-panel-slots.json"
     sl = json.loads(f.read_text())
     icons = {}
     for k, c in zip(["tab_machines", "tab_shop", "tab_soon"], P1_C):
-        sl[k] = [c - 43, STONE_Y - 4, 86, Y1 - STONE_Y + 4]
-        icons[k] = [c, STONE_Y + (ST_H - 17) // 2]
+        sl[k] = [c - 43, STONE_Y - 4, 86, SILL_Y - STONE_Y + 4]
+        icons[k] = [c, STONE_Y + (ST_H - 17) // 2 + 1]
     sl["_tab_icon_c"] = icons
     sl["_tab_stone"] = {"y": STONE_Y - 4, "icon_x": 4 + ST_W // 2, "cell": list(CELL), "face": [4, 4, ST_W, ST_H, 9],
-                        "bar": [4 + 15 + 1, 4 + ST_H - 17 + 1, ST_W - 32, 5]}
-    sl["_tab_bay"] = [104, Y0]
+                        "bar": [4 + 15 + 1, 4 + ST_H - 19 + 1, ST_W - 32, 5]}
+    sl["_tab_bay"] = [104, BAY_Y]
     f.write_text(json.dumps(sl, indent=1, ensure_ascii=False) + "\n")

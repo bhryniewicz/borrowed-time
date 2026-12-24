@@ -9,6 +9,7 @@
 #   --sign=1 – klik w pole stempla (PŁACĘ); --play=1 – zamiast tego klik w WSZYSTKO ALBO NIC (bęben)
 #   --result=win|lose – wynik zakładu wymuszony ziarnem strumienia `credit` (_seed_credit), reszta to zwykła gra
 #   --blood=<n> – zapas Krwi (np. 300 – stać na karę, nie na przegraną)
+#   --warn=go – przy zapasie jak wyżej: w ostrzeżeniu klik w GRAM (bez tego ostrzeżenie czeka)
 #   --seal=stamp_staff_seal|stamp_staff_sign|undevil_stamp – inny odcisk działu w polu stempla (CreditHourSeal.STAMPS)
 #   --slow=1 – film zaznaczania: najazd, kryształ, zmiana na Krew, stempel
 #   --light=1 – chowa Piwnicę pod drukiem (szybszy render filmu); --slow=1 – tempo filmu od gotowego druku
@@ -103,6 +104,13 @@ func _acts(gap: float) -> void:
 	_mouse(at)
 	await _wait(gap)
 	_click(at)
+	if str(_opt.get("warn", "")) != "go":
+		return
+	await _wait(1.4)
+	var warning := _screen().warning
+	_mouse(warning.go.get_global_rect().get_center())
+	await _wait(0.5)
+	_click(warning.go.get_global_rect().get_center())
 
 
 ## Piwnica pod drukiem jest zasłonięta – na czas ekranu nie trzeba jej rysować.

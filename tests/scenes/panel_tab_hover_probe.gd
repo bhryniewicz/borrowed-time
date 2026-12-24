@@ -1,5 +1,6 @@
 # Sonda stanów zakładek (22.12.2026): najechania, aktywne, inna otwarta, zablokowane + przejazd kursora do filmu.
-# Użycie: godot … res://tests/scenes/panel_tab_hover_probe.tscn [--write-movie X.avi --fixed-fps 30] -- [--shots=<kat>]
+# Użycie: godot … res://tests/scenes/panel_tab_hover_probe.tscn [--write-movie X.avi --fixed-fps 60] -- [--shots=<kat>]
+# `--clock` – zamiast zakładek kadry zegara panelu (zwykły, mało czasu, dopisany czas, pauza) w obu krojach.
 extends "res://tests/scenes/panel_tab_active_probe.gd"
 
 const IDS: Array[StringName] = [&"machines", &"shop", &"alembic"]
@@ -10,6 +11,10 @@ func _run() -> void:
 	_panel = _find(get_tree().root)
 	GameAPI.start_life({"seed": 2})
 	await _wait(1.0)
+	if "--clock" in OS.get_cmdline_user_args():
+		await _clock()
+		get_tree().quit()
+		return
 	if _shots == "":
 		await _film()
 		get_tree().quit()
@@ -50,6 +55,33 @@ func _run() -> void:
 	await _wait(0.3)
 	_shot("off")
 	get_tree().quit()
+
+
+## [nazwa, sekundy, stan]
+const CLOCK := [
+	["a", 598, ""], ["b", 670, ""], ["c", 3598, ""], ["d", 7, "alarm"],
+	["e", 130, "gain"], ["f", 130, "pause"],
+]
+
+
+func _clock() -> void:
+	var niche := _panel.get_node(^"HourglassNiche") as HourglassNiche
+	for tw: bool in [false, true]:
+		HourglassNiche.typewriter = tw
+		for c: Array in CLOCK:
+			var gain := str(c[2]) == "gain"
+			Run.sand_ticks = DB.balance.s_to_ticks(float(c[1]) + 0.5)
+			if str(c[2]) == "pause":
+				Hourglass.push_pause(&"probe")
+			await _wait(0.2)
+			niche.clear_held()
+			if gain:
+				niche.release_ticks(0)
+				await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+			_shot("clock_%s_%s" % ["typ" if tw else "pix", c[0]])
+			if str(c[2]) == "pause":
+				Hourglass.pop_pause(&"probe")
 
 
 func _press(at: Vector2, down: bool) -> void:

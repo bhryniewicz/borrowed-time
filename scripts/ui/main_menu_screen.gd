@@ -295,8 +295,8 @@ func _begin() -> bool:
 	return bool(GameAPI.decide({"id": "next_life", "params": a.get("params", {})}).get("ok", false))
 
 
-## Porzucenie zapisanego zlecenia: raport bez Udziałów (router pokazuje go po `life_settled`), z niego zwykła droga
-## do wyboru postaci. Zapisu nie da się wczytać – od razu nowe zlecenie, żeby zepsuty plik nie blokował gry.
+## Porzucenie zapisanego zlecenia: bez raportu i Udziałów, main.gd od razu pokazuje wybór postaci.
+## Zapisu nie da się wczytać – od razu nowe zlecenie, żeby zepsuty plik nie blokował gry.
 func _abandon() -> bool:
 	var a := MenuBits.find(&"abandon_run")
 	if not a.is_empty() and bool(a.get("enabled", false)):
@@ -320,7 +320,7 @@ func _show_items(on: bool) -> void:
 	create_tween().tween_property(_title, "modulate:a", 1.0 if on else 0.0, LOGO_FADE_S)
 
 
-## Po podbiciu ekran zdejmuje router (raport); powrót albo nieudane porzucenie – pozycje menu wracają,
+## Po podbiciu ekran zdejmuje router (wybór postaci); powrót albo nieudane porzucenie – pozycje menu wracają,
 ## fokus na KONTYNUUJ.
 func _on_confirm(yes: bool) -> void:
 	if yes and _abandon():

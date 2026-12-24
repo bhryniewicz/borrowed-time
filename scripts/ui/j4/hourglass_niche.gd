@@ -17,6 +17,16 @@ extends Control
 
 ## v5 (pakiet 2, 27–30.11.2026): cyfry „wykute w kamieniu” – Silkscreen 64 `bone-shade` (jak w referencji),
 ## cień `ink` 4, bez tabliczki
+## Krój czasu (24.12.2026, autor: „spróbuj na ten, co mamy w tytułach… Special”): true – maszynowy z druków
+## (Special Elite), false – dawny pikselowy Silkscreen. Zmienna statyczna, żeby sonda mogła pokazać oba.
+static var typewriter := true
+const TYPE_SIZE := 46
+const TYPE_CELL := 28.0  # stałe pole cyfry (najszersza cyfra kroju ≈ 0,612 rozmiaru) – nic nie skacze przy zmianie
+const TYPE_COLON := 16.0
+const COLON_SIZE := 34  # dwukropek kroju jest ciężki – mniejszy, uniesiony na środek cyfr
+const COLON_UP := 6.0
+const TYPE_CAP := 0.71  # wysokość cyfr Special Elite / rozmiar fontu
+const TYPE_OUTLINE := 4  # obrys `ink` (2 px z każdej strony)
 const TIMER_SIZE := 40
 const TIMER_SHADOW := 3
 const DIGIT_CAP := 0.625  # wysokość cyfr Silkscreen / rozmiar fontu (5 z 8 pikseli kroju)
@@ -26,6 +36,7 @@ const MONO := preload("res://shaders/mono_locked.gdshader")
 var _glass: TextureRect
 var _anim: UiAnim
 var _timer: Label
+var _type: Control  # cyfry kroju maszynowego (dziecko Labela: bierze jego tekst, kolor i przygaszenie)
 var _state := &""
 var _mono: ShaderMaterial
 ## Slot czasu w układzie węzła (dla Z24 `−0:20` nad tabliczką).
@@ -71,6 +82,11 @@ func _init() -> void:
 	# Z22: tabliczka czasu = waluta Piasek – podpowiedź z samą nazwą
 	_timer.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(_timer)
+	_type = Control.new()
+	_type.name = "Typewriter"
+	_type.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_type.draw.connect(_draw_type)
+	_timer.add_child(_type)
 
 
 ## Wysokość cyfr (px) – obrys glifów, nie pudełko Labela.
@@ -158,6 +174,37 @@ func refresh() -> void:
 	_timer.position = _timer_pos() + Vector2(0, -2 if bump and _bump_t < 0.16 else 0)
 	_timer.modulate = Color.WHITE.darkened(PAUSED_DIM) if st == &"paused" else Color.WHITE
 	_timer.tooltip_text = tr("HUD_SAND")
+	_timer.self_modulate.a = 0.0 if typewriter else 1.0
+	_type.visible = typewriter
+	_type.queue_redraw()
+
+
+## Czas krojem maszynowym: każda cyfra na środku stałego pola, całość na środku tabliczki.
+func _draw_type() -> void:
+	var txt := _timer.text
+	var w := 0.0
+	for ch in txt:
+		w += TYPE_COLON if ch == ":" else TYPE_CELL
+	var base := timer_rect.position.y + roundf((timer_rect.size.y + TYPE_SIZE * TYPE_CAP) * 0.5)
+	base -= _timer_pos().y  # układ Labela; podskok przy zysku czasu niesie sam Label
+	var col := _timer.get_theme_color(&"font_color")
+	for layer in 3:  # cień, obrys, cyfra
+		var x := timer_rect.position.x - _timer.position.x + roundf((timer_rect.size.x - w) * 0.5)
+		for ch in txt:
+			var colon := ch == ":"
+			var cell := TYPE_COLON if colon else TYPE_CELL
+			var f := DocFont.REGULAR if colon else DocFont.BOLD
+			var fs := COLON_SIZE if colon else TYPE_SIZE
+			var adv := f.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			var at := Vector2(roundf(x + (cell - adv) * 0.5), base - (COLON_UP if colon else 0.0))
+			match layer:
+				0:
+					_type.draw_string(f, at + Vector2.ONE * TIMER_SHADOW, ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Pal.INK)
+				1:
+					_type.draw_string_outline(f, at, ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, TYPE_OUTLINE, Pal.INK)
+				2:
+					_type.draw_string(f, at, ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
+			x += cell
 
 
 ## Przesypywanie (taśma Animatora); bez taśmy – statyczna klepsydra.

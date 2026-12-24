@@ -26,6 +26,7 @@ void fragment() {
 	vec2 px = 1.0 / size_px;
 	vec2 p = UV * size_px;
 	vec2 d = vec2(n2(p / 30.0 + 11.0) + n2(p / 150.0 + 5.0), n2(p / 30.0 + 47.0) + n2(p / 150.0 + 23.0)) * 4.2;
+	d.x *= 0.35;  // w poziomie słabiej – kreski po obu stronach napisu mają zostać równe
 	vec2 uv = UV + d * px;
 	float m = texture(TEXTURE, uv).r;
 	float core = 0.0;  // rozmyta maska – środek kreski

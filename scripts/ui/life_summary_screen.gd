@@ -5,8 +5,9 @@
 # czas zlecenia nabijany od zera, liczniki (zabici, Maszyny), tytuł PREMIA
 # i wiersze `summary.scar_rows` (bez ikon, z kropkami), suma i pole pieczątki – odcisk Undevil Inc.
 # po wygranej, skreślenie po przegranej. Zlecenie porzucone: też skreślenie i liczniki, ale bez Udziałów i bez
-# oferty premii (autor 24.12.2026). Gdy oferta trwa, pieczątka czeka na jej koniec (SummaryGambleDrum). Pod drukiem
-# jeden przycisk (ArrowButton → `open_share_track`: Kurs udziałów, potem wybór Kręgu). Dane tylko z payloadu
+# oferty premii (autor 24.12.2026). Gdy oferta trwa, pieczątka czeka na jej koniec (SummaryGambleDrum). Druk ma całą
+# wysokość ekranu, a w jego stopce stoi jedyny przycisk z dopiskiem, dokąd prowadzi (ArrowButton →
+# `open_share_track`: Udziały, potem wybór Kręgu); do końca oferty przygaszony i nieczynny. Dane tylko z payloadu
 # `life_settled` (= GameAPI.last_summary) – nic nie liczy. Wejście: czerń → tło → druk → przycisk. Gdy nad
 # podsumowaniem stoi plansza odblokowania postaci, wejście czeka na jej zamknięcie. Klik / Enter / Esc / Spacja w
 # trakcie – od razu gotowy ekran; tak samo „Ogranicz ruch”. Na gotowym ekranie `ui_accept` = przycisk „dalej”.
@@ -17,8 +18,7 @@ const ART_WIN := &"summary_bg_win"
 const ART_FAIL := &"summary_bg_fail"
 const ART_FADE_S := 0.6
 const UI_FADE_S := 0.3
-const MARGIN := 32
-const SHEET_POS := Vector2(1080, 48)
+const SHEET_POS := Vector2(1080, 28)  # odstęp od góry i dołu jak druk Działu Umów
 const HEAD_ROW := Rect2(SummarySheet.TEXT_X, 23, SummarySheet.TEXT_W, 24)  # napisy na czerwonym pasku
 const TIME_CAP_Y := 83.0  # linie pisma (dół liter)
 const TIME_Y := 139.0
@@ -28,18 +28,20 @@ const STAMP_PAD := 10.0
 ## (`--fail-stamp=`): `none` – puste, `void` – pole przekreślone piórem i podpis maszynowy.
 const FAIL_STAMPS: Array[StringName] = [&"none", &"torn", &"void"]
 const VOID_STROKES := &"report_void_strokes"
-const VOID_BASE_Y := 809.0  # linia podpisu, nad dolną kreską pola
+const VOID_BASE_Y := 861.0  # linia podpisu, nad dolną kreską pola
 const STATS_ICON := Rect2(0, 168, 46, 50)  # ikona licznika
 const STATS_NUM_Y := 193.0
 const STATS_CAP_Y := 221.0
 const STATS_GAP := 10.0
 const BONUS_Y := 286.0  # tytuł PREMIA nad kreską druku
 const RULE_Y := 340.0  # wiersze premii: pierwszy i co RULE_H
-const RULE_H := 28.0
+const RULE_H := 32.0
 const ROWS_MAX := 6  # tyle wierszy co drugą linijkę; więcej – co linijkę
-const TOTAL := Rect2(SummarySheet.TEXT_X, 672, 400, 146)
-const TOTAL_CAP_Y := 706.0
-const TOTAL_Y := 782.0
+const TOTAL_CAP_Y := 758.0
+const TOTAL_Y := 834.0
+const NEXT_MID := Vector2(718, 947)  # środek przycisku „dalej” w stopce
+const NEXT_GAP := 18.0  # od dopisku
+const NEXT_WAIT_A := 0.35  # przycisk, gdy premia czeka na decyzję
 ## Pismo: rozmiar, gruby odcisk
 const T_TITLE := [44, false]
 const T_LABEL := [26, true]
@@ -125,7 +127,6 @@ func _ready() -> void:
 	_build_sheet(page)
 	_banner = ScreenBanner.attach(page, _banner_key())
 	_banner.modulate.a = 0.0
-	_build_next(page)
 	EventBus.screen_closed.connect(func(_p: Dictionary) -> void: _try_enter.call_deferred())
 	_try_enter()
 	ScreenFit.attach(page)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
@@ -174,6 +175,7 @@ func _on_report_done() -> void:
 	_done = true
 	if _gamble != null and _gamble.pending():
 		_gamble.open()
+		create_tween().tween_property(_next_btn, "modulate:a", NEXT_WAIT_A, UI_FADE_S)
 		return
 	_show_next()
 
@@ -236,6 +238,7 @@ func _build_sheet(page: Control) -> void:
 	for i in rows.size():
 		_row(RULE_Y + RULE_H * (first + i * step), rows[i], minf(SLOT_ROW_MAX_S, SLOT_ROWS_S / rows.size()))
 	_total()
+	_build_next()
 	if drum:
 		_use_gamble(SummaryGambleDrum.new(_offer(), _decider(), self, _sheet,
 			&"undevil_stamp" if _won() else &"stamp_denied"))
@@ -479,15 +482,17 @@ func _write_off() -> void:
 
 # --- przycisk „dalej” ---
 
-func _build_next(page: Control) -> void:
+## W stopce druku, po lewej dopisek pismem maszynowym.
+func _build_next() -> void:
 	_next_btn = ArrowButton.forward()
 	_next_btn.focus_mode = Control.FOCUS_NONE  # jedyny przycisk – `ui_accept` obsługuje ekran
 	_next_btn.pressed.connect(func() -> void: GameAPI.decide({"id": "open_share_track"}))
-	_next_btn.position = Vector2(1920 - MARGIN, 1080 - MARGIN) - _next_btn.size
+	_next_btn.position = (NEXT_MID - _next_btn.size * 0.5).round()
 	_next_btn.modulate.a = 0.0  # niewidoczny, ale na miejscu
 	_next_btn.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ScreenFit.mark(_next_btn, &"end", &"end")
-	page.add_child(_next_btn)
+	_sheet.body().add_child(_next_btn)
+	_sheet.type([_typed(tr("UI_SUMMARY_NEXT"), T_ROW, _next_btn.position.x - NEXT_GAP, NEXT_MID.y + 9.0, Pal.SCAB_DEEP,
+		true)], SLOT_CAP_S)
 
 
 # --- wejście: pominięcie animacji; gotowy ekran: dalej ---

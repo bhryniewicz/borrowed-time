@@ -3,9 +3,13 @@
 # wypadają tak jak w `--script`.
 # `--script=win,win,lose` – wyniki kolejnych prób (po ostatniej wygranej bierze; puste = bierze pierwszy kryształ);
 # `--start=quartz|garnet|amethyst|onyx|opal`, `--amount=n`; `--still=n` – po n-tym losowaniu wskazuje klawisz i kończy;
+# `--panel=KATALOG` – sam prawy panel, klatki 519×1080 do KATALOGU (bez --write-movie, z `--fixed-fps 60`): obie
+# tabliczki pod kursorem, wygrana, porażka;
 # `--keys` – sama plansza stanów klawiszy ×3 (zwykły, wskazany, wciśnięty, zablokowany);
 # `--tip=take|more` – przy `--still` wskazuje ten klawisz i czeka na dymek; `--long` – film: drugie naczynie dochodzi
 # na oczach gracza;
+# `--want=opal` – taki kryształ wypada w pierwszej próbie (Opal sam leci do magazynu);
+# `--tour` – przy pierwszym wyborze kursor zatrzymuje się na obu tabliczkach;
 # `--locale=pl|en`, `--motion=reduced`.
 extends Node
 
@@ -14,7 +18,7 @@ const THINK_S := 0.8
 const MOVE_S := 0.45
 const LOOK_S := 0.8  # chwila Piwnicy przed wejściem w zakładkę
 const TAIL_S := 1.6
-const SHEET_K := 3.0
+const SHEET_K := 3.0  # px na piksel; wiersz 360 px
 const RUSH_S := 3.5
 const TIP_S := 1.6
 const RUSH_FROM := 0.6
@@ -24,6 +28,10 @@ var _start := &"quartz"
 var _amount := 1
 var _still := 0
 var _tip := "more"
+var _tour := false
+var _vp: SubViewport
+var _shots := 0
+var _want := &""
 var _rush := false  # naczynie dochodzi w RUSH_S od RUSH_FROM pozostałego czasu
 var _tries := 0
 var _flow: AlembicDistillFlow
@@ -35,6 +43,10 @@ func _ready() -> void:
 	if "--keys" in OS.get_cmdline_user_args():
 		_sheet()
 		return
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--panel="):
+			_panel_only.call_deferred(a.trim_prefix("--panel="))
+			return
 	for a in OS.get_cmdline_user_args():
 		var v := a.get_slice("=", 1)
 		match a.get_slice("=", 0):
@@ -52,6 +64,10 @@ func _ready() -> void:
 				_still = int(v)
 			"--tip":
 				_tip = v
+			"--want":
+				_want = StringName(v)
+			"--tour":
+				_tour = true
 			"--long":
 				_rush = true
 	Settings.persist = false
@@ -110,7 +126,7 @@ func _arrange(_p: Dictionary) -> void:
 		rng.seed = s
 		AlembicDistill.roll_next(c)
 		var from := rng.state
-		if _fits(c):
+		if (_want == &"" or c.next_result == _want) and _fits(c):
 			rng.state = from
 			return
 	push_error("alembic_distill_probe: brak ziarna dla %s" % _script)
@@ -139,6 +155,10 @@ func _choose() -> void:
 		get_tree().quit()
 		return
 	await _wait(THINK_S)
+	if _tour and _tries == 1:
+		for id: String in ["take", "more"]:
+			await _go(_flow.keys().key(id).get_global_rect().get_center() + Vector2(22, 34), false)
+			await _wait(TIP_S)
 	var pad := _flow.keys().key("more" if _tries <= _script.size() else "take")
 	if _rush:  # najpierw chwila na dymek
 		await _go(pad.get_global_rect().get_center() + Vector2(30, 12), false)
@@ -146,16 +166,59 @@ func _choose() -> void:
 	await _go(pad.get_global_rect().get_center() + Vector2(30, 12), true)
 
 
+## Obraz kasety: mały SubViewport zamiast całego ekranu – film panelu powstaje wielokrotnie szybciej.
+func _panel_only(dir: String) -> void:
+	Settings.persist = false
+	Save.enabled = false
+	GameAPI.start_life({"seed": 1})
+	Run.sand_ticks = DB.balance.s_to_ticks(900.0)
+	var side := SidePanelJ4.new()
+	side.size = Vector2(519, 1080)
+	_vp = SubViewport.new()
+	_vp.size = Vector2i(519, 1080)
+	_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(_vp)
+	_vp.add_child(side)
+	RenderingServer.frame_post_draw.connect(func() -> void:
+		_vp.get_texture().get_image().save_jpg("%s/f%05d.jpg" % [dir, _shots], 0.96)
+		_shots += 1)
+	var pool: Array[String] = ["quartz", "garnet", "onyx", "opal", "amethyst"]
+	var p := AlembicDistillPanel.attach(side, pool, ReelBonusFrames.new())
+	_at = Vector2(430, 980)
+	_make_cursor()
+	p.drum.fill(0)
+	p.open()
+	await p.opened
+	for step: String in ["garnet", "amethyst", ""]:
+		p.drum.spin.call_deferred(step)
+		await p.drum.landed
+		p.flash(Pal.GRACE if step != "" else Pal.ALARM)
+		if step == "":
+			p.drum.light(0.22)
+			break
+		await _wait(1.0)
+		p.keys.open()
+		for id: String in ["take", "more"] if step == "garnet" else ["more"]:
+			await _go(p.keys.key(id).get_global_rect().get_center() + Vector2(22, 34), false)
+			await _wait(TIP_S if step == "garnet" else 0.3)
+		await _go(_at, true)
+		await p.keys.chosen
+		p.drum.fill(2)
+	await _wait(TAIL_S)
+	get_tree().quit()
+
+
 func _sheet() -> void:
 	RenderingServer.set_default_clear_color(Pal.VOID)
 	for i in 4:
 		var row := AlembicDistillKeys.new()
+		row.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		row.scale = Vector2.ONE * SHEET_K
-		row.position = Vector2(1080, 135 + 270 * i) - Vector2(0, AlembicDistillKeys.KEY_AT[0].y * SHEET_K)
-		row.position.x -= AlembicDistillKeys.KEY_AT[0].x * SHEET_K
+		row.position = Vector2(280 + 940 * (i / 2), 260 + 460 * (i % 2)) - AlembicDistillKeys.KEY_AT[0] * SHEET_K
 		add_child(row)
 		for id: String in AlembicDistillKeys.IDS:
 			var pad := row.key(id)
+			pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			pad.on = i < 3
 			pad.lit = i == 1 or i == 2
 			if i == 2:
@@ -174,7 +237,7 @@ func _on_finished(result: String) -> void:
 func _make_cursor() -> void:
 	var l := CanvasLayer.new()
 	l.layer = 100
-	add_child(l)
+	(_vp if _vp != null else self as Node).add_child(l)
 	_cursor = Control.new()
 	_cursor.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_cursor.position = _at
@@ -198,7 +261,7 @@ func _go(to: Vector2, click: bool) -> void:
 		var m := InputEventMouseMotion.new()
 		m.position = _at
 		m.global_position = _at
-		Input.parse_input_event(m)
+		_send(m)
 		await get_tree().process_frame
 	if not click:
 		return
@@ -209,6 +272,13 @@ func _go(to: Vector2, click: bool) -> void:
 		e.position = _at
 		e.global_position = _at
 		e.pressed = down
+		_send(e)
+
+
+func _send(e: InputEvent) -> void:
+	if _vp != null:
+		_vp.push_input(e)
+	else:
 		Input.parse_input_event(e)
 
 

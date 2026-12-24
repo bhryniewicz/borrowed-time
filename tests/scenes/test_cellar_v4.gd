@@ -244,6 +244,19 @@ func test_cellar_has_no_demon_and_no_stats_tip() -> void:
 	assert_eq(niche.tooltip_text, "", "bez dymka ze statystykami przy bębnach")
 
 
+## Autor 24.12.2026: bieg bez perków = pusty dół ekranu; zostaje sama teczka przedmiotów.
+func test_cellar_start_without_perks_shows_no_tiles() -> void:
+	Save.enabled = false
+	GameAPI.start_life({"seed": 3})
+	var cellar := (load(CELLAR) as PackedScene).instantiate() as Control
+	add_child_autofree(cellar)
+	await wait_process_frames(3)
+	var strip := cellar.find_children("*", "PerkStrip", true, false)[0] as PerkStrip
+	assert_eq(Run.perks.size(), 0)
+	assert_eq(strip.tiles().size(), 0, "0 kamieni perków")
+	assert_true((cellar.find_children("*", "GearFolder", true, false)[0] as Control).visible, "teczka zostaje")
+
+
 func test_panel_tabs_three_stone_buttons() -> void:
 	Save.enabled = false
 	GameAPI.start_life({"seed": 3})
@@ -599,6 +612,16 @@ func test_panel_tabs_active_state() -> void:
 	assert_true(tabs.button(&"machines").active)
 	assert_false(tabs.button(&"shop").active, "poprzednia zakładka traci stan aktywny")
 	assert_true(tabs.button(&"shop").dimmed)
+	# 24.12.2026 (autor): „czeka coś nowego” nie może wyglądać jak otwarta – znacznik w rogu, ikona bez koloru
+	tabs.set_process(false)
+	for id: StringName in [&"machines", &"shop"]:
+		tabs.button(id).fresh = true
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_true((tabs.button(&"shop").get_node(^"Stud") as Control).visible, "czeka – znacznik")
+	assert_false((tabs.button(&"machines").get_node(^"Stud") as Control).visible, "otwarta – bez znacznika")
+	assert_eq(tabs.button(&"shop").icon_id(false), &"panel_tab_shop_stone", "czeka – szara ikona jak w spoczynku")
+	tabs.set_process(true)
 	tabs.button(&"machines").pressed.emit()  # klik w aktywną – zamyka
 	assert_eq(tabs.open_tab, &"", "klik w aktywną zakładkę ją zamyka")
 	for t: Array in PanelTabs.TABS:

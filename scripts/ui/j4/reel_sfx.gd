@@ -9,6 +9,7 @@ class_name ReelSfx
 extends Node
 
 const POOL := 6
+const SND_BONUS_LINE := "reel_bonus_tease_3"  # linia symbolu bonusu domknięta
 
 var _players: Array[AudioStreamPlayer] = []
 var _next := 0
@@ -39,13 +40,22 @@ static func entry(id: String) -> Variant:
 	return sounds.get(id, null) if set_id == "" else sounds.get("%s_%s" % [id, set_id], sounds.get(id, null))
 
 
-## Stopień zapowiedzi bonusu po zatrzymaniu bębna `col`: tyle kolejnych bębnów od lewej ma symbol `sym`
-## (0 – ten bęben go nie ma albo któryś wcześniejszy go nie miał). Siatka wierszami, `cols` bębnów.
-static func tease_level(grid: Array, col: int, cols: int, sym: String) -> int:
-	for c in (col + 1 if sym != "" and cols > 0 else 0):
-		if not range(c, grid.size(), cols).any(func(i: int) -> bool: return str(grid[i]) == sym):
-			return 0
-	return col + 1 if sym != "" and cols > 0 else 0
+## Bęben, którego zatrzymanie domyka linię symbolu bonusu (dźwięk zapowiedzi gra tylko wtedy – autor 24.12.2026);
+## −1 = nie ma linii. Linię podaje logika: `bonus_triggered`, `trigger_sym` i `wins` z reels_spun. Nic wcześniej nie
+## gra, więc dźwięk nie zdradza wyniku. Cofnij bęben: pozostałe bębny stoją – zawsze cofany.
+static func bonus_line_stop(payload: Dictionary, cols: int) -> int:
+	if not bool(payload.get("bonus_triggered", false)) or cols <= 0:
+		return -1
+	if bool(payload.get("respin", false)):
+		return int(payload.get("respin_reel", -1))
+	var out := -1
+	for w: Dictionary in payload.get("wins", []):
+		if int(w.get("line", -1)) >= 0 and str(w.get("sym", "")) == str(payload.get("trigger_sym", "")):
+			var last := -1
+			for i: int in w["cells"]:
+				last = maxi(last, i % cols)
+			out = last if out < 0 else mini(out, last)
+	return out
 
 
 ## Gra dźwięk `id` od `from_s` sekundy pliku; `pitch` i `gain_db` – odchyłka od wpisu (tyknięcia ReelNearMiss).

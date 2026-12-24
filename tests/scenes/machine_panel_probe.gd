@@ -1,5 +1,5 @@
 # Sonda PANELU STOJĄCEJ MASZYNY (Grafik 27.12.2026): prawdziwa gra (main.tscn) i prawdziwa mysz – dwuklik Maszyny na
-# posadzce (albo --tab: zębatka → spis → klik) → panel. Bez zapisu Meta, bez samouczka.
+# posadzce (albo --tab: zębatka → spis → karteczka „stoi: n”) → panel. Bez zapisu Meta, bez samouczka.
 # Użycie: godot --path . res://tests/scenes/machine_panel_probe.tscn --write-movie <out> --fixed-fps 5|30|60 \
 #   --quit-after N -- [opcje]
 #   --machine=<id>  Maszyna (domyślnie iron_maiden; stoi), --stand=a,b – dodatkowe stojące Maszyny
@@ -10,7 +10,8 @@
 #   --point=<węzeł> kursor nad węzłem karty (Next, Prev, Back, Field, Yes, No), --held=1 – wciśnięty
 #   --ask=1         pytanie o rozbiórkę, --arrows=top – strzałki nad Maszyną (tylko porównanie)
 #   --film=1        całość: wejście → oprawa → zasobnik → kryształ → zajęta oprawa → sąsiednia → kryształ → wyjście
-#   --tour=1        wejście → strzałka w prawo ×3 → w lewo → rozbiórka z pytaniem → karta ze spisu → powrót
+#   --tour=1        wejście → strzałka w prawo → powrót do Piwnicy → karta z posadzki → rozbiórka → Piwnica
+#                   (klatki kroków w dzienniku: PROBE_AT)
 #   --shot=<png>    zapis ostatniej klatki i koniec (bez --write-movie, z --fixed-fps)
 #   --locale=pl|en, --motion=reduced
 extends Node
@@ -97,7 +98,10 @@ func _run() -> void:
 		var id := StringName(str(_o["machine"]))
 		_screen().pick((DB.machine(id) as MachineDef).family)
 		await _wait(0.6)
-		await _go(_screen().machine_rect(id).get_center())
+		for i in 2:  # najechany druk się unosi – kursor poprawia się na karteczkę
+			await _go((_screen().slot(id).get(&"_tag") as Control).get_global_rect().get_center())
+			await _wait(0.3)
+		_mark("spis")
 		await _click()
 	else:
 		await _open_from_floor()
@@ -176,32 +180,30 @@ func _node(id: String) -> Control:
 
 
 func _play_tour() -> void:
-	await _wait(0.8)
-	for i in 3:
-		await _press_node("Next")
-		await _wait(1.3)
-	await _press_node("Prev")
-	await _wait(1.4)
-	await _press_node("Field")
-	await _wait(1.4)
-	await _press_node("Yes")
-	await _wait(1.8)
-	var left := Array(_list("stand")).filter(func(s: String) -> bool: return _inst(s) >= 0)
-	var id := StringName(str(left[0]))
-	if (DB.machine(id) as MachineDef).family != _screen()._family:
-		_screen().pick((DB.machine(id) as MachineDef).family)
-		await _wait(0.8)
-	for i in 2:  # najechany druk się unosi – kursor poprawia się na karteczkę
-		await _go((_screen().slot(id).get(&"_tag") as Control).get_global_rect().get_center())
-		await _wait(0.3)
-	await _click()
-	await _wait(2.6)
+	await _press_node("Next")
+	await _wait(1.3)
+	_mark("karta")
 	await _press_node("Back")
-	await _wait(1.2)
-	await _key(KEY_ESCAPE)
-	await _wait(1.4)
+	_mark("powrot")
+	await _wait(1.8)
+	_mark("piwnica")
+	await _open_from_floor()
+	await _wait(2.2)
+	await _press_node("Field")
+	await _wait(0.8)
+	_mark("pytanie")
+	await _press_node("Yes")
+	_mark("tak")
+	await _wait(2.4)
+	_mark("piwnica po rozbiorce")
 	print("PROBE_PANEL ", _state())
 	get_tree().quit()
+
+
+func _mark(what: String) -> void:
+	var tabs := find_children("*", "PanelTabs", true, false)[0] as PanelTabs
+	print("PROBE_AT %d %s | zakladka '%s', pauzy %s" % [Engine.get_frames_drawn(), what, tabs.open_tab,
+		Hourglass.pause_reasons()])
 
 
 ## Kolejne klatki przejścia (30 na sekundę przy --fixed-fps 30).

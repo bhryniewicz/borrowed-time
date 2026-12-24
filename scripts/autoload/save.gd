@@ -214,6 +214,8 @@ func apply_run_dict(d: Dictionary) -> String:
 	for name: Variant in systems:
 		if roots.has(str(name)):
 			codec.decode_fields(roots[str(name)], systems[name])
+	if not systems.has("phase"):
+		Run.phase.active = false  # zapis sprzed petli pietra gra dalej po staremu, takze przy wlaczonej fladze
 	codec.finish()
 	Rng.restore(d.get("rng", {}))
 	EventBus.unmute()

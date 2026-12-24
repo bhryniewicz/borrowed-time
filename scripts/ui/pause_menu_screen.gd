@@ -7,8 +7,10 @@
 # Ikona menu w rogu zostaje na swoim miejscu w stanie „otwarte”.
 # Wejście 0,25 s: zanik, sztandar i pozycje zjeżdżają na miejsce; wyjście: duch gaśnie i zsuwa się o 8 px (0,12 s);
 # „Ogranicz ruch” – tylko zanik.
-# Pozycje: RESUME (`resume`), SETTINGS (ekran ustawień), SAVE · MAIN MENU (`main_menu` – zablokowane z `why_disabled`
-# przy otwartej decyzji, dopisek pod listą), QUIT (`quit`; przy zablokowanym zapisie – dopisek o autozapisie).
+# Pozycje: RESUME (`resume`), SETTINGS (ekran ustawień), ABANDON JOB (`abandon_run` – najpierw druk AbandonForm jak w
+# menu głównym; pozycje znikają, powrót z druku je przywraca, stempel kończy zlecenie – od razu wybór postaci),
+# SAVE · MAIN MENU (`main_menu` – zablokowane z `why_disabled` przy otwartej decyzji, dopisek pod
+# listą), QUIT (`quit`; przy zablokowanym zapisie – dopisek o autozapisie).
 # Klik w ikonę albo poza środkową kolumną = RESUME.
 class_name PauseMenuScreen
 extends Control
@@ -27,6 +29,7 @@ const Z_TOP := 2
 const ITEMS := [
 	[&"resume", "UI_PAUSE_RESUME"],
 	[&"settings", "UI_MENU_SETTINGS"],
+	[&"abandon_run", "UI_PAUSE_ABANDON"],
 	[&"main_menu", "UI_PAUSE_MAIN_MENU"],
 	[&"quit", "UI_MENU_QUIT"],
 ]
@@ -36,6 +39,7 @@ var _plate: Control  # sztandar + lista, środek ekranu
 var _banner: ScreenBannerCenter
 var _col: VBoxContainer
 var _rows: Array[Button] = []
+var _confirm: AbandonForm
 var _t := 0.0  # postęp wejścia 0…1
 var _home := Vector2.ZERO  # docelowa pozycja płyty
 
@@ -90,19 +94,23 @@ func _rebuild() -> void:
 		else:
 			MenuBits.sync(row, MenuBits.find(id))
 			row.tooltip_text = ""  # powód blokady stoi pod listą, dymek zasłaniał WYJDŹ
-			row.pressed.connect(func() -> void:
+			row.pressed.connect(_show_confirm if id == &"abandon_run" else func() -> void:
 				var act := MenuBits.find(id)
 				if not act.is_empty() and bool(act.get("enabled", false)):
 					GameAPI.decide({"id": id, "params": act.get("params", {})}))
 		_col.add_child(row)
 		_rows.append(row)
 	var can_save := bool(menu.get("can_save", false))
-	if not can_save:
+	var notes: Array[String] = []  # ten sam powód przy dwóch pozycjach – raz
+	for t: String in [MenuBits.why_text(MenuBits.find(&"abandon_run")),
+			"" if can_save else MenuBits.why_text(MenuBits.find(&"main_menu")),
+			"" if can_save else tr("UI_PAUSE_QUIT_AUTOSAVE")]:
+		if t != "" and not notes.has(t):
+			notes.append(t)
+	if not notes.is_empty():
 		var gap := Control.new()  # podwójny odstęp nad dopiskiem
 		_col.add_child(gap)
-		for t: String in [MenuBits.why_text(MenuBits.find(&"main_menu")), tr("UI_PAUSE_QUIT_AUTOSAVE")]:
-			if t == "":
-				continue
+		for t in notes:
 			var n := MenuBits.body(t)
 			n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			n.custom_minimum_size = Vector2(COL_W, 0)
@@ -110,7 +118,8 @@ func _rebuild() -> void:
 	for i in _rows.size():  # góra/dół w kółko
 		_rows[i].focus_neighbor_top = _rows[i].get_path_to(_rows[(i - 1 + _rows.size()) % _rows.size()])
 		_rows[i].focus_neighbor_bottom = _rows[i].get_path_to(_rows[(i + 1) % _rows.size()])
-	_rows[clampi(had, 0, _rows.size() - 1)].grab_focus.call_deferred()
+	if _confirm == null:
+		_rows[clampi(had, 0, _rows.size() - 1)].grab_focus.call_deferred()
 	_layout.call_deferred()
 
 
@@ -143,7 +152,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
-	var top := _is_top()
+	var top := _is_top() and _confirm == null
 	if _plate != null and _plate.visible != top:  # Ustawienia mają własny sztandar i napisy – te znikają
 		_plate.visible = top
 		if top:
@@ -184,6 +193,32 @@ func _gui_input(event: InputEvent) -> void:
 	# klik w ikonę albo w przyciemnienie poza kolumną = RESUME (ta sama akcja co Esc)
 	if not _plate.get_rect().has_point(mb.position):
 		resume()
+
+
+## Druk porzucenia nad pauzą – ten sam co w menu głównym; sztandar i pozycje znikają na ten czas.
+func _show_confirm() -> void:
+	var a := MenuBits.find(&"abandon_run")
+	if _confirm != null or a.is_empty() or not bool(a.get("enabled", false)):
+		return
+	_plate.visible = false
+	_confirm = AbandonForm.ask(self)
+	_confirm.answered.connect(_on_confirm)
+
+
+## Po podbiciu ekran pauzy zdejmuje main.gd (od razu wybór postaci); powrót albo odmowa logiki – pozycje wracają.
+func _on_confirm(yes: bool) -> void:
+	if yes and _abandon():
+		return
+	if yes:
+		_confirm.queue_free()
+	_confirm = null
+	_plate.visible = true
+	(_col.get_node(^"AbandonRun") as Control).grab_focus()
+
+
+func _abandon() -> bool:
+	var a := MenuBits.find(&"abandon_run")
+	return bool(GameAPI.decide({"id": "abandon_run", "params": a.get("params", {})}).get("ok", false))
 
 
 func resume() -> void:

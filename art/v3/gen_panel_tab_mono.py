@@ -24,7 +24,8 @@ OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "assets/ui/side_panel/v
 TOK = {t["name"]: t["value"] for t in json.loads((ROOT / "assets/palette/tokens.json").read_text())["color"]["tokens"]}
 W, H = 64, 72  # płótno (px ekranu)
 PX = 1  # piksel siatki rysunku na płótnie
-BOX = (62, 66)  # największy prostokąt znaku z obrysem
+BOX = {"": (62, 66), "shop": (50, 56)}  # największy prostokąt znaku z obrysem; worek (pełna bryła) mniejszy –
+# 24.12.2026 autor: „worek pomniejszony, skalą podobny do poprzednich”; pole ma być bliskie zębatce i butelce
 # id: arkusz, wiersze, kolumny, komórka (od 0), percentyle progów cień / ton / światło / blik
 ICONS = {
     "machines": ("staff_tabs_wzorzec.png", 2, 5, (1, 0), (10, 38, 86)),
@@ -76,10 +77,10 @@ def classes(sheet: str, rows: int, cols: int, cell: tuple, pct: tuple) -> np.nda
     return c[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
 
 
-def grid(c: np.ndarray) -> np.ndarray:
+def grid(c: np.ndarray, box: tuple) -> np.ndarray:
     """Zejście do siatki PX z głosowaniem, obrys zewnętrzny, wyśrodkowanie na płótnie W/PX × H/PX."""
     gw, gh = W // PX, H // PX
-    k = min((BOX[0] / PX - 2) / c.shape[1], (BOX[1] / PX - 2) / c.shape[0])
+    k = min((box[0] / PX - 2) / c.shape[1], (box[1] / PX - 2) / c.shape[0])
     tw, th = max(1, round(c.shape[1] * k)), max(1, round(c.shape[0] * k))
     votes = np.stack([np.asarray(Image.fromarray((c == i).astype(np.float32)).resize((tw, th), Image.BOX))
                       for i in range(6)])
@@ -121,13 +122,13 @@ SPARKS = [(5, 5, 3), (11, 28, 2), (22, 13, 1), (26, 18, 1), (28, 13, 1)]  # iskr
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for name, spec in ICONS.items():
-        g = grid(classes(*spec))
+        g = grid(classes(*spec), BOX.get(name, BOX[""]))
         for st in STATES:
             paint(g, st, False).save(OUT / f"tab-{name}{st}.png")
             if name == "alembic" and st != "-off":
                 paint(g, st, True).save(OUT / f"tab-{name}-ready{st}.png")
         ys, xs = np.nonzero(g)
-        print(name, "środek ciężkości x", round((xs.mean() + 0.5) * PX, 1), "znak", (xs.max() - xs.min() + 1) * PX, "×", (ys.max() - ys.min() + 1) * PX, "px")
+        print(name, "środek ciężkości x", round((xs.mean() + 0.5) * PX, 1), "znak", (xs.max() - xs.min() + 1) * PX, "×", (ys.max() - ys.min() + 1) * PX, "px, pole", int((g > 0).sum()))
 
 
 if __name__ == "__main__":

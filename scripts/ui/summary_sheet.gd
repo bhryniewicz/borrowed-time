@@ -12,11 +12,13 @@ signal finished
 
 const ART := &"form_report"
 const ART_FAIL := &"form_report_fail"
-const SIZE := Vector2(800, 866)
+const SIZE := Vector2(800, 1032)
 const BAND_X := 28.0  # pasek i kreski na papierze: 28…778 (gen_summary_art.py)
 const TEXT_X := 36.0
 const TEXT_W := 734.0
-const FIELD := Rect2(478, 672, 300, 146)  # przerywane pole pieczątki (gen_summary_art.py: STAMP)
+const FIELD := Rect2(478, 724, 300, 146)  # przerywane pole pieczątki (gen_summary_art.py: STAMP)
+## Czysty papier w miejscu tego pola (gen_summary_art.py: `*_blank`)
+const BLANK := Rect2(470, 716, 316, 162)
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
 const SLIDE_S := 0.38
@@ -32,6 +34,7 @@ var _t := 0.0
 var _next_at := SLIDE_S  # chwila następnego elementu
 var _playing := false
 var _body: Control
+var _blank: Control  # zakrywa pole pieczątki
 var _writer := SummaryTypewriter.new()
 var _marks: Array[Dictionary] = []  # {node, at} – ikony
 var _counts: Array[Dictionary] = []  # {label, value, format, at, dur}
@@ -59,11 +62,20 @@ func _init(won := true) -> void:
 		paper.draw_texture_rect(tex, Rect2(SHADOW, SIZE), false, Color(Pal.VOID, SHADOW_A))
 		paper.draw_texture_rect(tex, Rect2(Vector2.ZERO, SIZE), false))
 	_body.add_child(paper)
+	var blank := StringName("%s_blank" % (ART if won else ART_FAIL))
+	_blank = LevelPaper.art(UiAssets.texture(blank, Vector2i(BLANK.size)), BLANK)
+	_blank.visible = false
+	_body.add_child(_blank)
 
 
 ## Kartka z treścią (px druku).
 func body() -> Control:
 	return _body
+
+
+## Przerywane pole pieczątki; bez niego jest w tym miejscu czysty papier (pola wyboru premii).
+func show_field(on: bool) -> void:
+	_blank.visible = not on
 
 
 ## Etykiety (już na kartce) piszą się jedna po drugiej przez `slot_s`; potem rusza następny element.

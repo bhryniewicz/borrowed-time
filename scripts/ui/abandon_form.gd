@@ -1,8 +1,9 @@
 # AbandonForm – druk „Zerwanie zlecenia” (REZYGNACJA R-1): potwierdzenie porzucenia zapisanego zlecenia, arkusz z tej
 # samej rodziny co druk działu umów (CreditHourForm): papier `form_abandon` (art/v3/gen_abandon_form.py), tekst pismem
-# maszynowym (DocFont). Z lewej jedno zdanie skutku na linijkach, z prawej puste pole stempla, bez napisu (autor
-# 24.12.2026). Klik w pole = stempel porzucenia (`stamp_abandoned`); odcisk zostaje i dopiero wtedy idzie odpowiedź.
-# Powrót: okrągła strzałka w rogu jak na innych ekranach menu (fokus na start) albo Esc.
+# maszynowym (DocFont). Z lewej jedno zdanie skutku na linijkach, z prawej pole stempla z bladym napisem PORZUĆ ZLECENIE
+# (jak ZBUDUJ na drukach Maszyn). Klik w pole = stempel porzucenia (`stamp_abandoned`); odcisk zostaje i dopiero
+# wtedy idzie odpowiedź.
+# Powrót: okrągła strzałka w rogu jak na innych ekranach menu (fokus na start), klik poza drukiem albo Esc.
 # „Ogranicz ruch” – druk i odcisk od razu, bez stempla i drgań. Nic nie liczy i nie woła GameAPI.
 #   AbandonForm.ask(self) → sygnał `answered(yes)`. Powrót zdejmuje druk; po „tak” druk zostaje
 #   pod następnym ekranem (woła go wołający; gdy start się nie uda – niech go zwolni).
@@ -32,6 +33,8 @@ const STAMP_DEG := -5.0
 const TOOL := Vector2(190, 261)
 const TOOL_FOOT := 28.0
 const TOOL_FALL := 230.0
+const HINT_PX := 24
+const HINT_MIN_PX := 16
 const REST_S := 0.45  # odcisk widać, zanim druk odpowie
 
 var back: ArrowButton
@@ -64,6 +67,8 @@ func _build() -> void:
 	_sheet.position = _home()
 	_sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_plate.add_child(_sheet)
+	if not _dim.gui_input.is_connected(_on_outside):
+		_dim.gui_input.connect(_on_outside)
 	var tex := UiAssets.texture(ART, Vector2i(SIZE))
 	var shade := LevelPaper.art(tex, Rect2(SHADOW, SIZE))
 	shade.self_modulate = Color(Pal.VOID, SHADOW_A)
@@ -95,7 +100,7 @@ func _band(s: String, align: HorizontalAlignment) -> void:
 
 ## Zdanie skutku: każdy wiersz stoi na swojej linijce nadruku.
 func _build_body() -> void:
-	var l := LevelPaper.body(tr("UI_MENU_ABANDON_BODY"), Pal.VOID, Rect2())
+	var l := LevelPaper.body(tr("UI_MENU_ABANDON_BODY").replace(". ", ".\n"), Pal.VOID, Rect2())
 	var row := DocFont.apply(l, BODY_PX).get_height(BODY_PX)
 	l.add_theme_constant_override(&"line_spacing", roundi(LINE_H - row))
 	l.position = Vector2(TEXT_X, roundf(LINE_Y + 1.0 + (LINE_H - row) * 0.5))
@@ -122,6 +127,15 @@ func _go_back() -> void:
 	AudioHub.play("ui_back")
 	queue_free()
 	answered.emit(false)
+
+
+## Klik w przyciemnienie obok papieru = powrót.
+func _on_outside(e: InputEvent) -> void:
+	var mb := e as InputEventMouseButton
+	if mb == null or not mb.pressed or mb.button_index != MOUSE_BUTTON_LEFT:
+		return
+	if not _sheet.get_global_rect().has_point(_dim.get_global_transform() * mb.position):
+		_go_back()
 
 
 func _abandon() -> void:
@@ -204,8 +218,8 @@ func _apply_stamp() -> void:
 	_tool.modulate.a = a
 
 
-## Puste pole stempla (przerywana ramka jest nadrukiem papieru). Wskazane (mysz albo fokus z klawiatury) – grubsza
-## ramka jak na arkuszach wyboru (SurvivorForm.draw_field); odcisku nie zapowiada.
+## Pole stempla (przerywana ramka jest nadrukiem papieru): blady napis, co się tu podbija. Wskazane (mysz albo fokus
+## z klawiatury) – grubsza ramka jak na arkuszach wyboru (SurvivorForm.draw_field) i ciemny napis; od podbicia puste.
 class Seal:
 	extends Control
 
@@ -244,5 +258,17 @@ class Seal:
 		pressed.emit()
 
 	func _draw() -> void:
+		if locked:
+			return
 		if lit():
 			SurvivorForm.draw_field(self)
+		var f := DocFont.BOLD
+		var s := tr("UI_PAUSE_ABANDON")
+		var px := HINT_PX
+		while px > HINT_MIN_PX and _text_w(f, s, px) > size.x - 24.0:
+			px -= 1
+		var at := Vector2((size.x - _text_w(f, s, px)) * 0.5, (size.y + f.get_ascent(px) - f.get_descent(px)) * 0.5)
+		draw_string(f, at.round(), s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Pal.BLOOD if lit() else Pal.FLESH_DARK)
+
+	static func _text_w(f: Font, s: String, px: int) -> float:
+		return f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x

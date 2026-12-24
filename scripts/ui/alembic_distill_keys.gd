@@ -1,9 +1,11 @@
-# AlembicDistillKeys – jedyne dwa przyciski panelu destylacji, obok siebie w gniazdach pod zegarem (autor 24.12.2026):
-# dłoń z kryształem (bierz – kamień w miedzi) i alembik (destyluj – zielona emalia w miedzi). Bez napisów; co robi
-# przycisk, mówi dymek (`tooltip_text`, wygląd UiTip), także gdy jest niedostępny. Grafika z three.js, cztery stany:
-# spoczynek, wskazany, wciśnięty, niedostępny (`distill_key_<id>_<stan>`). W czasie losowania niedostępne, po
-# zatrzymaniu zapalają się. Klik, klawisze 1 / 2 albo strzałki i zatwierdzenie. Sam wygląd i wybór – decyzję wykonuje
-# AlembicDistillFlow (`chosen`).
+# AlembicDistillKeys – jedyne dwa przyciski panelu destylacji, obok siebie we wnęce pod zegarem (autor 24.12.2026:
+# „takie same jak taby”): te same kamienne tabliczki co zakładki głównego panelu – arkusz `panel_tab_stones` i układ
+# `_tab_stone` ze slotów ramy, wiersze i ruch jak w PanelTabButton. Ikony: dłoń (bierz) i mały alembik z ekranu Alembiku
+# (destyluj), three.js → art/v3/three/alembic_distill/pack_icons.py; arkusz: kolumny = klatki, wiersze = spoczynek
+# (szara), wskazana, niedostępna. Wskazana ożywa: dłoń zaciska się, w alembiku bulgocze i kapie, w rowku zapala się
+# pasek. Bez napisów; co robi przycisk, mówi dymek (`tooltip_text`), także gdy jest niedostępny. W czasie losowania
+# niedostępne. Klik, klawisze 1 / 2 albo strzałki i zatwierdzenie. Sam wygląd i wybór – decyzję wykonuje
+# AlembicDistillFlow (`chosen`). „Ogranicz ruch” – bez unoszenia i klatek, zmienia się tylko kamień i kolor ikony.
 class_name AlembicDistillKeys
 extends Control
 
@@ -11,15 +13,17 @@ signal chosen(id: String)
 
 const IDS: Array[String] = ["take", "more"]
 const TEXTS: Array[String] = ["UI_DISTILL_KEY_TAKE_TIP", "UI_DISTILL_KEY_MORE_TIP"]
-const KEY_SIZE := Vector2(160, 112)  # grafika z cieniem
-const HIT := Rect2(11, 10, 138, 92)  # klikalne gniazdo w grafice
-const KEY_AT: Array[Vector2] = [Vector2(181, 771), Vector2(338, 771)]  # środki gniazd (px panelu)
-const ART: Array[String] = ["distill_key_take_", "distill_key_go_"]
+const KEY_SIZE := Vector2(78, 120)  # lico tabliczki
+const KEY_AT: Array[Vector2] = [Vector2(186, 771), Vector2(333, 771)]  # środki tabliczek (px panelu)
 const ICONS: Array[StringName] = [&"distill_ico_take", &"distill_ico_go"]
-const ICON_AT := Rect2(15, 10, 108, 72)  # komórka 3 px (układ gniazda)
+const ICON_SIZE := Vector2(64, 72)
+const ICON_Y := 52.0  # środek ikony od góry lica, jak w zakładkach
+const STONE_COL: Array[int] = [0, 2]  # kafle arkusza zakładek
+const BAR: Array[Color] = [Pal.BONE_SHADE, Pal.GRACE]  # pasek w rowku wskazanej
+## ruch wskazanej ikony: kolejność klatek i klatki/s
+const LOOPS: Array = [[0, 1, 2, 3, 4, 5, 5, 5, 5, 5, 5, 4, 3, 2, 1, 0, 0, 0], [0, 1, 2, 3, 4, 5, 6, 7]]
+const LOOP_FPS: Array[float] = [14.0, 9.0]
 const PRESS_S := 0.16
-const PRESS_PX := 3.0
-const OFF_DIM := 0.62
 
 var _on := false
 var _cursor := -1
@@ -31,8 +35,8 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for i in 2:
 		var pad := Pad.new()
-		pad.setup(IDS[i], TEXTS[i], ART[i], ICONS[i])
-		pad.position = KEY_AT[i] - KEY_SIZE * 0.5 + HIT.position
+		pad.setup(i)
+		pad.position = KEY_AT[i] - KEY_SIZE * 0.5
 		pad.pressed.connect(_on_key)
 		pad.pointed.connect(func(k: Pad) -> void: _point(_keys.find(k)))
 		add_child(pad)
@@ -113,24 +117,23 @@ class Pad:
 			lit = v
 			_look()
 
+	var _i := 0
 	var _id := ""
 	var _down := 0.0
-	var _states: Dictionary = {}
-	var _art: TextureRect
-	var _icon: TextureRect
+	var _t := 0.0  # czas wskazania
+	var _frame := 0
+	var _stones: Texture2D
+	var _icon: Texture2D
 
-	func setup(id: String, text: String, art: String, icon: StringName) -> void:
-		_id = id
-		name = "Key_%s" % id
-		size = AlembicDistillKeys.HIT.size
-		for st: String in ["idle", "hover", "down", "off"]:
-			_states[st] = UiAssets.texture(StringName(art + st))
-		_art = LevelPaper.art(null, Rect2(-AlembicDistillKeys.HIT.position, AlembicDistillKeys.KEY_SIZE))
-		add_child(_art)
-		_icon = LevelPaper.art(UiAssets.texture(icon), AlembicDistillKeys.ICON_AT)
-		_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		add_child(_icon)
-		tooltip_text = text
+	func setup(i: int) -> void:
+		_i = i
+		_id = AlembicDistillKeys.IDS[i]
+		name = "Key_%s" % _id
+		size = AlembicDistillKeys.KEY_SIZE
+		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_stones = UiAssets.texture(PanelTabButton.STONES)
+		_icon = UiAssets.texture(AlembicDistillKeys.ICONS[i])
+		tooltip_text = AlembicDistillKeys.TEXTS[i]
 		mouse_entered.connect(func() -> void:
 			if on:
 				AudioHub.play("ui_hover")
@@ -145,14 +148,7 @@ class Pad:
 
 	func _look() -> void:
 		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if on else Control.CURSOR_ARROW
-		if _icon == null:
-			return
-		var st := state()
-		var dy := AlembicDistillKeys.PRESS_PX if st == "down" else 0.0
-		_art.texture = _states[st]
-		_art.position.y = dy - AlembicDistillKeys.HIT.position.y
-		_icon.position.y = AlembicDistillKeys.ICON_AT.position.y + dy
-		_icon.modulate = LevelPaper.shade(AlembicDistillKeys.OFF_DIM) if st == "off" else Color.WHITE
+		queue_redraw()
 
 	func press() -> void:
 		if not on:
@@ -166,6 +162,43 @@ class Pad:
 			_down -= delta
 			if _down <= 0.0:
 				_look()
+		var f := 0
+		if not Settings.reduce_motion:
+			var loop: Array = AlembicDistillKeys.LOOPS[_i]
+			_t = _t + delta if state() == "hover" else 0.0
+			f = loop[int(_t * AlembicDistillKeys.LOOP_FPS[_i]) % loop.size()]
+			if state() == "down":
+				f = _frame if _i == 1 else loop.max()
+		if f != _frame:
+			_frame = f
+			queue_redraw()
+
+	func _draw() -> void:
+		var st := state()
+		var row: int = {"idle": PanelTabButton.ROW_IDLE, "hover": PanelTabButton.ROW_HOVER,
+			"down": PanelTabButton.ROW_DOWN, "off": PanelTabButton.ROW_OFF}[st]
+		var dy := 0.0
+		if not Settings.reduce_motion:
+			dy = PanelTabButton.SINK if st == "down" else (-PanelTabButton.LIFT if st == "hover" else 0.0)
+		var m := SidePanelSlots.meta("_tab_stone", {}) as Dictionary
+		if _stones != null and not m.is_empty():
+			var cell := Vector2(float(m["cell"][0]), float(m["cell"][1]))
+			var at := Vector2(-float(m["face"][0]), -float(m["face"][1]) + dy)
+			draw_texture_rect_region(_stones, Rect2(at, cell),
+				Rect2(Vector2(AlembicDistillKeys.STONE_COL[_i], row) * cell, cell))
+			if st == "hover" or st == "down":
+				var b: Array = m["bar"]
+				var bar := Rect2(at + Vector2(float(b[0]), float(b[1])), Vector2(float(b[2]), float(b[3])))
+				var col := AlembicDistillKeys.BAR[_i]
+				for g in PanelTabButton.BAR_GLOW:
+					draw_rect(bar.grow(g.x), Color(col, g.y))
+				draw_rect(bar, col)
+		if _icon == null:
+			return
+		var ic := AlembicDistillKeys.ICON_SIZE
+		var from := Vector2(_frame, {"idle": 0, "hover": 1, "down": 1, "off": 2}[st]) * ic
+		var pos := Vector2(size.x * 0.5, AlembicDistillKeys.ICON_Y + dy) - ic * 0.5
+		draw_texture_rect_region(_icon, Rect2(pos.round(), ic), Rect2(from, ic))
 
 	func _gui_input(e: InputEvent) -> void:
 		var mb := e as InputEventMouseButton

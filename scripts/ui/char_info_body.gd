@@ -2,16 +2,17 @@
 # papier `form_worker` (art/v3/gen_char_forms.py) z oderwaną górą i dołem, bordowy pasek z oznaczeniem
 # `AKTA OSOBOWE P-0<kolejność postaci>`, pismo maszynowe (DocFont). Układ wybrany przez autora 24.12.2026:
 # nazwa mocy, a w tym samym wierszu po prawej liczba ładunków i zakapturzona postać z automatu
-# (`icon_charge_hood_<barwa klasy>`);
+# (`icon_charge_hood` – zawsze czarny kaptur, bez barw klas);
 # opis mocy; pod linią cecha postaci (np. Gorąca seria) albo pochylona notka. Etykiet „moc klasy” i „ładunki” nie ma
 # (słowo w dymku ikony), zalet i wad karta nie pokazuje – ich efekty działają dalej.
+# Na samym dole, pod drugą linią, rząd znaków ukończeń postaci (CharMarksRow, stany z pola `marks` postaci).
 # Karta = kartka (`page`: papier i treść) w stałym węźle – CharEnterPanel przekłada kartki jak w aktach. Liczba z PUNCH
 # dobija się po położeniu kartki. Tylko formatowanie snapshotu – nic nie liczy.
 class_name CharInfoBody
 extends RefCounted
 
 const W := 600.0
-const H := 568.0
+const H := 592.0
 const PAPER := &"form_worker"
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
@@ -19,10 +20,11 @@ const X := 36.0  # tekst: od – do (px druku)
 const X_END := 570.0
 const HEAD := Rect2(X, 23, X_END - X, 24)
 const NAME := Rect2(X, 72, X_END - X, 64)  # wiersz: nazwa mocy, liczba ładunków i kaptur
-const DESC := Rect2(X, 146, X_END - X, 138)
-const NOTE := Rect2(X, 300, X_END - X, 232)  # pod linią druku (y 292); notka na środku pola
-const TRAIT_HEAD := Rect2(X, 314, X_END - X, 36)
-const TRAIT := Rect2(X, 356, X_END - X, 180)
+const DESC := Rect2(X, 140, X_END - X, 138)
+const NOTE := Rect2(X, 282, X_END - X, 208)  # pod linią druku (y 276); notka na środku pola
+const TRAIT_HEAD := Rect2(X, 286, X_END - X, 36)
+const TRAIT := Rect2(X, 326, X_END - X, 164)
+const MARKS_AT := Vector2(31, 502)  # pod drugą linią (y 494); znaki od X do X_END
 const NAME_PX := 48
 const DESC_PX := 27
 const NOTE_PX := 30
@@ -30,7 +32,7 @@ const TRAIT_HEAD_PX := 28
 const TRAIT_PX := 27
 const LEAD := 9  # interlinia
 const MIN_PX := 18
-const ICON := "icon_charge_hood_%s"
+const ICON := &"icon_charge_hood"
 const ICON_SIZE := Vector2(40, 44)  # 20×22 px w skali ×2
 const ICON_GAP := 9.0  # od atramentu cyfry do ikony
 const NAME_GAP := 24.0  # nazwa – liczba
@@ -103,6 +105,10 @@ static func fill(body: Control, c: Dictionary) -> void:
 	_power(power, c)
 	_para(power, _power_desc(c), DESC_PX, Pal.INK, DESC)
 	_tail(_row(body), c)
+	var marks := CharMarksRow.new()
+	marks.set_marks(c.get("marks", []))
+	marks.position = MARKS_AT
+	body.add_child(marks)
 
 
 static func silk(t: String, size: int, col: Color) -> Label:
@@ -186,14 +192,13 @@ static func _place(n: Control, l: Label, r: Rect2, align: HorizontalAlignment, v
 
 # --- treść ze snapshotu ---
 
-## Nazwa mocy po lewej; liczba ładunków i kaptur w barwie klasy przy prawej krawędzi. Środek ikony i środek
+## Nazwa mocy po lewej; liczba ładunków i kaptur przy prawej krawędzi. Środek ikony i środek
 ## cyfr (sam atrament, nie wiersz pisma) leżą na osi wersalików nazwy.
 static func _power(n: Control, c: Dictionary) -> void:
 	var cap := ink_box(DocFont.REGULAR, NAME_PX, "H")
 	var axis := NAME.position.y + (NAME.size.y - DocFont.REGULAR.get_height(NAME_PX)) * 0.5 \
 		+ DocFont.REGULAR.get_ascent(NAME_PX) + cap.get_center().y
-	var kind := PanelCrest.kind_of(StringName(str(c.get("id", ""))))  # barwa klasy
-	var icon := LevelPaper.art(UiAssets.texture(StringName(ICON % kind)),
+	var icon := LevelPaper.art(UiAssets.texture(ICON),
 		Rect2(Vector2(NAME.end.x - ICON_SIZE.x, axis - ICON_SIZE.y * 0.5).floor(), ICON_SIZE))
 	icon.name = "Charges"
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST  # pikselowa

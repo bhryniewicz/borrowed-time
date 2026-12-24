@@ -1,7 +1,7 @@
 # MachineFamilyStones – kategorie Maszyn na dole ekranu MASZYNY (autor 27.12.2026): DOKŁADNIE te same kamienie co na
 # ekranie wyboru postaci (CharStoneRow: rysunek, stany, przebieg światła, ugięcie), inne są tylko ikony
-# (`mbuild_glyph_<rodzina>`) i barwy światła: WYROK czerwona, POKUTA zielona, PRÓBA biała. Bez napisów – nazwę podaje
-# dymek (MachinesScreen). Romb = nieobejrzany schemat w tej kategorii. Nic nie liczy.
+# (`mbuild_glyph_<rodzina>`) i barwy światła: WYROK czerwona, POKUTA zielona, PRÓBA biała. Bez napisów
+# i bez dymka (autor). Romb = nieobejrzany schemat w tej kategorii. Nic nie liczy.
 class_name MachineFamilyStones
 extends CharStoneRow
 

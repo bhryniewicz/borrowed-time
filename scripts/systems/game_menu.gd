@@ -48,6 +48,8 @@ static func save_block() -> StringName:
 		return GameAPI.WHY_NO_LIFE
 	if Run.years_sys != null and Run.years_sys.overlay() != &"":
 		return GameAPI.WHY_DECISION_OPEN
+	if Run.phase != null and Run.phase.overlay() != &"":
+		return GameAPI.WHY_DECISION_OPEN
 	if not Run.screens.is_empty():
 		return GameAPI.WHY_DECISION_OPEN
 	for r in Hourglass.pause_reasons():

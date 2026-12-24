@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Papier karty postaci na wyborze postaci (Grafik, 22–24.12.2026, ROBOCZE): ten sam papier, bordowy pasek i
-oderwana góra i dół co druki zleceń poziomów (gen_level_orders), jedna linia pod opisem mocy. Teksty i cień rysuje
-gra (CharInfoBody). `sheet` i `scrap` składają też druki działu kadr (gen_credit_hour).
+oderwana góra i dół co druki zleceń poziomów (gen_level_orders), linie pod opisem mocy i nad znakami. Teksty i cień
+rysuje gra (CharInfoBody). `sheet` i `scrap` składają też druki działu kadr (gen_credit_hour).
 
   assets/ui/form/form_worker.png
 
-Linia druku (LINE_Y) musi zgadzać się z układem w scripts/ui/char_info_body.gd.
+Linie druku (LINE_Y, MARKS_Y) muszą zgadzać się z układem w scripts/ui/char_info_body.gd.
 Użycie: python3 art/v3/gen_char_forms.py
 """
 import numpy as np
@@ -14,8 +14,9 @@ from PIL import Image, ImageDraw
 import gen_level_orders as lo
 import gen_work_form as wf
 
-W, H, SEED = 600, 568, 211
-LINE_Y = 292
+W, H, SEED = 600, 592, 211
+LINE_Y = 276
+MARKS_Y = 494  # nad rzędem znaków ukończeń
 MARGIN = 22  # linia marginesu – jak na druku poziomu
 X0, X1 = MARGIN + 6, W - 22
 STRONG = wf.PRINT + (210,)
@@ -64,6 +65,6 @@ def rule(d, y, x0=X0, x1=X1, col=STRONG):
 
 
 if __name__ == "__main__":
-    img = sheet(W, H, SEED, lambda d: rule(d, LINE_Y))
+    img = sheet(W, H, SEED, lambda d: (rule(d, LINE_Y), rule(d, MARKS_Y)))
     img.save(wf.FORM / "form_worker.png", optimize=True)
     print("form_worker", img.size)

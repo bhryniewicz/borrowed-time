@@ -1,5 +1,5 @@
-# PaperChoice – pole wyboru na druku: napis i pod nim (niekoniecznie) zasada jednym wierszem. Ramka pełna albo
-# przerywana. Klik / Enter → `pressed`, a gdy nie wolno (`enabled` = false) – odmowa. Nic nie liczy.
+# PaperChoice – pole wyboru na druku: napis i pod nim (niekoniecznie) jeden drobny wiersz. Ramka tuszem albo
+# czerwona (`accent`). Klik / Enter → `pressed`, a gdy nie wolno (`enabled` = false) – odmowa. Nic nie liczy.
 # Używają: WSZYSTKO ALBO NIC na druku Działu Umów (CreditHourGamble) i na raporcie (SummaryGambleDrum).
 class_name PaperChoice
 extends Control
@@ -10,7 +10,6 @@ const RULE_MIN_PX := 16  # za długa zasada schodzi po 1 px, aż wejdzie w pole
 const PAD := 14.0
 const OFF_A := 0.45
 const LINE := 4.0
-const DASH := 9.0
 
 var enabled := true:
 	set(v):
@@ -18,20 +17,20 @@ var enabled := true:
 		_refresh()
 var word: Label
 var rule: Label
-var _dashed := false
+var _accent := false
 var _rule_px := 22
 var _done := false
 var _hover := false
 
 
 ## `word_box` / `rule_box` – wiersze w polu (y, wysokość); szerokość bierze się z pola.
-func _init(r: Rect2, word_box: Rect2, word_px: int, rule_box := Rect2(), rule_px := 22, dashed := false) -> void:
+func _init(r: Rect2, word_box: Rect2, word_px: int, rule_box := Rect2(), rule_px := 22, accent := false) -> void:
 	position = r.position
 	size = r.size
-	_dashed = dashed
+	_accent = accent
 	_rule_px = rule_px
 	focus_mode = Control.FOCUS_ALL
-	word = _line(word_box, Pal.SCAB if dashed else Pal.INK)
+	word = _line(word_box, Pal.SCAB if accent else Pal.INK)
 	DocFont.apply(word, word_px, true)
 	rule = _line(rule_box, Pal.SCAB)
 	mouse_entered.connect(_point.bind(true))
@@ -122,10 +121,5 @@ func _draw() -> void:
 	if enabled and lit:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(Pal.SCAB, 0.24))
 	var box := Rect2(Vector2(2, 2), size - Vector2(4, 4))
-	if not _dashed:
-		draw_rect(box, Pal.VOID if enabled else Color(Pal.FLESH_DARK, 0.7), false, LINE)
-		return
-	var p: Array[Vector2] = [box.position, Vector2(box.end.x, box.position.y), box.end,
-		Vector2(box.position.x, box.end.y)]
-	for i in 4:
-		draw_dashed_line(p[i], p[(i + 1) % 4], Pal.SCAB, LINE if lit else LINE * 0.5, DASH)
+	var line := Pal.SCAB if _accent else Pal.VOID
+	draw_rect(box, line if enabled else Color(Pal.FLESH_DARK, 0.7), false, LINE)

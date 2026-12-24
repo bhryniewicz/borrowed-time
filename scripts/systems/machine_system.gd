@@ -25,6 +25,8 @@ const LEGACY_COOLDOWN: StringName = &"cooldown"
 const PLACED_BY_PLAYER: StringName = &"player"
 ## M6: pomocnik kladzie ofiare ta sama sciezka (place_from_ring) – victim_placed {by: helper}.
 const PLACED_BY_HELPER: StringName = &"helper"
+## Petla pietra: Maszyna sama wziela ofiare (phase.auto_feed).
+const PLACED_BY_AUTO: StringName = &"auto"
 ## M4: drugi cykl Onyksu w Pokucie (placed_by w machine_cycle_started).
 const PLACED_BY_CRYSTAL: StringName = &"crystal"
 ## M4: strumien Rng efektow krysztalow (nie przesuwa lupu/Prob).
@@ -546,6 +548,8 @@ func to_json() -> Array:
 
 
 func _finish_cycle(m: MachineInst) -> void:
+	if PhaseSystem.on():
+		Run.phase.on_cycle(m)
 	var outcomes := resolver.resolve(m)
 	m.cycles += 1
 	# Onyks w Pokucie (M4): z szansa ofiary zostaja na drugi cykl (raz) – Maszyna rusza od razu bez nowej ofiary.
