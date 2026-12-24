@@ -1,19 +1,17 @@
 # Pokaz wygranej wielkiego bębna
 
-> **24.12.2026 – autor odrzucił pełne sceny 3D.** Nowy kierunek (pilotaż: Krew, czeka na akceptację): płaska ilustracja sali
-> i prosta animacja 2D – `art/v3/gen_prize_blood.py`. Wpis taśmy w manifeście ma wtedy `plate` (plansza), `glow` (światło)
-> i zdarzenie `fill`; gra rysuje je w `ReelBonusPrize._draw_plate()`, bez wstrząsów. Nie uruchamiaj `maluj.py krew
-> --manifest` – nadpisałby wpis nowej taśmy.
+> **24.12.2026 – malowane pokazy wycofane z gry** (autor: „za mocne”). Wszystkie pięć nagród gra taśmy pikselowe
+> (rozdział 2); `ReelBonusPrize` nie obsługuje już wpisów `…_paint`, `plate` ani `glow`. Rozdział 1 i `scenes/`,
+> `malarski.js`, `plyny.js`, `maluj.*`, `art/v3/gen_prize_blood.py` to tylko archiwum źródeł – nie uruchamiaj ich z
+> `--manifest`. Dalsze prace nad pokazami autor odłożył.
 
-three.js jest tylko aparatem poza grą. Dwa potoki obok siebie: **malowany** (docelowy, autor 24.12.2026: „mają być
-malowane, a nie pikselowe, i jeszcze dokładniejsze”) i **pikselowy** (stare sceny, grają, dopóki nie ma malowanej).
-Gra sama wybiera: jest wpis `reel_drum_prize_<id>_paint` w `data/assets.json` → malowana, nie ma → pikselowa.
+three.js jest tylko aparatem poza grą.
 
-# 1. Malowane sceny – kontrakt
+# 1. Malowane sceny – kontrakt (wycofane, archiwum)
 
 | Plik sceny | Nagroda w grze (`id`) | Stan |
 | --- | --- | --- |
-| `scenes/krew.js` | `big_blood` | odrzucona 24.12.2026 (za mocne 3D) – w grze plansza 2D z `art/v3/gen_prize_blood.py` |
+| `scenes/krew.js` | `big_blood` | odrzucona 24.12.2026 (za mocne 3D), plansza 2D z `art/v3/gen_prize_blood.py` też wycofana |
 | `scenes/dusze.js` | `big_souls` | do zrobienia |
 | `scenes/czas.js` | `big_sand` | do zrobienia |
 | `scenes/schemat.js` | `schematic` | szkic, NIE w grze (autor odrzucił kierunek 24.12) |
@@ -95,11 +93,10 @@ wysoki na 324 px. Własne światło z gry (białe promienie) zostaje. `T` = { hi
 - [ ] Gore wprost, bez znaków z „Piły”; twarze ofiar zakryte albo uproszczone.
 - [ ] Film z gry obejrzany z podpisem i w „Ogranicz ruch” (klatka `still` pokazuje wynik, nie początek).
 
-# 2. Pikselowe sceny (do zastąpienia)
+# 2. Pikselowe sceny (w grze)
 
 Taśmy `assets/anim/reels_drum_prize/<id>.png` (220×160 komórek, komórka = 6 px na ekranie, 30 kl./s, tylko tokeny
-palety, alfa 0/255, Nearest) i `.tres`. Gdy wszystkie pięć malowanych jest w grze i autor je przyjął: usunąć ten rozdział,
-`models.js`, `prizes.js`, `render.mjs`, `index.html`, `pack.py`, taśmy `.png` i ich wpisy (`sculpt` z `kit.js` przenieść).
+palety, alfa 0/255, Nearest) i `.tres`.
 
 - `models.js` – bryły symboli z bębna (imadło z sercem, teczka, zegarek, Szef, nóż); 2 jednostki = 1 komórka symbolu
   z `art/v3/gen_drum_symbols.py`, te same rampy barw i kierunek światła.

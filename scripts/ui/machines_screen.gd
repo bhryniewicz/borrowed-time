@@ -1,26 +1,24 @@
 # MachinesScreen – zakładka MASZYNY prawego panelu (wejście: zębatka) = SPIS, w którym się BUDUJE. Pole gry
 # (x 0 … 1920 − SidePanelJ4.frame_width(); prawy panel zostaje klikalny) na warstwie zakładek PanelTabs.
 #
-# Układ (26.12.2026, wytyczne autora): trzy kamienne tabliczki kategorii (MachineFamilyTab: WYROK / PRÓBA / POKUTA),
-# a pod nimi najwyżej MAX_SLOTS dużych slotów Maszyn wybranej kategorii (MachineBuildSlot). Dwa warianty – `LAYOUT`:
-#   a – tabliczki w rzędzie u góry na środku, niżej jeden rząd czterech slotów;
-#   b – tabliczki w kolumnie z lewej, sloty w siatce 2×2 z większym rysunkiem.
-# Pasa GNIAZDA PIWNICY nie ma (klocek czeka w MachinesFloorBand); gdy logika odmówi z braku gniazda, slot pokazuje
-# powód na polu ZBUDUJ.
-# Slot: ZBUDUJ = `build_machine` (jedyna droga budowy), po nim zakładka się zamyka i w Piwnicy rusza przywołanie
-# (MachineSummonFx). Najechanie: dymek z opisem i liczbami. Klik w rysunek: STOJĄCA Maszyna → karta (MachinePanel),
-# niezbudowana – nic, bez schematu – odgłos kłódki. Karta: strzałki po stojących sztukach, Esc / powrót do spisu.
+# Układ (27.12.2026, wytyczne autora): najwyżej MAX_SLOTS małych druków Maszyn wybranej kategorii w jednym rzędzie
+# (MachinePermit – pozwolenie na budowę), a na samym dole kamienie kategorii – te same co na wyborze postaci
+# (MachineFamilyStones: WYROK czerwony, PRÓBA biała, POKUTA zielona; nazwa tylko w dymku).
+# Klik w druk = stempel „POZWOLENIE NA BUDOWĘ” i dopiero po nim `build_machine` (jedyna droga budowy); zakładka się
+# zamyka i w Piwnicy rusza przywołanie (MachineSummonFx). Nie stać / brak miejsca – powód w polu stempla, klik drga.
+# Karteczka „stoi: n” na zdjęciu otwiera kartę stojącej sztuki (MachinePanel): strzałki po stojących, Esc – spis.
+# Najechanie: dymek z opisem i liczbami w wolnym pasie nad rzędem (nie zasłania sąsiednich druków).
 #
 # Dane (tylko odczyt): `GameAPI.available_actions()` – `build_machine`, `insert_crystal`, `dismantle`;
 # `Run.snapshot()` – `machines`, `crystals`, `schematics.nodes[]`; definicje z DB. Akcje: `build_machine`,
 # `schematics_mark_seen` (kryształy i rozbiórka – MachinePanel). Piasek nie staje.
 # Odświeżanie: zdarzenia EventBus (`TabBits.EVENTS`) + rzadki zegar RARE_S, gdy któryś koszt jest w piasku.
-# Nowy schemat (`nodes[].new`): światło z oddechem i romb na slocie, romb na tabliczce jego kategorii; obejrzany po
-# najechaniu albo kliknięciu, reszta przy wyjściu; „Ogranicz ruch” – bez oddechu i bez wjazdu slotów.
+# Nowy schemat (`nodes[].new`): światło z oddechem i romb na zdjęciu, romb na kamieniu jego kategorii; obejrzany po
+# najechaniu albo kliknięciu, reszta przy wyjściu; „Ogranicz ruch” – bez oddechu i bez wjazdu druków.
 # API (kontrakt PanelTabs): `setup({"machine": id, "inst": n, "from": Rect2})` – karta stojącej sztuki (bez sztuki:
 # spis na kategorii tej Maszyny); sygnały `close_requested`, `tab_requested`; dla sond i testów: `pick(family)`,
-# `hover(id)`, `press(id, inst)`, `build(id)`, `can_build(id)`, `machine_rect(id)`, `build_rect(id)`, `slot(id)`,
-# `panel()`, `sheet()`, `step(dir)`, `close_panel()`.
+# `hover(id)`, `press(id, inst)` (karta), `build(id)` (stempel), `finish_stamp()`, `can_build(id)`, `machine_rect(id)`,
+# `build_rect(id)`, `slot(id)`, `family_tab(family)`, `panel()`, `sheet()`, `step(dir)`, `close_panel()`.
 class_name MachinesScreen
 extends Control
 
@@ -30,31 +28,25 @@ signal tab_requested(id: StringName, args: Dictionary)
 
 const FAMS: Array[StringName] = [&"verdict", &"trial", &"penance"]
 const BG_ID := &"machines_room_bg"
-const LAYOUT := &"a"  # domyślny układ ekranu: &"a" albo &"b" (wybiera autor)
 const MAX_SLOTS := 4  # najwyżej tyle Maszyn naraz (autor 26.12.2026)
-const CLOTH_TOP := AlembicTabScreen.CLOTH_TOP  # górna krawędź tkaniny sztandaru – do niej równane tabliczki
-const TAB_GAP := {&"a": 16.0, &"b": 14.0}
-const SLOT_GAP := {&"a": 14.0, &"b": 14.0}
-const A_SLOTS_GAP := 60.0  # układ a: tabliczki → sloty
-const B_LEFT := 24.0
-const B_TABS_Y := 140.0  # układ b: kolumna tabliczek pod sztandarem
+const SLOT_GAP := 46.0
+const SLOTS_Y := 292.0  # nad rzędem zostaje pas na dymek
+const STONES_BOTTOM := 24.0  # jak na ekranie wyboru postaci
 const ENTER_S := 0.18
 const ENTER_STEP_S := 0.04
 const ENTER_DY := 26.0
-const TIP_W := 330.0
+const TIP_W := 400.0
 const TIP_PAD := 15.0
 const TIP_GAP := 10.0
+const TIP_TOP := 124.0  # pod sztandarem nazwy ekranu
 const RARE_S := 1.0
-const DWELL_S := 0.12  # kursor przelatujący nad slotami nie otwiera dymka
+const DWELL_S := 0.2  # kursor przelatujący nad drukami nie otwiera dymka
 const DIM_A := 0.5
 const NEW_FADE_S := 0.6
 ## najechanie zaraz po wejściu (kursor już nad pozycją) nie oznacza obejrzenia – gracz ma najpierw zobaczyć światło
 const NEW_GRACE_S := 1.0
 ## waluty kosztu w kolejności pokazywania; `crystal_any` żadna Maszyna dziś nie ma
 const COSTS: Array[String] = ["sand_s", "blood", "souls", "scrap"]
-
-## układ tego otwarcia (sonda zmienia przed wejściem na ekran)
-static var layout := LAYOUT
 
 ## ostatnio otwarty rodzaj Maszyny i – gdy otwarto stojącą – numer sztuki (-1: karta rodzaju)
 var focus := &""
@@ -63,13 +55,13 @@ var focus_inst := -1
 var _field: Control
 var _slots: Control
 var _tip: PanelContainer
-var _tab_row: Control
+var _stones: MachineFamilyStones
+var _stone_tip: PanelContainer
 var _title: ScreenBanner
 var _panel: MachinePanel
 var _open_at := {}  # panel do otwarcia po pierwszym ułożeniu (setup z `machine`)
 var _family: StringName = FAMS[0]  # wybrana kategoria
-var _tabs: Dictionary = {}  # rodzina → MachineFamilyTab
-var _kinds: Dictionary = {}  # machine id → MachineBuildSlot (tylko wybrana kategoria)
+var _kinds: Dictionary = {}  # machine id → MachinePermit (tylko wybrana kategoria)
 var _shown := ""  # co stoi w `_slots`: kategoria i rozmiar pola
 var _built: Dictionary = {}
 var _insts: Dictionary = {}  # id sztuki → wpis snapshotu
@@ -81,6 +73,7 @@ var _schem: Dictionary = {}  # machine id → węzeł `run.schematics.nodes[]`
 var _new: Dictionary = {}  # machine id → schematic id (nowy, nieobejrzany)
 var _new_fade: Dictionary = {}  # machine id → s do zgaszenia światła
 var _hover := &""
+var _stamping := &""  # druk podbity, budowa za chwilę
 var _dwell: SceneTreeTimer
 var _sig := ""
 var _rare := 0.0
@@ -119,12 +112,17 @@ func _ready() -> void:
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_field.add_child(bg)
-	var dim := ColorRect.new()  # hala przygaszona – gniazda na pierwszym planie
+	var dim := ColorRect.new()  # hala przygaszona – druki na pierwszym planie
 	dim.color = Color(Pal.VOID_DEEP, DIM_A)
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_field.add_child(dim)
-	_tab_row = _layer("Families")
+	_stones = MachineFamilyStones.new()
+	_stones.setup(FAMS, FAMS.find(_family))
+	_stones.picked.connect(func(i: int) -> void: pick(FAMS[i]))
+	_stones.hovered.connect(_show_stone_tip)
+	_field.add_child(_stones)
+	_stones.enter()
 	_slots = _layer("Slots")
 	_title = ScreenBanner.attach(_field, "SCREEN_TITLE_MACHINES")  # sztandar nazwy ekranu (lewy górny róg)
 	_field.resized.connect(func() -> void:
@@ -151,6 +149,8 @@ func close() -> void:
 func _input(e: InputEvent) -> void:
 	if e.is_action_pressed(&"ui_cancel") and not e.is_echo() and is_visible_in_tree():
 		get_viewport().set_input_as_handled()
+		if _stamping != &"":  # stempel już spada – za chwilę budowa i tak zamknie zakładkę
+			return
 		if panel() == null:
 			close()
 		elif not _panel.drop_crystal():  # Esc odkłada najpierw kryształ z ręki
@@ -172,7 +172,7 @@ func _process(delta: float) -> void:
 		if float(_new_fade[id]) <= 0.0:
 			_new_fade.erase(id)
 			if _kinds.has(id):
-				(_kinds[id] as MachineBuildSlot).fresh = 0.0
+				(_kinds[id] as MachinePermit).fresh = 0.0
 	_apply_fresh()
 	_rare -= delta
 	if _rare <= 0.0:
@@ -243,14 +243,6 @@ static func number_of(id: StringName) -> int:
 	return 0
 
 
-func _fam_have(fam: StringName) -> int:
-	var n := 0
-	for d: MachineDef in DB.machines_by_family(fam):
-		if _acts.has(d.id):
-			n += 1
-	return n
-
-
 ## Czy gracz zna tę Maszynę (nazwa i opis na karcie); nieznana bez schematu – `???`.
 func _known(id: StringName) -> bool:
 	return _acts.has(id) or _built.has(id) or not SchemBits.unknown(_schem.get(id, {}))
@@ -318,34 +310,42 @@ func mark_seen(machines: Array) -> void:
 func _apply_fresh() -> void:
 	for id: Variant in _new_fade:
 		if _kinds.has(id):
-			(_kinds[id] as MachineBuildSlot).fresh = clampf(float(_new_fade[id]) / NEW_FADE_S, 0.0, 1.0)
+			(_kinds[id] as MachinePermit).fresh = clampf(float(_new_fade[id]) / NEW_FADE_S, 0.0, 1.0)
 	for id: Variant in _new:
 		if _kinds.has(id):
-			var b := MachineBuildSlot.BREATH
-			(_kinds[id] as MachineBuildSlot).fresh = 1.0 if Settings.reduce_motion \
+			var b := MachinePermit.BREATH
+			(_kinds[id] as MachinePermit).fresh = 1.0 if Settings.reduce_motion \
 				else 1.0 - b.y * 0.5 + b.y * 0.5 * sin(_nt * TAU / b.x)
 
 
 func _exit_tree() -> void:
+	if _stamping != &"" and Run.is_alive:  # zakładkę zamknięto w trakcie stempla – pozwolenie jest ważne
+		SchemBits.build_machine(_acts.get(_stamping, {}))
 	if not _new.is_empty():
 		mark_seen(_new.keys())
 
 
 # --- wskazanie i klik ------------------------------------------------------------------------------------------------
 
-## Wybór kategorii: tabliczka zostaje zapalona, pod nią (obok) Maszyny tej rodziny.
+## Wybór kategorii: jej kamień świeci, nad nim druki Maszyn tej rodziny.
 func pick(fam: StringName) -> void:
-	if fam == _family or not FAMS.has(fam) or panel() != null:
+	if fam == _family or not FAMS.has(fam) or panel() != null or _stamping != &"":
 		return
 	AudioHub.play("stone_press", {"pitch": 1.2, "volume_db": -4.0})
-	_family = fam
+	_select(fam)
 	_hover = &""
 	_fill()
 
 
+func _select(fam: StringName) -> void:
+	var to := FAMS.find(fam)
+	_stones.select(to, signi(to - FAMS.find(_family)))
+	_family = fam
+
+
 ## Wskazanie Maszyny `id` (&"" – nic): dymek, nowy schemat – obejrzany (po NEW_GRACE_S).
 func hover(id: StringName) -> void:
-	if panel() != null:
+	if panel() != null or _stamping != &"":
 		return
 	if id != &"" and DB.machine(id) == null:
 		id = &""
@@ -357,9 +357,9 @@ func hover(id: StringName) -> void:
 	_apply_marks()
 
 
-## Klik w rysunek: stojąca Maszyna → jej karta (`inst` −1: pierwsza sztuka); reszta karty nie ma.
+## Karteczka „stoi: n”: karta stojącej sztuki (`inst` −1: pierwsza); niestojąca karty nie ma.
 func press(id: StringName, inst := -1) -> void:
-	if DB.machine(id) == null or panel() != null:
+	if DB.machine(id) == null or panel() != null or _stamping != &"":
 		return
 	mark_seen([id])
 	if inst < 0:
@@ -371,16 +371,30 @@ func press(id: StringName, inst := -1) -> void:
 		slot(id).deny()
 
 
-## Pole ZBUDUJ: `build_machine`; odmowa – slot drga, powód stoi na polu.
+## Klik w druk: stempel, a po nim budowa (`finish_stamp`); odmowa – druk drga, powód stoi w polu stempla.
 func build(id: StringName) -> void:
-	if panel() != null:
+	if panel() != null or _stamping != &"" or slot(id) == null:
 		return
 	mark_seen([id])
-	if can_build(id) and SchemBits.build_machine(_acts[id]):
+	if not can_build(id):
+		slot(id).deny()
+		return
+	_stamping = id
+	_drop_tip()
+	slot(id).stamp()
+
+
+## Odcisk na papierze: `build_machine`. Gdy logika w tej chwili już odmawia – odcisk znika, zakładka zostaje.
+func finish_stamp() -> void:
+	var id := _stamping
+	if id == &"":
+		return
+	_stamping = &""
+	if SchemBits.build_machine(_acts.get(id, {})):
 		close()  # 18.12 (autor): po zakupie od razu ekran główny – tam promień przywołania (MachineSummonFx)
 		return
-	if slot(id) != null:
-		slot(id).deny()
+	slot(id).unstamp()
+	slot(id).deny()
 	_sig = ""
 	refresh()
 
@@ -435,15 +449,15 @@ func step(dir: int) -> void:
 	_panel.switch_to(panel_data(focus, focus_inst), dir)
 
 
-## Powrót do spisu: okno panelu wraca do gniazda.
+## Powrót do spisu: okno panelu wraca do druku.
 func close_panel() -> void:
 	if panel() == null:
 		return
 	AudioHub.play("ui_back")
 	_title.visible = true
 	var fam := (DB.machine(focus) as MachineDef).family
-	if fam != _family:  # strzałkami przeszło na inną rodzinę – okno wraca do slotu, z którego jest ta Maszyna
-		_family = fam
+	if fam != _family:  # strzałkami przeszło na inną rodzinę – okno wraca do druku, z którego jest ta Maszyna
+		_select(fam)
 		_fill(false)
 	_panel.leave(_local_rect(focus))
 
@@ -455,42 +469,45 @@ func _local_rect(id: StringName) -> Rect2:
 
 # --- spis ----------------------------------------------------------------------------------------------------------
 
-## Slot Maszyny wybranej kategorii (null – inna kategoria).
-func slot(id: StringName) -> MachineBuildSlot:
-	return _kinds.get(id, null) as MachineBuildSlot
+## Druk Maszyny wybranej kategorii (null – inna kategoria).
+func slot(id: StringName) -> MachinePermit:
+	return _kinds.get(id, null) as MachinePermit
 
 
-## Prostokąt slotu Maszyny / jego pola ZBUDUJ (px ekranu; pusty, gdy nie ma go na ekranie).
+## Prostokąt druku Maszyny / jego pola stempla (px ekranu; pusty, gdy nie ma go na ekranie).
 func machine_rect(id: StringName) -> Rect2:
 	return slot(id).get_global_rect() if slot(id) != null else Rect2()
 
 
 func build_rect(id: StringName) -> Rect2:
-	return slot(id).button().get_global_rect() if slot(id) != null else Rect2()
+	return slot(id).field_rect() if slot(id) != null else Rect2()
 
 
-func family_tab(fam: StringName) -> MachineFamilyTab:
-	return _tabs.get(fam, null) as MachineFamilyTab
+## Kamień kategorii.
+func family_tab(fam: StringName) -> Control:
+	return _stones.tiles()[FAMS.find(fam)]
 
 
-## Tabliczki i sloty; węzły powstają od nowa tylko przy zmianie kategorii albo rozmiaru pola.
+## Druki; węzły powstają od nowa tylko przy zmianie kategorii albo rozmiaru pola.
 func _fill(move := true) -> void:
-	_fill_tabs()
+	_stones.position = Vector2(roundf((_field.size.x - _stones.size.x) * 0.5),
+		_field.size.y - STONES_BOTTOM - CharStoneRow.row_height())
 	var shown := "%s|%s" % [_family, str(_field.size)]
 	if shown != _shown:
 		var turned := _shown != "" and _shown.get_slice("|", 0) != String(_family)
 		_shown = shown
 		UiBits.clear(_slots)
-		_tip = null
+		_drop_tip()
 		_kinds.clear()
 		var defs := _defs(_family).slice(0, MAX_SLOTS)
 		for k in defs.size():
 			var d := defs[k] as MachineDef
-			var s := MachineBuildSlot.new(d, layout)
+			var s := MachinePermit.new(d, number_of(d.id), k)
 			s.position = _slot_at(k, defs.size())
 			s.build_pressed.connect(build)
-			s.art_pressed.connect(press)
+			s.card_pressed.connect(press)
 			s.pointed.connect(_on_pointed)
+			s.stamped.connect(func(_id: StringName) -> void: finish_stamp())
 			_kinds[d.id] = s
 			_slots.add_child(s)
 			if turned and move and not Settings.reduce_motion:
@@ -509,39 +526,9 @@ func _enter_slot(s: Control, k: int) -> void:
 	tw.tween_property(s, "modulate:a", 1.0, ENTER_S).set_delay(ENTER_STEP_S * k)
 
 
-func _tabs_top() -> float:
-	return roundf(_title.position.y + CLOTH_TOP)
-
-
 func _slot_at(k: int, n: int) -> Vector2:
-	var s := MachineBuildSlot.slot_size(layout)
-	var gap: float = SLOT_GAP[layout]
-	if layout == &"b":
-		var tab_w := family_tab(FAMS[0]).size.x
-		var x0 := B_LEFT + tab_w + roundf((_field.size.x - B_LEFT - tab_w - s.x * 2.0 - gap) * 0.5)
-		return Vector2(x0 + (s.x + gap) * (k % 2), _tabs_top() + (s.y + gap) * float(k >> 1))
-	var x := roundf((_field.size.x - (s.x + gap) * n + gap) * 0.5)
-	return Vector2(x + (s.x + gap) * k, _tabs_top() + family_tab(FAMS[0]).size.y + A_SLOTS_GAP)
-
-
-func _fill_tabs() -> void:
-	if _tabs.is_empty():
-		for f: StringName in FAMS:
-			var t := MachineFamilyTab.new(f, layout)
-			t.picked.connect(pick)
-			_tabs[f] = t
-			_tab_row.add_child(t)
-	var gap: float = TAB_GAP[layout]
-	for i in FAMS.size():
-		var t := family_tab(FAMS[i])
-		if layout == &"b":
-			t.position = Vector2(B_LEFT, B_TABS_Y + (t.size.y + gap) * i)
-		else:
-			t.position = Vector2(roundf((_field.size.x - (t.size.x + gap) * FAMS.size() + gap) * 0.5)
-				+ (t.size.x + gap) * i, _tabs_top())
-		t.selected = FAMS[i] == _family
-		t.count_text = "%d/%d" % [_fam_have(FAMS[i]), _defs(FAMS[i]).size()]
-		t.tooltip_text = tr("UI_BUILD_FAM_SUB_%s" % String(FAMS[i]).to_upper())
+	var step := MachinePermit.SIZE.x + SLOT_GAP
+	return Vector2(roundf((_field.size.x - step * n + SLOT_GAP) * 0.5) + step * k, SLOTS_Y)
 
 
 ## Zasoby gracza w jednostkach kosztu (sekundy piasku, sztuki).
@@ -565,52 +552,96 @@ func _slot_state(id: StringName) -> Dictionary:
 		"why": tr("WHY_%s" % why.to_upper()) if why != "" and not can_build(id) else ""}
 
 
-## Mysz: dymek pojawia się dopiero, gdy kursor chwilę postoi – przelot nad slotami nic nie zmienia.
+## Mysz: druk unosi się od razu, dymek dopiero, gdy kursor chwilę postoi.
 func _on_pointed(id: StringName, on: bool) -> void:
 	if not on and slot(id) != null and slot(id).get_global_rect().has_point(get_global_mouse_position()):
-		return  # kursor zszedł na pole ZBUDUJ tego samego slotu
+		return  # kursor zszedł na karteczkę „stoi” tego samego druku
+	if panel() != null or _stamping != &"":
+		return
 	var to := id if on else &""
+	if to != _hover:
+		if on:
+			AudioHub.play("ui_hover")
+		_hover = to
+		_drop_tip()
+		_apply_hot()
 	_dwell = get_tree().create_timer(DWELL_S)
 	_dwell.timeout.connect(_dwelt.bind(_dwell, to))
 
 
 func _dwelt(t: SceneTreeTimer, id: StringName) -> void:
-	if t == _dwell and is_inside_tree() and id != _hover:
+	if t == _dwell and is_inside_tree() and id == _hover:
 		hover(id)
 
 
-func _apply_marks() -> void:
+func _apply_hot() -> void:
 	for id: StringName in _kinds:
 		slot(id).hot = id == _hover
-	for f: StringName in _tabs:
-		family_tab(f).fresh = _new.keys().any(func(m: StringName) -> bool:
-			return (DB.machine(m) as MachineDef).family == f)
+
+
+func _apply_marks() -> void:
+	_apply_hot()
+	var fams: Dictionary = {}
+	for m: StringName in _new:
+		fams[(DB.machine(m) as MachineDef).family] = true
+	_stones.set_fresh(fams)
 	_show_tip()
 
 
-## Dymek wskazanej Maszyny (karteczka UiTip) obok slotu: co robi i liczby; bez schematu – skąd go wziąć.
-func _show_tip() -> void:
+func _drop_tip() -> void:
 	if _tip != null:
 		_tip.queue_free()
 		_tip = null
-	var s := slot(_hover)
-	if s == null:
-		return
-	_tip = UiTip.panel()
-	_tip.name = "SlotTip"
-	_tip.z_index = 5
-	var box := UiBits.vbox(6)
-	var w := TIP_W - TIP_PAD * 2.0
-	box.add_child(UiTip.head(tr(s.def.name_key) if _known(_hover) else "???"))
-	for line in _tip_lines(s.def):
+
+
+## Karteczka UiTip z nagłówkiem i wierszami, nad punktem `foot` (środek dolnej krawędzi), w granicach pola.
+func _make_tip(id: String, head: String, lines: Array[String], foot: Vector2, w: float) -> PanelContainer:
+	var t := UiTip.panel()
+	t.name = id
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	t.z_index = 5
+	var box := UiBits.vbox(4)
+	box.add_child(UiTip.head(head))
+	for line in lines:
 		box.add_child(UiTip.text(line, w))
-	_tip.add_child(box)
-	_slots.add_child(_tip)
-	_tip.reset_size()
-	var x := s.position.x + s.size.x + TIP_GAP
-	if x + _tip.size.x > _field.size.x - TIP_GAP:
-		x = s.position.x - TIP_GAP - _tip.size.x
-	_tip.position = Vector2(x, s.position.y + TIP_GAP).round()
+	t.add_child(box)
+	_field.add_child(t)
+	t.reset_size()
+	_place_tip(t, foot)
+	_place_tip.call_deferred(t, foot)  # wysokość znana dopiero po zawinięciu tekstu
+	return t
+
+
+func _place_tip(t: PanelContainer, foot: Vector2) -> void:
+	if not is_instance_valid(t):
+		return
+	t.reset_size()
+	t.position = Vector2(clampf(foot.x - t.size.x * 0.5, TIP_GAP, _field.size.x - TIP_GAP - t.size.x),
+		maxf(TIP_TOP, foot.y - t.size.y)).round()
+
+
+## Dymek wskazanej Maszyny nad jej drukiem: co robi i liczby; bez schematu – skąd go wziąć.
+func _show_tip() -> void:
+	_drop_tip()
+	var s := slot(_hover)
+	if s == null or _stamping != &"":
+		return
+	_tip = _make_tip("SlotTip", tr(s.def.name_key) if _known(_hover) else "???", _tip_lines(s.def),
+		s.position + Vector2(s.size.x * 0.5, -MachinePermit.LIFT - TIP_GAP), TIP_W - TIP_PAD * 2.0)
+
+
+## Nazwa kategorii nad kamieniem (na samym kamieniu tylko ikona); `i` −1 – kursor zszedł.
+func _show_stone_tip(i: int) -> void:
+	if _stone_tip != null:
+		_stone_tip.queue_free()
+		_stone_tip = null
+	if i < 0 or panel() != null:
+		return
+	AudioHub.play("ui_hover")
+	var key := String(FAMS[i]).to_upper()
+	var tile := _stones.tiles()[i]
+	_stone_tip = _make_tip("StoneTip", tr("UI_FAMILY_%s" % key), [tr("UI_BUILD_FAM_SUB_%s" % key)] as Array[String],
+		_stones.position + tile.position + Vector2(CharStoneRow.STONE.x * 0.5, -TIP_GAP), 0.0)
 
 
 func _tip_lines(d: MachineDef) -> Array[String]:
@@ -621,9 +652,7 @@ func _tip_lines(d: MachineDef) -> Array[String]:
 		return out
 	var prev: Dictionary = a.get("preview", {})
 	out.append(tr(d.desc_key).format(prev.get("desc_args", {})))
-	out.append("%s: %s" % [tr("UI_MSHEET_CYCLE"),
-		tr("UI_MSHEET_SECONDS_FMT").format({"s": TextFmt.fmt(d.work_time_s, "num")})])
-	out.append("%s: %d" % [tr("UI_MSHEET_AT_ONCE"), d.series_size])
-	if _built.has(d.id):
-		out.append(tr("UI_MACHINES_OPEN_HINT"))
+	out.append("%s: %s · %s: %d" % [tr("UI_MSHEET_CYCLE"),
+		tr("UI_MSHEET_SECONDS_FMT").format({"s": TextFmt.fmt(d.work_time_s, "num")}), tr("UI_MSHEET_AT_ONCE"),
+		d.series_size])
 	return out

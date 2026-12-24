@@ -7,6 +7,7 @@
 # `--entry` – wygrane jako wejście w bonus (tier 3, bonus_triggered: ReelBigShot + pokaz symboli ReelWinFx).
 # Wild (20.12.2026): czwarty człon planu `w=<pola>` (np. `blood:1:wiersz z wildem:w=4`, pola rozdzielone `+`) kładzie
 # Pieczęć (`seal`) na tych polach i dopisuje `wild_cells` do wpisów `wins`; `--plan=wild` – zestaw pokazów z wildem.
+# Człon `t=2` – mocna wygrana (np. `hourglass:3:mocna:t=2`).
 # Na stdout `PLAY <i> <etykieta> frame <klatka>` (start pokazu = klatka + ok. 93 przy 60 fps).
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/reel_win_probe.tscn --write-movie <out>.avi --fixed-fps 60 -- --plan=all
@@ -79,10 +80,14 @@ static func _parse(spec: String) -> Array:
 			for x in p[1].split("+", false):
 				ls.append(int(x))
 			var wc: Array = []
-			if p.size() > 3 and p[3].begins_with("w="):
-				for x in p[3].substr(2).split("+", false):
-					wc.append(int(x))
-			out.append([p[0], ls, p[2] if p.size() > 2 else item, wc])
+			var tier := 1
+			for o in p.slice(3):
+				if o.begins_with("w="):
+					for x in o.substr(2).split("+", false):
+						wc.append(int(x))
+				elif o.begins_with("t="):
+					tier = int(o.substr(2))
+			out.append([p[0], ls, p[2] if p.size() > 2 else item, wc, tier])
 	return out
 
 
@@ -126,5 +131,6 @@ func _emit(p: Array) -> void:
 		if li >= 0:
 			hit.append(li)
 	print("PLAY %d %s frame %d" % [_i, p[2], Engine.get_frames_drawn()])
-	EventBus.reels_spun.emit({"grid": g, "wins": wins, "tier": 3 if _entry else 1, "spin_n": 100 + _i,
+	var tier := 3 if _entry else (int(p[4]) if p.size() > 4 else 1)
+	EventBus.reels_spun.emit({"grid": g, "wins": wins, "tier": tier, "spin_n": 100 + _i,
 		"mode": "normal", "total": {"blood": 6.0}, "lines": hit, "bonus_triggered": _entry})

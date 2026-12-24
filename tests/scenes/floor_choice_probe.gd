@@ -5,7 +5,8 @@
 # Gra ręczna: godot --path . res://tests/scenes/floor_choice_probe.tscn -- --loop=1
 # Opcje: [--cards=1|2|3] – od ilu przejść zacząć; [--loop=1] – kolejne piętra (3 → 2 → 1 → od nowa)
 #   [--rounds=n] – po tylu piętrach koniec; [--play=<s>] – ile trwa piętro; [--hover=0..2] – wskazany druk
-#   [--title=a|b|c] – wygląd podpisu (sam napis / sztandar / druk); [--only-title] – bez wyboru: samo wejście na −2
+#   [--only-title] – bez wyboru: samo wejście na −2
+#   z --only-title: [--name=<klucz>] – inna nazwa; [--floor=n] – numer piętra; [--offer=1] – wisi kwit „na kredyt”
 #   [--film] – kursor sam gra: ciągnie dźwignię i klika druk PICKS; [--lang=pl|en] [--rm]
 extends Node
 
@@ -51,7 +52,6 @@ func _ready() -> void:
 	Save.enabled = false
 	Settings.persist = false
 	TranslationServer.set_locale(str(_arg["lang"]))
-	FloorSign.look = StringName(str(_arg.get("title", FloorSign.LOOK)))
 	if _film:
 		_cursor = ProbeCursor.add_to(self, REST)
 	add_child(MAIN.instantiate())
@@ -73,7 +73,10 @@ func _run() -> void:
 	_floor += r
 	_new_life()
 	if _only_title:
-		_sign().announce(2, tr("UI_FLOOR_PURGATORY_NAME"))
+		if _arg.has("offer"):
+			await _hang_offer()
+		_sign().announce(int(_arg.get("floor", 2)),
+			LevelPaper.circle_name(str(_arg.get("name", "UI_FLOOR_PURGATORY_NAME"))))
 		await _sign().finished
 		await _wait(0.5)
 		get_tree().quit()
@@ -90,6 +93,15 @@ func _run() -> void:
 	await _sign().finished
 	await _wait(1.0)
 	get_tree().quit()
+
+
+## Prawdziwa oferta „Godziny na kredyt” – sonda tylko przyspiesza jej warunki.
+func _hang_offer() -> void:
+	Run.sand_ticks = DB.balance.s_to_ticks(105.0)
+	Run.chute.waves = maxi(Run.chute.waves, int(DB.balance.get_value("credit.offer.min_wave", 0)))
+	while Run.credit.state != CreditSystem.ST_OFFERED:
+		await get_tree().process_frame
+	await _wait(0.6)
 
 
 ## Piętro trwa kilka sekund; na filmie kursor pociąga dźwignię.

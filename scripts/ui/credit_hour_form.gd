@@ -1,33 +1,39 @@
 # CreditHourForm – druk „Przedłużenie terminu” (`WNIOSEK N-1`) na ekranie działu umów, w stylu druku poziomu
 # (LevelOrderForm): papier `form_credit` (art/v3/gen_credit_hour.py) o oderwanych brzegach, pismo maszynowe (DocFont).
-# Na druku: wykonawca, powód, dodatkowy czas, trzy kary do wyboru (CreditHourTerm – ikona i ilość) i jedno pole stempla
-# (CreditHourSeal). Przebieg: zaznaczona kara → klik w pole → stempel spada (te same czasy co SurvivorForm) → w chwili
-# uderzenia sygnał `stamped`, zostaje odcisk. „Ogranicz ruch”: druk od razu gotowy, bez stempla i drgań. Nic nie liczy
-# – dane ze snapshotu. Umorzenie kary to osobny aneks obok (CreditWaiverAnnex).
+# Na druku: wykonawca, powód, dodatkowy czas, trzy kary do wyboru (CreditHourTerm – ikona i ilość), a na dole z lewej
+# opcja WSZYSTKO ALBO NIC (CreditHourGamble), z prawej pole stempla PŁACĘ (CreditHourSeal). Na druku zostaje zawsze
+# najwyżej jeden odcisk: teczka działu (zapłacono) albo wynik losowania (`stamp_verdict`).
+# Przebieg: zaznaczona kara → klik w pole stempla → stempel spada (te same czasy co SurvivorForm) → w chwili uderzenia
+# sygnał `stamped`; klik w grę → sygnał `gambled`, losowanie prowadzi ekran (GambleDraw). „Ogranicz ruch”:
+# druk od razu gotowy, bez stempla i drgań. Nic nie liczy – dane ze snapshotu.
 class_name CreditHourForm
 extends Control
 
-signal stamped(term: String)
+signal stamped(term: String)  # stempel uderzył – kara do pobrania
+signal gambled(term: String)
 
 const ART := &"form_credit"
-const SIZE := Vector2(880, 892)
+const SIZE := Vector2(880, 1032)
 const TEXT_X := 36.0
 const TEXT_W := 814.0
 const FIELD_X := 280.0  # lewa krawędź wpisanych wartości
 const HEAD := Rect2(36, 31, 814, 24)
-# Linie arkusza (gen_credit_hour.py): 132 pod tytułem, 178 i 224 wiersze, 300 nad karami, 650 nad polem stempla.
-const TITLE := Rect2(36, 84, 814, 48)
-const WHO_Y := 134.0
-const WHY_Y := 179.0
-const FIELD_H := 46.0
-const HOURS := Rect2(36, 228, 814, 75)
-const PICK := Rect2(36, 319, 814, 34)
-const TERMS_Y := 360.0
-const TERM_H := 92.0
-const WATCH := Vector2(37.5, 50)  # zegarek tuż za liczbą, stoi na jej linii (art/v3/gen_time_icon.py)
+# Linie arkusza (gen_credit_hour.py): 142 pod tytułem, 196 i 250 wiersze, 348 nad karami, 746 nad polem stempla.
+const TITLE := Rect2(36, 90, 814, 50)
+const WHO_Y := 143.0
+const WHY_Y := 197.0
+const FIELD_H := 54.0
+const HOURS := Rect2(36, 255, 814, 92)
+const PICK := Rect2(36, 368, 814, 36)
+const TERMS_Y := 416.0
+const TERM_H := 106.0
+const WATCH := Vector2(51, 50)  # zegarek tuż za liczbą, stoi na jej linii (art/v3/gen_time_icon.py)
 const WATCH_GAP := 12.0
-const WATCH_Y := 5.0  # od góry wiersza HOURS
-const SEAL := Rect2(36, 684, 814, 156)  # gen_credit_hour.py: SEAL
+const WATCH_Y := 13.0  # od góry wiersza HOURS
+const SEAL := Rect2(520, 780, 330, 190)  # gen_credit_hour.py: SEAL
+const GAMBLE := Rect2(36, 780, 464, 190)
+const VERDICT_WON := &"stamp_waived"  # zerwane kajdany: kara umorzona
+const VERDICT_LOST := &"stamp_double"  # rogata czaszka ×2
 # Pismo jak na druku poziomu (LevelOrderForm.TYPE): tytuł, liczba, etykieta, opis.
 const TITLE_PX := 46
 const VALUE_PX := 58
@@ -46,11 +52,13 @@ var terms: Array[CreditHourTerm] = []
 var picked := ""
 var _body: Control
 var _seal: CreditHourSeal
+var _gamble: CreditHourGamble
 var _tool: TextureRect
 var _slide_t := -1.0  # < 0 – jeszcze schowany
 var _stamp_t := -1.0  # < 0 – stempel nie ruszył
 var _hit := false
 var _locked := false
+var _verdict := ""  # nowa treść wiersza kary po losowaniu
 
 
 func _init() -> void:
@@ -91,6 +99,9 @@ func setup(run: Dictionary) -> void:
 		row.chosen.connect(pick)
 		terms.append(row)
 		_body.add_child(row)
+	_gamble = CreditHourGamble.new(GAMBLE, credit.get("waiver", {}))
+	_gamble.pressed.connect(gamble_here)
+	_body.add_child(_gamble)
 	_seal = CreditHourSeal.new(SEAL)
 	_seal.pressed.connect(stamp_here)
 	_body.add_child(_seal)
@@ -143,6 +154,7 @@ func reset() -> void:
 	_stamp_t = -1.0
 	_hit = false
 	_seal.clear()
+	_gamble.reopen()
 	for t in terms:
 		t.locked = false
 
@@ -159,6 +171,7 @@ func pick(id: String) -> void:
 	for t in terms:
 		t.on = t.id() == id
 	_seal.ready_to_stamp = true
+	_gamble.show_term(picked_term().term)
 	AudioHub.play("ui_click")
 
 
@@ -175,6 +188,28 @@ func stamp_here() -> void:
 		LevelPaper.jolt(_seal)
 		return
 	lock()
+	_gamble.close(false)
+	_drop()
+
+
+## WSZYSTKO ALBO NIC: druk czeka na wynik losowania z pustym polem stempla.
+func gamble_here() -> void:
+	if _locked or not _gamble.available():
+		return
+	lock()
+	_seal.close()
+	_gamble.close(true)
+	gambled.emit(picked)
+
+
+## Po losowaniu spada jeden odcisk wyniku, a wiersz kary się zmienia: UMORZONO albo kara ×2 – w chwili uderzenia.
+func stamp_verdict(won: bool) -> void:
+	_verdict = tr("UI_CREDIT_WAIVER_WON") if won else CreditHourTerm.price(picked_term().term.get("waiver", {}))
+	_seal.use(VERDICT_WON if won else VERDICT_LOST)
+	_drop()
+
+
+func _drop() -> void:
 	_seal.close()
 	_stamp_t = SurvivorForm.FALL_S if Settings.reduce_motion else 0.0
 
@@ -189,6 +224,7 @@ func picked_term() -> CreditHourTerm:
 func focus_first(after: Control) -> void:
 	var chain: Array[Control] = []
 	chain.assign(terms)
+	chain.append(_gamble)
 	chain.append(_seal)
 	chain.append(after)
 	for i in chain.size():
@@ -248,6 +284,8 @@ func _apply_stamp() -> void:
 	if not _hit and _stamp_t >= SurvivorForm.FALL_S:
 		_hit = true
 		AudioHub.play("stamp_hit")
+		if _verdict != "":
+			picked_term().strike(_verdict)
 		stamped.emit(picked)
 	_seal.close(_hit and (still or _stamp_t >= up_at))
 	_tool.visible = not still and _stamp_t < up_at + SurvivorForm.LIFT_S

@@ -2,6 +2,7 @@
 # Zajmowanie: 1 miejsce; 2 Gniazda = 2 sasiednie w rzedzie; 4 = kwadrat 2×2 (M2 §5; mechaniki/03 §2.6 ROBOCZE).
 # Kolejnosc szukania: rzad po rzedzie od lewej (03 §2.4). Pozycje px dla UI: cell_to_px (balance floor.*).
 # Limit miejsc: floor.max_slots (nie wiecej niz siatka); +1 miejsce kupione w Sklepie: add_slot (efekt add_floor_slot).
+# Limit Gniazd przy budowie tylko przy floor.slots_block (MachineSystem.has_slots_for); siatka zawsze (no_place).
 # Instancja: Run.floor_sys. Nie tickuje.
 class_name FloorSystem
 extends RefCounted

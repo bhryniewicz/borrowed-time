@@ -17,7 +17,8 @@ import gen_undevil_stamp as g
 
 H = 100  # px pliku
 BLACK = (0.0, 0.0, 0.0)
-GAME = "b"
+GAME = "a"  # wybór autora 24.12.2026: kreska piórkiem, 12 godzin, lekko przekrzywiony
+TILT = 10  # stopnie, w prawo
 
 
 def hands(a, x, y, r, v, k=1.0):
@@ -40,12 +41,13 @@ def crown(a, x, y, r):
     a.ring(x, y - r * 1.42, r * 0.23, r * 0.13)
 
 
-def drawn():  # a: kreska piórkiem – jasna tarcza, łańcuszek
+def drawn():  # a: kreska piórkiem – jasna tarcza z dwunastoma godzinami, łańcuszek, całość przekrzywiona
     a = st.Art()
     x, y, r = 700, 420, 230
     a.ring(x, y, r * 0.92, r * 0.13)
-    ticks(a, x, y, r, 255, 4, 0.76, 0.58, 0.10)
-    hands(a, x, y, r, 255, 0.85)
+    ticks(a, x, y, r, 255, 12, 0.79, 0.66, 0.06)
+    ticks(a, x, y, r, 255, 4, 0.79, 0.60, 0.10)
+    hands(a, x, y, r, 255, 0.78)
     crown(a, x, y, r)
     c = [(x + r * u, y + r * v) for u, v in ((0.25, -1.46), (0.95, -1.66), (1.42, -1.10), (1.36, -0.55), (1.62, -0.02))]
     q = np.array(st.curve(*c, n=300))
@@ -57,6 +59,7 @@ def drawn():  # a: kreska piórkiem – jasna tarcza, łańcuszek
             st.link(a, u, v, r * 0.17)
         else:
             a.line(u, v, r * 0.11)
+    a.im = a.im.rotate(-TILT, Image.BICUBIC, center=(x * st.S, y * st.S))
     return a
 
 

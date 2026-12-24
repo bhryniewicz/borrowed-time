@@ -9,6 +9,6 @@ name_key = "PERK_FIFTH_SLOT_NAME"
 desc_key = "PERK_FIFTH_SLOT_DESC"
 desc_args = {"n": ["@effects.0.value", "int"]}
 effects = Array[Dictionary]([{"type": "stat_mod", "stat": "slots_start", "op": "add", "value": 1}])
-icon_id = &"icon_perk_fifth_slot"
+icon_id = &""
 status = &"implemented"
-note = "perki/01 §2.2 · ROBOCZE"
+note = "perki/01 §2.2 · ROBOCZE · UKRYTY 24.12.2026 (autor: limit Gniazd wyłączony, floor.slots_block false) – puste icon_id chowa go z paska perków. Przywrócenie: icon_id = &\"icon_perk_fifth_slot\". Przyszła pula losowania perków ma go pomijać, dopóki slots_block = false"

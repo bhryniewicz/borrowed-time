@@ -102,13 +102,25 @@ bVVVf
 
 
 # ---------------------------------------------------------------- symbol automatu (28×28 komórek po 3 px)
+SYM_R = 8.5  # promień koperty (24.12.2026, autor: minimalnie mniejszy; było 9.5 → 21 → 19 komórek szerokości)
+SYM_NUDGE = (2, 0)  # px: 19 komórek nie ma środka w siatce 3 px, kafel leży 0,5 px na prawo (jak w gen_symbols_pixel)
+
+
 def sym_a() -> Art:  # sam zegarek, największa tarcza
     a = Art(28, 30)
-    dial(a, 13.5, 17.5, 9.5, 2.0, hands=())
-    a.put(10, 3, RING)
-    a.fill(a.box(13, 12, 14, 18), "V")
-    a.fill(a.line([(13.5, 17.5), (17.5, 20)], 1.6), "V")
+    dial(a, 13.5, 17.5, SYM_R, 2.0, hands=())
+    a.put(10, 4, RING)
+    a.fill(a.box(13, 13, 14, 18), "V")
+    a.fill(a.line([(13.5, 17.5), (17, 19.7)], 1.6), "V")
     return a
+
+
+def symbol_image(a: Art) -> Image.Image:
+    """Symbol 84×84: rysunek na płótnie 28×28 komórek + przesunięcie SYM_NUDGE."""
+    im = place(cells(a), 28, 28, 3)
+    out = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    out.paste(im, SYM_NUDGE)
+    return out
 
 
 def sym_b() -> Art:  # łańcuszek z prawej, jak na wielkim bębnie i stemplu
@@ -145,7 +157,7 @@ def place(im: Image.Image, w: int, h: int, px: int, at=None) -> Image.Image:
 def symbol() -> None:
     preview = any(a.startswith("--out=") for a in sys.argv)
     for k in SYMBOLS if preview else (GAME,):
-        im = place(cells(SYMBOLS[k]()), 28, 28, 3)
+        im = symbol_image(SYMBOLS[k]())
         if preview:
             save(im, f"sym_hourglass_{k}.png")
         if k == GAME:

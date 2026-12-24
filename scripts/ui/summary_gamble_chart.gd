@@ -42,6 +42,7 @@ var _t := -1.0  # < 0 – oferta, linia jeszcze nie ruszyła
 var _won := false
 var _over := false
 var _ink_a := 1.0
+var _settled := false  # leży na niej pieczątka
 var _next_click := 0.0
 var _tag: Label
 var _outs: Array[Control] = []  # [wygrana, zero]
@@ -103,9 +104,13 @@ func finish() -> void:
 	ended.emit()
 
 
-## Pieczątka uderzyła – linia pod nią blednie, żeby napis był czytelny.
+## Pieczątka uderzyła po prawej, na kwotach i metce: znikają (wynik mówi odcisk i raport), linia blednie.
 func settle() -> void:
 	_ink_a = UNDER_A
+	_settled = true
+	_tag.visible = false
+	for o in _outs:
+		o.visible = false
 	queue_redraw()
 
 
@@ -181,7 +186,7 @@ func _draw() -> void:
 	_dashes(RAIL_TOP, 0.0, OUT_X, Pal.INK, 2.0)
 	_dashes(RAIL_BOT, 0.0, OUT_X, Pal.BLOOD, 2.0)
 	_dashes(_y(_pts[0]), 0.0, TAG.position.x, Color(Pal.FLESH_DARK, 0.9), 2.0)
-	if _over:
+	if _over and not _settled:
 		var o := _outs[0 if _won else 1]
 		draw_rect(Rect2(o.position, o.size).grow(3), Color(Pal.INK if _won else Pal.BLOOD, 0.16))
 		draw_rect(Rect2(o.position, o.size).grow(3), Pal.INK if _won else Pal.BLOOD, false, 3.0)
@@ -190,7 +195,8 @@ func _draw() -> void:
 		_draw_line(u, tip)
 	draw_circle(tip, 9.0, Pal.VOID, true, -1.0, true)
 	draw_circle(tip, 6.0, Pal.ALARM, true, -1.0, true)
-	_draw_tag(h)
+	if not _settled:
+		_draw_tag(h)
 
 
 func _draw_line(u: float, tip: Vector2) -> void:

@@ -34,13 +34,14 @@
 # (`play_finished`).
 # 17.12.2026 (prośba autora): trzy łuki pod licznikami = zakładki MACHINES · SHOP · ALEMBIC (PanelTabs, sloty `tab_*`);
 # trzymane przy dolnym kawałku ramy (łuki leżą głównie w nim), żeby na wyższym oknie nie rozjechały się z grafiką.
-# 18.12.2026 (punkt C makiety panelu, autor chce zobaczyć – `LAYOUT_C`): ikona zakładki wyżej w łuku, tabliczka
-# z napisem wpuszczona w podstawę łuku (PanelTabButton), pas ~42 px pod łukami wolny (rezerwa na rząd efektów),
-# koszt pociągnięcia wajchy jako druga linia tabliczki timera (HourglassNiche) zamiast napisu przy krawędzi ekranu.
+# 24.12.2026 (autor): zamiast łuków trzy kamienne tabliczki we wnęce między dwiema rozsuniętymi kolumnami (PanelTabs,
+# art/v3/gen_side_panel_tabs.py); sama rama ma w tym miejscu gładki mur (`side_panel_v6_*` → pliki `*-wall.png`).
+# 18.12.2026 (`LAYOUT_C`): koszt pociągnięcia tylko w dymku wajchy (linia pod timerem usunięta 24.12.2026 – autor:
+# „zwykły timer i nic więcej”).
 class_name SidePanelJ4
 extends Control
 
-## Układ C (18.12.2026): false – dawny układ (tabliczki pod łukami, koszt pod wajchą)
+## Układ C (18.12.2026): false – dawny układ (koszt pod wajchą)
 const LAYOUT_C := true
 
 ## v6 (14.12): szerokość ramy z JSON slotów (`_width`; v5 – 413)
@@ -66,8 +67,8 @@ var _reels: ReelGrid
 var _lever: ReelLever
 var _reel_hud: ReelHud
 var _survivor_choice: ReelSurvivorChoice
-var _tabs: PanelTabs  # 3 zakładki w łukach pod licznikami (null bez slotów `tab_*`)
-var _crest: PanelCrest  # czaszka ramy w łuku nad bębnami = przycisk mocy klasy (kropki ładunku)
+var _tabs: PanelTabs  # 3 zakładki (tabliczki) pod licznikami (null bez slotów `tab_*`)
+var _crest: PanelCrest  # kaptur w łuku nad bębnami = przycisk mocy klasy (lampki ładunku)
 var _hot: ReelHotView  # „Gorąca seria” (tylko postać z tą cechą)
 var _power_fx: ReelPowerFx  # efekty mocy klasy na maszynie
 
@@ -86,7 +87,7 @@ func _ready() -> void:
 	_niche.name = "HourglassNiche"
 	add_child(_niche)
 	var hg := SidePanelSlots.rect("hourglass")
-	_crest = PanelCrest.new()  # 18.12.2026: czaszka ramy = moc klasy (kropki ładunku, klik; PanelCrest)
+	_crest = PanelCrest.new()
 	_crest.name = "Crest"
 	add_child(_crest)
 	_crest.place(hg)
@@ -106,7 +107,7 @@ func _ready() -> void:
 
 func _fit() -> void:
 	_place_frame()
-	if _tabs != null:  # łuki zakładek w dolnym kawałku ramy – przesunięcie jak dół ramy
+	if _tabs != null:  # wnęka zakładek stoi na cokole – przesunięcie jak dół ramy
 		_tabs.position = Vector2(0, _bottom.position.y - _frame.size.y)
 	queue_redraw()
 
@@ -126,15 +127,19 @@ func _make_reels() -> void:
 	var near := ReelNearMiss.new()  # „prawie trafione” bonusu – nad bębnami i wajchą, pod okrzykami
 	near.grid = _reels
 	near.sfx = sfx
+	near.hood = _crest.hood()
 	add_child(near)
 	_reel_hud = ReelHud.new()
 	_reel_hud.grid = _reels
 	_reel_hud.res_row = _res
 	_reel_hud.niche = _niche
 	_reel_hud.sfx = sfx
+	_reel_hud.hood = _crest.hood()
 	_reel_hud.shake_target = self
 	add_child(_reel_hud)
-	_power_fx = ReelPowerFx.new()  # moc klasy (czaszka ramy – PanelCrest): okrzyk i efekty na maszynie
+	# kolejność zamiast z_index: z_index działa na całe płótno i kaptur wychodził na menu, druk porzucenia i raport
+	move_child(_crest, -1)
+	_power_fx = ReelPowerFx.new()  # moc klasy (kaptur w łuku – PanelCrest): okrzyk i efekty na maszynie
 	_power_fx.grid = _reels
 	_power_fx.lever = _lever
 	_power_fx.niche = _niche
@@ -148,7 +153,7 @@ func _make_reels() -> void:
 	big_shot.sfx = sfx
 	big_shot.panel = self
 	add_child(big_shot)
-	if LAYOUT_C:  # koszt pociągnięcia na tabliczce timera – pod wajchą puste (węzeł zostaje, ReelLever bez zmian)
+	if LAYOUT_C:  # koszt pociągnięcia tylko w dymku wajchy – pod wajchą puste (węzeł zostaje, ReelLever bez zmian)
 		var cost := _lever.get_node_or_null(^"Cost")
 		if cost != null:
 			for c: Node in cost.get_children():
@@ -197,7 +202,7 @@ func survivor_choice() -> ReelSurvivorChoice:
 	return _survivor_choice
 
 
-## Czaszka mocy klasy w łuku – dla sond i testów.
+## Kaptur mocy klasy w łuku – dla sond i testów.
 func crest() -> PanelCrest:
 	return _crest
 

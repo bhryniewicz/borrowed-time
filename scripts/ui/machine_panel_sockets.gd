@@ -11,7 +11,7 @@ extends Control
 signal pressed(index: int)
 signal settled
 
-const SIZE := Vector2(474, 428)
+const SIZE := Vector2(474, 358)  # niżej na druku stoi ROZBIÓRKA
 const PX := Vector2(176, 176)
 const GEM := Vector2(96, 96)  # kadr kamienia (ilustracja 128 px)
 const FLASH := Vector2(144, 144)  # klatka taśmy błysku = 1,5 × pudełko kamienia
@@ -24,7 +24,6 @@ const SCALE_3 := 0.75  # trzy oprawy: siatka ×4 → ×3
 const TEXT_Y := 244.0
 const NAME_H := 30.0
 const TEXT_W_MAX := 400.0
-const FOOT := Rect2(0, 402, 474, 22)
 const HEAD_PX := 23
 const NAME_PX := 24
 const NAME_MIN_PX := 14
@@ -37,8 +36,6 @@ const BLINK_S := 0.7
 const CLOSE_S := 0.12
 const REST_S := 0.4  # taśma błysku dogrywa, zanim kamień przejdzie w refleks spoczynkowy
 const FADE_S := 0.2
-const POP_S := 0.22
-const POP_STEP_S := 0.09
 
 var busy := false  # trwa osadzanie – stan z gry nakłada się dopiero po nim
 var active := -1:
@@ -94,10 +91,6 @@ func _rebuild() -> void:
 	for i in _n:
 		_add_socket(i)
 		_add_text(i)
-	if not _crystals.is_empty():
-		var foot := _label(tr("UI_MPANEL_LOST"), 16, false, Pal.SCAB_DARK, FOOT, self)
-		foot.name = "Lost"
-		foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 
 func _scale() -> float:
@@ -180,7 +173,7 @@ func _add_text(i: int) -> void:
 	var box := Control.new()
 	box.name = "Text_%d" % i
 	box.position = Vector2(roundf(_column() * (i + 0.5) - w * 0.5), TEXT_Y)
-	box.size = Vector2(w, FOOT.position.y - TEXT_Y)
+	box.size = Vector2(w, SIZE.y - TEXT_Y)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(box)
 	_texts.append(box)
@@ -301,23 +294,6 @@ func _process(delta: float) -> void:
 
 
 # --- ruch -----------------------------------------------------------------------------------------------------------
-
-## Oprawy wyskakują po kolei, za nimi podpisy.
-func enter(delay: float) -> void:
-	if Settings.reduce_motion:
-		return
-	for i in _frames.size():
-		var f := _frames[i]
-		var t0 := delay + POP_STEP_S * i
-		f.scale = Vector2.ZERO
-		var tw := f.create_tween()
-		tw.tween_interval(t0)
-		tw.tween_callback(AudioHub.play.bind("ui_lock"))
-		tw.tween_property(f, "scale", Vector2.ONE * _scale(), POP_S).set_trans(Tween.TRANS_BACK) \
-			.set_ease(Tween.EASE_OUT)
-		_texts[i].modulate.a = 0.0
-		_texts[i].create_tween().tween_property(_texts[i], "modulate:a", 1.0, POP_S * 0.5).set_delay(t0 + POP_S * 0.5)
-
 
 func deny(i: int) -> void:
 	if i >= 0 and i < _frames.size():

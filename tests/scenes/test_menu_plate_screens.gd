@@ -41,12 +41,12 @@ func test_credits_block_is_centered() -> void:
 
 func test_abandon_back() -> void:
 	for keys: Array in [[KEY_ENTER], [KEY_ESCAPE]]:
-		var f := AbandonForm.ask(_host(), "Job 1")
+		var f := AbandonForm.ask(_host())
 		var got: Array[bool] = []
 		f.answered.connect(func(v: bool) -> void: got.append(v))
 		await wait_process_frames(2)
 		_no_windows(f)
-		assert_true(f.stay.has_focus(), "na start POWRÓT")
+		assert_true(f.back.has_focus(), "na start strzałka powrotu")
 		for k: Key in keys:
 			_key(k)
 		assert_eq(got, [false] as Array[bool], "jedna odpowiedź")
@@ -55,13 +55,13 @@ func test_abandon_back() -> void:
 
 
 func test_abandon_stamps_before_answer() -> void:
-	var f := AbandonForm.ask(_host(), "Job 1")
+	var f := AbandonForm.ask(_host())
 	var got: Array[bool] = []
 	f.answered.connect(func(v: bool) -> void: got.append(v))
 	await wait_process_frames(2)
 	var stamp := f.get_node(^"Plate/Sheet/Stamp") as Control
 	_key(KEY_RIGHT)
-	assert_true(f.quit.has_focus() and f.quit.lit())
+	assert_true(f.seal.has_focus() and f.seal.lit())
 	await wait_process_frames(2)
 	assert_false(stamp.visible, "bez podglądu stempla na wskazanym polu")
 	_key(KEY_ENTER)

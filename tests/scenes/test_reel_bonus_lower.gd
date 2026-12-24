@@ -68,7 +68,7 @@ func _assert_all_back() -> void:
 	assert_eq(_panel.tabs().z_index, 0)
 	assert_eq((_panel.get_node(^"Crest") as CanvasItem).modulate.a, 1.0, "czaszka mocy")
 	assert_false((_panel.get_node(^"HourglassNiche") as HourglassNiche).clock_only, "koszt pociągnięcia")
-	assert_false(_bonus().lower.is_visible_in_tree(), "maszyneria bonusu schowana")
+	assert_false(_bonus().lower.is_visible_in_tree(), "mur bonusu schowany")
 	_panel.tabs().refresh()
 	for t: Array in PanelTabs.TABS:
 		var tb := _panel.tabs().button(t[0])
@@ -85,7 +85,7 @@ func test_only_drum_clock_and_menu_in_bonus() -> void:
 	assert_true((_panel.get_node(^"HourglassNiche") as Control).is_visible_in_tree(), "zegar zostaje")
 	assert_true(_panel.lever().is_visible_in_tree(), "wajcha zostaje")
 	assert_true(_bonus().drum.is_visible_in_tree() and _bonus().lower.is_visible_in_tree())
-	assert_eq(_bonus().lower.counter(), &"", "na tabliczce nazwa bonusu")
+	assert_eq(_bonus().lower.counter(), &"", "pusty mur")
 
 
 func test_counter_shows_up_for_the_prize_and_everything_returns() -> void:
@@ -132,14 +132,16 @@ func test_schematic_gets_the_machines_icon_only_for_landing() -> void:
 	var n := 0
 	while b.state == ReelBonus.St.SPIN and n < LIMIT:
 		b._process(STEP)
-		if tabs.visible and b.state == ReelBonus.St.SPIN:
+		if b.state != ReelBonus.St.SPIN:
+			break
+		assert_false(tabs.visible, "zakładki dalej ukryte – na murze sama ikona MASZYN")
+		if b.lower.counter() == ReelBonusLower.MACHINES:
 			shown += 1
-			assert_false(tabs.button(&"shop").visible or tabs.button(&"alembic").visible)
-			assert_eq(tabs.button(&"machines").mouse_filter, Control.MOUSE_FILTER_IGNORE, "tylko cel lotu")
 		n += 1
 	assert_gt(shown * STEP, ReelBonusPrize.TAB_FLY_S + ReelBonusPrize.ARRIVE_S, "widać lot i lądowanie")
 	assert_lt(shown * STEP, 2.0)
 	_until(ReelBonus.St.IDLE)
+	assert_true(tabs.button(&"machines").fresh, "zakładka świeci po powrocie")
 	_assert_all_back()
 
 

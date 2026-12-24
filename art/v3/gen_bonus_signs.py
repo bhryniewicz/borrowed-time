@@ -7,7 +7,10 @@
   three   trzy czaszki, środkowa największa (układ, który wyzwala bonus).
 Wyjście: assets/ui/bonus_entry/bonus_stamp_<znak>.png (960×474, tusz na ciemne tło), sam znak bez ramki
   bonus_mark_drum.png (700×420) i maska do pieczęci lakowej art/v3/three/bonus_entry/seal_mask.png.
-Użycie: python3 art/v3/gen_bonus_signs.py [--all]   (bez --all tylko odcisk z gry)
+Odcisk z gry (BonusStampInk) – nazwę i linie rysuje gra, więc tekst jest z tr():
+  bonus_stamp_plate.png    ramka i bęben, dolny pas wolny,
+  bonus_stamp_ink.png      ta sama farba na całym polu (ton, przetarcia, ubytki) – pod napis i linie.
+Użycie: python3 art/v3/gen_bonus_signs.py [--all | --word]   (bez opcji dawny odcisk bez nazwy, --word – te dwa pliki używane w grze)
 """
 import sys
 from pathlib import Path
@@ -97,8 +100,21 @@ def to_im(rgb, al):
     return Image.fromarray((np.clip(np.dstack([rgb, al]), 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
 
 
+def word_parts():
+    # pole znaku: y 67…407 px pliku; bęben nad linią z nazwą
+    g.sign_mask = lambda W, H, q: s.fit(drum(), W, H, (q[0], q[1] - (q[3] - q[1]) * 0.045, q[2], q[1] + (q[3] - q[1]) * 0.70))
+    to_im(*g.imprint(960, 474, (7, 7, 953, 467), True, 85, g.INK_DARK, 0.7)).save(OUT / "bonus_stamp_plate.png", optimize=True)
+    print("plate")
+    g.sign_mask = lambda W, H, q: np.ones((H, W), np.float32)
+    to_im(*g.imprint(960, 474, (7, 7, 953, 467), True, 85, g.INK_DARK, 0.7)).save(OUT / "bonus_stamp_ink.png", optimize=True)
+    print("ink")
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    if "--word" in sys.argv:
+        word_parts()
+        return
     every = "--all" in sys.argv
     for n, pic in (SIGNS if every else {"drum": SIGNS["drum"]}).items():
         g.sign_mask = lambda W, H, box, p=pic: s.mask_a(p, W, H, box)

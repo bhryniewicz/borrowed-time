@@ -40,10 +40,11 @@ func _press(key: Key) -> void:
 
 
 func _click(c: Control) -> void:
-	var e := InputEventMouseButton.new()
-	e.button_index = MOUSE_BUTTON_LEFT
-	e.pressed = true
-	c.gui_input.emit(e)
+	for down: bool in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.pressed = down
+		c.gui_input.emit(e)
 
 
 func test_only_for_standing_machine() -> void:
@@ -63,7 +64,8 @@ func test_sheet_has_no_building_and_shows_sockets() -> void:
 	assert_not_null(p, "setup ze stojącą Maszyną otwiera kartę")
 	for n: String in ["Build", "Stamp", "Why", "Cost_0", "Arm"]:
 		assert_null(p.find_child(n, true, false), "bez: %s" % n)
-	assert_not_null(p.find_child("Back", true, false), "wyjście z ekranu")
+	var back := p.find_child("Back", true, false) as Control
+	assert_eq(back.position, SettingsScreen.BACK_AT + Vector2(0, p.size.y - 1080), "powrót w lewym dolnym rogu")
 	assert_eq(p.sheet().find_children("Socket_*", "", true, false).size(), 1, "tyle opraw, ile gniazd")
 	assert_false(p._tray.visible, "zasobnik schowany")
 	for n in [2, 3]:
@@ -152,18 +154,51 @@ func test_nav_only_between_standing() -> void:
 	var b := _stand(&"sand_cage")
 	_ms.refresh()
 	assert_true(nav.visible)
-	assert_eq(nav.count(), 3, "miniatura na każdą stojącą")
-	_click(nav.find_child("Thumb_%d" % b, true, false) as Control)
-	assert_eq(int(p.inst()["id"]), b, "klik w miniaturę – ta sztuka")
+	assert_eq(nav.count(), 3)
+	assert_eq(nav.get_child_count(), 2, "tylko dwie strzałki, bez miniatur")
+	_click(nav.find_child("Prev", true, false) as Control)
+	assert_eq(int(p.inst()["id"]), b, "w lewo z pierwszej – ostatnia (w kółko)")
 	_press(KEY_LEFT)
-	assert_eq(int(p.inst()["id"]), a, "strzałka – sąsiednia stojąca")
+	assert_eq(int(p.inst()["id"]), a, "klawisz – sąsiednia stojąca")
+	_click(nav.find_child("Next", true, false) as Control)
+	_click(nav.find_child("Next", true, false) as Control)
+	assert_eq(int(p.inst()["id"]), int(first.get(&"id")), "w prawo z ostatniej – pierwsza")
+
+
+func test_switch_shows_ready_backdrop_and_one_sheet() -> void:
+	var id := _stand(&"iron_maiden")
+	Run.add_crystal(&"garnet", 1, &"test")
+	var p := await _open(&"iron_maiden", id)
+	assert_eq(p._bg.texture, UiAssets.texture(&"machine_backdrop_iron_maiden"), "wejście: tło od razu gotowe")
+	assert_null(p._bg.material, "bez malowania pędzlem")
+	_click(p.sheet().sockets.find_child("Socket_0", true, false) as Control)
+	assert_true(p.tray_open())
+	_click(p.find_child("Next", true, false) as Control)
+	assert_eq(p._bg.texture, UiAssets.texture(StringName("machine_backdrop_%s" % p.def().id)))
+	assert_false(p.tray_open(), "zasobnik się zamyka")
+	assert_eq(p.sheet().def, p.def())
+	await wait_seconds(0.45)
+	assert_eq(p._sheets.get_child_count(), 1, "stary druk zjechał")
+	assert_eq(p.sheet()._body.position, Vector2.ZERO, "nowy leży na miejscu")
 
 
 func test_dismantle_returns_to_list() -> void:
 	var id := _stand(&"iron_maiden")
 	var p := await _open(&"iron_maiden", id)
-	assert_true(p._dismantle.visible, "stojącą można rozebrać")
-	p._dismantle.pressed.emit()
+	var row := p.sheet().dismantle
+	assert_true(row.visible, "pozycja na druku")
+	_click(row.find_child("Field", true, false) as Control)
+	assert_true(row.asking)
+	assert_not_null(Run.machines.get_inst(id), "pierwszy klik tylko pyta")
+	_press(KEY_ESCAPE)
+	assert_false(row.asking, "Esc cofa pytanie")
+	assert_not_null(_ms.panel(), "…a karta zostaje")
+	_click(row.find_child("Field", true, false) as Control)
+	_click(row.find_child("No", true, false) as Control)
+	assert_false(row.asking)
+	assert_not_null(Run.machines.get_inst(id), "NIE – stoi dalej")
+	_click(row.find_child("Field", true, false) as Control)
+	_click(row.find_child("Yes", true, false) as Control)
 	_ms.refresh()
 	assert_null(Run.machines.get_inst(id), "rozebrana")
 	assert_null(_ms.panel(), "po rozbiórce – spis")

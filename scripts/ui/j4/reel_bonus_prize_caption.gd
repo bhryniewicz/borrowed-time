@@ -2,7 +2,7 @@
 # i +40, bez dokładnych opisów”): płaska tabliczka z jednym wierszem – ikona zasobu i kwota (czas = zegarek), przy
 # schemacie ikona i nazwa Maszyny. Wszystko z payloadu `reels_bonus_spun` (res, amount, ids); UI nic nie liczy.
 # Czas podaje ReelBonusPrize (`update`): wejście w kulminacji pokazu, zejście po wylocie żetonów. „Ogranicz ruch”:
-# bez błysku i wjazdu, sama alfa.
+# bez wjazdu, sama alfa. Tabliczka ma treść od pierwszej klatki (dawny biały błysk wyglądał jak pusta ramka).
 class_name ReelBonusPrizeCaption
 extends Control
 
@@ -17,7 +17,6 @@ const EDGE := 4.0
 const SHADOW := Vector2(6, 6)
 const BAR_W := 8.0  # pas w barwie nagrody po bokach
 const ICON_H := 64.0  # wysokość wiersza z ikoną (ikona bez pustych brzegów, wyższa – pomniejszona)
-const FLASH_S := 0.05
 const RISE_S := 0.12
 const RISE := 24.0
 
@@ -90,9 +89,6 @@ func _draw() -> void:
 	var r := Rect2((at + Vector2(-sz.x * 0.5, rise)).round(), sz)
 	draw_rect(Rect2(r.position + SHADOW, r.size), Pal.INK)
 	draw_rect(r, Pal.INK)
-	if not _still and _t < FLASH_S:
-		draw_rect(r.grow(-EDGE), Pal.BONE)
-		return
 	draw_rect(r.grow(-EDGE), Pal.VOID_DEEP)
 	for x: float in [r.position.x + EDGE, r.end.x - EDGE - BAR_W]:
 		draw_rect(Rect2(x, r.position.y + EDGE, BAR_W, r.size.y - EDGE * 2.0), _accent)

@@ -17,7 +17,8 @@ const HALO_PAD := 28.0  # gen_credit_hour.py: HALO
 const LIFT := Vector2(-2, -4)  # wskazany kwit odchodzi od ściany
 const SHADOW := Vector2(5, 7)
 const HALO_A := 0.9
-const BAR := Rect2(30, 80, 100, 14)
+const SUM := Rect2(2, 44, 156, 40)  # odstęp od gwoździa (autor 24.12.2026: większy)
+const BAR := Rect2(30, 87, 100, 14)
 const BAR_EDGE := 2.0
 const BAR_GAP := 2.0  # papier między ramką a kreską – widać, ile już ubyło
 const LOW_S := 6.0
@@ -78,7 +79,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	_sum = _line(38, Pal.INK, Rect2(2, 37, SIZE.x, 40))
+	_sum = _line(38, Pal.INK, SUM)
 
 
 static func _art(id: StringName, r: Rect2) -> TextureRect:

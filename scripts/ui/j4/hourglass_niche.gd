@@ -7,14 +7,11 @@
 # wyśrodkowany w slocie `timer`; alarm – `alarm`, pauza – `flesh-dark`. Liczby usunięte z panelu (tempo, numer życia,
 # limit zabójstw, aktywne efekty) bez własnego miejsca – dymek ze statystykami wyrzucony (autor 23.12.2026).
 # UI tylko czyta (Run, Hourglass) – nic nie liczy.
-# 18.12.2026 (punkt C makiety panelu, SidePanelJ4.LAYOUT_C): koszt pociągnięcia wajchy (ikona klepsydry + m:ss,
-# `available_actions` `pull_lever.cost.sand_s` – ten sam co pod wajchą) jako druga linia tabliczki timera: wąska
-# tabliczka (obrys `void`, ramka `ink`, linia `panel`, wnętrze `void-2`) wpuszczona w dolną krawędź tabliczki ramy,
-# Silkscreen 16 `bone-shade`. Akcja niedostępna – napis `flesh-dark`.
 # 18.12.2026 v4 (autor: „zmniejszyć czcionkę czasu i dobrze wyrównać”): cyfry Silkscreen 40 (cień 3) – 64 nie mieściło
 # „59:59” w tabliczce (216 px > 183); slot `timer` = wnętrze tabliczki ramy (art/v3/gen_side_panel_v6.py). Cyfry
-# i linia kosztu (ikona + m:ss, bez własnej tabliczki) to jedna grupa wyśrodkowana w pionie i poziomie
-# po realnym obrysie glifów (DIGIT_CAP – wysokość cyfr Silkscreen = 5/8 rozmiaru), równe marginesy góra/dół.
+# wyśrodkowane w pionie i poziomie po realnym obrysie glifów (DIGIT_CAP – wysokość cyfr Silkscreen = 5/8 rozmiaru).
+# 24.12.2026 (autor): w tabliczce jest zawsze tylko czas – linia kosztu pociągnięcia (zegarek + 0:05) usunięta;
+# koszt podaje dymek wajchy (ReelLever).
 class_name HourglassNiche
 extends Control
 
@@ -36,25 +33,8 @@ var timer_rect := Rect2()
 ## Automat v3: wygrany piasek (tiki) już w Klepsydrze, ale jeszcze nie pokazany – timer dolicza go w chwili, gdy
 ## nagroda dolatuje (ReelHud). Tylko prezentacja – stan bez zmian.
 var _held_ticks := 0
-const SPIN_ACTION := &"pull_lever"
-const SPIN_H := 16  # wysokość linii kosztu = ikona klepsydry (napis 16 wyśrodkowany przy niej)
-const SPIN_PAD := 8
-const SPIN_GAP := 4  # dół cyfr → góra ikony kosztu (cień cyfr 3 px mieści się w odstępie)
-const SPIN_EVERY_S := 0.25
-## sam czas, bez linii kosztu (destylacja w Alembiku – AlembicDistillPanel)
-var clock_only := false:
-	set(v):
-		if v != clock_only:
-			clock_only = v
-			if _spin != null:
-				_spin_t = SPIN_EVERY_S
-				_refresh_spin()
-			refresh()
-var _spin: Control  # tabliczka kosztu (null bez LAYOUT_C)
-var _spin_row: HBoxContainer
-var _spin_l: Label
-var _spin_t := 0.0
-var _was_secret := false
+## Bez działania od 24.12.2026 (tabliczka pokazuje zawsze sam czas); ustawia ją jeszcze ReelBonus.
+var clock_only := false
 var _bump_t := -1.0
 const BUMP_S := 0.42
 
@@ -91,43 +71,6 @@ func _init() -> void:
 	# Z22: tabliczka czasu = waluta Piasek – podpowiedź z samą nazwą
 	_timer.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(_timer)
-	if SidePanelJ4.LAYOUT_C:
-		_make_spin()
-
-
-## Linia kosztu pociągnięcia pod cyframi (punkt C; bez własnej tabliczki – sam napis w tabliczce czasu).
-func _make_spin() -> void:
-	_spin = Control.new()
-	_spin.name = "SpinCost"
-	_spin.mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(_spin)
-	_spin_row = UiBits.hbox(4)
-	_spin_row.add_child(UiBits.icon(&"ui_hourglass_small", 2))
-	_spin_l = UiBits.label("", &"LabelLabel", Pal.BONE_SHADE)
-	_spin_row.add_child(_spin_l)
-	_spin.add_child(_spin_row)
-	_refresh_spin()
-
-
-func _refresh_spin() -> void:
-	if ReelNearMiss.secret:  # do końca pokazu koszt stoi – znikanie / czerwień zdradzałyby bonus, Ocalonego, kontrolera
-		return
-	var a := {}
-	for x: Dictionary in GameAPI.available_actions():
-		if StringName(str(x.get("id", ""))) == SPIN_ACTION:
-			a = x
-			break
-	var cost := float((a.get("cost", {}) as Dictionary).get("sand_s", 0.0))
-	_spin.visible = cost > 0.0 and not clock_only
-	_spin_l.text = Hourglass.format_seconds(ceili(cost))
-	var ok := not a.is_empty() and bool(a.get("enabled", false))
-	_spin_l.add_theme_color_override(&"font_color", Pal.BONE_SHADE if ok else Pal.FLESH_DARK)
-	_spin.tooltip_text = tr("HUD_LEVER_COST_FMT").format({"t": _spin_l.text})
-	_spin_row.reset_size()
-	var w := _spin_row.size.x + SPIN_PAD * 2.0
-	_spin.size = Vector2(w, SPIN_H)
-	_spin.position = Vector2(roundf(timer_rect.get_center().x - w * 0.5), _group_top() + _cap_h() + SPIN_GAP)
-	_spin_row.position = Vector2(SPIN_PAD, roundf((SPIN_H - _spin_row.size.y) * 0.5))
 
 
 ## Wysokość cyfr (px) – obrys glifów, nie pudełko Labela.
@@ -135,24 +78,22 @@ func _cap_h() -> float:
 	return roundf(TIMER_SIZE * DIGIT_CAP)
 
 
-## Góra grupy (cyfry + linia kosztu) wyśrodkowanej w pionie w tabliczce.
-func _group_top() -> float:
-	var h: float = _cap_h() + (float(SPIN_GAP + SPIN_H) if _spin != null and _spin.visible else 0.0)
-	return timer_rect.position.y + roundf((timer_rect.size.y - h) * 0.5)
+## Góra cyfr wyśrodkowanych w pionie w tabliczce.
+func _digits_top() -> float:
+	return timer_rect.position.y + roundf((timer_rect.size.y - _cap_h()) * 0.5)
 
 
-## Pozycja Labela timera: górna krawędź cyfr = góra grupy (baseline kroju z fontu), w poziomie środek tabliczki.
+## Pozycja Labela timera: górna krawędź cyfr w _digits_top (baseline kroju z fontu), w poziomie środek tabliczki.
 func _timer_pos() -> Vector2:
 	var f := _timer.get_theme_font(&"font")
 	var top_in_label := 0.0
 	if f != null:
 		var asc := f.get_ascent(TIMER_SIZE)
 		top_in_label = roundf((_timer.size.y - f.get_height(TIMER_SIZE)) * 0.5) + asc - _cap_h()
-	return Vector2(timer_rect.position.x, _group_top() - top_in_label)
+	return Vector2(timer_rect.position.x, _digits_top() - top_in_label)
 
 
 func _ready() -> void:
-	add_to_group(ReelNearMiss.SECRET_GROUP)  # po pokazie pociągnięcia – od razu aktualny koszt
 	for s: Signal in [EventBus.sand_changed, EventBus.sand_rate_changed, EventBus.alarm_started,
 			EventBus.alarm_ended, EventBus.pause_changed, EventBus.life_started, EventBus.settings_changed]:
 		s.connect(func(_p: Dictionary) -> void: refresh())
@@ -183,11 +124,6 @@ func clear_held() -> void:
 
 
 func _process(delta: float) -> void:
-	if _spin != null:
-		_spin_t -= delta
-		if _spin_t <= 0.0:
-			_spin_t = SPIN_EVERY_S
-			_refresh_spin()
 	if _bump_t < 0.0:
 		return
 	_bump_t += delta
@@ -210,9 +146,6 @@ func _alarm_shown() -> bool:
 
 
 func refresh() -> void:
-	if _was_secret and not ReelNearMiss.secret:
-		_spin_t = 0.0  # koniec pokazu – koszt od razu
-	_was_secret = ReelNearMiss.secret
 	var st := &"alarm" if _alarm_shown() else (&"paused" if Hourglass.is_paused() else &"normal")
 	if st != _state:
 		_state = st

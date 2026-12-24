@@ -325,7 +325,7 @@ def staff_seal():  # spinacz i pieczęć ze wstęgami
     return a
 
 
-def staff_folder():  # teczka personalna: wystające kartki, pełna przednia okładka, lakowa pieczęć na rogu
+def staff_folder():  # sama teczka: wystające kartki, pełna przednia okładka z wierszami (autor: bez drugiej pieczęci)
     a = Art()
     a.poly([(180, 150), (210, 90), (500, 90), (540, 150), (540, 660), (180, 660)])  # grzbiet z zakładką
     for x0, y0, x1 in ((330, 40, 1010), (290, 104, 1050)):  # kartki
@@ -334,10 +334,8 @@ def staff_folder():  # teczka personalna: wystające kartki, pełna przednia ok�
         a.rect(x0 + 24, y0 + 24, x1 - 24, 660, 0)
     a.poly([(150, 190), (1100, 190), (1160, 660), (210, 660)], 0)
     a.poly([(168, 208), (1086, 208), (1140, 660), (222, 660)])
-    for y, x1 in ((290, 640), (360, 560), (430, 600)):  # wiersze na okładce
-        a.rect(270, y, x1, y + 26, 0)
-    a.disc(960, 450, 236, 0)
-    seal(a, 960, 450, 200, tails=False)
+    for y, x1 in ((330, 800), (420, 670), (510, 730)):  # wiersze na okładce
+        a.rect(300, y, x1, y + 34, 0)
     return a
 
 
@@ -407,7 +405,7 @@ SIGNS = [
     ("forfeit", "9. PREMIA PRZEPADŁA", "UMORZONO / WRITTEN OFF (premia)", forfeit, forfeit),
     ("overtime", "10. NADGODZINY", "ZMIANA PRZEDŁUŻONA", overtime, watch_round),
     ("staff_seal", "11. DZIAŁ UMÓW 1", "spinacz i pieczęć", staff_seal, staff_seal),
-    ("staff_folder", "11. DZIAŁ UMÓW 2", "teczka z pieczęcią", staff_folder, staff_folder),
+    ("staff_folder", "11. DZIAŁ UMÓW 2", "teczka", staff_folder, staff_folder),
     ("staff_sign", "11. DZIAŁ UMÓW 3", "podpis i datownik", staff_sign, staff_sign),
 ]
 

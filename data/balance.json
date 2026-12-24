@@ -31,6 +31,8 @@
       440
     ],
     "slots_start": 4,
+    "slots_block": false,
+    "_note_slots": "decyzja autora 24.12.2026: limit Gniazd Piwnicy tymczasowo WYŁĄCZONY – slots_block false (budowa nie sprawdza slots_total; true = dawny limit z powodem no_slots). Liczniki slots_total/slots_used liczą się dalej (slots_used może przekroczyć slots_total). Zostaje limit siatki cols × rows (no_place). Bez działania na budowę: slots_start, perk Fifth Slot, towar +1 SLOT",
     "max_slots": 15,
     "one_cell_per_machine": true
   },

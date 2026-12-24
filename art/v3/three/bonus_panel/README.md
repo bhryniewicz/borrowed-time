@@ -1,5 +1,8 @@
 # Dół prawego panelu w bonusie (ReelBonusLower, 24.12.2026)
 
+> **24.12.2026 – wycofane z gry** (autor: „napis BONUS wyrzucony, zębatki też, wstaw zwykłą ścianę”). W grze jest mur z
+> `art/v3/gen_bonus_lower_wall.py`; to archiwum źródeł, gotowe grafiki w `wycofane/`.
+
 three.js jest tylko aparatem poza grą: bryły → PNG → `assets/ui/side_panel/bonus/lower_*` (wpisy `side_panel_bonus_*`).
 
 | Bryła (`panel.js`) | Co to |

@@ -4,12 +4,10 @@
 # piksel, tokeny, Nearest; czasy `hit`/`out`/`hold`/`still` we wpisie manifestu w klatkach):
 #   Krew – serce pęka w imadle; Dusze – teczka się otwiera; Czas – zegarek na łańcuchu; najwyższa – Szef;
 #   schemat – nóż przybija zwój, arkusz się rozwija, na nim rysuje się Maszyna (`schem_ink_<id>`; bez wielkiego
-#   napisu – autor 24.12.2026), potem symbol LECI do zakładki MACHINES (PanelTabs.announce).
-# Malowane pokazy (autor 24.12.2026: „mają być malowane, a nie pikselowe”): gdy istnieje wpis `<taśma>_paint`
-# (art/v3/three/drum_prize/scenes/, README z kontraktem), gra on zamiast pikselowej taśmy – obraz na całe pole gry,
-# filtr liniowy, alfa premultiplied (własne światło, bez BigEventFx). Od `slow` do `out` taśma zwalnia, żeby podpis
-# dało się przeczytać (CAPTION_S). Pod każdym pokazem krótki podpis (ikona i liczba albo nazwa schematu):
-# ReelBonusPrizeCaption.
+#   napisu – autor 24.12.2026), potem symbol LECI do ikony MASZYN na murze pod zegarem (ReelBonusLower).
+# Pod każdym pokazem krótki podpis (ikona i liczba albo nazwa schematu): ReelBonusPrizeCaption; ostatnia klatka przed
+# `out` stoi tak długo, żeby dało się go przeczytać (CAPTION_S).
+# Malowana, pełnoekranowa wersja Krwi wycofana 24.12.2026 („za mocna”) – wszystkie nagrody mają taśmy pikselowe.
 # Zasoby: od `pay_s()` żetony lecą ze środka pokazu do licznika (ReelBonusDrum).
 # Czas podaje ReelBonusDrum.advance (update), klik przeskakuje do wyjścia. Warstwy w Piwnicy wokół panelu: „pod”
 # (przyciemnienie, winieta, światło BigEventFx, taśma) i „nad” (lot symbolu). Taśmy ładują się leniwie po
@@ -30,7 +28,6 @@ const VIG_STEPS := 6
 const VIG_W := 56.0
 const VIG_A := 0.30
 const TAPE := "reel_drum_prize_%s"
-const PAINT := "reel_drum_prize_%s_paint"
 const CELL := 6.0  # px na komórkę taśmy
 const FPS := 30.0
 ## symbol z bębna: lot (s), unoszenie łuku (px), skala od–do (komórka 3 px → 12 px, jak pierwsza klatka taśmy)
@@ -42,18 +39,6 @@ const PAY_LAG_S := 0.12  # żetony ruszają, gdy przedmiot zapada się w punkt
 ## środek taśmy: zasoby, schemat (px pola gry; łańcuch zegarka wychodzi z górnej krawędzi ekranu)
 const POS := Vector2(700, 440)
 const POS_SCHEMATIC := Vector2(700, 384)
-## malowana taśma: środek kadru (całe pole gry) i skala symbolu na końcu lotu (dalej ginie w dymie taśmy)
-const POS_PAINT := Vector2(700, 540)
-const PAINT_FLY_K := 2.2
-## malowana plansza (wpis taśmy ma `plate`, opcjonalnie `glow`): nieruchoma ilustracja na całe pole, na niej taśma tylko
-## z tym, co się rusza, i światło rosnące od `fill` do `hit` (błysk i spoczynek). Wejście od – do (s pokazu), wyjście od
-## `out`, bardzo wolne zbliżenie, bez wstrząsów.
-const PLATE_IN := Vector2(0.08, 0.30)
-const PLATE_ZOOM := 0.03
-const GLOW_FULL := 0.55
-const GLOW_FLASH := 0.45
-const GLOW_FADE := 2.6
-const FLY_FADE_S := 0.10
 ## podpis: najkrótszy czas od kulminacji do wylotu żetonów, zejście (od – po `pay_s`, czas), górna krawędź tabliczki
 const CAPTION_S := 1.5
 const CAPTION_OUT := Vector2(0.30, 0.15)
@@ -84,6 +69,8 @@ const SHAKE := {"big_blood": [6.0, 0.22], "big_souls": [4.0, 0.16], "big_sand": 
 
 var panel: Control
 var sfx: ReelSfx
+## mur pod zegarem z ikoną MASZYN – cel lotu schematu
+var lower: ReelBonusLower
 ## środek wylosowanego pola w układzie panelu – stąd wylatuje symbol
 var drum_at := Vector2.ZERO
 
@@ -95,12 +82,7 @@ var _big_l: Control  # nad taśmą (warstwa tytułu BigEventFx – tu pusta)
 var _fly: Control  # nad panelem: loty symbolu
 var _big := BigEventFx.new()
 var _caption: ReelBonusPrizeCaption
-var _painted := false
-var _paint: Node2D  # malowana taśma (premultiplied, filtr liniowy)
-var _plate := &""  # id planszy i światła malowanego pokazu (&"" – brak)
-var _glow := &""
-var _still_tex: Dictionary = {}  # id → Texture2D na czas pokazu
-var _stay := 0.0  # o ile dłużej gra odcinek `slow`–`out`
+var _stay := 0.0  # o ile dłużej gra postój ostatniej klatki przed `out`
 var _flash: Node2D  # sylwetka taśmy na lądowaniu
 var _ink: Node2D  # Maszyna tuszem na arkuszu
 var _ink_mat: ShaderMaterial
@@ -149,10 +131,6 @@ func _attach() -> void:
 	var sil := ShaderMaterial.new()
 	sil.shader = SIL_SHADER
 	_flash = _node("Flash", sil, _draw_tape.bind(true))
-	var premul := CanvasItemMaterial.new()
-	premul.blend_mode = CanvasItemMaterial.BLEND_MODE_PREMULT_ALPHA
-	_paint = _node("Painted", premul, _draw_paint)
-	_paint.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_caption = ReelBonusPrizeCaption.new()
 	_caption.size = ReelGrid.LAYER_SIZE
 	parent.add_child(_caption)
@@ -160,7 +138,7 @@ func _attach() -> void:
 		host.move_child(_caption, panel.get_index())
 
 
-func _node(n: String, mat: Material, f: Callable) -> Node2D:
+func _node(n: String, mat: ShaderMaterial, f: Callable) -> Node2D:
 	var c := Node2D.new()
 	c.name = n
 	c.material = mat
@@ -243,14 +221,8 @@ func prepare(pr: Dictionary) -> void:
 		return
 	_p = pr.duplicate()
 	_sym = str(pr["sym"])
-	_painted = UiAssets.has_file(StringName(PAINT % _sym))
 	_ev.clear()
 	var e := UiAssets.entry(_tape())
-	_plate = StringName(str(e.get("plate", "")))
-	_glow = StringName(str(e.get("glow", "")))
-	for id: StringName in [_plate, _glow]:
-		if id != &"" and UiAssets.has_file(id):
-			ResourceLoader.load_threaded_request(_file_of(id))
 	for k: String in e.get("events", {}):
 		_ev[k] = float(e["events"][k]) / FPS
 	_len = float(e.get("frames", 1)) / FPS
@@ -261,21 +233,6 @@ func prepare(pr: Dictionary) -> void:
 	_frames.request([_tape()] + ([ARRIVE_ID] if _sym == SCHEMATIC else []))
 
 
-static func _file_of(id: StringName) -> String:
-	return "res://" + str(UiAssets.entry(id).get("file", ""))
-
-
-## Plansza / światło – ładowane po rzucie w tle, zwalniane w stop().
-func _still(id: StringName) -> Texture2D:
-	if id == &"" or not UiAssets.has_file(id):
-		return null
-	if not _still_tex.has(id):
-		var p := _file_of(id)
-		var busy := ResourceLoader.load_threaded_get_status(p) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE
-		_still_tex[id] = ResourceLoader.load_threaded_get(p) if busy else load(p)
-	return _still_tex[id] as Texture2D
-
-
 ## Barwa nagrody (światło, pasy tabliczki podpisu).
 func _accent() -> Color:
 	return {"big_blood": Pal.BLOOD, "big_souls": Pal.GRACE_DARK, "big_sand": Pal.FLESH_DARK,
@@ -283,16 +240,13 @@ func _accent() -> Color:
 
 
 func _tape() -> StringName:
-	return StringName((PAINT if _painted else TAPE) % _sym)
+	return StringName(TAPE % _sym)
 
 
-## Chwila taśmy (s) dla czasu pokazu `t`: odcinek `slow`–`out` rozciągnięty o `_stay`.
+## Chwila taśmy (s) dla czasu pokazu `t`: ostatnia klatka przed `out` stoi o `_stay` dłużej.
 func _tape_t(t: float) -> float:
-	var out := float(_ev["out"])
-	var slow := minf(float(_ev.get("slow", out)), out - 1.0 / FPS)
-	if t <= slow:
-		return t
-	return slow + (t - slow) * (out - slow) / (out - slow + _stay) if t < out + _stay else t - _stay
+	var last := float(_ev["out"]) - 1.0 / FPS
+	return t if t <= last else maxf(last, t - _stay)
 
 
 ## Światło i wybuch wzorca „duże wydarzenie” w barwie nagrody; schemat – białe (bez czerwieni).
@@ -342,9 +296,7 @@ func update(a: float) -> void:
 	_update_big()
 	_update_ink()
 	_update_caption()
-	_flash.visible = not _painted and not Settings.reduce_motion and _t() >= 0.0 and _t() < FLASH_S
-	_paint.visible = _painted
-	_paint.queue_redraw()
+	_flash.visible = not Settings.reduce_motion and _t() >= 0.0 and _t() < FLASH_S
 	_flash.queue_redraw()
 	for l: Control in [_dim_l, _under, _fly]:
 		l.queue_redraw()
@@ -359,7 +311,6 @@ func _begin() -> void:
 	_frames.get_sf(_tape())
 	for l: Control in [_dim_l, _light_l, _under, _big_l, _fly]:
 		l.visible = true
-	_light_l.visible = not _painted or _sym == SCHEMATIC
 	var c := _pos()
 	_caption.set_prize(_p.get("spun", {}), _accent())
 	_caption.at = Vector2(c.x, CAPTION_Y)
@@ -374,11 +325,10 @@ func stop() -> void:
 	_skip = false
 	_p = {}
 	_frames.release_all()
-	_still_tex.clear()
 	if _shaking and _shake_host != null:
 		_shake_host.position = _shake_base
 		_shaking = false
-	for n: CanvasItem in [_dim_l, _light_l, _under, _big_l, _fly, _ink, _flash, _paint, _caption]:
+	for n: CanvasItem in [_dim_l, _light_l, _under, _big_l, _fly, _ink, _flash, _caption]:
 		if n != null:
 			n.visible = false
 	_big.hide()
@@ -450,13 +400,14 @@ func _cue(key: StringName, at: float, f: Callable) -> void:
 		f.call(_a - at)
 
 
-## Żeton wpadł do zakładki MASZYNY – jej ikona reaguje.
+## Schemat wpadł do ikony MASZYN – reaguje, a zakładka świeci po powrocie panelu.
 func _land() -> void:
 	if _landed or _sym != SCHEMATIC or Settings.reduce_motion or not panel.has_method("tabs"):
 		return
 	if _a < _arrive_s() + LAND_HOP_S:
 		return
 	_landed = true
+	lower.land()
 	var tabs: PanelTabs = panel.call("tabs")
 	if tabs != null:
 		tabs.announce(&"machines")
@@ -466,7 +417,7 @@ func _apply_shake() -> void:
 	if _shake_host == null:
 		return
 	var off := Vector2.ZERO
-	if Settings.screen_shake and not Settings.reduce_motion and _plate == &"":
+	if Settings.screen_shake and not Settings.reduce_motion:
 		var list := [[FLY_IN_S, 4.0, 0.12], [FLY_IN_S + float(_ev["hit"])] + (SHAKE[_sym] as Array)]
 		if _sym == SCHEMATIC:
 			list.append([_arrive_s()] + LAND_SHAKE)
@@ -499,8 +450,6 @@ func _update_caption() -> void:
 
 ## Światło od lądowania, rozbłysk w kulminacji (schemat – z wejściem podpisu), wybuch: nóż schematu i Szef.
 func _update_big() -> void:
-	if _painted and _sym != SCHEMATIC:
-		return
 	if Settings.reduce_motion:
 		var glow := 1.0 if _sym == SCHEMATIC else 0.5 + 0.5 * clampf(1.0 - _a / 0.4, 0.0, 1.0)
 		_big.update(1000.0, 1000.0, 0.0, _fade() * glow)
@@ -547,8 +496,6 @@ func _draw_vignette(k: float) -> void:
 
 ## Klatka taśmy na środku pola; `sil` – sylwetka w kości na lądowaniu.
 func _draw_tape(sil: bool) -> void:
-	if _painted:
-		return
 	var i := _frame_i() if _active else -1
 	var tex := _frames.frame_n(_tape(), i) if i >= 0 else null
 	if tex == null:
@@ -557,44 +504,6 @@ func _draw_tape(sil: bool) -> void:
 	var ci: CanvasItem = _flash if sil else _under
 	var col := Pal.BONE if sil else Color(Color.WHITE, _fade() if Settings.reduce_motion else 1.0)
 	ci.draw_texture_rect(tex, Rect2((_pos() - sz * 0.5).round(), sz), false, col)
-
-
-## Klatka malowanej taśmy na całym polu gry; przygaszenie = barwa razem z alfą (premultiplied).
-func _draw_paint() -> void:
-	if _active and _plate != &"":
-		_draw_plate()
-		return
-	var i := _frame_i() if _active and _painted else -1
-	var tex := _frames.frame_n(_tape(), i) if i >= 0 else null
-	if tex == null:
-		return
-	var k := _fade() if Settings.reduce_motion else 1.0
-	var at := POS_PAINT + Vector2(roundf((_px - SKETCH_PANEL_X) * 0.5), 0)
-	ReelBonusFrames.draw(_paint, _tape(), tex, at, 1.0, false, Color(k, k, k, k))
-
-
-## Plansza: ilustracja, na niej klatka taśmy i światło; wszystko w jednym, bardzo wolnym zbliżeniu.
-func _draw_plate() -> void:
-	var rm := Settings.reduce_motion
-	var t := float(_ev["still"]) if rm else _t()
-	var k := _fade()
-	var zoom := 1.0
-	if not rm:
-		var end := _len + _stay
-		k = clampf((_a - PLATE_IN.x) / (PLATE_IN.y - PLATE_IN.x), 0.0, 1.0) \
-			* clampf((end - t) / maxf(0.01, end - float(_ev["out"]) - _stay), 0.0, 1.0)
-		zoom += PLATE_ZOOM * clampf(t / end, 0.0, 1.0)
-	if k <= 0.0:
-		return
-	var at := POS_PAINT + Vector2(roundf((_px - SKETCH_PANEL_X) * 0.5), 0)
-	var c := Color(k, k, k, k)
-	ReelBonusFrames.draw(_paint, _plate, _still(_plate), at, zoom, false, c)
-	var i := _frame_i()
-	ReelBonusFrames.draw(_paint, _tape(), _frames.frame_n(_tape(), i) if i >= 0 else null, at, zoom, false, c)
-	var hit := float(_ev["hit"])
-	var fill := float(_ev.get("fill", 0.0))
-	var g := GLOW_FULL * smoothstep(fill, hit, t) + (GLOW_FLASH * exp((hit - t) * GLOW_FADE) if t >= hit else 0.0)
-	ReelBonusFrames.draw(_paint, _glow, _still(_glow), at, zoom, false, c * g)
 
 
 ## Maszyna tuszem na arkuszu: rysuje się od podstawy, przy zwijaniu gaśnie.
@@ -625,26 +534,19 @@ func _screen_rect(n: CanvasItem) -> Rect2:
 
 # --- loty symbolu ---
 
-## Cel lotu schematu w układzie warstwy `_fly`: zakładka MACHINES; brak węzła → środek panelu.
+## Cel lotu schematu w układzie warstwy `_fly`: ikona MASZYN na murze pod zegarem (ReelBonusLower).
 func _target() -> Vector2:
-	var tabs: PanelTabs = panel.call("tabs") if panel.has_method("tabs") else null
-	var b := tabs.button(&"machines") as PanelTabButton if tabs != null else null
-	var g := panel.get_global_rect().get_center()
-	if b != null:
-		g = b.get_global_transform() * b.icon_center()
-	return _fly.get_global_transform().affine_inverse() * g
+	return _fly.get_global_transform().affine_inverse() * (lower.get_global_transform() * lower.counter_point())
 
 
-## Symbol z bębna na środek pola (na początku) i – przy schemacie – ze środka do zakładki MACHINES (na końcu).
+## Symbol z bębna na środek pola (na początku) i – przy schemacie – ze środka do ikony MASZYN (na końcu).
 func _draw_fly() -> void:
 	if not _active or Settings.reduce_motion:
 		return
 	var mid := center_in(_fly)
 	if _a < FLY_IN_S:
 		var from := _fly.get_global_transform().affine_inverse() * (panel.get_global_transform() * drum_at)
-		var k1 := PAINT_FLY_K if _painted else FLY_K.y
-		_fly.modulate.a = clampf((FLY_IN_S - _a) / FLY_FADE_S, 0.0, 1.0) if _plate != &"" else 1.0
-		_draw_symbol(from, mid, FLY_ARC, func(u: float) -> float: return lerpf(FLY_K.x, k1, u * u), _a / FLY_IN_S)
+		_draw_symbol(from, mid, FLY_ARC, func(u: float) -> float: return lerpf(FLY_K.x, FLY_K.y, u * u), _a / FLY_IN_S)
 		return
 	var ar := _arrive_s()
 	if _sym != SCHEMATIC or _a < ar - TAB_FLY_S:

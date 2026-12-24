@@ -64,13 +64,12 @@ func test_whole_bonus_costs_time() -> void:
 	assert_false(Hourglass.anim_running(Hourglass.PAUSE_REELS_BONUS_ANIM))
 
 
-## Wyglad panelu, ktory widzi gracz: licznik (tekst, alarm, pauza), koszt, zakladki, Krew i Dusze, czaszka mocy.
+## Wyglad panelu, ktory widzi gracz: licznik (tekst, alarm, pauza), zakladki, Krew i Dusze, czaszka mocy.
 func _look() -> Array:
 	var n := _panel.find_child("Timer", true, false).get_parent() as HourglassNiche
 	var res := _panel.find_children("Cur_*", "", true, false)
 	var tabs := _tabs()
-	return [n._timer.text, n._timer.get_theme_color(&"font_color"), n._state, n._spin.visible, n._spin_l.text,
-		n._spin_l.get_theme_color(&"font_color"), tabs.open_tab,
+	return [n._timer.text, n._timer.get_theme_color(&"font_color"), n._state, tabs.open_tab,
 		PanelTabs.TABS.map(func(t: Array) -> Array:
 			var b := tabs.button(t[0])
 			return [b.disabled, b.active, b.dimmed, b.fresh, b.marked]),
@@ -98,7 +97,7 @@ func test_panel_looks_the_same_until_reels_stop() -> void:
 			GameAPI.advance(1)
 			_tabs().open(&"alembic")
 			assert_eq(_tabs().open_tab, &"alembic", "warunek testu")
-			for _i in 25:  # odswiezenia kosztu i zakladek
+			for _i in 25:  # odswiezenia wajchy i zakladek
 				_frame()
 			_pull(bags[k])
 			await get_tree().process_frame  # wywolania odroczone

@@ -1,5 +1,7 @@
 # Wielki Bęben – runda bonusu automatu (w grze od 24.12.2026)
 
+> Od 24.12.2026 NIEUŻYWANE w grze: bęben bonusu i Alembiku to wspólny `StoneDrum` (`art/v3/gen_stone_drum.py`, `shaders/stone_drum.gdshader`).
+
 three.js jest tylko aparatem poza grą: bryły → PNG → WebP. W grze: `scripts/ui/j4/reel_bonus_drum.gd` + `shaders/bonus_drum.gdshader`,
 film: `tests/scenes/reel_bonus_probe.tscn`. `housing_b` (kapliczka) nie jest używana – autor wybrał bęben w maszynie.
 

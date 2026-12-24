@@ -7,7 +7,7 @@ extends Resource
 
 const FAMILIES: Array[StringName] = [&"verdict", &"penance", &"trial"]
 ## Kilka krysztalow w jednej Maszynie (gniazda > 1): te efekty sie mnoza / licza najwyzsza wartosc, reszta sie sumuje.
-## ROBOCZE – dzis kazda Maszyna ma 1 gniazdo, wiec nic sie nie sklada.
+## ROBOCZE – sklada sie w Maszynach tier III (2 gniazda, autor 24.12.2026).
 const STACK_MULT: Array[StringName] = [&"cycle_mult"]
 const STACK_MAX: Array[StringName] = [&"loot_x3_mult", &"backfire_s", &"survive_rolls"]
 

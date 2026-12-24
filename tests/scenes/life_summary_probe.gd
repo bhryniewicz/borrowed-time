@@ -9,8 +9,9 @@
 #   porzucone (bez wierszy i Udziałów)
 #   --done=1 – od razu gotowy ekran; --quit – wyjście po s sekundach
 #   [--fail-stamp=none|torn|void] – pole pieczątki po przegranej (gra = torn, reszta to próbki)
-#   [--gamble=1 --pick=take|stake --result=win|lose] – aneks „postaw premię” (oferta z danych
-#   gry, wynik z `--result`). Bez `--pick` oferta czeka na klik.
+#   [--gamble=1 --pick=take|stake --result=win|lose --look=drum|annex] – „wszystko albo nic” za premię
+#   (oferta z danych gry, wynik z `--result`; wygląd: przyciski na raporcie i bęben albo osobny dokument).
+#   Bez `--pick` oferta czeka na klik.
 #   --center=1 – wariant do porównania: druk na środku ekranu (tylko w sondzie)
 extends Node
 
@@ -21,7 +22,7 @@ const ROWS := [
 	{"id": "three_machines", "label_key": "SCARS_BONUS_THREE_MACHINES", "args": {}, "scars": 3},
 	{"id": "found", "label_key": "SCARS_FOUND", "args": {}, "scars": 1},
 ]
-const PICK_AFTER_S := 2.6  # tyle widać ofertę, zanim sonda wybierze
+const PICK_AFTER_S := 1.6  # tyle widać ofertę, zanim sonda wybierze
 
 
 func _ready() -> void:
@@ -58,6 +59,9 @@ func _ready() -> void:
 			pick = v
 		elif a.begins_with("--result="):
 			result = v
+		elif a.begins_with("--look="):
+			assert(LifeSummaryScreen.GAMBLE_LOOKS.has(StringName(v)), "--look: drum | annex")
+			LifeSummaryScreen.gamble_look = StringName(v)
 		elif a == "--center=1":
 			center = true
 		elif a.begins_with("--quit="):
@@ -79,6 +83,7 @@ func _ready() -> void:
 	s.setup({"reason": reason, "outcome": LevelSystem.OUTCOME_ABANDONED if abandoned else "", "won": won, "circle": 1,
 		"level": 1, "time_s": 872.0, "scar_rows": rows, "scars_total": total, "kills": 128,
 		"machines_built": 5, "gamble": offer})
+	add_child(AudioHub.new())  # w grze stoi w main.tscn
 	add_child(s)
 	if center:
 		var holder := s.find_child("SheetHolder", true, false) as Control
@@ -94,11 +99,11 @@ func _ready() -> void:
 
 ## Wybór za gracza (filmy): po PICK_AFTER_S od pojawienia się pól – najpierw wskazanie, potem klik.
 func _auto_pick(s: LifeSummaryScreen, stake: bool) -> void:
-	var field: SummaryGambleField = s._annex._stake if stake else s._annex._take
-	while not field.active:
+	while s._gamble._state != &"open":
 		await get_tree().process_frame
+	var field: Control = s._gamble.get(&"_stake" if stake else &"_take")
 	await get_tree().create_timer(PICK_AFTER_S).timeout
 	field.mouse_entered.emit()
 	await get_tree().create_timer(0.5).timeout
 	field.mouse_exited.emit()
-	field.pressed.emit()
+	field.emit_signal(&"pressed")

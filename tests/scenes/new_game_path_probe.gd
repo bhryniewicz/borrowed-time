@@ -5,6 +5,11 @@
 #   res://tests/scenes/new_game_path_probe.tscn --write-movie X.avi --fixed-fps 30 \
 #   [-- --locale=pl] [--play=<s>] [--shots=<katalog>]
 #   --skip-logo – menu od razu gotowe (bez czerni i lotu znaku)
+#   --flow=enter|abandon|track|report – inne ścieżki (stan ekranów do pokazania autorowi, także 60 kl./s):
+#     enter – jak wyżej, ale z najechaniem / zmianą postaci, bez grania; abandon – Piwnica → pauza → menu główne →
+#     „Nowe zlecenie” → druk porzucenia → raport → dalej; track – menu → Kurs udziałów → wstecz; report – życie
+#     z obciętym piaskiem → raport → Kurs udziałów (linia od --seen) → wybór postaci
+#   --shares=N [--seen=M] – łączne Udziały i ostatnio widziany kurs, ustawiane w pamięci po pokazaniu menu
 #   --play – sekundy gry w Piwnicy (0 – koniec po wejściu); --shots – zrzuty kluczowych kroków
 extends Node
 
@@ -17,6 +22,14 @@ var _play_s := 16.0
 var _speed := 1.0
 var _shots := ""
 var _failed := false
+var _flow := &""
+var _shares := -1
+var _seen := -1
+var _t := 0.0
+
+
+func _process(delta: float) -> void:
+	_t += delta
 
 
 func _ready() -> void:
@@ -33,6 +46,7 @@ func _move() -> void:
 	if tree.current_scene == self:
 		tree.current_scene = null
 	_f0 = Engine.get_process_frames()
+	_t = 0.0
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--locale="):
 			Settings.set_value(&"locale", a.get_slice("=", 1))
@@ -42,6 +56,12 @@ func _move() -> void:
 			_play_s = float(a.get_slice("=", 1))
 		elif a.begins_with("--shots="):
 			_shots = a.get_slice("=", 1)
+		elif a.begins_with("--flow="):
+			_flow = StringName(a.get_slice("=", 1))
+		elif a.begins_with("--shares="):
+			_shares = int(a.get_slice("=", 1))
+		elif a.begins_with("--seen="):
+			_seen = int(a.get_slice("=", 1))
 		elif a == "--skip-logo":
 			MainMenuScreen.skip_intro = true
 	var layer := CanvasLayer.new()
@@ -76,7 +96,7 @@ func _on_event(p: Dictionary, sig: StringName) -> void:
 
 
 func _log(s: String) -> void:
-	print("NGP t=%.2f %s" % [(Engine.get_process_frames() - _f0) / FPS, s])
+	print("NGP t=%.2f %s" % [_t, s])
 
 
 func _run() -> void:
@@ -87,8 +107,23 @@ func _run() -> void:
 		get_tree().quit()
 		return
 	_log("SCREEN main_menu; buttons=%s" % [menu._buttons.get_children().map(func(c: Node) -> String: return c.name)])
-	await _wait(2.5)  # animacja nabicia logo połyka pierwszy klik
+	if _flow != &"":
+		while menu._intro:  # animacja nabicia logo połyka pierwszy klik
+			await _wait(0.02)
+		_log("menu gotowe (koniec wejścia znaku)")
+		await _wait(1.0)
+	else:
+		await _wait(2.5)  # jw.
+	if _shares >= 0:
+		Meta.scars = _shares
+		Meta.shares_seen = _shares if _seen < 0 else _seen
+		CharacterSystem.check_unlocks()
 	_shot("1_menu")
+	if _flow != &"":
+		await _run_flow(menu)
+		_log("KONIEC ekran=%s stan=%s" % [GameAPI.between_screen, GameAPI.state])
+		get_tree().quit(int(_failed))
+		return
 	var nl := menu._buttons.get_node_or_null("NewLife") as Control
 	await _press(nl)
 	_log("clicked NEW LIFE; state=%s between=%s alive=%s" % [GameAPI.state, GameAPI.between_screen, Run.is_alive])
@@ -130,6 +165,147 @@ func _run() -> void:
 	_log("END placed=%d" % placed)
 	await _wait(0.5)
 	get_tree().quit()
+
+
+# --- ścieżki `--flow` ---
+
+func _run_flow(menu: MainMenuScreen) -> void:
+	if _flow == &"track":
+		await _press(menu._buttons.get_node_or_null("ShareTrack") as Control)
+		await _watch_track()
+		return
+	await _press(menu._buttons.get_node_or_null("NewLife") as Control)
+	_log("klik NOWE ZLECENIE")
+	if not await _pick_character():
+		return
+	var guard := 0.0
+	while not Run.is_alive and guard < 8.0:
+		await _wait(0.02)
+		guard += 0.02
+	if not Run.is_alive:
+		_fail("życie nie ruszyło")
+		return
+	_log("życie ruszyło (pod przejściem)")
+	await _wait(4.5 if _flow == &"enter" else 2.6)
+	_shot("4_piwnica")
+	match _flow:
+		&"enter":
+			await _wait(1.0)
+		&"abandon":
+			await _abandon_path()
+		&"report":
+			Hourglass.remove_sand(maxi(0, DB.balance.s_to_ticks(Hourglass.sand_s() - 3.0)), &"debug")
+			_log("piasek obcięty do 3 s")
+			await _report(true)
+
+
+## Wybór postaci: najechanie kolejnego kamienia, klik (odblokowany – zmiana postaci), ROZPOCZNIJ.
+func _pick_character() -> bool:
+	var cs := await _wait_for(CharacterSelectScreen, 4.0) as CharacterSelectScreen
+	if cs == null:
+		_fail("brak wyboru postaci")
+		return false
+	_log("EKRAN wybór postaci; %s, odblokowane %s" % [cs._cur().get("id", ""), CharacterSystem.unlocked_ids()])
+	if _flow != &"enter":
+		await _wait(1.5)
+	else:
+		await _wait(2.5)
+		_shot("2_postac")
+		var tiles := cs._stones.tiles()
+		for i in tiles.size():
+			if i == cs._sel or i > 1:
+				continue
+			await _move_to(tiles[i].get_global_rect().get_center())
+			_log("najechany kamień %d" % i)
+			await _wait(1.2)
+			_shot("2_postac_najechanie_%d" % i)
+			if cs._unlocked(i):
+				await _click_at(tiles[i].get_global_rect().get_center())
+				_log("klik kamień %d → %s" % [i, cs._cur().get("id", "")])
+				await _wait(1.8)
+				_shot("3_postac_wybrana_%d" % i)
+	await _press(cs.get_node(^"BeginLife") as Control)
+	_log("klik ROZPOCZNIJ")
+	return true
+
+
+func _abandon_path() -> void:
+	var corner := get_tree().get_first_node_in_group(HudMenuCorner.GROUP) as Control
+	await _press(corner)
+	var pause := await _wait_for(PauseMenuScreen, 3.0) as PauseMenuScreen
+	if pause == null:
+		_fail("brak menu pauzy")
+		return
+	_log("EKRAN pauza; pozycje=%s" % [pause.rows().map(func(b: Button) -> String: return b.text)])
+	await _wait(1.6)
+	_shot("5_pauza")
+	await _press(pause._col.get_node_or_null(^"MainMenu") as Control)
+	_log("klik ZAPISZ · MENU")
+	var menu := await _wait_for(MainMenuScreen, 5.0) as MainMenuScreen
+	if menu == null:
+		_fail("brak menu głównego po zapisie")
+		return
+	await _wait(1.8)
+	_shot("6_menu_z_zapisem")
+	await _press(menu._buttons.get_node_or_null("NewLife") as Control)
+	_log("klik NOWE ZLECENIE przy zapisanym")
+	var form := await _wait_for(AbandonForm, 3.0) as AbandonForm
+	if form == null:
+		_fail("brak druku porzucenia")
+		return
+	await _wait(1.6)
+	_shot("7_druk")
+	await _move_to(form.seal.get_global_rect().get_center())
+	await _wait(0.5)
+	_shot("7b_druk_najechany")
+	await _press(form.seal)
+	_log("klik w pole stempla")
+	await _report(false)
+
+
+## Raport: czeka na gotowy, potem DALEJ (z kursem albo do końca wyboru).
+func _report(with_track: bool) -> void:
+	var summ := await _wait_for(LifeSummaryScreen, 20.0) as LifeSummaryScreen
+	if summ == null:
+		_fail("brak raportu")
+		return
+	_log("EKRAN raport")
+	while is_instance_valid(summ) and summ.busy():
+		await _wait(0.05)
+	_log("raport gotowy")
+	await _wait(2.0)
+	_shot("8_raport")
+	await _press(summ._next_btn)
+	_log("klik DALEJ")
+	if with_track:
+		await _watch_track()
+	else:
+		await _wait(2.5)
+		_shot("9_po_raporcie")
+
+
+func _watch_track() -> void:
+	var track := await _wait_for(ShareTrackScreen, 5.0) as ShareTrackScreen
+	if track == null:
+		_fail("brak kursu udziałów")
+		return
+	_log("EKRAN kurs udziałów %s" % [{"shares": Meta.scars, "seen": Meta.shares_seen}])
+	await _wait(0.1)
+	while track.playing():
+		await _wait(0.05)
+	_log("linia dorysowana")
+	await _wait(1.8)
+	_shot("k1_kurs")
+	track.scroll_unit(0.0)
+	await _wait(1.8)
+	_shot("k2_kurs_poczatek")
+	track.scroll_unit(1.0)
+	await _wait(2.2)
+	_shot("k3_kurs_koniec")
+	await _press(track._back)
+	_log("klik WRÓĆ")
+	await _wait(2.5)
+	_shot("k4_po_kursie")
 
 
 ## 4. postać → stempel → Piwnica.

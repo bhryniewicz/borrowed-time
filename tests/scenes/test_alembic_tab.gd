@@ -122,7 +122,7 @@ func test_first_draw_always_stops_on_the_crystal() -> void:
 	_slot(al).pressed.emit(0)
 	assert_eq(al.find_children("DistillFlow", "", true, false).size(), 1, "drugi klik nie dubluje maszyny")
 	await _keys(al)
-	assert_eq(drum.crystals[drum._kind(roundi(drum._turn)) - 1], "opal")
+	assert_eq(drum.crystals[drum.front_kind() - 1], "opal")
 	assert_false(Hourglass.is_paused(), "czas płynie")
 	assert_eq(Run.crystal_count(&"opal"), 0, "nic przed wzięciem")
 	for l: Label in al._flow.find_children("*", "Label", true, false):
@@ -232,7 +232,7 @@ func test_distil_shows_the_whole_pool_and_x() -> void:
 	assert_eq(drum.crystals.size(), 5, "przy Kwarcu cała pula")
 	for kind in drum.crystals.size() + 1:
 		assert_true(Array(drum._seq).has(kind), "na taśmie rodzaj %d" % kind)
-	assert_eq(drum.crystals[drum._kind(roundi(drum._turn)) - 1], "onyx", "staje na wyniku")
+	assert_eq(drum.crystals[drum.front_kind() - 1], "onyx", "staje na wyniku")
 	assert_eq(drum._count.text, "×2", "ilość na tabliczce")
 	assert_eq(Run.crystals.size(), 0, "dopiero po wzięciu")
 	_press(al, "take")
@@ -280,14 +280,14 @@ func test_panel_keeps_only_the_clock_and_gives_everything_back() -> void:
 	assert_eq(skin.mouse_filter, Control.MOUSE_FILTER_STOP, "panel pod spodem nieklikalny")
 	assert_true(niche._timer.is_visible_in_tree(), "czas zostaje")
 	assert_gt(niche.z_index, skin.z_index - 1, "czas nad skórką")
-	assert_true(niche.clock_only, "bez kosztu wajchy")
+	assert_eq(_visible_children(niche), ["Timer"], "tylko czas")
 	assert_eq(skin.find_children("Key_*", "", true, false).size(), 2, "tylko dwa klawisze")
 	_press(al, "take")
 	await _end(al)
 	await wait_seconds(0.2)
 	for p in parts:
 		assert_true(p.visible, "%s wraca" % p.name)
-	assert_false(niche.clock_only)
+	assert_eq(_visible_children(niche), ["Timer"], "tylko czas")
 	assert_eq(side.find_children("*", "AlembicDistillPanel", true, false).size(), 0)
 
 
@@ -334,3 +334,8 @@ func test_leaving_mid_game_keeps_the_crystal() -> void:
 	remove_child(al)
 	assert_eq(AlembicDistillFlow.read(0)["crystal"], "onyx")
 	add_child(al)
+
+
+func _visible_children(n: Control) -> Array:
+	return n.get_children().filter(func(c: CanvasItem) -> bool: return c.visible).map(
+		func(c: Node) -> String: return str(c.name))

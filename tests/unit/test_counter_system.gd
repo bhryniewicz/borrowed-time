@@ -211,13 +211,14 @@ func test_shelf_drawn_from_bigger_pool() -> void:
 func test_reset_changes_shelf() -> void:
 	var before := _real_shelf(9)
 	Run.blood = 100000
+	var pool_size := Run.counter.pool().size()  # bez towarow zablokowanych (requires_unlock)
 	rec = Recorder.new(["counter_reset"])
 	assert_true(bool(_reset_action()["enabled"]), "pelne krysztaly – reset i tak wymienia towary")
 	assert_true(bool(_reset()["ok"]))
 	var after := Run.counter.shelf
 	assert_eq(after.size(), before.size())
 	var fresh := after.filter(func(id: StringName) -> bool: return not before.has(id))
-	assert_eq(fresh.size(), mini(before.size(), DB.counter_items.size() - before.size()), "najpierw towary spoza polki")
+	assert_eq(fresh.size(), mini(before.size(), pool_size - before.size()), "najpierw towary spoza polki")
 	assert_eq(rec.call(&"of", "counter_reset")[0]["items"].size(), before.size())
 
 
@@ -238,6 +239,8 @@ func test_pool_effects_work() -> void:
 	var m := Run.machines.instances[0].id
 	for it: Dictionary in DB.counter_items:
 		var id := str(it["id"])
+		if bool(it.get("requires_unlock", false)) and not Run.effects.unlocked_items.has(StringName(id)):
+			continue  # zablokowany – poza pula
 		var r := _buy(id, {"machine": m} if str(it.get("target", "")) == "machine" else {})
 		assert_true(bool(r["ok"]), id)
 

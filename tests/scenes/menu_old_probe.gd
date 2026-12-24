@@ -1,5 +1,5 @@
 # Zrzuty i film ekranów przerobionych na styl menu głównego (23.12.2026): twórcy, druk
-# „Porzucić zlecenie?”, pole gry w pauzie bez menu. Prawdziwa gra (main.tscn) i akcje GameAPI.
+# „Zerwanie zlecenia”, pole gry w pauzie bez menu. Prawdziwa gra (main.tscn) i akcje GameAPI.
 # Użycie: HOME=<scratch> godot --path . tests/scenes/menu_old_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 15 -- --state=<stan> [--locale=pl] [--motion=reduced]
 # Stany: credits, confirm, confirm_film, abandon_film, paused, pause_decision, tour
@@ -77,16 +77,16 @@ func _tour() -> void:
 	await _press(KEY_ESCAPE, 1.0)
 
 
-## Druk porzucenia: otwarcie, wskazanie obu pól myszą, PORZUĆ → stempel → raport → Kurs → wybór postaci.
+## Druk porzucenia: otwarcie, wskazanie strzałki i pola myszą, klik → stempel → raport → Kurs → wybór postaci.
 func _abandon_film() -> void:
 	await _wait(0.8)
 	var menu := _find("MainMenuScreen") as MainMenuScreen
 	menu._on_begin()
 	await _wait(1.2)
-	for f: Control in [menu._confirm.stay, menu._confirm.quit]:
+	for f: Control in [menu._confirm.back, menu._confirm.seal]:
 		_mouse(f.get_global_rect().get_center(), false)
 		await _wait(0.8)
-	_mouse(menu._confirm.quit.get_global_rect().get_center(), true)
+	_mouse(menu._confirm.seal.get_global_rect().get_center(), true)
 
 
 func _mouse(at: Vector2, click: bool) -> void:

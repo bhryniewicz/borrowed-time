@@ -49,12 +49,19 @@ static func slots_text(n: int) -> String:
 	return TranslationServer.translate("UI_SLOTS_FMT" if n == 1 else "UI_SLOTS_PL_FMT").format({"n": n})
 
 
-## Linia `VERDICT · TIER II · 2 SLOTS`.
+## Gniazda widać tylko przy włączonym limicie (floor.slots_block – ta sama flaga co MachineSystem.has_slots_for;
+## autor 24.12.2026: limit na razie wyłączony, więc znika też z ekranów).
+static func slots_shown() -> bool:
+	return bool(DB.balance.get_value("floor.slots_block", false))
+
+
+## Linia `VERDICT · TIER II`; przy włączonym limicie Gniazd także `· 2 SLOTS`.
 static func line_text(n: Dictionary) -> String:
 	var t := int(n.get("tier", 1))
 	var tier := TranslationServer.translate("UI_SCHEM_TIER_FMT").format({
 		"t": TranslationServer.translate(TIER_KEYS[clampi(t, 1, 3)])})
-	return "%s · %s · %s" % [family_name(str(n.get("family", ""))), tier, slots_text(int(n.get("slot_size", 1)))]
+	var line := "%s · %s" % [family_name(str(n.get("family", ""))), tier]
+	return "%s · %s" % [line, slots_text(int(n.get("slot_size", 1)))] if slots_shown() else line
 
 
 ## Płaski panel jak `.sx-box` / `.sx-res`: tło z tokenu, krawędź `ink` (twarde krawędzie, bez AA).

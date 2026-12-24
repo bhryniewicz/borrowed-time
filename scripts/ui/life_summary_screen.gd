@@ -5,11 +5,11 @@
 # czas zlecenia nabijany od zera, liczniki (zabici, Maszyny), tytuł PREMIA
 # i wiersze `summary.scar_rows` (bez ikon, z kropkami), suma i pole pieczątki – odcisk Undevil Inc.
 # po wygranej, skreślenie po przegranej. Zlecenie porzucone: też skreślenie i liczniki, ale bez Udziałów i bez
-# aneksu premii (autor 24.12.2026). Pod drukiem jeden przycisk (ArrowButton → `open_share_track`: Kurs udziałów,
-# potem wybór Kręgu). Dane tylko z payloadu `life_settled`
-# (= GameAPI.last_summary) – nic nie liczy. Wejście: czerń → tło → druk → przycisk. Gdy nad podsumowaniem stoi plansza
-# odblokowania postaci, wejście czeka na jej zamknięcie. Klik / Enter / Esc / Spacja w trakcie – od razu gotowy
-# ekran; tak samo „Ogranicz ruch”. Na gotowym ekranie `ui_accept` = przycisk „dalej”.
+# oferty premii (autor 24.12.2026). Gdy oferta trwa, pieczątka czeka na jej koniec (SummaryGambleDrum). Pod drukiem
+# jeden przycisk (ArrowButton → `open_share_track`: Kurs udziałów, potem wybór Kręgu). Dane tylko z payloadu
+# `life_settled` (= GameAPI.last_summary) – nic nie liczy. Wejście: czerń → tło → druk → przycisk. Gdy nad
+# podsumowaniem stoi plansza odblokowania postaci, wejście czeka na jej zamknięcie. Klik / Enter / Esc / Spacja w
+# trakcie – od razu gotowy ekran; tak samo „Ogranicz ruch”. Na gotowym ekranie `ui_accept` = przycisk „dalej”.
 class_name LifeSummaryScreen
 extends Control
 
@@ -65,16 +65,20 @@ const ROW_SUB := {"minutes": "UI_ROW_SUB_MINUTES"}
 const STATS := [["UI_STAT_KILLED", "kills", &"icon_kill"],
 	["UI_STAT_MACHINES", "machines_built", &"cog_gear_normal_installed"]]
 
-## ANEKS „postaw premię” (SummaryGambleAnnex) – gdy trwa oferta (`summary.gamble.state` = open, ShareGambleSystem);
-## wybór i wynik przez akcję `gamble_shares`.
+## Oferta „wszystko albo nic” za premię – gdy trwa (`summary.gamble.state` = open, ShareGambleSystem); wybór i wynik
+## przez akcję `gamble_shares`. JEDYNE miejsce wyboru wyglądu: `drum` – przyciski na raporcie i bęben, `annex` – osobny
+## dokument z notowaniem (autor 24.12.2026 jeszcze się zastanawia).
+const GAMBLE_LOOKS: Array[StringName] = [&"drum", &"annex"]
+const GAMBLE_LOOK := &"drum"
 const ANNEX_POS := Vector2(500, 346)
-const COINS := 9  # udziały lecące z aneksu do RAZEM
+const COINS := 9  # udziały lecące z pieczątki do RAZEM
 const COIN_PX := Vector2(40, 40)
 const COIN_S := 0.42
 const COIN_GAP_S := 0.045
 const STRIKE_S := 0.16
 
 static var fail_stamp := &"torn"
+static var gamble_look := GAMBLE_LOOK  # inny wygląd tylko z sondy i testów
 static var mock_gamble := Callable()  # (stake) -> {accepted, won} – sonda rozstrzyga zamiast logiki
 
 var summary: Dictionary = {}
@@ -82,7 +86,7 @@ var _art: TextureRect
 var _art_tw: Tween
 var _banner: ScreenBanner
 var _sheet: SummarySheet
-var _annex: SummaryGambleAnnex
+var _gamble: SummaryGamble
 var _total_num: Label
 var _total_icon: Control
 var _next_btn: ArrowButton
@@ -168,8 +172,8 @@ func busy() -> bool:
 ## Raport gotowy – pojawia się przycisk; do tej chwili nie łapie myszy, więc klik pomijający wejście w niego nie trafia.
 func _on_report_done() -> void:
 	_done = true
-	if _annex != null and _annex.pending():
-		_annex.open()
+	if _gamble != null and _gamble.pending():
+		_gamble.open()
 		return
 	_show_next()
 
@@ -185,7 +189,7 @@ func _finish_all() -> void:
 		_art_tw.kill()
 	_art.modulate.a = 1.0
 	_banner.modulate.a = 1.0
-	if _annex == null:
+	if _gamble == null:
 		_next_btn.modulate.a = 1.0
 	_sheet.finish()
 
@@ -204,11 +208,15 @@ func _build_sheet(page: Control) -> void:
 	holder.size = SummarySheet.SIZE
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ScreenFit.mark(holder, &"end", &"center")
+	var drum := false
 	if str(_offer().get("state", "")) == ShareGambleSystem.STATE_OPEN:
-		_build_annex(page)  # pod raportem
+		if gamble_look == &"annex":
+			_build_annex(page)  # pod raportem
+		else:
+			drum = true
 	page.add_child(holder)
-	if _annex != null:
-		page.add_child(_annex.pins)
+	if _gamble is SummaryGambleAnnex:
+		page.add_child((_gamble as SummaryGambleAnnex).pins)
 	_sheet = SummarySheet.new(_won())
 	_sheet.finished.connect(_on_report_done)
 	holder.add_child(_sheet)
@@ -228,7 +236,11 @@ func _build_sheet(page: Control) -> void:
 	for i in rows.size():
 		_row(RULE_Y + RULE_H * (first + i * step), rows[i], minf(SLOT_ROW_MAX_S, SLOT_ROWS_S / rows.size()))
 	_total()
-	if _won():
+	if drum:
+		_use_gamble(SummaryGambleDrum.new(_offer(), _decider(), self, _sheet,
+			&"undevil_stamp" if _won() else &"stamp_denied"))
+		paper.add_child(_gamble)
+	elif _won():
 		_sheet.add_stamp(LevelPaper.stamp(SummarySheet.FIELD.grow(-STAMP_PAD), STAMP_TILT), STAMP_WAIT_S, 0.0)
 	elif fail_stamp == &"torn":
 		var torn := LevelPaper.stamp(SummarySheet.FIELD.grow(-STAMP_PAD), STAMP_TILT, &"stamp_denied")
@@ -349,25 +361,32 @@ func _after_total(num: Label) -> float:
 	return num.position.x + num.size.x + 14.0
 
 
-# --- aneks: postaw premię ---
+# --- wszystko albo nic za premię ---
 
 func _offer() -> Dictionary:
 	return {} if _abandoned() else summary.get("gamble", {})
 
 
 func _build_annex(page: Control) -> void:
-	var o := _offer()
-	_annex = SummaryGambleAnnex.new({"stake": o["stake"], "win": o["win"], "chance": roundi(float(o["chance"]) * 100.0)},
-		_annex_no(), mock_gamble if mock_gamble.is_valid() else _decide_gamble)
-	_annex.chosen.connect(func(stake: bool) -> void:
-		if stake:
-			_total_num.modulate.a = 0.35)  # kwota zawieszona do rozstrzygnięcia
-	_annex.closed.connect(_show_next)
-	_annex.settled.connect(_settle)
-	for n: Control in [_annex, _annex.pins]:
+	var annex := SummaryGambleAnnex.new(_offer(), _annex_no(), _decider())
+	_use_gamble(annex)
+	for n: Control in [annex, annex.pins]:
 		n.position = ANNEX_POS
 		ScreenFit.mark(n, &"end", &"center")
-	page.add_child(_annex)
+	page.add_child(annex)
+
+
+func _decider() -> Callable:
+	return mock_gamble if mock_gamble.is_valid() else _decide_gamble
+
+
+func _use_gamble(g: SummaryGamble) -> void:
+	_gamble = g
+	_gamble.chosen.connect(func(stake: bool) -> void:
+		if stake:
+			_total_num.modulate.a = 0.35)  # kwota zawieszona do rozstrzygnięcia
+	_gamble.closed.connect(_show_next)
+	_gamble.settled.connect(_settle)
 
 
 ## Decyzja w logice; odrzucona (oferty już nie ma) = premia bez zmian.
@@ -382,12 +401,12 @@ func _annex_no() -> String:
 		"level": int(summary.get("level", 1))})
 
 
-## Pieczątka na aneksie uderzyła: RAZEM dostaje nową kwotę (wygrana) albo skreślenie i zero.
+## Pieczątka wyniku uderzyła: RAZEM dostaje nową kwotę (wygrana) albo skreślenie i zero.
 func _settle(value: int, won: bool) -> void:
 	_total_num.modulate.a = 1.0
-	var note := tr("UI_SUMMARY_GAMBLE_AFTER_FMT").format({"no": _annex_no()})
-	var cap_w := DocFont.BOLD.get_string_size(tr("UI_TOTAL"), HORIZONTAL_ALIGNMENT_LEFT, -1, int(T_LABEL[0])).x
-	_typed(note, T_NOTE, SummarySheet.TEXT_X + cap_w + 14.0, TOTAL_CAP_Y, Pal.SCAB)
+	if _gamble.note != "":
+		var cap_w := DocFont.BOLD.get_string_size(tr("UI_TOTAL"), HORIZONTAL_ALIGNMENT_LEFT, -1, int(T_LABEL[0])).x
+		_typed(_gamble.note, T_NOTE, SummarySheet.TEXT_X + cap_w + 14.0, TOTAL_CAP_Y, Pal.SCAB)
 	if won:
 		_pay_out(value)
 	else:
@@ -402,13 +421,15 @@ func _pay_out(value: int) -> void:
 	if Settings.reduce_motion:
 		end.call()
 		return
+	var from_at := _sheet.body().get_global_transform().affine_inverse() * (_gamble.get_global_transform()
+		* _gamble.verdict_mid())
 	var tw := create_tween()
 	for i in COINS:
 		var c := UiAssets.boxed(SHARES, COIN_PX)
 		c.modulate.a = 0.0
 		c.z_index = 2
 		_sheet.body().add_child(c)
-		var a := ANNEX_POS + SummaryGambleAnnex.PLOT_MID - SHEET_POS + Vector2(i * 23 % 90 - 45, i * 37 % 60 - 30)
+		var a := from_at + Vector2(i * 23 % 90 - 45, i * 37 % 60 - 30)
 		var b := _total_icon.position + (SHARES_BIG - COIN_PX) * 0.5
 		var arc := Vector2(0, -70.0 - i * 17 % 60)
 		tw.parallel().tween_method(func(k: float) -> void:
@@ -478,16 +499,16 @@ func _gui_input(e: InputEvent) -> void:
 	if busy():
 		accept_event()
 		_finish_all()
-	elif _annex != null and _annex.skip():
+	elif _gamble != null and _gamble.skip():
 		accept_event()
 
 
 func _unhandled_input(e: InputEvent) -> void:
-	if _annex != null and _annex.pending() and not busy():
+	if _gamble != null and _gamble.pending() and not busy():
 		if e.is_action_pressed(&"ui_accept") or e.is_action_pressed(&"ui_left") or e.is_action_pressed(&"ui_right"):
 			get_viewport().set_input_as_handled()
-			if not _annex.skip():
-				_annex.focus_first()
+			if not _gamble.skip():
+				_gamble.focus_first()
 			return
 	var accept := e.is_action_pressed(&"ui_accept")
 	var cancel := e.is_action_pressed(&"ui_cancel")

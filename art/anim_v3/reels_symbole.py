@@ -9,9 +9,8 @@ Wyjście (jeden zestaw naraz):
   assets/anim/reels/reel_idle_<s>.png         pętla spoczynku (alfa 0/255, tylko tokeny palety)
   assets/anim/reels/reel_win_<s>[_big].png    wygrana na polu: płytka (reels_src, bez zmian) + nowy symbol
   assets/anim/reels/reels.tres, wpisy reel_idle_* / reel_win_* w data/assets.json (edycja na tekście)
-  assets/anim/reels_winfx/icon_{blood,souls,sand,seal,survivor}.png   ikony przy kwocie
   assets/anim/reels_winfx/sym/skull_eyes.png  żar oczodołów pokazu wygranej – trafia w oczodoły rysunku
-  assets/anim/reels_winfx/sym/hourglass_{dial,stream,heap}[_big].png   zegarek (24.12.2026): wskazówki i żetony czasu
+  assets/anim/reels_winfx/sym/hourglass_{dial,stream}[_big].png   zegarek (24.12.2026): wskazówki i małe zegarki
   zaczep reel_winfx_sym_survivor_halo (data/assets.json)              rozbłysk trafia w aureolę rysunku
 Taśmy reel_win_*_over (cząstki, promienie – bez rysunku symbolu) zostają bez zmian, tak jak czasy i hit_frame.
 
@@ -20,6 +19,7 @@ Użycie (z katalogu repo):
   python3 art/anim_v3/reels_symbole.py --src=art/v3/src/reel_symbols_proba_piksel   # wersja pikselowa
   python3 art/anim_v3/reels_symbole.py --src=art/v3/src/reel_symbols_stare          # poprzednie rysunki
   … --only=survivor        # tylko wskazane symbole (po podmianie jednego pliku)
+Ikona czasu przy kwocie (reels_winfx/icon_sand.png) i sam zegarek: art/v3/gen_watches.py --symbol (najpierw).
 potem: godot --headless --import
 """
 import json
@@ -48,7 +48,7 @@ GREEN = ("grace", "grace-dark")
 PAD = 8                                              # margines rysunku na wychylenia spoczynku
 PER = {"blood": 7.0, "soul": 3.7, "skull": 6.5, "key": 5.2, "crown": 21.2, "hourglass": 12.0, "seal": 3.4,
        "survivor": 4.2}
-ICONS = {"blood": "blood", "souls": "soul", "sand": "hourglass", "seal": "seal", "survivor": "survivor"}
+DIAL = (42.5, 49.5)                                  # środek tarczy zegarka na płótnie 84×84 (gen_watches: SYM_NUDGE)
 
 
 def tok(n):
@@ -162,8 +162,8 @@ def watch(minute=0.0, hour=120.0, smear=0.0, second=None):
     G = gen_watches()
     a = G.Art(28, 30)
     x, y = 13.5, 17.5
-    q = G.dial(a, x, y, 9.5, 2.0, hands=())
-    a.put(10, 3, G.RING)
+    q = G.dial(a, x, y, G.SYM_R, 2.0, hands=())
+    a.put(10, 4, G.RING)
     face = a.ell(x, y, q, q)
     if smear > 8:
         for k0, k1, c in ((1.0, 0.0, "b"), (0.5, 0.0, "F")):
@@ -172,15 +172,15 @@ def watch(minute=0.0, hour=120.0, smear=0.0, second=None):
     if second is not None:
         a.fill(a.line([G.polar(x, y, second + 180, 2.0), G.polar(x, y, second, q * 0.88)], 1.0) & face, "r")
     if minute % 360 == 0:
-        a.fill(a.box(13, 12, 14, 18), "V")
+        a.fill(a.box(13, 13, 14, 18), "V")
     else:
-        a.fill(a.line([(x, y), G.polar(x, y, minute, 5.2)], 1.25) & face, "V")
+        a.fill(a.line([(x, y), G.polar(x, y, minute, 4.4)], 1.25) & face, "V")
     if hour % 360 == 120:
-        a.fill(a.line([(x, y), (17.5, 20)], 1.6), "V")
+        a.fill(a.line([(x, y), (17, 19.7)], 1.6), "V")
     else:
-        a.fill(a.line([(x, y), G.polar(x, y, hour, 4.4)], 1.6) & face, "V")
+        a.fill(a.line([(x, y), G.polar(x, y, hour, 3.8)], 1.6) & face, "V")
     a.fill(a.box(13, 17, 14, 18), "V")
-    return np.asarray(G.place(G.cells(a), 28, 28, 3)).copy()
+    return np.asarray(G.symbol_image(a)).copy()
 
 
 def gen_watches():
@@ -189,36 +189,45 @@ def gen_watches():
     return G
 
 
-COIN = ["..fff..", ".fBVBf.", "fBBVBBf", "fBBVVBa", "fBBBBBa", ".fBBBa.", "..aaa.."]   # żeton czasu, 2 px na komórkę
-
-
-def coin(kind):
-    """Żeton 18×18 px z obrysem: 0 pełny, 1 zwężony, 2 kant, 3 błysk lądowania."""
+def mini(r, turn, k=1.0):
+    """Mały zegarek (komórka 2 px): promień tarczy w komórkach `r`, obrót całości `turn` (stopnie), `k` = skala 0..1."""
     from scipy import ndimage as nd
     G = gen_watches()
-    c = np.array([list(r) for r in COIN])
-    if kind == 1:
-        c = c[:, [0, 2, 3, 6]]
-    elif kind == 2:
-        c = np.array([list(r) for r in ("..", "BF", "BF", "BF", "bf", "bf", "..")])
-    elif kind == 3:
-        c = np.where(c != ".", "B", ".")
-    g = np.full((9, 9), ".")
-    o = (9 - c.shape[1]) // 2
-    g[1:8, o:o + c.shape[1]] = c
-    out = np.zeros((9, 9, 4), np.uint8)
-    out[nd.binary_dilation(g != ".", np.ones((3, 3)) if kind == 2 else None)] = tok4("void")
-    for k, t in G.KEYS.items():
-        out[g == k] = tok4(t)
+    r = max(1.2, r * k)
+    n = 17
+    a = G.Art(n, n)
+    c = n / 2
+    for d in (r + 0.8, r + 1.7):
+        a.fill(a.ell(*G.polar(c, c, turn, d), 0.95, 0.95), "f")
+    a.fill(a.ell(c, c, r + 0.5, r + 0.5), "f")
+    a.fill(a.ell(c - 0.3, c - 0.3, r + 0.2, r + 0.2), "F")
+    a.fill(a.ell(c, c, r - 0.45, r - 0.45), "B")
+    if r > 2:
+        a.fill(a.line([(c, c), G.polar(c, c, turn, r * 0.72)], 1.0), "V")
+        a.fill(a.line([(c, c), G.polar(c, c, turn + 120, r * 0.6)], 1.0), "V")
+    out = np.zeros((n, n, 4), np.uint8)
+    out[nd.binary_dilation(a.c != ".")] = tok4("void")
+    for key, t in G.KEYS.items():
+        out[a.c == key] = tok4(t)
     return np.repeat(np.repeat(out, 2, 0), 2, 1)
 
 
-# pokaz wygranej (ReelWinFxSym, a = s od trafienia): wskazówki DIAL_T0…, żetony COIN_T0…; pas pionowych klatek
+# pokaz wygranej (ReelWinFxSym, a = s od trafienia): wskazówki DIAL_T0…; pas pionowych klatek
 DIAL_T0, DIAL_FPS, DIAL_N = 0.10, 24.0, 36
-COIN_T0, COIN_FPS, COIN_N = 0.46, 30.0, 38
-COIN_W, COIN_H, HEAP_H, HEAP_Y = 80, 92, 44, 2            # HEAP_Y = góra kadru kupki od środka pola
-PILE = [(0, 36), (-15, 36), (16, 36), (-30, 36), (31, 36), (-8, 26), (9, 26), (-23, 26), (24, 26)]
-PILE_BIG = PILE + [(-32, 16), (33, 16)]
+# małe zegarki (autor 24.12.2026: „kilka, porozrzucanych po całym, i potem wchodzą”): wyskakują w różnych miejscach pola,
+# chwilę leżą, po kolei wlatują w tarczę dużego. (x, y od środka pola, promień w komórkach 2 px, obrót)
+COIN_FPS, COIN_N, COIN_W, COIN_H = 30.0, 45, 80, 92
+FEW = [(-28, -30, 4.2, -28), (29, -25, 3.6, 24), (-30, 14, 3.4, 18), (28, 25, 4.3, -20), (-15, 36, 3.6, 42)]
+FEW_BIG = FEW + [(9, 38, 3.3, -35), (31, 0, 3.2, 12)]
+POP_S, HOLD_S, FLY_S = 0.10, 0.62, 0.30
+
+
+def few_times(n):
+    """[(pojawienie, start lotu, wlot)] w s od początku taśmy."""
+    order = [0, 3, 1, 4, 2, 6, 5][:7] if n > 5 else [0, 3, 1, 4, 2]
+    gap = 0.075 if n > 5 else 0.095
+    return [(0.05 * order.index(i), HOLD_S + gap * order.index(i), HOLD_S + gap * order.index(i) + FLY_S)
+            for i in range(n)]
 
 
 def hands_at(k):
@@ -236,79 +245,74 @@ def write_watch_parts():
     save = lambda im, n: Image.fromarray(im, "RGBA").save(os.path.join(out, "hourglass_%s.png" % n), optimize=True)  # noqa: E731
     G = gen_watches()
     a = G.Art(28, 28)
-    face = np.repeat(np.repeat(a.ell(13.5, 16.5, 6.5, 6.5), 3, 0), 3, 1)     # sama tarcza (bez koperty)
+    q = G.SYM_R - 3.0
+    face = np.repeat(np.repeat(a.ell(13.5, 16.5, q, q), 3, 0), 3, 1)          # sama tarcza (bez koperty)
+    face = np.roll(face, G.SYM_NUDGE[::-1], (0, 1))
+    x0, y0 = int(DIAL[0] - 25.5), int(DIAL[1] - 25.5)
     fr = []
     for i in range(DIAL_N):
         m, h, s = hands_at((i + 1) / DIAL_N)
         w = watch(m if i < DIAL_N - 1 else 0, h if i < DIAL_N - 1 else 120, s)
         w[~face] = 0
-        fr.append(w[8 * 3:25 * 3, 5 * 3:22 * 3])                              # 51×51, środek pola w (27, 18)
+        fr.append(w[y0:y0 + 51, x0:x0 + 51])                                  # 51×51, środek pola w (42 − x0, 42 − y0)
     save(np.concatenate(fr), "dial")
-    for name, pile, step in (("", PILE, 0.075), ("_big", PILE_BIG, 0.055)):
-        rng = np.random.default_rng(5)
-        T = rng.uniform(0.34, 0.42, len(pile))
-        ph = rng.integers(0, 4, len(pile))
-        up = rng.uniform(4, 9, len(pile))
-        fly, heap = [], []
+    cx, cy = DIAL[0] - 42, DIAL[1] - 42
+    for name, few in (("", FEW), ("_big", FEW_BIG)):
+        tm = few_times(len(few))
+        fly = []
         for i in range(COIN_N):
             t = i / COIN_FPS
             f = np.zeros((COIN_H, COIN_W, 4), np.uint8)
-            hp = np.zeros((HEAP_H, COIN_W, 4), np.uint8)
-
-            def put(im, c, x, y):
-                x, y = int(round(x)) - 9, int(round(y)) - 9
-                h, w = im.shape[:2]
-                x0, y0, x1, y1 = max(x, 0), max(y, 0), min(x + 18, w), min(y + 18, h)
-                if x1 > x0 and y1 > y0:
-                    s = c[y0 - y:y1 - y, x0 - x:x1 - x]
-                    im[y0:y1, x0:x1][s[..., 3] > 0] = s[s[..., 3] > 0]
-            for j in sorted(range(len(pile)), key=lambda j: pile[j][1]):
-                px, py = pile[j]
-                u = (t - j * step) / T[j]
-                if u < 0:
+            for (x, y, r, turn), (t0, t1, t2) in zip(few, tm):
+                if t < t0 or t >= t2:
+                    if 0 <= t - t2 < 2.4 / COIN_FPS:             # błysk wlotu na tarczy
+                        star(f, COIN_W / 2 + cx, COIN_H / 2 + cy, 5 if t - t2 < 1 / COIN_FPS else 3, 2, "alarm", "blood")
                     continue
-                if u >= 1:
-                    put(hp, coin(3 if (u - 1) * T[j] < 1.4 / COIN_FPS else 0), px + COIN_W / 2, py - HEAP_Y)
-                    continue
-                y0 = -34.0                                   # z koronki: krótko w górę, potem spada po bokach koperty
-                g = 2 * (py - y0 + up[j] + 2 * math.sqrt(up[j] * (py - y0 + up[j])) + up[j])
-                v = math.sqrt(2 * g * up[j])
-                side = 1 if px > 0 or (px == 0 and j % 2) else -1
-                x = -1.5 + (px + 1.5) * (1 - (1 - u) ** 1.7) + side * 1.2 * (31 - abs(px)) * math.sin(math.pi * u) ** 0.8
-                y = y0 - v * u + 0.5 * g * u * u
-                y = min(y, py) if u > 0.5 else y
-                put(f, coin((0, 1, 2, 1)[(int(u * T[j] * 24) + ph[j]) % 4]), x + COIN_W / 2, y + COIN_H / 2)
+                k, u = min(1.0, 0.55 + 0.45 * (t - t0) / POP_S), 0.0
+                if t > t1:                                       # krótki zamach na zewnątrz, potem coraz szybciej w tarczę
+                    v = (t - t1) / (t2 - t1)
+                    u = v * v * (2.2 * v - 1.2) if v < 1 else 1.0
+                    k = 1.0 - 0.45 * max(0.0, u)
+                    turn += (1 if x > 0 else -1) * 200 * max(0.0, u)
+                m = mini(r, turn, k)
+                if t - t0 < 1.2 / COIN_FPS:
+                    m[(m[..., 3] > 0) & (m[..., :3] != tok("void")).any(-1), :3] = tok("bone")
+                px = int(round(COIN_W / 2 + x + (cx - x) * u)) - 17
+                py = int(round(COIN_H / 2 + y + (cy - y) * u)) - 17
+                x0, y0, x1, y1 = max(px, 0), max(py, 0), min(px + 34, COIN_W), min(py + 34, COIN_H)
+                c = m[y0 - py:y1 - py, x0 - px:x1 - px]
+                f[y0:y1, x0:x1][c[..., 3] > 0] = c[c[..., 3] > 0]
             fly.append(f)
-            heap.append(hp)
-        assert (np.array(heap[-1]) == np.array(heap[-3])).all(), "kupka nie zdążyła się ułożyć"
+        assert not fly[-1].any(), "małe zegarki nie zdążyły wlecieć"
         save(np.concatenate(fly), "stream" + name)
-        save(np.concatenate(heap), "heap" + name)
     patch_watch_parts()
 
 
 def patch_watch_parts():
-    """Wpisy części zegarka w data/assets.json (edycja na tekście; nowe wpisy za `heap`)."""
+    """Wpisy części zegarka w data/assets.json (edycja na tekście; nowe wpisy za `stream`)."""
     raw = open(R.ASSETS, encoding="utf-8").read()
     fps = "klatka = okno src o wysokości `size[1]` (ReelWinFxSym._strip)"
+    few = "małe zegarki rozrzucone po polu wyskakują, chwilę leżą i wlatują w tarczę dużego; `arrive` = chwile wlotu " \
+        "(s taśmy – błysk tarczy), `rest_t` = chwila, gdy leżą („Ogranicz ruch”); zaczep = środek pola; "
     parts = [
-        ("stream", [COIN_W, COIN_H], [COIN_W / 2, COIN_H / 2], COIN_N, COIN_FPS,
-         "żetony czasu (małe tarcze) wylatują z koronki i spadają po bokach koperty; zaczep = środek pola; "),
-        ("heap", [COIN_W, HEAP_H], [COIN_W / 2, float(-HEAP_Y)], COIN_N, COIN_FPS,
-         "kupka żetonów czasu rosnąca u dołu pola, zgrana ze `stream`; ostatnia klatka = pełna kupka („Ogranicz ruch”); "),
-        ("dial", [51, 51], [27.0, 18.0], DIAL_N, DIAL_FPS,
+        ("stream", [COIN_W, COIN_H], [COIN_W / 2, COIN_H / 2], COIN_N, COIN_FPS, few),
+        ("dial", [51, 51], [42.0 - int(DIAL[0] - 25.5), 42.0 - int(DIAL[1] - 25.5)], DIAL_N, DIAL_FPS,
          "tarcza z rozkręconymi wskazówkami na statycznym zegarku; ostatnia klatka = wskazówki rysunku statycznego; "),
-        ("stream_big", [COIN_W, COIN_H], [COIN_W / 2, COIN_H / 2], COIN_N, COIN_FPS, "jak `stream`, mocna wygrana: 11 żetonów; "),
-        ("heap_big", [COIN_W, HEAP_H], [COIN_W / 2, float(-HEAP_Y)], COIN_N, COIN_FPS, "jak `heap`, mocna wygrana: 11 żetonów; "),
+        ("stream_big", [COIN_W, COIN_H], [COIN_W / 2, COIN_H / 2], COIN_N, COIN_FPS, "mocna wygrana (7 sztuk): " + few),
     ]
     ents = {e["id"]: e for e in json.loads(raw)["assets"]}
-    base = ents["reel_winfx_sym_hourglass_heap"]
-    last = "reel_winfx_sym_hourglass_heap"
+    base = ents["reel_winfx_sym_hourglass_stream"]
+    last = "reel_winfx_sym_hourglass_stream"
     for name, size, anchor, n, f, note in parts:
         i_ = "reel_winfx_sym_hourglass_" + name
         e = dict(base, id=i_, file="assets/anim/reels_winfx/sym/hourglass_%s.png" % name, size=size, anchor=anchor, frames=n,
                  fps=f, loop=False, blend="mix", tint=None,
                  source="generator art/anim_v3/reels_symbole.py --only=hourglass (24.12.2026 – zegarek zamiast klepsydry)",
-                 note=note + "pas klatek pionowo, " + fps + ". Piksel 3 px (żetony 2 px), tylko tokeny palety.")
+                 note=note + "pas klatek pionowo, " + fps + ". Piksel 3 px (małe zegarki 2 px), tylko tokeny palety.")
+        if name.startswith("stream"):
+            e["arrive"] = [round(v[2], 3) for v in sorted(few_times(len(FEW_BIG if "big" in name else FEW)),
+                                                         key=lambda v: v[2])]
+            e["rest_t"] = 0.5
         body = "\n".join("    " + ln for ln in json.dumps(e, ensure_ascii=False, indent=2).split("\n"))
         if i_ in ents:
             i = raw.rindex("    {", 0, raw.index('"id": "%s"' % i_))
@@ -454,7 +458,7 @@ def idle_seq(S):
         assert (tick(0) == a).all(), "gen_watches.sym_a rozjechał się z plikiem symbolu"
         seq = [(tick(k), 100) for k in range(12)]
         n = 8
-        face = np.hypot(xx - PAD - 40.5, yy - PAD - 49.5) < 31
+        face = np.hypot(xx - PAD - DIAL[0], yy - PAD - DIAL[1]) < 28
         lit = [sweep(tick(9), (i + 1) / (n + 1), 7) for i in range(n)]
         seq[9:10] = [(tick(9), 30)] + [(np.where(face[..., None], b, tick(9)), 5) for b in lit] + [(tick(9), 30)]
     elif sym == "seal":                              # błysk laku po skosie, iskra na krawędzi
@@ -674,11 +678,11 @@ def tile_watch(f, hu, big):
         R._over_pm(out, np.concatenate([al * (tok(name) / 255.0).astype(np.float32), al], -1))
     lay("void-deep", 0.5 * ease(u, 0.0, 0.1) * end * np.ones((H, W)))
     if t >= 0:
-        dx, dy = xx - AX + 1.5, yy - AY - 7.5
+        dx, dy = xx - AX + 42 - DIAL[0], yy - AY + 42 - DIAL[1]
         ang = np.degrees(np.arctan2(dx, -dy)) % 360
         r = np.hypot(dx, dy)
         on = min(1.0, t / 0.9) * 360
-        ray = (np.abs((ang + 15) % 30 - 15) * np.pi / 180 * r < (3.2 if big else 2.4)) & (r > 34) & (ang <= on + 1)
+        ray = (np.abs((ang + 15) % 30 - 15) * np.pi / 180 * r < (3.2 if big else 2.4)) & (r > 31) & (ang <= on + 1)
         lay("blood", ray * 0.9 * end)
         if t < 0.1:
             lay("bone", (0.9 if big else 0.6) * (1 - t / 0.1) * np.ones((H, W)))
@@ -752,20 +756,7 @@ def win_frames(S, big):
     return out
 
 
-# ------------------------------------------------------------------ ikony i części pokazu
-def write_icon(S, name):
-    x0, y0, x1, y1 = S.box
-    c = S.a[y0:y1, x0:x1].astype(np.float32) / 255.0
-    c[..., :3] *= c[..., 3:4]
-    k = 38.0 / max(c.shape[:2])
-    w, h = max(1, round(c.shape[1] * k)), max(1, round(c.shape[0] * k))
-    c = cv2.resize(c, (w, h), interpolation=cv2.INTER_AREA)
-    o = np.zeros((40, 40, 4), np.float32)
-    o[(40 - h) // 2:(40 - h) // 2 + h, (40 - w) // 2:(40 - w) // 2 + w] = c
-    o = P.quantize_image(R._pm_to_u8(o), alarm=S.sym in ("blood", "seal"), grace=S.sym in ("soul", "survivor"))
-    Image.fromarray(o, "RGBA").save(os.path.join(WINFX, "icon_%s.png" % name), optimize=True)
-
-
+# ------------------------------------------------------------------ części pokazu
 def write_skull_eyes(S):
     """Maska 80×60, zaczep (40, 30) = środek pola (kontrakt wygrane_v2) – plamy w oczodołach rysunku."""
     if not S.eyes:
@@ -807,9 +798,6 @@ def job(args):
     t0 = time.time()
     S = Sym(sym, src)
     Image.fromarray(S.a, "RGBA").save(os.path.join(UI, "sym_%s.png" % sym), optimize=True)
-    for icon, s in ICONS.items():
-        if s == sym:
-            write_icon(S, icon)
     if sym == "skull":
         write_skull_eyes(S)
     if sym == "hourglass":
@@ -845,8 +833,9 @@ def patch_static(sizes, rel):
         j = raw.index("\n    }", i)
         e = raw[i:j]
         e = re.sub(r'("size": \[\s*)\d+(,\s*)\d+', lambda m: "%s%d%s%d" % (m[1], w, m[2], h), e, count=1)
-        e = re.sub(r'"source": "(?:[^"\\]|\\.)*"',
-                   lambda m: '"source": ' + json.dumps(SRC_TXT % rel, ensure_ascii=False), e, count=1)
+        if sym != "hourglass":                       # zegarek ma własne źródło (gen_watches.py --symbol)
+            e = re.sub(r'"source": "(?:[^"\\]|\\.)*"',
+                       lambda m: '"source": ' + json.dumps(SRC_TXT % rel, ensure_ascii=False), e, count=1)
         raw = raw[:i] + e + raw[j:]
     json.loads(raw)
     with open(R.ASSETS, "w", encoding="utf-8") as fh:

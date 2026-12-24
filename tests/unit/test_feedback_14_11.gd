@@ -58,7 +58,12 @@ func test_slots_block_restores_limit() -> void:
 
 # --- C: +1 SLOT ------------------------------------------------------------------------------------------------
 
+## Towar zdjety z puli na czas wylaczenia limitu Gniazd (requires_unlock) – test sprawdza stare zachowanie.
 func test_floor_slot_price_growth_and_limit() -> void:
+	DB.balance.override("floor.slots_block", true)
+	Run.effects.unlocked_items[&"floor_slot"] = &"test"
+	if not Run.counter.shelf.has(&"floor_slot"):
+		Run.counter.shelf.append(&"floor_slot")
 	rec = Recorder.new(["floor_slot_added"])
 	Run.blood = 100000
 	var before := Run.slots_total

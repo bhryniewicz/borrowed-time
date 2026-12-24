@@ -1,6 +1,6 @@
 # Sonda wejścia w bonus (BonusStampEntry): reel_bonus_probe (prawdziwa gra, sztuczny kursor, `--seed --trigger --wait
 # --lang --rm --resume --only`) + na wyjściu pamięć karty przed wejściem, w jego trakcie i po zwolnieniu taśm oraz
-# najdłuższa klatka wejścia (`MEM`, `SLOW`).
+# najdłuższa klatka wejścia (`MEM`, `SLOW`). `--name=…` – nazwa próbna (długość).
 extends "res://tests/scenes/reel_bonus_probe.gd"
 
 const MB := 1048576.0
@@ -8,6 +8,17 @@ const MB := 1048576.0
 var _seen := -1
 var _worst := 0
 var _last_us := 0
+
+
+func _ready() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--name="):
+			for loc in ["pl", "en"]:
+				var t := Translation.new()
+				t.locale = loc
+				t.add_message(BonusStampEntry.NAME_KEY, a.get_slice("=", 1))
+				TranslationServer.add_translation(t)
+	super()
 
 
 func _process(delta: float) -> void:

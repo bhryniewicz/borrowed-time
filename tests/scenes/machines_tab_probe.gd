@@ -2,13 +2,17 @@
 # żeby część Maszyn była do kupienia. Bez zapisu Meta, bez samouczka.
 # Użycie: godot --path . res://tests/scenes/machines_tab_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 8 -- [opcje]
-#   --layout=a|b – wariant układu; --fam=verdict|trial|penance – wybrana kategoria;
+#   --fam=verdict|trial|penance – wybrana kategoria; --stone=<rodzina> – najechany kamień kategorii (dymek z nazwą);
 #   --hover=<machine_id> – najechanie (dymek; przełącza na kategorię tej Maszyny);
+#   --tag=<machine_id> – prawdziwa mysz na karteczce „stoi: n” (z --build; --click: i klik – karta sztuki);
+#   --stamp=<machine_id> – klik w druk (stempel, budowa); --seal=a|b – który odcisk;
+#   --cost_scrap=n – POKAZ: tyle Złomu w cenie każdej Maszyny (tylko w pamięci sondy, dane bez zmian);
 #   --build=a,b – te Maszyny stoją już w Piwnicy; --slots=n – tyle odblokowanych gniazd;
 #   --inst=<machine_id> – karta stojącej sztuki; --all – wszystkie schematy; --have=a,b – te schematy w ręku;
 #   --poor – bez dosypanych zasobów; --blood=n, --souls=n – ile dosypać; --locale=pl|en; --motion=reduced;
-#   --film – prawdziwą myszą: Piwnica → zębatka → trzy kategorie → najechania → odmowa → ZBUDUJ → Piwnica z Maszyną
+#   --film – prawdziwą myszą: Piwnica → zębatka → trzy kategorie → najechania → odmowa → stempel → Piwnica z Maszyną
 #     (sama kończy nagranie; czas kroków wypisuje jako `FILM <s> <opis>`).
+#   --hold=<s> – film: po wejściu w zakładkę sonda stoi jeszcze <s> sekund (odsłuch tła zakładki).
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -32,8 +36,12 @@ func _ready() -> void:
 		Settings.set_value(&"locale", _o["locale"])
 	if _o.get("motion", "") == "reduced":
 		Settings.set_value(&"reduce_motion", true)
-	if _o.has("layout"):
-		MachinesScreen.layout = StringName(str(_o["layout"]))
+	if _o.has("seal"):
+		BuildPermitStamp.kind = str(_o["seal"])
+	if _o.has("cost_scrap"):
+		for f: StringName in MachinesScreen.FAMS:
+			for d: MachineDef in DB.machines_by_family(f):
+				d.cost_scrap = int(_o["cost_scrap"])
 	var main := MAIN.instantiate()
 	(main.get_node("Debug") as CanvasLayer).visible = false  # tick/fps zasłania nazwy na zrzutach
 	add_child(main)
@@ -73,14 +81,27 @@ func _build() -> void:
 	var ms := _screen()
 	if _o.has("fam"):
 		ms.pick(StringName(str(_o["fam"])))
-	for key: String in ["hover", "inst"]:
+	if _o.has("stone"):
+		ms.family_tab(StringName(str(_o["stone"]))).mouse_entered.emit()
+	for key: String in ["hover", "inst", "stamp"]:
 		var id := StringName(str(_o.get(key, "")))
 		if id != &"":
 			ms.pick((DB.machine(id) as MachineDef).family)
 			if key == "hover":
 				ms.hover(id)
+			elif key == "stamp":
+				ms.build(id)
 			else:
 				ms.press(id)
+	if _o.has("tag"):
+		var tag := StringName(str(_o["tag"]))
+		ms.pick((DB.machine(tag) as MachineDef).family)
+		ProbeCursor.add_to(self, START)
+		await _wait(0.5)
+		await _go(_center(ms.slot(tag).card_button()))
+		await _wait(0.3)
+		if _o.has("click"):
+			await _click()
 
 
 # --- film ----------------------------------------------------------------------------------------------------------
@@ -89,40 +110,39 @@ func _film() -> void:
 	ProbeCursor.add_to(self, START)
 	_f0 = Engine.get_process_frames()
 	_log("Piwnica")
-	await _wait(1.6)
+	await _wait(1.0)
 	_log("klik zebatki")
 	await _go(_center(_tabs().button(&"machines")))
 	await _wait(0.4)
 	await _click()
-	await _wait(1.8)
+	await _wait(1.2 + float(_o.get("hold", "0")))
 	for f: StringName in [&"trial", &"penance", &"verdict"]:
 		_log("kategoria %s" % f)
 		await _go(_center(_screen().family_tab(f)))
-		await _wait(0.25)
+		await _wait(0.2)
 		await _click()
-		await _wait(1.7)
+		await _wait(1.2)
 	_log("najechanie na bez schematu, klik – klodka")
-	await _go(_screen().machine_rect(&"acid_vat").get_center() + Vector2(0, -60))
-	await _wait(0.8)
-	await _click()
-	await _wait(0.9)
-	_log("najechanie: dymek z opisem")
-	await _go(_screen().machine_rect(FILM_BUY).get_center() + Vector2(0, -60))
-	await _wait(2.2)
-	_log("odmowa: nie stac")
-	await _go(_screen().build_rect(FILM_POOR).get_center())
-	await _wait(0.5)
+	await _go(_screen().machine_rect(&"acid_vat").get_center() + Vector2(0, -40))
+	await _wait(0.6)
 	await _click()
 	await _wait(0.7)
+	_log("najechanie: dymek z opisem")
+	await _go(_screen().machine_rect(FILM_BUY).get_center() + Vector2(0, -40))
+	await _wait(1.6)
+	_log("odmowa: nie stac")
+	await _go(_screen().build_rect(FILM_POOR).get_center())
+	await _wait(0.4)
 	await _click()
-	await _wait(1.0)
-	_log("ZBUDUJ")
+	await _wait(0.8)
+	_log("klik w druk: stempel, budowa")
 	await _go(_screen().build_rect(FILM_BUY).get_center())
 	await _wait(0.5)
 	await _click()
-	_log("po klikniecu: zakladka '%s', Maszyny %d" % [_tabs().open_tab, Run.machines.instances.size()])
+	await _wait(0.6)
+	_log("po stemplu: zakladka '%s', Maszyny %d" % [_tabs().open_tab, Run.machines.instances.size()])
 	await _go(START)
-	await _wait(6.0)
+	await _wait(4.5)
 	_log("koniec")
 	get_tree().quit()
 
@@ -160,6 +180,7 @@ func _go(to: Vector2) -> void:
 		var e := InputEventMouseMotion.new()
 		e.position = _at
 		e.global_position = _at
+		Input.warp_mouse(_at)  # prawdziwy kursor X11 stałby na środku ekranu i „najeżdżał” nowe druki
 		Input.parse_input_event(e)
 
 

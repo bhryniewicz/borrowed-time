@@ -498,14 +498,6 @@
       "pitch_var": 0.0,
       "status": "placeholder"
     },
-    "bonus_stamp_fall": {
-      "file": "res://assets/sfx/v4/bonus_stamp_fall.wav",
-      "bus": "SFX",
-      "volume_db": -6,
-      "pitch_var": 0.0,
-      "status": "placeholder",
-      "note": "24.12.2026 wejście w bonus ze stemplem (tools/audio/gen_bonus_entry_sfx.py, gra BonusStampEntry) – świst opadającego stempla, kończy się w uderzeniu (0,87 s)"
-    },
     "bonus_stamp_hit": {
       "file": "res://assets/sfx/v4/bonus_stamp_hit.wav",
       "bus": "SFX",
@@ -514,37 +506,13 @@
       "status": "placeholder",
       "note": "24.12.2026 wejście w bonus ze stemplem (tools/audio/gen_bonus_entry_sfx.py, gra BonusStampEntry) – uderzenie żelaznego stempla w posadzkę (0,00 s)"
     },
-    "bonus_stamp_blast": {
-      "file": "res://assets/sfx/v4/bonus_stamp_blast.wav",
-      "bus": "SFX",
-      "volume_db": -3,
-      "pitch_var": 0.0,
-      "status": "placeholder",
-      "note": "24.12.2026 wejście w bonus ze stemplem (tools/audio/gen_bonus_entry_sfx.py, gra BonusStampEntry) – wybuch spod gumy, odłamki, dzwon D"
-    },
-    "bonus_stamp_settle": {
-      "file": "res://assets/sfx/v4/bonus_stamp_settle.wav",
-      "bus": "SFX",
-      "volume_db": -6,
-      "pitch_var": 0.0,
-      "status": "placeholder",
-      "note": "24.12.2026 wejście w bonus ze stemplem (tools/audio/gen_bonus_entry_sfx.py, gra BonusStampEntry) – nazwa wbija się pod odcisk (0,16 s), odłamki i druki opadają"
-    },
-    "reel_bonus_banner": {
-      "file": "res://assets/sfx/reels/reel_bonus_banner.wav",
-      "bus": "SFX",
-      "volume_db": 4,
-      "pitch_var": 0.0,
-      "status": "placeholder",
-      "note": "24.12.2026 przywrócona stara fanfara planszy bonusu (akord D-dur w 0,90 s pliku) – wejście w bonus, zestaw A (BonusStampEntry.SOUND_SET)"
-    },
     "bonus_entry_rise": {
       "file": "res://assets/sfx/v4/bonus_entry_rise.wav",
       "bus": "SFX",
       "volume_db": -4,
       "pitch_var": 0.0,
       "status": "placeholder",
-      "note": "24.12.2026 wejście w bonus, zestaw B (tools/audio/gen_bonus_entry_sfx.py, BonusStampEntry.SOUND_SET) – podciąg do uderzenia (0,87 s)"
+      "note": "24.12.2026 wejście w bonus (tools/audio/gen_bonus_entry_sfx.py, BonusStampEntry.SOUNDS) – podciąg do uderzenia (0,87 s)"
     },
     "bonus_entry_slam": {
       "file": "res://assets/sfx/v4/bonus_entry_slam.wav",
@@ -552,7 +520,7 @@
       "volume_db": -1,
       "pitch_var": 0.0,
       "status": "placeholder",
-      "note": "24.12.2026 wejście w bonus, zestaw B (tools/audio/gen_bonus_entry_sfx.py, BonusStampEntry.SOUND_SET) – niskie uderzenie stempla (0,00 s)"
+      "note": "24.12.2026 wejście w bonus (tools/audio/gen_bonus_entry_sfx.py, BonusStampEntry.SOUNDS) – niskie uderzenie stempla (0,00 s)"
     },
     "bonus_entry_win": {
       "file": "res://assets/sfx/v4/bonus_entry_win.wav",
@@ -560,7 +528,7 @@
       "volume_db": 0,
       "pitch_var": 0.0,
       "status": "placeholder",
-      "note": "24.12.2026 wejście w bonus, zestaw B (tools/audio/gen_bonus_entry_sfx.py, BonusStampEntry.SOUND_SET) – fraza wygranej: napis w 0,44 s, D-dur 1,20 s"
+      "note": "24.12.2026 wejście w bonus (tools/audio/gen_bonus_entry_sfx.py, BonusStampEntry.SOUNDS) – fraza wygranej: dobicie stempla w 0,44 s, D-dur 1,20 s"
     },
     "reel_bonus_wait_loop": {
       "file": "res://assets/sfx/reels/reel_bonus_wait_loop.wav",
@@ -1344,10 +1312,10 @@
     "forge_bed_loop": {
       "file": "res://assets/sfx/bed/forge_bed_loop.wav",
       "bus": "SFX",
-      "volume_db": -15,
+      "volume_db": -19,
       "pitch_var": 0.0,
       "status": "placeholder",
-      "note": "24.12.2026 (tools/audio/gen_bed_sfx.py) – tło zakładki MASZYNY: pętla 10 s bez szwu (import: loop) – kuźnia w oddali: młot w kowadło, łańcuch, buczenie paleniska, miech; bez melodii. Włącza AudioHub.set_tab_bed (tab_beds)"
+      "note": "24.12.2026 (tools/audio/gen_bed_sfx.py) – tło zakładki MASZYNY, wersja 2 (autor: „ma być słychać, co tam się buduje”): pętla 50 s bez szwu (import: loop) – WARSZTAT: cichy podkład żaru i miecha + rzadkie zdarzenia budowy w nieregularnych odstępach (serie młota, korba z zapadką, łańcuch przez bloczek, syk hartowania, nit), ok. 30 % czasu; dolnoprzepustowy 3,4 kHz. Wariant B (FORGE_VARIANT); spokojniejszy A: --forge=A. Zdarzenia ok. 6–13 dB pod dźwiękami UI/build. Włącza AudioHub.set_tab_bed (tab_beds)"
     },
     "whisper_bed_loop": {
       "file": "res://assets/sfx/bed/whisper_bed_loop.wav",
@@ -1502,8 +1470,8 @@
         "run_suspended",
         "menu_opened"
       ],
-      "fade_s": 0.3,
-      "note": "24.12.2026: tło zakładki MASZYNY (tab_beds) – menu gasi, powrót z menu włącza (AudioHub._on_menu_closed)"
+      "fade_s": 0.6,
+      "note": "24.12.2026: tło zakładki MASZYNY (tab_beds) – menu gasi, powrót z menu włącza (AudioHub._on_menu_closed); wejście i wyjście łagodnie (0,6 s)"
     },
     "whisper_bed_loop": {
       "stop": [

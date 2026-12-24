@@ -10,7 +10,7 @@ Wyjście:
   assets/sprites/v3/credit_hour/credit-hour-nail.png – gwóźdź, na którym wisi kwit,
   assets/sprites/v3/credit_hour/credit-hour-quill.png – pióro, którym podpisuje się wniosek,
   druki – papier, pasek i oderwane brzegi jak zlecenia poziomów (gen_char_forms.sheet):
-  assets/ui/form/form_credit.png  880×892 – wniosek N-1: kreski rubryk, przerywane pole stempla,
+  assets/ui/form/form_credit.png  880×1032 – wniosek N-1: kreski rubryk, przerywane pole stempla,
   assets/sprites/v3/credit_hour/credit-hour-offer.png 156×128 + -halo.png – kwit bez nadruku (przycisk oferty w Piwnicy)
                                                     i poświata najechania (HALO px z każdej strony),
 Teksty rysuje gra (UI, tokeny `Pal`).
@@ -397,11 +397,11 @@ def sprites():
 
 # --------------------------------------------------------------- druki (px = scripts/ui/credit_hour_form.gd, _offer.gd)
 
-FORM_W, FORM_H = 880, 892
-RULES = (132, 300, 650)  # pod tytułem, nad karami, nad polem stempla (autor 24.12.2026: tytuł dalej od paska)
-FIELDS = (178, 224)  # linijki: wykonawca, powód – co 46 px, równo od linii tytułu (autor 24.12.2026)
+FORM_W, FORM_H = 880, 1032  # na całą wysokość ekranu, równy odstęp od góry i dołu (autor 24.12.2026)
+RULES = (142, 348, 746)  # pod tytułem, nad karami, nad polem stempla (autor 24.12.2026: tytuł dalej od paska)
+FIELDS = (196, 250)  # linijki: wykonawca, powód – co 54 px, równo od linii tytułu (autor 24.12.2026)
 BAND = (30, 56)  # bordowy pasek = CreditHourForm.HEAD; 8 px niżej (autor 24.12.2026)
-SEAL = (36, 684, 850, 840)  # jedyne pole na dole: stempel (autor 24.12.2026: bez podpisu)
+SEAL = (520, 780, 850, 970)  # pole stempla po prawej; z lewej gra stawia opcję GRAM (CreditHourGamble)
 OFFER = (156, 128)
 NAIL = (80, 22)  # dziurka po gwoździu = CreditHourOffer.PIVOT
 

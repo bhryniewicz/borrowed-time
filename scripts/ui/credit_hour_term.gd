@@ -7,9 +7,9 @@ extends Control
 
 signal chosen(id: String)
 
-const SIZE := Vector2(828, 88)
-const BOX := Rect2(16, 22, 44, 44)
-const ICON := Rect2(80, 8, 92, 72)
+const SIZE := Vector2(828, 100)
+const BOX := Rect2(16, 28, 44, 44)
+const ICON := Rect2(80, 14, 92, 72)
 const NAME_X := 192.0
 const NAME_DY := 5.0  # pismo maszynowe siedzi wysoko w wierszu
 const NAME_PX := 40
@@ -99,7 +99,7 @@ static func price(row: Dictionary) -> String:
 	return String(TranslationServer.translate(str(row.get("label_key", "")))).format(row.get("label_args", {}))
 
 
-## Wynik aneksu: stara kara skreślona i podsunięta wyżej, nowa (albo UMORZONO) pod spodem.
+## Wynik losowania: stara kara skreślona i podsunięta wyżej, nowa (albo UMORZONO) pod spodem.
 func strike(new_price: String) -> void:
 	var font := _title.get_theme_font(&"font")
 	var w := font.get_string_size(_title.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_PX).x

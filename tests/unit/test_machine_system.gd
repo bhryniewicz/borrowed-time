@@ -68,7 +68,32 @@ func test_build_costs_sand_and_scrap() -> void:
 	assert_eq(Run.slots_used, 3)
 
 
+## Autor 24.12.2026: limit Gniazd wylaczony w danych – budowa ponad slots_total az do pelnej siatki (no_place).
+func test_build_over_slot_limit_when_disabled() -> void:
+	assert_false(bool(DB.balance.get_value("floor.slots_block", true)), "domyslnie bez limitu Gniazd")
+	Hourglass.add_sand(DB.balance.s_to_ticks(3600.0), &"test")
+	var grid := Run.floor_sys.size()
+	while Run.machines.instances.size() < grid:
+		var a := _find_action(&"build_machine", {"machine": "sand_cage"})
+		assert_true(a["enabled"], "budowa nr %d" % Run.machines.instances.size())
+		if not bool(GameAPI.decide({"id": "build_machine", "params": {"machine": "sand_cage"}})["ok"]):
+			fail_test("budowa odrzucona")
+			return
+	assert_gt(Run.slots_used, Run.slots_total, "ponad dawny limit")
+	assert_eq(int(GameAPI.snapshot()["run"]["cellar_panel"]["build"]["slots_free"]), 0, "nigdy ujemne")
+	for act: Dictionary in GameAPI.available_actions():
+		assert_ne(act["why_disabled"], &"no_slots")
+	assert_eq(_find_action(&"build_machine", {"machine": "sand_cage"})["why_disabled"], &"no_place", "pelna siatka")
+
+
+func test_disabled_limit_still_checks_cost() -> void:
+	Run.slots_total = 0
+	Hourglass.remove_sand(Run.sand_ticks - DB.balance.s_to_ticks(10.0), &"test")
+	assert_eq(Run.machines.can_build(&"sand_cage")["why"], &"no_sand")
+
+
 func test_build_fails_no_slots() -> void:
+	DB.balance.override("floor.slots_block", true)
 	for id: StringName in [&"sand_cage", &"glass_walk", &"sand_cage"]:
 		assert_true(Run.machines.can_build(id)["ok"])
 		Run.machines.build(id)

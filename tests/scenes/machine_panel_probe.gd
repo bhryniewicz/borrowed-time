@@ -6,8 +6,11 @@
 #   --slots=n       tyle gniazd kryształu ma ta Maszyna (podmiana w pamięci, tylko sonda)
 #   --crystals=quartz:2,garnet:1   zapas, --preset=a,b – kryształy już osadzone, --cycles=n – licznik i ostatni łup
 #   --open=1        klik w pierwszą wolną oprawę (zasobnik), --hover=<id> – wskazany kryształ, --insert=<id> – osadzony
-#   --next=1        klik w następną miniaturę, --hoverthumb=1
+#   --next=n        n razy strzałka w prawo, --wait=s – czas po ostatniej (kadry przejścia: --burst=<katalog>)
+#   --point=<węzeł> kursor nad węzłem karty (Next, Prev, Back, Field, Yes, No), --held=1 – wciśnięty
+#   --ask=1         pytanie o rozbiórkę, --arrows=top – strzałki nad Maszyną (tylko porównanie)
 #   --film=1        całość: wejście → oprawa → zasobnik → kryształ → zajęta oprawa → sąsiednia → kryształ → wyjście
+#   --tour=1        wejście → strzałka w prawo ×3 → w lewo → rozbiórka z pytaniem → karta ze spisu → powrót
 #   --shot=<png>    zapis ostatniej klatki i koniec (bez --write-movie, z --fixed-fps)
 #   --locale=pl|en, --motion=reduced
 extends Node
@@ -30,7 +33,7 @@ func _ready() -> void:
 		Settings.set_value(&"locale", _o["locale"])
 	if _o.get("motion", "") == "reduced":
 		Settings.set_value(&"reduce_motion", true)
-	_film = _o.has("film")
+	_film = _o.has("film") or _o.has("tour")
 	var main := MAIN.instantiate()
 	(main.get_node("Debug") as CanvasLayer).visible = false
 	add_child(main)
@@ -99,9 +102,15 @@ func _run() -> void:
 	else:
 		await _open_from_floor()
 	await _wait(2.2 if _film else 1.8)
+	if _o.has("tour"):
+		await _play_tour()
+		return
 	if _film:
 		await _play_film()
 		return
+	if _o.get("arrows", "") == "top":
+		for c: Control in _node("Nav").get_children():
+			c.position = Vector2(56.0 if c.name == &"Next" else -56.0, -262) - c.size * 0.5
 	var sockets := _screen().panel().sheet().sockets
 	if _o.has("open") or _o.has("hover") or _o.has("insert"):
 		await _press_node("Socket_%d" % maxi(sockets.next_free(), 0))
@@ -113,8 +122,20 @@ func _run() -> void:
 		await _wait(1.8)
 		await _go(START)
 	if _o.has("next"):
-		await _press_thumb(1)
-		await _wait(1.0)
+		for i in int(_o["next"]) - 1:
+			await _press_node("Next")
+			await _wait(0.6)
+		await _press_node("Next")
+		if _o.has("burst"):
+			await _burst(str(_o["burst"]))
+		await _wait(float(_o.get("wait", "1.0")))
+	if _o.has("ask"):
+		await _press_node("Field")
+		await _go(START)
+	if _o.has("point"):
+		await _go(_node(str(_o["point"])).get_global_rect().get_center())
+		if _o.has("held"):
+			_button(true)
 	print("PROBE_PANEL ", _state())
 	if _o.has("shot"):
 		await _wait(0.4)
@@ -133,7 +154,7 @@ func _play_film() -> void:
 	await _wait(2.2)
 	await _key(KEY_ESCAPE)
 	await _wait(0.8)
-	await _press_thumb(1)
+	await _press_node("Next")
 	await _wait(1.8)
 	await _press_node("Socket_0")
 	await _wait(0.8)
@@ -154,11 +175,40 @@ func _node(id: String) -> Control:
 		else _screen().panel().find_child(id, true, false) as Control
 
 
-## Miniatura o `delta` dalej niż bieżąca.
-func _press_thumb(delta: int) -> void:
-	var nav := _screen().panel().find_child("Nav", true, false) as MachinePanelNav
-	var ids := nav._ids
-	await _press_node("Thumb_%d" % ids[posmod(ids.find(nav._cur) + delta, ids.size())])
+func _play_tour() -> void:
+	await _wait(0.8)
+	for i in 3:
+		await _press_node("Next")
+		await _wait(1.3)
+	await _press_node("Prev")
+	await _wait(1.4)
+	await _press_node("Field")
+	await _wait(1.4)
+	await _press_node("Yes")
+	await _wait(1.8)
+	var left := Array(_list("stand")).filter(func(s: String) -> bool: return _inst(s) >= 0)
+	var id := StringName(str(left[0]))
+	if (DB.machine(id) as MachineDef).family != _screen()._family:
+		_screen().pick((DB.machine(id) as MachineDef).family)
+		await _wait(0.8)
+	for i in 2:  # najechany druk się unosi – kursor poprawia się na karteczkę
+		await _go((_screen().slot(id).get(&"_tag") as Control).get_global_rect().get_center())
+		await _wait(0.3)
+	await _click()
+	await _wait(2.6)
+	await _press_node("Back")
+	await _wait(1.2)
+	await _key(KEY_ESCAPE)
+	await _wait(1.4)
+	print("PROBE_PANEL ", _state())
+	get_tree().quit()
+
+
+## Kolejne klatki przejścia (30 na sekundę przy --fixed-fps 30).
+func _burst(dir: String) -> void:
+	for i in 14:
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png("%s/f%02d.png" % [dir, i])
 
 
 func _key(code: Key) -> void:
@@ -224,14 +274,18 @@ func _wait(s: float) -> void:
 
 func _click(double := false) -> void:
 	for down: bool in [true, false]:
-		var e := InputEventMouseButton.new()
-		e.button_index = MOUSE_BUTTON_LEFT
-		e.position = _at
-		e.global_position = _at
-		e.pressed = down
-		e.double_click = double and down
-		Input.parse_input_event(e)
+		_button(down, double)
 		await get_tree().process_frame
+
+
+func _button(down: bool, double := false) -> void:
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.position = _at
+	e.global_position = _at
+	e.pressed = down
+	e.double_click = double and down
+	Input.parse_input_event(e)
 
 
 ## Pikselowa strzałka kursora (tylko film sondy): bone z obrysem void, ×3.

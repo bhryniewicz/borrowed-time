@@ -1,9 +1,9 @@
 # Sonda mocy klasy (Grafik, 18.12.2026): prawdziwa gra (main.tscn) i prawdziwa logika (ReelClassPower przez
 # GameAPI). Dla każdej postaci: nowe życie z tą postacią (ładunek skrócony nadpisaniem balansu
 # `reels.class_power.<id>.max`), spiny wajchą aż czaszka się naładuje (pierwsze spiny przewijane bez animacji),
-# najechanie i klik w czaszkę sztucznym kursorem (wstrzyknięte zdarzenia myszy), efekt na maszynie; Zegarmistrz –
+# najechanie i klik w kaptur sztucznym kursorem (wstrzyknięte zdarzenia myszy), efekt na maszynie; Zegarmistrz –
 # wybór kolumny; postacie z efektem uzbrajanym – jeszcze jedno pociągnięcie. Na początku klik w nienaładowaną
-# czaszkę (odmowa). Kadry `--shots=<katalog>` (PNG w kluczowych chwilach).
+# kaptur (odmowa). Kadry `--shots=<katalog>` (PNG w kluczowych chwilach).
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/panel_crest_probe.tscn --write-movie <out>.avi --fixed-fps 60 -- [--only=gambler]
 #   [--shots=<dir>] [--motion=reduced] [--seeds=gambler:7,penitent:5] (inne ziarna życia)
@@ -20,6 +20,8 @@ var _panel: SidePanelJ4
 var _cursor: Node2D
 var _down := false
 var _only := ""
+var _max := 0  # --max=N: tyle lampek; przewijanie do N − 1, bez odmowy na początku
+var _slow := false  # --slow: całe ładowanie animowane (3 lampki), bez przewijania
 var _shots := ""
 var _seeds := SEEDS.duplicate()
 var _extra: Array = []  # [[postać, ziarno]]
@@ -29,6 +31,12 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a == "--motion=reduced":
 			Settings.reduce_motion = true
+		elif a == "--slow":
+			_slow = true
+		elif a.begins_with("--variant="):  # kaptur: a gładki / b piksele
+			PanelHood.variant = StringName(a.get_slice("=", 1))
+		elif a.begins_with("--max="):
+			_max = int(a.get_slice("=", 1))
 		elif a.begins_with("--only="):
 			_only = a.get_slice("=", 1)
 		elif a.begins_with("--shots="):
@@ -75,11 +83,11 @@ func _run() -> void:
 
 func _life(id: String, deny: bool) -> void:
 	GameAPI.start_life({"seed": int(_seeds[id]), "character": id,
-		"overrides": {"reels.class_power.%s.max" % id: int(MAXES[id])}})
+		"overrides": {"reels.class_power.%s.max" % id: _max if _max > 0 else 3 if _slow else int(MAXES[id])}})
 	Run.sand_ticks = DB.balance.s_to_ticks(1800.0)
 	print("probe: %s %s" % [id, _cp()])
 	await _wait(0.8)
-	if deny:  # klik w nienaładowaną czaszkę – drżenie + powód
+	if deny and _max == 0:  # klik w nienaładowaną kaptur – drżenie + powód
 		await _move_to(_skull(), 0.5)
 		await _wait(0.5)
 		await _click()
@@ -87,11 +95,11 @@ func _life(id: String, deny: bool) -> void:
 		_shot("deny")
 	# ładowanie: przewijanie do max − 1, potem animowane spiny (maks. 3), reszta przewijana
 	var guard := 0
-	while int(_cp().get("charge", 0)) < int(_cp().get("max", 1)) - 1 and guard < 200:
+	while not _slow and int(_cp().get("charge", 0)) < int(_cp().get("max", 1)) - 1 and guard < 200:
 		guard += 1
 		_fast_spin()
 	var anim := 0
-	while not bool(_cp().get("ready", false)) and anim < 3:
+	while not bool(_cp().get("ready", false)) and anim < (8 if _slow else 3):
 		anim += 1
 		await _spin_animated()
 	guard = 0
@@ -194,7 +202,7 @@ func _wait_play() -> void:
 
 
 func _skull() -> Vector2:
-	return _panel.get_global_transform_with_canvas() * PanelCrest.SKULL_C
+	return _panel.get_global_transform_with_canvas() * PanelCrest.HEAD_C
 
 
 func _col_center(c: int) -> Vector2:

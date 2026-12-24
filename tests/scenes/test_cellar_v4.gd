@@ -133,18 +133,40 @@ func test_damned_blood_only_hides_soul_and_no_tooltip() -> void:
 func test_currencies_three_columns_tooltip_starts_with_name() -> void:
 	var r := ResourceRowJ4.new()
 	add_child_autofree(r)
-	var keys := {"cur_blood": "HUD_BLOOD", "cur_souls": "HUD_SOULS", "cur_slots": "HUD_SLOTS_NAME"}
+	var cols := [["cur_blood", "HUD_BLOOD"], ["cur_souls", "HUD_SOULS"], ["cur_slots", "HUD_SLOTS_NAME"],
+		["cur_slots", "HUD_SCRAP"]]
 	var boxes := r.find_children("Cur_*", "Control", false, false)
-	assert_eq(boxes.size(), 3, "v5: Krew · Dusze · Gniazda")
+	assert_eq(boxes.size(), cols.size(), "Krew · Dusze · Gniazda albo Złom")
 	var i := 0
-	for slot: String in keys:
+	for c: Array in cols:
+		var slot: String = c[0]
 		var box := boxes[i] as Control
 		# 18.12: kolumna = slot liczby poszerzony w górę o ikonę (ikony rysuje gra, nie rama)
 		var sr := SidePanelSlots.rect(slot)
 		assert_eq(Rect2(box.position + r.position, box.size).end, sr.end, "%s – dół i boki w slocie" % slot)
 		assert_eq(box.position.x + r.position.x, sr.position.x, "%s w slocie (x)" % slot)
-		assert_true(box.tooltip_text.begins_with(tr(keys[slot])), "podpowiedź zaczyna się od nazwy")
+		assert_true(box.tooltip_text.begins_with(tr(c[1])), "podpowiedź zaczyna się od nazwy")
 		i += 1
+
+
+## Autor 24.12.2026: limit Gniazd wyłączony w danych – licznik i dopisek znikają z layoutu, z flagą wracają.
+func test_slots_counter_follows_limit_flag() -> void:
+	var r := ResourceRowJ4.new()
+	add_child_autofree(r)
+	var node := {"family": "verdict", "tier": 1, "slot_size": 1}
+	for on: bool in [true, false]:
+		DB.balance.override("floor.slots_block", on)
+		r.refresh()
+		assert_eq((r.get_node(^"Cur_scrap") as Control).visible, not on, "bez limitu – w tym miejscu Złom")
+		assert_eq((r.get_node(^"Cur_slots") as Control).visible, on, "kolumna Gniazd")
+		assert_true((r.get_node(^"Cur_blood") as Control).visible)
+		assert_eq(SchemBits.line_text(node).contains(SchemBits.slots_text(1)), on, "dopisek w opisie schematu")
+	Run.earn(&"scrap", 7, &"test")
+	r._process(0.0)
+	var l := (r._cols[&"scrap"] as Dictionary)["label"] as Label
+	assert_eq(l.text, str(Run.scrap), "licznik Złomu idzie za stanem")
+	assert_eq((r.get_node(^"Cur_scrap") as Control).tooltip_text, "%s %d" % [tr("HUD_SCRAP"), Run.scrap])
+	assert_true(r._bump.has(&"scrap"), "podskakuje przy przychodzie")
 
 
 func test_side_panel_frame_and_slots() -> void:
@@ -222,7 +244,7 @@ func test_cellar_has_no_demon_and_no_stats_tip() -> void:
 	assert_eq(niche.tooltip_text, "", "bez dymka ze statystykami przy bębnach")
 
 
-func test_panel_tabs_three_buttons_in_arches() -> void:
+func test_panel_tabs_three_stone_buttons() -> void:
 	Save.enabled = false
 	GameAPI.start_life({"seed": 3})
 	var p := SidePanelJ4.new()
@@ -236,8 +258,12 @@ func test_panel_tabs_three_buttons_in_arches() -> void:
 		assert_not_null(b, "przycisk %s" % id)
 		assert_ne(b.text, "", "napis z tr()")
 		var arch := SidePanelSlots.rect(str(t[3]))
-		assert_true(Rect2(b.position, b.size).encloses(arch), "przycisk obejmuje łuk %s" % id)
+		assert_true(Rect2(b.position, b.size).encloses(arch), "przycisk obejmuje tabliczkę %s" % id)
 		assert_true(b.position.x >= 0.0 and b.position.x + b.size.x <= p.panel_w, "w ramie panelu")
+		assert_eq(b.icon_id(false), StringName("panel_tab_%s_stone" % id), "spoczynek – jaśniejsza szara ikona")
+		assert_true(UiAssets.has(b.icon_id(false)), "ikona spoczynku w manifeście (%s)" % id)
+		assert_true(b.arch.has_point(b.icon_center()), "ikona na tabliczce")
+	assert_not_null(tabs.get_node_or_null(^"Bay"), "wnęka z kolumnami za tabliczkami")
 	tabs.refresh()
 	assert_false(tabs.button(&"machines").disabled, "w życiu zakładka MASZYNY dostępna")
 	tabs.button(&"machines").pressed.emit()
@@ -258,7 +284,7 @@ func test_panel_tabs_three_buttons_in_arches() -> void:
 	assert_null(ms.panel(), "bez schematu nie ma wejścia w kartę (26.12.2026)")
 	assert_false(ms.can_build(locked), "bez schematu – nie da się zbudować")
 	assert_eq(ms.slot(locked).state, &"locked", "kłódka")
-	assert_false(ms.slot(locked).button().visible, "bez pola ZBUDUJ")
+	assert_true(ms.slot(locked).costs.is_empty(), "bez ceny")
 	assert_eq(tabs.open_tab, &"machines", "żadnego przejścia do sklepu")
 	tabs.close()
 	assert_not_null(tabs.button(&"alembic"), "trzecia zakładka = ALEMBIK")
@@ -340,6 +366,28 @@ func test_survivor_choice_without_options_keeps_lever_free() -> void:
 	GameAPI.decide({"id": "debug_end_life"})
 
 
+## Przemiana w maszynę bonusową i powrót: kaptur widać dokładnie tam, gdzie stoi zwykła rama (bez pustego łuku).
+func test_hood_follows_bonus_curtain() -> void:
+	Save.enabled = false
+	GameAPI.start_life({"seed": 3})
+	var p := SidePanelJ4.new()
+	p.size = Vector2(SidePanelJ4.frame_width(), 1080)
+	add_child_autofree(p)
+	var c := p.crest()
+	var b := p.get_node(^"ReelBonus") as ReelBonus
+	var h := ReelBonusMorph.PANEL_H
+	assert_eq(c.open_band(), Vector2(0, h), "zwykła maszyna – cały kaptur")
+	b.state = ReelBonus.St.BACK
+	b.morph.t_out = 0.0
+	while b.morph.band().x <= 0.0:
+		b.morph.t_out += 0.02
+	assert_eq(c.open_band(), Vector2(0, b.morph.band().x), "powrót: kaptur od pierwszego odsłoniętego piksela ramy")
+	b.morph.t_out = -1.0
+	b.state = ReelBonus.St.WAIT
+	assert_eq(c.open_band().y - c.open_band().x, 0.0, "bonus stoi – kaptur zakryty")
+	GameAPI.decide({"id": "debug_end_life"})
+
+
 func test_class_power_crest_pips_click_and_power_fx() -> void:
 	Save.enabled = false
 	GameAPI.start_life({"seed": 3, "character": "gambler", "overrides": {"reels.class_power.gambler.max": 1}})
@@ -347,12 +395,15 @@ func test_class_power_crest_pips_click_and_power_fx() -> void:
 	p.size = Vector2(SidePanelJ4.frame_width(), 1080)
 	add_child_autofree(p)
 	var c := p.crest()
-	assert_false(PanelCrest.SHOW_EMBLEMS, "emblematy klas wyłączone – czaszka ramy")
+	assert_not_null(c.hood(), "kaptur w łuku")
+	for n: Node in [c, p.power_fx()] + c.find_children("*", "", true, false) + p.power_fx().get_children():
+		if n is CanvasItem:
+			assert_eq((n as CanvasItem).z_index, 0, "%s: z_index wychodzi nad menu i druki" % n.name)
 	c._sync_run()
 	var cp: Dictionary = (Run.snapshot()["reels"] as Dictionary)["class_power"]
-	assert_eq(c.segments, int(cp["max"]), "kropek = max ze snapshotu")
+	assert_eq(c.segments, int(cp["max"]), "lampek = max ze snapshotu")
 	assert_eq(c.pip_centers().size(), int(cp["max"]))
-	assert_eq(c.mouse_default_cursor_shape, Control.CURSOR_POINTING_HAND, "czaszka klikalna z postacią")
+	assert_eq(c.mouse_default_cursor_shape, Control.CURSOR_POINTING_HAND, "kaptur klikalny z postacią")
 	assert_ne(c.tooltip_text, "", "podpowiedź z nazwą mocy")
 	c.press()  # nienaładowana – odmowa, bez decyzji
 	assert_eq(int(Run.snapshot()["reels"]["class_power"]["charge"]), 0)
@@ -367,11 +418,11 @@ func test_class_power_crest_pips_click_and_power_fx() -> void:
 				break
 		ready = bool(GameAPI.available_actions().any(func(a: Dictionary) -> bool:
 			return a["id"] == &"reels_class_power" and bool(a.get("enabled", false))))
-	assert_true(ready, "czaszka naładowana spinami")
+	assert_true(ready, "kaptur naładowany spinami")
 	watch_signals(EventBus)
 	c._sync_run()
 	c.press()
-	assert_signal_emitted(EventBus, "reels_class_power_used", "klik w gotową czaszkę = reels_class_power")
+	assert_signal_emitted(EventBus, "reels_class_power_used", "klik w gotowy kaptur = reels_class_power")
 	GameAPI.decide({"id": "debug_end_life"})
 
 
@@ -396,10 +447,11 @@ func test_machine_buy_closes_tab_and_starts_summon_fx() -> void:
 	assert_eq(tabs.open_tab, &"machines")
 	var ms := tabs.find_child("MachinesScreen", true, false) as MachinesScreen
 	ms.refresh()
-	# 26.12.2026: buduje się wprost ze spisu – pole ZBUDUJ na slocie
+	# 27.12.2026: buduje się wprost ze spisu – klik w druk, stempel, budowa
 	assert_true(ms.can_build(&"iron_maiden"), "Maszyna do kupienia")
 	var n := Run.machines.instances.size()
-	ms.slot(&"iron_maiden").button().pressed.emit()
+	ms.slot(&"iron_maiden").build_pressed.emit(&"iron_maiden")
+	ms.finish_stamp()
 	assert_eq(Run.machines.instances.size(), n + 1, "Maszyna zbudowana (GameAPI.decide)")
 	assert_eq(tabs.open_tab, &"", "po zakupie zakładka się zamyka – ekran główny")
 	var mid: int = Run.machines.instances[-1].id

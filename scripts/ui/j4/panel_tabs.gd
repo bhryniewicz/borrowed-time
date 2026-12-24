@@ -1,7 +1,8 @@
 # PanelTabs – trzy zakładki pod licznikami prawego panelu v6 (17.12.2026, prośba autora): MACHINES · SHOP · ALEMBIC
 # (trzeci łuk – slot ramy `tab_soon` – był zaślepką SOON; od 17.12 Alembik, AlembicTabScreen).
-# Przyciski (PanelTabButton) leżą w trzech łukach ramy (sloty `tab_machines`, `tab_shop`, `tab_soon` z
-# art/v3/gen_side_panel_v6.py). Klik:
+# 24.12.2026 (autor: kamienne tabliczki zamiast łuków): przyciski (PanelTabButton) stoją we wnęce między dwiema
+# kolumnami (`panel_tab_bay`, sloty `tab_machines`, `tab_shop`, `tab_soon`, `_tab_bay` – art/v3/gen_side_panel_tabs.py);
+# wnękę rysuje ten węzeł, więc na wyższym oknie i przy chowaniu zakładek (destylacja) pod nią jest gładki mur. Klik:
 # - MACHINES (17.12.2026 – nowy MachinesScreen – jedyne wejście do Maszyn), SHOP, ALEMBIC → ekran-zakładka
 #   UI (bez akcji GameAPI – nic nie zmienia w stanie gry, czas płynie,
 #   D237): scena z SCREENS instancjonowana tutaj na JEDYNEJ warstwie zakładek (CanvasLayer 2 – nad Piwnicą, pod
@@ -70,6 +71,7 @@ var _was_secret := false
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_add_bay()
 	for t: Array in TABS:
 		if not SidePanelSlots.has(t[3]):
 			continue
@@ -91,6 +93,20 @@ func _ready() -> void:
 	add_to_group(ReelNearMiss.SECRET_GROUP)
 	TabBits.watch(_on_state)
 	refresh()
+
+
+## Wnęka w murze za tabliczkami.
+func _add_bay() -> void:
+	var at: Variant = SidePanelSlots.meta("_tab_bay", null)
+	if not at is Array or not UiAssets.has(&"panel_tab_bay"):
+		return
+	var bay := TextureRect.new()
+	bay.name = "Bay"
+	bay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bay.texture = UiAssets.texture(&"panel_tab_bay")
+	UiAssets.apply_filter(bay, &"panel_tab_bay")
+	bay.position = Vector2(float((at as Array)[0]), float((at as Array)[1]))
+	add_child(bay)
 
 
 func _enter_tree() -> void:

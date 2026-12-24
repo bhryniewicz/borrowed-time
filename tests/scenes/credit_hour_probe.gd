@@ -6,7 +6,7 @@
 #   [--locale=pl] [--motion=reduced]
 #   offer – oferta w Piwnicy (--hover – dymek); screen – od razu gotowy ekran; film – oferta → klik → zjazd druku →
 #   kara → pieczątka → powrót; expire – czas oferty mija; leave – wyjście strzałką
-#   po stemplu zawsze wysuwa się aneks „Umorzenie kary”: --play=1 – GRAM, --play=0 – PŁACĘ, bez --play aneks czeka
+#   --sign=1 – klik w pole stempla (PŁACĘ); --play=1 – zamiast tego klik w WSZYSTKO ALBO NIC (bęben)
 #   --result=win|lose – wynik zakładu wymuszony ziarnem strumienia `credit` (_seed_credit), reszta to zwykła gra
 #   --blood=<n> – zapas Krwi (np. 300 – stać na karę, nie na przegraną)
 #   --seal=stamp_staff_seal|stamp_staff_sign|undevil_stamp – inny odcisk działu w polu stempla (CreditHourSeal.STAMPS)
@@ -77,7 +77,7 @@ func _run() -> void:
 				_hide_behind()
 			await _wait(1.4)
 			if show == "leave":
-				_click(Vector2(1700, 990))
+				_click(_screen()._next.get_global_rect().get_center())
 				return
 			for i in 3:
 				_mouse(_screen().form.terms[2 - i].get_global_rect().get_center())
@@ -96,19 +96,13 @@ func _acts(gap: float) -> void:
 	for t in f.terms:
 		if t.id() == str(_opt.get("tip", "")):
 			_mouse(t.get_global_rect().get_center())
-	if not _opt.has("sign"):
+	var play := str(_opt.get("play", "")) == "1"
+	if not play and not _opt.has("sign"):
 		return
-	var seal := f.get_global_transform() * CreditHourForm.SEAL.get_center()
-	_mouse(seal)
+	var at := f.get_global_transform() * (CreditHourForm.GAMBLE if play else CreditHourForm.SEAL).get_center()
+	_mouse(at)
 	await _wait(gap)
-	_click(seal)
-	if _opt.has("play"):
-		await _wait(2.0 + gap)
-		var a := _screen().annex
-		var field := a.gamble if str(_opt["play"]) == "1" else a.pay
-		_mouse(field.get_global_rect().get_center())
-		await _wait(gap)
-		_click(field.get_global_rect().get_center())
+	_click(at)
 
 
 ## Piwnica pod drukiem jest zasłonięta – na czas ekranu nie trzeba jej rysować.

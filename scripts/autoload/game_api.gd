@@ -354,7 +354,7 @@ func _m4_actions(out: Array[Dictionary]) -> void:
 			var ai := _action(&"insert_crystal", KIND_CRYSTAL, {"machine": m2.id, "crystal": String(cid)},
 				{"crystal": String(cid)}, true, &"", "ACTION_INSERT_CRYSTAL")
 			var cdef := DB.crystal(cid) as CrystalDef
-			ai["preview"] = {"family": String(m2.family), "effects": cdef.effects_json(m2.family),
+			ai["preview"] = {"family": String(m2.family), "slot": m2.crystals().size(), "effects": cdef.effects_json(m2.family),
 				"desc_key": str(cdef.desc_key_by_family.get(String(m2.family), "")),
 				"desc_args": TextFmt.args(cdef.desc_args, cdef.desc_holder(m2.family))}
 			out.append(ai)

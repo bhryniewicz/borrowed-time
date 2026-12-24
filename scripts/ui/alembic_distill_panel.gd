@@ -1,10 +1,10 @@
 # AlembicDistillPanel – prawy panel na czas destylacji zamienia się w maszynę Alembiku (autor 24.12.2026): przejście w
 # języku wejścia w bonus (te same taśmy szczelin i kurtyny co ReelBonusMorph), ale w zieleni – shaders/alembic_morph.
 # Zostaje tylko zegar w swoim miejscu; waluty, wajcha, bębny, czaszka i zakładki znikają pod skórką
-# (`distill_panel_*`: kamień ramy v6 w zgniłej zieleni, w łuku kolba wyryta w płycie, wnęka bębna, rury i gniazda
-# klawiszy z three.js – art/v3/three/alembic_distill/). Skórka zasłania cały panel i zatrzymuje mysz; elementy panelu
-# chowane są z zewnątrz (`visible`) i wracają przy powrocie. Bęben (AlembicDistillDrum) leży pod otworem kamiennej
-# wnęki, klawisze (AlembicDistillKeys) – w gniazdach. Przebieg: open() → `opened` → … → close() → `closed`.
+# (`distill_panel_*`: kamień ramy v6 w zgniłej zieleni, w łuku kolba wyryta w płycie, rury i gniazda klawiszy –
+# art/v3/three/alembic_distill/). Skórka zasłania cały panel i zatrzymuje mysz; elementy panelu chowane są z zewnątrz
+# (`visible`) i wracają przy powrocie. Bęben (AlembicDistillDrum) leży pod otworem skórki, jego rama – nad nią;
+# klawisze (AlembicDistillKeys) – w gniazdach. Przebieg: open() → `opened` → … → close() → `closed`.
 # `dismiss()` – ekran Alembiku zamknięto w połowie: panel sam wraca i zwalnia się. „Ogranicz ruch” – krótkie
 # przenikanie, bez kurtyny, drżenia i pulsu.
 class_name AlembicDistillPanel
@@ -106,8 +106,8 @@ func _ready() -> void:
 	_inner = _layer("Inner", _band)
 	var pit := ColorRect.new()  # za bębnem
 	pit.color = Pal.VOID_DEEP
-	pit.position = AlembicDistillDrum.CENTER - AlembicDistillDrum.VIEW * 0.5
-	pit.size = AlembicDistillDrum.VIEW
+	pit.position = AlembicDistillDrum.CENTER - StoneDrum.VIEW * 0.5
+	pit.size = StoneDrum.VIEW
 	pit.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_inner.add_child(pit)
 	_inner.add_child(drum)
@@ -120,7 +120,7 @@ func _ready() -> void:
 		UiAssets.apply_filter(r, id)
 		_inner.add_child(r)
 		_pieces.append(r)
-	drum.add_pawl(_inner)
+	drum.add_front(_inner)
 	keys = AlembicDistillKeys.new()
 	_inner.add_child(keys)
 	_glow = _layer("Glow", _inner, _draw_glow)
@@ -273,9 +273,6 @@ func _layout() -> void:
 	_pieces[2].size = Vector2(W, bh)
 	_pieces[1].position.y = th
 	_pieces[1].size = Vector2(W, maxf(0.0, size.y - bh - th))
-	if _niche != null:  # koszt pociągnięcia znika razem z wajchą: zostaje sam czas
-		var y := SidePanelSlots.rect("timer").get_center().y
-		_niche.clock_only = b.x < y and b.y > y
 
 
 ## Elementy panelu pod skórką: niewidoczne, więc nie reagują na klawisze i nie pracują. Czaszka i przycisk menu same
@@ -300,7 +297,6 @@ func _restore() -> void:
 	_show_panel(true)
 	if _niche != null and is_instance_valid(_niche):
 		_niche.z_index = 0
-		_niche.clock_only = false
 	if _shaking:
 		_shaking = false
 		_host.position = _shake_base

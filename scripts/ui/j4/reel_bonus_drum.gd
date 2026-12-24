@@ -2,9 +2,8 @@
 # w środku automatu, zatwierdzona 24.12.2026 – zastąpiła trzy wysokie bębny). Jeden rzut = jedna nagroda, bez
 # podpisów, plakietek i podsumowania. Na polach są WYŁĄCZNIE symbole (autor 25.12.2026) – żadnych
 # liczb, znaków i słów, także po zatrzymaniu; co wypadło, widać po żetonach, liczniku i „zdobyto schemat”.
-# Bryły wyrenderowane w three.js (art/v3/three/bonus_drum/), obrót i światło pól – shaders/bonus_drum.gdshader;
-# symbole pól (art/v3/gen_drum_symbols.py) to pasek rysowany do SubViewport z danych logiki (`fields` zdarzeń /
-# snapshot `reels.bonus_drum`).
+# Sam bęben – bryła, rama, zapadka i przebieg obrotu – to StoneDrum, wspólny z Alembikiem; symbole pól
+# (art/v3/gen_drum_symbols.py) z danych logiki (`fields` zdarzeń / snapshot `reels.bonus_drum`).
 # Wejście i wyjście: bęben leży w paśmie odsłanianym przez krwawą kurtynę (ReelBonus / ReelBonusMorph) – kurtyna
 # zmywa pola 3×3 i zostawia bęben, przy powrocie odwrotnie. Własnej animacji otwarcia nie ma.
 # Przebieg: reset() (spoczynek) → start(payload `reels_bonus_spun`) → obrót, zawahanie na ostatnim kołku, stop →
@@ -20,29 +19,11 @@ signal play_finished
 
 enum St { REST, SPIN, SHOW, PRIZE, PAY, HOLD }
 
-const FIELDS := 8  # ścianki bębna (jak w taśmie three.js)
-const VIEW_W := 1.625  # szerokość wycinka taśmy w jednostkach bębna
-const CELL := Vector2i(218, 110)  # pole paska symboli (px)
-const PIVOT_X := 1.045  # sworzeń zapadki od środka bębna (jednostki)
+const FIELDS := 8  # ścianki bębna
 const CENTER := Vector2(259, 405)  # środek pola bębnów 3×3 (px panelu)
-const DRUM := Vector2(270, 299)
-const FRAME_K := 0.52
-const FRAME_C := Vector2(308, 340)  # środek bębna w grafice ramy
 const LAYER := Vector2(1920, 1080)
-## obrót (s, pola, pola/s): cofnięcie, rozpęd, bieg, hamowanie, zawahanie na ostatnim kołku, dociągnięcie, dobicie
-const WIND_S := 0.28
-const WIND := 0.22
-const ACC_S := 0.55
-const SPEED := 13.0
-const CRUISE_MIN_S := 0.7
-const BRAKE := 14.0
-const BRAKE_POW := 2.4
-const EDGE := 0.42
-const HANG_S := 0.34
-const PULL_S := 0.30
-const SETTLE_S := 0.45
-const PAWL_MAX := 0.42
-## błysk pola przed pokazem (bez taśmy: zwykłe, w złotej oprawie), potem żetony; HOLD – chwila przed powrotem maszyny
+const SPEED := StoneDrum.SPEED
+## błysk pola przed pokazem (bez taśmy: zwykłe, rzadkie), potem żetony; HOLD – chwila przed powrotem maszyny
 const SHOW_PRIZE_S := 0.45
 const SHOW_S := 0.75
 const SHOW_RARE_S := 1.25
@@ -58,9 +39,9 @@ const TOKEN_TRAIL := 6
 const LAND_S := 0.16
 const SND_PEAK_S := 0.30  # kulminacja plików reel_bonus_win_*
 const PX := 3.0
-const WARM := Color(1.0, 0.56, 0.30)  # światło wnętrza (warstwa ADD, nie kolor UI)
 ## grafika pola: serce w imadle, teczka z klamrą-czaszką, zegarek na łańcuchu, rysunek przybity nożem, rogaty Szef
 const ICON_ID := "reel_drum_%s"
+const ICON_PX := 3  # px grafiki na kratkę bębna
 ## zasób → `sym` nagrody z danych: symbol i dźwięk nagrody zastępczej schematu
 const RES_SYM := {"blood": "big_blood", "souls": "big_souls", "sand": "big_sand"}
 ## symbol żetonu (Czas – zegarek z bębna, bez klepsydry) i slot licznika (jak w ReelHud)
@@ -84,25 +65,13 @@ var _clock := 0.0
 var _p: Dictionary = {}
 var _slots: Array = []  # 8 ścianek → wpis `fields`
 var _slot := 0
-var _turn := 0.0
-var _vel := 0.0
-var _from := 0.0
-var _to := 0.0
-var _cruise_s := 0.0
-var _pawl := 0.0
-var _pawl_v := 0.0
-var _last_tick := -1.0
-var _hit := 0.0  # siła wstrząsu (px)
-var _flash := 0.0
 var _tokens: Array[Dictionary] = []
 var _fly_s := ReelBonusTime.FLY_S
 var _pz := -1.0  # s pokazu wygranej (< 0 – nie gra)
 var _sparks: Array[Dictionary] = []
 
-var _strip: SubViewport
-var _strip_key: Array[StringName] = []
-var _mat: ShaderMaterial
-var _pawl_node: Sprite2D
+var _syms: Array[StringName] = []  # symbol każdej ścianki
+var _drum: StoneDrum
 var _rays: Control
 var _add: Control
 
@@ -114,48 +83,13 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	_strip = SubViewport.new()
-	_strip.size = Vector2i(CELL.x, CELL.y * FIELDS)
-	_strip.transparent_bg = true
-	_strip.disable_3d = true
-	_strip.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	add_child(_strip)
 	_rays = _layer("Rays", _draw_rays, true)
-	_mat = ShaderMaterial.new()
-	_mat.shader = preload("res://shaders/bonus_drum.gdshader")
-	_mat.set_shader_parameter(&"iron", UiAssets.texture(&"bonus_drum_iron"))
-	_mat.set_shader_parameter(&"gold", UiAssets.texture(&"bonus_drum_gold"))
-	_mat.set_shader_parameter(&"strip", _strip.get_texture())
-	_mat.set_shader_parameter(&"flash_color", Pal.BONE)
-	_mat.set_shader_parameter(&"unit_px", DRUM.x / VIEW_W)
-	_mat.set_shader_parameter(&"strip_scale", 1.0)
-	_mat.set_shader_parameter(&"cell_px", Vector2(CELL))
-	_mat.set_shader_parameter(&"lod", 0.75)
-	var drum := ColorRect.new()
-	drum.name = "Drum"
-	drum.material = _mat
-	drum.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	drum.size = DRUM
-	drum.position = CENTER - (DRUM / 2.0).floor()
-	add_child(drum)
-	var frame := TextureRect.new()
-	frame.name = "Housing"
-	frame.texture = UiAssets.texture(&"bonus_drum_frame_a")
-	frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	frame.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	frame.size = (frame.texture.get_size() * FRAME_K).round()
-	frame.position = CENTER - (FRAME_C * FRAME_K).round()
-	add_child(frame)
-	_pawl_node = Sprite2D.new()
-	_pawl_node.name = "Pawl"
-	_pawl_node.texture = UiAssets.texture(&"bonus_drum_pawl")
-	_pawl_node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	_pawl_node.centered = false
-	_pawl_node.offset = Vector2(-146, -44)  # sworzeń w grafice
-	_pawl_node.scale = Vector2.ONE * FRAME_K * 1.15
-	_pawl_node.position = CENTER + Vector2(roundf(DRUM.x / VIEW_W * PIVOT_X), 0)
-	add_child(_pawl_node)
+	_drum = StoneDrum.new()
+	_drum.position = CENTER
+	_drum.field_of = _field
+	_drum.landed.connect(_lock)
+	_drum.peg.connect(func(slow: float) -> void: sfx.play("tick", 0.0, lerpf(1.5, 0.72, slow), lerpf(2.0, 9.0, slow)))
+	add_child(_drum)
 	_add = _layer("Light", _draw_add, true)
 
 
@@ -190,7 +124,7 @@ func busy() -> bool:
 
 ## Obrót bębna w polach (napęd przekładni ReelBonusLower).
 func turn() -> float:
-	return _turn
+	return _drum.turn
 
 
 ## Waluta, której licznik ma być teraz widać: od COUNTER_LEAD_S przed wylotem żetonów do końca rundy; &"" – żadna.
@@ -219,25 +153,19 @@ func tab_due() -> bool:
 
 ## Ścianka na wprost (0…7).
 func face() -> int:
-	return posmod(roundi(_turn), FIELDS)
+	return posmod(roundi(_drum.turn), FIELDS)
 
 
 ## Spoczynek: pola ze snapshotu `reels.bonus_drum`, bęben stoi na ostatnio wylosowanym (albo pierwszym).
 func reset(rs: Dictionary) -> void:
 	var d: Dictionary = rs.get("bonus_drum", {})
 	_st = St.REST
-	_vel = 0.0
-	_flash = 0.0
-	_hit = 0.0
-	_pawl = 0.0
-	_pawl_v = 0.0
 	_tokens.clear()
 	_sparks.clear()
 	_set_fields(d.get("fields", []), int(d.get("field", -1)))
-	_turn = float(_slot)
-	_mat.set_shader_parameter(&"focus", 0.0)
-	_mat.set_shader_parameter(&"sweep", -2.0)
-	_push()
+	_drum.rest(_slot)
+	_drum.push()
+	_redraw()
 
 
 ## Rzut (zdarzenie reels_bonus_spun): bęben rusza i staje na `field`.
@@ -250,17 +178,12 @@ func start(p: Dictionary) -> void:
 		prize.drum_at = CENTER
 		prize.prepare(ReelBonusPrize.pick(p))
 	if Settings.reduce_motion:
-		_turn = float(_slot)
+		_drum.rest(_slot)
 		_lock()
 		return
 	_st = St.SPIN
-	_mat.set_shader_parameter(&"focus", 0.0)
-	_mat.set_shader_parameter(&"sweep", -2.0)
-	_from = _turn
-	var acc := SPEED * ACC_S * 0.5 - WIND
-	var least := _from + acc + SPEED * CRUISE_MIN_S + BRAKE + EDGE
-	_to = ceilf((least - _slot) / FIELDS) * FIELDS + _slot
-	_cruise_s = (_to - EDGE - BRAKE - acc - _from) / SPEED
+	var at := _drum.least()
+	_drum.roll(at + posmod(_slot - at, FIELDS))
 	var res := _res()  # stan gry ma już nagrodę – licznik pokaże ją, gdy żetony dolecą
 	if res == "sand":
 		niche.hold_ticks(_whole())
@@ -279,23 +202,20 @@ func stop() -> void:
 
 ## Światło wnętrza 0…1 (przemiana maszyny – ReelBonus).
 func set_power(k: float) -> void:
-	_mat.set_shader_parameter(&"power", k)
+	_drum.power = k
 
 
 ## Wstrząs panelu (px) – dobicie bębna.
 func shake() -> Vector2:
-	if Settings.reduce_motion or not Settings.screen_shake:
-		return Vector2.ZERO
-	return (Vector2(sin(_clock * 71.0) * 0.5, cos(_clock * 97.0)) * _hit).round()
+	return _drum.shake()
 
 
 func advance(delta: float) -> void:
 	_clock += delta
 	_t += delta
 	_step_prize(delta)
+	_drum.advance(delta)
 	match _st:
-		St.SPIN:
-			_do_spin(delta)
 		St.SHOW:
 			_do_show()
 		St.PRIZE:
@@ -309,15 +229,12 @@ func advance(delta: float) -> void:
 		St.HOLD:
 			if _t >= (RM_HOLD_S if Settings.reduce_motion and _pz < 0.0 else HOLD_S):
 				_finish()
-	_step_pawl(delta)
-	_hit = maxf(0.0, _hit - delta * 26.0)
-	_flash = maxf(0.0, _flash - delta * 2.4)
 	for s in _sparks:
 		s["age"] += delta
 		s["v"] += Vector2(0, 900) * delta
 		s["p"] += s["v"] * delta
 	_sparks = _sparks.filter(func(s: Dictionary) -> bool: return s["age"] < s["life"])
-	_push()
+	_redraw()
 
 
 ## Zegar pokazu wygranej – biegnie dalej, gdy żetony już lecą.
@@ -344,10 +261,7 @@ func _finish() -> void:
 	play_finished.emit()
 
 
-func _push() -> void:
-	_mat.set_shader_parameter(&"turn", fposmod(_turn, FIELDS))
-	_mat.set_shader_parameter(&"smear", _vel * 0.55 / 60.0 if _st == St.SPIN else 0.0)
-	_mat.set_shader_parameter(&"flash", _flash)
+func _redraw() -> void:
 	_rays.queue_redraw()
 	_add.queue_redraw()
 	if hud != null:
@@ -366,18 +280,26 @@ func _set_fields(fields: Array, field: int) -> void:
 		_slots.append(fields[i % fields.size()])
 	if field >= 0 and field < fields.size():
 		_slots[_slot] = fields[field]
-	var mask := 0
 	var key: Array[StringName] = []
-	for i in FIELDS:
-		mask |= (1 << i) if is_rare(_slots[i]) else 0
-		key.append(icon_of(_slots[i]))
-	_mat.set_shader_parameter(&"gold_mask", mask)
-	if key != _strip_key:
-		_strip_key = key
-		_draw_strip()
+	for f in _slots:
+		key.append(icon_of(f))
+	if key != _syms:
+		_syms = key
+		var pics: Array[Texture2D] = []
+		for id in key:
+			pics.append(UiAssets.texture(id, Vector2i(84, 84)))
+		_drum.set_symbols(pics, ICON_PX)
 
 
-## Złota oprawa: schemat i główna wygrana (`reels.bonus.jackpot_sym`).
+## Pole bębna: symbol ścianki i jej tabliczka (StoneDrum.field_of).
+func _field(at: int) -> Vector2i:
+	var i := posmod(at, FIELDS)
+	if i >= _slots.size():
+		return Vector2i(StoneDrum.EMPTY, StoneDrum.PLAIN)
+	return Vector2i(i, StoneDrum.RARE if is_rare(_slots[i]) else StoneDrum.PLAIN)
+
+
+## Tabliczka z nitami: schemat i główna wygrana (`reels.bonus.jackpot_sym`).
 static func is_rare(f: Dictionary) -> bool:
 	return str(f.get("res", "")) == SCHEMATIC \
 		or str(f.get("sym", "")) == str(DB.balance.get_value("reels.bonus.jackpot_sym", ""))
@@ -391,21 +313,6 @@ static func sym_of(f: Dictionary) -> String:
 
 static func icon_of(f: Dictionary) -> StringName:
 	return StringName(ICON_ID % sym_of(f))
-
-
-## Pasek pól (218×110 px każde): sam symbol na środku – rysowany raz do tekstury.
-func _draw_strip() -> void:
-	for c in _strip.get_children():
-		c.queue_free()
-		_strip.remove_child(c)
-	for i in FIELDS:
-		var ic := TextureRect.new()
-		ic.texture = UiAssets.texture(icon_of(_slots[i]), Vector2i(84, 84))
-		ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		ic.size = ic.texture.get_size()
-		ic.position = (Vector2(CELL.x * 0.5, CELL.y * (i + 0.5)) - ic.size / 2.0).round()
-		_strip.add_child(ic)
-	_strip.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
 func _won() -> Dictionary:
@@ -426,73 +333,16 @@ func _color() -> Color:
 	return UiAssets.token_color(icon_of(_won()))
 
 
-# --- obrót ---
-
-func _do_spin(delta: float) -> void:
-	var was := _turn
-	_turn = _from + _path(_t)
-	_vel = (_turn - was) / maxf(delta, 0.0001)
-	var peg := floori(_turn * 3.0 + 0.5)
-	if peg != floori(was * 3.0 + 0.5) and _clock - _last_tick > 0.055:
-		_last_tick = _clock
-		var slow := 1.0 - clampf(absf(_vel) / SPEED, 0.0, 1.0)
-		sfx.play("tick", 0.0, lerpf(1.5, 0.72, slow), lerpf(2.0, 9.0, slow))
-	if _t >= spin_s():
-		_turn = _to
-		_vel = 0.0
-		_lock()
-
-
 func spin_s() -> float:
-	return WIND_S + ACC_S + _cruise_s + _brake_s() + HANG_S + PULL_S
-
-
-func _brake_s() -> float:
-	return BRAKE * BRAKE_POW / SPEED
-
-
-## Droga (pola) od startu: cofnięcie, rozpęd, bieg, hamowanie potęgowe, zawahanie na krawędzi, dociągnięcie zapadką.
-func _path(t: float) -> float:
-	if t < WIND_S:
-		return -WIND * sin(t / WIND_S * PI * 0.5)
-	t -= WIND_S
-	if t < ACC_S:
-		return -WIND + SPEED * t * t / (2.0 * ACC_S)
-	t -= ACC_S
-	var s := -WIND + SPEED * ACC_S * 0.5
-	if t < _cruise_s:
-		return s + SPEED * t
-	t -= _cruise_s
-	s += SPEED * _cruise_s
-	if t < _brake_s():
-		return s + BRAKE * (1.0 - pow(1.0 - t / _brake_s(), BRAKE_POW))
-	t -= _brake_s()
-	s += BRAKE
-	if t < HANG_S:  # kołek opiera się o zapadkę: bęben ledwo pełznie, o włos cofa
-		return s + 0.05 * sin(t / HANG_S * PI * 0.62)
-	t = clampf((t - HANG_S) / PULL_S, 0.0, 1.0)
-	return lerpf(s + 0.05 * sin(PI * 0.62), _to - _from, t * t)
-
-
-## Zapadka: kołek zgina ją w dół, za kołkiem odskakuje i drga.
-func _step_pawl(delta: float) -> void:
-	var ph := fposmod(_turn * 3.0, 1.0)
-	var push := smoothstep(0.18, 0.5, ph) * PAWL_MAX if ph < 0.5 and _st == St.SPIN else 0.0
-	_pawl_v += (-_pawl * 1500.0 - _pawl_v * 26.0) * minf(delta, 1.0 / 30.0)
-	_pawl += _pawl_v * minf(delta, 1.0 / 30.0)
-	if push > _pawl:
-		_pawl_v = maxf(0.0, _pawl_v)
-		_pawl = push
-	_pawl_node.rotation = -clampf(_pawl, -0.2, PAWL_MAX)
+	return _drum.spin_s()
 
 
 ## Bęben stanął: huk, błysk pola, dźwięk nagrody (pokaz wygranej ma własny – ReelBonusPrize).
 func _lock() -> void:
 	_next(St.SHOW)
 	var rare := is_rare(_won())
+	_drum.strike(Pal.BONE, 0.6, 10.0 if rare else 6.0)
 	if not Settings.reduce_motion:
-		_flash = 0.6
-		_hit = 10.0 if rare else 6.0
 		_burst(CENTER, 34 if rare else 18)
 	sfx.play("reel_drum_stop")
 	sfx.play("reel_bonus_card_hit", ReelBonusTime.BANNER_HIT_SND_AT)
@@ -504,22 +354,14 @@ func _lock() -> void:
 
 func _do_show() -> void:
 	var rm := Settings.reduce_motion
-	if _t < SETTLE_S and not rm:  # dobicie: bęben przeskakuje o włos i wraca
-		_turn = _to + 0.05 * exp(-_t * 9.0) * sin(_t * 34.0)
-	else:
-		_turn = float(_slot)
-	_mat.set_shader_parameter(&"focus", 1.0 if rm else smoothstep(0.0, 0.35, _t))
-	_mat.set_shader_parameter(&"sweep", -2.0 if rm else remap(_t, 0.15, 0.75, -1.0, 1.2))
 	var rare := is_rare(_won())
 	if prize != null and prize.prepared():
 		if _t >= (ReelBonusTime.RM_BANNER_S if rm else SHOW_PRIZE_S):
-			_turn = float(_slot)
 			_pz = 0.0
 			_next(St.PRIZE)
 	elif rm:
 		_next(St.HOLD)
 	elif _t >= (SHOW_RARE_S if rare else SHOW_S):
-		_turn = float(_slot)
 		_build_tokens()
 		_next(St.PAY if not _tokens.is_empty() else St.HOLD)
 
@@ -586,12 +428,11 @@ func _burst(at: Vector2, n: int) -> void:
 # --- rysowanie ---
 
 func _draw_add() -> void:
-	SoftLight.disc(_add, CENTER, 315.0, Color(WARM, 0.10))
-	if _flash > 0.0:
-		SoftLight.disc(_add, CENTER, 357.0, Color(_color() if is_rare(_won()) else Pal.BONE, 0.5 * _flash))
+	if _drum.flash > 0.0:
+		SoftLight.disc(_add, CENTER, 357.0, Color(_color() if is_rare(_won()) else Pal.BONE, 0.5 * _drum.flash))
 
 
-## Snopy pola w złotej oprawie – pod bębnem: światło wychodzi zza ramy, nie leży na polach.
+## Snopy rzadkiej nagrody – pod bębnem: światło wychodzi zza ramy, nie leży na polach.
 func _draw_rays() -> void:
 	if _st != St.SHOW and _st != St.PAY or Settings.reduce_motion or not is_rare(_won()):
 		return

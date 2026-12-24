@@ -75,6 +75,7 @@ var _cues: Array[Array] = []  # [t, name, data]
 var _idle_t := 0.0
 var _frames_path := ""
 var _sf: SpriteFrames
+var _sf_wait := false  # trwa czekanie w _sf_get
 var _anim_cache: Dictionary = {}  # anim → PackedFloat32Array narastających czasów końca klatek (s)
 var _glow: Control
 var _glow_sym: Control
@@ -353,18 +354,23 @@ func _notification(what: int) -> void:
 func _sf_ready() -> bool:
 	if _sf != null:
 		return true
-	if _frames_path == "res://":
+	if _sf_wait or _frames_path == "res://":
 		return false
 	if ResourceLoader.load_threaded_get_status(_frames_path) == ResourceLoader.THREAD_LOAD_LOADED:
 		_sf = ResourceLoader.load_threaded_get(_frames_path) as SpriteFrames
 	return _sf != null
 
 
+## Czekający load_threaded_get opróżnia kolejkę wywołań odroczonych, więc w jego środku mogą się narysować taśmy
+## (_draw_tape → _sf_ready). Odbiór tego samego pliku stamtąd zwalniał żeton, na którym stoi zewnętrzne wywołanie –
+## awaria silnika (sygnał 11). `_sf_wait`: do końca czekania taśm „jeszcze nie ma”.
 func _sf_get() -> SpriteFrames:
-	if _sf == null and _frames_path != "res://":
+	if _sf == null and not _sf_wait and _frames_path != "res://":
 		var st := ResourceLoader.load_threaded_get_status(_frames_path)
 		if st == ResourceLoader.THREAD_LOAD_IN_PROGRESS or st == ResourceLoader.THREAD_LOAD_LOADED:
+			_sf_wait = true
 			_sf = ResourceLoader.load_threaded_get(_frames_path) as SpriteFrames
+			_sf_wait = false
 		elif ResourceLoader.exists(_frames_path):
 			_sf = load(_frames_path) as SpriteFrames
 	return _sf

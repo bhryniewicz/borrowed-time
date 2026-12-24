@@ -22,6 +22,21 @@ func _run() -> void:
 		_move(_center(id))
 		await _wait(0.4)
 		_shot("hover_%s" % id)
+	_press(_center(&"shop"), true)
+	await _wait(0.2)
+	_shot("press_shop")
+	_move(Vector2(700, 600))  # puszczenie poza tabliczką – bez kliku
+	await _wait(0.1)
+	_press(Vector2(700, 600), false)
+	await _wait(0.1)
+	tabs.set_process(false)
+	for id in IDS:
+		tabs.button(id).fresh = true
+	await _wait(0.1)
+	_shot("fresh")
+	for id in IDS:
+		tabs.button(id).fresh = false
+	tabs.set_process(true)
 	for id in IDS:
 		_click(_center(id))
 		_move(Vector2(700, 600))
@@ -37,7 +52,17 @@ func _run() -> void:
 	get_tree().quit()
 
 
-## Kursor (rysowany – film nie nagrywa systemowego) jedzie po trzech łukach tam i z powrotem.
+func _press(at: Vector2, down: bool) -> void:
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.position = at
+	e.global_position = at
+	e.pressed = down
+	Input.parse_input_event(e)
+
+
+## Kursor (rysowany – film nie nagrywa systemowego): najechanie po kolei, potem przełączanie trzech zakładek
+## i zamknięcie drugim klikiem.
 func _film() -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 100
@@ -48,12 +73,28 @@ func _film() -> void:
 	layer.add_child(cur)
 	var out := Vector2(1330, 760)
 	var at := out
-	for goal: Vector2 in [_center(IDS[0]), _center(IDS[1]), _center(IDS[2]), _center(IDS[1]), _center(IDS[0]), out]:
-		for i in 18:
-			var p := at.lerp(goal, smoothstep(0.0, 1.0, (i + 1) / 18.0))
+	var plan := [[0, false], [1, false], [2, false], [0, true], [1, true], [2, true], [2, true]]
+	for step: Array in plan:
+		var goal := _center(IDS[step[0]]) + Vector2(0, 12)
+		for i in 24:
+			var p := at.lerp(goal, smoothstep(0.0, 1.0, (i + 1) / 24.0))
 			cur.position = p
 			_move(p)
 			await get_tree().process_frame
 		at = goal
-		for i in 22:
-			await get_tree().process_frame
+		await _frames(18)
+		if step[1]:
+			_press(at, true)
+			await _frames(7)
+			_press(at, false)
+			await _frames(80)
+	for i in 24:
+		cur.position = at.lerp(out, smoothstep(0.0, 1.0, (i + 1) / 24.0))
+		_move(cur.position)
+		await get_tree().process_frame
+	await _frames(20)
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame

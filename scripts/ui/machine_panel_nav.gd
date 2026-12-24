@@ -1,89 +1,101 @@
-# MachinePanelNav – rząd miniatur stojących Maszyn u dołu panelu Maszyny (autor 27.12.2026: przechodzenie „w trochę
-# innej formie”): klik w miniaturę otwiera kartę tej sztuki, bieżąca ma ramkę `bone`. Kolejność jak w snapshocie.
-# Stoi jedna Maszyna – rzędu nie ma. Więcej niż BIG_MAX sztuk – mniejsze miniatury, żeby zmieściły się w jednym rzędzie.
+# MachinePanelNav – dwie delikatne strzałki po bokach Maszyny na karcie (autor 24.12.2026: zamiast rzędu miniatur):
+# sam pikselowy grot `bone_shade` z obrysem `void`, bez koła i ramki; najechany – `bone`, wciśnięty – `flesh`.
+# Klik = sąsiednia stojąca Maszyna (kolejność jak w snapshocie, w kółko). Stoi jedna – strzałek nie ma.
+# Węzeł stoi w środku Maszyny; siatka grotu ×4 – ta sama co bryły na scenie. Tylko wygląd.
 class_name MachinePanelNav
 extends Control
 
-## Miniatura o `delta` miejsc dalej (ujemne – w lewo).
+## Strzałka w lewo (−1) albo w prawo (1).
 signal chosen(delta: int)
 
-const W := 804.0
-const H := 92.0
-const GAP := 6.0
-const BIG := Vector2(84, 92)
-const SMALL := Vector2(44, 56)
-const BIG_MAX := 8
-const SRC := Rect2(1, 1, 126, 126)  # siatka 42×42 ×3 w pliku 128 px
-const STRIP_H := 4.0
+const PX := 4.0
+const REACH := 296.0  # od środka Maszyny do środka grotu
+const HIT := Vector2(84, 148)  # pole kliknięcia – większe niż grot
+## Grot w prawo: X – obrys, O – wypełnienie.
+const ROWS: Array[String] = [
+	"XXXX......",
+	"XOOXX.....",
+	"XXOOXX....",
+	".XXOOXX...",
+	"..XXOOXX..",
+	"...XXOOXX.",
+	"....XXOOXX",
+	".....XXOOX",
+	"....XXOOXX",
+	"...XXOOXX.",
+	"..XXOOXX..",
+	".XXOOXX...",
+	"XXOOXX....",
+	"XOOXX.....",
+	"XXXX......",
+]
 
-var _ids: Array[int] = []
-var _cur := -1
-var _hot := -1
-var _sig := ""
+var _count := 0
+var _hot := 0
+var _down := 0
 
 
 func _init() -> void:
 	name = "Nav"
-	size = Vector2(W, H)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-
-## `machines` – wpisy snapshotu, `current` – numer sztuki na karcie.
-func setup(machines: Array, current: int) -> void:
-	var sig := str([machines.map(func(m: Dictionary) -> int: return int(m["id"])), current])
-	if sig == _sig:
-		return
-	_sig = sig
-	_cur = current
-	_ids.clear()
-	_hot = -1
-	UiBits.clear(self)
-	visible = machines.size() > 1
-	var cell := BIG if machines.size() <= BIG_MAX else SMALL
-	var step := cell.x + GAP
-	var x0 := roundf((W - step * machines.size() + GAP) * 0.5)
-	for i in machines.size():
-		var id := int(machines[i]["id"])
-		var def := DB.machine(StringName(str(machines[i]["def"]))) as MachineDef
-		_ids.append(id)
+	for dir: int in [-1, 1]:
 		var c := Control.new()
-		c.name = "Thumb_%d" % id
-		c.position = Vector2(x0 + step * i, H - cell.y)
-		c.size = cell
-		c.tooltip_text = tr(def.name_key)
-		c.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		c.mouse_default_cursor_shape = Control.CURSOR_ARROW if id == current else Control.CURSOR_POINTING_HAND
-		c.draw.connect(_draw_thumb.bind(c, def, id))
-		c.mouse_entered.connect(_point.bind(c, id, true))
-		c.mouse_exited.connect(_point.bind(c, id, false))
-		c.gui_input.connect(func(e: InputEvent) -> void:
-			var mb := e as InputEventMouseButton
-			if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT and id != _cur:
-				AudioHub.play("ui_click")
-				chosen.emit(_ids.find(id) - _ids.find(_cur)))
+		c.name = "Next" if dir > 0 else "Prev"
+		c.size = HIT
+		c.position = Vector2(REACH * dir, 0) - HIT * 0.5
+		c.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		c.draw.connect(_draw_arrow.bind(c, dir))
+		c.mouse_entered.connect(_point.bind(c, dir, true))
+		c.mouse_exited.connect(_point.bind(c, dir, false))
+		c.gui_input.connect(_on_input.bind(c, dir))
 		add_child(c)
 
 
+## `machines` – wpisy snapshotu, `current` – numer sztuki na karcie; w dymku nazwa sąsiedniej Maszyny.
+func setup(machines: Array, current: int) -> void:
+	_count = machines.size()
+	visible = _count > 1
+	if not visible:
+		return
+	var ids := machines.map(func(m: Dictionary) -> int: return int(m["id"]))
+	for dir: int in [-1, 1]:
+		var m: Dictionary = machines[posmod(ids.find(current) + dir, _count)]
+		var def := DB.machine(StringName(str(m["def"]))) as MachineDef
+		(get_child(0 if dir < 0 else 1) as Control).tooltip_text = tr(def.name_key)
+
+
 func count() -> int:
-	return _ids.size()
+	return _count
 
 
-func _point(c: Control, id: int, on: bool) -> void:
-	_hot = id if on else (-1 if _hot == id else _hot)
-	if on and id != _cur:
+func _on_input(e: InputEvent, c: Control, dir: int) -> void:
+	var mb := e as InputEventMouseButton
+	if mb == null or mb.button_index != MOUSE_BUTTON_LEFT:
+		return
+	_down = dir if mb.pressed else 0
+	c.queue_redraw()
+	if mb.pressed:
+		AudioHub.play("ui_click")
+		chosen.emit(dir)
+
+
+func _point(c: Control, dir: int, on: bool) -> void:
+	_hot = dir if on else (0 if _hot == dir else _hot)
+	if on:
 		AudioHub.play("ui_hover")
 	c.queue_redraw()
 
 
-func _draw_thumb(c: Control, def: MachineDef, id: int) -> void:
-	var r := Rect2(Vector2.ZERO, c.size)
-	var on := id == _cur
-	c.draw_rect(r, Pal.VOID)
-	c.draw_rect(r.grow(-3), Pal.PANEL if on else Pal.VOID_2)
-	var side := 84.0 if c.size == BIG else 42.0
-	var at := Vector2(roundf((r.size.x - side) * 0.5), r.size.y - STRIP_H - 4.0 - side)
-	c.draw_texture_rect_region(UiAssets.texture(def.icon_id), Rect2(at, Vector2(side, side)), SRC,
-		Color.WHITE if on or id == _hot else LevelPaper.shade(0.35))
-	c.draw_rect(Rect2(6, r.size.y - STRIP_H - 4.0, r.size.x - 12, STRIP_H), Pal.FAMILY_FRAME.get(def.family, Pal.PANEL))
-	var edge := Pal.BONE if on else (Pal.FLESH if id == _hot else Pal.PANEL)
-	c.draw_rect(r.grow(-1.5), edge, false, 3.0)
+func _draw_arrow(c: Control, dir: int) -> void:
+	var col := Pal.BONE_SHADE
+	if _down == dir:
+		col = Pal.FLESH
+	elif _hot == dir:
+		col = Pal.BONE
+	var w := ROWS[0].length()
+	var at := ((HIT - Vector2(w, ROWS.size()) * PX) * 0.5).round()
+	for y in ROWS.size():
+		for x in w:
+			var k := ROWS[y][x if dir > 0 else w - 1 - x]
+			if k != ".":
+				c.draw_rect(Rect2(at + Vector2(x, y) * PX, Vector2(PX, PX)), col if k == "O" else Pal.VOID)

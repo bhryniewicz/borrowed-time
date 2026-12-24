@@ -22,7 +22,7 @@
 # „Ogranicz ruch”: bez lotów, cząstek i wstrząsu – stany końcowe od razu, napisy stoją.
 #
 # 18.12.2026 v2 (autor: „te efekty są dziwne”, „aureola do usunięcia”): JEDEN język dla wszystkich klas – przy
-# użyciu oczy czaszki rzucają snop światła w barwie klasy w dół na bębny (SoftLight, miękka alfa), a bębny reagują:
+# użyciu kaptur rzuca snop światła w barwie klasy w dół na bębny (SoftLight, miękka alfa), a bębny reagują:
 # * Skazaniec: okno bębnów rozżarza się (rama i pola), koszt pod tabliczką przekreślony; żar trwa do zatrzymania
 #   bębnów następnego spinu i gaśnie.
 # * Rzeźnik: krew zalewa okno od góry i opada do krwawego nalotu z zaciekami, pola Krwi pulsują; przy wypłacie
@@ -80,7 +80,7 @@ const SHOW_PIXEL_BLOOD := false  # pikselowe zacieki i strugi (Rzeźnik)
 ## czaszki), a liczby i podpowiedź stoją przy bębnach – na dolnej krawędzi okna (readout_anchor).
 const SHOW_NAME := false
 const READOUT_ON_REELS := true
-## v2 – snop z oczu czaszki na bębny
+## v2 – snop z kaptura na bębny
 const CAST_S := 0.95
 const CAST_REACH := 0.24  # snop dociera do bębnów
 const NAME_S := 1.4  # nazwa mocy na nadprożu
@@ -152,7 +152,7 @@ var _ref_t := -1.0
 var _ref_s := 0.0
 var _ref_done := false
 var _pop: Label
-# v2: snop z oczu, stan bębnów
+# v2: snop z kaptura, stan bębnów
 var _cast_t := -1.0
 var _cast_col: Color = Pal.BONE
 var _cast_rects: Array[Rect2] = []
@@ -201,6 +201,8 @@ func _ready() -> void:
 	_make_gamble()
 	_pop = _label("", &"LabelTitle", Pal.BONE, Pal.GRACE_DARK)
 	_pop.visible = false
+	move_child(_free, _tag.get_index())  # kolejność rysowania bez z_index (z_index wychodzi nad inne ekrany)
+	move_child(_shout, -1)
 	EventBus.reels_class_power_used.connect(_on_used)
 	EventBus.reels_class_power_resolved.connect(_on_resolved)
 	EventBus.reels_spun.connect(_on_spun)
@@ -470,7 +472,6 @@ func _make_shout() -> void:
 	_shout.name = "Shout"
 	_shout.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_shout.visible = false
-	_shout.z_index = 4
 	add_child(_shout)
 	_shout_l = UiBits.label("", &"LabelPlaque", Pal.BONE)
 	_shout_l.uppercase = true
@@ -563,7 +564,6 @@ func _tag_box() -> Control:
 	var box := Control.new()
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.visible = false
-	box.z_index = 3
 	var l := UiBits.label("", &"LabelPlaque", Pal.BONE)
 	l.add_theme_color_override(&"font_shadow_color", Pal.SCAB)
 	l.add_theme_constant_override(&"shadow_offset_x", 2)
@@ -594,7 +594,6 @@ func _make_free() -> void:
 	_free.name = "FreeCost"
 	_free.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_free.visible = false
-	_free.z_index = 2
 	add_child(_free)
 	var row := UiBits.hbox(4)
 	row.name = "Row"
@@ -638,7 +637,6 @@ func _make_gamble() -> void:
 	_gam_box.name = "Gamble"
 	_gam_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_gam_box.visible = false
-	_gam_box.z_index = 3
 	_gam_box.draw.connect(func() -> void:
 		var r := Rect2(Vector2.ZERO, _gam_box.size)
 		var lost := _gam_t >= FLIP_S and not _gam_won
@@ -1020,7 +1018,7 @@ func _draw_grains() -> void:
 			continue
 		var e := u * u * (3.0 - 2.0 * u)
 		var p := a0.lerp(ctrl, e).lerp(ctrl.lerp(b, e), e) + Vector2(ReelFx._hash(i, 4) * 8.0 - 4.0, 0)
-		if not SHOW_HALO and u < 0.25:  # pole „wypuszcza” ziarno – błysk łaski u źródła
+		if not SHOW_HALO and u < 0.25:  # pole „wypuszcza” ziarno – błysk u źródła
 			SoftLight.disc(_add, a0, 14.0, Color(col, 0.25 * (1.0 - u / 0.25)))
 		SoftLight.disc(_add, p, 7.0, Color(col, 0.30))
 		_add.draw_circle(p, 2.0, Color(Pal.BONE_SHADE if i % 2 else Pal.FLESH, 0.9), true, -1.0, true)
@@ -1031,7 +1029,7 @@ func _draw_grains() -> void:
 		_add.draw_circle(b, 60.0 * (1.0 - v), Color(col, 0.12 * (1.0 - v)))
 
 
-# --- v2: snop z oczu czaszki i reakcja bębnów ----------------------------------------------------------------------
+# --- v2: snop z kaptura i reakcja bębnów ----------------------------------------------------------------------
 
 ## Pola wygranych (`res` "" = wszystkie) z listy wins (reels_spun / snapshot last_wins).
 func _cells_of(wins: Array, res: String) -> Array[int]:
@@ -1060,7 +1058,7 @@ func _ease(u: float) -> float:
 	return u * u * (3.0 - 2.0 * u)
 
 
-## Snop z oczu na cel efektu: całe okno / kolumna Zegarmistrza / pola ostatniej wygranej (Va banque).
+## Snop z kaptura na cel efektu: całe okno / kolumna Zegarmistrza / pola ostatniej wygranej (Va banque).
 func _start_cast(fx: String, p: Dictionary) -> void:
 	_cast_col = _shout_col
 	_cast_rects.clear()
@@ -1095,7 +1093,7 @@ func _union(rs: Array[Rect2]) -> Rect2:
 	return u
 
 
-## Dwa stożki światła z oczodołów w dół na cel, potem cel zalany barwą klasy (miękko) i gaśnie.
+## Stożek światła z pustki kaptura w dół na cel, potem cel zalany barwą klasy (miękko) i gaśnie.
 func _draw_cast() -> void:
 	if _cast_t < 0.0 or _cast_rects.is_empty():
 		return
@@ -1104,11 +1102,11 @@ func _draw_cast() -> void:
 	var fade := 1.0 - _ease((u - 0.5) / 0.5)
 	var col := _cast_col
 	var tgt := _union(_cast_rects)
-	for e: Vector2 in ReelHud.EYES:
-		var l := e.lerp(tgt.position, reach)
-		var r := e.lerp(Vector2(tgt.end.x, tgt.position.y), reach)
-		SoftLight.cone(_add, e, l, r, Color(col, 0.42 * fade), 0.55)
-		SoftLight.disc(_add, e, 22.0, Color(ReelFx.lit(col), 0.5 * fade))
+	var e := PanelHood.VOID_C
+	var l := e.lerp(tgt.position, reach)
+	var r := e.lerp(Vector2(tgt.end.x, tgt.position.y), reach)
+	SoftLight.cone(_add, e, l, r, Color(col, 0.7 * fade), 0.55)
+	SoftLight.disc(_add, e, 34.0, Color(ReelFx.lit(col), 0.4 * fade))
 	if reach < 1.0:
 		return
 	var w := _ease((_cast_t - CAST_REACH) / 0.3)
@@ -1315,7 +1313,7 @@ func _draw_double(glow: bool) -> void:
 
 # Zegarmistrz – wybór i cofnięcie ---------------------------------------------------------------------------------
 
-## Wybór kolumny: snop z oczu na kolumnę pod kursorem; bez kursora – wszystkie trzy lekko oddychają.
+## Wybór kolumny: snop z kaptura na kolumnę pod kursorem; bez kursora – wszystkie trzy lekko oddychają.
 func _draw_pick_light() -> void:
 	if not picking:
 		return
@@ -1326,8 +1324,7 @@ func _draw_pick_light() -> void:
 			ReelCellShape.light_column(_add, c, Color(col, 0.22 * p))
 		return
 	var r := grid.column_rect(_hover_col)
-	for e: Vector2 in ReelHud.EYES:
-		SoftLight.cone(_add, e, r.position, Vector2(r.end.x, r.position.y), Color(col, 0.32 * p), 0.5)
+	SoftLight.cone(_add, PanelHood.VOID_C, r.position, Vector2(r.end.x, r.position.y), Color(col, 0.55 * p), 0.5)
 	SoftLight.vband(_add, r, Color(col, 0.26 * p), Color(col, 0.06 * p))
 	ReelCellShape.light_column(_add, _hover_col, Color(ReelFx.lit(col), 0.4 * p))
 

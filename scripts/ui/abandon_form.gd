@@ -1,9 +1,10 @@
-# AbandonForm – druk „Porzucić zlecenie?” (24.12.2026, zamiast MenuConfirm): mały arkusz firmowy na środku
-# przyciemnionego ekranu. Papier `form_abandon` (art/v3/gen_abandon_form.py), tytuł krojem sztandarów, które zlecenie
-# zostanie zerwane i jedno zdanie skutku pismem maszynowym (DocFont). Dwa pola: WRACAM DO PRACY (strzałka powrotu,
-# fokus na start; Esc) i PORZUĆ – po kliknięciu spada stempel, zostaje odcisk i dopiero wtedy idzie odpowiedź.
+# AbandonForm – druk „Zerwanie zlecenia” (REZYGNACJA R-1): potwierdzenie porzucenia zapisanego zlecenia, arkusz z tej
+# samej rodziny co druk działu umów (CreditHourForm): papier `form_abandon` (art/v3/gen_abandon_form.py), tekst pismem
+# maszynowym (DocFont). Z lewej jedno zdanie skutku na linijkach, z prawej puste pole stempla, bez napisu (autor
+# 24.12.2026). Klik w pole = stempel porzucenia (`stamp_abandoned`); odcisk zostaje i dopiero wtedy idzie odpowiedź.
+# Powrót: okrągła strzałka w rogu jak na innych ekranach menu (fokus na start) albo Esc.
 # „Ogranicz ruch” – druk i odcisk od razu, bez stempla i drgań. Nic nie liczy i nie woła GameAPI.
-#   AbandonForm.ask(self, opis_zlecenia) → sygnał `answered(yes)`. Powrót zdejmuje druk; po „tak” druk zostaje
+#   AbandonForm.ask(self) → sygnał `answered(yes)`. Powrót zdejmuje druk; po „tak” druk zostaje
 #   pod następnym ekranem (woła go wołający; gdy start się nie uda – niech go zwolni).
 class_name AbandonForm
 extends MenuPlateScreen
@@ -11,20 +12,21 @@ extends MenuPlateScreen
 signal answered(yes: bool)
 
 const ART := &"form_abandon"
-const SIZE := Vector2(760, 540)  # gen_abandon_form.py: SIZE, RULES, FIELDS
-const HEAD := Rect2(40, 23, 684, 25)
-const TITLE := Rect2(40, 56, 684, 92)
-const RUN := Rect2(40, 156, 684, 42)
-const BODY := Rect2(60, 208, 644, 118)
-const STAY := Rect2(40, 338, 326, 156)
-const QUIT := Rect2(398, 338, 326, 156)
-const TITLE_PX := 66
-const RUN_PX := 24
-const BODY_PX := 28
+const SIZE := Vector2(880, 400)  # gen_abandon_form.py: SIZE, LINES, FIELD
+const HEAD := Rect2(36, 31, 814, 24)
+const TITLE := Rect2(36, 84, 814, 48)
+const TEXT_X := 36.0
+const TEXT_W := 482.0
+const LINE_Y := 206.0  # górna linijka treści; dwa wiersze stoją na środku wysokości pola stempla
+const LINE_H := 46.0
+const FIELD := Rect2(554, 170, 296, 164)
+const TITLE_PX := 46
+const BODY_PX := 26
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
 const DIM_A := 0.84
 const SLIDE_S := 0.34
+const STAMP := &"stamp_abandoned"
 const STAMP_PAD := 8.0
 const STAMP_DEG := -5.0
 const TOOL := Vector2(190, 261)
@@ -32,9 +34,8 @@ const TOOL_FOOT := 28.0
 const TOOL_FALL := 230.0
 const REST_S := 0.45  # odcisk widać, zanim druk odpowie
 
-var stay: Field
-var quit: Field
-var _run := ""
+var back: ArrowButton
+var seal: Seal
 var _sheet: Control
 var _imprint: TextureRect
 var _tool: TextureRect
@@ -43,10 +44,9 @@ var _hit := false
 var _done := false
 
 
-static func ask(parent: Control, run_line: String) -> AbandonForm:
+static func ask(parent: Control) -> AbandonForm:
 	var f := AbandonForm.new()
 	f.name = "Confirm"
-	f._run = run_line
 	f._dim_a = DIM_A
 	parent.add_child(f)
 	return f
@@ -69,48 +69,42 @@ func _build() -> void:
 	shade.self_modulate = Color(Pal.VOID, SHADOW_A)
 	_sheet.add_child(shade)
 	_sheet.add_child(LevelPaper.art(tex, Rect2(Vector2.ZERO, SIZE)))
-	_put(LevelPaper.ink(tr("UI_FORM_COMPANY"), 16, Pal.BONE, HEAD))
-	_put(LevelPaper.ink(tr("UI_MENU_ABANDON_NO"), 16, Pal.BONE, HEAD, HORIZONTAL_ALIGNMENT_RIGHT))
-	var title := LevelPaper.ink(ScreenBanner.title_case(tr("UI_MENU_ABANDON_TITLE")), TITLE_PX, Pal.INK, TITLE,
-		HORIZONTAL_ALIGNMENT_CENTER)
-	title.uppercase = false
-	title.add_theme_constant_override(&"outline_size", 0)
-	title.add_theme_font_override(&"font", ScreenBanner.title_font())
-	title.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	_put(title)
-	var who := LevelPaper.ink(_run, RUN_PX, Pal.SCAB_DEEP, RUN, HORIZONTAL_ALIGNMENT_CENTER)
-	DocFont.apply(who, RUN_PX)
-	_put(who)
-	var body := LevelPaper.body(tr("UI_MENU_ABANDON_BODY"), Pal.VOID, BODY)
-	DocFont.apply(body, BODY_PX)
-	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_put(body)
-	stay = _field("Stay", "UI_MENU_ABANDON_KEEP", STAY, true)
-	quit = _field("Quit", "UI_MENU_ABANDON_GO", QUIT, false)
-	stay.pressed.connect(_go_back)
-	quit.pressed.connect(_abandon)
+	_band(tr("UI_FORM_COMPANY"), HORIZONTAL_ALIGNMENT_LEFT)
+	_band(tr("UI_MENU_ABANDON_NO"), HORIZONTAL_ALIGNMENT_RIGHT)
+	var title := LevelPaper.ink(tr("UI_MENU_ABANDON_TITLE"), TITLE_PX, Pal.INK, TITLE)
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	DocFont.apply(title, TITLE_PX)
+	_sheet.add_child(title)
+	_build_body()
+	seal = Seal.new(FIELD)
+	seal.pressed.connect(_abandon)
+	_sheet.add_child(seal)
 	_build_stamp()
-	ring([stay, quit] as Array[Control], stay)
+	back = ArrowButton.back()
+	back.pressed.connect(_go_back)
+	_plate.add_child(back)
+	ring([back, seal] as Array[Control], back)
 
 
-func _put(l: Label) -> void:
+## Napis na bordowym pasku (Silkscreen 16, jak na wszystkich drukach).
+func _band(s: String, align: HorizontalAlignment) -> void:
+	var l := LevelPaper.ink(s, 16, Pal.BONE, HEAD, align)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_sheet.add_child(l)
 
 
-func _field(id: String, key: String, r: Rect2, arrow: bool) -> Field:
-	var f := Field.new()
-	f.name = id
-	f.arrow = arrow
-	f.caption = tr(key)
-	f.position = r.position
-	f.size = r.size
-	_sheet.add_child(f)
-	return f
+## Zdanie skutku: każdy wiersz stoi na swojej linijce nadruku.
+func _build_body() -> void:
+	var l := LevelPaper.body(tr("UI_MENU_ABANDON_BODY"), Pal.VOID, Rect2())
+	var row := DocFont.apply(l, BODY_PX).get_height(BODY_PX)
+	l.add_theme_constant_override(&"line_spacing", roundi(LINE_H - row))
+	l.position = Vector2(TEXT_X, roundf(LINE_Y + 1.0 + (LINE_H - row) * 0.5))
+	l.size = Vector2(TEXT_W, LINE_H * 2.0)
+	_sheet.add_child(l)
 
 
 func _build_stamp() -> void:
-	_imprint = LevelPaper.stamp(QUIT.grow(-STAMP_PAD), STAMP_DEG, &"stamp_abandoned")
+	_imprint = LevelPaper.stamp(FIELD.grow(-STAMP_PAD), STAMP_DEG, STAMP)
 	_imprint.name = "Stamp"
 	_imprint.visible = false
 	_sheet.add_child(_imprint)
@@ -133,8 +127,8 @@ func _go_back() -> void:
 func _abandon() -> void:
 	if _stamp_t >= 0.0:
 		return
-	stay.locked = true
-	quit.locked = true
+	back.disabled = true
+	seal.locked = true
 	_stamp_t = SurvivorForm.FALL_S if Settings.reduce_motion else 0.0
 
 
@@ -170,13 +164,16 @@ func _process(delta: float) -> void:
 		answered.emit(true)
 
 
-## Przyciemnienie na cały ekran; druk zjeżdża z góry („Ogranicz ruch” – sam zanik).
+## Przyciemnienie na cały ekran i strzałka zanikają, druk zjeżdża z góry („Ogranicz ruch” – sam zanik).
 func _place() -> void:
 	var e := 1.0 - pow(1.0 - _t, 3.0)
 	_dim.color.a = _dim_a * e
-	var off := 0.0 if Settings.reduce_motion else roundf((_home().y + SIZE.y + SHADOW.y) * (1.0 - e))
-	_plate.position = ((size - DESIGN) * 0.5).floor() - Vector2(0, off)
-	_plate.modulate.a = e if Settings.reduce_motion else 1.0
+	_plate.position = ((size - DESIGN) * 0.5).floor()
+	back.position = SettingsScreen.back_at(size)
+	back.modulate.a = e
+	var up := 0.0 if Settings.reduce_motion else roundf((_home().y + SIZE.y + SHADOW.y) * (1.0 - e))
+	_sheet.position = _home() - Vector2(0, up)
+	_sheet.modulate.a = e if Settings.reduce_motion else 1.0
 
 
 ## Stempel jak na innych drukach (czasy SurvivorForm): spada, stoi, odskakuje i odsłania odcisk.
@@ -185,7 +182,6 @@ func _apply_stamp() -> void:
 	var up_at := SurvivorForm.FALL_S + SurvivorForm.HOLD_S
 	if not _hit and _stamp_t >= SurvivorForm.FALL_S:
 		_hit = true
-		quit.caption = ""
 		AudioHub.play("stamp_hit")
 	var i := int((_stamp_t - SurvivorForm.FALL_S) / CreditHourForm.SHAKE_STEP_S)
 	var jolt: Vector2 = CreditHourForm.SHAKE[i] if _hit and i < CreditHourForm.SHAKE.size() and ScreenFX.enabled() \
@@ -204,39 +200,27 @@ func _apply_stamp() -> void:
 		var g := (_stamp_t - up_at) / SurvivorForm.LIFT_S
 		dy = -TOOL_FALL * 0.7 * g
 		a = 1.0 - g * g
-	_tool.position = (QUIT.get_center() - Vector2(TOOL.x * 0.5, TOOL.y - TOOL_FOOT) + Vector2(0, dy)).round()
+	_tool.position = (FIELD.get_center() - Vector2(TOOL.x * 0.5, TOOL.y - TOOL_FOOT) + Vector2(0, dy)).round()
 	_tool.modulate.a = a
 
 
-## Pole decyzji na druku: napis maszynowy, z lewej opcjonalnie okrągła strzałka powrotu (grafika ArrowButton).
-## Wskazane (mysz albo fokus z klawiatury) – jaśniejszy tusz i ramka; stempla nie zapowiada.
-class Field:
+## Puste pole stempla (przerywana ramka jest nadrukiem papieru). Wskazane (mysz albo fokus z klawiatury) – grubsza
+## ramka jak na arkuszach wyboru (SurvivorForm.draw_field); odcisku nie zapowiada.
+class Seal:
 	extends Control
 
 	signal pressed
 
-	const PX := 28
-	const PX_BIG := 46
-	const ARROW := 94.0
-	const ARROW_X := 14.0
-	const PAD := 12.0
-	const TEXT_DY := 6.0  # krój maszynowy siedzi wysoko w wierszu
-
-	var arrow := false
 	var locked := false:
 		set(v):
 			locked = v
 			mouse_default_cursor_shape = Control.CURSOR_ARROW if v else Control.CURSOR_POINTING_HAND
-			queue_redraw()
-	var caption := "":
-		set(v):
-			caption = v
-			if _label != null:
-				_label.text = v
 	var _hover := false
-	var _label: Label
 
-	func _init() -> void:
+	func _init(r: Rect2) -> void:
+		name = "Seal"
+		position = r.position
+		size = r.size
 		focus_mode = Control.FOCUS_ALL
 		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		mouse_entered.connect(func() -> void:
@@ -244,17 +228,6 @@ class Field:
 			if not locked:
 				AudioHub.play("ui_hover"))
 		mouse_exited.connect(func() -> void: _hover = false)
-
-	func _ready() -> void:
-		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-		var x := ARROW_X + ARROW + PAD if arrow else PAD
-		var px := PX if arrow else PX_BIG
-		_label = LevelPaper.ink(caption, px, Pal.SCAB, Rect2(x, TEXT_DY, size.x - x - PAD, size.y),
-			HORIZONTAL_ALIGNMENT_CENTER)
-		DocFont.apply(_label, px, true)
-		_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		add_child(_label)
 
 	func _process(_delta: float) -> void:
 		queue_redraw()
@@ -271,10 +244,5 @@ class Field:
 		pressed.emit()
 
 	func _draw() -> void:
-		var on := lit()
-		if on:
-			draw_rect(Rect2(Vector2.ZERO, size).grow(-5), Color(Pal.SCAB, 0.18))
-			draw_rect(Rect2(1, 1, size.x - 2, size.y - 2), Pal.SCAB, false, 3.0)
-		if arrow:
-			var at := Rect2(ARROW_X, (size.y - ARROW) * 0.5, ARROW, ARROW).grow(ArrowButton.BLEED)
-			draw_texture_rect(UiAssets.texture(&"ui_arrow_back_hover" if on else &"ui_arrow_back"), at, false)
+		if lit():
+			SurvivorForm.draw_field(self)

@@ -8,6 +8,7 @@ class_name ReelBonusFrames
 extends RefCounted
 
 var _sf: Dictionary = {}  # ścieżka → SpriteFrames
+var _waiting: Dictionary = {}  # ścieżki, na które właśnie czeka get_sf
 var _ends: Dictionary = {}  # "ścieżka|anim" → PackedFloat32Array narastających końców klatek (s)
 
 
@@ -34,6 +35,8 @@ func ready(id: StringName) -> bool:
 		return false
 	if _sf.has(p):
 		return true
+	if _waiting.has(p):
+		return false
 	if ResourceLoader.load_threaded_get_status(p) == ResourceLoader.THREAD_LOAD_LOADED:
 		_sf[p] = ResourceLoader.load_threaded_get(p)
 		return true
@@ -46,9 +49,14 @@ func get_sf(id: StringName) -> SpriteFrames:
 	if p == "":
 		return null
 	if not _sf.has(p):
+		if _waiting.has(p):
+			return null  # wejście z kolejki odroczonej w środku czekania – drugi odbiór wywracał silnik
 		var st := ResourceLoader.load_threaded_get_status(p)
 		if st == ResourceLoader.THREAD_LOAD_IN_PROGRESS or st == ResourceLoader.THREAD_LOAD_LOADED:
-			_sf[p] = ResourceLoader.load_threaded_get(p)
+			_waiting[p] = true
+			var got: Resource = ResourceLoader.load_threaded_get(p)
+			_waiting.erase(p)
+			_sf[p] = got
 		elif ResourceLoader.exists(p):
 			_sf[p] = load(p)
 		else:

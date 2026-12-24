@@ -255,6 +255,74 @@ func test_every_machine_has_socket() -> void:
 		assert_eq(Run.machines.crystal_slots_of(d), d.crystal_slots, "bez perkow = dane: %s" % d.id)
 
 
+## Autor 24.12.2026: tier I i II – 1 gniazdo, tier III – 2 (z danych).
+func test_sockets_per_tier() -> void:
+	var expected := {1: 1, 2: 1, 3: 2}
+	var seen := {}
+	for d: MachineDef in DB.all(&"machines"):
+		assert_eq(d.crystal_slots, int(expected[d.tier]), "%s (tier %d)" % [d.id, d.tier])
+		seen[d.tier] = true
+	assert_eq(seen.size(), expected.size(), "kazdy tier sprawdzony")
+
+
+func _insert_action(m: MachineSystem.MachineInst, crystal: String) -> Dictionary:
+	for a in GameAPI.available_actions():
+		if a["id"] == &"insert_crystal" and a["params"] == {"machine": m.id, "crystal": crystal}:
+			return a
+	return {}
+
+
+func test_tier3_takes_two_crystals_rejects_third() -> void:
+	for def_id: StringName in [&"great_wheel", &"coil_of_fate", &"breath_chamber"]:
+		var m := _machine(def_id)
+		Run.add_crystal(&"garnet", 3, &"test")
+		rec = Recorder.new(["crystal_inserted"])
+		for slot in 2:
+			assert_eq(int(_insert_action(m, "garnet")["preview"]["slot"]), slot, "%s: kolejne gniazdo" % def_id)
+			assert_true(bool(_insert(m, "garnet")["ok"]), "%s: gniazdo %d" % [def_id, slot])
+			assert_eq(int(rec.call(&"of", "crystal_inserted")[slot]["slot"]), slot)
+		assert_eq(_insert_action(m, "garnet"), {}, "pelna Maszyna bez akcji")
+		var r := _insert(m, "garnet")
+		assert_false(bool(r["ok"]), "%s: trzeci odrzucony" % def_id)
+		assert_eq(str(r["result"]["why_disabled"]), String(MachineSystem.WHY_OCCUPIED))
+		assert_eq(Run.crystal_count(&"garnet"), 1, "trzeci zostaje w zapasie")
+		var snap: Dictionary = Run.snapshot()["machines"].filter(func(d: Dictionary) -> bool: return d["id"] == m.id)[0]
+		assert_eq(int(snap["crystal_slots"]), 2)
+		assert_eq(snap["crystals"], ["garnet", "garnet"])
+		rec.call(&"stop")
+		rec = null
+		Run.machines.dismantle(m.id)
+		assert_eq(Run.crystal_count(&"garnet"), 1, "%s: osadzone nie wracaja" % def_id)
+		Run.take_crystal_general(&"garnet")
+
+
+## Regula skladania (CrystalDef.stack): premie i szanse sie sumuja, czas pracy sie mnozy, rzuty – najwyzsza wartosc.
+func test_tier3_stacking() -> void:
+	var same := _machine(&"great_wheel", &"garnet")
+	Run.add_crystal(&"garnet", 1, &"test")
+	_insert(same, "garnet")
+	assert_almost_eq(same.crystal_value(&"loot_bonus_pct"), 2.0 * _b("crystals.garnet_loot_pct"), 0.0001, "suma")
+	var mixed := _machine(&"great_wheel", &"quartz")
+	Run.add_crystal(&"amethyst", 1, &"test")
+	_insert(mixed, "amethyst")
+	assert_almost_eq(mixed.crystal_value(&"cycle_mult", 1.0),
+		_b("crystals.quartz_verdict_cycle") * _b("crystals.amethyst_cycle"), 0.0001, "iloczyn")
+	assert_almost_eq(mixed.crystal_value(&"loot_bonus_pct"), _b("crystals.amethyst_loot_pct"), 0.0001, "tylko Ametyst")
+	var coil := _machine(&"coil_of_fate", &"onyx")
+	Run.add_crystal(&"onyx", 1, &"test")
+	_insert(coil, "onyx")
+	assert_almost_eq(coil.crystal_value(&"survive_rolls", 1.0), _b("crystals.onyx_trial_rolls"), 0.0001, "najwyzsza")
+
+
+func test_tier3_two_crystals_survive_save() -> void:
+	var m := _machine(&"breath_chamber", &"quartz")
+	Run.add_crystal(&"garnet", 1, &"test")
+	_insert(m, "garnet")
+	var id := m.id
+	assert_eq(Save.apply_run_dict(JSON.parse_string(JSON.stringify(Save.run_to_dict()))), "")
+	assert_eq(Run.machines.get_inst(id).crystals(), [&"quartz", &"garnet"] as Array[StringName])
+
+
 func test_no_remove_or_swap_action() -> void:
 	var m := _machine(&"sand_cage", &"quartz")
 	Run.add_crystal(&"garnet", 1, &"test")

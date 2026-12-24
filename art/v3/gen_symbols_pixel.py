@@ -89,25 +89,26 @@ gg.gGGGGGgg.Gg
 ..........Gg..
 ..........g...
 """,
+    # 24.12.2026 (autor): bardziej po ukosie (oś 43° → 50°, ucho wyżej), krótszy o ok. 6%
     "key": """
-............bBBBb...
-...........BB.bbbF..
-..........BB....bFf.
-..........Bb.....Ff.
-..........Bb.....Ff.
-..........bB....bFf.
-..........bbBb.bFff.
-.........BbFbFFFff..
-........BbFf.fff....
-.......BbFf.........
-......BbFf..........
-..B..BbFf...........
-.Bb.BbFf............
-bbbBbFf.............
-.FBbFf..............
-B.bFf...............
-bBbf................
-.bF.................
+..........BBBBb..
+.........BBbbbFF.
+........BB....bFf
+........Bb.....Ff
+........Bb.....Ff
+........bB....FFf
+........BbbbFFFf.
+.......BbFFFfff..
+.......BbFf......
+......BbFf.......
+.....BbFf........
+..B..BbFf........
+.Bb.BbFf.........
+bbbBbFf..........
+.FBbFf...........
+B.bFf............
+bBbf.............
+.bF..............
 """,
     # kowadło z młotem (Złom)
     "anvil": """
@@ -196,11 +197,11 @@ def crown_cells(var: str) -> np.ndarray:
     return c
 
 
-INK_PULL = 1.15
+INK_PULL = 1.0
 SHEET = "art/v3/src/reel_symbols_wzorzec_zielen.png"
 
 
-def survivor_soft(grid: int = 38) -> Image.Image:
+def survivor_soft(grid: int = 34) -> Image.Image:
     """Ocalony z dokładnego rysunku (arkusz wzorców), tylko lekko spikselizowany: komórka = najczęstszy materiał,
     linia tuszu waży INK_PULL razy więcej (inaczej kontury dłoni i kaptura rwą się w szum). Obrys `void` dokładany."""
     a = np.asarray(Image.open(SHEET).convert("RGB").crop((1950, 880, 2380, 1490))).astype(float)
@@ -260,10 +261,19 @@ def place(im: Image.Image, w: int, h: int, px: int) -> Image.Image:
     return cv.resize((w * px, h * px), Image.NEAREST)
 
 
+# Przesunięcie rysunku na płótnie (px): nieparzysta liczba komórek nie ma środka w siatce 3 px (rysunek stał 1,5 px
+# w lewo), a kamienny kafel leży ok. 0,5 px na prawo od środka pola (24.12.2026, autor: pieczęć na środku kamienia).
+NUDGE = {"key": (2, -1), "seal": (2, 1), "survivor": (2, 0)}
+
+
 def symbols() -> None:
-    for s in ("blood", "soul", "key", "seal", "crown"):
-        place(art(s), 28, 28, 3).save(OUT / f"sym_{s}.png")
-    place(survivor_soft(), 42, 42, 2).save(OUT / "sym_survivor.png")
+    """`--symbole` – wszystkie; `--symbole=key,seal` – tylko wskazane."""
+    only = [a.split("=")[1].split(",") for a in sys.argv if a.startswith("--symbole=")]
+    for s in only[0] if only else ("blood", "soul", "key", "seal", "crown", "survivor"):
+        im = place(survivor_soft(), 42, 42, 2) if s == "survivor" else place(art(s), 28, 28, 3)
+        out = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        out.paste(im, NUDGE.get(s, (0, 0)))
+        out.save(OUT / f"sym_{s}.png")
 
 
 # plik w grze: (rysunek, płótno w komórkach, piksel pliku, wariant `_none`)
@@ -408,7 +418,7 @@ if __name__ == "__main__":
         kill()
     if "--male" in sys.argv:
         small()
-    if "--symbole" in sys.argv:
+    if any(a.startswith("--symbole") for a in sys.argv):
         symbols()
     if "--licznik" in sys.argv:
         counter()

@@ -8,7 +8,7 @@
 #
 # Przebieg (s od zdarzenia; ReelPlay.stops): po zatrzymaniu przedostatniego bębna ostatni kręci się EXTRA_S dłużej
 # i hamuje przez DEC_S (ReelMotion – coraz wolniej); stojące symbole bonusu pulsują, panel wokół bębnów i pozostałe
-# pola przygasają, oczy czaszki ramy zapalają się coraz mocniej, zwykły szum bębnów cichnie, a każdy wiersz taśmy
+# pola przygasają, światło w kapturze (PanelHood) bije coraz mocniej, zwykły szum bębnów cichnie, a każdy wiersz taśmy
 # = tyknięcie. Trafienie: mocny błysk linii i okna → fanfara bonusu (ReelBigShot). Pudło: szarpnięcie bębna
 # (ReelMotion.jerk; gdy symbol bonusu NAPRAWDĘ stoi pole obok – wychyla się w stronę linii) i poświata gaśnie w SIGH_S.
 # Widać tylko prawdziwy wynik; dociągnięte pola taśmy tuż obok wyniku nigdy nie udają symbolu bonusu (ReelGrid).
@@ -44,7 +44,6 @@ const PULSE_HZ := Vector2(1.8, 4.2)  # tętno symboli: początek → koniec
 const PULSE_SCALE := 0.07
 const GLOW_PX := 3.0
 const WAVE_LAG := 0.22  # trafienie: opóźnienie błysku szczeliny na każde pole odległości od linii (część błysku)
-const EYE_RAYS: Array[float] = [-1.1, -0.4, 0.35, 1.05]
 const DIM_BOTTOM := 610.0  # od tej wysokości (px panelu) przygaszenie zanika – timer czytelny, zasoby i zakładki bez
 const DIM_FADE := 110.0
 # --- dźwięk (istniejące pliki; docelowo własny dźwięk napięcia) ---
@@ -70,6 +69,7 @@ static var secret := false
 
 var grid: ReelGrid
 var sfx: ReelSfx
+var hood: PanelHood  # kaptur w łuku (null – sonda bez panelu)
 
 var _play: ReelPlay
 var _t := 0.0
@@ -301,7 +301,7 @@ func _once(key: StringName) -> bool:
 	return true
 
 
-# --- rysowanie (tokeny Pal; światło – SoftLight na warstwie addytywnej jak oczy czaszki) ---
+# --- rysowanie (tokeny Pal; światło – SoftLight na warstwie addytywnej) ---
 
 func _have() -> Array:
 	return _play.near["have"] if _play != null else []
@@ -340,7 +340,7 @@ func _draw_dim(ci: Control) -> void:
 			ReelCellShape.draw(ci, i, ReelCellShape.Part.FILL, Color(Pal.VOID_DEEP, DIM_CELL * v))
 
 
-## Poświata pól i oczy czaszki ramy (pod symbolami).
+## Poświata pól (pod symbolami) i światło kaptura.
 func _draw_light(ci: Control) -> void:
 	var v := level()
 	if _play == null or v <= 0.0:
@@ -355,14 +355,9 @@ func _draw_light(ci: Control) -> void:
 	if _t < _stop():
 		for i: int in _play.near["targets"]:
 			ReelCellShape.light(ci, i, Color(Pal.BLOOD, v * (0.20 + 0.60 * u * pl)))
-	var eye := v * (0.35 + 0.65 * u) * (0.85 + 0.15 * pl)
-	for k in ReelHud.EYES.size():
-		var e: Vector2 = ReelHud.EYES[k]
-		var out := Vector2.LEFT if k == 0 else Vector2.RIGHT
-		SoftLight.disc(ci, e, 20.0 + 26.0 * u, Color(Pal.BLOOD, 0.85 * eye))
-		SoftLight.disc(ci, e, 9.0, Color(Pal.BONE, 0.9 * eye))
-		for a in EYE_RAYS:
-			SoftLight.ray(ci, e, out.rotated(a), 26.0 + 44.0 * u, 7.0, 16.0, Color(Pal.BLOOD, 0.55 * eye))
+	var lvl := v * (0.35 + 0.65 * u) * (0.85 + 0.15 * pl)
+	if hood != null:
+		hood.feed_class(PanelHood.NEAR_LVL * lvl)  # żar w głębi – wyraźnie słabszy niż gotowa moc klasy
 
 
 ## Stojące symbole bonusu: obwódka (`sil` – sylwetka) i symbol z pulsem nad poświatą.

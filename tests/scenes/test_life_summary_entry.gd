@@ -16,6 +16,7 @@ func after_each() -> void:
 	GameAPI.pending_unlocks.clear()
 	GameAPI.between_screen = &""
 	LifeSummaryScreen.mock_gamble = Callable()
+	LifeSummaryScreen.gamble_look = LifeSummaryScreen.GAMBLE_LOOK
 	Meta.shares_pending = 0
 
 
@@ -118,13 +119,13 @@ func test_stamps_after_win_and_loss() -> void:
 	assert_eq(_stamps(_screen({"won": true, "new_best_time": true})).size(), 1, "sam znak firmy, bez rekordu")
 
 
-## Porzucone: skreślenie, liczniki i czas zostają, Udziałów 0, aneksu premii nie ma nawet z ofertą w danych.
+## Porzucone: skreślenie, liczniki i czas zostają, Udziałów 0, oferty premii nie ma nawet z ofertą w danych.
 func test_abandoned_has_stats_but_no_shares() -> void:
 	var s := _screen({"reason": "abandoned", "outcome": LevelSystem.OUTCOME_ABANDONED, "kills": 128,
 		"scars_total": 0, "gamble": OFFER})
 	s._finish_all()
 	assert_eq(_stamps(s), ["TornStamp"])
-	assert_null(s._annex)
+	assert_null(s._gamble)
 	assert_eq(s._total_num.text, "0")
 	assert_has(_typed(s).map(func(l: Label) -> String: return l.text), "128")
 	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_STOP)
@@ -139,7 +140,7 @@ func test_abandon_run_report() -> void:
 	s._finish_all()
 	assert_eq(_stamps(s), ["TornStamp"])
 	assert_eq(s._banner.title_key, "UI_SUMMARY_ABANDONED")
-	assert_null(s._annex)
+	assert_null(s._gamble)
 	assert_eq(s._total_num.text, "0")
 
 
@@ -193,34 +194,60 @@ func test_report_waits_for_background() -> void:
 	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_STOP)
 
 
-# --- aneks „postaw premię” ---
+# --- wszystko albo nic za premię: oba wyglądy ---
 
-func test_no_annex_without_offer() -> void:
+func test_no_offer_no_gamble() -> void:
 	var s := _screen({"won": true})
 	s._finish_all()
-	assert_null(s._annex)
+	assert_null(s._gamble)
 	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_STOP)
 
 
-func _gamble(stake: bool, won: bool) -> LifeSummaryScreen:
+## Rozstrzygnięta oferta: bęben potrzebuje chwili także przy „Ogranicz ruch”, aneks – nie.
+func _choose(s: LifeSummaryScreen, stake: bool) -> void:
+	s._gamble.choose(stake)
+	await wait_until(func() -> bool: return not s._gamble.pending(), 4.0)
+	assert_false(s._gamble.pending())
+	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_STOP)
+
+
+func _play(look: StringName, stake: bool, won: bool) -> LifeSummaryScreen:
 	Settings.set_value(&"reduce_motion", true)
+	LifeSummaryScreen.gamble_look = look
 	LifeSummaryScreen.mock_gamble = func(pick: bool) -> Dictionary: return {"accepted": pick, "won": won}
 	var s := _screen({"won": true, "scars_total": 22, "gamble": OFFER})
+	assert_eq(s._gamble is SummaryGambleAnnex, look == &"annex")
 	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_IGNORE, "„dalej” czeka na decyzję")
-	s._annex.choose(stake)
-	assert_false(s._annex.pending())
-	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_STOP)
+	await _choose(s, stake)
 	return s
 
 
-func test_gamble_outcomes() -> void:
-	assert_eq(_gamble(false, true)._total_num.text, "+22", "BIORĘ – bez zmian")
-	var win := _gamble(true, true)
-	assert_eq(win._total_num.text, "+44")
-	assert_null(win._sheet.body().find_child("Strike", true, false))
-	var lost := _gamble(true, false)
-	assert_eq(lost._total_num.text, "+22")
-	assert_not_null(lost._sheet.body().find_child("Strike", true, false), "stara kwota skreślona")
+func test_gamble_outcomes_in_both_looks() -> void:
+	for look in LifeSummaryScreen.GAMBLE_LOOKS:
+		var kept := await _play(look, false, true)
+		assert_eq(kept._total_num.text, "+22", "BIORĘ – bez zmian")
+		var win := await _play(look, true, true)
+		assert_eq(win._total_num.text, "+44")
+		assert_null(win._sheet.body().find_child("Strike", true, false))
+		var lost := await _play(look, true, false)
+		assert_eq(lost._total_num.text, "+22")
+		assert_not_null(lost._sheet.body().find_child("Strike", true, false), "stara kwota skreślona")
+
+
+func test_drum_look_is_default_and_lives_on_the_report() -> void:
+	assert_eq(LifeSummaryScreen.gamble_look, &"drum")
+	Settings.set_value(&"reduce_motion", true)
+	LifeSummaryScreen.mock_gamble = func(pick: bool) -> Dictionary: return {"accepted": pick, "won": true}
+	var s := _screen({"won": true, "scars_total": 22, "gamble": OFFER})
+	assert_true(s._sheet.is_ancestor_of(s._gamble), "bez drugiego dokumentu")
+	assert_eq(_stamps(s), [], "pole pieczątki czeka na wynik")
+	var g := s._gamble as SummaryGambleDrum
+	assert_string_contains(g._stake.rule.text, "50%")
+	assert_string_contains(g._stake.rule.text, "+44")
+	for l: Label in [g._stake.word, g._stake.rule, g._take.word]:
+		assert_lte(l.get_minimum_size().x, (l.get_parent() as Control).size.x - 8.0, "w ramce: " + l.text)
+	await _choose(s, true)
+	assert_eq(s._sheet.body().find_children("Verdict", "", true, false).size(), 1, "jedna pieczątka")
 
 
 func test_gamble_decides_in_logic() -> void:
@@ -231,9 +258,9 @@ func test_gamble_decides_in_logic() -> void:
 		Meta.scars = 0
 		Meta.shares_pending = 22
 		var s := _screen({"won": true, "scars_total": 22, "gamble": OFFER})
-		s._annex.choose(true)
+		await _choose(s, true)
 		assert_eq(Meta.scars, 44 if sure > 0.0 else 0)
-		assert_eq(s._annex._won, sure > 0.0, "ekran pokazuje wynik z logiki")
+		assert_eq(s._gamble._won, sure > 0.0, "ekran pokazuje wynik z logiki")
 		assert_false(ShareGambleSystem.is_open())
 	DB.reset_overrides()
 	Meta.scars = scars
@@ -242,10 +269,9 @@ func test_gamble_decides_in_logic() -> void:
 func test_gamble_without_offer_in_logic_keeps_bonus() -> void:
 	Settings.set_value(&"reduce_motion", true)
 	var s := _screen({"won": true, "scars_total": 22, "gamble": OFFER})
-	s._annex.choose(true)
+	await _choose(s, true)
 	assert_eq(s._total_num.text, "+22", "odrzucona akcja = premia bez zmian")
-	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_STOP)
 
 
-func test_gamble_draw_is_short() -> void:
+func test_annex_draw_is_short() -> void:
 	assert_almost_eq(SummaryGambleChart.duration(), 1.5, 0.01)

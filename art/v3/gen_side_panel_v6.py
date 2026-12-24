@@ -22,6 +22,9 @@ kamień i metal w rampie szarości (`FRAME_BASE`), czerwone piksele (sztandary, 
 (`FRAME_WARM`, bez `alarm`) – bez ditheru (źródło to już pixel art; raster dodawał ziarno). Podgląd całości
 (`side-panel-frame.png`) trafia do art/previews/, nie do assets/.
 
+24.12.2026: gra czyta ramę bez łuków (`*-wall.png`) i sloty zakładek z art/v3/gen_side_panel_tabs.py – uruchom go po tym
+skrypcie (tu powstaje dawny układ slotów `tab_*`).
+
 Użycie: python3 art/v3/gen_side_panel_v6.py [ścieżka_do_obrazu]
 """
 import json

@@ -8,6 +8,8 @@
 # 18.12.2026 (decyzje autora): ikony walut nie są już wpieczone w ramę – malowane sprite'y (rysunki
 # symboli automatu, PNG 66×60) nad slotem liczby; od 24.12.2026 każda o widocznej wysokości ICON_H, z równym
 # odstępem od góry i dołu ramki (kolumna = slot poszerzony w górę o ikonę).
+# 24.12.2026 (autor): limit Gniazd wyłączony – trzecią przegródkę zajmuje ZŁOM; z limitem (SchemBits.slots_shown)
+# wracają w niej Gniazda, a Złom nie ma wtedy miejsca w panelu.
 # `blood_anchor` / `souls_anchor` – cel wylatujących liczb łupu (cellar.gd, Z09).
 # UI tylko czyta (Run, Meta, snapshot) – nic nie liczy.
 class_name ResourceRowJ4
@@ -27,6 +29,7 @@ const COLS := [
 	[&"blood", &"side_cur_v6_blood", "HUD_BLOOD", "cur_blood"],
 	[&"souls", &"side_cur_v6_soul", "HUD_SOULS", "cur_souls"],
 	[&"slots", &"side_cur_v6_slots", "HUD_SLOTS_NAME", "cur_slots"],
+	[&"scrap", &"icon_scrap", "HUD_SCRAP", "cur_slots"],  # ten sam slot: widać Gniazda albo Złom
 ]
 ## ikony w ramie (v6 do 18.12.2026) – gra rysuje tylko liczby
 var _baked := bool(SidePanelSlots.meta("_baked_cur_icons", false))
@@ -105,6 +108,13 @@ func _ready() -> void:
 	for s: Signal in [EventBus.life_started, EventBus.currency_changed, EventBus.streak_changed,
 			EventBus.machine_built, EventBus.machine_dismantled, EventBus.scars_changed]:
 		s.connect(func(_p: Dictionary) -> void: _dirty = true)
+	EventBus.currency_changed.connect(_on_currency)
+
+
+## Złom nie ma lotu do licznika (Krew i Dusze podskakują, gdy doleci żeton – release) – podskakuje od razu.
+func _on_currency(p: Dictionary) -> void:
+	if p.get("currency", "") == "scrap" and int(p.get("delta", 0)) > 0 and not Settings.reduce_motion:
+		_bump[&"scrap"] = 0.0
 
 
 func _notification(what: int) -> void:
@@ -127,7 +137,7 @@ func release(key: StringName, n: int) -> void:
 
 ## Ilość waluty `key` do pokazania (bez wygranej, która jeszcze nie doleciała).
 func shown(key: StringName) -> int:
-	return maxi(0, (Run.blood if key == &"blood" else Run.souls) - int(_held.get(key, 0)))
+	return maxi(0, Run.currency_value(key) - int(_held.get(key, 0)))
 
 
 func clear_held() -> void:
@@ -167,6 +177,9 @@ func refresh() -> void:
 	_set_col(&"blood", UiBits.short_num(blood))
 	_set_col(&"souls", UiBits.short_num(souls))
 	_set_col(&"slots", str(Run.slots_used))  # autor 18.12: sama liczba zajętych; limit w podpowiedzi
+	_set_col(&"scrap", UiBits.short_num(shown(&"scrap")))
+	(_cols[&"slots"]["box"] as Control).visible = SchemBits.slots_shown()
+	(_cols[&"scrap"]["box"] as Control).visible = not SchemBits.slots_shown()
 	_place()
 	# Passa → podpowiedź Krwi (Q-037: mnożnik ze snapshotu)
 	var streak: Dictionary = snap.get("streak", {})
@@ -176,6 +189,7 @@ func refresh() -> void:
 		bt += " · %s" % Hourglass.format_seconds(ceili(float(streak.get("left_s", 0.0))))
 	(_cols[&"blood"]["box"] as Control).tooltip_text = bt
 	(_cols[&"souls"]["box"] as Control).tooltip_text = "%s %d" % [tr("HUD_SOULS"), souls]
+	(_cols[&"scrap"]["box"] as Control).tooltip_text = "%s %d" % [tr("HUD_SCRAP"), shown(&"scrap")]
 	(_cols[&"slots"]["box"] as Control).tooltip_text = "%s · %d/%d" % [tr("HUD_SLOTS_NAME"), Run.slots_used,
 		Run.slots_total]
 

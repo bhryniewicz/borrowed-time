@@ -1,7 +1,7 @@
 # ReelBonusMorph – przemiana zwykłej maszyny w bonusową B „Krwawy ołtarz” i powrót (kontrakt:
 # art/anim_v3/reels_bonus_src/przemiana/README.md – taśmy `reel_morph_*` z data/assets.json: `place` = lewy górny róg
 # w px panelu, `start_frame` @30, `reveal_y` kurtyn). Rysuje na warstwach, które tworzy ReelBonus:
-# * `low` (pod ramą bonusową odsłanianą od góry – pasmo [reveal, dół]): czaszka w łuku, oczy czaszek na bębnach,
+# * `low` (pod ramą bonusową odsłanianą od góry – pasmo [reveal, dół]): oczy czaszek na bębnach,
 #   szczeliny żaru (×3 NEAREST),
 # * `patches` (w paśmie ramy bonusowej): łatki korony, kraty, tabliczki, łańcuchów; spoczynek – medalion i błyski,
 # * `top` (nad całym panelem): żary lecące do łuku, kurtyna krwi (×3 NEAREST), kapanie krwi,
@@ -13,7 +13,7 @@
 class_name ReelBonusMorph
 extends RefCounted
 
-const EYE_ARCH := [Vector2(237, 120), Vector2(281, 120)]
+const HOOD_IN_S := 0.35  # rozpalanie kaptura w łuku przed kurtyną
 const EMBER_CTRL_DX := [-90.0, -40.0, 90.0]
 const EMBER_CTRL_DY := -140.0
 const GLINTS := [Vector2(84, 41), Vector2(435, 41), Vector2(258, 9), Vector2(104, 234), Vector2(208, 234),
@@ -39,10 +39,11 @@ const PATCHES := [[&"reel_morph_korona", 38, 3, 0], [&"reel_morph_krata", 16, 2,
 	[&"reel_morph_tabliczka", 13, 2, 8]]
 
 var frames: ReelBonusFrames
+var hood: PanelHood  # kaptur w łuku (null – panel bez mocy klasy)
 var t_in := -1.0
 var t_out := -1.0
 var idle_t := 0.0
-## środki pól trafionych linii czaszek (px panelu) – oczy na łuku; zwykle pusta (wyzwala wielka wygrana)
+## środki pól trafionych linii czaszek (px panelu) – oczy na polach; zwykle pusta (wyzwala wielka wygrana)
 var skull_pts: Array[Vector2] = []
 ## środki pól wszystkich trafionych linii – stąd lecą żary do łuku
 var ember_pts: Array[Vector2] = []
@@ -144,12 +145,9 @@ func glow() -> float:
 func draw_low(ci: CanvasItem) -> void:
 	if not entering() or Settings.reduce_motion:
 		return
-	var arch := &"reel_morph_luk_czaszka"
 	var ts := t_in - ReelBonusTime.ARCH_T
-	if ts >= 0.0:
-		var tex := frames.frame(arch, ts) if ts < frames.length(arch) else \
-			frames.frame(&"reel_morph_luk_czaszka_loop", ts - frames.length(arch), true)
-		ReelBonusFrames.draw(ci, arch, tex, _pos(arch))
+	if hood != null and ts >= 0.0:  # 24.12.2026: zamiast taśmy płonącej czaszki – światło w kapturze
+		hood.feed_alarm(1.4 * smoothstep(0.0, HOOD_IN_S, ts))
 	var eyes := &"reel_morph_czaszka_oczy"
 	for k in skull_pts.size():
 		var te := t_in - ReelBonusTime.EYES_STEP_S * k
@@ -216,7 +214,7 @@ func draw_top(ci: CanvasItem, resting: bool) -> void:
 				continue
 			var a: Vector2 = ember_pts[k]
 			var c := a + Vector2(float(EMBER_CTRL_DX[k % 3]), EMBER_CTRL_DY)
-			var b: Vector2 = EYE_ARCH[k % 2]
+			var b: Vector2 = PanelHood.VOID_C
 			var tex := frames.frame(ember, t_in - t0, true)
 			for g in range(ReelBonusTime.EMBER_TRAIL, -1, -1):
 				var q := clampf(u * u - 0.07 * g, 0.0, 1.0)

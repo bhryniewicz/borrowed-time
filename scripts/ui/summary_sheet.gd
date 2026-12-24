@@ -124,6 +124,16 @@ func _process(delta: float) -> void:
 		finish()
 
 
+## Drganie gotowej kartki po późniejszej pieczątce (losowanie premii).
+func jolt() -> void:
+	if not ScreenFX.enabled():
+		return
+	var tw := create_tween()
+	for d: Vector2 in SHEET_SHAKE + [Vector2.ZERO]:
+		tw.tween_callback(func() -> void: _body.position = d)
+		tw.tween_interval(SHAKE_STEP_S)
+
+
 ## Ile trwa całe wejście kartki [s].
 func duration() -> float:
 	var end := _next_at

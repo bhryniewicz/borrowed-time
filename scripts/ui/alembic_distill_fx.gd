@@ -121,8 +121,8 @@ func smoke(at: Vector2) -> void:
 
 
 func _set_icon(key: String, c: Vector2, px: float) -> void:
-	_icon.texture = UiAssets.texture(AlembicStore.icon_id(key))
-	UiAssets.apply_filter(_icon, AlembicStore.icon_id(key))
+	_icon.texture = UiAssets.texture(AlembicDistillDrum.icon_id(key))  # ta sama kratka co na bębnie
+	_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_icon.size = Vector2.ONE * roundf(px)
 	_icon.position = (c - _icon.size * 0.5).round()
 	_icon.visible = true

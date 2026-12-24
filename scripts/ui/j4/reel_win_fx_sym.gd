@@ -10,7 +10,7 @@
 # w polu z powidokami w zielonym ogniu; czaszka – płytka gaśnie, czaszka kłapie szczęką (śmiech), oczodoły płoną,
 # pęka, lecą kości; klucz – wbija się, zgrzyt (błysk zębów), snop zimnego światła; korona – unosi się
 # lekko i kołysze na wirujących promieniach, fontanna ziaren; zegarek (`hourglass`, 24.12.2026) – drży, podskakuje,
-# wskazówki wirują, z koronki sypią się żetony czasu i układają w kupkę; Ocalony – unosi się w słupie łaski.
+# wskazówki wirują, kilka małych zegarków rozrzuconych po polu wlatuje w tarczę; Ocalony – unosi się w słupie łaski.
 # Poprawki autora 19.12.2026: pokaz symbolu NIE wychodzi poza swoje pole (ReelWinFx przycina warstwy i cząstki
 # do okna pola; tu – ruchy małe), wyjątek: Ocalony; dusza bez wyrywania w górę, klucz bez obrotu.
 class_name ReelWinFxSym
@@ -23,6 +23,8 @@ const ID_BEAM := &"reel_winfx_fx_glow"
 const ID_RAYS := &"reel_winfx_sym_jackpot_rays"
 ## wysokość szczęki czaszki (część tekstury symbolu od dołu, 0..1)
 const JAW_SPLIT := 0.72
+## zegarek: małe zegarki pojawiają się tyle s po trafieniu (taśma `stream`)
+const FEW_T0 := 0.16
 
 
 static func pid(sym: String, part: String) -> StringName:
@@ -35,7 +37,7 @@ static func has_parts(sym: String) -> bool:
 
 static func _first_part(sym: String) -> String:
 	return {"blood": "drips", "soul": "trail", "skull": "eyes", "key": "hole", "crown": "thorns",
-		"hourglass": "heap", "survivor": "halo"}.get(sym, "")
+		"hourglass": "dial", "survivor": "halo"}.get(sym, "")
 
 
 static func _cmd(id: StringName, col: Color, a: float, off := Vector2.ZERO, sc := Vector2.ONE, rot := 0.0,
@@ -171,10 +173,10 @@ static func state(sym: String, a: float, big: bool, rm: bool) -> Dictionary:
 			front.append(_cmd(pid(sym, "drips"), Pal.BLOOD.lerp(Pal.SCAB, K.seg(t, 0.15, 2.0)), 0.55,
 				Vector2(0, -7.0 * lift), Vector2(1.0, 0.7) * ps, 0.0, rv))
 			st["tint"] = [Pal.SCAB_DEEP, 0.6 * K.out_cubic(K.seg(t, 0.0, 0.3))]
-		"hourglass":  # zegarek: drży, podskakuje, wskazówki wirują, z koronki sypią się żetony czasu na kupkę
-			var bg := "_big" if big else ""
+		"hourglass":  # zegarek: drży, podskakuje, wskazówki wirują, po polu rozrzucone małe zegarki wlatują w tarczę
+			var few := pid(sym, "stream_big" if big else "stream")
 			if rm:
-				front.append(_strip(pid(sym, "heap" + bg), INF))
+				front.append(_strip(few, float(UiAssets.entry(few).get("rest_t", 0.0))))
 			else:
 				var hop := sin(PI * K.seg(a, 0.14, 0.5))
 				var land := K.punch(a, 0.5, 1.0, 0.08)
@@ -185,9 +187,12 @@ static func state(sym: String, a: float, big: bool, rm: bool) -> Dictionary:
 				st["flash"] = maxf(float(st["flash"]), (0.7 if big else 0.45) * land)
 				if a >= 0.1 and a < 1.6:
 					front.append(_strip(pid(sym, "dial"), a - 0.1, st))
-				if a >= 0.46:
-					front.append(_strip(pid(sym, "heap" + bg), a - 0.46))
-					front.append(_strip(pid(sym, "stream" + bg), a - 0.46))
+				if a >= FEW_T0:
+					front.append(_strip(few, a - FEW_T0))
+					for at: float in UiAssets.entry(few).get("arrive", []):  # każdy wlot: błysk i lekkie tąpnięcie
+						var hit := K.punch(a, FEW_T0 + at, 1.0, 0.05)
+						st["flash"] = maxf(float(st["flash"]), 0.4 * hit)
+						st["sc"] += Vector2(0.05, 0.05) * hit
 			st["tint"] = [Pal.FLESH_DARK, 0.4 * K.out_cubic(K.seg(t, 0.4, 0.8))]
 		"survivor":  # Ocalony unosi się w słupie łaski, aureola, opada
 			var lift := K.out_cubic(K.seg(t, 0.08, 0.6)) * (1.0 - K.smooth(K.seg(t, 1.1, 1.6)))

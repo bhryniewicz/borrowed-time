@@ -280,11 +280,6 @@ static func save_line(info: Dictionary) -> String:
 	return " · ".join(parts)
 
 
-## Opis zapisanego życia na druku porzucenia (ta sama linia co pod CONTINUE).
-func _run_line() -> String:
-	return save_line(MenuBits.find(&"continue_run").get("preview", {}))
-
-
 ## Start: przy zapisanym życiu najpierw druk porzucenia, inaczej od razu `next_life`.
 func _on_begin() -> void:
 	if bool(GameAPI.menu_json().get("has_run", false)):
@@ -310,11 +305,11 @@ func _abandon() -> bool:
 	return _begin()
 
 
-## Druk przed NEW LIFE przy zapisanym życiu; skutek „PORZUĆ” – `_abandon`.
+## Druk przed NEW LIFE przy zapisanym życiu; skutek podbicia – `_abandon`.
 ## Pozycje menu i znak znikają na ten czas – na przyciemnionym ekranie zostaje sam druk.
 func _show_confirm() -> void:
 	_show_items(false)
-	_confirm = AbandonForm.ask(self, _run_line())
+	_confirm = AbandonForm.ask(self)
 	_confirm.answered.connect(_on_confirm)
 
 
@@ -325,7 +320,7 @@ func _show_items(on: bool) -> void:
 	create_tween().tween_property(_title, "modulate:a", 1.0 if on else 0.0, LOGO_FADE_S)
 
 
-## Po „porzuć” ekran zdejmuje router (raport); powrót albo nieudane porzucenie – pozycje menu wracają,
+## Po podbiciu ekran zdejmuje router (raport); powrót albo nieudane porzucenie – pozycje menu wracają,
 ## fokus na KONTYNUUJ.
 func _on_confirm(yes: bool) -> void:
 	if yes and _abandon():

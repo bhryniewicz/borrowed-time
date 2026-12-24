@@ -83,6 +83,7 @@ func test_character_build_cost_mult_applies_to_currencies() -> void:
 
 
 func test_four_slot_needs_square() -> void:
+	DB.balance.override("floor.slots_block", true)
 	Run.slots_total = 4
 	Run.schematics.grant(&"great_wheel", &"debug")
 	var a := _build_action("great_wheel")

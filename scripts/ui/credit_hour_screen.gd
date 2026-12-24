@@ -1,9 +1,11 @@
 # CreditHourScreen – ekran „Godzina na kredyt”: DZIAŁ UMÓW Undevil Inc. (decyzje autora 22–24.12.2026). Ilustracja
 # urzędnika (`credit_hour_bg`, TYMCZASOWA) jest od razu cała (krótkie przenikanie, bez malowania pędzlem), a druk
-# wniosku N-1 (CreditHourForm) zjeżdża z góry: trzy kary, jedna spełnia się od razu. Klik w pole stempla → pieczątka →
-# obok druku aneks „Umorzenie kary” (CreditWaiverAnnex): PŁACĘ – `credit_take`; GRAM – `credit_waiver_bet` (wynik od
-# razu, losowanie tylko go pokazuje), a po pieczątce wyniku `credit_take` – karę 0 albo ×2 pobiera logika. W prawym
-# dolnym rogu wspólny przycisk ze strzałką w lewo (`credit_close`) – oferta przepada na dobre.
+# wniosku N-1 (CreditHourForm) zjeżdża z góry: trzy kary, jedna spełnia się od razu. Jeden dokument (autor 24.12.2026):
+#   PŁACĘ (pole stempla) – pieczątka działu i `credit_take`;
+#   WSZYSTKO ALBO NIC    – `credit_waiver_bet` (wynik od razu), ekran gaśnie i na środku kręci się sam bęben
+#                          (GambleDraw), potem na druk spada odcisk wyniku i `credit_take` – karę 0 albo ×2
+#                          pobiera logika.
+# W lewym dolnym rogu wspólny przycisk „wróć” (`credit_close`) – oferta przepada na dobre.
 # Dane: Run.snapshot().credit (CreditSystem). Czas stoi: pauzę `credit` trzyma logika od kliknięcia kartki do
 # rozstrzygnięcia, a ekran dokłada swoje wystąpienie tego samego powodu, aż zniknie – inaczej piasek leciałby już
 # w trakcie oglądania odcisku i przejścia. Ekran zdejmuje się z routera sam po `screen_closed`.
@@ -15,22 +17,20 @@ extends Control
 const ID := &"credit_hour"
 const GROUP := &"credit_hour_screen"
 const ART := &"credit_hour_bg"
-const MARGIN := 32.0
 const Z := 60  # nad wszystkim w Piwnicy (automat w panelu ma własne z_index)
-const FORM_POS := Vector2(1012, 22)
-const LEAVE_GAP := 32.0  # najmniej od tekstu do przycisku wyjścia
-const ANNEX_POS := Vector2(432, 346)  # przy dole druku, jak na raporcie zlecenia; prawe 40 px leży pod drukiem
+const FORM_POS := Vector2(1012, 28)  # brzegi papieru 34 px od góry i od dołu ekranu
 const FADE_S := 0.15  # całe wejście: tło z Piwnicy, potem zjeżdża druk
 const REST_S := 0.7  # odcisk na druku przed powrotem do Piwnicy
 const GAMBLE_REST_S := 1.3  # po losowaniu jest więcej do przeczytania
 const OUT_S := 0.35
+const WON_SIGN := &"gamble_sign_waived"
+const LOST_SIGN := &"gamble_sign_double"
 
 var form: CreditHourForm
-var annex: CreditWaiverAnnex
+var drum: GambleDraw  # bęben – tylko na czas losowania
 var _gambled := false
 var _ui: Control
 var _next: PlaqueButton
-var _leave: Label
 var _closing := false
 var _held := false  # ekran trzyma własne wystąpienie pauzy
 
@@ -90,87 +90,59 @@ func skip() -> void:
 func _build_form() -> void:
 	form = CreditHourForm.new()
 	form.position = FORM_POS
-	form.stamped.connect(_on_stamped)
+	form.stamped.connect(_take)
+	form.gambled.connect(_gamble)
 	form.setup(Run.snapshot())
 	ScreenFit.mark(form, &"end", &"start")
 	_ui.add_child(form)
 
 
-## Przycisk „wróć” – mały ArrowButton; na osi druku ostrzeżenie, że oferta przepadnie.
+## Przycisk „wróć” w lewym dolnym rogu, tam gdzie na innych ekranach; bez napisu (autor 24.12.2026).
 func _build_leave() -> void:
 	_next = ArrowButton.back()
-	_next.tip_at = ArrowButton.Tip.ABOVE
-	_next.position = Vector2(1920, 1080) - Vector2(MARGIN, MARGIN) - _next.size
+	_next.position = SettingsScreen.BACK_AT
 	_next.pressed.connect(_leave_offer)
-	ScreenFit.mark(_next, &"end", &"end")
+	ScreenFit.mark(_next, &"start", &"end")
 	_ui.add_child(_next)
-	var axis := FORM_POS.x + CreditHourForm.SIZE.x * 0.5  # oś karty druku
-	var half := _next.position.x - LEAVE_GAP - axis
-	_leave = LevelPaper.body(tr("UI_CREDIT_LEAVE"), Pal.BONE_SHADE,
-		Rect2(axis - half, _next.position.y, half * 2.0, _next.size.y))
-	DocFont.apply(_leave, CreditHourForm.TEXT_PX)
-	_leave.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_leave.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	CharBits.text_shadow(_leave, Pal.INK, 2)
-	ScreenFit.mark(_leave, &"end", &"end")
-	_ui.add_child(_leave)
-
-
-func _process(_delta: float) -> void:
-	var lit := _next.has_focus() or _next.is_hovered()
-	_leave.add_theme_color_override(&"font_color", Pal.BONE if lit else Pal.BONE_SHADE)
 
 
 # --- decyzje ---
 
-func _on_stamped(term: String) -> void:
-	_next.disabled = true
-	_leave.visible = false
-	var waiver: Dictionary = (Run.snapshot().get("credit", {}) as Dictionary).get("waiver", {})
-	if str(waiver.get("state", "")) == "available":
-		_open_annex(term, float(waiver.get("chance", 0.0)))
-	else:
-		_take(term)
+## Koniec wybierania: strzałka wyjścia gaśnie.
+func _commit(on := true) -> void:
+	if on:
+		get_viewport().gui_release_focus()  # Enter w trakcie losowania ma je pominąć
+	_next.disabled = on
 
 
 func _take(term: String) -> void:
+	_commit()
 	var r := GameAPI.decide({"id": "credit_take", "params": {"term": term}})
 	if not bool(r.get("ok", false)):
 		push_warning("credit_take %s: %s" % [term, r.get("reason", "")])
-		_next.disabled = false
-		_leave.visible = true
-		if annex != null:
-			annex.pins.queue_free()
-			annex.queue_free()
-			annex = null
+		_commit(false)
 		form.reset()
 
 
-## Aneks wysuwa się spod druku po stemplu: PŁACĘ – kara jak na druku, GRAM – losowanie, potem kara wg wyniku.
-func _open_annex(term: String, chance: float) -> void:
-	var row := form.picked_term()
-	annex = CreditWaiverAnnex.new(row.term, chance, _bet.bind(term))
-	annex.closed.connect(_take.bind(term))
-	annex.settled.connect(func(won: bool) -> void:
-		_gambled = true
-		row.strike(tr("UI_CREDIT_GAMBLE_FACE_WIN") if won else CreditHourTerm.price(row.term.get("waiver", {})))
-		_take(term))
-	for n: Control in [annex, annex.pins]:
-		n.position = ANNEX_POS
-		ScreenFit.mark(n, &"end", &"start")
-	_ui.add_child(annex)
-	_ui.move_child(annex, form.get_index())
-	_ui.add_child(annex.pins)
-	annex.open()
-
-
-## GRAM: wynik zna już logika, aneks tylko go pokazuje. {accepted, won}
-func _bet(term: String) -> Dictionary:
+## Gra: wynik zna już logika, bęben tylko do niego prowadzi; potem stempel na druku.
+func _gamble(term: String) -> void:
+	_commit()
 	var r := GameAPI.decide({"id": "credit_waiver_bet", "params": {"term": term}})
-	if bool(r.get("ok", false)):
-		return r["result"]
-	push_warning("credit_waiver_bet %s: %s" % [term, r.get("reason", "")])
-	return {}
+	var res: Dictionary = r.get("result", {}) if bool(r.get("ok", false)) else {}
+	if not bool(res.get("accepted", false)):
+		push_warning("credit_waiver_bet %s: %s" % [term, r.get("reason", "")])
+		_commit(false)
+		form.reset()
+		return
+	_gambled = true
+	var won := bool(res.get("won", false))
+	drum = GambleDraw.new(float(res.get("chance", 0.0)), WON_SIGN, LOST_SIGN)
+	drum.finished.connect(func() -> void:
+		drum.queue_free()
+		drum = null
+		form.stamp_verdict(won))
+	add_child(drum)
+	drum.run(won)
 
 
 ## Klik, zanim druk zjedzie na miejsce, tylko pomija wejście – nie może przepuścić oferty.
@@ -212,8 +184,6 @@ func _gui_input(e: InputEvent) -> void:
 	if busy():
 		accept_event()
 		skip()
-	elif annex != null and annex.skip():
-		accept_event()
 
 
 func _unhandled_input(e: InputEvent) -> void:
@@ -224,9 +194,9 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_pressed(&"toggle_fullscreen"):
 		return
 	get_viewport().set_input_as_handled()  # pod spodem jest żywa Piwnica (skróty, menu pauzy)
-	if annex != null and not _closing:
-		if (_is_nav(e) or e.is_action_pressed(&"ui_accept")) and not annex.skip():
-			annex.focus_first()
+	if drum != null:
+		if e.is_action_pressed(&"ui_accept"):
+			drum.skip()
 		return
 	if _closing or form.locked():
 		return

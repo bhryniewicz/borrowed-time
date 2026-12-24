@@ -127,6 +127,7 @@
       "desc_key": "COUNTER_FLOOR_SLOT_DESC",
       "say_key": "COUNTER_FLOOR_SLOT_SAY",
       "icon_id": "counter_floor_slot",
+      "requires_unlock": true,
       "desc_args": {
         "cost": [
           "counter.floor_slot_cost",
@@ -141,7 +142,7 @@
           "int"
         ]
       },
-      "note": "Feedback 14.11.2026 (decyzja autora, pkt C): +1 miejsce na Maszynę za Krew, cena 120 × 1,5^n, do 15 miejsc łącznie z Kluczem · ROBOCZE"
+      "note": "Feedback 14.11.2026 (decyzja autora, pkt C): +1 miejsce na Maszynę za Krew, cena 120 × 1,5^n, do 15 miejsc łącznie z Kluczem · ROBOCZE · WYŁĄCZONY Z PÓŁKI 24.12.2026 (autor: limit Gniazd wyłączony, floor.slots_block false) – przywrócenie razem z limitem: usuń pole requires_unlock"
     },
     {
       "id": "bloodletting",

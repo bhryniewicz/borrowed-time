@@ -51,13 +51,12 @@ func setup(def: MachineDef) -> void:
 
 
 ## Maszyna opada na posadzkę (wejście panelu).
-func drop(delay: float) -> void:
+func drop() -> void:
 	if Settings.reduce_motion:
 		return
 	modulate.a = 0.0
 	position.y -= DROP
 	_tw = create_tween()
-	_tw.tween_interval(delay)
 	_tw.tween_property(self, "position:y", position.y + DROP, DROP_S).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	_tw.parallel().tween_property(self, "modulate:a", 1.0, DROP_S * 0.6)
 	for d: float in [5.0, -3.0, 0.0]:

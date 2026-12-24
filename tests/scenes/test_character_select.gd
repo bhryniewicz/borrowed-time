@@ -261,7 +261,7 @@ func test_worker_card_fits_paper() -> void:
 	TranslationServer.set_locale("en")
 
 
-## Ładunki: liczba i czaszka na osi nazwy mocy, po prawej, bez napisu; zalet i wad karta nie pokazuje.
+## Ładunki: liczba i kaptur na osi nazwy mocy, po prawej, bez napisu; zalet i wad karta nie pokazuje.
 func test_card_shows_charges_as_icon_and_number() -> void:
 	for locale: String in ["pl", "en"]:
 		TranslationServer.set_locale(locale)
@@ -276,33 +276,37 @@ func test_card_shows_charges_as_icon_and_number() -> void:
 				assert_does_not_have(labels, tr(key))
 			var icon := host.find_children("Charges", "TextureRect", true, false)[0] as TextureRect
 			assert_eq(icon.tooltip_text, tr("UI_CS_CHARGES"))
+			var kind := PanelCrest.kind_of(StringName(str(c["id"])))
+			assert_eq(icon.texture, UiAssets.texture(StringName("icon_charge_hood_%s" % kind)), "kaptur w barwie klasy")
+			var stone: Color = CharEnterFx.colors(str(c["id"]))["glow"]
+			assert_eq(kind, {Pal.BONE: &"white", Pal.ALARM: &"red", Pal.GRACE: &"green"}[stone], "barwa jak kamień")
 			var title := labels[tr("UI_CREST_%s_NAME" % str(c["id"]).to_upper())] as Label
 			var num := labels[str(int((c["class_power"] as Dictionary)["max"]))] as Label
 			var axis := _ink_rect(title, "H").get_center().y
 			var ink := _ink_rect(num, num.text)
-			var skull := icon.get_rect()
-			assert_almost_eq(skull.get_center().y, axis, 1.0, "czaszka na osi nazwy")
-			assert_almost_eq(ink.get_center().y, skull.get_center().y, 0.75, "środek cyfry = środek czaszki")
-			assert_almost_eq(skull.position.x - ink.end.x, CharInfoBody.ICON_GAP, 0.75, "najpierw liczba, potem czaszka")
+			var hood := icon.get_rect()
+			assert_almost_eq(hood.get_center().y, axis, 1.0, "kaptur na osi nazwy")
+			assert_almost_eq(ink.get_center().y, hood.get_center().y, 0.75, "środek cyfry = środek ikony")
+			assert_almost_eq(hood.position.x - ink.end.x, CharInfoBody.ICON_GAP, 0.75, "najpierw liczba, potem kaptur")
 			assert_true(title.get_rect().end.x <= ink.position.x - CharInfoBody.NAME_GAP + 1.0, "odstęp: %s" % title.text)
 			assert_eq(title.get_theme_font_size(&"font_size"), CharInfoBody.NAME_PX, "bez zmniejszania: %s" % title.text)
 	TranslationServer.set_locale("en")
 
 
-## Każda liczba, także dwucyfrowa, stoi w tym samym odstępie i na tej samej osi co czaszka.
-func test_charge_number_lines_up_with_skull() -> void:
+## Każda liczba, także dwucyfrowa, stoi w tym samym odstępie i na tej samej osi co ikona.
+func test_charge_number_lines_up_with_icon() -> void:
 	var c: Dictionary = (GameAPI.snapshot()["characters"][0] as Dictionary).duplicate(true)
 	for n: int in [1, 3, 5, 7, 8, 10, 12, 47]:
 		c["class_power"]["max"] = n
 		var host := Control.new()
 		add_child_autofree(host)
 		CharInfoBody.fill(host, c)
-		var skull := (host.find_children("Charges", "TextureRect", true, false)[0] as TextureRect).get_rect()
+		var hood := (host.find_children("Charges", "TextureRect", true, false)[0] as TextureRect).get_rect()
 		for l: Label in host.find_children("*", "Label", true, false):
 			if l.text == str(n):
 				var ink := _ink_rect(l, l.text)
-				assert_almost_eq(ink.get_center().y, skull.get_center().y, 0.75, "oś: %d" % n)
-				assert_almost_eq(skull.position.x - ink.end.x, CharInfoBody.ICON_GAP, 0.75, "odstęp: %d" % n)
+				assert_almost_eq(ink.get_center().y, hood.get_center().y, 0.75, "oś: %d" % n)
+				assert_almost_eq(hood.position.x - ink.end.x, CharInfoBody.ICON_GAP, 0.75, "odstęp: %d" % n)
 
 
 ## Sam atrament `t` w etykiecie jednowierszowej (px rodzica).

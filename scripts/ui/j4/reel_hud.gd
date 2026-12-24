@@ -6,15 +6,14 @@
 # * nagrody lecą z pól do liczników (Krew, Dusze, timer) – licznik dolicza w chwili przylotu (hold/release w
 #   ResourceRowJ4 / HourglassNiche; stan gry jest już po decyzji – opóźniamy tylko wyświetlanie);
 # * dźwięki pokazu (reel_win_<sym> na starcie pokazu; tier 3 – ReelBigShot) – ReelSfx;
-# * reakcja maszyny: oczodoły czaszki nad bębnami i poświata w barwie pokazywanego symbolu, wstrząs panelu.
+# * reakcja maszyny: kaptur nad bębnami (PanelHood.feed) i poświata w barwie pokazywanego symbolu, wstrząs panelu.
 # UI (plakietki, ramki, fale) – tylko tokeny Pal; iskry, poświata i żetony – efekty ilustracji w barwie symbolu
 # (`accent` z data/assets.json). „Ogranicz ruch”: bez wstrząsu, lotów i iskier – liczniki od razu, napisy stoją.
 class_name ReelHud
 extends Control
 
-## nadproże nad bębnami (środek plakietki) i oczodoły czaszki ramy – px panelu v6
+## nadproże nad bębnami (środek plakietki) – px panelu v6
 const LINTEL := Vector2(259, 224)
-const EYES := [Vector2(237, 117), Vector2(279, 117)]
 const PLAQUE_DELAY_S := 0.16
 const PLAQUE_FLY_S := 0.30
 const CHIP_DX := 76.0
@@ -28,8 +27,7 @@ const ARRIVE := [[0.0, 0.0], [0.26, 0.05], [0.45, 0.08], [0.45, 0.08]]
 const ARRIVE_BIG := [0.25, 0.35]
 const TEXT_FONT := 24
 const SHAKE_SCALE := 0.6  # px makiety → px gry
-const EYE_IDLE := 0.18
-const EYE_SPIN := 0.34
+const HOOD_SPIN := 0.34
 const TIER_LVL := [0.0, 0.58, 0.80, 1.0]
 const SPARKS_T2 := 40
 ## symbol Ocalonego (wpis `wins.res`) i dźwięk zastępczy, dopóki data/audio.json nie ma `reel_win_survivor`
@@ -54,13 +52,13 @@ var _plaque: ReelPlaque
 var _chips: Array[ReelPlaque] = []
 var _shout: ReelShout
 var _fx: Control  # iskry, żetony, fale (normalne mieszanie)
-var _glow: Control  # oczodoły i poświata (mieszanie addytywne)
+var hood: PanelHood  # światło z pustki kaptura w łuku (null – sonda bez panelu)
+var _glow: Control  # poświata bębnów (mieszanie addytywne)
 var _tokens: Array[Dictionary] = []
 var _sparks: Array[Dictionary] = []
 var _imp: Array[Vector4] = []  # (t, amplituda px, czas, pion 1/0)
 var _shake_base := Vector2.ZERO
 var _shaking := false
-var _eye_t := 0.0
 
 
 func _init() -> void:
@@ -183,8 +181,7 @@ func _on_cue(n: StringName, d: Dictionary) -> void:
 				_set_shake(Vector2.ZERO)
 
 
-func _process(delta: float) -> void:
-	_eye_t += delta
+func _process(_delta: float) -> void:
 	_glow.queue_redraw()
 	var p := grid.play()
 	if p == null:
@@ -478,17 +475,17 @@ func _draw_rings(p: ReelPlay, tt: float) -> void:
 		_fx.draw_rect(g.grow(float(k) * 4.0), cyc[(k + (0 if beat else 1)) % 2], false, 2.0)
 
 
-## Oczodoły czaszki ramy i poświata (addytywnie): spoczynek – słaby żar, kręcenie – migotanie, pokaz – barwa symbolu.
+## Światło kaptura (w barwie klasy) i poświata bębnów (addytywnie).
 func _draw_glow() -> void:
 	var p := grid.play()
 	var t := grid.play_time()
 	var col := Pal.BLOOD
-	var lvl := EYE_IDLE + 0.06 * sin(_eye_t * 2.1) * (0.0 if Settings.reduce_motion else 1.0)
+	var lvl := 0.0
 	var wash := 0.0
 	if p != null:
 		var sh := p.show_at(t)
 		if grid.spinning:
-			lvl = EYE_SPIN + (0.0 if Settings.reduce_motion else 0.12 * float(int(t * 14.0) % 2))
+			lvl = HOOD_SPIN + (0.0 if Settings.reduce_motion else 0.08 * sin(t * 9.0))
 		elif not sh.is_empty():
 			col = grid.accent(str(sh["sym"]))
 			var d := t - float(sh["t0"])
@@ -499,10 +496,8 @@ func _draw_glow() -> void:
 			col = grid.accent(str(p.shows[k]["sym"]))
 			lvl = float(TIER_LVL[clampi(p.tier, 0, 3)]) * clampf((p.end_s - t) / ReelPlay.FADE_S, 0.0, 1.0)
 			wash = lvl
-	for e: Vector2 in EYES:
-		for r: float in [16.0, 11.0, 7.0, 4.0]:
-			_glow.draw_circle(e, r, Color(col, lvl * 0.22))
-		_glow.draw_circle(e, 2.5, Color(ReelFx.lit(col), lvl * 0.6))
+	if hood != null and lvl > 0.0:
+		hood.feed_class(lvl)
 	if wash > 0.0:
 		var c := grid.grid_rect().get_center()
 		for r: float in [230.0, 200.0, 170.0, 140.0, 110.0]:

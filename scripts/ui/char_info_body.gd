@@ -1,7 +1,8 @@
 # CharInfoBody – karta postaci na wyborze postaci i planszy odblokowania, w stylu druku poziomu (LevelOrderForm):
 # papier `form_worker` (art/v3/gen_char_forms.py) z oderwaną górą i dołem, bordowy pasek z oznaczeniem
 # `AKTA OSOBOWE P-0<kolejność postaci>`, pismo maszynowe (DocFont). Układ wybrany przez autora 24.12.2026:
-# nazwa mocy, a w tym samym wierszu po prawej liczba ładunków i czaszka z bębnów `icon_charge_skull`;
+# nazwa mocy, a w tym samym wierszu po prawej liczba ładunków i zakapturzona postać z automatu
+# (`icon_charge_hood_<barwa klasy>`);
 # opis mocy; pod linią cecha postaci (np. Gorąca seria) albo pochylona notka. Etykiet „moc klasy” i „ładunki” nie ma
 # (słowo w dymku ikony), zalet i wad karta nie pokazuje – ich efekty działają dalej.
 # Karta = kartka (`page`: papier i treść) w stałym węźle – CharEnterPanel przekłada kartki jak w aktach. Liczba z PUNCH
@@ -17,7 +18,7 @@ const SHADOW_A := 0.6
 const X := 36.0  # tekst: od – do (px druku)
 const X_END := 570.0
 const HEAD := Rect2(X, 23, X_END - X, 24)
-const NAME := Rect2(X, 72, X_END - X, 64)  # wiersz: nazwa mocy, liczba ładunków i czaszka
+const NAME := Rect2(X, 72, X_END - X, 64)  # wiersz: nazwa mocy, liczba ładunków i kaptur
 const DESC := Rect2(X, 146, X_END - X, 138)
 const NOTE := Rect2(X, 300, X_END - X, 232)  # pod linią druku (y 292); notka na środku pola
 const TRAIT_HEAD := Rect2(X, 314, X_END - X, 36)
@@ -29,9 +30,9 @@ const TRAIT_HEAD_PX := 28
 const TRAIT_PX := 27
 const LEAD := 9  # interlinia
 const MIN_PX := 18
-const ICON := &"icon_charge_skull"
-const ICON_SIZE := Vector2(30, 41)
-const ICON_GAP := 9.0  # od atramentu cyfry do czaszki
+const ICON := "icon_charge_hood_%s"
+const ICON_SIZE := Vector2(40, 44)  # 20×22 px w skali ×2
+const ICON_GAP := 9.0  # od atramentu cyfry do ikony
 const NAME_GAP := 24.0  # nazwa – liczba
 const SLANT := 0.2  # pochylenie notki
 
@@ -185,15 +186,17 @@ static func _place(n: Control, l: Label, r: Rect2, align: HorizontalAlignment, v
 
 # --- treść ze snapshotu ---
 
-## Nazwa mocy po lewej; liczba ładunków i czaszka przy prawej krawędzi. Środek czaszki i środek cyfr (sam atrament,
-## nie wiersz pisma) leżą na osi wersalików nazwy.
+## Nazwa mocy po lewej; liczba ładunków i kaptur w barwie klasy przy prawej krawędzi. Środek ikony i środek
+## cyfr (sam atrament, nie wiersz pisma) leżą na osi wersalików nazwy.
 static func _power(n: Control, c: Dictionary) -> void:
 	var cap := ink_box(DocFont.REGULAR, NAME_PX, "H")
 	var axis := NAME.position.y + (NAME.size.y - DocFont.REGULAR.get_height(NAME_PX)) * 0.5 \
 		+ DocFont.REGULAR.get_ascent(NAME_PX) + cap.get_center().y
-	var icon := LevelPaper.art(UiAssets.texture(ICON),
+	var kind := PanelCrest.kind_of(StringName(str(c.get("id", ""))))  # barwa klasy
+	var icon := LevelPaper.art(UiAssets.texture(StringName(ICON % kind)),
 		Rect2(Vector2(NAME.end.x - ICON_SIZE.x, axis - ICON_SIZE.y * 0.5).floor(), ICON_SIZE))
 	icon.name = "Charges"
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST  # pikselowa
 	icon.mouse_filter = Control.MOUSE_FILTER_PASS
 	icon.tooltip_text = n.tr("UI_CS_CHARGES")
 	n.add_child(icon)

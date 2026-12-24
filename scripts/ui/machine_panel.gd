@@ -2,19 +2,21 @@
 # faktycznie zbudowaną”). Otwiera go MachinesScreen: klik stojącej Maszyny w spisie albo podwójny klik Maszyny na
 # posadzce Piwnicy. Dane bez stojącej sztuki (`inst` puste) – panel się nie pokazuje i prosi o powrót.
 #
-# Plan: tło – ilustracja `machine_backdrop_<id>` malowana pędzlem (CharPaintStage); z lewej duża Maszyna
-# (MachinePanelStage), pod nią ROZBIERZ i rząd miniatur stojących Maszyn (MachinePanelNav); z prawej druk KARTA
-# MASZYNY (MachineSheet) z gniazdami kryształów. U góry sztandar z nazwą, pod nim powrót do spisu.
+# Plan: tło – ilustracja `machine_backdrop_<id>`, od razu gotowa; z lewej duża Maszyna
+# (MachinePanelStage), po jej bokach strzałki do sąsiednich stojących Maszyn (MachinePanelNav); z prawej druk KARTA
+# MASZYNY (MachineSheet) z gniazdami kryształów i pozycją ROZBIÓRKA na dole. U góry sztandar z nazwą, powrót do spisu
+# w lewym dolnym rogu (to samo miejsce co w Ustawieniach).
 #
 # Kryształ: klik w oprawę wysuwa zasobnik (MachinePanelTray) → klik w kryształ = lot do oprawy, `insert_crystal`
 # w chwili dotarcia, błysk, zasobnik sam się chowa. Klik poza zasobnikiem albo Esc chowa go bez zmian. Kryształ siedzi
 # na stałe (logika nie zna wyjęcia ani zamiany) – klik w zajętą oprawę tylko to mówi.
-# Klawisze (przed MachinesScreen): Esc przy otwartym zasobniku, strzałki – sąsiednia stojąca Maszyna.
+# Klawisze (przed MachinesScreen): Esc przy otwartym zasobniku albo pytaniu o rozbiórkę, strzałki – sąsiednia stojąca.
 #
 # Dane w słowniku od MachinesScreen (`panel_data`): def, sheet_no, inst, inserts, dismantle, stock; reszty nie czyta.
 # `step_requested(n)` – o n miejsc w kolejce stojących (kolejność snapshotu).
-# Wejście: gniazdo rośnie do całego pola, karta wsuwa się z prawej, Maszyna spada, oprawy wyskakują; wyjście –
-# odwrotnie, krócej. „Ogranicz ruch” – od razu stan końcowy, zasobnik i kamień przenikają.
+# Wejście: tło i sztandar od razu, druk wsuwa się z prawej, Maszyna spada; wyjście – druk wyjeżdża, okno kurczy się do
+# druku w spisie. Zmiana Maszyny: tło od razu, stary druk zjeżdża w dół, nowy wsuwa się z prawej.
+# „Ogranicz ruch” – od razu stan końcowy, druk, zasobnik i kamień przenikają.
 class_name MachinePanel
 extends Control
 
@@ -29,23 +31,19 @@ const BG_SHIFT := 130.0  # o tyle najwyżej tło jedzie w lewo – jego środek 
 const STAGE_AT := Vector2(416, 764)  # podstawa Maszyny – środek pola na lewo od druku
 const SHEET_RIGHT := 28.0
 const TRAY_AT := Vector2(16, 846)
-const BACK_AT := Vector2(24, 136)
-const NAV_AT := Vector2(14, 956)
-const DISMANTLE_Y := 846.0
+const NAV_DY := 186.0  # strzałki nad podstawą – środek bryły
 const FLY_S := 0.42
 const FLY_ARC := 150.0
-const GROW_S := 0.3
 const LEAVE_S := 0.2
-const SWITCH_PAINT := 1.35  # przełączanie: tło maluje się trochę szybciej niż przy wejściu
 const FRAME := 4.0
 
 var data: Dictionary = {}
 var leaving := false
 
-var _win: Control  # rosnące okno; `_root` w nim stoi w miejscu
+var _win: Control  # okno (kurczy się przy wyjściu); `_root` w nim stoi w miejscu
 var _root: Control
 var _frame: Control
-var _paint: CharPaintStage
+var _bg: TextureRect
 var _dim: ColorRect
 var _stage: MachinePanelStage
 var _nav: MachinePanelNav
@@ -54,8 +52,7 @@ var _tray: MachinePanelTray
 var _sheets: Control
 var _sheet: MachineSheet
 var _banner: ScreenBanner
-var _dismantle: PlaqueButton
-var _bg_id := &""
+var _back: ArrowButton
 var _pending: Dictionary = {}  # kryształ w locie: {gem, i, id, params}
 var _tw: Tween
 var _fly: Tween
@@ -66,8 +63,8 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
 
-## Pierwsze pokazanie w polu rozmiaru `field`; `from` – prostokąt (px lokalne), z którego rośnie (pusty: od razu całe).
-func open(field: Vector2, d: Dictionary, from := Rect2()) -> void:
+## Pierwsze pokazanie w polu rozmiaru `field` (`_from` – miejsce druku w spisie, od MachinesScreen; już nieużywane).
+func open(field: Vector2, d: Dictionary, _from := Rect2()) -> void:
 	size = field
 	data = d
 	if inst().is_empty():
@@ -75,17 +72,10 @@ func open(field: Vector2, d: Dictionary, from := Rect2()) -> void:
 		back_requested.emit.call_deferred()
 		return
 	_build()
-	_show_backdrop(false)
+	_show_backdrop()
 	_fill(0)
-	if Settings.reduce_motion:
-		return
-	var t0 := 0.0
-	if from.has_area():
-		_grow(from, Rect2(Vector2.ZERO, size), GROW_S)
-		t0 = GROW_S * 0.5
-	_sheet.enter_side(t0)
-	_stage.drop(t0 + 0.1)
-	_sheet.sockets.enter(t0 + 0.3)
+	_sheet.enter_side()
+	_stage.drop()
 
 
 func _build() -> void:
@@ -93,37 +83,29 @@ func _build() -> void:
 	_win.clip_contents = true
 	_root = _box(_win, "Content", size)
 	_root.add_child(LevelPaper.rect(Rect2(Vector2.ZERO, size), Pal.VOID_DEEP))
-	_paint = CharPaintStage.new()
-	_paint.position.x = -clampf(DESIGN.x - size.x, 0.0, BG_SHIFT)
-	_paint.size = Vector2(maxf(DESIGN.x, size.x), maxf(DESIGN.y, size.y))
-	_paint.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	_root.add_child(_paint)
+	_bg = LevelPaper.art(null, Rect2(Vector2(-clampf(DESIGN.x - size.x, 0.0, BG_SHIFT), 0),
+		Vector2(maxf(DESIGN.x, size.x), maxf(DESIGN.y, size.y))))
+	_bg.name = "Backdrop"
+	_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_root.add_child(_bg)
 	_dim = LevelPaper.rect(Rect2(Vector2.ZERO, size), Color(Pal.VOID_DEEP, DIM))
 	_root.add_child(_dim)
 	_stage = MachinePanelStage.new()
 	_root.add_child(_stage)
+	_sheets = _box(_root, "Sheets", size)
+	_banner = ScreenBanner.attach(_root, "")
+	_back = ArrowButton.back("UI_MPANEL_BACK")
+	_back.focus_mode = Control.FOCUS_NONE
+	_back.pressed.connect(func() -> void: back_requested.emit())
+	_root.add_child(_back)  # pod zasobnikiem – wysunięty go przykrywa
+	_catch = _box(_root, "Catcher", size)
+	_catch.gui_input.connect(_on_outside)
 	_nav = MachinePanelNav.new()
 	_nav.chosen.connect(_on_step)
 	_root.add_child(_nav)
-	_sheets = _box(_root, "Sheets", size)
-	_banner = ScreenBanner.attach(_root, "")
-	_dismantle = PlaqueButton.make("", Vector2(0, 64))
-	_dismantle.name = "Dismantle"
-	_dismantle.focus_mode = Control.FOCUS_NONE
-	_dismantle.seal = false
-	_dismantle.pressed.connect(_on_dismantle)
-	_dismantle.resized.connect(_place_dismantle)
-	_root.add_child(_dismantle)
-	_catch = _box(_root, "Catcher", size)
-	_catch.gui_input.connect(_on_outside)
 	_tray = MachinePanelTray.new()
 	_tray.picked.connect(_on_crystal)
 	_root.add_child(_tray)
-	var back := ArrowButton.back("UI_MPANEL_BACK")
-	back.focus_mode = Control.FOCUS_NONE
-	back.position = BACK_AT
-	back.pressed.connect(func() -> void: back_requested.emit())
-	_root.add_child(back)
 	_frame = _box(self, "Frame", size)
 	_frame.draw.connect(_draw_frame)
 	_place()
@@ -145,7 +127,8 @@ func _dy() -> float:
 
 func _place() -> void:
 	_stage.settle(STAGE_AT + Vector2(0, _dy()))
-	_nav.position = NAV_AT + Vector2(0, _dy())
+	_nav.position = STAGE_AT + Vector2(0, _dy() - NAV_DY)
+	_back.position = SettingsScreen.BACK_AT + Vector2(0, _dy())
 	_tray.place(TRAY_AT + Vector2(0, _dy()))
 
 
@@ -172,10 +155,9 @@ func switch_to(d: Dictionary, dir: int) -> void:
 		back_requested.emit.call_deferred()
 		return
 	_place()
-	_show_backdrop(true)
+	_show_backdrop()
 	_fill(dir)
 	_stage.slide(dir)
-	_sheet.sockets.enter(0.12)
 
 
 ## Nowe dane bez ruchu; w trakcie lotu i osadzania gniazda i zasobnik czekają na jego koniec.
@@ -183,11 +165,10 @@ func sync(d: Dictionary) -> void:
 	if leaving or _sheet == null or (d["inst"] as Dictionary).is_empty():
 		return
 	data = d
-	_sheet.update(inst())
+	_sheet.update(inst(), data["dismantle"])
 	if not _busy():
 		_tray.setup(def().family, data["stock"])
 	_fill_nav()
-	_fill_dismantle()
 
 
 func _fill(dir: int) -> void:
@@ -196,62 +177,38 @@ func _fill(dir: int) -> void:
 	_show_sheet(dir)
 	_tray.setup(def().family, data["stock"])
 	_fill_nav()
-	_fill_dismantle()
 
 
 func _show_sheet(dir: int) -> void:
 	for old: Node in _sheets.get_children():
 		if old == _sheet:
-			(old as MachineSheet).retire()
+			(old as MachineSheet).swap_out()
 		else:
 			_sheets.remove_child(old)
 			old.queue_free()
 	_sheet = MachineSheet.new()
 	_sheets.add_child(_sheet)
-	_sheet.setup(def(), int(data["sheet_no"]), inst())
+	_sheet.setup(def(), int(data["sheet_no"]), inst(), data["dismantle"])
 	_sheet.position = Vector2(size.x - SHEET_RIGHT - MachineSheet.SIZE.x,
 		roundf((size.y - MachineSheet.SIZE.y) * 0.5) - 4)
 	_sheet.sockets.pressed.connect(_on_socket)
 	_sheet.sockets.settled.connect(_on_settled)
+	_sheet.dismantle.asked.connect(_on_dismantle_asked)
+	_sheet.dismantle.confirmed.connect(_on_dismantle)
 	if dir != 0:
-		_sheet.enter()
+		_sheet.enter_side(MachineSheet.IN_AT_S)
 
 
 func _fill_nav() -> void:
 	_nav.setup(Run.snapshot().get("machines", []) if Run.is_alive else [], int(inst()["id"]))
 
 
-func _fill_dismantle() -> void:
-	var a: Dictionary = data["dismantle"]
-	_dismantle.visible = not a.is_empty()
-	if a.is_empty():
-		return
-	var refund := int((a.get("preview", {}) as Dictionary).get("refund_scrap", 0))
-	_dismantle.text = tr("UI_DISMANTLE_FMT").format({"n": refund}) if refund > 0 else tr("UI_MPANEL_DISMANTLE")
-	_dismantle.disabled = not bool(a.get("enabled", false))
-	_dismantle.tooltip_text = tr("WHY_%s" % str(a.get("why_disabled", "busy")).to_upper()) if _dismantle.disabled else ""
-	_dismantle.reset_size()
-	_place_dismantle()
-
-
-func _place_dismantle() -> void:
-	_dismantle.position = Vector2(roundf(STAGE_AT.x - _dismantle.size.x * 0.5), DISMANTLE_Y + _dy())
-
-
-func _show_backdrop(over: bool) -> void:
+## Tło pojawia się od razu – ekrany w trakcie rozgrywki nie malują się pędzlem (autor 24.12.2026).
+func _show_backdrop() -> void:
 	var id := StringName("machine_backdrop_%s" % def().id)
 	var own := UiAssets.has_file(id)
-	if not own:
-		id = FALLBACK_BG
 	_dim.color.a = DIM if own else DIM_FALLBACK
-	if id == _bg_id:
-		return
-	_bg_id = id
-	if over:
-		_paint.speed = SWITCH_PAINT
-		_paint.paint_over(id, Vector2i(DESIGN))
-	else:
-		_paint.paint_art(id, Vector2i(DESIGN))
+	_bg.texture = UiAssets.texture(id if own else FALLBACK_BG, Vector2i(DESIGN))
 
 
 # --- kryształy i rozbiórka --------------------------------------------------------------------------------------------
@@ -351,14 +308,31 @@ func _finish_flight() -> void:
 
 
 func _on_settled() -> void:
-	_sheet.update(inst())
+	_sheet.update(inst(), data["dismantle"])
 	_tray.setup(def().family, data["stock"])
 
 
-func _on_dismantle() -> void:
-	if _busy():
+## Klik w ROZBIERZ: świeża akcja z gry (Maszyna mogła w tym czasie ruszyć) – pytanie albo powód odmowy.
+func _on_dismantle_asked() -> void:
+	if leaving or _busy():
 		return
-	GameAPI.decide({"id": "dismantle", "params": (data["dismantle"] as Dictionary).get("params", {})})
+	close_tray()
+	var id := int(inst()["id"])
+	for a: Dictionary in GameAPI.available_actions():
+		if StringName(str(a["id"])) == &"dismantle" and int(a["params"]["machine"]) == id:
+			data["dismantle"] = a
+	_sheet.update(inst(), data["dismantle"])
+	_sheet.dismantle.ask(true)
+	if not _sheet.dismantle.asking:
+		LevelPaper.jolt(_sheet.dismantle)
+
+
+func _on_dismantle() -> void:
+	if leaving or _busy():
+		return
+	var r := GameAPI.decide({"id": "dismantle", "params": (data["dismantle"] as Dictionary).get("params", {})})
+	if not bool(r.get("ok", false)):  # ruszyła między pytaniem a odpowiedzią
+		_on_dismantle_asked()
 
 
 func _on_step(delta: int) -> void:
@@ -374,6 +348,9 @@ func _input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		if not _busy():
 			close_tray()
+	elif e.is_action_pressed(&"ui_cancel") and _sheet.dismantle.asking:
+		get_viewport().set_input_as_handled()
+		_sheet.dismantle.ask(false)
 	elif e.is_action_pressed(&"ui_left") or e.is_action_pressed(&"ui_right"):
 		get_viewport().set_input_as_handled()
 		if _nav.count() > 1:

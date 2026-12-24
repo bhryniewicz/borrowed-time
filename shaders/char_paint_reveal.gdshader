@@ -19,9 +19,6 @@ uniform float wet_gain = 0.95;
 uniform bool fade_only = false;
 uniform float fade = 1.0;
 uniform vec4 ground : source_color = vec4(0.051, 0.047, 0.059, 1.0);
-// zamiast gruntu przygaszona poprzednia ilustracja (`over_gain` > 0) – nowa maluje się na starej
-uniform sampler2D over_tex : filter_linear, repeat_disable;
-uniform float over_gain = 0.0;
 uniform vec2 tip_pos = vec2(-9999.0);
 uniform vec2 tip_dir = vec2(1.0, 0.0);
 uniform float tip_w = 200.0;
@@ -83,7 +80,7 @@ vec3 wet_color(vec3 img, float wet, float sh) {
 
 void fragment() {
 	vec4 img = texture(TEXTURE, UV);
-	vec3 under = over_gain > 0.0 ? texture(over_tex, UV).rgb * over_gain : ground.rgb;
+	vec3 under = ground.rgb;
 	if (fade_only) {
 		COLOR = vec4(mix(under, img.rgb, clamp(fade, 0.0, 1.0)), 1.0);
 	} else if (t_sec >= duration) {

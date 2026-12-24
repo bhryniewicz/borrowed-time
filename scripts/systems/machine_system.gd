@@ -211,12 +211,20 @@ func same_tier_mult(tier: int) -> float:
 	return pow(float(DB.balance.get_value("machines.same_tier_growth", 1.0)), n)
 
 
-## {ok: bool, why: StringName} – kolejnosc powodow: locked, no_slots, no_place, no_scrap, no_blood, no_souls, no_sand.
+## Limit Gniazd Piwnicy dziala tylko przy floor.slots_block (autor 24.12.2026: tymczasowo wylaczony).
+func has_slots_for(def: MachineDef) -> bool:
+	if not bool(DB.balance.get_value("floor.slots_block", false)):
+		return true
+	return Run.slots_used + def.slot_size <= Run.slots_total
+
+
+## {ok: bool, why: StringName} – kolejnosc powodow: locked, no_slots (tylko slots_block), no_place,
+## no_scrap, no_blood, no_souls, no_sand.
 func can_build(def_id: StringName) -> Dictionary:
 	var def := DB.machine(def_id) as MachineDef
 	if def == null or not is_unlocked(def):
 		return {"ok": false, "why": &"locked"}
-	if Run.slots_used + def.slot_size > Run.slots_total:
+	if not has_slots_for(def):
 		return {"ok": false, "why": &"no_slots"}
 	if floor_sys.find_place(floor_cells(def)).is_empty():
 		return {"ok": false, "why": &"no_place"}
@@ -426,7 +434,8 @@ func can_insert(inst_id: int, crystal: StringName) -> Dictionary:
 	return {"ok": true, "why": &""}
 
 
-## Wklada krysztal (sprawdz can_insert wczesniej) – na stale, ginie z Maszyna; czytany przy cyklu/rozstrzygnieciu.
+## Wklada krysztal w pierwsze wolne gniazdo (sprawdz can_insert wczesniej) – na stale, ginie z Maszyna;
+## czytany przy cyklu/rozstrzygnieciu.
 func insert_crystal(inst_id: int, crystal: StringName) -> Dictionary:
 	var m := get_inst(inst_id)
 	var taken := Run.take_crystal_for_machine(crystal)
@@ -439,13 +448,15 @@ func insert_crystal(inst_id: int, crystal: StringName) -> Dictionary:
 		broke["brittle"] = true
 		broke["stock"] = Run.crystal_count(crystal)
 		return broke
+	var slot := m.crystals().size()
 	if m.crystal == &"":
 		m.crystal = crystal
 	else:
 		m.crystals_extra.append(crystal)
 	var payload := {
 		"machine": m.id, "def": String(m.def_id), "family": String(m.family), "tier": m.tier,
-		"crystal": String(crystal), "machines_only": bool(taken["machines_only"]), "stock": Run.crystal_count(crystal),
+		"crystal": String(crystal), "slot": slot, "slots": crystal_slots(m),
+		"machines_only": bool(taken["machines_only"]), "stock": Run.crystal_count(crystal),
 		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks),
 	}
 	EventBus.emit(&"crystal_inserted", payload)

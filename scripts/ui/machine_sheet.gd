@@ -2,9 +2,9 @@
 # otwieramy faktycznie zbudowaną”; budowanie jest w spisie). Arkusz `machine_sheet_<rodzina>`
 # (art/v3/gen_machine_sheet.py – te same współrzędne), pismo DocFont. Od góry: pasek z numerem; małe zdjęcie (Maszyna
 # z manifestu w taśmie `work`), obok nazwa, rodzaj z walutą i poziom; opis z regułą; sześć parametrów w dwóch kolumnach;
-# w dolnej części gniazda kryształów (`sockets` – MachinePanelSockets).
+# w dolnej części gniazda kryształów (`sockets` – MachinePanelSockets), na samym dole ROZBIÓRKA (`dismantle`).
 # Liczby tylko z definicji Maszyny, `DB.balance` (TextFmt) i wpisu snapshotu – nic nie liczy. `update()` podmienia same
-# parametry i gniazda, bez przebudowy druku. „Ogranicz ruch” – bez jazdy arkusza i taśmy.
+# parametry, gniazda i rozbiórkę, bez przebudowy druku. „Ogranicz ruch” – arkusz przenika zamiast jechać, bez taśmy.
 class_name MachineSheet
 extends Control
 
@@ -34,6 +34,7 @@ const CAP_PX := 17
 const VAL_PX := 24
 const VAL_MIN_PX := 16
 const SOCKETS_Y := 560.0
+const DISMANTLE_Y := 922.0
 const ICON := Vector2(28, 32)
 const ICON_CELL := Vector2(24, 28)
 const ART_LIT := 1.4  # ciemne żelazo na ciemnym zdjęciu – odbitka jaśniejsza niż bryła w Piwnicy
@@ -41,13 +42,15 @@ const ART_K := 4.0 / 3.0  # siatka Maszyny ×3 → ×4
 const ART_FOOT := Vector2(64, 126)  # podstawa bryły w płótnie (MachineView.V6_FOOT)
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
-const ENTER_S := 0.34  # pierwsza karta wjeżdża z boku
-const SWAP_S := 0.16  # następna wsuwa się na poprzednią
-const SWAP_DY := 46.0
+const OUT_S := 0.16  # zmiana Maszyny: stara zjeżdża w dół…
+const IN_AT_S := 0.1  # …a następna już wsuwa się z prawej
+const IN_S := 0.22
+const FADE_S := 0.2  # „Ogranicz ruch”
 const SIDE_DX := 600.0  # poza prawą krawędź pola gry
 
 var def: MachineDef
 var sockets: MachinePanelSockets
+var dismantle: MachineSheetDismantle
 var _inst: Dictionary = {}  # wpis `machines` snapshotu
 var _body: Control
 var _sheet: Control
@@ -56,8 +59,8 @@ var _table_sig := ""
 var _tw: Tween
 
 
-## `no` – numer karty, `inst` – stojąca sztuka (wpis snapshotu).
-func setup(p_def: MachineDef, no: int, inst: Dictionary) -> void:
+## `no` – numer karty, `inst` – stojąca sztuka (wpis snapshotu), `act` – jej akcja `dismantle`.
+func setup(p_def: MachineDef, no: int, inst: Dictionary, act: Dictionary = {}) -> void:
 	def = p_def
 	name = "MachineSheet"
 	size = SIZE
@@ -76,23 +79,28 @@ func setup(p_def: MachineDef, no: int, inst: Dictionary) -> void:
 	sockets = MachinePanelSockets.new()
 	sockets.position = Vector2(X, SOCKETS_Y)
 	_sheet.add_child(sockets)
-	update(inst)
+	dismantle = MachineSheetDismantle.new()
+	dismantle.position = Vector2(X, DISMANTLE_Y)
+	_sheet.add_child(dismantle)
+	update(inst, act)
 
 
-## Nowy wpis tej samej sztuki: parametry i gniazda, gdy coś się zmieniło.
-func update(inst: Dictionary) -> void:
+## Nowy wpis tej samej sztuki: parametry, gniazda i rozbiórka, gdy coś się zmieniło.
+func update(inst: Dictionary, act: Dictionary) -> void:
 	_inst = inst
 	var sig := str([inst.get("cycles", 0), inst.get("last_loot", {}), inst.get("p_survive", 0.0)])
 	if sig != _table_sig:
 		_table_sig = sig
 		_fill_table()
 	sockets.setup(int(inst.get("crystal_slots", def.crystal_slots)), inst.get("crystals", []), def.family)
+	dismantle.setup(act, (inst.get("crystals", []) as Array).size())
 
 
 ## Karta zeszła pod następną: zostaje sam obraz.
 func retire() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sockets.retire()
+	dismantle.retire()
 
 
 # --- treść ---------------------------------------------------------------------------------------------------------
@@ -323,28 +331,33 @@ static func fit(l: Label, s: String, px: int, min_px: int, bold: bool) -> void:
 
 # --- ruch ----------------------------------------------------------------------------------------------------------
 
-## Następna karta krótko wsuwa się na poprzednią.
-func enter() -> void:
-	if Settings.reduce_motion:
-		return
-	_body.position.y = SWAP_DY
-	_body.modulate.a = 0.0
-	_tw = create_tween().set_parallel()
-	_tw.tween_property(_body, "position:y", 0.0, SWAP_S).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_tw.tween_property(_body, "modulate:a", 1.0, SWAP_S * 0.5)
-
-
-## Karta wsuwa się z prawej krawędzi (panel Maszyny).
+## Karta wsuwa się z prawej krawędzi: wejście do karty i zmiana Maszyny (`delay` – gdy stara zjeżdża).
 func enter_side(delay := 0.0) -> void:
+	_tw = create_tween()
 	if Settings.reduce_motion:
+		_body.modulate.a = 0.0
+		_tw.tween_property(_body, "modulate:a", 1.0, FADE_S)
 		return
 	_body.position.x = SIDE_DX
-	_tw = create_tween()
-	_tw.tween_property(_body, "position:x", 0.0, ENTER_S).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT) \
+	_tw.tween_property(_body, "position:x", 0.0, IN_S).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT) \
 		.set_delay(delay)
 
 
-## …i wysuwa się tą samą drogą.
+## Druk poprzedniej Maszyny zjeżdża pod dolną krawędź i znika („Ogranicz ruch” – przykrywa go nowy).
+func swap_out() -> void:
+	retire()
+	if _tw != null:
+		_tw.kill()
+	_tw = create_tween()
+	if Settings.reduce_motion:
+		_tw.tween_interval(FADE_S)  # leży pod nową, aż ta się pokaże
+	else:
+		_tw.tween_property(_body, "position:y", SIZE.y + SHADOW.y * 4.0, OUT_S).set_trans(Tween.TRANS_QUAD) \
+			.set_ease(Tween.EASE_IN)
+	_tw.tween_callback(queue_free)
+
+
+## Zamknięcie panelu: karta wysuwa się w prawo.
 func leave_side(s: float) -> void:
 	retire()
 	if _tw != null:

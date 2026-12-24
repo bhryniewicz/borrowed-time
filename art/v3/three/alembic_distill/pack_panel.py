@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Skórka panelu destylacji: python3 pack_panel.py <surowe panel.js> → assets/ui/alembic_distill/{panel_*,key_*}.png
+`--rury` – tylko przemalowanie rur w gotowym panel_top.png (szare żelazo w kratce ramy bębna, gen_stone_drum.py).
 `--bez-symbolu [--out=KATALOG]` – wariant do porównania: łuk bez wyrytej kolby.
 
 Kamień ramy v6 (obraz autora) zostaje, bez tego, co w destylacji znika: czaszka, bębny 3×3, wajcha, kieszeń walut,
@@ -183,6 +184,23 @@ def oct_mask(box, cut_px, size):
     return np.asarray(im.resize(size, Image.BOX)).astype(np.float32)[..., None] / 255
 
 
+def rods(path):
+    """Rury od bębna do klawiszy: proste pręty w szarościach, kratka 3 px jak rama bębna."""
+    im = np.asarray(Image.open(path)).copy()
+    tone = {k: [int(v[i:i + 2], 16) for i in (0, 2, 4)] for k, v in
+            (("void", "1b1a1d"), ("seam", "2c2b37"), ("panel", "353441"), ("ash", "4b4a5a"))}
+    n = 50
+    rod = np.zeros((n, 6, 3), np.uint8)
+    rod[:] = [tone[k] for k in ("void", "ash", "panel", "panel", "seam", "void")]
+    for y in (6, 26, 45):  # obejmy
+        rod[y - 1:y + 5] = tone["void"]
+        rod[y:y + 4] = [tone[k] for k in ("ash", "ash", "ash", "panel", "panel", "seam")]
+    rod = np.repeat(np.repeat(rod, 3, 0), 3, 1)
+    for x in (123, 376):
+        im[575:575 + n * 3, x:x + 18, :3] = rod
+    Image.fromarray(im).save(path, optimize=True)
+
+
 def save(c, a, name, to=OUT):
     im = np.dstack([dither(c), a]) if a is not None else dither(c)
     Image.fromarray((im * 255 + .5).astype(np.uint8)).save(to / f"{name}.png", optimize=True)
@@ -190,6 +208,9 @@ def save(c, a, name, to=OUT):
 
 
 if __name__ == "__main__":
+    if "--rury" in sys.argv:
+        rods(OUT / "panel_top.png")
+        sys.exit()
     raw = Path(sys.argv[1])
     bare = "--bez-symbolu" in sys.argv
     out = next((Path(v[6:]) for v in sys.argv if v.startswith("--out=")), OUT)
@@ -204,6 +225,7 @@ if __name__ == "__main__":
     alpha[:, :100] = alpha[:, 420:] = 1
     alpha[:222] = alpha[580:] = 1
     save(full[:TOP], alpha[:TOP], "panel_top", out)
+    rods(out / "panel_top.png")
     if bare:
         sys.exit()
     save(full[TOP:], None, "panel_bottom")

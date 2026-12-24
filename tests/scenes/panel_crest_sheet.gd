@@ -1,18 +1,18 @@
-# Arkusze czaszki mocy klasy (Grafik, 18.12.2026): sama rama v6 (wycinek z czaszką) + PanelCrest ze stanem
-# ustawionym ręcznie (set_state, bez logiki). Zrzut jednej klatki PNG, dalej przycinanie poza Godotem.
-# --sheet=eyes  – 5 klas × (ciemna / gotowa / najechana)
-# --sheet=pips  – 3, 5, 8, 10 gniazd (różne klasy i ładunek) + 5 klas z pełnym ładunkiem (czytelność barw)
+# Arkusze kaptura mocy klasy i lampek licznika (Grafik, 24.12.2026): wycinek prawdziwej ramy v6 + PanelCrest ze stanem
+# ustawionym ręcznie (set_state, bez logiki), jeden kadr w skali 1 – powiększa się poza Godotem.
+# --sheet=states – 3 barwy klasy (biała, czerwona, zielona) × 0/5, 1/5, 4/5, „prawie trafione”, gotowy, rozbłysk użycia
+# --sheet=motion – jak wyżej, ale tylko 4/5 i gotowy (film ruchu z --write-movie)
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
-#   res://tests/scenes/panel_crest_sheet.tscn -- --sheet=eyes --out=<plik.png>
+#   res://tests/scenes/panel_crest_sheet.tscn -- --sheet=states --out=<plik.png> [--variant=b] [--motion=reduced]
 extends Control
 
-const CELL := Vector2(240, 190)  # wycinek ramy (px panelu) na jedno pole arkusza
-const CROP := Rect2(140, 30, 240, 190)
-const CHARS: Array[StringName] = [&"condemned", &"butcher", &"clockmaker", &"gambler", &"penitent"]
+const FRAME_ID := &"side_panel_v6_top"
+const CROP := Rect2(140, 24, 240, 184)
+const GAP := 8.0
+const KINDS: Array[StringName] = [&"condemned", &"butcher", &"gambler"]
 
-var _sheet := "eyes"
+var _sheet := "states"
 var _out := ""
-var _crests: Array[PanelCrest] = []
 
 
 func _ready() -> void:
@@ -21,50 +21,66 @@ func _ready() -> void:
 			_sheet = a.get_slice("=", 1)
 		elif a.begins_with("--out="):
 			_out = a.get_slice("=", 1)
+		elif a.begins_with("--variant="):
+			PanelHood.variant = StringName(a.get_slice("=", 1))
+		elif a == "--motion=reduced":
+			Settings.reduce_motion = true
 	Save.enabled = false
 	Settings.persist = false
 	var bg := ColorRect.new()
 	bg.color = Pal.VOID_DEEP
 	bg.size = Vector2(1920, 1080)
 	add_child(bg)
-	if _sheet == "eyes":
-		for row in 3:
-			for col in CHARS.size():
-				_cell(Vector2(col, row), CHARS[col], 5, 5 if row > 0 else 2, row > 0, row == 2)
-	else:
-		var ns := [3, 5, 8, 10]
-		for i in ns.size():
-			var n: int = ns[i]
-			_cell(Vector2(i, 0), CHARS[i % CHARS.size()], n, n / 2 + 1, false, false)
-			_cell(Vector2(i, 1), CHARS[(i + 2) % CHARS.size()], n, n, true, false)
-		for col in CHARS.size():
-			_cell(Vector2(col, 2), CHARS[col], 5, 5, false, false)
-	_shoot.call_deferred()
+	_build.call_deferred()
 
 
-func _cell(at: Vector2, id: StringName, n: int, chg: int, rdy: bool, hover: bool) -> void:
+func _build() -> void:
+	match _sheet:
+		"states":
+			for row in KINDS.size():
+				var id := KINDS[row]
+				_cell(Vector2(0, row), id, 5, 0, false)
+				_cell(Vector2(1, row), id, 5, 1, false)
+				_cell(Vector2(2, row), id, 5, 4, false)
+				_cell(Vector2(3, row), id, 5, 1, false).near = true
+				_cell(Vector2(4, row), id, 5, 5, true)
+				_cell(Vector2(5, row), id, 5, 5, true).flash = true
+		"motion":
+			for row in KINDS.size():
+				_cell(Vector2(0, row), KINDS[row], 5, 4, false)
+				_cell(Vector2(1, row), KINDS[row], 5, 5, true)
+	for f in 90:
+		await get_tree().process_frame
+	if _out != "":
+		get_viewport().get_texture().get_image().save_png(_out)
+	get_tree().quit()
+
+
+func _cell(at: Vector2, id: StringName, n: int, chg: int, rdy: bool) -> _Crest:
 	var clip := Control.new()
 	clip.clip_contents = true
-	clip.position = at * (CELL + Vector2(8, 8)) + Vector2(8, 8)
-	clip.size = CELL
+	clip.position = at * (CROP.size + Vector2(GAP, GAP)) + Vector2(GAP, GAP)
+	clip.size = CROP.size
 	add_child(clip)
 	var root := Control.new()
 	root.position = -CROP.position
 	clip.add_child(root)
 	var fr := TextureRect.new()
-	fr.texture = UiAssets.texture(PanelCrest.FRAME_ID)
-	UiAssets.apply_filter(fr, PanelCrest.FRAME_ID)
+	fr.texture = UiAssets.texture(FRAME_ID)
+	UiAssets.apply_filter(fr, FRAME_ID)
 	root.add_child(fr)
-	var c := PanelCrest.new()
+	var c := _Crest.new()
 	root.add_child(c)
 	c.set_state(id, chg, n, rdy)
-	c.set(&"_hover", hover)
-	_crests.append(c)
+	return c
 
 
-func _shoot() -> void:
-	for i in 90:
-		await get_tree().process_frame
-	if _out != "":
-		get_viewport().get_texture().get_image().save_png(_out)
-	get_tree().quit()
+class _Crest extends PanelCrest:
+	var near := false  # „prawie trafione” w szczycie napięcia
+	var flash := false  # szczyt rozbłysku po użyciu
+
+	func _light_hood() -> void:
+		_act_t = 0.02 if flash else -1.0
+		super()
+		if near:
+			hood().feed_class(PanelHood.NEAR_LVL)

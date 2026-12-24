@@ -33,7 +33,7 @@ const RULES: Array[StringName] = [&"wheel_streak", &"cage_slow", &"coil_fixed", 
 @export var cost_crystal_any: int = 0
 ## Czas pracy od wejscia ofiary do wyniku (M11). ROBOCZE.
 @export var work_time_s: float = 5.0
-## Gniazda krysztalu tej Maszyny (autor 23.12.2026: kazda >= 1; razem ze statem crystal_slots_add).
+## Gniazda krysztalu (autor 24.12.2026: tier I i II – 1, tier III – 2; plus stat crystal_slots_add). ROBOCZE.
 @export_range(1, 3) var crystal_slots: int = 0
 ## Tagi M10: series (tier I – brak).
 @export var tags: Array[StringName] = []
