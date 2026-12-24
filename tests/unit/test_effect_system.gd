@@ -81,7 +81,7 @@ func test_same_source_refreshes() -> void:
 	Run.effects.add_mod(&"sand_rate_mult", &"mult", 2.0, &"card:haste", t)
 	Run.effects.add_mod(&"sand_rate_mult", &"mult", 2.0, &"card:haste", t)
 	assert_almost_eq(Run.effects.stat(&"sand_rate_mult"), 2.0, 0.0001, "ta sama karta odswieza, nie sumuje (E6)")
-	Run.effects.add_mod(&"sand_rate_mult", &"mult", 1.1, &"pact:flesh")
+	Run.effects.add_mod(&"sand_rate_mult", &"mult", 1.1, &"perk:flesh")
 	assert_almost_eq(Run.effects.stat(&"sand_rate_mult"), 2.0, 0.0001, "1 + 1.0 + 0.1 = 2.1 -> max 2.0")
 
 

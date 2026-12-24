@@ -49,7 +49,10 @@ func _init() -> void:
 	_over.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_over.visible = false
 	add_child(_over)
-	set_process(false)
+
+
+func _ready() -> void:
+	set_process(active())  # Godot sam włącza _process przy wejściu do drzewa
 
 
 func active() -> bool:

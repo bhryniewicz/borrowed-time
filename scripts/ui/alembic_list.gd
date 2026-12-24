@@ -2,6 +2,7 @@
 # papier o wyrwanych brzegach jak druki poziomów (`form_recipe`, gen: art/v3/gen_alembic_still.py), bordowy pasek
 # z firmą i symbolem druku, tytuł, pod nim wyniki jeden pod drugim – ikona, % i nazwa (F9). Pismo i stopnie jak na druku
 # poziomu (LevelOrderForm.TYPE). Tabela ze snapshotu (`alembic.tables`), nic nie liczy.
+# NIEUŻYWANY od 24.12.2026 – autor nie chce szans w Alembiku.
 class_name AlembicList
 extends Control
 

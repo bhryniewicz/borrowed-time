@@ -2,7 +2,7 @@
 // piętro odjeżdża w górę, mija mur szybu (COVER = pełne zakrycie), z dołu przyjeżdża nowy ekran i krata go odsłania.
 import * as THREE from 'three';
 import { PAL, rng, envFrom, CAM_Z } from './common.js';
-import { rig, img, canvas, ctex, fibre, surfaces, boxGeo, SCREEN, mixCam, span, smooth, inOut, lerp } from './office.js';
+import { rig, img, canvas, ctex, strokes, surfaces, boxGeo, SCREEN, mixCam, span, smooth, inOut, lerp } from './office.js';
 
 const HIT = 8, COVER = 16, STOP = 25, END = 36;
 const GAP = 19, TRAVEL = 10.8 + GAP;
@@ -14,15 +14,15 @@ export async function make() {
   scene.environment = envFrom(renderer, 0x09070c, [[0xd8ccd8, 5, [-10, 12, 9], 9, 5], [PAL.alarm, 3, [13, -9, 8], 8, 7],
     [0xb08a70, 3, [2, 12, 8], 7, 3]]);
   scene.environmentIntensity = 0.8;
-  const { std } = surfaces(), r = rng(21);
+  const { paint } = surfaces(), r = rng(21);
   const inkImg = await img('assets/ui/stamp/undevil_stamp.png');
   const font = new FontFace('Grenze', 'url(/game/assets/fonts/GrenzeGotisch-Variable.ttf)', { weight: '100 900' });
   document.fonts.add(await font.load());
-  const iron = std([0.27, 0.265, 0.31], 0.22, { rust: 0.3 }), dark = std([0.14, 0.135, 0.17], 0.2, { rust: 0.35 });
-  const gateM = std([0.37, 0.36, 0.41], 0.5, { rust: 0.3 });
-  const brass = std([0.4, 0.28, 0.21], 0.4, { rust: 0.5, rustCol: [0.2, 0.08, 0.07] });
+  const iron = paint(0x514e60, 0.14, { stains: 5 }), dark = paint(0x2f2d3a, 0.08, { stains: 9 });
+  const gateM = paint(0x5d596b, 0.3, { stains: 5, metalness: 0.25 }), brass = paint(0x5e3f3a, 0.3);
+  const SOFT = new Map([[gateM, 0.3], [iron, 0.75], [brass, 0.55]]); // krata to temat, kabina, wskaźnik i szyb – tło
   const add = (g, geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z);
-    m.castShadow = m.receiveShadow = true; g.add(m); return m; };
+    m.castShadow = m.receiveShadow = true; m.userData.soft = SOFT.get(mat) ?? 0.9; g.add(m); return m; };
   const riv = new THREE.SphereGeometry(0.14, 14, 9);
 
   // --- kabina: słupy, nadproże, próg (wszystko poza kadrem 1:1)
@@ -43,15 +43,17 @@ export async function make() {
   const half = (R, d, mat, z) => { const s = new THREE.Shape(); s.absarc(0, 0, R, 0, Math.PI); s.closePath();
     return add(dial, new THREE.ExtrudeGeometry(s, { depth: d, bevelThickness: 0.06, bevelSize: 0.06, curveSegments: 48 }), mat, 0, 0, z); };
   half(3.25, 0.25, brass, -0.2); half(2.95, 0.05, dark, 0.12);
-  const face = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 2.9), new THREE.MeshStandardMaterial({ roughness: 0.6, transparent: true,
-    emissive: 0xffffff, emissiveIntensity: 0.35, map: ctex(canvas(1160, 580, (x, w, h) => {
-      x.beginPath(); x.arc(w / 2, h, 575, Math.PI, 0); x.closePath(); x.fillStyle = '#d8b5b5'; x.fill(); x.clip();
-      fibre(x, w, h, 0.4, 5, 2); x.fillStyle = '#1b1a1d'; x.strokeStyle = '#6e1719'; x.lineWidth = 6;
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 2.9), new THREE.MeshStandardMaterial({ roughness: 0.9, alphaTest: 0.5,
+    emissive: 0xffffff, emissiveIntensity: 0.1, map: ctex(canvas(1160, 580, (x, w, h) => {
+      x.beginPath(); x.arc(w / 2, h, 575, Math.PI, 0); x.closePath(); x.fillStyle = '#8d7276'; x.fill(); x.clip();
+      strokes(x, w, h, { n: 700, seed: 5, len: [80, 260], wid: [30, 80], turn: 1.6, vary: 0.2 });
+      x.fillStyle = '#1b1a1d'; x.strokeStyle = '#6e1719'; x.lineWidth = 10;
       x.beginPath(); x.arc(w / 2, h, 340, Math.PI, 0); x.stroke();
       x.font = '700 84px Grenze'; x.textAlign = 'center'; x.textBaseline = 'middle';
       NUM.forEach((n, i) => { const a = Math.PI * (1 - (i + 0.5) / 9); x.save(); x.translate(w / 2 + Math.cos(a) * 465, h - Math.sin(a) * 465);
         x.rotate(Math.PI / 2 - a); x.fillText(n, 0, 0); x.restore(); }); })) }));
   face.material.emissiveMap = face.material.map; face.position.set(0, 1.45, 0.27); dial.add(face);
+  face.userData.soft = 0.5;                 // wskaźnik rozmyty jak reszta tła, ale numery Kręgów jeszcze się czyta
   const needle = new THREE.Group(); needle.position.z = 0.42; dial.add(needle);
   const ns = new THREE.Shape([[-0.13, -0.2], [0.13, -0.2], [0.05, 2.1], [0, 2.5], [-0.05, 2.1]].map((p) => new THREE.Vector2(...p)));
   add(needle, new THREE.ExtrudeGeometry(ns, { depth: 0.06, bevelSize: 0.02, bevelThickness: 0.02 }),
@@ -64,8 +66,8 @@ export async function make() {
     for (let j = 0; j < 16; j++) for (let i = -1; i < 9; i++) { const q = r(), c = [104 + q * 34, 90 + q * 22, 104 + q * 26];
       if (r() < 0.16) { c[0] += 30; c[1] -= 30; c[2] -= 34; }
       x.fillStyle = `rgb(${c})`; x.fillRect(i * bw + (j % 2) * bw / 2 + 5, j * bh + 5, bw - 10 - r() * 5, bh - 10 - r() * 4); }
-    fibre(x, w, h, 0.9, 61, 2); }));
-  const brickM = new THREE.MeshStandardMaterial({ map: brick, bumpMap: brick, bumpScale: 9, roughness: 0.95 });
+    strokes(x, w, h, { n: 3600, seed: 61, len: [50, 170], wid: [14, 40], turn: 0.25, vary: 0.3 }); }));
+  const brickM = new THREE.MeshStandardMaterial({ map: brick, color: 0x8c8290, bumpMap: brick, bumpScale: 3, roughness: 0.95 });
   brick.repeat.set(1, 1);
   const wy = -5.4 - GAP / 2;
   const wall = add(shaft, new THREE.PlaneGeometry(24, 18), brickM, 0, wy, -0.35); wall.castShadow = false;

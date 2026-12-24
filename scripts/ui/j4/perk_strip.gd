@@ -3,7 +3,7 @@
 # ze slotu `reel_i`, to samo przyciemnienie, ścięte rogi, twardy cień `ink`, poświata `char_stone_glow_*`) – jeden dla
 # wszystkich poziomów; na nim duża ikona perka (przycięta do treści pliku, więc wielkość nie zależy od marginesów).
 # Dane: `set_items([{id, icon_id, name_key, desc_key, desc?, desc_args?, level?}])` – lista gotowa od rodzica (Piwnica
-# składa ją z perków Blizn w `Meta.perks_owned` i Kajdan w `run.years_state.shackles`; pusta lista → losowy zestaw
+# składa ją z perków biegu (`run.perks`) i Kajdan w `run.years_state.shackles`; pusta lista → losowy zestaw
 # demonstracyjny `demo_items()` – kolejność z hash(ziarno `Rng` + id)). Nic nie liczy.
 # Ruch (położenia całymi pikselami): wejście – płytki wjeżdżają od dołu po kolei; najechanie – płytka unosi się
 # o HOVER_LIFT i dostaje poświatę, nad nią krótka podpowiedź UiTip (sama nazwa). Szczegóły – papirus
@@ -334,12 +334,10 @@ func _unhandled_input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-## Losowy zestaw demonstracyjny (perki Blizn z danych; kolejność z ziarna życia – `_mix`).
+## Losowy zestaw demonstracyjny (perki z danych; kolejność z ziarna życia – `_mix`).
 static func demo_items(count := DEMO_COUNT) -> Array:
 	var perks: Array = []
 	for r: Resource in DB.all(&"perks"):
-		if StringName(str(r.get(&"status"))) == &"placeholder":
-			continue  # perk bez efektu (22.12.2026) – nie pokazujemy
 		if str(r.get(&"icon_id")) != "" and UiAssets.has(StringName(str(r.get(&"icon_id")))):
 			perks.append(perk_item(r))
 	_mix(perks)
@@ -361,16 +359,9 @@ static func _mix(arr: Array) -> void:
 ## Wpis paska z definicji perka (PerkDef) – opis z liczbami przez TextFmt (desc_args z danych).
 static func perk_item(def: Resource) -> Dictionary:
 	var key := str(def.get(&"desc_key"))
-	var pact := StringName(str(def.get(&"branch"))) == &"pact"
-	var price := ""
-	if pact:  # cena Paktu (klucz `_PRICE` obok nazwy) – liczby z desc_args definicji
-		var pk := str(def.get(&"name_key")).replace("_NAME", "_PRICE")
-		if TranslationServer.translate(pk) != pk:
-			price = TranslationServer.translate("UI_PERK_PRICE_FMT").format(
-				{"t": TextFmt.desc(pk, def.get(&"desc_args"), def)})
 	return {"id": str(def.get(&"id")), "icon_id": str(def.get(&"icon_id")), "name_key": str(def.get(&"name_key")),
-		"desc_key": key, "desc": TextFmt.desc(key, def.get(&"desc_args"), def), "kind": "pact" if pact else "perk",
-		"price": price, "level": 1, "max_level": 1}  # logika nie zna jeszcze poziomów perków – zawsze 1/1
+		"desc_key": key, "desc": TextFmt.desc(key, def.get(&"desc_args"), def), "kind": "perk", "price": "",
+		"level": 1, "max_level": 1}  # logika nie zna jeszcze poziomów perków – zawsze 1/1
 
 
 ## Wpis paska z Kajdan ze stanu (`run.years_state.shackles[]`).

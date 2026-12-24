@@ -5,8 +5,8 @@
 //   ids  – numer kawałka starej ilustracji w pikselu (bez wygładzania); jego ruch (macierz piksel → ilustracja)
 //          idzie do danych, więc w grze na odłamkach leży prawdziwa, ostra ilustracja.
 import * as THREE from 'three';
-import { W, H, rng, makeRenderer, accumulate, toPng, FOV, CAM_Z, VIEW_W, VIEW_H } from '../transitions/common.js';
-import { canvas, span, lerp } from '../transitions/office.js';
+import { W, H, rng, makeRenderer, accumulate, toPng, FOV, CAM_Z, VIEW_W, VIEW_H } from './kit.js';
+import { canvas, span, lerp } from './kit.js';
 
 export const FRAMES = 49;                 // 60 kl./s → 0,82 s
 const OPEN = 0.1, SHUT = 0.7;             // migawka (część klatki)

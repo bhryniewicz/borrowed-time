@@ -58,7 +58,7 @@ func test_continue_hidden_without_save() -> void:
 	GameAPI.enter_main_menu()
 	assert_false(Save.has_run(), "brak zapisu")
 	var m: MainMenuScreen = await _menu()
-	assert_eq(_names(m), ["NewLife", "ScarTree", "Settings", "Quit"] as Array[String], "bez zapisu – bez CONTINUE")
+	assert_eq(_names(m), ["NewLife", "ShareTrack", "Settings", "Quit"] as Array[String], "bez zapisu – bez CONTINUE")
 	var nl := m.get_node(^"Buttons/NewLife") as PlaqueButton
 	assert_true(nl.primary, "NEW LIFE wyróżniona, gdy nie ma zapisu")
 	assert_eq(nl.text, tr("UI_MENU_NEW_LIFE"))
@@ -73,7 +73,7 @@ func test_continue_shows_saved_life() -> void:
 	assert_true(Save.has_run(), "jest zapis")
 	var info := Save.run_info()
 	var m: MainMenuScreen = await _menu()
-	assert_eq(_names(m), ["Continue", "NewLife", "ScarTree", "Settings", "Quit"] as Array[String])
+	assert_eq(_names(m), ["Continue", "NewLife", "ShareTrack", "Settings", "Quit"] as Array[String])
 	var c := m.get_node(^"Buttons/Continue") as PlaqueButton
 	assert_true(c.visible and c.primary, "CONTINUE widoczne i wyróżnione")
 	assert_false((m.get_node(^"Buttons/NewLife") as PlaqueButton).primary, "NEW LIFE zwykła przy zapisie")
@@ -87,15 +87,15 @@ func test_continue_shows_saved_life() -> void:
 	assert_eq(c.sub, MainMenuScreen.save_line(info), "linia z nagłówka zapisu")
 
 
-## Runda 2: SCAR TREE z menu otwiera Drzewo, `< MENU` (`close_scar_tree`) wraca do menu głównego.
-func test_scar_tree_from_menu_and_back() -> void:
+## Kurs udziałów z menu; wstecz (`close_share_track`) wraca do menu głównego.
+func test_share_track_from_menu_and_back() -> void:
 	GameAPI.enter_main_menu()
 	var m: MainMenuScreen = await _menu()
-	var b := m.get_node(^"Buttons/ScarTree") as PlaqueButton
-	assert_true(b.visible and not b.disabled, "SCAR TREE aktywne w menu")
+	var b := m.get_node(^"Buttons/ShareTrack") as PlaqueButton
+	assert_true(b.visible and not b.disabled, "Kurs aktywny w menu")
 	b.pressed.emit()
-	assert_eq(String(GameAPI.between_screen), "scar_tree", "Drzewo Blizn otwarte")
-	GameAPI.decide({"id": "close_scar_tree"})
+	assert_eq(String(GameAPI.between_screen), "share_track", "Kurs otwarty")
+	GameAPI.decide({"id": "close_share_track"})
 	assert_eq(GameAPI.state, GameAPI.STATE_MENU, "powrót do menu głównego")
 	assert_true(GameAPI.main_menu_open, "menu główne otwarte")
 
@@ -108,14 +108,14 @@ func test_button_styles_and_key_focus() -> void:
 		MainMenuScreen.btn_style = style
 		MenuItemButton.by_keys = false
 		var m: MainMenuScreen = await _menu()
-		assert_eq(_names(m), ["NewLife", "ScarTree", "Settings", "Quit"] as Array[String], "wariant %d" % style)
+		assert_eq(_names(m), ["NewLife", "ShareTrack", "Settings", "Quit"] as Array[String], "wariant %d" % style)
 		var first := m.get_node(^"Buttons/NewLife") as MenuItemButton
 		assert_true(first.has_focus(), "fokus na pierwszej")
 		assert_false(first._hovered(), "bez klawiatury fokus nie świeci")
 		_key(KEY_DOWN)
 		assert_true(first.has_focus() and first._hovered(), "pierwsza strzałka tylko odsłania fokus")
 		_key(KEY_DOWN)
-		var second := m.get_node(^"Buttons/ScarTree") as MenuItemButton
+		var second := m.get_node(^"Buttons/ShareTrack") as MenuItemButton
 		assert_true(second._hovered() and not first._hovered(), "druga strzałka schodzi niżej")
 		m.queue_free()
 		await get_tree().process_frame

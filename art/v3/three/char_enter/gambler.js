@@ -1,8 +1,8 @@
 // HAZARDZISTA: talia wystrzeliwuje wachlarzem z prawego dołu, karty układają się na sobie i zasłaniają kadr (HIT – ostatnia
 // karta i kość), po czym podmuch zdmuchuje je w stronę kamery i nowa ilustracja zostaje pod spodem.
 import * as THREE from 'three';
-import { PAL, rng, envFrom } from '../transitions/common.js';
-import { canvas, ctex, fibre, smooth, outCubic } from '../transitions/office.js';
+import { PAL, rng, envFrom } from './kit.js';
+import { canvas, ctex, fibre, smooth, outCubic } from './kit.js';
 import { rig, V, CAM_Z, axis, swarm, span, lerp } from './aparat.js';
 
 const HIT = 23, CW = 3.3, CH = 4.7, FROM = V(9, -10, 7);

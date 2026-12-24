@@ -48,3 +48,28 @@ func test_headless_play_signals() -> void:
 	assert_signal_emitted(fx, "cast")
 	assert_signal_emitted(fx, "finished")
 	assert_false(fx.active())
+
+
+func test_each_skill_has_assets_name_and_length() -> void:
+	for id: StringName in ReelSkillFx.SHOWS:
+		var show: ReelSkillShow = ReelSkillFx.SHOWS[id].new()
+		assert_true(UiAssets.has_file(StringName("reel_sym_" + show.sym)), "symbol: %s" % id)
+		assert_ne(tr(show.name_key), show.name_key, "nazwa: %s" % id)
+		for t in show.tape_ids():
+			assert_true(UiAssets.has_file(t), String(t))
+		if id != &"storm":  # Burza liczy długość z planu uderzeń
+			assert_almost_eq(show.total(), 5.0, 0.01, "nowe umiejętności trwają 5 s: %s" % id)
+
+
+func test_alarm_lamps_pass_slowly() -> void:  # snop w obie strony: przejść na sekundę = kąt / PI
+	assert_lt(ReelSkillFx.SHOWS[&"overtime"].LAMP_TURN / PI, 3.0)
+
+
+func test_headless_play_by_option() -> void:
+	for id: StringName in ReelSkillFx.SHOWS:
+		var fx := ReelSkillFx.new()
+		add_child_autofree(fx)
+		watch_signals(fx)
+		var cells: Array[int] = [3, 4, 5]
+		assert_true(fx.play(null, cells, "", {"skill": id}))
+		assert_signal_emitted(fx, "finished")

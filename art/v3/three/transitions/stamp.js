@@ -2,7 +2,7 @@
 // okładka teczki przewija się nad drukiem (COVER = pełne zakrycie), po podmianie odwija się i odsłania nowy ekran.
 import * as THREE from 'three';
 import { PAL, rng, fbm, envFrom } from './common.js';
-import { rig, img, PAPER, formTex, paperMat, canvas, ctex, fibre, surfaces, boxGeo, SCREEN, mixCam, span, smooth, inOut, outCubic, lerp }
+import { rig, img, PAPER, formTex, paperMat, canvas, ctex, strokes, surfaces, boxGeo, SCREEN, mixCam, span, smooth, inOut, outCubic, lerp }
   from './office.js';
 
 const HIT = 10, COVER = 23, END = 36;
@@ -16,17 +16,17 @@ export async function make() {
   scene.environment = envFrom(renderer, 0x0a080c, [[0xe8d8d0, 5, [-9, 11, 10], 8, 5], [PAL.alarm, 2.6, [14, -8, 7], 7, 7],
     [0x8f86a8, 3, [10, 12, 4], 6, 4]]);
   scene.environmentIntensity = 0.4;
-  const { std } = surfaces(), r = rng(4);
+  const { paint } = surfaces(), r = rng(4);
   const [sheet, inkImg, kraft, deskImg, seal, doc] = await Promise.all(['assets/ui/level_select/level_order_sheet.png',
     'assets/ui/stamp/undevil_stamp.png', 'assets/ui/level_select/case/case_back.png',
-    'assets/sprites/v3/scar_tree/desk-bg.png', 'assets/ui/level_select/case/case_seal_1.png',
+    'art/v3/three/transitions/desk.png', 'assets/ui/level_select/case/case_seal_1.png',
     'assets/ui/level_select/case/case_doc.png'].map(img));
   const plane = (w, h, mat, x, y, z, rot = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
     m.position.set(x, y, z); m.rotation.z = rot; m.receiveShadow = true; scene.add(m); return m; };
 
-  // --- biurko: deski z gry + słoje
-  const dt = ctex(canvas(2048, 1152, (x, w, h) => { x.filter = 'brightness(1.5)'; x.drawImage(deskImg, 0, 0, w, h);
-    x.filter = 'none'; fibre(x, w, h, 0.9, 41, 9); }));
+  // --- biurko: deski z gry zamalowane szerokim pędzlem (bez słojów – ma być tłem, nie rekwizytem)
+  const dt = ctex(canvas(2048, 1152, (x, w, h) => { x.filter = 'brightness(1.35) blur(7px)'; x.drawImage(deskImg, 0, 0, w, h);
+    x.filter = 'none'; strokes(x, w, h, { n: 5200, seed: 41, len: [90, 330], wid: [16, 46], turn: 0.16, vary: 0.34 }); }));
   const desk = plane(96, 54, new THREE.MeshStandardMaterial({ map: dt, roughness: 0.8, metalness: 0,
     envMapIntensity: 0.25 }), 0, -4, -0.7);
   desk.castShadow = false;
@@ -35,19 +35,22 @@ export async function make() {
   const pw = PAPER.x1 - PAPER.x0, ph = PAPER.y1 - PAPER.y0, form = formTex(sheet);
   const formMat = paperMat(form, { alphaTest: 0.5, side: THREE.DoubleSide });
   const paper = plane(pw, ph, formMat, (PAPER.x0 + PAPER.x1) / 2, (PAPER.y0 + PAPER.y1) / 2, -0.03);
-  paper.castShadow = true;
+  paper.castShadow = true; paper.userData.soft = 0.1;
   for (const [x, y, a] of [[1.0, -0.6, 0.035], [-0.6, -1.0, -0.028]]) {  // druki pod spodem
-    const p = plane(pw, ph, formMat, x * 0.6 + 0.1, (PAPER.y0 + PAPER.y1) / 2 + y * 0.4, -0.12 - Math.abs(a), a); p.castShadow = true; }
+    const p = plane(pw, ph, formMat, x * 0.6 + 0.1, (PAPER.y0 + PAPER.y1) / 2 + y * 0.4, -0.12 - Math.abs(a), a);
+    p.castShadow = true; p.userData.soft = 0.3; }
 
   // --- teczka: tył (nieruchomy) i okładka zawijana na walec
   const fw = FOLD.x1 - FOLD.x0, fh = FOLD.y1 - FOLD.y0;
   const kraftCanvas = (extra) => canvas(1840, 1794, (x, w, h) => { x.drawImage(kraft, 14, 52, 334, 340, 0, 0, w, h);
-    x.globalCompositeOperation = 'multiply'; x.fillStyle = '#a08c84'; x.fillRect(0, 0, w, h);
-    x.globalCompositeOperation = 'source-over'; fibre(x, w, h, 0.28, 23, 3);
+    x.globalCompositeOperation = 'multiply'; x.fillStyle = '#8c7a80'; x.fillRect(0, 0, w, h);
+    x.globalCompositeOperation = 'source-over';
+    strokes(x, w, h, { n: 2600, seed: 23, len: [120, 380], wid: [20, 60], dir: 0.5, turn: 0.5, vary: 0.24, alpha: 0.34 });
     if (extra) extra(x, w, h); });
   const back = new THREE.Mesh(boxGeo(fw, fh, 0.12, 0.04), paperMat(ctex(kraftCanvas()), {}));
   back.material.map.repeat.set(1 / fw, 1 / fh); back.material.map.offset.set(0.5, 0.5);
   back.position.set((FOLD.x0 + FOLD.x1) / 2, (FOLD.y0 + FOLD.y1) / 2, -0.55); back.receiveShadow = back.castShadow = true;
+  back.userData.soft = 0.8;
   scene.add(back);
   const U = 1840 / fw, cx = (v) => (v - FOLD.x0) * U, cy = (v) => (FOLD.y1 - v) * U;
   const cover = ctex(kraftCanvas((x) => {
@@ -61,6 +64,10 @@ export async function make() {
     x.shadowColor = 'rgba(27,20,20,.8)'; x.shadowBlur = 14; x.shadowOffsetY = 8;
     x.drawImage(seal, 12, 14, 102, 98, 5.3 * U, 1.7 * U, 3.4 * U, 3.3 * U); x.restore();
   }));
+  // okładka maluje się jak tło, naklejka z odciskiem zostaje tematem
+  const coverSoft = ctex(canvas(920, 897, (x, w, h) => { x.fillStyle = '#c8c8c8'; x.fillRect(0, 0, w, h); x.scale(0.5, 0.5);
+    x.translate(cx(0.05), cy(-3.0)); x.filter = 'blur(5px)'; x.fillStyle = '#1c1c1c';
+    x.fillRect(-7.5 * U, -4.0 * U, 15 * U, 8 * U); x.fillRect(5.2 * U, 1.6 * U, 3.6 * U, 3.5 * U); }), false);
   const inside = ctex(kraftCanvas((x, w) => { x.save(); x.translate(w, 0); x.scale(-1, 1);
     x.shadowColor = 'rgba(27,20,20,.7)'; x.shadowBlur = 14; x.shadowOffsetY = 6;
     x.translate(cx(-1), cy(-2.4)); x.rotate(0.03); x.drawImage(doc, 12, 12, 160, 330, -5 * U, -8.6 * U, 9 * U, 17.2 * U);
@@ -69,6 +76,7 @@ export async function make() {
   const flat = cg.attributes.position.array.slice();
   const mOut = paperMat(cover, { side: THREE.FrontSide }), mIn = paperMat(inside, { side: THREE.BackSide });
   for (const m of [mOut, mIn]) { m.shadowSide = THREE.DoubleSide; const me = new THREE.Mesh(cg, m); me.castShadow = me.receiveShadow = true;
+    if (m === mOut) me.userData.softMap = coverSoft; else me.userData.soft = 0.6;
     me.position.z = 0.3; me.frustumCulled = false; scene.add(me); }
   function curl(c, R, phi) {                // c – linia zagięcia; na prawo od niej okładka jest przewinięta w lewo
     const p = cg.attributes.position, n = cg.attributes.normal, cs = Math.cos(phi), sn = Math.sin(phi);
@@ -100,11 +108,10 @@ export async function make() {
 
   // --- stempel: trzonek toczony (drewno bordo), żelazny kołnierz, podstawa, guma z tuszem
   const tool = new THREE.Group(); scene.add(tool);
-  const wood = std([0.3, 0.1, 0.09], [2, 0.6], { rust: 0.6, rustCol: [0.2, 0.05, 0.06], metalness: 0.05, bumpScale: 1.4 });
-  wood.roughness = 0.55;
-  const iron = std([0.34, 0.33, 0.42], 0.25, { rust: 0.35 }), dark = std([0.16, 0.155, 0.19], 0.25, { rust: 0.25 });
+  const wood = new THREE.MeshStandardMaterial({ color: 0x5c2020, roughness: 0.72, metalness: 0, envMapIntensity: 0.4 });
+  const iron = paint(0x4d4a5c, 0.09, { metalness: 0.3, roughness: 0.62 }), dark = paint(0x262430, 0.09, { stains: 3 });
   const part = (geo, mat, z) => { const m = new THREE.Mesh(geo, mat); m.position.z = z; m.castShadow = m.receiveShadow = true;
-    tool.add(m); return m; };
+    m.userData.soft = 0.22; tool.add(m); return m; };
   const rbox = (w, h, d, rad, bv) => { const s = new THREE.Shape(), a = w / 2 - rad, b = h / 2 - rad;
     s.absarc(a, b, rad, 0, Math.PI / 2); s.absarc(-a, b, rad, Math.PI / 2, Math.PI);
     s.absarc(-a, -b, rad, Math.PI, Math.PI * 1.5); s.absarc(a, -b, rad, Math.PI * 1.5, Math.PI * 2);
@@ -126,7 +133,7 @@ export async function make() {
   // --- krople tuszu
   const N = 90, drops = new THREE.InstancedMesh(new THREE.SphereGeometry(0.17, 10, 8), new THREE.MeshStandardMaterial({
     color: 0xb01414, roughness: 0.2, emissive: 0x500606 }), N);
-  drops.castShadow = true; drops.frustumCulled = false; scene.add(drops);
+  drops.castShadow = true; drops.frustumCulled = false; drops.userData.soft = 0.15; scene.add(drops);
   const dd = [...Array(N)].map(() => { const a = r() * Math.PI * 2, s = 10 + r() * 26;
     return { p: new THREE.Vector3(AT.x + Math.cos(a) * 4.8, AT.y + Math.sin(a) * 2.5, 0.2),
       v: new THREE.Vector3(Math.cos(a) * s, Math.sin(a) * s, 6 + r() * 24), s: 0.35 + Math.pow(r(), 2) * 1.5 }; });

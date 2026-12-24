@@ -1,10 +1,10 @@
 # Ustawienia (23.12.2026, autor: „tak jak główne menu – nie batony, tylko teksty”). Otwierane z ekranu startowego
 # i z menu pauzy (`show_screen settings`, grupa `main`); Esc / okrągły „wróć” zamyka (router).
-# Wygląd jak menu główne i pauza: na środku sztandar SETTINGS (ScreenBannerCenter), pod nim rząd zakładek (SettingsTab –
+# Wygląd jak menu główne i pauza: na środku mniejszy sztandar SETTINGS, pod nim rząd zakładek (SettingsTab –
 # same napisy) i wiersze tekstu (SettingsRow), bez okna i tabliczek. Kroje: Grenze Gotisch + Silkscreen PL.
 # Tło: z menu głównego – to samo biuro (MenuBackdrop) przyciemnione; z pauzy – przyciemniona gra (menu pauzy
 # pod spodem chowa na ten czas swoje napisy).
-#   AUDIO    – suwaki MASTER / MUSIC / EFFECTS / CLOCK,
+#   AUDIO    – suwaki MASTER / MUSIC / EFFECTS / CLOCK (SettingsSlider),
 #   VIDEO    – FULLSCREEN, WINDOW SIZE (tylko w oknie), VSYNC, INTEGER SCALE, REDUCE MOTION, SCREEN SHAKE; krew
 #              zawsze pełna (D270 – bez ustawienia),
 #   CONTROLS – LANGUAGE i klawisze (tylko odczyt),
@@ -24,16 +24,22 @@ const KEYS: Array = [["ESC", "UI_KEY_ESC"], ["F11", "UI_KEY_F11"], ["UI_KEYCAP_L
 	["UI_KEYCAP_RMB", "UI_KEY_RMB"], ["ENTER", "UI_KEY_CONFIRM"], ["< >", "UI_KEY_ARROWS"]]
 
 const DESIGN := ScreenFit.DESIGN
-const BANNER_Y := 26.0
-const TABS_Y := 222.0
+# Pion: sztandar + zakładki + treść (LIST_H) razem na środku ekranu; miejsce wspólne dla wszystkich zakładek, żeby
+# nagłówek nie skakał przy przełączaniu.
+const BANNER_Y := 205.0
+const TABS_Y := 334.0
 const TAB_GAP := 26
-const BODY_Y := 336.0
+const BODY_Y := 430.0
+const LIST_H := SettingsRow.H * 6.0  # najdłuższa zakładka (OBRAZ)
+const AUDIO_TOP := 12.0
+const AUDIO_STEP := 108.0  # cztery suwaki rozstawione na wysokość LIST_H
 const HINT_GAP := 16.0
 const KEY_H := 50.0
 const KEY_PX := 32
 const CREDIT_TITLE_PX := 40
-const CREDITS_H := 540.0
-const BACK_Y := 906.0
+const CREDITS_H := 510.0
+## Okrągły „wróć” w lewym dolnym rogu ekranu – to samo miejsce co na Kursie udziałów.
+const BACK_AT := Vector2(44, 964)
 const FOOT_Y := 1022.0
 ## Dociemnienie gry ponad to, które daje menu pauzy pod spodem.
 const PAUSE_DIM := 0.4
@@ -78,7 +84,7 @@ func _ready() -> void:
 	_plate.size = DESIGN
 	_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_plate)
-	_banner = ScreenBannerCenter.attach_center(_plate, "UI_SETTINGS_TITLE")
+	_banner = ScreenBannerCenter.attach_center(_plate, "UI_SETTINGS_TITLE", ScreenBannerCenter.SMALL)
 	_tabs_row = UiBits.hbox(TAB_GAP)
 	_tabs_row.name = "Tabs"
 	_tabs_row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -89,10 +95,9 @@ func _ready() -> void:
 	_body.name = "Body"
 	_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_body.position = Vector2(roundf((DESIGN.x - SettingsRow.W) * 0.5), BODY_Y)
-	_body.size = Vector2(SettingsRow.W, BACK_Y - BODY_Y)
+	_body.size = Vector2(SettingsRow.W, CREDITS_H)
 	_plate.add_child(_body)
 	_back = ArrowButton.back()
-	_back.position = Vector2(roundf((DESIGN.x - _back.diameter()) * 0.5), BACK_Y)
 	_back.pressed.connect(_close)
 	_plate.add_child(_back)
 	_rebuild()
@@ -251,8 +256,8 @@ static func _label_key(key: StringName) -> String:
 
 func _build_audio() -> float:
 	for i in VOLUMES.size():
-		_body.add_child(_row(SettingsRow.Kind.SLIDER, VOLUMES[i], i * SettingsRow.H))
-	return VOLUMES.size() * SettingsRow.H
+		_body.add_child(_row(SettingsRow.Kind.SLIDER, VOLUMES[i], AUDIO_TOP + i * AUDIO_STEP))
+	return LIST_H
 
 
 func _build_video() -> float:
@@ -336,6 +341,12 @@ static func _print(t: String, px: int, col: Color) -> Label:
 	return l
 
 
+## Miejsce „wróć” w układzie płyty 1920×1080 – przy rogu ekranu także na szerszym / wyższym (aspect expand).
+static func back_at(screen: Vector2) -> Vector2:
+	var out := (screen - DESIGN) * 0.5
+	return Vector2(BACK_AT.x - out.x, BACK_AT.y + out.y).round()
+
+
 # --- ruch i wejście -----------------------------------------------------------------------------------------------
 
 func _input(event: InputEvent) -> void:
@@ -371,5 +382,6 @@ func _place() -> void:
 	_dim.color.a = _dim_a * e
 	_plate.position = ((size - DESIGN) * 0.5).floor() - Vector2(0, drop)
 	_plate.modulate.a = e
+	_back.position = back_at(size)
 	_banner.position = Vector2(roundf((DESIGN.x - _banner.size.x) * 0.5), BANNER_Y)
 	_body.modulate.a = _tab_t

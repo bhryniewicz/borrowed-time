@@ -1,6 +1,6 @@
 extends GutTest
 # M11 §12: CharacterSystem – plus/minus przez EffectSystem (zrodlo character:<id>), Maszyna startowa, kolejnosc
-# postac → perki → Pakty, walidator 1 plus + 1 minus (H2, D22, D22b).
+# postac → perki, walidator 1 plus + 1 minus (H2, D22, D22b).
 
 const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
 
@@ -157,9 +157,8 @@ func test_validator_one_boon_one_bane() -> void:
 
 
 func test_order_character_before_perks() -> void:
-	Meta.perks_owned = [&"sand_reserve"] as Array[StringName]
 	var rec := EventRecorder.new(["effect_added"])
-	_start(&"gambler")
+	GameAPI.start_life({"seed": 5, "character": &"gambler", "perks": ["sand_reserve"]})
 	rec.stop()
 	var srcs: Array = rec.events.map(func(e: Dictionary) -> String: return str(e["p"]["source"]))
 	var ic := srcs.find("character:gambler")

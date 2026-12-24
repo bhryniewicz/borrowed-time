@@ -6,11 +6,11 @@ render_mode unshaded;
 uniform vec4 c_glow : source_color;
 uniform vec4 c_shine : source_color;
 varying vec4 k;
-varying vec2 v;
+varying vec2 at_px;
 
 void vertex() {
 	k = COLOR;
-	v = VERTEX;
+	at_px = VERTEX;
 }
 
 void fragment() {
@@ -18,7 +18,7 @@ void fragment() {
 	if (k.g > 0.5) {
 		COLOR = vec4(c_glow.rgb, t.a * k.a);
 	} else {
-		vec2 q = floor(v / 3.0) * 3.0;
+		vec2 q = floor(at_px / 3.0) * 3.0;
 		float d = (q.x + q.y * 0.55 - mix(-60.0, 300.0, k.r)) / 17.0;
 		float g = dot(t.rgb, vec3(0.299, 0.587, 0.114));
 		vec3 c = mix(t.rgb, vec3(g) * c_shine.rgb, 0.45) * 1.45 + c_glow.rgb * 0.10;

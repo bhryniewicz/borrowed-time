@@ -14,12 +14,14 @@
 # Klawiatura / pad (← → / A D, Enter) zostają. Sygnały
 # `character_previewed` i `confirm_fx_started` to haki na dźwięk.
 # UI tylko czyta snapshot (`characters[]`, `class_power` {effect, max, chance, mult}) i woła
-# `choose_character {character}` → teczki Kręgów (enabled / why_disabled z available_actions).
+# `choose_character {character}` → od razu życie (enabled / why_disabled z available_actions). Zatwierdzenie zakrywa
+# przejście SceneTransition3D (rodzaj daje LevelEnterFlow.passage_kind): decyzja pada pod zakrytym ekranem, a
+# odsłania się to, co przepływ pokaże dalej.
 class_name CharacterSelectScreen
 extends Control
 
 signal character_previewed(id: String)  # wybrano kamień (podgląd) – dźwięk postaci
-signal confirm_fx_started(id: String)  # ruszyła zasłona po „play life” – dźwięk zatwierdzenia
+signal confirm_fx_started(id: String)  # ruszyło przejście po „play life”
 
 const MARGIN := 32
 const INFO_POS := Vector2(32, 222)
@@ -42,7 +44,8 @@ var _stones: CharStoneRow
 var _tip: PanelContainer  # podpowiedź zablokowanej postaci
 var _begin_btn: ArrowButton
 var _panel_fx: CharEnterPanel
-var _curtain: CharEnterCurtain
+var _passage: SceneTransition3D
+var _passage_kind: StringName
 var _keep: Array[Resource] = []
 var _warm: PackedStringArray = []  # ilustracje wczytywane w tle – pierwsza zmiana postaci bez zacięcia
 
@@ -76,6 +79,7 @@ func _ready() -> void:
 	_fill()
 	_enter()
 	_warm_up()
+	_arm_passage()
 	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
 
@@ -129,7 +133,7 @@ func _process(_delta: float) -> void:
 ## Wybiera postać `i` (klik w kamień, klawiatura). `dir` – strona ruchu: 1 następna, -1 poprzednia, 0 – z położenia
 ## kamieni. Zablokowana – bez zmiany, tylko podpowiedź nad kamieniem.
 func pick(i: int, dir := 0) -> void:
-	if i < 0 or i >= _chars.size() or _curtain != null:
+	if i < 0 or i >= _chars.size() or _passage.active():
 		return
 	if not _unlocked(i):
 		_show_tip(i)
@@ -246,31 +250,28 @@ func _can_begin(id: String) -> bool:
 	return _unlocked(_sel) and bool(CharBits.action(&"choose_character", "character", id).get("enabled", false))
 
 
-## Zatwierdzenie postaci; z CharEnterFx.confirm_fx najpierw zasłona w motywie postaci, decyzja po jej zamknięciu.
+## Zatwierdzenie postaci; z CharEnterFx.confirm_fx pod przejściem (stempel / winda) – decyzja, gdy ekran jest zakryty.
 func _begin() -> void:
 	var id := str(_cur().get("id", ""))
-	if _curtain != null or not _can_begin(id):
+	if _passage.active() or not _can_begin(id):
 		return
 	if not CharEnterFx.confirm_fx:
 		_decide_begin(id)
 		return
 	_begin_btn.close_tip()
-	_curtain = CharEnterCurtain.new()
-	add_child(_curtain)
-	_curtain.finished.connect(_on_curtain_closed.bind(id))
-	if not Settings.reduce_motion:
-		_art.push_in(CharEnterCurtain.DUR_S)
-	_curtain.play(id)
 	confirm_fx_started.emit(id)
+	_passage.play(_passage_kind, _on_covered.bind(id))
 
 
-## Bez przejścia dalej (akcja niedostępna / odrzucona) – zasłona znika i można wybierać dalej.
-func _on_curtain_closed(id: String) -> void:
-	if _can_begin(id) and _decide_begin(id):
-		return
-	_curtain.queue_free()
-	_curtain = null
-	_art.reset_push()
+## Akcja niedostępna / odrzucona – przejście odsłania z powrotem ten ekran i można wybierać dalej.
+func _on_covered(id: String) -> void:
+	if not (_can_begin(id) and _decide_begin(id)):
+		_arm_passage()
+
+
+func _arm_passage() -> void:
+	_passage_kind = LevelEnterFlow.passage_kind()
+	_passage = SceneTransition3D.arm(self, _passage_kind)
 
 
 func _decide_begin(id: String) -> bool:
@@ -279,11 +280,6 @@ func _decide_begin(id: String) -> bool:
 
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or event.is_echo() or not event.is_pressed():
-		return
-	if _curtain != null:  # zasłona: dowolny klawisz albo przycisk pomija
-		if event is InputEventKey or event is InputEventJoypadButton:
-			_curtain.skip()
-			get_viewport().set_input_as_handled()
 		return
 	var k := event as InputEventKey
 	if k != null:

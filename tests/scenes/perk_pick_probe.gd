@@ -21,7 +21,7 @@ const SAMPLE := {
 const SETS := {
 	"mix": [["quick_recruit", 0, 3], ["sand_reserve", 1, 3], ["third_hand", 0, 1]],
 	"upgrades": [["sand_reserve", 1, 3], ["mercy_ledger", 2, 3], ["prayer_bones", 1, 2]],
-	"long": [["turned_glass", 0, 3], ["masters_workshop", 0, 2], ["one_more_chance", 0, 1]],
+	"long": [["turned_glass", 0, 3], ["borrowed_minute", 0, 2], ["one_more_chance", 0, 1]],
 }
 
 const ALL_S := 1.0

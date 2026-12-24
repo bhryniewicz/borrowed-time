@@ -10,7 +10,7 @@ Wyjście:
   assets/sprites/v3/credit_hour/credit-hour-nail.png – gwóźdź, na którym wisi kwit,
   assets/sprites/v3/credit_hour/credit-hour-quill.png – pióro, którym podpisuje się wniosek,
   druki – papier, pasek i oderwane brzegi jak zlecenia poziomów (gen_char_forms.sheet):
-  assets/ui/form/form_credit.png  880×892 – wniosek N-1: kreski rubryk, przerywane pola podpisu i pieczątki,
+  assets/ui/form/form_credit.png  880×892 – wniosek N-1: kreski rubryk, przerywane pole stempla,
   assets/sprites/v3/credit_hour/credit-hour-offer.png 144×162 + -halo.png – kwit bez nadruku (przycisk oferty w Piwnicy)
                                                     i poświata najechania (HALO px z każdej strony),
 Teksty rysuje gra (UI, tokeny `Pal`).
@@ -398,11 +398,10 @@ def sprites():
 # --------------------------------------------------------------- druki (px = scripts/ui/credit_hour_form.gd, _offer.gd)
 
 FORM_W, FORM_H = 880, 892
-RULES = (118, 276, 636)  # pod tytułem, nad warunkami, nad podpisem i pieczątką
-FIELDS = (152, 190)  # linijki: pracownik, powód
+RULES = (132, 290, 650)  # pod tytułem, nad karami, nad polem stempla (autor 24.12.2026: tytuł dalej od paska)
+FIELDS = (166, 204)  # linijki: pracownik, powód
 BAND = (30, 56)  # bordowy pasek = CreditHourForm.HEAD; 8 px niżej (autor 24.12.2026)
-SIGN = (36, 676, 484, 836)  # przerywane pole podpisu (linia 34 px nad dołem)
-SEAL = (550, 676, 850, 836)  # przerywane pole pieczątki
+SEAL = (36, 684, 850, 840)  # jedyne pole na dole: stempel (autor 24.12.2026: bez podpisu)
 OFFER = (144, 162)
 NAIL = (72, 20)  # dziurka po gwoździu = CreditHourOffer.PIVOT
 
@@ -417,9 +416,7 @@ def form():
             cf.rule(d, y, x0, x1)
         for y in FIELDS:
             d.line([(x0, y), (x1, y)], fill=wf.RULE + (220,), width=1)
-        for box in (SIGN, SEAL):
-            wf.Form._dashes(d, *box)
-        d.rectangle([SIGN[0] + 24, SIGN[3] - 34, SIGN[2] - 24, SIGN[3] - 33], fill=wf.PRINT + (225,))
+        wf.Form._dashes(d, *SEAL)
 
     img = cf.sheet(FORM_W, FORM_H, 173, draw, band=BAND, wear=0.26)
     img.save(ROOT / "assets/ui/form/form_credit.png", optimize=True)

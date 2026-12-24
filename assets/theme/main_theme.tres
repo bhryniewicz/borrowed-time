@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=260 format=3]
+[gd_resource type="Theme" load_steps=258 format=3]
 
 ; GENEROWANY przez art/theme/gen_theme.py – nie edytuj ręcznie. Kolory = tokeny (art/palette.json).
 
@@ -41,7 +41,6 @@
 [ext_resource type="Texture2D" path="res://assets/theme/9p_meter_fill_sand.png" id="t_meter_fill_sand"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_meter_fill_blood.png" id="t_meter_fill_blood"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_meter_fill_grace.png" id="t_meter_fill_grace"]
-[ext_resource type="Texture2D" path="res://assets/theme/9p_plaque_bone.png" id="t_plaque_bone"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_pull.png" id="t_pull"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_wave.png" id="t_wave"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_val_innocent.png" id="t_val_innocent"]
@@ -523,19 +522,6 @@ texture_margin_left = 0.0
 texture_margin_top = 0.0
 texture_margin_right = 0.0
 texture_margin_bottom = 2.0
-
-[sub_resource type="StyleBoxTexture" id="sb_badge"]
-content_margin_left = 16.0
-content_margin_top = 8.0
-content_margin_right = 16.0
-content_margin_bottom = 8.0
-texture = ExtResource("t_plaque_bone")
-texture_margin_left = 4.0
-texture_margin_top = 4.0
-texture_margin_right = 8.0
-texture_margin_bottom = 8.0
-expand_margin_right = 4.0
-expand_margin_bottom = 4.0
 
 [sub_resource type="StyleBoxTexture" id="sb_pull"]
 content_margin_left = 9.0
@@ -1760,10 +1746,6 @@ LabelSpeechWho/base_type = &"Label"
 LabelSpeechWho/colors/font_color = Color(0.67451, 0.0901961, 0.0901961, 1)
 LabelSpeechWho/font_sizes/font_size = 16
 LabelSpeechWho/fonts/font = ExtResource("f_s16")
-LabelBadge/base_type = &"Label"
-LabelBadge/colors/font_color = Color(0.105882, 0.101961, 0.113725, 1)
-LabelBadge/font_sizes/font_size = 24
-LabelBadge/fonts/font = ExtResource("f_s24")
 LabelAlarm/base_type = &"Label"
 LabelAlarm/colors/font_color = Color(0.937255, 0.101961, 0.101961, 1)
 LabelAlarm/font_sizes/font_size = 16
@@ -1780,8 +1762,6 @@ PanelFrame/base_type = &"Panel"
 PanelFrame/styles/panel = SubResource("sb_frame")
 PanelField/base_type = &"Panel"
 PanelField/styles/panel = SubResource("sb_field")
-PausedBadge/base_type = &"PanelContainer"
-PausedBadge/styles/panel = SubResource("sb_badge")
 PanelFrameAlarm/base_type = &"Panel"
 PanelFrameAlarm/styles/panel = SubResource("sb_frame_alarm")
 PipeH/base_type = &"Panel"

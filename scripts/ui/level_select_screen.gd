@@ -8,7 +8,7 @@
 # Na dole opcjonalny pasek wznowienia przerwanej gry (`resume_pressed`; z klawiatury strzałką w dół z drugiego rzędu).
 # Reguły (co otwarte, zamknięte, zrobione) i liczby daje logika – `snapshot().levels` (LevelEnterFlow.levels()); ekran
 # tylko pokazuje. Wybór druku wysyła `chosen` raz i blokuje wejście, dopóki przepływ (LevelEnterFlow:
-# pieczątka → begin_life) nie zdejmie ekranu albo nie zawoła `release()`.
+# pieczątka → choose_level) nie zdejmie ekranu albo nie zawoła `release()`.
 # Druk odblokowany, a jeszcze niewidziany (LevelEnterFlow.take_unseen), wypełnia się raz: kłódka, malowanie, maszyna do
 # pisania (LevelOrderReveal); klik albo `ui_accept` w trakcie pomija animację i nic nie wybiera.
 # Przejście: teczki gasną, mini art wchodzi z lekkiego zbliżenia, druki wsuwają się od dołu po kolei (STEP_S);

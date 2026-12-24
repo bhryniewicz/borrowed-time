@@ -231,19 +231,6 @@
       "source": "art/src/theme_9p_plaque.json"
     },
     {
-      "id": "theme_9p_plaque_bone",
-      "file": "assets/theme/9p_plaque_bone.png",
-      "size": [
-        16,
-        16
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/src/theme_9p_plaque_bone.json"
-    },
-    {
       "id": "theme_9p_stripes_pause",
       "file": "assets/theme/9p_stripes_pause.png",
       "size": [
@@ -1108,7 +1095,7 @@
     },
     {
       "id": "reel_sym_controller",
-      "file": "assets/ui/reels/sym_controller_1.png",
+      "file": "assets/ui/reels/sym_controller_2.png",
       "size": [
         84,
         84
@@ -1121,7 +1108,7 @@
       "display_scale": 1,
       "filter": "linear",
       "accent": "blood",
-      "note": "automat 3×3: Wizyta kontrolera (jeden na siatce → wybór rozporządzenia, ControllerVisit). TYMCZASOWO propozycja 1 z 2 (sym_controller_1 / _2) – wybiera autor"
+      "note": "automat 3×3: Wizyta kontrolera (jeden na siatce → wybór rozporządzenia, ControllerVisit). Kontroler w meloniku – wybór autora 24.12.2026; mapa art/v3/three/pixel_maps/controller_2.txt"
     },
     {
       "id": "reel_sym_bolt",
@@ -2346,15 +2333,15 @@
       "id": "icon_kill",
       "file": "assets/sprites/v3/resources/killSkull.png",
       "size": [
-        80,
-        80
+        46,
+        50
       ],
       "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "ok",
-      "source": "art/v3/gen_symbols_pixel.py --zabojstwo (23.12.2026; poprzednia: art/v3/src/icons_piksel/icon_kill_stara.png)",
-      "display_scale": 0.375,
+      "source": "art/v3/gen_symbols_pixel.py --zabojstwo (24.12.2026, czaszka z bębna automatu: reel_sym_skull)",
+      "display_scale": 0.652,
       "filter": "linear",
       "small": "icon_kill_s",
       "_old_size": [
@@ -2374,7 +2361,7 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "ok",
-      "source": "art/v3/gen_symbols_pixel.py --zabojstwo (23.12.2026, 12×12 komórek)",
+      "source": "art/v3/gen_symbols_pixel.py --zabojstwo (24.12.2026, czaszka z bębna automatu na 12×12 komórek)",
       "note": "mały kadr (< 40 px): dymek łupu; wybiera UiAssets po polu small wpisu icon_kill"
     },
     {
@@ -3351,26 +3338,6 @@
       "source": "22.12.2026: art/v3/machine_icons.py (siatka 42 ×3, paleta); poprzednia ikona = assets/sprites/v6_3/machines/idle/trap-glass-path.png"
     },
     {
-      "id": "icon_perk_root",
-      "file": "assets/sprites/scar_tree/icons/icon_perk_root.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-root.png",
-      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
-      "display_scale": 0.5156,
-      "_old_size": [
-        26,
-        26
-      ]
-    },
-    {
       "id": "icon_perk_sand_reserve",
       "file": "assets/sprites/scar_tree/icons/icon_perk_sand_reserve.png",
       "size": [
@@ -3531,66 +3498,6 @@
       ]
     },
     {
-      "id": "icon_perk_torn_corner",
-      "file": "assets/sprites/scar_tree/icons/icon_perk_torn_corner.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-d2.png",
-      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
-      "display_scale": 0.4219,
-      "_old_size": [
-        26,
-        26
-      ]
-    },
-    {
-      "id": "icon_perk_remembered_drawing",
-      "file": "assets/sprites/scar_tree/icons/icon_perk_remembered_drawing.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-d3.png",
-      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
-      "display_scale": 0.5156,
-      "_old_size": [
-        26,
-        26
-      ]
-    },
-    {
-      "id": "icon_perk_cheaper_ink",
-      "file": "assets/sprites/scar_tree/icons/icon_perk_cheaper_ink.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-d4.png",
-      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
-      "display_scale": 0.4219,
-      "_old_size": [
-        26,
-        26
-      ]
-    },
-    {
       "id": "icon_perk_longer_queue",
       "file": "assets/sprites/scar_tree/icons/icon_perk_longer_queue.png",
       "size": [
@@ -3731,86 +3638,6 @@
       ]
     },
     {
-      "id": "icon_perk_cheap_envelopes",
-      "file": "assets/sprites/scar_tree/icons/icon_perk_cheap_envelopes.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-g1.png",
-      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "nearest",
-      "display_scale": 0.4219,
-      "_old_size": [
-        26,
-        26
-      ]
-    },
-    {
-      "id": "icon_perk_deeper_pockets",
-      "file": "assets/sprites/scar_tree/icons/icon_perk_deeper_pockets.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-g2.png",
-      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "nearest",
-      "display_scale": 0.4219,
-      "_old_size": [
-        26,
-        26
-      ]
-    },
-    {
-      "id": "icon_perk_free_reroll",
-      "file": "assets/sprites/scar_tree/icons/icon_perk_free_reroll.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-g3.png",
-      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "nearest",
-      "display_scale": 0.5156,
-      "_old_size": [
-        26,
-        26
-      ]
-    },
-    {
-      "id": "icon_perk_wax_seal",
-      "file": "assets/sprites/scar_tree/icons/icon_perk_wax_seal.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-g4.png",
-      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "linear",
-      "display_scale": 0.4219,
-      "_old_size": [
-        26,
-        26
-      ]
-    },
-    {
       "id": "icon_perk_clockwork_heart",
       "file": "assets/sprites/scar_tree/icons/icon_perk_clockwork_heart.png",
       "size": [
@@ -3822,46 +3649,6 @@
       "category": "Drzewka",
       "status": "ok",
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-jHM.png",
-      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "nearest",
-      "display_scale": 0.6563,
-      "_old_size": [
-        26,
-        26
-      ]
-    },
-    {
-      "id": "icon_perk_masters_workshop",
-      "file": "assets/sprites/scar_tree/icons/icon_perk_masters_workshop.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-jMD.png",
-      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "nearest",
-      "display_scale": 0.6563,
-      "_old_size": [
-        26,
-        26
-      ]
-    },
-    {
-      "id": "icon_perk_chapel_key",
-      "file": "assets/sprites/scar_tree/icons/icon_perk_chapel_key.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-jDV.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "nearest",
       "display_scale": 0.6563,
@@ -3891,66 +3678,6 @@
       ]
     },
     {
-      "id": "icon_perk_pact_of_hours",
-      "file": "assets/sprites/scar_tree/icons/icon_perk_pact_of_hours.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-pH.png",
-      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "nearest",
-      "display_scale": 0.75,
-      "_old_size": [
-        26,
-        26
-      ]
-    },
-    {
-      "id": "icon_perk_pact_of_flesh",
-      "file": "assets/sprites/scar_tree/icons/icon_perk_pact_of_flesh.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-pF.png",
-      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "nearest",
-      "display_scale": 0.75,
-      "_old_size": [
-        26,
-        26
-      ]
-    },
-    {
-      "id": "icon_perk_pact_of_the_flock",
-      "file": "assets/sprites/scar_tree/icons/icon_perk_pact_of_the_flock.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-pG.png",
-      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
-      "filter": "nearest",
-      "display_scale": 0.75,
-      "_old_size": [
-        26,
-        26
-      ]
-    },
-    {
       "id": "icon_perk_one_more_chance",
       "file": "assets/sprites/scar_tree/icons/icon_perk_one_more_chance.png",
       "size": [
@@ -3969,22 +3696,6 @@
         26,
         26
       ]
-    },
-    {
-      "id": "scar_tree_bg",
-      "file": "assets/sprites/scar_tree/scar_tree_bg_v3.png",
-      "size": [
-        1080,
-        1050
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "art/scar_tree/gen_scar_tree_bg_v3.py (wzorzec v3 ScreenScarTree: filtr #hide + emblematy Perks/hi/scar-emb*.png)",
-      "note": "E8: świat drzewa 2160×2100 (plik w ½ rozdzielczości): skóra v3, 6 emblematów gałęzi (krycie .13), ciemny pierścień r 1164; pierścienie przerywane, podziałkę i winietę rysuje ekran",
-      "display_scale": 2.0,
-      "filter": "linear"
     },
     {
       "id": "life_summary_bg",
@@ -4780,253 +4491,6 @@
       "filter": "linear"
     },
     {
-      "id": "scar_tree_carve_flash_diamond17",
-      "file": "assets/anim/scar_tree/scar_tree_carve_flash_diamond17.png",
-      "category": "Animacje",
-      "size": [
-        128,
-        128
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        2,
-        3,
-        2,
-        2
-      ],
-      "hit_frame": 0,
-      "gore": "none",
-      "spriteframes": "assets/anim/scar_tree/scar_tree.tres",
-      "animations": [
-        "carve_flash_diamond17"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/scar_tree/scar_tree_carve_flash_diamond17.png",
-      "filter": "linear"
-    },
-    {
-      "id": "scar_tree_carve_flash_disc12",
-      "file": "assets/anim/scar_tree/scar_tree_carve_flash_disc12.png",
-      "category": "Animacje",
-      "size": [
-        128,
-        128
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        2,
-        3,
-        2,
-        2
-      ],
-      "hit_frame": 0,
-      "gore": "none",
-      "spriteframes": "assets/anim/scar_tree/scar_tree.tres",
-      "animations": [
-        "carve_flash_disc12"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/scar_tree/scar_tree_carve_flash_disc12.png",
-      "filter": "linear"
-    },
-    {
-      "id": "scar_tree_carve_flash_disc14",
-      "file": "assets/anim/scar_tree/scar_tree_carve_flash_disc14.png",
-      "category": "Animacje",
-      "size": [
-        128,
-        128
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        2,
-        3,
-        2,
-        2
-      ],
-      "hit_frame": 0,
-      "gore": "none",
-      "spriteframes": "assets/anim/scar_tree/scar_tree.tres",
-      "animations": [
-        "carve_flash_disc14"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/scar_tree/scar_tree_carve_flash_disc14.png",
-      "filter": "linear"
-    },
-    {
-      "id": "scar_tree_carve_flash_oct14",
-      "file": "assets/anim/scar_tree/scar_tree_carve_flash_oct14.png",
-      "category": "Animacje",
-      "size": [
-        128,
-        128
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        2,
-        3,
-        2,
-        2
-      ],
-      "hit_frame": 0,
-      "gore": "none",
-      "spriteframes": "assets/anim/scar_tree/scar_tree.tres",
-      "animations": [
-        "carve_flash_oct14"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/scar_tree/scar_tree_carve_flash_oct14.png",
-      "filter": "linear"
-    },
-    {
-      "id": "scar_tree_carve_flash_oct16",
-      "file": "assets/anim/scar_tree/scar_tree_carve_flash_oct16.png",
-      "category": "Animacje",
-      "size": [
-        128,
-        128
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        2,
-        3,
-        2,
-        2
-      ],
-      "hit_frame": 0,
-      "gore": "none",
-      "spriteframes": "assets/anim/scar_tree/scar_tree.tres",
-      "animations": [
-        "carve_flash_oct16"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/scar_tree/scar_tree_carve_flash_oct16.png",
-      "filter": "linear"
-    },
-    {
-      "id": "scar_tree_carve_flash_oct19",
-      "file": "assets/anim/scar_tree/scar_tree_carve_flash_oct19.png",
-      "category": "Animacje",
-      "size": [
-        128,
-        128
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        2,
-        3,
-        2,
-        2
-      ],
-      "hit_frame": 0,
-      "gore": "none",
-      "spriteframes": "assets/anim/scar_tree/scar_tree.tres",
-      "animations": [
-        "carve_flash_oct19"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/scar_tree/scar_tree_carve_flash_oct19.png",
-      "filter": "linear"
-    },
-    {
-      "id": "scar_tree_carve",
-      "file": "assets/anim/scar_tree/scar_tree_carve.png",
-      "category": "Animacje",
-      "size": [
-        128,
-        128
-      ],
-      "frames": 6,
-      "fps": 40,
-      "loop": false,
-      "durations": [
-        4,
-        3,
-        3,
-        3,
-        3,
-        4
-      ],
-      "hit_frame": 5,
-      "gore": "none",
-      "spriteframes": "assets/anim/scar_tree/scar_tree.tres",
-      "animations": [
-        "carve"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/scar_tree/scar_tree_carve.png",
-      "filter": "linear"
-    },
-    {
-      "id": "scar_tree_scar_pop",
-      "file": "assets/anim/scar_tree/scar_tree_scar_pop.png",
-      "category": "Animacje",
-      "size": [
-        99,
-        89
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        1,
-        1,
-        2
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/scar_tree/scar_tree.tres",
-      "animations": [
-        "scar_pop"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/scar_tree/scar_tree_scar_pop.png",
-      "filter": "linear"
-    },
-    {
-      "id": "scar_tree_seam_burst",
-      "file": "assets/anim/scar_tree/scar_tree_seam_burst.png",
-      "category": "Animacje",
-      "size": [
-        128,
-        128
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        3,
-        1,
-        2,
-        3
-      ],
-      "hit_frame": 1,
-      "gore": "full",
-      "spriteframes": "assets/anim/scar_tree/scar_tree.tres",
-      "animations": [
-        "seam_burst"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/scar_tree/scar_tree_seam_burst.png",
-      "filter": "linear"
-    },
-    {
       "id": "icon_perk_chalk_outline",
       "file": "assets/sprites/scar_tree/icons/icon_perk_chalk_outline.png",
       "size": [
@@ -5105,23 +4569,6 @@
         26,
         26
       ]
-    },
-    {
-      "id": "icon_perk_ash_hourglass",
-      "file": "assets/sprites/scar_tree/icons/icon_perk_turned_glass.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "placeholder",
-      "note": "D256 T7 Klepsydra z Popiołu (35. perk) – placeholder ikoną Odwróconej Klepsydry; DO NARYSOWANIA: klepsydra z popiołem / spalonym Trofeum (styl ikon perków v4)",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-jGH.png",
-      "filter": "nearest",
-      "display_scale": 0.6563,
-      "alias_of": "icon_perk_turned_glass"
     },
     {
       "id": "icon_crystal_quartz",
@@ -5637,6 +5084,211 @@
       "status": "placeholder",
       "source": "art/anim_v3/crystal_blysk.py z assets/sprites/v3/resources/crystalAmethyst.png (23.12.2026 – ROBOCZE)",
       "note": "kadr = kadr ikony; siatka 64×64 ×2, zmniejszana z mipmapami",
+      "display_scale": 0.25,
+      "filter": "linear"
+    },
+    {
+      "id": "crystal_flash_quartz",
+      "file": "assets/anim/crystal/crystal_flash_quartz.png",
+      "category": "Animacje",
+      "size": [
+        128,
+        128
+      ],
+      "frames": 16,
+      "fps": 20,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/crystal/crystal_flash.tres",
+      "animations": [
+        "flash_quartz"
+      ],
+      "status": "placeholder",
+      "source": "art/v3/three/crystal_flash (three.js: światło na płaskorzeźbie z ikony, 24.12.2026 – ROBOCZE)",
+      "note": "błysk tabliczki w magazynie Alembiku; kadr = kadr ikony, klatki 0 i 15 = ikona piksel w piksel",
+      "display_scale": 0.25,
+      "filter": "linear"
+    },
+    {
+      "id": "crystal_flash_garnet",
+      "file": "assets/anim/crystal/crystal_flash_garnet.png",
+      "category": "Animacje",
+      "size": [
+        128,
+        128
+      ],
+      "frames": 16,
+      "fps": 20,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/crystal/crystal_flash.tres",
+      "animations": [
+        "flash_garnet"
+      ],
+      "status": "placeholder",
+      "source": "art/v3/three/crystal_flash (three.js: światło na płaskorzeźbie z ikony, 24.12.2026 – ROBOCZE)",
+      "note": "błysk tabliczki w magazynie Alembiku; kadr = kadr ikony, klatki 0 i 15 = ikona piksel w piksel",
+      "display_scale": 0.25,
+      "filter": "linear"
+    },
+    {
+      "id": "crystal_flash_onyx",
+      "file": "assets/anim/crystal/crystal_flash_onyx.png",
+      "category": "Animacje",
+      "size": [
+        128,
+        128
+      ],
+      "frames": 16,
+      "fps": 20,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/crystal/crystal_flash.tres",
+      "animations": [
+        "flash_onyx"
+      ],
+      "status": "placeholder",
+      "source": "art/v3/three/crystal_flash (three.js: światło na płaskorzeźbie z ikony, 24.12.2026 – ROBOCZE)",
+      "note": "błysk tabliczki w magazynie Alembiku; kadr = kadr ikony, klatki 0 i 15 = ikona piksel w piksel",
+      "display_scale": 0.25,
+      "filter": "linear"
+    },
+    {
+      "id": "crystal_flash_opal",
+      "file": "assets/anim/crystal/crystal_flash_opal.png",
+      "category": "Animacje",
+      "size": [
+        128,
+        128
+      ],
+      "frames": 16,
+      "fps": 20,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/crystal/crystal_flash.tres",
+      "animations": [
+        "flash_opal"
+      ],
+      "status": "placeholder",
+      "source": "art/v3/three/crystal_flash (three.js: światło na płaskorzeźbie z ikony, 24.12.2026 – ROBOCZE)",
+      "note": "błysk tabliczki w magazynie Alembiku; kadr = kadr ikony, klatki 0 i 15 = ikona piksel w piksel",
+      "display_scale": 0.25,
+      "filter": "linear"
+    },
+    {
+      "id": "crystal_flash_amethyst",
+      "file": "assets/anim/crystal/crystal_flash_amethyst.png",
+      "category": "Animacje",
+      "size": [
+        128,
+        128
+      ],
+      "frames": 16,
+      "fps": 20,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/crystal/crystal_flash.tres",
+      "animations": [
+        "flash_amethyst"
+      ],
+      "status": "placeholder",
+      "source": "art/v3/three/crystal_flash (three.js: światło na płaskorzeźbie z ikony, 24.12.2026 – ROBOCZE)",
+      "note": "błysk tabliczki w magazynie Alembiku; kadr = kadr ikony, klatki 0 i 15 = ikona piksel w piksel",
       "display_scale": 0.25,
       "filter": "linear"
     },
@@ -12964,81 +12616,6 @@
       "source": "art/src/theme_9p_choice_on.json"
     },
     {
-      "id": "intro_pact",
-      "file": "assets/sprites/v3/menu/intro_pact.png",
-      "size": [
-        1680,
-        600
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: assets/Menu/intro-pact.png",
-      "note": "v3 plansza intro 1/5 (cyrograf)",
-      "filter": "linear"
-    },
-    {
-      "id": "intro_hourglass",
-      "file": "assets/sprites/v3/menu/intro_hourglass.png",
-      "size": [
-        1680,
-        600
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: assets/Menu/intro-hourglass.png",
-      "note": "v3 plansza intro 2/5 (klepsydra)",
-      "filter": "linear"
-    },
-    {
-      "id": "intro_cellar",
-      "file": "assets/sprites/v3/menu/intro_cellar.png",
-      "size": [
-        1680,
-        600
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: assets/Menu/intro-cellar.png",
-      "note": "v3 plansza intro 3/5 (piwnica, plamy krwi); też podgląd FULL na ekranie ostrzeżenia",
-      "filter": "linear"
-    },
-    {
-      "id": "intro_years",
-      "file": "assets/sprites/v3/menu/intro_years.png",
-      "size": [
-        1680,
-        600
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: assets/Menu/intro-years.png",
-      "note": "v3 plansza intro 4/5 (lata, demon faza 3)",
-      "filter": "linear"
-    },
-    {
-      "id": "intro_scars",
-      "file": "assets/sprites/v3/menu/intro_scars.png",
-      "size": [
-        1680,
-        600
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: assets/Menu/intro-scars.png",
-      "note": "v3 plansza intro 5/5 (Blizny)",
-      "filter": "linear"
-    },
-    {
       "file": "assets/sprites/v3/meta/life_summary_demon.png",
       "size": [
         760,
@@ -13052,21 +12629,6 @@
       "category": "Ekrany",
       "filter": "linear",
       "display_scale": 0.4615
-    },
-    {
-      "id": "menu_demon_mini",
-      "category": "Ekrany",
-      "file": "assets/sprites/v3/menu/menu_demon_mini.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
-      "note": "v3 miniatura dialogu demona (mówi) – awatar intro 108×108",
-      "filter": "linear"
     },
     {
       "id": "transition_sand",
@@ -48785,7 +48347,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_level_orders.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Stopka druku zlecenia: kreska i przerywane pole pieczątki – kładziona tylko na otwarte druki.",
+      "note": "Stopka druku zlecenia: przerywane pole pieczątki – kładziona tylko na otwarte druki.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -48794,7 +48356,7 @@
       "file": "assets/ui/level_select/level_photo_edge_1.png",
       "size": [
         506,
-        404
+        432
       ],
       "scale": 1,
       "frames": 1,
@@ -48810,7 +48372,7 @@
       "file": "assets/ui/level_select/level_photo_edge_2.png",
       "size": [
         506,
-        404
+        432
       ],
       "scale": 1,
       "frames": 1,
@@ -48826,7 +48388,7 @@
       "file": "assets/ui/level_select/level_photo_edge_3.png",
       "size": [
         506,
-        404
+        432
       ],
       "scale": 1,
       "frames": 1,
@@ -49033,15 +48595,15 @@
       "id": "report_torn_stamp_en",
       "file": "assets/ui/stamp/report_torn_stamp_en.png",
       "size": [
-        344,
-        142
+        480,
+        237
       ],
       "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_summary_art.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Próbka: pieczątka „TERMINATED” w polu raportu po przegranej (LifeSummaryScreen.fail_stamp = torn).",
+      "source": "art/v3/gen_summary_art.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Pieczątka „DENIED” w polu raportu po przegranej (LifeSummaryScreen); układ i tusz undevil_stamp, pod słowem linia bez INC.",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -49049,15 +48611,15 @@
       "id": "report_torn_stamp_pl",
       "file": "assets/ui/stamp/report_torn_stamp_pl.png",
       "size": [
-        330,
-        142
+        480,
+        237
       ],
       "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_summary_art.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "Próbka: pieczątka „ZERWANE” w polu raportu po przegranej (LifeSummaryScreen.fail_stamp = torn).",
+      "source": "art/v3/gen_summary_art.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Pieczątka „ZERWANE” w polu raportu po przegranej (LifeSummaryScreen); układ i tusz undevil_stamp, pod słowem linia bez INC.",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -49290,7 +48852,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_1_1.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49306,7 +48868,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_1_2.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49322,7 +48884,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_1_3.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49338,7 +48900,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_2_1.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49354,7 +48916,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_2_2.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49370,7 +48932,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_2_3.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49386,7 +48948,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_3_1.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49402,7 +48964,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_3_2.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49418,7 +48980,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_3_3.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49434,7 +48996,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_4_1.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49450,7 +49012,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_4_2.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49466,7 +49028,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_4_3.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49482,7 +49044,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_5_1.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49498,7 +49060,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_5_2.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49514,7 +49076,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_5_3.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49530,7 +49092,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_6_1.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49546,7 +49108,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_6_2.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49562,7 +49124,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_6_3.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49578,7 +49140,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_7_1.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49594,7 +49156,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_7_2.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49610,7 +49172,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_7_3.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49626,7 +49188,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_8_1.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49642,7 +49204,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_8_2.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49658,7 +49220,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_8_3.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49674,7 +49236,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_9_1.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49690,7 +49252,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_9_2.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49706,7 +49268,7 @@
       "file": "assets/sprites/v3/level_photos/level_photo_9_3.png",
       "size": [
         490,
-        388
+        416
       ],
       "scale": 1,
       "frames": 1,
@@ -49716,182 +49278,6 @@
       "note": "Zdjęcie na druku poziomu 9-3 (LevelOrderForm): demon.",
       "filter": "linear",
       "display_scale": 1.0
-    },
-    {
-      "id": "staff_file_desk",
-      "file": "assets/sprites/v3/scar_tree/desk-bg.png",
-      "size": [
-        960,
-        540
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 21.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: tło – biurko w ciemności, dwie poświaty.",
-      "display_scale": 2.0,
-      "filter": "linear"
-    },
-    {
-      "id": "staff_file_folder",
-      "file": "assets/sprites/v3/scar_tree/file-folder.png",
-      "size": [
-        1377,
-        930
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: okładka w barwie sztandaru, z brzegiem, pod kartkami.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "staff_file_sheet",
-      "file": "assets/sprites/v3/scar_tree/file-sheet.png",
-      "size": [
-        1298,
-        860
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: kartka działu (pasek firmy, 6 linijek, otwory na oczka); teksty rysuje gra.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "staff_file_sheet_2",
-      "file": "assets/sprites/v3/scar_tree/file-sheet-2.png",
-      "size": [
-        1298,
-        860
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: kartka działu (pasek firmy, 6 linijek, otwory na oczka); teksty rysuje gra.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "staff_file_sheet_3",
-      "file": "assets/sprites/v3/scar_tree/file-sheet-3.png",
-      "size": [
-        1298,
-        860
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: kartka działu (pasek firmy, 6 linijek, otwory na oczka); teksty rysuje gra.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "staff_file_account",
-      "file": "assets/sprites/v3/scar_tree/file-account.png",
-      "size": [
-        406,
-        210
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: świadectwo Udziałów pod zdjęciem – ikona, liczba, kamień resetu.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "staff_file_reset",
-      "file": "assets/sprites/v3/scar_tree/file-reset.png",
-      "size": [
-        620,
-        492
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: druk okna resetu.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "staff_file_eyelet",
-      "file": "assets/sprites/v3/scar_tree/file-eyelet.png",
-      "size": [
-        26,
-        26
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: oczko segregatora.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "staff_file_tabs",
-      "file": "assets/sprites/v3/scar_tree/file-tabs.png",
-      "size": [
-        1152,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: atlas zakładek, 8 kształtów w kolumnach × zwykła, najechana, otwarta.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "staff_file_veil",
-      "file": "assets/ui/staff_file/veil_frame.png",
-      "size": [
-        1476,
-        184
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_veil.py (z art/v3/src/redacted_strips_wzorzec.png, 22.12.2026 – ROBOCZE)",
-      "note": "Utajniony wiersz AKT PRACOWNIKA: pusta rama pieczęci z gwiazdkami. Zapis ×2.",
-      "display_scale": 0.5,
-      "filter": "linear"
-    },
-    {
-      "id": "staff_file_veil_low",
-      "file": "assets/ui/staff_file/veil_frame_low.png",
-      "size": [
-        1476,
-        136
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_veil.py (z art/v3/src/redacted_strips_wzorzec.png, 22.12.2026 – ROBOCZE)",
-      "note": "Utajniony wiersz AKT PRACOWNIKA: pusta rama pieczęci z gwiazdkami. Zapis ×2.",
-      "display_scale": 0.5,
-      "filter": "linear"
     },
     {
       "id": "icon_shares",
@@ -49906,134 +49292,6 @@
       "status": "placeholder",
       "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
       "note": "Ikona waluty Udziały – plik akcji ze strzałką (wybór autora 23.12.2026; docelową zrobi autor). Pixel art ×2, tokeny."
-    },
-    {
-      "id": "staff_tab_hourglass",
-      "file": "assets/ui/staff_file/tab_hourglass.png",
-      "size": [
-        48,
-        48
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: ikona języczka działu hourglass. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "staff_tab_machines",
-      "file": "assets/ui/staff_file/tab_machines.png",
-      "size": [
-        48,
-        48
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: ikona języczka działu machines. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "staff_tab_draftsman",
-      "file": "assets/ui/staff_file/tab_draftsman.png",
-      "size": [
-        48,
-        48
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: ikona języczka działu draftsman. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "staff_tab_victims",
-      "file": "assets/ui/staff_file/tab_victims.png",
-      "size": [
-        48,
-        48
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: ikona języczka działu victims. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "staff_tab_helpers",
-      "file": "assets/ui/staff_file/tab_helpers.png",
-      "size": [
-        48,
-        48
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: ikona języczka działu helpers. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "staff_tab_gamble",
-      "file": "assets/ui/staff_file/tab_gamble.png",
-      "size": [
-        48,
-        48
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: ikona języczka działu gamble. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "staff_tab_junction",
-      "file": "assets/ui/staff_file/tab_junction.png",
-      "size": [
-        48,
-        48
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: ikona języczka działu junction. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "staff_tab_pact",
-      "file": "assets/ui/staff_file/tab_pact.png",
-      "size": [
-        48,
-        48
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: ikona języczka działu pact. Pixel art ×2, tokeny."
-    },
-    {
-      "id": "staff_file_photo",
-      "file": "assets/sprites/v3/scar_tree/file-photo.png",
-      "size": [
-        480,
-        592
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_staff_file.py (proceduralnie, 21.12.2026 – ROBOCZE)",
-      "note": "Akta pracownika: zdjęcie służbowe pod sztandarem.",
-      "display_scale": 0.8333,
-      "filter": "linear"
     },
     {
       "id": "credit_hour_bg",
@@ -50244,6 +49502,54 @@
       "display_scale": 1.0
     },
     {
+      "id": "form_abandon",
+      "file": "assets/ui/form/form_abandon.png",
+      "size": [
+        760,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_abandon_form.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Druk „Porzucić zlecenie?” (AbandonForm): pasek, kreski, dwa przerywane pola decyzji.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "abandon_stamp_en",
+      "file": "assets/ui/stamp/abandon_stamp_en.png",
+      "size": [
+        432,
+        156
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_abandon_form.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Pieczątka „ABANDONED” na druku porzucenia; tusz i ramka undevil_stamp.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "abandon_stamp_pl",
+      "file": "assets/ui/stamp/abandon_stamp_pl.png",
+      "size": [
+        432,
+        156
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_abandon_form.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Pieczątka „PORZUCONE” na druku porzucenia; tusz i ramka undevil_stamp.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
       "id": "form_credit",
       "file": "assets/ui/form/form_credit.png",
       "size": [
@@ -50255,7 +49561,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Wniosek o nadgodziny N-1: papier, pasek i oderwane brzegi jak druk poziomu, przerywane pola podpisu i pieczątki.",
+      "note": "Wniosek o nadgodziny N-1: papier, pasek i oderwane brzegi jak druk poziomu, przerywane pole stempla.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -50498,20 +49804,6 @@
       "note": "Tło menu głównego: biuro firmy – zakapturzeni urzędnicy przy biurkach.",
       "display_scale": 1.0,
       "filter": "linear"
-    },
-    {
-      "id": "staff_reset_icon",
-      "file": "assets/ui/staff_file/reset_arrow.png",
-      "size": [
-        56,
-        56
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/cut_icon_sheet.py z art/v3/src/staff_tabs_wzorzec.png (generator, 22.12.2026 – ROBOCZE)",
-      "note": "Znak resetu w papierowym polu RESET na kwicie Udziałów (StaffFileAccount)."
     },
     {
       "id": "ui_arrow_fwd",
@@ -50866,22 +50158,6 @@
       "display_scale": 1.0
     },
     {
-      "id": "perk_pick_icon_ash_hourglass",
-      "file": "assets/ui/perk_pick/icons/perk_pick_icon_ash_hourglass.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "placeholder",
-      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
-      "filter": "nearest",
-      "display_scale": 3.0
-    },
-    {
       "id": "perk_pick_icon_borrowed_minute",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_borrowed_minute.png",
       "size": [
@@ -50930,38 +50206,6 @@
       "display_scale": 3.0
     },
     {
-      "id": "perk_pick_icon_chapel_key",
-      "file": "assets/ui/perk_pick/icons/perk_pick_icon_chapel_key.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "placeholder",
-      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
-      "filter": "nearest",
-      "display_scale": 3.0
-    },
-    {
-      "id": "perk_pick_icon_cheap_envelopes",
-      "file": "assets/ui/perk_pick/icons/perk_pick_icon_cheap_envelopes.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "placeholder",
-      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
-      "filter": "nearest",
-      "display_scale": 3.0
-    },
-    {
       "id": "perk_pick_icon_clockwork_heart",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_clockwork_heart.png",
       "size": [
@@ -50994,22 +50238,6 @@
       "display_scale": 3.0
     },
     {
-      "id": "perk_pick_icon_deeper_pockets",
-      "file": "assets/ui/perk_pick/icons/perk_pick_icon_deeper_pockets.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "placeholder",
-      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
-      "filter": "nearest",
-      "display_scale": 3.0
-    },
-    {
       "id": "perk_pick_icon_fifth_slot",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_fifth_slot.png",
       "size": [
@@ -51026,40 +50254,8 @@
       "display_scale": 3.0
     },
     {
-      "id": "perk_pick_icon_free_reroll",
-      "file": "assets/ui/perk_pick/icons/perk_pick_icon_free_reroll.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "placeholder",
-      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
-      "filter": "nearest",
-      "display_scale": 3.0
-    },
-    {
       "id": "perk_pick_icon_longer_queue",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_longer_queue.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "placeholder",
-      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
-      "filter": "nearest",
-      "display_scale": 3.0
-    },
-    {
-      "id": "perk_pick_icon_masters_workshop",
-      "file": "assets/ui/perk_pick/icons/perk_pick_icon_masters_workshop.png",
       "size": [
         80,
         80
@@ -51124,54 +50320,6 @@
     {
       "id": "perk_pick_icon_open_door",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_open_door.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "placeholder",
-      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
-      "filter": "nearest",
-      "display_scale": 3.0
-    },
-    {
-      "id": "perk_pick_icon_pact_of_flesh",
-      "file": "assets/ui/perk_pick/icons/perk_pick_icon_pact_of_flesh.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "placeholder",
-      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
-      "filter": "nearest",
-      "display_scale": 3.0
-    },
-    {
-      "id": "perk_pick_icon_pact_of_hours",
-      "file": "assets/ui/perk_pick/icons/perk_pick_icon_pact_of_hours.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "placeholder",
-      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
-      "filter": "nearest",
-      "display_scale": 3.0
-    },
-    {
-      "id": "perk_pick_icon_pact_of_the_flock",
-      "file": "assets/ui/perk_pick/icons/perk_pick_icon_pact_of_the_flock.png",
       "size": [
         80,
         80
@@ -51348,22 +50496,6 @@
     {
       "id": "perk_pick_icon_turned_glass",
       "file": "assets/ui/perk_pick/icons/perk_pick_icon_turned_glass.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "placeholder",
-      "source": "art/v3/gen_perk_pick_icons.py (22.12.2026 – ROBOCZE)",
-      "note": "Dokładniejsza ikona perka na druk wyboru (PerkPickForm; 80×80, ×3) – kamienie paska mają własne icon_perk_*.",
-      "filter": "nearest",
-      "display_scale": 3.0
-    },
-    {
-      "id": "perk_pick_icon_wax_seal",
-      "file": "assets/ui/perk_pick/icons/perk_pick_icon_wax_seal.png",
       "size": [
         80,
         80
@@ -51573,23 +50705,23 @@
       "filter": "nearest"
     },
     {
-      "id": "regulation_full_1",
-      "file": "assets/ui/form/regulation_full_1.png",
+      "id": "choice_sheet_fog",
+      "file": "assets/ui/form/choice_sheet_fog.png",
       "size": [
-        600,
-        840
+        272,
+        282
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_regulation_full.py (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "note": "MAKIETA (nie wpięta): druk ROZPORZĄDZENIA na cały ekran 1 (RegulationSheet) – okno na zdjęcie, kolumny TRACISZ | ZYSKUJESZ, pole pieczątki.",
+      "source": "art/v3/gen_choice_sheet.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "MAKIETA (nie wpięta): zamglone tło zdjęcia pod pikselową ikonę perka na druku wyboru (ChoiceSheet).",
       "filter": "linear"
     },
     {
-      "id": "regulation_full_2",
-      "file": "assets/ui/form/regulation_full_2.png",
+      "id": "choice_sheet_1",
+      "file": "assets/ui/form/choice_sheet_1.png",
       "size": [
         600,
         840
@@ -51598,13 +50730,13 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_regulation_full.py (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "note": "MAKIETA (nie wpięta): druk ROZPORZĄDZENIA na cały ekran 2 (RegulationSheet) – okno na zdjęcie, kolumny TRACISZ | ZYSKUJESZ, pole pieczątki.",
+      "source": "art/v3/gen_choice_sheet.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "MAKIETA (nie wpięta): wspólny druk wyboru na cały ekran 1 (ChoiceSheet) – okno na zdjęcie, kreski działów, pole pieczątki.",
       "filter": "linear"
     },
     {
-      "id": "regulation_full_3",
-      "file": "assets/ui/form/regulation_full_3.png",
+      "id": "choice_sheet_2",
+      "file": "assets/ui/form/choice_sheet_2.png",
       "size": [
         600,
         840
@@ -51613,8 +50745,23 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_regulation_full.py (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "note": "MAKIETA (nie wpięta): druk ROZPORZĄDZENIA na cały ekran 3 (RegulationSheet) – okno na zdjęcie, kolumny TRACISZ | ZYSKUJESZ, pole pieczątki.",
+      "source": "art/v3/gen_choice_sheet.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "MAKIETA (nie wpięta): wspólny druk wyboru na cały ekran 2 (ChoiceSheet) – okno na zdjęcie, kreski działów, pole pieczątki.",
+      "filter": "linear"
+    },
+    {
+      "id": "choice_sheet_3",
+      "file": "assets/ui/form/choice_sheet_3.png",
+      "size": [
+        600,
+        840
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_choice_sheet.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "MAKIETA (nie wpięta): wspólny druk wyboru na cały ekran 3 (ChoiceSheet) – okno na zdjęcie, kreski działów, pole pieczątki.",
       "filter": "linear"
     },
     {
@@ -51970,74 +51117,6 @@
       "display_scale": 1.0,
       "filter": "linear",
       "note": "Pieczątka na druku i teczka: tor kartki z ekranem (liczby float32 w bajtach, nie obraz) – import bezstratny."
-    },
-    {
-      "id": "transition_drawer",
-      "file": "assets/sprites/v3/transitions/transition_drawer.webp",
-      "size": [
-        960,
-        540
-      ],
-      "scale": 1,
-      "frames": 36,
-      "columns": 6,
-      "hit_frame": 15,
-      "cover_frame": 16,
-      "category": "Przejścia",
-      "status": "placeholder",
-      "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
-      "display_scale": 2.0,
-      "filter": "linear",
-      "note": "Szuflada szafy na akta: scena bez ekranu gry; hit_frame – uderzenie, cover_frame – pełne zakrycie. Tylko przez SceneTransition3D."
-    },
-    {
-      "id": "transition_drawer_shade",
-      "file": "assets/sprites/v3/transitions/transition_drawer_shade.webp",
-      "size": [
-        960,
-        540
-      ],
-      "scale": 1,
-      "frames": 36,
-      "columns": 6,
-      "category": "Przejścia",
-      "status": "placeholder",
-      "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
-      "display_scale": 2.0,
-      "filter": "linear",
-      "note": "Szuflada szafy na akta: ile widać ekranu gry razem z cieniem (maska, nie obraz)."
-    },
-    {
-      "id": "transition_drawer_still",
-      "file": "assets/sprites/v3/transitions/transition_drawer_still.webp",
-      "size": [
-        3840,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Przejścia",
-      "status": "placeholder",
-      "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Szuflada szafy na akta: ostre klatki uderzenia i zakrycia (scena | cień, jedna pod drugą)."
-    },
-    {
-      "id": "transition_drawer_path",
-      "file": "assets/sprites/v3/transitions/transition_drawer_path.png",
-      "size": [
-        12,
-        145
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Przejścia",
-      "status": "placeholder",
-      "source": "three.js (art/v3/three/transitions/ → render.mjs + pack.py, 23.12.2026)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Szuflada szafy na akta: tor kartki z ekranem (liczby float32 w bajtach, nie obraz) – import bezstratny."
     },
     {
       "id": "transition_lift",
@@ -52668,102 +51747,56 @@
       "note": "Hazard Alembiku (propozycja, nie wpięte): znak pola: krzyż i rozbita kolba (48×48 komórek ×3)."
     },
     {
-      "id": "reel_sym_controller_1",
-      "file": "assets/ui/reels/sym_controller_1.png",
-      "size": [
-        84,
-        84
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_controller_symbols.py (23.12.2026), mapa art/v3/three/pixel_maps/controller_1.txt",
-      "display_scale": 1,
-      "filter": "linear",
-      "accent": "alarm",
-      "note": "automat 3×3: symbol „Wizyta kontrolera” – PROPOZYCJA 1 (oko w trójkącie ostrzegawczym); po wyborze autora wpis `reel_sym_controller`."
-    },
-    {
-      "id": "reel_sym_controller_2",
-      "file": "assets/ui/reels/sym_controller_2.png",
-      "size": [
-        84,
-        84
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_controller_symbols.py (23.12.2026), mapa art/v3/three/pixel_maps/controller_2.txt",
-      "display_scale": 1,
-      "filter": "linear",
-      "accent": "alarm",
-      "note": "automat 3×3: symbol „Wizyta kontrolera” – PROPOZYCJA 2 (kontroler w meloniku); po wyborze autora wpis `reel_sym_controller`."
-    },
-    {
-      "id": "controller_fly",
-      "file": "assets/sprites/v3/controller/controller_fly.webp",
-      "size": [
-        4096,
-        3734
-      ],
+      "id": "controller_slam",
+      "file": "assets/sprites/v3/controller/controller_slam.webp",
+      "size": [4096, 5374],
       "scale": 1,
       "frames": 1,
       "category": "Efekty",
       "status": "placeholder",
-      "source": "three.js (art/v3/three/controller/ → render.mjs + pack.py, 23.12.2026)",
+      "source": "three.js (art/v3/three/controller/ → render.mjs stamp + pack_stamp.py, 24.12.2026)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "Wizyta kontrolera: lot protokołu od wybuchu do stempla; klatki przycięte, położenia w controller_burst.json. Tylko przez ControllerVisitFx."
+      "note": "Wizyta kontrolera: stempel wali w środek ekranu, rozprysk tuszu; klatki przycięte, położenia w controller_slam.json. Tylko przez ControllerVisitFx."
     },
     {
-      "id": "controller_hit_pl",
-      "file": "assets/sprites/v3/controller/controller_hit_pl.webp",
-      "size": [
-        4096,
-        6436
-      ],
+      "id": "controller_stamp_pl",
+      "file": "assets/ui/stamp/controller_stamp_pl.png",
+      "size": [960, 474],
       "scale": 1,
       "frames": 1,
-      "category": "Efekty",
+      "category": "Interfejs",
       "status": "placeholder",
-      "source": "three.js (art/v3/three/controller/ → render.mjs + pack.py, 23.12.2026)",
-      "display_scale": 2.0,
+      "source": "art/v3/gen_controller_visit.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
       "filter": "linear",
-      "note": "Wizyta kontrolera: od stempla do rozdarcia na trzy pasy (napis stempla: pl); klatki przycięte, położenia w controller_burst.json."
+      "note": "Odcisk „KONTROLA” na środku ekranu (ControllerVisitFx); układ undevil_stamp bez INC., tusz na ciemne tło."
     },
     {
-      "id": "controller_hit_en",
-      "file": "assets/sprites/v3/controller/controller_hit_en.webp",
-      "size": [
-        4096,
-        6436
-      ],
+      "id": "controller_stamp_en",
+      "file": "assets/ui/stamp/controller_stamp_en.png",
+      "size": [960, 474],
       "scale": 1,
       "frames": 1,
-      "category": "Efekty",
+      "category": "Interfejs",
       "status": "placeholder",
-      "source": "three.js (art/v3/three/controller/ → render.mjs + pack.py, 23.12.2026)",
-      "display_scale": 2.0,
+      "source": "art/v3/gen_controller_visit.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
       "filter": "linear",
-      "note": "Wizyta kontrolera: od stempla do rozdarcia na trzy pasy (napis stempla: en); klatki przycięte, położenia w controller_burst.json."
+      "note": "Odcisk „AUDIT” na środku ekranu (ControllerVisitFx); układ undevil_stamp bez INC., tusz na ciemne tło."
     },
     {
-      "id": "controller_sign",
-      "file": "assets/sprites/v3/controller/controller_sign.webp",
-      "size": [
-        520,
-        480
-      ],
+      "id": "controller_form",
+      "file": "assets/ui/form/controller_form.png",
+      "size": [1040, 800],
       "scale": 1,
       "frames": 1,
-      "category": "Efekty",
+      "category": "Interfejs",
       "status": "placeholder",
-      "source": "three.js (art/v3/three/controller/ → render.mjs + pack.py, 23.12.2026)",
-      "display_scale": 0.29,
+      "source": "art/v3/gen_controller_visit.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
       "filter": "linear",
-      "note": "Wizyta kontrolera: znak ostrzegawczy (miganie – jasność w kodzie)."
+      "note": "Protokół kontroli – wersja B wejścia (porównanie w sondzie controller_visit_probe, nie w grze)."
     },
     {
       "id": "controller_siren",
@@ -52781,22 +51814,6 @@
       "filter": "linear",
       "columns": 6,
       "note": "Wizyta kontrolera: kogut alarmowy, pełny obrót."
-    },
-    {
-      "id": "controller_tape",
-      "file": "assets/sprites/v3/controller/controller_tape.webp",
-      "size": [
-        2000,
-        150
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Efekty",
-      "status": "placeholder",
-      "source": "three.js (art/v3/three/controller/ → render.mjs + pack.py, 23.12.2026)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Wizyta kontrolera: taśma ostrzegawcza przez pole gry."
     },
     {
       "id": "skill_bolt_0",
@@ -53155,7 +52172,7 @@
       "cols": 2,
       "count": 14,
       "anchor": [1400, 250],
-      "note": "Krwawy deszcz: chlust z automatu przez pole gry – 14 klatek (24/s); kanały jak splash"
+      "note": "Krwawy deszcz: chlust z automatu przez pole gry – 14 klatek (30/s); kanały jak splash"
     },
     {
       "id": "skill_shift_lamp",
@@ -53173,6 +52190,266 @@
       "count": 24,
       "anchor": [28, 24],
       "note": "Nadgodziny: lampa alarmowa – 24 klatki = pół obrotu odbłyśnika"
+    },
+    {
+      "id": "char_enter_3d_condemned",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_condemned.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 49,
+      "columns": 7,
+      "fps": 60,
+      "hit_frame": 18,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "MAKIETA zmiany bohatera, Skazaniec – łańcuch pęka: przedmioty 3D bez ilustracji. Tylko przez CharEnter3D."
+    },
+    {
+      "id": "char_enter_3d_condemned_mask",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_condemned_mask.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 49,
+      "columns": 7,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "MAKIETA zmiany bohatera, Skazaniec – łańcuch pęka: maska (R stara ilustracja × światło, G numer kawałka, B nowa × cień) – dane, import bezstratny."
+    },
+    {
+      "id": "char_enter_3d_condemned_path",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_condemned_path.png",
+      "size": [
+        408,
+        98
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "MAKIETA zmiany bohatera, Skazaniec – łańcuch pęka: ruch kawałków starej ilustracji (float32 w bajtach) – dane, import bezstratny."
+    },
+    {
+      "id": "char_enter_3d_butcher",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_butcher.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 49,
+      "columns": 7,
+      "fps": 60,
+      "hit_frame": 16,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "MAKIETA zmiany bohatera, Rzeźnik – cięcie tasaka: przedmioty 3D bez ilustracji. Tylko przez CharEnter3D."
+    },
+    {
+      "id": "char_enter_3d_butcher_mask",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_butcher_mask.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 49,
+      "columns": 7,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "MAKIETA zmiany bohatera, Rzeźnik – cięcie tasaka: maska (R stara ilustracja × światło, G numer kawałka, B nowa × cień) – dane, import bezstratny."
+    },
+    {
+      "id": "char_enter_3d_butcher_path",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_butcher_path.png",
+      "size": [
+        24,
+        98
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "MAKIETA zmiany bohatera, Rzeźnik – cięcie tasaka: ruch kawałków starej ilustracji (float32 w bajtach) – dane, import bezstratny."
+    },
+    {
+      "id": "char_enter_3d_penitent",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_penitent.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 49,
+      "columns": 7,
+      "fps": 60,
+      "hit_frame": 22,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "MAKIETA zmiany bohatera, Pokutnik – witraż i krucyfiks: przedmioty 3D bez ilustracji. Tylko przez CharEnter3D."
+    },
+    {
+      "id": "char_enter_3d_penitent_mask",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_penitent_mask.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 49,
+      "columns": 7,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "MAKIETA zmiany bohatera, Pokutnik – witraż i krucyfiks: maska (R stara ilustracja × światło, G numer kawałka, B nowa × cień) – dane, import bezstratny."
+    },
+    {
+      "id": "char_enter_3d_penitent_path",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_penitent_path.png",
+      "size": [
+        12,
+        98
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "MAKIETA zmiany bohatera, Pokutnik – witraż i krucyfiks: ruch kawałków starej ilustracji (float32 w bajtach) – dane, import bezstratny."
+    },
+    {
+      "id": "char_enter_3d_gambler",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_gambler.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 49,
+      "columns": 7,
+      "fps": 60,
+      "hit_frame": 23,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "MAKIETA zmiany bohatera, Hazardzista – talia i kości: przedmioty 3D bez ilustracji. Tylko przez CharEnter3D."
+    },
+    {
+      "id": "char_enter_3d_gambler_mask",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_gambler_mask.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 49,
+      "columns": 7,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "MAKIETA zmiany bohatera, Hazardzista – talia i kości: maska (R stara ilustracja × światło, G numer kawałka, B nowa × cień) – dane, import bezstratny."
+    },
+    {
+      "id": "char_enter_3d_gambler_path",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_gambler_path.png",
+      "size": [
+        12,
+        98
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "MAKIETA zmiany bohatera, Hazardzista – talia i kości: ruch kawałków starej ilustracji (float32 w bajtach) – dane, import bezstratny."
+    },
+    {
+      "id": "char_enter_3d_clockmaker",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_clockmaker.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 49,
+      "columns": 7,
+      "fps": 60,
+      "hit_frame": 20,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "MAKIETA zmiany bohatera, Zegarmistrz – zegarek z przysłoną: przedmioty 3D bez ilustracji. Tylko przez CharEnter3D."
+    },
+    {
+      "id": "char_enter_3d_clockmaker_mask",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_clockmaker_mask.webp",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 49,
+      "columns": 7,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "display_scale": 2.0,
+      "filter": "linear",
+      "note": "MAKIETA zmiany bohatera, Zegarmistrz – zegarek z przysłoną: maska (R stara ilustracja × światło, G numer kawałka, B nowa × cień) – dane, import bezstratny."
+    },
+    {
+      "id": "char_enter_3d_clockmaker_path",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_clockmaker_path.png",
+      "size": [
+        12,
+        98
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "note": "MAKIETA zmiany bohatera, Zegarmistrz – zegarek z przysłoną: ruch kawałków starej ilustracji (float32 w bajtach) – dane, import bezstratny."
     }
   ]
 }

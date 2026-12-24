@@ -3,7 +3,8 @@
 # stromiej (SLOPE), a ekran jedzie kadrem za linią, więc ta nigdy nie wychodzi poza papier. Między progami kurs
 # rośnie nierówno: wolniej i szybciej, z jednym skokiem na odcinek – każdy krok jest w górę.
 # Tor to poziomy kursu. Większość coś odblokowuje (kamień: 1–3 karteczki przy jednym punkcie), reszta to same kreski
-# na linii; odstępy wychodzą nierówne, bo grupa karteczek zajmuje więcej miejsca. Rysunek jest stały (liczony z numeru punktu). Nic nie liczy zasad – progi dostaje z danych ekranu.
+# na linii; odstępy wychodzą nierówne, bo grupa karteczek zajmuje więcej miejsca. Rysunek jest stały (liczony z
+# numeru punktu). Nic nie liczy zasad – progi dostaje z danych ekranu.
 class_name ShareTrackChart
 extends Control
 

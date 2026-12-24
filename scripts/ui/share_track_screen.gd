@@ -1,12 +1,13 @@
 # KURS UDZIAŁÓW – propozycja alternatywnego meta-postępu (pomysł autora 23.12.2026): zamiast kupowania perków udziały
 # z kolejnych zleceń podnoszą kurs firmy, a kolejne progi same odblokowują Maszyny, druki, symbole, ludzi i Kręgi.
-# Ekran NIE jest podpięty do gry: dane dostaje przez `setup` (sonda tests/scenes/share_track_probe.tscn), niczego nie
-# zapisuje i nie woła GameAPI. Akta pracownika (scar_tree_screen.gd) zostają bez zmian.
+# Podpięty w main.gd (dane: snapshot `share_track`, ShareTrackSystem). Sam niczego nie zapisuje i nie woła GameAPI –
+# zgłasza `back_pressed` i `caught_up`. Sonda: tests/scenes/share_track_probe.tscn.
 #   setup({"shares": 240, "seen": 140, "variant": &"a",
 #          "track": [{at, items: [{id, kind, icon, name_key, desc_key}, …]}, …]})  – `items` może być puste
 # Układ (v2, uwagi autora 24.12.2026): jeden druk na cały ekran. Papier milimetrowy w jego polu przesuwa się po
 # skosie razem z linią, która tylko rośnie – im dalej, tym wyżej i stromiej, a kadr zawsze jedzie za nią. Na dole
-# zwykła oś przewijania. Próg odblokowuje 1–3 rzeczy naraz (karteczki przy jednym punkcie), część poziomów – nic. Wariant `b`: ten sam druk mniejszy, z tyłu ilustracja i kwit z liczbą udziałów.
+# zwykła oś przewijania. Próg odblokowuje 1–3 rzeczy naraz (karteczki przy jednym punkcie), część poziomów
+# – nic. Wariant `b`: ten sam druk mniejszy, z tyłu ilustracja i kwit z liczbą udziałów.
 # Wejście: linia dorysowuje się od `seen` do `shares`, kolejne pieczątki dobijają się po drodze (klik / Enter / Esc –
 # od razu koniec). Obsługa: kółko, przeciąganie papieru albo osi; strzałki / pad – kamień po kamieniu,
 # PageUp / PageDown – cały kadr, Home / End – początek i bieżący kurs, Esc – wróć.
@@ -243,7 +244,7 @@ func _build_hud() -> void:
 	for i in _levels.size():
 		(miles if _chart.stones.has(i) else bare).append(_unit(_chart.level_x(i)))
 	_axis.setup(miles, bare)
-	_axis.z_index = Z_HUD
+	_axis.z_index = Z_PEN - 1  # pióro może na niej leżeć
 	_axis.scrubbed.connect(func(u: float) -> void: _scroll_to(u * _chart.end_x()))
 	add_child(_axis)
 	_back = ArrowButton.back()

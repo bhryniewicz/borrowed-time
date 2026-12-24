@@ -69,7 +69,7 @@ func test_brew_takes_first_free_chamber() -> void:
 
 func test_busy_chamber_and_collect() -> void:
 	DB.balance.override("survivors.alembic_weights.common",
-		{"souls_x3": 0, "quartz": 0, "garnet": 100, "onyx": 0, "opal": 0})
+		{"quartz": 0, "garnet": 100, "amethyst": 0, "onyx": 0, "opal": 0})
 	_put()
 	assert_eq(Run.survivors.can_alembic()["why"], SurvivorSystem.WHY_NO_CAULDRON)
 	GameAPI.advance(Run.survivors.alembic_ticks())

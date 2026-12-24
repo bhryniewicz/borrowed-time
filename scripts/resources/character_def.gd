@@ -8,9 +8,9 @@ extends Resource
 const MODES: Array[String] = ["any", "all"]
 ## Rodzaje warunkow odblokowania (CharacterSystem.goal_current): lives_played – AFTER LIVES (Meta.lives_played),
 ## recruited_total – zrekrutowani Ocaleni lacznie (Meta.character_goals), best_life_s – najdluzsze zycie (s),
-## lives_as – zycia rozegrane postacia z pola
-## character (21.12.2026: poprzednia w kolejnosci). text_key warunku = tekst dla gracza (args {n, name}).
-const GOAL_KINDS: Array[String] = ["lives_played", "recruited_total", "best_life_s", "lives_as"]
+## shares – laczne Udzialy (24.12.2026; prog z data/share_track.json – ShareTrackSystem, bez pola target).
+## text_key warunku = tekst dla gracza (args {n}).
+const GOAL_KINDS: Array[String] = ["lives_played", "recruited_total", "best_life_s", "shares"]
 
 @export var id: StringName = &""
 ## Kolejnosc na ekranie wyboru (CHARACTER n / 5) i w miniaturach.
@@ -97,9 +97,7 @@ func _validate() -> PackedStringArray:
 		for g in gs:
 			if not GOAL_KINDS.has(str(g.get("kind", ""))):
 				out.append("unlock: rodzaj '%s' spoza %s" % [g.get("kind", ""), GOAL_KINDS])
-			if str(g.get("kind", "")) == "lives_as" and str(g.get("character", "")) in ["", String(id)]:
-				out.append("unlock: lives_as bez poprawnej postaci (character)")
-			if not g.has("target"):
+			if not g.has("target") and str(g.get("kind", "")) != "shares":
 				out.append("unlock: warunek '%s' bez target" % g.get("kind", ""))
 	elif not boon.is_empty() or not bane.is_empty():
 		out.append("UWAGA: postac startowa z plusem/minusem (H2: Skazaniec brak/brak)")

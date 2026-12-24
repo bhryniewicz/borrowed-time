@@ -1,5 +1,5 @@
 # Wejścia postaci na ekranie wyboru (Grafik, 21.12.2026 – CharEnterFx): cięcie w motywie postaci podmienia treść
-# i daje się przerwać, „Ogranicz ruch” wraca do przenikania, zasłona opóźnia choose_character i da się pominąć.
+# i daje się przerwać, „Ogranicz ruch” wraca do przenikania, zatwierdzenie idzie pod przejściem (stempel / winda).
 extends GutTest
 
 const SCENE := preload("res://scenes/screens/character_select/character_select.tscn")
@@ -32,7 +32,7 @@ func _screen() -> CharacterSelectScreen:
 	return s
 
 
-func test_defaults_cut_alive_and_curtain() -> void:
+func test_defaults_cut_alive_and_confirm() -> void:
 	assert_true(CharEnterFx.cuts())
 	assert_true(CharEnterFx.is_alive())
 	assert_true(CharEnterFx.confirm_fx)
@@ -105,34 +105,35 @@ func test_reduced_motion_uses_plain_fade() -> void:
 	assert_eq(CharArtStage.duration(), CharArtStage.FADE_S)
 
 
-func test_confirm_curtain_delays_begin_and_can_be_skipped() -> void:
-	CharEnterFx.confirm_fx = true
+## Bez ekranu (headless) przejście od razu woła podmianę – decyzja pada raz, pod przejściem.
+func test_confirm_starts_life_once() -> void:
 	var s := _screen()
 	watch_signals(s)
 	s._begin()
-	s._begin()  # drugie naciśnięcie nie dokłada zasłony
 	assert_signal_emit_count(s, "confirm_fx_started", 1)
-	assert_ne(GameAPI.between_screen, GameAPI.SCREEN_LEVEL_SELECT, "teczki dopiero po zasłonie")
-	s._curtain.skip()
-	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LEVEL_SELECT, "pominięcie – od razu")
+	assert_true(Run.is_alive)
 
 
-func test_confirm_curtain_finishes_by_itself() -> void:
-	CharEnterFx.confirm_fx = true
-	var s := _screen()
-	s._begin()
-	await wait_seconds(CharEnterCurtain.DUR_S + 0.3)
-	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LEVEL_SELECT)
-
-
-func test_failed_begin_removes_curtain() -> void:
-	CharEnterFx.confirm_fx = true
+func test_failed_begin_leaves_screen_usable() -> void:
 	var s := _screen()
 	s.pick(1)
-	s._begin()
-	Meta.characters_unlocked.erase(&"butcher")  # w trakcie zasłony start przestaje być legalny
-	s._curtain.skip()
-	assert_ne(GameAPI.between_screen, GameAPI.SCREEN_LEVEL_SELECT)
-	assert_null(s._curtain, "zasłona nie zostaje nad ekranem")
+	Meta.characters_unlocked.erase(&"butcher")  # w trakcie przejścia start przestaje być legalny
+	s._on_covered("butcher")
+	assert_false(Run.is_alive)
+	assert_false(s._passage.active(), "nowe przejście czeka")
 	s.pick(0)
 	assert_eq(str(s._cur().get("id", "")), "condemned", "wybór znowu działa")
+
+
+func test_passage_lift_only_when_going_deeper() -> void:
+	var was := LevelEnterFlow.last_started
+	LevelEnterFlow.last_started = {}
+	assert_eq(LevelEnterFlow.passage_kind(), SceneTransition3D.STAMP, "pierwszy start w sesji")
+	LevelEnterFlow.last_started = {"circle": 1, "level": 1}
+	assert_eq(LevelEnterFlow.passage_kind(), SceneTransition3D.STAMP, "ten sam poziom")
+	assert_true(LevelEnterFlow._deeper({"circle": 1, "level": 2}, {"circle": 1, "level": 1}))
+	assert_true(LevelEnterFlow._deeper({"circle": 2, "level": 1}, {"circle": 1, "level": 3}))
+	assert_false(LevelEnterFlow._deeper({"circle": 1, "level": 3}, {"circle": 2, "level": 1}))
+	LevelEnterFlow.last_started = {"circle": 0, "level": 1}
+	assert_eq(LevelEnterFlow.passage_kind(), SceneTransition3D.LIFT, "głębiej – winda")
+	LevelEnterFlow.last_started = was

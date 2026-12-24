@@ -1,14 +1,16 @@
 # Przejścia między ekranami z klatek 3D (23.12.2026). Klatki wyrenderowane poza grą w three.js
-# (art/v3/three/transitions/ – README tam); w grze to zwykłe tekstury z manifestu + shadery Godota.
+# (art/v3/three/transitions/ – README tam), potem pomalowane (paint.py); w grze to zwykłe
+# tekstury z manifestu + shadery.
 #   stamp  – ekran okazuje się zdjęciem na druku z teczki: stempel UNDEVIL uderza, teczka się zamyka i otwiera
-#            na nowym ekranie (po wyborze postaci / zatwierdzeniu);
-#   drawer – ekran jako akta wpada do szuflady szafy, szuflada się zatrzaskuje, z innej wyjeżdża nowy ekran;
-#   lift   – krata windy zasuwa się, kabina zjeżdża piętro niżej, krata odsłania nowy ekran (zjazd do Piwnicy);
+#            na nowym ekranie (zatwierdzenie postaci);
+#   lift   – krata windy zasuwa się, kabina zjeżdża piętro niżej, krata odsłania nowy ekran (zjazd na głębszy poziom);
 #   gate   – żelazne wrota (poprzednia fala, bez rozwoju).
 # Użycie: dziecko dowolnego węzła; `play(&"stamp", func() -> void: router.show(...))`. `on_covered` woła się raz, gdy
 # stary ekran jest w całości zakryty. Długie ładowanie w `on_covered` nie zjada klatek (delta ograniczona do
 # MAX_STEP). `prepare(kind)` wczytuje taśmy w wątku z wyprzedzeniem, `release()` oddaje pamięć karty (ok. 150–180 MB
-# na przejście biurowe). Sygnał `hit` = uderzenie (stempel / szuflada / krata) – miejsce na dźwięk; sam nic nie gra.
+# na przejście biurowe). `arm(ekran, rodzaj)` = przejście do użycia raz: wczytuje się w tle, przy `play` przenosi się do
+# korzenia drzewa (przeżywa podmianę ekranów) i samo się usuwa. Sygnał `hit` = uderzenie
+# (stempel / krata); dźwięki: SOUNDS. `skip()` (klik, klawisz) – od razu do podmiany ekranu, drugi raz do końca.
 # Settings.reduce_motion albo brak taśm → krótkie ściemnienie; headless → sama podmiana, bez obrazu.
 class_name SceneTransition3D
 extends CanvasLayer
@@ -19,9 +21,8 @@ signal finished(kind: StringName)
 
 const GATE := &"gate"
 const STAMP := &"stamp"
-const DRAWER := &"drawer"
 const LIFT := &"lift"
-const KINDS: Array[StringName] = [GATE, STAMP, DRAWER, LIFT]
+const KINDS: Array[StringName] = [GATE, STAMP, LIFT]
 
 ## Klatki na sekundę taśm; ruch ekranu, kamery i wstrząs liczone co klatkę gry.
 const FPS := 30.0
@@ -32,11 +33,11 @@ const GATE_SHAKE_PX := 11.0
 const GATE_FLASH := 0.55
 const GATE_IMPACT_S := 0.2
 ## Przejścia biurowe: zatrzymanie na ostrej klatce uderzenia i zakrycia (s).
-const HIT_STOP_S := {STAMP: 0.07, DRAWER: 0.0, LIFT: 0.05}
-const COVER_HOLD_S := {STAMP: 0.12, DRAWER: 0.1, LIFT: 0.0}
+const HIT_STOP_S := {STAMP: 0.07, LIFT: 0.05}
+const COVER_HOLD_S := {STAMP: 0.12, LIFT: 0.0}
 ## Wstrząs po uderzeniu: siła (px ekranu 1920), kierunek, rozbłysk, wygaszanie (s).
-const SHAKE_PX := {STAMP: 16.0, DRAWER: 15.0, LIFT: 7.0}
-const SHAKE_DIR := {STAMP: Vector2(0.35, 1.0), DRAWER: Vector2(0.2, 1.0), LIFT: Vector2(1.0, 0.25)}
+const SHAKE_PX := {STAMP: 16.0, LIFT: 7.0}
+const SHAKE_DIR := {STAMP: Vector2(0.35, 1.0), LIFT: Vector2(1.0, 0.25)}
 const HIT_FLASH := 0.16
 const SHAKE_S := 0.3
 ## Taśma pokazuje ruch z części klatki (migawka three.js) – tyle samo rozmywa się ekran na kartce.
@@ -44,6 +45,14 @@ const SHUTTER := 0.6
 ## Wiersze danych na klatkę i liczby w wierszu (office.js, pack.py).
 const PATH_SUB := 4
 const PATH_W := 12
+## Dźwięki (data/audio.json): start przejścia, uderzenie, chwila podmiany ekranu – osobno, żeby przycięcie na
+## ładowaniu nie rozjechało obrazu z dźwiękiem.
+const SOUNDS := {
+	STAMP: {&"hit": "transition_stamp_hit", &"covered": "transition_stamp_open"},
+	LIFT: {&"start": "transition_lift_gate", &"hit": "transition_lift_ride", &"covered": "transition_lift_arrive"},
+}
+## Klik / klawisz pomija dopiero po chwili (s) – drugi klik z podwójnego kliknięcia przycisku nic nie robi.
+const SKIP_AFTER_S := 0.3
 ## „Ogranicz ruch”: ściemnienie i rozjaśnienie (s, każde).
 const FADE_S := 0.12
 ## Najdłuższy krok czasu przejścia (s) – po przycięciu na ładowaniu animacja nie przeskakuje.
@@ -61,6 +70,8 @@ var _covered_at := -1.0
 var _on_covered := Callable()
 var _hit_sent := false
 var _mats: Dictionary = {}
+var _once := false  # `arm` – po zagraniu usuń węzeł
+var _asked: Array[String] = []  # taśmy zamówione w wątku, jeszcze nieodebrane
 var _paths: Dictionary = {}  # rodzaj → PackedFloat32Array (macierze, światło, warp)
 
 
@@ -79,6 +90,33 @@ func _ready() -> void:
 	set_process(false)
 
 
+## Przejście jednorazowe: czeka jako dziecko ekranu (znika razem z nim), taśmy wczytują się w tle; `play` przenosi je do
+## korzenia drzewa, żeby przeżyło podmianę ekranów.
+static func arm(screen: Node, kind: StringName) -> SceneTransition3D:
+	var t := SceneTransition3D.new()
+	t.name = "SceneTransition3D"
+	t._once = true
+	screen.add_child(t)
+	if DisplayServer.get_name() != "headless" and not Settings.reduce_motion:
+		t.prepare(kind)
+	return t
+
+
+func _exit_tree() -> void:
+	if not active() and not _asked.is_empty():
+		_drain(get_tree(), _asked.duplicate())
+		_asked.clear()
+
+
+## Niezagrane przejście (gracz się wycofał): odbiera zamówione taśmy, inaczej zostałyby w pamięci.
+static func _drain(tree: SceneTree, paths: Array[String]) -> void:
+	while not paths.is_empty():
+		if ResourceLoader.load_threaded_get_status(paths[0]) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			await tree.process_frame
+		else:
+			ResourceLoader.load_threaded_get(paths.pop_front())
+
+
 func active() -> bool:
 	return _kind != &""
 
@@ -92,8 +130,12 @@ func play(kind: StringName, on_covered := Callable()) -> bool:
 			on_covered.call()
 		covered.emit(kind)
 		finished.emit(kind)
+		if _once:
+			queue_free()
 		return true
 	_kind = kind
+	if _once:
+		reparent(get_tree().root)
 	_on_covered = on_covered
 	_t = 0.0
 	_covered_at = -1.0
@@ -105,7 +147,33 @@ func play(kind: StringName, on_covered := Callable()) -> bool:
 	_rect.visible = true
 	_apply()
 	set_process(true)
+	_sound(&"start")
 	return true
+
+
+## Pominięcie: przed podmianą – od razu do niej, po podmianie – koniec.
+func skip() -> void:
+	if not active() or _t < SKIP_AFTER_S:
+		return
+	if _covered_at < 0.0:
+		_hit_sent = true
+		_t = _cover_time()
+	elif _t > _covered_at + MAX_STEP:
+		_t = _duration()
+
+
+func _sound(moment: StringName) -> void:
+	var ids: Dictionary = {} if _fade else SOUNDS.get(_kind, {})
+	if ids.has(moment):
+		AudioHub.play(str(ids[moment]))
+
+
+func _input(event: InputEvent) -> void:
+	if not active():
+		return
+	get_viewport().set_input_as_handled()  # ekran pod spodem to tylko obraz
+	if event.is_pressed() and not event.is_echo() and not event is InputEventMouseMotion:
+		skip()
 
 
 ## Wczytuje taśmy przejścia w wątku (np. przy wejściu na ekran, z którego gracz zaraz wyjdzie).
@@ -114,7 +182,9 @@ func prepare(kind: StringName) -> void:
 		return
 	for id: StringName in _tex_ids(kind).values():
 		if UiAssets.has_file(id):
-			ResourceLoader.load_threaded_request(_path(id))
+			var path := _path(id)
+			if ResourceLoader.load_threaded_request(path) == OK:
+				_asked.append(path)
 
 
 ## Zwalnia taśmy (pamięć karty) – po przejściu, którego długo nie będzie.
@@ -129,6 +199,7 @@ func _process(delta: float) -> void:
 	_t += minf(delta, MAX_STEP)
 	if not _hit_sent and not _fade and _t >= _entry_f("hit_frame") / FPS:
 		_hit_sent = true
+		_sound(&"hit")
 		hit.emit(_kind)
 	if _covered_at < 0.0 and _t >= _cover_time():
 		_t = _cover_time()
@@ -137,6 +208,7 @@ func _process(delta: float) -> void:
 		if _on_covered.is_valid():
 			_on_covered.call()
 		covered.emit(_kind)
+		_sound(&"covered")
 		return
 	if _covered_at >= 0.0 and _t >= _duration():
 		_finish()
@@ -260,6 +332,8 @@ func _finish() -> void:
 	_on_covered = Callable()
 	set_process(false)
 	finished.emit(k)
+	if _once:
+		queue_free()
 
 
 ## Uniform shadera → id grafiki w manifeście.
@@ -306,6 +380,7 @@ func _floats(tex: Texture2D) -> PackedFloat32Array:
 
 
 func _load(path: String) -> Texture2D:
+	_asked.erase(path)
 	if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 		return ResourceLoader.load_threaded_get(path) as Texture2D
 	return load(path) as Texture2D

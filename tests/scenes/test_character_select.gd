@@ -1,6 +1,6 @@
 # Wybór postaci (Grafik, 21.12.2026 – ilustracja na cały ekran, sztandar, kamienie postaci): klik w kamień wybiera
 # postać (bez strzałek na ekranie), klawiatura przechodzi z zawijaniem i omija zablokowane, zablokowanej nie da się
-# wybrać (tylko podpowiedź nad kamieniem), start woła `choose_character` (→ teczki); plansza
+# wybrać (tylko podpowiedź nad kamieniem), start woła `choose_character` (→ życie); plansza
 # odblokowania ma tylko CONTINUE.
 extends GutTest
 
@@ -96,7 +96,8 @@ func test_locked_stone_only_shows_tip() -> void:
 	assert_eq(s._banner.title_key, "CHAR_CONDEMNED_NAME", "ilustracja i sztandar bez zmian")
 	var texts := s._tip.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
 	assert_has(texts, tr("UI_CHAR_LOCKED_TITLE"))
-	assert_string_contains(str(texts[1]), tr("CHAR_PENITENT_NAME"), "warunek – poprzednia postać")
+	var at := ShareTrackSystem.threshold("person", &"gambler")
+	assert_string_contains(str(texts[1]), str(at), "warunek – próg na Kursie udziałów")
 	_click_stone(s, "butcher")
 	assert_eq(_id(s), "butcher")
 
@@ -125,7 +126,7 @@ func test_locked_start_selection_falls_back() -> void:
 	assert_false((s.get_node("BeginLife") as Button).disabled)
 
 
-func test_begin_opens_level_select_with_character() -> void:
+func test_begin_starts_life_with_character() -> void:
 	var s := _screen("condemned")
 	_click_stone(s, "butcher")
 	var b := s.get_node("BeginLife") as Button
@@ -133,8 +134,8 @@ func test_begin_opens_level_select_with_character() -> void:
 	var rec := EventRecorder.new(["character_selected"])
 	b.pressed.emit()
 	rec.stop()
-	assert_false(Run.is_alive, "życie dopiero po wyborze poziomu")
-	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LEVEL_SELECT)
+	assert_true(Run.is_alive, "od razu życie, bez teczek po drodze")
+	assert_eq(Run.character, &"butcher")
 	assert_eq(Meta.last_character, &"butcher")
 	assert_eq(rec.events.size(), 1)
 	assert_eq(str(rec.events[0]["p"].get("source", "")), "choose_character")

@@ -1,6 +1,6 @@
 # ShareTrackAxis – oś przewijania na dole druku „kurs udziałów”: cienka linia przez cały tor, kropka na progu, który
-# coś odblokowuje (pełna – już mamy, pusta – przed nami), kreska na pozostałych poziomach i prosta ramka na odcinku, który widać. Klik i przeciąganie przewija papier
-# (`scrubbed` 0…1 – miejsce na torze).
+# coś odblokowuje (pełna – już mamy, pusta – przed nami), kreska na pozostałych poziomach i prosta ramka na
+# odcinku, który widać. Klik i przeciąganie przewija papier (`scrubbed` 0…1 – miejsce na torze).
 class_name ShareTrackAxis
 extends Control
 

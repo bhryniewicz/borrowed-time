@@ -2,20 +2,21 @@
 # i przyciski-tabliczki (PlaqueButton, Z15) na środku, jeden pod drugim:
 #   CONTINUE (`continue_run`; tylko gdy jest zapis – dwie linie: CONTINUE + `LIFE 7 · Watchmaker · 12:40`
 #            z nagłówka zapisu w `preview` akcji, bez portretu i bez słowa „sand”),
-#   NEW LIFE (`next_life`; bez zapisu pierwszy i wyróżniony; przy zapisie – pytanie MenuConfirm;
+#   NEW LIFE (`next_life`; bez zapisu pierwszy i wyróżniony; przy zapisie – druk AbandonForm;
 #            dalej zawsze wybór postaci i teczki Kręgów – 21.12.2026, okno wyboru Kręgu usunięte),
-#   STAFF FILE (`open_scar_tree`; runda 2 – decyzja autora 14.11, menu ma 5 tabliczek), SETTINGS
+#   STAFF FILE (`open_share_track`; runda 2 – decyzja autora 14.11, menu ma 5 tabliczek), SETTINGS
 #   (`show_screen settings`), QUIT (`quit`).
 # Wygląd: tło MenuBackdrop (biuro firmy), tytuł = ZNAK FIRMOWY „UNDEVIL INC.” (MenuTitle), czerwony tusz bez tła,
 # NABITY na ekran. Przyciski (22.12.2026) – cztery warianty do wyboru autora (`btn_style`): 1 kamienna tabliczka jak
 # kamienie klas (domyślny), 2 ta sama z gotykiem (MenuStoneButton), 3 sam napis (MenuTextButton), 4 kwitek UNDEVIL
 # (MenuSlipButton). Żelazne tabliczki PlaqueButton zostają na innych ekranach.
 # Odłożone, nieużywane: siedziba firmy (MenuBackdropHq).
-# Start gry: LEAD_S ciemnego biura z sygnałem startu (`sfx_start`, 23.12.2026), potem znak spada i uderza (wstrząs
-# kadru, dźwięk `MenuTitle.sfx_hit`) i kolejno wsuwają się przyciski – od lotu znaku INTRO_S ≤ 1,5 s; muzyka menu
-# wchodzi dopiero po wejściu (AudioHub.hold_music). Klik,
+# Start gry: BLACK_S czerni i ciszy, LEAD_S ciemnego biura z sygnałem startu (`sfx_start`, 23.12.2026), potem znak
+# spada i uderza (wstrząs kadru, dźwięk `MenuTitle.sfx_hit`) i kolejno wsuwają się przyciski – od lotu znaku
+# INTRO_S ≤ 1,5 s; ewentualna muzyka menu dopiero po wejściu (AudioHub.hold_music; dziś menu jest ciche). Klik,
 # klawisz lub pad pomija (to wejście nie naciska przycisku). Tylko raz na uruchomienie gry: powrót do menu
-# z życia / Drzewa / Ustawień – wszystko od razu na miejscu. „Ogranicz ruch” – jak powrót.
+# z życia / Drzewa / Ustawień – wszystko od razu na miejscu. „Ogranicz ruch” – jak powrót, a przy starcie gry
+# od razu sam dźwięk stempla (bez ciszy).
 # Usunięte (D211): PEGI, numer buildu (dół Ustawień), CREDITS (zakładka Ustawień + napisy końcowe), podtytuł.
 class_name MainMenuScreen
 extends Control
@@ -33,6 +34,9 @@ const BTN_STEP := 0.08
 const BTN_IN := 0.22
 const BTN_DROP := 26.0
 const INTRO_S := 1.4
+const LOGO_FADE_S := 0.2  # znak pod drukiem porzucenia
+## Czerń i cisza po włączeniu gry, zanim ruszy sygnał startu (s); nie ma jej przy „Ogranicz ruch”.
+const BLACK_S := 1.0
 ## Ciemny kadr przed lotem znaku (s) – tyle gra sygnał startu, zanim spadnie stempel (plik: stempel w LEAD_S + 0,30).
 const LEAD_S := 1.9
 
@@ -45,10 +49,11 @@ static var skip_intro := false  # logo nabite już w tym uruchomieniu gry
 var _backdrop: MenuBackdrop
 var _logo: MenuTitle
 var _intro := false
+var _black: ColorRect  # czerń przed sygnałem startu; null – sygnał już ruszył
 var _title: Control
 var _buttons: VBoxContainer
 var _glow: Control  # poświaty pod całą kolumną
-var _confirm: MenuConfirm = null
+var _confirm: AbandonForm = null
 
 
 func _ready() -> void:
@@ -101,14 +106,29 @@ func _build_title() -> void:
 	_logo.name = "MenuTitle"
 	_logo.position = TITLE_AT
 	_title.add_child(_logo)
-	if skip_intro or Settings.reduce_motion:
-		skip_intro = true
+	if skip_intro:
 		return
 	skip_intro = true
+	if Settings.reduce_motion:
+		AudioHub.play(MenuTitle.sfx_hit)
+		return
 	_intro = true
-	_logo.stamp(LEAD_S)
-	AudioHub.play(sfx_start)
+	_logo.stamp(BLACK_S + LEAD_S)
 	AudioHub.hold_music(true)
+	_black = ColorRect.new()
+	_black.name = "Black"
+	_black.color = Pal.VOID_DEEP
+	_black.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_black.top_level = true  # nad wszystkim, też poza kadrem 1920×1080 (aspect expand)
+	_black.z_index = 1
+	_black.size = get_viewport_rect().size
+	add_child(_black)
+
+
+func _end_black() -> void:
+	if _black != null:
+		_black.queue_free()
+		_black = null
 
 
 ## Start gry: wstrząs kadru z MenuTitle i kolejne wejścia przycisków (przezroczystość + zjazd BTN_DROP).
@@ -120,6 +140,9 @@ func _process(_delta: float) -> void:
 	if t >= INTRO_S or Settings.reduce_motion:
 		_end_intro()
 		return
+	if _black != null and t >= MenuTitle.START_AT - LEAD_S:
+		_end_black()
+		AudioHub.play(sfx_start)
 	var hit := t - MenuTitle.HIT_AT
 	_backdrop.kick(_logo.shake, 1.0 + ReelWinFxKit.punch(hit, 0.0, 0.03, 0.09))
 	_logo.position = TITLE_AT + _logo.shake * 0.35
@@ -143,6 +166,7 @@ func _place_buttons(t: float) -> void:
 ## Koniec albo pominięcie startu: wszystko na miejscu.
 func _end_intro() -> void:
 	_intro = false
+	_end_black()
 	AudioHub.hold_music(false)
 	if _logo.time() < MenuTitle.HIT_AT:
 		AudioHub.stop(sfx_start)  # pominięte przed uderzeniem: sygnał milknie, stempel gra od razu
@@ -213,19 +237,18 @@ func _rebuild() -> void:
 	begin.tooltip_text = MenuBits.why_text(nl)
 	begin.pressed.connect(_on_begin)
 	_buttons.add_child(begin)
-	# runda 2 (decyzja autora 14.11, zmienia Z16/D211): wraca wejście na Drzewo Blizn – `open_scar_tree`; przy
-	# zapisanym życiu Drzewo działa w podglądzie (`LIFE IN PROGRESS` w tooltipie), `< MENU` wraca tutaj.
-	var tree_a := MenuBits.find(&"open_scar_tree")
-	var tree_b := _button(tr("UI_MENU_SCAR_TREE"))
-	tree_b.name = "ScarTree"
-	tree_b.visible = not tree_a.is_empty()
-	tree_b.disabled = tree_a.is_empty() or not bool(tree_a.get("enabled", false))
-	tree_b.tooltip_text = MenuBits.why_text(tree_a)
-	tree_b.pressed.connect(func() -> void:
-		var a := MenuBits.find(&"open_scar_tree")
+	# Kurs udziałów (24.12.2026, zamiast Akt) – `open_share_track`; strzałka wstecz wraca tutaj.
+	var track_a := MenuBits.find(&"open_share_track")
+	var track_b := _button(tr("UI_MENU_SHARE_TRACK"))
+	track_b.name = "ShareTrack"
+	track_b.visible = not track_a.is_empty()
+	track_b.disabled = track_a.is_empty() or not bool(track_a.get("enabled", false))
+	track_b.tooltip_text = MenuBits.why_text(track_a)
+	track_b.pressed.connect(func() -> void:
+		var a := MenuBits.find(&"open_share_track")
 		if not a.is_empty() and bool(a.get("enabled", false)):
-			GameAPI.decide({"id": "open_scar_tree", "params": a.get("params", {})}))
-	_buttons.add_child(tree_b)
+			GameAPI.decide({"id": "open_share_track", "params": a.get("params", {})}))
+	_buttons.add_child(track_b)
 	var st := _button(tr("UI_MENU_SETTINGS"))
 	st.name = "Settings"
 	st.pressed.connect(func() -> void: get_tree().call_group(&"main", &"show_screen", &"settings"))
@@ -257,7 +280,7 @@ static func save_line(info: Dictionary) -> String:
 	return " · ".join(parts)
 
 
-## Opis zapisanego życia w pytaniu o porzucenie (ta sama linia co pod CONTINUE).
+## Opis zapisanego życia na druku porzucenia (ta sama linia co pod CONTINUE).
 func _run_line() -> String:
 	return save_line(MenuBits.find(&"continue_run").get("preview", {}))
 
@@ -270,26 +293,35 @@ func _on_begin() -> void:
 	_begin()
 
 
-func _begin() -> void:
+func _begin() -> bool:
 	var a := MenuBits.find(&"next_life")
-	if not a.is_empty() and bool(a.get("enabled", false)):
-		GameAPI.decide({"id": "next_life", "params": a.get("params", {})})
+	if a.is_empty() or not bool(a.get("enabled", false)):
+		return false
+	return bool(GameAPI.decide({"id": "next_life", "params": a.get("params", {})}).get("ok", false))
 
 
-## Pytanie przed NEW LIFE przy zapisanym życiu = porzucenie bez rozliczenia (ROBOCZE, Q-224 b). Pozycje menu
-## znikają na ten czas – na ekranie zostaje znak i pytanie.
+## Druk przed NEW LIFE przy zapisanym życiu = porzucenie bez rozliczenia (zapis znika przy starcie nowego życia).
+## Pozycje menu i znak znikają na ten czas – na przyciemnionym ekranie zostaje sam druk.
 func _show_confirm() -> void:
-	_buttons.visible = false
-	_glow.visible = false
-	_confirm = MenuConfirm.ask(self, tr("UI_MENU_ABANDON_TITLE"),
-		tr("UI_MENU_ABANDON_BODY").format({"life": _run_line()}))
+	_show_items(false)
+	_confirm = AbandonForm.ask(self, _run_line())
 	_confirm.answered.connect(_on_confirm)
 
 
+## Znak gaśnie pod drukiem (leżałby pod jego górnym brzegiem), pozycje znikają od razu.
+func _show_items(on: bool) -> void:
+	_buttons.visible = on
+	_glow.visible = on
+	create_tween().tween_property(_title, "modulate:a", 1.0 if on else 0.0, LOGO_FADE_S)
+
+
+## Po „porzuć” druk zostaje pod wyborem zlecenia; powrót albo nieudany start – pozycje menu wracają, fokus na KONTYNUUJ.
 func _on_confirm(yes: bool) -> void:
-	_confirm = null
-	_buttons.visible = true
-	_glow.visible = true
-	(_buttons.get_node(^"NewLife") as Control).grab_focus()
+	if yes and _begin():
+		return
 	if yes:
-		_begin()
+		_confirm.queue_free()
+	_confirm = null
+	_show_items(true)
+	var back := _buttons.get_node_or_null(^"Continue")
+	((back if back != null else _buttons.get_node(^"NewLife")) as Control).grab_focus()

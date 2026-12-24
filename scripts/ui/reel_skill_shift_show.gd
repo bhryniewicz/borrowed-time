@@ -55,7 +55,7 @@ func build() -> void:
 	_glow = fx.add_layer(_draw_glow, add)
 	_body = fx.add_layer(_draw_body, fx.mat(MACHINE, cols))
 	_hang = fx.add_layer(_draw_lamps, null)
-	_ink = fx.add_layer(_draw_stamp, fx.mat(STAMP, {&"wear": 0.40}), true)
+	_ink = fx.add_layer(_draw_stamp, fx.mat(STAMP, {&"wear": 0.31}), true)
 	for c: Control in [_glow, _body, _hang]:
 		c.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
@@ -121,7 +121,7 @@ func light(m: ShaderMaterial, ts: float, f: float) -> void:
 	var tubes := Vector4.ZERO
 	for i in 4:  # pasy zapalają się od automatu w lewo
 		var at := u - 0.30 - 0.13 * (3 - i)
-		tubes[i] = 0.5 * f if rm else (0.0 if at < 0.0 else (0.34 + 0.55 * exp(-at / 0.10)) * f)
+		tubes[i] = 0.5 * f if rm else (0.0 if at < 0.0 else (0.55 + 0.75 * exp(-at / 0.12)) * f)
 	m.set_shader_parameter(&"tubes", tubes)
 	var go := clampf(u / 0.34, 0.0, 1.0)  # listwa odbija kartę: od automatu do lewej krawędzi
 	m.set_shader_parameter(&"scan", Vector2(lerpf(fx.field_w(), -120.0, go),

@@ -1,7 +1,7 @@
 # Sonda paska ogólnych perków (PerkStrip) na Piwnicy – prawdziwa gra (main.tscn), stan przez GameAPI, bez zapisu.
 # Wejście płytek; najechanie na płytkę (krótka podpowiedź), przytrzymanie → papirus PerkScroll;
 # klik innej płytki (Kajdany, jeśli są w zestawie) przełącza papirus; zwinięcie; najechanie na kolejną płytkę.
-# `--perks=real` – kilka perków Blizn w Meta (bez zapisu) zamiast zestawu demonstracyjnego.
+# `--perks=real` – kilka perków życia (`Run.perks`) zamiast zestawu demonstracyjnego.
 # `--side` – układ boczny od startu; `--film=v2` – film porównawczy (17.12): dół z poziomami → ulepszenia (1→2, 2→3)
 # → papirus z poziomem → przełączenie na bok → ulepszenie → najechanie → papirus obok kolumny.
 # `--single` – jedna kropka na perku jednopoziomowym;
@@ -51,15 +51,13 @@ func _ready() -> void:
 			Settings.persist = false
 			Settings.reduce_motion = true
 	Save.enabled = false
-	if _real:
-		Meta.perks_owned = [&"sand_reserve", &"slow_grains", &"borrowed_minute", &"steady_hand", &"wax_seal",
-			&"chalk_outline"]
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 
 
 func _setup() -> void:
-	GameAPI.start_life({"seed": 3})
+	GameAPI.start_life({"seed": 3, "perks": ["sand_reserve", "slow_grains", "borrowed_minute", "steady_hand",
+		"chalk_outline"] if _real else []})
 	for l: Node in get_tree().root.find_children("*", "Label", true, false):  # nakładka debug zasłania pasek
 		if l.get_script() != null and str((l.get_script() as Script).resource_path).ends_with("debug_overlay.gd"):
 			(l as Label).hide()

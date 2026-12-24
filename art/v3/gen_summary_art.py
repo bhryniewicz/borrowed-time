@@ -7,8 +7,8 @@ ROBOCZE (status `placeholder`) – docelowo grafika autora.
   report  assets/ui/form/form_report{,_fail}.png  800×866 RGBA – druk raportu po wygranej / przegranej: arkusz jak
           druki poziomów (firm_sheet), kreski działów, przerywane pole pieczątki. Teksty rysuje gra.
   best    assets/ui/stamp/record_stamp_{en,pl}.png – „BEST” / „REKORD”, tusz i ramka jak undevil_stamp.
-  torn    assets/ui/stamp/report_torn_stamp_{en,pl}.png – „TERMINATED” / „ZERWANE” po przegranej (próbka): ten sam
-          odcisk, ciemniejszy tusz, przybity dwa razy i roztarty.
+  torn    assets/ui/stamp/report_torn_stamp_{en,pl}.png – „DENIED” / „ZERWANE” po przegranej: układ, tusz i ramka
+          undevil_stamp, pod słowem podwójna linia bez „INC.”.
   void    assets/ui/stamp/report_void_strokes.png – pole pieczątki skreślone piórem (próbka). Bez tekstu.
 
 Użycie: python3 art/v3/gen_summary_art.py [bg report best torn void]
@@ -69,39 +69,28 @@ def build_best() -> None:
         g.save(f"record_stamp_{loc}.png", rgb, a)
 
 
-# ---------------------------------------------------------------- przegrana: próbki pola pieczątki
+# ---------------------------------------------------------------- przegrana: pole pieczątki
 
-TORN_INK = (0.46, 0.035, 0.05)  # ciemniejszy niż gen_undevil_stamp.INK
 PEN_INK = (0.52, 0.05, 0.06)
 
 
-def _over(rgb, a, rgb2, a2):
-    """Warstwa 2 na warstwie 1 (alfa prosta)."""
-    out = a2 + a * (1 - a2)
-    mix = (rgb2 * a2[..., None] + rgb * (a * (1 - a2))[..., None]) / (out[..., None] + 1e-6)
-    return mix, out
-
-
 def build_torn() -> None:
-    """Przybite ze złością: pierwszy, słabszy odcisk obok, drugi mocny, tusz roztarty w bok ruchem ręki."""
-    import cv2
+    """Zlecenie przegrane: dokładnie układ `undevil_stamp` (ramka, krój, podwójna linia, przetarcia), bez „INC.”."""
     import numpy as np
     import gen_undevil_stamp as g
-    pad = 22
-    for loc, word, w, h in (("en", "TERMINATED", 344, 142), ("pl", "ZERWANE", 330, 142)):
-        g.sign_mask = lambda cw, ch, box, t=word: g._text(t, "BlackOpsOne-Regular.ttf", box, cw, ch, 24)
-        rgb, a = g.imprint(w, h, (pad, pad, w - pad, h - pad), True, 83, TORN_INK, 0.45)
-        rgb1, a1 = g.imprint(w, h, (pad, pad, w - pad, h - pad), True, 29, TORN_INK, 1.5)
-        turn = cv2.getRotationMatrix2D((w / 2, h / 2), -2.6, 1.0)
-        turn[:, 2] += (6, -7)
-        ghost = cv2.warpAffine(a1.astype(np.float32), turn, (w, h)) * 0.42
-        smear = np.zeros((1, 35), np.float32)
-        smear[0, :18] = np.linspace(0, 1, 18)  # ślad tylko w prawo
-        drag = cv2.filter2D(a.astype(np.float32), -1, smear / smear.sum(), borderType=cv2.BORDER_CONSTANT)
-        streak = cv2.resize(np.random.default_rng(5).random((h // 2, 3)).astype(np.float32), (w, h))
-        drag *= 0.2 + 0.55 * streak
-        under, ua = _over(rgb1, ghost, np.full_like(rgb, TORN_INK), drag)
-        rgb, a = _over(under, ua, rgb, a)
+
+    def mask(word, cw, ch, box):
+        x0, y0, x1, y1 = box
+        h = y1 - y0
+        m = g._text(word, "BlackOpsOne-Regular.ttf", (x0, y0, x1, y0 + h * 0.69), cw, ch, 14)
+        for t, b in ((0.80, 0.875), (0.915, 0.94)):  # linie jak w gen_undevil_stamp.sign_mask, na całą szerokość
+            m = np.maximum(m, g._poly([(x0, y0 + h * t), (x1, y0 + h * t), (x1, y0 + h * b), (x0, y0 + h * b)], cw, ch))
+        return m
+
+    w, h = 480, 237  # sama ramka jak na undevil_stamp: 472 px, 2,06:1
+    for loc, word in (("en", "DENIED"), ("pl", "ZERWANE")):
+        g.sign_mask = lambda cw, ch, box, t=word: mask(t, cw, ch, box)
+        rgb, a = g.imprint(w, h, (4, 4, w - 4, h - 4), True, 47, g.INK)
         g.save(f"report_torn_stamp_{loc}.png", rgb, a)
 
 

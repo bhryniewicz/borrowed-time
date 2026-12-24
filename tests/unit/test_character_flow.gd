@@ -1,5 +1,5 @@
 extends GutTest
-# M11 §12, 21.12.2026: przeplyw startu (StartFlow) – postac → teczka → zycie, zablokowana nie
+# M11 §12, 21.12.2026: przeplyw startu (StartFlow, 24.12.2026) – teczka → postac → zycie, zablokowana nie
 # startuje (poza --allow-locked), PLAY AS zaznacza postac, Zegarmistrz ze Skrzynia Kluczy i Katem (D22b).
 
 const EventRecorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -26,19 +26,20 @@ func _listed(id: StringName, params: Dictionary = {}) -> Dictionary:
 	return {}
 
 
-## Dwa zycia -> Rzeznik odblokowany, plansza czeka.
+## Zycie z kursem na progu Rzeznika -> odblokowany, plansza czeka.
 func _unlock_butcher() -> void:
+	Meta.scars = ShareTrackSystem.threshold("person", &"butcher")
 	GameAPI.start_life({"seed": 20})
 	GameAPI.end_life(&"test")
 
 
-## 21.12.2026: wybor postaci zawsze (takze na swiezym koncie), potem teczki Kregow.
+## 24.12.2026: najpierw teczki Kregow, potem wybor postaci (zawsze, takze na swiezym koncie).
 func test_first_start_opens_select() -> void:
 	assert_eq(StartFlow.to_json()["step"], "none")
 	var r := GameAPI.decide({"id": "next_life"})
 	assert_true(r["ok"])
 	assert_false(Run.is_alive)
-	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_SELECT)
+	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LEVEL_SELECT)
 
 
 func test_full_flow_to_life() -> void:
@@ -47,25 +48,32 @@ func test_full_flow_to_life() -> void:
 	GameAPI.decide({"id": "continue_unlock"})
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LIFE_SUMMARY)
 	var r := GameAPI.decide({"id": "next_life"})
-	assert_eq(r["result"]["screen"], "character_select")
-	assert_eq(GameAPI.snapshot()["screen"], "character_select")
-	assert_eq(GameAPI.snapshot()["start_flow"]["step"], "character")
-	assert_false(bool(_listed(&"back_to_characters")["enabled"]), "poza teczkami – niedostepne")
-	var c := GameAPI.decide({"id": "choose_character", "params": {"character": "butcher"}})
-	assert_eq(c["result"]["screen"], "level_select")
+	assert_eq(r["result"]["screen"], "level_select")
 	assert_eq(GameAPI.snapshot()["screen"], "level_select")
 	assert_eq(GameAPI.snapshot()["start_flow"]["step"], "level")
-	assert_eq(GameAPI.snapshot()["start_flow"]["selected"], {"character": "butcher", "circle": 1, "level": 1})
-	assert_true(bool(GameAPI.decide({"id": "back_to_characters"})["ok"]))
-	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_SELECT)
-	GameAPI.decide({"id": "choose_character", "params": {"character": "butcher"}})
-	var rec := EventRecorder.new(["level_selected"])
-	var b := GameAPI.decide({"id": "begin_life", "params": {"circle": 1, "level": 1, "seed": 5}})
+	assert_false(bool(_listed(&"back_to_levels")["enabled"]), "poza wyborem postaci – niedostepne")
+	Meta.levels_closed = ["1:1"] as Array[String]
+	var c := GameAPI.decide({"id": "choose_level", "params": {"circle": 1, "level": 2}})
+	assert_eq(c["result"]["screen"], "character_select")
+	assert_false(Run.is_alive, "zycie dopiero po wyborze postaci")
+	assert_eq(GameAPI.snapshot()["screen"], "character_select")
+	assert_eq(GameAPI.snapshot()["start_flow"]["step"], "character")
+	assert_eq(GameAPI.snapshot()["start_flow"]["selected"], {"character": "condemned", "circle": 1, "level": 2})
+	assert_true(bool(GameAPI.decide({"id": "back_to_levels"})["ok"]))
+	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LEVEL_SELECT)
+	GameAPI.decide({"id": "choose_level", "params": {"circle": 1, "level": 2}})
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(Meta.to_dict()))
+	Meta.load_from_dict(saved)
+	assert_eq([Meta.last_circle, Meta.last_level], [1, 2], "wybrany poziom przetrwa zapis Meta")
+	var rec := EventRecorder.new(["character_selected", "level_selected"])
+	var b := GameAPI.decide({"id": "choose_character", "params": {"character": "butcher"}})
 	rec.stop()
 	assert_true(b["ok"])
-	assert_eq(rec.events[0]["p"], {"circle": 1, "level": 1})
-	assert_eq(Run.character, &"butcher")
-	assert_eq(Run.run_seed, 5)
+	assert_eq(rec.events.map(func(e: Dictionary) -> Dictionary: return e["p"]), [
+		{"character": "butcher", "source": "choose_character", "locked": false}, {"circle": 1, "level": 2}])
+	assert_true(Run.is_alive)
+	assert_eq([Run.character, Run.circle, Run.level], [&"butcher", 1, 2])
+	assert_eq(GameAPI.between_screen, &"")
 	assert_eq(Run.machines.instances[0].def_id, &"sand_cage")
 	assert_eq(Meta.last_character, &"butcher", "ostatnia postac zapamietana")
 	GameAPI.end_life(&"test")
@@ -77,6 +85,13 @@ func test_choose_locked_rejected() -> void:
 	var r := GameAPI.decide({"id": "choose_character", "params": {"character": "butcher"}})
 	assert_false(r["ok"])
 	assert_eq(r["result"]["why_disabled"], CharacterSystem.WHY_LOCKED)
+
+
+func test_choose_locked_level_rejected() -> void:
+	var r := GameAPI.decide({"id": "choose_level", "params": {"circle": 1, "level": 2}})
+	assert_false(r["ok"])
+	assert_eq(r["result"]["why_disabled"], String(LevelSystem.WHY_LOCKED_LEVEL))
+	assert_eq(Meta.last_level, 1)
 
 
 func test_new_badge_until_played() -> void:
@@ -130,11 +145,10 @@ func test_clockmaker_starts_with_key_chest_and_executioner() -> void:
 	assert_gt(Run.helpers.list[0].placed, 0, "Kat sam kladzie ofiary przy Skrzyni")
 
 
-func test_clockmaker_with_flock_two_helpers() -> void:
+func test_clockmaker_with_third_hand_two_helpers() -> void:
 	Meta.characters_unlocked.append(&"clockmaker")
-	Meta.perks_owned = [&"pact_of_the_flock"] as Array[StringName]
-	GameAPI.start_life({"seed": 8, "character": &"clockmaker"})
-	assert_eq(Run.helpers.list.size(), 2, "Kat postaci + pomocnik Paktu (12 §3)")
+	GameAPI.start_life({"seed": 8, "perks": ["third_hand"], "character": &"clockmaker"})
+	assert_eq(Run.helpers.list.size(), 2, "Kat postaci + pomocnik z perka (12 §3)")
 	assert_eq(Run.helpers.list[0].origin, HelperSystem.ORIGIN_CHARACTER, "postac pierwsza")
 
 

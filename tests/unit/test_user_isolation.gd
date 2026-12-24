@@ -15,8 +15,8 @@ func test_settings_path_is_test_path() -> void:
 
 
 func test_enabled_save_does_not_see_player_run() -> void:
-	# Nawet po wlaczeniu Save (jak test_scar_tree_system) has_run() czyta tylko testowy run.json – zapisane zycie
-	# gracza w user://run.json nie blokuje buy_perk (run_in_progress).
+	# Nawet po wlaczeniu Save has_run() czyta tylko testowy run.json – zapisane zycie
+	# gracza w user://run.json nie wplywa na testy.
 	var old := Save.enabled
 	if FileAccess.file_exists(Save.run_path):
 		DirAccess.remove_absolute(Save.run_path)

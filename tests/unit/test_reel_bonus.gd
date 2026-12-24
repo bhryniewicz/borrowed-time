@@ -191,6 +191,7 @@ func test_jackpot_biggest_payout() -> void:
 
 
 func test_schematic_prize_unlocks_and_falls_back() -> void:
+	Meta.scars = 100000  # caly Kurs udzialow – wszystkie Maszyny w puli
 	_only("schematic")
 	var r := Run.reels.spin_bonus()
 	var ids: Array = r["total"]["schematics"]
@@ -218,6 +219,7 @@ func test_schematic_prize_unlocks_and_falls_back() -> void:
 ## 21.12.2026: bonus automatu = zrodlo schematu (zakupu brak). Pelna droga gracza: zwykle spiny az do bonusu, spin
 ## bonusowy wajcha (GameAPI), domyslne wagi z danych – schemat przyznany ze zrodlem reels.
 func test_bonus_grants_schematic_through_game_api() -> void:
+	Meta.scars = 100000
 	var got: Array = []
 	var cb := func(p: Dictionary) -> void: got.append(p)
 	EventBus.schematic_bought.connect(cb)

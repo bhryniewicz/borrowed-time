@@ -22,7 +22,7 @@ static func chambers_count(sv: SurvivorSystem) -> int:
 	return maxi(sv.cauldrons_max(), sv.cauldrons.size())
 
 
-## Dusze za wynik souls_x3: wycena z chwili ocalenia × survivors.alembic_souls_mult.
+## Dusze za wynik souls_x3 (od 24.12.2026 tylko stary zapis): wycena z chwili ocalenia × survivors.alembic_souls_mult.
 static func souls_yield(s: SurvivorSystem.SurvivorInst) -> int:
 	if s == null:
 		return 0

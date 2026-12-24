@@ -1,8 +1,8 @@
 // SKAZANIEC: gruby łańcuch wpada w kadr, napina się w poprzek starej ilustracji (wgniata ją i kruszy), środkowe ogniwo
 // pęka (HIT), końce łańcucha odskakują, a ilustracja rozpada się na odłamki lecące w kamerę.
 import * as THREE from 'three';
-import { PAL, rng, envFrom } from '../transitions/common.js';
-import { surfaces, smooth, outCubic } from '../transitions/office.js';
+import { PAL, rng, envFrom } from './kit.js';
+import { surfaces, smooth, outCubic } from './kit.js';
 import { rig, V, CAM_Z, voronoi, jag, fly, axis, swarm, glow, span, lerp } from './aparat.js';
 
 const TAUT = 9, HIT = 18, C = V(1.5, 0.35, 0);             // punkt pęknięcia (przy postaci)
@@ -15,7 +15,7 @@ export async function make() {
   scene.environmentIntensity = 0.75;
   const iron = std([0.27, 0.255, 0.27], 0.9, { rust: 0.6, rustCol: [0.22, 0.12, 0.1], bumpScale: 7 });
   const rough = std([0.2, 0.19, 0.22], 0.5, { rust: 0.2, bumpScale: 7, metalness: 0.25 });
-  const hotCore = new THREE.MeshStandardMaterial({ color: 0x2c2628, emissive: 0xe0522a, emissiveIntensity: 1, roughness: 0.75, metalness: 0.4,
+  const hotCore = new THREE.MeshStandardMaterial({ color: 0x2c2628, emissive: 0xc23c1e, emissiveIntensity: 1, roughness: 0.75, metalness: 0.4,
     flatShading: true });
 
   // --- ogniwo: stadion z grubego drutu, spawane w połowie boku
@@ -37,7 +37,7 @@ export async function make() {
     const m = new THREE.Mesh(new THREE.TubeGeometry(cv, 40, WIRE, 14, false), iron); m.castShadow = true; g.add(m);
     for (const e of [0, 1]) { const p = cv.getPoint(e), t = cv.getTangent(e).multiplyScalar(e ? 1 : -1);
       const geo = new THREE.IcosahedronGeometry(WIRE * 0.97, 1), q = geo.attributes.position, rr = rng(9 + e);
-      for (let i = 0; i < q.count; i++) q.setY(i, q.getY(i) * (0.2 + rr() * 0.5));
+      for (let i = 0; i < q.count; i++) q.setY(i, q.getY(i) * (0.3 + rr() * 1.5));
       geo.computeVertexNormals();
       const c = new THREE.Mesh(geo, hotCore); c.position.copy(p); c.quaternion.setFromUnitVectors(V(0, 1, 0), t); g.add(c); }
     g.visible = false; scene.add(g); return g; };
@@ -140,7 +140,7 @@ export async function make() {
         w: 11, g: 14 }, tau); if (h.position.z > CAM_Z - 1.4) h.visible = false; h.scale.setScalar(A.scale); });
     chips(f); dust(f); frag(f); sparks(f);
     const strain = smooth(span(f, 12, HIT)) * (f < HIT ? 1 : 0), burst = f >= HIT ? Math.exp(-(f - HIT) * 0.3) : 0;
-    heat.intensity = strain * 13 + burst * 95; hotCore.emissiveIntensity = 0.04 + 1.5 * Math.exp(-Math.max(0, f - HIT) * 0.17);
+    heat.intensity = strain * 13 + burst * 95; hotCore.emissiveIntensity = 0.03 + 1.0 * Math.exp(-Math.max(0, f - HIT) * 0.4);
     flash.position.set(C.x, C.y, 1.6);
     flash.material.opacity = strain * 0.16 + burst * 0.75; flash.scale.setScalar(3 + burst * 8);
   });

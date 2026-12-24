@@ -1,7 +1,7 @@
 # ReelSkillStorm – część „NA MAPIE” umiejętności „Burza” (PROPOZYCJA, 23.12.2026): plan uderzeń i ich rysowanie.
 # 37 piorunów w seriach (jeden → sześć → dziewięć → … → finał), miejsca z haszu ziarna (bez losowania): każdy
 # kolejny daleko od ostatnich i obok przeszkód (`avoid`, px ekranu – np. Maszyny). Klatki: art/v3/three/skill_bolt/.
-# Czysty pokaz: niczego nie zabija i nie zna stanu gry. Czas `t` = sekundy od początku burzy; rysuje ReelSkillFx.
+# Czysty pokaz: niczego nie zabija i nie zna stanu gry. Czas `t` = sekundy od początku burzy; rysuje ReelSkillStormShow.
 class_name ReelSkillStorm
 extends RefCounted
 

@@ -157,7 +157,6 @@ NINE = {
     "meter_fill_blood": (fill(4, 6, "blood", top=("alarm", 2)), (0, 2, 0, 0), (0, 0), "fill blood + 2 px alarm"),
     "meter_fill_grace": (fill(4, 6, "grace", bottom=("grace-dark", 2)), (0, 0, 0, 2), (0, 0),
                          "fill grace + 2 px grace-dark u dołu"),
-    "plaque_bone": (boxed(12, 12, INK4, "bone", 4), (4, 4, 8, 8), (4, 4), "PausedBadge (.ov-badge): bone, ink 4, cień 4"),
     # ---- M2: Piwnica (ściana, posadzka, Maszyny) – CSS makiety ScreenCellar / bundle.css systemu
     "pull": (boxed(10, 10, [("ink", 3)], "bone", 3), (3, 3, 6, 6), (3, 3),
              "Dymek PULL! / etykieta celu (.cl-pull, .cl-tgtlbl): bone, ink 3, cień 3"),
@@ -534,7 +533,6 @@ def write_theme() -> None:
     sbt("sb_fill_sand", "meter_fill_sand")
     sbt("sb_fill_blood", "meter_fill_blood")
     sbt("sb_fill_grace", "meter_fill_grace")
-    sbt("sb_badge", "plaque_bone", (16, 8, 16, 8))
     # M2: Piwnica (ściana, posadzka, Maszyny, ekran Budowy)
     sbt("sb_pull", "tip", (9, 7, 9, 6))
     sbt("sb_wave", "wave", (8, 4, 8, 6))
@@ -670,8 +668,6 @@ def write_theme() -> None:
         "LabelSpeech/font_sizes/font_size = 22", 'LabelSpeech/fonts/font = ExtResource("f_body")',
         'LabelSpeechWho/base_type = &"Label"', f"LabelSpeechWho/colors/font_color = {col('blood')}",
         "LabelSpeechWho/font_sizes/font_size = 16", 'LabelSpeechWho/fonts/font = ExtResource("f_s16")',
-        'LabelBadge/base_type = &"Label"', f"LabelBadge/colors/font_color = {col('void')}",
-        "LabelBadge/font_sizes/font_size = 24", 'LabelBadge/fonts/font = ExtResource("f_s24")',
         'LabelAlarm/base_type = &"Label"', f"LabelAlarm/colors/font_color = {col('alarm')}",
         "LabelAlarm/font_sizes/font_size = 16", 'LabelAlarm/fonts/font = ExtResource("f_s16")',
         # Panele
@@ -682,7 +678,6 @@ def write_theme() -> None:
         'PanelPlaque/base_type = &"PanelContainer"', 'PanelPlaque/styles/panel = SubResource("sb_plaque")',
         'PanelFrame/base_type = &"Panel"', 'PanelFrame/styles/panel = SubResource("sb_frame")',
         'PanelField/base_type = &"Panel"', 'PanelField/styles/panel = SubResource("sb_field")',
-        'PausedBadge/base_type = &"PanelContainer"', 'PausedBadge/styles/panel = SubResource("sb_badge")',
         'PanelFrameAlarm/base_type = &"Panel"', 'PanelFrameAlarm/styles/panel = SubResource("sb_frame_alarm")',
         'PipeH/base_type = &"Panel"', 'PipeH/styles/panel = SubResource("sb_pipe_h")',
         'PipeV/base_type = &"Panel"', 'PipeV/styles/panel = SubResource("sb_pipe_v")',

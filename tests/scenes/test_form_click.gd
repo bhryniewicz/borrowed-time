@@ -32,12 +32,17 @@ func _points(size: Vector2) -> Array[Vector2]:
 		size * Vector2(0.5, 0.85)]
 
 
-func _click(form: Control, at: Vector2) -> void:
+func _hover(form: Control, at: Vector2) -> Vector2:
 	var p := form.get_global_transform_with_canvas() * at
 	var m := InputEventMouseMotion.new()
 	m.position = p
 	m.global_position = p
 	get_viewport().push_input(m, true)
+	return p
+
+
+func _click(form: Control, at: Vector2) -> void:
+	var p := _hover(form, at)
 	for down: bool in [true, false]:
 		var e := InputEventMouseButton.new()
 		e.button_index = MOUSE_BUTTON_LEFT
@@ -93,13 +98,17 @@ func _survivor(at: Vector2, calm: bool) -> void:
 	var f := s.forms()[i]
 	assert_eq(f.mouse_default_cursor_shape, Control.CURSOR_POINTING_HAND)
 	var before := _places(s.forms())
+	_hover(f, at)
+	await wait_process_frames(2)
+	assert_true(f._mark.visible, "wskazane pole pieczątki ma ramkę")
+	assert_false(f._imprint.visible, "wskazanie nie pokazuje pieczątki")
 	_click(f, at)
 	assert_eq(s.state, SurvivorForms.St.PICK, "klik w %s" % at)
 	assert_eq(s._picked, str(f.opt["key"]))
 	if not calm:
 		await _until(s, SurvivorForms.St.OUT)
 	else:
-		assert_true(f._ghost.visible and f._ghost.modulate.a == 1.0, "ogranicz ruch: odcisk od razu")
+		assert_true(f._imprint.visible, "ogranicz ruch: odcisk od razu")
 		assert_false(f._tool.visible)
 	assert_eq(_places(s.forms()), before, "druki leżą nieruchomo")
 	for x in s.forms():

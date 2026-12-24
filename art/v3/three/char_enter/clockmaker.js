@@ -1,8 +1,8 @@
 // ZEGARMISTRZ: koperta zegarka nadlatuje od kamery i osiada na kadrze, przysłona ze stalowych listków zamyka się obrotem
 // (HIT – zatrzask, wskazówki stają na XII), koła zębate przeskakują o ząb, przysłona otwiera się, a zegarek mija kamerę.
 import * as THREE from 'three';
-import { PAL, rng, envFrom } from '../transitions/common.js';
-import { canvas, ctex, surfaces, smooth, outCubic } from '../transitions/office.js';
+import { PAL, rng, envFrom } from './kit.js';
+import { canvas, ctex, surfaces, smooth, outCubic } from './kit.js';
 import { rig, V, CAM_Z, axis, swarm, span, lerp } from './aparat.js';
 
 const HIT = 20, OPEN = 27, C = V(1.7, 0, 0), BLADES = 10;

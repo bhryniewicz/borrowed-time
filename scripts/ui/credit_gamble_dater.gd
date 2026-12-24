@@ -124,7 +124,7 @@ func _apply(delta: float) -> void:
 	if _t >= stop and not _snapped:
 		_snapped = true
 		AudioHub.play("crystal_insert")
-		AudioHub.play("reel_win_seal" if _won else "backfire", {"volume_db": -4.0})
+		AudioHub.play("reel_win_seal_v3" if _won else "backfire", {"volume_db": -4.0})
 	_drum.queue_redraw()
 	_move(_t - stop - SETTLE_S - READ_S)
 

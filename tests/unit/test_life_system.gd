@@ -31,8 +31,8 @@ func after_each() -> void:
 
 
 ## Zycie bez zadnej decyzji do 0 piasku.
-func _idle_life(life_seed: int = 1, start_sand: float = -1.0) -> Dictionary:
-	var opts := {"seed": life_seed}
+func _idle_life(life_seed: int = 1, start_sand: float = -1.0, perks: Array = []) -> Dictionary:
+	var opts := {"seed": life_seed, "perks": perks}
 	if start_sand > 0.0:
 		opts["overrides"] = {"hourglass.start_sand": start_sand}
 	GameAPI.start_life(opts)
@@ -74,8 +74,7 @@ func test_settle_floors_partial_minutes() -> void:
 
 
 func test_borrowed_minute_once() -> void:
-	Meta.perks_owned = [&"borrowed_minute"]
-	GameAPI.start_life({"seed": 1, "overrides": {"hourglass.start_sand": 60}})
+	GameAPI.start_life({"seed": 1, "perks": ["borrowed_minute"], "overrides": {"hourglass.start_sand": 60}})
 	GameAPI.advance(DB.balance.s_to_ticks(60.0))
 	assert_true(Run.is_alive, "Borrowed Minute ratuje przy 0:00")
 	assert_almost_eq(Hourglass.sand_s(), 60.0, 0.06)
@@ -92,9 +91,8 @@ func test_borrowed_minute_once() -> void:
 
 
 func test_borrowed_minute_resets_each_life() -> void:
-	Meta.perks_owned = [&"borrowed_minute"]
-	_idle_life(1, 60.0)
-	_idle_life(2, 60.0)
+	_idle_life(1, 60.0, ["borrowed_minute"])
+	_idle_life(2, 60.0, ["borrowed_minute"])
 	assert_eq(rec.count("borrowed_minute_used"), 2, "raz na kazde zycie")
 
 
@@ -186,7 +184,7 @@ func test_state_between_lives_actions() -> void:
 		if a["enabled"]:
 			ids.append(String(a["id"]))
 	assert_true(ids.has("begin_life"))
-	assert_true(ids.has("open_scar_tree"))
+	assert_true(ids.has("open_share_track"))
 	assert_false(ids.has("place_victim"))
 	assert_false(ids.has("noop"), "w zyciu – tylko akcje zycia")
 	var snap := GameAPI.snapshot()

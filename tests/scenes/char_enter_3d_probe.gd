@@ -20,7 +20,8 @@ func _ready() -> void:
 	Save.enabled = false
 	Settings.reduce_motion = opt["motion"] == "reduced"
 	var tour: bool = opt["tour"] != ""
-	var list: Array[String] = ORDER if tour else [String(opt["to"])] as Array[String]
+	var list: Array[String] = []
+	list.assign(ORDER if tour else [opt["to"]])
 	var prev := String(ORDER[-1] if tour else opt["from"])
 	_fx = CharEnter3D.new()
 	_fx.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

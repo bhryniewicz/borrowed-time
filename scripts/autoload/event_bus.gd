@@ -155,11 +155,19 @@ signal screen_opened(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal screen_closed(payload: Dictionary)
 
-# M3 – smierc, Blizny, Drzewo Blizn, hooki efektow (API.md §3)
+# M3 – smierc, Udzialy, kurs udzialow, hooki efektow (API.md §3)
+## Kurs udzialow: nowe odblokowania {shares, before, source, unlocks: [{kind, id, at, icon, name_key, desc_key}]}.
 @warning_ignore("unused_signal")
-signal perk_carved(payload: Dictionary)
+signal share_unlocks(payload: Dictionary)
+## Oferta „postaw premie” po rozliczeniu (przed life_settled): {stake, win, chance, finished}.
 @warning_ignore("unused_signal")
-signal tree_reset(payload: Dictionary)
+signal share_gamble_offered(payload: Dictionary)
+## Rozstrzygnieta: {accepted, state: declined|won|lost, stake, gained, source: decision|left|reload}.
+@warning_ignore("unused_signal")
+signal share_gamble_resolved(payload: Dictionary)
+## Ekran kursu dorysowal linie do biezacego stanu: {shares}.
+@warning_ignore("unused_signal")
+signal share_track_seen(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal scars_changed(payload: Dictionary)
 @warning_ignore("unused_signal")
@@ -210,8 +218,6 @@ signal schematics_seen(payload: Dictionary)
 signal crystal_spent(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal machine_backfired(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal perk_option_chosen(payload: Dictionary)
 
 # M6 – Ocaleni, Alembik, pomocnicy (API.md §3)
 @warning_ignore("unused_signal")
@@ -307,7 +313,7 @@ signal character_unlocked(payload: Dictionary)
 signal character_selected(payload: Dictionary)
 
 # 21.12.2026 – poziomy trudnosci Kregow (LevelSystem, StartFlow).
-## Wybor zatwierdzony (begin_life): {circle, level}.
+## Wybor zatwierdzony przy starcie zycia (choose_character / begin_life): {circle, level}.
 @warning_ignore("unused_signal")
 signal level_selected(payload: Dictionary)
 ## Wszystkie fale przeszly (rozliczenie): {circle, level, first, waves, time_s}.

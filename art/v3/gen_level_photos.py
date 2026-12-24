@@ -3,7 +3,7 @@
 
 Wejście: art/v3/src/level_art/arkusz_{1,2,3}.png – trzy arkusze 3×3 rozdzielone cienkimi jasnymi liniami.
 Wyjście: art/v3/src/level_art/kadry/a<arkusz>_<nr>.png – kadry bez linii podziału (nr 1–9 wierszami),
-         assets/sprites/v3/level_photos/level_photo_<Krąg>_<poziom>.png – 490×388 (= LevelOrderForm.PHOTO), sam kadr
+         assets/sprites/v3/level_photos/level_photo_<Krąg>_<poziom>.png – 490×416 (= LevelOrderForm.PHOTO), sam kadr
          i powiększenie Lanczos, kolory oryginału. Obszarpany brzeg (level_photo_edge_N) i malowanie dokłada gra.
 Zamiana obrazków między poziomami = zmiana PRZYDZIAL i ponowne uruchomienie. Wpisy manifestu już są.
 Użycie: python3 art/v3/gen_level_photos.py [<arkusz podglądowy>.png]
@@ -17,7 +17,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "art/v3/src/level_art"
 OUT = ROOT / "assets/sprites/v3/level_photos"
-PX = (490, 388)
+PX = (490, 416)
 CUT = 4  # px odcinane po obu stronach linii podziału
 
 # (Krąg, poziom): (arkusz, nr kadru, lewa krawędź kadru w px kadru źródłowego, co widać)

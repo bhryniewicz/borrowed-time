@@ -1,11 +1,12 @@
 # Dzwiek i muzyka (M12, szkielet): wezel tworzony przez main.gd (nie autoload – project.godot bez zmian), dostep
 # statyczny AudioHub.play(id). Mapa: data/audio.json (DB.audio): sounds id -> {file, bus, volume_db, pitch_var},
 # music (petle), screen_music (ekran -> petla), triggers (zdarzenie EventBus -> dzwiek). Systemy gry nie znaja
-# audio – Audio tylko slucha EventBus i czyta stan (Hourglass.alarm, Run.is_alive) do tykania.
+# audio – Audio tylko slucha EventBus. Koncowka czasu (24.12.2026): jedno tykniecie `alarm_enter` na `alarm_started`
+# (timer robi sie czerwony), bez tykania w petli.
 # Zasady: pula balance.audio.pool_size odtwarzaczy SFX, ten sam dzwiek najwyzej co audio.throttle_ms, wlasny
 # RandomNumberGenerator (wariacja wysokosci) – nie rusza strumieni Rng gry; brakujacy plik = cisza bez bledu;
 # glosnosci = szyny Master/Music/SFX/Clock (Settings.apply_audio;
-# Clock – tykanie, Z18). Muzyka: przejscie skokami glosnosci w
+# Clock – tykniecie konca czasu, Z18). Muzyka: przejscie skokami glosnosci w
 # audio.crossfade_steps krokach (bez krzywych). Spec: docs/mechaniki/ustawienia_i_zapis.md §5.
 class_name AudioHub
 extends Node
@@ -38,7 +39,6 @@ var _music_held: bool = false
 var _streams: Dictionary = {}  # path -> AudioStream | null
 var _last_ms: Dictionary = {}  # id -> msec
 var _rng := RandomNumberGenerator.new()
-var _tick_acc: float = 0.0
 var _connections: Array[Dictionary] = []
 ## false w trybie --headless (sterownik Dummy nic nie gra): logika (liczniki, music_id, petle) dziala, ale
 ## odtwarzacze nie dostaja play() – playbacki nie zostaja w AudioServer przy wyjsciu (wycieki ObjectDB, M12).
@@ -47,6 +47,8 @@ var _audible: bool = DisplayServer.get_name() != "headless"
 var _loops: Dictionary = {}
 ## id -> bool: petla wlaczona (stan logiczny, niezalezny od sterownika audio w headless).
 var _loop_on: Dictionary = {}
+## id -> Tween wejscia / wyciszenia petli (loop_triggers.<id>.fade_s).
+var _loop_fade: Dictionary = {}
 
 
 func _ready() -> void:
@@ -98,6 +100,8 @@ func _exit_tree() -> void:
 ## zostaja w AudioServer i przy wyjsciu leca "ObjectDB instances leaked" / "resources still in use". Wezly zostaja
 ## (zwalnia je drzewo); ponowne wejscie do drzewa dziala, bo play_* ustawia stream od nowa.
 func _release_players() -> void:
+	for id: String in _loop_fade.keys():
+		_kill_loop_fade(id)
 	var players: Array[AudioStreamPlayer] = []
 	players.append_array(_pool)
 	for p: Variant in _loops.values():
@@ -280,7 +284,7 @@ func _on_event(payload: Dictionary, event: StringName) -> void:
 # --- petle (Q-226, D83) -------------------------------------------------------------------------------------
 # loop_triggers: id -> {start, stop, recheck, while, stop_on_pause}. start = gra, gdy warunek spelniony; stop =
 # cisza; recheck = gra albo cisza wg warunku. Pauza: muzyka na pauze nie reaguje (zmienia ja tylko
-# screen_changed), ale petla alarmu stoi jak tykanie (stop_on_pause) – alarm dotyczy plynacego piasku.
+# screen_changed), ale petla alarmu stoi (stop_on_pause) – alarm dotyczy plynacego piasku.
 
 func _connect_loops() -> void:
 	var loops: Dictionary = DB.audio.get("loop_triggers", {})
@@ -295,7 +299,8 @@ func _connect_loops() -> void:
 			for ev: Variant in spec.get(kind, []):
 				var name := StringName(str(ev))
 				if EventBus.has_signal(name):
-					var c := _on_loop_event.bind(id, kind)
+					# Lambda, nie bind(): dwie petle na tym samym zdarzeniu – bind daje rowne Callable i druga by odpadla.
+					var c := func(p2: Dictionary) -> void: _on_loop_event(p2, id, kind)
 					EventBus.connect(name, c)
 					_connections.append({"signal": name, "callable": c})
 
@@ -317,6 +322,43 @@ func is_loop_playing(id: String) -> bool:
 	return bool(_loop_on.get(id, false))
 
 
+## Petla tla wlaczana przez ekran (bulgot Alembiku): on – gra (druga prosba nic nie dubluje), off – cichnie przez
+## loop_triggers.<id>.fade_s i staje. Brak instancji = nic.
+static func set_loop(id: String, on: bool) -> void:
+	if instance == null:
+		return
+	if on:
+		instance.start_loop(id)
+	else:
+		instance.fade_out_loop(id)
+
+
+func fade_out_loop(id: String) -> void:
+	if not is_loop_playing(id):
+		return
+	var s := _loop_fade_s(id)
+	if s <= 0.0:
+		stop_loop(id)
+		return
+	_loop_on[id] = false
+	_kill_loop_fade(id)
+	var p: AudioStreamPlayer = _loops[id]
+	var tw := create_tween()
+	tw.tween_property(p, ^"volume_linear", 0.0, s)
+	tw.tween_callback(p.stop)
+	_loop_fade[id] = tw
+
+
+func _loop_fade_s(id: String) -> float:
+	return float(((DB.audio.get("loop_triggers", {}) as Dictionary).get(id, {}) as Dictionary).get("fade_s", 0.0))
+
+
+func _kill_loop_fade(id: String) -> void:
+	if _loop_fade.has(id):
+		(_loop_fade[id] as Tween).kill()
+		_loop_fade.erase(id)
+
+
 func start_loop(id: String) -> bool:
 	if not _loops.has(id) or is_loop_playing(id):
 		return is_loop_playing(id)
@@ -325,10 +367,18 @@ func start_loop(id: String) -> bool:
 	if stream == null:
 		silent += 1
 		return false
+	_kill_loop_fade(id)
 	var p: AudioStreamPlayer = _loops[id]
 	p.stream = stream
 	p.bus = StringName(str((snd as Dictionary).get("bus", "SFX")))
 	p.volume_db = float((snd as Dictionary).get("volume_db", 0.0))
+	var fade_s := _loop_fade_s(id)
+	if fade_s > 0.0:
+		var full := p.volume_linear
+		p.volume_linear = 0.0
+		var tw := create_tween()
+		tw.tween_property(p, ^"volume_linear", full, fade_s)
+		_loop_fade[id] = tw
 	if _audible:
 		p.play()
 	_loop_on[id] = true
@@ -337,6 +387,7 @@ func start_loop(id: String) -> bool:
 
 
 func stop_loop(id: String) -> void:
+	_kill_loop_fade(id)
 	if _loops.has(id):
 		(_loops[id] as AudioStreamPlayer).stop()
 	_loop_on[id] = false
@@ -360,22 +411,6 @@ func _on_screen_changed(p: Dictionary) -> void:
 
 func _process(delta: float) -> void:
 	_step_fade(delta)
-	# Tykanie (czyta stan, nie zmienia go): co audio.tick_s, w alarmie co audio.alarm_tick_s; stoi w pauzie.
-	# Z18 (D211): tylko w ostatnich `clock.tick_last_s` sekundach piasku (audio.json), szyna Clock (suwak „Zegar”).
-	if not Run.is_alive or Hourglass.is_paused() or not clock_audible():
-		_tick_acc = 0.0
-		return
-	_tick_acc += delta
-	var every := float(DB.balance.get_value("audio.alarm_tick_s" if Hourglass.alarm else "audio.tick_s", 0.0))
-	if every > 0.0 and _tick_acc >= every:
-		_tick_acc = 0.0
-		play_sound("tick")
-
-
-## Z18: zegar tyka tylko, gdy piasku zostało ≤ `clock.tick_last_s` (audio.json; brak klucza = zawsze, jak w M12).
-static func clock_audible() -> bool:
-	var last := float((DB.audio.get("clock", {}) as Dictionary).get("tick_last_s", -1.0))
-	return last < 0.0 or Hourglass.sand_s() <= last
 
 
 func _step_fade(delta: float) -> void:

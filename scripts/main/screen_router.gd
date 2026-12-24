@@ -13,7 +13,7 @@ static var instances_created: int = 0
 
 ## Rodzic ekranow (CanvasLayer/Screens).
 @export var screens_parent: Node = null
-## M12: ekrany, ktorych Esc nie zdejmuje (menu pauzy/glowne, ostrzezenie, intro – obsluga w main.gd).
+## M12: ekrany, ktorych Esc nie zdejmuje (menu pauzy/glowne, ostrzezenie – obsluga w main.gd).
 var esc_locked: Array[StringName] = []
 
 ## id ekranu -> sciezka sceny.

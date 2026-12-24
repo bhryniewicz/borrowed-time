@@ -35,15 +35,15 @@ func _v1() -> Dictionary:
 	}
 
 
-func test_v1_to_v2_adds_perks() -> void:
+func test_v1_loads() -> void:
 	var m := Meta.migrate(_v1())
 	assert_eq(int(m["schema"]), Meta.SCHEMA_VERSION)
 	assert_eq(m["best_life_s"], 0.0)
 	assert_eq(m["totals"]["trials_won"], 0)
-	assert_eq(m["perks_paid"], {"sand_reserve": 4, "fifth_slot": 0}, "wyryty bez ceny – zwrot 0")
+	assert_eq(int(m["scars"]), 21, "17 na koncie + 4 wydane")
 	Meta.load_from_dict(_v1())
-	assert_eq(Meta.scars, 17)
-	assert_eq(Meta.perks_owned, [&"sand_reserve", &"fifth_slot"] as Array[StringName])
+	assert_eq(Meta.scars, 21)
+	assert_eq(Meta.shares_seen, 0, "ekran dorysuje cala linie")
 	assert_eq(int(Meta.totals["trials_won"]), 0)
 	assert_eq(Meta.to_dict()["schema"], Meta.SCHEMA_VERSION)
 
@@ -54,17 +54,15 @@ func test_v1_save_file_loads() -> void:
 	f.close()
 	assert_true(Save.load_meta())
 	assert_eq(Meta.lives_played, 4)
-	assert_eq(Meta.perks_paid, {"sand_reserve": 4, "fifth_slot": 0})
 	assert_true(Save.save_meta())
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(test_path))
 	assert_eq(int(d["meta"]["schema"]), Meta.SCHEMA_VERSION, "zapis po wczytaniu – nowy schemat")
 
 
-func test_roundtrip_v2() -> void:
+func test_roundtrip() -> void:
 	Meta.scars = 30
 	Meta.lives_played = 7
-	Meta.perks_owned = [&"sand_reserve", &"pact_of_hours"]
-	Meta.perks_paid = {"sand_reserve": 4, "pact_of_hours": 61}
+	Meta.shares_seen = 12
 	Meta.best_life_s = 412.5
 	Meta.totals["trials_won"] = 6
 	var d := Meta.to_dict()
@@ -75,7 +73,7 @@ func test_roundtrip_v2() -> void:
 	Meta.reset()
 	assert_true(Save.load_meta())
 	assert_almost_eq(Meta.best_life_s, 412.5, 0.0001)
-	assert_eq(Meta.perks_owned.size(), 2)
+	assert_eq(Meta.shares_seen, 12)
 
 
 func test_newer_schema_is_read_only() -> void:
@@ -92,52 +90,23 @@ func test_newer_schema_is_read_only() -> void:
 	assert_push_warning_count(2)
 
 
-# Q-074: quick_conversion -> quick_recruit (decyzja 2026-11-02) – alias przy kazdym wczytaniu.
-func test_alias_quick_conversion_in_v2() -> void:
-	Meta.load_from_dict({"schema": 2, "scars": 5, "perks_owned": ["sand_reserve", "quick_conversion"],
-		"perks_paid": {"sand_reserve": 4, "quick_conversion": 12}})
-	assert_true(Meta.perks_owned.has(&"quick_recruit"))
-	assert_false(Meta.perks_owned.has(&"quick_conversion"))
-	assert_eq(Meta.perks_owned.size(), 2)
-	assert_eq(int(Meta.perks_paid.get("quick_recruit", -1)), 12)
-	assert_false(Meta.perks_paid.has("quick_conversion"))
-
-
-func test_alias_quick_conversion_in_v1_and_dedupe() -> void:
-	var m := Meta.migrate({"schema": 1, "perks_owned": ["quick_conversion", "quick_recruit"], "perks_paid": {}})
-	assert_eq(m["perks_owned"], ["quick_recruit"])
-	assert_eq(int(m["perks_paid"]["quick_recruit"]), 0)
-	assert_false((m["perks_paid"] as Dictionary).has("quick_conversion"))
-
-
-func test_alias_idempotent_roundtrip() -> void:
-	Meta.load_from_dict({"schema": 2, "perks_owned": ["quick_conversion"], "perks_paid": {"quick_conversion": 12}})
-	var once := Meta.to_dict()
-	Meta.load_from_dict(once)
-	assert_eq(Meta.to_dict(), once)
-
-
-# M5 (recenzja M5 uwaga 1): schemat 2 -> 3 dodaje perk_choices {} i last_life_top_family "".
+# M5 (recenzja M5 uwaga 1): schemat 2 -> 3 dodaje last_life_top_family "".
 func _v2() -> Dictionary:
-	var d := Meta.migrate(_v1())
-	d.erase("perk_choices")
+	var d := _v1()
 	d.erase("last_life_top_family")
 	d.erase("carried_helper")
 	d["schema"] = 2
 	return d
 
 
-func test_v2_to_v3_adds_choices() -> void:
+func test_v2_to_v3_adds_top_family() -> void:
 	var m := Meta.migrate(_v2())
 	assert_eq(int(m["schema"]), Meta.SCHEMA_VERSION)
-	assert_eq(m["perk_choices"], {})
 	assert_eq(m["last_life_top_family"], "")
-	Meta.perk_choices = {"pact_of_the_flock": "confessor"}
 	Meta.last_life_top_family = &"penance"
 	Meta.load_from_dict(_v2())
-	assert_eq(Meta.perk_choices, {})
 	assert_eq(Meta.last_life_top_family, &"")
-	assert_eq(Meta.scars, 17)
+	assert_eq(Meta.scars, 21)
 	assert_eq(int(Meta.to_dict()["schema"]), Meta.SCHEMA_VERSION)
 
 
@@ -167,9 +136,10 @@ func test_v5_save_without_characters_loads_as_condemned() -> void:
 	f.store_string(JSON.stringify({"version": 1, "meta": v5, "rng": {}}))
 	f.close()
 	assert_true(Save.load_meta())
-	assert_eq(Meta.characters_unlocked, [&"condemned"] as Array[StringName])
 	assert_eq(Meta.last_character, &"condemned")
 	assert_eq(Meta.character_goals, {})
+	assert_eq(Meta.scars, 63, "33 + 30 wydane na usuniety Pakt")
+	assert_eq(Meta.characters_unlocked, _passed(63), "postacie z minietych progow kursu")
 	assert_true(Save.save_meta())
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(test_path))
 	assert_eq(int(d["meta"]["schema"]), Meta.SCHEMA_VERSION)
@@ -188,3 +158,44 @@ func test_v7_best_times() -> void:
 	Meta.load_from_dict(m)
 	assert_almost_eq(LevelSystem.best_time(1, 1), 420.5, 0.001)
 	Meta.reset()
+
+
+## Skazaniec i postacie, ktorych prog kursu <= shares.
+func _passed(shares: int) -> Array[StringName]:
+	var out: Array[StringName] = [&"condemned"]
+	for d in CharacterSystem.all_defs():
+		if not d.is_starter() and ShareTrackSystem.threshold("person", d.id) <= shares:
+			out.append(d.id)
+	return out
+
+
+## 9 -> 10 (Kurs udzialow): kurs laczny = konto + wszystko wydane w Aktach, raz; odblokowane postacie zostaja, minięte
+## progi odblokowuja od razu; pola perkow (takze nieznanych) znikaja.
+func test_v9_shares_become_total() -> void:
+	var d := {"schema": 9, "scars": 7, "lives_played": 20, "perks_owned": ["sand_reserve", "pact_of_hours", "nope"],
+		"perks_paid": {"sand_reserve": 4, "pact_of_hours": 60, "nope": 40}, "perk_choices": {"nope": "x"},
+		"characters_unlocked": ["condemned", "clockmaker"], "some_future_field": [1, {"a": 2}]}
+	var f := FileAccess.open(test_path, FileAccess.WRITE)
+	f.store_string(JSON.stringify({"version": 1, "meta": d, "rng": {}}))
+	f.close()
+	assert_true(Save.load_meta())
+	assert_eq(Meta.scars, 111)
+	assert_true(Meta.characters_unlocked.has(&"clockmaker"), "juz odblokowana zostaje mimo wyzszego progu")
+	for c in _passed(111):
+		assert_true(Meta.characters_unlocked.has(c), String(c))
+	assert_true(Save.save_meta())
+	assert_true(Save.load_meta())
+	assert_eq(Meta.scars, 111, "drugie wczytanie nic nie dodaje")
+	for k: String in ["perks_owned", "perks_paid", "perk_choices", "some_future_field"]:
+		assert_false(Meta.to_dict().has(k), k)
+	GameAPI.start_life({"seed": 1})
+	GameAPI.advance(5)
+	assert_true(Run.is_alive)
+	GameAPI.end_life(&"test")
+
+
+## Zepsute wartosci pol perkow nie wysypuja wczytania.
+func test_v9_broken_perk_fields() -> void:
+	Meta.load_from_dict({"schema": 9, "scars": 5, "perks_owned": "x", "perks_paid": [1], "characters_unlocked": null})
+	assert_eq(Meta.scars, 5)
+	assert_eq(Meta.characters_unlocked, [&"condemned"] as Array[StringName])

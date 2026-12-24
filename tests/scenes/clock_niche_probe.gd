@@ -90,11 +90,11 @@ func _give(s: float) -> void:
 func _film(delta: float) -> void:
 	if _t >= 3.0 and not _gained:
 		_give(30.0)
-	var speed := 1.0
-	if _t >= 5.5 and _t < 7.0:
-		speed = (float(LEFT["half"]) + 58.0) / 1.5
+	if _t >= 5.5 and _t < 7.0:  # przewinięcie makiety do ostatnich 33 s
+		_left = lerpf(_left, 33.0, clampf(delta / (7.0 - _t), 0.0, 1.0))
+	else:
+		_left -= delta
 	if _t < 10.5:
-		_left = maxf(1.0, _left - delta * speed)
 		_clock.set_time(_left, TERM)
 	else:
 		_clock.set_paused(true)

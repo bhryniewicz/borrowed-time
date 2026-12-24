@@ -19,7 +19,8 @@ const STACK_MAX: Array[StringName] = [&"loot_x3_mult", &"backfire_s", &"survive_
 ## {"cycle": ["@effects.verdict.0.value", "mult"]} (wartosc efektu moze byc sciezka balance.json).
 ## UI: desc_text(rodzina).
 @export var desc_args: Dictionary = {}
-## 2 niepospolity (Kwarc) / 3 rzadki (Granat) / 4 epicki (Onyks) / 5 legendarny (Opal).
+## 2 Kwarc / 3 Granat, Ametyst (ROBOCZE) / 4 Onyks / 5 Opal. Autor: krysztaly nie sa drabina rzadkosci – pole sluzy
+## tylko kolejnosci w UI, sile rozblysku wygranej i wyborowi "najtanszego" w kredycie.
 @export_range(2, 5) var rarity: int = 2
 ## {"verdict": [{"effect": "cycle_mult", "value": "crystals.quartz_verdict_cycle"}], "penance": […], "trial": […]}
 @export var effects: Dictionary = {}

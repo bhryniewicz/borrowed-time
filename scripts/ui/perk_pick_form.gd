@@ -9,7 +9,8 @@
 # delta_text?, doc? (własne oznaczenie na pasku, {n} – numer druku)}
 # – teksty z liczbami gotowe od rodzica (TextFmt); druk niczego nie liczy.
 # Wybór: klik w dowolne miejsce druku; przycisku nie ma (autor 22–23.12.2026). Klawiaturę i pada obsługuje ekran.
-# Wskazanie jest nieruchome: pole pieczątki zapala ramkę i pokazuje blady ślad pieczęci, inne druki są przygaszone.
+# Wskazanie jest nieruchome: pole pieczątki zapala ramkę, inne druki są przygaszone; odcisk
+# dopiero po kliknięciu (autor 24.12.2026).
 # Jedyna animacja wyboru: `stamp()` – stempel spada na pole, w chwili uderzenia sygnał `hit`; druk ani drgnie.
 # „Ogranicz ruch” – odcisk od razu, bez spadania.
 class_name PerkPickForm
@@ -50,7 +51,6 @@ const KIND_ARROW_K := 1.1
 const FIELD := Rect2(91, 626, 260, 124)  # przerywane pole na papierze (gen_perk_pick.py)
 const STAMP_PAD := 7.0
 const STAMP_DEG := -5.0
-const GHOST_A := SurvivorForm.GHOST_A
 const TOOL := Vector2(170, 234)
 const TOOL_FOOT := 26.0
 const TOOL_DROP := 230.0
@@ -334,6 +334,5 @@ func _layer(parent: Node) -> Control:
 
 func _apply() -> void:
 	field.visible = _lit and enabled
-	_print.visible = _stamped or field.visible
-	_print.modulate.a = 1.0 if _stamped else GHOST_A
+	_print.visible = _stamped
 	_sheet.modulate = LevelPaper.shade(MUTED if _muted else 0.0)

@@ -1,5 +1,5 @@
 # Zapis stanu trwalego (Meta) do user://save.json. Format v1: {"version", "meta", "rng", "settings_hash"}.
-# Zapis: po rozliczeniu zycia (GameAPI._settle), przy zakupie perka i resecie drzewa (ScarTreeSystem) i przy
+# Zapis: po rozliczeniu zycia (GameAPI._settle), po obejrzeniu Kursu udzialow (ShareTrackSystem) i przy
 # zamknieciu okna. Meta ma wlasny schemat (Meta.SCHEMA_VERSION, migracja w Meta.migrate).
 # M12 (D29) – zycie w toku: osobny plik user://run.json {"version", "life", "tick", "seed", "character", "circle",
 # "sand_s", "life_time_s", "meta_schema", "rng", "state"} – state = JSON.from_native({run, hourglass, game_api,
@@ -125,6 +125,7 @@ func load_meta() -> bool:
 	var rng_state: Variant = d.get("rng", {})
 	if rng_state is Dictionary and not (rng_state as Dictionary).is_empty():
 		Rng.restore(rng_state)
+	ShareGambleSystem.resolve(false, ShareGambleSystem.BY_RELOAD)  # gra zamknieta przy ofercie = odmowa
 	return true
 
 

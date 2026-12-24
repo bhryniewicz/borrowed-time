@@ -723,14 +723,16 @@ static func _prize(sym: String, cells: Array[int], reel: int, mult: float) -> Di
 	return {"sym": sym, "reel": reel, "cells": cells, "res": res, "amount": amount, "mult": mult, "ids": []}
 
 
-## Kandydaci na darmowy schemat: nie kupione, nie legendarne, z kupionym poprzednikiem, cel nie poza MVP.
+## Kandydaci na darmowy schemat: nie kupione, nie legendarne, z kupionym poprzednikiem, cel nie poza MVP,
+## Maszyna odblokowana na kursie udzialow.
 static func schematic_candidates() -> Array[StringName]:
 	var out: Array[StringName] = []
 	if Run.schematics == null:
 		return out
 	for d in SchematicSystem.all_defs():
 		if d.legendary or Run.schematics.is_bought(d.id) or not Run.schematics.prereq_ok(d) \
-				or d.goal_kind() == &"not_in_mvp":
+				or d.goal_kind() == &"not_in_mvp" \
+				or not ShareTrackSystem.is_unlocked(ShareTrackSystem.KIND_MACHINE, d.machine_id):
 			continue
 		out.append(d.id)
 	return out

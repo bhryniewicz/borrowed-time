@@ -15,7 +15,7 @@ var _opts: Dictionary = {
 	"sim": false, "seed": 1, "lives": 1, "bot": "random", "bot_seed": null, "log_events": "",
 	"overrides": [], "overrides_file": "", "meta": "", "character": "condemned", "circle": 0, "level": 0,
 	"max_ticks": DEFAULT_MAX_TICKS, "verbose": false, "allow_debug": false, "override_defs": [],
-	"allow_locked": false,
+	"allow_locked": false, "gamble": false,
 }
 
 
@@ -102,10 +102,11 @@ func run(args: PackedStringArray) -> int:
 
 
 ## Petla zyc: begin_life (stan between_lives; seed zycia = seed + numer w sesji) → advance 1 s + bot.years_step()
-## (M9: nakladka Kajdan) + bot.step() → life_settled → bot.on_life_settled (zakupy na Drzewie Blizn, M3 – takze po
-## ostatnim zyciu). {ok, lives: [summary + perks_bought, scars_left], ticks_total}.
+## (M9: nakladka Kajdan) + bot.step() → life_settled → plansze
+## odblokowan (bot.between_step). {ok, lives: [summary + scars_left], ticks_total}.
 func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
 	bot.allow_debug = bool(_opts["allow_debug"])
+	bot.gamble = bool(_opts["gamble"])
 	var lives: Array = []
 	var ticks_total := 0
 	for i in int(_opts["lives"]):
@@ -125,10 +126,9 @@ func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
 				bot.years_step()
 			if Run.is_alive:
 				bot.step()
-		var summary := GameAPI.last_summary.duplicate(true)
-		# M11: plansze odblokowania postaci (continue_unlock) przed zakupami na Drzewie Blizn.
+		# M11: plansze odblokowania (continue_unlock), oferta „postaw premie” – summary juz z ostatecznymi Udzialami.
 		bot.between_step()
-		summary["perks_bought"] = bot.on_life_settled(GameAPI.last_summary.duplicate(true))
+		var summary := GameAPI.last_summary.duplicate(true)
 		summary["scars_left"] = Meta.scars
 		lives.append(summary)
 		ticks_total += int(summary.get("ticks", 0))
@@ -159,6 +159,8 @@ func _parse_args(args: PackedStringArray) -> String:
 				_opts["allow_debug"] = true
 			"--allow-locked":
 				_opts["allow_locked"] = true
+			"--gamble":
+				_opts["gamble"] = true
 			"--seed", "--lives", "--bot-seed", "--circle", "--level", "--max-ticks":
 				if not value.is_valid_int():
 					return "%s wymaga liczby calkowitej (jest '%s')" % [key, value]

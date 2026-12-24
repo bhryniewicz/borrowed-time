@@ -1,8 +1,9 @@
 # Sonda ekranu Ustawień (Grafik, 23.12.2026): menu główne + Ustawienia z małym routerem w tej scenie (grupa `main`),
 # bez main.tscn; `--state=pause` – prawdziwa gra (main.tscn), pauza i Ustawienia nad nią.
 # Użycie: HOME=<scratch>/home xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
-#   res://tests/scenes/settings_probe.tscn -- --out=<folder> [--state=shots|pause] [--motion=reduced]
+#   res://tests/scenes/settings_probe.tscn -- --out=<folder> [--state=shots|pause|slider] [--motion=reduced]
 #   film: … --write-movie <out>.avi --fixed-fps 60 -- --state=tour
+# slider – arkusz: oba uchwyty suwaka (kość / żelazo) we wszystkich stanach ×3 i 1:1.
 # shots – zrzuty: menu, każda zakładka PL, najechanie, fokus klawiatury, EN, blokada rozmiaru okna.
 extends Node
 
@@ -26,7 +27,6 @@ func _ready() -> void:
 			Settings.reduce_motion = true
 	Settings.persist = false
 	Settings.content_warning_seen = true
-	Settings.intro_seen = true
 	Settings.set_value(&"locale", "pl")
 	Save.enabled = false
 	Meta.reset()
@@ -35,6 +35,9 @@ func _ready() -> void:
 		remove_from_group(&"main")
 		add_child((load("res://scenes/main/main.tscn") as PackedScene).instantiate())
 		_pause.call_deferred()
+		return
+	if _state == "slider":
+		_slider_sheet.call_deferred()
 		return
 	GameAPI.enter_main_menu()
 	add_child(MENU.instantiate())
@@ -186,3 +189,31 @@ func _glide(to: Vector2, s: float) -> void:
 
 func _wait(s: float) -> void:
 	await get_tree().create_timer(s).timeout
+
+
+func _slider_sheet() -> void:
+	var c := Control.new()
+	c.size = Vector2(1920, 1080)
+	add_child(c)
+	var kinds := [["Kościana płytka (w grze)", SettingsSlider.Knob.BONE], ["Żelazny ćwiek", SettingsSlider.Knob.IRON]]
+	var states := [["zwykły", 0.0], ["najechany", 1.0], ["chwycony", 1.0], ["fokus: klawiatura / pad", 1.0]]
+	c.draw.connect(func() -> void:
+		c.draw_rect(Rect2(0, 0, 1920, 1080), Pal.VOID)
+		for k in 2:
+			var x := 70.0 + k * 960.0
+			c.draw_set_transform(Vector2.ZERO)
+			c.draw_string(ScreenBanner.title_font(), Vector2(x, 70), kinds[k][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 44, Pal.BONE)
+			for i in 4:
+				var y := 205.0 + i * 195.0
+				c.draw_set_transform(Vector2.ZERO)
+				c.draw_string(DocFont.REGULAR, Vector2(x, y - 84), states[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Pal.BONE_SHADE)
+				c.draw_set_transform(Vector2(x + 60, y), 0.0, Vector2.ONE * 3.0)
+				SettingsSlider.draw_track(c, 0, 230, 0, 138, 10, states[i][1])
+				SettingsSlider.draw_knob(c, Vector2(138, 0), i as SettingsSlider.State, kinds[k][1])
+			c.draw_set_transform(Vector2.ZERO)
+			c.draw_string(DocFont.REGULAR, Vector2(x, 975), "1:1", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Pal.BONE_SHADE)
+			SettingsSlider.draw_track(c, x + 90, x + 430, 968, x + 294, 10, 0.0)
+			SettingsSlider.draw_knob(c, Vector2(x + 294, 968), SettingsSlider.State.IDLE, kinds[k][1]))
+	await _wait(0.3)
+	await _shot("suwak_warianty_x3")
+	get_tree().quit()

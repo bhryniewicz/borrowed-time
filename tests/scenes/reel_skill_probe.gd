@@ -1,10 +1,11 @@
 # Sonda „umiejętności z automatu” (PROPOZYCJA, 23–24.12.2026): prawdziwa Piwnica z kilkoma Maszynami i ofiarami.
-# Pociągnięcie wajchy → trzy takie same symbole w linii → ReelSkillFx. Logika nie zna jeszcze symbolu: sonda podmienia siatkę
-# w payloadzie `reels_spun` (bez wygranych), zanim zobaczy go UI. Pokaz niczego w grze nie zmienia.
+# Pociągnięcie wajchy → trzy takie same symbole w linii → ReelSkillFx. Logika nie zna jeszcze tych symboli: sonda
+# podmienia siatkę w payloadzie `reels_spun` (bez wygranych), zanim zobaczy go UI. Pokaz niczego w grze nie zmienia.
 # `--skill=storm|rain|overtime` (domyślnie storm; overtime kładzie też ofiary, żeby Maszyny pracowały),
-# `--blood=reduced` (deszcz popiołu), `--line=row|diag`, `--locale=pl|en`, `--motion=reduced`, `--salt=N` (inny rozkład uderzeń).
+# `--blood=reduced` (deszcz popiołu), `--line=row|diag`, `--locale=pl|en`, `--motion=reduced`,
+# `--salt=N` (inny rozkład uderzeń i kałuż).
 # Na stdout `MARK <nazwa> <klatka>`. Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 \
-#   --path . res://tests/scenes/reel_skill_probe.tscn --write-movie <out>.avi --fixed-fps 60 -- --line=row
+#   --path . res://tests/scenes/reel_skill_probe.tscn --write-movie <out>.avi --fixed-fps 60 -- --skill=rain
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")

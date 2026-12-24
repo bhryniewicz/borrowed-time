@@ -3,7 +3,8 @@
 # Alembik (brew). Karta przy Maszynie, timer decyzji i Prog usuniete.
 # Alembik: kotly alembic_cauldrons_start + kupione (alembic_cauldron_costs); saczenie alembic_time_s × stat
 # alembic_time_mult; na koncu wynik z tabeli rodzaju (DB.alembic_weights, strumien Rng "alembic"), kociol READY
-# czeka na alembic_collect: souls_x3 → Dusze × alembic_souls_mult wyceny z chwili ocalenia, inaczej +1 krysztal.
+# czeka na alembic_collect: zawsze +1 krysztal (decyzja autora 24.12.2026 – destylacja nie daje Dusz; wynik souls_x3
+# zostaje tylko w gotowym kotle ze starego zapisu i jest wyplacany jak dawniej).
 # M10: CRUCIBLE (stat crystal_find_mult) przesuwa tabele (alembic_weights), ALEMBIC TIME – alembic_time_mult.
 # Smierc: kotly przepadaja (nowe zycie = nowy system). Instancja: Run.survivors.
 class_name SurvivorSystem
@@ -223,7 +224,8 @@ func _put_alembic(s: SurvivorInst, index: int) -> void:
 
 ## Tabela Alembiku rodzaju po statach (M10 CRUCIBLE): stopnie = crystal_find_mult − 1; kazdy przesuwa
 ## survivors.crystal_find_shift_pts pkt wagi z souls_x3 po rowno na survivors.crystal_find_targets (obecne w tabeli).
-## Tabela bez souls_x3 (Szczegolni, Niewinni) – bez zmian. Kolejnosc kluczy zostaje (determinizm pick_weighted).
+## Tabela bez souls_x3 (od 24.12.2026 kazda) – bez zmian, stat bez skutku.
+## Kolejnosc kluczy zostaje (determinizm pick_weighted).
 func alembic_weights(kind: StringName) -> Dictionary:
 	var w := DB.alembic_weights(kind)
 	var steps := (effects.stat(&"crystal_find_mult") if effects != null else 1.0) - 1.0
@@ -246,7 +248,9 @@ func _alembic_finish(index: int) -> void:
 	var c := cauldrons[index]
 	var w := alembic_weights(c.table_kind())
 	var result: Variant = Rng.pick_weighted(STREAM, w.keys(), w.values())
-	c.result = StringName(str(result)) if result != null else DB.ALEMBIC_SOULS
+	if result == null:  # same zerowe wagi (tylko --override): pierwszy krysztal, nigdy Dusze
+		result = w.keys()[0] if not w.is_empty() else DB.all(&"crystals")[0].get(&"id")
+	c.result = StringName(str(result))
 	c.ready = true
 	alembic_results[String(c.result)] = int(alembic_results.get(String(c.result), 0)) + 1
 	EventBus.emit(&"alembic_ready", {
@@ -262,7 +266,7 @@ func can_collect(index: int) -> Dictionary:
 	return _ok()
 
 
-## Odbior: Dusze × alembic_souls_mult wyceny (souls_x3) albo +1 krysztal do zapasu (zrodlo alembic).
+## Odbior: +1 krysztal do zapasu (zrodlo alembic); souls_x3 (stary zapis) – Dusze × alembic_souls_mult wyceny.
 func collect(index: int) -> Dictionary:
 	var c := cauldrons[index]
 	var souls := 0

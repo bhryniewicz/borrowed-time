@@ -3,8 +3,9 @@
 # ZLECENIE ZERWANE (jeden tekst niezależnie od powodu przegranej), poza tym lewa strona pusta. Prawa: druk raportu
 # (SummarySheet) – pasek firmy `RAPORT R-<Krąg>-<poziom>` pikselowy, reszta pismem druków poziomów (DocFont):
 # czas zlecenia nabijany od zera (przy rekordzie poziomu pieczątka REKORD), liczniki (zabici, Maszyny), tytuł PREMIA
-# i wiersze `summary.scar_rows` (bez ikon, z kropkami), suma i pole pieczątki – odcisk Undevil Inc. tylko
-# po wygranej. Pod drukiem jeden przycisk (ArrowButton → `next_life`). Dane tylko z payloadu `life_settled`
+# i wiersze `summary.scar_rows` (bez ikon, z kropkami), suma i pole pieczątki – odcisk Undevil Inc.
+# po wygranej, ZERWANE po przegranej. Pod drukiem jeden przycisk (ArrowButton → `open_share_track`: Kurs udziałów,
+# potem wybór Kręgu). Dane tylko z payloadu `life_settled`
 # (= GameAPI.last_summary) – nic nie liczy. Wejście: czerń → tło → druk → przycisk. Gdy nad podsumowaniem stoi plansza
 # odblokowania postaci, wejście czeka na jej zamknięcie. Klik / Enter / Esc / Spacja w trakcie – od razu gotowy
 # ekran; tak samo „Ogranicz ruch”. Na gotowym ekranie `ui_accept` = przycisk „dalej”.
@@ -24,10 +25,9 @@ const BEST_Y := 102.0  # środek pieczątki rekordu; w poziomie – nad polem pi
 const BEST_TILT := -5.0
 const STAMP_TILT := -4.0
 const STAMP_PAD := 10.0
-## Pole pieczątki po przegranej – próbki dla autora (sonda `--fail-stamp=`): `none` – puste (gra), `torn` – odcisk
-## ZERWANE / TERMINATED, `void` – pole przekreślone piórem i podpis maszynowy.
+## Pole pieczątki po przegranej: `torn` – odcisk ZERWANE / DENIED (gra, autor 24.12.2026); próbki z sondy
+## (`--fail-stamp=`): `none` – puste, `void` – pole przekreślone piórem i podpis maszynowy.
 const FAIL_STAMPS: Array[StringName] = [&"none", &"torn", &"void"]
-const TORN_TILT := -9.0
 const VOID_STROKES := &"report_void_strokes"
 const VOID_BASE_Y := 809.0  # linia podpisu, nad dolną kreską pola
 const STATS_ICON := Rect2(0, 168, 46, 50)  # ikona licznika
@@ -67,8 +67,8 @@ const ROW_SUB := {"minutes": "UI_ROW_SUB_MINUTES"}
 const STATS := [["UI_STAT_KILLED", "kills", &"icon_kill"],
 	["UI_STAT_MACHINES", "machines_built", &"cog_gear_normal_installed"]]
 
-## ANEKS „postaw premię” (SummaryGambleAnnex, propozycja 23.12.2026) – oferta z sondy `--gamble=1`; pusta = zdarzenia
-## nie ma (gra). Docelowo z payloadu `life_settled`, a wybór przez `GameAPI.decide()`.
+## ANEKS „postaw premię” (SummaryGambleAnnex) – gdy trwa oferta (`summary.gamble.state` = open, ShareGambleSystem);
+## wybór i wynik przez akcję `gamble_shares`.
 const ANNEX_POS := Vector2(500, 346)
 const COINS := 9  # udziały lecące z aneksu do RAZEM
 const COIN_PX := Vector2(40, 40)
@@ -76,8 +76,8 @@ const COIN_S := 0.42
 const COIN_GAP_S := 0.045
 const STRIKE_S := 0.16
 
-static var fail_stamp := &"none"
-static var gamble := {}
+static var fail_stamp := &"torn"
+static var mock_gamble := Callable()  # (stake) -> {accepted, won} – sonda rozstrzyga zamiast logiki
 
 var summary: Dictionary = {}
 var _art: TextureRect
@@ -195,7 +195,7 @@ func _build_sheet(page: Control) -> void:
 	holder.size = SummarySheet.SIZE
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ScreenFit.mark(holder, &"end", &"center")
-	if not gamble.is_empty():
+	if str(_offer().get("state", "")) == ShareGambleSystem.STATE_OPEN:
 		_build_annex(page)  # pod raportem
 	page.add_child(holder)
 	if _annex != null:
@@ -222,7 +222,9 @@ func _build_sheet(page: Control) -> void:
 	if _won():
 		_sheet.add_stamp(LevelPaper.stamp(SummarySheet.FIELD.grow(-STAMP_PAD), STAMP_TILT), STAMP_WAIT_S, 0.0)
 	elif fail_stamp == &"torn":
-		_word_stamp("TornStamp", "report_torn_stamp", SummarySheet.FIELD.get_center(), TORN_TILT, 0.0)
+		var torn := LevelPaper.stamp(SummarySheet.FIELD.grow(-STAMP_PAD), STAMP_TILT, _worded("report_torn_stamp"))
+		torn.name = "TornStamp"
+		_sheet.add_stamp(torn, STAMP_WAIT_S, 0.0)
 	elif fail_stamp == &"void":
 		_void_field()
 
@@ -273,10 +275,14 @@ func _time() -> void:
 		SLOT_BEST_S)
 
 
+## Id grafiki ze słowem w języku gry.
+func _worded(art: String) -> StringName:
+	return StringName("%s_%s" % [art, "pl" if TranslationServer.get_locale().begins_with("pl") else "en"])
+
+
 ## Pieczątka ze słowem (`<art>_pl` / `<art>_en`) spada środkiem w `at`.
 func _word_stamp(node_name: String, art: String, at: Vector2, tilt: float, slot_s: float) -> void:
-	var lang := "pl" if TranslationServer.get_locale().begins_with("pl") else "en"
-	var tex := UiAssets.texture(StringName("%s_%s" % [art, lang]))
+	var tex := UiAssets.texture(_worded(art))
 	var px := tex.get_size()
 	var st := LevelPaper.art(tex, Rect2((at - px * 0.5).round(), px))
 	st.name = node_name
@@ -353,10 +359,16 @@ func _after_total(num: Label) -> float:
 	return num.position.x + num.size.x + 14.0
 
 
-# --- aneks: postaw premię (propozycja) ---
+# --- aneks: postaw premię ---
+
+func _offer() -> Dictionary:
+	return summary.get("gamble", {})
+
 
 func _build_annex(page: Control) -> void:
-	_annex = SummaryGambleAnnex.new(gamble, _annex_no())
+	var o := _offer()
+	_annex = SummaryGambleAnnex.new({"stake": o["stake"], "win": o["win"], "chance": roundi(float(o["chance"]) * 100.0)},
+		_annex_no(), mock_gamble if mock_gamble.is_valid() else _decide_gamble)
 	_annex.chosen.connect(func(stake: bool) -> void:
 		if stake:
 			_total_num.modulate.a = 0.35)  # kwota zawieszona do rozstrzygnięcia
@@ -366,6 +378,13 @@ func _build_annex(page: Control) -> void:
 		n.position = ANNEX_POS
 		ScreenFit.mark(n, &"end", &"center")
 	page.add_child(_annex)
+
+
+## Decyzja w logice; odrzucona (oferty już nie ma) = premia bez zmian.
+func _decide_gamble(stake: bool) -> Dictionary:
+	var r := GameAPI.decide({"id": "gamble_shares", "params": {"accept": stake}})
+	return {"accepted": stake and bool(r["ok"]),
+		"won": str(r["result"].get("state", "")) == ShareGambleSystem.STATE_WON}
 
 
 func _annex_no() -> String:
@@ -452,7 +471,7 @@ func _write_off() -> void:
 func _build_next(page: Control) -> void:
 	_next_btn = ArrowButton.forward()
 	_next_btn.focus_mode = Control.FOCUS_NONE  # jedyny przycisk – `ui_accept` obsługuje ekran
-	_next_btn.pressed.connect(func() -> void: GameAPI.decide({"id": "next_life"}))
+	_next_btn.pressed.connect(func() -> void: GameAPI.decide({"id": "open_share_track"}))
 	_next_btn.position = Vector2(1920 - MARGIN, 1080 - MARGIN) - _next_btn.size
 	_next_btn.modulate.a = 0.0  # niewidoczny, ale na miejscu
 	_next_btn.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -1,7 +1,7 @@
 # Stan trwaly (miedzy zyciami). to_dict()/load_from_dict() symetryczne (wym. 8): --meta=plik.json w symulacji.
 # Zapis: Save (user://save.json). Specyfikacja: docs/mechaniki/API.md §Meta.
 # Pola active_pact, pact_circle, tutorial_flags usuniete 22.12.2026 (w starych zapisach ignorowane).
-# Schemat 2 (M3): best_life_s, totals.trials_won. Schemat 3 (M5): perk_choices, last_life_top_family.
+# Schemat 2 (M3): best_life_s, totals.trials_won. Schemat 3 (M5): last_life_top_family.
 # Schemat 4 (M6): carried_helper (One Stays – klasa pomocnika na nastepne zycie).
 # Schemat 5 (M9): wins (wygrane poziomy);
 # circle_unlocked – od schematu 7 liczone z levels_closed.
@@ -13,24 +13,24 @@
 # (debug, testy, migracja): Kregi ponizej n zamkniete w calosci, reszta czysta.
 # Schemat 8 (22.12.2026): level_times {"krag:poziom": s} – najkrotszy czas zamkniecia poziomu.
 # Schemat 9 (23.12.2026): levels_seen ["krag:poziom"] – druki poziomow juz namalowane (akcja level_seen).
+# Schemat 10 (24.12.2026, Kurs udzialow zamiast Akt): scars = LACZNE zarobione Udzialy (nic ich nie wydaje; stary
+# zapis: stan konta + perks_paid), shares_seen; pola perks_owned, perks_paid, perk_choices znikaja.
+# shares_pending (24.12.2026, bez zmiany schematu – brak = 0): premia czekajaca na decyzje ShareGambleSystem.
 # Starszy slownik -> migrate() przy load_from_dict().
 extends Node
 
-const SCHEMA_VERSION := 9
-## Usuniete 21.12.2026 razem z zakupem i celami schematow (zwrot Blizn przy wczytaniu – _refund_removed_perks).
-const REMOVED_PERKS: Array[String] = ["torn_corner", "remembered_drawing", "cheaper_ink"]
-## Stare id perkow -> obecne (stosowane przy kazdym wczytaniu, niezaleznie od schematu; idempotentne).
-## quick_conversion -> quick_recruit: decyzja autora 2026-11-02 (D32 – bez "Conversion"), Q-074.
-const PERK_ALIASES := {"quick_conversion": "quick_recruit"}
+const SCHEMA_VERSION := 10
 const DEFAULT_CHARACTER: StringName = &"condemned"
 ## head_only: licznik po Lombardzie Ciala (usuniety 22.12.2026) – zostaje tylko dla zgodnosci starych zapisow.
 const TOTALS_KEYS: Array[String] = ["kills", "spared", "survivors", "lives", "time_s", "trials_won", "head_only"]
 
+## Udzialy: laczny kurs – tylko rosnie (ShareTrackSystem.earn).
 var scars: int = 0
+## Kurs, do ktorego ekran Kurs udzialow juz dorysowal linie (akcja share_track_seen).
+var shares_seen: int = 0
+## Premia ostatniego zlecenia, o ktora trwa oferta „postaw premie” (jeszcze poza kursem); 0 = brak oferty.
+var shares_pending: int = 0
 var lives_played: int = 0
-var perks_owned: Array[StringName] = []
-## id perka -> Blizny zaplacone (cena w chwili zakupu).
-var perks_paid: Dictionary = {}
 var characters_unlocked: Array[StringName] = [DEFAULT_CHARACTER]
 ## M11: postep celow odblokowania (CharacterSystem): {recruited_total: int, lives_by_character: {id: n}}.
 var character_goals: Dictionary = {}
@@ -65,7 +65,7 @@ var circle_unlocked: int:
 var totals: Dictionary = {}
 ## Najdluzsze zycie (czas bez pauz, s) – podsumowanie (M3).
 var best_life_s: float = 0.0
-## M5: wybory w perkach (id perka -> opcja), np. pact_of_the_flock -> "confessor" (akcja choose_perk_option).
+## M5: wybory w perkach (id perka -> opcja, np. klasa pomocnika) (akcja choose_perk_option).
 var perk_choices: Dictionary = {}
 ## M5: rodzina z najwieksza liczba ofiar w poprzednim zyciu (Torn Corner); "" = brak.
 var last_life_top_family: StringName = &""
@@ -81,9 +81,9 @@ func _init() -> void:
 
 func reset() -> void:
 	scars = 0
+	shares_seen = 0
+	shares_pending = 0
 	lives_played = 0
-	perks_owned = []
-	perks_paid = {}
 	characters_unlocked = [DEFAULT_CHARACTER]
 	character_goals = {}
 	last_character = DEFAULT_CHARACTER
@@ -96,7 +96,6 @@ func reset() -> void:
 	last_circle = 1
 	last_level = 1
 	best_life_s = 0.0
-	perk_choices = {}
 	last_life_top_family = &""
 	carried_helper = &""
 	wins = 0
@@ -110,9 +109,9 @@ func to_dict() -> Dictionary:
 	return {
 		"schema": SCHEMA_VERSION,
 		"scars": scars,
+		"shares_seen": shares_seen,
+		"shares_pending": shares_pending,
 		"lives_played": lives_played,
-		"perks_owned": _names_to_strings(perks_owned),
-		"perks_paid": perks_paid.duplicate(true),
 		"characters_unlocked": _names_to_strings(characters_unlocked),
 		"character_goals": character_goals.duplicate(true),
 		"last_character": String(last_character),
@@ -127,7 +126,6 @@ func to_dict() -> Dictionary:
 		"last_level": last_level,
 		"totals": totals.duplicate(true),
 		"best_life_s": best_life_s,
-		"perk_choices": perk_choices.duplicate(true),
 		"last_life_top_family": String(last_life_top_family),
 		"carried_helper": String(carried_helper),
 		"wins": wins,
@@ -139,14 +137,10 @@ func to_dict() -> Dictionary:
 func load_from_dict(src: Dictionary) -> void:
 	var d := migrate(src)
 	reset()
-	scars = int(d.get("scars", scars))
+	scars = maxi(0, int(d.get("scars", scars)))
+	shares_seen = clampi(int(d.get("shares_seen", 0)), 0, scars)
+	shares_pending = maxi(0, int(d.get("shares_pending", 0)))
 	lives_played = int(d.get("lives_played", lives_played))
-	perks_owned = _strings_to_names(d.get("perks_owned", []))
-	perks_paid = {}
-	var paid: Variant = d.get("perks_paid", {})
-	if paid is Dictionary:
-		for key: Variant in paid:
-			perks_paid[str(key)] = int(paid[key])
 	var chars := _strings_to_names(d.get("characters_unlocked", [String(DEFAULT_CHARACTER)]))
 	characters_unlocked = []
 	if not chars.has(DEFAULT_CHARACTER):
@@ -166,11 +160,6 @@ func load_from_dict(src: Dictionary) -> void:
 		for key: Variant in t:
 			totals[str(key)] = int(t[key])
 	best_life_s = float(d.get("best_life_s", 0.0))
-	perk_choices = {}
-	var pc: Variant = d.get("perk_choices", {})
-	if pc is Dictionary:
-		for key: Variant in pc:
-			perk_choices[str(key)] = str(pc[key])
 	last_life_top_family = StringName(str(d.get("last_life_top_family", "")))
 	carried_helper = StringName(str(d.get("carried_helper", "")))
 	wins = maxi(0, int(d.get("wins", 0)))
@@ -224,15 +213,17 @@ static func _closed_below(n: int) -> Array[String]:
 
 
 ## Migracja slownika Meta do SCHEMA_VERSION (brak pola schema = 1).
+## 9 -> 10 (24.12.2026): scars += Σ perks_paid (takze perkow usunietych z gry), shares_seen 0, postacie z minietych
+## progow kursu od razu odblokowane (juz odblokowane zostaja), pola perkow usuniete.
 ## 8 -> 9 (23.12.2026): levels_seen = zamkniete poziomy (reszta do namalowania).
 ## 7 -> 8 (22.12.2026): level_times z level_best zamknietych poziomow (rekord na ostatniej fali).
 ## 6 -> 7 (21.12.2026): Kregi ponizej dawnego circle_unlocked = 3/3, ostatni wybor = dawny najwyzszy Krag, poziom 1.
 ## 5 -> 6 (M11): characters_unlocked [condemned] (gdy brak), character_goals {}, last_character condemned.
 ## 4 -> 5 (M9): wins 0 (dawne best_years ignorowane od 22.12.2026).
 ## 3 -> 4 (M6): carried_helper "".
-## 2 -> 3 (M5): perk_choices {}, last_life_top_family "".
+## 2 -> 3 (M5): last_life_top_family "".
 ## 1 -> 2 (M3): best_life_s 0,
-## totals.trials_won 0, perks_paid dla wyrytych bez ceny = 0 (zwrot przy resecie 0).
+## totals.trials_won 0.
 static func migrate(src: Dictionary) -> Dictionary:
 	var d := src.duplicate(true)
 	var from := int(d.get("schema", 1))
@@ -241,16 +232,8 @@ static func migrate(src: Dictionary) -> Dictionary:
 		var t: Dictionary = d.get("totals", {}) if d.get("totals", {}) is Dictionary else {}
 		t["trials_won"] = int(t.get("trials_won", 0))
 		d["totals"] = t
-		var paid: Dictionary = d.get("perks_paid", {}) if d.get("perks_paid", {}) is Dictionary else {}
-		var owned: Variant = d.get("perks_owned", [])
-		if owned is Array:
-			for p: Variant in owned:
-				if not paid.has(str(p)):
-					paid[str(p)] = 0
-		d["perks_paid"] = paid
 		d["schema"] = 2
 	if int(d.get("schema", 1)) < 3:
-		d["perk_choices"] = d.get("perk_choices", {}) if d.get("perk_choices", {}) is Dictionary else {}
 		d["last_life_top_family"] = str(d.get("last_life_top_family", ""))
 		d["schema"] = 3
 	if int(d.get("schema", 1)) < 4:
@@ -280,46 +263,28 @@ static func migrate(src: Dictionary) -> Dictionary:
 		var done: Variant = d.get("levels_closed", [])
 		d["levels_seen"] = (done as Array).duplicate() if done is Array else []
 		d["schema"] = 9
-	_apply_perk_aliases(d)
-	_refund_removed_perks(d)
+	if int(d.get("schema", 1)) < 10:
+		_to_share_track(d)
+		d["schema"] = 10
 	return d
 
 
-## Mapuje stare id perkow (PERK_ALIASES) w perks_owned (bez duplikatow, kolejnosc zachowana) i perks_paid
-## (gdy oba klucze istnieja – zostaje wieksza cena, zeby zwrot przy resecie niczego nie zgubil).
-static func _apply_perk_aliases(d: Dictionary) -> void:
-	var owned: Variant = d.get("perks_owned", [])
-	if owned is Array:
-		var out: Array = []
-		for p: Variant in owned:
-			var id := str(PERK_ALIASES.get(str(p), str(p)))
-			if not out.has(id):
-				out.append(id)
-		d["perks_owned"] = out
+## 9 -> 10: wydane Udzialy wracaja do kursu lacznego, postacie z minietych progow sa odblokowane.
+static func _to_share_track(d: Dictionary) -> void:
+	var total := maxi(0, int(d.get("scars", 0)))
 	var paid: Variant = d.get("perks_paid", {})
 	if paid is Dictionary:
-		var out_paid: Dictionary = {}
-		for key: Variant in paid:
-			var id := str(PERK_ALIASES.get(str(key), str(key)))
-			var price := int(paid[key])
-			out_paid[id] = maxi(price, int(out_paid.get(id, 0))) if out_paid.has(id) else price
-		d["perks_paid"] = out_paid
-
-
-## Perki usuniete z gry (REMOVED_PERKS): znikaja z perks_owned / perks_paid / perk_choices, zaplacone Blizny wracaja
-## do puli. Dziala przy kazdym wczytaniu (idempotentne – po zwrocie wpisow juz nie ma).
-static func _refund_removed_perks(d: Dictionary) -> void:
-	var owned: Variant = d.get("perks_owned", [])
-	var paid: Variant = d.get("perks_paid", {})
-	var picks: Variant = d.get("perk_choices", {})
-	for id in REMOVED_PERKS:
-		if owned is Array:
-			(owned as Array).erase(id)
-		if picks is Dictionary:
-			(picks as Dictionary).erase(id)
-		if paid is Dictionary and (paid as Dictionary).has(id):
-			d["scars"] = int(d.get("scars", 0)) + int(paid[id])
-			(paid as Dictionary).erase(id)
+		for id: Variant in paid:
+			total += maxi(0, int((paid as Dictionary)[id]))
+	d["scars"] = total
+	d["shares_seen"] = 0
+	for field: String in ["perks_owned", "perks_paid", "perk_choices"]:
+		d.erase(field)
+	var chars: Array = d["characters_unlocked"] if d.get("characters_unlocked") is Array else []
+	for u: Dictionary in ShareTrackSystem.unlocks_between(0, total):
+		if str(u["kind"]) == ShareTrackSystem.KIND_PERSON and not chars.has(str(u["id"])):
+			chars.append(str(u["id"]))
+	d["characters_unlocked"] = chars
 
 
 ## Wczytuje Meta z pliku JSON (--meta=plik.json). Akceptuje sam slownik Meta albo zapis {"meta": {...}}.

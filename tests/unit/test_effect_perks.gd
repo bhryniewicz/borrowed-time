@@ -1,5 +1,5 @@
 extends GutTest
-## M3 §12 (test_effect_system – rozszerzenie): perki na starcie zycia, ceny Paktow, hooki, flagi, typy M3.
+## M3 §12 (test_effect_system – rozszerzenie): perki na starcie zycia, minusy perkow, hooki, flagi, typy M3.
 
 const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
 
@@ -31,11 +31,7 @@ func after_each() -> void:
 
 
 func _start(perks: Array, circle: int = 1) -> void:
-	var owned: Array[StringName] = []
-	for p: Variant in perks:
-		owned.append(StringName(str(p)))
-	Meta.perks_owned = owned
-	GameAPI.start_life({"seed": 5, "circle": circle})
+	GameAPI.start_life({"seed": 5, "circle": circle, "perks": perks})
 
 
 func test_apply_perks_on_start() -> void:
@@ -57,20 +53,19 @@ func test_fifth_slot_and_longer_queue() -> void:
 	assert_eq(Run.chute.rings.size(), 5, "5 pierscieni")
 
 
-func test_pact_price_applied() -> void:
-	_start(["pact_of_hours"])
-	assert_almost_eq(Hourglass.sand_s(), 540.0, 0.0001, "cena Paktu: −1:00 na start")
+func test_perk_downside_applied() -> void:
+	_start(["hours_fx"])
+	assert_almost_eq(Hourglass.sand_s(), 540.0, 0.0001, "minus perka: −1:00 na start")
 	assert_almost_eq(Run.effects.stat(&"machine_cycle_mult"), 0.85, 0.0001)
 	var sources: Array = rec.of("effect_added").map(func(p: Dictionary) -> String: return p["source"])
-	assert_true(sources.has("pact:pact_of_hours"), "cena ze zrodlem pact:<id>")
-	assert_true(sources.has("perk:pact_of_hours"))
+	assert_true(sources.has("perk:hours_fx"))
 
 
-## 22.12.2026: ekran wyboru Paktu usuniety – kazdy wyryty Pakt dziala na kazdym Kregu (efekt i cena).
-func test_pacts_all_active_in_circle_5() -> void:
-	_start(["pact_of_hours", "pact_of_flesh"], 5)
-	assert_almost_eq(Hourglass.sand_s(), 540.0, 0.0001, "cena Paktu Godzin")
-	assert_almost_eq(Run.effects.stat(&"sand_rate_mult"), 1.1, 0.0001, "cena Paktu Ciala")
+## Kazdy perk zycia dziala na kazdym Kregu.
+func test_perks_all_active_in_circle_5() -> void:
+	_start(["hours_fx", "flesh_fx"], 5)
+	assert_almost_eq(Hourglass.sand_s(), 540.0, 0.0001, "minus hours_fx")
+	assert_almost_eq(Run.effects.stat(&"sand_rate_mult"), 1.1, 0.0001, "minus flesh_fx")
 
 
 func test_event_hook_machine_built_adds_sand() -> void:
@@ -100,15 +95,14 @@ func test_hook_disconnected_after_life() -> void:
 	var fx := Run.effects
 	assert_eq(fx.hooks.size(), 1)
 	GameAPI.end_life(&"test")
-	Meta.perks_owned = []
 	GameAPI.start_life({"seed": 6})
 	assert_eq(fx.hooks.size(), 0, "dispose rozlacza hooki starego zycia")
 	assert_false(EventBus.machine_built.get_connections().any(
 		func(c: Dictionary) -> bool: return (c["callable"] as Callable).get_object() == fx))
 
 
-func test_pact_of_flesh_hooks() -> void:
-	_start(["pact_of_flesh"])
+func test_flesh_fx_hooks() -> void:
+	_start(["flesh_fx"])
 	assert_almost_eq(Run.effects.stat(&"sand_rate_mult"), 1.1, 0.0001, "cena: piasek ×1.1")
 	assert_almost_eq(Run.effects.stat(&"wave_interval_mult"), 0.8, 0.0001)
 	EventBus.emit(&"victim_died", {"machine": 0, "victim": 1})
@@ -116,11 +110,11 @@ func test_pact_of_flesh_hooks() -> void:
 	assert_eq(Run.souls, 5)
 	assert_eq(Run.blood, 5)
 	var src: Array = rec.of("currency_changed").map(func(p: Dictionary) -> String: return p["source"])
-	assert_eq(src, ["perk:pact_of_flesh", "perk:pact_of_flesh"])
+	assert_eq(src, ["perk:flesh_fx", "perk:flesh_fx"])
 
 
-func test_pact_of_hours_first_kill_per_machine() -> void:
-	_start(["pact_of_hours"])
+func test_hours_fx_first_kill_per_machine() -> void:
+	_start(["hours_fx"])
 	EventBus.emit(&"victim_died", {"machine": 0, "victim": 1})
 	assert_eq(Hourglass.stopped_ticks(), DB.balance.s_to_ticks(15.0))
 	EventBus.emit(&"victim_died", {"machine": 0, "victim": 2})
@@ -178,7 +172,7 @@ func test_remove_all_on_reset() -> void:
 
 
 func test_flock_price_one_ring_less() -> void:
-	_start(["pact_of_the_flock"])
+	_start(["flock_fx"])
 	assert_eq(Run.chute.rings.size(), 3, "cena: 1 pierscien mniej")
 
 
@@ -200,60 +194,58 @@ func test_fixture_tres_valid() -> void:
 
 
 func test_validate_perks_catches_errors() -> void:
-	var bad := PerkTree.make(&"bad", &"hourglass", 1, 4, [PerkTree.stat("no_such_stat", "add", 1),
+	var bad := PerkTree.make(&"bad", [PerkTree.stat("no_such_stat", "add", 1),
 		{"type": "flag_set", "flag": "start_sand"}, PerkTree.stat("trial_survive_cap", "add", 0.1),
-		{"type": "event_hook", "event": "no_event", "effect": {"type": "add_sand_instant", "value": 1}}],
-		[&"ghost"])
+		{"type": "event_hook", "event": "no_event", "effect": {"type": "add_sand_instant", "value": 1}}])
 	DB.defs[&"perks"][&"bad"] = bad
 	var errs := DB._validate_perks()
 	var text := "\n".join(errs)
-	assert_string_contains(text, "requires 'ghost'")
 	assert_string_contains(text, "nieznany stat 'no_such_stat'")
 	assert_string_contains(text, "flag_set: 'start_sand'")
 	assert_string_contains(text, "twardy limit")
 	assert_string_contains(text, "zdarzenie 'no_event'")
-	var waiting := PerkTree.make(&"bad2", &"hourglass", 1, 4, [{"type": "delayed", "delay_s": 1, "effect": {}}])
+	var waiting := PerkTree.make(&"bad2", [{"type": "delayed", "delay_s": 1, "effect": {}}])
 	DB.defs[&"perks"][&"bad2"] = waiting
 	assert_string_contains("\n".join(DB._validate_perks()), "perks/bad2: status implemented")
 
 
 # Q-077: dwa hooki na tym samym zdarzeniu – oba dzialaja (jedno podlaczenie na sygnal), kolejnosc po zrodle.
 func test_two_hooks_same_event_both_fire() -> void:
-	_start(["pact_of_hours", "pact_of_flesh"])
+	_start(["hours_fx", "flesh_fx"])
 	assert_eq(EventBus.victim_died.get_connections().filter(
 		func(c: Dictionary) -> bool: return (c["callable"] as Callable).get_object() == Run.effects).size(), 1,
 		"jedno podlaczenie EffectSystem na victim_died")
 	EventBus.emit(&"victim_died", {"machine": 0, "victim": 1})
 	var sources: Array = rec.of("effect_triggered").map(func(p: Dictionary) -> String: return p["source"])
-	assert_eq(sources, ["perk:pact_of_flesh", "perk:pact_of_hours"], "oba hooki, posortowane po zrodle")
-	assert_eq(Run.souls, 5, "Pact of Flesh: +5 Dusz")
-	assert_eq(Hourglass.stopped_ticks(), DB.balance.s_to_ticks(15.0), "Pact of Hours: zatrzymanie piasku")
+	assert_eq(sources, ["perk:flesh_fx", "perk:hours_fx"], "oba hooki, posortowane po zrodle")
+	assert_eq(Run.souls, 5, "flesh_fx: +5 Dusz")
+	assert_eq(Hourglass.stopped_ticks(), DB.balance.s_to_ticks(15.0), "hours_fx: zatrzymanie piasku")
 
 
-func test_hook_order_independent_of_perks_owned() -> void:
-	var turned := PerkTree.make(&"turned_glass_fx", &"junction", 0, 28, [{"type": "event_hook",
+func test_hook_order_independent_of_perk_order() -> void:
+	var turned := PerkTree.make(&"turned_glass_fx", [{"type": "event_hook",
 		"event": "victim_died", "where": {"trial": true, "reason": ""},
 		"effect": {"type": "add_sand_instant", "value": 5}}])
 	(DB.defs[&"perks"] as Dictionary)[&"turned_glass_fx"] = turned
 	var orders: Array = []
-	for owned: Array in [["turned_glass_fx", "pact_of_hours"], ["pact_of_hours", "turned_glass_fx"]]:
+	for owned: Array in [["turned_glass_fx", "hours_fx"], ["hours_fx", "turned_glass_fx"]]:
 		rec.events.clear()
 		_start(owned)
 		EventBus.emit(&"victim_died", {"machine": 0, "victim": 1, "trial": true, "reason": ""})
 		orders.append(rec.of("effect_triggered").map(func(p: Dictionary) -> String: return p["source"]))
-		assert_eq(rec.count("sand_stopped"), 1, "Pact of Hours dziala obok Turned Glass")
+		assert_eq(rec.count("sand_stopped"), 1, "hours_fx dziala obok Turned Glass")
 		GameAPI.end_life(&"test")
-	assert_eq(orders[0], ["perk:pact_of_hours", "perk:turned_glass_fx"])
-	assert_eq(orders[0], orders[1], "kolejnosc niezalezna od perks_owned")
+	assert_eq(orders[0], ["perk:hours_fx", "perk:turned_glass_fx"])
+	assert_eq(orders[0], orders[1], "kolejnosc niezalezna od kolejnosci perkow")
 
 
 func test_remove_one_hook_keeps_other() -> void:
-	_start(["pact_of_hours", "pact_of_flesh"])
-	Run.effects.remove_source(&"perk:pact_of_flesh")
+	_start(["hours_fx", "flesh_fx"])
+	Run.effects.remove_source(&"perk:flesh_fx")
 	EventBus.emit(&"victim_died", {"machine": 0, "victim": 1})
 	assert_eq(rec.of("effect_triggered").map(func(p: Dictionary) -> String: return p["source"]),
-		["perk:pact_of_hours"])
-	Run.effects.remove_source(&"perk:pact_of_hours")
+		["perk:hours_fx"])
+	Run.effects.remove_source(&"perk:hours_fx")
 	assert_false(EventBus.victim_died.get_connections().any(
 		func(c: Dictionary) -> bool: return (c["callable"] as Callable).get_object() == Run.effects),
 		"ostatni hook zdarzenia rozlacza sygnal")
@@ -273,15 +265,15 @@ func test_override_def_effects_applies_on_life_start() -> void:
 
 
 # P-026: piasek z Turned Glass (hook na victim_died) liczy sie do limitu kill_bonus_cap_s_per_min razem z bazowym
-# dodatkiem; Open Door (wiecej fal) i Pact of Flesh (Dusze na victim_died) nie omijaja limitu.
+# dodatkiem; Open Door (wiecej fal) i flesh_fx (Dusze na victim_died) nie omijaja limitu.
 func test_turned_glass_counts_to_kill_cap() -> void:
 	var defs: Dictionary = DB.defs[&"perks"]
-	defs[&"turned_glass_fx"] = PerkTree.make(&"turned_glass_fx", &"junction", 0, 28, [{"type": "event_hook",
+	defs[&"turned_glass_fx"] = PerkTree.make(&"turned_glass_fx", [{"type": "event_hook",
 		"event": "victim_died", "where": {"trial": true, "reason": ""},
 		"effect": {"type": "add_sand_instant", "value": 5}}])
-	defs[&"open_door_fx"] = PerkTree.make(&"open_door_fx", &"chute", 0, 10, [
+	defs[&"open_door_fx"] = PerkTree.make(&"open_door_fx", [
 		{"type": "stat_mod", "stat": "wave_interval_mult", "op": "mult", "value": 0.85}])
-	_start(["turned_glass_fx", "open_door_fx", "pact_of_flesh"])
+	_start(["turned_glass_fx", "open_door_fx", "flesh_fx"])
 	var cap := Run.effects.stat(&"kill_bonus_cap_s_per_min")
 	var kill_s := Run.effects.stat(&"kill_bonus_s")
 	var killed := func(i: int) -> void:
@@ -293,9 +285,9 @@ func test_turned_glass_counts_to_kill_cap() -> void:
 	for i in range(1, 40):
 		killed.call(i)
 		GameAPI.advance(10)
-	assert_true(_kill_sand_s() <= cap + 0.0001, "Turned Glass + Open Door + Pact of Flesh <= limit (%s)" % cap)
+	assert_true(_kill_sand_s() <= cap + 0.0001, "Turned Glass + Open Door + flesh_fx <= limit (%s)" % cap)
 	assert_almost_eq(Hourglass.kill_bonus_given_s(), cap, 0.0001, "limit wyczerpany w oknie")
-	assert_true(rec.count("effect_triggered") >= 40, "hooki dalej dzialaja (Dusze z Pact of Flesh)")
+	assert_true(rec.count("effect_triggered") >= 40, "hooki dalej dzialaja (Dusze z flesh_fx)")
 	assert_eq(Run.souls, 40 * 5)
 
 

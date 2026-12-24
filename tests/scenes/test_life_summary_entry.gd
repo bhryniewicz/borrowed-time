@@ -3,6 +3,7 @@
 extends GutTest
 
 const SCENE := preload("res://scenes/screens/life_summary/life_summary.tscn")
+const OFFER := {"state": "open", "stake": 22, "win": 44, "chance": 0.5, "gained": 0}
 
 
 func before_each() -> void:
@@ -14,7 +15,8 @@ func before_each() -> void:
 func after_each() -> void:
 	GameAPI.pending_unlocks.clear()
 	GameAPI.between_screen = &""
-	LifeSummaryScreen.gamble = {}
+	LifeSummaryScreen.mock_gamble = Callable()
+	Meta.shares_pending = 0
 
 
 func _screen(extra := {}) -> LifeSummaryScreen:
@@ -105,8 +107,8 @@ func _stamps(s: LifeSummaryScreen) -> Array:
 	return s._sheet._stamps.map(func(d: Dictionary) -> String: return (d["node"] as Node).name)
 
 
-func test_stamps_only_after_win() -> void:
-	assert_eq(_stamps(_screen({"new_best_time": true})), [], "przegrana – puste pole")
+func test_stamps_after_win_and_loss() -> void:
+	assert_eq(_stamps(_screen({"new_best_time": true})), ["TornStamp"], "przegrana – ZERWANE, bez rekordu")
 	assert_eq(_stamps(_screen({"won": true})).size(), 1)
 	var both := _stamps(_screen({"won": true, "new_best_time": true}))
 	assert_eq(both.size(), 2)
@@ -163,9 +165,9 @@ func test_report_waits_for_background() -> void:
 	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_STOP)
 
 
-# --- aneks „postaw premię” (propozycja; w grze wyłączony) ---
+# --- aneks „postaw premię” ---
 
-func test_gamble_is_off_by_default() -> void:
+func test_no_annex_without_offer() -> void:
 	var s := _screen({"won": true})
 	s._finish_all()
 	assert_null(s._annex)
@@ -174,8 +176,8 @@ func test_gamble_is_off_by_default() -> void:
 
 func _gamble(stake: bool, won: bool) -> LifeSummaryScreen:
 	Settings.set_value(&"reduce_motion", true)
-	LifeSummaryScreen.gamble = {"stake": 22, "win": 44, "chance": 50, "stamp": "double", "won": won}
-	var s := _screen({"won": true, "scars_total": 22})
+	LifeSummaryScreen.mock_gamble = func(pick: bool) -> Dictionary: return {"accepted": pick, "won": won}
+	var s := _screen({"won": true, "scars_total": 22, "gamble": OFFER})
 	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_IGNORE, "„dalej” czeka na decyzję")
 	s._annex.choose(stake)
 	assert_false(s._annex.pending())
@@ -191,3 +193,31 @@ func test_gamble_outcomes() -> void:
 	var lost := _gamble(true, false)
 	assert_eq(lost._total_num.text, "+22")
 	assert_not_null(lost._sheet.body().find_child("Strike", true, false), "stara kwota skreślona")
+
+
+func test_gamble_decides_in_logic() -> void:
+	Settings.set_value(&"reduce_motion", true)
+	var scars := Meta.scars
+	for sure: float in [1.0, 0.0]:
+		DB.balance.override("share_gamble.win_chance", sure)
+		Meta.scars = 0
+		Meta.shares_pending = 22
+		var s := _screen({"won": true, "scars_total": 22, "gamble": OFFER})
+		s._annex.choose(true)
+		assert_eq(Meta.scars, 44 if sure > 0.0 else 0)
+		assert_eq(s._annex._won, sure > 0.0, "ekran pokazuje wynik z logiki")
+		assert_false(ShareGambleSystem.is_open())
+	DB.reset_overrides()
+	Meta.scars = scars
+
+
+func test_gamble_without_offer_in_logic_keeps_bonus() -> void:
+	Settings.set_value(&"reduce_motion", true)
+	var s := _screen({"won": true, "scars_total": 22, "gamble": OFFER})
+	s._annex.choose(true)
+	assert_eq(s._total_num.text, "+22", "odrzucona akcja = premia bez zmian")
+	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_STOP)
+
+
+func test_gamble_draw_is_short() -> void:
+	assert_almost_eq(SummaryGambleChart.duration(), 1.5, 0.01)

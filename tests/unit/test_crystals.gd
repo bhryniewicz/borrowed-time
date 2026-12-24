@@ -1,5 +1,6 @@
 extends GutTest
-# Krysztaly (M4 §12): efekty per rodzina (Kwarc, Granat, Onyks, Opal), gniazda (kazda Maszyna >= 1), insert, rozbiorka,
+# Krysztaly (M4 §12): efekty per rodzina (Kwarc, Granat, Ametyst, Onyks, Opal), gniazda (kazda Maszyna >= 1),
+# insert, rozbiorka,
 # zapas machines_only (Quartz Seed). Liczby z danych (balance.json → crystals), nie z testu.
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -122,6 +123,23 @@ func test_garnet_trial_other_currency_25() -> void:
 	var hard := _victim(&"hardened")
 	var d2 := Run.resolve._kill(m, DB.machine(&"key_chest"), hard, 1.15, true)
 	assert_eq(int(d2["crystal_souls"]), 0)
+
+
+func test_amethyst_more_loot_slower_everywhere() -> void:
+	var loot := 1.0 + _b("crystals.amethyst_loot_pct")
+	for def_id: StringName in [&"sand_cage", &"glass_walk", &"key_chest"]:
+		var m := _machine(def_id)
+		var before := Run.resolve.preview(m, _victim())
+		var ticks := Run.machines.work_ticks(m, _victim())
+		Run.add_crystal(&"amethyst", 1, &"test")
+		assert_true(bool(_insert(m, "amethyst")["ok"]), "insert %s" % def_id)
+		var after := Run.resolve.preview(m, _victim())
+		for cur: String in ["blood", "souls"].filter(func(c: String) -> bool: return before.has(c)):
+			var tm := Run.effects.stat(&"trial_loot_mult") if def_id == &"key_chest" else 1.0
+			assert_eq(int(after[cur]), ResolveSystem.round_currency(10 * tm * loot), "%s %s" % [def_id, cur])
+			assert_gt(int(after[cur]), int(before[cur]), "%s %s wiecej" % [def_id, cur])
+		assert_gt(int(after.get("blood", 0)) + int(after.get("souls", 0)), 0, "%s: jest lup" % def_id)
+		assert_eq(Run.machines.work_ticks(m, _victim()), roundi(ticks * _b("crystals.amethyst_cycle")), def_id)
 
 
 func test_onyx_penance_repeat_cycle() -> void:
@@ -304,8 +322,7 @@ func test_save_roundtrip_and_old_save() -> void:
 
 
 func test_machines_only_crystal_not_in_general_stock() -> void:
-	Meta.perks_owned = [&"quartz_seed"]
-	GameAPI.start_life({"seed": 22})
+	GameAPI.start_life({"seed": 22, "perks": ["quartz_seed"]})
 	assert_eq(int(Run.crystals.get(&"quartz", 0)), 0, "ogólny zapas pusty (schematy M5)")
 	assert_eq(int(Run.crystals_machines_only.get(&"quartz", 0)), 1)
 	assert_eq(Run.crystal_count(&"quartz"), 1, "CRYSTALS pokazuje 1")
@@ -318,5 +335,6 @@ func test_machines_only_crystal_not_in_general_stock() -> void:
 func test_debug_add_crystals_action() -> void:
 	var r := GameAPI.decide({"id": "debug_add_crystals", "params": {}})
 	assert_true(bool(r["ok"]))
-	for c in [&"quartz", &"garnet", &"onyx", &"opal"]:
-		assert_eq(Run.crystal_count(c), 1, c)
+	assert_eq(DB.all(&"crystals").size(), 5, "Kwarc, Granat, Ametyst, Onyks, Opal")
+	for d: Resource in DB.all(&"crystals"):
+		assert_eq(Run.crystal_count(d.get(&"id")), 1, str(d.get(&"id")))

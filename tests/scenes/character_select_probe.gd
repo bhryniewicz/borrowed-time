@@ -7,7 +7,7 @@
 #   [--alive=0|1] [--confirm-fx=0|1] [--begin=1] [--press=<s>]
 #   [--hover-begin=1]
 #   [--info-style=1..3] [--no-begin=1]  – próbki wyglądu
-#   [--card=mono|color|accent] – kolor nagłówków i ładunków na karcie (próbki; gra = mono)
+#   [--card=mono|color|accent] – kolor nagłówków i ładunków na karcie (gra = color, reszta to próbki)
 #   --hover-begin=1 – kursor na przycisku startu
 #   --no-begin – bez przycisku startu (czyste tło do projektu przycisku)
 #   --alive   – żywa ilustracja, --confirm-fx=1 zasłona

@@ -22,14 +22,14 @@ const CHUTE_PATHS: Array[StringName] = [&"crowd"]
 const CIRCLES_PATH := "res://data/circles.json"
 ## 21.12.2026: poziomy trudnosci Kregow (LevelSystem) – fale, tempo piasku, progi Kajdan.
 const LEVELS_PATH := "res://data/levels.json"
-## Wynik Alembiku, ktory nie jest krysztalem (Dusze × survivors.alembic_souls_mult).
+## Kurs udzialow (24.12.2026): progi -> odblokowania; czyta ShareTrackSystem.
+const SHARE_TRACK_PATH := "res://data/share_track.json"
+## Dawny wynik Alembiku (Dusze) – od 24.12.2026 zakazany w tabelach (_validate_m6), tylko gotowe kotly starych zapisow.
 const ALEMBIC_SOULS: StringName = &"souls_x3"
 const ALEMBIC_KINDS: Array[StringName] = [&"common", &"special", &"innocent"]
 const STRINGS_PATH := "res://locale/strings.csv"
 ## M12: mapa dzwiekow (Audio – scripts/main/audio.gd); logika gry jej nie czyta.
 const AUDIO_PATH := "res://data/audio.json"
-## M12: plansze intro (Q-217 – format Projektanta: {slides: [{id, text_key, art_id}]}).
-const INTRO_PATH := "res://data/intro.json"
 ## Kategorie definicji (= foldery w data/). Puste/nieistniejace foldery sa dozwolone.
 const CATEGORIES: Array[StringName] = [
 	&"machines", &"crystals", &"parts", &"victims", &"helpers", &"characters",
@@ -47,8 +47,6 @@ var stat_index: Dictionary = {}
 var effects: Array = []
 ## M12: data/audio.json (sounds, music, screen_music, triggers, buses) – tylko Audio/UI.
 var audio: Dictionary = {}
-## M12: plansze intro (data/intro.json -> slides) – czyta ekran intro (Grafik).
-var intro: Array = []
 ## M4: towary Sklepu (data/counter_items.json -> "items", CounterSystem).
 var counter_items: Array = []
 ## M6: rodzaj Ocalonego -> {wynik: waga %} (data/alembic_table.json -> "tables").
@@ -59,6 +57,8 @@ var chute_upgrades: Dictionary = {}
 var circles: Array = []
 ## data/levels.json (caly slownik: levels, circles, shackle_wave_pcts) – czyta LevelSystem.
 var levels: Dictionary = {}
+## data/share_track.json (caly slownik) – czyta ShareTrackSystem.
+var share_track: Dictionary = {}
 ## "kategoria/id" -> {pole -> wartosc}; stosowane po scan().
 var _def_overrides: Dictionary = {}
 
@@ -77,10 +77,10 @@ func reload() -> void:
 			stat_index[StringName(str((st as Dictionary).get("id", "")))] = st
 	effects = _load_list(EFFECTS_PATH, "effects")
 	audio = _load_whole(AUDIO_PATH)
-	intro = _load_list(INTRO_PATH, "slides")
 	counter_items = _load_list(COUNTER_ITEMS_PATH, "items")
 	alembic_tables = _load_dict(ALEMBIC_TABLE_PATH, "tables")
 	levels = _load_whole(LEVELS_PATH)
+	share_track = _load_whole(SHARE_TRACK_PATH)
 	circles = _load_list(CIRCLES_PATH, "circles")
 	circles.sort_custom(func(a: Variant, b: Variant) -> bool: return int(a.get("id", 0)) < int(b.get("id", 0)))
 	chute_upgrades = {}
@@ -363,7 +363,6 @@ func validate() -> Array[String]:
 			out.append("balance.json: " + msg)
 	out.append_array(_validate_stats())
 	out.append_array(_validate_audio())
-	out.append_array(_validate_intro())
 	out.append_array(_validate_m2())
 	out.append_array(_validate_perks())
 	out.append_array(_validate_m4())
@@ -373,6 +372,7 @@ func validate() -> Array[String]:
 	out.append_array(_validate_m9())
 	out.append_array(_validate_m11())
 	out.append_array(LevelSystem.validate(_string_keys()))
+	out.append_array(ShareTrackSystem.validate(_string_keys()))
 	out.append_array(CreditSystem.validate(_string_keys()))
 	for category: StringName in defs:
 		var bucket: Dictionary = defs[category]
@@ -435,7 +435,7 @@ func _validate_m2() -> Array[String]:
 	return out
 
 
-## M3: perki – requires istnieja, efekty z katalogu (stat_mod na znanym stacie nie-flagowym, flag_set na fladze,
+## M3: perki – efekty z katalogu (stat_mod na znanym stacie nie-flagowym, flag_set na fladze,
 ## event_hook na zdarzeniu z sygnalem), status implemented tylko z typami implemented, klucze tekstow.
 func _validate_perks() -> Array[String]:
 	var out: Array[String] = []
@@ -451,13 +451,9 @@ func _validate_perks() -> Array[String]:
 	for res: Resource in all(&"perks"):
 		var pid := str(res.get(&"id"))
 		var where := "perks/%s" % pid
-		for r: Variant in res.get(&"requires"):
-			if perk(StringName(str(r))) == null:
-				out.append("%s: requires '%s' – brak perka" % [where, r])
 		var waiting := false
 		var list: Array = []
 		list.append_array(res.get(&"effects"))
-		list.append_array(res.get(&"price_effects"))
 		for e: Variant in list:
 			for msg in _validate_effect(e, catalog, stat_kinds):
 				out.append("%s: %s" % [where, msg])
@@ -799,27 +795,6 @@ func _validate_audio() -> Array[String]:
 	return out
 
 
-## M12 (Q-217): data/intro.json – id unikalne, text_key w strings.csv, art_id niepusty.
-func _validate_intro() -> Array[String]:
-	var out: Array[String] = []
-	var keys := _string_keys()
-	var ids := {}
-	for s: Variant in intro:
-		if not s is Dictionary:
-			out.append("intro.json: plansza nie jest obiektem")
-			continue
-		var d: Dictionary = s
-		var id := str(d.get("id", ""))
-		if id == "" or ids.has(id):
-			out.append("intro.json: pusty albo zdublowany id '%s'" % id)
-		ids[id] = true
-		if not keys.has(str(d.get("text_key", ""))):
-			out.append("intro.json '%s': klucz '%s' nie istnieje w strings.csv" % [id, d.get("text_key")])
-		if str(d.get("art_id", "")) == "":
-			out.append("intro.json '%s': brak art_id" % id)
-	return out
-
-
 ## Wszystkie id dzwiekow, ktore moze dac spec triggera (szablon machine_{def}_work – dla kazdej Maszyny).
 func audio_trigger_sounds(spec: Variant) -> Array[String]:
 	var out: Array[String] = []
@@ -912,7 +887,7 @@ func _effect_known(t: StringName) -> bool:
 	return false
 
 
-## M6: tabela Alembiku (rodzaje, wyniki = souls_x3 albo krysztal, suma 100), pomocnicy (2 klasy, pozycja Lady
+## M6: tabela Alembiku (rodzaje, wyniki = tylko krysztaly, suma 100), pomocnicy (2 klasy, pozycja Lady
 ## z typem hire_helper), klucze tekstow pomocnikow.
 func _validate_m6() -> Array[String]:
 	var out: Array[String] = []
@@ -925,8 +900,8 @@ func _validate_m6() -> Array[String]:
 		var total := 0.0
 		for r: Variant in w:
 			total += float(w[r])
-			if StringName(str(r)) != ALEMBIC_SOULS and crystal(StringName(str(r))) == null:
-				out.append("alembic_table.json %s: wynik '%s' – ani %s, ani krysztal" % [kind, r, ALEMBIC_SOULS])
+			if crystal(StringName(str(r))) == null:
+				out.append("alembic_table.json %s: wynik '%s' nie jest krysztalem" % [kind, r])
 		var overridden := balance.overrides.keys().any(func(k: Variant) -> bool:
 			return str(k).begins_with("survivors.alembic_weights"))
 		if not overridden and absf(total - 100.0) > 0.001:

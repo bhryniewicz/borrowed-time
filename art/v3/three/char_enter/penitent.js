@@ -1,8 +1,8 @@
 // POKUTNIK: ciemny witraż składa się z ołowianych pól lecących od kamery i zasłania starą ilustrację; krucyfiks z różańcem
 // uderza w szkło (HIT), witraż rozsypuje się, paciorki pryskają, a za nim jest nowa ilustracja.
 import * as THREE from 'three';
-import { PAL, rng, fbm, mapTex, envFrom } from '../transitions/common.js';
-import { surfaces, smooth } from '../transitions/office.js';
+import { PAL, rng, fbm, mapTex, envFrom } from './kit.js';
+import { surfaces, smooth } from './kit.js';
 import { rig, V, CAM_Z, voronoi, fly, axis, swarm, glow, span, lerp } from './aparat.js';
 
 const HIT = 22, C = V(1.9, 0.5, 0);

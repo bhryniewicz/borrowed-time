@@ -11,7 +11,6 @@ const DEMON_RESTOCK: StringName = &"counter_restock"
 static func to_json() -> Dictionary:
 	return {
 		"build": build_json(), "schematics": schematics_json(), "helpers": helpers_json(), "demon": demon_json(),
-		"scar_tree": scar_tree_json(),
 	}
 
 
@@ -67,13 +66,3 @@ static func demon_json() -> Dictionary:
 		next = {"kind": String(DEMON_RESTOCK),
 			"left_s": DB.balance.ticks_to_s(maxi(0, Run.counter.restock_left_ticks))}
 	return {"next": next, "phase": Run.demon.phase() if Run.demon != null else 1}
-
-
-## PERK TREE: Blizny (Meta) i liczba perkow, na ktore stac. Drzewo w trakcie zycia tylko do odczytu – snapshot
-## scar_tree jest zawsze; buy_perk / open_scar_tree tylko miedzy zyciami (bez zmiany zasad).
-static func scar_tree_json() -> Dictionary:
-	var afford := 0
-	for d in ScarTreeSystem.all_defs():
-		if bool(ScarTreeSystem.can_buy(d.id)["ok"]):
-			afford += 1
-	return {"scars": Meta.scars, "affordable": afford, "buy_in_life": false}

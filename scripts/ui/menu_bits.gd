@@ -1,4 +1,4 @@
-# Klocki ekranów menu M12 (menu główne, pauza, ustawienia, intro, ostrzeżenie, credits – 03_ekrany §16 w HD,
+# Klocki ekranów menu M12 (menu główne, pauza, ustawienia, ostrzeżenie, credits – 03_ekrany §16 w HD,
 # spec docs/grafika/ekrany/menu.md). Przyciski = akcje z GameAPI.available_actions() (enabled / why_disabled);
 # UI niczego nie liczy, ustawienia zmienia Settings.set_value (wyjątek z kamienia M12 §2). Dźwięki UI – AudioHub
 # (id z data/audio.json; brak pliku = cisza). Kolory tylko Pal / Theme.
@@ -113,7 +113,7 @@ static func window_frame(col: VBoxContainer, c: Color) -> void:
 	win.add_theme_stylebox_override(&"panel", sb)
 
 
-## Pełnoekranowe tło `void` (menu główne, intro, ostrzeżenie – zasłania Piwnicę pod spodem).
+## Pełnoekranowe tło `void` (menu główne, ostrzeżenie – zasłania Piwnicę pod spodem).
 static func backdrop(parent: Control, color: Color = Pal.VOID) -> ColorRect:
 	var r := ColorRect.new()
 	r.color = color
@@ -176,9 +176,3 @@ static func silk(text: String, px: int, color: Color) -> Label:
 static func mmss(s: float) -> String:
 	var t := int(ceil(maxf(0.0, s)))
 	return "%d:%02d" % [t / 60, t % 60]
-
-
-## Blip demona przy pisaniu – wyrzucony 21.12.2026 (decyzja autora: pikselowe „pikanie” głosu demona niepotrzebne;
-## pliki w assets/sfx/_nieuzywane/). Funkcja zostaje jako no-op, bo woła ją intro.
-static func blip(_text: String, _idx: int) -> void:
-	pass

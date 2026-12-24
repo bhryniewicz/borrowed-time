@@ -1,14 +1,19 @@
-# LevelEnterFlow – spina drogę do poziomu: teczki Kręgów i klik w druk (LevelSelectScreen) → pieczątka wejścia
-# (LevelEnterStamp: druk naprzód → uderzenie → czerń) → `begin_life {circle, level}` pod czernią → rozjaśnienie na
-# Piwnicy.
+# LevelEnterFlow – spina wybór poziomu (przed wyborem postaci): teczki Kręgów i klik w druk (LevelSelectScreen) →
+# pieczątka wejścia (LevelEnterStamp: druk naprzód → uderzenie → czerń) → `choose_level {circle, level}` pod czernią →
+# rozjaśnienie na wyborze postaci.
 # `attach(main)` w main.gd; ekran rozpoznaje po `screen_changed` routera. Decyzja idzie dopiero po animacji, raz –
 # ekran sam blokuje wejście po zatwierdzeniu druku (`release()`, gdy logika odmówi).
+# Wybór postaci → gra: przejście SceneTransition3D (gra je CharacterSelectScreen), rodzaj daje `passage_kind()`: zwykle
+# stempel, a przy zjeździe na głębszy poziom niż ostatnio grany w tej sesji – winda.
 # Dane ekranu: `levels()` = `GameAPI.snapshot().levels`.
 class_name LevelEnterFlow
 extends Node
 
 const SCREEN := &"level_select"
-const SETTLE_FRAMES := 2  # klatki czerni po podmianie ekranu – Piwnica ma już pełny układ
+const SETTLE_FRAMES := 2  # klatki czerni po podmianie ekranu – wybór postaci ma już pełny układ
+
+## Ostatnio rozpoczęty poziom {circle, level} w tej sesji ({} – jeszcze żaden).
+static var last_started: Dictionary = {}
 
 var _main: Node
 
@@ -23,6 +28,20 @@ static func attach(main: Node) -> LevelEnterFlow:
 
 static func levels() -> Dictionary:
 	return GameAPI.snapshot().get("levels", {})
+
+
+## Przejście do gry po wyborze postaci: `lift`, gdy wybrany poziom leży głębiej niż ostatnio grany, inaczej `stamp`.
+static func passage_kind() -> StringName:
+	var to: Dictionary = (GameAPI.snapshot().get("start_flow", {}) as Dictionary).get("selected", {})
+	if last_started.is_empty() or not _deeper(to, last_started):
+		return SceneTransition3D.STAMP
+	return SceneTransition3D.LIFT
+
+
+static func _deeper(a: Dictionary, b: Dictionary) -> bool:
+	var ca := int(a.get("circle", 0))
+	var cb := int(b.get("circle", 0))
+	return ca > cb or (ca == cb and int(a.get("level", 0)) > int(b.get("level", 0)))
 
 
 ## Wejście w Krąg (`circle` – wpis `levels().circles[]`): logika zapisuje je raz (`circle_seen`).
@@ -53,6 +72,7 @@ static func _decide_listed(id: StringName, params: Dictionary) -> void:
 
 func _ready() -> void:
 	EventBus.screen_changed.connect(_on_screen_changed)
+	EventBus.level_selected.connect(func(p: Dictionary) -> void: last_started = p.duplicate())
 
 
 func _on_screen_changed(p: Dictionary) -> void:
@@ -63,7 +83,7 @@ func _on_screen_changed(p: Dictionary) -> void:
 		if s == null or s.is_queued_for_deletion() or s.chosen.is_connected(_on_chosen):
 			continue
 		s.chosen.connect(_on_chosen.bind(s))
-		s.back_pressed.connect(func() -> void: GameAPI.decide({"id": "back_to_characters"}))
+		s.back_pressed.connect(func() -> void: _main.call(&"leave_start_flow"))
 		s.resume_pressed.connect(_on_resume.bind(s))
 		s.fade_in()  # poprzedni ekran skończył się czernią zasłony
 
@@ -74,9 +94,9 @@ func _on_chosen(level: int, s: LevelSelectScreen) -> void:
 	get_tree().root.add_child(stamp)  # przeżywa podmianę ekranów
 	stamp.play(s.form(level), s.forms())
 	await stamp.finished
-	var res := GameAPI.decide({"id": "begin_life", "params": {"circle": circle, "level": level}})
+	var res := GameAPI.decide({"id": "choose_level", "params": {"circle": circle, "level": level}})
 	if not bool(res.get("ok", false)) and is_instance_valid(s):
-		push_warning("LevelEnterFlow: begin_life odrzucone (%s)" % res.get("why_disabled", ""))
+		push_warning("LevelEnterFlow: choose_level odrzucone (%s)" % res.get("why_disabled", ""))
 		s.release()
 	for i in SETTLE_FRAMES:
 		await get_tree().process_frame

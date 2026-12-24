@@ -46,6 +46,18 @@ func test_10000_offers() -> void:
 	assert_gt(int(tag_n.get("economy", 0)), 0)
 
 
+## Oferta z danych (2 karty): najwiekszy styl + ogolna.
+func test_two_choices_style_and_general() -> void:
+	Rng.set_seed(42)
+	var bad := 0
+	for i in N:
+		var cards := Run.years_sys.offer_shackles(int(Run.years_sys.circle["shackle_choices"]))
+		if cards.size() != 2 or String(YearsSystem.shackle(cards[0]).tag) != "kill" \
+				or not (String(YearsSystem.shackle(cards[1]).tag) in ["time", "economy"]):
+			bad += 1
+	assert_eq(bad, 0)
+
+
 func test_same_seed_same_sequence() -> void:
 	Rng.set_seed(7)
 	var a: Array = []

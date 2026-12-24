@@ -1,5 +1,6 @@
-# Droga do poziomu na prawdziwym main.tscn (Grafik, 21.12.2026): start → wybór postaci (zawsze) → teczki → druk →
-# pieczątka → życie; powroty bez zawieszenia stanu; po życiu plansze postaci i Kręgu, dopiero potem podsumowanie.
+# Droga do poziomu na prawdziwym main.tscn (Grafik, 21.12.2026): start → teczki → druk → pieczątka →
+# wybór postaci (zawsze) → życie;
+# powroty bez zawieszenia stanu; po życiu plansze postaci i Kręgu, dopiero potem podsumowanie.
 extends GutTest
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -17,7 +18,6 @@ func before_each() -> void:
 	Settings.persist = false
 	Settings.reduce_motion = true
 	Settings.content_warning_seen = true
-	Settings.intro_seen = true
 	Save.enabled = false
 	CharEnterFx.confirm_fx = false
 	_main = MAIN.instantiate()
@@ -51,9 +51,7 @@ func _do(id: String, params: Dictionary = {}) -> void:
 func test_full_path_starts_chosen_level() -> void:
 	assert_eq(_router().current(), &"main_menu")
 	_do("next_life")
-	assert_eq(_router().current(), &"character_select", "także na świeżym koncie")
-	(_top() as CharacterSelectScreen)._begin()
-	assert_eq(_router().current(), &"level_select")
+	assert_eq(_router().current(), &"level_select", "teczki przed postacią")
 	var s := _top() as LevelSelectScreen
 	assert_eq(s._cases.size(), 9)
 	assert_null(s.find_child("Back", true, false), "bez przycisków")
@@ -71,12 +69,15 @@ func test_full_path_starts_chosen_level() -> void:
 	assert_false(s._sent, "drugi klik podwójnego kliknięcia teczki nie startuje")
 	_click(s.form(1))
 	_click(s.form(1))
-	assert_false(Run.is_alive, "życie dopiero po pieczątce")
-	await wait_until(func() -> bool: return Run.is_alive, 5.0)
-	assert_true(Run.is_alive)
-	assert_eq([Run.circle, _router().current()], [1, &"cellar"])
+	assert_eq(_router().current(), &"level_select", "postać dopiero po pieczątce")
+	await wait_until(func() -> bool: return _router().current() == &"character_select", 5.0)
+	assert_eq(_router().current(), &"character_select", "także na świeżym koncie")
 	await wait_seconds(1.0)
 	assert_null(get_tree().root.get_node_or_null("LevelEnterStamp"))
+	assert_false(Run.is_alive, "życie dopiero po wyborze postaci")
+	(_top() as CharacterSelectScreen)._begin()
+	assert_true(Run.is_alive)
+	assert_eq([Run.circle, Run.level, _router().current()], [1, 1, &"cellar"])
 
 
 func _click(c: Control, double := false) -> void:
@@ -95,7 +96,7 @@ func _sample(closed: Array) -> LevelSelectScreen:
 	return s
 
 
-func test_orders_keys_record_and_reveal() -> void:
+func test_orders_keys_and_reveal() -> void:
 	var s := _sample([1])
 	watch_signals(s)
 	_act(s, &"ui_accept")
@@ -104,7 +105,7 @@ func test_orders_keys_record_and_reveal() -> void:
 	assert_not_null(s.form(1).find_child("Stamp", true, false))
 	assert_null(s.form(2).find_child("Stamp", true, false))
 	var texts := s.form(1).find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
-	assert_has(texts, "14:32")
+	assert_does_not_have(texts, "14:32", "druk bez rekordu czasu")
 	assert_has(texts, tr("UI_LEVEL_ORDER_FMT").format({"circle": 2, "level": 1}))
 	assert_eq([s.form(1).revealing(), s.form(2).revealing()], [false, true], "tylko świeżo odblokowany")
 	_act(s, &"ui_accept")
@@ -149,7 +150,7 @@ func _assert_filled(f: LevelOrderForm) -> void:
 	assert_false(f.revealing())
 	assert_eq([f.lock, f.blank_photo, f.blank_lines], [null, null, null])
 	assert_true(f.photo.visible)
-	assert_eq(f.texts.map(func(l: Label) -> int: return l.visible_characters), [-1, -1, -1])
+	assert_eq(f.texts.map(func(l: Label) -> int: return l.visible_characters), [-1, -1])
 
 
 func _act(s: LevelSelectScreen, action: StringName) -> void:
@@ -159,19 +160,21 @@ func _act(s: LevelSelectScreen, action: StringName) -> void:
 	s._input(e)
 
 
-func test_back_from_folders_and_from_characters() -> void:
+func test_back_from_characters_and_from_folders() -> void:
 	_do("next_life")
-	(_top() as CharacterSelectScreen)._begin()
-	(_top() as LevelSelectScreen)._back()
+	_do("choose_level", {"circle": 1, "level": 1})
 	assert_eq(_router().current(), &"character_select")
 	var esc := InputEventAction.new()
 	esc.action = &"ui_cancel"
 	esc.pressed = true
 	_main._unhandled_input(esc)
+	assert_eq(_router().current(), &"level_select")
+	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LEVEL_SELECT)
+	(_top() as LevelSelectScreen)._back()
 	assert_eq(_router().current(), &"main_menu")
 	assert_true(GameAPI.main_menu_open, "logika wraca do stanu menu")
 	_do("next_life")
-	assert_eq(_router().current(), &"character_select")
+	assert_eq(_router().current(), &"level_select")
 
 
 func test_unlock_boards_before_summary() -> void:
@@ -197,4 +200,9 @@ func test_unlock_boards_before_summary() -> void:
 	c._continue()
 	assert_eq(_router().current(), &"life_summary")
 	_do("next_life")
+	(_top() as LevelSelectScreen)._back()
+	assert_eq(_router().current(), &"life_summary", "wstecz z teczek po życiu")
+	assert_eq(str(GameAPI.snapshot()["screen"]), "life_summary", "logika też wraca do raportu")
+	_do("next_life")
+	_do("choose_level", {"circle": 1, "level": 1})
 	assert_eq(str((_top() as CharacterSelectScreen)._cur().get("id", "")), "butcher", "nowa postać zaznaczona")

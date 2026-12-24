@@ -7,7 +7,7 @@ extends Node
 ## Dozwolone strumienie. Nowy strumien = wpis tutaj + API.md.
 const STREAM_NAMES: Array[StringName] = [
 	&"victims", &"trials", &"loot", &"alembic", &"stall", &"marked", &"offers", &"shackles", &"upgrade",
-	&"scars", &"flavor", &"crystals", &"chute", &"reels", &"reels_bonus", &"shop",
+	&"scars", &"flavor", &"crystals", &"chute", &"reels", &"reels_bonus", &"shop", &"gamble",
 ]
 
 var _master_seed: int = 0
@@ -98,6 +98,8 @@ func restore(d: Dictionary) -> void:
 	set_seed(int(d.get("seed", 0)))
 	var streams: Dictionary = d.get("streams", {})
 	for key: Variant in streams:
+		if not STREAM_NAMES.has(StringName(str(key))):
+			continue  # stary zapis: strumien systemu usunietego z gry (np. envelopes)
 		var entry: Dictionary = streams[key]
 		var rng := stream(StringName(str(key)))
 		rng.seed = String(entry.get("seed", "0")).to_int()

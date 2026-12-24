@@ -62,7 +62,7 @@
       "status": "implemented",
       "owner": "hourglass",
       "milestone": "M3",
-      "note": "Zatrzymana Klepsydra: Hourglass.stop_for_ticks(duration_s) – sumuje się. To NIE pauza: Maszyny, fale i efekty na czas pracują, Lata stoją (D54). Decyzja Q-029: implemented w M3 (Pact of Hours). Karty (Zatrzymana Klepsydra 45 s) – M8. Test: test_effect_system.gd"
+      "note": "Zatrzymana Klepsydra: Hourglass.stop_for_ticks(duration_s) – sumuje się. To NIE pauza: Maszyny, fale i efekty na czas pracują, Lata stoją (D54). Decyzja Q-029: implemented w M3 (Pact of Hours – usunięty 24.12.2026; dziś bez użycia w danych). Karty (Zatrzymana Klepsydra 45 s) – M8. Test: test_effect_system.gd"
     },
     {
       "id": "extra_life_minute_once",
@@ -209,7 +209,7 @@
       "status": "implemented",
       "owner": "run",
       "milestone": "M3",
-      "note": "Run.earn(blood, value, źródło) → currency_changed {source}; liczy się do Wagi. Pact of Flesh (+5 Krwi za ocalenie, D20) jako efekt event_hook; karty – M8. Wartości w wielokrotnościach 5 (F8) – pilnuje dana. Test: test_effect_system.gd"
+      "note": "Run.earn(blood, value, źródło) → currency_changed {source}; liczy się do Wagi. Działa też jako efekt event_hook; karty – M8. Wartości w wielokrotnościach 5 (F8) – pilnuje dana. Test: test_effect_system.gd"
     },
     {
       "id": "add_souls",
@@ -220,7 +220,7 @@
       "status": "implemented",
       "owner": "run",
       "milestone": "M3",
-      "note": "jw. dla Dusz (Pact of Flesh +5 Dusz za zabójstwo, D20)"
+      "note": "jw. dla Dusz"
     },
     {
       "id": "add_scrap",
@@ -257,7 +257,7 @@
       "status": "implemented",
       "owner": "effect",
       "milestone": "M3",
-      "note": "perki/00 §5.1 'trigger': przy zdarzeniu EventBus `event` wykonuje `effect` (dowolny typ implemented poza event_hook) ze źródłem perka. where = {pole payloadu: wartość} (porównanie tekstowe, np. {\"free\": false}); first_per = pole payloadu – tylko pierwsze zdarzenie dla danej wartości w życiu (Pact of Hours: \"machine\"). Zdarzenie effect_triggered przed efektem. Hook działa tylko w trwającym życiu. cooldown_s – planned (M8). Przykład Clockwork Heart: {type: event_hook, event: machine_built, where: {free: false}, effect: {type: add_sand_instant, value: 10}}. Test: test_effect_system.gd"
+      "note": "perki/00 §5.1 'trigger': przy zdarzeniu EventBus `event` wykonuje `effect` (dowolny typ implemented poza event_hook) ze źródłem perka. where = {pole payloadu: wartość} (porównanie tekstowe, np. {\"free\": false}); first_per = pole payloadu – tylko pierwsze zdarzenie dla danej wartości w życiu (np. \"machine\"; od usunięcia Paktów 24.12.2026 bez użycia w danych). Zdarzenie effect_triggered przed efektem. Hook działa tylko w trwającym życiu. cooldown_s – planned (M8). Przykład Clockwork Heart: {type: event_hook, event: machine_built, where: {free: false}, effect: {type: add_sand_instant, value: 10}}. Test: test_effect_system.gd"
     },
     {
       "id": "once_per_life",
@@ -295,7 +295,7 @@
       "status": "implemented",
       "owner": "helper",
       "milestone": "M6",
-      "note": "M6: Pact of the Flock (class choice – Meta.perk_choices[perk] przez choose_perk_option, inaczej helpers.flock_class_by_family wg Maszyny startowej · ROBOCZE), Zegarmistrz (M11 – class executioner, źródło character:clockmaker → origin character, przypisany do Maszyny startowej, D22b). Alias z kamienia M11: start_helper (jedna nazwa – start_with_helper; stat start_helper nie powstał, bo klasa to nie liczba). HelperSystem.start_life po Maszynie startowej, auto-assign · test_helper_system.gd, test_character_system.gd"
+      "note": "M6: class = executioner | confessor (class choice usunięte 24.12.2026 razem z Aktami), Zegarmistrz (M11 – class executioner, źródło character:clockmaker → origin character, przypisany do Maszyny startowej, D22b). Alias z kamienia M11: start_helper (jedna nazwa – start_with_helper; stat start_helper nie powstał, bo klasa to nie liczba). HelperSystem.start_life po Maszynie startowej, auto-assign · test_helper_system.gd, test_character_system.gd"
     },
     {
       "id": "delayed",
@@ -424,7 +424,7 @@
       "status": "implemented",
       "owner": "machine",
       "milestone": "M4",
-      "note": "Kwarc w Wyroku: czas pracy × value (0.6 → 6 s = 3,6 s) · test_crystals.gd"
+      "note": "Kwarc w Wyroku: czas pracy × value (0.6 → 6 s = 3,6 s); Ametyst w każdej rodzinie (1.5) · test_crystals.gd"
     },
     {
       "id": "sand_per_victim_s",
@@ -457,7 +457,7 @@
       "status": "implemented",
       "owner": "resolve",
       "milestone": "M4",
-      "note": "Granat w Wyroku/Pokucie: +value do sumy premii łupu (mechaniki/02 §2.3) – +50% Krwi / Dusz · test_crystals.gd"
+      "note": "Granat w Wyroku/Pokucie: +value do sumy premii łupu (mechaniki/02 §2.3) – +50% Krwi / Dusz; Ametyst w każdej rodzinie (+100%) · test_crystals.gd"
     },
     {
       "id": "cross_currency_pct",

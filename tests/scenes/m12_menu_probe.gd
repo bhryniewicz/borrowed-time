@@ -1,11 +1,12 @@
-# Zrzuty kontrolne M12 (Grafik): ostrzeżenie, intro, menu główne, ustawienia, pauza, credits, podświetlenie
+# Zrzuty kontrolne M12 (Grafik): ostrzeżenie, menu główne, ustawienia, pauza, credits, podświetlenie
 # samouczka – NA PRAWDZIWYM STANIE: gra (main.tscn) + Settings/Meta ustawione przed startem (bez zapisu pliku
 # ustawień) + akcje GameAPI. Zapis życia (menu_save) – tylko z osobnym HOME (user:// w scratchpadzie).
 # Użycie: HOME=<scratch>/home godot --path . res://tests/scenes/m12_menu_probe.tscn --write-movie <out>.png \
 #   --fixed-fps 5 --quit-after 14 -- --state=<stan> [--locale=pl] [--motion=reduced]
-# Stany: warning, warning_pick (wybrana krew ograniczona), intro, intro3 (plansza 3), menu, menu_save (zapisane
+# Stany: warning, warning_pick (wybrana krew ograniczona), menu, menu_save (zapisane
 #   życie, 3 Kręgi), confirm (BEGIN przy zapisie), settings_game|video|audio|controls, pause, pause_decision
-#   (otwarta decyzja – MAIN MENU zablokowane), corner (menu w rogu: najechanie, klik, góra/dół, Esc), center (menu na
+#   (otwarta decyzja – MAIN MENU zablokowane), pause_tip (to samo, kursor nad
+#   zablokowaną pozycją), corner (menu w rogu: najechanie, klik, góra/dół, Esc), center (menu na
 #   środku: najechanie, klik w ikonę, najechanie po pozycjach, klik w ikonę),
 #   pause_hover (najechana druga pozycja), pause_tour (film: ikona → pozycje myszą → klawiatura → Esc),
 #   credits.
@@ -27,7 +28,6 @@ func _ready() -> void:
 			Settings.reduce_motion = true
 	Settings.persist = false
 	Settings.content_warning_seen = not _state.begins_with("warning")
-	Settings.intro_seen = not (_state.begins_with("warning") or _state.begins_with("intro"))
 	Save.enabled = _state in ["menu_save", "confirm"]
 	Save.clear_run(&"test")
 	Meta.reset()
@@ -46,10 +46,6 @@ func _after() -> void:
 	match _state:
 		"warning_pick":
 			_key(KEY_RIGHT)
-		"intro3":
-			var s := _find(IntroScreen) as IntroScreen
-			if s != null:
-				s._show(2)
 		"menu_save", "confirm":
 			await _start_life()
 			await _wait(1.0)
@@ -102,12 +98,19 @@ func _after() -> void:
 			_click(at)
 			await _wait(0.6)
 			_mouse(at - Vector2(160, 40))
-		"pause_decision":
+		"pause_decision", "pause_tip":
 			await _start_life()
 			await _wait(0.5)
 			Hourglass.push_pause(&"probe")  # dowolna otwarta decyzja – zapis zablokowany
 			await _wait(0.3)
 			GameAPI.decide({"id": "open_menu"})
+			if _state == "pause_tip":  # kursor nad zablokowaną pozycją
+				await _wait(0.6)
+				var pm := _find(PauseMenuScreen) as PauseMenuScreen
+				var e := InputEventMouseMotion.new()
+				e.position = pm.rows()[2].get_global_rect().get_center()
+				e.global_position = e.position
+				Input.parse_input_event(e)
 
 
 func _pause_shots() -> void:

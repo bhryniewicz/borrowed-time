@@ -19,7 +19,7 @@
       "kind": "add",
       "owner": "hourglass",
       "balance": "hourglass.start_sand",
-      "note": "D238 (zastępuje C4 180) · max 900 ROBOCZE (było 600 – inaczej perki Klepsydry ścięte przy bazie 600) · M1 · mechaniki/01 §2.1 · perki: Sand Reserve +30, Deep Reserve +60, Pact of Hours −60"
+      "note": "D238 (zastępuje C4 180) · max 900 ROBOCZE (było 600 – inaczej perki Klepsydry ścięte przy bazie 600) · M1 · mechaniki/01 §2.1 · perki: Sand Reserve +30, Deep Reserve +60"
     },
     {
       "id": "sand_rate_mult",
@@ -98,7 +98,7 @@
       "max": 1.5,
       "kind": "mult",
       "owner": "machine",
-      "note": "M11 · M2 · mnożnik CZASU pracy (<1 = szybciej) · drzewko SPEED, Pact of Hours ×0.85, Naoliwione Tryby ×0.8 (M2: machine_speed_mult – nazwa z perki/00 §4.2) · M10: min 0.5 → 0.25 (perki/02 §2.3: tor SPEED −43% z NOTABLE i KEYSTONE + Kwarc + Szał – cykl nie krótszy niż 1/4) · ROBOCZE"
+      "note": "M11 · M2 · mnożnik CZASU pracy (<1 = szybciej) · drzewko SPEED, Naoliwione Tryby ×0.8 (M2: machine_speed_mult – nazwa z perki/00 §4.2) · M10: min 0.5 → 0.25 (perki/02 §2.3: tor SPEED −43% z NOTABLE i KEYSTONE + Kwarc + Szał – cykl nie krótszy niż 1/4) · ROBOCZE"
     },
     {
       "id": "machine_cycle_mult_verdict",
@@ -190,7 +190,7 @@
       "kind": "add",
       "owner": "chute",
       "balance": "chute.rings",
-      "note": "O1 · M2 · Longer Queue +1 (D17), Pact of the Flock −1 (M2: rings_bonus – nazwa z perki/00 §4.4) · M10: drzewko RINGS (+1, 0, +1, 0) – pierścień od razu (ChuteSystem.sync_rings po zakupie; kamień M10 pisze rings_add – ten sam stat)"
+      "note": "O1 · M2 · Longer Queue +1 (D17) (M2: rings_bonus – nazwa z perki/00 §4.4) · M10: drzewko RINGS (+1, 0, +1, 0) – pierścień od razu (ChuteSystem.sync_rings po zakupie; kamień M10 pisze rings_add – ten sam stat)"
     },
     {
       "id": "wave_size",
@@ -219,7 +219,7 @@
       "max": 1.5,
       "kind": "mult",
       "owner": "chute",
-      "note": "D17 · M2 · Open Door ×0.85, Pact of Flesh ×0.8, Tłum (M7) · M10: drzewko WAVES (−3…−6%) – od następnej fali"
+      "note": "D17 · M2 · Open Door ×0.85, Tłum (M7) · M10: drzewko WAVES (−3…−6%) – od następnej fali"
     },
     {
       "id": "valuation_mult",
@@ -334,7 +334,7 @@
       "max": 2,
       "kind": "mult",
       "owner": "resolve",
-      "note": "perki/00 §4.5 · M3 (Q-047) · czyta ResolveSystem od M3 (szansa Ocalonego = min((baza + survivor_chance_add) × mult, cap)) · Pact of the Flock ×1.5 (M6), Opal ×2 (M6) · ROBOCZE"
+      "note": "perki/00 §4.5 · M3 (Q-047) · czyta ResolveSystem od M3 (szansa Ocalonego = min((baza + survivor_chance_add) × mult, cap)) · Opal ×2 (M6) · ROBOCZE"
     },
     {
       "id": "trial_survive_floor",
@@ -444,7 +444,7 @@
       "max": 3.0,
       "kind": "add",
       "owner": "survivor",
-      "note": "perki/02 §2.2–2.3 · M10: CRUCIBLE (KEYSTONE FLOOR, add +1 = „+1 stopień”) – SurvivorSystem.alembic_weights: (wartość − 1) × survivors.crystal_find_shift_pts pkt wagi z souls_x3 po równo na survivors.crystal_find_targets (Kwarc/Granat); tylko tabele z souls_x3. Nazwa _mult z kamienia M10, działa jak stopnie (kind add) · ROBOCZE"
+      "note": "perki/02 §2.2–2.3 · M10: CRUCIBLE (KEYSTONE FLOOR, add +1 = „+1 stopień”) – SurvivorSystem.alembic_weights: (wartość − 1) × survivors.crystal_find_shift_pts pkt wagi z souls_x3 po równo na survivors.crystal_find_targets (Kwarc/Granat); tylko tabele z souls_x3 – od 24.12.2026 żadna, więc stat bez skutku (do decyzji autora). Nazwa _mult z kamienia M10, działa jak stopnie (kind add) · ROBOCZE"
     },
     {
       "id": "choir_slots_add",

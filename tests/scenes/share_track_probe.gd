@@ -6,7 +6,7 @@
 #   --seen   – ostatnio widziany kurs (bez niego = shares, czyli bez animacji wejścia)
 #   --variant – a: sam druk na cały ekran, b: druk z ilustracją i kwitem
 #   --layout=old – poprzedni koncept (wersja 1, pliki share_track_*_v1.gd)
-#   --pick   – wskazany kamień 1…28 (karta)
+#   --pick   – wskazany kamień 1…27 (karta)
 #   --scroll=0…1 – kadr w tym miejscu toru
 #   --scroll=auto – po wejściu przewija oś na początek i do końca, potem zamyka sondę
 extends Node

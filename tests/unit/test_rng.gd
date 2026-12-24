@@ -83,3 +83,14 @@ func test_roll_matches_probability() -> void:
 		if Rng.roll(&"trials", 0.5):
 			hits += 1
 	assert_almost_eq(hits / 10000.0, 0.5, 0.015)
+
+
+## Stary zapis ma strumienie systemow usunietych z gry – pomijane bez bledu.
+func test_restore_skips_removed_streams() -> void:
+	Rng.set_seed(5)
+	var d := Rng.state()
+	var next := Rng.randf(&"gamble")
+	d["streams"]["envelopes"] = {"seed": "1", "state": "2"}
+	Rng.restore(d)
+	assert_eq(Rng.randf(&"gamble"), next)
+	assert_false((Rng.state()["streams"] as Dictionary).has("envelopes"))

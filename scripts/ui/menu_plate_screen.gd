@@ -72,8 +72,8 @@ func _center(l: Control, y: float, w: float) -> void:
 	_plate.add_child(l)
 
 
-func _banner(key: String, y: float) -> void:
-	var b := ScreenBannerCenter.attach_center(_plate, key)
+func _banner(key: String, y: float, scale_px := ScreenBannerCenter.SC) -> void:
+	var b := ScreenBannerCenter.attach_center(_plate, key, scale_px)
 	b.position = Vector2(roundf((DESIGN.x - b.size.x) * 0.5), y)
 
 

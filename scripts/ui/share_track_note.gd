@@ -182,7 +182,6 @@ func _strike(delay: float) -> void:
 	_pin.visible = false
 	_stamp.visible = false
 	_set_fill(0.0)
-	z_index = 1
 	_tw = create_tween()
 	_tw.tween_interval(delay)
 	_tw.tween_callback(func() -> void:
@@ -194,6 +193,7 @@ func _strike(delay: float) -> void:
 	_tw.tween_callback(_hit.bind(false, 0.97))
 	_tw.tween_method(_set_fill, 0.0, 1.0, FILL_S)
 	_tw.tween_callback(func() -> void:
+		z_index = 2  # spadająca pieczątka zasłania sąsiednie karteczki
 		_stamp.visible = true
 		_stamp.modulate.a = 0.0
 		_stamp.scale = Vector2.ONE * SLAM_FROM)
@@ -240,7 +240,7 @@ func _draw_dent() -> void:
 func _apply() -> void:
 	var done := state == State.DONE
 	_paper.modulate = LevelPaper.shade(DIM[state])
-	_ink.set_shader_parameter(&"ink", Color(Pal.SCAB if state == State.NEXT else Pal.FLESH_DARK, INK_A[state]))
+	_ink.set_shader_parameter(&"ink", Color(Pal.FLESH_DARK if state == State.FAR else Pal.SCAB, INK_A[state]))
 	_set_fill(1.0 if done else 0.0)
 	_set_dent(0.0)
 	_stamp.visible = done

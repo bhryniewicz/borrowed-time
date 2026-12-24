@@ -139,5 +139,3 @@ func test_perk_and_crystal_desc_args_q111() -> void:
 	assert_eq(TextFmt.args(h["desc_args"], h)["x"], TextFmt.fmt(c.value(&"verdict", &"cycle_mult"), "mult"),
 		"sciezka @effects.<rodzina>.<i>.value -> liczba z balance.json")
 	c.desc_args = {}
-	var node := ScarTreeSystem.node_json(DB.all(&"perks")[0] as PerkDef)
-	assert_true(node.has("desc_args"), "snapshot Drzewa Blizn z desc_args")

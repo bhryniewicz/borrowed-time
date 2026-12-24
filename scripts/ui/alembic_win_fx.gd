@@ -105,6 +105,8 @@ static func colors(key: String) -> Array[Color]:
 			return [Pal.BONE, Pal.ALARM, Pal.BONE_SHADE]
 		"quartz":
 			return [Pal.BONE, Pal.BONE_SHADE, Pal.FLESH]
+		"amethyst":  # w palecie UI brak fioletu – barwy oprawy, fiolet niesie sama ikona
+			return [Pal.BONE, Pal.BONE_SHADE, Pal.ASH_LIGHT]
 	return [Pal.BONE, Pal.GRACE, Pal.GRACE_DARK]
 
 

@@ -1,7 +1,7 @@
 # Postacie (M11 – H1–H4, D22, D22b): definicje z data/characters/, plus/minus przez EffectSystem (zrodlo
-# character:<id>, nakladane PRZED perkami i Paktami), Maszyna startowa, postep celow i odblokowania.
+# character:<id>, nakladane PRZED perkami), Maszyna startowa, postep celow i odblokowania.
 # Stan wylacznie w Meta (characters_unlocked, character_goals, last_character, lives_played, best_life_s) –
-# system nie ma wlasnego stanu ani ticku (jak ScarTreeSystem). Odblokowanie TYLKO na rozliczeniu
+# system nie ma wlasnego stanu ani ticku (jak ShareTrackSystem). Odblokowanie TYLKO na rozliczeniu
 # zycia (settle – GameAPI._settle przed life_settled; cel spelniony w trakcie zycia niczego nie odblokowuje).
 # Zadnego `if character == ...` – postac rozni sie wylacznie danymi. Specyfikacja: mechaniki/12, API.md.
 class_name CharacterSystem
@@ -17,8 +17,8 @@ const KEY_LIVES_BY := "lives_by_character"
 const GOAL_LIVES := "lives_played"
 const GOAL_RECRUITED := "recruited_total"
 const GOAL_BEST_LIFE := "best_life_s"
-## Zycia rozegrane konkretna postacia (pole character warunku).
-const GOAL_LIVES_AS := "lives_as"
+## Kurs udzialow: laczne Udzialy, prog z data/share_track.json (ShareTrackSystem).
+const GOAL_SHARES := "shares"
 
 
 static func def_of(id: StringName) -> CharacterDef:
@@ -73,7 +73,7 @@ static func default_character() -> StringName:
 
 
 ## Nakłada plus i minus postaci (efekty z katalogu, zrodlo character:<id>). Wolane w GameAPI.start_life po
-## EffectSystem.reset (Run.start), PRZED apply_life_start (perki, Pakty). Zwraca typy nalozonych efektow.
+## EffectSystem.reset (Run.start), PRZED apply_life_start (perki). Zwraca typy nalozonych efektow.
 static func apply(effects: EffectSystem, id: StringName) -> Array[String]:
 	var out: Array[String] = []
 	var def := def_of(id)
@@ -94,16 +94,19 @@ static func start_machine(id: StringName) -> StringName:
 	return StringName(str(DB.balance.get_value("machines.start_machine", "")))
 
 
-## Cel warunku: liczba albo sciezka balance.json (characters.unlock.*).
-static func goal_target(g: Dictionary) -> float:
+## Cel warunku postaci `id`: liczba albo sciezka balance.json; shares – prog postaci na kursie udzialow.
+static func goal_target(g: Dictionary, id: StringName) -> float:
+	if str(g.get("kind", "")) == GOAL_SHARES:
+		var at := ShareTrackSystem.threshold(ShareTrackSystem.KIND_PERSON, id)
+		return float(at) if at >= 0 else INF
 	return DB.balance.resolve_num(g.get("target", 0), 0.0)
 
 
 ## Biezacy stan licznika (Meta – postep laczny, nie przepada).
 static func goal_current(g: Dictionary) -> float:
 	match str(g.get("kind", "")):
-		GOAL_LIVES_AS:
-			return float(lives_as(StringName(str(g.get("character", "")))))
+		GOAL_SHARES:
+			return float(Meta.scars)
 		GOAL_LIVES:
 			return float(Meta.lives_played)
 		GOAL_RECRUITED:
@@ -122,11 +125,8 @@ static func progress(id: StringName) -> Array[Dictionary]:
 	for g in def.goals():
 		var kind := str(g.get("kind", ""))
 		var cur := goal_current(g)
-		var target := goal_target(g)
-		var row := {"kind": kind, "current": cur, "target": target, "met": cur + ResolveSystem.EPS >= target}
-		if g.has("character"):
-			row["character"] = str(g["character"])
-		out.append(row)
+		var target := goal_target(g, id)
+		out.append({"kind": kind, "current": cur, "target": target, "met": cur + ResolveSystem.EPS >= target})
 	return out
 
 
@@ -139,9 +139,7 @@ static func unlock_hint(id: StringName) -> Dictionary:
 	for g in def.goals():
 		if str(g.get("text_key", "")) == "":
 			continue
-		var prev := def_of(StringName(str(g.get("character", ""))))
-		return {"key": str(g["text_key"]), "args": {"n": roundi(goal_target(g))},
-			"name_args": {"name": prev.name_key} if prev != null else {}}
+		return {"key": str(g["text_key"]), "args": {"n": roundi(goal_target(g, id))}, "name_args": {}}
 	return {}
 
 
@@ -165,7 +163,7 @@ static func goals_met(id: StringName) -> bool:
 
 
 ## Nowe odblokowania (kolejnosc ekranu): dopisuje do Meta.characters_unlocked, emituje character_unlocked.
-## Wolane TYLKO z settle (H3: na life_settled).
+## Wolane z settle (H3: na life_settled) i akcji debug_add_scars.
 static func check_unlocks() -> Array[StringName]:
 	var out: Array[StringName] = []
 	for d in all_defs():

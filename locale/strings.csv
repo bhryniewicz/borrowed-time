@@ -17,10 +17,7 @@ HUD_SPECIAL,SPECIAL DAMNED KEPT / PLACES,SZCZEGÓLNI POTĘPIENI / MIEJSCA
 HUD_SCALES,THE SCALES,WAGA
 HUD_SCALES_EVEN,50 / 50,50 / 50
 HUD_PLAQUE_ALARM,LAST GRAINS,OSTATNIE ZIARNA
-HUD_TIME_PAUSED,TIME PAUSED,CZAS STOI
-HUD_TIME_PAUSED_AT,TIME PAUSED · {time},CZAS STOI · {time}
 HUD_LIST_SLOTS,SLOTS {used} / {total},GNIAZDA {used} / {total}
-HUD_SPEECH_WHO,THE DEMON,DEMON
 HUD_SPEECH_HINT,CLICK TO CLOSE,KLIKNIJ · ZAMKNIJ
 TAB_MACHINES,MACHINES,MASZYNY
 TAB_CRYSTALS,CRYSTALS,KRYSZTAŁY
@@ -91,16 +88,12 @@ UI_NO_CRYSTAL_SLOT,NO CRYSTAL SLOT,BEZ GNIAZDA KRYSZTAŁU
 UI_VALUE_ONLY_BLOOD,BLOOD ONLY,TYLKO KREW
 UI_VALUE_ONLY_SOULS,SOULS ONLY,TYLKO DUSZE
 HUD_KILLS_N,KILLS {n},ZABÓJSTWA {n}
-ACTION_BUY_PERK,GRANT,PRZYZNAJ
-ACTION_RESET_TREE,RESET FILE,RESETUJ AKTA
 ACTION_BEGIN_LIFE,BEGIN,ROZPOCZNIJ
-ACTION_OPEN_SCAR_TREE,STAFF FILE,AKTA
-ACTION_CLOSE_SCAR_TREE,BACK,WRÓĆ
+ACTION_OPEN_SHARE_TRACK,SHARE PRICE,KURS UDZIAŁÓW
+ACTION_GAMBLE_SHARES,STAKE THE BONUS,POSTAW PREMIĘ
+ACTION_KEEP_SHARES,TAKE THE BONUS,WEŹ PREMIĘ
+ACTION_CLOSE_SHARE_TRACK,BACK,WRÓĆ
 ACTION_DEBUG_ADD_SCARS,+50 SHARES (DEBUG),+50 UDZIAŁÓW (DEBUG)
-WHY_OWNED,GRANTED,PRZYZNANY
-WHY_NO_SCARS,NOT ENOUGH SHARES,ZA MAŁO UDZIAŁÓW
-WHY_NO_PERKS,NOTHING GRANTED,NIC NIE PRZYZNANO
-WHY_PLACEHOLDER,EMPTY NODE,PUSTY WĘZEŁ
 WHY_UNKNOWN,UNKNOWN,NIEZNANE
 WHY_SCREEN_OPEN,ALREADY OPEN,JUŻ OTWARTE
 WHY_NO_SCREEN,NOTHING OPEN,NIC NIE OTWARTE
@@ -111,6 +104,7 @@ SCARS_FOUND,Found in the cellar,Znalezione w piwnicy
 SCARS_BONUS_FIRST_SURVIVOR,First survivor,Pierwszy Ocalony
 SCARS_BONUS_NO_WRONG_CURRENCY,Nothing wasted,Nic na marne
 SCARS_BONUS_THREE_MACHINES,Three machines built,Trzy Maszyny zbudowane
+SCARS_BONUS_FINISHED,Job finished,Zlecenie wykonane
 DEMON_DEATH_1,That's it? My cat lasted longer.,To wszystko? Mój kot wytrzymał dłużej.
 DEMON_DEATH_2,Down you go. Up you come. Again.,W dół. W górę. Jeszcze raz.
 DEMON_DEATH_3,"The sand is patient. You, less so.",Piasek jest cierpliwy. Ty mniej.
@@ -150,49 +144,18 @@ PERK_ONE_STAYS_NAME,ONE STAYS,JEDEN ZOSTAJE
 PERK_ONE_STAYS_DESC,One helper of your choice follows you into the next job.,Jeden wybrany pomocnik przechodzi z tobą do następnego zlecenia.
 PERK_THIRD_HAND_NAME,THIRD HAND,TRZECIA RĘKA
 PERK_THIRD_HAND_DESC,Every job starts with a Confessor at work.,Każde zlecenie zaczyna się ze Spowiednikiem przy pracy.
-PERK_CHEAP_ENVELOPES_NAME,RED FIRST,CZERWONA NA POCZĄTEK
-PERK_CHEAP_ENVELOPES_DESC,Does nothing: the department this perk served has been shut down.,"Nic nie daje: dział, któremu służył ten perk, zlikwidowano."
-PERK_DEEPER_POCKETS_NAME,DEEPER POCKETS,GŁĘBSZE KIESZENIE
-PERK_DEEPER_POCKETS_DESC,Does nothing: the department this perk served has been shut down.,"Nic nie daje: dział, któremu służył ten perk, zlikwidowano."
-PERK_FREE_REROLL_NAME,FREE REROLL,DRUGI LOS
-PERK_FREE_REROLL_DESC,Does nothing: the department this perk served has been shut down.,"Nic nie daje: dział, któremu służył ten perk, zlikwidowano."
-PERK_WAX_SEAL_NAME,WAX SEAL,WOSKOWA PIECZĘĆ
-PERK_WAX_SEAL_DESC,Does nothing: the department this perk served has been shut down.,"Nic nie daje: dział, któremu służył ten perk, zlikwidowano."
 PERK_CLOCKWORK_HEART_NAME,CLOCKWORK HEART,MECHANICZNE SERCE
 PERK_CLOCKWORK_HEART_DESC,Every Machine you build gives back {s} sand (free ones do not count).,Każda zbudowana Maszyna oddaje {s} piasku (darmowe się nie liczą).
-PERK_MASTERS_WORKSHOP_NAME,MASTER'S WORKSHOP,WARSZTAT MISTRZA
-PERK_MASTERS_WORKSHOP_DESC,Does nothing: the department this perk served has been shut down.,"Nic nie daje: dział, któremu służył ten perk, zlikwidowano."
-PERK_CHAPEL_KEY_NAME,PAWN TICKET,LOMBARDOWY KWIT
-PERK_CHAPEL_KEY_DESC,Does nothing: the department this perk served has been shut down.,"Nic nie daje: dział, któremu służył ten perk, zlikwidowano."
 PERK_MERCY_LEDGER_NAME,MERCY LEDGER,KSIĘGA ŁASKI
 PERK_MERCY_LEDGER_DESC,Penance pays {pct}% more Souls.,Pokuta daje {pct}% więcej Dusz.
 PERK_PRAYER_BONES_NAME,PRAYER BONES,MODLITEWNE KOŚCI
 PERK_PRAYER_BONES_DESC,Trials: +{pts} pts chance to survive.,Próby: +{pts} pkt szansy na przeżycie.
 PERK_TURNED_GLASS_NAME,TURNED GLASS,ODWRÓCONA KLEPSYDRA
 PERK_TURNED_GLASS_DESC,"Every death in a Trial gives {s} sand, within the kill sand limit of {cap} per minute.","Każda śmierć w Próbie daje {s} piasku, w limicie piasku za zabójstwa {cap} na minutę."
-PERK_PACT_OF_HOURS_NAME,PACT OF HOURS,PAKT GODZIN
-PERK_PACT_OF_HOURS_GIVES,"The first kill on each Machine stops the sand for {stop}, and Machine cycles are {pct}% shorter.","Pierwsze zabójstwo na każdej Maszynie zatrzymuje piasek na {stop}, a cykle Maszyn są {pct}% krótsze."
-PERK_PACT_OF_HOURS_PRICE,Every job starts with {price} less sand.,Każde zlecenie zaczyna się z {price} piasku mniej.
-PERK_PACT_OF_FLESH_NAME,PACT OF FLESH,PAKT CIAŁA
-PERK_PACT_OF_FLESH_GIVES,"Every kill also gives +{souls} Souls, every spare +{blood} Blood, and time between waves is {pct}% shorter.","Każde zabójstwo daje też +{souls} Dusz, każde ocalenie +{blood} Krwi, a przerwy między falami są o {pct}% krótsze."
-PERK_PACT_OF_FLESH_PRICE,Sand falls {price}% faster.,Piasek sypie się {price}% szybciej.
-PERK_PACT_OF_THE_FLOCK_NAME,PACT OF THE FLOCK,PAKT TRZODY
-PERK_PACT_OF_THE_FLOCK_GIVES,"Every job starts with a helper of your choice, and you earn {pct}% more Souls.",Każde zlecenie zaczyna się z pomocnikiem do wyboru i zarabiasz {pct}% więcej Dusz.
-PERK_PACT_OF_THE_FLOCK_PRICE,You have {rings} ring fewer.,Pierścieni jest o {rings} mniej.
-PERK_PACT_OF_THE_FLOCK_OPTION_FMT,HELPER · {class},POMOCNIK · {class}
 PERK_ONE_MORE_CHANCE_NAME,ONE MORE CHANCE,JESZCZE JEDNA SZANSA
 PERK_ONE_MORE_CHANCE_DESC,"Once per job, when the sand runs out, you get {s} more (on top of Overtime Minute).","Raz na zlecenie, gdy piasek się skończy, dostajesz jeszcze {s} (niezależnie od Minuty Nadgodzin)."
-PERK_ASH_HOURGLASS_NAME,ASH HOURGLASS,KLEPSYDRA Z POPIOŁU
-PERK_ASH_HOURGLASS_DESC,Does nothing: the department this perk served has been shut down.,"Nic nie daje: dział, któremu służył ten perk, zlikwidowano."
 UI_BEGIN,BEGIN,ROZPOCZNIJ
-UI_SCAR_TREE,STAFF FILE,AKTA
-UI_TIP_PACT_NOTE,"DIFFICULTY 5+: ONE ACTIVE PACT, CHOSEN BEFORE EACH JOB","KRĄG 5+: JEDEN AKTYWNY PAKT, WYBIERANY PRZED ZLECENIEM"
-UI_TIP_PAID,PAID,ZAPŁACONO
 UI_NOT_YET_IN_GAME,NOT YET IN GAME,JESZCZE NIE W GRZE
-UI_RESET_TITLE,RESET FOR REAL?,NA PEWNO ZRESETOWAĆ?
-UI_RESET_BODY,The company tears up every approval on file and refunds you to the last share. Resetting is always free.,Firma unieważni wszystkie zgody w aktach i odda ci co do sztuki. Reset jest zawsze darmowy.
-UI_REFUND_FMT,{n} PERKS · REFUND,PERKI: {n} · ZWROT
-UI_KEEP,KEEP,ZOSTAW
 UI_SUMMARY_WON,JOB DONE,ZLECENIE ZAKOŃCZONE
 UI_SUMMARY_LOST,JOB FAILED,ZLECENIE ZERWANE
 UI_REPORT_NO_FMT,REPORT R-{circle}-{level},RAPORT R-{circle}-{level}
@@ -257,6 +220,10 @@ CRYSTAL_ONYX_TRIAL_DESC,"Trial: {rolls} rolls, survival if any hits (never above
 CRYSTAL_OPAL_VERDICT_DESC,Verdict: every kill also gives {souls} Soul.,Wyrok: każde zabójstwo daje też Dusze: {souls}.
 CRYSTAL_OPAL_PENANCE_DESC,Penance: no effect.,Pokuta: bez efektu.
 CRYSTAL_OPAL_TRIAL_DESC,Trial: no effect.,Próba: bez efektu.
+CRYSTAL_AMETHYST_NAME,AMETHYST,AMETYST
+CRYSTAL_AMETHYST_VERDICT_DESC,"Verdict: +{loot}% Blood, work time {cyc}.","Wyrok: +{loot}% Krwi, czas pracy {cyc}."
+CRYSTAL_AMETHYST_PENANCE_DESC,"Penance: +{loot}% Souls, work time {cyc}.","Pokuta: +{loot}% Dusz, czas pracy {cyc}."
+CRYSTAL_AMETHYST_TRIAL_DESC,"Trial: +{loot}% Blood or Souls, work time {cyc}.","Próba: +{loot}% Krwi albo Dusz, czas pracy {cyc}."
 COUNTER_DISCOUNT_NAME,BLEED OUT,UPUST
 COUNTER_DISCOUNT_DESC,+{sand} sand for {pct}% of your blood (at least {min}); +{step}% each time.,+{sand} piasku za {pct}% twojej Krwi (min. {min}); +{step}% za każdym razem.
 COUNTER_DISCOUNT_SAY,Bleed a little. Live a little.,Upuść trochę. Pożyj trochę.
@@ -327,7 +294,6 @@ MACHINE_COIL_OF_FATE_RULE,"Order decides: the first always dies, the second alwa
 CHIP_SLOW_SAND,SLOW SAND,WOLNY PIASEK
 ACTION_DEBUG_BUY_SCHEMATICS,ALL SCHEMATICS (DEBUG),WSZYSTKIE SCHEMATY (DEBUG)
 ACTION_SCHEMATICS_MARK_SEEN,SEEN,OBEJRZANE
-ACTION_CHOOSE_PERK_OPTION,CHOOSE,WYBIERZ
 SCHEM_GOAL_FAMILY_FMT,{family} VICTIMS {n}/{max},OFIARY – {family} {n}/{max}
 UI_SLOTS_PL_FMT,{n} SLOTS,{n} GNIAZDA
 UI_SCHEM_STARTING,STARTING,STARTOWA
@@ -338,7 +304,6 @@ UI_SCHEM_CRYSTAL_SLOT,CRYSTAL SLOT,SLOT KRYSZTAŁU
 UI_SERIES_WAIT_FMT,{n}/{size} · WAITING {t},{n}/{size} · CZEKA {t}
 UI_JAR_FMT,LIVE {p}% · DIE {d}% · BACKFIRE {b}%,PRZEŻYJE {p}% · GINIE {d}% · ODBICIE {b}%
 UI_JAR_ODDS_FMT,{p} / {d} / {b},{p} / {d} / {b}
-UI_PERK_OPTION_CHANGE,CLICK TO CHANGE,"KLIKNIJ, BY ZMIENIĆ"
 WHY_LEGENDARY,NOT IN THIS JOB,NIE W TYM ZLECENIU
 WHY_BOUGHT,BOUGHT,KUPIONY
 WHY_GOAL,COMPLETE THE GOAL,SPEŁNIJ CEL
@@ -387,6 +352,7 @@ UI_NO_KETTLE,NO FREE KETTLE,BRAK WOLNEGO KOTŁA
 ALEMBIC_RESULT_SOULS_X3,SOULS ×3,DUSZE ×3
 ALEMBIC_RESULT_QUARTZ,QUARTZ,KWARC
 ALEMBIC_RESULT_GARNET,GARNET,GRANAT
+ALEMBIC_RESULT_AMETHYST,AMETHYST,AMETYST
 ALEMBIC_RESULT_ONYX,ONYX,ONYKS
 ALEMBIC_RESULT_OPAL,OPAL,OPAL
 ALEMBIC_RESULT_SOULS_FMT,SOULS ×{mult},DUSZE ×{mult}
@@ -432,8 +398,6 @@ UI_PCT_FMT,+{pct}%,+{pct}%
 UI_KILL_LIMIT_LINE_FMT,KILL LIMIT {left} LEFT,LIMIT ZABÓJSTW: ZOSTAŁO {left}
 UI_OWN_EFFECT,! OWN EFFECT,! WŁASNY EFEKT
 UI_TILL_DEATH,TILL DEATH,DO ŚMIERCI
-UI_YES,YES,TAK
-UI_NO,NO,NIE
 UI_ONLY_BURNS,ONLY BURNS,TYLKO SPALENIE
 UI_GLASS_NO_HANG,MARKED GLASS CAN ONLY BURN,KLEPSYDRĘ MOŻNA TYLKO SPALIĆ
 UI_THE_CHUTE,THE CHUTE,ZSYP
@@ -537,13 +501,13 @@ UI_DOUBLE_TOAST,×2!,×2!
 UI_CHANCE_DOUBLE_FMT,×2 {p}%,×2 {p}%
 ACTION_NEXT_LIFE,BEGIN,ROZPOCZNIJ
 ACTION_CHOOSE_CHARACTER,CHOOSE,WYBIERZ
-ACTION_BACK_TO_CHARACTERS,BACK,WSTECZ
+ACTION_BACK_TO_LEVELS,BACK,WSTECZ
+ACTION_CHOOSE_LEVEL,CHOOSE,WYBIERZ
 ACTION_CONTINUE_UNLOCK,CONTINUE,DALEJ
 ACTION_PLAY_AS,PLAY AS,ZAGRAJ JAKO
 WHY_UNKNOWN_CHARACTER,UNKNOWN CHARACTER,NIEZNANA POSTAĆ
-WHY_PACT_CHOICE,CHOOSE YOUR PACT FIRST,NAJPIERW WYBIERZ PAKT
 WHY_WRONG_SCREEN,NOT HERE,NIE TUTAJ
-CHAR_UNLOCK_LIVES_AS,Jobs to play as {name}: {n}.,Zlecenia do rozegrania jako {name}: {n}.
+CHAR_UNLOCK_SHARES,Shares in total: {n}.,Łącznie Udziałów: {n}.
 CHAR_CONDEMNED_NAME,THE CONDEMNED,SKAZANIEC
 CHAR_CONDEMNED_MOTTO,Nothing to lose. Nothing to give.,Nic do stracenia. Nic do oddania.
 CHAR_CONDEMNED_DESC,"Hired straight off the gallows. No trade, no tricks – a hood, a key and whatever the chute drops on him.","Przyjęty prosto spod szubienicy. Bez fachu i sztuczek – kaptur, klucz i to, co spadnie Zsypem."
@@ -594,17 +558,6 @@ UI_LIFE_FMT,JOB {n},ZLECENIE {n}
 UI_NEW_CHARACTER_UNLOCKED,NEW CHARACTER UNLOCKED,NOWA POSTAĆ ODBLOKOWANA
 UI_GOALS_MET,GOALS MET,CELE SPEŁNIONE
 UI_NOW_AVAILABLE,NOW AVAILABLE IN CHARACTER SELECT,DOSTĘPNA TERAZ W WYBORZE POSTACI
-UI_BRANCH_HOURGLASS,HOURGLASS,KLEPSYDRA
-UI_BRANCH_MACHINES,MACHINES,MASZYNY
-UI_BRANCH_DRAFTSMAN,DRAFTSMAN,KREŚLARZ
-UI_BRANCH_VICTIMS,VICTIMS,OFIARY
-UI_BRANCH_HELPERS,HELPERS,POMOCNICY
-UI_BRANCH_GAMBLE,GAMBLE,HAZARD
-INTRO_PACT,You signed. They always sign. Every year you were going to live is mine now.,"Podpisałeś. Wszyscy podpisują. Każdy rok, który miałeś przeżyć, jest teraz mój."
-INTRO_HOURGLASS,"In return, a glass of sand. A few minutes. It falls whether you watch or not.","W zamian klepsydra. Kilka minut. Sypie się, czy patrzysz, czy nie."
-INTRO_CELLAR,"My cellar. The damned fall through the chute, and my machines are hungry. Blood when they die, Souls when they suffer.","Moja piwnica. Potępieni spadają Zsypem, a moje Maszyny są głodne. Krew, gdy giną, Dusze, gdy cierpią."
-INTRO_YEARS,Work my orders for me. Clear them circle by circle and I'll have to let you go. That's the deal.,"Pracuj dla mnie. Zamknij moje zlecenia, Krąg po Kręgu, a będę musiał cię wypuścić. Taka umowa."
-INTRO_SCARS,"When the sand runs out, you die. Then you come back, with shares. I can wait.","Gdy piasek się skończy, umrzesz. Potem wrócisz – z udziałami. Ja mogę czekać."
 ACTION_OPEN_MENU,MENU,MENU
 ACTION_RESUME,RESUME,WRÓĆ DO GRY
 ACTION_MAIN_MENU,MAIN MENU,MENU GŁÓWNE
@@ -616,7 +569,7 @@ WHY_DECISION_OPEN,FINISH THE DECISION FIRST,NAJPIERW DOKOŃCZ DECYZJĘ
 UI_MENU_TAGLINE,You are living on borrowed time.,Żyjesz na pożyczonym czasie.
 UI_MENU_CONTINUE,CONTINUE,KONTYNUUJ
 UI_MENU_BEGIN,BEGIN,ZACZNIJ
-UI_MENU_SCAR_TREE,STAFF FILE,AKTA
+UI_MENU_SHARE_TRACK,SHARE PRICE,KURS UDZIAŁÓW
 UI_MENU_CIRCLE,CIRCLE,KRĄG
 UI_MENU_SETTINGS,SETTINGS,USTAWIENIA
 UI_MENU_CREDITS,CREDITS,TWÓRCY
@@ -624,8 +577,9 @@ UI_MENU_QUIT,QUIT,WYJDŹ
 UI_MENU_NEW_LIFE,NEW JOB,NOWE ZLECENIE
 UI_MENU_FOOTER,PEGI 18 · WORKING BUILD,PEGI 18 · WERSJA ROBOCZA
 UI_MENU_ABANDON_TITLE,ABANDON YOUR JOB?,PORZUCIĆ ZLECENIE?
-UI_MENU_ABANDON_BODY,Your saved job ({life}) will be lost. It ends without a reckoning: no Shares.,Zapisane zlecenie ({life}) przepadnie. Skończy się bez rozliczenia: bez Udziałów.
-UI_MENU_ABANDON_KEEP,KEEP IT,ZOSTAW
+UI_MENU_ABANDON_BODY,"Start a new job and this one is gone: no report, no Shares.","Gdy zaczniesz nowe, to zlecenie przepadnie: bez raportu i bez Udziałów."
+UI_MENU_ABANDON_KEEP,BACK TO WORK,WRACAM DO PRACY
+UI_MENU_ABANDON_NO,RESIGNATION R-1,REZYGNACJA R-1
 UI_MENU_ABANDON_GO,ABANDON,PORZUĆ
 UI_PAUSE_TITLE,PAUSED,PAUZA
 UI_PAUSE_RESUME,RESUME,WRÓĆ DO GRY
@@ -635,7 +589,6 @@ UI_PAUSE_QUIT_AUTOSAVE,"A decision is open: quitting keeps the last autosave, fr
 UI_PAUSE_HINT_RESUME,RESUME,WRÓĆ
 HUD_MENU_CORNER_TIP,MENU · ESC,MENU · ESC
 UI_SETTINGS_TITLE,SETTINGS,USTAWIENIA
-UI_SETTINGS_TAB_GAME,GAME,GRA
 UI_SETTINGS_TAB_VIDEO,VIDEO,OBRAZ
 UI_SETTINGS_TAB_AUDIO,AUDIO,DŹWIĘK
 UI_SETTINGS_TAB_CONTROLS,CONTROLS,STEROWANIE
@@ -663,15 +616,12 @@ UI_KEY_ESC,"Menu, close a window","Menu, zamknięcie okna"
 UI_KEY_F11,Fullscreen,Pełny ekran
 UI_KEY_LMB,"Pick up the damned, drop them on a machine","Weź potępionego, połóż na Maszynie"
 UI_KEY_RMB,Cancel,Anuluj
-UI_KEY_ARROWS,"Choose (characters, pacts)","Wybór (postacie, Pakty)"
+UI_KEY_ARROWS,Choose (characters),Wybór (postacie)
 UI_KEYCAP_LMB,LMB,LPM
 UI_KEYCAP_RMB,RMB,PPM
 UI_SETTINGS_CONTROLS_NOTE,Rebinding keys comes later.,Zmiana klawiszy – później.
 UI_WARN_TITLE,WARNING,OSTRZEŻENIE
 UI_WARN_BODY,"This game shows violence, blood and mutilation (PEGI 18), and it shows them plainly.","Ta gra zawiera przemoc, krew i okaleczenia (PEGI 18) i pokazuje je wprost."
-UI_INTRO_SKIP,SKIP,POMIŃ
-UI_INTRO_NEXT,NEXT,DALEJ
-UI_INTRO_BEGIN,TO THE MENU,DO MENU
 UI_WARN_OK,I UNDERSTAND,ROZUMIEM
 UI_CREDITS_TITLE,CREDITS,TWÓRCY
 UI_CREDITS_EMPTY,The list of credits is still being written.,Lista twórców jeszcze powstaje.
@@ -686,13 +636,11 @@ HUD_J4_HIRED_FMT,HIRED {n}/{max},NAJĘCI {n}/{max}
 HUD_J4_OFFER_FMT,OFFER {t},OFERTA {t}
 HUD_J4_SIGN_FMT,SIGN {t},PODPIS {t}
 HUD_J4_SALE_FMT,{n} ON SALE,{n} W SKLEPIE
-HUD_J4_TREE_BETWEEN,The Staff File opens between jobs.,Akta otwierają się między zleceniami.
 HUD_J4_FAM_VERDICT_SUB,KILLS > BLOOD,ZABÓJSTWA > KREW
 HUD_J4_FAM_PENANCE_SUB,SPARE > SOULS,OCALENIE > DUSZE
 HUD_J4_FAM_VERDICT_DESC,Death pays Blood.,Śmierć płaci Krwią.
 HUD_J4_FAM_TRIAL_DESC,Walk out or bleed.,Wyjdź albo krwaw.
 HUD_J4_FAM_PENANCE_DESC,Mercy pays Souls.,Litość płaci Duszami.
-HUD_J4_PAUSED,PAUSED,PAUZA
 HUD_J4_UPKEEP_FMT,UPKEEP {t},UTRZYMANIE {t}
 HUD_J4_HELPERS_FMT,HIRED {n},NAJĘCI {n}
 HUD_J4_FINE_PRINT_FMT,DEAL {t},UMOWA {t}
@@ -780,18 +728,19 @@ UI_CREDIT_FORM_NO,REQUEST N-1,WNIOSEK N-1
 UI_CREDIT_FORM_NAME,DEADLINE EXTENSION,PRZEDŁUŻENIE TERMINU
 UI_CREDIT_WHO,CONTRACTOR,WYKONAWCA
 UI_CREDIT_WHY,REASON,POWÓD
-UI_CREDIT_REASON,Job not done. Time is up.,Zlecenie niewykonane. Termin minął.
+UI_CREDIT_REASON,Deadline extension,Przedłużenie terminu
 UI_CREDIT_HOURS,EXTRA TIME,DODATKOWY CZAS
 UI_CREDIT_PICK,LATE PENALTY · TICK ONE,KARA UMOWNA · ZAZNACZ JEDNO
-UI_CREDIT_DESC_BLOOD,Straight from your veins. You have {have}.,Od razu z twojej Krwi. Masz {have}.
-UI_CREDIT_DESC_CRYSTAL,We take your cheapest one: {name}.,Zabieramy najtańszy: {name}.
-UI_CREDIT_DESC_CRYSTAL_NONE,We take your cheapest one.,"Zabieramy najtańszy, jaki masz."
-UI_CREDIT_DESC_SHACKLE,Locked on at once. The company picks which.,"Zakładamy od razu. Które, wybiera firma."
-UI_CREDIT_SIGN_LABEL,CONTRACTOR SIGNATURE,PODPIS WYKONAWCY
-UI_CREDIT_SIGN_HERE,SIGN HERE,PODPISZ TUTAJ
-UI_CREDIT_SIGN_FIRST,TICK A TERM FIRST,NAJPIERW ZAZNACZ WARUNEK
-UI_CREDIT_OFFICE,OFFICE USE,WYPEŁNIA URZĄD
-UI_CREDIT_LEAVE,Leave without signing and the offer is gone for good.,"Wyjdziesz bez podpisu, a oferta przepadnie na dobre."
+UI_CREDIT_STAMP_HERE,STAMP HERE,PRZYBIJ STEMPEL
+UI_CREDIT_PICK_FIRST,TICK A PENALTY FIRST,NAJPIERW ZAZNACZ KARĘ
+UI_CREDIT_LEAVE,Leave without a stamp and the offer is gone.,"Wyjdziesz bez stempla, oferta przepada."
+UI_CREDIT_WAIVER_NO,ANNEX N-1/A,ANEKS N-1/A
+UI_CREDIT_WAIVER_DEPT,CONTRACTS OFFICE OFFER,OFERTA DZIAŁU UMÓW
+UI_CREDIT_WAIVER_TITLE,PENALTY WAIVER,UMORZENIE KARY
+UI_CREDIT_WAIVER_RULE_FMT,At stake: {price}. No appeals.,W grze: {price}. Bez odwołania.
+UI_CREDIT_WAIVER_PAY,I PAY,PŁACĘ
+UI_CREDIT_WAIVER_PLAY,I GAMBLE,GRAM
+UI_CREDIT_WAIVER_PLAY_SUB,0 or penalty ×2,0 albo kara ×2
 UI_CREDIT_GAMBLE_CLAUSE,RANDOM CLAUSE §7 · INTEREST-FREE,KLAUZULA LOSOWA §7 · BEZ ODSETEK
 UI_CREDIT_GAMBLE_PAY,I PAY,PŁACĘ
 UI_CREDIT_GAMBLE_PLAY,I GAMBLE FOR A WAIVER,GRAM O UMORZENIE
@@ -895,9 +844,8 @@ UI_MACHINES_SCHEMATIC,SCHEMATIC,SCHEMAT
 UI_MACHINES_IN_HAND,IN HAND,W RĘKU
 UI_MACHINES_TO_BUILD,TO BUILD,BUDOWA
 UI_MACHINES_SCHEM_FROM_BONUS,"Schematics are not sold. This one drops only from the bonus on the reel machine.","Schematów się nie kupuje. Ten wypada tylko z bonusu na automacie."
-UI_PERK_PRICE_FMT,PRICE: {t},CENA: {t}
 UI_PANEL_TAB_ALEMBIC,ALEMBIC,ALEMBIK
-UI_PANEL_TAB_ALEMBIC_TIP,"Three chambers: brew Survivors into crystals and Souls","Trzy komory: przetop Ocalonych w kryształy i Dusze"
+UI_PANEL_TAB_ALEMBIC_TIP,Three chambers: brew Survivors into crystals,Trzy komory: przetop Ocalonych w kryształy
 UI_ALEMBIC_TAB_TITLE,THE ALEMBIC,ALEMBIK
 UI_ALEMBIC_TAB_SUB_FMT,{n}/{max} BREWING · ABOUT {t} EACH,{n}/{max} WARZY SIĘ · OK. {t} KAŻDA
 UI_ALEMBIC_TAB_CHAMBERS,CHAMBERS,KOMORY
@@ -1045,7 +993,6 @@ UI_LEVEL_UNLOCK_FMT,CLOSE {level} ONCE,ZAMKNIJ RAZ: {level}
 UI_CIRCLE_UNLOCK_FMT,CLOSE 3 ORDERS IN THE PREVIOUS CIRCLE,ZAMKNIJ 3 ZLECENIA W POPRZEDNIM KRĘGU
 UI_LEVEL_BOARD_TITLE,CIRCLES OF HELL,KRĘGI PIEKŁA
 UI_LEVEL_ORDER_FMT,ORDER {circle}-{level},ZLECENIE {circle}-{level}
-UI_LEVEL_BEST,YOUR BEST,TWÓJ REKORD
 UI_LEVEL_SAVE_FMT,SAVE · {circle} · {level},ZAPIS · {circle} · {level}
 UI_LEVEL_RESUME,RESUME,WZNÓW
 UI_CIRCLE_TITLE_1,CIRCLE I · LIMBO,KRĄG I · OTCHŁAŃ
@@ -1066,48 +1013,14 @@ UI_CIRCLE_DESC_6,"Every tomb is open, lit and occupied.","Każdy grób jest otwa
 UI_CIRCLE_DESC_7,The river boils and the trees remember their names.,"Rzeka wrze, a drzewa pamiętają swoje imiona."
 UI_CIRCLE_DESC_8,He is delighted to meet you. Do not look behind the mask.,Bardzo mu miło cię poznać. Nie zaglądaj za maskę.
 UI_CIRCLE_DESC_9,"The last floor is ice, and its landlord is home.","Ostatnie piętro to lód, a gospodarz jest w domu."
-UI_FILE_TITLE,STAFF FILE,AKTA PRACOWNIKA
-UI_FILE_NO_FMT,FILE 6-{n},AKTA 6-{n}
-UI_FILE_NO_RESET,NOTICE 6-R,WYPOWIEDZENIE 6-R
-UI_FILE_NO_SHARES,SHARES 6-U,UDZIAŁY 6-U
-UI_FILE_HIDDEN_REQ_FMT,{branch} (SECRET),{branch} (TAJNE)
-UI_FILE_TIP_OWNED_FMT,APPROVED {n}/{max},ZATWIERDZONE {n}/{max}
-UI_FILE_TIP_HOURGLASS,"More sand on the clock, and a little extra when it runs out.",Więcej piasku na start i zapas na chwilę przed końcem.
-UI_FILE_TIP_MACHINES,"Slots, Scrap and Quartz for your Machines from the first minute.","Sloty, Złom i Kwarc dla Maszyn od pierwszej minuty."
-UI_FILE_TIP_DRAFTSMAN,Cheaper building of new Machines.,Tańsza budowa nowych Maszyn.
-UI_FILE_TIP_VICTIMS,"Bigger, richer waves of the Damned.",Większe i bogatsze fale Potępionych.
-UI_FILE_TIP_HELPERS,Executioners and Confessors: hiring them and their bonuses.,Kaci i Spowiednicy: werbunek i premie.
-UI_FILE_TIP_GAMBLE,"Envelopes, rerolls and room in your Hand.","Koperty, przelosowania i miejsce w Ręce."
-UI_FILE_TIP_JUNCTION,Extras that need approvals from two other sections.,Dodatki wymagające zgód z dwóch innych działów.
-UI_FILE_TIP_PACT,Strong contracts with a permanent price.,Mocne umowy ze stałą ceną.
-UI_FILE_CELL_MANY,FIRST: LIST ON THE LEFT,NAJPIERW: LISTA OBOK
-UI_FILE_ACT,APPROVE,ZATWIERDŹ
-UI_FILE_ACT_MACHINES,PROCURE,DOKUP
-UI_FILE_ACT_DRAFTSMAN,COMMISSION,ZAMÓW
-UI_FILE_ACT_HELPERS,HIRE,ZATRUDNIJ
-UI_FILE_ACT_JUNCTION,ATTACH,DOŁĄCZ
-UI_FILE_ACT_PACT,SIGN,PODPISZ
-UI_FILE_COL_PRICE,PRICE,CENA
-UI_FILE_COL_STAMP,APPROVAL,PIECZĘĆ
-UI_FILE_CELL_SHORT_FMT,{n} SHORT,BRAKUJE {n}
-UI_FILE_RESET,RESET,RESET
-UI_FILE_RESET_TIP_FMT,Shares returned: {n}. Always free.,Zwrot Udziałów: {n}. Zawsze darmowy.
-UI_FILE_VEIL,NO CLEARANCE,BRAK UPRAWNIEŃ
-UI_FILE_REQ_FMT,FIRST: {list},NAJPIERW: {list}
-UI_FILE_REQ_ANY_FMT,FIRST ANY {n} OF: {list},NAJPIERW DOWOLNE {n}: {list}
-UI_FILE_PACT_PRICE,The price:,Cena:
-UI_FILE_OPTION_PICK,CLICK TO CHOOSE THE HELPER,"KLIKNIJ, BY WYBRAĆ POMOCNIKA"
-UI_BRANCH_JUNCTION,ANNEXES,ANEKSY
-UI_BRANCH_PACT,PACTS,PAKTY
-UI_BRANCH_CAPSTONE,FINAL CLAUSE,OSTATNIA KLAUZULA
 UI_FORM_COMPANY,UNDEVIL INC.,UNDEVIL INC.
 UI_FORM_NO_ALEMBIC,RECIPE A-1,RECEPTURA A-1
 UI_ALEMBIC_ODDS_TITLE,ODDS,SZANSE
-UI_ALEMBIC_STORE,STASH,MAGAZYN
-UI_ALEMBIC_STORE_SOULS_DESC,Pay with them in the Shop and for new chambers.,Płacisz nimi w Sklepie i za nowe komory.
+UI_ALEMBIC_STORE_QUARTZ_DESC,"Set in a Machine, it makes the work go faster.",Osadzony w Maszynie przyspiesza jej pracę.
+UI_ALEMBIC_STORE_AMETHYST_DESC,"Set in a Machine, it yields more, but the work takes longer.","Osadzony w Maszynie daje większy łup, ale praca trwa dłużej."
 UI_FATE_NO_FMT,PLACEMENT O-{n},PRZYDZIAŁ O-{n}
 UI_FATE_ALEMBIC,ALEMBIC,ALEMBIK
-UI_FATE_ALEMBIC_DESC,Distil him. What is left of him is Souls or a crystal.,Przedestyluj go. Zostaną z niego Dusze albo kryształ.
+UI_FATE_ALEMBIC_DESC,Distil him. What is left of him is a crystal.,Przedestyluj go. Zostanie z niego kryształ.
 UI_FATE_EXECUTIONER,EXECUTIONER,KAT
 UI_FATE_EXECUTIONER_DESC,He works for you now and drags the Damned under the blade.,Odtąd pracuje dla ciebie i wlecze Potępionych pod ostrze.
 UI_FATE_CONFESSOR,CONFESSOR,SPOWIEDNIK
@@ -1117,13 +1030,11 @@ UI_SKILL_STORM,STORM,BURZA
 UI_SKILL_RAIN,BLOOD RAIN,KRWAWY DESZCZ
 UI_SKILL_OVERTIME,OVERTIME,NADGODZINY
 UI_SKILL_OVERTIME_STAMP,SHIFT EXTENDED,ZMIANA PRZEDŁUŻONA
-UI_CONTROLLER_TITLE,INSPECTION!,KONTROLA!
-UI_CONTROLLER_SUB,CAUTION · AN EXTERNAL INSPECTOR IS ON SITE,UWAGA · NA TERENIE FIRMY PRZEBYWA KONTROLER
+UI_CONTROLLER_DOC,INSPECTION REPORT,PROTOKÓŁ KONTROLI
 UI_DECREE_TITLE,IRREGULARITIES!,NIEPRAWIDŁOWOŚCI!
 UI_DECREE_BODY,"The inspection found that the company is overdoing it. Permitted suffering limits were exceeded, with evident enthusiasm.\nOversight is imposing sanctions. Please select the directive you will comply with.","Kontrola wykazała, że firma przesadza z pracą. Dopuszczalne normy cierpienia przekroczono, i to z wyraźnym zapałem.\nNadzór nakłada sankcje. Proszę wskazać rozporządzenie, do którego się zastosujecie."
-UI_DECREE_SUB_FMT,OVERSIGHT: {stage} · WAVE {n} · BINDING UNTIL DEATH,NADZÓR: {stage} · FALA {n} · OBOWIĄZUJE DO ŚMIERCI
-UI_DECREE_SUB_MANY_FMT,OVERSIGHT: {stage} · WAVE {n} · DIRECTIVE {i} OF {count} · BINDING UNTIL DEATH,NADZÓR: {stage} · FALA {n} · ROZPORZĄDZENIE {i} Z {count} · OBOWIĄZUJE DO ŚMIERCI
 UI_DECREE_NO_FMT,DIRECTIVE 13-{n},ROZPORZĄDZENIE 13-{n}
+UI_DECREE_LOSE,YOU LOSE,TRACISZ
 UI_PERK_PICK_TITLE,Discretionary Bonus,Premia uznaniowa
 UI_PERK_PICK_DOC_FMT,BENEFIT 7-{n},BENEFIT 7-{n}
 UI_PERK_PICK_NEW,NEW PERK,NOWY PERK
@@ -1202,7 +1113,7 @@ UI_SHARES_D_NEEDLE_CHAIR,Every confession hurts a little. Souls go up.,Każda sp
 UI_SHARES_D_BUTCHER,Knows where to cut. The company asks no questions.,"Wie, gdzie ciąć. Firma nie zadaje pytań."
 UI_SHARES_D_GARNET,"Set in a Machine, it squeezes more out of every cycle.",Osadzony w Maszynie wyciska więcej z każdego cyklu.
 UI_SHARES_D_IRON_MAIDEN,Closes from both sides. Complaints not accepted.,Zamyka się z obu stron. Reklamacji nie przyjmujemy.
-UI_SHARES_D_CHEAP_ENVELOPES,A new form in the drawer. The first Envelope is on us.,Nowy druk w szufladzie. Pierwsza Koperta na koszt firmy.
+UI_SHARES_D_SCRAP_STASH,Approval for a little Scrap. Do not ask whose.,Zgoda na trochę Złomu. Nie pytaj czyjego.
 UI_SHARES_D_SEAL,A wax seal joins the reels.,Na bębny wchodzi woskowa pieczęć.
 UI_SHARES_D_PENITENT,Applied on his own. Asked for the worst hours.,Zgłosił się sam. Poprosił o najgorsze godziny.
 UI_SHARES_D_ACID_VAT,Takes two at once and leaves no paperwork.,Bierze dwóch naraz i nie zostawia papierów.
@@ -1210,19 +1121,18 @@ UI_SHARES_D_SAND_RESERVE,Approval for a little more sand at the start of a job.,
 UI_SHARES_D_CAGE_OF_SHAME,Hangs in plain sight. Everyone leaves it changed.,Wisi na widoku. Każdy wychodzi z niej odmieniony.
 UI_SHARES_D_ONYX,"A risky stone: it can pay triple, it can bite.","Kamień z ryzykiem: potrafi potroić łup, potrafi ugryźć."
 UI_SHARES_D_CIRCLE_2,A client one floor below. The bedrooms need clearing.,Klient piętro niżej. Do oczyszczenia są sypialnie.
-UI_SHARES_D_FREE_REROLL,You may send one Envelope back and ask for another.,Możesz odesłać jedną Kopertę i poprosić o inną.
+UI_SHARES_D_STEADY_HAND,A form for calm hands. Signed in one stroke.,Druk dla spokojnych rąk. Podpisany jednym ruchem.
 UI_SHARES_D_CLOCK_COLLAR,"Tick, tock. Half of them hear the end.","Tik, tak. Połowa słyszy koniec."
 UI_SHARES_D_CONFESSOR,"A new post: a man who listens, so you do not have to.","Nowy etat: ktoś, kto słucha, żebyś ty nie musiał."
 UI_SHARES_D_GAMBLER,Paid in chips. He insisted.,Pensję bierze w żetonach. Sam nalegał.
 UI_SHARES_D_CROWN,A crown joins the reels. It changes hands quickly.,Na bębny wchodzi korona. Szybko zmienia właściciela.
 UI_SHARES_D_GREAT_WHEEL,Breaks several on one turn. Very efficient.,Łamie kilku na jednym obrocie. Bardzo wydajny.
-UI_SHARES_D_MASTERS_WORKSHOP,The Backroom gets its own budget.,Zaplecze dostaje własny budżet.
+UI_SHARES_D_QUICK_RECRUIT,"New staff, less paperwork.","Nowi ludzie, mniej papierów."
 UI_SHARES_D_BREATH_CHAMBER,Hold your breath. So do they.,Wstrzymaj oddech. Oni też.
 UI_SHARES_D_OPAL,It glows when someone dies. Nobody knows why.,"Świeci, gdy ktoś umiera. Nikt nie wie dlaczego."
 UI_SHARES_D_CIRCLE_5,A difficult client. Bring a helmet.,Trudny klient. Weź kask.
 UI_SHARES_D_BLOOD_JAR,Fills by itself. Sometimes it takes yours.,Napełnia się sam. Czasem twoją.
 UI_SHARES_D_CLOCKMAKER,He built his own assistant. The contract covers both.,Sam zbudował sobie asystenta. Umowa obejmuje obu.
-UI_SHARES_D_PACT_OF_FLESH,A strong contract. The price is in the small print.,Mocna umowa. Cena jest drobnym drukiem.
 UI_SHARES_D_SURVIVOR,One of the Spared joins the reels.,Na bębny wchodzi jeden z Ocalonych.
 UI_SHARES_D_COIL_OF_FATE,"Three seats, three endings. The order matters.","Trzy miejsca, trzy zakończenia. Liczy się kolejność."
 UI_SHARES_D_CIRCLE_9,The last floor. The client refuses to give a name.,Ostatnie piętro. Klient nie chce podać nazwiska.
@@ -1246,6 +1156,3 @@ UI_HOT_TIP,"{n} winning spins in a row light the streak. Each next win pays more
 UI_HOT_PAY_FMT,HOT STREAK {mult}: {extra},GORĄCA SERIA {mult}: {extra}
 UI_HOT_SUM,STREAK BONUS,PREMIA Z SERII
 UI_HOT_OUT,STREAK LOST,SERIA ZGASŁA
-UI_REGFULL_LOSE,YOU LOSE,TRACISZ
-UI_REGFULL_GAIN,YOU GAIN,ZYSKUJESZ
-UI_REGFULL_NO_GAIN,Nothing. This is a penalty.,Nic. To jest kara.

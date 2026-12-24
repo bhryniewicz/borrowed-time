@@ -1,12 +1,12 @@
 # Pomocnicy (M6 – P4–P7, D16, D22, Z5, Z6): Kat (executioner) i Spowiednik (confessor), HelperDef w data/helpers/.
 # Zrodla: Ocalony z automatu (reels_survivor_pick, darmowo – jedyna rekrutacja od 22.12.2026), efekt
-# hire_helper (dane; najem na Ladzie usuniety 21.12.2026), perk (Pact of the Flock – start_with_helper), One Stays
+# hire_helper (dane; najem na Ladzie usuniety 21.12.2026), perk (Third Hand – start_with_helper), One Stays
 # (Meta.carried_helper).
 # Miejsca (feedback 14.11.2026 – decyzja autora): pomocnicy BEZ limitu miejsc – helpers.slots_block false (stat
 # helper_slots_start zostaje w rejestrze, blokuje tylko przy slots_block true). Hamulec:
 # utrzymanie; rekrutacja klasy wymaga wolnej Maszyny jej rodziny
 # (helpers.require_free_machine – wolnych pasujacych Maszyn wiecej niz nieprzypisanych pomocnikow tej klasy), inaczej
-# why no_free_machine. Zrodla bez wyboru (Pakt, postac, One Stays, efekt hire_helper) nie blokuja: pomocnik czeka
+# why no_free_machine. Zrodla bez wyboru (perk, postac, One Stays, efekt hire_helper) nie blokuja: pomocnik czeka
 # nieprzypisany.
 # Przypisanie: jedna Maszyna = jeden pomocnik, rodzina z HelperDef.families; auto-assign, gdy dokladnie jedna
 # pasujaca wolna Maszyna (helpers.auto_assign_single – ROBOCZE).
@@ -43,7 +43,6 @@ const ORIGIN_CARRY: StringName = &"carry"
 const ORIGIN_CHARACTER: StringName = &"character"
 const PLACED_BY_HELPER: StringName = &"helper"
 const CLASSES: Array[StringName] = [&"executioner", &"confessor"]
-const CLASS_CHOICE: StringName = &"choice"
 const WHY_HELPERS_FULL: StringName = &"helpers_full"
 ## Feedback 14.11.2026: najem/rekrutacja bez wolnej Maszyny rodziny klasy.
 const WHY_NO_FREE_MACHINE: StringName = &"no_free_machine"
@@ -182,8 +181,8 @@ func hire(cls: StringName, price: int = 0, currency: StringName = &"", machine: 
 	return true
 
 
-## Start zycia (Run.start_floor, po Maszynie startowej): Pact of the Flock (efekty start_with_helper – klasa
-## wybrana w Meta.perk_choices albo wg rodziny Maszyny startowej, przy niej), potem One Stays (Meta.carried_helper,
+## Start zycia (Run.start_floor, po Maszynie startowej): perki i postac (efekty start_with_helper – klasa
+## z danych), potem One Stays (Meta.carried_helper,
 ## bez Maszyny – mechaniki/06 §3; zuzywany).
 ## M11: efekt postaci (zrodlo character:<id>, nakladany przed perkami – pierwszy na liscie) daje pomocnika
 ## origin character, przypisanego do Maszyny startowej (pierwsza instancja), gdy pasuje rodzina (D22b).
@@ -191,7 +190,7 @@ func start_life() -> void:
 	for e: Dictionary in effects.start_helpers:
 		if not can_add():
 			break
-		var cls := _start_class(StringName(str(e.get("class", ""))), StringName(str(e.get("perk", ""))))
+		var cls := StringName(str(e.get("class", "")))
 		if def_of(cls) == null:
 			continue
 		var from_character := str(e.get("source", "")).begins_with(CharacterSystem.SOURCE_PREFIX)
@@ -203,20 +202,6 @@ func start_life() -> void:
 	Meta.carried_helper = &""
 	if carried != &"" and effects.has_flag(&"helper_carryover") and can_add() and def_of(carried) != null:
 		add(carried, ORIGIN_CARRY)
-
-
-func _start_class(cls: StringName, perk: StringName) -> StringName:
-	if CLASSES.has(cls):
-		return cls
-	var chosen := StringName(str(Meta.perk_choices.get(String(perk), "")))
-	if CLASSES.has(chosen):
-		return chosen
-	var fam := &""
-	if Run.machines != null and not Run.machines.instances.is_empty():
-		fam = Run.machines.instances[0].family
-	var by_family: Variant = DB.balance.get_value("helpers.flock_class_by_family", {})
-	return StringName(str((by_family as Dictionary).get(String(fam), CLASSES[0]))) if by_family is Dictionary \
-		else CLASSES[0]
 
 
 # --- przypisanie --------------------------------------------------------------------------------------------------

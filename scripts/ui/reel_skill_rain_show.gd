@@ -10,7 +10,7 @@ const LIGHT := preload("res://shaders/skill_rain_light.gdshader")
 const FLOOR_MAT := preload("res://shaders/skill_rain_floor.gdshader")
 const BLOOD := preload("res://shaders/skill_blood.gdshader")
 const WET := preload("res://shaders/skill_wet.gdshader")
-const GUSH_FPS := 24.0
+const GUSH_FPS := 30.0
 const GUSH_N := 14
 const SPLASH_FPS := 30.0
 const SPLASH_N := 12
@@ -37,6 +37,7 @@ func _init() -> void:
 	c_flash = Pal.BLOOD
 	flash_a = 0.42
 	torn = 26.0
+	plate_hold = 0.92
 	sfx_charge = "skill_rain_charge"
 	sfx_cast = "skill_rain_cast"
 
@@ -79,12 +80,15 @@ func plan(field: Rect2, opts: Dictionary) -> void:
 	var salt := int(opts.get("salt", 0))
 	_seed = float(salt % 97) * 3.7
 	_drops.clear()
-	var area := Rect2(10.0, field.position.y, fx.field_w() - 20.0, field.size.y)
+	var area := Rect2(10.0, field.position.y, fx.field_w() - 90.0, field.size.y)
+	var avoid: Array = opts.get("avoid", [])
 	for i in SPLASHES:
 		var at := area.position + area.size * Vector2(K.hash01(i, salt + 11), K.hash01(i, salt + 29))
+		if avoid.any(func(r: Rect2) -> bool: return r.has_point(at)):  # nie w powietrzu na bryle Maszyny
+			continue
 		var depth := (at.y - area.position.y) / area.size.y
 		_drops.append({"t": 0.10 + (map_s - 0.10) * (float(i) + K.hash01(i, 5)) / float(SPLASHES), "pos": at.round(),
-			"sc": lerpf(0.34, 0.86, depth) * (0.65 + 0.6 * K.hash01(i, salt + 3)), "k": int(K.hash01(i, 71) * 3.0),
+			"sc": lerpf(0.42, 0.95, depth) * (0.65 + 0.6 * K.hash01(i, salt + 3)), "k": int(K.hash01(i, 71) * 3.0),
 			"flip": K.hash01(i, 83) < 0.5})
 
 

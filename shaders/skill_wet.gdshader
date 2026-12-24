@@ -10,11 +10,11 @@ uniform vec4 c_deep : source_color;
 uniform vec4 c_shine : source_color;
 uniform vec4 c_grey : source_color;
 varying float k;
-varying vec2 v;
+varying vec2 at_px;
 
 void vertex() {
 	k = COLOR.a;
-	v = VERTEX;
+	at_px = VERTEX;
 }
 
 float hash(vec2 p) {
@@ -50,7 +50,7 @@ void fragment() {
 	float g = dot(t.rgb, w) * t.a;
 	float top = clamp(t.a - up.a, 0.0, 1.0);
 	float edge = clamp((g - dot(up.rgb, w) * up.a) * 3.0, 0.0, 1.0) + clamp((g - dot(lf.rgb, w) * lf.a) * 1.5, 0.0, 1.0);
-	vec2 q = floor(v / 3.0);  // spływa w pikselach świata
+	vec2 q = floor(at_px / 3.0);  // spływa w pikselach świata
 	float run = smoothstep(0.50, 0.72, vn(vec2(q.x * 0.55, q.y * 0.09 - time_s * 3.2)) * 0.7 + vn(vec2(q.x * 0.21, 7.0)) * 0.45);
 	float sheen = 0.5 + 0.8 * vn(vec2(q.x * 0.4, q.y * 0.25 - time_s * 7.0));
 	if (ash > 0.5) {

@@ -2,13 +2,14 @@
 # decide(action: Dictionary) -> {ok, reason, result} (D45); available_actions() -> pelny ksztalt akcji.
 # Kontrakt akcji, zdarzen i snapshotu: docs/mechaniki/API.md.
 # Stany (M3): in_life (Run.is_alive) / between_lives (po rozliczeniu albo przed pierwszym zyciem). Miedzy zyciami
-# ekrany life_summary → (scar_tree) i akcje buy_perk, reset_tree, open/close_scar_tree, begin_life.
+# ekrany life_summary → (share_track) i akcje open/close_share_track, share_track_seen, begin_life.
 # 21.12.2026 (StartFlow – scripts/systems/start_flow.gd): po rozliczeniu [character_unlock × n] → [circle_unlock × n]
-# (continue_unlock) → life_summary → (scar_tree) → next_life → character_select (choose_character) → level_select
-# (back_to_characters) → begin_life {character?, circle?, level?} → zycie.
+# (continue_unlock) → life_summary → (share_track) → next_life → level_select (choose_level) → character_select
+# (back_to_levels) → choose_character → zycie. begin_life {character?, circle?, level?} – start od razu (boty).
+# 24.12.2026: gamble_shares {accept} na raporcie, gdy trwa oferta „postaw premie” (ShareGambleSystem).
 # M12: stan menu (STATE_MENU): menu glowne (main_menu_open – start gry, po MAIN MENU) i menu pauzy (menu_open,
 # pauza &"menu"); w menu tylko akcje kind "menu" (open_menu, resume, main_menu, quit, continue_run)
-# + start zycia / Drzewo Blizn z menu glownego. Zycie w toku: suspend() (zapis,
+# + start zycia / Kurs udzialow z menu glownego. Zycie w toku: suspend() (zapis,
 # systemy zdjete bez rozliczenia), resume_from_save(d) (CONTINUE). Akcje debug tylko w buildzie debug / symulacji.
 extends Node
 
@@ -26,13 +27,12 @@ const KIND_PLACE: StringName = &"place"
 const SCREEN_BUILD: StringName = &"build"
 const WHY_SCREEN_OPEN: StringName = &"screen_open"
 const WHY_NO_SCREEN: StringName = &"no_screen"
-## M3: stany gry, ekrany miedzy zyciami, akcje Drzewa Blizn (kind meta – boty je widza).
+## M3: stany gry, ekrany miedzy zyciami (kind meta – boty je widza).
 const STATE_IN_LIFE: StringName = &"in_life"
 const STATE_BETWEEN_LIVES: StringName = &"between_lives"
 const SCREEN_LIFE_SUMMARY: StringName = &"life_summary"
-const SCREEN_SCAR_TREE: StringName = &"scar_tree"
+const SCREEN_SHARE_TRACK: StringName = &"share_track"
 const KIND_META: StringName = &"meta"
-const WHY_NO_PERKS: StringName = &"no_perks"
 ## M4: Sklep, krysztaly. Akcje kind counter/crystal widza boty.
 const KIND_COUNTER: StringName = &"counter"
 const KIND_CRYSTAL: StringName = &"crystal"
@@ -73,7 +73,7 @@ var max_ticks: int = 0
 var sim_mode: bool = false
 ## Podsumowanie ostatniego rozliczonego zycia (life_settled).
 var last_summary: Dictionary = {}
-## Ekran miedzy zyciami: life_summary / scar_tree / "" (przed pierwszym zyciem albo w zyciu);
+## Ekran miedzy zyciami: life_summary / share_track / "" (przed pierwszym zyciem albo w zyciu);
 ## M11: character_unlock (kolejka pending_unlocks), character_select; 21.12.2026: circle_unlock
 ## (kolejka pending_circles), level_select.
 var between_screen: StringName = &""
@@ -90,8 +90,8 @@ var forced_level: int = 0
 var menu_open: bool = false
 ## M12: menu glowne (start gry, po MAIN MENU). Ustawia scripts/main/main.gd (enter_main_menu) i akcja main_menu.
 var main_menu_open: bool = false
-## M12: Drzewo Blizn otwarte z menu glownego (close_scar_tree wraca do menu).
-var _tree_from_menu: bool = false
+## Kurs udzialow otwarty z menu glownego (close_share_track wraca do menu).
+var _track_from_menu: bool = false
 ## in_life / between_lives / menu (M12) – tylko odczyt.
 var state: StringName:
 	get:
@@ -101,17 +101,19 @@ var state: StringName:
 
 
 ## Start zycia. opts: seed (brak = z zegara), character, circle, level (bez obu – LevelSystem.target;
-## sam circle – poziom 1; bez sprawdzania odblokowan, to robi begin_life), overrides {sciezka: wartosc} (DB.balance).
+## sam circle – poziom 1; bez sprawdzania odblokowan, to robi begin_life), overrides {sciezka: wartosc} (DB.balance),
+## perks [id] – perki tego zycia (testy, symulacja).
 ## Trwajace zycie jest najpierw konczone powodem &"restarted".
 func start_life(opts: Dictionary = {}) -> Dictionary:
 	if Run.is_alive:
 		end_life(&"restarted")
+	ShareGambleSystem.leave()
 	# M12: nowe zycie przy zapisanym zyciu w toku = porzucenie zapisu (bez rozliczenia – ROBOCZE, KOLEJKA).
 	if Save.has_run():
 		Save.clear_run(&"abandoned")
 	menu_open = false
 	main_menu_open = false
-	_tree_from_menu = false
+	_track_from_menu = false
 	var overrides: Variant = opts.get("overrides", {})
 	if overrides is Dictionary:
 		for path: Variant in overrides:
@@ -135,6 +137,7 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 		"character": character,
 		"circle": circle,
 		"level": maxi(1, level),
+		"perks": opts.get("perks", []),
 	})
 	last_summary = {}
 	between_screen = &""
@@ -256,35 +259,16 @@ func available_actions() -> Array[Dictionary]:
 	return out
 
 
-## M3, miedzy zyciami: begin_life, open/close_scar_tree, reset_tree, buy_perk (kazda definicja perka, takze
-## wylaczone – tooltip). Akcje Drzewa nie wymagaja otwartego ekranu (boty go nie otwieraja).
+## M3, miedzy zyciami: begin_life i spolka (StartFlow), Kurs udzialow (ShareTrackSystem.actions).
 func _between_actions(out: Array[Dictionary]) -> void:
 	# M11: plansza odblokowania – tylko continue_unlock / play_as (kamien §7 p. 9).
 	if StartFlow.unlock_pending():
 		StartFlow.unlock_actions(out)
 		return
+	ShareGambleSystem.actions(out)
 	StartFlow.start_actions(out)
-	var tree_open := between_screen == SCREEN_SCAR_TREE
-	out.append(_action(&"open_scar_tree", KIND_SCREEN, {}, {}, not tree_open, WHY_SCREEN_OPEN if tree_open else &"",
-		"ACTION_OPEN_SCAR_TREE"))
-	out.append(_action(&"close_scar_tree", KIND_SCREEN, {}, {}, tree_open, &"" if tree_open else WHY_NO_SCREEN,
-		"ACTION_CLOSE_SCAR_TREE"))
-	var has_perks := not Meta.perks_owned.is_empty()
-	# M12: zycie w toku zawieszone (zapis) – Drzewo tylko do podgladu (CARVE disabled jak w zyciu, kamien §2).
-	var suspended := Save.has_run()
-	var reset := _action(&"reset_tree", KIND_META, {}, {}, has_perks and not suspended,
-		WHY_RUN_SUSPENDED if suspended else (&"" if has_perks else WHY_NO_PERKS), "ACTION_RESET_TREE")
-	reset["preview"] = {"count": Meta.perks_owned.size(), "refund": ScarTreeSystem.refund_total()}
-	out.append(reset)
-	_perk_option_actions(out)
+	ShareTrackSystem.actions(out)
 	_carry_actions(out)
-	for def in ScarTreeSystem.all_defs():
-		var can := ScarTreeSystem.can_buy(def.id)
-		var a := _action(&"buy_perk", KIND_META, {"perk": String(def.id)}, {"scars": ScarTreeSystem.price(def.id)},
-			bool(can["ok"]) and not suspended, WHY_RUN_SUSPENDED if suspended and bool(can["ok"]) else can["why"],
-			"ACTION_BUY_PERK")
-		a["preview"] = ScarTreeSystem.node_json(def)
-		out.append(a)
 
 
 ## M2: open_build, close_screen, build_machine (kazda definicja), dismantle (kazda Maszyna), place_victim (kazda
@@ -379,39 +363,6 @@ func _schematic_actions(out: Array[Dictionary]) -> void:
 	out.append(Run.schematics.mark_seen_action())  # schematics_mark_seen {} (+ ids w decide)
 
 
-## M5, miedzy zyciami: wybor opcji perka (Pact of the Flock – klasa pomocnika).
-## Jedna akcja na opcje; wybrana – disabled (chosen). Perk musi byc wyryty.
-func _perk_option_actions(out: Array[Dictionary]) -> void:
-	for def in ScarTreeSystem.all_defs():
-		var opts := perk_options(def)
-		if opts.is_empty():
-			continue
-		var owned := Meta.perks_owned.has(def.id)
-		var cur := str(Meta.perk_choices.get(String(def.id), ""))
-		for o in opts:
-			var why: StringName = &""
-			if not owned:
-				why = WHY_NO_CHOICE
-			elif cur == o:
-				why = WHY_CHOSEN
-			var a := _action(&"choose_perk_option", KIND_META, {"perk": String(def.id), "option": o}, {}, why == &"",
-				why, "ACTION_CHOOSE_PERK_OPTION")
-			a["preview"] = {"current": cur}
-			out.append(a)
-
-
-## Opcje wyboru perka: start_with_helper z class choice →
-## klasy pomocnika (M6, Pact of the Flock). Pusta = perk bez wyboru.
-static func perk_options(def: PerkDef) -> Array[String]:
-	var out: Array[String] = []
-	for e in def.effects:
-		if str(e.get("type", "")) == "start_with_helper" and str(e.get("class", "")) == String(HelperSystem.CLASS_CHOICE):
-			for c in HelperSystem.CLASSES:
-				out.append(String(c))
-			break
-	return out
-
-
 ## Powod akcji spoza listy: insert_crystal ma wlasny (occupied, no_crystal…), reszta "unlisted".
 func _unlisted_why(id: StringName, params: Dictionary) -> String:
 	if id != &"insert_crystal" or Run.machines == null:
@@ -451,35 +402,28 @@ func decide(action: Dictionary) -> Dictionary:
 			result = end_life(&"end_life_action")
 		&"debug_add_scars":
 			var n := int(listed["params"]["n"])
-			Meta.scars += n
-			EventBus.emit(&"scars_changed", {"delta": n, "scars": Meta.scars, "source": "debug"})
-			result = {"scars": Meta.scars}
+			var fresh := ShareTrackSystem.earn(n, "debug")
+			CharacterSystem.check_unlocks()
+			Save.save_meta()
+			result = {"scars": Meta.scars, "unlocks": fresh}
 		&"begin_life":
 			result = StartFlow.begin(params)
-		&"next_life", &"choose_character", &"back_to_characters", &"circle_seen", &"level_seen", \
-				&"continue_unlock", &"play_as":
+		&"next_life", &"choose_level", &"choose_character", &"back_to_levels", &"circle_seen", \
+				&"level_seen", &"continue_unlock", &"play_as":
 			result = StartFlow.decide(id, listed["params"])
-		&"open_scar_tree":
-			_tree_from_menu = main_menu_open
+		&"gamble_shares":
+			result = ShareGambleSystem.resolve(bool(listed["params"]["accept"]))
+		&"open_share_track":
+			ShareGambleSystem.leave()
+			_track_from_menu = main_menu_open
 			main_menu_open = false
-			between_screen = SCREEN_SCAR_TREE
-			EventBus.emit(&"screen_opened", {"id": String(SCREEN_SCAR_TREE), "machine": ""})
-			result = {"screen": String(SCREEN_SCAR_TREE)}
-		&"close_scar_tree":
-			between_screen = SCREEN_LIFE_SUMMARY if not last_summary.is_empty() and not _tree_from_menu else &""
-			EventBus.emit(&"screen_closed", {"id": String(SCREEN_SCAR_TREE)})
-			result = {"screen": String(between_screen)}
-			if _tree_from_menu:
-				_tree_from_menu = false
-				GameMenu.enter_main(&"scar_tree")
-				result["menu"] = String(MENU_MAIN)
-		&"buy_perk":
-			var perk := StringName(str(listed["params"]["perk"]))
-			var price := ScarTreeSystem.buy(perk)
-			result = {"perk": String(perk), "price": price, "scars": Meta.scars}
-		&"reset_tree":
-			result = ScarTreeSystem.reset()
-			result["scars"] = Meta.scars
+			between_screen = SCREEN_SHARE_TRACK
+			EventBus.emit(&"screen_opened", {"id": String(SCREEN_SHARE_TRACK), "machine": ""})
+			result = {"screen": String(SCREEN_SHARE_TRACK)}
+		&"close_share_track":
+			result = _close_share_track()
+		&"share_track_seen":
+			result = ShareTrackSystem.mark_seen()
 		&"open_build":
 			result = _open_screen(SCREEN_BUILD, str(params.get("machine", "")))
 		&"close_screen":
@@ -506,12 +450,6 @@ func decide(action: Dictionary) -> Dictionary:
 			result = {"bought": Run.schematics.bought.size()}
 		&"schematics_mark_seen":
 			result = Run.schematics.mark_seen(params.get("ids", null))
-		&"choose_perk_option":
-			var perk_id := str(listed["params"]["perk"])
-			Meta.perk_choices[perk_id] = str(listed["params"]["option"])
-			Save.save_meta()
-			EventBus.emit(&"perk_option_chosen", {"perk": perk_id, "option": Meta.perk_choices[perk_id]})
-			result = {"perk": perk_id, "option": Meta.perk_choices[perk_id]}
 		&"build_machine":
 			var m := Run.machines.build(StringName(str(listed["params"]["machine"])))
 			result = {"machine": m.id if m != null else -1}
@@ -649,12 +587,12 @@ func overlay() -> StringName:
 	return Run.years_sys.overlay() if Run.is_alive and Run.years_sys != null else &""
 
 
-## Stan dla botow i UI: {state, screen, overlay, run, meta, summary, scar_tree, actions} (API.md §4).
+## Stan dla botow i UI: {state, screen, overlay, run, meta, summary, share_track, actions} (API.md §4).
 func snapshot() -> Dictionary:
 	return {
 		"state": String(state), "screen": String(between_screen), "run": Run.snapshot(), "meta": Meta.to_dict(),
 		"overlay": String(overlay()),
-		"summary": last_summary.duplicate(true), "scar_tree": ScarTreeSystem.to_json(),
+		"summary": last_summary.duplicate(true), "share_track": ShareTrackSystem.to_json(),
 		"circle_rules": _circle_rules_json(),
 		"characters": CharacterSystem.to_json(), "start_flow": StartFlow.to_json(),
 		"levels": LevelSystem.to_json(),
@@ -693,7 +631,7 @@ func _settle() -> Dictionary:
 		"streak_max": Run.streak.max_reached if Run.streak != null else 0,
 		"survivors": Run.survivors.survivors_total if Run.survivors != null else 0,
 		"scales": String(Run.profile.scales_state()) if Run.profile != null else "even",
-		"perks": Meta.perks_owned.map(func(p: StringName) -> String: return String(p)),
+		"perks": Run.perks.map(func(p: StringName) -> String: return String(p)),
 	}
 	_settle_m4(summary)
 	if Run.schematics != null:
@@ -797,3 +735,17 @@ func _actions_json() -> Array:
 		d["why_disabled"] = String(d["why_disabled"])
 		out.append(d)
 	return out
+
+
+## Zamkniecie Kursu udzialow: z menu glownego -> z powrotem menu; po podsumowaniu zlecenia -> dalej, do wyboru Kregu
+## i poziomu (jak next_life); przed pierwszym zyciem -> "".
+func _close_share_track() -> Dictionary:
+	between_screen = &""
+	EventBus.emit(&"screen_closed", {"id": String(SCREEN_SHARE_TRACK)})
+	if _track_from_menu:
+		_track_from_menu = false
+		GameMenu.enter_main(SCREEN_SHARE_TRACK)
+		return {"screen": "", "menu": String(MENU_MAIN)}
+	if last_summary.is_empty():
+		return {"screen": ""}
+	return StartFlow.decide(&"next_life", {})

@@ -26,7 +26,7 @@ const VOLUME_BUSES := {
 const KEYS: Array[StringName] = [
 	&"reduce_motion", &"screen_shake", &"volume_master", &"volume_music", &"volume_sfx",
 	&"volume_clock", &"locale", &"fullscreen", &"scale_mode", &"window_size", &"vsync", &"debug_log",
-	&"content_warning_seen", &"intro_seen",
+	&"content_warning_seen",
 ]
 
 var path: String = PATH
@@ -52,9 +52,8 @@ var window_size: String = DEFAULT_WINDOW_SIZE
 var vsync: bool = true
 ## Dziennik zdarzen do user://logs/<seed>.jsonl w grze z ekranem (M0 §7.7).
 var debug_log: bool = false
-## M12: ostrzezenie o tresciach (raz na instalacje) i intro (raz) – przeplyw startu w scripts/main/main.gd.
+## M12: ostrzezenie o tresciach (raz na instalacje) – przeplyw startu w scripts/main/main.gd.
 var content_warning_seen: bool = false
-var intro_seen: bool = false
 
 
 func _init() -> void:
@@ -119,7 +118,6 @@ func reset() -> void:
 	vsync = true
 	debug_log = false
 	content_warning_seen = false
-	intro_seen = false
 
 
 ## Intencja UI: zmienia jedno ustawienie, stosuje i zapisuje od razu. Nieznany klucz = blad, false.

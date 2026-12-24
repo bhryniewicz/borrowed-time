@@ -1,7 +1,7 @@
 # LevelOrderReveal – pierwszy raz odblokowany druk zlecenia (LevelOrderForm): z pustego formularza robi się wypełniony.
 #   1. `with_lock` (poziom 2 i 3): kłódka drży, pałąk odskakuje, kłódka spada z druku,
 #   2. zdjęcie maluje się pędzlem (LevelPhotoPaint),
-#   3. pod koniec malowania maszyna wypisuje tytuł, opis i rekord (LevelTypewriter).
+#   3. pod koniec malowania maszyna wypisuje tytuł i opis (LevelTypewriter).
 # `skip()` – od razu gotowy druk. „Ogranicz ruch” – samo przenikanie. Tylko wygląd.
 class_name LevelOrderReveal
 extends Node

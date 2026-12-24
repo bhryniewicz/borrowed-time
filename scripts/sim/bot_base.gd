@@ -24,6 +24,8 @@ var allow_reels: bool = false
 ## – te same wyniki co bez pamieci, ok. 10x szybsze kroki bota. Ustaw false, gdy kod zmienia Run/Meta wprost
 ## (bez zdarzenia) miedzy krokami bota w tym samym ticku.
 var cache_reads: bool = true
+## Oferta „postaw premie” na raporcie: false = bot zawsze odmawia, true = zawsze stawia (runner: --gamble).
+var gamble: bool = false
 var _cache_key: Array = []
 var _cache_actions: Array[Dictionary] = []
 var _cache_state: Dictionary = {}
@@ -79,17 +81,16 @@ func _check_cache() -> void:
 		_cache_state = {}
 
 
-## Runner wola po life_settled. Zwraca id kupionych perkow (summary.perks_bought); domyslnie nic nie kupuje.
-func on_life_settled(_summary: Dictionary) -> Array:
-	return []
-
-
-## Miedzy zyciami (runner: po life_settled i przed begin_life): plansze odblokowania postaci i Kregow.
+## Miedzy zyciami (runner: po life_settled i przed begin_life): plansze odblokowania postaci i Kregow,
+## potem oferta „postaw premie” (wg `gamble`).
 func between_step() -> void:
 	var guard := 0
 	while not legal_of(&"continue_unlock").is_empty() and guard < DB.all(&"characters").size() + DB.circle_count():
 		decide(legal_of(&"continue_unlock")[0])
 		guard += 1
+	for a in legal_of(ShareGambleSystem.ACTION):
+		if bool(a["params"]["accept"]) == gamble:
+			decide(a)
 
 
 ## M9: wybor Kajdan – pierwsza karta z oferty (runner wola PIERWSZY po advance: nakladka pauzuje gre i blokuje akcje).

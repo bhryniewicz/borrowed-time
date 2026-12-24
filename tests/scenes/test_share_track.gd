@@ -139,7 +139,7 @@ func test_keys_walk_notes_and_cancel_goes_back() -> void:
 func test_beyond_last_threshold() -> void:
 	assert_null(_open(9999, 9999).find_child("Number", true, false), "druk na cały ekran nie pokazuje liczby udziałów")
 	var s := _open(9999, 9999, "b")
-	assert_eq(s.note(27).state, ShareTrackNote.State.DONE)
+	assert_eq(s.note(s._items.size() - 1).state, ShareTrackNote.State.DONE)
 	assert_eq((s.find_child("ToNext", true, false) as Label).text, tr("UI_SHARES_ALL"))
 	assert_eq((s.find_child("Number", true, false) as Label).text, "9 999")
 

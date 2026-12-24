@@ -5,7 +5,7 @@
 const q = new URLSearchParams(location.search);
 try {
   await document.fonts.load('80px Doc');
-  window.api = await (await import(`./${q.get('kind') === 'burst' ? 'burst' : 'props'}.js`)).make(q.get('kind'), q.get('stamp'));
+  window.api = await (await import(`./${['burst', 'stamp'].includes(q.get('kind')) ? q.get('kind') : 'props'}.js`)).make(q.get('kind'), q.get('stamp'));
   window.ready = true;
 } catch (e) { window.failed = String(e && e.stack || e); }
 </script>

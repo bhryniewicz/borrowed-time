@@ -28,6 +28,9 @@ var run_seed: int = 0
 var life_index: int = 0
 var is_alive: bool = false
 var character: StringName = Meta.DEFAULT_CHARACTER
+## Perki TEGO zycia (data/perks/ – pula przyszlych perkow w biegu; miedzy zyciami nic nie zostaje). Na razie tylko
+## z opts startu (testy, symulacja) – wybor perka w biegu jest jeszcze makieta.
+var perks: Array[StringName] = []
 var circle: int = 1
 ## Poziom trudnosci Kregu (1–3, LevelSystem) i jego mnoznik tempa piasku (Hourglass.rate).
 var level: int = 1
@@ -102,6 +105,9 @@ func start(opts: Dictionary = {}) -> void:
 	screens = []
 	run_seed = int(opts.get("seed", 0))
 	life_index = int(opts.get("life_index", Meta.lives_played + 1))
+	perks = []
+	for p: Variant in opts.get("perks", []):
+		perks.append(StringName(str(p)))
 	character = StringName(str(opts.get("character", Meta.DEFAULT_CHARACTER)))
 	circle = clampi(int(opts.get("circle", 1)), 1, maxi(1, DB.circle_count()))
 	level = clampi(int(opts.get("level", 1)), 1, maxi(1, LevelSystem.level_count()))
@@ -318,6 +324,7 @@ func snapshot() -> Dictionary:
 		"life": life_index,
 		"is_alive": is_alive,
 		"character": String(character),
+		"perks": perks.map(func(p: StringName) -> String: return String(p)),
 		"circle": circle,
 		"level": level,
 		"level_sand_mult": level_sand_mult,

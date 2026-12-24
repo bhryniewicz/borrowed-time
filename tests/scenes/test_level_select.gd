@@ -121,12 +121,13 @@ func test_locked_order_shows_only_blank_form() -> void:
 	assert_not_null(f.blank_photo)
 	for l: Label in f.find_children("*", "Label", true, false):
 		assert_false(l.text in [tr("UI_LEVEL_4_2_NAME"), tr("UI_LEVEL_4_2_DESC")])
-		assert_ne(l.text, tr("UI_LEVEL_BEST"), "zablokowany druk bez rekordu")
-	assert_eq(s.form(1).texts[2].text, "—")
+	assert_null(f.find_child("Firm", true, false), "zablokowany druk bez stopki")
+	assert_eq(s.form(1).texts.size(), 2, "nazwa i opis – bez rekordu")
+	assert_null(s.form(1).find_child("Firm", true, false))
 	assert_null(s.form(1).blank_photo)
 
 
-## Wszystkie nazwy (jeden wiersz), opisy (dwa wiersze) i etykieta rekordu mieszczą się na druku, EN i PL.
+## Wszystkie nazwy (jeden wiersz), opisy (dwa wiersze) i nazwa firmy w stopce mieszczą się na druku, EN i PL.
 func test_texts_fit() -> void:
 	var was := TranslationServer.get_locale()
 	for loc: String in ["en", "pl"]:
@@ -141,10 +142,7 @@ func test_texts_fit() -> void:
 				assert_lte(f.texts[0].get_combined_minimum_size().x, LevelOrderForm.W, what)
 				assert_lte(f.texts[1].get_line_count(), 2, what)
 				assert_lte(f.texts[1].get_line_count() * f.texts[1].get_line_height() + f.texts[1].position.y,
-					LevelOrderForm.FOOT_Y - 24.0, what)
-				for l: Label in f.find_children("*", "Label", true, false):
-					if l.text == tr("UI_LEVEL_BEST") or l == f.texts[2]:
-						assert_lt(l.position.x + l.get_combined_minimum_size().x, LevelOrderForm.STAMP.position.x, what)
+					LevelOrderForm.STAMP.position.y, what)
 				f.free()
 	TranslationServer.set_locale(was)
 

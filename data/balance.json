@@ -103,7 +103,7 @@
     "bonus_model": "additive"
   },
   "survivors": {
-    "_note": "M6 · mechaniki/06 · Ocaleni tylko z automatu (reels, decyzja autora 22.12.2026 – bez karty przy Maszynie i Progu), P3 (Alembik 3:00, kotły 1 + 150/300, tabela data/alembic_table.json, Dusze ×3 wyceny z chwili ocalenia). ROBOCZE (D83, KOLEJKA M6): wynik Alembiku losowany na końcu sączenia. Blizna z Onyksu/Opalu – life.scar_sources (D6b 50%) · M10 CRUCIBLE (stat crystal_find_mult, baza 1): każdy stopień ponad 1 przesuwa crystal_find_shift_pts pkt wagi z souls_x3 po równo na crystal_find_targets (tylko tabele z souls_x3 – zwykli; ROBOCZE, perki/02 §2.2)",
+    "_note": "M6 · mechaniki/06 · Ocaleni tylko z automatu (reels, decyzja autora 22.12.2026 – bez karty przy Maszynie i Progu), P3 (Alembik 3:00, kotły 1 + 150/300, tabela data/alembic_table.json – zawsze kryształ, nigdy Dusze, decyzja autora 24.12.2026; alembic_souls_mult tylko dla gotowego kotła ze starego zapisu). ROBOCZE (D83, KOLEJKA M6): wynik Alembiku losowany na końcu sączenia. Blizna z Onyksu/Opalu – life.scar_sources (D6b 50%) · M10 CRUCIBLE (stat crystal_find_mult, baza 1): każdy stopień ponad 1 przesuwa crystal_find_shift_pts pkt wagi z souls_x3 po równo na crystal_find_targets (tylko tabele z souls_x3 – od 24.12.2026 żadna, stat bez skutku do decyzji autora; ROBOCZE, perki/02 §2.2)",
     "alembic_time_s": 180,
     "alembic_cauldrons_start": 1,
     "alembic_cauldron_costs": [
@@ -115,7 +115,7 @@
     "crystal_find_targets": ["quartz", "garnet"]
   },
   "helpers": {
-    "_note": "M6 · mechaniki/07 · P5 (miejsca 2 – stat helper_slots_start), P4 (rekrutacja 0:15 × recruit_cost_mult), P6 (fetch_s 0 – D205, D224 (Q50, decyzja autora 14.11): pomocnik stoi przy swojej Maszynie, ofiara wchodzi od razu po końcu pracy; było 2 s / helper_speed_mult – dziś dźwignia techniczna tylko przy fetch_s > 0 z --override; szybkość pomocnika w zawartości = stat helper_machine_speed_mult (D224); utrzymanie co 30 s: Kat 5 Krwi, Spowiednik piasek), D16 + D91 (±10 pkt w Próbie: Spowiednik +, Kat −; trial_points 10 – A/B 10 vs 15 u Analityka, Q-118), Kat +15% Krwi do sumy premii w swojej Maszynie (obie rodziny, także ofiary gracza – ROBOCZE kamień §14), +10 pkt Trofeum w Próbie. Najem na Ladzie usunięty 21.12.2026 (Kat i Spowiednik tylko z Ocalonego). ROBOCZE (zatwierdzona rekomendacja Reżysera, D83 – KOLEJKA M6): confessor_upkeep_sand_s 3, unpaid_blocks_work true (Kat bez Krwi stoi z UNPAID, premie nie działają), auto_assign_single true (jedna pasująca wolna Maszyna → przypisanie), flock_class_by_family (Pact of the Flock bez wyboru: klasa wg rodziny Maszyny startowej)",
+    "_note": "M6 · mechaniki/07 · P5 (miejsca 2 – stat helper_slots_start), P4 (rekrutacja 0:15 × recruit_cost_mult), P6 (fetch_s 0 – D205, D224 (Q50, decyzja autora 14.11): pomocnik stoi przy swojej Maszynie, ofiara wchodzi od razu po końcu pracy; było 2 s / helper_speed_mult – dziś dźwignia techniczna tylko przy fetch_s > 0 z --override; szybkość pomocnika w zawartości = stat helper_machine_speed_mult (D224); utrzymanie co 30 s: Kat 5 Krwi, Spowiednik piasek), D16 + D91 (±10 pkt w Próbie: Spowiednik +, Kat −; trial_points 10 – A/B 10 vs 15 u Analityka, Q-118), Kat +15% Krwi do sumy premii w swojej Maszynie (obie rodziny, także ofiary gracza – ROBOCZE kamień §14), +10 pkt Trofeum w Próbie. Najem na Ladzie usunięty 21.12.2026 (Kat i Spowiednik tylko z Ocalonego). ROBOCZE (zatwierdzona rekomendacja Reżysera, D83 – KOLEJKA M6): confessor_upkeep_sand_s 3, unpaid_blocks_work true (Kat bez Krwi stoi z UNPAID, premie nie działają), auto_assign_single true (jedna pasująca wolna Maszyna → przypisanie)",
     "slots_start": 2,
     "slots_block": false,
     "require_free_machine": true,
@@ -129,12 +129,7 @@
     "trial_points": 10,
     "executioner_blood_mult": 1.15,
     "unpaid_blocks_work": true,
-    "auto_assign_single": true,
-    "flock_class_by_family": {
-      "verdict": "executioner",
-      "penance": "confessor",
-      "trial": "confessor"
-    }
+    "auto_assign_single": true
   },
   "counter": {
     "_note": "Sklep (CounterSystem) – decyzja autora 21.12.2026: towary z data/counter_items.json (Godzina na kredyt od 22.12.2026 osobno – sekcja credit) (ścieżki do tej sekcji – --override działa). ROBOCZE: Upust 10% Krwi min 25 +20 pp/zakup, +0:15; Kwarc 75 Krwi, oferta 2 co 300 s czasu życia (stoi w pauzie); +1 SLOT 120 × 1,5^n Krwi do floor.max_slots; Puszczanie Krwi 200 × 1,8^n, max 5, sand_rate_mult × 0,97 na poziom; Fiolka Godziny 100 × 1,5^n Krwi, +0:30, max 6",
@@ -218,7 +213,10 @@
     "onyx_backfire_s": 10,
     "onyx_penance_repeat": 0.25,
     "onyx_trial_rolls": 2,
-    "opal_verdict_souls": 1
+    "opal_verdict_souls": 1,
+    "_note_amethyst": "Ametyst (5. kryształ, decyzja autora 24.12.2026) – we wszystkich rodzinach: większy łup za dłuższą pracę; działanie i liczby ROBOCZE do projektu kryształów od nowa",
+    "amethyst_loot_pct": 1.0,
+    "amethyst_cycle": 1.5
   },
   "schematics": {
     "_note": "M5 · mechaniki/09. Decyzje autora 21.12.2026: zakup, Stół kreślarski, cele schematów i oferta demona usunięte z logiki; na start życia schematy wszystkich Maszyn tier I, tier II–III tylko z bonusu automatu (reels.bonus, nagroda schematic). goal_* – MARTWE (logika ich nie czyta): zostają, bo wskazują je data/schematics/*.tres (pole goal) i opis perka torn_corner (desc_args) – do sprzątnięcia przez Projektanta perków. Usunięte: offer_*, reroll_*, cost.<profil> (ceny odblokowania).",
@@ -233,8 +231,15 @@
     "style_min_share": 0.1,
     "style_cards_max": 2
   },
+  "share_gamble": {
+    "_note": "24.12.2026, decyzja autora: „postaw premię” na raporcie – losowe wydarzenie, zawsze cała premia Udziałów, uczciwy rzut. offer_chance_* – szansa pojawienia się oferty po ukończonym / przegranym zleceniu · ROBOCZE; win_chance, win_mult – decyzja autora",
+    "offer_chance_finished": 0.35,
+    "offer_chance_lost": 0.15,
+    "win_chance": 0.5,
+    "win_mult": 2
+  },
   "life": {
-    "_note": "M3 · mechaniki/00 §10 · D6 (Lata usunięte 22.12.2026). Wzór Blizn dobiera Analityk po M3 – wszystko ROBOCZE. scars = floor(minuty × scars_per_minute) + Σ first_bonuses + Blizny znalezione. first_bonuses: premia, gdy pola summary mieszczą się w zakresach when {pole: [min|null, max|null]}. scar_sources (Blizny w trakcie życia): M6 – Alembik Onyks/Opal z szansą 0.5 (D6, D6b · ROBOCZE); M7 – spalenie Trofeum Szczególnego (5 rodzajów z from_special; NIE Klepsydra Naznaczonego – P-049, D83) z szansą 0.5 (D6b · ROBOCZE); wpis {id, amount, event, where?, nth?, chance?}; --override pola elementu: life.scar_sources.<id albo indeks>.chance (Q-139 d). death_lines = liczba kwestii DEMON_DEATH_n (strumień flavor)",
+    "_note": "M3 · mechaniki/00 §10 · D6 (Lata usunięte 22.12.2026). Wzór Blizn dobiera Analityk po M3 – wszystko ROBOCZE. scars = floor(minuty × scars_per_minute) + Σ first_bonuses + Blizny znalezione. first_bonuses: premia, gdy pola summary mieszczą się w zakresach when {pole: [min|null, max|null]}. finished (24.12.2026, autor: za ukończone zlecenie dużo więcej Udziałów) 15 – ROBOCZE, kwota do wyboru. scar_sources (Blizny w trakcie życia): M6 – Alembik Onyks/Opal z szansą 0.5 (D6, D6b · ROBOCZE); M7 – spalenie Trofeum Szczególnego (5 rodzajów z from_special; NIE Klepsydra Naznaczonego – P-049, D83) z szansą 0.5 (D6b · ROBOCZE); wpis {id, amount, event, where?, nth?, chance?}; --override pola elementu: life.scar_sources.<id albo indeks>.chance (Q-139 d). death_lines = liczba kwestii DEMON_DEATH_n (strumień flavor)",
     "scars_per_minute": 1.0,
     "first_bonuses": [
       {
@@ -262,6 +267,17 @@
             null
           ]
         }
+      },
+      {
+        "id": "finished",
+        "scars": 15,
+        "label_key": "SCARS_BONUS_FINISHED",
+        "when": {
+          "finished": [
+            1,
+            null
+          ]
+        }
       }
     ],
     "scar_sources": [
@@ -286,12 +302,6 @@
     ],
     "death_lines": 5
   },
-  "scar_tree": {
-    "_note": "M3 · B3 (cena +1 za wyryty perk, reset darmowy z pełnym zwrotem). 22.12.2026: każdy wyryty Pakt działa zawsze (ekran wyboru Paktu usunięty). ROBOCZE: price_step_per_perk 1",
-    "_note_z25": "Z25 (D226, autor 14.11.2026): cena perka = round((base_cost + n × price_step_per_perk) × price_growth^n), n = wyryte perki; price_growth 1.03 (całe drzewo ≈ 2 725 Blizn, ok. 30 dobrych żyć – D6 przestaje obowiązywać) · ROBOCZE do M13",
-    "price_step_per_perk": 1,
-    "price_growth": 1.03
-  },
   "characters": {
     "_note": "M11 · H2–H4, D22, D22b · mechaniki/12 §2.1–2.2. Liczby plusów/minusów (efekty w data/characters/*.tres to ścieżki tutaj – --override działa) i progi odblokowania. ROBOCZE: Rzeźnik/Pokutnik ×0,85/×1,15 tylko budowa sztuk Maszyn (nie schematy); Hazardzista +5 pkt szansy Ocalonego (pkt, nie mnożnik), tempo ×1,05 (przyspiesza – kierunek bezpieczny D151); Zegarmistrz: utrzymanie jego Kata × clockmaker_upkeep_mult 3,0 (stat helper_upkeep_mult_executioner; 5 → 15 Krwi co 30 s – P-073 A, D83); nawróceni = zrekrutowani Ocaleni (helper_recruited, z Różańcem; najem nie liczy); 25 Lat = w jednym życiu (Meta.best_years = years_peak). balance_target_pct – cel H4 (Analityk)",
     "butcher_verdict_cost": 0.85,
@@ -301,10 +311,7 @@
     "gambler_survivor_pts": 5,
     "gambler_sand_rate": 1.05,
     "clockmaker_upkeep_mult": 3.0,
-    "_note_unlock": "Decyzja autora 21.12.2026: postać odblokowuje rozegranie prev_character_lives żyć poprzednią postacią z kolejności (warunki w data/characters/*.tres: lives_as) · ROBOCZE",
-    "unlock": {
-      "prev_character_lives": 1
-    },
+    "_note_unlock": "24.12.2026: postacie odblokowuje kurs udziałów – progi w data/share_track.json (warunek kind shares)",
     "balance_target_pct": 0.1
   },
   "save": {
@@ -351,10 +358,6 @@
       "victim_died": {"shake_px": 1, "hit_stop": true},
       "machine_backfired": {"shake_px": 2, "hit_stop": true}
     },
-    "blip_chars_per_s": 33,
-    "_note_blip": "tempo pisania i dźwięku liter w intro (dawniej tutorial.blip_chars_per_s) · ROBOCZE",
-    "_note_z04": "Z04 (D209, Q-270): perk_hold_s 0.6 – przytrzymanie kupuje perk w Drzewie Blizn (krótki klik nic nie kupuje); czyta scripts/ui/scar_tree_screen.gd, logika nie · ROBOCZE",
-    "perk_hold_s": 0.6,
     "_note_helpers_v5": "Pomocnicy v5 (19.11, paczka borrowed-time-pomocnicy-v5 §3): pojedyncze klatki ruszane w kodzie HelperView. helper_bob_px 1 (bujanie w chodzie co walk_step_s), helper_breath_y 0.02 / helper_breath_s 1.6 (oddech scale.y, pivot przy stopach), helper_spare_flash 0.4 / helper_spare_s 0.4 (błysk grace Spowiednika), helper_execute_px 4 / helper_execute_s 0.2 / helper_execute_flash 0.35 (pchnięcie w stronę Maszyny + błysk alarm, krew ograniczona bone-shade); uderzenie = połowa czasu efektu · ROBOCZE",
     "helper_bob_px": 1,
     "helper_breath_y": 0.02,

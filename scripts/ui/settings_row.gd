@@ -3,7 +3,7 @@
 # `bone` i bordowa kreska jak w menu głównym (MenuItemButton / MenuTextButton).
 #   TOGGLE – dwa słowa WŁ. / WYŁ. (`values` = [włączone, wyłączone]); wybrane ma bordowy pikselowy romb,
 #   CHOICE – ‹ wartość › (w kółko),
-#   SLIDER – cienka linia z podziałką co `STEP` i romb na wartości, obok procent; przeciąganie albo ← / →.
+#   SLIDER – kuta listwa z nacięciami co `STEP` i uchwytem (SettingsSlider), obok procent; przeciąganie albo ← / →.
 # ← / → zmienia wartość, Enter / A i klik – przełącza albo bierze następną. Wiersz tylko zgłasza wybór (`picked`);
 # zapis robi ekran.
 class_name SettingsRow
@@ -26,7 +26,7 @@ const TRACK_W := 340.0
 const TRACK_PAD := 12.0
 const STEP := 0.1
 const ARROW_HIT := 72.0  # pole kliknięcia strzałki
-const DIAMOND := 5  # połowa rombu w „pikselach” po UNIT px
+const DIAMOND := 3  # połowa rombu w „pikselach” po UNIT px
 const UNIT := 3.0
 
 var kind := Kind.TOGGLE
@@ -202,19 +202,19 @@ func _draw_choice() -> void:
 
 
 func _draw_slider() -> void:
-	var y := MID_Y
 	var x0 := track_x(0.0)
 	var at := roundf(track_x(float(value)))
-	draw_rect(Rect2(x0 - 1, y - 2, TRACK_W + 2, 5), Pal.VOID)
-	draw_rect(Rect2(x0, y - 1, TRACK_W, 3), Pal.ASH_LIGHT)
-	for i in roundi(1.0 / STEP) + 1:
-		var x := roundf(track_x(i * STEP))
-		var tick := Rect2(x - 1, y - 7, 3, 15)
-		draw_rect(tick.grow(1), Pal.VOID)
-		draw_rect(tick, Pal.FLESH if x <= at else Pal.ASH_LIGHT)
-	draw_rect(Rect2(x0, y - 1, at - x0, 3), Pal.FLESH.lerp(Pal.BONE, _heat))
-	_diamond(Vector2(at, y), Pal.BLOOD, true)
-	_value("%d%%" % roundi(float(value) * 100.0), Rect2(ZONE_X, 0, W - ZONE_X - TRACK_PAD, y * 2.0), _ink_color(), 1)
+	SettingsSlider.draw_track(self, x0, x0 + TRACK_W, MID_Y, at, roundi(1.0 / STEP), _heat)
+	SettingsSlider.draw_knob(self, Vector2(at, MID_Y), knob_state())
+	_value("%d%%" % roundi(float(value) * 100.0), Rect2(ZONE_X, 0, W - ZONE_X - TRACK_PAD, MID_Y * 2.0), _ink_color(), 1)
+
+
+func knob_state() -> SettingsSlider.State:
+	if _drag:
+		return SettingsSlider.State.GRAB
+	if not _hovered():
+		return SettingsSlider.State.IDLE
+	return SettingsSlider.State.FOCUS if by_keys and preview_state != &"hover" else SettingsSlider.State.HOVER
 
 
 ## Napis kontrolki: `align` -1 do lewej, 0 na środku, 1 do prawej.
@@ -224,9 +224,9 @@ func _value(s: String, r: Rect2, col: Color, align: int) -> void:
 	_line(silk(), VALUE_PX, 0.62, s.to_upper(), Rect2(x, r.position.y, w, r.size.y), col, 0, TEXT_SHADOW)
 
 
-## Romb ze schodków UNIT px z obrysem `void`; `big` – znacznik suwaka.
-func _diamond(c: Vector2, col: Color, big := false) -> void:
-	var n := DIAMOND if big else DIAMOND - 2
+## Romb ze schodków UNIT px z obrysem `void` (wybrane słowo przełącznika).
+func _diamond(c: Vector2, col: Color) -> void:
+	var n := DIAMOND
 	var at := (c - Vector2.ONE * UNIT * 0.5).round()
 	for grow: float in [UNIT, 0.0]:
 		for i in range(-n, n + 1):

@@ -1,8 +1,8 @@
 // RZEŹNIK: tasak wpada z prawej góry i jednym ruchem tnie starą ilustrację po skosie (HIT = koniec cięcia). Płat rozchyla
 // się jak mięso – grube, mokre brzegi, ścięgna, krew – i odsłania nową. Krew to krople i strugi, bez kresek prędkości.
 import * as THREE from 'three';
-import { PAL, rng, fbm, mapTex, envFrom } from '../transitions/common.js';
-import { surfaces, smooth, outCubic, inOut } from '../transitions/office.js';
+import { PAL, rng, fbm, mapTex, envFrom } from './kit.js';
+import { surfaces, smooth, outCubic, inOut } from './kit.js';
 import { rig, V, CAM_Z, fly, axis, swarm, span, lerp } from './aparat.js';
 
 const CUT0 = 7, HIT = 16;                                  // ostrze wchodzi w kadr, wychodzi z niego

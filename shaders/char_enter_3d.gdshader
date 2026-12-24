@@ -34,6 +34,24 @@ vec3 column(int id, int k, float s) {
 	return k == 0 ? a.xyz : (k == 1 ? vec3(a.w, b.xy) : vec3(b.zw, c.x));
 }
 
+// Stara ilustracja w miejscu `p` widziana przez kawałek `id`, rozmyta ruchem z czasu migawki.
+vec3 old_at(int id, vec2 p) {
+	if (id == 0 || id >= 255) {
+		return texture(old_tex, p).rgb;
+	}
+	vec3 o = vec3(0.0);
+	for (int i = 0; i < BLUR; i++) {
+		float s = (float(i) + 0.5) / float(BLUR);
+		vec3 q = mat3(column(id, 0, s), column(id, 1, s), column(id, 2, s)) * vec3(p, 1.0);
+		o += texture(old_tex, clamp(q.xy / q.z, 0.0, 1.0)).rgb;
+	}
+	return o / float(BLUR);
+}
+
+int id_at(ivec2 t) {
+	return int(texelFetch(mask, t, 0).g * 255.0 + 0.5);
+}
+
 void fragment() {
 	vec2 p = (UV - 0.5) * cover + 0.5 - shake;
 	vec2 at = cell(p);
@@ -41,17 +59,20 @@ void fragment() {
 	vec3 c = texture(sheet, at).rgb;
 	c += texture(new_tex, (p - 0.5) / zoom + 0.5).rgb * m.b;
 	if (m.r > 0.002) {
-		int id = int(texelFetch(mask, ivec2(at * vec2(textureSize(mask, 0))), 0).g * 255.0 + 0.5);
-		vec3 o = vec3(0.0);
-		if (id == 0 || id >= 255) {
-			o = texture(old_tex, p).rgb;
-		} else {
-			for (int i = 0; i < BLUR; i++) {
-				float s = (float(i) + 0.5) / float(BLUR);
-				vec3 q = mat3(column(id, 0, s), column(id, 1, s), column(id, 2, s)) * vec3(p, 1.0);
-				o += texture(old_tex, clamp(q.xy / q.z, 0.0, 1.0)).rgb;
-			}
-			o /= float(BLUR);
+		// numeru kawałka nie wolno uśredniać – na styku dwóch kawałków miesza się ich obrazy (brzeg bez ząbków)
+		vec2 g = at * vec2(textureSize(mask, 0)) - 0.5;
+		ivec2 t = ivec2(floor(g));
+		vec2 w = smoothstep(vec2(0.0), vec2(1.0), fract(g));
+		int a = id_at(t);
+		int b = id_at(t + ivec2(1, 0));
+		int d = id_at(t + ivec2(0, 1));
+		int e = id_at(t + ivec2(1, 1));
+		vec3 o = old_at(a, p);
+		if (a != b || a != d || a != e) {
+			vec3 ob = b == a ? o : old_at(b, p);
+			vec3 od = d == a ? o : (d == b ? ob : old_at(d, p));
+			vec3 oe = e == b ? ob : (e == d ? od : old_at(e, p));
+			o = mix(mix(o, ob, w.x), mix(od, oe, w.x), w.y);
 		}
 		c += o * m.r;
 	}

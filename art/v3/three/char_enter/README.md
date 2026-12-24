@@ -16,6 +16,7 @@ Ilustracji NIE ma w klatkach: maska mówi, gdzie widać starą i nową, a macier
 3. `python3 pack.py DIR` → `assets/anim/char_enter_3d/`, potem `godot --headless --import`.
    Import: taśma stratna 0,9; `_mask` i `_path` bezstratne z `fix_alpha_border=false` (to dane, nie obraz).
 
-`aparat.js` – kamera, światła, maski, pękanie, lot odłamków. Wspólne materiały z `../transitions/`.
+`aparat.js` – kamera, światła, maski, pękanie, lot odłamków. `kit.js` – szum, materiały, próbkowanie
+(własna kopia z przejść ekranów). 
 `HIT` w skrypcie = `hit_frame` we wpisach `char_enter_3d_*` w `data/assets.json`. W grze: `scripts/ui/char_enter_3d.gd`,
 sonda `tests/scenes/char_enter_3d_probe.tscn`.

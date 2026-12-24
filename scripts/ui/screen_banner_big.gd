@@ -15,7 +15,7 @@ extends ScreenBanner
 
 enum Mode { IDLE, IN, OUT, HIDDEN, SWAP }
 
-const SC := 3.0  # całkowita krotność grafiki
+const SC := 3.0  # całkowita krotność grafiki (pełny sztandar; mniejszy – pole `sc`)
 const BIG_TOP := 34  # góra pliku; tkanina zaczyna się 15 px niżej
 const BIG_FONT := 100
 const BIG_FONT_MIN := 72
@@ -48,6 +48,8 @@ const DROP_STEP := 0.02
 const DROP_DX := 64.0
 const SWAP_RIPPLE := 10.0
 
+## Krotność grafiki tego sztandaru (całkowita); napis, odstępy i cienie idą za nią. Ustawiać przed `set_title`.
+var sc := SC
 var _mode := Mode.IDLE
 var _at := 0.0
 var _from := 1.0  # ile tkaniny było widać, gdy ruszyło zejście (przerwane wejście)
@@ -141,9 +143,9 @@ func _relayout() -> void:
 		return
 	var font := title_font()
 	var text := _label.text
-	var room := (_mid.get_width() * SC if _mid != null else INF) - BIG_PAD_L - BIG_PAD_R
-	_fs = BIG_FONT
-	while _fs > BIG_FONT_MIN and _width(font, text) > room:
+	var room := (_mid.get_width() * sc if _mid != null else INF) - (BIG_PAD_L + BIG_PAD_R) * _k()
+	_fs = roundi(BIG_FONT * _k())
+	while _fs > BIG_FONT_MIN * _k() and _width(font, text) > room:
 		_fs -= 2
 	_chars.clear()
 	_char_x.clear()
@@ -152,14 +154,19 @@ func _relayout() -> void:
 		var w := _width(font, text[i])
 		_chars.append(text[i])
 		_char_w.append(w)
-		_char_x.append(BIG_PAD_L + _width(font, text.left(i + 1)) - w)  # z kerningiem
-	_mid_w = ceili(maxf(MIN_CLOTH, _width(font, text) + BIG_PAD_L + BIG_PAD_R) / SC)
+		_char_x.append(BIG_PAD_L * _k() + _width(font, text.left(i + 1)) - w)  # z kerningiem
+	_mid_w = ceili(maxf(MIN_CLOTH * _k(), _width(font, text) + (BIG_PAD_L + BIG_PAD_R) * _k()) / sc)
 	if _mid != null:
 		_mid_w = mini(_mid_w, _mid.get_width())
 	_base_y = roundf((_big_h() + CAP_H * _fs) * 0.5)
-	size = Vector2(_len() * SC, _big_h() + CLOTH_SHADOW.y)
+	size = Vector2(_len() * sc, _big_h() + CLOTH_SHADOW.y * _k())
 	custom_minimum_size = size
 	queue_redraw()
+
+
+## Skala względem pełnego sztandaru.
+func _k() -> float:
+	return sc / SC
 
 
 func _width(font: Font, t: String) -> float:
@@ -167,7 +174,7 @@ func _width(font: Font, t: String) -> float:
 
 
 func _big_h() -> float:
-	return (_mid.get_height() if _mid != null else 57) * SC
+	return (_mid.get_height() if _mid != null else 57) * sc
 
 
 ## Długość całego sztandaru (px grafiki).
@@ -217,15 +224,15 @@ func _shift(gx: float) -> Vector2:
 	var cloth := _cloth_w()
 	if gx > cloth:  # spoczynek: czubek lekko wiewa
 		var tip := (gx - cloth) / float(_len() - cloth)
-		out.y = sin(float(_phase) * 0.9 - (gx - cloth) * 0.12) * SC * 1.3 * tip * tip
+		out.y = sin(float(_phase) * 0.9 - (gx - cloth) * 0.12) * sc * 1.3 * tip * tip
 	if busy():
 		out += _drag(clampf(gx / float(_len()), 0.0, 1.0))
-	return Vector2(roundf(out.x), roundf(out.y / SC) * SC)
+	return Vector2(roundf(out.x), roundf(out.y / sc) * sc)
 
 
 ## Wjazd / wyjazd kolumny na `k` (0 – lewa krawędź, 1 – czubek): przeciągnięcie i gasnąca fala materiału.
 func _drag(k: float) -> Vector2:
-	var out := Vector2(-(1.0 - _shown()) * (_len() * SC + 20.0), 0.0)
+	var out := Vector2(-(1.0 - _shown()) * (_len() * sc + 20.0), 0.0)
 	if _mode == Mode.IN:
 		var left := 1.0 - _at / IN_S
 		out.x += STRETCH * k * sin(PI * clampf((_at - SLIDE_S * 0.6) / 0.24, 0.0, 1.0))
@@ -265,7 +272,7 @@ func _draw() -> void:
 	if _mode == Mode.HIDDEN:
 		return
 	for pass_i in 2:  # 0 – cień na ścianie, 1 – tkanina
-		var off := CLOTH_SHADOW if pass_i == 0 else Vector2.ZERO
+		var off := CLOTH_SHADOW * _k() if pass_i == 0 else Vector2.ZERO
 		var col := Color(Pal.INK, SHADOW_A) if pass_i == 0 else Color.WHITE
 		_strips(_mid, 0, _cloth_w(), off, col)
 		_strips(_tail, _cloth_w(), _len(), off, col)
@@ -280,7 +287,7 @@ func _seam() -> void:
 	for j in SEAM:
 		var x := _cloth_w() - 1 - j
 		var s0 := _shift(x)
-		var dst := Rect2(Vector2(x * SC, 0) + s0, Vector2(SC + _shift(x + 1).x - s0.x, _big_h()))
+		var dst := Rect2(Vector2(x * sc, 0) + s0, Vector2(sc + _shift(x + 1).x - s0.x, _big_h()))
 		draw_texture_rect_region(_tail, dst, Rect2(j, 0, 1, _tail.get_height()),
 			Color(Color.WHITE, 1.0 - float(j) / SEAM))
 
@@ -290,7 +297,7 @@ func _strips(tex: Texture2D, a: int, b: int, off: Vector2, col: Color) -> void:
 	for x in range(a, b, STRIP):
 		var w := mini(STRIP, b - x)
 		var s0 := _shift(x)
-		var dst := Rect2(Vector2(x * SC, 0) + s0 + off, Vector2(w * SC + _shift(x + w).x - s0.x, _big_h()))
+		var dst := Rect2(Vector2(x * sc, 0) + s0 + off, Vector2(w * sc + _shift(x + w).x - s0.x, _big_h()))
 		if tex != null:
 			draw_texture_rect_region(tex, dst, Rect2(x - a, 0, w, tex.get_height()), col)
 		else:
@@ -303,13 +310,13 @@ func _draw_text() -> void:
 		var fade := PackedFloat32Array()
 		for i in _old_chars.size():
 			var k := _blow_k(i)
-			gone.append(Vector2(_old_x[i] - _dir * BLOW_DX * k * k, _base_y) + _shift(_old_x[i] / SC))
+			gone.append(Vector2(_old_x[i] - _dir * BLOW_DX * k * k, _base_y) + _shift(_old_x[i] / sc))
 			fade.append(1.0 - k)
 		_draw_letters(_old_chars, gone, fade)
 	var at := PackedVector2Array()
 	var alpha := PackedFloat32Array()
 	for i in _chars.size():
-		var p := Vector2(_char_x[i], _base_y) + _shift((_char_x[i] + _char_w[i] * 0.5) / SC)
+		var p := Vector2(_char_x[i], _base_y) + _shift((_char_x[i] + _char_w[i] * 0.5) / sc)
 		if _mode == Mode.SWAP:
 			p.x += _dir * DROP_DX * (1.0 - _ease_back(_drop_k(i)))
 		at.append(p)
@@ -327,10 +334,10 @@ func _draw_letters(chars: PackedStringArray, at: PackedVector2Array, alpha: Pack
 				continue
 			match pass_i:
 				0:
-					draw_string_outline(font, at[i] + TEXT_SHADOW, chars[i], HORIZONTAL_ALIGNMENT_LEFT, -1, _fs,
-						OUTLINE, Color(Pal.INK, a))
+					draw_string_outline(font, at[i] + TEXT_SHADOW * _k(), chars[i], HORIZONTAL_ALIGNMENT_LEFT, -1, _fs,
+						roundi(OUTLINE * _k()), Color(Pal.INK, a))
 				1:
-					draw_string_outline(font, at[i], chars[i], HORIZONTAL_ALIGNMENT_LEFT, -1, _fs, OUTLINE,
+					draw_string_outline(font, at[i], chars[i], HORIZONTAL_ALIGNMENT_LEFT, -1, _fs, roundi(OUTLINE * _k()),
 						Color(Pal.VOID_DEEP, a))
 				2:
 					draw_string(font, at[i], chars[i], HORIZONTAL_ALIGNMENT_LEFT, -1, _fs, Color(Pal.FLESH, a))

@@ -1,4 +1,4 @@
-# Piwnica 1920×1080 (M1: rama, tablica, prawy panel HUD, dymek demona, LAST CHANCE, TIME PAUSED; M2: ściana z Zsypem
+# Piwnica 1920×1080 (M1: rama, tablica, prawy panel HUD, dymek demona, LAST CHANCE; M2: ściana z Zsypem
 # i pierścieniami, posadzka z Maszynami, gra ręczna, plamy). Spec: docs/grafika/ekrany/cellar.md,
 # makieta ScreenCellar.html (v4, wariant D – system designu, D56).
 # Gra ręczna (M2 §7): klik ofiary → podświetlenie wolnych Maszyn (preview z available_actions) → klik Maszyny =
@@ -15,7 +15,7 @@
 # M10: toast `×2!` nad Maszyną (`cycle_doubled`). Drzewko Maszyny usunięte 22.12.2026.
 # v3 J4 (09.11.2026, pakiety J4-F + J4-P; wzorzec `Screens/cellar-j4/*`): rama pola cienka z nitami (0,0) 1532×968,
 # świat we wnętrzu (8,8) 1520×952 (skala tła WORLD_K = 1520 / 1425), tablica 424×48, NEXT WAVE w rogu pola,
-# `PAUSED` na polu zamiast pasków; prawy panel SidePanelJ4 (1548…1920).
+# prawy panel SidePanelJ4 (1548…1920). Napis PAUZA na polu usunięty 24.12.2026 – pauzę widać tylko jako menu.
 # 17.12.2026 (decyzja autora): na dole pola rząd kamiennych płytek ogólnych perków (PerkStrip: perki Blizn +
 # Kajdany; pusto → zestaw demonstracyjny). 18.12: pasek stoi zawsze.
 # Piwnica v4 (przegląd 13.11 – Z05, Z06, Z10, Z14, Z22; Z07/Z09 – UI; D222, makieta ScreenCellar-v4 1:1): pole gry
@@ -82,6 +82,7 @@ var _credit_offer: CreditHourOffer  # weksel na ścianie (Godzina na kredyt, 22.
 var _perk_strip: PerkStrip
 var _perk_sig := ""
 var _shackle_pick: Control = null  # M9: okno wyboru Kajdan
+var _visit: ControllerVisitFlow  # Wizyta kontrolera: wejście i kartki na cały ekran
 var _routed_souls := 0  # Dusze za Ocalonych bez wolnej opcji – toast po pokazie wygranej
 var _flies: Array[Dictionary] = []  # Z09: {node, from, to, i, t}
 
@@ -143,6 +144,9 @@ func _ready() -> void:
 	var reels := (%SidePanel as SidePanelJ4).reels()
 	if reels != null:
 		reels.play_finished.connect(_on_reels_finished)
+	_visit = ControllerVisitFlow.new()
+	_visit.grid = reels
+	add_child(_visit)
 	for s: Signal in [EventBus.machine_state_changed, EventBus.streak_changed, EventBus.victims_revalued,
 			EventBus.machine_built, EventBus.machine_dismantled]:
 		s.connect(func(_p: Dictionary) -> void: _targets_dirty = true)
@@ -461,18 +465,18 @@ func _place_perk_strip() -> void:
 	_perk_strip.place(bottom.size.x - SidePanelJ4.frame_width())
 
 
-## Płytki perków: perki Blizn (`Meta.perks_owned` → PerkDef) i noszone Kajdany (`run.years_state.shackles`); pusto →
+## Płytki perków: perki biegu (`run.perks` → PerkDef) i noszone Kajdany (`run.years_state.shackles`); pusto →
 ## zestaw demonstracyjny. Pasek tylko na samej Piwnicy (nakładki pola sięgają dołu).
 func _sync_perks(snap: Dictionary) -> void:
 	var shackles: Array = (snap.get("years_state", {}) as Dictionary).get("shackles", [])
-	var sig := str(Meta.perks_owned) + JSON.stringify(shackles) + TranslationServer.get_locale()
+	var sig := str(Run.perks) + JSON.stringify(shackles) + TranslationServer.get_locale()
 	if sig == _perk_sig:
 		return
 	_perk_sig = sig
 	var items: Array = []
-	for pid: StringName in Meta.perks_owned:
+	for pid: StringName in Run.perks:
 		var d := DB.perk(pid)
-		if d != null and d.status != &"placeholder" and str(d.get(&"icon_id")) != "":
+		if d != null and str(d.get(&"icon_id")) != "":
 			items.append(PerkStrip.perk_item(d))
 	for sh: Variant in shackles:
 		if sh is Dictionary:
@@ -536,6 +540,9 @@ func _open_shackle_pick() -> void:
 	_cancel()
 	_close_popup()
 	_close_shackle_pick()
+	if ControllerVisitFlow.owns_offer():
+		_visit.open_cards()
+		return
 	_shackle_pick = Control.new()
 	_shackle_pick.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_shackle_pick.position = _play.position

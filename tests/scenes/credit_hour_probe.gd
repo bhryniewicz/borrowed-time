@@ -5,9 +5,11 @@
 #   [--show=offer|screen|film|expire|leave] [--poor=1] [--hover=1] [--pick=<id>] [--tip=<id>] [--sign=1]
 #   [--locale=pl] [--motion=reduced]
 #   offer – oferta w Piwnicy (--hover – dymek); screen – od razu gotowy ekran; film – oferta → klik → malowanie →
-#   warunek → podpis → pieczątka → powrót; expire – czas oferty mija; leave – wyjście strzałką
-#   --gamble=double|refuse --result=win|lose – PROPOZYCJA klauzuli losowej (bez --gamble druk jak w grze);
-#   --play=1 – zaznacz GRAM O UMORZENIE; w `film` sam gra klauzulą. Rozliczenie udaje sonda (_settle).
+#   kara → pieczątka → powrót; expire – czas oferty mija; leave – wyjście strzałką
+#   --annex=1 --play=1 --result=win|lose – MAKIETA aneksu „Umorzenie kary” obok druku (bez --annex druk jak w grze);
+#   --play=1 – GRAM, --play=0 – PŁACĘ, bez --play aneks czeka. Rozliczenie udaje sonda (_settle).
+#   --spin=win|lose – odłożony datownik losujący (CreditGambleDater, nieużywany w grze) na druku
+#   --slow=1 – film zaznaczania: najazd, kryształ, zmiana na Krew, stempel
 #   --light=1 – chowa Piwnicę pod drukiem (szybszy render filmu); --slow=1 – tempo filmu od gotowego druku
 #   --poor=1 – bez Krwi i kryształów (warunki zablokowane)
 extends Node
@@ -25,7 +27,8 @@ func _ready() -> void:
 	if _opt.has("locale"):
 		Settings.set_value(&"locale", str(_opt["locale"]))
 	Settings.reduce_motion = str(_opt.get("motion", "")) == "reduced"
-	CreditHourScreen.mock_gamble = StringName(str(_opt.get("gamble", "")))
+	if _annex_on():
+		CreditHourScreen.mock_annex = {"chance": CreditGambleDater.chance_pct()}  # 40% – robocza
 	CreditHourScreen.mock_win = str(_opt.get("result", "win")) == "win"
 	CreditHourScreen.mock_settle = _settle
 	add_child(MAIN.instantiate())
@@ -60,9 +63,11 @@ func _run() -> void:
 				_hide_behind()
 			if _opt.has("slow"):
 				await _wait(1.0)
-				await _film_gamble()
+				await _film_pick()
 			else:
 				await _acts(0.2)
+			if _opt.has("spin"):
+				_spin()
 		_:
 			await _wait(1.8)
 			_mouse(_offer().get_global_rect().get_center())
@@ -71,9 +76,6 @@ func _run() -> void:
 			await _wait(3.4)
 			if show == "leave":
 				_click(Vector2(1700, 990))
-				return
-			if _opt.has("gamble"):
-				await _film_gamble()
 				return
 			for i in 3:
 				_mouse(_screen().form.terms[2 - i].get_global_rect().get_center())
@@ -92,13 +94,32 @@ func _acts(gap: float) -> void:
 	for t in f.terms:
 		if t.id() == str(_opt.get("tip", "")):
 			_mouse(t.get_global_rect().get_center())
-	if _opt.has("play") and f.clause != null:
-		_click(f.clause.gamble.get_global_rect().get_center())
+	if not _opt.has("sign"):
+		return
+	var seal := f.get_global_transform() * CreditHourForm.SEAL.get_center()
+	_mouse(seal)
+	await _wait(gap)
+	_click(seal)
+	if _annex_on() and _opt.has("play"):
+		await _wait(2.0 + gap)
+		var a := _screen().annex
+		var field := a.gamble if str(_opt["play"]) == "1" else a.pay
+		_mouse(field.get_global_rect().get_center())
 		await _wait(gap)
-	if _opt.has("sign"):
-		_mouse(f.get_global_transform() * Vector2(290, 780))
-		await _wait(gap)
-		_click(f.get_global_transform() * Vector2(290, 780))
+		_click(field.get_global_rect().get_center())
+
+
+func _annex_on() -> bool:
+	return str(_opt.get("annex", "0")) == "1"
+
+
+## Odłożona animacja kręcenia – sama, na gotowym druku.
+func _spin() -> void:
+	var d := CreditGambleDater.new()
+	d.home = Vector2(443, 640)
+	d.strike = Vector2(443, 500)
+	_screen().form.add_child(d)
+	d.run(str(_opt["spin"]) == "win", tr("UI_CREDIT_GAMBLE_FACE_WIN"), tr("UI_CREDIT_GAMBLE_FACE_DOUBLE"))
 
 
 ## Piwnica pod drukiem jest zasłonięta – na czas ekranu nie trzeba jej rysować.
@@ -116,26 +137,27 @@ func _hide_behind() -> void:
 			h.set("visible", true), CONNECT_ONE_SHOT)
 
 
-## Film klauzuli: (warunek) → GRAM → podpis → losowanie → Piwnica.
-func _film_gamble() -> void:
-	if str(_opt["gamble"]) == "double":
-		_opt["pick"] = "blood"
-	_mouse(_screen().form.terms[0].get_global_rect().get_center())
-	await _wait(0.5)
-	_opt["play"] = "1"
+## Film druku: wskazanie kar, zaznaczenie, zmiana zdania, stempel.
+func _film_pick() -> void:
+	var f := _screen().form
+	for i in 2:
+		_mouse(f.terms[2 - i].get_global_rect().get_center())
+		await _wait(0.35)
+	_click(f.terms[1].get_global_rect().get_center())
+	await _wait(0.8)
+	_mouse(f.terms[0].get_global_rect().get_center())
+	await _wait(0.35)
+	_opt["pick"] = "blood"
 	_opt["sign"] = "1"
-	await _acts(0.9)
+	await _acts(0.8)
 
 
-## Atrapa rozliczenia: prawdziwy kredyt, a sonda oddaje albo dobiera Krew. Odmowa = rezygnacja z oferty.
-func _settle(outcome: String, term: String) -> void:
-	if outcome == "refuse":
-		GameAPI.decide({"id": "credit_close"})
-		return
+## Atrapa rozliczenia: prawdziwy kredyt, a sonda oddaje albo dobiera Krew.
+func _settle(won: bool, term: String) -> void:
 	var before := Run.blood
-	GameAPI.decide({"id": "credit_take", "params": {"term": term if term != "" else "blood"}})
+	GameAPI.decide({"id": "credit_take", "params": {"term": term}})
 	var paid := before - Run.blood
-	if outcome == "win":
+	if won:
 		Run.earn(&"blood", paid, &"probe")
 	else:
 		Run.spend(&"blood", paid, &"probe")

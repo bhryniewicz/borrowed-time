@@ -23,7 +23,7 @@ Pliki w `ui/` (stereo, 16 bit, 44,1 kHz, ta sama normalizacja co wyżej), robocz
   `MenuTitle.sfx_hit`; muzyka menu wchodzi dopiero po wejściu (`AudioHub.hold_music`).
 - `python3 tools/audio/gen_old_sfx.py` – starodawny stempel `stamp_hit_1/2` (dawne pliki z 21.12 w `_nieuzywane/`),
   kuźnia `forge_build` / `forge_dismantle` (id `build`, `dismantle`), `crystal_insert`, Alembik (`alembic_bubble`,
-  `alembic_bubble_loop` – pętla, jeszcze niepodpięta, `alembic_glass`, `alembic_win_1/2/3`, `alembic_fly`,
+  `alembic_bubble_loop` – pętla, tło ekranu Alembiku, `alembic_glass`, `alembic_win_1/2/3`, `alembic_fly`,
   `alembic_land`), wizyta kontrolera (`controller_alarm`, `controller_sting_1/2`).
 
 ## Automat – zestaw v3 „starodawny” (23.12.2026)
@@ -35,3 +35,12 @@ To alternatywa dla dźwięków automatu z `v2/` – stare pliki zostają. Wpisy 
 `""` – stare. Nowe w v3: osobny dźwięk każdego symbolu (`reel_win_<symbol>`), warstwy wielkości wygranej
 (`reel_win_tier_2/3`, dogrywane obok dźwięku symbolu), zapowiedź bonusu (`reel_bonus_tease_1/2/3` – symbol bonusu na
 kolejnym bębnie od lewej), ostatni bęben i zawód przy „prawie trafione” (`reel_stop_tense`, `reel_near_miss`).
+
+## Maszyny, łup, wygrane, koniec czasu – brzmienie automatu (24.12.2026)
+
+`python3 tools/audio/gen_machine_sfx.py [id…] [--list]` → `v3/` (te same klocki, pogłos i normalizacja co zestaw v3
+automatu). Rozstrzygnięcie gra warstwami: `machine_<def>_hit` (podpis Maszyny, `machine_cycle_finished`) +
+`machine_hit_kill` / `machine_hit_spare` / `machine_trial_win` / `machine_trial_lose` + `loot_blood` / `loot_souls`.
+Reszta: `machine_<def>_work` (start cyklu), `alembic_win_1/2/3`, `alembic_land`, `alembic_ready`, `helper_recruit`,
+`streak_up`, `backfire`, `choir_income`, `card_r7`. `alarm_enter` – jedno tyknięcie zegara, gdy timer robi się
+czerwony (`alarm_started`, próg `hourglass.alarm_threshold_s`); tykania w pętli nie ma.

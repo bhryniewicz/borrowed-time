@@ -8,11 +8,11 @@ extends Control
 signal picked(crystal: StringName)
 
 const SIZE := Vector2(804, 216)
-const CELL := Rect2(18, 51, 102, 147)  # wnętrze pierwszej przegródki (gen_machine_panel.py ×3)
-const STEP := 114.0
-const GEM := Vector2(96, 96)
-const GEM_AT := Vector2(3, 8)
-const PLATE := Rect2(480, 51, 306, 147)
+const CELL := Rect2(18, 51, 84, 147)  # wnętrze pierwszej przegródki (gen_machine_panel.py ×3)
+const STEP := 96.0
+const GEM := Vector2(72, 72)
+const GEM_AT := Vector2(6, 24)
+const PLATE := Rect2(504, 51, 282, 147)
 const HEAD := Rect2(42, 12, 720, 27)
 const COUNT_Y := 112.0
 const LIFT := 8.0

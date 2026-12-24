@@ -85,8 +85,8 @@ void fragment() {
 		vec2 d = vec2(p.x - l.x, z - 430.0);
 		float r = length(d);
 		float c = abs(dot(d / max(r, 1.0), vec2(sin(l.z), cos(l.z))));  // dwa lustra – snop w obie strony
-		float spot = (pow(c, 34.0) + 0.35 * pow(c, 7.0)) * smoothstep(30.0, 190.0, r) / (1.0 + r * r / 700000.0);
-		col += body * red * spot * l.w * beam * relief * 2.9 * field;
+		float spot = (pow(c, 80.0) + 0.10 * pow(c, 9.0)) * smoothstep(30.0, 190.0, r) / (1.0 + r * r / 700000.0);
+		col += body * red * spot * l.w * beam * relief * 2.3 * field;
 		// snop w kurzu: od klosza, skrót perspektywy przez kierunek w głąb
 		for (float m = -1.0; m < 2.0; m += 2.0) {
 			vec2 dir = vec2(sin(l.z) * m, 0.42 - cos(l.z) * m * 0.40);
@@ -94,9 +94,9 @@ void fragment() {
 			dir /= ln;
 			vec2 q = p - l.xy;
 			float al = dot(q, dir);
-			float ac = abs(dot(q, vec2(-dir.y, dir.x))) / (9.0 + max(al, 0.0) * 0.17);
+			float ac = abs(dot(q, vec2(-dir.y, dir.x))) / (9.0 + max(al, 0.0) * 0.10);
 			float shaft = step(0.0, al) * exp(-ac * ac * 1.4) * exp(-al / (480.0 * ln + 60.0));
-			col += c_beam.rgb * shaft * dust * l.w * beam * 0.50 * field;
+			col += c_beam.rgb * shaft * dust * l.w * beam * 0.62 * field;
 		}
 		vec2 gl = p - l.xy;
 		col += c_beam.rgb * exp(-dot(gl, gl) / 5200.0) * l.w * beam * 0.55 * field;

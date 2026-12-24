@@ -656,6 +656,117 @@ def s_skill_bolt_strike_3(rng):
     return _strike(rng, 96.0, 1.25)
 
 
+# =========================================================== umiejętności „krwawy deszcz” i „nadgodziny”
+
+def splat(rng, dur: float, heavy=1.0) -> np.ndarray:
+    """Chlust gęstej cieczy o kamień: niski cios, rozlewający się mokry szum, bąble."""
+    n = n_of(dur)
+    x = lp(noise(n, rng), 1500) * env_ad(n, 0.012, dur * 0.7) * (0.45 + 0.55 * smooth_rand(n, rng, 24.0, 0.0, 1.0))
+    th = thump(min(dur, 0.6), 120, 44, rng, body=0.25, noise_amt=0.7, nf=600) * heavy
+    x[:len(th)] += th[:n]
+    b = to_st(x)
+    for i in range(int(9 * dur) + 3):
+        b = place(b, bubble(rng, rng.uniform(170, 460), dur=0.09, rise=1.6, glass=0.0) * rng.uniform(0.2, 0.5),
+                  rng.uniform(0.03, dur * 0.75), pan=rng.uniform(-0.6, 0.6))
+    return b
+
+
+def s_skill_rain_charge(rng):
+    """Trzy ciężkie krople, coraz niżej i ciężej, wdech w 0,60 s."""
+    b = empty(0.85)
+    for i, tt in enumerate((0.0, 0.20, 0.40)):
+        b = place(b, wet_drop(rng, 400 - 90 * i, 1.0 + 0.3 * i), tt, pan=(i - 1) * 0.4)
+        b = place(b, organ(rng, (38 - 2 * i,), 0.4, reed=0.5, sag=0.0, att=0.08, rel=0.2) * 0.16, tt)
+    b = place(b, breath(rng, 0.16, 300, 1500, peak=0.9) * 0.7, 0.58)
+    return reverb(b, ir("stone"), 0.18)[:n_of(0.85)]
+
+
+def s_skill_rain_cast(rng):
+    """Chlust przez całe pole: cios, rozlew, głuchy pogłos hali."""
+    b = place(empty(1.6), splat(rng, 1.1, 1.3), 0.0)
+    b = place(b, whoomp(rng, 0.7, 0.8), 0.0)
+    b = place(b, thunder(rng, 1.2, 0.6), 0.05)
+    return reverb(b, ir("hall"), 0.26)
+
+
+def s_skill_rain_fall(rng):
+    """Ulewa krwi 4,1 s: gruby, ciemny deszcz, ciężkie krople o kamień, pomruk; narasta 0,35 s, cichnie od 2,9 s."""
+    d = 4.1
+    n = n_of(d)
+    env = np.interp(t_of(n), [0, 0.35, 2.9, d], [0, 1, 1, 0])
+    b = np.stack([(bp(noise(n, rng), 350, 2600) * 0.5 + bp(noise(n, rng), 2600, 6000) * 0.10)
+                  * (0.7 + 0.3 * smooth_rand(n, rng, 5.0, 0.0, 1.0)) for _ in range(2)], axis=1)
+    b += to_st(lp(noise(n, rng), 160) * 1.1)
+    b *= env[:, None]
+    for tt in np.sort(rng.uniform(0.1, 3.5, 95)):
+        a = 0.5 * float(np.interp(tt, [0, 0.35, 2.9, d], [0, 1, 1, 0])) * rng.uniform(0.3, 1.0)
+        b = place(b, wet_drop(rng, rng.uniform(180, 420), 0.7) * a, tt, pan=rng.uniform(-0.8, 0.8))
+    return reverb(b, ir("stone"), 0.16)[:n_of(d + 0.4)]
+
+
+def s_skill_rain_ash(rng):
+    """Deszcz popiołu 4,1 s (bez krwi): głuchy wiatr i suche ziarna."""
+    d = 4.1
+    n = n_of(d)
+    x = lp(noise(n, rng), 420) * (0.4 + 0.6 * smooth_rand(n, rng, 2.0, 0.0, 1.0))
+    x += crackle(n, rng, np.full(n, 26.0), 1200, 5000, grain=0.004) * 0.5
+    return reverb(x * np.interp(t_of(n), [0, 0.5, 2.9, d], [0, 1, 1, 0]), ir("hall"), 0.25)[:n_of(d + 0.4)]
+
+
+def s_skill_overtime_charge(rng):
+    """Zegar kontrolny: trzy ciężkie przeskoki wskazówki, sprężyna się napina."""
+    b = empty(0.85)
+    for i, tt in enumerate((0.0, 0.20, 0.40)):
+        b = place(b, pawl(rng, 1500 + 250 * i, 1.0, wood=0.5), tt, pan=(i - 1) * 0.4)
+        b = place(b, hammer(rng, 420 + 60 * i, 0.18, 0.5) * 0.35, tt + 0.004)
+        b = place(b, cabinet(rng, 90, 0.6), tt)
+    for i in range(6):
+        b = place(b, pawl(rng, 2600 + 120 * i, 0.35), 0.56 + 0.024 * i)
+    return reverb(b, ir("box"), 0.2)[:n_of(0.8)]
+
+
+def s_skill_overtime_cast(rng):
+    """Odbicie karty: „ka-czunk” prasy, blacha i jeden suchy dzwonek; potem zaskakują jarzeniówki."""
+    b = place(empty(1.5), clunk(rng) * 1.0, 0.0)
+    b = place(b, thump(0.5, 150, 52, rng, body=0.2, noise_amt=0.6, nf=900), 0.0)
+    b = place(b, hammer(rng, 300, 0.35, 0.9) * 0.6, 0.045)
+    b = place(b, handbell(rng, 1180.0) * 0.30, 0.06)
+    for i in range(4):
+        b = place(b, pawl(rng, 3100, 0.35, wood=0.0), 0.30 + 0.13 * i, pan=0.7 - 0.45 * i)
+    hum = sum(np.sin(2 * np.pi * f * t_of(n_of(1.0))) * a for f, a in ((100, 0.10), (200, 0.05), (400, 0.02)))
+    b = place(b, hum * swell(n_of(1.0), 0.05, 0.3, 0.4), 0.32)
+    return reverb(b, ir("stone"), 0.2)
+
+
+def s_skill_overtime_siren(rng):
+    """Syrena zmiany 3,1 s: dwie zardzewiałe tuby rozpędzają się, wyją i opadają; pod spodem przyspieszona hala."""
+    d = 3.1
+    n = n_of(d)
+    f = np.interp(t_of(n), [0, 0.75, 2.1, d], [105, 392, 400, 170])
+    x = np.zeros(n)
+    for k, det in enumerate((1.0, 1.012)):
+        ph = 2 * np.pi * np.cumsum(f * det * (1 + 0.004 * smooth_rand(n, rng, 9.0, -1.0, 1.0))) / SR
+        x += sum(np.sin(ph * h) / h ** 1.1 for h in range(1, 9)) * (0.6 if k else 1.0)
+    x = lp(np.tanh(x * 0.9), 2300) * np.interp(t_of(n), [0, 0.35, 2.1, d], [0, 1, 0.9, 0]) * 0.42
+    b = to_st(x)
+    tt, step = 0.2, 0.26
+    while tt < 2.9:  # tłoki coraz szybciej
+        b = place(b, thump(0.18, 130, 60, rng, body=0.07, noise_amt=0.6, nf=1100) * 0.45, tt, pan=rng.uniform(-0.6, 0.6))
+        b = place(b, pawl(rng, 1700, 0.3), tt + step * 0.5, pan=rng.uniform(-0.6, 0.6))
+        tt += step
+        step = max(0.09, step * 0.90)
+    return fade(reverb(b, ir("hall"), 0.30)[:n_of(3.9)], 0.0, 0.5)
+
+
+def s_skill_overtime_stamp(rng):
+    """Stempel godziny: ciężka pieczęć o blat, blaszany odskok."""
+    b = place(empty(0.9), thump(0.6, 170, 40, rng, body=0.3, noise_amt=0.8, nf=1000) * 1.3, 0.0)
+    b = place(b, clunk(rng) * 0.7, 0.004)
+    b = place(b, cabinet(rng, 58, 1.0), 0.006)
+    b = place(b, pawl(rng, 1500, 0.5), 0.12)
+    return reverb(b, ir("stone"), 0.22)
+
+
 SOUNDS = {
     "reel_spin": (s_reel_spin, "wajcha i rozbieg: skrzyp, zapadka, dobicie z łańcuchem, koło zamachowe, stopy"),
     "reel_bonus_spin": (s_reel_bonus_spin, "spin bonusowy: cięższe dobicie, wolne ciężkie bębny, 3 stopy"),
@@ -697,6 +808,14 @@ SOUNDS = {
     "skill_bolt_strike": (s_skill_bolt_strike, "pioruny – uderzenie w posadzkę (krótkie)"),
     "skill_bolt_strike_2": (s_skill_bolt_strike_2, "pioruny – uderzenie, wariant niższy"),
     "skill_bolt_strike_3": (s_skill_bolt_strike_3, "pioruny – uderzenie, wariant jaśniejszy"),
+    "skill_rain_charge": (s_skill_rain_charge, "krwawy deszcz – ładowanie: trzy ciężkie krople, wdech 0,60"),
+    "skill_rain_cast": (s_skill_rain_cast, "krwawy deszcz – chlust krwi przez pole"),
+    "skill_rain_fall": (s_skill_rain_fall, "krwawy deszcz – ulewa 4,1 s z narastaniem i cichnięciem"),
+    "skill_rain_ash": (s_skill_rain_ash, "krwawy deszcz bez krwi – wiatr i suchy popiół 4,1 s"),
+    "skill_overtime_charge": (s_skill_overtime_charge, "nadgodziny – trzy przeskoki zegara, naciąg sprężyny"),
+    "skill_overtime_cast": (s_skill_overtime_cast, "nadgodziny – odbicie karty, jarzeniówki"),
+    "skill_overtime_siren": (s_skill_overtime_siren, "nadgodziny – syrena zmiany 3,1 s, tłoki przyspieszają"),
+    "skill_overtime_stamp": (s_skill_overtime_stamp, "nadgodziny – stempel godziny"),
 }
 
 # najdłuższy dopuszczalny plik [s] – ogon pogłosu ścinany miękko (pokaz linii trwa 1,1–2,0 s)

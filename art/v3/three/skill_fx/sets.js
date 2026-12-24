@@ -44,17 +44,21 @@ function blobs(w, h, warp, bump) {
 
 /** Rozbryzg kropli na posadzce (rzut 3/4): niska korona i krople odrywające się od niej. */
 function splash(n) {
-  const w = 192, h = 160, cx = 96, cy = 118, FY = 0.46, draw = blobs(w, h, 7, 5), r = rng(50 + n * 91);
-  const m = 21, rim = [...Array(m)].map((_, i) => ({ an: (i + r() * 0.7) / m * 6.283, up: lerp(0.45, 1.25, r()), k: lerp(0.8, 1.25, r()) }));
+  const w = 192, h = 160, cx = 96, cy = 118, FY = 0.46, draw = blobs(w, h, 9, 7), r = rng(50 + n * 91);
+  const m = 14, rim = [...Array(m)].map((_, i) => ({ an: (i + r() * 0.7) / m * 6.283, up: lerp(0.45, 1.25, r()), k: lerp(0.8, 1.25, r()) }));
   const dr = [...Array(17)].map(() => ({ an: r() * 6.283, v: lerp(60, 210, r()), vy: lerp(170, 390, r()), r: lerp(1.3, 3.6, r() ** 1.5), t0: r() * 0.035 }));
   return { frames: 12, render(f) {
     const t = (f + 0.6) / 30, out = [];
-    const R = 40 * (1 - Math.exp(-t / 0.075)), up = 34 * Math.sin(clamp(t / 0.21) * 3.1416) ** 0.8, thin = clamp(1.15 - t / 0.36);
+    const R = 37 * (1 - Math.exp(-t / 0.075)), up = 21 * Math.sin(clamp(t / 0.21) * 3.1416) ** 0.8, thin = clamp(1.15 - t / 0.36);
     for (const q of rim) {  // ściana korony: słupki od posadzki do brzegu
       const x = cx + Math.cos(q.an) * R * q.k, y = cy + Math.sin(q.an) * R * q.k * FY;
-      out.push([x, y, x + Math.cos(q.an) * up * 0.35, y - up * q.up, 3.4 * thin, 1.5 * thin]);
+      out.push([x, y, x + Math.cos(q.an) * up * 0.35, y - up * q.up, 5.2 * thin, 2.2 * thin]);
     }
     if (t < 0.12) out.push([cx, cy, cx, cy - 8 * (1 - t / 0.12), 11 * (1 - t / 0.13), 6 * (1 - t / 0.13)]);
+    for (let i = 0; i < 20; i++) {  // niski wał rozlewa się po kamieniu
+      const a = (i / 20) * 6.283, b = ((i + 1) / 20) * 6.283, R1 = R * 1.12, s = 3.6 * clamp(1.05 - t / 0.21);
+      out.push([cx + Math.cos(a) * R1, cy + Math.sin(a) * R1 * FY, cx + Math.cos(b) * R1, cy + Math.sin(b) * R1 * FY, s, s]);
+    }
     for (const d of dr) {
       const u = t - d.t0, at = (s) => [cx + Math.cos(d.an) * d.v * s, cy + Math.sin(d.an) * d.v * s * FY - d.vy * s + 700 * s * s];
       if (u <= 0) continue;

@@ -1,6 +1,6 @@
 extends GutTest
 # Z25 (D226): +1 ofiara w fali co chute.years_wave_every lat (max years_wave_max), kolejna Maszyna tego samego tieru
-# × machines.same_tier_growth (piasek, waluta, Zlom), cena Drzewa Blizn round((base + n) × price_growth^n).
+# × machines.same_tier_growth (piasek, waluta, Zlom).
 
 
 func before_each() -> void:
@@ -31,10 +31,3 @@ func test_same_tier_machine_x13() -> void:
 	var t1 := DB.machine(Run.machines.instances[0].def_id) as MachineDef
 	assert_eq(t1.tier, 1)
 	assert_almost_eq(Run.machines.same_tier_mult(1), g, 0.0001, "Maszyna startowa (tier I) liczy sie do tieru I")
-
-
-func test_scar_price_formula() -> void:
-	assert_eq(ScarTreeSystem.price_for(10, 0), 10)
-	# (10 + 5) × 1,03^5 = 17,39 -> 17
-	assert_eq(ScarTreeSystem.price_for(10, 5), roundi(15.0 * pow(1.03, 5)))
-	assert_eq(ScarTreeSystem.price_for(40, 20), roundi(60.0 * pow(1.03, 20)))

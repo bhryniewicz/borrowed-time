@@ -1,8 +1,9 @@
-# Zrzuty i film ekranów przerobionych na styl menu głównego (23.12.2026): ostrzeżenie 18+, twórcy, pytanie
-# „Porzucić zlecenie?”, napis PAUZA na polu gry, napisy końcowe. Prawdziwa gra (main.tscn) i akcje GameAPI.
+# Zrzuty i film ekranów przerobionych na styl menu głównego (23.12.2026): ostrzeżenie 18+, twórcy, druk
+# „Porzucić zlecenie?”, pole gry w pauzie bez menu, napisy końcowe. Prawdziwa gra (main.tscn) i akcje GameAPI.
 # Użycie: HOME=<scratch> godot --path . tests/scenes/menu_old_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 15 -- --state=<stan> [--locale=pl] [--motion=reduced]
-# Stany: warning, credits, confirm, paused, pause_decision, roll, tour (film: ostrzeżenie → menu → pytanie → twórcy).
+# Stany: warning, credits, confirm, confirm_film, paused, pause_decision, roll, tour
+#   (film: ostrzeżenie → menu → pytanie → twórcy).
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -21,7 +22,6 @@ func _ready() -> void:
 			Settings.reduce_motion = true
 	Settings.persist = false
 	Settings.content_warning_seen = _state not in ["warning", "tour"]
-	Settings.intro_seen = true
 	MainMenuScreen.skip_intro = true
 	Save.enabled = _state in ["confirm", "tour"]
 	Save.clear_run(&"test")
@@ -40,6 +40,9 @@ func _after() -> void:
 		"confirm":
 			await _saved_life()
 			(_find("MainMenuScreen") as MainMenuScreen)._show_confirm()
+		"confirm_film":
+			await _saved_life()
+			await _abandon_film()
 		"paused":
 			await _start_life()
 			await _wait(1.0)
@@ -71,6 +74,34 @@ func _tour() -> void:
 	get_tree().call_group(&"main", &"show_screen", &"credits")
 	await _wait(1.8)
 	await _press(KEY_ESCAPE, 1.0)
+
+
+## Druk porzucenia: otwarcie, wskazanie obu pól myszą, PORZUĆ → stempel → wybór zlecenia.
+func _abandon_film() -> void:
+	await _wait(0.8)
+	var menu := _find("MainMenuScreen") as MainMenuScreen
+	menu._on_begin()
+	await _wait(1.2)
+	for f: Control in [menu._confirm.stay, menu._confirm.quit]:
+		_mouse(f.get_global_rect().get_center(), false)
+		await _wait(0.8)
+	_mouse(menu._confirm.quit.get_global_rect().get_center(), true)
+
+
+func _mouse(at: Vector2, click: bool) -> void:
+	var mv := InputEventMouseMotion.new()
+	mv.position = at
+	mv.global_position = at
+	get_viewport().push_input(mv)
+	if not click:
+		return
+	for down: bool in [true, false]:
+		var b := InputEventMouseButton.new()
+		b.button_index = MOUSE_BUTTON_LEFT
+		b.position = at
+		b.global_position = at
+		b.pressed = down
+		get_viewport().push_input(b)
 
 
 func _saved_life() -> void:

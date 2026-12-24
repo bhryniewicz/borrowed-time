@@ -6,7 +6,7 @@ extends RefCounted
 const TEX_M := 12.0  # margines grafik teczki i druku na cień (gen_level_orders.py)
 
 static var _scaled: Dictionary = {}
-static var _stamp: Image  # odcisk przycięty do ramki
+static var _stamps: Dictionary = {}  # id → odcisk (Image) przycięty do ramki
 
 
 ## Grafika manifestu pomniejszona do `px` – liczona raz; podmiana pliku (np. docelowe logo) działa bez zmian w kodzie.
@@ -45,21 +45,22 @@ static func cropped(id: StringName, crop: Array, px: Vector2i) -> Texture2D:
 	return _scaled[key]
 
 
-## Odcisk `undevil_stamp` wpisany w `box` (proporcje samego odcisku – puste brzegi pliku są przycinane), obrócony.
-static func stamp(box: Rect2, deg: float) -> TextureRect:
-	if _stamp == null:
-		_stamp = UiAssets.texture(&"undevil_stamp", Vector2i(480, 480)).get_image()
-		if _stamp.is_compressed():
-			_stamp.decompress()
-		_stamp.convert(Image.FORMAT_RGBA8)
-		var used := _stamp.get_used_rect()
-		if used.has_area():
-			_stamp = _stamp.get_region(used)
-	var src := Vector2(_stamp.get_size())
+## Odcisk (`id`, domyślnie znak firmy) wpisany w `box`, obrócony; proporcje samego odcisku – puste brzegi pliku są
+## przycinane.
+static func stamp(box: Rect2, deg: float, id := &"undevil_stamp") -> TextureRect:
+	if not _stamps.has(id):
+		var full := UiAssets.texture(id, Vector2i(480, 480)).get_image()
+		if full.is_compressed():
+			full.decompress()
+		full.convert(Image.FORMAT_RGBA8)
+		var used := full.get_used_rect()
+		_stamps[id] = full.get_region(used) if used.has_area() else full
+	var print_img: Image = _stamps[id]
+	var src := Vector2(print_img.get_size())
 	var px := (src * minf(box.size.x / src.x, box.size.y / src.y)).round()
-	var key := "stamp@%dx%d" % [px.x, px.y]
+	var key := "stamp:%s@%dx%d" % [id, px.x, px.y]
 	if not _scaled.has(key):
-		var img := _stamp.duplicate() as Image
+		var img := print_img.duplicate() as Image
 		img.resize(int(px.x), int(px.y), Image.INTERPOLATE_LANCZOS)
 		_scaled[key] = ImageTexture.create_from_image(img)
 	var t := art(_scaled[key], Rect2((box.get_center() - px * 0.5).round(), px))

@@ -5,7 +5,7 @@ Wyjście (assets/ui/machines/panel/), alfa 0/255, tylko tokeny:
   mpanel_socket.png        176×176 (44×44 ×4) – otwarta oprawa kryształu: żelazny kołnierz ze śrubami, ciemne gniazdo,
   mpanel_claw.png          40×48 (10×12 ×4) – łapa oprawy (górna; pozostałe trzy to obroty co 90°),
   mpanel_arm.png           240×48 (60×12 ×4) – ramię łączące oprawę z Maszyną,
-  mpanel_tray.png          804×216 (268×72 ×3) – zasobnik kryształów: żelazna szuflada, cztery przegródki i tabliczka.
+  mpanel_tray.png          804×216 (268×72 ×3) – zasobnik kryształów: żelazna szuflada, pięć przegródek i tabliczka.
 Rozmiary = MachinePanelSockets / MachinePanelTray. Użycie: python3 art/v3/gen_machine_panel.py
 """
 import os
@@ -107,8 +107,9 @@ def arm():
     g.save("mpanel_arm", 4)
 
 
-CELL, CELL_X, CELL_Y, CELL_H = 38, 5, 17, 50  # przegródka: szerokość z przegrodą, początek, wysokość
-PLATE_X = CELL_X + CELL * 4 + 3
+CELLS = 5  # po jednej na rodzaj kryształu
+CELL, CELL_X, CELL_Y, CELL_H = 32, 5, 17, 50  # przegródka: szerokość z przegrodą, początek, wysokość
+PLATE_X = CELL_X + CELL * CELLS + 3
 
 
 def tray():
@@ -126,12 +127,12 @@ def tray():
     g.r(4, 3, w - 8, 11, "void")  # listwa z napisem
     g.r(5, 4, w - 10, 9, "void-2")
     g.r(5, 12, w - 10, 1, "iron-shadow")
-    for i in range(4):
+    for i in range(CELLS):
         x = CELL_X + CELL * i
         g.r(x, CELL_Y - 1, CELL - 2, CELL_H + 1, "void")
         for j in range(CELL_H - 1):
             for k in range(CELL - 4):
-                v = 0.9 * j / CELL_H + (0.4 if abs(k - 17) < 10 else 0.0)
+                v = 0.9 * j / CELL_H + (0.4 if abs(k - (CELL - 4) // 2) < 8 else 0.0)
                 lvl = int(np.clip(np.floor(v + BAYER[j % 4, k % 4] * 0.99), 0, 2))
                 g.p(x + 1 + k, CELL_Y + j, ("void-deep", "void", "void-2")[lvl])
         g.r(x + 1, CELL_Y, CELL - 4, 2, "ink")

@@ -1,11 +1,11 @@
 # Korzen gry z ekranem: router ekranow, staly krok, F11, Audio, ScreenFX, przeplyw startu i menu (M12).
-# M1–M11: po life_settled ekran podsumowania (life_summary) → SCAR TREE → BEGIN LIFE (przeplyw postaci wg
+# M1–M11: po life_settled ekran podsumowania (life_summary) → Kurs udzialow → wybor Kregu (przeplyw wg
 # GameAPI.between_screen – logika decyduje, router tylko pokazuje). Debug F1–F4, F6–F9 – tylko build debug
 # (OS.is_debug_build()), wylacznie przez GameAPI.decide (te same akcje co boty z --allow-debug); w release akcji
 # debug nie ma na liscie GameAPI.available_actions().
-# M12 – start gry (kamien §7 p. 1): ostrzezenie o tresciach (Settings.content_warning_seen) → intro
-# (Settings.intro_seen) → menu glowne (GameAPI.enter_main_menu). Ekrany ustawiaja flage przez Settings.set_value –
-# main.gd slucha settings_changed i idzie dalej. Brak sceny menu (przed Grafikiem) = jak M11: od razu zycie.
+# M12 – start gry: ostrzezenie o tresciach (raz, Settings.content_warning_seen) → menu glowne
+# (GameAPI.enter_main_menu). Ekran ustawia flage przez Settings.set_value – main.gd slucha settings_changed i idzie
+# dalej. Brak sceny menu (przed Grafikiem) = jak M11: od razu zycie.
 # Menu pauzy: Esc w zyciu → GameAPI.decide(open_menu) → menu_opened {kind: pause} → ekran pause_menu; RESUME
 # (resume) → menu_closed → zdjety. MAIN MENU → zapis + suspend → menu_opened {kind: main}. QUIT → quit_requested →
 # get_tree().quit(). CONTINUE (continue_run) → run_loaded → Piwnica. Ekrany UI otwieraja ekrany pomocnicze
@@ -22,20 +22,21 @@ const FLOW_SCREENS := {
 ## M12: ekrany menu (Grafik, kamien §5) – id -> scena.
 const MENU_SCREENS := {
 	&"content_warning": "res://scenes/screens/menu/content_warning.tscn",
-	&"intro": "res://scenes/screens/menu/intro.tscn",
 	&"main_menu": "res://scenes/screens/menu/main_menu.tscn",
 	&"pause_menu": "res://scenes/screens/menu/pause_menu.tscn",
 	&"settings": "res://scenes/screens/menu/settings.tscn",
 	&"credits": "res://scenes/screens/menu/credits.tscn",
 }
 ## Ekrany, ktorych Esc nie zdejmuje w routerze (obsluga w main.gd: pauza → resume, menu glowne – nic).
-const ESC_LOCKED: Array[StringName] = [&"content_warning", &"intro", &"main_menu", &"pause_menu",
-	&"character_select", CreditHourScreen.ID]
+const ESC_LOCKED: Array[StringName] = [&"content_warning", &"main_menu", &"pause_menu",
+	&"character_select", &"level_select", CreditHourScreen.ID]
 const DEBUG_KEYS := {
 	KEY_F1: &"debug_add_sand", KEY_F2: &"debug_remove_sand", KEY_F3: &"debug_pause", KEY_F4: &"debug_end_life",
 	KEY_F6: &"debug_end_life", KEY_F7: &"debug_add_scars", KEY_F9: &"debug_add_crystals",
 }
 const GROUP_MAIN := &"main"
+## Kurs udzialow nad sztandarem raportu, ktory zostaje pod spodem (z_index ScreenBanner).
+const SHARE_TRACK_Z := 20
 
 @onready var router: ScreenRouter = $ScreenRouter
 
@@ -52,7 +53,7 @@ func _ready() -> void:
 	fx.name = "ScreenFX"
 	add_child(fx)
 	router.register(&"life_summary", "res://scenes/screens/life_summary/life_summary.tscn")
-	router.register(&"scar_tree", "res://scenes/screens/scar_tree/scar_tree.tscn")
+	router.register(GameAPI.SCREEN_SHARE_TRACK, "res://scenes/screens/share_track/share_track.tscn")
 	for id: StringName in FLOW_SCREENS:
 		router.register(id, FLOW_SCREENS[id])
 	for id2: StringName in MENU_SCREENS:
@@ -83,15 +84,22 @@ func close_screen() -> void:
 	router.back()
 
 
-## Start gry: ostrzezenie (raz) → intro (raz) → menu glowne; brak sceny menu – od razu zycie (jak M11).
+## Wstecz z teczek: ekran spod spodu (podsumowanie) albo menu glowne (logika musi wrocic do stanu menu).
+func leave_start_flow() -> void:
+	router.back()
+	if router.current() == &"main_menu":
+		GameAPI.enter_main_menu()
+	else:
+		StartFlow.back_to_summary()
+
+
+## Start gry: ostrzezenie (raz) → menu glowne; brak sceny menu – od razu zycie (jak M11).
 func _start_flow() -> void:
 	if not Settings.content_warning_seen and _has_scene(&"content_warning"):
 		router.show(&"content_warning")
 		return
-	# Stare intro (demon, pakt) wyłączone decyzją autora 23.12 – pliki zostają, flaga intro_seen nieruszana.
-	# if not Settings.intro_seen and _has_scene(&"intro"):
-	# 	router.show(&"intro")
-	# 	return
+	# MIEJSCE NA NOWE INTRO (autor 24.12.2026): zagra tutaj przy KAZDYM starcie gry (bez flagi „widziane”), dowolny
+	# przycisk je pomija, a jego koniec wola to, co ponizej. Ostrzezenie wraca tu przez _on_settings_changed.
 	if _has_scene(&"main_menu"):
 		GameAPI.enter_main_menu()
 		return
@@ -109,25 +117,19 @@ func _has_scene(id: StringName) -> bool:
 	return MENU_SCREENS.has(id) and ResourceLoader.exists(String(MENU_SCREENS[id]))
 
 
-## Q-228: flaga przeplywu startu ustawiona na true (content_warning_seen / intro_seen) albo &"" – inne klucze
+## Q-228: flaga przeplywu startu ustawiona na true (content_warning_seen) albo &"" – inne klucze
 ## i wartosci nie-bool (scale_mode "integer", locale, window_size, glosnosci float) nic nie robia; bool("integer")
 ## to blad skryptu, dlatego sprawdzenie typu przed odczytem.
 static func start_flow_flag(p: Dictionary) -> StringName:
 	var key := StringName(str(p.get("key", "")))
-	if key != &"content_warning_seen" and key != &"intro_seen":
+	if key != &"content_warning_seen":
 		return &""
 	var value: Variant = p.get("value", false)
 	return key if value is bool and value else &""
 
 
 func _on_settings_changed(p: Dictionary) -> void:
-	var key := start_flow_flag(p)
-	if key == &"":
-		return
-	if key == &"content_warning_seen" and router.current() == &"content_warning":
-		router.back()
-		_start_flow()
-	elif key == &"intro_seen" and router.current() == &"intro":
+	if start_flow_flag(p) != &"" and router.current() == &"content_warning":
 		router.back()
 		_start_flow()
 
@@ -161,8 +163,8 @@ func _on_life_settled(summary: Dictionary) -> void:
 
 func _on_screen_opened(p: Dictionary) -> void:
 	var id := StringName(str(p.get("id", "")))
-	if id == GameAPI.SCREEN_SCAR_TREE:
-		router.show(&"scar_tree")
+	if id == GameAPI.SCREEN_SHARE_TRACK:
+		_show_share_track()
 	elif id == CreditHourScreen.ID:
 		router.show(id)  # zdejmuje się sam po `screen_closed` (najpierw widać odcisk pieczątki)
 	elif FLOW_SCREENS.has(id):
@@ -171,10 +173,28 @@ func _on_screen_opened(p: Dictionary) -> void:
 
 func _on_screen_closed(p: Dictionary) -> void:
 	var id := StringName(str(p.get("id", "")))
-	if id == GameAPI.SCREEN_SCAR_TREE and router.current() == &"scar_tree":
+	if id == GameAPI.SCREEN_SHARE_TRACK and router.current() == id:
 		router.back()
 	elif FLOW_SCREENS.has(id) and router.current() == id:
 		router.back()
+
+
+## Kurs udzialow (24.12.2026, zamiast Akt): dane ze snapshotu; dorysowany do konca -> share_track_seen, strzalka
+## wstecz -> close_share_track (logika decyduje: menu albo wybor Kregu).
+func _show_share_track() -> void:
+	var scr := router.show(GameAPI.SCREEN_SHARE_TRACK, ShareTrackSystem.to_json()) as ShareTrackScreen
+	if scr == null:
+		return
+	scr.z_index = SHARE_TRACK_Z
+	scr.back_pressed.connect(func() -> void: GameAPI.decide({"id": "close_share_track"}))
+	scr.caught_up.connect(func(_shares: int) -> void: _mark_track_seen())
+	if not scr.playing():
+		_mark_track_seen()  # bez dorysowania ekran zglosil caught_up jeszcze w _ready
+
+
+func _mark_track_seen() -> void:
+	if _listed_enabled(&"share_track_seen"):
+		GameAPI.decide({"id": "share_track_seen"})
 
 
 ## Ekran przeplywu M11 (plansza odblokowania, wybor postaci). Brak sceny – ta sama akcja logiki.
@@ -191,7 +211,7 @@ func _show_flow(id: StringName, args: Dictionary) -> void:
 		GameAPI.SCREEN_CHARACTER_SELECT:
 			GameAPI.decide.call_deferred({"id": "choose_character", "params": {"character": args2["selected"]}})
 		GameAPI.SCREEN_LEVEL_SELECT:
-			GameAPI.decide.call_deferred({"id": "begin_life"})
+			GameAPI.decide.call_deferred({"id": "choose_level", "params": LevelSystem.target()})
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -205,10 +225,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		Settings.set_value(&"fullscreen", not Settings.fullscreen)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed(&"ui_cancel") and router.current() == GameAPI.SCREEN_CHARACTER_SELECT:
-		# Esc z wyboru postaci: ekran spod spodu (podsumowanie) albo menu glowne (logika musi wrocic do stanu menu).
-		router.back()
-		if router.current() == &"main_menu":
-			GameAPI.enter_main_menu()
+		GameAPI.decide({"id": "back_to_levels"})
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed(&"ui_cancel"):
 		# Esc na ekranie bazowym w zyciu = menu pauzy; w menu pauzy = RESUME (router tego ekranu nie zdejmuje).

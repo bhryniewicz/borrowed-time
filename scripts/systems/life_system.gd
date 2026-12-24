@@ -4,7 +4,8 @@
 # potem GameAPI.end_life(&"sand_out"). Zero w pauzie albo przy otwartej nakladce Kajdan czeka na jej koniec.
 # Wygrana poziomu (21.12.2026): ChuteSystem.cleared → end_life(level_closed) przed sprawdzeniem piasku.
 # Wzor Blizn (D6 – ROBOCZE, dobiera Analityk): floor(minuty × scars_per_minute)
-# + premie first_bonuses + znalezione. Liczby: balance.json → life. Specyfikacja: mechaniki/00 §10, API.md.
+# + premie first_bonuses (w tym za ukonczone zlecenie) + znalezione; naliczanie i progi kursu – ShareTrackSystem.
+# Liczby: balance.json → life. Specyfikacja: mechaniki/00 §10, API.md.
 class_name LifeSystem
 extends RefCounted
 
@@ -125,6 +126,7 @@ func settle(summary: Dictionary) -> Dictionary:
 	s["trials_total"] = trials_total
 	s["wrong_currency"] = wrong_currency
 	s["victims_processed"] = victims_processed
+	s["finished"] = int(str(s.get("reason", "")) == String(LevelSystem.REASON_CLOSED))
 	var scars_time := floori(minutes * per_min + ResolveSystem.EPS)
 	var rows: Array = [{
 		"id": "minutes", "label_key": "SCARS_MINUTES_FMT", "args": {"m": floori(minutes), "k": per_min},
@@ -145,8 +147,7 @@ func settle(summary: Dictionary) -> Dictionary:
 	if scars_found > 0:
 		rows.append({"id": "found", "label_key": "SCARS_FOUND", "args": {}, "scars": scars_found})
 	var total := maxi(0, scars_time + bonus_total + scars_found)
-	var before := Meta.scars
-	Meta.scars += total
+	ShareGambleSystem.settle(s, total, s["finished"] == 1)  # Udzialy do kursu albo oferta „postaw premie”
 	Meta.lives_played += 1
 	for key: String in ["kills", "spared", "survivors", "trials_won"]:
 		Meta.totals[key] = int(Meta.totals.get(key, 0)) + int(s.get(key, 0))
@@ -166,14 +167,9 @@ func settle(summary: Dictionary) -> Dictionary:
 	s["scars_found"] = scars_found
 	s["scars_found_log"] = found_log.duplicate(true)
 	s["scars_total"] = total
-	s["scars_gained"] = total
-	s["scars_before"] = before
-	s["scars_after"] = Meta.scars
 	s["best_life_s"] = Meta.best_life_s
 	s["new_best"] = new_best
 	s["demon_key"] = _death_line()
-	if total != 0:
-		EventBus.emit(&"scars_changed", {"delta": total, "scars": Meta.scars, "source": "life"})
 	return s
 
 

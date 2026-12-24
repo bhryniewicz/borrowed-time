@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/cellar.gd" id="1_cellar"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/j4/side_panel_j4.tscn" id="4_panel"]
@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" path="res://scenes/cellar/wall.tscn" id="9_wall"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/field_frame_j4.tscn" id="10_frame"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/wave_badge_j4.tscn" id="13_wave"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/paused_field_j4.tscn" id="14_paused"]
 
 [node name="Cellar" type="Control"]
 layout_mode = 3
@@ -109,9 +108,6 @@ offset_right = 0.0
 offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="PausedField" parent="PlayField" instance=ExtResource("14_paused")]
-layout_mode = 0
 
 [node name="BottomLayer" type="Control" parent="."]
 layout_mode = 1

@@ -1,7 +1,8 @@
 # Twórcy – ekran dla `show_screen credits`. Menu główne nie ma tej pozycji (Z17, D211): na co dzień lista żyje
 # w zakładce CREDITS Ustawień (z `entries()`) i w napisach końcowych (CreditsRoll, `fill`).
-# 23.12.2026 – układ Ustawień (MenuPlateScreen): sztandar TWÓRCY, lista jako sam tekst (te same kroje i rozmiary co
-# zakładka), okrągły „wróć” na dole; z menu tło biura, z pauzy przyciemniona gra. Esc / „wróć” zamyka, ↑ ↓ przewija.
+# 23.12.2026 – układ Ustawień (MenuPlateScreen): sztandar TWÓRCY, lista jako sam tekst (nagłówki Grenze Gotisch,
+# reszta DocFont), okrągły „wróć” w lewym dolnym rogu; z menu tło biura, z pauzy przyciemniona gra.
+# Esc / „wróć” zamyka, ↑ ↓ przewija.
 # Czyta data/credits.json, gdy istnieje (format ROBOCZY, tolerancyjny):
 # {"sections": [{"title_key"|"title", "lines": ["tekst" | {"text_key"|"text"}]}]}. Brak pliku – pusty fallback
 # (UI_CREDITS_EMPTY). Fonty gry (FONT_LINES) dopisane zawsze (licencje w assets/fonts).
@@ -16,8 +17,10 @@ const FONT_LINES: Array[String] = [
 	"Special Elite – Astigmatic (Apache 2.0)",
 	"Pixelify Sans – Stefie Justprince (SIL OFL 1.1)",
 ]
-const LIST_Y := 250.0
-const LIST_H := 620.0
+const LINE_PX := 26  # nazwiska i licencje: Special Elite
+const BANNER_Y := 120.0
+const LIST_Y := 262.0
+const LIST_H := 640.0
 const SCROLL_STEP := 60
 
 var _scroll: ScrollContainer
@@ -41,7 +44,7 @@ func _exit_tree() -> void:
 
 
 func _build() -> void:
-	_banner("UI_CREDITS_TITLE", SettingsScreen.BANNER_Y)
+	_banner("UI_CREDITS_TITLE", BANNER_Y, ScreenBannerCenter.SMALL)
 	_scroll = ScrollContainer.new()
 	_scroll.name = "List"
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -53,12 +56,19 @@ func _build() -> void:
 	fill(list)
 	var back := ArrowButton.back()
 	back.name = "Back"
-	back.position = Vector2(roundf((DESIGN.x - back.diameter()) * 0.5), SettingsScreen.BACK_Y)
 	back.pressed.connect(func() -> void:
 		AudioHub.play("ui_back")
 		get_tree().call_group(&"main", &"close_screen"))
 	_plate.add_child(back)
+	back.position = SettingsScreen.back_at(size)
 	ring([back] as Array[Control], back)
+
+
+func _place() -> void:
+	super()
+	var back := _plate.get_node_or_null(^"Back") as Control
+	if back != null:
+		back.position = SettingsScreen.back_at(size)
 
 
 func _input(event: InputEvent) -> void:
@@ -100,7 +110,8 @@ static func entries() -> Array:
 	return out
 
 
-## Lista twórców do kontenera (ten ekran i napisy końcowe CreditsRoll) – wygląd zakładki CREDITS w Ustawieniach.
+## Lista twórców do kontenera (ten ekran i napisy końcowe CreditsRoll) – nagłówki Grenze Gotisch, tekst
+## krojem druków (DocFont).
 static func fill(list: VBoxContainer, center := true) -> void:
 	var align := HORIZONTAL_ALIGNMENT_CENTER if center else HORIZONTAL_ALIGNMENT_LEFT
 	for e: Array in entries():
@@ -109,7 +120,6 @@ static func fill(list: VBoxContainer, center := true) -> void:
 			t.horizontal_alignment = align
 			list.add_child(t)
 		for ln: String in e[1]:
-			var l := MenuBits.silk(ln, SettingsRow.VALUE_PX, Pal.BONE_SHADE)
-			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			var l := MenuBits.body(ln, Pal.BONE_SHADE, LINE_PX)
 			l.horizontal_alignment = align
 			list.add_child(l)

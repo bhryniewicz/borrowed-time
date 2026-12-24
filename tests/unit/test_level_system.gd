@@ -112,7 +112,7 @@ func test_circle_unlock_plate_before_summary() -> void:
 func test_characters_plate_then_circle() -> void:
 	Meta.levels_closed = ["1:1", "1:2"] as Array[String]
 	Meta.characters_unlocked = [&"condemned"] as Array[StringName]
-	Meta.lives_played = 5
+	Meta.scars = ShareTrackSystem.threshold("person", &"butcher")
 	_close(1, 3)
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_UNLOCK, "najpierw postac")
 	var guard := 0
@@ -297,7 +297,6 @@ func test_level_seen_persists() -> void:
 	Meta.levels_closed = ["1:1"] as Array[String]
 	assert_eq(_mark(1, 1)["reason"], "not_available", "poza level_select")
 	GameAPI.decide({"id": "next_life"})
-	GameAPI.decide({"id": "choose_character", "params": {"character": "condemned"}})
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LEVEL_SELECT)
 	var listed := GameAPI.available_actions().filter(func(a: Dictionary) -> bool: return a["id"] == &"level_seen")
 	assert_eq(listed.map(func(a: Dictionary) -> Dictionary: return a["params"]),

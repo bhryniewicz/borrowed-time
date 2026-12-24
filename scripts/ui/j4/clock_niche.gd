@@ -35,7 +35,9 @@ const COST_GAP := 4
 const COST_EVERY_S := 0.25
 const SPIN_ACTION := &"pull_lever"
 ## ikona czasu przy koszcie (zamiast małej klepsydry), komórka 2 px: # obrys, o tarcza, x wskazówki
-const MINI: Array[String] = ["..####..", ".#oooo#.", "#ooxooo#", "#ooxooo#", "#ooxxxo#", "#oooooo#", ".#oooo#.", "..####.."]
+const MINI: Array[String] = [
+	"..####..", ".#oooo#.", "#ooxooo#", "#ooxooo#", "#ooxxxo#", "#oooooo#", ".#oooo#.", "..####..",
+]
 
 var follow_run := true
 ## Slot czasu w układzie węzła (jak w HourglassNiche).

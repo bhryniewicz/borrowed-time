@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Klatki z render.mjs → taśmy gry (assets/sprites/v3/transitions/).
+"""Klatki z render.mjs (biurowe po paint.py) → taśmy gry (assets/sprites/v3/transitions/).
 
-python3 pack.py gate|stamp|drawer|lift <katalog klatek>
+python3 pack.py gate|stamp|lift <katalog klatek>
 gate:   transition_gate.webp (RGBA premultiplied, siatka 4 × n, 960×540) + transition_gate_shut.webp (1920×1080)
 reszta: transition_<r>.webp (scena bez ekranu), transition_<r>_shade.webp (ile widać ekranu × cień),
         transition_<r>_still.webp (ostre klatki 1920×1080: uderzenie i zakrycie – parami scena | cień, jedna pod drugą),

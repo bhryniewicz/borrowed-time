@@ -1,6 +1,7 @@
 # Wybór Kajdan = ROZPORZĄDZENIA (autor 23.12.2026): nadzór wykrył nieprawidłowości i nakłada na firmę represje.
 # Bez demona i dymka – druki UNDEVIL INC. (DecreeForm) jak przy wyborze losu Ocalonego (SurvivorForms): tyle, ile kart
-# w `run.years_state.offer.cards`. U góry wpis z tytułem, uzasadnieniem i linią stanu (oko i etap Niepokoju, fala).
+# w `run.years_state.offer.cards`. U góry sam tytuł i uzasadnienie (autor 24.12.2026: bez linii
+# nadzoru, fali i „do śmierci”).
 # Nakładkę otwiera i zamyka Piwnica (screen_opened / screen_closed `shackle_pick`), piasek stoi (pauza `shackles`
 # z systemu). Wybór i sam stempel jako jedyna animacja – jak w SurvivorForms. Decyzja
 # `pick_shackle {shackle}` idzie dopiero po pieczątce i zaniku druków – po niej Piwnica zwalnia ten węzeł, a przy
@@ -8,18 +9,15 @@
 class_name ShacklePickScreen
 extends SurvivorForms
 
-const EYE_BOX := Vector2(32, 32)
 const BODY_W := 1370.0
 const BODY_PX := 22  # mniejszy, aż każde zdanie zmieści się w wierszu
 const BODY_MIN_PX := 19
 const DECREE_HEAD_Y := 36.0
-const DECREE_TOP := 240.0  # wyższy nagłówek (trzy wiersze) – druki niżej niż u Ocalonego
-const LINE_PX := 20
+const DECREE_TOP := 212.0  # tytuł i dwa wiersze uzasadnienia – druki niżej niż u Ocalonego
 const SIDE_PAD := 24.0
 
 var _title: Label
 var _body: Label
-var _eye: TextureRect
 
 
 ## Kontrakt ekranów Piwnicy – ten bierze wszystko ze snapshotu.
@@ -51,13 +49,9 @@ func _build_head() -> void:
 	_body.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	for l: Label in [_title, _body]:
 		_head.add_child(l)
-	var line := UiBits.hbox(10)
-	line.alignment = BoxContainer.ALIGNMENT_CENTER
-	_eye = UiAssets.boxed(&"icon_unrest_1", EYE_BOX)
-	line.add_child(_eye)
-	_sub = head_label("", LINE_PX, Pal.FLESH)
-	line.add_child(_sub)
-	_head.add_child(line)
+	_sub = head_label("", SUB_PX, Pal.BONE_SHADE)  # klasa bazowa wpisuje tu podpis – ten ekran go nie ma
+	_sub.visible = false
+	_head.add_child(_sub)
 
 
 func _notification(what: int) -> void:
@@ -67,14 +61,9 @@ func _notification(what: int) -> void:
 
 ## Druki z bieżącej oferty; bez oferty ekran zostaje pusty (zamknie go Piwnica).
 func _open() -> void:
-	var view := ShackleBits.shackle_state()
 	_options = _read_options()
 	if _options.is_empty():
 		return
-	var offer: Dictionary = view["offer"]
-	var stage := int(offer.get("stage", 1))
-	var key := ShackleBits.stage_key(view, stage)
-	UiAssets.fit(_eye, ShackleBits.unrest_icon(stage, key), EYE_BOX)
 	_title.text = tr("UI_DECREE_TITLE")
 	_fill_body(tr("UI_DECREE_BODY"))
 	_show_forms()
@@ -88,19 +77,8 @@ func _fill_body(s: String) -> void:
 	_body.text = s
 
 
-## Linia stanu: etap Niepokoju, fala, a przy kilku wyborach z rzędu – który z ilu.
 func _sub_text() -> String:
-	var view := ShackleBits.shackle_state()
-	var offer: Dictionary = view.get("offer", {})
-	var stage := int(offer.get("stage", 1))
-	var wave := 0
-	for s: Dictionary in view.get("stages", []):
-		if int(s.get("stage", 0)) == stage:
-			wave = int(s.get("wave", 0))
-	var many := int(offer.get("pick_count", 1)) > 1
-	return tr("UI_DECREE_SUB_MANY_FMT" if many else "UI_DECREE_SUB_FMT").format({
-		"stage": ShackleBits.unrest_name(stage, ShackleBits.stage_key(view, stage)), "n": wave,
-		"i": int(offer.get("pick_index", 1)), "count": int(offer.get("pick_count", 1))})
+	return ""
 
 
 func _read_options() -> Array[Dictionary]:

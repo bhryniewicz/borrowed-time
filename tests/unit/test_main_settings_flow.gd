@@ -1,6 +1,6 @@
 extends GutTest
-# Q-228 (a): main.gd → _on_settings_changed reaguje tylko na flagi przeplywu startu (content_warning_seen,
-# intro_seen) ustawione na true. Ustawienia tekstowe / liczbowe (scale_mode "integer", locale, window_size,
+# Q-228 (a): main.gd → _on_settings_changed reaguje tylko na flagi przeplywu startu (content_warning_seen)
+# ustawiona na true. Ustawienia tekstowe / liczbowe (scale_mode "integer", locale, window_size,
 # glosnosci) nie moga rzucac bledu bool("integer") ani ruszac przeplywu.
 
 const TMP := preload("res://tests/tmp_paths.gd")
@@ -29,12 +29,11 @@ func after_each() -> void:
 
 func test_flow_flags_true() -> void:
 	assert_eq(MainScript.start_flow_flag({"key": "content_warning_seen", "value": true}), &"content_warning_seen")
-	assert_eq(MainScript.start_flow_flag({"key": "intro_seen", "value": true}), &"intro_seen")
+	assert_eq(MainScript.start_flow_flag({"key": "intro_seen", "value": true}), &"", "stare intro usuniete")
 
 
 func test_flow_flags_false_ignored() -> void:
 	assert_eq(MainScript.start_flow_flag({"key": "content_warning_seen", "value": false}), &"")
-	assert_eq(MainScript.start_flow_flag({"key": "intro_seen", "value": false}), &"")
 
 
 func test_text_and_number_values_ignored() -> void:
@@ -42,7 +41,7 @@ func test_text_and_number_values_ignored() -> void:
 	assert_eq(MainScript.start_flow_flag({"key": "locale", "value": "pl"}), &"")
 	assert_eq(MainScript.start_flow_flag({"key": "window_size", "value": "1280x720"}), &"")
 	assert_eq(MainScript.start_flow_flag({"key": "volume_music", "value": 0.5}), &"")
-	assert_eq(MainScript.start_flow_flag({"key": "intro_seen", "value": "true"}), &"", "tylko prawdziwy bool")
+	assert_eq(MainScript.start_flow_flag({"key": "content_warning_seen", "value": "true"}), &"", "tylko prawdziwy bool")
 	assert_eq(MainScript.start_flow_flag({"key": "reduce_motion", "value": true}), &"", "inne flagi bool – bez przeplywu")
 	assert_eq(MainScript.start_flow_flag({}), &"")
 

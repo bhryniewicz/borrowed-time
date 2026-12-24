@@ -1,7 +1,7 @@
 # Ostrzeżenie o treściach 18+. Raz na instalację, przed menu (main.gd: !Settings.content_warning_seen).
 # 23.12.2026 – styl menu głównego (MenuPlateScreen): przyciemnione biuro, sztandar OSTRZEŻENIE, duże „18+” (`alarm` –
-# treści dla dorosłych), zdanie krojem maszynowym i jedna pozycja ROZUMIEM (sam napis z bordową kreską). Bez okna
-# i planszy `intro_cellar`. Krew zawsze pełna (D270) – bez wyboru.
+# treści dla dorosłych), zdanie krojem maszynowym i jedna pozycja ROZUMIEM (sam napis z bordową kreską). Bez okna.
+# Krew zawsze pełna (D270) – bez wyboru.
 # ROZUMIEM → Settings.set_value(content_warning_seen, true) – main.gd idzie dalej.
 class_name ContentWarningScreen
 extends MenuPlateScreen

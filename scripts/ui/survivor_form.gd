@@ -6,8 +6,8 @@
 # i puste zdjęcie. Niedostępny: druk przygaszony, a w polu pieczątki czerwony odcisk z powodem.
 # Wybór: klik w dowolne miejsce druku; jedyną animacją wyboru jest stempel (autor 23.12.2026) – `stamp`: spada, w chwili
 # uderzenia sygnał `hit`, zostaje odcisk, a druk ani drgnie. Wskazanie jest nieruchome: pole pieczątki zapala ramkę
-# i pokazuje blady ślad pieczęci, pozostałe druki są przygaszone. Wejście: `unfold` – druk wjeżdża spod dolnej
-# krawędzi ekranu. „Ogranicz ruch” – od razu stan końcowy.
+# (odcisk dopiero po kliknięciu – autor 24.12.2026), pozostałe druki są przygaszone.
+# Wejście: `unfold` – druk wjeżdża spod dolnej krawędzi ekranu. „Ogranicz ruch” – od razu stan końcowy.
 class_name SurvivorForm
 extends Control
 
@@ -46,7 +46,6 @@ const STAMP_DEG := -6.0
 const WHY_PX := 28
 const WHY_PAD := Vector2(16, 12)
 const TOOL := Vector2(170, 234)
-const GHOST_A := 0.22
 const DIM_OTHER := 0.24
 const DIM_OFF := 0.3
 const PHOTO_OFF := 0.55  # zdjęcie na niedostępnym druku dodatkowo przygaszone
@@ -62,7 +61,7 @@ var _hit_sent := false
 var _body: Control  # druk razem z cieniem (wjazd)
 var _sheet: Control  # papier z treścią
 var _mark: Control  # ramka wskazanego pola pieczątki
-var _ghost: TextureRect
+var _imprint: TextureRect
 var _tool: TextureRect
 
 
@@ -170,9 +169,9 @@ func _foot() -> void:
 	_mark.position = FIELD.position
 	_mark.size = FIELD.size
 	_mark.draw.connect(func() -> void: draw_field(_mark))
-	_ghost = LevelPaper.stamp(FIELD.grow(-STAMP_PAD), STAMP_DEG)
-	_ghost.name = "Stamp"
-	_sheet.add_child(_ghost)
+	_imprint = LevelPaper.stamp(FIELD.grow(-STAMP_PAD), STAMP_DEG)
+	_imprint.name = "Stamp"
+	_sheet.add_child(_imprint)
 
 
 ## Wskazane pole: grubsze kreski na tych samych miejscach co nadruk i lekki tusz pod nimi.
@@ -318,9 +317,8 @@ func _apply() -> void:
 	var dim := DIM_OFF if not available() else (DIM_OTHER if muted and _anim != &"stamp" else 0.0)
 	_sheet.modulate = LevelPaper.shade(dim)
 	var stamped := _anim == &"stamp" and _hit_sent and (Settings.reduce_motion or _t >= FALL_S + HOLD_S)
-	if _ghost != null:
-		_ghost.visible = stamped or lit
-		_ghost.modulate.a = 1.0 if stamped else GHOST_A
+	if _imprint != null:
+		_imprint.visible = stamped
 		_mark.visible = lit
 	_apply_tool()
 

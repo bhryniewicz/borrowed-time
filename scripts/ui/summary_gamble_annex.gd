@@ -1,10 +1,10 @@
-# SummaryGambleAnnex – ANEKS do raportu po zleceniu: „postaw premię” (PROPOZYCJA wg pomysłu autora z 23.12.2026).
+# SummaryGambleAnnex – ANEKS do raportu po zleceniu: „postaw premię” (decyzja autora 24.12.2026).
 # Mały druk działu inwestycji wysuwa się spod raportu w lewo i zostaje przypięty dwiema zszywkami (`pins` – leżą nad
 # raportem). Na nim notowanie premii (SummaryGambleChart: dwa możliwe wyniki z szansami) i dwa pola:
 #   BIORĘ   – stempel, zszywki puszczają, aneks chowa się pod raport (`closed`), nic więcej się nie zmienia;
 #   STAWIAM – stempel, kurs rusza, na końcu pieczątka WYPŁACONO / UMORZONO (`settled` w chwili uderzenia).
-# Wynik podaje dostarczona oferta (docelowo Mechanik – losowanie w systemie, nie tutaj). Oferta:
-#   {stake, win, chance, stamp: "double"|"half", won}. Klik w trakcie losowania – od razu wynik.
+# Oferta: {stake, win, chance [%]}. Wynik daje `decide(stake: bool) -> {accepted, won}` (ekran: GameAPI
+# gamble_shares) w chwili wyboru – tu nic się nie losuje. Klik w trakcie losowania – od razu wynik.
 class_name SummaryGambleAnnex
 extends Control
 
@@ -43,6 +43,8 @@ const SHAKE_STEP_S := 0.034
 
 var pins := Control.new()  # zszywki – ekran kładzie je nad raportem, w tym samym miejscu co aneks
 var _offer: Dictionary = {}
+var _decide: Callable
+var _won := false
 var _state := &""  # &"" schowany | &"open" czeka na decyzję | &"draw" losowanie | &"done"
 var _body: Control
 var _chart: SummaryGambleChart
@@ -50,8 +52,9 @@ var _take: SummaryGambleField
 var _stake: SummaryGambleField
 
 
-func _init(offer: Dictionary, doc_no: String) -> void:
+func _init(offer: Dictionary, doc_no: String, decide: Callable) -> void:
 	_offer = offer
+	_decide = decide
 	name = "GambleAnnex"
 	size = SIZE
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -87,7 +90,7 @@ func _init(offer: Dictionary, doc_no: String) -> void:
 		_body.add_child(f)
 		f.pressed.connect(choose.bind(f == _stake))
 	_take.hit.connect(_leave)
-	_stake.hit.connect(func() -> void: _after(THINK_S, _chart.run.bind(bool(_offer.get("won", false)))))
+	_stake.hit.connect(func() -> void: _after(THINK_S, func() -> void: _chart.run(_won)))
 	for y in STAPLES:
 		var s := LevelPaper.art(UiAssets.texture(STAPLE, Vector2i(12, 44)), Rect2(STAPLE_X, y, 12, 44))
 		s.visible = false
@@ -156,6 +159,9 @@ func choose(stake: bool) -> void:
 	_take.active = false
 	_stake.active = false
 	_state = &"draw"
+	var r: Dictionary = _decide.call(stake)
+	stake = bool(r.get("accepted", false))
+	_won = bool(r.get("won", false))
 	chosen.emit(stake)
 	(_take if stake else _stake).reject()
 	(_stake if stake else _take).stamp()
@@ -198,11 +204,11 @@ func _gone() -> void:
 # --- wynik ---
 
 func _verdict() -> void:
-	var won := bool(_offer.get("won", false))
+	var won := _won
 	if not Settings.reduce_motion:
-		AudioHub.play("reel_payout" if won else "backfire")
+		AudioHub.play("reel_payout_v3" if won else "backfire")
 	var lang := "pl" if TranslationServer.get_locale().begins_with("pl") else "en"
-	var id := "summary_gamble_%s_%s" % [str(_offer.get("stamp", "double")) if won else "lost", lang]
+	var id := "summary_gamble_%s_%s" % ["double" if won else "lost", lang]
 	var tex := UiAssets.texture(StringName(id))
 	var px := tex.get_size()
 	var st := LevelPaper.art(tex, Rect2((PLOT_MID - px * 0.5).round(), px))

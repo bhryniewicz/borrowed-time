@@ -102,12 +102,12 @@ void fragment() {
 	col += ridge * shiver * wet * field * (1.0 - ash) * mix(c_hot.rgb, c_bone.rgb, 0.45) * 0.55;
 	col += (src * 0.8 + g * red * 0.9) * glare * mix(red, vec3(1.0), ash) * mix(0.35, 1.0, field);
 	if (cloud > 0.0 && p.y < 460.0 && field > 0.0) {
-		vec2 c = p / vec2(300.0, 150.0);
+		vec2 c = p / vec2(190.0, 105.0);
 		float n = fbm(c + vec2(time_s * -0.16, fbm(c * 1.5 + time_s * 0.12) * 1.6));
 		float hang = vn(vec2(p.x / 17.0, p.y / 260.0 - time_s * 0.9)) * vn(vec2(p.x / 61.0, 3.0));  // skapujące nitki
-		float dens = smoothstep(0.34, 0.66, n + 0.40 + hang * 0.45 * (1.0 - ash) - p.y / 300.0) * cloud * field;
-		float puff = smoothstep(0.28, 0.75, n);
-		vec3 cc = mix(mix(c_deep.rgb * 0.45, c_blood.rgb * 0.62, puff * puff), mix(c_soot.rgb, c_grey.rgb * 0.8, puff), ash);
+		float dens = smoothstep(0.34, 0.60, n + 0.52 + hang * 0.45 * (1.0 - ash) - p.y / 300.0) * cloud * field;
+		float puff = smoothstep(0.34, 0.72, n) * (0.65 + 0.35 * smoothstep(0.0, 240.0, p.y));
+		vec3 cc = mix(mix(c_deep.rgb * 0.40, c_blood.rgb * 0.50, puff * puff), mix(c_soot.rgb, c_grey.rgb * 0.8, puff), ash);
 		col = mix(col, cc, clamp(dens * 0.94, 0.0, 1.0));
 	}
 	if (rain > 0.0 && field > 0.0) {

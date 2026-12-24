@@ -1,12 +1,11 @@
-# Zrzuty kontrolne M11 (Grafik): wybór postaci, plansza odblokowania, wybór Paktu – NA PRAWDZIWYM STANIE: gra
+# Zrzuty kontrolne M11 (Grafik): wybór postaci, plansza odblokowania – NA PRAWDZIWYM STANIE: gra
 # (main.tscn) + Meta ustawiona przed startem (jak testy GUT M11) + akcje GameAPI (`next_life`, `debug_end_life`).
 # Użycie: godot --path . res://tests/scenes/m11_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 12 -- --state=<stan> [--locale=pl] [--motion=reduced]
 # Stany: select (3 odblokowane, zaznaczony Rzeźnik), select_penitent (wzorzec v6 odblokowanej), select_gambler
 #   (zablokowany, ANY ONE OF – wzorzec v6 zablokowanej), select_clockmaker (zablokowany, 1 cel), select_clockmaker_open
 #   (odblokowany – plus/minus, Q-212), select_first (Skazaniec), unlock (po 2. życiu – THE BUTCHER),
-#   unlock_two (dwie plansze naraz – pierwsza), pact (Krąg V, 3 wyryte – nic nie wybrane), pact_flesh (wybrany
-#   Pakt Ciała), pact_none (NO PACT), pact_two (2 wyryte – karty na środku).
+#   unlock_two (dwie plansze naraz – pierwsza).
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -22,10 +21,9 @@ func _ready() -> void:
 			TranslationServer.set_locale(a.get_slice("=", 1))
 		elif a == "--motion=reduced":
 			Settings.reduce_motion = true
-	# M12: bez ostrzeżenia i intro (świeży HOME), bez zapisu ustawień
+	# M12: bez ostrzeżenia (świeży HOME), bez zapisu ustawień
 	Settings.persist = false
 	Settings.content_warning_seen = true
-	Settings.intro_seen = true
 	Save.enabled = false
 	Meta.reset()
 	_setup_meta()
@@ -49,27 +47,20 @@ func _setup_meta() -> void:
 			Meta.character_goals = {"recruited_total": 6, "lives_by_character": {"condemned": 2, "penitent": 1}}
 			if _state == "select_clockmaker_open":
 				Meta.characters_unlocked.append(&"clockmaker")
-	if _state.begins_with("pact"):
-		var ids: Array[StringName] = [&"pact_of_hours", &"pact_of_flesh", &"pact_of_the_flock"]
-		if _state == "pact_two":
-			ids = [&"pact_of_hours", &"pact_of_the_flock"]
-		Meta.perks_owned = ids
-		for id in ids:
-			Meta.perks_paid[String(id)] = 0
-		Meta.circle_unlocked = 5
-		Meta.scars = 212
 
 
 func _after() -> void:
 	await _wait(0.3)
-	# M12: gra startuje w menu głównym – BEGIN (`next_life`) prowadzi do wyboru postaci / Paktu
+	# M12: gra startuje w menu głównym – BEGIN (`next_life`) prowadzi do teczek, potem do wyboru postaci
 	# (odblokowanie: najpierw życie z menu, potem `debug_end_life` – inaczej zrzut zostaje w menu)
 	if true:
 		for a: Dictionary in GameAPI.available_actions():
 			if a["id"] == &"next_life" and a.get("enabled", true):
 				GameAPI.decide({"id": "next_life"})
-				if not _state.begins_with("select"):
-					GameAPI.decide({"id": "begin_life"})  # Pakt: Krąg V → pact_choice; reszta: życie
+				if _state.begins_with("select"):
+					GameAPI.decide({"id": "choose_level", "params": LevelSystem.target()})
+				else:
+					GameAPI.decide({"id": "begin_life"})
 				await _wait(0.3)
 				break
 	match _state:
@@ -85,12 +76,6 @@ func _after() -> void:
 			for i in absi(n):
 				_key(KEY_E if n > 0 else KEY_Q)
 				await _wait(0.1)
-		"pact_flesh":
-			_key(KEY_E)
-			await _wait(0.1)
-			_key(KEY_E)
-		"pact_none":
-			_key(KEY_N)
 	await _wait(0.5)
 	print("probe m11: state=%s screen=%s" % [_state, GameAPI.between_screen])
 

@@ -1,8 +1,8 @@
 # Efekty i staty. Instancja na zycie: Run.effects. Systemy czytaja staty przez Run.effects.stat(&"id").
 # Typy efektow: data/effects_catalog.json (implemented: stat_mod, add_sand_instant – M1; M3: stop_sand_timed,
 # add_blood/add_souls/add_scrap, flag_set, event_hook, extra_life_minute_once). Typ planned/nieznany = jedno
-# ostrzezenie na typ, efekt pominiety. Zrodlo zawsze z prefiksem: perk:<id>, pact:<id> (cena Paktu)…
-# Start zycia (M3): apply_life_start() naklada perki z Meta.perks_owned (+ ceny Paktow).
+# ostrzezenie na typ, efekt pominiety. Zrodlo zawsze z prefiksem: perk:<id>, character:<id>…
+# Start zycia (M3): apply_life_start() naklada perki zycia (Run.perks).
 # Hooki (event_hook) lacza sie z EventBus przy nalozeniu i rozlaczaja w dispose() / remove_source().
 # Czas efektow na czas liczony w Run.life_time_ticks – stoi w pauzie (E6), plynie przy Zatrzymanej Klepsydrze.
 # M4: zetony EffectChip (mod z polem chip: Sklep – Laska) i boosty jednej Maszyny
@@ -61,8 +61,8 @@ var rescues: Array[Dictionary] = []
 var machine_boosts: Array[Dictionary] = []
 ## M4: pozycje Lady odblokowane efektem counter_item_unlock: item -> source.
 var unlocked_items: Dictionary = {}
-## M6: pomocnicy na start zycia (start_with_helper – Pact of the Flock; M11 Zegarmistrz): [{class, perk, source}];
-## class "choice" = Meta.perk_choices[perk] albo wg rodziny Maszyny startowej. Czyta HelperSystem.start_life.
+## M6: pomocnicy na start zycia (start_with_helper – Third Hand; M11 Zegarmistrz): [{class, perk, source}];
+## Czyta HelperSystem.start_life.
 var start_helpers: Array[Dictionary] = []
 ## M8: zegary bez statu (zeton z licznikiem; opcjonalny efekt na koniec – delayed): {id, source, until_tick, chip,
 ## effect}. Ten sam id + zrodlo odswieza (E6). Koniec -> boost_ended {reason: expired} (+ efekt).
@@ -627,22 +627,17 @@ func _apply_m6(type: StringName, effect: Dictionary, source: StringName) -> bool
 	return true
 
 
-## Start zycia (M3): perki z Meta.perks_owned (zrodlo perk:<id>); wyryty Pakt takze cena (price_effects, zrodlo
-## pact:<id>). Perk nieznany – jedno ostrzezenie, pominiety; placeholder – pominiety.
+## Start zycia (M3): perki zycia Run.perks (zrodlo perk:<id>). Perk nieznany – jedno ostrzezenie, pominiety.
 ## M9 Kajdany, M11 postac. Zwraca id nalozonych perkow.
 func apply_life_start() -> Array[StringName]:
 	var applied: Array[StringName] = []
-	for id: StringName in Meta.perks_owned:
+	for id: StringName in Run.perks:
 		var def := DB.get_def(&"perks", id) as PerkDef
 		if def == null:
-			_warn_once("perk:" + id, "EffectSystem: wyryty perk '%s' bez definicji w data/perks/ – pominiety" % id)
-			continue
-		if def.status == &"placeholder":
+			_warn_once("perk:" + id, "EffectSystem: perk '%s' bez definicji w data/perks/ – pominiety" % id)
 			continue
 		for e in def.effects:
 			apply_effect(e, StringName("perk:%s" % id))
-		for e in def.price_effects:
-			apply_effect(e, StringName("pact:%s" % id))
 		applied.append(id)
 	return applied
 

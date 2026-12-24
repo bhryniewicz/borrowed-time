@@ -20,7 +20,6 @@ func _ready() -> void:
 	Save.enabled = false
 	Settings.persist = false
 	TranslationServer.set_locale(_lang)
-	Meta.perks_owned = [&"sand_reserve", &"slow_grains", &"borrowed_minute", &"steady_hand"]
 	add_child(MAIN.instantiate())
 	_run.call_deferred()
 
@@ -38,7 +37,8 @@ func _act(id: StringName) -> void:
 
 func _run() -> void:
 	await _wait(0.3)
-	GameAPI.start_life({"seed": 14, "character": "clockmaker"})
+	GameAPI.start_life({"seed": 14, "character": "clockmaker",
+		"perks": ["sand_reserve", "slow_grains", "borrowed_minute", "steady_hand"]})
 	Run.blood = 25400
 	Run.souls = 1180
 	for i in 4:

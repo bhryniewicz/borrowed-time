@@ -1,6 +1,7 @@
-# Przeplyw miedzy zyciami (21.12.2026, decyzja autora): menu / podsumowanie → next_life → character_select (zawsze) →
-# choose_character → level_select (teczki Kregow, druki poziomow; back_to_characters) → begin_life {character?,
-# circle?, level?, seed?} → zycie. Ekran wyboru Paktu usuniety 22.12.2026.
+# Przeplyw miedzy zyciami (24.12.2026, decyzja autora: teczka PRZED postacia): menu / podsumowanie → next_life →
+# level_select (teczki Kregow, druki poziomow) → choose_level {circle, level} → character_select (back_to_levels) →
+# choose_character {character} → zycie. begin_life {character?, circle?, level?, seed?} – start od razu, bez ekranow
+# (boty, runner, testy). Ekran wyboru Paktu usuniety 22.12.2026.
 # Po rozliczeniu jedna kolejka plansz: postacie (character_unlock), potem Kregi (circle_unlock) – continue_unlock,
 # na koncu podsumowanie. Stan: GameAPI (between_screen, pending_unlocks, pending_circles) i Meta
 # (last_character, last_circle, last_level). Bez wezlow (jak GameMenu).
@@ -86,26 +87,29 @@ static func _pop_unlock() -> Dictionary:
 
 # --- akcje startu -------------------------------------------------------------------------------------------------
 
-## next_life, choose_character per postac, back_to_characters, circle_seen per otwarty nieobejrzany Krag,
-## level_seen per odblokowany nieobejrzany poziom (tylko na level_select),
+## next_life, choose_level per poziom, choose_character per postac (start zycia), back_to_levels,
+## circle_seen per otwarty nieobejrzany Krag, level_seen per odblokowany nieobejrzany poziom (tylko na level_select),
 ## begin_life: {} (ostatni wybor), {character} per postac, {circle, level} per poziom. decide przyjmuje tez dowolne
 ## polaczenie pol – begin_listed().
 static func start_actions(out: Array[Dictionary]) -> void:
 	var nl := GameAPI._action(&"next_life", GameAPI.KIND_META, {}, {}, true, &"", "ACTION_NEXT_LIFE")
 	nl["preview"] = to_json()
 	out.append(nl)
+	_choose_level_actions(out)
 	for d in CharacterSystem.all_defs():
-		var can := CharacterSystem.can_play(d.id, GameAPI.allow_locked)
-		out.append(GameAPI._action(&"choose_character", GameAPI.KIND_META, {"character": String(d.id)}, {},
-			bool(can["ok"]), can["why"], "ACTION_CHOOSE_CHARACTER"))
-	var on_levels := GameAPI.between_screen == GameAPI.SCREEN_LEVEL_SELECT
-	out.append(GameAPI._action(&"back_to_characters", GameAPI.KIND_META, {}, {}, on_levels,
-		&"" if on_levels else GameAPI.WHY_SCREEN, "ACTION_BACK_TO_CHARACTERS"))
+		var b := begin_listed({"character": String(d.id)})
+		var ch := GameAPI._action(&"choose_character", GameAPI.KIND_META, {"character": String(d.id)}, {},
+			bool(b["enabled"]), b["why_disabled"], "ACTION_CHOOSE_CHARACTER")
+		ch["preview"] = b["preview"]
+		out.append(ch)
+	var on_chars := GameAPI.between_screen == GameAPI.SCREEN_CHARACTER_SELECT
+	out.append(GameAPI._action(&"back_to_levels", GameAPI.KIND_META, {}, {}, on_chars,
+		&"" if on_chars else GameAPI.WHY_SCREEN, "ACTION_BACK_TO_LEVELS"))
 	for n in range(1, Meta.circle_unlocked + 1):
 		if not Meta.circles_seen.has(n):
 			out.append(GameAPI._action(&"circle_seen", GameAPI.KIND_META, {"circle": n}, {}, true, &"",
 				"ACTION_CONTINUE_UNLOCK"))
-	if on_levels:
+	if GameAPI.between_screen == GameAPI.SCREEN_LEVEL_SELECT:
 		_level_seen_actions(out)
 	for d2 in CharacterSystem.all_defs():
 		out.append(begin_listed({"character": String(d2.id)}))
@@ -113,6 +117,16 @@ static func start_actions(out: Array[Dictionary]) -> void:
 	for c in range(1, DB.circle_count() + 1):
 		for lv in range(1, LevelSystem.level_count() + 1):
 			out.append(begin_listed({"circle": c, "level": lv}))
+
+
+## choose_level per poziom: tylko naprawde odblokowany (wybor zapisuje Meta – symulacja z --allow-locked albo
+## wymuszonym Kregiem startuje przez begin_life).
+static func _choose_level_actions(out: Array[Dictionary]) -> void:
+	for c in range(1, DB.circle_count() + 1):
+		for lv in range(1, LevelSystem.level_count() + 1):
+			var can := LevelSystem.can_play(c, lv)
+			out.append(GameAPI._action(&"choose_level", GameAPI.KIND_META, {"circle": c, "level": lv}, {},
+				bool(can["ok"]), can["why"], "ACTION_CHOOSE_LEVEL"))
 
 
 static func _level_seen_actions(out: Array[Dictionary]) -> void:
@@ -157,16 +171,18 @@ static func _resolve(params: Dictionary) -> Dictionary:
 
 static func decide(id: StringName, params: Dictionary) -> Dictionary:
 	match id:
-		&"next_life", &"back_to_characters":
+		&"next_life", &"back_to_levels":
 			GameAPI.main_menu_open = false
-			if id == &"back_to_characters":
-				EventBus.emit(&"screen_closed", {"id": String(GameAPI.SCREEN_LEVEL_SELECT)})
+			if id == &"back_to_levels":
+				EventBus.emit(&"screen_closed", {"id": String(GameAPI.SCREEN_CHARACTER_SELECT)})
+			return _open(GameAPI.SCREEN_LEVEL_SELECT)
+		&"choose_level":
+			GameAPI.main_menu_open = false
+			_remember_level(int(params["circle"]), int(params["level"]))
+			EventBus.emit(&"screen_closed", {"id": String(GameAPI.SCREEN_LEVEL_SELECT)})
 			return _open(GameAPI.SCREEN_CHARACTER_SELECT)
 		&"choose_character":
-			GameAPI.main_menu_open = false
-			_select_character(StringName(str(params["character"])), "choose_character")
-			EventBus.emit(&"screen_closed", {"id": String(GameAPI.SCREEN_CHARACTER_SELECT)})
-			return _open(GameAPI.SCREEN_LEVEL_SELECT)
+			return begin(params, "choose_character")
 		&"circle_seen":
 			return LevelSystem.mark_seen(int(params["circle"]))
 		&"level_seen":
@@ -190,26 +206,38 @@ static func _select_character(who: StringName, source: String) -> void:
 	EventBus.emit(&"character_selected", {"character": String(who), "source": source, "locked": not unlocked})
 
 
+## Zapamietuje poziom (tylko odblokowany) – cel nastepnego zycia (LevelSystem.target).
+static func _remember_level(circle: int, level: int) -> void:
+	if LevelSystem.state(circle, level) != LevelSystem.STATE_LOCKED:
+		Meta.last_circle = circle
+		Meta.last_level = level
+		Save.save_meta()
+
+
 ## Ekran miedzy zyciami -> screen_opened.
 static func _open(id: StringName) -> Dictionary:
+	ShareGambleSystem.leave()
 	GameAPI.between_screen = id
 	EventBus.emit(&"screen_opened", {"id": String(id), "machine": ""})
 	return {"screen": String(id), "selected": String(CharacterSystem.default_character())}
 
 
+## Wstecz z teczek bez akcji (main.leave_start_flow): na wierzchu znowu raport – logika tez wraca do raportu.
+static func back_to_summary() -> void:
+	if GameAPI.between_screen == GameAPI.SCREEN_LEVEL_SELECT:
+		GameAPI.between_screen = _summary_screen()
+
+
 # --- start zycia --------------------------------------------------------------------------------------------------
 
-## begin_life (po begin_listed): zapamietuje wybor -> character_selected, level_selected {circle, level} i start_life.
-static func begin(params: Dictionary) -> Dictionary:
+## begin_life / choose_character: zapamietuje wybor -> character_selected, level_selected {circle, level}, start_life.
+static func begin(params: Dictionary, source: String = "begin_life") -> Dictionary:
 	var r := _resolve(params)
 	if params.has("seed"):
 		r["seed"] = params["seed"]
 	GameAPI.main_menu_open = false
-	_select_character(r["character"], "begin_life")
-	if LevelSystem.state(r["circle"], r["level"]) != LevelSystem.STATE_LOCKED:
-		Meta.last_circle = r["circle"]
-		Meta.last_level = r["level"]
-		Save.save_meta()
+	_select_character(r["character"], source)
+	_remember_level(r["circle"], r["level"])
 	EventBus.emit(&"level_selected", {"circle": r["circle"], "level": r["level"]})
 	return GameAPI.start_life(r)
 

@@ -1,5 +1,5 @@
 # CreditsRoll – napisy końcowe po scenie „NEW CIRCLE UNLOCKED” (Z17, D211). Pełnoekranowa nakładka nad ekranem
-# końca gry: tło `void`, kolumna 960 px na środku – `CREDITS` (LabelPlaque `bone` + kreska `blood`), lista twórców
+# końca gry: tło `void`, kolumna 960 px na środku – `CREDITS` (Grenze Gotisch `bone` + kreska `blood`), lista twórców
 # (CreditsScreen.fill, wyśrodkowana) i na końcu `THE CIRCLE TURNS AGAIN`; kolumna jedzie w górę ROLL_PX_S px/s
 # (całe piksele). Tabliczka CONTINUE (PlaqueButton, prawy dolny róg) jest cały czas – koniec przewijania albo
 # klik = `finished` (ekran końca gry woła wtedy `continue_end`). Enter / Esc – jak CONTINUE.
@@ -10,6 +10,8 @@ extends Control
 signal finished
 
 const COL_W := 960
+const TITLE_PX := 72
+const END_PX := 40
 const ROLL_PX_S := 48.0
 const START_Y := 1080.0
 
@@ -32,8 +34,7 @@ func _ready() -> void:
 	_col.name = "Roll"
 	_col.custom_minimum_size = Vector2(COL_W, 0)
 	clip.add_child(_col)
-	var t := UiBits.label(tr("UI_CREDITS_TITLE"), &"LabelPlaque", Pal.BONE)
-	t.uppercase = true
+	var t := MenuBits.gothic(ScreenBanner.title_case(tr("UI_CREDITS_TITLE")), TITLE_PX, Pal.BONE)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_col.add_child(t)
 	var bar := ColorRect.new()
@@ -45,8 +46,8 @@ func _ready() -> void:
 	_gap(24)
 	CreditsScreen.fill(_col, true)
 	_gap(48)
-	var end := UiBits.label(tr("UI_CREDITS_ROLL_END"), &"LabelTitle", Pal.BONE_SHADE)
-	end.uppercase = true
+	var last := tr("UI_CREDITS_ROLL_END")
+	var end := MenuBits.gothic(last.left(1) + last.substr(1).to_lower(), END_PX, Pal.BONE_SHADE)
 	end.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_col.add_child(end)
 	var go := ArrowButton.forward("UI_CONTINUE_CAPS")

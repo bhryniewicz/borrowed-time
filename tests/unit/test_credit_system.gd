@@ -140,6 +140,15 @@ func test_take_crystal_cheapest_owned() -> void:
 	assert_eq(rec.call(&"of", "credit_taken")[0]["crystal"], "quartz")
 
 
+func test_take_crystal_amethyst() -> void:
+	_offer()
+	Run.crystals = {&"onyx": 1, &"amethyst": 1}
+	_do("credit_open")
+	assert_true(_take("crystal")["ok"], "piaty krysztal tez jest zaplata")
+	assert_eq(Run.crystals, {&"onyx": 1})
+	assert_eq(rec.call(&"of", "credit_taken")[0]["crystal"], "amethyst")
+
+
 func test_take_shackle_worn_now() -> void:
 	_offer()
 	_do("credit_open")

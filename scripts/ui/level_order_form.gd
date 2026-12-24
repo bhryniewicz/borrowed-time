@@ -3,10 +3,10 @@
 # art/v3/gen_level_orders.py): firma, `ZLECENIE <Krąg>-<poziom>` i kropki poziomu (n z 3, puste = sam obrys). Pod
 # paskiem zdjęcie na ponad połowę druku (ilustracja autora `level_photo_<Krąg>_<poziom>`, art/v3/gen_level_photos.py)
 # o obszarpanych brzegach: `level_photo_edge_N` leży na zdjęciu i zakrywa je papierem druku aż do linii rozdarcia.
-# Niżej nazwa, jedno zdanie, najlepszy czas zamknięcia i pole pieczątki – odcisk `undevil_stamp` tylko na zaliczonym
-# poziomie. Pismo: krój dokumentów (DocFont).
+# Niżej nazwa, jedno zdanie, a w stopce nazwa firmy i pole pieczątki – odcisk `undevil_stamp` tylko na zaliczonym
+# poziomie. Rekordu czasu na druku nie ma (autor 24.12.2026). Pismo: krój dokumentów (DocFont).
 # Klik = od razu start (`picked`); przycisku nie ma. Zablokowany: sam pusty formularz (LevelOrderBlank), przyciemniony
-# – bez rekordu i pola pieczątki, bez zdjęcia, nazwy i opisu; kłódka na środku druku, warunek w dymku po wskazaniu,
+# – bez stopki, bez zdjęcia, nazwy i opisu; kłódka na środku druku, warunek w dymku po wskazaniu,
 # klik szarpie kłódką. Góra i dół papieru są wyrwane, na każdym poziomie inaczej (SHEETS).
 # Wskazanie ustawia ekran (`point`), wygląd wg `hover_style`:
 #   1 – druk unosi się, cień pod nim rośnie, pozostałe otwarte przygasają,
@@ -24,15 +24,14 @@ const SHEETS: Array[StringName] = [&"level_order_sheet", &"level_order_sheet_2",
 const X := 36.0
 const W := 474.0
 const BAND := Rect2(28, 32, 490, 33)  # pasek nagłówka na papierze (gen_level_orders.py: sheet)
-const PHOTO := Rect2(28, 80, 490, 388)
+const PHOTO := Rect2(28, 80, 490, 416)
 const EDGE_M := 8.0  # margines grafiki brzegu wokół zdjęcia
-const TITLE_Y := 476.0
+const TITLE_Y := 507.0
 const TITLE_MIN_PX := 32
-const DESC_Y := 536.0
+const DESC_Y := 577.0
 const DESC_H := 62.0
-const FOOT := Rect2(0, 606, 540, 206)  # kreska i pole pieczątki (gen_level_orders.py)
-const FOOT_Y := 638.0  # kreska stopki na papierze: y = 612
-const STAMP := Rect2(278, 636, 208, 118)  # przerywane pole na papierze (gen_level_orders.py)
+const FOOT := Rect2(0, 606, 540, 206)  # pole pieczątki (gen_level_orders.py)
+const STAMP := Rect2(278, 652, 208, 118)  # przerywane pole na papierze (gen_level_orders.py)
 const STAMP_PAD := 7.0
 const STAMP_DEG := -6.0
 const LOCKED_DIM := 0.45  # zablokowany druk przyciemniony, na nim ciemna kłódka (autor 22.12.2026)
@@ -51,10 +50,9 @@ const STYLES: Dictionary = {
 }
 ## Pismo pod zdjęciem: rozmiar, krój gruby, korekta wiersza w pionie.
 const TYPE: Dictionary = {
-	"title": {"px": 50, "bold": false, "dy": 7.0},
+	"title": {"px": 58, "bold": false, "dy": 7.0},
 	"text": {"px": 23, "bold": false, "dy": 1.0},
 	"note": {"px": 26, "bold": true, "dy": 0.0},
-	"time": {"px": 58, "bold": true, "dy": 7.0},
 }
 const TEXT_LEAD := 2
 
@@ -67,7 +65,7 @@ var art_id: StringName = &""
 var photo: TextureRect
 var ground: ColorRect  # ciemne podłoże zdjęcia
 var lock: TextureRect
-var texts: Array[Label] = []  # to, co wypisuje maszyna: nazwa, opis, rekord
+var texts: Array[Label] = []  # to, co wypisuje maszyna: nazwa, opis
 var blank_photo: LevelOrderBlank
 var blank_lines: LevelOrderBlank
 var _body: Control
@@ -82,7 +80,7 @@ var _muted := false
 var _tw: Tween
 
 
-## `lv` – {level, name_key, desc_key, state, unlock_why, best_time_s}.
+## `lv` – {level, name_key, desc_key, state, unlock_why}.
 func setup(circle: int, lv: Dictionary) -> void:
 	level = int(lv.get("level", 1))
 	var state := str(lv.get("state", "locked"))
@@ -105,7 +103,6 @@ func setup(circle: int, lv: Dictionary) -> void:
 	_fill_head(circle)
 	if not locked:
 		_sheet.add_child(LevelPaper.art(UiAssets.texture(&"level_order_foot", Vector2i(FOOT.size)), FOOT))
-		_put(tr("UI_LEVEL_BEST"), "note", Pal.VOID, Rect2(X, FOOT_Y, STAMP.position.x - X - 8.0, 30))
 	var edge_r := PHOTO.grow(EDGE_M)
 	_edge = LevelPaper.art(UiAssets.texture(StringName("level_photo_edge_%d" % level), Vector2i(edge_r.size)), edge_r)
 	_edge.name = "PhotoEdge"
@@ -220,12 +217,11 @@ func _under_edge(c: Control) -> void:
 	_sheet.move_child(c, _edge.get_index())
 
 
-## Nazwa, zdanie, najlepszy czas zamknięcia (0 – poziom jeszcze niezaliczony) i odcisk w polu pieczątki.
+## Nazwa, zdanie i odcisk w polu pieczątki.
 func _fill_text(lv: Dictionary) -> void:
 	texts = [
-		_put(tr(str(lv.get("name_key", ""))), "title", Pal.INK, Rect2(X, TITLE_Y, W, 58)),
+		_put(tr(str(lv.get("name_key", ""))), "title", Pal.INK, Rect2(X, TITLE_Y, W, 66)),
 		_put(tr(str(lv.get("desc_key", ""))), "text", Pal.SCAB_DEEP, Rect2(X, DESC_Y, W, DESC_H)),
-		_put(_best_text(float(lv.get("best_time_s", 0.0))), "time", Pal.INK, Rect2(X, FOOT_Y + 36.0, 236, 66)),
 	]
 	if closed:
 		var st := LevelPaper.stamp(STAMP.grow(-STAMP_PAD), STAMP_DEG)
@@ -252,17 +248,11 @@ func lift() -> Vector2:
 	return _body.position
 
 
-static func _best_text(best_s: float) -> String:
-	return Hourglass.format_seconds(int(best_s)) if best_s > 0.0 else "—"
-
-
-## Pusty formularz: miejsce na zdjęcie, linia na nazwę, dwie na opis i (gdy druk nie jest zablokowany) jedna na rekord.
+## Pusty formularz: miejsce na zdjęcie, linia na nazwę, dwie na opis.
 func _add_blanks() -> void:
 	blank_photo = LevelOrderBlank.photo(PHOTO)
 	_under_edge(blank_photo)
-	var rows: Array[Rect2] = [Rect2(X, TITLE_Y + 46, W, 0), Rect2(X, DESC_Y + 24, W, 0), Rect2(X, DESC_Y + 52, W, 0)]
-	if not locked:
-		rows.append(Rect2(X, FOOT_Y + 90, 208, 0))
+	var rows: Array[Rect2] = [Rect2(X, TITLE_Y + 52, W, 0), Rect2(X, DESC_Y + 24, W, 0), Rect2(X, DESC_Y + 52, W, 0)]
 	blank_lines = LevelOrderBlank.lines(rows)
 	_sheet.add_child(blank_lines)
 

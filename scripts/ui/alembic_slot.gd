@@ -4,9 +4,9 @@
 #  - `locked`  – sama zaciemniona wnęka z kłódką (`level_glyph_locked`, jak na zablokowanym druku poziomu); klik
 #                otwiera, a gdy nie można – kłódka trzyma (cena i powód w dymku),
 #  - `empty`   – ciemna kolba bez płynu,
-#  - `brewing` – poziom płynu w kolbie = postęp, bąbelki, słaba poświata; czas pokazuje AlembicTimer (w progu wnęki),
-#  - `ready`   – pełna, jaskrawa, bez żadnego napisu (autor 23.12.2026): poświata w barwie płynu stale i powoli
-#                pulsuje (PULSE_S), z szyi idą iskry; wskazana świeci mocniej, klik odbiera (AlembicWinFx).
+#  - `brewing` – poziom płynu w kolbie = postęp, bąbelki, słaba poświata; czas pokazuje AlembicTimer (linia dookoła),
+#  - `ready`   – pełna, jaskrawa, bez napisu, z zieloną linią dookoła (AlembicTimer): poświata w barwie płynu stale
+#                i powoli pulsuje (PULSE_S), z szyi idą iskry; wskazana świeci mocniej, klik odbiera (AlembicWinFx).
 # Klatki zmieniają się skokowo (FX_FPS); „Ogranicz ruch” – stoi. Nic nie liczy.
 class_name AlembicSlot
 extends Control
@@ -19,6 +19,7 @@ const FRAMES := 4  # kolumny: klatki bąbelków
 const LEVELS := 36  # wiersze 1…LEVELS = poziom płynu; 0 – pusta
 const ROW_READY := LEVELS + 1
 const FOOT_GAP := 9.0
+const CENTER_DX := 20.0  # środkowa wnęka jest namalowana w prawo od pola z alembic-room.json
 const BULB := Vector2(37, 54)  # środek bańki (px klatki) – stąd świeci
 const FX_FPS := 6.0
 const PULSE_S := 2.4
@@ -67,6 +68,8 @@ func setup(index: int, geo: Dictionary) -> void:
 	center = str(geo["key"]) == "c"
 	name = "Chamber_%d" % index
 	position = Vector2(geo["pos"][0], geo["pos"][1]).round()
+	if center:
+		position.x += CENTER_DX
 	size = Vector2(geo["size"][0], geo["size"][1]).round()
 	_home = position
 	mouse_filter = Control.MOUSE_FILTER_STOP

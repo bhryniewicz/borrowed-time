@@ -36,7 +36,7 @@ func after_each() -> void:
 
 
 func test_keys_complete() -> void:
-	for k: String in ["content_warning_seen", "intro_seen", "window_size", "vsync",
+	for k: String in ["content_warning_seen", "window_size", "vsync",
 			"screen_shake", "reduce_motion", "locale", "scale_mode", "fullscreen"]:
 		assert_has(Settings.KEYS, StringName(k), k)
 	assert_eq(Settings.to_dict().size(), Settings.KEYS.size())
@@ -153,12 +153,11 @@ func test_old_file_with_volume_voice_loads() -> void:
 
 func test_persist_immediately() -> void:
 	Settings.persist = true
-	Settings.set_value(&"intro_seen", true)
+	Settings.set_value(&"content_warning_seen", true)
 	assert_true(FileAccess.file_exists(test_cfg), "zapis od razu")
 	Settings.reset()
 	assert_true(Settings.load_settings())
-	assert_true(Settings.intro_seen)
-	assert_false(Settings.content_warning_seen)
+	assert_true(Settings.content_warning_seen)
 
 
 ## Q-266: proces z testu/sondy albo --sim nie zapisuje prawdziwego pliku gracza (nawet przy persist = true).

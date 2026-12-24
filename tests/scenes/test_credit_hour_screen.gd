@@ -1,4 +1,4 @@
-# Ekran działu kadr (Grafik, 22.12.2026): bez warunku nie ma podpisu, zablokowany warunek się nie zaznacza, decyzja
+# Ekran działu kadr (Grafik, 22.12.2026): bez kary nie ma stempla, zablokowany warunek się nie zaznacza, decyzja
 # idzie dopiero z uderzeniem pieczątki, przycisk wyjścia w trakcie malowania nie przepuszcza oferty; weksel w Piwnicy.
 extends GutTest
 
@@ -27,16 +27,15 @@ func _screen() -> CreditHourScreen:
 	return s
 
 
-func test_sign_needs_term_and_decides_on_stamp() -> void:
+func test_stamp_needs_term_and_decides_on_stamp() -> void:
 	Run.earn(&"blood", 1000, &"test")
 	var s := _screen()
-	s.form.sign_here()
-	assert_false(s.form.locked(), "bez warunku nie ma podpisu")
+	s.form.stamp_here()
+	assert_false(s.form.locked(), "bez kary nie ma stempla")
 	s.form.pick_at(0)
 	assert_eq(s.form.picked, "blood")
-	s.form.sign_here()
-	assert_eq(str(Run.snapshot()["credit"]["state"]), "open", "sam podpis jeszcze nic nie bierze")
-	await wait_seconds(0.8)
+	s.form.stamp_here()
+	await wait_seconds(0.3)
 	assert_eq(str(Run.snapshot()["credit"]["state"]), "taken")
 
 
@@ -71,25 +70,37 @@ func test_offer_paper_follows_state() -> void:
 	assert_false(o.visible, "kartka znika po przepadku oferty")
 
 
-## PROPOZYCJA klauzuli losowej §7: w grze wyłączona, w makiecie wynik idzie do atrapy, nie do logiki.
-func test_gamble_clause_is_off_by_default() -> void:
+## Aneks umorzenia (makieta): w grze wyłączony; włączony czeka z decyzją po stemplu, wynik idzie do atrapy.
+func test_annex_is_off_by_default() -> void:
+	assert_true(CreditHourScreen.mock_annex.is_empty())
+
+
+func _stamped_with_annex(win: bool) -> CreditHourScreen:
+	Run.earn(&"blood", 1000, &"test")
+	CreditHourScreen.mock_annex = {"chance": 50}
+	CreditHourScreen.mock_win = win
 	var s := _screen()
-	assert_null(s.form.clause)
+	s.form.pick_at(0)
+	s.form.stamp_here()
+	await wait_seconds(0.3)
+	CreditHourScreen.mock_annex = {}
+	return s
 
 
-func test_gamble_mock_settles_outside_logic() -> void:
+func test_annex_pay_takes_plain_penalty() -> void:
+	var s: CreditHourScreen = await _stamped_with_annex(false)
+	assert_eq(str(Run.snapshot()["credit"]["state"]), "open", "po stemplu czeka na decyzję na aneksie")
+	s.annex.choose(false)
+	await wait_seconds(0.2)
+	assert_eq(str(Run.snapshot()["credit"]["state"]), "taken")
+
+
+func test_annex_gamble_settles_outside_logic() -> void:
 	var got: Array = []
-	CreditHourScreen.mock_gamble = &"refuse"
-	CreditHourScreen.mock_win = false
-	CreditHourScreen.mock_settle = func(outcome: String, _term: String) -> void: got.append(outcome)
-	var s := _screen()
-	CreditHourScreen.mock_gamble = &""
-	s.form.sign_here()
-	assert_false(s.form.locked(), "bez zaznaczenia nie ma podpisu")
-	s.form.pick_at(3)
-	s.form.sign_here()
-	await wait_seconds(1.6)
-	assert_eq(got, ["refuse"])
-	assert_false(s.form.has_seal(), "odmowa bez pieczątki firmy")
+	CreditHourScreen.mock_settle = func(won: bool, term: String) -> void: got.append([won, term])
+	var s: CreditHourScreen = await _stamped_with_annex(true)
+	s.annex.choose(true)
+	await wait_seconds(0.2)
+	assert_eq(got, [[true, "blood"]])
 	assert_eq(str(Run.snapshot()["credit"]["state"]), "open")
 	CreditHourScreen.mock_settle = Callable()

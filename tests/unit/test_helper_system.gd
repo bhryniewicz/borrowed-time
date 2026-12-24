@@ -1,7 +1,7 @@
 extends GutTest
 # HelperSystem (M6 §12, P4–P7, D16, Z5, Z6): miejsca 2 (+Third Hand, −Dlon), rekrutacja 0:15 × mult, najem 100 ×1,5
 # (licznik wspolny), przypisanie tylko do pasujacej rodziny, jeden pomocnik na Maszyne, utrzymanie Kata 5 Krwi /
-# 30 s, UNPAID stoi, utrzymanie Spowiednika (piasek), dismiss, One Stays, Pact of the Flock, Steady Hand.
+# 30 s, UNPAID stoi, utrzymanie Spowiednika (piasek), dismiss, One Stays, wybor klasy pomocnika, Steady Hand.
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
@@ -177,8 +177,7 @@ func test_steady_hand_fetch() -> void:
 
 func test_one_stays_carries() -> void:
 	GameAPI.end_life(&"test")
-	Meta.perks_owned = [&"one_stays"]
-	GameAPI.start_life({"seed": 64})
+	GameAPI.start_life({"seed": 64, "perks": ["one_stays"]})
 	_recruit("executioner")
 	var s := GameAPI.end_life(&"test")
 	preload("res://tests/fixtures/flow.gd").skip_unlocks()
@@ -188,7 +187,7 @@ func test_one_stays_carries() -> void:
 	var carry := GameAPI.available_actions().filter(func(x: Dictionary) -> bool: return x["id"] == &"carry_helper")
 	assert_eq(carry.size(), 1)
 	assert_eq(carry[0]["why_disabled"], GameAPI.WHY_CHOSEN)
-	GameAPI.start_life({"seed": 65})
+	GameAPI.start_life({"seed": 65, "perks": ["one_stays"]})
 	assert_eq(Run.helpers.list.size(), 1, "start nastepnego zycia z pomocnikiem")
 	assert_eq(Run.helpers.list[0].def_id, &"executioner")
 	assert_eq(Run.helpers.list[0].machine, -1, "bez Maszyny (UNASSIGNED)")
@@ -202,29 +201,6 @@ func test_no_carry_without_perk() -> void:
 	assert_eq(Meta.carried_helper, &"")
 
 
-func test_flock_starts_with_helper() -> void:
-	GameAPI.end_life(&"test")
-	Meta.perks_owned = [&"pact_of_the_flock"]
-	GameAPI.start_life({"seed": 64})
-	assert_eq(Run.helpers.list.size(), 1)
-	var h: HelperSystem.HelperInst = Run.helpers.list[0]
-	assert_eq(h.def_id, &"confessor", "Maszyna startowa Proba → Spowiednik (ROBOCZE)")
-	assert_eq(h.machine, Run.machines.instances[0].id)
-	assert_eq(h.origin, HelperSystem.ORIGIN_PERK)
-	GameAPI.end_life(&"test")
-	Meta.perk_choices["pact_of_the_flock"] = "executioner"
-	GameAPI.start_life({"seed": 64})
-	assert_eq(Run.helpers.list[0].def_id, &"executioner", "wybor klasy (choose_perk_option)")
-
-
-func test_flock_option_actions() -> void:
-	GameAPI.end_life(&"test")
-	Meta.perks_owned = [&"pact_of_the_flock"]
-	var opts := GameAPI.available_actions().filter(func(x: Dictionary) -> bool:
-		return x["id"] == &"choose_perk_option" and x["params"]["perk"] == "pact_of_the_flock")
-	assert_eq(opts.map(func(x: Dictionary) -> String: return x["params"]["option"]), ["executioner", "confessor"])
-
-
 func test_actions_disabled_not_available() -> void:
 	var r := GameAPI.decide({"id": "helper_dismiss", "params": {"helper": 999}})
 	assert_eq(r["reason"], "not_available")
@@ -232,20 +208,17 @@ func test_actions_disabled_not_available() -> void:
 	assert_eq(r2["reason"], "not_available")
 
 
-## D240: Third Hand – start_with_helper z jawna klasa confessor (nie choice) → Spowiednik na start zycia,
-## niezaleznie od rodziny Maszyny startowej i Meta.perk_choices.
+## D240: Third Hand – start_with_helper z jawna klasa confessor → Spowiednik na start zycia,
+## niezaleznie od rodziny Maszyny startowej.
 func test_third_hand_starts_with_confessor() -> void:
 	GameAPI.end_life(&"test")
 	var perk: PerkDef = DB.perk(&"third_hand")
 	assert_eq(str(perk.effects[0].get("class", "")), "confessor")
-	Meta.perks_owned.assign([&"third_hand"])
-	Meta.perk_choices = {"third_hand": "executioner"}
-	GameAPI.start_life({"seed": 65})
+	GameAPI.start_life({"seed": 65, "perks": ["third_hand"]})
 	var classes: Array = []
 	for h in Run.helpers.list:
 		classes.append(String(h.def_id))
-	assert_eq(classes, ["confessor"], "jawna klasa wygrywa z perk_choices")
-	assert_true(GameAPI.perk_options(perk).is_empty(), "jawna klasa – bez wyboru klasy")
+	assert_eq(classes, ["confessor"], "klasa z danych perka")
 
 
 ## D224 (Q50): helper_machine_speed_mult – Maszyna z aktywnym pomocnikiem pracuje szybciej (work_acc, jak Szal);

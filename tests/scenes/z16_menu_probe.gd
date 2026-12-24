@@ -35,7 +35,6 @@ func _ready() -> void:
 			Settings.reduce_motion = true
 	Settings.persist = false
 	Settings.content_warning_seen = true
-	Settings.intro_seen = true
 	Save.enabled = _state == "menu_save"
 	Save.clear_run(&"test")
 	Meta.reset()
@@ -129,7 +128,7 @@ func _btn_states() -> void:
 			var b: MenuItemButton = [MenuStoneButton, MenuStoneButton, MenuTextButton, MenuSlipButton][style].new()
 			if b is MenuStoneButton:
 				(b as MenuStoneButton).gothic = style == 1
-			b.text = tr(["UI_MENU_NEW_LIFE", "UI_MENU_SCAR_TREE", "UI_MENU_SETTINGS", "UI_MENU_QUIT",
+			b.text = tr(["UI_MENU_NEW_LIFE", "UI_MENU_SHARE_TRACK", "UI_MENU_SETTINGS", "UI_MENU_QUIT",
 				"UI_MENU_CONTINUE"][st])
 			b.index = st
 			b.disabled = st == 3
@@ -218,21 +217,6 @@ func _plaques() -> void:
 	warn.focus_mode = Control.FOCUS_NONE
 	warn.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	right.add_child(warn)
-	var r4 := HBoxContainer.new()
-	r4.add_theme_constant_override(&"separation", 56)
-	right.add_child(r4)
-	for v: float in [0.3, 0.8]:
-		var s := ChainSlider.new()
-		s.max_value = 1.0
-		s.step = 0.1
-		s.value = v
-		s.focus_mode = Control.FOCUS_NONE
-		r4.add_child(s)
-	for on: bool in [false, true]:
-		var lv := LeverToggle.new()
-		lv.set_pressed_no_signal(on)
-		lv.focus_mode = Control.FOCUS_NONE
-		r4.add_child(lv)
 
 
 func _wait(s: float) -> void:

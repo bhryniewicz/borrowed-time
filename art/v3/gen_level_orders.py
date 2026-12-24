@@ -7,8 +7,8 @@ Wyjście (assets/ui/level_select/), teczki i dokument z marginesem M = 12 px na 
   level_folder_sealed.png 364×412 – teczka zaplombowana: ciemny karton, sznur na krzyż przez środek,
   level_order_sheet{,_2,_3}.png 540×812 – druk zlecenia poziomu 1/2/3: papier i bordowy pasek wspólny z drukami
                           UNDEVIL INC. (gen_work_form.Form), góra i dół wyrwane, każdy druk inaczej; bez tekstów i cienia,
-  level_order_foot.png    540×206 – stopka z rekordem: kreska i przerywane pole na pieczątkę; tylko na otwartych,
-  level_photo_edge_{1,2,3}.png 506×404 – obszarpany brzeg zdjęcia (margines EDGE_M): na zewnątrz rozdarcia papier
+  level_order_foot.png    540×206 – stopka: przerywane pole na pieczątkę (bez kreski i rekordu, autor 24.12.2026); na otwartych,
+  level_photo_edge_{1,2,3}.png 506×432 – obszarpany brzeg zdjęcia (margines EDGE_M): na zewnątrz rozdarcia papier
                           druku z tego samego miejsca, na linii jasne włókna, w środku pusto. Kładziony na zdjęcie.
 Teksty, mini art, pieczątki i kłódkę rysuje gra.
 Użycie: python3 art/v3/gen_level_orders.py
@@ -124,9 +124,9 @@ def doc():
 
 SHEET = (540, 812)
 BAND = (32, 64)  # bordowy pasek, wiersze od–do = LevelOrderForm.BAND
-PHOTO = (28, 80, 518, 468)  # = LevelOrderForm.PHOTO
-FIELD = (278, 636, 486, 754)  # pole pieczątki = LevelOrderForm.STAMP
-FOOT = 206  # kreska stopki: y = 812 - FOOT + 6
+PHOTO = (28, 80, 518, 496)  # = LevelOrderForm.PHOTO
+FIELD = (278, 652, 486, 770)  # pole pieczątki = LevelOrderForm.STAMP
+FOOT = 206
 EDGE_M = 8
 
 
@@ -206,7 +206,6 @@ def sheets():
     img = Order().paper(h)
     foot = Image.new("RGBA", (w, FOOT), (0, 0, 0, 0))
     d = ImageDraw.Draw(foot)
-    d.rectangle([wf.XM + 6, 6, w - 22, 7], fill=wf.PRINT + (210,))
     wf.Form._dashes(d, FIELD[0], FIELD[1] - h + FOOT, FIELD[2], FIELD[3] - h + FOOT)
     a = np.asarray(foot.getchannel("A")) * np.clip(0.62 + 0.5 * noise(w, FOOT, 2, 178), 0, 1)  # nierówny druk
     foot.putalpha(Image.fromarray(a.astype(np.uint8)))

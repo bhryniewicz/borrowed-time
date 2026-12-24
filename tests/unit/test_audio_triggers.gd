@@ -22,7 +22,7 @@ func test_every_trigger_maps_existing_sound() -> void:
 	assert_eq(errs, [])
 	var sounds: Dictionary = DB.audio["sounds"]
 	assert_gt(sounds.size(), 45)
-	assert_eq((DB.audio["music"] as Dictionary).size(), 4, "4 petle")
+	assert_true((DB.audio["music"] as Dictionary).has("cellar_loop"), "muzyka rozgrywki")
 	for m: Resource in DB.all(&"machines"):
 		assert_true(sounds.has("machine_%s_work" % m.get(&"id")), "dzwiek pracy %s" % m.get(&"id"))
 
@@ -37,7 +37,7 @@ func test_every_sound_file_exists() -> void:
 		assert_true(ResourceLoader.exists(str(s["file"])), "%s: %s" % [id, s["file"]])
 	for id2: String in DB.audio["music"]:
 		var m: Dictionary = DB.audio["music"][id2]
-		if str(m.get("status", "")) != "missing":
+		if str(m.get("status", "")) != "missing" and id2 != "silence":
 			assert_true(ResourceLoader.exists(str(m["file"])), "%s: %s" % [id2, m["file"]])
 	assert_true(missing <= (DB.audio["sounds"] as Dictionary).size())
 	gut.p("audio.json: %d dzwiekow czeka na pliki (status missing – Animator, Q-216)" % missing)
@@ -49,6 +49,11 @@ func test_resolve_mapping() -> void:
 	assert_eq(AudioHub.resolve(&"victim_arrived", {"rare": false, "marked": false}), ["victim_fall"])
 	assert_eq(AudioHub.resolve(&"currency_changed", {"currency": "blood", "source": "machine"}), ["loot_blood"])
 	assert_eq(AudioHub.resolve(&"currency_changed", {"currency": "blood", "source": "build"}), [])
+	assert_eq(AudioHub.resolve(&"machine_cycle_finished", {"def": "acid_vat"}), ["machine_acid_vat_hit"])
+	assert_eq(AudioHub.resolve(&"victim_spared", {"trial": false}), ["machine_hit_spare"])
+	assert_eq(AudioHub.resolve(&"victim_spared", {"trial": true}), [], "przeżyta Próba ma własną wygraną")
+	assert_eq(AudioHub.resolve(&"trial_resolved", {"survived": true}), ["machine_trial_win"])
+	assert_eq(AudioHub.resolve(&"trial_resolved", {"survived": false}), ["machine_trial_lose"])
 	assert_eq(AudioHub.resolve(&"life_started", {}), [], "brak triggera = nic")
 
 
@@ -94,12 +99,35 @@ func test_no_rng_stream_used() -> void:
 
 
 func test_screen_music() -> void:
-	EventBus.emit(&"screen_changed", {"id": "main_menu", "from": "", "depth": 1})
-	assert_eq(hub.music_id, "menu_loop")
-	EventBus.emit(&"screen_changed", {"id": "settings", "from": "main_menu", "depth": 2})
-	assert_eq(hub.music_id, "menu_loop", "ekran bez wpisu – muzyka bez zmian")
 	EventBus.emit(&"screen_changed", {"id": "cellar", "from": "main_menu", "depth": 1})
 	assert_eq(hub.music_id, "cellar_loop")
+	EventBus.emit(&"screen_changed", {"id": "settings", "from": "cellar", "depth": 2})
+	assert_eq(hub.music_id, "cellar_loop", "ekran bez wpisu – muzyka bez zmian")
+	EventBus.emit(&"screen_changed", {"id": "main_menu", "from": "settings", "depth": 1})
+	assert_eq(hub.music_id, "silence")
+	assert_null((hub.get(&"_music") as AudioStreamPlayer).stream, "menu bez muzyki – poprzednia zdjeta")
+
+
+# --- bulgot Alembiku (24.12.2026): petla ekranu ------------------------------------------------------------
+
+func test_alembic_bubble_follows_the_screen() -> void:
+	const ID := "alembic_bubble_loop"
+	GameAPI.start_life({"seed": 3})
+	var al := AlembicTabScreen.new()
+	add_child(al)
+	assert_true(hub.is_loop_playing(ID), "gra od wejscia, bez gotowego naczynia")
+	var n := hub.played
+	AudioHub.set_loop(ID, true)
+	assert_eq(hub.played, n, "druga prosba nie dubluje petli")
+	EventBus.emit(&"menu_opened", {})
+	assert_false(hub.is_loop_playing(ID), "menu – cisza")
+	EventBus.emit(&"menu_closed", {})
+	assert_true(hub.is_loop_playing(ID), "powrot z menu")
+	al.free()
+	assert_false(hub.is_loop_playing(ID), "wyjscie – cichnie")
+	EventBus.emit(&"menu_closed", {})
+	assert_false(hub.is_loop_playing(ID), "bez ekranu nie wraca")
+	GameAPI.end_life(&"test")
 
 
 # --- Q-226: petla alarmu (osobny odtwarzacz poza pula) ------------------------------------------------------
@@ -176,7 +204,7 @@ func test_alarm_loop_stops_on_death() -> void:
 
 func test_quit_requested_releases_players() -> void:
 	# Movie Maker: playbacki zatrzymane dopiero w _exit_tree zostaja w AudioServer (wyciek przy wyjsciu, 21.12.2026).
-	hub.play_music(str((DB.audio["music"] as Dictionary).keys()[0]))
+	hub.play_music("cellar_loop")
 	assert_ne(hub.music_id, "")
 	EventBus.quit_requested.emit({})
 	assert_eq(hub.music_id, "", "quit_requested: muzyka zdjeta od razu")

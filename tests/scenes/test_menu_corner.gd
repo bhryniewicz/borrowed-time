@@ -15,7 +15,6 @@ func before_each() -> void:
 	Settings.reset()
 	Settings.persist = false
 	Settings.content_warning_seen = true
-	Settings.intro_seen = true
 	Save.enabled = false
 	GameAPI.start_life({"seed": 4})
 

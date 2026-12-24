@@ -91,6 +91,7 @@ func test_old_meta_with_removed_fields_loads() -> void:
 	Meta.scars = 31
 	Meta.lives_played = 9
 	var d := Meta.to_dict()
+	d["schema"] = 9
 	d["tutorial_flags"] = {"FIRST_SAND": true, "FIRST_ENVELOPE": true}
 	d["active_pact"] = "pact_of_hours"
 	d["pact_circle"] = 5
@@ -98,13 +99,11 @@ func test_old_meta_with_removed_fields_loads() -> void:
 	d["perks_paid"] = {"cheap_envelopes": 8, "wax_seal": 25, "pact_of_hours": 60, "pact_of_flesh": 62}
 	Meta.reset()
 	Meta.load_from_dict(JSON.parse_string(JSON.stringify(d)))
-	assert_eq(Meta.scars, 31)
+	assert_eq(Meta.scars, 31 + 8 + 25 + 60 + 62, "kurs laczny = stan konta + wszystko wydane")
 	assert_eq(Meta.lives_played, 9)
-	assert_eq(Meta.perks_owned.size(), 4, "wyryte perki bez efektu zostaja do resetu")
-	for k: String in ["tutorial_flags", "active_pact", "pact_circle"]:
+	for k: String in ["tutorial_flags", "active_pact", "pact_circle", "perks_owned", "perks_paid"]:
 		assert_false(Meta.to_dict().has(k), k)
 	GameAPI.start_life({"seed": 1})
 	GameAPI.advance(20)
 	assert_true(Run.is_alive)
 	GameAPI.end_life(&"test")
-	assert_eq(ScarTreeSystem.reset()["refund"], 155, "reset oddaje takze Blizny za perki bez efektu")

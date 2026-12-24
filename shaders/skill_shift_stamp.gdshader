@@ -3,10 +3,10 @@ shader_type canvas_item;
 render_mode unshaded;
 
 uniform float wear = 0.5;
-varying vec2 v;
+varying vec2 at_px;
 
 void vertex() {
-	v = VERTEX;
+	at_px = VERTEX;
 }
 
 float hash(vec2 p) {
@@ -34,7 +34,7 @@ float fbm(vec2 p) {
 }
 
 void fragment() {
-	vec2 q = floor(v / 3.0);
+	vec2 q = floor(at_px / 3.0);
 	float ink = fbm(q / 26.0 + 5.0) * 0.75 + hash(q) * 0.30;
-	COLOR.a *= mix(0.10, 1.0, smoothstep(wear - 0.09, wear + 0.02, ink));
+	COLOR.a *= mix(0.16, 1.0, smoothstep(wear - 0.09, wear + 0.02, ink));
 }

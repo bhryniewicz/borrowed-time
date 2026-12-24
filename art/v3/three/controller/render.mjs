@@ -1,4 +1,4 @@
-// Render klatek „Wizyty kontrolera”: node render.mjs <burst|sign|siren|tape> --out=DIR [--stamp=KONTROLA]
+// Render klatek „Wizyty kontrolera”: node render.mjs <stamp|siren|burst|sign|tape> --out=DIR [--stamp=KONTROLA]
 //   [--frames=0,5] [--samples=N]. THREE_DIR – katalog pakietu three (wersja jak w ../transitions/package.json).
 // Każda klatka = PNG z kanałem alfa (kolor już pomnożony przez alfę – pack.py i Godot tak go traktują).
 import http from 'node:http';

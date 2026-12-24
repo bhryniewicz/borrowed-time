@@ -1,7 +1,9 @@
-// Wspólny „aparat” przejść biurowych (stamp, drawer, lift). Ekran gry jest płaską kartką (`page`, 19,2 × 10,8) w scenie
+// Wspólny „aparat” przejść biurowych (stamp, lift). Ekran gry jest płaską kartką (`page`, 19,2 × 10,8) w scenie
 // 3D. Każda klatka = dwa obrazy: rgb – wszystko oprócz ekranu (kartka czarna), shade – ile ekranu widać w pikselu razem
 // z cieniem (biały = ekran w pełnej jasności). Gra liczy: rgb + shade × ekran(H · piksel). H (piksel → miejsce na
 // ekranie gry) idzie do danych, więc ekran w grze jest zawsze żywy i ostry, a nie wypalony w klatkach.
+// Trzeci obraz, zone – jak bardzo malować piksel w paint.py: 0 = temat (dokument, stempel), 1 = otoczenie (biurko, mur);
+// z `mesh.userData.soft` (domyślnie 1) i opcjonalnej mapy `userData.softMap`.
 import * as THREE from 'three';
 import { W, H, VIEW_W, VIEW_H, rng, fbm, mapTex, makeRenderer, accumulate, toPng, FOV, CAM_Z } from './common.js';
 
@@ -38,6 +40,26 @@ export function fibre(x, w, h, amount, seed, stretch = 3) {
   x.fillStyle = x.createPattern(c, 'repeat'); x.fillRect(0, 0, w / stretch * 2, h * 2); x.restore();
 }
 
+/** Tło malowane szerokim pędzlem: pociągnięcia w kolorze obrazka pod spodem (`bg`), z odchyłką jasności. */
+export function strokes(x, w, h, { n = 5000, seed = 5, len = [70, 220], wid = [12, 38], dir = 0, turn = 0.35, vary = 0.3,
+  alpha = 0.4 }) {
+  const q = rng(seed), src = x.getImageData(0, 0, w, h).data;
+  x.save(); x.lineCap = 'butt';
+  for (let i = 0; i < n; i++) {
+    const px = q() * w, py = q() * h, k = ((py | 0) * w + (px | 0)) * 4, big = 1 - 0.65 * i / n;
+    const v = 1 + (q() - 0.5) * 2 * vary, L = lerp(len[0], len[1], q()) * big, B = lerp(wid[0], wid[1], q()) * big;
+    const a = dir + (q() - 0.5) * 2 * turn, dx = Math.cos(a) * L / 2, dy = Math.sin(a) * L / 2, bow = (q() - 0.5) * B;
+    const c = [0, 1, 2].map((j) => Math.min(255, src[k + j] * v) | 0);
+    for (let b = 0; b < 5; b++) {             // włosie: kilka smug o różnej sile
+      const o = (b - 2) / 5 * B; x.strokeStyle = `rgba(${c},${alpha * (0.35 + q() * 0.65)})`; x.lineWidth = B / 4;
+      const ox = -Math.sin(a) * o, oy = Math.cos(a) * o, e = 1 - q() * 0.25;
+      x.beginPath(); x.moveTo(px - dx * e + ox, py - dy * e + oy);
+      x.quadraticCurveTo(px + ox + bow, py + oy + bow, px + dx * e + ox, py + dy * e + oy); x.stroke();
+    }
+  }
+  x.restore();
+}
+
 export const PAPER = { x0: -10.7, x1: 10.7, y0: -13.4, y1: 7.5 };   // druk wokół ekranu 19,2 × 10,8
 /** Druk: papier z gry (nagłówek, włókna, poszarpany brzeg), ramka zdjęcia, pole pieczęci. */
 export function formTex(sheet) {
@@ -57,23 +79,21 @@ export function formTex(sheet) {
 export const paperMat = (map, o = {}) => new THREE.MeshStandardMaterial({ map, color: 0xf0e2d2, roughness: 0.92,
   metalness: 0, envMapIntensity: 0.5, ...o });
 
-/** Żelazo / drewno z szumu. */
+/** Malowane powierzchnie. */
 export function surfaces() {
-  const S = 512, a = fbm(S, 3, 4, 7), b = fbm(S, 9, 8, 6), c = fbm(S, 17, 32, 4);
-  const bump = mapTex(S, (i) => { const v = a[i] * 0.55 + b[i] * 0.25 + c[i] * 0.2; return [v, v, v]; });
-  const rough = mapTex(S, (i) => { const v = 0.36 + b[i] * 0.6; return [v, v, v]; });
-  const col = (base, rust, amt) => mapTex(S, (i) => {
-    const r = clamp01((b[i] - 0.52) * 7) * amt, m = 0.6 + a[i] * 0.75;
-    return base.map((v, k) => (v * (1 - r) + rust[k] * r) * m);
-  }, true);
-  const std = (base, rep, o = {}) => {
-    const { rust = 0.5, rustCol = [0.36, 0.13, 0.12], bumpScale = 4, ...rest } = o;
-    const t = [col(base, rustCol, rust), bump.clone(), rough.clone()];
-    t.forEach((x) => { x.repeat.set(...(Array.isArray(rep) ? rep : [rep, rep])); x.needsUpdate = true; });
-    return new THREE.MeshStandardMaterial({ map: t[0], bumpMap: t[1], bumpScale, roughnessMap: t[2], roughness: 1,
-      metalness: 0.7, ...rest });
+  const S = 512;
+  /** Farba zamiast metalu z szumu: płaski kolor, szerokie pociągnięcia, mało połysku (konwencja teł gry). */
+  const paint = (hex, rep, o = {}) => {
+    const { stain = '#4a1f28', stains = 7, dir = Math.PI / 2, ...rest } = o, q = rng(hex & 0xffff);
+    const t = ctex(canvas(S, S, (x, w, h) => {
+      x.fillStyle = `#${hex.toString(16).padStart(6, '0')}`; x.fillRect(0, 0, w, h);
+      for (let i = 0; i < stains; i++) { x.globalAlpha = 0.25 + q() * 0.3; x.fillStyle = i % 3 ? stain : '#121116';
+        x.beginPath(); x.ellipse(q() * w, q() * h, 30 + q() * 90, 20 + q() * 50, q() * 3, 0, 7); x.fill(); }
+      x.globalAlpha = 1; strokes(x, w, h, { n: 900, seed: hex & 0xff, len: [60, 190], wid: [16, 44], dir, vary: 0.28 }); }));
+    t.repeat.set(...(Array.isArray(rep) ? rep : [rep, rep]));
+    return new THREE.MeshStandardMaterial({ map: t, roughness: 0.82, metalness: 0.15, envMapIntensity: 0.5, ...rest });
   };
-  return { std };
+  return { paint };
 }
 
 export function boxGeo(w, h, d, bv = 0.05) {
@@ -112,6 +132,19 @@ export function rig({ exposure = 1.2, keyPos = [-8, 11, 15], keyInt = 4.2, domeI
     polygonOffset: m.polygonOffset, polygonOffsetFactor: m.polygonOffsetFactor,
     polygonOffsetUnits: m.polygonOffsetUnits })); const h = holds.get(m); h.opacity = m.opacity; return h; };
 
+  const zones = new Map();                  // materiał × miękkość → płaska szarość do przebiegu zone
+  const zone = (o, m) => {
+    const soft = o === page ? 0 : o.userData.soft ?? 1, sm = o.userData.softMap || null, id = `${m.uuid}:${soft}`;
+    if (!zones.has(id)) {
+      const z = new THREE.MeshBasicMaterial({ map: sm || (m.alphaTest ? m.map : null), alphaTest: m.alphaTest, side: m.side });
+      z.color.setScalar(sm ? 1 : soft);
+      if (!sm) z.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>',
+        '#ifdef USE_MAP\n diffuseColor.a *= texture2D(map, vMapUv).a;\n#endif'); };
+      z.customProgramCacheKey = () => (sm ? 'zone-map' : 'zone'); zones.set(id, z);
+    }
+    return zones.get(id);
+  };
+
   function setCam(c) {
     const o = new THREE.Vector3(0, 0, c.dist).applyEuler(new THREE.Euler(c.tilt, c.yaw || 0, 0));
     cam.position.set(c.tx, c.ty, c.tz || 0).add(o);
@@ -136,7 +169,8 @@ export function rig({ exposure = 1.2, keyPos = [-8, 11, 15], keyInt = 4.2, domeI
   function api({ frames, pose, stills = [], samples = 20 }) {
     const jr = (n) => rng(100 + n);
     let homs = null;
-    function shot(f, n, still, shade) {
+    function shot(f, n, still, mode) {
+      const shade = mode !== 'rgb';
       const r = jr(f), list = [];
       renderer.toneMapping = shade ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
       renderer.outputColorSpace = shade ? THREE.LinearSRGBColorSpace : THREE.SRGBColorSpace;
@@ -153,10 +187,12 @@ export function rig({ exposure = 1.2, keyPos = [-8, 11, 15], keyInt = 4.2, domeI
         if (shade) {
           list.length = 0;
           scene.traverse((o) => { if (o.isMesh) { list.push([o, o.material]);
+            if (mode === 'zone') { if (o.material.transparent) list.at(-1)[2] = o.visible, o.visible = false;
+              else o.material = zone(o, o.material); return; }
             o.material = o === page ? shadeMat : hold(o.material); } });
           const env = scene.environment; scene.environment = null;
           renderer.render(scene, cam); scene.environment = env;
-          list.forEach(([o, m]) => { o.material = m; });
+          list.forEach(([o, m, v]) => { o.material = m; if (v !== undefined) o.visible = v; });
         } else renderer.render(scene, cam);
       });
       cam.clearViewOffset();
@@ -179,8 +215,10 @@ export function rig({ exposure = 1.2, keyPos = [-8, 11, 15], keyInt = 4.2, domeI
       render(i, s) {
         const n = s || samples, still = i >= frames, f = still ? stills[i - frames] : i;
         renderer.setSize(still ? 1920 : W, still ? 1080 : H);
-        const a = vignette(shot(f, n, still, false), f), b = vignette(shot(f, n, still, true), f);
-        return { rgb: toPng(a, (x, y, z) => [x, y, z]), shade: toPng(b, (x) => [x, x, x]) };
+        const a = vignette(shot(f, n, still, 'rgb'), f), b = vignette(shot(f, n, still, 'shade'), f);
+        const z = shot(f, Math.min(n, 10), still, 'zone');
+        return { rgb: toPng(a, (x, y, z) => [x, y, z]), shade: toPng(b, (x) => [x, x, x]),
+          zone: toPng(z, (x) => [x, x, x]) };
       },
       data() {
         homs = [];

@@ -1,25 +1,30 @@
-# CreditHourTerm – jeden warunek na druku działu kadr: kratka, ikona, nazwa z ceną (`label_key` ze snapshotu) i zdanie
-# skutku. Niespełniony warunek jest wyszarzony i nie da się go zaznaczyć; najechanie / fokus dopisuje powód
-# (`why`). Klik, Enter albo numer → `chosen`. Nic nie liczy.
+# CreditHourTerm – jedna kara na druku działu umów: kratka, ikona i ilość (`label_key` ze snapshotu), bez opisu (autor
+# 24.12.2026). Zaznaczenie – krzyżyk kreślony dwoma pociągnięciami; „Ogranicz ruch” – od razu cały. Niespełniony
+# warunek jest wyszarzony i nie da się go zaznaczyć; najechanie / fokus dopisuje powód (`why`). Klik, Enter albo numer
+# → `chosen`. Nic nie liczy.
 class_name CreditHourTerm
 extends Control
 
 signal chosen(id: String)
 
-const SIZE := Vector2(828, 98)
-const BOX := Rect2(16, 27, 44, 44)
-const ICON := Rect2(80, 13, 92, 72)
+const SIZE := Vector2(828, 88)
+const BOX := Rect2(16, 22, 44, 44)
+const ICON := Rect2(80, 8, 92, 72)
 const NAME_X := 192.0
-const NAME_PX := 36
+const NAME_DY := 5.0  # pismo maszynowe siedzi wysoko w wierszu
+const NAME_PX := 40
 const TEXT_PX := 23
-const TIGHT_H := 70.0  # ciaśniejszy wiersz, gdy na druku jest klauzula losowa
 const WHY_W := 210.0  # powód blokady przy prawej krawędzi
 const OFF_A := 0.42
+const STROKE_S := 0.13  # jedno pociągnięcie krzyżyka
+const STROKE_GAP_S := 0.06
 const ICONS := {"blood": &"icon_blood", "shackle": &"counter_item_shackles"}
 
 var term: Dictionary
 var on := false:
 	set(v):
+		if v and not on:
+			_mark_t = 2.0 * STROKE_S + STROKE_GAP_S if Settings.reduce_motion else 0.0
 		on = v
 		queue_redraw()
 		_content.queue_redraw()  # krzyżyk w kratce
@@ -31,14 +36,13 @@ var _content: Control
 var _tip: Control
 var _hover := false
 var _title: Label
-var _up := 0.0  # o tyle wyżej leży treść w ciaśniejszym wierszu
+var _mark_t := 0.0  # czas od zaznaczenia
 
 
-func _init(p_term: Dictionary, run: Dictionary, tight := false) -> void:
+func _init(p_term: Dictionary) -> void:
 	term = p_term
 	name = "Term_" + id()
-	size = Vector2(SIZE.x, TIGHT_H) if tight else SIZE
-	_up = 14.0 if tight else 0.0
+	size = SIZE
 	focus_mode = Control.FOCUS_ALL
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if available() else Control.CURSOR_FORBIDDEN
 	_content = Control.new()
@@ -47,21 +51,15 @@ func _init(p_term: Dictionary, run: Dictionary, tight := false) -> void:
 	_content.modulate.a = 1.0 if available() else OFF_A
 	_content.draw.connect(_draw_box)
 	add_child(_content)
-	var box := Rect2(90, 4, 72, 62) if tight else ICON
-	var icon := UiAssets.boxed(_icon(), box.size)
-	icon.position = box.position
-	icon.size = box.size
+	var icon := UiAssets.boxed(_icon(), ICON.size)
+	icon.position = ICON.position
+	icon.size = ICON.size
 	_content.add_child(icon)
 	var label := tr(str(term.get("label_key", ""))).format(term.get("label_args", {}))
-	var pull := 2.0 if tight else 0.0  # nazwa i opis bliżej siebie
-	var w := SIZE.x - NAME_X - 12
-	var title := LevelPaper.ink(label, NAME_PX, Pal.INK, Rect2(NAME_X, 14 - _up + pull, w, 44))
-	DocFont.apply(title, NAME_PX)
-	_content.add_child(title)
-	_title = title
-	var desc := LevelPaper.body(_desc(run), Pal.SCAB_DEEP, Rect2(NAME_X, 57 - _up - pull, w, 32))
-	DocFont.apply(desc, TEXT_PX)
-	_content.add_child(desc)
+	_title = LevelPaper.ink(label, NAME_PX, Pal.INK, Rect2(NAME_X, NAME_DY, SIZE.x - NAME_X - 12, size.y))
+	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	DocFont.apply(_title, NAME_PX)
+	_content.add_child(_title)
 	mouse_entered.connect(_set_hover.bind(true))
 	mouse_exited.connect(_set_hover.bind(false))
 	focus_entered.connect(_refresh)
@@ -97,18 +95,7 @@ func _icon() -> StringName:
 	return ICONS.get(str(term.get("kind", "")), &"icon_blood")
 
 
-func _desc(run: Dictionary) -> String:
-	match str(term.get("kind", "")):
-		"blood":
-			return tr("UI_CREDIT_DESC_BLOOD").format({"have": int(run.get("blood", 0))})
-		"crystal":
-			var d := DB.crystal(StringName(str(term.get("crystal", ""))))
-			return tr("UI_CREDIT_DESC_CRYSTAL").format({"name": tr(d.name_key)}) if d != null \
-				else tr("UI_CREDIT_DESC_CRYSTAL_NONE")
-	return tr("UI_CREDIT_DESC_SHACKLE")
-
-
-## Cena tego warunku razy `k` (atrapa makiety klauzuli losowej – prawdziwą liczbę poda CreditSystem).
+## Cena tego warunku razy `k` (atrapa makiety aneksu – prawdziwą liczbę poda CreditSystem).
 func price(k: int) -> String:
 	var args: Dictionary = (term.get("label_args", {}) as Dictionary).duplicate()
 	if args.has("n"):
@@ -116,23 +103,21 @@ func price(k: int) -> String:
 	return tr(str(term.get("label_key", ""))).format(args)
 
 
-## Podwójna kara: stara cena skreślona, nowa w zdaniu pod spodem.
+## Wynik aneksu: stara kara skreślona i podsunięta wyżej, nowa (albo UMORZONO) pod spodem.
 func strike(new_price: String) -> void:
 	var font := _title.get_theme_font(&"font")
 	var w := font.get_string_size(_title.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_PX).x
-	var y := _title.position.y + 21.0
+	_title.position.y -= 20.0
+	var y := _title.position.y + size.y * 0.5
 	var line := Line2D.new()
 	line.points = [Vector2(NAME_X - 8, y + 4), Vector2(NAME_X + w * 0.5, y - 1), Vector2(NAME_X + w + 8, y + 2)]
 	line.width = 5.0
 	line.default_color = Pal.BLOOD
 	line.antialiased = true
 	_content.add_child(line)
-	var desc := _content.get_child(_title.get_index() + 1) as Label
-	desc.text = new_price
-	desc.uppercase = true
-	desc.position.y -= 3
-	desc.add_theme_color_override(&"font_color", Pal.BLOOD)
-	DocFont.apply(desc, 28, true)
+	var next := LevelPaper.ink(new_price, 28, Pal.BLOOD, Rect2(NAME_X, size.y * 0.5 + 2, 400, 32))
+	DocFont.apply(next, 28, true)
+	_content.add_child(next)
 
 
 func _set_hover(v: bool) -> void:
@@ -176,9 +161,20 @@ func _draw() -> void:
 
 
 func _draw_box() -> void:
-	var box := Rect2(BOX.position - Vector2(0, _up), BOX.size)
-	_content.draw_rect(box, Pal.VOID, false, 4.0)
+	_content.draw_rect(BOX, Pal.VOID, false, 4.0)
 	if on:
-		var r := box.grow(-10)
-		_content.draw_line(r.position, r.end, Pal.BLOOD, 7.0)
-		_content.draw_line(Vector2(r.end.x, r.position.y), Vector2(r.position.x, r.end.y), Pal.BLOOD, 7.0)
+		var r := BOX.grow(-10)
+		_stroke(r.position, r.end, _mark_t / STROKE_S)
+		_stroke(Vector2(r.end.x, r.position.y), Vector2(r.position.x, r.end.y),
+			(_mark_t - STROKE_S - STROKE_GAP_S) / STROKE_S)
+
+
+func _stroke(from: Vector2, to: Vector2, k: float) -> void:
+	if k > 0.0:
+		_content.draw_line(from, from.lerp(to, smoothstep(0.0, 1.0, minf(k, 1.0))), Pal.BLOOD, 7.0)
+
+
+func _process(delta: float) -> void:
+	if on and _mark_t < 2.0 * STROKE_S + STROKE_GAP_S:
+		_mark_t += delta
+		_content.queue_redraw()

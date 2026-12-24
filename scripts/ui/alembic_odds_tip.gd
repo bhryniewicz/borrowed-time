@@ -1,6 +1,5 @@
 # AlembicOddsTip – „szanse na życzenie”: mały dymek nad wskazanym naczyniem Alembiku (symbol i % w jednym rzędzie).
-# Magazyn zastąpił druk szans w rogu, a zasada „szanse decyzji zawsze widoczne liczbami” wciąż obowiązuje – liczby są
-# o jedno wskazanie dalej. Wyłącznik: AlembicTabScreen.ODDS_ON_HOVER. Tabela ze snapshotu, nic nie liczy.
+# NIEUŻYWANY od 24.12.2026 – autor nie chce szans w Alembiku. Tabela ze snapshotu, nic nie liczy.
 class_name AlembicOddsTip
 extends Control
 

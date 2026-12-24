@@ -83,11 +83,12 @@ void fragment() {
 		vec2 n = -grad * lip * 0.55;
 		n += (ring(s, 74.0, 1.9, 2.0) + ring(s + 37.0, 118.0, 1.5, 8.0)) * rain * 0.55;
 		n += (vec2(vn(s / 19.0 + time_s * 1.7), vn(s / 19.0 - time_s * 1.9)) - 0.5) * 0.22;
-		vec2 up = vec2(p.x + n.x * 46.0, top_y + 395.0 - (y - 395.0) * 0.62 + n.y * 60.0);  // lustro ściany
+		vec2 up = vec2(p.x + n.x * 46.0, top_y + 395.0 - (y - 395.0) * 0.62 + n.y * 70.0);  // lustro ściany
 		vec3 ref = textureLod(screen_tex, clamp(up / screen_px, vec2(0.0), vec2(1.0)), 0.0).rgb;
 		float depth = smoothstep(0.0, 0.16, d);
-		vec3 col = mix(c_blood.rgb * 0.70, c_deep.rgb * 0.80, depth);
-		col += (dot(ref, vec3(0.33)) * vec3(1.7, 0.45, 0.42) + ref * 0.30) * (0.45 + 0.55 * depth);
+		vec3 col = mix(c_blood.rgb * 0.46, c_deep.rgb * 0.42, depth);
+		float shine = max(dot(ref, vec3(0.33)) - 0.07, 0.0);
+		col += (shine * vec3(3.2, 0.75, 0.70) + ref * vec3(0.55, 0.12, 0.12)) * (0.35 + 0.65 * depth);
 		float lit = dot(n, vec2(-0.55, -0.83));
 		col += c_hot.rgb * clamp(lit, 0.0, 1.0) * 0.55 + c_bone.rgb * smoothstep(0.32, 0.62, lit) * 0.75;
 		col *= 1.0 - 0.35 * clamp(-lit, 0.0, 1.0);

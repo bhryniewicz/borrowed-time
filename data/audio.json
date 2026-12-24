@@ -1,5 +1,5 @@
 {
-  "_note": "M12 · kamień §5–7 · mechaniki/ustawienia_i_zapis.md §5. Mapa dźwięków dla Audio (scripts/main/audio.gd – węzeł tworzony przez main.gd, nie autoload). sounds: id → {file, bus (Master/Music/SFX/Voice), volume_db, pitch_var (±, własny RNG audio – nie strumień gry), status ok/placeholder/missing}; plik nieistniejący = cisza bez błędu. music: pętle per ekran (screen_music: id ekranu ze screen_changed → pętla; brak wpisu = muzyka bez zmian). triggers: zdarzenie EventBus → dźwięk: \"id\" | {sound, where} | {template: \"machine_{def}_work\"} | {by: pole, map: {wartość: id}, default?, where?} | [lista – grają wszystkie pasujące]. Pliki dźwięków robi Animator (Q-216, docs/grafika/dzwiek.md); id i triggery – Mechanik. Głośności ROBOCZE. loop_triggers (Q-226): id petli -> {start: [zdarzenia], stop: [zdarzenia], recheck: [zdarzenia – gra, gdy warunek while spelniony i (stop_on_pause) brak pauzy, inaczej stop], while: warunek stanu (alarm = Run.is_alive i Hourglass.alarm), stop_on_pause} – kazda petla ma osobny AudioStreamPlayer poza pula. · Z18 (14.11.2026): dźwięki czyste (bez bitcrusha/8-bit, miękkie obwiednie – art/audio/gen_sfx.py), szyna Clock (tykanie, suwak „Zegar”), clock.tick_last_s – tykanie tylko w ostatnich 30 s, ui_lock – zamek tabliczki (PlaqueButton), krótsze i cichsze dźwięki końca rozgrywki. · 21.12.2026: dźwięki pikselowe wyrzucone (status missing, pliki w assets/sfx/_nieuzywane/, demon_blip_* usunięte), nowe „kasynowe” w mrocznej tonacji w assets/sfx/v2/ (tools/audio/gen_sfx.py), muzyka rozgrywki: cellar_loop → game_loop_a.ogg (tools/audio/gen_music.py).",
+  "_note": "M12 · kamień §5–7 · mechaniki/ustawienia_i_zapis.md §5. Mapa dźwięków dla Audio (scripts/main/audio.gd – węzeł tworzony przez main.gd, nie autoload). sounds: id → {file, bus (Master/Music/SFX/Voice), volume_db, pitch_var (±, własny RNG audio – nie strumień gry), status ok/placeholder/missing}; plik nieistniejący = cisza bez błędu. music: pętle per ekran (screen_music: id ekranu ze screen_changed → pętla; brak wpisu = muzyka bez zmian). triggers: zdarzenie EventBus → dźwięk: \"id\" | {sound, where} | {template: \"machine_{def}_work\"} | {by: pole, map: {wartość: id}, default?, where?} | [lista – grają wszystkie pasujące]. Pliki dźwięków robi Animator (Q-216, docs/grafika/dzwiek.md); id i triggery – Mechanik. Głośności ROBOCZE. loop_triggers (Q-226): id petli -> {start: [zdarzenia], stop: [zdarzenia], recheck: [zdarzenia – gra, gdy warunek while spelniony i (stop_on_pause) brak pauzy, inaczej stop], while: warunek stanu (alarm = Run.is_alive i Hourglass.alarm), stop_on_pause} – kazda petla ma osobny AudioStreamPlayer poza pula. · Z18 (14.11.2026): dźwięki czyste (bez bitcrusha/8-bit, miękkie obwiednie – art/audio/gen_sfx.py), szyna Clock (suwak „Zegar”; od 24.12.2026 jedno tyknięcie alarm_enter przy zejściu poniżej progu alarmu, bez tykania w pętli), ui_lock – zamek tabliczki (PlaqueButton), krótsze i cichsze dźwięki końca rozgrywki. · 21.12.2026: dźwięki pikselowe wyrzucone (status missing, pliki w assets/sfx/_nieuzywane/, demon_blip_* usunięte), nowe „kasynowe” w mrocznej tonacji w assets/sfx/v2/ (tools/audio/gen_sfx.py), muzyka rozgrywki: cellar_loop → game_loop_a.ogg (tools/audio/gen_music.py).",
   "buses": [
     "Master",
     "Music",
@@ -18,12 +18,12 @@
       "note": "v2 21.12.2026 (tools/audio/gen_sfx.py)"
     },
     "alarm_enter": {
-      "file": "res://assets/sfx/v2/alarm_enter.wav",
-      "bus": "SFX",
-      "volume_db": -7,
-      "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
+      "file": "res://assets/sfx/v3/alarm_enter.wav",
+      "bus": "Clock",
+      "volume_db": -4,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – zostało 30 s: jedno tyknięcie starego zegara"
     },
     "alarm_loop": {
       "file": "res://assets/sfx/v2/alarm_loop.wav",
@@ -42,116 +42,236 @@
       "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "machine_acid_vat_work": {
-      "file": "res://assets/sfx/machine_acid_vat_work.wav",
+      "file": "res://assets/sfx/v3/machine_acid_vat_work.wav",
       "bus": "SFX",
-      "volume_db": -8,
+      "volume_db": -14,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – start cyklu – kadź: misa, trzy bąble, syk"
     },
     "machine_blood_jar_work": {
-      "file": "res://assets/sfx/v2/machine_blood_jar_work.wav",
+      "file": "res://assets/sfx/v3/machine_blood_jar_work.wav",
       "bus": "SFX",
-      "volume_db": -8,
+      "volume_db": -14,
       "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – start cyklu – szkło słoja i jedna ciężka kropla"
     },
     "machine_breath_chamber_work": {
-      "file": "res://assets/sfx/machine_breath_chamber_work.wav",
+      "file": "res://assets/sfx/v3/machine_breath_chamber_work.wav",
       "bus": "SFX",
-      "volume_db": -8,
+      "volume_db": -14,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – start cyklu – wydech i niska piszczałka"
     },
     "machine_cage_of_shame_work": {
-      "file": "res://assets/sfx/v2/machine_cage_of_shame_work.wav",
+      "file": "res://assets/sfx/v3/machine_cage_of_shame_work.wav",
       "bus": "SFX",
-      "volume_db": -8,
+      "volume_db": -14,
       "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – start cyklu – dzwonek pręgierza i łańcuszek"
     },
     "machine_clock_collar_work": {
-      "file": "res://assets/sfx/machine_clock_collar_work.wav",
+      "file": "res://assets/sfx/v3/machine_clock_collar_work.wav",
       "bus": "SFX",
-      "volume_db": -8,
+      "volume_db": -14,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – start cyklu – tik–tak i mały dzwonek"
     },
     "machine_coil_of_fate_work": {
-      "file": "res://assets/sfx/v2/machine_coil_of_fate_work.wav",
+      "file": "res://assets/sfx/v3/machine_coil_of_fate_work.wav",
       "bus": "SFX",
-      "volume_db": -8,
+      "volume_db": -14,
       "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – start cyklu – drgająca cewka, trzy zapadki"
     },
     "machine_glass_walk_work": {
-      "file": "res://assets/sfx/machine_glass_walk_work.wav",
+      "file": "res://assets/sfx/v3/machine_glass_walk_work.wav",
       "bus": "SFX",
-      "volume_db": -8,
+      "volume_db": -14,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – start cyklu – trzy pęknięcia szkła coraz wyżej"
     },
     "machine_great_wheel_work": {
-      "file": "res://assets/sfx/machine_great_wheel_work.wav",
+      "file": "res://assets/sfx/v3/machine_great_wheel_work.wav",
       "bus": "SFX",
-      "volume_db": -8,
+      "volume_db": -14,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – start cyklu – koło: trzy zapadki, skrzyp, najniższe"
     },
     "machine_iron_maiden_work": {
-      "file": "res://assets/sfx/v2/machine_iron_maiden_work.wav",
+      "file": "res://assets/sfx/v3/machine_iron_maiden_work.wav",
       "bus": "SFX",
-      "volume_db": -8,
+      "volume_db": -14,
       "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – start cyklu – dwa ciężkie domknięcia żelaza"
     },
     "machine_key_chest_work": {
-      "file": "res://assets/sfx/machine_key_chest_work.wav",
+      "file": "res://assets/sfx/v3/machine_key_chest_work.wav",
       "bus": "SFX",
-      "volume_db": -8,
+      "volume_db": -14,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – start cyklu – klucz i rygiel"
     },
     "machine_needle_chair_work": {
-      "file": "res://assets/sfx/v2/machine_needle_chair_work.wav",
+      "file": "res://assets/sfx/v3/machine_needle_chair_work.wav",
       "bus": "SFX",
-      "volume_db": -8,
+      "volume_db": -14,
       "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – start cyklu – cztery szybkie igły"
     },
     "machine_sand_cage_work": {
-      "file": "res://assets/sfx/machine_sand_cage_work.wav",
+      "file": "res://assets/sfx/v3/machine_sand_cage_work.wav",
       "bus": "SFX",
-      "volume_db": -8,
+      "volume_db": -14,
       "pitch_var": 0.05,
-      "status": "placeholder"
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – start cyklu – krata i sypnięcie piasku, jedna zapadka"
+    },
+    "machine_sand_cage_hit": {
+      "file": "res://assets/sfx/v3/machine_sand_cage_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – rozstrzygnięcie – krata i sypnięcie piasku, jedna zapadka"
+    },
+    "machine_acid_vat_hit": {
+      "file": "res://assets/sfx/v3/machine_acid_vat_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – rozstrzygnięcie – kadź: misa, trzy bąble, syk"
+    },
+    "machine_iron_maiden_hit": {
+      "file": "res://assets/sfx/v3/machine_iron_maiden_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – rozstrzygnięcie – dwa ciężkie domknięcia żelaza"
+    },
+    "machine_great_wheel_hit": {
+      "file": "res://assets/sfx/v3/machine_great_wheel_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – rozstrzygnięcie – koło: trzy zapadki, skrzyp, najniższe"
+    },
+    "machine_glass_walk_hit": {
+      "file": "res://assets/sfx/v3/machine_glass_walk_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – rozstrzygnięcie – trzy pęknięcia szkła coraz wyżej"
+    },
+    "machine_cage_of_shame_hit": {
+      "file": "res://assets/sfx/v3/machine_cage_of_shame_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – rozstrzygnięcie – dzwonek pręgierza i łańcuszek"
+    },
+    "machine_needle_chair_hit": {
+      "file": "res://assets/sfx/v3/machine_needle_chair_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – rozstrzygnięcie – cztery szybkie igły"
+    },
+    "machine_breath_chamber_hit": {
+      "file": "res://assets/sfx/v3/machine_breath_chamber_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – rozstrzygnięcie – wydech i niska piszczałka"
+    },
+    "machine_key_chest_hit": {
+      "file": "res://assets/sfx/v3/machine_key_chest_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – rozstrzygnięcie – klucz i rygiel"
+    },
+    "machine_clock_collar_hit": {
+      "file": "res://assets/sfx/v3/machine_clock_collar_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – rozstrzygnięcie – tik–tak i mały dzwonek"
+    },
+    "machine_blood_jar_hit": {
+      "file": "res://assets/sfx/v3/machine_blood_jar_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – rozstrzygnięcie – szkło słoja i jedna ciężka kropla"
+    },
+    "machine_coil_of_fate_hit": {
+      "file": "res://assets/sfx/v3/machine_coil_of_fate_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – rozstrzygnięcie – drgająca cewka, trzy zapadki"
+    },
+    "machine_trial_win": {
+      "file": "res://assets/sfx/v3/machine_trial_win.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – Próba wygrana: zapadki w górę, dzwonki A–E, dęte, monety"
+    },
+    "machine_trial_lose": {
+      "file": "res://assets/sfx/v3/machine_trial_lose.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "pitch_var": 0.04,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – Próba przegrana: krótkie „prawie” – ześlizg i siadnięcie"
     },
     "machine_hit_kill": {
-      "file": "res://assets/sfx/v2/machine_hit_kill.wav",
+      "file": "res://assets/sfx/v3/machine_hit_kill.wav",
       "bus": "SFX",
-      "volume_db": -3,
+      "volume_db": -12,
       "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – zabójstwo: pęknięcie kości, mokry cios"
     },
     "machine_hit_spare": {
-      "file": "res://assets/sfx/v2/machine_hit_spare.wav",
+      "file": "res://assets/sfx/v3/machine_hit_spare.wav",
       "bus": "SFX",
-      "volume_db": -4,
+      "volume_db": -14,
       "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – ocalenie (Pokuta): zapadka puszcza, oddech"
     },
     "backfire": {
-      "file": "res://assets/sfx/backfire.wav",
+      "file": "res://assets/sfx/v3/backfire.wav",
       "bus": "SFX",
-      "volume_db": -3,
-      "pitch_var": 0.05,
-      "status": "placeholder"
+      "volume_db": -6,
+      "pitch_var": 0.04,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – odbicie / przegrany zakład: ześlizg, tąpnięcie, wydech"
     },
     "victim_fall": {
       "file": "res://assets/sfx/victim_fall.wav",
@@ -176,28 +296,28 @@
       "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "loot_blood": {
-      "file": "res://assets/sfx/v2/loot_blood.wav",
+      "file": "res://assets/sfx/v3/loot_blood.wav",
       "bus": "SFX",
-      "volume_db": -8,
+      "volume_db": -12,
       "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – łup Krwi: dwie krople w miedzianą misę"
     },
     "loot_souls": {
-      "file": "res://assets/sfx/v2/loot_souls.wav",
+      "file": "res://assets/sfx/v3/loot_souls.wav",
       "bus": "SFX",
-      "volume_db": -8,
-      "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
+      "volume_db": -13,
+      "pitch_var": 0.04,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – łup Dusz: szkło D–A"
     },
     "streak_up": {
-      "file": "res://assets/sfx/v2/streak_up.wav",
+      "file": "res://assets/sfx/v3/streak_up.wav",
       "bus": "SFX",
-      "volume_db": -6,
-      "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
+      "volume_db": -18,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – stopień Passy: małe „ting”"
     },
     "build": {
       "file": "res://assets/sfx/ui/forge_build.wav",
@@ -231,12 +351,12 @@
       "status": "placeholder"
     },
     "card_r7": {
-      "file": "res://assets/sfx/v2/card_r7.wav",
+      "file": "res://assets/sfx/v3/card_r7.wav",
       "bus": "SFX",
-      "volume_db": -1,
-      "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
+      "volume_db": -5,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – wygrane Va banque: dęte, trzy dzwonki, monety"
     },
     "card_burn": {
       "file": "res://assets/sfx/card_burn.wav",
@@ -262,28 +382,28 @@
       "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – kryształ w oprawę Maszyny (crystal_inserted): kamień w metal 0,03 s + zatrzask łap 0,09 s"
     },
     "choir_income": {
-      "file": "res://assets/sfx/v2/choir_income.wav",
+      "file": "res://assets/sfx/v3/choir_income.wav",
       "bus": "SFX",
-      "volume_db": -10,
+      "volume_db": -9,
       "pitch_var": 0.03,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – zwrot piasku: zapadka, sypnięcie, szkło"
     },
     "alembic_ready": {
-      "file": "res://assets/sfx/v2/ui_confirm.wav",
+      "file": "res://assets/sfx/v3/alembic_ready.wav",
       "bus": "SFX",
       "volume_db": -8,
       "pitch_var": 0.02,
       "status": "placeholder",
-      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py)"
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – Alembik – naczynie gotowe"
     },
     "helper_recruit": {
-      "file": "res://assets/sfx/v2/ui_confirm.wav",
+      "file": "res://assets/sfx/v3/helper_recruit.wav",
       "bus": "SFX",
-      "volume_db": -8,
+      "volume_db": -7,
       "pitch_var": 0.02,
       "status": "placeholder",
-      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py)"
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – pomocnik dołącza: podpis automatu, dzwon"
     },
     "years_up": {
       "file": "res://assets/sfx/v2/years_up.wav",
@@ -323,20 +443,6 @@
       "pitch_var": 0.05,
       "status": "missing",
       "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
-    },
-    "scar_carve": {
-      "file": "res://assets/sfx/scar_carve.wav",
-      "bus": "SFX",
-      "volume_db": -4,
-      "pitch_var": 0.05,
-      "status": "placeholder"
-    },
-    "tree_reset": {
-      "file": "res://assets/sfx/tree_reset.wav",
-      "bus": "SFX",
-      "volume_db": -4,
-      "pitch_var": 0.05,
-      "status": "placeholder"
     },
     "ui_click": {
       "file": "res://assets/sfx/v2/ui_click.wav",
@@ -650,6 +756,70 @@
       "status": "placeholder",
       "note": "23.12.2026 starodawne (tools/audio/gen_reel_sfx.py) – pioruny – uderzenie, wariant jaśniejszy; wariant jaśniejszy – zapas, jeszcze nie wołany"
     },
+    "skill_rain_charge": {
+      "file": "res://assets/sfx/v3/skill_rain_charge.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_reel_sfx.py) – krwawy deszcz – ładowanie: trzy ciężkie krople, wdech 0,60; ReelSkillFx"
+    },
+    "skill_rain_cast": {
+      "file": "res://assets/sfx/v3/skill_rain_cast.wav",
+      "bus": "SFX",
+      "volume_db": -3,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_reel_sfx.py) – krwawy deszcz – chlust krwi przez pole; ReelSkillFx"
+    },
+    "skill_rain_fall": {
+      "file": "res://assets/sfx/v3/skill_rain_fall.wav",
+      "bus": "SFX",
+      "volume_db": -7,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_reel_sfx.py) – krwawy deszcz – ulewa 4,1 s z narastaniem i cichnięciem; ReelSkillFx"
+    },
+    "skill_rain_ash": {
+      "file": "res://assets/sfx/v3/skill_rain_ash.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_reel_sfx.py) – krwawy deszcz bez krwi – wiatr i suchy popiół 4,1 s; ReelSkillFx"
+    },
+    "skill_overtime_charge": {
+      "file": "res://assets/sfx/v3/skill_overtime_charge.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_reel_sfx.py) – nadgodziny – trzy przeskoki zegara, naciąg sprężyny; ReelSkillFx"
+    },
+    "skill_overtime_cast": {
+      "file": "res://assets/sfx/v3/skill_overtime_cast.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_reel_sfx.py) – nadgodziny – odbicie karty, jarzeniówki; ReelSkillFx"
+    },
+    "skill_overtime_siren": {
+      "file": "res://assets/sfx/v3/skill_overtime_siren.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_reel_sfx.py) – nadgodziny – syrena zmiany 3,1 s, tłoki przyspieszają; ReelSkillFx"
+    },
+    "skill_overtime_stamp": {
+      "file": "res://assets/sfx/v3/skill_overtime_stamp.wav",
+      "bus": "SFX",
+      "volume_db": -3,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "24.12.2026 (tools/audio/gen_reel_sfx.py) – nadgodziny – stempel godziny; ReelSkillFx"
+    },
     "reel_spin_v3": {
       "file": "res://assets/sfx/v3/reel_spin.wav",
       "bus": "SFX",
@@ -922,6 +1092,46 @@
       "status": "placeholder",
       "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – stempel, wariant 2 (niższy, cięższy, więcej tuszu i skóry)"
     },
+    "transition_stamp_hit": {
+      "file": "res://assets/sfx/ui/transition_stamp_hit.wav",
+      "bus": "SFX",
+      "volume_db": -3,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "note": "24.12.2026 przejścia między ekranami (tools/audio/gen_transition_sfx.py, gra SceneTransition3D) – zatwierdzenie postaci: ciężki stempel w druk (0,00 s), okładka teczki zatrzaskuje się (0,50 s)"
+    },
+    "transition_stamp_open": {
+      "file": "res://assets/sfx/ui/transition_stamp_open.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "note": "24.12.2026 przejścia między ekranami (tools/audio/gen_transition_sfx.py, gra SceneTransition3D) – teczka otwiera się na nowym ekranie"
+    },
+    "transition_lift_gate": {
+      "file": "res://assets/sfx/ui/transition_lift_gate.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "note": "24.12.2026 przejścia między ekranami (tools/audio/gen_transition_sfx.py, gra SceneTransition3D) – zjazd: krata windy sunie i zgrzyta"
+    },
+    "transition_lift_ride": {
+      "file": "res://assets/sfx/ui/transition_lift_ride.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "note": "24.12.2026 przejścia między ekranami (tools/audio/gen_transition_sfx.py, gra SceneTransition3D) – zjazd: trzask kraty (0,00 s), silnik, łańcuch, jęk szybu"
+    },
+    "transition_lift_arrive": {
+      "file": "res://assets/sfx/ui/transition_lift_arrive.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "note": "24.12.2026 przejścia między ekranami (tools/audio/gen_transition_sfx.py, gra SceneTransition3D) – zjazd: hamowanie, stuk zatrzymania (0,30 s), krata się odsuwa"
+    },
     "logo_slam": {
       "file": "res://assets/sfx/ui/logo_slam_1.wav",
       "bus": "SFX",
@@ -981,10 +1191,10 @@
     "alembic_bubble_loop": {
       "file": "res://assets/sfx/ui/alembic_bubble_loop.wav",
       "bus": "SFX",
-      "volume_db": -16,
+      "volume_db": -14,
       "pitch_var": 0.0,
       "status": "placeholder",
-      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Alembik: pętla 4 s bulgotu gotowego naczynia (import: loop). NIEPODPIĘTA – potrzebny warunek „zakładka Alembiku otwarta i jest gotowe naczynie” (loop_triggers.while w scripts/main/audio.gd)"
+      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Alembik: pętla 4 s bulgotu (import: loop); 24.12.2026: tło ekranu Alembiku, gra cały czas (AlembicTabScreen, loop_triggers)"
     },
     "alembic_glass": {
       "file": "res://assets/sfx/ui/alembic_glass.wav",
@@ -995,28 +1205,28 @@
       "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Alembik: brzęk szkła przy najechaniu na gotowe naczynie (AlembicSlot)"
     },
     "alembic_win_1": {
-      "file": "res://assets/sfx/ui/alembic_win_1.wav",
+      "file": "res://assets/sfx/v3/alembic_win_1.wav",
       "bus": "SFX",
       "volume_db": -6,
       "pitch_var": 0.0,
       "status": "placeholder",
-      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Alembik: wydobycie, zwykła wygrana – bulgot → korek + brzęk kryształu w 0,20 s pliku (AlembicWinFx.SND_HIT / SND_LEAD)"
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – Alembik – zwykła wygrana (trafienie 0,20 s)"
     },
     "alembic_win_2": {
-      "file": "res://assets/sfx/ui/alembic_win_2.wav",
+      "file": "res://assets/sfx/v3/alembic_win_2.wav",
       "bus": "SFX",
       "volume_db": -5,
       "pitch_var": 0.0,
       "status": "placeholder",
-      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Alembik: wydobycie, dobra wygrana – dwa kryształy, trafienie w 0,20 s pliku"
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – Alembik – dobra wygrana (trafienie 0,20 s)"
     },
     "alembic_win_3": {
-      "file": "res://assets/sfx/ui/alembic_win_3.wav",
+      "file": "res://assets/sfx/v3/alembic_win_3.wav",
       "bus": "SFX",
       "volume_db": -4,
       "pitch_var": 0.0,
       "status": "placeholder",
-      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Alembik: wydobycie, najlepsza wygrana – cios, akord kryształów, misa; trafienie w 0,50 s, drugi brzęk 0,84 s pliku"
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – Alembik – najlepsza wygrana (trafienie 0,50 s)"
     },
     "alembic_fly": {
       "file": "res://assets/sfx/ui/alembic_fly.wav",
@@ -1027,12 +1237,12 @@
       "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Alembik: lot wygranej do magazynu (0,38 s)"
     },
     "alembic_land": {
-      "file": "res://assets/sfx/ui/alembic_land.wav",
+      "file": "res://assets/sfx/v3/alembic_land.wav",
       "bus": "SFX",
-      "volume_db": -7,
+      "volume_db": -8,
       "pitch_var": 0.04,
       "status": "placeholder",
-      "note": "23.12.2026 starodawne (tools/audio/gen_old_sfx.py) – Alembik: lądowanie na kamiennej tabliczce magazynu"
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – Alembik – odbiór: lądowanie w magazynie"
     },
     "controller_alarm": {
       "file": "res://assets/sfx/ui/controller_alarm.wav",
@@ -1156,40 +1366,30 @@
     }
   },
   "music": {
-    "menu_loop": {
-      "file": "res://assets/music/menu_loop.ogg",
-      "volume_db": -8,
-      "status": "placeholder"
+    "silence": {
+      "file": "",
+      "volume_db": 0,
+      "status": "ok",
+      "note": "24.12.2026 (autor): ekran bez muzyki – poprzednia pętla cichnie; brak wpisu w screen_music = muzyka bez zmian"
     },
     "cellar_loop": {
       "file": "res://assets/music/game_loop_a.ogg",
       "volume_db": -8,
       "status": "placeholder",
-      "note": "21.12.2026: muzyka rozgrywki – PRÓBA A (tools/audio/gen_music.py). Przełącznik: próba B = res://assets/music/game_loop_b.ogg; dawna pętla = res://assets/music/cellar_loop.ogg"
-    },
-    "backroom_loop": {
-      "file": "res://assets/music/backroom_loop.ogg",
-      "volume_db": -8,
-      "status": "placeholder"
-    },
-    "summary_loop": {
-      "file": "res://assets/music/summary_loop.ogg",
-      "volume_db": -8,
-      "status": "placeholder"
+      "note": "21.12.2026: muzyka rozgrywki – PRÓBA A (tools/audio/gen_music.py). Przełącznik: próba B = res://assets/music/game_loop_b.ogg"
     }
   },
   "screen_music": {
-    "content_warning": "menu_loop",
-    "intro": "menu_loop",
-    "main_menu": "menu_loop",
-    "credits": "menu_loop",
+    "content_warning": "silence",
+    "main_menu": "silence",
+    "credits": "silence",
     "cellar": "cellar_loop",
-    "counter": "backroom_loop",
-    "alembic": "backroom_loop",
-    "life_summary": "summary_loop",
-    "scar_tree": "summary_loop",
-    "character_unlock": "summary_loop",
-    "character_select": "summary_loop"
+    "counter": "silence",
+    "alembic": "silence",
+    "life_summary": "silence",
+    "share_track": "silence",
+    "character_unlock": "silence",
+    "character_select": "silence"
   },
   "triggers": {
     "alarm_started": "alarm_enter",
@@ -1198,7 +1398,29 @@
       "template": "machine_{def}_work"
     },
     "victim_died": "machine_hit_kill",
-    "victim_spared": "machine_hit_spare",
+    "machine_cycle_finished": {
+      "template": "machine_{def}_hit"
+    },
+    "victim_spared": {
+      "sound": "machine_hit_spare",
+      "where": {
+        "trial": false
+      }
+    },
+    "trial_resolved": [
+      {
+        "sound": "machine_trial_win",
+        "where": {
+          "survived": true
+        }
+      },
+      {
+        "sound": "machine_trial_lose",
+        "where": {
+          "survived": false
+        }
+      }
+    ],
     "machine_backfired": "backfire",
     "victim_arrived": [
       {
@@ -1262,8 +1484,6 @@
     "helper_recruited": "helper_recruit",
     "unrest_stage": "unrest",
     "shackle_picked": "shackle_pick",
-    "perk_carved": "scar_carve",
-    "tree_reset": "tree_reset",
     "cauldron_bought": "alembic_unlock"
   },
   "ui_sounds": [
@@ -1275,6 +1495,15 @@
     "alarm_loop"
   ],
   "loop_triggers": {
+    "alembic_bubble_loop": {
+      "stop": [
+        "life_ended",
+        "run_suspended",
+        "menu_opened"
+      ],
+      "fade_s": 0.4,
+      "note": "24.12.2026: bulgot w tle Alembiku – włącza i gasi go AlembicTabScreen (AudioHub.set_loop: wejście, wyjście, powrót z menu); fade_s – wejście i wyciszenie [s]"
+    },
     "alarm_loop": {
       "start": [
         "alarm_started"
@@ -1295,9 +1524,5 @@
       "stop_on_pause": true,
       "note": "Q-226 · D83 · petla alarmu: osobny odtwarzacz poza pula; stoi w pauzie (jak tykanie), wraca po pauzie, gdy alarm trwa"
     }
-  },
-  "clock": {
-    "_note": "Z18 (D211): tykanie zegara tylko w ostatnich tick_last_s sekundach piasku (Hourglass.sand_s() ≤ próg; poza tym cisza), szyna Clock = suwak „Zegar” w Ustawieniach (Settings.volume_clock). Rytm: audio.tick_s / alarm_tick_s w balance.json. ROBOCZE",
-    "tick_last_s": 30
   }
 }

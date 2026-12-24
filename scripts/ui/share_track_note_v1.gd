@@ -1,6 +1,8 @@
 # WERSJA 1 (23.12.2026) – poprzedni koncept, zostaje do porównania na prośbę autora; nowy: share_track_note.gd.
-# ShareTrackNoteV1 – karteczka kamienia milowego przypięta nad linią kursu: ikona odblokowanej rzeczy i próg w udziałach.
-# Stany: DONE (pinezka, odcisk ZATWIERDZONO), NEXT / NEAR (najbliższe: ikona blado, jak szkic), HIDDEN („???” i zamazane
+# ShareTrackNoteV1 – karteczka kamienia milowego przypięta nad linią kursu: ikona odblokowanej rzeczy i próg w
+# udziałach.
+# Stany: DONE (pinezka, odcisk ZATWIERDZONO), NEXT / NEAR (najbliższe: ikona blado, jak szkic), HIDDEN („???” i
+# zamazane
 # wiersze). Próg jest zawsze jawny. `set_state(…, true)` – odcisk wali w papier, zakryta karteczka się odwraca;
 # „Ogranicz ruch” – od razu stan końcowy.
 class_name ShareTrackNoteV1

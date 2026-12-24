@@ -12,4 +12,4 @@ gamma 2), a barwę nadaje `shaders/skill_bolt.gdshader` z tokenów `Pal`.
 2. z katalogu repo: `python3 art/v3/three/skill_bolt/pack.py <k>`, potem `godot --headless --import`
 
 W grze: `scripts/ui/reel_skill_fx.gd`, `reel_skill_storm.gd`, `reel_skill_tape.gd`; sonda
-`tests/scenes/reel_skill_probe.tscn`. Liczby klatek i kotwice – wpisy `skill_bolt_*` w `data/assets.json`.
+`tests/scenes/reel_skill_probe.tscn`. Różnice względem ramy: `reel_skill_storm_show.gd`. Liczby klatek i kotwice – wpisy `skill_bolt_*` w `data/assets.json`.

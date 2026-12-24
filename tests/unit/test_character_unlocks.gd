@@ -33,27 +33,27 @@ func test_fresh_account_only_condemned() -> void:
 		assert_eq(bool(c["unlocked"]), c["id"] == "condemned", c["id"])
 
 
-## Decyzja autora 21.12.2026: jedno zycie poprzednia postacia odblokowuje nastepna (cala kolejka).
-func test_chain_one_life_with_previous() -> void:
+## Decyzja autora 24.12.2026: postacie odblokowuje Kurs udzialow (progi z data/share_track.json).
+func test_unlock_at_share_threshold() -> void:
 	var rec := EventRecorder.new(["character_unlocked"])
-	var order: Array[String] = ["condemned", "butcher", "penitent", "gambler", "clockmaker"]
-	for i in order.size() - 1:
-		var s := _life(Callable(), order[i])
-		assert_eq(s["unlocks"], [order[i + 1]], "zycie: %s" % order[i])
+	for id: String in ["butcher", "penitent", "gambler", "clockmaker"]:
+		var at := ShareTrackSystem.threshold("person", StringName(id))
+		Meta.scars = at - 1
+		assert_eq(CharacterSystem.check_unlocks(), [] as Array[StringName], "tuz przed progiem: %s" % id)
+		Meta.scars = at
+		assert_eq(_life()["unlocks"], [id])
 	rec.stop()
 	assert_eq(rec.events.size(), 4)
-	assert_eq(rec.events[0]["p"]["goals"],
-		[{"kind": "lives_as", "current": 1.0, "target": 1.0, "met": true, "character": "condemned"}])
+	var g: Dictionary = rec.events[0]["p"]["goals"][0]
+	var first := float(ShareTrackSystem.threshold("person", &"butcher"))
+	assert_eq([g["kind"], g["target"], g["met"]], ["shares", first, true])
 	assert_true(CharacterSystem.select_needed())
 
 
-func test_lives_with_other_character_do_not_count() -> void:
-	_life()
-	_life()
-	assert_eq(Meta.characters_unlocked, [&"condemned", &"butcher"] as Array[StringName])
-	DB.balance.override("characters.unlock.prev_character_lives", 2)
-	assert_eq(_life(Callable(), "butcher")["unlocks"], [], "--override progu dociera")
-	assert_eq(_life(Callable(), "butcher")["unlocks"], ["penitent"])
+func test_lives_do_not_unlock() -> void:
+	DB.balance.override("life.first_bonuses", [])
+	for i in 3:
+		assert_eq(_life()["unlocks"], [], "same zlecenia bez Udzialow nic nie daja")
 
 
 ## Podpowiedz zablokowanej postaci (tooltip) i brak wyboru.
@@ -62,10 +62,8 @@ func test_locked_hint_and_not_selectable() -> void:
 	for c: Dictionary in CharacterSystem.to_json():
 		by_id[c["id"]] = c
 	assert_eq(by_id["condemned"]["unlock_hint"], {})
-	assert_eq(by_id["penitent"]["unlock_hint"],
-		{"key": "CHAR_UNLOCK_LIVES_AS", "args": {"n": 1}, "name_args": {"name": "CHAR_BUTCHER_NAME"}})
-	_life()
-	GameAPI.decide({"id": "continue_unlock"})
+	assert_eq(by_id["penitent"]["unlock_hint"], {"key": "CHAR_UNLOCK_SHARES",
+		"args": {"n": ShareTrackSystem.threshold("person", &"penitent")}, "name_args": {}})
 	var r := GameAPI.decide({"id": "begin_life", "params": {"character": "gambler"}})
 	assert_false(bool(r["ok"]), "zablokowanej nie da sie wybrac")
 	assert_false(Run.is_alive)
@@ -84,6 +82,7 @@ func test_hire_does_not_count() -> void:
 
 func test_unlock_only_on_settle() -> void:
 	GameAPI.start_life({"seed": 3})
+	Meta.scars = ShareTrackSystem.threshold("person", &"butcher")
 	GameAPI.advance(20)
 	assert_false(Meta.characters_unlocked.has(&"butcher"), "w trakcie zycia nie odblokowuje")
 	GameAPI.end_life(&"test")
@@ -91,10 +90,10 @@ func test_unlock_only_on_settle() -> void:
 
 
 func test_multiple_unlocks_queue() -> void:
-	Meta.character_goals["lives_by_character"] = {"gambler": 1}
+	Meta.scars = ShareTrackSystem.threshold("person", &"penitent")
 	var opened := EventRecorder.new(["screen_opened", "screen_closed"])
 	var s := _life()
-	assert_eq(s["unlocks"], ["butcher", "clockmaker"], "kolejnosc ekranu wyboru")
+	assert_eq(s["unlocks"], ["butcher", "penitent"], "kolejnosc ekranu wyboru")
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_UNLOCK)
 	var ids := GameAPI.available_actions().filter(func(a: Dictionary) -> bool: return a["kind"] == GameAPI.KIND_META) \
 		.map(func(a: Dictionary) -> String: return String(a["id"]))
@@ -102,7 +101,7 @@ func test_multiple_unlocks_queue() -> void:
 	assert_false(GameAPI.decide({"id": "begin_life"})["ok"], "begin_life czeka na plansze")
 	var a := GameAPI.decide({"id": "continue_unlock"})
 	assert_true(a["ok"])
-	assert_eq(a["result"]["next"], "clockmaker", "druga plansza")
+	assert_eq(a["result"]["next"], "penitent", "druga plansza")
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_UNLOCK)
 	GameAPI.decide({"id": "continue_unlock"})
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LIFE_SUMMARY, "potem podsumowanie")
@@ -130,13 +129,11 @@ func test_mode_all() -> void:
 
 
 func test_old_save_defaults_condemned() -> void:
-	Meta.load_from_dict({"schema": 5, "scars": 40, "lives_played": 7, "perks_owned": ["sand_reserve"]})
+	Meta.load_from_dict({"schema": 5, "scars": 5, "lives_played": 7, "perks_owned": ["sand_reserve"]})
 	assert_eq(Meta.characters_unlocked, [&"condemned"] as Array[StringName], "stary zapis = Skazaniec")
 	assert_eq(Meta.last_character, &"condemned")
 	assert_eq(int(Meta.to_dict()["schema"]), Meta.SCHEMA_VERSION)
 	assert_eq(Meta.lives_played, 7)
-	var s := _life()
-	assert_eq(s["unlocks"], ["butcher"], "nastepne rozliczenie")
 
 
 func test_restart_keeps_unlocks_and_last_character() -> void:

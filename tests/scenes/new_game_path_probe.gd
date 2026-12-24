@@ -1,11 +1,12 @@
 # Sonda nagrania ścieżki „New Game” na czystym zapisie: startuje prawdziwy boot.tscn i klika myszą po kolei
-# (ostrzeżenie → intro → menu → NEW LIFE → postać → teczki → druk → pieczątka → Piwnica → pierwsza
+# (ostrzeżenie → menu → NEW LIFE → teczki → druk → pieczątka → postać → Piwnica → pierwsza
 # ofiara na Maszynę). Niczego nie ustawia
 # w Settings/Meta – czysty stan daje osobny katalog użytkownika (XDG_DATA_HOME). Log kroków: linie `NGP t=…`.
 # Użycie: XDG_DATA_HOME=<pusty> xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/new_game_path_probe.tscn --write-movie X.avi --fixed-fps 30 \
 #   [-- --locale=pl] [--menu] [--back] [--play=<s>] [--shots=<katalog>] [--film] [--done=1] [--hover-style=1|2]
-#   --menu – ostrzeżenie i intro już widziane; --back – po drodze: z druków do teczek, z teczek do postaci i znowu
+#   --skip-logo – menu od razu gotowe (bez czerni i lotu znaku)
+#   --menu – ostrzeżenie już widziane; --back – po drodze: z postaci wstecz do teczek i znowu
 #   --done=1 – poziom 1-1 już zaliczony (rekord 14:32), druk 1-2 świeżo odblokowany; gracz bierze poziom 2
 #   --film – wolniejsze teczki i druki: malowanie, kursor po drukach
 #   --play – sekundy gry w Piwnicy (0 – koniec po wejściu); --shots – zrzuty kluczowych kroków
@@ -57,10 +58,11 @@ func _move() -> void:
 			_film = true
 		elif a == "--back":
 			_go_back = true
+		elif a == "--skip-logo":
+			MainMenuScreen.skip_intro = true
 		elif a == "--menu":
 			_menu = true
 			Settings.content_warning_seen = true
-			Settings.intro_seen = true
 	var layer := CanvasLayer.new()
 	layer.layer = LevelEnterStamp.LAYER + 1
 	add_child(layer)
@@ -105,24 +107,7 @@ func _run() -> void:
 		await _press(warn._continue)
 	else:
 		_log("content_warning NOT shown")
-	# 2. intro – plansze
-	var intro := await _wait_for(IntroScreen, 0.1 if _menu else 4.0) as IntroScreen
-	if intro != null:
-		var n := intro._slides.size()
-		for i in n:
-			_log("SCREEN intro slide %d/%d" % [i + 1, n])
-			var t := 0.0
-			while is_instance_valid(intro) and intro._line.visible_characters >= 0 and t < 6.0:
-				await _wait(0.1)
-				t += 0.1
-			await _wait(1.3)
-			if not is_instance_valid(intro):
-				break
-			await _press(intro._next)
-			await _wait(0.2)
-	else:
-		_log("intro NOT shown")
-	# 3. menu główne
+	# 2. menu główne
 	var menu := await _wait_for(MainMenuScreen, 5.0) as MainMenuScreen
 	if menu == null:
 		_log("main_menu NOT shown")
@@ -132,13 +117,14 @@ func _run() -> void:
 	await _wait(2.5)  # animacja nabicia logo połyka pierwszy klik
 	_shot("1_menu")
 	var nl := menu._buttons.get_node_or_null("NewLife") as Control
-	await _press(nl)
 	if _done:
 		Meta.levels_closed = ["1:1"] as Array[String]
 		Meta.level_times = {"1:1": 872.0}
 		Meta.circles_seen = [1] as Array[int]
 		Meta.levels_seen = ["1:1"] as Array[String]
 		Meta.last_level = 2
+		LevelEnterFlow.last_started = {"circle": 1, "level": 1}  # grane przed chwilą → zjazd windą na 1-2
+	await _press(nl)
 	_log("clicked NEW LIFE; state=%s between=%s alive=%s" % [GameAPI.state, GameAPI.between_screen, Run.is_alive])
 	await _choose_path()
 	if _failed:
@@ -180,29 +166,15 @@ func _run() -> void:
 	get_tree().quit()
 
 
-## 4. postać → teczki → druk → pieczątka → Piwnica.
+## 4. teczki → druk → pieczątka → postać → Piwnica.
 func _choose_path() -> void:
-	if not await _confirm_character():
-		return
 	var ls := await _wait_for(LevelSelectScreen, 4.0) as LevelSelectScreen
 	if ls == null:
 		_fail("brak ekranu teczek")
 		return
 	_log("SCREEN level_select; Kręgów=%d" % ls._cases.size())
 	await _wait(1.4)
-	_shot("3_teczki")
-	if _go_back:
-		await _press(ls.case_card(1))
-		await _wait(1.2)
-		_escape()  # druki → teczki
-		await _wait(1.0)
-		_escape()  # teczki → postacie
-		await _wait(0.8)
-		if is_instance_valid(ls) or not await _confirm_character():
-			_fail("powrót do postaci")
-			return
-		ls = await _wait_for(LevelSelectScreen, 4.0) as LevelSelectScreen
-		await _wait(1.0)
+	_shot("2_teczki")
 	if _film:
 		await _glide(ls.case_card(3))
 		await _wait(0.9)
@@ -215,7 +187,9 @@ func _choose_path() -> void:
 		await _wait(1.2)
 	else:
 		await _wait(1.8)
-	_shot("4_druki")
+		while ls.form(2 if _done else 1).revealing():  # klik w trakcie tylko pomija malowanie
+			await _wait(0.1)
+	_shot("3_druki")
 	if _film:
 		for n: int in [1, 3] if _done else [2, 1]:
 			await _glide(ls.form(n))
@@ -229,9 +203,21 @@ func _choose_path() -> void:
 	await stamp.stamp_hit
 	_log("STAMP hit; alive=%s" % Run.is_alive)
 	await _wait(0.45)
-	_shot("5_pieczatka")
+	_shot("4_pieczatka")
 	await stamp.revealed
-	_log("REVEALED; alive=%s circle=%s character=%s" % [Run.is_alive, Run.circle, Run.character])
+	if _go_back:
+		_escape()  # postacie → teczki
+		await _wait(1.0)
+		if not GameAPI.decide({"id": "choose_level", "params": LevelSystem.target()}).get("ok", false):
+			_fail("powrót do teczek")
+			return
+	if not await _confirm_character():
+		return
+	var guard := 0.0
+	while not Run.is_alive and guard < 8.0:
+		await _wait(0.1)
+		guard += 0.1
+	_log("LIFE; alive=%s circle=%s character=%s" % [Run.is_alive, Run.circle, Run.character])
 	if not Run.is_alive:
 		_fail("życie nie ruszyło")
 		return
@@ -246,7 +232,7 @@ func _confirm_character() -> bool:
 		return false
 	_log("SCREEN character_select; %s" % cs._cur().get("id", ""))
 	await _wait(1.6)
-	_shot("2_postac")
+	_shot("5_postac")
 	await _press(cs.get_node(^"BeginLife") as Control)
 	return true
 

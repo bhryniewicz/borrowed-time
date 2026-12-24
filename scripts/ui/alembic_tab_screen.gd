@@ -1,9 +1,8 @@
 # AlembicTabScreen – ekran ALEMBIKU (zakładka prawego panelu). 21.12.2026: przebudowany wg makiety A2 (wybór autora) –
 # malowane tło autora z JEDNĄ kolbą (`alembic_room_bg`), pod nią lada z trzema przegrodami = komory (AlembicSlot: mały
 # alembik – pod kłódką / pusty / z płynem rosnącym jak postęp / gotowy, świecący), w lewym górnym rogu sztandar
-# ScreenBanner, w prawym górnym MAGAZYN (AlembicStore, 23.12.2026: co można wydobyć i ile tego jest). Dawny druk szans
-# (AlembicList) wraca przełącznikiem CORNER = &"odds"; szanse na życzenie – dymek po wskazaniu naczynia
-# (AlembicOddsTip, ODDS_ON_HOVER). Prawy panel zostaje; warstwa PanelTabs (bez własnej CanvasLayer).
+# ScreenBanner, w prawym górnym rząd tabliczek kryształów (AlembicStore). Prawy panel zostaje; warstwa PanelTabs (bez
+# własnej CanvasLayer). Szans nie pokazuje nigdzie (autor 24.12.2026) – z naczynia zawsze wychodzi kryształ.
 # Bez przycisków (autor 21.12.2026): klik w gotową przegrodę zbiera, w zamkniętą z ceną – otwiera, pusta i warząca nie
 # reagują. Ocalonego wkłada się drukiem losu (SurvivorForms), nie tutaj. Wyjście: ikona zakładki w panelu albo Esc.
 # Kolejność przegród: kocioł 0 – środek, 1 – lewa, 2 – prawa. Czas płynie (D237).
@@ -28,23 +27,13 @@ const CHAMBERS := 3
 const ROMAN: Array[String] = ["I", "II", "III"]
 ## kocioł → indeks przegrody w alembic-room.json (slots: lewa, środek, prawa)
 const SLOT_OF: Array[int] = [1, 0, 2]
-const LIST_M := 24.0  # druk szans: odstęp od prawego górnego rogu pola
+const STORE_M := 24.0  # magazyn: odstęp od prawego górnego rogu pola
 const LIVE_S := 0.25
-## róg ekranu: &"store" – magazyn, &"odds" – dawny druk szans
-const CORNER := &"store"
-const ODDS_ON_HOVER := true  # szanse na życzenie: dymek nad wskazanym naczyniem
-const ODDS_DELAY_S := 0.35
-const ODDS_GAP := 24.0  # dymek ponad wnęką
-
-static var corner: StringName = CORNER
+const SND_BUBBLE := "alembic_bubble_loop"  # bulgot w tle – cały czas na tym ekranie (głośność, wyciszenie: audio.json)
 
 var _field: Control
 var _stage: Control  # scena przesuwana przy wstrząsie
-var _list: AlembicList
 var _store: AlembicStore
-var _odds: AlembicOddsTip
-var _odds_idx := -1
-var _odds_t := 0.0
 var _wins: Dictionary = {}  # kocioł → AlembicWinFx w toku
 var _slots: Array[AlembicSlot] = []
 var _geo: Dictionary = {}
@@ -91,22 +80,24 @@ func _ready() -> void:
 		var slot := AlembicSlot.new()
 		slot.setup(i, (_geo["slots"] as Array)[SLOT_OF[i]])
 		slot.pressed.connect(_on_chamber)
-		slot.mouse_entered.connect(_point.bind(i))
-		slot.mouse_exited.connect(_point.bind(-1))
 		_stage.add_child(slot)
 		_slots.append(slot)
-	if corner == &"odds":
-		_list = AlembicList.new()
-		_field.add_child(_list)
 	_store = AlembicStore.new()
-	_store.visible = corner == &"store"
 	_field.add_child(_store)
-	_odds = AlembicOddsTip.new()
-	_odds.visible = false
-	_field.add_child(_odds)
 	ScreenBanner.attach(_field, "SCREEN_TITLE_ALEMBIC")
 	TabBits.watch(_on_event)
+	EventBus.menu_closed.connect(_on_menu_closed)  # menu gasi bulgot (audio.json → loop_triggers), powrót go włącza
+	AudioHub.set_loop(SND_BUBBLE, true)
 	refresh()
+
+
+func _exit_tree() -> void:
+	AudioHub.set_loop(SND_BUBBLE, false)
+
+
+func _on_menu_closed(_p: Dictionary) -> void:
+	if not is_queued_for_deletion():
+		AudioHub.set_loop(SND_BUBBLE, true)
 
 
 ## Prośba o zamknięcie (Esc) – zwalnia host (PanelTabs).
@@ -137,7 +128,6 @@ func _process(delta: float) -> void:
 			for ch: Dictionary in _chambers:
 				if not _wins.has(int(ch["idx"])):
 					_slots[int(ch["idx"])].live(ch)
-	_step_odds(delta)
 	if _shake > 0.0:  # wstrząs: scena całymi pikselami, wygasa
 		_shake_t += delta
 		var a := _shake * exp(-_shake_t * 14.0)
@@ -145,29 +135,6 @@ func _process(delta: float) -> void:
 			_shake = 0.0
 			a = 0.0
 		_stage.position = Vector2(roundf(sin(_shake_t * 91.0) * a), roundf(cos(_shake_t * 73.0) * a * 0.7))
-
-
-# --- szanse na życzenie ---------------------------------------------------------------------------------------------
-
-func _point(idx: int) -> void:
-	_odds_idx = idx
-	_odds_t = 0.0
-	_odds.visible = false
-
-
-## Dymek po ODDS_DELAY_S nad wskazanym otwartym naczyniem (tabela tego naczynia; pustego – zwykła).
-func _step_odds(delta: float) -> void:
-	if not ODDS_ON_HOVER or corner == &"odds" or _odds_idx < 0 or _odds.visible or _wins.has(_odds_idx):
-		return
-	_odds_t += delta
-	if _odds_t < ODDS_DELAY_S:
-		return
-	for ch: Dictionary in _chambers:
-		if int(ch["idx"]) == _odds_idx and str(ch["state"]) != "locked":
-			_odds.fill(ch["table"])
-			var s := _slots[_odds_idx]
-			_odds.position = (s.position + Vector2((s.size.x - _odds.size.x) * 0.5, -_odds.size.y - ODDS_GAP)).round()
-			_odds.visible = true
 
 
 func shake(px: float) -> void:
@@ -196,19 +163,16 @@ func _read() -> void:
 func _read_chambers() -> void:
 	_chambers.clear()
 	var src: Array = _al.get("chambers", _al.get("cauldrons", []))
-	var common: Dictionary = (_al.get("tables", {}) as Dictionary).get("common", {})
 	for i in src.size():
 		var c: Dictionary = src[i] if src[i] is Dictionary else {}
 		var st := str(c.get("state", "empty"))
 		if st == "working":
 			st = "brewing"
-		var pre: Dictionary = c["yield_preview"] if c.get("yield_preview") is Dictionary else {}
 		_chambers.append({"idx": int(c.get("idx", c.get("index", i))), "state": st,
-			"result": str(c.get("result", "")), "table": pre.get("table", common),
+			"result": str(c.get("result", "")),
 			"progress": float(c.get("progress", 0.0)), "eta_s": float(c.get("eta_s", c.get("left_s", 0.0)))})
 	while _chambers.size() < CHAMBERS:
-		_chambers.append({"idx": _chambers.size(), "state": "locked", "result": "", "table": {},
-			"progress": 0.0, "eta_s": 0.0})
+		_chambers.append({"idx": _chambers.size(), "state": "locked", "result": "", "progress": 0.0, "eta_s": 0.0})
 	if _chambers.size() > CHAMBERS:
 		_chambers.resize(CHAMBERS)
 
@@ -230,9 +194,6 @@ func refresh() -> void:
 	if not Run.is_alive or _store == null:
 		return
 	_read()
-	if _list != null:
-		_list.fill((_al.get("tables", {}) as Dictionary).get("common", {}))
-		_list.position = Vector2(_field.size.x - LIST_M - _list.size.x, LIST_M)
 	_fill_store()
 	for ch: Dictionary in _chambers:
 		# w trakcie otwierania przegrody widok zmienia dopiero koniec animacji; w trakcie wydobycia – samo wydobycie
@@ -242,19 +203,24 @@ func refresh() -> void:
 
 # --- widok ----------------------------------------------------------------------------------------------------------
 
-## Magazyn: wszystkie wyniki z tabel (kolejność zwykłej) i ile tego gracz ma.
+## Magazyn: wszystkie kryształy gry i ile gracz ma – najpierw w kolejności tabel Alembiku, potem reszta z danych.
 func _fill_store() -> void:
-	var tables: Dictionary = _al.get("tables", {})
 	var results: Array[String] = []
+	for table: Dictionary in (_al.get("tables", {}) as Dictionary).values():
+		for res: Variant in table:
+			_add_crystal(results, str(res))
+	for d: Resource in DB.all(&"crystals"):
+		_add_crystal(results, str(d.get(&"id")))
 	var counts := {}
-	for kind: Variant in tables:
-		for res: Variant in (tables[kind] as Dictionary):
-			var key := AlembicStore.key_of(str(res))
-			if roundi(float(tables[kind][res])) > 0 and not results.has(key):
-				results.append(key)
-				counts[key] = Run.souls if key == AlembicStore.SOULS else Run.crystal_count(StringName(key))
+	for key in results:
+		counts[key] = Run.crystal_count(StringName(key))
 	_store.fill(results, counts)
-	_store.position = Vector2(_field.size.x - LIST_M - _store.size.x, 0.0 if AlembicStore.look == &"c" else LIST_M)
+	_store.position = Vector2(_field.size.x - STORE_M - _store.size.x, STORE_M)
+
+
+func _add_crystal(to: Array[String], id: String) -> void:
+	if DB.crystal(StringName(id)) != null and not to.has(id):
+		to.append(id)
 
 
 ## Przegroda: czy klik coś robi, dymek z ceną – wg stanu i akcji.
@@ -319,7 +285,6 @@ func _collect(idx: int) -> void:
 	var fx := AlembicWinFx.new()
 	fx.setup(_slots[idx], _store, res, _take.bind(idx))
 	_wins[idx] = fx
-	_odds.visible = false
 	fx.finished.connect(func() -> void:
 		fx.queue_free()
 		_wins.erase(idx)

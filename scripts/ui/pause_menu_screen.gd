@@ -89,6 +89,7 @@ func _rebuild() -> void:
 			row.pressed.connect(func() -> void: get_tree().call_group(&"main", &"show_screen", &"settings"))
 		else:
 			MenuBits.sync(row, MenuBits.find(id))
+			row.tooltip_text = ""  # powód blokady stoi pod listą, dymek zasłaniał WYJDŹ
 			row.pressed.connect(func() -> void:
 				var act := MenuBits.find(id)
 				if not act.is_empty() and bool(act.get("enabled", false)):

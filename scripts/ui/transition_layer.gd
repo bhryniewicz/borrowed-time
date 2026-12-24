@@ -39,7 +39,7 @@ const SPARK_GRAV := 2600.0
 const BAR_PITCH := 112.0
 ## id ekranu (screen_opened/closed) → animacja (D185 przypisanie).
 const ANIM_BY_SCREEN := {
-	"scar_tree": &"ink",
+	"share_track": &"ink",
 	# zakładki prawego panelu (PanelTabs): krata piwnicy (17.12.2026, zamiast żaluzji)
 	"tab_machines": GATE, "tab_shop": GATE, "tab_alembic": GATE,
 }

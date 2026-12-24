@@ -59,23 +59,6 @@ static func chip(text: String, icon_id: StringName = &"", icon_scale := 2, scab 
 	return p
 
 
-## Podpowiedzi klawiszy: [[klawisze…], podpis] → rząd z klawiszami `PanelKeycap`.
-static func key_hints(items: Array, keycap_color := Pal.BONE_SHADE, text_color := Pal.FLESH_DARK) -> HBoxContainer:
-	var row := UiBits.hbox(18)
-	for it: Array in items:
-		var grp := UiBits.hbox(6)
-		for k: String in it[0]:
-			var kc := UiBits.panel(&"PanelKeycap")
-			kc.custom_minimum_size = Vector2(28, 28)
-			var l := UiBits.label(k, &"LabelLabel", keycap_color)
-			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			kc.add_child(l)
-			grp.add_child(kc)
-		grp.add_child(UiBits.label(str(it[1]), &"LabelLabel", text_color))
-		row.add_child(grp)
-	return row
-
-
 ## Kropka rodziny / gałęzi 12×12 z obrysem ink 2 (`.bt-famdot`, `.c-br i`).
 static func dot(color: Color, size := 12) -> Control:
 	var outer := ColorRect.new()

@@ -81,7 +81,7 @@ func test_tr_keys_in_code_exist() -> void:
 
 func test_new_m12_keys() -> void:
 	for k in ["ACTION_OPEN_MENU", "ACTION_RESUME", "ACTION_MAIN_MENU", "ACTION_QUIT", "ACTION_CONTINUE_RUN",
-			"ACTION_CHOOSE_CHARACTER", "ACTION_BACK_TO_CHARACTERS",
+			"ACTION_CHOOSE_CHARACTER", "ACTION_BACK_TO_LEVELS", "ACTION_CHOOSE_LEVEL",
 			"WHY_NO_RUN", "WHY_RUN_IN_PROGRESS", "WHY_DECISION_OPEN"]:
 		assert_true(_rows.has(k), k)
 

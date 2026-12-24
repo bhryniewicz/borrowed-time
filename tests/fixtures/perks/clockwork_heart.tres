@@ -7,11 +7,6 @@ script = ExtResource("1")
 id = &"clockwork_heart"
 name_key = "PERK_CLOCKWORK_HEART_NAME"
 desc_key = "PERK_CLOCKWORK_HEART_DESC"
-branch = &"junction"
-tier = 0
-base_cost = 28
-requires = Array[StringName]([&"borrowed_minute", &"quartz_seed"])
-requires_any = 0
 effects = Array[Dictionary]([{
 "effect": {
 "type": "add_sand_instant",
@@ -23,9 +18,6 @@ effects = Array[Dictionary]([{
 "free": false
 }
 }])
-price_effects = Array[Dictionary]([])
 icon_id = &"icon_perk_clockwork_heart"
-pos = Vector2(430, 230)
-shape = &"diamond"
 status = &"implemented"
 note = "FIXTURE (tests/fixtures) – wzór event_hook dla Projektanta. Clockwork Heart: każda płatna budowa +0:10 (perki/01 §3) · ROBOCZE"

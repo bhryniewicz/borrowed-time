@@ -121,3 +121,23 @@ func test_long_captions_fit_and_no_pixelify() -> void:
 				var f := n.get_theme_font(&"font")
 				assert_true(f == SettingsRow.silk() or f == ScreenBanner.title_font(), n.text)
 			s.free()
+
+
+func test_block_is_centered_and_back_in_corner() -> void:
+	var top := SettingsScreen.BANNER_Y + 10.0  # widoczna góra tkaniny
+	var bottom := SettingsScreen.BODY_Y + SettingsScreen.LIST_H - 16.0
+	assert_almost_eq((top + bottom) * 0.5, SettingsScreen.DESIGN.y * 0.5, 12.0)
+	assert_eq(SettingsScreen.back_at(SettingsScreen.DESIGN), SettingsScreen.BACK_AT)
+	assert_eq(SettingsScreen.back_at(Vector2(2560, 1080)), SettingsScreen.BACK_AT - Vector2(320, 0), "róg na szerokim")
+
+
+func test_knob_states() -> void:
+	var r := _row(_open(&"audio"), "volume_music")
+	MenuItemButton.by_keys = false
+	assert_eq(r.knob_state(), SettingsSlider.State.IDLE)
+	MenuItemButton.by_keys = true
+	r.grab_focus()
+	assert_eq(r.knob_state(), SettingsSlider.State.FOCUS)
+	r._drag = true
+	assert_eq(r.knob_state(), SettingsSlider.State.GRAB)
+	MenuItemButton.by_keys = false

@@ -7,9 +7,9 @@
 #   [--center=1]
 #   --rows – ile wierszy premii (1..4, domyślnie 4); --won=1 – po wygranej (pieczątka); --best=1 – rekord czasu
 #   --done=1 – od razu gotowy ekran; --quit – wyjście po s sekundach
-#   [--fail-stamp=none|torn|void] – pole pieczątki po przegranej (próbki; gra = none)
-#   [--gamble=1 --offer=double|half --pick=take|stake --result=win|lose] – aneks „postaw premię” (propozycja; w grze
-#   wyłączony). Bez `--pick` oferta czeka na klik. Stawki i szanse w OFFERS są przykładowe, to nie balans.
+#   [--fail-stamp=none|torn|void] – pole pieczątki po przegranej (gra = torn, reszta to próbki)
+#   [--gamble=1 --pick=take|stake --result=win|lose] – aneks „postaw premię” (oferta z danych
+#   gry, wynik z `--result`). Bez `--pick` oferta czeka na klik.
 #   --center=1 – wariant do porównania: druk na środku ekranu (tylko w sondzie)
 extends Node
 
@@ -20,14 +20,11 @@ const ROWS := [
 	{"id": "three_machines", "label_key": "SCARS_BONUS_THREE_MACHINES", "args": {}, "scars": 3},
 	{"id": "found", "label_key": "SCARS_FOUND", "args": {}, "scars": 1},
 ]
-## Przykładowe zestawy: szansa [%], mnożnik premii
-const OFFERS := {"double": {"chance": 50, "mult": 2.0}, "half": {"chance": 65, "mult": 1.5}}
 const PICK_AFTER_S := 2.6  # tyle widać ofertę, zanim sonda wybierze
 
 
 func _ready() -> void:
 	var gamble := false
-	var offer := "double"
 	var pick := ""
 	var result := "win"
 	var n := ROWS.size()
@@ -55,9 +52,6 @@ func _ready() -> void:
 			LifeSummaryScreen.fail_stamp = StringName(v)
 		elif a == "--gamble=1":
 			gamble = true
-		elif a.begins_with("--offer="):
-			assert(OFFERS.has(v), "--offer: double | half")
-			offer = v
 		elif a.begins_with("--pick="):
 			pick = v
 		elif a.begins_with("--result="):
@@ -72,14 +66,16 @@ func _ready() -> void:
 	var total := 0
 	for r: Dictionary in rows:
 		total += int(r["scars"])
-	LifeSummaryScreen.gamble = {}
+	var offer := {}
 	if gamble:
-		LifeSummaryScreen.gamble = {"stake": total, "win": roundi(total * float(OFFERS[offer]["mult"])),
-			"chance": int(OFFERS[offer]["chance"]), "stamp": offer, "won": result == "win"}
+		offer = {"state": "open", "stake": total, "win": ShareGambleSystem.win_amount(total),
+			"chance": float(DB.balance.get_value("share_gamble.win_chance", 0.0))}
+		LifeSummaryScreen.mock_gamble = func(stake: bool) -> Dictionary:
+			return {"accepted": stake, "won": result == "win"}
 	var s := SCREEN.instantiate() as LifeSummaryScreen
 	s.setup({"reason": "level_closed" if won else "sand_out", "won": won, "new_best_time": best, "circle": 1,
 		"level": 1, "time_s": 872.0, "scar_rows": rows, "scars_total": total, "kills": 128,
-		"machines_built": 5})
+		"machines_built": 5, "gamble": offer})
 	add_child(s)
 	if center:
 		var holder := s.find_child("SheetHolder", true, false) as Control

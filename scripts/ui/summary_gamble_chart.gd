@@ -20,8 +20,9 @@ const BREAK := 74  # od tego punktu linia zna wynik
 const COURSE := [[0.10, 0.74], [0.18, 0.44], [0.28, 0.86], [0.38, 0.20], [0.46, 0.52], [0.55, 0.36], [0.66, 0.78],
 	[0.76, 0.24], [0.84, 0.56], [0.925, 0.50]]
 const JAG := 0.055
-## Tempo: [koniec odcinka w s, dokąd doszła linia 0…1, wykładnik zwalniania]
-const PACE := [[1.9, 0.76, 1.15], [3.15, 0.925, 2.0], [3.4, 1.0, 1.0]]
+const DRAW_S := 1.5  # całe losowanie (autor 24.12.2026: krócej)
+## Tempo: [koniec odcinka jako część DRAW_S, dokąd doszła linia 0…1, wykładnik zwalniania]
+const PACE := [[0.56, 0.76, 1.15], [0.92, 0.925, 2.0], [1.0, 1.0, 1.0]]
 const TAG := Rect2(330, -19, 84, 38)
 const TAG_PX := 26
 const OUT_X := 420.0
@@ -113,7 +114,7 @@ func running() -> bool:
 
 
 static func duration() -> float:
-	return float(PACE[-1][0])
+	return DRAW_S
 
 
 func _process(delta: float) -> void:
@@ -124,18 +125,19 @@ func _process(delta: float) -> void:
 		finish()
 		return
 	if _t >= _next_click:
-		_next_click = _t + CLICK_S * (1.0 + 2.2 * smoothstep(1.6, 3.1, _t))  # stuk zwalnia razem z linią
+		_next_click = _t + CLICK_S * (1.0 + 2.2 * smoothstep(0.47, 0.91, _t / DRAW_S))  # stuk zwalnia razem z linią
 		AudioHub.play("ui_click", {"volume_db": -7.0, "pitch": 0.7 + 0.8 * _height(_reach())})
 	queue_redraw()
 
 
 ## Dokąd doszła linia (0…1).
 func _reach() -> float:
+	var t := _t / DRAW_S
 	var t0 := 0.0
 	var x0 := 0.0
 	for p: Array in PACE:
-		if _t < float(p[0]):
-			var k := (_t - t0) / (float(p[0]) - t0)
+		if t < float(p[0]):
+			var k := (t - t0) / (float(p[0]) - t0)
 			return lerpf(x0, p[1], 1.0 - pow(1.0 - k, float(p[2])))
 		t0 = p[0]
 		x0 = p[1]

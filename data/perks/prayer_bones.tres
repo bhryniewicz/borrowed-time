@@ -8,16 +8,7 @@ id = &"prayer_bones"
 name_key = "PERK_PRAYER_BONES_NAME"
 desc_key = "PERK_PRAYER_BONES_DESC"
 desc_args = {"pts": ["@effects.0.value", "int"]}
-branch = &"junction"
-tier = 0
-base_cost = 28
-requires = Array[StringName]([&"one_stays"])
-requires_any = 0
 effects = Array[Dictionary]([{"type": "stat_mod", "stat": "trial_survive_add", "op": "add", "value": 10}])
-price_effects = Array[Dictionary]([])
 icon_id = &"icon_perk_prayer_bones"
-pos = Vector2(184, 350)
-shape = &"diamond"
 status = &"implemented"
-effect_milestone = ""
 note = "ZAMIENNIK D17b (zbieg Pomocnicy+Hazard, d. Demon's Wager). Spowiednik odmawia modlitwę na kościach – bez zakładu (D2), szansa jawna liczbą, cap 95% nietykalny (F9). Pod Dusze (przeżycie = Dusze + szansa na Ocalonego). Z Spowiednikiem +10 i Kwarcem +10: 80% przy bazie 50. Faza: życie 8+ · ROBOCZE · węzeł makiety: junction_helpers_gamble"

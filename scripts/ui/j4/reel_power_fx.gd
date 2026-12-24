@@ -313,7 +313,7 @@ func _on_used(p: Dictionary) -> void:
 	if fx == "blood_x2":
 		var m := float(_preview().get("mult", 2.0))
 		_tag_l.text = tr("UI_CREST_MULT_FMT").format({"n": DB.whole_num(m)})
-	_play({"free_spin": "backfire", "blood_x2": "loot_blood", "refund": "choir_income", "va_banque": "card_flip",
+	_play({"free_spin": "machine_trial_win", "blood_x2": "loot_blood", "refund": "choir_income", "va_banque": "card_flip",
 		"respin": "streak_up"}.get(fx, "streak_up"))
 
 

@@ -32,12 +32,12 @@ const LIFT := &"lift"  # meta papieru: 0 leży, 1 w powietrzu (cień odjeżdża)
 const LIFT_SHADOW := Vector2(26, 34)
 const PUNCH := &"punch"  # meta etykiety liczby
 
-## Próbki koloru nadruku (sonda `--card=`; autor wybiera 23.12.2026): `mono` – czarny tusz (gra), `color` – nagłówki
-## rubryk bordo i ładunki czerwienią tuszu, `accent` – ładunki kolorem postaci.
+## Kolor nadruku: `color` (gra, wybór autora 24.12.2026) – nagłówki rubryk bordo i ładunki czerwienią tuszu, tak samo
+## u każdej postaci. Do porównania w sondzie (`--card=`): `mono` – czarny tusz, `accent` – ładunki kolorem postaci.
 const PRINTS: Array[StringName] = [&"mono", &"color", &"accent"]
 
 static var layout := 1
-static var print_style := &"mono"
+static var print_style := &"color"
 
 
 static func paper_size() -> Vector2:

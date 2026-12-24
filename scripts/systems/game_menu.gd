@@ -5,8 +5,7 @@ class_name GameMenu
 extends RefCounted
 
 
-## Menu glowne: continue_run, start zycia (next_life / begin_life jak miedzy zyciami – StartFlow), Drzewo Blizn, quit.
-## Akcje Drzewa (buy_perk) – na ekranie Drzewa (po open_scar_tree), nie w menu.
+## Menu glowne: continue_run, start zycia (next_life / begin_life jak miedzy zyciami – StartFlow), Kurs udzialow, quit.
 static func main_actions(out: Array[Dictionary]) -> void:
 	var info := Save.run_info()
 	var has := not info.is_empty()
@@ -15,7 +14,7 @@ static func main_actions(out: Array[Dictionary]) -> void:
 	c["preview"] = info
 	out.append(c)
 	StartFlow.start_actions(out)
-	out.append(GameAPI._action(&"open_scar_tree", GameAPI.KIND_SCREEN, {}, {}, true, &"", "ACTION_OPEN_SCAR_TREE"))
+	out.append(GameAPI._action(&"open_share_track", GameAPI.KIND_SCREEN, {}, {}, true, &"", "ACTION_OPEN_SHARE_TRACK"))
 	common_actions(out, false)
 
 
@@ -72,8 +71,9 @@ static func decide(id: StringName) -> Dictionary:
 	return {"ok": false, "reason": "unknown_menu_action", "result": {}}
 
 
-## Menu glowne (start gry z main.gd, MAIN MENU, powrot z Drzewa) -> menu_opened {kind: main}.
+## Menu glowne (start gry z main.gd, MAIN MENU, powrot z Kursu udzialow) -> menu_opened {kind: main}.
 static func enter_main(source: StringName) -> void:
+	ShareGambleSystem.leave()
 	GameAPI.main_menu_open = true
 	GameAPI.between_screen = &""
 	EventBus.emit(&"menu_opened", {"kind": String(GameAPI.MENU_MAIN), "source": String(source),
@@ -157,7 +157,7 @@ static func resume_from_save(d: Dictionary) -> Dictionary:
 		return {"ok": false, "why": why}
 	GameAPI.menu_open = false
 	GameAPI.main_menu_open = false
-	GameAPI._tree_from_menu = false
+	GameAPI._track_from_menu = false
 	GameAPI.between_screen = &""
 	GameAPI.last_summary = {}
 	GameAPI.pending_unlocks = []

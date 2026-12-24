@@ -7,20 +7,12 @@ script = ExtResource("1")
 id = &"sand_reserve"
 name_key = "PERK_SAND_RESERVE_NAME"
 desc_key = "PERK_SAND_RESERVE_DESC"
-branch = &"hourglass"
-tier = 1
-base_cost = 4
-requires = Array[StringName]([])
-requires_any = 0
 effects = Array[Dictionary]([{
 "op": "add",
 "stat": "start_sand",
 "type": "stat_mod",
 "value": 30
 }])
-price_effects = Array[Dictionary]([])
 icon_id = &"icon_perk_sand_reserve"
-pos = Vector2(360, 260)
-shape = &"circle"
 status = &"implemented"
 note = "FIXTURE (tests/fixtures) – wzór formatu dla Projektanta; dane gry: data/perks/. Sand Reserve +0:30 (perki/01 §2.1) · ROBOCZE"
