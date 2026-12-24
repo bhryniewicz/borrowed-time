@@ -1,23 +1,21 @@
-# Sonda destylacji w Alembiku (AlembicDistillFlow, 24.12.2026) na prawdziwej grze: zakładka Alembik, naczynie dochodzi,
-# samo wykłada druki, „gracz” wybiera widocznym kursorem. Wyniki prób bierze prawdziwa logika – sonda szuka tylko
-# stanu strumienia `distill`, przy którym wypadają tak jak w `--script`.
-# `--script=win,win,lose` – wyniki kolejnych prób (po ostatniej wygranej zbiera; puste = zbiera od razu);
-# `--start=quartz|garnet|amethyst|onyx|opal`, `--amount=n`; `--still=forms|console|drum` – stoi na tym etapie i kończy.
-# Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
-#   res://tests/scenes/alembic_distill_probe.tscn --write-movie <out>.avi --fixed-fps 60 -- \
-#   --script=win,win --start=quartz [--locale=pl] [--motion=reduced]
+# Destylacja w Alembiku na prawdziwej grze i logice (AlembicDistillFlow): naczynie robi się gotowe, „gracz” klika je
+# widocznym kursorem i naciska klawisze maszyny. Sonda szuka tylko stanu strumienia `distill`, przy którym wyniki prób
+# wypadają tak jak w `--script`.
+# `--script=win,win,lose` – wyniki kolejnych prób (po ostatniej wygranej bierze; puste = bierze pierwszy kryształ);
+# `--start=quartz|garnet|amethyst|onyx|opal`, `--amount=n`; `--still=n` – po n-tym losowaniu wskazuje klawisz i kończy;
+# `--keys` – sama plansza stanów klawiszy ×3 (zwykły, wskazany, wciśnięty, zablokowany);
+# `--locale=pl|en`, `--motion=reduced`.
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
-const THINK_S := 1.4  # tyle „gracz” czyta druki
-const THINK_KEYS_S := 0.8
+const THINK_S := 0.8
 const MOVE_S := 0.45
 const TAIL_S := 1.6
 
 var _script: PackedStringArray = []
 var _start := &"quartz"
 var _amount := 1
-var _still := ""
+var _still := 0
 var _tries := 0
 var _flow: AlembicDistillFlow
 var _cursor: Control
@@ -25,6 +23,9 @@ var _at := Vector2(700, 620)
 
 
 func _ready() -> void:
+	if "--keys" in OS.get_cmdline_user_args():
+		_sheet()
+		return
 	for a in OS.get_cmdline_user_args():
 		var v := a.get_slice("=", 1)
 		match a.get_slice("=", 0):
@@ -39,7 +40,7 @@ func _ready() -> void:
 			"--motion":
 				Settings.reduce_motion = v == "reduced"
 			"--still":
-				_still = v
+				_still = int(v)
 	Settings.persist = false
 	Save.enabled = false
 	add_child(MAIN.instantiate())
@@ -56,7 +57,7 @@ func _run() -> void:
 	sv.brew(sv.spawn(15))
 	var c := sv.cauldrons[0]
 	c.result = _start
-	c.left_ticks = DB.balance.s_to_ticks(2.2)
+	c.left_ticks = DB.balance.s_to_ticks(1.2)
 	EventBus.alembic_ready.connect(_arrange)
 	var at := sv.brew(sv.spawn(15))
 	sv.cauldrons[at].left_ticks = DB.balance.s_to_ticks(100.0)
@@ -65,12 +66,16 @@ func _run() -> void:
 	var panel := get_tree().root.find_children("*", "SidePanelJ4", true, false)[0] as SidePanelJ4
 	await _wait(0.3)
 	panel.tabs().open(&"alembic")
+	var slot := get_tree().root.find_child("Chamber_0", true, false) as AlembicSlot
+	while slot._state() != "ready":
+		await get_tree().process_frame
+	await _wait(0.4)
+	await _go(slot.get_global_rect().get_center(), true)
 	while _flow == null:
 		await get_tree().process_frame
 		_flow = get_tree().root.find_child("DistillFlow", true, false) as AlembicDistillFlow
 	_flow.waiting.connect(_choose)
 	_flow.finished.connect(_on_finished)
-	_choose("forms")
 
 
 ## Naczynie gotowe: podstawiony kryształ i taki stan strumienia, że próby wypadną wg scenariusza.
@@ -104,23 +109,37 @@ func _fits(c: SurvivorSystem.Cauldron) -> bool:
 	return true
 
 
-## „Gracz”: po namyśle klika druk albo klawisz wg scenariusza.
-func _choose(kind: String) -> void:
-	if _still == kind or (_still == "drum" and _tries > 0):
-		await _wait(2.0)
+## „Gracz”: po namyśle naciska klawisz wg scenariusza.
+func _choose() -> void:
+	_tries += 1
+	if _still == _tries:
+		await _go(_flow.keys().key("more").get_global_rect().get_center() + Vector2(30, 12), false)
+		await _wait(1.5)
 		get_tree().quit()
 		return
-	await _wait(THINK_S if kind == "forms" else THINK_KEYS_S)
-	var id := "more" if _tries < _script.size() else "take"
-	_tries += 1
-	var n: Control = _flow.forms.form(id) if kind == "forms" else _flow.console.key_node(id)
-	var off := Vector2(20, 230) if kind == "forms" else Vector2(60, 8)
-	await _go(n.get_global_rect().get_center() + off, true)
+	await _wait(THINK_S)
+	var pad := _flow.keys().key("more" if _tries <= _script.size() else "take")
+	await _go(pad.get_global_rect().get_center() + Vector2(30, 12), true)
+
+
+func _sheet() -> void:
+	RenderingServer.set_default_clear_color(Pal.VOID)
+	for i in 4:
+		var row := AlembicDistillKeys.new()
+		row.scale = Vector2.ONE * 3.0
+		row.position = Vector2(560, 130 + 250 * i) - Vector2(0, AlembicDistillKeys.KEY_AT[0].y * 3.0)
+		add_child(row)
+		for id: String in AlembicDistillKeys.IDS:
+			var pad := row.key(id)
+			pad.on = i < 3
+			pad.lit = i == 1 or i == 2
+			if i == 2:
+				pad._face.position.y = AlembicDistillKeys.PRESS_PX
 
 
 func _on_finished(result: String) -> void:
 	print("distill: %s · kryształy %s" % [result, Run.crystals])
-	await _wait(TAIL_S if result != "collect" else 3.6)
+	await _wait(TAIL_S)
 	get_tree().quit()
 
 

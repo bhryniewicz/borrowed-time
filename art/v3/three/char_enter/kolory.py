@@ -13,7 +13,7 @@ RAMPS = {
     "stone": ["ink", "void-deep", "void", "void-2", "panel", "ash-light", "flesh-dark", "bone-shade"],
     "violet": ["ink", "#18141d", "#2b2332", "#41354a", "#564760", "flesh-dark", "bone-shade"],
     "blood": ["ink", "#340a0f", "#5f1019", "#861420", "blood", "alarm", "bone-shade"],
-    "flesh": ["ink", "scab-deep", "#3a2a2a", "#7a5556", "flesh-dark", "flesh", "bone-shade", "bone"],
+    "flesh": ["ink", "scab-deep", "#3a2a30", "#7a5556", "flesh-dark", "flesh", "bone-shade", "bone"],
     "grace": ["ink", "#28331f", "grace-dark", "grace", "bone"],
 }
 PULL = 0.92          # ile barwy bierze z rampy (reszta – z renderu)
@@ -57,7 +57,7 @@ def grade(img, gain=1.0):
     near = np.min(dist, axis=0)
     num, den = 0.0, 0.0
     for t, d in zip(TABLES, dist):   # bliskie rampy mieszają się płynnie – bez plam na granicy barw
-        w = np.exp((near - d) / (0.04 + 0.15 * near))[..., None]
+        w = np.exp((near - d) / (0.05 + 0.3 * near))[..., None]
         num, den = num + w * (t[lo] * (1 - u) + t[hi] * u), den + w
     own = a * (y / np.maximum(lum, 1e-4))[..., None]
     return np.clip((num / den * PULL + own * (1 - PULL)) * 255 + 0.5, 0, 255).astype(np.uint8)

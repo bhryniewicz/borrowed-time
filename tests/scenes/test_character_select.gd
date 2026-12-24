@@ -250,7 +250,7 @@ func test_unlock_caption_at_bottom_in_doc_font() -> void:
 func test_worker_card_fits_paper() -> void:
 	for locale: String in ["pl", "en"]:
 		TranslationServer.set_locale(locale)
-		for v in [1, 2, 3]:
+		for v: int in CharInfoBody.HEIGHTS:
 			CharInfoBody.layout = v
 			for c: Dictionary in GameAPI.snapshot()["characters"]:
 				var host := Control.new()
@@ -266,12 +266,15 @@ func test_worker_card_fits_paper() -> void:
 
 
 func test_info_panel_has_charges_without_start_machine() -> void:
-	for v in [1, 2, 3]:
+	for v: int in CharInfoBody.HEIGHTS:
 		CharInfoBody.layout = v
 		var s := _screen("butcher")
 		var texts := s._body.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
 		var n := int((s._cur()["class_power"] as Dictionary)["max"])
 		assert_has(texts, tr("UI_CS_CHARGES"))
+		if v in [1, 4, 5]:  # zalet i wad karta na razie nie pokazuje (autor 24.12.2026)
+			for key: String in ["UI_CS_BOONS", "UI_CS_BANES", "UI_CS_NONE", "UI_CS_BUTCHER_BOON_LBL"]:
+				assert_does_not_have(texts, tr(key), "układ %d" % v)
 		assert_has(texts, str(n))
 		assert_has(texts, tr("UI_CHAR_WORKER_FMT").format({"n": 2}))
 		assert_does_not_have(texts, tr(str(DB.machine(StringName(str(s._cur()["start_machine"]))).get("name_key"))))

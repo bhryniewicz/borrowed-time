@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""MAKIETA: wspólny druk wyboru na cały ekran – perk, Ocalony, rozporządzenie, piętro (Grafik, 24.12.2026 – ROBOCZE).
+"""Wspólny druk wyboru na cały ekran – perk, Ocalony, rozporządzenie (Grafik, 24.12.2026 – ROBOCZE).
 
-Wyjście: assets/ui/form/choice_sheet_{1,2,3}.png 600×840, bez tekstów i cienia – papier, bordowy pasek, wyrwana góra
-i dół jak druki rodziny (gen_machine_sheet); po lewej przezroczyste okno na zdjęcie, dwie kreski działów i przerywane
+Wyjście: assets/ui/form/choice_sheet_{1,2,3}.png 436×796, bez tekstów i cienia – papier, bordowy pasek, wyrwana góra
+i dół jak druki rodziny (gen_machine_sheet); u góry przezroczyste okno na zdjęcie, kreska nad stopką i przerywane
 pole pieczątki; `choice_sheet_fog.png` – mgła pod pikselową ikonę. Współrzędne = scripts/ui/choice_sheet.gd.
 Użycie: python3 art/v3/gen_choice_sheet.py
 """
@@ -15,10 +15,10 @@ import gen_machine_sheet as ms
 import gen_perk_pick as pp
 import gen_work_form as wf
 
-W, H = 600, 840  # = ChoiceSheet.SIZE
-PHOTO = (28, 72, 300, 354)  # = ChoiceSheet.PHOTO
-FIELD = (170, 656, 430, 790)  # = ChoiceSheet.FIELD
-RULES = (368, 636)
+W, H = 436, 796  # = ChoiceSheet.SIZE
+PHOTO = (28, 72, 414, 386)  # = ChoiceSheet.PHOTO
+FIELD = (91, 626, 351, 750)  # = ChoiceSheet.FIELD
+RULES = (604,)
 
 
 class Sheet(ms.Sheet):

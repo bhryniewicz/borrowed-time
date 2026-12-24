@@ -1,5 +1,5 @@
 # AlembicDistillFx – efekty hazardu Alembiku na całym ekranie: iskry z naczynia do bębna,
-# kamień przed bębnem przeskakujący na wyższy poziom, przelot do magazynu, pęknięcie naczynia i szary dym.
+# rozbłysk kryształu, na którym stanął bęben, przelot do magazynu, pęknięcie naczynia i szary dym.
 # Światło, iskry i dym rysowane w widoku ×1/3 (640×360, Nearest) – jedna kratka = 3 px; kamień w skali całkowitej.
 # Tylko tokeny. „Ogranicz ruch”: bez iskier, błysków, dymu i lotu – kamień i napis od razu.
 class_name AlembicDistillFx
@@ -11,9 +11,8 @@ const NATIVE := 32.0
 const FEED := 46
 const FEED_S := 0.55
 const POP_K := 4  # kamień przed bębnem: px ekranu na piksel rysunku
-const RISE_S := 0.22
-const SHIVER_S := 0.62  # stary kamień drży, zanim przeskoczy
-const HOLD_S := 1.15
+const POP_S := 0.065
+const HOLD_S := 0.75
 const FLY_S := 0.40
 const PUFFS := 30
 const SMOKE_S := 2.6
@@ -82,39 +81,20 @@ func feed(from: Vector2, to: Vector2) -> void:
 	_add(&"feed", from, FEED_S + 0.6, {"to": (to / G).floor()})
 
 
-## Kamień `old` staje przed bębnem, drży i w błysku zamienia się w `next`. Kończy się, gdy nowy stoi.
-func ascend(at: Vector2, old: String, next: String, words: String, on_flash: Callable) -> void:
-	_set_icon(old, at, POP_K)
-	if not Settings.reduce_motion:
-		var t := 0.0
-		while t < RISE_S + SHIVER_S:
-			var k := clampf((t - RISE_S) / SHIVER_S, 0.0, 1.0)
-			var rise := 1.0 - pow(1.0 - clampf(t / RISE_S, 0.0, 1.0), 2.0)
-			var j := int(t * 40.0)
-			var amp := 9.0 * k
-			var off := Vector2(AlembicWinFx.rnd(j, 1.0) - 0.5, AlembicWinFx.rnd(j, 2.0) - 0.5) * amp * 2.0
-			_set_icon(old, at + Vector2(0, 60.0 * (1.0 - rise)) + off.snappedf(G), POP_K if rise > 0.5 else 2)
-			_icon.modulate = Color.WHITE.lerp(Color(2.2, 2.2, 2.2), k * k)
-			if not _has(&"pull"):
-				_add(&"pull", at, SHIVER_S, {"cols": AlembicWinFx.colors(next)})
-			t += get_process_delta_time()
-			await get_tree().process_frame
-	_icon.modulate = Color.WHITE
-	var tier := AlembicWinFx.tier_of(next)
-	var cols := AlembicWinFx.colors(next)
+## Bęben stanął na krysztale: błysk, promienie w siłę rzadkości, ikona wyskakuje i osiada na polu.
+func reveal(key: String, at: Vector2) -> void:
+	var tier := AlembicWinFx.tier_of(key)
 	AudioHub.play(["alembic_win_1", "alembic_win_2", "alembic_win_2"][tier])
 	_add(&"rays", at, 0.9 + 0.3 * tier, {"cols": [Pal.BONE, Pal.GRACE, Pal.GRACE_DARK],
 		"n": 12 + tier * 2, "r": 78.0 + 14.0 * tier})
-	_add(&"sparks", at, 1.0, {"cols": cols, "n": 40 + tier * 20, "v": 150.0 + 20.0 * tier})
-	on_flash.call()
-	say([[words, 32, Pal.BONE]], at + Vector2(0, 118), Pal.GRACE_DARK)
+	_add(&"sparks", at, 1.0, {"cols": AlembicWinFx.colors(key), "n": 40 + tier * 20, "v": 150.0 + 20.0 * tier})
 	if not Settings.reduce_motion:
-		_set_icon(next, at, POP_K + 2)
-		await _wait(0.06)
-		_set_icon(next, at, POP_K + 1)
-		await _wait(0.07)
-	_set_icon(next, at, POP_K)
-	await _wait(HOLD_S)
+		for k: int in [POP_K + 2, POP_K + 1]:
+			_set_icon(key, at, k)
+			await _wait(POP_S)
+		_set_icon(key, at, POP_K)
+		await _wait(HOLD_S)
+	_icon.visible = false
 
 
 ## Kamień leci z `from` do `to` łukiem, malejąc do ×3.
@@ -131,14 +111,6 @@ func fly(key: String, from: Vector2, to: Vector2) -> void:
 			await get_tree().process_frame
 	_icon.visible = false
 	_add(&"sparks", to, 0.6, {"cols": AlembicWinFx.colors(key), "n": 14, "v": 90.0})
-
-
-## Kamień przed bębnem z napisem (odbiór po próbach).
-func show_gem(key: String, at: Vector2, words: String) -> void:
-	_set_icon(key, at, POP_K)
-	_add(&"sparks", at, 0.7, {"cols": AlembicWinFx.colors(key), "n": 22, "v": 120.0})
-	say([[words, 32, Pal.BONE]], at + Vector2(0, 118), Pal.BLOOD)
-	await _wait(0.7)
 
 
 func say(lines: Array, at: Vector2, border: Color) -> void:
@@ -163,10 +135,6 @@ func shatter(bulb: Vector2) -> void:
 ## Dym z okna bębna po porażce.
 func smoke(at: Vector2) -> void:
 	_add(&"smoke", at, SMOKE_S, {"n": 16, "wide": 30.0})
-
-
-func _has(kind: StringName) -> bool:
-	return _jobs.any(func(j: Dictionary) -> bool: return j["kind"] == kind)
 
 
 func _set_icon(key: String, c: Vector2, k: int) -> void:
@@ -194,8 +162,6 @@ func _draw_jobs() -> void:
 		match j["kind"]:
 			&"feed":
 				_draw_feed(j, t)
-			&"pull":
-				_draw_pull(j, t / float(j["len"]))
 			&"rays":
 				_draw_rays(j, t / float(j["len"]))
 			&"sparks":
@@ -223,16 +189,6 @@ func _draw_feed(j: Dictionary, t: float) -> void:
 			var q := maxf(0.0, k - 0.02 * s)
 			_dot(a.lerp(mid, q).lerp(mid.lerp(b, q), q), 3 - mini(2, s), Pal.BONE if s == 0 and i % 3 == 0
 				else (Pal.GRACE if s < 2 else Pal.GRACE_DARK))
-
-
-func _draw_pull(j: Dictionary, k: float) -> void:
-	for i in 40:
-		var u := (k - AlembicWinFx.rnd(i, 11.0) * 0.7) / 0.3
-		if u <= 0.0 or u >= 1.0:
-			continue
-		var a := TAU * AlembicWinFx.rnd(i, 12.0)
-		_dot(j["at"] + Vector2.from_angle(a) * (1.0 - u * u) * (30.0 + 30.0 * AlembicWinFx.rnd(i, 13.0)),
-			2 if u > 0.5 else 1, j["cols"][i % 3])
 
 
 func _draw_rays(j: Dictionary, u: float) -> void:

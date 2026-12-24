@@ -86,10 +86,26 @@ func test_schematic_plays_found_schematic() -> void:
 
 func test_fallback_field_shows_what_it_pays() -> void:
 	var f := {"sym": "schematic", "res": "blood", "amount": 60, "fallback": true}
-	assert_eq(ReelBonusDrum.icon_of(f), &"reel_sym_blood")
+	assert_eq(ReelBonusDrum.icon_of(f), ReelBonusDrum.icon_of({"sym": "big_blood", "res": "blood"}))
 	assert_false(ReelBonusDrum.is_rare(f))
-	assert_eq(ReelBonusDrum.text_of(f), "+60")
-	assert_eq(ReelBonusDrum.text_of({"sym": "big_sand", "res": "sand", "amount": 45.0}), "+0:45")
+
+
+## Autor 25.12.2026: na bębnie tylko symbole – osobny na każdą nagrodę, bez ikon zasobów, liczb i napisów.
+func test_fields_are_symbols_only() -> void:
+	for st: String in ["a", "b"]:
+		var seen := {}
+		for d: Dictionary in DB.balance.get_value("reels.bonus.symbols", []):
+			var id := StringName("reel_drum_%s_%s" % [st, d["id"]])
+			assert_true(UiAssets.has_file(id), "grafika: %s" % id)
+			seen[id] = true
+		assert_eq(seen.size(), (DB.balance.get_value("reels.bonus.symbols", []) as Array).size())
+	var d := _drum()
+	d.reset(Run.snapshot()["reels"])
+	assert_eq(d._strip.get_child_count(), ReelBonusDrum.FIELDS)
+	assert_true(d._strip.find_children("*", "Label", true, false).is_empty(), "pasek pól bez tekstu")
+	_throw("big_blood")
+	_run()
+	assert_true(d.find_children("*", "Label", true, false).is_empty(), "po zatrzymaniu nic nie dopisane")
 
 
 ## Nieużywane pola logiki i starego ekranu nie wracają do UI.

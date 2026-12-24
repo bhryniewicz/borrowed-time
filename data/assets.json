@@ -349,26 +349,6 @@
       "note": "mały kadr (< 40 px): dymek łupu, ceny; wybiera UiAssets po polu small wpisu icon_soul"
     },
     {
-      "id": "icon_scar",
-      "file": "assets/sprites/v3/cellar/icon_scar.png",
-      "size": [
-        80,
-        72
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zasoby",
-      "status": "ok",
-      "source": "v3: replace/B.SPRITES.scar.svg.png",
-      "display_scale": 0.25,
-      "filter": "linear",
-      "_old_size": [
-        10,
-        9
-      ],
-      "_old_scale": 2
-    },
-    {
       "id": "icon_scrap",
       "file": "assets/sprites/v3/cellar/icon_scrap.png",
       "size": [
@@ -802,22 +782,6 @@
       "display_scale": 1.00636,
       "filter": "nearest",
       "note": "pas ściany v4 nad idącymi ofiarami; DO NARYSOWANIA: niższa ciemna cegła bez jasnej listwy, pierścienie na łańcuchach, jedyne światło nad Zsypem (plan §4)"
-    },
-    {
-      "id": "side_panel_v5_top",
-      "file": "assets/ui/side_panel/v5/side-panel-top.png",
-      "size": [
-        413,
-        956
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: art/v3/gen_side_panel_v5.py z layout/panel-pusty-layout.png (paczka autora panel-boczny, 30.11.2026)",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "v5: góra ramy (łuk, nisza, czas, waluty, wnęki) przypięta do góry"
     },
     {
       "id": "side_panel_v6_top",
@@ -1625,216 +1589,6 @@
       "note": "ikona zakładki ALEMBIC w łuku prawego panelu v6 (PanelTabButton) – nieaktywny; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
-      "id": "panel_crest_condemned",
-      "file": "assets/ui/side_panel/v6/crest/crest-condemned.png",
-      "size": [
-        52,
-        60
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_crests.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
-      "note": "emblemat klasy w łuku prawego panelu v6 (PanelCrest, nakładka na czaszkę ramy): Skazaniec – czaszka w obroży z łańcuchem i kłódką – spoczynek (oczodoły ciemne); pixel art 21 tokenów, alfa 0/255, Nearest ×2"
-    },
-    {
-      "id": "panel_crest_condemned_lit",
-      "file": "assets/ui/side_panel/v6/crest/crest-condemned-lit.png",
-      "size": [
-        52,
-        60
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_crests.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
-      "note": "emblemat klasy w łuku prawego panelu v6 (PanelCrest, nakładka na czaszkę ramy): Skazaniec – czaszka w obroży z łańcuchem i kłódką – naładowany / gotowy – oczy żarzą się, puls = podmiana z spoczynkiem; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
-    },
-    {
-      "id": "panel_crest_condemned_active",
-      "file": "assets/ui/side_panel/v6/crest/crest-condemned-active.png",
-      "size": [
-        52,
-        60
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_crests.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
-      "note": "emblemat klasy w łuku prawego panelu v6 (PanelCrest, nakładka na czaszkę ramy): Skazaniec – czaszka w obroży z łańcuchem i kłódką – aktywacja – oczy białe, całość jaśniej; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
-    },
-    {
-      "id": "panel_crest_butcher",
-      "file": "assets/ui/side_panel/v6/crest/crest-butcher.png",
-      "size": [
-        52,
-        60
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_crests.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
-      "note": "emblemat klasy w łuku prawego panelu v6 (PanelCrest, nakładka na czaszkę ramy): Rzeźnik – czaszka z wbitym tasakiem i hakiem – spoczynek (oczodoły ciemne); pixel art 21 tokenów, alfa 0/255, Nearest ×2"
-    },
-    {
-      "id": "panel_crest_butcher_lit",
-      "file": "assets/ui/side_panel/v6/crest/crest-butcher-lit.png",
-      "size": [
-        52,
-        60
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_crests.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
-      "note": "emblemat klasy w łuku prawego panelu v6 (PanelCrest, nakładka na czaszkę ramy): Rzeźnik – czaszka z wbitym tasakiem i hakiem – naładowany / gotowy – oczy żarzą się, puls = podmiana z spoczynkiem; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
-    },
-    {
-      "id": "panel_crest_butcher_active",
-      "file": "assets/ui/side_panel/v6/crest/crest-butcher-active.png",
-      "size": [
-        52,
-        60
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_crests.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
-      "note": "emblemat klasy w łuku prawego panelu v6 (PanelCrest, nakładka na czaszkę ramy): Rzeźnik – czaszka z wbitym tasakiem i hakiem – aktywacja – oczy białe, całość jaśniej; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
-    },
-    {
-      "id": "panel_crest_clockmaker",
-      "file": "assets/ui/side_panel/v6/crest/crest-clockmaker.png",
-      "size": [
-        52,
-        60
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_crests.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
-      "note": "emblemat klasy w łuku prawego panelu v6 (PanelCrest, nakładka na czaszkę ramy): Zegarmistrz – czaszka na trybie z monoklem-zegarem – spoczynek (oczodoły ciemne); pixel art 21 tokenów, alfa 0/255, Nearest ×2"
-    },
-    {
-      "id": "panel_crest_clockmaker_lit",
-      "file": "assets/ui/side_panel/v6/crest/crest-clockmaker-lit.png",
-      "size": [
-        52,
-        60
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_crests.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
-      "note": "emblemat klasy w łuku prawego panelu v6 (PanelCrest, nakładka na czaszkę ramy): Zegarmistrz – czaszka na trybie z monoklem-zegarem – naładowany / gotowy – oczy żarzą się, puls = podmiana z spoczynkiem; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
-    },
-    {
-      "id": "panel_crest_clockmaker_active",
-      "file": "assets/ui/side_panel/v6/crest/crest-clockmaker-active.png",
-      "size": [
-        52,
-        60
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_crests.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
-      "note": "emblemat klasy w łuku prawego panelu v6 (PanelCrest, nakładka na czaszkę ramy): Zegarmistrz – czaszka na trybie z monoklem-zegarem – aktywacja – oczy białe, całość jaśniej; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
-    },
-    {
-      "id": "panel_crest_gambler",
-      "file": "assets/ui/side_panel/v6/crest/crest-gambler.png",
-      "size": [
-        52,
-        60
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_crests.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
-      "note": "emblemat klasy w łuku prawego panelu v6 (PanelCrest, nakładka na czaszkę ramy): Hazardzista – czaszka z żetonem w oczodole i kośćmi do gry – spoczynek (oczodoły ciemne); pixel art 21 tokenów, alfa 0/255, Nearest ×2"
-    },
-    {
-      "id": "panel_crest_gambler_lit",
-      "file": "assets/ui/side_panel/v6/crest/crest-gambler-lit.png",
-      "size": [
-        52,
-        60
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_crests.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
-      "note": "emblemat klasy w łuku prawego panelu v6 (PanelCrest, nakładka na czaszkę ramy): Hazardzista – czaszka z żetonem w oczodole i kośćmi do gry – naładowany / gotowy – oczy żarzą się, puls = podmiana z spoczynkiem; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
-    },
-    {
-      "id": "panel_crest_gambler_active",
-      "file": "assets/ui/side_panel/v6/crest/crest-gambler-active.png",
-      "size": [
-        52,
-        60
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_crests.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
-      "note": "emblemat klasy w łuku prawego panelu v6 (PanelCrest, nakładka na czaszkę ramy): Hazardzista – czaszka z żetonem w oczodole i kośćmi do gry – aktywacja – oczy białe, całość jaśniej; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
-    },
-    {
-      "id": "panel_crest_penitent",
-      "file": "assets/ui/side_panel/v6/crest/crest-penitent.png",
-      "size": [
-        52,
-        60
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_crests.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
-      "note": "emblemat klasy w łuku prawego panelu v6 (PanelCrest, nakładka na czaszkę ramy): Pokutnik – czaszka w kapturze z cierniową koroną i krwawymi łzami – spoczynek (oczodoły ciemne); pixel art 21 tokenów, alfa 0/255, Nearest ×2"
-    },
-    {
-      "id": "panel_crest_penitent_lit",
-      "file": "assets/ui/side_panel/v6/crest/crest-penitent-lit.png",
-      "size": [
-        52,
-        60
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_crests.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
-      "note": "emblemat klasy w łuku prawego panelu v6 (PanelCrest, nakładka na czaszkę ramy): Pokutnik – czaszka w kapturze z cierniową koroną i krwawymi łzami – naładowany / gotowy – oczy żarzą się, puls = podmiana z spoczynkiem; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
-    },
-    {
-      "id": "panel_crest_penitent_active",
-      "file": "assets/ui/side_panel/v6/crest/crest-penitent-active.png",
-      "size": [
-        52,
-        60
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_crests.py (18.12.2026, rysunek kodem w stylu ofiar – docelowo ComfyUI)",
-      "note": "emblemat klasy w łuku prawego panelu v6 (PanelCrest, nakładka na czaszkę ramy): Pokutnik – czaszka w kapturze z cierniową koroną i krwawymi łzami – aktywacja – oczy białe, całość jaśniej; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
-    },
-    {
       "id": "panel_tab_alembic_ready",
       "file": "assets/ui/side_panel/v6/tabs/tab-alembic-ready.png",
       "size": [
@@ -1909,6 +1663,156 @@
       "note": "trzecia ikona w ramce zasobów prawego panelu v6 (ResourceRowJ4): kowadło z młotem i krwią = Złom; pixel art 21 tokenów, alfa 0/255, 22×20 komórek po 3 px, kreska jak Krew i Dusze; poprzednia: art/v3/src/parts_przed_pikselem/",
       "display_scale": 1.0,
       "filter": "linear"
+    },
+    {
+      "id": "reel_drum_a_big_blood",
+      "file": "assets/ui/reels/drum/sym_a_big_blood.png",
+      "size": [
+        72,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "generator art/v3/gen_drum_symbols.py",
+      "accent": "blood",
+      "note": "pole wielkiego bębna bonusu, zestaw a: kielich przelewający się krwią. accent = token barwy błysku"
+    },
+    {
+      "id": "reel_drum_a_big_souls",
+      "file": "assets/ui/reels/drum/sym_a_big_souls.png",
+      "size": [
+        84,
+        90
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "generator art/v3/gen_drum_symbols.py",
+      "accent": "bone",
+      "note": "pole wielkiego bębna bonusu, zestaw a: sakwa ze stemplem firmy. accent = token barwy błysku"
+    },
+    {
+      "id": "reel_drum_a_big_sand",
+      "file": "assets/ui/reels/drum/sym_a_big_sand.png",
+      "size": [
+        120,
+        93
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "generator art/v3/gen_drum_symbols.py",
+      "accent": "flesh",
+      "note": "pole wielkiego bębna bonusu, zestaw a: zegarek kieszonkowy na łańcuchu. accent = token barwy błysku"
+    },
+    {
+      "id": "reel_drum_a_schematic",
+      "file": "assets/ui/reels/drum/sym_a_schematic.png",
+      "size": [
+        138,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "generator art/v3/gen_drum_symbols.py",
+      "accent": "bone-shade",
+      "note": "pole wielkiego bębna bonusu, zestaw a: zwój z rysunkiem i pieczęcią lakową. accent = token barwy błysku"
+    },
+    {
+      "id": "reel_drum_a_jackpot",
+      "file": "assets/ui/reels/drum/sym_a_jackpot.png",
+      "size": [
+        129,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "generator art/v3/gen_drum_symbols.py",
+      "accent": "alarm",
+      "note": "pole wielkiego bębna bonusu, zestaw a: czaszka w koronie. accent = token barwy błysku"
+    },
+    {
+      "id": "reel_drum_b_big_blood",
+      "file": "assets/ui/reels/drum/sym_b_big_blood.png",
+      "size": [
+        129,
+        93
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "generator art/v3/gen_drum_symbols.py",
+      "accent": "blood",
+      "note": "pole wielkiego bębna bonusu, zestaw b: serce w imadle. accent = token barwy błysku"
+    },
+    {
+      "id": "reel_drum_b_big_souls",
+      "file": "assets/ui/reels/drum/sym_b_big_souls.png",
+      "size": [
+        126,
+        87
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "generator art/v3/gen_drum_symbols.py",
+      "accent": "bone",
+      "note": "pole wielkiego bębna bonusu, zestaw b: teczka z klamrą-czaszką. accent = token barwy błysku"
+    },
+    {
+      "id": "reel_drum_b_big_sand",
+      "file": "assets/ui/reels/drum/sym_b_big_sand.png",
+      "size": [
+        138,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "generator art/v3/gen_drum_symbols.py",
+      "accent": "flesh",
+      "note": "pole wielkiego bębna bonusu, zestaw b: klepsydra w kajdanach. accent = token barwy błysku"
+    },
+    {
+      "id": "reel_drum_b_schematic",
+      "file": "assets/ui/reels/drum/sym_b_schematic.png",
+      "size": [
+        126,
+        93
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "generator art/v3/gen_drum_symbols.py",
+      "accent": "bone-shade",
+      "note": "pole wielkiego bębna bonusu, zestaw b: rysunek maszyny przybity nożem. accent = token barwy błysku"
+    },
+    {
+      "id": "reel_drum_b_jackpot",
+      "file": "assets/ui/reels/drum/sym_b_jackpot.png",
+      "size": [
+        129,
+        93
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "generator art/v3/gen_drum_symbols.py",
+      "accent": "alarm",
+      "note": "pole wielkiego bębna bonusu, zestaw b: rogaty Szef pod krawatem. accent = token barwy błysku"
     },
     {
       "id": "reel_sym_big_blood",
@@ -2011,214 +1915,6 @@
       "filter": "linear",
       "accent": "scab",
       "note": "maszyna bonusowa: statyczny symbol nagrody (scar poza workiem – zapas); środek PNG = środek pola. accent = nazwa tokena palety (kod: UiAssets.token_color → Pal.*) – barwa efektów (17.12.2026)"
-    },
-    {
-      "id": "side_cur_blood",
-      "file": "assets/ui/side_panel/v5/icons_hd/blood.png",
-      "size": [
-        31,
-        46
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "v5 panel: waluta Krew – ilustracja HD (filtr liniowy)"
-    },
-    {
-      "id": "side_cur_soul",
-      "file": "assets/ui/side_panel/v5/icons_hd/soul.png",
-      "size": [
-        29,
-        45
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "v5 panel: waluta Dusze (tymczasowa – nowa ikona Dusz to Z20) – ilustracja HD (filtr liniowy)"
-    },
-    {
-      "id": "side_cur_slots",
-      "file": "assets/ui/side_panel/v5/icons_hd/scrap-gear.png",
-      "size": [
-        47,
-        48
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "v5 panel: Gniazda used/total – ilustracja HD (filtr liniowy)"
-    },
-    {
-      "id": "side_icon_crown",
-      "file": "assets/ui/side_panel/v5/icons_hd/crown.png",
-      "size": [
-        83,
-        62
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "v5 panel: ikona wnęki kategorii (szara rampa kamienia) – ilustracja HD (filtr liniowy)"
-    },
-    {
-      "id": "side_icon_crown_alert",
-      "file": "assets/ui/side_panel/v5/icons_hd/crown-alert.png",
-      "size": [
-        83,
-        62
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "v5 panel: ikona wnęki w stanie „wymaga uwagi” (czerwona rampa) – ilustracja HD (filtr liniowy)"
-    },
-    {
-      "id": "side_icon_hood",
-      "file": "assets/ui/side_panel/v5/icons_hd/helpers-hood.png",
-      "size": [
-        82,
-        91
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "v5 panel: ikona wnęki kategorii (szara rampa kamienia) – ilustracja HD (filtr liniowy)"
-    },
-    {
-      "id": "side_icon_hood_alert",
-      "file": "assets/ui/side_panel/v5/icons_hd/helpers-hood-alert.png",
-      "size": [
-        82,
-        91
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "v5 panel: ikona wnęki w stanie „wymaga uwagi” (czerwona rampa) – ilustracja HD (filtr liniowy)"
-    },
-    {
-      "id": "side_icon_hammer",
-      "file": "assets/ui/side_panel/v5/icons_hd/build-hammer.png",
-      "size": [
-        81,
-        85
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "v5 panel: ikona wnęki kategorii (szara rampa kamienia) – ilustracja HD (filtr liniowy)"
-    },
-    {
-      "id": "side_icon_hammer_alert",
-      "file": "assets/ui/side_panel/v5/icons_hd/build-hammer-alert.png",
-      "size": [
-        81,
-        85
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "v5 panel: ikona wnęki w stanie „wymaga uwagi” (czerwona rampa) – ilustracja HD (filtr liniowy)"
-    },
-    {
-      "id": "side_icon_gear",
-      "file": "assets/ui/side_panel/v5/icons_hd/machine-gear.png",
-      "size": [
-        83,
-        87
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "v5 panel: ikona wnęki kategorii (szara rampa kamienia) – ilustracja HD (filtr liniowy)"
-    },
-    {
-      "id": "side_icon_gear_alert",
-      "file": "assets/ui/side_panel/v5/icons_hd/machine-gear-alert.png",
-      "size": [
-        83,
-        87
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "v5 panel: ikona wnęki w stanie „wymaga uwagi” (czerwona rampa) – ilustracja HD (filtr liniowy)"
-    },
-    {
-      "id": "side_icon_skull",
-      "file": "assets/ui/side_panel/v5/icons_hd/demon-skull.png",
-      "size": [
-        83,
-        89
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "v5 panel: ikona wnęki kategorii (szara rampa kamienia) – ilustracja HD (filtr liniowy)"
-    },
-    {
-      "id": "side_icon_skull_alert",
-      "file": "assets/ui/side_panel/v5/icons_hd/demon-skull-alert.png",
-      "size": [
-        83,
-        89
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "v5 panel: ikona wnęki w stanie „wymaga uwagi” (czerwona rampa) – ilustracja HD (filtr liniowy)"
     },
     {
       "id": "side_hourglass_v5",
@@ -3656,62 +3352,6 @@
       ]
     },
     {
-      "id": "life_summary_bg",
-      "file": "assets/sprites/life_summary/life_summary_bg.png",
-      "size": [
-        640,
-        360
-      ],
-      "scale": 3,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/scar_tree/gen_scar_tree.py",
-      "note": "tło blood + strupy ditherem scab/ink; bez krwi wtopionej w postać (tło ekranu)"
-    },
-    {
-      "id": "hourglass_rain_big_mid",
-      "file": "assets/sprites/life_summary/hourglass_rain_big_mid.png",
-      "size": [
-        18,
-        16
-      ],
-      "scale": 3,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/scar_tree/gen_scar_tree.py",
-      "note": "klatka 0; obroty 90° = hourglass_tumble (Animator)"
-    },
-    {
-      "id": "hourglass_rain_big_near",
-      "file": "assets/sprites/life_summary/hourglass_rain_big_near.png",
-      "size": [
-        18,
-        16
-      ],
-      "scale": 6,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/scar_tree/gen_scar_tree.py",
-      "note": "klatka 0; obroty 90° = hourglass_tumble (Animator)"
-    },
-    {
-      "id": "hourglass_rain_small_far",
-      "file": "assets/sprites/life_summary/hourglass_rain_small_far.png",
-      "size": [
-        9,
-        10
-      ],
-      "scale": 3,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/scar_tree/gen_scar_tree.py",
-      "note": "klatka 0; obroty 90° = hourglass_tumble (Animator)"
-    },
-    {
       "id": "theme_9p_card_summary",
       "file": "assets/theme/9p_card_summary.png",
       "size": [
@@ -4191,99 +3831,6 @@
       "source": "art/src/theme_9p_top_bar_scab.json"
     },
     {
-      "id": "hourglass_rain_tumble_big_far",
-      "file": "assets/anim/hourglass_rain/hourglass_rain_tumble_big_far.png",
-      "category": "Animacje",
-      "size": [
-        115,
-        172
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": true,
-      "durations": [
-        4,
-        4,
-        4,
-        4
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/hourglass_rain/hourglass_rain.tres",
-      "animations": [
-        "tumble_big_far"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/hourglass_rain/hourglass_rain_tumble_big_far.png",
-      "_old_size": [
-        18,
-        18
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "hourglass_rain_tumble_big_mid",
-      "file": "assets/anim/hourglass_rain/hourglass_rain_tumble_big_mid.png",
-      "category": "Animacje",
-      "size": [
-        115,
-        172
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": true,
-      "durations": [
-        3,
-        3,
-        3,
-        3
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/hourglass_rain/hourglass_rain.tres",
-      "animations": [
-        "tumble_big_mid"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/hourglass_rain/hourglass_rain_tumble_big_mid.png",
-      "_old_size": [
-        18,
-        18
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "hourglass_rain_tumble_big_near",
-      "file": "assets/anim/hourglass_rain/hourglass_rain_tumble_big_near.png",
-      "category": "Animacje",
-      "size": [
-        115,
-        172
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": true,
-      "durations": [
-        2,
-        2,
-        2,
-        2
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/hourglass_rain/hourglass_rain.tres",
-      "animations": [
-        "tumble_big_near"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/hourglass_rain/hourglass_rain_tumble_big_near.png",
-      "_old_size": [
-        18,
-        18
-      ],
-      "filter": "linear"
-    },
-    {
       "id": "menu_graveyard_loop",
       "file": "assets/anim/menu_graveyard/menu_graveyard_loop.png",
       "category": "Animacje",
@@ -4354,99 +3901,6 @@
       "filter": "nearest",
       "source": "art/menu/cmentarz-petla.gif (21.11.2026, siatka 8x6)",
       "note": "Tło menu głównego – pętla 4,8 s, skala cover; brak wariantu _reduced (ROBOCZE)"
-    },
-    {
-      "id": "hourglass_rain_tumble_small_far",
-      "file": "assets/anim/hourglass_rain/hourglass_rain_tumble_small_far.png",
-      "category": "Animacje",
-      "size": [
-        64,
-        96
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": true,
-      "durations": [
-        4,
-        4,
-        4,
-        4
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/hourglass_rain/hourglass_rain.tres",
-      "animations": [
-        "tumble_small_far"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/hourglass_rain/hourglass_rain_tumble_small_far.png",
-      "_old_size": [
-        10,
-        10
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "hourglass_rain_tumble_small_mid",
-      "file": "assets/anim/hourglass_rain/hourglass_rain_tumble_small_mid.png",
-      "category": "Animacje",
-      "size": [
-        64,
-        96
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": true,
-      "durations": [
-        3,
-        3,
-        3,
-        3
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/hourglass_rain/hourglass_rain.tres",
-      "animations": [
-        "tumble_small_mid"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/hourglass_rain/hourglass_rain_tumble_small_mid.png",
-      "_old_size": [
-        10,
-        10
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "hourglass_rain_tumble_small_near",
-      "file": "assets/anim/hourglass_rain/hourglass_rain_tumble_small_near.png",
-      "category": "Animacje",
-      "size": [
-        64,
-        96
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": true,
-      "durations": [
-        2,
-        2,
-        2,
-        2
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/hourglass_rain/hourglass_rain.tres",
-      "animations": [
-        "tumble_small_near"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/hourglass_rain/hourglass_rain_tumble_small_near.png",
-      "_old_size": [
-        10,
-        10
-      ],
-      "filter": "linear"
     },
     {
       "id": "icon_perk_chalk_outline",
@@ -4710,48 +4164,6 @@
       ]
     },
     {
-      "id": "counter_desk",
-      "file": "assets/sprites/v3/workshop/counter/counter.png",
-      "size": [
-        534,
-        126
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Lada",
-      "status": "ok",
-      "source": "v3: assets/Counter/counter.png",
-      "note": "lada 178×42 ×3 = 534×126",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        178,
-        42
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "counter_arrow",
-      "file": "assets/sprites/v3/workshop/counter/arrow.png",
-      "size": [
-        42,
-        30
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Lada",
-      "status": "ok",
-      "source": "v3: assets/Counter/arrow.png",
-      "note": "wskaźnik nad wybranym towarem",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        7,
-        5
-      ],
-      "_old_scale": 3
-    },
-    {
       "id": "counter_item_bloodlet",
       "file": "assets/sprites/v3/workshop/counter/item-bloodlet.png",
       "size": [
@@ -4832,27 +4244,6 @@
       "_old_size": [
         17,
         10
-      ],
-      "_old_scale": 5
-    },
-    {
-      "id": "counter_item_lastchance",
-      "file": "assets/sprites/v3/workshop/counter/item-lastchance.png",
-      "size": [
-        240,
-        260
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Lada",
-      "status": "ok",
-      "source": "v3: assets/Counter/item-lastchance.png",
-      "note": "towar ×5: Ostatnia Szansa (M9)",
-      "display_scale": 0.25,
-      "filter": "linear",
-      "_old_size": [
-        12,
-        13
       ],
       "_old_scale": 5
     },
@@ -5802,23 +5193,6 @@
       "note": "Z08 (D207): towar Lady WYKUJ PIERŚCIEŃ (Tłum) – placeholder ikoną Tłumu 64 px; DO NARYSOWANIA towar Lady (kowadło z pierścieniem) w skali towarów E6"
     },
     {
-      "id": "counter_sieve",
-      "file": "assets/sprites/v3/resources/sieve.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Lada",
-      "status": "placeholder",
-      "source": "v3: assets/Resources/sieve.png",
-      "alias_of": "icon_sieve",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "note": "Z08 (D220): towar Lady SITO – placeholder ikoną Sita 64 px; DO NARYSOWANIA towar Lady w skali towarów E6"
-    },
-    {
       "id": "counter_grace",
       "file": "assets/ui/shop/item_grace.png",
       "size": [
@@ -5837,28 +5211,6 @@
       "_old_size": [
         11,
         14
-      ],
-      "_old_scale": 5
-    },
-    {
-      "id": "counter_last_chance",
-      "file": "assets/sprites/v3/workshop/counter/item-lastchance.png",
-      "size": [
-        240,
-        260
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Lada",
-      "status": "ok",
-      "source": "v3: assets/Counter/item-lastchance.png",
-      "alias_of": "counter_item_lastchance",
-      "note": "towar Lady (D186: grafiki bardziej szczegółowe) – display_scale z 0,25 na ~0,45",
-      "display_scale": 0.45,
-      "filter": "linear",
-      "_old_size": [
-        12,
-        13
       ],
       "_old_scale": 5
     },
@@ -5985,22 +5337,6 @@
       "note": "Z14 L1: Prasa Krwi (prasa śrubowa, płomyk Dusz z kości) – placeholder",
       "display_scale": 1.0,
       "filter": "nearest"
-    },
-    {
-      "id": "counter_temper",
-      "file": "assets/sprites/v3/workshop/counter/item-temper.png",
-      "size": [
-        240,
-        280
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Lada",
-      "status": "placeholder",
-      "source": "art/v3/gen_feedback_14_11.py (feedback 14.11, Q-292)",
-      "note": "Z14 L3: Hartowanie (kowadło, rozgrzany pręt, młot) – placeholder",
-      "display_scale": 0.4,
-      "filter": "linear"
     },
     {
       "id": "counter_hour_vial",
@@ -7012,27 +6348,6 @@
       "_old_size": [
         48,
         48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "schem_parchment",
-      "file": "assets/sprites/v3/workshop/schematics/schem_parchment.png",
-      "size": [
-        1335,
-        969
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/schem_parchment.png",
-      "note": "pergamin Stołu kreślarskiego 445×323 (siatka 640×360, lewy górny róg 10,34) ×3; tło pod nim: 9p_stripes_pause",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        445,
-        323
       ],
       "_old_scale": 3
     },
@@ -8493,26 +7808,6 @@
       "_old_scale": 5
     },
     {
-      "id": "alembic_locked",
-      "file": "assets/sprites/v3/backroom/alembic-locked.png",
-      "size": [
-        480,
-        480
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/alembic-locked.png",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 5
-    },
-    {
       "id": "alembic_work",
       "file": "assets/sprites/v3/backroom/alembic-work-0.png",
       "size": [
@@ -9927,27 +9222,6 @@
       "_old_scale": 2
     },
     {
-      "id": "icon_sieve",
-      "file": "assets/sprites/v3/resources/sieve.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zasoby",
-      "status": "ok",
-      "source": "v3: assets/Resources/sieve.png",
-      "note": "Sito (ulepszenie Zsypu, Dusze) – tooltip Zsypu, 16×16 ×2",
-      "display_scale": 0.25,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
       "id": "theme_9p_sum_blood",
       "file": "assets/theme/9p_sum_blood.png",
       "size": [
@@ -10014,136 +9288,6 @@
         96
       ],
       "_old_scale": 3
-    },
-    {
-      "id": "icon_effect_key",
-      "file": "assets/sprites/v3/cards/icons/icon_effect_key.png",
-      "size": [
-        32,
-        32
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/hd/effect_icons.png [108,0,32,32]",
-      "note": "ikona rodzaju efektu `key` 16×16 (EffectChip)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "icon_effect_debt",
-      "file": "assets/sprites/v3/cards/icons/icon_effect_debt.png",
-      "size": [
-        32,
-        32
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/hd/effect_icons.png [144,0,32,32]",
-      "note": "ikona rodzaju efektu `debt` 16×16 (EffectChip)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_two_faced_coin",
-      "file": "assets/sprites/v3/cards/chips/chip_luck.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_luck.png (128->64 Lanczos)",
-      "note": "Dwulicowa Moneta – domyślny żeton `chip_<id karty>`; tymczasowo grafika `chip_luck` – DO NARYSOWANIA (Q-159 b)",
-      "alias_of": "chip_luck",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_last_trial",
-      "file": "assets/sprites/v3/cards/chips/chip_mercy.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_mercy.png (128->64 Lanczos)",
-      "note": "Ostatnia Próba – domyślny żeton `chip_<id karty>`; tymczasowo grafika `chip_mercy` – DO NARYSOWANIA (Q-159 b)",
-      "alias_of": "chip_mercy",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_blood_bond",
-      "file": "assets/sprites/v3/cards/chips/chip_stall.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_stall.png (128->64 Lanczos)",
-      "note": "Krwawy Weksel (postój Pokuty) – domyślny żeton `chip_<id karty>`; tymczasowo grafika `chip_stall` – DO NARYSOWANIA (Q-159 b)",
-      "alias_of": "chip_stall",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "chip_crimson_vow",
-      "file": "assets/sprites/v3/cards/chips/chip_streak.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_streak.png (128->64 Lanczos)",
-      "note": "Szkarłatny Ślub – domyślny żeton `chip_<id karty>`; tymczasowo grafika `chip_streak` – DO NARYSOWANIA (Q-159 b)",
-      "alias_of": "chip_streak",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
     },
     {
       "id": "icon_shackle_blind_confessor",
@@ -10440,27 +9584,6 @@
       "_old_scale": 2
     },
     {
-      "id": "icon_final_house_closed",
-      "file": "assets/sprites/v3/years/icon_final_house_closed.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "ok",
-      "source": "v3: assets/Years/final-house-closed.png",
-      "note": "Ostatnie Kajdany house_closed (top tag gamble) 24×24 ×2 – obręcz z kłódką; ramkę `alarm` rysuje scena (M9)",
-      "display_scale": 0.25,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        24
-      ],
-      "_old_scale": 2
-    },
-    {
       "id": "icon_final_mutiny",
       "file": "assets/sprites/v3/years/icon_final_mutiny.png",
       "size": [
@@ -10648,729 +9771,6 @@
         16
       ],
       "_old_scale": 2
-    },
-    {
-      "id": "shackle_lock_heavy_sand",
-      "file": "assets/anim/shackle_lock/shackle_lock_heavy_sand.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
-      "animations": [
-        "heavy_sand"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/shackle_lock/shackle_lock_heavy_sand.png",
-      "filter": "linear"
-    },
-    {
-      "id": "shackle_lock_short_fuse",
-      "file": "assets/anim/shackle_lock/shackle_lock_short_fuse.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
-      "animations": [
-        "short_fuse"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/shackle_lock/shackle_lock_short_fuse.png",
-      "filter": "linear"
-    },
-    {
-      "id": "shackle_lock_usury",
-      "file": "assets/anim/shackle_lock/shackle_lock_usury.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
-      "animations": [
-        "usury"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/shackle_lock/shackle_lock_usury.png",
-      "filter": "linear"
-    },
-    {
-      "id": "shackle_lock_year_thief",
-      "file": "assets/anim/shackle_lock/shackle_lock_year_thief.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
-      "animations": [
-        "year_thief"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/shackle_lock/shackle_lock_year_thief.png",
-      "filter": "linear"
-    },
-    {
-      "id": "shackle_lock_dry_veins",
-      "file": "assets/anim/shackle_lock/shackle_lock_dry_veins.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
-      "animations": [
-        "dry_veins"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/shackle_lock/shackle_lock_dry_veins.png",
-      "filter": "linear"
-    },
-    {
-      "id": "shackle_lock_dull_blades",
-      "file": "assets/anim/shackle_lock/shackle_lock_dull_blades.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
-      "animations": [
-        "dull_blades"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/shackle_lock/shackle_lock_dull_blades.png",
-      "filter": "linear"
-    },
-    {
-      "id": "shackle_lock_cold_choir",
-      "file": "assets/anim/shackle_lock/shackle_lock_cold_choir.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
-      "animations": [
-        "cold_choir"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/shackle_lock/shackle_lock_cold_choir.png",
-      "filter": "linear"
-    },
-    {
-      "id": "shackle_lock_crooked_die",
-      "file": "assets/anim/shackle_lock/shackle_lock_crooked_die.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
-      "animations": [
-        "crooked_die"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/shackle_lock/shackle_lock_crooked_die.png",
-      "filter": "linear"
-    },
-    {
-      "id": "shackle_lock_rusted_gears",
-      "file": "assets/anim/shackle_lock/shackle_lock_rusted_gears.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
-      "animations": [
-        "rusted_gears"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/shackle_lock/shackle_lock_rusted_gears.png",
-      "filter": "linear"
-    },
-    {
-      "id": "shackle_lock_deaf_executioner",
-      "file": "assets/anim/shackle_lock/shackle_lock_deaf_executioner.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
-      "animations": [
-        "deaf_executioner"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/shackle_lock/shackle_lock_deaf_executioner.png",
-      "filter": "linear"
-    },
-    {
-      "id": "shackle_lock_blind_confessor",
-      "file": "assets/anim/shackle_lock/shackle_lock_blind_confessor.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
-      "animations": [
-        "blind_confessor"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/shackle_lock/shackle_lock_blind_confessor.png",
-      "filter": "linear"
-    },
-    {
-      "id": "shackle_lock_final_cracked_glass",
-      "file": "assets/anim/shackle_lock/shackle_lock_final_cracked_glass.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
-      "animations": [
-        "final_cracked_glass"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/shackle_lock/shackle_lock_final_cracked_glass.png",
-      "filter": "linear"
-    },
-    {
-      "id": "shackle_lock_final_slaughterhouse_shut",
-      "file": "assets/anim/shackle_lock/shackle_lock_final_slaughterhouse_shut.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
-      "animations": [
-        "final_slaughterhouse_shut"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/shackle_lock/shackle_lock_final_slaughterhouse_shut.png",
-      "filter": "linear"
-    },
-    {
-      "id": "shackle_lock_final_deaf_sinners",
-      "file": "assets/anim/shackle_lock/shackle_lock_final_deaf_sinners.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
-      "animations": [
-        "final_deaf_sinners"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/shackle_lock/shackle_lock_final_deaf_sinners.png",
-      "filter": "linear"
-    },
-    {
-      "id": "shackle_lock_final_house_closed",
-      "file": "assets/anim/shackle_lock/shackle_lock_final_house_closed.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
-      "animations": [
-        "final_house_closed"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/shackle_lock/shackle_lock_final_house_closed.png",
-      "filter": "linear"
-    },
-    {
-      "id": "shackle_lock_final_mutiny",
-      "file": "assets/anim/shackle_lock/shackle_lock_final_mutiny.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
-      "animations": [
-        "final_mutiny"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/shackle_lock/shackle_lock_final_mutiny.png",
-      "filter": "linear"
-    },
-    {
-      "id": "shackle_lock_final_dry_spring",
-      "file": "assets/anim/shackle_lock/shackle_lock_final_dry_spring.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        2,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
-      "animations": [
-        "final_dry_spring"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/shackle_lock/shackle_lock_final_dry_spring.png",
-      "filter": "linear"
-    },
-    {
-      "id": "years_tick",
-      "file": "assets/anim/years/years_tick.png",
-      "category": "Animacje",
-      "size": [
-        79,
-        119
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        2,
-        3,
-        4
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/years/years.tres",
-      "animations": [
-        "tick"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/years/years_tick.png",
-      "filter": "linear"
-    },
-    {
-      "id": "years_bloody_hour",
-      "file": "assets/anim/years/years_bloody_hour.png",
-      "category": "Animacje",
-      "size": [
-        79,
-        119
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        3,
-        1,
-        3,
-        4
-      ],
-      "hit_frame": 2,
-      "gore": "none",
-      "spriteframes": "assets/anim/years/years.tres",
-      "animations": [
-        "bloody_hour"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/years/years_bloody_hour.png",
-      "filter": "linear"
-    },
-    {
-      "id": "years_sand_to_demon",
-      "file": "assets/anim/years/years_sand_to_demon.png",
-      "category": "Animacje",
-      "size": [
-        59,
-        69
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 3,
-      "gore": "none",
-      "spriteframes": "assets/anim/years/years.tres",
-      "animations": [
-        "sand_to_demon"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/years/years_sand_to_demon.png",
-      "filter": "linear"
-    },
-    {
-      "id": "unrest_to_1",
-      "file": "assets/anim/unrest/unrest_to_1.png",
-      "category": "Animacje",
-      "size": [
-        158,
-        158
-      ],
-      "frames": 5,
-      "fps": 8,
-      "loop": false,
-      "durations": [
-        3,
-        1,
-        1,
-        1,
-        3
-      ],
-      "hit_frame": 4,
-      "gore": "none",
-      "spriteframes": "assets/anim/unrest/unrest.tres",
-      "animations": [
-        "to_1"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/unrest/unrest_to_1.png",
-      "_old_size": [
-        16,
-        16
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "unrest_to_2",
-      "file": "assets/anim/unrest/unrest_to_2.png",
-      "category": "Animacje",
-      "size": [
-        158,
-        158
-      ],
-      "frames": 5,
-      "fps": 8,
-      "loop": false,
-      "durations": [
-        3,
-        1,
-        1,
-        1,
-        3
-      ],
-      "hit_frame": 4,
-      "gore": "none",
-      "spriteframes": "assets/anim/unrest/unrest.tres",
-      "animations": [
-        "to_2"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/unrest/unrest_to_2.png",
-      "_old_size": [
-        16,
-        16
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "unrest_to_3",
-      "file": "assets/anim/unrest/unrest_to_3.png",
-      "category": "Animacje",
-      "size": [
-        158,
-        158
-      ],
-      "frames": 5,
-      "fps": 8,
-      "loop": false,
-      "durations": [
-        3,
-        1,
-        1,
-        1,
-        3
-      ],
-      "hit_frame": 4,
-      "gore": "none",
-      "spriteframes": "assets/anim/unrest/unrest.tres",
-      "animations": [
-        "to_3"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/unrest/unrest_to_3.png",
-      "_old_size": [
-        16,
-        16
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "unrest_to_4",
-      "file": "assets/anim/unrest/unrest_to_4.png",
-      "category": "Animacje",
-      "size": [
-        158,
-        158
-      ],
-      "frames": 5,
-      "fps": 8,
-      "loop": false,
-      "durations": [
-        3,
-        1,
-        1,
-        1,
-        3
-      ],
-      "hit_frame": 4,
-      "gore": "none",
-      "spriteframes": "assets/anim/unrest/unrest.tres",
-      "animations": [
-        "to_4"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/unrest/unrest_to_4.png",
-      "_old_size": [
-        16,
-        16
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "icon_cog_hub",
-      "file": "assets/sprites/v3/upgrade_tree/icon_cog_hub.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/icon_cog_hub.png",
-      "note": "M10: nowa ikona premii (brak w arkuszu v2) – art/upgrade_tree/gen_m10.py; DO NARYSOWANIA docelowo",
-      "display_scale": 0.375,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 3
     },
     {
       "id": "cog_gear_normal_installed",
@@ -11575,27 +9975,6 @@
       ]
     },
     {
-      "id": "thumb_char_condemned_locked",
-      "file": "assets/sprites/characters/thumb_char_condemned_locked.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "sketch": true,
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-condemned-locked.png (głowa)",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura sylwetki (Skazaniec) 40×40 ×1",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        40,
-        40
-      ]
-    },
-    {
       "id": "thumb_char_butcher",
       "file": "assets/sprites/characters/thumb_char_butcher.png",
       "size": [
@@ -11609,27 +9988,6 @@
       "sketch": true,
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-butcher.png (głowa)",
       "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura głowy (Rzeźnik) 40×40 ×1 – wycinek z char_butcher (CharacterThumbs)",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        40,
-        40
-      ]
-    },
-    {
-      "id": "thumb_char_butcher_locked",
-      "file": "assets/sprites/characters/thumb_char_butcher_locked.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "sketch": true,
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-butcher-locked.png (głowa)",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura sylwetki (Rzeźnik) 40×40 ×1",
       "filter": "linear",
       "display_scale": 0.5,
       "_old_size": [
@@ -11659,27 +10017,6 @@
       ]
     },
     {
-      "id": "thumb_char_penitent_locked",
-      "file": "assets/sprites/characters/thumb_char_penitent_locked.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "sketch": true,
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-penitent-locked.png (głowa)",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura sylwetki (Pokutnik) 40×40 ×1",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        40,
-        40
-      ]
-    },
-    {
       "id": "thumb_char_gambler",
       "file": "assets/sprites/characters/thumb_char_gambler.png",
       "size": [
@@ -11701,27 +10038,6 @@
       ]
     },
     {
-      "id": "thumb_char_gambler_locked",
-      "file": "assets/sprites/characters/thumb_char_gambler_locked.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "sketch": true,
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-gambler-locked.png (głowa)",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura sylwetki (Hazardzista) 40×40 ×1",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        40,
-        40
-      ]
-    },
-    {
       "id": "thumb_char_clockmaker",
       "file": "assets/sprites/characters/thumb_char_clockmaker.png",
       "size": [
@@ -11735,27 +10051,6 @@
       "sketch": true,
       "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-clockmaker.png (głowa)",
       "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura głowy (Zegarmistrz) 40×40 ×1 – wycinek z char_clockmaker (CharacterThumbs)",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        40,
-        40
-      ]
-    },
-    {
-      "id": "thumb_char_clockmaker_locked",
-      "file": "assets/sprites/characters/thumb_char_clockmaker_locked.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "sketch": true,
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-clockmaker-locked.png (głowa)",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura sylwetki (Zegarmistrz) 40×40 ×1",
       "filter": "linear",
       "display_scale": 0.5,
       "_old_size": [
@@ -11872,22 +10167,6 @@
       "status": "placeholder",
       "source": "art/v3/gen_char_enter_masks.py (proceduralnie, 21.12.2026 – ROBOCZE)",
       "note": "Maska motywu postaci: wejście wariant c i zasłona po starcie życia (R zasłanianie, G odsłanianie, B rysunek); dane shadera, nie obraz.",
-      "filter": "linear",
-      "display_scale": 2.0
-    },
-    {
-      "id": "char_enter_blood_butcher",
-      "file": "assets/sprites/characters/enter/char_enter_blood_butcher.png",
-      "size": [
-        960,
-        540
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_enter_masks.py (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "note": "Maska malowania ilustracji rzeźnika (R droga krwi od cięcia, G gęstość krwi, B łuk tasaka z rozbryzgiem i mgiełką); dane shadera, nie obraz.",
       "filter": "linear",
       "display_scale": 2.0
     },
@@ -12089,6 +10368,38 @@
       "status": "placeholder",
       "source": "art/v3/gen_char_forms.py (proceduralnie, 22.12.2026 – ROBOCZE)",
       "note": "Karta pracownika „AKTA OSOBOWE P-0n” (CharInfoBody, układ 3): papier, pasek i oderwane brzegi jak druk poziomu. Bez tekstów.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "form_worker_4",
+      "file": "assets/ui/form/form_worker_4.png",
+      "size": [
+        600,
+        620
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_forms.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Karta pracownika „AKTA OSOBOWE P-0n” (CharInfoBody, układ 4 – makieta „porządek”): papier, pasek i oderwane brzegi jak druk poziomu. Bez tekstów.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "form_worker_5",
+      "file": "assets/ui/form/form_worker_5.png",
+      "size": [
+        600,
+        620
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_char_forms.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Karta pracownika „AKTA OSOBOWE P-0n” (CharInfoBody, układ 5 – makieta „przebudowa”): papier, pasek i oderwane brzegi jak druk poziomu. Bez tekstów.",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -12574,21 +10885,6 @@
       "source": "art/src/theme_9p_choice_on.json"
     },
     {
-      "file": "assets/sprites/v3/meta/life_summary_demon.png",
-      "size": [
-        760,
-        780
-      ],
-      "scale": 1,
-      "status": "ok",
-      "source": "v7 (10.11.2026): złożone art/v3/gen_demon_v7.py – v6 Scenes/scene-counter.webp (Lada bez demona) + Demon/p3/bust-c ×0,43 (oś 380, blat y 561)",
-      "id": "life_summary_demon",
-      "frames": 1,
-      "category": "Ekrany",
-      "filter": "linear",
-      "display_scale": 0.4615
-    },
-    {
       "id": "transition_sand",
       "file": "assets/anim/transition/transition_sand.png",
       "category": "Animacje",
@@ -12731,22 +11027,6 @@
       "status": "placeholder",
       "source": "v3: obrót klepsydry (assets/Transitions/hourglass.mp4, 1200 → 700 ms; klepsydra assets/Sprites/hourglass.png): ciemność, klepsydra rośnie i obraca się o 180°, otwór w środku odsłania ekran; generator art/anim_v3/src/_gen_transitions.py",
       "note": "nakładka pełnoekranowa 640×360 × 3 = 1920×1080; hit_frame = ekran zakryty (podmiana ekranu); 700 ms przy 20 fps"
-    },
-    {
-      "id": "demon_veiled_full_p3",
-      "file": "assets/sprites/v3/years/demon/demon_veiled_full_p3.png",
-      "size": [
-        600,
-        960
-      ],
-      "scale": 1,
-      "display_scale": 1.0,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-full-hd.png",
-      "note": "Zawoalowany faza 3, cała postać – koniec gry THE CIRCLE IS CLOSED (prawa strona, 600×960)"
     },
     {
       "id": "reel_win_blood",
@@ -17054,478 +15334,6 @@
       "note": "kapiąca krew: klatki 0-7 pęcznienie i oderwanie (kotwica góra-środek), klatka 8 kropla w locie (ruch w silniku), klatki 9-14 rozprysk (kotwica dół-środek). Start (wejście): –. Szczegóły ruchu: README przemiany. "
     },
     {
-      "id": "reel_bigshot_banner_pl_intro",
-      "file": "assets/anim/reels_bigshot/banner_pl_intro.png",
-      "category": "Animacje",
-      "size": [
-        400,
-        132
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 30,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 15,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_bigshot/reels_bigshot_pl.tres",
-      "animations": [
-        "banner_intro"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": [
-          102,
-          0
-        ]
-      },
-      "layer": "bigshot",
-      "lang": "pl",
-      "superseded_by": [
-        "reel_bigshot2_seed",
-        "reel_bigshot2_impact_pl",
-        "reel_bigshot2_slam_pl",
-        "reel_bigshot2_plate_in"
-      ],
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/strzal/README.md",
-      "note": "ZASTĄPIONE przez Wielki Strzał v2 (reel_bigshot2_seed, reel_bigshot2_impact_pl, reel_bigshot2_slam_pl, reel_bigshot2_plate_in) – plik zostaje, dopóki kod gry go używa. wejście napisu; klatka 15 = huk (0,50 s). Oś czasu i ruchy w silniku: README Wielkiego Strzału."
-    },
-    {
-      "id": "reel_bigshot_banner_pl_loop",
-      "file": "assets/anim/reels_bigshot/banner_pl_loop.png",
-      "category": "Animacje",
-      "size": [
-        400,
-        132
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 60,
-      "fps": 30,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_bigshot/reels_bigshot_pl.tres",
-      "animations": [
-        "banner_loop"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": [
-          102,
-          0
-        ]
-      },
-      "layer": "bigshot",
-      "lang": "pl",
-      "superseded_by": [
-        "reel_bigshot2_logo_pl_loop",
-        "reel_bigshot2_plate_loop",
-        "reel_bigshot2_rays_logo",
-        "reel_bigshot2_sub_pl"
-      ],
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/strzal/README.md",
-      "note": "ZASTĄPIONE przez Wielki Strzał v2 (reel_bigshot2_logo_pl_loop, reel_bigshot2_plate_loop, reel_bigshot2_rays_logo, reel_bigshot2_sub_pl) – plik zostaje, dopóki kod gry go używa. pętla napisu; klatka 0 = stan spoczynkowy. Oś czasu i ruchy w silniku: README Wielkiego Strzału."
-    },
-    {
-      "id": "reel_bigshot_banner_pl_outro",
-      "file": "assets/anim/reels_bigshot/banner_pl_outro.png",
-      "category": "Animacje",
-      "size": [
-        400,
-        132
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 12,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 0,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_bigshot/reels_bigshot_pl.tres",
-      "animations": [
-        "banner_outro"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": [
-          102,
-          0
-        ]
-      },
-      "layer": "bigshot",
-      "lang": "pl",
-      "superseded_by": [
-        "reel_bigshot2_melt_pl",
-        "reel_bigshot2_plate_out",
-        "reel_bigshot2_sub_out_pl"
-      ],
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/strzal/README.md",
-      "note": "ZASTĄPIONE przez Wielki Strzał v2 (reel_bigshot2_melt_pl, reel_bigshot2_plate_out, reel_bigshot2_sub_out_pl) – plik zostaje, dopóki kod gry go używa. wyjście napisu (błysk w klatce 0). Oś czasu i ruchy w silniku: README Wielkiego Strzału."
-    },
-    {
-      "id": "reel_bigshot_banner_en_intro",
-      "file": "assets/anim/reels_bigshot/banner_en_intro.png",
-      "category": "Animacje",
-      "size": [
-        400,
-        132
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 30,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 15,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_bigshot/reels_bigshot_en.tres",
-      "animations": [
-        "banner_intro"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": [
-          102,
-          0
-        ]
-      },
-      "layer": "bigshot",
-      "lang": "en",
-      "superseded_by": [
-        "reel_bigshot2_seed",
-        "reel_bigshot2_impact_en",
-        "reel_bigshot2_slam_en",
-        "reel_bigshot2_plate_in"
-      ],
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/strzal/README.md",
-      "note": "ZASTĄPIONE przez Wielki Strzał v2 (reel_bigshot2_seed, reel_bigshot2_impact_en, reel_bigshot2_slam_en, reel_bigshot2_plate_in) – plik zostaje, dopóki kod gry go używa. wejście napisu; klatka 15 = huk (0,50 s). Oś czasu i ruchy w silniku: README Wielkiego Strzału."
-    },
-    {
-      "id": "reel_bigshot_banner_en_loop",
-      "file": "assets/anim/reels_bigshot/banner_en_loop.png",
-      "category": "Animacje",
-      "size": [
-        400,
-        132
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 60,
-      "fps": 30,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_bigshot/reels_bigshot_en.tres",
-      "animations": [
-        "banner_loop"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": [
-          102,
-          0
-        ]
-      },
-      "layer": "bigshot",
-      "lang": "en",
-      "superseded_by": [
-        "reel_bigshot2_logo_en_loop",
-        "reel_bigshot2_plate_loop",
-        "reel_bigshot2_rays_logo",
-        "reel_bigshot2_sub_en"
-      ],
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/strzal/README.md",
-      "note": "ZASTĄPIONE przez Wielki Strzał v2 (reel_bigshot2_logo_en_loop, reel_bigshot2_plate_loop, reel_bigshot2_rays_logo, reel_bigshot2_sub_en) – plik zostaje, dopóki kod gry go używa. pętla napisu; klatka 0 = stan spoczynkowy. Oś czasu i ruchy w silniku: README Wielkiego Strzału."
-    },
-    {
-      "id": "reel_bigshot_banner_en_outro",
-      "file": "assets/anim/reels_bigshot/banner_en_outro.png",
-      "category": "Animacje",
-      "size": [
-        400,
-        132
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 12,
-      "fps": 30,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 0,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_bigshot/reels_bigshot_en.tres",
-      "animations": [
-        "banner_outro"
-      ],
-      "place": {
-        "space": "screen",
-        "pos": [
-          102,
-          0
-        ]
-      },
-      "layer": "bigshot",
-      "lang": "en",
-      "superseded_by": [
-        "reel_bigshot2_melt_en",
-        "reel_bigshot2_plate_out",
-        "reel_bigshot2_sub_out_en"
-      ],
-      "status": "placeholder",
-      "source": "v3: szkic bonusu / Wielkiego Strzału 16.12.2026 (animacje rysowane kodem); generator i kontrakt: art/anim_v3/reels_bonus_src/strzal/README.md",
-      "note": "ZASTĄPIONE przez Wielki Strzał v2 (reel_bigshot2_melt_en, reel_bigshot2_plate_out, reel_bigshot2_sub_out_en) – plik zostaje, dopóki kod gry go używa. wyjście napisu (błysk w klatce 0). Oś czasu i ruchy w silniku: README Wielkiego Strzału."
-    },
-    {
       "id": "reel_bigshot_banner_hit",
       "file": "assets/anim/reels_bigshot/banner_hit.png",
       "category": "Animacje",
@@ -19098,74 +16906,6 @@
       "status": "placeholder",
       "source": "robocze: stalowa rama kadru wycięta z makiety autora 19.12.2026 tą samą homografią co ilustracja (margines 26 px), dolna listwa pod napisem uzupełniona odbitą górną; alfa poza ramą 0",
       "note": "rama kadru „OSTATECZNA PRÓBA” (ReelBonusBanner); `inner` = prostokąt wnętrza (px pliku), w który wpada reels_bonus_panel_trial"
-    },
-    {
-      "id": "reel_bigshot_banner_pl_static",
-      "file": "assets/anim/reels_bigshot/static/banner_pl_static.png",
-      "category": "Animacje",
-      "size": [
-        400,
-        132
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": [
-          102,
-          0
-        ]
-      },
-      "layer": "bigshot",
-      "lang": "pl",
-      "superseded_by": [
-        "reel_bigshot2_logo_pl_static",
-        "reel_bigshot2_plate",
-        "reel_bigshot2_rays_logo_static"
-      ],
-      "status": "placeholder",
-      "source": "v3: szkic 16.12.2026; art/anim_v3/reels_bonus_src/strzal/README.md",
-      "note": "ZASTĄPIONE przez Wielki Strzał v2 (reel_bigshot2_logo_pl_static, reel_bigshot2_plate, reel_bigshot2_rays_logo_static) – plik zostaje, dopóki kod gry go używa. napis „ogranicz ruch” (bez intro/pętli/wyjścia), kwota wpisana od razu"
-    },
-    {
-      "id": "reel_bigshot_banner_en_static",
-      "file": "assets/anim/reels_bigshot/static/banner_en_static.png",
-      "category": "Animacje",
-      "size": [
-        400,
-        132
-      ],
-      "anchor": [
-        0,
-        0
-      ],
-      "scale": 1,
-      "display_scale": 3,
-      "filter": "nearest",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": [
-          102,
-          0
-        ]
-      },
-      "layer": "bigshot",
-      "lang": "en",
-      "superseded_by": [
-        "reel_bigshot2_logo_en_static",
-        "reel_bigshot2_plate",
-        "reel_bigshot2_rays_logo_static"
-      ],
-      "status": "placeholder",
-      "source": "v3: szkic 16.12.2026; art/anim_v3/reels_bonus_src/strzal/README.md",
-      "note": "ZASTĄPIONE przez Wielki Strzał v2 (reel_bigshot2_logo_en_static, reel_bigshot2_plate, reel_bigshot2_rays_logo_static) – plik zostaje, dopóki kod gry go używa. napis „ogranicz ruch” (bez intro/pętli/wyjścia), kwota wpisana od razu"
     },
     {
       "id": "reel_bigshot2_seed",
@@ -26299,54 +24039,6 @@
       "note": "Okrzyk „×9” – wersja „ogranicz ruch” (= klatka 12 taśmy). README okrzyki."
     },
     {
-      "id": "workshop_scene_verdict",
-      "file": "assets/sprites/v3/e6/workshop_scene_verdict.webp",
-      "size": [
-        1520,
-        1760
-      ],
-      "scale": 1,
-      "frames": 1,
-      "display_scale": 0.51,
-      "filter": "linear",
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v7 (10.11.2026): v6 Scenes/workshop-scene.webp, demon v6 zakryty cieniem + Demon/p1/full ×1,35 (art/v3/gen_demon_v7.py)",
-      "note": "Warsztat (BUILD A MACHINE): kuźnia z Kowalem, lewy panel 776×898 (kadr; wariant rodziny verdict)"
-    },
-    {
-      "id": "workshop_scene_trial",
-      "file": "assets/sprites/v3/e6/workshop_scene_trial.webp",
-      "size": [
-        1520,
-        1760
-      ],
-      "scale": 1,
-      "frames": 1,
-      "display_scale": 0.51,
-      "filter": "linear",
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v7 (10.11.2026): v6 Scenes/workshop-scene-trial.webp, demon v6 zakryty cieniem + Demon/p1/full ×1,35 (art/v3/gen_demon_v7.py)",
-      "note": "Warsztat (BUILD A MACHINE): kuźnia z Kowalem, lewy panel 776×898 (kadr; wariant rodziny trial)"
-    },
-    {
-      "id": "workshop_scene_penance",
-      "file": "assets/sprites/v3/e6/workshop_scene_penance.webp",
-      "size": [
-        1520,
-        1760
-      ],
-      "scale": 1,
-      "frames": 1,
-      "display_scale": 0.51,
-      "filter": "linear",
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v7 (10.11.2026): v6 Scenes/workshop-scene-penance.webp, demon v6 zakryty cieniem + Demon/p1/full ×1,35 (art/v3/gen_demon_v7.py)",
-      "note": "Warsztat (BUILD A MACHINE): kuźnia z Kowalem, lewy panel 776×898 (kadr; wariant rodziny penance)"
-    },
-    {
       "id": "smith_face",
       "file": "assets/sprites/v3/e6/smith_face.webp",
       "size": [
@@ -26451,22 +24143,6 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-needle-chair (19.11.2026)",
       "note": "Maszyna w podglądzie Warsztatu – v6: idle w skali całkowitej"
-    },
-    {
-      "id": "choir_loft",
-      "file": "assets/sprites/v3/scenes/choir-loft.png",
-      "size": [
-        910,
-        250
-      ],
-      "scale": 1,
-      "display_scale": 1.0,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Scenes/choir-loft.webp",
-      "note": "loża Chóru – pas miejsc na ekranie Chóru (kadr 1232×336, cover)"
     },
     {
       "id": "reel_prize_v2_impact_schematic",
@@ -33828,60 +31504,6 @@
       "note": "podpis waluty „SURVIVOR” (wersalik 34 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
     },
     {
-      "id": "reel_winfx_icon_blood",
-      "file": "assets/anim/reels_winfx/icon_blood.png",
-      "category": "Animacje",
-      "size": [
-        40,
-        40
-      ],
-      "anchor": [
-        20.0,
-        20.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "mix",
-      "tint": null,
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "ikonka waluty blood (gładka, przy kwocie). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_icon_souls",
-      "file": "assets/anim/reels_winfx/icon_souls.png",
-      "category": "Animacje",
-      "size": [
-        40,
-        40
-      ],
-      "anchor": [
-        20.0,
-        20.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "mix",
-      "tint": null,
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "ikonka waluty souls (gładka, przy kwocie). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
       "id": "reel_winfx_icon_sand",
       "file": "assets/anim/reels_winfx/icon_sand.png",
       "category": "Animacje",
@@ -33907,547 +31529,6 @@
       "status": "placeholder",
       "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
       "note": "ikonka waluty sand (gładka, przy kwocie). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_icon_seal",
-      "file": "assets/anim/reels_winfx/icon_seal.png",
-      "category": "Animacje",
-      "size": [
-        40,
-        40
-      ],
-      "anchor": [
-        20.0,
-        20.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "mix",
-      "tint": null,
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "ikonka waluty seal (gładka, przy kwocie). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_icon_survivor",
-      "file": "assets/anim/reels_winfx/icon_survivor.png",
-      "category": "Animacje",
-      "size": [
-        40,
-        40
-      ],
-      "anchor": [
-        20.0,
-        20.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "mix",
-      "tint": null,
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "ikonka waluty survivor (gładka, przy kwocie). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_ws_title_pl",
-      "file": "assets/anim/reels_winfx/ws_title_pl.png",
-      "category": "Animacje",
-      "size": [
-        981,
-        369
-      ],
-      "anchor": [
-        490.5,
-        184.5
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "lang": "pl",
-      "blend": "mix",
-      "tint": null,
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "napis Wielkiego Strzału „WIELKI / STRZAŁ!” (mały wiersz kość→ciało, duży kość z krwią). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_ws_title_pl_echo",
-      "file": "assets/anim/reels_winfx/ws_title_pl_echo.png",
-      "category": "Animacje",
-      "size": [
-        981,
-        369
-      ],
-      "anchor": [
-        490.5,
-        184.5
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "lang": "pl",
-      "blend": "mix",
-      "tint": "scab / bone / void-deep",
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "echo obrysu „WIELKI / STRZAŁ!” – smuga wjazdu (scab), klatki uderzeniowe (bone / void-deep). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_ws_title_pl_face",
-      "file": "assets/anim/reels_winfx/ws_title_pl_face.png",
-      "category": "Animacje",
-      "size": [
-        981,
-        369
-      ],
-      "anchor": [
-        490.5,
-        184.5
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "lang": "pl",
-      "blend": "mix",
-      "tint": "bone",
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "lico liter „WIELKI / STRZAŁ!” – połysk, rozżarzenie, brzeg rozpadu (alarm). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_ws_title_en",
-      "file": "assets/anim/reels_winfx/ws_title_en.png",
-      "category": "Animacje",
-      "size": [
-        717,
-        370
-      ],
-      "anchor": [
-        358.5,
-        185.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "lang": "en",
-      "blend": "mix",
-      "tint": null,
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "napis Wielkiego Strzału „BIG / SHOT!” (mały wiersz kość→ciało, duży kość z krwią). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_ws_title_en_echo",
-      "file": "assets/anim/reels_winfx/ws_title_en_echo.png",
-      "category": "Animacje",
-      "size": [
-        717,
-        370
-      ],
-      "anchor": [
-        358.5,
-        185.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "lang": "en",
-      "blend": "mix",
-      "tint": "scab / bone / void-deep",
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "echo obrysu „BIG / SHOT!” – smuga wjazdu (scab), klatki uderzeniowe (bone / void-deep). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_ws_title_en_face",
-      "file": "assets/anim/reels_winfx/ws_title_en_face.png",
-      "category": "Animacje",
-      "size": [
-        717,
-        370
-      ],
-      "anchor": [
-        358.5,
-        185.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "lang": "en",
-      "blend": "mix",
-      "tint": "bone",
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "lico liter „BIG / SHOT!” – połysk, rozżarzenie, brzeg rozpadu (alarm). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_ws_sub_pl",
-      "file": "assets/anim/reels_winfx/ws_sub_pl.png",
-      "category": "Animacje",
-      "size": [
-        251,
-        47
-      ],
-      "anchor": [
-        0.0,
-        23.5
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "lang": "pl",
-      "blend": "mix",
-      "tint": null,
-      "word": "LINIE NARAZ",
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "podpis „LINIE NARAZ” po liczbie linii (N z glyphs_s, odstęp 10 px); zaczep lewy-środek. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_ws_sub_many_pl",
-      "file": "assets/anim/reels_winfx/ws_sub_many_pl.png",
-      "category": "Animacje",
-      "size": [
-        239,
-        47
-      ],
-      "anchor": [
-        0.0,
-        23.5
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "lang": "pl",
-      "blend": "mix",
-      "tint": null,
-      "word": "LINII NARAZ",
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "podpis „LINII NARAZ” po liczbie linii (N z glyphs_s, odstęp 10 px); zaczep lewy-środek. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_ws_sub_en",
-      "file": "assets/anim/reels_winfx/ws_sub_en.png",
-      "category": "Animacje",
-      "size": [
-        300,
-        49
-      ],
-      "anchor": [
-        0.0,
-        24.5
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "lang": "en",
-      "blend": "mix",
-      "tint": null,
-      "word": "LINES AT ONCE",
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "podpis „LINES AT ONCE” po liczbie linii (N z glyphs_s, odstęp 10 px); zaczep lewy-środek. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_plaque_sum",
-      "file": "assets/anim/reels_winfx/plaque_sum.png",
-      "category": "Animacje",
-      "size": [
-        534,
-        112
-      ],
-      "anchor": [
-        267.0,
-        56.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "mix",
-      "tint": null,
-      "patch_margin": [
-        38,
-        0,
-        62,
-        0
-      ],
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "tabliczka sumy Wielkiego Strzału (równoległobok, ostrza po bokach, obwódka krew→strup); 9-slice: patch_margin [l, t, r, b]. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_plaque_line",
-      "file": "assets/anim/reels_winfx/plaque_line.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        54
-      ],
-      "anchor": [
-        108.0,
-        27.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "mix",
-      "tint": null,
-      "patch_margin": [
-        24,
-        0,
-        34,
-        0
-      ],
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "plakietka kwoty linii (równoległobok, ostrza po bokach, obwódka krew→strup); 9-slice: patch_margin [l, t, r, b]. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_chain_tile",
-      "file": "assets/anim/reels_winfx/chain_tile.png",
-      "category": "Animacje",
-      "size": [
-        48,
-        52
-      ],
-      "anchor": [
-        24.0,
-        0.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "mix",
-      "tint": null,
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "kafel pionowy łańcucha (2 ogniwa, okres 52 px) – powtarzaj w pionie. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_chain_link",
-      "file": "assets/anim/reels_winfx/chain_link.png",
-      "category": "Animacje",
-      "size": [
-        48,
-        48
-      ],
-      "anchor": [
-        24.0,
-        24.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "mix",
-      "tint": null,
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "pojedyncze ogniwo owalne (lot po zerwaniu). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_fx_crack_0",
-      "file": "assets/anim/reels_winfx/fx_crack_0.png",
-      "category": "Animacje",
-      "size": [
-        1000,
-        540
-      ],
-      "anchor": [
-        500.0,
-        30.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "mix",
-      "tint": "ink",
-      "channels": "R=order G=branch A=coverage",
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "pęknięcia posadzki pod napisem Wielkiego Strzału – wachlarz w dół od zaczepu; R = kolejność odsłaniania 0..1 (odległość wzdłuż szczeliny od źródła), G = gałąź (1 główna / 0,5 boczna), A = pokrycie; RGB nie jest kolorem – barwi tint. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_fx_crack_0_ember",
-      "file": "assets/anim/reels_winfx/fx_crack_0_ember.png",
-      "category": "Animacje",
-      "size": [
-        1000,
-        540
-      ],
-      "anchor": [
-        500.0,
-        30.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "add",
-      "tint": "blood → alarm",
-      "channels": "R=order A=glow",
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "żar w szczelinach pęknięcia 0: R = kolejność (jak fx_crack_0), A = rozmyta poświata (σ 4); RGB nie jest kolorem. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_fx_crack_1",
-      "file": "assets/anim/reels_winfx/fx_crack_1.png",
-      "category": "Animacje",
-      "size": [
-        760,
-        420
-      ],
-      "anchor": [
-        380.0,
-        30.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "mix",
-      "tint": "ink",
-      "channels": "R=order G=branch A=coverage",
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "pęknięcia pod tabliczką sumy – wachlarz w dół od zaczepu; R = kolejność odsłaniania 0..1 (odległość wzdłuż szczeliny od źródła), G = gałąź (1 główna / 0,5 boczna), A = pokrycie; RGB nie jest kolorem – barwi tint. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_fx_crack_1_ember",
-      "file": "assets/anim/reels_winfx/fx_crack_1_ember.png",
-      "category": "Animacje",
-      "size": [
-        760,
-        420
-      ],
-      "anchor": [
-        380.0,
-        30.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "add",
-      "tint": "blood → alarm",
-      "channels": "R=order A=glow",
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "żar w szczelinach pęknięcia 1: R = kolejność (jak fx_crack_1), A = rozmyta poświata (σ 4); RGB nie jest kolorem. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
     },
     {
       "id": "reel_winfx_fx_crack_2",
@@ -34587,34 +31668,6 @@
       "note": "pierścień fali (promień 240, grubość ~14, miękki); fala po posadzce: skala X r/240, Y 0,22·r/240. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
     },
     {
-      "id": "reel_winfx_fx_noise",
-      "file": "assets/anim/reels_winfx/fx_noise.png",
-      "category": "Animacje",
-      "size": [
-        256,
-        256
-      ],
-      "anchor": [
-        0.0,
-        0.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "none",
-      "tint": null,
-      "repeat": true,
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "kafel szumu bezszwowy (L = szum 0..1, A = 255) – dane dla shaderów: rozpad w popiół, ruch dymu; nie rysować wprost. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
       "id": "reel_winfx_fx_smoke",
       "file": "assets/anim/reels_winfx/fx_smoke.png",
       "category": "Animacje",
@@ -34640,87 +31693,6 @@
       "status": "placeholder",
       "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
       "note": "kłąb dymu (szum w kole, alfa ≤ 0,8); kod mnoży alfę ×0,45 i rozciąga r·(1 + 0,5 t). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_fx_blade",
-      "file": "assets/anim/reels_winfx/fx_blade.png",
-      "category": "Animacje",
-      "size": [
-        512,
-        32
-      ],
-      "anchor": [
-        0.0,
-        16.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "mix",
-      "tint": "bone",
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "ostrze cięcia – zwężony pasek (sin^0,45, szer. 28 px w środku); rozciągaj X na odcinek ogon→głowica, Y na szerokość/28. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_fx_wound",
-      "file": "assets/anim/reels_winfx/fx_wound.png",
-      "category": "Animacje",
-      "size": [
-        512,
-        32
-      ],
-      "anchor": [
-        0.0,
-        16.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "mix",
-      "tint": "ink (szczelina) / alarm → blood → scab (rdzeń)",
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "rana po cięciu (sin^0,5, ostrzejsze brzegi); rdzeń = ta sama tekstura, Y × 0,29; poświata = ta sama w blood add, skala Y × 3. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_fx_flash",
-      "file": "assets/anim/reels_winfx/fx_flash.png",
-      "category": "Animacje",
-      "size": [
-        256,
-        128
-      ],
-      "anchor": [
-        171.0,
-        64.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "mix",
-      "tint": "bone (+ blood add pod spodem)",
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "błysk głowicy cięcia: soczewka wzdłuż cięcia (170 px w tył, 85 w przód) + krzyż ±56; obracaj o kąt cięcia; skala X = długość/170. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
     },
     {
       "id": "reel_winfx_fx_speed",
@@ -35658,84 +32630,6 @@
       "note": "pole wygranych u góry ekranu – nisza w kamieniu, rama bordo, nity; tabliczka 720×150 w teksturze 760×170 (margines na ostrza i cień); zaczep środek-góra; slots: środek okrzyku i kwoty (px tekstury). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
     },
     {
-      "id": "reel_winfx_board_strong",
-      "file": "assets/anim/reels_winfx/board_strong.png",
-      "category": "Animacje",
-      "size": [
-        760,
-        170
-      ],
-      "anchor": [
-        380.0,
-        0.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "mix",
-      "tint": null,
-      "slots": {
-        "shout": [
-          380,
-          62
-        ],
-        "amount": [
-          380,
-          124
-        ],
-        "size": [
-          720,
-          150
-        ],
-        "anchor_top": [
-          380,
-          0
-        ]
-      },
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "pole wygranych, wersja mocna („2 linie naraz”): krew spływa z ramy, żar w rysach, jaśniejsza krawędź; tabliczka 720×150 w teksturze 760×170 (margines na ostrza i cień); zaczep środek-góra; slots: środek okrzyku i kwoty (px tekstury). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "menu_title",
-      "file": "assets/ui/menu/menu_title.png",
-      "size": [
-        1209,
-        168
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/menu/gen_menu_title.py (krój „ostrze” okrzyków wygranych v2, art/anim_v3/reels_bonus_src/wygrane_v2/font.py)",
-      "note": "tytuł menu głównego (BORROWED TIME, robocza nazwa): kość z zaciekami krwi, obrys void + obwódka krwi; ruch i efekty kodem (scripts/ui/menu_title.gd + shaders/reel_winfx_text.gdshader). Gładka ilustracja w tokenach palety, filtr liniowy."
-    },
-    {
-      "id": "menu_title_face",
-      "file": "assets/ui/menu/menu_title_face.png",
-      "size": [
-        1209,
-        168
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/menu/gen_menu_title.py (krój „ostrze” okrzyków wygranych v2, art/anim_v3/reels_bonus_src/wygrane_v2/font.py)",
-      "tint": "bone",
-      "note": "lico liter tytułu (bez obrysu) – połysk i rozżarzenie; obrys = tex.a · (1 − face.a)."
-    },
-    {
       "id": "hud_menu_button",
       "file": "assets/ui/menu/hud_menu_button.png",
       "size": [
@@ -35978,102 +32872,6 @@
       "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
       "note": "tło ekranu Alembiku (v2): obraz autora z JEDNĄ kolbą bez zmian, trzy przegrody lady puste i otwarte (środek bez zieleni, boki – otwór z materiału środka); stany przegród osobno (alembic_slot_*); pole zakładki 1920−519 × 1080; geometria w alembic-room.json",
       "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "alembic_flask_work",
-      "file": "assets/sprites/v3/alembic_room/alembic-flask-work.png",
-      "size": [
-        362,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026)",
-      "note": "NIEUŻYWANE (20.12.2026 v2 – autor odrzucił dodatkowe kolby i poświaty; plik zostaje, generator go już nie odtwarza) – kolba Alembiku – PRACUJE (zielona ciecz); punkt stania i środek bańki w alembic-room.json; stanowiska ×1 (piec) i ×0,46 (szafki); poświata osobno: alembic_flask_glow",
-      "display_scale": 1.1321,
-      "filter": "linear"
-    },
-    {
-      "id": "alembic_flask_ready",
-      "file": "assets/sprites/v3/alembic_room/alembic-flask-ready.png",
-      "size": [
-        362,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026)",
-      "note": "NIEUŻYWANE (20.12.2026 v2 – autor odrzucił dodatkowe kolby i poświaty; plik zostaje, generator go już nie odtwarza) – kolba Alembiku – GOTOWE DO ODBIORU (jaśniejsza ciecz; poświata mocniej)",
-      "display_scale": 1.1321,
-      "filter": "linear"
-    },
-    {
-      "id": "alembic_flask_empty",
-      "file": "assets/sprites/v3/alembic_room/alembic-flask-empty.png",
-      "size": [
-        362,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026)",
-      "note": "NIEUŻYWANE (20.12.2026 v2 – autor odrzucił dodatkowe kolby i poświaty; plik zostaje, generator go już nie odtwarza) – kolba Alembiku – PUSTA / wolna (szkło bez cieczy, wnętrze półprzezroczyste)",
-      "display_scale": 1.1321,
-      "filter": "linear"
-    },
-    {
-      "id": "alembic_flask_locked",
-      "file": "assets/sprites/v3/alembic_room/alembic-flask-locked.png",
-      "size": [
-        362,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026)",
-      "note": "NIEUŻYWANE (20.12.2026 v2 – autor odrzucił dodatkowe kolby i poświaty; plik zostaje, generator go już nie odtwarza) – kolba Alembiku – ZABLOKOWANA (ciemna sylwetka + łańcuch z kółkiem i kłódką)",
-      "display_scale": 1.1321,
-      "filter": "linear"
-    },
-    {
-      "id": "alembic_flask_glow",
-      "file": "assets/sprites/v3/alembic_room/alembic-flask-glow.png",
-      "size": [
-        662,
-        501
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026)",
-      "note": "NIEUŻYWANE (20.12.2026 v2 – autor odrzucił dodatkowe kolby i poświaty; plik zostaje, generator go już nie odtwarza) – poświata kolby (zdjęta z tła zieleń; RGB barwa, alfa natężenie) – rysować ADD, pulsuje; przesunięcie względem kolby: glow_offset w alembic-room.json",
-      "display_scale": 1.1321,
-      "filter": "linear"
-    },
-    {
-      "id": "alembic_furnace_glow",
-      "file": "assets/sprites/v3/alembic_room/alembic-furnace-glow.png",
-      "size": [
-        480,
-        449
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026)",
-      "note": "NIEUŻYWANE (20.12.2026 v2 – autor odrzucił dodatkowe kolby i poświaty; plik zostaje, generator go już nie odtwarza) – poświata paleniska i schodków pieca (tylko środkowe stanowisko, ADD) – pozycja furnace_glow_pos w alembic-room.json (px tła)",
-      "display_scale": 1.1321,
       "filter": "linear"
     },
     {
@@ -37564,20 +34362,6 @@
       "filter": "linear"
     },
     {
-      "id": "tooltip_parchment",
-      "file": "assets/ui/menu/tooltip_parchment.png",
-      "size": [
-        128,
-        64
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_tooltip_parchment.py (pixel art, tokeny palety; wariant poziomy pause_parchment)",
-      "note": "Szeroki niski papirus opisu towaru u dołu sklepu (20.12.2026). NinePatch ×2: marginesy patch 22 (lewy/prawy) i 16 (góra/dół)."
-    },
-    {
       "id": "shop_note_wide",
       "file": "assets/ui/shop/shop_note_wide.png",
       "size": [
@@ -37610,20 +34394,6 @@
       "filter": "linear"
     },
     {
-      "id": "shop_parchment",
-      "file": "assets/ui/shop/shop_parchment.png",
-      "size": [
-        576,
-        104
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_shop_parchment.py (styl i elementy papirusu wyboru Ocalonego reel_scroll_*; tokeny palety)",
-      "note": "szeroki niski papirus opisu towaru u dołu sklepu (20.12.2026): nazwa + opis, bez ceny; prostokąty treści w assets/ui/shop/shop_parchment.json. ×2 NEAREST."
-    },
-    {
       "id": "machines_room_bg",
       "file": "assets/sprites/v3/machines_room/machines-room-bg.png",
       "size": [
@@ -37638,20 +34408,6 @@
       "note": "tło ekranu MASZYNY: całe pole zakładki 1920−519 × 1080; pełna wysokość źródła, kadr x 170…1151 px źródła; linie pomostu i posadzki w machines-room.json; bez dokładanych świateł",
       "display_scale": 1.0,
       "filter": "linear"
-    },
-    {
-      "id": "ui_wide_scroll",
-      "file": "assets/ui/menu/wide_scroll.png",
-      "size": [
-        620,
-        80
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_wide_scroll.py (drążki i brzegi z klatki 0 assets/anim/reels_scrolls/scroll_loop.png, pergamin generowany; tokeny palety)",
-      "note": "szeroki niski papirus opisu w stylu papirusów Ocalonego (ekran MASZYNY, 20.12.2026); NinePatch ×2, krańce 24 px grafiki, środek kafelkowany"
     },
     {
       "id": "trial_grenze_glyphs_big",
@@ -37720,86 +34476,6 @@
       "status": "placeholder",
       "source": "v3: art/v3/gen_trial_grenze.py – krój Grenze Gotisch Black (OFL, art/v3/src/fonty_proba/grenzegotisch_OFL.txt), style z art/v3/makiety/uklad_grenze.py, 21.12.2026",
       "note": "atlas liter planszy „OSTATECZNA PRÓBA” do przełącznika układu (TrialTitle, ReelBonusBanner.layout_id / --trial-layout): styl „OSTATECZNA”, pochylenie 8°; 3 warstwy na glif (back, inner, face)"
-    },
-    {
-      "id": "menu_hq",
-      "file": "assets/sprites/v3/menu/menu-hq.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_menu_bg.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Tło menu głównego: siedziba Undevil Inc. nad lejem piekła; gładkie nadproże pod logo, czarne wnętrze bramy pod przyciski.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "menu_hq_fire",
-      "file": "assets/sprites/v3/menu/menu-hq-fire.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_menu_bg.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Światła tła menu (RGB na czerni, blend ADD): okna, ogniki, łuna leja – migotanie w kodzie.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "menu_fog",
-      "file": "assets/sprites/v3/menu/menu-fog.png",
-      "size": [
-        1024,
-        400
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_menu_bg.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Kafel mgły (powtarzalny w poziomie, biel w alfie) – barwi i przewija MenuBackdrop.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "menu_stone",
-      "file": "assets/sprites/v3/menu/menu-stone.png",
-      "size": [
-        554,
-        75
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_menu_bg.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Kamienna płyta przycisku menu (MenuStoneButton).",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "menu_stone_large",
-      "file": "assets/sprites/v3/menu/menu-stone-large.png",
-      "size": [
-        580,
-        124
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_menu_bg.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Kamienna płyta CONTINUE z drugą linią (MenuStoneButton).",
-      "display_scale": 1.0,
-      "filter": "linear"
     },
     {
       "id": "menu_slab_1",
@@ -37994,22 +34670,6 @@
       "filter": "linear"
     },
     {
-      "id": "menu_logo_s2_glow",
-      "file": "assets/ui/logo/logo-s2-glow.png",
-      "size": [
-        1240,
-        400
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_menu_logo.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo logo autora)",
-      "note": "Błysk uderzenia znaku (RGB na czerni, blend ADD).",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
       "id": "level_select_bg",
       "file": "assets/sprites/v3/level_select/level-bg.png",
       "size": [
@@ -38052,54 +34712,6 @@
       "status": "placeholder",
       "source": "art/v3/gen_level_glyphs.py (proceduralnie, 23.12.2026 – ROBOCZE)",
       "note": "Ta sama kłódka otwarta (pałąk wyżej o 12 px) – odblokowanie druku zlecenia; pixel art ×3, tokeny palety, obrys ink."
-    },
-    {
-      "id": "level_folder",
-      "file": "assets/ui/level_select/level_folder.png",
-      "size": [
-        364,
-        412
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_orders.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Otwarta teczka Kręgu (wybór poziomu, krok 1) – bez tekstów i obrazka; margines 12 px na cień.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "level_folder_doc",
-      "file": "assets/ui/level_select/level_folder_doc.png",
-      "size": [
-        178,
-        174
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_orders.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Dokument schowany w otwartej teczce Kręgu – rysowany pod okładką, wysuwa się po wskazaniu teczki; margines 12 px na cień.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "level_folder_sealed",
-      "file": "assets/ui/level_select/level_folder_sealed.png",
-      "size": [
-        364,
-        412
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_orders.py (proceduralnie, 21.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Zaplombowana teczka Kręgu (sznur na krzyż przez środek) – kłódkę i napisy rysuje gra; margines 12 px na cień.",
-      "filter": "linear",
-      "display_scale": 1.0
     },
     {
       "id": "level_order_sheet",
@@ -38817,7 +35429,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_stamp_signs.py game (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "note": "Stempel bez słów, jeden dla wszystkich języków: przedłużenie – klepsydra i strzałki, tusz na ciemne tło; czeka na podpięcie (ReelSkillShiftShow).",
+      "note": "Stempel bez słów, jeden dla wszystkich języków: przedłużenie – klepsydra i strzałki, tusz na ciemne tło; Nadgodziny (ReelSkillShiftShow), godzina dopisana obok.",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -39556,22 +36168,6 @@
       "display_scale": 1.0
     },
     {
-      "id": "credit_hour_quill",
-      "file": "assets/sprites/v3/credit_hour/credit-hour-quill.png",
-      "size": [
-        150,
-        190
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Pióro podpisu; stalówka w (8, 182).",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
       "id": "form_abandon",
       "file": "assets/ui/form/form_abandon.png",
       "size": [
@@ -39684,118 +36280,6 @@
       "display_scale": 2.0
     },
     {
-      "id": "alembic_store_tile",
-      "file": "assets/ui/alembic_store/store_tile.png",
-      "size": [
-        120,
-        156
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_store.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "MAGAZYN wariant A: osobna kamienna tabliczka (nisza na symbol, pole na liczbę)",
-      "filter": "nearest",
-      "display_scale": 1.0
-    },
-    {
-      "id": "alembic_store_lintel",
-      "file": "assets/ui/alembic_store/store_lintel.png",
-      "size": [
-        648,
-        36
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_store.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "MAGAZYN wariant A: listwa z napisem",
-      "filter": "nearest",
-      "display_scale": 1.0
-    },
-    {
-      "id": "alembic_store_shelf",
-      "file": "assets/ui/alembic_store/store_shelf.png",
-      "size": [
-        648,
-        228
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_store.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "MAGAZYN wariant B: regał z pięcioma wnękami i plakietkami",
-      "filter": "nearest",
-      "display_scale": 1.0
-    },
-    {
-      "id": "alembic_store_hang",
-      "file": "assets/ui/alembic_store/store_hang.png",
-      "size": [
-        186,
-        102
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_store.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "MAGAZYN wariant C: tabliczka na łańcuchach",
-      "filter": "nearest",
-      "display_scale": 1.0
-    },
-    {
-      "id": "alembic_store_board",
-      "file": "assets/ui/alembic_store/store_board.png",
-      "size": [
-        186,
-        39
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_store.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "MAGAZYN wariant C: tabliczka z napisem",
-      "filter": "nearest",
-      "display_scale": 1.0
-    },
-    {
-      "id": "alembic_store_link",
-      "file": "assets/ui/alembic_store/store_link.png",
-      "size": [
-        15,
-        24
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_store.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "MAGAZYN wariant C: ogniwo łańcucha",
-      "filter": "nearest",
-      "display_scale": 1.0
-    },
-    {
-      "id": "alembic_still_sill",
-      "file": "assets/ui/alembic_store/still_sill.png",
-      "size": [
-        240,
-        54
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_store.py (proceduralnie, 23.12.2026 – ROBOCZE)",
-      "note": "kamienny próg wnęki naczynia z okienkiem zegara (AlembicTimer, wariant a)",
-      "filter": "nearest",
-      "display_scale": 1.0
-    },
-    {
       "id": "alembic_still_glow",
       "file": "assets/sprites/v3/alembic_room/alembic-still-glow.png",
       "size": [
@@ -39809,22 +36293,6 @@
       "source": "art/v3/gen_alembic_still.py (proceduralnie, 22.12.2026 – ROBOCZE)",
       "note": "poświata małego alembiku (blend ADD), schodki 8 px",
       "filter": "nearest",
-      "display_scale": 1.0
-    },
-    {
-      "id": "form_recipe",
-      "file": "assets/ui/form/form_recipe.png",
-      "size": [
-        376,
-        384
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_still.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "mały druk szans Alembiku (róg ekranu): papier, bordowy pasek, brzegi wyrwane jak level_order_sheet; bez tekstów i cienia",
-      "filter": "linear",
       "display_scale": 1.0
     },
     {
@@ -41590,7 +38058,7 @@
       "source": "art/v3/three/alembic_distill (three.js) → pack.py (23.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Destylacja w Alembiku (AlembicDistillFlow): pole wygranej (alembik): 16 klatek na 45° obrotu w siatce 4×4 (klatka 338×374)."
+      "note": "Destylacja w Alembiku (AlembicDistillFlow): pole kryształu: 16 klatek na 45° obrotu w siatce 4×4 (klatka 338×374)."
     },
     {
       "id": "distill_tape_lose",
@@ -41622,7 +38090,7 @@
       "source": "art/v3/three/alembic_distill (three.js) → pack.py (23.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Destylacja w Alembiku (AlembicDistillFlow): rama okna 3×3 z korytkiem paska szansy; środek bębna w (190, 172)."
+      "note": "Destylacja w Alembiku (AlembicDistillFlow): rama okna z pulpitem dwóch klawiszy w dolnej belce; środek bębna w (190, 172)."
     },
     {
       "id": "distill_pawl",
@@ -41641,27 +38109,11 @@
       "note": "Destylacja w Alembiku (AlembicDistillFlow): zapadka; sworzeń w (52, 20)."
     },
     {
-      "id": "distill_console",
-      "file": "assets/ui/alembic_distill/console.png",
-      "size": [
-        336,
-        136
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/three/alembic_distill (three.js) → pack.py (23.12.2026 – ROBOCZE)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Destylacja w Alembiku (AlembicDistillFlow): wariant B: pulpit pod bębnem."
-    },
-    {
       "id": "distill_key_take",
       "file": "assets/ui/alembic_distill/key_take.png",
       "size": [
-        300,
-        56
+        160,
+        64
       ],
       "scale": 1,
       "frames": 1,
@@ -41670,14 +38122,14 @@
       "source": "art/v3/three/alembic_distill (three.js) → pack.py (23.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Destylacja w Alembiku (AlembicDistillFlow): wariant B: klawisz ODBIERZ."
+      "note": "Destylacja w Alembiku (AlembicDistillKeys): klawisz BIERZ w belce maszyny (160×64 z cieniem)."
     },
     {
       "id": "distill_key_go",
       "file": "assets/ui/alembic_distill/key_go.png",
       "size": [
-        300,
-        56
+        160,
+        64
       ],
       "scale": 1,
       "frames": 1,
@@ -41686,39 +38138,7 @@
       "source": "art/v3/three/alembic_distill (three.js) → pack.py (23.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Destylacja w Alembiku (AlembicDistillFlow): wariant B: klawisz DALEJ."
-    },
-    {
-      "id": "distill_photo_wheel",
-      "file": "assets/ui/alembic_distill/photo_wheel.png",
-      "size": [
-        378,
-        315
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/three/alembic_distill (three.js) → pack.py (23.12.2026 – ROBOCZE)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Destylacja w Alembiku (AlembicDistillFlow): zdjęcie na druk DESTYLUJ DALEJ (komórka 3 px)."
-    },
-    {
-      "id": "distill_sym_win",
-      "file": "assets/ui/alembic_distill/sym_win.png",
-      "size": [
-        48,
-        48
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/three/alembic_distill/gen_symbols.py (23.12.2026 – ROBOCZE)",
-      "display_scale": 3.0,
-      "filter": "nearest",
-      "note": "Destylacja w Alembiku (AlembicDistillFlow): znak pola: alembik (48×48 komórek ×3)."
+      "note": "Destylacja w Alembiku (AlembicDistillKeys): klawisz DESTYLUJ."
     },
     {
       "id": "distill_sym_lose",
@@ -41735,6 +38155,38 @@
       "display_scale": 3.0,
       "filter": "nearest",
       "note": "Destylacja w Alembiku (AlembicDistillFlow): znak pola: krzyż i rozbita kolba (48×48 komórek ×3)."
+    },
+    {
+      "id": "distill_ico_take",
+      "file": "assets/ui/alembic_distill/ico_take.png",
+      "size": [
+        36,
+        24
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/alembic_distill/gen_key_icons.py (24.12.2026 – ROBOCZE)",
+      "display_scale": 2.0,
+      "filter": "nearest",
+      "note": "Destylacja w Alembiku (AlembicDistillKeys): klawisz bierz: dłoń z kryształem (36×24 komórek ×2)."
+    },
+    {
+      "id": "distill_ico_go",
+      "file": "assets/ui/alembic_distill/ico_go.png",
+      "size": [
+        36,
+        24
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/alembic_distill/gen_key_icons.py (24.12.2026 – ROBOCZE)",
+      "display_scale": 2.0,
+      "filter": "nearest",
+      "note": "Destylacja w Alembiku (AlembicDistillKeys): klawisz destyluj: alembik (36×24 komórek ×2)."
     },
     {
       "id": "controller_slam",
@@ -42259,6 +38711,23 @@
       "display_scale": 2.0,
       "filter": "linear",
       "note": "Zmiana bohatera, Rzeźnik – cięcie tasaka: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
+    },
+    {
+      "id": "char_enter_3d_butcher_id",
+      "file": "assets/anim/char_enter_3d/char_enter_3d_butcher_id.png",
+      "size": [
+        480,
+        270
+      ],
+      "scale": 1,
+      "frames": 49,
+      "columns": 7,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "display_scale": 4.0,
+      "filter": "nearest",
+      "note": "Zmiana bohatera, Rzeźnik – cięcie tasaka: numer kawałka starej ilustracji w pikselu – dane, import bezstratny."
     },
     {
       "id": "char_enter_3d_butcher_path",

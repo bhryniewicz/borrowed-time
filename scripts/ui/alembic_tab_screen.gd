@@ -2,7 +2,7 @@
 # malowane tło autora z JEDNĄ kolbą (`alembic_room_bg`), pod nią lada z trzema przegrodami = komory (AlembicSlot: mały
 # alembik – pod kłódką / pusty / z płynem rosnącym jak postęp / gotowy, świecący), w lewym górnym rogu sztandar
 # ScreenBanner, w prawym górnym rząd tabliczek kryształów (AlembicStore). Prawy panel zostaje; warstwa PanelTabs (bez
-# własnej CanvasLayer). Szans warzenia nie pokazuje (autor 24.12.2026); liczbę ma tylko próba destylacji.
+# własnej CanvasLayer). Szans nie pokazuje nigdzie (autor 24.12.2026).
 # Bez przycisków (autor 21.12.2026): klik w zamkniętą przegrodę z ceną otwiera, pusta i warząca nie reagują.
 # Ocalonego wkłada się drukiem losu (SurvivorForms), nie tutaj. Wyjście: ikona zakładki w panelu albo Esc.
 # Kolejność przegród: kocioł 0 – środek, 1 – lewa, 2 – prawa. Czas płynie (D237).
@@ -12,9 +12,8 @@
 # why_disabled, cost, preview).
 # Akcje tylko `GameAPI.decide`. Nic nie liczy.
 # Odświeżanie: zdarzenia EventBus (`TabBits.EVENTS`); co LIVE_S sam postęp warzących się komór.
-# Gotowe naczynie (także zastane przy wejściu) po ASK_S samo wykłada dwa druki ZBIERAM / GRAM DALEJ
-# (AlembicDistillFlow, autor 24.12.2026); klik w nie robi to od razu. Naczynia pytają po kolei. W trakcie destylacji
-# widok naczynia stoi – inaczej zdradziłby wynik przed bębnem.
+# Klik w gotowe naczynie od razu uruchamia maszynę losującą na automacie (AlembicDistillFlow, autor 24.12.2026):
+# kryształ, potem bierz albo destyluj dalej. W tym czasie widok naczynia stoi – inaczej zdradziłby wynik przed bębnem.
 # Ruch: otwarcie komory (AlembicUnlock), wydobycie jak wygrana na automacie (AlembicWinFx – przy samym naczyniu, potem
 # przelot do magazynu); „Ogranicz ruch” – bez nich.
 # API (kontrakt zakładki PanelTabs): `setup(args)` (przed add_child), sygnały `close_requested` (Esc / `close()` –
@@ -33,7 +32,6 @@ const ROMAN: Array[String] = ["I", "II", "III"]
 const SLOT_OF: Array[int] = [1, 0, 2]
 const STORE_M := 24.0  # magazyn: odstęp od prawej krawędzi pola; w pionie stoi na osi sztandaru
 const LIVE_S := 0.25
-const ASK_S := 0.5  # gotowe naczynie widać tyle, zanim wyjadą druki
 const SND_BUBBLE := "alembic_bubble_loop"  # bulgot w tle – cały czas na tym ekranie (głośność, wyciszenie: audio.json)
 
 var _field: Control
@@ -51,7 +49,6 @@ var _dirty := false
 var _unlock: AlembicUnlock = null
 var _flow: AlembicDistillFlow = null
 var _flow_idx := -1
-var _ask_t := 0.0
 var _shake := 0.0
 var _shake_t := 0.0
 
@@ -137,7 +134,6 @@ func _process(delta: float) -> void:
 			for ch: Dictionary in _chambers:
 				if not _held(int(ch["idx"])):
 					_slots[int(ch["idx"])].live(ch)
-	_step_ask(delta)
 	if _shake > 0.0:  # wstrząs: scena całymi pikselami, wygasa
 		_shake_t += delta
 		var a := _shake * exp(-_shake_t * 14.0)
@@ -277,7 +273,7 @@ func _on_chamber(idx: int) -> void:
 					_buy(idx)
 				"ready":
 					if _can_distill(idx):
-						_ask(idx)
+						_distill(idx)
 					else:  # kryształ bez przejścia – nie ma w co grać
 						_collect(idx)
 			return
@@ -297,36 +293,21 @@ func _buy(idx: int) -> void:
 	_dirty = true
 
 
-## Pierwsze gotowe naczynie samo pyta, gdy nic innego nie trwa.
-func _step_ask(delta: float) -> void:
-	var idx := -1
-	if _flow == null and _unlock == null and _wins.is_empty():
-		for ch: Dictionary in _chambers:
-			if idx < 0 and ch["state"] == "ready" and _can_distill(int(ch["idx"])):
-				idx = int(ch["idx"])
-	_ask_t = _ask_t + delta if idx >= 0 else 0.0
-	if _ask_t >= ASK_S:
-		_ask(idx)
-
-
-## Zbieram albo gram dalej (AlembicDistillFlow).
-func _ask(idx: int) -> void:
+## Maszyna losująca (AlembicDistillFlow).
+func _distill(idx: int) -> void:
 	if _flow != null or _wins.has(idx):
 		return
-	_ask_t = 0.0
 	_flow_idx = idx
 	_flow = AlembicDistillFlow.new()
-	_flow.setup(_slots[idx], _store, _field.get_global_rect().end.x)
+	_flow.setup(_slots[idx], _store, _store.keys(), _field.get_global_rect().end.x)
 	add_child(_flow)
 	_flow.emptied.connect(func() -> void:
 		_flow_idx = -1
 		refresh())
-	_flow.finished.connect(func(result: String) -> void:
+	_flow.finished.connect(func(_result: String) -> void:
 		_flow.queue_free()
 		_flow = null
 		_flow_idx = -1
-		if result == "collect":
-			_collect(idx)
 		refresh())
 	_flow.run()
 

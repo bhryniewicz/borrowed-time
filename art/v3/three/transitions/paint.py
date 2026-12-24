@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Malowanie klatek z render.mjs przed pack.py – żeby przejście wyglądało jak ilustracje gry, nie jak render.
 
-python3 paint.py stamp|lift|descents <katalog klatek> <katalog wyników> [numery klatek]
+python3 paint.py stamp|portcullis|descents <katalog klatek> <katalog wyników> [numery klatek]
 
 Trzy obrazy na klatkę: rgb (scena bez ekranu), shade (ile widać ekranu × cień), zone (R: 0 = temat, 1 = otoczenie;
 G: znak firmy; B: płaskie bryły). Wzór: ekrany postaci – ciemne sylwetki o strzępionych brzegach na fioletowej mgle.
@@ -28,6 +28,7 @@ MIST = np.array([74, 60, 88], np.float32)   # poświata mgły za sylwetką (jak 
 # Siła na rodzaj (piksele przy klatce 960): strzępienie brzegów, promień pędzla tematu i otoczenia, mgła, winieta.
 LOOK = {"stamp": {"rag": 2.3, "near": 4.5, "far": 8.0, "mist": 0.62, "glow": 0.75, "vig": 0.5, "anchor": True, "still": [10, 23]},
     "lift": {"rag": 1.0, "near": 2.0, "far": 7.0, "mist": 0.5, "glow": 0.25, "vig": 0.5, "anchor": False, "still": [8]},
+    "portcullis": {"rag": 1.3, "near": 2.6, "far": 7.0, "mist": 0.5, "glow": 0.3, "vig": 0.5, "anchor": False, "still": [7]},
     "descents": {"rag": 1.5, "near": 3.0, "far": 7.0, "mist": 0.4, "glow": 0.2, "vig": 0.4, "anchor": False, "still": []}}
 STEPS = 7.0     # tyle plam jasności między czernią a bielą
 

@@ -2,7 +2,7 @@
 # (ReelBonusDrum). Do 24.12.2026 ogłaszał też Krew, Dusze, Piasek i jackpot – te nagrody pokazuje teraz sam bęben.
 # Kontrakt taśm, zaczepy i oś czasu: art/anim_v3/reels_bonus_src/nagroda/README.md (wpisy `reel_prize_v2_*`).
 # Czas podaje ReelBonusDrum.advance (update), klik przyspiesza do wyjścia; na końcu żeton LECI do zakładki MACHINES
-# (PanelTabs) i błyska w niej.
+# (PanelTabs) i jej ikona podskakuje, błyska i zostaje biała (PanelTabs.announce, 24.12.2026).
 # Warstwy w Piwnicy wokół panelu: „pod” (przyciemnienie, winieta, światło, karta Maszyny, napis) i „nad” (błysk na
 # cały viewport, lot żetonu). „Ogranicz ruch”: bez wbić, wstrząsu, błysku i lotu – karta i napis stoją, zanik.
 # v4 schematu (19.12.2026, autor: „napis jak przy Ostatecznej Próbie – wow, dopingowo; fancy font; światło jak przy
@@ -45,7 +45,6 @@ const TITLE_KEY := "HUD_REEL_PRIZE_TITLE_SCHEMATIC"
 const VIG_STEPS := 6
 const VIG_W := 56.0
 const VIG_A := 0.30
-const POP_S := 0.16
 const LAND_SHAKE := [3.0, 0.12]
 ## Oś czasu pokazu (s, czas animacji): karta z wybuchu (`impacts`), rysowanie tuszem `open` → `loop`, uderzenie napisu
 ## `big_hit`, wyjście w żeton `out`, lot `fly` … `arrive`; przyciemnienie gaśnie od `dim_out_at`.
@@ -127,6 +126,7 @@ var _ids: Dictionary = {}  # klucz → id wpisu
 var _a := 0.0  # s od startu pokazu (czas rzeczywisty)
 var _active := false
 var _skip := false
+var _landed := false
 var _snd: Dictionary = {}
 var _px := SKETCH_PANEL_X
 
@@ -292,6 +292,7 @@ func update(a: float) -> void:
 		_begin()
 	_a = a
 	_sounds()
+	_land()
 	_apply_shake()
 	_update_big(_t())
 	_dim_l.queue_redraw()
@@ -300,8 +301,19 @@ func update(a: float) -> void:
 	_over.queue_redraw()
 
 
+## Żeton wpadł do zakładki MASZYNY – jej ikona reaguje. „Ogranicz ruch” – bez lotu, ikona zapala się po pokazie.
+func _land() -> void:
+	if _landed or Settings.reduce_motion or _t() < float(TL["arrive"]) or not panel.has_method("tabs"):
+		return
+	_landed = true
+	var tabs: PanelTabs = panel.call("tabs")
+	if tabs != null:
+		tabs.announce(&"machines")
+
+
 func _begin() -> void:
 	_active = true
+	_landed = false
 	_skip = false
 	_snd.clear()
 	_px = panel.position.x
@@ -733,24 +745,11 @@ func _screen_rect(ci: CanvasItem = null) -> Rect2:
 func _target() -> Vector2:
 	var tabs: PanelTabs = panel.call("tabs") if panel.has_method("tabs") else null
 	var b: Control = tabs.button(&"machines") if tabs != null else null
-	var g := b.get_global_rect().get_center() if b != null else panel.get_global_rect().get_center()
+	var g := b.get_global_transform() * (b as PanelTabButton).icon_center() if b != null else panel.get_global_rect().get_center()
 	return _fly.get_global_transform().affine_inverse() * g
 
 
-## Prostokąt celu (obwódka przy lądowaniu) – tylko zakładka MACHINES; inaczej pusty.
-func _target_rect() -> Rect2:
-	if not panel.has_method("tabs"):
-		return Rect2()
-	var tabs: PanelTabs = panel.call("tabs")
-	var b: Control = tabs.button(&"machines") if tabs != null else null
-	if b == null:
-		return Rect2()
-	var inv := _fly.get_global_transform().affine_inverse()
-	var r := b.get_global_rect()
-	return Rect2(inv * r.position, r.size)
-
-
-## Żeton (taśma `fly`, pętla) po krzywej z miejsca karty do celu w panelu, potem `arrive` w celu + obwódka zakładki.
+## Żeton (taśma `fly`, pętla) po krzywej z miejsca karty do celu w panelu, potem `arrive` w celu.
 func _draw_fly() -> void:
 	if not _active or Settings.reduce_motion or not _ids.has("fly"):
 		return
@@ -771,7 +770,3 @@ func _draw_fly() -> void:
 	var tex := _frames.frame(_id("arrive"), t - ar, false, true)
 	if tex != null:
 		ReelBonusFrames.draw(_fly, _id("arrive"), tex, to)
-	var p := (t - ar) / POP_S
-	var tr_rect := _target_rect()
-	if p < 1.0 and tr_rect.size != Vector2.ZERO:
-		_fly.draw_rect(tr_rect.grow(4.0 + 6.0 * p), Color(Pal.BONE, 1.0 - p), false, 4.0)

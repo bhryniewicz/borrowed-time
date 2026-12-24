@@ -3,16 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3h5xgt3ww1w3"
-path.s3tc="res://.godot/imported/char_enter_3d_penitent.webp-168bc7e9be9b7d99da9466717cf218ba.s3tc.ctex"
-metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
-}
+valid=false
 
 [deps]
 
 source_file="res://assets/anim/char_enter_3d/char_enter_3d_penitent.webp"
-dest_files=["res://.godot/imported/char_enter_3d_penitent.webp-168bc7e9be9b7d99da9466717cf218ba.s3tc.ctex"]
 
 [params]
 

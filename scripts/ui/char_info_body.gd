@@ -2,9 +2,11 @@
 # bordowy pasek z oznaczeniem `AKTA OSOBOWE P-0<kolejność postaci>`, pismo maszynowe (DocFont) w stopniach druku
 # poziomu. Treść: moc klasy z liczbą ładunków, zalety i wady liczbami, cecha postaci albo notka.
 # Układ rubryk (`layout`, warianty do wyboru autora 22.12.2026; papier `form_worker_<n>`, art/v3/gen_char_forms.py):
-#   1 – MOC KLASY i ŁADUNKI w jednej linii, nazwa i opis mocy, dwie kolumny zalety | wady, notka;
+#   1 – MOC KLASY i ŁADUNKI w jednej linii, nazwa i opis mocy, pod linią notka; zalet i wad karta nie pokazuje
+#       (autor 24.12.2026, na razie – układy 1, 4, 5; efekty postaci działają dalej);
 #   2 – karta personalna: wiersze z etykietą po lewej (stanowisko, moc, ładunki, zalety, wady, uwagi);
-#   3 – ładunki dużą liczbą w ramce przy pasku, moc jako wyróżniony akapit, cechy listą ze znakiem ✓ / ✗.
+#   3 – ładunki dużą liczbą w ramce przy pasku, moc jako wyróżniony akapit, cechy listą ze znakiem ✓ / ✗;
+#   4 / 5 – makiety typografii 24.12.2026 „porządek” / „przebudowa” (CharInfoDrafts), gra pokazuje 1.
 # Karta = kartka (`page`: papier i treść) w stałym węźle – CharEnterPanel przekłada
 # kartki jak w aktach. Liczby z PUNCH (ładunki, zalety, wady) dobijają się po położeniu kartki.
 # Tylko formatowanie snapshotu – nic nie liczy.
@@ -12,7 +14,7 @@ class_name CharInfoBody
 extends RefCounted
 
 const W := 600.0
-const HEIGHTS := {1: 620.0, 2: 692.0, 3: 610.0}  # wysokości plików papieru
+const HEIGHTS := {1: 620.0, 2: 692.0, 3: 610.0, 4: 620.0, 5: 620.0}  # wysokości plików papieru
 const PAPER_PREFIX := "form_worker_"
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
@@ -24,6 +26,8 @@ const TITLE_PX := 50
 const VALUE_PX := 58
 const NOTE_PX := 26
 const TEXT_PX := 23
+const BIG_PX := 28  # opis mocy w układzie 1
+const BIG_LEAD := 7  # interlinia większego pisma
 const MIN_PX := 18
 const LINE := 26.0  # wiersz opisu
 const TRAIT_HEAD := Rect2(0, -10, 0, 34)  # nagłówek cechy względem początku notki
@@ -101,6 +105,10 @@ static func fill(body: Control, c: Dictionary) -> void:
 			_personal(body, c)
 		3:
 			_ledger(body, c)
+		4:
+			CharInfoDrafts.tidy(body, c)
+		5:
+			CharInfoDrafts.rebuilt(body, c)
 		_:
 			_columns(body, c)
 
@@ -158,15 +166,15 @@ static func _punch(l: Label) -> void:
 	l.set_meta(PUNCH, true)
 
 
-static func _body_text(n: Control, t: String, col: Color, r: Rect2) -> Label:
-	return _place(n, _doc(t, col, r.size.x), r, HORIZONTAL_ALIGNMENT_LEFT, VERTICAL_ALIGNMENT_TOP)
+static func _body_text(n: Control, t: String, col: Color, r: Rect2, px := TEXT_PX) -> Label:
+	return _place(n, _doc(t, col, r.size.x, px), r, HORIZONTAL_ALIGNMENT_LEFT, VERTICAL_ALIGNMENT_TOP)
 
 
 ## Zdanie krojem opisu druku poziomu.
-static func _doc(t: String, col: Color, w: float) -> Label:
+static func _doc(t: String, col: Color, w: float, px := TEXT_PX) -> Label:
 	var l := text(t, col, w)
-	DocFont.apply(l, TEXT_PX)
-	l.add_theme_constant_override(&"line_spacing", LevelOrderForm.TEXT_LEAD)
+	DocFont.apply(l, px)
+	l.add_theme_constant_override(&"line_spacing", LevelOrderForm.TEXT_LEAD if px == TEXT_PX else BIG_LEAD)
 	CharBits.text_shadow(l, Color(Pal.INK, 0.0), 0)
 	return l
 
@@ -253,48 +261,34 @@ static func _mod_text(n: Control, m: Dictionary, at: Vector2, w: float, mid_h :=
 
 
 ## Dół karty: cecha postaci (`trait_name_key` / `trait_key` – np. Gorąca seria Hazardzisty), a bez cechy – notka.
-static func _tail(body: Control, c: Dictionary, r: Rect2) -> void:
+static func _tail(body: Control, c: Dictionary, r: Rect2, px := TEXT_PX) -> void:
 	var n := _row(body)
 	if str(c.get("trait_key", "")) == "":
-		_body_text(n, _note(c), Pal.SCAB_DEEP, r)
+		_body_text(n, _note(c), Pal.SCAB_DEEP, r, px)
 		return
 	n.name = "Trait"
 	_ink(n, CharBits.tr_key(str(c["trait_name_key"])), NOTE_PX, _head_color(), Rect2(r.position + TRAIT_HEAD.position,
 		Vector2(r.size.x, TRAIT_HEAD.size.y)), true)
 	_body_text(n, CharBits.tr_key(str(c["trait_key"]), c.get("trait_args", {})), Pal.SCAB_DEEP,
-		Rect2(r.position + Vector2(0, TRAIT_HEAD.end.y), r.size))
+		Rect2(r.position + Vector2(0, TRAIT_HEAD.end.y), r.size), px)
 
 
-# --- układ 1: moc i ładunki w linii, dwie kolumny ---
+# --- układ 1: moc i ładunki w linii, opis, notka ---
 
 static func _columns(body: Control, c: Dictionary) -> void:
 	var w := X_END - X
 	var top := _row(body)
-	_ink(top, body.tr("UI_CS_CLASS_POWER"), NOTE_PX, _head_color(), Rect2(X, 64, 250, 40), true)
-	var num := _ink(top, _charges(c), VALUE_PX, _charges_color(c), Rect2(X_END - 90, 62, 90, 52), true,
+	_ink(top, body.tr("UI_CS_CLASS_POWER"), NOTE_PX, _head_color(), Rect2(X, 76, 250, 40), true)
+	var num := _ink(top, _charges(c), VALUE_PX, _charges_color(c), Rect2(X_END - 90, 74, 90, 52), true,
 		HORIZONTAL_ALIGNMENT_RIGHT)
 	_punch(num)
 	var num_w := DocFont.BOLD.get_string_size(num.text, HORIZONTAL_ALIGNMENT_LEFT, -1, VALUE_PX).x
-	_ink(top, body.tr("UI_CS_CHARGES"), NOTE_PX, _head_color(), Rect2(X + 250, 64, w - 250 - num_w - 14, 40), true,
+	_ink(top, body.tr("UI_CS_CHARGES"), NOTE_PX, _head_color(), Rect2(X + 250, 76, w - 250 - num_w - 14, 40), true,
 		HORIZONTAL_ALIGNMENT_RIGHT)
 	var power := _row(body)
-	_ink(power, _power_name(c), TITLE_PX, Pal.INK, Rect2(X, 114, w, 58))
-	_body_text(power, _power_desc(c), Pal.SCAB_DEEP, Rect2(X, 174, w, LINE * 3))
-	var mods := _row(body)
-	var x := X
-	for kind: String in ["boon", "bane"]:
-		var cw := 250.0
-		_ink(mods, body.tr("UI_CS_%sS" % kind.to_upper()), NOTE_PX, _head_color(), Rect2(x, 269, cw, 34), true)
-		var m := _mod(c, kind)
-		if m.is_empty():
-			_ink(mods, body.tr("UI_CS_NONE"), NOTE_PX, Pal.SCAB_DEEP, Rect2(x, 312, cw, 48))
-		elif str(m["val"]) == "":
-			_body_text(mods, str(m["lbl"]), Pal.INK, Rect2(x, 316, cw, LINE * 4))
-		else:
-			_punch(_ink(mods, str(m["val"]), VALUE_PX, _mod_color(kind), Rect2(x, 313, cw, 52), true))
-			_mod_text(mods, m, Vector2(x, 370), cw)
-		x = 320.0
-	_tail(body, c, Rect2(X, 454, w, LINE * 5))
+	_ink(power, _power_name(c), VALUE_PX, Pal.INK, Rect2(X, 134, w, 64))
+	_body_text(power, _power_desc(c), Pal.SCAB_DEEP, Rect2(X, 210, w, 140), BIG_PX)
+	_tail(body, c, Rect2(X, 386, w, 150), BIG_PX - 2)
 
 
 # --- układ 2: karta personalna ---

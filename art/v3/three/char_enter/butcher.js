@@ -12,7 +12,7 @@ const LEN = 12.5;
 export async function make() {
   const R = rig({ exposure: 1.05, keyInt: 3.4, domeInt: 1.6, keyPos: [-6, 10, 14], behind: -5, shine: 0 }), { scene, state } = R, r = rng(6);
   const { std } = surfaces();
-  scene.environment = envFrom(R.renderer, 0x070609, [[0xbdb2cc, 3.6, [-9, 11, 9], 9, 4], [0x6b5a8c, 3, [13, 4, 7], 5, 9],
+  scene.environment = envFrom(R.renderer, 0x070609, [[0xbdb2cc, 4.6, [-9, 11, 9], 9, 4], [0x6b5a8c, 3, [13, 4, 7], 5, 9],
     [PAL.blood, 3, [4, -12, 7], 12, 5]]);
   scene.environmentIntensity = 0.85;
   const S = 512, a = fbm(S, 5, 5, 6), b = fbm(S, 15, 14, 5);
@@ -40,7 +40,7 @@ export async function make() {
 
   // --- tasak: szeroka klinga ze szlifem i otworem, trzonek z nitami; ostrze = oś x (z tyłu na przód ruchu)
   const cl = new THREE.Group(); scene.add(cl);
-  const steel = std([0.25, 0.24, 0.285], 0.22, { rust: 0.4, rustCol: [0.23, 0.06, 0.065], bumpScale: 3.5, metalness: 0.55 });
+  const steel = std([0.33, 0.31, 0.375], 0.22, { rust: 0.22, rustCol: [0.23, 0.06, 0.065], bumpScale: 3.5, metalness: 0.55 });
   const edge = std([0.4, 0.38, 0.43], 0.5, { rust: 0.05, bumpScale: 1.5, metalness: 0.6 });
   const wood = std([0.13, 0.085, 0.09], [0.6, 0.15], { rust: 0, metalness: 0.05, bumpScale: 7 });
   const sh = new THREE.Shape(); sh.moveTo(-3.1, 0.42); sh.quadraticCurveTo(0, 0.24, 3.0, 0.42); sh.lineTo(3.25, 3.35);
@@ -86,7 +86,7 @@ export async function make() {
     const s = front(f), k = span(f, CUT0 - 6, HIT + 7), adv = lerp(-LEN * 1.75, LEN * 1.95, k);
     // tasak: przechylony tak, by było widać klingę; w cięciu wbity w płaszczyznę
     cl.position.copy(C).addScaledVector(D, adv).addScaledVector(N, 0.94).setZ(-0.75 + Math.abs(adv / LEN) ** 2.4 * 1.2);
-    shine.position.copy(cl.position).add(V(3.5, -3.5, 5)); shine.intensity = f < HIT + 8 ? 48 : 0;
+    shine.position.copy(cl.position).add(V(3.5, -3.5, 5)); shine.intensity = f < HIT + 8 ? 78 : 0;
     const x = D.clone(), y = V(0, 0, 1).multiplyScalar(0.62).addScaledVector(N, -0.78).normalize(), z = x.clone().cross(y);
     cl.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); cl.rotateZ(0.16 - 0.1 * k);
     cl.visible = f < HIT + 8; cl.scale.setScalar(1.12); smear.visible = s > -6;

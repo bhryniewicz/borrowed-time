@@ -1,12 +1,13 @@
 # ReelSkillShiftShow – „Nadgodziny” (PROPOZYCJA, 24.12.2026), 5 s, zimno i urzędowo: listwa światła odbija kartę przez
 # całe pole gry, zapalają się pasy jarzeniówek, syrena zmiany, spod stropu zjeżdżają trzy lampy alarmowe i omiatają
-# salę, Maszyny drżą w poświacie i pracują SPEED razy szybciej (tylko animacja `work` / `idle`), na końcu pada stempel
-# godziny. Dźwięk: `skill_overtime_charge`, `_cast`, `_siren`, `_stamp`.
+# salę, Maszyny drżą w poświacie i pracują SPEED razy szybciej (tylko animacja `work` / `idle`), na końcu pada
+# stempel przedłużenia (bez słów: klepsydra i strzałki), obok dopisek z godziną.
+# Dźwięk: `skill_overtime_charge`, `_cast`, `_siren`, `_stamp`.
 extends ReelSkillShow
 
 const LIGHT := preload("res://shaders/skill_shift_light.gdshader")
 const MACHINE := preload("res://shaders/skill_shift_machine.gdshader")
-const STAMP := preload("res://shaders/skill_shift_stamp.gdshader")
+const STAMP := &"stamp_extended"
 const SPEED := 3.5
 const LAMP := &"skill_shift_lamp"
 const LAMP_AT: Array[float] = [0.17, 0.52, 0.86]  # w szerokości pola gry
@@ -17,9 +18,10 @@ const STAMP_AT := 2.10  # s części na mapie
 const STAMP_IN := 0.10
 const STAMP_Y := 735.0
 const STAMP_ROT := -0.085
-const STAMP_HOUR := "25:00"
-const HOUR_PX := 160
-const LINE_PX := 40
+const STAMP_PX := Vector2(600, 296)
+const STAMP_HOUR := "25:00"  # dopisek obok odcisku – jak „×2” na aneksie premii (SummaryGambleAnnex)
+const HOUR_PX := 84
+const HOUR_GAP := 26.0
 
 var _spin: Array[float] = [0.0, 2.1, 4.4]
 var _played := {}
@@ -55,7 +57,7 @@ func build() -> void:
 	_glow = fx.add_layer(_draw_glow, add)
 	_body = fx.add_layer(_draw_body, fx.mat(MACHINE, cols))
 	_hang = fx.add_layer(_draw_lamps, null)
-	_ink = fx.add_layer(_draw_stamp, fx.mat(STAMP, {&"wear": 0.31}), true)
+	_ink = fx.add_layer(_draw_stamp, null, true)
 	for c: Control in [_glow, _body, _hang]:
 		c.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
@@ -167,23 +169,20 @@ func _draw_body() -> void:
 		draw_machine(_body, list[i], jit, Color(0.4 if fx.still() else fposmod(t, 1.0), 0, 0, a))
 
 
+## Odcisk i – od chwili uderzenia – dopisek obok. „Ogranicz ruch”: oba od razu, bez uderzenia.
 func _draw_stamp() -> void:
-	var u := fx.map_time() - STAMP_AT
-	if fx.still() or u < 0.0:
+	var u := STAMP_IN if fx.still() else fx.map_time() - STAMP_AT
+	if u < 0.0:
 		return
-	var font := K.font()
-	var line := fx.tr("UI_SKILL_OVERTIME_STAMP")
-	var hs := font.get_string_size(STAMP_HOUR, HORIZONTAL_ALIGNMENT_LEFT, -1, HOUR_PX)
-	var ls := font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, LINE_PX)
-	var box := Vector2(maxf(hs.x, ls.x) + 84.0, 262.0)
 	var k := lerpf(2.3, 1.0, K.in_cubic(u / STAMP_IN))
 	var a := clampf(u / 0.05, 0.0, 1.0) * fx.fade()
-	var col := Color(Pal.BONE, a)
+	var r := Rect2(-STAMP_PX * 0.5, STAMP_PX)
 	_ink.draw_set_transform(Vector2(fx.field_w() * 0.5, STAMP_Y + fx.top_y()), STAMP_ROT, Vector2(k, k))
-	var r := Rect2(-box * 0.5, box)
-	_ink.draw_rect(r.grow(16.0), Color(Pal.VOID_DEEP, 0.55 * a))
-	_ink.draw_rect(r, col, false, 12.0)
-	_ink.draw_rect(r.grow(-16.0), col, false, 4.0)
-	_ink.draw_string(font, Vector2(-hs.x * 0.5, 40.0), STAMP_HOUR, HORIZONTAL_ALIGNMENT_LEFT, -1, HOUR_PX, col)
-	_ink.draw_string(font, Vector2(-ls.x * 0.5, 92.0), line, HORIZONTAL_ALIGNMENT_LEFT, -1, LINE_PX, col)
+	_ink.draw_rect(r, Color(Pal.VOID_DEEP, 0.55 * a))
+	_ink.draw_texture_rect(UiAssets.texture(STAMP, Vector2i(960, 474)), r, false, Color(1, 1, 1, a))
+	if u >= STAMP_IN:
+		var font := DocFont.BOLD
+		var at := Vector2(r.end.x + HOUR_GAP, HOUR_PX * 0.35)
+		_ink.draw_string_outline(font, at, STAMP_HOUR, HORIZONTAL_ALIGNMENT_LEFT, -1, HOUR_PX, 14, Color(Pal.VOID_DEEP, a))
+		_ink.draw_string(font, at, STAMP_HOUR, HORIZONTAL_ALIGNMENT_LEFT, -1, HOUR_PX, Color(Pal.ALARM, a))
 	_ink.draw_set_transform(Vector2.ZERO)

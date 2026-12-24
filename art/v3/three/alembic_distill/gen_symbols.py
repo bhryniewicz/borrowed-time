@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Znaki bębna destylacji: `sym_win` (alembik) i `sym_lose` (krzyż z rozbitą kolbą i dymem).
+"""Znak X bębna destylacji: `sym_lose` (krzyż z rozbitą kolbą i dymem).
 
 Siatka 48×48 komórek (na ekranie komórka 3 px), tylko tokeny palety, obrys `void`, światło z lewej góry.
-Użycie: python3 gen_symbols.py  →  assets/ui/alembic_distill/sym_*.png (1 px = 1 komórka), potem godot --import.
+Użycie: python3 gen_symbols.py  →  assets/ui/alembic_distill/sym_lose.png (1 px = 1 komórka), potem godot --import.
 """
 import json
 from pathlib import Path
@@ -54,66 +54,6 @@ def bar(x0, y0, x1, y1, w):
     return (u > 0) & (u < ln) & (np.abs(v) < w / 2), v / (w / 2), u / ln
 
 
-def pipe_mask(w):
-    """Rura: łuk z szyi w prawo i w dół do odbieralnika."""
-    cx, cy, r = 27, 19, 11.0
-    d = np.hypot(X - cx, Y - cy)
-    arc = (np.abs(d - r) < w / 2) & (Y < cy) & (X > cx - 1)
-    down = (np.abs(X - (cx + r)) < w / 2) & (Y >= cy) & (Y < 28)
-    into = box(18, cy - r - w / 2, cx, cy - r + w / 2)
-    return arc | down | into, d - r
-
-
-def win():
-    a = Art()
-    # palenisko: ruszt i nogi
-    a.put(box(3, 42, 45, 46), "ash-light")
-    a.put(box(3, 42, 45, 43), "flesh-dark")
-    a.put(box(3, 45, 45, 46), "panel")
-    for x in (5, 38):
-        a.put(box(x, 46, x + 5, 47), "panel")
-    # rura
-    m, v = pipe_mask(5)
-    a.put(m, "flesh-dark")
-    m2, _ = pipe_mask(3)
-    a.put(m2, "grace")
-    a.put(m & (v > 1.4) & (Y < 19) & (X > 27), "bone-shade")
-    a.put(m & (X > 39.5) & (Y >= 19), "scab")
-    # szyja z kołnierzem
-    a.put(box(12, 4, 22, 24), "flesh-dark")
-    a.put(box(13, 4, 21, 24), "grace-dark")
-    a.put(box(14, 6, 16, 22), "bone")
-    a.put(box(10, 1, 24, 5), "ash-light")
-    a.put(box(10, 1, 24, 2), "flesh")
-    a.put(box(10, 1, 13, 5), "flesh")
-    # bańka
-    a.put(circ(17, 31, 13.9), "flesh-dark")
-    a.put(circ(17, 31, 12.2), "void")
-    liq = circ(17, 31, 11.6)
-    a.put(liq & (Y > 23), "grace")
-    a.put(liq & (Y > 23) & ~circ(14.5, 28.5, 12.2), "grace-dark")
-    a.put(liq & (Y > 23) & (Y < 25), "bone-shade")
-    a.put(liq & (Y > 24) & (Y < 25) & (X > 12) & (X < 22), "bone")
-    shine = circ(17, 31, 10) & ~circ(19.2, 32.4, 10.2) & (Y > 25.5) & (Y < 36)
-    a.put(shine, "bone")
-    for x, y in ((20, 29), (14, 33), (23, 34), (18, 37), (21, 25)):
-        a.put(box(x, y, x + 2, y + 2), "bone-shade")
-    a.put(box(20, 29, 21, 30) | box(23, 34, 24, 35), "bone")
-    # odbieralnik
-    a.put(box(34, 26, 42, 29), "ash-light")
-    a.put(box(34, 26, 42, 27), "flesh")
-    a.put(circ(38, 35, 6.9), "flesh-dark")
-    a.put(circ(38, 35, 5.4), "grace")
-    a.put(circ(38, 35, 5.4) & ~circ(36.6, 33.6, 5.6), "grace-dark")
-    a.put(box(34, 32, 35, 36) | box(35, 31, 36, 33), "bone")
-    # błysk wygranej
-    for x, y in ((29, 24), (45, 20)):
-        a.put(box(x - 1, y - 2, x, y + 3) | box(x - 3, y, x + 2, y + 1), "bone")
-    a.outline()
-    a.outline()
-    return a
-
-
 def lose():
     a = Art()
     rng = np.random.default_rng(4)
@@ -158,5 +98,4 @@ def lose():
 
 
 if __name__ == "__main__":
-    win().save("sym_win")
     lose().save("sym_lose")

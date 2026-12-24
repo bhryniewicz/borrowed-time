@@ -20,6 +20,10 @@
 # GameAPI.decide – nie rusza Hourglass.
 # 18.12.2026 (autor: „nie mamy aktywnego taba”): przycisk otwartej zakładki w stanie AKTYWNYM (wygląd: PanelTabButton
 # `active` / `style`), pozostałe przygaszone (`dimmed`); klik w aktywną zakładkę ją zamyka (wcześniej nic nie robił).
+# 24.12.2026 (autor): sygnał „coś tu czeka” = tylko ikona (`fresh`, TabSignal): ALEMBIK – gotowe naczynie, MASZYNY –
+# nieobejrzany schemat (`Run.schematics.new_ids`), SKLEP – towar, którego nie było przy ostatniej wizycie (nowe
+# piętro, odnowiony kryształ). Otwarcie zakładki gasi: „widziane” naczynia i towary pamięta UI (`_seen_*`, do końca
+# życia albo programu – w zapisie ich nie ma).
 # Panel z przyciskami zostaje widoczny obok każdej otwartej zakładki (ekran zakładki kończy się na krawędzi ramy).
 class_name PanelTabs
 extends Control
@@ -40,6 +44,8 @@ const SCREENS := {
 	&"alembic": "res://scenes/screens/alembic_tab/alembic_tab_screen.tscn",
 }
 const LAYER := 2
+## towar bez sztuk na sprzedaż – nie liczy się jako nowy
+const SOLD: Array[StringName] = [CounterSystem.WHY_SOLD_OUT, CounterSystem.WHY_LIMIT]
 ## Stan przycisków zależy też od czasu – rzadki zegar obok zdarzeń EventBus.
 const RARE_S := 1.0
 ## otwarta zakładka-ekran (&"" – żadna)
@@ -47,6 +53,11 @@ var open_tab: StringName = &""
 
 ## żywe instancje – odczyt `is_open()`
 static var _live: Array[PanelTabs] = []
+## widziane w tym życiu (statyczne – panel bywa budowany od nowa): towary na półce, gotowe naczynia; `_seen_life` –
+## instancja Lady (nowa w każdym życiu)
+static var _seen_shop: Dictionary = {}
+static var _seen_ready: Dictionary = {}
+static var _seen_life := 0
 
 var _buttons: Dictionary = {}
 var _layer: CanvasLayer
@@ -170,6 +181,7 @@ func close() -> void:
 
 func _free_screen() -> void:
 	if _screen != null:
+		_new_in(open_tab)  # stan z chwili wyjścia = widziany
 		if is_instance_valid(_screen) and not _screen.is_queued_for_deletion():
 			_screen.queue_free()
 		_screen = null
@@ -208,8 +220,15 @@ func _check_block() -> void:
 		close()
 
 
-## Stan przycisków: nieaktywny, dopóki scena zakładki nie istnieje albo `blocked()`; MACHINES – bez
-## znacznika (22.12.2026), tylko światło przy nowym schemacie; ALEMBIC – komora gotowa do zebrania.
+## Schemat doleciał do zakładki MASZYNY (ReelBonusPrize) – ikona podskakuje i zaczyna świecić.
+func announce(id: StringName) -> void:
+	var b := button(id)
+	if b != null:
+		b.announce()
+
+
+## Stan przycisków: nieaktywny, dopóki scena zakładki nie istnieje albo `blocked()`; `fresh` – świecąca ikona,
+## `marked` (ALEMBIK) – ikona z płynem, dopóki naczynie czeka na odbiór.
 func refresh() -> void:
 	if _screen != null and _was_secret and not ReelNearMiss.secret:  # koniec pokazu – czekający wybór ma pierwszeństwo
 		_check_block.call_deferred()
@@ -223,14 +242,19 @@ func refresh() -> void:
 		match t[0]:
 			&"machines":
 				b.disabled = block or not ResourceLoader.exists(SCREENS[&"machines"])
-				# nowy (nieobejrzany) schemat – białe światło w łuku (tylko odczyt stanu)
+				# nieobejrzany schemat – dopiero po pokazie, chyba że wcześniej doleciał (`announce`)
 				if not ReelNearMiss.secret and not Hourglass.anim_running(Hourglass.PAUSE_REELS_BONUS_ANIM):
-					b.fresh = alive and Run.schematics != null and not Run.schematics.new_ids.is_empty()
+					var got := alive and Run.schematics != null and not Run.schematics.new_ids.is_empty()
+					if got and not b.fresh and not b.active:
+						b.announce()
+					b.fresh = got
 			&"alembic":  # znacznik = komora gotowa do zebrania
 				b.disabled = block or not ResourceLoader.exists(SCREENS[&"alembic"])
 				b.marked = alive and _any_enabled(&"alembic_collect")
+				b.fresh = alive and _new_in(&"alembic")
 			_:
 				b.disabled = block or not ResourceLoader.exists(SCREENS.get(t[0], ""))
+				b.fresh = alive and _new_in(t[0])
 		b.tooltip_text = ""  # bez podpowiedzi (autor 19.12.2026: gracz ma wiedzieć sam)
 		b.active = open_tab == t[0] and _screen != null
 		b.dimmed = open_tab != &"" and not b.active
@@ -240,4 +264,35 @@ func _any_enabled(action: StringName) -> bool:
 	for a: Dictionary in GameAPI.available_actions():
 		if StringName(str(a.get("id", ""))) == action and bool(a.get("enabled", false)):
 			return true
+	return false
+
+
+## Czy w SKLEPIE / ALEMBIKU jest coś, czego gracz nie widział; przy otwartej zakładce wszystko staje się widziane.
+func _new_in(id: StringName) -> bool:
+	if Run.counter == null or Run.survivors == null:
+		return false
+	if _seen_life != Run.counter.get_instance_id():
+		_seen_life = Run.counter.get_instance_id()
+		_seen_shop = {}
+		_seen_ready = {}
+	match id:
+		&"shop":
+			var stock := {}
+			for item in Run.counter.shelf:
+				if not SOLD.has(StringName(Run.counter.can_buy(item, {}, false)["why"])):
+					stock[item] = true
+			if open_tab == id:
+				_seen_shop = stock
+			return not _seen_shop.has_all(stock.keys())
+		&"alembic":
+			var ready := {}
+			for i in Run.survivors.cauldrons.size():
+				if Run.survivors.cauldrons[i].ready:
+					ready[i] = true
+			for i: int in _seen_ready.keys():
+				if not ready.has(i):  # odebrane – następne gotowe w tym naczyniu znów zaświeci
+					_seen_ready.erase(i)
+			if open_tab == id:
+				_seen_ready = ready
+			return not _seen_ready.has_all(ready.keys())
 	return false

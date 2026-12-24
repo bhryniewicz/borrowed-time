@@ -17,5 +17,6 @@ for k in housing_a housing_b pawl; do node render.mjs $k --out=/tmp/raw; done
 python3 pack.py /tmp/raw && godot --headless --import      # w .import taśm, housing_a i pawl: mipmaps/generate=true
 ```
 
-Symboli i napisów nie ma w renderze – shader kładzie je na polach, więc zmiana nagród nie wymaga renderowania.
+Symboli nie ma w renderze (`art/v3/gen_drum_symbols.py`, zestawy A/B: `ReelBonusDrum.SYMBOL_SET`; bez liczb i napisów) –
+shader kładzie je na polach, więc zmiana nagród nie wymaga renderowania.
 Obrót jest płynny przy 16 klatkach, bo shader śledzi punkt ścianki między sąsiednimi klatkami.

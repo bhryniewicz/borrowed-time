@@ -31,10 +31,12 @@
 # 20.12.2026 (nowy schemat): `fresh` – w zakładce czeka coś nowego (MASZYNY: zdobyty, nieobejrzany schemat) – to
 # samo światło z góry w łuku, ale BIAŁO-KOŚCIANE (barwy promienia Próby, MachineSummonFx.colors_for(&"trial")),
 # słabsze i z wyraźniejszym oddechem – inne niż czerwone światło AKTYWNEJ zakładki (aktywna ma pierwszeństwo).
+# 24.12.2026 (autor: „te tła na tabach wypadają”): `fresh` świeci wyłącznie IKONĄ (TabSignal), dla wszystkich trzech
+# zakładek, każda w swoim kolorze; światło w łuku (shader tab_light) usunięte.
 # 23.12.2026 (autor: „aktywna zakładka nie wygląda dobrze”): zamiast czerwonej kolumny światła stan AKTYWNY z grafiki
 # w kształcie wnęki (art/v3/gen_panel_tab_active.py), 3 warianty – statyczne `style`: 1 = wnęka wciśnięta i żar od
 # parapetu (domyślny), 2 = zapalone oko nad ikoną i linia pod nią, 3 = wysunięty jaśniejszy kamień. Pozostałe
-# zakładki (`dimmed`): wnęka w cieniu i ikona `_dim`. Światło shaderem zostaje tylko dla `fresh`.
+# zakładki (`dimmed`): wnęka w cieniu i ikona `_dim`.
 # 22.12.2026 (autor: „3 ikony… wszystkie jednokolorowe, ciemnoszare”): ikony 64×72 ×1 z arkuszy generatora
 # (art/v3/gen_panel_tab_mono.py) – szarości palety z ciemnym konturem; `_lit` (najechana / aktywna) rozjaśniona kością.
 # Najechanie: tylko ikona `_lit`, bez unoszenia. Aktywna: wariant 4 `ash` – szara poświata za ikoną,
@@ -59,17 +61,11 @@ const MOVE := 2
 const SHOW_LABEL := false
 ## zakładka, która przy `marked` pokazuje wariant `_ready`
 const READY_TABS: Array[StringName] = [&"alembic"]
-const LIGHT_SHADER := preload("res://shaders/tab_light.gdshader")
-const GLOW_BREATH_S := 2.4
-const GLOW_PAD := 3.0
 ## grafika stanu aktywnego: wariant → przyrostek id, płótno i środek ikony na nim (px pliku), tempo żaru
 const STYLE_ART: Dictionary = {1: "ember", 2: "eye", 3: "slab", 4: "ash"}
 const ART_SIZE := Vector2i(48, 90)
 const ART_ICON := Vector2(24, 56)
 const EMBER_FPS := 5.0
-## światło „nowe” (fresh): jasność, oddech
-const FRESH_POWER := 0.75
-const FRESH_BREATH := 0.35
 
 ## wariant wyglądu aktywnej zakładki (1–4, sonda `--tab-style=`); 4 = bez czerwieni (22.12.2026)
 static var style := 4
@@ -91,12 +87,11 @@ var active := false:
 			active = v
 			_update_glow()
 			queue_redraw()
-## w zakładce czeka coś nowego (białe światło w łuku) – ustawia PanelTabs
+## w zakładce czeka coś nowego (świeci ikona – TabSignal) – ustawia PanelTabs
 var fresh := false:
 	set(v):
 		if fresh != v:
 			fresh = v
-			_update_glow()
 			queue_redraw()
 ## inna zakładka otwarta (wnęka w cieniu, ikona `_dim`)
 var dimmed := false:
@@ -108,8 +103,8 @@ var dimmed := false:
 
 var _label: Label
 var _back: TextureRect  # cień wnęki nieaktywnej zakładki
-var _glow: Control  # stan aktywny / „nowe” – widoczny tylko wtedy
-var _light: ColorRect
+var _glow: Control  # stan aktywny – widoczny tylko wtedy
+var _signal: TabSignal  # ikona, gdy `fresh`
 var _art: TextureRect
 var _atlas: AtlasTexture
 var _t := 0.0
@@ -127,7 +122,7 @@ func _init() -> void:
 	tooltip_text = ""
 	for sig: Signal in [mouse_entered, mouse_exited, button_down, button_up]:
 		sig.connect(_redraw_all)
-	# wszystko za ikoną (show_behind_parent): cień wnęki, a w `Glow` grafika stanu aktywnego i światło „nowe” (shader)
+	# wszystko za ikoną (show_behind_parent): cień wnęki, a w `Glow` grafika stanu aktywnego
 	_back = _art_rect("Recess")
 	_back.show_behind_parent = true
 	_back.visible = false
@@ -143,19 +138,8 @@ func _init() -> void:
 	_atlas.region = Rect2(Vector2.ZERO, ART_SIZE)
 	_art.texture = _atlas
 	_glow.add_child(_art)
-	_light = ColorRect.new()
-	_light.name = "Light"
-	_light.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_light.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	_light.color = Color.WHITE
-	var m := ShaderMaterial.new()
-	m.shader = LIGHT_SHADER
-	var c: Dictionary = MachineSummonFx.colors_for(&"trial")
-	m.set_shader_parameter(&"mantle", c["mantle"])
-	m.set_shader_parameter(&"deep", c["deep"])
-	m.set_shader_parameter(&"breath_s", GLOW_BREATH_S)
-	_light.material = m
-	_glow.add_child(_light)
+	_signal = TabSignal.new()
+	add_child(_signal)
 	set_process(false)
 
 
@@ -178,10 +162,7 @@ func _process(delta: float) -> void:
 		_update_glow()
 		return
 	_t += delta
-	if active:
-		_ember_frame()
-	else:
-		(_light.material as ShaderMaterial).set_shader_parameter(&"t", _t)
+	_ember_frame()
 
 
 ## Klatka żaru; warianty bez taśmy (jedna klatka) stoją.
@@ -190,11 +171,11 @@ func _ember_frame() -> void:
 	_atlas.region.position.x = float((int(_t * EMBER_FPS) % n) * ART_SIZE.x)
 
 
-## Widoczność i geometria grafiki wnęki oraz światła „nowe”; ruch tylko bez „Ogranicz ruch”.
+## Widoczność i geometria grafiki wnęki; ruch tylko bez „Ogranicz ruch”.
 func _update_glow() -> void:
 	if _glow == null or tab == &"":
 		return
-	var on := (active or fresh) and not disabled
+	var on := active and not disabled
 	var still := Settings.reduce_motion
 	var at := (_icon_c if not SHOW_LABEL else arch.get_center()) - ART_ICON * PX
 	_back.visible = dimmed and not disabled
@@ -207,36 +188,28 @@ func _update_glow() -> void:
 		return
 	if still:
 		_t = 0.0
-	_art.visible = active
-	_light.visible = not active
-	if active:
-		_atlas.atlas = UiAssets.texture(StringName("panel_tab_%s_%s" % [tab, STYLE_ART[style]]), ART_SIZE)
-		_art.position = at
-		_ember_frame()
-		return
-	var mode := get_draw_mode()
-	var hover := mode == DRAW_HOVER or mode == DRAW_HOVER_PRESSED
-	var axis := _icon_c.x if not SHOW_LABEL else arch.get_center().x
-	var hw := arch.size.x * 0.5
-	_light.position = Vector2(axis - hw - GLOW_PAD, arch.position.y)
-	_light.size = Vector2((hw + GLOW_PAD) * 2.0, arch.size.y)
-	var m := _light.material as ShaderMaterial
-	m.set_shader_parameter(&"px_size", _light.size)
-	m.set_shader_parameter(&"axis_x", hw + GLOW_PAD)
-	m.set_shader_parameter(&"half_w", hw)
-	m.set_shader_parameter(&"apex_y", 0.0)
-	m.set_shader_parameter(&"spring_y", hw * 2.0 * 0.8660254)  # ostrołuk równoboczny (zmierzony z ramy)
-	m.set_shader_parameter(&"floor_y", arch.size.y - 2.0)
-	m.set_shader_parameter(&"power", FRESH_POWER * (1.3 if hover else 1.0))
-	m.set_shader_parameter(&"breath", 0.0 if still else FRESH_BREATH)
-	if still:
-		m.set_shader_parameter(&"t", 0.0)
+	_atlas.atlas = UiAssets.texture(StringName("panel_tab_%s_%s" % [tab, STYLE_ART[style]]), ART_SIZE)
+	_art.position = at
+	_ember_frame()
+
+
+## Środek ikony (układ przycisku) – cel lotu zdobyczy.
+func icon_center() -> Vector2:
+	return _icon_c if not SHOW_LABEL else arch.get_center()
+
+
+## Zdobycz wpadła do zakładki: ikona podskakuje i od razu zaczyna świecić (także przy chwilowo zablokowanej).
+func announce() -> void:
+	fresh = true
+	_signal.hop()
+	queue_redraw()
 
 
 ## `id` – zakładka (ikona), `key` – klucz napisu, `arch_rect` – łuk w układzie rodzica; przycisk obejmuje łuk
 ## i tabliczkę pod nim.
 func setup(id: StringName, key: String, arch_rect: Rect2) -> void:
 	tab = id
+	_signal.tab = id
 	name = "Tab_%s" % String(id)
 	if not SHOW_LABEL:
 		position = arch_rect.position
@@ -292,7 +265,11 @@ func _draw() -> void:
 	lit = lit or (active and not disabled)
 	_update_glow()  # stan najechania / blokady znany dopiero tutaj
 	# ikona w łuku (środek nieco poniżej środka łuku – szpic u góry), skala całkowita
-	var tex := UiAssets.texture(icon_id(lit or down != 0.0), ICON_SIZE)
+	var sig := (fresh and not active and not disabled) or _signal.hopping()
+	var icon := icon_id(lit or down != 0.0)
+	if sig:  # sygnał świeci tak samo przy innej otwartej (`_dim`) i zablokowanej (`_off`) zakładce
+		icon = StringName(String(icon).trim_suffix("_dim").trim_suffix("_off"))
+	var tex := UiAssets.texture(icon, ICON_SIZE)
 	var isz := tex.get_size() * ICON_PX
 	var cx := arch.get_center().x
 	var cy := arch.get_center().y + ICON_DY
@@ -306,7 +283,11 @@ func _draw() -> void:
 		o.y += MOVE
 	elif active and not disabled and style == 3:  # wysunięty kamień – ikona wyżej
 		o.y -= MOVE
-	draw_texture_rect(tex, Rect2(o, isz), false)
+	if sig:
+		_signal.place(tex, o)
+	else:
+		_signal.visible = false
+		draw_texture_rect(tex, Rect2(o, isz), false)
 	if not SHOW_LABEL:
 		return
 	# tabliczka: cień 4 ink, obrys void 1, ramka ink 2, linia wewn. 1 (panel / flesh-dark), wnętrze void-2

@@ -16,6 +16,9 @@ signal missed(char_id: String)
 
 const SHADER := preload("res://shaders/char_enter_3d.gdshader")
 const PREFIX := "char_enter_3d_"
+## Zestaw taśm: "a" – ostre, "b" – malowane jak stempel wejścia, słabiej (do wyboru autora, 24.12.2026).
+## `_path` i `_id` są wspólne. JEDYNY przełącznik wersji; bez taśmy B gra bierze A.
+const DEFAULT_STYLE := "a"
 const PARTS := {&"sheet": "", &"mask": "_mask", &"path": "_path", &"ids": "_id"}
 ## Klatki na sekundę taśm; 49 klatek = 0,82 s (CharEnterFx.DURATION).
 const FPS := 60.0
@@ -30,6 +33,8 @@ const SHAKE_DIR := {"condemned": Vector2(1.0, 0.35), "butcher": Vector2(0.86, 0.
 const SHAKE_S := 0.26
 ## Nowa ilustracja dojeżdża od tylu ponad 1 do 1:1.
 const PUSH := 0.035
+
+static var style := DEFAULT_STYLE
 
 var _id := ""
 var _t := 0.0
@@ -60,6 +65,14 @@ func _init() -> void:
 
 func _ready() -> void:
 	set_process(active() or not _pending.is_empty())  # Godot sam włącza _process przy wejściu do drzewa
+
+
+## Id części taśmy w manifeście dla wybranej wersji.
+static func part_id(char_id: String, part: StringName) -> StringName:
+	var soft := StringName(PREFIX + char_id + "_b" + String(PARTS[part]))
+	if style == "b" and part in [&"sheet", &"mask"] and UiAssets.has_file(soft):
+		return soft
+	return StringName(PREFIX + char_id + String(PARTS[part]))
 
 
 func active() -> bool:
@@ -219,8 +232,8 @@ func _needed(char_id: String) -> bool:
 func _request(char_id: String) -> void:
 	if _tapes.has(char_id) or not UiAssets.has_file(StringName(PREFIX + char_id)):
 		return
-	for s: String in PARTS.values():
-		var id := StringName(PREFIX + char_id + s)
+	for u: StringName in PARTS:
+		var id := part_id(char_id, u)
 		if UiAssets.has_file(id) and not _pending.has(_path(id)):
 			_pending[_path(id)] = char_id
 			ResourceLoader.load_threaded_request(_path(id))
@@ -241,7 +254,7 @@ func _poll() -> void:
 func _collect(char_id: String) -> void:
 	var tape: Dictionary = {}
 	for u: StringName in PARTS:
-		var id := StringName(PREFIX + char_id + String(PARTS[u]))
+		var id := part_id(char_id, u)
 		if not UiAssets.has_file(id):
 			continue
 		var tex := ResourceLoader.load_threaded_get(_path(id)) as Texture2D  # poza pamięcią UiAssets – ma się zwalniać

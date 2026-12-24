@@ -114,17 +114,16 @@
     "crystal_find_shift_pts": 10,
     "crystal_find_targets": ["quartz", "garnet"],
     "distill": {
-      "_note": "Destylacja dalej w Alembiku (decyzja autora 23–24.12.2026; AlembicDistill, akcja alembic_distill) · ROBOCZE. Gotowe naczynie: zbierasz albo grasz o całość, bez limitu prób; porażka = przepada wszystko. chances: szansa kolejnych prób w tym naczyniu (z zatwierdzonej makiety); po ostatniej wartości każda następna × chance_tail_mult, zaokrąglona do 1 pkt %, nie mniej niż chance_min. steps: co jest „wyżej” – kryształ w naczyniu -> {możliwy następny: waga}; kryształy nie są drabiną rzadkości, więc to tabela przejść, nie poziomy; przejście w ten sam kryształ = +1 sztuka. Następny kryształ losowany z góry (po gotowości i po każdym sukcesie), żeby gracz widział, o co gra.",
+      "_note": "Destylacja dalej w Alembiku (decyzja autora 23–24.12.2026; AlembicDistill, akcja alembic_distill) · ROBOCZE. Gotowe naczynie: zbierasz albo grasz o całość, bez limitu prób; porażka = przepada wszystko. chances: szansa kolejnych prób w tym naczyniu (z zatwierdzonej makiety); po ostatniej wartości każda następna × chance_tail_mult, zaokrąglona do 1 pkt %, nie mniej niż chance_min. weights: przy sukcesie wynik jest losowany spośród WSZYSTKICH kryształów i zastępuje zawartość naczynia (sztuk bez zmian; decyzja autora 24.12.2026 – bez tabeli przejść); wiersz = próba (1., 2., …), po ostatnim wierszu obowiązuje ostatni; kolejność rzadkości jak w alembic_table.json (common), dalsze próby częściej dają cenniejsze. Wynik losowany z góry (po gotowości i po każdym sukcesie), żeby wczytanie zapisu nie dawało nowego rzutu.",
       "chances": [0.5, 0.35, 0.22, 0.12],
       "chance_tail_mult": 0.6,
       "chance_min": 0.01,
-      "steps": {
-        "quartz": {"garnet": 50, "amethyst": 50},
-        "garnet": {"onyx": 100},
-        "amethyst": {"onyx": 100},
-        "onyx": {"opal": 100},
-        "opal": {"opal": 100}
-      }
+      "weights": [
+        {"quartz": 40, "garnet": 22, "amethyst": 22, "onyx": 13, "opal": 3},
+        {"quartz": 32, "garnet": 23, "amethyst": 23, "onyx": 16, "opal": 6},
+        {"quartz": 26, "garnet": 23, "amethyst": 23, "onyx": 18, "opal": 10},
+        {"quartz": 22, "garnet": 22, "amethyst": 22, "onyx": 20, "opal": 14}
+      ]
     }
   },
   "helpers": {

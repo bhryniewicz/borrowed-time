@@ -8,9 +8,9 @@
 # Przy prawej krawędzi, w osi kamieni, mały przycisk startu (ArrowButton).
 # Zmiana postaci (24.12.2026, całość CharEnterFx.DURATION): przejście 3D wchodzącej postaci pod kartą i kamieniami
 # (CharArtStage / CharEnter3D), a karta przekładana jak kartka w aktach (w lewo przy następnej, w prawo przy
-# poprzedniej), na końcu dobijają się liczby (CharEnterPanel), litery imienia wymieniają się na wiszącym sztandarze, światło biegnie po
-# kamieniach. Następny wybór w trakcie nie czeka – zaczyna się od razu. Pierwsze wejście: obraz wyłania się z czerni,
-# kartka, sztandar i kamienie wchodzą tym samym ruchem. „Ogranicz ruch” – przenikanie.
+# poprzedniej), na końcu dobijają się liczby (CharEnterPanel), litery imienia wymieniają się na wiszącym sztandarze,
+# światło biegnie po kamieniach. Następny wybór w trakcie nie czeka – zaczyna się od razu. Pierwsze wejście: obraz
+# wyłania się z czerni, kartka, sztandar i kamienie wchodzą tym samym ruchem. „Ogranicz ruch” – przenikanie.
 # Klawiatura / pad (← → / A D, Enter) zostają. Sygnały
 # `character_previewed` i `confirm_fx_started` to haki na dźwięk.
 # UI tylko czyta snapshot (`characters[]`, `class_power` {effect, max, chance, mult}) i woła

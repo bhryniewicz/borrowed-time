@@ -783,7 +783,6 @@ HUD_REEL_BIGSHOT_AMOUNT_FMT,+{n},+{n}
 HUD_REEL_PRIZE_AMOUNT_FMT,+{n},+{n}
 HUD_REEL_PRIZE_TITLE_SCHEMATIC,SCHEMATIC FOUND!,ZDOBYTO SCHEMAT!
 HUD_LEVER_COST_FMT,Pull the lever · costs {t},Pociągnij wajchę · koszt {t}
-HUD_REEL_DRUM_SCHEMATIC,SCHEMATIC,SCHEMAT
 HUD_REEL_BONUS_BANNER_SMALL,FINAL,OSTATECZNA
 HUD_REEL_BONUS_BANNER_BIG,TRIAL,PRÓBA
 HUD_REEL_BONUS_BANNER_PULL,PULL THE LEVER,CIĄGNIJ WAJCHĘ
@@ -1022,7 +1021,6 @@ UI_SKILL_LABEL,SKILL,UMIEJĘTNOŚĆ
 UI_SKILL_STORM,STORM,BURZA
 UI_SKILL_RAIN,BLOOD RAIN,KRWAWY DESZCZ
 UI_SKILL_OVERTIME,OVERTIME,NADGODZINY
-UI_SKILL_OVERTIME_STAMP,SHIFT EXTENDED,ZMIANA PRZEDŁUŻONA
 UI_CONTROLLER_DOC,INSPECTION REPORT,PROTOKÓŁ KONTROLI
 UI_DECREE_TITLE,IRREGULARITIES!,NIEPRAWIDŁOWOŚCI!
 UI_DECREE_BODY,"The inspection found that the company is overdoing it. Permitted suffering limits were exceeded, with evident enthusiasm.\nOversight is imposing sanctions. Please select the directive you will comply with.","Kontrola wykazała, że firma przesadza z pracą. Dopuszczalne normy cierpienia przekroczono, i to z wyraźnym zapałem.\nNadzór nakłada sankcje. Proszę wskazać rozporządzenie, do którego się zastosujecie."
@@ -1131,15 +1129,6 @@ UI_SHARES_D_CLOCKMAKER,He built his own assistant. The contract covers both.,Sam
 UI_SHARES_D_SURVIVOR,One of the Spared joins the reels.,Na bębny wchodzi jeden z Ocalonych.
 UI_SHARES_D_COIL_OF_FATE,"Three seats, three endings. The order matters.","Trzy miejsca, trzy zakończenia. Liczy się kolejność."
 UI_SHARES_D_CIRCLE_9,The last floor. The client refuses to give a name.,Ostatnie piętro. Klient nie chce podać nazwiska.
-UI_DISTILL_TITLE,THE FLASK IS READY,NACZYNIE GOTOWE
-UI_DISTILL_TITLE_AGAIN,IT WORKED. AGAIN?,UDAŁO SIĘ. JESZCZE RAZ?
-UI_DISTILL_SUB,Collect the crystal or play on for the next one.,Zbierasz kryształ albo grasz dalej o następny.
-UI_DISTILL_DOC_FMT,DISTILLATION D-{n},DESTYLACJA D-{n}
-UI_DISTILL_TAKE,COLLECT,ZBIERAM
-UI_DISTILL_TAKE_NOTE,Goes straight to the stash.,Trafia od razu do magazynu.
-UI_DISTILL_MORE,PLAY ON,GRAM DALEJ
-UI_DISTILL_MORE_NOTE,That is your chance of getting it.,Taką masz szansę go dostać.
-UI_DISTILL_CHANCE_FMT,CHANCE {n}%,SZANSA {n}%
 UI_DISTILL_LOST,LOST,PRZEPADŁO
-UI_DISTILL_KEY_TAKE_FMT,COLLECT: {what},ZBIERAM: {what}
-UI_DISTILL_KEY_MORE_FMT,PLAY ON · {n}%,DALEJ · {n}%
+UI_DISTILL_KEY_TAKE,TAKE,BIERZ
+UI_DISTILL_KEY_MORE,DISTIL,DESTYLUJ

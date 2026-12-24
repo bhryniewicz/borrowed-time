@@ -1,8 +1,10 @@
 # ReelBonusDrum – runda bonusu automatu: jeden wielki bęben w polu bębnów maszyny (makieta „wielki bęben”, wariant
 # w środku automatu, zatwierdzona 24.12.2026 – zastąpiła trzy wysokie bębny). Jeden rzut = jedna nagroda, pokazana
-# TYLKO w bębnie: bez podpisów, plakietek i podsumowania.
-# Bryły wyrenderowane w three.js (art/v3/three/bonus_drum/), obrót i światło pól – shaders/bonus_drum.gdshader; napisy
-# i symbole pól to pasek rysowany do SubViewport z danych logiki (`fields` zdarzeń / snapshot `reels.bonus_drum`).
+# TYLKO w bębnie: bez podpisów, plakietek i podsumowania. Na polach są WYŁĄCZNIE symbole (autor 25.12.2026) – żadnych
+# liczb, znaków i słów, także po zatrzymaniu; co wypadło, widać po żetonach, liczniku i „zdobyto schemat”.
+# Bryły wyrenderowane w three.js (art/v3/three/bonus_drum/), obrót i światło pól – shaders/bonus_drum.gdshader;
+# symbole pól (art/v3/gen_drum_symbols.py) to pasek rysowany do SubViewport z danych logiki (`fields` zdarzeń /
+# snapshot `reels.bonus_drum`).
 # Wejście i wyjście: bęben leży w paśmie odsłanianym przez krwawą kurtynę (ReelBonus / ReelBonusMorph) – kurtyna
 # zmywa pola 3×3 i zostawia bęben, przy powrocie odwrotnie. Własnej animacji otwarcia nie ma.
 # Przebieg: reset() (spoczynek) → start(payload `reels_bonus_spun`) → obrót, zawahanie na ostatnim kołku, stop →
@@ -25,8 +27,6 @@ const CENTER := Vector2(259, 405)  # środek pola bębnów 3×3 (px panelu)
 const DRUM := Vector2(270, 299)
 const FRAME_K := 0.52
 const FRAME_C := Vector2(308, 340)  # środek bębna w grafice ramy
-const ICON_X := 47.0
-const TEXT_X := 92.0
 const LAYER := Vector2(1920, 1080)
 ## obrót (s, pola, pola/s): cofnięcie, rozpęd, bieg, hamowanie, zawahanie na ostatnim kołku, dociągnięcie, dobicie
 const WIND_S := 0.28
@@ -54,14 +54,18 @@ const LAND_S := 0.16
 const SND_PEAK_S := 0.30  # kulminacja plików reel_bonus_win_*
 const PX := 3.0
 const WARM := Color(1.0, 0.56, 0.30)  # światło wnętrza (warstwa ADD, nie kolor UI)
-## zasób → symbol pola i dźwięk (nagroda zastępcza schematu)
+## zestaw symboli pól: "a" dosłowny (kielich, sakwa, zegarek, zwój, czaszka w koronie), "b" urząd i makabra (serce
+## w imadle, teczka, klepsydra w kajdanach, rysunek przybity nożem, rogaty Szef). Grafika: `reel_drum_<zestaw>_<sym>`
+const SYMBOL_SET := "b"
+## zasób → `sym` nagrody z danych: symbol i dźwięk nagrody zastępczej schematu
 const RES_SYM := {"blood": "big_blood", "souls": "big_souls", "sand": "big_sand"}
-## ikony pól jak w zatwierdzonej makiecie: Krew i Dusze zwykłym symbolem bębnów (reszta – `reel_sym_<sym>`)
-const FIELD_ICON := {"big_blood": &"reel_sym_blood", "big_souls": &"reel_sym_soul"}
 ## symbol żetonu i slot licznika (te same co w ReelHud)
 const TOKEN_SYM := {"blood": &"reel_sym_blood", "souls": &"reel_sym_soul", "sand": &"reel_sym_hourglass"}
 const RES_SLOT := {"blood": "cur_blood", "souls": "cur_souls", "sand": "timer"}
 const SCHEMATIC := "schematic"
+
+## bieżący zestaw symboli (sonda podmienia go do porównań)
+static var symbol_set := SYMBOL_SET
 
 var sfx: ReelSfx
 var res_row: ResourceRowJ4
@@ -91,7 +95,7 @@ var _tokens: Array[Dictionary] = []
 var _sparks: Array[Dictionary] = []
 
 var _strip: SubViewport
-var _strip_key: Array = []
+var _strip_key: Array[StringName] = []
 var _mat: ShaderMaterial
 var _pawl_node: Sprite2D
 var _rays: Control
@@ -315,10 +319,10 @@ func _set_fields(fields: Array, field: int) -> void:
 	if field >= 0 and field < fields.size():
 		_slots[_slot] = fields[field]
 	var mask := 0
-	var key: Array = [TranslationServer.get_locale()]
+	var key: Array[StringName] = []
 	for i in FIELDS:
 		mask |= (1 << i) if is_rare(_slots[i]) else 0
-		key.append([icon_of(_slots[i]), text_of(_slots[i])])
+		key.append(icon_of(_slots[i]))
 	_mat.set_shader_parameter(&"gold_mask", mask)
 	if key != _strip_key:
 		_strip_key = key
@@ -338,40 +342,21 @@ static func sym_of(f: Dictionary) -> String:
 
 
 static func icon_of(f: Dictionary) -> StringName:
-	var sym := sym_of(f)
-	return FIELD_ICON.get(sym, StringName("reel_sym_%s" % sym))
+	return StringName("reel_drum_%s_%s" % [symbol_set, sym_of(f)])
 
 
-static func text_of(f: Dictionary) -> String:
-	var res := str(f.get("res", ""))
-	if res == SCHEMATIC:
-		return TranslationServer.translate(&"HUD_REEL_DRUM_SCHEMATIC")
-	var n := float(f.get("amount", 0))
-	return str(TranslationServer.translate(&"HUD_REEL_PRIZE_AMOUNT_FMT")).format(
-		{"n": Hourglass.format_seconds(roundi(n)) if res == "sand" else UiBits.short_num(roundi(n))})
-
-
-## Pasek pól (218×110 px każde): ikona po lewej, napis po prawej – rysowany raz do tekstury.
+## Pasek pól (218×110 px każde): sam symbol na środku – rysowany raz do tekstury.
 func _draw_strip() -> void:
 	for c in _strip.get_children():
 		c.queue_free()
 		_strip.remove_child(c)
 	for i in FIELDS:
-		var f: Dictionary = _slots[i]
 		var ic := TextureRect.new()
-		ic.texture = UiAssets.texture(icon_of(f), Vector2i(64, 64))
+		ic.texture = UiAssets.texture(icon_of(_slots[i]), Vector2i(84, 84))
 		ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		ic.size = ic.texture.get_size()
-		ic.position = (Vector2(ICON_X, CELL.y * (i + 0.5)) - ic.size / 2.0).round()
+		ic.position = (Vector2(CELL.x * 0.5, CELL.y * (i + 0.5)) - ic.size / 2.0).round()
 		_strip.add_child(ic)
-		var l := UiBits.label(text_of(f), &"LabelTitle", Pal.BONE)
-		l.add_theme_font_size_override(&"font_size", 16 if str(f.get("res", "")) == SCHEMATIC else 32)
-		l.add_theme_color_override(&"font_outline_color", Pal.VOID)
-		l.add_theme_constant_override(&"outline_size", 6)
-		_strip.add_child(l)
-		l.reset_size()
-		var sz := l.get_minimum_size()
-		l.position = Vector2(TEXT_X + (CELL.x - TEXT_X - sz.x) / 2.0, CELL.y * (i + 0.5) - sz.y / 2.0).round()
 	_strip.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
@@ -496,13 +481,12 @@ func _build_tokens() -> void:
 	if whole <= 0 or not TOKEN_SYM.has(_res()):
 		return
 	var n := clampi(whole, 1, TOKENS)
-	var from := CENTER + Vector2(ICON_X - CELL.x * 0.5, 0)
 	for i in n:
 		var side := -1.0 if i % 2 else 1.0
 		_tokens.append({"share": whole / n + (1 if i < whole % n else 0), "done": false, "k": i,
 			"ta": ReelBonusTime.FLY_S + TOKEN_STEP_S * i,
-			"from": from + Vector2(_h(i, 3) - 0.5, _h(i, 4) - 0.5) * 34.0,
-			"ctrl": from + Vector2(side * (14.0 + 26.0 * _h(i, 1)), -(24.0 + 34.0 * _h(i, 2)))})
+			"from": CENTER + Vector2(_h(i, 3) - 0.5, _h(i, 4) - 0.5) * 34.0,
+			"ctrl": CENTER + Vector2(side * (14.0 + 26.0 * _h(i, 1)), -(24.0 + 34.0 * _h(i, 2)))})
 
 
 func _do_pay() -> void:

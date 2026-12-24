@@ -1,16 +1,16 @@
-// Wielki bęben destylacji (propozycja hazardu Alembiku, 23.12.2026): ośmioboczny walec z taśmy three.js (16 klatek na
+// Wielki bęben destylacji (Alembik, AlembicDistillDrum): ośmioboczny walec z taśmy three.js (16 klatek na
 // 45°), w oknie widać jedno wielkie pole i skrawki sąsiednich. Punkt ekranu → punkt na ściance → to samo miejsce
-// w dwóch sąsiednich klatkach taśmy, więc obrót jest płynny przy każdej prędkości. Rodzaj pola (alembik / X) podaje
-// maska `kinds` – pas znaków jest dłuższy niż obwód bębna. Geometria jak w art/v3/three/alembic_distill/kit.js.
+// w dwóch sąsiednich klatkach taśmy, więc obrót jest płynny przy każdej prędkości. Rodzaj pola (0 – X, dalej kryształy)
+// podaje `kinds` – pas znaków jest dłuższy niż obwód bębna. Geometria jak w art/v3/three/alembic_distill/kit.js.
 shader_type canvas_item;
 
 uniform sampler2D tape_win : filter_linear_mipmap, repeat_disable;
 uniform sampler2D tape_lose : filter_linear_mipmap, repeat_disable;
-uniform sampler2D sym_win : filter_nearest, repeat_disable;
-uniform sampler2D sym_lose : filter_nearest, repeat_disable;
+uniform sampler2D syms : filter_linear, repeat_disable;  // rząd znaków SYM × SYM px
+uniform int sym_count = 1;
 uniform float frac = 0.0;          // obrót między polami 0…1 (0 = pole na wprost)
 uniform float smear = 0.0;         // droga w czasie migawki (pola)
-uniform int kinds = 0;             // bit (k + 8) = 1: pole k od przedniego jest alembikiem
+uniform int kinds[16];              // [k + 8] = rodzaj pola k od przedniego
 uniform float power = 1.0;         // światło wnętrza (0 = zgaszone)
 uniform float focus = 0.0;         // przygaszenie pól innych niż przednie
 uniform float ghost = 0.0;         // przygaszenie znaku przedniego pola (kamień stoi przed nim)
@@ -22,8 +22,7 @@ const float HALF = 0.4142135624;
 const float D = 5.0;
 const vec2 VIEW = vec2(0.5745, 0.636);  // pół kadru taśmy (jednostki bębna)
 const float UNIT = 235.0;               // px ekranu na jednostkę
-const float CELL = 3.0;                 // px ekranu na komórkę znaku
-const float SYM = 48.0;
+const float SYM = 144.0;                // px ekranu
 const float PH = 16.0;
 
 vec3 tape(bool win, float k, vec2 p) {
@@ -32,13 +31,13 @@ vec3 tape(bool win, float k, vec2 p) {
 	return win ? textureLod(tape_win, uv, 0.2).rgb : textureLod(tape_lose, uv, 0.2).rgb;
 }
 
-vec4 symbol(bool win, vec2 q) {
-	vec2 t = q * UNIT / CELL + SYM * 0.5;
+vec4 symbol(int kind, vec2 q) {
+	vec2 t = q * UNIT + SYM * 0.5;
 	if (t.x < 0.0 || t.y < 0.0 || t.x >= SYM || t.y >= SYM) {
 		return vec4(0.0);
 	}
-	vec2 uv = (floor(t) + 0.5) / SYM;
-	return win ? textureLod(sym_win, uv, 0.0) : textureLod(sym_lose, uv, 0.0);
+	t.x = clamp(t.x, 0.5, SYM - 0.5) + SYM * float(kind);
+	return textureLod(syms, t / vec2(SYM * float(sym_count), SYM), 0.0);
 }
 
 vec3 drum(vec2 v, float th) {
@@ -63,7 +62,8 @@ vec3 drum(vec2 v, float th) {
 	}
 	vec3 P = vec3(v.x * best, v.y * best, D + 1.0 - D * best);
 	float s = P.y * cos(phi) - P.z * sin(phi);
-	bool win = ((kinds >> (int(base) + m + 8)) & 1) == 1;
+	int kind = kinds[clamp(int(base) + m + 8, 0, 15)];
+	bool win = kind > 0;
 	float a = (float(m) - k / PH) * STEP;
 	float b = (float(m) - (k + 1.0) / PH) * STEP;
 	vec2 ya = vec2(sin(a) + s * cos(a), cos(a) - s * sin(a));
@@ -81,8 +81,8 @@ vec3 drum(vec2 v, float th) {
 	float lit = clamp(1.0 + 0.10 * up - 0.34 * up * up * (up < 0.0 ? 1.45 : 1.0), 0.2, 1.1);
 	float mid = clamp(1.0 - abs(phi) / STEP * 1.6, 0.0, 1.0);
 	float keep = 1.0 - ghost * mid;
-	col *= 1.0 - 0.6 * symbol(win, q - vec2(2.0, 3.0) * CELL / UNIT).a * keep;
-	vec4 sy = symbol(win, q);
+	col *= 1.0 - 0.6 * symbol(kind, q - vec2(6.0, 9.0) / UNIT).a * keep;
+	vec4 sy = symbol(kind, q);
 	col = mix(col, sy.rgb * lit, sy.a * mix(0.22, 1.0, keep));
 	col *= mix(1.0, 0.4, focus * (1.0 - mid));
 	col += flash_color.rgb * flash * mid * (0.30 + 1.2 * dot(col, vec3(0.3, 0.6, 0.1)));

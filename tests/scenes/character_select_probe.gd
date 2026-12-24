@@ -18,6 +18,7 @@
 #   --locked  – postacie zablokowane (domyślnie żadna; „all” = wszystkie poza condemned)
 #   --unlock  – zamiast wyboru plansza odblokowania tej postaci
 #   --tour    – po kolei klik w kamienie tych postaci co --hold s (film przejść), na końcu wyjście
+#   --style=a|b – wersja przejść między postaciami (a – ostra, b – malowana)
 #   --mem=1   – po każdej zmianie wypisuje pamięć tekstur
 #   --hover   – kursor nad kamieniem tej postaci (stan najechania)
 extends Node
@@ -80,6 +81,8 @@ func _ready() -> void:
 			CharInfoBody.print_style = StringName(v)
 		elif a.begins_with("--no-begin="):
 			_no_begin = v != "0"
+		elif a.begins_with("--style="):
+			CharEnter3D.style = v
 		elif a == "--mem=1":
 			_mem = true
 		elif a.begins_with("--press="):

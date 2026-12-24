@@ -1,5 +1,6 @@
 # Wejścia postaci na ekranie wyboru (Grafik, 24.12.2026 – CharArtStage / CharEnter3D): przejście 3D podmienia treść
-# i daje się przerwać, w pamięci są tylko taśmy sąsiadów, „Ogranicz ruch” wraca do przenikania, zatwierdzenie idzie pod przejściem (stempel / winda).
+# i daje się przerwać, w pamięci są tylko taśmy sąsiadów, „Ogranicz ruch” wraca do przenikania, zatwierdzenie idzie
+# pod przejściem (stempel / winda).
 extends GutTest
 
 const SCENE := preload("res://scenes/screens/character_select/character_select.tscn")

@@ -1,5 +1,4 @@
-// Render: node render.mjs <drum_win|drum_lose|frame|pawl|console|key_go|key_take|photo> [--frames=0,5] [--samples=N] [--out=DIR]
-// Zdjęcie (photo) potrzebuje gotowych znaków: najpierw gen_symbols.py.
+// Render: node render.mjs <drum_win|drum_lose|frame|pawl|key_go|key_take> [--frames=0,5] [--samples=N] [--out=DIR]
 // THREE_DIR – katalog pakietu three (domyślnie ./node_modules/three), OUT – katalog wyników.
 import http from 'node:http';
 import fs from 'node:fs';

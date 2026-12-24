@@ -1,6 +1,6 @@
 extends GutTest
 # Destylacja dalej w Alembiku (AlembicDistill, decyzja autora 23–24.12.2026): zbieram / gram dalej o calosc, bez
-# limitu prob, malejaca szansa, porazka = przepada wszystko.
+# limitu prob, malejaca szansa, porazka = przepada wszystko; sukces = krysztal wg wag zastepuje zawartosc.
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
@@ -27,6 +27,11 @@ func after_each() -> void:
 func _odds(p: float) -> void:
 	DB.balance.override("survivors.distill.chances", [p])
 	DB.balance.override("survivors.distill.chance_tail_mult", 1.0)
+
+
+## Kazdy sukces daje podany krysztal.
+func _always(crystal: String) -> void:
+	DB.balance.override("survivors.distill.weights", [{crystal: 1}])
 
 
 ## Gotowe naczynie z podanym krysztalem.
@@ -66,7 +71,11 @@ func test_choice_appears_when_ready() -> void:
 	assert_eq(int(d["try"]), 1)
 	assert_false(bool(d["in_play"]))
 	assert_eq(float(d["chance"]), AlembicDistill.chance(0))
-	assert_true(AlembicDistill.steps(&"quartz").has(d["next"]["crystal"]), "wiadomo, o co gra")
+	assert_not_null(DB.crystal(StringName(str(d["next"]["crystal"]))))
+	var pool: Array = d["pool"]
+	assert_eq(pool.size(), DB.all(&"crystals").size(), "beben widzi wszystkie krysztaly")
+	for p: Dictionary in pool:
+		assert_eq(float(p["weight"]), float(AlembicDistill.weights(0)[p["crystal"]]))
 
 
 func test_win_raises_and_asks_again() -> void:
@@ -76,7 +85,7 @@ func test_win_raises_and_asks_again() -> void:
 	var r: Dictionary = _do("alembic_distill")["result"]
 	assert_true(bool(r["success"]))
 	assert_eq(r["from"], {"crystal": "quartz", "amount": 1})
-	assert_eq(r["crystal"], next["crystal"], "dostaje dokladnie zapowiedziany krysztal")
+	assert_eq(r["crystal"], next["crystal"], "wynik z gory = wynik proby")
 	assert_eq(rec.call(&"of", "alembic_distill_started")[0]["next"], next)
 	assert_eq(rec.call(&"of", "alembic_distilled")[0], r)
 	var ch := _state()
@@ -90,25 +99,27 @@ func test_win_raises_and_asks_again() -> void:
 	assert_eq(rec.call(&"count", "alembic_ready"), 1)
 
 
-func test_no_try_limit_and_top_crystal_multiplies() -> void:
+func test_no_try_limit_and_result_replaces() -> void:
 	_odds(1.0)
+	_always("opal")
 	_ready_with("quartz")
 	for i in 20:
 		assert_true(bool(_do("alembic_distill")["ok"]), "proba %d" % (i + 1))
 	var d: Dictionary = _state()["distill"]
 	assert_eq(d["crystal"], "opal")
 	assert_eq(int(d["level"]), 20)
-	assert_eq(int(d["amount"]), 18, "3 przejscia do Opalu, potem +1 za kazda probe")
+	assert_eq(int(d["amount"]), 1, "wynik zastepuje zawartosc, nie dodaje")
 	_do("alembic_collect")
-	assert_eq(Run.crystal_count(&"opal"), 18)
+	assert_eq(Run.crystal_count(&"opal"), 1)
 	var ev: Dictionary = rec.call(&"of", "alembic_collected")[0]
-	assert_eq(int(ev["amount"]), 18)
+	assert_eq(int(ev["amount"]), 1)
 	assert_eq(int(ev["level"]), 20)
 	assert_eq(_state()["state"], "empty")
 
 
 func test_loss_takes_everything() -> void:
 	_odds(1.0)
+	_always("opal")
 	_ready_with("onyx")
 	_do("alembic_distill")
 	_odds(0.0001)
@@ -147,6 +158,27 @@ func test_shown_chance_matches_rolls() -> void:
 		assert_almost_eq(hits / 10000.0, AlembicDistill.chance(level), 0.015)
 
 
+## Kazda proba: wynik sukcesu zgodny z wagami z danych, takze za koncem tabeli.
+func test_results_match_weights() -> void:
+	Rng.set_seed(42)
+	var c := SurvivorSystem.Cauldron.new()
+	c.result = &"opal"
+	var rows: Array = DB.balance.get_value("survivors.distill.weights")
+	for level in rows.size() + 1:
+		c.level = level
+		var hits := {}
+		for _i in 10000:
+			AlembicDistill.roll_next(c)
+			hits[String(c.next_result)] = int(hits.get(String(c.next_result), 0)) + 1
+		var w: Dictionary = rows[mini(level, rows.size() - 1)]
+		var total := 0.0
+		for id: Variant in w:
+			total += float(w[id])
+		assert_eq(hits.size(), w.size())
+		for id: Variant in w:
+			assert_almost_eq(int(hits.get(id, 0)) / 10000.0, float(w[id]) / total, 0.015, "%d %s" % [level, id])
+
+
 func test_own_stream() -> void:
 	_ready_with("quartz")
 	var before := Rng.state()["streams"] as Dictionary
@@ -176,7 +208,10 @@ func test_old_save_ready_vessel_gets_next() -> void:
 	_ready_with("garnet")
 	Run.survivors.cauldrons[0].next_result = &""  # zapis sprzed destylacji
 	assert_eq(Save.apply_run_dict(Save.run_to_dict()), "")
-	assert_eq(_state()["distill"]["next"], {"crystal": "onyx", "amount": 1})
+	var next: Dictionary = _state()["distill"]["next"]
+	assert_true(AlembicDistill.weights(0).has(next["crystal"]))
+	assert_eq(int(next["amount"]), 1)
+	assert_true(bool(_act(&"alembic_distill")["enabled"]))
 
 
 func test_old_souls_result_cannot_distill() -> void:
@@ -185,9 +220,10 @@ func test_old_souls_result_cannot_distill() -> void:
 	GameAPI.advance(Run.survivors.alembic_ticks())
 	Run.survivors.cauldrons[0].result = DB.ALEMBIC_SOULS
 	Run.survivors.cauldrons[0].next_result = &""
+	Run.survivors.after_load()
 	var a := _act(&"alembic_distill")
 	assert_false(bool(a["enabled"]))
-	assert_eq(a["why_disabled"], AlembicDistill.WHY_NO_STEP)
+	assert_eq(a["why_disabled"], AlembicDistill.WHY_NO_DISTILL)
 	assert_true(bool(_act(&"alembic_collect")["enabled"]))
 
 

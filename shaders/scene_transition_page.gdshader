@@ -84,7 +84,8 @@ void fragment() {
 	} else {
 		vec3 w = warp * vec3(p, 1.0);
 		// poza kadrem taśmy odbicie, nie rozciągnięty brzeg (smugi przy szybkim ruchu kamery)
-		vec2 q = 1.0 - abs(1.0 - abs(w.xy / w.z));
+		vec2 rim = 3.0 / frame_px;
+		vec2 q = rim + (1.0 - abs(1.0 - abs((w.xy / w.z - rim) / (1.0 - 2.0 * rim)))) * (1.0 - 2.0 * rim);
 		q = clamp(q, 0.5 / frame_px, 1.0 - 0.5 / frame_px);
 		vec2 at = (vec2(mod(frame, grid.x), floor(frame / grid.x)) + q) / grid;
 		s = textureLod(scene_tex, at, 0.0).rgb;

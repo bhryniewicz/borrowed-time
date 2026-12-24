@@ -36,17 +36,22 @@ func _slot(al: AlembicTabScreen) -> AlembicSlot:
 	return al.find_child("Chamber_0", true, false) as AlembicSlot
 
 
-## Klik w gotowe naczynie i „ZBIERAM” na druku – dalej idzie wydobycie przy naczyniu.
-func _take_form(al: AlembicTabScreen) -> void:
+## Klik w gotowe naczynie i pierwsze losowanie – do zapalenia klawiszy maszyny.
+func _start(al: AlembicTabScreen) -> void:
 	_slot(al).pressed.emit(0)
-	await _pick(al, "take")
+	await _keys(al)
 
 
-func _pick(al: AlembicTabScreen, key: String) -> void:
-	var forms := al._flow.forms
-	await wait_until(func() -> bool: return forms.state == SurvivorForms.St.OPEN, 3.0)
-	forms.form(key).press()
-	await wait_until(func() -> bool: return al._flow == null or al._flow.forms.state == SurvivorForms.St.HIDDEN, 3.0)
+func _keys(al: AlembicTabScreen) -> void:
+	await wait_until(func() -> bool: return al._flow == null or al._flow.keys().is_open(), 12.0)
+
+
+func _press(al: AlembicTabScreen, id: String) -> void:
+	al._flow.keys().key(id).press()
+
+
+func _end(al: AlembicTabScreen) -> void:
+	await wait_until(func() -> bool: return al._flow == null, 12.0)
 
 
 func _odds(p: float) -> void:
@@ -72,7 +77,7 @@ func test_store_lists_every_crystal_from_the_start() -> void:
 	assert_eq(_count_text(al, "opal"), "×0")
 
 
-func test_no_odds_outside_the_distill_choice() -> void:
+func test_no_odds_anywhere() -> void:
 	var al := _screen(&"quartz")
 	_slot(al).mouse_entered.emit()
 	for key: String in ["quartz", "garnet", "onyx", "opal", "amethyst"]:
@@ -96,37 +101,38 @@ func test_ready_has_no_caption_and_brewing_shows_time() -> void:
 	assert_ne(time.text, "", "warzy się – czas w rogu")
 
 
-func test_collect_reveals_then_flies_to_store() -> void:
+func test_first_draw_always_stops_on_the_crystal() -> void:
 	var al := _screen(&"opal")
-	await _take_form(al)
-	assert_eq(Run.crystal_count(&"opal"), 0, "w napięciu jeszcze nic nie padło")
 	_slot(al).pressed.emit(0)
-	assert_eq(al.find_children("WinFx", "", true, false).size(), 1, "drugi klik nie dubluje pokazu")
-	await wait_seconds(AlembicWinFx.TENSE_S[2] + 0.2)
-	assert_eq(Run.crystal_count(&"opal"), 1, "trafienie = odbiór")
+	var drum := al._flow._drum
+	assert_false(Array(drum._seq).has(AlembicDistillDrum.X), "pierwsza taśma bez X")
+	assert_false(al._flow.keys().is_open(), "klawisze dopiero po losowaniu")
+	_slot(al).pressed.emit(0)
+	assert_eq(al.find_children("DistillFlow", "", true, false).size(), 1, "drugi klik nie dubluje maszyny")
+	await _keys(al)
+	assert_eq(drum.crystals[drum._kind(roundi(drum._turn)) - 1], "opal")
+	assert_false(Hourglass.is_paused(), "czas płynie")
+	assert_eq(Run.crystal_count(&"opal"), 0, "nic przed wzięciem")
+	for l: Label in al._flow.find_children("*", "Label", true, false):
+		assert_false(l.text.contains("%"), "bez szans: %s" % l.text)
+	for id: String in AlembicDistillKeys.IDS:
+		assert_eq(al._flow.keys().key(id).find_children("*", "Label", true, false).size(), 0, "ikona, nie napis")
+	_press(al, "take")
+	await wait_seconds(0.3)
+	assert_eq(Run.crystal_count(&"opal"), 1)
 	al.refresh()
 	assert_eq(_count_text(al, "opal"), "×0", "licznik czeka na przylot")
-	await wait_seconds(AlembicWinFx.HOLD_S[2] + AlembicWinFx.FLY_S + AlembicWinFx.TAIL_S + 0.4)
+	await _end(al)
 	assert_eq(_count_text(al, "opal"), "×1", "ikona doleciała")
-	assert_null(al.find_child("WinFx", true, false), "po pokazie czysto")
 
 
-func test_closing_in_tension_keeps_the_vessel_ready() -> void:
+func test_closing_in_the_first_draw_keeps_the_vessel_ready() -> void:
 	var al := _screen(&"garnet")
-	await _take_form(al)
+	_slot(al).pressed.emit(0)
 	remove_child(al)
 	assert_eq(Run.crystal_count(&"garnet"), 0)
 	assert_true(Run.survivors.cauldrons[0].ready, "nic nie przepada – naczynie dalej gotowe")
 	add_child(al)
-
-
-func test_reduced_motion_collects_at_once() -> void:
-	Settings.reduce_motion = true
-	var al := _screen(&"quartz")
-	await _take_form(al)
-	assert_eq(Run.crystal_count(&"quartz"), 1, "od razu, bez napięcia")
-	await wait_seconds(AlembicWinFx.REDUCED_S + 0.3)
-	assert_eq(_count_text(al, "quartz"), "×1")
 
 
 func test_strength_follows_rarity() -> void:
@@ -199,46 +205,45 @@ func test_no_glint_in_reduced_motion() -> void:
 
 # --- destylacja -----------------------------------------------------------------------------------------------------
 
-## Karty wykładają się same; dopóki gracz nie wybierze, nic się nie dzieje i czas płynie.
-func test_ready_vessel_asks_by_itself() -> void:
-	var al := _screen(&"quartz")
-	await wait_seconds(AlembicTabScreen.ASK_S + 0.2)
-	assert_not_null(al._flow, "druki same")
-	assert_false(Hourglass.is_paused(), "czas płynie")
-	var d: Dictionary = AlembicDistillFlow.read(0)
-	var more := al._flow.forms.form("more")
-	assert_eq(more.opt["line"], AlembicDistillFlow.stake(d["next"]), "widać, o co gra się toczy")
-	assert_eq(int(more.opt["pct"]), roundi(float(d["chance"]) * 100.0))
-	assert_false(al._flow.forms._sub.uppercase, "podpis zwykłym pismem")
-	assert_eq(Run.crystals.size(), 0)
-
-
-func test_win_then_keys_then_collect() -> void:
+func test_distil_shows_the_whole_pool_and_x() -> void:
 	Settings.reduce_motion = true
 	_odds(1.0)
 	var al := _screen(&"opal")
-	Run.survivors.cauldrons[0].amount = 2
-	Run.survivors.cauldrons[0].next_result = &"opal"
-	_slot(al).pressed.emit(0)
-	await _pick(al, "more")
-	await wait_until(func() -> bool: return al._flow.console._open and al._flow.console._k >= 1.0, 6.0)
-	assert_eq(int(AlembicDistillFlow.read(0)["amount"]), 3, "opal w opal = jeden więcej")
-	assert_eq(Run.crystal_count(&"opal"), 0, "dopiero po zebraniu")
-	al._flow.console.key_node("take").call(&"press")
-	await wait_until(func() -> bool: return al._flow == null, 6.0)
-	assert_eq(Run.crystal_count(&"opal"), 3)
-	assert_eq(_count_text(al, "opal"), "×3", "magazyn liczy sztuki")
+	var c := Run.survivors.cauldrons[0]
+	c.next_result = &"quartz"
+	c.amount = 2
+	await _start(al)
+	_press(al, "more")
+	await wait_seconds(0.3)
+	await _keys(al)
+	var drum := al._flow._drum
+	assert_eq(drum.crystals.size(), 5, "bez kolejności – wszystkie kryształy")
+	for kind in drum.crystals.size() + 1:
+		assert_true(Array(drum._seq).has(kind), "na taśmie rodzaj %d" % kind)
+	assert_eq(drum.crystals[drum._kind(roundi(drum._turn)) - 1], "quartz", "staje na wyniku, także pospolitszym")
+	assert_eq(Run.crystals.size(), 0, "dopiero po wzięciu")
+	_press(al, "take")
+	await _end(al)
+	assert_eq(Run.crystal_count(&"quartz"), 2, "ilość z naczynia")
+	assert_eq(_count_text(al, "quartz"), "×2")
 
 
-func test_loss_empties_the_vessel_only_after_the_drum() -> void:
+func test_pool_comes_from_the_state() -> void:
+	var all: Array[String] = ["quartz", "garnet", "opal"]
+	assert_eq(AlembicDistillFlow.pool({"crystal": "opal"}, all), all, "bez listy – wszystkie")
+	var d := {"crystal": "onyx", "pool": [{"crystal": "garnet", "weight": 2.0}]}
+	assert_eq(AlembicDistillFlow.pool(d, all), ["garnet", "onyx"] as Array[String])
+
+
+func test_x_empties_the_vessel_only_after_the_drum() -> void:
 	_odds(0.0001)
 	var al := _screen(&"garnet")
-	_slot(al).pressed.emit(0)
-	await _pick(al, "more")
+	await _start(al)
+	_press(al, "more")
 	await wait_for_signal(EventBus.alembic_distilled, 4.0)
 	await wait_seconds(0.4)
 	assert_eq(_slot(al)._state(), "ready", "ekran nie zdradza wyniku przed bębnem")
-	await wait_until(func() -> bool: return al._flow == null, 12.0)
+	await _end(al)
 	assert_eq(_slot(al)._state(), "empty")
 	assert_eq(Run.crystals.size(), 0)
 
@@ -246,28 +251,10 @@ func test_loss_empties_the_vessel_only_after_the_drum() -> void:
 func test_leaving_mid_game_keeps_the_crystal() -> void:
 	_odds(1.0)
 	var al := _screen(&"garnet")
-	_slot(al).pressed.emit(0)
-	await _pick(al, "more")
+	Run.survivors.cauldrons[0].next_result = &"onyx"
+	await _start(al)
+	_press(al, "more")
 	await wait_for_signal(EventBus.alembic_distilled, 4.0)
 	remove_child(al)
 	assert_eq(AlembicDistillFlow.read(0)["crystal"], "onyx")
 	add_child(al)
-
-
-func test_amount_from_the_vessel_is_collected() -> void:
-	Settings.reduce_motion = true
-	var al := _screen(&"garnet")
-	Run.survivors.cauldrons[0].amount = 4
-	await _take_form(al)
-	await wait_seconds(AlembicWinFx.REDUCED_S + 0.3)
-	assert_eq(_count_text(al, "garnet"), "×4")
-
-
-## Mała szansa nie wydłuża obrotu.
-func test_drum_finds_a_rare_field_nearby() -> void:
-	var drum := AlembicDistillDrum.new()
-	add_child_autofree(drum)
-	drum.set_odds(1)
-	drum.spin(true)
-	assert_lt(drum._to - drum._from, 40.0)
-	assert_true(drum._kind(int(drum._to)))

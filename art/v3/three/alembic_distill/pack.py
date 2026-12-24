@@ -53,21 +53,12 @@ def tape(raw, name, gain):
     print(name, s.shape)
 
 
-def photo(raw):
-    """Zdjęcie na druk: komórka 3 px jak na pozostałych odbitkach."""
-    im = Image.fromarray((grade(rgb(raw / "photo_000.png"), 1.25) * 255).astype(np.uint8)).resize((126, 105), Image.BOX)
-    c = dither(np.asarray(im).astype(np.float32) / 255)
-    Image.fromarray((c * 255 + .5).astype(np.uint8)).resize((378, 315), Image.NEAREST).save(OUT / "photo_wheel.png", optimize=True)
-
-
 if __name__ == "__main__":
     raw = Path(sys.argv[1])
     OUT.mkdir(parents=True, exist_ok=True)
-    for n, g in (("frame", 1.15), ("pawl", 1.3), ("console", 1.1), ("key_go", 1.2), ("key_take", 1.25)):
+    for n, g in (("frame", 1.15), ("pawl", 1.3), ("key_go", 1.2), ("key_take", 1.25)):
         if (raw / f"{n}_000.png").exists():
             cut(raw, n, g)
     for n, g in (("drum_win", 1.2), ("drum_lose", 1.35)):
         if (raw / f"{n}_015.png").exists():
             tape(raw, n, g)
-    if (raw / "photo_000.png").exists():
-        photo(raw)

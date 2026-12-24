@@ -3,13 +3,17 @@
 i dół co druki zleceń poziomów (gen_level_orders); trzy układy rubryk (w grze układ 1). Teksty i cień rysuje gra
 (CharInfoBody). `sheet` składa też druki działu kadr (gen_credit_hour).
 
-  assets/ui/form/form_worker_1.png  – moc + ładunki w jednej linii, pod spodem dwie kolumny: zalety | wady
+  assets/ui/form/form_worker_1.png  – moc + ładunki w jednej linii, opis, pod linią notka (bez zalet i wad)
   assets/ui/form/form_worker_2.png  – karta personalna: wiersze rubryk, etykiety po lewej
   assets/ui/form/form_worker_3.png  – ładunki dużą liczbą w ramce u góry po prawej, cechy jako lista
+  assets/ui/form/form_worker_4.png  – makieta 24.12.2026 „porządek”: moc / ładunki / notka jako trzy działy
+  assets/ui/form/form_worker_5.png  – makieta 24.12.2026 „przebudowa”: rubryka ładunków i rubryka uwag
 
-Linie druku (y) muszą zgadzać się ze stałymi w scripts/ui/char_info_body.gd.
-Użycie: python3 art/v3/gen_char_forms.py
+Linie druku (y) muszą zgadzać się ze stałymi w scripts/ui/char_info_body.gd i char_info_drafts.gd (4, 5).
+Użycie: python3 art/v3/gen_char_forms.py [numer…]  – bez numerów wszystkie
 """
+import sys
+
 import numpy as np
 from PIL import Image, ImageDraw
 
@@ -65,9 +69,7 @@ def rule(d, y, x0=X0, x1=X1, col=STRONG):
 
 
 def one(d):
-    rule(d, 262)
-    d.rectangle([302, 276, 303, 428], fill=SOFT)
-    rule(d, 440)
+    rule(d, 362)
 
 
 def two(d):
@@ -84,9 +86,25 @@ def three(d):
     rule(d, 436)
 
 
+def four(d):
+    rule(d, 326)
+    rule(d, 402)
+
+
+def five(d):
+    d.rectangle([438, 72, 570, 184], outline=STRONG, width=2)  # rubryka ładunków
+    d.rectangle([438, 72, 570, 102], fill=wf.PRINT + (255,))
+    d.rectangle([X0, 358, X1, 578], outline=STRONG, width=2)  # rubryka uwag / cechy
+    d.rectangle([X0, 358, X1, 390], fill=wf.PRINT + (255,))
+
+
 if __name__ == "__main__":
+    only = sys.argv[1:]
     for name, h, seed, draw in (("form_worker_1", 620, 211, one), ("form_worker_2", 692, 217, two),
-                                ("form_worker_3", 610, 223, three)):
+                                ("form_worker_3", 610, 223, three), ("form_worker_4", 620, 211, four),
+                                ("form_worker_5", 620, 211, five)):
+        if only and name[-1] not in only:
+            continue
         img = sheet(W, h, seed, draw)
         img.save(wf.FORM / f"{name}.png", optimize=True)
         print(name, img.size)

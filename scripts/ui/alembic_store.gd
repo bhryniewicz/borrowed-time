@@ -108,6 +108,11 @@ func fill(results: Array[String], counts: Dictionary) -> void:
 		(_cells[k] as Cell).show_count(maxi(0, int(counts.get(k, 0)) - int(_held.get(k, 0))))
 
 
+## Kryształy w kolejności tabliczek.
+func keys() -> Array[String]:
+	return _order.duplicate()
+
+
 static func sorted(keys: Array[String]) -> Array[String]:
 	var out: Array[String] = []
 	out.assign(ORDER.filter(func(k: String) -> bool: return keys.has(k)))

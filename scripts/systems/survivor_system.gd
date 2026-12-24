@@ -61,7 +61,7 @@ class Cauldron:
 	var amount: int = 1
 	## Udane destylacje w tym naczyniu (= numer nastepnej proby liczac od 0).
 	var level: int = 0
-	## Co da nastepna udana destylacja ("" = nie ma przejscia).
+	## Co da nastepna udana destylacja (wylosowane z gory; "" = nie da sie destylowac).
 	var next_result: StringName = &""
 
 	func occupied() -> bool:
