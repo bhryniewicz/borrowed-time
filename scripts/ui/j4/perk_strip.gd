@@ -84,6 +84,7 @@ var _hold := 0.0
 var _stone: Texture2D
 var _field_w := 0.0
 var _left_keep := EDGE_KEEP  # miejsce teczki przedmiotów z lewej (GearFolder)
+var _keep_min := EDGE_KEEP  # …a gdy płytki by się nakładały, tyle wystarczy
 var _sig := ""
 ## `&"bottom"` (rząd na dole pola) albo `&"side"` (kolumna przy prawej krawędzi pola) – zmiana przez `set_layout`.
 var layout: StringName = &"bottom"
@@ -132,10 +133,11 @@ func _ready() -> void:
 
 
 ## Szerokość pola gry (ekran − rama prawego panelu) – pasek wyśrodkowany w polu, przy dolnej krawędzi rodzica.
-## `left_keep` – pas z lewej, w który płytki nie wchodzą.
-func place(field_w: float, left_keep := EDGE_KEEP) -> void:
+## `left_keep` – pas z lewej, w który płytki nie wchodzą; `keep_min` (> 0) – węższy, gdy inaczej by się nakładały.
+func place(field_w: float, left_keep := EDGE_KEEP, keep_min := 0.0) -> void:
 	_field_w = field_w
 	_left_keep = left_keep
+	_keep_min = keep_min if keep_min > 0.0 else left_keep
 	_layout()
 
 
@@ -383,12 +385,14 @@ func _layout() -> void:
 	var fw := _field_w if _field_w > 0.0 else (p.size.x if p != null else 1920.0)
 	var n := _tiles.size()
 	var tw := TILE.x + OUTLINE * 2.0
-	var room := fw - EDGE_KEEP - SHADOW.x - _left_keep
+	var end := fw - EDGE_KEEP - SHADOW.x
+	var keep := clampf(end - n * tw, _keep_min, _left_keep)
+	var room := end - keep
 	var gap := float(GAP)
 	if n > 1:
 		gap = minf(floorf((room - n * tw) / (n - 1)), GAP)
 	var w := n * tw + maxi(0, n - 1) * gap
-	var x0 := maxf(_left_keep, roundf((fw - w) * 0.5))  # środek pola, ale za teczką
+	var x0 := maxf(keep, roundf((fw - w) * 0.5))  # środek pola, ale za teczką
 	var y0 := h - BOTTOM_PAD - TILE.y - OUTLINE * 2.0
 	for i in n:
 		var t := _tiles[i]

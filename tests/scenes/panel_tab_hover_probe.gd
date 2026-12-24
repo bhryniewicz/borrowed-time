@@ -25,6 +25,9 @@ func _run() -> void:
 		get_tree().quit()
 		return
 	var tabs := _panel.tabs()
+	tabs.set_process(false)  # w nowym życiu sklep świeci naprawdę – spoczynek bez sygnału
+	for id in IDS:
+		tabs.button(id).fresh = false
 	_move(Vector2(700, 600))
 	await _wait(0.3)
 	_shot("rest")
@@ -39,7 +42,6 @@ func _run() -> void:
 	await _wait(0.1)
 	_press(Vector2(700, 600), false)
 	await _wait(0.1)
-	tabs.set_process(false)
 	for id in IDS:
 		tabs.button(id).fresh = true
 	for k: Array in [["fresh", 0.0], ["fresh_low", 0.5]]:  # szczyt i dołek pulsu

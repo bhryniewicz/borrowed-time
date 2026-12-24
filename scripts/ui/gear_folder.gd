@@ -1,6 +1,6 @@
 # GearFolder – skórzana aktówka w lewym dolnym rogu pola gry, obok paska perków: na tabliczce liczba przedmiotów
-# (rodzajów), bez przedmiotów – pusta. Najechana uchyla się i pokazuje dymek; klik otwiera druk „Wykaz wyposażenia”
-# (GearSheet, na warstwie `host`). W trakcie wyboru w automacie albo innego ekranu (PanelTabs.blocked) klik odmawia
+# (rodzajów). Najechana uchyla się i pokazuje dymek; klik otwiera druk „Wykaz wyposażenia” (GearSheet, na warstwie
+# `host`). Bez przedmiotów – pusta, przygaszona i nieczynna: nie reaguje na najechanie ani klik. W trakcie wyboru w automacie albo innego ekranu (PanelTabs.blocked) klik odmawia
 # dźwiękiem. Grafika: `gear_folder` (art/v3/gen_gear_list.py), klatki: spoczynek, najechana, pusta.
 class_name GearFolder
 extends Control
@@ -11,8 +11,12 @@ const SIZE := CELL * 2.0
 const PLATE := Rect2(36, 83, 40, 24)  # tabliczka na liczbę
 const AT_LEFT := 24.0
 const POLL_S := 0.25
-## Miejsce, które teczka zabiera z lewej strony pola – z odstępem, żeby stała osobno (pasek perków zaczyna się dalej).
-const KEEP := AT_LEFT + SIZE.x + 80.0
+const DIM := 0.55  # przygaszenie pustej
+## Miejsce, które teczka zabiera z lewej strony pola: za nią odstęp szerszy niż kamień perka, dopiero potem pasek.
+## Pełny pasek kończy się tyle samo przed prawą krawędzią pola, ile teczka stoi od lewej (AT_LEFT).
+const KEEP := AT_LEFT + SIZE.x + 144.0
+## Odstęp w ciasnym polu (przycisk fali, dużo perków) – zanim kamienie zaczną na siebie nachodzić.
+const KEEP_MIN := AT_LEFT + SIZE.x + 80.0
 
 var host: Control  # warstwa druku (TopLayer Piwnicy)
 var sheet: GearSheet
@@ -68,11 +72,20 @@ func refresh() -> void:
 	if n == _n:
 		return
 	_n = n
+	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if active() else Control.CURSOR_ARROW
+	if not active():
+		hover(false)
 	_count.text = str(n) if n > 0 else ""
 	queue_redraw()
 
 
+## Są przedmioty – wykaz da się otworzyć.
+func active() -> bool:
+	return _n > 0
+
+
 func hover(on: bool) -> void:
+	on = on and active()
 	_hover = on
 	queue_redraw()
 	_tip.visible = on
@@ -93,6 +106,9 @@ func _gui_input(e: InputEvent) -> void:
 
 
 func open() -> void:
+	refresh()
+	if not active():
+		return
 	if is_instance_valid(sheet) and not sheet.is_queued_for_deletion():
 		return
 	if PanelTabs.blocked() != "" or host == null:
@@ -104,6 +120,7 @@ func open() -> void:
 
 
 func _draw() -> void:
-	var f := 2 if _n <= 0 else (1 if _hover else 0)  # pusta nie wysuwa kartek
+	var f := 2 if not active() else (1 if _hover else 0)
+	var tint := Color.WHITE if active() else Color.WHITE.lerp(Pal.VOID, DIM)
 	var tex := UiAssets.texture(ART, Vector2i(CELL * Vector2(3, 1)))
-	draw_texture_rect_region(tex, Rect2(Vector2.ZERO, SIZE), Rect2(Vector2(f * CELL.x, 0), CELL))
+	draw_texture_rect_region(tex, Rect2(Vector2.ZERO, SIZE), Rect2(Vector2(f * CELL.x, 0), CELL), tint)

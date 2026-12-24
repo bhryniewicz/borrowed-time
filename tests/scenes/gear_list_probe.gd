@@ -4,12 +4,12 @@
 #   [--items=n] [--locale=en] [--perks=n] [--film] [--shots=<katalog>]
 #   --items=n – tyle przykładowych przedmiotów (z puli Sklepu); brak – prawdziwy stan gry (kupione przez GameAPI);
 #   --perks=n – tyle pokazowych płytek na pasku perków (0 – pasek jak w grze);
-#   --shots – komplet zrzutów PNG; --film – najechanie, otwarcie, dymek, zamknięcie.
+#   --shots – komplet zrzutów PNG; --film – najechanie, otwarcie, zamknięcie.
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
-## Przykładowe przedmioty: towary Sklepu, a dalej perki udające przedmioty (nazwy i opisy z danych gry).
-const SAMPLE_WARES: Array[StringName] = [&"bloodletting", &"frenzy", &"grace"]
+## Przykładowe przedmioty: towar Sklepu, a dalej perki udające przedmioty (nazwy i opisy z danych gry).
+const SAMPLE_WARES: Array[StringName] = [&"grace"]
 const SAMPLE_PERKS: Array[StringName] = [&"clockwork_heart", &"richer_damned", &"quick_recruit", &"mercy_ledger",
 	&"prayer_bones", &"turned_glass", &"slow_grains", &"borrowed_minute", &"steady_hand"]
 
@@ -48,14 +48,14 @@ func _exit_tree() -> void:
 static func sample(n: int) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for id in SAMPLE_WARES:
-		var e := GearItems.entry(DB.counter_item(id), 2 if id == &"bloodletting" else 1)
+		var e := GearItems.entry(DB.counter_item(id), 1)
 		if e["scope"] == "":
 			e["scope"] = "floor"
 		out.append(e)
 	for id in SAMPLE_PERKS:
 		var p := PerkStrip.perk_item(DB.perk(id))
 		out.append({"id": p["id"], "icon_id": p["icon_id"], "name": TranslationServer.translate(p["name_key"]),
-			"desc": p["desc"], "count": 1, "limit": 0, "scope": "floor"})
+			"desc": p["desc"], "count": 2 if id == SAMPLE_PERKS[1] else 1, "limit": 0, "scope": "life" if out.size() % 2 == 1 else "floor"})
 	return out.slice(0, n)
 
 
@@ -89,9 +89,6 @@ func _run_film() -> void:
 	await _wait(0.7)
 	_folder.open()
 	await _wait(1.2)
-	_folder.sheet.point(1)
-	await _wait(1.2)
-	_folder.sheet.point(-1)
 	_folder.sheet.close()
 	await _wait(0.8)
 
@@ -102,6 +99,8 @@ func _run_shots() -> void:
 	_folder.hover(true)
 	await _shot("teczka_najechana" + tag)
 	_folder.open()
+	if _folder.sheet == null:  # bez przedmiotów wykazu nie ma
+		return
 	await _wait(0.4)
 	await _shot("wykaz" + tag)
 	var x := _folder.sheet.close_button
@@ -111,9 +110,6 @@ func _run_shots() -> void:
 	get_viewport().push_input(mm, true)
 	await _wait(0.4)
 	await _shot("wykaz_x_najechany" + tag)
-	if not _folder.sheet.rows.is_empty():
-		_folder.sheet.point(0)
-		await _shot("wykaz_dymek" + tag)
 	_folder.sheet.close()
 	await _wait(0.2)
 	(_first("PanelTabs") as PanelTabs).open(&"shop")

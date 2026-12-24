@@ -114,6 +114,26 @@ func test_rows_call_same_actions() -> void:
 	assert_false(Hourglass.is_paused_by(&"menu"), "piasek rusza")
 
 
+## WYJDŹ: ostatnia pozycja; zlecenie zapisane (jak przy ZAPISZ · MENU), zanim pójdzie `quit_requested`.
+## Bez main.tscn – to main.gd zamyka na ten sygnał grę (tu zamknąłby testy).
+func test_quit_saves_run_before_closing() -> void:
+	Save.enabled = true
+	Save.clear_run(&"test")
+	GameAPI.decide({"id": "open_menu"})
+	var p := (load("res://scenes/screens/menu/pause_menu.tscn") as PackedScene).instantiate() as PauseMenuScreen
+	add_child_autofree(p)
+	await wait_process_frames(2)
+	var row := p.rows().back() as Button
+	assert_eq([String(row.name), row.text, row.disabled], ["Quit", tr("UI_MENU_QUIT"), false])
+	assert_false(Save.has_run(), "przed wyjściem bez zapisu")
+	var seen: Array = []
+	var on_quit := func(d: Dictionary) -> void: seen.append([d.get("saved_run"), Save.has_run()])
+	EventBus.quit_requested.connect(on_quit)
+	row.pressed.emit()
+	EventBus.quit_requested.disconnect(on_quit)
+	assert_eq(seen, [[true, true]], "zapis gotowy, zanim gra się zamknie")
+
+
 func test_plate_centered_on_screen_and_icon_strip() -> void:
 	await _main()
 	var tex := UiAssets.texture(HudMenuCorner.ICON_ID)

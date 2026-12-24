@@ -13,6 +13,7 @@ signal decided(option: StringName)
 const STAY := &"stay"
 const DESCEND := &"descend"
 const INFO_PX := 32
+const INFO_GAP := 8
 const CARD_GAP := 72.0
 
 var _data: Dictionary = {}
@@ -21,6 +22,7 @@ var _options: Array[StringName] = []
 
 func _ready() -> void:
 	super()
+	(_line.get_parent() as Control).add_theme_constant_override(&"separation", INFO_GAP)
 	DocFont.apply(_line, INFO_PX)
 	_line.add_theme_color_override(&"font_color", Pal.BONE)
 	picked.connect(func(i: int) -> void: decided.emit(_options[i]))

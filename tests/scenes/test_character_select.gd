@@ -282,6 +282,7 @@ func test_card_shows_charges_as_icon_and_number() -> void:
 			assert_eq(kind, {Pal.BONE: &"white", Pal.ALARM: &"red", Pal.GRACE: &"green"}[stone], "barwa jak kamień")
 			var title := labels[tr("UI_CREST_%s_NAME" % str(c["id"]).to_upper())] as Label
 			var num := labels[str(int((c["class_power"] as Dictionary)["max"]))] as Label
+			assert_eq(num.get_theme_color(&"font_color"), title.get_theme_color(&"font_color"), "liczba tuszem jak nazwa")
 			var axis := _ink_rect(title, "H").get_center().y
 			var ink := _ink_rect(num, num.text)
 			var hood := icon.get_rect()

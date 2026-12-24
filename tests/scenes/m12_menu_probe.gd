@@ -8,7 +8,7 @@
 #   (otwarta decyzja – MAIN MENU zablokowane), pause_tip (to samo, kursor nad
 #   zablokowaną pozycją), corner (menu w rogu: najechanie, klik, góra/dół, Esc), center (menu na
 #   środku: najechanie, klik w ikonę, najechanie po pozycjach, klik w ikonę),
-#   pause_hover (najechana druga pozycja), pause_tour (film: ikona → pozycje myszą → klawiatura → Esc),
+#   pause_hover (najechana druga pozycja), pause_hover_quit (najechane WYJDŹ), pause_tour (film: ikona → pozycje myszą → klawiatura → Esc),
 #   credits.
 extends Node
 
@@ -39,7 +39,7 @@ func _ready() -> void:
 
 func _after() -> void:
 	await _wait(0.4)
-	if _state in ["pause", "pause_hover", "pause_tour"]:
+	if _state in ["pause", "pause_hover", "pause_hover_quit", "pause_tour"]:
 		await _pause_shots()
 		return
 	match _state:
@@ -116,6 +116,8 @@ func _pause_shots() -> void:
 	var c := get_tree().get_first_node_in_group(HudMenuCorner.GROUP) as Control
 	var at := c.get_global_rect().get_center() if c != null else Vector2(1888, 34)
 	if _state != "pause_tour":
+		while GameAPI.run_save_block() != &"":  # tabliczka piętra na starcie życia też blokuje zapis
+			await get_tree().process_frame
 		GameAPI.decide({"id": "open_menu"})
 		await _wait(0.6)
 	else:
@@ -128,6 +130,9 @@ func _pause_shots() -> void:
 		return
 	if _state == "pause_hover":
 		_mouse(p.rows()[1].get_global_rect().get_center())
+		return
+	if _state == "pause_hover_quit":
+		_mouse((p.rows().back() as Button).get_global_rect().get_center())
 		return
 	for r: Button in p.rows():
 		_mouse(r.get_global_rect().get_center())

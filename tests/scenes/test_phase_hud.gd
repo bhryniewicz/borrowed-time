@@ -1,5 +1,5 @@
 # HUD pętli piętra (PhaseHud) w Piwnicy: bez flagi niewidoczny i bez wpływu na układ, licznik i pasek bossa czytają
-# snapshot, przycisk i Enter wołają właściwą akcję, wybór perka i „Co dalej?” otwierają się na nakładkach logiki
+# snapshot, klik w pasek i Enter wołają właściwą akcję, wybór perka i „Co dalej?” otwierają się na nakładkach logiki
 # i zamykają po wyborze.
 extends GutTest
 
@@ -41,7 +41,6 @@ func test_hidden_without_the_flag() -> void:
 	await wait_process_frames(2)
 	assert_false(_hud.visible)
 	assert_eq(_hud.top_keep(), 0.0)
-	assert_eq(PhaseHud.right_keep(), 0.0, "pasek perków w starym miejscu")
 	assert_false(_hud.offer.screen.visible)
 	assert_false(_hud.offer.reward.visible)
 
@@ -58,27 +57,30 @@ func test_waits_for_the_floor_sign() -> void:
 
 func test_counter_reads_the_snapshot() -> void:
 	await _start()
-	assert_eq(_hud.plaque.head_text(), "FALA 1/4")
-	assert_eq(_hud.plaque.side_text(), Hourglass.format_seconds(ceili(Run.phase.to_json()["left_s"])))
+	assert_true(_hud.timer.visible, "przygotowanie odlicza")
+	assert_eq(_hud.timer.text(), Hourglass.format_seconds(ceili(Run.phase.to_json()["left_s"])))
 	assert_eq(_hud.plaque.cells(), [1, 5, 2, 5] as Array[int], "bieżąca fala, horda, fala, horda")
 	assert_true(FLOW.until(PhaseSystem.HORDE_READY))
 	_sync()
-	assert_eq(_hud.plaque.head_text(), "FALA 2/4")
-	assert_eq(_hud.plaque.side_text(), "HORDA CZEKA")
+	assert_false(_hud.timer.visible, "horda czeka na gracza – nic nie odlicza")
 	assert_eq(_hud.plaque.cells(), [0, 4, 2, 5] as Array[int])
 
 
-func test_button_and_enter_start_the_right_thing() -> void:
+func test_bar_click_and_enter_start_the_right_thing() -> void:
 	await _start()
-	assert_false(_hud.button.disabled)
+	assert_null(_hud.find_child("StartButton", true, false), "przycisk startu usunięty")
+	assert_true(_hud.plaque.ready_to_start)
 	assert_eq(_hud.action(), PhaseSystem.ACTION_START_WAVE)
-	_hud.button.pressed.emit()
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	_hud.plaque._gui_input(click)
 	assert_eq(Run.phase.phase, PhaseSystem.WAVE)
 	_sync()
-	assert_true(_hud.button.disabled, "fala trwa")
+	assert_false(_hud.plaque.ready_to_start, "fala trwa")
 	assert_true(FLOW.until(PhaseSystem.HORDE_READY))
 	_sync()
-	assert_false(_hud.button.disabled)
+	assert_true(_hud.plaque.ready_to_start)
 	assert_eq(_hud.action(), PhaseSystem.ACTION_START_HORDE)
 	var e := InputEventKey.new()
 	e.keycode = KEY_ENTER
@@ -110,7 +112,7 @@ func test_offer_opens_and_closes_after_the_choice() -> void:
 	assert_eq(Run.phase.phase, PhaseSystem.BREAK, "zostaję – przerwa przed następną falą")
 	assert_false(_hud.offer.screen.visible)
 	assert_true(FLOW.until(PhaseSystem.OFFER))
-	await _pick(_hud.offer.screen, 1)
+	await _pick(_hud.offer.screen, 0)  # po ostatniej hordzie jest już tylko karta zejścia
 	assert_eq(Run.phase.depth, 2)
 	assert_true(_hud.sign_view.busy(), "sztandar nowego piętra")
 
@@ -178,7 +180,59 @@ func test_calls_name_the_spell_and_the_spare_time() -> void:
 	assert_eq(_hud.calls.texts(), [] as Array[String], "bez nadwyżki nie ma karteczki")
 	EventBus.emit(&"boss_clock_set", {"limit_s": 60.0, "surplus_s": 5.0, "bonus": 7})
 	assert_eq(_hud.calls.texts(), ["+7 Krwi za zapas czasu"] as Array[String])
+	EventBus.emit(&"spell_cast", {"id": "bolt", "count": 1, "applied": true, "duration_s": 0.0})
+	assert_has(_hud.calls.texts(), "Piorun", "„Ogranicz ruch” – od razu")
+	_hud.calls.clear()
+	Settings.reduce_motion = false
 	EventBus.emit(&"spell_cast", {"id": "mark", "count": 2, "applied": true, "duration_s": 10.0})
-	assert_eq(_hud.calls.texts().size(), 1, "nazwa dopiero po zatrzymaniu bębnów")
+	assert_eq(_hud.calls.texts().size(), 0, "nazwa dopiero po zatrzymaniu bębnów")
 	await wait_until(func() -> bool: return _hud.calls.texts().has("Piętno ×2"), 4.0)
 	assert_has(_hud.calls.texts(), "Piętno ×2")
+
+
+## Kręcenie, którego zaklęcie zadaje bossowi 1 cios (tak samo, jednym wywołaniem, robi BattleReelSystem.pull).
+func _spin_hit() -> void:
+	EventBus.emit(&"battle_reels_spun", {"grid": [], "lines": [0], "spells": [{"id": "bolt", "count": 1, "lines": [0]}],
+		"charges": 1})
+	Run.phase._hit_boss(1, -1)
+	EventBus.emit(&"spell_cast", {"id": "bolt", "count": 1, "applied": true, "duration_s": 0.0})
+
+
+func test_spell_damage_waits_for_the_reels() -> void:
+	Settings.reduce_motion = false
+	await _start()
+	assert_true(FLOW.until(PhaseSystem.HORDE))
+	_sync()
+	var before := _hud.boss.name_text()
+	var hp := Run.phase.boss_hp
+	_spin_hit()
+	assert_eq(Run.phase.boss_hp, hp - 1)
+	_sync()
+	assert_eq(_hud.boss.name_text(), before, "bębny jeszcze jadą")
+	assert_eq(_hud.boss.streak(), 0.0)
+	_hud.sync(Run.snapshot(), PhaseSpellHold.reel_s())
+	assert_ne(_hud.boss.name_text(), before)
+	assert_gt(_hud.boss.streak(), 0.0)
+
+
+func test_spell_damage_shows_at_once_with_reduced_motion() -> void:
+	await _start()
+	assert_true(FLOW.until(PhaseSystem.HORDE))
+	_sync()
+	_spin_hit()
+	assert_gt(_hud.boss.streak(), 0.0)
+	assert_string_contains(_hud.boss.name_text(), "%d / " % Run.phase.boss_hp)
+
+
+func test_running_spells_and_the_boss_limit() -> void:
+	await _start()
+	assert_true(FLOW.until(PhaseSystem.HORDE))
+	_sync()
+	assert_false(_hud.spells.visible)
+	Run.battle._cast("frenzy", 1)
+	_sync()
+	assert_eq(_hud.spells.labels(), {"frenzy": str(ceili(BattleReelSystem.spell_left_s("frenzy")))})
+	assert_eq(_hud.boss.limit_text(), "", "mini-boss bez limitu")
+	var boss := {"kind": "main", "hp": 3, "hp_max": 3, "limit_s": 120.0}
+	_hud.boss.sync(boss)
+	assert_eq(_hud.boss.limit_text(), "LIMIT 2:00")

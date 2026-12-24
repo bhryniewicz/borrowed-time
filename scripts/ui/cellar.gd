@@ -348,6 +348,8 @@ func _on_victim_placed(p: Dictionary) -> void:
 # --- wynik cyklu: klatka wyniku, łup (D270: zabójstwo = ikona `icon_kill`, bez plamy), wstrząs --------------
 
 func _on_cycle_finished(p: Dictionary) -> void:
+	if _phase_hud.hold.defer(_on_cycle_finished.bind(p)):  # cykl skończyło zaklęcie – łup, gdy bębny staną
+		return
 	var mid := int(p.get("machine", -1))
 	var v := _floor.view(mid)
 	if v == null:
@@ -479,7 +481,8 @@ func _on_scar_found(p: Dictionary) -> void:
 ## Pasek na dole pola, wyśrodkowany w polu gry, ale nie na teczce.
 func _place_perk_strip() -> void:
 	var bottom := $BottomLayer as Control
-	_perk_strip.place(bottom.size.x - SidePanelJ4.frame_width() - PhaseHud.right_keep(), GearFolder.KEEP)
+	var w := bottom.size.x - SidePanelJ4.frame_width()
+	_perk_strip.place(w, GearFolder.KEEP, GearFolder.KEEP_MIN)
 
 
 ## Płytki perków: perki biegu (`run.perks` → PerkDef) i noszone Kajdany (`run.years_state.shackles`); pusto – nic.

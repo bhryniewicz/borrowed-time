@@ -90,24 +90,35 @@ func test_folder_opens_sheet_and_three_ways_close() -> void:
 
 
 func test_click_on_paper_keeps_sheet_open() -> void:
+	_buy("bloodletting")
 	var f := _folder()
 	f.open()
 	await wait_process_frames(1)
-	get_viewport().push_input(_click(Vector2(960, 700)), true)
-	assert_false(f.sheet.is_queued_for_deletion())
+	var row := f.sheet.rows[0]
+	for at: Vector2 in [Vector2(960, 700), row.global_position + row.size * 0.5]:
+		get_viewport().push_input(_click(at), true)
+		assert_false(f.sheet.is_queued_for_deletion())
+	assert_eq(row.mouse_filter, Control.MOUSE_FILTER_IGNORE, "wiersz tylko do czytania")
+	assert_eq(f.sheet.find_children("*", "BaseButton", true, false), [f.sheet.close_button], "jedyny przycisk: ×")
 	f.sheet.close()
 
 
-func test_empty_state() -> void:
+func test_empty_folder_is_inactive() -> void:
 	var f := _folder()
 	assert_eq(f._count.text, "", "pusta teczka bez liczby")
-	f.open()
-	assert_eq(f.sheet.rows.size(), 0)
-	assert_eq((f.sheet.find_child("Empty", true, false) as Label).text, tr("UI_GEAR_EMPTY"))
+	f.hover(true)
+	assert_false(f._tip.visible, "bez reakcji na najechanie")
+	assert_eq(f.mouse_default_cursor_shape, Control.CURSOR_ARROW)
+	f._gui_input(_click())
+	assert_null(f.sheet, "bez przedmiotów wykaz się nie otwiera")
+	_buy("bloodletting")
+	f._gui_input(_click())
+	assert_not_null(f.sheet, "pierwszy przedmiot – wykaz od razu dostępny")
 	f.sheet.close()
 
 
 func test_life_end_closes_sheet() -> void:
+	_buy("bloodletting")
 	var f := _folder()
 	f.open()
 	GameAPI.end_life(&"test")
@@ -154,23 +165,22 @@ func test_shop_tiles_follow_purchases() -> void:
 	assert_not_null(s._gear.find_child("Tip", false, false), "dymek po najechaniu")
 
 
-## Teczka ma stałe miejsce: pasek perków zaczyna się za nią i mieści się w polu także przy 12 płytkach.
+## Teczka ma stałe miejsce: pasek perków zaczyna się daleko za nią (przy 12 płytkach bliżej) i mieści się w polu.
 func test_perk_strip_leaves_room_for_folder() -> void:
 	var f := _folder()
 	var strip := PerkStrip.new()
 	_host.add_child(strip)
 	var field := 1920.0 - SidePanelJ4.frame_width()
-	strip.place(field, GearFolder.KEEP)
+	strip.place(field, GearFolder.KEEP, GearFolder.KEEP_MIN)
 	for n: int in [1, 10, 12]:
 		strip.set_items(PerkStrip.demo_items(n))
 		var t := strip.tiles()
 		assert_eq(t.size(), n)
-		assert_gt(t[0].position.x, f.position.x + f.size.x, "%d płytek: za teczką" % n)
-		assert_gte(t[0].position.x, GearFolder.KEEP, "%d płytek: teczka stoi osobno" % n)
+		assert_gte(t[0].position.x, GearFolder.KEEP if n <= 10 else GearFolder.KEEP_MIN, "%d płytek: teczka stoi osobno" % n)
 		assert_lte(t[-1].position.x + PerkStrip.TILE.x + 4.0, field - 20.0, "%d płytek: w polu" % n)
 		if n > 1:
 			assert_gte(t[1].position.x - t[0].position.x, PerkStrip.TILE.x + 4.0, "%d płytek: bez nakładania" % n)
-		if n == 10:  # maksimum na bieg – pełny, równy odstęp
-			for i in range(1, n):
-				var step := t[i].position.x - t[i - 1].position.x
-				assert_eq(step, PerkStrip.TILE.x + PerkStrip.OUTLINE * 2.0 + PerkStrip.GAP, "odstęp %d" % i)
+		if n == 10:  # maksimum na bieg – równy odstęp
+			var step := t[1].position.x - t[0].position.x
+			for i in range(2, n):
+				assert_eq(t[i].position.x - t[i - 1].position.x, step, "odstęp %d" % i)

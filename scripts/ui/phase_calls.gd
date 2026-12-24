@@ -1,6 +1,7 @@
 # PhaseCalls – krótkie napisy walki pod licznikiem fal (PhaseHud, 24.12.2026): nazwa rzuconego zaklęcia (`spell_cast`,
-# dopiero gdy bębny staną; „×2” za dwie linie; przygaszona, gdy zaklęcie nie miało na czym zadziałać) i karteczka
-# „+N Krwi za zapas czasu” (`boss_clock_set` z nadwyżką). Znikają od razu, bez przezroczystości.
+# dopiero gdy bębny staną – z „Ogranicz ruch” od razu; „×2” za dwie linie; przygaszona, gdy zaklęcie nie miało na czym
+# zadziałać) i karteczka „+N Krwi za zapas czasu” (`boss_clock_set` z nadwyżką). Znikają od razu, bez
+# przezroczystości.
 class_name PhaseCalls
 extends VBoxContainer
 
@@ -48,7 +49,7 @@ func _on_spell(p: Dictionary) -> void:
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.add_theme_color_override(&"font_outline_color", Pal.VOID)
 	l.add_theme_constant_override(&"outline_size", 8)
-	_push(l, l, ReelPlay.from_payload({}).rest_s(), SPELL_S)
+	_push(l, l, PhaseSpellHold.reel_s(), SPELL_S)
 
 
 func _on_clock(p: Dictionary) -> void:

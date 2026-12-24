@@ -58,6 +58,8 @@ const KIND := {
 	&"machines": [Pal.VOID, Pal.BONE_SHADE, Pal.BONE, Pal.BONE, Pal.BONE],
 	&"shop": [Pal.VOID, Pal.FLESH_DARK, Pal.FLESH, Pal.BONE_SHADE, Pal.FLESH],
 }
+## jaśniejsza poświata, gdy czeka coś nowego (brąz worka na kamieniu ledwie świeci); ikona zostaje w swoim kolorze
+const NEWS_HALO := {&"shop": Pal.BONE_SHADE}
 
 ## wspólny zegar ruchu wszystkich zakładek (fazy trzymają się razem) i klatka, w której go posunięto
 static var _clock := 0.0
@@ -130,6 +132,8 @@ func _apply() -> void:
 	var ramp: Array = KIND.get(tab, KIND[&"machines"])
 	for i in 5:
 		_mat.set_shader_parameter([&"low", &"mid", &"high", &"top", &"halo"][i], ramp[i])
+	if not _open and NEWS_HALO.has(tab):
+		_mat.set_shader_parameter(&"halo", NEWS_HALO[tab])
 	var k := snappedf(_power(), STEPS)
 	_mat.set_shader_parameter(&"amount", 1.0)  # kolor stale pełny – pulsuje sama poświata
 	_mat.set_shader_parameter(&"glow", k)

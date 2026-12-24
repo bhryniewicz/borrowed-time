@@ -15,13 +15,13 @@ MARK = """
 ...rRRBBBBRRRr...
 ..rRBBRRRRRBRRr..
 .rRBRr.....rRRRr.
-.RBR...rRr...RRR.
-rRBr...RBR...rRRr
-RBR..rRRBRRr..RRR
-RBR..RBBBBBR..RRr
-RRR..rRRBRRr..RRr
-rRRr...RBR...rRrr
-.RRR...rRr...Rrr.
+.RBRRRr...rRRRRR.
+rRBrrRBr.rBRrrRRr
+RBR...rBRBr...RRR
+RBR....RBR....RRr
+RRR...rBRBr...RRr
+rRRrrRBr.rBRrrRrr
+.RRRRRr...rRRRrr.
 .rRRRr.....rRrrD.
 ..rRRRRRRRRRrrD..
 ...DrrrrrrrrrD...
@@ -80,6 +80,8 @@ def blast() -> str:
             if math.hypot(dx, dy) <= rad:
                 d = math.hypot(dx + 3, dy + 3)
                 g[y][x] = "a" if d < 6.0 else ("A" if d < 9.4 else "W")
+                if math.hypot(dx, dy) > rad - 1.1 and dx + dy < -4:
+                    g[y][x] = "F"  # krawędź w świetle – kula nie ginie na ciemnym kamieniu
     for x, y in ((5, 10), (6, 10), (5, 11), (6, 9), (7, 9), (4, 11), (4, 12)):
         g[y][x] = "B"
     for x, y in ((7, 10), (5, 12), (4, 13), (8, 9)):

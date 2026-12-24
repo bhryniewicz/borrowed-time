@@ -128,8 +128,8 @@ func _draw() -> void:
 	_draw_stone(row, dy, open)
 	var news := fresh and not disabled and not open
 	var sig := news or open or _signal.hopping()
-	var icon := icon_id(over)
-	if sig:  # sygnał barwi zwykłą ikonę
+	var icon := icon_id(over and not sig)
+	if sig:  # sygnał barwi zwykłą ikonę; `_lit` w rampie zbielałaby – najechanie widać po płycie
 		icon = StringName(String(icon).trim_suffix("_stone").trim_suffix("_off"))
 	var tex := UiAssets.texture(icon, ICON_SIZE)
 	var o := (_icon_c - tex.get_size() * 0.5 + Vector2(0, dy)).round()

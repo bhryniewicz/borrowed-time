@@ -33516,7 +33516,7 @@
       "display_scale": 1.0,
       "filter": "nearest",
       "frames": 1,
-      "note": "Tabliczka licznika fal (PhasePlaque).",
+      "note": "NIEUŻYWANA od 24.12.2026 (pasek fal = BannerCloth). Tabliczka licznika fal (PhasePlaque).",
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_phase_hud.py (24.12.2026 – ROBOCZE)"
@@ -33525,8 +33525,8 @@
       "id": "phase_marks",
       "file": "assets/ui/phase/phase_marks.png",
       "size": [
-        14,
-        15
+        10,
+        11
       ],
       "scale": 2,
       "frames": 6,
@@ -33551,7 +33551,7 @@
     },
     {
       "id": "reel_sym_mark",
-      "file": "assets/ui/reels/sym_seal.png",
+      "file": "assets/ui/reels/sym_mark.png",
       "size": [
         84,
         84
@@ -33560,15 +33560,15 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "plik innego symbolu bębna (24.12.2026 – ZASTĘPCZE)",
+      "source": "art/v3/gen_spell_symbols.py (24.12.2026)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "scab",
-      "note": "Automat bitewny: Piętno – zastępczo pieczęć (sym_seal). Do narysowania."
+      "note": "Automat bitewny: Piętno – rozżarzone żelazo do piętnowania."
     },
     {
       "id": "reel_sym_frenzy",
-      "file": "assets/ui/reels/sym_key.png",
+      "file": "assets/ui/reels/sym_frenzy.png",
       "size": [
         84,
         84
@@ -33577,11 +33577,11 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "plik innego symbolu bębna (24.12.2026 – ZASTĘPCZE)",
+      "source": "art/v3/gen_spell_symbols.py (24.12.2026)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "alarm",
-      "note": "Automat bitewny: Rozruch – zastępczo klucz (sym_key). Do narysowania."
+      "note": "Automat bitewny: Rozruch – zębatka z podwójną strzałką."
     },
     {
       "id": "reel_sym_blood_rain",
@@ -33602,7 +33602,7 @@
     },
     {
       "id": "reel_sym_blast",
-      "file": "assets/ui/reels/sym_skull.png",
+      "file": "assets/ui/reels/sym_blast.png",
       "size": [
         84,
         84
@@ -33611,11 +33611,11 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "plik innego symbolu bębna (24.12.2026 – ZASTĘPCZE)",
+      "source": "art/v3/gen_spell_symbols.py (24.12.2026)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "bone",
-      "note": "Automat bitewny: Wybuch (waga 0) – zastępczo czaszka (sym_skull). Do narysowania."
+      "note": "Automat bitewny: Wybuch (waga 0) – bomba z iskrą."
     }
   ]
 }

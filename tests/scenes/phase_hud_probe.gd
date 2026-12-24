@@ -1,9 +1,11 @@
 # Sonda HUD-u faz (PhaseHud) w prawdziwej grze: włącza `phase.enabled` nadpisaniem i dochodzi do wskazanej fazy.
 # Gra ręczna: godot --path . res://tests/scenes/phase_hud_probe.tscn   (zwykłe piętro od przygotowania)
 # Opcje: [--phase=prep_start|wave|break|horde_ready|horde|reward|offer] [--wave=<n>] – od której fali planu szukać fazy;
-#   [--depth=<n>] – piętro; [--machines=<n>] [--perks=<n>] [--lang=pl|en] [--rm] [--hover] – kursor na przycisku
+#   [--depth=<n>] – piętro; [--machines=<n>] [--perks=<n>] [--lang=pl|en] [--rm] [--hover] – kursor na pasku fal
 #   [--real] – plan i życie bossa z danych; bez tego krótkie fale (szybkie zrzuty) i boss na 5 trafień
 #   [--spin] – w hordzie od razu kręci automatem bitewnym (wagi podkręcone, żeby trafiła się linia)
+#   [--cast=mark,frenzy] – w hordzie rzuca same zaklęcia (trwające); [--limit=<s>] – limit zegara w ostatniej hordzie
+#   [--horda] – film: horda z kilkoma kręceniami, każde z linią innego zaklęcia (HORDA_SPELLS)
 #   [--film] – start fali → przerwa → horda z kręceniem → perk → „Co dalej?” → zejście
 extends Node
 
@@ -18,11 +20,13 @@ const FILM_PLAN: Array[Dictionary] = [{"kind": "wave", "count": 1}, {"kind": "wa
 const SYMBOLS: Array[Dictionary] = [{"id": "bolt", "weight": 14, "spell": "bolt"},
 	{"id": "mark", "weight": 1, "spell": "mark"}, {"id": "frenzy", "weight": 1, "spell": "frenzy"},
 	{"id": "blood_rain", "weight": 4, "spell": "blood_rain"}, {"id": "overtime", "weight": 1, "spell": "overtime"}]
+const HORDA_SPELLS: Array[String] = ["bolt", "mark", "frenzy", "bolt"]
 const MAX_TICKS := 60000
 const REST := Vector2(1180, 700)
 const CURSOR_K := 7.0
 
-var _arg := {"phase": "prep_start", "wave": "1", "depth": "1", "machines": "4", "perks": "0", "lang": "pl"}
+var _arg := {"phase": "prep_start", "wave": "1", "depth": "1", "machines": "4", "perks": "0", "lang": "pl", "cast": "",
+	"limit": "0"}
 var _flags: Array[String] = []
 var _hud: PhaseHud
 var _cursor: ProbeCursor
@@ -40,7 +44,7 @@ func _ready() -> void:
 	Settings.reduce_motion = "--rm" in _flags
 	TranslationServer.set_locale(str(_arg["lang"]))
 	add_child(MAIN.instantiate())
-	if "--film" in _flags:
+	if "--film" in _flags or "--horda" in _flags:
 		_cursor = ProbeCursor.add_to(self, REST)
 	_setup.call_deferred()
 
@@ -52,6 +56,11 @@ func _setup() -> void:
 		DB.floors = {"plans": [FILM_PLAN if film else PLAN]}
 		over["phase.boss.mini_hp"] = 7 if film else 5
 		over["battle_reels.symbols"] = SYMBOLS
+	if float(_arg["limit"]) > 0.0:
+		over["phase.boss.limit_s.mini_end"] = float(_arg["limit"])
+	if "--horda" in _flags:
+		over["phase.boss.mini_hp"] = 12
+		over["battle_reels.charge_every_s"] = 3
 	GameAPI.start_life({"seed": 5, "overrides": over})
 	Run.earn(&"blood", 4000, &"probe")
 	Run.earn(&"souls", 4000, &"probe")
@@ -65,6 +74,8 @@ func _setup() -> void:
 		Run.perks.append(id)
 	if film:
 		_film()
+	elif "--horda" in _flags:
+		_horda()
 	else:
 		_skip_to(StringName(str(_arg["phase"])), int(_arg["wave"]), int(_arg["depth"]))
 		if "--spin" in _flags:
@@ -72,8 +83,10 @@ func _setup() -> void:
 				await get_tree().process_frame
 			await _wait(0.6)
 			_lever().pull()
+		for id: String in str(_arg["cast"]).split(",", false):
+			Run.battle._cast(id, 1)
 		if "--hover" in _flags:
-			_target = _hud.button.get_global_rect().get_center()
+			_target = _hud.plaque.get_global_rect().get_center()
 
 
 ## Przeskakuje fazy akcją debug (fale puste) aż do wskazanej; `wave` – numer wpisu planu, od którego się liczy.
@@ -123,12 +136,30 @@ func _film() -> void:
 	get_tree().quit()
 
 
+func _horda() -> void:
+	_skip_to(PhaseSystem.HORDE_READY, 4, 1)
+	while not _hud.visible:
+		await get_tree().process_frame
+	await _wait(0.6)
+	await _click_start()
+	_target = _lever().get_global_rect().get_center()
+	await _wait(1.6)
+	for id in HORDA_SPELLS:
+		var list: Array = []
+		for s: Dictionary in SYMBOLS:
+			list.append(s.merged({"weight": 12 if s["id"] == id else 2}, true))
+		DB.balance.override("battle_reels.symbols", list)
+		_click()
+		await _wait(3.2)
+	get_tree().quit()
+
+
 func _lever() -> ReelLever:
 	return get_tree().root.find_child("Lever", true, false) as ReelLever
 
 
 func _click_start() -> void:
-	_target = _hud.button.get_global_rect().get_center()
+	_target = _hud.plaque.get_global_rect().get_center()
 	await _wait(0.8)
 	_click()
 	await _wait(0.4)

@@ -205,7 +205,7 @@ static func _power(n: Control, c: Dictionary) -> void:
 	icon.mouse_filter = Control.MOUSE_FILTER_PASS
 	icon.tooltip_text = n.tr("UI_CS_CHARGES")
 	n.add_child(icon)
-	var num := silk(_charges(c), NAME_PX, Pal.BLOOD)
+	var num := silk(_charges(c), NAME_PX, Pal.INK)
 	DocFont.apply(num, NAME_PX, true)
 	var ink := ink_box(DocFont.BOLD, NAME_PX, num.text)
 	var mid := icon.position.y + ICON_SIZE.y * 0.5

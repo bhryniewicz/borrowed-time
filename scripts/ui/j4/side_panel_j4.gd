@@ -126,6 +126,8 @@ func _make_reels() -> void:
 	add_child(_hot)
 	var battle := BattleReelView.new()  # automat bitewny pętli piętra (24.12.2026; poza trybem walki nic nie robi)
 	battle.grid = _reels
+	battle.res_row = _res
+	battle.niche = _niche
 	add_child(battle)
 	var near := ReelNearMiss.new()  # „prawie trafione” bonusu – nad bębnami i wajchą, pod okrzykami
 	near.grid = _reels

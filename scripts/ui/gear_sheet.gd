@@ -1,6 +1,6 @@
 # GearSheet – druk „Wykaz wyposażenia” (WYKAZ W-1) na środku ekranu: lista posiadanych przedmiotów (GearItems) –
-# ikona, nazwa, działanie, dopisek „na to piętro” / „do końca zlecenia”, sztuki. Najechanie na wiersz – dymek. Druk
-# niczego nie zmienia. Zamyka: klik w tło, X w rogu druku, Esc, a także inny ekran, wybór w automacie i koniec życia.
+# sama ikona na papierze, nazwa, działanie, dopisek „na to piętro” / „do końca zlecenia”, sztuki. Lista tylko do
+# czytania: wiersze nie reagują na mysz. Zamyka: klik w tło, X w rogu druku, Esc, a także inny ekran, wybór w automacie i koniec życia.
 # Rozgrywka pod spodem widoczna i przyciemniona; ekran jest od razu, bez malowania tła. Druk NIE zatrzymuje
 # czasu (decyzja autora): piasek leci także podczas czytania wykazu.
 # Papier: `form_gear` / `form_gear_tall` (art/v3/gen_gear_list.py).
@@ -25,13 +25,11 @@ const SHADOW_A := 0.6
 const DIM_A := 0.72
 const OPEN_S := 0.16
 const DROP := 36.0
-const TIP_W := 380.0
 
 var close_button: CloseX
 var rows: Array[Row] = []
 var _dim: ColorRect
 var _sheet: Control
-var _tip: PanelContainer
 var _t := 0.0
 var _h := 720.0
 
@@ -84,15 +82,11 @@ func _build(items: Array[Dictionary]) -> void:
 	_band(tr("UI_FORM_COMPANY"), HORIZONTAL_ALIGNMENT_LEFT)
 	_band(tr("UI_GEAR_NO"), HORIZONTAL_ALIGNMENT_RIGHT)
 	text(_sheet, tr("UI_GEAR_TITLE"), TITLE_PX, Pal.INK, TITLE)
-	if items.is_empty():
-		_build_empty()
 	var pitch := PITCH
 	if not items.is_empty():
 		pitch = clampf(floorf((_h - ROWS.x - ROWS.y) / items.size()), PITCH_MIN, PITCH)
 	for i in items.size():
 		var r := Row.new(items[i], Rect2(TITLE.position.x, ROWS.x + i * pitch, TITLE.size.x, pitch))
-		r.mouse_entered.connect(point.bind(i))
-		r.mouse_exited.connect(point.bind(-1))
 		_sheet.add_child(r)
 		rows.append(r)
 	close_button = CloseX.new(X)
@@ -106,15 +100,6 @@ func _band(s: String, align: HorizontalAlignment) -> void:
 	_sheet.add_child(l)
 
 
-func _build_empty() -> void:
-	var mid := ROWS.x + (_h - ROWS.x - ROWS.y) * 0.5
-	var a := text(_sheet, tr("UI_GEAR_EMPTY"), 32, Pal.BLOOD, Rect2(TITLE.position.x, mid - 60, TITLE.size.x, 48), true)
-	var b := text(_sheet, tr("UI_GEAR_EMPTY_DESC"), 24, Pal.SCAB_DEEP, Rect2(TITLE.position.x, mid, TITLE.size.x, 40))
-	a.name = "Empty"
-	for l: Label in [a, b]:
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-
-
 ## Pismo maszynowe w polu `r`, w pionie na środku.
 static func text(to: Control, s: String, px: int, col: Color, r: Rect2, bold := false, wrap := false) -> Label:
 	var l := LevelPaper.body(s, col, r) if wrap else LevelPaper.ink(s, px, col, r)
@@ -125,7 +110,7 @@ static func text(to: Control, s: String, px: int, col: Color, r: Rect2, bold := 
 	return l
 
 
-# --- ruch i dymek ---------------------------------------------------------------------------------------------------
+# --- ruch ------------------------------------------------------------------------------------------------------------
 
 func _process(delta: float) -> void:
 	if PanelTabs.blocked() != "":  # wybór w automacie ma pierwszeństwo
@@ -140,23 +125,6 @@ func _place() -> void:
 	_dim.color.a = DIM_A * e
 	_sheet.modulate.a = e
 	_sheet.position = ((size - _sheet.size) * 0.5 - Vector2(0, DROP * (1.0 - e))).round()
-
-
-## Dymek wiersza `i` (-1 – żaden).
-func point(i: int) -> void:
-	if _tip != null:
-		_tip.queue_free()
-		_tip = null
-	for k in rows.size():
-		rows[k].lit = k == i
-	if i < 0:
-		return
-	_tip = GearItems.tip(rows[i].item, TIP_W)
-	add_child(_tip)
-	_tip.reset_size()
-	var r := Rect2(_sheet.position + rows[i].position, rows[i].size)
-	_tip.position = Vector2(_sheet.position.x + W + UiTip.GAP * 2.0, r.get_center().y - _tip.size.y * 0.5).round()
-	_tip.position.y = clampf(_tip.position.y, UiTip.EDGE, size.y - _tip.size.y - UiTip.EDGE)
 
 
 # --- wejście --------------------------------------------------------------------------------------------------------
@@ -178,29 +146,24 @@ func _input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-## Wiersz wykazu: ikona na ciemnym kwadracie, nazwa, opis z dopiskiem, sztuki; pod spodem linijka.
+## Wiersz wykazu: ikona, nazwa, opis z dopiskiem, sztuki; pod spodem linijka.
 class Row:
 	extends Control
 
 	var item: Dictionary
-	var lit := false:
-		set(v):
-			lit = v
-			queue_redraw()
 
 	func _init(it: Dictionary, r: Rect2) -> void:
 		item = it
 		name = "Row_%s" % str(it["id"])
 		position = r.position
 		size = r.size
-		mouse_filter = Control.MOUSE_FILTER_STOP
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func _ready() -> void:
 		var big := size.y >= GearSheet.BIG
-		var slot := size.y - (14.0 if big else 6.0)
+		var slot := size.y - (10.0 if big else 4.0)
 		var box := Rect2(4, (size.y - slot) * 0.5, slot, slot)
-		add_child(LevelPaper.rect(box, Pal.VOID))
-		add_child(GearItems.icon(StringName(str(item["icon_id"])), box.grow(-4)))
+		add_child(GearItems.icon(StringName(str(item["icon_id"])), box, Pal.INK, 1))
 		var x := box.end.x + 14.0
 		var name_w := 232.0
 		GearSheet.text(self, str(item["name"]), 24 if big else 19, Pal.INK, Rect2(x, 0, name_w, size.y), true, true)
@@ -219,8 +182,6 @@ class Row:
 			c.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
 	func _draw() -> void:
-		if lit:
-			draw_rect(Rect2(0, 1, size.x, size.y - 2), Color(Pal.FLESH, 0.35))
 		draw_rect(Rect2(0, size.y - 1, size.x, 1), Color(Pal.SCAB, 0.5))
 
 

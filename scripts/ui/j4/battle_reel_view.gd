@@ -2,6 +2,8 @@
 # (`run.battle_reels`, BattleReelSystem.active) podmienia symbole ReelGrid na symbole zaklęć, kręci po zdarzeniu
 # `battle_reels_spun`, po zatrzymaniu podświetla trafione linie po krawędzi kamienia (ReelCellShape) i pokazuje pod
 # zegarem lampki ładunków z odliczaniem do następnego. Po walce wraca siatka zwykłego automatu.
+# Krew, Dusze i czas z zaklęcia są w stanie gry od razu – liczniki pokazują je dopiero, gdy bębny staną (te same
+# wstrzymania co w zwykłym automacie: ResourceRowJ4.hold, HourglassNiche.hold_ticks).
 # Wajcha sama woła `battle_pull` (ReelLever._action). Tylko czyta stan i zdarzenia; poza trybem walki nic nie rysuje.
 class_name BattleReelView
 extends Control
@@ -17,8 +19,12 @@ const WIN_S := 1.6  # podświetlenie trafionych linii po zatrzymaniu
 const BLINK_S := 0.12
 const DIM := 0.45  # przyciemnienie nietrafionych pól
 const POLL_S := 0.1
+const SAND: StringName = &"sand"
+const CURRENCIES: Array[StringName] = [&"blood", &"souls"]
 
 var grid: ReelGrid
+var res_row: ResourceRowJ4
+var niche: HourglassNiche
 
 var _on := false
 var _data := {}
@@ -27,6 +33,9 @@ var _pending: Array = []  # zaklęcia kręcenia w ruchu
 var _wins: Array = []  # [{cells, color}] podświetlone linie
 var _win_t := 0.0
 var _wait := false
+var _to_cast := 0  # zaklęcia, których `spell_cast` jeszcze nie przyszło
+var _before := {}  # stan liczników w chwili kręcenia
+var _held := {}  # wstrzymane: klucz → ile
 var _lamps: Control
 var _left: Label
 
@@ -51,6 +60,7 @@ func _ready() -> void:
 	_left.name = "NextCharge"
 	_lamps.add_child(_left)
 	EventBus.battle_reels_spun.connect(_on_spun)
+	EventBus.spell_cast.connect(_on_cast)
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: _reset())
 	EventBus.life_ended.connect(func(_p: Dictionary) -> void: _reset())
 
@@ -68,6 +78,8 @@ func _reset() -> void:
 	_on = false
 	_wait = false
 	_pending = []
+	_to_cast = 0
+	_held = {}
 	_wins = []
 	_data = {}
 	_lamps.visible = false
@@ -83,6 +95,7 @@ func _process(delta: float) -> void:
 		_sync()
 	if _wait and not grid.busy():
 		_wait = false
+		_release()
 		_show_wins()
 	if not _wins.is_empty():
 		_win_t += delta
@@ -135,8 +148,42 @@ func _on_spun(p: Dictionary) -> void:
 	_pending = p["spells"]
 	grid.spin_to(p["grid"], int(Run.battle.spins))
 	_wait = true
+	_to_cast = 0 if Settings.reduce_motion else _pending.size()
+	_before = {SAND: _amount(SAND)}
+	for k: StringName in CURRENCIES:
+		_before[k] = _amount(k)
 	_poll = 0.0
 	queue_redraw()
+
+
+## Po ostatnim zaklęciu kręcenia: to, co przybyło od pociągnięcia, czeka na bębny.
+func _on_cast(_p: Dictionary) -> void:
+	if _to_cast <= 0:
+		return
+	_to_cast -= 1
+	if _to_cast > 0:
+		return
+	for k: StringName in _before:
+		_held[k] = maxi(0, _amount(k) - int(_before[k]))
+	for k: StringName in CURRENCIES:
+		res_row.hold(k, _held[k])
+	niche.hold_ticks(_held[SAND])
+
+
+## ReelGrid kończy pociągnięcie w tej samej chwili (ReelHud zdejmuje wtedy wstrzymania) – tu podskok licznika.
+func _release() -> void:
+	for k: StringName in _held:
+		if int(_held[k]) <= 0:
+			continue
+		if k == SAND:
+			niche.release_ticks(_held[k])
+		else:
+			res_row.release(k, _held[k])
+	_held = {}
+
+
+static func _amount(k: StringName) -> int:
+	return Run.sand_ticks if k == SAND else Run.currency_value(k)
 
 
 func _show_wins() -> void:

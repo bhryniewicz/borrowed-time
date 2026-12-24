@@ -1,5 +1,5 @@
-# GearShelf – posiadane przedmioty w Sklepie: rząd małych kamiennych kafelków w prawym górnym rogu pola, wzorem
-# magazynu Alembiku (AlembicStore). Kafelek: ikona, a od dwóch sztuk liczba `×N` w rogu; najechanie – dymek (nazwa,
+# GearShelf – posiadane przedmioty w Sklepie: rząd samych ikon (bez płytek) w prawym górnym rogu pola, na linii
+# magazynu Alembiku (AlembicStore). Pozycja: ikona, a od dwóch sztuk liczba `×N` w rogu; najechanie – dymek (nazwa,
 # działanie, zasięg). Bez przedmiotów rzędu nie ma. Kafelki dostawiają się w lewo, do sztandaru ekranu.
 # Wyłącznik całości: ENABLED.
 class_name GearShelf
@@ -8,7 +8,7 @@ extends Control
 const ENABLED := true
 const TILE := Vector2(84, 84)
 const GAP := 8.0
-const ICON := 60.0
+const ICON := 76.0
 const EDGE := 24.0  # od prawej krawędzi pola
 const TOP := 48.0  # linia tkaniny sztandaru (jak w Alembiku)
 const PER_ROW := 11  # więcej – drugi rząd
@@ -53,7 +53,7 @@ func refresh() -> void:
 	_tiles.clear()
 	var cols := mini(PER_ROW, _items.size())
 	for i in _items.size():
-		var t := Tile.new(_items[i], i)
+		var t := Tile.new(_items[i])
 		@warning_ignore("integer_division")
 		t.position = Vector2((cols - 1 - i % PER_ROW) * (TILE.x + GAP), (i / PER_ROW) * (TILE.y + GAP))
 		t.mouse_entered.connect(point.bind(i))
@@ -89,54 +89,45 @@ func point(i: int) -> void:
 	_tip.position = Vector2(minf(x, size.x - _tip.size.x), t.position.y + TILE.y + UiTip.GAP * 1.5).round()
 
 
-## Kamień jak kafelek perka i kryształu: twardy cień, obrys, malowany kamień ze ściętymi rogami.
+## Przedmiot na półce: sama ikona z ciemnym obrysem (bez płytki), w spoczynku lekko przygaszona; najechana – w pełnym
+## świetle i uniesiona (bez uniesienia przy „Ogranicz ruch”).
 class Tile:
 	extends Control
+
+	const DIM_IDLE := 0.2
+	const LIFT := 4.0
 
 	var item: Dictionary
 	var lit := false:
 		set(v):
 			lit = v
-			queue_redraw()
-	var _slot := 0
+			if _icon != null:
+				_pose()
+	var _icon: TextureRect
+	var _y := 0.0
 
-	func _init(it: Dictionary, i: int) -> void:
+	func _init(it: Dictionary) -> void:
 		item = it
-		_slot = i
 		name = "Gear_%s" % str(it["id"])
 		size = GearShelf.TILE
 		mouse_filter = Control.MOUSE_FILTER_STOP
-		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+
+	func _pose() -> void:
+		_icon.self_modulate = Color.WHITE if lit else Color.WHITE.lerp(Pal.VOID, DIM_IDLE)
+		_icon.position.y = _y - (LIFT if lit and not Settings.reduce_motion else 0.0)
 
 	func _ready() -> void:
 		var box := Rect2((size - Vector2.ONE * GearShelf.ICON) * 0.5, Vector2.ONE * GearShelf.ICON)
-		add_child(GearItems.icon(StringName(str(item["icon_id"])), box))
+		_icon = GearItems.icon(StringName(str(item["icon_id"])), box, Pal.VOID, 2)
+		_y = _icon.position.y
+		add_child(_icon)
+		_pose()
 		if int(item["count"]) < 2:
 			return
 		var l := UiBits.label("×%d" % int(item["count"]), &"LabelTitle", Pal.BONE)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		l.add_theme_color_override(&"font_outline_color", Pal.VOID)
 		l.add_theme_constant_override(&"outline_size", 8)
-		l.size = Vector2(size.x - 6, 28)
-		l.position = Vector2(0, size.y - 32)
+		l.size = Vector2(size.x, 28)
+		l.position = Vector2(0, size.y - 28)
 		add_child(l)
-
-	func _draw() -> void:
-		var cut := PerkStrip.CHAMFER
-		var o := PerkStrip.OUTLINE
-		var outer := Rect2(Vector2.ZERO, size)
-		draw_colored_polygon(CharStoneRow._chamfer(Rect2(PerkStrip.SHADOW, size), cut + o), Pal.INK)
-		draw_colored_polygon(CharStoneRow._chamfer(outer, cut + o), Pal.VOID)
-		var inner := outer.grow(-o)
-		var pts := CharStoneRow._chamfer(inner, cut)
-		var tex := UiAssets.texture(PerkStrip.STONE_ID)
-		var src := SidePanelSlots.rect("reel_%d" % (_slot % PerkStrip.STONE_SLOTS)).grow(-2.0)
-		var uvs := PackedVector2Array()
-		for p in pts:
-			uvs.append((src.position + (p - inner.position) / inner.size * src.size) / tex.get_size())
-		var tint := Color.WHITE.lerp(Pal.VOID_DEEP, CharStoneRow.DIM_IDLE) * (CharStoneRow.LIT if lit else 1.0)
-		draw_polygon(pts, PackedColorArray([Color(tint, 1.0)]), uvs, tex)
-		if lit:
-			var rim := CharStoneRow._chamfer(outer.grow(-1.0), cut + 1.0)
-			rim.append(rim[0])
-			draw_polyline(rim, Pal.BONE_SHADE, o)
