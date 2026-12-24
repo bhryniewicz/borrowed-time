@@ -892,6 +892,8 @@ func _effect_known(t: StringName) -> bool:
 func _validate_m6() -> Array[String]:
 	var out: Array[String] = []
 	var keys := _string_keys()
+	out.append_array(ReelSystem.validate_bonus())
+	out.append_array(AlembicDistill.validate())
 	for kind in ALEMBIC_KINDS:
 		var w := alembic_weights(kind)
 		if w.is_empty():

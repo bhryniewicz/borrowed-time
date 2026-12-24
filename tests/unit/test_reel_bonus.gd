@@ -48,7 +48,7 @@ func _spin_until_bonus() -> Dictionary:
 	return {}
 
 
-## Worek bonusu z jedna nagroda (cala siatka = ta nagroda).
+## Worek bonusu z jedna nagroda (beben = samo to pole).
 func _only(id: String) -> void:
 	var one: Array = []
 	for s: Variant in DB.balance.get_value("reels.bonus.symbols", []):
@@ -105,6 +105,8 @@ func test_normal_spin_switches_to_bonus_mode() -> void:
 	assert_eq(snap["bonus_spins_left"], ReelSystem.bonus_spins_cfg())
 	assert_eq(snap["bonus_symbols"], ["big_blood", "big_souls", "big_sand", "schematic", "jackpot"])
 	assert_eq(snap["last_bonus"], {})
+	assert_true(bool(snap["bonus_drum"]["active"]))
+	assert_eq(int(snap["bonus_drum"]["field"]), -1)
 
 
 func test_bonus_spin_is_free_and_returns_to_normal() -> void:
@@ -131,89 +133,109 @@ func test_bonus_spin_is_free_and_returns_to_normal() -> void:
 	assert_false(bool(back["enabled"]), "zwykly spin znow kosztuje (piasek = koszt)")
 
 
-func test_each_reel_pays_own_prize() -> void:
-	var g := ["big_blood", "big_souls", "big_sand"]
-	assert_false(ReelSystem.bonus_is_triple(g))
-	var prizes := ReelSystem.bonus_prizes_for(g)
-	assert_eq(prizes.size(), 3, "kazdy beben placi")
-	var syms: Array = []
-	for i in prizes.size():
-		var p: Dictionary = prizes[i]
-		syms.append(p["sym"])
-		assert_eq(int(p["reel"]), i)
-		assert_eq(p["cells"], [i])
-		assert_eq(float(p["mult"]), 1.0)
-		assert_false(p.has("line"))
-	assert_eq(syms, g)
-	assert_eq(prizes[0]["res"], "blood")
-	assert_eq(int(prizes[0]["amount"]), int(_amount("big_blood")))
-	assert_eq(float(prizes[2]["amount"]), _amount("big_sand"))
+## Jeden wielki beben (decyzja autora 24.12.2026): jeden rzut = jedna nagroda, dodana od razu.
+func test_one_throw_pays_exactly_one_prize() -> void:
+	for id: String in ["big_blood", "big_souls", "big_sand", "jackpot"]:
+		DB.reset_overrides()
+		_only(id)
+		var before := {"blood": Run.blood, "souls": Run.souls, "sand": Run.sand_ticks}
+		var r := Run.reels.spin_bonus()
+		assert_eq(r["sym"], id)
+		assert_eq((r["prizes"] as Array).size(), 1)
+		assert_eq(float(r["amount"]), _amount(id), "kwota z danych, bez mnoznikow")
+		var gained := {"blood": Run.blood - before["blood"], "souls": Run.souls - before["souls"],
+			"sand": DB.balance.ticks_to_s(Run.sand_ticks - before["sand"])}
+		for res: String in gained:
+			assert_eq(float(gained[res]), _amount(id) if res == r["res"] else 0.0, "%s: %s" % [id, res])
+		assert_eq(bool(r["jackpot"]), id == "jackpot")
+		assert_eq(r["big"], r["jackpot"])
 
 
-func test_two_same_is_not_triple() -> void:
-	var prizes := ReelSystem.bonus_prizes_for(["big_souls", "big_souls", "big_blood"])
-	assert_false(ReelSystem.bonus_is_triple(["big_souls", "big_souls", "big_blood"]))
-	for p: Variant in prizes:
-		assert_eq(float((p as Dictionary)["mult"]), 1.0)
+func test_drum_fields_match_bag() -> void:
+	var fields := ReelSystem.bonus_fields()
+	assert_eq(fields.size(), 8, "8 pol wielkiego bebna")
+	var chance := {}
+	var total := 0.0
+	for i in fields.size():
+		var f: Dictionary = fields[i]
+		assert_eq(int(f["idx"]), i)
+		assert_eq(f["sym"], str(DB.balance.get_value("reels.bonus.drum")[i]))
+		chance[f["sym"]] = float(chance.get(f["sym"], 0.0)) + float(f["chance"])
+		total += float(f["chance"])
+	assert_almost_eq(total, 1.0, 0.0001)
+	var bag := 0.0
+	for id in ReelSystem.bonus_symbol_ids():
+		bag += float(ReelSystem.bonus_symbol_def(id)["weight"])
+	for id in ReelSystem.bonus_symbol_ids():
+		assert_almost_eq(float(chance[id]), float(ReelSystem.bonus_symbol_def(id)["weight"]) / bag, 0.0001, id)
+	assert_eq(ReelSystem.validate_bonus(), [])
 
 
-func test_triple_multiplier() -> void:
-	var g := ["big_souls", "big_souls", "big_souls"]
-	assert_true(ReelSystem.bonus_is_triple(g))
-	var prizes := ReelSystem.bonus_prizes_for(g)
-	assert_eq(prizes.size(), 3)
-	var mult := float(DB.balance.get_value("reels.bonus.line_mult", 0))
-	assert_gt(mult, 1.0)
-	for p: Variant in prizes:
-		assert_eq(float((p as Dictionary)["mult"]), mult)
-		assert_eq(int((p as Dictionary)["amount"]), roundi(_amount("big_souls") * mult))
+## Szansa pola na ekranie = szansa w kodzie (10 000 rzutow, ±1,5 pkt).
+func test_drum_field_chance_statistics() -> void:
+	Rng.set_seed(42)
+	Meta.scars = 100000
+	var fields := ReelSystem.bonus_fields()
+	var hits: Array = []
+	hits.resize(fields.size())
+	hits.fill(0)
+	var weights := fields.map(func(f: Dictionary) -> float: return f["weight"])
+	for _i in 10000:
+		hits[int(Rng.pick_weighted(ReelSystem.STREAM_BONUS, range(fields.size()), weights))] += 1
+	for i in fields.size():
+		assert_almost_eq(hits[i] / 10000.0, float(fields[i]["chance"]), 0.015)
 
 
-func test_jackpot_biggest_payout() -> void:
-	EventBus.reels_bonus_spun.connect(_on_event)
-	_only("jackpot")
-	var blood0 := Run.blood
-	var r := Run.reels.spin_bonus()
-	assert_true(bool(r["jackpot"]))
-	assert_true(bool(r["triple"]))
-	var jm := ReelSystem.bonus_line_mult("jackpot")
-	assert_gt(jm, float(DB.balance.get_value("reels.bonus.line_mult", 0)))
-	var expect := roundi(_amount("jackpot") * jm) * ReelSystem.bonus_reel_count()
-	assert_eq(int(r["total"]["blood"]), expect)
-	assert_eq(Run.blood - blood0, expect)
-	# najwieksza mozliwa wyplata Krwi: trojka innej nagrody krwawej daje mniej
-	DB.reset_overrides()
-	_only("big_blood")
-	var other := Run.reels.spin_bonus()
-	assert_true(bool(other["triple"]))
-	assert_false(bool(other["jackpot"]))
-	assert_lt(int(other["total"]["blood"]), expect)
+func test_validate_bonus_catches_orphans() -> void:
+	DB.balance.override("reels.bonus.drum", ["big_blood", "nope"])
+	var errs := ReelSystem.validate_bonus()
+	assert_true(errs.any(func(e: String) -> bool: return e.contains("'nope'")))
+	assert_true(errs.any(func(e: String) -> bool: return e.contains("'jackpot' nie ma pola")))
+
+
+func test_bonus_started_event_after_trigger() -> void:
+	var order: Array = []
+	var a := func(_p: Dictionary) -> void: order.append("spun")
+	var b := func(p: Dictionary) -> void: order.append(p)
+	EventBus.reels_spun.connect(a)
+	EventBus.reels_bonus_started.connect(b)
+	_spin_until_bonus()
+	EventBus.reels_spun.disconnect(a)
+	EventBus.reels_bonus_started.disconnect(b)
+	assert_eq(order.filter(func(o: Variant) -> bool: return o is Dictionary).size(), 1)
+	assert_eq(order[-2], "spun")
+	assert_eq(order[-1]["trigger_sym"], "skull")
+	assert_eq(int(order[-1]["spins"]), ReelSystem.bonus_spins_cfg())
+	assert_eq((order[-1]["fields"] as Array).size(), 8)
 
 
 func test_schematic_prize_unlocks_and_falls_back() -> void:
 	Meta.scars = 100000  # caly Kurs udzialow – wszystkie Maszyny w puli
 	_only("schematic")
+	var f: Dictionary = ReelSystem.bonus_fields()[0]
+	assert_eq(f["res"], "schematic")
+	assert_false(bool(f["fallback"]))
 	var r := Run.reels.spin_bonus()
-	var ids: Array = r["total"]["schematics"]
-	assert_gt(ids.size(), 0)
-	for id: Variant in ids:
+	assert_eq(r["res"], "schematic")
+	assert_eq((r["ids"] as Array).size(), int(_amount("schematic")))
+	assert_eq(r["total"]["schematics"], r["ids"])
+	for id: Variant in r["ids"]:
 		assert_true(Run.schematics.is_bought(StringName(str(id))))
-	# bez kandydatow -> zastepczo zasob z fallback
+	# bez kandydatow -> zastepczo zasob z fallback; pole bebna pokazuje go od razu
 	var guard := 0
 	while not ReelSystem.schematic_candidates().is_empty() and guard < 50:
 		Run.reels.spin_bonus()
 		guard += 1
 	var fb: Dictionary = ReelSystem.bonus_symbol_def("schematic")["fallback"]
+	f = ReelSystem.bonus_fields()[0]
+	assert_true(bool(f["fallback"]))
+	assert_eq(f["res"], str(fb["res"]))
+	var blood0 := Run.blood
 	var r2 := Run.reels.spin_bonus()
-	assert_eq(r2["total"]["schematics"], [])
-	for p: Variant in r2["prizes"]:
-		assert_eq((p as Dictionary)["res"], str(fb["res"]))
-		assert_eq((p as Dictionary)["ids"], [])
-	assert_eq(int(r2["prizes"][0]["amount"]), roundi(float(fb["amount"]) * float(r2["prizes"][0]["mult"])))
-	# bez trojki fallback × 1
-	var p1 := ReelSystem.bonus_prizes_for(["schematic", "big_blood", "big_souls"])
-	ReelSystem._resolve_schematics(p1)
-	assert_eq(int(p1[0]["amount"]), int(fb["amount"]))
+	assert_eq(r2["ids"], [])
+	assert_eq(r2["res"], str(fb["res"]))
+	assert_eq(int(r2["amount"]), int(fb["amount"]))
+	assert_eq(Run.blood - blood0, int(fb["amount"]))
 
 
 ## 21.12.2026: bonus automatu = zrodlo schematu (zakupu brak). Pelna droga gracza: zwykle spiny az do bonusu, spin
@@ -245,20 +267,18 @@ func test_bonus_payload_contract_and_snapshot() -> void:
 	var r: Dictionary = _pull()["result"]
 	var keys := r.keys()
 	keys.sort()
-	assert_eq(keys, ["big", "grid", "jackpot", "mode", "prizes", "spin_n", "spins_left", "total", "triple"])
-	assert_eq((r["grid"] as Array).size(), 3)
-	assert_eq(Run.snapshot()["reels"]["bonus_symbols"].size(), ReelSystem.bonus_symbol_ids().size())
-	for s: Variant in r["grid"]:
-		assert_true(ReelSystem.bonus_symbol_ids().has(str(s)))
+	assert_eq(keys, ["amount", "big", "field", "fields", "grid", "ids", "jackpot", "mode", "prizes", "res", "spin_n",
+		"spins_left", "sym", "total"])
+	assert_eq(r["grid"], [r["sym"]])
+	assert_eq(r["fields"][int(r["field"])]["sym"], r["sym"])
 	var tk := (r["total"] as Dictionary).keys()
 	tk.sort()
 	assert_eq(tk, ["blood", "sand", "schematics", "souls"])
-	assert_eq((r["prizes"] as Array).size(), 3, "kazdy beben placi")
-	for p: Variant in r["prizes"]:
-		var pk := (p as Dictionary).keys()
-		pk.sort()
-		assert_eq(pk, ["amount", "cells", "ids", "mult", "reel", "res", "sym"])
-		assert_true(["blood", "souls", "sand", "schematic"].has((p as Dictionary)["res"]))
+	assert_eq(r["prizes"], [{"sym": r["sym"], "res": r["res"], "amount": r["amount"], "ids": r["ids"]}])
+	var drum: Dictionary = Run.snapshot()["reels"]["bonus_drum"]
+	assert_eq(int(drum["field"]), int(r["field"]))
+	assert_false(bool(drum["active"]))
+	assert_eq((drum["fields"] as Array).size(), 8)
 	assert_eq(r["spin_n"], 1)
 	assert_eq(_events.size(), 1)
 	assert_eq(_events[0], r)
@@ -269,14 +289,14 @@ func test_bonus_payload_contract_and_snapshot() -> void:
 func test_bonus_stream_separate_and_deterministic() -> void:
 	Rng.set_seed(9)
 	var before := Rng.state()["streams"] as Dictionary
-	var a: Array = Run.reels.spin_bonus()["grid"]
+	var a: int = Run.reels.spin_bonus()["field"]
 	var after := Rng.state()["streams"] as Dictionary
 	for k: Variant in before:
 		if str(k) == "reels_bonus":
 			continue
 		assert_eq(after[k], before[k], "strumien %s przesuniety" % k)
 	Rng.set_seed(9)
-	assert_eq(Run.reels.spin_bonus()["grid"], a)
+	assert_eq(Run.reels.spin_bonus()["field"], a)
 
 
 func test_bonus_mode_survives_save() -> void:

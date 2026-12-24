@@ -101,19 +101,6 @@
       "source": "art/src/theme_9p_button_secondary_hover.json"
     },
     {
-      "id": "theme_9p_checker",
-      "file": "assets/theme/9p_checker.png",
-      "size": [
-        2,
-        2
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/src/theme_9p_checker.json"
-    },
-    {
       "id": "theme_9p_frame",
       "file": "assets/theme/9p_frame.png",
       "size": [
@@ -229,20 +216,6 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/src/theme_9p_plaque.json"
-    },
-    {
-      "id": "theme_9p_stripes_pause",
-      "file": "assets/theme/9p_stripes_pause.png",
-      "size": [
-        50,
-        50
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/src/theme_9p_stripes_pause.json",
-      "note": "Q-039 (D57): wzór makiety ScreenCellar .cl-hg.paused – paski ~18/18 px; kafel 50×50 (było 24×24, 18/6)."
     },
     {
       "id": "ui_hourglass",
@@ -49518,38 +49491,6 @@
       "display_scale": 1.0
     },
     {
-      "id": "abandon_stamp_en",
-      "file": "assets/ui/stamp/abandon_stamp_en.png",
-      "size": [
-        432,
-        156
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_abandon_form.py (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "note": "Pieczątka „ABANDONED” na druku porzucenia; tusz i ramka undevil_stamp.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "abandon_stamp_pl",
-      "file": "assets/ui/stamp/abandon_stamp_pl.png",
-      "size": [
-        432,
-        156
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_abandon_form.py (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "note": "Pieczątka „PORZUCONE” na druku porzucenia; tusz i ramka undevil_stamp.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
       "id": "form_credit",
       "file": "assets/ui/form/form_credit.png",
       "size": [
@@ -51749,7 +51690,7 @@
     {
       "id": "controller_slam",
       "file": "assets/sprites/v3/controller/controller_slam.webp",
-      "size": [4096, 5374],
+      "size": [4096, 5784],
       "scale": 1,
       "frames": 1,
       "category": "Efekty",

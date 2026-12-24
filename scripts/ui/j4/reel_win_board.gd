@@ -6,7 +6,7 @@
 # Tabliczka dopasowana do treści: `reel_winfx_board` cięta w poziomie na 3 części (końce bez zniekształceń, środek
 # rozciągnięty) i przeskalowana do wysokości BOARD_H; brak tekstury – zapas kodem (ReelWinFxKit.draw_plaque).
 # Glify `reel_winfx_glyphs_s`, podpisy `reel_winfx_unit_*` / `icon_sand`; brak – krój BTSilkscreenPL + tr().
-# „Gorąca seria” (payload `hot_streak`): kwota skacze do sumy z premią, pod tabliczką dopisek z „×N”.
+# „Gorąca seria” (payload `hot_streak`): kwota skacze do sumy z premią (mnożnik pokazuje ReelHotView).
 # Widoczne tylko w czasie pokazu (wjazd z góry, wyjazd w górę). Czasy z osi ReelPlay; dane tylko z payloadu
 # `reels_spun` (ReelGrid.play()) – UI nic nie liczy. „Ogranicz ruch”: zanik bez zjazdu, od razu kwoty końcowe pokazu.
 class_name ReelWinBoard
@@ -28,10 +28,8 @@ const RM_FADE_S := 0.15
 ## pokaz przerwany pociągnięciem wajchy (ReelGrid.skippable / skip_play): kwoty od razu końcowe, zanik
 const CUT_S := 0.15
 const COUNT_S: Array[float] = [0.40, 0.55]
-## „Gorąca seria”: doliczenie premii tyle po starcie ostatniej linii (najpóźniej w fazie sumy); dopisek (y, środek)
+## „Gorąca seria”: doliczenie premii tyle po starcie ostatniej linii (najpóźniej w fazie sumy)
 const HOT_AT_S := 0.85
-const HOT_TAG_Y := 112.0
-const HOT_FONT := 24
 const AMOUNT_FONT := 32
 const AMOUNT_SCALE := 1.0
 const ORDER: Array[String] = ["blood", "souls", "sand", "survivor"]
@@ -47,8 +45,6 @@ var _w := MIN_W
 var _slots: Array[Dictionary] = []  # {raw, x (lewy brzeg, względem środka), w, final, steps: [{t, v0, v1, strong}]}
 var _texts: Array[ReelWinFxText] = []
 var _parts: ReelWinFxParts
-var _hot_tag: ReelPlaque  # „×3 · +48 KRWI” (Gorąca seria)
-var _hot_t := INF  # chwila doliczenia premii
 var _fired: Dictionary = {}
 var _lang := "en"
 var _cut := -1.0  # czas od przerwania pokazu (-1 – pokaz trwa / brak)
@@ -64,10 +60,6 @@ func _init() -> void:
 func _ready() -> void:
 	_parts = ReelWinFxParts.new()
 	add_child(_parts)
-	_hot_tag = ReelPlaque.new()
-	_hot_tag.border = Pal.ALARM
-	_hot_tag.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	add_child(_hot_tag)
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: _end())
 	visible = false
 
@@ -106,7 +98,7 @@ func _begin(p: ReelPlay) -> void:
 	var pr := panel.get_global_rect().position.x - get_global_rect().position.x
 	_cx = roundf(pr * 0.5)
 	var plan := ReelShout.plan_for(p.payload)
-	_setup_hot(p)
+	var hot_t := hot_at(p)
 	# kroki nabijania: każdy pokaz dolicza swoją kwotę do waluty; faza sumy – do `total` (Krew, Dusze, piasek)
 	var by_raw := {}
 	for sh in p.shows:
@@ -132,7 +124,7 @@ func _begin(p: ReelPlay) -> void:
 		if raw in ["blood", "souls", "sand"] and p.total_of(raw) > 0.0:
 			fin = p.total_of(raw)
 			if absf(fin - float(d["sum"])) >= 0.5:
-				(d["steps"] as Array).append({"t": minf(p.tw0, _hot_t), "v0": float(d["sum"]), "v1": fin, "strong": false})
+				(d["steps"] as Array).append({"t": minf(p.tw0, hot_t), "v0": float(d["sum"]), "v1": fin, "strong": false})
 		var tx := _texts[_slots.size()]
 		var col := _scheme(raw)
 		tx.colors(Pal.BONE, Pal.BONE_SHADE, col[0], col[1], col[2])
@@ -172,7 +164,6 @@ func _cut_step(delta: float) -> void:
 	var a := _board_a() * (1.0 - _cut / CUT_S)
 	for i in _slots.size():
 		_texts[i].alpha = a
-	_hot_tag.modulate.a = a
 	queue_redraw()
 
 
@@ -180,7 +171,6 @@ func _end() -> void:
 	_play = null
 	_cut = -1.0
 	visible = false
-	_hot_tag.visible = false
 	position = Vector2.ZERO
 	for w in _texts:
 		w.visible = false
@@ -254,12 +244,6 @@ func _tick() -> void:
 		if not rm and _t >= fin_t and _once("fin_%d_%.3f" % [i, fin_t]):
 			_parts.burst(&"ember", tx.position, 16 if strong else 10, Vector2.UP, PI, Vector2(80, 260),
 				Vector2(0.4, 0.9), Vector2(3, 6), Vector2(half * 0.6, 6))
-	_hot_tag.visible = _t >= _hot_t
-	if _hot_tag.visible:
-		_hot_tag.modulate.a = a
-		_hot_tag.border = Pal.ALARM if rm or int((_t - _hot_t) / 0.12) % 2 == 0 or _t > _hot_t + 0.6 else Pal.BONE
-		_hot_tag.queue_redraw()
-		_hot_tag.place(Vector2(_cx, HOT_TAG_Y + _board_y()))
 	queue_redraw()
 
 
@@ -271,21 +255,9 @@ static func hot_mult(p: ReelPlay) -> float:
 	return 1.0 if (h.get("extra", {}) as Dictionary).is_empty() else float(h.get("mult", 1.0))
 
 
-func _setup_hot(p: ReelPlay) -> void:
-	_hot_t = INF
-	if hot_mult(p) <= 1.0:
-		return
-	var h: Dictionary = p.payload["hot_streak"]
-	_hot_t = minf(p.tw0, float(p.shows[-1]["t0"]) + HOT_AT_S)
-	var parts := PackedStringArray()
-	var ex: Dictionary = h["extra"]
-	if int(ex.get("blood", 0)) > 0:
-		parts.append(tr("HUD_REEL_WIN_BLOOD_FMT").format({"n": UiBits.short_num(int(ex["blood"]))}))
-	if int(ex.get("souls", 0)) > 0:
-		var n := int(ex["souls"])
-		parts.append(tr(TextFmt.plural_key("HUD_REEL_WIN_SOULS", n, true)).format({"n": UiBits.short_num(n)}))
-	_hot_tag.set_lines([[tr("UI_HOT_PAY_FMT").format({"mult": ReelHotView.mult_text(float(h["mult"])),
-		"extra": " · ".join(parts)}), HOT_FONT, Pal.BONE]])
+## Chwila doliczenia premii serii do kwoty (oś pokazu; INF – bez premii).
+static func hot_at(p: ReelPlay) -> float:
+	return INF if hot_mult(p) <= 1.0 else minf(p.tw0, float(p.shows[-1]["t0"]) + HOT_AT_S)
 
 
 # --- teksty ---

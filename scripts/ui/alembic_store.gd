@@ -4,7 +4,8 @@
 # barwach, także te, których gracz nie ma (`×0`); tabliczki są równorzędne. Wskazanie: nazwa i jedno zdanie.
 # Dane dostaje gotowe, nic nie liczy; które kryształy – z danych gry, ORDER ustala tylko ich kolejność.
 # Błysk (autor 24.12.2026): każdy POSIADANY kryształ (`×0` nie błyska) ma własny zegar i raz na GLINT_EVERY_S puszcza
-# taśmę `crystal_flash_<id>` (światło z three.js: art/v3/three/crystal_flash); dwie nigdy nie błyskają razem. „Ogranicz ruch” – bez błysków.
+# taśmę `crystal_flash_<id>` (światło z three.js: art/v3/three/crystal_flash); dwie nigdy nie błyskają razem.
+# „Ogranicz ruch” – bez błysków.
 # Wydobycie (AlembicWinFx): `hold` wstrzymuje licznik do przylotu ikony, `arrive` – błysk i przewinięcie liczby.
 class_name AlembicStore
 extends Control
@@ -64,17 +65,22 @@ func _process(delta: float) -> void:
 	_glint_gap -= delta
 	for k in _order:
 		_glint_in[k] = float(_glint_in[k]) - delta * glint_speed
+	var next := ""  # najdłużej czekająca z tych, którym minął czas
 	for k in _order:
-		if (_cells[k] as Cell).empty():
+		var c := _cells[k] as Cell
+		if c.empty():
 			_glint_in[k] = maxf(float(_glint_in[k]), GLINT_FIRST_S.x)  # zegar czeka, aż gracz zdobędzie kryształ
-		elif float(_glint_in[k]) <= 0.0 and _glint_gap <= 0.0 and (_cells[k] as Cell).can_glint():
-			_glint_gap = (_cells[k] as Cell).glint() + GLINT_APART_S
-			_glint_in[k] = _glint_wait(GLINT_EVERY_S)
+		elif float(_glint_in[k]) <= 0.0 and c.can_glint():
+			if next == "" or float(_glint_in[k]) < float(_glint_in[next]):
+				next = k
+	if next != "" and _glint_gap <= 0.0:
+		_glint_gap = (_cells[next] as Cell).glint() + GLINT_APART_S
+		_glint_in[next] = _glint_wait(next, GLINT_EVERY_S)
 
 
-func _glint_wait(span: Vector2) -> float:
+func _glint_wait(key: String, span: Vector2) -> float:
 	_glint_n += 1
-	return lerpf(span.x, span.y, AlembicWinFx.rnd(_glint_n, float(_visits % 97)))
+	return lerpf(span.x, span.y, AlembicWinFx.rnd(_glint_n, float(_visits % 97 + hash(key) % 89)))
 
 
 ## Klucz wyniku: `souls_x3` i puste → Dusze (bez tabliczki; znają je jeszcze AlembicWinFx i makieta AlembicDistill*).
@@ -114,7 +120,7 @@ func _build() -> void:
 	_glint_in.clear()
 	_visits += 1
 	for k in _order:
-		_glint_in[k] = _glint_wait(GLINT_FIRST_S)
+		_glint_in[k] = _glint_wait(k, GLINT_FIRST_S)
 	size = Vector2(_order.size() * (TILE.x + GAP) - GAP, TILE.y)
 	for i in _order.size():
 		var c := Cell.new()

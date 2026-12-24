@@ -77,17 +77,6 @@ def pipe(horizontal: bool) -> list:
     return g
 
 
-def stripes() -> list:
-    # Q-039 (D57): wzór makiety ScreenCellar `.cl-hg.paused` – repeating-linear-gradient(45deg, void 0 18px,
-    # pause-stripe 18px 36px): paski równej grubości ~18 px w poprzek. Kafel 50×50 bezszwowy: (x+y) mod 50 < 25
-    # → void, reszta pause-stripe (okres w poprzek 50/√2 ≈ 35 px ≈ 36 px makiety). Było 24×24, 18/6 (M0).
-    return [["void" if (x + y) % 50 < 25 else "pause-stripe" for x in range(50)] for y in range(50)]
-
-
-def checker() -> list:  # 2×2: void / przezroczyste
-    return [["void", None], [None, "void"]]
-
-
 def fill(w, h, tok, top=None, bottom=None):
     g = [[tok] * w for _ in range(h)]
     if top:
@@ -309,8 +298,6 @@ NINE = {
                       "PactCard wybrana (.card.sel): alarm 3 + scab 3 (kropkowana obwódka alarm – scena)"),
     "keycap": (boxed(8, 8, [("ink", 2)], "void-2", False), (2, 2, 2, 2), (0, 0),
                "Klawisz podpowiedzi (.pc-keys kbd): void-2, ink 2"),
-    "stripes_pause": (stripes(), (0, 0, 0, 0), (0, 0), "wzór pauzy 45° – TextureRect Tile"),
-    "checker": (checker(), (0, 0, 0, 0), (0, 0), "szachownica pod nakładkami – Tile"),
 }
 
 # ---------------------------------------------------------------- M12: kontrolki ustawień

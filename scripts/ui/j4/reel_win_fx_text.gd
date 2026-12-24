@@ -272,6 +272,13 @@ func look(hot: float, sweep: float, glow: float, burn := 0.0) -> void:
 		m.set_shader_parameter(&"burn", burn)
 
 
+## Zabarwienie lica kolorowych glifów (`set_row`): 0 – barwy z tekstury, 1 – pełna barwa `col`.
+func tint(col: Color, k: float) -> void:
+	for m: ShaderMaterial in [_mat, _mat2]:
+		m.set_shader_parameter(&"c_tint", col)
+		m.set_shader_parameter(&"tint", clampf(k, 0.0, 1.0))
+
+
 func set_burn(seed_v: float, lr: float) -> void:
 	for m: ShaderMaterial in [_mat, _mat2]:
 		m.set_shader_parameter(&"burn_seed", seed_v)
@@ -289,6 +296,11 @@ func split(on: bool, top := Vector2.ZERO, bot := Vector2.ZERO) -> void:
 
 
 func _process(_delta: float) -> void:
+	place_now()
+
+
+## Położenie, skala i alfa na sprite’y od razu (węzeł dodany w tej klatce nie ma jeszcze swojego _process).
+func place_now() -> void:
 	_main.position = main_off + (_split if _split_on else Vector2.ZERO)
 	_main.scale = Vector2.ONE * main_scale
 	_half.scale = _main.scale

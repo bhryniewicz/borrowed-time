@@ -13,9 +13,11 @@
 # Wszystkie liczby: DB.balance reels.* (ROBOCZE). Zdarzenie reels_spun.
 # Maszyna bonusowa (reels.bonus, zyczenie autora 16.12.2026): zwykly spin z trafiona linia 3×
 # reels.bonus.triggers.sym_line (czaszka; decyzja autora 22.12.2026, wild jej nie zastepuje; "" = wylaczone)
-# placi swoje -> mode "bonus" na reels.bonus.spins darmowych spinow. Ta sama akcja pull_lever bez kosztu
-# kreci reels.bonus.reel_count (3) bebny, po jednym symbolu z osobnego worka nagrod (strumien &"reels_bonus"; zyczenie
-# autora 17.12.2026): kazdy beben placi swoja nagrode (× 1), trojka (wszystkie takie same) = kazda × line_mult.
+# placi swoje -> mode "bonus" na reels.bonus.spins darmowych spinow (zdarzenie reels_bonus_started). Ta sama akcja
+# pull_lever bez kosztu kreci JEDNYM WIELKIM BEBNEM (decyzja autora 24.12.2026, zastepuje 3 bebny z trojkami):
+# jeden rzut = jedno pole = jedna nagroda, od razu dodana (Run.earn / Hourglass.add_sand / SchematicSystem.grant).
+# Pola bebna w kolejnosci rysowania: reels.bonus.drum (id z reels.bonus.symbols); waga pola = waga nagrody / liczba
+# jej pol, wiec szanse nagrod zaleza tylko od symbols[].weight (strumien &"reels_bonus"). Opis pol: bonus_fields().
 # Po ostatnim spinie mode wraca do "normal".
 # Zdarzenie reels_bonus_spun. Tryb przetrwa zapis zycia (pola skryptu -> SaveCodec).
 # Ocalony na bebnach (zyczenie autora 17.12.2026): linia 3× symbol z res "survivor" (reels.symbols, id survivor) =
@@ -326,6 +328,7 @@ func spin_normal() -> Dictionary:
 	if not hs.is_empty():
 		payload["hot_streak"] = hs.duplicate(true)
 	EventBus.emit(&"reels_spun", payload)
+	_announce_bonus(payload)
 	_pay(last_total)
 	if not cp.is_empty():
 		var refund := float((cp.get("refunded", {}) as Dictionary).get(RES_SAND, 0.0))
@@ -429,6 +432,7 @@ func _respin(reel: int) -> Dictionary:
 	}
 	payload.merge(last_shout)
 	EventBus.emit(&"reels_spun", payload)
+	_announce_bonus(payload)
 	_pay(paid)
 	class_power.resolved(ReelClassPower.FX_RESPIN, {"reel": col, "grid": grid.duplicate(), "paid": paid,
 		"full_total": last_total.duplicate(), "old_total": old_total})
@@ -487,6 +491,7 @@ func to_json() -> Dictionary:
 		"last_wins": last_wins.duplicate(true), "last_total": last_total.duplicate(), "last_tier": last_tier,
 		"mode": mode, "bonus_spins_left": bonus_spins_left, "bonus_symbols": bonus_symbol_ids(),
 		"bonus_spin_n": bonus_spin_n, "last_bonus": last_bonus.duplicate(true),
+		"bonus_drum": bonus_drum_json(),
 		"survivor_pending": survivor_pending,
 		"streak": streak, "class_power": class_power.to_json(),
 		"hot_streak": hot.to_json(streak), "visit": Run.years_sys.visit.to_json(),
@@ -678,49 +683,67 @@ static func bonus_symbol_def(id: String) -> Dictionary:
 	return {}
 
 
-## Mnoznik trojki nagrody: line_mult symbolu albo reels.bonus.line_mult.
-static func bonus_line_mult(id: String) -> float:
-	var d := bonus_symbol_def(id)
-	return float(d.get("line_mult", DB.balance.get_value("reels.bonus.line_mult", 1)))
+## Pola wielkiego bebna (id nagrod w kolejnosci rysowania): reels.bonus.drum bez id spoza worka; gdy zadne nie pasuje
+## (np. worek podmieniony w pamieci) – po jednym polu na nagrode.
+static func bonus_drum_ids() -> Array[String]:
+	var known := bonus_symbol_ids()
+	var out: Array[String] = []
+	for v: Variant in _arr("reels.bonus.drum"):
+		if known.has(str(v)):
+			out.append(str(v))
+	return out if not out.is_empty() else known
 
 
-## Liczba bebnow maszyny bonusowej (reels.bonus.reel_count).
-static func bonus_reel_count() -> int:
-	return maxi(1, int(DB.balance.get_value("reels.bonus.reel_count", 1)))
-
-
-## Czy bebny bonusu to trojka (wszystkie takie same, niepuste).
-static func bonus_is_triple(g: Array) -> bool:
-	if g.size() < bonus_reel_count() or str(g[0]) == "":
-		return false
-	for v: Variant in g:
-		if str(v) != str(g[0]):
-			return false
-	return true
-
-
-## Nagrody bebnow bonusu (bez losowania schematow): kazdy beben swoja nagroda, mult 1 albo line_mult przy trojce.
-## Element: {sym, reel, cells: [reel], res, amount, mult, ids}.
-static func bonus_prizes_for(g: Array) -> Array:
+## Pola bebna do narysowania i losowania: [{idx, sym, res blood|souls|sand|schematic, amount (piasek w s), weight,
+## chance 0..1, fallback}]. fallback true = nagroda zastepcza (schemat bez kandydata) – res i amount juz zastepcze,
+## wiec pole pokazuje dokladnie to, co wyplaci.
+static func bonus_fields() -> Array:
+	var ids := bonus_drum_ids()
 	var out: Array = []
-	var triple := bonus_is_triple(g)
-	for i in g.size():
-		var sym := str(g[i])
-		var one: Array[int] = [i]
-		var p := _prize(sym, one, i, bonus_line_mult(sym) if triple else 1.0)
-		if not p.is_empty():
-			out.append(p)
+	var total := 0.0
+	var no_schematic := schematic_candidates().is_empty()
+	for i in ids.size():
+		var d := bonus_symbol_def(ids[i])
+		var w := maxf(0.0, float(d.get("weight", 0.0))) / ids.count(ids[i])
+		total += w
+		var fb := no_schematic and str(d.get("res", "")) == RES_SCHEMATIC
+		var src: Dictionary = d.get("fallback", {}) if fb else d
+		var res := str(src.get("res", RES_BLOOD))
+		var amount := float(src.get("amount", 0))
+		out.append({"idx": i, "sym": ids[i], "res": res, "amount": amount if res == RES_SAND else roundi(amount),
+			"weight": w, "chance": 0.0, "fallback": fb})
+	for f: Dictionary in out:
+		f["chance"] = float(f["weight"]) / total if total > 0.0 else 0.0
 	return out
 
 
-static func _prize(sym: String, cells: Array[int], reel: int, mult: float) -> Dictionary:
-	var d := bonus_symbol_def(sym)
-	var res := str(d.get("res", ""))
-	if not [RES_BLOOD, RES_SOULS, RES_SAND, RES_SCHEMATIC].has(res):
-		return {}
-	var amount: Variant = d.get("amount", 0)
-	amount = roundi(float(amount) * mult) if res != RES_SAND else float(amount) * mult
-	return {"sym": sym, "reel": reel, "cells": cells, "res": res, "amount": amount, "mult": mult, "ids": []}
+## Stan bebna dla UI: {active (tryb bonus – czeka na wajche), spins_left, fields: bonus_fields(), field (ostatnio
+## wylosowane pole w tym zyciu, -1 = brak)}.
+func bonus_drum_json() -> Dictionary:
+	return {"active": mode == MODE_BONUS, "spins_left": bonus_spins_left, "fields": bonus_fields(),
+		"field": int(last_bonus.get("field", -1))}
+
+
+## Bledy danych bonusu (DB.validate): pola bebna i nagrody wskazuja na siebie nawzajem, znane res.
+static func validate_bonus() -> Array[String]:
+	var out: Array[String] = []
+	var drum := _arr("reels.bonus.drum").map(func(v: Variant) -> String: return str(v))
+	var ids := bonus_symbol_ids()
+	for v: String in drum:
+		if not ids.has(v):
+			out.append("balance.json reels.bonus.drum: nieznana nagroda '%s'" % v)
+	for id in ids:
+		if not drum.has(id):
+			out.append("balance.json reels.bonus.drum: nagroda '%s' nie ma pola na bebnie" % id)
+		if not [RES_BLOOD, RES_SOULS, RES_SAND, RES_SCHEMATIC].has(str(bonus_symbol_def(id).get("res", ""))):
+			out.append("balance.json reels.bonus.symbols: nieznane res nagrody '%s'" % id)
+	return out
+
+
+func _announce_bonus(spun: Dictionary) -> void:
+	if bool(spun["bonus_triggered"]):
+		EventBus.emit(&"reels_bonus_started", {"spin_n": spun["spin_n"], "trigger_sym": spun["trigger_sym"],
+			"spins": bonus_spins_left, "fields": bonus_fields()})
 
 
 ## Kandydaci na darmowy schemat: nie kupione, nie legendarne, z kupionym poprzednikiem, cel nie poza MVP,
@@ -738,68 +761,42 @@ static func schematic_candidates() -> Array[StringName]:
 	return out
 
 
-## Losuje schematy dla nagrod res schematic (strumien reels_bonus, bez powtorzen); brak kandydata -> fallback
-## symbolu (res, amount × mult). Zmienia elementy w miejscu.
-static func _resolve_schematics(prizes: Array) -> void:
-	var pool := schematic_candidates()
-	for p: Variant in prizes:
-		var pd := p as Dictionary
-		if str(pd["res"]) != RES_SCHEMATIC:
-			continue
-		var ids: Array = []
-		for _i in int(pd["amount"]):
-			if pool.is_empty():
-				break
-			var k := Rng.randi_range(STREAM_BONUS, 0, pool.size() - 1)
-			ids.append(String(pool[k]))
-			pool.remove_at(k)
-		if ids.is_empty():
-			var fb: Dictionary = bonus_symbol_def(str(pd["sym"])).get("fallback", {})
-			var fres := str(fb.get("res", RES_BLOOD))
-			var famt := float(fb.get("amount", 0)) * float(pd["mult"])
-			pd["res"] = fres
-			pd["amount"] = famt if fres == RES_SAND else roundi(famt)
-		else:
-			pd["amount"] = ids.size()
-			pd["ids"] = ids
-
-
-## Spin bonusowy (tryb bonus, darmowy): bebny z worka reels.bonus.symbols, nagrody, reels_bonus_spun, potem
-## wyplaty i darmowe schematy. Zwraca payload reels_bonus_spun (pola w API kontraktu reels_bonus_spun).
+## Spin bonusowy (tryb bonus, darmowy): jedno pole wielkiego bebna -> reels_bonus_spun, potem wyplata albo darmowy
+## schemat (SchematicSystem.grant -> schematic_bought {source "reels"}). Zwraca payload reels_bonus_spun.
 func spin_bonus() -> Dictionary:
-	var ids := bonus_symbol_ids()
-	var weights: Array = []
-	for id in ids:
-		weights.append(float(bonus_symbol_def(id).get("weight", 0.0)))
-	var g: Array[String] = []
-	for _i in bonus_reel_count():
-		var v: Variant = Rng.pick_weighted(STREAM_BONUS, ids, weights)
-		g.append(str(v) if v != null else "")
-	var prizes := bonus_prizes_for(g)
-	_resolve_schematics(prizes)
+	var fields := bonus_fields()
+	var weights := fields.map(func(f: Dictionary) -> float: return f["weight"])
+	var picked: Variant = Rng.pick_weighted(STREAM_BONUS, range(fields.size()), weights)
+	var idx := int(picked) if picked != null else 0  # same zerowe wagi (tylko --override)
+	var f: Dictionary = fields[idx]
+	var sym := str(f["sym"])
+	var res := str(f["res"])
+	var amount: Variant = f["amount"]
 	var total := _zero_total()
-	var schem: Array = []
-	var triple := bonus_is_triple(g)
-	var jsym := str(DB.balance.get_value("reels.bonus.jackpot_sym", ""))
-	var jackpot := triple and jsym != "" and g[0] == jsym
-	for p: Variant in prizes:
-		var pd := p as Dictionary
-		if total.has(str(pd["res"])):
-			total[str(pd["res"])] += pd["amount"]
-		schem.append_array(pd["ids"])
-	total["schematics"] = schem
+	var ids: Array = []
+	if res == RES_SCHEMATIC:
+		var pool := schematic_candidates()
+		for _i in mini(int(amount), pool.size()):
+			ids.append(String(pool.pop_at(Rng.randi_range(STREAM_BONUS, 0, pool.size() - 1))))
+		amount = ids.size()
+	else:
+		total[res] = amount
+	total["schematics"] = ids
 	bonus_spin_n += 1
 	class_power.on_bonus_spin()
 	bonus_spins_left = maxi(0, bonus_spins_left - 1)
 	if bonus_spins_left == 0:
 		mode = MODE_NORMAL
+	var jackpot := sym == str(DB.balance.get_value("reels.bonus.jackpot_sym", ""))
 	last_bonus = {
-		"grid": g.duplicate(), "prizes": prizes, "total": total, "triple": triple, "jackpot": jackpot,
-		"spins_left": bonus_spins_left, "spin_n": bonus_spin_n, "mode": MODE_BONUS, "big": jackpot,
+		"fields": fields, "field": idx, "sym": sym, "res": res, "amount": amount, "ids": ids.duplicate(),
+		"total": total, "jackpot": jackpot, "big": jackpot, "spins_left": bonus_spins_left, "spin_n": bonus_spin_n,
+		"mode": MODE_BONUS,
+		"grid": [sym], "prizes": [{"sym": sym, "res": res, "amount": amount, "ids": ids.duplicate()}],
 	}
 	EventBus.emit(&"reels_bonus_spun", last_bonus.duplicate(true))
 	_pay(total)
-	for id: Variant in schem:
+	for id: Variant in ids:
 		Run.schematics.grant(StringName(str(id)), SOURCE_WIN)
 	return last_bonus.duplicate(true)
 

@@ -114,11 +114,16 @@ signal reels_spun(payload: Dictionary)
 ## alembic_started.
 @warning_ignore("unused_signal")
 signal reels_survivor_picked(payload: Dictionary)
-## Spin maszyny bonusowej (ReelSystem.spin_bonus, pull_lever w trybie bonus; przed wyplata; 3 bebny):
-## {grid: [3 id nagrod, beben 0..2], prizes: [{sym, reel (0..2), cells: [reel], res blood|souls|sand|schematic,
-## amount (po mult), mult (1 albo line_mult przy trojce), ids (schematy)}], total: {blood, souls, sand (s),
-## schematics: [id]}, triple (3 takie same), jackpot (trojka jackpot_sym), spins_left, spin_n, mode "bonus",
-## big (= jackpot, wielki pokaz)}. spins_left 0 -> tryb normal. Piasek leci przez caly bonus.
+## Start bonusu (tuz po reels_spun z bonus_triggered): {spin_n, trigger_sym, spins (darmowe spiny), fields (pola
+## wielkiego bebna – ReelSystem.bonus_fields)}. Bonus czeka na pull_lever (bez kosztu).
+@warning_ignore("unused_signal")
+signal reels_bonus_started(payload: Dictionary)
+## Rzut wielkim bebnem (ReelSystem.spin_bonus, pull_lever w trybie bonus; przed wyplata): {fields: [{idx, sym, res,
+## amount, weight, chance, fallback}] (beben z chwili rzutu), field (wylosowany indeks), sym, res blood|souls|sand|
+## schematic, amount (piasek w s), ids (schematy), total: {blood, souls, sand (s), schematics: [id]}, jackpot (pole
+## jackpot_sym), big (= jackpot, wielki pokaz), spins_left, spin_n, mode "bonus", grid: [sym], prizes: [{sym, res,
+## amount, ids}] (zawsze jedna)}. spins_left 0 -> tryb normal. Schemat: zaraz potem schematic_bought {source
+## "reels"}. Piasek leci przez caly bonus.
 @warning_ignore("unused_signal")
 signal reels_bonus_spun(payload: Dictionary)
 ## Moc klasy na automacie (ReelClassPower; czaszka nad bebnami). Zmiana ladunku (spin, uzycie -> 0):
@@ -226,8 +231,17 @@ signal survivor_decided(payload: Dictionary)
 signal alembic_started(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal alembic_ready(payload: Dictionary)
+## Odbior: {cauldron, kind, result, souls (tylko stary zapis), crystal, amount (sztuki), level (udane destylacje)}.
 @warning_ignore("unused_signal")
 signal alembic_collected(payload: Dictionary)
+## Destylacja dalej (AlembicDistill, akcja alembic_distill). Proba, przed rzutem: {cauldron, survivor, kind, try (1..),
+## chance 0..1, crystal, amount (stawka – zawsze calosc), next: {crystal, amount}}.
+@warning_ignore("unused_signal")
+signal alembic_distill_started(payload: Dictionary)
+## Wynik proby: {cauldron, survivor, kind, try, chance, success, from: {crystal, amount}, crystal, amount (w naczyniu
+## po probie; porazka "" i 0 – naczynie puste), level (udane proby), next, next_chance (porazka {} i 0)}.
+@warning_ignore("unused_signal")
+signal alembic_distilled(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal cauldron_bought(payload: Dictionary)
 ## Alembik – 3 komory (AlembicChambers): Ocalony z automatu w komorze {chamber, kind "survivor", id, table, time_s,

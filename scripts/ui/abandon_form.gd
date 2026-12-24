@@ -74,6 +74,7 @@ func _build() -> void:
 	var title := LevelPaper.ink(ScreenBanner.title_case(tr("UI_MENU_ABANDON_TITLE")), TITLE_PX, Pal.INK, TITLE,
 		HORIZONTAL_ALIGNMENT_CENTER)
 	title.uppercase = false
+	title.add_theme_constant_override(&"outline_size", 0)
 	title.add_theme_font_override(&"font", ScreenBanner.title_font())
 	title.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_put(title)
@@ -109,8 +110,7 @@ func _field(id: String, key: String, r: Rect2, arrow: bool) -> Field:
 
 
 func _build_stamp() -> void:
-	var lang := "pl" if TranslationServer.get_locale().begins_with("pl") else "en"
-	_imprint = LevelPaper.stamp(QUIT.grow(-STAMP_PAD), STAMP_DEG, StringName("abandon_stamp_" + lang))
+	_imprint = LevelPaper.stamp(QUIT.grow(-STAMP_PAD), STAMP_DEG)  # znak firmy – jeden dla wszystkich języków
 	_imprint.name = "Stamp"
 	_imprint.visible = false
 	_sheet.add_child(_imprint)

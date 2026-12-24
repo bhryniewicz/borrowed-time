@@ -4,8 +4,8 @@
 # do szerokości panelu – smugi, linie uderzenia i popiół nie wychodzą poza maszynę). Każdy pokaz linii ma swój okrzyk:
 # wjazd (poz. 1–2 – z lewej ze smugą krwi; 3–4 – wbicie z głębi ze smugą strupu i liniami uderzenia), rozżarzenie,
 # połysk, dryf w górę; wyjście – rozcięcie po skosie (1–2) / rozpad w popiół (3–4) przed następnym pokazem.
-# Pieczęć „×N” (eskalacja, a w „Gorącej serii” – mnożnik wypłaty) obok słowa. Kwota – ReelWinBoard (pole u góry
-# ekranu). Czasy z osi ReelPlay; dane tylko z payloadu `reels_spun` (ReelGrid.play()) – UI nic nie liczy.
+# Pieczęć „×N” (eskalacja) obok słowa; w „Gorącej serii” bez niej – róg zajmuje ReelHotView. Kwota – ReelWinBoard
+# (góra ekranu). Czasy z osi ReelPlay; dane tylko z payloadu `reels_spun` (ReelGrid.play()) – UI nic nie liczy.
 # „Ogranicz ruch”: zanik bez wjazdu, smug i cząstek.
 class_name ReelWinShout
 extends Control
@@ -36,6 +36,7 @@ var _word: ReelWinFxText
 var _mult: ReelWinFxText
 var _parts: ReelWinFxParts
 var _lang := "en"
+var _hot := false  # wypłata w „Gorącej serii” – słowo kończy się przed „×N” na rogu pola
 var _fired: Dictionary = {}  # klucz → pociągnięcie, w którym już odpalono
 
 
@@ -64,7 +65,8 @@ func _text() -> ReelWinFxText:
 
 
 func _slot() -> Vector2:
-	return ReelHud.LINTEL + AT
+	var at := ReelHud.LINTEL + AT
+	return Vector2((MARGIN + ReelHotView.WORD_RIGHT) * 0.5, at.y) if _hot else at
 
 
 # --- start / koniec ---
@@ -92,7 +94,7 @@ func _begin(p: ReelPlay) -> void:
 	_parts.salt = int(p.payload.get("spin_n", 0)) + 31
 	var plan := ReelShout.plan_for(p.payload)
 	_shows.clear()
-	var hot := ReelWinBoard.hot_mult(p)
+	_hot = float((p.payload.get("hot_streak", {}) as Dictionary).get("mult", 1.0)) > 1.0
 	var n := p.shows.size()
 	for sh in p.shows:
 		var k := int(sh["k"])
@@ -104,9 +106,7 @@ func _begin(p: ReelPlay) -> void:
 		var t_x := (p.end_s - 0.05 - ex) if k == n - 1 else (float(sh["t1"]) + LEAD_S - GAP_S - ex)
 		_shows.append({"k": k, "t_s": t_s, "t_x": maxf(t_x, t_s + 0.3), "lvl": lvl, "strong": strong,
 			"res": str(ReelWinBoard.RES_KEY.get(str(sh["res"]), "blood")), "raw": str(sh["res"]),
-			"mult": "×%d" % int(pl["mult"]) if int(pl.get("mult", 0)) >= 2 else ""})
-		if hot > 1.0:  # „Gorąca seria”: pieczęć = mnożnik tej wypłaty, nie eskalacja
-			_shows[-1]["mult"] = ReelHotView.mult_text(hot)
+			"mult": "×%d" % int(pl["mult"]) if int(pl.get("mult", 0)) >= 2 and not _hot else ""})
 	_cur = -1
 	visible = true
 
@@ -164,7 +164,8 @@ func _fit(w: ReelWinFxText, strong: bool) -> float:
 	var l := w.letters()
 	if l.x <= 0.0 or l.y <= 0.0:
 		return 1.0
-	return minf(1.0, minf(WORD_H[1 if strong else 0] / l.y, (_w - MARGIN * 2.0) / l.x))
+	var right := ReelHotView.WORD_RIGHT if _hot else _w - MARGIN
+	return minf(1.0, minf(WORD_H[1 if strong else 0] / l.y, (right - MARGIN) / l.x))
 
 
 ## Okrzyk: wjazd, rozżarzenie, połysk, dryf w górę; wyjście: rozcięcie po skosie (1–2) / rozpad w popiół (3–4).

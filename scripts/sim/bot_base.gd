@@ -20,6 +20,8 @@ var allow_screens: bool = false
 var allow_menu: bool = false
 ## Automat 3×3: true = legal() zwraca tez akcje kind "reels" (pull_lever).
 var allow_reels: bool = false
+## true = legal() zwraca tez akcje kind "distill" (alembic_distill). Domyslnie bot gotowe naczynie tylko zbiera.
+var allow_distill: bool = false
 ## true = available_actions() i Run.snapshot() liczone raz na stan (klucz: tick, zycie, is_alive, EventBus.emitted)
 ## – te same wyniki co bez pamieci, ok. 10x szybsze kroki bota. Ustaw false, gdy kod zmienia Run/Meta wprost
 ## (bez zdarzenia) miedzy krokami bota w tym samym ticku.
@@ -40,12 +42,13 @@ func step() -> void:
 	pass
 
 
-## Legalne akcje (enabled) z GameAPI; bez kind "debug", "screen", "menu", "reels" (chyba ze allow_*).
+## Legalne akcje (enabled) z GameAPI; bez kind "debug", "screen", "menu", "reels", "distill" (chyba ze allow_*).
 func legal() -> Array[Dictionary]:
 	return all_actions().filter(func(a: Dictionary) -> bool:
 		return bool(a["enabled"]) and (allow_debug or a["kind"] != GameAPI.KIND_DEBUG) \
 			and (allow_screens or a["kind"] != GameAPI.KIND_SCREEN) and (allow_menu or a["kind"] != GameAPI.KIND_MENU) \
-			and (allow_reels or a["kind"] != ReelSystem.KIND))
+			and (allow_reels or a["kind"] != ReelSystem.KIND) \
+			and (allow_distill or a["kind"] != AlembicDistill.KIND))
 
 
 ## Legalne akcje o danym id (np. &"place_victim"); kazda ma "preview" z lupem/szansa.

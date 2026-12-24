@@ -211,16 +211,14 @@ def abandoned():  # druk rozdarty na dwie części
 def forfeit():  # moneta pęknięta na pół
     c = Art()
     c.disc(700, 350, 310)
-    c.ring(700, 350, 252, 26, v=0)
-    c.poly([(560, 250), (610, 350), (560, 450), (510, 350)], 0)
-    c.poly([(840, 250), (890, 350), (840, 450), (790, 350)], 0)
-    cut = [(730, 0), (655, 150), (745, 270), (650, 400), (740, 520), (690, 700)]
+    c.ring(700, 350, 256, 24, v=0)
     a = Art()
+    cut = [(740, -10), (660, 150), (760, 270), (640, 400), (740, 520), (690, 710)]
     for s in (-1, 1):
         half = Art()
         half.im.paste(c.im)
         half.poly([(0 if s > 0 else UW, 0)] + cut + [(0 if s > 0 else UW, UH)], 0)
-        a.paste(half, s * 34, 0, -s * 9, (700, 640))
+        a.paste(half, s * 30, 0, -s * 7, (700, 640))
     return a
 
 
@@ -383,6 +381,7 @@ def mask_c(code, W, H, box):
 
 
 SIGN = g.sign_mask
+SEEDS = {"double": 85, "forfeit": 85}  # układ przetarć, który nie zjada znaku
 
 
 def render(kind, sign, h=474, ink=g.INK):
@@ -395,7 +394,7 @@ def render(kind, sign, h=474, ink=g.INK):
     else:
         fn, arg = {"A": (mask_a, pic), "B": (mask_b, ROUND.get(sign, pic)), "C": (mask_c, code)}[kind]
         g.sign_mask = lambda W, H, box: fn(arg, W, H, box)
-    seed = 41 if kind == "A" and pic is None else 47 + i * 19
+    seed = 41 if kind == "A" and pic is None else SEEDS.get(sign, 47 + i * 19)
     rgb, a = g.imprint(w, h, (7, 7, w - 7, h - 7), kind != "B", seed, ink, 1.0 if pic is None and kind == "A" else 0.8)
     g.sign_mask = SIGN
     return Image.fromarray((np.clip(np.dstack([rgb, a]), 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")

@@ -112,7 +112,20 @@
     ],
     "alembic_souls_mult": 3,
     "crystal_find_shift_pts": 10,
-    "crystal_find_targets": ["quartz", "garnet"]
+    "crystal_find_targets": ["quartz", "garnet"],
+    "distill": {
+      "_note": "Destylacja dalej w Alembiku (decyzja autora 23–24.12.2026; AlembicDistill, akcja alembic_distill) · ROBOCZE. Gotowe naczynie: zbierasz albo grasz o całość, bez limitu prób; porażka = przepada wszystko. chances: szansa kolejnych prób w tym naczyniu (z zatwierdzonej makiety); po ostatniej wartości każda następna × chance_tail_mult, zaokrąglona do 1 pkt %, nie mniej niż chance_min. steps: co jest „wyżej” – kryształ w naczyniu -> {możliwy następny: waga}; kryształy nie są drabiną rzadkości, więc to tabela przejść, nie poziomy; przejście w ten sam kryształ = +1 sztuka. Następny kryształ losowany z góry (po gotowości i po każdym sukcesie), żeby gracz widział, o co gra.",
+      "chances": [0.5, 0.35, 0.22, 0.12],
+      "chance_tail_mult": 0.6,
+      "chance_min": 0.01,
+      "steps": {
+        "quartz": {"garnet": 50, "amethyst": 50},
+        "garnet": {"onyx": 100},
+        "amethyst": {"onyx": 100},
+        "onyx": {"opal": 100},
+        "opal": {"opal": 100}
+      }
+    }
   },
   "helpers": {
     "_note": "M6 · mechaniki/07 · P5 (miejsca 2 – stat helper_slots_start), P4 (rekrutacja 0:15 × recruit_cost_mult), P6 (fetch_s 0 – D205, D224 (Q50, decyzja autora 14.11): pomocnik stoi przy swojej Maszynie, ofiara wchodzi od razu po końcu pracy; było 2 s / helper_speed_mult – dziś dźwignia techniczna tylko przy fetch_s > 0 z --override; szybkość pomocnika w zawartości = stat helper_machine_speed_mult (D224); utrzymanie co 30 s: Kat 5 Krwi, Spowiednik piasek), D16 + D91 (±10 pkt w Próbie: Spowiednik +, Kat −; trial_points 10 – A/B 10 vs 15 u Analityka, Q-118), Kat +15% Krwi do sumy premii w swojej Maszynie (obie rodziny, także ofiary gracza – ROBOCZE kamień §14), +10 pkt Trofeum w Próbie. Najem na Ladzie usunięty 21.12.2026 (Kat i Spowiednik tylko z Ocalonego). ROBOCZE (zatwierdzona rekomendacja Reżysera, D83 – KOLEJKA M6): confessor_upkeep_sand_s 3, unpaid_blocks_work true (Kat bez Krwi stoi z UNPAID, premie nie działają), auto_assign_single true (jedna pasująca wolna Maszyna → przypisanie)",
@@ -444,7 +457,7 @@
     "deaf_sinners": {"value": 0.4}
   },
   "reels": {
-    "_note": "Automat 3×3 w prawym panelu Piwnicy (decyzja autora 16.12.2026, docs/automat/AUTOMAT.md §3) · ROBOCZE całość. ReelSystem (Run.reels), akcja pull_lever: koszt cost_sand s piasku (akcja wyłączona no_sand, gdy piasku ≤ koszt), 9 pól losowanych niezależnie wagami (strumień Rng reels; wagi wzorem worka AUTOMAT §3.2), linia trafiona = 3 takie same symbole płacące: res blood|souls (Run.earn, źródło reels) albo sand (amount w s piasku, Hourglass.add_sand). Pieczęć (seal) = wild (reels.wild). tier: 0 brak, 3 gdy linii ≥ tier_huge_lines, 2 gdy wygrał symbol z tier_big_syms, inaczej 1. Grafika symbolu = reel_sym_<id> w data/assets.json, dźwięki reel_win_<id> w data/audio.json. lines: indeksy pól (siatka wierszami: 0–2 górny, 3–5 środkowy, 6–8 dolny) – 0–2 poziome, 3–4 ukośne, 5–7 pionowe (kolumna = jeden bęben; życzenie autora 19.12.2026 · ROBOCZE). Pionowa linia działa jak każda inna (wypłata, tier_huge_lines, moc klasy, okrzyki, Ocalony); bonus ma 1 rząd – linii tam nie ma (trójka). grade 1–3 symbolu = poziom okrzyku wygranej nad maszyną (reels_spun.wins[].grade, UI) · ROBOCZE.",
+    "_note": "Automat 3×3 w prawym panelu Piwnicy (decyzja autora 16.12.2026, docs/automat/AUTOMAT.md §3) · ROBOCZE całość. ReelSystem (Run.reels), akcja pull_lever: koszt cost_sand s piasku (akcja wyłączona no_sand, gdy piasku ≤ koszt), 9 pól losowanych niezależnie wagami (strumień Rng reels; wagi wzorem worka AUTOMAT §3.2), linia trafiona = 3 takie same symbole płacące: res blood|souls (Run.earn, źródło reels) albo sand (amount w s piasku, Hourglass.add_sand). Pieczęć (seal) = wild (reels.wild). tier: 0 brak, 3 gdy linii ≥ tier_huge_lines, 2 gdy wygrał symbol z tier_big_syms, inaczej 1. Grafika symbolu = reel_sym_<id> w data/assets.json, dźwięki reel_win_<id> w data/audio.json. lines: indeksy pól (siatka wierszami: 0–2 górny, 3–5 środkowy, 6–8 dolny) – 0–2 poziome, 3–4 ukośne, 5–7 pionowe (kolumna = jeden bęben; życzenie autora 19.12.2026 · ROBOCZE). Pionowa linia działa jak każda inna (wypłata, tier_huge_lines, moc klasy, okrzyki, Ocalony); bonus to jeden wielki bęben – linii tam nie ma. grade 1–3 symbolu = poziom okrzyku wygranej nad maszyną (reels_spun.wins[].grade, UI) · ROBOCZE.",
     "enabled": true,
     "cols": 3,
     "rows": 3,
@@ -546,14 +559,13 @@
       [2, 5, 8]
     ],
     "bonus": {
-      "_note": "Maszyna bonusowa (życzenie autora 16.12.2026; 3 bębny – życzenie autora 17.12.2026) · ROBOCZE całość. Wyzwalacz (decyzja autora 22.12.2026): tylko trafiona linia 3× triggers.sym_line (czaszka; wild jej nie zastępuje, \"\" = wyłączone); waga czaszki 3,7 wg pomiaru Analityka 21.12 (4,6% obrotów bez wilda); wygrana płaci normalnie -> tryb bonus na `spins` darmowych spinów (0 = bonus wyłączony). Spin bonusowy: pull_lever bez kosztu, reel_count bębnów (3), po jednym symbolu z worka symbols (wagi weight, strumień Rng reels_bonus). Każdy bęben płaci swoją nagrodę (amount × 1); trójka (3 takie same) = każda nagroda × line_mult symbolu (domyślnie line_mult). res: blood|souls (Run.earn), sand (s piasku), schematic (amount = liczba darmowych odblokowań SchematicSystem.grant na bęben; brak kandydata -> fallback). Trójka jackpot_sym = jackpot.",
+      "_note": "Maszyna bonusowa (życzenie autora 16.12.2026) · ROBOCZE całość. Wyzwalacz (decyzja autora 22.12.2026): tylko trafiona linia 3× triggers.sym_line (czaszka; wild jej nie zastępuje, \"\" = wyłączone); waga czaszki 3,7 wg pomiaru Analityka 21.12 (4,6% obrotów bez wilda); wygrana płaci normalnie -> tryb bonus na `spins` darmowych spinów (0 = bonus wyłączony). Spin bonusowy (decyzja autora 24.12.2026 – jeden wielki bęben zamiast 3 bębnów z trójkami): pull_lever bez kosztu losuje jedno pole = jedną nagrodę (strumień Rng reels_bonus). drum: pola bębna w kolejności rysowania (id z symbols); waga nagrody (weight) dzieli się po równo na jej pola. res: blood|souls (Run.earn), sand (s piasku), schematic (amount = liczba darmowych odblokowań SchematicSystem.grant; brak kandydata -> fallback). jackpot_sym = wielki pokaz. Pula i kwoty jak w dawnej rundzie, bez mnożników trójek – bonus płaci mniej niż dawniej, do decyzji autora.",
       "triggers": {
         "sym_line": "skull"
       },
       "spins": 1,
-      "reel_count": 3,
-      "line_mult": 3,
       "jackpot_sym": "jackpot",
+      "drum": ["big_blood", "big_sand", "big_souls", "schematic", "big_blood", "big_souls", "big_sand", "jackpot"],
       "symbols": [
         {
           "id": "big_blood",
@@ -587,8 +599,7 @@
           "id": "jackpot",
           "weight": 1,
           "res": "blood",
-          "amount": 100,
-          "line_mult": 10
+          "amount": 100
         }
       ]
     },

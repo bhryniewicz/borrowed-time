@@ -2,7 +2,8 @@
 # stan, zapis i tick zostaja tam). Komor zawsze survivors.alembic_cauldrons_start + len(alembic_cauldron_costs)
 # (= cauldrons_max(), dzis 1 + 2 = 3): otwarte = kupione kotly, reszta "locked" (alembic_buy_cauldron otwiera
 # nastepna). Ocalony trafia do pierwszego wolnego kotla prosto z automatu (reels_survivor_pick alembic; wkladanie
-# z karty / Progu – alembic_insert – usuniete 22.12.2026). Odbior: alembic_collect {cauldron}.
+# z karty / Progu – alembic_insert – usuniete 22.12.2026). Gotowe naczynie: alembic_collect {cauldron}
+# albo alembic_distill {cauldron} (AlembicDistill).
 class_name AlembicChambers
 extends RefCounted
 
@@ -43,7 +44,7 @@ static func emit_inserted(chamber: int, c: SurvivorSystem.Cauldron, from: String
 
 ## Komory: [{idx, state (locked|empty|brewing|ready), occupant {kind, id, name} | null,
 ##   progress 0..1, eta_s, total_s, table, yield_preview {table: {wynik: waga}, souls_x3} | null,
-##   result (tylko ready), unlock_cost (Dusze; tylko pierwsza zamknieta, inaczej -1)}]
+##   result, distill (tylko ready; AlembicDistill.to_json), unlock_cost (Dusze; tylko pierwsza zamknieta, inaczej -1)}]
 static func chambers_json(sv: SurvivorSystem) -> Array:
 	var out: Array = []
 	for i in chambers_count(sv):
@@ -69,14 +70,16 @@ static func chambers_json(sv: SurvivorSystem) -> Array:
 		d["yield_preview"] = {"table": sv.alembic_weights(c.table_kind()), "souls_x3": souls_yield(s)}
 		if c.ready:
 			d["result"] = String(c.result)
+			d["distill"] = AlembicDistill.to_json(c)
 	return out
 
 
-## Akcje: alembic_collect {cauldron} (per otwarta komora), cost {}.
+## Akcje per otwarta komora, cost {}: alembic_collect {cauldron}, alembic_distill {cauldron}.
 static func actions(sv: SurvivorSystem) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for i in sv.cauldrons.size():
 		out.append(_act(ACTION_COLLECT, {"cauldron": i}, sv.can_collect(i), "ACTION_ALEMBIC_COLLECT"))
+		out.append(AlembicDistill.action(sv, i))
 	return out
 
 

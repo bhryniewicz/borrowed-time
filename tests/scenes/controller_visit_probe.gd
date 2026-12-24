@@ -1,4 +1,4 @@
-# Sonda „Wizyty kontrolera” (24.12.2026): prawdziwa Piwnica z automatem i prawdziwy przebieg z gry (ControllerVisitFlow).
+# Sonda „Wizyty kontrolera” (24.12.2026): prawdziwa Piwnica i przebieg z gry (ControllerVisitFlow).
 # Pociągnięcie wajchy → na siatce 3×3 jeden kontroler w meloniku → wejście → kartki rozporządzeń → klik w kartkę.
 # Symbol jest rzadki, więc sonda podmienia siatkę w payloadzie `reels_spun` (bez wygranych), zanim zobaczy go UI,
 # i zgłasza wizytę logice (`ControllerVisit.request`); dalej wszystko idzie jak w grze.

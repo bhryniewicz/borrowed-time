@@ -1,6 +1,6 @@
 extends GutTest
-# „Gorąca seria” na automacie (ReelHotView, 23.12.2026): wskaźnik tylko u postaci z tą cechą, stan zmienia się
-# dopiero po pokazie zakręcenia, żarniki → stopnie → koniec z premią, dopisek „×N” w polu wygranych.
+# „Gorąca seria” na automacie (ReelHotView, 24.12.2026): sam „×N” na rogu bębnów, tylko u postaci z tą cechą
+# i tylko w serii; stan zmienia się dopiero po pokazie zakręcenia; start → stopnie → pęknięcie.
 
 const STEP := 0.05
 const LIMIT := 1200
@@ -50,61 +50,59 @@ func _pull(bag: Array) -> void:
 	assert_true(bool(GameAPI.decide({"id": "pull_lever"})["ok"]))
 
 
-## Pociągnięcie do końca pokazu; w trakcie wygląd wskaźnika stoi. Zwraca, czy widać było dopisek w polu wygranych.
-func _play(bag: Array) -> bool:
+## Pociągnięcie do końca pokazu; w trakcie stan wskaźnika stoi.
+func _play(bag: Array) -> void:
 	simulate(_panel, 1, STEP)
 	var before := _hot().shown.duplicate(true)
 	_pull(bag)
-	var tag := false
 	var n := 0
 	while _panel.reels().busy() and n < LIMIT:
 		assert_eq(_hot().shown, before, "stan wskaźnika do końca pokazu")
 		simulate(_panel, 1, STEP)
 		simulate(_board, 1, STEP)
-		tag = tag or _board._hot_tag.visible
 		n += 1
 	simulate(_panel, 1, STEP)
-	return tag
 
 
 func test_only_with_the_trait() -> void:
-	simulate(_panel, 1, STEP)
-	assert_true(_hot().visible)
-	_start(&"butcher")
-	simulate(_panel, 1, STEP)
-	assert_false(_hot().visible)
+	for id: StringName in [&"gambler", &"butcher"]:
+		_start(id)
+		for _i in ReelHotStreak.wins_needed():
+			_play(BLOOD)
+		assert_eq(_hot().visible, id == &"gambler", String(id))
 
 
-func test_lamps_series_and_end() -> void:
-	var need := ReelHotStreak.wins_needed()
-	for i in need - 1:
-		assert_false(_play(BLOOD), "bez premii bez dopisku")
-		assert_eq(int(_hot().shown["wins"]), i + 1)
-		assert_eq(_hot()._heat, 0)
+func test_multiplier_grows_and_breaks() -> void:
+	for _i in ReelHotStreak.wins_needed() - 1:
+		_play(BLOOD)
+		assert_false(_hot().visible, "przed serią nic nie widać")
 	_play(BLOOD)
 	assert_eq(_hot()._fx, ReelHotView.Fx.START)
 	assert_eq(_hot()._heat, 1)
-	for lvl in range(2, ReelHotStreak.max_level() + 1):
-		assert_true(_play(BLOOD), "dopisek z mnożnikiem")
-		assert_eq(int(_hot().shown["level"]), lvl)
+	for lvl in range(1, ReelHotStreak.max_level() + 1):
+		if lvl > 1:
+			_play(BLOOD)
+			assert_eq(_hot()._fx, ReelHotView.Fx.STEP)
+		assert_true(_hot().visible)
+		assert_eq(_hot()._text, ReelHotView.mult_text(ReelHotStreak.mult_at(lvl)))
 	assert_eq(_hot()._heat, ReelHotView.HEATS)
-	assert_eq(_hot()._parts()[1]["t"], ReelHotView.mult_text(ReelHotStreak.mult_at(ReelHotStreak.max_level())))
-	var sum := int(Run.reels.hot.series_extra["blood"])
 	_play(DUD)
 	assert_eq(_hot()._fx, ReelHotView.Fx.END)
-	assert_eq(_hot()._parts()[1]["t"], "+" + UiBits.short_num(sum))
 	simulate(_panel, ceili(ReelHotView.END_S / STEP) + 1, STEP)
-	assert_eq(_hot()._heat, 0)
-	assert_false(bool(_hot().shown["active"]))
+	assert_false(_hot().visible)
 
 
 func test_reduce_motion_shows_state_at_once() -> void:
 	Settings.reduce_motion = true
-	for _i in ReelHotStreak.wins_needed():
-		_pull(BLOOD)
+	for bag: Array in [BLOOD, BLOOD, BLOOD, DUD]:
+		_pull(bag)
 		simulate(_panel, 1, STEP)
 		_panel.reels().skip_play()
-	assert_eq(_hot()._heat, 1)
+		assert_eq(_hot()._fx, ReelHotView.Fx.NONE)
+		assert_eq(_hot().visible, bool(Run.reels.hot.level > 0))
+		if _hot().visible:
+			assert_eq(_hot()._text, ReelHotView.mult_text(Run.reels.hot.mult()))
+			assert_eq(_hot()._sparks.get_child_count(), 0)
 
 
 func test_end_of_life_clears_the_view() -> void:

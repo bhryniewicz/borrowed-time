@@ -26,6 +26,8 @@ uniform float burn_lr = 0.3;         // udział kierunku (od lewej) w rozpadzie
 uniform float burn_seed = 0.0;
 uniform float alpha = 1.0;
 uniform float keep = 0.0;            // 1 – tekstura kolorowa (Animator): barwy z tekstury, efekty tylko na licu
+uniform vec4 c_tint : source_color = vec4(1.0);
+uniform float tint = 0.0;            // zabarwienie lica (tylko `keep`): mnożenie zostawia fazy i cienie liter
 uniform float use_face = 0.0;        // 1 – lico liter z osobnej maski `face_tex` (alfa)
 uniform sampler2D face_tex : filter_linear;
 
@@ -73,7 +75,7 @@ void fragment() {
 	}
 	vec3 col;
 	if (keep > 0.5) {
-		col = t.rgb;
+		col = mix(t.rgb, t.rgb * c_tint.rgb * 1.25, tint * fill);
 		if (sweep > -0.5) {
 			float s2 = q.x - q.y * 0.35;
 			col = mix(col, c_top.rgb, (1.0 - smoothstep(0.0, 0.09, abs(s2 - sweep * 1.5 + 0.25))) * 0.75 * fill);

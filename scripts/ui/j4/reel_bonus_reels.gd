@@ -164,8 +164,11 @@ func reset(rs: Dictionary) -> void:
 	_redraw()
 
 
-## 3 bębny; stary zapis (siatka 3×3) – środkowy rząd.
+## 3 bębny; stary zapis (siatka 3×3) – środkowy rząd. Od 24.12.2026 logika losuje jedną nagrodę (grid = 1 id): do
+## czasu wielkiego bębna wszystkie trzy pokazują ją samą.
 static func _row(g: Array) -> Array:
+	if g.size() == 1:
+		return [g[0], g[0], g[0]]
 	return g.slice(COLS, 2 * COLS) if g.size() == COLS * 3 else g
 
 

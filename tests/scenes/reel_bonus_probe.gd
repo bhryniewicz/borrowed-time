@@ -86,7 +86,7 @@ func _setup() -> void:
 func _on_bonus_spun(p: Dictionary) -> void:
 	print("reel_bonus_probe: bonus grid %s prizes %s triple %s jackpot %s" % [p.get("grid"),
 		(p.get("prizes", []) as Array).map(func(x: Dictionary) -> String: return "%s/%d/x%s" % [x["sym"],
-			int(x.get("reel", -1)), x["mult"]]), p.get("triple"), p.get("jackpot")])
+			int(x.get("reel", -1)), x.get("mult", 1)]), p.get("triple"), p.get("jackpot")])
 	if _inject == "":
 		return
 	# POKAZ (tylko w sondzie): jackpot – 3× jackpot; triple – 3× krew; tension – dwa jackpoty + krew na trzecim;

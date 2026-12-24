@@ -31,13 +31,13 @@ export async function make() {
 
   // --- tusz: gęste krople spod brzegów gumy, z grawitacją; bez papieru, wosku i kamieni
   const ink = new THREE.MeshStandardMaterial({ color: 0xb01414, roughness: 0.22, emissive: 0x4a0606 });
-  const N = 260, drops = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 12, 8), ink, N); drops.castShadow = true; drops.frustumCulled = false; scene.add(drops);
+  const N = 340, drops = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 12, 8), ink, N); drops.castShadow = true; drops.frustumCulled = false; scene.add(drops);
   const c0 = Math.cos(MARK.rot), s0 = Math.sin(MARK.rot);
   const D = [...Array(N)].map(() => { const side = r() * (MARK.w + MARK.h) * 2; let x, y, nx = 0, ny = 0;                 // start na obwodzie gumy
     if (side < MARK.w * 2) { x = side % MARK.w - MARK.w / 2; ny = side < MARK.w ? 1 : -1; y = ny * MARK.h / 2; }
     else { const q = side - MARK.w * 2; y = q % MARK.h - MARK.h / 2; nx = q < MARK.h ? 1 : -1; x = nx * MARK.w / 2; }
     const v = 5 + r() ** 1.6 * 24, sp = (r() - 0.5) * 1.3, vx = nx - ny * sp, vy = ny + nx * sp;
-    return { p: [x * c0 - y * s0, x * s0 + y * c0], v: [(vx * c0 - vy * s0) * v, (vx * s0 + vy * c0) * v + 2], z: 2 + r() * 9, s: 0.22 + r() ** 3 * 1.7, life: 0.22 + r() * 0.24 }; });
+    return { p: [x * c0 - y * s0, x * s0 + y * c0], v: [(vx * c0 - vy * s0) * v, (vx * s0 + vy * c0) * v + 2], z: 2 + r() * 9, s: 0.16 + r() ** 3 * 1.2, life: 0.22 + r() * 0.24 }; });
   const puffTex = [1, 2, 3].map((k) => ctex(canvas(256, 256, (x) => { const a = fbm(256, 70 + k, 4, 5), im = x.createImageData(256, 256);
     for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) { const d = Math.hypot(i - 128, j - 128) / 128, q = (j * 256 + i) * 4;
       im.data[q] = im.data[q + 1] = im.data[q + 2] = 255; im.data[q + 3] = 255 * Math.max(0, Math.min(1, (1 - d) * 1.7 * (a[j * 256 + i] * 2.2 - 0.55))); }

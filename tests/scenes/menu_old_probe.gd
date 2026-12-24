@@ -23,7 +23,7 @@ func _ready() -> void:
 	Settings.persist = false
 	Settings.content_warning_seen = _state not in ["warning", "tour"]
 	MainMenuScreen.skip_intro = true
-	Save.enabled = _state in ["confirm", "tour"]
+	Save.enabled = _state in ["confirm", "confirm_film", "tour"]
 	Save.clear_run(&"test")
 	Meta.reset()
 	if _state == "tour":  # zapis do pytania o porzucenie, zanim ruszy przepływ startu

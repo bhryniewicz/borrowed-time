@@ -5,6 +5,7 @@
 # alembic_time_mult; na koncu wynik z tabeli rodzaju (DB.alembic_weights, strumien Rng "alembic"), kociol READY
 # czeka na alembic_collect: zawsze +1 krysztal (decyzja autora 24.12.2026 – destylacja nie daje Dusz; wynik souls_x3
 # zostaje tylko w gotowym kotle ze starego zapisu i jest wyplacany jak dawniej).
+# Gotowe naczynie mozna tez destylowac dalej (alembic_distill, hazard o calosc) – AlembicDistill.
 # M10: CRUCIBLE (stat crystal_find_mult) przesuwa tabele (alembic_weights), ALEMBIC TIME – alembic_time_mult.
 # Smierc: kotly przepadaja (nowe zycie = nowy system). Instancja: Run.survivors.
 class_name SurvivorSystem
@@ -56,6 +57,12 @@ class Cauldron:
 	var total_ticks: int = 0
 	var result: StringName = &""
 	var ready: bool = false
+	## Sztuk krysztalu `result` w gotowym naczyniu.
+	var amount: int = 1
+	## Udane destylacje w tym naczyniu (= numer nastepnej proby liczac od 0).
+	var level: int = 0
+	## Co da nastepna udana destylacja ("" = nie ma przejscia).
+	var next_result: StringName = &""
 
 	func occupied() -> bool:
 		return survivor != null
@@ -73,6 +80,9 @@ class Cauldron:
 		survivor = null
 		ready = false
 		result = &""
+		amount = 1
+		level = 0
+		next_result = &""
 
 
 var effects: EffectSystem
@@ -83,6 +93,7 @@ var survivors_total: int = 0
 ## Liczniki do metryk (podsumowanie): wybory, wyniki Alembiku.
 var choices: Dictionary = {}
 var alembic_results: Dictionary = {}
+var distill_stats: Dictionary = {"tries": 0, "wins": 0, "lost": 0}
 
 
 func _init(effect_system: EffectSystem = null) -> void:
@@ -97,6 +108,13 @@ func runs_in_pause() -> bool:
 
 func dispose() -> void:
 	pass
+
+
+## Po wczytaniu zapisu (SaveCodec): gotowe naczynie sprzed destylacji dostaje nastepny krysztal.
+func after_load() -> void:
+	for c in cauldrons:
+		if c.ready and c.next_result == &"":
+			AlembicDistill.roll_next(c)
 
 
 ## Start zycia (Run.start_floor): kotly startowe.
@@ -252,6 +270,7 @@ func _alembic_finish(index: int) -> void:
 		result = w.keys()[0] if not w.is_empty() else DB.all(&"crystals")[0].get(&"id")
 	c.result = StringName(str(result))
 	c.ready = true
+	AlembicDistill.roll_next(c)
 	alembic_results[String(c.result)] = int(alembic_results.get(String(c.result), 0)) + 1
 	EventBus.emit(&"alembic_ready", {
 		"cauldron": index, "survivor": c.survivor.id, "kind": String(c.survivor.kind), "result": String(c.result),
@@ -266,7 +285,8 @@ func can_collect(index: int) -> Dictionary:
 	return _ok()
 
 
-## Odbior: +1 krysztal do zapasu (zrodlo alembic); souls_x3 (stary zapis) – Dusze × alembic_souls_mult wyceny.
+## Odbior: krysztal (amount sztuk; 1 bez destylacji) do zapasu (zrodlo alembic); souls_x3 (stary zapis) – Dusze ×
+## alembic_souls_mult wyceny.
 func collect(index: int) -> Dictionary:
 	var c := cauldrons[index]
 	var souls := 0
@@ -276,9 +296,9 @@ func collect(index: int) -> Dictionary:
 		Run.earn(&"souls", souls, SOURCE_ALEMBIC)
 	else:
 		crystal = String(c.result)
-		Run.add_crystal(c.result, 1, SOURCE_ALEMBIC)
+		Run.add_crystal(c.result, c.amount, SOURCE_ALEMBIC)
 	var p := {"cauldron": index, "kind": String(c.survivor.kind), "result": String(c.result), "souls": souls,
-		"crystal": crystal}
+		"crystal": crystal, "amount": c.amount, "level": c.level}
 	c.clear()
 	EventBus.emit(&"alembic_collected", p)
 	return p
@@ -290,6 +310,7 @@ func collect(index: int) -> Dictionary:
 func settle(summary: Dictionary) -> void:
 	summary["survivor_choices"] = choices.duplicate()
 	summary["alembic_results"] = alembic_results.duplicate()
+	summary["alembic_distill"] = distill_stats.duplicate()
 
 
 func survivors_json() -> Dictionary:

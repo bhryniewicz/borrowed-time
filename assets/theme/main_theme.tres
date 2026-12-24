@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=258 format=3]
+[gd_resource type="Theme" load_steps=256 format=3]
 
 ; GENEROWANY przez art/theme/gen_theme.py – nie edytuj ręcznie. Kolory = tokeny (art/palette.json).
 
@@ -112,8 +112,6 @@
 [ext_resource type="Texture2D" path="res://assets/theme/9p_pact_card_hover.png" id="t_pact_card_hover"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_pact_card_sel.png" id="t_pact_card_sel"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_keycap.png" id="t_keycap"]
-[ext_resource type="Texture2D" path="res://assets/theme/9p_stripes_pause.png" id="t_stripes_pause"]
-[ext_resource type="Texture2D" path="res://assets/theme/9p_checker.png" id="t_checker"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_check_box.png" id="t_check_box"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_check_box_on.png" id="t_check_box_on"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_slider_grabber.png" id="t_slider_grabber"]

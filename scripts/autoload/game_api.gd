@@ -459,6 +459,8 @@ func decide(action: Dictionary) -> Dictionary:
 			result = _place_victim(int(listed["params"]["victim"]), int(listed["params"]["machine"]))
 		&"alembic_buy_cauldron":
 			result = Run.survivors.buy_cauldron()
+		&"alembic_distill":
+			result = AlembicDistill.distill(Run.survivors, int(listed["params"]["cauldron"]))
 		&"alembic_collect":
 			result = Run.survivors.collect(int(listed["params"]["cauldron"]))
 		&"helper_assign":
