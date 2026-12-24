@@ -90,15 +90,31 @@ func test_fallback_field_shows_what_it_pays() -> void:
 	assert_false(ReelBonusDrum.is_rare(f))
 
 
+## Każda nagroda bębna ma własny pokaz na środku pola gry; po nim taśma jest zwolniona, a runda nie dłuższa niż limit.
+func test_every_prize_has_its_own_show() -> void:
+	Meta.scars = 100000
+	var tapes := {}
+	for d: Dictionary in DB.balance.get_value("reels.bonus.symbols", []):
+		var id := str(d["id"])
+		var tape := StringName(ReelBonusPrize.TAPE % id)
+		assert_true(UiAssets.has_file(tape), "taśma: %s" % tape)
+		var ev: Dictionary = UiAssets.entry(tape)["events"]
+		assert_true(ev.has_all(["hit", "out", "still"]), "zdarzenia: %s" % tape)
+		tapes[UiAssets.entry(tape)["file"]] = true
+		_drum().reset(Run.snapshot()["reels"])
+		_throw(id)
+		assert_true(_drum().prize.prepared(), id)
+		assert_eq(_drum().prize._sym, id)
+		assert_lt(_drum().prize.length_s(), 4.0, "%s: nie dłużej niż dawny pokaz schematu" % id)
+		assert_lt(_run(), LIMIT)
+		assert_false(_drum().prize.prepared(), "%s posprzątany" % id)
+	assert_eq(tapes.size(), 5, "pięć różnych animacji")
+
+
 ## Autor 25.12.2026: na bębnie tylko symbole – osobny na każdą nagrodę, bez ikon zasobów, liczb i napisów.
 func test_fields_are_symbols_only() -> void:
-	for st: String in ["a", "b"]:
-		var seen := {}
-		for d: Dictionary in DB.balance.get_value("reels.bonus.symbols", []):
-			var id := StringName("reel_drum_%s_%s" % [st, d["id"]])
-			assert_true(UiAssets.has_file(id), "grafika: %s" % id)
-			seen[id] = true
-		assert_eq(seen.size(), (DB.balance.get_value("reels.bonus.symbols", []) as Array).size())
+	for d: Dictionary in DB.balance.get_value("reels.bonus.symbols", []):
+		assert_true(UiAssets.has_file(StringName(ReelBonusDrum.ICON_ID % d["id"])), "grafika: %s" % d["id"])
 	var d := _drum()
 	d.reset(Run.snapshot()["reels"])
 	assert_eq(d._strip.get_child_count(), ReelBonusDrum.FIELDS)

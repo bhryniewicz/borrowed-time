@@ -58,8 +58,6 @@ func _ready() -> void:
 			_resume = true
 		elif a == "--rm":
 			Settings.reduce_motion = true
-		elif a.begins_with("--drum-set="):  # zestaw symboli wielkiego bębna: a | b
-			ReelBonusDrum.symbol_set = v
 		elif a.begins_with("--trial-layout="):  # układ planszy Próby (TrialTitle.IDS), domyślnie „inter”
 			ReelBonusBanner.layout_id = v
 	TranslationServer.set_locale(_lang)

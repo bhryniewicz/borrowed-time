@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cm5p3ia5g7hbk"
-path="res://.godot/imported/sym_b_schematic.png-302c313d523bb653c2b6d12c35f8334a.ctex"
+uid="uid://denm0hg2bxu0e"
+path="res://.godot/imported/sym_big_sand.png-16e83db199e2dc66cab9808c13cd76d8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/reels/drum/sym_b_schematic.png"
-dest_files=["res://.godot/imported/sym_b_schematic.png-302c313d523bb653c2b6d12c35f8334a.ctex"]
+source_file="res://assets/ui/reels/drum/sym_big_sand.png"
+dest_files=["res://.godot/imported/sym_big_sand.png-16e83db199e2dc66cab9808c13cd76d8.ctex"]
 
 [params]
 

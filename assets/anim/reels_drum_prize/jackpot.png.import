@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ba5lxukcq46db"
-path="res://.godot/imported/sym_a_big_sand.png-a71506f3784a807fc778f84d2d16aa56.ctex"
+uid="uid://tidlac5t82w5"
+path="res://.godot/imported/jackpot.png-6e9199b6b12b57cd27490e3876415561.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/reels/drum/sym_a_big_sand.png"
-dest_files=["res://.godot/imported/sym_a_big_sand.png-a71506f3784a807fc778f84d2d16aa56.ctex"]
+source_file="res://assets/anim/reels_drum_prize/jackpot.png"
+dest_files=["res://.godot/imported/jackpot.png-6e9199b6b12b57cd27490e3876415561.ctex"]
 
 [params]
 

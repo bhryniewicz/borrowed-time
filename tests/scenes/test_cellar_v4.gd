@@ -820,7 +820,7 @@ func test_crystal_glint() -> void:
 
 ## Zdobyty schemat v6 (Grafik 20.12.2026; autor: „wybuch biały, napis biały, schemat prosto, Maszyna rysowana na
 ## papirusie”): każdy zwykły schemat ma rysunek tuszem `schem_ink_<id>`, pokaz bierze go zamiast okienka,
-## tytuł w stylu `white`, zwój bez przechyłu, wybuch i akcenty napisu bez czerwieni.
+## tytuł w stylu `white`, wybuch i akcenty napisu bez czerwieni.
 func test_schematic_prize_v6_ink_white_straight() -> void:
 	var red := [Pal.BLOOD, Pal.ALARM, Pal.SCAB, Pal.SCAB_DARK, Pal.SCAB_DEEP, Pal.FLESH, Pal.FLESH_DARK]
 	for f in DirAccess.get_files_at("res://data/schematics"):
@@ -830,8 +830,6 @@ func test_schematic_prize_v6_ink_white_straight() -> void:
 		if d == null or bool(d.get("legendary")):
 			continue
 		assert_true(UiAssets.has_file(StringName("schem_ink_%s" % str(d.get("id")))), "rysunek tuszem: %s" % f)
-	assert_eq(ReelBonusPrize.TILT_DEG, 0.0, "zwój prosto")
-	assert_eq(ReelBonusPrize.TILT_SKEW, 0.0, "bez ścięcia")
 	var pz := ReelBonusPrize.new()
 	pz.prepare(ReelBonusPrize.pick({"sym": "schematic", "res": "schematic", "amount": 1, "ids": ["iron_maiden"]}))
 	assert_true(pz._big_on, "duże wydarzenie")

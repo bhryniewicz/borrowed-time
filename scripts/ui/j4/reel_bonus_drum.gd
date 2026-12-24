@@ -1,6 +1,6 @@
 # ReelBonusDrum – runda bonusu automatu: jeden wielki bęben w polu bębnów maszyny (makieta „wielki bęben”, wariant
-# w środku automatu, zatwierdzona 24.12.2026 – zastąpiła trzy wysokie bębny). Jeden rzut = jedna nagroda, pokazana
-# TYLKO w bębnie: bez podpisów, plakietek i podsumowania. Na polach są WYŁĄCZNIE symbole (autor 25.12.2026) – żadnych
+# w środku automatu, zatwierdzona 24.12.2026 – zastąpiła trzy wysokie bębny). Jeden rzut = jedna nagroda, bez
+# podpisów, plakietek i podsumowania. Na polach są WYŁĄCZNIE symbole (autor 25.12.2026) – żadnych
 # liczb, znaków i słów, także po zatrzymaniu; co wypadło, widać po żetonach, liczniku i „zdobyto schemat”.
 # Bryły wyrenderowane w three.js (art/v3/three/bonus_drum/), obrót i światło pól – shaders/bonus_drum.gdshader;
 # symbole pól (art/v3/gen_drum_symbols.py) to pasek rysowany do SubViewport z danych logiki (`fields` zdarzeń /
@@ -8,10 +8,10 @@
 # Wejście i wyjście: bęben leży w paśmie odsłanianym przez krwawą kurtynę (ReelBonus / ReelBonusMorph) – kurtyna
 # zmywa pola 3×3 i zostawia bęben, przy powrocie odwrotnie. Własnej animacji otwarcia nie ma.
 # Przebieg: reset() (spoczynek) → start(payload `reels_bonus_spun`) → obrót, zawahanie na ostatnim kołku, stop →
-#   zasób: błysk pola, żetony lecą do licznika (ten sam lot i to samo doliczanie co wygrane linii – ReelHud);
-#   schemat: dotychczasowa animacja „zdobyto schemat” (ReelBonusPrize)
+#   pokaz wygranej na środku pola gry (ReelBonusPrize – taśma three.js osobna dla każdej nagrody), z niego
+#   żetony lecą do licznika (to samo doliczanie co wygrane linii – ReelHud), a schemat do zakładki MASZYNY
 # → `play_finished`. Czas podaje ReelBonus (advance). UI nic nie liczy – pole i kwoty są z payloadu.
-# „Ogranicz ruch”: bez obrotu, lotów i iskier – bęben od razu stoi na wylosowanym polu.
+# „Ogranicz ruch”: bez obrotu, lotów i iskier – bęben od razu stoi na wylosowanym polu, pokaz = jedna klatka.
 class_name ReelBonusDrum
 extends Control
 
@@ -41,12 +41,14 @@ const HANG_S := 0.34
 const PULL_S := 0.30
 const SETTLE_S := 0.45
 const PAWL_MAX := 0.42
-## pokaz wylosowanego pola (zwykłe, w złotej oprawie), potem żetony; HOLD – chwila po ostatnim przed powrotem maszyny
+## błysk pola przed pokazem (bez taśmy: zwykłe, w złotej oprawie), potem żetony; HOLD – chwila przed powrotem maszyny
+const SHOW_PRIZE_S := 0.45
 const SHOW_S := 0.75
 const SHOW_RARE_S := 1.25
 const HOLD_S := 0.60
 const RM_HOLD_S := 1.4
 const TOKENS := 8
+const TOKEN_FLY_S := 0.55  # ze środka pola gry (z bębna – ReelBonusTime.FLY_S)
 const TOKEN_STEP_S := 0.07
 const TOKEN_K := 0.34
 const TOKEN_TRAIL := 6
@@ -54,9 +56,8 @@ const LAND_S := 0.16
 const SND_PEAK_S := 0.30  # kulminacja plików reel_bonus_win_*
 const PX := 3.0
 const WARM := Color(1.0, 0.56, 0.30)  # światło wnętrza (warstwa ADD, nie kolor UI)
-## zestaw symboli pól: "a" dosłowny (kielich, sakwa, zegarek, zwój, czaszka w koronie), "b" urząd i makabra (serce
-## w imadle, teczka, klepsydra w kajdanach, rysunek przybity nożem, rogaty Szef). Grafika: `reel_drum_<zestaw>_<sym>`
-const SYMBOL_SET := "b"
+## grafika pola: serce w imadle, teczka z klamrą-czaszką, zegarek na łańcuchu, rysunek przybity nożem, rogaty Szef
+const ICON_ID := "reel_drum_%s"
 ## zasób → `sym` nagrody z danych: symbol i dźwięk nagrody zastępczej schematu
 const RES_SYM := {"blood": "big_blood", "souls": "big_souls", "sand": "big_sand"}
 ## symbol żetonu i slot licznika (te same co w ReelHud)
@@ -64,13 +65,10 @@ const TOKEN_SYM := {"blood": &"reel_sym_blood", "souls": &"reel_sym_soul", "sand
 const RES_SLOT := {"blood": "cur_blood", "souls": "cur_souls", "sand": "timer"}
 const SCHEMATIC := "schematic"
 
-## bieżący zestaw symboli (sonda podmienia go do porównań)
-static var symbol_set := SYMBOL_SET
-
 var sfx: ReelSfx
 var res_row: ResourceRowJ4
 var niche: HourglassNiche
-## „zdobyto schemat” na środku pola gry (ReelBonus)
+## pokaz wygranej na środku pola gry (ReelBonus)
 var prize: ReelBonusPrize
 ## warstwa nad panelem (żetony, iskry)
 var hud: Control
@@ -92,6 +90,8 @@ var _last_tick := -1.0
 var _hit := 0.0  # siła wstrząsu (px)
 var _flash := 0.0
 var _tokens: Array[Dictionary] = []
+var _fly_s := ReelBonusTime.FLY_S
+var _pz := -1.0  # s pokazu wygranej (< 0 – nie gra)
 var _sparks: Array[Dictionary] = []
 
 var _strip: SubViewport
@@ -211,7 +211,9 @@ func start(p: Dictionary) -> void:
 	_p = p
 	_set_fields(p.get("fields", []), int(p.get("field", 0)))
 	_t = 0.0
+	_pz = -1.0
 	if prize != null:
+		prize.drum_at = CENTER
 		prize.prepare(ReelBonusPrize.pick(p))
 	if Settings.reduce_motion:
 		_turn = float(_slot)
@@ -234,6 +236,7 @@ func start(p: Dictionary) -> void:
 
 func stop() -> void:
 	_st = St.REST
+	_pz = -1.0
 	_tokens.clear()
 	_sparks.clear()
 	if prize != null:
@@ -255,22 +258,22 @@ func shake() -> Vector2:
 func advance(delta: float) -> void:
 	_clock += delta
 	_t += delta
+	_step_prize(delta)
 	match _st:
 		St.SPIN:
 			_do_spin(delta)
 		St.SHOW:
 			_do_show()
 		St.PRIZE:
-			if prize.take_skip():
-				_t = maxf(_t, prize.skip_to())
-			prize.update(_t)
-			if _t >= prize.length_s():
-				prize.stop()
+			if _pz >= prize.length_s():
 				_next(St.HOLD)
+			elif _pz >= prize.pay_s() and _res() != SCHEMATIC:
+				_build_tokens()
+				_next(St.PAY if not _tokens.is_empty() else St.HOLD)
 		St.PAY:
 			_do_pay()
 		St.HOLD:
-			if _t >= (RM_HOLD_S if Settings.reduce_motion and _res() != SCHEMATIC else HOLD_S):
+			if _t >= (RM_HOLD_S if Settings.reduce_motion and _pz < 0.0 else HOLD_S):
 				_finish()
 	_step_pawl(delta)
 	_hit = maxf(0.0, _hit - delta * 26.0)
@@ -283,6 +286,16 @@ func advance(delta: float) -> void:
 	_push()
 
 
+## Zegar pokazu wygranej – biegnie dalej, gdy żetony już lecą.
+func _step_prize(delta: float) -> void:
+	if _pz < 0.0:
+		return
+	_pz += delta
+	if prize.take_skip():
+		_pz = maxf(_pz, prize.skip_to())
+	prize.update(_pz)
+
+
 func _next(s: St) -> void:
 	_st = s
 	_t = 0.0
@@ -293,6 +306,7 @@ func _finish() -> void:
 	res_row.clear_held()
 	niche.clear_held()
 	_tokens.clear()
+	_pz = -1.0
 	play_finished.emit()
 
 
@@ -342,7 +356,7 @@ static func sym_of(f: Dictionary) -> String:
 
 
 static func icon_of(f: Dictionary) -> StringName:
-	return StringName("reel_drum_%s_%s" % [symbol_set, sym_of(f)])
+	return StringName(ICON_ID % sym_of(f))
 
 
 ## Pasek pól (218×110 px każde): sam symbol na środku – rysowany raz do tekstury.
@@ -438,7 +452,7 @@ func _step_pawl(delta: float) -> void:
 	_pawl_node.rotation = -clampf(_pawl, -0.2, PAWL_MAX)
 
 
-## Bęben stanął: huk, błysk pola, dźwięk nagrody (schemat ma własny – ReelBonusPrize).
+## Bęben stanął: huk, błysk pola, dźwięk nagrody (pokaz wygranej ma własny – ReelBonusPrize).
 func _lock() -> void:
 	_next(St.SHOW)
 	var rare := is_rare(_won())
@@ -448,7 +462,7 @@ func _lock() -> void:
 		_burst(CENTER, 34 if rare else 18)
 	sfx.play("reel_drum_stop")
 	sfx.play("reel_bonus_card_hit", ReelBonusTime.BANNER_HIT_SND_AT)
-	if _res() != SCHEMATIC:
+	if prize == null or not prize.prepared():
 		sfx.play("reel_bonus_win_%s" % sym_of(_won()), SND_PEAK_S)
 
 
@@ -463,8 +477,10 @@ func _do_show() -> void:
 	_mat.set_shader_parameter(&"focus", 1.0 if rm else smoothstep(0.0, 0.35, _t))
 	_mat.set_shader_parameter(&"sweep", -2.0 if rm else remap(_t, 0.15, 0.75, -1.0, 1.2))
 	var rare := is_rare(_won())
-	if _res() == SCHEMATIC and prize != null and prize.prepared():
-		if rm or _t >= SHOW_S:
+	if prize != null and prize.prepared():
+		if rm or _t >= SHOW_PRIZE_S:
+			_turn = float(_slot)
+			_pz = 0.0
 			_next(St.PRIZE)
 	elif rm:
 		_next(St.HOLD)
@@ -480,13 +496,16 @@ func _build_tokens() -> void:
 	var whole := _whole()
 	if whole <= 0 or not TOKEN_SYM.has(_res()):
 		return
+	var from := prize.center_in(hud) if _pz >= 0.0 else CENTER
+	var wide := 2.4 if _pz >= 0.0 else 1.0
+	_fly_s = TOKEN_FLY_S if _pz >= 0.0 else ReelBonusTime.FLY_S
 	var n := clampi(whole, 1, TOKENS)
 	for i in n:
 		var side := -1.0 if i % 2 else 1.0
 		_tokens.append({"share": whole / n + (1 if i < whole % n else 0), "done": false, "k": i,
-			"ta": ReelBonusTime.FLY_S + TOKEN_STEP_S * i,
-			"from": CENTER + Vector2(_h(i, 3) - 0.5, _h(i, 4) - 0.5) * 34.0,
-			"ctrl": CENTER + Vector2(side * (14.0 + 26.0 * _h(i, 1)), -(24.0 + 34.0 * _h(i, 2)))})
+			"ta": _fly_s + TOKEN_STEP_S * i,
+			"from": from + Vector2(_h(i, 3) - 0.5, _h(i, 4) - 0.5) * 34.0 * wide,
+			"ctrl": from + Vector2(side * (14.0 + 26.0 * _h(i, 1)), -(24.0 + 34.0 * _h(i, 2))) * wide * wide})
 
 
 func _do_pay() -> void:
@@ -563,7 +582,7 @@ func _draw_hud() -> void:
 	for tk in _tokens:
 		var ta := float(tk["ta"])
 		if _t <= ta:
-			var u := (_t - ta + ReelBonusTime.FLY_S) / ReelBonusTime.FLY_S
+			var u := (_t - ta + _fly_s) / _fly_s
 			if u < 0.0:
 				continue
 			for j in range(TOKEN_TRAIL, 0, -1):
@@ -572,7 +591,7 @@ func _draw_hud() -> void:
 					var s := Vector2.ONE * (5.0 - 3.0 * float(j) / TOKEN_TRAIL)
 					hud.draw_rect(Rect2(_token_pos(tk, uj) - s * 0.5, s),
 						Color(accent, 1.0 - float(j) / (TOKEN_TRAIL + 1)))
-			var sz := tex.get_size() * TOKEN_K * (1.3 if u < 0.3 else 1.0)
+			var sz := tex.get_size() * TOKEN_K * (lerpf(2.2, 1.0, u) if _pz >= 0.0 else (1.3 if u < 0.3 else 1.0))
 			hud.draw_texture_rect(tex, Rect2(_token_pos(tk, u) - sz * 0.5, sz), false)
 		elif _t < ta + LAND_S:  # przylot – rozprysk przy liczniku
 			var d := (_t - ta) / LAND_S

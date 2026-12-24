@@ -16,7 +16,8 @@ W, H, FPS, COLS, PX = 220, 160, 30, 8, 6
 NAMES = ["void", "void-deep", "wall-seam", "panel", "ash-light", "flesh-dark", "flesh", "bone-shade", "bone", "alarm",
          "blood", "scab", "scab-dark", "grace", "grace-dark", "iron-shadow"]
 TOK = {t["name"]: t["value"] for t in json.loads((ROOT / "assets/palette/tokens.json").read_text())["color"]["tokens"]}
-LUT = np.zeros((256, 4), np.uint8)
+HOLE = len(NAMES)  # komórka pusta
+LUT = np.zeros((HOLE + 1, 4), np.uint8)
 for i, n in enumerate(NAMES):
     LUT[i] = [int(TOK[n][k:k + 2], 16) for k in (1, 3, 5)] + [255]
 WHAT = {"big_blood": "imadło dokręca się, serce pęka i chlusta krwią", "big_souls": "teczka otwiera się, zielone wyciągi",
@@ -28,7 +29,7 @@ GORE = {"big_blood": "full", "jackpot": "full", "schematic": "full"}
 
 def load(d, k):
     info = json.loads((d / f"{k}.json").read_text())
-    return info, LUT[np.fromfile(d / f"{k}.idx", np.uint8).reshape(-1, H, W)]
+    return info, np.minimum(np.fromfile(d / f"{k}.idx", np.uint8), HOLE).reshape(-1, H, W)
 
 
 def tres(k, n, png):
@@ -64,7 +65,7 @@ def main():
     if "arkusz" in opt:
         rows = []
         for k in keys:
-            a = load(raw, k)[1][::int(opt.get("co") or 3)]
+            a = LUT[load(raw, k)[1]][::int(opt.get("co") or 3)]
             a = np.concatenate([a, np.zeros((-len(a) % 6, H, W, 4), np.uint8)])
             rows += [np.concatenate(list(a[i:i + 6]), 1) for i in range(0, len(a), 6)]
         im = Image.fromarray(np.concatenate(rows, 0))
@@ -77,12 +78,14 @@ def main():
     for k in keys:
         info, a = load(raw, k)
         n, T = len(a), info["T"]
-        sheet = np.zeros((H * -(-n // COLS), W * COLS, 4), np.uint8)
+        sheet = np.full((H * -(-n // COLS), W * COLS), HOLE, np.uint8)
         for i, f in enumerate(a):
             sheet[i // COLS * H:(i // COLS + 1) * H, i % COLS * W:(i % COLS + 1) * W] = f
         png = f"assets/anim/reels_drum_prize/{k}.png"
-        Image.fromarray(sheet).quantize(32, dither=0).convert("RGBA").save(ROOT / png, optimize=True)
-        assert (np.asarray(Image.open(ROOT / png).convert("RGBA")) == sheet).all(), "paleta zmieniona"
+        im = Image.fromarray(sheet, "P")
+        im.putpalette(LUT[:, :3].tobytes())
+        im.save(ROOT / png, optimize=True, transparency=HOLE)
+        assert (np.asarray(Image.open(ROOT / png).convert("RGBA"))[sheet < HOLE] == LUT[sheet[sheet < HOLE]]).all()
         tres(k, n, png)
         ev = {e: round(v * FPS) for e, v in T.items() if e != "end"}
         still = {"jackpot": ev["hit"] + 15, "schematic": ev.get("hold", 0), "big_souls": 0}.get(k, 0)
@@ -93,7 +96,7 @@ def main():
                      "layer": "prize_icon", "status": "placeholder", "source": "three.js: art/v3/three/drum_prize/",
                      "note": f"pokaz wygranej wielkiego bębna: {WHAT[k]}. Komórka {PX} px, Nearest, tylko tokeny"})
         print(png, sheet.shape[1::-1], n, "kl.", f"{(ROOT / png).stat().st_size / 1024:.0f} KB,",
-              f"VRAM {sheet.nbytes / 1e6:.1f} MB", ev)
+              f"VRAM {sheet.size * 4 / 1e6:.1f} MB", ev)
     if "manifest" in opt:
         manifest(rows)
 

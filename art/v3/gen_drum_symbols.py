@@ -2,11 +2,13 @@
 """Symbole pól wielkiego bębna bonusu (ReelBonusDrum) – autor 25.12.2026: „tylko symbole, nic więcej”.
 Gruby piksel jak symbole automatu (3 px na komórkę, tylko tokeny, obrys `void` 1 komórka), ale szersze: pole bębna ma
 218×110 px. Bryły cieniowane z wypukłości (światło z lewej-góry), twarze i drobiazgi z map znaków.
+W grze zestaw docelowy (autor 24.12.2026): zestaw b, ale Czas = zegarek z zestawu a (odchodzimy od klepsydr).
   zestaw a (dosłowny): kielich, sakwa, zegarek na łańcuchu, zwój z lakiem, czaszka w koronie
   zestaw b (urząd/makabra): serce w imadle, teczka z klamrą-czaszką, klepsydra w kajdanach, rysunek przybity nożem,
                             rogaty Szef pod krawatem
-Wyjście: assets/ui/reels/drum/sym_<a|b>_<nagroda>.png i wpisy `reel_drum_<a|b>_<nagroda>` w data/assets.json.
-Użycie (z katalogu repo): python3 art/v3/gen_drum_symbols.py [--manifest] ; potem godot --headless --import"""
+Wyjście: assets/ui/reels/drum/sym_<nagroda>.png i wpisy `reel_drum_<nagroda>` w data/assets.json.
+Użycie (z katalogu repo): python3 art/v3/gen_drum_symbols.py [--manifest] ; potem godot --headless --import
+Odtworzenie zestawu do porównań: python3 art/v3/gen_drum_symbols.py --zestaw=a|b --out=<katalog poza assets/>"""
 import json
 import re
 import sys
@@ -404,6 +406,7 @@ SETS = {
           "schematic": (nailed, "bone-shade", "rysunek maszyny przybity nożem"),
           "jackpot": (boss, "alarm", "rogaty Szef pod krawatem")},
 }
+GAME = {**SETS["b"], "big_sand": SETS["a"]["big_sand"]}
 
 
 def manifest(rows: list) -> None:
@@ -423,17 +426,19 @@ def manifest(rows: list) -> None:
 
 
 if __name__ == "__main__":
+    opt = dict((a.lstrip("-").split("=", 1) + [""])[:2] for a in sys.argv[1:])
+    if "zestaw" in opt:
+        OUT = Path(opt["out"])
     OUT.mkdir(parents=True, exist_ok=True)
     rows = []
-    for st, syms in SETS.items():
-        for sid, (f, accent, what) in syms.items():
-            im = f().image()
-            name = f"sym_{st}_{sid}.png"
-            im.save(OUT / name)
-            print(name, im.size)
-            rows.append({"id": f"reel_drum_{st}_{sid}", "file": f"assets/ui/reels/drum/{name}", "size": list(im.size),
-                         "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder",
-                         "source": "generator art/v3/gen_drum_symbols.py", "accent": accent,
-                         "note": f"pole wielkiego bębna bonusu, zestaw {st}: {what}. accent = token barwy błysku"})
-    if "--manifest" in sys.argv:
+    for sid, (f, accent, what) in (SETS[opt["zestaw"]] if "zestaw" in opt else GAME).items():
+        im = f().image()
+        name = f"sym_{sid}.png"
+        im.save(OUT / name)
+        print(name, im.size)
+        rows.append({"id": f"reel_drum_{sid}", "file": f"assets/ui/reels/drum/{name}", "size": list(im.size),
+                     "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder",
+                     "source": "generator art/v3/gen_drum_symbols.py", "accent": accent,
+                     "note": f"pole wielkiego bębna bonusu: {what}. accent = token barwy błysku"})
+    if "manifest" in opt and "zestaw" not in opt:
         manifest(rows)

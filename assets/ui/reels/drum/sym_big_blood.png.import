@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bega7weubbaah"
-path="res://.godot/imported/sym_a_schematic.png-184b1a57ea63b9877d42fb6a6835a826.ctex"
+uid="uid://bam5v2a6st1vl"
+path="res://.godot/imported/sym_big_blood.png-851784388c4a5c9a7341d5cdb25bc376.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/reels/drum/sym_a_schematic.png"
-dest_files=["res://.godot/imported/sym_a_schematic.png-184b1a57ea63b9877d42fb6a6835a826.ctex"]
+source_file="res://assets/ui/reels/drum/sym_big_blood.png"
+dest_files=["res://.godot/imported/sym_big_blood.png-851784388c4a5c9a7341d5cdb25bc376.ctex"]
 
 [params]
 

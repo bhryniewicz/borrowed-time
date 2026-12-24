@@ -1665,83 +1665,8 @@
       "filter": "linear"
     },
     {
-      "id": "reel_drum_a_big_blood",
-      "file": "assets/ui/reels/drum/sym_a_big_blood.png",
-      "size": [
-        72,
-        84
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "generator art/v3/gen_drum_symbols.py",
-      "accent": "blood",
-      "note": "pole wielkiego bębna bonusu, zestaw a: kielich przelewający się krwią. accent = token barwy błysku"
-    },
-    {
-      "id": "reel_drum_a_big_souls",
-      "file": "assets/ui/reels/drum/sym_a_big_souls.png",
-      "size": [
-        84,
-        90
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "generator art/v3/gen_drum_symbols.py",
-      "accent": "bone",
-      "note": "pole wielkiego bębna bonusu, zestaw a: sakwa ze stemplem firmy. accent = token barwy błysku"
-    },
-    {
-      "id": "reel_drum_a_big_sand",
-      "file": "assets/ui/reels/drum/sym_a_big_sand.png",
-      "size": [
-        120,
-        93
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "generator art/v3/gen_drum_symbols.py",
-      "accent": "flesh",
-      "note": "pole wielkiego bębna bonusu, zestaw a: zegarek kieszonkowy na łańcuchu. accent = token barwy błysku"
-    },
-    {
-      "id": "reel_drum_a_schematic",
-      "file": "assets/ui/reels/drum/sym_a_schematic.png",
-      "size": [
-        138,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "generator art/v3/gen_drum_symbols.py",
-      "accent": "bone-shade",
-      "note": "pole wielkiego bębna bonusu, zestaw a: zwój z rysunkiem i pieczęcią lakową. accent = token barwy błysku"
-    },
-    {
-      "id": "reel_drum_a_jackpot",
-      "file": "assets/ui/reels/drum/sym_a_jackpot.png",
-      "size": [
-        129,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "generator art/v3/gen_drum_symbols.py",
-      "accent": "alarm",
-      "note": "pole wielkiego bębna bonusu, zestaw a: czaszka w koronie. accent = token barwy błysku"
-    },
-    {
-      "id": "reel_drum_b_big_blood",
-      "file": "assets/ui/reels/drum/sym_b_big_blood.png",
+      "id": "reel_drum_big_blood",
+      "file": "assets/ui/reels/drum/sym_big_blood.png",
       "size": [
         129,
         93
@@ -1752,11 +1677,11 @@
       "status": "placeholder",
       "source": "generator art/v3/gen_drum_symbols.py",
       "accent": "blood",
-      "note": "pole wielkiego bębna bonusu, zestaw b: serce w imadle. accent = token barwy błysku"
+      "note": "pole wielkiego bębna bonusu: serce w imadle. accent = token barwy błysku"
     },
     {
-      "id": "reel_drum_b_big_souls",
-      "file": "assets/ui/reels/drum/sym_b_big_souls.png",
+      "id": "reel_drum_big_souls",
+      "file": "assets/ui/reels/drum/sym_big_souls.png",
       "size": [
         126,
         87
@@ -1767,14 +1692,14 @@
       "status": "placeholder",
       "source": "generator art/v3/gen_drum_symbols.py",
       "accent": "bone",
-      "note": "pole wielkiego bębna bonusu, zestaw b: teczka z klamrą-czaszką. accent = token barwy błysku"
+      "note": "pole wielkiego bębna bonusu: teczka z klamrą-czaszką. accent = token barwy błysku"
     },
     {
-      "id": "reel_drum_b_big_sand",
-      "file": "assets/ui/reels/drum/sym_b_big_sand.png",
+      "id": "reel_drum_big_sand",
+      "file": "assets/ui/reels/drum/sym_big_sand.png",
       "size": [
-        138,
-        96
+        120,
+        93
       ],
       "scale": 1,
       "frames": 1,
@@ -1782,11 +1707,11 @@
       "status": "placeholder",
       "source": "generator art/v3/gen_drum_symbols.py",
       "accent": "flesh",
-      "note": "pole wielkiego bębna bonusu, zestaw b: klepsydra w kajdanach. accent = token barwy błysku"
+      "note": "pole wielkiego bębna bonusu: zegarek kieszonkowy na łańcuchu. accent = token barwy błysku"
     },
     {
-      "id": "reel_drum_b_schematic",
-      "file": "assets/ui/reels/drum/sym_b_schematic.png",
+      "id": "reel_drum_schematic",
+      "file": "assets/ui/reels/drum/sym_schematic.png",
       "size": [
         126,
         93
@@ -1797,11 +1722,11 @@
       "status": "placeholder",
       "source": "generator art/v3/gen_drum_symbols.py",
       "accent": "bone-shade",
-      "note": "pole wielkiego bębna bonusu, zestaw b: rysunek maszyny przybity nożem. accent = token barwy błysku"
+      "note": "pole wielkiego bębna bonusu: rysunek maszyny przybity nożem. accent = token barwy błysku"
     },
     {
-      "id": "reel_drum_b_jackpot",
-      "file": "assets/ui/reels/drum/sym_b_jackpot.png",
+      "id": "reel_drum_jackpot",
+      "file": "assets/ui/reels/drum/sym_jackpot.png",
       "size": [
         129,
         93
@@ -1812,7 +1737,169 @@
       "status": "placeholder",
       "source": "generator art/v3/gen_drum_symbols.py",
       "accent": "alarm",
-      "note": "pole wielkiego bębna bonusu, zestaw b: rogaty Szef pod krawatem. accent = token barwy błysku"
+      "note": "pole wielkiego bębna bonusu: rogaty Szef pod krawatem. accent = token barwy błysku"
+    },
+    {
+      "id": "reel_drum_prize_big_blood",
+      "file": "assets/anim/reels_drum_prize/big_blood.png",
+      "category": "Animacje",
+      "size": [
+        220,
+        160
+      ],
+      "anchor": [
+        110,
+        80
+      ],
+      "scale": 6,
+      "frames": 45,
+      "fps": 30,
+      "loop": false,
+      "hit_frame": 21,
+      "gore": "full",
+      "events": {
+        "hit": 21,
+        "out": 39,
+        "still": 0
+      },
+      "spriteframes": "assets/anim/reels_drum_prize/big_blood.tres",
+      "animations": [
+        "big_blood"
+      ],
+      "layer": "prize_icon",
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/drum_prize/",
+      "note": "pokaz wygranej wielkiego bębna: imadło dokręca się, serce pęka i chlusta krwią. Komórka 6 px, Nearest, tylko tokeny"
+    },
+    {
+      "id": "reel_drum_prize_big_souls",
+      "file": "assets/anim/reels_drum_prize/big_souls.png",
+      "category": "Animacje",
+      "size": [
+        220,
+        160
+      ],
+      "anchor": [
+        110,
+        80
+      ],
+      "scale": 6,
+      "frames": 46,
+      "fps": 30,
+      "loop": false,
+      "hit_frame": 13,
+      "gore": "none",
+      "events": {
+        "hit": 13,
+        "out": 40,
+        "still": 0
+      },
+      "spriteframes": "assets/anim/reels_drum_prize/big_souls.tres",
+      "animations": [
+        "big_souls"
+      ],
+      "layer": "prize_icon",
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/drum_prize/",
+      "note": "pokaz wygranej wielkiego bębna: teczka otwiera się, zielone wyciągi. Komórka 6 px, Nearest, tylko tokeny"
+    },
+    {
+      "id": "reel_drum_prize_big_sand",
+      "file": "assets/anim/reels_drum_prize/big_sand.png",
+      "category": "Animacje",
+      "size": [
+        220,
+        160
+      ],
+      "anchor": [
+        110,
+        80
+      ],
+      "scale": 6,
+      "frames": 48,
+      "fps": 30,
+      "loop": false,
+      "hit_frame": 32,
+      "gore": "none",
+      "events": {
+        "hit": 32,
+        "out": 42,
+        "still": 0
+      },
+      "spriteframes": "assets/anim/reels_drum_prize/big_sand.tres",
+      "animations": [
+        "big_sand"
+      ],
+      "layer": "prize_icon",
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/drum_prize/",
+      "note": "pokaz wygranej wielkiego bębna: zegarek na łańcuchu: wahadło, wskazówki wstecz, błysk koperty. Komórka 6 px, Nearest, tylko tokeny"
+    },
+    {
+      "id": "reel_drum_prize_schematic",
+      "file": "assets/anim/reels_drum_prize/schematic.png",
+      "category": "Animacje",
+      "size": [
+        220,
+        160
+      ],
+      "anchor": [
+        110,
+        80
+      ],
+      "scale": 6,
+      "frames": 45,
+      "fps": 30,
+      "loop": false,
+      "hit_frame": 9,
+      "gore": "full",
+      "events": {
+        "hit": 9,
+        "open": 26,
+        "hold": 33,
+        "out": 36,
+        "still": 33
+      },
+      "spriteframes": "assets/anim/reels_drum_prize/schematic.tres",
+      "animations": [
+        "schematic"
+      ],
+      "layer": "prize_icon",
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/drum_prize/",
+      "note": "pokaz wygranej wielkiego bębna: nóż przybija zwój, arkusz się rozwija (rysunek Maszyny dokłada gra). Komórka 6 px, Nearest, tylko tokeny"
+    },
+    {
+      "id": "reel_drum_prize_jackpot",
+      "file": "assets/anim/reels_drum_prize/jackpot.png",
+      "category": "Animacje",
+      "size": [
+        220,
+        160
+      ],
+      "anchor": [
+        110,
+        80
+      ],
+      "scale": 6,
+      "frames": 74,
+      "fps": 30,
+      "loop": false,
+      "hit_frame": 19,
+      "gore": "full",
+      "events": {
+        "hit": 19,
+        "out": 66,
+        "still": 34
+      },
+      "spriteframes": "assets/anim/reels_drum_prize/jackpot.tres",
+      "animations": [
+        "jackpot"
+      ],
+      "layer": "prize_icon",
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/drum_prize/",
+      "note": "pokaz wygranej wielkiego bębna: Szef wyjeżdża, oczy zapalają się, wybuch i deszcz krwi. Komórka 6 px, Nearest, tylko tokeny"
     },
     {
       "id": "reel_sym_big_blood",
