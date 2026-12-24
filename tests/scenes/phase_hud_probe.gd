@@ -91,6 +91,12 @@ func _setup() -> void:
 		_horda()
 	else:
 		_skip_to(StringName(str(_arg["phase"])), int(_arg["wave"]), int(_arg["depth"]))
+		if float(_arg["limit"]) > 0.0 and Run.phase.phase == PhaseSystem.HORDE_READY:  # start na oczach: +N Krwi
+			_hud.sign_view.clear()
+			while not _hud.visible:
+				await get_tree().process_frame
+			await _wait(0.6)
+			_hud.start()
 		if "--spin" in _flags:
 			while not _hud.visible:  # sztandar piętra
 				await get_tree().process_frame

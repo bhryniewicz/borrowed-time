@@ -57,6 +57,8 @@ const GRAINS := 26
 const HALO_IN := 0.5
 const LINK := Vector2(11, 7)  # ogniwo łańcucha
 const FREE_H := 22.0  # linia „ZA DARMO” pod tabliczką czasu
+## autor 25.12.2026: plakietka „ZA DARMO” wyrzucona – darmowy spin pokazuje sama obwódka wokół bębnów
+const SHOW_FREE := false
 ## Napis wyniku Va banque (WYGRANA / PRZEPADŁO) na nadprożu – w linii plakietki stawki, po prawej (gdzie stała
 ## szansa), jak pozostałe okrzyki mocy; false – dawne miejsce pod plakietką (nachodziło na górny rząd bębnów).
 const GAM_RES_ON_LINTEL := true
@@ -872,7 +874,7 @@ func _place_labels() -> void:
 		_stamp.scale = Vector2(s2, s2)
 		_stamp.queue_redraw()
 	# Skazaniec: „ZA DARMO”
-	_free.visible = _armed() == "free_spin"
+	_free.visible = SHOW_FREE and _armed() == "free_spin"
 	if _free.visible:
 		_free.position = (_free_rect_center() - _free.size * 0.5).round()
 	# Zegarmistrz: napis wyboru
