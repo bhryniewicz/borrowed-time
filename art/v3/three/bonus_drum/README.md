@@ -1,7 +1,7 @@
-# Wielki Bęben – propozycja bonusu automatu (23.12.2026, nie wpięta w grę)
+# Wielki Bęben – runda bonusu automatu (w grze od 24.12.2026)
 
-three.js jest tylko aparatem poza grą: bryły → PNG → WebP. W grze: `scripts/ui/bonus_drum.gd` + `shaders/bonus_drum.gdshader`,
-podgląd: `tests/scenes/bonus_drum_probe.tscn`.
+three.js jest tylko aparatem poza grą: bryły → PNG → WebP. W grze: `scripts/ui/j4/reel_bonus_drum.gd` + `shaders/bonus_drum.gdshader`,
+film: `tests/scenes/reel_bonus_probe.tscn`. `housing_b` (kapliczka) nie jest używana – autor wybrał bęben w maszynie.
 
 | Plik | Co robi |
 | --- | --- |

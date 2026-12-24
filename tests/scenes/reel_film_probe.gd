@@ -3,8 +3,7 @@
 # filmie (zwykłe i bonusowe – ta sama wajcha); pociągnięcia pomiędzy sonda przewija prawdziwym GameAPI.decide
 # pull_lever z chwilowo włączonym „Ogranicz ruch” (jak reel_spin_probe). Przed kolejnym kliknięciem czeka, aż wajcha
 # jest wolna, a maszyna bonusowa w spoczynku albo gotowa na spin (wtedy jeszcze `--wait` s pętli oczekiwania).
-# Po ostatnim pociągnięciu czeka na powrót zwykłej maszyny. Wyniki PRAWDZIWE (seed życia), poza `--inject=jackpot_line`
-# (jak reel_bonus_probe – podmiana payloadu spinu bonusowego tylko w sondzie, na filmik `_pokaz`).
+# Po ostatnim pociągnięciu czeka na powrót zwykłej maszyny. Wyniki PRAWDZIWE (seed życia).
 # Na stdout `MARK <nazwa> <klatka>` (klatka filmu) – chwile do cięcia klipów; `--lang=pl|en`, `--rm`.
 # Wybór losu Ocalonego (ReelSurvivorChoice, 17.12.2026): gdy papirusy są otwarte, kursor jedzie nad kolejne papirusy
 # (najechanie) i klika `--pick=executioner|confessor|alembic` (domyślnie confessor); przy przewijaniu pociągnięć
@@ -16,7 +15,6 @@
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
-const BONUS_PROBE := preload("res://tests/scenes/reel_bonus_probe.gd")
 const FIRST_WAIT_S := 1.0
 const AFTER_S := 0.6
 const MOVE_S := 0.6
@@ -31,7 +29,6 @@ var _wait_s := 1.5
 ## `--skip=S` – pomijanie pokazu: kursor rusza do wajchy S s po starcie pokazu zwykłej wygranej (ReelGrid.skippable),
 ## bez czekania na koniec pokazu (-1 – czeka jak dotąd)
 var _skip_s := -1.0
-var _inject := ""
 var _lever: ReelLever
 var _reels: ReelGrid
 var _bonus: ReelBonus
@@ -41,7 +38,6 @@ var _t := 0.0
 var _from := REST
 var _last_state := -1
 var _was_busy := false
-var _helper: Node
 var _choice: ReelSurvivorChoice
 var _pick := "confessor"
 var _hover_i := 0
@@ -60,8 +56,6 @@ func _ready() -> void:
 			_wait_s = float(v)
 		elif a.begins_with("--skip="):
 			_skip_s = float(v)
-		elif a.begins_with("--inject="):
-			_inject = v
 		elif a.begins_with("--lang="):
 			lang = v
 		elif a.begins_with("--pick="):
@@ -77,10 +71,6 @@ func _ready() -> void:
 	TranslationServer.set_locale(lang)
 	Save.enabled = false
 	Settings.persist = false
-	if _inject != "":  # podmiana payloadu – kod sondy bonusu (przed main.tscn, żeby zobaczyć payload przed UI)
-		_helper = BONUS_PROBE.new()
-		_helper.set(&"_inject", _inject)
-		EventBus.reels_bonus_spun.connect(Callable(_helper, &"_on_bonus_spun"))
 	EventBus.reels_spun.connect(func(p: Dictionary) -> void:
 		if not Settings.reduce_motion:
 			print("reel_film_probe: spin %d tier %d wins %s total %s bonus %s" % [int(p.get("spin_n", 0)),
@@ -88,9 +78,7 @@ func _ready() -> void:
 					return "%s/%d/g%d" % [w.get("sym", ""), int(w.get("line", -1)), int(w.get("grade", 0))]),
 				p.get("total", {}), p.get("bonus_triggered", false)]))
 	EventBus.reels_bonus_spun.connect(func(p: Dictionary) -> void:
-		print("reel_film_probe: bonus prizes %s total %s" % [(p.get("prizes", []) as Array).map(
-			func(x: Dictionary) -> String: return "%s/%d" % [x.get("sym", ""), int(x.get("line", -1))]),
-			p.get("total", {})]))
+		print("reel_film_probe: bonus field %d %s %s" % [int(p["field"]), p["res"], p["amount"]]))
 	add_child(MAIN.instantiate())
 	var layer := CanvasLayer.new()
 	layer.layer = 120
@@ -100,11 +88,6 @@ func _ready() -> void:
 	_cursor.draw.connect(_draw_cursor)
 	layer.add_child(_cursor)
 	_setup.call_deferred()
-
-
-func _exit_tree() -> void:
-	if _helper != null:
-		_helper.free()
 
 
 func _setup() -> void:

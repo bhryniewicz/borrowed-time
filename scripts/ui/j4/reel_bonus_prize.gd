@@ -1,22 +1,10 @@
-# ReelBonusPrize – wygrana z bonusu na środku pola gry („KREW! / DUSZE! / PIASEK! / ZDOBYTO SCHEMAT! / JACKPOT!”
-# + stempel „TRÓJKA!”), życzenie autora 17.12.2026: „na środku ekranu wygrana z bonusu, epickie animacje jak
-# w poprzednich” – ta sama zasada co Wielki Strzał (ReelBigShot): przyciemnienie pola, klatki uderzeniowe na cały
-# ekran, wbicie ikony i napisu z hit-stopem i wstrząsem, pętla (promienie, plan / korona cierni), topnienie.
-# Kontrakt taśm, zaczepy i oś czasu: art/anim_v3/reels_bonus_src/nagroda/README.md (wpisy `reel_prize_*`).
-# Jedno ogłoszenie na spin – najlepsza nagroda (jackpot > schemat > piasek > krew/dusze wg kwoty); „+N” = suma
-# zasobu z `total` (schemat – nazwa odblokowanej Maszyny). Miejsce w osi spinu: ReelBonusTime (prize_t0, po
-# pokazach na bębnach, przed plakietką sumy); czas podaje ReelBonusReels.advance (update), klik przyspiesza do
-# wyjścia. UI nic nie liczy – kwoty z payloadu `reels_bonus_spun`.
-# Warstwy w Piwnicy wokół panelu: „pod” (przyciemnienie, promienie, plan, korona, ikona, napis, stempel, liczba –
-# Label fontem gry) i „nad” (błysk, klatki uderzeniowe na cały viewport z tłem pod spodem przy aspect=expand).
-# „Ogranicz ruch”: bez uderzeń, wbić, wstrząsu, błysku i hit-stopu – kl. 0 pętli, promienie 0,55, liczba od razu,
-# wejście/wyjście zanikiem. Taśmy tylko bieżącego języka, wczytywane w tle od wyniku spinu, zwalniane po pokazie.
-# v2 (17.12.2026, uwaga autora „obrazki dokładniejsze, mniej pikselowe, ładniejsze animacje”): filtr warstw z manifestu
-# (`filter` wpisów – taśmy v2 Animatora to ilustracje `linear`, rozmiar z `display_scale`), winieta schodkowa w
-# tokenach + plama światła w kolorze rodzaju za ikoną, chwile hit-stopu/wstrząsu/błysku z `hit_frame` taśm `*_in`,
-# liczba 64 px z „pęknięciem” na końcu doliczania, napis zapasowy Labelem `tr()` (gdy brak taśmy napisu), a na wyjściu
-# ikona LECI do celu w panelu: schemat → zakładka MACHINES (PanelTabs), piasek → licznik klepsydry (HourglassNiche),
-# krew/dusze → liczniki ResourceRowJ4 – pozycje z węzłów, nie na sztywno; w celu błysk i obwódka.
+# ReelBonusPrize – „ZDOBYTO SCHEMAT!” na środku pola gry: pokaz schematu wylosowanego na wielkim bębnie bonusu
+# (ReelBonusDrum). Do 24.12.2026 ogłaszał też Krew, Dusze, Piasek i jackpot – te nagrody pokazuje teraz sam bęben.
+# Kontrakt taśm, zaczepy i oś czasu: art/anim_v3/reels_bonus_src/nagroda/README.md (wpisy `reel_prize_v2_*`).
+# Czas podaje ReelBonusDrum.advance (update), klik przyspiesza do wyjścia; na końcu żeton LECI do zakładki MACHINES
+# (PanelTabs) i błyska w niej.
+# Warstwy w Piwnicy wokół panelu: „pod” (przyciemnienie, winieta, światło, karta Maszyny, napis) i „nad” (błysk na
+# cały viewport, lot żetonu). „Ogranicz ruch”: bez wbić, wstrząsu, błysku i lotu – karta i napis stoją, zanik.
 # v4 schematu (19.12.2026, autor: „napis jak przy Ostatecznej Próbie – wow, dopingowo; fancy font; światło jak przy
 # Ostatecznej Próbie”): wzorzec „duże wydarzenie” (BigEventFx) – tytuł „ZDOBYTO SCHEMAT!” krojem komunikatu v6
 # uderza w chwili rozwinięcia zwoju (`big_hit`), nazwa Maszyny jako podpis tym samym krojem, za zwojem światło
@@ -47,82 +35,25 @@ class_name ReelBonusPrize
 extends Node
 
 const SKETCH_PANEL_X := 1401.0
-const RANK := {"jackpot": 4, "schematic": 3, "sand": 2, "blood": 1, "souls": 1}
-const RES_KINDS := ["blood", "souls", "sand"]
 const DIM_OUT_S := 0.15
 const RM_FADE_S := 0.15
-const RM_RAYS_A := 0.55
 const SND_PEAK_S := 0.30  # kulminacja plików reel_bonus_win_* (README audio)
 const SND_LATE_S := 0.25
-const NUM_FONT := 64
-const NAME_FONT := 40
-const MULT_FONT := 32
-const NUM_OUTLINE := 8
-const NUM_SHADOW := Vector2i(0, 6)
-const MULT_OFF := Vector2(0, 60)
-const TAG_HIT_S := 2.0 / 30.0
 const FLASH_OUT_S := 0.10
-const TITLE_FONT := 64
-const TITLE_KEYS := {"blood": "HUD_REEL_PRIZE_TITLE_BLOOD", "souls": "HUD_REEL_PRIZE_TITLE_SOULS",
-	"sand": "HUD_REEL_PRIZE_TITLE_SAND", "schematic": "HUD_REEL_PRIZE_TITLE_SCHEMATIC",
-	"jackpot": "HUD_REEL_PRIZE_TITLE_JACKPOT"}
-## środek napisu zapasowego i liczby pod nim (px szkicu, jak zaczep T w README nagrody)
-const TITLE_POS := Vector2(699, 694)
-const NUM_BELOW := 96.0
-## skok napisu zapasowego (Label) – skala w kolejnych tikach 30 fps od wejścia; wbicie = TITLE_HIT_I
-const TITLE_SLAM := [1.55, 1.22, 0.92, 1.07, 1.02, 0.98, 1.0]
-const TITLE_HIT_I := 2
-const BUMP_K := [1.12, 1.08, 1.04, 1.0]
-const NUM_POP_S := 0.18
-const NUM_POP_K := 0.22
+const TITLE_KEY := "HUD_REEL_PRIZE_TITLE_SCHEMATIC"
 ## winieta: schodki od krawędzi pola (bez gradientu) – liczba, szerokość (px), dodatkowe krycie przy krawędzi
 const VIG_STEPS := 6
 const VIG_W := 56.0
 const VIG_A := 0.30
-## plama światła za ikoną (koła schodkowo, kolor rodzaju)
-const SPOT_R := [360.0, 270.0, 190.0]
-const SPOT_A := 0.07
-## lot ikony do celu w panelu (od chwili `out`): zamach, lot (łuk w górę), błysk w celu
-const FLY_S := 0.34
-const FLY_WIND := 0.18
-const FLY_K_END := 0.22
-const FLY_ARC := -220.0
-const FLY_TRAIL := 4
 const POP_S := 0.16
 const LAND_SHAKE := [3.0, 0.12]
-## Oś czasu pokazu (s, czas animacji; README „Oś czasu”). shakes: [t, px, s]; holds: [t, s] (hit-stop).
-const TL := {
-	"normal": {"dim": 0.60, "dim_in": 0.15, "impacts": [0.10], "icon": 0.17, "title": 0.55, "num": 0.87,
-		"count": 0.40, "tag": 1.05, "out": 2.55, "end": 3.05, "rays": 0.8, "rays_in": 0.2, "rays_out": 0.3,
-		"bumps": [], "holds": [[0.17, 0.08]], "shakes": [[0.17, 8.0, 0.25], [0.62, 5.0, 0.2]],
-		"flash": [0.62, 0.25], "tag_shake": [3.0, 0.2], "num_shake": [2.0, 0.15], "bump_shake": [0.0, 0.0]},
-	"jackpot": {"dim": 0.70, "dim_in": 0.15, "impacts": [0.15, 0.90], "icon": 0.22, "title": 0.97, "num": 1.30,
-		"count": 0.60, "tag": 1.45, "out": 3.95, "end": 4.55, "rays": 1.0, "rays_in": 0.2, "rays_out": 0.4,
-		"bumps": [1.90, 2.50, 3.10], "holds": [[1.04, 0.10]], "shakes": [[0.22, 12.0, 0.4], [1.04, 10.0, 0.3]],
-		"flash": [1.04, 0.35], "tag_shake": [3.0, 0.2], "num_shake": [2.0, 0.15], "bump_shake": [4.0, 0.15]},
-}
-## Oś czasu v2 – przedmioty-ilustracje (`reel_prize_v2_*`, nagroda/gen_v2.py `timeline()`): wejście z głębi od t=icon
-## (wbicie kl. 7), [schemat: rozwinięcie `open` → pętla `loop`], wyjście w żeton (`out`, 16 kl.), lot żetonu
-## `fly` … `arrive` (taśma fly_<r>), przybycie (arrive_<r>, 12 kl.); przyciemnienie gaśnie od `dim_out_at`.
-## Napisy, liczba i stempel trójki jak v1.
-const TL_V2 := {
-	"normal": {"dim": 0.60, "dim_in": 0.15, "impacts": [0.167], "icon": 0.0, "rays_in_at": 0.233, "title": 0.55,
-		"num": 0.87, "count": 0.40, "tag": 1.05, "out": 2.55, "fly": 3.083, "fly_s": 0.45, "arrive": 3.533,
-		"end": 3.933, "dim_out_at": 3.083, "rays": 0.85, "rays_in": 0.2, "rays_out": 0.3, "bumps": [],
-		"holds": [[0.233, 0.08]], "shakes": [[0.233, 8.0, 0.25], [0.62, 5.0, 0.2]], "flash": [0.62, 0.25],
-		"tag_shake": [3.0, 0.2], "num_shake": [2.0, 0.15], "bump_shake": [0.0, 0.0]},
-	"schematic": {"dim": 0.60, "dim_in": 0.15, "impacts": [0.167], "icon": 0.0, "rays_in_at": 0.233, "open": 0.667,
-		"loop": 1.467, "big_hit": 1.067, "title": 0.55, "num": 0.87, "count": 0.40, "tag": 1.05, "out": 2.95, "fly": 3.483,
-		"fly_s": 0.5, "arrive": 3.983, "end": 4.383, "dim_out_at": 3.483, "rays": 0.85, "rays_in": 0.2,
-		"rays_out": 0.3, "bumps": [], "holds": [[0.233, 0.08]], "shakes": [[0.233, 8.0, 0.25], [0.733, 3.0, 0.12],
-		[1.067, 7.0, 0.24]], "flash": [1.067, 0.22], "tag_shake": [3.0, 0.2],
-		"num_shake": [2.0, 0.15], "bump_shake": [0.0, 0.0]},
-	"jackpot": {"dim": 0.70, "dim_in": 0.15, "impacts": [0.217, 0.90], "icon": 0.05, "rays_in_at": 0.283,
-		"title": 0.97, "num": 1.30, "count": 0.60, "tag": 1.45, "out": 3.95, "end": 4.583, "dim_out_at": 4.383,
-		"rays": 1.0, "rays_in": 0.2, "rays_out": 0.4, "bumps": [1.90, 2.50, 3.10],
-		"holds": [[0.283, 0.06], [1.04, 0.10]], "shakes": [[0.283, 12.0, 0.4], [1.04, 10.0, 0.3]],
-		"flash": [1.04, 0.35], "tag_shake": [3.0, 0.2], "num_shake": [2.0, 0.15], "bump_shake": [4.0, 0.15]},
-}
+## Oś czasu pokazu (s, czas animacji): karta z wybuchu (`impacts`), rysowanie tuszem `open` → `loop`, uderzenie napisu
+## `big_hit`, wyjście w żeton `out`, lot `fly` … `arrive`; przyciemnienie gaśnie od `dim_out_at`.
+## shakes: [t, px, s]; holds: [t, s] (hit-stop).
+const TL := {"dim": 0.60, "dim_in": 0.15, "impacts": [0.167], "icon": 0.0, "rays_in_at": 0.233, "open": 0.667,
+	"loop": 1.467, "big_hit": 1.067, "out": 2.95, "fly": 3.483, "fly_s": 0.5, "arrive": 3.983, "end": 4.383,
+	"dim_out_at": 3.483, "holds": [[0.233, 0.08]], "flash": [1.067, 0.22],
+	"shakes": [[0.233, 8.0, 0.25], [0.733, 3.0, 0.12], [1.067, 7.0, 0.24], [1.27, 2.0, 0.15]]}
 const V2 := "reel_prize_v2_"
 ## lot żetonu v2: punkt kontrolny krzywej (część drogi w poziomie, uniesienie ponad wyższy z końców)
 const V2_CTRL_X := 0.35
@@ -168,12 +99,9 @@ const DEDITHER_SHADER := preload("res://shaders/scroll_dedither.gdshader")
 
 var panel: Control
 var sfx: ReelSfx
-var res_row: ResourceRowJ4
-var niche: HourglassNiche
 
 var _frames := ReelBonusFrames.new()
 var _under: Control  # przyciemnienie, winieta, promienie, przedmiot (filtr z taśmy przedmiotu)
-var _under_px: Control  # napis, stempel trójki, liczby (piksel – Nearest)
 var _over: Control
 var _fly: Control  # nad panelem: lot ikony do celu i błysk w celu
 var _dim_l: Control  # przyciemnienie i winieta (pod światłem dużego wydarzenia)
@@ -190,17 +118,12 @@ var _ink: Node2D  # Maszyna tuszem na pergaminie (dziecko _under, liniowo, mnoż
 var _ink_mat: ShaderMaterial
 var _ink_id := &""
 var _dedither: ShaderMaterial
-var _num: Label
-var _mult: Label
-var _title: Label  # napis zapasowy (tylko gdy brak taśmy title_*)
+var _font: Font
 var _shake_host: Control
 var _shake_base := Vector2.ZERO
 var _shaking := false
-var _p: Dictionary = {}  # pokaz z pick() + "text" (nazwy Maszyn)
-var _tl: Dictionary = {}
+var _p: Dictionary = {}  # pokaz z pick()
 var _ids: Dictionary = {}  # klucz → id wpisu
-var _v2 := false  # przedmioty-ilustracje v2 (reel_prize_v2_*)
-var _impact_bg: Array[Color] = []
 var _a := 0.0  # s od startu pokazu (czas rzeczywisty)
 var _active := false
 var _skip := false
@@ -222,12 +145,11 @@ func _attach() -> void:
 	_dim_l = _layer(parent, "PrizeDim", _draw_dim)
 	_light_l = _layer(parent, "PrizeLight", func() -> void: pass)
 	_under = _layer(parent, "PrizeUnder", _draw_under)
-	_under_px = _layer(parent, "PrizeUnderPx", _draw_under_px)
 	_big_l = _layer(parent, "PrizeBig", func() -> void: pass)
 	_fly = _layer(parent, "PrizeFly", _draw_fly)
 	_over = _layer(parent, "PrizeOver", _draw_over)
 	if host != null:
-		for l: Control in [_dim_l, _light_l, _under, _under_px, _big_l]:
+		for l: Control in [_dim_l, _light_l, _under, _big_l]:
 			host.move_child(l, panel.get_index())
 		host.move_child(_fly, panel.get_index() + 1)
 		host.move_child(_over, _fly.get_index() + 1)
@@ -252,9 +174,7 @@ func _attach() -> void:
 	_under.add_child(_ink)
 	_dedither = ShaderMaterial.new()
 	_dedither.shader = DEDITHER_SHADER
-	_title = _label(TITLE_FONT)
-	_num = _label(NUM_FONT)
-	_mult = _label(MULT_FONT)
+	_font = _over.get_theme_font(&"font", &"LabelLabel")
 
 
 func _layer(parent: Control, n: String, f: Callable) -> Control:
@@ -269,85 +189,32 @@ func _layer(parent: Control, n: String, f: Callable) -> Control:
 	return l
 
 
-func _label(font: int) -> Label:
-	var l := UiBits.label("", &"LabelTitle", Pal.BONE_SHADE)
-	l.uppercase = true
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.add_theme_font_size_override(&"font_size", font)
-	l.add_theme_constant_override(&"outline_size", NUM_OUTLINE)
-	l.add_theme_color_override(&"font_outline_color", Pal.VOID)
-	l.add_theme_constant_override(&"shadow_offset_x", NUM_SHADOW.x)
-	l.add_theme_constant_override(&"shadow_offset_y", NUM_SHADOW.y)
-	l.visible = false
-	_under_px.add_child(l)
-	return l
+# --- wybór i długość ---
 
-
-# --- wybór i długość (statyczne – ReelBonusTime) ---
-
-## Najlepsza nagroda spinu: {kind, sym, res, value, ids, triple, mult}; {} – brak nagrody do ogłoszenia.
+## Pokaz dla payloadu `reels_bonus_spun`: {sym, ids}; {} – nagrodą nie jest schemat.
 static func pick(p: Dictionary) -> Dictionary:
-	var tot: Dictionary = p.get("total", {})
-	var jack := bool(p.get("jackpot", false))
-	var best := {}
-	var best_rank := -1
-	var best_amt := -1.0
-	for pr: Variant in p.get("prizes", []):
-		var d := pr as Dictionary
-		var res := str(d.get("res", ""))
-		var kind := ""
-		if jack:
-			kind = "jackpot"
-		elif res == "schematic" and not (d.get("ids", []) as Array).is_empty():
-			kind = "schematic"
-		elif RES_KINDS.has(res):
-			kind = res
-		else:
-			continue
-		var rank := int(RANK[kind])
-		var amt := float(d.get("amount", 0.0))
-		if rank > best_rank or (rank == best_rank and amt > best_amt):
-			best_rank = rank
-			best_amt = amt
-			best = {"kind": kind, "sym": str(d.get("sym", "")), "res": res, "mult": float(d.get("mult", 1.0))}
-	if best.is_empty():
+	var ids: Array = p.get("ids", [])
+	if str(p.get("res", "")) != "schematic" or ids.is_empty():
 		return {}
-	var r := str(best["res"])
-	best["value"] = float((tot.get("schematics", []) as Array).size()) if best["kind"] == "schematic" \
-		else float(tot.get(r, 0.0))
-	best["ids"] = (tot.get("schematics", []) as Array).duplicate()
-	best["triple"] = bool(p.get("triple", false)) or jack
-	return best
+	return {"sym": str(p.get("sym", "")), "ids": ids.duplicate()}
 
 
-static func _tl_of(pr: Dictionary) -> Dictionary:
-	var k := str(pr.get("kind", ""))
-	if is_v2(k):
-		return TL_V2[k if k == "jackpot" or k == "schematic" else "normal"]
-	return TL["jackpot" if k == "jackpot" else "normal"]
+## Czy jest co pokazać (po prepare).
+func prepared() -> bool:
+	return not _p.is_empty()
 
 
-## Czy są taśmy v2 (przedmioty-ilustracje) dla rodzaju nagrody.
-static func is_v2(kind: String) -> bool:
-	return UiAssets.has(StringName(V2 + "icon_%s_loop" % kind))
-
-
-## Czas pokazu w osi spinu (s rzeczywiste: oś + hit-stopy + gaśnięcie przyciemnienia).
-static func length_s(pr: Dictionary) -> float:
-	if pr.is_empty():
-		return 0.0
-	var tl := _tl_of(pr)
-	if Settings.reduce_motion:
-		return float(tl["end"])
-	return _real(tl, float(tl["end"])) + (0.0 if tl.has("dim_out_at") else DIM_OUT_S)
+## Długość pokazu (s rzeczywiste: oś + hit-stopy).
+static func length_s() -> float:
+	return float(TL["end"]) if Settings.reduce_motion else _real(float(TL["end"]))
 
 
 ## Czas animacji → czas rzeczywisty (hit-stopy przed `t` wydłużają oś).
-static func _real(tl: Dictionary, t: float) -> float:
+static func _real(t: float) -> float:
 	var r := t
 	if Settings.reduce_motion:
 		return r
-	for h: Array in tl["holds"]:
+	for h: Array in TL["holds"]:
 		if t > float(h[0]):
 			r += float(h[1])
 	return r
@@ -355,22 +222,14 @@ static func _real(tl: Dictionary, t: float) -> float:
 
 # --- przebieg ---
 
-## Wynik spinu znany – wczytanie taśm w tle (tylko bieżący język).
-func prepare(pr: Dictionary, names: Dictionary) -> void:
+## Wynik rzutu znany – wczytanie taśm w tle.
+func prepare(pr: Dictionary) -> void:
 	stop()
 	if pr.is_empty():
 		return
 	_p = pr.duplicate()
-	_v2 = is_v2(str(pr["kind"]))
-	_tl = _tl_of(pr).duplicate(true)
-	var parts: Array[String] = []
-	for id: Variant in pr.get("ids", []):
-		if names.has(str(id)):
-			parts.append(str(names[str(id)]))
-	_p["text"] = " · ".join(parts)
-	_build_ids(str(pr["kind"]), ReelBonusBanner.lang_now())
-	_big_on = _v2 and _tl.has("big_hit") and BigEventFx.available() \
-		and UiAssets.has_file(StringName(BigEventFx.ID_GLYPHS % "white"))
+	_build_ids()
+	_big_on = BigEventFx.available() and UiAssets.has_file(StringName(BigEventFx.ID_GLYPHS % "white"))
 	_ink_id = &""
 	if _big_on:
 		# v5/v6: bez nazwy Maszyny – rysunek na zwoju mówi, co zdobyto (autor 19.12.2026)
@@ -387,30 +246,14 @@ func prepare(pr: Dictionary, names: Dictionary) -> void:
 		_big.light_a = Vector3(0.45, 1.0, 0.18)
 		_big.core_k = 0.52
 		_big.halo_k = 0.85
-		var title := tr(str(TITLE_KEYS[str(pr["kind"])]))
+		var title := tr(TITLE_KEY)
 		_diag_on = _diag != null and BigEventDiagTitle.available() and _diag.set_text(title)
 		_big.set_texts("" if _diag_on else title, "")
-		for id: Variant in pr.get("ids", []):
+		for id: Variant in pr["ids"]:
 			if _ink_id == &"" and UiAssets.has_file(StringName(INK_ID % str(id))):
 				_ink_id = StringName(INK_ID % str(id))
 				_machine = StringName(str(id))
-	if not _v2:
-		_patch_hits()
 	_frames.request(_ids.values())
-
-
-## Chwile uderzeń z taśm: wbicie ikony = `icon` + hit_frame/fps wpisu `icon_in`, wbicie napisu = `title` + hit_frame
-## wpisu `title_in` (taśmy v2 mogą mieć inne klatki uderzenia niż szkic). Długość osi się nie zmienia (te same
-## hit-stopy), więc ReelBonusTime liczy ją statycznie z TL.
-func _patch_hits() -> void:
-	var ih := float(_tl["icon"]) + _hit_s("icon_in")
-	var th := float(_tl["title"]) + (_hit_s("title_in") if _ids.has("title_in") else TITLE_HIT_I / 30.0)
-	var jack := str(_p["kind"]) == "jackpot"
-	(_tl["holds"] as Array)[0][0] = th if jack else ih
-	var sh: Array = _tl["shakes"]
-	sh[0][0] = ih
-	sh[1][0] = th
-	(_tl["flash"] as Array)[0] = th
 
 
 func _hit_s(key: String) -> float:
@@ -420,62 +263,29 @@ func _hit_s(key: String) -> float:
 	return float(e.get("hit_frame", 0)) / maxf(1.0, float(e.get("fps", 30)))
 
 
-func _build_ids(k: String, l: String) -> void:
+## Przedmiot, lot i przybycie z `reel_prize_v2_*`; nakładka tuszu pierwszej odblokowanej Maszyny
+## (`ink_<maszyna>_*`, ta sama klatka co pergamin) – na wypadek braku rysunku `schem_ink_<id>`.
+func _build_ids() -> void:
 	_ids.clear()
-	var want := {
-		"impact": "reel_prize_impact_%s" % k, "icon_in": "reel_prize_icon_%s_in" % k,
-		"icon_loop": "reel_prize_icon_%s_loop" % k, "icon_out": "reel_prize_icon_%s_out" % k,
-		"title_in": "reel_prize_title_%s_in_%s" % [k, l], "title_loop": "reel_prize_title_%s_loop_%s" % [k, l],
-		"title_out": "reel_prize_title_%s_out_%s" % [k, l],
-		"rays": "reel_prize_rays_souls_loop" if k == "souls" else "reel_prize_rays_red_loop",
-	}
-	if k == "jackpot":
-		want["bump"] = "reel_prize_title_jackpot_bump_%s" % l
-		for s in ["in", "loop", "out"]:
-			want["ring_" + s] = "reel_prize_ring_jackpot_%s" % s
-	if k == "schematic":
-		for s in ["in", "loop", "out"]:
-			want["plate_" + s] = "reel_prize_plate_schematic_%s" % s
-	if bool(_p.get("triple", false)):
-		for s in ["in", "loop", "out"]:
-			want["tag_" + s] = "reel_prize_tag_triple_%s_%s" % [s, l]
-	if _v2:
-		_v2_ids(k, want)
+	var want := {"static": V2 + "static_schematic", "fly": V2 + "fly_schematic", "arrive": V2 + "arrive_schematic"}
+	for s in ["in", "loop", "out", "open"]:
+		want["icon_" + s if s != "open" else s] = V2 + "icon_schematic_%s" % s
+	for id: Variant in _p["ids"]:
+		if UiAssets.has(StringName(V2 + "ink_%s_loop" % str(id))):
+			for s in ["open", "loop", "out"]:
+				want["ink_" + s] = V2 + "ink_%s_%s" % [str(id), s]
+			break
 	for key: String in want:
 		var id := StringName(str(want[key]))
 		if UiAssets.has(id):
 			_ids[key] = id
 
 
-## v2: przedmiot, uderzenie, promienie, lot i przybycie z `reel_prize_v2_*` (napisy/stempel zostają z v1); schemat –
-## nakładka tuszu pierwszej odblokowanej Maszyny (`ink_<maszyna>_*`, ta sama klatka co pergamin).
-func _v2_ids(k: String, want: Dictionary) -> void:
-	# przedmiot jest bohaterem: napis v1 (piksel ×6) zastępuje mniejszy Label `tr()` ze skokiem (_update_title)
-	for key in ["ring_in", "ring_loop", "ring_out", "plate_in", "plate_loop", "plate_out", "bump", "title_in",
-			"title_loop", "title_out"]:
-		want.erase(key)
-	want["impact"] = V2 + "impact_%s" % k
-	for s in ["in", "loop", "out"]:
-		want["icon_" + s] = V2 + "icon_%s_%s" % [k, s]
-	var tone := "souls" if k == "souls" else ("red" if k == "blood" or k == "jackpot" else "warm")
-	want["rays"] = V2 + "rays_%s_loop" % tone
-	want["static"] = V2 + "static_%s" % k
-	want["fly"] = V2 + "fly_%s" % k
-	want["arrive"] = V2 + "arrive_%s" % k
-	if k == "schematic":
-		want["open"] = V2 + "icon_schematic_open"
-		for id: Variant in _p.get("ids", []):
-			if UiAssets.has(StringName(V2 + "ink_%s_loop" % str(id))):
-				for s in ["open", "loop", "out"]:
-					want["ink_" + s] = V2 + "ink_%s_%s" % [str(id), s]
-				break
-
-
-## Chwila pokazu `a` (s rzeczywiste od jego startu; wołane co klatkę z ReelBonusReels.advance).
+## Chwila pokazu `a` (s rzeczywiste od jego startu; wołane co klatkę z ReelBonusDrum.advance).
 func update(a: float) -> void:
 	if _p.is_empty() or a < 0.0:
 		return
-	if a >= length_s(_p):
+	if a >= length_s():
 		stop()
 		return
 	if not _active:
@@ -483,10 +293,9 @@ func update(a: float) -> void:
 	_a = a
 	_sounds()
 	_apply_shake()
-	_update_labels()
+	_update_big(_t())
 	_dim_l.queue_redraw()
 	_under.queue_redraw()
-	_under_px.queue_redraw()
 	_fly.queue_redraw()
 	_over.queue_redraw()
 
@@ -498,18 +307,9 @@ func _begin() -> void:
 	_px = panel.position.x
 	for id: Variant in _ids.values():
 		_frames.get_sf(StringName(str(id)))
-	# filtr warstw z manifestu: taśmy v2 – ilustracje `linear`; szkic – `nearest` (×6)
 	_under.texture_filter = _filt("icon_loop")
-	_under_px.texture_filter = _filt("title_loop")
-	_fly.texture_filter = _filt("fly" if _ids.has("fly") else "icon_loop")
-	_over.texture_filter = _filt("impact")
-	_impact_bg.clear()
-	for i in 2:
-		var tex := _frames.frame_n(_id("impact"), i)
-		var img := tex.get_image() if tex != null and not Settings.reduce_motion else null
-		_impact_bg.append(img.get_pixel(0, 0) if img != null else (Pal.BONE if i == 0 else Pal.VOID_DEEP))
+	_fly.texture_filter = _filt("fly")
 	_under.visible = true
-	_under_px.visible = true
 	_fly.visible = true
 	_over.visible = true
 	_dim_l.visible = true
@@ -535,7 +335,7 @@ func stop() -> void:
 	if _shaking and _shake_host != null:
 		_shake_host.position = _shake_base
 		_shaking = false
-	for n: CanvasItem in [_under, _under_px, _fly, _over, _num, _mult, _title, _dim_l, _light_l, _big_l, _ink, _card]:
+	for n: CanvasItem in [_under, _fly, _over, _dim_l, _light_l, _big_l, _ink, _card]:
 		if n != null:
 			n.visible = false
 	_big.hide()
@@ -545,7 +345,7 @@ func stop() -> void:
 	_diag_on = false
 
 
-## Klik w trakcie pokazu – przeskok do wyjścia (ReelBonusReels przesuwa czas o skip_to()).
+## Klik w trakcie pokazu – przeskok do wyjścia (ReelBonusDrum przesuwa czas o skip_to()).
 func take_skip() -> bool:
 	var s := _skip
 	_skip = false
@@ -554,7 +354,7 @@ func take_skip() -> bool:
 
 ## Czas rzeczywisty wyjścia (od startu pokazu).
 func skip_to() -> float:
-	return _real(_tl, float(_tl["out"])) if not _tl.is_empty() else 0.0
+	return _real(float(TL["out"]))
 
 
 func _input(e: InputEvent) -> void:
@@ -570,7 +370,7 @@ func _t() -> float:
 	var t := _a
 	if Settings.reduce_motion:
 		return t
-	for h: Array in _tl["holds"]:
+	for h: Array in TL["holds"]:
 		var h0 := float(h[0])
 		if _a > h0:
 			t -= minf(_a - h0, float(h[1]))
@@ -597,7 +397,7 @@ func _field(v: Vector2) -> Vector2:
 
 
 func _fade() -> float:
-	var end := float(_tl["end"])
+	var end := float(TL["end"])
 	return clampf(minf(_a / RM_FADE_S, (end - _a) / RM_FADE_S), 0.0, 1.0)
 
 
@@ -606,17 +406,13 @@ func _fade() -> float:
 func _sounds() -> void:
 	if sfx == null:
 		return
-	var jack := str(_p["kind"]) == "jackpot"
-	var win := "reel_bonus_win_%s" % ("jackpot" if jack else str(_p["sym"]))
+	var win := "reel_bonus_win_%s" % str(_p["sym"])
 	if Settings.reduce_motion:
 		_cue(&"win", 0.0, func(a: float) -> void: sfx.play(win, SND_PEAK_S + a))
 		return
-	var imp := float((_tl["impacts"] as Array)[0])
-	var lead := SND_PEAK_S - (float(_tl["icon"]) - imp)
-	_cue(&"win", _real(_tl, imp), func(a: float) -> void: sfx.play(win, maxf(0.0, lead) + a))
-	if jack:
-		var slam := float(_tl["title"]) + 2.0 / 30.0
-		_cue(&"huk", _real(_tl, slam), func(a: float) -> void: sfx.play("reel_big_shot", a))
+	var imp := float((TL["impacts"] as Array)[0])
+	var lead := SND_PEAK_S - (float(TL["icon"]) - imp)
+	_cue(&"win", _real(imp), func(a: float) -> void: sfx.play(win, maxf(0.0, lead) + a))
 
 
 func _cue(key: StringName, at: float, f: Callable) -> void:
@@ -628,19 +424,9 @@ func _cue(key: StringName, at: float, f: Callable) -> void:
 
 
 func _shakes() -> Array:
-	var out: Array = (_tl["shakes"] as Array).duplicate()
-	var ns: Array = _tl["num_shake"]
-	out.append([float(_tl["num"]) + float(_tl["count"]), ns[0], ns[1]])
-	if bool(_p.get("triple", false)):
-		var ts: Array = _tl["tag_shake"]
-		out.append([float(_tl["tag"]) + TAG_HIT_S, ts[0], ts[1]])
-	var bs: Array = _tl["bump_shake"]
-	for b: Variant in _tl["bumps"]:
-		out.append([float(b), bs[0], bs[1]])
-	if _fly_on():
-		out.append([float(_tl["out"]) + FLY_S, LAND_SHAKE[0], LAND_SHAKE[1]])
-	elif _v2 and _ids.has("arrive"):
-		out.append([float(_tl["arrive"]) + _hit_s("arrive"), LAND_SHAKE[0], LAND_SHAKE[1]])
+	var out: Array = (TL["shakes"] as Array).duplicate()
+	if _ids.has("arrive"):
+		out.append([float(TL["arrive"]) + _hit_s("arrive"), LAND_SHAKE[0], LAND_SHAKE[1]])
 	return out
 
 
@@ -651,7 +437,7 @@ func _apply_shake() -> void:
 	if Settings.screen_shake and not Settings.reduce_motion:
 		var f := int(_a * 30.0)
 		for s: Array in _shakes():
-			var t0 := _real(_tl, float(s[0]))
+			var t0 := _real(float(s[0]))
 			var d := _a - t0
 			if d < 0.0 or d >= float(s[2]):
 				continue
@@ -667,58 +453,7 @@ func _apply_shake() -> void:
 			_shaking = false
 
 
-# --- liczba „+N” / nazwa Maszyny, mnożnik trójki ---
-
-func _update_labels() -> void:
-	var rm := Settings.reduce_motion
-	var t := _t()
-	var out := float(_tl["out"])
-	var al := _fade() if rm else clampf(1.0 - (t - out) / RM_FADE_S, 0.0, 1.0)
-	var k := str(_p["kind"])
-	var accent := _accent()
-	var name_text := str(_p.get("text", ""))
-	_update_big(t)
-	_update_title(t, al, accent)
-	var n0 := float(_tl["num"])
-	var cnt := float(_tl["count"])
-	var u := 1.0 if rm else clampf((t - n0) / cnt, 0.0, 1.0)
-	_num.visible = (rm or t >= n0) and al > 0.0 and not _big_on
-	if _num.visible:
-		if k == "schematic" and name_text != "":
-			_num.text = name_text
-			_num.add_theme_font_size_override(&"font_size", NAME_FONT)
-		else:
-			var v := float(_p["value"]) * (1.0 - (1.0 - u) * (1.0 - u))
-			var s := Hourglass.format_seconds(roundi(v)) if str(_p["res"]) == "sand" and k != "jackpot" \
-				else UiBits.short_num(roundi(v))
-			_num.text = tr("HUD_REEL_PRIZE_AMOUNT_FMT").format({"n": s})
-			_num.add_theme_font_size_override(&"font_size", NUM_FONT)
-		_num.add_theme_color_override(&"font_shadow_color", accent)
-		_place(_num, _num_center())
-		# „pęknięcie” liczby na końcu doliczania (skala całą chwilą, potem 1,0)
-		var pa := t - (n0 + cnt)
-		var pk := 1.0
-		if not rm and pa >= 0.0 and pa < NUM_POP_S:
-			pk = 1.0 + NUM_POP_K * (1.0 - pa / NUM_POP_S)
-		elif not rm and t < n0 + 2.0 / 30.0:
-			pk = 1.3
-		_num.pivot_offset = _num.size * 0.5
-		_num.scale = Vector2.ONE * pk
-		_num.modulate.a = al
-	var tag_hit := float(_tl["tag"]) + TAG_HIT_S
-	_mult.visible = bool(_p.get("triple", false)) and float(_p.get("mult", 1.0)) > 1.0 and (rm or t >= tag_hit) \
-		and al > 0.0 and _ids.has("tag_loop")
-	if _mult.visible:
-		_mult.text = tr("HUD_REEL_PRIZE_MULT_FMT").format({"n": str(roundi(float(_p["mult"])))})
-		_mult.add_theme_color_override(&"font_shadow_color", Pal.SCAB)
-		_place(_mult, _pos("tag_loop") + MULT_OFF)
-		_mult.modulate.a = al
-
-
-func _accent() -> Color:
-	var k := str(_p.get("kind", ""))
-	return Pal.GRACE_DARK if k == "souls" else (Pal.FLESH_DARK if k == "sand" else Pal.SCAB)
-
+# --- napis i światło ---
 
 ## Duże wydarzenie (schemat v4): tytuł uderza w `big_hit`, światło od `rays_in_at`, wyjście od `out`.
 func _update_big(t: float) -> void:
@@ -729,90 +464,33 @@ func _update_big(t: float) -> void:
 		if _diag_on:
 			_diag.update(1000.0, 0.0, _fade())
 		return
-	var out := float(_tl["out"])
+	var out := float(TL["out"])
 	var ex := (t - out) / BIG_EXIT_S if t >= out else 0.0
-	_big.update(t - float(_tl["big_hit"]), t - _rays_t0(), ex)
+	_big.update(t - float(TL["big_hit"]), t - _rays_t0(), ex)
 	if _diag_on:
-		_diag.update(t - float(_tl["big_hit"]), ex)
+		_diag.update(t - float(TL["big_hit"]), ex)
 	_big.update_blast(t - _blast_t())
 
 
 ## v6: chwila białego wybuchu (pierwsze uderzenie osi) – z niego wyskakuje zwój.
 func _blast_t() -> float:
-	return float((_tl["impacts"] as Array)[0])
-
-
-## Napis zapasowy (Label, `tr()`): tylko gdy brak taśmy `title_*` – skok TITLE_SLAM, na wyjściu opada i gaśnie.
-func _update_title(t: float, al: float, accent: Color) -> void:
-	var t0 := float(_tl["title"])
-	_title.visible = not _ids.has("title_loop") and (Settings.reduce_motion or t >= t0) and al > 0.0 and not _big_on
-	if not _title.visible:
-		return
-	_title.text = tr(str(TITLE_KEYS.get(str(_p["kind"]), "HUD_REEL_PRIZE_TITLE_BLOOD")))
-	_title.add_theme_color_override(&"font_shadow_color", accent)
-	var c := _field(TITLE_POS)
-	var k := 1.0
-	if not Settings.reduce_motion:
-		var i := int((t - t0) * 30.0)
-		k = float(TITLE_SLAM[mini(i, TITLE_SLAM.size() - 1)])
-		for b: Variant in _tl["bumps"]:  # jackpot: pulsy pod dźwięk
-			var bi := int((t - float(b)) * 30.0)
-			if bi >= 0 and bi < BUMP_K.size():
-				k = float(BUMP_K[bi])
-		var out := float(_tl["out"])
-		if t >= out:
-			c.y += 40.0 * clampf((t - out) / RM_FADE_S, 0.0, 1.0)
-	_place(_title, c)
-	_title.pivot_offset = _title.size * 0.5
-	_title.scale = Vector2.ONE * k
-	_title.modulate.a = al
-
-
-func _num_center() -> Vector2:
-	var nc: Variant = UiAssets.entry(_id("title_loop")).get("number_center", null)
-	if nc is Array and (nc as Array).size() == 2:
-		return _field(Vector2(float(nc[0]), float(nc[1])))
-	if not _ids.has("title_loop"):
-		return _field(TITLE_POS + Vector2(0, NUM_BELOW))
-	return _pos("title_loop") + Vector2(0, 130)
-
-
-func _place(l: Label, c: Vector2) -> void:
-	l.reset_size()
-	l.position = (c - l.size * 0.5).round()
+	return float((TL["impacts"] as Array)[0])
 
 
 # --- rysowanie ---
 
 func _dim() -> float:
-	var dim := float(_tl["dim"])
+	var dim := float(TL["dim"])
 	if Settings.reduce_motion:
 		return dim * _fade()
-	var off_r := _real(_tl, float(_tl.get("dim_out_at", _tl["end"])))
-	return dim * minf(1.0, _a / float(_tl["dim_in"])) * clampf(1.0 - (_a - off_r) / DIM_OUT_S, 0.0, 1.0)
+	var off_r := _real(float(TL.get("dim_out_at", TL["end"])))
+	return dim * minf(1.0, _a / float(TL["dim_in"])) * clampf(1.0 - (_a - off_r) / DIM_OUT_S, 0.0, 1.0)
 
 
 func _blit(ci: CanvasItem, key: String, tex: Texture2D, al := 1.0) -> void:
 	if tex == null or al <= 0.0:
 		return
 	ReelBonusFrames.draw(ci, _id(key), tex, _pos(key), 1.0, false, Color(Color.WHITE, al))
-
-
-## Wejście → pętla → wyjście jednej warstwy (`<base>_in/_loop/_out`) w czasie animacji `t`.
-func _seq(ci: CanvasItem, base: String, t0: float, t: float, al := 1.0) -> void:
-	if not _ids.has(base + "_loop") or t < t0:
-		return
-	var out := float(_tl["out"])
-	if t >= out:
-		if _ids.has(base + "_out"):
-			_blit(ci, base + "_out", _frames.frame(_id(base + "_out"), t - out, false, true), al)
-		return
-	var a := t - t0
-	var len_in := _frames.length(_id(base + "_in")) if _ids.has(base + "_in") else 0.0
-	if a < len_in:
-		_blit(ci, base + "_in", _frames.frame(_id(base + "_in"), a), al)
-	else:
-		_blit(ci, base + "_loop", _frames.frame(_id(base + "_loop"), a - len_in, true), al)
 
 
 ## v2: przedmiot – wejście z głębi → [schemat: rozwinięcie + tusz Maszyny tą samą klatką] → pętla → wyjście w żeton.
@@ -827,14 +505,14 @@ func _draw_item_v2(t: float) -> void:
 
 
 func _draw_item_v2_frames(t: float) -> void:
-	var t0 := float(_tl["icon"])
+	var t0 := float(TL["icon"])
 	if t < t0:
 		return
 	# v6: do końca klatek uderzeniowych wybuchu zwoju nie widać – wyskakuje z wybuchu
 	if _big_on and t < _blast_t() + 2.0 * BigEventFx.BLAST_FRAME_S:
 		return
 	var tape_ink := _ids.has("ink_loop") and _ink_id == &""  # taśmy tuszu animatora – gdy brak rysunku schem_ink
-	var out := float(_tl["out"])
+	var out := float(TL["out"])
 	if _card_on() and t < out + CARD_OUT_S:  # v8: do zwinięcia karty taśm zwoju nie widać
 		return
 	if t >= out:
@@ -845,8 +523,8 @@ func _draw_item_v2_frames(t: float) -> void:
 				_blit(_under, "ink_out", _frames.frame_n(_id("ink_out"), i))
 		return
 	var len_in := _frames.length(_id("icon_in"))
-	var open0 := float(_tl.get("open", t0 + len_in))
-	var loop0 := float(_tl.get("loop", t0 + len_in))
+	var open0 := float(TL.get("open", t0 + len_in))
+	var loop0 := float(TL.get("loop", t0 + len_in))
 	if t < t0 + len_in or (t < open0 and not _ids.has("open")):
 		_blit(_under, "icon_in", _frames.frame(_id("icon_in"), t - t0))
 	elif _ids.has("open") and t < loop0:
@@ -869,7 +547,7 @@ func _update_card(t: float, xf: Transform2D) -> void:
 	if _card == null:
 		return
 	var rm := Settings.reduce_motion
-	var out := float(_tl["out"])
+	var out := float(TL["out"])
 	var from := _blast_t() + 2.0 * BigEventFx.BLAST_FRAME_S
 	_card.visible = _card_on() and (rm or (t >= from and t < out + CARD_OUT_S))
 	if not _card.visible:
@@ -887,7 +565,7 @@ func _draw_card() -> void:
 	var at := -CARD_SIZE * 0.5
 	_card.draw_texture_rect(tex, Rect2(at + CARD_SHADOW, CARD_SIZE), false, Color(Pal.VOID_DEEP, 0.6))
 	_card.draw_texture_rect(tex, Rect2(at, CARD_SIZE), false)
-	var f := _num.get_theme_font(&"font", &"LabelLabel")
+	var f := _font
 	var no := tr("UI_MSHEET_NO_FMT").format({"n": "%02d" % MachinesScreen.number_of(_machine)}).to_upper()
 	for h: Array in [[tr("UI_FORM_COMPANY"), HORIZONTAL_ALIGNMENT_LEFT], [no, HORIZONTAL_ALIGNMENT_RIGHT]]:
 		_card.draw_string(f, at + CARD_HEAD.position, h[0], h[1], CARD_HEAD.size.x, 16, Pal.BONE)
@@ -923,9 +601,9 @@ func _tilt_k(t: float) -> float:
 		return 0.0
 	if Settings.reduce_motion:
 		return 1.0
-	var o := float(_tl.get("open", 0.0))
+	var o := float(TL.get("open", 0.0))
 	var u := clampf((t - o - TILT_IN.x) / (TILT_IN.y - TILT_IN.x), 0.0, 1.0)
-	var back := clampf((t - float(_tl["out"])) / TILT_OUT_S, 0.0, 1.0)
+	var back := clampf((t - float(TL["out"])) / TILT_OUT_S, 0.0, 1.0)
 	return u * u * (3.0 - 2.0 * u) * (1.0 - back)
 
 
@@ -945,10 +623,10 @@ func _update_ink(t: float, xf: Transform2D) -> void:
 		return
 	var on := _big_on and _ink_id != &""
 	var ev: Dictionary = UiAssets.entry(_id("open")).get("events", {})
-	var o := float(_tl.get("open", 0.0))
+	var o := float(TL.get("open", 0.0))
 	var t0 := o + float(ev.get("ink_start", 10)) / 30.0
 	var t1 := o + float(ev.get("ink_end", 21)) / 30.0
-	var out := float(_tl["out"])
+	var out := float(TL["out"])
 	var rm := Settings.reduce_motion
 	_ink.visible = on and (rm or (t >= t0 and t < out + INK_OUT_S))
 	if not _ink.visible:
@@ -975,39 +653,8 @@ func _draw_ink() -> void:
 	_ink.draw_texture_rect(tex, Rect2(c - sz * 0.5, sz), false)
 
 
-## Napis: wejście → pętla (jackpot: pulsy `bump`, po każdym pętla od kl. 0) → topnienie.
-func _draw_title(t: float) -> void:
-	var t0 := float(_tl["title"])
-	var out := float(_tl["out"])
-	if t < t0 or t >= out:
-		_seq(_under_px, "title", t0, t)
-		return
-	var len_in := _frames.length(_id("title_in"))
-	if t - t0 < len_in:
-		_seq(_under_px, "title", t0, t)
-		return
-	var loop0 := t0 + len_in
-	var blen := _frames.length(_id("bump"))
-	for b: Variant in _tl["bumps"]:
-		var bt := float(b)
-		if t >= bt and t < bt + blen:
-			_blit(_under_px, "bump", _frames.frame(_id("bump"), t - bt))
-			return
-		if t >= bt + blen:
-			loop0 = bt + blen
-	_blit(_under_px, "title_loop", _frames.frame(_id("title_loop"), t - loop0, true))
-
-
 func _rays_t0() -> float:
-	return float(_tl.get("rays_in_at", _tl["icon"]))
-
-
-func _rays_alpha(t: float) -> float:
-	var r0 := _rays_t0()
-	if t < r0:
-		return 0.0
-	var a := float(_tl["rays"]) * minf(1.0, (t - r0) / float(_tl["rays_in"]))
-	return a * clampf(1.0 - (t - float(_tl["out"])) / float(_tl["rays_out"]), 0.0, 1.0)
+	return float(TL.get("rays_in_at", TL["icon"]))
 
 
 ## Przyciemnienie pola gry i winieta (osobna warstwa – pod światłem dużego wydarzenia).
@@ -1018,7 +665,7 @@ func _draw_dim() -> void:
 	if d > 0.0:
 		_dim_l.draw_rect(Rect2(-_dim_l.size.x, -_dim_l.size.y, _px + _dim_l.size.x, _dim_l.size.y * 3.0),
 			Color(Pal.VOID_DEEP, d))
-		_draw_vignette(d / float(_tl["dim"]))
+		_draw_vignette(d / float(TL["dim"]))
 
 
 func _draw_under() -> void:
@@ -1027,38 +674,10 @@ func _draw_under() -> void:
 	if Settings.reduce_motion:
 		_draw_static()
 		return
-	var t := _t()
-	var n := _frames.count(_id("rays")) if not _big_on else 0
-	if n > 0:
-		var ri := int((t - _rays_t0()) * float(UiAssets.entry(_id("rays")).get("fps", 12)))
-		_blit(_under, "rays", _frames.frame_n(_id("rays"), posmod(ri, n)), _rays_alpha(t))
-	if _v2:
-		_draw_item_v2(t)
-		return
-	var icon := float(_tl["icon"])
-	_seq(_under, "plate", icon, t)
-	_seq(_under, "ring", icon, t)
-	if t < float(_tl["out"]) or not _fly_on():
-		_seq(_under, "icon", icon, t)
+	_draw_item_v2(_t())
 
 
-func _draw_under_px() -> void:
-	if not _active:
-		return
-	if Settings.reduce_motion:
-		var al := _fade()
-		for key: String in ["title_loop", "tag_loop"]:
-			if _ids.has(key):
-				_blit(_under_px, key, _frames.frame_n(_id(key), 0), al)
-		return
-	var t := _t()
-	_draw_title(t)
-	if bool(_p.get("triple", false)):
-		_seq(_under_px, "tag", float(_tl["tag"]), t)
-
-
-## Winieta schodkowa (pierścienie od krawędzi pola, bez gradientu) + plama światła w kolorze rodzaju za ikoną.
-## `k` – postęp przyciemnienia 0…1.
+## Winieta schodkowa (pierścienie od krawędzi pola, bez gradientu). `k` – postęp przyciemnienia 0…1.
 func _draw_vignette(k: float) -> void:
 	var ci := _dim_l
 	var sr := _screen_rect(ci)
@@ -1071,63 +690,34 @@ func _draw_vignette(k: float) -> void:
 		ci.draw_rect(Rect2(r.position.x, r.end.y - w, r.size.x, w), Color(Pal.VOID_DEEP, a))
 		ci.draw_rect(Rect2(r.position.x, r.position.y + w, w, r.size.y - 2.0 * w), Color(Pal.VOID_DEEP, a))
 		ci.draw_rect(Rect2(r.end.x - w, r.position.y + w, w, r.size.y - 2.0 * w), Color(Pal.VOID_DEEP, a))
-	if not _ids.has("icon_loop") or _big_on:
-		return
-	var c := _pos("icon_loop")
-	var t := _t()
-	var sa := SPOT_A * k * clampf(1.0 - (t - float(_tl["out"])) / float(_tl["rays_out"]), 0.0, 1.0)
-	if not Settings.reduce_motion:
-		sa *= clampf((t - _rays_t0()) / float(_tl["rays_in"]), 0.0, 1.0)
-	for r: float in SPOT_R:
-		ci.draw_circle(c, r, Color(_accent(), sa))
 
 
 func _draw_static() -> void:
 	var al := _fade()
-	if not _big_on:
-		_blit(_under, "rays", _frames.frame_n(_id("rays"), 0), RM_RAYS_A * al)
-	if _v2:
-		var xf := _tilt_xf(_tilt_k(0.0)) * _scroll_xf()
-		_under.draw_set_transform_matrix(xf)
-		if _card_on():
-			pass  # v8: karta Maszyny (_update_card) zamiast zwoju
-		elif _ids.has("static"):
-			_blit(_under, "static", UiAssets.texture(_id("static")), al)
-		else:
-			_blit(_under, "icon_loop", _frames.frame_n(_id("icon_loop"), 0), al)
-		if _ids.has("ink_loop") and _ink_id == &"":
-			_blit(_under, "ink_loop", _frames.frame_n(_id("ink_loop"), 0), al)
-		_under.draw_set_transform_matrix(Transform2D.IDENTITY)
-		_update_card(0.0, xf)
-		_update_ink(0.0, xf)
-		return
-	for key: String in ["plate_loop", "ring_loop", "icon_loop"]:
-		if _ids.has(key):
-			_blit(_under, key, _frames.frame_n(_id(key), 0), al)
+	var xf := _tilt_xf(_tilt_k(0.0)) * _scroll_xf()
+	_under.draw_set_transform_matrix(xf)
+	if _card_on():
+		pass  # v8: karta Maszyny (_update_card) zamiast zwoju
+	elif _ids.has("static"):
+		_blit(_under, "static", UiAssets.texture(_id("static")), al)
+	else:
+		_blit(_under, "icon_loop", _frames.frame_n(_id("icon_loop"), 0), al)
+	if _ids.has("ink_loop") and _ink_id == &"":
+		_blit(_under, "ink_loop", _frames.frame_n(_id("ink_loop"), 0), al)
+	_under.draw_set_transform_matrix(Transform2D.IDENTITY)
+	_update_card(0.0, xf)
+	_update_ink(0.0, xf)
 
 
 func _draw_over() -> void:
 	if not _active or Settings.reduce_motion:
 		return
 	var t := _t()
-	var fl: Array = _tl["flash"]
+	var fl: Array = TL["flash"]
 	var fa := t - float(fl[0])
-	if fa >= 0.0 and _a - _real(_tl, float(fl[0])) < FLASH_OUT_S:
-		_over.draw_rect(_screen_rect(), Color(Pal.BONE, float(fl[1]) * (1.0 - (_a - _real(_tl, float(fl[0])))
+	if fa >= 0.0 and _a - _real(float(fl[0])) < FLASH_OUT_S:
+		_over.draw_rect(_screen_rect(), Color(Pal.BONE, float(fl[1]) * (1.0 - (_a - _real(float(fl[0])))
 			/ FLASH_OUT_S)))
-	for imp: Variant in ([] if _big_on else _tl["impacts"]):  # v6: zamiast taśmy uderzenia – biały wybuch BigEventFx
-		var a := t - float(imp)
-		if a < 0.0:
-			continue
-		var i := int(a * 30.0)
-		if i > 1:
-			continue
-		var tex := _frames.frame_n(_id("impact"), i)
-		if tex == null:
-			continue
-		_over.draw_rect(_screen_rect(), _impact_bg[i] if i < _impact_bg.size() else Pal.VOID_DEEP)
-		_over.draw_texture_rect(tex, Rect2(Vector2.ZERO, tex.get_size() * UiAssets.display_scale(_id("impact"))),
-			false)
 
 
 func _screen_rect(ci: CanvasItem = null) -> Rect2:
@@ -1139,39 +729,17 @@ func _screen_rect(ci: CanvasItem = null) -> Rect2:
 
 # --- lot ikony do celu w panelu ---
 
-## Lot rysowany kodem (v1: klatka pętli ikony leci i maleje); v2 ma własne taśmy żetonu (`fly`, `arrive`).
-func _fly_on() -> bool:
-	return not Settings.reduce_motion and not _v2 and _ids.has("icon_loop")
-
-
-## Cel lotu w układzie warstwy `_fly` (z węzłów panelu): schemat → zakładka MACHINES, piasek → licznik klepsydry,
-## krew/dusze → liczniki zasobów; brak węzła → środek panelu.
+## Cel lotu w układzie warstwy `_fly`: zakładka MACHINES; brak węzła → środek panelu.
 func _target() -> Vector2:
-	var g := Vector2.INF
-	var res := "schematic" if str(_p["kind"]) == "schematic" else str(_p.get("res", ""))
-	match res:
-		"schematic":
-			var tabs: PanelTabs = panel.call("tabs") if panel.has_method("tabs") else null
-			var b: Control = tabs.button(&"machines") if tabs != null else null
-			if b != null:
-				g = b.get_global_rect().get_center()
-		"sand":
-			if niche != null:
-				g = niche.get_global_transform() * niche.timer_rect.get_center()
-		"blood":
-			if res_row != null:
-				g = res_row.blood_anchor()
-		"souls":
-			if res_row != null:
-				g = res_row.souls_anchor()
-	if g == Vector2.INF:
-		g = panel.get_global_rect().get_center()
+	var tabs: PanelTabs = panel.call("tabs") if panel.has_method("tabs") else null
+	var b: Control = tabs.button(&"machines") if tabs != null else null
+	var g := b.get_global_rect().get_center() if b != null else panel.get_global_rect().get_center()
 	return _fly.get_global_transform().affine_inverse() * g
 
 
 ## Prostokąt celu (obwódka przy lądowaniu) – tylko zakładka MACHINES; inaczej pusty.
 func _target_rect() -> Rect2:
-	if str(_p["kind"]) != "schematic" or not panel.has_method("tabs"):
+	if not panel.has_method("tabs"):
 		return Rect2()
 	var tabs: PanelTabs = panel.call("tabs")
 	var b: Control = tabs.button(&"machines") if tabs != null else null
@@ -1182,74 +750,18 @@ func _target_rect() -> Rect2:
 	return Rect2(inv * r.position, r.size)
 
 
-func _fly_pos(from: Vector2, to: Vector2, e: float) -> Vector2:
-	var ctrl := (from + to) * 0.5 + Vector2(0, FLY_ARC)
-	return from * (1.0 - e) * (1.0 - e) + ctrl * 2.0 * (1.0 - e) * e + to * e * e
-
-
+## Żeton (taśma `fly`, pętla) po krzywej z miejsca karty do celu w panelu, potem `arrive` w celu + obwódka zakładki.
 func _draw_fly() -> void:
-	if not _active or Settings.reduce_motion:
-		return
-	if _v2:
-		_draw_fly_v2()
-		return
-	if not _fly_on():
+	if not _active or Settings.reduce_motion or not _ids.has("fly"):
 		return
 	var t := _t()
-	var a := t - float(_tl["out"])
-	if a < 0.0:
-		return
-	var to := _target()
-	var from := _pos("icon_loop")
-	var len_in := _frames.length(_id("icon_in")) if _ids.has("icon_in") else 0.0
-	var tex := _frames.frame(_id("icon_loop"), t - float(_tl["icon"]) - len_in, true)
-	if a < FLY_S and tex != null:
-		var u := a / FLY_S
-		# zamach (ikona rośnie i lekko podskakuje), potem lot łukiem z przyspieszeniem i maleniem
-		var w := clampf(u / FLY_WIND, 0.0, 1.0)
-		var f := clampf((u - FLY_WIND) / (1.0 - FLY_WIND), 0.0, 1.0)
-		var e := f * f
-		var k := (1.0 + 0.12 * sin(w * PI)) * lerpf(1.0, FLY_K_END, e)
-		var lift := Vector2(0, -24.0 * sin(w * PI * 0.5)) * (1.0 - f)
-		for j in range(FLY_TRAIL, 0, -1):
-			var fj := clampf(f - 0.07 * float(j), 0.0, 1.0)
-			if fj <= 0.0:
-				continue
-			var ej := fj * fj
-			ReelBonusFrames.draw(_fly, _id("icon_loop"), tex, _fly_pos(from, to, ej), lerpf(1.0, FLY_K_END, ej),
-				false, Color(_accent(), 0.5 * (1.0 - float(j) / float(FLY_TRAIL + 1))))
-		ReelBonusFrames.draw(_fly, _id("icon_loop"), tex, _fly_pos(from, to, e) + lift, k)
-		return
-	var p := (a - FLY_S) / POP_S
-	if p >= 1.0:
-		return
-	# lądowanie: błysk i pierścień kwadratów w kolorze rodzaju, obwódka celu (zakładka MACHINES)
-	var rad := 10.0 + 46.0 * p
-	for q in 10:
-		var ang := float(q) * TAU / 10.0
-		var pos := to + Vector2(cos(ang), sin(ang)) * rad
-		var sz := 8.0 * (1.0 - p) + 2.0
-		_fly.draw_rect(Rect2(pos - Vector2.ONE * (sz * 0.5 + 2.0), Vector2.ONE * (sz + 4.0)), Pal.INK)
-		_fly.draw_rect(Rect2(pos - Vector2.ONE * sz * 0.5, Vector2.ONE * sz), Pal.BONE if p < 0.5 else _accent())
-	_fly.draw_circle(to, 26.0 * (1.0 - p), Color(Pal.BONE, 0.6 * (1.0 - p)))
-	var tr_rect := _target_rect()
-	if tr_rect.size != Vector2.ZERO:
-		_fly.draw_rect(tr_rect.grow(4.0 + 6.0 * p), Color(Pal.BONE, 1.0 - p), false, 4.0)
-
-
-## v2: żeton (taśma `fly`, pętla) po krzywej z miejsca przedmiotu do celu w panelu, potem `arrive` w celu
-## (+ obwódka zakładki MACHINES przy schemacie).
-func _draw_fly_v2() -> void:
-	if not _ids.has("fly") or not _tl.has("fly"):
-		return
-	var t := _t()
-	var f0 := float(_tl["fly"])
-	var ar := float(_tl["arrive"])
+	var f0 := float(TL["fly"])
+	var ar := float(TL["arrive"])
 	if t < f0:
 		return
 	var to := _target()
 	if t < ar:
-		var u := (t - f0) / float(_tl["fly_s"])
+		var u := (t - f0) / float(TL["fly_s"])
 		u = u * u * (3.0 - 2.0 * u) * 0.4 + u * u * 0.6
 		var from := _fly.get_global_transform().affine_inverse() * (_under.get_global_transform() * _pos("icon_loop"))
 		var ctrl := Vector2(from.x + (to.x - from.x) * V2_CTRL_X, minf(from.y, to.y) - V2_ARC)

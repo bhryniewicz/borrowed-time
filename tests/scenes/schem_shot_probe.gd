@@ -1,9 +1,9 @@
-# Sonda zrzutów zdobytego schematu (Grafik, 20.12.2026): jak reel_bonus_probe z `--inject=schematic`, ale schemat
-# wybiera `--schem=<id>` (zamiast pierwszego zablokowanego), a `--shot=<plik.png> --shot_after=<klatki>` zapisuje
+# Sonda zrzutów zdobytego schematu (Grafik, 20.12.2026): jak reel_bonus_probe z `--machines --only=schematic`,
+# ale schemat na karcie wybiera `--schem=<id>`, a `--shot=<plik.png> --shot_after=<klatki>` zapisuje
 # jedną klatkę 1920×1080 tyle klatek po starcie spinu bonusowego (MARK state_SPIN) i kończy.
 # Użycie: xvfb-run -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/schem_shot_probe.tscn --fixed-fps 60 -- --seed=1812 --trigger=61 --resume \
-#   --inject=schematic --lang=pl --schem=iron_maiden --shot=<out>.png --shot_after=540
+#   --machines --only=schematic --lang=pl --schem=iron_maiden --shot=<out>.png --shot_after=540
 # Bez --shot działa jak zwykła sonda (np. z --write-movie na film).
 extends "res://tests/scenes/reel_bonus_probe.gd"
 
@@ -26,8 +26,10 @@ func _ready() -> void:
 	super._ready()
 
 
-func _locked_schematic() -> String:
-	return _schem if _schem != "" else super._locked_schematic()
+func _on_bonus_spun(p: Dictionary) -> void:
+	if _schem != "" and str(p["res"]) == "schematic":  # tylko obraz: inna Maszyna na karcie (UI widzi payload po sondzie)
+		p["ids"] = [_schem]
+	super._on_bonus_spun(p)
 
 
 func _mark(n: String) -> void:

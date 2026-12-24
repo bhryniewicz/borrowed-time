@@ -10,10 +10,12 @@
 # (ReelBonusMorph: oczy czaszek, żary do łuku, szczeliny, kurtyna krwi odsłania ramę bonusową od góry, złoto stygnie,
 # łańcuchy, błysk medalionu) → w 1,3 s przemiany wchodzi KOMUNIKAT (ReelBonusBanner) na środku pola gry → od
 # klatki 60 komunikatu wajcha (skórka bonusowa, pulsujące pierścienie gałki) przyjmuje pociągnięcie, gra cicha pętla
-# oczekiwania → pociągnięcie: komunikat wychodzi, bębny bonusowe (ReelBonusReels) kręcą się i pokazują nagrody →
+# oczekiwania → pociągnięcie: komunikat wychodzi, WIELKI BĘBEN (ReelBonusDrum) kręci się i staje na nagrodzie →
 # po ostatnim spinie bonusu POWRÓT (kurtyna od góry zabiera czerwień) do zwykłej maszyny.
-# Pamięć: taśmy przemiany i komunikatu wczytywane w tle od chwili zdarzenia z czaszkami (wynik znany przed pokazem),
-# taśmy nagród – od chwili wyniku spinu bonusowego; zwalniane po użyciu (ReelBonusFrames.release).
+# Wielki bęben leży w paśmie `_reel_band` odsłanianym przez tę samą kurtynę co rama bonusowa: krwawe zmywanie zamienia
+# maszynę 3×3 w bęben jedną przemianą, powrót zabiera go tak samo (decyzja autora 24.12.2026; dawniej 3 wysokie bębny).
+# Pamięć: taśmy przemiany i komunikatu wczytywane w tle od chwili zdarzenia z czaszkami (wynik znany przed pokazem);
+# zwalniane po użyciu (ReelBonusFrames.release).
 # Piasek LECI przez cały bonus (decyzja autora 23.12.2026: animacje kosztują czas). `Hourglass.PAUSE_REELS_BONUS_ANIM`
 # to tylko znacznik „animacja trwa” (Hourglass.anim_running) od wyzwolenia do końca powrotu: czeka na niego wizyta
 # kontrolera, więc zdejmuje go każde wyjście – _to_idle (powrót, koniec życia, nowe życie) i _exit_tree.
@@ -47,7 +49,7 @@ var state := St.IDLE
 var frames := ReelBonusFrames.new()
 var morph := ReelBonusMorph.new()
 var banner: ReelBonusBanner
-var breels: ReelBonusReels
+var drum: ReelBonusDrum
 
 var _backdrop: Control
 var _edge_light: PanelEdgeLight  # światło z panelu na pole (gładkie; dawniej łuna `poswiata` z ditherem)
@@ -177,23 +179,20 @@ func _build_layers() -> void:
 	_low_lin.draw.connect(func() -> void: morph.draw_low(_low_lin))
 	_low_near = _ctl("Near", lb[1], CanvasItem.TEXTURE_FILTER_NEAREST)
 	_low_near.draw.connect(func() -> void: morph.draw_low_near(_low_near))
-	# bębny bonusowe
+	# wielki bęben
 	var rb := _band("BonusReelsBand", _low_band)
 	_reel_band = rb[0]
-	breels = ReelBonusReels.new()
-	breels.frames = frames
-	breels.sfx = sfx
-	breels.res_row = res_row
-	breels.niche = niche
-	rb[1].add_child(breels)
-	breels.play_finished.connect(_on_bonus_finished)
+	drum = ReelBonusDrum.new()
+	drum.sfx = sfx
+	drum.res_row = res_row
+	drum.niche = niche
+	rb[1].add_child(drum)
+	drum.play_finished.connect(_on_bonus_finished)
 	var pz := ReelBonusPrize.new()
 	pz.panel = panel
 	pz.sfx = sfx
-	pz.res_row = res_row
-	pz.niche = niche
 	add_child(pz)
-	breels.prize = pz
+	drum.prize = pz
 	# wierzch panelu
 	_top_lin = _ctl("BonusTop", panel)
 	_top_lin.draw.connect(func() -> void: morph.draw_top(_top_lin, state == St.WAIT or state == St.SPIN))
@@ -204,8 +203,8 @@ func _build_layers() -> void:
 	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	_top_add.material = add
 	_top_add.draw.connect(func() -> void: morph.draw_flash(_top_add, panel.size.x))
-	breels.make_hud(panel)
-	for n: Control in [_top_lin, _top_near, _top_add, breels.hud]:
+	drum.make_hud(panel)
+	for n: Control in [_top_lin, _top_near, _top_add, drum.hud]:
 		n.visible = false
 	# poświata gałki – dziecko gałki wajchy (jedzie z nią)
 	var knob := lever.find_child("Knob", true, false) as Sprite2D
@@ -235,10 +234,10 @@ func reset_from_snapshot(force := false) -> void:
 		return
 	_mark()
 	var lng := ReelBonusBanner.lang_now()
-	frames.request(IDS_KEEP + ReelBonusBanner.anim_ids(lng) + [ReelBonusReels.IDLE_ID])
+	frames.request(IDS_KEEP + ReelBonusBanner.anim_ids(lng))
 	for id: StringName in IDS_KEEP + ReelBonusBanner.anim_ids(lng) + ReelBonusBanner.loop_ids(lng):
 		frames.get_sf(id)
-	breels.reset(rs)
+	drum.reset(rs)
 	morph.t_in = -1.0
 	morph.t_out = -1.0
 	banner.start(ReelBonusTime.BANNER_READY_S + 2.0)
@@ -253,7 +252,7 @@ func _on_spun(p: Dictionary) -> void:
 	state = St.PENDING
 	_mark()
 	var lng := ReelBonusBanner.lang_now()
-	frames.request(IDS_IN + IDS_KEEP + ReelBonusBanner.anim_ids(lng) + [ReelBonusReels.IDLE_ID])
+	frames.request(IDS_IN + IDS_KEEP + ReelBonusBanner.anim_ids(lng))
 	# żary lecą z pól wszystkich trafionych linii (wielka wygrana); oczy zapalają się tylko na polach linii czaszek
 	var skull := str(DB.balance.get_value("reels.bonus.triggers.sym_line", ""))
 	if skull == "":
@@ -285,7 +284,7 @@ func _start_morph() -> void:
 	lever.busy = true
 	for id: StringName in IDS_IN + IDS_KEEP:
 		frames.get_sf(id)
-	breels.reset(_snap_reels())
+	drum.reset(_snap_reels())
 	morph.t_in = ReelBonusTime.ENTRY_MORPH_FROM if _from_shot else 0.0
 	morph.t_out = -1.0
 	_fired.clear()
@@ -323,21 +322,18 @@ func _on_pulled() -> void:
 func _on_bonus_spun(p: Dictionary) -> void:
 	if state == St.IDLE or state == St.PENDING:
 		reset_from_snapshot(true)  # spin bez wejścia (np. wajcha w tej samej klatce co wczytanie) – rama od razu
-	frames.request(ReelBonusReels.strip_ids(p) + IDS_OUT)
-	for id: Variant in ReelBonusReels.strip_ids(p):
-		frames.get_sf(StringName(str(id)))
+	frames.request(IDS_OUT)
 	state = St.SPIN
 	lever.busy = true
 	banner.leave()
 	_knob_t = -1.0
 	_stop_loop()
-	breels.start(p)
+	drum.start(p)
 
 
 func _on_bonus_finished() -> void:
-	frames.release(ReelBonusReels.strip_ids(breels_payload()))
 	if str(_snap_reels().get("mode", "")) == MODE_BONUS:
-		_enter_wait()  # kolejny darmowy spin (reels.bonus.spins > 1)
+		_enter_wait()  # kolejny darmowy rzut (reels.bonus.spins > 1)
 		return
 	state = St.BACK
 	frames.get_sf(&"reel_morph_kurtyna_wy")
@@ -349,11 +345,6 @@ func _on_bonus_finished() -> void:
 	_reel_band.clip_contents = true
 
 
-func breels_payload() -> Dictionary:
-	var lb: Variant = _snap_reels().get("last_bonus", {})
-	return lb if lb is Dictionary else {}
-
-
 func _to_idle() -> void:
 	state = St.IDLE
 	if _edge_light != null:
@@ -361,7 +352,7 @@ func _to_idle() -> void:
 	morph.t_in = -1.0
 	morph.t_out = -1.0
 	banner.hide_now()
-	breels.prize.stop()
+	drum.stop()
 	_stop_loop()
 	_show_layers(false)
 	_set_skin(false)
@@ -378,7 +369,7 @@ func _to_idle() -> void:
 
 func _show_layers(on: bool) -> void:
 	lever.hide_cost = on
-	for n: Control in [_frame_band, _low_band, _reel_band, _top_lin, _top_near, _top_add, breels.hud]:
+	for n: Control in [_frame_band, _low_band, _reel_band, _top_lin, _top_near, _top_add, drum.hud]:
 		n.visible = on
 	_frame_band.clip_contents = true
 	_reel_band.clip_contents = true
@@ -447,10 +438,18 @@ func _process(delta: float) -> void:
 		lever.busy = not banner.ready_for_pull() and banner.active()
 	elif state != St.IDLE:
 		lever.busy = true
-	breels.advance(delta)
+	drum.set_power(_drum_power())
+	drum.advance(delta)
 	_knob(delta)
 	_layout()
 	_redraw()
+
+
+## Światło w bębnie: spod kurtyny wychodzi przygaszony, zapala się z błyskiem finału przemiany.
+func _drum_power() -> float:
+	if state != St.MORPH or Settings.reduce_motion:
+		return 1.0
+	return lerpf(0.4, 1.0, smoothstep(ReelBonusTime.FLASH_T - 0.25, ReelBonusTime.FLASH_T + 0.1, morph.t_in))
 
 
 func _banner_time() -> float:
@@ -499,7 +498,7 @@ func _layout() -> void:
 		_frame_pieces[i].position = src.position
 		_frame_pieces[i].size = src.size
 		_frame_pieces[i].visible = src.visible
-	var sh := morph.shake() + breels.shake()
+	var sh := morph.shake() + drum.shake()
 	_apply_shake(sh)
 	_backdrop.position = -sh  # scena nie drży razem z panelem
 	var x0 := panel.global_position.x - sh.x

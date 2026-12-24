@@ -8,7 +8,6 @@ extends RefCounted
 enum Part { FILL, GLOW, HALO, EDGE }  # wiersze arkusza
 
 const CELLS: StringName = &"reel_cells"  # 9 pól zwykłej ramy
-const BONUS: StringName = &"reel_cells_bonus"  # 3 wysokie bębny ramy bonusowej
 
 
 ## Jedna część maski pola `i` w barwie `col`.

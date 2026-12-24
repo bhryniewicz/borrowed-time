@@ -3,10 +3,9 @@
 # pokazu (jak reel_spin_probe: GameAPI.decide z chwilowym „Ogranicz ruch” + ReelGrid.skip_play), potem klika
 # pociągnięcie wyzwalające bonus (wielka wygrana albo linia z `triggers.sym_line`), czeka na komunikat
 # (+ `--wait` s pętli), klika spin bonusowy i czeka do powrotu zwykłej maszyny.
-# Wyniki są PRAWDZIWE (seed życia), poza `--inject=jackpot|triple|tension|blood|souls|sand|schematic`: sonda
-# PODMIENIA payload `reels_bonus_spun` (3 bębny: trójka jackpotów / trójka krwi / dwa jackpoty + krew – napięcie;
-# rodzaj – nagroda tego rodzaju wygrywa ogłoszenie) w samej sondzie,
-# zanim zobaczy go UI (wypłata w stanie gry zostaje prawdziwa) – tylko na filmik `_pokaz`.
+# Wyniki są PRAWDZIWE (seed życia); `--machines` odblokowuje przed życiem cały Kurs udziałów (bez niego na starcie nie
+# ma schematu do wygrania i pole schematu płaci nagrodę zastępczą); `--only=<id nagrody>` zostawia w worku bonusu wagę
+# tylko tej nagrody (pola bębna bez zmian), np. `--only=schematic`.
 # Inne: `--lang=pl|en`, `--resume` (wejście od razu w trybie bonus – jak po wczytaniu zapisu), `--rm` („Ogranicz
 # ruch”). Na stdout `MARK <nazwa> <klatka>` – chwile faz do cięcia klipów.
 # Użycie: xvfb-run -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
@@ -23,7 +22,8 @@ const REST := Vector2(1240, 640)
 var _seed := 1
 var _trigger := 1
 var _wait_s := 1.5
-var _inject := ""
+var _only := ""
+var _machines := false
 var _lang := "en"
 var _resume := false
 var _lever: ReelLever
@@ -48,8 +48,10 @@ func _ready() -> void:
 			_trigger = int(v)
 		elif a.begins_with("--wait="):
 			_wait_s = float(v)
-		elif a.begins_with("--inject="):
-			_inject = v
+		elif a.begins_with("--only="):
+			_only = v
+		elif a == "--machines":
+			_machines = true
 		elif a.begins_with("--lang="):
 			_lang = v
 		elif a == "--resume":
@@ -61,7 +63,6 @@ func _ready() -> void:
 	TranslationServer.set_locale(_lang)
 	Save.enabled = false
 	Settings.persist = false
-	# przed main.tscn – handler sondy dostaje payload przed UI (podmiana tylko przy --inject)
 	EventBus.reels_bonus_spun.connect(_on_bonus_spun)
 	EventBus.reels_spun.connect(func(p: Dictionary) -> void:
 		if not Settings.reduce_motion or bool(p.get("bonus_triggered", false)):
@@ -80,59 +81,19 @@ func _ready() -> void:
 
 
 func _setup() -> void:
+	if _machines:
+		Meta.scars = 100000
+	if _only != "":
+		var bag: Array = (DB.balance.get_value("reels.bonus.symbols", []) as Array).duplicate(true)
+		for d: Dictionary in bag:
+			d["weight"] = 1 if str(d["id"]) == _only else 0
+		DB.balance.override("reels.bonus.symbols", bag)
 	GameAPI.start_life({"seed": _seed})
 
 
 func _on_bonus_spun(p: Dictionary) -> void:
-	print("reel_bonus_probe: bonus grid %s prizes %s triple %s jackpot %s" % [p.get("grid"),
-		(p.get("prizes", []) as Array).map(func(x: Dictionary) -> String: return "%s/%d/x%s" % [x["sym"],
-			int(x.get("reel", -1)), x.get("mult", 1)]), p.get("triple"), p.get("jackpot")])
-	if _inject == "":
-		return
-	# POKAZ (tylko w sondzie): jackpot – 3× jackpot; triple – 3× krew; tension – dwa jackpoty + krew na trzecim;
-	# blood / souls / sand / schematic – nagroda tego rodzaju wygrywa ogłoszenie (schemat: pierwszy zablokowany węzeł)
-	var jsym := str(DB.balance.get_value("reels.bonus.jackpot_sym", "jackpot"))
-	var g: Array = {"jackpot": [jsym, jsym, jsym], "jackpot_line": [jsym, jsym, jsym], "triple": ["big_blood",
-		"big_blood", "big_blood"], "tension": [jsym, jsym, "big_blood"], "blood": ["big_blood", "big_souls",
-		"big_blood"], "souls": ["big_souls", "big_blood", "big_souls"], "sand": ["big_sand", "big_blood", "big_souls"],
-		"schematic": ["big_blood", "schematic", "big_souls"]}.get(_inject, p["grid"])
-	var triple := str(g[0]) == str(g[1]) and str(g[1]) == str(g[2])
-	var prizes: Array = []
-	var total := {"blood": 0, "souls": 0, "sand": 0}
-	var schem: Array = []
-	for c in 3:
-		var d: Dictionary = {}
-		for s: Variant in DB.balance.get_value("reels.bonus.symbols", []):
-			if str((s as Dictionary).get("id", "")) == str(g[c]):
-				d = s
-		var mult := float(d.get("line_mult", DB.balance.get_value("reels.bonus.line_mult", 1))) if triple else 1.0
-		var amt := roundi(float(d.get("amount", 0)) * mult)
-		var res := str(d.get("res", "blood"))
-		var ids: Array = []
-		if res == "schematic":
-			ids = [_locked_schematic()]
-		elif total.has(res):
-			total[res] += amt
-		schem.append_array(ids)
-		prizes.append({"sym": str(g[c]), "reel": c, "cells": [c], "res": res, "amount": amt, "mult": mult,
-			"ids": ids})
-	total["schematics"] = schem
-	p["grid"] = g
-	p["prizes"] = prizes
-	p["total"] = total
-	p["triple"] = triple
-	p["jackpot"] = triple and str(g[0]) == jsym
-	print("reel_bonus_probe: INJECTED %s" % _inject)
-
-
-## Id pierwszego niekupionego schematu z nazwą Maszyny (tylko na filmik).
-func _locked_schematic() -> String:
-	var nodes: Array = (Run.snapshot().get("schematics", {}) as Dictionary).get("nodes", [])
-	for n: Variant in nodes:
-		var d := n as Dictionary
-		if str(d.get("name_key", "")) != "" and str(d.get("state", "")) != "bought":
-			return str(d["id"])
-	return str((nodes[0] as Dictionary).get("id", "")) if not nodes.is_empty() else ""
+	print("reel_bonus_probe: bonus field %d %s %s %s ids %s" % [int(p["field"]), p["sym"], p["res"], p["amount"],
+		p["ids"]])
 
 
 func _mark(n: String) -> void:

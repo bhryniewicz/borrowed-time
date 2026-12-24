@@ -1,4 +1,4 @@
-// Wielki Bęben (propozycja bonusu automatu, 23.12.2026): ośmioboczny walec z taśmy three.js (16 klatek na 45°).
+// Wielki Bęben (bonus automatu, ReelBonusDrum): ośmioboczny walec z taśmy three.js (16 klatek na 45°).
 // Punkt ekranu → punkt na ściance bębna → to samo miejsce w dwóch sąsiednich klatkach taśmy, więc obrót jest płynny
 // przy każdej prędkości. Symbole i napisy (`strip`, pola jedno pod drugim) nakładane tutaj, ze światłem płyty.
 // Liczby geometrii jak w art/v3/three/bonus_drum/kit.js (jednostka = apotema bębna, kamera 5 przed polem).

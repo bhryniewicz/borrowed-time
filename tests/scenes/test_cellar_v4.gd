@@ -804,9 +804,7 @@ func test_schematic_prize_v6_ink_white_straight() -> void:
 	assert_eq(ReelBonusPrize.TILT_DEG, 0.0, "zwój prosto")
 	assert_eq(ReelBonusPrize.TILT_SKEW, 0.0, "bez ścięcia")
 	var pz := ReelBonusPrize.new()
-	var pr := ReelBonusPrize.pick({"prizes": [{"sym": "schematic", "res": "schematic", "amount": 0, "mult": 1.0,
-		"ids": ["iron_maiden"]}], "total": {"schematics": ["iron_maiden"]}})
-	pz.prepare(pr, {})
+	pz.prepare(ReelBonusPrize.pick({"sym": "schematic", "res": "schematic", "amount": 1, "ids": ["iron_maiden"]}))
 	assert_true(pz._big_on, "duże wydarzenie")
 	assert_eq(pz._ink_id, &"schem_ink_iron_maiden", "Maszyna tuszem na pergaminie")
 	assert_eq(pz._big.title_style, "white", "napis biały")

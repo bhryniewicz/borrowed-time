@@ -29,7 +29,7 @@ const SPARKS: Array[int] = [8, 14, 24]
 const SPARK_S := 0.5
 const GLINT_FIRST_S := Vector2(1.0, 11.0)  # pierwszy błysk tabliczki po wejściu na ekran
 const GLINT_EVERY_S := Vector2(10.0, 15.0)  # przerwa między błyskami tej samej tabliczki
-const GLINT_APART_S := 0.7  # najmniejsza cisza między błyskami dwóch tabliczek
+const GLINT_APART_S := 0.4  # najmniejsza cisza między błyskami dwóch tabliczek
 const GLINT_PREFIX := "crystal_flash_"
 const TIP_W := 372.0
 const TIP_GAP := 12.0
@@ -50,7 +50,7 @@ var _glint_gap := 0.0  # ile jeszcze ciszy po ostatnim błysku
 var _glint_n := 0  # numer losu – odstępy z AlembicWinFx.rnd (sam wygląd, bez Rng)
 
 static var glint_speed := 1.0  # przyspieszenie zegarów (sonda: krótki film)
-static var _visits := 0  # każde wejście na ekran – inna kolejność błysków
+static var _visits := 1  # numer wejścia na ekran – za każdym razem inna kolejność błysków
 
 
 func _init() -> void:
@@ -65,15 +65,16 @@ func _process(delta: float) -> void:
 	_glint_gap -= delta
 	for k in _order:
 		_glint_in[k] = float(_glint_in[k]) - delta * glint_speed
-	var next := ""  # najdłużej czekająca z tych, którym minął czas
+	var due: Array[String] = []
 	for k in _order:
 		var c := _cells[k] as Cell
 		if c.empty():
 			_glint_in[k] = maxf(float(_glint_in[k]), GLINT_FIRST_S.x)  # zegar czeka, aż gracz zdobędzie kryształ
 		elif float(_glint_in[k]) <= 0.0 and c.can_glint():
-			if next == "" or float(_glint_in[k]) < float(_glint_in[next]):
-				next = k
-	if next != "" and _glint_gap <= 0.0:
+			due.append(k)
+	if not due.is_empty() and _glint_gap <= 0.0:  # kilku minął czas – los, żeby kolejność się nie utrwalała
+		_glint_n += 1
+		var next := due[int(AlembicWinFx.rnd(_glint_n, float(_visits % 97) + 0.5) * due.size())]
 		_glint_gap = (_cells[next] as Cell).glint() + GLINT_APART_S
 		_glint_in[next] = _glint_wait(next, GLINT_EVERY_S)
 
