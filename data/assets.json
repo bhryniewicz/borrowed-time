@@ -10340,6 +10340,22 @@
       "filter": "linear"
     },
     {
+      "id": "icon_charge_skull",
+      "file": "assets/ui/form/icon_charge_skull.png",
+      "size": [
+        46,
+        62
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/src/reel_symbols_proba/sym_skull.png (symbol bębna sprzed pikselizacji; przycięty, zielone piksele → flesh-dark, 24.12.2026)",
+      "note": "Ładunki mocy klasy na karcie postaci (CharInfoBody).",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
       "id": "char_stone_glow_rim",
       "file": "assets/ui/char_select/stone_glow_rim.png",
       "size": [

@@ -57,8 +57,7 @@ export function mat(ramp, part = newPart(), o = {}) {
         if (hasClip && dot(vP, clip.xyz) > clip.w) discard;
         vec2 cell = floor(gl_FragCoord.xy / gridk);
         if (dither < 1.0) {
-          float b = mod(cell.x, 2.0) * 0.5 + mod(cell.y, 2.0) * 0.25 + (mod(cell.x, 2.0) == mod(cell.y, 2.0) ? 0.0 : 0.125);
-          b = mod(cell.x + cell.y, 2.0) * 0.5 + mod(cell.y, 2.0) * 0.25 + 0.12;
+          float b = mod(cell.x + cell.y, 2.0) * 0.5 + mod(cell.y, 2.0) * 0.25 + 0.12;
           if (b > dither) discard;
         }
         vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N;
@@ -198,7 +197,7 @@ export function line(set, x0, y0, x1, y1, k) {
 // krople/odłamki lecące po paraboli: list = [{p, v, t0, r, life}]; „suck” 0…1 ściąga je do punktu c
 export class Drops {
   constructor(parent, m, list, o = {}) {
-    this.g = o.g ?? 260; this.list = list; this.floor = o.floor; this.stretch = o.stretch ?? 0.010;
+    this.g = o.g ?? 260; this.list = list; this.floor = o.floor; this.stretch = o.stretch ?? 0.0045;
     this.items = list.map((d) => { const q = add(parent, o.geo || ball(1, 10), d.m || m); q.visible = false; return q; });
     this.spin = o.spin;
   }

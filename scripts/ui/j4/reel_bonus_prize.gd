@@ -746,7 +746,9 @@ func _screen_rect(ci: CanvasItem = null) -> Rect2:
 func _target() -> Vector2:
 	var tabs: PanelTabs = panel.call("tabs") if panel.has_method("tabs") else null
 	var b: Control = tabs.button(&"machines") if tabs != null else null
-	var g := b.get_global_transform() * (b as PanelTabButton).icon_center() if b != null else panel.get_global_rect().get_center()
+	var g := panel.get_global_rect().get_center()
+	if b != null:
+		g = b.get_global_transform() * (b as PanelTabButton).icon_center()
 	return _fly.get_global_transform().affine_inverse() * g
 
 

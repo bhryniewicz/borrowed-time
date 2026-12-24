@@ -1,7 +1,7 @@
 # CharInfoBody – karta postaci na wyborze postaci i planszy odblokowania, w stylu druku poziomu (LevelOrderForm):
 # papier `form_worker` (art/v3/gen_char_forms.py) z oderwaną górą i dołem, bordowy pasek z oznaczeniem
 # `AKTA OSOBOWE P-0<kolejność postaci>`, pismo maszynowe (DocFont). Układ wybrany przez autora 24.12.2026:
-# nazwa mocy, a w tym samym wierszu po prawej liczba ładunków i czaszka znad bębnów (CharChargeSkull);
+# nazwa mocy, a w tym samym wierszu po prawej liczba ładunków i czaszka z bębnów `icon_charge_skull`;
 # opis mocy; pod linią cecha postaci (np. Gorąca seria) albo pochylona notka. Etykiet „moc klasy” i „ładunki” nie ma
 # (słowo w dymku ikony), zalet i wad karta nie pokazuje – ich efekty działają dalej.
 # Karta = kartka (`page`: papier i treść) w stałym węźle – CharEnterPanel przekłada kartki jak w aktach. Liczba z PUNCH
@@ -29,9 +29,11 @@ const TRAIT_HEAD_PX := 28
 const TRAIT_PX := 27
 const LEAD := 9  # interlinia
 const MIN_PX := 18
+const ICON := &"icon_charge_skull"
+const ICON_SIZE := Vector2(40, 54)
 const ICON_DY := -7.0  # środek wersalików leży nad środkiem wiersza pisma
 const ICON_GAP := 10.0
-const NAME_GAP := 14.0  # nazwa – liczba
+const NAME_GAP := 24.0  # nazwa – liczba
 const SLANT := 0.2  # pochylenie notki
 
 const LIFT := &"lift"  # meta papieru: 0 leży, 1 w powietrzu (cień odjeżdża)
@@ -186,8 +188,10 @@ static func _place(n: Control, l: Label, r: Rect2, align: HorizontalAlignment, v
 
 ## Nazwa mocy po lewej; liczba ładunków i czaszka mocy dosunięte do prawej na tej samej osi.
 static func _power(n: Control, c: Dictionary) -> void:
-	var icon := CharChargeSkull.new()
-	icon.position = Vector2(NAME.end.x - icon.size.x, NAME.get_center().y + ICON_DY - icon.size.y * 0.5).round()
+	var at := Vector2(NAME.end.x - ICON_SIZE.x, NAME.get_center().y + ICON_DY - ICON_SIZE.y * 0.5).round()
+	var icon := LevelPaper.art(UiAssets.texture(ICON), Rect2(at, ICON_SIZE))
+	icon.name = "Charges"
+	icon.mouse_filter = Control.MOUSE_FILTER_PASS
 	icon.tooltip_text = n.tr("UI_CS_CHARGES")
 	n.add_child(icon)
 	var num_r := Rect2(NAME.position, Vector2(icon.position.x - ICON_GAP - X, NAME.size.y))

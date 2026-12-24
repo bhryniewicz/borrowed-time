@@ -660,6 +660,35 @@ func test_new_schematic_highlight_and_mark_seen() -> void:
 	GameAPI.decide({"id": "debug_end_life"})
 
 
+## 24.12.2026: sygnał zakładki = ikona. SKLEP świeci od początku życia, ALEMBIK przy gotowym naczyniu; otwarcie gasi,
+## po wyjściu zostaje zgaszone; nowe życie = nowy sklep.
+func test_tab_signals_shop_and_alembic() -> void:
+	Save.enabled = false
+	GameAPI.start_life({"seed": 3})
+	var p := SidePanelJ4.new()
+	p.size = Vector2(SidePanelJ4.frame_width(), 1080)
+	add_child_autofree(p)
+	var tabs := p.tabs()
+	tabs.refresh()
+	assert_true(tabs.button(&"shop").fresh, "nowe piętro – sklep nieodwiedzony")
+	assert_false(tabs.button(&"alembic").fresh, "puste naczynie – bez sygnału")
+	var sv := Run.survivors
+	sv.brew(sv.spawn(15))
+	sv.cauldrons[0].left_ticks = 1
+	sv.tick(1)
+	tabs.refresh()
+	assert_true(tabs.button(&"alembic").fresh, "gotowe naczynie")
+	for id: StringName in [&"shop", &"alembic"]:
+		tabs.open(id)
+		assert_false(tabs.button(id).fresh, "otwarcie gasi (%s)" % id)
+		tabs.close()
+		assert_false(tabs.button(id).fresh, "po wyjściu zgaszone (%s)" % id)
+	GameAPI.start_life({"seed": 4})
+	tabs.refresh()
+	assert_true(tabs.button(&"shop").fresh, "nowe życie – znów nowy sklep")
+	GameAPI.decide({"id": "debug_end_life"})
+
+
 ## 23.12.2026: spis i panel Maszyny – wszystkie gniazda Piwnicy naraz, najechanie = etykieta, klik = panel z kartą,
 ## stojąca sztuka ma kartę bez pola budowy, cztery koszty mieszczą się na papierze.
 func test_machine_slots_and_sheet() -> void:

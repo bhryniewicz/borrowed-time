@@ -274,7 +274,7 @@ func test_card_shows_charges_as_icon_and_number() -> void:
 				labels[l.text] = l
 			for key: String in ["UI_CS_CHARGES", "UI_CS_CLASS_POWER", "UI_CS_BOONS", "UI_CS_BANES", "UI_CS_NONE"]:
 				assert_does_not_have(labels, tr(key))
-			var icon := host.find_children("Charges", "", true, false)[0] as CharChargeSkull
+			var icon := host.find_children("Charges", "TextureRect", true, false)[0] as TextureRect
 			assert_eq(icon.tooltip_text, tr("UI_CS_CHARGES"))
 			var title := labels[tr("UI_CREST_%s_NAME" % str(c["id"]).to_upper())] as Label
 			var num := labels[str(int((c["class_power"] as Dictionary)["max"]))] as Label
@@ -283,7 +283,7 @@ func test_card_shows_charges_as_icon_and_number() -> void:
 			assert_almost_eq(icon.get_rect().get_center().y - CharInfoBody.ICON_DY, axis, 1.0, "ikona na osi nazwy")
 			assert_true(num.get_rect().end.x < icon.position.x, "najpierw liczba, potem czaszka")
 			var num_w := DocFont.BOLD.get_string_size(num.text, HORIZONTAL_ALIGNMENT_LEFT, -1, CharInfoBody.NAME_PX).x
-			assert_true(title.get_rect().end.x < num.get_rect().end.x - num_w, "nazwa nie wchodzi na liczbę: %s" % title.text)
+			assert_true(title.get_rect().end.x <= num.get_rect().end.x - num_w - 24.0, "odstęp od liczby: %s" % title.text)
 			assert_eq(title.get_theme_font_size(&"font_size"), CharInfoBody.NAME_PX, "bez zmniejszania: %s" % title.text)
 	TranslationServer.set_locale("en")
 
