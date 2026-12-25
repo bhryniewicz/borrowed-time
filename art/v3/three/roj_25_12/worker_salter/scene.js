@@ -2,7 +2,7 @@
 // bliższy bok = +x; całość obrócona o YAW w lewo (naprzeciw hordy). Przebiegi: id (R materiał, G część, B głębokość), lit.
 import * as THREE from 'three';
 export const S = 8;
-const M = { coat: 1, mantle: 2, dark: 3, iron: 4, brass: 5, sack: 6, salt: 7, leather: 8, cross: 9, horn: 10, bone: 11, grain: 12, dust: 13, stump: 14, bellow: 15 };
+const M = { coat: 1, mantle: 2, dark: 3, iron: 4, brass: 5, sack: 6, salt: 7, leather: 8, cross: 9, horn: 10, bone: 11, grain: 12, stump: 14, bellow: 15 };
 const TAU = Math.PI * 2, YAW = -1.02, V = (...a) => new THREE.Vector3(...a);
 let parts, oid;
 function put(p, geo, m, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, id) {
@@ -97,7 +97,7 @@ function worker(P) {
   put(B, new THREE.TorusGeometry(4.6, 1.5, 10, 30), 'leather', 0, 14 - P.sag, .4, Math.PI / 2, 0, 0);
   put(B, ball(1, 4.8, 3.2, 4.8), 'salt', 0, 14.8 - P.sag, .4);
   for (const y of [-6.5, 5]) { const h = put(B, new THREE.TorusGeometry(9, .9, 8, 44), 'iron', 0, y, 0, Math.PI / 2, 0, 0); h.scale.set(1, .97, 1); }
-  put(B, box(1.4, 8, 2.3), 'cross', 9.5, -.8, -2, 0, .2, 0, 230); put(B, box(1.4, 2.2, 6.4), 'cross', 9.5, .6, -2, 0, .2, 0, 230);
+  put(B, box(1.4, 8, 2.3), 'cross', 9.7, -.8, 1, 0, -.12, 0, 230); put(B, box(1.4, 2.2, 6.4), 'cross', 9.7, .8, 1, 0, -.12, 0, 230);
   // pelerynka
   cloth(T, 'mantle', [[20, 4, 4, 0], [17, 8.5, 7, -.3], [10.5, 11, 8.8, -.6]], { fold: .06, n: 8, rag: 2.4, sway: P.sway * .4 });
   // kaptur: pustka zamiast twarzy, spiłowane rogi z mosiężną skuwką u nasady
@@ -108,7 +108,7 @@ function worker(P) {
   put(H, ball(1, 5.9, 7.3, 2.6), 'dark', 0, -1, 7.5);
   const rim = put(H, new THREE.TorusGeometry(6.3, 1.5, 10, 44), 'coat', 0, -.8, 7.3); rim.scale.y = 1.2;
   for (const s of [-1, 1]) {
-    put(H, cyl(1.5, 2.1, 6, 14), 'stump', s * 4.9, 10.2, 1.5, .12, 0, -s * .3);
+    put(H, cyl(.75, 2.1, 6.5, 14), 'stump', s * 5.3, 10.6, 1.5, .1, 0, -s * .42);
     put(H, cyl(2.4, 2.6, 1.6, 14), 'brass', s * 4.3, 8.6, 1.3, .12, 0, -s * .3);
   }
   // MIOTACZ: tylna płyta z rączką – miech – bęben z kołem – lufa – mosiężny lejek
@@ -154,17 +154,11 @@ const rng = (s) => () => { s = (s * 16807 + 11) % 2147483647; return s / 2147483
 function shot(i) {
   const R = new THREE.Group(), rnd = rng(77), t = i + .55;
   for (let k = 0; k < 250; k++) {
-    const t0 = rnd() * 1.25, v = 11 + Math.sqrt(rnd()) * 27, a = (rnd() + rnd() - 1) * .46, sz = .8 + rnd() * rnd() * 2.4, sp = rnd(), z = rnd() * 8;
+    const t0 = rnd() * 1.25, v = 6 + Math.sqrt(rnd()) * 32, a = (rnd() + rnd() - 1) * .42, sz = .8 + rnd() * rnd() * 2.4, sp = rnd(), z = rnd() * 8;
     const u = t - t0; if (u <= 0 || (i >= 4 && sp < (i - 3) * .3 + (v < 20 ? .2 : 0))) continue;
-    const far = v * (1 - Math.exp(-u * .62)) / .62 * 1.25, x = 45 - Math.cos(a) * far, y = Math.sin(a) * far - .3 * u * u;
+    const far = v * (1 - Math.exp(-u * .62)) / .62 * 1.25, x = 45 - Math.cos(a) * far, y = Math.sin(a) * far - .26 * u * u; if (Math.abs(y) > 21) continue;
     const fast = Math.exp(-u * .62) * v, o = put(R, box(sz + fast * .16, sz, sz), 'grain', x, y, z, u * sp * 2, 0, -a * -1 + (u > 1.6 ? sp * u : 0), 1 + k % 190);
     if (i === 5) o.scale.setScalar(.75);
-  }
-  const rd = rng(31);
-  for (let k = 0; k < 15; k++) {                                       // kłęby pyłu za kryształami
-    const u = t - k * .09, g = rd(), h = rd(); if (u <= 0) continue;
-    const x = 45 - (13 + g * 20) * (1 - Math.exp(-u * .7)) / .7 * 1.1, r = (2 + h * 3.4) * Math.min(1, .45 + u * .4) * Math.max(0, 1 - Math.max(0, u - 1.9) / 2.3);
-    if (r > .7) put(R, ball(r), 'dust', x, (h - .5) * 17 * Math.min(1, u * .4) + u * .6, -12, 0, 0, 0, 200);
   }
   return R;
 }

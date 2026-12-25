@@ -164,7 +164,7 @@ def sprite(raw, name, fr, meta):
     arcs = {"idle": {2: [("tl", -5, -5)], 3: [("tl", -7, -2), ("tr", 5, -6)], 4: [("tr", 7, 1)]},
             "attack": {1: [("tl", -6, -4)], 2: [("tl", -8, 1), ("tr", 6, -6)], 3: [("tl", -10, -5), ("tr", 8, 3), ("top", 1, -7)],
                        4: [("tl", -8, -6), ("tr", 9, -2)], 5: [("tr", 6, 4)]},
-            "hit": {0: [("tl", -6, -5), ("tr", 6, 3)], 1: [("tr", 7, -3)]}}[name].get(fr, [])
+            "hit": {0: [("tl", -6, -5), ("tr", 4, 3)], 1: [("tr", 3, -4)]}}[name].get(fr, [])
     for k, dx, dy in arcs:
         core |= trace(zig(P[k], P[k] + (dx, dy), 1.8, 4, rng))
     if name == "attack" and fr == 3:                     # ładunek zbiega się w kulę
@@ -173,7 +173,7 @@ def sprite(raw, name, fr, meta):
         big = fr == HIT
         c = P["tip"] - (1, 0)
         core |= np.hypot(*(np.mgrid[0:N, 0:N][::-1] + .5 - c[:, None, None])) < (4.2 if big else 2.4)
-        for a, l in ((180, 13), (150, 9), (212, 10), (115, 9), (245, 9), (75, 7), (285, 6)):
+        for a, l in ((180, 8.5), (150, 8), (212, 8), (115, 9), (245, 9), (75, 7), (285, 6)):
             l = l if big else l * .55
             v = np.array([np.cos(np.radians(a)), -np.sin(np.radians(a))]) * l
             core |= trace(zig(c, c + v, .9, 3, rng))

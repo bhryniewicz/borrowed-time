@@ -30,7 +30,7 @@ FLAT = {8, 10, 11, 12, 14}                                      # bez brzegów i
 NOLINE = {10}
 # części o stałym kolorze (numer z icons.js: materiał*16 + część); końcówka 15 = nadruk bez konturu wokół
 VAR = {14 * 16 + 12: "alarm", 14 * 16 + 13: "alarm", 14 * 16 + 14: "scab-dark", 5 * 16 + 14: "gold-dark", 5 * 16 + 15: "gold",
-       8 * 16 + 1: "ash-light", 8 * 16 + 2: "void-2", 8 * 16 + 13: "panel"}
+       8 * 16 + 1: "ash-light", 8 * 16 + 2: "void-2", 8 * 16 + 13: "panel", 8 * 16 + 15: "void-2"}
 PRINTS = {5 * 16 + 14, 8 * 16 + 13, 14 * 16 + 13}
 
 

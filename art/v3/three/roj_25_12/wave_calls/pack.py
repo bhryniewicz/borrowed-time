@@ -39,8 +39,8 @@ RAMP = {
     PAPER: [C["flesh-dark"], C["flesh-dark"], C["flesh"], C["flesh"], mix("flesh", "bone-shade", .5), C["bone-shade"], C["bone-shade"], mix("bone-shade", "bone", .5)],
     WOOD: [C["void-deep"], C["scab-deep"], C["scab-deep"], C["scab-dark"], C["scab-dark"], mix("scab-dark", "scab", .5), C["scab"], mix("scab", "flesh-dark", .5)],
     HORN: [C["scab-deep"], C["scab-dark"], mix("scab-dark", "flesh-dark", .4), mix("scab-dark", "flesh-dark", .75), C["flesh-dark"], C["flesh"], C["flesh"], C["bone-shade"]],
-    SAND: [C["flesh"]] * 4 + [C["bone-shade"]] * 4,
-    GLASS: [C["panel"], C["panel"], C["ash-light"], C["ash-light"], mix("ash-light", "flesh-dark", .5), C["flesh-dark"], C["flesh"], C["bone"]],
+    SAND: [C["bone-shade"]] * 4 + [C["bone"]] * 4,
+    GLASS: [C["ash-light"], C["ash-light"], mix("ash-light", "flesh-dark", .5), C["flesh-dark"], C["flesh-dark"], C["flesh-dark"], C["flesh"], C["bone"]],
 }
 HEAT = [C["scab-dark"], C["scab"], mix("scab", "blood", .6), C["blood"], mix("blood", "alarm", .6), C["alarm"], mix("alarm", "bone", .35), mix("alarm", "bone", .75)]
 GRAIN = {IRON: .9, STEEL: .7, STONE: 1.7, BRASS: .7, PAPER: .7, WOOD: .8, CLOTH: .9, WAX: .4, HORN: .6}
@@ -108,6 +108,8 @@ def draw(raw, k, i):
         glow = np.zeros((H, W))
         for y, x in zip(*np.nonzero(e)):
             glow += np.exp(-((xx - x) ** 2 + (yy - y) ** 2) / (60 if flare else 26))
+        if k == "boss":
+            glow *= np.where(np.abs(xx - W / 2) > 90, .3, 1)
         glow = np.floor(np.clip(glow / 26, 0, 1) * 6) / 6
         lit = on & ~e & ~np.isin(mat, [FIELD, INK])
         a = (glow * .6 * np.where(line, .3, 1))[..., None]
@@ -119,12 +121,27 @@ def draw(raw, k, i):
         im[inner] = HEAT[7 if flare else 5]
         big = inner & (noise(7, (H, W), 4) > .52)
         im[big] = HEAT[7 if flare else 6]
+        if k == "boss":                                    # latarnie: żar od dołu, u góry gaśnie; oczy bez zmian
+            lampy = e & (np.abs(xx - W / 2) > 90)
+            if lampy.any():
+                ys = np.nonzero(lampy)[0]
+                v = (yy - ys.min()) / max(np.ptp(ys), 1)
+                lv = v * 4.2 + (noise(7, (H, W), 4) - .5) * 2.2 + (1.8 if flare else 0)
+                im[lampy] = np.array(HEAT)[np.clip(lv, 0, 6).astype(int)][lampy]
     out = np.zeros((H, W, 4))
     out[on] = np.c_[im[on], np.full(on.sum(), 255)]
     ring = np.zeros_like(on)
     for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (0, 2), (1, 2), (1, 1)):   # dół o komórkę grubszy = twardy cień
         ring |= shift(on, dx, dy, False)
     out[ring & ~on] = [*C["void-deep"], 255]
+    if k == "prep":                                        # klepsydra położona na boku: piasek leży, nie spada
+        for u in range(-9, 10):
+            hh = 6 if abs(u) > 7 else min(1 + int(abs(u) * .8), 5)
+            for v in range(-hh, hh + 1):
+                c = (C["gold"] if v < -2 or u in (-9, 8) and v < 3 else C["gold-dark"]) if abs(u) > 7 else \
+                    C["flesh"] if v == -hh else C["flesh-dark"] if v == hh or u == 0 else \
+                    C["bone-shade"] if v >= 1 else C["bone"] if v == 2 - hh and u in (-5, 5) else C["void-2"]
+                out[h - 18 + v, 30 + u] = [*c, 255]
     if n > 1 and HIT <= i <= HIT + 2:
         sparks(out, k, i - HIT, w, h, px, py)
     return Image.fromarray(np.clip(out + .5, 0, 255).astype(np.uint8))

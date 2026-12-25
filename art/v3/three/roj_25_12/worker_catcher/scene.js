@@ -146,7 +146,7 @@ function build(q) {
   w.updateMatrixWorld(true);
   for (const [s, h, o] of [[1, uh, up], [-1, lh, lo]]) {
     const t = w.worldToLocal(o.localToWorld(h.clone())), sh = V(s * 7.4, chest.y + .5, cz), [e, hh] = ik(sh, t, 11.5, 11.5, V(s * .7, -.35, -1)), p = next();
-    bone(sh, e, 3.4, 3, M.cloak, p); bone(e, hh, 3, 2.5, M.cloak, p); ball(hh, 2.5, M.glove, next());
+    bone(sh, e, 3.4, 3, M.cloak, p); bone(e, e.clone().lerp(hh, .68), 3, 2.9, M.cloak, p); const gl = next(); bone(e.clone().lerp(hh, .7), hh, 2.2, 3, M.glove, gl);
   }
   w.updateMatrixWorld(true);
   return { w, pts: { mouth: T.localToWorld(V(0, 14.4, 0)), flask: F.localToWorld(V(0, fy, 0)), valve: D.localToWorld(V(0, 6, 1)) } };

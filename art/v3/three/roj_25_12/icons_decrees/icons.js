@@ -79,10 +79,10 @@ const ICONS = {
     return G(g, seal(24, 27, 7.4, 28));
   },
   take_crystal() {
-    const g = G(gem(24, 23, 26, 7.4, BLOOD, 6));
+    const g = G(gem(24, 22.6, 27, 7, BLOOD, 6));
     // szczypce kontrolera
-    for (const f of [(x) => x, (x) => 48 - x]) g.add(horn([[f(24), 4.4], [f(15), 6], [f(10.4), 12], [f(11), 19], [f(19), 23.6]], 2.4, 1.3, STEEL + (f(0) ? 1 : 0), 20));
-    g.add(box(22, 0, 26, 5, 4, IRON, 10), disc(24, 5.4, 3.6, 2, GOLD, 18, 24, 1));
+    for (const f of [(x) => x, (x) => 48 - x]) g.add(horn([[f(24), 4.4], [f(15), 6], [f(9), 12], [f(9.4), 19], [f(14.6), 24.4]], 2.4, 1.3, STEEL + (f(0) ? 1 : 0), 20));
+    g.add(box(22, 0, 26, 5, 4, IRON, 10), disc(24, 5.4, 3.6, 2, GOLD, 28, 24, 1));
     // puste gniazdo
     const r = torus(24, 42, 10.6, 2.4, GOLD + 1, -4); r.rotation.x = -1.12; g.add(r);
     const h = disc(24, 42, 10, .2, DARK, -6, 40, 0); h.rotation.x = Math.PI / 2 - 1.12; g.add(h);

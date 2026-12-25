@@ -162,7 +162,7 @@ def back_fx(out, strip, f, pulse):
         tong = np.abs(np.sin(sway * .155 + .6)) ** 1.6 * 24 + np.abs(np.sin(sway * .31 + 1.9)) ** 2 * 9
         top = 20 + np.maximum(ax - 34, 0) ** 1.35 * .34 + tong * (1 + .22 * np.sin(XX * .21 + ph)) + 3 * np.sin(XX * .5 - 2 * ph)
         d = np.clip((YY - top) / 24, 0, 1) * np.clip((78 - ax + 2 * np.sin(YY * .3 + ph)) / 8, 0, 1) * np.clip((150 - YY) / 10, 0, 1)
-        d *= .8 + .35 * np.sin(YY * .21 + ph + XX * .13)
+        d *= .8 + .35 * np.sin(YY * .21 + ph + 1.8 * np.sin(XX * .3))
         puffs(out, d, ["scab", "blood", "alarm"])
     if strip == "die" and f >= 2:
         d = np.zeros((N, N))
@@ -210,7 +210,7 @@ def front_fx(out, strip, f, me, pulse):
         if t < 3:
             d = np.maximum(blob(cx - 17 - 3 * t, cy - 2 * t, 7 + t, 5 + t), blob(cx + 15 + 2 * t, cy - 3 * t, 7 + t, 5 + t)) * (.9, .6)[t - 1] * (.6 + .6 * noise(50, 4, t * 3))
             puffs(out, d, ["panel", "ash-light", "flesh-dark"])
-        paper_bits(out, 8, 7, cx, cy - 18, t * .9, 30, 17)
+        paper_bits(out, 8, 7, cx - 6, cy - 14, t * .7 + .8, 34, 20)
     if strip == "hit" and f < 3:
         paper_bits(out, 3, 8, 78, 70, f + .7, 26, 9)
         if f == 0:
@@ -272,6 +272,7 @@ if __name__ == "__main__":
             assert np.array_equal(np.asarray(im)[::2, ::2], np.asarray(im)[1::2, 1::2])
         tape.save(OUT / f"mob_boss_{s}.png", optimize=True)
         a = np.array([np.asarray(i).astype(int) for i in ims])
+        print("góra klatek [px]:", [i.getbbox()[1] for i in ims], end=" ")
         print(s, tape.size, "bbox 0:", ims[0].getbbox(), "zmiana względem poprzedniej [komórki]:", [int((a[i] != a[i - 1]).any(-1).sum() // 4) for i in range(len(ims))])
     sheet.save(work / "podglad_klatki.png")
     # podgląd: 1:1 na void i posadzce, ×3 na posadzce

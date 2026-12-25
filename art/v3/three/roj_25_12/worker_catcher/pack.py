@@ -136,7 +136,9 @@ def suction(mouth, u, power):
         x, y = mouth[0] - 1 - (1 - e) * reach, mouth[1] + np.sin(a) * r
         rad = (1.1 + 1.3 * power) * (.45 + .75 * np.sin(np.pi * min(f + .15, 1)))
         al = 90 + 150 * min(f * 1.6, 1)
-        it += [(x, y, rad, al), (x + 1.8, y - np.sin(a) * 1.0, rad * .75, al)]
+        rad = min(rad, x - 1.5)                          # nic nie dotyka brzegu klatki
+        if rad > .7:
+            it += [(x, y, rad, al), (x + 1.8, y - np.sin(a) * 1.0, rad * .75, al)]
     return it
 
 
@@ -187,7 +189,7 @@ def sprite(raw, name, fr, meta):
         if 5 <= fr:                                      # para z zaworu przy domykaniu
             a, (vx, vy) = (fr - 5) / 3, meta["valve"]
             ST = [C["bone"], C["bone-shade"], C["flesh"], C["flesh-dark"]]
-            blobs(out, [(vx + 2 + a * 4 + j * 1.6, vy - 2 - a * 9 - j * 2.2, 2.6 - a * 1 - j * .3, 210 - a * 130) for j in range(3)], np.zeros((N, N), bool), ST)
+            blobs(out, [(vx + 2 + a * 4 + j * 1.6, vy - 2 - a * 9 - j * 2.2, 3.5 - a * 1 - j * .4, 225 - a * 110) for j in range(3)], np.zeros((N, N), bool), ST)
     return Image.fromarray(np.round(out).astype(np.uint8), "RGBA").resize((N * 2, N * 2), Image.NEAREST)
 
 

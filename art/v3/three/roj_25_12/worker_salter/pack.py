@@ -20,7 +20,7 @@ MUZZLE = json.loads((Path(__file__).parent / "muzzle.json").read_text())   # wyl
 RAMP = {1: ["void-2", "panel", "panel", "ash-light", "ash-light", "ash-light"], 2: ["scab-dark", "scab", "scab", "scab", "blood"],
         3: ["void-deep"], 4: ["void-2", "panel", "ash-light", "ash-light", "flesh-dark"], 5: ["gold-dark", "gold-dark", "gold", "gold", "gold"],
         6: ["flesh-dark", "flesh-dark", "flesh", "flesh", "bone-shade"], 7: ["bone-shade", "bone"], 8: ["scab-deep", "scab-dark", "flesh-dark", "flesh-dark"],
-        9: ["scab", "blood"], 10: ["scab", "blood", "blood"], 11: ["bone"], 12: ["flesh", "bone-shade", "bone", "bone"], 13: ["ash-light", "flesh-dark", "flesh"],
+        9: ["scab"], 10: ["scab", "blood", "blood"], 11: ["bone"], 12: ["flesh", "bone-shade", "bone", "bone"],
         14: ["flesh-dark", "flesh", "bone-shade", "bone"], 15: ["scab-dark", "flesh-dark", "flesh", "flesh"]}
 SEAM = {6: "scab-dark", 5: "scab-deep", 2: "scab-deep"}
 RIM = {1: "flesh", 2: "flesh", 4: "flesh", 8: "flesh", 6: "bone-shade"}

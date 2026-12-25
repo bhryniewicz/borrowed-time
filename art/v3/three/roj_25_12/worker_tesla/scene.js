@@ -133,7 +133,7 @@ function pose(name, i) {
     const k = [.25, .7, 1, 1.15, 0, 0, 0, 0][i], h = [0, 0, 0, 0, 1, .92, .6, .2][i];
     q.hip += -2.4 * k - 2 * h; q.lean += -.16 * k + .24 * h; q.sway = 1.5 * k - 3 * h; q.ph = k * .8 - h; q.head += -.04 * k + .1 * h;
     q.feet = [[-6 - 2 * h, 0], [7 + 4 * h, 0]];
-    q.butt = mix(mix(q.butt, [10, 23, -12], k), [9.5, 27, 3], h); q.tip = mix(mix(q.tip, [8.5, 36, 31], k), [7, 33.5, 43], h); q.pack = [0, 0, -.5, -.5, 1, .4, 0, 0][i];
+    q.butt = mix(mix(q.butt, [10, 23, -12], k), [9.5, 27, 3], h); q.tip = mix(mix(q.tip, [8.5, 36, 31], k), [7, 33.5, 40], h); q.pack = [0, 0, -.5, -.5, 1, .4, 0, 0][i];
   } else {
     const k = [.75, 1, .55, .2][i];
     q.hip -= 2 * k; q.lean -= .5 * k; q.head -= .35 * k; q.sway = 3.5 * k; q.ph = k; q.feet = [[-6 - 3 * k, 0], [7, 0]]; q.pack = .8 * k;

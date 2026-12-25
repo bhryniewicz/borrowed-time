@@ -8,8 +8,8 @@ F = str(next((ROOT / "assets/fonts").rglob("*Silkscreen*PL*.ttf"), None) or next
 BONE, RED = "#f3d8d8", "#6e1719"
 # pola tekstu (x, y, w, h) w px obrazu spoczynku; próbka, krój, barwa
 T = {"start": [((38, 42, 68, 68), "3", 40, BONE), ((146, 44, 336, 64), "WAVE BEGINS", 32, BONE)],
-     "cleared": [((126, 38, 210, 50), "REPELLED", 32, RED), ((126, 94, 210, 26), "WAVE 3 / 6", 16, RED)],
-     "miniboss": [((180, 72, 364, 48), "SEMI-BOSS", 32, BONE), ((178, 133, 196, 20), "WAVE 3 / 6", 16, BONE)],
+     "cleared": [((126, 38, 210, 50), "REPELLED", 32, RED), ((126, 94, 210, 24), "WAVE 3 / 6", 16, RED)],
+     "miniboss": [((180, 72, 364, 48), "SEMI-BOSS", 32, BONE), ((178, 133, 196, 18), "WAVE 3 / 6", 16, BONE)],
      "boss": [((130, 100, 460, 66), "FLOOR BOSS", 48, BONE), ((274, 186, 172, 24), "WAVE 6 / 6", 16, BONE)],
      "prep": [((102, 42, 286, 36), "PREPARE - NO LIMIT", 16, BONE)]}
 N = {"start": 6, "cleared": 6, "miniboss": 8, "boss": 8}
@@ -24,7 +24,7 @@ def load(k, t=True):
 if __name__ == "__main__":
     shot, R = Image.open(sys.argv[1]).convert("RGB"), Path(sys.argv[2])
     fl = shot.crop((140, 600, 1400, 940))
-    sh = Image.new("RGB", (1920, 760 + 1080 + 560), (27, 26, 29))
+    sh = Image.new("RGB", (1920, 760 + 1080 + 390), (27, 26, 29))
     for x in (0, 1260):
         for y in (0, 340, 680): sh.paste(fl.transpose(Image.FLIP_LEFT_RIGHT) if x else fl, (x, y))
     sh.paste((27, 26, 29), (0, 760, 1920, 2400))

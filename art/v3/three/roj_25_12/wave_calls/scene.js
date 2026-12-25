@@ -17,7 +17,7 @@ window.kinds = Object.fromEntries(Object.entries(K).map(([k, v]) => [k, v.n]));
 const FLY = [{ s: 1.2, rx: -.35, rz: .06, dy: 5 }, { s: 1.09, rx: -.16, rz: .025, dy: 2 }, { s: 1, sy: .95, dy: -2 }];
 const MOVE = {
   start: [...FLY, { dx: 1, dy: 1 }, { dx: -1 }, {}],
-  miniboss: [...FLY.map((f) => ({ ...f, s: 1 + (f.s - 1) * .8, seal: 0, eye: 0 })), { dx: 1, dy: 1, seal: 0, eye: 0 }, { dx: -1, seal: 1.7 }, { dy: -1, seal: .94 }, { seal: 1, eye: 1 }, {}],
+  miniboss: [...FLY.map((f) => ({ ...f, s: 1 + (f.s - 1) * .8, seal: 0, eye: 0 })), { dx: 1, dy: 1, seal: 0, eye: 0 }, { dx: -1, seal: 1.7, eye: 0 }, { dy: -1, seal: .94, eye: 0 }, { seal: 1, eye: 1 }, {}],
   boss: [...FLY.map((f) => ({ ...f, s: 1 + (f.s - 1) * .72, seal: 0, eye: 0 })), { dx: 2, dy: 1, seal: 0, eye: 0 }, { dx: -1, seal: 1.7, eye: 0 }, { dy: -1, seal: .94, eye: 0 }, { seal: 1, eye: 1 }, {}],
   cleared: [{ st: 1 }, { st: .45 }, { st: 0, dy: -1 }, { st: .5, ink: 1 }, { st: 1.15, ink: 1 }, { ink: 1 }],
   prep: [{}],
@@ -120,13 +120,8 @@ function build(kind, f) {
     for (const x of [28, 182]) { box(x - 3, x + 3, 40, 47, 0, 7, 'steel'); chain([[x, 40, 6], [x, 31, 6]], 1.9); }
     slab(cut(8, 202, 3, 33, 5), 0, 5, 'iron', 1.8); frame(10, 200, 5, 31, 2.6, 4, 7, 4, 'steel', 1);
     frame(49, 196, 7, 29, 2, 5, 7.6, 2, 'brass', .7); field(51, 194, 9, 27, 5.4);
-    // klepsydra położona na boku: piasek nie spada
-    disc(30, 18, 3, 7.4, 15.4, 'brass', g, 14.6); disc(30, 18, 6, 7.8, 13, 'field');
-    const o = new THREE.Group(); o.position.set(30, 18, 14); o.rotation.z = Math.PI / 2; g.add(o);
-    add(new THREE.LatheGeometry([[0, -8.6], [5.6, -8.6], [6.2, -6.4], [4.6, -3], [1, 0], [4.6, 3], [6.2, 6.4], [5.6, 8.6], [0, 8.6]].map(([a, b]) => new THREE.Vector2(a, b)), 28), 'glass', 0, 0, 0, o);
-    for (const s of [-1, 1]) { add(new THREE.CylinderGeometry(7.8, 7.8, 2.4, 28), 'steel', 0, s * 9.8, 0, o);
-      const m = slab([[-5, s * 8.4], [-5.2, s * 6.2], [-3.4, s * 3], [-.6, s * 1.6], [.4, s * 8.4]].map(([a, b]) => [a, b]), 6, 7.6, 'sand', 0, [], o); }
-    }
+    disc(30, 18, 3, 7.4, 15.4, 'brass', g, 14.6); disc(30, 18, 6, 7.8, 13, 'field');   // klepsydrę na boku rysuje pack.py
+  }
   if (kind === 'cleared') {
     // pismo: arkusz z postrzępionym brzegiem i dwoma ćwiekami
     const e = [], rnd = (i) => (Math.sin(i * 12.9) * 43758.5) % 1; const L = [[5, 5], [185, 7], [184, 71], [6, 70]];
