@@ -182,17 +182,26 @@ func test_switch_shows_ready_backdrop_and_one_sheet() -> void:
 	var id := _stand(&"exorcism_bell")
 	Run.add_crystal(&"garnet", 1, &"test")
 	var p := await _open(&"exorcism_bell", id)
-	assert_eq(p._bg.texture, UiAssets.texture(&"machine_backdrop_exorcism_bell"), "wejście: tło od razu gotowe")
+	assert_eq(p._bg.texture, UiAssets.texture(MachinePanel.backdrop_of(&"exorcism_bell")),
+		"wejście: tło od razu gotowe")
 	assert_null(p._bg.material, "bez malowania pędzlem")
 	_click(p.sheet().sockets.find_child("Socket_0", true, false) as Control)
 	assert_true(p.tray_open())
 	_click(p.find_child("Next", true, false) as Control)
-	assert_eq(p._bg.texture, UiAssets.texture(StringName("machine_backdrop_%s" % p.def().id)))
+	assert_eq(p._bg.texture, UiAssets.texture(MachinePanel.backdrop_of(p.def().id)))
 	assert_false(p.tray_open(), "zasobnik się zamyka")
 	assert_eq(p.sheet().def, p.def())
 	await wait_seconds(0.45)
 	assert_eq(p._sheets.get_child_count(), 1, "stary druk zjechał")
 	assert_eq(p.sheet()._body.position, Vector2.ZERO, "nowy leży na miejscu")
+
+
+## Pułapki nie mają (jeszcze) własnych ilustracji tła: karta i druk biorą posadzkę Piwnicy bez ostrzeżeń.
+func test_missing_backdrop_falls_back_to_cellar_floor() -> void:
+	assert_eq(MachinePanel.backdrop_of(&"no_such_trap"), MachinePanel.FALLBACK_BG)
+	assert_true(UiAssets.has_file(MachinePanel.FALLBACK_BG))
+	for d: Resource in DB.all(&"machines"):
+		assert_true(UiAssets.has_file(MachinePanel.backdrop_of(StringName(str(d.get("id"))))), str(d.get("id")))
 
 
 func test_dismantle_asks_then_ends_card() -> void:

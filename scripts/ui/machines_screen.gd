@@ -567,19 +567,8 @@ func _slot_state(id: StringName) -> Dictionary:
 ## Linie informacji druku – to samo, co na karcie stojącej Maszyny (nieznana: `?`).
 func _info(id: StringName) -> Array:
 	var d := DB.machine(id) as MachineDef
-	if d.is_trap():
-		var rows := TrapInfo.rows(d, TrapSystem.def_json(d))
-		return rows if _known(id) else rows.map(func(r: Array) -> Array: return [r[0], "?"])
-	var out := [
-		[tr("UI_MSHEET_CYCLE"), tr("UI_MSHEET_SECONDS_FMT").format({"s": TextFmt.fmt(d.work_time_s, "num")})],
-		[tr("UI_MSHEET_AT_ONCE"), MachineSheet.at_once_text(d)],
-		[tr("UI_MSHEET_SURVIVAL"), MachineSheet.survival_text(d, float(d.trial_base_survive) / TextFmt.PCT)],
-		[tr("UI_MSHEET_LOOT"), MachineSheet.loot_text(d)],
-	]
-	if not _known(id):
-		for row: Array in out:
-			row[1] = "?"
-	return out
+	var rows := TrapInfo.rows(d, TrapSystem.def_json(d))
+	return rows if _known(id) else rows.map(func(r: Array) -> Array: return [r[0], "?"])
 
 
 ## Mysz: druk unosi się od razu, dymek dopiero, gdy kursor chwilę postoi.
@@ -651,7 +640,7 @@ func _place_tip(t: PanelContainer, foot: Vector2) -> void:
 	t.position = Vector2(clampf(foot.x - t.size.x * 0.5, left, _field.size.x - TIP_GAP - t.size.x), y).round()
 
 
-## Dymek wskazanej Maszyny nad jej drukiem: co robi i liczby; bez schematu – skąd go wziąć.
+## Dymek wskazanej Maszyny nad jej drukiem: co robi; bez schematu – skąd go wziąć.
 func _show_tip() -> void:
 	_drop_tip()
 	var s := slot(_hover)
@@ -669,9 +658,4 @@ func _tip_lines(d: MachineDef) -> Array[String]:
 		return out
 	var prev: Dictionary = a.get("preview", {})
 	out.append(tr(d.desc_key).format(prev.get("desc_args", {})))
-	if d.is_trap():  # liczby są na druku
-		return out
-	out.append("%s: %s · %s: %d" % [tr("UI_MSHEET_CYCLE"),
-		tr("UI_MSHEET_SECONDS_FMT").format({"s": TextFmt.fmt(d.work_time_s, "num")}), tr("UI_MSHEET_AT_ONCE"),
-		d.series_size])
 	return out

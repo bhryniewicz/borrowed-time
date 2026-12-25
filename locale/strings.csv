@@ -36,16 +36,9 @@ WHY_LOCKED,LOCKED,ZABLOKOWANE
 WHY_CIRCLE_LOCKED,CIRCLE LOCKED,KRĄG ZAMKNIĘTY
 WHY_LEVEL_LOCKED,LEVEL LOCKED,POZIOM ZAMKNIĘTY
 WHY_BUSY,WORKING,PRACUJE
-HUD_STREAK_FMT,STREAK ×{m},PASSA ×{m}
 UI_BUILD,BUILD,ZBUDUJ
 UI_NO_SLOTS,NO SLOTS,BRAK GNIAZD
-UI_NEXT_WAVE,NEXT WAVE,FALA ZA
-UI_FALLING,FALLING,SPADAJĄ
-UI_CHUTE_TIP,"The chute: {n} every {t}. No free ring – the Damned are lost.","Zsyp: {n} co {t}. Bez wolnego pierścienia Potępieni przepadają."
 UI_FREE,FREE,WOLNY
-UI_PULL,PULL!,CIĄGNIJ!
-UI_NOTHING_HERE,NOTHING HERE,NIC TU
-UI_TRIAL_ODDS_FMT,{p}% LIVE,{p}% PRZEŻYJE
 UI_SLOTS_FMT,{n} SLOT,{n} GNIAZDO
 UI_FAMILY_VERDICT,VERDICT,WYROK
 UI_FAMILY_PENANCE,PENANCE,POKUTA
@@ -230,8 +223,6 @@ UI_SLOTS_PL_FMT,{n} SLOTS,{n} GNIAZDA
 UI_SCHEM_STARTING,STARTING,STARTOWA
 UI_SCHEM_NOT_THIS_LIFE,NOT IN THIS JOB,NIE W TYM ZLECENIU
 UI_SCHEM_TIER_FMT,TIER {t},POZIOM {t}
-UI_SERIES_WAIT_FMT,{n}/{size} · WAITING {t},{n}/{size} · CZEKA {t}
-UI_JAR_ODDS_FMT,{p} / {d} / {b},{p} / {d} / {b}
 WHY_LEGENDARY,NOT IN THIS JOB,NIE W TYM ZLECENIU
 WHY_BOUGHT,BOUGHT,KUPIONY
 WHY_GOAL,COMPLETE THE GOAL,SPEŁNIJ CEL
@@ -264,7 +255,6 @@ UI_UPKEEP_BLOOD_FMT,-{n} BLOOD / {s}S,-{n} KRWI / {s}S
 UI_UPKEEP_SAND_FMT,-{t} TIME / {s}S,-{t} CZASU / {s}S
 UI_HELPER_TRIAL_FMT,TRIAL {pts},PRÓBA {pts}
 UI_HELPER_BLOOD_FMT,BLOOD {pct}%,KREW {pct}%
-UI_HELPER_PTS_FMT,{pts} {name},{pts} {name}
 UI_UNPAID,UNPAID,NIEOPŁACONY
 UI_FETCHING,FETCHING,PRZYPROWADZA
 UI_WAITING,WAITING,CZEKA
@@ -285,7 +275,6 @@ UI_SOULS_FEW,SOULS,DUSZE
 UI_SOULS_MANY,SOULS,DUSZ
 UI_THE_CHUTE,THE CHUTE,ZSYP
 UI_CROWD_LEVEL_FMT,CROWD {n} / {max},TŁUM {n} / {max}
-UI_WAVE_EVERY_FMT,{n} EVERY {t},{n} CO {t}
 UI_MACHINE_STALLED_FMT,STALLED {t},STOI {t}
 UI_MACHINE_DOOMED,DOOMED,DO ROZBIÓRKI
 UI_SUMMONED_FMT,SUMMONED · {w},PRZYZWANY · {w}
@@ -340,8 +329,6 @@ SHACKLE_SAY_3,This is now a repeat offence. Choose.,To już recydywa. Proszę wy
 SHACKLE_SAY_4,The report is nearly full. These stay on to the end.,Raport prawie pełny. Te zostają do końca.
 SHACKLE_SAY_5,Heavier sanctions. You asked for them.,Surowsze sankcje. Sami się prosiliście.
 SHACKLE_SAY_6,No more warnings. Choose.,Ostrzeżenia się skończyły. Proszę wybrać.
-UI_DOUBLE_TOAST,×2!,×2!
-UI_CHANCE_DOUBLE_FMT,×2 {p}%,×2 {p}%
 ACTION_NEXT_LIFE,BEGIN,ROZPOCZNIJ
 ACTION_CHOOSE_CHARACTER,CHOOSE,WYBIERZ
 ACTION_BACK_TO_LEVELS,BACK,WSTECZ
@@ -453,7 +440,6 @@ UI_BUILD_FAM_SUB_TRIAL,GAMBLE,ZAKŁAD
 UI_BUILD_FAM_SUB_PENANCE,SPARE -> SOULS,OSZCZĘDZA -> DUSZE
 UI_NO_SCHEMATIC,NO SCHEMATIC,BRAK SCHEMATU
 HUD_SLOTS_NAME,SLOTS,GNIAZDA
-UI_WAVE_LOST_TIP,LOST IN THE LAST WAVE – NO FREE RING,STRACENI W OSTATNIEJ FALI – BRAK WOLNEGO PIERŚCIENIA
 CHAR_PENITENT_DESC,Took the job to pay for his own sins. Builds for Penance without a word and haggles over every Verdict.,"Wziął tę robotę za własne winy. Pod Pokutę buduje bez słowa, o każdy Wyrok się targuje."
 CHAR_PENITENT_BOON_TITLE,Penance -{pct}% cost,Pokuta -{pct}% kosztu
 CHAR_PENITENT_BOON_DESC,Penance machines are cheaper to build.,Maszyny Pokuty taniej się buduje.
@@ -804,26 +790,13 @@ UI_PERMIT_NO_FMT,B-{n},B-{n}
 UI_PERMIT_STANDS_FMT,stands: {n},stoi: {n}
 UI_MACHINES_OPEN_HINT,Click to open its sheet.,"Kliknij, żeby otworzyć jej kartę."
 UI_MSHEET_NO_FMT,MACHINE SHEET M-{n},KARTA MASZYNY M-{n}
-UI_MSHEET_AT_ONCE,Victims at once,Ofiar naraz
-UI_MSHEET_SERIES_FMT,"{n}, waits {t}","{n}, czeka {t}"
-UI_MSHEET_SURVIVAL,Chance to live,Szansa przeżycia
-UI_MSHEET_ALWAYS_DIE,always dies,zawsze ginie
-UI_MSHEET_ALWAYS_LIVE,always lives,zawsze żyje
-UI_MSHEET_ROLE_DIE,dies,ginie
-UI_MSHEET_ROLE_LIVE,lives,żyje
-UI_MSHEET_BACKFIRE_FMT,"{p}, backfire {b}%","{p}, odbicie {b}%"
-UI_MSHEET_LOOT,Loot per victim,Łup za ofiarę
 UI_MSHEET_SLOTS,Takes slots,Zajmuje gniazd
 UI_MSHEET_CRYSTAL,Crystal socket,Gniazdo kryształu
 UI_MSHEET_CRYSTALS,Crystal sockets,Gniazda kryształów
-UI_MSHEET_NONE,none,brak
 UI_MSHEET_SECONDS_FMT,{s} s,{s} s
 UI_MSHEET_COST,BUILDING COST,KOSZT BUDOWY
 UI_MSHEET_BUILT,STANDS IN THE CELLAR,STOI W PIWNICY
 UI_MSHEET_FROM_BONUS,Not sold. Drops only from the bonus on the reel machine.,Nie do kupienia. Wypada tylko z bonusu na automacie.
-UI_MSHEET_CYCLE,Cycle time,Czas cyklu
-UI_MSHEET_CYCLES,Cycles done,Wykonane cykle
-UI_MSHEET_LAST_LOOT,Last loot,Ostatni łup
 UI_MPANEL_TRAY,CRYSTAL TRAY,ZASOBNIK KRYSZTAŁÓW
 UI_MPANEL_TRAY_HINT,Click a crystal to set it in the socket.,"Kliknij kryształ, żeby wszedł do oprawy."
 UI_MPANEL_TRAY_EMPTY,No crystals. The Alembic makes them.,Brak kryształów – powstają w Alembiku.

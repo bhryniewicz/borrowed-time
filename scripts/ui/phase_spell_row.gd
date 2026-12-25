@@ -1,6 +1,7 @@
 # PhaseSpellRow – trwające zaklęcia automatu bitewnego (PhaseHud, 24.12.2026): rząd małych płytek pod paskiem bossa,
 # symbol z bębna + pozostałe sekundy (`snapshot.run.battle_reels.active`). Zaklęcie z kręcenia w ruchu pojawia się
 # (albo przedłuża) dopiero, gdy bębny staną (PhaseSpellHold). Tylko rysuje, nic nie liczy.
+# Premia za zabicia (Deszcz monet, `battle_reels.bounty`) nie ma czasu – trwa do końca fali: na płytce mnożnik `×2`.
 class_name PhaseSpellRow
 extends Control
 
@@ -15,6 +16,7 @@ const SYM_FMT := "reel_sym_%s"
 
 var hold: PhaseSpellHold
 var _shown: Dictionary = {}  # id → pokazywane sekundy, w kolejności z danych
+var _bounty: Dictionary = {}  # {id, mult} – pokazywana premia za zabicia; {} – nie działa
 var _sig := ""
 
 
@@ -26,29 +28,47 @@ func _init() -> void:
 	visible = false
 
 
-func sync(active: Array, delta: float) -> void:
+func sync(active: Array, bounty: Dictionary, delta: float) -> void:
 	var now := {}
 	for a: Dictionary in active:
-		var id := str(a["id"])
+		var sid := str(a["id"])
 		var left := float(a["left_s"])
-		if hold != null and hold.pending(id):  # bębny jeszcze jadą – stary czas biegnie, nowego nie zdradza
-			left = float(_shown.get(id, 0.0)) - delta
+		if hold != null and hold.pending(sid):  # bębny jeszcze jadą – stary czas biegnie, nowego nie zdradza
+			left = float(_shown.get(sid, 0.0)) - delta
 		if left > 0.0:
-			now[id] = left
+			now[sid] = left
 	_shown = now
-	visible = not _shown.is_empty()
+	var id := bounty_spell(bounty)
+	if id == "":
+		_bounty = {}
+	elif hold == null or not hold.pending(id):
+		_bounty = {"id": id, "mult": float(bounty["mult"])}
+	var n := _shown.size() + (0 if _bounty.is_empty() else 1)
+	visible = n > 0
 	var sig := str(labels())
 	if sig != _sig:
 		_sig = sig
-		size.x = CHIP.x * _shown.size() + GAP * maxi(0, _shown.size() - 1)
+		size.x = CHIP.x * n + GAP * maxi(0, n - 1)
 		queue_redraw()
 
 
-## id → napis (sonda, testy).
+## Zaklęcie, które dało trwającą premię za zabicia (`source` = `spell:<id>`); "" – premia nie działa.
+static func bounty_spell(bounty: Dictionary) -> String:
+	return str(bounty.get("source", "")).get_slice(":", 1) if bool(bounty.get("active", false)) else ""
+
+
+## Mnożnik premii: `×2`, `×2.5`.
+static func mult_text(mult: float) -> String:
+	return "×%s" % TextFmt.fmt(mult, "num")
+
+
+## id → napis: sekundy, a przy premii za zabicia mnożnik.
 func labels() -> Dictionary:
 	var out := {}
 	for id: String in _shown:
 		out[id] = str(ceili(float(_shown[id])))
+	if not _bounty.is_empty():
+		out[_bounty["id"]] = mult_text(_bounty["mult"])
 	return out
 
 

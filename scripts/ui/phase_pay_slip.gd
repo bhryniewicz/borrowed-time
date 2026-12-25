@@ -139,6 +139,14 @@ static func _amount(cur: String, n: int, style: StringName, col: Color) -> HBoxC
 	return h
 
 
+## Kwota na polu gry, bez karteczki: jasna z ciemnym obrysem (lot do licznika, premia za stwora).
+static func amount(cur: String, n: int) -> HBoxContainer:
+	var h := _amount(cur, n, &"LabelTitle", Pal.BONE)
+	(h.get_child(0) as Label).add_theme_color_override(&"font_outline_color", Pal.VOID)
+	(h.get_child(0) as Label).add_theme_constant_override(&"outline_size", 8)
+	return h
+
+
 func _place() -> void:
 	var top := maxf(hud.top_keep() if hud != null else 0.0, PhaseHud.TOP + PhasePlaque.HEIGHT) + GAP
 	var i := POP.size() - 1 if Settings.reduce_motion else mini(int(_t / POP_STEP_S), POP.size() - 1)
@@ -151,25 +159,14 @@ func _send() -> void:
 	if not Settings.reduce_motion and res != null and res.is_visible_in_tree():
 		var inv := get_global_transform().affine_inverse()
 		for k: String in _items:
-			var node := _amount(k, int(_pay[k]), &"LabelTitle", Pal.BONE)
-			(node.get_child(0) as Label).add_theme_color_override(&"font_outline_color", Pal.VOID)
-			(node.get_child(0) as Label).add_theme_constant_override(&"outline_size", 8)
+			var node := amount(k, int(_pay[k]))
 			add_child(node)
 			node.reset_size()
 			var from := inv * (_items[k] as Control).global_position
-			var to: Vector2 = inv * _anchor(k) - node.size * 0.5
+			var to: Vector2 = inv * res.anchor(k) - node.size * 0.5
 			node.position = from.round()
 			_flies.append({"node": node, "cur": k, "from": from, "to": to, "i": 0, "t": -0.1 * _flies.size()})
 	_drop_slip()
-
-
-func _anchor(cur: String) -> Vector2:
-	match cur:
-		"souls":
-			return res.souls_anchor()
-		"scrap":
-			return res.scrap_anchor()
-	return res.blood_anchor()
 
 
 func _drop_slip() -> void:

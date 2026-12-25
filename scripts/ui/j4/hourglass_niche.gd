@@ -234,7 +234,7 @@ func _tick_low() -> void:
 
 ## Tabliczka odlicza przerwę między falami.
 func break_shown() -> bool:
-	return Run.is_alive and PhaseSystem.on() and Run.phase.phase == PhaseSystem.BREAK
+	return Run.is_alive and Run.phase.phase == PhaseSystem.BREAK
 
 
 func refresh() -> void:

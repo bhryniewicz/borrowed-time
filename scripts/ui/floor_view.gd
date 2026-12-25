@@ -1,10 +1,8 @@
-# Posadzka Piwnicy (makieta ScreenCellar `drawFloor`, `.cl-obj`): kafle 3/4 z rynnami (`cellar_floor` ×3; ściana
-# rysuje się nad nimi – WallView jest dalej w drzewie), `Machines` (MachineView na siatce 15 miejsc), `Fx`;
-# ofiara idąca do Maszyny (tylko wizualnie – logicznie Maszyna już pracuje) w warstwie `walk_layer` nad ścianą
-# (ustawia Piwnica).
+# Posadzka Piwnicy (makieta ScreenCellar `drawFloor`, `.cl-obj`): tło `cellar_floor_v4` (ściana rysuje się nad nim –
+# WallView jest dalej w drzewie) i `Machines` (MachineView na siatce 15 miejsc).
 # Pozycje miejsc: snapshot `floor.cells[i].x/y` (lewy górny róg komórki, balance `floor.*`), Maszyna stoi środkiem
-# dolnej krawędzi w środku dolnej krawędzi swoich komórek. D270: zabójstwo bez plam i rozbryzgu (ikona `icon_kill`
-# w dymku łupu MachineView). Dane wyłącznie ze snapshotu i zdarzeń.
+# dolnej krawędzi w środku dolnej krawędzi swoich komórek. D270: zabójstwo bez plam i rozbryzgu. Dane wyłącznie
+# ze snapshotu i zdarzeń.
 # M6: pomocnicy (HelperView 32×48 ×2 przy lewej krawędzi płyty swojej Maszyny, warstwa `Helpers`); odczyt przez
 # SurvivorBits co 1/4 s.
 class_name FloorView
@@ -14,17 +12,13 @@ signal machine_pressed(machine_id: int)
 signal machine_double_pressed(machine_id: int)  # Z12: panel szczegółów
 signal helper_pressed(helper_id: int)
 
-const HINT_GAP := 4  # min. odstęp między dymkami celów (px ekranu)
-const HINT_MAX_LIFT := 240  # bezpiecznik pętli rozsuwania
 const MACHINE := preload("res://scenes/ui/components/machine_view.tscn")
-const DAMNED := preload("res://scenes/ui/components/damned.tscn")
 const HELPER := preload("res://scenes/ui/components/helper_view.tscn")
 const M6_EVERY_S := 0.25
 const REPAIR_EVERY_S := 0.2  # przyciski naprawy (akcje `repair_machine`)
 ## Pomocnik przy lewej krawędzi płyty Maszyny: prawa krawędź kontrolki na x płyty + HELPER_DX
 ## (autor 19–20.11: Maszyny ≈157 px – pomocnik dalej od bryły).
 const HELPER_DX := -13
-const FETCH_BELOW_RING := 48  # pomocnik staje pod ofiarą przy pierścieniu (pod plakietką Ciężaru), px ekranu
 const FLOOR_POS := Vector2(60, 60)
 ## Piwnica v4 (Z05, D222): tło całego pola 1548×1080 (`cellar_floor_v4`) – dawne `cellar_floor` leży w nim w (66, 4)
 ## px pliku, więc lewy górny róg tła v4 w świecie = FLOOR_POS − V4_OFF × display_scale (współrzędne świata bez zmian).
@@ -35,13 +29,9 @@ var _tiles: TextureRect
 var _decals: Control  # 18.12: znaki na posadzce (przywołanie Maszyny) – nad tłem, pod podestami i Maszynami
 var _plinth_layer: Control
 var _machines: Control
-## Warstwa dla ofiar idących do Maszyny (nad ścianą); brak → własna warstwa.
-var walk_layer: Control = null
-var _fx: Control
 var _views: Dictionary = {}  # machine id → MachineView
 var _plinths: Dictionary = {}  # machine id → podest bryły 2/4 Gniazd (M5)
 var _cell: Vector2 = Vector2.ZERO
-var _walks: Array[Damned] = []  # ofiary w drodze do Maszyny (same znikają po tweenie)
 ## M6: pomocnicy na posadzce
 var _helpers: Control
 var _helper_views: Dictionary = {}  # helper id → HelperView
@@ -58,7 +48,6 @@ func _ready() -> void:
 	_plinth_layer = _layer(&"Plinths")
 	_machines = _layer(&"Machines")
 	_helpers = _layer(&"Helpers")
-	_fx = _layer(&"Fx")
 	_cell = Vector2(float(DB.balance.get_value("floor.cell_w_px", 0)), float(DB.balance.get_value("floor.cell_h_px", 0)))
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: _reset())
 
@@ -72,15 +61,11 @@ func _layer(n: StringName) -> Control:
 
 
 func _reset() -> void:
-	for w in _walks:
-		if is_instance_valid(w):
-			w.queue_free()
-	for layer in [_decals, _plinth_layer, _machines, _helpers, _fx]:
+	for layer in [_decals, _plinth_layer, _machines, _helpers]:
 		UiBits.clear(layer)
 	_helper_views.clear()
 	_views.clear()
 	_plinths.clear()
-	_walks.clear()
 
 
 ## Co klatkę z Piwnicy: snapshot `floor` i `machines`.
@@ -112,7 +97,6 @@ func sync(floor_d: Dictionary, machines: Array, delta: float) -> void:
 		if not seen.has(id):
 			(_plinths[id] as Node).queue_free()
 			_plinths.erase(id)
-	_stagger_hints()
 	_repair_t -= delta
 	if _repair_t <= 0.0:
 		_repair_t = REPAIR_EVERY_S
@@ -126,7 +110,7 @@ func sync(floor_d: Dictionary, machines: Array, delta: float) -> void:
 ## Pętla piętra: akcja `repair_machine` każdej Maszyny (klucz = pierwsze miejsce na posadzce); w walce bez przycisków.
 func sync_repairs() -> void:
 	var by_slot := {}
-	if PhaseSystem.on() and not Run.phase.is_fighting():
+	if Run.phase != null and not Run.phase.is_fighting():
 		for a: Dictionary in SurvivorBits.actions():
 			if a["id"] == MachineHealth.ACTION_REPAIR:
 				by_slot[int(a["params"]["slot"])] = a
@@ -163,15 +147,6 @@ func sync_m6() -> void:
 
 func helper_view(helper_id: int) -> HelperView:
 	return _helper_views.get(helper_id, null)
-
-
-## Q-123: pomocnik idzie po ofiarę (`helper_fetching`) – do miejsca pod pierścieniem i z powrotem przez `fetch_s`;
-## `ring_feet` – punkt stóp ofiary przy pierścieniu (WallView), INF → bez drogi.
-func helper_walk(helper_id: int, ring_feet: Vector2, fetch_s: float) -> void:
-	var hv := helper_view(helper_id)
-	if hv == null or ring_feet == Vector2.INF:
-		return
-	hv.walk(UiBits.snap(ring_feet + Vector2(0, FETCH_BELOW_RING) - hv.feet(), HelperView.SCALE), fetch_s)
 
 
 func _base_of(idx: Array, cells: Array) -> Vector2:
@@ -212,84 +187,10 @@ func view(machine_id: int) -> MachineView:
 	return _views.get(machine_id, null)
 
 
-## Maszyna pod punktem ekranu (upuszczenie przeciąganej ofiary) albo −1.
-func machine_at(global_pos: Vector2) -> int:
-	for id: int in _views:
-		var v: MachineView = _views[id]
-		if v.get_global_rect().has_point(global_pos):
-			return id
-	return -1
-
-
-## Z12: zaznaczona Maszyna (klik Maszyny, potem ofiary) – obrys; -1 = żadna.
+## Z12: zaznaczona Maszyna – obrys; -1 = żadna.
 func set_selected_machine(machine_id: int) -> void:
 	for id: int in _views:
 		(_views[id] as MachineView).selected = id == machine_id
-
-
-## Podświetlenia celów: machine id → preview akcji place_victim (pusty słownik = brak).
-func set_targets(targets: Dictionary) -> void:
-	for id: int in _views:
-		(_views[id] as MachineView).set_target(targets.get(id, {}))
-
-
-## Dymki celów sąsiednich Maszyn nie mogą się nakładać (recenzja M7, Tłum 5 pierścieni): od lewej, dymek, który
-## nachodzi na już ustawiony, idzie pod Maszynę (naprzemiennie); gdy i tam koliduje – piętro wyżej. Czysto wizualnie.
-func _stagger_hints() -> void:
-	var order: Array = _views.keys()
-	order.sort_custom(func(a: int, b: int) -> bool:
-		var pa := (_views[a] as MachineView).position
-		var pb := (_views[b] as MachineView).position
-		return pa.x < pb.x or (pa.x == pb.x and pa.y < pb.y))
-	var placed: Array[Rect2] = []
-	for id: int in order:
-		var v: MachineView = _views[id]
-		if v.hint_rect_at(false).size == Vector2.ZERO:
-			v.hint_below = false
-			v.hint_lift = 0
-			continue
-		var below := false
-		var lift := 0
-		var r := v.hint_rect_at(false)
-		if _hits(r, placed):
-			r = v.hint_rect_at(true)
-			below = true
-			if _hits(r, placed):
-				below = false
-				r = v.hint_rect_at(false)
-				while _hits(r, placed) and lift < HINT_MAX_LIFT:
-					lift += int(r.size.y) + HINT_GAP + (int(r.size.y) + HINT_GAP) % 2
-					r = v.hint_rect_at(false, lift)
-		v.hint_below = below
-		v.hint_lift = lift
-		placed.append(r)
-
-
-func _hits(r: Rect2, placed: Array[Rect2]) -> bool:
-	for q: Rect2 in placed:
-		if r.grow(HINT_GAP * 0.5).intersects(q.grow(HINT_GAP * 0.5)):
-			return true
-	return false
-
-
-## Ofiara idzie od pierścienia do Maszyny: ofiary v4 bez taśm – tween `ui.victim_walk_s` z kołysaniem, potem
-## fade (Damned.play_walk). Ogranicz ruch – bez drogi.
-func walk(victim: Dictionary, from: Vector2, machine_id: int) -> void:
-	var v := view(machine_id)
-	if v == null or from == Vector2.INF or Settings.reduce_motion or victim.has("boss"):  # boss: BossFigure stoi
-		return
-	var d := DAMNED.instantiate() as Damned
-	d.show_plaques = false
-	d.set_victim(victim)
-	(walk_layer if walk_layer != null else _fx).add_child(d)
-	d.position = from
-	# v6: Maszyna gra `work` z ofiarą w klatkach – ofiara, która doszła, znika od razu (bez podwójnej ofiary)
-	d.play_walk(v.base_point() - Vector2(0, MachineView.SIZE.y * 0.25),
-		func() -> bool: return is_instance_valid(v) and v.is_working())
-	for i in range(_walks.size() - 1, -1, -1):
-		if not is_instance_valid(_walks[i]):
-			_walks.remove_at(i)
-	_walks.append(d)
 
 
 ## Warstwa znaków na posadzce: nad tłem, pod podestami, Maszynami i ich cieniem (MachineSummonFx).

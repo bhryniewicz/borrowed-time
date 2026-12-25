@@ -7,7 +7,7 @@
 #   --tag=<machine_id> – prawdziwa mysz na karteczce „stoi: n” (z --build; --click: i klik – karta sztuki);
 #   --stamp=<machine_id> – klik w druk (stempel, budowa; z --poor: odmowa);
 #   --hall – na zdjęciach dawna pusta hala zamiast wycinków teł (MachinePermit.photo_backdrop);
-#   --cost_scrap=n – POKAZ: tyle Złomu w cenie każdej Maszyny (tylko w pamięci sondy, dane bez zmian);
+#   --cost_scrap=n – POKAZ: tyle Zaworów w cenie każdej Maszyny (tylko w pamięci sondy, dane bez zmian);
 #   --build=a,b – te Maszyny stoją już w Piwnicy; --slots=n – tyle odblokowanych gniazd;
 #   --inst=<machine_id> – karta stojącej sztuki; --all – wszystkie schematy; --have=a,b – te schematy w ręku;
 #   --poor – bez dosypanych zasobów; --blood=n, --souls=n – ile dosypać; --locale=pl|en; --motion=reduced;

@@ -1,5 +1,5 @@
 # Zrzuty kontrolne Piwnicy v4 (Grafik, przegląd 13.11 – Z05, Z06, Z07-UI, Z09-UI, Z10, Z14, Z22): prawdziwa gra
-# (main.tscn), stan przez GameAPI. Stany: `cellar` (start), `full` (pełne pierścienie, fala ze stratą → `−N`),
+# (main.tscn), stan przez GameAPI. Stany: `cellar` (start), `full` (fala na sali),
 # `tips` (rząd małych walut z podpowiedziami-nazwami pokazanymi na zrzucie – nakładka sondy, jak `.tip` makiety),
 # Bez zapisu Meta i ustawień.
 # Użycie: godot --path . --resolution 1920x1080 res://tests/scenes/z01_capture.tscn -- --probe=z05 --state=full
@@ -30,10 +30,10 @@ func _setup() -> void:
 	Run.earn(&"souls", 120, &"probe")
 	Run.earn(&"scrap", 5, &"probe")
 	if _state in ["full", "tips"]:
-		# bez kładzenia ofiar – pierścienie się zapełniają, kolejna fala traci nadwyżkę (`run.chute.lost`)
+		GameAPI.decide({"id": PhaseSystem.ACTION_START_WAVE})
 		var guard := 0
-		while int((Run.snapshot().get("chute", {}) as Dictionary).get("lost", 0)) == 0 and guard < 40:
-			GameAPI.advance(DB.balance.s_to_ticks(5.0))
+		while Run.chute.waiting().is_empty() and guard < 40:
+			GameAPI.advance(DB.balance.s_to_ticks(1.0))
 			guard += 1
 	await get_tree().process_frame
 	await get_tree().process_frame

@@ -4,13 +4,13 @@
 # (UiBits.short_num: 1100 → „1.1k”), dokładna wartość w podpowiedzi; rozmiar 40 → 24 (do 5 znaków w slocie 94 px).
 # Krew, Dusze, Gniazda `used/total` (zębatka; w referencji `1/4` – rekomendacja Reżysera 27.11: liczba Maszyn /
 # Gniazd, nie Złom). Podpowiedź z SAMĄ nazwą waluty
-# (Z22) + dokładna wartość (Krew: także Passa). Pasek Krew/Dusze i rząd małych walut z v4 usunięte (§6).
+# (Z22) + dokładna wartość. Pasek Krew/Dusze i rząd małych walut z v4 usunięte (§6).
 # 18.12.2026 (decyzje autora): ikony walut nie są już wpieczone w ramę – malowane sprite'y (rysunki
 # symboli automatu, PNG 66×60) nad slotem liczby; od 24.12.2026 każda o widocznej wysokości ICON_H, z równym
 # odstępem od góry i dołu ramki (kolumna = slot poszerzony w górę o ikonę).
 # 24.12.2026 (autor): limit Gniazd wyłączony – trzecią przegródkę zajmuje ZŁOM; z limitem (SchemBits.slots_shown)
 # wracają w niej Gniazda, a Złom nie ma wtedy miejsca w panelu.
-# `blood_anchor` / `souls_anchor` – cel wylatujących liczb łupu (cellar.gd, Z09).
+# `anchor(waluta)` – cel lecących kwot (cellar.gd, PhasePaySlip).
 # UI tylko czyta (Run, Meta, snapshot) – nic nie liczy.
 class_name ResourceRowJ4
 extends Control
@@ -106,8 +106,8 @@ static func fit_icon(ic: TextureRect, id: StringName, h: float) -> void:
 
 
 func _ready() -> void:
-	for s: Signal in [EventBus.life_started, EventBus.currency_changed, EventBus.streak_changed,
-			EventBus.machine_built, EventBus.machine_dismantled, EventBus.scars_changed]:
+	for s: Signal in [EventBus.life_started, EventBus.currency_changed, EventBus.machine_built,
+			EventBus.machine_dismantled, EventBus.scars_changed]:
 		s.connect(func(_p: Dictionary) -> void: _dirty = true)
 	EventBus.currency_changed.connect(_on_currency)
 
@@ -154,7 +154,7 @@ func _process(delta: float) -> void:
 			_bump.erase(k)
 		_dirty = true
 	_t -= delta
-	if _t <= 0.0:  # czas Passy w podpowiedzi – odświeżenie co REFRESH_S także bez zdarzenia
+	if _t <= 0.0:  # odświeżenie co REFRESH_S także bez zdarzenia
 		_t = REFRESH_S
 		_dirty = true
 	if _dirty and is_visible_in_tree():
@@ -162,21 +162,13 @@ func _process(delta: float) -> void:
 		refresh()
 
 
-## Środek ikony Krwi / Dusz (globalnie) – cel wylatującego łupu.
-func blood_anchor() -> Vector2:
-	return (_cols[&"blood"]["icon"] as Control).get_global_rect().get_center()
-
-
-func souls_anchor() -> Vector2:
-	return (_cols[&"souls"]["icon"] as Control).get_global_rect().get_center()
-
-
-func scrap_anchor() -> Vector2:
-	return (_cols[&"scrap"]["icon"] as Control).get_global_rect().get_center()
+## Środek ikony waluty (globalnie) – cel lecących kwot.
+func anchor(cur: String) -> Vector2:
+	var key := StringName(cur) if _cols.has(StringName(cur)) else &"blood"
+	return (_cols[key]["icon"] as Control).get_global_rect().get_center()
 
 
 func refresh() -> void:
-	var snap := Run.snapshot() if Run.is_alive else {}
 	var blood := shown(&"blood")
 	var souls := shown(&"souls")
 	_set_col(&"blood", UiBits.short_num(blood))
@@ -186,13 +178,7 @@ func refresh() -> void:
 	(_cols[&"slots"]["box"] as Control).visible = SchemBits.slots_shown()
 	(_cols[&"scrap"]["box"] as Control).visible = not SchemBits.slots_shown()
 	_place()
-	# Passa → podpowiedź Krwi (Q-037: mnożnik ze snapshotu)
-	var streak: Dictionary = snap.get("streak", {})
-	var bt := "%s %d" % [tr(CurrencySkin.NAME_KEY), blood]
-	if int(streak.get("level", 0)) > 0:
-		bt += "\n" + tr("HUD_STREAK_FMT").format({"m": "%.2f" % float(streak.get("mult", 1.0))})
-		bt += " · %s" % Hourglass.format_seconds(ceili(float(streak.get("left_s", 0.0))))
-	(_cols[&"blood"]["box"] as Control).tooltip_text = bt
+	(_cols[&"blood"]["box"] as Control).tooltip_text = "%s %d" % [tr(CurrencySkin.NAME_KEY), blood]
 	(_cols[&"souls"]["box"] as Control).tooltip_text = "%s %d" % [tr("HUD_SOULS"), souls]
 	(_cols[&"scrap"]["box"] as Control).tooltip_text = "%s %d" % [tr("HUD_SCRAP"), shown(&"scrap")]
 	(_cols[&"slots"]["box"] as Control).tooltip_text = "%s · %d/%d" % [tr("HUD_SLOTS_NAME"), Run.slots_used,

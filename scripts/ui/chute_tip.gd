@@ -1,6 +1,5 @@
-# Tooltip Zsypu (M7 §8; brak makiety – styl UiTip): `THE CHUTE`, fala
-# `2 EVERY 0:12`, Tłum `CROWD 1 / 4` i Sito `SIEVE 0 / 4` – tylko poziomy (Z08, D220: kucie i Sito kupuje się
-# w Ladzie – `buy_counter {item: crowd|sieve}`). Rzadkich i Naznaczonych nie ma w grze (autor 25.12).
+# Tooltip Zsypu (M7 §8; brak makiety – styl UiTip): `THE CHUTE` i Tłum `CROWD 1 / 4` – tylko poziom (Z08, D220:
+# kucie kupuje się w Ladzie – `buy_counter {item: crowd}`). Rzadkich i Naznaczonych nie ma w grze (autor 25.12).
 # Dane: snapshot `chute` (M7); brak pola → wiersz ukryty. Nic nie liczy.
 class_name ChuteTip
 extends PanelContainer
@@ -33,26 +32,16 @@ func refresh() -> void:
 	_key = key
 	UiBits.clear(_col)
 	_col.add_child(UiTip.head(tr("UI_THE_CHUTE")))
-	var wave := HBoxContainer.new()
-	wave.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var wl := UiTip.text(tr("UI_NEXT_WAVE"))
-	wl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	wave.add_child(wl)
-	wave.add_child(UiTip.text(tr("UI_WAVE_EVERY_FMT").format({"n": int(ch.get("wave_size", 0)),
-		"t": Hourglass.format_seconds(roundi(float(ch.get("wave_interval_s", 0.0))))})))
-	_col.add_child(wave)
 	if ch.has("crowd_level"):
 		_col.add_child(_level_row(&"icon_crowd", tr("UI_CROWD_LEVEL_FMT").format({"n": int(ch["crowd_level"]),
-			"max": int(ch.get("crowd_max", 0))}), null))
+			"max": int(ch.get("crowd_max", 0))})))
 
 
-func _level_row(icon: StringName, text: String, right: Control) -> HBoxContainer:
+func _level_row(icon: StringName, text: String) -> HBoxContainer:
 	var row := UiBits.hbox(8)
 	row.alignment = BoxContainer.ALIGNMENT_BEGIN
 	row.add_child(UiAssets.sprite(icon, 2))  # v3 (G5): ikona v3 w 32 px
 	var l := UiTip.text(text)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(l)
-	if right != null:
-		row.add_child(right)
 	return row

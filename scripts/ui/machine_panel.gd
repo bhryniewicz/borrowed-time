@@ -198,10 +198,16 @@ func _fill_nav() -> void:
 
 ## Tło pojawia się od razu – ekrany w trakcie rozgrywki nie malują się pędzlem (autor 24.12.2026).
 func _show_backdrop() -> void:
-	var id := StringName("machine_backdrop_%s" % def().id)
-	var own := UiAssets.has_file(id)
-	_dim.color.a = DIM if own else DIM_FALLBACK
-	_bg.texture = UiAssets.texture(id if own else FALLBACK_BG, Vector2i(DESIGN))
+	var id := backdrop_of(def().id)
+	_dim.color.a = DIM_FALLBACK if id == FALLBACK_BG else DIM
+	_bg.texture = UiAssets.texture(id, Vector2i(DESIGN))
+
+
+## Tło Maszyny: jej własna ilustracja `machine_backdrop_<id>`, a gdy jej nie ma (pułapki z 25.12.2026) – posadzka
+## Piwnicy.
+static func backdrop_of(id: StringName) -> StringName:
+	var own := StringName("machine_backdrop_%s" % id)
+	return own if UiAssets.has_file(own) else FALLBACK_BG
 
 
 # --- kryształy i rozbiórka --------------------------------------------------------------------------------------------

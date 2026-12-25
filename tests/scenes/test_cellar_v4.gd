@@ -1,7 +1,6 @@
 # Piwnica v4 (przegląd 13.11 – Z06, Z07-UI, Z09-UI, Z10, Z14, Z22): komponenty UI bez pełnej gry.
 # - PerkStrip (17.12 – zamiast wachlarza Ręki): płytki przy dole, najechanie unosi (bez – przy „Ogranicz ruch”), dip,
-# - J4WaveBadge: sam czas (bez `NEXT WAVE`), `−N` tylko przy `chute.lost` > 0,
-# - Damned: wycena tylko Krew/Dusze (bez plakietki Ciężaru i grzechu),
+# - Damned: sam sprite – bez liczb, podpowiedzi i klikania,
 # - ResourceRowJ4 v5: 3 kolumny (Krew, Dusze, Gniazda), podpowiedź zaczyna się od nazwy,
 # - SidePanelJ4 v6 (automat, 14.12): szerokość ramy z v6/side-panel-slots.json (`_width`), rama `side_panel_v6_*`,
 #   bębny i wajcha w slotach; karty wnęk usunięte 22.12.2026 (ostatnia: BACKROOM).
@@ -92,41 +91,14 @@ func test_perk_strip_side_layout_and_levels() -> void:
 	assert_eq(strip.tiles()[1].position.y, strip.tiles()[0].position.y, "przełączenie na rząd")
 
 
-func test_wave_badge_time_only_and_lost() -> void:
-	var w := J4WaveBadge.new()
-	add_child_autofree(w)
-	w.sync({"chute": {"wave_left_s": 6.0, "lost": 0}}, 0.0)
-	var labels := w.find_children("*", "Label", true, false)
-	assert_eq((labels[0] as Label).text, "0:06", "sam czas, bez NEXT WAVE")
-	assert_false((labels[1] as Label).visible, "lost 0 → licznik ukryty")
-	w.sync({"chute": {"wave_left_s": 6.0, "lost": 2}}, 0.0)
-	assert_true((labels[1] as Label).visible)
-	assert_eq((labels[1] as Label).text, "−2")
-
-
-func test_damned_shows_only_blood_and_souls() -> void:
+func test_damned_is_only_a_figure() -> void:
 	var d := DAMNED.instantiate() as Damned
-	d.set_victim({"id": 1, "weight": "light", "blood": 15, "souls": 5})
+	d.set_victim({"id": 2, "weight": "hardened"})
 	add_child_autofree(d)
-	var texts: Array[String] = []
-	for l: Node in d.find_children("*", "Label", true, false):
-		texts.append((l as Label).text)
-	assert_eq(texts, ["15", "5"], "tylko dwie liczby nad ofiarą (Z09)")
-
-
-func test_damned_blood_only_hides_soul_and_no_tooltip() -> void:
-	var d := DAMNED.instantiate() as Damned
-	d.set_victim({"id": 2, "weight": "hardened", "blood": 20, "souls": 0, "only": "blood"})
-	add_child_autofree(d)
-	var texts: Array[String] = []
-	for l: Node in d.find_children("*", "Label", true, false):
-		texts.append((l as Label).text)
-	assert_eq(texts, ["20"], "tylko Krew – bez ikony Duszy (15.11)")
-	var tips: Array[String] = []
-	for c: Node in d.find_children("*", "Control", true, false):
-		if (c as Control).tooltip_text != "":
-			tips.append((c as Control).tooltip_text)
-	assert_eq(tips, [] as Array[String], "bez tooltipów na ofierze (15.11)")
+	assert_eq(d.find_children("*", "Label", true, false).size(), 0, "bez liczb nad stworem")
+	for c: Control in d.find_children("*", "Control", true, false):
+		assert_eq(c.tooltip_text, "", "bez podpowiedzi (15.11)")
+		assert_eq(c.mouse_filter, Control.MOUSE_FILTER_IGNORE, "stwora się nie klika")
 
 
 func test_currencies_three_columns_tooltip_starts_with_name() -> void:
@@ -135,7 +107,7 @@ func test_currencies_three_columns_tooltip_starts_with_name() -> void:
 	var cols := [["cur_blood", "HUD_BLOOD"], ["cur_souls", "HUD_SOULS"], ["cur_slots", "HUD_SLOTS_NAME"],
 		["cur_slots", "HUD_SCRAP"]]
 	var boxes := r.find_children("Cur_*", "Control", false, false)
-	assert_eq(boxes.size(), cols.size(), "Krew · Dusze · Gniazda albo Złom")
+	assert_eq(boxes.size(), cols.size(), "Krew · Dusze · Gniazda albo Zawory")
 	var i := 0
 	for c: Array in cols:
 		var slot: String = c[0]
@@ -152,11 +124,11 @@ func test_currencies_three_columns_tooltip_starts_with_name() -> void:
 func test_slots_counter_follows_limit_flag() -> void:
 	var r := ResourceRowJ4.new()
 	add_child_autofree(r)
-	var node := {"family": "verdict", "tier": 1, "slot_size": 1}
+	var node := {"family": "mech", "tier": 1, "slot_size": 1}
 	for on: bool in [true, false]:
 		DB.balance.override("floor.slots_block", on)
 		r.refresh()
-		assert_eq((r.get_node(^"Cur_scrap") as Control).visible, not on, "bez limitu – w tym miejscu Złom")
+		assert_eq((r.get_node(^"Cur_scrap") as Control).visible, not on, "bez limitu – w tym miejscu Zawory")
 		assert_eq((r.get_node(^"Cur_slots") as Control).visible, on, "kolumna Gniazd")
 		assert_true((r.get_node(^"Cur_blood") as Control).visible)
 		assert_eq(SchemBits.line_text(node).contains(SchemBits.slots_text(1)), on, "dopisek w opisie schematu")
@@ -203,11 +175,8 @@ func test_side_panel_frame_and_slots() -> void:
 
 # --- fala 3: Z08-UI, Z11-UI, Z12 -----------------------------------------------------------------------------------
 
-func test_machine_bar_is_low_and_board_has_no_hint() -> void:
+func test_machine_bar_is_low() -> void:
 	assert_eq(MachineView.BAR, Vector2(64, 3), "D239: pasek pracy 3 px")
-	var line := MachineView.odds_line({"family": "trial", "p_survive": 0.5, "blood": 10}, {})
-	add_child_autofree(line)
-	assert_gt(line.get_child_count(), 0, "szanse i łup – do panelu szczegółów")
 
 
 func test_ring_forge_fx_drops_ring_and_respects_reduce_motion() -> void:
@@ -473,21 +442,30 @@ func test_machine_buy_closes_tab_and_starts_summon_fx() -> void:
 	assert_not_null(fx, "promień przywołania dla kupionej Maszyny")
 	var v := (cellar.find_child("Floor", true, false) as FloorView).view(mid)
 	assert_true(v.art_node().material is ShaderMaterial, "grafika Maszyny w materiale rozpuszczania")
-	assert_true(v.summoning, "bez dymka PULL! w trakcie")
-	fx.finish_fast()  # ofiara położona w trakcie → od razu wygaszenie
+	EventBus.emit(&"trap_effect", {"machine": mid})  # uderzyła w trakcie → od razu wygaszenie
 	assert_true(fx.elapsed() >= MachineSummonFx.THREAD_S)
 	fx._process(MachineSummonFx.END_S)
 	assert_null(v.art_node().material, "po efekcie grafika bez materiału")
-	assert_false(v.summoning)
 	# Ogranicz ruch: sam zanik Maszyny – bez kolumny, znaku, iskier
 	Settings.set_value(&"reduce_motion", true)
 	var rm := MachineSummonFx.new()
 	host.add_child(rm)
-	rm.start(v, &"verdict", 0.0)
+	rm.start(v, &"seal", 0.0)
 	assert_true(rm.reduced)
 	assert_eq(rm.get_child_count(), 0, "bez promienia, błysku i iskier")
 	rm.queue_free()
 	GameAPI.decide({"id": "debug_end_life"})
+
+
+## 25.12.2026: przywołanie w barwie rodziny pułapki – każda inna, nic ze złota.
+func test_summon_colors_per_trap_family() -> void:
+	var seen: Array[Color] = []
+	for f: StringName in MachinesScreen.FAMS:
+		var c := MachineSummonFx.colors_for(f)
+		assert_false(c["mantle"] in seen, "%s – własna barwa" % f)
+		seen.append(c["mantle"])
+		for k: String in ["mantle", "deep", "core", "edge", "light"]:
+			assert_false(c[k] in [Pal.GOLD, Pal.GOLD_DARK], "%s.%s bez złota" % [f, k])
 
 
 ## 18.12.2026 (autor: „usuńmy animację wielkiego strzału”): wielka wygrana (tier 3) bez pełnego ekranu i bez mocnego

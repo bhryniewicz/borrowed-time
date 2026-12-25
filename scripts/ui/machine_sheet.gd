@@ -1,8 +1,8 @@
 # MachineSheet – KARTA MASZYNY M-nn: druk stojącej Maszyny w panelu (autor 27.12.2026: „tylko widok wejścia, jeżeli ją
 # otwieramy faktycznie zbudowaną”; budowanie jest w spisie). Arkusz `machine_sheet_<rodzina>`
 # (art/v3/gen_machine_sheet.py – te same współrzędne), pismo DocFont. Od góry: pasek z numerem; małe zdjęcie (Maszyna
-# z manifestu w taśmie `work`), obok nazwa, rodzaj (dawna Maszyna: z walutą) i poziom; opis; do sześciu parametrów
-# w dwóch kolumnach (pułapka: TrapInfo – tylko te, które ma);
+# z manifestu w taśmie `work`), obok nazwa, rodzaj i poziom; opis; do sześciu parametrów
+# w dwóch kolumnach (TrapInfo – tylko te, które ma);
 # w dolnej części gniazda kryształów (`sockets` – MachinePanelSockets), na samym dole ROZBIÓRKA (`dismantle`).
 # Liczby tylko z definicji Maszyny, `DB.balance` (TextFmt) i wpisu snapshotu – nic nie liczy. `update()` podmienia same
 # parametry, gniazda i rozbiórkę, bez przebudowy druku. „Ogranicz ruch” – arkusz przenika zamiast jechać, bez taśmy.
@@ -21,7 +21,7 @@ const SIDE_W := 274.0
 const TITLE := Rect2(SIDE_X, 74, SIDE_W, 92)
 const TITLE_PX := 40
 const TITLE_MIN_PX := 24
-const KIND_Y := 176.0  # rodzaj i waluta, niżej poziom
+const KIND_Y := 176.0  # rodzaj, niżej poziom
 const KIND_H := 36.0
 const KIND_PX := 25
 const DESC := Rect2(36, 274, 474, 98)
@@ -36,7 +36,6 @@ const VAL_PX := 24
 const VAL_MIN_PX := 16
 const SOCKETS_Y := 560.0
 const DISMANTLE_Y := 922.0
-const ICON := Vector2(28, 32)
 const ICON_CELL := Vector2(24, 28)
 const ART_LIT := 1.4  # ciemne żelazo na ciemnym zdjęciu – odbitka jaśniejsza niż bryła w Piwnicy
 const ART_K := 4.0 / 3.0  # siatka Maszyny ×3 → ×4
@@ -89,9 +88,7 @@ func setup(p_def: MachineDef, no: int, inst: Dictionary, act: Dictionary = {}) -
 ## Nowy wpis tej samej sztuki: parametry, gniazda i rozbiórka, gdy coś się zmieniło.
 func update(inst: Dictionary, act: Dictionary) -> void:
 	_inst = inst
-	var sig := str([inst.get("cycles", 0), inst.get("last_loot", {}), inst.get("p_survive", 0.0)])
-	if def.is_trap():
-		sig = str(_cells())
+	var sig := str(_cells())
 	if sig != _table_sig:
 		_table_sig = sig
 		_fill_table()
@@ -125,7 +122,7 @@ func _fill_head(no: int) -> void:
 		_sheet.add_child(l)
 
 
-## Maszyna na zdjęciu: taśma pracy z ofiarą (pokazuje, jak działa).
+## Maszyna na zdjęciu: taśma pracy (pokazuje, jak działa).
 func _fill_photo() -> void:
 	var at := Vector2(PHOTO.get_center().x, FLOOR_Y)
 	var disc := LevelPaper.art(TabBackdrop.soft_disc(), Rect2(at - Vector2(80, 12), Vector2(160, 24)))
@@ -160,8 +157,6 @@ func _fill_text() -> void:
 	row.draw.connect(_draw_kind.bind(row))
 	_sheet.add_child(row)
 	var text := TextFmt.desc(def.desc_key, def.desc_args, def)
-	if def.rule_key != "":
-		text += " " + TextFmt.text(def, "rule_key")
 	var l := LevelPaper.body(text, Pal.SCAB_DEEP, DESC)
 	l.name = "Desc"
 	fit(l, text, DESC_PX, DESC_MIN_PX, false)
@@ -169,126 +164,21 @@ func _fill_text() -> void:
 	_sheet.add_child(l)
 
 
-## `WYROK → [krew] KREW`, pod spodem poziom Maszyny. Strzałki nie ma w kroju maszyny – jest rysowana.
+## Rodzina, pod spodem poziom Maszyny (rola jest w parametrach).
 func _draw_kind(ci: Control) -> void:
 	var f := DocFont.BOLD
 	var y := roundf((KIND_H + f.get_ascent(KIND_PX) - f.get_descent(KIND_PX)) * 0.5)
-	var fam := tr("UI_FAMILY_%s" % String(def.family).to_upper())
-	ci.draw_string(f, Vector2(0, y), fam, HORIZONTAL_ALIGNMENT_LEFT, -1, KIND_PX, Pal.BLOOD)
-	if def.is_trap():  # niczym nie płaci – sam rodzaj; rola jest w parametrach
-		_draw_tier(ci, y + KIND_H)
-		return
-	var x := _text_w(fam, KIND_PX) + 12.0
-	var cy := y - roundf(KIND_PX * 0.34)
-	ci.draw_rect(Rect2(x, cy - 1.5, 20, 3), Pal.BLOOD)
-	ci.draw_colored_polygon(PackedVector2Array([Vector2(x + 17, cy - 7), Vector2(x + 28, cy), Vector2(x + 17, cy + 7)]),
-		Pal.BLOOD)
-	x += 40.0
-	var both := _currencies()
-	for cur: Array in both:
-		var r := Rect2(x, KIND_H * 0.5 - ICON.y * 0.5, ICON.x, ICON.y)
-		ci.draw_texture_rect(UiAssets.texture(cur[0]), _fit_rect(UiAssets.texture(cur[0]), r), false)
-		if both.size() > 1:  # Próba płaci jednym albo drugim – same ikony
-			x += ICON.x + 10.0
-			continue
-		var word := tr(cur[1])
-		ci.draw_string(f, Vector2(x + ICON.x + 6, y), word, HORIZONTAL_ALIGNMENT_LEFT, -1, KIND_PX, Pal.INK)
-		x += ICON.x + 20.0 + _text_w(word, KIND_PX)
-	_draw_tier(ci, y + KIND_H)
-
-
-func _draw_tier(ci: Control, y: float) -> void:
-	var tier := tr("UI_SCHEM_TIER_FMT").format({"t": tr("UI_TIER_%d" % def.tier)})
-	ci.draw_string(DocFont.BOLD, Vector2(0, y), tier, HORIZONTAL_ALIGNMENT_LEFT, -1, KIND_PX, Pal.SCAB_DEEP)
-
-
-## Czym płaci rodzaj: [ikona, nazwa, waluta].
-func _currencies() -> Array:
-	var blood := [CurrencySkin.icon(&"icon_blood"), CurrencySkin.NAME_KEY, "blood"]
-	var souls := [&"icon_soul", "HUD_SOULS", "souls"]
-	match def.family:
-		&"verdict":
-			return [blood]
-		&"penance":
-			return [souls]
-	return [blood, souls]
+	ci.draw_string(f, Vector2(0, y), tr("UI_FAMILY_%s" % String(def.family).to_upper()), HORIZONTAL_ALIGNMENT_LEFT, -1,
+		KIND_PX, Pal.BLOOD)
+	ci.draw_string(f, Vector2(0, y + KIND_H), tr("UI_SCHEM_TIER_FMT").format({"t": tr("UI_TIER_%d" % def.tier)}),
+		HORIZONTAL_ALIGNMENT_LEFT, -1, KIND_PX, Pal.SCAB_DEEP)
 
 
 # --- parametry -----------------------------------------------------------------------------------------------------
 
-## Pola [podpis, wartość, ikony przed wartością], po dwa w wierszu. Pułapka – tylko te, które ma (TrapInfo).
+## Pola [podpis, wartość, ikony przed wartością], po dwa w wierszu.
 func _cells() -> Array:
-	if def.is_trap():
-		return TrapInfo.rows(def, _inst)
-	var p := float(_inst.get("p_survive", float(def.trial_base_survive) / TextFmt.PCT))
-	var icons: Array = _currencies().map(func(c: Array) -> StringName: return c[0])
-	return [
-		[tr("UI_MSHEET_CYCLE"), tr("UI_MSHEET_SECONDS_FMT").format({"s": TextFmt.fmt(def.work_time_s, "num")}), []],
-		[tr("UI_MSHEET_AT_ONCE"), at_once_text(def), []],
-		[tr("UI_MSHEET_SURVIVAL"), survival_text(def, p), []],
-		[tr("UI_MSHEET_LOOT"), loot_text(def), icons],
-		[tr("UI_MSHEET_CYCLES"), str(int(_inst.get("cycles", 0))), []],
-		_last_loot(),
-	]
-
-
-func _last_loot() -> Array:
-	var last: Dictionary = _inst.get("last_loot", {})
-	var icons: Array = []
-	var nums := PackedStringArray()
-	for c: Array in _currencies():
-		var n := int(last.get(c[2], 0))
-		if n > 0:
-			icons.append(c[0])
-			nums.append("+%d" % n)
-	return [tr("UI_MSHEET_LAST_LOOT"), " / ".join(nums) if not nums.is_empty() else tr("UI_MSHEET_NONE"), icons]
-
-
-## Ile ofiar naraz; Maszyna seryjna – ile czeka na komplet.
-static func at_once_text(d: MachineDef) -> String:
-	if d.series_size < 2:
-		return str(d.series_size)
-	return _t("UI_MSHEET_SERIES_FMT").format({"n": d.series_size,
-		"t": TextFmt.fmt(TextFmt.value("machines.series_wait_s"), "mmss")})
-
-
-## Szansa przeżycia: Wyrok i Pokuta są pewne, Próba w procentach (Cewka – kolejno dla każdej ofiary, Słój – z odbiciem).
-static func survival_text(d: MachineDef, p: float) -> String:
-	match d.family:
-		&"verdict":
-			return _t("UI_MSHEET_ALWAYS_DIE")
-		&"penance":
-			return _t("UI_MSHEET_ALWAYS_LIVE")
-	var pct := TextFmt.fmt(p, "pct") + "%"
-	match d.special_rule:
-		ResolveSystem.RULE_COIL:
-			var out: Array[String] = []
-			for i in d.series_size:
-				match ResolveSystem.coil_role(i, d.series_size):
-					ResolveSystem.ROLE_DIE:
-						out.append(_t("UI_MSHEET_ROLE_DIE"))
-					ResolveSystem.ROLE_LIVE:
-						out.append(_t("UI_MSHEET_ROLE_LIVE"))
-					_:
-						out.append(pct)
-			return " / ".join(out)
-		ResolveSystem.RULE_JAR:
-			return _t("UI_MSHEET_BACKFIRE_FMT").format({"p": pct,
-				"b": TextFmt.fmt(TextFmt.value("resolve.jar_backfire_pct"), "int")})
-	return pct
-
-
-## Mnożnik łupu za ofiarę i stała premia Maszyny.
-static func loot_text(d: MachineDef) -> String:
-	var src := "@loot_mult*resolve.trial_mult" if d.family == &"trial" else "@loot_mult"
-	var out := TextFmt.fmt(TextFmt.value(src, d), "mult")
-	if d.loot_bonus_pct > 0.0:
-		out += "  +%s%%" % TextFmt.fmt(d.loot_bonus_pct, "pct")
-	return out
-
-
-static func _t(key: String) -> String:
-	return TranslationServer.translate(key)
+	return TrapInfo.rows(def, _inst)
 
 
 func _fill_table() -> void:

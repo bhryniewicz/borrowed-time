@@ -6,6 +6,7 @@ extends GutTest
 func before_each() -> void:
 	Save.enabled = false
 	Settings.reduce_motion = false
+	Meta.reset()  # inne pliki testów zostawiają poznane Maszyny (`Meta.machines_known`)
 	GameAPI.start_life({"seed": 3})
 
 

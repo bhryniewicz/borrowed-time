@@ -85,7 +85,7 @@ var _caption: ReelBonusPrizeCaption
 var _stay := 0.0  # o ile dłużej gra postój ostatniej klatki przed `out`
 var _flash: Node2D  # sylwetka taśmy na lądowaniu
 var _ink: Node2D  # Maszyna tuszem na arkuszu
-var _ink_mat: ShaderMaterial
+var _ink_mat := ShaderMaterial.new()
 var _ink_id := &""
 var _shake_host: Control
 var _shake_base := Vector2.ZERO
@@ -104,6 +104,8 @@ var _px := SKETCH_PANEL_X
 
 func _init() -> void:
 	name = "ReelBonusPrize"
+	_ink_mat.shader = INK_SHADER
+	_ink_mat.set_shader_parameter(&"cells", INK_H / 4.0)
 
 
 func _ready() -> void:
@@ -124,9 +126,6 @@ func _attach() -> void:
 		host.move_child(_fly, panel.get_index() + 1)
 		_shake_host = host
 	_big.attach(_light_l, _big_l)
-	_ink_mat = ShaderMaterial.new()
-	_ink_mat.shader = INK_SHADER
-	_ink_mat.set_shader_parameter(&"cells", INK_H / 4.0)
 	_ink = _node("SchematicInk", _ink_mat, _draw_ink)
 	var sil := ShaderMaterial.new()
 	sil.shader = SIL_SHADER
@@ -278,9 +277,8 @@ func _setup_light() -> void:
 	for id: Variant in _p["ids"]:  # rysunek mówi, KTÓRY schemat zdobyto
 		if _ink_id == &"" and UiAssets.has_file(StringName(INK_ID % str(id))):
 			_ink_id = StringName(INK_ID % str(id))
-			var fine := _ink_fine()  # kreska 1 px z karty schematu – bez przeliczania na komórki, ostre piksele
-			_ink_mat.set_shader_parameter(&"cells", 0.0 if fine else INK_H / 4.0)
-			_ink.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if fine else CanvasItem.TEXTURE_FILTER_PARENT_NODE
+			# kreska 1 px z karty schematu – bez przeliczania na komórki, ostre piksele (filtr: _update_ink)
+			_ink_mat.set_shader_parameter(&"cells", 0.0 if _ink_fine() else INK_H / 4.0)
 
 
 ## Chwila pokazu `a` (s od jego startu; wołane co klatkę z ReelBonusDrum.advance).
@@ -520,6 +518,7 @@ func _update_ink() -> void:
 	_ink.visible = _ink_id != &"" and _sym == SCHEMATIC and (rm or (t >= INK_T.x and t < HOLD_TO_S + INK_OUT_S))
 	if not _ink.visible:
 		return
+	_ink.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if _ink_fine() else CanvasItem.TEXTURE_FILTER_PARENT_NODE
 	_ink_mat.set_shader_parameter(&"reveal", 1.0 if rm else BigEventFx.seg(t, INK_T.x, INK_T.y))
 	_ink.modulate.a = _fade() if rm else clampf(1.0 - (t - HOLD_TO_S) / INK_OUT_S, 0.0, 1.0)
 	_ink.queue_redraw()

@@ -205,9 +205,8 @@ func _fill_photo() -> void:
 func _photo_room() -> Texture2D:
 	if not photo_backdrop:
 		return UiAssets.texture(StringName("mbuild_permit_hall_%s" % def.family), Vector2i(PHOTO.size))
-	var own := StringName("machine_backdrop_%s" % def.id)
 	var cut := AtlasTexture.new()
-	cut.atlas = LevelPaper.scaled(own if UiAssets.has_file(own) else MachinePanel.FALLBACK_BG, BACKDROP_PX)
+	cut.atlas = LevelPaper.scaled(MachinePanel.backdrop_of(def.id), BACKDROP_PX)
 	cut.region = Rect2(BACKDROP_AT, PHOTO.size)
 	return cut
 

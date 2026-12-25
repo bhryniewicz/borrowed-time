@@ -12,10 +12,8 @@ extends Control
 const KIND := Vector2(248, 220)
 const CELL := Vector2(84, 100)
 const CELL_GAP := 2.0
-const ICON_SRC := Rect2(1, 1, 126, 126)  # siatka 42×42 ×3 w pliku 128 px
-const ICON_AT := Vector2(40, 28)
-const ICON_KIND := 168.0  # siatka 42×42 ×4
-const ICON_CELL := 84.0  # ×2
+const ICON_KIND := Rect2(40, 28, 168, 168)
+const ICON_CELL := Vector4(4, 12, 4, 10)  # odstępy ikony od brzegów gniazda: romby u góry, pas rodziny na dole
 const GEM := Rect2(38, 60, 32, 32)  # kryształ w rogu gniazda: x od prawej krawędzi; mały rysunek 32 px
 const STRIP := Rect2(20, 204, 208, 8)
 const PLATE := 34.0
@@ -96,11 +94,10 @@ func _draw_kind() -> void:
 		tint = Color.WHITE.lerp(Pal.VOID, 0.5)
 	elif state == &"locked":
 		tint = Color.WHITE.lerp(Pal.VOID, 0.35)
-	draw_texture_rect_region(UiAssets.texture(def.icon_id), Rect2(ICON_AT, Vector2(ICON_KIND, ICON_KIND)), ICON_SRC,
-		tint)
+	_draw_icon(ICON_KIND, tint)
 	if state == &"locked":
 		_tex(&"slot_kind_bars")
-	var fam: Color = Pal.FAMILY_FRAME.get(def.family, Pal.PANEL)
+	var fam: Color = _family_color()
 	draw_rect(STRIP, fam if state != &"locked" else fam.lerp(Pal.VOID, 0.7))
 	_draw_tier(Vector2(KIND.x * 0.5, 14), 6.0, state != &"locked")
 	if count > 0:
@@ -121,12 +118,24 @@ func _draw_cell() -> void:
 			_tex(&"slot_floor_empty")
 			return
 	_tex(StringName("slot_floor_%d" % cells))
-	var at := Vector2(roundf((size.x - ICON_CELL) * 0.5), 4)
-	draw_texture_rect_region(UiAssets.texture(def.icon_id), Rect2(at, Vector2(ICON_CELL, ICON_CELL)), ICON_SRC)
-	draw_rect(Rect2(10, 92, size.x - 20, 4), Pal.FAMILY_FRAME.get(def.family, Pal.PANEL))
+	_draw_icon(Rect2(ICON_CELL.x, ICON_CELL.y, size.x - ICON_CELL.x - ICON_CELL.z, size.y - ICON_CELL.y - ICON_CELL.w))
+	draw_rect(Rect2(10, 92, size.x - 20, 4), _family_color())
 	_draw_tier(Vector2(size.x * 0.5, 6), 4.0, true)
 	if _gem != null:
 		draw_rect(_gem.get_rect().grow(2), Pal.VOID)
+
+
+## Barwa rodziny pułapki – ta sama, co światło jej kamienia.
+func _family_color() -> Color:
+	return (MachineFamilyStones.LIGHT.get(def.family, {}) as Dictionary).get("main", Pal.PANEL)
+
+
+## Ikona Maszyny: sam rysunek (bez pustego marginesu pliku) na środku pola, w największej całej skali, jaka się mieści.
+func _draw_icon(box: Rect2, tint := Color.WHITE) -> void:
+	var tex := UiAssets.texture(def.icon_id)
+	var src := CellarArt.bbox(tex, String(def.icon_id))
+	var k := maxf(1.0, floorf(minf(box.size.x / src.size.x, box.size.y / src.size.y)))
+	draw_texture_rect_region(tex, Rect2((box.get_center() - src.size * k * 0.5).round(), src.size * k), src, tint)
 
 
 ## Poziom Maszyny: 1–3 romby.

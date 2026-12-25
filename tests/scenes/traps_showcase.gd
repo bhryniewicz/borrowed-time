@@ -1,15 +1,20 @@
-# Pokaz Maszyn v6 dla autora (19.11.2026): wszystkie 12 Maszyn na posadzce, przy każdej pomocnik (Kat przy Wyroku,
-# Spowiednik przy Pokucie, na zmianę przy Próbie), Zsyp dosypuje ofiary bez przerwy – Maszyny cały czas pracują
-# (taśma `work` z ofiarą), pomocnicy chodzą po ofiary. Piasek, Krew i Dusze dosypywane, żeby życie się nie skończyło.
+# Pokaz pułapek dla autora (19.11.2026, pułapki od 25.12.2026): wszystkie 16 na posadzce w walce – fale ruszają same,
+# piasek i waluty dosypywane, a Maszyny odnawiane, żeby życie się nie skończyło. Miejsc jest 15, więc co SWAP_S
+# najdłużej stojąca pułapka ustępuje tej, która czeka.
 # Użycie: godot --path . res://tests/scenes/traps_showcase.tscn
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
-const DEFS := [&"key_chest", &"sand_cage", &"acid_vat", &"blood_jar", &"breath_chamber", &"clock_collar",
-	&"iron_maiden", &"needle_chair", &"cage_of_shame", &"coil_of_fate", &"great_wheel", &"glass_walk"]
+const DEFS: Array[StringName] = [&"exorcism_bell", &"horn_crusher", &"relic_mill", &"salt_pump",
+	&"fear_condenser", &"penance_clock", &"sacred_light", &"sigil_projector",
+	&"ecto_still", &"mist_compressor", &"resonance_cage", &"soul_separator",
+	&"cleansing_furnace", &"curse_splitter", &"seal_generator", &"sin_archive"]
 const REFILL_S := 1.0
+const SWAP_S := 12.0
 
 var _t := 0.0
+var _swap_t := 0.0
+var _waiting: Array[StringName] = []
 var _ready_run := false
 
 
@@ -25,18 +30,11 @@ func _setup() -> void:
 	Run.slots_total = 99
 	Run.blood = 999
 	Run.souls = 999
+	for m in Run.machines.instances.duplicate():
+		Run.machines.dismantle(m.id, &"debug")
 	for d: StringName in DEFS:
-		Run.machines.build(d, true)
-	var trial := 0
-	for m: Dictionary in Run.snapshot()["machines"]:
-		var fam := str(m.get("family", ""))
-		var cls := &"executioner"
-		if fam == "penance" or (fam == "trial" and trial % 2 == 1):
-			cls = &"confessor"
-		if fam == "trial":
-			trial += 1
-		var h := Run.helpers.add(cls, &"showcase")
-		GameAPI.decide({"id": "helper_assign", "params": {"helper": h.id, "machine": int(m["id"])}})
+		if Run.machines.build(d, true) == null:
+			_waiting.append(d)
 	_ready_run = true
 
 
@@ -44,6 +42,7 @@ func _process(delta: float) -> void:
 	if not _ready_run or not Run.is_alive:
 		return
 	_t += delta
+	_swap_t += delta
 	if _t < REFILL_S:
 		return
 	_t = 0.0
@@ -51,5 +50,16 @@ func _process(delta: float) -> void:
 	Run.souls = 999
 	if Hourglass.sand_s() < 600.0:
 		Hourglass.add_sand(DB.balance.s_to_ticks(600.0), &"showcase")
-	if Run.chute.free_rings() > 0:
-		Run.chute.spawn_batch(Run.chute.free_rings(), false)
+	Run.phase.health.repair_all()
+	if _swap_t >= SWAP_S and not _waiting.is_empty():
+		_swap_t = 0.0
+		var old: MachineSystem.MachineInst = Run.machines.instances[0]
+		_waiting.append(old.def_id)
+		Run.machines.dismantle(old.id, &"debug")
+		Run.machines.build(_waiting.pop_front(), true)
+	for id: StringName in [PhaseSystem.ACTION_START_WAVE, PhaseSystem.ACTION_START_HORDE]:
+		GameAPI.decide({"id": id})
+	if Run.phase.phase == PhaseSystem.REWARD:
+		GameAPI.decide({"id": PhaseReward.ACTION_PICK, "params": {"id": String(Run.phase.reward.choices[0])}})
+	elif Run.phase.phase == PhaseSystem.OFFER:
+		GameAPI.decide({"id": PhaseSystem.ACTION_STAY})

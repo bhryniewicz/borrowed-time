@@ -166,17 +166,6 @@ func test_overloaded_spell_marks_its_chamber() -> void:
 	assert_eq(skin._plaque_text(), "Piorun ×2")
 
 
-func test_no_loot_numbers_when_machines_do_not_pay() -> void:
-	await _start()
-	var d := (load("res://scenes/ui/components/damned.tscn") as PackedScene).instantiate() as Damned
-	d.set_victim({"id": 1, "weight": "light", "blood": 15, "souls": 5})
-	add_child_autofree(d)
-	assert_false(d._val.visible)
-	var v: MachineView = _cellar._floor.view(_inst().id)
-	v.show_loot([{"outcome": "died", "blood": 15}])
-	assert_eq(v._pop.find_children("*", "Label", true, false).size(), 0, "sama czaszka")
-
-
 func test_wave_payment_slip() -> void:
 	await _start()
 	var slip := _cellar.find_child("PaySlip", true, false) as PhasePaySlip

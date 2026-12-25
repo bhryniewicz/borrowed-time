@@ -1,11 +1,10 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/cellar.gd" id="1_cellar"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/j4/side_panel_j4.tscn" id="4_panel"]
 [ext_resource type="PackedScene" path="res://scenes/cellar/floor.tscn" id="8_floor"]
 [ext_resource type="PackedScene" path="res://scenes/cellar/wall.tscn" id="9_wall"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/field_frame_j4.tscn" id="10_frame"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/wave_badge_j4.tscn" id="13_wave"]
 
 [node name="Cellar" type="Control"]
 layout_mode = 3
@@ -79,16 +78,6 @@ unique_name_in_owner = true
 layout_mode = 0
 
 [node name="Wall" parent="PlayField/FieldClip/World" instance=ExtResource("9_wall")]
-unique_name_in_owner = true
-layout_mode = 0
-
-[node name="Walkers" type="Control" parent="PlayField/FieldClip/World"]
-unique_name_in_owner = true
-layout_mode = 3
-anchors_preset = 0
-mouse_filter = 2
-
-[node name="WaveBadge" parent="PlayField" instance=ExtResource("13_wave")]
 unique_name_in_owner = true
 layout_mode = 0
 

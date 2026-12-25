@@ -316,6 +316,19 @@ func test_spell_damage_shows_at_once_with_reduced_motion() -> void:
 	assert_string_contains(_hud.boss.name_text(), "%d / " % Run.phase.boss_hp)
 
 
+## Deszcz monet (premia za zabicia): bez odliczania – mnożnik, dopóki premia działa.
+func test_kill_bounty_chip_shows_the_multiplier() -> void:
+	await _start()
+	assert_true(FLOW.until(PhaseSystem.HORDE))
+	assert_true(Run.battle.bounty.start({"currency": "blood", "base": 5, "value": 2}, &"spell:blood_rain"))
+	_sync()
+	assert_true(_hud.spells.visible)
+	assert_eq(_hud.spells.labels(), {"blood_rain": "×2"})
+	Run.battle.bounty.stop()
+	_sync()
+	assert_false(_hud.spells.visible)
+
+
 func test_running_spells_and_the_bar_without_a_limit() -> void:
 	await _start()
 	assert_true(FLOW.until(PhaseSystem.HORDE))

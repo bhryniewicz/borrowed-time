@@ -3,7 +3,8 @@
 # Film (ok. 25 s): godot --path . res://tests/scenes/phase_fight_probe.tscn --write-movie X.avi --fixed-fps 60
 #   fala ze stworami bijącymi Maszyny → zapłata → horda → stawka III → przeładowany Piorun → Maszyna pada → przerwa
 #   z naprawą. Opcje: [--floor=<n>] (domyślnie 2), [--lang=pl|en], [--rm].
-# Kadry: --shot=stakes [--stake=1|2|3] | health | repair [--scrap=<n>] | cast | chamber | pay | boss | report
+# Kadry: --shot=bounty (Deszcz monet: komora, płytka ×N i „+N” nad zabitym; „ZNAK zabicie <klatka>”)
+#   | stakes [--stake=1|2|3] | health | repair [--scrap=<n>] | cast | chamber | pay | boss | report
 # --petla: kręci się cała pętla (fala → 2 obite pułapki → zapłata → przerwa → fala → horda → zapłata po hordzie),
 #   wypisuje „ZNAK <co> <klatka>”.
 #   --petla --alarm: po przerwie zostaje 28 s piętra (czerwony, tykający licznik) i koniec.
@@ -94,6 +95,15 @@ func _shot(what: String) -> void:
 		"report":
 			await _wait(0.4)
 			_hurt([0.0, 0.0, 0.0, 0.0, 0.0])
+		"bounty":
+			await _wait(3.2)
+			Run.battle._cast("blood_rain", 1)
+			for w: StringName in [&"light", &"medium", &"light", &"heavy"]:
+				Run.chute.summon(w, 1.0, &"probe")
+			await _wait(1.0)
+			EventBus.enemy_killed.connect(func(p: Dictionary) -> void:
+				if int(p.get("bounty", 0)) > 0:
+					_mark("zabicie"))
 		"stakes", "cast", "chamber":
 			await _wait(3.2)
 			GameAPI.decide({"id": BattleReelSystem.ACTION_STAKE, "params": {"level": int(_arg["stake"])}})

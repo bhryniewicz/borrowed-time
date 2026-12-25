@@ -1,6 +1,6 @@
 # BattleSkin – skóra bojowa prawego panelu: „ołtarz egzorcysty” z kręgiem run (24.12.2026, makieta w2 autora; pierwsza
 # wersja – grafika do podmiany przez wpisy `panel_battle_*` w data/assets.json, art/v3/three/battle_machine_w2/).
-# Tylko pętla piętra (`phase.enabled`): w trybie walki (BattleReelSystem.active) przykrywa ramę v6 ołtarzem, po walce
+# W trybie walki (BattleReelSystem.active) przykrywa ramę v6 ołtarzem, po walce
 # znika. Tekstury i węzły powstają dopiero przy pierwszej walce. Nic nie liczy i niczego nie wstrzymuje.
 # * PRZEMIANA (ENTER_S): z okna bębnów rusza krąg światła i odsłania ramę, kamienie kolumn odwracają się na symbole
 #   zaklęć (podmienia je BattleReelView), spod posadzki wjeżdża ołtarz z wnękami i zasłania zakładki, zapalają się
@@ -103,6 +103,7 @@ var _peak := 0  # największa liczba nieobsłużonych w tej walce
 var _wait: Array[String] = []  # zaklęcia czekające na bębny i zbieranie
 var _lit := {}  # id → s od rozbłysku
 var _left := {}  # id → pozostały czas
+var _mult := {}  # id → mnożnik trwającej premii za zabicia (Deszcz monet: do końca fali, bez czasu)
 var _data := {}  # snapshot automatu bitewnego
 var _have := {}  # id → pokazywany stan komory
 var _need := {}
@@ -191,7 +192,7 @@ func runes() -> Vector2i:
 
 ## Wnęka świeci (rozbłysk albo trwające zaklęcie).
 func niche_lit(id: String) -> bool:
-	return _lit.has(id) or float(_left.get(id, 0.0)) > 0.0
+	return _lit.has(id) or _mult.has(id) or float(_left.get(id, 0.0)) > 0.0
 
 
 # --- stan ------------------------------------------------------------------------------------------------------
@@ -239,6 +240,7 @@ func _sync() -> void:
 	elif _state == State.ON and not grid.busy():  # po walce: krąg odczyniony, zaklęcia zdjęte
 		_purge_goal = _rune_count() if Run.is_alive else _purge_goal
 		_left.clear()
+		_mult.clear()
 	if live and _state == State.OFF and _free() and (_swap == null or not grid.busy()):
 		_begin(true)
 	elif not live and (_state == State.ON or _state == State.ENTER and _swap == null) and not grid.busy() \
@@ -273,7 +275,7 @@ func _step_swap() -> void:
 	if morphing():
 		_set_look(_t >= ReelModeSwap.SWAP_AT if _state == State.ENTER else _t < ReelModeSwap.SWAP_AT)
 		panel.lever().busy = true
-	_swap.pose(_t if morphing() else -1.0, _look, SHOW_MODE_BADGE and Run.is_alive and PhaseSystem.enabled() and _free())
+	_swap.pose(_t if morphing() else -1.0, _look, SHOW_MODE_BADGE and Run.is_alive and _free())
 
 
 func _set_look(on: bool) -> void:
@@ -319,6 +321,7 @@ func _snap(on: bool) -> void:
 		_wait.clear()
 		_lit.clear()
 		_left.clear()
+		_mult.clear()
 		_spun = false
 		_end_gain()
 	if not _built:
@@ -399,10 +402,17 @@ func _on_cast(p: Dictionary) -> void:
 
 
 func _read_spells() -> void:
+	var bounty: Dictionary = _data.get("bounty", {})
+	var paying := PhaseSpellRow.bounty_spell(bounty)
 	for s in _spells:
 		var id: String = s["id"]
-		if not id in _wait:
-			_left[id] = BattleReelSystem.spell_left_s(id)
+		if id in _wait:
+			continue
+		_left[id] = BattleReelSystem.spell_left_s(id)
+		if id == paying:
+			_mult[id] = float(bounty["mult"])
+		else:
+			_mult.erase(id)
 
 
 ## Zbieranie symboli do komór (`lines` – dawna zasada trafionych linii).
@@ -736,6 +746,8 @@ func _draw_niches() -> void:
 		var n := gain_shown(id)
 		if n > 0:
 			_say(_niches, "+%d" % n, Vector2(at.x, dy + GAIN_DY))
+		elif _mult.has(id):
+			_say(_niches, PhaseSpellRow.mult_text(_mult[id]), Vector2(at.x, dy + GAIN_DY))
 
 
 ## Przeładowana komora: czerwona ramka przez cały rozbłysk i promienie strzelające z ikony.

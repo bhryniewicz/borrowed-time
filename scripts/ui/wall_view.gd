@@ -4,26 +4,19 @@
 # Dane: snapshot `chute`.
 # Piwnica v4 (Z05, D222): pas ściany = górne 184 wiersze tła v4 (`cellar_wall_v4`, w świecie od FloorView.bg_origin),
 # nad Zsypem jedyne światło (`cellar_chute_light`, mieszanie addytywne – placeholder do ilustracji v3). Rynny nie ma
-# (Z07, D204) – bez nóg w Zsypie i `CHUTE FULL`; timer fali i licznik `−N` rysuje J4WaveBadge nad Zsypem
-# (`chute_center_global`).
-# M7: klik Zsypu → ChuteTip (fala, Tłum). Z08 (D220): puste mocowania bez cen `RING n` –
+# (Z07, D204) – bez nóg w Zsypie i `CHUTE FULL`.
+# M7: klik Zsypu → ChuteTip (Tłum). Z08 (D220): puste mocowania bez cen `RING n` –
 # kucie pierścieni tylko w Ladzie; `ring_forged {index}` → nowy pierścień wbija się w ścianę z iskrami (RingForgeFx).
-# M8: kolejka przyzwań z kart (`chute.summons`) – plakietka `SUMMONED · HARDENED ×n` (krawędź `alarm`) pod paskiem
-# fali; przyzwana ofiara (`summoned`) ma plakietkę wartości z krawędzią `alarm` (Damned).
+# M8: kolejka przyzwań z kart (`chute.summons`) – plakietka `SUMMONED · HARDENED ×n` (krawędź `alarm`).
 class_name WallView
 extends Control
-
-signal victim_pressed(victim_id: int)
-signal victim_released(victim_id: int, global_pos: Vector2)
-signal chute_pressed
 
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
 const SCALE := 3
 const WALL_POS := Vector2(60, 60)
 const CHUTE_POS := Vector2(92, 96)  # ZX makiety D
-const WAVE_POS := Vector2(70, 66)  # .cl-wave left:ZX-22, top:66
-const WAVE_W := 200
-const WAVE_BAR_H := 12  # 8 + krawędź 2×2
+const TIP_Y := 66.0  # ChuteTip obok Zsypu
+const SUMMON_POS := Vector2(70, 70)  # plakietka przyzwań nad Zsypem
 ## x środków miejsc na pierścienie (RINGX + LOCKX makiety D; dwa dalsze mocowania co 140 – ceny Tłumu D28)
 const RING_X: Array[int] = [330, 470, 610, 750, 890, 1030, 1170, 1310]
 const RING_Y := 120  # wiersz 20 grafiki ściany ×3 + 60
@@ -45,19 +38,11 @@ const SHOW_FREE := false
 var _wall: TextureRect
 var _chute: TextureRect
 var _light: TextureRect
-var _wave: PanelContainer
-var _wave_label: Label
-var _wave_time: Label
-var _wave_bar: Meter
 var _summon: PanelContainer  # M8
 var _summon_l: Label
 var _rings: Array[TextureRect] = []
 var _free: Array[Label] = []
 var _victims: Dictionary = {}  # victim id → Damned
-var _falling_t := 0.0
-var _falling_n := 0
-var _selected := -1
-var _eligible: Dictionary = {}  # Z12: victim id → true (cele zaznaczonej Maszyny)
 var _ring_count := -1
 var _tip: ChuteTip = null
 var _crowd_t := 0.0
@@ -84,9 +69,7 @@ func _ready() -> void:
 	_light.material = add
 	_light.position = (_chute.position + Vector2(_chute.size.x * 0.5 - _light.size.x * 0.5, -40)).round()
 	add_child(_light)
-	_build_wave()
-	_boss.pressed.connect(func(id: int) -> void: victim_pressed.emit(id))
-	_boss.released.connect(func(id: int, gp: Vector2) -> void: victim_released.emit(id, gp))
+	_build_summon()
 	var ground := get_node_or_null(^"../Floor") as FloorView
 	if ground == null:
 		add_child(_boss)
@@ -95,41 +78,19 @@ func _ready() -> void:
 		ground.move_child(_wall, ground.decal_layer().get_index())
 		ground.add_child(_boss)
 		ground.move_child(_boss, ground.decal_layer().get_index() + 1)
-	EventBus.wave_fell.connect(_on_wave_fell)
 	EventBus.ring_forged.connect(func(p: Dictionary) -> void: _forged = int(p.get("index", -1)))
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: _reset())
 	_apply_art()
 
 
-func _build_wave() -> void:
-	_wave = UiBits.panel(&"PanelWave")
-	_wave.position = WAVE_POS
-	_wave.visible = false  # v3 J4: NEXT WAVE w rogu pola – J4WaveBadge (cellar.tscn); tu tylko miejsce pod przyzwania
-	_wave.custom_minimum_size = Vector2(WAVE_W, 0)
-	var col := UiBits.vbox(4)
-	var row := HBoxContainer.new()
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_wave_label = UiBits.label("")
-	_wave_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_wave_time = UiBits.label("", &"LabelMuted")
-	row.add_child(_wave_label)
-	row.add_child(_wave_time)
-	col.add_child(row)
-	_wave_bar = Meter.new()
-	_wave_bar.kind = &"wave"
-	_wave_bar.max_value = 1.0
-	_wave_bar.step = 0.0
-	_wave_bar.custom_minimum_size = Vector2(0, WAVE_BAR_H)
-	_wave_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	col.add_child(_wave_bar)
-	_wave.add_child(col)
-	add_child(_wave)
+func _build_summon() -> void:
 	_summon = SchemBits.box(Pal.VOID_2, 3, Vector4(8, 2, 8, 2), Pal.ALARM)
 	_summon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_summon_l = UiBits.label("", &"LabelLabel", Pal.BONE)
 	_summon_l.uppercase = true
 	_summon.add_child(_summon_l)
 	_summon.visible = false
+	_summon.position = SUMMON_POS
 	add_child(_summon)
 
 
@@ -137,7 +98,6 @@ func _reset() -> void:
 	for id: int in _victims:
 		(_victims[id] as Node).queue_free()
 	_victims.clear()
-	_falling_t = 0.0
 
 
 ## Kto z pierścieni bije Maszynę: id ofiary → x środka Maszyny (globalnie); reszta stoi spokojnie (pętla piętra).
@@ -150,7 +110,7 @@ func set_attackers(at: Dictionary) -> void:
 		_boss.attack_to = 1.0 if float(at[_boss.last_id]) >= _boss.global_position.x else -1.0
 
 
-## Co klatkę z Piwnicy: snapshot `chute` (pierścienie, rynna, licznik fali).
+## Co klatkę z Piwnicy: snapshot `chute` (pierścienie, przyzwania).
 func sync(chute: Dictionary, delta: float) -> void:
 	var rings: Array = chute.get("rings", [])
 	if rings.size() != _ring_count:
@@ -165,14 +125,11 @@ func sync(chute: Dictionary, delta: float) -> void:
 		seen[vid] = true
 		if (v as Dictionary).has("boss"):
 			_boss.on_ring(v)
-			_boss.selected = vid == _selected or _eligible.has(vid)
 			continue
 		var d: Damned = _victims.get(vid, null)
 		if d == null:
 			d = DAMNED.instantiate() as Damned
 			d.set_victim(v)
-			d.pressed.connect(func(id: int) -> void: victim_pressed.emit(id))
-			d.released.connect(func(id: int, gp: Vector2) -> void: victim_released.emit(id, gp))
 			add_child(d)
 			d.position = Vector2(RING_X[i], VICTIM_FEET_Y)
 			d.play_fall(_chute_mouth())  # ofiary v4: spadek tweenem z otworu Zsypu
@@ -180,36 +137,18 @@ func sync(chute: Dictionary, delta: float) -> void:
 		else:
 			d.set_victim(v)
 		d.position = Vector2(RING_X[i], VICTIM_FEET_Y)
-		d.selected = vid == _selected or _eligible.has(vid)
 	if _boss.victim_id >= 0 and not seen.has(_boss.victim_id):
 		_boss.release_ring()  # wszedł do Maszyny – figura stoi dalej
 	for vid: int in _victims.keys():
 		if not seen.has(vid):
 			(_victims[vid] as Node).queue_free()
 			_victims.erase(vid)
-	_sync_wave(chute, delta)
+	_sync_summons(chute.get("summons", []))
 	_crowd_t -= delta
-	if _crowd_t <= 0.0:  # tooltip Zsypu – odświeżanie co 1/4 s
+	if _crowd_t <= 0.0:  # dymek Zsypu – odświeżanie co 1/4 s
 		_crowd_t = 0.25
 		if _tip != null and _tip.visible:
-			_tip.refresh()  # MARKED n% rośnie z pity, Sito/fala po zakupach
-
-
-func _sync_wave(chute: Dictionary, delta: float) -> void:
-	_sync_summons(chute.get("summons", []))
-	var interval := float(chute.get("wave_interval_s", 0.0))
-	var left := float(chute.get("wave_left_s", 0.0))
-	if _falling_t > 0.0:
-		_falling_t -= delta
-		_wave_label.text = tr("UI_FALLING")
-		_wave_time.text = "+%d" % _falling_n
-		_wave_bar.value = 1.0
-		return
-	_wave_label.text = tr("UI_NEXT_WAVE")
-	_wave_time.text = Hourglass.format_seconds(ceili(left))
-	_wave_bar.value = 1.0 - left / interval if interval > 0.0 else 0.0
-	_chute.tooltip_text = tr("UI_CHUTE_TIP").format({"n": int(chute.get("wave_size", 0)),
-		"t": Hourglass.format_seconds(roundi(interval))})
+			_tip.refresh()
 
 
 ## M8: następne ofiary z kart (Wezwij Ciężkiego…) – ciężar pierwszej w kolejce i liczba (`chute.summons`).
@@ -224,7 +163,6 @@ func _sync_summons(summons: Array) -> void:
 	if _summon_l.text != t:
 		_summon_l.text = t
 		_summon.reset_size()
-	_summon.position = Vector2(WAVE_POS.x, _wave.position.y + _wave.size.y + 4)
 
 
 func _build_rings(n: int) -> void:
@@ -265,53 +203,18 @@ func _build_rings(n: int) -> void:
 	_forged = -1
 
 
-func _on_wave_fell(p: Dictionary) -> void:
-	if bool(p.get("start", false)):
-		return
-	_falling_n = int(p.get("n", 0))
-	_falling_t = float(DB.balance.get_value("ui.falling_label_s", 1.0))  # Q-049
-
-
 func _apply_art() -> void:
 	UiAssets.set_sprite(_wall, &"cellar_wall_v4")
 	UiAssets.set_sprite(_chute, &"cellar_chute")
 
 
-## Środek górnej krawędzi Zsypu w układzie globalnym (timer fali i `−N` nad Zsypem – J4WaveBadge).
 ## Otwór Zsypu (stopy ofiary na starcie spadku) w układzie ściany.
 func _chute_mouth() -> Vector2:
 	return (_chute.position + _chute.size * Vector2(0.5, 0.75)).round()
 
 
-func chute_center_global() -> Vector2:
-	return _chute.get_global_transform() * Vector2(_chute.size.x * 0.5, 0.0)
-
-
 func _chute_pos() -> Vector2:
 	return V3_CHUTE_POS if UiAssets.is_art(&"cellar_chute") else CHUTE_POS
-
-
-## Zaznaczenie ofiary (stan UI, nie gry).
-func set_selected(victim_id: int) -> void:
-	_selected = victim_id
-	_eligible = {}
-	for vid: int in _victims:
-		(_victims[vid] as Damned).selected = vid == victim_id
-
-
-## Z12: ofiary, które można włożyć do zaznaczonej Maszyny – strzałka nad nimi (stan UI). Pusty słownik = żadna.
-func set_eligible(ids: Dictionary) -> void:
-	_eligible = ids
-	for vid: int in _victims:
-		(_victims[vid] as Damned).selected = vid == _selected or ids.has(vid)
-
-
-## Punkt stóp ofiary przy pierścieniu (start drogi do Maszyny) albo Vector2.INF.
-func victim_feet(victim_id: int) -> Vector2:
-	if victim_id >= 0 and victim_id == _boss.victim_id:
-		return _boss.position
-	var d: Damned = _victims.get(victim_id, null)
-	return d.position if d != null else Vector2.INF
 
 
 ## Obrys stwora przy pierścieniu (stopy = środek dolnej krawędzi) – kotwica efektów pułapek; pusty, gdy go nie ma.
@@ -325,18 +228,9 @@ func victim_box(victim_id: int) -> Rect2:
 	return Rect2(d.position - Vector2(h * 0.25, h), Vector2(h * 0.5, h))
 
 
-## Dane ofiary przy pierścieniu (dla drogi do Maszyny).
-func victim_data(victim_id: int) -> Dictionary:
-	if victim_id >= 0 and victim_id == _boss.victim_id:
-		return _boss.data
-	var d: Damned = _victims.get(victim_id, null)
-	return d.victim if d != null else {}
-
-
 func _on_chute_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and (e as InputEventMouseButton).pressed \
 			and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
-		chute_pressed.emit()
 		_toggle_tip()
 		accept_event()
 
@@ -346,7 +240,7 @@ func _toggle_tip() -> void:
 	if _tip == null:
 		_tip = ChuteTip.new()
 		_tip.z_index = 10
-		_tip.position = Vector2(_chute_pos().x + 180, WAVE_POS.y)
+		_tip.position = Vector2(_chute_pos().x + 180, TIP_Y)
 		add_child(_tip)
 		return
 	_tip.visible = not _tip.visible

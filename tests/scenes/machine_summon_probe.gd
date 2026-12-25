@@ -1,7 +1,7 @@
 # Sonda przywołania Maszyny (Grafik, 18.12.2026): prawdziwa gra (main.tscn), zakładka MASZYNY otwarta jak przyciskiem
 # panelu (PanelTabs.open), zakup Maszyny przyciskiem BUILD ekranu (GameAPI.decide build_machine) → zakładka się
-# zamyka, na ekranie głównym promień (MachineSummonFx): po kolei pułapki trzech rodzin
-# (mech, ecto, tesla) w normalnym tempie. `--colors`: te trzy wprost przez decide.
+# zamyka, na ekranie głównym promień (MachineSummonFx): po kolei pułapki czterech rodzin
+# w normalnym tempie. `--colors`: te cztery wprost przez decide.
 # Kadry sekwencji i szczytów zapisuje do `--shots=<katalog>` (seq_<i>.png, peak_<rodzina>.png).
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/machine_summon_probe.tscn --write-movie X.avi --fixed-fps 60 -- --lang=pl [--shots=<katalog>]
@@ -10,13 +10,13 @@ extends Node
 const MAIN := preload("res://scenes/main/main.tscn")
 ## chwile sekwencji (s czasu efektu) do arkusza
 const SEQ: Array[float] = [0.08, 0.2, 0.29, 0.34, 0.42, 0.6, 0.8, 1.0, 1.2, 1.45]
+const TRAPS: Array[StringName] = [&"salt_pump", &"resonance_cage", &"fear_condenser", &"seal_generator"]
 const PEAK_S := 0.6
 const SIGN_S := 1.32  # kadr znaku na posadzce (kolumna już nitką, Maszyna stoi, znak stygnie)
 
 var _shots := ""
 var _quick := false  # --quick: tylko pierwszy zakup (szybki podgląd)
-var _colors := false  # --colors: tylko kadry szczytu trzech rodzin (budowa wprost przez decide)
-var _variants := false  # --variants: znaki wagi A/B/C na tej samej Maszynie (kadry var_<znak>.png)
+var _colors := false  # --colors: tylko kadry szczytu czterech rodzin (budowa wprost przez decide)
 var _tabs: PanelTabs
 var _host: Control
 
@@ -30,8 +30,6 @@ func _ready() -> void:
 			_quick = true
 		elif a == "--colors":
 			_colors = true
-		elif a == "--variants":
-			_variants = true
 		elif a.begins_with("--lang="):
 			lang = a.get_slice("=", 1)
 	Save.enabled = false
@@ -53,30 +51,15 @@ func _run() -> void:
 	Run.scrap = 60
 	for i in 8:
 		GameAPI.decide({"id": "debug_add_sand"})
-	for m: StringName in [&"salt_pump", &"resonance_cage", &"fear_condenser"]:
+	Run.schematics.unlock_family(&"seal", &"debug")
+	for m: StringName in TRAPS:
 		Run.schematics.grant(m, &"debug")
 	var tl := find_children("*", "PanelTabs", true, false)
 	_tabs = tl[0] as PanelTabs
 	_host = find_child("SummonFx", true, false) as Control
 	await _wait(1.2)
-	if _variants:
-		var mid := _build(&"fear_condenser")
-		await _watch(mid, false, "")
-		var fv := find_child("Floor", true, false) as FloorView
-		for k: int in [MachineSummonFx.SIGN_SCALES, MachineSummonFx.SIGN_SCALES_B, MachineSummonFx.SIGN_SCALES_C]:
-			var fx := MachineSummonFx.new()
-			fx.sign_override = k
-			_host.add_child(fx)
-			fx.start(fv.view(mid), &"trial", get_viewport().get_visible_rect().position.y)
-			while is_instance_valid(fx) and fx.elapsed() < SIGN_S:
-				await get_tree().process_frame
-			_shot("var_%d" % k)
-			while is_instance_valid(fx):
-				await get_tree().process_frame
-		get_tree().quit()
-		return
 	if _colors:
-		for m: StringName in [&"salt_pump", &"resonance_cage", &"fear_condenser"]:
+		for m: StringName in TRAPS:
 			await _watch(_build(m), false, "peak_%s" % String((DB.machine(m) as MachineDef).family))
 			await _wait(0.4)
 		get_tree().quit()
@@ -87,8 +70,8 @@ func _run() -> void:
 	if _quick:
 		get_tree().quit()
 		return
-	# 2. dwie kolejne – w normalnym tempie, tą samą drogą (zakładka MASZYNY → BUILD)
-	for m: StringName in [&"resonance_cage", &"fear_condenser"]:
+	# 2. kolejne – w normalnym tempie, tą samą drogą (zakładka MASZYNY → BUILD)
+	for m: StringName in TRAPS.slice(1):
 		await _buy_in_tab(m, false)
 		await _wait(1.0)
 	get_tree().quit()

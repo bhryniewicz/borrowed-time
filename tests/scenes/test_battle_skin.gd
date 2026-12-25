@@ -119,3 +119,41 @@ func test_meters_fill_the_bars() -> void:
 	assert_between(had, 0.0, 1.0)
 	assert_almost_eq(_skin.fill_of("bolt"), 0.25, 0.001)
 	assert_eq(_skin.gain_shown("bolt"), 0)
+
+
+## Deszcz monet: komora świeci, dopóki działa premia za zabicia, i pokazuje mnożnik zamiast czasu.
+func test_kill_bounty_lights_its_chamber() -> void:
+	FLOW.start()
+	assert_true(FLOW.until(PhaseSystem.HORDE))
+	await wait_seconds(POLL)
+	assert_false(_skin.niche_lit("blood_rain"))
+	assert_true(Run.battle.bounty.start({"currency": "blood", "base": 5, "value": 3}, &"spell:blood_rain"))
+	await wait_seconds(POLL)
+	assert_true(_skin.niche_lit("blood_rain"))
+	assert_eq(PhaseSpellRow.mult_text(_skin._mult["blood_rain"]), "×3")
+	Run.battle.bounty.stop()
+	await wait_seconds(POLL)
+	assert_false(_skin.niche_lit("blood_rain"))
+
+
+## Zabity stwór płaci: nad nim wyskakuje „+N” z monetą; bez premii – nic.
+func test_kill_bounty_pops_over_the_creature() -> void:
+	FLOW.start({"phase.boss.mini_hp": 40})
+	(_panel.get_tree().root.find_child("PhaseHud", true, false) as PhaseHud).sign_view.clear()
+	assert_true(FLOW.until(PhaseSystem.HORDE))
+	await wait_seconds(POLL)
+	for i in 400:
+		if not Run.chute.waiting().is_empty():
+			break
+		GameAPI.advance(1)
+	await wait_seconds(POLL)
+	var v: Dictionary = (Run.snapshot()["chute"]["rings"] as Array).filter(func(r: Variant) -> bool: return r != null)[0]
+	EventBus.emit(&"enemy_killed", {"victim": int(v["id"]), "cause": "trap", "bounty": 0})
+	await wait_process_frames(2)
+	assert_eq(_panel.owner.find_children("BountyPop*", "", true, false).size(), 0)
+	EventBus.emit(&"enemy_killed", {"victim": int(v["id"]), "cause": "trap", "bounty": 7})
+	await wait_process_frames(2)
+	var pops := _panel.owner.find_children("BountyPop*", "", true, false)
+	assert_eq(pops.size(), 1)
+	var l := (pops[0] as Node).find_children("*", "Label", true, false)[0] as Label
+	assert_eq(l.text, "+7")

@@ -145,7 +145,7 @@ static func _feet(r: Rect2) -> Vector2:
 
 ## Co klatkę z Piwnicy (cały snapshot): stany stworów i Maszyn; poza walką – nic.
 func sync(snap: Dictionary) -> void:
-	_on = not snap.is_empty() and PhaseSystem.on() and Run.phase.is_fighting()
+	_on = not snap.is_empty() and Run.phase != null and Run.phase.is_fighting()
 	_victims = (snap.get("chute", {}) as Dictionary).get("rings", []).filter(
 		func(v: Variant) -> bool: return v != null) if _on else []
 	_machines = snap.get("machines", []) if _on else []

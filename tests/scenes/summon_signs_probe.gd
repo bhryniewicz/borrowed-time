@@ -1,17 +1,12 @@
 # Arkusz znaków przywołania Maszyny (Grafik, 18.12.2026): shader `summon_floor` dla każdego znaku – z góry (bez
 # perspektywy) i w rzucie posadzki na prawdziwym tle `cellar_floor_v4` (MachineSummonFx.FLOOR_*: horyzont, skrót głębi,
-# kreska przerywana na fugach). Kolumny: pentagram odwrócony (Wyrok), wieniec z krzyżem (Pokuta), waga A (wdrożona),
-# waga B, waga C (warianty Próby). Zapis PNG 1920×1080 do `--out=<plik>`.
+# kreska przerywana na fugach). Kolumny: rodziny pułapek (MachinesScreen.FAMS) w swoich barwach.
+# Zapis PNG 1920×1080 do `--out=<plik>`.
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/summon_signs_probe.tscn -- --out=<plik.png>
 extends Control
 
 const SHADER := preload("res://shaders/summon_floor.gdshader")
-const KINDS: Array = [
-	[MachineSummonFx.SIGN_PENTAGRAM, &"verdict"], [MachineSummonFx.SIGN_WREATH, &"penance"],
-	[MachineSummonFx.SIGN_SCALES, &"trial"], [MachineSummonFx.SIGN_SCALES_B, &"trial"],
-	[MachineSummonFx.SIGN_SCALES_C, &"trial"],
-]
 const TOP := 300.0
 const COL_W := 380.0
 const BG_AT := Vector2(500, 560)  # wycinek tła posadzki pod znakiem (px pliku)
@@ -28,10 +23,10 @@ func _ready() -> void:
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	var tex := UiAssets.texture(&"cellar_floor_v4")
-	for i in KINDS.size():
-		var c := MachineSummonFx.colors_for(KINDS[i][1])
+	for i in MachinesScreen.FAMS.size():
+		var c := MachineSummonFx.colors_for(MachinesScreen.FAMS[i])
 		var x := 4.0 + i * COL_W
-		_sign(Rect2(x + (COL_W - TOP) * 0.5, 90, TOP, TOP), KINDS[i][0], c, false, null, Vector2.ZERO)
+		_sign(Rect2(x + (COL_W - TOP) * 0.5, 90, TOP, TOP), int(c["sign"]), c, false, null, Vector2.ZERO)
 		# posadzka: wycinek tła, znak w rzucie
 		var clip := Control.new()
 		clip.clip_contents = true
@@ -49,7 +44,7 @@ func _ready() -> void:
 		var w := MachineSummonFx.FLOOR_R / (1.0 - k)
 		var base := Vector2((COL_W - 8.0) * 0.5, 140)
 		var r := Rect2(base + Vector2(-w, back), Vector2(2.0 * w, front - back))
-		_sign(r, KINDS[i][0], c, true, clip, -BG_AT, base)
+		_sign(r, int(c["sign"]), c, true, clip, -BG_AT, base)
 	_shot.call_deferred()
 
 

@@ -1,18 +1,14 @@
 # Piwnica 1920×1080 (M1: rama, tablica, prawy panel HUD, dymek demona, LAST CHANCE; M2: ściana z Zsypem
 # i pierścieniami, posadzka z Maszynami, gra ręczna, plamy). Spec: docs/grafika/ekrany/cellar.md,
 # makieta ScreenCellar.html (v4, wariant D – system designu, D56).
-# Gra ręczna (M2 §7): klik ofiary → podświetlenie wolnych Maszyn (preview z available_actions) → klik Maszyny =
-# `GameAPI.decide(place_victim)`; przeciąganie ofiary na Maszynę – ta sama akcja; Esc / PPM / klik w posadzkę
-# anuluje. Zaznaczenie to stan UI, nie gry. Klik Maszyny bez zaznaczenia → dymek z `DISMANTLE`.
+# Klik Maszyny zaznacza ją (obrys; stan UI), podwójny otwiera PANEL MASZYNY; Esc / PPM / klik w posadzkę odznacza.
 # Maszyny (22.12.2026, decyzja autora): stary Warsztat (BuildScreen) usunięty – wejście tylko zębatką w prawym panelu
 # (zakładka MASZYNY, PanelTabs). Akcja `open_build` logiki nie ma własnego ekranu → `_redirect_build`.
-# M5: odbicie Słoja (`machine_backfired`) → `MachineView.show_backfire`; podesty bryl 2/4 Gniazd rysuje FloorView.
 # M6: pomocnicy na posadzce; klik pomocnika → HelperPopup
 # (Esc / klik obok zamyka).
 # 22.12.2026: Koperty, karty, Ręka, Drobny Druk i samouczek usunięte z gry.
 # M9: Wybór Kajdan (`shackle_pick` po ustalonej fali) – okno na polu gry. Ocalony z automatu bez wolnej opcji
 # (`reels_spun.survivor_routed` = "souls") → toast „+n DUSZ” po pokazie wygranej.
-# M10: toast `×2!` nad Maszyną (`cycle_doubled`). Drzewko Maszyny usunięte 22.12.2026.
 # v3 J4 (09.11.2026, pakiety J4-F + J4-P; wzorzec `Screens/cellar-j4/*`): rama pola cienka z nitami (0,0) 1532×968,
 # świat we wnętrzu (8,8) 1520×952 (skala tła WORLD_K = 1520 / 1425), tablica 424×48, NEXT WAVE w rogu pola,
 # prawy panel SidePanelJ4 (1548…1920). Napis PAUZA na polu usunięty 24.12.2026 – pauzę widać tylko jako menu.
@@ -20,10 +16,10 @@
 # Kajdany). 24.12.2026 (autor): bez perków pasek jest pusty – zostaje sama teczka przedmiotów (GearFolder).
 # Piwnica v4 (przegląd 13.11 – Z05, Z06, Z10, Z14, Z22; Z07/Z09 – UI; D222, makieta ScreenCellar-v4 1:1): pole gry
 # do dołu ekranu (0,0) 1532×1080 w ramie 4 px `ink`, bez dolnego paska, schodów `LEVEL 2` i tablicy strefy; tło świata
-# `cellar_floor_v4` (skala świata ≈ 1 – pokrycie pola); timer fali czerwony nad Zsypem + `−N` straconych
-# (J4WaveBadge); słup 32 px z łańcuchem (J4Beam, x 1532) i panel-ściana 356 px;
-# bez demona i jego dymków (autor 23.12.2026); łup zabitej ofiary wylatuje do liczników Krwi/Dusz panelu
-# (`machine_cycle_finished`, bez ruchu przy „Ogranicz ruch”).
+# `cellar_floor_v4` (skala świata ≈ 1 – pokrycie pola); słup 32 px z łańcuchem (J4Beam, x 1532) i panel-ściana 356 px;
+# bez demona i jego dymków (autor 23.12.2026).
+# Deszcz monet (25.12.2026): zabity stwór z premią (`enemy_killed.bounty`) – dymek „+N” z monetą nad nim, potem lot do
+# licznika w panelu (przy „Ogranicz ruch” sam dymek).
 # 22.12.2026 (decyzja autora): Zaplecze, Lombard, Klucze i Warsztat usunięte (z nakładkami pola).
 # Komponenty same czytają stan (Run.snapshot(), Hourglass, Settings) i słuchają EventBus; nic tu nie liczy reguł.
 extends Control
@@ -45,41 +41,26 @@ const SHACKLE_SCENE := "res://scenes/screens/shackles/shackle_pick.tscn"
 const FIELD_TOAST_Y := 80  # toast pola (PlayField), wyśrodkowany
 const FIELD_TOAST_S := 3.0
 const PLAY_H := 1080.0  # Z01/Z05: wysokość PlayField w projekcie 1920×1080 (pole do dołu; rośnie przy wyższym ekranie)
-## Z09: łup zabitej ofiary wylatuje do licznika w panelu – kroki całymi pikselami (ruch klatkami, bez interpolacji)
+## Premia za stwora: dymek stoi FLY_HOLD_S, potem leci do licznika – kroki całymi pikselami
+const FLY_HOLD_S := 0.45
 const FLY_STEPS := 8
 const FLY_STEP_S := 0.05
-const DAMNED := preload("res://scenes/ui/components/damned.tscn")
 const SCAR_POP := preload("res://scenes/ui/components/scar_pop.tscn")
 const SCAR_POP_AT := Vector2(1640, 40)  # bez Maszyny: przy klepsydrze w prawym panelu (B4: bez licznika w HUD)
-const DRAG_PX := 8.0  # próg przeciągania (px ekranu)
-const TOAST_Y := -64  # dymki wyniku nad Maszyną (nad `+N`)
-const TOAST_STEP := -36
-## Sprzątanie ekranu głównego (autor 19.12.2026): licznik do następnej fali nad Zsypem (bramą ofiar) ukryty –
-## czas gry (klepsydra w prawym panelu) zostaje. Licznik straconych `−N` pod nim zostaje.
-const SHOW_WAVE_TIMER := false
+const POP_Y := -64  # `+n` Blizny nad Maszyną
 
 @onready var _play: Control = $PlayField
 @onready var _world: Control = %World
 @onready var _floor: FloorView = %Floor
 @onready var _wall: WallView = %Wall
-@onready var _walkers: Control = %Walkers
 @onready var _overlay: Control = %Overlay
 
 var _trap_fx: TrapFx
-var _selected := -1
-var _sel_machine := -1  # Z12: zaznaczona Maszyna (klik Maszyny → klik ofiary)
-var _press_victim := -1
-var _press_pos := Vector2.ZERO
-var _dragging := false
-var _ghost: Damned = null
-var _targets_dirty := false
-var _shake_t := 0.0
-var _world_pos := Vector2.ZERO
-var _toasts: Array[Dictionary] = []  # {node, t, machine, slot}
+var _sel_machine := -1  # zaznaczona Maszyna (obrys)
+var _toasts: Array[Dictionary] = []  # {node, t}
 var _top_layer: Control  # ekrany pełnoekranowe nad prawym panelem (wybór Kajdan)
 var _helper_popup: HelperPopup = null  # M6
-@onready var _wave: J4WaveBadge = %WaveBadge
-var _phase_hud: PhaseHud  # pętla piętra (phase.enabled): licznik fal, boss, start fali, „Co dalej?”
+var _phase_hud: PhaseHud  # pętla piętra: licznik fal, boss, start fali, „Co dalej?”
 var _board: ReelWinBoard
 var _credit_offer: CreditHourOffer  # weksel na ścianie (Godzina na kredyt, 22.12.2026)
 var _perk_strip: PerkStrip
@@ -89,7 +70,7 @@ var _shackle_pick: Control = null  # M9: okno wyboru Kajdan
 var _visit: ControllerVisitFlow  # Wizyta kontrolera: wejście i kartki na cały ekran
 var _routed_souls := 0  # Dusze za Ocalonych bez wolnej opcji – toast po pokazie wygranej
 var _pay: PhasePaySlip  # pętla piętra: zapłata za falę
-var _flies: Array[Dictionary] = []  # Z09: {node, from, to, i, t}
+var _flies: Array[Dictionary] = []  # premie za stwory: {node, from, to, i, t}
 
 
 func _ready() -> void:
@@ -117,8 +98,7 @@ func _ready() -> void:
 	_phase_hud = PhaseHud.new()
 	_phase_hud.sign_view = floor_sign
 	_play.add_child(_phase_hud)
-	_play.move_child(_phase_hud, _wave.get_index())  # nad światem, pod kwitem oferty, sztandarem i dymkami
-	_wave.show_timer = SHOW_WAVE_TIMER
+	_play.move_child(_phase_hud, _credit_offer.get_index())  # nad światem, pod kwitem oferty, sztandarem i dymkami
 	_pay = PhasePaySlip.new()
 	_pay.hud = _phase_hud
 	_phase_hud.pay = _pay
@@ -134,29 +114,12 @@ func _ready() -> void:
 	bottom.add_child(_gear)
 	_place_perk_strip()
 	bottom.resized.connect(_place_perk_strip)
-	EventBus.machine_backfired.connect(func(p: Dictionary) -> void:
-		var v := _floor.view(int(p.get("machine", -1)))
-		if v != null:
-			v.show_backfire(float(p.get("removed_s", 0.0))))
-	_floor.walk_layer = _walkers
 	MachineSummonFx.attach(_world, _floor)  # 18.12: promień przywołania kupionej Maszyny (nad ścianą)
 	_trap_fx = TrapFx.attach(_world, _floor, _wall)  # 25.12: pioruny, wiązki i znaki pułapek na stworach
 	_floor.helper_pressed.connect(_open_helper_popup)
-	_wall.victim_pressed.connect(_on_victim_pressed)
-	_wall.victim_released.connect(_on_victim_released)
 	_floor.machine_pressed.connect(_on_machine_pressed)
 	_floor.machine_double_pressed.connect(_open_detail)
-	EventBus.victim_placed.connect(_on_victim_placed)
-	EventBus.machine_cycle_finished.connect(_on_cycle_finished)
-	EventBus.trial_resolved.connect(_on_trial_resolved)
-	EventBus.cycle_doubled.connect(func(p: Dictionary) -> void:  # M10: DOUBLE – łup ofiary ×2
-		if not ResolveSystem.pays():
-			return
-		_toast(int(p.get("machine", -1)), tr("UI_DOUBLE_TOAST"),
-			&"icon_blood" if int(p.get("blood", 0)) > 0 else &"icon_soul"))
-	EventBus.helper_fetching.connect(func(p: Dictionary) -> void:  # Q-123: `walk` po ofiarę i z powrotem
-		_floor.helper_walk(int(p.get("helper", -1)), _wall.victim_feet(int(p.get("victim", -1))),
-			float(p.get("fetch_s", 0.0))))
+	EventBus.enemy_killed.connect(_on_enemy_killed)
 	EventBus.scar_found.connect(_on_scar_found)
 	EventBus.screen_opened.connect(_on_screen_opened)
 	EventBus.screen_closed.connect(_on_screen_closed)
@@ -170,9 +133,6 @@ func _ready() -> void:
 	_visit = ControllerVisitFlow.new()
 	_visit.grid = reels
 	add_child(_visit)
-	for s: Signal in [EventBus.machine_state_changed, EventBus.streak_changed, EventBus.victims_revalued,
-			EventBus.machine_built, EventBus.machine_dismantled]:
-		s.connect(func(_p: Dictionary) -> void: _targets_dirty = true)
 
 
 ## Z01/Z05: skala świata = pokrycie całego pola (z ramą) tłem v4 (WORLD_BG × display_scale w układzie świata);
@@ -183,7 +143,6 @@ func _fit_world() -> void:
 	var k := maxf((clip.x + FIELD_IN) / bg.x, (clip.y + 2.0 * FIELD_IN) / bg.y)
 	_world.scale = Vector2(k, k)
 	_world.position = (-Vector2(FIELD_IN, FIELD_IN) - FloorView.bg_origin() * k).round()
-	_world_pos = _world.position
 
 
 func _process(delta: float) -> void:
@@ -197,17 +156,8 @@ func _process(delta: float) -> void:
 		_wall.sync(snap.get("chute", {}), delta)
 		_trap_fx.sync(snap)
 		_sync_attackers((snap.get("phase", {}) as Dictionary).get("attackers", []))
-		_wave.anchor = _play.get_global_transform().affine_inverse() * _wall.chute_center_global()
-		_wave.sync(snap, delta)
 		_sync_perks(snap)
 		_credit_offer.sync(snap.get("credit", {}))
-		if _selected >= 0 and _wall.victim_feet(_selected) == Vector2.INF:
-			_cancel()
-	if _targets_dirty and _selected >= 0:
-		_targets_dirty = false
-		_highlight()
-	_tick_drag()
-	_tick_shake(delta)
 	_tick_toasts(delta)
 	_tick_flies(delta)
 
@@ -222,94 +172,18 @@ func _sync_attackers(list: Array) -> void:
 	_wall.set_attackers(at)
 
 
-# --- zaznaczenie i położenie ofiary ------------------------------------------------------------------------------
-
-func _on_victim_pressed(victim_id: int) -> void:
-	if _sel_machine >= 0:  # Z12 (D208): Maszyna zaznaczona → klik ofiary ją wkłada
-		var mid := _sel_machine
-		_cancel()
-		_place(victim_id, mid)
-		return
-	_close_popup()
-	_press_victim = victim_id
-	_press_pos = get_global_mouse_position()
-	_dragging = false
-	if _selected == victim_id:
-		return
-	_select(victim_id)
-
-
-func _on_victim_released(victim_id: int, global_pos: Vector2) -> void:
-	var was_drag := _dragging
-	_press_victim = -1
-	_dragging = false
-	_free_ghost()
-	if not was_drag:
-		return
-	var m := _floor.machine_at(global_pos)
-	if m >= 0:
-		_place(victim_id, m)
-	else:
-		_cancel()
-
-
-func _select(victim_id: int) -> void:
-	_selected = victim_id
-	_wall.set_selected(victim_id)
-	_highlight()
-
-
-func _highlight() -> void:
-	var targets := {}
-	for a: Dictionary in GameAPI.available_actions():
-		if a["id"] == &"place_victim" and bool(a.get("enabled", false)) \
-				and int(a["params"].get("victim", -1)) == _selected:
-			targets[int(a["params"]["machine"])] = a.get("preview", {})
-	_floor.set_targets(targets)
-
+# --- zaznaczenie Maszyny ------------------------------------------------------------------------------------------
 
 func _cancel() -> void:
-	_selected = -1
 	_sel_machine = -1
 	_floor.set_selected_machine(-1)
-	_wall.set_eligible({})
-	_press_victim = -1
-	_dragging = false
-	_free_ghost()
-	_wall.set_selected(-1)
-	_floor.set_targets({})
 
 
-func _place(victim_id: int, machine_id: int) -> void:
-	var r := GameAPI.decide({"id": "place_victim", "params": {"victim": victim_id, "machine": machine_id}})
-	_cancel()
-	if not bool(r.get("ok", false)):
-		_toast(machine_id, SurvivorBits.why({"why_disabled": str(r.get("reason", ""))}), &"icon_blood_none")
-
-
-## Z12 (D208): klik Maszyny zaznacza ją (obrys) i pokazuje strzałki nad ofiarami, które do niej pasują (akcje
-## `place_victim` z available_actions); potem klik ofiary = `place_victim`. Ponowny klik – odznacza. Gdy wcześniej
-## zaznaczono ofiarę (stara kolejność / przeciąganie) – wkłada ją od razu. Szczegóły – podwójny klik (_open_detail).
+## Klik zaznacza Maszynę (obrys), ponowny odznacza.
 func _on_machine_pressed(machine_id: int) -> void:
 	_close_popup()
-	if _selected >= 0:
-		var v := _floor.view(machine_id)
-		if v != null and v.highlighted:
-			_place(_selected, machine_id)
-			return
-		_cancel()
-	if _sel_machine == machine_id:
-		_cancel()
-		return
-	_cancel()
-	_sel_machine = machine_id
-	_floor.set_selected_machine(machine_id)
-	var ids := {}
-	for a: Dictionary in GameAPI.available_actions():
-		if a["id"] == &"place_victim" and bool(a.get("enabled", false)) \
-				and int(a["params"].get("machine", -1)) == machine_id:
-			ids[int(a["params"]["victim"])] = true
-	_wall.set_eligible(ids)
+	_sel_machine = -1 if _sel_machine == machine_id else machine_id
+	_floor.set_selected_machine(_sel_machine)
 
 
 ## Podwójny klik Maszyny (23.12.2026): PANEL MASZYNY w zakładce MASZYNY, bez pauzy (piasek leci). Zakładki zajęte
@@ -329,129 +203,34 @@ func _open_detail(machine_id: int) -> void:
 	tabs.open(&"machines", {"machine": str(v.machine.get("def", "")), "inst": machine_id})
 
 
-func _tick_drag() -> void:
-	if _press_victim < 0:
+# --- premia za zabite stwory ----------------------------------------------------------------------------------------
+
+## Stwór stoi jeszcze na pierścieniu (Piwnica zdejmie go przy następnym `sync`) – stąd miejsce dymku. Zabity zaklęciem
+## – dymek, gdy bębny staną.
+func _on_enemy_killed(p: Dictionary) -> void:
+	var n := int(p.get("bounty", 0))
+	var box := _wall.victim_box(int(p.get("victim", -1)))
+	if n <= 0 or not box.has_area():
 		return
-	var mp := get_global_mouse_position()
-	if not _dragging and mp.distance_to(_press_pos) >= DRAG_PX:
-		_dragging = true
-		_ghost = DAMNED.instantiate() as Damned
-		_ghost.show_plaques = false
-		_ghost.set_victim(_wall.victim_data(_press_victim))
-		_ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_overlay.add_child(_ghost)
-		_ghost.propagate_call(&"set_mouse_filter", [Control.MOUSE_FILTER_IGNORE])
-	if _ghost != null:
-		_ghost.global_position = UiBits.snap(mp + Vector2(0, 54), 3)
+	var head := _wall.get_global_transform() * Vector2(box.get_center().x, box.position.y)
+	var f := _pop_bounty.bind(n, str(Run.battle.bounty.currency), head)
+	if not _phase_hud.hold.defer(f):
+		f.call()
 
 
-func _free_ghost() -> void:
-	if _ghost != null:
-		_ghost.queue_free()
-		_ghost = null
-
-
-func _on_victim_placed(p: Dictionary) -> void:
-	var vid := int(p.get("victim", -1))
-	_floor.walk(_wall.victim_data(vid), _wall.victim_feet(vid), int(p.get("machine", -1)))
-
-
-# --- wynik cyklu: klatka wyniku, łup (D270: zabójstwo = ikona `icon_kill`, bez plamy), wstrząs --------------
-
-func _on_cycle_finished(p: Dictionary) -> void:
-	if _phase_hud.hold.defer(_on_cycle_finished.bind(p)):  # cykl skończyło zaklęcie – łup, gdy bębny staną
-		return
-	var mid := int(p.get("machine", -1))
-	var v := _floor.view(mid)
-	if v == null:
-		return
-	var outcomes: Array = p.get("outcomes", [])
-	v.show_hit()
-	v.show_loot(outcomes)
-	var died := false
-	for o: Dictionary in outcomes:
-		if str(o.get("outcome", "")) == "died":
-			died = true
-	_fly_loot(v, outcomes)
-	if died:
-		# M12: wstrząs i hit-stop robi ScreenFX (main.gd, ui.fx_triggers); własny wstrząs świata tylko bez niego
-		# (sceny testowe bez main.tscn).
-		if ScreenFX.instance == null and not Settings.reduce_motion and Settings.screen_shake:
-			_shake_t = float(DB.balance.get_value("ui.hit_stop_s", 0.0))
-
-
-func _tick_shake(delta: float) -> void:
-	if _shake_t > 0.0:
-		_shake_t -= delta
-		var px := float(DB.balance.get_value("ui.hit_shake_px", 0))
-		_world.position = _world_pos + Vector2(px if int(_shake_t * 60.0) % 2 == 0 else -px, 0)
-		if _shake_t <= 0.0:
-			_world.position = _world_pos
-
-
-func _on_trial_resolved(p: Dictionary) -> void:
-	if not ResolveSystem.pays() or _phase_hud.hold.defer(_on_trial_resolved.bind(p)):  # bez łupu – sama czaszka
-		return
-	var pct := roundi(float(p.get("p_survive", 0.0)) * 100.0)
-	_toast(int(p.get("machine", -1)), "%d%%" % pct, &"icon_soul" if bool(p.get("survived", false)) else &"icon_blood")
-
-
-## Dymek nad Maszyną (Próba `50%`) na `ui.loot_pop_s`.
-func _toast(machine_id: int, text: String, icon_id: StringName) -> void:
-	var v := _floor.view(machine_id)
-	if v == null:
-		return
-	var slot := 0
-	for t in _toasts:
-		if int(t["machine"]) == machine_id:
-			slot = maxi(slot, int(t["slot"]) + 1)
-	var p := UiBits.panel(&"PanelPull")
-	var row := UiBits.hbox(4)
-	row.add_child(UiAssets.sprite(CurrencySkin.icon(icon_id), 2))  # v3 (G7 Kajdany): rozmiar jak dawny pixel art ×2
-	row.add_child(UiBits.label(text, &"LabelDark"))
-	p.add_child(row)
-	_overlay.add_child(p)
-	p.reset_size()
-	var top := _overlay.get_global_transform().affine_inverse() * v.global_position
-	p.position = Vector2(roundf(top.x + (MachineView.SIZE.x - p.size.x) * 0.5), top.y + TOAST_Y + slot * TOAST_STEP)
-	_toasts.append({"node": p, "t": float(DB.balance.get_value("ui.loot_pop_s", 0.0)), "machine": machine_id,
-		"slot": slot})
-
-
-## Z09: łup cyklu (`outcomes[].blood/.souls` + kryształ) wylatuje znad Maszyny do licznika Krwi/Dusz w panelu.
-## „Ogranicz ruch” – bez lotu (liczniki i tak się zmieniają). Wartości z payloadu – nic tu nie liczymy.
-func _fly_loot(v: MachineView, outcomes: Array) -> void:
-	if Settings.reduce_motion:
-		return
-	var res := %SidePanel.get_node_or_null("Resources") as ResourceRowJ4
-	if res == null or not res.is_visible_in_tree():
-		return
+func _pop_bounty(n: int, cur: String, head: Vector2) -> void:
 	var inv := _overlay.get_global_transform().affine_inverse()
-	var from := inv * (v.global_position + Vector2(MachineView.SIZE.x * 0.5, 0))
-	var sums := {"blood": 0, "souls": 0}
-	for o: Dictionary in outcomes:  # wypłacone (`blood` / `souls`) + kryształ (`crystal_blood` / `crystal_souls`)
-		for cur: String in sums:
-			sums[cur] = int(sums[cur]) + int(o.get(cur, 0)) + int(o.get("crystal_" + cur, 0))
-	var k := 0
-	for cur: String in sums:
-		if int(sums[cur]) <= 0:
-			continue
-		var row := UiBits.hbox(4)
-		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(UiAssets.boxed(CurrencySkin.icon(&"icon_blood") if cur == "blood" else &"icon_soul",
-			Vector2(24, 24)))
-		var l := UiBits.label("+%d" % int(sums[cur]), &"LabelTitle", Pal.BONE)
-		l.add_theme_color_override(&"font_shadow_color", Pal.INK)
-		l.add_theme_constant_override(&"shadow_offset_x", 2)
-		l.add_theme_constant_override(&"shadow_offset_y", 2)
-		row.add_child(l)
-		_overlay.add_child(row)
-		row.reset_size()
-		var a := from + Vector2(-row.size.x * 0.5, -40 - k * 30)
-		var to := inv * (res.blood_anchor() if cur == "blood" else res.souls_anchor())
-		row.position = a.round()
-		_flies.append({"node": row, "from": a, "to": to - row.size * 0.5, "i": 0, "t": 0.0})
-		k += 1
+	var row := PhasePaySlip.amount(cur, n)
+	row.name = "BountyPop"
+	_overlay.add_child(row)
+	row.reset_size()
+	row.position = (inv * head - Vector2(row.size.x * 0.5, row.size.y)).round()
+	var res := %SidePanel.get_node_or_null("Resources") as ResourceRowJ4
+	if Settings.reduce_motion or res == null or not res.is_visible_in_tree():
+		_toasts.append({"node": row, "t": float(DB.balance.get_value("ui.loot_pop_s", 0.0))})
+		return
+	_flies.append({"node": row, "from": row.position, "to": inv * res.anchor(cur) - row.size * 0.5, "i": 0,
+		"t": -FLY_HOLD_S})
 
 
 func _tick_flies(delta: float) -> void:
@@ -485,7 +264,7 @@ func _on_scar_found(p: Dictionary) -> void:
 	var v := _floor.view(int(p.get("machine", -1)))
 	if v != null:
 		var top := _overlay.get_global_transform().affine_inverse() * v.global_position
-		pop.position = Vector2(roundf(top.x + MachineView.SIZE.x * 0.5 - 30), top.y + TOAST_Y)
+		pop.position = Vector2(roundf(top.x + MachineView.SIZE.x * 0.5 - 30), top.y + POP_Y)
 	else:
 		pop.position = _overlay.get_global_transform().affine_inverse() * SCAR_POP_AT
 
@@ -618,7 +397,7 @@ func _field_toast(text: String, icon_id: StringName) -> void:
 	_overlay.add_child(pnl)
 	pnl.reset_size()
 	pnl.position = Vector2(roundf((_play.size.x - pnl.size.x) * 0.5), maxf(FIELD_TOAST_Y, _phase_hud.top_keep() + 8.0))
-	_toasts.append({"node": pnl, "t": FIELD_TOAST_S, "machine": -1, "slot": 0})
+	_toasts.append({"node": pnl, "t": FIELD_TOAST_S})
 
 
 ## M12: cel wstrząsu ScreenFX = CanvasLayer z ekranami (całe piksele, max 2 px; off przy reduce_motion / shake off).
@@ -667,7 +446,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			pass  # wybór Kajdan zamyka tylko jego własny wybór (bez `close_screen`)
 		elif _helper_popup != null:
 			_close_popup()
-		elif _selected >= 0:
+		elif _sel_machine >= 0:
 			_cancel()
 		else:
 			return

@@ -197,7 +197,7 @@ static func name_of(key: String) -> String:
 static func desc_of(key: String) -> String:
 	if DESC.has(key):
 		return String(TranslationServer.translate(DESC[key]))
-	return MachinePanelTray.effect_of(StringName(key), &"verdict")
+	return MachinePanelTray.effect_of(StringName(key), MachinesScreen.FAMS[0])  # opis kryształu ten sam dla każdej rodziny
 
 
 # --- tabliczka ------------------------------------------------------------------------------------------------------

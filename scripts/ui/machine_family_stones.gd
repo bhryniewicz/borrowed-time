@@ -1,14 +1,11 @@
 # MachineFamilyStones – kategorie Maszyn na dole ekranu MASZYNY (autor 27.12.2026): DOKŁADNIE te same kamienie co na
 # ekranie wyboru postaci (CharStoneRow: rysunek, stany, przebieg światła, ugięcie), inne są tylko ikony
-# (`mbuild_glyph_<rodzina>`) i barwy światła: WYROK czerwona, POKUTA zielona, PRÓBA biała. Bez napisów
-# i bez dymka (autor). Romb = nieobejrzany schemat w tej kategorii. Nic nie liczy.
+# (`mbuild_glyph_<rodzina>`) i barwy światła. Bez napisów i bez dymka (autor).
+# Romb = nieobejrzany schemat w tej kategorii. Nic nie liczy.
 class_name MachineFamilyStones
 extends CharStoneRow
 
 const LIGHT := {
-	&"verdict": {"main": Pal.BLOOD, "glow": Pal.ALARM},
-	&"trial": {"main": Pal.BONE_SHADE, "glow": Pal.BONE},
-	&"penance": {"main": Pal.GRACE_DARK, "glow": Pal.GRACE},
 	# rodziny pułapek (25.12.2026): mechaniczne, Tesla, łapanie duchów, pieczęcie
 	&"mech": {"main": Pal.BONE_SHADE, "glow": Pal.BONE},
 	&"tesla": {"main": Pal.VOLT_DARK, "glow": Pal.VOLT},

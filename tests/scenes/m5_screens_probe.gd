@@ -1,10 +1,9 @@
-# Zrzuty kontrolne M5 (Grafik): pułapka obszarowa w fali (series), dymek odjętego czasu (jar), żetony bez surowych
+# Zrzuty kontrolne M5 (Grafik): pułapka obszarowa w fali (series), żetony bez surowych
 # `{…}` – w prawdziwej grze (main.tscn). 21.12.2026: Stół kreślarski, oferta schematu i Lada usunięte z gry. Stan przez
 # GameAPI (start_life, decide, debug); postęp celów, waluty i Złom wpisane tylko w tej scenie (fixture jak Run.earn).
 # Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/m5_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
-#   --quit-after 8 -- --state=series|jar|
-#   chips|tab [--locale=pl] [--character=<id>]
+#   --quit-after 8 -- --state=series|chips|tab [--locale=pl] [--character=<id>]
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -32,7 +31,7 @@ func _setup() -> void:
 	Run.earn(&"blood", 260, &"probe")
 	Run.earn(&"souls", 120, &"probe")
 	Run.scrap = 9
-	if _state in ["series", "jar", "chips", "tab"]:
+	if _state in ["series", "chips", "tab"]:
 		Run.earn(&"blood", 600, &"probe")
 		Run.earn(&"souls", 600, &"probe")
 		Run.scrap = 40
@@ -41,16 +40,11 @@ func _setup() -> void:
 	_decide(&"debug_add_crystals")
 	await _frames(2)
 	match _state:
-		"series", "jar":
+		"series":
 			_decide(&"debug_buy_schematics")
 			_decide(&"build_machine", {"machine": "soul_separator"})
 			_decide(&"build_machine", {"machine": "resonance_cage"})
 			await _wave(5.0)
-			if _state == "jar":  # dymek odjętego czasu: logika już go nie wysyła, komponent został
-				for m: Dictionary in Run.snapshot().get("machines", []):
-					if str(m["def"]) == "resonance_cage":
-						var v: MachineView = _find(get_tree().root, "Cellar").get(&"_floor").view(int(m["id"]))
-						v.show_backfire(15.0)
 		"chips", "tab":
 			_decide(&"debug_buy_schematics")
 			_decide(&"build_machine", {"machine": "sigil_projector"})
@@ -86,7 +80,3 @@ func _decide(id: StringName, params: Dictionary = {}) -> void:
 func _frames(n: int) -> void:
 	for i in n:
 		await get_tree().process_frame
-
-
-func _find(n: Node, name: String) -> Node:
-	return n.find_child(name, true, false)

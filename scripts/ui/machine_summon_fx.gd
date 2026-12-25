@@ -1,14 +1,14 @@
 # Przywołanie Maszyny po zakupie (prośba autora 18.12.2026): z góry pola gry schodzi promień światła w miejsce Maszyny
-# i ją „respi”. Barwa wg rodzaju (`family` z payloadu `machine_built`): Wyrok (zabija → Krew) czerwień `alarm`/`scab`,
-# Pokuta (ocala → Dusze) zieleń `grace`/`grace-dark`, Próba biel `bone`/`bone-shade`; rdzeń zawsze `bone`.
+# i ją „respi”. Barwa wg rodziny pułapki (`family` z payloadu `machine_built`): mech – stal, tesla – niebieski prąd,
+# ecto – zieleń, seal – czerwień (colors_for).
 # Fazy (s od startu; całość END_S):
-#  1. zapowiedź 0…STRIKE_S – na posadzce rysuje się żarzący się znak (kręgi, runy, znak rodzaju), rozjarza się sufit
+#  1. zapowiedź 0…STRIKE_S – na posadzce rysuje się żarzący się znak (kręgi, runy, znak rodziny), rozjarza się sufit
 #     nad nim, otoczenie lokalnie przygasa (elipsa z „dziurą” na Maszynę i znak, nie cały ekran). Znak leży NA posadzce
 #     (autor 18.12): warstwa FloorView.decal_layer pod Maszynami (Maszyna i jej cień go zasłaniają), rzut
 #     perspektywiczny posadzki (bliższa krawędź większa), kreska przerywana na fugach kamienia tła, nie wchodzi
 #     na ścianę;
 #  2. uderzenie STRIKE_S…IMPACT_S – wąski rdzeń schodzi z góry, w IMPACT_S rozszerza się w kolumnę (rdzeń `bone`,
-#     płaszcz w barwie rodzaju, smugi spływające w dół, ziarno pyłu), błysk, fala po posadzce, wstrząs ScreenFX (2 px –
+#     płaszcz w barwie rodziny, smugi spływające w dół, ziarno pyłu), błysk, fala po posadzce, wstrząs ScreenFX (2 px –
 #     ustawienie wstrząsu i „Ogranicz ruch” sprawdza ScreenFX), dźwięk `demon_scene` (niski pomruk + dzwon; sam zakup
 #     gra już `build` z triggera audio.json);
 #  3. materializacja MAT_S…MAT_END_S – grafika MachineView dostaje materiał `summon_dissolve`: sylwetka ze światła
@@ -16,9 +16,9 @@
 #  4. wygaszenie MAT_END_S…END_S – kolumna zwęża się do nitki i gaśnie od góry, powidok na Maszynie, znak stygnie
 #     (`deep`), wypalony ślad (zwęglony kamień wzdłuż kreski, w tym samym rzucie) znika, światło wraca.
 # „Ogranicz ruch”: bez promienia, błysku, iskier i wstrząsu – sama Maszyna wyłania się zanikiem z miękkim poblaskiem.
-# Logicznie Maszyna stoi od razu (to tylko widok). Gdy ktoś położy na niej ofiarę w trakcie (`victim_placed` – gracz,
-# Kat, bot), efekt przeskakuje do wygaszenia (Maszyna od razu cała) – gra się nie blokuje. Przy rozbiórce i nowym
-# życiu efekt znika. Nie gra przy Maszynie startowej (`free`), wczytaniu zapisu (brak `machine_built`) ani po śmierci.
+# Logicznie Maszyna stoi od razu (to tylko widok). Gdy uderzy w trakcie (`trap_effect`), efekt przeskakuje do wygaszenia
+# (Maszyna od razu cała) – gra się nie blokuje. Przy rozbiórce i nowym życiu efekt znika. Nie gra przy Maszynie
+# startowej (`free`), wczytaniu zapisu (brak `machine_built`) ani po śmierci.
 # Losowość iskier – deterministyczny skrót `_h` (bez randi/randf). Kolory tylko Pal (lerp/alfa). Nic nie liczy.
 class_name MachineSummonFx
 extends Control
@@ -61,18 +61,14 @@ const SPARKS := 110  # iskry w górę kolumny (strumień)
 const BURST := 34  # iskry rozprysku w uderzeniu
 const MOTES := 40  # pył w kolumnie
 
-## znak na posadzce (uniform `sign_kind` shadera summon_floor): pentagram, cierniowy wieniec z krzyżem, waga
-## (3 – trzy pierścienie łaski, 4 – rozeta: stare warianty Pokuty; 5, 6 – warianty wagi do porównania na arkuszu)
+## znak na posadzce (uniform `sign_kind` shadera summon_floor)
 const SIGN_PENTAGRAM := 0  # odwrócony – wierzchołek ku graczowi (autor 18.12)
-const SIGN_WREATH := 1
-const SIGN_SCALES := 2  # waga A: belka przez środek, szale na trójkątach z przodu (wdrożona)
-const SIGN_RINGS := 3
-const SIGN_ROSETTE := 4
-const SIGN_SCALES_B := 5  # waga B: klasyczna, belka z tyłu
-const SIGN_SCALES_C := 6  # waga C: szale łukami wprost pod belką, przesunięta ku graczowi
+const SIGN_WREATH := 1  # cierniowy wieniec z krzyżem
+const SIGN_SCALES := 2  # waga: belka przez środek, szale na trójkątach z przodu
+const SIGN_RINGS := 3  # trzy pierścienie
 
 var machine_id := -1
-var family := &"verdict"
+var family := &"mech"
 var reduced := false
 var _view: MachineView
 var _art: TextureRect
@@ -94,24 +90,24 @@ var _sparks: _Sparks
 var _mantle := Pal.ALARM
 var _deep := Pal.SCAB
 var _core := Pal.BONE
-## znak na posadzce – domyślnie z rodzaju; sonda/arkusz może podmienić przed `start` (warianty Pokuty)
-var sign_override := -1
 
 
-## Wygląd rodzaju: {mantle – płaszcz kolumny, deep – poświata/stygnięcie, core – rdzeń i iskry, edge – krawędź
-## zastygania i powidok, light – sylwetka ze światła, sign – znak}. Nieznany rodzaj – jak Próba.
-## Pokuta: zieleń łaski z gry (jak Dusze w wygranych: `grace-dark` → `grace`), rdzeń `grace` – bez rozbielania w kość
-## (addytywnie płaszcz `grace` wychodził miętowo).
+## Wygląd rodziny: {mantle – płaszcz kolumny, deep – poświata/stygnięcie, core – rdzeń i iskry, edge – krawędź
+## zastygania i powidok, light – sylwetka ze światła, sign – znak}. Nieznana rodzina – jak mech.
+## Zieleń i prąd bez rozbielania w kość (addytywnie płaszcz `grace` wychodził miętowo).
 static func colors_for(fam: StringName) -> Dictionary:
 	match fam:
-		&"verdict":
-			return {"mantle": Pal.ALARM, "deep": Pal.SCAB, "core": Pal.BONE, "edge": Pal.ALARM, "light": Pal.BONE,
-				"sign": SIGN_PENTAGRAM}
-		&"penance":
+		&"tesla":
+			return {"mantle": Pal.VOLT, "deep": Pal.VOLT_DARK, "core": Pal.VOLT.lerp(Pal.BONE, 0.5), "edge": Pal.VOLT,
+				"light": Pal.VOLT.lerp(Pal.BONE, 0.4), "sign": SIGN_RINGS}
+		&"ecto":
 			return {"mantle": Pal.GRACE_DARK, "deep": Pal.GRACE_DARK.lerp(Pal.VOID, 0.4), "core": Pal.GRACE,
 				"edge": Pal.GRACE, "light": Pal.GRACE.lerp(Pal.BONE, 0.3), "sign": SIGN_WREATH}
-	return {"mantle": Pal.BONE_SHADE, "deep": Pal.ASH_LIGHT, "core": Pal.BONE, "edge": Pal.BONE_SHADE,
-		"light": Pal.BONE, "sign": SIGN_SCALES}
+		&"seal":
+			return {"mantle": Pal.ALARM, "deep": Pal.SCAB, "core": Pal.BONE, "edge": Pal.ALARM, "light": Pal.BONE,
+				"sign": SIGN_PENTAGRAM}
+	return {"mantle": Pal.STEEL_DARK, "deep": Pal.STEEL_DARK.lerp(Pal.VOID, 0.4), "core": Pal.STEEL,
+		"edge": Pal.STEEL, "light": Pal.STEEL.lerp(Pal.BONE, 0.3), "sign": SIGN_SCALES}
 
 
 ## Słuchacz zdarzeń dla Piwnicy: warstwa efektów w świecie (nad ścianą i chodzącymi), Maszyny z FloorView.
@@ -142,7 +138,6 @@ func start(v: MachineView, fam: StringName, top_global: float) -> void:
 	_mat.set_shader_parameter(&"sil", 0.0)
 	_mat.set_shader_parameter(&"fade", 0.0 if reduced else 1.0)
 	_art.material = _mat
-	v.summoning = true
 	var inv := get_global_transform().affine_inverse()
 	var vg := v.get_global_transform()
 	_base = inv * (vg * Vector2(MachineView.SIZE.x * 0.5, MachineView.SIZE.y - 2.0))
@@ -190,7 +185,7 @@ func start(v: MachineView, fam: StringName, top_global: float) -> void:
 		&"amount": 0.0, &"rise": 0.015, &"scale": 2.4, &"seed": float(machine_id % 17) + 5.3})
 	_params(_beam, {&"mantle": _mantle, &"deep": _deep, &"core": _core})
 	_params(_floor, {&"mantle": _mantle, &"deep": _deep, &"core": _core,
-		&"sign_kind": int(c["sign"]) if sign_override < 0 else sign_override})
+		&"sign_kind": int(c["sign"])})
 	_apply()
 
 
@@ -261,7 +256,7 @@ func running() -> bool:
 	return _started
 
 
-## Przeskok do wygaszenia – Maszyna od razu cała (ofiara położona w trakcie).
+## Przeskok do wygaszenia – Maszyna od razu cała (uderzyła w trakcie).
 func finish_fast() -> void:
 	_started = true
 	_t = maxf(_t, (RM_FADE_S if reduced else THREAD_S))
@@ -299,8 +294,6 @@ func _release() -> void:
 		_under.queue_free()
 	if is_instance_valid(_art) and _art.material == _mat:
 		_art.material = null
-	if is_instance_valid(_view):
-		_view.summoning = false
 
 
 static func _ramp(t: float, a: float, b: float) -> float:
@@ -465,7 +458,7 @@ class _Host:
 		name = "SummonFx"
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		EventBus.machine_built.connect(_on_built)
-		EventBus.victim_placed.connect(func(p: Dictionary) -> void: _fast(int(p.get("machine", -1))))
+		EventBus.trap_effect.connect(func(p: Dictionary) -> void: _fast(int(p.get("machine", -1))))
 		EventBus.machine_dismantled.connect(func(p: Dictionary) -> void: _drop(int(p.get("machine", -1))))
 		EventBus.life_started.connect(func(_p: Dictionary) -> void: _clear())
 		EventBus.run_loaded.connect(func(_p: Dictionary) -> void: _clear())
