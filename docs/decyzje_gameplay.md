@@ -289,3 +289,22 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Para:** ma być na jednym przełączniku z Duszami (jak monety/Krew); możliwe połączenie obu w zieloną „duchową" parę (ektoplazma) – do zastanowienia.
 - **Przeciwnicy:** mogą być i dzisiejsze demony, i nowe z roju; na razie przeciwnikami się nie zajmujemy.
 - **Pakty:** mogą być też niebiańskie – zależy, jaka „forma" się do nas zgłosi (diabeł / bóg). Temat na później.
+
+## Dopisane 25.12.2026 (wieczór) – pewniki i myśli na potem
+
+**Pewniki (decyzje autora):**
+- **Nowa pętla piętra włączona na stałe** (`phase.enabled = true`). Stary tryb (Maszyny biorące ofiary, wkładanie Potępionych) to martwa gra – wszystko z nim związane jest do usunięcia. Cały system i tak będzie jeszcze zmieniany; na razie robimy „na żywca", testy i analiza potem.
+- **Mapy płaskie, bez ściany** (inaczej niż dziś): łatwiej je robić i generować, dają więcej miejsca.
+- **Grafiki map malowane** – całe tła w tym stylu, minimalnie bardziej szczegółowe niż ilustracyjne tła.
+- **Pasek życia pułapki NAD pułapką**, nie pod nią; nieobita pułapka nie pokazuje paska.
+- **Tabliczka „PRZERWA" nad bębnami do usunięcia** – sposób pokazania graczowi trybu ustalimy później.
+- **Czas przerwy** wyświetla się w miejscu zwykłego licznika gry; gdy się skończy, wraca licznik piętra pomniejszony o ten czas. (Na potem: możliwe, że będą to oddzielne czasy.)
+- **Zapłata za falę** nie jest pokazywana na starcie fali – liczymy ją PO fali i wtedy pokazujemy (forma do ustalenia później).
+- **Znacznik hordy u góry** (sztandar z dalszą ścieżką): lekko odsunięty od krawędzi i lekko większy, żeby był lepiej widoczny.
+- **Przerwa między falami losowana 15–30 s**, można ją pominąć.
+- **Kontroler** ok. raz na 3 piętra (rzadziej też w porządku); postać może mieć ukrytą, niewypowiedzianą wprost większą szansę na kontrolera.
+- **Deszcz monet:** przez kilka kręceń część pól zamienia się w monety.
+
+**Myśli na potem (nie wdrażać):**
+- Sklep nie jako zakładka, tylko przystanek na trasie – przedmioty kupuje się wtedy, gdy się na niego trafi.
+- Oddzielne czasy przerwy i piętra.
