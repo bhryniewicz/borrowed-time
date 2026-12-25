@@ -220,7 +220,8 @@ func test_boss_attacks() -> void:
 		[[{"kind": "horde", "count": 1, "boss_attack": 3}], [{"kind": "horde", "count": 1}]])
 	assert_true(Flow.until(PhaseSystem.HORDE))
 	GameAPI.advance(2)
-	assert_eq(MachineHealth.attacks(), [{"victim": Run.phase.boss_id, "machine": _m(0).id, "attack": 3.0}] as Array[Dictionary])
+	assert_eq(MachineHealth.attacks(),
+		[{"victim": Run.phase.boss_id, "machine": _m(0).id, "attack": 3.0}] as Array[Dictionary])
 	var hp := _m(0).hp
 	GameAPI.advance(DB.balance.s_to_ticks(1.0))
 	assert_almost_eq(hp - _m(0).hp, 3.0, 0.001)

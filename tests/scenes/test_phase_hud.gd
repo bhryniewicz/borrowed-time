@@ -199,7 +199,7 @@ func test_calls_name_the_spell_and_the_spare_time() -> void:
 func _spin_hit() -> void:
 	EventBus.emit(&"battle_reels_spun", {"grid": [], "lines": [0], "spells": [{"id": "bolt", "count": 1, "lines": [0]}],
 		"charges": 1})
-	Run.phase._hit_boss(1, -1)
+	Run.traps.hurt(Run.chute.victim_at_ring(Run.phase.boss_id), 1.0, null, &"spell:bolt")
 	EventBus.emit(&"spell_cast", {"id": "bolt", "count": 1, "applied": true, "duration_s": 0.0})
 
 
@@ -207,6 +207,8 @@ func test_spell_damage_waits_for_the_reels() -> void:
 	Settings.reduce_motion = false
 	await _start()
 	assert_true(FLOW.until(PhaseSystem.HORDE))
+	while Run.chute.victim_at_ring(Run.phase.boss_id) == null:
+		GameAPI.advance(1)
 	_sync()
 	var before := _hud.boss.name_text()
 	var hp := Run.phase.boss_hp
@@ -223,6 +225,8 @@ func test_spell_damage_waits_for_the_reels() -> void:
 func test_spell_damage_shows_at_once_with_reduced_motion() -> void:
 	await _start()
 	assert_true(FLOW.until(PhaseSystem.HORDE))
+	while Run.chute.victim_at_ring(Run.phase.boss_id) == null:
+		GameAPI.advance(1)
 	_sync()
 	_spin_hit()
 	assert_gt(_hud.boss.streak(), 0.0)

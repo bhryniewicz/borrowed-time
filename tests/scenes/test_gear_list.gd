@@ -54,6 +54,7 @@ func test_list_reads_kept_items_only() -> void:
 	assert_eq(GearItems.list().size(), 0, "piasek zużyty od razu – nie ma czego nosić")
 	_buy("bloodletting")
 	_buy("bloodletting")
+	Run.effects.unlocked_items[&"grace"] = &"test"  # od 25.12.2026 poza pula (Laska bez skutku na pulapki)
 	_buy("grace")
 	var l := GearItems.list()
 	assert_eq(l.map(func(i: Dictionary) -> String: return i["id"]), ["bloodletting", "grace"])

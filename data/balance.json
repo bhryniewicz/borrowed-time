@@ -457,7 +457,7 @@
     "decision_pauses": true,
     "boss": {
       "mini_hp": 900,
-      "main_hp": 4500,
+      "main_hp": 5500,
       "_note": "FALA 2 · ROBOCZE. Mini-boss: walka na zegarze piętra, zabity dolewa mini_kill_time_s (źródło boss_kill w time_sources). Boss główny: zegar = min(limit_max_s, limit_s.main + 1 s za każde surplus_s_per_time_s s, które zostały na zegarze piętra) (autor: każde 10–15 s = 1 s, najwyżej 2:15–2:30); limit_s.main 0 = walka na zegarze piętra. surplus_blood_per_s: Krew za czas ponad limit, wyłączone (0), najwyżej surplus_blood_max. Boss zabierający czas: time_drain_s w data/floors.json",
       "mini_kill_time_s": 10,
       "limit_s": {
@@ -478,7 +478,7 @@
     },
     "creature": {
       "_note": "Stwory pętli piętra (25.12.2026, TrapSystem) · ROBOCZE. Życie bazowe: pole hp w data/victims/*.tres, razy depth_hp_mult[piętro − 1] (nie dotyczy bossów; tyle samo rosną obrażenia zaklęć). walk_s: ile stwór idzie od pierścienia do pułapki, zanim zacznie ją bić (trafić go można od razu)",
-      "depth_hp_mult": [1.0, 1.6, 2.4],
+      "depth_hp_mult": [1.0, 1.9, 3.0],
       "walk_s": 1.5
     },
     "traps": {

@@ -13,6 +13,7 @@ func before_each() -> void:
 
 func after_each() -> void:
 	Settings.reduce_motion = _rm
+	DB.reset_overrides()  # phase.enabled nie moze przejsc do nastepnych plikow
 
 
 func _defs() -> Array:
