@@ -321,3 +321,19 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Mapy: kierunek ponownie OTWARTY** (cofa „pewnik" o mapach płaskich bez ściany). Autor rozważa zostanie przy widoku ze ścianą, jak dziś i jak w The Binding of Isaac. Pewne: tła mają być **malowane**, bez sztywnych, widocznych ram. Pięć makiet płaskich układów (siatka, ścieżka, wyspy, pierścień, tory) jest w artefakcie „fale, walka i armia" jako materiał do namysłu. Próba: dwa tła ze ścianą w three.js (loch i biuro/archiwum).
 - **Zamysł pola gry:** rozstawianie pułapek przypomina tower defense, ale sens jest inny – **czyścimy pomieszczenia**; demony nie mają celu, do którego idą, i nie bronimy przejścia. Miejsca na pułapki (sloty) istnieją w zasadach, ale **nie są dosłownie narysowane** jako kratki.
 - **Pułapki:** cała szesnastka przemalowana – bez złota, prąd w błękicie `#559fe8` / `#275290` (tokeny `volt`, `volt-dark`).
+- **Niebieski:** wariant „C elektryczny" – `volt` `#559fe8`, `volt-dark` `#275290` (na razie; może wrócić do zmiany). Cyfry odliczania przerwy w liczniku w `volt` zamiast złota.
+- **Pułapki bez złota zaakceptowane.** Rodzina mechaniczna zostaje jak jest; później ewentualnie wyróżnić ją szarościami i odrobiną czerwieni.
+- **Ikona Złomu:** czerwone koło zaworu z ukosa (w grze); pozostałe próby usunięte. Obawa autora: reszta ikon ma perspektywę frontalną.
+- **Poprawki pola gry z 25.12 (paski życia, przerwa w liczniku, alarm czasu, kwit po fali, znacznik hordy) zaakceptowane** – „wygląda dobrze i spójnie".
+
+### Pytania odłożone na później (25.12.2026)
+- **Automat bitewny – wygląd i przemiana:** który układ rur (pięć nakładek `assets/sprites/v3/roj/reel_pipes_{feed,ring,sides,alembic,lever}_*.png`; plansza porównawcza była w scratchpadzie; rada Reżysera: „zasilanie komór" po odchudzeniu), jak ma wyglądać przemiana zwykły → bitewny, co z zielonym kręgiem pod roletą, jak pokazać graczowi tryb po usunięciu tabliczki.
+- **Deszcz monet rzucony w walce:** czeka do przerwy („czeka N kręceń") czy działa od razu na bębnach bitewnych.
+- **Mapy:** ze ścianą czy płaskie; sloty jako „meble" niewidoczne do chwili stawiania.
+- **Sztandar-zwój** (w zapasie), **karteczka „+N za zapas czasu"** na starcie hordy (przenieść po walce?), **zwykła tarcza sigili zielona** (zostawić?).
+
+### Zamysł pola gry – doprecyzowanie (25.12.2026, noc)
+- **Pewnik:** demony nie idą do celu – zajmują pomieszczenie i niszczą sprzęt; wygrywamy, gdy sala jest pusta (czyścimy, nie bronimy przejścia).
+- **Do namysłu:** sloty jako „meble" wmalowane w salę. Zastrzeżenie autora: jeśli dojdą jednostki biegające po sali, zrobi się to dużo bardziej skomplikowane.
+- **Pewnik:** w obrębie jednego piętra układ pomieszczenia (miejsca na pułapki) jest STAŁY – nie zmienia się co falę/rundę.
+- **Otwarte, większy temat:** co się dzieje z pułapkami i układem przy przechodzeniu MIĘDZY piętrami.
