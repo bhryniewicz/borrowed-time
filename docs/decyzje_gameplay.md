@@ -310,3 +310,5 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - Oddzielne czasy przerwy i piętra.
 - **Sztandar-zwój na papierze z gry:** do zapasu; decyzja po obejrzeniu nowej wersji znacznika hordy.
 - **Grafiki pułapek: zostaje pierwsza wersja** (druga odrzucona). Kolory pułapek: głównie szarości metalu; **złoto znika z maszyn** (na razie tylko monety); czerwień jako akcent (proporce – robocza propozycja: bordo, żywa czerwień dla żaru); zielony = duch, dym, celownik; **prąd = niebieski** i w rodzinie Tesla ma go być więcej niż zielonego; błękit dobrać najlepszy pod paletę.
+- **Ikona Złomu:** kierunek = zawór, w jednym–dwóch kolorach jak reszta ikon (odmiany `scrap_valve_*`; wybór odmiany otwarty).
+- **Automat zwykły zostaje kamienny** (lochowy, „praktycznie git"). **Automat bitewny** ma być bardziej rozbudowany i lekko steampunkowy: krąg wokół bębnów zostaje, na dzisiejszej podstawie dochodzą zwykłe rury i nieliczne czerwone zawory (kierunek: maszyna Alembiku, dokładniej). Obudowy kocioł / organy / prasa odrzucone.
