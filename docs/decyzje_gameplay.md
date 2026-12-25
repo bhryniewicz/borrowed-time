@@ -276,3 +276,13 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - Monety = pieniądz firmy (bez limitu); Para = energia pułapek i automatu bitewnego.
 - Ucieka motyw ocalonych – pomysł autora: zamiast ocalenia **przechwycenie** stwora i przerobienie go na pracownika. Do osobnej rozmowy.
 - Lore dorobimy później. Wdrożenie odłożone; pełna notatka w artefakcie „Undevil Inc. – Para zamiast Dusz".
+
+## Dopisane 25.12.2026 – kolory, Złom, pakty
+
+- **Paleta:** dochodzi niebieski dla Tesli (`volt`, `volt-dark`). Czystej bieli nie dodajemy (szarości wystarczą, także do pary). Żółci papieru nie dodajemy – papiery/druki zostają takie, jak są dziś, i są wzorcem dla nowych elementów papierowych.
+- **Zielony zostaje** jako ważny kolor gry; Para może mieć zielone oznaczenie, żeby się wyróżniała.
+- **Złom zostaje** walutą Maszyn/pułapek; ikona Złomu do zmiany, żeby lepiej pasowała.
+- **Pakty z diabłem zostają** – koncept działa także przy odejściu od motywu religijnego (wzór tonu: układ z diabłem jak w grach roguelike).
+- **Znaki fal na sztandarze:** tylko trzy (zwykła, mini-boss, boss), w stylu stempli; duży zestaw ikon fal nie wchodzi do gry.
+- **Przycisk startu fali:** warianty-rekwizyty z roju odrzucone (kołowrót na pewno); kierunek: sztandar-zwój na dzisiejszym papierze, który zwija się w taśmę fal.
+- **Automat bitewny** (pierścień komór, znaczniki) w każdej fali, zwykły w przygotowaniach i przerwie; przełącznik `phase.battle_reel_every_wave`.
