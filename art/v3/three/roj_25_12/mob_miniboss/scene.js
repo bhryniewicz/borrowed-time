@@ -21,18 +21,18 @@ const K = {
     { px: -3, py: -4, lean: .02, twist: -.35, nod: -.1, hr: [-14, 47, 31], hl: [24, 58, -16], sway: 3, orb: .25, open: 1 },
     { px: -4, py: -2, lean: .14, twist: -.45, nod: .08, hr: [-9, 82, 34], hl: [26, 54, -16], sway: 2, orb: .55, open: 1, jaw: .3 },
     { px: -4, py: 0, lean: .2, twist: -.4, nod: .18, hr: [3, 101, 28], hl: [24, 50, -18], sway: -2, orb: .95, open: 1, jaw: .7, watch: .4 },
-    { px: 5, py: -5, lean: -.24, twist: .5, nod: .2, hr: [43, 69, 16], hl: [9, 48, -27], sway: -10, orb: 1.15, sigil: 1, open: 1, jaw: 1, watch: -.9 },
-    { px: 5, py: -5, lean: -.2, twist: .46, nod: .16, hr: [42, 67, 17], hl: [10, 47, -27], sway: -6, orb: .55, sigil: 1.22, open: 1, jaw: 1, watch: .6 },
-    { px: 3, py: -3, lean: -.12, twist: .25, nod: .05, hr: [33, 55, 22], hl: [16, 49, -23], sway: 4, orb: .2, open: 1, jaw: .4, watch: -.3 },
+    { px: -2, py: -5, lean: -.13, twist: .45, nod: .24, hr: [40, 59, -1], hl: [-5, 50, -30], sway: -10, orb: 1.15, sigil: 1, open: 1, jaw: 1, watch: -.9 },
+    { px: -2, py: -5, lean: -.11, twist: .42, nod: .2, hr: [39, 58, 0], hl: [-4, 49, -30], sway: -6, orb: .55, sigil: 1.22, open: 1, jaw: 1, watch: .6 },
+    { px: 0, py: -3, lean: -.12, twist: .25, nod: .05, hr: [32, 52, 13], hl: [14, 50, -25], sway: 4, orb: .2, open: 1, jaw: .4, watch: -.3 },
     { px: 1, py: -1, lean: -.03, twist: .08, hr: [20, 42, 26], hl: [22, 51, -19], sway: 2, watch: .15 }],
   // die: zachwianie, kolana, klęk; od klatki 4 rozpad robi pack.py (próg szumu), cylinder spada osobno
   die: [{ px: -5, lean: .32, twist: .25, nod: .45, jaw: 1, hr: [4, 58, 34], hl: [22, 70, -24], sway: -6, watch: .7 },
     { px: -5, py: -7, lean: .16, twist: .1, nod: .2, jaw: 1, hr: [12, 60, 22], hl: [23, 58, -18], sway: 3, watch: -.4 },
-    { px: -3, py: -16, lean: -.05, nod: -.1, jaw: .8, hr: [17, 50, 18], hl: [21, 46, -16], fr: [-16, 5, 13], toeR: -.8, sway: 5, hat: [22, 74, 6, -.5] },
-    { px: 0, py: -26, lean: -.24, nod: -.35, jaw: .5, hr: [22, 24, 22], hl: [25, 30, -16], fr: [-20, 6, 13], fl: [-12, 6, -10], toeR: -1.2, toeL: -1.2, sway: 3, hat: [30, 42, 14, -1.4] },
-    { px: 1, py: -29, lean: -.42, nod: -.5, jaw: .3, hr: [25, 7, 23], hl: [29, 8, -16], fr: [-21, 6, 13], fl: [-14, 6, -10], toeR: -1.3, toeL: -1.3, hat: [35, 10, 20, -2.6] }],
+    { px: -3, py: -16, lean: -.05, nod: -.1, jaw: .8, hr: [17, 50, 18], hl: [21, 46, -16], fr: [-16, 10, 13], toeR: -.8, sway: 5, hat: [22, 74, 6, -.5] },
+    { px: 0, py: -20, lean: -.3, nod: -.35, jaw: .5, hr: [22, 24, 22], hl: [25, 30, -16], fr: [-18, 13, 13], fl: [-15, 12, -10], toeR: -1.2, toeL: -1.2, sway: 3, hat: [30, 42, 14, -1.4] },
+    { px: 1, py: -21, lean: -.55, nod: -.5, jaw: .3, hr: [25, 15, 21], hl: [29, 14, -16], fr: [-18, 13, 13], fl: [-15, 12, -10], toeR: -1.3, toeL: -1.3, hat: [38, 19, 16, -2.6] }],
 };
-const HATS = [[37, 9, 21, -2.2], [38, 3.4, 22, -1.72], [38, 3.4, 22, -1.72], [38, 3.4, 22, -1.72], [38, 3.4, 22, -1.72]];
+const HATS = [[41, 15, 16, -2.1], ...Array(4).fill([42, 11, 16, -1.75])];
 function pose(s, i) {
   const p = { ...REST }, w = TAU * i / COUNT[s];
   if (s === 'idle') {
@@ -43,7 +43,7 @@ function pose(s, i) {
     const a = foot(i / 8), c = foot(i / 8 + .5), sw = Math.cos(w);          // klatka 0: prawa (bliższa) stopa z przodu, uderza o ziemię
     Object.assign(p, { fr: [a[0], a[1], 12], fl: [c[0], c[1], -9], toeR: a[2], toeL: c[2], py: -3.2 + 2.4 * -Math.cos(2 * w - .7), lean: -.09 + .02 * Math.cos(2 * w), roll: .06 * Math.sin(w), twist: -.17 * sw,
       nod: .06 * Math.cos(2 * w + .8), hr: [9 - 15 * sw, 38 + 3 * Math.abs(sw), 28], hl: [24 + 6 * sw, 51 + 1.5 * Math.cos(2 * w), -18], sway: -4 + 3 * Math.sin(2 * w), side: 1.5 * Math.sin(w), watch: .4 * Math.sin(2 * w + .5) });
-  } else if (s === 'die' && i > 4) Object.assign(p, K.die[4], { hat: HATS[i - 5], py: -29 - Math.min(i - 4, 3) * 1.2 });
+  } else if (s === 'die' && i > 4) Object.assign(p, K.die[4], { hat: HATS[i - 5], py: -21, lean: -.55 - Math.min(i - 4, 3) * .05 });
   else Object.assign(p, K[s][i]);
   return p;
 }
@@ -146,6 +146,7 @@ function build(P) {
   bar(W, 'brass', 20, V(0, 0, 0), V(0, -9, 0), .8);
   put(W, new THREE.CylinderGeometry(5.3, 5.3, 2.2, 22), 'brass', 21, [1, -13.5, 0], [0, 0, Math.PI / 2]);
   put(W, new THREE.CylinderGeometry(3.9, 3.9, 2.8, 22), 'dial', 22, [1.3, -13.5, 0], [0, 0, Math.PI / 2]);
+  bar(W, 'mouth', 23, V(2.9, -13.5, 0), V(2.9, -10.6, 0), .55); bar(W, 'mouth', 23, V(2.9, -13.5, 0), V(2.9, -13.9, 2.2), .55);
   /* głowa */
   const H = new THREE.Group(); H.position.set(15.5, 38.5, 0); H.rotation.set(0, -P.twist * .75 - .12, P.nod - P.lean * .5 + .06); T.add(H);
   ell(H, 'skin', 30, [0, 3.4, 0], [8, 7.6, 7]);
@@ -188,16 +189,16 @@ function build(P) {
       hand(G, o + 8, wr, P.open ? d : V(.35, -.94, 0).normalize(), P.open);
       if (P.orb) { const c = wr.clone().addScaledVector(d, 11 + 3 * P.orb); ell(G, 'orb', 110, c.toArray(), [8 * P.orb, 8 * P.orb, 8 * P.orb]); G.userData.orb = c; }
       if (P.sigil) {                                                     // krąg zaklęcia przed dłonią
-        const Q = new THREE.Group(); Q.position.copy(wr).addScaledVector(d, 13); Q.quaternion.setFromUnitVectors(V(0, 0, 1), V(1, 0, .55).normalize()); G.add(Q);
-        const R = 19 * P.sigil; put(Q, new THREE.TorusGeometry(R, .9, 6, 48), 'orb', 111); put(Q, new THREE.TorusGeometry(R * .74, .6, 6, 40), 'orb', 112);
+        const Q = new THREE.Group(); Q.position.copy(wr).addScaledVector(d, 15); Q.quaternion.setFromUnitVectors(V(0, 0, 1), V(1, 0, .55).normalize()); G.add(Q);
+        const R = 14 * P.sigil; put(Q, new THREE.TorusGeometry(R, .9, 6, 48), 'orb', 111); put(Q, new THREE.TorusGeometry(R * .74, .6, 6, 40), 'orb', 112);
         for (let k = 0; k < 8; k++) { const a = k / 8 * TAU + P.sigil * 2; bar(Q, 'orb', 113, V(Math.cos(a) * R * .74, Math.sin(a) * R * .74, 0), V(Math.cos(a) * R * 1.12, Math.sin(a) * R * 1.12, 0), .9, .3); }
       }
     } else {                                                             // księga zmian w lewej ręce
       hand(G, o + 8, wr, V(.8, .3, 0).normalize(), 0);
-      const B = new THREE.Group(); B.position.copy(wr).add(V(4, 6, 2)); B.rotation.set(-.15, -.55, .3 + P.lean * .6); G.add(B);
+      const B = new THREE.Group(); B.position.copy(wr).add(V(6, 6, 3)); B.rotation.set(0, -.7, 0); G.add(B);
       put(B, new THREE.BoxGeometry(2, 20, 15), 'hat', 104, [-1.2, 0, 0]); put(B, new THREE.BoxGeometry(1.4, 17.5, 12.6), 'paper', 105, [.5, -.6, 0]);
       put(B, new THREE.BoxGeometry(2.4, 3, 6), 'brass', 106, [.8, 9.2, 0]);
-      for (let k = 0; k < 4; k++) put(B, new THREE.BoxGeometry(.6, .9, 8 - 3 * hash(k + 3)), 'mouth', 107, [1.4, 4.6 - k * 3.4, 0]);
+      for (let k = 0; k < 4; k++) put(B, new THREE.BoxGeometry(.6, 1, k === 3 ? 5 : 9), 'mouth', 107, [1.4, 5 - k * 3.1, k === 3 ? -2 : 0]);
     }
   }
   /* nogi */

@@ -84,7 +84,7 @@ def paint(c, heat=0.0):
         out[mat == 11, :3] = C["scab-dark"] if heat > .6 else C["scab-deep"]
         out[mat == 12, :3] = C["scab-dark"] if heat > .7 else C["scab-deep"]
         h = np.isin(mat, (2, 3, 4)) & ~line
-        w = np.round(.5 * heat * 6) / 6 * np.clip(1.5 - np.abs(r - 36) / 40, .3, 1)
+        w = np.round(.32 * heat * 8) / 8 * np.clip(1.5 - np.abs(r - 36) / 40, .3, 1)
         out[h, :3] = (out[..., :3] * (1 - w[..., None]) + C["alarm"] * w[..., None])[h]
     out[line, :3] = C["void-deep"]
     ring = np.zeros_like(on)
@@ -143,15 +143,16 @@ def drain(f, seg=0):
     bite = tr & (b < 3 + 9 * ((f + 1) % 6) / 6) & ((np.floor(r) + f) % 2 == 0)      # poszarpany, nadgryziony brzeg
     o[bite] = col("scab-dark")
     rng = np.random.default_rng(3)
+    bits = []
     for j in range(9):                                # odpryski: promień rośnie co klatkę, pętla się domyka
         p = ((f + j * 5 / 3) % 6) / 6
-        ang = np.radians(seg * 15 + rng.uniform(-22, 10) - p * 10)
-        rad = 33 + p * 13
-        px, py = int(c + np.sin(ang) * rad), int(c - np.cos(ang) * rad)
-        s = 2 if p < .5 else 1
+        ang, rad = np.radians(seg * 15 + rng.uniform(-26, 12) - p * 12), 33.5 + p * 12
         if p < .92:
-            o[max(py - 1, 0):py + s + 1, max(px - 1, 0):px + s + 1][o[max(py - 1, 0):py + s + 1, max(px - 1, 0):px + s + 1][..., 3] == 0] = col("void-deep")
-            o[py:py + s, px:px + s] = col("bone" if p < .25 else "alarm" if p < .6 else "blood")
+            bits.append((int(c + np.sin(ang) * rad), int(c - np.cos(ang) * rad), 2 if p < .4 else 1, p))
+    for px, py, s, _ in bits:
+        o[py:py + s, px - 1:px + s + 1] = o[py - 1:py + s + 1, px:px + s] = col("void-deep")
+    for px, py, s, p in bits:
+        o[py:py + s, px:px + s] = col("bone" if p < .25 else "alarm" if p < .6 else "blood")
     return o
 
 

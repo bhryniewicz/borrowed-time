@@ -63,14 +63,14 @@ function build(kind, f) {
     slab(e, 0, 4, 'wax', 1.8, [], o); ring(0, 0, 4, 7.2, .8, 'wax', o); mark(.2, .4, 3.6, .46, 'wax', o, 1.1, false); };
   // maska rogatego: brwi, oczy, krata ust
   const head = (x, y, z, q, eye, wide) => { const o = new THREE.Group(); o.position.set(x, y, z); o.scale.setScalar(q); g.add(o);
-    for (const s of [-1, 1]) horn((wide ? [[7, 8, 2], [17, 13, 4], [30, 11, 6], [41, 15, 7], [45, 26, 6], [38, 33, 4]] : [[7, 8, 2], [15, 13, 4], [21, 20, 5], [20, 29, 4], [13, 33, 3]]).map(([a, b, d]) => [a * s, b, d]), wide ? 6 : 5, 'horn', o);
+    for (const s of [-1, 1]) horn((wide ? [[7, 8, 2], [17, 13, 4], [30, 11, 6], [41, 13, 7], [46, 21, 6], [41, 27.5, 4]] : [[7, 8, 2], [15, 13, 4], [21, 19, 5], [21, 27, 4], [15, 31.5, 3]]).map(([a, b, d]) => [a * s, b, d]), wide ? 6 : 5, 'horn', o);
     slab([[-13, 11], [-6, 15], [0, 12], [6, 15], [13, 11], [15.5, 3], [11, -6], [7.5, -14], [0, -19], [-7.5, -14], [-11, -6], [-15.5, 3]], 0, 9, 'iron', 4, [], o);
     slab([[-2.2, 9], [0, 12.5], [2.2, 9], [1.6, 0], [3.4, -5], [0, -7], [-3.4, -5], [-1.6, 0]], 6, 12, 'steel', 1.4, [], o);
     for (const s of [-1, 1]) { slab([[2.6, 1.2], [11.6, 6], [10.6, 1], [5.5, -1.6]].map(([a, b]) => [a * s, b]), 9, 9.8, eye ? 'ember' : 'dark', 0, [], o);
       const b = slab([[1.8, 2.6], [12.6, 8.4], [13, 11], [2, 6]].map(([a, d]) => [a * s, d]), 7, 12, 'steel', 1, [], o); }
     for (const a of [-4.4, -1.5, 1.5, 4.4]) box(a - .7, a + .7, -14.5 + Math.abs(a) * .5, -9.4, 8.6, 9.6, 'dark', o); };
   // żarnik za kratą
-  const lamp = (x, y, w, h, on = true) => { frame(x - w, x + w, y - h, y + h, 3, 4, 10, 2.5, 'steel'); box(x - w + 2, x + w - 2, y - h + 2, y + h - 2, 4, 6, on ? 'ember' : 'dark'); for (const a of [-1, 0, 1]) box(x + a * w * .42 - .6, x + a * w * .42 + .6, y - h + 2, y + h - 2, 7, 8.5); };
+  const lamp = (x, y, w, h, on = true) => { frame(x - w, x + w, y - h, y + h, 3, 6, 12, 2.5, 'steel'); box(x - w + 2, x + w - 2, y - h + 2, y + h - 2, 6, 8, on ? 'ember' : 'dark'); for (const a of [-1, 0, 1]) box(x + a * w * .42 - .6, x + a * w * .42 + .6, y - h + 2, y + h - 2, 9, 10.5); };
   const bolts = (list, z, q, m) => list.forEach(([x, y]) => nut(x, y, z, q, m));
   const eye = f.eye ?? 1, sk = f.seal ?? 1;
 
@@ -96,7 +96,7 @@ function build(kind, f) {
     chain([[84, 68, 11], [120, 60.5, 13], [180, 58.5, 13], [240, 61, 13], [280, 69, 11]], 2.4);
     for (const x of [84, 281]) { disc(x, 69, 6, 13, 4.6, 'iron'); nut(x, 69, 13.4, 2.2, 'brass'); }
     bolts([[283, 36], [283, 17], [198, 18.5], [214, 18.5], [230, 18.5]], 9.6, 1.9);
-    seal(257, 24, 11, 1.15, sk, 17);
+    seal(272, 19, 11, 1.02, sk, 11);
   }
   if (kind === 'boss') {
     // proporce za płytą, płyta w dwóch warstwach
@@ -104,7 +104,7 @@ function build(kind, f) {
     slab([[20, 18], [128, 18], [134, 12], [226, 12], [232, 18], [340, 18], [350, 28], [350, 66], [340, 76], [214, 76], [206, 83], [154, 83], [146, 76], [20, 76], [10, 66], [10, 28]], 0, 7, 'stone', 2.6);
     frame(14, 346, 21, 73, 5, 6, 11, 9, 'steel', 1.6);
     frame(61, 299, 25, 67, 3.4, 6, 11, 4, 'brass', 1.1); field(64.4, 295.6, 28.4, 63.6, 7.4);
-    for (const x of [40, 320]) lamp(x, 50, 13, 14, !!eye || f.dx === undefined);
+    for (const x of [40, 320]) lamp(x, 50, 13, 14, !!eye);
     // tabliczka na liczbę
     slab(cut(132, 228, 3, 23, 4), 5, 13, 'iron', 1.6); frame(135, 225, 5, 21, 2, 12, 14.5, 3, 'brass', .8); field(137, 223, 7, 19, 13.4);
     head(180, 82, 12, 1.05, eye, true);
@@ -119,12 +119,13 @@ function build(kind, f) {
     slab(cut(6, 204, 41, 46, 2), 0, 5, 'iron', 1.3); for (const x of [6, 204]) { disc(x, 43.5, 0, 6, 4, 'steel'); nut(x, 43.5, 6.4, 1.8, 'brass'); }
     for (const x of [28, 182]) { box(x - 3, x + 3, 40, 47, 0, 7, 'steel'); chain([[x, 40, 6], [x, 31, 6]], 1.9); }
     slab(cut(8, 202, 3, 33, 5), 0, 5, 'iron', 1.8); frame(10, 200, 5, 31, 2.6, 4, 7, 4, 'steel', 1);
-    frame(50, 196, 7, 29, 2, 5, 7.6, 2, 'brass', .7); field(52, 194, 9, 27, 5.4);
+    frame(49, 196, 7, 29, 2, 5, 7.6, 2, 'brass', .7); field(51, 194, 9, 27, 5.4);
     // klepsydra położona na boku: piasek nie spada
-    const o = new THREE.Group(); o.position.set(31, 18, 11); o.rotation.z = Math.PI / 2; g.add(o);
-    add(new THREE.LatheGeometry([[0, -11], [6.4, -11], [6.8, -8], [5, -3.6], [1.3, 0], [5, 3.6], [6.8, 8], [6.4, 11], [0, 11]].map(([a, b]) => new THREE.Vector2(a, b)), 28), 'glass', 0, 0, 0, o);
-    for (const s of [-1, 1]) { add(new THREE.CylinderGeometry(8.4, 8.4, 2.6, 28), 'brass', 0, s * 12.4, 0, o);
-      const m = slab([[-4.4, s * 10.6], [-4.8, s * 7], [-3.2, s * 3.6], [-1, s * 3], [-1, s * 10.6]].map(([a, b]) => [a, b]), 6, 7.6, 'sand', 0, [], o); }
+    disc(30, 18, 3, 7.4, 15.4, 'brass', g, 14.6); disc(30, 18, 6, 7.8, 13, 'field');
+    const o = new THREE.Group(); o.position.set(30, 18, 14); o.rotation.z = Math.PI / 2; g.add(o);
+    add(new THREE.LatheGeometry([[0, -8.6], [5.6, -8.6], [6.2, -6.4], [4.6, -3], [1, 0], [4.6, 3], [6.2, 6.4], [5.6, 8.6], [0, 8.6]].map(([a, b]) => new THREE.Vector2(a, b)), 28), 'glass', 0, 0, 0, o);
+    for (const s of [-1, 1]) { add(new THREE.CylinderGeometry(7.8, 7.8, 2.4, 28), 'steel', 0, s * 9.8, 0, o);
+      const m = slab([[-5, s * 8.4], [-5.2, s * 6.2], [-3.4, s * 3], [-.6, s * 1.6], [.4, s * 8.4]].map(([a, b]) => [a, b]), 6, 7.6, 'sand', 0, [], o); }
     }
   if (kind === 'cleared') {
     // pismo: arkusz z postrzępionym brzegiem i dwoma ćwiekami
@@ -134,7 +135,7 @@ function build(kind, f) {
     if (f.ink) { const fr = (x0, x1, y0, y1, t) => slab(cut(x0, x1, y0, y1, 3), 2, 2.4, 'ink', 0, [cut(x0 + t, x1 - t, y0 + t, y1 - t, 2)]);
       fr(11, 179, 11, 66, 2.6); fr(15.4, 174.6, 15.4, 61.6, 1.1); mark(39, 38.5, 2, 1.13, 'ink', g, .1);
       box(63, 168, 29, 30, 2, 2.4, 'ink'); }
-    if (f.st !== undefined) { const o = new THREE.Group(), t = f.st; o.position.set(95 + t * 6, 38.5 + t * 14, 5 + t * 40); o.rotation.set(-.5 * t, 0, -.16 * t); o.scale.setScalar(1 + .1 * t); g.add(o);
+    if (f.st !== undefined) { const o = new THREE.Group(), t = f.st; o.position.set(95 + t * 6, 38.5 + t * 8, 5 + t * 40); o.rotation.set(-.5 * t, 0, -.16 * t); o.scale.setScalar(1 + .1 * t); g.add(o);
       const l = f.ink ? .82 : 1; o.scale.multiplyScalar(l);
       slab(cut(-86, 86, -29, 29, 4), -3, 0, 'wax', 0, [], o); slab(cut(-87, 87, -30, 30, 5), 0, 8, 'wood', 2, [], o); 
       slab(cut(-80, 80, -23, 23, 4), 7, 11, 'iron', 1.6, [], o); for (const x of [-73, 73]) for (const y of [-16, 16]) nut(x, y, 11, 2.2, 'brass', o);

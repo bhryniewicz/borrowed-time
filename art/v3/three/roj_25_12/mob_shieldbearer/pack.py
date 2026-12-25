@@ -16,19 +16,19 @@ N, S = 80, 8
 COUNT = {"idle": 6, "walk": 8, "hit": 4, "die": 8}
 FPS = {"idle": 6, "walk": 10, "hit": 12, "die": 10}
 mix = lambda a, b, t=.5: C[a] * (1 - t) + C[b] * t
-RAMP = {1: [C["scab-deep"], mix("scab-deep", "scab-dark"), C["scab-dark"], mix("scab-dark", "flesh-dark"), C["flesh-dark"], C["flesh"]],
+RAMP = {1: [C["scab-deep"], mix("scab-deep", "scab-dark"), C["scab-dark"], mix("scab-dark", "scab", .6), mix("scab", "flesh-dark", .45), mix("scab", "flesh-dark", .85), mix("flesh-dark", "flesh", .7)],
         2: [C["flesh-dark"], C["flesh"], C["bone-shade"], C["bone"]],
         3: [C["void"], C["void-2"], C["panel"], C["ash-light"], mix("ash-light", "flesh"), C["flesh"]],
         4: [C["void"], C["panel"], C["ash-light"], mix("ash-light", "flesh"), C["flesh"], C["bone-shade"]],
         5: [C["scab-deep"], mix("scab-deep", "gold-dark"), C["gold-dark"], C["gold"], mix("gold", "bone")],
         6: [C["alarm"]], 7: [C["scab-deep"], C["scab-dark"], C["scab"], mix("scab", "blood")],
-        8: [C["grace"]], 9: [mix("void", "grace-dark", .45), mix("void", "grace-dark", .75), C["grace-dark"], mix("grace-dark", "grace"), C["grace"]],
+        8: [C["grace"]], 9: [mix("void", "grace-dark", .35), mix("void", "grace-dark", .6), mix("void", "grace-dark", .85), C["grace-dark"], mix("grace-dark", "grace", .5), C["grace"]],
         10: [C["bone"]], 11: [C["void"], C["void-2"], C["panel"], C["ash-light"]]}
-GAIN = {1: 1.25, 2: 1.5, 3: 1.25, 4: 1.35, 5: 1.45, 6: 1, 7: 1.4, 8: 1, 9: 1.25, 10: 1, 11: 1.2}
+GAIN = {1: .88, 2: 1.5, 3: 1.25, 4: 1.35, 5: 1.45, 6: 1, 7: 1.4, 8: 1, 9: .74, 10: 1, 11: 1.2}
 rng = np.random.default_rng(7)
-big = np.kron(rng.random((20, 20)), np.ones((4, 4)))
-NOISE = .55 * big + .45 * np.kron(rng.random((40, 40)), np.ones((2, 2)))        # szum rozpadu, stały w kadrze
-MELT = {2: .12, 3: .34, 4: .58, 5: .82}                                         # die: ile ciała już się rozpadło
+soft = lambda n: np.asarray(Image.fromarray(rng.random((n, n)).astype(np.float32)).resize((N, N), Image.BICUBIC))
+NOISE = .72 * soft(14) + .28 * soft(34)        # szum rozpadu, stały w kadrze
+MELT = {2: .10, 3: .36, 4: .72}                                         # die: ile ciała już się rozpadło
 MELT_SHIELD = {5: .3, 6: .68}
 
 
@@ -78,6 +78,11 @@ def frame(raw, strip, f):
                 k[gone] = mat[gone] = 0
                 on = k > 0
         edge &= on
+        puff = on & (mat == 9)                                                  # dym rzednie dziurami, z klatki na klatkę coraz bardziej
+        thin = puff & (np.roll(NOISE, (-3 * f, 2 * f), (0, 1)) < (0, 0, .22, .28, .34, .40, .44, .46)[f])
+        k[thin] = mat[thin] = 0
+        on = k > 0
+        edge &= on
     seam, rim = np.zeros_like(on), np.zeros_like(on)
     for dx, dy in AROUND:
         q, zq = shift(k, dx, dy), shift(z, dx, dy)
@@ -97,7 +102,7 @@ def frame(raw, strip, f):
         e = [0, 0, .25, .45, .25, 0][f]
         img[mat == 8] = mix("grace", "bone", e)
         img[mat == 6] = mix("alarm", "bone", e * .5)
-    img[edge] = C["grace"]
+    img[edge] = mix("grace-dark", "grace", .6)
     out = np.zeros((N, N, 4), np.uint8)
     out[on] = np.c_[img[on].round(), np.full(on.sum(), 255)]
     ring = np.zeros_like(on)

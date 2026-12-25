@@ -2,7 +2,7 @@
 // 1 jednostka = 1 komórka sprite'a (2 px ekranu). Lokalnie demon patrzy w +x; YAW obraca go w prawo i ku kamerze.
 import * as THREE from 'three';
 
-const N = 80, S = 8, TILT = 11 * Math.PI / 180, YAW = 38 * Math.PI / 180, FLOOR = 5, UP = 1 / Math.cos(TILT);
+const N = 80, S = 8, TILT = 11 * Math.PI / 180, YAW = 38 * Math.PI / 180, FLOOR = 6, UP = 1 / Math.cos(TILT);
 // materiały: 1 skóra, 2 kość, 3 stal tarczy, 4 obręcz/rygle, 5 mosiądz, 6 żar, 7 płótno, 8 ektoplazma, 9 dym, 10 iskra, 11 ciemne żelazo
 const light = new THREE.Vector3(-.48, .66, .58).normalize();
 const VS = 'varying vec3 n; varying vec3 p; varying vec3 o; void main(){ n = transpose(inverse(mat3(modelMatrix))) * normal; o = position; vec4 q = modelMatrix * vec4(position,1.); p = q.xyz; gl_Position = projectionMatrix * viewMatrix * q; }';
@@ -43,18 +43,18 @@ function horn(id, pts, r) {                    // rura zwężana do szpica
 }
 
 function shield(P) {                           // lokalnie: lico w +x, środek w 0
-  const R = 17.5, g = G();
+  const R = 16.4, g = G();
   const cyl = (id, r0, r1, h, x, seg = 40) => { const m = M(new THREE.CylinderGeometry(r1, r0, h, seg), id, x, 0, 0); m.rotation.z = -Math.PI / 2; return m; };
   next(); g.add(cyl(4, R, R, 4.4, 0)); { const t = M(new THREE.TorusGeometry(R - 1.3, 1.7, 8, 44), 4, 2.2, 0, 0); t.rotation.y = Math.PI / 2; g.add(t); }
   next(); g.add(cyl(3, R - 2.6, R - 3.6, 2, 2.6));
-  next(); { const t = M(new THREE.TorusGeometry(10.6, .75, 6, 36), 11, 3.7, 0, 0); t.rotation.y = Math.PI / 2; g.add(t); }
-  next(); for (let i = 0; i < 8; i++) { const a = (i + .5) / 8 * Math.PI * 2; g.add(ball(2, [4, Math.cos(a) * 12.7, Math.sin(a) * 12.7], 1.05)); }
+  next(); { const t = M(new THREE.TorusGeometry(10, .75, 6, 36), 11, 3.7, 0, 0); t.rotation.y = Math.PI / 2; g.add(t); }
+  next(); for (let i = 0; i < 8; i++) { const a = (i + .5) / 8 * Math.PI * 2; g.add(ball(2, [4, Math.cos(a) * 11.9, Math.sin(a) * 11.9], 1.05)); }
   next(); for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; g.add(limb(4, [0, Math.cos(a) * (R - 1), Math.sin(a) * (R - 1)], [0, Math.cos(a) * (R + 2.1), Math.sin(a) * (R + 2.1)], 1.7, 1.7, 8)); }
   next(); const w = new THREE.Group(); w.position.x = 5.6; w.rotation.x = P.wheel;                          // koło zamka
   { const t = M(new THREE.TorusGeometry(7, 1.05, 8, 28), 5); t.rotation.y = Math.PI / 2; w.add(t); }
   for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; w.add(limb(5, [0, 0, 0], [0, Math.cos(a) * 8.8, Math.sin(a) * 8.8], .85, .85, 6)); }
   g.add(w); next(); g.add(cyl(5, 3.5, 3.1, 2.4, 6.2, 14)); next(); g.add(cyl(6, 1.9, 1.9, .6, 7.5, 12));
-  next(); g.add(box(11, 3.6, 4.4, 5, -.5, 8, -R - 1), box(11, 3.6, 4.4, 5, -.5, -8, -R - 1));               // wyrwane zawiasy
+  next(); g.add(box(4, 3.4, 4, 3.4, 0, 8.5, -R + .6), box(4, 3.4, 4, 3.4, 0, -8.5, -R + .6));               // wyrwane zawiasy
   return g;
 }
 
@@ -82,7 +82,8 @@ function build(P) {
     next(); t.add(ball(1, [0, 1, 0], [8, 7.5, 9.5]), ball(1, [1, 11, 0], [10.5, 11.5, 11.5]));
     next(); t.add(ball(1, [0, 20.5, 0], [12.5, 10, 14]));                                                    // garb i barki
     next(); for (const [x, y, z, l] of [[-11, 21, 4, 6.5], [-7.5, 27.5, 5, 7.5], [-10.5, 13.5, 5, 5], [-1, 29.5, 6, 6]]) t.add(limb(2, [x, y, z], [x - l * .85, y + l * .65, z + .5], 2, .25, 8));
-    next(); for (const [a, b] of [[[-6.5, 24.5, 11.6], [-10.6, 18, 10]], [[-10.6, 18, 10], [-7.4, 16.6, 12.2]], [[-7.4, 16.6, 12.2], [-10.2, 9.5, 8.6]]]) t.add(limb(8, a, b, 1.15, .95, 6));   // pęknięcie z ektoplazmą = słaby punkt
+    next(); { const e = [[.9, .95], [.35, .72], [.5, .45], [.02, .3], [.12, -.05]].map(([y, q]) => { const c = Math.sqrt(Math.max(1 - y * y, 0)), a = 2.05 + (.95 - q) * .5; return [Math.cos(a) * c * 12.7, 20.5 + y * 10.2, Math.sin(a) * c * 14.2]; });
+      for (let i = 0; i < 4; i++) t.add(limb(8, e[i], e[i + 1], .8, .65, 6)); }                                // pęknięcie z ektoplazmą na garbie = słaby punkt
     next(); t.add(M(new THREE.TorusGeometry(9.3, 1.4, 6, 24), 11, .4, 3, 0)); t.children.at(-1).rotation.x = Math.PI / 2;
     next(); { const s = new THREE.Shape([[-5.5, 0], [5.5, 0], [6, -9], [3.4, -8], [1.5, -13], [-1, -9], [-3.4, -12], [-6, -7]].map(([x, y]) => new THREE.Vector2(x, y))), m = M(new THREE.ShapeGeometry(s), 7, 2, 3, 10.4); m.rotation.set(-.12 - P.cloth * .5, -.25, P.cloth); t.add(m); }
     // ogon
@@ -96,11 +97,11 @@ function build(P) {
     next(); for (const z of [-2.5, 2.5]) h.add(limb(2, [8.2, -6 - P.jaw, z], [9.6, -1.6 - P.jaw, z * 1.25], 1.1, .3, 7));
     next(); h.add(box(1, 3.4, 1.8, 10.6, 4.6, 3.2, 0)); 
     next(); for (const z of [-3.3, 3.3]) h.add(ball(6, [5.7, 1.2, z], [1.5, 1.25, 1.7]));
-    for (const z of [-1, 1]) { next(); h.add(horn(2, [[0, 4, z * 4.6], [-1.5, 7, z * 9.5], [1.5, 12, z * 12.2], [6, 15.5, z * 10.5]], 2.7)); }
+    for (const z of [-1, 1]) { next(); h.add(horn(2, [[0, 4, z * 4.6], [-1.5, 7, z * 9.5], [-1, 12.5, z * 12.6], [2.5, 18, z * 11.6]], 2.5)); }
     // ramiona trzymają obręcz tarczy
     for (const z of [-1, 1]) {
       t.updateMatrix(); const sh = V([1, 21.5, z * 12.5]).applyMatrix4(t.matrix);
-      const hand = P.free ? V([10 + B.x + P.free * 3, 30 + B.y - P.free * 6 + z * 3, z * 17]) : V([P.sx + 16, 25 + P.sy * UP + (z > 0 ? 4 : 9), z > 0 ? 17.2 : -15.6]);
+      const hand = P.free ? V([10 + B.x + P.free * 3, 30 + B.y - P.free * 6 + z * 3, z * 17]) : V([P.sx + 16, 26 + P.sy * UP + (z > 0 ? 4 : 9), z > 0 ? 16 : -14.6]);
       const el = sh.clone().lerp(hand, .48).add(V([-5, -5.5, z * 4.5]));
       next(); root.add(ball(1, sh.toArray(), 6.3), limb(1, sh.toArray(), el.toArray(), 5.2, 3.9), ball(1, el.toArray(), 4));
       next(); root.add(limb(1, el.toArray(), hand.toArray(), 4.1, 3.2));
@@ -111,7 +112,7 @@ function build(P) {
   }
   part = 100;
   if (P.shield) {
-    const s = shield(P); s.position.set(18 + P.sx, 23 + P.sy * UP, 0); s.rotation.order = 'YZX'; s.rotation.set(P.roll, -.24, .16 + P.st); root.add(s);
+    const s = shield(P); s.position.set(18 + P.sx, 23.5 + P.sy * UP, P.sz); s.rotation.order = 'YZX'; s.rotation.set(P.roll, -.24, .16 + P.st); root.add(s);
     if (P.spark) { next(); const k = new THREE.Group(); k.position.set(26 + P.sx, 30, 3);
       for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283 + .3, r = P.spark * (i % 2 ? .6 : 1); k.add(limb(10, [2, Math.cos(a) * r * .35, Math.sin(a) * r * .35], [2 + (i % 3), Math.cos(a) * r, Math.sin(a) * r], .95, .3, 5)); }
       if (P.spark < 9) k.add(ball(10, [2, 0, 0], 2.4)); root.add(k); }
@@ -122,7 +123,7 @@ function build(P) {
   return world;
 }
 
-const base = () => ({ x: 0, y: 0, lean: -.1, hx: 0, hy: 0, hr: -.12, jaw: 0, tail: 0, cloth: 0, sx: 0, sy: 0, st: 0, roll: 0, wheel: .2, near: { x: -5, y: 0 }, far: { x: 5, y: 0 }, body: true, shield: true, spark: 0, free: 0, smoke: [] });
+const base = () => ({ x: 0, y: 0, lean: -.1, hx: 0, hy: 0, hr: -.12, jaw: 0, tail: 0, cloth: 0, sx: 0, sy: 0, sz: 0, st: 0, roll: 0, wheel: .2, near: { x: -5, y: 0 }, far: { x: 5, y: 0 }, body: true, shield: true, spark: 0, free: 0, smoke: [] });
 const TAU = Math.PI * 2;
 function pose(s, i) {
   const P = base();
@@ -140,10 +141,10 @@ function pose(s, i) {
     P.x = -4 * k; P.sx = -6 * k; P.sy = [1, 1, 0, 0][i]; P.st = .16 * k; P.lean = -.1 + .2 * k; P.hx = -2 * k; P.hr = -.12 + .3 * k; P.jaw = 2.6 * k;
     P.near = { x: -5 - 3 * k, y: 0 }; P.far = { x: 5 - 2 * k, y: 0 }; P.tail = -3 * k; P.cloth = -.2 * k; P.roll = [.05, .1, .04, 0][i]; P.wheel = .2 + .5 * k; P.spark = [7.5, 11, 0, 0][i];
   } else {
-    P.body = i < 6; P.shield = i < 7;
+    P.body = i < 5; P.shield = i < 7;
     P.x = [-4, -5, -5, -5, -5, -5, 0, 0][i]; P.y = [0, -3, -8, -10, -11, -11, 0, 0][i]; P.lean = [.16, .06, -.12, -.2, -.24, -.26, 0, 0][i]; P.hr = [.35, .4, .1, -.1, -.2, -.2, 0, 0][i]; P.jaw = 3;
     P.near = { x: -8, y: 0 }; P.far = { x: 3, y: 0 }; P.free = [.6, 1, 1.6, 2, 2.2, 2.3, 0, 0][i]; P.tail = [-3, -2, 0, 1, 1, 1, 0, 0][i];
-    P.st = [-.1, -.62, -1.36, -1.73, -1.73, -1.73, -1.73, 0][i]; P.sx = [1, 4, 7, 7, 7, 7, 7, 0][i]; P.sy = [0, -3, -14, -20, -20, -20, -20, 0][i];
+    P.st = [.1, .42, 1.0, 1.22, 1.22, 1.22, 1.22, 0][i]; P.sx = [0, 2, 3, 3, 3, 3, 3, 0][i]; P.sy = [0, -2, -11, -17, -17, -17, -17, 0][i]; P.sz = [0, 0, -2, -4, -4, -4, -4, 0][i]; P.roll = [0, .1, .16, .2, .2, .2, .2, 0][i];
     // kłęby: [start klatki, x, y, z, promień, wznoszenie, życie]
     for (const [a, x, y, z, r, v, L] of [[1, -12, 34, 8, 6, 4, 5], [1, 2, 44, 4, 5, 4, 4], [2, -4, 26, 13, 8, 5, 5], [2, -16, 14, 8, 6, 4, 5], [2, 9, 34, 6, 6, 5, 5], [3, -9, 38, 8, 8, 4, 5], [3, 5, 16, 14, 7, 5, 5], [4, -14, 22, 10, 7, 5, 4], [4, 0, 30, 12, 7, 5, 4], [5, 14, 7, 18, 6, 4, 3], [5, -3, 12, 14, 7, 5, 3], [5, 24, 6, 18, 5, 4, 3]]) {
       const k = i - a; if (k < 0 || k >= L) continue; const q = r * [.7, 1, .85, .6, .32][Math.round(k * 4 / (L - 1))];

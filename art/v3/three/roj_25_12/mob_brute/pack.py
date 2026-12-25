@@ -16,7 +16,7 @@ COUNT = {"idle": 6, "walk": 8, "hit": 4, "die": 8}
 MS = {"idle": 170, "walk": 120, "hit": 80, "die": 110}
 RAMP = {1: ["scab-deep", "scab-dark", "scab", "flesh-dark", "flesh"],             # skóra
         2: ["flesh-dark", "flesh", "bone-shade", "bone"],                         # rogi
-        3: ["void", "panel", "ash-light", "ash-light", "flesh", "bone-shade"],                # żelazo
+        3: ["void-deep", "void-2", "panel", "ash-light", "ash-light"],                             # żelazo
         4: ["void", "void-2", "wall-seam", "panel", "ash-light"],                 # fartuch
         5: ["alarm"], 6: ["scab-dark", "gold-dark", "gold", "gold"],
         7: ["void-deep", "scab-deep", "scab-dark", "scab", "flesh-dark"],         # sierść garbu i łba
@@ -123,14 +123,14 @@ def frame(raw, meta, s, f):
         disc(img, a, nx + 3 + (f - 4) * 3, ny + 1 - (f - 4), 2.4 - (f - 4) * .6, STEAM, f)
     if s == "walk" and f in (0, 1, 4, 5):                            # kurz spod stawianej stopy
         for j in range(2):
-            disc(img, a, 47 - (f > 2) * 14 + j * 6 + f % 4 * 2, 77 - f % 4, 2.3 - f % 4 * .7, STEAM, f + j)
+            disc(img, a, 47 - (f > 2) * 14 + j * 6 + f % 4 * 2, 75.5 - f % 4, 2.3 - f % 4 * .7, STEAM, f + j)
     if s == "die" and f >= 2:
         rng = np.random.default_rng(11)
         for j in range(24):                                          # strzępy dymu: rosną, ciągną się w górę, rzedną
             born, x0, y0, r0, vx = 2 + rng.integers(0, 4), 39 + rng.normal(0, 12), rng.uniform(40, 74), rng.uniform(3.4, 6.4), rng.uniform(-1, 1)
             t = f - born
             if 0 <= t < 6:
-                r = r0 * [.6, 1, 1, .85, .65, .4][t]
+                r = r0 * [.6, 1, 1, .85, .65, .4][t] * (1, 1, 1, 1, 1, .92, .74, .5)[f]
                 wisp(img, a, np.clip(x0 + vx * t, 12, 67), max(y0 - 5 * t, 14), r, [0, .05, .16, .3, .42, .5][t], 40 + j, f)
     if s == "die" and f >= 4:                                        # żelazne obręcze spadają z rogów na posadzkę
         for x, y, r in ((31, (56, 75, 73, 75)[f - 4], 5), (52, (52, 72, 75, 75)[f - 4], 4), (61, (62, 76, 75, 76)[f - 4], 3)):

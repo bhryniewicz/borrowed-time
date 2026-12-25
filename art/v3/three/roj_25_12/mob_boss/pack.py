@@ -130,7 +130,7 @@ def frame(raw, meta, strip, f):
     if strip == "hit" and f == 0:                                    # błysk trafienia: jasny brzeg i cała sylwetka o stopień wyżej
         img = np.where(body[..., None], img * .62 + C["bone"] * .38, img)
     if rage:                                                         # rozżarzone pęknięcia w skórze i futrze
-        cr = np.abs(noise(9, 9) - .5) < .035 + .012 * (pulse - 1.5)
+        cr = np.abs(noise(9, 6) - .5) < .022 + .02 * (pulse - 1.5)
         cr &= np.isin(mat, (7, 16)) & on & ~seam
         img[cr] = (C["alarm"] + C["gold"] * .4) * .85
     out = np.zeros((N, N, 4), np.uint8)
@@ -157,15 +157,17 @@ def frame(raw, meta, strip, f):
 def back_fx(out, strip, f, pulse):
     if strip == "enrage":                                            # płomienie za oparciem; pętla: fala o pełnej liczbie okresów
         ph = f / 6 * 2 * np.pi
-        w = 66 + 5 * np.sin(YY * .16 + ph) + 3 * np.sin(YY * .37 + 2 * ph)
-        top = 28 + 13 * np.sin(XX * .19 + ph) + 8 * np.sin(XX * .43 - ph) + 5 * np.sin(XX * .9 + 2 * ph) + np.abs(XX - 80) * .32
-        d = np.minimum((w - np.abs(XX - 80)) / 13, (YY - top) / 24)
-        d = np.where(YY > 146, 0, np.clip(d, 0, 1))
+        ax = np.abs(XX - 80)
+        sway = XX + 2.5 * np.sin(YY * .11 + ph)                      # języki: ostre szczyty, kołyszą się i pełzną w górę
+        tong = np.abs(np.sin(sway * .155 + .6)) ** 1.6 * 24 + np.abs(np.sin(sway * .31 + 1.9)) ** 2 * 9
+        top = 20 + np.maximum(ax - 34, 0) ** 1.35 * .34 + tong * (1 + .22 * np.sin(XX * .21 + ph)) + 3 * np.sin(XX * .5 - 2 * ph)
+        d = np.clip((YY - top) / 24, 0, 1) * np.clip((78 - ax + 2 * np.sin(YY * .3 + ph)) / 8, 0, 1) * np.clip((150 - YY) / 10, 0, 1)
+        d *= .8 + .35 * np.sin(YY * .21 + ph + XX * .13)
         puffs(out, d, ["scab", "blood", "alarm"])
     if strip == "die" and f >= 2:
         d = np.zeros((N, N))
         q = f - 2
-        amp = [.55, .8, 1, 1, 1, .95, .9, .75, .6, .42][q]
+        amp = [.55, .8, 1, 1, 1, .95, .9, .75, .5, .3][q]
         rng = np.random.default_rng(4)
         for i in range(16):
             x0, y0, sp = 80 + rng.normal() * 26, 118 - rng.random() * 62, 4 + rng.random() * 6
@@ -180,8 +182,8 @@ def back_fx(out, strip, f, pulse):
 def paper_bits(out, seed, n, cx, cy, t, spread, up):
     rng = np.random.default_rng(seed)
     for i in range(n):
-        a, v = rng.uniform(-1, 1), rng.uniform(.5, 1)
-        x, y = int(cx + a * spread * t * v), int(cy - up * v * t + 5.5 * t * t)
+        a, v, y0 = rng.uniform(-1, 1), rng.uniform(.5, 1), rng.uniform(-16, 12)
+        x, y = int(cx + a * spread * t * v), int(cy + y0 - up * v * t + 5.5 * t * t)
         w, h = ((4, 3), (3, 4), (5, 2))[(i + int(t * 3)) % 3]
         if 4 < x < N - 9 and 4 < y < N - 8:
             out[y - 1:y + h + 1, x - 1:x + w + 1] = (*C["void-deep"], 255)
@@ -191,9 +193,9 @@ def paper_bits(out, seed, n, cx, cy, t, spread, up):
 
 def front_fx(out, strip, f, me, pulse):
     if strip == "attack" and f in (5, 6, 7):                         # stempel: czerwona fala po posadzce, pył, kartki
-        cx, cy = me["stamp"] if f < 7 else (125, 150)
+        cx, cy = me["stamp"] if f < 7 else (125, 149)
         t = f - 4
-        e = np.hypot((XX - cx) / (17 + 9 * t), (YY - cy) / (5 + 2.2 * t))
+        e = np.hypot((XX - cx) / (18, 25, 29)[t - 1], (YY - cy) / (6, 8, 9)[t - 1])
         free = out[..., 3] == 0
         band = np.abs(e - 1) < (.34, .2, .1)[t - 1]
         fr = band & (free | (YY > cy - 1)) & (noise(40 + t, 4) > (.0, .3, .55)[t - 1])
@@ -227,7 +229,7 @@ def front_fx(out, strip, f, me, pulse):
             for i in range(7):
                 x, y = 80 + rng.normal() * 24, 122 - rng.random() * 46 - q * (3 + 4 * rng.random())
                 d = np.maximum(d, blob(x + 4 * np.sin(q + i), y, 5 + rng.random() * 5, 7 + rng.random() * 6))
-            d *= [.7, .8, .85, .9, .85, .75, .65, .55, .45][q] * (.5 + .8 * noise(33, 5, q * 6))
+            d *= [.7, .8, .85, .9, .85, .75, .65, .55, .32][q] * (.5 + .8 * noise(33, 5, q * 6))
             puffs(out, d, ["grace-dark", "grace", C["grace"] * .5 + C["bone"] * .5])
     if strip == "idle" or strip == "enrage":                         # iskry z palenisk, pętla
         rng = np.random.default_rng(2)

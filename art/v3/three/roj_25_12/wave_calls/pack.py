@@ -40,10 +40,10 @@ RAMP = {
     WOOD: [C["void-deep"], C["scab-deep"], C["scab-deep"], C["scab-dark"], C["scab-dark"], mix("scab-dark", "scab", .5), C["scab"], mix("scab", "flesh-dark", .5)],
     HORN: [C["scab-deep"], C["scab-dark"], mix("scab-dark", "flesh-dark", .4), mix("scab-dark", "flesh-dark", .75), C["flesh-dark"], C["flesh"], C["flesh"], C["bone-shade"]],
     SAND: [C["flesh"]] * 4 + [C["bone-shade"]] * 4,
-    GLASS: [C["void-2"], C["void-2"], C["wall-seam"], C["wall-seam"], C["panel"], C["panel"], C["ash-light"], C["flesh"]],
+    GLASS: [C["panel"], C["panel"], C["ash-light"], C["ash-light"], mix("ash-light", "flesh-dark", .5), C["flesh-dark"], C["flesh"], C["bone"]],
 }
 HEAT = [C["scab-dark"], C["scab"], mix("scab", "blood", .6), C["blood"], mix("blood", "alarm", .6), C["alarm"], mix("alarm", "bone", .35), mix("alarm", "bone", .75)]
-GRAIN = {IRON: .9, STEEL: .7, STONE: 1.7, BRASS: .7, PAPER: 1.5, WOOD: .8, CLOTH: .9, WAX: .4, HORN: .6}
+GRAIN = {IRON: .9, STEEL: .7, STONE: 1.7, BRASS: .7, PAPER: .7, WOOD: .8, CLOTH: .9, WAX: .4, HORN: .6}
 GAIN = {PAPER: .95, FIELD: 1, STEEL: .95}
 
 
@@ -99,8 +99,8 @@ def draw(raw, k, i):
     if ink.any():
         wear = noise(9, (H, W), 5) * .6 + noise(10, (H, W), 2) * .4
         im[ink] = (C["alarm"] if i == HIT + 1 else C["blood"])
-        im[ink & (wear < .4)] = mix("blood", "flesh", .45)
-        im[ink & (wear < .3)] = C["flesh"]
+        im[ink & (wear < .36)] = mix("blood", "flesh", .45)
+        im[ink & (wear < .25)] = C["flesh"]
     # żar i jego blask na sąsiednim metalu
     e = mat == EMBER
     if e.any():
@@ -137,11 +137,11 @@ def sparks(out, k, t, w, h, px, py):
     free = out[..., 3] == 0
     cols = ["bone", "bone-shade", "flesh"] if k in ("start", "cleared") else ["bone", "alarm", "blood"]
     reach = {"start": 11, "cleared": 11, "miniboss": 11, "boss": 13}[k]
-    for j in range(int((w + h) / 5)):
+    for j in range(int((w + h) / 4)):
         u = rng.random() * 2 * (w + h)
         x, y, dx, dy = ((u, 0, 0, -1) if u < w else (w, u - w, 1, 0) if u < w + h else (u - w - h, h, 0, 1) if u < 2 * w + h else (0, u - 2 * w - h, -1, 0))
         dx, dy = dx + (x / w - .5) * .9, dy + (y / h - .5) * .5
-        v, big = .5 + rng.random() * .5, rng.random() < .35
+        v, big = .2 + rng.random() ** 1.4 * .95, rng.random() < .3
         r = (2.5, 7.5, 11)[t] / 11 * reach * v + (0 if t else 2)
         X, Y = px + x + dx * r, py + y + dy * r
         if big:                                            # obłoczek kurzu
@@ -150,8 +150,8 @@ def sparks(out, k, t, w, h, px, py):
                 for xx in range(int(X - 4), int(X + 5)):
                     if 0 <= yy < H and 0 <= xx < W and free[yy, xx] and ((xx - X) / 1.4) ** 2 + (yy - Y) ** 2 < q * q:
                         out[yy, xx] = [*C["ash-light" if yy < Y else "panel"], 255]
-        elif t < 2 or v > .75:
-            for s in range((4, 3, 1)[t]):
+        elif t < 2 or v > .6:
+            for s in range((5, 3, 1)[t]):
                 xx, yy = int(X + dx * s), int(Y + dy * s)
                 if 0 <= yy < H and 0 <= xx < W and free[yy, xx]:
                     out[yy, xx] = [*C[cols[min(t + (s < 1), 2)]], 255]

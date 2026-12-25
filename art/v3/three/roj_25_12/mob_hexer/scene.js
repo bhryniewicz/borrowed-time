@@ -131,9 +131,9 @@ function build(q) {
   const sR = V(-7, chest.y + .6, cz), hd = V(...q.hand), [eR, hR] = ik(sR, hd, 12, 12, V(-.7, -.6, -.8)), aR = next();
   bone(sR, eR, 2.3, 1.7, M.skin, aR); bone(eR, hR, 1.7, 1.4, M.skin, aR); ball(hR, 2.1, M.skin, next());
   robe([[chest.y + 3.4, sR.x + 1.4, cz, 3, 3.4], [chest.y - 1, sR.x - .4, cz - .2, 4, 4.2], [chest.y - 7.5, sR.x - 1.4, cz - .8, 4.8, 5]], M.toga, 4, (a) => tooth(a, 6, .1) * .3, q.ph);
-  const fe = next(), qa = hR.clone().add(V(.6, -2.4, 1.6)), qb = hR.clone().add(V(-2.4, 11.5, -4));
-  bone(qa, qb, .5, .5, M.parch, fe);
-  const fl = ball(qa.clone().lerp(qb, .68), 1, M.parch, fe, root, [.5, 5.2, 1.9]); fl.quaternion.setFromUnitVectors(UP, qb.clone().sub(qa).normalize());
+  const fe = next(), qa = hR.clone().add(V(.6, -2.4, 1.6)), qb = hR.clone().add(V(-4.5, 15, -5));
+  bone(qa, qb, .75, .5, M.gold, next());
+  const fl = ball(qa.clone().lerp(qb, .74), 1, M.parch, fe, root, [1.7, 5.4, 2.3]); fl.quaternion.setFromUnitVectors(UP, qb.clone().sub(qa).normalize());
   w.updateMatrixWorld(true);
   return { w, top: Z.localToWorld(V(0, 1.5, 0)), eye: H.localToWorld(V(-3.5, 1.9, 4.2)) };
 }

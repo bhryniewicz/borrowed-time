@@ -64,7 +64,7 @@ def load(raw, k):
     return a.reshape(N, S, N, S, 4).swapaxes(1, 2).reshape(N, N, S * S, 4)
 
 
-def puffs(out, src, u, rise, seeds, size, under):
+def puffs(out, src, u, rise, seeds, size, under, rough=0.):
     """Kłęby ektoplazmy; u = faza pętli 0…1. `under` – maska, której dym nie zakrywa."""
     lv, al = np.full((N, N), 9.), np.zeros((N, N))
     for k in range(seeds):
@@ -72,6 +72,7 @@ def puffs(out, src, u, rise, seeds, size, under):
         cx = src[0] + np.sin(f * 5 + k * 2.1) * (1 + f * 4.5) - f * 3
         cy, rad = src[1] - f * rise, size * np.sin(np.pi * min(f * .8 + .2, 1)) ** .7
         d = np.hypot(XX - cx, (YY - cy) * .9) / max(rad, .01) + (((XX.astype(int) * 7 + YY.astype(int) * 13 + k * 5) % 5) - 2) * .05
+        d = d + (noise(3, 31) - .5) * rough
         m = d < 1
         s = np.floor(d * 1.7 + f * 2.2)
         lv = np.where(m, np.minimum(lv, s), lv)
@@ -136,7 +137,8 @@ def sprite(raw, name, fr, meta):
     ring = np.zeros((N, N), bool)
     for dx, dy in D4:
         ring |= shift(on, dx, dy, False)
-    out[ring & ~on] = (*C["void-deep"], 255)
+    if name != "die" or fr < 4:
+        out[ring & ~on] = (*C["void-deep"], 255)
     if name == "die":
         u = fr / 8
         if fr < 3:
@@ -149,7 +151,7 @@ def sprite(raw, name, fr, meta):
                 if not 0 <= a < 1:
                     continue
                 cx, cy = 23 + rng.random() * 34, 73 - rng.random() * 34
-                puffs(out, (cx + a * 3, cy - a * 20), .22, 0, 1, (2.2 + j % 4) * (1 - a) ** .6 + .8, on & (th > .5))
+                puffs(out, (cx + a * 3, cy - a * 20), .22, 0, 1, (3.4 + j % 4) * (1 - a) ** .6 + .8, on & (th > .5), 1.5)
             for j in range(22):                          # iskry ektoplazmy
                 a = (fr - 1.2 - (j % 7) * .55) / 3.4
                 if 0 <= a < 1:

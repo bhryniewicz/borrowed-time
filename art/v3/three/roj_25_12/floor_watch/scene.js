@@ -66,17 +66,17 @@ if (pose === 'hand') {
   for (let i = 0; i < 12; i++) {
     const a = i * Math.PI / 6, bars = { 0: 2, 3: 3, 6: 2, 9: 2 }[i] || 1, L = i % 3 ? 3.4 : 5;
     for (let j = 0; j < bars; j++) {
-      const o = (j - (bars - 1) / 2) * 2, R = 22.8 - L / 2;
+      const o = (j - (bars - 1) / 2) * 2.6, R = 22.8 - L / 2;
       box(1.05, L, .6, 'ink', Math.sin(a) * R + Math.cos(a) * o, CY + Math.cos(a) * R - Math.sin(a) * o, 3.2, { r: [0, 0, -a] });
     }
   }
   disc(4.4, .5, 'mark', 0, CY, 3, { seg: 32 });
   // tabliczka na cyfry: pole 60 x 16 komórek
   for (const s of [-1, 1]) { box(5, 9, 5, 'iron', s * 21, 24, 7); disc(1.2, 1.4, 'case', s * 21, 25.5, 10, { seg: 16 }); }
-  plate(72, 22, 3, 6, 'iron', 0, 12, 5);
-  plate(65, 19.5, 2, 1.4, 'case', 0, 12, 11.4);
-  plate(62.4, 17.4, 1, 1, 'dark', 0, 12, 13);
-  plate(60, 16, 0, .6, 'recess', 0, 12, 15);
+  plate(72, 22, 3, 6, 'iron', 0, 13, 5);
+  plate(65, 19.5, 2, 1.4, 'case', 0, 13, 11.4);
+  plate(62.4, 17.4, 1, 1, 'dark', 0, 13, 13);
+  plate(60, 16, 0, .6, 'recess', 0, 13, 15);
 }
 
 const cam = new T.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, 1, 600);

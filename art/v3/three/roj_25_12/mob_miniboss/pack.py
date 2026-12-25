@@ -21,7 +21,7 @@ RAMP = {1: ["scab-deep", "scab-dark", "flesh-dark", "flesh", "bone-shade"], 2: [
         7: ["void-deep", "iron-shadow", "void-2", "panel", "ash-light", "flesh-dark"], 8: ["alarm"], 9: ["void-deep", "void-deep", "scab-dark"],
         10: ["alarm"], 11: ["flesh", "bone-shade", "bone"], 12: ["void", "ash-light"], 13: ["scab-deep", "gold-dark", "gold", "gold"],
         14: ["flesh-dark", "flesh", "bone-shade", "bone"]}
-GAIN = {1: .9, 3: 1.05, 7: 1.0}
+GAIN = {1: .74, 2: .8, 3: 1.05, 4: .85, 5: .66, 11: .8, 13: .72, 14: .74}
 # die: próg rozpadu na klatkę (0 = cały, 1 = nic)
 DISS = [0, 0, 0, 0, .10, .30, .52, .74, .92, 1.1]
 
@@ -57,20 +57,20 @@ def puffs(img, on, f):
     Y, X = np.mgrid[0:N, 0:N]
     rag = noise(21, 5) - .5
     dens = np.zeros((N, N))
-    for i in range(30):
-        x0, y0, born, vy, vx, r0 = rng.uniform(34, 84), rng.uniform(62, 112), 3 + i * 4.2 / 30, rng.uniform(3.5, 7.5), rng.uniform(-1.6, 1.6), rng.uniform(5, 8.5)
+    for i in range(46):
+        x0, y0, born, vy, vx, r0 = rng.uniform(36, 84), rng.uniform(80, 113), 3 + i * 4.4 / 46, rng.uniform(1.5, 5), rng.uniform(-1.3, 1.3), rng.uniform(8, 13)
         a = f - born
         if a <= 0:
             continue
-        r = r0 * min(1, .45 + .3 * a) * max(0, 1 - max(0, a - 2.2) / 4.6)
-        x, y = x0 + vx * a + 2 * np.sin(a + i), y0 - vy * a - .45 * a * a
+        r = r0 * min(1, .45 + .3 * a) * max(0, 1 - max(0, a - 1.2) / 3.9)
+        x, y = x0 + vx * a + 2 * np.sin(a + i), y0 - vy * a - .35 * a * a
         if r < 1:
             continue
         d = 1 - np.hypot(X - x, (Y - y) * 1.1) / r + np.roll(rag, (-f * 5, i * 7), (0, 1)) * .9
         dens = np.maximum(dens, d)
     m = dens > .12
     lit = dens + (shift(dens, 1, 1) < dens) * .16
-    col = np.where((lit > .85)[..., None], C["bone-shade"] * .25 + C["grace"] * .75, np.where((lit > .55)[..., None], C["grace"], np.where((lit > .3)[..., None], C["grace-dark"], C["grace-dark"] * .55 + C["void-2"] * .45)))
+    col = np.where((lit > .98)[..., None], C["grace"], np.where((lit > .72)[..., None], C["grace"] * .5 + C["grace-dark"] * .5, np.where((lit > .42)[..., None], C["grace-dark"], C["grace-dark"] * .55 + C["void-2"] * .45)))
     img[m] = col[m]
     return m
 
@@ -79,7 +79,7 @@ def frame(raw, strip, f):
     ids, lit, glow = (blocks(raw / f"{k}_{strip}{f}.png") for k in ("id", "lit", "glow"))
     key = np.where(ids[..., 3] > 128, ids[..., 0] * 256 + ids[..., 1], 0).astype(int)
     k = np.zeros((N, N), int)
-    pri = {EYE: .2, 4: .34, 13: .3, 5: .34, ORB: .3}                                   # drobne, ważne części wygrywają mniejszym udziałem
+    pri = {EYE: .2, 9: .4, 4: .34, 13: .3, 5: .34, ORB: .3}                                   # drobne, ważne części wygrywają mniejszym udziałem
     for y, x in zip(*np.nonzero(key.any(-1))):
         v, c = np.unique(key[y, x], return_counts=True)
         w = c / (S * S) / np.array([pri.get(q // 256, .5) for q in v])
@@ -94,7 +94,7 @@ def frame(raw, strip, f):
         body = on & ~((k % 256 >= 60) & (k % 256 <= 62))
         thr = .72 * DN + .28 * yy
         gone = body & (thr < DISS[f])
-        ember = body & ~gone & (thr < DISS[f] + .07) & (DISS[f] > 0)
+        ember = body & ~gone & (thr < DISS[f] + .035) & (DISS[f] > 0)
         on = on & ~gone
         k, mat = np.where(gone, 0, k), np.where(gone, 0, mat)
     solid = on & (mat != ORB)
@@ -154,9 +154,11 @@ def frame(raw, strip, f):
                 img[y, x], on[y, x] = (C["bone"], C["gold"])[f], True
     out = np.zeros((N, N, 4), np.uint8)
     if strip == "die":
-        on = on | puffs(img, on, f)
+        fog = puffs(img, on, f)
+        body_on = on & ~fog
+        on = on | fog
     out[on] = np.c_[np.clip(img[on], 0, 255).round(), np.full(on.sum(), 255)]
-    hard = on & (mat != ORB) & (k > 0) if strip != "die" else on
+    hard = on & (mat != ORB) & (k > 0) if strip != "die" else body_on
     ring = (shift(hard, 1, 0) | shift(hard, -1, 0) | shift(hard, 0, 1) | shift(hard, 0, -1)) & ~on
     out[ring] = (*C["void-deep"], 255)
     return Image.fromarray(out).resize((N * 2, N * 2), 0)
@@ -181,6 +183,7 @@ def preview(sets, work, game):
     g = game.crop((150, 200, 1110, 740)); sc = g.copy()
     for s, f, x, y in (("idle", 0, 0, 60), ("walk", 2, 240, 60), ("cast", 4, 480, 60), ("die", 5, 720, 60), ("walk", 6, 120, 290), ("hit", 0, 420, 290)):
         sc.paste(sets[s][f], (x, y), sets[s][f])
+    Image.fromarray(np.asarray(sheet)[720:1200]).save(work / "podglad_die_cast.png")
     sc.save(work / "podglad_gra.png")
     fr, dur = [], []
     base = game.crop((560, 640, 800, 880))

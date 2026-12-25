@@ -29,9 +29,9 @@ const slabGeo = (p, d) => flat(new THREE.ExtrudeGeometry(poly(p), { depth: d, be
 
 /** Szczelina: k – skala, wide – rozwarcie, tall – wysokość 0..1, ph – faza pętli 0..1. */
 function riftEdge(t, side, c) {
-  const i = Math.round(t * c.seg), jag = (rnd(i * 3.1 + side * 17 + c.seed) - .5) * (i % 2 ? 7 : 4) * c.k, fl = Math.sin(TAU * (c.ph + rnd(i + side * 40 + 5))) * .9 * c.k;
+  const i = Math.round(t * c.seg), jag = (rnd(i * 3.1 + side * 17 + c.seed) - .5) * (i % 2 ? 12 : 6) * c.k, fl = Math.sin(TAU * (c.ph + rnd(i + side * 40 + 5))) * .9 * c.k;
   const env = Math.pow(Math.sin(Math.PI * Math.pow(t * .93 + .07 * (1 - t), .72)), .8);
-  const mid = (rnd(i * 1.7 + c.seed) - .5) * 5 * c.k * (1 - .4 * env) + 3 * c.k * t;
+  const mid = (rnd(i * 1.7 + c.seed) - .5) * 9 * c.k * (1 - .35 * env) + 3 * c.k * t;
   const w = Math.max(.7, (c.W * env + (jag + fl) * Math.min(1, env * 1.6)) * c.wide);
   return [mid + side * (t > .985 ? .3 : w), w];
 }
@@ -69,6 +69,7 @@ function crater(g, c) { // otwór + podważone płyty
   if (c.lift > 0) {
     const m = c.slabs;
     for (let i = 0; i < m; i++) {
+      if (c.lift < .5 && !c.closing && i % 3) continue; // płyty wyskakują po kolei
       const a = (i + .5 + (rnd(i + 9) - .5) * .35) / m * TAU, half = Math.PI / m * c.R * (.82 + .3 * rnd(i + 20)), L = c.R * (.3 + .16 * rnd(i + 31));
       const o = new THREE.Group(); o.rotation.y = -a;
       const h = mesh(slabGeo([[0, -half * 1.05], [-L * .8, -half * (.7 + .3 * rnd(i))], [-L, half * (.2 - .5 * rnd(i + 3))], [-L * .75, half * .8], [0, half]], 3.2 * c.k), nid('stone', 60));
@@ -88,25 +89,29 @@ function cracks(g, c) { // zygzaki żaru w posadzce
     }
   }
 }
-/** Języki ektoplazmy: łańcuch kul sunący po krzywej; przesunięcie o jedną kulę = pełna pętla. */
+/** Języki ektoplazmy: rura o falującym promieniu; zgrubienia suną o jedną długość fali na pętlę. data = (s, 0, 0). */
 function ecto(g, paths, ph, grow, k) {
-  paths.forEach(([pts, n, r], j) => {
-    const cv = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), id = nid('ecto', 30);
-    for (let i = 0; i < n; i++) {
-      const s = (i + ph) / n; if (s > grow) continue;
-      const p = cv.getPoint(s), q = Math.sin(Math.PI * Math.min(1, s * .86 + .14)) * (1 - .45 * s) * Math.min(1, (grow - s) * 5 + .15), w = r * q;
-      if (w < .5) continue;
-      const m = mesh(new THREE.SphereGeometry(w, 14, 10), id);
-      m.position.set(p.x + Math.sin(TAU * (s * 1.5 + rnd(j))) * 1.8 * k * s, p.y, p.z); g.add(m);
+  paths.forEach(([pts, waves, r], j) => {
+    const cv = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), N = 56, M = 12, L = [];
+    for (let i = 0; i <= N; i++) {
+      const s = i / N * Math.min(1, grow), p = cv.getPoint(s), q = s / grow;
+      const w = r * Math.pow(1 - q, .75) * (.55 + .45 * Math.min(1, s * 5)) * (1 + .42 * Math.sin(TAU * (waves * s - ph + rnd(j)))), sway = 3.2 * k * s * Math.sin(TAU * (waves * .6 * s - ph + rnd(j + 7)));
+      const ring = []; for (let m = 0; m < M; m++) { const a = m / M * TAU; ring.push([p.x + sway + Math.cos(a) * w, Math.max(.2, p.y + (j > 1 && j < 4 ? .5 : 0) * Math.sin(a) * w), p.z + Math.sin(a) * w]); }
+      L.push([ring, s]);
     }
+    const pos = [], dat = [];
+    for (let i = 0; i < N; i++) for (let m = 0; m < M; m++) for (const [u, v] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) { pos.push(...L[i + u][0][(m + v) % M]); dat.push(L[i + u][1], L[i + u][1] / grow, 0); }
+    const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); o.setAttribute('data', new THREE.Float32BufferAttribute(dat, 3)); o.computeVertexNormals();
+    g.add(mesh(o, nid('ecto', 30), true));
   });
 }
 const ectoPaths = (k, H, W) => [
-  [[[-8, 0, 6], [-W - 6, H * .16, 5], [-W - 5, H * .42, 3], [-W - 13, H * .62, 1], [-W - 6, H * .86, 0], [-W - 10, H * 1.02, 0]], 13, 6.2 * k],
-  [[[8, 0, 6], [W + 8, H * .12, 6], [W + 7, H * .34, 4], [W + 14, H * .52, 2], [W + 8, H * .74, 0]], 11, 6.6 * k],
-  [[[0, 2, 10], [16 * k, 4, 22 * k], [30 * k, 3, 27 * k], [41 * k, 2, 20 * k], [46 * k, 1, 12 * k]], 10, 6.6 * k],
-  [[[-4, 2, 10], [-15 * k, 4, 24 * k], [-28 * k, 3, 25 * k], [-38 * k, 1, 17 * k]], 8, 5 * k],
-  [[[0, H * .88, -2], [3 * k, H, -2], [-2 * k, H * 1.1, -2], [4 * k, H * 1.22, -2]], 6, 4.4 * k],
+  [[[-6, 1, 8], [-W - 4, H * .1, 6], [-W - 6, H * .3, 3], [-W - 1, H * .48, 3], [-W - 11, H * .66, 1], [-W - 7, H * .84, 0], [-W - 14, H * .98, 0]], 3, 6.4 * k],
+  [[[6, 1, 8], [W + 5, H * .08, 7], [W + 9, H * .24, 4], [W + 4, H * .4, 3], [W + 15, H * .56, 2], [W + 12, H * .72, 0]], 3, 6.8 * k],
+  [[[2, 3, 10], [15 * k, 8 * k, 20 * k], [27 * k, 9 * k, 25 * k], [37 * k, 5 * k, 24 * k], [47 * k, 2, 20 * k]], 2, 8.5 * k],
+  [[[-2, 2, 9], [-13 * k, 3, 23 * k], [-26 * k, 2, 25 * k], [-39 * k, 1, 17 * k]], 2, 5.4 * k],
+  [[[2, H * .9, -2], [5 * k, H, -2], [0, H * 1.1, -2], [7 * k, H * 1.24, -2]], 1.4, 4.4 * k],
+  [[[W * .7, 4, 6], [W + 16 * k, H * .1, 6], [W + 14 * k, H * .22, 5], [W + 21 * k, H * .34, 4]], 1.5, 4 * k],
 ];
 function horns(g, c) { // rogi z posadzki, tylko boss
   for (const [x, z, h, s] of [[-54, 6, 88, 1], [54, 6, 88, -1], [-40, 27, 40, 1], [40, 27, 40, -1], [-63, 18, 30, 1], [63, 18, 30, -1]]) {
@@ -114,7 +119,7 @@ function horns(g, c) { // rogi z posadzki, tylko boss
     const pts = []; for (let i = 0; i <= 14; i++) { const t = i / 14; pts.push([x - s * Math.sin(t * 2.3) * h * .17 + s * t * t * h * .26, t * h - (h - up) - 2, z]); }
     const id = nid('horn', 20);
     for (let i = 0; i < 14; i++) {
-      const A = new THREE.Vector3(...pts[i]), B = new THREE.Vector3(...pts[i + 1]), r0 = (1 - i / 14) * h * .085 + .5, r1 = (1 - (i + 1) / 14) * h * .085 + .2;
+      const A = new THREE.Vector3(...pts[i]), B = new THREE.Vector3(...pts[i + 1]), r0 = (1 - i / 14) * h * .1 + .5, r1 = (1 - (i + 1) / 14) * h * .1 + .2;
       if (B.y < 0) continue;
       const m = mesh(new THREE.CylinderGeometry(r1, r0 * (i % 2 ? 1 : 1.12), A.distanceTo(B) + .4, 12), id);
       m.position.copy(A).lerp(B, .5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()); g.add(m);
@@ -126,7 +131,7 @@ function lid(y, tx, tz) { // pokrywa-pieczęć: żelazo, mosiężna obręcz, zna
   const cyl = (r0, r1, h, yy, id, n = 48) => { const m = mesh(new THREE.CylinderGeometry(r0, r1, h, n), id); m.position.y = yy; g.add(m); };
   cyl(37, 39, 5, 2.5, nid('iron')); cyl(33, 33, 1.4, 5.4, nid('brass')); cyl(29.5, 29.5, 1.6, 5.5, nid('iron'));
   const bar = (x, z, w, d) => { const m = mesh(new THREE.BoxGeometry(w, 1.6, d), BASE.glyph); m.position.set(x, 6.8, z); g.add(m); };
-  bar(0, 1, 6, 40); bar(0, -7, 28, 7); bar(-9, 13, 12, 5); bar(9, 13, 12, 5);
+  bar(0, 0, 7, 46); bar(0, -7, 30, 8); for (const [x, z] of [[-18, 14], [18, 14]]) bar(x, z, 6, 6);
   for (let i = 0; i < 8; i++) {
     const a = (i + .5) / 8 * TAU, b = new THREE.Group(); b.rotation.y = -a; const id = nid('iron');
     const m = mesh(new THREE.BoxGeometry(9, 6, 8), id); m.position.set(36, 4, 0); b.add(m);
@@ -146,11 +151,11 @@ function warn(g, f) {
     for (let k = 8; k >= 0; k--) { const a = lerp(a0, a1, k / 8); p.push([Math.cos(a) * r0, Math.sin(a) * r0]); }
     g.add(mesh(slabGeo(p, .1), BASE.crack));
   }
-  GLY.forEach((s, i) => {
-    const a = (i + .5) / 8 * TAU, o = new THREE.Group(), on = Math.max(0, Math.sin(TAU * (f / 6 + i * 3 / 8)));
+  GLY.slice(0, 6).forEach((s, i) => {
+    const a = [30, 90, 150, 210, 270, 330][i] / 360 * TAU, o = new THREE.Group(), on = Math.max(0, Math.sin(TAU * (f / 6 + i * 5 / 12)));
     o.position.set(Math.cos(a) * 34 + (((f + i) % 2) ? .6 : -.6), .6 + on * 4.5, Math.sin(a) * 34); o.rotation.set(-Math.PI / 2 + .3, 0, (((f * 2 + i) % 3) - 1) * .06);
     for (const [x0, y0, x1, y1] of s) {
-      const L = Math.hypot(x1 - x0, y1 - y0), m = mesh(new THREE.BoxGeometry(L + 1.8, 2, 1.4), BASE.rune + i); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, 0); m.rotation.z = Math.atan2(y1 - y0, x1 - x0); o.add(m);
+      const L = Math.hypot(x1 - x0, y1 - y0), m = mesh(new THREE.BoxGeometry(L + 1.5, 1.7, 1.4), BASE.rune + i); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, 0); m.rotation.z = Math.atan2(y1 - y0, x1 - x0); o.add(m);
     }
     g.add(o);
   });
@@ -178,7 +183,7 @@ function build(kind, f) {
   if (kind === 'close') {
     y = [84, 52, 22, 2.5, 4.5, 2.5][f]; const press = [1, .62, .28][f];
     if (f < 3) { c.tall = press; c.wide = [.96, 1.12, 1.3][f]; c.shard = [1, .8, .5][f]; grow = [.8, .5, .25][f]; } else { c.tall = 0; grow = 0; }
-    c.lift = [1, .9, .6, .22, .2, .16][f]; c.hole = f < 3 ? 1 : 0;
+    c.closing = true; c.lift = [1, .9, .6, .22, .2, .16][f]; c.hole = f < 3 ? 1 : 0;
   }
   cracks(g, { cracks: boss ? 11 : 8, r0: c.hole > .3 ? R * .8 * c.hole : 1, crackLen: (c.hole > .3 ? R * .75 : R * 1.35) * at('len'), crackW: kind === 'close' && f > 3 ? [.6, .4][f - 4] : boss ? 1.4 : 1 });
   crater(g, c);

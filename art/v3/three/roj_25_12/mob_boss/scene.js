@@ -16,16 +16,16 @@ const REST = { lean: 0, roll: 0, breath: 0, pitch: 0, yaw: 0, jaw: .12, hr: [47,
 const at = (keys, i) => ({ ...REST, ...keys[i] });
 const POSES = {
   idle: (i) => { const a = i / 6 * TAU, b = [0, 0, 1, 1, 1, 0][i];
-    return { ...REST, breath: b, tap: [0, 0, .7, .1, .7, 0][i], swing: Math.sin(a) * .8, ph: a, pitch: b * .03, hr: [47, 97, 20] }; },
+    return { ...REST, breath: b, tap: [0, 0, .7, .1, .7, 0][i], swing: Math.sin(a) * 1.4, ph: a, pitch: b * .05, yaw: .05 * Math.sin(a), jaw: .12 + .1 * b, hr: [47, 97, 20] }; },
   attack: (i) => at([
     { },
     { lean: -.10, roll: .05, pitch: -.12, hr: [54, 112, 12], sr: [0, 0, .25], jaw: .2, swing: .6 },
     { lean: -.20, roll: .10, pitch: -.22, hr: [54, 131, 4], sr: [-.4, 0, .5], jaw: .5, swing: 1.2 },
     { lean: -.23, roll: .12, pitch: -.26, hr: [52, 134, 2], sr: [-.5, 0, .55], jaw: .6, swing: .8 },
-    { lean: .18, roll: -.04, pitch: .05, hr: [56, 92, 40], sr: [.35, 0, .12], jaw: .7, swing: -1 },
-    { lean: .46, roll: -.12, pitch: -.25, hr: [54, 32, 50], sr: [0, 0, 0], jaw: .75, swing: -1.8, shake: 1 },
-    { lean: .42, roll: -.10, pitch: -.18, hr: [54, 33, 49], sr: [0, 0, 0], jaw: .5, swing: 1.2 },
-    { lean: .16, roll: -.03, pitch: -.02, hr: [53, 74, 34], sr: [0, 0, .06], jaw: .25, swing: -.5 }], i),
+    { lean: .18, roll: -.04, pitch: .05, hr: [48, 92, 40], sr: [.35, 0, .12], jaw: .7, swing: -1 },
+    { lean: .46, roll: -.12, pitch: -.25, hr: [35, 32, 47], sr: [0, 0, 0], jaw: .75, swing: -1.8, shake: 1 },
+    { lean: .42, roll: -.10, pitch: -.18, hr: [35, 33, 46], sr: [0, 0, 0], jaw: .5, swing: 1.2 },
+    { lean: .16, roll: -.03, pitch: -.02, hr: [46, 80, 36], sr: [0, 0, .06], jaw: .25, swing: -.5 }], i),
   hit: (i) => at([
     { lean: -.16, roll: .10, pitch: -.30, yaw: -.25, jaw: .6, hr: [50, 100, 17], hl: [-46, 80, 20], tap: .8, swing: 1.6 },
     { lean: -.24, roll: .15, pitch: -.42, yaw: -.35, jaw: .8, hr: [52, 102, 15], sr: [0, 0, .12], hl: [-45, 84, 18], tap: 1, swing: -1.5 },
@@ -218,7 +218,7 @@ function demon(G) {
   const W = (x, y, z) => C.localToWorld(V(x, y, z));
   anchors.head = H.localToWorld(V(0, 0, 0)); anchors.eyeL = H.localToWorld(V(-5.6, .7, 13)); anchors.eyeR = H.localToWorld(V(5.6, .7, 13));
   // ramiona
-  const hr = V(...P.hr), hl = V(...P.hl); hr.y -= sink; hl.y -= sink; if (P.tap === 0 && !P.d) hl.y += 0;
+  const hr = V(...P.hr), hl = V(...P.hl); hr.y -= sink; hl.y -= sink;
   limb(B, arr(W(32, 41, 1)), arr(hr), 29, 29, [1, -.5, -.2], (a, e, h) => arm(G, a, e, h, 1));
   limb(B, arr(W(-32, 41, 1)), arr(hl), 25, 25, [-1, -.2, -.3], (a, e, h) => { arm(G, a, e, h, -1); claws(G, h, 1, P.tap, -1); });
   B.traverse((o) => { if (o.userData.m) o.userData.body = 1; });

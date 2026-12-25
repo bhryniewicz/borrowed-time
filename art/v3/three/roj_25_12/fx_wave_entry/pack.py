@@ -107,22 +107,22 @@ def draw(kind, f):
         d2 = np.maximum(0, d + flow * np.clip(d / 4, 0, 1)) / k
         lv = np.select([d2 < 1.0, d2 < 2.4, d2 < 4.6, d2 < 7.6, d2 < 10.4, d2 < 13], [6, 5, 4, 3, 2, 1], 0)
         lv = np.where(d < .9, 7, lv)
-        lv = np.where((t < .16) & (d2 > 2.4), np.maximum(lv, 3 + (flow > 0)), lv)
+        lv = np.maximum(lv, np.where(d2 > 2.4, np.clip(np.floor(4.8 - t * 17 + flow * .35 + by * .6), 0, 5), 0)).astype(int)
         lv = np.clip(lv + round(flash * 3), 0, 7)
         rgb[rift] = FIRE[lv[rift]]
         # ślepia hordy w ciemnym środku
         full = kind == "loop" or (kind in ("open", "boss") and f >= 5) or (kind == "close" and f == 0)
-        eyes = [(-4, 34, 2), (6, 48, 1), (2, 22, 4)] if not boss else [(2, 60, 9)]
+        eyes = [(-2, 32, 2), (4, 47, 1), (4, 21, 4)] if not boss else [(5, 62, 9)]
         for i, (ex, ey, bl) in enumerate(eyes):
             if not full or (kind == "loop" and f == bl):
                 continue
             gap = 2 if not boss else 6
             for s in (-1, 1):
-                for a in range(2 if not boss else 5):
-                    for b in range(1 if not boss else 2):
+                for a in range(3 if not boss else 6):
+                    for b in range(1 if not boss else 3):
                         X, Y = ax + ex + s * (gap + a), ay - ey - (a // 2 if boss else a) - b
                         if rift[Y, X]:
-                            rgb[Y, X] = FIRE[6 if b == 0 and a < (1 if not boss else 3) else 5]
+                            rgb[Y, X] = FIRE[6 if b == 0 and a < (2 if not boss else 4) else 5]
     if hole.any():
         r = pos[..., 0]; fl = smp(N2, xx + 9, yy * 2 + ph * 64) * .45 + smp(N1, xx, yy * 2 - ph * 64) * .4
         lv = np.clip(np.floor(5.9 - 4.2 * r + fl * 4 + flash * 2 + (dy < -2) * .6), 1, 6).astype(int)
@@ -135,14 +135,14 @@ def draw(kind, f):
     elif kind == "close" and f >= 3:
         hot = [6, 4, 2.4][f - 3] + 0 * rr
     else:
-        hot = [6.2, 5.5, 5.3, 5, 5, 5, 5, 5][f] - np.clip(rr / k - 32, 0, 30) * .13 + pul * .5
+        hot = [5.3, 5.3, 5.2, 5, 5, 5, 5, 5][f] - np.clip(rr / k - 32, 0, 30) * .13 + pul * .5
     lv = np.clip(np.floor(hot + by * .9), 1, 6).astype(int)
     rgb[crack] = FIRE[lv[crack]]
     # runy: każda ma własną fazę, u szczytu zielenieje brzeg
-    for i in range(8):
+    for i in range(6):
         m = pid == 190 + i
         if m.any():
-            o = np.sin(TAU * (f / 6 + i * 3 / 8))
+            o = np.sin(TAU * (f / 6 + i * 5 / 12))
             rgb[m] = FIRE[5 if o > .5 else 4 if o > -.5 else 3]
             top = m & ~shift(m, 0, 1, False)
             rgb[top] = FIRE[7 if o > .8 else 6 if o > .5 else 5 if o > -.5 else 4]
@@ -152,12 +152,15 @@ def draw(kind, f):
         rgb[glyph] = C[base[1]]; rgb[ty] = C[base[0]]
     # ektoplazma: kule zlane w języki, próg światła
     if ecto.any():
-        le = 1.1 + 3.6 * lum + smp(N2, xx, yy + ph * 64) * 1.6
+        st = pos[..., 1] * (kind != "close" or f < 3)                # postrzępienie ku końcom języków
+        tear = ecto & (smp(N2, xx * 2, yy * 1.5 + ph * 64) + smp(N3, xx * 2, yy + ph * 64) * .6 > .62 - st * .62) & (st > .3)
+        ecto &= ~tear; on &= ~tear; al[tear] = 0; pid[tear] = 0
+        le = .6 + 3.3 * lum + smp(N2, xx * 1.5, yy + ph * 64) * 3 - st * .8
         same = np.zeros_like(on)
         for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             same |= ecto & ~shift(ecto, a, b, False)
         ii = np.clip(np.floor(le + by * .5), 0, 5).astype(int); ii = np.where(same, np.maximum(ii - 2, 0), ii)
-        rgb[ecto] = ECTO[ii[ecto]]; al[ecto] = np.where(same, .72, .94)[ecto]
+        rgb[ecto] = ECTO[ii[ecto]]; al[ecto] = np.where(same, .62, .88)[ecto]
     # kontur void brył
     o = np.zeros_like(on)
     for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):

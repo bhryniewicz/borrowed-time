@@ -269,3 +269,10 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Przerwę między falami (15–30 s) można pominąć** przyciskiem startu – kto nie chce tracić czasu, rusza od razu.
 - **Grafiki pułapek:** do gry idzie komplet z three.js (rój); wycięte z arkuszy autora zostają w repo jako zapas.
 - **Życie bossów:** docelowo w tysiącach lub milionach; na razie JEDEN rodzaj obrażeń (rodzaje obrażeń – założenie na później). Liczby w danych, skalowalne jedną zmianą.
+
+## Dopisane 25.12.2026 – Para zamiast Dusz (kontekst, jeszcze nie w grze)
+
+- Dusze → **Para**. Para ma **limit ciśnienia** (kocioł się nie przepełnia), ale **nie znika sama**. Limit musi być na tyle wysoki, żeby dało się stawiać pułapki.
+- Monety = pieniądz firmy (bez limitu); Para = energia pułapek i automatu bitewnego.
+- Ucieka motyw ocalonych – pomysł autora: zamiast ocalenia **przechwycenie** stwora i przerobienie go na pracownika. Do osobnej rozmowy.
+- Lore dorobimy później. Wdrożenie odłożone; pełna notatka w artefakcie „Undevil Inc. – Para zamiast Dusz".
