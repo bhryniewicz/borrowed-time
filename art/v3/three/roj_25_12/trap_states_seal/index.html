@@ -1,0 +1,7 @@
+<!doctype html><script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script>
+<script type="module">
+const t = new URLSearchParams(location.search).get('t');
+try { await import('/states.js'); const m = await import(`/scene/${t}.js`);
+  window.go = (s) => { window.__s = s; return window.shoot ? window.shoot('idle') : window.api ? window.api.render(0) : m.render('idle'); };
+  window.ready = true; } catch (e) { window.failed = String(e.stack || e); }
+</script>

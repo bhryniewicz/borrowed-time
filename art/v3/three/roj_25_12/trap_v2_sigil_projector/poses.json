@@ -1,0 +1,20 @@
+{
+"idle": [
+  {"wheel": 0, "pitch": 0.0, "recoil": 0, "needle": 0, "sway": 0.0, "lamp": 0.0, "ring": 0, "glow": 0.0, "beam": 0, "volt": 0, "spark": "", "rim": ""},
+  {"wheel": -15, "pitch": 2.08, "recoil": 0, "needle": -6, "sway": 1.73, "lamp": 0.06, "ring": 0, "glow": 0.06, "beam": 0, "volt": 0, "spark": "", "rim": ""},
+  {"wheel": -30, "pitch": 2.08, "recoil": 0, "needle": -12, "sway": 1.73, "lamp": 0.19, "ring": 0, "glow": 0.18, "beam": 0, "volt": 0.35, "spark": "p", "rim": ""},
+  {"wheel": -45, "pitch": 0.0, "recoil": 0, "needle": -14, "sway": 0.0, "lamp": 0.26, "ring": 0, "glow": 0.24, "beam": 0, "volt": 0.5, "spark": "q", "rim": ""},
+  {"wheel": -60, "pitch": -2.08, "recoil": 0, "needle": -10, "sway": -1.73, "lamp": 0.2, "ring": 0, "glow": 0.18, "beam": 0, "volt": 0.2, "spark": "", "rim": ""},
+  {"wheel": -75, "pitch": -2.08, "recoil": 0, "needle": -4, "sway": -1.73, "lamp": 0.06, "ring": 0, "glow": 0.06, "beam": 0, "volt": 0, "spark": "", "rim": ""}
+],
+"work": [
+  {"wheel": -0.0, "ring": 0.0, "pitch": 0, "recoil": 0, "needle": 0, "sway": 0, "lamp": 0, "glow": 0, "beam": 0, "volt": 0, "spark": "", "rim": ""},
+  {"wheel": -22.5, "ring": 22.5, "pitch": -1.5, "recoil": 0, "needle": -20, "sway": 0.8, "lamp": 0.05, "glow": 0.2, "beam": 0, "volt": 0.35, "spark": "a", "rim": ""},
+  {"wheel": -45.0, "ring": 45.0, "pitch": -2.6, "recoil": -0.8, "needle": -50, "sway": 1.4, "lamp": 0.12, "glow": 0.45, "beam": 0.0, "volt": 0.6, "spark": "ce", "rim": "1"},
+  {"wheel": -67.5, "ring": 67.5, "pitch": -3, "recoil": -1.4, "needle": -90, "sway": 1.8, "lamp": 0.2, "glow": 0.75, "beam": 0.18, "volt": 0.9, "spark": "dg", "rim": "12"},
+  {"wheel": -90.0, "ring": 90.0, "pitch": 4, "recoil": 3.4, "needle": -140, "sway": 3.4, "lamp": 0.34, "glow": 1, "beam": 1, "volt": 1, "spark": "bfg", "rim": "1234"},
+  {"wheel": -112.5, "ring": 112.5, "pitch": 3, "recoil": 2.4, "needle": -115, "sway": 3.6, "lamp": 0.26, "glow": 0.8, "beam": 0.8, "volt": 0.7, "spark": "bcg", "rim": "34"},
+  {"wheel": -135.0, "ring": 135.0, "pitch": 1.4, "recoil": 1.1, "needle": -70, "sway": 2.2, "lamp": 0.15, "glow": 0.5, "beam": 0.42, "volt": 0.4, "spark": "eh", "rim": "4"},
+  {"wheel": -157.5, "ring": 157.5, "pitch": 0.4, "recoil": 0.3, "needle": -25, "sway": 0.8, "lamp": 0.06, "glow": 0.2, "beam": 0.12, "volt": 0.15, "spark": "b", "rim": ""}
+]
+}
