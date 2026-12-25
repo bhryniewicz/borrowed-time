@@ -223,3 +223,5 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Pracownicy z bronią w tym klimacie:** np. działko Tesli albo „ściągacz duchów" (własny projekt, bez kopiowania sprzętu z filmów). Reszta gry według autora już pasuje do klimatu.
 - **Ton:** korporacyjność jest tylko domieszką. Gra zostaje w ciemnym klimacie, ale dużo łagodniejszym niż dotąd – po to, żeby była dostępna dla większej liczby osób. (Do rozważenia później: ocena wiekowa niższa niż PEGI 18.)
 - **Alembik zostaje w nowym klimacie.** Nie wiadomo, co kryje się pod kapturem – pracownikami mogą być też demony, które przeszły na naszą stronę.
+- **Fabuła nie jest teraz priorytetem:** wątek „demon pod kapturem" może zostać tylko w opisie.
+- **Klimat docelowy:** diabelski, ale dla szerokiego odbiorcy – bez gore i bez bardzo mrocznego tonu.
