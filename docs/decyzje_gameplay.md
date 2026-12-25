@@ -250,3 +250,8 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Kajdany znikają z nazwy:** zdarzenie to „Nieprawidłowość", a kara to „Rozporządzenie".
 - **Wyzwalacz:** symbole agentów na automacie. 1 agent → wybór z 3 Rozporządzeń, 2 agentów → z 2, 3 agentów → 1 (bez wyboru). Nie może się zdarzać bardzo często.
 - **Przykładowe Rozporządzenia:** blokada perka; zabranie pułapki; odebranie kryształu albo kilku; zabranie jednej waluty; „zakończ piętro" (bywa jedyną opcją).
+
+## Dopisane 25.12.2026 – automat bitewny i para
+- **Automat bitewny działa w każdej fali** (decyzja autora; do wdrożenia po przebudowie pułapek).
+- **Otwarte, na potem:** czym płaci się za kręcenie w walce – ładunkami na automacie czy walutą.
+- **Pomysł autora do rozważenia:** Dusze zamienić na Parę (steampunk); maszynę bitewną trzeba by czymś „uruchomić".
