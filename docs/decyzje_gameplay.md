@@ -245,3 +245,8 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
   - Pieczęcie: Generator Pieczęci (co jakiś czas czyni sąsiednie pułapki nietykalnymi na chwilę), Piec Oczyszczenia (obrażenia w czasie dla wszystkich stworów na polu).
   - W zapasie: Rozdzielacz Klątw, Archiwum Grzechów.
 - Grafiki: arkusze autora w `art/v3/src/pulapki_25_12/`.
+
+## Dopisane 25.12.2026 – Nieprawidłowość i Rozporządzenia (zamiast Kajdan; decyzja autora, wdrażane)
+- **Kajdany znikają z nazwy:** zdarzenie to „Nieprawidłowość", a kara to „Rozporządzenie".
+- **Wyzwalacz:** symbole agentów na automacie. 1 agent → wybór z 3 Rozporządzeń, 2 agentów → z 2, 3 agentów → 1 (bez wyboru). Nie może się zdarzać bardzo często.
+- **Przykładowe Rozporządzenia:** blokada perka; zabranie pułapki; odebranie kryształu albo kilku; zabranie jednej waluty; „zakończ piętro" (bywa jedyną opcją).
