@@ -1,0 +1,56 @@
+key,en,pl
+HUD_BLOOD,COINS,MONETY
+MACHINE_KEY_CHEST_DESC,"One key fits, they guess: {p}% they walk out for Souls {mult}, the rest bleed for Coins {mult}.","Pasuje jeden klucz, oni zgadują: {p}% wychodzi za Dusze {mult}, reszta wykrwawia się za monety {mult}."
+MACHINE_SAND_CAGE_DESC,"The demon's sand buries them alive: always death, Coins {loot}.","Piasek demona zasypuje ich po czubek głowy: zawsze śmierć, Monety {loot}."
+WHY_NO_BLOOD,NO COINS,BRAK MONET
+PERK_SLOW_GRAINS_NAME,GOLD WATCH,ZŁOTY ZEGAREK
+PERK_SLOW_GRAINS_DESC,Every {n} Coins earned adds {s} s on the clock (counts toward the kill limit).,Każde {n} zdobytych monet dokłada {s} s na zegarku (wlicza się do limitu zabójstw).
+PERK_CAREFUL_HANDS_DESC,"Dismantling a Machine returns {pct}% of the Coins and Souls it cost, and +{n} Scrap.",Rozbiórka Maszyny zwraca {pct}% zapłaconych monet i Dusz oraz +{n} Złomu.
+PERK_RIPE_SINNERS_DESC,The first Damned of every wave is Hardened (Coins only).,Pierwszy Potępiony każdej fali jest Zatwardziały (tylko monety).
+PERK_STEADY_HAND_DESC,"Helper class bonuses (Executioner Coins, Confessor Trial points) are {pct}% stronger.","Premie klasowe pomocników (monety Kata, punkty Próby Spowiednika) są {pct}% silniejsze."
+CRYSTAL_GARNET_VERDICT_DESC,Verdict: +{vloot}% Coins.,Wyrok: +{vloot}% monet.
+CRYSTAL_GARNET_TRIAL_DESC,"Trial: a death also pays {other}% in Souls, a survival {other}% in Coins.","Próba: śmierć daje też {other}% w Duszach, przeżycie {other}% w monetach."
+CRYSTAL_AMETHYST_VERDICT_DESC,"Verdict: +{loot}% Coins, work time {cyc}.","Wyrok: +{loot}% monet, czas pracy {cyc}."
+CRYSTAL_AMETHYST_TRIAL_DESC,"Trial: +{loot}% Coins or Souls, work time {cyc}.","Próba: +{loot}% monet albo Dusz, czas pracy {cyc}."
+COUNTER_DISCOUNT_DESC,+{sand} on the clock for {pct}% of your coins (at least {min}); +{step}% each time.,+{sand} na zegarku za {pct}% twoich monet (min. {min}); +{step}% za każdym razem.
+COUNTER_FLOOR_SLOT_DESC,"One more spot for a machine on the floor. {cost} coins, each next one {mult}; up to {max} spots.","Jeszcze jedno miejsce na Maszynę na posadzce. {cost} monet, każde kolejne {mult}; do {max} miejsc."
+COUNTER_BLOODLETTING_NAME,BRIBE,ŁAPÓWKA
+COUNTER_BLOODLETTING_DESC,"Your watch runs {pct}% slower until you die. {cost} coins, each next {mult}; up to {max} times.","Zegarek chodzi {pct}% wolniej do śmierci. {cost} monet, każde kolejne {mult}; do {max} razy."
+COUNTER_BLOODLETTING_SAY,A few coins buy a little time.,Trochę monet kupuje trochę czasu.
+MACHINE_IRON_MAIDEN_DESC,"Spikes close from both sides: always death, Coins {loot}, +{bonus}% loot.","Kolce zamykają się z obu stron: zawsze śmierć, Monety {loot}, +{bonus}% łupu."
+MACHINE_ACID_VAT_DESC,"Takes {n} at once and waits at most {wait} for company. Always death, Coins {loot} each.","Bierze {n} naraz i czeka na towarzystwo najwyżej {wait}. Zawsze śmierć, Monety {loot} za każdą."
+MACHINE_GREAT_WHEEL_DESC,"Breaks {n} on one turn: always death, Coins {loot}.","Łamie {n} na jednym obrocie: zawsze śmierć, Monety {loot}."
+MACHINE_GREAT_WHEEL_RULE,Each next kill in one turn adds another +{step}% Coins on top of the last.,Każde kolejne zabójstwo w jednym obrocie dokłada kolejne +{step}% monet do poprzedniego.
+MACHINE_CLOCK_COLLAR_DESC,"Tick, tock: {p}% they live for Souls {mult}, the rest die for Coins {mult}.","Tik, tak: {p}% przeżywa za Dusze {mult}, reszta ginie za monety {mult}."
+MACHINE_BLOOD_JAR_NAME,COIN JAR,SKARBONKA
+MACHINE_BLOOD_JAR_DESC,"Fills {n} at once: {p}% they live for Souls {mult}, the rest die for Coins {mult}.","Napełnia {n} naraz: {p}% przeżywa za Dusze {mult}, reszta ginie za monety {mult}."
+MACHINE_BLOOD_JAR_RULE,{back}% of the time it bites back: they die for Coins and you lose {s} of time.,"W {back}% przypadków odbija: ginie za monety, a ty tracisz {s} czasu."
+MACHINE_COIL_OF_FATE_DESC,"Takes {n}: Souls {mult} for the living, Coins {mult} for the dead.","Bierze {n}: Dusze {mult} za żywych, Monety {mult} za martwych."
+HELPER_EXECUTIONER_DESC,"Drags the next Damned into his Verdict or Trial: more Coins, worse odds, paid in Coins.","Wlecze kolejnego Potępionego do swojego Wyroku albo Próby: więcej monet, gorsze szanse, płacisz monetami."
+UI_UPKEEP_BLOOD_FMT,-{n} COINS / {s}S,-{n} MONET / {s}S
+UI_HELPER_BLOOD_FMT,COINS {pct}%,MONETY {pct}%
+SHACKLE_USURY_DESC,"Everything in the Shop, and the Coins and Souls price of Machines, costs {v}% more.",Wszystko w Sklepie oraz cena Maszyn w monetach i Duszach rośnie o {v}%.
+SHACKLE_DEAF_EXECUTIONER_DESC,Each Executioner takes {n} Coins upkeep every {s}.,Każdy Kat bierze {n} monet utrzymania co {s}.
+CHAR_BUTCHER_MOTTO,Every cut pays in coin.,Każde cięcie płaci monetą.
+CHAR_GAMBLER_TRAIT,"{n} winning spins in a row start a Hot Streak: each next win pays more Coins and Souls, from {start} up to {max}. An empty spin ends it.","{n} wygrane zakręcenia z rzędu zaczynają Gorącą serię: każda kolejna wygrana daje więcej monet i Dusz, od {start} do {max}. Puste zakręcenie ją kończy."
+CHAR_CLOCKMAKER_DESC,He built himself a workmate that never tires. The workmate sends him the bill in coins.,"Zbudował sobie kolegę z pracy, który się nie męczy. Kolega wystawia mu rachunek w monetach."
+CHAR_CLOCKMAKER_BANE,Your Executioner's upkeep is {mult}: {blood} Coins every {every}.,Utrzymanie twojego Kata {mult}: {blood} monet co {every}.
+UI_BUILD_FAM_SUB_VERDICT,KILLS -> COINS,ZABIJA -> MONETY
+COUNTER_HOUR_VIAL_DESC,"Winds {sand} back onto your watch. {cost} coins, each next {mult}; up to {max} per job.","Dokłada {sand} na zegarku. {cost} monet, każda kolejna {mult}; do {max} na zlecenie."
+COUNTER_PRESS_NAME,COIN PRESS,PRASA MENNICZA
+COUNTER_PRESS_DESC,"Press coins into {souls} souls. {cost} coins, each next {mult}.","Wyciśnij z monet {souls} Dusz. {cost} monet, każda kolejna {mult}."
+UI_CREDIT_TERM_BLOOD,{n} COINS,{n} MONET
+HUD_REEL_WIN_BLOOD_FMT,+{n} COINS,+{n} MONET
+HUD_REEL_FX_UNIT_BLOOD,COINS,MONET
+HUD_REEL_FX_SHOUT_1_BLOOD,CLINK!,BRZĘK!
+HUD_REEL_FX_SHOUT_2_BLOOD,CASH!,KASA!
+HUD_REEL_FX_SHOUT_3_BLOOD,LOOT!,SKARB!
+HUD_REEL_FX_SHOUT_4_BLOOD,FORTUNE!,FORTUNA!
+UI_CREST_BUTCHER_DESC,Charges with Coin lines. Coins from the next spin ×{mult}.,Ładuje się liniami monet. Monety z następnego spinu ×{mult}.
+UI_CS_CLOCKMAKER_BANE_SUB,{blood} Coins every {every},{blood} monet co {every}
+UI_SKILL_RAIN,COIN RAIN,DESZCZ MONET
+UI_SHARES_D_BLOOD_JAR,Fills by itself.,Napełnia się sama.
+UI_FLOOR_GAIN_BLOOD_FMT,+{n} COINS,+{n} MONET
+UI_STAY_BLOOD,COINS,MONET
+UI_SPELL_BLOOD_RAIN_NAME,Coin rain,Deszcz monet
+UI_PHASE_SURPLUS_FMT,+{n} Coins for time left over,+{n} monet za zapas czasu

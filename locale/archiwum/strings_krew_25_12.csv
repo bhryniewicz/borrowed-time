@@ -1,0 +1,43 @@
+key,en,pl
+HUD_BLOOD,BLOOD,KREW
+MACHINE_KEY_CHEST_DESC,"One key fits, they guess: {p}% they walk out for Souls {mult}, the rest bleed for Blood {mult}.","Pasuje jeden klucz, oni zgadują: {p}% wychodzi za Dusze {mult}, reszta wykrwawia się za Krew {mult}."
+MACHINE_SAND_CAGE_DESC,"The demon's sand buries them alive: always death, Blood {loot}.","Piasek demona zasypuje ich po czubek głowy: zawsze śmierć, Krew {loot}."
+WHY_NO_BLOOD,NO BLOOD,BRAK KRWI
+PERK_SLOW_GRAINS_DESC,Every {n} Blood earned adds {s} s on the clock (counts toward the kill limit).,Każde {n} zdobytej Krwi dokłada {s} s na zegarku (wlicza się do limitu zabójstw).
+PERK_CAREFUL_HANDS_DESC,"Dismantling a Machine returns {pct}% of the Blood and Souls it cost, and +{n} Scrap.",Rozbiórka Maszyny zwraca {pct}% zapłaconej Krwi i Dusz oraz +{n} Złomu.
+PERK_RIPE_SINNERS_DESC,The first Damned of every wave is Hardened (Blood only).,Pierwszy Potępiony każdej fali jest Zatwardziały (tylko Krew).
+PERK_STEADY_HAND_DESC,"Helper class bonuses (Executioner Blood, Confessor Trial points) are {pct}% stronger.","Premie klasowe pomocników (Krew Kata, punkty Próby Spowiednika) są {pct}% silniejsze."
+CRYSTAL_GARNET_VERDICT_DESC,Verdict: +{vloot}% Blood.,Wyrok: +{vloot}% Krwi.
+CRYSTAL_GARNET_TRIAL_DESC,"Trial: a death also pays {other}% in Souls, a survival {other}% in Blood.","Próba: śmierć daje też {other}% w Duszach, przeżycie {other}% w Krwi."
+CRYSTAL_AMETHYST_VERDICT_DESC,"Verdict: +{loot}% Blood, work time {cyc}.","Wyrok: +{loot}% Krwi, czas pracy {cyc}."
+CRYSTAL_AMETHYST_TRIAL_DESC,"Trial: +{loot}% Blood or Souls, work time {cyc}.","Próba: +{loot}% Krwi albo Dusz, czas pracy {cyc}."
+COUNTER_DISCOUNT_DESC,+{sand} on the clock for {pct}% of your blood (at least {min}); +{step}% each time.,+{sand} na zegarku za {pct}% twojej Krwi (min. {min}); +{step}% za każdym razem.
+COUNTER_FLOOR_SLOT_DESC,"One more spot for a machine on the floor. {cost} blood, each next one {mult}; up to {max} spots.","Jeszcze jedno miejsce na Maszynę na posadzce. {cost} Krwi, każde kolejne {mult}; do {max} miejsc."
+COUNTER_BLOODLETTING_DESC,"Your watch runs {pct}% slower until you die. {cost} blood, each next {mult}; up to {max} times.","Zegarek chodzi {pct}% wolniej do śmierci. {cost} Krwi, każde kolejne {mult}; do {max} razy."
+MACHINE_IRON_MAIDEN_DESC,"Spikes close from both sides: always death, Blood {loot}, +{bonus}% loot.","Kolce zamykają się z obu stron: zawsze śmierć, Krew {loot}, +{bonus}% łupu."
+MACHINE_ACID_VAT_DESC,"Takes {n} at once and waits at most {wait} for company. Always death, Blood {loot} each.","Bierze {n} naraz i czeka na towarzystwo najwyżej {wait}. Zawsze śmierć, Krew {loot} za każdą."
+MACHINE_GREAT_WHEEL_DESC,"Breaks {n} on one turn: always death, Blood {loot}.","Łamie {n} na jednym obrocie: zawsze śmierć, Krew {loot}."
+MACHINE_GREAT_WHEEL_RULE,Each next kill in one turn adds another +{step}% Blood on top of the last.,Każde kolejne zabójstwo w jednym obrocie dokłada kolejne +{step}% Krwi do poprzedniego.
+MACHINE_CLOCK_COLLAR_DESC,"Tick, tock: {p}% they live for Souls {mult}, the rest die for Blood {mult}.","Tik, tak: {p}% przeżywa za Dusze {mult}, reszta ginie za Krew {mult}."
+MACHINE_BLOOD_JAR_DESC,"Fills {n} at once: {p}% they live for Souls {mult}, the rest die for Blood {mult}.","Napełnia {n} naraz: {p}% przeżywa za Dusze {mult}, reszta ginie za Krew {mult}."
+MACHINE_BLOOD_JAR_RULE,{back}% of the time it bites back: they die for Blood and you lose {s} of time.,"W {back}% przypadków odbija: ginie za Krew, a ty tracisz {s} czasu."
+MACHINE_COIL_OF_FATE_DESC,"Takes {n}: Souls {mult} for the living, Blood {mult} for the dead.","Bierze {n}: Dusze {mult} za żywych, Krew {mult} za martwych."
+HELPER_EXECUTIONER_DESC,"Drags the next Damned into his Verdict or Trial: more Blood, worse odds, paid in Blood.","Wlecze kolejnego Potępionego do swojego Wyroku albo Próby: więcej Krwi, gorsze szanse, płacisz Krwią."
+UI_UPKEEP_BLOOD_FMT,-{n} BLOOD / {s}S,-{n} KRWI / {s}S
+UI_HELPER_BLOOD_FMT,BLOOD {pct}%,KREW {pct}%
+SHACKLE_USURY_DESC,"Everything in the Shop, and the Blood and Souls price of Machines, costs {v}% more.",Wszystko w Sklepie oraz cena Maszyn w Krwi i Duszach rośnie o {v}%.
+SHACKLE_DEAF_EXECUTIONER_DESC,Each Executioner takes {n} Blood upkeep every {s}.,Każdy Kat bierze {n} Krwi utrzymania co {s}.
+CHAR_GAMBLER_TRAIT,"{n} winning spins in a row start a Hot Streak: each next win pays more Blood and Souls, from {start} up to {max}. An empty spin ends it.","{n} wygrane zakręcenia z rzędu zaczynają Gorącą serię: każda kolejna wygrana daje więcej Krwi i Dusz, od {start} do {max}. Puste zakręcenie ją kończy."
+CHAR_CLOCKMAKER_DESC,He built himself a workmate that never tires. The workmate sends him the bill in blood.,"Zbudował sobie kolegę z pracy, który się nie męczy. Kolega wystawia mu rachunek we krwi."
+CHAR_CLOCKMAKER_BANE,Your Executioner's upkeep is {mult}: {blood} Blood every {every}.,Utrzymanie twojego Kata {mult}: {blood} Krwi co {every}.
+UI_BUILD_FAM_SUB_VERDICT,KILLS -> BLOOD,ZABIJA -> KREW
+COUNTER_HOUR_VIAL_DESC,"Winds {sand} back onto your watch. {cost} blood, each next {mult}; up to {max} per job.","Dokłada {sand} na zegarku. {cost} Krwi, każda kolejna {mult}; do {max} na zlecenie."
+COUNTER_PRESS_DESC,"Press blood into {souls} souls. {cost} blood, each next {mult}.","Wyciśnij z krwi {souls} Dusz. {cost} Krwi, każda kolejna {mult}."
+UI_CREDIT_TERM_BLOOD,{n} BLOOD,{n} KRWI
+HUD_REEL_WIN_BLOOD_FMT,+{n} BLOOD,+{n} KRWI
+HUD_REEL_FX_UNIT_BLOOD,BLOOD,KRWI
+UI_CREST_BUTCHER_DESC,Charges with Blood lines. Blood from the next spin ×{mult}.,Ładuje się liniami Krwi. Krew z następnego spinu ×{mult}.
+UI_CS_CLOCKMAKER_BANE_SUB,{blood} Blood every {every},{blood} Krwi co {every}
+UI_FLOOR_GAIN_BLOOD_FMT,+{n} BLOOD,+{n} KRWI
+UI_STAY_BLOOD,BLOOD,KRWI
+UI_PHASE_SURPLUS_FMT,+{n} Blood for time left over,+{n} Krwi za zapas czasu

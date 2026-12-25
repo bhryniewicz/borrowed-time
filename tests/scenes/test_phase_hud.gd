@@ -180,7 +180,7 @@ func test_calls_name_the_spell_and_the_spare_time() -> void:
 	EventBus.emit(&"boss_clock_set", {"limit_s": 60.0, "surplus_s": 0.0, "bonus": 0})
 	assert_eq(_hud.calls.texts(), [] as Array[String], "bez nadwyżki nie ma karteczki")
 	EventBus.emit(&"boss_clock_set", {"limit_s": 60.0, "surplus_s": 5.0, "bonus": 7})
-	assert_eq(_hud.calls.texts(), ["+7 Krwi za zapas czasu"] as Array[String])
+	assert_eq(_hud.calls.texts(), ["+7 monet za zapas czasu"] as Array[String])
 	EventBus.emit(&"spell_cast", {"id": "bolt", "count": 1, "applied": true, "duration_s": 0.0})
 	assert_has(_hud.calls.texts(), "Piorun", "„Ogranicz ruch” – od razu")
 	_hud.calls.clear()

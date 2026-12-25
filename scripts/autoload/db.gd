@@ -68,6 +68,7 @@ var _def_overrides: Dictionary = {}
 
 func _ready() -> void:
 	reload()
+	TextSkin.apply(str(balance.get_value(TextSkin.SKIN_PATH, TextSkin.DEFAULT)))
 
 
 ## Wczytuje wszystko od nowa z plikow (kasuje nadpisania balansu; nadpisania definicji stosuje ponownie).
