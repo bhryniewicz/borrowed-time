@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
-"""Cięcie arkusza rang demonów od autora (20.12.2026) → 17 sprite'ów w formacie ofiar v4, w palecie ofiar.
+"""Cięcie arkusza rang demonów od autora (20.12.2026) → 17 sprite'ów stworów z fal.
 
-Użycie:  python3 art/v3/cut_fiend_ranks_20_12.py [--preview DIR]
+Użycie:  python3 art/v3/cut_fiend_ranks_20_12.py [--preview DIR] [--recolor]
+
+25.12.2026 (demony zamiast ludzi): domyślnie CZYSTE WYCIĘCIE – piksele i kolory autora 1:1, bez skalowania; tylko
+tło → alfa, wspólna linia stóp (FOOT_PAD) i płótno wg środka masy (kroki 1 i 4 poniżej). Wysokość na ekranie ustala
+`display_scale` w data/assets.json. `--recolor` = dawna droga z 20.12 (kroki 2–3); jej funkcji używa też
+gen_boss_figures.py.
 
 Źródło: art/v3/src/demony_rangi_20_12/demony_rangi_src.png (1536×1024, tło ≈ (10,9,11), 6 grup z podpisami i liniami
 podłoża). Pixel art jest rozmyty (piksel logiczny ≈ 2,5–3 px, nierówny, wygładzony), więc – inaczej niż
@@ -142,13 +147,16 @@ def recolor(c: np.ndarray, fg: np.ndarray, tone_src: np.ndarray, pal: dict) -> n
 
 
 # ---------------------------------------------------------------- 3–4. skala i płótno
-def place(rgb: np.ndarray, fg: np.ndarray) -> Image.Image:
+def place(rgb: np.ndarray, fg: np.ndarray, scale: float = SCALE) -> Image.Image:
     h, w = fg.shape
     pm = np.zeros((h, w, 4), np.float32)
     pm[..., :3] = rgb * fg[..., None]
     pm[..., 3] = fg * 255.0
-    tw, th = round(w * SCALE), round(h * SCALE)
-    arr = np.stack([np.asarray(Image.fromarray(pm[..., i]).resize((tw, th), Image.LANCZOS)) for i in range(4)], -1)
+    tw, th = round(w * scale), round(h * scale)
+    if scale == 1.0:
+        arr = pm
+    else:
+        arr = np.stack([np.asarray(Image.fromarray(pm[..., i]).resize((tw, th), Image.LANCZOS)) for i in range(4)], -1)
     a = np.clip(arr[..., 3], 0, 255)
     rgbo = np.where(a[..., None] > 0.5, arr[..., :3] * 255.0 / np.maximum(a[..., None], 1e-3), 0)
     small = np.dstack([np.clip(rgbo, 0, 255), a]).astype(np.uint8)
@@ -175,6 +183,16 @@ def cut(src: np.ndarray, fid: str) -> tuple[np.ndarray, np.ndarray]:
     return c[sl], fg[sl]
 
 
+def build_raw() -> None:
+    """Czyste wycięcie: piksele autora 1:1."""
+    src = np.asarray(Image.open(SRC).convert("RGB")).astype(np.float32)
+    OUT.mkdir(parents=True, exist_ok=True)
+    for fid in FIGS:
+        im = place(*cut(src, fid), scale=1.0)
+        im.save(OUT / f"{fid}.png", optimize=True)
+        print(f"{fid}: płótno {im.size}, obrys {im.getchannel('A').getbbox()}")
+
+
 def build_all(prev: Path | None) -> None:
     src = np.asarray(Image.open(SRC).convert("RGB")).astype(np.float32)
     pal = load_palette()
@@ -195,5 +213,9 @@ def build_all(prev: Path | None) -> None:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--preview", type=Path)
+    ap.add_argument("--recolor", action="store_true", help="dawna droga: paleta ofiar i skala 0,85")
     args = ap.parse_args()
-    build_all(args.preview)
+    if args.recolor:
+        build_all(args.preview)
+    else:
+        build_raw()

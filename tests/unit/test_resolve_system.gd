@@ -1,5 +1,5 @@
 extends GutTest
-# ResolveSystem (M2 §12): Wyrok/Pokuta/Proba, ×2, clamp 5–95, zla waluta = nic (+1 s zostaje), Grzech, Passa przed
+# ResolveSystem (M2 §12): Wyrok/Pokuta/Proba, ×2, clamp 5–95, zla waluta = nic (+1 s zostaje), Passa przed
 # podniesieniem, min 5, Chor-zaslepka, profil runu.
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -97,11 +97,11 @@ func test_trial_clamp_5_95() -> void:
 	var m: MachineSystem.MachineInst = Run.machines.instances[0]
 	Run.effects.add_mod(&"trial_survive_add", &"add", 30.0, &"test:plus")
 	(DB.machine(&"key_chest") as MachineDef).trial_base_survive = 90
-	assert_almost_eq(Run.resolve.trial_chance(m, null), 0.95, 0.0001, "sufit 95% (trial_survive_cap)")
+	assert_almost_eq(Run.resolve.trial_chance(m), 0.95, 0.0001, "sufit 95% (trial_survive_cap)")
 	(DB.machine(&"key_chest") as MachineDef).trial_base_survive = 1
 	Run.effects.remove_source(&"test:plus")
 	Run.effects.add_mod(&"trial_survive_add", &"add", -30.0, &"test:minus")
-	assert_almost_eq(Run.resolve.trial_chance(m, null), 0.05, 0.0001, "podloga 5%")
+	assert_almost_eq(Run.resolve.trial_chance(m), 0.05, 0.0001, "podloga 5%")
 
 
 func test_trial_cap_not_modifiable() -> void:
@@ -207,23 +207,13 @@ func test_wrong_currency_preview_nothing() -> void:
 	assert_eq(pv["blood"], 0)
 
 
-## Z09 (D218): stala premia Maszyny (loot_bonus_pct) zamiast SIN MATCH – zawsze, bez zaleznosci od ofiary.
+## Stala premia Maszyny (loot_bonus_pct) – zawsze, bez zaleznosci od ofiary.
 func test_machine_loot_bonus_always() -> void:
 	var d := _bonus_fixture(&"verdict")
 	var m := _machine(d.id)
 	var o: Dictionary = _run_cycle(m, &"medium")[0]
 	assert_eq(o["blood"], 15, "10 × (1 + 0.5)")
-	assert_false(o.has("sin_match"), "brak sladu grzechu w payloadzie")
-	assert_false(o.has("sin"))
 	assert_almost_eq(float(o["machine_bonus_pct"]), 0.5, 0.0001)
-
-
-func test_no_sin_in_trial_chance() -> void:
-	var d := _bonus_fixture(&"trial")
-	var m := _machine(d.id)
-	var v := Run.victims.make_victim(&"medium", &"plain")
-	assert_almost_eq(Run.resolve.trial_chance(m, v), 0.50, 0.0001, "szansa = baza (bez +20 pkt Grzechu)")
-	assert_false(Run.resolve.preview(m, v).has("sin_match"))
 
 
 func test_streak_applied_before_increment() -> void:

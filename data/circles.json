@@ -1,7 +1,7 @@
 {
-  "_howto": "9 Kręgów (Dante; decyzja autora 21.12.2026). Poziomy, fale i progi Kajdan: data/levels.json. Krąg n dziedziczy pola Kręgu n−1 i nadpisuje podane (DB.circle(n) scala). Pola: stage_counts (wybory Kajdan na każdym progu Niepokoju; długość = liczba progów), shackle_choices (karty w ofercie), marked_mult (× szansa Naznaczonego), rule_key. Lata, Próg i Scena usunięte 22.12.2026.",
+  "_howto": "9 Kręgów (Dante; decyzja autora 21.12.2026). Poziomy, fale i progi Kajdan: data/levels.json. Krąg n dziedziczy pola Kręgu n−1 i nadpisuje podane (DB.circle(n) scala). Pola: stage_counts (wybory Kajdan na każdym progu Niepokoju; długość = liczba progów), shackle_choices (karty w ofercie), rule_key. Lata, Próg i Scena usunięte 22.12.2026.",
   "circles": [
-    {"id": 1, "stage_counts": [1, 1, 1, 1, 1, 1], "shackle_choices": 2, "marked_mult": 1.0, "rule_key": "CIRCLE_1_RULE", "note": "L4 · 6 progów po 1 Kajdanach (decyzja autora 14.11.2026) · 2 rozporządzenia w ofercie (było 3; decyzja autora „na razie 2”, 24.12.2026 · ROBOCZE)"},
+    {"id": 1, "stage_counts": [1, 1, 1, 1, 1, 1], "shackle_choices": 2, "rule_key": "CIRCLE_1_RULE", "note": "L4 · 6 progów po 1 Kajdanach (decyzja autora 14.11.2026) · 2 rozporządzenia w ofercie (było 3; decyzja autora „na razie 2”, 24.12.2026 · ROBOCZE)"},
     {"id": 2, "rule_key": "CIRCLE_2_RULE",
      "note": "bez zmian"},
     {"id": 3, "rule_key": "CIRCLE_3_RULE",
@@ -9,8 +9,8 @@
     {"id": 4, "rule_key": "CIRCLE_4_RULE", "note": "bez zmian"},
     {"id": 5, "shackle_choices": 2, "rule_key": "CIRCLE_5_RULE",
      "note": "L5, D13b · 2 karty Kajdan · ROBOCZE"},
-    {"id": 6, "marked_mult": 0.75, "rule_key": "CIRCLE_6_RULE",
-     "note": "L5 · Naznaczeni −25% · ROBOCZE"},
+    {"id": 6, "rule_key": "CIRCLE_6_RULE",
+     "note": "bez zmian"},
     {"id": 7, "rule_key": "CIRCLE_7_RULE",
      "note": "bez zmian"},
     {"id": 8, "rule_key": "CIRCLE_8_RULE",

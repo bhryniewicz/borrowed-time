@@ -20,7 +20,7 @@ func after_each() -> void:
 
 func test_coil_roles_10k() -> void:
 	var m := Run.machines.build(&"coil_of_fate", true)
-	var p3 := Run.resolve.trial_chance(m, null)
+	var p3 := Run.resolve.trial_chance(m)
 	var lived := [0, 0, 0]
 	for i in N:
 		for k in 3:

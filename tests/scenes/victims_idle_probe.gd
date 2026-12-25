@@ -1,17 +1,12 @@
-# Film kontrolny pętli stania ofiar (Animator, 20.12.2026): prawdziwa gra (main.tscn), na pierścieniach kolejno
-# 3 zestawy po 4 ofiary (wszystkie 11 grafik + Skruszony jako alias Lekkiego), zmiana co SET_S sekund przez
-# ChuteSystem.summon + shuffle_rings (jak victims_new_probe). Bez zapisu Meta.
+# Film kontrolny pętli stania stworów (Animator, 20.12.2026; demony od 25.12): prawdziwa gra (main.tscn), na
+# pierścieniach dwa zestawy z 5 typów, zmiana co SET_S sekund przez ChuteSystem.summon + shuffle_rings. Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/victims_idle_probe.tscn --write-movie <out>.avi --fixed-fps 60
 #   --quit-after 900
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
 const SET_S := 5.0
-const SETS: Array = [
-	[&"light", &"medium", &"heavy", &"innocent"],
-	[&"special_clockmaker", &"special_smith", &"special_usurer", &"special_gambler"],
-	[&"special_priest", &"special_heretic", &"special_peddler", &"contrite"],
-]
+const SETS: Array = [[&"contrite", &"light", &"medium", &"heavy"], [&"hardened", &"heavy", &"medium", &"light"]]
 
 var _t := 0.0
 var _set := -1

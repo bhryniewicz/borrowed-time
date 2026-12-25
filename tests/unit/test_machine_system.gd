@@ -227,9 +227,10 @@ func test_snapshot_without_idle_cooldown_fields() -> void:
 	assert_eq(d["state"], "idle")
 
 
-func test_work_time_mult_innocent_1_5() -> void:
+func test_victim_work_time_mult() -> void:
 	var m: MachineSystem.MachineInst = Run.machines.instances[0]
-	var v := Run.victims.make_victim(&"innocent", &"plain")
+	var v := _medium()
+	v.work_time_mult = 1.5
 	Run.machines.place_victim(m, v)
 	assert_eq(m.work_total_ticks, 150, "Skrzynia 5 s × 1.5 = 7.5 s")
 

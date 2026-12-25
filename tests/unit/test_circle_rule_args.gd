@@ -2,7 +2,7 @@ extends GutTest
 # Q-176: argumenty tekstow Kregu jako int (brak ".0" w tekscie), rule_args = data/circles.json.
 
 const Fx := preload("res://tests/fixtures/shackle_fixtures.gd")
-const KEYS := ["circle", "shackle_choices", "marked_cut_pct"]
+const KEYS := ["circle", "shackle_choices"]
 
 
 func before_each() -> void:
@@ -35,7 +35,6 @@ func test_rule_args_match_data() -> void:
 		var a := DB.circle_rule_args(n)
 		assert_eq(a.keys(), KEYS, "Krag %d" % n)
 		assert_eq(a["shackle_choices"], int(c["shackle_choices"]))
-		assert_eq(a["marked_cut_pct"], roundi((1.0 - float(c["marked_mult"])) * 100.0))
 		_assert_ints(a, "circle %d" % n)
 		var text: String = tr(str(c.get("rule_key", ""))).format(a)
 		assert_false(text.contains("{") or text.contains(".0"), "Krag %d bez pustych {x} i .0: %s" % [n, text])

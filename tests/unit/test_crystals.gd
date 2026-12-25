@@ -88,10 +88,10 @@ func test_quartz_penance_capped_override() -> void:
 
 func test_quartz_trial_plus10() -> void:
 	var m := _machine(&"key_chest")
-	var base := Run.resolve.trial_chance(m, null)
+	var base := Run.resolve.trial_chance(m)
 	Run.add_crystal(&"quartz", 1, &"test")
 	Run.machines.insert_crystal(m.id, &"quartz")
-	assert_almost_eq(Run.resolve.trial_chance(m, null), base + _b("crystals.quartz_trial_pts") / 100.0, 0.0001)
+	assert_almost_eq(Run.resolve.trial_chance(m), base + _b("crystals.quartz_trial_pts") / 100.0, 0.0001)
 	assert_almost_eq(Run.resolve.preview(m, _victim())["p_survive"], 0.6, 0.0001, "UI = kod (F9)")
 
 
@@ -108,11 +108,12 @@ func test_garnet_mults() -> void:
 
 func test_garnet_trial_other_currency_25() -> void:
 	var m := _machine(&"key_chest", &"garnet")
-	var v := _victim(&"innocent")
-	Run.victims.revalue(v)
+	var v := _victim()
+	v.blood = 60
+	v.souls = 60
 	var souls0 := Run.souls
 	var blood0 := Run.blood
-	# Śmierć: Krew + 25% wyceny Dusz (Niewinny 60 → 15).
+	# Śmierć: Krew + 25% wyceny Dusz (60 → 15).
 	var died := Run.resolve._kill(m, DB.machine(&"key_chest"), v, 1.15, true)
 	assert_eq(int(died["crystal_souls"]), ResolveSystem.round_currency(60 * _b("crystals.garnet_trial_other")))
 	assert_eq(Run.souls - souls0, int(died["crystal_souls"]))
@@ -190,9 +191,9 @@ func test_onyx_backfire_does_not_kill() -> void:
 
 func test_onyx_trial_two_rolls_chance() -> void:
 	var m := _machine(&"key_chest", &"onyx")
-	assert_almost_eq(Run.resolve.trial_chance(m, null), 1.0 - 0.5 * 0.5, 0.0001, "p 0.5 → 0.75")
+	assert_almost_eq(Run.resolve.trial_chance(m), 1.0 - 0.5 * 0.5, 0.0001, "p 0.5 → 0.75")
 	Run.effects.add_mod(&"trial_survive_add", &"add", 30, &"test:cap")
-	assert_almost_eq(Run.resolve.trial_chance(m, null), Run.effects.stat(&"trial_survive_cap"), 0.0001, "cap F9")
+	assert_almost_eq(Run.resolve.trial_chance(m), Run.effects.stat(&"trial_survive_cap"), 0.0001, "cap F9")
 
 
 func test_opal_verdict_soul() -> void:

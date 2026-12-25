@@ -97,7 +97,7 @@ func test_set_fixed_trial_chance() -> void:
 	assert_not_null(m)
 	Run.effects.add_mod(&"trial_survive_add", &"add", 30, &"test:pts")
 	_fx({"type": "set", "stat": "trial_fixed_chance", "value": 0.5, "charges": 1, "on": "trial"})
-	assert_eq(Run.resolve.trial_chance(m, null), 0.5, "dokladnie 50% mimo premii")
+	assert_eq(Run.resolve.trial_chance(m), 0.5, "dokladnie 50% mimo premii")
 	_resolve(m, _victim())
 	assert_eq(Run.effects.stat(&"trial_fixed_chance"), -1.0, "jedna Proba")
 

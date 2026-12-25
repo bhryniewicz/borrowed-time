@@ -10,6 +10,7 @@
 #     [--boss-clock=limit|keep] – osobny czas na bossa (domyślnie) albo walka z tym, co zostało na zegarze;
 #     [--boss-hp=<n>] [--lose] – życie bossa; za mało czasu → raport; [--watch=1] – próba zegarka-tarczy (BossWatch);
 #     [--quit=<s>] – koniec po s od wejścia bossa
+#   [--victims=contrite,light,…] – po wejściu w fazę dostawia pod pierścienie te typy stworów
 #   [--film] – start fali → przerwa → horda z kręceniem → perk → „Co dalej?” → zejście
 extends Node
 
@@ -33,7 +34,7 @@ const REST := Vector2(1180, 700)
 const CURSOR_K := 7.0
 
 var _arg := {"phase": "prep_start", "wave": "1", "depth": "1", "machines": "4", "perks": "0", "lang": "pl", "cast": "",
-	"limit": "0", "boss": "", "boss-clock": "limit", "boss-hp": "6", "watch": "0", "quit": "0"}
+	"limit": "0", "boss": "", "boss-clock": "limit", "boss-hp": "6", "watch": "0", "quit": "0", "victims": ""}
 var _flags: Array[String] = []
 var _hud: PhaseHud
 var _cursor: ProbeCursor
@@ -91,6 +92,7 @@ func _setup() -> void:
 		_horda()
 	else:
 		_skip_to(StringName(str(_arg["phase"])), int(_arg["wave"]), int(_arg["depth"]))
+		await _show_victims()
 		if float(_arg["limit"]) > 0.0 and Run.phase.phase == PhaseSystem.HORDE_READY:  # start na oczach: +N Krwi
 			_hud.sign_view.clear()
 			while not _hud.visible:
@@ -106,6 +108,21 @@ func _setup() -> void:
 			Run.battle._cast(id, 1)
 		if "--hover" in _flags:
 			_target = _hud.plaque.get_global_rect().get_center()
+
+
+func _show_victims() -> void:
+	var list := str(_arg["victims"]).split(",", false)
+	if list.is_empty():
+		return
+	while Run.chute.rings.size() < list.size():
+		Run.chute.rings.append(null)
+	for i in 2:  # pierwsze stwory zajmują wolne Maszyny, drugi komplet zostaje pod pierścieniami
+		for w: String in list:
+			Run.chute.summon(StringName(w), 1.0, &"probe")
+		Run.chute.shuffle_rings(&"probe")
+		for v: VictimSystem.VictimInst in Run.chute.waiting():
+			v.summoned = false  # zwykła ramka wyceny
+		await _wait(1.0)
 
 
 func _boss_setup(over: Dictionary) -> void:

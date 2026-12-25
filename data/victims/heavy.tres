@@ -10,7 +10,4 @@ weight_share = 0.25
 blood = 15
 souls = 5
 only = &""
-is_rare = false
-work_time_mult = 1.0
-glow = false
 art_id = &"victim_heavy"

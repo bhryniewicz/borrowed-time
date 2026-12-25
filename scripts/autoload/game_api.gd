@@ -495,9 +495,10 @@ func decide(action: Dictionary) -> Dictionary:
 			result = {"circle_unlocked": Meta.circle_unlocked}
 		&"trough_pick", &"trough_deepen": result = Run.trough.decide(id, listed["params"])
 		&"pull_lever", &"reels_survivor_pick", &"reels_class_power": result = Run.reels.decide(id, listed["params"])
-		&"start_wave", &"start_horde", &"stay_floor", &"descend_floor", &"pick_reward", &"debug_skip_phase":
+		&"start_wave", &"start_horde", &"stay_floor", &"descend_floor", &"pick_reward", &"repair_machine", \
+				&"debug_skip_phase":
 			result = Run.phase.decide(id, listed["params"])
-		&"battle_pull": result = Run.battle.pull()
+		&"battle_pull", &"battle_set_stake": result = Run.battle.decide(id, listed["params"])
 		&"open_menu", &"resume", &"main_menu", &"quit", &"continue_run", &"abandon_run":
 			var m := GameMenu.decide(id)
 			if m.has("ok"):
@@ -681,7 +682,7 @@ func _settle() -> Dictionary:
 	return summary
 
 
-## M7: pola podsumowania (Kajdany, Zsyp, rzadcy, Naznaczeni) – API.md §4.5.
+## M7: pola podsumowania (Kajdany, Zsyp) – API.md §4.5.
 func _settle_m7(summary: Dictionary) -> void:
 	if Run.years_sys != null:
 		Run.years_sys.settle(summary)
@@ -689,8 +690,6 @@ func _settle_m7(summary: Dictionary) -> void:
 		summary["crowd_level"] = Run.chute.crowd_level
 	if Run.victims != null:
 		summary["victims_rolled"] = Run.victims.rolled_total
-		summary["rare_victims"] = Run.victims.rare_total.duplicate()
-		summary["marked_total"] = Run.victims.marked_total
 	summary.merge({"trough": Run.trough.summary()} if Run.trough != null and TroughSystem.enabled() else {})  # P-100 A
 
 

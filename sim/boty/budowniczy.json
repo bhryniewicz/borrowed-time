@@ -47,5 +47,6 @@
     "battle_pull": 2
   },
   "reserve_per_wave_s": 45,
-  "wait_breaks": false
+  "wait_breaks": false,
+  "wave_margin": 1.3
 }

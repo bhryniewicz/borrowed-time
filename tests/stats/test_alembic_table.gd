@@ -1,5 +1,5 @@
 extends GutTest
-# Alembik (M6 §12): 10 000 losowan × 3 rodzaje przez SurvivorSystem (strumien alembic) → czestosc wyniku ±1 pp od
+# Alembik (M6 §12): 10 000 losowan przez SurvivorSystem (strumien alembic) → czestosc wyniku ±1 pp od
 # tabeli data/alembic_table.json (ta sama liczba w UI – snapshot alembic.tables, ).
 
 const N := 10000
@@ -20,7 +20,7 @@ func after_each() -> void:
 
 func test_alembic_table_10000() -> void:
 	var sv := Run.survivors
-	for kind: StringName in [&"common", &"special", &"innocent"]:
+	for kind: StringName in DB.ALEMBIC_KINDS:
 		var weights := DB.alembic_weights(kind)
 		var counts := {}
 		var s := sv.spawn(10)

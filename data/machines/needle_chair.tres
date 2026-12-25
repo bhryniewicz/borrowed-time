@@ -26,4 +26,4 @@ loot_mult = 1.6
 loot_bonus_pct = 0.07
 art_id = &"machine_needle_chair"
 icon_id = &"icon_machine_needle_chair"
-note = "Krzesło Igieł · łup ×1.6 + stała premia +7% do sumy premii (Z09/D218: zamiast Grzechu Żądza +50% przy szansie 1/7 ≈ +7,1% – ROBOCZE) · koszt 0:30 / 15 Krwi / 75 Dusz / 3 Złomu, cykl 9 s · ROBOCZE (kamień M5 §6; Złom 3/6/10 – D14d, Analityk po M5) · 22.12.2026: Złom tymczasowo 0 (było 3) do nowej mechaniki Złomu"
+note = "Krzesło Igieł · łup ×1.6 + stała premia +7% do sumy premii (ROBOCZE) · koszt 0:30 / 15 Krwi / 75 Dusz / 3 Złomu, cykl 9 s · ROBOCZE (kamień M5 §6; Złom 3/6/10 – D14d, Analityk po M5) · 22.12.2026: Złom tymczasowo 0 (było 3) do nowej mechaniki Złomu"

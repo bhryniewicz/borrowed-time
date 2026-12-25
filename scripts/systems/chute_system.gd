@@ -40,6 +40,8 @@ const WHY_MAX: StringName = &"max"
 const STREAM_CHUTE: StringName = &"chute"
 ## M8: kolejka przyzwan z kart (FIFO): [{weight, value_mult, source}] – nastepne ofiary z Zsypu.
 var summons: Array[Dictionary] = []
+## Petla pietra: atak stworow biezacej fali (PhaseSystem, data/floors.json).
+var spawn_attack: float = 0.0
 
 
 func _init(victim_system: VictimSystem, effect_system: EffectSystem) -> void:
@@ -182,7 +184,7 @@ func apply_level(path: StringName, source: StringName) -> Dictionary:
 	var p := {
 		"path": String(path), "level": level_of(path), "cost": cost, "currency": String(cur), "rings": rings.size(),
 		"wave_size": wave_size(), "interval_s": DB.balance.ticks_to_s(interval_ticks()),
-		"value_mult": victims.chute_value_mult(), "rare_pct": victims.rare_share() * VictimSystem.PCT,
+		"value_mult": victims.chute_value_mult(),
 		"crowd_level": crowd_level,
 	}
 	EventBus.emit(&"chute_upgraded", p)
@@ -281,7 +283,7 @@ func free_rings() -> int:
 	return rings.count(null)
 
 
-## M8 Wezwij Ciezkiego/Niewinnego: nastepna ofiara z Zsypu ma ten Ciezar (FIFO) -> victim_summoned.
+## M8 Wezwij Ciezkiego: nastepna ofiara z Zsypu ma ten Ciezar (FIFO) -> victim_summoned.
 func summon(weight_id: StringName, value_mult: float, source: StringName) -> bool:
 	if DB.get_def(&"victims", weight_id) == null:
 		push_error("ChuteSystem.summon: nieznany Ciezar '%s' (%s)" % [weight_id, source])
@@ -321,6 +323,12 @@ func shuffle_rings(source: StringName) -> bool:
 ## Ofiara z Zsypu: najpierw przyzwanie z kolejki kart (M8), inaczej losowanie.
 ## lead – Z3: wymuszony Ciezar pierwszych skazancow fali (&"" = los). Przyzwani kartami maja pierwszenstwo.
 func _next_victim(lead: StringName = &"") -> VictimSystem.VictimInst:
+	var v := _roll_next(lead)
+	v.attack = spawn_attack
+	return v
+
+
+func _roll_next(lead: StringName) -> VictimSystem.VictimInst:
 	if not summons.is_empty():
 		var s: Dictionary = summons.pop_front()
 		return victims.summon_victim(s["weight"], float(s["value_mult"]))
@@ -348,8 +356,6 @@ func to_json() -> Dictionary:
 		"wave_lead": wave_lead().map(func(w: StringName) -> String: return String(w)),
 		"crowd_level": crowd_level, "crowd_max": DB.chute_max_level(&"crowd"), "crowd_next": next_level(&"crowd"),
 		"value_mult": victims.chute_value_mult(),
-		"rare_pct": victims.rare_share() * VictimSystem.PCT,
-		"marked_pct": victims.marked_chance() * VictimSystem.PCT, "marked_since": victims.marked_since,
 		"shares": shares,
 		"summons": summons.map(func(x: Dictionary) -> Dictionary:
 			return {"weight": String(x["weight"]), "value_mult": x["value_mult"]}),

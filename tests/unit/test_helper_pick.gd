@@ -78,13 +78,8 @@ func test_currency_must_fit_family() -> void:
 	assert_eq(Run.helpers.pick_victim(kat, cage), v)
 
 
-func test_never_rare() -> void:
-	_ring(0, &"innocent")
-	assert_null(Run.helpers.pick_victim(kat, cage))
-
-
 func test_waits_when_none() -> void:
-	_ring(0, &"innocent")
+	_ring(0, &"contrite")
 	GameAPI.advance(1)
 	assert_eq(kat.state, HelperSystem.IDLE, "autor 19.12.2026: bez stanu waiting – idle + reason")
 	assert_eq(kat.reason, HelperSystem.REASON_NO_MATCH)
@@ -101,7 +96,6 @@ func test_immediate_place_same_tick() -> void:
 	assert_eq(p[0]["by"], "helper")
 	assert_eq(p[0]["placed_by"], "helper")
 	assert_eq(int(p[0]["helper"]), kat.id)
-	assert_false(p[0].has("sin_match"), "Z09: brak dopasowania grzechu")
 	assert_almost_eq(float(rec.call(&"of", "helper_fetching")[0]["fetch_s"]), 0.0, 0.0001)
 	assert_eq(cage.state, MachineSystem.ACTIVE)
 	assert_eq(kat.state, HelperSystem.IDLE)
@@ -203,8 +197,6 @@ func test_ten_minutes_no_idle_with_common_victim() -> void:
 				continue
 			for x: Variant in Run.chute.waiting():
 				var v := x as VictimSystem.VictimInst
-				if v.is_rare:
-					continue
 				if (m.family == &"verdict" and v.only == &"souls") or (m.family == &"penance" and v.only == &"blood"):
 					continue
 				violations += 1

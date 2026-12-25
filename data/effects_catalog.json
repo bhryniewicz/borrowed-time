@@ -189,7 +189,7 @@
       "status": "implemented",
       "owner": "chute",
       "milestone": "M8",
-      "note": "M8 · Wezwij Ciężkiego (heavy, wycena ×1.5) / Niewinnego (innocent): kolejka przyzwań FIFO w ChuteSystem – następna ofiara z Zsypu ma ten Ciężar (wygląd losowany, strumień victims; grzechy usunięte – Z09/D218), victim_summoned; ofiara ma summoned: true (plakietka alarm) · test_cards_effects.gd"
+      "note": "M8 · Wezwij Ciężkiego (heavy, wycena ×1.5): kolejka przyzwań FIFO w ChuteSystem – następna ofiara z Zsypu ma ten Ciężar (wygląd losowany, strumień victims), victim_summoned; ofiara ma summoned: true (plakietka alarm) · test_cards_effects.gd"
     },
     {
       "id": "shuffle_rings",
@@ -681,7 +681,16 @@
       "status": "implemented",
       "owner": "phase",
       "milestone": "FALA 2",
-      "note": "Automat bitewny (Piętno): boss dostaje od Maszyn × value (stat boss_damage_mult); bez bossa najcenniejszy stwór na pierścieniu schodzi z Maszyny value razy szybciej. Test: test_battle_reel_system.gd"
+      "note": "Automat bitewny (Piętno): boss dostaje od Maszyn × value (stat boss_damage_mult); bez bossa najwytrzymalszy (remis: pierwszy) stwór na pierścieniu schodzi z Maszyny value razy szybciej. Test: test_battle_reel_system.gd"
+    },
+    {
+      "id": "machines_repair_all",
+      "kind": "instant",
+      "params": [],
+      "status": "implemented",
+      "owner": "phase",
+      "milestone": "25.12.2026",
+      "note": "Automat bitewny (Naprawa): wszystkie Maszyny do pełnego życia, zepsute wracają do pracy (MachineHealth.repair_all). Nic, gdy żadna nie jest uszkodzona. Test: test_machine_health.gd"
     }
   ]
 }

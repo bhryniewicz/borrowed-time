@@ -64,7 +64,7 @@
     ]
   },
   "victims": {
-    "_note": "M2 · mechaniki/05 §2.4, 02 §2.5 · K4 (×1,25 co 5 min). ROBOCZE: look_weights równe (O7), wycena przeliczana przy wejściu do Maszyny i co krok postępu. valuation_mult, valuation_mult_masked = baza statów (1.0; ścieżka do --override, Q-078) · M7 (mechaniki/05 §2.3, §2.6–2.7; O2, O5, O6, L2): rare_pct_base 5 (Niewinny innocent_share_of_rare 0.6 = 3%, Szczególni po równo 0.4% – ROBOCZE). Zwykli: weight_share VictimDef = waga względna w puli zwykłych (O3), × (1 − rzadcy). Naznaczeni: marked_base_pct 1 + marked_pity_pp 0.25 × ofiary bez Naznaczonego (reset po trafieniu) – M9 P-058 A zestaw H (D83; było 2 + 1, przed M7 6), strumień Rng marked; rzadcy nie bywają Naznaczeni (marked_rare false – ROBOCZE). Zabity (Wyrok i Próba-śmierć – ROBOCZE) +marked_kill_years 1 (Próba-śmierć marked_trial_death_years 1; P-058 H, było 4), ocalony w Próbie +marked_spare_years_each co marked_spare_every_s × marked_spare_count 3 (P-064 A – D83; P-058 H dało 2, wcześniej 6; przepada przy śmierci); Pokuta – te same raty co ocalenie w Próbie, gdy marked_penance_spare true (M9 P-062 A, D83; false = dawne „Pokuta nic”, dźwignia A/B)",
+    "_note": "M2 · mechaniki/05 §2.4, 02 §2.5 · K4 (×1,25 co 5 min). ROBOCZE: look_weights równe (O7), wycena przeliczana przy wejściu do Maszyny i co krok postępu. valuation_mult, valuation_mult_masked = baza statów (1.0; ścieżka do --override, Q-078). weight_share VictimDef = waga względna",
     "progress_mult": 1.25,
     "progress_every_s": 300,
     "looks": [
@@ -82,12 +82,7 @@
       "sack"
     ],
     "valuation_mult": 1.0,
-    "valuation_mult_masked": 1.0,
-    "rare_pct_base": 5,
-    "innocent_share_of_rare": 0.6,
-    "marked_base_pct": 1,
-    "marked_pity_pp": 0.25,
-    "marked_rare": false
+    "valuation_mult_masked": 1.0
   },
   "resolve": {
     "_note": "M2 · mechaniki/02 §2.2–2.3, 03 §2.1 · K1 + D60: trial_mult 1.15 (było 2.0) – zatwierdzone przez autora 2026-11-02 (D66, P-022, Q-056), wartość robocza do M13 · M10 Grzech (+50% / +20 pkt) usunięty – Z09 (D206, D218): zamiast niego stała premia Maszyny MachineDef.loot_bonus_pct (Żelazna Panna, Krzesło Igieł 0.07) i trial_base_survive Obroży 43 (było 40 + 20 pkt przy 1/7) – ROBOCZE, F8 (wielokrotności 5). round_mode nearest = decyzja autora 2026-11-02 (Q19 A). ROBOCZE: min_loot 5 (gdy wycena > 0), trial_survive_min 0.05 · M5 reguły specjalne (M5 §5, §7 ROBOCZE – zatwierdzona rekomendacja Reżysera, D83): Słój Krwi odbicie 15 pkt z puli śmierci (40/45/15) = śmierć z normalną Krwią + −15 s piasku (próg curse_floor_s jak Onyks – D83), Wielki Kołowrót +20% do sumy premii za każde kolejne zabójstwo w grupie, Klatka Wstydu piasek ×0.8 (stat sand_rate_mult, mult) przez 10 s po cyklu – to samo źródło odświeża · M7: bonus_model additive (ROBOCZE, kamień M7 §2, mechaniki/02 §2.3 – Passa, Kat, premia Maszyny, Granat, Kołowrót w JEDNEJ sumie; loot_mult Maszyny mnoży); multiplicative = Π(1 + premia) – tylko do A/B Analityka",
@@ -359,7 +354,7 @@
     "loot_pop_s": 1.0,
     "falling_label_s": 1.0,
     "walk_step_s": 0.25,
-    "_note_victims_v4": "Ofiary v4 (14.11, paczka borrowed-time-ofiary-v4 §4): ofiary bez taśm – ruch tweenami. ROBOCZE: victim_fall_s 0.35 (spadek z Zsypu, ease-in), victim_squash_y 0.92 / victim_squash_s 0.12 (lądowanie), victim_breath_y 0.015 / victim_breath_s 2.4 (oddech, sinus), victim_walk_s 0.4 (droga do Maszyny, ease-in-out), victim_sway_deg 2 (kołysanie), victim_fade_s 0.2 (znikanie), victim_glow_fps 2 (puls poświaty rzadkich)",
+    "_note_victims_v4": "Ofiary v4 (14.11, paczka borrowed-time-ofiary-v4 §4): ofiary bez taśm – ruch tweenami. ROBOCZE: victim_fall_s 0.35 (spadek z Zsypu, ease-in), victim_squash_y 0.92 / victim_squash_s 0.12 (lądowanie), victim_breath_y 0.015 / victim_breath_s 2.4 (oddech, sinus), victim_walk_s 0.4 (droga do Maszyny, ease-in-out), victim_sway_deg 2 (kołysanie), victim_fade_s 0.2 (znikanie)",
     "victim_fall_s": 0.35,
     "victim_squash_y": 0.92,
     "victim_squash_s": 0.12,
@@ -368,7 +363,6 @@
     "victim_walk_s": 0.4,
     "victim_sway_deg": 2,
     "victim_fade_s": 0.2,
-    "victim_glow_fps": 2,
     "_note_m12": "M12 (ScreenFX, kamień §2): shake_max_px 2 (wstrząs całymi pikselami, nigdy więcej), shake_frames 6 (klatek wstrząsu), fx_triggers – zdarzenie → {shake_px, hit_stop} (victim_died, machine_backfired); hit-stop = hit_stop_s tylko na warstwie wizualnej (Engine.time_scale zakazany) · ROBOCZE",
     "shake_max_px": 2,
     "shake_frames": 6,
@@ -460,6 +454,17 @@
       "surplus_blood_per_s": 0,
       "surplus_blood_max": 20
     },
+    "machine_loot": false,
+    "_note_pay": "Zapłata za falę (autor 25.12.2026: Maszyny służą tylko do walki, zarabia się na falach, kontraktach i automacie) · ROBOCZE kwoty. machine_loot false = zabicie i ocalenie na Maszynie nie daje Krwi ani Dusz. wave_pay: po każdej oczyszczonej fali wave, po hordzie horde + rodzaj bossa (mini | main)",
+    "wave_pay": {
+      "wave": {"blood": 50, "scrap": 1},
+      "horde": {"blood": 100, "scrap": 2},
+      "mini": {"blood": 50, "scrap": 1},
+      "main": {"blood": 150, "scrap": 5}
+    },
+    "_note_hp": "Życie Maszyn (wersja próbna, autor 25.12.2026) · ROBOCZE. machine_hp: base + per_tier × (tier − 1). Atak stworów (punkty na sekundę): attack i boss_attack w data/floors.json. repair: naprawa do pełna za ceil(brakujące życie × scrap_per_hp) Złomu, tylko w fazach phases. Wszystkie Maszyny zepsute w fali albo hordzie = przegrana (machines_destroyed)",
+    "machine_hp": {"base": 100, "per_tier": 50},
+    "repair": {"scrap_per_hp": 0.04, "phases": ["prep_start", "break", "horde_ready"]},
     "reward": {
       "_note": "Wybór perka po wygranej hordzie (PhaseReward) · ROBOCZE. pool: tylko perki działające od razu w środku biegu (bez „na start”, pomocników, Gniazd i dolewek czasu). max_perks: autor 24.12 – najwyżej 8–10 perków na bieg",
       "choices": 3,
@@ -476,6 +481,13 @@
     "meters_persist": "floor",
     "pay": "currency",
     "cost": {"blood": 20},
+    "_note_stakes": "Stawki kręcenia (autor 25.12.2026: większe ryzyko = większa nagroda) · ROBOCZE. Poziomy od 1: cost_mult × cost, gain_mult × symbole do komór, overload = komora, która w tym kręceniu przekroczy próg, rzuca o overload_count razy mocniej (na czas: tyle razy dłużej). Tylko tryb collect i płatność walutą. repair (Naprawa) zastępuje blast (waga 0); jej symbol key to ikona zastępcza – po dodaniu grafiki reel_sym_repair wpisz id repair",
+    "stakes": [
+      {"cost_mult": 1, "gain_mult": 1, "overload": false},
+      {"cost_mult": 2, "gain_mult": 2.5, "overload": false},
+      {"cost_mult": 4, "gain_mult": 6, "overload": true}
+    ],
+    "overload_count": 1,
     "charges_max": 3,
     "charge_every_s": 10,
     "symbols": [
@@ -484,7 +496,8 @@
       {"id": "frenzy", "weight": 1, "spell": "frenzy"},
       {"id": "blood_rain", "weight": 1, "spell": "blood_rain"},
       {"id": "overtime", "weight": 1, "spell": "overtime"},
-      {"id": "blast", "weight": 1, "spell": "blast"}
+      {"id": "key", "weight": 1, "spell": "repair"},
+      {"id": "blast", "weight": 0, "spell": "blast"}
     ],
     "spells": {
       "bolt": {"charge_need": 5, "effect": {"type": "machines_finish_cycle", "boss_hits": 1}},
@@ -492,7 +505,8 @@
       "frenzy": {"charge_need": 6, "effect": {"type": "machines_boost_timed", "boost": "spell_frenzy", "value": 2.0, "duration_s": 10}},
       "blood_rain": {"charge_need": 7, "effect": {"type": "timed_stat_mod", "stat": "blood_mult", "op": "mult", "value": 2.0, "duration_s": 15}},
       "overtime": {"charge_need": 8, "pause_s": 0, "effect": {"type": "add_sand_instant", "value": 3}},
-      "blast": {"charge_need": 8, "effect": {"type": "machines_finish_cycle", "boss_hits": 3}}
+      "blast": {"charge_need": 8, "effect": {"type": "machines_finish_cycle", "boss_hits": 3}},
+      "repair": {"charge_need": 12, "effect": {"type": "machines_repair_all"}}
     }
   },
   "streak": {

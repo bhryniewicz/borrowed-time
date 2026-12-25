@@ -11,7 +11,7 @@
 # Przypisanie: jedna Maszyna = jeden pomocnik, rodzina z HelperDef.families; auto-assign, gdy dokladnie jedna
 # pasujaca wolna Maszyna (helpers.auto_assign_single – ROBOCZE).
 # Praca (tick, po SurvivorSystem): Maszyna przyjmuje ofiare (idle albo Seria niepelna) → wybor z pierscieni (D205,
-# Z03): DOWOLNA zwykla – nie rzadka, nie zarezerwowana przez innego pomocnika, waluta zgodna z rodzina (bez wyboru
+# Z03): DOWOLNA – nie zarezerwowana przez innego pomocnika, waluta zgodna z rodzina (bez wyboru
 # „najlepszej”: najstarsza – arrived_tick, potem nizszy pierscien). Brak → idle z reason no_match (autor 19.12.2026:
 # bez osobnego stanu waiting – powod postoju no_match / unpaid / mutiny zostaje w polu reason).
 # helpers.fetch_s = 0 (D224, Q50 – pomocnik stoi przy Maszynie): ofiara wchodzi w tym samym ticku, w ktorym
@@ -379,7 +379,7 @@ static func accepts(m: MachineSystem.MachineInst) -> bool:
 	return (m.state == MachineSystem.IDLE or m.state == MachineSystem.OCCUPIED) and m.victims.size() < m.series_size
 
 
-## Wybor ofiary (mechaniki/07 §2.4, D205): dowolna zwykla – nie rzadka, nie zarezerwowana przez innego pomocnika,
+## Wybor ofiary (mechaniki/07 §2.4, D205): dowolna, nie zarezerwowana przez innego pomocnika,
 ## waluta zgodna z rodzina Maszyny (Wyrok nie bierze ofiar tylko-Dusze, Pokuta tylko-Krew). Bez wyboru najlepszej:
 ## najstarsza (arrived_tick), przy remisie nizszy pierscien. null = brak.
 func pick_victim(h: HelperInst, m: MachineSystem.MachineInst) -> VictimSystem.VictimInst:
@@ -390,7 +390,7 @@ func pick_victim(h: HelperInst, m: MachineSystem.MachineInst) -> VictimSystem.Vi
 	var best: VictimSystem.VictimInst = null
 	for x: Variant in Run.chute.waiting():
 		var v := x as VictimSystem.VictimInst
-		if v.is_rare or reserved.has(v.id):
+		if reserved.has(v.id):
 			continue
 		if (m.family == &"verdict" and v.only == &"souls") or (m.family == &"penance" and v.only == &"blood"):
 			continue

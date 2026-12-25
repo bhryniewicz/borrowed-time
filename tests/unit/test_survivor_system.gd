@@ -24,7 +24,7 @@ func after_each() -> void:
 
 func test_machine_spare_gives_no_survivor() -> void:
 	var m := Run.machines.build(&"glass_walk", true)
-	for w: StringName in [&"medium", &"light", &"innocent", &"special_priest"]:
+	for w: StringName in [&"medium", &"light", &"heavy", &"contrite"]:
 		for i in 25:
 			m.victims.append(Run.victims.make_victim(w, &"plain"))
 			Run.resolve.resolve(m)

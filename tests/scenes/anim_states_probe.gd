@@ -1,7 +1,7 @@
 # Z02 (Animator, 14.11.2026): scena testowa animacji świata – każdy sprite ofiar, pomocników (Kat, Spowiednik) i Maszyn
 # w każdym stanie, na prawdziwych komponentach Piwnicy (Damned, HelperView, MachineView + UiAnim). Zastępuje relikt
 # `scenes/game/anim_probe.tscn` (pixel art M0, AnimatedSprite2D bez komponentów).
-# Stany: ofiary v4 `idle` (oddech) / `fall` (tween, ponawiany), rzadkie `glow` (poświata pod sprite'em); pomocnicy
+# Stany: ofiary v4 `idle` (oddech) / `fall` (tween, ponawiany); pomocnicy
 # `idle` / `walk` (droga w tę i z powrotem) / `execute`·`spare` (raz, ponawiane); Maszyny `idle` (+ `idle_pulse`
 # po 15 s) i `work` (stan active).
 # „Ogranicz ruch” wyłączone niezależnie od user://settings.cfg (persist = false – nic nie zapisuje).
@@ -74,18 +74,8 @@ func _build() -> void:
 				_falls.append(d)
 			_cap(root, "%s\n%s" % [w, st], Vector2(x - 40, 262))
 			x += 120.0
-	# Rząd 2: rzadcy (glow) + pomocnicy × idle / walk / akcja
+	# Rząd 2: pomocnicy × idle / walk / akcja
 	x = 60.0
-	for cell: Array in [[&"innocent", "glow"], [&"innocent", "fall"],
-			[&"special_clockmaker", "glow"], [&"special_gambler", "glow"], [&"special_priest", "glow"],
-			[&"special_smith", "glow"], [&"special_usurer", "glow"]]:
-		var d := _victim(root, cell[0], Vector2(x, 520))
-		if String(cell[1]) == "fall":
-			d.play_fall(d.position - FALL_FROM)
-			_falls.append(d)
-		_cap(root, "%s\n%s" % [String(cell[0]).trim_prefix("special_"), cell[1]], Vector2(x - 40, 532))
-		x += 112.0
-	x += 40.0
 	for cls: StringName in [&"executioner", &"confessor"]:
 		for st: String in ["idle", "walk", "action"]:
 			var hv := HELPER.instantiate() as HelperView

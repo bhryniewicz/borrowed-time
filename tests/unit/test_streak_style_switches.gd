@@ -1,7 +1,6 @@
 extends GutTest
 # Q-308 (P-099, decyzja autora 15.11.2026): przelaczniki rozdzialu stylow w balance.json → streak.
 # (1) break_on_spare: false = kanon (ocalenie nie rusza Passy), true = ocalenie zeruje Passe (reason "spare").
-# (2) marked_years_per_level: 0 = bez zmian, >0 = zabity Naznaczony + stopien Passy × wartosc lat.
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const PENANCE: StringName = &"needle_chair"

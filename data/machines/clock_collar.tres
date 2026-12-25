@@ -25,4 +25,4 @@ trial_base_survive = 43
 loot_mult = 1.0
 art_id = &"machine_clock_collar"
 icon_id = &"icon_machine_clock_collar"
-note = "Obroża z Zegarem · 43% (Z09/D218: 40% + Grzech Lenistwo +20 pkt przy szansie 1/7 ≈ +2,9 pkt – ROBOCZE) · koszt 0:30 / 60 Krwi / 60 Dusz / 3 Złomu, cykl 8 s · ROBOCZE (kamień M5 §6; Złom 3/6/10 – D14d, Analityk po M5) · 22.12.2026: Złom tymczasowo 0 (było 3) do nowej mechaniki Złomu"
+note = "Obroża z Zegarem · 43% (ROBOCZE) · koszt 0:30 / 60 Krwi / 60 Dusz / 3 Złomu, cykl 8 s · ROBOCZE (kamień M5 §6; Złom 3/6/10 – D14d, Analityk po M5) · 22.12.2026: Złom tymczasowo 0 (było 3) do nowej mechaniki Złomu"

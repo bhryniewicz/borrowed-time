@@ -2093,26 +2093,6 @@
       "note": "mały kadr (< 40 px): dymek łupu, ceny; wybiera UiAssets po polu small wpisu icon_soul_none"
     },
     {
-      "id": "icon_weight_innocent",
-      "file": "assets/sprites/v3/cellar/icon_weight_innocent.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "ok",
-      "source": "v3: replace/B.SPRITES.weightInnocent.svg.png",
-      "display_scale": 0.25,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
       "id": "machine_glass_path",
       "file": "assets/sprites/v6_3/machines/idle/trap-glass-path.png",
       "size": [
@@ -2299,91 +2279,23 @@
     },
     {
       "id": "victim_heavy",
-      "file": "assets/sprites/v3/cellar/victim_heavy.png",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_archdevil_2.png",
       "size": [
-        144,
-        216
+        152,
+        227
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-heavy.png",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3,
-      "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)"
-    },
-    {
-      "id": "victim_innocent",
-      "file": "assets/sprites/v3/cellar/victim_innocent.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-innocent.png",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3,
-      "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)"
-    },
-    {
-      "id": "victim_innocent_glow_1",
-      "file": "assets/sprites/v3/cellar/victim_innocent_glow_1.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-innocent-glow-1.png",
-      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_innocent` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "victim_innocent_glow_2",
-      "file": "assets/sprites/v3/cellar/victim_innocent_glow_2.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-innocent-glow-2.png",
-      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_innocent` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Stwór z fali, typ Ciężki: demon rangi Arcydiabeł (25.12.2026, zamiast człowieka); czyste wycięcie, piksele autora 1:1; display_scale = wysokość dawnej postaci na polu; pętla victim_heavy_idle",
+      "display_scale": 0.3593,
+      "filter": "linear"
     },
     {
       "id": "victim_light",
-      "file": "assets/sprites/v3/cellar/victim_light.png",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_demon_2.png",
       "size": [
         144,
         216
@@ -2391,37 +2303,27 @@
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-light.png",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3,
-      "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)"
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Stwór z fali, typ Lekki: demon rangi Demon (25.12.2026, zamiast człowieka); czyste wycięcie, piksele autora 1:1; display_scale = wysokość dawnej postaci na polu; pętla victim_light_idle",
+      "display_scale": 0.3784,
+      "filter": "linear"
     },
     {
       "id": "victim_medium",
-      "file": "assets/sprites/v3/cellar/victim_medium.png",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_devil_3.png",
       "size": [
-        144,
-        216
+        204,
+        227
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-medium.png",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3,
-      "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)"
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Stwór z fali, typ Średni: demon rangi Diabeł (25.12.2026, zamiast człowieka); czyste wycięcie, piksele autora 1:1; display_scale = wysokość dawnej postaci na polu; pętla victim_medium_idle",
+      "display_scale": 0.3278,
+      "filter": "linear"
     },
     {
       "id": "hourglass_alarm_flow",
@@ -2766,35 +2668,303 @@
     },
     {
       "id": "victim_contrite",
-      "file": "assets/sprites/victims/victim_light.png",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_imp_3.png",
       "size": [
-        24,
-        36
+        144,
+        216
       ],
-      "scale": 3,
+      "scale": 1,
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-light.png",
-      "alias_of": "victim_light",
-      "note": "Q-043: Skruszony = sylwetka Lekkiego (system v3 rozróżnia Ciężar głową); Ciężar pokazuje znak icon_weight_contrite na plakietce",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Stwór z fali, typ Skruszony: demon rangi Imp (25.12.2026, zamiast człowieka); czyste wycięcie, piksele autora 1:1; display_scale = wysokość dawnej postaci na polu; pętla victim_contrite_idle",
+      "display_scale": 0.5785,
+      "filter": "linear"
+    },
+    {
+      "id": "victim_contrite_idle",
+      "file": "assets/anim/victim/victim_contrite_idle.png",
+      "category": "Animacje",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.5785,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 7,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/victim.tres",
+      "animations": [
+        "contrite_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z victim_contrite (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 7 fps · 3.43 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Skruszony = fiend_imp_3: chochlik"
+    },
+    {
+      "id": "fiend_archdevil_1",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_archdevil_1.png",
+      "size": [
+        178,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Galeria rang: Arcydiabeł – na kolejne piętra, gra jeszcze nie stawia; czyste wycięcie, wspólna skala galerii",
+      "display_scale": 0.34,
+      "filter": "linear"
+    },
+    {
+      "id": "fiend_archdevil_3",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_archdevil_3.png",
+      "size": [
+        190,
+        227
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Galeria rang: Arcydiabeł – na kolejne piętra, gra jeszcze nie stawia; czyste wycięcie, wspólna skala galerii",
+      "display_scale": 0.34,
+      "filter": "linear"
+    },
+    {
+      "id": "fiend_demon_1",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_demon_1.png",
+      "size": [
+        168,
+        220
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Galeria rang: Demon – na kolejne piętra, gra jeszcze nie stawia; czyste wycięcie, wspólna skala galerii",
+      "display_scale": 0.34,
+      "filter": "linear"
+    },
+    {
+      "id": "fiend_demon_3",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_demon_3.png",
+      "size": [
+        216,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Galeria rang: Demon – na kolejne piętra, gra jeszcze nie stawia; czyste wycięcie, wspólna skala galerii",
+      "display_scale": 0.34,
+      "filter": "linear"
+    },
+    {
+      "id": "fiend_devil_1",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_devil_1.png",
+      "size": [
+        154,
+        219
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Galeria rang: Diabeł – na kolejne piętra, gra jeszcze nie stawia; czyste wycięcie, wspólna skala galerii",
+      "display_scale": 0.34,
+      "filter": "linear"
+    },
+    {
+      "id": "fiend_devil_2",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_devil_2.png",
+      "size": [
+        196,
+        232
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Galeria rang: Diabeł – na kolejne piętra, gra jeszcze nie stawia; czyste wycięcie, wspólna skala galerii",
+      "display_scale": 0.34,
+      "filter": "linear"
+    },
+    {
+      "id": "fiend_imp_2",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_imp_2.png",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Galeria rang: Imp – na kolejne piętra, gra jeszcze nie stawia; czyste wycięcie, wspólna skala galerii",
+      "display_scale": 0.34,
+      "filter": "linear"
+    },
+    {
+      "id": "fiend_imp_1",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_imp_1.png",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Galeria rang: Imp – na kolejne piętra, gra jeszcze nie stawia; czyste wycięcie, wspólna skala galerii",
+      "display_scale": 0.34,
+      "filter": "linear"
+    },
+    {
+      "id": "fiend_imp_4",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_imp_4.png",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Galeria rang: Imp – na kolejne piętra, gra jeszcze nie stawia; czyste wycięcie, wspólna skala galerii",
+      "display_scale": 0.34,
+      "filter": "linear"
+    },
+    {
+      "id": "fiend_lucifer",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_lucifer.png",
+      "size": [
+        440,
+        272
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Galeria rang: Lucyfer – na kolejne piętra, gra jeszcze nie stawia; czyste wycięcie, wspólna skala galerii",
+      "display_scale": 0.34,
+      "filter": "linear"
+    },
+    {
+      "id": "fiend_prince_1",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_prince_1.png",
+      "size": [
+        190,
+        264
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Galeria rang: Książę Otchłani – na kolejne piętra, gra jeszcze nie stawia; czyste wycięcie, wspólna skala galerii",
+      "display_scale": 0.34,
+      "filter": "linear"
+    },
+    {
+      "id": "fiend_prince_3",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_prince_3.png",
+      "size": [
+        158,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Galeria rang: Książę Otchłani – na kolejne piętra, gra jeszcze nie stawia; czyste wycięcie, wspólna skala galerii",
+      "display_scale": 0.34,
       "filter": "linear"
     },
     {
       "id": "victim_hardened",
-      "file": "assets/sprites/victims/victim_heavy.png",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_prince_2.png",
       "size": [
-        24,
-        36
+        178,
+        242
       ],
-      "scale": 3,
+      "scale": 1,
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-heavy.png",
-      "alias_of": "victim_heavy",
-      "note": "Q-043: Zatwardziały = sylwetka Ciężkiego; Ciężar pokazuje znak icon_weight_hardened na plakietce",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "note": "Stwór z fali, typ Zatwardziały: demon rangi Książę Otchłani (25.12.2026, zamiast człowieka); czyste wycięcie, piksele autora 1:1; display_scale = wysokość dawnej postaci na polu; pętla victim_hardened_idle",
+      "display_scale": 0.3359,
       "filter": "linear"
+    },
+    {
+      "id": "victim_hardened_idle",
+      "file": "assets/anim/victim/victim_hardened_idle.png",
+      "category": "Animacje",
+      "size": [
+        178,
+        242
+      ],
+      "scale": 1,
+      "display_scale": 0.3359,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/victim.tres",
+      "animations": [
+        "hardened_idle"
+      ],
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/victim_idle.py z victim_hardened (opis art/anim_v3/victim_idle.json)",
+      "note": "pętla stania 12 kl. · 5 fps · 4.80 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Zatwardziały = fiend_prince_2: książę (masywny, wolniej)"
     },
     {
       "id": "icon_machine_key_chest",
@@ -7364,447 +7534,6 @@
       "filter": "linear"
     },
     {
-      "id": "victim_clockmaker",
-      "file": "assets/sprites/v3/cellar/victim_clockmaker.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-clockmaker.png",
-      "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "victim_smith",
-      "file": "assets/sprites/v3/cellar/victim_smith.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-smith.png",
-      "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "victim_usurer",
-      "file": "assets/sprites/v3/cellar/victim_usurer.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-usurer.png",
-      "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "victim_gambler",
-      "file": "assets/sprites/v3/cellar/victim_gambler.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-gambler.png",
-      "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "victim_priest",
-      "file": "assets/sprites/v3/cellar/victim_priest.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-priest.png",
-      "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "victim_clockmaker_glow_1",
-      "file": "assets/sprites/v3/cellar/victim_clockmaker_glow_1.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-clockmaker-glow-1.png",
-      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_clockmaker` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "victim_clockmaker_glow_2",
-      "file": "assets/sprites/v3/cellar/victim_clockmaker_glow_2.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-clockmaker-glow-2.png",
-      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_clockmaker` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "victim_smith_glow_1",
-      "file": "assets/sprites/v3/cellar/victim_smith_glow_1.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-smith-glow-1.png",
-      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_smith` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "victim_smith_glow_2",
-      "file": "assets/sprites/v3/cellar/victim_smith_glow_2.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-smith-glow-2.png",
-      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_smith` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "victim_usurer_glow_1",
-      "file": "assets/sprites/v3/cellar/victim_usurer_glow_1.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-usurer-glow-1.png",
-      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_usurer` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "victim_usurer_glow_2",
-      "file": "assets/sprites/v3/cellar/victim_usurer_glow_2.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-usurer-glow-2.png",
-      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_usurer` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "victim_gambler_glow_1",
-      "file": "assets/sprites/v3/cellar/victim_gambler_glow_1.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-gambler-glow-1.png",
-      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_gambler` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "victim_gambler_glow_2",
-      "file": "assets/sprites/v3/cellar/victim_gambler_glow_2.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-gambler-glow-2.png",
-      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_gambler` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "victim_priest_glow_1",
-      "file": "assets/sprites/v3/cellar/victim_priest_glow_1.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-priest-glow-1.png",
-      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_priest` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "victim_priest_glow_2",
-      "file": "assets/sprites/v3/cellar/victim_priest_glow_2.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-priest-glow-2.png",
-      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_priest` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "victim_heretic",
-      "file": "assets/sprites/v3/cellar/victim_heretic.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "grafika autora (19.12.2026) · art/v3/src/ofiary_19_12/heretic_src.png → art/v3/cut_victims_19_12.py",
-      "note": "Ofiara specjalna Heretyk (special_heretic): pixel art autora zredukowany do siatki logicznej, tło → alfa, paleta tokenów, zmiękczone jak ofiary v4; stopy y=211; bez animacji – ruch tweenami (Damned)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "victim_heretic_glow_1",
-      "file": "assets/sprites/v3/cellar/victim_heretic_glow_1.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "grafika autora (19.12.2026) · art/v3/src/ofiary_19_12/heretic_src.png → art/v3/cut_victims_19_12.py",
-      "note": "Sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_heretic` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned); generowana z sylwetki (art/v3/cut_victims_19_12.py)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "victim_heretic_glow_2",
-      "file": "assets/sprites/v3/cellar/victim_heretic_glow_2.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "grafika autora (19.12.2026) · art/v3/src/ofiary_19_12/heretic_src.png → art/v3/cut_victims_19_12.py",
-      "note": "Sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_heretic` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned); generowana z sylwetki (art/v3/cut_victims_19_12.py)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "victim_peddler",
-      "file": "assets/sprites/v3/cellar/victim_peddler.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "grafika autora (19.12.2026) · art/v3/src/ofiary_19_12/peddler_src.png → art/v3/cut_victims_19_12.py",
-      "note": "Ofiara specjalna Handlarz (special_peddler): pixel art autora zredukowany do siatki logicznej, tło → alfa, paleta tokenów, zmiękczone jak ofiary v4; stopy y=211; bez animacji – ruch tweenami (Damned)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "victim_peddler_glow_1",
-      "file": "assets/sprites/v3/cellar/victim_peddler_glow_1.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "grafika autora (19.12.2026) · art/v3/src/ofiary_19_12/peddler_src.png → art/v3/cut_victims_19_12.py",
-      "note": "Sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_peddler` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned); generowana z sylwetki (art/v3/cut_victims_19_12.py)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "victim_peddler_glow_2",
-      "file": "assets/sprites/v3/cellar/victim_peddler_glow_2.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "grafika autora (19.12.2026) · art/v3/src/ofiary_19_12/peddler_src.png → art/v3/cut_victims_19_12.py",
-      "note": "Sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_peddler` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned); generowana z sylwetki (art/v3/cut_victims_19_12.py)",
-      "display_scale": 0.4,
-      "filter": "linear",
-      "_old_size": [
-        24,
-        36
-      ],
-      "_old_scale": 3
-    },
-    {
       "id": "victim_succubus",
       "file": "assets/sprites/v3/cellar/victim_succubus.png",
       "size": [
@@ -7914,16 +7643,20 @@
         216
       ],
       "scale": 1,
-      "display_scale": 0.4,
+      "display_scale": 0.3784,
       "filter": "linear",
-      "frames": 8,
-      "fps": 8,
+      "frames": 12,
+      "fps": 7,
       "loop": true,
       "durations": [
         2,
         2,
         2,
-        3,
+        2,
+        2,
+        2,
+        2,
+        2,
         2,
         2,
         2,
@@ -7937,27 +7670,31 @@
       ],
       "status": "placeholder",
       "source": "generator art/anim_v3/src/victim_idle.py z victim_light (opis art/anim_v3/victim_idle.json)",
-      "note": "pętla stania 8 kl. · 8 fps · 2.12 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Lekki – płytki oddech (2,1 s)"
+      "note": "pętla stania 12 kl. · 7 fps · 3.43 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Lekki = fiend_demon_2: demon"
     },
     {
       "id": "victim_medium_idle",
       "file": "assets/anim/victim/victim_medium_idle.png",
       "category": "Animacje",
       "size": [
-        144,
-        216
+        204,
+        227
       ],
       "scale": 1,
-      "display_scale": 0.4,
+      "display_scale": 0.3278,
       "filter": "linear",
-      "frames": 8,
-      "fps": 8,
+      "frames": 12,
+      "fps": 7,
       "loop": true,
       "durations": [
-        3,
         2,
         2,
-        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
         2,
         2,
         2,
@@ -7971,30 +7708,34 @@
       ],
       "status": "placeholder",
       "source": "generator art/anim_v3/src/victim_idle.py z victim_medium (opis art/anim_v3/victim_idle.json)",
-      "note": "pętla stania 8 kl. · 8 fps · 2.25 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Średni – oddech 2,25 s"
+      "note": "pętla stania 12 kl. · 7 fps · 3.43 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Średni = fiend_devil_3: diabeł ze skrzydłami"
     },
     {
       "id": "victim_heavy_idle",
       "file": "assets/anim/victim/victim_heavy_idle.png",
       "category": "Animacje",
       "size": [
-        144,
-        216
+        152,
+        227
       ],
       "scale": 1,
-      "display_scale": 0.4,
+      "display_scale": 0.3593,
       "filter": "linear",
-      "frames": 8,
-      "fps": 6,
+      "frames": 12,
+      "fps": 7,
       "loop": true,
       "durations": [
         2,
-        1,
-        1,
         2,
         2,
         2,
-        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
         2
       ],
       "hit_frame": null,
@@ -8005,405 +7746,7 @@
       ],
       "status": "placeholder",
       "source": "generator art/anim_v3/src/victim_idle.py z victim_heavy (opis art/anim_v3/victim_idle.json)",
-      "note": "pętla stania 8 kl. · 6 fps · 2.17 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Ciężki – wolniejszy (6 fps, 2,2 s) i głębszy oddech (4 px)"
-    },
-    {
-      "id": "victim_innocent_idle",
-      "file": "assets/anim/victim/victim_innocent_idle.png",
-      "category": "Animacje",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "display_scale": 0.4,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 7,
-      "loop": true,
-      "durations": [
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim/victim.tres",
-      "animations": [
-        "innocent_idle"
-      ],
-      "status": "placeholder",
-      "source": "generator art/anim_v3/src/victim_idle.py z victim_innocent (opis art/anim_v3/victim_idle.json)",
-      "note": "pętla stania 8 kl. · 7 fps · 2.29 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Niewinna – 2,3 s"
-    },
-    {
-      "id": "victim_clockmaker_idle",
-      "file": "assets/anim/victim/victim_clockmaker_idle.png",
-      "category": "Animacje",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "display_scale": 0.4,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        2,
-        2,
-        2,
-        3,
-        3,
-        2,
-        2,
-        2
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim/victim.tres",
-      "animations": [
-        "clockmaker_idle"
-      ],
-      "status": "placeholder",
-      "source": "generator art/anim_v3/src/victim_idle.py z victim_clockmaker (opis art/anim_v3/victim_idle.json)",
-      "note": "pętla stania 8 kl. · 8 fps · 2.25 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Zegarmistrz – 2,25 s"
-    },
-    {
-      "id": "victim_smith_idle",
-      "file": "assets/anim/victim/victim_smith_idle.png",
-      "category": "Animacje",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "display_scale": 0.4,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 7,
-      "loop": true,
-      "durations": [
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim/victim.tres",
-      "animations": [
-        "smith_idle"
-      ],
-      "status": "placeholder",
-      "source": "generator art/anim_v3/src/victim_idle.py z victim_smith (opis art/anim_v3/victim_idle.json)",
-      "note": "pętla stania 8 kl. · 7 fps · 2.29 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Kowal – 2,3 s; młot na ziemi stoi (pod linią bioder)"
-    },
-    {
-      "id": "victim_usurer_idle",
-      "file": "assets/anim/victim/victim_usurer_idle.png",
-      "category": "Animacje",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "display_scale": 0.4,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        3,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim/victim.tres",
-      "animations": [
-        "usurer_idle"
-      ],
-      "status": "placeholder",
-      "source": "generator art/anim_v3/src/victim_idle.py z victim_usurer (opis art/anim_v3/victim_idle.json)",
-      "note": "pętla stania 8 kl. · 8 fps · 2.12 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Lichwiarz – 2,1 s (cylinder 4 px pod górą kadru – amp 3 mieści się)"
-    },
-    {
-      "id": "victim_gambler_idle",
-      "file": "assets/anim/victim/victim_gambler_idle.png",
-      "category": "Animacje",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "display_scale": 0.4,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        2,
-        2,
-        2,
-        3,
-        2,
-        2,
-        2,
-        2
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim/victim.tres",
-      "animations": [
-        "gambler_idle"
-      ],
-      "status": "placeholder",
-      "source": "generator art/anim_v3/src/victim_idle.py z victim_gambler (opis art/anim_v3/victim_idle.json)",
-      "note": "pętla stania 8 kl. · 8 fps · 2.12 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Hazardzista – 2,1 s + drgnięcie karty"
-    },
-    {
-      "id": "victim_priest_idle",
-      "file": "assets/anim/victim/victim_priest_idle.png",
-      "category": "Animacje",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "display_scale": 0.4,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 7,
-      "loop": true,
-      "durations": [
-        3,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim/victim.tres",
-      "animations": [
-        "priest_idle"
-      ],
-      "status": "placeholder",
-      "source": "generator art/anim_v3/src/victim_idle.py z victim_priest (opis art/anim_v3/victim_idle.json)",
-      "note": "pętla stania 8 kl. · 7 fps · 2.29 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Ksiądz – 2,3 s"
-    },
-    {
-      "id": "victim_heretic_idle",
-      "file": "assets/anim/victim/victim_heretic_idle.png",
-      "category": "Animacje",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "display_scale": 0.4,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 7,
-      "loop": true,
-      "durations": [
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim/victim.tres",
-      "animations": [
-        "heretic_idle"
-      ],
-      "status": "placeholder",
-      "source": "generator art/anim_v3/src/victim_idle.py z victim_heretic (opis art/anim_v3/victim_idle.json)",
-      "note": "pętla stania 8 kl. · 7 fps · 2.29 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Heretyk – 2,3 s + fala szaty"
-    },
-    {
-      "id": "victim_peddler_idle",
-      "file": "assets/anim/victim/victim_peddler_idle.png",
-      "category": "Animacje",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "display_scale": 0.4,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        2,
-        2,
-        2,
-        3,
-        2,
-        2,
-        2,
-        2
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim/victim.tres",
-      "animations": [
-        "peddler_idle"
-      ],
-      "status": "placeholder",
-      "source": "generator art/anim_v3/src/victim_idle.py z victim_peddler (opis art/anim_v3/victim_idle.json)",
-      "note": "pętla stania 8 kl. · 8 fps · 2.12 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Handlarz – 2,1 s + opadający worek"
-    },
-    {
-      "id": "icon_special_clockmaker",
-      "file": "assets/sprites/v3/cellar/icon_special_clockmaker.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v3: assets/Characters/special-clockmaker.png",
-      "note": "znak zawodu Szczególnego (zegarek) – plakietka pod ofiarą, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów",
-      "display_scale": 0.25,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "icon_special_smith",
-      "file": "assets/sprites/v3/cellar/icon_special_smith.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v3: assets/Characters/special-smith.png",
-      "note": "znak zawodu Szczególnego (młot) – plakietka pod ofiarą, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów",
-      "display_scale": 0.25,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "icon_special_usurer",
-      "file": "assets/sprites/v3/cellar/icon_special_usurer.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v3: assets/Characters/special-usurer.png",
-      "note": "znak zawodu Szczególnego (sakiewka) – plakietka pod ofiarą, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów",
-      "display_scale": 0.25,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "icon_special_gambler",
-      "file": "assets/sprites/v3/cellar/icon_special_gambler.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v3: assets/Characters/special-gambler.png",
-      "note": "znak zawodu Szczególnego (karty) – plakietka pod ofiarą, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów",
-      "display_scale": 0.25,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "icon_special_priest",
-      "file": "assets/sprites/v3/cellar/icon_special_priest.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v3: assets/Characters/special-priest.png",
-      "note": "znak zawodu Szczególnego (krzyżyk) – plakietka pod ofiarą, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów",
-      "display_scale": 0.25,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "icon_marked",
-      "file": "assets/sprites/v3/cellar/icon_marked.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zasoby",
-      "status": "ok",
-      "source": "art/v3/gen_watches.py --tusz (24.12.2026 – zegarek zamiast klepsydry; oryginał: art/v3/src/klepsydry_archiwum)",
-      "note": "Naznaczony – zegarek przy wycenie ofiary (niesie lata); 16×16 ×2, wycinek tarczy `alarm` jak ikona Lat",
-      "display_scale": 0.25,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
+      "note": "pętla stania 12 kl. · 7 fps · 3.43 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Ciężki = fiend_archdevil_2: arcydiabeł z laską (laska rozciąga się z dłonią)"
     },
     {
       "id": "icon_crowd",

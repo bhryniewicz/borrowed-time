@@ -27,7 +27,7 @@ const FLOORS_PATH := "res://data/floors.json"
 const SHARE_TRACK_PATH := "res://data/share_track.json"
 ## Dawny wynik Alembiku (Dusze) – od 24.12.2026 zakazany w tabelach (_validate_m6), tylko gotowe kotly starych zapisow.
 const ALEMBIC_SOULS: StringName = &"souls_x3"
-const ALEMBIC_KINDS: Array[StringName] = [&"common", &"special", &"innocent"]
+const ALEMBIC_KINDS: Array[StringName] = [&"common"]
 const STRINGS_PATH := "res://locale/strings.csv"
 ## M12: mapa dzwiekow (Audio – scripts/main/audio.gd); logika gry jej nie czyta.
 const AUDIO_PATH := "res://data/audio.json"
@@ -208,13 +208,11 @@ func circle_count() -> int:
 
 
 ## Q-176: argumenty zasady Kregu n do CIRCLE_<n>_RULE i planszy Kregu; liczby calkowite jako int (bez ".0").
-## marked_cut_pct = (1 − marked_mult) × 100.
 func circle_rule_args(n: int) -> Dictionary:
 	var c := circle(n)
 	return {
 		"circle": int(c.get("id", n)),
 		"shackle_choices": int(c.get("shackle_choices", 0)),
-		"marked_cut_pct": whole_num((1.0 - float(c.get("marked_mult", 1.0))) * PCT),
 	}
 
 
@@ -407,26 +405,18 @@ func _validate_stats() -> Array[String]:
 	return out
 
 
-## M2: udzialy Ciezarow sumuja sie do 1 (O3), klucze tekstow Maszyn/Ciezarow/grzechow w strings.csv,
+## M2: udzialy Ciezarow sumuja sie do 1 (O3), klucze tekstow Maszyn/Ciezarow w strings.csv,
 ## Maszyna startowa istnieje.
 func _validate_m2() -> Array[String]:
 	var out: Array[String] = []
 	var keys := _string_keys()
 	var victims_list := all(&"victims")
 	if not victims_list.is_empty():
-		# M7: zwykli = wagi wzgledne puli zwyklych (> 0); rzadcy = informacyjnie Σ = victims.rare_pct_base / 100.
-		var common := 0.0
-		var rare := 0.0
+		var total := 0.0
 		for v: Resource in victims_list:
-			if bool(v.get(&"is_rare")):
-				rare += float(v.get(&"weight_share"))
-			else:
-				common += float(v.get(&"weight_share"))
-		if common <= 0.0:
-			out.append("victims: suma weight_share zwyklych = 0 (O3)")
-		var rare_base := float(balance.get_value("victims.rare_pct_base", 0.0)) / 100.0 if balance != null else 0.0
-		if rare > 0.0 and not balance.overrides.has("victims.rare_pct_base") and absf(rare - rare_base) > 0.0001:
-			out.append("victims: suma weight_share rzadkich %s != victims.rare_pct_base / 100 = %s (O5)" % [rare, rare_base])
+			total += float(v.get(&"weight_share"))
+		if total <= 0.0:
+			out.append("victims: suma weight_share = 0 (O3)")
 	for category: StringName in [&"machines", &"victims"]:
 		for res: Resource in all(category):
 			for field: StringName in [&"name_key", &"desc_key", &"rule_key"]:
@@ -851,7 +841,7 @@ func _load_dict(path: String, key: String) -> Dictionary:
 func _validate_m9() -> Array[String]:
 	var out: Array[String] = []
 	var keys := _string_keys()
-	var required := ["stage_counts", "shackle_choices", "marked_mult"]
+	var required := ["stage_counts", "shackle_choices"]
 	for i in circles.size():
 		var c: Dictionary = circles[i] if circles[i] is Dictionary else {}
 		if int(c.get("id", 0)) != i + 1:

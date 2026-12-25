@@ -182,3 +182,36 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Pomocnicy mogą ginąć** – to druga rzecz, którą wróg odbiera.
 - **Bossowie** mogą mieć własne dodatkowe mechaniki.
 - Stan: koncept do rozpisania, nie do wdrożenia teraz.
+
+## Dopisane 25.12.2026 – stawka jako decyzja w walce (koncept autora)
+- **Decyzją w walce ma być stawka kręcenia:** wyższa stawka = szybsze ładowanie umiejętności, większe wygrane (np. 2–3 Ocalonych zamiast 1), przeładowanie umiejętności, więcej Złomu na budowę i ulepszenia.
+- Możliwe też przyspieszenie kręcenia.
+- Na razie zbieramy wszystkie pomysły; potem upraszczamy do jednego dobrego schematu.
+
+## Dopisane 25.12.2026 – ekonomia (decyzja autora)
+- **Maszyny nic nie produkują – służą tylko do walki.** Dzisiejsza produkcja Krwi i Dusz z Maszyn jest tymczasowa i zniknie. Ewentualnie jedna specjalna Maszyna zarabiająca.
+- **Jedyne źródła zarobku:** fale, kontrakty, automat.
+- **Wydatki:** przedmioty, budowa Maszyn, naprawa Maszyn, kręcenie, ewentualnie umiejętności za Dusze, kary (przepisy), piętra zabierające zasoby.
+- Wniosek dla planu cięcia: krok „stały łup z Maszyny" odpada – celem jest od razu zapłata za falę.
+
+## Dopisane 25.12.2026 – rola automatu w przygotowaniu (autor)
+- **Automat przygotowaniowy to podstawa gospodarki biegu:** z kręcenia biorą się środki na budowę Maszyn, pieniądze na dalsze kręcenie i nowe schematy. Zegar w tym czasie leci.
+- **Różne drogi przez bieg:** rozbudować ekonomię na piętrze albo zejść szybciej niżej po perki.
+- **Tożsamość gry:** nie zręczność, tylko wymyślenie systemu, w który się idzie.
+- Propozycja Reżysera (do decyzji): automat przygotowaniowy zamienia czas na zasoby, automat bitewny zamienia zasoby na umiejętności.
+
+## Dopisane 25.12.2026 – zagrożenie i przegrana (doprecyzowanie autora)
+- **Umiejętność automatu „naprawa":** naprawia wszystkie Maszyny i może odwrócić walkę. To wyjście awaryjne ze spirali w dół.
+- **Warunki przegranej:** (1) boss nie zabity w swoim czasie (2:00) Maszynami i umiejętnościami; (2) zniszczone wszystkie Maszyny – na razie zawsze przegrana. Możliwa na potem losowana automatyczna naprawa.
+- Umiejętności nie dobijają bossa (zostawiają 1 punkt życia) – bez zmian.
+- **Nie każdy stwór atakuje.** Pierwsze piętro: proste stwory, które tylko chodzą. Niżej: stwory niszczące Maszyny.
+- **Na potem:** stwory zabierające czas (np. zabity zabiera 5 s; diabełek z zegarem-bombą na plecach). Na razie odłożone.
+- Mechanika bicia Maszyn przez stwory (kto bije którą) – do wymyślenia.
+
+## Dopisane 25.12.2026 – zlecone do wdrożenia (zgoda autora)
+- **Trzy stawki kręcenia** w automacie bitewnym: wyższa stawka = lepszy przelicznik i „przeładowanie" komory (wzmocniona umiejętność).
+- **Rzadkie ofiary wycięte** (Szczególni, Naznaczeni, Niewinny) – logika, dane, widok, grafiki.
+- **Demony zamiast ludzi** – wycięcie z arkusza rang autora, podmiana pod istniejące typy stworów.
+- **Zapłata za falę** w nowej pętli; Maszyny przestają płacić.
+- **Życie Maszyn z naprawą** – wersja próbna: stwory z atakiem od piętra 2, naprawa za Złom w przerwie, przegrana przy wszystkich zepsutych, umiejętność „naprawa" w automacie.
+- Usunięte: dźwięk wieszania na Haku w generatorze i dwie ramki z makiety Hakowni.

@@ -6,7 +6,7 @@ extends Node
 
 ## Dozwolone strumienie. Nowy strumien = wpis tutaj + API.md.
 const STREAM_NAMES: Array[StringName] = [
-	&"victims", &"trials", &"loot", &"alembic", &"stall", &"marked", &"offers", &"shackles", &"upgrade",
+	&"victims", &"trials", &"loot", &"alembic", &"stall", &"offers", &"shackles", &"upgrade",
 	&"scars", &"flavor", &"crystals", &"chute", &"reels", &"reels_bonus", &"shop", &"gamble",
 	&"distill", &"credit", &"phase", &"battle_reels",
 ]

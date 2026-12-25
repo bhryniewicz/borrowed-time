@@ -28,7 +28,6 @@ func test_nine_circles_inherit() -> void:
 	assert_eq(DB.circle(9)["stage_counts"], DB.circle(1)["stage_counts"], "z Kregu I")
 	assert_eq(int(DB.circle(4)["shackle_choices"]), 2, "z Kregu I (autor 24.12.2026: 2 opcje)")
 	assert_eq(int(DB.circle(7)["shackle_choices"]), 2, "z Kregu V")
-	assert_almost_eq(float(DB.circle(7)["marked_mult"]), 0.75, 0.0001, "z Kregu VI")
 
 
 func test_every_circle_two_choices() -> void:
@@ -54,11 +53,3 @@ func test_circle_override() -> void:
 	DB.balance.override("circles.2.shackle_choices", 1)
 	assert_eq(int(DB.circle(2)["shackle_choices"]), 1)
 	assert_eq(int(DB.circle(3)["shackle_choices"]), 2, "nadpisanie tylko Kregu 2")
-
-
-func test_marked_mult_circle6() -> void:
-	_life(1)
-	var p1 := Run.victims.marked_chance()
-	GameAPI.end_life(&"test")
-	_life(6)
-	assert_almost_eq(Run.victims.marked_chance(), p1 * 0.75, 0.0001)

@@ -47,11 +47,11 @@ func test_onyx_verdict_rolls() -> void:
 func test_onyx_trial_two_rolls_64pct() -> void:
 	var m := _onyx(&"key_chest")
 	Run.effects.add_mod(&"trial_survive_add", &"add", -10, &"test:p40")
-	var p := Run.resolve.trial_chance(m, null)
+	var p := Run.resolve.trial_chance(m)
 	assert_almost_eq(p, 1.0 - 0.6 * 0.6, 0.0001, "UI: 64%")
 	Rng.set_seed(4343)
 	var hits := 0
 	for i in N:
-		if Rng.roll(ResolveSystem.TRIALS, Run.resolve.trial_chance(m, null)):
+		if Rng.roll(ResolveSystem.TRIALS, Run.resolve.trial_chance(m)):
 			hits += 1
 	assert_almost_eq(hits / float(N), 0.64, 0.01)

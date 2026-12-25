@@ -41,7 +41,7 @@ func _wear(id: StringName) -> void:
 func test_all_defs_valid() -> void:
 	var defs := YearsSystem.all_shackles()
 	assert_eq(defs.size(), DB.all(&"shackles").size())
-	assert_eq(defs.filter(func(d: ShackleDef) -> bool: return d.is_final).size(), 5)
+	assert_eq(defs.filter(func(d: ShackleDef) -> bool: return d.is_final).size(), 4)
 	for d in defs:
 		assert_eq(d._validate().size(), 0, "%s: %s" % [d.id, d._validate()])
 		for e in d.effects:
@@ -146,7 +146,7 @@ func test_deaf_sinners() -> void:
 	m.def_id = coil.id
 	m.family = coil.family
 	fx.add_mod(&"trial_survive_add", &"add", 30.0, &"test")
-	assert_almost_eq(Run.resolve.trial_chance(m, null), 0.4, 0.0001, "Proba max 40%")
+	assert_almost_eq(Run.resolve.trial_chance(m), 0.4, 0.0001, "Proba max 40%")
 
 
 ## Q-184 (P-059 A, P-065): Bunt = utrzymanie obu klas ×3, pomocnicy pracuja (bez helpers_disabled).
@@ -178,11 +178,6 @@ func test_helpers_disabled_flag_still_works() -> void:
 	assert_eq(h.state, HelperSystem.IDLE)
 	assert_eq(h.reason, HelperSystem.REASON_MUTINY)
 	assert_eq(h.upkeep_left_ticks, upkeep, "utrzymanie stoi")
-
-
-func test_dry_well() -> void:
-	_wear(&"dry_well")
-	assert_eq(Run.victims.marked_chance(), 0.0, "Naznaczeni nie wypadaja")
 
 
 func test_once_per_life_hook() -> void:

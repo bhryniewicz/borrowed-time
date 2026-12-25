@@ -94,6 +94,18 @@ signal wave_started(payload: Dictionary)
 ## {depth, wave, kind, time_s}.
 @warning_ignore("unused_signal")
 signal wave_cleared(payload: Dictionary)
+## Zaplata po wave_cleared: {kind (wave|horde), boss (""|mini|main), pay {waluta: ile}, depth, wave}.
+@warning_ignore("unused_signal")
+signal wave_paid(payload: Dictionary)
+## Zycie Maszyn (MachineHealth). Pelne punkty, nie co tick: {machine, def, damage, hp, hp_max}.
+@warning_ignore("unused_signal")
+signal machine_hit(payload: Dictionary)
+## {machine, def, family, working (ile Maszyn jeszcze dziala), depth, wave} – po machine_state_changed (broken).
+@warning_ignore("unused_signal")
+signal machine_broken(payload: Dictionary)
+## {machine, def, by (player|spell), restored, hp_max, was_broken, scrap}.
+@warning_ignore("unused_signal")
+signal machine_repaired(payload: Dictionary)
 ## {depth, wave, count, boss (mini|main)} – czeka na start_horde bez limitu czasu fazy.
 @warning_ignore("unused_signal")
 signal horde_ready(payload: Dictionary)
@@ -121,11 +133,16 @@ signal reward_offered(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal reward_picked(payload: Dictionary)
 # Automat bitewny (BattleReelSystem).
-## {grid [9 id], mode, pay, cost {waluta: ile}, charges, meters [{id, have, need}] (po kreceniu), gained {id: n},
-## fired [id], lines [indeksy reels.lines], spells [{id, count, lines}]} – przed spell_cast.
+## {grid [9 id], mode, stake (1–3), pay, cost {waluta: ile}, charges,
+## meters [{id, have, need}] (po kreceniu), gained {id: n}, fired [id], lines [indeksy reels.lines],
+## spells [{id, count, lines, overload}]} – przed spell_cast.
 @warning_ignore("unused_signal")
 signal battle_reels_spun(payload: Dictionary)
-## {id, count (ile progow albo linii), source (meter|line), applied (false = brak celu),
+## Stawka krecenia: {level, prev, cost {waluta: ile}}.
+@warning_ignore("unused_signal")
+signal battle_stake_changed(payload: Dictionary)
+## {id, count (sila: progi albo linie + przeladowanie), overload (bool),
+## source (meter|line), applied (false = brak celu),
 ## duration_s (0 = natychmiastowe), depth, wave}.
 @warning_ignore("unused_signal")
 signal spell_cast(payload: Dictionary)
@@ -333,14 +350,12 @@ signal helper_dismissed(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal helper_carried(payload: Dictionary)
 
-# M7 – rzadcy, Naznaczeni, Lata (licznik), Tlum (API.md §3)
+# M7 – Tlum
 @warning_ignore("unused_signal")
 signal chute_upgraded(payload: Dictionary)
 ## Z08 (D207): nowy pierscien wykuty w Ladzie (Tlum) – efekt wbicia w sciane z iskrami (Grafik/Animator).
 @warning_ignore("unused_signal")
 signal ring_forged(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal marked_resolved(payload: Dictionary)
 
 # M8 – efekty na ladunki i na czas (API.md §3)
 @warning_ignore("unused_signal")

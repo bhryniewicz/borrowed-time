@@ -16,6 +16,8 @@
 # Naplyw: co spawn_every_s wychodzi spawn_batch ofiar; bez wolnego pierscienia CZEKAJA w queue (nic nie przepada).
 # Boss: zwykla ofiara z polem boss, hp trzyma ten system. Kazdy cykl Maszyny zabiera phase.boss.hit i boss wraca na
 #   pierscien (boss_out czeka na wolny); ostatni cios rozlicza go jak kazda ofiare.
+# Zaplata (25.12.2026): Maszyny nie placa (phase.machine_loot false), placi oczyszczony wpis planu – phase.wave_pay
+#   (wave albo horde + rodzaj bossa) -> wave_paid. Zycie i naprawa Maszyn: MachineHealth (pole health).
 # active ustalane raz na zycie – przelaczenie flagi nie rusza trwajacego (ani zapisanego) biegu. Instancja: Run.phase.
 class_name PhaseSystem
 extends RefCounted
@@ -50,6 +52,7 @@ const SOURCE_BOSS_KILL: StringName = &"boss_kill"
 const SOURCE_BOSS_CLOCK: StringName = &"boss_clock"
 const SOURCE_BOSS_SURPLUS: StringName = &"boss_surplus"
 const SOURCE_BOSS_DRAIN: StringName = &"boss_drain"
+const SOURCE_WAVE_PAY: StringName = &"wave_pay"
 
 var active: bool = false
 var depth: int = 0
@@ -58,7 +61,7 @@ var phase: StringName = &""
 var phase_left_ticks: int = 0
 ## Indeks biezacego (albo nastepnego) wpisu planu.
 var wave_idx: int = 0
-## Wpisy pietra: {kind: wave|horde, count, boss? (mini|main)}.
+## Wpisy pietra: {kind: wave|horde, count, boss? (mini|main), attack?, boss_attack?}.
 var plan: Array = []
 ## Ofiary biezacej fali, ktore jeszcze nie wyszly.
 var to_spawn: int = 0
@@ -73,6 +76,10 @@ var boss_hp_max: int = 0
 ## Boss poza sala – staje na pierwszym wolnym pierscieniu.
 var boss_out: VictimSystem.VictimInst = null
 var bosses_killed: int = 0
+## Stwory wypuszczone przez zepsuta Maszyne – staja na wolnych pierscieniach przed kolejka.
+var returned: Array = []
+## Ostatnia wyplata za fale: {kind, boss, pay {waluta: ile}} ({} = jeszcze nie bylo).
+var last_pay: Dictionary = {}
 ## Czas dany na biezacego bossa (0 = walka na zegarze pietra).
 var boss_limit_s: float = 0.0
 var descend_offers_used: int = 0
@@ -85,6 +92,7 @@ var lead_pending: bool = false
 ## Ostatnie pietro wyczyszczone – LifeSystem konczy bieg wygrana.
 var won: bool = false
 var reward: PhaseReward = PhaseReward.new()
+var health: MachineHealth = MachineHealth.new()
 
 
 func _init() -> void:
@@ -141,9 +149,10 @@ func tick(_ticks: int = 1) -> void:
 		WAVE, HORDE:
 			_release()
 			_land()
+			health.tick()
 	if bool(DB.balance.get_value("phase.auto_feed", false)):
 		_feed()
-	if (phase == WAVE or phase == HORDE) and _is_clear():
+	if is_fighting() and _is_clear():
 		_entry_done()
 
 
@@ -152,6 +161,11 @@ func tick(_ticks: int = 1) -> void:
 func mode() -> StringName:
 	var battle: Array = DB.balance.get_value("phase.battle_phases", [])
 	return MODE_BATTLE if battle.has(String(phase)) else MODE_PREP
+
+
+## Trwa fala albo horda (stwory moga bic Maszyny).
+func is_fighting() -> bool:
+	return phase == WAVE or phase == HORDE
 
 
 ## Nakladka GameAPI (blokuje reszte akcji) = powod pauzy.
@@ -207,6 +221,7 @@ func to_json() -> Dictionary:
 		"to_spawn": to_spawn, "queue": queue,
 		"boss": {"id": boss_id, "kind": String(boss_kind), "hp": boss_hp, "hp_max": boss_hp_max,
 			"limit_s": boss_limit_s},
+		"last_pay": last_pay.duplicate(true), "attackers": MachineHealth.attacks(),
 		"offer": offer_json(), "reward": reward.to_json(), "floor_time_s": DB.balance.ticks_to_s(floor_time_ticks),
 		"floor_elapsed_s": DB.balance.ticks_to_s(Run.life_time_ticks - floor_started_tick),
 	}
@@ -236,6 +251,7 @@ func actions() -> Array[Dictionary]:
 		return out
 	out.append(_action(ACTION_START_WAVE, phase == PREP_START or phase == BREAK, WHY_WRONG_PHASE))
 	out.append(_action(ACTION_START_HORDE, phase == HORDE_READY, WHY_WRONG_PHASE))
+	out.append_array(health.actions())
 	return out
 
 
@@ -281,6 +297,8 @@ func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 			release()
 			EventBus.emit(&"floor_descended", {"from": depth, "to": depth + 1, "left_s": Hourglass.sand_s()})
 			_enter_floor(depth + 1)
+		MachineHealth.ACTION_REPAIR:
+			return health.repair_slot(int(params["slot"]))
 		ACTION_DEBUG_SKIP:
 			_skip()
 	return {"phase": String(phase), "depth": depth, "wave": wave_idx + 1}
@@ -336,19 +354,28 @@ func finish_cycles(boss_hits: int) -> bool:
 	return true
 
 
-## Pietno: boss dostaje od Maszyn × mult przez czas; bez bossa najcenniejszy stwor na pierscieniu schodzi z Maszyny
-## mult razy szybciej (zwykly stwor ma jeden cykl, wiec podwojny cios = polowa cyklu). false = brak celu.
+## Pietno: boss dostaje od Maszyn × mult przez czas; bez bossa najwytrzymalszy stwor na pierscieniu (najdluzsza praca
+## Maszyny, remis – pierwszy w kolejce) schodzi mult razy szybciej (zwykly stwor ma jeden cykl, wiec podwojny cios =
+## polowa cyklu). false = brak celu.
 func mark_target(mult: float, ticks: int, source: StringName) -> bool:
 	if boss_hp > 0:
 		return Run.effects.add_mod(&"boss_damage_mult", &"mult", mult, source, ticks)
 	var best: VictimSystem.VictimInst = null
 	for v: VictimSystem.VictimInst in Run.chute.waiting():
-		if best == null or v.blood + v.souls > best.blood + best.souls:
+		if best == null or v.work_time_mult > best.work_time_mult:
 			best = v
 	if best == null or mult <= 0.0:
 		return false
 	best.work_time_mult /= mult
 	return true
+
+
+## Stwor wypchniety z zepsutej Maszyny.
+func send_back(v: VictimSystem.VictimInst) -> void:
+	if v.id == boss_id:
+		boss_out = v
+	else:
+		returned.append(v)
 
 
 ## Wolne pierscienie i bezczynne Maszyny biora nastepnych od razu (miedzy ciosami jednego zaklecia).
@@ -399,11 +426,12 @@ func _start_entry() -> void:
 	lead_pending = true
 	wave_started_tick = Run.life_time_ticks
 	Run.chute.waves += 1
+	Run.chute.spawn_attack = float(e.get("attack", 0.0))
 	_set_phase(HORDE if horde else WAVE)
 	EventBus.emit(&"wave_started", {"depth": depth, "wave": wave_idx + 1, "kind": str(e.get("kind", "")),
 		"count": to_spawn})
 	if horde:
-		_spawn_boss(_boss_of(e))
+		_spawn_boss(_boss_of(e), float(e.get("boss_attack", 0.0)))
 		_start_boss_clock()
 		Hourglass.remove_sand(DB.balance.s_to_ticks(float(e.get("time_drain_s", 0.0))), SOURCE_BOSS_DRAIN)
 
@@ -437,6 +465,7 @@ func _entry_done() -> void:
 	var horde := phase == HORDE
 	EventBus.emit(&"wave_cleared", {"depth": depth, "wave": wave_idx + 1, "kind": KIND_HORDE if horde else KIND_WAVE,
 		"time_s": DB.balance.ticks_to_s(Run.life_time_ticks - wave_started_tick)})
+	_pay_entry(KIND_HORDE if horde else KIND_WAVE)
 	_clear_boss()
 	if is_last_entry() and depth >= depths_total:
 		won = true
@@ -447,6 +476,20 @@ func _entry_done() -> void:
 		reward.announce()
 	else:
 		_after_horde()
+
+
+## Zaplata za oczyszczony wpis: phase.wave_pay.<wave|horde> + phase.wave_pay.<rodzaj bossa>.
+func _pay_entry(kind: String) -> void:
+	var table: Dictionary = DB.balance.get_value("phase.wave_pay", {})
+	var pay := {}
+	for key: String in [kind, String(boss_kind)]:
+		var row: Dictionary = table.get(key, {})
+		for cur: String in row:
+			pay[cur] = int(pay.get(cur, 0)) + int(row[cur])
+	for cur: String in pay:
+		Run.earn(StringName(cur), int(pay[cur]), SOURCE_WAVE_PAY)
+	last_pay = {"kind": kind, "boss": String(boss_kind), "pay": pay}
+	EventBus.emit(&"wave_paid", last_pay.merged({"depth": depth, "wave": wave_idx + 1}))
 
 
 ## Po nagrodzie: oferta zejscia albo nastepny wpis.
@@ -489,6 +532,7 @@ func _skip() -> void:
 	queue = 0
 	boss_out = null
 	boss_hp = 0
+	returned.clear()
 	for v: VictimSystem.VictimInst in Run.chute.waiting():
 		Run.chute.take(v.id)
 
@@ -507,10 +551,12 @@ func _release() -> void:
 	spawn_left_ticks = DB.balance.s_to_ticks(_num("spawn_every_s"))
 
 
-## Wolne pierscienie: najpierw boss, potem kolejka.
+## Wolne pierscienie: najpierw boss, potem stwory z zepsutych Maszyn, potem kolejka.
 func _land() -> void:
 	if boss_out != null and Run.chute.land_victim(boss_out):
 		boss_out = null
+	while not returned.is_empty() and Run.chute.land_victim(returned[0]):
+		returned.pop_front()
 	if queue <= 0:
 		return
 	var n := Run.chute.spawn_batch(queue, lead_pending)
@@ -529,7 +575,9 @@ func _feed() -> void:
 
 
 func _is_clear() -> bool:
-	if to_spawn > 0 or queue > 0 or boss_out != null or boss_hp > 0 or not Run.chute.waiting().is_empty():
+	if to_spawn > 0 or queue > 0 or boss_out != null or boss_hp > 0 or not returned.is_empty():
+		return false
+	if not Run.chute.waiting().is_empty():
 		return false
 	return Run.machines.instances.all(func(m: MachineSystem.MachineInst) -> bool: return m.victims.is_empty())
 
@@ -543,9 +591,10 @@ func _boss_of(e: Dictionary) -> StringName:
 	return StringName(str(e.get("boss", BOSS_MINI)))
 
 
-func _spawn_boss(kind: StringName) -> void:
+func _spawn_boss(kind: StringName, attack: float) -> void:
 	var v := Run.victims.roll_victim()
 	v.boss = kind
+	v.attack = attack
 	boss_out = v
 	boss_id = v.id
 	boss_kind = kind
@@ -601,6 +650,8 @@ static func validate() -> Array[String]:
 				out.append("%s: wpis bez kind wave|horde" % where)
 			elif float((e as Dictionary).get("time_drain_s", 0.0)) < 0.0:
 				out.append("%s: time_drain_s musi byc >= 0" % where)
+			elif float((e as Dictionary).get("attack", 0.0)) < 0.0 or float((e as Dictionary).get("boss_attack", 0.0)) < 0.0:
+				out.append("%s: attack i boss_attack musza byc >= 0" % where)
 			elif int((e as Dictionary).get("count", 0)) <= 0:
 				out.append("%s: count musi byc > 0" % where)
 			elif not [String(BOSS_MINI), String(BOSS_MAIN)].has(str((e as Dictionary).get("boss", BOSS_MINI))):
@@ -611,6 +662,15 @@ static func validate() -> Array[String]:
 	if _num("floor_time_s.min") <= 0.0 or _num("floor_time_s.max") < _num("floor_time_s.min"):
 		out.append("balance.json phase.floor_time_s: 0 < min <= max")
 	out.append_array(PhaseReward.validate())
+	out.append_array(MachineHealth.validate())
+	var pays: Dictionary = DB.balance.get_value("phase.wave_pay", {})
+	for key: String in [KIND_WAVE, KIND_HORDE, String(BOSS_MINI), String(BOSS_MAIN)]:
+		if not pays.get(key, null) is Dictionary:
+			out.append("balance.json phase.wave_pay: brak '%s'" % key)
+			continue
+		for cur: String in pays[key]:
+			if not BattleReelSystem.CURRENCIES.has(cur) or int(pays[key][cur]) < 0:
+				out.append("balance.json phase.wave_pay.%s: '%s' – znana waluta i kwota >= 0" % [key, cur])
 	var limits: Dictionary = DB.balance.get_value("phase.boss.limit_s", {})
 	for k: String in limits:
 		if k != String(BOSS_MAIN) or float(limits[k]) < 0.0:

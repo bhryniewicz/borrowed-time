@@ -242,21 +242,8 @@ func _highlight() -> void:
 	for a: Dictionary in GameAPI.available_actions():
 		if a["id"] == &"place_victim" and bool(a.get("enabled", false)) \
 				and int(a["params"].get("victim", -1)) == _selected:
-			targets[int(a["params"]["machine"])] = _with_victim_pts(a.get("preview", {}))
+			targets[int(a["params"]["machine"])] = a.get("preview", {})
 	_floor.set_targets(targets)
-
-
-## M7: punkty Próby ofiary (`trial_points_add` – Szczególny −15) do dymka celu: `p_survive` z preview już je ma,
-## dymek pokazuje tylko skąd (`−15` + znak zawodu) – wartości z wpisu ofiary, nic tu nie liczymy.
-func _with_victim_pts(preview: Dictionary) -> Dictionary:
-	var v := _wall.victim_data(_selected)
-	var pts := int(v.get("trial_points_add", 0))
-	if pts == 0 or str(preview.get("family", "")) != "trial":
-		return preview
-	var out := preview.duplicate()
-	out["victim_pts"] = pts
-	out["victim_special"] = str(v.get("special", ""))
-	return out
 
 
 func _cancel() -> void:

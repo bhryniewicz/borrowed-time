@@ -1,20 +1,17 @@
-# Damned (system designu, Postacie; makieta ScreenCellar `.cl-val`): ofiara 24×36 ×3 stojąca stopami w punkcie
+# Damned (makieta ScreenCellar `.cl-val`): stwór z fali – od 25.12 demon z arkusza autora
+# (art/v3/cut_fiend_ranks_20_12.py; id grafik `victim_<typ>` bez zmian) – stojący stopami w punkcie
 # węzła (0,0), nad głową plakietka wyceny (ikona waluty + liczba; waluty, której nie da, nie ma – 15.11).
-# Zaznaczona: strzałka `icon_select_arrow` nad plakietką.
-# Wygląd = Ciężar (twarz / maska / worek – v3 systemu); pole logiki `look` nie zmienia sprite'a (04_assety, M2 faza A).
-# Ofiary v4 (14.11, paczka `borrowed-time-ofiary-v4` §4): bez taśm Animatora – statyczny sprite `victim_<typ>`
-# (144×216, filtr liniowy) ruszany tweenami (czasy `ui.victim_*` w balance.json): spadek z otworu Zsypu na pierścień
-# (ease-in) + squash przy lądowaniu, oddech (skala Y, sinus), droga do Maszyny (FloorView, kołysanie ±°), znikanie
-# fade. Rzadcy (`VictimDef.glow`): klatki `<art>_glow_1/2` (sama poświata `alarm`, ten sam kadr co sprite) POD
-# sprite'em, puls 2 kl./s. Ogranicz ruch → bez spadku, oddechu i kołysania; poświata stoi na klatce 1.
+# Zaznaczony: strzałka `icon_select_arrow` nad plakietką.
+# Wygląd = typ (cięższy typ = wyższa ranga demona); pole logiki `look` nie zmienia sprite'a.
+# Bez taśm Animatora – sprite (filtr liniowy) ruszany tweenami (czasy `ui.victim_*` w balance.json): spadek z otworu
+# Zsypu na pierścień (ease-in) + squash przy lądowaniu, oddech (skala Y, sinus), droga do Maszyny (FloorView,
+# kołysanie ±°), znikanie fade. Ogranicz ruch → bez spadku, oddechu i kołysania.
 # 20.12 (Animator): jeśli manifest ma pętlę stania `<art>_idle` (taśma generatora art/anim_v3/src/victim_idle.py,
 # kadr 1:1 ze sprite'em), sprite podmienia klatki z jej SpriteFrames (faza wg id ofiary) zamiast oddechu skalą;
 # brak → jak wyżej. Ogranicz ruch → klatka 0 (= sprite statyczny).
-# Naznaczony – bez klepsydry przy wycenie (19.11, autor: nad ofiarą tylko Krew i Dusze).
 # Przegląd 13.11 (Z09, D206/D218, makieta ScreenCellar-v4 `.val`): nad ofiarą TYLKO Krew i Dusze – ok. 50 % większe
-# (Silkscreen 24, ikony 24), na ciemnym tle (`void`, obrys `ink` 3 + ramka `panel` 2, cień 3); wszyscy (zwykli,
-# Niewinni, Szczególni) w tej samej ramce – rzadkość mówi poświata wokół ofiary. Plakietki Ciężaru i grzechu pod
-# stopami nie ma (grzech usunięty z gry, Ciężar tylko wygląd); bez tooltipa (15.11).
+# (Silkscreen 24, ikony 24), na ciemnym tle (`void`, obrys `ink` 3 + ramka `panel` 2, cień 3), u wszystkich taka
+# sama. Plakietki pod stopami nie ma; bez tooltipa (15.11).
 # Przyzwana kartą (`summoned`) – ramka `alarm` zamiast `panel`.
 # Komponent nic nie liczy: dane z wpisu ofiary w snapshot (`Run.snapshot().chute.rings[i]`).
 class_name Damned
@@ -44,14 +41,10 @@ var show_plaques := true
 var _body: Control  # przesunięcie (spadek) i obrót (kołysanie); stopy w (0,0)
 var _figure: Control  # skala (squash, oddech) wokół stóp
 var _sprite: TextureRect
-var _glow: TextureRect  # rzadcy: poświata pod sprite'em
 var _val: J4Box
 var _arrow: TextureRect
 var _art := &""
-var _rare := false
 var _key := ""
-var _glow_t := 0.0
-var _glow_frame := 1
 var _breath_t := 0.0
 var _move: Tween = null
 var _idle: SpriteFrames = null  # pętla stania `<art>_idle` (gdy jest w manifeście)
@@ -66,10 +59,6 @@ func _ready() -> void:
 	add_child(_body)
 	_figure = _holder()
 	_body.add_child(_figure)
-	_glow = TextureRect.new()
-	_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_glow.visible = false
-	_figure.add_child(_glow)
 	_sprite = TextureRect.new()
 	_sprite.mouse_filter = Control.MOUSE_FILTER_STOP
 	_sprite.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -164,12 +153,6 @@ func _process(delta: float) -> void:
 		_breath_t += delta
 		var period := maxf(0.1, _ui(&"victim_breath_s", 2.4))
 		_figure.scale.y = 1.0 + _ui(&"victim_breath_y", 0.015) * 0.5 * (1.0 - cos(TAU * _breath_t / period))
-	if _rare:
-		_glow_t += delta
-		var step := 1.0 / maxf(0.1, _ui(&"victim_glow_fps", 2.0))
-		if _glow_t >= step:
-			_glow_t = fmod(_glow_t, step)
-			_set_glow_frame(2 if _glow_frame == 1 else 1)
 
 
 ## Pętla stania z manifestu (`<art>_idle`); klatka startowa wg id ofiary, żeby rząd nie oddychał równo.
@@ -212,21 +195,9 @@ func _show_idle(f: int) -> void:
 	_sprite.texture = _idle.get_frame_texture(_idle_anim, f)
 
 
-func _set_glow_frame(i: int) -> void:
-	_glow_frame = i
-	var id := StringName("%s_glow_%d" % [_art, i])
-	if UiAssets.has(id):
-		_glow.texture = UiAssets.texture(id)
-
-
-## v4: stopy w (0,0), wysokość postaci = obrys sprite'a × skala ekranu (kadr dawnego 24×36 ×3); poświata w tym
-## samym kadrze co sprite (pliki 144×216 o tym samym wyrównaniu).
+## Stopy w (0,0), wysokość postaci = obrys sprite'a × skala ekranu.
 func _fit() -> void:
 	CellarArt.place_figure(_sprite, _sprite.texture, String(_art), fig_h())
-	_glow.visible = _rare
-	if _rare:
-		for p in ["expand_mode", "stretch_mode", "custom_minimum_size", "size", "position", "texture_filter"]:
-			_glow.set(p, _sprite.get(p))
 	_layout()
 
 
@@ -235,16 +206,13 @@ func _build() -> void:
 	var def := DB.victim(weight) as VictimDef
 	var art: StringName = def.art_id if def != null and def.art_id != &"" else StringName("victim_%s" % weight)
 	art = UiAssets.base_of(art)  # v3 (G5): alias (contrite → light) bierze plik wpisu bazowego
-	var rare := def != null and def.glow and UiAssets.has(StringName("%s_glow_1" % art))
-	if art != _art or rare != _rare:
+	if art != _art:
 		_art = art
-		_rare = rare
 		_sprite.texture = UiAssets.texture(_art)
-		_set_glow_frame(1)
 		_fit()
 		_play_idle()
-	var key := "%s|%s|%s|%s|%s|%s|%s" % [weight, victim.get("blood", 0), victim.get("souls", 0),
-		victim.get("only", ""), victim.get("marked", false), victim.get("summoned", false), TranslationServer.get_locale()]
+	var key := "%s|%s|%s|%s|%s|%s" % [weight, victim.get("blood", 0), victim.get("souls", 0),
+		victim.get("only", ""), victim.get("summoned", false), TranslationServer.get_locale()]
 	if key == _key:
 		return
 	_key = key

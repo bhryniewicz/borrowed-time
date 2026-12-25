@@ -3,7 +3,7 @@
 # +1 s i Passa za zabojstwo zostaja. Ocalenie na Maszynie nie daje Ocalonego
 # (22.12.2026: Ocaleni tylko z automatu).
 # Lup = round_currency(wycena × rodzina × def.loot_mult × (1 + Σ premii) × blood_mult[×_verdict]), min min_loot
-# (gdy wycena > 0). Σ premii = stala premia Maszyny (MachineDef.loot_bonus_pct – Z09/D218 zamiast Grzechu) + Passa
+# (gdy wycena > 0). Σ premii = stala premia Maszyny (MachineDef.loot_bonus_pct) + Passa
 # (tylko Krew) – jedna suma (mechaniki/02 §2.3).
 # M4: krysztaly (mechaniki/04 §2.3) – Kwarc (Proba +pkt, Pokuta +s piasku), Granat (+% do sumy premii; Proba druga
 # waluta), Onyks (Wyrok ×3 / odbicie; Proba – lepszy z rzutow), Opal (Wyrok +Dusze).
@@ -32,6 +32,7 @@
 # F9). Z12 – helper_bonus_mult mnozy DODATNIE premie pomocnika (Kat: Krew, Spowiednik: pkt Proby);
 # kara Kata w Probie bez zmian; capy szans bez zmian.
 # Specyfikacja: docs/mechaniki/02_krew_i_dusze.md §2.2–2.4, 03_maszyny.md §2.1, §2.9, §11, 08 §2.7.
+# Petla pietra (25.12.2026): przy phase.machine_loot false Maszyny nic nie placa (pays) – placi PhaseSystem za fale.
 # Instancja: Run.resolve.
 class_name ResolveSystem
 extends RefCounted
@@ -104,17 +105,25 @@ static func round_currency(value: float) -> int:
 	return int(q * step)
 
 
-## Szansa przezycia w Probie (0–1): (baza + pomocnik + krysztal + trial_survive_add + ofiara) / 100,
+## Czy Maszyny placa Krwia i Duszami (petla pietra: phase.machine_loot).
+static func pays() -> bool:
+	return not PhaseSystem.on() or bool(DB.balance.get_value("phase.machine_loot", false))
+
+
+## Jedyna wyplata lupu z Maszyny.
+func _pay(currency: StringName, amount: int, source: StringName, machine: int) -> void:
+	if pays():
+		Run.earn(currency, amount, source, machine)
+
+
+## Szansa przezycia w Probie (0–1): (baza + pomocnik + krysztal + trial_survive_add) / 100,
 ## przycieta do [resolve.trial_survive_min, trial_survive_cap] (F9 – ta sama liczba w UI).
-## v = null -> szansa Maszyny bez ofiary (popup).
-func trial_chance(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst) -> float:
+func trial_chance(m: MachineSystem.MachineInst) -> float:
 	var fixed := effects.stat(&"trial_fixed_chance")
 	if fixed >= 0.0:
 		return minf(clampf(fixed, 0.0, 1.0), effects.stat(&"trial_survive_floor"))
 	var def := DB.machine(m.def_id) as MachineDef
 	var pts := float(def.trial_base_survive) + effects.stat(&"trial_survive_add") + helper_pts(m) + _crystal_pts(m)
-	if v != null:
-		pts += float(v.trial_points_add)
 	var p := clampf(pts / PCT, float(DB.balance.get_value("resolve.trial_survive_min", 0.0)),
 		effects.stat(&"trial_survive_cap"))
 	# Onyks (M4): n rzutow, liczy sie lepszy (przezycie) = 1 − (1 − p)^n, ucieta do capu (F9: jedna liczba w UI i rzucie).
@@ -148,7 +157,7 @@ func preview(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst) -> Dictio
 			var tm := effects.stat(&"trial_loot_mult")
 			out["blood"] = _blood(m, def, v, tm)
 			out["souls"] = _souls(m, def, v, tm)
-			out["p_survive"] = trial_chance(m, v)
+			out["p_survive"] = trial_chance(m)
 			out["nothing"] = false
 	# M5: Seria – pozycja nowej ofiary w grupie; Cewka – rola i szansa wg roli; Sloj – trzy wyniki (F9).
 	var idx := m.victims.size()
@@ -252,10 +261,10 @@ func _double(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Vict
 		return
 	o["doubled"] = true
 	if blood > 0:
-		Run.earn(&"blood", blood, SOURCE_DOUBLE, m.id)
+		_pay(&"blood", blood, SOURCE_DOUBLE, m.id)
 		o["blood"] = blood + blood
 	if souls > 0:
-		Run.earn(&"souls", souls, SOURCE_DOUBLE, m.id)
+		_pay(&"souls", souls, SOURCE_DOUBLE, m.id)
 		o["souls"] = souls + souls
 	var sand := 0.0
 	var ds := effects.stat(&"double_cycle_sand_s")
@@ -270,7 +279,7 @@ func _double(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Vict
 ## Proba (M2) + Cewka Losu (role) i Sloj Krwi (trzy wyniki) – M5. Jeden rzut strumienia trials (role stale – bez rzutu).
 func _trial(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.VictimInst, idx: int, n: int,
 		extra: float) -> Dictionary:
-	var p := trial_chance(m, v)
+	var p := trial_chance(m)
 	var role := coil_role(idx, n) if def.special_rule == RULE_COIL else ROLE_ROLL
 	var pb := jar_backfire_p(p) if def.special_rule == RULE_JAR else 0.0
 	var survived := false
@@ -314,9 +323,9 @@ func _trial_death_souls(m: MachineSystem.MachineInst, def: MachineDef, v: Victim
 	if pct <= 0.0 or v.souls <= 0:
 		return
 	var n := round_currency(v.souls * pct)
-	if n <= 0:
+	if n <= 0 or not pays():
 		return
-	Run.earn(&"souls", n, SOURCE_TRIAL_DEATH, m.id)
+	_pay(&"souls", n, SOURCE_TRIAL_DEATH, m.id)
 	o["souls"] = int(o.get("souls", 0)) + n
 	EventBus.emit(&"trial_death_souls", {"machine": m.id, "def": String(def.id), "victim": v.id, "souls": n,
 		"pct": pct, "value_souls": v.souls})
@@ -348,7 +357,7 @@ func _kill(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victim
 		trial: bool, extra_pct: float = 0.0) -> Dictionary:
 	var level := streak.level
 	var nothing := v.only == &"souls"
-	# M9: Ostatnie Kajdany Zamknieta Rzeznia – Wyrok (nie Proba) bez Krwi i bez lat Naznaczonego.
+	# M9: Ostatnie Kajdany Zamknieta Rzeznia – Wyrok (nie Proba) bez Krwi.
 	var closed := verdict_closed(def, trial)
 	var blood := 0 if nothing or closed else _blood(m, def, v, fam_mult, extra_pct)
 	# Onyks w Wyroku (M4): z szansa lup ×3.
@@ -367,7 +376,7 @@ func _kill(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victim
 		if trough != null:
 			trough.on_kill()
 	if not nothing:
-		Run.earn(&"blood", blood, &"machine", m.id)
+		_pay(&"blood", blood, &"machine", m.id)
 	var extra := _crystal_on_kill(m, v, trial)
 	var o := {
 		"victim": v.id, "machine": m.id, "def": String(def.id), "family": String(def.family), "tier": def.tier,
@@ -378,24 +387,11 @@ func _kill(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victim
 		"crystal": String(m.crystal), "onyx_x3": x3, "crystal_souls": int(extra["souls"]),
 		"backfire_s": extra["backfire_s"], "series_bonus_pct": extra_pct,
 		"helper_class": _helper_class(m), "placed_by": String(m.placed_by), "helper_bonus_pct": _helper_blood_pct(m),
-		"rare_kind": String(v.rare_kind()), "special": String(v.special_id),
-		"marked": v.marked, "bonus_model": _bonus_model(), "closed": closed,
+		"bonus_model": _bonus_model(), "closed": closed,
 	}
 	o.merge(_ctx)
 	EventBus.emit(&"victim_died", o.duplicate())
-	if v.marked and not closed:
-		_marked_resolved(m, def, v, &"kill")
 	return o
-
-
-## Naznaczony rozstrzygniety (kill / spare) -> marked_resolved. Od 22.12.2026 bez Lat
-## (tylko zdarzenie).
-func _marked_resolved(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.VictimInst,
-		outcome: StringName) -> void:
-	EventBus.emit(&"marked_resolved", {
-		"victim": v.id, "machine": m.id, "def": String(def.id), "family": String(def.family), "tier": def.tier,
-		"outcome": String(outcome), "weight": String(v.weight_id),
-	})
 
 
 func _spare(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.VictimInst, fam_mult: float,
@@ -410,7 +406,7 @@ func _spare(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victi
 	if trough != null:
 		trough.on_spare()
 	if not nothing:
-		Run.earn(&"souls", souls, &"machine", m.id)
+		_pay(&"souls", souls, &"machine", m.id)
 	var extra := _crystal_on_spare(m, v, trial)
 	var o := {
 		"victim": v.id, "machine": m.id, "def": String(def.id), "family": String(def.family), "tier": def.tier,
@@ -420,12 +416,9 @@ func _spare(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victi
 		"reason": String(REASON_WRONG_CURRENCY) if nothing else "", "crystal": String(m.crystal),
 		"crystal_blood": int(extra["blood"]), "crystal_sand_s": extra["sand_s"],
 		"helper_class": _helper_class(m), "placed_by": String(m.placed_by),
-		"rare_kind": String(v.rare_kind()), "special": String(v.special_id), "marked": v.marked,
 	}
 	o.merge(_ctx)
 	EventBus.emit(&"victim_spared", o.duplicate())
-	if v.marked:
-		_marked_resolved(m, def, v, &"spare")
 	return o
 
 
@@ -472,6 +465,8 @@ static func _bonus_model() -> String:
 
 
 func _final(value: float) -> int:
+	if not pays():
+		return 0
 	return maxi(round_currency(value), int(DB.balance.get_value("resolve.min_loot", 0)))
 
 
@@ -524,8 +519,9 @@ func _crystal_on_kill(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst, 
 	var souls := roundi(_crystal(m, &"souls_per_kill"))
 	if trial and v.souls > 0:
 		souls += round_currency(v.souls * _crystal(m, &"cross_currency_pct"))
+	souls = souls if pays() else 0
 	if souls > 0:
-		Run.earn(&"souls", souls, m.crystal_source([&"souls_per_kill", &"cross_currency_pct"]), m.id)
+		_pay(&"souls", souls, m.crystal_source([&"souls_per_kill", &"cross_currency_pct"]), m.id)
 	var backfire := 0.0
 	var p_back := _crystal(m, &"backfire_chance")
 	if p_back > 0.0 and Rng.roll(CRYSTALS, p_back):
@@ -541,10 +537,10 @@ func _crystal_on_kill(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst, 
 ## {blood, sand_s (faktycznie dodane)}.
 func _crystal_on_spare(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst, trial: bool) -> Dictionary:
 	var blood := 0
-	if trial and v.blood > 0:
+	if trial and v.blood > 0 and pays():
 		blood = round_currency(v.blood * _crystal(m, &"cross_currency_pct"))
 		if blood > 0:
-			Run.earn(&"blood", blood, m.crystal_source([&"cross_currency_pct"]), m.id)
+			_pay(&"blood", blood, m.crystal_source([&"cross_currency_pct"]), m.id)
 	var sand_s := _crystal(m, &"sand_per_victim_s")
 	if sand_s > 0.0:
 		var src := m.crystal_source([&"sand_per_victim_s"])

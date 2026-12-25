@@ -1,20 +1,13 @@
-# Ofiary (M2): losowanie Ciezaru i wygladu (Rng strumien "victims"), wycena z postepem zycia (K4). Z09 (D206, D218):
-# grzechow nie ma; Ciezar zostaje wewnetrznie (wycena Krew/Dusze, wyglad, Tlum, karty) – UI pokazuje tylko wycene.
+# Ofiary (M2): losowanie Ciezaru i wygladu (Rng strumien "victims"), wycena z postepem zycia (K4). Ciezar jest
+# wewnetrzny (wycena Krew/Dusze, wyglad, Tlum, karty) – UI pokazuje tylko wycene.
 # Wycena = round_currency(def × 1.25^floor(life_time_s / 300) × valuation_mult × [valuation_mult_masked dla mask/sack]).
 # Plakietka pokazuje dokladnie to, co wyplaci Maszyna przed premiami (Passa, Kat…) – F9.
-# M7: rzadcy (Niewinny + Szczegolni z data/victims) – share_table() (jeden pick_weighted
-# strumienia victims, ta sama liczba losowan co w M2); Naznaczeni – osobny strumien "marked" (tylko zwykli; szansa
-# marked_base_pct + marked_pity_pp × ofiary bez Naznaczonego + stat marked_pct_add, reset po trafieniu);
-# wycena × value_mult Tlumu (warstwa, O2).
-# Specyfikacja: docs/mechaniki/05_ofiary_i_zsyp.md §2.3–2.7, §11, 02_krew_i_dusze.md §2.1, §2.5. Instancja: Run.victims.
+# Wycena × value_mult Tlumu (warstwa, O2). Instancja: Run.victims.
 class_name VictimSystem
 extends RefCounted
 
 const STREAM: StringName = &"victims"
-const MARKED_STREAM: StringName = &"marked"
 const SOURCE_CHUTE: StringName = &"chute"
-const RARE_SPECIAL: StringName = &"special"
-const RARE_INNOCENT: StringName = &"innocent"
 const PCT := 100.0
 
 
@@ -29,35 +22,28 @@ class VictimInst:
 	var blood: int = 0
 	var souls: int = 0
 	var only: StringName = &""
-	var is_rare: bool = false
-	var special_id: StringName = &""
-	var marked: bool = false
+	## Mnoznik czasu pracy Maszyny (Pietno – PhaseSystem.mark_target).
 	var work_time_mult: float = 1.0
-	var trial_points_add: int = 0
 	var arrived_tick: int = 0
 	var source: StringName = &"chute"
-	## M8: przyzwana karta (Wezwij Ciezkiego/Niewinnego) – plakietka alarm; value_mult – wycena ×1.5 (Ciezki).
+	## M8: przyzwana karta (Wezwij Ciezkiego) – plakietka alarm; value_mult – wycena ×1.5 (Ciezki).
 	var summoned: bool = false
 	var value_mult: float = 1.0
 	## Petla pietra: "mini" / "main" / "" (hp – PhaseSystem).
 	var boss: StringName = &""
-
-	## "special" / "innocent" / "" (UI: poswiata, ramka alarm, ikona zawodu – M7).
-	func rare_kind() -> StringName:
-		if special_id != &"":
-			return &"special"
-		return &"innocent" if is_rare else &""
+	## Petla pietra: obrazenia na sekunde zadawane Maszynie (MachineHealth; 0 = nie atakuje).
+	var attack: float = 0.0
 
 	func to_json() -> Dictionary:
 		var j := {
 			"id": id, "weight": String(weight_id), "look": String(look),
-			"blood": blood, "souls": souls, "only": String(only), "rare": is_rare,
-			"special": String(special_id), "marked": marked, "source": String(source), "rare_kind": String(rare_kind()),
-			"trial_points_add": trial_points_add, "work_time_mult": work_time_mult,
-			"summoned": summoned, "value_mult": value_mult,
+			"blood": blood, "souls": souls, "only": String(only), "source": String(source),
+			"work_time_mult": work_time_mult, "summoned": summoned, "value_mult": value_mult,
 		}
 		if boss != &"":
 			j["boss"] = String(boss)
+		if attack > 0.0:
+			j["attack"] = attack
 		return j
 
 
@@ -65,13 +51,10 @@ var next_id: int = 1
 ## Krok postepu zycia (floor(life_time_s / progress_every_s)).
 var progress_step: int = 0
 var effects: EffectSystem
-## M7: poziomy Zsypu (ustawia ChuteSystem.set_levels) – udzialy, wycena.
+## Poziomy Zsypu (ustawia ChuteSystem.set_levels) – udzialy, wycena.
 var crowd_level: int = 0
-## M7: ofiary zwykle bez Naznaczonego od ostatniego (pity) i liczniki do metryk.
-var marked_since: int = 0
-var marked_total: int = 0
+## Wylosowane i przyzwane ofiary w zyciu (metryka).
 var rolled_total: int = 0
-var rare_total: Dictionary = {}
 
 
 func _init(effect_system: EffectSystem) -> void:
@@ -92,7 +75,6 @@ func tick(_ticks: int = 1) -> void:
 
 
 ## M8: ofiara przyzwana karta – Ciezar z karty, wyglad losowany (strumien victims), wycena × value_mult.
-## Naznaczenie jak zwykla (rzadki – bez rzutu).
 func summon_victim(weight_id: StringName, value_mult: float) -> VictimInst:
 	var looks: Array = DB.balance.get_value("victims.looks", [])
 	var look: Variant = Rng.pick_weighted(STREAM, looks, DB.balance.get_value("victims.look_weights", []))
@@ -101,9 +83,6 @@ func summon_victim(weight_id: StringName, value_mult: float) -> VictimInst:
 	v.value_mult = value_mult
 	revalue(v)
 	rolled_total += 1
-	if v.is_rare:
-		rare_total[String(v.rare_kind())] = int(rare_total.get(String(v.rare_kind()), 0)) + 1
-	roll_marked(v)
 	return v
 
 
@@ -120,59 +99,17 @@ func roll_victim(source: StringName = SOURCE_CHUTE) -> VictimInst:
 	var v := make_victim(StringName(str(def.get(&"id"))) if def != null else &"",
 		StringName(str(look)) if look != null else &"plain", source)
 	rolled_total += 1
-	if v.is_rare:
-		rare_total[String(v.rare_kind())] = int(rare_total.get(String(v.rare_kind()), 0)) + 1
-	roll_marked(v)
 	return v
 
 
-## Z3 (feedback 14.11.2026): skazaniec fali z wymuszonym Ciezarem (wave_lead_*) – wyglad i Naznaczenie jak zwykly
+## Z3 (feedback 14.11.2026): skazaniec fali z wymuszonym Ciezarem (wave_lead_*) – wyglad jak zwykly
 ## (strumien victims), bez summoned.
 func roll_victim_as(weight_id: StringName, source: StringName = SOURCE_CHUTE) -> VictimInst:
 	var looks: Array = DB.balance.get_value("victims.looks", [])
 	var look: Variant = Rng.pick_weighted(STREAM, looks, DB.balance.get_value("victims.look_weights", []))
 	var v := make_victim(weight_id, StringName(str(look)) if look != null else &"plain", source)
 	rolled_total += 1
-	if v.is_rare:
-		rare_total[String(v.rare_kind())] = int(rare_total.get(String(v.rare_kind()), 0)) + 1
-	roll_marked(v)
 	return v
-
-
-## Naznaczony (O6, L2): strumien marked, tylko zwykli (rzadcy – victims.marked_rare, ROBOCZE: nie); trafienie
-## zeruje pity, pudlo +1. Rzadki nie rzuca i nie rusza pity.
-func roll_marked(v: VictimInst) -> void:
-	if v.is_rare and not bool(DB.balance.get_value("victims.marked_rare", false)):
-		return
-	# M9: Wyschniete Zrodlo – bez rzutu (pity stoi).
-	if effects != null and effects.has_flag(&"marked_disabled"):
-		return
-	v.marked = Rng.roll(MARKED_STREAM, marked_chance())
-	if v.marked:
-		marked_since = 0
-		marked_total += 1
-	else:
-		marked_since += 1
-
-
-## Biezaca szansa Naznaczonego dla nastepnej zwyklej ofiary (0–1) – tooltip Zsypu MARKED n% (F9).
-func marked_chance() -> float:
-	var pts := float(DB.balance.get_value("victims.marked_base_pct", 0.0)) \
-		+ float(DB.balance.get_value("victims.marked_pity_pp", 0.0)) * marked_since
-	if effects != null:
-		pts += effects.stat(&"marked_pct_add")
-		if effects.has_flag(&"marked_disabled"):
-			return 0.0
-	# M9: Krag VI – Naznaczeni ×marked_mult (data/circles.json).
-	return clampf(pts / PCT * float(Run.circle_def().get("marked_mult", 1.0)), 0.0, 1.0)
-
-
-## Udzial rzadkich (0–1): baza victims.rare_pct_base + stat rare_pct_add.
-func rare_share() -> float:
-	var pct := float(DB.balance.get_value("victims.rare_pct_base", 0.0))
-	if effects != null:
-		pct += effects.stat(&"rare_pct_add")
-	return clampf(pct / PCT, 0.0, 1.0)
 
 
 ## Mnoznik wyceny Zsypu: value_mult poziomu Tlumu (O2 – warstwa).
@@ -180,50 +117,24 @@ func chute_value_mult() -> float:
 	return float(DB.chute_level(&"crowd", crowd_level).get("value_mult", 1.0))
 
 
-## Prawdopodobienstwo kazdego Ciezaru (id -> 0–1, suma 1) (mechaniki/05 §11):
-## rzadcy = rare_share() – Niewinny innocent_share_of_rare, Szczegolni po rowno reszta;
-## zwykli = weight_share / Σ zwyklych × (1 − rzadcy).
+## Prawdopodobienstwo kazdego Ciezaru (id -> 0–1, suma 1) = weight_share / Σ, potem staty victim_weight_mult_*.
 func share_table() -> Dictionary:
 	var out := {}
-	var commons: Array = []
-	var specials: Array = []
-	var innocents: Array = []
-	var common_sum := 0.0
+	var sum := 0.0
 	for d: Resource in DB.all(&"victims"):
-		var id := StringName(str(d.get(&"id")))
-		out[id] = 0.0
-		if not bool(d.get(&"is_rare")):
-			commons.append(d)
-			common_sum += float(d.get(&"weight_share"))
-		elif StringName(str(d.get(&"special_id"))) != &"":
-			specials.append(id)
-		else:
-			innocents.append(id)
-	var rare := rare_share() if not (specials.is_empty() and innocents.is_empty()) else 0.0
-	var inn_w := float(DB.balance.get_value("victims.innocent_share_of_rare", 0.0)) if not innocents.is_empty() else 0.0
-	var spec_w := (1.0 - float(DB.balance.get_value("victims.innocent_share_of_rare", 0.0))) \
-		if not specials.is_empty() else 0.0
-	var rare_w := inn_w + spec_w
-	if rare_w > 0.0:
-		for id2: StringName in innocents:
-			out[id2] = rare * inn_w / rare_w / innocents.size()
-		for id3: StringName in specials:
-			out[id3] = rare * spec_w / rare_w / specials.size()
-	else:
-		rare = 0.0
-	if common_sum <= 0.0:
+		var share := float(d.get(&"weight_share"))
+		out[StringName(str(d.get(&"id")))] = share
+		sum += share
+	if sum <= 0.0:
 		return out
-	var pool := {}
-	for d2: Resource in commons:
-		pool[StringName(str(d2.get(&"id")))] = float(d2.get(&"weight_share")) / common_sum
-	_weight_mults(pool)
-	for id4: StringName in pool:
-		out[id4] = float(pool[id4]) * (1.0 - rare)
+	for id: StringName in out:
+		out[id] = float(out[id]) / sum
+	_weight_mults(out)
 	return out
 
 
-## Z4 (feedback 14.11.2026): staty victim_weight_mult_<id> (hardened, contrite) mnoza udzial Ciezaru w puli
-## zwyklych, potem normalizacja do 1 (rzadcy bez zmian). Bez statu albo ×1 – pula bez zmian.
+## Z4 (feedback 14.11.2026): staty victim_weight_mult_<id> (hardened, contrite) mnoza udzial Ciezaru w puli,
+## potem normalizacja do 1. Bez statu albo ×1 – pula bez zmian.
 func _weight_mults(pool: Dictionary) -> void:
 	if effects == null:
 		return
@@ -258,10 +169,6 @@ func make_victim(weight_id: StringName, look: StringName, source: StringName = S
 	var def := DB.get_def(&"victims", weight_id)
 	if def != null:
 		v.only = StringName(str(def.get(&"only")))
-		v.is_rare = bool(def.get(&"is_rare"))
-		v.special_id = StringName(str(def.get(&"special_id")))
-		v.work_time_mult = float(def.get(&"work_time_mult"))
-		v.trial_points_add = int(def.get(&"trial_points_add"))
 	else:
 		push_error("VictimSystem: nieznany Ciezar '%s'" % weight_id)
 	revalue(v)

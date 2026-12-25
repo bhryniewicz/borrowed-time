@@ -546,10 +546,6 @@ def sfx_crystal_insert(r):
     return mix((decay(osc(0.4, 2600), 0.1), 0, 0.6), (decay(osc(0.4, 3900), 0.07), 0, 0.3), (hum, 0.05, 0.5))
 
 
-def sfx_hook_hang(r):
-    return mix((metal(0.5, 700, r, tau=0.2), 0), (creak(0.5, r, 140, 120), 0.1, 0.4))
-
-
 def sfx_choir_income(r):
     voices = [osc(1.0, hz(s, 220), wave_="saw", vib=0.006, vib_hz=5.0 + k * 0.3) for k, s in enumerate((0, 3, 7))]
     return env(formant(mix(*[(v, 0) for v in voices]), "o"), a=0.25, r=0.5)

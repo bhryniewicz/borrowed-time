@@ -165,23 +165,9 @@ def load_palette() -> tuple[np.ndarray, np.ndarray]:
 
 
 def victim_stats() -> dict:
-    px = _victim_pixels()
-    neu = np.concatenate([p[~is_red(p)] for p in px.values()])
-    red = np.concatenate([p[is_red(p)] for n, p in px.items() if n in RED_REF])
-    lab = cv._lab(neu)
-    bins = np.linspace(0, 100, 21)
-    idx = np.clip(np.digitize(lab[:, 0], bins) - 1, 0, 19)
-    ab = np.full((20, 2), np.nan, np.float32)
-    for k in range(20):
-        m = idx == k
-        if m.sum() > 30:
-            ab[k] = lab[m, 1:].mean(0)
-    known = np.nonzero(~np.isnan(ab[:, 0]))[0]
-    for k in range(20):
-        if np.isnan(ab[k, 0]):
-            ab[k] = ab[known[np.abs(known - k).argmin()]]
-    h, s, v = _hsv(red)
-    return {"L": np.sort(lab[:, 0]), "ab": ab, "bins": bins, "rh": np.sort(h), "rs": np.sort(s), "rv": np.sort(v)}
+    """Czerwienie dawnych ofiar (zamrożone kwantyle – pliki ludzi usunięte 25.12.2026)."""
+    st = json.loads((ROOT / "art/v3/victim_stats.json").read_text())
+    return {k: np.array(st[k], np.float32) for k in ("rh", "rs", "rv")}
 
 
 def _qmap(x: np.ndarray, ref_sorted: np.ndarray) -> np.ndarray:

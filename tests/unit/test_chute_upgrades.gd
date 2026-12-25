@@ -112,21 +112,11 @@ func test_only_counter_and_ring_forged() -> void:
 
 func test_shares_base() -> void:
 	var t := Run.victims.share_table()
-	assert_almost_eq(float(t[&"innocent"]) / Run.victims.rare_share(), float(_b("victims.innocent_share_of_rare")), 0.0001)
+	assert_eq(t.size(), DB.all(&"victims").size())
 	var sum := 0.0
 	for k: Variant in t:
 		sum += float(t[k])
 	assert_almost_eq(sum, 1.0, 0.000001, "suma udzialow = 1")
-
-
-func test_base_shares() -> void:
-	var t := Run.victims.share_table()
-	assert_almost_eq(float(t[&"innocent"]), 0.03, 0.0001)
-	# Szczegolni po rowno: 0.02 / liczba Szczegolnych (8 od 20.12 – Heretyk, Handlarz relikwii, Sukkub).
-	var specials: Array = DB.all(&"victims").filter(func(d: Resource) -> bool: return str(d.get(&"special_id")) != "")
-	assert_eq(specials.size(), 8)
-	for d: Resource in specials:
-		assert_almost_eq(float(t[StringName(str(d.get(&"id")))]), 0.02 / specials.size(), 0.0001)
 
 
 func test_override_level_field() -> void:

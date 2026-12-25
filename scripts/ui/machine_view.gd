@@ -336,14 +336,6 @@ static func odds_line(preview: Dictionary, machine: Dictionary) -> Control:
 		hl.tooltip_text = _tr("UI_HELPER_PTS_FMT").format({"pts": "%+d" % hpts, "name": SurvivorBits.class_name_text(cls)})
 		row.add_child(hl)
 		row.add_child(SurvivorBits.class_icon(cls, 1))
-	var vpts := int(preview.get("victim_pts", 0))  # M7: Szczególny w Próbie `−15` + znak zawodu (dane ofiary)
-	if fam == "trial" and vpts != 0:
-		var vl := UiBits.label("%+d" % vpts, &"LabelDark", Pal.SCAB)
-		vl.tooltip_text = _tr("UI_VICTIM_PTS_FMT").format({"pts": "%+d" % vpts})
-		row.add_child(vl)
-		var sicon := StringName("icon_special_%s" % str(preview.get("victim_special", "")))
-		if UiAssets.has(sicon):
-			row.add_child(UiBits.icon(sicon, 1))
 	if float(preview.get("series_bonus_pct", 0.0)) > 0.0:  # Kołowrót: ułamek z ResolveSystem → procent
 		row.add_child(UiBits.label("+%d%%" % roundi(float(preview["series_bonus_pct"]) * 100.0), &"LabelDark",
 			Pal.SCAB))

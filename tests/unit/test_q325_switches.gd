@@ -2,7 +2,6 @@ extends GutTest
 # Q-325 (P-103, zlecenie Analityka 20.11.2026): przelaczniki do pomiaru, domyslnie gra bez zmian.
 # (a) utrzymanie Spowiednika w Duszach: --override-def=helpers/confessor.upkeep_currency=souls
 #     + upkeep_amount=helpers.confessor_upkeep_souls; brak Dusz = UNPAID jak Kat bez Krwi.
-# (b) Lata Naznaczonego w Chorze – usuniete razem z Chorem 21.12.2026.
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
@@ -30,7 +29,7 @@ func _b(path: String) -> Variant:
 
 func _start() -> void:
 	GameAPI.start_life({"seed": 325})
-	rec = Recorder.new(["helper_upkeep", "marked_resolved"])
+	rec = Recorder.new(["helper_upkeep"])
 
 
 ## Spowiednik bez pracy (nieprzypisany) – sam pomiar utrzymania.

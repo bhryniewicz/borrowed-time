@@ -17,7 +17,6 @@ func after_each() -> void:
 func test_valuation_from_def() -> void:
 	var expected := {
 		&"contrite": [0, 20], &"light": [5, 15], &"medium": [10, 10], &"heavy": [15, 5], &"hardened": [20, 0],
-		&"innocent": [60, 60],
 	}
 	for w: StringName in expected:
 		var v := Run.victims.make_victim(w, &"plain")
@@ -28,7 +27,6 @@ func test_only_currency_flags() -> void:
 	assert_eq(Run.victims.make_victim(&"contrite", &"plain").only, &"souls")
 	assert_eq(Run.victims.make_victim(&"hardened", &"plain").only, &"blood")
 	assert_eq(Run.victims.make_victim(&"medium", &"plain").only, &"")
-	assert_true(Run.victims.make_victim(&"innocent", &"plain").is_rare)
 
 
 func test_round_to_5() -> void:

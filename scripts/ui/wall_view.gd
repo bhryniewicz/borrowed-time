@@ -6,7 +6,7 @@
 # nad Zsypem jedyne światło (`cellar_chute_light`, mieszanie addytywne – placeholder do ilustracji v3). Rynny nie ma
 # (Z07, D204) – bez nóg w Zsypie i `CHUTE FULL`; timer fali i licznik `−N` rysuje J4WaveBadge nad Zsypem
 # (`chute_center_global`).
-# M7: klik Zsypu → ChuteTip (fala, Tłum, Sito, RARE, MARKED). Z08 (D220): puste mocowania bez cen `RING n` –
+# M7: klik Zsypu → ChuteTip (fala, Tłum). Z08 (D220): puste mocowania bez cen `RING n` –
 # kucie pierścieni tylko w Ladzie; `ring_forged {index}` → nowy pierścień wbija się w ścianę z iskrami (RingForgeFx).
 # M8: kolejka przyzwań z kart (`chute.summons`) – plakietka `SUMMONED · HARDENED ×n` (krawędź `alarm`) pod paskiem
 # fali; przyzwana ofiara (`summoned`) ma plakietkę wartości z krawędzią `alarm` (Damned).

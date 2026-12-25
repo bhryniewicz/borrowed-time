@@ -8,6 +8,9 @@
 # n progow albo n linii tego samego zaklecia w jednym kreceniu = jedno rzucenie n razy mocniejsze (na czas: dluzsze
 # o n; natychmiastowe: n razy). Zaklecia to dane battle_reels.spells{id: {effect}} wykonywane przez EffectSystem
 # (zrodlo spell:<id>); wzmacniaja Maszyny, nie zastepuja ich. Koniec trybu battle zdejmuje trwajace zaklecia.
+# Stawka (battle_reels.stakes, tylko collect i platnosc waluta; akcja battle_set_stake {level}, darmowa): cost_mult ×
+# koszt, gain_mult × symbole wpadajace do komor (ulamki zostaja w komorze), overload = komora, ktora w tym kreceniu
+# przekroczy prog, rzuca o battle_reels.overload_count razy mocniej.
 # Ladunki (charges, both): komplet przy wejsciu w tryb battle, potem +1 co charge_every_s (stoi w pauzie).
 # W trybie battle pull_lever i moc klasy sa wylaczone (battle_mode). Zdarzenia: battle_reels_spun, spell_cast.
 class_name BattleReelSystem
@@ -16,6 +19,7 @@ extends RefCounted
 const STREAM: StringName = &"battle_reels"
 const KIND: StringName = &"battle"
 const ACTION_PULL: StringName = &"battle_pull"
+const ACTION_STAKE: StringName = &"battle_set_stake"
 const WHY_BATTLE_MODE: StringName = &"battle_mode"
 const WHY_NO_CHARGE: StringName = &"no_charge"
 const MODE_COLLECT := "collect"
@@ -32,11 +36,15 @@ const FROM_LINE := "line"
 const CURRENCIES: Array[String] = ["blood", "souls", "scrap"]
 const SOURCE_PULL: StringName = &"battle_pull"
 const SOURCE_PREFIX := "spell:"
+## Stawka, gdy stawki nie dzialaja (linie, ladunki).
+const FLAT_STAKE := {"cost_mult": 1, "gain_mult": 1, "overload": false}
 
+## Poziom stawki (od 1; pozycja w battle_reels.stakes + 1).
+var stake: int = 1
 var charges: int = 0
 ## Do nastepnego ladunku (0 = komplet).
 var charge_left_ticks: int = 0
-## Komory: id zaklecia -> zebrane symbole (tryb collect; brak klucza = 0).
+## Komory: id zaklecia -> zebrane symbole, moze byc ulamek (tryb collect; brak klucza = 0).
 var meters: Dictionary = {}
 ## Ostatnie krecenie: siatka (id symboli wierszami), linie (indeksy reels.lines), zaklecia [{id, count, lines}]
 ## i symbole dolozone do komor {id zaklecia: ile}.
@@ -87,14 +95,33 @@ static func charges_max() -> int:
 	return 0 if _pay() == PAY_CURRENCY else int(_cfg("charges_max", 0))
 
 
-## Koszt krecenia {waluta: ile}; {} przy samych ladunkach.
-static func cost() -> Dictionary:
+## Stawki dzialaja (komory i platnosc waluta).
+static func has_stakes() -> bool:
+	return collects() and _pay() != PAY_CHARGES
+
+
+static func stake_def(level: int) -> Dictionary:
+	var list: Array = _cfg("stakes", [])
+	return list[clampi(level, 1, list.size()) - 1] if has_stakes() and not list.is_empty() else FLAT_STAKE
+
+
+## Koszt krecenia na danym poziomie stawki {waluta: ile}; {} przy samych ladunkach.
+static func cost(level: int) -> Dictionary:
 	var out := {}
 	if _pay() != PAY_CHARGES:
 		var c: Dictionary = _cfg("cost", {})
 		for k: String in c:
-			out[k] = int(c[k])
+			out[k] = roundi(int(c[k]) * float(stake_def(level)["cost_mult"]))
 	return out
+
+
+static func stakes_json() -> Array:
+	if not has_stakes():
+		return []
+	return range(1, (_cfg("stakes", []) as Array).size() + 1).map(func(level: int) -> Dictionary:
+		var d := stake_def(level)
+		return {"level": level, "cost": cost(level), "gain_mult": float(d["gain_mult"]),
+			"overload": bool(d["overload"])})
 
 
 static func charge_need(id: String) -> int:
@@ -115,7 +142,7 @@ func meters_json() -> Array:
 	if not collects():
 		return []
 	return meter_ids().map(func(id: String) -> Dictionary:
-		return {"id": id, "have": int(meters.get(id, 0)), "need": charge_need(id)})
+		return {"id": id, "have": _whole(meters.get(id, 0)), "need": charge_need(id)})
 
 
 ## Symbole, ktore moga wypasc (waga > 0), w kolejnosci z danych.
@@ -162,8 +189,13 @@ func actions() -> Array[Dictionary]:
 		why = PhaseSystem.WHY_WRONG_PHASE
 	else:
 		why = _pay_block()
-	out.append({"id": ACTION_PULL, "kind": KIND, "params": {}, "cost": cost(), "enabled": why == &"",
+	out.append({"id": ACTION_PULL, "kind": KIND, "params": {}, "cost": cost(stake), "enabled": why == &"",
 		"why_disabled": why, "label_key": "ACTION_BATTLE_PULL"})
+	for s: Dictionary in stakes_json():
+		var chosen: StringName = GameAPI.WHY_CHOSEN if int(s["level"]) == stake else &""
+		var block := PhaseSystem.WHY_WRONG_PHASE if not active() else chosen
+		out.append({"id": ACTION_STAKE, "kind": KIND, "params": {"level": s["level"]}, "cost": {},
+			"enabled": block == &"", "why_disabled": block, "label_key": "ACTION_BATTLE_SET_STAKE", "preview": s})
 	return out
 
 
@@ -176,7 +208,8 @@ func to_json() -> Dictionary:
 		if left > 0.0:
 			running.append({"id": id, "left_s": left})
 	return {
-		"enabled": true, "mode": str(_cfg("mode", MODE_COLLECT)), "pay": _pay(), "cost": cost(),
+		"enabled": true, "mode": str(_cfg("mode", MODE_COLLECT)), "pay": _pay(), "cost": cost(stake),
+		"stake": stake, "stakes": stakes_json(),
 		"meters": meters_json(), "grid": grid.duplicate(), "charges": charges, "charges_max": charges_max(),
 		"next_charge_s": DB.balance.ticks_to_s(charge_left_ticks), "symbols": symbol_ids(), "spins": spins,
 		"last": _last_json(), "active": running, "spell_pause_s": _pauses_json(),
@@ -204,9 +237,19 @@ func enter_floor() -> void:
 	meters = {}
 
 
+## Akcje battle_pull i battle_set_stake (GameAPI.decide sprawdzil enabled).
+func decide(id: StringName, params: Dictionary) -> Dictionary:
+	if id == ACTION_PULL:
+		return pull()
+	var prev := stake
+	stake = int(params["level"])
+	EventBus.emit(&"battle_stake_changed", {"level": stake, "prev": prev, "cost": cost(stake)})
+	return {"level": stake}
+
+
 ## Akcja battle_pull (GameAPI.decide sprawdzil zaplate i tryb).
 func pull() -> Dictionary:
-	var price := cost()
+	var price := cost(stake)
 	for k: String in price:
 		Run.spend(StringName(k), int(price[k]), SOURCE_PULL)
 	if charges_max() > 0:
@@ -229,28 +272,33 @@ func pull() -> Dictionary:
 		last_lines.append_array(s["lines"])
 	last_lines.sort()
 	var payload := {"grid": grid.duplicate(), "charges": charges, "mode": str(_cfg("mode", MODE_COLLECT)),
-		"pay": _pay(), "cost": price, "meters": meters_json()}.merged(_last_json())
+		"stake": stake, "pay": _pay(), "cost": price, "meters": meters_json()}.merged(_last_json())
 	EventBus.emit(&"battle_reels_spun", payload)
 	for s: Dictionary in last_spells:
-		_cast(str(s["id"]), int(s["count"]))
+		_cast(str(s["id"]), int(s["count"]), bool(s.get("overload", false)))
 	return payload
 
 
-## Tryb collect: siatka do komor, pelne komory oddaja prog -> zaklecia [{id, count (ile progow), lines []}].
+## Tryb collect: siatka × gain_mult stawki do komor, pelne komory oddaja prog -> zaklecia
+## [{id, count (ile progow + przeladowanie), lines [], overload}].
 func _collect() -> Array:
 	var out: Array = []
+	var bet := stake_def(stake)
+	var extra := int(_cfg("overload_count", 0)) if bool(bet["overload"]) else 0
 	for id in meter_ids():
-		last_gained[id] = grid.filter(func(sym: String) -> bool: return _spell_of(sym) == id).size()
-		var have := int(meters.get(id, 0)) + int(last_gained[id])
+		var hits := grid.filter(func(sym: String) -> bool: return _spell_of(sym) == id).size()
+		var have := float(meters.get(id, 0)) + hits * float(bet["gain_mult"])
+		last_gained[id] = _whole(have) - _whole(meters.get(id, 0))
 		var need := charge_need(id)
-		meters[id] = have % need
-		if have >= need:
-			out.append({"id": id, "count": floori(have / float(need)), "lines": []})
+		var fills := floori(have / need + ResolveSystem.EPS)
+		meters[id] = maxf(0.0, have - fills * need)
+		if fills > 0:
+			out.append({"id": id, "count": fills + extra, "lines": [], "overload": extra > 0})
 	return out
 
 
 ## applied false = zaklecie nie mialo na czym dzialac (np. Piorun bez pracujacej Maszyny).
-func _cast(id: String, count: int) -> void:
+func _cast(id: String, count: int, overload: bool = false) -> void:
 	var effect := EffectSystem.resolve_numbers((_cfg("spells", {}) as Dictionary)[id]["effect"])
 	var applied := false
 	if effect.has("duration_s"):
@@ -261,7 +309,8 @@ func _cast(id: String, count: int) -> void:
 			if i > 0:
 				Run.phase.refill()  # Maszyny biora nastepnych, zanim zaklecie uderzy drugi raz
 			applied = Run.effects.apply_effect(effect, _source(id)) or applied
-	EventBus.emit(&"spell_cast", {"id": id, "count": count, "applied": applied, "duration_s": spell_left_s(id),
+	EventBus.emit(&"spell_cast", {"id": id, "count": count, "overload": overload, "applied": applied,
+		"duration_s": spell_left_s(id),
 		"source": FROM_METER if collects() else FROM_LINE, "depth": Run.phase.depth, "wave": Run.phase.wave_idx + 1})
 
 
@@ -269,6 +318,11 @@ func _cast(id: String, count: int) -> void:
 
 static func _cfg(key: String, default: Variant) -> Variant:
 	return DB.balance.get_value("battle_reels.%s" % key, default)
+
+
+## Pelne symbole w komorze (ulamek z gain_mult czeka na nastepne krecenie).
+static func _whole(v: float) -> int:
+	return floori(v + ResolveSystem.EPS)
 
 
 static func _pay() -> String:
@@ -279,7 +333,7 @@ static func _pay() -> String:
 func _pay_block() -> StringName:
 	if _pay() != PAY_CURRENCY and charges <= 0:
 		return WHY_NO_CHARGE
-	var price := cost()
+	var price := cost(stake)
 	for k: String in price:
 		if Run.currency_value(StringName(k)) < int(price[k]):
 			return CounterSystem.WHY_NO_CURRENCY
@@ -341,6 +395,12 @@ static func validate() -> Array[String]:
 			out.append("balance.json battle_reels.cost: '%s' – znana waluta i kwota >= 0" % k)
 	if int(_cfg("charges_max", 0)) < 1 or float(_cfg("charge_every_s", 0.0)) <= 0.0:
 		out.append("balance.json battle_reels: charges_max >= 1 i charge_every_s > 0")
+	var stakes: Array = _cfg("stakes", [])
+	if stakes.is_empty() or int(_cfg("overload_count", 0)) < 0:
+		out.append("balance.json battle_reels: stakes – co najmniej jeden poziom, overload_count >= 0")
+	for d: Dictionary in stakes:
+		if float(d.get("cost_mult", 0.0)) <= 0.0 or float(d.get("gain_mult", 0.0)) <= 0.0 or not d.has("overload"):
+			out.append("balance.json battle_reels.stakes: cost_mult > 0, gain_mult > 0 i overload")
 	var total := 0.0
 	for s: Dictionary in _cfg("symbols", []):
 		total += float(s.get("weight", 0.0))

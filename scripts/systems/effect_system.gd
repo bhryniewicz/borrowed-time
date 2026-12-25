@@ -33,7 +33,8 @@ const M9_TYPES: Array[StringName] = [&"periodic", &"once_per_life"]
 ## Typy M10 – _apply_m10.
 const M10_TYPES: Array[StringName] = [&"cycle_double"]
 ## Typy zaklec automatu bitewnego (24.12.2026) – _apply_battle.
-const BATTLE_TYPES: Array[StringName] = [&"machines_finish_cycle", &"machines_boost_timed", &"mark_timed"]
+const BATTLE_TYPES: Array[StringName] = [&"machines_finish_cycle", &"machines_boost_timed", &"mark_timed",
+	&"machines_repair_all"]
 ## Pola efektu, ktore moga byc sciezka balance.json (resolve_numbers).
 const NUMERIC_KEYS: Array[String] = ["value", "duration_s", "n", "charges", "delay_s", "value_mult", "min_tier",
 	"count", "every_s", "uses", "mult"]
@@ -502,6 +503,8 @@ func _apply_battle(type: StringName, effect: Dictionary, source: StringName) -> 
 			return not Run.machines.instances.is_empty()
 		&"mark_timed":
 			return Run.phase.mark_target(value, dur, source)
+		&"machines_repair_all":
+			return Run.phase.health.repair_all()
 	return false
 
 

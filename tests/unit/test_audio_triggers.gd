@@ -45,8 +45,7 @@ func test_every_sound_file_exists() -> void:
 
 func test_resolve_mapping() -> void:
 	assert_eq(AudioHub.resolve(&"machine_cycle_started", {"def": "sand_cage"}), ["machine_sand_cage_work"])
-	assert_eq(AudioHub.resolve(&"victim_arrived", {"rare": false, "marked": true}), ["victim_marked"])
-	assert_eq(AudioHub.resolve(&"victim_arrived", {"rare": false, "marked": false}), ["victim_fall"])
+	assert_eq(AudioHub.resolve(&"victim_arrived", {"id": 1}), ["victim_fall"], "kazde spadanie slychac")
 	assert_eq(AudioHub.resolve(&"currency_changed", {"currency": "blood", "source": "machine"}), ["loot_blood"])
 	assert_eq(AudioHub.resolve(&"currency_changed", {"currency": "blood", "source": "build"}), [])
 	assert_eq(AudioHub.resolve(&"machine_cycle_finished", {"def": "acid_vat"}), ["machine_acid_vat_hit"])

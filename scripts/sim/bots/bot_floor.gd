@@ -32,6 +32,8 @@ var _phase_key: String = ""
 ## Towary na czas kupione w tej fazie („towar/Maszyna”).
 var _timed_here: Array[String] = []
 var _phase_started: float = 0.0
+## Najdluzsza fala albo horda w tym biegu (s).
+var _longest_wave_s: float = 0.0
 
 
 func load_profile(profile: String) -> bool:
@@ -197,7 +199,7 @@ func _lever() -> bool:
 ## Waluty akcji zostawiaja `reserve` Krwi na walke.
 func _affordable(a: Dictionary, reserve: int) -> bool:
 	var cost: Dictionary = a["cost"]
-	return not cost.has("blood") or Run.blood - int(cost["blood"]) >= reserve
+	return not cost.has("blood") or int(state()["blood"]) - int(cost["blood"]) >= reserve
 
 
 ## Akcja za czas miesci sie w udziale zegara pietra (clock_share) i zostawia czas na reszte fal.
@@ -207,7 +209,12 @@ func _clock_ok(a: Dictionary, bucket: String) -> bool:
 		return true
 	var share := float(params["clock_share"][bucket]) * float(_phase()["floor_time_s"])
 	return float(_clock_spent.get(bucket, 0.0)) + cost <= share \
-		and Hourglass.sand_s() - cost >= _waves_left() * float(params["reserve_per_wave_s"])
+		and float(state()["sand_ticks"]) * DB.balance.tick_seconds - cost >= _waves_left() * _wave_reserve_s()
+
+
+## Czas, ktory gracz zostawia na jedna fale: z profilu, a po pierwszych falach – najdluzsza dotad × wave_margin.
+func _wave_reserve_s() -> float:
+	return maxf(float(params["reserve_per_wave_s"]), _longest_wave_s * float(params["wave_margin"]))
 
 
 ## Wpisy planu do konca pobytu na pietrze (przy descend first – do najblizszej hordy).
@@ -271,6 +278,8 @@ func _track() -> void:
 	var key := "%s/%s/%s" % [p["depth"], p["wave"], p["phase"]]
 	if key == _phase_key:
 		return
+	if _phase_key.ends_with("/wave") or _phase_key.ends_with("/" + BATTLE_PHASE):
+		_longest_wave_s = maxf(_longest_wave_s, _now() - _phase_started)
 	if _phase_key.ends_with("/" + BREAK_PHASE):
 		breaks.back()["length_s"] = _now() - _phase_started
 	_phase_key = key

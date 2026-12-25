@@ -17,7 +17,8 @@ const FORMAT_VERSION := 1
 const RUN_PATH := "user://run.json"
 ## 2 (22.12.2026): bez drzewka Maszyny – starsze zycie w toku odrzucane (run_dict_problem "version").
 ## 4 (22.12.2026): bez Kopert, kart, Reki, Paktow do wyboru i samouczka.
-const RUN_FORMAT_VERSION := 4
+## 5 (25.12.2026): bez rzadkich ofiar i Naznaczonych; stawki automatu bitewnego, zycie Maszyn.
+const RUN_FORMAT_VERSION := 5
 
 ## false = save_meta() nic nie zapisuje (--sim, testy).
 var enabled: bool = true

@@ -1,6 +1,6 @@
 extends GutTest
 # Reguly szczegolne M5 (§12): Sloj Krwi (3 wyniki, odbicie −0:15 z progiem), Cewka Losu (role), Klatka Wstydu (piasek
-# −20% przez 10 s, odswiezanie), Komora Oddechu (Ocalony), Grzech (Zelazna Panna / Pycha, Obroza / Lenistwo),
+# −20% przez 10 s, odswiezanie), Komora Oddechu (Ocalony),
 # slot krysztalu tylko tier II+, Kwarc w Zelaznej Pannie. Liczby z danych.
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -129,7 +129,7 @@ func test_coil_preview_role() -> void:
 	Run.machines.place_victim(m, _v())
 	assert_almost_eq(float(Run.resolve.preview(m, _v())["p_survive"]), 1.0, 0.0001)
 	Run.machines.place_victim(m, _v())
-	assert_almost_eq(float(Run.resolve.preview(m, _v())["p_survive"]), Run.resolve.trial_chance(m, null), 0.0001)
+	assert_almost_eq(float(Run.resolve.preview(m, _v())["p_survive"]), Run.resolve.trial_chance(m), 0.0001)
 
 
 func test_cage_slow_10s_refresh() -> void:
@@ -149,16 +149,14 @@ func test_cage_slow_10s_refresh() -> void:
 	assert_almost_eq(Run.effects.stat(&"sand_rate_mult"), base, 0.0001, "po 10 s wraca")
 
 
-## Z09 (D218): Zelazna Panna i Krzeslo Igiel – stala premia +7% do sumy premii (srednia dawnego SIN MATCH), dla
-## kazdej ofiary; bez pola sin_match.
+## Zelazna Panna i Krzeslo Igiel – stala premia +7% do sumy premii, dla kazdej ofiary.
 func test_iron_maiden_flat_bonus() -> void:
 	for id: StringName in [&"iron_maiden", &"needle_chair"]:
 		var m := Run.machines.build(id, true)
 		var def := DB.machine(id) as MachineDef
-		assert_almost_eq(def.loot_bonus_pct, 0.5 / 7.0, 0.005, "%s: 0,5 × 1/7" % id)
+		assert_almost_eq(def.loot_bonus_pct, 0.5 / 7.0, 0.005, String(id))
 		var v := _v(&"heavy")
 		var pv := Run.resolve.preview(m, v)
-		assert_false(pv.has("sin_match"))
 		var cur := "blood" if def.family == &"verdict" else "souls"
 		var base := v.blood if cur == "blood" else v.souls
 		var mult := Run.effects.stat(&"blood_mult_verdict") if cur == "blood" else Run.effects.stat(&"souls_mult_penance")

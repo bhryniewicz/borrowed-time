@@ -280,21 +280,6 @@
       "pitch_var": 0.05,
       "status": "placeholder"
     },
-    "victim_rare_fall": {
-      "file": "res://assets/sfx/victim_rare_fall.wav",
-      "bus": "SFX",
-      "volume_db": -5,
-      "pitch_var": 0.05,
-      "status": "placeholder"
-    },
-    "victim_marked": {
-      "file": "res://assets/sfx/v2/victim_marked.wav",
-      "bus": "SFX",
-      "volume_db": -5,
-      "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
-    },
     "loot_blood": {
       "file": "res://assets/sfx/v3/loot_blood.wav",
       "bus": "SFX",
@@ -1382,27 +1367,7 @@
       }
     ],
     "machine_backfired": "backfire",
-    "victim_arrived": [
-      {
-        "sound": "victim_marked",
-        "where": {
-          "marked": true
-        }
-      },
-      {
-        "sound": "victim_rare_fall",
-        "where": {
-          "rare": true
-        }
-      },
-      {
-        "sound": "victim_fall",
-        "where": {
-          "rare": false,
-          "marked": false
-        }
-      }
-    ],
+    "victim_arrived": "victim_fall",
     "currency_changed": [
       {
         "sound": "loot_blood",

@@ -6,7 +6,7 @@ Oryginały klepsydr: art/v3/src/klepsydry_archiwum/ (z nich brane są tła ikon 
   --symbol   symbol automatu (reel_sym_hourglass) + źródło dla art/anim_v3/reels_symbole.py + ikona wygranej 40×40
   --male     mały zegarek przy kosztach czasu (ui_hourglass_small)
   --perki    icon_perk_* (komórka 3 px) i perk_pick_icon_* (1 px): slow_grains, turned_glass
-  --tusz     ilustracje tuszem: icon_marked, chip_slow_sand, icon_shackle_heavy_sand, icon_shackle_short_fuse
+  --tusz     ilustracje tuszem: chip_slow_sand, icon_shackle_heavy_sand, icon_shackle_short_fuse
   --teczka   pieczęć i odcisk Chciwości (level_case_seal_4, level_case_mark_4; rysunek w gen_level_cases.py)
   --out=<katalog>  tylko podgląd: płasko do katalogu (z --symbol także warianty a–c)
 Użycie (z katalogu repo): python3 art/v3/gen_watches.py --symbol … ; potem godot --headless --import"""
@@ -356,7 +356,6 @@ def shackle(name: str, **kw) -> None:
 
 
 def ink() -> None:
-    save(ink_watch(128, 63, 76, 42, rim="blood", hot=(0, 120), crack=True), "assets/sprites/v3/cellar/icon_marked.png")
     src = Image.open(OLD / "chip_slow_sand.png").convert("RGBA")
     d = ImageDraw.Draw(src)
     d.rectangle([19, 14, 108, 113], fill=rgb("void") + (255,))

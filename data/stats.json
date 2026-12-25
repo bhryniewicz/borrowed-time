@@ -466,24 +466,6 @@
       "note": "D8c · M4 · Cichy Piasek (karta M8: 2 × −2%) – tempo × (1 − quiet_sand_pct), własny limit −4%,"
     },
     {
-      "id": "rare_pct_add",
-      "default": 0,
-      "min": -5,
-      "max": 15,
-      "kind": "add",
-      "owner": "victim",
-      "note": "O2, O5 · M7 · punkty procentowe udziału rzadkich ponad victims.rare_pct_base / poziom Sita (karty, perki – M8+) · ROBOCZE"
-    },
-    {
-      "id": "marked_pct_add",
-      "default": 0,
-      "min": -6,
-      "max": 10,
-      "kind": "add",
-      "owner": "victim",
-      "note": "O6, L2 · M7 · punkty procentowe szansy Naznaczonego ponad victims.marked_base_pct + pity (Krąg VI, Wyschnięte Źródło – M9) · ROBOCZE"
-    },
-    {
       "id": "price_mult_all",
       "default": 1.0,
       "min": 0.5,
@@ -544,7 +526,7 @@
       "max": 1,
       "kind": "flag",
       "owner": "resolve",
-      "note": "M9 · Ostatnie Kajdany Zamknięta Rzeźnia (flag_set): Wyroki dają 0 Krwi i 0 lat (Naznaczony w Wyroku też 0); Próba-śmierć bez zmian (mechaniki/11 §3) · ROBOCZE"
+      "note": "M9 · Ostatnie Kajdany Zamknięta Rzeźnia (flag_set): Wyroki dają 0 Krwi; Próba-śmierć bez zmian (mechaniki/11 §3) · ROBOCZE"
     },
     {
       "id": "helpers_disabled",
@@ -554,15 +536,6 @@
       "kind": "flag",
       "owner": "helper",
       "note": "M9 · NIEUŻYWANA w danych od Q-184 (Bunt = utrzymanie ×2, P-059 A) – zostaje jako dźwignia efektu flag_set: pomocnicy stoją WAITING (reason mutiny), utrzymanie niepobierane, DISMISS możliwe (test test_shackles::test_helpers_disabled_flag_still_works) · ROBOCZE"
-    },
-    {
-      "id": "marked_disabled",
-      "default": 0,
-      "min": 0,
-      "max": 1,
-      "kind": "flag",
-      "owner": "victim",
-      "note": "M9 · Ostatnie Kajdany Wyschnięte Źródło (flag_set): Naznaczeni przestają się pojawiać (bez rzutu, pity stoi) · ROBOCZE"
     },
     {
       "id": "wave_lead_hardened",

@@ -20,6 +20,8 @@ extends RefCounted
 const IDLE: StringName = &"idle"
 const OCCUPIED: StringName = &"occupied"
 const ACTIVE: StringName = &"active"
+## Petla pietra: zycie 0 – nie pracuje i nie przyjmuje do naprawy (MachineHealth).
+const BROKEN: StringName = &"broken"
 ## Stan usuniety 19.12.2026 – tylko mapowanie starych zapisow (after_load).
 const LEGACY_COOLDOWN: StringName = &"cooldown"
 const PLACED_BY_PLAYER: StringName = &"player"
@@ -73,6 +75,9 @@ class MachineInst:
 	var doomed: bool = false
 	## Z13: waluty zaplacone przy budowie {blood, souls} (zwrot salvage_currency_pct przy rozbiorce).
 	var paid: Dictionary = {}
+	## Zycie (MachineHealth; hp_max 0 = Maszyna bez zycia, poza petla pietra).
+	var hp: float = 0.0
+	var hp_max: int = 0
 
 	## Wszystkie wlozone krysztaly w kolejnosci gniazd.
 	func crystals() -> Array[StringName]:
@@ -286,6 +291,7 @@ func build(def_id: StringName, free_build: bool = false) -> MachineInst:
 	m.built_tick = Run.life_time_ticks
 	m.series_size = def.series_size
 	m.paid = {"blood": int(cost.get("blood", 0)), "souls": int(cost.get("souls", 0))}
+	MachineHealth.setup(m)
 	floor_sys.occupy(place, m.id)
 	instances.append(m)
 	Run.slots_used += def.slot_size
@@ -300,13 +306,13 @@ func build(def_id: StringName, free_build: bool = false) -> MachineInst:
 	return m
 
 
-## Petla pietra: ostatniej Maszyny nie da sie rozebrac (last_machine) – bez niej fala nigdy by sie nie skonczyla.
+## Petla pietra: ostatniej dzialajacej Maszyny nie da sie rozebrac (last_machine) – bez niej nastepna fala to przegrana.
 ## {ok, why}: istnieje i nie pracuje (ROBOCZE: bez rozbiorki w occupied/active – mechaniki/03 §2.8).
 func can_dismantle(inst_id: int) -> Dictionary:
 	var m := get_inst(inst_id)
 	if m == null:
 		return {"ok": false, "why": &"no_machine"}
-	if PhaseSystem.on() and instances.size() <= 1:
+	if PhaseSystem.on() and (instances.size() <= 1 or MachineHealth.working() == [m]):
 		return {"ok": false, "why": WHY_LAST_MACHINE}
 	if m.state == ACTIVE or m.state == OCCUPIED:
 		return {"ok": false, "why": &"busy"}
@@ -527,10 +533,10 @@ func _start_cycle(m: MachineInst) -> void:
 func to_json() -> Array:
 	var out: Array = []
 	for m in instances:
-		var d := m.to_json()
+		var d := m.to_json().merged(MachineHealth.json(m))
 		var def := DB.machine(m.def_id) as MachineDef
 		if def != null and def.family == &"trial":
-			d["p_survive"] = resolver.trial_chance(m, null)
+			d["p_survive"] = resolver.trial_chance(m)
 			if def.special_rule == ResolveSystem.RULE_JAR:
 				d["p_backfire"] = resolver.jar_backfire_p(d["p_survive"])
 				d["p_die"] = ResolveSystem.die_p(d["p_survive"], d["p_backfire"])
@@ -595,6 +601,24 @@ func _to_idle(m: MachineInst) -> void:
 		m.placed_by = PLACED_BY_CRYSTAL
 		_start_cycle(m)
 		return
+	_set_state(m, IDLE)
+
+
+## Maszyna psuje sie w pracy: cykl przepada, stan broken. Zwraca nierozliczone stwory z jej srodka.
+func break_down(m: MachineInst) -> Array:
+	var out: Array = [] if m.repeating else m.victims.duplicate()  # drugi cykl Onyksu – ofiary juz rozliczone
+	m.victims.clear()
+	m.repeat_victims = []
+	m.repeating = false
+	m.work_total_ticks = 0
+	m.work_left_ticks = 0
+	m.series_wait_left_ticks = 0
+	_set_state(m, BROKEN)
+	return out
+
+
+## Naprawiona Maszyna wraca do pracy.
+func restore(m: MachineInst) -> void:
 	_set_state(m, IDLE)
 
 

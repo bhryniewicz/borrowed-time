@@ -75,6 +75,10 @@ func tick(_ticks: int = 1) -> void:
 	if Run.is_alive and ((Run.chute != null and Run.chute.cleared) or (PhaseSystem.on() and Run.phase.won)):
 		GameAPI.end_life(LevelSystem.REASON_CLOSED)
 		return
+	# 25.12.2026: petla pietra – zepsute wszystkie Maszyny w fali albo hordzie.
+	if Run.is_alive and PhaseSystem.on() and Run.phase.health.all_destroyed():
+		GameAPI.end_life(MachineHealth.REASON_DESTROYED)
+		return
 	if not Run.is_alive or not Hourglass.is_out():
 		return
 	var ys := Run.years_sys

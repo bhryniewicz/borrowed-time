@@ -38,6 +38,12 @@ var phase_sand_reserve_s: float = 300.0  # ROBOCZE
 ## Automat bitewny: bot kreci, gdy po zaplacie zostanie mu tyle kazdej waluty z kosztu; krecenia na krok (1 s gry).
 var battle_reserve: int = 40  # ROBOCZE
 var battle_pulls_per_step: int = 1  # ROBOCZE
+## Stawka automatu bitewnego: 0 = najwyzsza, po ktorej zaplaceniu zostaje battle_stake_spins takich kreceni;
+## 1–3 = zawsze ta.
+var battle_stake: int = 0
+var battle_stake_spins: int = 2  # ROBOCZE
+## Naprawia Maszyne (od najbardziej uszkodzonej), gdy jej zycie spadnie do tej czesci pelnego.
+var repair_below: float = 0.7  # ROBOCZE
 var _cache_key: Array = []
 var _cache_actions: Array[Dictionary] = []
 var _cache_state: Dictionary = {}
@@ -129,12 +135,14 @@ func years_step() -> void:
 		decide(picks[0])
 
 
-## Petla pietra: kreci automatem bitewnym (battle_reserve), bierze losowy perk po hordzie,
-## domyka oferte zejscia (schodzi z szansa descend_chance; gdy nie da sie zostac – zawsze), od razu
-## wlacza horde i fale. Poza petla nic nie robi (rng stoi).
+## Petla pietra: naprawia Maszyny, ustawia stawke i kreci automatem bitewnym (battle_reserve), bierze
+## losowy perk po hordzie, domyka oferte zejscia (schodzi z szansa descend_chance; gdy nie da sie zostac – zawsze),
+## od razu wlacza horde i fale. Poza petla nic nie robi (rng stoi).
 func phase_step() -> void:
 	if not Run.is_alive or not PhaseSystem.on():
 		return
+	_repair_step()
+	_stake_step()
 	for i in battle_pulls_per_step:
 		for a in legal_of(BattleReelSystem.ACTION_PULL):
 			decide(a)
@@ -149,6 +157,29 @@ func phase_step() -> void:
 		start = legal_of(PhaseSystem.ACTION_START_WAVE)
 	if not start.is_empty():
 		decide(start[0])
+
+
+func _repair_step() -> void:
+	var list := legal_of(MachineHealth.ACTION_REPAIR).filter(func(a: Dictionary) -> bool:
+		return float(a["preview"]["hp"]) <= repair_below * float(a["preview"]["hp_max"]))
+	list.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return int(a["preview"]["hp"]) < int(b["preview"]["hp"]))
+	for a: Dictionary in list:
+		decide(a)  # na dalsze moze juz nie starczyc Zlomu – GameAPI odrzuci
+
+
+func _stake_step() -> void:
+	var list: Array = state()["battle_reels"].get("stakes", [])
+	var want := battle_stake
+	for s: Dictionary in list:
+		var fits := true
+		for k: String in s["cost"]:
+			fits = fits and Run.currency_value(StringName(k)) >= int(s["cost"][k]) * (battle_stake_spins + 1)
+		if battle_stake == 0 and (want == 0 or fits):
+			want = int(s["level"])
+	for a in legal_of(BattleReelSystem.ACTION_STAKE):
+		if int(a["params"]["level"]) == want:
+			decide(a)
 
 
 ## Wykonuje akcje przez GameAPI (tylko id + params).
