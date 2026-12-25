@@ -30,7 +30,7 @@ function build(P) {
     box(s * 34, 34, -3, 9.5, 30, 9, ID.stone);
     box(s * 34, 51, -3, 14, 6, 13, ID.trim);
   }
-  box(-46, 57, -3, 27, 3.4, 4, ID.iron); cyl(-34, 57, -3, 3, 3, 7, 8, ID.brass);
+  box(-44.5, 57, -3, 23, 3.4, 4, ID.iron); cyl(-34, 57, -3, 3, 3, 7, 8, ID.brass);
 
   // --- duży pierścień: nieruchomy, gruby, pięć wielkich lamp zamiast run
   const seg = (p, a0, a1, r0, r1, d, id) => {
@@ -47,10 +47,10 @@ function build(P) {
   }
   cyl(0, 88.4, -5, 4, .2, 7, 4, ID.iron);
 
-  // --- latarnia na trzonie: stoi nieruchomo, dużo szkła, tylko dwa pręty
-  cyl(0, 22, 0, 6, 4, 12, 8, ID.dark); cyl(0, 28.6, 0, 9.4, 9.4, 3, 12, ID.brass);
-  cyl(0, 41, 0, 7.6, 7.6, 22, 16, ID.ember);
-  cyl(0, 53, 0, 9.4, 9.4, 3, 12, ID.brass); cyl(0, 57, 0, 8, 2.4, 5.5, 12, ID.dark);
+  // --- latarnia na trzonie: stoi nieruchomo, dużo szkła bez prętów, ciemne okucia (odcinają się od mosiądzu pierścienia)
+  cyl(0, 22, 0, 6, 4, 12, 8, ID.dark); cyl(0, 30, 0, 9.6, 8.4, 3.4, 12, ID.dark);
+  cyl(0, 41, 0, 7.6, 7.6, 19, 16, ID.ember);
+  cyl(0, 51.6, 0, 9.6, 9.6, 3, 12, ID.dark); cyl(0, 55.6, 0, 8, 2.4, 5.5, 12, ID.dark);
 
   // --- główny ruchomy element: gruby mosiężny pierścień, obraca się wokół latarni
   const small = grp(root, 0, 42, 0); small.rotation.y = P.sm;
@@ -67,9 +67,9 @@ function build(P) {
   cyl(35, 36, 12, 8.4, 8.4, 3, 14, ID.brass); cyl(35, 39.4, 12, 5, 6.6, 4, 12, ID.dark);
 
   // --- proporzec: poziome pasy przesuwane falą; w fazie 0 zawsze ta sama poza
-  const flag = grp(root, -50.5, 55, 1), off = (i) => (i / 7) * (P.amp * (Math.sin(P.ph - i * .75) - Math.sin(-i * .75)) + 1 * Math.sin(-i * .75));
+  const flag = grp(root, -48.5, 55, 1), off = (i) => (i / 7) * (P.amp * (Math.sin(P.ph - i * .75) - Math.sin(-i * .75)) + 1 * Math.sin(-i * .75));
   for (let i = 0; i < 28; i++) {
-    const t = i / 4, y = -i, x = off(t), w = 6.5;
+    const t = i / 4, y = -i, x = off(t), w = 6;
     if (i < 22) box(x, y, 0, 2 * w, 1.15, 1, ID.cloth, flag);
     else { const c = (i - 21) * 1.08; for (const s of [-1, 1]) box(x + s * (w + c) / 2, y, 0, Math.max(.3, w - c), 1.15, 1, ID.cloth, flag); }
     if (i > 4 && i < 18) box(x, y, 1, i > 7 && i < 11 ? 8 : 2.6, 1.15, 1, ID.sign, flag);

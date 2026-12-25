@@ -22,8 +22,8 @@ Pliki `assets/sprites/v3/roj/banner_doc_*.png`: 1:1 px ekranu, filtr LINEAR, bez
 Stany znaku: `done` – odcisk `scab` 30% + `tick` w `blood`; `current` – odcisk i `frame` w `blood`; `next` – `_line` w `void`.
 
 ## Układ
-- Arkusz dużego zwoju: 784×264, środek = środek klatki. Pasek y 18–38 (Silkscreen 16, `bone`), tytuł y 50–106 (maszynowy
-  48, `ink`), kreska y 108, podtytuł y 114–146 (maszynowy 24, `scab`), pola fal: środek y 182, odstęp 96 (≤ 7 fal).
+- Arkusz dużego zwoju: 784×264, środek = środek klatki. Pasek y 14–34 (Silkscreen 16, `bone`), tytuł y 43–101 (maszynowy
+  52, `ink`), kreska y 104, podtytuł y 110–142 (maszynowy 24, `scab`), pola fal: środek y 181, odstęp 96 (≤ 7 fal).
 - Taśma: środek pola i = środek taśmy + (i − 2,5) · 104.
 - Druk jest przypięty do papieru, więc napisy i znaki przycina się do odsłoniętej części między wałkami
   (`Banner._inner()` w sondzie; osie wałków `X` w `frames.json`).

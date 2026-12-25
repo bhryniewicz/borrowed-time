@@ -27,7 +27,7 @@ def make(strips, dst, board, out):
         moved = (st != st[:1]).any((0, 3))
         print(("spoczynek", "praca")[r], "zmienne piksele:", int(moved.sum()), "nieruchome w sylwetce:", int((~moved & (st[0, ..., 3] > 0)).sum()))
         for j, f in enumerate(strips[r]):
-            sheet.alpha_composite(big(f, 210 if 0 else 240).crop((0, 0, 240, 240)).resize((180, 180), Image.LANCZOS) if 0 else big(f), (240 * j, 270 + 245 * r)) if j < 8 else None
+            sheet.alpha_composite(big(f), (240 * j, 270 + 245 * r))
         if not r:
             m = np.zeros_like(strips[1][0]); m[..., :3] = b[0, ..., :3] * .35; m[..., 3] = 255
             m[(b != b[:1]).any((0, 3))] = (239, 26, 26, 255)

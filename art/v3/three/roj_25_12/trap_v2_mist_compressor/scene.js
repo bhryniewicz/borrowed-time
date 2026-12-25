@@ -63,7 +63,7 @@ export function make() {
     cyl(14, 13, 5, 'brass', 98, 64, 2); cyl(11, 7, 4, 'plate', 98, 69, 1);
     // czerwony zawór bezpieczeństwa na szczycie – podskakuje przy uderzeniu
     cyl(4, 4, 9, 'iron', 98, 84, 0);
-    cyl(9, 9, 4, 'enamel', 98, 88 + lift, 0); cyl(6.5, 4, 3, 'enamel', 98, 92 + lift, 0);
+    cyl(8, 8, 6, 'enamel', 98, 87 + lift, 0); cyl(4, 3.4, 3, 'enamel', 98, 93 + lift, 0);
 
     // --- duży manometr na brzuchu
     const g = new THREE.Group(); g.position.set(64, 40, 25); g.rotation.x = -0.15; sc.add(g);

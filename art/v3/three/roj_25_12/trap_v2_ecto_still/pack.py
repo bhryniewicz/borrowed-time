@@ -71,19 +71,19 @@ def mist(w, f, n):
     warp = (flow(3, 12, f, n, v) - .5) * 13 + (flow(4, 6, f, n, v) - .5) * 5
     g = flow(7, 10, f, n, v) * .6 + flow(8, 5, f, n, v) * .4
     wx = x + warp * np.clip(t * 2.5, .25, 1); den = np.zeros((N, N))
-    for x0, lean, ph, w0, reach in [(31, -9, .3, 7, .95), (40, -3, 2.4, 7, .72)]:
+    for x0, lean, ph, w0, reach in [(30, -7, .3, 9, 1.0), (41, -4, 2.4, 9, .8)]:
         cx = x0 + lean * t + (np.sin(t * 5 + ph - th)) * 3.6 * t
         d = np.exp(-((wx - cx) / (w0 * (.85 + .5 * t))) ** 2) * np.clip((reach - t) / .4, 0, 1) ** .7
         den = np.maximum(den, d) + np.minimum(den, d) * .25
     if w and PULL[f]:
         s = np.linspace(0, 1, 80); e = PULL[f]; sk = np.zeros((N, N))
-        for P, w0, w1, puffs, ph in [(((30, 59), (16, 26), (46, 22), (50, 41)), 9, 5, 2, 0), (((43, 59), (38, 44), (50, 54), (50, 40)), 7, 5, 1, .5)]:
+        for P, w0, w1, puffs, ph in [(((28, 60), (8, 18), (44, 10), (50, 37)), 10, 6.5, 2, 0), (((42, 60), (34, 40), (50, 50), (50, 36)), 8.5, 6, 1, .5)]:
             q = np.array(P, float); b = np.array([(1 - s) ** 3, 3 * (1 - s) ** 2 * s, 3 * (1 - s) * s * s, s ** 3]).T @ q
             near = np.clip((1 - s) * 5, .1, 1); dd = np.hypot(x[..., None] + warp[..., None] * .6 * near - b[:, 0], y[..., None] - b[:, 1])
             u = s[dd.argmin(-1)]; puff = .5 + .5 * np.cos(2 * np.pi * (u * puffs - f / n * 2 + ph)); wd = (w0 + (w1 - w0) * u) * (.75 + .4 * puff)
             k = np.exp(-(dd.min(-1) / wd) ** 2) * (.8 + .3 * puff); sk = np.maximum(sk, k) + np.minimum(sk, k) * .2
-        den = den * (1 - e) + sk * e
-    den *= np.clip(.62 + (g - .5) * 2.0, .2, 1.25) * 1.15
+        den = np.maximum(den * (1 - .6 * e), sk * e * 1.1)
+    den *= np.clip(.62 + (g - .5) * 2.0, .25, 1.25) * 1.3
     den[y > base] = 0
     return np.clip(den, 0, 1)
 
@@ -91,7 +91,7 @@ def mist(w, f, n):
 SYM = {".": None, "o": C["void-deep"], "d": C["grace-dark"], "g": C["grace"], "l": mix("grace", "bone", .55), "w": C["bone"], "s": C["bone-shade"], "k": C["scab-dark"]}
 GHOST = ["...www...", "..wwwww..", ".wwwwwww.", ".wkkwkkw.", ".wkkwkkw.", ".wwwwwww.", ".wwwwwwws", "wwwwwwwws", "wwwwwwws.", ".wwwwws..", "..ssss..."]
 BIG = ["....ooo....", "....olo....", "...oglgo...", "...oglgo...", "..oglllgo..", ".ogllllggo.", ".oglwwlggo.", "ogllwwlgggo", "ogllwllgggo", "oggllllggdo", ".oggggggdo.", "..odddddo..", "...ooooo..."]
-DROP = {3: (44, 41, ["..oglllgo..", "..ogllggo..", "...ogggo...", "....ooo...."]), 4: (44, 40, BIG), 5: (42, 44, BIG),
+DROP = {3: (44, 36, ["..oglllgo..", "..ogllggo..", "...ogggo...", "....ooo...."]), 4: (44, 35, BIG), 5: (43, 43, BIG),
         6: (32, 40, ["..........w..........", "..........l..........", "....g.....w.....g....", "...glg...lwl...glg...", "....g....lwl....g....", ".........lwl.........", ".g...l...lwl...l...g.", "glg..ll..lwl..ll..glg", ".g...gll.lwl.llg...g.", "......gllwwwllg......", "..g...gllwwwllg...g..", "...gl..llwwwll..lg...", "...gllllwwwwwllllg...", "....gllllwwwllllg....", "......ggllllllgg....."]),
         7: (34, 46, ["..g...........g..", ".glg....l....glg.", "..g....lll....g..", "........l........", "....g.......g....", "...glg.....glg...", "..ggllllllllllg..", "....gggllllgg...."])}
 

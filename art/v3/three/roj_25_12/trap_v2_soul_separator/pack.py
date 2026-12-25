@@ -18,7 +18,7 @@ RAMP = {
     IRON: T("iron-shadow", "void-2", "panel", ("panel", "ash-light", .5), "ash-light", ("ash-light", "flesh", .4), ("ash-light", "bone-shade", .5)),
     BACK: T("void-deep", "iron-shadow", "void", "void-2", "wall-seam", "panel"),
     DARK: T("iron-shadow", "void", "void-2", "wall-seam", "panel", "ash-light", ("ash-light", "flesh", .3)),
-    BRASS: T(("void", "gold-dark", .35), ("void", "gold-dark", .7), "gold-dark", ("gold-dark", "gold", .5), "gold", ("gold", "bone", .4)),
+    BRASS: T(("void", "gold-dark", .35), ("void", "gold-dark", .65), ("void", "gold-dark", .85), "gold-dark", ("gold-dark", "gold", .4), "gold", ("gold", "bone", .4)),
     CLOTH: T("scab-dark", ("scab-dark", "scab", .5), "scab", ("scab", "blood", .5), "blood", "blood"),
     SIGN: T("flesh", "bone-shade", "bone"),
     SOUL: T("grace-dark", ("grace-dark", "grace", .5), "grace", "grace", ("grace", "bone", .3), ("grace", "bone", .65)),
@@ -35,7 +35,7 @@ LEVEL = {"idle": [.5, .5, .55, .55, .5, .5], "work": [.5, .45, .4, .4, .4, .45, 
 JAR = {"idle": [0, 0, 1, 1, 0, 0], "work": [0, 0, 0, 0, 1, 1, 2, 3]}                            # jasność słoja
 NEEDLE = {"idle": [150, 146, 142, 146, 150, 154], "work": [150, 125, 95, 60, 25, 50, 90, 130]}  # wskazówka, stopnie
 BAYER = np.array([[0, 2], [3, 1]]) / 4 - .375
-SIGNMAP = ["..#######..", "..#######..", "...#ggg#...", ".##ggggg##.", ".#gvgggvg#.", ".#gvgggvg#.", ".#ggggggg#.", ".#g.g.g.g#.", ".#########."]
+SIGNMAP = ["..#########..", "..#########..", "....#ggg#....", ".##ggggggg##.", ".#ggggggggg#.", ".#gvvgggvvg#.", ".#gvvgggvvg#.", ".#ggggggggg#.", ".#gg.ggg.gg#.", ".#g...g...g#.", ".###########."]
 Pi = .22
 prj = lambda x, y, z: (60 + x, 60 - ((y - 4 - 46) * cos(Pi) - z * sin(Pi)))    # jednostki sceny -> komórka (x, y); -4 = przesunięcie bryły w scene.js
 
@@ -101,7 +101,7 @@ def sprite(raw, name, base=None, plate=None):
     k3 = k & (np.abs(xx + .5 - jx + 5) < .7) & (yy > jt + 3) & (yy < jt + 9); out[k3, :3] = TOK["bone-shade"]
     out[P == EYE, :3] = TOK["void-deep"]
     # czerwona emaliowana tabliczka ze słojem (znak rodziny) – nieruchoma
-    gx, gy = prj(0, 5.5, 18); x0, y0_ = int(gx) - 13, int(gy) - 7
+    gx, gy = prj(0, 5.5, 18); x0, y0_ = int(gx) - 13, int(gy) - 9
     for y in range(15):
         for x in range(26):
             c = TOK["gold"] if y == 0 or x == 0 else TOK["gold-dark"] if y == 14 or x == 25 else TOK["blood"] if y < 9 else TOK["blood"] * .75 + TOK["scab"] * .25
@@ -109,9 +109,9 @@ def sprite(raw, name, base=None, plate=None):
     for y, row in enumerate(SIGNMAP):
         for x, ch in enumerate(row):
             if ch != ".":
-                out[y0_ + 3 + y, x0 + 7 + x, :3] = {"#": TOK["bone"], "g": TOK["grace"], "v": TOK["void-deep"]}[ch]
-            elif 2 < y < 8 and 1 < x < 9:
-                out[y0_ + 3 + y, x0 + 7 + x, :3] = TOK["void-deep"]
+                out[y0_ + 2 + y, x0 + 7 + x, :3] = {"#": TOK["bone"], "g": TOK["grace"], "v": TOK["void-deep"]}[ch]
+            elif 2 < y < 10 and 1 < x < 11:
+                out[y0_ + 2 + y, x0 + 7 + x, :3] = TOK["void-deep"]
     # wielki manometr: tarcza z papieru, czerwone pole, gruba wskazówka
     mx, my = prj(-31, 22, 18); mx, my = int(mx), int(my)
     a = radians(NEEDLE[kind][fr])
@@ -165,7 +165,7 @@ FLOOR = "/tmp/claude-0/s/944135267093/scratchpad/poprawki/pulapki_v2/01_plansza_
 def previews(sets, out, dst):
     F = 240
     fl = Image.open(FLOOR).convert("RGB")
-    f240, f120 = fl.crop((620, 915, 860, 1155 - 90)).resize((240, 240), 0) if False else fl.crop((200, 780, 440, 1020)), fl.crop((250, 800, 370, 920))
+    f240, f120 = fl.crop((200, 780, 440, 1020)), fl.crop((250, 800, 370, 920))
     o1 = [Image.open(out / f"anim_trap_soul_separator_{k}.png").convert("RGBA") for k in ("idle", "work")]
     old = [[s.crop((i * F, 0, i * F + F, F)) for i in range(s.width // F)] for s in o1]
     o = Image.new("RGB", (8 * F, 3 * F + 20), (27, 26, 29))
@@ -182,13 +182,13 @@ def previews(sets, out, dst):
     o.save(dst / "podglad.png")
     fr = []
     for i in range(48):                                             # spoczynek 5 kl./s, praca 10 kl./s; góra v1, dół v2
-        c = Image.new("RGB", (4 * F // 2 + 2 * F, F), (27, 26, 29))
+        c = Image.new("RGB", (3 * F, F), (27, 26, 29))
         for j, ims in enumerate((old[0], sets[0], old[1], sets[1])):
             im = ims[(i // 2 if j < 2 else i) % len(ims)]; t = im.resize((120, 120), 0)
             c.paste(f120, (j % 2 * 120, j // 2 * 120)); c.paste(t, (j % 2 * 120, j // 2 * 120), t)
             if j % 2:
                 X = F + (j // 2) * F; c.paste(f240, (X, 0)); c.paste(im, (X, 0), im)
-        c2 = c.crop((0, 0, 3 * F, F)); fr.append(c2)
+        fr.append(c)
     pal = fr[4].quantize(160, dither=0)
     fr = [f.quantize(palette=pal, dither=0) for f in fr]
     fr[0].save(dst / "podglad.gif", save_all=True, append_images=fr[1:], duration=100, loop=0)

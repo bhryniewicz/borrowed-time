@@ -44,24 +44,24 @@ function build(work, f, n) {
   lathe(F, 0, [[12, 66.5], [10.5, 70], [7, 73], [5, 74], [0, 74]], M.pot2);
 
   // rura: gruba, jeden łuk, wylot-dzwon nad kotłem
-  const P = M.pipe, r = 4.8, X = -10, top = 88;
+  const P = M.pipe, r = 4.8, X = -10, top = 91;
   tube([V(F, 72, 0), V(F, top - 9, 0)], r, P); bend(F - 9, top - 9, 0, 9, 0, Math.PI / 2, r, P);
   tube([V(F - 9, top, 0), V(X + 9, top, 0)], r, P); bend(X + 9, top - 9, 0, 9, Math.PI / 2, Math.PI, r, P);
-  cyl(F, 0, 74, 78, 7, M.brass); cyl(X, 0, 76.5, 80, 6.6, M.brass); lathe(X, 0, [[5, 76.5], [5.4, 74], [8.4, 70], [8.4, 68], [6.8, 68]], M.iron2);
+  cyl(F, 0, 74, 78, 7, M.brass); cyl(X, 0, 79.5, 83, 6.6, M.brass); lathe(X, 0, [[5, 79.5], [5.6, 78], [8.4, 75], [8.4, 73], [6.8, 73]], M.iron2);
 
   // koło zaworu: czerwona emalia, 4 szprychy. Praca: 180° na 8 klatek = 22,5° (1/4 podziałki), pętla domyka się i nie cofa
-  const wx = 8.5, wy = top + 1, wz = 9;
+  const wx = 9, wy = top + 1, wz = 9;
   add(new THREE.TorusGeometry(8.6, 1.9, 12, 40), M.enamel, wx, wy, wz);
   const wa = Math.PI / 4 - (work ? f * Math.PI / 8 : 0);
   for (const a of [wa, wa + Math.PI / 2]) { const c = Math.cos(a) * 8, q = Math.sin(a) * 8, sp = tube([V(wx - c, wy - q, wz), V(wx + c, wy + q, wz)], 1.35, M.enamel); sp.castShadow = false; }
   const hub = ball(wx, wy, wz + 1.5, 2.9, M.brass); hub.castShadow = false;
 
   // proporzec: krótki drąg, szeroka tkanina, gruby krzyż
-  tube([V(F + 4, 76, -2), V(54, 76, -2)], 1.9, M.iron2); ball(54, 76, -2, 2.8, M.brass);
-  const sh = new THREE.Shape([[41, 75], [53, 75], [53, 42], [47, 49], [41, 42]].map(([x, y]) => new THREE.Vector2(x, y)));
-  const cl = [add(new THREE.ExtrudeGeometry(sh, { depth: .6, bevelEnabled: false, steps: 1 }), M.cloth), box(46, 55, 48, 71, .7, 1.2, M.cross), box(43, 64, 51, 66, .7, 1.2, M.cross)];
+  tube([V(F + 4, 76, -2), V(52, 76, -2)], 1.9, M.iron2); ball(52.4, 76, -2, 2.5, M.brass);
+  const sh = new THREE.Shape([[40, 75], [52, 75], [52, 42], [46, 49], [40, 42]].map(([x, y]) => new THREE.Vector2(x, y)));
+  const cl = [add(new THREE.ExtrudeGeometry(sh, { depth: .6, bevelEnabled: false, steps: 1 }), M.cloth), box(45, 55, 47, 71, .7, 1.2, M.cross), box(42, 64, 50, 66, .7, 1.2, M.cross)];
   const sway = Math.sin(TH) * (work ? 2.4 : 1.6);
-  for (const m of cl) { const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) + sway * Math.pow(Math.max(0, 75 - p.getY(i) - m.position.y) / 33, 1.4)); }
+  cl.forEach((m, k) => { const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) + (k ? Math.round(sway * .45) : sway * Math.pow(Math.max(0, 75 - p.getY(i)) / 33, 1.4))); });    // krzyż jedzie w całości
 
   // manometr: duży, z czerwoną strefą i grubą wskazówką
   const gx = 7, gy = 25, gz = 24;

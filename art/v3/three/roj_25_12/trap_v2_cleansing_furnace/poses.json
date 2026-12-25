@@ -1,0 +1,17 @@
+{
+ "base": {"show": "base"},
+ "cloth": {"show": "cloth"},
+ "p0": {"show": "pend", "pose": [0, 0]},
+ "i1": {"show": "pend", "pose": [0.039, 0.0499]},
+ "i2": {"show": "pend", "pose": [0.039, 0.0781]},
+ "i3": {"show": "pend", "pose": [0.0, 0.0565]},
+ "i4": {"show": "pend", "pose": [-0.039, 0.0066]},
+ "i5": {"show": "pend", "pose": [-0.039, -0.0216]},
+ "w1": {"show": "pend", "pose": [-0.1, 0.03]},
+ "w2": {"show": "pend", "pose": [-0.16, -0.05]},
+ "w3": {"show": "pend", "pose": [0.02, -0.12]},
+ "w4": {"show": "pend", "pose": [0.2, 0.1]},
+ "w5": {"show": "pend", "pose": [0.17, 0.24]},
+ "w6": {"show": "pend", "pose": [0.09, 0.16]},
+ "w7": {"show": "pend", "pose": [0.03, 0.05]}
+}

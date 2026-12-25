@@ -1,0 +1,16 @@
+{
+  "idle_0": {"swing": 0, "jit": 0, "lev": [0, 0, 0], "wind": 0.0, "turn": 0.0, "heat": 0, "wax": 0, "slosh": 0},
+  "idle_1": {"swing": 0, "jit": 0, "lev": [0, 0, 0], "wind": 1.0472, "turn": 0.1667, "heat": 0.25, "wax": 0.4, "slosh": 0.03},
+  "idle_2": {"swing": 0, "jit": -0.18, "lev": [0, 0, 0], "wind": 2.0944, "turn": 0.3333, "heat": 0.6, "wax": 0.9, "slosh": 0.04},
+  "idle_3": {"swing": 0, "jit": -0.3, "lev": [0, 0, 0], "wind": 3.1416, "turn": 0.5, "heat": 0.8, "wax": 1.2, "slosh": 0},
+  "idle_4": {"swing": 0, "jit": -0.18, "lev": [0, 0, 0], "wind": 4.1888, "turn": 0.6667, "heat": 0.6, "wax": 0.9, "slosh": -0.04},
+  "idle_5": {"swing": 0, "jit": 0, "lev": [0, 0, 0], "wind": 5.236, "turn": 0.8333, "heat": 0.25, "wax": 0.4, "slosh": -0.03},
+  "work_0": {"same": "idle_0", "swing": 0, "lev": [0, 0, 0], "heat": 0, "wax": 0, "slosh": 0, "wind": 0.0, "turn": 0.0},
+  "work_1": {"swing": 0.2, "lev": [0.5, 0, 0], "heat": 0.1, "wax": 0.8, "seal": 0.15, "wind": 0.7854, "turn": 0.125},
+  "work_2": {"swing": 0.45, "lev": [1, 0.5, 0], "heat": 0.2, "wax": 1.8, "seal": 0.4, "wind": 1.5708, "turn": 0.25},
+  "work_3": {"swing": 0.75, "lev": [1, 1, 0.5], "heat": 0.3, "wax": 2.8, "seal": 0.8, "wind": 2.3562, "turn": 0.375},
+  "work_4": {"swing": 0.9, "lev": [1, 1, 1], "heat": 0.4, "wax": 4, "seal": 1.1, "arc": 0.35, "bolt": "trunk", "node": 6, "wind": 3.1416, "turn": 0.5},
+  "work_5": {"swing": 1.1, "lev": [1, 1, 1], "heat": 3, "full": 1, "wax": 2.6, "seal": 0.5, "arc": 1, "jar": 1.1, "bolt": "split", "node": 5, "sparks": 1, "steam": 1, "wind": 3.927, "turn": 0.625},
+  "work_6": {"swing": 0.7, "lev": [0.85, 0.85, 0.85], "heat": 1.4, "full": 0.85, "wax": 1.4, "seal": 0.2, "jar": 0.7, "bolt": "fade", "sparks": 2, "steam": 2, "slosh": 0.07, "wind": 4.7124, "turn": 0.75},
+  "work_7": {"swing": 0.3, "lev": [0.4, 0.4, 0.4], "heat": 0.6, "full": 0.4, "wax": 0.6, "jar": 0.3, "sparks": 3, "steam": 3, "slosh": -0.05, "wind": 5.4978, "turn": 0.875}
+}

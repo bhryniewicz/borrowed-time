@@ -39,31 +39,31 @@ function build(f) {
   // kolumny: grube, tylko stopa i głowica
   for (const z of [-15, 13]) for (const x of [-31, 31]) { box(x - 7, x + 7, 12, 17, z - 7, z + 7); cyl(x, z, 17, 69, 5); cyl(x, z, 65, 70, 6.8); }
   // głowica: jedna gruba belka ośmiokątna z okapem
-  oct(0, 0, 69, 72, 38); oct(0, 0, 72, 85, 35.5); oct(0, 0, 85, 89, 38.5);
+  oct(0, 0, 69, 71, 37); oct(0, 0, 71, 80, 34.5); oct(0, 0, 80, 83, 37);
   // siłownik: jeden stopień, mosiężny kołnierz, krótki wydmuch
-  oct(0, 0, 89, 95, 19); cyl(0, 0, 95, 98, 13, 13, 'brass', 30); cyl(0, 0, 98, 102, 8, 7, 'iron', 24);
+  oct(0, 0, 83, 88, 20); cyl(0, 0, 88, 90.5, 13, 13, 'brass', 30); cyl(0, 0, 90.5, 94, 8, 7, 'iron', 24);
   // znak rodziny: lakowa pieczęć z krzyżem na czole głowicy
-  { const sh = new THREE.Shape(), K = 72; for (let i = 0; i <= K; i++) { const a = i / K * Math.PI * 2, q = 10.6 + .9 * Math.sin(a * 5 + .6) + .5 * Math.sin(a * 3 + 2); sh[i ? 'lineTo' : 'moveTo'](Math.cos(a) * q, Math.sin(a) * q); }
-    add(new THREE.ExtrudeGeometry(sh, { depth: 1.5, bevelEnabled: true, bevelSize: 1, bevelThickness: 1.2, bevelSegments: 3 }), 'wax', 0, 78, 37.5);
-    const pr = cyl(0, 0, -.4, .4, 7.6, 7.6, 'wax', 40); pr.rotation.x = Math.PI / 2; pr.position.set(0, 78, 40.4);
-    box(-1.5, 1.5, 72.2, 84, 40.5, 42, 'mark'); box(-4.5, 4.5, 78.6, 81.6, 40.5, 42, 'mark'); }
+  { const sh = new THREE.Shape(), K = 72; for (let i = 0; i <= K; i++) { const a = i / K * Math.PI * 2, q = 9 + .55 * Math.sin(a * 7 + .6) + .5 * Math.sin(a * 2 + 2.4); sh[i ? 'lineTo' : 'moveTo'](Math.cos(a) * q, Math.sin(a) * q); }
+    add(new THREE.ExtrudeGeometry(sh, { depth: 1.5, bevelEnabled: true, bevelSize: 1, bevelThickness: 1.2, bevelSegments: 3 }), 'wax', 0, 78, 36.5);
+    const pr = cyl(0, 0, -.4, .4, 6.6, 6.6, 'wax', 40); pr.rotation.x = Math.PI / 2; pr.position.set(0, 78, 39.4);
+    box(-1.5, 1.5, 72.6, 83.6, 39.5, 41, 'mark'); box(-4.2, 4.2, 78.6, 81.4, 39.5, 41, 'mark'); }
   // suwak: tłoczysko, żarowy cylinder, kamienna matryca
   const ram = new THREE.Group(); ram.position.y = f.n / Math.cos(pitch); ram.userData.mv = 1; g.add(ram);
-  cyl(0, 0, 73, 92, 8, 8, 'brass', 40, ram); cyl(0, 0, 69, 73, 16, 16, 'iron', 40, ram);
+  cyl(0, 0, 73, 80, 8, 8, 'brass', 40, ram); cyl(0, 0, 69, 73, 16, 16, 'iron', 40, ram);
   cyl(0, 0, 47, 69.5, 13.5, 13.5, 'glass', 40, ram);
   cyl(0, 0, 45, 49, 18, 18, 'iron', 40, ram);
   oct(0, 0, 37, 45, 20.5, 21.5, 'die', ram);
   // piecyk z prawej, gruba rura do głowicy, duży manometr
   box(37, 54, 12, 30, -2, 18); box(35.5, 55.5, 29, 33, -4, 20); box(41, 50, 15.5, 25.5, 17, 18.8, 'fire');
-  pipe([[46, 32, 7], [46, 80, 7], [30, 80, 7]], 4);
+  pipe([[46, 32, 7], [46, 75, 7], [30, 75, 7]], 4);
   { const b = cyl(0, 0, -2, 2, 10, 10, 'brass', 40); b.rotation.x = Math.PI / 2; b.position.set(46, 54, 13);
     const d = cyl(0, 0, -.4, .4, 7.8, 7.8, 'dial', 40); d.rotation.x = Math.PI / 2; d.position.set(46, 54, 15.4); }
   // wysięgnik i duży proporzec z krzyżem
-  box(-57, -27, 83, 88, 1, 7); box(-58.5, -55, 81.5, 89.5, 0, 8);
+  box(-57, -27, 74, 79, 1, 7); box(-58.5, -55, 72.5, 80.5, 0, 8);
   { const sh = new THREE.PlaneGeometry(15, 40, 60, 80), p = sh.attributes.position, X0 = -54;
     const len = (u) => 39 - 8 * (1 - Math.abs(u - .5) * 2);                       // wycięcie w jaskółczy ogon
     for (let i = 0; i < p.count; i++) { const u = p.getX(i) / 15 + .5, v = .5 - p.getY(i) / 40;
-      p.setXYZ(i, X0 + u * 15 + 2.2 * v * (Math.sin(f.wind - v * 1.6) + Math.sin(v * 1.6)), 84 - v * len(u), 8 + Math.sin(u * 7 + v * 2 - f.wind) * 1.5 * (.3 + v)); }
+      p.setXYZ(i, X0 + u * 15 + 2.2 * v * (Math.sin(f.wind - v * 1.6) + Math.sin(v * 1.6)), 75 - v * len(u), 8 + Math.sin(u * 7 + v * 2 - f.wind) * 1.5 * (.3 + v)); }
     sh.computeVertexNormals(); add(sh, 'cloth').userData.mv = 2; }
   // na końcu, żeby numery części nieruchomych były takie same w każdej klatce
   if (f.flash) { cyl(0, 0, 20.6, 21, 25, 25, 'flash', 60); const q = add(new THREE.RingGeometry(26.5, 29, 60), 'ring', 0, 20.2, 0); q.rotation.x = -Math.PI / 2; }

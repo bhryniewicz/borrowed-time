@@ -83,11 +83,11 @@ def warp(a, dx, dy):
     return nd.map_coordinates(a, [yy + dy, xx + dx], order=0, mode="nearest")
 
 
-TRACKS = ((46, 8, 20, 4, 6.5, 40), (13, 14, 6, 30, 8, 44), (8, 74, 2, 56, 6, 34))
+TRACKS = ((45, 13, 30, 8, 8.5, 44), (27, 13, 20, 20, 10.5, 50), (13, 23, 10, 34, 9.5, 46), (11, 78, 8, 62, 7, 34))
 
 
 def mist(mouth, lo, hi, seed=5):
-    """Mgła zasysana trzema grubymi pasmami: kłęby zajmują odcinek lo..hi toru (1 = gardziel)."""
+    """Mgła zasysana jednym obłokiem z czterech pasm: kłęby zajmują odcinek lo..hi toru (1 = gardziel)."""
     yy, xx = np.mgrid[0:N, 0:N].astype(float)
     mx, my = mouth
     rnd = np.random.default_rng(seed)
@@ -100,11 +100,11 @@ def mist(mouth, lo, hi, seed=5):
             s = t ** 1.25
             px = (1 - s) ** 2 * ax + 2 * s * (1 - s) * cx + s * s * mx
             py = (1 - s) ** 2 * ay + 2 * s * (1 - s) * cy + s * s * my
-            r = w * (1 - .5 * s) * size[q] * (.45 + .55 * np.sin(np.pi * min(1, .12 + f * .8)))
-            px, py = px + jx[q] * (1 - s) * 3, py + jy[q] * (1 - s) * 3
+            r = w * (1 - .5 * s) * size[q] * (.55 + .45 * np.sin(np.pi * min(1, .15 + f * .75)))
+            px, py = px + jx[q] * (1 - s) * 5, py + jy[q] * (1 - s) * 5
             puff = np.clip(1 - np.hypot(xx - px, yy - py) / r, 0, 1) ** .7
             d = np.maximum(d, puff * (.68 + .5 * s) * (1 - .05 * np.clip((xx - px) + (yy - py), -4, 6)))
-    return d
+    return d + (noise(seed, (1.6, 1)) * .09 - .03) * (d > .1)
 
 
 def valve(rgb, al, k):
@@ -112,9 +112,10 @@ def valve(rgb, al, k):
     yy, xx = np.mgrid[0:N, 0:N].astype(float)
     d = np.zeros((N, N))
     for a in (-1, 1):
-        for m in range(5):
-            px, py = 98 + a * (6.5 + k * 2.4 + m * (1.7 - k * .1)), 22 - m * (.8 + k * .9) - k * 2.2
-            d = np.maximum(d, (1.2 - .33 * k) * np.clip(1 - np.hypot(xx - px, yy - py) / (2.4 + m * .55 + k * .6), 0, 1) ** .55)
+        for m in range(4):                                              # kłęby rozchodzą się na boki i puchną, potem rzedną
+            px, py = 98 + a * (8 + m * (1.9 - .55 * k) + k * 1.6), 24 - m * (.5 + k * 1.3) - k * 2.4 + (m % 2) * k
+            d = np.maximum(d, (1.25 - .36 * k) * np.clip(1 - np.hypot(xx - px, yy - py) / (3.4 + m * .4 + k * .7), 0, 1) ** .6)
+    d += noise(9, (1.2, 1)) * .1 * k * (d > .1)
     paint(rgb, al, d, al == 0)
 
 
@@ -209,9 +210,9 @@ def draw(raw, shot, names, ph=0., fill=.5, needle=-60., hot=0.):
     e = mat == "ember"
     _, _, y0, y1 = box(e)
     mid = np.where(xx < 65, 35, 95)
-    heat = 1.12 - np.abs(xx + .5 - mid) / 14 - (y1 - yy) / (y1 - y0) * .55 + .16 * wave(1, xx / 2.1 + yy * .5) + .3 * hot
+    heat = 1.12 - np.abs(xx + .5 - mid) / 14 - (y1 - yy) / (y1 - y0) * .75 + .13 * wave(1, xx / 2.1 + yy * .5) + .13 * hot
     em = np.broadcast_to(C["scab-deep"], (N, N, 3))
-    for th, col in ((.12, C["scab"]), (.32, C["blood"]), (.52, C["alarm"]), (.86, mix("alarm", "gold", .6))):
+    for th, col in ((.12, C["scab"]), (.32, C["blood"]), (.52, C["alarm"]), (.95, mix("alarm", "gold", .45))):
         em = np.where((heat > th)[..., None], col, em)
     rgb = np.where(e[..., None], em, rgb)
 
@@ -307,8 +308,14 @@ HIT = 5
 REST = (.5, -60, 0, 1.2, 0, None, None)
 IDLE = [REST, (.49, -57, .3, 1.2, 0, None, None), (.47, -50, .7, 1.2, 0, None, None), (.46, -45, 1, 1.2, 0, None, None),
         (.47, -50, .7, 1.2, 0, None, None), (.49, -57, .3, 1.2, 0, None, None)]
-WORK = [REST, (.5, -50, .2, 1.8, 0, (0, .4), None), (.46, -25, .4, 1.8, 0, (0, .72), None), (.36, 8, .7, 1.8, 0, (.05, 1), None),
-        (.22, 42, 1, 1.8, 0, (.35, 1), None), (.05, 88, 1.7, 1.8, 4, (.72, 1), 0), (.2, 40, 1, 1.8, 2, None, 1), (.38, -15, .4, 1.8, 0, None, 2)]
+WORK = [REST, (.5, -50, .2, 1.8, 0, (0, .5), None), (.46, -25, .4, 1.8, 0, (0, .8), None), (.36, 8, .7, 1.8, 0, (.05, 1), None),
+        (.22, 42, 1, 1.8, 0, (.25, 1), None), (.05, 88, 1.7, 1.8, 4, (.62, 1), 0), (.2, 40, 1, 1.8, 2, None, 1), (.38, -15, .4, 1.8, 0, None, 2)]
+
+def check(strips):
+    for st, n in zip(strips, ("spoczynek", "praca")):
+        e = [int(max(f[0, :, 3].max(), f[:, 0, 3].max(), f[:, -1, 3].max())) for f in st]
+        print(n, "alfa na krawędzi kadru:", e)
+
 
 if __name__ == "__main__":
     raw = Path(sys.argv[1])
@@ -316,6 +323,7 @@ if __name__ == "__main__":
     names[0] = ""
     big = lambda a: Image.fromarray(a).resize((240, 240), Image.NEAREST)
     strips = [strip(raw, names, IDLE, 20), strip(raw, names, WORK, 45)]
+    check(strips)
     big(strips[0][0]).save(OUT / "trap_v2_mist_compressor.png")
     for st, s in zip(strips, ("idle", "work")):
         im = Image.new("RGBA", (240 * len(st), 240))

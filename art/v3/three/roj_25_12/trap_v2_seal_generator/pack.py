@@ -238,7 +238,7 @@ def draw(d, f, rest):
     for k, (dx, dy, rad, a) in enumerate(f.get("steam", [])):
         X, Y = 61 + dx, top - dy
         q = np.hypot(xx - X, (yy - Y) * 1.1) + (noise(40 + k, 30) - .5) * 3.2
-        for lim, c in ((rad, "ash-light"), (rad * .72, "flesh-dark")):
+        for lim, c in ((rad, "ash-light"), (rad * .75, "flesh-dark")):
             s = (q < lim) & (yy < top + 1) & ~on
             shade = C[c] if lim == rad else np.where(((xx - X) + (yy - Y) < 0)[..., None], C["flesh"], C[c])
             out[..., :3] = np.where(s[..., None], shade, out[..., :3])
@@ -265,7 +265,7 @@ def preview(strips, dst):
             if q:
                 h = q.resize((120, 120), Image.BOX); im.paste(h, (600 + i * 120, 10), h)
         return im
-    sh = Image.new("RGB", (1920, 520 + 720 + 240), (0x1b, 0x1a, 0x1d))
+    sh = Image.new("RGB", (1920, 520 + 720), (0x1b, 0x1a, 0x1d))
     sh.paste(scene(old[0][0], strips[0][0], old[1][5], strips[1][5]), (0, 0))
     sh.paste(scene(old[1][5], strips[1][5], old[1][3], strips[1][3]), (0, 260))
     z = scene(old[0][0], strips[0][0]).crop((600, 0, 840, 140)); sh.paste(z.resize((720, 420), 0), (1120, 40))
@@ -305,7 +305,9 @@ if __name__ == "__main__":
             c = (a != base).any(-1)[::2, ::2]
             fixed = (D[k]["mv"] == 0) & (rest["mv"] == 0) & (D[k]["code"] == rest["code"]) & (rest["mat"] > 0) & ~np.isin(rest["mat"], [FIRE, DIAL, SEAL])
             glow = D[k]["burst"] * F[k].get("burst", 0) + np.maximum(D[k]["red"] * (1 + F[k]["heat"] * .12) - rest["red"], 0)
-            st = c & fixed & ~np.isin(rest["mat"], [WAX, MARK])
+            mv = (D[k]["mv"] > 0) | (rest["mv"] > 0) | (D[k]["code"] != rest["code"])
+            edge = np.logical_or.reduce([shift(mv, *o, False) for o in ((1, 0), (-1, 0), (0, 1), (0, -1))])   # kontur na styku z ruchem
+            st = c & fixed & ~edge & ~np.isin(rest["mat"], [WAX, MARK])
             ys, xs = np.nonzero(a[..., 3])
             print(f"{k}: zmienione {int(c.sum())}, nieruchome bez poświaty {int((st & (glow < .02)).sum())}, w poświacie {int((st & (glow >= .02)).sum())}, bbox {xs.min()},{ys.min()},{xs.max()},{ys.max()}")
     strips[0][0].save(OUT / "trap_v2_seal_generator.png", optimize=True)
