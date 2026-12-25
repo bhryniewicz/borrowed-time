@@ -225,3 +225,9 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Alembik zostaje w nowym klimacie.** Nie wiadomo, co kryje się pod kapturem – pracownikami mogą być też demony, które przeszły na naszą stronę.
 - **Fabuła nie jest teraz priorytetem:** wątek „demon pod kapturem" może zostać tylko w opisie.
 - **Klimat docelowy:** diabelski, ale dla szerokiego odbiorcy – bez gore i bez bardzo mrocznego tonu.
+
+## Dopisane 25.12.2026 – monety zamiast Krwi (decyzja autora, w toku)
+- **Waluta „Krew" zmienia się w Monety** w całym widoku i w tekstach. Wewnętrzne id `blood` zostaje w kodzie i danych, stare grafiki Krwi zostają, a wygląd przełącza jeden klucz – na wypadek powrotu.
+- **Nowy token palety: złoto** dobrane do reszty palety (22. token).
+- **Stempel bonusu zostaje bez zmian** – to odcisk tuszu, nie krew.
+- **Wszystkie pułapki (Maszyny) będą wymienione** na nowe w nowym klimacie – kwestia czasu, nie teraz.
