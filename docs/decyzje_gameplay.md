@@ -255,3 +255,14 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Automat bitewny działa w każdej fali** (decyzja autora; do wdrożenia po przebudowie pułapek).
 - **Otwarte, na potem:** czym płaci się za kręcenie w walce – ładunkami na automacie czy walutą.
 - **Pomysł autora do rozważenia:** Dusze zamienić na Parę (steampunk); maszynę bitewną trzeba by czymś „uruchomić".
+
+## Dopisane 25.12.2026 – przebieg piętra, start fali, sztandar
+
+- **Wejście na piętro:** przed pierwszą falą przygotowania bez limitu, ale główny czas piętra już leci.
+- **Start fali:** przycisk w nowym stylu (nie stary pikselowy), np. wbicie pieczątki; miejsce do ustalenia (lewa strona pola albo panel boczny) – warianty w przygotowaniu.
+- **Przerwa po zwykłej fali:** 15 s (rozważane 30 s), licznik widoczny na ekranie, automat w tym czasie jest niebojowy. Czas przerwy odejmuje się od głównego czasu.
+- **Mini-boss i boss:** przed nimi znowu przygotowania bez limitu, start przyciskiem.
+- **Sztandar:** przy wejściu duży z nazwą piętra, potem zmienia się w mały z rozkładem fal – widać 6 fal, okno przekłada się po przejściu poprzedniej.
+- **Odłożone do przemyślenia:** nowe postacie zamiast Rzeźnika i Pokutnika; co perki robią z automatem.
+- **Rodzina `seal`:** doszły Rozdzielacz Klątw i Archiwum Grzechów (razem 16 pułapek).
+- **Nieprawidłowości:** nowe kary i reguła 1→3, 2→2, 3+→1 druków wchodzą do istniejącej wizyty kontrolera (bez osobnego systemu).

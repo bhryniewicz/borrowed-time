@@ -175,6 +175,12 @@ def pack(raw, tape, k, fx=True):
             if f: t = t + .22 * (((yy + xx // 2 - 3 * k) % 8) < 3) - .1
         q = np.clip((t * len(ramp)).astype(int), 0, len(ramp) - 1)
         im[m, :3] = ramp[q][m]
+    if f:                                                      # smuga za korbą na kole: bez niej 14 zębów i 5 szprych co 45° „kręci się" wstecz
+        big = [int(q) for q, v in info["group"].items() if v == "big"]
+        lag = (np.degrees(np.arctan2(62 - yy, xx - 99)) - (90 - np.degrees(2.35) - 45 * k)) % 360
+        dith = (xx + yy) % 2 == 0
+        m = np.isin(part, big) & ((lag < 38) | ((lag < 68) & dith))
+        im[m, :3] = im[m, :3] * .45 + C("scab-deep") * .55
     glowing = np.isin(part, [p for p, v in parts.items() if v in ("glow", "ember")])
     w = np.floor(np.clip(red * .62, 0, .62) * 6) / 6           # poświata żaru schodkami
     w = np.where(glowing, 0, w)[..., None]
