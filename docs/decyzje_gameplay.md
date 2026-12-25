@@ -266,3 +266,6 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Odłożone do przemyślenia:** nowe postacie zamiast Rzeźnika i Pokutnika; co perki robią z automatem.
 - **Rodzina `seal`:** doszły Rozdzielacz Klątw i Archiwum Grzechów (razem 16 pułapek).
 - **Nieprawidłowości:** nowe kary i reguła 1→3, 2→2, 3+→1 druków wchodzą do istniejącej wizyty kontrolera (bez osobnego systemu).
+- **Przerwę między falami (15–30 s) można pominąć** przyciskiem startu – kto nie chce tracić czasu, rusza od razu.
+- **Grafiki pułapek:** do gry idzie komplet z three.js (rój); wycięte z arkuszy autora zostają w repo jako zapas.
+- **Życie bossów:** docelowo w tysiącach lub milionach; na razie JEDEN rodzaj obrażeń (rodzaje obrażeń – założenie na później). Liczby w danych, skalowalne jedną zmianą.
