@@ -286,3 +286,6 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Znaki fal na sztandarze:** tylko trzy (zwykła, mini-boss, boss), w stylu stempli; duży zestaw ikon fal nie wchodzi do gry.
 - **Przycisk startu fali:** warianty-rekwizyty z roju odrzucone (kołowrót na pewno); kierunek: sztandar-zwój na dzisiejszym papierze, który zwija się w taśmę fal.
 - **Automat bitewny** (pierścień komór, znaczniki) w każdej fali, zwykły w przygotowaniach i przerwie; przełącznik `phase.battle_reel_every_wave`.
+- **Para:** ma być na jednym przełączniku z Duszami (jak monety/Krew); możliwe połączenie obu w zieloną „duchową" parę (ektoplazma) – do zastanowienia.
+- **Przeciwnicy:** mogą być i dzisiejsze demony, i nowe z roju; na razie przeciwnikami się nie zajmujemy.
+- **Pakty:** mogą być też niebiańskie – zależy, jaka „forma" się do nas zgłosi (diabeł / bóg). Temat na później.
