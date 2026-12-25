@@ -45,7 +45,7 @@ void fragment() {
 	if (m.b > 0.0) {
 		float a = (m.b * 255.0 - 128.0) / 120.0;
 		float q = floor((s - floor(flow)) / CELL) * CELL;
-		float side = UV.x < 0.5 ? 0.0 : 37.0;  // nitki nie są lustrem
+		float side = UV.x < 0.54 ? 0.0 : 37.0;  // nitki nie są lustrem; granica omija bańkę w łuku
 		float n = noise(vec2(q / 30.0, a * 1.7 + 5.0 + side)) * 0.65 + noise(vec2(q / 11.0, a * 2.6 + 19.0 + side)) * 0.35;
 		float v = n * 0.62 + slug(q) * 0.55 + 0.12 - a * a * 0.30 + heat * 0.32 + front * 0.55;
 		v = mix(-0.2, v, power);

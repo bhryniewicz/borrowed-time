@@ -75,7 +75,7 @@ func choose(stake: bool) -> void:
 	if not accepted:
 		_drop(_plain, closed.emit)
 		return
-	drum = GambleDraw.new(float(_offer["chance"]), WIN_SIGN, &"", _sheet)
+	drum = GambleDraw.new(float(_offer["chance"]), WIN_SIGN)
 	drum.finished.connect(_verdict)
 	_host.add_child(drum)
 	drum.run(_won)

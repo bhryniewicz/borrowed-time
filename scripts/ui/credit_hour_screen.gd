@@ -1,8 +1,8 @@
 # CreditHourScreen – ekran „Godzina na kredyt”: DZIAŁ UMÓW Undevil Inc. (decyzje autora 22–24.12.2026). Ilustracja
 # urzędnika (`credit_hour_bg`, TYMCZASOWA) jest od razu cała (krótkie przenikanie, bez malowania pędzlem), a druk
 # wniosku N-1 (CreditHourForm) zjeżdża z góry: trzy kary, jedna spełnia się od razu. Jeden dokument (autor 24.12.2026):
-#   PŁACĘ (pole stempla) – pieczątka działu i `credit_take`;
-#   WSZYSTKO ALBO NIC    – `credit_waiver_bet` (wynik od razu), ekran gaśnie i obok druku kręci się sam bęben
+#   PŁACĘ (strzałka w stopce) – pieczątka działu i `credit_take`;
+#   WSZYSTKO ALBO NIC    – `credit_waiver_bet` (wynik od razu), ekran gaśnie i na środku kręci się sam bęben
 #                          (GambleDraw), potem na druk spada odcisk wyniku i `credit_take` – karę 0 albo ×2
 #                          pobiera logika. Gdy gracza nie stać na przegraną (`lose_ends_run`), najpierw pyta
 #                          CreditHourWarning, a przegrana kończy zlecenie (osobny odcisk, potem raport).
@@ -166,7 +166,7 @@ func _gamble(term: String) -> void:
 	_gambled = true
 	var won := bool(res.get("won", false))
 	_ends_run = bool(res.get("ends_run", false))
-	drum = GambleDraw.new(float(res.get("chance", 0.0)), WON_SIGN, LOST_SIGN, form)
+	drum = GambleDraw.new(float(res.get("chance", 0.0)), WON_SIGN, LOST_SIGN)
 	drum.finished.connect(func() -> void:
 		drum.queue_free()
 		drum = null

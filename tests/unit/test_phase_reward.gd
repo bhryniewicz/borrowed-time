@@ -79,17 +79,17 @@ func test_abandon_during_reward_clears_pause() -> void:
 	assert_false(Hourglass.is_paused())
 
 
-func test_mini_boss_adds_time() -> void:
-	Flow.start()
-	assert_true(Flow.until(PhaseSystem.REWARD))
-	var added: Array = rec.call(&"of", "sand_added").filter(
-		func(p: Dictionary) -> bool: return p["source"] == String(PhaseSystem.SOURCE_BOSS_KILL))
-	assert_eq(added.size(), 1)
-	assert_almost_eq(float(added[0]["amount_s"]), float(DB.balance.get_value("phase.boss.kill_bonus_s")), 0.001)
+func test_pool_has_no_time_perks() -> void:
+	for id: String in DB.balance.get_value("phase.reward.pool"):
+		for e: Dictionary in (DB.get_def(&"perks", StringName(id)) as PerkDef).effects:
+			var inner: Dictionary = e.get("effect", e)
+			assert_false(["add_sand_instant", "extra_life_minute_once"].has(str(inner["type"])), id)
+			assert_ne(str(inner.get("stat", "")), "blood_to_sand_s", id)
 
 
 func test_bot_takes_reward_and_spins() -> void:
 	Flow.start({}, [[{"kind": "horde", "count": 6}], [{"kind": "horde", "count": 1}]])
+	Run.blood = 1000
 	var bot := BotBase.new(1)
 	for i in 600:
 		GameAPI.advance(DB.balance.s_to_ticks(1.0))
@@ -98,4 +98,4 @@ func test_bot_takes_reward_and_spins() -> void:
 			break
 	assert_eq(Run.end_reason, LevelSystem.REASON_CLOSED)
 	assert_eq(rec.call(&"count", "reward_picked"), 1)
-	assert_gte(Run.battle.spins, BattleReelSystem.charges_max() * 2)
+	assert_gt(Run.battle.spins, 0)

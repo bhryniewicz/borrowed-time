@@ -116,3 +116,34 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - Awans i poziomy (tiery) jednostek – bardzo dużo pracy.
 - Rezerwa jednostek – ekran w obecnej postaci nie zostanie.
 - Werbunek z Ocalonych – ocaloną duszę albo demona można zamienić w jednostkę.
+
+## Dopisane 25.12.2026 – automat bitewny i tempo (rozmowa z autorem)
+- **Pętla piętra przyjęta:** przygotowanie → 2 małe fale z oddechem → przygotowanie → duża fala → nagroda → powtórka → boss piętra.
+- **W walce nie ma kupowania ani budowania.** W oddechu między falami tylko szybkie decyzje (leci timer); większe decyzje w przygotowaniu.
+- **Okazja zejścia = zabity mini-boss.**
+- **Nadwyżka czasu przy wejściu na bossa** daje premię minimalną (bardzo mała konwersja).
+- **Maszyny działają same.** Automat bitewny dokłada coś do Maszyn albo rzuca umiejętności – sam nie bije.
+- **Automat bitewny ZBIERA symbole zamiast linii:** po każdym kręceniu liczy wszystkie 9 symboli i ładuje 6 komór na dole (po jednej na zaklęcie). Pełna komora sama odpala umiejętność. W budowie – do sprawdzenia w grze.
+- **Kręcenie w walce kosztuje walutę z gry** (roboczo Krew), nie odnawialne ładunki; ładunki zostają jako opcja do porównania.
+- **Opcja pomijania animacji kręcenia** – do dodania, żeby dało się kręcić szybciej.
+- Otwarte: dokładne limity czasu bossa (roboczo 1:00 mini-boss, 2:00 główny), moc i ładowanie zaklęć.
+
+## Dopisane 25.12.2026 – czas i rola automatu (rozmowa z autorem)
+- **Czasu nie da się kupić w Sklepie.** Zabójstwa też nie dają czasu.
+- **Jedyne źródło czasu w biegu to automat**, w bardzo małych ilościach. Przy dolewce w walce można na chwilę zatrzymać grę na animację – do sprawdzenia.
+- **Boss ma określony własny czas.** Zapas po zabiciu zamienia się na czas w małej proporcji: około 1 s za każde 10–15 s.
+- **Przerwy między falami** służą tylko do dobudowania Maszyny, ulepszenia i przełożenia kryształu z Alembiku do Maszyny. Czasy przerw mogą urosnąć.
+- **Automat ma być rdzeniem gry:** bez grania na automacie i ryzyka gracz nie przejdzie dalej; ma się dać budować „pod automat”.
+- **Docelowo zamiast Krwi będą pieniądze** i to nimi będzie się kręcić. Stawka – do wymyślenia.
+- **Stare perki i stary gameplay nie są punktem odniesienia** – grę budujemy od nowa.
+- **Boty do nowej pętli:** na start trzy, kolejne z czasem; można powoływać osobnych analityków do różnych tematów.
+- Wszystkie liczby automatu są bazowe i będą zmieniane.
+
+## Dopisane 25.12.2026 – zegar bossów i perki (korekta autora)
+- **Mini-boss nie uruchamia osobnego zegara.** Walka toczy się na zegarze piętra; zabicie mini-bossa może dodać trochę czasu. Możliwi bossowie, którzy czas zabierają – do przemyślenia.
+- **Boss główny:** bazowo 2:00, a zapas czasu z piętra w małej części przedłuża walkę; całość nie wyjdzie poza około 2:15–2:30. (Zastępuje wcześniejszy zapis o zamianie zapasu po zabiciu.)
+- **Perków będzie dużo więcej** i będą odblokowywane z czasem grania.
+- Liczby z pomiarów Analityka są na razie orientacyjne – Maszyny i automat czekają na większą przebudowę.
+- **Moc kaptura i zwykła wajcha są w walce wyłączone** – walka uruchamia automat bitewny. Potwierdzone.
+- **Ostatniej Maszyny nie da się rozebrać w żadnej fazie.** Potwierdzone.
+- **Dział Umów to rzadkie zdarzenie**, nie stały punkt każdego piętra ani fali.

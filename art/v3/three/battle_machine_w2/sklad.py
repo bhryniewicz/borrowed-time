@@ -19,7 +19,7 @@ LIT = [cool("void", "grace-dark", k) for k in (.12, .26, .42, .6, .8, 1)] + [coo
 B4 = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) + .5) / 16 - .5
 BAY = np.tile(B4, (h // 4 + 1, w // 4 + 1))[:h, :w]
 font = lambda n, s: ImageFont.truetype(str(ROOT / f"assets/fonts/{n}.ttf"), s)
-SHOT = np.array(Image.open(OUT / "shot00000009.png").convert("RGB")).astype(float)
+SHOT = np.array(Image.open(OUT / "shot00000009.png").convert("RGB")).astype(float) if (OUT / "shot00000009.png").exists() else np.zeros((1080, 1920, 3))  # zrzut tylko do plansz
 OLD = SHOT[:, 1401:1920]
 
 

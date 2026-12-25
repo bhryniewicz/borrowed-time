@@ -128,8 +128,10 @@ func _ready() -> void:
 
 
 ## Zegar został właśnie przycięty o `surplus_s` – pokaż przeskok (sam obraz, czas w logice już jest nowy).
+## Bez nadwyżki zegar mógł tylko urosnąć do czasu bossa: zwykłe podbicie cyfr, bez czerwieni.
 func drop_from(surplus_s: float) -> void:
 	if surplus_s <= 0.0:
+		_bump_t = 0.0 if not Settings.reduce_motion else -1.0
 		return
 	_drop_ticks = DB.balance.s_to_ticks(surplus_s)
 	_drop_t = 0.0

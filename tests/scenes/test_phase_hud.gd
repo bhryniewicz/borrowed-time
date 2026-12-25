@@ -120,8 +120,8 @@ func test_offer_opens_and_closes_after_the_choice() -> void:
 func test_last_wave_leaves_only_the_way_down() -> void:
 	FLOW.start({}, [[{"kind": "horde", "count": 1}], [{"kind": "horde", "count": 1}]])
 	assert_true(FLOW.until(PhaseSystem.OFFER))
-	await wait_process_frames(2)
 	var s := _hud.offer.screen
+	await wait_until(func() -> bool: return not s.forms().is_empty(), 5.0)  # najpierw stempel pokonania bossa
 	assert_eq(s.options(), [StayScreen.DESCEND] as Array[StringName], "sama karta zejścia")
 	assert_eq(s.forms().size(), 1)
 	await _pick(s, 0)
@@ -159,6 +159,7 @@ func test_reward_screen_picks_the_perk() -> void:
 
 func test_battle_reels_spin_on_the_lever() -> void:
 	await _start()
+	DB.balance.override("battle_reels.pay", "charges")
 	assert_true(FLOW.until(PhaseSystem.HORDE))
 	await wait_seconds(0.3)
 	var view := _cellar.find_child("BattleReels", true, false) as BattleReelView

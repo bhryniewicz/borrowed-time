@@ -87,7 +87,14 @@ func _ready() -> void:
 	_build_wave()
 	_boss.pressed.connect(func(id: int) -> void: victim_pressed.emit(id))
 	_boss.released.connect(func(id: int, gp: Vector2) -> void: victim_released.emit(id, gp))
-	add_child(_boss)  # pod ofiarami – te dochodzą później
+	var ground := get_node_or_null(^"../Floor") as FloorView
+	if ground == null:
+		add_child(_boss)
+	else:  # boss przed ścianą, a za Maszynami i hordą – pas ściany schodzi pod niego, na spód posadzki
+		_wall.reparent(ground, false)
+		ground.move_child(_wall, ground.decal_layer().get_index())
+		ground.add_child(_boss)
+		ground.move_child(_boss, ground.decal_layer().get_index() + 1)
 	EventBus.wave_fell.connect(_on_wave_fell)
 	EventBus.ring_forged.connect(func(p: Dictionary) -> void: _forged = int(p.get("index", -1)))
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: _reset())
@@ -231,7 +238,7 @@ func _build_rings(n: int) -> void:
 		if HIDE_WALL_PROPS:
 			r.self_modulate.a = 0.0
 		add_child(r)
-		move_child(r, _wall.get_index() + 1)
+		move_child(r, _wall.get_index() + 1 if _wall.get_parent() == self else 0)
 		_rings.append(r)
 		if not locked:
 			var f := UiBits.label(tr("UI_FREE"), &"LabelLabel", Pal.FLESH)

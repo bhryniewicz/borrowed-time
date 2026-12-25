@@ -161,10 +161,15 @@ def skull(a, x, y):
     a.poly([(x, y + 66), (x + 28, y + 122), (x - 28, y + 122)], 0)
 
 
-def double():  # rogata czaszka, w rogu mały dopisek ×2 (jak na bębnie; autor 24.12.2026)
-    a = Art()
-    skull(a, 700, 400)
-    a.text("×2", (985, 470, 1200, 650), track=24)
+def double():  # mniejsza rogata czaszka i obok duże ×2 (tak samo na bębnie; autor 24.12.2026)
+    a, b = Art(), Art()
+    skull(b, 700, 400)
+    im = b.done()
+    h = 440 * S
+    im = im.resize((round(im.width * h / im.height), h), Image.LANCZOS)
+    a.im.paste(im, (70 * S, 180 * S))
+    a.d = ImageDraw.Draw(a.im)
+    a.text("×2", (70 + im.width // S + 60, 80, 1240, 720), track=30)
     return a
 
 

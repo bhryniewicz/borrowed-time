@@ -24,7 +24,7 @@ const DESC := Rect2(X, 140, X_END - X, 138)
 const NOTE := Rect2(X, 282, X_END - X, 208)  # pod linią druku (y 276); notka na środku pola
 const TRAIT_HEAD := Rect2(X, 286, X_END - X, 36)
 const TRAIT := Rect2(X, 326, X_END - X, 164)
-const MARKS_AT := Vector2(31, 502)  # pod drugą linią (y 494); znaki od X do X_END
+const MARKS_Y := 502.0  # pod drugą linią (y 494); rząd na środku druku (X – X_END)
 const NAME_PX := 48
 const DESC_PX := 27
 const NOTE_PX := 30
@@ -107,7 +107,7 @@ static func fill(body: Control, c: Dictionary) -> void:
 	_tail(_row(body), c)
 	var marks := CharMarksRow.new()
 	marks.set_marks(c.get("marks", []))
-	marks.position = MARKS_AT
+	marks.position = Vector2(roundf((X + X_END - marks.size.x) * 0.5), MARKS_Y)
 	body.add_child(marks)
 
 

@@ -7,13 +7,13 @@ extends Control
 
 signal chosen(id: String)
 
-const SIZE := Vector2(828, 100)
-const BOX := Rect2(16, 28, 44, 44)
-const ICON := Rect2(80, 14, 92, 72)
+const SIZE := Vector2(828, 94)
+const BOX := Rect2(16, 25, 44, 44)
+const ICON := Rect2(80, 11, 92, 72)
 const NAME_X := 192.0
 const NAME_DY := 5.0  # pismo maszynowe siedzi wysoko w wierszu
-const NAME_PX := 40
-const TEXT_PX := 23
+const NAME_PX := 36
+const TEXT_PX := 22
 const WHY_W := 210.0  # powód blokady przy prawej krawędzi
 const OFF_A := 0.42
 const STROKE_S := 0.13  # jedno pociągnięcie krzyżyka

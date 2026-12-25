@@ -399,10 +399,10 @@ def sprites():
 # --------------------------------------------------------------- druki (px = scripts/ui/credit_hour_form.gd, _offer.gd)
 
 FORM_W, FORM_H = 880, 1032  # na całą wysokość ekranu, równy odstęp od góry i dołu (autor 24.12.2026)
-RULES = (142, 348, 746)  # pod tytułem, nad karami, nad polem stempla (autor 24.12.2026: tytuł dalej od paska)
-FIELDS = (196, 250)  # linijki: wykonawca, powód – co 54 px, równo od linii tytułu (autor 24.12.2026)
+RULES = (130, 310, 674, 882)  # pod tytułem, nad karami, nad polem stempla, nad stopką z „Płacę” (jak raport)
+FIELDS = (178, 226)  # linijki: wykonawca, powód – co 48 px, równo od linii tytułu (autor 24.12.2026)
 BAND = (30, 56)  # bordowy pasek = CreditHourForm.HEAD; 8 px niżej (autor 24.12.2026)
-SEAL = (450, 780, 850, 970)  # pole stempla po prawej; z lewej gra stawia opcję GRAM (CreditHourGamble)
+SEAL = (450, 686, 850, 870)  # pole stempla po prawej; z lewej gra stawia opcję GRAM (CreditHourGamble)
 OFFER = (156, 128)
 NAIL = (80, 22)  # dziurka po gwoździu = CreditHourOffer.PIVOT
 

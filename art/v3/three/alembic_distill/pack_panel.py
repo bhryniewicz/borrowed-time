@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Skórka panelu destylacji: python3 pack_panel.py <render pipes.js> → assets/ui/alembic_distill/panel_*.png, pipes_flow.png
+"""Skórka panelu destylacji: python3 pack_panel.py <render pipes.js i icon_arch> → assets/ui/alembic_distill/panel_*.png, pipes_flow.png
 
 Autor 24.12.2026: otoczenie bębna takie samo jak główny panel – szare, proste, bez miedzi; wokół grube rury z neonową
 zielenią. Mur, filary i nadproża to piksele samej ramy v6 (bez wajchy, sztandarów, bębnów, kieszeni walut), wnęka
-tabliczek zbudowana jak wnęka zakładek (gen_side_panel_tabs.py: kolumny, tło, parapet), rury z three.js w tej samej
-rampie szarości. W łuku płyta z wyrytą kolbą. Rury są zgaszone – płyn rysuje gra (shaders/alembic_pipes.gdshader)
+tabliczek zbudowana jak wnęka zakładek (gen_side_panel_tabs.py: kolumny, tło, parapet – te same odstępy), rury
+z three.js w tej samej rampie szarości. W łuku na płycie alembik (`icon_arch` z icons.js) w rysunku ikon tabliczek. Rury są zgaszone – płyn rysuje gra (shaders/alembic_pipes.gdshader)
 z mapy `pipes_flow.png`: R, G = droga wzdłuż rury (px, 16 bitów), B = pozycja w poprzek (0–255; 0 = poza rurą),
 A = 255 w rurze, poza nią zanikanie poświaty (0–200).
 """
@@ -17,6 +17,8 @@ from PIL import Image, ImageDraw, ImageFilter
 from scipy.ndimage import distance_transform_edt, gaussian_filter
 from scipy.spatial import cKDTree
 
+import pack_icons as icons
+
 ROOT = Path(__file__).resolve().parents[4]
 OUT = ROOT / "assets/ui/alembic_distill"
 V6 = ROOT / "assets/ui/side_panel/v6"
@@ -28,8 +30,10 @@ RGB = np.array([[int(TOK[n][i:i + 2], 16) for i in (1, 3, 5)] for n in NAMES + [
 GD = 9
 HOLE, HOLE_C = (128, 243, 390, 559), 20                    # otwór okna bębna (środek 259, 401)
 SLAB = [(258, 58), (282, 72), (301, 92), (311, 118), (308, 142), (290, 166), (258, 191)]  # prawa połowa płyty w łuku
-BAY = (697, 841)                                           # wnęka tabliczek
-KEYS, KEY_W, KEY_H, KEY_Y = [186, 333], 78, 120, 711       # tabliczki (AlembicDistillKeys)
+KEYS, KEY_W, KEY_H, KEY_Y = [216, 302], 78, 120, 705       # tabliczki (AlembicDistillKeys), co 86 px jak zakładki
+BAY = (697, 832)                                           # wnęka: 8 px nad i 7 px pod tabliczką jak w `panel_tab_bay`
+COLS = [KEYS[0] - 61, KEYS[1] + 61]                        # osie kolumn: 5 px od tabliczki do głowicy
+ARCH_AT = (208, 74)                                        # róg ikony 96×96 w łuku
 L, FLUID, REACH = 74, 8.5, 46                              # oś lewej nitki, promień płynu, zasięg poświaty
 yy, xx = np.mgrid[0:H, 0:W]
 rng = np.random.default_rng(2512)
@@ -84,27 +88,20 @@ def octagon(x, y, w, h, k):
         & (xx - x + Y - yy >= k) & (X - xx + Y - yy >= k)
 
 
-def groove():
-    """Rowki symbolu i wgłębienie płynu: kolba z dziobem i odbieralnikiem."""
-    def q(*v):
-        return tuple(round((a - (259.5 if i % 2 == 0 else 130.5)) * 1.2 + (258.5 if i % 2 == 0 else 127)) for i, a in enumerate(v))
-    line, fluid = Image.new("L", (W, H)), Image.new("L", (W, H))
-    d, f = ImageDraw.Draw(line), ImageDraw.Draw(fluid)
-    f.ellipse(q(230, 126, 264, 160), fill=255)
-    f.ellipse(q(278, 135, 290, 147), fill=255)
-    f.rectangle((0, 0, W, q(0, 144)[1]), fill=0)
-    d.ellipse(q(224, 120, 270, 166), outline=255, width=5)
-    d.rectangle(q(241, 98, 253, 122), fill=255)
-    d.rectangle(q(245, 102, 249, 127), fill=0)
-    d.rectangle(q(237, 95, 257, 98), fill=255)
-    d.line([q(251, 105), q(276, 105), q(284, 113), q(284, 130)], fill=255, width=5, joint="curve")
-    d.ellipse(q(273, 130, 295, 152), outline=255, width=5)
-    line = np.asarray(line) > 0
-    return line, (np.asarray(fluid) > 0) & ~line
+def crest(raw):
+    """Alembik w łuku: ten sam zapis kratki, konturu i tonów co ikony tabliczek. Zwraca obrazek i maskę płynu."""
+    icons.W = icons.H = 96
+    icons.PARTS["icon_arch"] = icons.PARTS["icon_go"]
+    part, z, n = icons.cells(raw, "icon_arch", 0)
+    im, x, y = icons.ink("icon_arch", part, z, n, icons.STONE), *ARCH_AT
+    pic, fluid = np.zeros((H, W, 4), np.uint8), np.zeros((H, W), bool)
+    pic[y:y + 96, x:x + 96] = im
+    fluid[y:y + 96, x:x + 96] = part == 5
+    return pic, fluid
 
 
 def boss(ix):
-    """Płyta z kamienia kafli bębna w łuku, z wyrytą kolbą."""
+    """Płyta z kamienia kafli bębna w łuku – tło ikony."""
     pts = SLAB + [(516 - x, y) for x, y in SLAB[::-1]]
     full = poly_mask(pts)
     ix[poly_mask(pts, 4) & ~full] = VD
@@ -113,12 +110,6 @@ def boss(ix):
     lit = (yy - 125) + (xx - 258) * .6 < 0
     ix[full & (d > 1) & (d <= 4)] = np.where(lit, AL, V2)[full & (d > 1) & (d <= 4)]
     ix[full & (d > 1) & (d <= 2) & lit & (rng.random((H, W)) < .22)] = FD
-    line, fluid = groove()
-    ix[fluid] = IS
-    low = np.zeros_like(line)
-    low[1:, 1:] = line[:-1, :-1]
-    ix[full & low & ~line] = AL                            # dolna ścianka rowka łapie światło
-    ix[line] = VD
     return ix
 
 
@@ -133,7 +124,7 @@ def column(h):
 
 
 def bay(ix):
-    """Wnęka tabliczek: nadproże, trzy kolumny, tło w cieniu, parapet z belki; niżej mur cokołu."""
+    """Wnęka tabliczek jak wnęka zakładek: dwie kolumny, tło w cieniu, parapet z belki; obok i niżej mur."""
     y0, y1 = BAY
     back = np.maximum(DARK - np.clip((y0 + 30 - yy) / 16 + (rng.random((H, W)) - .5) * .9, 0, 2).round().astype(int), VD)
     holes = np.zeros((H, W), bool)
@@ -142,19 +133,19 @@ def bay(ix):
     d = distance_transform_edt(~holes)
     back[d <= 6] = np.minimum(back[d <= 6], IS)
     back[d <= 3] = VD
-    ix[y0:y1, 106:413] = back[y0:y1, 106:413]
+    wall = index(WALL)
+    ix[y0:y1, 106:413] = wall[1002 - (y1 - y0):1002, 106:413]  # cegły spod wnęki, bez śladu kieszeni walut
+    ix[y0:y1, COLS[0]:COLS[1]] = back[y0:y1, COLS[0]:COLS[1]]
     ix[y0:y0 + 4, 106:413] = VD
     col = column(y1 - 2 - y0 - 4)
-    for x, flip in ((116, 0), (259, 0), (403, 1)):
+    for x, flip in ((COLS[0], 0), (COLS[1], 1)):
         a = col[:, ::-1] if flip else col
         x0 = x - 17
         m = np.zeros((H, W), int) - 1
         m[y0 + 4:y1 - 2, x0:x0 + 34] = a
-        m[:, :106] = m[:, 413:] = -1
         ix[m >= 0] = m[m >= 0]
     ix[y1 - 2:y1, 106:413] = VD
     ix[y1:y1 + 24, 106:413] = OLD[802:826, 106:413]
-    wall = index(WALL)                                     # równe rzędy muru spod wnęki zakładek
     ix[y1 + 24:1002, 109:411] = wall[y1 + 24:1002, 109:411]
     ix[y1 + 24:y1 + 28, 106:413] = VD
     return ix
@@ -181,7 +172,7 @@ def paths():
     return np.array(allp)
 
 
-def pipes(ix, raw):
+def pipes(ix, raw, bulb):
     im = np.asarray(Image.open(raw / "pipes_id_000.png").convert("RGBA")).astype(int)
     nr = np.asarray(Image.open(raw / "pipes_nrm_000.png").convert("RGBA")).astype(float)[..., :3] / 127.5 - 1
     ids = np.where(im[..., 3] > 200, im[..., 0], 0)
@@ -235,7 +226,6 @@ def pipes(ix, raw):
     s = np.clip(p[..., 2], 0, 65535).astype(int)
     flow[..., 0], flow[..., 1] = s >> 8, s & 255
     inside = g & (dist <= FLUID) & ((yy < 230) | (np.abs(xx - 259) > 60) | (yy > 600))  # pod ramą bębna nic
-    bulb = groove()[1]                                     # płyn w wyrytej kolbie: spływa w dół
     s = (yy - 70) * .5
     flow[bulb] = np.stack([np.zeros((H, W)), s, np.full((H, W), 128), np.zeros((H, W))], -1)[bulb]
     body = inside & ~bulb
@@ -258,8 +248,10 @@ if __name__ == "__main__":
     back = RGB[np.maximum(DARK - 1, VD)]
     wall[226:578, 108:411] = back[226:578, 108:411]
     ix = bay(boss(index(wall)))
-    ix, flow = pipes(ix, Path(sys.argv[1]))
+    pic, fluid = crest(Path(sys.argv[1]))
+    ix, flow = pipes(ix, Path(sys.argv[1]), fluid)
     rgba = np.dstack([RGB[ix], np.full((H, W), 255)])
+    rgba[pic[..., 3] > 0] = pic[pic[..., 3] > 0]
     x0, y0, x1, y1 = HOLE
     rgba[octagon(x0, y0, x1 - x0, y1 - y0, HOLE_C)] = 0
     save(rgba[:TOP], "panel_top")

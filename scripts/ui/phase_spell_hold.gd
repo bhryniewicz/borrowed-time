@@ -18,9 +18,12 @@ func _init() -> void:
 	EventBus.spell_cast.connect(_on_cast)
 
 
-## Czas od pociągnięcia do ustania bębnów (s); „Ogranicz ruch” – 0.
+## Czas od pociągnięcia do skutku zaklęcia (s): bębny stają, a przy zbieraniu do komór symbole jeszcze dolatują
+## (BattleSkin); „Ogranicz ruch” – 0.
 static func reel_s() -> float:
-	return 0.0 if Settings.reduce_motion else ReelPlay.from_payload({}).rest_s()
+	if Settings.reduce_motion:
+		return 0.0
+	return ReelPlay.from_payload({}).rest_s() + (BattleSkin.GATHER_S if BattleReelSystem.collects() else 0.0)
 
 
 func active() -> bool:

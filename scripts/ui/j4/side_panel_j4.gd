@@ -100,6 +100,8 @@ func _ready() -> void:
 		_tabs = PanelTabs.new()
 		_tabs.name = "Tabs"
 		add_child(_tabs)
+	if _reels_on:
+		BattleSkin.attach(self, _bottom)  # skóra bojowa pętli piętra (24.12.2026; bez flagi nic nie buduje)
 	add_child(HudMenuCorner.new())  # 18.12.2026: menu w prawym górnym rogu (wariant R1) = ta sama pauza co Esc
 	resized.connect(_fit)
 	_fit()

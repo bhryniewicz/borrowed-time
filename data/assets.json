@@ -29691,7 +29691,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/gen_gamble_signs.py (24.12.2026 – ROBOCZE)",
-      "note": "Znak na wspólny bęben (StoneDrum) w losowaniu „wszystko albo nic” (GambleDraw): rogata czaszka i mały dopisek ×2 – podwójna kara (Dział Umów); symbol czaszki do wymiany. Tylko tokeny palety."
+      "note": "Znak na wspólny bęben (StoneDrum) w losowaniu „wszystko albo nic” (GambleDraw): mała rogata czaszka i obok duże czerwone ×2, jak na pieczątce – podwójna kara (Dział Umów); symbol czaszki do wymiany. Tylko tokeny palety."
     },
     {
       "id": "gamble_sign_times2",
@@ -29735,7 +29735,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Wniosek o nadgodziny N-1: papier, pasek i oderwane brzegi jak druk poziomu, przerywane pole stempla.",
+      "note": "Wniosek o nadgodziny N-1: papier, pasek i oderwane brzegi jak druk poziomu, przerywane pole stempla, stopka na strzałkę „Płacę”.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -31638,10 +31638,10 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/three/alembic_distill (three.js) → pipes.js → pack_panel.py (24.12.2026 – ROBOCZE)",
+      "source": "art/v3/three/alembic_distill (three.js) → pipes.js, icons.js → pack_panel.py (24.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "nearest",
-      "note": "Destylacja w Alembiku (AlembicDistillPanel): skórka prawego panelu – ten sam szary mur co side_panel_v6 (bez wajchy, sztandarów i zakładek), kolba wyryta w łuku, otwór bębna przezroczysty, wnęka na dwie tabliczki, zgaszone rury (płyn: distill_pipes_flow)."
+      "note": "Destylacja w Alembiku (AlembicDistillPanel): skórka prawego panelu – ten sam szary mur co side_panel_v6 (bez wajchy, sztandarów i zakładek), w łuku alembik w rysunku ikon tabliczek, otwór bębna przezroczysty, wnęka na dwie tabliczki, zgaszone rury (płyn: distill_pipes_flow)."
     },
     {
       "id": "distill_panel_fill",
@@ -33662,6 +33662,300 @@
       "note": "Stempel bez słów: boss pokonany – rogata czaszka przekreślona krzyżem; środek pola (BossEndStamp), tusz na ciemne tło.",
       "display_scale": 1.0,
       "filter": "linear"
+    },
+    {
+      "id": "panel_battle_frame",
+      "file": "assets/ui/side_panel/battle/frame.png",
+      "size": [
+        519,
+        812
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/battle_machine_w2/warstwy.py (24.12.2026, przebiegi three.js makiety w2)",
+      "display_scale": 1,
+      "filter": "linear",
+      "bridge": [
+        259,
+        685
+      ],
+      "note": "góra ołtarza: krąg run (wykute, zgaszone), świece zgaszone, kamienie pól 1:1 z ramy v6; `bridge` – środek mostka pod zegarem (lampki albo koszt)"
+    },
+    {
+      "id": "panel_battle_altar",
+      "file": "assets/ui/side_panel/battle/altar.png",
+      "size": [
+        519,
+        268
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/battle_machine_w2/warstwy.py (24.12.2026, przebiegi three.js makiety w2)",
+      "display_scale": 1,
+      "filter": "linear",
+      "niches": [
+        [
+          69,
+          88
+        ],
+        [
+          145,
+          88
+        ],
+        [
+          221,
+          88
+        ],
+        [
+          297,
+          88
+        ],
+        [
+          373,
+          88
+        ],
+        [
+          449,
+          88
+        ]
+      ],
+      "bar": [
+        -26,
+        134,
+        52,
+        8
+      ],
+      "plaque": [
+        108,
+        166,
+        302,
+        62
+      ],
+      "cut": 812,
+      "note": "ołtarz z 6 wnękami zaklęć – zasłania zakładki; `niches` – środki wnęk, `bar` – pasek ładowania [dx, y, w, h] (px grafiki)"
+    },
+    {
+      "id": "panel_battle_fill",
+      "file": "assets/ui/side_panel/battle/fill.png",
+      "size": [
+        519,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/battle_machine_w2/warstwy.py (24.12.2026, przebiegi three.js makiety w2)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "mur pod ołtarzem, gdy okno wyższe niż 1080 (powtarzany w pionie)"
+    },
+    {
+      "id": "panel_battle_light",
+      "file": "assets/ui/side_panel/battle/light.png",
+      "size": [
+        519,
+        812
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/battle_machine_w2/warstwy.py (24.12.2026, przebiegi three.js makiety w2)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "światło świec na kamieniu i wosku – nakładka na frame"
+    },
+    {
+      "id": "panel_battle_flame",
+      "file": "assets/ui/side_panel/battle/flame.png",
+      "size": [
+        112,
+        18
+      ],
+      "scale": 1,
+      "frames": 7,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/battle_machine_w2/warstwy.py (24.12.2026, przebiegi three.js makiety w2)",
+      "display_scale": 1,
+      "filter": "linear",
+      "cell_size": [
+        16,
+        18
+      ],
+      "loop": 4,
+      "spark": 4,
+      "smoke": [
+        5,
+        6
+      ],
+      "points": [
+        [
+          31,
+          158
+        ],
+        [
+          57,
+          128
+        ],
+        [
+          85,
+          168
+        ],
+        [
+          435,
+          164
+        ],
+        [
+          461,
+          132
+        ],
+        [
+          489,
+          160
+        ],
+        [
+          17,
+          612
+        ],
+        [
+          41,
+          632
+        ],
+        [
+          65,
+          646
+        ],
+        [
+          455,
+          644
+        ],
+        [
+          479,
+          634
+        ],
+        [
+          503,
+          616
+        ]
+      ],
+      "note": "płomień świecy: 4 klatki pętli, zapłon, 2 klatki dymku; `points` – knoty (px panelu, środek dołu)"
+    },
+    {
+      "id": "panel_battle_runes",
+      "file": "assets/ui/side_panel/battle/runes.png",
+      "size": [
+        728,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/battle_machine_w2/warstwy.py (24.12.2026, przebiegi three.js makiety w2)",
+      "display_scale": 1,
+      "filter": "linear",
+      "cell_size": [
+        52,
+        52
+      ],
+      "origins": [
+        [
+          348,
+          176
+        ],
+        [
+          396,
+          214
+        ],
+        [
+          434,
+          262
+        ],
+        [
+          456,
+          318
+        ],
+        [
+          348,
+          580
+        ],
+        [
+          116,
+          580
+        ],
+        [
+          68,
+          542
+        ],
+        [
+          30,
+          494
+        ],
+        [
+          8,
+          438
+        ],
+        [
+          0,
+          378
+        ],
+        [
+          8,
+          318
+        ],
+        [
+          30,
+          262
+        ],
+        [
+          68,
+          214
+        ],
+        [
+          116,
+          176
+        ]
+      ],
+      "note": "runy kręgu zgodnie z zegarem; wiersz 0 czerwone (zostało), 1 zielone (odczynione); `origins` – lewy górny róg w px panelu"
+    },
+    {
+      "id": "panel_battle_win",
+      "file": "assets/ui/side_panel/battle/win.png",
+      "size": [
+        519,
+        812
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/battle_machine_w2/warstwy.py (24.12.2026, przebiegi three.js makiety w2)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "obręcz i gwiazda kręgu zapalone przy trafionej linii – nakładka na frame"
+    },
+    {
+      "id": "panel_battle_niche",
+      "file": "assets/ui/side_panel/battle/niche.png",
+      "size": [
+        128,
+        188
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/battle_machine_w2/warstwy.py (24.12.2026, przebiegi three.js makiety w2)",
+      "display_scale": 1,
+      "filter": "linear",
+      "dy": 10,
+      "note": "wnęka zaklęcia zapalona; środek grafiki = środek wnęki w poziomie, `dy` – góra względem ołtarza"
     }
   ]
 }

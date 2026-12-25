@@ -309,16 +309,14 @@ func test_drum_skip_gives_result_at_once() -> void:
 	assert_false(d.front_won())
 
 
-func test_drum_stands_beside_the_form_on_whole_pixels() -> void:
-	Settings.set_value(&"reduce_motion", true)
+func test_drum_stands_in_the_very_middle_on_whole_pixels() -> void:
 	var s := _screen()
-	var d := GambleDraw.new(0.5, CreditHourScreen.WON_SIGN, CreditHourScreen.LOST_SIGN, s.form)
+	var d := GambleDraw.new(0.5, CreditHourScreen.WON_SIGN, CreditHourScreen.LOST_SIGN)
 	s.add_child(d)
 	d.run(true)
 	var px := d._drum.scale.x * StoneDrum.CELL
 	assert_almost_eq(px, roundf(px), 0.001, "kratka bębna = całe piksele")
-	assert_almost_eq(d._drum.position.x, CreditHourScreen.FORM_POS.x * 0.5, 1.0)
-	assert_lt(d._drum.position.x + 200.0 * d._drum.scale.x, CreditHourScreen.FORM_POS.x, "nie zasłania druku")
+	assert_eq(d._drum.position, (d.size * 0.5).round(), "dokładnie środek ekranu")
 
 
 # --- układ (autor 24.12.2026) ---
@@ -329,3 +327,22 @@ func test_form_fills_the_height_and_back_is_bottom_left() -> void:
 	assert_lt(absf(below - CreditHourScreen.FORM_POS.y), 10.0, "równy odstęp od góry i dołu")
 	assert_lt(s._next.position.x, 200.0)
 	assert_gt(s._next.position.y, 900.0)
+
+
+## „Płacę” w stopce druku, pod wszystkim: ta sama mała strzałka co „dalej” na raporcie, z dopiskiem po lewej.
+func test_pay_is_a_small_arrow_at_the_foot_of_the_form() -> void:
+	Run.earn(&"blood", 1000, &"test")
+	var s := _screen()
+	var pay := s.form._pay
+	assert_true(pay.disabled, "bez kary nie można zapłacić")
+	assert_eq(s.form._pay_note.text, tr("UI_CREDIT_PICK_FIRST"))
+	s.form.pick_at(0)
+	assert_false(pay.disabled)
+	assert_eq(s.form._pay_note.text, tr("UI_CREDIT_WAIVER_PAY"))
+	assert_gt(pay.position.y, CreditHourForm.SEAL.end.y, "pod polami")
+	assert_true(Rect2(Vector2.ZERO, CreditHourForm.SIZE).encloses(pay.get_rect()), "na papierze")
+	var next := autofree(ArrowButton.forward_small()) as ArrowButton
+	assert_eq(pay.size, next.size, "jak „dalej” na raporcie")
+	pay.pressed.emit()
+	assert_true(s.form.locked())
+	assert_true(pay.disabled)

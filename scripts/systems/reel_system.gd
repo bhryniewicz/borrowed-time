@@ -210,7 +210,7 @@ static func wins_for(g: Array) -> Array:
 		if not [RES_BLOOD, RES_SOULS, RES_SAND, RES_SURVIVOR].has(res):
 			continue
 		out.append({
-			"line": i, "sym": sym, "cells": cells.duplicate(), "res": res, "amount": d.get("amount", 0),
+			"line": i, "sym": sym, "cells": cells.duplicate(), "res": res, "amount": _prize(d),
 			"grade": grade_of(sym), "wild_cells": ReelWild.cells_in(g, cells),
 		})
 	return out
@@ -219,6 +219,14 @@ static func wins_for(g: Array) -> Array:
 ## Poziom okrzyku symbolu (reels.symbols[].grade, przyciety do GRADE_MIN..GRADE_MAX; brak pola = GRADE_MIN).
 static func grade_of(id: String) -> int:
 	return clampi(int(symbol_def(id).get("grade", GRADE_MIN)), GRADE_MIN, GRADE_MAX)
+
+
+## Kwota nagrody symbolu; czas w petli pietra × phase.reels_sand_mult.
+static func _prize(d: Dictionary) -> Variant:
+	var amount: Variant = d.get("amount", 0)
+	if str(d.get("res", "")) == RES_SAND and PhaseSystem.on():
+		return float(amount) * float(DB.balance.get_value("phase.reels_sand_mult", 1.0))
+	return amount
 
 
 ## Suma wyplat {blood, souls, sand} (bonus nie wchodzi).
@@ -711,7 +719,7 @@ static func bonus_fields() -> Array:
 		var fb := no_schematic and str(d.get("res", "")) == RES_SCHEMATIC
 		var src: Dictionary = d.get("fallback", {}) if fb else d
 		var res := str(src.get("res", RES_BLOOD))
-		var amount := float(src.get("amount", 0))
+		var amount := float(_prize(src))
 		out.append({"idx": i, "sym": ids[i], "res": res, "amount": amount if res == RES_SAND else roundi(amount),
 			"weight": w, "chance": 0.0, "fallback": fb})
 	for f: Dictionary in out:

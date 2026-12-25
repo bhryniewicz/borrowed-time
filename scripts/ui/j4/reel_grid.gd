@@ -794,6 +794,8 @@ static func _exit(r: Rect2, dir: Vector2) -> float:
 func _draw_anticipation() -> void:
 	if Settings.reduce_motion or _line_defs.is_empty() or respin_col >= 0 or _play.near_slow:  # near – ReelNearMiss
 		return
+	if BattleReelSystem.active() and BattleReelSystem.collects():  # zbieranie do komór – linie się nie liczą
+		return
 	var t0 := ReelPlay.STOPS_S[1] + 0.06
 	var t1 := _play.last_stop()
 	if _t < t0 or _t >= t1:

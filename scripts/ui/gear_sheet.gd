@@ -1,9 +1,9 @@
-# GearSheet – druk „Wykaz wyposażenia” (WYKAZ W-1) na środku ekranu: lista posiadanych przedmiotów (GearItems) –
-# sama ikona na papierze, nazwa, działanie, dopisek „na to piętro” / „do końca zlecenia”, sztuki. Lista tylko do
-# czytania: wiersze nie reagują na mysz. Zamyka: klik w tło, X w rogu druku, Esc, a także inny ekran, wybór
-# w automacie i koniec życia. Rozgrywka pod spodem widoczna i przyciemniona; ekran jest od razu, bez malowania tła. Druk NIE zatrzymuje
-# czasu (decyzja autora): piasek leci także podczas czytania wykazu.
-# Papier: `form_gear` / `form_gear_tall` (art/v3/gen_gear_list.py).
+# GearSheet – druk „Wykaz wyposażenia” (WYKAZ W-1) na środku ekranu: lista posiadanych przedmiotów (GearItems) – sama
+# ikona na papierze, nazwa, działanie, dopisek „na to piętro” / „do końca zlecenia”, sztuki. Lista tylko do czytania:
+# wiersze nie reagują na mysz. Zamyka: klik w tło, X w rogu druku, Esc, a także inny ekran, wybór w automacie i
+# koniec życia. Rozgrywka pod spodem widoczna i przyciemniona; ekran jest od razu, bez malowania tła. Druk NIE
+# zatrzymuje czasu (decyzja autora): piasek leci także podczas czytania wykazu. Papier: `form_gear` /
+# `form_gear_tall` (art/v3/gen_gear_list.py).
 class_name GearSheet
 extends Control
 

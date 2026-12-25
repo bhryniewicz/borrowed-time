@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Znaki ukończeń postaci na karcie pracownika (CharMarksRow): małe stemple, piksele, tylko tokeny palety.
 
-Trzy stany: `off` – czarny odcisk tuszu (wycięcia pokazują papier), `on` – barwa znaku, `blood` – ten sam znak
-oprawiony krwią (obwódka, zacieki). Siatka 24×26 (znak 18×18 od PAD), w grze ×2 = 48×52.
+Dwa stany: `off` – niezdobyty, czarny odcisk tuszu (wycięcia pokazują papier); `blood` – mistrzowski, znak w barwie
+oprawiony krwią (obwódka, zacieki). Dawny stan pośredni `on` leży na dysku nieużywany.
+Gra pokazuje 6 znaków (CharMarksRow.IDS); oko, topór, kryształ i pieczęć to zapas. Siatka 24×26 (znak 18×18 od PAD), w grze ×2 = 48×52.
 
 Użycie: python3 art/v3/gen_char_marks.py && godot --headless --import
 assets/ui/char_marks/char_mark_<id>_<stan>.png + wpisy w data/assets.json (dopisuje brakujące).
@@ -15,7 +16,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets/ui/char_marks"
 N, W, H, PAD = 18, 24, 26, (3, 2)
-STATES = ("off", "on", "blood")
+STATES = ("off", "blood")
 # 1 światło, 2 ton, 3 cień barwy; o obrys; V wycięcie, w jasne pole, x błysk, r czerwień (te cztery w odcisku = papier);
 # h drewno; b zawsze czarne;
 # g zielone światło

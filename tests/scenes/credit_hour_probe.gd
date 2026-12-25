@@ -6,7 +6,7 @@
 #   [--locale=pl] [--motion=reduced]
 #   offer – oferta w Piwnicy (--hover – dymek); screen – od razu gotowy ekran; film – oferta → klik → zjazd druku →
 #   kara → pieczątka → powrót; expire – czas oferty mija; leave – wyjście strzałką
-#   --sign=1 – klik w pole stempla (PŁACĘ); --play=1 – zamiast tego klik w WSZYSTKO ALBO NIC (bęben)
+#   --sign=1 – klik w strzałkę „Płacę”; --play=1 – zamiast tego klik w WSZYSTKO ALBO NIC (bęben)
 #   --result=win|lose – wynik zakładu wymuszony ziarnem strumienia `credit` (_seed_credit), reszta to zwykła gra
 #   --blood=<n> – zapas Krwi (np. 300 – stać na karę, nie na przegraną)
 #   --warn=go – przy zapasie jak wyżej: w ostrzeżeniu klik w GRAM (bez tego ostrzeżenie czeka)
@@ -100,7 +100,7 @@ func _acts(gap: float) -> void:
 	var play := str(_opt.get("play", "")) == "1"
 	if not play and not _opt.has("sign"):
 		return
-	var at := f.get_global_transform() * (CreditHourForm.GAMBLE if play else CreditHourForm.SEAL).get_center()
+	var at := ((f._gamble if play else f._pay) as Control).get_global_rect().get_center()
 	_mouse(at)
 	await _wait(gap)
 	_click(at)

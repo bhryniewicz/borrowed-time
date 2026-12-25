@@ -1,7 +1,8 @@
 # GearFolder – skórzana aktówka w lewym dolnym rogu pola gry, obok paska perków: na tabliczce liczba przedmiotów
 # (rodzajów). Najechana uchyla się i pokazuje dymek; klik otwiera druk „Wykaz wyposażenia” (GearSheet, na warstwie
-# `host`). Bez przedmiotów – pusta, przygaszona i nieczynna: nie reaguje na najechanie ani klik. W trakcie wyboru
-# w automacie albo innego ekranu (PanelTabs.blocked) klik odmawia dźwiękiem. Grafika: `gear_folder` (art/v3/gen_gear_list.py), klatki: spoczynek, najechana, pusta.
+# `host`). Bez przedmiotów – pusta, przygaszona i nieczynna: nie reaguje na najechanie ani klik. W trakcie wyboru w
+# automacie albo innego ekranu (PanelTabs.blocked) klik odmawia dźwiękiem. Grafika: `gear_folder`
+# (art/v3/gen_gear_list.py), klatki: spoczynek, najechana, pusta.
 class_name GearFolder
 extends Control
 

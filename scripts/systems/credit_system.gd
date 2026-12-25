@@ -99,6 +99,8 @@ static func waiver_loss_mult() -> int:
 
 
 func _should_offer() -> bool:
+	if not PhaseSystem.time_allowed(SOURCE):
+		return false  # petla pietra: czasu sie nie kupuje
 	if terms().is_empty() or Run.chute == null or Run.chute.waves < int(DB.balance.get_value("credit.offer.min_wave", 0)):
 		return false
 	return Hourglass.sand_s() < float(DB.balance.get_value("credit.offer.sand_below_s", 0.0))

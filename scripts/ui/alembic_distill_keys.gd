@@ -2,7 +2,8 @@
 # „takie same jak taby”): te same kamienne tabliczki co zakładki głównego panelu – arkusz `panel_tab_stones` i układ
 # `_tab_stone` ze slotów ramy, wiersze i ruch jak w PanelTabButton. Ikony: dłoń (bierz) i mały alembik z ekranu Alembiku
 # (destyluj), three.js → art/v3/three/alembic_distill/pack_icons.py; arkusz: kolumny = klatki, wiersze = spoczynek
-# (szara), wskazana, niedostępna. Wskazana ożywa: dłoń zaciska się, w alembiku bulgocze i kapie, w rowku zapala się
+# (szara), wskazana, niedostępna. Odstęp i osadzenie we wnęce też jak w zakładkach (bez kolumny pośrodku).
+# Wskazana ożywa: dłoń zaciska się, w alembiku bulgocze i kapie, w rowku zapala się
 # pasek. Bez napisów; co robi przycisk, mówi dymek (`tooltip_text`), także gdy jest niedostępny. W czasie losowania
 # niedostępne. Klik, klawisze 1 / 2 albo strzałki i zatwierdzenie. Sam wygląd i wybór – decyzję wykonuje
 # AlembicDistillFlow (`chosen`). „Ogranicz ruch” – bez unoszenia i klatek, zmienia się tylko kamień i kolor ikony.
@@ -14,7 +15,7 @@ signal chosen(id: String)
 const IDS: Array[String] = ["take", "more"]
 const TEXTS: Array[String] = ["UI_DISTILL_KEY_TAKE_TIP", "UI_DISTILL_KEY_MORE_TIP"]
 const KEY_SIZE := Vector2(78, 120)  # lico tabliczki
-const KEY_AT: Array[Vector2] = [Vector2(186, 771), Vector2(333, 771)]  # środki tabliczek (px panelu)
+const KEY_AT: Array[Vector2] = [Vector2(216, 765), Vector2(302, 765)]  # środki; odstęp 86 px jak w zakładkach
 const ICONS: Array[StringName] = [&"distill_ico_take", &"distill_ico_go"]
 const ICON_SIZE := Vector2(64, 72)
 const ICON_Y := 52.0  # środek ikony od góry lica, jak w zakładkach

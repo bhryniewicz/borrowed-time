@@ -35,6 +35,9 @@ var wait_phases: bool = false
 ## ktorych zostaloby mniej niz phase_sand_reserve_s. false = pelna losowosc: bot konczy bieg na 1. pietrze.
 var phase_guard: bool = true
 var phase_sand_reserve_s: float = 300.0  # ROBOCZE
+## Automat bitewny: bot kreci, gdy po zaplacie zostanie mu tyle kazdej waluty z kosztu; krecenia na krok (1 s gry).
+var battle_reserve: int = 40  # ROBOCZE
+var battle_pulls_per_step: int = 1  # ROBOCZE
 var _cache_key: Array = []
 var _cache_actions: Array[Dictionary] = []
 var _cache_state: Dictionary = {}
@@ -63,6 +66,11 @@ func _phase_allows(a: Dictionary) -> bool:
 		return true
 	if a["id"] == &"dismantle":
 		return false
+	if a["id"] == BattleReelSystem.ACTION_PULL:
+		for k: String in a["cost"]:
+			if Run.currency_value(StringName(k)) - int(a["cost"][k]) < battle_reserve:
+				return false
+		return true
 	var cost := float((a["cost"] as Dictionary).get("sand_s", 0.0))
 	return cost <= 0.0 or Hourglass.sand_s() - cost >= phase_sand_reserve_s
 
@@ -121,13 +129,13 @@ func years_step() -> void:
 		decide(picks[0])
 
 
-## Petla pietra: kreci automatem bitewnym, dopoki ma ladunek, bierze losowy perk po hordzie,
+## Petla pietra: kreci automatem bitewnym (battle_reserve), bierze losowy perk po hordzie,
 ## domyka oferte zejscia (schodzi z szansa descend_chance; gdy nie da sie zostac – zawsze), od razu
 ## wlacza horde i fale. Poza petla nic nie robi (rng stoi).
 func phase_step() -> void:
 	if not Run.is_alive or not PhaseSystem.on():
 		return
-	for i in BattleReelSystem.charges_max():
+	for i in battle_pulls_per_step:
 		for a in legal_of(BattleReelSystem.ACTION_PULL):
 			decide(a)
 	var perks := legal_of(PhaseReward.ACTION_PICK)

@@ -178,10 +178,9 @@ func _draw_back() -> void:
 		_root.draw_texture_rect(_shot, r, false)
 	elif _over:
 		_root.draw_rect(r, Pal.VOID_DEEP)
-	if not _over and hud != null:
-		r = hud.get_global_rect()
-	if _mark.visible:
-		_root.draw_rect(r if not _over else hud.get_global_rect(), Color(Pal.VOID_DEEP, DIM_A * clampf(_t / FALL_S, 0.0, 1.0)))
+	if _mark.visible:  # panel zostaje jasny
+		var field := hud.get_global_rect() if hud != null else r
+		_root.draw_rect(field, Color(Pal.VOID_DEEP, DIM_A * clampf(_t / FALL_S, 0.0, 1.0)))
 
 
 func _on_input(e: InputEvent) -> void:

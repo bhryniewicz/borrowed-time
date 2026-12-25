@@ -1,4 +1,5 @@
-# GambleDraw – losowanie „wszystko albo nic” (autor 24.12.2026): ekran gaśnie, a obok druku kręci się sam bęben – ten
+# GambleDraw – losowanie „wszystko albo nic” (autor 24.12.2026): ekran gaśnie, a dokładnie na jego środku kręci się
+# sam bęben – ten
 # sam StoneDrum co w Alembiku i bonusie, w swojej ramie i z zapadką, bez szafy, wajchy i napisów. Używają go Dział Umów
 # (kajdany zerwane / czaszka ×2) i premia na raporcie (×2 / wykuty X). Pól jest tyle, ile wynosi szansa z danych.
 # Wynik przychodzi z zewnątrz (logika rozstrzyga przed startem) – tu nic się nie losuje: taśma ma stały układ, a bęben
@@ -33,18 +34,15 @@ var _seq := PackedByteArray()
 var _dim: ColorRect
 var _group: CanvasGroup  # bęben znika jako całość
 var _drum: StoneDrum
-var _beside: Control
 
 
 ## `chance` – szansa wygranej 0…1; `win` / `lose` – znaki pól (id z assets.json), pusty `lose` – wykuty X.
-## `beside` – druk po prawej: bęben staje pośrodku pola na lewo od niego (bez druku – na środku ekranu).
-func _init(chance: float, win: StringName, lose := &"", beside: Control = null) -> void:
+func _init(chance: float, win: StringName, lose := &"") -> void:
 	name = "GambleDraw"
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	z_index = Z
 	_seq = strip(chance)
-	_beside = beside
 	_cross = lose == &""
 	_dim = ColorRect.new()
 	_dim.color = Pal.VOID_DEEP
@@ -117,11 +115,9 @@ func _field(at: int) -> Vector2i:
 	return Vector2i(StoneDrum.EMPTY, StoneDrum.CROSS) if k == LOSE and _cross else Vector2i(k, StoneDrum.PLAIN)
 
 
+## Rama bębna równo na środku ekranu (zapadka wystaje w prawo).
 func _center() -> void:
-	var room := size
-	if _beside != null:
-		room.x = (get_global_transform().affine_inverse() * _beside.global_position).x
-	_drum.position = (room * 0.5).round()
+	_drum.position = (size * 0.5).round()
 
 
 func _gui_input(e: InputEvent) -> void:

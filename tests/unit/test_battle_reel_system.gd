@@ -1,10 +1,15 @@
 extends GutTest
-# Automat bitewny: linia -> zaklecie -> skutek, ladunki, przelaczanie akcji miedzy trybami, zapis w srodku hordy.
+# Automat bitewny: komory (collect) i linie (lines) -> zaklecie -> skutek, platnosc waluta i ladunkami, przelaczanie
+# akcji miedzy trybami, zapis w srodku hordy.
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const BOSS_HP := 20
 const LINES := 8
+const CELLS := 9
+const RICH := 1000
+## Dotychczasowe zasady: trojki w linii za ladunki.
+const OLD_RULES := {"battle_reels.mode": "lines", "battle_reels.pay": "charges"}
 ## Horda, ktorej test nie zdazy skonczyc.
 const PLANS := [[{"kind": "horde", "count": 30}], [{"kind": "horde", "count": 1}]]
 
@@ -25,11 +30,34 @@ func _horde(overrides: Dictionary = {}) -> void:
 	o.merge(overrides, true)
 	Flow.start(o, PLANS)
 	assert_true(Flow.until(PhaseSystem.HORDE))
+	_set_blood(RICH)
 
 
-## Worek z jednym symbolem = wszystkie 8 linii trafione tym zakleciem.
+func _set_blood(n: int) -> void:
+	Run.blood = n
+
+
+## Worek z jednym symbolem: 9 symboli do jednej komory albo wszystkie 8 linii tego zaklecia.
 func _only(spell: String) -> Dictionary:
 	return {"battle_reels.symbols": [{"id": spell, "weight": 1, "spell": spell}]}
+
+
+func _need(spell: String, n: int) -> Dictionary:
+	return {"battle_reels.spells.%s.charge_need" % spell: n}
+
+
+func _all(parts: Array) -> Dictionary:
+	var out := {}
+	for p: Dictionary in parts:
+		out.merge(p, true)
+	return out
+
+
+func _meter(spell: String) -> Dictionary:
+	for m: Dictionary in Run.battle.meters_json():
+		if m["id"] == spell:
+			return m
+	return {}
 
 
 func _spell_num(spell: String, key: String) -> float:
@@ -50,6 +78,7 @@ func test_modes_switch_actions() -> void:
 	assert_eq(Flow.action(&"battle_pull")["why_disabled"], PhaseSystem.WHY_WRONG_PHASE)
 	assert_true(bool(Flow.action(&"pull_lever")["enabled"]))
 	assert_true(Flow.until(PhaseSystem.HORDE))
+	_set_blood(RICH)
 	assert_true(bool(Flow.action(&"battle_pull")["enabled"]))
 	assert_eq(Flow.action(&"battle_pull")["kind"], BattleReelSystem.KIND)
 	assert_eq(Flow.action(&"pull_lever")["why_disabled"], BattleReelSystem.WHY_BATTLE_MODE)
@@ -64,7 +93,8 @@ func test_flag_off_has_no_battle_reels() -> void:
 
 
 func test_charges_spend_and_refill() -> void:
-	_horde()
+	_horde(OLD_RULES)
+	_set_blood(0)
 	var cap := BattleReelSystem.charges_max()
 	assert_eq(Run.battle.charges, cap, "komplet na wejsciu")
 	var sand := Run.sand_ticks
@@ -97,8 +127,8 @@ func test_line_reads_grid() -> void:
 	assert_eq(BattleReelSystem.spells_for(["a", "b", "c", "d", "e", "f", "g", "h", "i"]), [])
 
 
-func test_pull_casts_and_reports() -> void:
-	_horde(_only("overtime"))
+func test_lines_mode_casts_and_reports() -> void:
+	_horde(_all([OLD_RULES, _only("overtime")]))
 	var sand := Run.sand_ticks
 	assert_true(Flow.act(&"battle_pull"))
 	var spun: Dictionary = rec.call(&"of", "battle_reels_spun")[0]
@@ -107,6 +137,9 @@ func test_pull_casts_and_reports() -> void:
 	assert_eq(int(spun["spells"][0]["count"]), LINES)
 	assert_eq(int(spun["charges"]), BattleReelSystem.charges_max() - 1)
 	assert_eq(str(rec.call(&"of", "spell_cast")[0]["id"]), "overtime")
+	assert_eq(str(rec.call(&"of", "spell_cast")[0]["source"]), BattleReelSystem.FROM_LINE)
+	assert_eq(spun["meters"], [])
+	assert_eq(spun["fired"], ["overtime"])
 	assert_eq(Run.sand_ticks - sand, DB.balance.s_to_ticks(_spell_num("overtime", "value") * LINES))
 	var j: Dictionary = GameAPI.snapshot()["run"]["battle_reels"]
 	for k: String in ["enabled", "grid", "charges", "charges_max", "next_charge_s", "symbols", "last", "active"]:
@@ -204,11 +237,118 @@ func test_leaving_battle_ends_spells() -> void:
 	assert_eq(Run.battle.charges, 0)
 
 
-func test_blast_locked_by_weight() -> void:
+func test_six_meters_in_symbol_order() -> void:
 	Flow.start()
-	assert_eq(BattleReelSystem.symbol_ids(), ["bolt", "mark", "frenzy", "blood_rain", "overtime"] as Array[String])
-	assert_true((DB.balance.get_value("battle_reels.spells") as Dictionary).has("blast"))
+	var ids: Array[String] = ["bolt", "mark", "frenzy", "blood_rain", "overtime", "blast"]
+	assert_eq(BattleReelSystem.symbol_ids(), ids)
+	assert_eq(BattleReelSystem.meter_ids(), ids)
 	assert_eq(BattleReelSystem.validate(), [] as Array[String])
+
+
+func test_pull_collects_every_symbol() -> void:
+	_horde()
+	assert_true(Flow.act(&"battle_pull"))
+	var last: Dictionary = Run.battle.to_json()["last"]
+	var sum := 0
+	for id: String in last["gained"]:
+		assert_eq(int(last["gained"][id]), Run.battle.grid.count(id), id)
+		sum += int(last["gained"][id])
+	assert_eq(sum, CELLS)
+	var spun: Dictionary = rec.call(&"of", "battle_reels_spun")[0]
+	for k: String in ["mode", "pay", "cost", "meters", "gained", "fired", "spells", "lines"]:
+		assert_true(spun.has(k), k)
+	assert_eq(spun["meters"], Run.battle.to_json()["meters"])
+
+
+func test_meter_fires_at_need_and_keeps_surplus() -> void:
+	_horde(_all([_only("overtime"), _need("overtime", CELLS + 2)]))
+	assert_true(Flow.act(&"battle_pull"))
+	assert_eq(_meter("overtime"), {"id": "overtime", "have": CELLS, "need": CELLS + 2})
+	assert_eq(rec.call(&"count", "spell_cast"), 0)
+	assert_eq(Run.battle.to_json()["last"]["fired"], [])
+	var sand := Run.sand_ticks
+	assert_true(Flow.act(&"battle_pull"))
+	assert_eq(int(_meter("overtime")["have"]), CELLS - 2, "nadwyzka przechodzi dalej")
+	assert_eq(Run.battle.to_json()["last"]["fired"], ["overtime"])
+	assert_eq(Run.sand_ticks - sand, DB.balance.s_to_ticks(_spell_num("overtime", "value")))
+	assert_eq(str(rec.call(&"of", "spell_cast")[0]["source"]), BattleReelSystem.FROM_METER)
+
+
+func test_exact_need_empties_and_double_need_casts_stronger() -> void:
+	_horde(_all([_only("overtime"), _need("overtime", 4)]))
+	var sand := Run.sand_ticks
+	assert_true(Flow.act(&"battle_pull"))
+	assert_eq(int(_meter("overtime")["have"]), 1)
+	assert_eq(rec.call(&"count", "spell_cast"), 1)
+	assert_eq(int(rec.call(&"of", "spell_cast")[0]["count"]), 2)
+	assert_eq(Run.sand_ticks - sand, DB.balance.s_to_ticks(_spell_num("overtime", "value") * 2))
+	DB.balance.override("battle_reels.spells.overtime.charge_need", CELLS + 1)
+	assert_true(Flow.act(&"battle_pull"))
+	assert_eq(int(_meter("overtime")["have"]), 0, "dokladnie prog")
+
+
+func test_many_spells_in_one_pull_keep_symbol_order() -> void:
+	var o := {"battle_reels.symbols": [{"id": "x", "weight": 1, "spell": "frenzy"}]}
+	_horde(_all([o, _need("frenzy", 1)]))
+	DB.balance.override("battle_reels.symbols", DB.balance.get_value("battle_reels.symbols") + [
+		{"id": "y", "weight": 1, "spell": "overtime"}, {"id": "z", "weight": 1, "spell": "blood_rain"}])
+	for id: String in ["overtime", "blood_rain"]:
+		Run.battle.meters[id] = 1
+		DB.balance.override("battle_reels.spells.%s.charge_need" % id, 1)
+	assert_true(Flow.act(&"battle_pull"))
+	var ids: Array = rec.call(&"of", "spell_cast").map(func(p: Dictionary) -> String: return str(p["id"]))
+	assert_eq(ids.slice(ids.size() - 2), ["overtime", "blood_rain"], "kolejnosc z listy symboli")
+	assert_eq(Run.battle.to_json()["last"]["fired"], ids)
+
+
+func test_currency_pays_and_blocks() -> void:
+	_horde(_all([_only("frenzy"), {"battle_reels.cost": {"blood": 30}}]))
+	_set_blood(65)
+	assert_eq(Flow.action(&"battle_pull")["cost"], {"blood": 30})
+	assert_true(Flow.act(&"battle_pull"))
+	assert_true(Flow.act(&"battle_pull"))
+	assert_eq(Run.blood, 5)
+	assert_eq(Flow.action(&"battle_pull")["why_disabled"], CounterSystem.WHY_NO_CURRENCY)
+	assert_false(Flow.act(&"battle_pull"))
+	assert_eq(Run.blood, 5)
+	assert_eq(Run.battle.charges, 0)
+	assert_eq(BattleReelSystem.charges_max(), 0)
+	assert_eq(Run.battle.to_json()["cost"], {"blood": 30})
+
+
+func test_pay_both_needs_charge_and_currency() -> void:
+	_horde({"battle_reels.pay": "both", "battle_reels.cost": {"blood": 10}})
+	var cap := BattleReelSystem.charges_max()
+	assert_gt(cap, 0)
+	_set_blood(5)
+	assert_eq(Flow.action(&"battle_pull")["why_disabled"], CounterSystem.WHY_NO_CURRENCY)
+	_set_blood(RICH)
+	for i in cap:
+		assert_true(Flow.act(&"battle_pull"))
+	assert_eq(Flow.action(&"battle_pull")["why_disabled"], BattleReelSystem.WHY_NO_CHARGE)
+	assert_eq(Run.blood, RICH - cap * 10)
+
+
+func test_overtime_pause_is_only_exposed() -> void:
+	_horde(_all([_only("overtime"), _need("overtime", 1)]))
+	assert_eq(Run.battle.to_json()["spell_pause_s"], {"overtime": 0.0})
+	DB.balance.override("battle_reels.spells.overtime.pause_s", 1.5)
+	assert_true(Flow.act(&"battle_pull"))
+	assert_eq(float(GameAPI.snapshot()["run"]["battle_reels"]["spell_pause_s"]["overtime"]), 1.5)
+	assert_false(Hourglass.is_paused(), "pauza to sprawa widoku")
+
+
+func test_meters_persist() -> void:
+	var h := {"kind": "horde", "count": 1}
+	for mode: String in ["floor", "battle"]:
+		Flow.start({"battle_reels.meters_persist": mode}, [[h, h], [h]])
+		assert_true(Flow.until(PhaseSystem.HORDE))
+		Run.battle.meters["bolt"] = 3
+		assert_true(Flow.until(PhaseSystem.OFFER))
+		assert_eq(int(_meter("bolt")["have"]), 3 if mode == "floor" else 0, mode)
+		Flow.act(&"descend_floor")
+		assert_eq(int(_meter("bolt")["have"]), 0, "nowe pietro")
+		Flow.stop()
 
 
 func test_save_mid_horde_keeps_spells_and_rng() -> void:

@@ -1,10 +1,14 @@
-# Automat bitewny (24.12.2026, FALA 2; dziala tylko w petli pietra – PhaseSystem, tryb battle). Akcja battle_pull:
-# zdejmuje 1 ladunek (bez kosztu czasu), losuje siatke wagami battle_reels.symbols (strumien Rng battle_reels), linie –
-# te same co w zwyklym automacie (reels.lines, bez wilda). Linia 3× symbol = zaklecie symbolu; n linii tego samego
-# zaklecia w jednym kreceniu = jedno rzucenie n razy mocniejsze (na czas: dluzsze o n; natychmiastowe: n razy).
-# Zaklecia to dane battle_reels.spells{id: {effect}} wykonywane przez EffectSystem (zrodlo spell:<id>); wzmacniaja
-# Maszyny, nie zastepuja ich. Koniec trybu battle zdejmuje trwajace zaklecia.
-# Ladunki: pelne przy wejsciu w tryb battle, potem +1 co charge_every_s do charges_max (stoi w pauzie).
+# Automat bitewny (24.12.2026; dziala tylko w petli pietra – PhaseSystem, tryb battle). Akcja battle_pull placi
+# (battle_reels.pay: currency – slownik battle_reels.cost, charges – 1 ladunek, both), losuje siatke wagami
+# battle_reels.symbols (strumien Rng battle_reels) i odpala zaklecia wg battle_reels.mode:
+#  - collect (domyslny): wszystkie symbole siatki wpadaja do komor (meters, jedna na zaklecie); komora, ktora zbierze
+#    spells.<id>.charge_need, rzuca zaklecie sama i traci prog (nadwyzka zostaje). Kolejnosc: lista symbols.
+#    meters_persist: floor = komory do konca pietra, battle = zeruja sie po kazdej walce;
+#  - lines: linia 3× symbol = zaklecie (linie te same co w zwyklym automacie, reels.lines, bez wilda).
+# n progow albo n linii tego samego zaklecia w jednym kreceniu = jedno rzucenie n razy mocniejsze (na czas: dluzsze
+# o n; natychmiastowe: n razy). Zaklecia to dane battle_reels.spells{id: {effect}} wykonywane przez EffectSystem
+# (zrodlo spell:<id>); wzmacniaja Maszyny, nie zastepuja ich. Koniec trybu battle zdejmuje trwajace zaklecia.
+# Ladunki (charges, both): komplet przy wejsciu w tryb battle, potem +1 co charge_every_s (stoi w pauzie).
 # W trybie battle pull_lever i moc klasy sa wylaczone (battle_mode). Zdarzenia: battle_reels_spun, spell_cast.
 class_name BattleReelSystem
 extends RefCounted
@@ -14,15 +18,32 @@ const KIND: StringName = &"battle"
 const ACTION_PULL: StringName = &"battle_pull"
 const WHY_BATTLE_MODE: StringName = &"battle_mode"
 const WHY_NO_CHARGE: StringName = &"no_charge"
+const MODE_COLLECT := "collect"
+const MODE_LINES := "lines"
+const PAY_CURRENCY := "currency"
+const PAY_CHARGES := "charges"
+const PAY_BOTH := "both"
+const PERSIST_FLOOR := "floor"
+const PERSIST_BATTLE := "battle"
+## Zrodlo zaklecia (spell_cast.source): komora albo linia.
+const FROM_METER := "meter"
+const FROM_LINE := "line"
+## Waluty, ktorymi wolno placic (battle_reels.cost), i powod currency_changed.
+const CURRENCIES: Array[String] = ["blood", "souls", "scrap"]
+const SOURCE_PULL: StringName = &"battle_pull"
 const SOURCE_PREFIX := "spell:"
 
 var charges: int = 0
 ## Do nastepnego ladunku (0 = komplet).
 var charge_left_ticks: int = 0
-## Ostatnie krecenie: siatka (id symboli wierszami), linie (indeksy reels.lines), zaklecia [{id, count, lines}].
+## Komory: id zaklecia -> zebrane symbole (tryb collect; brak klucza = 0).
+var meters: Dictionary = {}
+## Ostatnie krecenie: siatka (id symboli wierszami), linie (indeksy reels.lines), zaklecia [{id, count, lines}]
+## i symbole dolozone do komor {id zaklecia: ile}.
 var grid: Array[String] = []
 var last_lines: Array[int] = []
 var last_spells: Array = []
+var last_gained: Dictionary = {}
 ## Krecenia w tym zyciu.
 var spins: int = 0
 var in_battle: bool = false
@@ -57,8 +78,44 @@ static func active() -> bool:
 	return enabled() and Run.phase.mode() == PhaseSystem.MODE_BATTLE
 
 
+static func collects() -> bool:
+	return str(_cfg("mode", MODE_COLLECT)) == MODE_COLLECT
+
+
+## Pojemnosc ladunkow; 0, gdy krecenie placi sama waluta.
 static func charges_max() -> int:
-	return int(_cfg("charges_max", 0))
+	return 0 if _pay() == PAY_CURRENCY else int(_cfg("charges_max", 0))
+
+
+## Koszt krecenia {waluta: ile}; {} przy samych ladunkach.
+static func cost() -> Dictionary:
+	var out := {}
+	if _pay() != PAY_CHARGES:
+		var c: Dictionary = _cfg("cost", {})
+		for k: String in c:
+			out[k] = int(c[k])
+	return out
+
+
+static func charge_need(id: String) -> int:
+	return maxi(1, int(_cfg("spells.%s.charge_need" % id, 1)))
+
+
+## Zaklecia, ktore moga wypasc – kolejnosc komor i rzucania.
+static func meter_ids() -> Array[String]:
+	var out: Array[String] = []
+	for sym in symbol_ids():
+		var id := _spell_of(sym)
+		if id != "" and not out.has(id):
+			out.append(id)
+	return out
+
+
+func meters_json() -> Array:
+	if not collects():
+		return []
+	return meter_ids().map(func(id: String) -> Dictionary:
+		return {"id": id, "have": int(meters.get(id, 0)), "need": charge_need(id)})
 
 
 ## Symbole, ktore moga wypasc (waga > 0), w kolejnosci z danych.
@@ -103,9 +160,9 @@ func actions() -> Array[Dictionary]:
 	var why: StringName = &""
 	if not active():
 		why = PhaseSystem.WHY_WRONG_PHASE
-	elif charges <= 0:
-		why = WHY_NO_CHARGE
-	out.append({"id": ACTION_PULL, "kind": KIND, "params": {}, "cost": {}, "enabled": why == &"",
+	else:
+		why = _pay_block()
+	out.append({"id": ACTION_PULL, "kind": KIND, "params": {}, "cost": cost(), "enabled": why == &"",
 		"why_disabled": why, "label_key": "ACTION_BATTLE_PULL"})
 	return out
 
@@ -119,15 +176,17 @@ func to_json() -> Dictionary:
 		if left > 0.0:
 			running.append({"id": id, "left_s": left})
 	return {
-		"enabled": true, "grid": grid.duplicate(), "charges": charges, "charges_max": charges_max(),
+		"enabled": true, "mode": str(_cfg("mode", MODE_COLLECT)), "pay": _pay(), "cost": cost(),
+		"meters": meters_json(), "grid": grid.duplicate(), "charges": charges, "charges_max": charges_max(),
 		"next_charge_s": DB.balance.ticks_to_s(charge_left_ticks), "symbols": symbol_ids(), "spins": spins,
-		"last": {"lines": last_lines.duplicate(), "spells": last_spells.duplicate(true)}, "active": running,
+		"last": _last_json(), "active": running, "spell_pause_s": _pauses_json(),
 	}
 
 
 # --- krecenie --------------------------------------------------------------------------------------------------
 
-## Wejscie w tryb battle: komplet ladunkow; wyjscie: koniec trwajacych zaklec. Wola PhaseSystem przy zmianie fazy.
+## Wejscie w tryb battle: komplet ladunkow; wyjscie: koniec trwajacych zaklec (i komor przy meters_persist battle).
+## Wola PhaseSystem przy zmianie fazy.
 func sync() -> void:
 	if in_battle == active():
 		return
@@ -136,13 +195,24 @@ func sync() -> void:
 	charges = charges_max() if in_battle else 0
 	if not in_battle:
 		Run.effects.remove_all(SOURCE_PREFIX)
+		if str(_cfg("meters_persist", PERSIST_FLOOR)) == PERSIST_BATTLE:
+			meters = {}
 
 
-## Akcja battle_pull (GameAPI.decide sprawdzil ladunek i tryb).
+## PhaseSystem: nowe pietro zaczyna z pustymi komorami.
+func enter_floor() -> void:
+	meters = {}
+
+
+## Akcja battle_pull (GameAPI.decide sprawdzil zaplate i tryb).
 func pull() -> Dictionary:
-	charges -= 1
-	if charge_left_ticks <= 0:
-		charge_left_ticks = _charge_ticks()
+	var price := cost()
+	for k: String in price:
+		Run.spend(StringName(k), int(price[k]), SOURCE_PULL)
+	if charges_max() > 0:
+		charges -= 1
+		if charge_left_ticks <= 0:
+			charge_left_ticks = _charge_ticks()
 	spins += 1
 	var ids: Array = []
 	var weights: Array = []
@@ -152,17 +222,31 @@ func pull() -> Dictionary:
 	grid = []
 	for _i in ReelSystem.cols() * ReelSystem.rows():
 		grid.append(str(Rng.pick_weighted(STREAM, ids, weights)))
-	last_spells = spells_for(grid)
+	last_gained = {}
+	last_spells = _collect() if collects() else spells_for(grid)
 	last_lines = []
 	for s: Dictionary in last_spells:
 		last_lines.append_array(s["lines"])
 	last_lines.sort()
-	var payload := {"grid": grid.duplicate(), "lines": last_lines.duplicate(), "spells": last_spells.duplicate(true),
-		"charges": charges}
+	var payload := {"grid": grid.duplicate(), "charges": charges, "mode": str(_cfg("mode", MODE_COLLECT)),
+		"pay": _pay(), "cost": price, "meters": meters_json()}.merged(_last_json())
 	EventBus.emit(&"battle_reels_spun", payload)
 	for s: Dictionary in last_spells:
 		_cast(str(s["id"]), int(s["count"]))
 	return payload
+
+
+## Tryb collect: siatka do komor, pelne komory oddaja prog -> zaklecia [{id, count (ile progow), lines []}].
+func _collect() -> Array:
+	var out: Array = []
+	for id in meter_ids():
+		last_gained[id] = grid.filter(func(sym: String) -> bool: return _spell_of(sym) == id).size()
+		var have := int(meters.get(id, 0)) + int(last_gained[id])
+		var need := charge_need(id)
+		meters[id] = have % need
+		if have >= need:
+			out.append({"id": id, "count": floori(have / float(need)), "lines": []})
+	return out
 
 
 ## applied false = zaklecie nie mialo na czym dzialac (np. Piorun bez pracujacej Maszyny).
@@ -178,13 +262,44 @@ func _cast(id: String, count: int) -> void:
 				Run.phase.refill()  # Maszyny biora nastepnych, zanim zaklecie uderzy drugi raz
 			applied = Run.effects.apply_effect(effect, _source(id)) or applied
 	EventBus.emit(&"spell_cast", {"id": id, "count": count, "applied": applied, "duration_s": spell_left_s(id),
-		"depth": Run.phase.depth, "wave": Run.phase.wave_idx + 1})
+		"source": FROM_METER if collects() else FROM_LINE, "depth": Run.phase.depth, "wave": Run.phase.wave_idx + 1})
 
 
 # --- pomocnicze ------------------------------------------------------------------------------------------------
 
 static func _cfg(key: String, default: Variant) -> Variant:
 	return DB.balance.get_value("battle_reels.%s" % key, default)
+
+
+static func _pay() -> String:
+	return str(_cfg("pay", PAY_CURRENCY))
+
+
+## "" = stac na krecenie; inaczej no_charge / no_currency.
+func _pay_block() -> StringName:
+	if _pay() != PAY_CURRENCY and charges <= 0:
+		return WHY_NO_CHARGE
+	var price := cost()
+	for k: String in price:
+		if Run.currency_value(StringName(k)) < int(price[k]):
+			return CounterSystem.WHY_NO_CURRENCY
+	return &""
+
+
+## {id zaklecia: s} – ile UI ma zatrzymac gre na animacje zaklecia (spells.<id>.pause_s; logika sama nie pauzuje).
+static func _pauses_json() -> Dictionary:
+	var out := {}
+	var spells: Dictionary = _cfg("spells", {})
+	for id: String in spells:
+		if (spells[id] as Dictionary).has("pause_s"):
+			out[id] = float(spells[id]["pause_s"])
+	return out
+
+
+## Ostatnie krecenie (snapshot last i zdarzenie battle_reels_spun).
+func _last_json() -> Dictionary:
+	return {"lines": last_lines.duplicate(), "spells": last_spells.duplicate(true), "gained": last_gained.duplicate(),
+		"fired": last_spells.map(func(s: Dictionary) -> String: return str(s["id"]))}
 
 
 static func _charge_ticks() -> int:
@@ -216,7 +331,15 @@ static func _spell_of(sym: String) -> String:
 static func validate() -> Array[String]:
 	var out: Array[String] = []
 	var spells: Dictionary = _cfg("spells", {})
-	if charges_max() < 1 or float(_cfg("charge_every_s", 0.0)) <= 0.0:
+	for rule: Array in [["mode", [MODE_COLLECT, MODE_LINES]], ["pay", [PAY_CURRENCY, PAY_CHARGES, PAY_BOTH]],
+			["meters_persist", [PERSIST_FLOOR, PERSIST_BATTLE]]]:
+		if not (rule[1] as Array).has(str(_cfg(rule[0], ""))):
+			out.append("balance.json battle_reels.%s: dozwolone %s" % [rule[0], ", ".join(rule[1])])
+	var price: Dictionary = _cfg("cost", {})
+	for k: String in price:
+		if not CURRENCIES.has(k) or int(price[k]) < 0:
+			out.append("balance.json battle_reels.cost: '%s' – znana waluta i kwota >= 0" % k)
+	if int(_cfg("charges_max", 0)) < 1 or float(_cfg("charge_every_s", 0.0)) <= 0.0:
 		out.append("balance.json battle_reels: charges_max >= 1 i charge_every_s > 0")
 	var total := 0.0
 	for s: Dictionary in _cfg("symbols", []):
@@ -226,6 +349,8 @@ static func validate() -> Array[String]:
 	if total <= 0.0:
 		out.append("balance.json battle_reels.symbols: suma wag musi byc > 0")
 	for id: String in spells:
+		if int((spells[id] as Dictionary).get("charge_need", 0)) < 1:
+			out.append("balance.json battle_reels.spells.%s: charge_need musi byc >= 1" % id)
 		var effect: Dictionary = (spells[id] as Dictionary).get("effect", {})
 		if not EffectSystem.is_implemented(StringName(str(effect.get("type", "")))):
 			out.append("balance.json battle_reels.spells.%s: efekt nie jest implemented" % id)

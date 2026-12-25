@@ -194,9 +194,11 @@ func sand_s() -> float:
 	return DB.balance.ticks_to_s(Run.sand_ticks)
 
 
-func add_sand(ticks: int, source: StringName) -> void:
-	if ticks <= 0 or not Run.is_alive:
-		return
+## Jedyne wejscie dolewek czasu. W petli pietra przechodza tylko zrodla z phase.time_sources (PhaseSystem.
+## time_allowed). false = nic nie dodano.
+func add_sand(ticks: int, source: StringName) -> bool:
+	if ticks <= 0 or not Run.is_alive or not PhaseSystem.time_allowed(source):
+		return false
 	Run.sand_ticks += ticks
 	_out_emitted = false
 	EventBus.emit(&"sand_added", {
@@ -204,6 +206,7 @@ func add_sand(ticks: int, source: StringName) -> void:
 	})
 	_emit_sand(source)
 	_check_alarm()
+	return true
 
 
 ## Ustawia piasek na nowo w trakcie zycia (wejscie na pietro – PhaseSystem) -> sand_changed {reason: source}.
@@ -248,7 +251,7 @@ func kill_bonus() -> float:
 ## kill_bonus_cap_s_per_min w oknie kroczacym. Dodaje min(amount_s, reszta limitu) ze zrodlem `source`.
 ## Zwraca dodane sekundy (0 = limit wyczerpany -> kill_bonus_capped {given_s, cap_s, source, requested_s}).
 func add_kill_sand(amount_s: float, source: StringName) -> float:
-	if amount_s <= 0.0 or not Run.is_alive:
+	if amount_s <= 0.0 or not Run.is_alive or not PhaseSystem.time_allowed(source):
 		return 0.0
 	var now := Run.life_time_ticks
 	var window := DB.balance.s_to_ticks(float(DB.balance.get_value("hourglass.kill_bonus_window_s", 0.0)))
@@ -291,7 +294,7 @@ func kill_cap_left_s() -> float:
 
 ## Podglad add_kill_sand bez skutkow (F9: podglad = wykonanie w tym samym ticku): ile sekund faktycznie wejdzie.
 func kill_sand_preview(amount_s: float) -> float:
-	if amount_s <= 0.0 or not Run.is_alive:
+	if amount_s <= 0.0 or not Run.is_alive or not PhaseSystem.time_allowed(SOURCE_KILL):
 		return 0.0
 	return minf(amount_s, kill_cap_left_s())
 

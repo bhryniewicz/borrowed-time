@@ -4,9 +4,9 @@
 class_name CreditHourGamble
 extends PaperChoice
 
-const WORD_PX := 42
+const WORD_PX := 40
 const WORD_DY := 6.0  # wielkie litery optycznie na środku pola
-const WHY := Rect2(0, 146, 0, 30)
+const WHY := Rect2(0, 142, 0, 30)
 
 
 func _init(r: Rect2) -> void:

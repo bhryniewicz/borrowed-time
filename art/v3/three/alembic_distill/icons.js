@@ -1,6 +1,7 @@
 // Ikony tabliczek destylacji: `icon_go` (ten sam alembik co ilustracja ekranu – gen_alembic_still.py, pomniejszony)
 // i `icon_take` (dłoń, która zaciska się przy najechaniu). Prawdziwe bryły, rzut równoległy, 1 jednostka = 1 px ikony
-// 64×72, render ×S (solids.js); w piksele, tony i obrys zakładek zamienia go pack_icons.py.
+// 64×72, render ×S (solids.js); w piksele, tony i obrys zakładek zamienia go pack_icons.py. `icon_arch` – uproszczony
+// alembik w łuku panelu (96×96, ta sama kratka i te same numery części; wkleja go pack_panel.py).
 import * as THREE from 'three';
 import { solids } from './solids.js';
 
@@ -91,7 +92,27 @@ function hand(i, n) {
   return g;
 }
 
+// --- alembik w łuku: tylko bańka, szyjka, rura i odbieralnik; bez podstawy, nitów, bąbli i kropli ---
+function arch() {
+  const k = solids(96, 96, S), g = new THREE.Group();
+  const X = 36, Y = 61, B = 25, X2 = 80, Y2 = 65, B2 = 10.5;
+  const ball = (x, y, r) => { const m = k.mesh(new THREE.SphereGeometry(r, 48, 32), 3); m.position.copy(k.V(x, y)); return m; };
+  const pane = (x, y, r, top, id, z) => {  // przekrój bańki od poziomu `top` w dół
+    const p = [];
+    for (let a = 0; a <= 72; a++) { const q = a / 72 * Math.PI * 2, v = k.V(x + r * Math.cos(q), Math.max(top, y + r * Math.sin(q))); p.push(new THREE.Vector2(v.x, v.y)); }
+    const m = k.mesh(new THREE.ShapeGeometry(new THREE.Shape(p)), id); m.position.z = z; return m;
+  };
+  g.add(ball(X, Y, B), pane(X, Y, B - 4, -99, 4, 40), pane(X, Y, B - 4, 61, 5, 41));
+  g.add(ball(X2, Y2, B2), pane(X2, Y2, B2 - 3.5, -99, 4, 40), pane(X2, Y2, B2 - 3.5, 66, 5, 41));
+  g.add(k.lathe(X, [[14, 7], [40, 7]], 3), k.lathe(X, [[8, 0], [8, 11], [15, 11], [15, 7]], 7, 12), k.lathe(X, [[33, 7], [33, 10], [38, 10], [38, 7]], 7, 12));
+  g.add(k.tube([[41, 22], [54, 20], [68, 23], [77, 33], [80, 48]], 4.6, 8, 2));
+  g.add(k.lathe(X2, [[47, 0], [47, 8], [53, 8], [53, 4]], 7, 14));
+  g.add(k.tube([[X - 16, Y - 2], [X - 14, Y - 9], [X - 8, Y - 15]], 1.5, 13, 42));
+  return k.shoot('icon_arch', g);
+}
+
 export async function make(kind) {
+  if (kind === 'icon_arch') return { frames: 1, render: arch };
   const n = kind === 'icon_go' ? 8 : 6, build = kind === 'icon_go' ? still : hand;
   return { frames: n, render: (i) => shoot(kind, build(i, n)) };
 }

@@ -1,9 +1,10 @@
 # CreditHourForm – druk „Przedłużenie terminu” (`WNIOSEK N-1`) na ekranie działu umów, w stylu druku poziomu
 # (LevelOrderForm): papier `form_credit` (art/v3/gen_credit_hour.py) o oderwanych brzegach, pismo maszynowe (DocFont).
-# Na druku: wykonawca, powód, dodatkowy czas, trzy kary do wyboru (CreditHourTerm – ikona i ilość), a na dole z lewej
-# opcja WSZYSTKO ALBO NIC (CreditHourGamble), z prawej pole stempla PŁACĘ (CreditHourSeal). Na druku zostaje zawsze
+# Na druku: wykonawca, powód, dodatkowy czas, trzy kary do wyboru (CreditHourTerm – ikona i ilość), niżej z lewej
+# opcja WSZYSTKO ALBO NIC (CreditHourGamble), z prawej pole stempla (CreditHourSeal), a w stopce – jak na raporcie –
+# mała strzałka z dopiskiem „Płacę” (autor 24.12.2026). Na druku zostaje zawsze
 # najwyżej jeden odcisk: teczka działu (zapłacono) albo wynik losowania (`stamp_verdict`).
-# Przebieg: zaznaczona kara → klik w pole stempla → stempel spada (te same czasy co SurvivorForm) → w chwili uderzenia
+# Przebieg: zaznaczona kara → strzałka „Płacę” → stempel spada (te same czasy co SurvivorForm) → w chwili uderzenia
 # sygnał `stamped`; klik w grę → sygnał `gambled`, losowanie prowadzi ekran (GambleDraw). „Ogranicz ruch”:
 # druk od razu gotowy, bez stempla i drgań. Nic nie liczy – dane ze snapshotu.
 class_name CreditHourForm
@@ -18,28 +19,33 @@ const TEXT_X := 36.0
 const TEXT_W := 814.0
 const FIELD_X := 280.0  # lewa krawędź wpisanych wartości
 const HEAD := Rect2(36, 31, 814, 24)
-# Linie arkusza (gen_credit_hour.py): 142 pod tytułem, 196 i 250 wiersze, 348 nad karami, 746 nad polem stempla.
-const TITLE := Rect2(36, 90, 814, 50)
-const WHO_Y := 143.0
-const WHY_Y := 197.0
-const FIELD_H := 54.0
-const HOURS := Rect2(36, 255, 814, 92)
-const PICK := Rect2(36, 368, 814, 36)
-const TERMS_Y := 416.0
-const TERM_H := 106.0
-const WATCH := Vector2(51, 50)  # zegarek tuż za liczbą, stoi na jej linii (art/v3/gen_time_icon.py)
+# Linie arkusza (gen_credit_hour.py): 130 pod tytułem, 178 i 226 wiersze, 310 nad karami, 674 nad polem
+# stempla, 882 nad stopką (jak na raporcie).
+const TITLE := Rect2(36, 82, 814, 46)
+const WHO_Y := 131.0
+const WHY_Y := 179.0
+const FIELD_H := 48.0
+const HOURS := Rect2(36, 230, 814, 80)
+const PICK := Rect2(36, 322, 814, 34)
+const TERMS_Y := 362.0
+const TERM_H := 101.0
+const WATCH := Vector2(45, 44)  # zegarek tuż za liczbą, stoi na jej linii (art/v3/gen_time_icon.py)
 const WATCH_GAP := 12.0
-const WATCH_Y := 13.0  # od góry wiersza HOURS
-const GAMBLE := Rect2(36, 780, 400, 190)  # oba pola równe (autor 24.12.2026)
-const SEAL := Rect2(450, 780, 400, 190)  # gen_credit_hour.py: SEAL
+const WATCH_Y := 12.0  # od góry wiersza HOURS
+const GAMBLE := Rect2(36, 686, 400, 184)  # oba pola równe (autor 24.12.2026)
+const SEAL := Rect2(450, 686, 400, 184)  # gen_credit_hour.py: SEAL
+const PAY_MID := Vector2(818, 946)  # strzałka w stopce, jak „dalej” na raporcie
+const PAY_GAP := 18.0
+const PAY_PX := 26
+const DONE_A := 0.45  # przygaszona stopka
 const VERDICT_WON := &"stamp_waived"  # zerwane kajdany: kara umorzona
 const VERDICT_LOST := &"stamp_double"  # rogata czaszka ×2
 const VERDICT_END := &"stamp_abandoned"  # rozdarty druk: przegrana bez pokrycia kończy zlecenie
-# Pismo jak na druku poziomu (LevelOrderForm.TYPE): tytuł, liczba, etykieta, opis.
-const TITLE_PX := 46
-const VALUE_PX := 58
-const NOTE_PX := 26
-const TEXT_PX := 23
+# Pismo o stopień mniejsze niż na druku poziomu, żeby zmieściła się stopka: tytuł, liczba, etykieta, opis.
+const TITLE_PX := 42
+const VALUE_PX := 50
+const NOTE_PX := 24
+const TEXT_PX := 22
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
 const SLIDE_S := 0.45
@@ -54,6 +60,8 @@ var picked := ""
 var _body: Control
 var _seal: CreditHourSeal
 var _gamble: CreditHourGamble
+var _pay: ArrowButton
+var _pay_note: Label
 var _tool: TextureRect
 var _slide_t := -1.0  # < 0 – jeszcze schowany
 var _stamp_t := -1.0  # < 0 – stempel nie ruszył
@@ -104,12 +112,43 @@ func setup(run: Dictionary) -> void:
 	_gamble.pressed.connect(gamble_here)
 	_body.add_child(_gamble)
 	_seal = CreditHourSeal.new(SEAL)
-	_seal.pressed.connect(stamp_here)
 	_body.add_child(_seal)
+	_build_pay()
 	_tool = UiAssets.boxed(&"undevil_stamp_tool", TOOL)
 	_tool.size = TOOL
 	_tool.visible = false
 	_body.add_child(_tool)
+
+
+## Stopka: „Płacę” i mała strzałka po prawej; bez zaznaczonej kary przygaszona, a dopisek mówi, czego brakuje.
+func _build_pay() -> void:
+	_pay = ArrowButton.forward_small("UI_CREDIT_WAIVER_PAY")
+	_pay.name = "Pay"
+	_pay.position = (PAY_MID - _pay.size * 0.5).round()
+	_pay.pressed.connect(stamp_here)
+	_pay_note = _text("", PAY_PX, Pal.SCAB_DEEP, Rect2(SEAL.position.x, _pay.position.y + 2,
+		_pay.position.x - PAY_GAP - SEAL.position.x, _pay.size.y))
+	_pay_note.name = "PayNote"
+	_pay_note.uppercase = false
+	_pay_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_body.add_child(_pay)
+	for sig: Signal in [_pay.mouse_entered, _pay.mouse_exited, _pay.focus_entered, _pay.focus_exited]:
+		sig.connect(_preview, CONNECT_DEFERRED)
+	_sync_pay()
+
+
+func _sync_pay() -> void:
+	_pay.disabled = _locked or picked == ""
+	_pay.mouse_default_cursor_shape = Control.CURSOR_FORBIDDEN if _pay.disabled else Control.CURSOR_POINTING_HAND
+	_pay_note.text = tr("UI_CREDIT_PICK_FIRST" if picked == "" else "UI_CREDIT_WAIVER_PAY")
+	_pay.modulate.a = DONE_A if _pay.disabled else 1.0
+	_pay_note.modulate.a = DONE_A if _locked else 1.0
+	_preview()
+
+
+## Wskazana strzałka pokazuje w polu stempla blady ślad pieczęci.
+func _preview() -> void:
+	_seal.ghost(not _pay.disabled and (_pay.is_hovered() or _pay.has_focus()))
 
 
 func _who() -> String:
@@ -148,6 +187,7 @@ func lock() -> void:
 	_locked = true
 	for t in terms:
 		t.locked = true
+	_sync_pay()
 
 
 func reset() -> void:
@@ -158,6 +198,7 @@ func reset() -> void:
 	_gamble.reopen()
 	for t in terms:
 		t.locked = false
+	_sync_pay()
 
 
 ## Pieczątka już uderzyła.
@@ -171,8 +212,8 @@ func pick(id: String) -> void:
 	picked = id
 	for t in terms:
 		t.on = t.id() == id
-	_seal.ready_to_stamp = true
 	_gamble.show_term(picked_term().term)
+	_sync_pay()
 	AudioHub.play("ui_click")
 
 
@@ -181,12 +222,12 @@ func pick_at(i: int) -> void:
 		terms[i].press()
 
 
-## Klik w pole stempla: bez zaznaczonej kary – odmowa, z karą – stempel.
+## „Płacę”: bez zaznaczonej kary – odmowa, z karą – stempel.
 func stamp_here() -> void:
 	if _locked:
 		return
 	if picked == "":
-		LevelPaper.jolt(_seal)
+		LevelPaper.jolt(_pay_note)
 		return
 	lock()
 	_gamble.close(false)
@@ -230,7 +271,7 @@ func focus_first(after: Control) -> void:
 	var chain: Array[Control] = []
 	chain.assign(terms)
 	chain.append(_gamble)
-	chain.append(_seal)
+	chain.append(_pay)
 	chain.append(after)
 	for i in chain.size():
 		var up := chain[(i - 1 + chain.size()) % chain.size()].get_path()

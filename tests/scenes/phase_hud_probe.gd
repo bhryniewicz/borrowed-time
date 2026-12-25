@@ -26,7 +26,7 @@ const SYMBOLS: Array[Dictionary] = [{"id": "bolt", "weight": 14, "spell": "bolt"
 	{"id": "blood_rain", "weight": 4, "spell": "blood_rain"}, {"id": "overtime", "weight": 1, "spell": "overtime"}]
 const HORDA_SPELLS: Array[String] = ["bolt", "mark", "frenzy", "bolt"]
 const BOSS_PLAN: Array[Dictionary] = [{"kind": "wave", "count": 1}, {"kind": "horde", "count": 4}]
-const BOSS_LIMIT_S := {"mini": 60.0, "main": 120.0}  # wersja `limit`; mini w danych ma dziś 0 (bez limitu)
+const BOSS_LIMIT_S := 120.0  # wersja `limit` (tylko boss główny; mini walczy na zegarze piętra)
 const LOSE_S := 5.0
 const MAX_TICKS := 60000
 const REST := Vector2(1180, 700)
@@ -64,7 +64,7 @@ func _setup() -> void:
 		over["phase.boss.mini_hp"] = 7 if film else 5
 		over["battle_reels.symbols"] = SYMBOLS
 	if float(_arg["limit"]) > 0.0:
-		over["phase.boss.limit_s.mini_end"] = float(_arg["limit"])
+		over["phase.boss.limit_s.main"] = float(_arg["limit"])
 	if "--horda" in _flags:
 		over["phase.boss.mini_hp"] = 12
 		over["battle_reels.charge_every_s"] = 3
@@ -117,8 +117,10 @@ func _boss_setup(over: Dictionary) -> void:
 		over[k] = 99 if lose else int(_arg["boss-hp"])
 	var s := 0.0
 	if _arg["boss-clock"] == "limit":
-		s = LOSE_S if lose else float(BOSS_LIMIT_S[_arg["boss"]])
-	over["phase.boss.limit_s.%s" % ("main" if main else "mini_end")] = s
+		s = LOSE_S if lose else BOSS_LIMIT_S
+	over["phase.boss.limit_s.main"] = s
+	if lose:
+		over["phase.boss.limit_max_s"] = s
 
 
 func _boss() -> void:

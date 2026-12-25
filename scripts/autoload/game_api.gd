@@ -265,6 +265,7 @@ func available_actions() -> Array[Dictionary]:
 		out.append_array(Run.credit.actions())
 		# P-100 A Koryto (API.md §2.8); automat pull_lever; automat bitewny battle_pull.
 		out.append_array(Run.trough.actions() + Run.reels.actions() + Run.battle.actions())
+		Run.phase.lock_actions(out)
 	if not alive:
 		_between_actions(out)
 		GameMenu.common_actions(out, true)

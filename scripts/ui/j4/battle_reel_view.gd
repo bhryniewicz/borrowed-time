@@ -115,7 +115,7 @@ func _sync() -> void:
 			grid.show_symbols(_data["symbols"], _rest_grid())
 		else:
 			grid.reset_from_snapshot()
-	_lamps.visible = live
+	_lamps.visible = live and _max() > 0  # płatność walutą: koszt na mostku rysuje BattleSkin
 	if live:
 		var wait_s := float(_data["next_charge_s"])
 		_left.text = str(ceili(wait_s)) if wait_s > 0.0 else ""

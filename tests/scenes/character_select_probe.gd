@@ -19,7 +19,7 @@
 #   --tour    – po kolei klik w kamienie tych postaci co --hold s (film przejść), na końcu wyjście
 #   --style=a|b – wersja przejść między postaciami (a – ostra, b – malowana)
 #   --mem=1   – po każdej zmianie wypisuje pamięć tekstur
-#   --hover-mark=<id> – kursor nad znakiem ukończenia, --hide-marks=1 – niezdobyte jako „???”
+#   --hover-mark=<id> – kursor nad znakiem ukończenia (nic nie ma się pokazać)
 #   --hover   – kursor nad kamieniem tej postaci (stan najechania)
 extends Node
 
@@ -69,8 +69,6 @@ func _ready() -> void:
 			_hover = v
 		elif a.begins_with("--hover-mark="):
 			_hover_mark = v
-		elif a == "--hide-marks=1":
-			CharMarksRow.hide_all = true
 		elif a.begins_with("--alive="):
 			CharEnterFx.alive = v != "0"
 		elif a.begins_with("--confirm-fx="):

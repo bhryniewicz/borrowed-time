@@ -1,5 +1,5 @@
 {
-  "_howto": "Plany pięter nowej pętli (flaga phase.enabled w balance.json). plans[i] = piętro i + 1, kolejno wpisy {kind: wave | horde, count: liczba stworów bez bossa, boss?: mini | main}. Horda bez pola boss = mini; ostatni wpis ostatniego piętra (phase.depths) zawsze ma bossa głównego. Ostatni wpis piętra musi być hordą. Więcej pięter niż planów = powtarza się ostatni plan. Kod: scripts/systems/phase_system.gd.",
+  "_howto": "Plany pięter nowej pętli (flaga phase.enabled w balance.json). plans[i] = piętro i + 1, kolejno wpisy {kind: wave | horde, count: liczba stworów bez bossa, boss?: mini | main, time_drain_s?: ile sekund boss zabiera z zegara, gdy się pojawia (domyślnie 0)}. Horda bez pola boss = mini; ostatni wpis ostatniego piętra (phase.depths) zawsze ma bossa głównego. Ostatni wpis piętra musi być hordą. Więcej pięter niż planów = powtarza się ostatni plan. Kod: scripts/systems/phase_system.gd.",
   "_note": "ROBOCZE · układ 3 fale → horda → 2 fale → horda (plan architekta 24.12.2026); liczby do pomiaru Analityka.",
   "plans": [
     [

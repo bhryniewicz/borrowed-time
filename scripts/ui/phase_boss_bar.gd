@@ -25,8 +25,8 @@ const DRAIN_PX := 15.0
 const RIVETS: Array[Vector2] = [Vector2(6, 6), Vector2(6, 30), Vector2(423, 6), Vector2(423, 30)]
 const CHIPS: Array[int] = [33, 96, 141, 222, 303, 351]  # wyszczerbienia brzegu
 const WATCH := &"reel_sym_hourglass"  # stoper z bębna: 28 komórek × 1 px
-const WATCH_CROP := 12.0  # pusty margines pliku (4 komórki)
-const WATCH_PX := 20.0
+const WATCH_CROP := 6.0  # pusty margines pliku (2 komórki)
+const WATCH_PX := 24.0
 const WATCH_GAP := 6.0
 const BLINK_S := 0.25
 const BLINKS := 6
@@ -117,7 +117,7 @@ func _strike(hp: int, damage: int) -> void:
 
 
 func _process(delta: float) -> void:
-	if _limit_t < BLINK_S * BLINKS:
+	if _limit_t < BLINK_S * BLINKS and is_visible_in_tree():  # pod zapowiedzią bossa czeka
 		_limit_t += delta
 		queue_redraw()
 	if streak() <= 0.0:

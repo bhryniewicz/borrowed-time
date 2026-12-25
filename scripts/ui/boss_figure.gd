@@ -186,7 +186,7 @@ func _apply() -> void:
 	if _die_t >= 0.0:
 		a = 1.0 - floorf(_die_t / DIE_S * RISE_A.size()) / RISE_A.size()
 	modulate.a = a
-	_mat.set_shader_parameter(&"amount", 1.0 if not calm and (_hit_t < FLASH_S or _die_t >= 0.0) else 0.0)
+	_mat.set_shader_parameter(&"amount", 1.0 if not calm and _hit_t < FLASH_S else 0.0)
 	var i := int(_hit_t / SHAKE_STEP_S) if _hit_t < 1.0 else SHAKE.size()
 	_body.position.x = SHAKE[i] if not calm and i < SHAKE.size() else 0.0
 
@@ -198,7 +198,7 @@ func _pop(damage: int) -> void:
 	var l := UiBits.label("-%d" % damage, &"LabelTimer", Pal.BONE)
 	l.add_theme_color_override(&"font_outline_color", Pal.VOID)
 	l.add_theme_constant_override(&"outline_size", 10)
-	l.position = Vector2(roundf(_px.x * 0.16), -_px.y * 0.72)
+	l.position = Vector2(roundf(_px.x * 0.16) + 40.0, -_px.y * 0.72)
 	add_child(l)
 	var from := l.position.y
 	var tw := l.create_tween()

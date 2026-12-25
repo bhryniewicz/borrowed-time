@@ -6,8 +6,11 @@
 #   pietro) horda przechodzi od razu do nastepnego wpisu. Koniec planu: tylko zejscie; na ostatnim pietrze won = true
 #   -> LifeSystem konczy bieg wygrana.
 # FALA 2: po wygranej hordzie (przed OFFER) REWARD – wybor perka (PhaseReward, akcja pick_reward), potem dalej;
-#   mini-boss dolewa phase.boss.kill_bonus_s do zegara; limit bossa phase.boss.limit_s (main, mini_end = mini konczacy
-#   pietro, 0 = bez limitu) przycina zegar przy starcie hordy, nadwyzka -> Krew. Tryb battle: BattleReelSystem.
+#   mini-boss walczy na zegarze pietra, a zabity dolewa phase.boss.mini_kill_time_s. Boss glowny ma wlasny czas:
+#   min(limit_max_s, limit_s.main + floor(reszta zegara pietra / surplus_s_per_time_s)); limit_s.main 0 = zegar pietra.
+#   Pole time_drain_s hordy (data/floors.json): boss zabiera tyle s przy pojawieniu sie.
+# Czas: dolewaja go tylko zrodla z phase.time_sources (time_allowed, sprawdza Hourglass.add_sand).
+# Blokady (lock_actions): tryb battle – phase.battle_locks; male fale i przerwy (break_lock_phases) – phase.break_locks.
 # Czas pietra losuje strumien Rng phase i wpisuje do Run.sand_ticks (reszta z poprzedniego pietra przepada);
 #   leci w kazdej fazie, stoi tylko na REWARD i OFFER (phase.decision_pauses). Przegrana = zwykle sand_out.
 # Naplyw: co spawn_every_s wychodzi spawn_batch ofiar; bez wolnego pierscienia CZEKAJA w queue (nic nie przepada).
@@ -40,10 +43,13 @@ const ACTION_DESCEND: StringName = &"descend_floor"
 const ACTION_DEBUG_SKIP: StringName = &"debug_skip_phase"
 const WHY_WRONG_PHASE: StringName = &"wrong_phase"
 const WHY_FLOOR_DONE: StringName = &"floor_done"
+const WHY_BETWEEN_WAVES: StringName = &"between_waves"
 ## Powod zmiany piasku (sand_changed.reason).
 const SOURCE_FLOOR: StringName = &"floor_entered"
-const SOURCE_BOSS_KILL: StringName = &"boss_killed"
+const SOURCE_BOSS_KILL: StringName = &"boss_kill"
 const SOURCE_BOSS_CLOCK: StringName = &"boss_clock"
+const SOURCE_BOSS_SURPLUS: StringName = &"boss_surplus"
+const SOURCE_BOSS_DRAIN: StringName = &"boss_drain"
 
 var active: bool = false
 var depth: int = 0
@@ -67,6 +73,8 @@ var boss_hp_max: int = 0
 ## Boss poza sala – staje na pierwszym wolnym pierscieniu.
 var boss_out: VictimSystem.VictimInst = null
 var bosses_killed: int = 0
+## Czas dany na biezacego bossa (0 = walka na zegarze pietra).
+var boss_limit_s: float = 0.0
 var descend_offers_used: int = 0
 ## Wylosowany czas pietra i chwila wejscia (Run.life_time_ticks).
 var floor_time_ticks: int = 0
@@ -91,6 +99,19 @@ static func enabled() -> bool:
 ## Biezace zycie toczy sie w petli pietra.
 static func on() -> bool:
 	return Run.phase != null and Run.phase.active
+
+
+## Czy zrodlo moze dolac czas. Poza petla pietra zawsze; w petli tylko phase.time_sources. Nazwa na liscie: automat
+## (z moca klasy) = reels, zaklecia = battle_reels, inne = zrodlo bez id (kill, credit, counter, perk, crystal…).
+static func time_allowed(source: StringName) -> bool:
+	if not on() or source == GameAPI.KIND_DEBUG:
+		return true
+	var name := String(source).get_slice(":", 0)
+	if source == ReelClassPower.SOURCE:
+		name = String(ReelSystem.SOURCE_WIN)
+	elif String(source).begins_with(BattleReelSystem.SOURCE_PREFIX):
+		name = String(BattleReelSystem.STREAM)
+	return (DB.balance.get_value("phase.time_sources", []) as Array).has(name)
 
 
 func runs_in_pause() -> bool:
@@ -185,7 +206,7 @@ func to_json() -> Dictionary:
 		"plan": plan.map(func(e: Dictionary) -> String: return str(e.get("kind", ""))),
 		"to_spawn": to_spawn, "queue": queue,
 		"boss": {"id": boss_id, "kind": String(boss_kind), "hp": boss_hp, "hp_max": boss_hp_max,
-			"limit_s": boss_limit_s()},
+			"limit_s": boss_limit_s},
 		"offer": offer_json(), "reward": reward.to_json(), "floor_time_s": DB.balance.ticks_to_s(floor_time_ticks),
 		"floor_elapsed_s": DB.balance.ticks_to_s(Run.life_time_ticks - floor_started_tick),
 	}
@@ -216,6 +237,25 @@ func actions() -> Array[Dictionary]:
 	out.append(_action(ACTION_START_WAVE, phase == PREP_START or phase == BREAK, WHY_WRONG_PHASE))
 	out.append(_action(ACTION_START_HORDE, phase == HORDE_READY, WHY_WRONG_PHASE))
 	return out
+
+
+## Wylacza akcje, ktorych kind albo id jest na liscie: tryb battle – battle_locks (battle_mode), fazy
+## break_lock_phases – break_locks (between_waves). Jedyne miejsce blokady – wola GameAPI.available_actions(),
+## wiec decide() tez je odrzuca.
+func lock_actions(list: Array[Dictionary]) -> void:
+	if not active:
+		return
+	var locks: Array = []
+	var why := WHY_BETWEEN_WAVES
+	if mode() == MODE_BATTLE:
+		locks = DB.balance.get_value("phase.battle_locks", [])
+		why = BattleReelSystem.WHY_BATTLE_MODE
+	elif (DB.balance.get_value("phase.break_lock_phases", []) as Array).has(String(phase)):
+		locks = DB.balance.get_value("phase.break_locks", [])
+	for a in list:
+		if locks.has(String(a["kind"])) or locks.has(String(a["id"])):
+			a["enabled"] = false
+			a["why_disabled"] = why
 
 
 ## Debug (kind debug): przeskok fazy – lista debug w GameAPI.
@@ -269,7 +309,7 @@ func on_cycle(m: MachineSystem.MachineInst) -> void:
 		EventBus.emit(&"boss_killed", {"victim": v.id, "kind": String(boss_kind), "machine": m.id, "depth": depth,
 			"time_s": DB.balance.ticks_to_s(Run.life_time_ticks - wave_started_tick)})
 		if boss_kind == BOSS_MINI:
-			Hourglass.add_sand(DB.balance.s_to_ticks(_num("boss.kill_bonus_s")), SOURCE_BOSS_KILL)
+			Hourglass.add_sand(DB.balance.s_to_ticks(_num("boss.mini_kill_time_s")), SOURCE_BOSS_KILL)
 		return
 
 
@@ -326,6 +366,7 @@ func _enter_floor(to: int) -> void:
 	wave_idx = 0
 	descend_offers_used = 0
 	_clear_boss()
+	Run.battle.enter_floor()
 	var s := Rng.randi_range(STREAM, int(_num("floor_time_s.min")), int(_num("floor_time_s.max")))
 	floor_time_ticks = DB.balance.s_to_ticks(s * Run.effects.stat(&"floor_time_mult"))
 	floor_started_tick = Run.life_time_ticks
@@ -363,27 +404,33 @@ func _start_entry() -> void:
 		"count": to_spawn})
 	if horde:
 		_spawn_boss(_boss_of(e))
-		_trim_clock()
+		_start_boss_clock()
+		Hourglass.remove_sand(DB.balance.s_to_ticks(float(e.get("time_drain_s", 0.0))), SOURCE_BOSS_DRAIN)
 
 
-## Limit zegara biezacej hordy (0 = brak): boss glowny – main, mini-boss konczacy pietro – mini_end.
-func boss_limit_s() -> float:
-	if boss_kind == BOSS_MAIN:
-		return _num("boss.limit_s.main")
-	return _num("boss.limit_s.mini_end") if boss_kind == BOSS_MINI and is_last_entry() else 0.0
+## Czas bossa glownego dla zegara pietra `left_s` (0 = brak wlasnego czasu). Pelne sekundy za zapas tylko, gdy
+## boss_surplus jest w phase.time_sources.
+func boss_time_s(left_s: float) -> float:
+	var base := _num("boss.limit_s.main")
+	var per := _num("boss.surplus_s_per_time_s")
+	if base <= 0.0 or per <= 0.0 or not time_allowed(SOURCE_BOSS_SURPLUS):
+		return base
+	return maxf(base, minf(base + floorf(left_s / per), _num("boss.limit_max_s")))
 
 
-## Limit „z przycieciem”: zegar ponad limit spada do limitu, nadwyzka -> Krew; ponizej limitu bez zmian (surplus_s 0).
-func _trim_clock() -> void:
-	var limit := boss_limit_s()
-	if limit <= 0.0:
+## Start hordy z bossem glownym: zegar = boss_time_s, takze gdy na pietrze zostalo mniej.
+func _start_boss_clock() -> void:
+	var left := Hourglass.sand_s()
+	boss_limit_s = boss_time_s(left) if boss_kind == BOSS_MAIN else 0.0
+	if boss_limit_s <= 0.0:
 		return
-	var surplus := maxf(0.0, Hourglass.sand_s() - limit)
-	var bonus := ResolveSystem.round_currency(surplus * _num("boss.surplus_blood_per_s"))
-	if surplus > 0.0:
-		Hourglass.set_sand(DB.balance.s_to_ticks(limit), SOURCE_BOSS_CLOCK)
-		Run.earn(&"blood", bonus, SOURCE_BOSS_CLOCK)
-	EventBus.emit(&"boss_clock_set", {"limit_s": limit, "surplus_s": surplus, "bonus": bonus})
+	var surplus := maxf(0.0, left - boss_limit_s)
+	var bonus := mini(ResolveSystem.round_currency(surplus * _num("boss.surplus_blood_per_s")),
+		int(_num("boss.surplus_blood_max")))
+	Hourglass.set_sand(DB.balance.s_to_ticks(boss_limit_s), SOURCE_BOSS_CLOCK)
+	Run.earn(&"blood", bonus, SOURCE_BOSS_CLOCK)
+	EventBus.emit(&"boss_clock_set", {"limit_s": boss_limit_s, "left_s": left, "surplus_s": surplus,
+		"bonus_s": boss_limit_s - _num("boss.limit_s.main"), "bonus": bonus})
 
 
 func _entry_done() -> void:
@@ -514,6 +561,7 @@ func _clear_boss() -> void:
 	boss_hp = 0
 	boss_hp_max = 0
 	boss_out = null
+	boss_limit_s = 0.0
 
 
 # --- pomocnicze ------------------------------------------------------------------------------------------------
@@ -551,6 +599,8 @@ static func validate() -> Array[String]:
 		for e: Variant in rows:
 			if not e is Dictionary or not [KIND_WAVE, KIND_HORDE].has(str((e as Dictionary).get("kind", ""))):
 				out.append("%s: wpis bez kind wave|horde" % where)
+			elif float((e as Dictionary).get("time_drain_s", 0.0)) < 0.0:
+				out.append("%s: time_drain_s musi byc >= 0" % where)
 			elif int((e as Dictionary).get("count", 0)) <= 0:
 				out.append("%s: count musi byc > 0" % where)
 			elif not [String(BOSS_MINI), String(BOSS_MAIN)].has(str((e as Dictionary).get("boss", BOSS_MINI))):
@@ -561,6 +611,10 @@ static func validate() -> Array[String]:
 	if _num("floor_time_s.min") <= 0.0 or _num("floor_time_s.max") < _num("floor_time_s.min"):
 		out.append("balance.json phase.floor_time_s: 0 < min <= max")
 	out.append_array(PhaseReward.validate())
+	var limits: Dictionary = DB.balance.get_value("phase.boss.limit_s", {})
+	for k: String in limits:
+		if k != String(BOSS_MAIN) or float(limits[k]) < 0.0:
+			out.append("balance.json phase.boss.limit_s: tylko klucz main, wartosc >= 0 (jest '%s')" % k)
 	for k: String in ["depths", "boss.mini_hp", "boss.main_hp", "boss.hit", "spawn_batch"]:
 		if _num(k) < 1.0:
 			out.append("balance.json phase.%s musi byc >= 1" % k)

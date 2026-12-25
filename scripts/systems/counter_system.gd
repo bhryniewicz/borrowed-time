@@ -28,6 +28,9 @@ const WHY_LIMIT: StringName = &"limit"
 const WHY_SOLD_OUT: StringName = &"sold_out"
 const WHY_NO_TARGET: StringName = &"no_target"
 const WHY_NO_CURRENCY: StringName = &"no_currency"
+## Efekty i staty, ktore daja czas (petla pietra wycina takie towary z puli).
+const TIME_EFFECTS: Array[String] = ["add_sand_instant", "stop_sand_timed"]
+const TIME_STATS: Array[String] = ["sand_rate_mult", "quiet_sand_pct"]
 ## Reset sklepu: krysztaly pelne i w puli nie ma nic spoza polki.
 const WHY_NOTHING_TO_RESET: StringName = &"nothing_to_reset"
 ## Feedback 14.11.2026 (C): +1 SLOT przy pelnej posadzce (limit floor.max_slots).
@@ -176,7 +179,7 @@ func _item_block(id: StringName) -> StringName:
 	if it.is_empty():
 		return WHY_UNKNOWN
 	var type := StringName(str((it.get("effect", {}) as Dictionary).get("type", "")))
-	if not EffectSystem.is_implemented(type) or not DB.milestone_ready(it.get("milestone", "")):
+	if not EffectSystem.is_implemented(type) or not DB.milestone_ready(it.get("milestone", "")) or _time_cut(it):
 		return WHY_NOT_YET
 	if bool(it.get("requires_unlock", false)) and not effects.unlocked_items.has(id):
 		return WHY_LOCKED
@@ -186,6 +189,14 @@ func _item_block(id: StringName) -> StringName:
 	if type == &"add_floor_slot" and (Run.floor_sys == null or Run.slots_total >= Run.floor_sys.max_slots()):
 		return WHY_FLOOR_FULL
 	return &""
+
+
+## Towar daje czas (sekundy albo wolniejszy zegar), a w petli pietra Sklep go nie sprzedaje (phase.time_sources).
+func _time_cut(it: Dictionary) -> bool:
+	if PhaseSystem.time_allowed(StringName(SOURCE_PREFIX + str(it.get("id", "")))):
+		return false
+	var effect: Dictionary = it.get("effect", {})
+	return TIME_EFFECTS.has(str(effect.get("type", ""))) or TIME_STATS.has(str(effect.get("stat", "")))
 
 
 ## {ok, why}. check_target = false: bez sprawdzania celu (karta pozycji w UI przed wyborem Maszyny).

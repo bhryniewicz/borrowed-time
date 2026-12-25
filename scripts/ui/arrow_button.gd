@@ -1,7 +1,8 @@
 # ArrowButton – przycisk-strzałka, wspólny dla wszystkich ekranów (decyzje autora 22–23.12.2026): sama okrągła
 # pieczęć firmowa ze strzałką, bez płytki i bez napisu. Grafika gładka z filtrem liniowym – wyjątek od pikselowego UI
 # za zgodą autora. Rodzaje: `forward()` – naprzód / zatwierdź, `back()` – wróć (mniejsza), `back_small()` –
-# wróć w górnym pasku i panelu. Barwy jak na sztandarze z nazwą ekranu: tło z jego tkaniny, strzałka i pierścienie
+# wróć w górnym pasku i panelu, `forward_small()` – naprzód w stopce druku.
+# Barwy jak na sztandarze z nazwą ekranu: tło z jego tkaniny, strzałka i pierścienie
 # w kolorze napisu.
 # Stany to osobne klatki (`ui_arrow_<rodzaj>[_hover|_press|_off]`, art/v3/gen_arrow_button.py) – bez
 # przesunięć w kodzie, więc „Ogranicz ruch” niczego nie zmienia. Rozmiar węzła = średnica koła; cień
@@ -48,6 +49,14 @@ static func back(key := "UI_BACK") -> ArrowButton:
 static func back_small(key := "UI_BACK_TO_CELLAR") -> ArrowButton:
 	var b := _make(SMALL, key, "Back")
 	b.tip_at = Tip.BELOW
+	return b
+
+
+## Mniejszy „naprzód” do stopki druku (raport, Dział Umów; autor 24.12.2026) – odbicie małej grafiki.
+static func forward_small(key := "UI_NEXT_STEP") -> ArrowButton:
+	var b := _make(SMALL, key, "Next")
+	b.flip = true
+	b.tip_at = Tip.ABOVE
 	return b
 
 

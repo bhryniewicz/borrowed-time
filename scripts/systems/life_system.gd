@@ -94,9 +94,8 @@ func before_death() -> bool:
 	if r.is_empty():
 		return false
 	var ticks := DB.balance.s_to_ticks(float(r["value_s"]))
-	if ticks <= 0:
+	if not Hourglass.add_sand(ticks, r["source"]):
 		return false
-	Hourglass.add_sand(ticks, r["source"])
 	EventBus.emit(&"borrowed_minute_used", {
 		"source": String(r["source"]), "amount_s": DB.balance.ticks_to_s(ticks), "sand_s": Hourglass.sand_s(),
 		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks), "left": effects.rescues_left(),

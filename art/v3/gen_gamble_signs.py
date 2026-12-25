@@ -2,7 +2,7 @@
 """Znaki na wspólny bęben (StoneDrum) w losowaniu „wszystko albo nic” (GambleDraw) – komórka = 1 px pliku = 3 px ekranu,
 tylko tokeny palety: python3 art/v3/gen_gamble_signs.py → assets/ui/gamble_signs/*.png, każdy 48×48
   waived.png – kajdany z zerwanym łańcuchem (kara umorzona, jak odcisk `stamp_waived`),
-  double.png – rogata czaszka i mały dopisek ×2 (podwójna kara, jak `stamp_double`; symbol czaszki do wymiany),
+  double.png – mała rogata czaszka i obok duże czerwone ×2 (podwójna kara, jak `stamp_double`; czaszka do wymiany),
   times2.png – ×2 (premia razy dwa).
 Przegrana premii to wykuty X samego bębna (StoneDrum.CROSS), bez znaku. Cień pod znakiem dokłada shader bębna.
 """
@@ -51,16 +51,6 @@ CUFF = """
 ..11111111..11111111...
 ...1111111..1111111....
 .....11111..11111......
-"""
-TWO = """
-.........##.
-........#..#
-#...#......#
-.#.#......#.
-..#......#..
-.#.#....#...
-#...#..#....
-.......#####
 """
 
 
@@ -118,9 +108,23 @@ def times2(w=42, h=30, q=8):
     return np.asarray(im.resize((w, h), Image.BOX)) > 127
 
 
+def times2_tall(w=26, h=26, q=8):
+    """Wysokie „×2” obok czaszki: węższe, kreski po 4,5 komórki."""
+    im = Image.new("L", (w * q, h * q), 0)
+    d = ImageDraw.Draw(im)
+    t = round(4.5 * q)
+    for a, b in (((1, 12), (10, 23)), ((10, 12), (1, 23))):
+        d.line([(a[0] * q, a[1] * q), (b[0] * q, b[1] * q)], fill=255, width=t)
+    d.arc([12 * q, 0, 26 * q, 14 * q], 180, 395, fill=255, width=t)
+    d.line([(24 * q, 10 * q), (14 * q, 23 * q)], fill=255, width=t)
+    d.rectangle([12 * q, 21.5 * q, 26 * q, h * q], fill=255)
+    return np.asarray(im.resize((w, h), Image.BOX)) > 127
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     half = grid(CUFF)
     save("waived", (np.hstack([half, half[:, ::-1]]), None, None, "grace", "grace", "grace-dark"))
-    save("double", (skull(29), 5, None, "blood", "alarm", "scab"), (grid(TWO), 35, 32, "bone", "bone", "bone"))
+    red = ("blood", "alarm", "scab")
+    save("double", (skull(18), 1, None, *red), (times2_tall(), 21, None, *red))
     save("times2", (times2(), None, None, "bone", "bone", "flesh"))

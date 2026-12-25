@@ -99,6 +99,8 @@ func test_single_button() -> void:
 	assert_true(s._sheet.is_ancestor_of(s._next_btn), "strzałka stoi na druku")
 	assert_true(Rect2(Vector2.ZERO, SummarySheet.SIZE).encloses(s._next_btn.get_rect()))
 	assert_has(_typed(s).map(func(l: Label) -> String: return l.text), tr("UI_SUMMARY_NEXT"))
+	var big := autofree(ArrowButton.forward()) as ArrowButton
+	assert_lt(s._next_btn.size.x, big.size.x * 0.7, "wyraźnie mniejsza od zwykłej „naprzód”")
 	var below := 1080.0 - LifeSummaryScreen.SHEET_POS.y - SummarySheet.SIZE.y
 	assert_lt(absf(below - LifeSummaryScreen.SHEET_POS.y), 10.0, "równy odstęp od góry i dołu")
 
@@ -255,6 +257,15 @@ func test_drum_look_is_default_and_lives_on_the_report() -> void:
 		assert_lte(f.word.get_minimum_size().x, f.size.x - 8.0, "w ramce: " + f.word.text)
 	var total := s._total_icon.get_rect().end.x
 	assert_gt(g._take.position.x, total, "pola nie zachodzą na RAZEM")
+
+
+func test_drum_stands_in_the_very_middle_of_the_screen() -> void:
+	Settings.set_value(&"reduce_motion", true)
+	LifeSummaryScreen.mock_gamble = func(pick: bool) -> Dictionary: return {"accepted": pick, "won": true}
+	var s := _screen({"won": true, "scars_total": 22, "gamble": OFFER})
+	s._gamble.choose(true)
+	var drum := (s._gamble as SummaryGambleDrum).drum
+	assert_eq(drum._drum.global_position, (s.size * 0.5).round())
 
 
 func test_one_stamp_after_every_decision() -> void:

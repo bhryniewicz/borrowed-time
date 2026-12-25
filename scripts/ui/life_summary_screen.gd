@@ -39,7 +39,7 @@ const RULE_H := 32.0
 const ROWS_MAX := 6  # tyle wierszy co drugą linijkę; więcej – co linijkę
 const TOTAL_CAP_Y := 758.0
 const TOTAL_Y := 834.0
-const NEXT_MID := Vector2(718, 947)  # środek przycisku „dalej” w stopce
+const NEXT_MID := Vector2(738, 946)  # środek przycisku „dalej” w stopce
 const NEXT_GAP := 18.0  # od dopisku
 const NEXT_WAIT_A := 0.35  # przycisk, gdy premia czeka na decyzję
 ## Pismo: rozmiar, gruby odcisk
@@ -486,7 +486,7 @@ func _write_off() -> void:
 
 ## W stopce druku, po lewej dopisek pismem maszynowym.
 func _build_next() -> void:
-	_next_btn = ArrowButton.forward()
+	_next_btn = ArrowButton.forward_small()
 	_next_btn.focus_mode = Control.FOCUS_NONE  # jedyny przycisk – `ui_accept` obsługuje ekran
 	_next_btn.pressed.connect(func() -> void: GameAPI.decide({"id": "open_share_track"}))
 	_next_btn.position = (NEXT_MID - _next_btn.size * 0.5).round()

@@ -550,6 +550,6 @@ func _crystal_on_spare(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst,
 		var src := m.crystal_source([&"sand_per_victim_s"])
 		if bool(DB.balance.get_value("crystals.quartz_penance_capped", false)):
 			sand_s = Hourglass.add_kill_sand(sand_s, src)
-		else:
-			Hourglass.add_sand(DB.balance.s_to_ticks(sand_s), src)
+		elif not Hourglass.add_sand(DB.balance.s_to_ticks(sand_s), src):
+			sand_s = 0.0
 	return {"blood": blood, "sand_s": sand_s}

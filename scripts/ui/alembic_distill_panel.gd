@@ -1,7 +1,7 @@
 # AlembicDistillPanel – prawy panel na czas destylacji zamienia się w maszynę Alembiku (autor 24.12.2026): przejście w
 # języku wejścia w bonus (te same taśmy szczelin i kurtyny co ReelBonusMorph), ale w zieleni – shaders/alembic_morph.
 # Zostaje tylko zegar w swoim miejscu; waluty, wajcha, bębny, czaszka i zakładki znikają pod skórką (`distill_panel_*`:
-# ten sam szary mur co główny panel, w łuku kolba wyryta w płycie, wnęka na dwie tabliczki i proste rury, w których
+# ten sam szary mur co główny panel, w łuku alembik na płycie, wnęka na dwie tabliczki i proste rury, w których
 # płynie neonowa zieleń – AlembicDistillPipes; art/v3/three/alembic_distill/). Skórka zasłania cały panel i zatrzymuje
 # mysz; elementy panelu chowane są z zewnątrz (`visible`) i wracają przy powrocie. Bęben (AlembicDistillDrum) leży pod
 # otworem skórki, jego rama – nad nią; klawisze (AlembicDistillKeys) – w gniazdach. Przebieg: open() → `opened` → … →
@@ -24,8 +24,8 @@ const SKIN := [&"distill_panel_top", &"distill_panel_fill", &"distill_panel_bott
 const W := 519.0
 const H := 1080.0
 const Z := 8  # nad wszystkim w panelu (czaszka i napisy mocy klasy mają własne z)
-const MOUTH := Vector2(258, 130)  # czaszka w łuku / wyryta kolba – tu wpada zawartość naczynia
-const CARVE_R := 72.0  # poświata w rowkach wyrytej kolby: promień i siła
+const MOUTH := Vector2(258, 130)  # czaszka w łuku / alembik – tu wpada zawartość naczynia
+const CARVE_R := 72.0  # poświata alembiku w łuku: promień i siła
 const CARVE_A := 0.05
 const BREATH_S := 3.2
 # --- przemiana (s) ---

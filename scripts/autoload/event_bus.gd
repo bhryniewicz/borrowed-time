@@ -110,7 +110,8 @@ signal boss_killed(payload: Dictionary)
 ## next_wave {kind, count}, depth, left_s}.
 @warning_ignore("unused_signal")
 signal descend_offered(payload: Dictionary)
-## {limit_s, surplus_s (0 = zegar byl ponizej limitu, bez zmian), bonus (Krew za nadwyzke)} – start hordy z limitem.
+## {limit_s (caly czas bossa), bonus_s (ile z niego za zapas), left_s (zegar pietra przed zmiana), surplus_s (o ile
+## zegar spadl; 0 = nie spadl), bonus (Krew, domyslnie 0)} – start hordy z bossem glownym.
 @warning_ignore("unused_signal")
 signal boss_clock_set(payload: Dictionary)
 ## {choices: [id perka], depth, wave}.
@@ -120,10 +121,12 @@ signal reward_offered(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal reward_picked(payload: Dictionary)
 # Automat bitewny (BattleReelSystem).
-## {grid [9 id], lines [indeksy reels.lines], spells [{id, count, lines}], charges (po kreceniu)} – przed spell_cast.
+## {grid [9 id], mode, pay, cost {waluta: ile}, charges, meters [{id, have, need}] (po kreceniu), gained {id: n},
+## fired [id], lines [indeksy reels.lines], spells [{id, count, lines}]} – przed spell_cast.
 @warning_ignore("unused_signal")
 signal battle_reels_spun(payload: Dictionary)
-## {id, count (ile linii), applied (false = nie bylo na czym dzialac), duration_s (0 = natychmiastowe), depth, wave}.
+## {id, count (ile progow albo linii), source (meter|line), applied (false = brak celu),
+## duration_s (0 = natychmiastowe), depth, wave}.
 @warning_ignore("unused_signal")
 signal spell_cast(payload: Dictionary)
 ## P-100 A: Koryto (TroughSystem, trough.enabled – domyslnie wylaczone).

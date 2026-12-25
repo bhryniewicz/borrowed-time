@@ -457,14 +457,7 @@ func apply_effect(effect_in: Dictionary, source: StringName) -> bool:
 				int(effect.get("charges", 0)), StringName(str(effect.get("on", ""))),
 				where0 if where0 is Dictionary else {})
 		&"add_sand_instant":
-			var v := float(effect.get("value", 0.0))
-			if v > 0.0 and bool(effect.get("kill_capped", false)):
-				Hourglass.add_kill_sand(v, source)
-			elif v > 0.0:
-				Hourglass.add_sand(DB.balance.s_to_ticks(v), source)
-			elif v < 0.0:
-				Hourglass.remove_sand(DB.balance.s_to_ticks(-v), Hourglass.SOURCE_CURSE)
-			return true
+			return _apply_sand(float(effect.get("value", 0.0)), bool(effect.get("kill_capped", false)), source)
 		&"stop_sand_timed":
 			# Zatrzymana Klepsydra (D54) – nie pauza: Maszyny, fale i efekty na czas plyna.
 			Hourglass.stop_for_ticks(DB.balance.s_to_ticks(float(effect.get("duration_s", 0.0))))
@@ -483,6 +476,17 @@ func apply_effect(effect_in: Dictionary, source: StringName) -> bool:
 	if M9_TYPES.has(type) or M10_TYPES.has(type) or type == &"add_floor_slot":
 		return _apply_m9(type, effect, source)
 	return _apply_m4(type, effect, source)
+
+
+## add_sand_instant: dolewka albo (value < 0) zabranie czasu. false = zrodlo nic nie dolalo.
+func _apply_sand(v: float, kill_capped: bool, source: StringName) -> bool:
+	if v > 0.0:
+		if kill_capped:
+			return Hourglass.add_kill_sand(v, source) > 0.0
+		return Hourglass.add_sand(DB.balance.s_to_ticks(v), source)
+	if v < 0.0:
+		Hourglass.remove_sand(DB.balance.s_to_ticks(-v), Hourglass.SOURCE_CURSE)
+	return true
 
 
 ## Zaklecia automatu bitewnego (dzialaja na Maszyny i bossa petli pietra). false = brak celu.
