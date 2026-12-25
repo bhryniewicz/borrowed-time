@@ -122,7 +122,7 @@ static func cost_chips(cost: Dictionary, why: String, big := true) -> HBoxContai
 			why == "no_sand", big))
 	for k: Array in COST_CHIPS:
 		if int(cost.get(k[0], 0)) > 0:
-			row.add_child(cost_chip(k[1], str(int(cost[k[0]])), why == k[2], big))
+			row.add_child(cost_chip(CurrencySkin.icon(k[1]), str(int(cost[k[0]])), why == k[2], big))
 	return row
 
 

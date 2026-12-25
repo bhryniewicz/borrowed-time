@@ -46,7 +46,7 @@ static func currency_icon(currency: String, none := false, scale := 2) -> Textur
 	var id := (&"icon_blood" if currency == "blood" else &"icon_soul")
 	if none:
 		id = (&"icon_blood_none" if currency == "blood" else &"icon_soul_none")
-	return icon(id, scale)
+	return icon(CurrencySkin.icon(id), scale)
 
 
 ## Usuwa dzieci kontenera od razu (przebudowa wiersza).

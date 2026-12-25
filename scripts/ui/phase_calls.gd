@@ -58,7 +58,7 @@ func _on_clock(p: Dictionary) -> void:
 	var pnl := UiBits.panel(&"PanelPull")
 	pnl.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var row := UiBits.hbox(8)
-	row.add_child(UiAssets.sprite(ICON, 2))
+	row.add_child(UiAssets.sprite(CurrencySkin.icon(ICON), 2))
 	var l := UiBits.label(tr("UI_PHASE_SURPLUS_FMT").format({"n": int(p["bonus"])}), &"LabelDark")
 	row.add_child(l)
 	pnl.add_child(row)

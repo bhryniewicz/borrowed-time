@@ -229,9 +229,11 @@ func test_warning_before_bet_without_cover() -> void:
 	assert_not_null(s.warning)
 	assert_eq(_states(), ["open", "available"], "najpierw pytanie, zakład jeszcze nie ruszył")
 	for lang: String in ["en", "pl"]:
-		var t := TranslationServer.get_translation_object(lang)
+		var prev := TranslationServer.get_locale()
+		TranslationServer.set_locale(lang)
 		for key: String in ["UI_CREDIT_WARN_TITLE", "UI_CREDIT_WARN_BODY", "UI_CREDIT_WARN_GO", "UI_CREDIT_WARN_BACK"]:
-			assert_ne(String(t.get_message(key)), "", "%s (%s)" % [key, lang])
+			assert_ne(tr(key), key, "%s (%s)" % [key, lang])
+		TranslationServer.set_locale(prev)
 	assert_eq(s.warning.back.size, s.warning.go.size, "równe pola")
 	s.warning.cancel()
 	assert_null(s.warning)

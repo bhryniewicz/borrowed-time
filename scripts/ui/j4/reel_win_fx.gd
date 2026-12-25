@@ -320,10 +320,11 @@ func _tick_line(d: Dictionary, env: float, rm: bool) -> void:
 			(c["e"] as ReelWinFxMask).set_progress(g)
 			(c["e"] as ReelWinFxMask).alpha = 0.0 if rm else a * (0.3 + 0.7 * exp(-maxf(0.0, _t - th) / 0.6))
 	if d["strong"] and not rm and _t >= float(d["t_last"]) and _once("burst_%d" % int(d["sh"]["k"])):
+		var kind := &"coin" if CurrencySkin.look(str(d["sh"]["sym"])) == "coin" else &"blood"
 		for c: Variant in d["sh"]["cells"]:
 			var at := grid.cell_center(int(c)) - grid.cell_rect(int(c)).position  # współrzędne okna pola
 			var cp := _cell_fx[int(c)]["parts"] as ReelWinFxParts
-			cp.burst(&"blood", at, 18, Vector2.UP, PI, Vector2(200, 650), Vector2(0.5, 1.1), Vector2(5, 11),
+			cp.burst(kind, at, 18, Vector2.UP, PI, Vector2(200, 650), Vector2(0.5, 1.1), Vector2(5, 11),
 				Vector2(25, 25))
 			cp.burst(&"ember", at, 10, Vector2.UP, 1.2, Vector2(60, 260), Vector2(0.6, 1.4), Vector2(4, 8),
 				Vector2(30, 30))

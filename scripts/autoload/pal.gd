@@ -23,6 +23,8 @@ const VOID_DEEP := Color("#0d0c0f")
 const IRON_SHADOW := Color("#141317")
 const SCAB_DARK := Color("#3a1416")
 const SCAB_DEEP := Color("#2a1517")
+const GOLD := Color("#c79f52")
+const GOLD_DARK := Color("#7f5f30")
 const BULB_GLOW := Color("#f3d8d8", 0.08)
 
 # Role (M0 §5, grafika/00_styl_i_zasady.md §2).

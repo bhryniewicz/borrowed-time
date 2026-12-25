@@ -5,7 +5,7 @@
 # struga ziaren, pieczęć – trójkąt (wielokąt) nici z okiem demona, ocalony – smuga łaski z aureolami nad
 # polami i drobinami światła ulatującymi w górę (`grace` – zieleń łaski, tu właściwa). Kolor = barwa przewodnia
 # symbolu (`accent` w data/assets.json – token palety); jaśniejszy / ciemniejszy odcień – sąsiedni token rampy
-# (`lit` / `shade`), bez barw spoza 21 tokenów.
+# (`lit` / `shade`), bez barw spoza tokenów.
 # Funkcje statyczne: rysują na podanym CanvasItem; `tau` – sekundy od startu pokazu, `dur` – długość pokazu.
 class_name ReelFx
 extends RefCounted
@@ -22,6 +22,7 @@ const RAMP := [
 	[Pal.FLESH_DARK, Pal.FLESH, Pal.BONE_SHADE], [Pal.PANEL, Pal.FLESH_DARK, Pal.FLESH],
 	[Pal.FLESH_DARK, Pal.BONE_SHADE, Pal.BONE], [Pal.FLESH, Pal.BONE, Pal.BONE],
 	[Pal.PANEL, Pal.ASH_LIGHT, Pal.BONE_SHADE],
+	[Pal.SCAB_DEEP, Pal.GOLD_DARK, Pal.GOLD], [Pal.GOLD_DARK, Pal.GOLD, Pal.BONE],
 	[Pal.GRACE_DARK, Pal.GRACE, Pal.BONE], [Pal.SCAB_DEEP, Pal.GRACE_DARK, Pal.GRACE],
 ]
 

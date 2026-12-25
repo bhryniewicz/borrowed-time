@@ -27,7 +27,7 @@ var _what := ""
 var _icon: Texture2D
 var _crop := Rect2()  # zamalowana część ikony
 var _px := BIG_PX
-var _accent := Pal.BLOOD
+var _accent := CurrencySkin.color()
 var _t := -1.0
 var _exit := 0.0
 var _still := false
@@ -47,7 +47,7 @@ func set_prize(p: Dictionary, accent: Color) -> void:
 	_accent = accent
 	var res := str(p.get("res", ""))
 	_icon = UiAssets.texture(StringName(ReelBonusDrum.ICON_ID % SCHEMATIC) if res == SCHEMATIC
-		else ReelBonusDrum.TOKEN_SYM.get(res, &"reel_sym_blood"))
+		else CurrencySkin.icon(ReelBonusDrum.TOKEN_SYM.get(res, &"reel_sym_blood")))
 	var im := _icon.get_image() if _icon != null else null
 	_crop = Rect2(im.get_used_rect()) if im != null and not im.is_compressed() else Rect2(Vector2.ZERO, _icon.get_size())
 

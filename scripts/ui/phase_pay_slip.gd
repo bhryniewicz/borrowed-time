@@ -116,7 +116,7 @@ static func _amount(cur: String, n: int, style: StringName, col: Color) -> HBoxC
 	var l := UiBits.label("+%d" % n, style, col)
 	CharBits.text_shadow(l, Color(Pal.INK, 0.0), 0)
 	h.add_child(l)
-	h.add_child(UiAssets.boxed(ICONS.get(cur, ICONS["blood"]), ICON))
+	h.add_child(UiAssets.boxed(CurrencySkin.icon(ICONS.get(cur, ICONS["blood"])), ICON))
 	return h
 
 

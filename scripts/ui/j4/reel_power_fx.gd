@@ -361,7 +361,7 @@ func _on_cue(n: StringName, _d: Dictionary) -> void:
 				_stamp_l.text = "%s %s" % [_tag_l.text, _plus(UiBits.short_num(_extra))]
 				_stamp_t = 0.0
 				_play("loot_blood")
-				_start_double(_cells_of(_spin_wins, "blood"), _spin_grid, Pal.BLOOD)
+				_start_double(_cells_of(_spin_wins, "blood"), _spin_grid, CurrencySkin.color())
 		&"end":
 			if _spin_fx != "refund" or _ref_done or _ref_t < 0.0:
 				_spin_fx = ""

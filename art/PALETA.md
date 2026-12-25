@@ -1,10 +1,10 @@
 # PALETA PROJEKTU – jedyne kolory w grze
 
-> **Kanon od 08.12.2026 (decyzja autora D272):** to jest **cała** kolorystyka „Borrowed Time”. **Innych kolorów nie ma** – ani w UI, ani w ilustracjach świata (postacie, przedmioty, karty, glify, tła), ani w kodzie, ani w obrazach z ComfyUI. Każdy nowy asset używa wyłącznie tych 34 kolorów (+ półprzezroczysty `bulb-glow`). Nowy kolor = decyzja autora.
+> **Kanon od 08.12.2026 (decyzja autora D272):** to jest **cała** kolorystyka „Borrowed Time”. **Innych kolorów nie ma** – ani w UI, ani w ilustracjach świata (postacie, przedmioty, karty, glify, tła), ani w kodzie, ani w obrazach z ComfyUI. Każdy nowy asset używa wyłącznie tych 36 kolorów (+ półprzezroczysty `bulb-glow`). Nowy kolor = decyzja autora.
 >
 > Zastępuje: limit „21 tokenów tylko w UI” (D262) i zwolnienie ilustracji z limitu kolorów (D175/D271). Źródło: lista autora z 08.12.2026.
 
-## Kolory (34 + 1)
+## Kolory (36 + 1)
 
 | # | Hex | Token | Rodzina / rola |
 | --- | --- | --- | --- |
@@ -31,7 +31,7 @@
 | 21 | `#4a1618` | `blood-dark` *(roboczy)* | **glif w stanie alarmu** (bryła), krew ciemna |
 | 22 | `#6e1719` | `scab` | krew zaschnięta, ramki demona |
 | 23 | `#9a1414` | `blood-mid` *(roboczy)* | krew średnia |
-| 24 | `#ac1717` | `blood` | Krew (waluta), krew |
+| 24 | `#ac1717` | `blood` | krew (jako waluta tylko w skórce `ui.blood_skin = blood`) |
 | 25 | `#ef1a1a` | `alarm` | **tylko zagrożenie** |
 | 26 | `#7a4a4c` | `flesh-rust` *(roboczy)* | ciało w cieniu, rdza jasna |
 | 27 | `#7a5556` | `flesh-shadow` *(roboczy)* | ciało w cieniu |
@@ -42,12 +42,14 @@
 | 32 | `#28331f` | `moss-dark` *(roboczy)* | łaska / Dusze – najciemniejsza zieleń |
 | 33 | `#4f7751` | `grace-dark` | łaska, Dusze |
 | 34 | `#71b071` | `grace` | łaska, Dusze, ocalenie |
+| 35 | `#c79f52` | `gold` | **monety** (waluta, 25.12.2026) – lico, liczby na ciemnym tle |
+| 36 | `#7f5f30` | `gold-dark` | monety – rant, cień; nie jako tekst na ciemnym |
 | – | `rgba(243, 216, 216, 0.08)` | `bulb-glow` | poświata żarówek (jedyna przezroczystość) |
 
 Nazwy oznaczone *(roboczy)* są propozycją – trafią do `assets/palette/tokens.json` po akceptacji autora (# ROBOCZE, wpis w `KOLEJKA.md`).
 
 ## Zasady
 
-- **Zieleń tylko łaska** (`moss-dark`, `grace-dark`, `grace`); **`alarm` tylko zagrożenie**; reszta ról jak w `STYL_GRAFICZNY.md` §1–§2.
+- **Zieleń tylko łaska** (`moss-dark`, `grace-dark`, `grace`); **`alarm` tylko zagrożenie**; **złoto tylko pieniądze** (`gold`, `gold-dark`; decyzja autora 25.12.2026: Krew → monety) – nie ramki, nie nagłówki, na papierze liczba monet w `ink`; reszta ról jak w `STYL_GRAFICZNY.md` §1–§2.
 - **ComfyUI:** prompty podają kolory z tej listy (hex), dane treningowe zawierają tylko te kolory; wynik, który ma kolor spoza listy, jest odrzucany albo sprowadzany do palety w ComfyUI (węzły kwantyzacji / maski + wypełnienie kolorem z listy).
 - **Ikony panelu / glify (decyzja autora 08.12.2026):** **tylko 5 kolorów** – `void-2` `#24232a`, `wall-seam` `#2c2b37`, `panel` `#353441`, `stone` `#3e3c47`, `ash-light` `#4b4a5a` (jak młot i zębatka). Plik palety ComfyUI: `borrowed-time-ikony-1x.png`. Tło przezroczyste.

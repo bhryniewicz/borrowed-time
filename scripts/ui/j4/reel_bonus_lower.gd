@@ -140,7 +140,7 @@ func _fit() -> void:
 		_gear.place(tex, -tex.get_size() * 0.5, true)
 		return
 	_shown = res_row.shown(_key) if res_row != null else 0
-	ResourceRowJ4.fit_icon(_icon, ICONS[_key], ICON_H)
+	ResourceRowJ4.fit_icon(_icon, CurrencySkin.icon(ICONS[_key]), ICON_H)
 	_num.text = UiBits.short_num(_shown)
 	_num.reset_size()
 	var h := ICON_H + ICON_GAP + _num.size.y

@@ -1,11 +1,11 @@
-"""Część `grafika`: tokeny palety (21; liczba z tokens.json), assets/palette/palette.json, Pal (pal.gd), piksele PNG/WebP.
+"""Część `grafika`: tokeny palety (23; liczba z tokens.json), assets/palette/palette.json, Pal (pal.gd), piksele PNG/WebP.
 
 Użycie:
   python3 tools/harness/check_art.py            # całość
   python3 tools/harness/check_art.py plik.png   # jeden plik
 Kod wyjścia 1, gdy są błędy.
 
-Źródło prawdy: assets/palette/tokens.json (color.tokens; 21 wpisów od 15.11.2026). Dozwolone w PNG:
+Źródło prawdy: assets/palette/tokens.json (color.tokens; 23 wpisy od 25.12.2026). Dozwolone w PNG:
 kolory kryjące z tokenów z alfą 0/255. Wyjątki (CLAUDE.md) – biała lista w harness_config.json:
 `bulb_glow_globs` (piksele RGB bulb-glow z dowolną alfą) i `dimmed_globs` (przygaszone ikony perków).
 

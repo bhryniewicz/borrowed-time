@@ -295,7 +295,8 @@ func _build_val() -> void:
 	for cur in ["blood", "souls"]:
 		if only != "" and only != cur:
 			continue  # 15.11 (autor): waluty, której ofiara nie da, nie pokazujemy wcale (bez ⊘)
-		var ic := UiAssets.boxed(&"icon_blood" if cur == "blood" else &"icon_soul", Vector2(VAL_ICON, VAL_ICON))
+		var ic := UiAssets.boxed(CurrencySkin.icon(&"icon_blood") if cur == "blood" else &"icon_soul",
+			Vector2(VAL_ICON, VAL_ICON))
 		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(ic)
 		row.add_child(UiBits.label(str(int(victim.get(cur, 0))), &"LabelTitle", Pal.BONE))

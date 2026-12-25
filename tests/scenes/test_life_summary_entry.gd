@@ -110,10 +110,12 @@ func test_banner_by_result() -> void:
 	assert_eq(_screen({"outcome": LevelSystem.OUTCOME_FAILED})._banner.title_key, "UI_SUMMARY_LOST")
 	assert_eq(_screen({"outcome": LevelSystem.OUTCOME_ABANDONED})._banner.title_key, "UI_SUMMARY_ABANDONED")
 	for lang: String in ["en", "pl"]:
-		var t := TranslationServer.get_translation_object(lang)
+		var prev := TranslationServer.get_locale()
+		TranslationServer.set_locale(lang)
 		var seen := {}
 		for key: String in ["UI_SUMMARY_WON", "UI_SUMMARY_LOST", "UI_SUMMARY_ABANDONED"]:
-			seen[String(t.get_message(key))] = true
+			seen[tr(key)] = true
+		TranslationServer.set_locale(prev)
 		assert_eq(seen.size(), 3, "trzy wyniki – trzy różne napisy (%s)" % lang)
 
 

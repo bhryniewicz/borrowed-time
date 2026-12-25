@@ -452,7 +452,8 @@ func _costs_w(px: int, gap: float) -> float:
 
 
 static func _cost_icon(key: String) -> StringName:
-	return {"sand_s": &"form_time_icon", "souls": &"icon_soul", "scrap": &"icon_scrap"}.get(key, &"icon_blood")
+	return {"sand_s": &"form_time_icon", "souls": &"icon_soul", "scrap": &"icon_scrap"}.get(key,
+		CurrencySkin.icon(&"icon_blood"))
 
 
 static func _text_w(s: String, px: int, bold := true) -> float:

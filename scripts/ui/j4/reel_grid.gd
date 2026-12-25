@@ -203,7 +203,7 @@ func _set_rest(g: Array) -> void:
 func _load_sym(id: String) -> void:
 	if _tex.has(id):
 		return
-	var aid := StringName("reel_sym_%s" % id)
+	var aid := CurrencySkin.icon(StringName("reel_sym_%s" % id))
 	if UiAssets.has(aid):
 		_tex[id] = UiAssets.texture(aid)
 	else:
@@ -418,7 +418,7 @@ func _frame_at(anim: StringName, t: float) -> Texture2D:
 func _idle_frame(sym: String, cell: int) -> Texture2D:
 	if Settings.reduce_motion or not _sf_ready():
 		return null
-	var anim := StringName("idle_%s" % sym)
+	var anim := StringName("idle_%s" % CurrencySkin.look(sym))
 	var e := _ends(anim)
 	if e.is_empty():
 		return null
@@ -825,7 +825,7 @@ func _draw_body() -> void:
 	var sh := _play.show_at(_t) if _play != null else {}
 	if sh.is_empty() or Settings.reduce_motion or _sf == null or ReelWinFx.owns(_play):
 		return
-	var anim := StringName("win_%s%s" % [sh["sym"], "_big" if _big() else ""])
+	var anim := StringName("win_%s%s" % [CurrencySkin.look(str(sh["sym"])), "_big" if _big() else ""])
 	var tex := _frame_at(anim, (_t - float(sh["t0"])) * _play.strip_speed())
 	if tex == null:
 		return
@@ -846,9 +846,9 @@ func _draw_over() -> void:
 	var acc := accent(str(sh["sym"]))
 	if Settings.reduce_motion:
 		return
-	ReelFx.draw_line_fx(_over, str(sh["sym"]), pts, int(sh["line"]), tau, _play.show_s, acc, _big())
+	ReelFx.draw_line_fx(_over, CurrencySkin.look(str(sh["sym"])), pts, int(sh["line"]), tau, _play.show_s, acc, _big())
 	if _sf != null:
-		var anim := StringName("win_%s%s_over" % [sh["sym"], "_big" if _big() else ""])
+		var anim := StringName("win_%s%s_over" % [CurrencySkin.look(str(sh["sym"])), "_big" if _big() else ""])
 		var tex := _frame_at(anim, tau * _play.strip_speed())
 		if tex != null:
 			var anchor := _anchor_of(StringName("reel_" + String(anim)))

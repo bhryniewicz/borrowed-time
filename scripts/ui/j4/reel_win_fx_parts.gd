@@ -13,6 +13,7 @@ const KINDS := {
 	&"ash": [30.0, 18.0, &"round"],
 	&"wisp": [-160.0, 40.0, &"round"],
 	&"grain": [700.0, 10.0, &"round"],
+	&"coin": [1300.0, 30.0, &"round"],
 	&"shard": [1500.0, 12.0, &"round"],
 }
 ## rodzaj → część Animatora (`reel_winfx_p_*`, biała maska; brak – miękka plama z ReelWinFxKit)
@@ -34,6 +35,7 @@ func _init() -> void:
 	_ramps[&"ash"] = _ramp([Pal.ASH_LIGHT, Pal.PANEL, Pal.VOID], [0.0, 0.85, 0.0])
 	_ramps[&"wisp"] = _ramp([Pal.BONE, Pal.GRACE, Pal.GRACE_DARK], [1.0, 0.8, 0.0])
 	_ramps[&"grain"] = _ramp([Pal.BONE, Pal.BONE_SHADE, Pal.FLESH], [1.0, 1.0, 0.0])
+	_ramps[&"coin"] = _ramp([Pal.BONE_SHADE, Pal.GOLD, Pal.GOLD_DARK], [1.0, 1.0, 0.0])
 	_ramps[&"shard"] = _ramp([Pal.FLESH_DARK, Pal.FLESH_DARK, Pal.INK], [1.0, 1.0, 0.0])
 	_add_mat = CanvasItemMaterial.new()
 	_add_mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD

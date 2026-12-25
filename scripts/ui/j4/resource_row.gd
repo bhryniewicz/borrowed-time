@@ -26,7 +26,7 @@ const NUM_LIFT := 6
 const REFRESH_S := 0.5
 ## [klucz, id ikony, klucz nazwy w podpowiedzi, slot ramy]
 const COLS := [
-	[&"blood", &"side_cur_v6_blood", "HUD_BLOOD", "cur_blood"],
+	[&"blood", &"side_cur_v6_blood", CurrencySkin.NAME_KEY, "cur_blood"],
 	[&"souls", &"side_cur_v6_soul", "HUD_SOULS", "cur_souls"],
 	[&"slots", &"side_cur_v6_slots", "HUD_SLOTS_NAME", "cur_slots"],
 	[&"scrap", &"icon_scrap", "HUD_SCRAP", "cur_slots"],  # ten sam slot: widać Gniazda albo Złom
@@ -71,7 +71,7 @@ func _make_col(key: StringName, icon: StringName, name_key: String, r: Rect2) ->
 	box.set_meta(&"name_key", name_key)
 	var ic := TextureRect.new()
 	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	fit_icon(ic, icon, ICON_H)
+	fit_icon(ic, CurrencySkin.icon(icon), ICON_H)
 	ic.visible = not _baked  # v6 do 18.12: ikony walut w ramie
 	box.add_child(ic)
 	var l := UiBits.label("0", &"LabelTitle", Pal.BONE_SHADE)
@@ -187,7 +187,7 @@ func refresh() -> void:
 	_place()
 	# Passa → podpowiedź Krwi (Q-037: mnożnik ze snapshotu)
 	var streak: Dictionary = snap.get("streak", {})
-	var bt := "%s %d" % [tr("HUD_BLOOD"), blood]
+	var bt := "%s %d" % [tr(CurrencySkin.NAME_KEY), blood]
 	if int(streak.get("level", 0)) > 0:
 		bt += "\n" + tr("HUD_STREAK_FMT").format({"m": "%.2f" % float(streak.get("mult", 1.0))})
 		bt += " · %s" % Hourglass.format_seconds(ceili(float(streak.get("left_s", 0.0))))

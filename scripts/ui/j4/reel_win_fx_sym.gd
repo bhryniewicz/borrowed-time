@@ -32,6 +32,8 @@ static func pid(sym: String, part: String) -> StringName:
 
 
 static func has_parts(sym: String) -> bool:
+	if CurrencySkin.look(sym) == "coin":
+		return true
 	return OWN.has(sym) and UiAssets.has_file(pid(sym, _first_part(sym)))
 
 
@@ -58,17 +60,18 @@ static func _strip(id: StringName, t: float, st := {}) -> Dictionary:
 
 ## Barwa poświaty i ramki trafionego pola (tokeny Pal).
 static func glow_color(sym: String) -> Color:
-	return {"blood": Pal.BLOOD, "soul": Pal.GRACE_DARK, "skull": Pal.BONE_SHADE, "key": Pal.ASH_LIGHT,
+	return {"blood": CurrencySkin.color(), "soul": Pal.GRACE_DARK, "skull": Pal.BONE_SHADE, "key": Pal.ASH_LIGHT,
 		"crown": Pal.FLESH, "hourglass": Pal.FLESH, "survivor": Pal.GRACE}.get(sym, Pal.BLOOD)
 
 
 ## Stan pola: {off, rot, sc: Vector2, flash, back: [cmd], front: [cmd], glow: Color, tint: [Color, siła 0..1,
 ## od dołu?], jaw: px (czaszka – szczęka), ghosts: [[off, alfa]] (dusza – powidoki)}; `big` – mocna wygrana.
-static func state(sym: String, a: float, big: bool, rm: bool) -> Dictionary:
+static func state(p_sym: String, a: float, big: bool, rm: bool) -> Dictionary:
+	var sym := CurrencySkin.look(p_sym)
 	var amp := 0.18 if big else 0.12
 	var s := 1.0 + (0.0 if rm else K.punch(a, 0.0, amp, 0.08) + 0.03 * K.heartbeat(a))
 	var st := {"off": Vector2.ZERO, "rot": 0.0, "sc": Vector2(s, s), "flash": 0.0 if rm else 0.45 * K.punch(a, 0.0, 0.75,
-		0.06), "back": [], "front": [], "crack": -1.0, "glow": glow_color(sym), "tint": [Color(Pal.VOID, 0.0), 0.0],
+		0.06), "back": [], "front": [], "crack": -1.0, "glow": glow_color(p_sym), "tint": [Color(Pal.VOID, 0.0), 0.0],
 		"jaw": 0.0, "ghosts": []}
 	if not has_parts(sym):
 		return st
@@ -78,6 +81,15 @@ static func state(sym: String, a: float, big: bool, rm: bool) -> Dictionary:
 	var back: Array = st["back"]
 	var front: Array = st["front"]
 	match sym:
+		"coin":  # moneta (skórka waluty, CurrencySkin): podrzucona obraca się dwa razy wokół pionowej osi i brzęka
+			if not rm:
+				var fly := K.seg(a, 0.0, 0.6)
+				var land := K.punch(a, 0.6, 1.0, 0.07)
+				var turn := absf(cos(TAU * K.out_cubic(fly)))
+				st["sc"] = Vector2(maxf(0.12, turn) * (1.0 + 0.10 * land), 1.0 - 0.10 * land) * lerpf(1.0, s, fly)
+				st["off"] = Vector2(0, -12.0 * sin(PI * fly))
+				st["flash"] = maxf(float(st["flash"]), 0.6 * land)
+			st["tint"] = [Pal.GOLD_DARK, 0.35 * K.out_cubic(K.seg(t, 0.0, 0.35))]
 		"blood":  # kropla pęcznieje i pęka, krew zalewa płytkę i cieknie po ramie
 			if not rm:
 				var pre := K.out_cubic(K.seg(a, 0.0, 0.11)) * (1.0 - K.seg(a, 0.11, 0.14))
@@ -217,7 +229,10 @@ static func state(sym: String, a: float, big: bool, rm: bool) -> Dictionary:
 static func bursts(sym: String, big: bool) -> Array:
 	var m := 2 if big else 1
 	var out: Array = []
-	match sym:
+	match CurrencySkin.look(sym):
+		"coin":
+			out.append(_b(0.02, &"coin", 16 * m, Vector2.UP, 0.9, Vector2(220, 480), Vector2(0.5, 0.9), Vector2(3, 6)))
+			out.append(_b(0.6, &"coin", 8 * m, Vector2.UP, PI, Vector2(80, 220), Vector2(0.3, 0.6), Vector2(3, 5)))
 		"blood":
 			out.append(_b(0.11, &"blood", 30 * m, Vector2.UP, PI, Vector2(220, 620), Vector2(0.5, 1.0), Vector2(3, 7)))
 			out.append(_b(0.3, &"blood", 10 * m, Vector2.DOWN, 0.2, Vector2(20, 90), Vector2(0.5, 0.9), Vector2(3, 6),

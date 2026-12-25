@@ -396,7 +396,7 @@ func _plaque(it: Dictionary) -> Control:
 		var k := str(ci[0])
 		var v := float((it["cost"] as Dictionary).get(k, 0.0))
 		if v > 0.0:
-			pairs.append([k, ci[1], v])
+			pairs.append([k, CurrencySkin.icon(ci[1]), v])
 	var closed := _closed(it)
 	if pairs.is_empty():
 		box.add_child(_shadowed(tr("UI_PRICE_FREE"), &"LabelLabel", Pal.BONE))

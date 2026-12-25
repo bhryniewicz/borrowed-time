@@ -61,7 +61,7 @@ const GATHER_S := FLY_S + FLY_STEP_S * 8.0 + COUNT_S  # całe zbieranie 9 symbol
 const GAIN_DY := 34.0  # linia pisma „+N” od góry poświaty wnęki
 const COST_ICON_H := 18.0
 const COST_GAP := 6.0
-const COST_ICONS := {"blood": &"side_cur_v6_blood", "souls": &"side_cur_v6_soul"}
+const COST_ICONS := {"blood": &"icon_blood", "souls": &"side_cur_v6_soul"}
 const PAY_CHARGES := "charges"
 const STAKES_Y := 675.0  # płytki stawek: od dołu zegara do ikon zasobów
 const STAKE_NOTE_S := 2.4
@@ -358,7 +358,7 @@ func _read_meters() -> void:
 		_cost_l.add_theme_color_override(&"font_color", Pal.BONE_SHADE if rich else Pal.ALARM)
 		var icon := _cost.get_child(0) as TextureRect
 		if COST_ICONS.has(_cost_key):
-			ResourceRowJ4.fit_icon(icon, COST_ICONS[_cost_key], COST_ICON_H)
+			ResourceRowJ4.fit_icon(icon, CurrencySkin.icon(COST_ICONS[_cost_key]), COST_ICON_H)
 		_cost.reset_size()
 		var bridge := _v2(UiAssets.entry(_id("frame"))["bridge"])
 		_cost.position = (bridge - _cost.size * 0.5).round()

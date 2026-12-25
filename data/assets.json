@@ -248,6 +248,28 @@
       "_old_scale": 3
     },
     {
+      "id": "icon_coin",
+      "file": "assets/sprites/v3/cellar/icon_coin.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/gen_coin_icons.py (25.12.2026)",
+      "display_scale": 0.3,
+      "filter": "linear",
+      "small": "icon_coin_s",
+      "_old_size": [
+        8,
+        8
+      ],
+      "_old_scale": 3,
+      "note": "waluta `blood` w skórce monet (ui.blood_skin = coins, CurrencySkin); odpowiednik wpisu icon_blood, który zostaje"
+    },
+    {
       "id": "icon_blood_s",
       "file": "assets/sprites/v3/cellar/icon_blood_s.png",
       "size": [
@@ -260,6 +282,20 @@
       "status": "ok",
       "source": "art/v3/gen_symbols_pixel.py --male (23.12.2026, rysunek z automatu na 12×12 komórek)",
       "note": "mały kadr (< 40 px): dymek łupu, ceny; wybiera UiAssets po polu small wpisu icon_blood"
+    },
+    {
+      "id": "icon_coin_s",
+      "file": "assets/sprites/v3/cellar/icon_coin_s.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/gen_coin_icons.py (25.12.2026)",
+      "note": "waluta `blood` w skórce monet (ui.blood_skin = coins, CurrencySkin); odpowiednik wpisu icon_blood_s, który zostaje"
     },
     {
       "id": "icon_soul",
@@ -706,6 +742,23 @@
       "filter": "linear",
       "accent": "blood",
       "note": "automat 3×3: symbol bębna; środek PNG = środek pola (zgodny z kotwicą taśm reel_idle_/reel_win_ 210,210). accent = nazwa tokena palety (kod: UiAssets.token_color → Pal.*) – barwa efektów linii i reakcji maszyny (17.12.2026)"
+    },
+    {
+      "id": "reel_sym_coin",
+      "file": "assets/ui/reels/sym_coin.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_coin_icons.py (25.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "accent": "gold",
+      "note": "waluta `blood` w skórce monet (ui.blood_skin = coins, CurrencySkin); odpowiednik wpisu reel_sym_blood, który zostaje"
     },
     {
       "id": "reel_sym_soul",
@@ -1565,6 +1618,22 @@
       "filter": "linear"
     },
     {
+      "id": "side_cur_v6_coin",
+      "file": "assets/ui/side_panel/v6/cur/cur-coin.png",
+      "size": [
+        66,
+        60
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "art/v3/gen_coin_icons.py (25.12.2026)",
+      "note": "waluta `blood` w skórce monet (ui.blood_skin = coins, CurrencySkin); odpowiednik wpisu side_cur_v6_blood, który zostaje",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
       "id": "side_cur_v6_soul",
       "file": "assets/ui/side_panel/v6/cur/cur-soul.png",
       "size": [
@@ -1610,6 +1679,21 @@
       "source": "generator art/v3/gen_drum_symbols.py",
       "accent": "blood",
       "note": "pole wielkiego bębna bonusu: serce w imadle. accent = token barwy błysku"
+    },
+    {
+      "id": "reel_drum_big_coin",
+      "file": "assets/ui/reels/drum/sym_big_coin.png",
+      "size": [
+        129,
+        93
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_coin_icons.py (25.12.2026)",
+      "accent": "gold",
+      "note": "waluta `blood` w skórce monet (ui.blood_skin = coins, CurrencySkin); odpowiednik wpisu reel_drum_big_blood, który zostaje"
     },
     {
       "id": "reel_drum_big_souls",
@@ -1989,6 +2073,28 @@
       "_old_scale": 3
     },
     {
+      "id": "icon_coin_none",
+      "file": "assets/sprites/v3/resources/coinNone.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/gen_coin_icons.py (25.12.2026)",
+      "display_scale": 0.3,
+      "filter": "linear",
+      "small": "icon_coin_none_s",
+      "_old_size": [
+        8,
+        8
+      ],
+      "_old_scale": 3,
+      "note": "waluta `blood` w skórce monet (ui.blood_skin = coins, CurrencySkin); odpowiednik wpisu icon_blood_none, który zostaje"
+    },
+    {
       "id": "icon_blood_none_s",
       "file": "assets/sprites/v3/resources/bloodNone_s.png",
       "size": [
@@ -2001,6 +2107,20 @@
       "status": "ok",
       "source": "art/v3/gen_symbols_pixel.py --male (23.12.2026, rysunek z automatu na 12×12 komórek)",
       "note": "mały kadr (< 40 px): dymek łupu, ceny; wybiera UiAssets po polu small wpisu icon_blood_none"
+    },
+    {
+      "id": "icon_coin_none_s",
+      "file": "assets/sprites/v3/resources/coinNone_s.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/gen_coin_icons.py (25.12.2026)",
+      "note": "waluta `blood` w skórce monet (ui.blood_skin = coins, CurrencySkin); odpowiednik wpisu icon_blood_none_s, który zostaje"
     },
     {
       "id": "icon_kill",

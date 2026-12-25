@@ -195,7 +195,7 @@ func _draw_kind(ci: Control) -> void:
 
 ## Czym płaci rodzaj: [ikona, nazwa, waluta].
 func _currencies() -> Array:
-	var blood := [&"icon_blood", "HUD_BLOOD", "blood"]
+	var blood := [CurrencySkin.icon(&"icon_blood"), CurrencySkin.NAME_KEY, "blood"]
 	var souls := [&"icon_soul", "HUD_SOULS", "souls"]
 	match def.family:
 		&"verdict":

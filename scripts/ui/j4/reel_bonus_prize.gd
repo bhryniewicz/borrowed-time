@@ -235,7 +235,7 @@ func prepare(pr: Dictionary) -> void:
 
 ## Barwa nagrody (światło, pasy tabliczki podpisu).
 func _accent() -> Color:
-	return {"big_blood": Pal.BLOOD, "big_souls": Pal.GRACE_DARK, "big_sand": Pal.FLESH_DARK,
+	return {"big_blood": CurrencySkin.color(), "big_souls": Pal.GRACE_DARK, "big_sand": Pal.FLESH_DARK,
 		SCHEMATIC: Pal.BONE_SHADE, JACKPOT: Pal.ALARM}.get(_sym, Pal.BONE_SHADE)
 
 
@@ -501,6 +501,10 @@ func _draw_tape(sil: bool) -> void:
 	if tex == null:
 		return
 	var sz := tex.get_size() * CELL
+	var pic := StringName(ReelBonusDrum.ICON_ID % _sym)
+	if CurrencySkin.icon(pic) != pic:  # taśma pokazuje serce w imadle – monety to na razie rysunek z bębna
+		tex = UiAssets.texture(CurrencySkin.icon(pic))
+		sz = tex.get_size() * CELL / float(ReelBonusDrum.ICON_PX)
 	var ci: CanvasItem = _flash if sil else _under
 	var col := Pal.BONE if sil else Color(Color.WHITE, _fade() if Settings.reduce_motion else 1.0)
 	ci.draw_texture_rect(tex, Rect2((_pos() - sz * 0.5).round(), sz), false, col)

@@ -312,7 +312,7 @@ static func sym_of(f: Dictionary) -> String:
 
 
 static func icon_of(f: Dictionary) -> StringName:
-	return StringName(ICON_ID % sym_of(f))
+	return CurrencySkin.icon(StringName(ICON_ID % sym_of(f)))
 
 
 func _won() -> Dictionary:
@@ -453,7 +453,7 @@ func _draw_hud() -> void:
 		hud.draw_rect(Rect2((s["p"] as Vector2).snappedf(PX), Vector2.ONE * PX * (2.0 if u < 0.3 else 1.0)), col)
 	if _st != St.PAY:
 		return
-	var id: StringName = TOKEN_SYM[_res()]
+	var id: StringName = CurrencySkin.icon(TOKEN_SYM[_res()])
 	var tex := UiAssets.texture(id)
 	var accent := UiAssets.token_color(id)
 	for tk in _tokens:

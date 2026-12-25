@@ -1,4 +1,4 @@
-"""Paleta gry z tokenów systemu designu „Borrowed Time” (21 tokenów; liczba = długość EXPECTED).
+"""Paleta gry z tokenów systemu designu „Borrowed Time” (23 tokeny; liczba = długość EXPECTED).
 
 Czyta tokens.json (color.tokens[*].name/value) i generuje:
   scripts/autoload/pal.gd          autoload `Pal` (GENEROWANY – nie edytuj ręcznie)
@@ -29,6 +29,8 @@ EXPECTED = [
     "grace", "grace-dark", "ink",
     # 15.11.2026 (decyzja autora, Q-320): kolory grafiki przycisków `assets/ui/buttons/`
     "void-deep", "iron-shadow", "scab-dark", "scab-deep",
+    # 25.12.2026 (decyzja autora): stare złoto monet – waluta „Krew” staje się pieniędzmi
+    "gold", "gold-dark",
     "bulb-glow",
 ]
 # Litery siatek pikseli (art/src, bundle.js systemu designu). bulb-glow nie ma litery (alfa – tylko w scenie).
@@ -37,6 +39,7 @@ LETTERS = {
     "B": "bone", "b": "bone-shade", "F": "flesh", "f": "flesh-dark", "R": "alarm", "r": "blood",
     "D": "scab", "G": "grace", "g": "grace-dark", "K": "ink",
     "X": "void-deep", "I": "iron-shadow", "S": "scab-dark", "s": "scab-deep",
+    "O": "gold", "o": "gold-dark",
 }
 # Słowniki ról (M0 §5). Wartości = nazwy tokenów.
 FAMILY_FRAME = [("verdict", "blood"), ("penance", "bone-shade"), ("trial", "flesh")]

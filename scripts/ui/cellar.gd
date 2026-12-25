@@ -403,7 +403,7 @@ func _toast(machine_id: int, text: String, icon_id: StringName) -> void:
 			slot = maxi(slot, int(t["slot"]) + 1)
 	var p := UiBits.panel(&"PanelPull")
 	var row := UiBits.hbox(4)
-	row.add_child(UiAssets.sprite(icon_id, 2))  # v3 (G7 Kajdany): rozmiar jak dawny pixel art ×2
+	row.add_child(UiAssets.sprite(CurrencySkin.icon(icon_id), 2))  # v3 (G7 Kajdany): rozmiar jak dawny pixel art ×2
 	row.add_child(UiBits.label(text, &"LabelDark"))
 	p.add_child(row)
 	_overlay.add_child(p)
@@ -434,7 +434,8 @@ func _fly_loot(v: MachineView, outcomes: Array) -> void:
 			continue
 		var row := UiBits.hbox(4)
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(UiAssets.boxed(&"icon_blood" if cur == "blood" else &"icon_soul", Vector2(24, 24)))
+		row.add_child(UiAssets.boxed(CurrencySkin.icon(&"icon_blood") if cur == "blood" else &"icon_soul",
+			Vector2(24, 24)))
 		var l := UiBits.label("+%d" % int(sums[cur]), &"LabelTitle", Pal.BONE)
 		l.add_theme_color_override(&"font_shadow_color", Pal.INK)
 		l.add_theme_constant_override(&"shadow_offset_x", 2)
@@ -607,7 +608,7 @@ func _on_reels_finished() -> void:
 func _field_toast(text: String, icon_id: StringName) -> void:
 	var pnl := UiBits.panel(&"PanelPull")
 	var row := UiBits.hbox(8)
-	row.add_child(UiAssets.sprite(icon_id, 2))
+	row.add_child(UiAssets.sprite(CurrencySkin.icon(icon_id), 2))
 	row.add_child(UiBits.label(text, &"LabelDark"))
 	pnl.add_child(row)
 	_overlay.add_child(pnl)

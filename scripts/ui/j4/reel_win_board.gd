@@ -274,7 +274,8 @@ func _row(raw: String, v: float) -> Array:
 			num = "+%d" % roundi(v)
 		_:
 			num = "+" + UiBits.short_num(roundi(v))
-	var unit := StringName("reel_winfx_unit_%s_%s" % [res, _lang])
+	# podpis KRWI jest malowany; monety – krojem (tr), dopóki Animator nie zrobi `unit_coin_*`
+	var unit := StringName("reel_winfx_unit_%s_%s" % [CurrencySkin.look(res), _lang])
 	if res == "sand":
 		unit = &"reel_winfx_icon_sand"
 	if ReelWinFxText.glyphs_ok("s", num) and UiAssets.has_file(unit):
@@ -290,7 +291,7 @@ static func _scheme(raw: String) -> Array:
 			return [Pal.GRACE, Pal.GRACE_DARK, Pal.GRACE]
 		"sand":
 			return [Pal.FLESH, Pal.FLESH_DARK, Pal.BONE_SHADE]
-	return [Pal.BLOOD, Pal.BLOOD, Pal.ALARM]
+	return [Pal.GOLD, Pal.GOLD_DARK, Pal.BONE_SHADE] if CurrencySkin.coins() else [Pal.BLOOD, Pal.BLOOD, Pal.ALARM]
 
 
 func _once(key: String) -> bool:

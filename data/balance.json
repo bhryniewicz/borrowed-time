@@ -393,7 +393,9 @@
     "demon_breath_y": 0.006,
     "demon_breath_s": 3.0,
     "char_unlock_enter_s": 0.8,
-    "char_unlock_enter_px": 24
+    "char_unlock_enter_px": 24,
+    "_note_blood_skin": "25.12.2026 (autor: Krew → monety): wygląd waluty `blood` w UI (CurrencySkin) – coins = monety i złoto, blood = dawna kropla i czerwień. Id waluty w logice bez zmian; napisy: locale/skins/<skórka>.csv nadpisuje locale/strings.csv przy starcie (TextSkin).",
+    "blood_skin": "coins"
   },
   "debug": {
     "_note": "Akcje debug_* (F1/F2, F7 +50 Blizn; Shift+F10 Krąg – debug_set_circle). Nie balans – tylko narzędzie.",

@@ -19,7 +19,7 @@ const GAIN_Y := 27.0
 const ICON_BOX := Vector2(12, 12)
 const ICON_GAP := 4.0
 const ICONS := {"blood": &"side_cur_v6_blood", "souls": &"side_cur_v6_soul", "scrap": &"icon_scrap"}
-const NAMES := {"blood": "HUD_BLOOD", "souls": "HUD_SOULS", "scrap": "HUD_SCRAP"}
+const NAMES := {"blood": CurrencySkin.NAME_KEY, "souls": "HUD_SOULS", "scrap": "HUD_SCRAP"}
 const BOLT: Array[Vector2i] = [Vector2i(2, 0), Vector2i(3, 0), Vector2i(1, 1), Vector2i(2, 1), Vector2i(0, 2),
 	Vector2i(1, 2), Vector2i(2, 2), Vector2i(3, 2), Vector2i(1, 3), Vector2i(2, 3), Vector2i(0, 4), Vector2i(1, 4)]
 const BOLT_AT := Vector2(90, 21)  # za mnożnikiem
@@ -175,7 +175,7 @@ func _draw_plate(i: int) -> void:
 	var x := TEXT_X
 	var cost: Dictionary = s["cost"]
 	for k: String in cost:
-		var tex := UiAssets.texture(ICONS.get(k, ICONS["blood"]))
+		var tex := UiAssets.texture(CurrencySkin.tiny(ICONS.get(k, ICONS["blood"])))
 		var src := _used(tex)
 		var w := roundf(ICON_BOX.y * src.size.x / src.size.y)
 		p.draw_texture_rect_region(tex, Rect2(x, COST_Y - ICON_BOX.y * 0.5 + dy, w, ICON_BOX.y), src)

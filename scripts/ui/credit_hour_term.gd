@@ -91,7 +91,7 @@ func _icon() -> StringName:
 	if str(term.get("kind", "")) == "crystal":
 		var cid := str(term.get("crystal", ""))
 		return StringName("icon_crystal_" + (cid if cid != "" else "quartz"))
-	return ICONS.get(str(term.get("kind", "")), &"icon_blood")
+	return CurrencySkin.icon(ICONS.get(str(term.get("kind", "")), &"icon_blood"))
 
 
 ## Kara słownie („250 KRWI”) z wiersza ze snapshotu: `terms[]` – zwykła, `terms[].waiver` – po przegranym zakładzie.

@@ -28,13 +28,13 @@ func _fill_text() -> void:
 	_one_line(str(opt.get("name", "")).to_upper(), TITLE, TITLE_PX, TITLE_MIN_PX, false, Pal.INK)
 	_one_line(str(opt.get("rule", "")), RULE, RULE_PX, RULE_MIN_PX, false, Pal.SCAB_DEEP)
 	_last().uppercase = false
-	_sheet.add_child(_icon(StringName(str(opt.get("gain_icon", ""))),
+	_sheet.add_child(_icon(CurrencySkin.icon(StringName(str(opt.get("gain_icon", "")))),
 		Rect2(GAIN.position, Vector2(GAIN_ICON, GAIN.size.y))))
 	var text := Rect2(GAIN.position + Vector2(GAIN_X, 4), Vector2(W - GAIN_X, GAIN_HEAD_H))
 	_one_line(tr("UI_FLOOR_GAIN"), text, GAIN_HEAD_PX, 14, false, Pal.SCAB_DEEP)
 	text.position.y += GAIN_HEAD_H
 	text.size.y = GAIN.size.y - GAIN_HEAD_H - 8.0
-	_one_line(str(opt.get("gain", "")), text, GAIN_PX, 24, true, Pal.BLOOD)
+	_one_line(str(opt.get("gain", "")), text, GAIN_PX, 24, true, CurrencySkin.paper_color())
 	_sheet.add_child(_icon(&"icon_kill", Rect2(HOST.position, Vector2(HOST_ICON.x, HOST.size.y))))
 	var host := HOST.grow_side(SIDE_LEFT, -HOST_ICON.x - 10.0)
 	_one_line(str(opt.get("host", "")), host, HOST_PX, 16, false, Pal.SCAB_DEEP)
