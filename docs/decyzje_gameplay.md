@@ -315,3 +315,9 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Licznik czasu w panelu zostaje taki jak dziś** (cyfry; zegarek-tarcza odrzucony). Gdy czasu zostaje mało (30 s albo minuta – roboczo 30 s), cyfry robią się czerwone i licznik tyka jak zegarek (ruch + dźwięk co sekundę).
 - **Płaskie mapy:** zrobiono pięć makiet układu (siatka 48 gniazd, ścieżka 29, wyspy 22, pierścień 24, tory 28) – wybór kierunku otwarty.
 - **Ikona Złomu:** zawór – koło z ukosa (`scrap_valve_a2`); kolor (czerwony / bordo) i wersja na bębny do wyboru.
+
+## Dopisane 25.12.2026 (noc) – mapy i zamysł pola gry
+
+- **Mapy: kierunek ponownie OTWARTY** (cofa „pewnik" o mapach płaskich bez ściany). Autor rozważa zostanie przy widoku ze ścianą, jak dziś i jak w The Binding of Isaac. Pewne: tła mają być **malowane**, bez sztywnych, widocznych ram. Pięć makiet płaskich układów (siatka, ścieżka, wyspy, pierścień, tory) jest w artefakcie „fale, walka i armia" jako materiał do namysłu. Próba: dwa tła ze ścianą w three.js (loch i biuro/archiwum).
+- **Zamysł pola gry:** rozstawianie pułapek przypomina tower defense, ale sens jest inny – **czyścimy pomieszczenia**; demony nie mają celu, do którego idą, i nie bronimy przejścia. Miejsca na pułapki (sloty) istnieją w zasadach, ale **nie są dosłownie narysowane** jako kratki.
+- **Pułapki:** cała szesnastka przemalowana – bez złota, prąd w błękicie `#559fe8` / `#275290` (tokeny `volt`, `volt-dark`).
