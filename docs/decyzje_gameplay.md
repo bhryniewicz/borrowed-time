@@ -220,3 +220,4 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Maszyny i postacie bardziej „korporacyjne".** Klasy Rzeźnik i Pokutnik najpewniej wypadną – nie pasują do konwencji.
 - **Klimat:** średniowiecze z domieszką steampunku i łowców duchów – dotyczy pułapek (Maszyn) i postaci.
 - Stan: kierunek do przemyślenia, bez zmian w grze.
+- **Pracownicy z bronią w tym klimacie:** np. działko Tesli albo „ściągacz duchów" (własny projekt, bez kopiowania sprzętu z filmów). Reszta gry według autora już pasuje do klimatu.
