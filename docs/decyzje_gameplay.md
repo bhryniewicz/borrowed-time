@@ -221,3 +221,4 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Klimat:** średniowiecze z domieszką steampunku i łowców duchów – dotyczy pułapek (Maszyn) i postaci.
 - Stan: kierunek do przemyślenia, bez zmian w grze.
 - **Pracownicy z bronią w tym klimacie:** np. działko Tesli albo „ściągacz duchów" (własny projekt, bez kopiowania sprzętu z filmów). Reszta gry według autora już pasuje do klimatu.
+- **Ton:** korporacyjność jest tylko domieszką. Gra zostaje w ciemnym klimacie, ale dużo łagodniejszym niż dotąd – po to, żeby była dostępna dla większej liczby osób. (Do rozważenia później: ocena wiekowa niższa niż PEGI 18.)
