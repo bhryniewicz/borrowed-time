@@ -231,3 +231,6 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Nowy token palety: złoto** dobrane do reszty palety (22. token).
 - **Stempel bonusu zostaje bez zmian** – to odcisk tuszu, nie krew.
 - **Wszystkie pułapki (Maszyny) będą wymienione** na nowe w nowym klimacie – kwestia czasu, nie teraz.
+
+## Dopisane 25.12.2026 – kolejka decyzji autora
+- **„Wyjdź" zawsze zapisuje.** Po powrocie gracz jest dokładnie tam, gdzie wyszedł – także w środku fali, hordy i walki z bossem. Bez cofania do początku fali (żeby nie dało się powtarzać nieudanej walki).
