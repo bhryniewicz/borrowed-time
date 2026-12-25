@@ -1,0 +1,43 @@
+{
+  "_note": "Minimum Maszyn; czas przygotowania w zwykly automat (Krew), cala Krew w automat bitewny przez cala horde",
+  "descend": "first",
+  "order": [
+    "collect",
+    "survivor",
+    "insert",
+    "build",
+    "lever"
+  ],
+  "build": [
+    "verdict"
+  ],
+  "max_machines": 2,
+  "build_high_tier": false,
+  "clock_share": {
+    "build": 0.1,
+    "lever": 0.5
+  },
+  "buy": [],
+  "blood_for_battle": 0,
+  "pull_when": "horde",
+  "pull_reserve": 0,
+  "survivor": [
+    "executioner",
+    "confessor",
+    "alembic"
+  ],
+  "crystal_family": "verdict",
+  "perks": [
+    "ripe_sinners",
+    "richer_damned",
+    "quartz_seed",
+    "prayer_bones"
+  ],
+  "attention_s": {
+    "hands": 3,
+    "lever": 4,
+    "battle_pull": 2
+  },
+  "reserve_per_wave_s": 45,
+  "wait_breaks": false
+}

@@ -35,7 +35,7 @@ Zmiany Projektanta w M5 (na tekstach Mechanika z Q-103): `MACHINE_GREAT_WHEEL_RU
 | II | `family_victims` | `schematics.goal_tier2_victims` = 30 | `SCHEM_GOAL_FAMILY_FMT` „{family} VICTIMS {n}/{max}” |
 | III | `family_victims_plus_loot` | `goal_tier3_victims` = 60, `goal_tier3_loot` = 1 | `SCHEM_GOAL_FAMILY_FMT` + `SCHEM_GOAL_LOOT_<FAMILY>_FMT` |
 
-**Cele tier III tematyczne (propozycja z kamienia §11, D83 – rekomendacja przyjęta jako tekst):** licznik łupu liczy Trofea i Ocalonych z Maszyn rodziny, więc tematyka wynika z samej mechaniki – Wyrok (zawsze śmierć) daje tylko Trofea, Pokuta (zawsze życie) tylko Ocalonych, Próba jedno i drugie. Dlatego teksty łupu są per rodzina: `+ TROPHY {n}/{max}` · `+ SURVIVOR {n}/{max}` · `+ TROPHY OR SURVIVOR {n}/{max}`. Zmiana zasady liczenia – brak. Do zapisu w `DECYZJE.md` „Propozycje” (Kustosz).
+**Cele tier III tematyczne (propozycja z kamienia §11, D83 – rekomendacja przyjęta jako tekst):** licznik łupu liczy Trofea i Ocalonych z Maszyn rodziny, więc tematyka wynika z samej mechaniki – Wyrok (zawsze śmierć) daje tylko Trofea, Pokuta (zawsze życie) tylko Ocalonych, Próba jedno i drugie. Dlatego teksty łupu są per rodzina: `+ TROPHY {n}/{max}` · `+ SURVIVOR {n}/{max}` · `+ TROPHY OR SURVIVOR {n}/{max}`. Zmiana zasady liczenia – brak. Do zapisu w `DECYZJE.md` „Propozycje” (Kustosz). *(Trofea usunięte 22.12 – część o Trofeach nieaktualna.)*
 
 ## 4. Ceny schematów
 
@@ -68,5 +68,5 @@ Zaokrąglenie do 5 (`resolve.round_to`). Cheaper Ink (−15% walut) i `build_cos
 | --- | --- | --- |
 | Żelazna Panna vs Kwasowa Kadź | Panna ×1,6 (×2,4 z Pychą), 1 Gniazdo, cykl 10 s; Kadź ×2,0 na ofiarę, ale 2 Gniazda, kryształ do schematu, 6 Złomu, czekanie Serii. Panna = mało ofiar/Pycha, Kadź = dużo ofiar. | OK – różny styl |
 | Krzesło Igieł vs Klatka Wstydu | Krzesło ×1,6 (+Żądza); Klatka ×1,0, ale ~2 s piasku oszczędności na cykl 12 s (−20% przez 10 s) ≈ −17% odpływu przy ciągłej pracy | **Klatka + Okup (max −15%) – możliwe „nieskończone życie”** (alarm) – mierzy Analityk |
-| Obroża z Zegarem vs Słój Krwi | te same szanse (40%), ten sam mnożnik Próby i Trofeum/Ocalony 40%; Słój: dłuższy cykl na Gniazdo, 15% odbicia −0:15 | **Słój zdominowany** – propozycja do Mechanika: `blood_jar.loot_mult` 1,0 → 1,5 (ryzyko za nagrodę) albo inna przewaga; decyzja po symulacji |
+| Obroża z Zegarem vs Słój Krwi | te same szanse (40%), ten sam mnożnik Próby i Ocalony 40%; Słój: dłuższy cykl na Gniazdo, 15% odbicia −0:15 | **Słój zdominowany** – propozycja do Mechanika: `blood_jar.loot_mult` 1,0 → 1,5 (ryzyko za nagrodę) albo inna przewaga; decyzja po symulacji |
 | tier III (Kołowrót, Komora, Cewka) | ×1,0 na ofiarę (Kołowrót do ×1,2 śr. z narastaniem) przy 4 Gniazdach i 3:00 + 2 kryształach – słabsze na Gniazdo niż tier II; zaletą jest przepustowość (3 ofiary naraz przy dużych falach) | Analityk: udział tier III w łupie (martwy element < 5%) |

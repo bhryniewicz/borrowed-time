@@ -45,9 +45,9 @@ Analityk nadpisuje wartości **tylko w pamięci** (`--override`, `--overrides`, 
 | --- | --- | --- |
 | Wzór Blizn (D6) | `lata × 0,5 + minuty × 1 + premie`; dobre życie ≈ 80–90 Blizn; drzewo 772 bazowo (≈ 1333 z dopłatą +1/perk) w 15–17 dobrych życiach | po M3 |
 | Złom tier II/III (D14d) | 3 / 6 / 10 | po M5 |
-| Cele schematów (D5b) | 30 / 60 (+1 Trofeum/Ocalony dla tier III) | po M5 |
+| Cele schematów (D5b) | 30 / 60 (+1 Ocalony dla tier III) | po M5 |
 | Warsztat (D14b) | −15% piasku na budowę | po M4/M5 |
-| +1 Blizna ze specjalnego Trofeum / Onyksu–Opalu (D6b) | 50% | po M7 |
+| +1 Blizna z Onyksu–Opalu (D6b) | 50% | po M7 |
 | Ceny drzewka Maszyny (D3b) | `10 × 1,6^k` | po M10 |
 
 ## Jak czytać alarmy

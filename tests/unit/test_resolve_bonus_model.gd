@@ -1,7 +1,7 @@
 extends GutTest
-# Model premii (M7 §12, mechaniki/02 §2.3, ROBOCZE): premie procentowe (Passa, Haki, Kat, stala premia Maszyny –
-# Z09/D218 zamiast Grzechu) w JEDNEJ sumie – Passa +50%, Haki +10% (2 × 5%), Kat +15%, premia Maszyny +50% (fixture)
-# -> ×2,25; loot_mult Maszyny mnozy. Granat (+50%) wchodzi
+# Model premii (M7 §12, mechaniki/02 §2.3, ROBOCZE): premie procentowe (Passa, Kat, stala premia Maszyny –
+# Z09/D218 zamiast Grzechu) w JEDNEJ sumie – Passa +50%, Kat +15%, premia Maszyny +50% (fixture)
+# -> ×2,15; loot_mult Maszyny mnozy. Granat (+50%) wchodzi
 # do tej samej sumy (mechaniki/02 §2.3 – rozjazd z kamieniem M7 §2 zgloszony w KOLEJKA). multiplicative – A/B.
 
 var m: MachineSystem.MachineInst = null

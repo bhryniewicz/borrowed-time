@@ -1,20 +1,17 @@
-"""Grafiki statyczne M7 (rzadcy, Hakownia i Piec, Trofea, ikony zawodów, Naznaczonego, Tłumu i Sita) + wpisy
+"""Grafiki statyczne M7 (rzadcy, ikony zawodów, Naznaczonego, Tłumu i Sita) + wpisy
 w data/assets.json.
 
 Źródło wyglądu (D56): system designu `https://claude.ai/artifact/DESBMqaefapz9UQQwYWv1K` (v148):
-- PNG z Characters/ (rzadcy 24×36 + poświata 36×52) i Backroom/ (hak, belka, gwóźdź, piec, Trofea) – kopia 1:1
+- PNG z Characters/ (rzadcy 24×36 + poświata 36×52) – kopia 1:1
   z docs/grafika/assets/ do assets/sprites/<grupa>/.
 - Rozmiar rzadkich (Q1 M7, D83): jak w makietach systemu (ScreenCellar / ScreenHooks / ScreenChoir v3) – w grze
   stoi sprite z poświatą `victim-<typ>-glow-1/2` 36×52 **×2** (72×104) zamiast zwykłego 24×36 ×3; zwykły
   sprite rzadkiego zostaje (miniatury, Próg ×2 jak w makiecie `small`).
-- Skale z makiety ScreenHooks: belka ×3 (906×36), hak ×4 (36×68), gwóźdź ×3, piec ×5 (240×240), Trofea ×5 na
-  hakach i w karcie tacy, ×4 na tacy mapy / +1 TROPHY (×3).
 
-Własne (DO NARYSOWANIA, 04_assety.md): Trofea specjalne Kowala / Lichwiarza / Hazardzisty / Kapłana (młot,
-sakiewka, talia, różaniec), warianty `_reduced` Trofeów z krwią, ikony zawodów 16×16, Naznaczony (klepsydra),
+Własne (DO NARYSOWANIA, 04_assety.md): ikony zawodów 16×16, Naznaczony (klepsydra),
 Tłum i Sito (ikony Zsypu). Rysowane z rdzenia, obrys 1 px `void` dokładany automatycznie (4-sąsiedztwo).
 
-Klatki animacji (poświata 2 kl., piec 4 kl., kołysanie Trofeum) składa Animator – tu tylko klatki statyczne.
+Klatki animacji (poświata 2 kl.) składa Animator – tu tylko klatki statyczne.
 
 Użycie: python3 art/backroom/gen_m7_sprites.py
 """
@@ -135,92 +132,6 @@ for sp in SPECIALS:
              f"{copy_note[sp]} z poświatą `alarm`/`blood` – klatka {n} (36×52 ×2 = 72×104, jak makiety "
              "ScreenCellar/ScreenHooks; puls 2 kl. 2 fps – Animator `rare_glow`)")
 
-# ---------------------------------------------------------------- Hakownia i Piec (PNG systemu 1:1)
-copy("hooks_beam", "Backroom/beam.png", "backroom", 3, "Zaplecze", "belka Hakowni 302×12 ×3 = 906×36 (ScreenHooks)")
-copy("hooks_hook", "Backroom/hook.png", "backroom", 4, "Zaplecze", "hak 9×17 ×4 = 36×68 (ScreenHooks), Trofeum wisi od wiersza 13")
-copy("hooks_nail", "Backroom/nail.png", "backroom", 3, "Zaplecze", "gwóźdź pod niekupionym hakiem ×3")
-copy("furnace_cold", "Backroom/furnace-cold.png", "backroom", 5, "Zaplecze", "Piec zimny 48×48 ×5 = 240×240")
-for n in range(4):
-    copy(f"furnace_burn_{n}", f"Backroom/furnace-burn-{n}.png", "backroom", 5, "Zaplecze",
-         f"Piec pali – klatka {n} (taśma `furnace_burn` 4 kl. – Animator)")
-
-# ---------------------------------------------------------------- Trofea systemu + warianty bez krwi
-TROPHY_SYS = {
-    "tooth": "Ząb (zwykłe Trofeum)", "mask": "Maska (zwykłe Trofeum)", "hair": "Pukiel włosów (zwykłe Trofeum)",
-    "clock": "Zegar – specjalne Trofeum Zegarmistrza", "glass": "Klepsydra Naznaczonego (nie wisi, spalenie +2 lata)",
-}
-# krew w Trofeach → wariant ograniczony (F4): krople/plamy na kolor materiału albo obrys
-REDUCE = {
-    "tooth": {"r": "F"},           # korzenie bez krwi – rdzeń zęba
-    "mask": {"r": "b"},            # kropla pod brodą → cień maski
-    "hair": {"r": "f", "D": "f"},  # wstążka z krwi → sznurek z płótna
-    "clock": {"r": "V"},           # kapka pod kopertą → obrys
-}
-for k, what in TROPHY_SYS.items():
-    copy(f"trophy_{k}", f"Backroom/trophy-{k}.png", "trophies", 5, "Zaplecze",
-         f"{what}; ×5 na haku i w karcie tacy, ×3–×4 na mapie i w +1 TROPHY")
-    if k in REDUCE:
-        rows = png_rows(DS / f"Backroom/trophy-{k}.png")
-        red = ["".join(REDUCE[k].get(c, c) for c in r) for r in rows]
-        grid(f"trophy_{k}_reduced", red, "trophies", 5, "Zaplecze",
-             f"{what} – krew ograniczona (bez kropli `blood`/`scab`), ten sam kształt")
-
-# ---------------------------------------------------------------- Trofea specjalne – własne
-HAMMER = outline([
-    "...........",
-    ".aaaaaa....",
-    ".aAAAAAv...",
-    ".vvvFfvv...",
-    "....Ff.....",
-    "....Ff.....",
-    "....Ff.....",
-    "....Ff.....",
-    "....Ff.....",
-    "....fD.....",
-    "...........",
-])
-PURSE = outline([
-    "...........",
-    "...D...D...",
-    "....DDD....",
-    "....fFf....",
-    "...FFFFf...",
-    "..FbFFFff..",
-    ".FbFFFFFff.",
-    ".FFFbBFFff.",
-    ".FFFFFFFff.",
-    ".fFFFFFfff.",
-    "..fffffff..",
-    "...........",
-])
-_g = canvas(11, 13)
-card(_g, 4, 1, 5, 8, "b", "B", "F", edge=False)
-card(_g, 2, 3, 5, 8, "B", "B", "b", pip="r")
-DECK = outline(rows_of(_g))
-ROSARY = outline([
-    "...........",
-    ".b.......b.",
-    ".B.......B.",
-    ".b.......b.",
-    "..B.....B..",
-    "..b.....b..",
-    "...B...B...",
-    "....bBb....",
-    ".....b.....",
-    ".....F.....",
-    "...FFFFf...",
-    ".....f.....",
-    ".....f.....",
-    ".....D.....",
-    "...........",
-])
-for k, rows, what in (("hammer", HAMMER, "Młot – specjalne Trofeum Kowala (spalenie: Złom)"),
-                      ("purse", PURSE, "Sakiewka – specjalne Trofeum Lichwiarza (spalenie: Krew)"),
-                      ("deck", DECK, "Talia – specjalne Trofeum Hazardzisty (spalenie: darmowa Koperta)"),
-                      ("rosary", ROSARY, "Różaniec – specjalne Trofeum Kapłana (spalenie: pomocnik z Chóru)")):
-    grid(f"trophy_{k}", rows, "trophies", 5, "Zaplecze",
-         f"{what}; bez krwi – bez wariantu _reduced; ×5 jak Trofea systemu")
-
 # ---------------------------------------------------------------- ikony zawodów Szczególnych 16×16 ×2
 ICON_CLOCK = outline([
     "................",
@@ -302,7 +213,7 @@ for sp, rows, what in (("clockmaker", ICON_CLOCK, "zegarek"), ("smith", ICON_SMI
                        ("usurer", ICON_USURER, "sakiewka"), ("gambler", ICON_GAMBLER, "karty"),
                        ("priest", ICON_PRIEST, "krzyżyk")):
     grid(f"icon_special_{sp}", rows, "ui", 2, "Postacie",
-         f"znak zawodu Szczególnego ({what}) – plakietka pod ofiarą, karta Trofeum, miejsce Szczególnego w Chórze; "
+         f"znak zawodu Szczególnego ({what}) – plakietka pod ofiarą, miejsce Szczególnego w Chórze; "
          "16×16 ×2 jak ikony grzechów")
 
 # ---------------------------------------------------------------- Naznaczony, Tłum, Sito 16×16

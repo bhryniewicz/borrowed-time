@@ -8,7 +8,7 @@
 Własne (DO NARYSOWANIA, 04_assety.md): Złomowisko zbudowane, Warsztat otwarty (D14b) – przemalowane z obiektów
 systemu (ten sam obrys i płyta), żeby pasowały do mapy.
 
-Klatki animacji (alembik, piec, świece Kaplicy, Złomowisko w pracy, demon za Ladą) składa Animator – tu tylko
+Klatki animacji (alembik, świece Kaplicy, Złomowisko w pracy, demon za Ladą) składa Animator – tu tylko
 klatka 0 / stan statyczny.
 
 Użycie: python3 art/backroom/gen_m4_sprites.py
@@ -112,18 +112,14 @@ for st in ("centre", "left", "right", "pleased"):
          status="ok")
 
 # ---------------------------------------------------------------- Zaplecze: tła i mapa (PNG systemu 1:1)
-for room in ("counter", "chapel", "choir", "alembic", "hooks"):
+for room in ("counter", "chapel", "choir", "alembic"):
     copy(f"bg_{room}", f"Backroom/bg-{room}.png", "backgrounds", 3, "Zaplecze",
-         "tło 472×320 ×3 = 1416×960 w polu gry" + (" (room_stub M4)" if room in ("choir", "alembic", "hooks") else ""))
+         "tło 472×320 ×3 = 1416×960 w polu gry" + (" (room_stub M4)" if room in ("choir", "alembic") else ""))
 copy("map_floor", "Backroom/map-floor.png", "backroom", 1, "Zaplecze",
      "posadzka mapy 1416×960 – plik systemu jest już w skali ekranu (×1)")
 for n in range(6):
     copy(f"map_choir_{n}", f"Backroom/map-choir-{n}.png", "backroom", 3, "Zaplecze", f"Chór: ławy z {n} śpiewającymi (stan)")
-for n in range(3):
-    copy(f"map_hooks_{n}", f"Backroom/map-hooks-{n}.png", "backroom", 3, "Zaplecze", f"Haki z {n} Trofeami (stan)")
 copy("map_alembic", "Backroom/map-alembic-0.png", "backroom", 3, "Zaplecze", "Alembik – klatka 0 (praca: animacja Animatora)")
-copy("map_furnace", "Backroom/map-furnace-0.png", "backroom", 3, "Zaplecze", "Piec – klatka 0 (ogień: animacja Animatora)")
-copy("map_tray", "Backroom/map-tray.png", "backroom", 3, "Zaplecze", "Taca Trofeów")
 copy("map_scrapyard", "Backroom/map-scrapyard.png", "backroom", 3, "Zaplecze", "Złomowisko niezbudowane (zarys, BUILD)")
 copy("map_workshop", "Backroom/map-workshop.png", "backroom", 3, "Zaplecze", "Warsztat zamknięty (kłódka)")
 copy("map_chapel", "Backroom/map-chapel.png", "backroom", 3, "Zaplecze", "Kaplica zamknięta (kłódka)")

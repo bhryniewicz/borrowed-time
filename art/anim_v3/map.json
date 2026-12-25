@@ -27,14 +27,6 @@
    "display_scale": 0.5,
    "gore": "none"
   },
-  {"id": "map_furnace_burn",
-   "frames": [
-    {"images": ["v3:assets/Backroom/map-furnace-0.png", "v3:assets/Backroom/map-furnace-1.png", "v3:assets/Backroom/map-furnace-2.png", "v3:assets/Backroom/map-furnace-3.png"]}
-   ],
-   "source": "assets/Backroom/map-furnace-0.png, map-furnace-1.png, map-furnace-2.png, map-furnace-3.png",
-   "display_scale": 0.5,
-   "gore": "none"
-  },
   {"id": "map_scrapyard_work",
    "frames": [
     {"split": "v3:assets/Animations/map/map_scrapyard_work.png", "n": 4, "crop": [24, 24, 231, 231], "resize": [288, 288]}
@@ -56,7 +48,6 @@
   {"name": "alembic_work", "strip": "map_alembic_work", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 1, 1, 1, 1], "fps": 6, "loop": true, "hit_frame": null},
   {"name": "chapel_candles", "strip": "map_chapel_candles", "frames": [0, 1], "durations": [1, 1], "fps": 2, "loop": true, "hit_frame": null},
   {"name": "chapel_unlock", "strip": "map_chapel_unlock", "frames": [0, 1, 2, 3, 4, 5], "durations": [2, 1, 1, 1, 1, 2], "fps": 6, "loop": false, "hit_frame": 5},
-  {"name": "furnace_burn", "strip": "map_furnace_burn", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 4, "loop": true, "hit_frame": null},
   {"name": "scrapyard_work", "strip": "map_scrapyard_work", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 4, "loop": true, "hit_frame": null},
   {"name": "workshop_unlock", "strip": "map_workshop_unlock", "frames": [0, 1, 2, 3, 4, 5], "durations": [2, 1, 1, 1, 1, 2], "fps": 6, "loop": false, "hit_frame": 5}
  ]

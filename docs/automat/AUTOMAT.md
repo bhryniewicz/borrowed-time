@@ -203,7 +203,7 @@ wykonalny Skazańcem, z licznikiem „?/N”.
 | Postać | Wyrok | Pokuta | Próba | Czasownik (inna mechanika) |
 | --- | --- | --- | --- | --- |
 | **Skazaniec** (start) | normalnie | normalnie | normalnie | **Krawędź**: poniżej 10% piasku wszystkie wypłaty ×2. **PRZECHYL**: wysypuje piasek do kreski jako stawkę spinu |
-| **Rzeźnik** | ×1,5 Krwi, trafienie daje Trofeum | ×0,5 | normalnie | **UBÓJ**: po spinie usuwa kopię symbolu z worka za Krew; szanse zmieniają się jawnie (min. 4 typy w worku) |
+| **Rzeźnik** | ×1,5 Krwi | ×0,5 | normalnie | **UBÓJ**: po spinie usuwa kopię symbolu z worka za Krew; szanse zmieniają się jawnie (min. 4 typy w worku) |
 | **Pokutnik** | ślubowany symbol nie płaci | ×2 dla ślubowanego | normalnie | **ŚLUB**: symbol zostaje na polu przez kolejne spiny i zbiera Cierpienie; **WYPŁAĆ** zamienia je na Dusze |
 | **Hazardzista** | normalnie | normalnie | **drabina** ×2 → ×4 → ×8 | **PODWÓJ** po wygranej; szansa zależy od wielkości wygranej (70 / 55 / 40%) |
 | **Zegarmistrz** | normalnie | normalnie | stawka max ×1 | **SPRĘŻYNA**: 1. zatrzymanie bębna za darmo. **COFNIJ** spin raz na Noc za Lata |
@@ -347,9 +347,9 @@ Maszyny stoją pod siatką i biorą trafione linie. Wykorzystuje istniejące tł
 - **Dwa rytmy:** mała nagroda często (po fali), duża na terminie (po Daninie) – CloverPit, Balatro, Peglin.
 - **Luck be a Landlord daje wybór po każdym spinie – to męczy** i rozwadnia automat. U nas 3 wybory na Noc, nie 18.
 - **Każde „dodaj” potrzebuje „usuń” albo „połącz”.** Propozycja Badacza: **Wyrok zabiera** trafionych Potępionych
-  z worka (Trofeum na Hak), **Pokuta zostawia** (Ocalony do Chóru) – worek chudnie sam, bez żetonów usuwania.
+  z worka, **Pokuta zostawia** (Ocalony do Chóru) – worek chudnie sam, bez żetonów usuwania.
 - **Nagroda-rzecz widoczna na ekranie** (Slotbound: trafiona linia = jednostka na polu). U nas: pierwsza trójka
-  danego grzechu w życiu = jego Trofeum na Haku; 3 takie same Trofea łączą się w mocniejsze.
+  danego grzechu w życiu = jego Trofeum na Haku; 3 takie same Trofea łączą się w mocniejsze *(nieaktualne – Trofea i Haki usunięte 22.12)*.
 - **Nagroda za tempo** (CloverPit „Deadline Bonus”): Danina spłacona już po 2 falach → trzecią falę można oddać
   demonowi za ofertę 1 z 3 z haczykiem albo grać o nadwyżkę.
 

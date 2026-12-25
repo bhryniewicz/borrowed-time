@@ -17,7 +17,7 @@
 | Pakt (3) | Wymaga IV trzech sąsiednich gałęzi; ma **cenę** działającą zawsze | `price_effects` |
 | Krąg V+ | Na początku gry (osobny ekran `ScreenPactChoice`, po menu, przed wyborem postaci – D13, D13b; `../mechaniki/16_wybor_paktu.md`) gracz wybiera **jeden aktywny Pakt** albo `NO PACT`; wybór obowiązuje **całą grę na tym Kręgu** (nie co życie); pozostałe Pakty (i ich ceny) nie działają, `NO PACT` zeruje wszystkie. Ekran pokazuje tylko wyryte Pakty (do 3) jako karty `PactCard`; przy 0 wyrytych jest pomijany. Poniżej Kręgu V działają wszystkie wyryte | `Meta.active_pact` (`&""` = brak), akcja `pact_choose(id\|null)`, sygnał `pact_chosen(id)` (L5, D13, D13b) |
 | Druga Szansa | Szczyt: wymaga dowolnych 2 Paktów (`requires_any = 2`) | `last_chance_uses = 2` |
-| Udziały w życiu | **Bardzo rzadko** (D6): losowo (nie zawsze, szansa 50% ROBOCZE – D6b) ze spalenia specjalnego Trofeum, czasem z Alembiku (wynik Onyks/Opal → +1 z szansą 50%, D6b). Tylko krótkie `+1` przy zdarzeniu, bez licznika w HUD; suma jako „Found in the cellar” (B4). Wzór Udziałów za życie dobiera Analityk po M3 | `scar_found(amount, source)` |
+| Udziały w życiu | **Bardzo rzadko** (D6): losowo (nie zawsze, szansa 50% ROBOCZE – D6b) ze spalenia specjalnego Trofeum (usunięte 22.12), czasem z Alembiku (wynik Onyks/Opal → +1 z szansą 50%, D6b). Tylko krótkie `+1` przy zdarzeniu, bez licznika w HUD; suma jako „Found in the cellar” (B4). Wzór Udziałów za życie dobiera Analityk po M3 | `scar_found(amount, source)` |
 
 Krąg gałęzi (sąsiedztwo, zgodnie z ruchem wskazówek od góry): **Klepsydra → Maszyny → Kreślarz → Ofiary → Pomocnicy → Hazard → (Klepsydra)**.
 
@@ -65,7 +65,7 @@ Uwagi: decyzja autora 21.12: **Torn Corner, Remembered Drawing i Cheaper Ink usu
 | II | **Red Crowd** (D240) | Pierwszy skazaniec każdej fali jest Zatwardziały (Krew-only) | 14 | `add wave_lead_hardened 1` | `ripe_sinners` | `icon_perk_ripe_sinners` |
 | III ★ | **Richer Damned** | Ofiary w masce i w worku dają +20% łupu | 16 | `mult valuation_mult_masked 1.2` | `richer_damned` | `icon_perk_richer_damned` |
 | IV | **Pale Crowd** (D240) | Fale 15% szybsze i Skruszeni (Dusze-only) 2× częściej | 24 | `mult wave_interval_mult 0.85`; `mult victim_weight_mult_contrite 2` | `open_door` | `icon_perk_open_door` |
-| III (bok) | **Ash Hourglass** (PL: Klepsydra z Popiołu; D256 T7, 15.11) | Każde Trofeum spalone w Piecu dolewa +0:10 piasku, 5 razy w życiu (≤ 0:50; poza capem zabójstw, D228). Wymaga Red Crowd, nie bramkuje Paktu | 16 | `add trophy_burn_bonus_sand_s 10`; `add trophy_burn_bonus_uses 5` | `ash_hourglass` | `icon_perk_turned_glass` (placeholder; docelowo `icon_perk_ash_hourglass`) |
+| III (bok) | **Ash Hourglass** (PL: Klepsydra z Popiołu; D256 T7, 15.11) | (Usunięte 22.12 – Trofea i Piec.) Każde Trofeum spalone w Piecu dolewa +0:10 piasku, 5 razy w życiu (≤ 0:50; poza capem zabójstw, D228). Wymaga Red Crowd, nie bramkuje Paktu | 16 | `add trophy_burn_bonus_sand_s 10`; `add trophy_burn_bonus_uses 5` | `ash_hourglass` | `icon_perk_turned_glass` (placeholder; docelowo `icon_perk_ash_hourglass`) |
 
 Uwagi: Longer Queue nie zmienia ceny kolejnych pierścieni z Tłumu (pierścień = poziom Tłumu, cena następnego poziomu 40/80/160/320, liczy od liczby **dokupionych** – D28); od 14.11 pierścienie kuje się **tylko w Ladzie Demona** (D207/D220, napis `RING n` na ścianie znika) – Longer Queue to pierścień startowy, nie zakup, więc zostaje bez zmian. Sin Revealed usunięty (D17), zamiennik Ripe Sinners (D17b); od 14.11 grzechy usunięte z gry całkowicie (D206/D218) – żaden perk ich nie używał, nazwa Ripe Sinners („grzesznicy” = Potępieni) zostaje. Richer Damned: warianty `plain / mask / sack` (O7) muszą być w danych ofiary (`Damned.variant`), nie tylko w grafice; rozkład 40/30/30 `# ROBOCZE`. Open Door mnoży się z Tłumem/Sitem (O2).
 
@@ -98,7 +98,7 @@ Uwagi: Cheap Envelopes nie dotyka Popielatej (Dusze) ani Czarnej (piasek) – E7
 | Nazwa EN | Gałęzie (wymaga) | Efekt (przemapowany) | Udziały | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Clockwork Heart** | Klepsydra + Maszyny (`borrowed_minute`, `quartz_seed`) | Każda zbudowana Maszyna oddaje 0:10 piasku | 28 | `trigger machine_built → instant sand +10` | `clockwork_heart` | `icon_perk_clockwork_heart` |
-| **Master's Workshop** | Maszyny + Kreślarz (`quartz_seed`, `chalk_outline`) | Złomowisko stoi zbudowane od startu; ulepszenia Zaplecza (miejsca Chóru, kotły, Haki) −30% `# ROBOCZE` (druga część) | 28 | `flag room_scrapyard_built_at_start`; `mult backroom_upgrade_price_mult 0.7` | `masters_workshop` | `icon_perk_masters_workshop` |
+| **Master's Workshop** | Maszyny + Kreślarz (`quartz_seed`, `chalk_outline`) | Złomowisko stoi zbudowane od startu; ulepszenia Zaplecza (miejsca Chóru, kotły) −30% `# ROBOCZE` (druga część) | 28 | `flag room_scrapyard_built_at_start`; `mult backroom_upgrade_price_mult 0.7` | `masters_workshop` | `icon_perk_masters_workshop` |
 | **Chapel Key** (PL/EN: Pawn Ticket / Lombardowy Kwit; id bez zmian, D249) | Kreślarz + Ofiary (`chalk_outline`, `richer_damned`) | Pierwsza część sprzedana w Lombardzie Ciała w życiu daje +50% piasku | 30 | `stat_mod sacrifice_first_sand_mult ×1,5` | `chapel_key` | `icon_perk_chapel_key` |
 | **Mercy Ledger** | Ofiary + Pomocnicy (`richer_damned`, `one_stays`) | +10 pkt szansy na Ocalonego (Próby i Pokuta II+) | 28 | `add survivor_chance_add +10` | `mercy_ledger` | `icon_perk_mercy_ledger` |
 | **Prayer Bones** (zamiennik Demon's Wager – D17b, M3) | Pomocnicy + Hazard (`one_stays`, `free_reroll`) | Próby: +10 pkt szansy na przeżycie (cap 95% nietykalny, bez zakładu) | 28 | `add trial_survive_add +10` | `prayer_bones` | `icon_perk_prayer_bones` |
@@ -138,7 +138,7 @@ Uwagi: źródło mówi „ofiary przychodzą 25% szybciej” dla Pact of Flesh �
 - Dostępność: `is_open(id) = requires.all(owned)` albo (gdy `requires_any > 0`) `requires.count(owned) >= requires_any`.
 - Nakładanie na życie: `PerkSystem.apply(Meta.perks_owned)` na `life_started`, **przed** `CharacterSystem` (postać nadpisuje bazę, perki dodają) i przed `grant_on_life_start`. Pakty: `price_effects` nakładane tylko gdy `Meta.circle < 5` lub `id == Meta.active_pact`.
 - Wybór rodziny (Remembered Drawing) i klasy (Pact of the Flock), oraz pomocnika (One Stays): `Meta.perk_choices: Dictionary[StringName, StringName]`.
-- Udziały za życie (ROBOCZE – wzór dobiera Analityk po M3, D6): `scars = round(years × 0.5 + minutes × 1.0 + bonuses)`; `bonuses`: pierwszy Ocalony +2, pierwsze Trofeum +2, każda wygrana Próba tier III +1, `found_in_cellar` (suma `scar_found`). Źródła `scar_found` w życiu (D6, bardzo rzadko): spalenie specjalnego Trofeum +1 (`08`), wynik Alembiku Onyks/Opal +1 (`06`) – liczby ROBOCZE.
+- Udziały za życie (ROBOCZE – wzór dobiera Analityk po M3, D6): `scars = round(years × 0.5 + minutes × 1.0 + bonuses)`; `bonuses`: pierwszy Ocalony +2, każda wygrana Próba tier III +1, `found_in_cellar` (suma `scar_found`). Źródła `scar_found` w życiu (D6, bardzo rzadko): spalenie specjalnego Trofeum +1 (`08`; usunięte 22.12), wynik Alembiku Onyks/Opal +1 (`06`) – liczby ROBOCZE.
 
 ---
 

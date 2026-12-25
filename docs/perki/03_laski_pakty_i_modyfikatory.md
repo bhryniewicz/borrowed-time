@@ -32,7 +32,7 @@ Pakt **najpierw daje, potem zabiera**; koszt zawsze krótki albo jednorazowy (E2
 | # | PL | EN | Rz. | Koperty | Daje | Zabiera | Stat / efekt | HUD |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 30 | Dwie Strony Monety | TWO-FACED COIN | 4 | Cz | Następne 3 Próby: przeżycie ×2 Dusz, śmierć ×2 Krwi (na wierzchu Próby ×2 → łącznie ×4) | Szansa tych 3 Prób = **dokładnie 50%**; pomocnik, kryształy, Łaski, Hazardzista nie działają | `charges 3 {event: trial_resolved}`: `set trial_fixed_chance 0.5`, `mult trial_loot_mult 2.0` | `EffectChip` ramka `bone`, `3×`, moneta; plakietka Próby pokazuje `50%` w `alarm` |
-| 31 | Ostatnia Próba | LAST TRIAL | 5 | Cz | Następna Próba daje ×3 Krwi | Ta Próba kończy się śmiercią, bez Ocalonego i bez Trofeum `# ROBOCZE` (źródło: „bez Ocalałego”; Trofeum do decyzji) | `charges 1`: `set trial_fixed_chance 0.0`, `mult blood_mult 3.0 {family=trial}` | `EffectChip` `1×`, czaszka; plakietka `0%` |
+| 31 | Ostatnia Próba | LAST TRIAL | 5 | Cz | Następna Próba daje ×3 Krwi | Ta Próba kończy się śmiercią, bez Ocalonego `# ROBOCZE` (źródło: „bez Ocalałego”) | `charges 1`: `set trial_fixed_chance 0.0`, `mult blood_mult 3.0 {family=trial}` | `EffectChip` `1×`, czaszka; plakietka `0%` |
 | 32 | Krwawy Weksel | BLOOD BOND | 5 | Cz, Ca | +120 Krwi od razu | Przez 0:45 wszystkie Maszyny Pokuty stoją (`idle` zablokowane, ofiary nie wchodzą) | `instant blood +120`; `timed 45 s flag penance_locked` | `+120` przy kaflu Krwi; `EffectChip` ramka `alarm` `0:45`, kłódka; Maszyny Pokuty przygaszone z kłódką |
 | 33 | Pożyczka u Demona | DEMON'S LOAN | 5 | Ca | +2:00 piasku teraz | Po 3:00 demon zabiera 2:30 (nie zabija: zostaje 0:05) | `instant sand +120`; `delayed 180 s → instant sand −150 floor 5` | `+2:00` przy klepsydrze; `EffectChip` `alarm` `DEMON'S LOAN −2:30 IN 2:59` (Piwnica v4); licznik stoi w pauzie |
 
@@ -61,9 +61,9 @@ Zasady (E6, Z6): ikona z licznikiem pod klepsydrą; **ta sama karta odświeża**
 | # | PL | EN | Rz. | Skąd | Efekt | Czas / N | Stat | Stack z innymi | HUD |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 15 | Naoliwione Tryby | OILED GEARS | 2 | Sz | Wszystkie Maszyny 20% szybciej | 0:20 | `machine_cycle_mult` ×0.8 | + Ostrzałka (−25% Wyroki) + Szał (−50% jedna) + drzewko SPEED; `min` 0.25 | `EffectChip` `bone`, oliwiarka, `0:20` |
-| 16 | Pełna Garść | FULL HANDS | 2 | Sz | Następne 5 łupów +25% | 5× `loot_gained` | `blood_mult` i `souls_mult` ×1.25 | + Passa, Haki, Kat, Granat, premia Maszyny | `EffectChip`, dłoń, `5×` |
+| 16 | Pełna Garść | FULL HANDS | 2 | Sz | Następne 5 łupów +25% | 5× `loot_gained` | `blood_mult` i `souls_mult` ×1.25 | + Passa, Kat, Granat, premia Maszyny | `EffectChip`, dłoń, `5×` |
 | 17 | Łut Szczęścia | STROKE OF LUCK | 3 | Sz, DD | Następna Próba +20 pkt | 1× `trial_resolved` | `trial_survive_add` +20 | + Spowiednik, Kwarc, Łaska Prób, Łaska (Lada); cap 95%. **Zapis „nie łączy się z zakładem” wykreślony** (M3) | `EffectChip`, kość, `1×`; plakietka Próby pokazuje nową szansę |
-| 18 | Rzeźnicki Hak | BUTCHER'S HOOK | 3 | Cz, DD | Następne 5 zabójstw w Wyrokach +50% Krwi | 5× `victim_killed{family=verdict}` | `blood_mult_verdict` ×1.5 | + Passa, premia Maszyny, Haki, Kat | `EffectChip`, hak, `5×` |
+| 18 | Rzeźnicki Hak | BUTCHER'S HOOK | 3 | Cz, DD | Następne 5 zabójstw w Wyrokach +50% Krwi | 5× `victim_killed{family=verdict}` | `blood_mult_verdict` ×1.5 | + Passa, premia Maszyny, Kat | `EffectChip`, hak, `5×` |
 | 19 | Ostrzałka | WHETSTONE | 3 | Cz | Wyroki 25% szybciej | 0:30 | `machine_cycle_mult_verdict` ×0.75 | jw. SPEED | `EffectChip`, osełka, `0:30` |
 | 20 | Gorąca Passa | HOT STREAK | 4 | Cz | Passa nie wygasa | 0:30 | `streak_frozen` true | Passa rośnie dalej do +100% | `EffectChip`, płomień, `0:30`; pasek Passy przy Krwi świeci `alarm` |
 | – | **Szał** (Lada) | FRENZY | – | 40 Krwi | Wybrana Maszyna 50% szybciej | 0:30 | `machine_cycle_mult` ×0.5 (jedna Maszyna, `target`) | + reszta SPEED | `EffectChip` z miniaturą Maszyny `0:30`; Maszyna ma iskry |
@@ -104,7 +104,7 @@ Demon bierze Kajdany dla tagu profilu ≥ 10% od największego (`targets_profile
 | id | PL / EN | Kogo trafia (`targets_profile`) | Efekt (tekst na karcie, EN) | Efekt w danych | Ikona |
 | --- | --- | --- | --- | --- | --- |
 | `cracked_hourglass` | Pęknięta Klepsydra / CRACKED HOURGLASS | `default` (brak tagu ≥ 10%) | The sand falls ×1.5 faster. | `stat_mod sand_rate_mult` mult, `shackles.cracked_hourglass.value` 1.5 | `icon_final_cracked_glass` |
-| `slaughterhouse_shut` | Zamknięta Rzeźnia / SLAUGHTERHOUSE SHUT | `kill` | Verdicts give no Blood and no years. | `flag_set verdict_disabled` (Trofea i Próba-śmierć bez zmian – `mechaniki/11` §3) | `icon_final_slaughterhouse_shut` |
+| `slaughterhouse_shut` | Zamknięta Rzeźnia / SLAUGHTERHOUSE SHUT | `kill` | Verdicts give no Blood and no years. | `flag_set verdict_disabled` (Próba-śmierć bez zmian – `mechaniki/11` §3) | `icon_final_slaughterhouse_shut` |
 | `deaf_sinners` | Głusi Grzesznicy / DEAF SINNERS | `spare` | No Trial survives with a chance above 40%. | `set trial_survive_floor` (działa jako **górny limit** szansy, po `trial_survive_cap` – Q-174), `shackles.deaf_sinners.value` 0.4 | `icon_final_deaf_sinners` |
 | `demon_folds` | Demon nie gra / THE DEMON FOLDS | `gamble` | No more Envelopes, Fine Print included. | `flag_set envelopes_disabled` | `icon_final_house_closed` |
 | `mutiny` | Bunt / MUTINY | `automation` | Helpers revolt: every 0:30 each Executioner takes 10 Blood and each Confessor 0:06 of sand. | `stat_mod helper_upkeep_mult_executioner` mult + `stat_mod helper_upkeep_mult_confessor` mult – utrzymanie ×2 obu klas, pomocnicy **pracują** (**P-059 A** – dawniej `flag_set helpers_disabled`: automation +29% życia, bo pomocnicy kosztowali więcej, niż dawali; teraz Bunt podnosi cenę stylu – płać albo zwolnij). Z Głuchym Katem / Ślepym Spowiednikiem: ×3 (odchylenia dodawane, max stat 3). Liczby **tymczasowo** `shackles.deaf_executioner.upkeep_mult` / `blind_confessor.upkeep_mult` → docelowo `shackles.mutiny.upkeep_mult` (Q-184) | `icon_final_mutiny` |
@@ -184,7 +184,7 @@ Krew ograniczona: ikony z opatrunkiem (`_reduced`). Lombard Ciała jest otwarty 
 | `shackle` (Kajdany) | `blood`; Ostatnie `alarm` większe | ikona | **osobny rząd** pod `LATA` | końca życia / Zerwania |
 | `sacrifice` (Lombard Ciała) | `scab` | mini-ikona części | obok Kajdan | końca życia |
 | `pact_tree` (aktywny Pakt Udziałów od Kręgu V) | `alarm` cienka | ikona Paktu | początek rzędu Kajdan | zawsze |
-| Haki, Okup, Chór, postęp życia, drzewko Maszyny | brak żetonu | widoczne w tooltipie tempa / kafli walut (`+10% HOOKS`, `−10% RANSOM`, `×1.25 · 10:00`) | prawy panel | – |
+| Okup, Chór, postęp życia, drzewko Maszyny | brak żetonu | widoczne w tooltipie tempa / kafli walut (`−10% RANSOM`, `×1.25 · 10:00`) | prawy panel | – |
 
 Zasady: maks. 8 żetonów w rzędzie, dalej `+n` z tooltipem listy; klik w żeton = tooltip z pełnym rozbiciem źródeł (`StatBook.breakdown`); pauza zatrzymuje liczniki; „ogranicz ruch” wyłącza pulsowanie ostatnich 5 s. Każdy żeton ma `source_id`, żeby odświeżenie tej samej karty podmieniło licznik zamiast dodać drugi żeton.
 
@@ -196,7 +196,7 @@ Zasady: maks. 8 żetonów w rzędzie, dalej `+n` z tooltipem listy; klik w żeto
 | --- | --- | --- | --- |
 | `sand_rate_mult` | Slow Grains ×0.95; Okup (3× −5%) do 15%; Cichy Piasek (−2%/−4%) do własnych 4% (D8c); Hazardzista ×1.05; Pact of Flesh ×1.10; Ciężki Piasek ×1.2; Pęknięta Klepsydra ×1.5; Pośpiech ×2 (0:15); Zatrzymana Klepsydra / Pact of Hours = `stop_sand_timed` (poza statem) | suma odchyleń; zatrzymanie nadrzędne | min 0.5, max 2.0 |
 | `trial_survive_add` | Spowiednik +10 / Kat −10 (jego Maszyna; D16); Kwarc +10; Łaska Prób +5/+10; Hazardzista w Chórze +5; Łaska (Lada) +20 (0:30); Łut Szczęścia +20 (1×); Szczególny −15; Zatwardziałość −20 (3×); Dwie Strony Monety / Ostatnia Próba = `set` (Kajdany „Twarde Serca” −10 usunięte – D31) | suma pkt, potem `set`, potem cap | 0.95; Głusi Grzesznicy max 0.40 (`set trial_survive_floor` – górny limit) |
-| `blood_mult` (+ `_verdict`) | drzewko BLOOD do +43%; Haki +5% ×≤5; Kat +15%; Passa do +100%; Granat +50%; premia Żelaznej Panny +7% (D218, zamiast Grzechu +50%); Pełna Garść +25% (5×); Rzeźnicki Hak +50% (5×); Wyschnięte Żyły −25% (`blood_mult_verdict`); Zamknięta Rzeźnia = flaga `verdict_disabled` (0 Krwi i 0 lat z Wyroków, poza statem) | suma odchyleń; flaga nadrzędna | – |
+| `blood_mult` (+ `_verdict`) | drzewko BLOOD do +43%; Kat +15%; Passa do +100%; Granat +50%; premia Żelaznej Panny +7% (D218, zamiast Grzechu +50%); Pełna Garść +25% (5×); Rzeźnicki Hak +50% (5×); Wyschnięte Żyły −25% (`blood_mult_verdict`); Zamknięta Rzeźnia = flaga `verdict_disabled` (0 Krwi i 0 lat z Wyroków, poza statem) | suma odchyleń; flaga nadrzędna | – |
 | `recruit_cost_mult` | Quick Recruit 0.8; Szczerość 0.8/0.6; Kapłan 0 | suma odchyleń; 0 jako warstwa | min 0 |
 | `helper_slots_start` | 2; Third Hand +1; Dłoń −1; Pact of the Flock (zajmuje 1 od startu); One Stays (zajmuje 1) | suma | 1–4 |
 | `rings_start` | 4; Longer Queue +1; Pact of the Flock −1; kucie / Tłum w Ladzie +1 ×4 (D220; drzewko RINGS +2 usunięte – tor RARE %) | suma | 2–9 (ściana) |

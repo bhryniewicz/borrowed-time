@@ -2,7 +2,7 @@
 
 Właściciel: Projektant perków. Zadanie kontrolne M2 (`kamienie_milowe/M2` §11 p. 2, Q-044). Bez `.tres` – perki powstają w M3, karty w M8, zębatki w M10. Liczby z `perki/01`, `perki/02`, `perki/03`, `mechaniki/03`, `mechaniki/10` (ROBOCZE).
 
-Staty M2 (`data/stats.json`): `slots_start`, `scrap_start`, `machine_cycle_mult[_verdict|_penance|_trial]`, `machine_cooldown_s`, `salvage_return_pct`, `build_sand_mult`, `build_cost_mult_<rodzina>`, `rings_start`, `wave_size`, `wave_interval_s`, `wave_interval_mult`, `valuation_mult`, `valuation_mult_masked`, `sin_match_bonus_pct`, `blood_mult[_verdict]`, `souls_mult[_penance]`, `trial_loot_mult`, `trial_survive_add`, `trial_survive_cap` (stały), `trophy_chance_add`, `survivor_chance_add`, `survivor_chance_cap` (stały), `streak_window_s`. **`trial_survive_add`, `trophy_chance_add`, `survivor_chance_add` są w punktach procentowych (0–30)**, nie ułamkach – `perki/00` §4.5 poprawione.
+Staty M2 (`data/stats.json`): `slots_start`, `scrap_start`, `machine_cycle_mult[_verdict|_penance|_trial]`, `machine_cooldown_s`, `salvage_return_pct`, `build_sand_mult`, `build_cost_mult_<rodzina>`, `rings_start`, `wave_size`, `wave_interval_s`, `wave_interval_mult`, `valuation_mult`, `valuation_mult_masked`, `sin_match_bonus_pct`, `blood_mult[_verdict]`, `souls_mult[_penance]`, `trial_loot_mult`, `trial_survive_add`, `trial_survive_cap` (stały), `survivor_chance_add`, `survivor_chance_cap` (stały), `streak_window_s`. **`trial_survive_add`, `trophy_chance_add`, `survivor_chance_add` są w punktach procentowych (0–30)**, nie ułamkach – `perki/00` §4.5 poprawione.
 
 Nazwy statów wg `perki/00` §4 (kod M2). Tabela perków w `kamienie_milowe/M3` §6 używa starych nazw (`slots_total`, `dismantle_refund`, `rings_bonus`, `loot_mult_masked`, `machine_speed_mult`) – przy zapisie `.tres` w M3 obowiązują nazwy z kolumny „Efekt w danych” niżej (Q-046).
 
@@ -27,7 +27,7 @@ Nazwy statów wg `perki/00` §4 (kod M2). Tabela perków w `kamienie_milowe/M3` 
 | Ucho (Lombard Ciała) | kara Lombardu (dawniej Kaplicy; D249) (M4, `data/sacrifices.json`) | `stat_mod streak_window_s mult 0.75` | 8 → 6 s (D74) |
 | Rzeźnik / Pokutnik (postać) | modyfikator (M11, dane Mechanika) | `stat_mod build_cost_mult_verdict mult 0.85` / `_penance 1.15` i odwrotnie | |
 | Warsztat / Palec | pokój / kara Lombardu Ciała (D249) | `stat_mod build_sand_mult mult 0.85` / `layer 1.25` (razem ×1,0625) | nie dotyczy zębatek |
-| Zębatki SPEED, BLOOD, SOULS, TROPHY %, SURVIVOR %, WAVES, COOLDOWN | drzewko Maszyny (M10) | `stat_mod machine_cycle_mult[_trial]`, `blood_mult`, `souls_mult`, `trophy_chance_add`, `survivor_chance_add`, `wave_interval_mult`, `machine_cooldown_s` | liczby z `perki/02` §3 (ROBOCZE) |
+| Zębatki SPEED, BLOOD, SOULS, SURVIVOR %, WAVES, COOLDOWN | drzewko Maszyny (M10) | `stat_mod machine_cycle_mult[_trial]`, `blood_mult`, `souls_mult`, `survivor_chance_add`, `wave_interval_mult`, `machine_cooldown_s` | liczby z `perki/02` §3 (ROBOCZE) |
 
 ## Brak typu efektu (stat jest albo niepotrzebny)
 
@@ -55,7 +55,7 @@ Nazwy statów wg `perki/00` §4 (kod M2). Tabela perków w `kamienie_milowe/M3` 
 | `double_cycle_chance_pct` (0–0.15) | zębatka DOUBLE | M10 |
 | `build_cost_sand_add_s` (−30–0) | zębatka BUILD | M10 |
 | `wave_size_every_nth` | NOTABLE DRAGNET | M10 |
-| `trophy_chance_cap` (stały 0.9, propozycja) | złożenie TROPHY % + Kat + tier III | M6/M10 |
+| `trophy_chance_cap` (stały 0.9, propozycja) – usunięte 22.12 | złożenie TROPHY % + Kat + tier III | M6/M10 |
 | `rare_chance_add`, `marked_chance_pct` | Sito, O6 | M7 |
 | `backroom_upgrade_price_mult`, `room_scrapyard_built_at_start`, `room_chapel_open_at_start` (martwa po D249) | Master's Workshop, Chapel Key | M4–M7 |
 | `manual_action_time_mult` (nieużywany, 1,0 – D158), `start_with_helper` | Zegarmistrz (postać; minus = `helper_upkeep_mult_executioner` ×3, D158) | M6/M11 |
@@ -74,6 +74,6 @@ Jedno zdanie, liczba szansy i mnożnik łupu (F9); liczby = `data/machines/*.tre
 | `MACHINE_SAND_CAGE_DESC` | Sand from the demon's glass buries them: 100% death, Blood ×1. | Piasek z klepsydry demona ich zasypuje: 100% śmierci, Krew ×1. |
 | `MACHINE_GLASS_WALK_DESC` | They walk the glass, ringing at every step: 100% live, Souls ×1. | Idą po szkle i dzwonią przy każdym kroku: 100% przeżywa, Dusze ×1. |
 
-Zmiany względem wersji Mechanika: dopisane liczby (50% / 100%, ×1 / ×2); „my own glass” → „the demon's glass” (nie sugeruje, że Klatka zużywa piasek gracza). Szanse Trofeum/Ocalonego Skrzyni (30/30) – dopiero gdy działają (M6/M7), wtedy w podglądzie, nie w opisie.
+Zmiany względem wersji Mechanika: dopisane liczby (50% / 100%, ×1 / ×2); „my own glass” → „the demon's glass” (nie sugeruje, że Klatka zużywa piasek gracza). Szanse Ocalonego Skrzyni (30; Trofeum usunięte 22.12) – dopiero gdy działają (M6/M7), wtedy w podglądzie, nie w opisie.
 
 Wniosek: 6 z 7 perków gałęzi Maszyny i Ofiary (bez Quartz Seed; `victims_2` wolny – D17b, M3) oraz Mercy Ledger da się zapisać w M3 samym `stat_mod`. Typy `add_scrap_start` i `set` dla tych perków są zbędne.

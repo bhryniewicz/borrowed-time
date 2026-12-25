@@ -89,6 +89,22 @@ func test_morph_plays_and_ends() -> void:
 	assert_false(_panel.tabs().visible)
 
 
+func test_return_waits_for_the_reward_choice() -> void:
+	FLOW.start()
+	(_panel.get_tree().root.find_child("PhaseHud", true, false) as PhaseHud).sign_view.clear()
+	assert_true(FLOW.until(PhaseSystem.HORDE))
+	await wait_seconds(POLL)
+	assert_true(FLOW.until(PhaseSystem.REWARD))
+	Settings.reduce_motion = false
+	_skin._snap(true)
+	await wait_seconds(POLL)
+	assert_true(_skin.shown(), "nagroda zasłania ekran – ołtarz czeka")
+	assert_false(_skin.morphing())
+	Run.phase.phase = PhaseSystem.BREAK
+	await wait_seconds(POLL)
+	assert_true(_skin.morphing(), "po decyzji powrót")
+
+
 ## Zbieranie do komór: pasek z danych, a bez pól `meters` pusty i bez błędów.
 func test_meters_fill_the_bars() -> void:
 	FLOW.start({"phase.boss.mini_hp": 40})

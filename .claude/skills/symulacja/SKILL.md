@@ -119,7 +119,7 @@ Boty czytają tylko `GameAPI.snapshot()` i `available_actions()`. Kod GDScript w
 | nowicjusz | sensownie, ale z opóźnieniami (`delay_s` 2–6 s) i błędami (`error_rate`) | M12 |
 | optymalizator | `bot_param` ze strojonymi parametrami – górna granica | M13 |
 
-Wspólne parametry (`bot_param`, M13 §5): `reserve_sand_s`, `family_pref`, `build_when`, `crystal_to_schematic_pref`, `survivor_policy`, `hang_vs_burn`, `crowd_vs_sieve`, `envelope_policy`, `black_threshold_s`, `sign_if_seals_le`, `upgrade_policy`, `shackle_pref`, `seal_at_pct`, `tribute_when`, `perk_priority[]`, `delay_s`, `error_rate`. Priorytety kroku: wymuszone (Kajdany, ekrany) → `place_victim` → Ocaleni → Trofea → zakupy → oferty → Ręka → nic. Między życiami: `perk_carve` wg `perk_priority`.
+Wspólne parametry (`bot_param`, M13 §5): `reserve_sand_s`, `family_pref`, `build_when`, `crystal_to_schematic_pref`, `survivor_policy`, `crowd_vs_sieve`, `envelope_policy`, `black_threshold_s`, `sign_if_seals_le`, `upgrade_policy`, `shackle_pref`, `seal_at_pct`, `tribute_when`, `perk_priority[]`, `delay_s`, `error_rate`. Priorytety kroku: wymuszone (Kajdany, ekrany) → `place_victim` → Ocaleni → zakupy → oferty → Ręka → nic. Między życiami: `perk_carve` wg `perk_priority`.
 
 **Strojenie** (M13, `tuner.py`): populacja 8, 4 rundy × 10 sesji, mutacja ±20%, elitaryzm 2 → `sim/boty/strojone/`. Styl, który po zestrojeniu wyraźnie bije resztę, gracze znajdą i będą grać tylko nim.
 
@@ -134,7 +134,7 @@ Nazwy po angielsku, jednolite od M0 do M13; nowa metryka → tu i w `tools/sim/m
 | M2 | `blood_total`, `souls_total`, `blood_souls_ratio`, `streak_max`, `trial_survive_rate`, `machine_idle_share`, `income_per_machine_min` |
 | M3 | `scars_per_life`, `lives_without_purchase`, `power_jump` (życie po/przed zakupem), `perk_share` |
 | M4–M5 | `scrap_wait_share`, `crystal_choice_share`, `machine_purchase_share`, `family_share`, `schematic_goal_met_s`, `payback_s`, `workshop_saved_s` |
-| M6–M7 | `survivor_choice_share`, `helper_uptime`, `alembic_dist`, `trophy_hang_vs_burn`, `crowd_vs_sieve` |
+| M6–M7 | `survivor_choice_share`, `helper_uptime`, `alembic_dist`, `crowd_vs_sieve` |
 | M8 | `envelope_rarity_dist`, `envelope_value_per_currency`, `gamble_ev`, `gamble_variance`, `lives_ended_by_gamble` |
 | M9 | `years_per_min`, `years_source_share`, `lives_to_win`, `time_to_win`, `unrest_stage_dist` |
 | M10–M12 | `node_purchase_share`, `character_delta_pct`, `tutorial_flags_seen`, `first_life_s` |

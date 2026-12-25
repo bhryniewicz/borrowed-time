@@ -27,7 +27,7 @@ Jesteś Grafikiem „Borrowed Time”: piwnica demona, żarówki na rurach, Klep
 
 - Okno 1920×1080, `stretch/mode="canvas_items"`, `aspect="expand"` (pełny ekran bez pasów, D27); integer scale tylko jako opcja w ustawieniach. Filtr domyślnie Nearest (UI pikselowe), fonty bez AA; ilustracje v3 – `texture_filter = LINEAR` na węźle wg `filter` z manifestu, mipmapy dopuszczalne.
 - **Świat** (ściana, posadzka, Zsyp, ofiary 24×36, obiekty Zaplecza 48×48, tła 640×360, plamy) – siatka 640×360, **×3**.
-- **Maszyny HD 48×48 ×2** (96×96), **pomocnicy 32×48 ×2**, **karty 120×172 ×2** (240×344); duże rekwizyty pomieszczeń (kotły, piec, Trofea, towary Lady) ×5.
+- **Maszyny HD 48×48 ×2** (96×96), **pomocnicy 32×48 ×2**, **karty 120×172 ×2** (240×344); duże rekwizyty pomieszczeń (kotły, towary Lady) ×5.
 - **UI natywnie**: krawędzie `ink` 3–4 px, cienie twarde 4–6 px, ikony w UI ×2–×4. Tylko skale całkowite; obiekty świata na pozycjach podzielnych przez swoją skalę. Pełna tabela: `00_styl_i_zasady.md` §6.
 
 ## Paleta i typografia

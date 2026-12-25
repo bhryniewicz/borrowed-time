@@ -1,6 +1,6 @@
 extends GutTest
 # Rzadcy (M7 §12, O5, P2, P5, K1): Szczegolni 30/30, −15 pkt w Probie, ×2 czasu pracy, Niewinny ×1,5,
-# zabity Szczegolny = zawsze specjalne Trofeum, Szczegolny nie do rekrutacji, pomocnik pomija rzadkich,
+# Szczegolny nie do rekrutacji, pomocnik pomija rzadkich,
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const SPECIALS := {

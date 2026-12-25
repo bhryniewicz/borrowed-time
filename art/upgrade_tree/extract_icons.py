@@ -19,7 +19,7 @@ CELLS = {
     (0, 0): "bellows", (0, 1): "oilcan", (0, 2): "crank", (0, 3): "flywheel", (0, 4): "iron_heart",
     (1, 0): "lever", (1, 1): "keenedge", (1, 2): "weight", (1, 3): "coil", (1, 4): "iron_jaws",
     (2, 0): "chain", (2, 1): "meathook", (2, 2): "lurelamp", (2, 3): "dragnet",
-    # FLOOR v2 (grate/bucket/funnel/cistern) – tory zastąpione w D3 (TROPHY %/SURVIVOR %/ALEMBIC TIME/CRUCIBLE)
+    # FLOOR v2 (grate/bucket/funnel/cistern) – tory zastąpione w D3 (SURVIVOR %/ALEMBIC TIME/CRUCIBLE)
 }
 LETTER = {"void": "V", "void-2": "v", "panel": "A", "ash-light": "a", "bone": "B", "bone-shade": "b",
           "flesh": "F", "flesh-dark": "f", "alarm": "R", "blood": "r", "scab": "D", "grace": "G", "grace-dark": "g"}

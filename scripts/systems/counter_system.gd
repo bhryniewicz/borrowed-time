@@ -4,7 +4,7 @@
 # counter_items.json, losowanych strumieniem Rng "shop" na starcie zycia i przy resecie – kupic mozna tylko z polki.
 # Efekt pozycji wykonuje EffectSystem.apply_effect (zrodlo counter:<id>); pozycja z typem planned = NOT YET.
 # Bez UI – ekran Lady czyta to_json() i woła
-# GameAPI.decide(buy_counter). Specyfikacja: docs/mechaniki/08_trofea_haki_zaplecze_lada.md §2.5, API.md.
+# GameAPI.decide(buy_counter).
 # Instancja: Run.counter.
 class_name CounterSystem
 extends RefCounted

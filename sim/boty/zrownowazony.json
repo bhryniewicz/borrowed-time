@@ -1,0 +1,47 @@
+{
+  "_note": "Staly podzial czasu i Krwi: polowa w Maszyny i krysztaly, polowa w automat; schodzi przy pierwszej okazji",
+  "descend": "first",
+  "order": [
+    "collect",
+    "survivor",
+    "insert",
+    "build",
+    "buy",
+    "lever"
+  ],
+  "build": [
+    "verdict",
+    "penance"
+  ],
+  "max_machines": 5,
+  "build_high_tier": true,
+  "clock_share": {
+    "build": 0.25,
+    "lever": 0.25
+  },
+  "buy": [
+    "quartz"
+  ],
+  "blood_for_battle": 150,
+  "pull_when": "horde",
+  "pull_reserve": 20,
+  "survivor": [
+    "alembic",
+    "executioner",
+    "confessor"
+  ],
+  "crystal_family": "verdict",
+  "perks": [
+    "ripe_sinners",
+    "quartz_seed",
+    "richer_damned",
+    "chalk_outline"
+  ],
+  "attention_s": {
+    "hands": 3,
+    "lever": 4,
+    "battle_pull": 2
+  },
+  "reserve_per_wave_s": 45,
+  "wait_breaks": false
+}

@@ -20,7 +20,7 @@
 | **DRIVE** | MACHINES & HANDS | BUDOWA I GNIAZDA (`bs`) | TEMPO (`tm`) | POMOCNICY (`hp`) | NIGHT SHIFT / ZMIANA NOCNA | 11 / 5 |
 | **HOOK** | THE CHUTE | FALE (`wv`) | LICZBA OFIAR (`sz`) | LOSOWANIE (`dr`) | THE JAM / ZATOR | 6 / 10 |
 | **SPRING** | THE HARVEST | KREW (`bl`) | DUSZE (`so`) | PRÓBA (`pr`) | IRON JAWS / ŻELAZNE SZCZĘKI | 8 / 8 |
-| **FLOOR** | THE BACKROOM | ALEMBIK (`ch`) | HAKI I PIEC (`hk`) | ZŁOMOWISKO I WARSZTAT (`sc`) | CRUCIBLE / TYGIEL | 9 / 7 |
+| **FLOOR** | THE BACKROOM | ALEMBIK (`ch`) | HAKI I PIEC (`hk`) – usunięte 22.12 | ZŁOMOWISKO I WARSZTAT (`sc`) | CRUCIBLE / TYGIEL | 9 / 7 |
 
 Id: `<gałąź>_<kod toru>_<pierścień>` (np. `drive_tm_2`), KEYSTONE `<gałąź>_keystone`.
 
@@ -78,7 +78,7 @@ A. Pomocnicy: `drive_hp_*`, `drive_tm_2`, `drive_keystone` · B. Szybkość fal:
 | spring_bl_1 | flat | blood | `streak_window_s` | 2 | s |  |  |  |  | keenedge | ready | SLOW HANDS | WOLNE DŁONIE | ROBOCZE |
 | spring_bl_2 | flat | blood | `cycle_double_every_n` | 12 | nth |  |  |  |  | crank | ready | RUNAWAY WHEEL | ZERWANE KOŁO | ROBOCZE |
 | spring_bl_3 | cond | blood | `double_cycle_sand_s` | 2 | s |  |  |  |  | crank | ready | STOLEN HOUR | UKRADZIONA GODZINA | ROBOCZE |
-| spring_bl_4 | cond | blood | `trophy_pts_per_streak_step` | 1 | pts |  | trophy_pts_per_streak_from 5 count; trophy_pts_per_streak_cap 8 count |  | N8 | tally | draft | BUTCHER'S TALLY | RACHUNEK RZEŹNIKA | ROBOCZE |
+| spring_bl_4 | cond | blood | `trophy_pts_per_streak_step` | 1 | pts |  | trophy_pts_per_streak_from 5 count; trophy_pts_per_streak_cap 8 count |  | N8 | tally | draft | BUTCHER'S TALLY | RACHUNEK RZEŹNIKA | ROBOCZE · usunięte 22.12 (Trofea, Haki, Piec) |
 | spring_so_0 | flat | souls | `souls_mult` | 8 | % |  |  |  |  | aureola_moneta | ready | SOUL COIN | MONETA DUSZ | ROBOCZE |
 | spring_so_1 | flat | souls | `souls_mult_penance` | 8 | % |  |  |  |  | aureola | ready | HALO | AUREOLA | ROBOCZE |
 | spring_so_2 | flat | souls | `trial_death_souls_pct` | 10 | pts |  |  |  |  | aureola | ready | DEATHBED CONFESSION | SPOWIEDŹ NA ŁOŻU | ROBOCZE |
@@ -89,17 +89,17 @@ A. Pomocnicy: `drive_hp_*`, `drive_tm_2`, `drive_keystone` · B. Szybkość fal:
 | spring_pr_2 | flaw | blood | `trial_loot_mult` | 25 | % |  | trial_survive_add -4 pts |  |  | weight | ready | LOADED PURSE | OBCIĄŻONA SAKIEWKA | ROBOCZE |
 | spring_pr_3 | cond | souls |  |  |  |  |  | [{"type": "event_hook", "event": "trial_resolved", "where": {"survived": false}, "effect": {"type": "next_trial_points", "value": 6, "n": 1}}] |  | weight | ready | BAD LUCK CHARM | TALIZMAN PECHA | N13 · ROBOCZE |
 | spring_pr_4 | cond | souls | `trial_survive_sand_s` | 3 | s |  | trial_survive_sand_uses 10 count |  | N11 | weight | draft | FRIGHT DIVIDEND | DYWIDENDA STRACHU | ROBOCZE |
-| spring_keystone | keystone | blood | `blood_mult_verdict` | 10 | % |  | trophy_chance_add 6 pts; souls_mult_penance -20 % |  |  | iron_jaws | ready | IRON JAWS | ŻELAZNE SZCZĘKI | ROBOCZE |
+| spring_keystone | keystone | blood | `blood_mult_verdict` | 10 | % |  | trophy_chance_add 6 pts; souls_mult_penance -20 % |  |  | iron_jaws | ready | IRON JAWS | ŻELAZNE SZCZĘKI | ROBOCZE · `trophy_chance_add` usunięte 22.12 |
 | floor_ch_0 | flat | souls | `alembic_time_mult` | -10 | % |  |  |  |  | kociol | ready | CAULDRON | KOCIOŁ | ROBOCZE |
 | floor_ch_1 | flat | souls | `alembic_time_mult` | -10 | % |  |  |  |  | kociol | ready | STOKED FIRE | PODSYCONY OGIEŃ | ROBOCZE |
 | floor_ch_2 | cond | souls |  |  |  |  |  | [{"type": "event_hook", "event": "survivor_appeared", "effect": {"type": "add_sand_instant", "value": 4}}] |  | aureola | ready | THANKSGIVING | DZIĘKCZYNIENIE | ROBOCZE |
 | floor_ch_3 | flat | souls | `trial_survive_add` | 4 | pts |  |  |  |  | kociol | ready | SECOND THOUGHTS | DRUGA MYŚL | ROBOCZE |
 | floor_ch_4 | flaw | souls | `alembic_time_mult` | -20 | % |  | alembic_no_rare 1 count |  | N10 | kociol | draft | QUICK BOIL | SZYBKI WAR | ROBOCZE |
-| floor_hk_0 | flat | blood | `trophy_chance_add` | 4 | pts |  |  |  |  | meathook | ready | MEAT HOOK | HAK RZEŹNICKI | ROBOCZE |
-| floor_hk_1 | flat | blood | `hooks_add` | 1 | count |  |  |  |  | meathook | ready | SPARE HOOK | DODATKOWY HAK | ROBOCZE |
-| floor_hk_2 | cond | blood |  |  |  |  |  | [{"type": "event_hook", "event": "trophy_burnt", "effect": {"type": "add_scrap", "value": 1}}] |  | meathook | ready | SCRAP FURNACE | PIEC NA ZŁOM | ROBOCZE |
-| floor_hk_3 | flat | blood | `hook_bonus_each` | 3 | % |  |  |  |  | meathook | ready | RIPE HOOKS | DOJRZAŁE HAKI | ROBOCZE |
-| floor_hk_4 | cond | blood |  |  |  |  |  | [{"type": "cond_stat_mod", "stat": "trophy_chance_add", "op": "add", "value": 4, "cond": {"kind": "hooks_occupied_min", "min": 2}}] | N2 | meathook | draft | FULL HOOKS | PEŁNE HAKI | ROBOCZE |
+| floor_hk_0 | flat | blood | `trophy_chance_add` | 4 | pts |  |  |  |  | meathook | ready | MEAT HOOK | HAK RZEŹNICKI | ROBOCZE · usunięte 22.12 (Trofea, Haki, Piec) |
+| floor_hk_1 | flat | blood | `hooks_add` | 1 | count |  |  |  |  | meathook | ready | SPARE HOOK | DODATKOWY HAK | ROBOCZE · usunięte 22.12 (Trofea, Haki, Piec) |
+| floor_hk_2 | cond | blood |  |  |  |  |  | [{"type": "event_hook", "event": "trophy_burnt", "effect": {"type": "add_scrap", "value": 1}}] |  | meathook | ready | SCRAP FURNACE | PIEC NA ZŁOM | ROBOCZE · usunięte 22.12 (Trofea, Haki, Piec) |
+| floor_hk_3 | flat | blood | `hook_bonus_each` | 3 | % |  |  |  |  | meathook | ready | RIPE HOOKS | DOJRZAŁE HAKI | ROBOCZE · usunięte 22.12 (Trofea, Haki, Piec) |
+| floor_hk_4 | cond | blood |  |  |  |  |  | [{"type": "cond_stat_mod", "stat": "trophy_chance_add", "op": "add", "value": 4, "cond": {"kind": "hooks_occupied_min", "min": 2}}] | N2 | meathook | draft | FULL HOOKS | PEŁNE HAKI | ROBOCZE · usunięte 22.12 (Trofea, Haki, Piec) |
 | floor_sc_0 | cond | blood |  |  |  |  |  | [{"type": "event_hook", "event": "victim_died", "where": {"family": "verdict"}, "every_n": 10, "effect": {"type": "add_scrap", "value": 1}}] | N9 | scrap | draft | SCRAP FROM THE BONE | ZŁOM Z KOŚCI | ROBOCZE |
 | floor_sc_1 | flat | blood | `salvage_scrap` | 2 | count |  |  |  |  | scrap | ready | SCRAPPER'S HAND | RĘKA ZŁOMIARZA | ROBOCZE |
 | floor_sc_2 | flaw | blood | `scrapyard_rate_mult` | 50 | % |  | scrapyard_upkeep_blood 5 count |  | N9 | scrap | draft | SCRAPYARD OVERTIME | NADGODZINY ZŁOMOWISKA | ROBOCZE |

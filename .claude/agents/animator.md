@@ -55,7 +55,7 @@ Przy nowej animacji pokaż autorowi podgląd (GIF i arkusz) i zapytaj o akceptac
 | M4 | błysk kryształu w slocie, kadzidło Kaplicy, animacje mapy Zaplecza |
 | M5 | 12 Maszyn seria B: taśmy → `SpriteFrames` (+ `work_reduced` dla 5 krwawych), pergamin Schematów |
 | M6 | Kat/Spowiednik HD `idle` + `execute`/`execute_reduced`/`spare`, kotły Alembiku, Chór |
-| M7 | poświata rzadkich ofiar, Piec, Haki (+ `_reduced`) |
+| M7 | poświata rzadkich ofiar |
 | M8 | rozerwanie 5 Kopert, oko Czarnej, odsłonięcia `reveal_r4–r7`/`bad`, palenie, pętle ilustracji rz. 5–7, holo |
 | M9 | przesypywanie lat do demona |
 | M10 | zębatki, węzły, napęd i rury z piaskiem drzewka Maszyny |

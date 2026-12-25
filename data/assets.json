@@ -8291,7 +8291,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "v3: assets/Characters/special-clockmaker.png",
-      "note": "znak zawodu Szczególnego (zegarek) – plakietka pod ofiarą, karta Trofeum, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów",
+      "note": "znak zawodu Szczególnego (zegarek) – plakietka pod ofiarą, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów",
       "display_scale": 0.25,
       "filter": "linear",
       "_old_size": [
@@ -8312,7 +8312,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "v3: assets/Characters/special-smith.png",
-      "note": "znak zawodu Szczególnego (młot) – plakietka pod ofiarą, karta Trofeum, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów",
+      "note": "znak zawodu Szczególnego (młot) – plakietka pod ofiarą, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów",
       "display_scale": 0.25,
       "filter": "linear",
       "_old_size": [
@@ -8333,7 +8333,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "v3: assets/Characters/special-usurer.png",
-      "note": "znak zawodu Szczególnego (sakiewka) – plakietka pod ofiarą, karta Trofeum, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów",
+      "note": "znak zawodu Szczególnego (sakiewka) – plakietka pod ofiarą, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów",
       "display_scale": 0.25,
       "filter": "linear",
       "_old_size": [
@@ -8354,7 +8354,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "v3: assets/Characters/special-gambler.png",
-      "note": "znak zawodu Szczególnego (karty) – plakietka pod ofiarą, karta Trofeum, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów",
+      "note": "znak zawodu Szczególnego (karty) – plakietka pod ofiarą, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów",
       "display_scale": 0.25,
       "filter": "linear",
       "_old_size": [
@@ -8375,7 +8375,7 @@
       "category": "Postacie",
       "status": "ok",
       "source": "v3: assets/Characters/special-priest.png",
-      "note": "znak zawodu Szczególnego (krzyżyk) – plakietka pod ofiarą, karta Trofeum, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów",
+      "note": "znak zawodu Szczególnego (krzyżyk) – plakietka pod ofiarą, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów",
       "display_scale": 0.25,
       "filter": "linear",
       "_old_size": [

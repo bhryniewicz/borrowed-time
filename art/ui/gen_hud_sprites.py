@@ -2,7 +2,7 @@
 
 Źródło wyglądu (D56): system designu – siatki `GRIDS` z `components/bundle.js` (kopia w art/ui/system_grids.json,
 litery = `PALETTE` bundla = art/palette.json → letters) i makieta `views/ScreenCellar.html` (rama v4: żarówki,
-złączki rur, ząb Trofeum `TOOTH`). Sprite'y własne M1 (żarówki, złączka, ogon dymka) – wymiary z CSS makiety.
+złączki rur). Sprite'y własne M1 (żarówki, złączka, ogon dymka) – wymiary z CSS makiety.
 
 Użycie: python3 art/ui/gen_hud_sprites.py
 """
@@ -23,11 +23,6 @@ SPRITES: dict = {}
 for sid, grid in SYS.items():
     folder = "characters" if sid == "demon_portrait" else "ui"
     SPRITES[sid] = (grid, folder, "system designu: GRIDS w components/bundle.js")
-
-# Ząb Trofeum z makiety ScreenCellar (TOOTH, X=void, S=bone-shade, R=blood).
-TOOTH = [".XXXXX.", "XBBBBSX", "XBBBBSX", "XBBBBSX", ".XBBSX.", ".XBXSX.", ".XBXSX.", ".XRXXRX", "..X.X.."]
-SPRITES["icon_trophy"] = ([r.replace("X", "V").replace("S", "b").replace("R", "r") for r in TOOTH], "ui",
-                          "makieta ScreenCellar: TOOTH 7×9 (×3)")
 
 
 def bulb(center: str) -> list:

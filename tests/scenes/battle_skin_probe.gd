@@ -20,6 +20,7 @@ func _ready() -> void:
 
 func _horda() -> void:
 	DB.balance.override("phase.boss.mini_hp", 14)
+	DB.balance.override("phase.descend_offers_max", 0)  # po nagrodzie od razu powrót panelu
 	DB.balance.override("battle_reels.symbols", _symbols)
 	_skip_to(PhaseSystem.HORDE_READY, 4, 1)
 	_hud.sign_view.clear()
@@ -35,15 +36,21 @@ func _horda() -> void:
 			list.append(s.merged({"weight": 16 if s["id"] == id else 1}, true))
 		DB.balance.override("battle_reels.symbols", list)
 		_click()
-		await _wait(2.9)
+		await _wait(2.6)
 	_click()  # drugi klik w czasie jazdy: bębny stają od razu
 	await _wait(0.75)
 	_click()
-	await _wait(1.3)
+	await _wait(1.8)
 	if "--stay" in _flags:
 		return
 	while Run.phase.mode() == PhaseSystem.MODE_BATTLE:  # reszta hordy znika
 		GameAPI.decide({"id": PhaseSystem.ACTION_DEBUG_SKIP})
+		GameAPI.advance(1)
+	await _wait(1.6)
+	_target = _hud.offer.reward.forms()[1].get_global_rect().get_center() + Vector2(0, 250)
+	await _wait(0.8)
+	_click()
+	while Run.phase.phase == PhaseSystem.REWARD:
 		await get_tree().process_frame
 	await _wait(1.8)
 	get_tree().quit()

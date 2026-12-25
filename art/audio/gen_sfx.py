@@ -546,14 +546,6 @@ def sfx_crystal_insert(r):
     return mix((decay(osc(0.4, 2600), 0.1), 0, 0.6), (decay(osc(0.4, 3900), 0.07), 0, 0.3), (hum, 0.05, 0.5))
 
 
-def sfx_trophy_drop(r):
-    return mix((thud(0.2, 160, 70, r, 0.4), 0), (click(r, 0.03, 900, 2.0), 0.02, 0.6), (thud(0.15, 140, 70, r, 0.3), 0.14, 0.4))
-
-
-def sfx_trophy_burn(r):
-    return mix((fire(1.2, r), 0), (whoosh(0.5, r, 200, 800), 0, 0.6))
-
-
 def sfx_hook_hang(r):
     return mix((metal(0.5, 700, r, tau=0.2), 0), (creak(0.5, r, 140, 120), 0.1, 0.4))
 

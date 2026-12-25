@@ -1,7 +1,7 @@
 {
  "id": "theme_9p_sum_blood",
  "out": "assets/theme/9p_sum_blood.png",
- "note": "Suma Haków KILLS GIVE +n% / +1 TROPHY (.rm-sum, .rm-drop): void, ink 3, blood 2, cień 3 (ROBOCZE, D53)",
+ "note": "Plakietka sumy (.rm-sum, .rm-drop): void, ink 3, blood 2, cień 3 (ROBOCZE, D53)",
  "legend": {
   ".": null,
   "r": "blood",

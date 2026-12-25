@@ -147,3 +147,38 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Moc kaptura i zwykła wajcha są w walce wyłączone** – walka uruchamia automat bitewny. Potwierdzone.
 - **Ostatniej Maszyny nie da się rozebrać w żadnej fazie.** Potwierdzone.
 - **Dział Umów to rzadkie zdarzenie**, nie stały punkt każdego piętra ani fali.
+
+## Dopisane 25.12.2026 – mapa systemów (rozmowa z autorem)
+- **Rdzeń:** automat, który zmienia się między przygotowaniowym a bitewnym; bonus to jego część.
+- **Maszyny + kryształy + Alembik to jeden system** (wszystko służy Maszynom).
+- **Sklep z przedmiotami i perki** – wzór: The Binding of Isaac (przedmioty bierne, użytkowe, jednorazowe).
+- **Nagroda po hordzie** = przedmiot za ukończenie etapu, jak w The Binding of Isaac.
+- **Dział Umów** – mała mechanika poboczna.
+- **Trofea są wyrzucone z gry** (Haki, Piec). Z kodu, danych, ekranów, tekstów i grafik gry usunięte już 22.12; zostały tylko wzmianki w komentarzach, notatkach danych, źródłach `art/` i dokumentach.
+- **Kajdany** – zostają na razie, do przemyślenia; autor uważa system za ciekawy.
+- **Blizny** – rozwój między biegami, nie wpływa na rozgrywkę w biegu.
+- **Koncept na potem:** czy połączyć przedmioty ze Sklepu i perki w jedną pulę ze wspólnym limitem, tak żeby dało się „grać pod” zestaw. Autor skłania się ku temu, żeby NIE łączyć.
+- **Koncept na potem:** Maszyny dokładają swoje symbole do automatu bitewnego.
+- **Nazwa: Udziały zamiast Blizn** – warstwa między biegami to Udziały i znaki postaci (znaki jak znaki ukończeń w The Binding of Isaac).
+- **Wybór drogi** („zostaję czy schodzę", wybór piętra na drukach) to odpowiednik mapy ze Slay the Spire, pokazany dokumentami.
+- **Bębny w Alembiku, Dziale Umów i na raporcie końcowym** to dodatkowy hazard poboczny, nie osobne mechaniki.
+
+## Dopisane 25.12.2026 – filary, perki, Kajdany, Trofea (rozmowa z autorem)
+- **Maszyny i automat na razie rozdzielone** – dwa osobne tory, jak armia i czary w Heroes of Might and Magic. Maszyny pracują zawsze, także gdy automat nic nie trafi (trochę autobattler z dynamiką).
+- **Maszyna nie dokłada na razie symboli do automatu bitewnego.** Koncept na potem: sama zbudowana Maszyna może dodać symbol i przez to uruchamiać dodatkową umiejętność.
+- **Przedmioty działają tylko na dwa filary:** Maszyny i automat. Pomocnicy ewentualnie później.
+- **Perki** – do przemyślenia jako zasady na jedno piętro (przedmiot zostaje na cały bieg).
+- **Kajdany:** dziś to wybór jednego rzadkiego symbolu na automacie. Kierunek: kary działające na to, co już jest – wyłącz perk, wyłącz przedmiot, zniszcz kryształ. Bez nowych mechanik.
+- **Trofea:** spis z 25.12 potwierdził, że w działającej grze już ich nie ma. Zostaje sprzątanie wzmianek (komentarze, notatki, dokumenty, opisy agentów).
+- **Pomocnicy odłożeni** – najpierw Maszyny i automat; to najważniejszy temat do rozwiązania.
+- **Rzadkie ofiary (Szczególni, Naznaczeni) wypadają z gry.**
+- **Grzechy ofiar wypadają** (grafiki i zasada „grzech daje określoną ilość Krwi i Dusz") – zostają same demony. Zapłata docelowo raczej za falę (złoto) albo coś specjalnego – nieustalone. Najpierw spis miejsc, potem cięcie.
+- **Sprzątanie wzmianek o Trofeach i usunięcie ich źródeł graficznych z `art/`** – zgoda autora, w toku.
+
+## Dopisane 25.12.2026 – czym grozi wróg (koncept autora)
+- **Stwory mają wytrzymałość** – trzeba ją zbić Maszynami.
+- **Część stworów niszczy Maszyny.** Maszyny dostają własne życie; naprawa kosztuje monety albo Złom.
+- **Zniszczone wszystkie Maszyny = przegrana.** Mniej Maszyn = wolniejsze zabijanie, gracz widzi, że przegrywa.
+- **Pomocnicy mogą ginąć** – to druga rzecz, którą wróg odbiera.
+- **Bossowie** mogą mieć własne dodatkowe mechaniki.
+- Stan: koncept do rozpisania, nie do wdrożenia teraz.

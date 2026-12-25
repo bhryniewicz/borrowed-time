@@ -129,7 +129,6 @@ NINE = {
     "offer": (boxed(24, 24, INK4 + [("scab", 3)], "void-2", True), (7, 7, 13, 13), (SH, SH),
               "Karta towaru Lady / okno Klucza (.rm-offer): void-2, ink 4, wewn. scab 3, cień 6"),
     # M6 – Ocaleni, Chór, Alembik, pomocnicy (karta SURVIVOR .cl-surv, nagłówek grace .rm-wall--grace)
-    # M7 – Hakownia i Piec (.rm-card.tro, .rm-card.rare/.on, .rm-sum, .rm-drop, .rm-bang – makieta ScreenHooks)
     # M11 – Postacie i wybór Paktu (bundle.css .bt-ch*, makiety ScreenCharacterSelect/Unlock/PactChoice)
     "chip_scab": (boxed(10, 10, [("ink", 3), ("scab", 2)], "void", False), (5, 5, 5, 5), (0, 0),
                   "Żeton górnego paska (.cs-chip, .pc-chip): void, ink 3, scab 2"),

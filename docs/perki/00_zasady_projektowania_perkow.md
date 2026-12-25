@@ -135,9 +135,9 @@ W `data/stats.json` od M1: `start_sand`, `sand_rate_mult`, `alarm_threshold_s`, 
 | `workshop_build_sand_mult` | float | 0.85 | 0.7–0.95 | `BackroomSystem` → nakłada na `build_sand_mult` po otwarciu Warsztatu | Warsztat: koszt budowy Maszyn w piasku −15% do końca życia (D14b); zastępuje `workshop_scrap_per_min` |
 | `scrapyard_scrap_per_min` | float | 5 | 1–10 | `BackroomSystem` | – |
 | `hooks_start` / `hooks_max` | int | 2 / 5 | – | `HooksSystem` | Z1 |
-| `trophy_hook_bonus_pct` | float | 0.05 | 0.05–0.1 | `LootSystem` | Z1 |
-| `trophy_tray_max` | int | 4 | – | `HooksSystem` | Z1 |
-| `trophy_burn_sand_s` | float | 20 | – | `HooksSystem` | Z1 |
+| `trophy_hook_bonus_pct` | float | 0.05 | 0.05–0.1 | `LootSystem` | Z1 (usunięte 22.12) |
+| `trophy_tray_max` | int | 4 | – | `HooksSystem` | Z1 (usunięte 22.12) |
+| `trophy_burn_sand_s` | float | 20 | – | `HooksSystem` | Z1 (usunięte 22.12) |
 
 ### 4.4 Ofiary i Zsyp
 
@@ -158,7 +158,7 @@ W `data/stats.json` od M1: `start_sand`, `sand_rate_mult`, `alarm_threshold_s`, 
 
 | Stat | Typ | Domyślnie | Zakres | Kto czyta | Źródła zmian |
 | --- | --- | --- | --- | --- | --- |
-| `blood_mult` | float | 1.0 | 0.5–2.0 | `LootSystem` | drzewko BLOOD, Haki (+0.05 każdy), Kat +0.15 (swoja Maszyna), Pełna Garść, Rzeźnicki Hak |
+| `blood_mult` | float | 1.0 | 0.5–2.0 | `LootSystem` | drzewko BLOOD, Kat +0.15 (swoja Maszyna), Pełna Garść, Rzeźnicki Hak |
 | `blood_mult_verdict` | float | 1.0 | 0.5–1.5 | `LootSystem` | Kajdany „Wyschnięte Żyły” 0.75 |
 | `souls_mult` | float | 1.0 | 0.5–2.0 | `LootSystem` | drzewko SOULS |
 | `souls_mult_penance` | float | 1.0 | 0.5–1.5 | `LootSystem` | Żałobny Welon 1.1 (×2 z klauzulą) |
@@ -170,7 +170,7 @@ W `data/stats.json` od M1: `start_sand`, `sand_rate_mult`, `alarm_threshold_s`, 
 | `trial_survive_cap` | float | 0.95 | stałe | `TrialSystem` | nigdy nie zmieniany perkiem |
 | `trial_survive_floor` | float | 1.0 | 0.3–1.0 | `TrialSystem` | Ostatnie Kajdany „Głusi Grzesznicy” 0.40 |
 | `trial_fixed_chance` | float | −1 (brak) | 0–1 | `TrialSystem` | Dwie Strony Monety 0.5 (3 Próby) |
-| `trophy_chance_add` | float (pkt) | 0 | 0–30 (pkt) | `LootSystem` | Kat w Próbie +10, drzewko TROPHY % (D3) |
+| `trophy_chance_add` | float (pkt) | 0 | 0–30 (pkt) | `LootSystem` | Kat w Próbie +10, drzewko TROPHY % (D3) (usunięte 22.12) |
 | `survivor_chance_add` | float (pkt) | 0 | 0–30 (pkt) | `SurvivorSystem` | Mercy Ledger +10, Hazardzista (postać) +5, drzewko SURVIVOR % (D3) |
 | `survivor_chance_mult` | float | 1.0 | 1–2 | `SurvivorSystem` | Pact of the Flock ×1.5, Opal (Próba) ×2 |
 | `survivor_chance_cap` | float | 0.90 | stałe | `SurvivorSystem` | twardy limit |
@@ -238,7 +238,7 @@ Kolumna „Typ” to **semantyka** (jak projektant myśli o efekcie). W danych (
 | `delayed` | `delay_s`, `effect` | po czasie (Pożyczka u Demona) | `delayed` (– M8; kamień M8 ma tylko `pact:demons_loan`) | `{"type":"delayed","delay_s":180,"effect":{"type":"add_sand_instant","value":-150}}` |
 | `set` | `stat`, `value` | nadpisanie (Dwie Strony Monety, Ostatnie Kajdany) | `set` (– M8/M9; kamień M8: `pact:two_faced_coin`) | `{"type":"set","stat":"trial_fixed_chance","value":0.5}` + `charges` |
 
-Zdarzenia (czas przeszły, `EventBus`; nazwy M1 wg `mechaniki/API.md`): `life_started`, `life_settled`, `wave_dropped`, `victim_placed`, `victim_killed{family,tier,weight}` (pole `sin` usunięte – D218), `victim_spared`, `survivor_created`, `survivor_decided{choice}`, `machine_built`, `machine_salvaged`, `schematic_bought`, `envelope_opened{kind}`, `card_played`, `trophy_gained`, `trophy_hung`, `trophy_burnt`, `helper_recruited`, `helper_hired`, `sand_out` (d. `sand_reached_zero`), `alarm_started` / `alarm_ended` (d. `alarm_entered`), `sand_added`, `sand_removed`, `effect_added` / `effect_removed`, `anxiety_stage{n}`, `scar_found{amount,source}`, `body_part_given{part}`.
+Zdarzenia (czas przeszły, `EventBus`; nazwy M1 wg `mechaniki/API.md`): `life_started`, `life_settled`, `wave_dropped`, `victim_placed`, `victim_killed{family,tier,weight}` (pole `sin` usunięte – D218), `victim_spared`, `survivor_created`, `survivor_decided{choice}`, `machine_built`, `machine_salvaged`, `schematic_bought`, `envelope_opened{kind}`, `card_played`, `helper_recruited`, `helper_hired`, `sand_out` (d. `sand_reached_zero`), `alarm_started` / `alarm_ended` (d. `alarm_entered`), `sand_added`, `sand_removed`, `effect_added` / `effect_removed`, `anxiety_stage{n}`, `scar_found{amount,source}`, `body_part_given{part}`.
 
 ### 5.2 Zasady składania
 
@@ -255,10 +255,10 @@ value(stat) = (base + Σ add) × (1 + Σ pct_bonus) × Π layer_mult
 
 - `base` – z `data/stats.json` (lub `CharacterDef`, jeśli nadpisuje).
 - `Σ add` – wszystkie efekty `add` (perki, Łaski, drzewko, Kajdany, kary).
-- `Σ pct_bonus` – wszystkie efekty `mult` zamienione na odchylenie od 1 (×0.95 → −0.05, ×1.2 → +0.2) **dodane do siebie** (E6: „mnożniki się dodają”). Dotyczy to też Haków (+0.05 każdy), Kata (+0.15), Passy (+0.05 × stopień), Granatu (+0.5), stałej premii Maszyny (`loot_bonus_pct`, np. Żelazna Panna +0.07 – D218, zamiast dopasowania grzechu +0.5).
+- `Σ pct_bonus` – wszystkie efekty `mult` zamienione na odchylenie od 1 (×0.95 → −0.05, ×1.2 → +0.2) **dodane do siebie** (E6: „mnożniki się dodają”). Dotyczy to też Kata (+0.15), Passy (+0.05 × stopień), Granatu (+0.5), stałej premii Maszyny (`loot_bonus_pct`, np. Żelazna Panna +0.07 – D218, zamiast dopasowania grzechu +0.5).
 - `Π layer_mult` – tylko mnożniki **warstwowe**, wymienione z nazwy: Próba ×2 (`trial_loot_mult`), postęp życia ×1.25 co 5 min, Tłum × Sito (O2: „mnożniki się mnożą”), Niewinny/Szczególny czas pracy ×1.5/×2.
 - Wynik przycinany do `min`/`max` statu z rejestru; `*_cap` są poza wzorem i obowiązują zawsze.
-- Przykład Krwi (po D218 – bez Grzechu): Ciężki (15) w Żelaznej Pannie (premia +0.07), 2 Haki, Kat, Passa 4 stopnie, 7. minuta: `15 × (1 + 0.07 + 0.10 + 0.15 + 0.20) × 1.25 = 28.5` → zaokrąglenie do 5 wg `resolve.round_to` / `round_mode` (przed D218: `15 × (1 + 0.5 + …) = 36.6 → 35`). Łup Maszyny (`loot_mult` ×1.6) w przykładzie pominięty jak wcześniej.
+- Przykład Krwi (po D218 – bez Grzechu): Ciężki (15) w Żelaznej Pannie (premia +0.07), 2 Haki (usunięte 22.12 – przykład sprzed usunięcia), Kat, Passa 4 stopnie, 7. minuta: `15 × (1 + 0.07 + 0.10 + 0.15 + 0.20) × 1.25 = 28.5` → zaokrąglenie do 5 wg `resolve.round_to` / `round_mode` (przed D218: `15 × (1 + 0.5 + …) = 36.6 → 35`). Łup Maszyny (`loot_mult` ×1.6) w przykładzie pominięty jak wcześniej.
 
 ---
 

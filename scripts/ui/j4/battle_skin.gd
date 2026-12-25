@@ -5,7 +5,9 @@
 # * PRZEMIANA (ENTER_S): z okna bębnów rusza krąg światła i odsłania ramę, kamienie kolumn odwracają się na symbole
 #   zaklęć (podmienia je BattleReelView), spod posadzki wjeżdża ołtarz z wnękami i zasłania zakładki, zapalają się
 #   świece, a runy czerwienieją po kolei zgodnie z zegarem. POWRÓT (LEAVE_S) – odwrotnie, świece gasną dymkiem.
-#   Przemiana czeka na maszynę bonusową, powrót – aż staną bębny i zgasną trafione linie.
+#   Przemiana czeka na maszynę bonusową, powrót – aż staną bębny i zgasną trafione linie. Nagroda po hordzie
+#   i „Co dalej?” zasłaniają cały ekran od razu po walce, więc powrót rusza dopiero po decyzji (do tego czasu
+#   zostaje ołtarz z ostatnią siatką zaklęć).
 # * KRĄG = życie bossa, a bez bossa pozostała część fali: czerwone runy zostały, zielone odczynione.
 # * WNĘKI = 6 komór zaklęć (kolejność `battle_reels.meters`) z paskiem ładowania have/need. Zbieranie (24.12.2026,
 #   autor; `mode` = collect): gdy bębny staną, symbole zlatują z siatki do swoich komór, przy komorze rośnie „+N”,
@@ -76,6 +78,7 @@ var _clock := 0.0
 var _poll := 0.0
 var _built := false
 var _flip := false
+var _hold := false  # walka skończona, na ekranie nagroda albo „Co dalej?” – powrót ruszy po decyzji
 var _rest: Array[String] = []  # symbole sprzed przemiany
 var _purged := 0.0  # odczynione runy (dochodzą po jednej)
 var _purge_goal := 0
@@ -194,10 +197,16 @@ func _sync() -> void:
 		_read_ring()
 		_read_spells()
 		_read_meters()
+	elif _state == State.ON and not grid.busy():  # po walce: krąg odczyniony, zaklęcia zdjęte
+		_purge_goal = _rune_count() if Run.is_alive else _purge_goal
+		_left.clear()
 	if live and _state == State.OFF and _free():
 		_begin(true)
 	elif not live and (_state == State.ON or _state == State.ENTER) and not grid.busy() and not battle.winning():
-		_begin(false)
+		if Settings.reduce_motion or not Run.phase.phase in PhaseHud.DECISIONS or not Run.is_alive:
+			_begin(false)
+		else:
+			_hold = _rest.size() == ReelGrid.COLS * ReelGrid.ROWS
 
 
 ## Maszyna bonusowa zajmuje cały panel – przemiana po niej.
@@ -220,6 +229,7 @@ func _begin(enter: bool) -> void:
 		return
 	_state = State.ENTER if enter else State.LEAVE
 	_t = 0.0
+	_hold = false
 	_flip = not grid.busy() and _rest.size() == ReelGrid.COLS * ReelGrid.ROWS
 	visible = true
 	_altar.visible = true
@@ -240,6 +250,7 @@ func _snap(on: bool) -> void:
 	if not _built:
 		return
 	visible = on
+	_hold = false
 	_altar.visible = on
 	_tiles.visible = false
 	_fly.visible = on
@@ -454,7 +465,7 @@ func _pose() -> void:
 	_win.visible = _state == State.ON and battle.winning()
 	_win.modulate.a = 1.0 if Settings.reduce_motion or int(_clock / WIN_BLINK_S) % 2 == 0 else WIN_LOW
 	_pose_altar(k, moving)
-	_tiles.visible = moving and _flip and not grid.busy()
+	_tiles.visible = _hold or moving and _flip and not grid.busy()
 	_tiles.queue_redraw()
 	_marks.queue_redraw()
 	_niches.queue_redraw()
@@ -556,7 +567,7 @@ func _flame_frame(i: int, on: int, f: Dictionary) -> int:
 func _draw_tiles() -> void:
 	var k := 1 if _state == State.LEAVE else 0
 	for c in ReelGrid.COLS:
-		var u: float = (_t - FLIP_AT[k] - FLIP_STEP[k] * c) / FLIP_S[k]
+		var u: float = -1.0 if _hold else (_t - FLIP_AT[k] - FLIP_STEP[k] * c) / FLIP_S[k]
 		if u >= 1.0:
 			continue
 		var turn := absf(1.0 - 2.0 * clampf(u, 0.0, 1.0))

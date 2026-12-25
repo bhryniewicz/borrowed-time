@@ -7,8 +7,6 @@ Poprawka ruchu = zmiana liczby tutaj i ponowne uruchomienie. Bez krwi w ruchu �
 Źródła (D56 – system designu = źródło prawdy; kopie 1:1 w docs/grafika/assets/, sprite'y Grafika z
 art/backroom/gen_m4_sprites.py):
 - map/alembic_work   – Backroom/map-alembic-0..5.png (48×48), 6 kl. · 6 fps, pętla (kapie z chłodnicy).
-- map/furnace_burn   – Backroom/map-furnace-0..3.png, 4 kl. · 4 fps, pętla (ogień). Uwaga: 05_animacje.md §9 ma 6 fps
-                       – 4 fps wg listy Grafika M4 (ROBOCZE).
 - map/chapel_candles – Backroom/map-chapel-open-0..1.png, 2 kl. · 2 fps (świece migoczą). Id nie „map_chapel_open”,
                        bo to id statycznego sprite'a Grafika w data/assets.json.
 - map/scrapyard_work – kl. 0 = map_scrapyard_built (Grafik), kl. 1 = prasa w wieży zjeżdża o 3 px, z hałdy odskakuje
@@ -73,8 +71,6 @@ SPR = ROOT / "assets/sprites"
 # ---------------------------------------------------------------- mapa Zaplecza (48×48, ×3)
 write("map", "alembic_work", [rows(B / f"map-alembic-{i}.png") for i in range(6)], 6, True, [1] * 6,
       "Alembik · praca (mapa)", "Kapie z chłodnicy; Backroom/map-alembic-0..5. Ogranicz ruch = kl. 0 (= map_alembic).", scale=4)
-write("map", "furnace_burn", [rows(B / f"map-furnace-{i}.png") for i in range(4)], 4, True, [1] * 4,
-      "Piec · ogień (mapa)", "Backroom/map-furnace-0..3. Ogranicz ruch = kl. 0 (= map_furnace).", scale=4)
 write("map", "chapel_candles", [rows(B / f"map-chapel-open-{i}.png") for i in range(2)], 2, True, [1, 1],
       "Kaplica · świece (mapa)", "Kaplica otwarta, świece migoczą; Backroom/map-chapel-open-0..1. Ogranicz ruch = kl. 0 (= map_chapel_open).", scale=4)
 

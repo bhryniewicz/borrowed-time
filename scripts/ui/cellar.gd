@@ -24,7 +24,7 @@
 # (J4WaveBadge); słup 32 px z łańcuchem (J4Beam, x 1532) i panel-ściana 356 px;
 # bez demona i jego dymków (autor 23.12.2026); łup zabitej ofiary wylatuje do liczników Krwi/Dusz panelu
 # (`machine_cycle_finished`, bez ruchu przy „Ogranicz ruch”).
-# 22.12.2026 (decyzja autora): Zaplecze, Lombard, Klucze, Warsztat, Haki, Piec i Trofea usunięte (z nakładkami pola).
+# 22.12.2026 (decyzja autora): Zaplecze, Lombard, Klucze i Warsztat usunięte (z nakładkami pola).
 # Komponenty same czytają stan (Run.snapshot(), Hourglass, Settings) i słuchają EventBus; nic tu nie liczy reguł.
 extends Control
 

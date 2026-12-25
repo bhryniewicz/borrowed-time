@@ -1,0 +1,51 @@
+{
+  "_note": "Krew i czas ida w Maszyny i krysztaly; w walce kreci tylko nadwyzka Krwi i tylko, gdy zyje boss",
+  "descend": "end",
+  "order": [
+    "collect",
+    "survivor",
+    "insert",
+    "build",
+    "buy",
+    "lever"
+  ],
+  "build": [
+    "verdict",
+    "penance",
+    "verdict"
+  ],
+  "max_machines": 8,
+  "build_high_tier": true,
+  "clock_share": {
+    "build": 0.45,
+    "lever": 0.05
+  },
+  "buy": [
+    "quartz",
+    "garnet",
+    "frenzy"
+  ],
+  "blood_for_battle": 0,
+  "pull_when": "boss",
+  "pull_reserve": 100,
+  "survivor": [
+    "alembic",
+    "executioner",
+    "confessor"
+  ],
+  "crystal_family": "verdict",
+  "perks": [
+    "quartz_seed",
+    "chalk_outline",
+    "ripe_sinners",
+    "richer_damned",
+    "mercy_ledger"
+  ],
+  "attention_s": {
+    "hands": 3,
+    "lever": 4,
+    "battle_pull": 2
+  },
+  "reserve_per_wave_s": 45,
+  "wait_breaks": false
+}

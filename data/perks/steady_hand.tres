@@ -11,4 +11,4 @@ desc_args = {"pct": ["@effects.0.value", "over_pct"]}
 effects = Array[Dictionary]([{"type": "stat_mod", "stat": "helper_bonus_mult", "op": "mult", "value": 1.6}])
 icon_id = &"icon_perk_steady_hand"
 status = &"implemented"
-note = "D240: CIĘŻKA RĘKA – premie klasowe pomocników +60% (Kat: Krew i punkty Trofeum, Spowiednik: punkty Próby); 1,6 zamiast 1,67 z propozycji, bo dawny węzeł drive_hs_6 dokładał +10% do capu 1,7 (D269: zastąpiony przez drive_hp_3 – premia Krwi Kata, executioner_blood_add) · stary stat helper_machine_speed_mult zostaje w drzewku Maszyny · ROBOCZE"
+note = "D240: CIĘŻKA RĘKA – premie klasowe pomocników +60% (Kat: Krew, Spowiednik: punkty Próby); 1,6 zamiast 1,67 z propozycji, bo dawny węzeł drive_hs_6 dokładał +10% do capu 1,7 (D269: zastąpiony przez drive_hp_3 – premia Krwi Kata, executioner_blood_add) · stary stat helper_machine_speed_mult zostaje w drzewku Maszyny · ROBOCZE"

@@ -1,7 +1,7 @@
 {
  "id": "theme_9p_bang",
  "out": "assets/theme/9p_bang.png",
- "note": "Wykrzyknik specjalnego Trofeum (.rm-bang): alarm, ink 3, tekst void (ROBOCZE, D53)",
+ "note": "Wykrzyknik (.rm-bang): alarm, ink 3, tekst void (ROBOCZE, D53)",
  "legend": {
   ".": null,
   "R": "alarm",

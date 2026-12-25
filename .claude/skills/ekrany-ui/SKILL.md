@@ -24,7 +24,6 @@ description: Budowa ekranów i UI „Borrowed Time” w Godocie 4 Full HD wedłu
 | Zaplecze – mapa, Kaplica | `scenes/screens/backroom/`, `chapel/` | HD v3 | płynie | M4 |
 | Stół kreślarski (Schematy) | `scenes/screens/schematics/` | koncept | stoi | M5 |
 | Chór, Alembik | `scenes/screens/choir/`, `alembic/` | HD v3 | płynie | M6 |
-| Hakownia i Piec | `scenes/screens/hooks/` | HD v3 | płynie | M7 |
 | Otwieranie Koperty + Drobny Druk | `scenes/screens/envelope/` | HD | stoi | M8 |
 | Koniec życia, Drzewo Blizn | `scenes/screens/life_summary/`, `scar_tree/` | koncept / koncept v2 | – | M3 |
 | Wybór Kajdan, Scena Demona, koniec gry | `scenes/screens/shackle_pick/`, `demon_scene/`, `game_end/` | brak makiet | stoi | M9 |

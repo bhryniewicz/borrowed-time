@@ -8,7 +8,7 @@ extends Resource
 
 const FAMILIES: Array[StringName] = [&"verdict", &"penance", &"trial"]
 ## Rodzaje celu (D5b): none (tier I), family_victims (tier II: ofiary w rodzinie), family_victims_plus_loot
-## (tier III: ofiary + Trofeum/Ocalony z Maszyny rodziny), not_in_mvp (legendarne – zawsze zamkniete).
+## (tier III: ofiary + Ocalony z Maszyny rodziny), not_in_mvp (legendarne – zawsze zamkniete).
 const GOAL_KINDS: Array[StringName] = [&"none", &"family_victims", &"family_victims_plus_loot", &"not_in_mvp"]
 ## Tier legendarnej zaslepki (poza MVP).
 const TIER_LEGENDARY := 4

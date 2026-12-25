@@ -1,7 +1,7 @@
 {
  "id": "icon_special_priest",
  "out": "assets/sprites/ui/icon_special_priest.png",
- "note": "znak zawodu Szczególnego (krzyżyk) – plakietka pod ofiarą, karta Trofeum, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów (M7, placeholder)",
+ "note": "znak zawodu Szczególnego (krzyżyk) – plakietka pod ofiarą, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów (M7, placeholder)",
  "legend": {
   ".": null,
   "D": "scab",

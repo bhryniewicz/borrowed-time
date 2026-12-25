@@ -19,4 +19,4 @@ crystal_slots = 1
 trial_base_survive = 0
 art_id = &"machine_sand_cage"
 icon_id = &"icon_machine_sand_cage"
-note = "SAND CAGE · koszt 0:15, cykl 6 s, Trofeum tier I 0 (K1) · ROBOCZE (balans.md §4.1)"
+note = "SAND CAGE · koszt 0:15, cykl 6 s · ROBOCZE (balans.md §4.1)"

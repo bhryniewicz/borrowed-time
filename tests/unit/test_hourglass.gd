@@ -243,13 +243,13 @@ func test_curse_floor_5s() -> void:
 
 
 func test_add_sand_logged_with_source() -> void:
-	Hourglass.add_sand(DB.balance.s_to_ticks(20.0), &"trophy_burn")
+	Hourglass.add_sand(DB.balance.s_to_ticks(20.0), &"test_source")
 	var p: Dictionary = rec.of("sand_added")[0]
-	assert_eq(p["source"], "trophy_burn")
+	assert_eq(p["source"], "test_source")
 	assert_almost_eq(float(p["amount_s"]), 20.0, 0.0001)
 	assert_eq(int(p["ticks"]), 20 * tps)
 	assert_almost_eq(float(p["sand_s"]), Run.effects.stat(&"start_sand") + 20.0, 0.0001)
-	assert_eq(rec.of("sand_changed").back()["reason"], "trophy_burn")
+	assert_eq(rec.of("sand_changed").back()["reason"], "test_source")
 
 
 func test_format_mmss() -> void:

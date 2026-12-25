@@ -19,7 +19,7 @@
 # Krwi w swojej Maszynie (Wyrok i Proba, takze ofiary gracza – ROBOCZE).
 # M7: model premii resolve.bonus_model (additive – jedna suma: Passa, Kat, premia Maszyny, Granat, Kolowrot;
 # ROBOCZE;
-# multiplicative – Π(1 + p) tylko do A/B). Trofea, Haki i Piec usuniete 22.12.2026.
+# multiplicative – Π(1 + p) tylko do A/B).
 # M8 (Karty Losu): trial_fixed_chance >= 0 (set – Dwie Strony Monety 0.5, Ostatnia Proba 0) = szansa dokladnie ta
 # liczba (pomocnik, krysztaly, Laski, Kwarc, Onyks nie dzialaja – mechaniki/10 §2.9); card_loot_mult (stat_ctx z
 # kontekstem {currency, family}) mnozy lup; po kazdej ofierze zuzycie ladunkow: trial (tylko rzut – role stale Cewki
@@ -389,7 +389,7 @@ func _kill(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victim
 
 
 ## Naznaczony rozstrzygniety (kill / spare) -> marked_resolved. Od 22.12.2026 bez Lat
-## i bez Trofeum (tylko zdarzenie).
+## (tylko zdarzenie).
 func _marked_resolved(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.VictimInst,
 		outcome: StringName) -> void:
 	EventBus.emit(&"marked_resolved", {

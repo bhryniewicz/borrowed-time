@@ -20,7 +20,7 @@ art/
   aseprite/           pliki .aseprite od człowieka
   previews/           podglądy (gitignore)
 assets/
-  sprites/{cellar,machines,victims,helpers,ui,backroom,counter,cards,characters,trophies,gore,resources,rooms,backgrounds}/   PNG skala 1
+  sprites/{cellar,machines,victims,helpers,ui,backroom,counter,cards,characters,gore,resources,rooms,backgrounds}/   PNG skala 1
   cards/hd/           atlasy kart i Kopert + atlas.json (z docs/grafika/assets/Cards/hd/)
   theme/              main_theme.tres, 9p_*.png
   fonts/              Silkscreen-Regular.ttf, PixelifySans-Variable.ttf, OFL_*.txt
