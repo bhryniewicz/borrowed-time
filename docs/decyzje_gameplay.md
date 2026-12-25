@@ -234,3 +234,14 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 
 ## Dopisane 25.12.2026 – kolejka decyzji autora
 - **„Wyjdź" zawsze zapisuje.** Po powrocie gracz jest dokładnie tam, gdzie wyszedł – także w środku fali, hordy i walki z bossem. Bez cofania do początku fali (żeby nie dało się powtarzać nieudanej walki).
+
+## Dopisane 25.12.2026 – pułapki: cztery rodziny (decyzja autora, wdrażane)
+- **Maszyny stają się pułapkami: atakują, bronią albo dają wzmocnienia.** Nie zbierają ofiar. Wkładanie kryształów zostaje (układ panelu może się lekko zmienić).
+- **Rodziny:** Mechaniczne (4), Tesla (4), Łapanie duchów (4), Pieczęcie (2 – rodzina odblokowywana przedmiotem ze Sklepu). Czwarty kamień rodziny w panelu; ikony kamieni z three.js jak w Alembiku.
+- **Robocze role (propozycja Reżysera, do oceny):**
+  - Mechaniczne: Kruszarka Rogów (mocny cios w jeden cel), Pompa Solna (słaby cios we wszystkich przy pułapce), Dzwonnica Egzorcyzmów (co kilka sekund osłabia wszystkie stwory), Młyn Relikwii (wzmacnia obrażenia sąsiednich pułapek).
+  - Tesla: Kondensator Strachu (piorun przeskakujący po kilku stworach), Generator Światła Sakralnego (wiązka w najsilniejszego – na bossów), Projektor Sigili (tarcza na sąsiednie pułapki), Zegar Pokuty (spowalnia stwory).
+  - Łapanie: Klatka Rezonansu (unieruchamia jednego stwora), Kompresor Mgły (spowalnia i ściąga stwory do siebie – odciąga bicie od sąsiadów), Separator Dusz (dobija stwory poniżej progu życia i daje Dusze), Destylator Ektoplazmy (powoli naprawia sąsiednie pułapki).
+  - Pieczęcie: Generator Pieczęci (co jakiś czas czyni sąsiednie pułapki nietykalnymi na chwilę), Piec Oczyszczenia (obrażenia w czasie dla wszystkich stworów na polu).
+  - W zapasie: Rozdzielacz Klątw, Archiwum Grzechów.
+- Grafiki: arkusze autora w `art/v3/src/pulapki_25_12/`.
