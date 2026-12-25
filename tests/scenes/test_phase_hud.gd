@@ -225,7 +225,7 @@ func test_spell_damage_shows_at_once_with_reduced_motion() -> void:
 	assert_string_contains(_hud.boss.name_text(), "%d / " % Run.phase.boss_hp)
 
 
-func test_running_spells_and_the_boss_limit() -> void:
+func test_running_spells_and_the_bar_without_a_limit() -> void:
 	await _start()
 	assert_true(FLOW.until(PhaseSystem.HORDE))
 	_sync()
@@ -233,7 +233,6 @@ func test_running_spells_and_the_boss_limit() -> void:
 	Run.battle._cast("frenzy", 1)
 	_sync()
 	assert_eq(_hud.spells.labels(), {"frenzy": str(ceili(BattleReelSystem.spell_left_s("frenzy")))})
-	assert_eq(_hud.boss.limit_text(), "", "mini-boss bez limitu")
-	var boss := {"kind": "main", "hp": 3, "hp_max": 3, "limit_s": 120.0}
-	_hud.boss.sync(boss)
-	assert_eq(_hud.boss.limit_text(), "LIMIT 2:00")
+	_hud.boss.sync({"kind": "main", "hp": 3, "hp_max": 3, "limit_s": 120.0})
+	assert_eq(_hud.boss.name_text(), "BOSS  3 / 3", "czas bossa tylko na zegarze panelu")
+	assert_false(_hud.plaque.visible, "w walce z bossem bez paska fal")

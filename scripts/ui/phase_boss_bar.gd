@@ -1,9 +1,8 @@
-# PhaseBossBar – pasek życia bossa pod licznikiem fal (PhaseHud; makieta boss_walka): żelazna belka na siatce 3 px,
-# segmenty (jeden punkt życia, przy długim życiu najwyżej MAX_SEG) i rogata czaszka; pod belką dwie płytki: rodzaj
-# i liczby (z lewej – żaden napis nie leży na życiu ani na smudze) oraz limit zegara hordy (z prawej, tylko gdy
-# `boss.limit_s` > 0; mruga po `boss_clock_set`). Cios (`boss_hit`): utracona część zostaje na chwilę jasna, potem
-# znika skokami; ciosy zaklęcia czekają na zatrzymanie bębnów (PhaseSpellHold). „Ogranicz ruch”: smuga znika od razu
-# po chwili, limit nie mruga.
+# PhaseBossBar – pasek życia bossa u góry pola (PhaseHud; makieta boss_walka): żelazna belka na siatce 3 px,
+# segmenty (jeden punkt życia, przy długim życiu najwyżej MAX_SEG) i rogata czaszka; pod belką płytka: rodzaj i liczby
+# (żaden napis nie leży na życiu ani na smudze). Czas bossa pokazuje tylko zegar panelu (autor 25.12.2026).
+# Cios (`boss_hit`): utracona część zostaje na chwilę jasna, potem znika skokami; ciosy zaklęcia
+# czekają na zatrzymanie bębnów (PhaseSpellHold). „Ogranicz ruch”: smuga znika od razu po chwili.
 class_name PhaseBossBar
 extends Control
 
@@ -24,12 +23,6 @@ const DRAIN_S := 0.05
 const DRAIN_PX := 15.0
 const RIVETS: Array[Vector2] = [Vector2(6, 6), Vector2(6, 30), Vector2(423, 6), Vector2(423, 30)]
 const CHIPS: Array[int] = [33, 96, 141, 222, 303, 351]  # wyszczerbienia brzegu
-const WATCH := &"reel_sym_hourglass"  # stoper z bębna: 28 komórek × 1 px
-const WATCH_CROP := 6.0  # pusty margines pliku (2 komórki)
-const WATCH_PX := 24.0
-const WATCH_GAP := 6.0
-const BLINK_S := 0.25
-const BLINKS := 6
 const NAMES := {&"mini": "UI_PHASE_BOSS_MINI", &"main": "UI_PHASE_BOSS_MAIN"}
 
 var hold: PhaseSpellHold
@@ -40,8 +33,6 @@ var _kind := &""
 var _lag_px := 0.0  # szerokość życia razem z jasną smugą
 var _t := 0.0
 var _debt := 0  # ciosy zaklęcia, których jeszcze nie widać
-var _limit := ""
-var _limit_t := BLINK_S * BLINKS  # od przycięcia zegara
 
 
 func _init() -> void:
@@ -54,7 +45,6 @@ func _init() -> void:
 
 func _ready() -> void:
 	EventBus.boss_hit.connect(_on_hit)
-	EventBus.boss_clock_set.connect(func(_p: Dictionary) -> void: _limit_t = 0.0)
 	if hold != null:
 		hold.released.connect(_on_released)
 
@@ -66,16 +56,13 @@ func sync(boss: Dictionary) -> void:
 	var top := int(boss.get("hp_max", 0))
 	var kind := StringName(str(boss.get("kind", "")))
 	visible = top > 0
-	var s := float(boss.get("limit_s", 0.0))
-	var limit := tr("UI_PHASE_LIMIT_FMT").format({"t": Hourglass.format_seconds(ceili(s))}) if s > 0.0 else ""
-	if hp == _hp and top == _max and kind == _kind and limit == _limit:
+	if hp == _hp and top == _max and kind == _kind:
 		return
 	if top != _max:
 		_lag_px = 0.0
 	_hp = hp
 	_max = top
 	_kind = kind
-	_limit = limit
 	queue_redraw()
 
 
@@ -84,13 +71,9 @@ func streak() -> float:
 	return maxf(0.0, _lag_px - _px(_hp))
 
 
-## Napisy płytek (testy).
+## Napis płytki (testy).
 func name_text() -> String:
 	return ("%s  %d / %d" % [tr(NAMES.get(_kind, NAMES[&"mini"])), _hp, _max]).to_upper()
-
-
-func limit_text() -> String:
-	return _limit.to_upper()
 
 
 func _on_hit(p: Dictionary) -> void:
@@ -117,9 +100,6 @@ func _strike(hp: int, damage: int) -> void:
 
 
 func _process(delta: float) -> void:
-	if _limit_t < BLINK_S * BLINKS and is_visible_in_tree():  # pod zapowiedzią bossa czeka
-		_limit_t += delta
-		queue_redraw()
 	if streak() <= 0.0:
 		return
 	_t += delta
@@ -177,18 +157,6 @@ func _draw_text() -> void:
 	var w := _tab_w(f, px, s)
 	plate(self, Rect2(TAB_X, y, w, TAB_H))
 	say(self, f, px, s, Vector2(TAB_X + w * 0.5, y + TAB_H * 0.5), Pal.BONE)
-	if _limit == "":
-		return
-	s = limit_text()
-	var extra := WATCH_PX + WATCH_GAP
-	w = _tab_w(f, px, s) + extra
-	var x := SIZE.x - TAB_X - w
-	plate(self, Rect2(x, y, w, TAB_H))
-	var watch := UiAssets.texture(WATCH)
-	draw_texture_rect_region(watch, Rect2(x + TAB_PAD - U, y + floorf((TAB_H - WATCH_PX) * 0.5), WATCH_PX, WATCH_PX),
-		Rect2(Vector2.ZERO, watch.get_size()).grow(-WATCH_CROP))
-	var lit := _limit_t < BLINK_S * BLINKS and (Settings.reduce_motion or int(_limit_t / BLINK_S) % 2 == 0)
-	say(self, f, px, s, Vector2(x + extra + (w - extra) * 0.5, y + TAB_H * 0.5), Pal.ALARM if lit else Pal.BONE)
 
 
 func _tab_w(f: Font, px: int, s: String) -> float:

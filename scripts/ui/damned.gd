@@ -13,6 +13,8 @@
 # (Silkscreen 24, ikony 24), na ciemnym tle (`void`, obrys `ink` 3 + ramka `panel` 2, cień 3), u wszystkich taka
 # sama. Plakietki pod stopami nie ma; bez tooltipa (15.11).
 # Przyzwana kartą (`summoned`) – ramka `alarm` zamiast `panel`.
+# 25.12.2026 (pętla piętra): gdy Maszyny nie płacą (ResolveSystem.pays), plakietki wyceny nie ma. Bijący Maszynę
+# (`attack_to` – strona, w którą bije) zamachuje się, przechyla i błyska; „Ogranicz ruch” – stoi przechylony.
 # Komponent nic nie liczy: dane z wpisu ofiary w snapshot (`Run.snapshot().chute.rings[i]`).
 class_name Damned
 extends Control
@@ -28,6 +30,15 @@ const VAL_GAP := 10  # .val margin-bottom (v4)
 const ARROW_GAP := 4
 const VAL_ICON := 24
 const VAL_PAD := Vector4(5, 3, 6, 3)
+const FLASH := preload("res://shaders/sprite_flash.gdshader")
+const ATTACK_S := 0.9  # jeden zamach
+## Klatki zamachu: do kiedy (część ATTACK_S), przechył (°), krok w stronę Maszyny (px).
+const ATTACK: Array[Vector3] = [Vector3(0.45, 0, 0), Vector3(0.62, -9, -6), Vector3(0.7, 20, 18),
+	Vector3(0.8, 16, 14), Vector3(0.9, 7, 5), Vector3(1.0, 0, 0)]
+const ATTACK_HIT := 2  # klatka uderzenia
+const ATTACK_FLASH := 0.2  # słabiej niż trafienie bossa – to on bije, nie obrywa
+const CLAW := 27.0  # długość rysy
+const CLAW_U := 3.0
 
 var victim: Dictionary = {}
 var victim_id := -1
@@ -37,6 +48,12 @@ var selected := false:
 		if _arrow != null:
 			_arrow.visible = v
 var show_plaques := true
+## Bije Maszynę: −1 w lewo, 1 w prawo, 0 – nie bije.
+var attack_to := 0.0:
+	set(v):
+		if v != attack_to:
+			attack_to = v
+			_pose_attack()
 
 var _body: Control  # przesunięcie (spadek) i obrót (kołysanie); stopy w (0,0)
 var _figure: Control  # skala (squash, oddech) wokół stóp
@@ -51,6 +68,9 @@ var _idle: SpriteFrames = null  # pętla stania `<art>_idle` (gdy jest w manife�
 var _idle_anim := &""
 var _idle_frame := 0
 var _idle_t := 0.0
+var _attack_t := 0.0
+var _claw: Control
+var _mat := ShaderMaterial.new()
 
 
 func _ready() -> void:
@@ -67,6 +87,14 @@ func _ready() -> void:
 	_val = J4Box.make([[Pal.INK, 3], [Pal.PANEL, 2]], Pal.VOID, 3, VAL_PAD)
 	_val.resized.connect(_layout)
 	_body.add_child(_val)
+	_mat.shader = FLASH
+	_mat.set_shader_parameter(&"flash_color", Pal.BONE)
+	_mat.set_shader_parameter(&"amount", ATTACK_FLASH)
+	_claw = Control.new()
+	_claw.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_claw.visible = false
+	_claw.draw.connect(_draw_claw)
+	add_child(_claw)
 	_arrow = UiAssets.sprite(&"icon_select_arrow", SCALE)
 	_arrow.visible = selected
 	_body.add_child(_arrow)
@@ -147,12 +175,50 @@ func _process(delta: float) -> void:
 		return
 	if _idle != null:
 		_step_idle(delta)
+	if attack_to != 0.0:
+		_attack_t += delta
+		_pose_attack()
 	if Settings.reduce_motion:
 		return
 	if _idle == null and (_move == null or not _move.is_valid() or not _move.is_running()):
 		_breath_t += delta
 		var period := maxf(0.1, _ui(&"victim_breath_s", 2.4))
 		_figure.scale.y = 1.0 + _ui(&"victim_breath_y", 0.015) * 0.5 * (1.0 - cos(TAU * _breath_t / period))
+
+
+## Zamach w kilku klatkach; faza wg id, żeby rząd nie bił równo.
+func _pose_attack() -> void:
+	if _figure == null:
+		return
+	var f := ATTACK[0]
+	var hit := false
+	var side := attack_to if _body.position.is_zero_approx() else 0.0  # w locie ze Zsypu jeszcze nie bije
+	if side != 0.0 and Settings.reduce_motion:
+		f = ATTACK[4]
+	elif side != 0.0:
+		var u := fposmod(_attack_t / ATTACK_S + victim_id * 0.37, 1.0)
+		var i := 0
+		while u >= ATTACK[i].x and i < ATTACK.size() - 1:
+			i += 1
+		f = ATTACK[i]
+		hit = i == ATTACK_HIT
+		_claw.visible = i == ATTACK_HIT or i == ATTACK_HIT + 1
+	if side == 0.0 or Settings.reduce_motion:
+		_claw.visible = false
+	_figure.rotation_degrees = f.y * side
+	_figure.position.x = f.z * side
+	_sprite.material = _mat if hit else null
+	_claw.position = Vector2(side * 46.0, -fig_h() * 0.5)
+	_claw.scale.x = side if side != 0.0 else 1.0
+
+
+## Trzy rysy pazurów po skosie.
+func _draw_claw() -> void:
+	for k in 3:
+		for i in int(CLAW / CLAW_U):
+			var at := Vector2(k * 9.0 - i * 1.5 + 6.0, i * CLAW_U - CLAW * 0.5 + k * 3.0).snapped(Vector2.ONE * CLAW_U)
+			_claw.draw_rect(Rect2(at, Vector2(CLAW_U * (2.0 if i > 1 and i < 6 else 1.0), CLAW_U)),
+				Pal.BONE if k == 1 else Pal.ALARM)
 
 
 ## Pętla stania z manifestu (`<art>_idle`); klatka startowa wg id ofiary, żeby rząd nie oddychał równo.
@@ -211,13 +277,14 @@ func _build() -> void:
 		_sprite.texture = UiAssets.texture(_art)
 		_fit()
 		_play_idle()
-	var key := "%s|%s|%s|%s|%s|%s" % [weight, victim.get("blood", 0), victim.get("souls", 0),
+	var key := "%s|%s|%s|%s|%s|%s|%s" % [ResolveSystem.pays(), weight, victim.get("blood", 0), victim.get("souls", 0),
 		victim.get("only", ""), victim.get("summoned", false), TranslationServer.get_locale()]
 	if key == _key:
 		return
 	_key = key
 	_build_val()
-	_val.visible = show_plaques
+	_val.visible = show_plaques and ResolveSystem.pays()
+	_layout()
 	_sprite.tooltip_text = ""  # 15.11 (autor): bez podpowiedzi po najechaniu na ofiarę
 
 
@@ -248,7 +315,8 @@ func _layout() -> void:
 		return
 	var top := -fig_h() if _art != &"" else -_sprite.size.y
 	_val.position = Vector2(roundf(-_val.size.x * 0.5), top - VAL_GAP - _val.size.y)
-	_arrow.position = Vector2(roundf(-_arrow.size.x * 0.5), _val.position.y - ARROW_GAP - _arrow.size.y)
+	var under := _val.position.y if _val.visible else top
+	_arrow.position = Vector2(roundf(-_arrow.size.x * 0.5), under - ARROW_GAP - _arrow.size.y)
 
 
 func _notification(what: int) -> void:

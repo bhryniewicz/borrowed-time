@@ -1,0 +1,218 @@
+# Widok walki z 25.12.2026 w Piwnicy (pętla piętra): pasek życia i zepsuta Maszyna, przycisk naprawy, przełącznik
+# stawek, brak liczb łupu, karteczka zapłaty za falę, panel Maszyny zamknięty w walce, powód przegranej na raporcie.
+extends GutTest
+
+const FLOW := preload("res://tests/fixtures/phase_flow.gd")
+const CELLAR := preload("res://scenes/cellar/cellar.tscn")
+const POLL := 0.3
+
+var _cellar: Control
+var _hud: PhaseHud
+
+
+func before_each() -> void:
+	Settings.persist = false
+	Settings.reduce_motion = true
+	TranslationServer.set_locale("pl")
+	_cellar = CELLAR.instantiate()
+	add_child_autofree(_cellar)
+	_hud = _cellar.find_child("PhaseHud", true, false) as PhaseHud
+
+
+func after_each() -> void:
+	FLOW.stop()
+	Settings.reduce_motion = false
+	TranslationServer.set_locale("en")
+
+
+func _start(over: Dictionary = {}) -> void:
+	FLOW.start(over)
+	_hud.sign_view.clear()
+	Run.earn(&"blood", 500, &"test")
+	Run.earn(&"scrap", 50, &"test")
+	await wait_seconds(POLL)
+
+
+func _inst() -> MachineSystem.MachineInst:
+	return Run.machines.instances[0]
+
+
+func _health() -> MachineHealthView:
+	return _cellar._floor.view(_inst().id).health
+
+
+func _stakes() -> BattleStakes:
+	return _cellar.find_child("Stakes", true, false) as BattleStakes
+
+
+func _click(c: Control, double := false) -> void:
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.pressed = true
+	e.double_click = double
+	c.gui_input.emit(e)
+
+
+func test_no_health_without_the_flag() -> void:
+	GameAPI.start_life({"seed": 3, "overrides": {"phase.enabled": false}})
+	await wait_seconds(POLL)
+	assert_false(_health().visible)
+	assert_false(_health().bar_visible())
+	assert_false(_health().button().visible)
+
+
+func test_bar_shows_in_a_fight_or_when_hurt() -> void:
+	await _start()
+	assert_false(_health().bar_visible(), "przygotowanie, pełne życie")
+	assert_true(FLOW.act(PhaseSystem.ACTION_START_WAVE))
+	await wait_process_frames(2)
+	assert_true(_health().bar_visible(), "trwa fala")
+	assert_false(_health().button().visible, "w walce się nie naprawia")
+
+
+## 25.12: pod ciągłymi ciosami smuga utraconego życia nie może wyglądać jak pełny pasek.
+func test_lost_part_stays_short_under_constant_hits() -> void:
+	await _start()
+	var h := _health()
+	for i in 8:
+		h.sync({"id": _inst().id, "hp": 90 - i * 10, "hp_max": 100}, h._art, 0.0)
+		h._process(0.1)
+	assert_eq(h.hp, 20)
+	assert_lte(h._lag, 0.2 + MachineHealthView.LAG_MAX + 0.001)
+
+
+func test_repair_button_pays_scrap_and_heals() -> void:
+	await _start()
+	Run.phase.health._hurt(_inst(), _inst().hp_max * 0.5)
+	await wait_seconds(POLL)
+	assert_true(_health().bar_visible(), "uszkodzona")
+	assert_true(_health().button().visible)
+	var price := Run.phase.health.repair_cost(_inst())
+	assert_eq(_health()._price(), str(price))
+	var scrap := Run.scrap
+	_click(_health().button())
+	await wait_seconds(POLL)
+	assert_eq(Run.scrap, scrap - price)
+	assert_eq(MachineHealth.points(_inst()), _inst().hp_max)
+	assert_false(_health().button().visible)
+
+
+func test_repair_button_says_why_not() -> void:
+	await _start()
+	Run.phase.health._hurt(_inst(), _inst().hp_max * 0.5)
+	Run.spend(&"scrap", Run.scrap, &"test")
+	await wait_seconds(POLL)
+	assert_true(_health().button().visible)
+	assert_string_contains(_health().button().tooltip_text, tr("WHY_NO_SCRAP"))
+	_click(_health().button())
+	assert_lt(MachineHealth.points(_inst()), _inst().hp_max)
+
+
+func test_broken_machine_looks_dead_until_repaired() -> void:
+	await _start()
+	Run.phase.health._hurt(_inst(), _inst().hp_max)
+	await wait_seconds(POLL)
+	var art: TextureRect = _cellar._floor.view(_inst().id).art_node()
+	assert_true(_health().broken)
+	assert_eq(art.material, _health()._mat)
+	assert_ne(art.rotation_degrees, 0.0)
+	Run.phase.health.repair_all()
+	await wait_seconds(POLL)
+	assert_false(_health().broken)
+	assert_null(art.material)
+	assert_eq(art.rotation_degrees, 0.0)
+
+
+func test_three_stakes_switch_by_click_and_key() -> void:
+	await _start({"phase.boss.mini_hp": 40})
+	assert_false(_stakes().visible, "przygotowanie")
+	assert_true(FLOW.until(PhaseSystem.HORDE))
+	await wait_seconds(POLL)
+	var st := _stakes()
+	assert_true(st.is_visible_in_tree())
+	assert_eq(st._plates.size(), BattleReelSystem.stakes_json().size())
+	_click(st._plates[1])
+	assert_eq(Run.battle.stake, 2)
+	assert_eq(st.level, 2)
+	assert_eq(st.effect_text(), "×2,5")
+	var k := InputEventKey.new()
+	k.keycode = KEY_3
+	k.pressed = true
+	st._unhandled_input(k)
+	assert_eq(Run.battle.stake, 3)
+	assert_true(st.overloads())
+	assert_eq(st.effect_text(), "×6 + PRZEŁADOWANIE")
+	assert_true(st.can_pay(2))
+	Run.spend(&"blood", Run.currency_value(&"blood"), &"test")
+	assert_false(st.can_pay(0))
+
+
+func test_repair_chamber_is_the_last_one() -> void:
+	await _start()
+	assert_true(FLOW.until(PhaseSystem.HORDE))
+	await wait_seconds(POLL)
+	var skin := _cellar.find_child("BattleSkin", true, false) as BattleSkin
+	assert_eq(skin._spells.back()["id"], "repair")
+	assert_true(UiAssets.has_file(&"reel_sym_repair"))
+
+
+func test_overloaded_spell_marks_its_chamber() -> void:
+	await _start({"phase.boss.mini_hp": 40})
+	assert_true(FLOW.until(PhaseSystem.HORDE))
+	await wait_seconds(POLL)
+	Run.battle._cast("bolt", 2, true)
+	await wait_seconds(0.1)
+	var skin := _cellar.find_child("BattleSkin", true, false) as BattleSkin
+	assert_true(skin._over["bolt"])
+	assert_eq(skin._plaque_text(), "Piorun ×2")
+
+
+func test_no_loot_numbers_when_machines_do_not_pay() -> void:
+	await _start()
+	var d := (load("res://scenes/ui/components/damned.tscn") as PackedScene).instantiate() as Damned
+	d.set_victim({"id": 1, "weight": "light", "blood": 15, "souls": 5})
+	add_child_autofree(d)
+	assert_false(d._val.visible)
+	var v: MachineView = _cellar._floor.view(_inst().id)
+	v.show_loot([{"outcome": "died", "blood": 15}])
+	assert_eq(v._pop.find_children("*", "Label", true, false).size(), 0, "sama czaszka")
+
+
+func test_wave_payment_slip() -> void:
+	await _start()
+	var slip := _cellar.find_child("PaySlip", true, false) as PhasePaySlip
+	EventBus.emit(&"wave_paid", {"kind": "wave", "boss": "", "pay": {"blood": 50, "scrap": 1}, "depth": 1, "wave": 1})
+	await wait_process_frames(3)
+	assert_eq(slip.texts(), ["ZAPŁATA ZA FALĘ", "+50", "+1"] as Array[String])
+	await wait_seconds(PhasePaySlip.STAY_S + 0.2)
+	assert_false(slip.busy())
+
+
+func test_payment_flies_and_the_counter_waits() -> void:
+	Settings.reduce_motion = false
+	await _start()
+	var slip := _cellar.find_child("PaySlip", true, false) as PhasePaySlip
+	var before := slip.res.shown(&"blood")
+	Run.earn(&"blood", 50, &"test")
+	EventBus.emit(&"wave_paid", {"kind": "wave", "boss": "", "pay": {"blood": 50}, "depth": 1, "wave": 1})
+	assert_eq(slip.res.shown(&"blood"), before)
+	await wait_until(func() -> bool: return slip.res.shown(&"blood") == before + 50, 4.0)
+	assert_eq(slip.res.shown(&"blood"), before + 50)
+
+
+func test_machine_panel_stays_shut_in_battle() -> void:
+	await _start({"phase.boss.mini_hp": 40})
+	assert_true(FLOW.until(PhaseSystem.HORDE))
+	await wait_seconds(POLL)
+	var tabs := (_cellar.find_child("SidePanel", true, false) as SidePanelJ4).tabs()
+	_cellar._open_detail(_inst().id)
+	assert_eq(tabs.open_tab, &"")
+
+
+func test_report_names_the_reason() -> void:
+	var s := (load("res://scenes/screens/life_summary/life_summary.tscn") as PackedScene).instantiate() \
+		as LifeSummaryScreen
+	s.setup({"won": false, "reason": "machines_destroyed", "scar_rows": []})
+	add_child_autofree(s)
+	var texts: Array = s.find_children("*", "Label", true, false).map(func(l: Node) -> String: return (l as Label).text)
+	assert_has(texts, "Maszyny zniszczone")

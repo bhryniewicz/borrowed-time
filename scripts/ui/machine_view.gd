@@ -23,6 +23,8 @@
 # i krew są w klatkach – bez wstrząsu/błysku z kodu (dawny MachineFx v5 usunięty), bez hit-stopu i taśmy odbicia
 # (sam napis). „Ogranicz ruch” – UiAnim trzyma klatkę 0 `work`. `is_working()` – FloorView ukrywa wtedy ofiarę, która
 # doszła do Maszyny (ofiara jest już w taśmie). Puls bezczynności (`idle_long`) = miganie obrysu.
+# 25.12.2026 (pętla piętra): życie, zepsucie i przycisk naprawy – MachineHealthView (`health`). Gdy Maszyny nie płacą
+# (ResolveSystem.pays), po cyklu zostaje sama ikona zabójstwa, bez liczb.
 # Komponent nic nie liczy – wszystko ze snapshotu i payloadów zdarzeń.
 class_name MachineView
 extends Control
@@ -110,6 +112,7 @@ var _zoom := 1.0  # v6: `floor_scale` wpisu `art` (tylko Piwnica)
 var _lift := 0.0  # v6: o ile pasek cyklu i łup idą wyżej, żeby nie chowały się za powiększoną bryłą (autor 20.11)
 var _finishing := 0  # v6: 1 = dograj `work` do ostatniej klatki, 2 = ostatnia klatka widoczna, −1 = już idle
 var _blink_t := 0.0
+var health: MachineHealthView
 
 
 func _ready() -> void:
@@ -163,6 +166,8 @@ func _ready() -> void:
 	_pop = UiBits.hbox(4)
 	_pop.visible = false
 	add_child(_pop)
+	health = MachineHealthView.new()
+	add_child(health)
 	_curse = SchemBits.box(Pal.VOID_2, 3, Vector4(8, 2, 8, 2), Pal.ALARM)
 	_curse.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_curse_l = UiBits.label("", &"LabelLabel", Pal.BONE)
@@ -226,7 +231,11 @@ func sync(m: Dictionary) -> void:
 	_sync_crystal(str(m.get("crystal", "")) if SHOW_CRYSTALS_ON_MACHINE else "")
 	_sync_series(m, state)
 	_sync_curse(m)
-	_apply_visual(false)
+	var fell := state == String(MachineSystem.BROKEN) and not health.broken
+	health.sync(m, _sprite, BAR_Y - _lift)
+	if fell and _finishing >= 0:
+		_finishing = -1  # zepsuta staje od razu, bez dogrywania cyklu
+	_apply_visual(fell)
 
 
 ## M8: `DOOMED` (Rozbiórka czeka na koniec cyklu) albo `STALLED m:ss` (postój z karty) – ze snapshotu.
@@ -360,12 +369,15 @@ static func odds_line(preview: Dictionary, machine: Dictionary) -> Control:
 ## Zabójstwo (`died`, D270): czaszka `icon_kill` (30×30, jak ikony walut) przed krwią i `+N` – zamiast plamy.
 func show_loot(outcomes: Array) -> void:
 	UiBits.clear(_pop)
+	var pays := ResolveSystem.pays()
 	for o: Dictionary in outcomes:
 		var died := str(o.get("outcome", "")) == "died"
 		var cur := "blood" if died else "souls"
 		var n := int(o.get(cur, 0))
 		if died:
 			_pop.add_child(UiBits.icon(&"icon_kill"))
+		if not pays:
+			continue
 		_pop.add_child(UiBits.currency_icon(cur, n <= 0))
 		var l := UiBits.label("+%d" % n)
 		l.add_theme_constant_override(&"shadow_offset_x", 2)

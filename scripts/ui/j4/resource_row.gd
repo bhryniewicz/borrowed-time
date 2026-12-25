@@ -170,6 +170,10 @@ func souls_anchor() -> Vector2:
 	return (_cols[&"souls"]["icon"] as Control).get_global_rect().get_center()
 
 
+func scrap_anchor() -> Vector2:
+	return (_cols[&"scrap"]["icon"] as Control).get_global_rect().get_center()
+
+
 func refresh() -> void:
 	var snap := Run.snapshot() if Run.is_alive else {}
 	var blood := shown(&"blood")

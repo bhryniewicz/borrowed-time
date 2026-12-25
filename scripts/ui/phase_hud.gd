@@ -17,6 +17,7 @@ const GLOW_PREP := 0.09
 const GLOW_PULSE := 0.25  # część siły, o którą światło przygasa w pulsie
 const TOP := 5.0
 const BAR_GAP := 8.0
+const BOSS_TOP := 12.0
 const ENTER_STEPS: Array[int] = [-110, -60, -26, -8, 0]
 const STEP_S := 0.04
 const POLL_S := 0.2
@@ -129,6 +130,7 @@ func sync(snap: Dictionary, delta: float) -> void:
 	plaque.sync(p, _t)
 	timer.sync(p)
 	boss.sync(p.get("boss", {}))
+	plaque.visible = not boss.visible  # w walce z bossem zostaje sam jego pasek (autor 25.12.2026)
 	spells.sync((snap.get("battle_reels", {}) as Dictionary).get("active", []), delta)
 	_sync_start(StringName(str(p.get("phase", ""))), delta)
 	_sync_glow(str(p.get("mode", "")) == String(PhaseSystem.MODE_BATTLE), delta)
@@ -192,7 +194,7 @@ func _place() -> void:
 	plaque.position = Vector2(roundf((size.x - plaque.size.x) * 0.5), TOP + dy)
 	var under := TOP + PhasePlaque.HEIGHT + 3.0
 	timer.position = Vector2(roundf((size.x - PhaseTimer.SIZE.x) * 0.5), under + dy)
-	boss.position = Vector2(roundf((size.x - PhaseBossBar.SIZE.x) * 0.5), under + PhaseBossBar.SKULL_UP)
+	boss.position = Vector2(roundf((size.x - PhaseBossBar.SIZE.x) * 0.5), BOSS_TOP + PhaseBossBar.SKULL_UP)
 	calls.size = Vector2(size.x, 0.0)
 	var y := boss.position.y + PhaseBossBar.FULL.y + BAR_GAP
 	spells.position = Vector2(roundf((size.x - spells.size.x) * 0.5), y)

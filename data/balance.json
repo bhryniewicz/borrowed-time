@@ -481,7 +481,7 @@
     "meters_persist": "floor",
     "pay": "currency",
     "cost": {"blood": 20},
-    "_note_stakes": "Stawki kręcenia (autor 25.12.2026: większe ryzyko = większa nagroda) · ROBOCZE. Poziomy od 1: cost_mult × cost, gain_mult × symbole do komór, overload = komora, która w tym kręceniu przekroczy próg, rzuca o overload_count razy mocniej (na czas: tyle razy dłużej). Tylko tryb collect i płatność walutą. repair (Naprawa) zastępuje blast (waga 0); jej symbol key to ikona zastępcza – po dodaniu grafiki reel_sym_repair wpisz id repair",
+    "_note_stakes": "Stawki kręcenia (autor 25.12.2026: większe ryzyko = większa nagroda) · ROBOCZE. Poziomy od 1: cost_mult × cost, gain_mult × symbole do komór, overload = komora, która w tym kręceniu przekroczy próg, rzuca o overload_count razy mocniej (na czas: tyle razy dłużej). Tylko tryb collect i płatność walutą. repair (Naprawa) zastępuje blast (waga 0)",
     "stakes": [
       {"cost_mult": 1, "gain_mult": 1, "overload": false},
       {"cost_mult": 2, "gain_mult": 2.5, "overload": false},
@@ -496,7 +496,7 @@
       {"id": "frenzy", "weight": 1, "spell": "frenzy"},
       {"id": "blood_rain", "weight": 1, "spell": "blood_rain"},
       {"id": "overtime", "weight": 1, "spell": "overtime"},
-      {"id": "key", "weight": 1, "spell": "repair"},
+      {"id": "repair", "weight": 1, "spell": "repair"},
       {"id": "blast", "weight": 0, "spell": "blast"}
     ],
     "spells": {

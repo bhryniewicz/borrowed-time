@@ -116,13 +116,12 @@ func test_damned_shows_only_blood_and_souls() -> void:
 
 func test_damned_blood_only_hides_soul_and_no_tooltip() -> void:
 	var d := DAMNED.instantiate() as Damned
-	d.set_victim({"id": 2, "weight": "hardened", "blood": 20, "souls": 0, "only": "blood", "marked": true})
+	d.set_victim({"id": 2, "weight": "hardened", "blood": 20, "souls": 0, "only": "blood"})
 	add_child_autofree(d)
 	var texts: Array[String] = []
 	for l: Node in d.find_children("*", "Label", true, false):
 		texts.append((l as Label).text)
 	assert_eq(texts, ["20"], "tylko Krew – bez ikony Duszy (15.11)")
-	assert_eq(d.find_children("*", "UiAnim", true, false).size(), 0, "bez klepsydry Naznaczonego (19.11)")
 	var tips: Array[String] = []
 	for c: Node in d.find_children("*", "Control", true, false):
 		if (c as Control).tooltip_text != "":

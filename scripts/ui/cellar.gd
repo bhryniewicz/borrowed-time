@@ -87,6 +87,7 @@ var _perk_sig := ""
 var _shackle_pick: Control = null  # M9: okno wyboru Kajdan
 var _visit: ControllerVisitFlow  # Wizyta kontrolera: wejście i kartki na cały ekran
 var _routed_souls := 0  # Dusze za Ocalonych bez wolnej opcji – toast po pokazie wygranej
+var _pay: PhasePaySlip  # pętla piętra: zapłata za falę
 var _flies: Array[Dictionary] = []  # Z09: {node, from, to, i, t}
 
 
@@ -117,6 +118,10 @@ func _ready() -> void:
 	_play.add_child(_phase_hud)
 	_play.move_child(_phase_hud, _wave.get_index())  # nad światem, pod kwitem oferty, sztandarem i dymkami
 	_wave.show_timer = SHOW_WAVE_TIMER
+	_pay = PhasePaySlip.new()
+	_pay.hud = _phase_hud
+	_pay.res = %SidePanel.get_node_or_null("Resources") as ResourceRowJ4
+	_overlay.add_child(_pay)
 	_perk_strip = PerkStrip.new()
 	_perk_strip.layout = PERK_STRIP_LAYOUT
 	var bottom := $BottomLayer as Control
@@ -142,6 +147,8 @@ func _ready() -> void:
 	EventBus.machine_cycle_finished.connect(_on_cycle_finished)
 	EventBus.trial_resolved.connect(_on_trial_resolved)
 	EventBus.cycle_doubled.connect(func(p: Dictionary) -> void:  # M10: DOUBLE – łup ofiary ×2
+		if not ResolveSystem.pays():
+			return
 		_toast(int(p.get("machine", -1)), tr("UI_DOUBLE_TOAST"),
 			&"icon_blood" if int(p.get("blood", 0)) > 0 else &"icon_soul"))
 	EventBus.helper_fetching.connect(func(p: Dictionary) -> void:  # Q-123: `walk` po ofiarę i z powrotem
@@ -185,6 +192,7 @@ func _process(delta: float) -> void:
 		_board.position.y = _phase_hud.top_keep()
 		_floor.sync(snap.get("floor", {}), snap.get("machines", []), delta)
 		_wall.sync(snap.get("chute", {}), delta)
+		_sync_attackers((snap.get("phase", {}) as Dictionary).get("attackers", []))
 		_wave.anchor = _play.get_global_transform().affine_inverse() * _wall.chute_center_global()
 		_wave.sync(snap, delta)
 		_sync_perks(snap)
@@ -198,6 +206,16 @@ func _process(delta: float) -> void:
 	_tick_shake(delta)
 	_tick_toasts(delta)
 	_tick_flies(delta)
+
+
+## Stwory bijące Maszyny (`run.phase.attackers`): każdy zamachuje się w stronę swojej.
+func _sync_attackers(list: Array) -> void:
+	var at := {}
+	for a: Dictionary in list:
+		var v := _floor.view(int(a["machine"]))
+		if v != null:
+			at[int(a["victim"])] = (v.get_global_transform() * (MachineView.SIZE * 0.5)).x
+	_wall.set_attackers(at)
 
 
 # --- zaznaczenie i położenie ofiary ------------------------------------------------------------------------------
@@ -291,10 +309,12 @@ func _on_machine_pressed(machine_id: int) -> void:
 
 
 ## Podwójny klik Maszyny (23.12.2026): PANEL MASZYNY w zakładce MASZYNY, bez pauzy (piasek leci). Zakładki zajęte
-## (wybór w automacie, inny ekran) – tylko dźwięk odmowy.
+## (wybór w automacie, inny ekran) – tylko dźwięk odmowy. W walce (automat bitewny zasłania zakładki) – nic.
 func _open_detail(machine_id: int) -> void:
 	_cancel()
 	_close_popup()
+	if BattleReelSystem.active():
+		return
 	var v := _floor.view(machine_id)
 	var tabs := (%SidePanel as SidePanelJ4).tabs()
 	if v == null or tabs == null:
@@ -366,7 +386,7 @@ func _tick_shake(delta: float) -> void:
 
 
 func _on_trial_resolved(p: Dictionary) -> void:
-	if _phase_hud.hold.defer(_on_trial_resolved.bind(p)):
+	if not ResolveSystem.pays() or _phase_hud.hold.defer(_on_trial_resolved.bind(p)):  # bez łupu – sama czaszka
 		return
 	var pct := roundi(float(p.get("p_survive", 0.0)) * 100.0)
 	_toast(int(p.get("machine", -1)), "%d%%" % pct, &"icon_soul" if bool(p.get("survived", false)) else &"icon_blood")

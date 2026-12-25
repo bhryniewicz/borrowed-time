@@ -32944,6 +32944,53 @@
       "note": "Automat bitewny: Krwawy deszcz – chmura z umiejętności Burza (sym_rain)."
     },
     {
+      "id": "reel_sym_repair",
+      "file": "assets/ui/reels/sym_repair.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_spell_symbols.py (25.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "accent": "bone",
+      "note": "Automat bitewny: Naprawa – klucz płaski z czerwoną nakrętką i iskrami."
+    },
+    {
+      "id": "panel_battle_stake",
+      "file": "assets/ui/side_panel/battle/stake.png",
+      "size": [
+        105,
+        39
+      ],
+      "scale": 1,
+      "frames": 3,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_battle_hud.py (25.12.2026 – ROBOCZE)",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "kamienna płytka stawki kręcenia (BattleStakes): zwykła, wskazana, wybrana"
+    },
+    {
+      "id": "icon_repair",
+      "file": "assets/ui/phase/icon_repair.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_battle_hud.py (25.12.2026 – ROBOCZE)",
+      "note": "mały klucz: przycisk naprawy i znak zepsutej Maszyny (MachineHealthView)"
+    },
+    {
       "id": "reel_sym_blast",
       "file": "assets/ui/reels/sym_blast.png",
       "size": [

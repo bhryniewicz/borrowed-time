@@ -33,7 +33,8 @@ func _horda() -> void:
 	for id in CASTS:
 		var list: Array = []
 		for s: Dictionary in _symbols:
-			list.append(s.merged({"weight": 16 if s["id"] == id else 1}, true))
+			if float(s["weight"]) > 0.0:  # symbole zablokowane zostają zablokowane
+				list.append(s.merged({"weight": 16 if s["id"] == id else 1}, true))
 		DB.balance.override("battle_reels.symbols", list)
 		_click()
 		await _wait(2.6)

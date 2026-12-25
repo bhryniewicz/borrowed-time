@@ -14,7 +14,9 @@
 #   potem liczba zwija się do zera, a pasek rośnie; pełna komora (`last.fired`) rozbłyska i pasek spada do reszty.
 #   Lot nie blokuje wajchy – następne pociągnięcie od razu go kończy. Trwające zaklęcie świeci do końca czasu.
 #   Bez pól `meters` / `last.gained` – puste paski. Bez klikania. Tryb `lines` – rozbłysk po trafionej linii.
-# * KOSZT kręcenia (`pay` inne niż charges): ikona waluty i liczba na mostku pod zegarem.
+# * STAWKI (25.12.2026): trzy płytki na mostku pod zegarem (BattleStakes); bez stawek w danych – sam koszt kręcenia
+#   (`pay` inne niż charges): ikona waluty i liczba. Tabliczka na dole po zmianie stawki mówi, co daje („×6 +
+#   PRZEŁADOWANIE”), a po zaklęciu jego nazwę; `spell_cast.overload` = czerwona wnęka z promieniami i „×n” przy nazwie.
 # * Klik w wajchę albo Spacja, gdy bębny jadą: bębny stają od razu (ReelGrid.skip_play), bez nowego pociągnięcia.
 # * Zakładki: ołtarz łapie kliknięcia od początku przemiany; otwarta zakładka zamyka się na wejściu w walkę.
 # „Ogranicz ruch”: podmiana od razu, płomienie stoją, bez mrugania.
@@ -61,6 +63,11 @@ const COST_ICON_H := 18.0
 const COST_GAP := 6.0
 const COST_ICONS := {"blood": &"side_cur_v6_blood", "souls": &"side_cur_v6_soul"}
 const PAY_CHARGES := "charges"
+const STAKES_Y := 675.0  # płytki stawek: od dołu zegara do ikon zasobów
+const STAKE_NOTE_S := 2.4
+const OVER_S := 0.75  # przeładowana komora rozbłyska dłużej
+const RAYS := 12
+const RAY_U := 3.0
 const WIN_BLINK_S := 0.12
 const WIN_LOW := 0.65
 const ICON := 56.0  # 28 kratek symbolu × 2 px
@@ -109,6 +116,10 @@ var _fly: Control
 var _cost: HBoxContainer
 var _cost_l: Label
 var _cost_key := ""
+var _stakes := BattleStakes.new()
+var _note_t := STAKE_NOTE_S  # od zmiany stawki
+var _count := {}  # id → ile razy rzucone ostatnim kręceniem
+var _over := {}  # id → komora przeładowana
 
 
 ## Podpina skórę do panelu: rama tuż nad ramą v6 (`over`), ołtarz i odwracane kamienie nad całą resztą.
@@ -128,12 +139,14 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	size = ReelGrid.LAYER_SIZE
 	visible = false
+	add_child(_stakes)  # przy budowie przechodzi do panelu, nad zegar i zasoby
 
 
 func _ready() -> void:
 	EventBus.phase_changed.connect(func(_p: Dictionary) -> void: _poll = 0.0)
 	EventBus.spell_cast.connect(_on_cast)
 	EventBus.battle_reels_spun.connect(_on_spun)
+	EventBus.battle_stake_changed.connect(func(_p: Dictionary) -> void: _note_t = 0.0)
 	panel.lever().gui_input.connect(_on_lever_input)
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: _snap(false))
 
@@ -167,6 +180,7 @@ func _process(delta: float) -> void:
 		return
 	_t += delta
 	_clock += delta
+	_note_t += delta
 	_poll -= delta
 	if _poll <= 0.0:
 		_poll = POLL_S
@@ -194,6 +208,7 @@ func _sync() -> void:
 	var live := BattleReelSystem.active() and Run.is_alive
 	if live:
 		_data = Run.battle.to_json()
+		_stakes.sync(_data)
 		_read_ring()
 		_read_spells()
 		_read_meters()
@@ -254,6 +269,7 @@ func _snap(on: bool) -> void:
 	_altar.visible = on
 	_tiles.visible = false
 	_fly.visible = on
+	_stakes.visible = false
 	if on:
 		_altar.mouse_filter = Control.MOUSE_FILTER_STOP
 		_purged = _purge_goal
@@ -309,7 +325,10 @@ func _step_ring(delta: float) -> void:
 
 
 func _on_cast(p: Dictionary) -> void:
-	_wait.append(str(p["id"]))
+	var id := str(p["id"])
+	_wait.append(id)
+	_count[id] = int(p.get("count", 1))
+	_over[id] = bool(p.get("overload", false))
 
 
 func _read_spells() -> void:
@@ -402,15 +421,18 @@ func _count_part() -> float:
 	return clampf((_gain_t - _landed_s()) / COUNT_S, 0.0, 1.0) if _gain_t >= 0.0 else 0.0
 
 
-## „+N” przy komorze: rośnie z każdym doleciałym symbolem, potem zwija się do zera.
+## „+N” przy komorze: rośnie z każdym doleciałym symbolem (z mnożnikiem stawki), potem zwija się do zera.
 func gain_shown(id: String) -> int:
 	if _gain_t < 0.0:
 		return 0
 	var n := 0
+	var all := 0
 	for f in _flights:
-		if f["id"] == id and _gain_t >= float(f["at"]) + FLY_S:
-			n += 1
-	return ceili(n * (1.0 - _count_part()))
+		if f["id"] == id:
+			all += 1
+			if _gain_t >= float(f["at"]) + FLY_S:
+				n += 1
+	return ceili(float(_gain.get(id, 0)) * n / maxi(1, all) * (1.0 - _count_part()))
 
 
 ## Jadące bębny: klik w wajchę tylko je zatrzymuje.
@@ -470,9 +492,15 @@ func _pose() -> void:
 	_marks.queue_redraw()
 	_niches.queue_redraw()
 	_fly.queue_redraw()
-	_cost.visible = _state == State.ON and _cost_key != ""
+	_stakes.visible = _state == State.ON and _stakes.any() and not _hold
+	_cost.visible = _state == State.ON and _cost_key != "" and not _stakes.any()
 	_plaque.text = _plaque_text()
-	_plaque.add_theme_color_override(&"font_color", Pal.ASH_LIGHT if _lit.is_empty() else Pal.BONE)
+	var calm := _lit.is_empty() and not _stake_note()
+	_plaque.add_theme_color_override(&"font_color", Pal.ASH_LIGHT if calm else Pal.BONE)
+	var big := _plaque.get_theme_font_size(&"font_size", &"LabelTitle")
+	var fits := _plaque.get_theme_font(&"font").get_string_size(_plaque.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1,
+		big).x <= _plaque.size.x
+	_plaque.theme_type_variation = &"LabelTitle" if fits else &"LabelLabel"
 
 
 func _pose_altar(k: int, moving: bool) -> void:
@@ -524,7 +552,15 @@ func _plaque_text() -> String:
 		if float(_lit[id]) < best:
 			best = _lit[id]
 			last = id
-	return tr("UI_FORM_COMPANY") if last == "" else tr("UI_SPELL_%s_NAME" % last.to_upper())
+	if last == "":
+		return _stakes.effect_text() if _stake_note() else tr("UI_FORM_COMPANY")
+	var text := tr("UI_SPELL_%s_NAME" % last.to_upper())
+	return text + " ×%d" % int(_count[last]) if int(_count.get(last, 1)) > 1 else text
+
+
+## Tabliczka mówi, co daje stawka: chwilę po zmianie, a przy przeładowaniu cały czas.
+func _stake_note() -> bool:
+	return _stakes.any() and (_note_t < STAKE_NOTE_S or _stakes.overloads()) and _state == State.ON and not _hold
 
 
 # --- rysowanie -------------------------------------------------------------------------------------------------
@@ -603,12 +639,17 @@ func _draw_niches() -> void:
 		var s := _spells[i]
 		var id: String = s["id"]
 		var lit := niche_lit(id)
-		var flash := lit and not Settings.reduce_motion and float(_lit.get(id, FLASH_S)) < FLASH_S \
+		var over := _lit.has(id) and bool(_over.get(id, false))
+		var flash_s := OVER_S if over else FLASH_S
+		var flash := lit and not Settings.reduce_motion and float(_lit.get(id, flash_s)) < flash_s \
 			and int(float(_lit[id]) / FLASH_BLINK_S) % 2 == 0
 		if lit:
 			_niches.draw_texture(glow, Vector2(at.x - glow.get_width() * 0.5, dy).round())
 			if flash:
 				_niches.draw_texture(glow, Vector2(at.x - glow.get_width() * 0.5, dy).round(), Color(Pal.BONE, 0.6))
+		if over:
+			_draw_overload(Rect2(at.x + float(bar[0]) - 8.0, dy + 34.0, float(bar[2]) + 16.0, 128.0), at,
+				float(_lit[id]) / OVER_S)
 		var tex := UiAssets.texture(StringName(SYM % s["sym"]))
 		var tint := Color.WHITE if lit else Pal.FLESH.lerp(Pal.PANEL, ICON_DIM)
 		if not s["on"]:
@@ -625,6 +666,21 @@ func _draw_niches() -> void:
 		var n := gain_shown(id)
 		if n > 0:
 			_say(_niches, "+%d" % n, Vector2(at.x, dy + GAIN_DY))
+
+
+## Przeładowana komora: czerwona ramka przez cały rozbłysk i promienie strzelające z ikony.
+func _draw_overload(box: Rect2, at: Vector2, u: float) -> void:
+	_niches.draw_rect(box, Color(Pal.BLOOD, 0.4))
+	_niches.draw_rect(box.grow(RAY_U), Pal.VOID, false, RAY_U)
+	_niches.draw_rect(box, Pal.ALARM, false, RAY_U)
+	if u >= 1.0 or Settings.reduce_motion:
+		return
+	for i in RAYS:
+		var dir := Vector2.from_angle(TAU * (i + 0.5) / RAYS)
+		var from := lerpf(26.0, 78.0, u)
+		for k in 6:
+			var p := (at + dir * (from + k * RAY_U * 1.5)).snapped(Vector2.ONE * RAY_U)
+			_niches.draw_rect(Rect2(p, Vector2.ONE * RAY_U * (1.0 if k < 3 else 2.0)), Pal.BONE if u < 0.5 else Pal.ALARM)
 
 
 func _say(ci: Control, text: String, at: Vector2) -> void:
@@ -663,6 +719,9 @@ func _build() -> void:
 	_built = true
 	for s: Dictionary in DB.balance.get_value("battle_reels.symbols", []):
 		_spells.append({"id": str(s["spell"]), "sym": str(s["id"]), "on": float(s["weight"]) > 0.0})
+	var room := (UiAssets.entry(_id("altar"))["niches"] as Array).size()
+	var live := _spells.filter(func(s: Dictionary) -> bool: return s["on"])
+	_spells = (live + _spells.filter(func(s: Dictionary) -> bool: return not s["on"])).slice(0, room)
 	_frame = _piece("Frame", "frame", self)
 	_mat.shader = SHADER
 	_mat.set_shader_parameter(&"size_px", _frame.size)
@@ -685,6 +744,10 @@ func _build() -> void:
 	_fly = _layer("Fly", _draw_fly, null)
 	panel.add_child(_fly)
 	panel.move_child(_fly, _altar.get_index() + 1)
+	_stakes.reparent(panel, false)
+	panel.move_child(_stakes, _altar.get_index())
+	_stakes.sync(Run.battle.to_json())
+	_stakes.position = Vector2(roundf(CENTER.x - _stakes.size.x * 0.5), STAKES_Y)
 	_slab = Control.new()
 	_slab.name = "Slab"
 	_slab.mouse_filter = Control.MOUSE_FILTER_IGNORE

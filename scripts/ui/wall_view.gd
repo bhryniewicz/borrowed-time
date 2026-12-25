@@ -140,6 +140,16 @@ func _reset() -> void:
 	_falling_t = 0.0
 
 
+## Kto z pierścieni bije Maszynę: id ofiary → x środka Maszyny (globalnie); reszta stoi spokojnie (pętla piętra).
+func set_attackers(at: Dictionary) -> void:
+	for vid: int in _victims:
+		var d: Damned = _victims[vid]
+		d.attack_to = (1.0 if float(at[vid]) >= d.global_position.x else -1.0) if at.has(vid) else 0.0
+	_boss.attack_to = 0.0
+	if at.has(_boss.last_id):
+		_boss.attack_to = 1.0 if float(at[_boss.last_id]) >= _boss.global_position.x else -1.0
+
+
 ## Co klatkę z Piwnicy: snapshot `chute` (pierścienie, rynna, licznik fali).
 func sync(chute: Dictionary, delta: float) -> void:
 	var rings: Array = chute.get("rings", [])

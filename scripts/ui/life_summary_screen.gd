@@ -51,6 +51,7 @@ const T_NOTE := [20, false]
 const T_AMOUNT := [28, true]
 const T_STAT := [36, true]
 const T_BIG := [58, true]
+const T_REASON := [38, true]
 ## s na element raportu – cała kartka (z wygraną) ok. 3 s
 const SLOT_CAP_S := 0.12
 const SLOT_TIME_S := 0.55
@@ -295,6 +296,17 @@ func _typed(text: String, st: Array, x: float, base: float, col := Pal.INK, righ
 func _time() -> void:
 	_sheet.type([_typed(tr("UI_SUMMARY_TIME"), T_LABEL, SummarySheet.TEXT_X, TIME_CAP_Y)], SLOT_CAP_S)
 	_sheet.count(_typed("", T_BIG, SummarySheet.TEXT_X, TIME_Y), float(summary.get("time_s", 0.0)), _mmss, SLOT_TIME_S)
+	_reason()
+
+
+## Powód przegranej z prawej strony czasu – tylko gdy ma nazwę (`WHY_<powód>`, np. „Maszyny zniszczone”).
+func _reason() -> void:
+	var key := "WHY_%s" % str(summary.get("reason", "")).to_upper()
+	if _won() or _abandoned() or tr(key) == key:
+		return
+	var x := SummarySheet.TEXT_X + SummarySheet.TEXT_W
+	_sheet.type([_typed(tr("UI_SUMMARY_REASON"), T_LABEL, x, TIME_CAP_Y, Pal.INK, true),
+		_typed(tr(key), T_REASON, x, TIME_Y - 6.0, Pal.SCAB, true)], SLOT_CAP_S)
 
 
 ## Pole pieczątki skreślone piórem, w dole podpis maszynowy.

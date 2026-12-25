@@ -92,8 +92,7 @@ func clear() -> void:
 	if not busy():
 		return
 	_t = -1.0
-	visible = false
-	hud.plaque.visible = true
+	visible = false  # pasek fal i pasek bossa włącza PhaseHud
 
 
 func _process(delta: float) -> void:

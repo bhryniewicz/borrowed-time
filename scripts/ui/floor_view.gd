@@ -20,6 +20,7 @@ const MACHINE := preload("res://scenes/ui/components/machine_view.tscn")
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
 const HELPER := preload("res://scenes/ui/components/helper_view.tscn")
 const M6_EVERY_S := 0.25
+const REPAIR_EVERY_S := 0.2  # przyciski naprawy (akcje `repair_machine`)
 ## Pomocnik przy lewej krawędzi płyty Maszyny: prawa krawędź kontrolki na x płyty + HELPER_DX
 ## (autor 19–20.11: Maszyny ≈157 px – pomocnik dalej od bryły).
 const HELPER_DX := -13
@@ -45,6 +46,7 @@ var _walks: Array[Damned] = []  # ofiary w drodze do Maszyny (same znikają po t
 var _helpers: Control
 var _helper_views: Dictionary = {}  # helper id → HelperView
 var _m6_t := 0.0
+var _repair_t := 0.0
 
 
 func _ready() -> void:
@@ -111,10 +113,27 @@ func sync(floor_d: Dictionary, machines: Array, delta: float) -> void:
 			(_plinths[id] as Node).queue_free()
 			_plinths.erase(id)
 	_stagger_hints()
+	_repair_t -= delta
+	if _repair_t <= 0.0:
+		_repair_t = REPAIR_EVERY_S
+		sync_repairs()
 	_m6_t += delta
 	if _m6_t >= M6_EVERY_S:
 		_m6_t = 0.0
 		sync_m6()
+
+
+## Pętla piętra: akcja `repair_machine` każdej Maszyny (klucz = pierwsze miejsce na posadzce); w walce bez przycisków.
+func sync_repairs() -> void:
+	var by_slot := {}
+	if PhaseSystem.on() and not Run.phase.is_fighting():
+		for a: Dictionary in SurvivorBits.actions():
+			if a["id"] == MachineHealth.ACTION_REPAIR:
+				by_slot[int(a["params"]["slot"])] = a
+	for id: int in _views:
+		var v: MachineView = _views[id]
+		var cells: Array = v.machine.get("cells", [])
+		v.health.set_repair(by_slot.get(int(cells[0]), {}) if not cells.is_empty() else {})
 
 
 ## M6: pomocnicy przy Maszynach (snapshot `run.helpers.list` – SurvivorBits).

@@ -24,10 +24,15 @@ const POP_RISE := 36.0
 const RISE_A: Array[float] = [0.25, 0.5, 0.75, 1.0]  # wejście: krycie kolejnych kroków
 const RISE_STEP_S := 0.09
 const DIE_S := 0.6
+const LUNGE_S := 1.2  # zamach bossa
+## Klatki zamachu: do kiedy (część LUNGE_S), przechył (°).
+const LUNGE: Array[Vector2] = [Vector2(0.6, 0), Vector2(0.74, -3), Vector2(0.82, 7), Vector2(0.92, 4), Vector2(1.0, 0)]
 const HIT_BOX := 0.45  # klikalna środkowa część szerokości (skrzydła przepuszczają myszy)
 
 var hold: PhaseSpellHold  # ciosy zaklęcia czekają na bębny (ustawia BossIntro)
 var victim_id := -1  # ofiara-boss stojąca przy pierścieniu; -1 – jest w Maszynie
+var last_id := -1  # ofiara-boss tej walki, także gdy jest w Maszynie
+var attack_to := 0.0  # bije Maszynę: −1 w lewo, 1 w prawo (WallView)
 var data: Dictionary = {}
 var selected := false:
 	set(v):
@@ -108,6 +113,8 @@ func clear() -> void:
 	_art = &""
 	_die_t = -1.0
 	_hit_t = INF
+	attack_to = 0.0
+	last_id = -1
 	release_ring()
 	visible = false
 
@@ -121,6 +128,7 @@ func active() -> bool:
 func on_ring(v: Dictionary) -> void:
 	data = v
 	victim_id = int(v.get("id", -1))
+	last_id = victim_id
 	if not active():  # wczytana gra: zdarzenia `boss_spawned` nie było
 		enter({"kind": v["boss"]})
 	_hit.mouse_filter = Control.MOUSE_FILTER_STOP if visible else Control.MOUSE_FILTER_IGNORE
@@ -189,6 +197,14 @@ func _apply() -> void:
 	_mat.set_shader_parameter(&"amount", 1.0 if not calm and _hit_t < FLASH_S else 0.0)
 	var i := int(_hit_t / SHAKE_STEP_S) if _hit_t < 1.0 else SHAKE.size()
 	_body.position.x = SHAKE[i] if not calm and i < SHAKE.size() else 0.0
+	var tilt := 0.0
+	if attack_to != 0.0 and not calm and _die_t < 0.0:
+		var u := fposmod(_in_t / LUNGE_S, 1.0)
+		var k := 0
+		while u >= LUNGE[k].x and k < LUNGE.size() - 1:
+			k += 1
+		tilt = LUNGE[k].y * attack_to
+	_body.rotation_degrees = tilt
 
 
 ## „−N” obok głowy, w górę całymi pikselami.

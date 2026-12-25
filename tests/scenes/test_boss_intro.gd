@@ -65,7 +65,7 @@ func test_intro_shows_the_name_and_leaves_only_the_bar() -> void:
 	_figure._process(0.0)
 	_hud.sync(Run.snapshot(), 0.0)
 	assert_false(_intro.visible)
-	assert_true(_hud.plaque.visible)
+	assert_false(_hud.plaque.visible, "zostaje sam pasek bossa")
 	assert_true(_hud.boss.visible)
 	assert_true(_figure.visible)
 

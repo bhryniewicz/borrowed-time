@@ -1,7 +1,8 @@
 # Sonda HUD-u faz (PhaseHud) w prawdziwej grze: włącza `phase.enabled` nadpisaniem i dochodzi do wskazanej fazy.
 # Gra ręczna: godot --path . res://tests/scenes/phase_hud_probe.tscn   (zwykłe piętro od przygotowania)
 # Opcje: [--phase=prep_start|wave|break|horde_ready|horde|reward|offer] [--wave=<n>] – od której fali planu szukać fazy;
-#   [--depth=<n>] – piętro; [--machines=<n>] [--perks=<n>] [--lang=pl|en] [--rm] [--hover] – kursor na pasku fal
+#   [--depth=<n>] albo [--floor=<n>] – piętro; [--machines=<n>] [--perks=<n>] [--lang=pl|en] [--rm]
+#   [--hover] – kursor na pasku fal
 #   [--real] – plan i życie bossa z danych; bez tego krótkie fale (szybkie zrzuty) i boss na 5 trafień
 #   [--spin] – w hordzie od razu kręci automatem bitewnym (wagi podkręcone, żeby trafiła się linia)
 #   [--cast=mark,frenzy] – w hordzie rzuca same zaklęcia (trwające); [--limit=<s>] – limit zegara w ostatniej hordzie
@@ -47,6 +48,8 @@ func _ready() -> void:
 			_arg[a.get_slice("=", 0).trim_prefix("--")] = a.get_slice("=", 1)
 		else:
 			_flags.append(a)
+	if _arg.has("floor"):
+		_arg["depth"] = _arg["floor"]
 	Save.enabled = false
 	Settings.persist = false
 	Settings.reduce_motion = "--rm" in _flags
