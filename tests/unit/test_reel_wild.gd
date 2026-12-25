@@ -10,6 +10,9 @@ func before_each() -> void:
 	GameAPI.start_life({"seed": 100})
 	Run.sand_ticks = DB.balance.s_to_ticks(100000.0)
 	DB.balance.override("reels.bonus.spins", 0)
+	# kontroler wchodzi do worka zaleznie od stanu wizyt – tu bez niego (test_controller_visit)
+	DB.balance.override("reels.symbols", (DB.balance.get_value("reels.symbols") as Array).filter(
+		func(d: Dictionary) -> bool: return d["id"] != "controller"))
 
 
 func after_each() -> void:

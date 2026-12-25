@@ -1,5 +1,5 @@
 # Sonda prawdziwej walki pułapek ze stworami (Grafik, 25.12.2026): prawdziwa Piwnica, piętro z data/floors.json
-# (`phase.enabled` nadpisane), pułapki zbudowane przez MachineSystem, fala ruszona akcją `start_wave`.
+# pułapki zbudowane przez MachineSystem, fala ruszona akcją `start_wave`.
 # Użycie: godot --path . res://tests/scenes/trap_fight_probe.tscn --write-movie <out>.png --fixed-fps 10 \
 #   --quit-after 200 -- [--traps=a,b,c] [--hp=<mnożnik życia stworów>] [--rings=<n>] [--rm]
 # Zrzuty bez filmu: [--from=<klatka> --to=<klatka> --dir=<katalog>] – zapisuje tylko te klatki i kończy.
@@ -26,7 +26,7 @@ func _ready() -> void:
 
 
 func _setup() -> void:
-	GameAPI.start_life({"seed": 5, "overrides": {"phase.enabled": true}})
+	GameAPI.start_life({"seed": 5})
 	Run.slots_total = 99
 	for m in Run.machines.instances.duplicate():
 		Run.machines.dismantle(m.id, &"debug")

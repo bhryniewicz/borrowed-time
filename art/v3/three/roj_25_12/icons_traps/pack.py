@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """python3 pack.py [podglad.png] -> assets/sprites/v3/roj/icons_traps{,_<id>}.png
 
-Miniatury 16 pułapek 48×48: uproszczone bryły rysowane wprost na kratce ikony (wg sprite'ów `trap_<id>.png`),
+Miniatury 16 pułapek 48×48: uproszczone bryły rysowane wprost na kratce ikony (wg sprite'ów `trap_v3_<id>.png`),
 2–3 najważniejsze elementy. Ton = skok z rampy materiału (światło z lewej-góry), kontur 1 px `void` wokół każdej
 części. Tylko tokeny palety, alfa 0/255.
 """
@@ -27,10 +27,11 @@ N = 48
 Y, X = np.mgrid[0:N, 0:N].astype(float)
 LIGHT = np.array([-.50, -.60, .62]) / np.linalg.norm([-.50, -.60, .62])
 # materiał: cień, półcień, światło, blik (jak w icons_perks)
-IRON = ["void-2", "panel", "ash-light", "flesh-dark"]
-STEEL = ["panel", "ash-light", "flesh-dark", "flesh"]
+IRON = ["void-2", "panel", "ash-light", "steel-dark"]
+STEEL = ["panel", "ash-light", "steel-dark", "steel"]
 BONE = ["flesh", "bone-shade", "bone", "bone"]
-GOLD = ["scab-dark", "gold-dark", "gold", "bone"]
+TIN = ["ash-light", "steel-dark", "steel", "bone"]     # okucia, koła, dzwon: stal (próba 25.12.2026; cofnięcie: ../_stal/README.md)
+VOLT = ["volt-dark", "volt-dark", "volt", "bone"]      # prąd: cewki, szkło pod napięciem, soczewka
 RED = ["scab-dark", "scab", "blood", "alarm"]
 HOT = ["blood", "alarm", "alarm", "bone"]
 GREEN = ["grace-dark", "grace-dark", "grace", "bone"]
@@ -123,7 +124,7 @@ class Icon:
                 if ch in key:
                     self.a[y + j, x + i] = (*C[key[ch]], 255)
 
-    def gear(self, cx, cy, r, teeth, ramp=GOLD, hole=2.5, off=0.):
+    def gear(self, cx, cy, r, teeth, ramp=TIN, hole=2.5, off=0.):
         dx, dy = X - cx, Y - cy
         rr, a = np.hypot(dx, dy), np.arctan2(dy, dx) + off
         m = (rr <= r - 2) | ((rr <= r) & (np.cos(a * teeth) > .1))
@@ -158,9 +159,9 @@ def horn_crusher(i):
 def salt_pump(i):
     i.rect(17, 41, 44, 45, IRON)
     i.path([(20, 13), (9, 13), (9, 24)], 6, STEEL)
-    i.rect(5, 24, 13, 27, GOLD)
+    i.rect(5, 24, 13, 27, TIN)
     i.ell(31, 13, 13, 10, IRON, "sph", y1=13)
-    i.rect(29, 1, 33, 3, GOLD)
+    i.rect(29, 1, 33, 3, TIN)
     i.rect(18, 13, 44, 40, IRON, "cyl")
     i.rect(17, 12, 45, 14, STEEL)
     i.rect(17, 38, 45, 40, STEEL)
@@ -180,15 +181,15 @@ def exorcism_bell(i):
     i.rect(34, 43, 45, 46, STEEL)
     i.rect(22, 15, 25, 18, STEEL)
     i.ell(23.5, 38, 4, 4, IRON)
-    i.poly([(19, 17), (28, 17), (31, 21), (32, 29), (36, 36), (11, 36), (15, 29), (16, 21)], GOLD, "box")
+    i.poly([(19, 17), (28, 17), (31, 21), (32, 29), (36, 36), (11, 36), (15, 29), (16, 21)], TIN, "box")
     m = np.zeros((N, N), bool)
     for y in range(18, 35):                                                                   # walcowe światło dzwonu
         for x in range(12, 36):
-            if tuple(i.a[y, x][:3]) in (C["gold-dark"], C["gold"], C["scab-dark"]):
+            if tuple(i.a[y, x][:3]) in tuple(C[k] for k in TIN[:3]):
                 m[y, x] = True
     u = (X - 23.5) / np.interp(Y, [17, 21, 29, 36], [4.5, 7.5, 8.5, 12.5])
-    i.fill(m, GOLD, np.digitize(u, [-.62, -.36, .22, .78]).choose([1, 3, 2, 1, 0]), False)
-    i.rect(10, 35, 37, 37, GOLD, np.where(X < 28, 2, 1))
+    i.fill(m, TIN, np.digitize(u, [-.62, -.36, .22, .78]).choose([1, 3, 2, 1, 0]), False)
+    i.rect(10, 35, 37, 37, TIN, np.where(X < 28, 2, 1))
     i.rect(23, 21, 24, 31, RED, 1, False)
     i.rect(20, 24, 27, 25, RED, 1, False)
 
@@ -203,7 +204,7 @@ def relic_mill(i):
     i.rect(3, 17, 36, 23, IRON, "cyl")                                                        # kamień górny
     i.ell(19.5, 23, 17, 6, IRON, np.digitize(X, [5, 8, 14, 24]).choose([1, 3, 2, 1, 0]), y0=23)
     i.ell(19.5, 17, 17, 6, STEEL, np.where(((X - 20.5) / 17) ** 2 + ((Y - 18) / 6) ** 2 > 1, 2, 1))
-    i.ell(19.5, 17, 6, 2.4, GOLD, 2)
+    i.ell(19.5, 17, 6, 2.4, TIN, 2)
     i.rect(18, 9, 21, 17, STEEL, "cyl")
     i.path([(10, 9), (29, 5)], 4, BONE)                                                       # kość
     for x, y in ((9, 7), (10, 11), (29, 3), (30, 7)):
@@ -212,7 +213,7 @@ def relic_mill(i):
     i.gear(37, 31, 9.6, 8)
 
 
-def coil(i, x0, y0, x1, y1, ramp=GOLD):
+def coil(i, x0, y0, x1, y1, ramp=VOLT):
     for y in range(y0, y1, 3):
         i.rect(x0, y, x1, y + 1, ramp, np.where(X < (x0 + x1) / 2, 2, 1))
 
@@ -227,29 +228,29 @@ def fear_condenser(i):
     i.ell(42, 11, 3.6, 3.6, STEEL)
     i.rect(9, 3, 38, 8, STEEL)
     for x in (12, 26):                                                                        # szklane ampuły
-        i.rect(x + 2, 8, x + 7, 11, GOLD)
+        i.rect(x + 2, 8, x + 7, 11, TIN)
         i.poly([(x, 12), (x + 9.5, 12), (x + 9.5, 23), (x + 5.5, 34), (x + 4, 34), (x, 23)], GLASS, 1)
-        i.poly([(x + 1, 18), (x + 9, 18), (x + 9, 23), (x + 5.5, 32), (x + 4.5, 32), (x + 1, 23)], RED, 2, False)
-        i.rect(x + 1, 18, x + 8, 18, HOT, 1, False)
+        i.poly([(x + 1, 18), (x + 9, 18), (x + 9, 23), (x + 5.5, 32), (x + 4.5, 32), (x + 1, 23)], VOLT, 2, False)
+        i.rect(x + 1, 18, x + 8, 18, BONE, 2, False)
         i.rect(x + 2, 14, x + 2, 24, BONE, 2, False)
-    i.dots("alarm", (17, 26), (31, 26), (16, 29), (30, 29), (18, 22), (32, 22))
+    i.dots("volt-dark", (17, 26), (31, 26), (16, 29), (30, 29), (18, 22), (32, 22))
 
 
 def sacred_light(i):
     i.rect(9, 43, 38, 46, IRON)
     i.rect(14, 39, 33, 42, STEEL)
-    coil(i, 19, 33, 28, 38, GOLD)
+    coil(i, 19, 33, 28, 38)
     for k in range(8):                                                                        # promienie
         a = math.tau * k / 8
         c, s = math.cos(a), math.sin(a)
         i.poly([(23.5 + 12 * c - 4.6 * s, 18 + 12 * s + 4.6 * c), (23.5 + 17.4 * c, 18 + 17.4 * s),
-                (23.5 + 12 * c + 4.6 * s, 18 + 12 * s - 4.6 * c)], GOLD, 2 if c + s < .5 else 1)
-    i.ring(23.5, 18, 13.4, 10.2, GOLD)
-    i.ell(23.5, 18, 9.8, 9.8, BONE, 1)                                                        # soczewka
+                (23.5 + 12 * c + 4.6 * s, 18 + 12 * s - 4.6 * c)], TIN, 2 if c + s < .5 else 1)
+    i.ring(23.5, 18, 13.4, 10.2, TIN)
+    i.ell(23.5, 18, 9.8, 9.8, VOLT, 2)                                                        # soczewka
     r = np.hypot(X - 23.5, Y - 18)
-    i.fill((r > 6.2) & (r <= 7.4), BONE, 0, False)
+    i.fill((r > 6.2) & (r <= 7.4), VOLT, 1, False)
     i.ell(23.5, 18, 5.4, 5.4, BONE, 2, False)
-    i.ell(23.5, 18, 2.4, 2.4, GOLD, 2, False)
+    i.ell(23.5, 18, 2.4, 2.4, VOLT, 2, False)
     i.path([(17, 16), (21, 11.5)], 1.6, BONE, False, (2, 2, 2))
 
 
@@ -258,18 +259,18 @@ def sigil_projector(i):
     i.rect(9, 36, 30, 40, STEEL)
     i.rect(16, 26, 23, 35, IRON, "cyl")
     i.rect(3, 15, 9, 27, IRON, "box")                                                         # skrzynka z żarem
-    i.rect(5, 18, 7, 24, HOT, 1)
+    i.rect(5, 18, 7, 24, VOLT, 2)
     i.poly([(9, 14), (17, 14), (28, 4), (28, 37), (17, 27), (9, 27)], IRON,
            np.digitize(Y, [10, 15, 20, 27]).choose([2, 3, 2, 1, 0]))
-    i.rect(12, 13, 15, 28, GOLD, np.digitize(Y, [16, 20, 25]).choose([2, 3, 2, 1]))
+    i.rect(12, 13, 15, 28, VOLT, np.digitize(Y, [16, 20, 25]).choose([2, 3, 2, 1]))
     i.ell(33, 20, 12, 18, STEEL, np.where((X - 33) * 1.2 + (Y - 20) < -6, 3, np.where(X - 33 + Y - 20 > 9, 0, 1)))
     i.ell(33, 20, 9.6, 15.4, DARK, 0)
     d = ((X - 33) / 7.6) ** 2 + ((Y - 20) / 12) ** 2                                          # znak w tubie
-    i.fill((d <= 1) & (d >= .55), GREEN, 2, False)
+    i.fill((d <= 1) & (d >= .55), VOLT, 2, False)
     i.rect(32, 12, 33, 28, GREEN, 2, False)
     i.rect(29, 17, 36, 18, GREEN, 2, False)
-    i.ell(20, 38, 5.4, 5.4, GOLD)
-    i.ell(20, 38, 2, 2, DARK, 0, False)
+    i.ell(20, 38, 5.4, 5.4, TIN)
+    i.ell(20, 38, 3.2, 3.2, VOLT, 2, False)
 
 
 def penance_clock(i):
@@ -278,9 +279,9 @@ def penance_clock(i):
     i.rect(12, 20, 35, 42, IRON)
     i.rect(16, 27, 31, 41, DARK, 0)
     i.rect(9, 42, 38, 45, STEEL)
-    i.rect(23, 26, 24, 34, GOLD, 2, False)
-    i.ell(23.5, 36, 4.2, 4.2, HOT)
-    i.rect(20, 1, 27, 3, GOLD)
+    i.rect(23, 26, 24, 34, TIN, 2, False)
+    i.ell(23.5, 36, 4.2, 4.2, VOLT)
+    i.rect(20, 1, 27, 3, VOLT)
     i.ring(23.5, 16, 13.5, 10, STEEL)
     i.ell(23.5, 16, 10.4, 10.4, BONE, np.digitize(X + Y, [44]).choose([2, 1]))
     for k in range(12):
@@ -298,21 +299,21 @@ def resonance_cage(i):
     for a in range(0, 360, 45):                                                               # nity obręczy
         i.ell(23.5 + 19 * math.cos(math.radians(a)), 21 + 18 * math.sin(math.radians(a)), 2.4, 2.4, STEEL)
     i.ring(23.5, 21, 18.5, 14.6, STEEL)
-    i.path([(23.5, 6), (23.5, 10)], 2, GOLD)
-    i.poly([(15, 14), (23, 8), (24, 8), (32, 14)], GOLD)                                       # klatka z żarem
+    i.path([(23.5, 6), (23.5, 10)], 2, TIN)
+    i.poly([(15, 14), (23, 8), (24, 8), (32, 14)], TIN)                                       # klatka z żarem
     i.rect(16, 14, 31, 28, HOT, np.digitize(np.hypot(X - 23.5, (Y - 21) * .8), [2.6, 6.2]).choose([3, 1, 0]))
     for x in (16, 21, 26, 31):
         i.rect(x, 14, x, 28, DARK, 0, False)
     i.rect(16, 21, 31, 21, DARK, 0, False)
-    i.rect(14, 29, 33, 31, GOLD)
+    i.rect(14, 29, 33, 31, TIN)
 
 
 def mist_compressor(i):
     i.rect(2, 41, 45, 45, IRON)
     i.path([(17, 14), (17, 5), (38, 5), (38, 11)], 6, STEEL)
-    i.rect(12, 12, 22, 15, GOLD)
+    i.rect(12, 12, 22, 15, TIN)
     i.ell(17, 28, 14.5, 13.5, IRON)
-    i.ell(17, 29, 7, 7, GOLD, 2)
+    i.ell(17, 29, 7, 7, TIN, 2)
     i.ell(17, 29, 5, 5, BONE, 2)
     i.path([(17, 29), (20, 26)], 1.5, HOT, False, (1, 1, 1))
     i.dots("void", (13, 29), (17, 25), (21, 29), (17, 30))
@@ -333,7 +334,7 @@ def soul_separator(i):
     i.rect(3, 23, 9, 41, IRON, "cyl")
     i.rect(38, 23, 44, 41, IRON, "cyl")
     i.ring(23.5, 23, 21, 14.4, IRON, y1=23)                                                   # łuk z runami
-    i.poly([(20, 1), (28, 1), (26, 9), (22, 9)], GOLD)
+    i.poly([(20, 1), (28, 1), (26, 9), (22, 9)], TIN)
     i.rect(1, 22, 10, 25, STEEL)
     i.rect(37, 22, 46, 25, STEEL)
     for a in (-160, -132, -108, -72, -48, -20):
@@ -375,15 +376,15 @@ def ecto_still(i):
         lo |= m & (X - c > half * .35)
     i.fill(puff, GREEN, np.where(lo, 0, 2))
     i.dots("grace", (22, 4), (21, 5), (11, 7), (10, 6), (26, 5))
-    i.ell(6, 28, 2.6, 2.6, GOLD)
-    i.ell(26, 28, 2.6, 2.6, GOLD)
+    i.ell(6, 28, 2.6, 2.6, TIN)
+    i.ell(26, 28, 2.6, 2.6, TIN)
 
 
 def seal_generator(i):
     i.rect(3, 41, 44, 45, IRON)
     i.rect(5, 15, 10, 40, IRON, "cyl")
     i.rect(37, 15, 42, 40, IRON, "cyl")
-    i.rect(18, 1, 29, 4, GOLD)
+    i.rect(18, 1, 29, 4, TIN)
     i.rect(2, 5, 45, 15, STEEL)
     i.ell(23.5, 10, 4.6, 4.6, DARK, 0)
     i.ring(23.5, 10, 4.6, 3, ["alarm"] * 4, False)
@@ -400,7 +401,7 @@ def seal_generator(i):
 
 def cleansing_furnace(i):
     i.path([(4, 45), (4, 4), (16, 4)], 3, STEEL)                                               # żuraw z tyglem
-    i.path([(13, 4), (13, 15)], 1.2, GOLD)
+    i.path([(13, 4), (13, 15)], 1.2, TIN)
     i.rect(22, 2, 35, 5, STEEL)
     i.rect(24, 6, 33, 16, IRON, "cyl")
     i.ell(28.5, 33, 16.5, 19, IRON, "sph", y1=45)
@@ -428,7 +429,7 @@ def curse_splitter(i):
         i.ell(x + .5, y, 3.1, 3.1, HOT, np.where(X - x + Y - y > 1, 0, 1))
         i.dots("bone", (x - 1, y - 1))
     for x, lv in ((2, 38), (18, 34), (34, 40)):                                                # trzy słoje
-        i.rect(x + 4, 28, x + 7, 30, GOLD)
+        i.rect(x + 4, 28, x + 7, 30, TIN)
         i.rect(x, 32, x + 11, 45, GLASS, 1)
         i.rect(x, lv, x + 11, 45, RED, 2, False)
         i.rect(x, lv, x + 11, lv, HOT, 1, False)
@@ -447,7 +448,7 @@ def sin_archive(i):
     i.rect(1, 8, 26, 11, STEEL)
     i.rect(3, 12, 24, 43, IRON)
     for y in (14, 24, 34):                                                                     # szuflady
-        i.rect(5, y, 22, y + 7, GOLD, "box")
+        i.rect(5, y, 22, y + 7, TIN, "box")
         i.rect(10, y + 2, 17, y + 5, BONE, 2)
         i.rect(12, y + 3, 15, y + 3, RED, 1, False)
     i.poly([(28, 45), (32, 35), (38, 35), (42, 45)], IRON)

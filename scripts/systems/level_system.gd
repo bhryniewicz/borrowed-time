@@ -1,17 +1,17 @@
 # Poziomy trudnosci Kregow (decyzja autora 21.12.2026): 9 Kregow × 3 poziomy, dane data/levels.json (DB.levels).
-# Wygrana poziomu = przejscie wszystkich fal (ChuteSystem.cleared → LifeSystem → end_life(REASON_CLOSED)).
+# Wygrana poziomu = boss ostatniego pietra (PhaseSystem.won → LifeSystem → end_life(REASON_CLOSED)).
 # 26.12.2026 (decyzja autora): wszystkie Kregi i poziomy otwarte od startu, zamkniete mozna powtarzac; droga do gry
 # prowadzi na pierwszy niezamkniety (target), teczki to podglad zrobionych. Poziomy rozni tylko tempo piasku
 # (sand_mult – Hourglass.rate) i ewentualnie liczba fal.
 # Stan trwaly: Meta.levels_closed ("krag:poziom"), Meta.level_best, Meta.last_circle / last_level. System bez wlasnego
-# stanu i ticku (jak CharacterSystem). Nadpisania w pamieci: levels.waves.<k>.<p>, levels.sand_mult.<p>,
-# levels.shackle_wave_pcts (balance.override).
+# stanu i ticku (jak CharacterSystem). Nadpisania w pamieci: levels.waves.<k>.<p>, levels.sand_mult.<p>
+# (balance.override).
 class_name LevelSystem
 extends RefCounted
 
 const STATE_OPEN := "open"
 const STATE_CLOSED := "closed"
-## Powod konca zycia: wszystkie fale poziomu przeszly.
+## Powod konca zycia: zlecenie wykonane (boss ostatniego pietra).
 const REASON_CLOSED: StringName = &"level_closed"
 ## Porzucenie zlecenia (akcja abandon_run).
 const REASON_ABANDONED: StringName = &"abandoned"
@@ -48,7 +48,7 @@ static func sand_mult(level: int) -> float:
 	return float(DB.balance.get_value("levels.sand_mult.%d" % level, level_def(level).get("sand_mult", 1.0)))
 
 
-## Fale do przejscia; 0 = bez konca.
+## Fale zlecenia z dawnej gry (waves w teczkach UI i migracja rekordow Meta); przebieg biegu prowadzi PhaseSystem.
 static func waves(circle: int, level: int) -> int:
 	var n := 0
 	for c: Variant in DB.levels.get("circles", []):
@@ -57,17 +57,6 @@ static func waves(circle: int, level: int) -> int:
 			if level >= 1 and level <= list.size():
 				n = int(list[level - 1])
 	return maxi(0, int(DB.balance.get_value("levels.waves.%d.%d" % [circle, level], n)))
-
-
-## Numery fal, po ktorych demon zaklada Kajdany (etapy Niepokoju 1..n); [] przy poziomie bez konca.
-static func shackle_waves(circle: int, level: int) -> Array[int]:
-	var out: Array[int] = []
-	var total := waves(circle, level)
-	if total <= 0:
-		return out
-	for p: Variant in DB.balance.get_value("levels.shackle_wave_pcts", DB.levels.get("shackle_wave_pcts", [])):
-		out.append(clampi(ceili(float(p) * total - EPS), 1, total))
-	return out
 
 
 # --- stan poziomow -------------------------------------------------------------------------------------------------
@@ -288,10 +277,4 @@ static func validate(keys: Dictionary) -> Array[String]:
 	for n in range(1, DB.circle_count() + 1):
 		if seen.count(n) != 1:
 			out.append("levels.json: Krag %d – oczekiwany jeden wpis (jest %d)" % [n, seen.count(n)])
-	var prev := 0.0
-	for p: Variant in DB.levels.get("shackle_wave_pcts", []):
-		if float(p) <= prev or float(p) >= 1.0:
-			out.append("levels.json: shackle_wave_pcts musza rosnac w (0, 1)")
-			break
-		prev = float(p)
 	return out

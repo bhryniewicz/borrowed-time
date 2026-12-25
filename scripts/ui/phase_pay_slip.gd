@@ -1,6 +1,7 @@
 # PhasePaySlip – zapłata za oczyszczoną falę (25.12.2026, pętla piętra; `wave_paid`): mała karteczka „ZAPŁATA ZA
 # FALĘ +50 +1” u góry pola gry, po chwili kwoty odlatują do liczników zasobów panelu (kroki całymi pikselami, jak
-# łup w cellar.gd), a licznik rośnie, gdy kwota doleci. Po hordzie czeka, aż zejdą stempel, nagroda i „Co dalej?”.
+# łup w cellar.gd), a licznik rośnie, gdy kwota doleci. Zawsze PO fali (autor 25.12.2026): po
+# hordzie wisi po stemplu, a przed nagrodą i „Co dalej?” (PhaseHud czeka – `pending`); następna fala ją zdejmuje.
 # Nic nie blokuje i nie łapie myszy. „Ogranicz ruch”: sama karteczka, liczniki od razu.
 class_name PhasePaySlip
 extends Control
@@ -37,6 +38,13 @@ func _ready() -> void:
 	EventBus.wave_paid.connect(_on_paid)
 	for s: Signal in [EventBus.life_started, EventBus.life_ended, EventBus.run_loaded]:
 		s.connect(func(_p: Dictionary) -> void: clear())
+	for s: Signal in [EventBus.wave_started, EventBus.floor_entered]:
+		s.connect(func(_p: Dictionary) -> void: drop())
+
+
+## Karteczka wisi albo zaraz się pokaże.
+func pending() -> bool:
+	return _slip != null or not _queue.is_empty()
 
 
 func busy() -> bool:
@@ -52,6 +60,16 @@ func texts() -> Array[String]:
 	return out
 
 
+## Karteczka znika, liczniki od razu pokazują całą zapłatę (kwoty w locie lecą dalej).
+func drop() -> void:
+	if not pending():
+		return
+	_queue.clear()
+	_drop_slip()
+	for k: String in _held.keys():
+		_release(k)
+
+
 func clear() -> void:
 	_queue.clear()
 	_drop_slip()
@@ -65,16 +83,17 @@ func clear() -> void:
 func _on_paid(p: Dictionary) -> void:
 	if (p.get("pay", {}) as Dictionary).is_empty():
 		return
+	drop()
 	_queue = [p]  # czeka najwyżej ostatnia zapłata
-	if res != null and not Settings.reduce_motion and _open():
+	if res != null and not Settings.reduce_motion and Run.is_alive:
 		for k: String in p["pay"]:
 			_held[k] = int(_held.get(k, 0)) + int(p["pay"][k])
 			res.hold(StringName(k), int(p["pay"][k]))
 
 
-## Pole gry widać (bez stempla bossa i decyzji na cały ekran).
+## Pole gry widać, a fala skończyła się też na obrazie (bez stempla bossa i zaklęcia, którego bębny jeszcze jadą).
 func _open() -> bool:
-	return Run.is_alive and BossEndStamp.playing == null and not Run.phase.phase in PhaseHud.DECISIONS
+	return Run.is_alive and BossEndStamp.playing == null and (hud == null or hud.visible and not hud.late)
 
 
 func _process(delta: float) -> void:
@@ -84,7 +103,7 @@ func _process(delta: float) -> void:
 		_place()
 		if _t >= STAY_S:
 			_send()
-	elif not _queue.is_empty() and _open() and (hud == null or hud.visible):
+	elif not _queue.is_empty() and _open():
 		_show(_queue.pop_front())
 
 
@@ -121,7 +140,7 @@ static func _amount(cur: String, n: int, style: StringName, col: Color) -> HBoxC
 
 
 func _place() -> void:
-	var top := maxf(hud.top_keep() if hud != null else 0.0, PhasePlaque.HEIGHT) + GAP
+	var top := maxf(hud.top_keep() if hud != null else 0.0, PhaseHud.TOP + PhasePlaque.HEIGHT) + GAP
 	var i := POP.size() - 1 if Settings.reduce_motion else mini(int(_t / POP_STEP_S), POP.size() - 1)
 	var w := hud.size.x if hud != null else SIZE_X
 	_slip.position = Vector2(roundf((w - _slip.size.x) * 0.5), top + POP[i])

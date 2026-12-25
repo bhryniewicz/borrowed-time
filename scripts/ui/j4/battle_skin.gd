@@ -65,6 +65,8 @@ const FLY_STEP_S := 0.015
 const FLY_ARC := 230.0  # punkt kontrolny toru od osi panelu (px) – symbole omijają zegar
 const FLY_GRID := 3.0  # kratka symbolu
 const COUNT_S := 0.26  # „+N” zwija się, pasek rośnie
+## Tabliczka „PRZERWA” / „BOJOWY” nad bębnami: usunięta z ekranu (autor 25.12.2026 – znak trybu do wymyślenia).
+const SHOW_MODE_BADGE := false
 const GATHER_S := FLY_S + FLY_STEP_S * 8.0 + COUNT_S  # całe zbieranie 9 symboli (PhaseSpellHold czeka tyle samo)
 const GAIN_DY := 34.0  # linia pisma „+N” od góry poświaty wnęki
 const COST_ICON_H := 18.0
@@ -271,7 +273,7 @@ func _step_swap() -> void:
 	if morphing():
 		_set_look(_t >= ReelModeSwap.SWAP_AT if _state == State.ENTER else _t < ReelModeSwap.SWAP_AT)
 		panel.lever().busy = true
-	_swap.pose(_t if morphing() else -1.0, _look, Run.is_alive and PhaseSystem.enabled() and _free())
+	_swap.pose(_t if morphing() else -1.0, _look, SHOW_MODE_BADGE and Run.is_alive and PhaseSystem.enabled() and _free())
 
 
 func _set_look(on: bool) -> void:

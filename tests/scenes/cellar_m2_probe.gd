@@ -2,7 +2,8 @@
 # GameAPI (start_life, decide, advance – build debug) i stan UI Piwnicy (zaznaczenie ofiary). Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/cellar_m2_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 8 -- --state=start|select|work|full|stains [--origin=x,y]
-# `stains` – zabójstwa w Klatce Piasku: dymek łupu z ikoną `icon_kill`, bez plam (D270).
+# `select` – stwory na pierścieniach, jeden zaznaczony; `work` / `full` – fala, pułapki pracują; `stains` – stwory
+# giną od pierwszego ciosu pułapki (KILL na stdout), bez plam (D270).
 # `--origin` – nadpisanie floor.origin_px (propozycja układu siatki wg makiety, Q-048).
 extends Node
 
@@ -29,26 +30,42 @@ func _setup() -> void:
 	GameAPI.start_life({"seed": 3, "overrides": _overrides})
 	match _state:
 		"select":
+			Run.chute.spawn_batch(Run.chute.free_rings(), false)
+			await _frames(2)
 			_cellar().call(&"_select", _first_victim())
 		"work":
-			_place_first()
-			GameAPI.advance(40)
+			_build(&"salt_pump")
+			await _wave(6.0)
 		"full":
-			_build(&"sand_cage")
-			_build(&"glass_walk")
-			GameAPI.advance(DB.balance.s_to_ticks(31.0))
+			_build(&"salt_pump")
+			_build(&"fear_condenser")
+			_build(&"resonance_cage")
+			await _wave(8.0)
+			await get_tree().create_timer(2.0).timeout  # stwory doszły na pierścienie
 			_cellar().call(&"_select", _first_victim())
 		"stains":
-			_build(&"sand_cage")
-			await get_tree().process_frame  # Piwnica tworzy widok Maszyny w _process
-			await get_tree().process_frame
-			for i in 5:
-				var cage := _idle_machine(&"sand_cage")
-				var v := _first_victim()
-				if cage >= 0 and v >= 0:
-					GameAPI.decide({"id": "place_victim", "params": {"victim": v, "machine": cage}})
-				GameAPI.advance(DB.balance.s_to_ticks(8.0))
+			_build(&"salt_pump")
+			_build(&"fear_condenser")
+			EventBus.enemy_killed.connect(func(p: Dictionary) -> void: print("KILL ", p.get("def", ""), " ", p["victim"]))
+			await _wave(2.0)
+			while Run.is_alive:
+				for v: VictimSystem.VictimInst in Run.chute.waiting():
+					TrapSystem.set_hp(v, 1.0)  # ginie od pierwszego ciosu
 				await get_tree().process_frame
+
+
+## Rusza falę akcją gracza i przewija `s` sekund walki.
+func _wave(s: float) -> void:
+	await _frames(2)  # Piwnica tworzy widoki Maszyn w _process
+	GameAPI.decide({"id": PhaseSystem.ACTION_START_WAVE})
+	for i in ceili(s):
+		GameAPI.advance(DB.balance.s_to_ticks(1.0))
+		await get_tree().process_frame
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
 
 
 func _cellar() -> Node:
@@ -60,18 +77,6 @@ func _first_victim() -> int:
 		if r != null:
 			return int(r["id"])
 	return -1
-
-
-func _idle_machine(def: StringName) -> int:
-	for m: Dictionary in Run.snapshot()["machines"]:
-		if m["def"] == String(def) and m["state"] == "idle":
-			return int(m["id"])
-	return -1
-
-
-func _place_first() -> void:
-	var m := _idle_machine(&"key_chest")
-	GameAPI.decide({"id": "place_victim", "params": {"victim": _first_victim(), "machine": m}})
 
 
 func _build(def: StringName) -> void:

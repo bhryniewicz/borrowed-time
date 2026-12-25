@@ -2,6 +2,7 @@ extends GutTest
 # Wizyta kontrolera (ControllerVisit; decyzja autora 23.12.2026): jeden symbol na siatce -> wybor rozporzadzenia tym
 # samym przeplywem co progi fal. Brzegi: bonus, Ocalony, dwa symbole, trwajaca oferta, pusta pula, wyplata, zapis, bot.
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const EventRecorder := preload("res://tests/fixtures/event_recorder.gd")
 const VISIT := {"id": "controller", "weight": 1, "visit": true}
 const DUD := {"id": "dud", "weight": 1}
@@ -14,6 +15,11 @@ var ys: YearsSystem
 
 
 func before_each() -> void:
+	Calm.apply()
+	DB.balance.override("years.shackles_offered", true)
+	DB.balance.override("reels.visit.first_floor_min_spins", 0)  # bez bezpiecznikow – test samej wizyty
+	DB.balance.override("reels.visit.min_spins_between", 0)
+	DB.balance.override("reels.visit.max_per_floor", 1000000)
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true
@@ -47,6 +53,7 @@ func _enabled(id: StringName) -> Array:
 
 
 func test_visit_then_delay_then_offer_then_pick() -> void:
+	(DB.defs[&"decrees"] as Dictionary).clear()  # same Kajdany
 	var r := _pull([VISIT])
 	assert_eq((r["result"]["visit_cells"] as Array).size(), 9)
 	assert_eq(rec.count("controller_visit"), 1, "dziewiec symboli = jedna wizyta")
@@ -165,6 +172,7 @@ func test_waits_for_open_offer() -> void:
 func test_empty_pool_skips_choice() -> void:
 	for d in YearsSystem.all_shackles():
 		ys.shackles.append(d.id)
+	(DB.defs[&"decrees"] as Dictionary).clear()
 	_pull([VISIT])
 	assert_false(bool(rec.of("controller_visit")[0]["offer"]))
 	assert_eq(rec.of("shackle_skipped")[0]["reason"], "pool_empty")
@@ -252,7 +260,7 @@ func test_bot_life_with_reels_finishes() -> void:
 	rec.clear()
 	var bot: BotBase = BotRandom.new(4)
 	bot.allow_reels = true
-	GameAPI.max_ticks = DB.balance.s_to_ticks(420.0)
+	GameAPI.max_ticks = DB.balance.s_to_ticks(900.0)
 	while Run.is_alive:
 		GameAPI.advance(DB.balance.s_to_ticks(1.0))
 		if Run.is_alive:
@@ -260,5 +268,5 @@ func test_bot_life_with_reels_finishes() -> void:
 		if Run.is_alive:
 			bot.step()
 	assert_gt(rec.count("controller_visit"), 0)
-	assert_eq(str(GameAPI.last_summary["reason"]), "sand_out", "zycie nie utknelo na wizycie")
+	assert_ne(str(GameAPI.last_summary["reason"]), "max_ticks", "zycie nie utknelo na wizycie")
 	GameAPI.max_ticks = 0

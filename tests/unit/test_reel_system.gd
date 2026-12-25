@@ -15,6 +15,9 @@ func before_each() -> void:
 	Run.sand_ticks = DB.balance.s_to_ticks(100000.0)
 	# stare testy zwyklego automatu – bez wyzwalania bonusu (testy bonusu wlaczaja go same)
 	DB.balance.override("reels.bonus.spins", 0)
+	# kontroler wchodzi do worka zaleznie od stanu wizyt – tu bez niego (test_controller_visit)
+	DB.balance.override("reels.symbols", (DB.balance.get_value("reels.symbols") as Array).filter(
+		func(d: Dictionary) -> bool: return d["id"] != "controller"))
 
 
 func after_each() -> void:
@@ -36,8 +39,7 @@ func _pull() -> Dictionary:
 
 func test_spin_grid_size_and_known_symbols() -> void:
 	var known := ReelSystem.symbol_ids()
-	assert_eq(known, ["blood", "soul", "skull", "key", "crown", "hourglass", "seal", "survivor", "controller"]
-		as Array[String])
+	assert_eq(known, ["blood", "soul", "skull", "key", "crown", "hourglass", "seal", "survivor"] as Array[String])
 	for _i in 50:
 		var r := Run.reels.spin()
 		var g: Array = r["grid"]
@@ -165,6 +167,7 @@ func test_line_payouts_from_data() -> void:
 		"blood": ["blood", 6.0], "skull": ["blood", 9.0], "crown": ["blood", 15.0], "soul": ["souls", 6.0],
 		"key": ["souls", 9.0], "hourglass": ["sand", 30.0],
 	}
+	DB.balance.override("phase.reels_sand_mult", 1.0)
 	for sym: String in cases:
 		var g := _grid("%s,%s,%s,a,b,c,d,e,f" % [sym, sym, sym])
 		var w := ReelSystem.wins_for(g)

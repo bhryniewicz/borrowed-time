@@ -8,6 +8,7 @@ var _events: Array = []
 
 
 func before_each() -> void:
+	DB.balance.override("helpers.enabled", true)
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true

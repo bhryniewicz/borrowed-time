@@ -129,7 +129,7 @@ static func validate(keys: Dictionary) -> Array[String]:
 
 static func _perk() -> Dictionary:
 	var list: Array = Run.perks.filter(PerkBlock.can_block)
-	if list.is_empty() or not PhaseSystem.on():  # bez pieter blokada nigdy by nie wygasla
+	if list.is_empty():
 		return {}
 	var id: StringName = list[Rng.randi_range(STREAM, 0, list.size() - 1)]
 	var def := DB.perk(id) as PerkDef
@@ -196,7 +196,7 @@ static func _currency(def: DecreeDef, relaxed: bool) -> Dictionary:
 ## Ostatniego pietra nie da sie zakonczyc (ominieciem bossa bylaby wygrana), walki tez nie.
 static func _end_floor() -> Dictionary:
 	var p := Run.phase
-	if not PhaseSystem.on() or p.depth >= p.depths_total or p.is_fighting() or p.overlay() != &"":
+	if p.depth >= p.depths_total or p.is_fighting() or p.overlay() != &"":
 		return {}
 	return {"depth": p.depth, "next_depth": p.depth + 1}
 

@@ -1,0 +1,20 @@
+{
+ "base_idle": {"show": "base"},
+ "base_work": {"show": "base", "pose": [0.15, 0.3, 0.12]},
+ "cloth": {"show": "cloth"},
+ "pi0": {"show": "pend", "pose": [0.0, 0, 0]},
+ "pi1": {"show": "pend", "pose": [0.0112, -0.0048, 0]},
+ "pi2": {"show": "pend", "pose": [0.0337, 0.0202, 0]},
+ "pi3": {"show": "pend", "pose": [0.045, 0.05, 0]},
+ "pi4": {"show": "pend", "pose": [0.0338, 0.0548, 0]},
+ "pi5": {"show": "pend", "pose": [0.0112, 0.0298, 0]},
+ "pw0": {"show": "pend", "pose": [0.0249, 0.0027, -0.0331]},
+ "pw1": {"show": "pend", "pose": [0.085, 0.0697, -0.08]},
+ "pw2": {"show": "pend", "pose": [0.1451, 0.1895, -0.0331]},
+ "pw3": {"show": "pend", "pose": [0.17, 0.2921, 0.08]},
+ "pw4": {"show": "pend", "pose": [0.1451, 0.3173, 0.1931]},
+ "pw5": {"show": "pend", "pose": [0.085, 0.2503, 0.24]},
+ "pw6": {"show": "pend", "pose": [0.0249, 0.1305, 0.1931]},
+ "pw7": {"show": "pend", "pose": [0.0, 0.0279, 0.08]},
+ "pend_ref": {"show": "pend", "pose": [0.15, 0.3, 0.12]}
+}

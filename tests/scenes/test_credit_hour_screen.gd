@@ -3,6 +3,7 @@
 # na druku, przycisk wyjścia w trakcie wjazdu druku nie przepuszcza oferty; weksel w Piwnicy.
 extends GutTest
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const Flow := preload("res://tests/fixtures/flow.gd")
 const SCENE := preload("res://scenes/screens/credit_hour/credit_hour.tscn")
 
@@ -11,6 +12,7 @@ func before_each() -> void:
 	GameAPI.end_life(&"test")
 	Flow.reset_between()
 	Settings.set_value(&"reduce_motion", true)
+	Calm.apply()  # pozyczka daje czas tylko, gdy credit jest w phase.time_sources
 	GameAPI.start_life({"seed": 5})
 	Run.credit._offer()
 

@@ -1,8 +1,9 @@
-extends "res://tests/fixtures/legacy_test.gd"
+extends GutTest
 # M9 §12: 18 Kajdan (fixture tests/fixtures/shackles – format dla data/shackles/) – efekt kazdego (po jednym testcie),
 # Ostatnie nie do zerwania i nie do zapieczetowania, Zerwanie zdejmuje zrodlo shackle:<id>, typy periodic i
 # once_per_life (effects_catalog implemented).
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -14,7 +15,9 @@ var fx: EffectSystem
 
 
 func before_each() -> void:
-	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
+	Calm.apply()
+	DB.balance.override("helpers.enabled", true)
+	LegacyBalance.apply()  # bez wzrostu cen Maszyn
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
@@ -70,7 +73,6 @@ func test_usury() -> void:
 func test_dry_veins() -> void:
 	_wear(&"dry_veins")
 	assert_almost_eq(Hourglass.kill_cap_s(), 7.5, 0.0001)
-	assert_almost_eq(fx.stat(&"blood_mult_verdict"), 1.0, 0.0001, "Krew bez zmian")
 
 
 func test_dull_blades() -> void:
@@ -114,39 +116,6 @@ func test_blind_confessor() -> void:
 func test_cracked_hourglass() -> void:
 	_wear(&"cracked_hourglass")
 	assert_almost_eq(fx.stat(&"sand_rate_mult"), 1.5, 0.0001)
-
-
-func test_slaughterhouse_shut() -> void:
-	_wear(&"slaughterhouse_shut")
-	var def := DB.machine(&"sand_cage") as MachineDef
-	assert_true(Run.resolve.verdict_closed(def, false), "Wyrok zamkniety")
-	assert_false(Run.resolve.verdict_closed(def, true), "Proba-smierc bez zmian")
-
-
-func test_slaughterhouse_verdict_gives_no_blood() -> void:
-	_wear(&"slaughterhouse_shut")
-	var m := Run.machines.build(&"sand_cage", true)
-	assert_not_null(m, "Wyrok na posadzce")
-	GameAPI.advance(DB.balance.s_to_ticks(13.0))
-	var v: VictimSystem.VictimInst = Run.chute.waiting()[0]
-	v.only = &""
-	var pv := Run.resolve.preview(m, v)
-	assert_eq(int(pv["blood"]), 0, "podglad = 0 Krwi (F9)")
-	var blood := Run.blood
-	GameAPI.decide({"id": "place_victim", "params": {"victim": v.id, "machine": m.id}})
-	GameAPI.advance(DB.balance.s_to_ticks(30.0))
-	assert_eq(Run.blood, blood, "Wyrok nie daje Krwi")
-
-
-func test_deaf_sinners() -> void:
-	_wear(&"deaf_sinners")
-	assert_almost_eq(fx.stat(&"trial_survive_floor"), 0.4, 0.0001)
-	var coil := DB.machine(&"clock_collar") as MachineDef
-	var m := MachineSystem.MachineInst.new()
-	m.def_id = coil.id
-	m.family = coil.family
-	fx.add_mod(&"trial_survive_add", &"add", 30.0, &"test")
-	assert_almost_eq(Run.resolve.trial_chance(m), 0.4, 0.0001, "Proba max 40%")
 
 
 ## Q-184 (P-059 A, P-065): Bunt = utrzymanie obu klas ×3, pomocnicy pracuja (bez helpers_disabled).

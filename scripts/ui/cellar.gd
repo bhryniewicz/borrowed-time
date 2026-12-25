@@ -121,6 +121,7 @@ func _ready() -> void:
 	_wave.show_timer = SHOW_WAVE_TIMER
 	_pay = PhasePaySlip.new()
 	_pay.hud = _phase_hud
+	_phase_hud.pay = _pay
 	_pay.res = %SidePanel.get_node_or_null("Resources") as ResourceRowJ4
 	_overlay.add_child(_pay)
 	_perk_strip = PerkStrip.new()

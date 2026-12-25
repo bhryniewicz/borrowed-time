@@ -1,4 +1,4 @@
-# Petla pietra (24.12.2026, sama logika, za flaga phase.enabled; domyslnie wylaczona). Pietro = depth
+# Petla pietra (24.12.2026; od 26.12.2026 jedyny przebieg gry). Pietro = depth
 # (nazwa „floor” to siatka Maszyn). Plany fal: data/floors.json (DB.floors.plans), liczby: balance.json → phase.
 # Fazy: PREP_START -(start_wave, bez limitu)-> WAVE -(sala pusta)-> BREAK | HORDE_READY; BREAK -(odliczanie |
 #   start_wave)-> WAVE; HORDE_READY -(start_horde, bez limitu)-> HORDE -(boss padl i sala pusta)-> OFFER
@@ -19,9 +19,10 @@
 # Walka: stwory maja zycie i stoja na pierscieniach, pulapki bija je same (TrapSystem); wpis konczy pusta sala.
 # Boss: stwor z polem boss i zyciem phase.boss.<rodzaj>_hp (boss_out czeka na wolny pierscien; boss_hp to kopia
 #   VictimInst.hp do odczytu).
-# Zaplata (25.12.2026): Maszyny nie placa (phase.machine_loot false), placi oczyszczony wpis planu – phase.wave_pay
-#   (wave albo horde + rodzaj bossa) -> wave_paid. Zycie i naprawa Maszyn: MachineHealth (pole health).
-# active ustalane raz na zycie – przelaczenie flagi nie rusza trwajacego (ani zapisanego) biegu. Instancja: Run.phase.
+# Zaplata (25.12.2026): nic przy starcie fali; placi dopiero oczyszczony wpis planu (_entry_done) –
+#   phase.wave_pay (wave albo horde + rodzaj bossa) -> wave_cleared,
+#   wave_paid. Zycie i naprawa Maszyn: MachineHealth (pole health).
+# Instancja: Run.phase.
 class_name PhaseSystem
 extends RefCounted
 
@@ -63,7 +64,6 @@ const SOURCE_BOSS_SURPLUS: StringName = &"boss_surplus"
 const SOURCE_BOSS_DRAIN: StringName = &"boss_drain"
 const SOURCE_WAVE_PAY: StringName = &"wave_pay"
 
-var active: bool = false
 var depth: int = 0
 var depths_total: int = 0
 var phase: StringName = &""
@@ -105,21 +105,17 @@ var reward: PhaseReward = PhaseReward.new()
 var health: MachineHealth = MachineHealth.new()
 
 
-func _init() -> void:
-	active = enabled()
-
-
-## Flaga w danych (dla nastepnego zycia); trwajace zycie – on().
+## Namiastka dla scripts/ui (flagi phase.enabled nie ma od 26.12.2026): petla pietra jest zawsze.
 static func enabled() -> bool:
-	return bool(DB.balance.get_value("phase.enabled", false))
+	return true
 
 
-## Biezace zycie toczy sie w petli pietra.
+## Trwa (albo wlasnie sie skonczylo) zycie z ukladem pietra.
 static func on() -> bool:
-	return Run.phase != null and Run.phase.active
+	return Run.phase != null
 
 
-## Czy zrodlo moze dolac czas. Poza petla pietra zawsze; w petli tylko phase.time_sources. Nazwa na liscie: automat
+## Czy zrodlo moze dolac czas: tylko phase.time_sources. Nazwa na liscie: automat
 ## (z moca klasy) = reels, zaklecia = battle_reels, inne = zrodlo bez id (kill, credit, counter, perk, crystal…).
 static func time_allowed(source: StringName) -> bool:
 	if not on() or source == GameAPI.KIND_DEBUG:
@@ -142,14 +138,12 @@ func dispose() -> void:
 
 ## Run.start_floor (po Zsypie): pierwsze pietro.
 func start_life() -> void:
-	if not active:
-		return
 	depths_total = maxi(1, int(_num("depths")))
 	_enter_floor(1)
 
 
 func tick(_ticks: int = 1) -> void:
-	if not active or won:
+	if won:
 		return
 	match phase:
 		BREAK:
@@ -214,8 +208,6 @@ func floor_entries() -> Array[Dictionary]:
 
 ## Nakladka GameAPI (blokuje reszte akcji) = powod pauzy.
 func overlay() -> StringName:
-	if not active:
-		return &""
 	if phase == REWARD:
 		return Hourglass.PAUSE_PHASE_REWARD
 	return Hourglass.PAUSE_PHASE_OFFER if phase == OFFER else &""
@@ -239,6 +231,11 @@ func waves_in_run() -> int:
 	return n
 
 
+## Stwory do konca fali: na sali, w kolejce i jeszcze nie wypuszczone (z bossem).
+func enemies_left() -> int:
+	return to_spawn + queue + Run.chute.waiting().size() + int(boss_out != null)
+
+
 func is_last_entry() -> bool:
 	return wave_idx >= plan.size() - 1
 
@@ -256,8 +253,6 @@ func offer_json() -> Dictionary:
 
 
 func to_json() -> Dictionary:
-	if not active:
-		return {"enabled": false}
 	return {
 		"enabled": true, "phase": String(phase), "mode": String(mode()), "depth": depth, "depths": depths_total,
 		"wave": wave_idx + 1, "waves": plan.size(), "left_s": break_left_s(), "untimed": is_untimed(),
@@ -275,9 +270,8 @@ func to_json() -> Dictionary:
 
 ## Pole podsumowania zycia (life_settled.phase).
 func settle(summary: Dictionary) -> void:
-	if active:
-		summary["phase"] = {"depth": depth, "depths": depths_total, "phase": String(phase), "wave": wave_idx + 1,
-			"waves": plan.size(), "bosses": bosses_killed, "sand_left_s": Hourglass.sand_s()}
+	summary["phase"] = {"depth": depth, "depths": depths_total, "phase": String(phase), "wave": wave_idx + 1,
+		"waves": plan.size(), "bosses": bosses_killed, "sand_left_s": Hourglass.sand_s()}
 
 
 # --- akcje -----------------------------------------------------------------------------------------------------
@@ -286,8 +280,6 @@ func settle(summary: Dictionary) -> void:
 ## pick_reward, na OFFER tylko stay_floor i descend_floor.
 func actions() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	if not active:
-		return out
 	if phase == REWARD:
 		return reward.actions()
 	if phase == OFFER:
@@ -305,8 +297,6 @@ func actions() -> Array[Dictionary]:
 ## break_lock_phases – break_locks (between_waves). Jedyne miejsce blokady – wola GameAPI.available_actions(),
 ## wiec decide() tez je odrzuca.
 func lock_actions(list: Array[Dictionary]) -> void:
-	if not active:
-		return
 	var locks: Array = []
 	var why := WHY_BETWEEN_WAVES
 	if mode() == MODE_BATTLE:

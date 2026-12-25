@@ -1,11 +1,14 @@
-extends "res://tests/fixtures/legacy_test.gd"
+extends GutTest
 # M12 §12: Audio (szkielet) – kazdy trigger wskazuje istniejacy dzwiek, pliki (ok) istnieja, brak pliku = cisza,
 # throttling, glosnosci z Settings, audio nie rusza strumieni Rng gry.
+
+const Calm := preload("res://tests/fixtures/calm.gd")
 
 var hub: AudioHub
 
 
 func before_each() -> void:
+	Calm.apply()
 	Settings.reset()
 	hub = AudioHub.new()
 	add_child_autofree(hub)
@@ -14,6 +17,7 @@ func before_each() -> void:
 func after_each() -> void:
 	Settings.reset()
 	Settings.apply()
+	DB.reset_overrides()
 
 
 func test_every_trigger_maps_existing_sound() -> void:
@@ -44,7 +48,7 @@ func test_every_sound_file_exists() -> void:
 
 
 func test_resolve_mapping() -> void:
-	assert_eq(AudioHub.resolve(&"machine_cycle_started", {"def": "sand_cage"}), ["machine_sand_cage_work"])
+	assert_eq(AudioHub.resolve(&"machine_cycle_started", {"def": "salt_pump"}), ["machine_salt_pump_work"])
 	assert_eq(AudioHub.resolve(&"victim_arrived", {"id": 1}), ["victim_fall"], "kazde spadanie slychac")
 	assert_eq(AudioHub.resolve(&"currency_changed", {"currency": "blood", "source": "machine"}), ["loot_blood"])
 	assert_eq(AudioHub.resolve(&"currency_changed", {"currency": "blood", "source": "build"}), [])

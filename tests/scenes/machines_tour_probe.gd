@@ -3,7 +3,7 @@
 # Zasoby na start są ustawione (Krew, Dusze, kryształy, część schematów), reszta to zwykłe klikanie.
 # Użycie: godot --path . res://tests/scenes/machines_tour_probe.tscn --write-movie <out>.avi --fixed-fps 60 \
 #   --quit-after 9000 -- [--mode=flow|all] [--locale=pl|en]
-#   flow – Piwnica → spis → karta → budowa → kryształ → praca → rozbiórka → Piwnica
+#   flow – Piwnica → spis → karta → budowa → kryształ → fala → rozbiórka → Piwnica
 #   all  – trzy kategorie spisu z kompletem schematów, na końcu komplet w Piwnicy
 # Czas każdego kroku wypisuje jako `TOUR <s> <opis>`.
 extends Node
@@ -11,9 +11,10 @@ extends Node
 const MAIN := preload("res://scenes/main/main.tscn")
 const START := Vector2(1080, 880)
 const MOVE_S := 0.65
-const NEW_MACHINE := "iron_maiden"
-const HAVE := ["iron_maiden", "clock_collar", "needle_chair", "great_wheel"]
-const LOCKED := "acid_vat"
+const NEW_MACHINE := "exorcism_bell"
+const HAVE := ["exorcism_bell"]  # tier I są od startu
+const LOCKED := "relic_mill"
+const WAVE_MAX_S := 60.0
 
 var _mode := "flow"
 var _at := START
@@ -74,7 +75,7 @@ func _tour_flow() -> void:
 	await _tab()
 	await _wait(1.8)
 	_log("najechania w spisie")
-	await _go(_center(_screen().find_child("Hit_great_wheel", true, false)))
+	await _go(_center(_screen().find_child("Hit_horn_crusher", true, false)))
 	await _wait(1.4)
 	await _go(_center(_screen().find_child("Hit_%s" % LOCKED, true, false)))
 	await _wait(1.0)
@@ -92,44 +93,30 @@ func _tour_flow() -> void:
 	_log("dwuklik zbudowanej (id %d)" % id)
 	await _open_from_floor(id)
 	await _wait(2.4)
-	_log("najechania na krysztaly")
-	for c: String in ["quartz", "garnet", "onyx", "opal"]:
+	_log("klik oprawy: zasobnik krysztalow")
+	await _press("Socket_0")
+	await _wait(1.0)
+	for c: String in ["quartz", "opal", "garnet"]:
 		await _go(_center(_panel_node("Crystal_%s" % c)))
 		await _wait(1.0)
-	_log("wziecie granatu")
+	_log("osadzenie granatu")
 	await _press("Crystal_garnet")
-	await _wait(1.0)
-	_log("wlozenie do oprawy")
-	await _press("Socket_0")
 	await _wait(2.6)
-	_log("proba drugiego krysztalu (zajete)")
-	await _press("Crystal_quartz")
-	await _wait(1.4)
 	_log("powrot do Piwnicy (klik zebatki)")
 	await _tab()
 	await _wait(1.2)
-	await _until_victim()
-	_log("klik Potepionego, klik Maszyny")
-	await _click_victim(id)
-	_log("Maszyna pracuje: %s" % str(Run.machines.get_inst(id).state))
-	await _wait(2.6)
-	await _open_from_floor(id)
-	await _wait(1.4)
-	_log("Rozbierz zablokowane=%s" % str((_panel_node("Dismantle") as BaseButton).disabled))
-	await _go(_center(_panel_node("Dismantle")))
-	await _wait(1.2)
-	await _tab()
-	_log("znow Piwnica, Krew %d" % Run.blood)
-	await _until_idle(id, 14.0)
-	_log("lup, Krew %d" % Run.blood)
-	await _wait(2.4)
+	_log("fala: %s" % GameAPI.decide({"id": PhaseSystem.ACTION_START_WAVE}).get("ok"))
+	await _until_break()
+	_log("po fali, Krew %d" % Run.blood)
+	await _wait(3.0)
 	await _open_from_floor(id)
 	await _wait(1.8)
-	_log("klik Rozbierz")
-	await _press("Dismantle", 0.5)
+	_log("klik Rozbierz, TAK")
+	await _press("Field", 0.5)
+	await _wait(1.2)
+	await _press("Yes", 0.5)
 	await _wait(2.6)
 	_log("po rozbiorce: Maszyny %s, krysztaly %s" % [str(_defs()), str(Run.snapshot()["crystals"])])
-	await _tab()
 	_log("Piwnica bez Maszyny")
 	await _wait(2.4)
 
@@ -204,45 +191,12 @@ func _inst(id: String) -> int:
 	return -1
 
 
-func _damned() -> Damned:
-	var wall := find_child("Wall", true, false) as WallView
-	for a: Dictionary in GameAPI.available_actions():
-		if a["id"] == &"place_victim" and bool(a.get("enabled", false)):
-			for d: Damned in wall.find_children("*", "Damned", true, false):
-				if d.victim_id == int(a["params"]["victim"]):
-					return d
-	return null
-
-
-func _until_victim() -> void:
+## Do przerwy po fali (najwyżej WAVE_MAX_S).
+func _until_break() -> void:
 	var t := 0.0
-	while _damned() == null and t < 15.0:
+	while Run.is_alive and Run.phase.phase == PhaseSystem.WAVE and t < WAVE_MAX_S:
 		await _wait(0.2)
 		t += 0.2
-
-
-func _until_idle(id: int, most: float) -> void:
-	var t := 0.0
-	while t < most:
-		var m: Object = Run.machines.get_inst(id)
-		if m == null or StringName(str(m.get(&"state"))) == &"idle":
-			return
-		await _wait(0.1)
-		t += 0.1
-
-
-func _click_victim(id: int) -> void:
-	var d := _damned()
-	if d == null:
-		push_error("machines_tour_probe: brak Potepionego przy pierscieniu")
-		return
-	await _go(d.get_global_transform() * Vector2(0, -50))
-	await _wait(0.4)
-	await _click()
-	await _wait(1.0)  # pasujące Maszyny w obrysie
-	await _go(_center(_view(id)))
-	await _wait(0.3)
-	await _click()
 
 
 static func _center(c: Control) -> Vector2:

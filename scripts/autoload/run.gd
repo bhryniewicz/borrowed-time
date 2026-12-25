@@ -1,14 +1,8 @@
 # Stan biezacego zycia + instancje systemow (RefCounted) wolane w stalej kolejnosci z tick().
 # Czas tylko w tickach (TICK = DB.balance.tick_seconds). Zadnych wezlow, _process, Timer, Time (wym. 1, 2).
-# Kolejnosc ticku: Hourglass -> Years -> Chute -> Machine -> Resolve -> Survivor -> Helper
-#   -> Counter -> Credit -> Schematic -> Life.
-#   M2: Hourglass (osobno, pierwszy) -> effects -> chute -> machines (-> resolve) -> survivors -> streak
-#   M6: survivors (Alembik) -> helpers (pomocnicy) przed streak.
-#   M7: years_sys (Kajdany) zaraz po effects.
-#   24.12.2026: phase (petla pietra, phase.enabled) i battle (automat bitewny) tuz przed chute.
-#   -> trough (P-100 A: Koryto, wylaczone domyslnie) -> counter (M4: odnowienie oferty)
-#   -> credit (22.12.2026: oferta pozyczki) -> schematics -> life.
-#   victims/floor/resolve/profile/demon nie tickuja (wolane przez chute/machines).
+# Kolejnosc ticku: Hourglass (osobno, pierwszy) -> effects -> years_sys -> phase (petla pietra) -> battle (automat
+#   bitewny) -> chute -> machines -> traps (walka) -> survivors (Alembik) -> helpers -> counter -> credit
+#   -> schematics -> life. victims/floor/profile/demon nie tickuja.
 #   Pauza (Hourglass.is_paused()) zatrzymuje systemy z runs_in_pause() == false. tick_count plynie zawsze,
 #   life_time_ticks tylko poza pauza.
 # Zmiany stanu tylko przez GameAPI i systemy. Specyfikacja: docs/mechaniki/API.md §Run.
@@ -50,7 +44,6 @@ var slots_used: int = 0
 var crystals: Dictionary = {}
 var crystals_machines_only: Dictionary = {}
 var kills: int = 0
-var spared: int = 0
 ## Lup zarobiony w zyciu (Waga, metryki) – tylko przychody, bez wydatkow.
 var blood_total_earned: int = 0
 var souls_total_earned: int = 0
@@ -66,12 +59,10 @@ var life: LifeSystem = null
 var floor_sys: FloorSystem = null
 var victims: VictimSystem = null
 var chute: ChuteSystem = null
-var streak: StreakSystem = null
 var profile: RunProfile = null
 var survivors: SurvivorSystem = null
 ## M6: pomocnicy (Kat, Spowiednik).
 var helpers: HelperSystem = null
-var resolve: ResolveSystem = null
 var machines: MachineSystem = null
 ## M4: Sklep.
 var counter: CounterSystem = null
@@ -81,13 +72,11 @@ var credit: CreditSystem = null
 var schematics: SchematicSystem = null
 ## M9: Kajdany.
 var years_sys: YearsSystem = null
-## P-100 A: Koryto (trough.enabled, domyslnie wylaczone).
-var trough: TroughSystem = null
-## Petla pietra (phase.enabled, domyslnie wylaczona).
+## Petla pietra (fale, hordy, zejscie).
 var phase: PhaseSystem = null
-## Walka pulapek ze stworami (tylko petla pietra).
+## Walka pulapek ze stworami.
 var traps: TrapSystem = null
-## Automat bitewny (tylko petla pietra, tryb battle).
+## Automat bitewny (fale i hordy).
 var battle: BattleReelSystem = null
 ## Automat 3×3 w prawym panelu (pull_lever; nie tickuje – poza systems, bez wplywu na gre).
 var reels: ReelSystem = null
@@ -107,7 +96,6 @@ func start(opts: Dictionary = {}) -> void:
 	crystals = {}
 	crystals_machines_only = {}
 	kills = 0
-	spared = 0
 	blood_total_earned = 0
 	blood_sand_acc = 0
 	souls_total_earned = 0
@@ -132,27 +120,22 @@ func start(opts: Dictionary = {}) -> void:
 	floor_sys = FloorSystem.new()
 	victims = VictimSystem.new(effects)
 	chute = ChuteSystem.new(victims, effects)
-	streak = StreakSystem.new(effects)
-	trough = TroughSystem.new(effects)
 	reels = ReelSystem.new()
 	profile = RunProfile.new()
 	survivors = SurvivorSystem.new(effects)
 	helpers = HelperSystem.new(effects)
 	years_sys = YearsSystem.new()
-	resolve = ResolveSystem.new(effects, streak, profile)
-	resolve.helpers = helpers
-	resolve.trough = trough
-	machines = MachineSystem.new(floor_sys, effects, resolve)
+	machines = MachineSystem.new(floor_sys, effects)
 	counter = CounterSystem.new(effects)
 	credit = CreditSystem.new()
 	schematics = SchematicSystem.new()
-	systems = [effects, years_sys, phase, battle, chute, machines, traps, survivors, helpers, streak, trough, counter,
-		credit, schematics, life]
+	systems = [effects, years_sys, phase, battle, chute, machines, traps, survivors, helpers, counter, credit,
+		schematics, life]
 	is_alive = true
 
 
 ## Posadzka i Zsyp na start zycia (po life_started): zasoby startowe ze statow, Maszyna startowa (darmowa),
-## ofiary startowe. M11: Maszyna startowa z postaci (CharacterDef.start_machine; brak – machines.start_machine).
+## pierwsze pietro. M11: Maszyna startowa z postaci (CharacterDef.start_machine; brak – machines.start_machine).
 func start_floor() -> void:
 	scrap = int(effects.stat(&"scrap_start"))
 	slots_total = int(effects.stat(&"slots_start"))
@@ -358,7 +341,6 @@ func snapshot() -> Dictionary:
 		"crystals": crystals.duplicate(true),
 		"crystals_machines_only": crystals_machines_only.duplicate(true),
 		"kills": kills,
-		"spared": spared,
 		"blood_total": blood_total_earned,
 		"souls_total": souls_total_earned,
 		"screen": String(screen()),
@@ -366,10 +348,8 @@ func snapshot() -> Dictionary:
 		"machines": machines.to_json() if machines != null else [],
 		"families": SchematicSystem.families_json(),
 		"chute": chute.to_json() if chute != null else {},
-		"streak": streak.to_json() if streak != null else {},
 		"phase": phase.to_json() if phase != null else {"enabled": false},
 		"battle_reels": battle.to_json() if battle != null else {"enabled": false},
-		"trough": trough.to_json() if trough != null else {},
 		"reels": reels.to_json() if reels != null else {},
 		"profile": profile.to_json() if profile != null else {},
 		"survivors": survivors.survivors_json() if survivors != null else {},

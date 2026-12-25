@@ -54,6 +54,7 @@ func test_look_changes_under_the_shut_shutter() -> void:
 	assert_true(_skin.morphing(), "symbole zmieniają się w czasie rolety")
 	assert_gte(_skin._t, ReelModeSwap.SWAP_AT)
 	assert_true(_swap().battle_badge())
+	assert_false(_swap().badge_shown(), "tabliczka trybu usunięta (autor 25.12)")
 	assert_true(_panel.lever().busy, "wajcha czeka na roletę")
 	await wait_seconds(1.0)
 	assert_false(_skin.morphing())

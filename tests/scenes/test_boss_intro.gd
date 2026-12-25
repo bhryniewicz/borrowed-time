@@ -1,6 +1,6 @@
 # Boss pętli piętra w Piwnicy: zapowiedź (BossIntro) jest tylko na chwilę, figura (BossFigure) stoi do śmierci,
 # stempel (BossEndStamp) pada po bossie kończącym piętro i wstrzymuje wybór nagrody oraz raport, zegar panelu pokazuje
-# przeskok po przycięciu. Bez flagi `phase.enabled` nic z tego nie widać.
+# przeskok po przycięciu. Przed walką nic z tego nie widać.
 extends GutTest
 
 const FLOW := preload("res://tests/fixtures/phase_flow.gd")
@@ -43,8 +43,8 @@ func _killed(kind: String) -> void:
 	EventBus.emit(&"boss_killed", {"victim": 1, "kind": kind, "machine": 0, "depth": 1, "time_s": 1.0})
 
 
-func test_nothing_without_the_flag() -> void:
-	GameAPI.start_life({"seed": 3, "overrides": {"phase.enabled": false}})
+func test_nothing_before_the_fight() -> void:
+	GameAPI.start_life({"seed": 3})
 	await wait_process_frames(2)
 	assert_false(_intro.visible)
 	assert_false(_figure.visible)
@@ -100,6 +100,9 @@ func test_stamp_closes_the_floor_and_holds_the_reward() -> void:
 	_stamp._process(BossEndStamp.FALL_S + BossEndStamp.HOLD_S + BossEndStamp.OUT_S)
 	assert_null(BossEndStamp.playing)
 	assert_false(_stamp.visible)
+	_hud.sync(Run.snapshot(), 0.0)
+	assert_eq(_hud.offer.reward.state, ChoiceFullscreen.St.HIDDEN, "potem zapłata za hordę")
+	_hud.pay.clear()
 	_hud.sync(Run.snapshot(), 0.0)
 	assert_ne(_hud.offer.reward.state, ChoiceFullscreen.St.HIDDEN)
 

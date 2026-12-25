@@ -1,9 +1,11 @@
-extends "res://tests/fixtures/legacy_test.gd"
-# Z25 (D226): +1 ofiara w fali co chute.years_wave_every lat (max years_wave_max), kolejna Maszyna tego samego tieru
-# × machines.same_tier_growth (piasek, waluta, Zlom).
+extends GutTest
+# Kolejna Maszyna tego samego tieru × machines.same_tier_growth (piasek, waluta, Zlom).
+
+const Calm := preload("res://tests/fixtures/calm.gd")
 
 
 func before_each() -> void:
+	Calm.apply()
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true
@@ -18,14 +20,13 @@ func after_each() -> void:
 
 
 func test_same_tier_machine_x13() -> void:
-	var def := DB.machine(&"iron_maiden") as MachineDef
+	var def := DB.machine(&"exorcism_bell") as MachineDef
 	var c0 := Run.machines.build_cost(def)
-	Run.machines.build(&"iron_maiden", true)
+	Run.machines.build(&"exorcism_bell", true)
 	var c1 := Run.machines.build_cost(def)
 	var g := float(DB.balance.get_value("machines.same_tier_growth", 1.0))
 	assert_almost_eq(float(c1["sand_s"]), float(c0["sand_s"]) * g, 0.01)
-	assert_eq(int(c1["blood"]), ResolveSystem.round_currency(def.cost_blood * Run.effects.stat(&"build_cost_mult_verdict")
-		* Run.effects.stat(&"price_mult_all") * g))
+	assert_eq(int(c1["blood"]), ResolveSystem.round_currency(def.cost_blood * Run.effects.stat(&"price_mult_all") * g))
 	assert_eq(int(c1.get("scrap", 0)), roundi(def.cost_scrap * g))
 	# tier I nie liczy Maszyn tier II
 	var t1 := DB.machine(Run.machines.instances[0].def_id) as MachineDef

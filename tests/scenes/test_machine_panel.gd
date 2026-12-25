@@ -286,18 +286,13 @@ func test_dismantle_leads_to_cellar_even_with_other_machines() -> void:
 		await _in_cellar(tabs, pauses, "rozbiórka")
 
 
-func test_dismantle_last_machine_leads_to_cellar() -> void:
+func test_last_machine_cannot_be_dismantled() -> void:
 	var tabs := await _cellar()
-	var pauses := Hourglass.pause_reasons()
 	var last: Object = Run.machines.instances[0]
 	assert_eq(Run.machines.instances.size(), 1, "warunek testu")
 	var p := await _enter(tabs, last.get(&"def_id"), int(last.get(&"id")), true)
-	_click(p.find_child("Field", true, false) as Control)
-	_click(p.find_child("Yes", true, false) as Control)
-	assert_eq(Run.machines.instances.size(), 0, "rozebrana ostatnia")
-	await get_tree().process_frame
-	await get_tree().process_frame
-	await _in_cellar(tabs, pauses, "ostatnia")
+	assert_false(p.sheet().dismantle.enabled(), "ostatnia zostaje – bez niej nie ma jak walczyć")
+	assert_eq(Run.machines.can_dismantle(int(last.get(&"id")))["why"], MachineSystem.WHY_LAST_MACHINE)
 
 
 func test_card_from_floor_keeps_new_schematic_signal() -> void:

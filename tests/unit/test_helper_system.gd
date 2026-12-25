@@ -1,14 +1,17 @@
-extends "res://tests/fixtures/legacy_test.gd"
+extends GutTest
 # HelperSystem (M6 §12, P4–P7, D16, Z5, Z6): miejsca 2 (+Third Hand, −Dlon), rekrutacja 0:15 × mult, najem 100 ×1,5
 # (licznik wspolny), przypisanie tylko do pasujacej rodziny, jeden pomocnik na Maszyne, utrzymanie Kata 5 Krwi /
 # 30 s, UNPAID stoi, utrzymanie Spowiednika (piasek), dismiss, One Stays, wybor klasy pomocnika, Steady Hand.
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
 var rec: RefCounted = null
 
 
 func before_each() -> void:
+	Calm.apply()
+	DB.balance.override("helpers.enabled", true)  # pomocnicy odlozeni – test samego systemu
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true
@@ -37,7 +40,7 @@ func _legacy_slots() -> void:
 
 
 func _sand_cage() -> MachineSystem.MachineInst:
-	return Run.machines.build(&"sand_cage", true)
+	return Run.machines.build(&"salt_pump", true)
 
 
 func _recruit(cls: String) -> HelperSystem.HelperInst:
@@ -64,8 +67,8 @@ func test_hand_blocks_only_new() -> void:
 
 
 func test_auto_assign_single_matching() -> void:
-	var h := _recruit("confessor")
-	assert_eq(h.machine, Run.machines.instances[0].id, "jedna pasujaca (Proba) → auto-assign")
+	var h := _recruit("executioner")
+	assert_eq(h.machine, Run.machines.instances[0].id, "jedna pasujaca → auto-assign")
 	assert_true(bool(rec.call(&"of", "helper_assigned")[0]["auto"]))
 
 
@@ -74,8 +77,8 @@ func test_assign_only_matching_family() -> void:
 	var h := _recruit("confessor")
 	var a: Dictionary = GameAPI.available_actions().filter(func(x: Dictionary) -> bool:
 		return x["id"] == &"helper_assign" and int(x["params"]["machine"]) == cage.id)[0]
-	assert_eq(a["why_disabled"], HelperSystem.WHY_WRONG_FAMILY, "Spowiednik przy Wyroku – niemozliwe")
-	assert_eq(h.machine, Run.machines.instances[0].id)
+	assert_eq(a["why_disabled"], HelperSystem.WHY_WRONG_FAMILY, "Spowiednik przy mech – niemozliwe")
+	assert_eq(h.machine, -1)
 
 
 func test_one_helper_per_machine() -> void:
@@ -129,7 +132,7 @@ func test_unpaid_blocks() -> void:
 	var unpaid_ev: Array = rec.call(&"of", "helper_state_changed").filter(func(p: Dictionary) -> bool:
 		return p["reason"] == "unpaid")
 	assert_eq(unpaid_ev.size(), 1, "samouczek FIRST_UNPAID: helper_state_changed {reason: unpaid}")
-	assert_eq(Run.resolve.helper_pts(cage), 0.0, "UNPAID – premie nie dzialaja")
+	assert_false(Run.helpers.active_at(cage.id) != null, "UNPAID – premia nie dziala")
 	DB.balance.override("helpers.executioner_upkeep_blood", 5)
 	Run.blood = 50
 	GameAPI.advance(DB.balance.s_to_ticks(float(_b("helpers.upkeep_every_s"))))
@@ -158,21 +161,11 @@ func test_dismiss_frees_slot() -> void:
 
 
 func test_unassign() -> void:
-	var h := _recruit("confessor")
+	var h := _recruit("executioner")
 	assert_true(bool(GameAPI.decide({"id": "helper_unassign", "params": {"helper": h.id}})["ok"]))
 	assert_eq(h.machine, -1)
 	GameAPI.advance(1)
 	assert_eq(h.state, HelperSystem.UNASSIGNED)
-
-
-## HELPER SPEED dziala na fetch_s > 0 (od D205/Q50 baza 0 – tylko --override); test na 2 s.
-func test_steady_hand_fetch() -> void:
-	DB.balance.override("helpers.fetch_s", 2)
-	Run.effects.add_mod(&"helper_speed_mult", &"mult", 1.1, &"perk:steady_hand")
-	assert_almost_eq(DB.balance.ticks_to_s(Run.helpers.fetch_ticks(&"confessor")), 2.0 / 1.1, 0.05,
-		"Steady Hand: 2 s / 1,1 ≈ 1,8 s")
-	DB.balance.override("helpers.fetch_s", 0)
-	assert_eq(Run.helpers.fetch_ticks(&"confessor"), 0, "D205: fetch_s 0 – od razu, mnoznik bez znaczenia")
 
 
 func test_one_stays_carries() -> void:
@@ -235,15 +228,5 @@ func test_helper_machine_speed_mult() -> void:
 	for d: Dictionary in snap:
 		if int(d["id"]) == cage.id:
 			assert_almost_eq(float(d["speed"]), 1.5, 0.0001, "machines[].speed")
-	cage.victims.clear()
-	Run.machines.place_victim(cage, Run.victims.make_victim(&"heavy", &"plain"), MachineSystem.PLACED_BY_PLAYER)
-	var total := cage.work_total_ticks
-	var n := 0
-	var c0 := cage.cycles
-	# 19.12.2026: bez przerwy po cyklu pomocnik od razu kladzie nastepna ofiare – koniec = licznik cykli.
-	while cage.cycles == c0 and n < total * 2:
-		GameAPI.advance(1)
-		n += 1
-	assert_almost_eq(float(n), ceilf(total / 1.5), 2.0, "cykl ×1/1,5")
 	kat.unpaid = true
 	assert_almost_eq(Run.machines.speed(cage), 1.0, 0.0001, "UNPAID – premia nie dziala")

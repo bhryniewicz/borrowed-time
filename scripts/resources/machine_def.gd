@@ -1,12 +1,12 @@
-# Definicja Maszyny (data/machines/*.tres). Od 25.12.2026 Maszyna = pulapka (effect != ""): atakuje, broni albo
-# wzmacnia, nie bierze ofiar; dzialanie i znaczenie pol (EFFECTS): TrapSystem. Dawne Maszyny na ofiary (rodziny
-# LEGACY_FAMILIES, effect "") leza w data/_archiwum/machines_25_12 – gra ich nie laduje, uzywaja ich stare testy.
-# Liczby ROBOCZE (balans.md §4.1). Grafika po id z data/assets.json (art_id, icon_id) – bez tekstur w definicji.
+# Definicja Maszyny (data/machines/*.tres) = pulapka: atakuje, broni albo wzmacnia, nie bierze ofiar; dzialanie i
+# znaczenie pol (EFFECTS): TrapSystem. Dawne Maszyny na ofiary leza w data/_archiwum/machines_25_12 (nieladowane).
+# Liczby ROBOCZE. Grafika po id z data/assets.json (art_id, icon_id) – bez tekstur w definicji.
 class_name MachineDef
 extends Resource
 
+## Odlozone definicje: DB ich nie laduje, a harness sprawdza caly data/ – ich zasad juz nie ma, wiec sie nie waliduja.
+const ARCHIVE_DIR := "res://data/_archiwum/"
 const FAMILIES: Array[StringName] = [&"mech", &"tesla", &"ecto", &"seal"]
-const LEGACY_FAMILIES: Array[StringName] = [&"verdict", &"penance", &"trial"]
 const ROLES: Array[StringName] = [&"attack", &"defend", &"buff"]
 ## Efekty pulapek -> znaczenie pola power.
 const EFFECTS: Dictionary = {
@@ -25,20 +25,15 @@ const TIMED_EFFECTS: Array[StringName] = [&"weaken_all", &"hold", &"immune_neigh
 ## Efekty z polem power w granicach 0–1.
 const FRACTION_EFFECTS: Array[StringName] = [&"chain", &"shield_neighbors", &"slow", &"execute"]
 const SLOT_SIZES: Array[int] = [1, 2, 4]
-const TAGS: Array[StringName] = [&"series"]
-## Reguly szczegolne (M5, mechaniki/03 §2.9): parametry w balance.json → resolve.*.
-const RULES: Array[StringName] = [&"wheel_streak", &"cage_slow", &"coil_fixed", &"jar_backfire"]
 
 @export var id: StringName = &""
 @export var name_key: String = ""
 @export var desc_key: String = ""
-## M5: opis reguly szczegolnej (MACHINE_<ID>_RULE; pusty = brak reguly).
-@export var rule_key: String = ""
 ## Q-095 (M5): liczby w opisie z danych – {nazwa: [zrodlo, format]}; zrodlo = sciezka balance.json, liczba albo
 ## "@pole" definicji (np. "@work_time_s"); format: int | num | pct | mult | mmss (TextFmt).
 ## Tekst: {nazwa} w strings.csv.
 @export var desc_args: Dictionary = {}
-## Rodzina pulapki (FAMILIES); dawne: verdict (Wyrok) / penance (Pokuta) / trial (Proba).
+## Rodzina pulapki (FAMILIES).
 @export var family: StringName = &"mech"
 @export_range(1, 3) var tier: int = 1
 ## Gniazda: 1 / 2 / 4 (M4).
@@ -50,9 +45,9 @@ const RULES: Array[StringName] = [&"wheel_streak", &"cage_slow", &"coil_fixed", 
 ## 22.12.2026: tymczasowo 0 wszedzie – Zlomowisko usuniete, zdobywanie Zlomu na Maszynie dojdzie pozniej.
 @export var cost_scrap: int = 0
 @export var cost_crystal_any: int = 0
-## Pulapka: co ile sekund dziala (0 = stale, AURAS). Dawna Maszyna: czas pracy nad ofiara. ROBOCZE.
+## Co ile sekund dziala (0 = stale, AURAS). ROBOCZE.
 @export var work_time_s: float = 5.0
-## Pulapka: rola (ROLES) i efekt (EFFECTS; "" = dawna Maszyna na ofiary).
+## Rola (ROLES) i efekt (EFFECTS).
 @export var role: StringName = &""
 @export var effect: StringName = &""
 ## Obrazenia jednego dzialania (DAMAGE_EFFECTS). ROBOCZE.
@@ -71,38 +66,33 @@ const RULES: Array[StringName] = [&"wheel_streak", &"cage_slow", &"coil_fixed", 
 @export var souls: int = 0
 ## Gniazda krysztalu (autor 24.12.2026: tier I i II – 1, tier III – 2; plus stat crystal_slots_add). ROBOCZE.
 @export_range(1, 3) var crystal_slots: int = 0
-## Tagi M10: series (tier I – brak).
-@export var tags: Array[StringName] = []
-## Seria (M5): ile ofiar naraz (2–3); start cyklu, gdy komplet albo po machines.series_wait_s od pierwszej.
-@export_range(1, 3) var series_size: int = 1
-## Z09 (D218): stala premia do sumy premii lupu (Krew i Dusze; mechaniki/02 §2.3). ROBOCZE.
-@export_range(0.0, 1.0) var loot_bonus_pct: float = 0.0
-## Proba: bazowa szansa przezycia w punktach procentowych (0–100). ROBOCZE: tier I 50 (balans.md §7).
-@export_range(0, 100) var trial_base_survive: int = 0
-## Mnoznik lupu Maszyny (Zelazna Panna 1.6 – M5). Tier I: 1.0.
-@export var loot_mult: float = 1.0
-## Regula szczegolna (M5: wheel_streak, cage_slow, coil_fixed, jar_backfire). Tier I: pusta.
-@export var special_rule: StringName = &""
 ## id grafiki/animacji w data/assets.json (Grafik/Animator).
 @export var art_id: StringName = &""
 @export var icon_id: StringName = &""
 @export var note: String = ""
+
+## Namiastka dla scripts/ui (galezie dawnych Maszyn w MachineSheet i MachinesScreen) – stale, nie z danych; do
+## usuniecia, gdy UI przestanie je czytac.
+var rule_key: String = ""
+var series_size: int = 1
+var loot_bonus_pct: float = 0.0
+var trial_base_survive: int = 0
+var loot_mult: float = 1.0
+var special_rule: StringName = &""
 
 
 func is_trap() -> bool:
 	return effect != &""
 
 
-func has_tag(tag: StringName) -> bool:
-	return tags.has(tag)
-
-
 ## Wpisy z prefiksem "UWAGA:" to ostrzezenia (DB.validate).
 func _validate() -> PackedStringArray:
 	var out := PackedStringArray()
+	if resource_path.begins_with(ARCHIVE_DIR):
+		return out
 	if id == &"":
 		out.append("brak id")
-	if not (FAMILIES if is_trap() else LEGACY_FAMILIES).has(family):
+	if not FAMILIES.has(family):
 		out.append("nieznana rodzina '%s'" % family)
 	if not SLOT_SIZES.has(slot_size):
 		out.append("slot_size %d spoza {1, 2, 4} (M4)" % slot_size)
@@ -110,27 +100,9 @@ func _validate() -> PackedStringArray:
 		out.append("brak gniazda krysztalu – kazda Maszyna ma co najmniej jedno (autor 23.12.2026)")
 	if tier == 1 and cost_scrap > 0:
 		out.append("tier I nie kosztuje Zlomu (D14)")
-	for t in tags:
-		if not TAGS.has(t):
-			out.append("nieznany tag '%s' (M10: series)" % t)
-	if has_tag(&"series") and slot_size < 2:
-		out.append("tag series wymaga slot_size >= 2 (mechaniki/03 §5)")
-	if has_tag(&"series") != (series_size > 1):
-		out.append("tag series wymaga series_size >= 2 (i odwrotnie)")
-	if series_size > slot_size:
-		out.append("series_size %d > slot_size %d" % [series_size, slot_size])
-	if special_rule != &"" and not RULES.has(special_rule):
-		out.append("nieznana regula '%s' (%s)" % [special_rule, RULES])
-	if special_rule != &"" and rule_key == "":
-		out.append("UWAGA: regula bez rule_key")
 	if tier >= 2 and cost_blood + cost_souls <= 0:
 		out.append("tier II+ kosztuje walute (M5 §6)")
-	if family == &"trial" and trial_base_survive <= 0:
-		out.append("Proba bez trial_base_survive")
-	if is_trap():
-		out.append_array(_validate_trap())
-	elif work_time_s <= 0.0:
-		out.append("work_time_s musi byc > 0")
+	out.append_array(_validate_trap())
 	if name_key == "":
 		out.append("brak name_key")
 	return out

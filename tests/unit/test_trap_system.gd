@@ -375,7 +375,6 @@ func test_broken_and_stalled_traps_do_nothing() -> void:
 func test_traps_never_take_victims() -> void:
 	_build(["horn_crusher"])
 	_creature()
-	assert_true(Run.machines.idle_machines().is_empty())
 	assert_true(Flow.action(&"place_victim").is_empty())
 
 

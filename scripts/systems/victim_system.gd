@@ -1,7 +1,7 @@
 # Ofiary (M2): losowanie Ciezaru i wygladu (Rng strumien "victims"), wycena z postepem zycia (K4). Ciezar jest
 # wewnetrzny (wycena Krew/Dusze, wyglad, Tlum, karty) – UI pokazuje tylko wycene.
 # Wycena = round_currency(def × 1.25^floor(life_time_s / 300) × valuation_mult × [valuation_mult_masked dla mask/sack]).
-# Plakietka pokazuje dokladnie to, co wyplaci Maszyna przed premiami (Passa, Kat…) – F9.
+# Za stwora nikt nie placi (placi PhaseSystem za fale): wycena zostaje w danych i snapshocie.
 # Wycena × value_mult Tlumu (warstwa, O2). Instancja: Run.victims.
 class_name VictimSystem
 extends RefCounted
@@ -22,8 +22,6 @@ class VictimInst:
 	var blood: int = 0
 	var souls: int = 0
 	var only: StringName = &""
-	## Mnoznik czasu pracy dawnej Maszyny.
-	var work_time_mult: float = 1.0
 	var arrived_tick: int = 0
 	var source: StringName = &"chute"
 	## M8: przyzwana karta (Wezwij Ciezkiego) – plakietka alarm; value_mult – wycena ×1.5 (Ciezki).
@@ -57,7 +55,7 @@ class VictimInst:
 		var j := {
 			"id": id, "weight": String(weight_id), "look": String(look),
 			"blood": blood, "souls": souls, "only": String(only), "source": String(source),
-			"work_time_mult": work_time_mult, "summoned": summoned, "value_mult": value_mult,
+			"summoned": summoned, "value_mult": value_mult,
 		}
 		if boss != &"":
 			j["boss"] = String(boss)

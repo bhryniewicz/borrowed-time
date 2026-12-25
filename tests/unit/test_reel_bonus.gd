@@ -5,6 +5,7 @@ var _events: Array = []
 
 
 func before_each() -> void:
+	DB.balance.override("phase.reels_sand_mult", 1.0)
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true
@@ -137,6 +138,7 @@ func test_bonus_spin_is_free_and_returns_to_normal() -> void:
 func test_one_throw_pays_exactly_one_prize() -> void:
 	for id: String in ["big_blood", "big_souls", "big_sand", "jackpot"]:
 		DB.reset_overrides()
+		DB.balance.override("phase.reels_sand_mult", 1.0)
 		_only(id)
 		var before := {"blood": Run.blood, "souls": Run.souls, "sand": Run.sand_ticks}
 		var r := Run.reels.spin_bonus()

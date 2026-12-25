@@ -1,33 +1,25 @@
-# Pomocnik (data/helpers/*.tres) – Kat (executioner) i Spowiednik (confessor): P5–P7, D16, D91.
-# Liczby to sciezki balance.json (tekst) – --override dziala na balance.helpers.* (np. A/B trial_points 10 vs 15).
+# Pomocnik (data/helpers/*.tres) – Kat (executioner) i Spowiednik (confessor).
+# Liczby to sciezki balance.json (tekst) – --override dziala na balance.helpers.*.
 # Stan w zyciu: HelperSystem (Run.helpers). Specyfikacja: docs/mechaniki/07_pomocnicy.md, kamien M6 §5–6.
 class_name HelperDef
 extends Resource
 
-const FAMILIES: Array[StringName] = MachineDef.FAMILIES + MachineDef.LEGACY_FAMILIES
+const FAMILIES: Array[StringName] = MachineDef.FAMILIES
 const UPKEEP_CURRENCIES: Array[StringName] = [&"blood", &"sand", &"souls"]
-const SIGNS: Array[int] = [-1, 1]
 
 @export var id: StringName = &""
 @export var name_key: String = ""
 @export var desc_key: String = ""
-## Liczby w opisie (TextFmt, Q-125): {nazwa: [zrodlo, format]}, np. {"pts": ["@trial_points", "int"]};
+## Liczby w opisie (TextFmt, Q-125): {nazwa: [zrodlo, format]};
 ## {} = opis bez liczb.
 @export var desc_args: Dictionary = {}
 ## Rodziny Maszyn, przy ktorych moze stac (przy pulapce daje tylko tempo: stat helper_machine_speed_mult).
 @export var families: Array[StringName] = []
-## Punkty przezycia w Probie: znak × balance[trial_points] (D16: Spowiednik +, Kat −).
-@export var trial_points: String = "helpers.trial_points"
-@export var trial_points_sign: int = 1
-## Mnoznik Krwi w swojej Maszynie (1.15 = +15% do sumy premii); "" = brak premii.
-@export var loot_mult_blood: String = ""
 ## Utrzymanie: waluta (blood – Krew int, sand – sekundy piasku, souls – Dusze int: Q-325), ilosc i okres (sciezki
 ## balance.json).
 @export var upkeep_currency: StringName = &"blood"
 @export var upkeep_amount: String = ""
 @export var upkeep_every_s: String = "helpers.upkeep_every_s"
-## Czas przyprowadzenia ofiary (s) przed helper_speed_mult (D205, D224: helpers.fetch_s 0 – od razu).
-@export var fetch_s: String = "helpers.fetch_s"
 ## Grafika (data/assets.json – Grafik): ikona 32 px i sprite/SpriteFrames na posadzce.
 @export var icon_id: StringName = &""
 @export var art_id: StringName = &""
@@ -39,10 +31,6 @@ func num(field: StringName, default: float = 0.0) -> float:
 	if path == "":
 		return default
 	return DB.balance.resolve_num(path, default)
-
-
-func trial_pts() -> float:
-	return trial_points_sign * num(&"trial_points")
 
 
 func fits_family(family: StringName) -> bool:
@@ -60,12 +48,9 @@ func _validate() -> PackedStringArray:
 	for f in families:
 		if not FAMILIES.has(f):
 			out.append("nieznana rodzina '%s'" % f)
-	if not SIGNS.has(trial_points_sign):
-		out.append("trial_points_sign musi byc -1 albo 1")
 	if not UPKEEP_CURRENCIES.has(upkeep_currency):
 		out.append("nieznana waluta utrzymania '%s'" % upkeep_currency)
-	for field: StringName in [&"trial_points", &"loot_mult_blood", &"upkeep_amount",
-			&"upkeep_every_s", &"fetch_s"]:
+	for field: StringName in [&"upkeep_amount", &"upkeep_every_s"]:
 		var path := str(get(field))
 		if path != "" and DB.balance != null and not DB.balance.has_value(path):
 			out.append("%s: brak sciezki '%s' w balance.json" % [field, path])

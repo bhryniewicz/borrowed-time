@@ -113,6 +113,7 @@ func test_every_prize_has_its_own_show() -> void:
 
 ## Autor 24.12.2026: pod pokazem tylko ikona i liczba (bez waluty i opisu), przy schemacie nazwa Maszyny.
 func test_caption_is_short() -> void:
+	DB.balance.override("phase.reels_sand_mult", 1.0)  # pelne sekundy
 	Meta.scars = 100000
 	var lang := TranslationServer.get_locale()
 	for loc: String in ["pl", "en"]:
@@ -129,6 +130,7 @@ func test_caption_is_short() -> void:
 				assert_eq(what, "+" + Hourglass.format_seconds(int(p["amount"])))
 			_run()
 	TranslationServer.set_locale(lang)
+	DB.reset_overrides()
 
 
 func test_fallback_plays_the_resource_it_pays() -> void:

@@ -13,7 +13,6 @@
 #   --poor – bez dosypanych zasobów; --blood=n, --souls=n – ile dosypać; --locale=pl|en; --motion=reduced;
 #   --film – prawdziwą myszą: Piwnica → zębatka → trzy kategorie → najechania → odmowa → stempel → Piwnica z Maszyną
 #     (sama kończy nagranie; czas kroków wypisuje jako `FILM <s> <opis>`).
-#   --phase – życie z pętlą piętra;
 #   --short – film bez kategorii i bez druku z kłódką: najechanie, odmowa, stempel;
 #   --hold=<s> – film: po wejściu w zakładkę sonda stoi jeszcze <s> sekund (odsłuch tła zakładki).
 extends Node
@@ -21,9 +20,11 @@ extends Node
 const MAIN := preload("res://scenes/main/main.tscn")
 const START := Vector2(1080, 880)
 const MOVE_S := 0.55
-const FILM_HAVE := ["iron_maiden", "great_wheel", "clock_collar", "needle_chair"]
-const FILM_BUY := &"iron_maiden"
-const FILM_POOR := &"great_wheel"
+const FILM_HAVE := ["exorcism_bell", "sacred_light"]
+const FILM_BUY := &"fear_condenser"  # rodzina ostatniej kategorii filmu
+const FILM_POOR := &"sacred_light"
+const FILM_LOCKED := &"penance_clock"
+const FILM_FAMS: Array[StringName] = [&"mech", &"ecto", &"tesla"]
 
 var _o: Dictionary = {}
 var _at := START
@@ -55,7 +56,7 @@ func _list(key: String) -> PackedStringArray:
 
 
 func _build() -> void:
-	GameAPI.start_life({"seed": 3, "overrides": {"phase.enabled": true} if _o.has("phase") else {}})
+	GameAPI.start_life({"seed": 3})
 	AudioHub.hold_music(false)  # życie startuje w trakcie intra menu, które wstrzymało muzykę i już jej nie zwolni
 	var film := _o.has("film")
 	if not _o.has("poor"):
@@ -119,15 +120,18 @@ func _film() -> void:
 	await _click()
 	await _wait(1.2 + float(_o.get("hold", "0")))
 	var short := _o.has("short")
-	for f: StringName in ([] if short else [&"trial", &"penance", &"verdict"]):
+	for f: StringName in ([] if short else FILM_FAMS):
 		_log("kategoria %s" % f)
 		await _go(_center(_screen().family_tab(f)))
 		await _wait(0.2)
 		await _click()
 		await _wait(1.2)
-	if not short:
+	if short:
+		_screen().pick(FILM_FAMS[-1])
+		await _wait(0.8)
+	else:
 		_log("najechanie na bez schematu, klik – klodka")
-		await _go(_screen().machine_rect(&"acid_vat").get_center() + Vector2(0, -40))
+		await _go(_screen().machine_rect(FILM_LOCKED).get_center() + Vector2(0, -40))
 		await _wait(0.6)
 		await _click()
 		await _wait(0.7)

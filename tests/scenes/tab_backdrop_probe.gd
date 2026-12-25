@@ -28,6 +28,6 @@ func _ready() -> void:
 
 func _props(bd: TabBackdrop) -> void:
 	var fy := maxf(bd.floor_y() + 220.0, 760.0)
-	bd.add_prop(&"machine_hd_iron_maiden", Vector2(bd.size.x * 0.3, fy), {"height": 300.0})
-	bd.add_prop(&"machine_hd_needle_chair", Vector2(bd.size.x * 0.6, fy + 80.0), {"height": 260.0})
+	bd.add_prop(&"machine_hd_horn_crusher", Vector2(bd.size.x * 0.3, fy), {"height": 300.0})
+	bd.add_prop(&"machine_hd_sacred_light", Vector2(bd.size.x * 0.6, fy + 80.0), {"height": 260.0})
 	bd.add_prop(&"icon_lock_closed", Vector2(bd.size.x * 0.82, fy), {"height": 150.0})

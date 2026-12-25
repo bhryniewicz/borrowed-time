@@ -39,13 +39,13 @@ func test_reward_blocks_and_pauses() -> void:
 
 
 func test_pick_applies_perk_then_offer() -> void:
-	Flow.start({"phase.reward.pool": ["mercy_ledger"]})
+	Flow.start({"phase.reward.pool": ["careful_hands"]})
 	assert_true(Flow.until(PhaseSystem.REWARD))
-	assert_eq(Run.phase.reward.choices, [&"mercy_ledger"] as Array[StringName], "mniejsza pula = mniej kart")
-	var before := Run.effects.stat(&"souls_mult_penance")
+	assert_eq(Run.phase.reward.choices, [&"careful_hands"] as Array[StringName], "mniejsza pula = mniej kart")
+	var before := Run.effects.stat(&"salvage_scrap")
 	assert_true(Flow.take_reward())
-	assert_gt(Run.effects.stat(&"souls_mult_penance"), before)
-	assert_eq(Run.perks, [&"mercy_ledger"] as Array[StringName])
+	assert_gt(Run.effects.stat(&"salvage_scrap"), before)
+	assert_eq(Run.perks, [&"careful_hands"] as Array[StringName])
 	assert_eq(Run.phase.phase, PhaseSystem.OFFER)
 	assert_eq(_names(), ["boss_killed", "reward_offered", "reward_picked", "descend_offered"])
 	assert_true(Hourglass.is_paused_by(Hourglass.PAUSE_PHASE_OFFER))

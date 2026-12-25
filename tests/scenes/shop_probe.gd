@@ -91,7 +91,7 @@ func _run() -> void:
 			await _wait(1.0)
 			_shop.press(ShopScreen.RESET_KEY)
 		if _target_pick:
-			for m: StringName in [&"iron_maiden", &"key_chest"]:
+			for m: StringName in [&"salt_pump", &"fear_condenser"]:
 				Run.machines.build(m, true)
 			_shop.refresh()
 			_shop.buy("w:frenzy")

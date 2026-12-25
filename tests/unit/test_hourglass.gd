@@ -1,5 +1,6 @@
 extends GutTest
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const NAMES := [
 	"sand_changed", "sand_rate_changed", "sand_added", "sand_removed", "sand_out", "sand_stopped", "sand_resumed",
@@ -11,7 +12,7 @@ var tps: int
 
 
 func before_each() -> void:
-	DB.balance.override("levels.waves.1.1", 0)  # poziom bez konca: bez Kajdan od fal i bez wygranej
+	Calm.apply()
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
@@ -35,8 +36,8 @@ func _set_sand_s(s: float) -> void:
 		Hourglass.remove_sand(-diff, &"test")
 
 
-func test_start_sand_from_stat() -> void:
-	assert_eq(Hourglass.sand_ticks, 600 * tps, "D238: start 10:00")
+func test_start_sand_from_floor() -> void:
+	assert_eq(Hourglass.sand_ticks, 600 * tps, "czas pietra (phase.floor_time_s)")
 	assert_eq(Run.sand_ticks, Hourglass.sand_ticks)
 	assert_almost_eq(Hourglass.rate(), 1.0, 0.000001)
 
@@ -169,7 +170,7 @@ func test_zero_in_pause_waits_for_unpause() -> void:
 func test_kill_bonus_cap_15_per_min() -> void:
 	var total := 0.0
 	for i in 60:
-		total += Hourglass.kill_bonus()
+		total += Hourglass.add_kill_sand(1.0, Hourglass.SOURCE_KILL)
 		GameAPI.advance(1)
 	assert_almost_eq(total, 15.0, 0.0001)
 	assert_eq(rec.count("kill_bonus_capped"), 45)
@@ -183,7 +184,7 @@ func test_kill_bonus_cap_stat_mult_and_max() -> void:
 	assert_almost_eq(Hourglass.kill_cap_s(), 7.5, 0.0001)
 	var total := 0.0
 	for i in 20:
-		total += Hourglass.kill_bonus()
+		total += Hourglass.add_kill_sand(1.0, Hourglass.SOURCE_KILL)
 	assert_almost_eq(total, 7.5, 0.0001, "7 × 1 s + reszta 0,5 s, potem limit")
 	Run.effects.remove_source(&"shackle:dry_veins")
 	Run.effects.add_mod(&"kill_bonus_cap_s_per_min", &"add", 100.0, &"node:test")
@@ -198,12 +199,12 @@ func test_kill_bonus_cap_stat_mult_and_max() -> void:
 
 func test_kill_bonus_window_slides() -> void:
 	for i in 15:
-		Hourglass.kill_bonus()
-	assert_eq(Hourglass.kill_bonus(), 0.0)
+		Hourglass.add_kill_sand(1.0, Hourglass.SOURCE_KILL)
+	assert_eq(Hourglass.add_kill_sand(1.0, Hourglass.SOURCE_KILL), 0.0)
 	GameAPI.advance(60 * tps - 1)
-	assert_eq(Hourglass.kill_bonus(), 0.0, "59.95 s – okno jeszcze pelne")
+	assert_eq(Hourglass.add_kill_sand(1.0, Hourglass.SOURCE_KILL), 0.0, "59.95 s – okno jeszcze pelne")
 	GameAPI.advance(1)
-	assert_almost_eq(Hourglass.kill_bonus(), 1.0, 0.0001, "po 60 s okno sie zwalnia")
+	assert_almost_eq(Hourglass.add_kill_sand(1.0, Hourglass.SOURCE_KILL), 1.0, 0.0001, "po 60 s okno sie zwalnia")
 
 
 # P-050 A (F9): reszta limitu C3 i podglad bez skutkow; okno wygasa bez wolania add_kill_sand.
@@ -222,10 +223,10 @@ func test_kill_cap_left_and_preview() -> void:
 
 func test_kill_bonus_window_ignores_pause() -> void:
 	for i in 15:
-		Hourglass.kill_bonus()
+		Hourglass.add_kill_sand(1.0, Hourglass.SOURCE_KILL)
 	Hourglass.push_pause(&"debug")
 	GameAPI.advance(120 * tps)
-	assert_eq(Hourglass.kill_bonus(), 0.0, "okno liczy czas zycia bez pauz")
+	assert_eq(Hourglass.add_kill_sand(1.0, Hourglass.SOURCE_KILL), 0.0, "okno liczy czas zycia bez pauz")
 	Hourglass.pop_pause(&"debug")
 
 
@@ -243,13 +244,13 @@ func test_curse_floor_5s() -> void:
 
 
 func test_add_sand_logged_with_source() -> void:
-	Hourglass.add_sand(DB.balance.s_to_ticks(20.0), &"test_source")
+	Hourglass.add_sand(DB.balance.s_to_ticks(20.0), &"test:source")
 	var p: Dictionary = rec.of("sand_added")[0]
-	assert_eq(p["source"], "test_source")
+	assert_eq(p["source"], "test:source")
 	assert_almost_eq(float(p["amount_s"]), 20.0, 0.0001)
 	assert_eq(int(p["ticks"]), 20 * tps)
 	assert_almost_eq(float(p["sand_s"]), Run.effects.stat(&"start_sand") + 20.0, 0.0001)
-	assert_eq(rec.of("sand_changed").back()["reason"], "test_source")
+	assert_eq(rec.of("sand_changed").back()["reason"], "test:source")
 
 
 func test_format_mmss() -> void:
@@ -263,19 +264,10 @@ func test_format_mmss() -> void:
 	assert_eq(Hourglass.format_seconds(600), "10:00")
 
 
-func test_start_sand_clamped_to_stat_min() -> void:
-	GameAPI.start_life({"seed": 1, "overrides": {"hourglass.start_sand": 20}})
-	assert_eq(Hourglass.sand_ticks, 60 * tps, "start_sand min 60 (stats.json)")
-
-
-func test_override_start_sand() -> void:
-	GameAPI.start_life({"seed": 1, "overrides": {"hourglass.start_sand": 120}})
-	assert_eq(Hourglass.sand_ticks, 120 * tps)
-
-
 func test_start_below_threshold_starts_alarm() -> void:
 	rec.clear()
-	GameAPI.start_life({"seed": 1, "overrides": {"hourglass.alarm_threshold_s": 90, "hourglass.start_sand": 60}})
+	GameAPI.start_life({"seed": 1, "overrides": {"hourglass.alarm_threshold_s": 90,
+		"phase.floor_time_s.min": 60, "phase.floor_time_s.max": 60}})
 	assert_true(Hourglass.alarm)
 	assert_eq(rec.count("alarm_started"), 1)
 

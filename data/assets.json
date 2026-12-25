@@ -343,7 +343,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_symbols_pixel.py --male (23.12.2026, śruba i kolec z licznika części cur-slots.png)",
+      "source": "art/v3/three/roj_25_12/scrap_valve (25.12.2026, odmiana a2: czerwone koło zaworu z ukosa, three.js)",
       "display_scale": 0.25,
       "filter": "linear",
       "small": "icon_scrap_s",
@@ -352,6 +352,48 @@
         14
       ],
       "_old_scale": 2
+    },
+    {
+      "id": "icon_scrap_none",
+      "file": "assets/sprites/v3/cellar/icon_scrap_none.png",
+      "size": [
+        144,
+        112
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/scrap_valve (25.12.2026, odmiana a2)",
+      "note": "Złom: stan „brak” (przekreślony); jeszcze niepodpięty"
+    },
+    {
+      "id": "icon_scrap_none_s",
+      "file": "assets/sprites/v3/cellar/icon_scrap_none_s.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/scrap_valve (25.12.2026, odmiana a2)",
+      "note": "Złom: stan „brak”, mały kadr; jeszcze niepodpięty"
+    },
+    {
+      "id": "reel_sym_scrap",
+      "file": "assets/ui/reels/sym_scrap.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/scrap_valve (25.12.2026, odmiana a2)",
+      "note": "symbol Zaworów (dawniej Złom) na bębny automatu: koło NA WPROST (odmiana a1), bo symbole bębnów są frontalne; w pasku walut koło z ukosa (a2); logika bębnów jeszcze go nie losuje"
     },
     {
       "id": "icon_scrap_s",
@@ -364,7 +406,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_symbols_pixel.py --male (23.12.2026, śruba i kolec z licznika części, 12×12 komórek)",
+      "source": "art/v3/three/roj_25_12/scrap_valve (25.12.2026, odmiana a2, 12×12 komórek)",
       "note": "mały kadr (< 40 px): dymek łupu, ceny; wybiera UiAssets po polu small wpisu icon_scrap"
     },
     {
@@ -33469,7 +33511,7 @@
     },
     {
       "id": "machine_horn_crusher",
-      "file": "assets/sprites/v3/roj/trap_horn_crusher.png",
+      "file": "assets/sprites/v3/roj/trap_v3_horn_crusher.png",
       "size": [
         240,
         240
@@ -33490,7 +33532,7 @@
       "fps": 10.0,
       "hit_frame": 5,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_horn_crusher",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_horn_crusher",
       "note": "pułapka, rodzina mech"
     },
     {
@@ -33514,7 +33556,7 @@
     },
     {
       "id": "machine_hd_horn_crusher",
-      "file": "assets/sprites/v3/roj/trap_horn_crusher.png",
+      "file": "assets/sprites/v3/roj/trap_v3_horn_crusher.png",
       "size": [
         240,
         240
@@ -33525,7 +33567,7 @@
       "filter": "nearest",
       "display_scale": 1.0,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_horn_crusher",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_horn_crusher",
       "note": "pułapka, rodzina mech; duży kadr"
     },
     {
@@ -33546,7 +33588,7 @@
     },
     {
       "id": "machine_salt_pump",
-      "file": "assets/sprites/v3/roj/trap_salt_pump.png",
+      "file": "assets/sprites/v3/roj/trap_v3_salt_pump.png",
       "size": [
         240,
         240
@@ -33567,7 +33609,7 @@
       "fps": 10.0,
       "hit_frame": 4,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_salt_pump",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_salt_pump",
       "note": "pułapka, rodzina mech",
       "muzzle": [
         54,
@@ -33595,7 +33637,7 @@
     },
     {
       "id": "machine_hd_salt_pump",
-      "file": "assets/sprites/v3/roj/trap_salt_pump.png",
+      "file": "assets/sprites/v3/roj/trap_v3_salt_pump.png",
       "size": [
         240,
         240
@@ -33606,7 +33648,7 @@
       "filter": "nearest",
       "display_scale": 1.0,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_salt_pump",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_salt_pump",
       "note": "pułapka, rodzina mech; duży kadr"
     },
     {
@@ -33627,7 +33669,7 @@
     },
     {
       "id": "machine_exorcism_bell",
-      "file": "assets/sprites/v3/roj/trap_exorcism_bell.png",
+      "file": "assets/sprites/v3/roj/trap_v3_exorcism_bell.png",
       "size": [
         240,
         240
@@ -33648,7 +33690,7 @@
       "fps": 10.0,
       "hit_frame": 2,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_exorcism_bell",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_exorcism_bell",
       "note": "pułapka, rodzina mech",
       "muzzle": [
         120,
@@ -33676,7 +33718,7 @@
     },
     {
       "id": "machine_hd_exorcism_bell",
-      "file": "assets/sprites/v3/roj/trap_exorcism_bell.png",
+      "file": "assets/sprites/v3/roj/trap_v3_exorcism_bell.png",
       "size": [
         240,
         240
@@ -33687,7 +33729,7 @@
       "filter": "nearest",
       "display_scale": 1.0,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_exorcism_bell",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_exorcism_bell",
       "note": "pułapka, rodzina mech; duży kadr"
     },
     {
@@ -33708,7 +33750,7 @@
     },
     {
       "id": "machine_relic_mill",
-      "file": "assets/sprites/v3/roj/trap_relic_mill.png",
+      "file": "assets/sprites/v3/roj/trap_v3_relic_mill.png",
       "size": [
         240,
         240
@@ -33729,7 +33771,7 @@
       "fps": 10.0,
       "hit_frame": 5,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_relic_mill",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_relic_mill",
       "note": "pułapka, rodzina mech"
     },
     {
@@ -33753,7 +33795,7 @@
     },
     {
       "id": "machine_hd_relic_mill",
-      "file": "assets/sprites/v3/roj/trap_relic_mill.png",
+      "file": "assets/sprites/v3/roj/trap_v3_relic_mill.png",
       "size": [
         240,
         240
@@ -33764,7 +33806,7 @@
       "filter": "nearest",
       "display_scale": 1.0,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_relic_mill",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_relic_mill",
       "note": "pułapka, rodzina mech; duży kadr"
     },
     {
@@ -33785,7 +33827,7 @@
     },
     {
       "id": "machine_fear_condenser",
-      "file": "assets/sprites/v3/roj/trap_fear_condenser.png",
+      "file": "assets/sprites/v3/roj/trap_v3_fear_condenser.png",
       "size": [
         240,
         240
@@ -33806,7 +33848,7 @@
       "fps": 10.0,
       "hit_frame": 5,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_fear_condenser",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_fear_condenser",
       "note": "pułapka, rodzina tesla",
       "muzzle": [
         120,
@@ -33834,7 +33876,7 @@
     },
     {
       "id": "machine_hd_fear_condenser",
-      "file": "assets/sprites/v3/roj/trap_fear_condenser.png",
+      "file": "assets/sprites/v3/roj/trap_v3_fear_condenser.png",
       "size": [
         240,
         240
@@ -33845,7 +33887,7 @@
       "filter": "nearest",
       "display_scale": 1.0,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_fear_condenser",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_fear_condenser",
       "note": "pułapka, rodzina tesla; duży kadr"
     },
     {
@@ -33866,7 +33908,7 @@
     },
     {
       "id": "machine_sacred_light",
-      "file": "assets/sprites/v3/roj/trap_sacred_light.png",
+      "file": "assets/sprites/v3/roj/trap_v3_sacred_light.png",
       "size": [
         240,
         240
@@ -33887,7 +33929,7 @@
       "fps": 10.0,
       "hit_frame": 5,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_sacred_light",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sacred_light",
       "note": "pułapka, rodzina tesla",
       "muzzle": [
         156,
@@ -33916,7 +33958,7 @@
     },
     {
       "id": "machine_hd_sacred_light",
-      "file": "assets/sprites/v3/roj/trap_sacred_light.png",
+      "file": "assets/sprites/v3/roj/trap_v3_sacred_light.png",
       "size": [
         240,
         240
@@ -33927,7 +33969,7 @@
       "filter": "nearest",
       "display_scale": 1.0,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_sacred_light",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sacred_light",
       "note": "pułapka, rodzina tesla; duży kadr"
     },
     {
@@ -33948,7 +33990,7 @@
     },
     {
       "id": "machine_sigil_projector",
-      "file": "assets/sprites/v3/roj/trap_sigil_projector.png",
+      "file": "assets/sprites/v3/roj/trap_v3_sigil_projector.png",
       "size": [
         240,
         240
@@ -33969,7 +34011,7 @@
       "fps": 10.0,
       "hit_frame": 4,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_sigil_projector",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sigil_projector",
       "note": "pułapka, rodzina tesla"
     },
     {
@@ -33993,7 +34035,7 @@
     },
     {
       "id": "machine_hd_sigil_projector",
-      "file": "assets/sprites/v3/roj/trap_sigil_projector.png",
+      "file": "assets/sprites/v3/roj/trap_v3_sigil_projector.png",
       "size": [
         240,
         240
@@ -34004,7 +34046,7 @@
       "filter": "nearest",
       "display_scale": 1.0,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_sigil_projector",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sigil_projector",
       "note": "pułapka, rodzina tesla; duży kadr"
     },
     {
@@ -34025,7 +34067,7 @@
     },
     {
       "id": "machine_penance_clock",
-      "file": "assets/sprites/v3/roj_gra/trap_penance_clock.png",
+      "file": "assets/sprites/v3/roj/trap_v3_penance_clock.png",
       "size": [
         240,
         240
@@ -34046,7 +34088,7 @@
       "fps": 10.0,
       "hit_frame": 6,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_penance_clock",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_penance_clock",
       "note": "pułapka, rodzina tesla"
     },
     {
@@ -34070,7 +34112,7 @@
     },
     {
       "id": "machine_hd_penance_clock",
-      "file": "assets/sprites/v3/roj_gra/trap_penance_clock.png",
+      "file": "assets/sprites/v3/roj/trap_v3_penance_clock.png",
       "size": [
         240,
         240
@@ -34081,7 +34123,7 @@
       "filter": "nearest",
       "display_scale": 1.0,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_penance_clock",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_penance_clock",
       "note": "pułapka, rodzina tesla; duży kadr"
     },
     {
@@ -34102,7 +34144,7 @@
     },
     {
       "id": "machine_resonance_cage",
-      "file": "assets/sprites/v3/roj/trap_resonance_cage.png",
+      "file": "assets/sprites/v3/roj/trap_v3_resonance_cage.png",
       "size": [
         240,
         240
@@ -34123,7 +34165,7 @@
       "fps": 10.0,
       "hit_frame": 4,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_resonance_cage",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_resonance_cage",
       "note": "pułapka, rodzina ecto"
     },
     {
@@ -34147,7 +34189,7 @@
     },
     {
       "id": "machine_hd_resonance_cage",
-      "file": "assets/sprites/v3/roj/trap_resonance_cage.png",
+      "file": "assets/sprites/v3/roj/trap_v3_resonance_cage.png",
       "size": [
         240,
         240
@@ -34158,7 +34200,7 @@
       "filter": "nearest",
       "display_scale": 1.0,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_resonance_cage",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_resonance_cage",
       "note": "pułapka, rodzina ecto; duży kadr"
     },
     {
@@ -34179,7 +34221,7 @@
     },
     {
       "id": "machine_mist_compressor",
-      "file": "assets/sprites/v3/roj/trap_mist_compressor.png",
+      "file": "assets/sprites/v3/roj/trap_v3_mist_compressor.png",
       "size": [
         240,
         240
@@ -34200,7 +34242,7 @@
       "fps": 10.0,
       "hit_frame": 5,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_mist_compressor",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_mist_compressor",
       "note": "pułapka, rodzina ecto"
     },
     {
@@ -34224,7 +34266,7 @@
     },
     {
       "id": "machine_hd_mist_compressor",
-      "file": "assets/sprites/v3/roj/trap_mist_compressor.png",
+      "file": "assets/sprites/v3/roj/trap_v3_mist_compressor.png",
       "size": [
         240,
         240
@@ -34235,7 +34277,7 @@
       "filter": "nearest",
       "display_scale": 1.0,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_mist_compressor",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_mist_compressor",
       "note": "pułapka, rodzina ecto; duży kadr"
     },
     {
@@ -34256,7 +34298,7 @@
     },
     {
       "id": "machine_soul_separator",
-      "file": "assets/sprites/v3/roj/trap_soul_separator.png",
+      "file": "assets/sprites/v3/roj/trap_v3_soul_separator.png",
       "size": [
         240,
         240
@@ -34277,7 +34319,7 @@
       "fps": 10.0,
       "hit_frame": 4,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_soul_separator",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_soul_separator",
       "note": "pułapka, rodzina ecto"
     },
     {
@@ -34301,7 +34343,7 @@
     },
     {
       "id": "machine_hd_soul_separator",
-      "file": "assets/sprites/v3/roj/trap_soul_separator.png",
+      "file": "assets/sprites/v3/roj/trap_v3_soul_separator.png",
       "size": [
         240,
         240
@@ -34312,7 +34354,7 @@
       "filter": "nearest",
       "display_scale": 1.0,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_soul_separator",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_soul_separator",
       "note": "pułapka, rodzina ecto; duży kadr"
     },
     {
@@ -34333,7 +34375,7 @@
     },
     {
       "id": "machine_ecto_still",
-      "file": "assets/sprites/v3/roj/trap_ecto_still.png",
+      "file": "assets/sprites/v3/roj/trap_v3_ecto_still.png",
       "size": [
         240,
         240
@@ -34354,7 +34396,7 @@
       "fps": 10.0,
       "hit_frame": 6,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_ecto_still",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_ecto_still",
       "note": "pułapka, rodzina ecto"
     },
     {
@@ -34378,7 +34420,7 @@
     },
     {
       "id": "machine_hd_ecto_still",
-      "file": "assets/sprites/v3/roj/trap_ecto_still.png",
+      "file": "assets/sprites/v3/roj/trap_v3_ecto_still.png",
       "size": [
         240,
         240
@@ -34389,7 +34431,7 @@
       "filter": "nearest",
       "display_scale": 1.0,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_ecto_still",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_ecto_still",
       "note": "pułapka, rodzina ecto; duży kadr"
     },
     {
@@ -34410,7 +34452,7 @@
     },
     {
       "id": "machine_seal_generator",
-      "file": "assets/sprites/v3/roj/trap_seal_generator.png",
+      "file": "assets/sprites/v3/roj/trap_v3_seal_generator.png",
       "size": [
         240,
         240
@@ -34431,7 +34473,7 @@
       "fps": 10.0,
       "hit_frame": 5,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_seal_generator",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_seal_generator",
       "note": "pułapka, rodzina seal"
     },
     {
@@ -34455,7 +34497,7 @@
     },
     {
       "id": "machine_hd_seal_generator",
-      "file": "assets/sprites/v3/roj/trap_seal_generator.png",
+      "file": "assets/sprites/v3/roj/trap_v3_seal_generator.png",
       "size": [
         240,
         240
@@ -34466,7 +34508,7 @@
       "filter": "nearest",
       "display_scale": 1.0,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_seal_generator",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_seal_generator",
       "note": "pułapka, rodzina seal; duży kadr"
     },
     {
@@ -34487,7 +34529,7 @@
     },
     {
       "id": "machine_cleansing_furnace",
-      "file": "assets/sprites/v3/roj/trap_cleansing_furnace.png",
+      "file": "assets/sprites/v3/roj/trap_v3_cleansing_furnace.png",
       "size": [
         240,
         240
@@ -34508,7 +34550,7 @@
       "fps": 10.0,
       "hit_frame": 3,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_cleansing_furnace",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_cleansing_furnace",
       "note": "pułapka, rodzina seal"
     },
     {
@@ -34532,7 +34574,7 @@
     },
     {
       "id": "machine_hd_cleansing_furnace",
-      "file": "assets/sprites/v3/roj/trap_cleansing_furnace.png",
+      "file": "assets/sprites/v3/roj/trap_v3_cleansing_furnace.png",
       "size": [
         240,
         240
@@ -34543,7 +34585,7 @@
       "filter": "nearest",
       "display_scale": 1.0,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_cleansing_furnace",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_cleansing_furnace",
       "note": "pułapka, rodzina seal; duży kadr"
     },
     {
@@ -34741,7 +34783,7 @@
     },
     {
       "id": "machine_horn_crusher_idle",
-      "file": "assets/sprites/v3/roj/anim_trap_horn_crusher_idle.png",
+      "file": "assets/sprites/v3/roj/trap_v3_horn_crusher_idle.png",
       "category": "Animacje",
       "size": [
         240,
@@ -34766,12 +34808,12 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_horn_crusher",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_horn_crusher",
       "note": "taśma idle"
     },
     {
       "id": "machine_horn_crusher_work",
-      "file": "assets/sprites/v3/roj/anim_trap_horn_crusher_work.png",
+      "file": "assets/sprites/v3/roj/trap_v3_horn_crusher_work.png",
       "category": "Animacje",
       "size": [
         240,
@@ -34799,7 +34841,7 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_horn_crusher",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_horn_crusher",
       "note": "taśma work"
     },
     {
@@ -34906,7 +34948,7 @@
     },
     {
       "id": "machine_salt_pump_idle",
-      "file": "assets/sprites/v3/roj/anim_trap_salt_pump_idle.png",
+      "file": "assets/sprites/v3/roj/trap_v3_salt_pump_idle.png",
       "category": "Animacje",
       "size": [
         240,
@@ -34931,12 +34973,12 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_salt_pump",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_salt_pump",
       "note": "taśma idle"
     },
     {
       "id": "machine_salt_pump_work",
-      "file": "assets/sprites/v3/roj/anim_trap_salt_pump_work.png",
+      "file": "assets/sprites/v3/roj/trap_v3_salt_pump_work.png",
       "category": "Animacje",
       "size": [
         240,
@@ -34964,7 +35006,7 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_salt_pump",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_salt_pump",
       "note": "taśma work"
     },
     {
@@ -35071,7 +35113,7 @@
     },
     {
       "id": "machine_exorcism_bell_idle",
-      "file": "assets/sprites/v3/roj/anim_trap_exorcism_bell_idle.png",
+      "file": "assets/sprites/v3/roj/trap_v3_exorcism_bell_idle.png",
       "category": "Animacje",
       "size": [
         240,
@@ -35096,12 +35138,12 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_exorcism_bell",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_exorcism_bell",
       "note": "taśma idle"
     },
     {
       "id": "machine_exorcism_bell_work",
-      "file": "assets/sprites/v3/roj/anim_trap_exorcism_bell_work.png",
+      "file": "assets/sprites/v3/roj/trap_v3_exorcism_bell_work.png",
       "category": "Animacje",
       "size": [
         240,
@@ -35129,7 +35171,7 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_exorcism_bell",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_exorcism_bell",
       "note": "taśma work"
     },
     {
@@ -35236,7 +35278,7 @@
     },
     {
       "id": "machine_relic_mill_idle",
-      "file": "assets/sprites/v3/roj/anim_trap_relic_mill_idle.png",
+      "file": "assets/sprites/v3/roj/trap_v3_relic_mill_idle.png",
       "category": "Animacje",
       "size": [
         240,
@@ -35261,12 +35303,12 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_relic_mill",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_relic_mill",
       "note": "taśma idle"
     },
     {
       "id": "machine_relic_mill_work",
-      "file": "assets/sprites/v3/roj/anim_trap_relic_mill_work.png",
+      "file": "assets/sprites/v3/roj/trap_v3_relic_mill_work.png",
       "category": "Animacje",
       "size": [
         240,
@@ -35294,7 +35336,7 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_relic_mill",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_relic_mill",
       "note": "taśma work"
     },
     {
@@ -35401,7 +35443,7 @@
     },
     {
       "id": "machine_fear_condenser_idle",
-      "file": "assets/sprites/v3/roj/anim_trap_fear_condenser_idle.png",
+      "file": "assets/sprites/v3/roj/trap_v3_fear_condenser_idle.png",
       "category": "Animacje",
       "size": [
         240,
@@ -35426,12 +35468,12 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_fear_condenser",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_fear_condenser",
       "note": "taśma idle"
     },
     {
       "id": "machine_fear_condenser_work",
-      "file": "assets/sprites/v3/roj/anim_trap_fear_condenser_work_volt.png",
+      "file": "assets/sprites/v3/roj/trap_v3_fear_condenser_work.png",
       "category": "Animacje",
       "size": [
         240,
@@ -35459,7 +35501,7 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_fear_condenser",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_fear_condenser",
       "note": "taśma work"
     },
     {
@@ -35566,7 +35608,7 @@
     },
     {
       "id": "machine_sacred_light_idle",
-      "file": "assets/sprites/v3/roj/anim_trap_sacred_light_idle.png",
+      "file": "assets/sprites/v3/roj/trap_v3_sacred_light_idle.png",
       "category": "Animacje",
       "size": [
         240,
@@ -35591,12 +35633,12 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_sacred_light",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sacred_light",
       "note": "taśma idle"
     },
     {
       "id": "machine_sacred_light_work",
-      "file": "assets/sprites/v3/roj/anim_trap_sacred_light_work_volt.png",
+      "file": "assets/sprites/v3/roj/trap_v3_sacred_light_work.png",
       "category": "Animacje",
       "size": [
         240,
@@ -35624,7 +35666,7 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_sacred_light",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sacred_light",
       "note": "taśma work"
     },
     {
@@ -35731,7 +35773,7 @@
     },
     {
       "id": "machine_sigil_projector_idle",
-      "file": "assets/sprites/v3/roj/anim_trap_sigil_projector_idle.png",
+      "file": "assets/sprites/v3/roj/trap_v3_sigil_projector_idle.png",
       "category": "Animacje",
       "size": [
         240,
@@ -35756,12 +35798,12 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_sigil_projector",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sigil_projector",
       "note": "taśma idle"
     },
     {
       "id": "machine_sigil_projector_work",
-      "file": "assets/sprites/v3/roj/anim_trap_sigil_projector_work_volt.png",
+      "file": "assets/sprites/v3/roj/trap_v3_sigil_projector_work.png",
       "category": "Animacje",
       "size": [
         240,
@@ -35789,7 +35831,7 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_sigil_projector",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sigil_projector",
       "note": "taśma work"
     },
     {
@@ -35896,7 +35938,7 @@
     },
     {
       "id": "machine_penance_clock_idle",
-      "file": "assets/sprites/v3/roj/anim_trap_penance_clock_idle.png",
+      "file": "assets/sprites/v3/roj/trap_v3_penance_clock_idle.png",
       "category": "Animacje",
       "size": [
         240,
@@ -35921,12 +35963,12 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_penance_clock",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_penance_clock",
       "note": "taśma idle"
     },
     {
       "id": "machine_penance_clock_work",
-      "file": "assets/sprites/v3/roj/anim_trap_penance_clock_work_volt.png",
+      "file": "assets/sprites/v3/roj/trap_v3_penance_clock_work.png",
       "category": "Animacje",
       "size": [
         240,
@@ -35954,7 +35996,7 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_penance_clock",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_penance_clock",
       "note": "taśma work"
     },
     {
@@ -36061,7 +36103,7 @@
     },
     {
       "id": "machine_resonance_cage_idle",
-      "file": "assets/sprites/v3/roj/anim_trap_resonance_cage_idle.png",
+      "file": "assets/sprites/v3/roj/trap_v3_resonance_cage_idle.png",
       "category": "Animacje",
       "size": [
         240,
@@ -36086,12 +36128,12 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_resonance_cage",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_resonance_cage",
       "note": "taśma idle"
     },
     {
       "id": "machine_resonance_cage_work",
-      "file": "assets/sprites/v3/roj/anim_trap_resonance_cage_work.png",
+      "file": "assets/sprites/v3/roj/trap_v3_resonance_cage_work.png",
       "category": "Animacje",
       "size": [
         240,
@@ -36119,7 +36161,7 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_resonance_cage",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_resonance_cage",
       "note": "taśma work"
     },
     {
@@ -36226,7 +36268,7 @@
     },
     {
       "id": "machine_mist_compressor_idle",
-      "file": "assets/sprites/v3/roj/anim_trap_mist_compressor_idle.png",
+      "file": "assets/sprites/v3/roj/trap_v3_mist_compressor_idle.png",
       "category": "Animacje",
       "size": [
         240,
@@ -36251,12 +36293,12 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_mist_compressor",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_mist_compressor",
       "note": "taśma idle"
     },
     {
       "id": "machine_mist_compressor_work",
-      "file": "assets/sprites/v3/roj/anim_trap_mist_compressor_work.png",
+      "file": "assets/sprites/v3/roj/trap_v3_mist_compressor_work.png",
       "category": "Animacje",
       "size": [
         240,
@@ -36284,7 +36326,7 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_mist_compressor",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_mist_compressor",
       "note": "taśma work"
     },
     {
@@ -36391,7 +36433,7 @@
     },
     {
       "id": "machine_soul_separator_idle",
-      "file": "assets/sprites/v3/roj/anim_trap_soul_separator_idle.png",
+      "file": "assets/sprites/v3/roj/trap_v3_soul_separator_idle.png",
       "category": "Animacje",
       "size": [
         240,
@@ -36416,12 +36458,12 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_soul_separator",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_soul_separator",
       "note": "taśma idle"
     },
     {
       "id": "machine_soul_separator_work",
-      "file": "assets/sprites/v3/roj/anim_trap_soul_separator_work.png",
+      "file": "assets/sprites/v3/roj/trap_v3_soul_separator_work.png",
       "category": "Animacje",
       "size": [
         240,
@@ -36449,7 +36491,7 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_soul_separator",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_soul_separator",
       "note": "taśma work"
     },
     {
@@ -36556,7 +36598,7 @@
     },
     {
       "id": "machine_ecto_still_idle",
-      "file": "assets/sprites/v3/roj/anim_trap_ecto_still_idle.png",
+      "file": "assets/sprites/v3/roj/trap_v3_ecto_still_idle.png",
       "category": "Animacje",
       "size": [
         240,
@@ -36581,12 +36623,12 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_ecto_still",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_ecto_still",
       "note": "taśma idle"
     },
     {
       "id": "machine_ecto_still_work",
-      "file": "assets/sprites/v3/roj/anim_trap_ecto_still_work.png",
+      "file": "assets/sprites/v3/roj/trap_v3_ecto_still_work.png",
       "category": "Animacje",
       "size": [
         240,
@@ -36614,7 +36656,7 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_ecto_still",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_ecto_still",
       "note": "taśma work"
     },
     {
@@ -36721,7 +36763,7 @@
     },
     {
       "id": "machine_seal_generator_idle",
-      "file": "assets/sprites/v3/roj/anim_trap_seal_generator_idle.png",
+      "file": "assets/sprites/v3/roj/trap_v3_seal_generator_idle.png",
       "category": "Animacje",
       "size": [
         240,
@@ -36746,12 +36788,12 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_seal_generator",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_seal_generator",
       "note": "taśma idle"
     },
     {
       "id": "machine_seal_generator_work",
-      "file": "assets/sprites/v3/roj/anim_trap_seal_generator_work.png",
+      "file": "assets/sprites/v3/roj/trap_v3_seal_generator_work.png",
       "category": "Animacje",
       "size": [
         240,
@@ -36779,7 +36821,7 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_seal_generator",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_seal_generator",
       "note": "taśma work"
     },
     {
@@ -36886,7 +36928,7 @@
     },
     {
       "id": "machine_cleansing_furnace_idle",
-      "file": "assets/sprites/v3/roj/anim_trap_cleansing_furnace_idle.png",
+      "file": "assets/sprites/v3/roj/trap_v3_cleansing_furnace_idle.png",
       "category": "Animacje",
       "size": [
         240,
@@ -36911,12 +36953,12 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_cleansing_furnace",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_cleansing_furnace",
       "note": "taśma idle"
     },
     {
       "id": "machine_cleansing_furnace_work",
-      "file": "assets/sprites/v3/roj/anim_trap_cleansing_furnace_work.png",
+      "file": "assets/sprites/v3/roj/trap_v3_cleansing_furnace_work.png",
       "category": "Animacje",
       "size": [
         240,
@@ -36944,12 +36986,12 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_cleansing_furnace",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_cleansing_furnace",
       "note": "taśma work"
     },
     {
       "id": "machine_curse_splitter",
-      "file": "assets/sprites/v3/roj/trap_curse_splitter.png",
+      "file": "assets/sprites/v3/roj/trap_v3_curse_splitter.png",
       "size": [
         240,
         240
@@ -36970,7 +37012,7 @@
       "fps": 10.0,
       "hit_frame": 5,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_curse_splitter",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_curse_splitter",
       "note": "pułapka, rodzina seal"
     },
     {
@@ -36994,7 +37036,7 @@
     },
     {
       "id": "machine_hd_curse_splitter",
-      "file": "assets/sprites/v3/roj/trap_curse_splitter.png",
+      "file": "assets/sprites/v3/roj/trap_v3_curse_splitter.png",
       "size": [
         240,
         240
@@ -37005,7 +37047,7 @@
       "filter": "nearest",
       "display_scale": 1.0,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_curse_splitter",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_curse_splitter",
       "note": "pułapka, rodzina seal; duży kadr"
     },
     {
@@ -37058,7 +37100,7 @@
     },
     {
       "id": "machine_curse_splitter_idle",
-      "file": "assets/sprites/v3/roj/anim_trap_curse_splitter_idle.png",
+      "file": "assets/sprites/v3/roj/trap_v3_curse_splitter_idle.png",
       "category": "Animacje",
       "size": [
         240,
@@ -37083,12 +37125,12 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_curse_splitter",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_curse_splitter",
       "note": "taśma idle"
     },
     {
       "id": "machine_curse_splitter_work",
-      "file": "assets/sprites/v3/roj/anim_trap_curse_splitter_work.png",
+      "file": "assets/sprites/v3/roj/trap_v3_curse_splitter_work.png",
       "category": "Animacje",
       "size": [
         240,
@@ -37116,12 +37158,12 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_curse_splitter",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_curse_splitter",
       "note": "taśma work"
     },
     {
       "id": "machine_sin_archive",
-      "file": "assets/sprites/v3/roj/trap_sin_archive.png",
+      "file": "assets/sprites/v3/roj/trap_v3_sin_archive.png",
       "size": [
         240,
         240
@@ -37142,7 +37184,7 @@
       "fps": 10.0,
       "hit_frame": 5,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_sin_archive",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sin_archive",
       "note": "pułapka, rodzina seal"
     },
     {
@@ -37166,7 +37208,7 @@
     },
     {
       "id": "machine_hd_sin_archive",
-      "file": "assets/sprites/v3/roj/trap_sin_archive.png",
+      "file": "assets/sprites/v3/roj/trap_v3_sin_archive.png",
       "size": [
         240,
         240
@@ -37177,7 +37219,7 @@
       "filter": "nearest",
       "display_scale": 1.0,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_sin_archive",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sin_archive",
       "note": "pułapka, rodzina seal; duży kadr"
     },
     {
@@ -37230,7 +37272,7 @@
     },
     {
       "id": "machine_sin_archive_idle",
-      "file": "assets/sprites/v3/roj/anim_trap_sin_archive_idle.png",
+      "file": "assets/sprites/v3/roj/trap_v3_sin_archive_idle.png",
       "category": "Animacje",
       "size": [
         240,
@@ -37255,12 +37297,12 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_sin_archive",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sin_archive",
       "note": "taśma idle"
     },
     {
       "id": "machine_sin_archive_work",
-      "file": "assets/sprites/v3/roj/anim_trap_sin_archive_work.png",
+      "file": "assets/sprites/v3/roj/trap_v3_sin_archive_work.png",
       "category": "Animacje",
       "size": [
         240,
@@ -37288,7 +37330,7 @@
       "filter": "nearest",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/anim_trap_sin_archive",
+      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sin_archive",
       "note": "taśma work"
     },
     {

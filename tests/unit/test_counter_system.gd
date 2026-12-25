@@ -2,12 +2,14 @@ extends GutTest
 # Sklep (M4 §12, decyzja autora 22.12.2026: polka losowana z puli): formuly cen z danych, boost Maszyny z efektu, oferta
 # krysztalow i odnowienie co 5 min czasu zycia, platny reset (counter_reset), pozycje NOT YET, reset na zycie.
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
 var rec: RefCounted = null
 
 
 func before_each() -> void:
+	Calm.apply()
 	DB.balance.override("counter.shelf_size", 99)  # cala pula na polce
 	DB.balance.override("levels.waves.1.1", 0)  # poziom bez konca: bez Kajdan od fal i bez wygranej
 	EventBus.disable_log()
@@ -176,6 +178,7 @@ func _reset_action() -> Dictionary:
 func _real_shelf(seed_value: int = 31) -> Array[StringName]:
 	GameAPI.end_life(&"test")
 	DB.reset_overrides()
+	Calm.apply()
 	GameAPI.start_life({"seed": seed_value})
 	return Run.counter.shelf.duplicate()
 

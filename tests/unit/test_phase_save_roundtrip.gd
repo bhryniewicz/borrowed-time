@@ -79,25 +79,17 @@ func test_continuation_equals_uninterrupted() -> void:
 	assert_eq(JSON.stringify(Run.snapshot()), straight)
 
 
-func test_flag_change_does_not_touch_saved_run() -> void:
-	_to_mid_horde()
-	var d := _copy()
-	DB.balance.override("phase.enabled", false)
-	assert_true(bool(GameAPI.resume_from_save(d)["ok"]))
-	assert_true(PhaseSystem.on())
-
-
-func test_old_save_without_phase_plays_old_rules() -> void:
-	DB.balance.override("phase.enabled", false)
+## Zapis dawnej gry (bez petli pietra albo z petla wylaczona) nie daje sie wznowic.
+func test_old_save_without_phase_is_rejected() -> void:
 	GameAPI.start_life({"seed": 2})
 	GameAPI.advance(40)
 	var d := Save.run_to_dict()
-	var state: Dictionary = JSON.to_native(d["state"])
-	(state["systems"] as Dictionary).erase("phase")
-	d["state"] = JSON.from_native(state)
-	DB.balance.override("phase.enabled", true)
-	assert_true(bool(GameAPI.resume_from_save(d)["ok"]))
-	assert_false(PhaseSystem.on())
-	var waves := Run.chute.waves
-	GameAPI.advance(DB.balance.s_to_ticks(30.0))
-	assert_gt(Run.chute.waves, waves)
+	for drop: bool in [true, false]:
+		var state: Dictionary = JSON.to_native(d["state"])
+		if drop:
+			(state["systems"] as Dictionary).erase("phase")
+		else:
+			state["systems"]["phase"]["depth"] = 0
+		var old := d.duplicate(true)
+		old["state"] = JSON.from_native(state)
+		assert_eq(Save.apply_run_dict(old), "old_game")

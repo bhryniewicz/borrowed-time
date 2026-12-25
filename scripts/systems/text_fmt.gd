@@ -2,7 +2,7 @@
 # towar Sklepu, zeton) ma desc_args = {nazwa: [zrodlo, format]}. Czysta funkcja (bez stanu, bez wezlow).
 # Zrodlo: liczba | sciezka balance.json ("counter.discount_pct" – --override dziala) | "@pole[.klucz…]" w definicji
 # (Resource albo slownik, np. "@work_time_s", "@effect.count"; indeks tablicy "@effects.0.value" – Q-125)
-# | iloczyn "a*b" (np. "streak.window_s*cards.hook_mult")
+# | iloczyn "a*b" (np. "helpers.executioner_upkeep_blood*@bane.0.value")
 # | biezacy stat "stat:<id>" (Run.effects.stat; poza zyciem – default ze stats.json; np. "stat:alarm_threshold_s").
 # Format: int | num | pct (×100) | inv_pct ((1 − v) × 100) | over_pct ((v − 1) × 100) |
 # mult ("×1.5") | mmss ("0:15") | list (lista "25 / 50 / 100"). Separator dziesietny wg jezyka (pl: przecinek).

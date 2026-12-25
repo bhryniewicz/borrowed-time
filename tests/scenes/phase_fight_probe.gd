@@ -4,12 +4,18 @@
 #   fala ze stworami bijącymi Maszyny → zapłata → horda → stawka III → przeładowany Piorun → Maszyna pada → przerwa
 #   z naprawą. Opcje: [--floor=<n>] (domyślnie 2), [--lang=pl|en], [--rm].
 # Kadry: --shot=stakes [--stake=1|2|3] | health | repair [--scrap=<n>] | cast | chamber | pay | boss | report
+# --petla: kręci się cała pętla (fala → 2 obite pułapki → zapłata → przerwa → fala → horda → zapłata po hordzie),
+#   wypisuje „ZNAK <co> <klatka>”.
+#   --petla --alarm: po przerwie zostaje 28 s piętra (czerwony, tykający licznik) i koniec.
 # Gra ręczna: --play (piętro z planem sondy, bez scenariusza).
 extends "res://tests/scenes/phase_hud_probe.gd"
 
 const FIGHT_PLAN: Array[Dictionary] = [{"kind": "wave", "count": 5, "attack": 5},
 	{"kind": "horde", "count": 14, "attack": 3, "boss_attack": 5}, {"kind": "wave", "count": 6, "attack": 2},
 	{"kind": "horde", "count": 6}]
+const LOOP_PLAN: Array[Dictionary] = [{"kind": "wave", "count": 4}, {"kind": "wave", "count": 4},
+	{"kind": "horde", "count": 4}, {"kind": "wave", "count": 4}]  # bez ataku: obite są tylko te z _hurt
+const LOOP_BREAK_S := 6
 const HP := 100
 const FILM_REPAIRS := 3
 
@@ -23,33 +29,35 @@ func _ready() -> void:
 	_arg["stake"] = "1"
 	_arg["scrap"] = "9"
 	super._ready()
-	if _arg["shot"] == "" and not "--play" in _flags:
+	if _arg["shot"] == "" and not "--play" in _flags and not "--petla" in _flags:
 		_cursor = ProbeCursor.add_to(self, REST)
 
 
 func _setup() -> void:
-	var film: bool = _arg["shot"] == "" and not "--play" in _flags
+	var loop := "--petla" in _flags
+	var film: bool = _arg["shot"] == "" and not "--play" in _flags and not loop
 	var main: bool = _arg["shot"] == "boss"
 	var plan := FIGHT_PLAN.duplicate(true)
 	if not film:  # kadry: słabsze ciosy, żeby stan się nie zmieniał
 		for w: Dictionary in plan:
 			w["attack"] = 1
 			w["boss_attack"] = 1
-	DB.floors = {"plans": [plan]}
+	DB.floors = {"plans": [LOOP_PLAN if loop else plan]}
 	GameAPI.start_life({"seed": 5, "overrides": {"phase.enabled": true, "phase.descend_offers_max": 0,
 		"phase.boss.mini_hp": 40, "phase.boss.main_hp": 12, "phase.depths": 2 if main else 3,
 		"phase.machine_hp.base": HP, "phase.spawn_every_s": 1}})
 	Run.earn(&"blood", 900, &"probe")
 	Run.earn(&"scrap", int(_arg["scrap"]) - Run.scrap, &"probe")
-	for i in int(_arg["machines"]):
-		GameAPI.decide({"id": "build_machine", "params": {"machine": MACHINE}})
+	_build_traps()
 	for l: Node in get_tree().root.find_children("*", "Label", true, false):
 		if l.get_script() != null and str((l.get_script() as Script).resource_path).ends_with("debug_overlay.gd"):
 			(l as Label).hide()
 	_hud = get_tree().root.find_child("PhaseHud", true, false) as PhaseHud
 	if "--play" in _flags:
 		return
-	if film:
+	if loop:
+		_petla()
+	elif film:
 		_walka()
 	else:
 		_shot(str(_arg["shot"]))
@@ -94,6 +102,63 @@ func _shot(what: String) -> void:
 			elif what == "chamber":
 				_hurt([0.5, 0.7, 0.0, 0.3, 0.9])
 				await _spin("repair")
+
+
+func _mark(what: String) -> void:
+	print("ZNAK %s %d" % [what, Engine.get_process_frames()])
+
+
+func _petla() -> void:
+	DB.balance.override("phase.break_seconds_min", LOOP_BREAK_S)
+	DB.balance.override("phase.break_seconds_max", LOOP_BREAK_S)
+	_skip_to(PhaseSystem.PREP_START, 1, int(_arg["depth"]))
+	await _calm()
+	await _wait(0.4)
+	_mark("przygotowanie")
+	GameAPI.decide({"id": PhaseSystem.ACTION_START_WAVE})
+	await _wait(0.4)
+	_mark("start_fali")
+	await _wait(2.4)
+	_mark("nieobite")
+	_hurt([1.0, 0.6, 1.0, 0.3])
+	await _wait(0.8)
+	_mark("dwie_obite")
+	await _end_entry(PhaseSystem.WAVE)
+	await _wait(0.6)
+	_mark("zaplata")
+	await _wait(2.8)
+	_mark("przerwa")
+	await _phase(PhaseSystem.WAVE)
+	await _wait(0.4)
+	_mark("po_przerwie")
+	if "--alarm" in _flags:
+		Run.sand_ticks = DB.balance.s_to_ticks(28.0)
+		await _wait(0.2)
+		_mark("alarm")
+		await _wait(3.0)
+		get_tree().quit()
+		return
+	await _end_entry(PhaseSystem.WAVE)
+	await _wait(0.4)
+	GameAPI.decide({"id": PhaseSystem.ACTION_START_WAVE})
+	GameAPI.decide({"id": PhaseSystem.ACTION_START_HORDE})
+	await _wait(0.6)
+	_mark("start_hordy")
+	await _wait(3.0)
+	await _end_entry(PhaseSystem.HORDE)
+	await _wait(0.8)
+	_mark("zaplata_hordy")
+	await _wait(3.0)
+	_mark("nagroda")
+	await _wait(0.6)
+	get_tree().quit()
+
+
+func _end_entry(phase: StringName) -> void:
+	while Run.is_alive and Run.phase.phase == phase:
+		GameAPI.decide({"id": PhaseSystem.ACTION_DEBUG_SKIP})
+		GameAPI.advance(1)
+	await get_tree().process_frame
 
 
 ## Po przeskokach faz: bez sztandaru, zapowiedzi, zaległej zapłaty i promieni przywołania.

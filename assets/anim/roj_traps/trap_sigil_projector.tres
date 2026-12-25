@@ -1,7 +1,7 @@
 [gd_resource type="SpriteFrames" load_steps=17 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/v3/roj/anim_trap_sigil_projector_idle.png" id="1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/v3/roj/anim_trap_sigil_projector_work_volt.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/v3/roj/trap_v3_sigil_projector_idle.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/v3/roj/trap_v3_sigil_projector_work.png" id="2"]
 
 [sub_resource type="AtlasTexture" id="A1"]
 atlas = ExtResource("1")

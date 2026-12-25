@@ -1,14 +1,17 @@
-extends "res://tests/fixtures/legacy_test.gd"
+extends GutTest
 # M11 §12: CharacterSystem – plus/minus przez EffectSystem (zrodlo character:<id>), Maszyna startowa, kolejnosc
 # postac → perki, walidator 1 plus + 1 minus (H2, D22, D22b).
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
 
 const EventRecorder := preload("res://tests/fixtures/event_recorder.gd")
 
 
 func before_each() -> void:
-	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
+	Calm.apply()
+	DB.balance.override("helpers.enabled", true)
+	LegacyBalance.apply()  # bez wzrostu cen Maszyn
 	EventBus.disable_log()
 	GameAPI.end_life(&"test")
 	GameAPI.max_ticks = 0
@@ -45,23 +48,23 @@ func test_five_characters_in_order() -> void:
 
 func test_apply_butcher_costs() -> void:
 	_start(&"butcher")
-	assert_almost_eq(Run.effects.stat(&"build_cost_mult_verdict"), _b("characters.butcher_verdict_cost"), 0.0001)
-	assert_almost_eq(Run.effects.stat(&"build_cost_mult_penance"), _b("characters.butcher_penance_cost"), 0.0001)
-	var cage := DB.machine(&"sand_cage") as MachineDef
-	# AC: Klatka z Piaskiem za 0:13 zamiast 0:15 (15 × 0,85 = 12,75 s; UI zaokragla do pelnej sekundy).
+	assert_almost_eq(Run.effects.stat(&"build_cost_mult_mech"), _b("characters.butcher_verdict_cost"), 0.0001)
+	assert_almost_eq(Run.effects.stat(&"build_cost_mult_ecto"), _b("characters.butcher_penance_cost"), 0.0001)
+	var cage := DB.machine(&"salt_pump") as MachineDef
+	# Pompa za 0:13 zamiast 0:15 (15 × 0,85 = 12,75 s; UI zaokragla do pelnej sekundy).
 	assert_almost_eq(float(Run.machines.build_cost(cage)["sand_s"]), cage.cost_sand_s * 0.85, 0.0001)
 	assert_eq(roundi(float(Run.machines.build_cost(cage)["sand_s"])), 13)
-	var glass := DB.machine(&"glass_walk") as MachineDef
+	var glass := DB.machine(&"mist_compressor") as MachineDef
 	assert_almost_eq(float(Run.machines.build_cost(glass)["sand_s"]), glass.cost_sand_s * 1.15, 0.0001)
-	var chest := DB.machine(&"key_chest") as MachineDef
-	assert_almost_eq(float(Run.machines.build_cost(chest)["sand_s"]), chest.cost_sand_s, 0.0001, "Proby bez zmian")
+	var chest := DB.machine(&"fear_condenser") as MachineDef
+	assert_almost_eq(float(Run.machines.build_cost(chest)["sand_s"]), chest.cost_sand_s, 0.0001, "tesla bez zmian")
 	assert_true(_sources().has("character:butcher"))
 
 
 func test_apply_penitent_costs() -> void:
 	_start(&"penitent")
-	assert_almost_eq(Run.effects.stat(&"build_cost_mult_penance"), 0.85, 0.0001)
-	assert_almost_eq(Run.effects.stat(&"build_cost_mult_verdict"), 1.15, 0.0001)
+	assert_almost_eq(Run.effects.stat(&"build_cost_mult_ecto"), 0.85, 0.0001)
+	assert_almost_eq(Run.effects.stat(&"build_cost_mult_mech"), 1.15, 0.0001)
 
 
 func test_gambler_sand() -> void:
@@ -74,7 +77,7 @@ func test_gambler_sand() -> void:
 func test_clockmaker_helper_and_upkeep() -> void:
 	var rec := EventRecorder.new(["helper_upkeep"])
 	_start(&"clockmaker")
-	assert_eq(Run.machines.instances[0].def_id, &"key_chest", "D22b: Skrzynia Kluczy")
+	assert_eq(Run.machines.instances[0].def_id, &"fear_condenser")
 	assert_eq(Run.helpers.list.size(), 1, "Kat od startu")
 	var h: HelperSystem.HelperInst = Run.helpers.list[0]
 	assert_eq(h.def_id, &"executioner")
@@ -84,7 +87,6 @@ func test_clockmaker_helper_and_upkeep() -> void:
 	assert_almost_eq(Run.effects.stat(&"helper_upkeep_mult_executioner"), _b("characters.clockmaker_upkeep_mult"),
 		0.0001)
 	assert_almost_eq(Run.effects.stat(&"helper_upkeep_mult_executioner"), 3.0, 0.0001)
-	assert_almost_eq(Run.effects.stat(&"manual_action_time_mult"), 1.0, 0.0001, "dawny minus nieuzywany")
 	var each := int(_b("helpers.executioner_upkeep_blood"))
 	assert_eq(each * 3, 15, "AC: 15 Krwi")
 	assert_almost_eq(_b("helpers.upkeep_every_s"), 30.0, 0.0001, "AC: co 0:30")
@@ -108,19 +110,6 @@ func test_clockmaker_upkeep_override() -> void:
 	assert_almost_eq(Run.effects.stat(&"helper_upkeep_mult_executioner"), 2.0, 0.0001, "--override dociera")
 
 
-func test_manual_mult_only_for_player() -> void:
-	# Stat manual_action_time_mult zostaje jako dzwignia (od P-073 zadna postac go nie zmienia).
-	_start(&"clockmaker")
-	Run.effects.add_mod(&"manual_action_time_mult", &"mult", 1.2, &"test:manual")
-	var m: MachineSystem.MachineInst = Run.machines.instances[0]
-	var base := Run.machines.work_ticks(m)
-	assert_eq(Run.machines.work_ticks(m, null, true), DB.balance.s_to_ticks(DB.balance.ticks_to_s(base) * 1.2))
-	Run.helpers.unassign(Run.helpers.list[0], &"player")
-	Run.machines.place_victim(m, Run.victims.make_victim(&"medium", &"plain"),
-		MachineSystem.PLACED_BY_HELPER)
-	assert_eq(m.work_total_ticks, base, "pomocnik kladzie – czas pracy bez mnoznika")
-
-
 func test_condemned_none() -> void:
 	_start(&"condemned")
 	for s in _sources():
@@ -130,8 +119,8 @@ func test_condemned_none() -> void:
 
 
 func test_start_machine_per_character() -> void:
-	var want := {"condemned": &"key_chest", "butcher": &"sand_cage", "penitent": &"glass_walk",
-		"gambler": &"key_chest", "clockmaker": &"key_chest"}
+	var want := {"condemned": &"horn_crusher", "butcher": &"horn_crusher", "penitent": &"salt_pump",
+		"gambler": &"fear_condenser", "clockmaker": &"fear_condenser"}
 	for id: String in want:
 		GameAPI.end_life(&"test")
 		_start(StringName(id))
@@ -146,7 +135,7 @@ func test_validator_one_boon_one_bane() -> void:
 	var bad := CharacterDef.new()
 	bad.id = &"twin"
 	bad.name_key = "X"
-	bad.start_machine = &"key_chest"
+	bad.start_machine = &"horn_crusher"
 	bad.unlock = {"mode": "all", "goals": [{"kind": "lives_played", "target": 1}]}
 	bad.boon = [{"type": "stat_mod", "stat": "sand_rate_mult", "op": "mult", "value": 0.9},
 		{"type": "stat_mod", "stat": "start_sand", "op": "add", "value": 10}] as Array[Dictionary]
@@ -173,14 +162,14 @@ func test_life_started_payload() -> void:
 	rec.stop()
 	var p: Dictionary = rec.events[0]["p"]
 	assert_eq(p["character"], "butcher")
-	assert_eq(p["start_machine"], "sand_cage")
+	assert_eq(p["start_machine"], "horn_crusher")
 	assert_eq(p["character_effects"], ["stat_mod", "stat_mod"])
 
 
 func test_override_reaches_character_effect() -> void:
 	DB.balance.override("characters.butcher_verdict_cost", 0.8)
 	_start(&"butcher")
-	assert_almost_eq(Run.effects.stat(&"build_cost_mult_verdict"), 0.8, 0.0001, "--override characters.*")
+	assert_almost_eq(Run.effects.stat(&"build_cost_mult_mech"), 0.8, 0.0001, "--override characters.*")
 
 
 func test_character_json_texts() -> void:
@@ -192,7 +181,7 @@ func test_character_json_texts() -> void:
 	var b := CharacterSystem.character_json(CharacterSystem.def_of(&"butcher"))
 	assert_eq(b["boon_args"], {"pct": "15"})
 	assert_eq(b["bane_args"], {"pct": "15"})
-	assert_eq(b["start_machine"], "sand_cage")
+	assert_eq(b["start_machine"], "horn_crusher")
 
 
 # Q-211 (M11 §7 p. 3, S1): Maszyna startowa postaci ma schemat od startu (zrodlo start; od 21.12.2026 razem ze
@@ -215,13 +204,13 @@ func test_butcher_and_penitent_start_schematics() -> void:
 	for c: StringName in [&"butcher", &"penitent"]:
 		GameAPI.end_life(&"test")
 		_start(c)
-		for id: StringName in [&"sand_cage", &"glass_walk", &"key_chest"]:
+		for id: StringName in [&"salt_pump", &"horn_crusher", &"mist_compressor"]:
 			assert_true(Run.schematics.is_bought(id), "%s: %s" % [c, id])
-		assert_false(Run.schematics.is_bought(&"iron_maiden"))
+		assert_false(Run.schematics.is_bought(&"exorcism_bell"))
 
 
 func test_node_json_start_flag() -> void:
 	GameAPI.allow_locked = true
 	_start(&"butcher")
 	for n: Dictionary in Run.snapshot()["schematics"]["nodes"]:
-		assert_eq(bool(n["start"]), str(n["id"]) == "sand_cage", str(n["id"]))
+		assert_eq(bool(n["start"]), str(n["id"]) == "horn_crusher", str(n["id"]))

@@ -9,7 +9,6 @@
     "rate": 1.0,
     "alarm_threshold_s": 30,
     "alarm_hysteresis_s": 1,
-    "kill_bonus_s": 1,
     "kill_bonus_cap_s_per_min": 15,
     "kill_bonus_window_s": 60,
     "blood_to_sand_block": 100,
@@ -47,17 +46,12 @@
     "start_machine": "horn_crusher",
     "_note_families": "locked_families: rodziny pułapek zamknięte na starcie życia; otwiera je towar Sklepu (efekt family_unlock). Decyzja autora 25.12.2026",
     "locked_families": ["seal"],
-    "series_wait_s": 12,
     "_note_z25": "Z25 (D226, autor 14.11.2026): kolejna Maszyna tego samego tieru × same_tier_growth^n (n = stojące Maszyny tego tieru; piasek, waluta i Złom – Złom zaokr. do 1) · ROBOCZE: liczone stojące (rozbiórka obniża cenę następnej)",
     "same_tier_growth": 1.3
   },
   "chute": {
-    "_note": "M2 · mechaniki/05 §2.1 · O1 (start 2, fala 2, 4 pierścienie) · wave_interval_s 12 (było 15) – zatwierdzone przez autora 2026-11-02 (D66, P-021, D61, Q-056), wartość robocza do M13. D204 (Z07): fale bez kumulacji – nadwyżka bez wolnego pierścienia przepada od razu (licznik −N, zdarzenie wave_lost), pasek fali nie stoi; rynna (gutter_cap, wave_timer_stops_when_full) usunięta · ring_prices = ceny Tłumu/pierścieni 40/80/160/320 Krwi (D28) – tylko UI do M7 (mocowania disabled) · M7: poziomy Tłumu i Sita w data/chute_upgrades.json (Q-080: interwały ×0,8 z bazy 15 s na 12 s – ROBOCZE); ring_prices = alias cen Tłumu dla UI (DB.validate pilnuje zgodności z chute_upgrades.json crowd[].cost). --override=chute_upgrades.<crowd|sieve>.<poziom>.<pole>=… · M10: dragnet_wave_mult 2 – co n-ta fala (stat wave_size_every_nth, DRAGNET 5) ma rozmiar × mnożnik (ROBOCZE, perki/02 §2.3)",
-    "start_count": 2,
-    "wave_size": 2,
-    "wave_interval_s": 12,
+    "_note": "Zsyp: rings – pierścienie startowe (stat rings_start), ring_prices = alias cen Tłumu dla UI (DB.validate pilnuje zgodności z chute_upgrades.json crowd[].cost). Fale prowadzi PhaseSystem (sekcja phase, data/floors.json) · ROBOCZE",
     "rings": 4,
-    "dragnet_wave_mult": 2,
     "ring_prices": [
       40,
       80,
@@ -87,19 +81,10 @@
     "valuation_mult_masked": 1.0
   },
   "resolve": {
-    "_note": "M2 · mechaniki/02 §2.2–2.3, 03 §2.1 · K1 + D60: trial_mult 1.15 (było 2.0) – zatwierdzone przez autora 2026-11-02 (D66, P-022, Q-056), wartość robocza do M13 · M10 Grzech (+50% / +20 pkt) usunięty – Z09 (D206, D218): zamiast niego stała premia Maszyny MachineDef.loot_bonus_pct (Żelazna Panna, Krzesło Igieł 0.07) i trial_base_survive Obroży 43 (było 40 + 20 pkt przy 1/7) – ROBOCZE, F8 (wielokrotności 5). round_mode nearest = decyzja autora 2026-11-02 (Q19 A). ROBOCZE: min_loot 5 (gdy wycena > 0), trial_survive_min 0.05 · M5 reguły specjalne (M5 §5, §7 ROBOCZE – zatwierdzona rekomendacja Reżysera, D83): Słój Krwi odbicie 15 pkt z puli śmierci (40/45/15) = śmierć z normalną Krwią + −15 s piasku (próg curse_floor_s jak Onyks – D83), Wielki Kołowrót +20% do sumy premii za każde kolejne zabójstwo w grupie, Klatka Wstydu piasek ×0.8 (stat sand_rate_mult, mult) przez 10 s po cyklu – to samo źródło odświeża · M7: bonus_model additive (ROBOCZE, kamień M7 §2, mechaniki/02 §2.3 – Passa, Kat, premia Maszyny, Granat, Kołowrót w JEDNEJ sumie; loot_mult Maszyny mnoży); multiplicative = Π(1 + premia) – tylko do A/B Analityka",
-    "trial_mult": 1.15,
-    "trial_survive_min": 0.05,
+    "_note": "Zaokrąglanie walut (F8): round_to, round_mode nearest = decyzja autora 2026-11-02 (Q19 A). trial_survive_cap – MARTWE, wskazuje je tylko opis wyłączonego towaru grace (data/counter_items.json)",
     "trial_survive_cap": 0.95,
     "round_to": 5,
-    "round_mode": "nearest",
-    "min_loot": 5,
-    "jar_backfire_pct": 15,
-    "jar_backfire_s": 5,
-    "wheel_series_step": 0.2,
-    "cage_slow_mult": 0.8,
-    "cage_slow_s": 10,
-    "bonus_model": "additive"
+    "round_mode": "nearest"
   },
   "survivors": {
     "_note": "M6 · mechaniki/06 · Ocaleni tylko z automatu (reels, decyzja autora 22.12.2026 – bez karty przy Maszynie i Progu), P3 (Alembik 3:00, kotły 1 + 150/300, tabela data/alembic_table.json – zawsze kryształ, nigdy Dusze, decyzja autora 24.12.2026; alembic_souls_mult tylko dla gotowego kotła ze starego zapisu). ROBOCZE (D83, KOLEJKA M6): wynik Alembiku losowany na końcu sączenia. Blizna z Onyksu/Opalu – life.scar_sources (D6b 50%) · M10 CRUCIBLE (stat crystal_find_mult, baza 1): każdy stopień ponad 1 przesuwa crystal_find_shift_pts pkt wagi z souls_x3 po równo na crystal_find_targets (tylko tabele z souls_x3 – od 24.12.2026 żadna, stat bez skutku do decyzji autora; ROBOCZE, perki/02 §2.2)",
@@ -127,19 +112,17 @@
     }
   },
   "helpers": {
-    "_note": "M6 · mechaniki/07 · P5 (miejsca 2 – stat helper_slots_start), P4 (rekrutacja 0:15 × recruit_cost_mult), P6 (fetch_s 0 – D205, D224 (Q50, decyzja autora 14.11): pomocnik stoi przy swojej Maszynie, ofiara wchodzi od razu po końcu pracy; było 2 s / helper_speed_mult – dziś dźwignia techniczna tylko przy fetch_s > 0 z --override; szybkość pomocnika w zawartości = stat helper_machine_speed_mult (D224); utrzymanie co 30 s: Kat 5 Krwi, Spowiednik piasek), D16 + D91 (±10 pkt w Próbie: Spowiednik +, Kat −; trial_points 10 – A/B 10 vs 15 u Analityka, Q-118), Kat +15% Krwi do sumy premii w swojej Maszynie (obie rodziny, także ofiary gracza – ROBOCZE kamień §14). Najem na Ladzie usunięty 21.12.2026 (Kat i Spowiednik tylko z Ocalonego). ROBOCZE (zatwierdzona rekomendacja Reżysera, D83 – KOLEJKA M6): confessor_upkeep_sand_s 3, unpaid_blocks_work true (Kat bez Krwi stoi z UNPAID, premie nie działają), auto_assign_single true (jedna pasująca wolna Maszyna → przypisanie)",
+    "_note": "Pomocnicy ODŁOŻENI (decyzja autora 25.12.2026): enabled false = nikt nie dochodzi. slots_start (stat helper_slots_start), utrzymanie co upkeep_every_s: Kat executioner_upkeep_blood Krwi, Spowiednik confessor_upkeep_sand_s piasku; unpaid_blocks_work, auto_assign_single (jedna pasująca wolna Maszyna → przypisanie) · ROBOCZE",
+    "enabled": false,
     "slots_start": 2,
     "slots_block": false,
     "require_free_machine": true,
     "_note_slots": "decyzja autora 14.11.2026 (feedback) (pkt B): pomocnicy bez limitu miejsc – slots_block false (stat helper_slots_start bez znaczenia blokującego; true = dawny limit M6); hamulec: utrzymanie; require_free_machine – najem/rekrutacja klasy tylko, gdy wolnych Maszyn jej rodziny jest więcej niż nieprzypisanych pomocników tej klasy (why no_free_machine); Pakt, postać, One Stays i węzeł drzewka nie blokują (pomocnik czeka nieprzypisany) · ROBOCZE",
-    "fetch_s": 0,
     "upkeep_every_s": 30,
     "executioner_upkeep_blood": 5,
     "confessor_upkeep_sand_s": 3,
     "_note_q325": "Q-325 (P-103, zlecenie Analityka 20.11.2026) · ROBOCZE · przełącznik: utrzymanie Spowiednika w Duszach zamiast piasku – --override-def=helpers/confessor.upkeep_currency=souls + --override-def=helpers/confessor.upkeep_amount=helpers.confessor_upkeep_souls; brak Dusz = UNPAID (jak Kat bez Krwi). Domyślnie piasek (bez zmian)",
     "confessor_upkeep_souls": 15,
-    "trial_points": 10,
-    "executioner_blood_mult": 1.15,
     "unpaid_blocks_work": true,
     "auto_assign_single": true
   },
@@ -218,23 +201,7 @@
     ]
   },
   "crystals": {
-    "_note": "M4 · mechaniki/04 §2.3 · M7 (Maszyny v3 §5). Wartości czytają data/crystals/*.tres przez ścieżki (--override działa). ROBOCZE: Granat w Próbie 25% drugiej waluty (Krew i Dusze 2.2), Onyks w Próbie = dwa rzuty, lepszy = przeżycie (1 − (1 − p)², ucięte do trial_survive_cap – F9); odbicie Onyksu nie ma progu (może zabić). quartz_penance_capped (Q-142 → P-051 A, D83 04.11: true) – piasek Kwarcu w Pokucie (sand_per_victim_s) liczy się do limitu C3 zabójstw (false = stara zasada, poza limitem – nadpisanie)",
-    "quartz_verdict_cycle": 0.6,
-    "quartz_penance_sand_s": 3,
-    "quartz_penance_capped": true,
-    "quartz_trial_pts": 10,
-    "garnet_loot_pct": 0.5,
-    "garnet_trial_other": 0.25,
-    "onyx_verdict_x3": 0.15,
-    "onyx_verdict_x3_mult": 3,
-    "onyx_verdict_backfire": 0.05,
-    "onyx_backfire_s": 10,
-    "onyx_penance_repeat": 0.25,
-    "onyx_trial_rolls": 2,
-    "opal_verdict_souls": 1,
-    "_note_amethyst": "Ametyst (5. kryształ, decyzja autora 24.12.2026) – we wszystkich rodzinach: większy łup za dłuższą pracę; działanie i liczby ROBOCZE do projektu kryształów od nowa",
-    "amethyst_loot_pct": 1.0,
-    "amethyst_cycle": 1.5,
+    "_note": "Wartości kryształów w pułapkach: czytają je data/crystals/*.tres przez ścieżki (--override działa) · ROBOCZE",
     "_note_traps": "Pułapki (25.12.2026) · ROBOCZE. Kwarc: czas między uderzeniami × rate; Granat: +power obrażeń (bez obrażeń: siły efektu); Onyks: szansa na drugie uderzenie; Opal: +reach celów albo zasięgu; Ametyst: +power i dłuższy czas",
     "trap_quartz_rate": 0.75,
     "trap_garnet_power": 0.5,
@@ -243,14 +210,9 @@
     "trap_amethyst_power": 1.0,
     "trap_amethyst_rate": 1.5
   },
-  "schematics": {
-    "_note": "M5 · mechaniki/09. Decyzje autora 21.12.2026: zakup, Stół kreślarski, cele schematów i oferta demona usunięte z logiki; na start życia schematy wszystkich Maszyn tier I, tier II–III tylko z bonusu automatu (reels.bonus, nagroda schematic). goal_* – MARTWE (logika ich nie czyta): zostają, bo wskazują je data/schematics/*.tres (pole goal) i opis perka torn_corner (desc_args) – do sprzątnięcia przez Projektanta perków. Usunięte: offer_*, reroll_*, cost.<profil> (ceny odblokowania).",
-    "goal_tier2_victims": 30,
-    "goal_tier3_victims": 60,
-    "goal_tier3_loot": 1
-  },
   "years": {
-    "_note": "Oferta Kajdan (YearsSystem; nazwa sekcji historyczna – Lata usunięte 22.12.2026). style_tags z udziałem w profilu ≥ style_min_share (10% – L4) dają najwyżej style_cards_max kart, general_tags dopełniają. Progi w falach: data/levels.json shackle_wave_pcts; liczba kart: data/circles.json · ROBOCZE",
+    "_note": "Oferta kontrolera i dawnych Kajdan (YearsSystem; nazwa sekcji historyczna). shackles_offered false = dawnych Kajdan (data/shackles) nie ma w puli, karami są Rozporządzenia (data/decrees; decyzja autora 25.12.2026). style_tags z udziałem w profilu ≥ style_min_share dają najwyżej style_cards_max kart, general_tags dopełniają · ROBOCZE",
+    "shackles_offered": false,
     "style_tags": ["kill", "spare", "gamble", "automation"],
     "general_tags": ["time", "economy"],
     "style_min_share": 0.1,
@@ -267,21 +229,6 @@
     "_note": "M3 · mechaniki/00 §10 · D6 (Lata usunięte 22.12.2026). Wzór Blizn dobiera Analityk po M3 – wszystko ROBOCZE. scars = floor(minuty × scars_per_minute) + Σ first_bonuses + Blizny znalezione. first_bonuses: premia, gdy pola summary mieszczą się w zakresach when {pole: [min|null, max|null]}. finished (24.12.2026, autor: za ukończone zlecenie dużo więcej Udziałów) 15 – ROBOCZE, kwota do wyboru. scar_sources (Blizny w trakcie życia): M6 – Alembik Onyks/Opal z szansą 0.5 (D6, D6b · ROBOCZE); wpis {id, amount, event, where?, nth?, chance?}; --override pola elementu: life.scar_sources.<id albo indeks>.chance (Q-139 d). death_lines = liczba kwestii DEMON_DEATH_n (strumień flavor)",
     "scars_per_minute": 1.0,
     "first_bonuses": [
-      {
-        "id": "no_wrong_currency",
-        "scars": 2,
-        "label_key": "SCARS_BONUS_NO_WRONG_CURRENCY",
-        "when": {
-          "wrong_currency": [
-            null,
-            0
-          ],
-          "victims_processed": [
-            1,
-            null
-          ]
-        }
-      },
       {
         "id": "three_machines",
         "scars": 2,
@@ -364,6 +311,8 @@
     "loot_pop_s": 1.0,
     "falling_label_s": 1.0,
     "walk_step_s": 0.25,
+    "_note_low_time": "Autor 25.12.2026: tyle sekund piętra przed końcem cyfry licznika w panelu są czerwone i tykają co sekundę (30 albo 60 – na razie 30)",
+    "low_time_seconds": 30,
     "_note_reel_mode_swap": "Przemiana automatu zwykły/bitewny (25.12.2026): true = roleta i tabliczka, false = dawna",
     "reel_mode_swap": true,
     "_note_victims_v4": "Ofiary v4 (14.11, paczka borrowed-time-ofiary-v4 §4): ofiary bez taśm – ruch tweenami. ROBOCZE: victim_fall_s 0.35 (spadek z Zsypu, ease-in), victim_squash_y 0.92 / victim_squash_s 0.12 (lądowanie), victim_breath_y 0.015 / victim_breath_s 2.4 (oddech, sinus), victim_walk_s 0.4 (droga do Maszyny, ease-in-out), victim_sway_deg 2 (kołysanie), victim_fade_s 0.2 (znikanie)",
@@ -414,26 +363,8 @@
     "sand_step_s": 60,
     "scars_step": 50
   },
-  "trough": {
-    "_note": "P-100 A (research style-krwawy-duszny §9.2; zlecenie autora 16.11.2026 – logika do pomiaru Analityka, domyślnie wyłączona) · ROBOCZE całość. TroughSystem (Run.trough). Napełnienie: zabójstwo z Krwią (nie zła waluta, nie Zamknięta Rzeźnia) +fill_kill, ×streak_mult przy Passie ≥ streak_min (stopień po zabójstwie); każde ocalenie (Pokuta, przeżyta Próba, też zła waluta) → napełnienie × spare_drain. levels = pojemność poziomów I–IV, deepen_prices = cena Krwi kolejnego poziomu (akcja trough_deepen; reset co życie). Pełne → oferta (fill zamrożone na cap, ocalenie nie drenuje, deepen niedostępny) na offer_s czasu życia, potem auto auto_option. time: Hourglass.stop_for_ticks(time_stop_s[poziom]) – Zatrzymana Klepsydra, poza limitem C3; frenzy: ×frenzy_speed tempa Maszyn rodzin frenzy_families przez frenzy_s (odświeża, obejmuje też Maszyny zbudowane w trakcie). Po wypłacie napełnienie 0",
-    "enabled": false,
-    "fill_kill": 1,
-    "streak_min": 10,
-    "streak_mult": 2,
-    "spare_drain": 0.5,
-    "levels": [20, 30, 40, 50],
-    "deepen_prices": [100, 200, 400],
-    "offer_s": 15,
-    "auto_option": "time",
-    "options": ["time", "frenzy"],
-    "time_stop_s": [20, 35, 50, 65],
-    "frenzy_speed": 1.5,
-    "frenzy_s": 30,
-    "frenzy_families": ["verdict", "trial"]
-  },
   "phase": {
-    "_note": "Pętla piętra (24.12.2026, docs/decyzje_gameplay.md) · PhaseSystem, plany fal w data/floors.json. enabled false = dzisiejsza gra bez zmian; próba: --override=phase.enabled=true. floor_time_s 10–15 min (autor 24.12), przed pierwszą falą, mini-bossem i bossem przygotowania bez limitu (autor 25.12), break_seconds_min i break_seconds_max: przerwa po zwykłej fali losowana za każdym razem (pełne sekundy), zegar piętra leci (autor 25.12: 15–30), descend_offers_max 2 (autor 24.12: 1–2 okazje zejścia). battle_phases: fazy trybu bitewnego. battle_locks: rodzaje (kind) albo id akcji wyłączone w trybie bitewnym (autor 24.12: bez zakupów w walce). break_locks: to samo w fazach break_lock_phases – przerwa służy tylko do budowy, ulepszeń i wyjęcia kryształu z Alembiku. time_sources: jedyne źródła, które mogą dolać czas (autor: tylko automat i bossowie; Sklep, zabójstwa, perki, kryształy, pożyczka nie). reels_sand_mult: czas z symboli zwykłego automatu × tyle. decision_pauses: zegar stoi na wyborze zejścia. boss.mini_hp, boss.main_hp: życie bossów w tych samych punktach co życie stworów · ROBOCZE pozostałe liczby",
-    "enabled": false,
+    "_note": "Pętla piętra (24.12.2026, docs/decyzje_gameplay.md) · PhaseSystem, plany fal w data/floors.json. Od 26.12.2026 jedyny przebieg gry (flaga phase.enabled usunięta). floor_time_s 10–15 min (autor 24.12), przed pierwszą falą, mini-bossem i bossem przygotowania bez limitu (autor 25.12), break_seconds_min i break_seconds_max: przerwa po zwykłej fali losowana za każdym razem (pełne sekundy), zegar piętra leci (autor 25.12: 15–30), descend_offers_max 2 (autor 24.12: 1–2 okazje zejścia). battle_phases: fazy trybu bitewnego. battle_locks: rodzaje (kind) albo id akcji wyłączone w trybie bitewnym (autor 24.12: bez zakupów w walce). break_locks: to samo w fazach break_lock_phases – przerwa służy tylko do budowy, ulepszeń i wyjęcia kryształu z Alembiku. time_sources: jedyne źródła, które mogą dolać czas (autor: tylko automat i bossowie; Sklep, zabójstwa, perki, kryształy, pożyczka nie). reels_sand_mult: czas z symboli zwykłego automatu × tyle. decision_pauses: zegar stoi na wyborze zejścia. boss.mini_hp, boss.main_hp: życie bossów w tych samych punktach co życie stworów · ROBOCZE pozostałe liczby",
     "depths": 3,
     "floor_time_s": {
       "min": 600,
@@ -468,8 +399,7 @@
       "surplus_blood_per_s": 0,
       "surplus_blood_max": 20
     },
-    "machine_loot": false,
-    "_note_pay": "Zapłata za falę (autor 25.12.2026: Maszyny służą tylko do walki, zarabia się na falach, kontraktach i automacie) · ROBOCZE kwoty. machine_loot false = zabicie i ocalenie na Maszynie nie daje Krwi ani Dusz. wave_pay: po każdej oczyszczonej fali wave, po hordzie horde + rodzaj bossa (mini | main)",
+    "_note_pay": "Zapłata za falę (autor 25.12.2026: Maszyny służą tylko do walki, zarabia się na falach, kontraktach i automacie) · ROBOCZE kwoty. wave_pay: wypłata dopiero po oczyszczonej fali (nic na starcie): fala wave, horda horde + rodzaj bossa (mini | main); zdarzenie wave_paid",
     "wave_pay": {
       "wave": {"blood": 50, "scrap": 1},
       "horde": {"blood": 100, "scrap": 2},
@@ -530,31 +460,17 @@
       "mark": {"charge_need": 6, "effect": {"type": "mark_timed", "value": 2.0, "duration_s": 10}},
       "frenzy": {"charge_need": 6, "effect": {"type": "machines_boost_timed", "boost": "spell_frenzy", "value": 2.0, "duration_s": 10}},
       "blood_rain": {"charge_need": 7, "effect": {"type": "timed_stat_mod", "stat": "blood_mult", "op": "mult", "value": 2.0, "duration_s": 15},
+        "effect_bounty": {"type": "kill_bounty", "currency": "blood", "base": 1, "value": 2.0, "per_count": 1.0},
         "effect_convert": {"type": "reel_convert", "symbol": "blood", "spins": 3, "cells": 3, "keep": ["survivor"]}},
       "overtime": {"charge_need": 8, "pause_s": 0, "effect": {"type": "add_sand_instant", "value": 3}},
       "blast": {"charge_need": 8, "effect": {"type": "enemies_damage_all", "value": 160}},
       "repair": {"charge_need": 12, "effect": {"type": "machines_repair_all"}}
     }
   },
-  "streak": {
-    "_note": "M2 · mechaniki/02 §2.4 · K2 + D61: window_s 8 (było 4) – zatwierdzone przez autora 2026-11-02 (D66, P-023, Q-056), wartość robocza do M13 · +5%/stopień, max 20 = +100%). Zabójstwo bez Krwi (zła waluta) nie zmienia Passy – decyzja autora 2026-11-02 (Q20 B). ROBOCZE: Passa liczona przed podniesieniem stopnia",
-    "window_s": 8,
-    "step": 0.05,
-    "max_level": 0,
-    "_note_off": "Wygaszenie 23.12.2026 (motyw Passy odchodzi razem ze starą rozgrywką): max_level 0 = Passa wyłączona – stopień nie rośnie, premia 0, brak streak_changed. Przywrócenie: 20 (= +100%).",
-    "_note_q308": "Q-308 / P-099 (decyzja autora 15.11.2026: przełączniki rozdziału stylów do pomiaru Analityka) · ROBOCZE. break_on_spare: true → ocalenie (Pokuta i przeżyta Próba, także zła waluta) zeruje Passę i wygasza okno (streak_changed reason \"spare\"); false = kanon mechaniki/02 („Pokuta i ocalenie nigdy nie ruszają Passy”). · ROBOCZE",
-    "break_on_spare": false,
-    "_note_q322": "Q-322 / P-102 (analityk 19.11.2026, DECYZJE Propozycje: Próba zostaje w każdym runie) · ROBOCZE. break_on_spare_sources: które ocalenia zerują Passę przy break_on_spare true – \"penance\" (Pokuta), \"trial\" (przeżyta Próba). Domyślnie oba = zachowanie Q-308; [\"penance\"] = przeżyta Próba nie zrywa Passy. Bez znaczenia przy break_on_spare false",
-    "break_on_spare_sources": ["penance", "trial"]
-  },
   "profile": {
-    "_note": "M2 · K3, W3 (Waga tylko widok: krwawy ≥65% Krwi, duszny ≥65% Dusz) · M9 (mechaniki/11 §2.5, kamień §5, Q-166 p. 10): profil runu = suma wag zdarzeń per tag (6 tagów; udział = waga tagu / suma wszystkich). weights: klucz zdarzenia → {tag, w}; kill_victim (Wyrok + Próba-śmierć), spare_victim (Pokuta + Próba-przeżycie), trial (każda Próba), helper_placed (ofiara położona przez pomocnika), hire (najem z Lady), discount (Upust), ransom (Okup), schematic, machine (zakup, nie darmowa), hook. ROBOCZE",
+    "_note": "Waga (tylko widok: krwawy ≥ scales_threshold Krwi, duszny tyle samo Dusz) i profil runu: suma wag zdarzeń per tag, weights: klucz zdarzenia → {tag, w}: discount (Upust), schematic, machine (zakup, nie darmowa) · ROBOCZE",
     "scales_threshold": 0.65,
     "weights": {
-      "kill_victim": {"tag": "kill", "w": 1},
-      "spare_victim": {"tag": "spare", "w": 1},
-      "trial": {"tag": "gamble", "w": 1},
-      "helper_placed": {"tag": "automation", "w": 1},
       "discount": {"tag": "time", "w": 1},
       "schematic": {"tag": "economy", "w": 1},
       "machine": {"tag": "economy", "w": 1}
@@ -581,8 +497,8 @@
     "rows": 3,
     "cost_sand": 5,
     "skip_anim": 0,
-    "_note_rain": "Deszcz monet (autor 25.12.2026; ReelCoinRain) · ROBOCZE liczby. rain_mode: convert = battle_reels.spells.blood_rain.effect_convert – przez spins zwykłych kręceń najwyżej cells losowych pól zamienia się w symbol przed liczeniem linii (keep: symbole nietykane; Pieczęć i kontroler nigdy); legacy = dawne effect (Krew z Maszyn × value przez duration_s)",
-    "rain_mode": "convert",
+    "_note_rain": "Deszcz monet (autor 25.12.2026; ReelCoinRain) · ROBOCZE liczby. rain_mode: bounty (autor 25.12: na razie prosto) = effect_bounty: do końca fali każdy zabity stwór daje base × (value + per_count za każdy kolejny poziom siły) monet, bo zwykle za stwora nie płaci się nic; convert (nieużywany, zostaje) = battle_reels.spells.blood_rain.effect_convert – przez spins zwykłych kręceń najwyżej cells losowych pól zamienia się w symbol przed liczeniem linii (keep: symbole nietykane; Pieczęć i kontroler nigdy); legacy = dawne effect (Krew z Maszyn × value przez duration_s)",
+    "rain_mode": "bounty",
     "symbols": [
       {
         "id": "blood",

@@ -6,7 +6,7 @@ extends GutTest
 const CASES := {
 	"dry_veins": {"en": ["7.5 s"], "pl": ["7,5 s"]},
 	"cold_choir": {"en": ["30%"], "pl": ["30%"]},
-	"deaf_executioner": {"en": ["10 Blood", "0:30"], "pl": ["10 Krwi", "0:30"]},
+	"deaf_executioner": {"en": ["10 Coins", "0:30"], "pl": ["10 monet", "0:30"]},
 	"blind_confessor": {"en": ["0:06", "0:30"], "pl": ["0:06", "0:30"]},
 	"rusted_gears": {"en": ["25%"], "pl": ["25%"]},
 }

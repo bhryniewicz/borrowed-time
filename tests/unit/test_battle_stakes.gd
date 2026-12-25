@@ -62,9 +62,6 @@ func test_action_only_in_battle_free_no_pause() -> void:
 	assert_eq(Run.battle.stake, 3)
 	var ev: Dictionary = rec.call(&"of", "battle_stake_changed")[0]
 	assert_eq([ev["level"], ev["prev"]], [3, 1])
-	Flow.stop()
-	GameAPI.start_life({"seed": 1})
-	assert_true(Flow.action(&"battle_set_stake").is_empty(), "poza petla pietra nie ma stawek")
 
 
 func test_pull_costs_and_fills_by_stake() -> void:

@@ -94,13 +94,6 @@ func test_modes_switch_actions() -> void:
 	assert_false(Flow.act(&"pull_lever"))
 
 
-func test_flag_off_has_no_battle_reels() -> void:
-	GameAPI.start_life({"seed": 1})
-	assert_true(Flow.action(&"battle_pull").is_empty())
-	assert_true(bool(Flow.action(&"pull_lever")["enabled"]))
-	assert_eq(Run.battle.to_json(), {"enabled": false})
-
-
 func test_charges_spend_and_refill() -> void:
 	_horde(OLD_RULES)
 	_set_blood(0)

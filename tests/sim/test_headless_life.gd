@@ -1,5 +1,6 @@
-extends "res://tests/fixtures/legacy_test.gd"
+extends GutTest
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
 
 const TMP := preload("res://tests/tmp_paths.gd")
@@ -9,7 +10,7 @@ var log_b: String = TMP.path("test_life_b.jsonl")
 
 
 func before_each() -> void:
-	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
+	LegacyBalance.apply()  # bez wzrostu cen Maszyn
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
@@ -19,6 +20,7 @@ func after_each() -> void:
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	GameAPI.end_life(&"test")
+	DB.reload()
 	Meta.reset()
 
 
@@ -29,15 +31,16 @@ func _reset_between_lives() -> void:
 
 
 ## Cale zycie tak jak runner: advance(1 s gry) + krok bota, do life_settled.
-func _play_life(life_seed: int, bot_seed: int) -> Dictionary:
+func _play_life(life_seed: int, bot_seed: int, max_ticks: int = 2000) -> Dictionary:
 	var bot := BotRandom.new(bot_seed)
-	GameAPI.max_ticks = 2000
+	GameAPI.max_ticks = max_ticks
 	GameAPI.start_life({"seed": life_seed})
 	var step := DB.balance.s_to_ticks(1.0)
 	while Run.is_alive:
 		GameAPI.advance(step)
 		if Run.is_alive:
 			bot.years_step()
+			bot.phase_step()
 			bot.step()
 	return GameAPI.last_summary
 
@@ -105,9 +108,9 @@ func test_tick_1s_only_verbose() -> void:
 	assert_eq(EventLog.count(EventLog.read(log_a), "tick_1s"), 3)
 
 
-## Bot bezczynny (M2: losowy buduje i zabija, wiec zyje inaczej niz start_sand) – czysta Klepsydra (D238: 600 s).
+## Bot bezczynny (M2: losowy buduje i zabija, wiec zyje inaczej niz start_sand) – przygotowania trwaja do konca piasku.
 func test_idle_bot_dies_at_start_sand() -> void:
-	DB.balance.override("levels.waves.1.1", 0)  # bez Kajdan od fal (Peknieta Klepsydra przyspiesza piasek)
+	Calm.apply()
 	EventBus.enable_log(log_a)
 	GameAPI.max_ticks = 0
 	var bot := BotBase.new(5)
@@ -120,7 +123,7 @@ func test_idle_bot_dies_at_start_sand() -> void:
 	EventBus.disable_log()
 	var summary := GameAPI.last_summary
 	assert_eq(summary["reason"], "sand_out")
-	var start := float(DB.balance.get_value("hourglass.start_sand", 0.0))
+	var start := Calm.FLOOR_S
 	assert_between(float(summary["seconds"]), start - 1.0, start + 1.0)
 	var lines := EventLog.read(log_a)
 	assert_eq(EventLog.count(lines, "alarm_started"), 1)
@@ -130,7 +133,6 @@ func test_idle_bot_dies_at_start_sand() -> void:
 	assert_eq(flow.size(), int(start) * 4, "sand_changed co 0,25 s")
 	for i in range(1, flow.size()):
 		assert_eq(int(flow[i]["t"]) - int(flow[i - 1]["t"]), DB.balance.s_to_ticks(0.25))
-
 
 
 func test_random_bot_no_debug_or_screen_actions() -> void:
@@ -145,62 +147,35 @@ func test_random_bot_no_debug_or_screen_actions() -> void:
 			assert_false(String(l["p"]["id"]) in ["open_build", "close_screen"], "bot bez ekranow (pauza)")
 
 
-## Prosty bot krwawy w tescie (boty strategii pisze Analityk): buduje Klatki z Piaskiem, kladzie do Wyroku.
-func test_bloody_bot_life() -> void:
-	GameAPI.max_ticks = 0
-	GameAPI.start_life({"seed": 3})
-	Run.schematics.grant(&"sand_cage", &"debug")  # M5: schemat podarowany – test zycia, nie Stolu
-	var step := DB.balance.s_to_ticks(1.0)
-	while Run.is_alive:
-		GameAPI.advance(step)
-		if not Run.is_alive:
-			break
-		for a in GameAPI.available_actions():
-			if a["id"] == &"build_machine" and a["params"]["machine"] == "sand_cage" and a["enabled"] \
-					and Run.machines.instances.size() < 2:
-				GameAPI.decide(a)
-				break
-		var placed := true
-		while placed:
-			placed = false
-			for a in GameAPI.available_actions():
-				if a["id"] == &"place_victim" and a["preview"]["family"] == "verdict" and not a["preview"]["nothing"]:
-					placed = bool(GameAPI.decide(a)["ok"])
-					break
-	var s := GameAPI.last_summary
-	assert_eq(s["reason"], "sand_out")
+## Bot losowy gra fale: stwory spadaja, pulapki bija, oczyszczona fala placi.
+func test_random_bot_plays_waves() -> void:
+	EventBus.enable_log(log_a)
+	var s := _play_life(3, 3, 0)
+	EventBus.disable_log()
+	var lines := EventLog.read(log_a)
+	assert_gt(EventLog.count(lines, "victim_arrived"), 0)
+	assert_gt(EventLog.count(lines, "wave_paid"), 0)
 	assert_gt(int(s["kills"]), 0)
 	assert_gt(int(s["blood_total"]), 0)
-	assert_almost_eq(float(s["life_time_s"]),
-		float(DB.balance.get_value("hourglass.start_sand", 0.0)) - 15.0 + float(s["kills"]), 1.0,
-		"start_sand − 0:15 budowy + 1 s za zabojstwo (limit 15/min nieosiagniety)")
-	assert_eq(s["scales"], "bloody")
 
 
 func test_determinism_with_machines() -> void:
-	# Przebieg seed 9 / bot 5 (22.12.2026: krotsza lista akcji)
-	# z piaskiem 3:00 (sprzed D238) – przy 10:00 bot losowy rozbiera Maszyne i nie kladzie.
-	DB.balance.override("hourglass.start_sand", 180)
 	EventBus.enable_log(log_a)
-	_play_life(9, 5)
+	_play_life(9, 5, 6000)
 	EventBus.disable_log()
 	_reset_between_lives()
 	EventBus.enable_log(log_b)
-	_play_life(9, 5)
+	_play_life(9, 5, 6000)
 	EventBus.disable_log()
 	var a := FileAccess.get_file_as_string(log_a)
 	assert_eq(a, FileAccess.get_file_as_string(log_b))
 	var lines := EventLog.read(log_a)
 	assert_gt(EventLog.count(lines, "victim_arrived"), 2)
-	assert_gt(EventLog.count(lines, "machine_cycle_finished"), 0, "bot losowy uruchamia Maszyny")
-	DB.reload()
-	LegacyBalance.apply()
+	assert_gt(EventLog.count(lines, "enemy_killed"), 0, "pulapki pracuja")
 
 
-func test_override_start_sand_changes_length() -> void:
-	DB.balance.override("levels.waves.1.1", 0)  # poziom bez konca: bez Kajdan od fal i bez wygranej
+func test_override_floor_time_changes_length() -> void:
 	GameAPI.max_ticks = 0
-	GameAPI.start_life({"seed": 1, "overrides": {"hourglass.start_sand": 120}})
+	GameAPI.start_life({"seed": 1, "overrides": {"phase.floor_time_s.min": 120, "phase.floor_time_s.max": 120}})
 	GameAPI.advance(DB.balance.s_to_ticks(300.0))
 	assert_almost_eq(float(GameAPI.last_summary["seconds"]), 120.0, 0.05)
-	DB.reload()

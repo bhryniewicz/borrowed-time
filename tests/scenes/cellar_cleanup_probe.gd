@@ -1,5 +1,5 @@
 # Sonda sprzątania ekranu głównego (Grafik, 19.12.2026): prawdziwa gra (main.tscn), kadry Piwnicy 1920×1080
-# w stanach: pusta posadzka (start życia), Maszyny z ofiarami (place_victim), fala w drodze.
+# w stanach: pusta posadzka (start życia), Maszyny, fala w drodze.
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/cellar_cleanup_probe.tscn -- --shots=<katalog> [--lang=pl]
 extends Node
@@ -42,12 +42,10 @@ func _run() -> void:
 	_shot("1_pusta")
 	for i in 4:
 		_act(&"build_machine")
-	for i in 3:
-		_act(&"place_victim")
 	await _wait(1.0)
 	_shot("2_maszyny")
-	# 19.12.2026: chute.wave_left_s usuniete ze snapshotu – zegar fali czytany wprost (probka, nie UI).
-	await _wait(maxf(0.0, DB.balance.ticks_to_s(Run.chute.wave_left_ticks)) + 0.4)
+	_act(PhaseSystem.ACTION_START_WAVE)
+	await _wait(1.0)
 	_shot("3_fala")
 	get_tree().quit()
 

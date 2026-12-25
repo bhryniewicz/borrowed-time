@@ -1,6 +1,7 @@
 # Teczka przedmiotów (GearFolder), druk „Wykaz wyposażenia” (GearSheet), kafelki w Sklepie (GearShelf).
 extends GutTest
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const SHOP := preload("res://scenes/screens/shop/shop_screen.tscn")
 
 var _host: Control
@@ -12,6 +13,7 @@ func before_each() -> void:
 	Settings.persist = false
 	Settings.set_value(&"reduce_motion", true)
 	GearItems.sample = []
+	Calm.apply()  # towary na czas i za czas sa w Sklepie tylko ze zrodlem counter
 	GameAPI.start_life({"seed": 3})
 	_host = Control.new()
 	_host.size = Vector2(1920, 1080)
@@ -21,6 +23,7 @@ func before_each() -> void:
 func after_each() -> void:
 	GearItems.sample = []
 	GameAPI.end_life(&"test")
+	DB.reset_overrides()
 	Settings.set_value(&"reduce_motion", false)
 	Meta.reset()
 

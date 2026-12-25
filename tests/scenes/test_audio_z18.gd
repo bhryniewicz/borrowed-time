@@ -1,6 +1,6 @@
 extends GutTest
 # Z18 (D211): czyste dźwięki (bez bitcrusha – brak „schodków” z przytrzymanych próbek), zamek tabliczki `ui_lock`,
-# suwak „Zegar” = Settings.volume_clock (szyna Clock). 24.12.2026: koniec czasu – jedno tyknięcie na wejście w alarm.
+# suwak „Zegar” = Settings.volume_clock (szyna Clock). 25.12.2026: wejście w alarm bez dźwięku.
 
 const SFX_DIR := "res://assets/sfx/"
 ## Próg „głośnej” próbki (ok. −30 dBFS): ciche ogony wygaszania mają naturalnie powtórzone wartości 16-bit.
@@ -27,26 +27,16 @@ func test_ui_lock_and_clock_bus_in_audio_json() -> void:
 	assert_eq(str(sounds["alarm_enter"]["bus"]), "Clock", "tyknięcie końca czasu na szynie Zegara")
 
 
-## Autor 24.12.2026: gdy zostaje 30 s, jedno tyknięcie; bez powtarzania, ponownie dopiero po wyjściu z alarmu.
-func test_one_tick_per_alarm_entry() -> void:
+## 25.12.2026: tykanie co sekundę gra licznik panelu (HourglassNiche, test_phase_hud) – samo wejście w alarm milczy,
+## żeby tyknięcia się nie dublowały.
+func test_alarm_entry_itself_is_silent() -> void:
 	var hub := AudioHub.new()
 	add_child_autofree(hub)
 	GameAPI.start_life({"seed": 3})
 	var limit := float(DB.balance.get_value("hourglass.alarm_threshold_s", 0.0))
-	assert_almost_eq(limit, 30.0, 0.001, "próg 30 s")
-	Hourglass.remove_sand(Run.sand_ticks - DB.balance.s_to_ticks(limit + 0.5), &"test")
-	assert_eq(hub.last_ids.count("alarm_enter"), 0, "powyżej progu cisza")
-	GameAPI.advance(DB.balance.s_to_ticks(2.0))
-	assert_eq(hub.last_ids.count("alarm_enter"), 1, "zejście poniżej progu – jedno tyknięcie")
-	for i in 20:
-		GameAPI.advance(DB.balance.s_to_ticks(0.5))
-		hub._process(0.5)
-	assert_eq(hub.last_ids.count("alarm_enter"), 1, "dalej się nie powtarza")
-	assert_eq(hub.last_ids.count("tick"), 0, "bez tykania w pętli")
-	Hourglass.add_sand(DB.balance.s_to_ticks(limit), &"test")
-	hub.set(&"_last_ms", {})
-	Hourglass.remove_sand(DB.balance.s_to_ticks(limit), &"test")
-	assert_eq(hub.last_ids.count("alarm_enter"), 2, "ponowne zejście – gra znowu")
+	Hourglass.remove_sand(Run.sand_ticks - DB.balance.s_to_ticks(limit - 1.0), &"test")
+	assert_true(Hourglass.alarm)
+	assert_eq(hub.last_ids.count("alarm_enter"), 0)
 
 
 func test_clock_volume_setting_drives_bus() -> void:

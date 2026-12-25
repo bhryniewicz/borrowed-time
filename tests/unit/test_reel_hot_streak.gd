@@ -13,6 +13,7 @@ var rec: EventRecorder
 
 
 func before_each() -> void:
+	DB.balance.override("phase.reels_sand_mult", 1.0)
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true

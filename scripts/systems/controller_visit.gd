@@ -48,10 +48,8 @@ static func cells_in(g: Array, cols: int, col: int = -1) -> Array[int]:
 	return out
 
 
-## Czy symbol jest teraz w worku. Bezpieczniki licza sie tylko w petli pietra.
+## Czy symbol jest teraz w worku.
 func allowed() -> bool:
-	if not PhaseSystem.on():
-		return true
 	if active() or Run.phase.is_fighting() or count_floor >= int(_cfg("max_per_floor")):
 		return false
 	var done := Run.reels.spins

@@ -241,13 +241,7 @@ func remove_sand(ticks: int, source: StringName, floor_ticks: int = 0) -> int:
 	return taken
 
 
-## Zabojstwo: + kill_bonus_s, ale najwyzej kill_bonus_cap_s_per_min w oknie kroczacym kill_bonus_window_s czasu
-## zycia (bez pauz) – C3. Zwraca dodane sekundy (0 = limit; wtedy kill_bonus_capped).
-func kill_bonus() -> float:
-	return add_kill_sand(_stat(&"kill_bonus_s"), SOURCE_KILL)
-
-
-## Piasek „za zabojstwo” z dowolnego zrodla (bazowy dodatek, perki na victim_died – P-026): wspolny limit
+## Piasek „za zabojstwo” z dowolnego zrodla (blood_to_sand_s, perki na zabojstwie – P-026): wspolny limit
 ## kill_bonus_cap_s_per_min w oknie kroczacym. Dodaje min(amount_s, reszta limitu) ze zrodlem `source`.
 ## Zwraca dodane sekundy (0 = limit wyczerpany -> kill_bonus_capped {given_s, cap_s, source, requested_s}).
 func add_kill_sand(amount_s: float, source: StringName) -> float:

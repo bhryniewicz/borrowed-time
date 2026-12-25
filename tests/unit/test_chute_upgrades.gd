@@ -5,12 +5,14 @@ extends GutTest
 # Z08 (D207, D220): zakup tylko w Ladzie – buy_counter {item: crowd} (dawne buy_crowd usuniete);
 # kucie pierscienia = poziom Tlumu -> ring_forged {index, rings, source}.
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
 var rec: RefCounted = null
 
 
 func before_each() -> void:
+	Calm.apply()
 	DB.balance.override("counter.shelf_size", 99)  # cala pula na polce
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
@@ -54,8 +56,6 @@ func test_crowd_levels_rings_wave_value() -> void:
 		var d := DB.chute_level(&"crowd", lv)
 		assert_eq(Run.chute.crowd_level, lv)
 		assert_eq(Run.chute.rings.size(), int(d["rings"]), "pierscienie poziom %d" % lv)
-		assert_eq(Run.chute.wave_size(), int(d["wave"]))
-		assert_eq(Run.chute.interval_ticks(), DB.balance.s_to_ticks(float(d["interval_s"])))
 		assert_almost_eq(Run.victims.chute_value_mult(), float(d["value_mult"]), 0.0001)
 	var r := _act("buy_crowd")
 	assert_false(bool(r["ok"]))
@@ -63,7 +63,7 @@ func test_crowd_levels_rings_wave_value() -> void:
 
 
 func test_crowd_1_ac() -> void:
-	# AC (dane po Q-080): RING 40 -> piaty pierscien, fala 3, wycena ×0,9; D204: nowy pierscien pusty do nastepnej fali
+	# AC (dane po Q-080): RING 40 -> piaty pierscien (pusty), wycena ×0,9
 	Run.earn(&"blood", 40, &"test")
 	for k in Run.chute.rings.size():
 		if Run.chute.rings[k] == null:
@@ -71,8 +71,7 @@ func test_crowd_1_ac() -> void:
 	assert_true(bool(_act("buy_crowd")["ok"]))
 	assert_eq(Run.blood, 0)
 	assert_eq(Run.chute.rings.size(), 5)
-	assert_null(Run.chute.rings[4], "D204: bez rynny – nowy pierscien czeka na fale")
-	assert_eq(Run.chute.wave_size(), 3)
+	assert_null(Run.chute.rings[4], "nowy pierscien czeka na fale")
 	assert_eq((Run.chute.rings[3] as VictimSystem.VictimInst).blood, ResolveSystem.round_currency(10 * 0.9),
 		"wycena czekajacych przeliczona (×0,9)")
 	var p: Dictionary = rec.call(&"of", "chute_upgraded")[0]
@@ -120,7 +119,7 @@ func test_shares_base() -> void:
 
 
 func test_override_level_field() -> void:
-	DB.balance.override("chute_upgrades.crowd.1.interval_s", 9.0)
+	DB.balance.override("chute_upgrades.crowd.1.value_mult", 0.5)
 	_rich()
 	_act("buy_crowd")
-	assert_eq(Run.chute.interval_ticks(), DB.balance.s_to_ticks(9.0))
+	assert_almost_eq(Run.victims.chute_value_mult(), 0.5, 0.0001)

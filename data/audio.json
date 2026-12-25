@@ -23,7 +23,7 @@
       "volume_db": -4,
       "pitch_var": 0.0,
       "status": "placeholder",
-      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – zostało 30 s: jedno tyknięcie starego zegara"
+      "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – tyknięcie starego zegara; gra je co sekundę licznik panelu (HourglassNiche), gdy czasu piętra jest mało (ui.low_time_seconds)"
     },
     "alarm_loop": {
       "file": "res://assets/sfx/v2/alarm_loop.wav",
@@ -1593,7 +1593,6 @@
     "character_select": "silence"
   },
   "triggers": {
-    "alarm_started": "alarm_enter",
     "sand_out": "sand_out",
     "machine_cycle_started": {
       "template": "machine_{def}_work"

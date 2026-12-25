@@ -96,21 +96,6 @@ func test_controllers_to_cards() -> void:
 		assert_true((o["tags"] as Array).all(func(t: String) -> bool: return t == "decree"))
 
 
-func test_old_shackles_stay_in_the_pool_outside_floor_loop() -> void:
-	var seen := {}
-	for life_seed in 12:
-		GameAPI.start_life({"seed": life_seed, "overrides": {"reels.visit.delay_s": 0.0}})
-		assert_false(PhaseSystem.on())
-		_fill()
-		_trigger(1)
-		assert_eq(_cards().size(), 3)
-		for c: String in _cards():
-			seen[(Run.years_sys.offer["decrees"] as Dictionary).has(c)] = true
-		assert_false(_cards().has("block_perk"), "bez pieter blokada nie ma konca")
-		assert_false(_cards().has("end_floor"))
-	assert_eq(seen.size(), 2, "i Kajdany, i kary")
-
-
 func test_one_controller_brings_others() -> void:
 	_start({"reels.visit.extra_chance": 1.0})
 	var g: Array[String] = ["dud", "controller", "dud", "dud", "dud", "dud", "dud", "dud", "dud"]

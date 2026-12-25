@@ -69,7 +69,7 @@ func legal() -> Array[Dictionary]:
 
 
 func _phase_allows(a: Dictionary) -> bool:
-	if not phase_guard or not PhaseSystem.on():
+	if not phase_guard:
 		return true
 	if a["id"] == &"dismantle":
 		return false
@@ -82,12 +82,12 @@ func _phase_allows(a: Dictionary) -> bool:
 	return cost <= 0.0 or Hourglass.sand_s() - cost >= phase_sand_reserve_s
 
 
-## Legalne akcje o danym id (np. &"place_victim"); kazda ma "preview" z lupem/szansa.
+## Legalne akcje o danym id (np. &"build_machine"); czesc ma "preview".
 func legal_of(id: StringName) -> Array[Dictionary]:
 	return legal().filter(func(a: Dictionary) -> bool: return a["id"] == id)
 
 
-## Stan zycia w typach JSON (Run.snapshot(): Maszyny, pierscienie, Passa, waluty…) – bez listy akcji.
+## Stan zycia w typach JSON (Run.snapshot(): Maszyny, pierscienie, waluty…) – bez listy akcji.
 func state() -> Dictionary:
 	if not cache_reads:
 		return Run.snapshot()
@@ -138,9 +138,9 @@ func years_step() -> void:
 
 ## Petla pietra: naprawia Maszyny, ustawia stawke i kreci automatem bitewnym (battle_reserve), bierze
 ## losowy perk po hordzie, domyka oferte zejscia (schodzi z szansa descend_chance; gdy nie da sie zostac – zawsze),
-## od razu wlacza horde i fale. Poza petla nic nie robi (rng stoi).
+## od razu wlacza horde i fale.
 func phase_step() -> void:
-	if not Run.is_alive or not PhaseSystem.on():
+	if not Run.is_alive:
 		return
 	_repair_step()
 	_stake_step()

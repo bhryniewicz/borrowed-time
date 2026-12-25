@@ -1,7 +1,7 @@
 # Sonda przywołania Maszyny (Grafik, 18.12.2026): prawdziwa gra (main.tscn), zakładka MASZYNY otwarta jak przyciskiem
 # panelu (PanelTabs.open), zakup Maszyny przyciskiem BUILD ekranu (GameAPI.decide build_machine) → zakładka się
-# zamyka, na ekranie głównym promień (MachineSummonFx): po kolei Wyrok (czerwony, pentagram), Pokuta (zielony,
-# wieniec z krzyżem), Próba (biały, waga) w normalnym tempie. `--colors`: te trzy wprost przez decide.
+# zamyka, na ekranie głównym promień (MachineSummonFx): po kolei pułapki trzech rodzin
+# (mech, ecto, tesla) w normalnym tempie. `--colors`: te trzy wprost przez decide.
 # Kadry sekwencji i szczytów zapisuje do `--shots=<katalog>` (seq_<i>.png, peak_<rodzina>.png).
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/machine_summon_probe.tscn --write-movie X.avi --fixed-fps 60 -- --lang=pl [--shots=<katalog>]
@@ -15,8 +15,8 @@ const SIGN_S := 1.32  # kadr znaku na posadzce (kolumna już nitką, Maszyna sto
 
 var _shots := ""
 var _quick := false  # --quick: tylko pierwszy zakup (szybki podgląd)
-var _colors := false  # --colors: tylko kadry szczytu trzech barw (budowa wprost przez decide)
-var _variants := false  # --variants: znaki wagi A/B/C na tej samej Maszynie Próby (kadry var_<znak>.png)
+var _colors := false  # --colors: tylko kadry szczytu trzech rodzin (budowa wprost przez decide)
+var _variants := false  # --variants: znaki wagi A/B/C na tej samej Maszynie (kadry var_<znak>.png)
 var _tabs: PanelTabs
 var _host: Control
 
@@ -53,14 +53,14 @@ func _run() -> void:
 	Run.scrap = 60
 	for i in 8:
 		GameAPI.decide({"id": "debug_add_sand"})
-	for m: StringName in [&"iron_maiden", &"glass_walk", &"key_chest"]:
+	for m: StringName in [&"salt_pump", &"resonance_cage", &"fear_condenser"]:
 		Run.schematics.grant(m, &"debug")
 	var tl := find_children("*", "PanelTabs", true, false)
 	_tabs = tl[0] as PanelTabs
 	_host = find_child("SummonFx", true, false) as Control
 	await _wait(1.2)
 	if _variants:
-		var mid := _build(&"key_chest")
+		var mid := _build(&"fear_condenser")
 		await _watch(mid, false, "")
 		var fv := find_child("Floor", true, false) as FloorView
 		for k: int in [MachineSummonFx.SIGN_SCALES, MachineSummonFx.SIGN_SCALES_B, MachineSummonFx.SIGN_SCALES_C]:
@@ -76,19 +76,19 @@ func _run() -> void:
 		get_tree().quit()
 		return
 	if _colors:
-		for m: StringName in [&"iron_maiden", &"glass_walk", &"key_chest"]:
+		for m: StringName in [&"salt_pump", &"resonance_cage", &"fear_condenser"]:
 			await _watch(_build(m), false, "peak_%s" % String((DB.machine(m) as MachineDef).family))
 			await _wait(0.4)
 		get_tree().quit()
 		return
-	# 1. czerwony – z sekwencją kadrów
-	await _buy_in_tab(&"iron_maiden", true)
+	# 1. pierwsza – z sekwencją kadrów
+	await _buy_in_tab(&"salt_pump", true)
 	await _wait(1.0)
 	if _quick:
 		get_tree().quit()
 		return
-	# 2. zielony i biały – w normalnym tempie, tą samą drogą (zakładka MASZYNY → BUILD)
-	for m: StringName in [&"glass_walk", &"key_chest"]:
+	# 2. dwie kolejne – w normalnym tempie, tą samą drogą (zakładka MASZYNY → BUILD)
+	for m: StringName in [&"resonance_cage", &"fear_condenser"]:
 		await _buy_in_tab(m, false)
 		await _wait(1.0)
 	get_tree().quit()

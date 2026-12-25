@@ -2,7 +2,7 @@
 # posadzce (albo --tab: zębatka → spis → karteczka „stoi: n”) → panel. Bez zapisu Meta, bez samouczka.
 # Użycie: godot --path . res://tests/scenes/machine_panel_probe.tscn --write-movie <out> --fixed-fps 5|30|60 \
 #   --quit-after N -- [opcje]
-#   --machine=<id>  Maszyna (domyślnie iron_maiden; stoi), --stand=a,b – dodatkowe stojące Maszyny
+#   --machine=<id>  Maszyna (domyślnie horn_crusher; stoi), --stand=a,b – dodatkowe stojące Maszyny
 #   --slots=n       tyle gniazd kryształu ma ta Maszyna (podmiana w pamięci, tylko sonda)
 #   --crystals=quartz:2,garnet:1   zapas, --preset=a,b – kryształy już osadzone, --cycles=n – licznik i ostatni łup
 #   --open=1        klik w pierwszą wolną oprawę (zasobnik), --hover=<id> – wskazany kryształ, --insert=<id> – osadzony
@@ -13,14 +13,13 @@
 #   --tour=1        wejście → strzałka w prawo → powrót do Piwnicy → karta z posadzki → rozbiórka → Piwnica
 #                   (klatki kroków w dzienniku: PROBE_AT)
 #   --shot=<png>    zapis ostatniej klatki i koniec (bez --write-movie, z --fixed-fps)
-#   --phase – życie z pętlą piętra (pułapki mają życie)
 #   --locale=pl|en, --motion=reduced
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
 const START := Vector2(1100, 900)
 
-var _o := {"machine": "iron_maiden", "blood": "900"}
+var _o := {"machine": "horn_crusher", "blood": "900"}
 var _c: Control
 var _at := START
 var _film := false
@@ -47,7 +46,7 @@ func _list(key: String) -> PackedStringArray:
 
 
 func _setup() -> void:
-	GameAPI.start_life({"seed": 3, "overrides": {"phase.enabled": true} if _o.has("phase") else {}})
+	GameAPI.start_life({"seed": 3})
 	Run.earn(&"blood", int(_o["blood"]), &"probe")
 	Run.earn(&"souls", 100, &"probe")
 	if _o.has("slots"):
@@ -66,7 +65,6 @@ func _setup() -> void:
 	if _o.has("cycles"):
 		var m := Run.machines.get_inst(_inst(_o["machine"]))
 		m.cycles = int(_o["cycles"])
-		m.last_loot = {"blood": 14, "souls": 0} if m.family != &"penance" else {"souls": 9}
 	var seen: Array = []
 	for n: Dictionary in (Run.snapshot().get("schematics", {}) as Dictionary).get("nodes", []):
 		seen.append(str(n.get("id", "")))

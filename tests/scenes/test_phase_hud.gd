@@ -1,4 +1,4 @@
-# HUD pętli piętra (PhaseHud) w Piwnicy: bez flagi niewidoczny i bez wpływu na układ, licznik i pasek bossa czytają
+# HUD pętli piętra (PhaseHud) w Piwnicy: bez życia niewidoczny i bez wpływu na układ, licznik i pasek bossa czytają
 # snapshot, klik w pasek i Enter wołają właściwą akcję, wybór perka i „Co dalej?” otwierają się na nakładkach logiki
 # i zamykają po wyborze.
 extends GutTest
@@ -35,8 +35,8 @@ func _sync() -> void:
 	_hud.sync(Run.snapshot(), 0.0)
 
 
-func test_hidden_without_the_flag() -> void:
-	GameAPI.start_life({"seed": 3, "overrides": {"phase.enabled": false}})
+func test_hidden_without_a_life() -> void:
+	GameAPI.end_life(&"test")
 	_hud.sign_view.clear()
 	await wait_process_frames(2)
 	assert_false(_hud.visible)
@@ -66,8 +66,91 @@ func test_counter_reads_the_snapshot() -> void:
 	assert_true(FLOW.until(PhaseSystem.OFFER))
 	FLOW.act(PhaseSystem.ACTION_STAY)
 	_sync()
-	assert_true(_hud.timer.visible, "przerwa odlicza")
-	assert_eq(_hud.timer.text(), Hourglass.format_seconds(ceili(Run.phase.to_json()["left_s"])))
+	assert_false(_hud.timer.visible, "przerwę odlicza zegar panelu")
+
+
+func test_panel_clock_counts_the_break_and_returns() -> void:
+	await _start()
+	var niche := _cellar.find_children("*", "HourglassNiche", true, false)[0] as HourglassNiche
+	assert_false(niche.break_shown())
+	assert_true(FLOW.until(PhaseSystem.OFFER))
+	FLOW.act(PhaseSystem.ACTION_STAY)
+	assert_eq(Run.phase.phase, PhaseSystem.BREAK)
+	assert_true(niche.break_shown())
+	assert_eq(niche._timer.text, Hourglass.format_seconds(ceili(Run.phase.to_json()["left_s"])))
+	assert_eq(niche._timer.get_theme_color(&"font_color"), Pal.VOLT)
+	var sand := Run.sand_ticks
+	GameAPI.advance(DB.balance.s_to_ticks(3.0))
+	niche._process(0.0)
+	assert_eq(niche._timer.text, Hourglass.format_seconds(ceili(Run.phase.to_json()["left_s"])))
+	assert_lt(Run.sand_ticks, sand, "zegar piętra leci w tle")
+	assert_true(FLOW.act(PhaseSystem.ACTION_START_WAVE), "pominięta przerwa")
+	assert_eq(niche._timer.text, Hourglass.format_mmss(Run.sand_ticks))
+	assert_ne(niche._timer.get_theme_color(&"font_color"), Pal.VOLT)
+
+
+func _seconds_left(s: float) -> void:
+	Run.sand_ticks = DB.balance.s_to_ticks(s)
+	GameAPI.advance(1)
+
+
+func test_low_time_is_red_and_ticks_every_second() -> void:
+	Settings.reduce_motion = false
+	var hub := AudioHub.new()
+	add_child_autofree(hub)
+	await _start()
+	var niche := _cellar.find_children("*", "HourglassNiche", true, false)[0] as HourglassNiche
+	var low := float(DB.balance.get_value("ui.low_time_seconds", 0.0))
+	_seconds_left(low + 5.0)
+	niche.refresh()
+	assert_ne(niche._timer.get_theme_color(&"font_color"), Pal.ALARM)
+	assert_eq(hub.last_ids.count(HourglassNiche.TICK_SOUND), 0)
+	niche._process(1.0)
+	var y := niche._timer.position.y
+	_seconds_left(low)
+	niche.refresh()
+	assert_eq(niche._timer.get_theme_color(&"font_color"), Pal.ALARM)
+	assert_eq(hub.last_ids.count(HourglassNiche.TICK_SOUND), 1)
+	assert_eq(niche._timer.position.y, y - HourglassNiche.TICK_UP, "drgnięcie")
+	for i in 2:
+		niche._process(HourglassNiche.TICK_S)
+	assert_eq(niche._timer.position.y, y)
+	assert_eq(hub.last_ids.count(HourglassNiche.TICK_SOUND), 1, "raz na sekundę")
+	Settings.reduce_motion = true
+	hub.set(&"_last_ms", {})
+	_seconds_left(low - 1.0)
+	niche.refresh()
+	assert_eq(hub.last_ids.count(HourglassNiche.TICK_SOUND), 2)
+	assert_eq(niche._timer.position.y, y, "„Ogranicz ruch” – sam kolor i dźwięk")
+
+
+func test_no_low_time_alarm_during_the_break() -> void:
+	await _start()
+	var niche := _cellar.find_children("*", "HourglassNiche", true, false)[0] as HourglassNiche
+	assert_true(FLOW.until(PhaseSystem.OFFER))
+	FLOW.act(PhaseSystem.ACTION_STAY)
+	_seconds_left(10.0)
+	niche.refresh()
+	assert_eq(niche._timer.get_theme_color(&"font_color"), Pal.VOLT)
+	assert_false(niche.low_time())
+	assert_true(FLOW.act(PhaseSystem.ACTION_START_WAVE))
+	assert_eq(niche._timer.get_theme_color(&"font_color"), Pal.ALARM, "po przerwie wraca zegar piętra")
+
+
+func test_horde_payment_shows_before_the_reward_and_never_at_the_start() -> void:
+	FLOW.start({"phase.reward.choices": 3})
+	_hud.sign_view.clear()
+	await wait_process_frames(2)
+	assert_true(FLOW.act(PhaseSystem.ACTION_START_WAVE))
+	await wait_process_frames(2)
+	assert_eq(_hud.pay.texts(), [] as Array[String], "start fali – bez kwitu")
+	assert_true(FLOW.until(PhaseSystem.REWARD))
+	await wait_process_frames(3)
+	assert_eq(_hud.pay.texts()[0], "ZAPŁATA ZA HORDĘ")
+	assert_eq(_hud.offer.reward.state, ChoiceFullscreen.St.HIDDEN, "nagroda czeka")
+	await wait_until(func() -> bool: return _hud.offer.reward.state == ChoiceFullscreen.St.OPEN, 4.0)
+	assert_false(_hud.pay.pending())
+	assert_eq(_hud.offer.reward.state, ChoiceFullscreen.St.OPEN)
 
 
 func test_bar_click_and_enter_start_the_right_thing() -> void:
@@ -104,7 +187,7 @@ func test_boss_bar_shows_the_last_hit() -> void:
 
 
 func _pick(s: ChoiceFullscreen, i: int) -> void:
-	await wait_until(func() -> bool: return s.state == ChoiceFullscreen.St.OPEN, 3.0)
+	await wait_until(func() -> bool: return s.state == ChoiceFullscreen.St.OPEN, 8.0)  # po stemplu i zapłacie
 	s.pick(i)
 	await wait_for_signal(s.closed, 4.0)
 
@@ -137,7 +220,7 @@ func test_last_wave_leaves_only_the_way_down() -> void:
 func test_clock_stands_while_the_offer_is_open() -> void:
 	await _start()
 	assert_true(FLOW.until(PhaseSystem.OFFER))
-	await wait_process_frames(2)
+	await wait_until(func() -> bool: return _hud.offer.screen.state == ChoiceFullscreen.St.OPEN, 8.0)
 	assert_eq(_hud.offer.screen.state, ChoiceFullscreen.St.OPEN)
 	assert_true(Hourglass.is_paused_by(Hourglass.PAUSE_PHASE_OFFER))
 	var sand := Run.sand_ticks

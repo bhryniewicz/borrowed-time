@@ -1,5 +1,5 @@
 # PhaseHud – HUD pętli piętra w Piwnicy (24.12.2026, tylko przy fladze `phase.enabled` – bez niej niewidoczny i bez
-# wpływu na układ): pasek fal na małym sztandarze (PhasePlaque), pod nim zegarek przerwy (PhaseTimer) albo życie
+# wpływu na układ): pasek fal na małym sztandarze (PhasePlaque), pod nim „BEZ LIMITU” (PhaseTimer) albo życie
 # bossa (PhaseBossBar) i trwające zaklęcia (PhaseSpellRow), bardzo delikatna poświata brzegów pola (zielona
 # w przygotowaniu, czerwona w walce) i „Co dalej?” (PhaseOfferFlow, także wybór perka po hordzie).
 # TYMCZASOWO (autor 24.12.2026: przycisk startu „nie ma istnieć”; miejsce startu do decyzji): `start_wave` /
@@ -15,7 +15,7 @@ extends Control
 const GLOW_BATTLE := 0.16
 const GLOW_PREP := 0.09
 const GLOW_PULSE := 0.25  # część siły, o którą światło przygasa w pulsie
-const TOP := 5.0
+const TOP := 28.0  # pasek fal od górnej krawędzi (autor 25.12.2026: odsunięty; było 5)
 const BAR_GAP := 8.0
 const BOSS_TOP := 12.0
 const ENTER_STEPS: Array[int] = [-110, -60, -26, -8, 0]
@@ -29,6 +29,8 @@ const SHADER := preload("res://shaders/phase_glow.gdshader")
 const DECISIONS: Array[StringName] = [PhaseSystem.REWARD, PhaseSystem.OFFER]  # decyzja na cały ekran
 const START := {PhaseSystem.HORDE_READY: PhaseSystem.ACTION_START_HORDE}  # pozostałe fazy: start_wave
 
+var pay: PhasePaySlip  # zapłata po hordzie wisi przed nagrodą i „Co dalej?”
+var late := false  # obraz czeka na bębny – logika jest już po hordzie
 var sign_view: FloorSign  # sztandar piętra – HUD czeka, aż zniknie
 var plaque := PhasePlaque.new()
 var boss := PhaseBossBar.new()
@@ -106,18 +108,20 @@ func sync(snap: Dictionary, delta: float) -> void:
 	var on := bool(p.get("enabled", false))
 	if on:
 		hold.tick(delta)
-		if _late(p, delta):
+		late = _late(p, delta)
+		if late:
 			p = _last
 		else:
 			_last = p
-			if BossEndStamp.playing == null:  # najpierw stempel, potem nagroda i „Co dalej?”
+			if BossEndStamp.playing == null and not _paying():  # stempel, zapłata, potem nagroda i „Co dalej?”
 				offer.sync(snap)
 	else:
 		hold.drop()
+		late = false
 		_last = {}
 		_kill_t = 0.0
 	var show_it := on and (sign_view == null or not sign_view.busy()) \
-		and not StringName(str(p.get("phase", ""))) in DECISIONS  # nie prześwituje pod „Co dalej?”
+		and (_paying() or not StringName(str(p.get("phase", ""))) in DECISIONS)  # nie prześwituje pod „Co dalej?”
 	if not show_it:
 		visible = false
 		calls.clear()
@@ -135,6 +139,10 @@ func sync(snap: Dictionary, delta: float) -> void:
 	_sync_start(StringName(str(p.get("phase", ""))), delta)
 	_sync_glow(str(p.get("mode", "")) == String(PhaseSystem.MODE_BATTLE), delta)
 	_place()
+
+
+func _paying() -> bool:
+	return pay != null and pay.pending()
 
 
 ## Horda skończyła się w logice zaklęciem, którego bębny jeszcze jadą: HUD zostaje przy hordzie (boss na zero),

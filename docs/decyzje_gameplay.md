@@ -337,3 +337,7 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Do namysłu:** sloty jako „meble" wmalowane w salę. Zastrzeżenie autora: jeśli dojdą jednostki biegające po sali, zrobi się to dużo bardziej skomplikowane.
 - **Pewnik:** w obrębie jednego piętra układ pomieszczenia (miejsca na pułapki) jest STAŁY – nie zmienia się co falę/rundę.
 - **Otwarte, większy temat:** co się dzieje z pułapkami i układem przy przechodzeniu MIĘDZY piętrami.
+- **Deszcz monet (zmiana, 25.12 noc):** zamiana pól bębnów na monety odpada na razie. Robocza wersja: zaklęcie daje **więcej monet za zabite stwory** przez pewien czas; działa od razu w walce. Autor nie rozwija teraz tej mechaniki.
+- **Złom → „Zawory" (nazwa dla gracza; 25.12 noc).** Wewnętrzne id waluty zostaje `scrap`. Ikona: w pasku walut czerwone koło z ukosa (minimalnie pomniejszone), na bębnach koło na wprost (do sprawdzenia w kontekście).
+- **Klimat:** steampunk rośnie, średniowiecze trochę ustępuje – na razie dopuszczalne. Średniowieczne MUSI zostać: religijne pomieszczenia, sztandary, druki na „papirusie".
+- **Stal** (`steel` `#a9adb8`, `steel-dark` `#74778a`) dodana do palety na próbę jako kolor metalu maszyn (paleta: 27 tokenów).

@@ -16,7 +16,7 @@ const GRID: Array[String] = ["key", "hourglass", "blood", "skull", "soul", "crow
 const LINES := {"row": [3, 4, 5], "diag": [0, 4, 8]}
 const SYMBOLS := {"storm": "bolt", "rain": "rain", "overtime": "overtime"}
 const PLACE_AT := 0.9  # overtime: ofiary idą do Maszyn tyle przed wajchą
-const MACHINES: Array[String] = ["iron_maiden", "key_chest", "clock_collar"]
+const MACHINES: Array[String] = ["salt_pump", "fear_condenser", "penance_clock"]
 
 var _skill := "storm"
 var _ash := false
@@ -87,13 +87,9 @@ func _process(delta: float) -> void:
 		print("probe: pull %s" % GameAPI.decide({"id": "pull_lever", "params": {}}).get("ok"))
 
 
-## Każda wolna Maszyna dostaje jednego Potępionego.
+## Stwory na wolnych pierścieniach.
 func _place() -> void:
-	for _i in Run.machines.idle_machines().size():
-		for a: Dictionary in GameAPI.available_actions():
-			if str(a.get("id", "")) == "place_victim" and bool(a.get("enabled", false)):
-				print("probe: place %s" % GameAPI.decide({"id": "place_victim", "params": a["params"]}).get("ok"))
-				break
+	Run.chute.spawn_batch(Run.chute.free_rings(), false)
 
 
 func _on_spun(p: Dictionary) -> void:

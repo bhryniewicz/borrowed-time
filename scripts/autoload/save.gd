@@ -200,6 +200,9 @@ func apply_run_dict(d: Dictionary) -> String:
 	if not state is Dictionary:
 		return "state"
 	var st: Dictionary = state
+	# Zapis dawnej gry (bez petli pietra) – nie ma czego wznowic.
+	if int(((st.get("systems", {}) as Dictionary).get("phase", {}) as Dictionary).get("depth", 0)) <= 0:
+		return "old_game"
 	EventBus.mute()
 	Rng.set_seed(int(d.get("seed", 0)))
 	Hourglass.reset()
@@ -216,8 +219,6 @@ func apply_run_dict(d: Dictionary) -> String:
 	for name: Variant in systems:
 		if roots.has(str(name)):
 			codec.decode_fields(roots[str(name)], systems[name])
-	if not systems.has("phase"):
-		Run.phase.active = false  # zapis sprzed petli pietra gra dalej po staremu, takze przy wlaczonej fladze
 	codec.finish()
 	Rng.restore(d.get("rng", {}))
 	EventBus.unmute()

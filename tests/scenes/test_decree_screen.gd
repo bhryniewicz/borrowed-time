@@ -8,12 +8,14 @@ const SCENE := preload("res://scenes/screens/shackles/shackle_pick.tscn")
 func before_each() -> void:
 	EventBus.disable_log()
 	Meta.reset()
+	DB.balance.override("years.shackles_offered", true)  # ekran na dawnych Kajdanach (dzis poza pula)
 	GameAPI.start_life({"seed": 5})
 
 
 func after_each() -> void:
 	Settings.reduce_motion = false
 	GameAPI.end_life(&"test")
+	DB.reset_overrides()
 	Meta.reset()
 
 

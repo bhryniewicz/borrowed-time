@@ -18,11 +18,10 @@ const BY_PLAYER: StringName = &"player"
 const BY_SPELL: StringName = &"spell"
 
 
-## Nowa Maszyna: pelne zycie wg tieru (poza petla pietra hp_max 0 = bez zycia).
+## Nowa Maszyna: pelne zycie wg tieru.
 static func setup(m: MachineSystem.MachineInst) -> void:
-	if PhaseSystem.on():
-		m.hp_max = max_hp(DB.machine(m.def_id) as MachineDef)
-		m.hp = m.hp_max
+	m.hp_max = max_hp(DB.machine(m.def_id) as MachineDef)
+	m.hp = m.hp_max
 
 
 static func max_hp(def: MachineDef) -> int:

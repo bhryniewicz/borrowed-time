@@ -1,6 +1,6 @@
 # ReelModeSwap – przemiana automatu zwykły ↔ bitewny (25.12.2026, przełącznik `ui.reel_mode_swap`): roleta na oknie
-# bębnów, para ze szwu i tabliczka trybu nad oknem. Sama nic nie wie o grze: BattleSkin podaje czas przemiany,
-# wygląd i to, czy tabliczka ma wisieć. Ta sama taśma w obie strony. Pozycje i tempo: art/v3/three/roj_25_12/
+# bębnów i para ze szwu (tabliczka: BattleSkin.SHOW_MODE_BADGE). Sama nic nie wie o grze: BattleSkin podaje czas
+# przemiany, wygląd i to, czy tabliczka ma wisieć. Ta sama taśma w obie strony. Pozycje i tempo: art/v3/three/roj_25_12/
 # reel_mode_swap/README.md (px panelu 519×1080).
 class_name ReelModeSwap
 extends Control

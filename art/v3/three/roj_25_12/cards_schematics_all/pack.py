@@ -63,17 +63,19 @@ def keep_long(thin, near):
 
 
 def tones(raw, k):
-    """Ton bryły z gotowego sprite'a (ten sam kadr co bufor front): 1 żar i czerwone szkło, 2 tkanina, 3 jasne (kość, sól, tarcza), 0 reszta."""
+    """Ton bryły z gotowego sprite'a (ten sam kadr co bufor front): 1 żar i czerwone szkło, 2 tkanina, 3 jasne (kość, sól, tarcza), 4 prąd (niebieski), 0 reszta."""
     f = np.fromfile(raw / f"{k}_front.raw", "u1").reshape(N, N, 4)[::-1].astype(int)
     part = f[..., 0] + 256 * f[..., 1]
-    spr = np.asarray(Image.open(ROOT / f"assets/sprites/v3/roj/trap_{k}.png").convert("RGBA")).reshape(N, 2, N, 2, 4)[:, 0, :, 0].astype(int)
+    spr = np.asarray(Image.open(ROOT / f"assets/sprites/v3/roj/trap_v3_{k}.png").convert("RGBA")).reshape(N, 2, N, 2, 4)[:, 0, :, 0].astype(int)
     out = np.zeros(max(65536 // 8, part.max() + 1), int)
     r, g, b, a = np.moveaxis(spr, -1, 0)
     top = np.maximum(g, b)
     red, cloth, hot, pale = (r > 1.7 * top) & (r > 60), (r > 2.3 * top) & (r > 36), r > 165, (np.minimum(np.minimum(r, g), b) > 125) & (a > 0)
+    volt = (b > r + 24) & (b > g + 12) & (a > 0)
     for p in np.unique(part[part > 0]):
         m = part == p
-        if red[m].mean() > .5 and hot[m].mean() > .22: out[p] = 1
+        if volt[m].mean() > .45: out[p] = 4
+        elif red[m].mean() > .5 and hot[m].mean() > .22: out[p] = 1
         elif cloth[m].mean() > .5: out[p] = 2
         elif pale[m].mean() > .45: out[p] = 3
     return out
@@ -190,6 +192,7 @@ def card(raw, k, seed):
     v[hatch & (tone == 0)] = T["flesh-dark"]
     v[glow] = T["bone-shade"]; v[glow & (lit > .72)] = T["bone"]; v[glow & ((gx + gy) % 3 == 0) & ((lit < .72) | (gx % 2 == 0))] = T["blood"]
     v[cloth & (gx % 2 == 0)] = T["scab"]
+    v[solid & (tone == 4) & ((gx + gy) % 3 == 0)] = T["volt-dark"]
     v[thin] = T["ash-light"]; v[heavy] = T["void-2"]; v[sil] = T["void"]
     im = Image.fromarray(img); d = ImageDraw.Draw(im)
     # Druk firmowy: podwójny margines, belka nagłówka, linie – jak kwit Sklepu.

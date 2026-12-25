@@ -1,10 +1,13 @@
 extends GutTest
 # Kregi (data/circles.json): dziedziczenie, 2 karty Kajdan w kazdym Kregu, Krag VI rzadsi Naznaczeni, --override.
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const Fx := preload("res://tests/fixtures/shackle_fixtures.gd")
 
 
 func before_each() -> void:
+	Calm.apply()
+	DB.balance.override("years.shackles_offered", true)
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
@@ -33,8 +36,8 @@ func test_nine_circles_inherit() -> void:
 func test_every_circle_two_choices() -> void:
 	for n in range(1, DB.circle_count() + 1):
 		var ys := _life(n)
-		Run.chute.waves = ys.stage_waves()[0]
-		ys.on_wave()
+		ys.pending.append({"stage": 0, "n": 1, "of": 1})
+		ys._maybe_open()
 		var cards: Array = ys.offer["cards"]
 		assert_eq(cards.size(), 2, "Krag %d" % n)
 		assert_ne(cards[0], cards[1], "rozne karty")

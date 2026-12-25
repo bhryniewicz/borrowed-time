@@ -3,32 +3,30 @@
 # od manifestu: po `machines_v6.py revert` ta sama sonda pokazuje v3.
 # Użycie: godot --path . res://tests/scenes/machines_v5_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 8 -- [--state=cellar|work|kill] [--defs=a,b,c] [--helpers] [--filter=linear|nearest]
-#   [--motion=reduced] [--place=N] [--wait=S]
+#   [--motion=reduced] [--wait=S]
 # --helpers: Kat/Spowiednik przy pierwszych Maszynach; --filter: nadpisuje `floor_filter` wpisów v6 w pamięci
 # (porównanie Nearest/Linear ×floor_scale bez zmiany manifestu).
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
-const DEFS := [&"sand_cage", &"acid_vat", &"blood_jar", &"breath_chamber", &"clock_collar", &"iron_maiden",
-	&"needle_chair", &"cage_of_shame", &"coil_of_fate", &"great_wheel", &"glass_walk"]
+const WAVE_S := 6.0
+const DEFS := [&"fear_condenser", &"soul_separator", &"resonance_cage", &"ecto_still", &"penance_clock",
+	&"salt_pump", &"exorcism_bell", &"sigil_projector", &"seal_generator", &"sacred_light", &"mist_compressor"]
 
 var _state := "cellar"
 var _defs: Array = DEFS
 var _helpers := false
-var _wait := 0.0  # --wait=S: czas gry przed kładzeniem ofiar (pierwsza fala z Zsypu)
-var _place := 99  # --place=N: ofiary tylko na pierwsze N Maszyn (reszta czeka przy pierścieniach)
+var _wait := 0.0  # --wait=S: ile sekund fali minęło przed zrzutem (domyślnie WAVE_S)
 
 
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--state="):
 			_state = a.get_slice("=", 1)
-		elif a.begins_with("--defs="):  # np. --defs=great_wheel,coil_of_fate (posadzka mieści nie wszystkie)
+		elif a.begins_with("--defs="):  # np. --defs=sacred_light,seal_generator (posadzka mieści nie wszystkie)
 			_defs = Array(a.get_slice("=", 1).split(",")).map(func(x: String) -> StringName: return StringName(x))
 		elif a.begins_with("--wait="):
 			_wait = float(a.get_slice("=", 1))
-		elif a.begins_with("--place="):
-			_place = int(a.get_slice("=", 1))
 		elif a == "--helpers":
 			_helpers = true
 		elif a.begins_with("--filter="):
@@ -54,34 +52,15 @@ func _setup() -> void:
 		for i in mini(4, ms.size()):
 			var h := Run.helpers.add(&"executioner" if i % 2 == 0 else &"confessor", &"probe")
 			_decide(&"helper_assign", {"helper": h.id, "machine": int(ms[i]["id"])})
-	if _state == "work":
+	if _state in ["work", "kill"]:  # pułapki ładują się i biją; kill – stwory giną od pierwszego ciosu (D270: bez plam)
 		await get_tree().process_frame
-		if _wait > 0.0:
-			GameAPI.advance(DB.balance.s_to_ticks(_wait))
+		GameAPI.decide({"id": PhaseSystem.ACTION_START_WAVE})
+		for i in ceili(_wait if _wait > 0.0 else WAVE_S):
+			GameAPI.advance(DB.balance.s_to_ticks(1.0))
 			await get_tree().process_frame
-		var placed := 0
-		for m: Dictionary in Run.snapshot()["machines"]:
-			var v := _first_victim()
-			if placed >= _place:
-				break
-			placed += 1
-			if v >= 0 and m["state"] == "idle":
-				GameAPI.decide({"id": "place_victim", "params": {"victim": v, "machine": int(m["id"])}})
-		GameAPI.advance(DB.balance.s_to_ticks(2.0))
-	if _state == "kill":  # D270: Maszyny Wyroku kończą cykl – dymek łupu z `icon_kill`, bez plamy
-		await get_tree().process_frame
-		for m: Dictionary in Run.snapshot()["machines"]:
-			var v := _first_victim()
-			if v >= 0 and m["state"] == "idle":
-				GameAPI.decide({"id": "place_victim", "params": {"victim": v, "machine": int(m["id"])}})
-		GameAPI.advance(DB.balance.s_to_ticks(_wait if _wait > 0.0 else 5.6))  # tuż przed końcem cyklu (6 s)
-
-
-func _first_victim() -> int:
-	for r: Variant in Run.snapshot()["chute"]["rings"]:
-		if r != null:
-			return int(r["id"])
-	return -1
+		if _state == "kill":
+			for v: VictimSystem.VictimInst in Run.chute.waiting():
+				TrapSystem.set_hp(v, 1.0)
 
 
 func _decide(id: StringName, params := {}) -> void:

@@ -11,6 +11,10 @@ var flow: ControllerVisitFlow
 func before_each() -> void:
 	EventBus.disable_log()
 	Meta.reset()
+	DB.balance.override("reels.visit.first_floor_min_spins", 0)  # bez bezpiecznikow wizyty
+	DB.balance.override("reels.visit.min_spins_between", 0)
+	DB.balance.override("reels.visit.max_per_floor", 100)
+	DB.balance.override("years.shackles_offered", true)  # ekran na dawnych Kajdanach (dzis poza pula)
 	GameAPI.start_life({"seed": 100})
 	DB.balance.override("reels.bonus.spins", 0)
 	Settings.reduce_motion = true
@@ -57,6 +61,7 @@ func test_cards_and_pick() -> void:
 
 
 func test_empty_pool_has_no_cards() -> void:
+	(DB.defs[&"decrees"] as Dictionary).clear()  # ani Kajdan, ani Rozporzadzen; wraca z DB.reset_overrides
 	for d in YearsSystem.all_shackles():
 		Run.years_sys.shackles.append(d.id)
 	DB.balance.override("reels.symbols", [VISIT])

@@ -1,5 +1,5 @@
 extends GutTest
-# Zaplata za fale (phase.wave_pay) zamiast lupu z Maszyn (phase.machine_loot false).
+# Zaplata za fale (phase.wave_pay): nic na starcie, wyplata po oczyszczeniu wpisu planu.
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -54,8 +54,3 @@ func test_kills_pay_nothing() -> void:
 		GameAPI.advance(1)
 	assert_eq([Run.blood, Run.souls], [0, 0])
 	assert_eq(rec.call(&"count", "currency_changed"), 0)
-
-
-func test_old_game_still_pays() -> void:
-	GameAPI.start_life({"seed": 1})
-	assert_true(ResolveSystem.pays(), "poza petla pietra bez zmian")

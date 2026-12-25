@@ -19,14 +19,14 @@ pi.W = pi.H = 84
 OUT = pi.ROOT / "assets/ui/machines/build"
 B = {"bone": ["flesh-dark", "flesh", "bone-shade", "bone", None], "iron": ["wall-seam", "panel", "ash-light", "flesh", None],
      "steel": ["panel", "ash-light", "flesh-dark", "bone", None],
-     "wood": ["scab-deep", "scab-dark", "flesh-dark", "flesh", None], "gold": ["gold-dark", "gold", "gold", "bone", None],
-     "coil": ["gold-dark", "gold-dark", "gold", None, None], "green": ["grace-dark", "grace", "grace", "bone-shade", None],
+     "wood": ["scab-deep", "scab-dark", "flesh-dark", "flesh", None], "tin": ["ash-light", "flesh-dark", "flesh", "bone", None], "bolt": ["volt", "volt", "volt", "bone", None],
+     "coil": ["volt-dark", "volt-dark", "volt", None, None], "green": ["grace-dark", "grace", "grace", "bone-shade", None],
      "dark": ["void"] * 3 + [None, None], "well": ["iron-shadow", "void-2", "void-2", None, None],
      "red": ["blood", "alarm", "alarm", None, None], "blood": ["blood"] * 3 + [None, None]}
 O = {"bone": ["void-2", "wall-seam", "panel", "ash-light", None], "iron": ["iron-shadow", "void-2", "wall-seam", None, None],
      "well": ["void-deep"] * 3 + [None, None], "red": ["scab-deep", "scab-dark", "scab-dark", None, None]}
-PARTS = {"mech": {1: "bone", 2: "iron", 3: "wood", 4: "steel", 5: "steel", 6: "gold", 7: "blood", 8: "steel"},
-         "tesla": {1: "iron", 2: "dark", 3: "coil", 4: "bone", 5: "gold", 6: "bone", 7: "coil"},
+PARTS = {"mech": {1: "bone", 2: "iron", 3: "wood", 4: "steel", 5: "steel", 6: "tin", 7: "blood", 8: "steel"},
+         "tesla": {1: "iron", 2: "dark", 3: "coil", 4: "bone", 5: "bolt", 6: "bone", 7: "coil"},
          "ecto": {1: "bone", 2: "bone", 3: "iron", 4: "dark", 5: "green", 6: "dark"},
          "seal": {1: "bone", 2: "well", 3: "bone", 4: "red", 5: "iron"}}
 

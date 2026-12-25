@@ -1,11 +1,13 @@
-extends "res://tests/fixtures/legacy_test.gd"
+extends GutTest
 # M11 §12: odblokowania postaci (H3) – tylko na rozliczeniu zycia, postep laczny w Meta, any/all, kolejka plansz,
 # stary zapis = Skazaniec.
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const EventRecorder := preload("res://tests/fixtures/event_recorder.gd")
 
 
 func before_each() -> void:
+	Calm.apply()
 	EventBus.disable_log()
 	GameAPI.end_life(&"test")
 	GameAPI.max_ticks = 0
@@ -115,7 +117,7 @@ func test_mode_all() -> void:
 	var d := CharacterDef.new()
 	d.id = &"twin_test"
 	d.name_key = "CHAR_BUTCHER_NAME"
-	d.start_machine = &"key_chest"
+	d.start_machine = &"horn_crusher"
 	d.order = 99
 	d.boon = [{"type": "stat_mod", "stat": "start_sand", "op": "add", "value": 5}] as Array[Dictionary]
 	d.bane = [{"type": "stat_mod", "stat": "sand_rate_mult", "op": "mult", "value": 1.05}] as Array[Dictionary]

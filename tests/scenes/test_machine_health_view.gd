@@ -53,20 +53,19 @@ func _click(c: Control, double := false) -> void:
 	c.gui_input.emit(e)
 
 
-func test_no_health_without_the_flag() -> void:
-	GameAPI.start_life({"seed": 3, "overrides": {"phase.enabled": false}})
-	await wait_seconds(POLL)
-	assert_false(_health().visible)
-	assert_false(_health().bar_visible())
-	assert_false(_health().button().visible)
-
-
-func test_bar_shows_in_a_fight_or_when_hurt() -> void:
+func test_bar_shows_only_when_hurt_and_above() -> void:
 	await _start()
 	assert_false(_health().bar_visible(), "przygotowanie, pełne życie")
 	assert_true(FLOW.act(PhaseSystem.ACTION_START_WAVE))
 	await wait_process_frames(2)
-	assert_true(_health().bar_visible(), "trwa fala")
+	assert_false(_health().bar_visible(), "fala, ale nic jeszcze nie ubyło")
+	Run.phase.health._hurt(_inst(), 1.0)
+	await wait_process_frames(2)
+	assert_true(_health().bar_visible(), "obita")
+	assert_lt(_health().bar_rect().end.y, 0.0, "nad bryłą")
+	Run.phase.health.repair_all()
+	await wait_process_frames(2)
+	assert_false(_health().bar_visible(), "naprawiona do pełna")
 	assert_false(_health().button().visible, "w walce się nie naprawia")
 
 
@@ -186,6 +185,11 @@ func test_wave_payment_slip() -> void:
 	assert_eq(slip.texts(), ["ZAPŁATA ZA FALĘ", "+50", "+1"] as Array[String])
 	await wait_seconds(PhasePaySlip.STAY_S + 0.2)
 	assert_false(slip.busy())
+	EventBus.emit(&"wave_paid", {"kind": "wave", "boss": "", "pay": {"blood": 50}, "depth": 1, "wave": 1})
+	await wait_process_frames(3)
+	assert_true(slip.pending())
+	EventBus.emit(&"wave_started", {"depth": 1, "wave": 2, "kind": "wave", "boss": "", "count": 1})
+	assert_false(slip.pending(), "następna fala zdejmuje kwit")
 
 
 func test_payment_flies_and_the_counter_waits() -> void:

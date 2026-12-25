@@ -1,6 +1,6 @@
 {
-  "_howto": "Poziomy trudności Kręgów (decyzja autora 21.12.2026): 9 Kręgów × 3 poziomy. Wygrana poziomu = przejście wszystkich jego fal; poziom n otwiera n+1, następny Krąg dopiero po zamknięciu wszystkich poziomów poprzedniego. Różnica między poziomami = TYLKO tempo piasku (sand_mult mnoży Hourglass.rate()). levels: [{level, sand_mult}] – wspólne dla wszystkich Kręgów; tytuł i opis zlecenia per Krąg: UI_LEVEL_<krąg>_<poziom>_NAME / _DESC w locale/strings.csv. circles: [{circle, waves: [fale poziomu 1, 2, 3]}] – 0 = bez końca. shackle_wave_pcts: progi Kajdan jako ułamek liczby fal poziomu (etap i wchodzi po fali ceil(pct × fale); liczba Kajdan na etap – stage_counts w circles.json). Kod: scripts/systems/level_system.gd. Nadpisanie w pamięci: --override=levels.waves.<krąg>.<poziom>=n, levels.sand_mult.<poziom>=x, levels.shackle_wave_pcts=[…].",
-  "_note": "ROBOCZE: fale 60 + 5 na Krąg (fala co 12 s; startowe 600 s piasku = ok. 50 fal bez niczego, boty na świeżym koncie dochodzą do 37–56), sand_mult 1 / 1.2 / 1.4 (zlecenie 21.12.2026), progi Kajdan równo co 1/7 fal. Do pomiaru Analityka.",
+  "_howto": "Poziomy trudności Kręgów (decyzja autora 21.12.2026): 9 Kręgów × 3 poziomy. Od 26.12.2026 przebieg biegu prowadzi data/floors.json, waves zostaje dla teczek UI i migracji rekordów. Poziom n otwiera n+1, następny Krąg dopiero po zamknięciu wszystkich poziomów poprzedniego. Różnica między poziomami = TYLKO tempo piasku (sand_mult mnoży Hourglass.rate()). levels: [{level, sand_mult}] – wspólne dla wszystkich Kręgów; tytuł i opis zlecenia per Krąg: UI_LEVEL_<krąg>_<poziom>_NAME / _DESC w locale/strings.csv. circles: [{circle, waves: [fale poziomu 1, 2, 3]}] – 0 = bez końca. Kod: scripts/systems/level_system.gd. Nadpisanie w pamięci: --override=levels.waves.<krąg>.<poziom>=n, levels.sand_mult.<poziom>=x.",
+  "_note": "ROBOCZE: fale 60 + 5 na Krąg (fala co 12 s; startowe 600 s piasku = ok. 50 fal bez niczego, boty na świeżym koncie dochodzą do 37–56), sand_mult 1 / 1.2 / 1.4 (zlecenie 21.12.2026). Do pomiaru Analityka.",
   "levels": [
     {"level": 1, "sand_mult": 1.0},
     {"level": 2, "sand_mult": 1.2},
@@ -16,6 +16,5 @@
     {"circle": 7, "waves": [90, 90, 90]},
     {"circle": 8, "waves": [95, 95, 95]},
     {"circle": 9, "waves": [100, 100, 100]}
-  ],
-  "shackle_wave_pcts": [0.143, 0.286, 0.429, 0.571, 0.714, 0.857]
+  ]
 }

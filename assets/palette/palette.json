@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "_note": "GENEROWANY przez tools/sync_palette.py z assets/palette/tokens.json – nie edytuj ręcznie. 25 tokenów: 24 kryjących (colors) + bulb-glow (alpha, tylko w scenie, nigdy w PNG). Nazwy = tokeny systemu designu.",
+  "_note": "GENEROWANY przez tools/sync_palette.py z assets/palette/tokens.json – nie edytuj ręcznie. 27 tokenów: 26 kryjących (colors) + bulb-glow (alpha, tylko w scenie, nigdy w PNG). Nazwy = tokeny systemu designu.",
   "colors": {
     "void": "#1b1a1d",
     "void-2": "#24232a",
@@ -24,8 +24,10 @@
     "scab-deep": "#2a1517",
     "gold": "#c79f52",
     "gold-dark": "#7f5f30",
-    "volt": "#6aa9d8",
-    "volt-dark": "#325a82"
+    "volt": "#559fe8",
+    "volt-dark": "#275290",
+    "steel": "#a9adb8",
+    "steel-dark": "#74778a"
   },
   "alpha": {
     "bulb-glow": "rgba(243, 216, 216, 0.08)"
@@ -54,7 +56,9 @@
     "O": "gold",
     "o": "gold-dark",
     "E": "volt",
-    "e": "volt-dark"
+    "e": "volt-dark",
+    "M": "steel",
+    "m": "steel-dark"
   },
   "rules": {
     "allow_transparent": true,

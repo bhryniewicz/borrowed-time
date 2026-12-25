@@ -1,8 +1,9 @@
 extends GutTest
 # Poziomy trudnosci Kregow (decyzje autora 21.12 i 26.12.2026, LevelSystem): wszystko otwarte od startu, bez planszy
-# Kregu, cel = pierwszy niezamkniety, powtorki, wygrana ostatnia fala, tempo piasku, Kajdany od numeru fali, rekordy,
+# Kregu, cel = pierwszy niezamkniety, powtorki, wygrana, tempo piasku, rekordy,
 # migracja zapisu 6 → 7, ksztalt snapshot.levels, wylaczone Lata i martwa tresc.
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const Flow := preload("res://tests/fixtures/flow.gd")
 
@@ -10,6 +11,7 @@ var rec: RefCounted = null
 
 
 func before_each() -> void:
+	Calm.apply()
 	EventBus.disable_log()
 	GameAPI.end_life(&"test")
 	Flow.reset_between()
@@ -37,13 +39,13 @@ func _begin(circle: int, level: int) -> Dictionary:
 	return GameAPI.decide({"id": "begin_life", "params": {"circle": circle, "level": level, "seed": 7}})
 
 
-## Zycie na poziomie zakonczone wygrana (fale przeskoczone).
+## Zycie na poziomie zakonczone wygrana (pietra przeskoczone).
 func _close(circle: int, level: int) -> Dictionary:
 	assert_true(_begin(circle, level)["ok"], "%d:%d" % [circle, level])
 	Run.chute.waves = LevelSystem.waves(circle, level)
-	Run.chute.wave_left_ticks = 1
-	GameAPI.advance(2)
-	assert_false(Run.is_alive, "ostatnia fala minela – koniec zycia")
+	Run.phase.won = true
+	GameAPI.advance(1)
+	assert_false(Run.is_alive, "boss ostatniego pietra padl – koniec zycia")
 	return GameAPI.last_summary
 
 
@@ -135,22 +137,6 @@ func test_old_save_with_circle_queue() -> void:
 	assert_eq([Run.circle, Run.level], [2, 1])
 
 
-func test_win_needs_last_wave_interval() -> void:
-	DB.balance.override("levels.waves.1.1", 3)
-	DB.balance.override("levels.shackle_wave_pcts", [])
-	_begin(1, 1)
-	var start_wave := Run.chute.waves
-	assert_eq(int(Run.chute.to_json()["waves_total"]), 3)
-	while Run.is_alive and Run.chute.waves < 3:
-		GameAPI.advance(1)
-	assert_true(Run.is_alive, "ostatnia fala wlasnie spadla – jeszcze gramy")
-	assert_lt(start_wave, 3)
-	GameAPI.advance(Run.chute.interval_ticks() + 1)
-	assert_false(Run.is_alive)
-	assert_eq(GameAPI.last_summary["reason"], "level_closed")
-	assert_eq(int(GameAPI.last_summary["waves"]), 3, "czwarta fala nie spadla")
-
-
 func test_loss_does_not_close() -> void:
 	_begin(1, 1)
 	Run.sand_ticks = 1
@@ -172,31 +158,13 @@ func test_sand_tempo_per_level() -> void:
 	assert_eq(LevelSystem.sand_mult(2), 2.0)
 
 
-func test_shackles_on_waves() -> void:
-	DB.balance.override("levels.waves.1.1", 70)
-	_begin(1, 1)
-	assert_eq(LevelSystem.shackle_waves(1, 1), [11, 21, 31, 40, 50, 60] as Array[int], "rowno co 1/7 fal (ceil)")
-	rec = Recorder.new(["unrest_stage", "shackle_offer"])
-	Run.chute.waves = 10
-	Run.years_sys.on_wave()
-	assert_eq(rec.call(&"count", "unrest_stage"), 0)
-	assert_eq(int(Run.years_sys.to_json()["next_stage_wave"]), 11)
-	Run.chute.waves = 11
-	Run.years_sys.on_wave()
-	assert_eq(rec.call(&"count", "unrest_stage"), 1)
-	assert_eq(int(rec.call(&"of", "unrest_stage")[0]["wave"]), 11)
-	assert_eq(Run.years_sys.unrest_stage, 1)
-	assert_ne(Run.years_sys.overlay(), &"", "oferta Kajdan")
-
-
 ## Pauza Kajdan trwa tylko do wyboru: warzenie Alembiku staje, a po pick_shackle dochodzi do konca.
 func test_shackle_pause_resumes_alembic() -> void:
-	DB.balance.override("hourglass.start_sand", 900)
-	DB.balance.override("levels.shackle_wave_pcts", [0.143])  # jeden etap
+	DB.balance.override("years.shackles_offered", true)
 	_begin(1, 1)
 	Run.survivors.brew(Run.survivors.spawn(10))
-	Run.chute.waves = LevelSystem.shackle_waves(1, 1)[0]
-	Run.years_sys.on_wave()
+	Run.years_sys.pending.append({"stage": 0, "n": 1, "of": 1})
+	Run.years_sys._maybe_open()
 	assert_true(Hourglass.is_paused())
 	var left := Run.survivors.cauldrons[0].left_ticks
 	GameAPI.advance(100)
@@ -209,10 +177,12 @@ func test_shackle_pause_resumes_alembic() -> void:
 
 ## Oferta pomija tylko tresc bez dzialania (stat martwy); przerobione karty z powrotem w grze.
 func test_dead_content_not_offered() -> void:
+	DB.balance.override("years.shackles_offered", true)
 	_begin(1, 1)
-	for id: StringName in [&"cold_choir", &"rusted_gears", &"short_fuse"]:
+	for id: StringName in [&"heavy_sand", &"rusted_gears", &"short_fuse"]:
 		assert_true(Run.years_sys.wearable().has(YearsSystem.shackle(id)), String(id))
-	assert_true(EffectSystem.is_dead_stat(&"survivor_chance_add"))
+	assert_false(Run.years_sys.wearable().has(YearsSystem.shackle(&"cold_choir")), "stat martwy")
+	assert_true(EffectSystem.is_dead_stat(&"trial_survive_add"))
 	assert_false(EffectSystem.is_dead_stat(&"start_sand"))
 
 
@@ -359,19 +329,3 @@ func test_meta_roundtrip() -> void:
 	assert_eq(int(Meta.level_best["1:1"]["wave"]), LevelSystem.waves(1, 1))
 	assert_eq([Meta.last_circle, Meta.last_level], [1, 1], "ostatnio grany")
 	assert_eq(LevelSystem.target(), {"circle": 1, "level": 2})
-
-
-## Cala sciezka: krotki poziom wygrywa sie sama gra (Kajdany po drodze domyka bot, piasek dosypany).
-func test_short_level_closes_by_itself() -> void:
-	DB.balance.override("levels.waves.1.1", 3)
-	_begin(1, 1)
-	Hourglass.add_sand(DB.balance.s_to_ticks(3000.0), &"debug")
-	var bot := BotBase.new(7)
-	GameAPI.max_ticks = DB.balance.s_to_ticks(900.0)
-	while Run.is_alive:
-		GameAPI.advance(DB.balance.s_to_ticks(1.0))
-		if Run.is_alive:
-			bot.years_step()
-	assert_eq(GameAPI.last_summary["reason"], "level_closed")
-	assert_true(bool(GameAPI.last_summary["won"]))
-	assert_eq(LevelSystem.state(1, 2), "open")

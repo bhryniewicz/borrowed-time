@@ -1,9 +1,13 @@
-extends "res://tests/fixtures/legacy_test.gd"
-# Koszty budowy tier II/III (M5 §12, D14, D15): waluta rodziny + ~20% drugiej + Zlom, Proba po polowie, tier I tylko
+extends GutTest
+# Koszty budowy tier II/III: waluty z definicji, tier I tylko piasek, kazda sztuka platna, Zlom tymczasowo 0.
+
 # piasek, kazda sztuka platna, Zlom tymczasowo 0 (22.12.2026), definicje 12 Maszyn spojne z danymi.
+
+const Calm := preload("res://tests/fixtures/calm.gd")
 
 
 func before_each() -> void:
+	Calm.apply()
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
@@ -24,31 +28,6 @@ func _build_action(id: String) -> Dictionary:
 	return {}
 
 
-func test_twelve_machines_four_per_family() -> void:
-	var count := {}
-	for d: MachineDef in DB.all(&"machines"):
-		count[d.family] = int(count.get(d.family, 0)) + 1
-		assert_not_null(SchematicSystem.def_of(d.id), "schemat dla %s" % d.id)
-	assert_eq(count, {&"verdict": 4, &"penance": 4, &"trial": 4})
-
-
-func test_tier2_needs_family_currency_and_20pct() -> void:
-	var def := DB.machine(&"iron_maiden") as MachineDef
-	var c := Run.machines.build_cost(def)
-	assert_eq(int(c["blood"]), def.cost_blood)
-	assert_eq(int(c["souls"]), def.cost_souls)
-	assert_almost_eq(float(def.cost_souls) / float(def.cost_blood), 0.2, 0.001, "~20% drugiej waluty")
-	assert_false(c.has("scrap"), "Zlom tymczasowo 0")
-	var n := DB.machine(&"needle_chair") as MachineDef
-	assert_gt(n.cost_souls, n.cost_blood, "Pokuta placi Duszami")
-
-
-func test_trial_half_half() -> void:
-	for id: StringName in [&"clock_collar", &"blood_jar", &"coil_of_fate"]:
-		var d := DB.machine(id) as MachineDef
-		assert_eq(d.cost_blood, d.cost_souls, "Proba po polowie: %s" % id)
-
-
 ## 22.12.2026: Zlom nie ma zrodla (Zlomowisko usuniete) – zadna Maszyna go nie wymaga, az dojdzie nowa mechanika.
 func test_no_machine_costs_scrap() -> void:
 	for d: MachineDef in DB.all(&"machines"):
@@ -62,29 +41,22 @@ func test_tier1_costs_only_sand() -> void:
 
 
 func test_schematic_unlocks_only_no_free_unit() -> void:
-	assert_true(_build_action("iron_maiden").is_empty(), "bez schematu – brak akcji budowy")
-	Run.schematics.grant(&"iron_maiden", &"debug")
-	var a := _build_action("iron_maiden")
+	assert_true(_build_action("exorcism_bell").is_empty(), "bez schematu – brak akcji budowy")
+	Run.schematics.grant(&"exorcism_bell", &"debug")
+	var a := _build_action("exorcism_bell")
 	assert_false(a["enabled"])
 	assert_eq(a["why_disabled"], &"no_blood")
 	assert_eq(int(a["preview"]["built"]), 0)
-	Run.blood = 75
-	Run.souls = 15
-	var r := GameAPI.decide({"id": "build_machine", "params": {"machine": "iron_maiden"}})
+	var def := DB.machine(&"exorcism_bell") as MachineDef
+	Run.blood = def.cost_blood
+	Run.souls = def.cost_souls
+	var r := GameAPI.decide({"id": "build_machine", "params": {"machine": "exorcism_bell"}})
 	assert_true(r["ok"])
 	assert_eq([Run.blood, Run.souls], [0, 0], "pierwsza sztuka tez platna (D15)")
-	assert_eq(int(_build_action("iron_maiden")["preview"]["built"]), 1)
+	assert_eq(int(_build_action("exorcism_bell")["preview"]["built"]), 1)
 
 
-func test_character_build_cost_mult_applies_to_currencies() -> void:
-	Run.effects.add_mod(&"build_cost_mult_verdict", &"mult", 0.85, &"character:test")
-	var c := Run.machines.build_cost(DB.machine(&"iron_maiden"))
-	assert_eq(int(c["blood"]), ResolveSystem.round_currency(75 * 0.85))
-
-
-func test_four_slot_needs_square() -> void:
-	DB.balance.override("floor.slots_block", true)
-	Run.slots_total = 4
-	Run.schematics.grant(&"great_wheel", &"debug")
-	var a := _build_action("great_wheel")
-	assert_eq(a["why_disabled"], &"no_slots", "1 + 4 > 4 Gniazda")
+func test_price_mult_applies_to_currencies() -> void:
+	var def := DB.machine(&"exorcism_bell") as MachineDef
+	Run.effects.add_mod(&"price_mult_all", &"mult", 0.85, &"character:test")
+	assert_eq(int(Run.machines.build_cost(def)["blood"]), ResolveSystem.round_currency(def.cost_blood * 0.85))

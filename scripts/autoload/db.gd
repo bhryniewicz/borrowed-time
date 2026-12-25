@@ -56,15 +56,12 @@ var alembic_tables: Dictionary = {}
 var chute_upgrades: Dictionary = {}
 ## M9: data/circles.json -> "circles" (posortowane po id).
 var circles: Array = []
-## data/levels.json (caly slownik: levels, circles, shackle_wave_pcts) – czyta LevelSystem.
+## data/levels.json (caly slownik: levels, circles) – czyta LevelSystem.
 var levels: Dictionary = {}
 ## data/floors.json (caly slownik: plans) – plany fal pieter, czyta PhaseSystem.
 var floors: Dictionary = {}
 ## data/share_track.json (caly slownik) – czyta ShareTrackSystem.
 var share_track: Dictionary = {}
-## Tylko testy: podmiana folderow i plikow danych na inne ({kategoria: folder, "share_track": plik, "balance":
-## {sciezka: wartosc}}) – stare Maszyny z data/_archiwum (tests/fixtures/legacy_machines.gd). W grze puste.
-var test_world: Dictionary = {}
 ## "kategoria/id" -> {pole -> wartosc}; stosowane po scan().
 var _def_overrides: Dictionary = {}
 
@@ -77,8 +74,6 @@ func _ready() -> void:
 ## Wczytuje wszystko od nowa z plikow (kasuje nadpisania balansu; nadpisania definicji stosuje ponownie).
 func reload() -> void:
 	load_balance()
-	for path: String in test_world.get("balance", {}):
-		balance.override(path, test_world["balance"][path])
 	stats = _load_list(STATS_PATH, "stats")
 	stat_index = {}
 	for st: Variant in stats:
@@ -90,7 +85,7 @@ func reload() -> void:
 	alembic_tables = _load_dict(ALEMBIC_TABLE_PATH, "tables")
 	levels = _load_whole(LEVELS_PATH)
 	floors = _load_whole(FLOORS_PATH)
-	share_track = _load_whole(test_world.get("share_track", SHARE_TRACK_PATH))
+	share_track = _load_whole(SHARE_TRACK_PATH)
 	circles = _load_list(CIRCLES_PATH, "circles")
 	circles.sort_custom(func(a: Variant, b: Variant) -> bool: return int(a.get("id", 0)) < int(b.get("id", 0)))
 	chute_upgrades = {}
@@ -98,7 +93,7 @@ func reload() -> void:
 		chute_upgrades[path] = _load_list(CHUTE_UPGRADES_PATH, String(path))
 	defs.clear()
 	for category: StringName in CATEGORIES:
-		scan(test_world.get(category, "%s/%s" % [DATA_DIR, category]), category)
+		scan("%s/%s" % [DATA_DIR, category], category)
 	_apply_def_overrides()
 
 
@@ -509,8 +504,8 @@ func _validate_effect(e: Variant, catalog: Dictionary, stat_kinds: Dictionary) -
 				out.append("stat_mod: op '%s' spoza add|mult|layer|set" % d.get("op"))
 			if int(d.get("charges", 0)) > 0 and not EffectSystem.CHARGE_EVENTS.has(StringName(str(d.get("on", "")))):
 				out.append("stat_mod: charges bez 'on' z %s" % [EffectSystem.CHARGE_EVENTS])
-		"set", "next_trial_points", "next_n_loot_mult", "timed_stat_mod":
-			var st2 := str(d.get("stat", "card_loot_mult" if type == "next_n_loot_mult" else "trial_survive_add"))
+		"set", "timed_stat_mod":
+			var st2 := str(d.get("stat", ""))
 			if not stat_kinds.has(st2):
 				out.append("%s: nieznany stat '%s' (stats.json)" % [type, st2])
 		"delayed":
@@ -922,7 +917,7 @@ func _validate_m6() -> Array[String]:
 ## M7: poziomy Tlumu (pola, ceny = chute.ring_prices).
 func _validate_m7() -> Array[String]:
 	var out: Array[String] = []
-	var need := {&"crowd": ["cost", "currency", "rings", "wave", "interval_s", "value_mult"]}
+	var need := {&"crowd": ["cost", "currency", "rings", "value_mult"]}
 	for path in CHUTE_PATHS:
 		for lv in range(1, chute_max_level(path) + 1):
 			var d := chute_level(path, lv)
@@ -992,4 +987,3 @@ func _validate_m11() -> Array[String]:
 		out.append("characters: postac startowa (unlock {}) ma byc dokladnie '%s' (jest %s)" % [
 			Meta.DEFAULT_CHARACTER, starters])
 	return out
-

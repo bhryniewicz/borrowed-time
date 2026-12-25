@@ -1,17 +1,14 @@
 # Profil runu (K3, W3, L4): (1) Waga z proporcji zarobionej Krwi i Dusz (tylko widok, bez bonusow): bloody / soulful /
 # even, nastroj demona hungry / intrigued / neutral (zmiana -> scales_changed); (2) M9: tagi stylu dla Kajdan –
 # suma wag zdarzen per tag (balance.json → profile.weights: klucz -> {tag, w}); udzial = waga tagu / suma wszystkich
-# 6 tagow (Q-166 p. 10); top_tag() – Ostatnie Kajdany. Zdarzenia: victim_died / victim_spared (+ trial), victim_placed
-# (pomocnik), counter_bought (Upust),
-# schematic_bought, machine_built (nie darmowa). counts – surowe liczby ofiar per tag (M2, Waga).
+# 6 tagow (Q-166 p. 10); top_tag() – Ostatnie Kajdany. Zdarzenia: counter_bought (Upust), schematic_bought,
+# machine_built (nie darmowa).
 # Specyfikacja: docs/mechaniki/11_lata_kajdany_final.md §2.5, 02_krew_i_dusze.md §1. Instancja: Run.profile.
 class_name RunProfile
 extends RefCounted
 
 const TAGS: Array[StringName] = [&"kill", &"spare", &"gamble", &"automation", &"time", &"economy"]
 
-## Surowe liczniki zdarzen per tag (bez wag).
-var counts: Dictionary = {}
 ## Suma wag per tag (udzialy, oferta Kajdan).
 var weights: Dictionary = {}
 ## Klucz wagi -> liczba zdarzen (metryka profile_events).
@@ -22,11 +19,7 @@ var _connections: Array[Dictionary] = []
 
 func _init() -> void:
 	for t in TAGS:
-		counts[t] = 0
 		weights[t] = 0.0
-	_listen(&"victim_died", _on_died)
-	_listen(&"victim_spared", _on_spared)
-	_listen(&"victim_placed", _on_placed)
 	_listen(&"counter_bought", _on_counter)
 	_listen(&"schematic_bought", _on_schematic)
 	_listen(&"machine_built", _on_built)
@@ -45,11 +38,6 @@ func dispose() -> void:
 
 func tick(_ticks: int = 1) -> void:
 	pass
-
-
-## Surowy licznik tagu (M2) – bez wagi.
-func add(tag: StringName, n: int = 1) -> void:
-	counts[tag] = int(counts.get(tag, 0)) + n
 
 
 ## Zdarzenie profilu: klucz z profile.weights -> +w do tagu (nieznany klucz – nic).
@@ -151,41 +139,12 @@ func refresh() -> void:
 
 
 func to_json() -> Dictionary:
-	var c := {}
 	var w := {}
-	for k: StringName in counts:
-		c[String(k)] = counts[k]
 	for t in TAGS:
 		w[String(t)] = weights[t]
-	return {"counts": c, "weights": w, "shares": shares_json(), "top_tag": String(top_tag()),
+	return {"weights": w, "shares": shares_json(), "top_tag": String(top_tag()),
 		"events": events.duplicate(), "blood_share": blood_share(), "scales": String(scales_state()),
 		"mood": String(mood())}
-
-
-func _on_died(p: Dictionary) -> void:
-	if not Run.is_alive:
-		return
-	add(&"kill")
-	record(&"kill_victim")
-	if bool(p.get("trial", false)):
-		add(&"gamble")
-		record(&"trial")
-
-
-func _on_spared(p: Dictionary) -> void:
-	if not Run.is_alive:
-		return
-	add(&"spare")
-	record(&"spare_victim")
-	if bool(p.get("trial", false)):
-		add(&"gamble")
-		record(&"trial")
-
-
-func _on_placed(p: Dictionary) -> void:
-	if str(p.get("placed_by", "")) == String(HelperSystem.PLACED_BY_HELPER):
-		add(&"automation")
-		record(&"helper_placed")
 
 
 func _on_counter(p: Dictionary) -> void:

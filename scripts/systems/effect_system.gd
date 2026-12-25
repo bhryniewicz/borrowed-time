@@ -12,12 +12,11 @@
 # 21.12.2026: is_dead / any_dead – efekt bez dzialania w obecnej grze (stat z "dead": true w stats.json)
 # – Kajdany z nim nie sa oferowane.
 # M8: mody na ladunki (charges + on + where – zuzywa system-wlasciciel przez consume(on, ctx)), op set,
-# stat_ctx (mody z where liczone w kontekscie lupu), zegary bez statu (timers: Goraca Passa, Pozyczka – delayed,
+# zegary bez statu (timers: delayed,
 # zeton z licznikiem) i typy M8_TYPES (_apply_m8). Liczby w efekcie moga byc sciezka balance.json –
 # resolve_numbers() przed wykonaniem (--override dziala).
 # M9: periodic (co every_s czasu zycia efekt), once_per_life
 # (event_hook z limitem uses) – _apply_m9.
-# M10: cycle_double – _apply_m10.
 # 25.12.2026: family_unlock (Sklep – SchematicSystem.unlock_family).
 # Feedback 14.11.2026: add_floor_slot (Sklep +1 SLOT – FloorSystem.add_slot).
 # Specyfikacja: docs/mechaniki/API.md §EffectSystem, docs/perki/00 §5, docs/mechaniki/10 §5.
@@ -25,26 +24,19 @@ class_name EffectSystem
 extends RefCounted
 
 ## Typy M8 (efekty na czas i ladunki, D109) – _apply_m8. Karty Losu usuniete 22.12.2026; typy zostaja jako klocki.
-const M8_TYPES: Array[StringName] = [&"sand_rate_mult_timed", &"machine_speed_timed", &"verdict_speed_timed",
-	&"next_n_loot_mult", &"next_n_verdict_kills_blood_mult", &"next_trial_points", &"streak_freeze_timed",
-	&"streak_reset", &"machine_stall_timed", &"summon_next_victim", &"shuffle_rings", &"delayed", &"set",
-	&"dismantle_weakest"]
+const M8_TYPES: Array[StringName] = [&"sand_rate_mult_timed", &"machine_speed_timed",
+	&"machine_stall_timed", &"summon_next_victim", &"shuffle_rings", &"delayed", &"set", &"dismantle_weakest"]
 ## Typy M9 – _apply_m9.
 const M9_TYPES: Array[StringName] = [&"periodic", &"once_per_life"]
-## Typy M10 – _apply_m10.
-const M10_TYPES: Array[StringName] = [&"cycle_double"]
 ## Typy zaklec automatu bitewnego (24.12.2026) – _apply_battle.
 const BATTLE_TYPES: Array[StringName] = [&"enemies_damage_all", &"machines_boost_timed", &"mark_timed",
-	&"machines_repair_all", ReelCoinRain.EFFECT]
+	&"machines_repair_all", ReelCoinRain.EFFECT, KillBounty.EFFECT]
 ## Pola efektu, ktore moga byc sciezka balance.json (resolve_numbers).
 const NUMERIC_KEYS: Array[String] = ["value", "duration_s", "n", "charges", "delay_s", "value_mult", "min_tier",
 	"count", "every_s", "uses", "mult", "spins", "cells"]
-## Zdarzenia zuzycia ladunkow (stat_mod charges + on) – kto woluje consume(): ResolveSystem (loot, trial),
-## MachineSystem (crystal_insert).
-const ON_LOOT: StringName = &"loot"
-const ON_TRIAL: StringName = &"trial"
+## Zdarzenia zuzycia ladunkow (stat_mod charges + on) – kto woluje consume(): MachineSystem (crystal_insert).
 const ON_CRYSTAL_INSERT: StringName = &"crystal_insert"
-const CHARGE_EVENTS: Array[StringName] = [&"loot", &"trial", &"crystal_insert"]
+const CHARGE_EVENTS: Array[StringName] = [ON_CRYSTAL_INSERT]
 
 ## Ostrzezenia o typach planned/nieznanych – raz na typ w procesie.
 static var _warned: Dictionary = {}
@@ -152,14 +144,6 @@ func stat(id: StringName) -> float:
 	return layer.value(id)
 
 
-## Wartosc statu w kontekscie (M8): mody z where {currency?, family?} licza sie tylko przy zgodnym ctx.
-func stat_ctx(id: StringName, ctx: Dictionary) -> float:
-	if not layer.has_stat(id):
-		_warn_once("stat:" + id, "EffectSystem.stat_ctx: nieznany stat '%s' (data/stats.json)" % id)
-		return 0.0
-	return layer.value(id, ctx)
-
-
 func has_stat(id: StringName) -> bool:
 	return layer.has_stat(id)
 
@@ -169,7 +153,7 @@ func has_stat(id: StringName) -> bool:
 ## chip (M4, opcjonalnie): {id, label_key, icon_id, kind: good|bad} – zeton EffectChip; przy duration_ticks > 0
 ## dodatkowo boost_started / boost_ended.
 ## M8: charges > 0 = mod na ladunki – dziala, dopoki ladunki > 0; zuzywa consume(on, ctx) (on z CHARGE_EVENTS);
-## where {currency?, family?} – mod liczy sie tylko w zgodnym kontekscie (stat_ctx) i zuzywa tylko przy zgodnym ctx.
+## where {family?} – ladunek zuzywa sie tylko przy zgodnym ctx.
 func add_mod(stat_id: StringName, op: StringName, value: float, source: StringName, duration_ticks: int = 0,
 		chip: Dictionary = {}, charges: int = 0, on: StringName = &"", where: Dictionary = {}) -> bool:
 	if not layer.has_stat(stat_id):
@@ -475,7 +459,7 @@ func apply_effect(effect_in: Dictionary, source: StringName) -> bool:
 			rescues.append({"source": source, "value_s": float(effect.get("value", 0.0)), "used": false})
 			return true
 	# M4–M9: reszta typow (krysztaly, Sklep, pomocnicy, efekty na czas i ladunki, Kajdany).
-	if M9_TYPES.has(type) or M10_TYPES.has(type) or type == &"add_floor_slot" \
+	if M9_TYPES.has(type) or type == &"add_floor_slot" \
 			or type == &"family_unlock":
 		return _apply_m9(type, effect, source)
 	return _apply_m4(type, effect, source)
@@ -509,12 +493,9 @@ func _apply_battle(type: StringName, effect: Dictionary, source: StringName) -> 
 			return Run.phase.health.repair_all()
 		ReelCoinRain.EFFECT:
 			return Run.reels.rain.start(effect, source)
+		KillBounty.EFFECT:
+			return Run.battle.bounty.start(effect, source)
 	return false
-
-
-## Typy M10: cycle_double (+value do double_cycle_chance_pct).
-func _apply_m10(_type: StringName, effect: Dictionary, source: StringName) -> bool:
-	return add_mod(&"double_cycle_chance_pct", &"add", float(effect.get("value", 0.0)), source)
 
 
 ## Typy M8 (na czas, na ladunki). false = efekt nie zadzialal (brak celu).
@@ -528,41 +509,15 @@ func _apply_m8(type: StringName, effect: Dictionary, source: StringName) -> bool
 			return add_mod(&"sand_rate_mult", &"mult", v, source, dur, chip)
 		&"machine_speed_timed":
 			return add_mod(&"machine_cycle_mult", &"mult", v, source, dur, chip)
-		&"verdict_speed_timed":
-			return add_mod(StringName("machine_cycle_mult_%s" % str(effect.get("family", "verdict"))), &"mult", v,
-				source, dur, chip)
-		&"next_n_loot_mult", &"next_n_verdict_kills_blood_mult":
-			var where := {}
-			if type == &"next_n_verdict_kills_blood_mult":
-				where = {"currency": "blood", "family": "verdict"}
-			for k: String in ["currency", "family"]:
-				if str(effect.get(k, "")) != "":
-					where[k] = str(effect[k])
-			return add_mod(&"card_loot_mult", &"mult", v, source, 0, chip, maxi(1, int(effect.get("n", 1))), ON_LOOT,
-				where)
-		&"next_trial_points":
-			return add_mod(&"trial_survive_add", &"add", v, source, 0, chip, maxi(1, int(effect.get("n", 1))), ON_TRIAL)
 		&"set":
-			var charges := int(effect.get("charges", 0))
-			var on := StringName(str(effect.get("on", "")))
-			if charges > 0 and on == &"":
-				on = ON_TRIAL
-			return add_mod(StringName(str(effect.get("stat", ""))), &"set", v, source, dur, chip, charges, on)
+			return add_mod(StringName(str(effect.get("stat", ""))), &"set", v, source, dur, chip,
+				int(effect.get("charges", 0)), StringName(str(effect.get("on", ""))))
 	return _apply_m8_actions(type, effect, source, chip, dur)
 
 
-## Typy M8 – akcje systemow (Passa, Maszyny, Zsyp, zegary).
+## Typy M8 – akcje systemow (Maszyny, Zsyp, zegary).
 func _apply_m8_actions(type: StringName, effect: Dictionary, source: StringName, chip: Dictionary, dur: int) -> bool:
 	match type:
-		&"streak_freeze_timed":
-			if Run.streak != null:
-				Run.streak.freeze_until_tick = maxi(Run.streak.freeze_until_tick, Run.life_time_ticks + dur)
-				add_timer(&"streak_freeze", source, dur, chip)
-			return Run.streak != null
-		&"streak_reset":
-			if Run.streak != null:
-				Run.streak.reset()
-			return Run.streak != null
 		&"machine_stall_timed":
 			return Run.machines != null and Run.machines.stall(StringName(str(effect.get("target", "random_active"))),
 				dur, source, chip, StringName(str(effect.get("stream", MachineSystem.STALL_STREAM))))
@@ -585,8 +540,6 @@ func _apply_m8_actions(type: StringName, effect: Dictionary, source: StringName,
 
 ## Typy M9: periodic, once_per_life.
 func _apply_m9(type: StringName, effect: Dictionary, source: StringName) -> bool:
-	if M10_TYPES.has(type):
-		return _apply_m10(type, effect, source)
 	if type == &"family_unlock":
 		return Run.schematics.unlock_family(StringName(str(effect.get("family", ""))), source)
 	if type == &"add_floor_slot":  # Sklep „+1 SLOT”

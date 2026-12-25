@@ -1,37 +1,24 @@
-# Pomocnicy (M6 – P4–P7, D16, D22, Z5, Z6): Kat (executioner) i Spowiednik (confessor), HelperDef w data/helpers/.
-# Zrodla: Ocalony z automatu (reels_survivor_pick, darmowo – jedyna rekrutacja od 22.12.2026), efekt
-# hire_helper (dane; najem na Ladzie usuniety 21.12.2026), perk (Third Hand – start_with_helper), One Stays
-# (Meta.carried_helper).
-# Miejsca (feedback 14.11.2026 – decyzja autora): pomocnicy BEZ limitu miejsc – helpers.slots_block false (stat
-# helper_slots_start zostaje w rejestrze, blokuje tylko przy slots_block true). Hamulec:
-# utrzymanie; rekrutacja klasy wymaga wolnej Maszyny jej rodziny
-# (helpers.require_free_machine – wolnych pasujacych Maszyn wiecej niz nieprzypisanych pomocnikow tej klasy), inaczej
-# why no_free_machine. Zrodla bez wyboru (perk, postac, One Stays, efekt hire_helper) nie blokuja: pomocnik czeka
-# nieprzypisany.
+# Pomocnicy (M6 – P4–P7): Kat (executioner) i Spowiednik (confessor), HelperDef w data/helpers/.
+# Decyzja autora 25.12.2026: ODLOZENI – helpers.enabled false = nikt nie dochodzi (can_add), system i dane czekaja.
+# Przynoszenie ofiar do Maszyn usuniete 26.12.2026 (Maszyny to pulapki); pomocnik przy Maszynie daje tylko tempo
+# (stat helper_machine_speed_mult, MachineSystem.speed).
+# Zrodla: Ocalony z automatu (reels_survivor_pick, darmowo), efekt hire_helper, perk (Third Hand –
+# start_with_helper), postac, One Stays (Meta.carried_helper).
+# Miejsca: bez limitu – helpers.slots_block false (stat helper_slots_start blokuje tylko przy true). Hamulec:
+# utrzymanie; rekrutacja klasy wymaga wolnej Maszyny jej rodziny (helpers.require_free_machine – wolnych pasujacych
+# Maszyn wiecej niz nieprzypisanych pomocnikow tej klasy), inaczej why no_free_machine. Zrodla bez wyboru (perk,
+# postac, One Stays, efekt hire_helper) nie blokuja: pomocnik czeka nieprzypisany.
 # Przypisanie: jedna Maszyna = jeden pomocnik, rodzina z HelperDef.families; auto-assign, gdy dokladnie jedna
 # pasujaca wolna Maszyna (helpers.auto_assign_single – ROBOCZE).
-# Praca (tick, po SurvivorSystem): Maszyna przyjmuje ofiare (idle albo Seria niepelna) → wybor z pierscieni (D205,
-# Z03): DOWOLNA – nie zarezerwowana przez innego pomocnika, waluta zgodna z rodzina (bez wyboru
-# „najlepszej”: najstarsza – arrived_tick, potem nizszy pierscien). Brak → idle z reason no_match (autor 19.12.2026:
-# bez osobnego stanu waiting – powod postoju no_match / unpaid / mutiny zostaje w polu reason).
-# helpers.fetch_s = 0 (D224, Q50 – pomocnik stoi przy Maszynie): ofiara wchodzi w tym samym ticku, w ktorym
-# Maszyna zaczela przyjmowac (helper_fetching {fetch_s: 0} + victim_placed) – bez przestoju. fetch_s > 0
-# (--override): fetching fetch_s / stat helper_speed_mult (ofiara zostaje przy pierscieniu – gracz ma
-# pierwszenstwo), potem MachineSystem.place_from_ring(.., &"helper") – TA SAMA sciezka co gracz.
 # Utrzymanie co upkeep_every_s czasu zycia od pojawienia sie (stoi w pauzie): Kat Krew (brak → UNPAID do
-# nastepnego udanego pobrania; praca i premie stoja – helpers.unpaid_blocks_work), Spowiednik piasek (zawsze).
+# nastepnego udanego pobrania; premie stoja – helpers.unpaid_blocks_work), Spowiednik piasek (zawsze).
 # Q-325 (P-103): waluta souls (--override-def) – Dusze, brak = UNPAID jak przy Krwi.
-# Premie w Probie/Wyroku liczy ResolveSystem (active_at(machine)). Specyfikacja: docs/mechaniki/07_pomocnicy.md.
 # Instancja: Run.helpers.
 class_name HelperSystem
 extends RefCounted
 
 const UNASSIGNED: StringName = &"unassigned"
 const IDLE: StringName = &"idle"
-const FETCHING: StringName = &"fetching"
-## Stan usuniety 19.12.2026 (scalony z idle + reason) – tylko mapowanie starych zapisow (after_load).
-const LEGACY_WAITING: StringName = &"waiting"
-const REASON_NO_MATCH: StringName = &"no_match"
 const REASON_UNPAID: StringName = &"unpaid"
 ## M9: Ostatnie Kajdany Bunt.
 const REASON_MUTINY: StringName = &"mutiny"
@@ -41,7 +28,6 @@ const ORIGIN_PERK: StringName = &"perk"
 const ORIGIN_CARRY: StringName = &"carry"
 ## M11 (D22, D22b): pomocnik z plusa postaci (Zegarmistrz – Kat przy Maszynie startowej od 0:00).
 const ORIGIN_CHARACTER: StringName = &"character"
-const PLACED_BY_HELPER: StringName = &"helper"
 const CLASSES: Array[StringName] = [&"executioner", &"confessor"]
 const WHY_HELPERS_FULL: StringName = &"helpers_full"
 ## Feedback 14.11.2026: najem/rekrutacja bez wolnej Maszyny rodziny klasy.
@@ -51,8 +37,6 @@ const WHY_MACHINE_TAKEN: StringName = &"machine_taken"
 const WHY_SAME_MACHINE: StringName = &"same_machine"
 const WHY_UNASSIGNED: StringName = &"unassigned"
 const WHY_NO_MACHINE: StringName = &"no_machine"
-const FAIL_TAKEN: StringName = &"taken"
-const FAIL_BUSY: StringName = &"machine_busy"
 const SOURCE_UPKEEP: StringName = &"upkeep"
 
 
@@ -65,21 +49,16 @@ class HelperInst:
 	var state: StringName = &"unassigned"
 	var reason: StringName = &""
 	var unpaid: bool = false
-	var fetch_victim: int = -1
-	var fetch_left_ticks: int = 0
-	var fetch_total_ticks: int = 0
 	var origin: StringName = &"recruit"
 	var upkeep_left_ticks: int = 0
-	var placed: int = 0
 	var alive_ticks: int = 0
 
 
 var effects: EffectSystem
 var list: Array[HelperInst] = []
 var next_id: int = 1
-## Metryki zycia (podsumowanie): najwiecej pomocnikow, polozone ofiary, utrzymanie, UNPAID, najmy/rekrutacje.
+## Metryki zycia (podsumowanie): najwiecej pomocnikow, utrzymanie, UNPAID, najmy/rekrutacje.
 var max_count: int = 0
-var placed_total: int = 0
 var upkeep_blood: int = 0
 ## Q-325: utrzymanie zaplacone w Duszach (upkeep_currency souls).
 var upkeep_souls: int = 0
@@ -113,10 +92,10 @@ func slots() -> int:
 	return maxi(0, int(effects.stat(&"helper_slots_start")))
 
 
-## Limit miejsc dziala tylko przy helpers.slots_block (feedback 14.11.2026: domyslnie bez limitu).
+## Pomocnicy wlaczeni (helpers.enabled) i jest miejsce (limit tylko przy helpers.slots_block).
 func can_add() -> bool:
-	if PhaseSystem.on():
-		return false  # petla pietra: pomocnicy wylaczeni
+	if not bool(DB.balance.get_value("helpers.enabled", false)):
+		return false
 	if not bool(DB.balance.get_value("helpers.slots_block", false)):
 		return true
 	return list.size() < slots()
@@ -189,8 +168,6 @@ func hire(cls: StringName, price: int = 0, currency: StringName = &"", machine: 
 ## M11: efekt postaci (zrodlo character:<id>, nakladany przed perkami – pierwszy na liscie) daje pomocnika
 ## origin character, przypisanego do Maszyny startowej (pierwsza instancja), gdy pasuje rodzina (D22b).
 func start_life() -> void:
-	if PhaseSystem.on():
-		return
 	for e: Dictionary in effects.start_helpers:
 		if not can_add():
 			break
@@ -275,7 +252,6 @@ func try_auto_assign(h: HelperInst, preferred: int) -> void:
 
 
 func assign(h: HelperInst, machine: int, auto: bool) -> void:
-	_cancel_fetch(h)
 	h.machine = machine
 	var m := Run.machines.get_inst(machine)
 	_set_state(h, IDLE, &"")
@@ -287,7 +263,6 @@ func assign(h: HelperInst, machine: int, auto: bool) -> void:
 
 func unassign(h: HelperInst, reason: StringName) -> void:
 	var old := h.machine
-	_cancel_fetch(h)
 	h.machine = -1
 	_set_state(h, UNASSIGNED, &"")
 	EventBus.emit(&"helper_unassigned", {
@@ -311,7 +286,6 @@ func tick(_ticks: int = 1) -> void:
 		h.alive_ticks += 1
 		# M9: Bunt (helpers_disabled) – pomocnicy stoja (idle, reason mutiny), utrzymanie niepobierane (licznik stoi).
 		if effects.has_flag(&"helpers_disabled"):
-			_cancel_fetch(h)
 			_set_state(h, IDLE, REASON_MUTINY)
 			continue
 		h.upkeep_left_ticks -= 1
@@ -330,101 +304,8 @@ func _work(h: HelperInst) -> void:
 	if m == null:
 		unassign(h, &"dismantled")
 		return
-	if h.unpaid and bool(DB.balance.get_value("helpers.unpaid_blocks_work", true)):
-		_cancel_fetch(h)
-		_set_state(h, IDLE, REASON_UNPAID)
-		return
-	if h.state == FETCHING:
-		h.fetch_left_ticks -= 1
-		if h.fetch_left_ticks > 0:
-			return
-		_arrive(h, m)
-		return
-	if not accepts(m):
-		_set_state(h, IDLE, &"")
-		return
-	var v := pick_victim(h, m)
-	if v == null:
-		_set_state(h, IDLE, REASON_NO_MATCH)
-		return
-	h.fetch_victim = v.id
-	h.fetch_total_ticks = fetch_ticks(h.def_id)
-	h.fetch_left_ticks = h.fetch_total_ticks
-	EventBus.emit(&"helper_fetching", {
-		"helper": h.id, "class": String(h.def_id), "machine": m.id, "victim": v.id, "ring": Run.chute.ring_of(v.id),
-		"fetch_s": DB.balance.ticks_to_s(h.fetch_total_ticks),
-	})
-	if h.fetch_total_ticks <= 0:
-		# D205 / D224: pomocnik stoi przy Maszynie – ofiara wchodzi od razu, Maszyna rusza w tym ticku.
-		_arrive(h, m)
-		return
-	_set_state(h, FETCHING, &"")
-
-
-## Czas przyprowadzenia w tickach: helpers.fetch_s / helper_speed_mult (0 = od razu – D205, D224).
-func fetch_ticks(cls: StringName) -> int:
-	var def := def_of(cls)
-	var s := def.num(&"fetch_s") / maxf(0.01, speed_mult(cls)) if def != null else 0.0
-	return maxi(0, DB.balance.s_to_ticks(s)) if s > 0.0 else 0
-
-
-## Tempo przyprowadzenia (tylko przy fetch_s > 0 z --override): stat helper_speed_mult – dzwignia techniczna,
-## zawartosc jej nie uzywa (D224: szybkosc pomocnika = helper_machine_speed_mult, MachineSystem.speed).
-func speed_mult(_cls: StringName) -> float:
-	return effects.stat(&"helper_speed_mult")
-
-
-## Maszyna przyjmuje ofiare: idle albo occupied z wolnym miejscem Serii.
-static func accepts(m: MachineSystem.MachineInst) -> bool:
-	return not MachineSystem.is_trap(m) and m.victims.size() < m.series_size \
-		and (m.state == MachineSystem.IDLE or m.state == MachineSystem.OCCUPIED)
-
-
-## Wybor ofiary (mechaniki/07 §2.4, D205): dowolna, nie zarezerwowana przez innego pomocnika,
-## waluta zgodna z rodzina Maszyny (Wyrok nie bierze ofiar tylko-Dusze, Pokuta tylko-Krew). Bez wyboru najlepszej:
-## najstarsza (arrived_tick), przy remisie nizszy pierscien. null = brak.
-func pick_victim(h: HelperInst, m: MachineSystem.MachineInst) -> VictimSystem.VictimInst:
-	var reserved := {}
-	for o in list:
-		if o != h and o.state == FETCHING:
-			reserved[o.fetch_victim] = true
-	var best: VictimSystem.VictimInst = null
-	for x: Variant in Run.chute.waiting():
-		var v := x as VictimSystem.VictimInst
-		if reserved.has(v.id):
-			continue
-		if (m.family == &"verdict" and v.only == &"souls") or (m.family == &"penance" and v.only == &"blood"):
-			continue
-		if best == null or v.arrived_tick < best.arrived_tick:
-			best = v
-	return best
-
-
-## Koniec drogi: ofiara nadal przy pierscieniu i Maszyna przyjmuje → ta sama sciezka co gracz (by: helper).
-func _arrive(h: HelperInst, m: MachineSystem.MachineInst) -> void:
-	var vid := h.fetch_victim
-	h.fetch_victim = -1
-	var v := Run.chute.victim_at_ring(vid)
-	var fail := &""
-	if v == null:
-		fail = FAIL_TAKEN
-	elif not accepts(m):
-		fail = FAIL_BUSY
-	if fail != &"":
-		EventBus.emit(&"helper_fetch_failed", {
-			"helper": h.id, "class": String(h.def_id), "machine": m.id, "victim": vid, "reason": String(fail),
-		})
-		_set_state(h, IDLE, &"")
-		return
-	Run.machines.place_from_ring(m, vid, PLACED_BY_HELPER, h.id)
-	h.placed += 1
-	placed_total += 1
-	_set_state(h, IDLE, &"")
-
-
-func _cancel_fetch(h: HelperInst) -> void:
-	h.fetch_victim = -1
-	h.fetch_left_ticks = 0
+	var stopped := h.unpaid and bool(DB.balance.get_value("helpers.unpaid_blocks_work", true))
+	_set_state(h, IDLE, REASON_UNPAID if stopped else &"")
 
 
 func _set_state(h: HelperInst, s: StringName, reason: StringName) -> void:
@@ -437,13 +318,6 @@ func _set_state(h: HelperInst, s: StringName, reason: StringName) -> void:
 		"helper": h.id, "class": String(h.def_id), "machine": h.machine, "state": String(s), "prev": String(prev),
 		"reason": String(reason),
 	})
-
-
-## Stary zapis zycia (przed 19.12.2026): stan waiting -> idle (reason zostaje: no_match / unpaid / mutiny).
-func after_load() -> void:
-	for h in list:
-		if h.state == LEGACY_WAITING:
-			h.state = IDLE
 
 
 # --- utrzymanie ---------------------------------------------------------------------------------------------------
@@ -498,9 +372,6 @@ func settle(summary: Dictionary) -> void:
 		alive += h.alive_ticks
 	summary["helpers_end"] = classes
 	summary["helpers_max"] = max_count
-	summary["helpers_placed"] = placed_total
-	var placed_all := Run.machines.placed_total if Run.machines != null else 0
-	summary["automation_share"] = float(placed_total) / float(placed_all) if placed_all > 0 else 0.0
 	summary["upkeep_blood"] = upkeep_blood
 	if upkeep_souls > 0:
 		summary["upkeep_souls"] = upkeep_souls
@@ -525,14 +396,11 @@ func helper_json(h: HelperInst) -> Dictionary:
 	var m := Run.machines.get_inst(h.machine) if Run.machines != null and h.machine >= 0 else null
 	return {
 		"id": h.id, "class": String(h.def_id), "machine": h.machine, "def": String(m.def_id) if m != null else "",
-		"state": String(h.state), "reason": String(h.reason), "unpaid": h.unpaid, "fetch_victim": h.fetch_victim,
-		"fetch_left_s": DB.balance.ticks_to_s(maxi(0, h.fetch_left_ticks)),
-		"fetch_s": DB.balance.ticks_to_s(h.fetch_total_ticks), "origin": String(h.origin), "placed": h.placed,
+		"state": String(h.state), "reason": String(h.reason), "unpaid": h.unpaid, "origin": String(h.origin),
 		"upkeep": {
 			"currency": String(def.upkeep_currency), "amount": upkeep_amount(def),
 			"every_s": def.num(&"upkeep_every_s"), "next_s": DB.balance.ticks_to_s(maxi(0, h.upkeep_left_ticks)),
 		},
-		"trial_pts": def.trial_pts(), "blood_bonus_pct": maxf(0.0, def.num(&"loot_mult_blood", 1.0) - 1.0),
 		"families": def.families.map(func(f: StringName) -> String:
 			return String(f)),
 		"name_key": def.name_key, "icon_id": String(def.icon_id), "art_id": String(def.art_id),

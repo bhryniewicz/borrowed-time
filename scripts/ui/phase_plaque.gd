@@ -9,10 +9,12 @@ extends Control
 signal pressed
 
 const MARKS := &"phase_marks"
-const SC := 0.75  # px ekranu na px grafiki tkaniny
-const MARK_STEP := 32.0
+const SC := 1.0  # autor 25.12.2026: większy (było 0,75); px ekranu na px grafiki tkaniny
+const MARK_PX := 3.0  # px ekranu na piksel znacznika (całkowite – ostre piksele)
+const MARK_STEP := 43.0
+const LINK := 17.0  # od środka znacznika do łańcucha
 const PLAN_MIN := 5  # krótsze plany nie zwężają paska
-const PAD := 6.0  # od strzępów do skrajnych znaczników
+const PAD := 8.0  # od strzępów do skrajnych znaczników
 const SHADOW := Vector2(0, 3)
 const HOVER := 1.25
 const BLINK_S := 0.6  # horda czeka – bieżący znacznik mruga
@@ -113,12 +115,12 @@ func _draw_marks() -> void:
 		return
 	var tex := UiAssets.texture(MARKS)
 	var cell := Vector2(UiAssets.frame_size(MARKS))
-	var to := cell * UiAssets.scale_of(MARKS)
+	var to := cell * MARK_PX
 	var y := roundf(HEIGHT * 0.5)
 	var x0 := roundf((size.x - MARK_STEP * (list.size() - 1)) * 0.5)
 	for i in range(1, list.size()):  # łańcuch między znacznikami
 		var past := list[i - 1] % HORDE_CELL == PAST
-		_axis.draw_rect(Rect2(x0 + MARK_STEP * (i - 1) + 12.0, y - 1.0, MARK_STEP - 24.0, 2),
+		_axis.draw_rect(Rect2(x0 + MARK_STEP * (i - 1) + LINK, y - 2.0, MARK_STEP - LINK * 2.0, 3),
 			Pal.ASH_LIGHT if past else Pal.FLESH)
 	for i in list.size():
 		var c := list[i]

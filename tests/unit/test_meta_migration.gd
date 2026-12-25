@@ -1,4 +1,4 @@
-extends "res://tests/fixtures/legacy_test.gd"
+extends GutTest
 ## M3 §12: Meta schemat 2 (perki) – migracja 1 → 2, round-trip, plik z nowszego schematu nie jest nadpisywany.
 
 const TMP := preload("res://tests/tmp_paths.gd")
@@ -30,7 +30,7 @@ func _v1() -> Dictionary:
 	return {
 		"schema": 1, "scars": 17, "lives_played": 4, "perks_owned": ["sand_reserve", "fifth_slot"],
 		"perks_paid": {"sand_reserve": 4}, "characters_unlocked": ["condemned"], "character_goals": {},
-		"machines_known": ["key_chest"], "tutorial_flags": {"FIRST_SAND": true}, "circle_unlocked": 1,
+		"machines_known": ["horn_crusher"], "tutorial_flags": {"FIRST_SAND": true}, "circle_unlocked": 1,
 		"totals": {"kills": 9, "spared": 3, "survivors": 1, "lives": 4, "time_s": 700},
 	}
 

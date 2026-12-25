@@ -1,38 +1,20 @@
-# Od 25.12.2026 Maszyny to pulapki (MachineDef.effect) – nie biora ofiar, dziala za nie TrapSystem; tu zostaje budowa,
-# rozbiorka, gniazda i postoj. Cykl z ofiarami nizej dotyczy dawnych Maszyn (effect "", tylko testy).
-# Maszyny na posadzce (M1–M5, M11, M12): budowa (koszt, Gniazda, miejsce), rozbiorka (zwrot Zlomu w dol), stany
-# idle -> occupied -> active -> idle, cykl w tickach (Run.life_time_ticks – stoi w pauzie). Wynik cyklu liczy
-# ResolveSystem. Autor 19.12.2026: bez przerwy po cyklu (dawny stan cooldown, machines.cooldown_s) i bez licznika
-# bezczynnosci (idle_long / machine_idle_long) – stare zapisy: after_load mapuje cooldown -> idle.
+# Maszyny na posadzce = pulapki (MachineDef.effect): budowa (koszt, Gniazda, miejsce), rozbiorka (zwrot Zlomu w dol),
+# krysztaly i postoj. Prace w walce prowadzi TrapSystem, zycie i naprawe MachineHealth. Stany: idle (poza walka),
+# active (walka), broken.
 # Krysztaly (M4, autor 23.12.2026): kazda Maszyna ma >= 1 gniazdo (MachineDef.crystal_slots + stat
 # crystal_slots_add), insert_crystal na stale – bez wyjecia i zamiany; rozbiorka niszczy (crystal_destroyed).
-# Kwarc w Wyroku (cycle_mult), Onyks w Pokucie (drugi cykl),
-# boosty Maszyny z EffectSystem (Szal: value ticków pracy na tick – akumulator, stoi w pauzie).
-# M5: Seria – Maszyna przyjmuje do series_size ofiar (occupied), cykl startuje przy komplecie albo po
-# machines.series_wait_s od pierwszej ofiary (niepelna grupa); czas pracy grupy = work_time × max(mult ofiar).
 # Budowa tylko z kupionym schematem (SchematicSystem; Maszyna bez definicji schematu – tier I wolny, fixture testow).
-# M8: stall(target, ticks) – Zaciecie (losowa Maszyna active, strumien stall), Krwawy Weksel (cala
-# rodzina) – stojaca Maszyna nie posuwa cyklu ani czekania Serii (machine_stalled); Kruchy Krysztal (stat
-# crystal_brittle > 0 – wlozony krysztal peka, ladunek on crystal_insert); dismantle_weakest (Rozbiorka, D8e – bez
-# zwrotu; w cyklu – po koncu cyklu, cause curse); price_mult_all (Demon Pamieta) na Krwi/Duszach budowy.
-# Specyfikacja: docs/mechaniki/03_maszyny.md §2.3–2.8, 04 §2.3–2.4, 10 §2.10. Instancja: Run.machines.
+# M8: stall(target, ticks) – losowa Maszyna active (strumien stall), rodzina albo wszystkie (machine_stalled);
+# Kruchy Krysztal (stat crystal_brittle > 0 – wlozony krysztal peka, ladunek on crystal_insert); dismantle_weakest
+# (D8e – bez zwrotu; w walce doomed, rozbiera TrapSystem); price_mult_all na Krwi/Duszach budowy.
+# Instancja: Run.machines.
 class_name MachineSystem
 extends RefCounted
 
 const IDLE: StringName = &"idle"
-const OCCUPIED: StringName = &"occupied"
 const ACTIVE: StringName = &"active"
 ## Petla pietra: zycie 0 – nie pracuje i nie przyjmuje do naprawy (MachineHealth).
 const BROKEN: StringName = &"broken"
-## Stan usuniety 19.12.2026 – tylko mapowanie starych zapisow (after_load).
-const LEGACY_COOLDOWN: StringName = &"cooldown"
-const PLACED_BY_PLAYER: StringName = &"player"
-## M6: pomocnik kladzie ofiare ta sama sciezka (place_from_ring) – victim_placed {by: helper}.
-const PLACED_BY_HELPER: StringName = &"helper"
-## M4: drugi cykl Onyksu w Pokucie (placed_by w machine_cycle_started).
-const PLACED_BY_CRYSTAL: StringName = &"crystal"
-## M4: strumien Rng efektow krysztalow (nie przesuwa lupu/Prob).
-const CRYSTALS_STREAM: StringName = &"crystals"
 const WHY_NO_MACHINE: StringName = &"no_machine"
 const WHY_NO_SLOT: StringName = &"no_slot"
 const WHY_OCCUPIED: StringName = &"occupied"
@@ -50,33 +32,24 @@ class MachineInst:
 	var tier: int = 1
 	var cells: Array[int] = []
 	var state: StringName = &"idle"
-	## VictimSystem.VictimInst w Maszynie (M2: najwyzej 1; Seria – M5).
-	var victims: Array = []
+	## Ladowanie pulapki (TrapSystem).
 	var work_total_ticks: int = 0
 	var work_left_ticks: int = 0
 	## Krysztal w pierwszym gniezdzie; kolejne gniazda (gdy > 1) – crystals_extra. Osobne pole = stare zapisy bez zmian.
 	var crystal: StringName = &""
 	var crystals_extra: Array[StringName] = []
-	var placed_by: StringName = &""
 	var built_tick: int = 0
 	var cycles: int = 0
-	var last_loot: Dictionary = {}
 	var is_free: bool = false
 	## M4: ulamek ticku pracy z boostu (Szal ×1.5 – co drugi tick 2 ticki pracy).
 	var work_acc: float = 0.0
-	## M4: ofiary czekajace na drugi cykl (Onyks w Pokucie) – raz.
-	var repeat_victims: Array = []
-	var repeating: bool = false
-	## M5: Seria – ile tickow zostalo do startu z niepelna grupa (od pierwszej ofiary).
-	var series_wait_left_ticks: int = 0
-	var series_wait_total_ticks: int = 0
-	var series_size: int = 1
-	## M8: Zaciecie – Maszyna stoi do tego ticku czasu zycia (0 = nie stoi); doomed – Rozbiorka po koncu cyklu.
+	## M8: Zaciecie – Maszyna stoi do tego ticku czasu zycia (0 = nie stoi); doomed –
+	## rozbiorka przy najblizszym ticku pulapek.
 	var stall_until_tick: int = 0
 	var doomed: bool = false
 	## Z13: waluty zaplacone przy budowie {blood, souls} (zwrot salvage_currency_pct przy rozbiorce).
 	var paid: Dictionary = {}
-	## Zycie (MachineHealth; hp_max 0 = Maszyna bez zycia, poza petla pietra).
+	## Zycie (MachineHealth).
 	var hp: float = 0.0
 	var hp_max: int = 0
 	## Pulapka (TrapSystem): niewrazliwosc do ticku czasu zycia; id stworow ostatniego celu (promien, przytrzymanie).
@@ -114,19 +87,14 @@ class MachineInst:
 		return StringName("crystal:%s" % crystal)
 
 	func to_json() -> Dictionary:
-		var vs: Array = []
-		for v: VictimSystem.VictimInst in victims:
-			vs.append(v.to_json())
 		return {
 			"id": id, "def": String(def_id), "family": String(family), "tier": tier, "cells": cells.duplicate(),
-			"state": String(state), "victims": vs,
+			"state": String(state),
 			"work_total_s": DB.balance.ticks_to_s(work_total_ticks),
 			"work_left_s": DB.balance.ticks_to_s(work_left_ticks),
 			"progress": 1.0 - float(work_left_ticks) / float(work_total_ticks) if work_total_ticks > 0 else 0.0,
 			"crystal": String(crystal), "crystals": crystals().map(func(c: StringName) -> String: return String(c)),
-			"cycles": cycles, "last_loot": last_loot.duplicate(true), "free": is_free,
-			"repeating": repeating, "series_size": series_size, "victims_count": victims.size(),
-			"doomed": doomed,
+			"cycles": cycles, "free": is_free, "doomed": doomed,
 		}
 
 
@@ -134,11 +102,8 @@ var instances: Array[MachineInst] = []
 var next_id: int = 1
 var floor_sys: FloorSystem
 var effects: EffectSystem
-var resolver: ResolveSystem
 ## Zbudowane w zyciu (bez darmowej startowej) – metryka machines_built.
 var built_count: int = 0
-## M6: ofiary polozone z pierscieni (gracz + pomocnicy) – mianownik automation_share.
-var placed_total: int = 0
 ## M8: Krwawy Weksel – rodzina -> tick czasu zycia, do ktorego cala rodzina stoi.
 var family_stall_until: Dictionary = {}
 ## Z7: budowy bez piasku zuzyte w zyciu (stat free_build_first).
@@ -149,10 +114,9 @@ const STALL_RANDOM_ACTIVE: StringName = &"random_active"
 const STALL_ALL: StringName = &"all"
 
 
-func _init(floor_system: FloorSystem, effect_system: EffectSystem, resolve_system: ResolveSystem) -> void:
+func _init(floor_system: FloorSystem, effect_system: EffectSystem) -> void:
 	floor_sys = floor_system
 	effects = effect_system
-	resolver = resolve_system
 
 
 func runs_in_pause() -> bool:
@@ -163,24 +127,9 @@ func dispose() -> void:
 	pass
 
 
+## Nie tickuje – pulapki prowadzi TrapSystem.
 func tick(_ticks: int = 1) -> void:
-	for m in instances.duplicate():
-		if is_trap(m):
-			continue
-		if is_stalled(m) and (m.state == ACTIVE or m.state == OCCUPIED):
-			continue
-		match m.state:
-			ACTIVE:
-				m.work_acc += speed(m)
-				var step := floori(m.work_acc + ResolveSystem.EPS)
-				m.work_acc -= step
-				m.work_left_ticks -= step
-				if m.work_left_ticks <= 0:
-					_finish_cycle(m)
-			OCCUPIED:
-				m.series_wait_left_ticks -= 1
-				if m.series_wait_left_ticks <= 0 and not m.victims.is_empty():
-					_start_cycle(m)
+	pass
 
 
 # --- budowa ----------------------------------------------------------------------------------------------------
@@ -297,7 +246,6 @@ func build(def_id: StringName, free_build: bool = false) -> MachineInst:
 	m.cells = place
 	m.is_free = free_build
 	m.built_tick = Run.life_time_ticks
-	m.series_size = def.series_size
 	m.paid = {"blood": int(cost.get("blood", 0)), "souls": int(cost.get("souls", 0))}
 	MachineHealth.setup(m)
 	floor_sys.occupy(place, m.id)
@@ -308,21 +256,20 @@ func build(def_id: StringName, free_build: bool = false) -> MachineInst:
 	EventBus.emit(&"machine_built", {
 		"machine": m.id, "def": String(def.id), "family": String(def.family), "tier": def.tier,
 		"cells": place.duplicate(), "free": free_build, "cost": cost, "slots_used": Run.slots_used,
-		"slots_total": Run.slots_total, "slot_size": def.slot_size, "series": def.series_size > 1,
-		"series_size": def.series_size,
+		"slots_total": Run.slots_total, "slot_size": def.slot_size,
 	})
 	return m
 
 
-## Petla pietra: ostatniej dzialajacej Maszyny nie da sie rozebrac (last_machine) – bez niej nastepna fala to przegrana.
-## {ok, why}: istnieje i nie pracuje (ROBOCZE: bez rozbiorki w occupied/active – mechaniki/03 §2.8).
+## Ostatniej dzialajacej Maszyny nie da sie rozebrac (last_machine) – bez niej nastepna fala to przegrana.
+## {ok, why}: istnieje i nie pracuje (ROBOCZE: bez rozbiorki w active).
 func can_dismantle(inst_id: int) -> Dictionary:
 	var m := get_inst(inst_id)
 	if m == null:
 		return {"ok": false, "why": &"no_machine"}
-	if PhaseSystem.on() and (instances.size() <= 1 or MachineHealth.working() == [m]):
+	if instances.size() <= 1 or MachineHealth.working() == [m]:
 		return {"ok": false, "why": WHY_LAST_MACHINE}
-	if m.state == ACTIVE or m.state == OCCUPIED:
+	if m.state == ACTIVE:
 		return {"ok": false, "why": &"busy"}
 	return {"ok": true, "why": &""}
 
@@ -379,7 +326,7 @@ func dismantle(inst_id: int, cause: StringName = &"player") -> int:
 	return refund
 
 
-# --- cykl ----------------------------------------------------------------------------------------------------
+# --- praca ----------------------------------------------------------------------------------------------------
 
 func get_inst(inst_id: int) -> MachineInst:
 	for m in instances:
@@ -388,49 +335,13 @@ func get_inst(inst_id: int) -> MachineInst:
 	return null
 
 
-static func is_trap(m: MachineInst) -> bool:
-	var def := DB.machine(m.def_id) as MachineDef
-	return def != null and def.is_trap()
-
-
 ## Pulapka w walce (active) albo poza nia (idle).
 func set_working(m: MachineInst, on: bool) -> void:
 	_set_state(m, ACTIVE if on else IDLE)
 
 
-## Maszyny przyjmujace ofiare: idle albo occupied (Seria niepelna; M5); pulapki nie przyjmuja.
-func idle_machines() -> Array[MachineInst]:
-	var out: Array[MachineInst] = []
-	for m in instances:
-		if not is_trap(m) and (m.state == IDLE or m.state == OCCUPIED) and m.victims.size() < m.series_size:
-			out.append(m)
-	return out
-
-
-## Czas pracy w tickach: work_time_s × ofiara.work_time_mult × machine_cycle_mult × machine_cycle_mult_<rodzina>
-## × krysztal cycle_mult (M4: Kwarc w Wyroku 0.6). Szal (boost) nie zmienia liczby ticków – przyspiesza ich uplyw.
-## v = null → Seria: max work_time_mult ofiar w Maszynie (M5).
-## M11 (D22): manual = ofiare polozyl gracz -> × manual_action_time_mult (od P-073 A zadna postac go nie zmienia –
-## stat i kod zostaja jako dzwignia; reczne pociagniecie, bo polozenie jest logicznie natychmiastowe).
-func work_ticks(m: MachineInst, v: VictimSystem.VictimInst = null, manual: bool = false) -> int:
-	var def := DB.machine(m.def_id) as MachineDef
-	var vm := 1.0
-	if v != null:
-		vm = v.work_time_mult
-	elif not m.victims.is_empty():
-		vm = 0.0
-		for x: VictimSystem.VictimInst in m.victims:
-			vm = maxf(vm, x.work_time_mult)
-	var s := def.work_time_s * vm * effects.stat(&"machine_cycle_mult") \
-		* effects.stat(StringName("machine_cycle_mult_%s" % m.family)) * m.crystal_value(&"cycle_mult", 1.0)
-	if manual:
-		s *= effects.stat(&"manual_action_time_mult")
-	return maxi(1, DB.balance.s_to_ticks(s))
-
-
 ## Tempo pracy w ticku: boosty Maszyny (Szal, karty – EffectSystem.machine_speed) × stat helper_machine_speed_mult,
-## gdy przy Maszynie stoi aktywny pomocnik (HelperSystem.active_at – przypisany, nie UNPAID). D224 (Q50): zamiast
-## tempa przyprowadzenia (fetch_s 0) – perk Steady Hand, wezly HELPER SPEED. Liczy sie w work_acc (jak Szal).
+## gdy przy Maszynie stoi aktywny pomocnik (HelperSystem.active_at – przypisany, nie UNPAID).
 func speed(m: MachineInst) -> float:
 	var v := effects.machine_speed(m.id)
 	if Run.helpers != null and Run.helpers.active_at(m.id) != null:
@@ -464,8 +375,7 @@ func can_insert(inst_id: int, crystal: StringName) -> Dictionary:
 	return {"ok": true, "why": &""}
 
 
-## Wklada krysztal w pierwsze wolne gniazdo (sprawdz can_insert wczesniej) – na stale, ginie z Maszyna;
-## czytany przy cyklu/rozstrzygnieciu.
+## Wklada krysztal w pierwsze wolne gniazdo (sprawdz can_insert wczesniej) – na stale, ginie z Maszyna.
 func insert_crystal(inst_id: int, crystal: StringName) -> Dictionary:
 	var m := get_inst(inst_id)
 	var taken := Run.take_crystal_for_machine(crystal)
@@ -493,120 +403,21 @@ func insert_crystal(inst_id: int, crystal: StringName) -> Dictionary:
 	return payload
 
 
-## Jedyna sciezka kladzenia ofiary z pierscienia (gracz – GameAPI.place_victim, pomocnik – HelperSystem, M6):
-## zdjecie z pierscienia, wycena biezaca, victim_placed {placed_by, by, helper}, place_victim. Sprawdz wczesniej,
-## ze ofiara jest przy pierscieniu i Maszyna przyjmuje.
-func place_from_ring(m: MachineInst, victim_id: int, by: StringName = PLACED_BY_PLAYER, helper: int = -1) -> Dictionary:
-	var ring := Run.chute.ring_of(victim_id)
-	var v := Run.chute.take(victim_id)
-	Run.victims.revalue(v)
-	var def := DB.machine(m.def_id) as MachineDef
-	placed_total += 1
-	EventBus.emit(&"victim_placed", {
-		"victim": v.id, "machine": m.id, "def": String(m.def_id), "family": String(def.family), "ring": ring,
-		"weight": String(v.weight_id), "blood": v.blood, "souls": v.souls,
-		"waited_s": DB.balance.ticks_to_s(Run.life_time_ticks - v.arrived_tick),
-		"placed_by": String(by), "by": String(by), "helper": helper,
-	})
-	place_victim(m, v, by)
-	return {"victim": v.id, "machine": m.id, "work_s": DB.balance.ticks_to_s(m.work_total_ticks)}
-
-
-## Ofiara wchodzi (M5 Seria): gdy grupa niepelna – occupied i (przy pierwszej) odliczanie series_wait_s;
-## komplet → cykl. Wycena przeliczana przy wejsciu (GameAPI).
-func place_victim(m: MachineInst, v: VictimSystem.VictimInst, placed_by: StringName = PLACED_BY_PLAYER) -> void:
-	m.victims.append(v)
-	m.placed_by = placed_by
-	if m.victims.size() < m.series_size:
-		if m.victims.size() == 1:
-			m.series_wait_total_ticks = maxi(1, DB.balance.s_to_ticks(
-				float(DB.balance.get_value("machines.series_wait_s", 0.0))))
-			m.series_wait_left_ticks = m.series_wait_total_ticks
-		_set_state(m, OCCUPIED)
-		return
-	_start_cycle(m)
-
-
-## Start cyklu dla ofiar w Maszynie (komplet albo koniec oczekiwania Serii) -> machine_cycle_started.
-func _start_cycle(m: MachineInst) -> void:
-	var waited := m.series_wait_total_ticks - m.series_wait_left_ticks if m.state == OCCUPIED else 0
-	m.work_acc = 0.0
-	_set_state(m, OCCUPIED)
-	m.work_total_ticks = work_ticks(m, null, m.placed_by == PLACED_BY_PLAYER)
-	m.work_left_ticks = m.work_total_ticks
-	m.series_wait_left_ticks = 0
-	_set_state(m, ACTIVE)
-	var ids: Array = []
-	for x: VictimSystem.VictimInst in m.victims:
-		ids.append(x.id)
-	EventBus.emit(&"machine_cycle_started", {
-		"machine": m.id, "def": String(m.def_id), "family": String(m.family), "victims": ids,
-		"work_s": DB.balance.ticks_to_s(m.work_total_ticks), "placed_by": String(m.placed_by),
-		"series_size": m.series_size, "filled": ids.size(), "full": ids.size() >= m.series_size,
-		"waited_s": DB.balance.ticks_to_s(maxi(0, waited)),
-		"manual_mult": effects.stat(&"manual_action_time_mult") if m.placed_by == PLACED_BY_PLAYER else 1.0,
-	})
-
-
 func to_json() -> Array:
 	var out: Array = []
 	for m in instances:
 		var d := m.to_json().merged(MachineHealth.json(m)).merged(Run.traps.json(m))
 		var def := DB.machine(m.def_id) as MachineDef
-		if def != null and def.family == &"trial":
-			d["p_survive"] = resolver.trial_chance(m)
-			if def.special_rule == ResolveSystem.RULE_JAR:
-				d["p_backfire"] = resolver.jar_backfire_p(d["p_survive"])
-				d["p_die"] = ResolveSystem.die_p(d["p_survive"], d["p_backfire"])
 		if def != null:
-			# M10 (F9): szansa DOUBLE po statach – popup Maszyny nie liczy sam.
-			d["double_chance"] = effects.stat(&"double_cycle_chance_pct")
 			d["slot_size"] = def.slot_size
-			d["rule"] = String(def.special_rule)
-			d["loot_bonus_pct"] = def.loot_bonus_pct
 		d["crystal_slots"] = crystal_slots(m)
 		d["speed"] = speed(m)
 		d["stalled_s"] = stalled_s(m)
 		var h: HelperSystem.HelperInst = Run.helpers.for_machine(m.id) if Run.helpers != null else null
 		d["helper"] = h.id if h != null else -1
 		d["helper_class"] = String(h.def_id) if h != null else ""
-		d["helper_pts"] = resolver.helper_pts(m)
 		out.append(d)
 	return out
-
-
-func _finish_cycle(m: MachineInst) -> void:
-	var outcomes := resolver.resolve(m)
-	m.cycles += 1
-	# Onyks w Pokucie (M4): z szansa ofiary zostaja na drugi cykl (raz) – Maszyna rusza od razu bez nowej ofiary.
-	var p_repeat := m.crystal_value(&"repeat_cycle_chance")
-	if not m.repeating and p_repeat > 0.0 and Rng.roll(CRYSTALS_STREAM, p_repeat):
-		m.repeat_victims = m.victims.duplicate()
-		for o: Variant in outcomes:
-			(o as Dictionary)["repeat"] = true
-	m.repeating = false
-	m.victims.clear()
-	EventBus.emit(&"machine_cycle_finished", {
-		"machine": m.id, "def": String(m.def_id), "family": String(m.family), "outcomes": outcomes,
-	})
-	if m.doomed:
-		m.repeat_victims = []
-		dismantle(m.id, CAUSE_CURSE)
-		return
-	_to_idle(m)
-
-
-func _to_idle(m: MachineInst) -> void:
-	if not m.repeat_victims.is_empty():
-		var again: Array = m.repeat_victims
-		m.repeat_victims = []
-		m.repeating = true
-		_set_state(m, IDLE)
-		m.victims = again
-		m.placed_by = PLACED_BY_CRYSTAL
-		_start_cycle(m)
-		return
-	_set_state(m, IDLE)
 
 
 ## Pulapka psuje sie w walce: ladowanie przepada, stan broken.
@@ -622,17 +433,6 @@ func restore(m: MachineInst) -> void:
 	_set_state(m, IDLE)
 
 
-## Stary zapis zycia (przed 19.12.2026): Maszyna w przerwie po cyklu (cooldown) -> idle; Onyks z ofiarami na drugi
-## cykl rusza od razu. Pola idle_ticks / cooldown_left_ticks SaveCodec pomija sam (nie ma ich w klasie).
-func after_load() -> void:
-	for m in instances:
-		if m.state == LEGACY_COOLDOWN:
-			if m.repeat_victims.is_empty():
-				m.state = IDLE
-			else:
-				_to_idle(m)
-
-
 func _set_state(m: MachineInst, s: StringName) -> void:
 	if m.state == s:
 		return
@@ -641,7 +441,6 @@ func _set_state(m: MachineInst, s: StringName) -> void:
 	EventBus.emit(&"machine_state_changed", {
 		"machine": m.id, "def": String(m.def_id), "state": String(s), "prev": String(prev),
 	})
-
 
 
 # --- Karty Losu (M8) -------------------------------------------------------------------------------------------
@@ -662,7 +461,7 @@ func stalled_s(m: MachineInst) -> float:
 
 
 ## Postoj: random_active (losowa Maszyna active – strumien `stream`, domyslnie stall; M9 Kajdany: shackles;
-## brak -> false), rodzina (verdict/penance/trial)
+## brak -> false), rodzina (MachineDef.FAMILIES)
 ## albo all. Zeton (chip) w EffectSystem.timers. -> machine_stalled {machine (−1 = rodzina), family, target, stall_s}.
 func stall(target: StringName, ticks: int, source: StringName, chip: Dictionary = {},
 		stream: StringName = STALL_STREAM) -> bool:
@@ -700,7 +499,7 @@ func stall(target: StringName, ticks: int, source: StringName, chip: Dictionary 
 
 
 ## Rozbiorka (D8e): najslabsza Maszyna tier >= min_tier – najnizszy tier, potem najtansza (Krew + Dusze), remis ->
-## najstarsza. Bez zwrotu; w cyklu (active/occupied) – po koncu cyklu (doomed). false = brak celu.
+## najstarsza. Bez zwrotu; w walce (active) – doomed, rozbiera TrapSystem. false = brak celu.
 func dismantle_weakest(min_tier: int, source: StringName) -> bool:
 	var best: MachineInst = null
 	var best_key: Array[int] = []
@@ -717,7 +516,7 @@ func dismantle_weakest(min_tier: int, source: StringName) -> bool:
 		return false
 	EventBus.emit(&"machine_doomed", {"machine": best.id, "def": String(best.def_id), "tier": best.tier,
 		"state": String(best.state), "source": String(source)})
-	if best.state == ACTIVE or best.state == OCCUPIED:
+	if best.state == ACTIVE:
 		best.doomed = true
 	else:
 		dismantle(best.id, CAUSE_CURSE)

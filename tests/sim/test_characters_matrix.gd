@@ -25,6 +25,7 @@ func after_each() -> void:
 		GameAPI.end_life(&"test")
 	GameAPI.max_ticks = 0
 	GameAPI.allow_locked = false
+	DB.reset_overrides()
 	Meta.reset()
 
 
@@ -38,6 +39,7 @@ func _life(character: String, seed: int) -> Dictionary:
 		GameAPI.advance(DB.balance.s_to_ticks(1.0))
 		if Run.is_alive:
 			bot.years_step()
+			bot.phase_step()
 		if Run.is_alive:
 			bot.step()
 	return GameAPI.last_summary
@@ -48,7 +50,8 @@ func test_five_characters_seed1() -> void:
 		Meta.reset()
 		var s := _life(c, 1)
 		assert_eq(s["character"], c)
-		assert_true(["sand_out", "max_ticks"].has(str(s["reason"])), "%s: zycie sie konczy (%s)" % [c, s["reason"]])
+		assert_true(["sand_out", "level_closed", "machines_destroyed", "max_ticks"].has(str(s["reason"])),
+			"%s: zycie sie konczy (%s)" % [c, s["reason"]])
 		assert_gt(float(s["time_s"]), 60.0, c)
 
 
@@ -62,6 +65,7 @@ func test_allow_locked_arg() -> void:
 
 
 func test_determinism_m11() -> void:
+	DB.balance.override("helpers.enabled", true)  # Kat Zegarmistrza (pomocnicy odlozeni)
 	EventBus.enable_log(log_a)
 	var a := _life("clockmaker", 7)
 	EventBus.disable_log()

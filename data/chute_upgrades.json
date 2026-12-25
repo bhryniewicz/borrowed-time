@@ -1,9 +1,9 @@
 {
-  "_howto": "Ulepszenia Zsypu (O2, mechaniki/05 §2.2–2.3; właściciel struktury: Mechanik, liczby może różnicować Projektant perków). Poziom 0 = baza z balance.json (chute.rings, chute.wave_size, chute.wave_interval_s, wycena ×1). Poziomy 1–4 po kolei; cena następnego poziomu = cost w walucie currency. Tłum (crowd): rings/wave = pierścienie i wielkość fali (dodatek do statów rings_start/wave_size = wartość − baza), interval_s zastępuje bazowy interwał fali (dodatek = interval_s − chute.wave_interval_s), value_mult mnoży wycenę. Interwał jest mnożony przez stat wave_interval_mult (ROBOCZE, kamień M7 §7.6, brief M7 Q3). Interwały po Q-080 (×0,8 z bazy 15 s na 12 s: 13/11/9/7 → 10,4/8,8/7,2/5,6) – ROBOCZE. Nadpisanie w pamięci: --override=chute_upgrades.crowd.<poziom>.<pole>=wartość. Ceny Tłumu = balance.json chute.ring_prices (alias UI ściany – DB.validate pilnuje zgodności).",
+  "_howto": "Ulepszenia Zsypu (właściciel struktury: Mechanik, liczby może różnicować Projektant perków). Poziom 0 = baza z balance.json (chute.rings, wycena ×1). Poziomy 1–4 po kolei; cena następnego poziomu = cost w walucie currency. Tłum (crowd): rings = pierścienie (dodatek do statu rings_start = wartość − baza), value_mult mnoży wycenę. Nadpisanie w pamięci: --override=chute_upgrades.crowd.<poziom>.<pole>=wartość. Ceny Tłumu = balance.json chute.ring_prices (alias UI ściany – DB.validate pilnuje zgodności) · ROBOCZE",
   "crowd": [
-    {"level": 1, "cost": 40, "currency": "blood", "rings": 5, "wave": 3, "interval_s": 10.4, "value_mult": 0.9},
-    {"level": 2, "cost": 80, "currency": "blood", "rings": 6, "wave": 3, "interval_s": 8.8, "value_mult": 0.8},
-    {"level": 3, "cost": 160, "currency": "blood", "rings": 7, "wave": 4, "interval_s": 7.2, "value_mult": 0.75},
-    {"level": 4, "cost": 320, "currency": "blood", "rings": 8, "wave": 4, "interval_s": 5.6, "value_mult": 0.7}
+    {"level": 1, "cost": 40, "currency": "blood", "rings": 5, "value_mult": 0.9},
+    {"level": 2, "cost": 80, "currency": "blood", "rings": 6, "value_mult": 0.8},
+    {"level": 3, "cost": 160, "currency": "blood", "rings": 7, "value_mult": 0.75},
+    {"level": 4, "cost": 320, "currency": "blood", "rings": 8, "value_mult": 0.7}
   ]
 }

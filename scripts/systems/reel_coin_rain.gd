@@ -7,7 +7,8 @@
 #  - zamieniane sa losowe pola (strumien reels), najwyzej `cells`; nie rusza pol, ktore juz maja ten symbol, wildow,
 #    kontrolera ani symboli z `keep`;
 #  - ponowne rzucenie w trakcie nie sumuje sie: zostaje dluzszy z czasow.
-# Tryb reels.rain_mode: convert | legacy (efekt zaklecia: BattleReelSystem.spell_effect).
+# Od 25.12.2026 nieuzywany: tryb reels.rain_mode = bounty (KillBounty); wraca po przelaczeniu na convert.
+# Tryb reels.rain_mode: bounty | convert | legacy (efekt zaklecia: BattleReelSystem.spell_effect).
 # Stan = pole ReelSystem.rain (zapis zycia: SaveCodec). Zdarzenia: reels_rain_started / _spun / _ended.
 class_name ReelCoinRain
 extends RefCounted
@@ -15,6 +16,8 @@ extends RefCounted
 const EFFECT: StringName = &"reel_convert"
 const MODE_CONVERT := "convert"
 const MODE_LEGACY := "legacy"
+const MODE_BOUNTY := "bounty"
+const MODES: Array[String] = [MODE_BOUNTY, MODE_CONVERT, MODE_LEGACY]
 
 ## Pozostale krecenia (0 = nie pada).
 var spins_left: int = 0

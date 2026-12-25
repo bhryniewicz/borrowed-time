@@ -53,6 +53,7 @@ func test_progress_mult_every_5min() -> void:
 
 
 func test_revalued_on_progress_step() -> void:
+	Run.chute.spawn_batch(1, false)
 	var v: VictimSystem.VictimInst = Run.chute.rings[0]
 	var def := DB.victim(v.weight_id)
 	Run.life_time_ticks = DB.balance.s_to_ticks(300.0) - 1

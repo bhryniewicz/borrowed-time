@@ -1,11 +1,14 @@
-extends "res://tests/fixtures/legacy_test.gd"
+extends GutTest
 # M11 §12, 21.12.2026: przeplyw startu (StartFlow, 24.12.2026) – postac → zycie, zablokowana nie
 # startuje (poza --allow-locked), PLAY AS zaznacza postac, Zegarmistrz ze Skrzynia Kluczy i Katem (D22b).
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const EventRecorder := preload("res://tests/fixtures/event_recorder.gd")
 
 
 func before_each() -> void:
+	Calm.apply()
+	DB.balance.override("helpers.enabled", true)
 	EventBus.disable_log()
 	GameAPI.end_life(&"test")
 	GameAPI.max_ticks = 0
@@ -17,6 +20,7 @@ func after_each() -> void:
 	GameAPI.end_life(&"test")
 	GameAPI.allow_locked = false
 	Meta.reset()
+	DB.reset_overrides()
 
 
 func _listed(id: StringName, params: Dictionary = {}) -> Dictionary:
@@ -128,7 +132,7 @@ func test_optional_levels_flow_to_life() -> void:
 	assert_true(Run.is_alive)
 	assert_eq([Run.character, Run.circle, Run.level], [&"butcher", 1, 2])
 	assert_eq(GameAPI.between_screen, &"")
-	assert_eq(Run.machines.instances[0].def_id, &"sand_cage")
+	assert_eq(Run.machines.instances[0].def_id, &"horn_crusher")
 	assert_eq(Meta.last_character, &"butcher", "ostatnia postac zapamietana")
 	GameAPI.end_life(&"test")
 	var cj := CharacterSystem.character_json(CharacterSystem.def_of(&"butcher"))
@@ -205,16 +209,14 @@ func test_play_as_preselects() -> void:
 	assert_eq(Run.character, &"butcher", "begin_life {} = ostatnia postac")
 
 
-func test_clockmaker_starts_with_key_chest_and_executioner() -> void:
+func test_clockmaker_starts_with_condenser_and_executioner() -> void:
 	Meta.characters_unlocked.append(&"clockmaker")
 	var r := GameAPI.decide({"id": "begin_life", "params": {"character": "clockmaker", "seed": 8}})
 	assert_true(r["ok"])
-	assert_eq(Run.machines.instances[0].def_id, &"key_chest")
+	assert_eq(Run.machines.instances[0].def_id, &"fear_condenser")
 	assert_eq(Run.helpers.list.size(), 1)
 	assert_eq(Run.helpers.list[0].def_id, &"executioner")
 	assert_eq(Run.helpers.list[0].machine, Run.machines.instances[0].id)
-	GameAPI.advance(DB.balance.s_to_ticks(30.0))
-	assert_gt(Run.helpers.list[0].placed, 0, "Kat sam kladzie ofiary przy Skrzyni")
 
 
 func test_clockmaker_with_third_hand_two_helpers() -> void:

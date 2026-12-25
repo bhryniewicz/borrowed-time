@@ -1,29 +1,28 @@
 # Krysztal (data/crystals/*.tres): efekt zalezy od rodziny Maszyny, do ktorej trafi (M7). Efekty to wpisy
 # {effect: <id z effects_catalog.json, kind "crystal">, value: liczba albo sciezka balance.json}. Czyta je
-# TrapSystem (trap_*), a w dawnych rodzinach MachineSystem (cycle_mult, repeat_cycle_chance) i ResolveSystem (reszta).
+# TrapSystem (trap_*).
 # Krysztal to referencja do definicji.
 # Specyfikacja: docs/mechaniki/04_czesci_i_krysztaly.md §2.3–2.5; kamien M4 §5–7.
 class_name CrystalDef
 extends Resource
 
-const FAMILIES: Array[StringName] = MachineDef.FAMILIES + MachineDef.LEGACY_FAMILIES
-## Kilka krysztalow w jednej Maszynie (gniazda > 1): te efekty sie mnoza / licza najwyzsza wartosc, reszta sie sumuje.
+const FAMILIES: Array[StringName] = MachineDef.FAMILIES
+## Kilka krysztalow w jednej Maszynie (gniazda > 1): te efekty sie mnoza, reszta sie sumuje.
 ## ROBOCZE – sklada sie w Maszynach tier III (2 gniazda, autor 24.12.2026).
-const STACK_MULT: Array[StringName] = [&"cycle_mult", &"trap_rate_mult"]
-const STACK_MAX: Array[StringName] = [&"loot_x3_mult", &"backfire_s", &"survive_rolls"]
+const STACK_MULT: Array[StringName] = [&"trap_rate_mult"]
 
 @export var id: StringName = &""
 @export var name_key: String = ""
-## Opis per rodzina: {"verdict": "CRYSTAL_QUARTZ_VERDICT_DESC", …} (tooltip zakladki CRYSTALS).
+## Opis per rodzina: {"mech": "CRYSTAL_QUARTZ_TRAP_DESC", …} (tooltip zakladki CRYSTALS).
 @export var desc_key_by_family: Dictionary = {}
 ## Q-111 (M8): liczby w opisach rodzin (TextFmt) – {nazwa: [zrodlo, format]}, wspolne dla wszystkich rodzin, np.
-## {"cycle": ["@effects.verdict.0.value", "mult"]} (wartosc efektu moze byc sciezka balance.json).
+## {"rate": ["crystals.trap_quartz_rate", "mult"]} (wartosc efektu moze byc sciezka balance.json).
 ## UI: desc_text(rodzina).
 @export var desc_args: Dictionary = {}
 ## 2 Kwarc / 3 Granat, Ametyst (ROBOCZE) / 4 Onyks / 5 Opal. Autor: krysztaly nie sa drabina rzadkosci – pole sluzy
 ## tylko kolejnosci w UI, sile rozblysku wygranej i wyborowi "najtanszego" w kredycie.
 @export_range(2, 5) var rarity: int = 2
-## {"verdict": [{"effect": "cycle_mult", "value": "crystals.quartz_verdict_cycle"}], "penance": […], "trial": […]}
+## {"mech": [{"effect": "trap_rate_mult", "value": "crystals.trap_quartz_rate"}], "tesla": […], …}
 @export var effects: Dictionary = {}
 ## id ikony 32 px (zakladka) i 16 px (bryla Maszyny) w data/assets.json (Grafik).
 @export var icon_id: StringName = &""
@@ -41,9 +40,7 @@ func value(family: StringName, effect: StringName, default: float = 0.0) -> floa
 
 ## Zlozenie wartosci tego samego efektu z dwoch krysztalow.
 static func stack(effect: StringName, a: float, b: float) -> float:
-	if STACK_MULT.has(effect):
-		return a * b
-	return maxf(a, b) if STACK_MAX.has(effect) else a + b
+	return a * b if STACK_MULT.has(effect) else a + b
 
 
 func has_effect(family: StringName, effect: StringName) -> bool:

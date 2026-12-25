@@ -2,8 +2,8 @@
 # ale schemat na karcie wybiera `--schem=<id>`, a `--shot=<plik.png> --shot_after=<klatki>` zapisuje
 # jedną klatkę 1920×1080 tyle klatek po starcie spinu bonusowego (MARK state_SPIN) i kończy.
 # Użycie: xvfb-run -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
-#   res://tests/scenes/schem_shot_probe.tscn --fixed-fps 60 -- --seed=1812 --trigger=61 --resume \
-#   --machines --only=schematic --lang=pl --schem=iron_maiden --shot=<out>.png --shot_after=540
+#   res://tests/scenes/schem_shot_probe.tscn --fixed-fps 60 -- --seed=49 --trigger=6 --resume \
+#   --machines --only=schematic --lang=pl --schem=exorcism_bell --shot=<out>.png --shot_after=430
 # Bez --shot działa jak zwykła sonda (np. z --write-movie na film).
 extends "res://tests/scenes/reel_bonus_probe.gd"
 

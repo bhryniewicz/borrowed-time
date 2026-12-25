@@ -35,13 +35,14 @@ func _ready() -> void:
 
 
 func _setup() -> void:
-	GameAPI.start_life({"seed": 5, "overrides": {}})
+	GameAPI.start_life({"seed": 5, "overrides": {"years.shackles_offered": true}})
 	Run.souls = 400
 	Run.blood = 900
-	for def: StringName in [&"iron_maiden", &"key_chest"]:
+	for def: StringName in [&"salt_pump", &"fear_condenser"]:
 		GameAPI.decide({"id": "build_machine", "params": {"machine": String(def)}})
 
 
+## Kajdany są dziś wyłączone w danych (`years.shackles_offered`); sonda włącza je tylko w pamięci.
 func _offer() -> void:
 	if int(_arg["cards"]) > 0:
 		Run.years_sys.circle = Run.years_sys.circle.merged({"shackle_choices": int(_arg["cards"])}, true)

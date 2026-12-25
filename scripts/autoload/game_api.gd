@@ -25,7 +25,6 @@ const KIND_WAIT: StringName = &"wait"
 ## headless nie otwieraja ekranu Budowy – build_machine jest dostepne bezposrednio).
 const KIND_SCREEN: StringName = &"screen"
 const KIND_BUILD: StringName = &"build"
-const KIND_PLACE: StringName = &"place"
 const SCREEN_BUILD: StringName = &"build"
 const WHY_SCREEN_OPEN: StringName = &"screen_open"
 const WHY_NO_SCREEN: StringName = &"no_screen"
@@ -233,7 +232,7 @@ func available_actions() -> Array[Dictionary]:
 			debug, &"" if debug else WHY_DEBUG_ONLY, "ACTION_DEBUG_ADD_SCARS"))
 		out.append(_action(&"debug_add_crystals", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_ADD_CRYSTALS"))
 		out.append(_action(&"debug_buy_schematics", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_BUY_SCHEMATICS"))
-		if PhaseSystem.on():
+		if Run.phase != null:
 			out.append(Run.phase.debug_action(dbg_ok, dbg_why))
 		for c in range(1, DB.circle_count() + 1):
 			var cur := Meta.circle_unlocked == c
@@ -263,8 +262,8 @@ func available_actions() -> Array[Dictionary]:
 		_survivor_actions(out)
 		_helper_actions(out)
 		out.append_array(Run.credit.actions())
-		# P-100 A Koryto (API.md §2.8); automat pull_lever; automat bitewny battle_pull.
-		out.append_array(Run.trough.actions() + Run.reels.actions() + Run.battle.actions())
+		# Automat pull_lever; automat bitewny battle_pull.
+		out.append_array(Run.reels.actions() + Run.battle.actions())
 		Run.phase.lock_actions(out)
 	if not alive:
 		_between_actions(out)
@@ -284,8 +283,7 @@ func _between_actions(out: Array[Dictionary]) -> void:
 	_carry_actions(out)
 
 
-## M2: open_build, close_screen, build_machine (kazda definicja), dismantle (kazda Maszyna), place_victim (kazda
-## para ofiara przy pierscieniu × wolna Maszyna; tylko enabled – pary z zajetymi Maszynami nie sa generowane).
+## M2: open_build, close_screen, build_machine (kazda definicja), dismantle (kazda Maszyna).
 func _floor_actions(out: Array[Dictionary]) -> void:
 	var open := Run.screen() != &""
 	out.append(_action(&"open_build", KIND_SCREEN, {}, {}, not open, WHY_SCREEN_OPEN if open else &"",
@@ -304,11 +302,8 @@ func _floor_actions(out: Array[Dictionary]) -> void:
 			if inst.def_id == md.id:
 				built += 1
 		a["preview"] = {"family": String(md.family), "tier": md.tier, "slot_size": md.slot_size,
-			"work_time_s": md.work_time_s, "series_size": md.series_size, "crystal_slots": Run.machines.crystal_slots_of(md),
-			"rule": String(md.special_rule), "loot_bonus_pct": md.loot_bonus_pct, "built": built,
-			"desc_args": TextFmt.args(md.desc_args, md)}
-		if md.is_trap():
-			(a["preview"] as Dictionary).merge(TrapSystem.def_json(md))
+			"work_time_s": md.work_time_s, "crystal_slots": Run.machines.crystal_slots_of(md), "built": built,
+			"desc_args": TextFmt.args(md.desc_args, md)}.merged(TrapSystem.def_json(md))
 		out.append(a)
 	for m in Run.machines.instances:
 		var cd := Run.machines.can_dismantle(m.id)
@@ -317,18 +312,11 @@ func _floor_actions(out: Array[Dictionary]) -> void:
 			"ACTION_DISMANTLE")
 		a2["preview"] = {"refund_scrap": Run.machines.dismantle_refund(def) if def != null else 0}
 		out.append(a2)
-	var idle := Run.machines.idle_machines()
-	for v: VictimSystem.VictimInst in Run.chute.waiting():
-		for m in idle:
-			var a3 := _action(&"place_victim", KIND_PLACE, {"victim": v.id, "machine": m.id}, {}, true, &"",
-				"ACTION_PLACE_VICTIM")
-			a3["preview"] = Run.resolve.preview(m, v)
-			out.append(a3)
 
 
 ## M4: sklep (buy_counter per pozycja – bez ekranu Lady od 21.12.2026; Szal – per Maszyna),
 ## krysztaly (insert_crystal per Maszyna ze slotem × krysztal
-## w zapasie; tylko pary z wolnym slotem i zapasem – jak place_victim).
+## w zapasie; tylko pary z wolnym slotem i zapasem).
 func _m4_actions(out: Array[Dictionary]) -> void:
 	for it: Variant in Run.counter.shelf_items():
 		var item := StringName(str((it as Dictionary).get("id", "")))
@@ -471,8 +459,6 @@ func decide(action: Dictionary) -> Dictionary:
 			result = {"machine": m.id if m != null else -1}
 		&"dismantle":
 			result = {"refund_scrap": Run.machines.dismantle(int(listed["params"]["machine"]))}
-		&"place_victim":
-			result = _place_victim(int(listed["params"]["victim"]), int(listed["params"]["machine"]))
 		&"alembic_buy_cauldron":
 			result = Run.survivors.buy_cauldron()
 		&"alembic_distill":
@@ -495,7 +481,6 @@ func decide(action: Dictionary) -> Dictionary:
 			Meta.circle_unlocked = int(listed["params"]["circle"])
 			EventBus.emit(&"circle_changed", {"circle": Meta.circle_unlocked, "source": "debug"})
 			result = {"circle_unlocked": Meta.circle_unlocked}
-		&"trough_pick", &"trough_deepen": result = Run.trough.decide(id, listed["params"])
 		&"pull_lever", &"reels_survivor_pick", &"reels_class_power": result = Run.reels.decide(id, listed["params"])
 		&"start_wave", &"start_horde", &"stay_floor", &"descend_floor", &"pick_reward", &"repair_machine", \
 				&"debug_skip_phase":
@@ -572,10 +557,6 @@ func _overlay_actions(out: Array[Dictionary]) -> void:
 		out.append(a)
 
 
-func _place_victim(victim_id: int, machine_id: int) -> Dictionary:
-	return Run.machines.place_from_ring(Run.machines.get_inst(machine_id), victim_id, MachineSystem.PLACED_BY_PLAYER)
-
-
 # --- M12: menu, zapis zycia w toku (logika: GameMenu – scripts/systems/game_menu.gd) ---------------------------
 
 ## Powod, dla ktorego nie wolno teraz zapisac zycia ("" = wolno) – GameMenu.save_block().
@@ -648,11 +629,9 @@ func _settle() -> Dictionary:
 		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks),
 		"scars_gained": 0,
 		"kills": Run.kills,
-		"spared": Run.spared,
 		"blood_total": Run.blood_total_earned,
 		"souls_total": Run.souls_total_earned,
 		"machines_built": Run.machines.built_count if Run.machines != null else 0,
-		"streak_max": Run.streak.max_reached if Run.streak != null else 0,
 		"survivors": Run.survivors.survivors_total if Run.survivors != null else 0,
 		"scales": String(Run.profile.scales_state()) if Run.profile != null else "even",
 		"perks": Run.perks.map(func(p: StringName) -> String: return String(p)),
@@ -691,7 +670,6 @@ func _settle_m7(summary: Dictionary) -> void:
 		summary["crowd_level"] = Run.chute.crowd_level
 	if Run.victims != null:
 		summary["victims_rolled"] = Run.victims.rolled_total
-	summary.merge({"trough": Run.trough.summary()} if Run.trough != null and TroughSystem.enabled() else {})  # P-100 A
 
 
 ## M4: pola podsumowania dla Analityka (Sklep, krysztaly) – API.md §4.5.

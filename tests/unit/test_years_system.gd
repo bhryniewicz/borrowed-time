@@ -1,8 +1,8 @@
 extends GutTest
-# YearsSystem po usunieciu Lat (22.12.2026): Kajdany od numeru fali – progi raz na zycie, jedna pauza na kolejke
-# wyborow, oferta (styl + ogolne, udzial < 10% nie wypada, bez noszonych i dawnych Ostatnich), nakladka blokuje inne
-# akcje, podsumowanie i odczyt bez Lat.
+# YearsSystem: oferta dawnych Kajdan (years.shackles_offered) – jedna pauza na kolejke wyborow, sklad oferty (styl +
+# ogolne, udzial < 10% nie wypada, bez noszonych i dawnych Ostatnich), nakladka blokuje inne akcje, odczyt bez Lat.
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const YEARS_KEYS: Array[String] = ["years", "years_peak", "scars_years", "best_years", "years_collected"]
 
@@ -11,6 +11,8 @@ var ys: YearsSystem
 
 
 func before_each() -> void:
+	Calm.apply()
+	DB.balance.override("years.shackles_offered", true)
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
@@ -28,9 +30,11 @@ func after_each() -> void:
 	Meta.reset()
 
 
-func _wave(n: int) -> void:
-	Run.chute.waves = n
-	ys.on_wave()
+## n wyborow w kolejce.
+func _queue(n: int) -> void:
+	for i in n:
+		ys.pending.append({"stage": i + 1, "n": 1, "of": n})
+	ys._maybe_open()
 
 
 func _pick_first() -> void:
@@ -42,26 +46,9 @@ func _profile(w: Dictionary) -> void:
 		Run.profile.weights[StringName(str(t))] = float(w[t])
 
 
-func test_stage_at_wave_once_per_life() -> void:
-	rec = Recorder.new(["unrest_stage", "shackle_offer"])
-	var first := ys.stage_waves()[0]
-	_wave(first - 1)
-	assert_eq(ys.unrest_stage, 0)
-	_wave(first)
-	assert_eq(ys.unrest_stage, 1)
-	assert_eq(ys.overlay(), YearsSystem.OVERLAY_PICK)
-	assert_true(Hourglass.is_paused_by(&"shackles"))
-	_pick_first()
-	assert_false(Hourglass.is_paused_by(&"shackles"))
-	_wave(first)
-	assert_eq(rec.count("unrest_stage"), 1)
-	assert_eq(rec.count("shackle_offer"), 1)
-	assert_eq(int(rec.of("unrest_stage")[0]["wave"]), first)
-
-
-func test_two_stages_at_once_one_pause() -> void:
+func test_two_picks_one_pause() -> void:
 	rec = Recorder.new(["pause_changed", "shackle_offer", "shackle_picked"])
-	_wave(ys.stage_waves()[1])
+	_queue(2)
 	assert_eq(ys.pending.size(), 2)
 	_pick_first()
 	_pick_first()
@@ -73,7 +60,7 @@ func test_two_stages_at_once_one_pause() -> void:
 
 
 func test_overlay_blocks_other_actions() -> void:
-	_wave(ys.stage_waves()[0])
+	_queue(1)
 	var ids := {}
 	for a in GameAPI.available_actions():
 		if a["kind"] != GameAPI.KIND_MENU:
@@ -108,7 +95,7 @@ func test_empty_pool_skips_pick() -> void:
 	for d in YearsSystem.all_shackles():
 		if not ys.shackles.has(d.id):
 			ys.shackles.append(d.id)
-	_wave(ys.stage_waves()[0])
+	_queue(1)
 	assert_eq(rec.of("shackle_skipped")[0]["reason"], "pool_empty")
 	assert_eq(ys.overlay(), &"")
 	assert_false(Hourglass.is_paused_by(&"shackles"))
@@ -134,3 +121,11 @@ func test_old_run_save_fields_ignored() -> void:
 	codec.decode_fields(ys, f)
 	assert_eq(codec.errors.size(), 0)
 	assert_eq(ys.unrest_stage, 2)
+
+
+## Domyslnie dawnych Kajdan nie ma w puli (karami sa Rozporzadzenia).
+func test_shackles_off_by_default() -> void:
+	DB.reset_overrides()
+	assert_true(ys.wearable().is_empty())
+	assert_eq(ys.wear_random(&"test"), &"")
+	assert_true(ys.has_visit_offer(), "kary zostaja")

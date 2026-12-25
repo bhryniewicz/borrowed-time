@@ -1,7 +1,8 @@
-extends "res://tests/fixtures/legacy_test.gd"
+extends GutTest
 # Zetony EffectChip (M4 §12, E6): to samo zrodlo odswieza, rozne zrodla tego samego statu dodaja sie (nie mnoza),
 # licznik stoi w pauzie, wygasniecie emituje boost_ended / effect_removed.
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const CHIP := {"id": "grace", "label_key": "CHIP_GRACE", "icon_id": "chip_grace", "kind": "good"}
 
@@ -9,6 +10,7 @@ var rec: RefCounted = null
 
 
 func before_each() -> void:
+	Calm.apply()
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
@@ -76,7 +78,7 @@ func test_expires_emits() -> void:
 
 func test_dismantle_removes_machine_boost() -> void:
 	Run.slots_total += 1
-	var m := Run.machines.build(&"sand_cage", true)
+	var m := Run.machines.build(&"salt_pump", true)
 	Run.effects.add_machine_boost(&"frenzy", m.id, 1.5, &"counter:frenzy", 600, {"id": "frenzy"})
 	Run.machines.dismantle(m.id)
 	assert_eq(Run.effects.active_chips(), [])

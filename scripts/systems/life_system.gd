@@ -2,7 +2,7 @@
 # Run.tick()), Blizny znalezione w zyciu (scar_found) i rozliczenie (settle) – M3.
 # Kolejnosc przy zerze (mechaniki/01 §2.7, D25): before_death() – Borrowed Minute (extra_life_minute_once, M3),
 # potem GameAPI.end_life(&"sand_out"). Zero w pauzie albo przy otwartej nakladce Kajdan czeka na jej koniec.
-# Wygrana poziomu (21.12.2026): ChuteSystem.cleared → end_life(level_closed) przed sprawdzeniem piasku.
+# Wygrana poziomu: PhaseSystem.won (boss ostatniego pietra) → end_life(level_closed) przed sprawdzeniem piasku.
 # Wzor Blizn (D6 – ROBOCZE, dobiera Analityk): floor(minuty × scars_per_minute)
 # + premie first_bonuses (w tym za ukonczone zlecenie) + znalezione; naliczanie i progi kursu – ShareTrackSystem.
 # Liczby: balance.json → life. Specyfikacja: mechaniki/00 §10, API.md.
@@ -16,9 +16,6 @@ const SECONDS_PER_MINUTE := 60.0
 
 var effects: EffectSystem
 ## Liczniki zycia do podsumowania i premii.
-var trials_won: int = 0
-var trials_total: int = 0
-var wrong_currency: int = 0
 var victims_processed: int = 0
 ## Blizny znalezione w zyciu (B4: bez licznika w HUD; suma w podsumowaniu jako Found in the cellar).
 var scars_found: int = 0
@@ -33,9 +30,6 @@ var _sources_by_event: Dictionary = {}
 
 func _init(effect_system: EffectSystem) -> void:
 	effects = effect_system
-	_listen(&"trial_resolved", _on_trial)
-	_listen(&"victim_died", _on_processed)
-	_listen(&"victim_spared", _on_processed)
 	_listen(&"enemy_killed", _on_enemy_killed)
 	var list: Variant = DB.balance.get_value("life.scar_sources", [])
 	if list is Array:
@@ -71,13 +65,12 @@ func on_life_start() -> void:
 
 
 func tick(_ticks: int = 1) -> void:
-	# 21.12.2026: wszystkie fale poziomu przeszly = wygrana (takze gdy piasek konczy sie w tym samym ticku).
-	# 24.12.2026: w petli pietra – wygrana z PhaseSystem (boss ostatniego pietra).
-	if Run.is_alive and ((Run.chute != null and Run.chute.cleared) or (PhaseSystem.on() and Run.phase.won)):
+	# Boss ostatniego pietra padl = wygrana (takze gdy piasek konczy sie w tym samym ticku).
+	if Run.is_alive and Run.phase.won:
 		GameAPI.end_life(LevelSystem.REASON_CLOSED)
 		return
-	# 25.12.2026: petla pietra – zepsute wszystkie Maszyny w fali albo hordzie.
-	if Run.is_alive and PhaseSystem.on() and Run.phase.health.all_destroyed():
+	# 25.12.2026: zepsute wszystkie Maszyny w fali albo hordzie.
+	if Run.is_alive and Run.phase.health.all_destroyed():
 		GameAPI.end_life(MachineHealth.REASON_DESTROYED)
 		return
 	if not Run.is_alive or not Hourglass.is_out():
@@ -85,7 +78,7 @@ func tick(_ticks: int = 1) -> void:
 	var ys := Run.years_sys
 	if ys != null and ys.overlay() != &"":
 		return
-	if PhaseSystem.on() and Run.phase.holds_clock():
+	if Run.phase.holds_clock():
 		return
 	if before_death():
 		return
@@ -129,9 +122,6 @@ func settle(summary: Dictionary) -> Dictionary:
 	var s := summary
 	s["time_s"] = life_s
 	s["minutes"] = minutes
-	s["trials_won"] = trials_won
-	s["trials_total"] = trials_total
-	s["wrong_currency"] = wrong_currency
 	s["victims_processed"] = victims_processed
 	s["finished"] = int(str(s.get("reason", "")) == String(LevelSystem.REASON_CLOSED))
 	# Zlecenie zerwane (26.12.2026): statystyki zostaja, Udzialow brak – zadnych wierszy, premii ani oferty.
@@ -159,7 +149,7 @@ func settle(summary: Dictionary) -> Dictionary:
 	var total := maxi(0, scars_time + bonus_total + found)
 	ShareGambleSystem.settle(s, total, s["finished"] == 1)  # Udzialy do kursu albo oferta „postaw premie”
 	Meta.lives_played += 1
-	for key: String in ["kills", "spared", "survivors", "trials_won"]:
+	for key: String in ["kills", "survivors"]:
 		Meta.totals[key] = int(Meta.totals.get(key, 0)) + int(s.get(key, 0))
 	Meta.totals["lives"] = int(Meta.totals.get("lives", 0)) + 1
 	Meta.totals["time_s"] = int(Meta.totals.get("time_s", 0)) + floori(float(s.get("seconds", 0.0)))
@@ -214,25 +204,9 @@ func _listen(event: StringName, c: Callable) -> void:
 	_connections.append({"signal": event, "callable": c})
 
 
-func _on_trial(p: Dictionary) -> void:
-	if not Run.is_alive:
-		return
-	trials_total += 1
-	if bool(p.get("survived", false)):
-		trials_won += 1
-
-
 func _on_enemy_killed(_p: Dictionary) -> void:
 	if Run.is_alive:
 		victims_processed += 1
-
-
-func _on_processed(p: Dictionary) -> void:
-	if not Run.is_alive:
-		return
-	victims_processed += 1
-	if str(p.get("reason", "")) == String(ResolveSystem.REASON_WRONG_CURRENCY):
-		wrong_currency += 1
 
 
 ## Zrodlo Blizny: {id, amount, event, where?: {pole: wartosc}, nth?: n (tylko n-te zdarzenie), chance?: 0–1

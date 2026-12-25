@@ -1,11 +1,13 @@
 extends GutTest
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
 var rec: Recorder
 
 
 func before_each() -> void:
+	Calm.apply()
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
@@ -161,7 +163,7 @@ func test_catalog_statuses() -> void:
 	for id in ["once_per_life", "periodic"]:
 		assert_eq(status.get(id), "implemented", id)
 	# M8
-	for id in ["sand_rate_mult_timed", "machine_speed_timed", "next_n_loot_mult", "delayed", "set"]:
+	for id in ["sand_rate_mult_timed", "machine_speed_timed", "delayed", "set"]:
 		assert_eq(status.get(id), "implemented", id)
 
 

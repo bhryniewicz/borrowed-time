@@ -18,7 +18,7 @@ func _ready() -> void:
 func _setup() -> void:
 	GameAPI.start_life({"seed": 3})
 	_decide(&"debug_add_crystals")
-	for def: StringName in [&"iron_maiden", &"blood_jar", &"needle_chair"]:
+	for def: StringName in [&"fear_condenser", &"resonance_cage", &"exorcism_bell"]:
 		Run.machines.build(def, true)
 	for c: String in ["quartz", "garnet", "onyx", "opal"]:
 		_decide(&"insert_crystal", c)

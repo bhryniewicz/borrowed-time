@@ -1,4 +1,4 @@
-# Zrzuty kontrolne M5 (Grafik): Seria na posadzce, dymek Słoja, Lombard/żetony bez surowych
+# Zrzuty kontrolne M5 (Grafik): pułapka obszarowa w fali (series), dymek odjętego czasu (jar), żetony bez surowych
 # `{…}` – w prawdziwej grze (main.tscn). 21.12.2026: Stół kreślarski, oferta schematu i Lada usunięte z gry. Stan przez
 # GameAPI (start_life, decide, debug); postęp celów, waluty i Złom wpisane tylko w tej scenie (fixture jak Run.earn).
 # Bez zapisu Meta.
@@ -43,34 +43,27 @@ func _setup() -> void:
 	match _state:
 		"series", "jar":
 			_decide(&"debug_buy_schematics")
-			_decide(&"dismantle", {"machine": _first_machine()})
-			_decide(&"build_machine", {"machine": "acid_vat"})
-			_decide(&"build_machine", {"machine": "blood_jar"})
-			await _frames(2)
-			var ms: Array = Run.snapshot().get("machines", [])
-			var ring: Array = (Run.snapshot().get("chute", {}) as Dictionary).get("rings", [])
-			for r: Variant in ring:
-				if r is Dictionary and not ms.is_empty():
-					_decide(&"place_victim", {"victim": (r as Dictionary)["id"], "machine": ms[0]["id"]})
-					break
-			await _frames(3)
-			if _state == "jar":
-				var cellar := _find(get_tree().root, "Cellar")
+			_decide(&"build_machine", {"machine": "soul_separator"})
+			_decide(&"build_machine", {"machine": "resonance_cage"})
+			await _wave(5.0)
+			if _state == "jar":  # dymek odjętego czasu: logika już go nie wysyła, komponent został
 				for m: Dictionary in Run.snapshot().get("machines", []):
-					if str(m["def"]) == "blood_jar":
-						cellar.call(&"_open_popup", int(m["id"]))
-						var v: MachineView = cellar.get(&"_floor").view(int(m["id"]))
+					if str(m["def"]) == "resonance_cage":
+						var v: MachineView = _find(get_tree().root, "Cellar").get(&"_floor").view(int(m["id"]))
 						v.show_backfire(15.0)
 		"chips", "tab":
 			_decide(&"debug_buy_schematics")
-			_decide(&"dismantle", {"machine": _first_machine()})
-			_decide(&"build_machine", {"machine": "cage_of_shame"})
-			var ring: Array = (Run.snapshot().get("chute", {}) as Dictionary).get("rings", [])
-			for r: Variant in ring:
-				if r is Dictionary:
-					_decide(&"place_victim", {"victim": (r as Dictionary)["id"], "machine": _first_machine()})
-			GameAPI.advance(DB.balance.s_to_ticks(15.0))
-			await _frames(2)
+			_decide(&"build_machine", {"machine": "sigil_projector"})
+			await _wave(15.0)
+
+
+func _wave(s: float) -> void:
+	await _frames(2)
+	_decide(PhaseSystem.ACTION_START_WAVE)
+	for i in ceili(s):
+		GameAPI.advance(DB.balance.s_to_ticks(1.0))
+		await get_tree().process_frame
+	await _frames(2)
 
 
 ## Akcja z available_actions o tym id i pasujących params.
@@ -88,11 +81,6 @@ func _decide(id: StringName, params: Dictionary = {}) -> void:
 				push_warning("m5_screens_probe: %s %s – %s" % [id, params, r.get("reason", "")])
 			return
 	push_warning("m5_screens_probe: brak akcji %s %s" % [id, params])
-
-
-func _first_machine() -> int:
-	var ms: Array = Run.snapshot().get("machines", [])
-	return int(ms[0]["id"]) if not ms.is_empty() else -1
 
 
 func _frames(n: int) -> void:

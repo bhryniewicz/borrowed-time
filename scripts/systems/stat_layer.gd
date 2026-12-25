@@ -2,9 +2,9 @@
 # Wzor (perki/00 §5.3, D43):  value = clamp((base + Σ add) × (1 + Σ pct) × Π layer, min, max)
 #   add – dodawane do bazy; mult – odchylenie od 1 sumowane (×0.95 -> −0.05, E6);
 #   layer – mnozone (tylko nazwane warstwy z perki/00 §5.3).
-#   set (M8) – wartosc statu = value (ostatni set wygrywa, po clamp) – trial_fixed_chance (Dwie Strony Monety).
+#   set (M8) – wartosc statu = value (ostatni set wygrywa, po clamp).
 # M8: mod z polem where {currency?, family?} liczy sie tylko w pasujacym kontekscie value(id, ctx) – bez kontekstu
-#   (ctx pusty) jest pomijany (karty na ladunki: card_loot_mult tylko dla Krwi z Wyroku itp.).
+#   (ctx pusty) jest pomijany.
 # Czysta arytmetyka bez zegara i zdarzen – EffectSystem pilnuje czasu trwania i ogłasza zmiany.
 class_name StatLayer
 extends RefCounted

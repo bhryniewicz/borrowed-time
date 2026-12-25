@@ -20,33 +20,28 @@ func after_each() -> void:
 
 func test_weights_and_shares() -> void:
 	var pr := Run.profile
-	EventBus.emit(&"victim_died", {"trial": false})
-	EventBus.emit(&"victim_died", {"trial": true})
-	EventBus.emit(&"victim_spared", {"trial": false})
 	EventBus.emit(&"counter_bought", {"item": "discount"})
 	EventBus.emit(&"machine_built", {"free": true})
 	EventBus.emit(&"machine_built", {"free": false})
-	# kill 2, gamble 1 (Proba), spare 1, time 1, economy 1 -> 6.
-	assert_almost_eq(pr.total(), 6.0, 0.0001)
-	assert_almost_eq(pr.share(&"gamble"), 1.0 / 6.0, 0.0001)
-	assert_almost_eq(pr.share(&"kill"), 2.0 / 6.0, 0.0001)
-	assert_almost_eq(pr.share(&"economy"), 1.0 / 6.0, 0.0001, "darmowa Maszyna sie nie liczy")
-	assert_eq(int(pr.counts[&"kill"]), 2, "surowe liczniki M2 zostaja")
+	EventBus.emit(&"machine_built", {"free": false})
+	assert_almost_eq(pr.total(), 3.0, 0.0001)
+	assert_almost_eq(pr.share(&"time"), 1.0 / 3.0, 0.0001)
+	assert_almost_eq(pr.share(&"economy"), 2.0 / 3.0, 0.0001, "darmowa Maszyna sie nie liczy")
 
 
 func test_weights_override() -> void:
-	DB.balance.override("profile.weights.kill_victim.w", 5)
-	EventBus.emit(&"victim_died", {"trial": false})
-	EventBus.emit(&"victim_spared", {"trial": false})
-	assert_almost_eq(Run.profile.share(&"kill"), 5.0 / 6.0, 0.0001, "--override wag dziala")
+	DB.balance.override("profile.weights.machine.w", 5)
+	EventBus.emit(&"machine_built", {"free": false})
+	EventBus.emit(&"counter_bought", {"item": "discount"})
+	assert_almost_eq(Run.profile.share(&"economy"), 5.0 / 6.0, 0.0001, "--override wag dziala")
 
 
 func test_top_tag() -> void:
 	assert_eq(Run.profile.top_tag(), &"", "brak zdarzen")
-	EventBus.emit(&"victim_spared", {"trial": false})
-	EventBus.emit(&"victim_placed", {"placed_by": "helper"})
-	EventBus.emit(&"victim_placed", {"placed_by": "helper"})
-	assert_eq(Run.profile.top_tag(), &"automation")
+	EventBus.emit(&"counter_bought", {"item": "discount"})
+	EventBus.emit(&"machine_built", {"free": false})
+	EventBus.emit(&"machine_built", {"free": false})
+	assert_eq(Run.profile.top_tag(), &"economy")
 
 
 func test_mood_from_profile() -> void:

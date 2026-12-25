@@ -52,4 +52,4 @@ func _process(delta: float) -> void:
 	if Hourglass.sand_s() < 600.0:
 		Hourglass.add_sand(DB.balance.s_to_ticks(600.0), &"showcase")
 	if Run.chute.free_rings() > 0:
-		Run.chute.spawn_wave()
+		Run.chute.spawn_batch(Run.chute.free_rings(), false)

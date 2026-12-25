@@ -13,7 +13,7 @@ func before_each() -> void:
 
 func after_each() -> void:
 	Settings.reduce_motion = _rm
-	DB.reset_overrides()  # phase.enabled nie moze przejsc do nastepnych plikow
+	DB.reset_overrides()
 
 
 func _defs() -> Array:
@@ -74,7 +74,7 @@ func test_view_rests_and_strikes_once_per_event() -> void:
 
 func test_strike_starts_early_and_waits_for_the_hit() -> void:
 	Settings.reduce_motion = false
-	GameAPI.start_life({"seed": 5, "overrides": {"phase.enabled": true}})
+	GameAPI.start_life({"seed": 5})
 	Run.chute.summon(&"light", 1.0, &"test")
 	Run.chute.shuffle_rings(&"test")
 	assert_false(Run.chute.waiting().is_empty())

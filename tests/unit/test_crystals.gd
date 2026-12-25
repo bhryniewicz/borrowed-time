@@ -1,14 +1,16 @@
-extends "res://tests/fixtures/legacy_test.gd"
-# Krysztaly (M4 §12): efekty per rodzina (Kwarc, Granat, Ametyst, Onyks, Opal), gniazda (kazda Maszyna >= 1),
+extends GutTest
+# Krysztaly: gniazda (kazda Maszyna >= 1), skladanie, zapis (dzialanie w pulapkach – test_trap_system.gd),
 # insert, rozbiorka,
 # zapas machines_only (Quartz Seed). Liczby z danych (balance.json → crystals), nie z testu.
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
 var rec: RefCounted = null
 
 
 func before_each() -> void:
+	Calm.apply()
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
@@ -29,7 +31,7 @@ func _b(path: String) -> float:
 
 func _machine(def_id: StringName, crystal: StringName = &"") -> MachineSystem.MachineInst:
 	var m: MachineSystem.MachineInst = null
-	if def_id == &"key_chest":
+	if def_id == &"horn_crusher":
 		m = Run.machines.instances[0]
 	else:
 		Run.slots_total += 1
@@ -41,173 +43,9 @@ func _machine(def_id: StringName, crystal: StringName = &"") -> MachineSystem.Ma
 	return m
 
 
-func _victim(weight: StringName = &"medium") -> VictimSystem.VictimInst:
-	return Run.victims.make_victim(weight, &"plain")
-
-
-func _resolve(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst) -> Dictionary:
-	m.victims = [v]
-	var out: Array = Run.resolve.resolve(m)
-	m.victims.clear()
-	return out[0]
-
-
-func test_quartz_verdict_cycle_60pct() -> void:
-	var m := _machine(&"sand_cage", &"quartz")
-	var expected := DB.balance.s_to_ticks(6.0 * _b("crystals.quartz_verdict_cycle"))
-	assert_eq(Run.machines.work_ticks(m, _victim()), expected)
-	assert_almost_eq(DB.balance.ticks_to_s(expected), 3.6, 0.001, "Klatka z Kwarcem: 3,6 s (AC)")
-	var plain := _machine(&"sand_cage")
-	assert_eq(Run.machines.work_ticks(plain, _victim()), DB.balance.s_to_ticks(6.0))
-
-
-func test_quartz_penance_sand_3s() -> void:
-	var m := _machine(&"glass_walk", &"quartz")
-	var s0 := Run.sand_ticks
-	var o := _resolve(m, _victim())
-	assert_eq(Run.sand_ticks - s0, DB.balance.s_to_ticks(_b("crystals.quartz_penance_sand_s")))
-	assert_almost_eq(float(o["crystal_sand_s"]), 3.0, 0.001)
-
-
-# Q-142 -> P-051 A (D83): Kwarc w Pokucie domyslnie w limicie C3; false (nadpisanie) = stara zasada, poza limitem.
-func test_quartz_penance_capped_override() -> void:
-	assert_true(bool(DB.balance.get_value("crystals.quartz_penance_capped", false)), "P-051 A: domyslnie w limicie")
-	DB.balance.override("crystals.quartz_penance_capped", false)
-	var m := _machine(&"glass_walk", &"quartz")
-	var cap := Run.effects.stat(&"kill_bonus_cap_s_per_min")
-	Hourglass.add_kill_sand(cap, &"test")
-	var s0 := Run.sand_ticks
-	_resolve(m, _victim())
-	assert_eq(Run.sand_ticks - s0, DB.balance.s_to_ticks(_b("crystals.quartz_penance_sand_s")), "false: poza limitem")
-	DB.balance.override("crystals.quartz_penance_capped", true)
-	s0 = Run.sand_ticks
-	var o := _resolve(m, _victim())
-	assert_eq(Run.sand_ticks, s0, "true: limit wyczerpany -> 0")
-	assert_almost_eq(float(o["crystal_sand_s"]), 0.0, 0.001, "payload = faktycznie dodane")
-
-
-func test_quartz_trial_plus10() -> void:
-	var m := _machine(&"key_chest")
-	var base := Run.resolve.trial_chance(m)
-	Run.add_crystal(&"quartz", 1, &"test")
-	Run.machines.insert_crystal(m.id, &"quartz")
-	assert_almost_eq(Run.resolve.trial_chance(m), base + _b("crystals.quartz_trial_pts") / 100.0, 0.0001)
-	assert_almost_eq(Run.resolve.preview(m, _victim())["p_survive"], 0.6, 0.0001, "UI = kod (F9)")
-
-
-func test_garnet_mults() -> void:
-	var v := _machine(&"sand_cage", &"garnet")
-	var o := _resolve(v, _victim())
-	assert_eq(int(o["blood"]), ResolveSystem.round_currency(10 * (1.0 + _b("crystals.garnet_loot_pct"))))
-	assert_eq(int(o["blood"]), 15, "Średni 10 Krwi + 50%")
-	var p := _machine(&"glass_walk", &"garnet")
-	var o2 := _resolve(p, _victim())
-	assert_eq(int(o2["souls"]), 15, "Średni 10 Dusz + 50%")
-	assert_eq(Run.resolve.preview(v, _victim())["blood"], 15, "podgląd liczy Granat")
-
-
-func test_garnet_trial_other_currency_25() -> void:
-	var m := _machine(&"key_chest", &"garnet")
-	var v := _victim()
-	v.blood = 60
-	v.souls = 60
-	var souls0 := Run.souls
-	var blood0 := Run.blood
-	# Śmierć: Krew + 25% wyceny Dusz (60 → 15).
-	var died := Run.resolve._kill(m, DB.machine(&"key_chest"), v, 1.15, true)
-	assert_eq(int(died["crystal_souls"]), ResolveSystem.round_currency(60 * _b("crystals.garnet_trial_other")))
-	assert_eq(Run.souls - souls0, int(died["crystal_souls"]))
-	var spared := Run.resolve._spare(m, DB.machine(&"key_chest"), v, 1.15, true)
-	assert_eq(int(spared["crystal_blood"]), 15)
-	assert_eq(Run.blood - blood0, int(died["blood"]) + 15)
-	# Ofiara jednej waluty: Zatwardziały ginie → 25% z 0 Dusz = 0.
-	var hard := _victim(&"hardened")
-	var d2 := Run.resolve._kill(m, DB.machine(&"key_chest"), hard, 1.15, true)
-	assert_eq(int(d2["crystal_souls"]), 0)
-
-
-func test_amethyst_more_loot_slower_everywhere() -> void:
-	var loot := 1.0 + _b("crystals.amethyst_loot_pct")
-	for def_id: StringName in [&"sand_cage", &"glass_walk", &"key_chest"]:
-		var m := _machine(def_id)
-		var before := Run.resolve.preview(m, _victim())
-		var ticks := Run.machines.work_ticks(m, _victim())
-		Run.add_crystal(&"amethyst", 1, &"test")
-		assert_true(bool(_insert(m, "amethyst")["ok"]), "insert %s" % def_id)
-		var after := Run.resolve.preview(m, _victim())
-		for cur: String in ["blood", "souls"].filter(func(c: String) -> bool: return before.has(c)):
-			var tm := Run.effects.stat(&"trial_loot_mult") if def_id == &"key_chest" else 1.0
-			assert_eq(int(after[cur]), ResolveSystem.round_currency(10 * tm * loot), "%s %s" % [def_id, cur])
-			assert_gt(int(after[cur]), int(before[cur]), "%s %s wiecej" % [def_id, cur])
-		assert_gt(int(after.get("blood", 0)) + int(after.get("souls", 0)), 0, "%s: jest lup" % def_id)
-		assert_eq(Run.machines.work_ticks(m, _victim()), roundi(ticks * _b("crystals.amethyst_cycle")), def_id)
-
-
-func test_onyx_penance_repeat_cycle() -> void:
-	DB.balance.override("crystals.onyx_penance_repeat", 1.0)
-	var m := _machine(&"glass_walk", &"onyx")
-	rec = Recorder.new(["machine_cycle_started", "victim_spared"])
-	var v := _victim()
-	Run.machines.place_victim(m, v)
-	GameAPI.advance(DB.balance.s_to_ticks(7.0 + 1.0) + 2)
-	assert_eq(rec.call(&"count", "victim_spared"), 1)
-	assert_eq(rec.call(&"count", "machine_cycle_started"), 2, "drugi cykl bez nowej ofiary")
-	assert_eq(str(rec.call(&"of", "machine_cycle_started")[1]["placed_by"]), "crystal")
-	assert_true(m.repeating)
-	GameAPI.advance(DB.balance.s_to_ticks(7.0 + 1.0) + 2)
-	assert_eq(rec.call(&"count", "victim_spared"), 2, "drugi łup tej samej ofiary")
-	assert_eq(rec.call(&"count", "machine_cycle_started"), 2, "tylko raz")
-	assert_eq(m.state, MachineSystem.IDLE)
-
-
-func test_onyx_verdict_x3_and_backfire_forced() -> void:
-	DB.balance.override("crystals.onyx_verdict_x3", 1.0)
-	DB.balance.override("crystals.onyx_verdict_backfire", 1.0)
-	var m := _machine(&"sand_cage", &"onyx")
-	var s0 := Run.sand_ticks
-	var o := _resolve(m, _victim())
-	assert_true(bool(o["onyx_x3"]))
-	assert_eq(int(o["blood"]), 30, "10 × 3")
-	assert_almost_eq(float(o["backfire_s"]), _b("crystals.onyx_backfire_s"), 0.001)
-	assert_eq(s0 - Run.sand_ticks + DB.balance.s_to_ticks(float(o["kill_bonus_s"])),
-		DB.balance.s_to_ticks(_b("crystals.onyx_backfire_s")), "−10 s (+1 s za zabójstwo)")
-
-
-func test_onyx_backfire_does_not_kill() -> void:
-	# D83 (Q25 B): odbicie Onyksu podlega progowi curse_floor_s (0:05) jak przeklenstwo – nie zabija.
-	DB.balance.override("crystals.onyx_verdict_backfire", 1.0)
-	var m := _machine(&"sand_cage", &"onyx")
-	var floor_t := DB.balance.s_to_ticks(Run.effects.stat(&"curse_floor_s"))
-	Run.sand_ticks = floor_t + DB.balance.s_to_ticks(2.0)
-	var o := _resolve(m, _victim())
-	assert_true(Run.is_alive, "odbicie nie kończy życia")
-	assert_gte(Run.sand_ticks, floor_t, "piasek nie spada poniżej progu")
-	assert_lt(float(o["backfire_s"]), _b("crystals.onyx_backfire_s"), "zabrane tylko do progu")
-	Run.sand_ticks = 1
-	_resolve(m, _victim())
-	assert_true(Run.is_alive, "przy 1 ticku piasku odbicie też nie zabija")
-	assert_gt(Run.sand_ticks, 0)
-
-
-func test_onyx_trial_two_rolls_chance() -> void:
-	var m := _machine(&"key_chest", &"onyx")
-	assert_almost_eq(Run.resolve.trial_chance(m), 1.0 - 0.5 * 0.5, 0.0001, "p 0.5 → 0.75")
-	Run.effects.add_mod(&"trial_survive_add", &"add", 30, &"test:cap")
-	assert_almost_eq(Run.resolve.trial_chance(m), Run.effects.stat(&"trial_survive_cap"), 0.0001, "cap F9")
-
-
-func test_opal_verdict_soul() -> void:
-	var m := _machine(&"sand_cage", &"opal")
-	var souls0 := Run.souls
-	var o := _resolve(m, _victim())
-	assert_eq(int(o["crystal_souls"]), int(_b("crystals.opal_verdict_souls")))
-	assert_eq(Run.souls - souls0, 1)
-	assert_eq(int(m.last_loot["souls"]), 1, "Dusza z Opalu w łupie cyklu (LootPop)")
-
-
 func test_insert_requires_slot() -> void:
-	DB.override_def("machines/sand_cage", "crystal_slots", 0)
-	var m := _machine(&"sand_cage")
+	DB.override_def("machines/salt_pump", "crystal_slots", 0)
+	var m := _machine(&"salt_pump")
 	Run.add_crystal(&"quartz", 1, &"test")
 	assert_eq(Run.machines.can_insert(m.id, &"quartz")["why"], MachineSystem.WHY_NO_SLOT)
 	var listed := GameAPI.available_actions().filter(func(a: Dictionary) -> bool:
@@ -219,7 +57,7 @@ func test_insert_requires_slot() -> void:
 
 
 func test_insert_tier1() -> void:
-	var m := _machine(&"sand_cage")
+	var m := _machine(&"salt_pump")
 	assert_eq(Run.machines.crystal_slots(m), 1, "tier I tez ma gniazdo")
 	Run.add_crystal(&"garnet", 1, &"test")
 	rec = Recorder.new(["crystal_inserted"])
@@ -234,7 +72,7 @@ func test_insert_tier1() -> void:
 
 
 func test_dismantle_destroys_crystal() -> void:
-	var m := _machine(&"sand_cage", &"quartz")
+	var m := _machine(&"salt_pump", &"quartz")
 	rec = Recorder.new(["crystal_destroyed", "machine_dismantled"])
 	Run.machines.dismantle(m.id)
 	assert_eq(rec.call(&"count", "crystal_destroyed"), 1)
@@ -274,7 +112,7 @@ func _insert_action(m: MachineSystem.MachineInst, crystal: String) -> Dictionary
 
 
 func test_tier3_takes_two_crystals_rejects_third() -> void:
-	for def_id: StringName in [&"great_wheel", &"coil_of_fate", &"breath_chamber"]:
+	for def_id: StringName in [&"relic_mill", &"sacred_light", &"soul_separator"]:
 		var m := _machine(def_id)
 		Run.add_crystal(&"garnet", 3, &"test")
 		rec = Recorder.new(["crystal_inserted"])
@@ -297,26 +135,21 @@ func test_tier3_takes_two_crystals_rejects_third() -> void:
 		Run.take_crystal_general(&"garnet")
 
 
-## Regula skladania (CrystalDef.stack): premie i szanse sie sumuja, czas pracy sie mnozy, rzuty – najwyzsza wartosc.
+## Regula skladania (CrystalDef.stack): premie i szanse sie sumuja, odstep dzialania sie mnozy.
 func test_tier3_stacking() -> void:
-	var same := _machine(&"great_wheel", &"garnet")
+	var same := _machine(&"relic_mill", &"garnet")
 	Run.add_crystal(&"garnet", 1, &"test")
 	_insert(same, "garnet")
-	assert_almost_eq(same.crystal_value(&"loot_bonus_pct"), 2.0 * _b("crystals.garnet_loot_pct"), 0.0001, "suma")
-	var mixed := _machine(&"great_wheel", &"quartz")
+	assert_almost_eq(same.crystal_value(&"trap_power_pct"), 2.0 * _b("crystals.trap_garnet_power"), 0.0001, "suma")
+	var mixed := _machine(&"relic_mill", &"quartz")
 	Run.add_crystal(&"amethyst", 1, &"test")
 	_insert(mixed, "amethyst")
-	assert_almost_eq(mixed.crystal_value(&"cycle_mult", 1.0),
-		_b("crystals.quartz_verdict_cycle") * _b("crystals.amethyst_cycle"), 0.0001, "iloczyn")
-	assert_almost_eq(mixed.crystal_value(&"loot_bonus_pct"), _b("crystals.amethyst_loot_pct"), 0.0001, "tylko Ametyst")
-	var coil := _machine(&"coil_of_fate", &"onyx")
-	Run.add_crystal(&"onyx", 1, &"test")
-	_insert(coil, "onyx")
-	assert_almost_eq(coil.crystal_value(&"survive_rolls", 1.0), _b("crystals.onyx_trial_rolls"), 0.0001, "najwyzsza")
+	assert_almost_eq(mixed.crystal_value(&"trap_rate_mult", 1.0),
+		_b("crystals.trap_quartz_rate") * _b("crystals.trap_amethyst_rate"), 0.0001, "iloczyn")
 
 
 func test_tier3_two_crystals_survive_save() -> void:
-	var m := _machine(&"breath_chamber", &"quartz")
+	var m := _machine(&"soul_separator", &"quartz")
 	Run.add_crystal(&"garnet", 1, &"test")
 	_insert(m, "garnet")
 	var id := m.id
@@ -325,7 +158,7 @@ func test_tier3_two_crystals_survive_save() -> void:
 
 
 func test_no_remove_or_swap_action() -> void:
-	var m := _machine(&"sand_cage", &"quartz")
+	var m := _machine(&"salt_pump", &"quartz")
 	Run.add_crystal(&"garnet", 1, &"test")
 	for a in GameAPI.available_actions():
 		if a["id"] == &"insert_crystal":
@@ -335,7 +168,7 @@ func test_no_remove_or_swap_action() -> void:
 
 
 func test_occupied_socket_rejects_insert() -> void:
-	var m := _machine(&"sand_cage", &"quartz")
+	var m := _machine(&"salt_pump", &"quartz")
 	Run.add_crystal(&"garnet", 1, &"test")
 	var r := _insert(m, "garnet")
 	assert_false(bool(r["ok"]))
@@ -346,7 +179,7 @@ func test_occupied_socket_rejects_insert() -> void:
 
 
 func test_every_crystal_fits_every_family() -> void:
-	for def_id: StringName in [&"sand_cage", &"glass_walk", &"iron_maiden"]:
+	for def_id: StringName in [&"salt_pump", &"seal_generator", &"exorcism_bell"]:
 		var m := _machine(def_id)
 		for c: Resource in DB.all(&"crystals"):
 			Run.add_crystal(c.get(&"id"), 1, &"test")
@@ -354,13 +187,13 @@ func test_every_crystal_fits_every_family() -> void:
 
 
 func test_slots_stat_adds_socket_and_dismantle_lists_all() -> void:
-	var m := _machine(&"sand_cage", &"quartz")
+	var m := _machine(&"salt_pump", &"quartz")
 	Run.effects.add_mod(&"crystal_slots_add", &"add", 1, &"test:slots")
 	Run.add_crystal(&"garnet", 2, &"test")
 	assert_true(bool(_insert(m, "garnet")["ok"]), "drugie gniazdo ze statu")
 	assert_false(bool(_insert(m, "garnet")["ok"]), "oba zajete")
-	assert_eq(Run.machines.work_ticks(m, _victim()), DB.balance.s_to_ticks(6.0 * _b("crystals.quartz_verdict_cycle")))
-	assert_eq(int(_resolve(m, _victim())["blood"]), 15, "dziala tez drugi krysztal")
+	assert_almost_eq(m.crystal_value(&"trap_rate_mult", 1.0), _b("crystals.trap_quartz_rate"), 0.0001)
+	assert_almost_eq(m.crystal_value(&"trap_power_pct"), _b("crystals.trap_garnet_power"), 0.0001, "i drugi")
 	rec = Recorder.new(["crystal_destroyed", "machine_dismantled"])
 	assert_true(bool(GameAPI.decide({"id": "dismantle", "params": {"machine": m.id}})["ok"]))
 	assert_eq(rec.call(&"count", "crystal_destroyed"), 2)
@@ -370,7 +203,7 @@ func test_slots_stat_adds_socket_and_dismantle_lists_all() -> void:
 
 
 func test_save_roundtrip_and_old_save() -> void:
-	var m := _machine(&"sand_cage", &"quartz")
+	var m := _machine(&"salt_pump", &"quartz")
 	Run.effects.add_mod(&"crystal_slots_add", &"add", 1, &"test:slots")
 	Run.add_crystal(&"garnet", 1, &"test")
 	_insert(m, "garnet")
@@ -395,7 +228,7 @@ func test_machines_only_crystal_not_in_general_stock() -> void:
 	assert_eq(int(Run.crystals.get(&"quartz", 0)), 0, "ogólny zapas pusty (schematy M5)")
 	assert_eq(int(Run.crystals_machines_only.get(&"quartz", 0)), 1)
 	assert_eq(Run.crystal_count(&"quartz"), 1, "CRYSTALS pokazuje 1")
-	var m := _machine(&"sand_cage")
+	var m := _machine(&"salt_pump")
 	var r := Run.machines.insert_crystal(m.id, &"quartz")
 	assert_true(bool(r["machines_only"]), "Maszyna bierze najpierw kryształ z perka")
 	assert_eq(Run.crystal_count(&"quartz"), 0)

@@ -1,4 +1,4 @@
-"""Paleta gry z tokenów systemu designu „Borrowed Time” (25 tokenów; liczba = długość EXPECTED).
+"""Paleta gry z tokenów systemu designu „Borrowed Time” (27 tokenów; liczba = długość EXPECTED).
 
 Czyta tokens.json (color.tokens[*].name/value) i generuje:
   scripts/autoload/pal.gd          autoload `Pal` (GENEROWANY – nie edytuj ręcznie)
@@ -33,6 +33,8 @@ EXPECTED = [
     "gold", "gold-dark",
     # 25.12.2026 (decyzja autora): niebieski wyładowań – rodzina pułapek Tesla
     "volt", "volt-dark",
+    # 25.12.2026 (próba autora, cofnięcie: art/v3/three/roj_25_12/_stal/README.md): stal – jasny metal maszyn i pułapek
+    "steel", "steel-dark",
     "bulb-glow",
 ]
 # Litery siatek pikseli (art/src, bundle.js systemu designu). bulb-glow nie ma litery (alfa – tylko w scenie).
@@ -42,6 +44,7 @@ LETTERS = {
     "D": "scab", "G": "grace", "g": "grace-dark", "K": "ink",
     "X": "void-deep", "I": "iron-shadow", "S": "scab-dark", "s": "scab-deep",
     "O": "gold", "o": "gold-dark", "E": "volt", "e": "volt-dark",
+    "M": "steel", "m": "steel-dark",
 }
 # Słowniki ról (M0 §5). Wartości = nazwy tokenów.
 FAMILY_FRAME = [("verdict", "blood"), ("penance", "bone-shade"), ("trial", "flesh")]

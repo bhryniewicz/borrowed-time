@@ -3,15 +3,23 @@ extends GutTest
 # (gamble 10% jest na granicy: >= 10% wchodzi do stylow, ale oferta bierze 2 najwieksze style), 2 karty stylu
 # + 1 ogolna, rozne karty; strumien shackles (ten sam seed – ta sama sekwencja).
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const Fx := preload("res://tests/fixtures/shackle_fixtures.gd")
 const N := 10000
 
 
 func before_each() -> void:
+	Calm.apply()
+	DB.balance.override("years.shackles_offered", true)
 	EventBus.disable_log()
 	Meta.reset()
 	Fx.install()
 	GameAPI.start_life({"seed": 42})
+	# Jedyna karta stylu spare (Zimny Chor) ma martwy stat – na czas testu zywy efekt.
+	var spare := YearsSystem.shackle(&"cold_choir").duplicate(true) as ShackleDef
+	(DB.defs[&"shackles"] as Dictionary)[&"cold_choir"] = spare
+	spare.effects = [{"type": "stat_mod", "stat": "trap_damage_mult", "op": "mult",
+		"value": 0.9}] as Array[Dictionary]
 	Run.profile.weights[&"kill"] = 70.0
 	Run.profile.weights[&"spare"] = 20.0
 	Run.profile.weights[&"gamble"] = 10.0
@@ -39,7 +47,7 @@ func test_10000_offers() -> void:
 			bad += 1
 		for t: String in [t0, t1, t2]:
 			tag_n[t] = int(tag_n.get(t, 0)) + 1
-	assert_eq(bad, 0, "kazda oferta: kill, spare (cold_choir), ogolna – rozne")
+	assert_eq(bad, 0, "kazda oferta: kill, spare (testowa karta), ogolna – rozne")
 	assert_false(tag_n.has("automation"), "automation 0% nigdy")
 	assert_false(tag_n.has("gamble"), "trzeci styl nie wypada (2 karty stylu)")
 	assert_gt(int(tag_n.get("time", 0)), 0)

@@ -22,6 +22,7 @@ func before_each() -> void:
 func after_each() -> void:
 	Settings.reduce_motion = false
 	GameAPI.end_life(&"test")
+	DB.reset_overrides()
 	Meta.reset()
 
 
@@ -111,6 +112,7 @@ func _survivor(at: Vector2, calm: bool) -> void:
 
 func test_decree_click_anywhere() -> void:
 	Settings.reduce_motion = true
+	DB.balance.override("years.shackles_offered", true)
 	Run.years_sys.circle = Run.years_sys.circle.merged({"shackle_choices": 3}, true)
 	Run.years_sys.pending.append({"stage": 1, "n": 1, "of": 1})
 	Run.years_sys._maybe_open()

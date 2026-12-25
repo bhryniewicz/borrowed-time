@@ -42,16 +42,6 @@
       "note": "C5 · M1 · mechaniki/01 §2.1 · Kajdany Krótszy Lont 60"
     },
     {
-      "id": "kill_bonus_s",
-      "default": 1,
-      "min": 0,
-      "max": 3,
-      "kind": "add",
-      "owner": "hourglass",
-      "balance": "hourglass.kill_bonus_s",
-      "note": "C3 · M1 · mechaniki/01 §2.1 (perki/00: kill_sand_add_s – rozjazd nazwy, KOLEJKA)"
-    },
-    {
       "id": "kill_bonus_cap_s_per_min",
       "default": 15,
       "min": 0,
@@ -107,7 +97,8 @@
       "max": 1.5,
       "kind": "mult",
       "owner": "machine",
-      "note": "Od 25.12.2026 bez skutku w grze (rodzina tylko w data/_archiwum) · M11 · M2 · Ostrzałka ×0.75, Tępe Ostrza ×1.3 (M2: verdict_speed_mult)"
+      "dead": true,
+      "note": "MARTWY od 26.12.2026 (dawna gra z ofiarami usunięta; zostaje dla danych Projektanta, które go nazywają) · Od 25.12.2026 bez skutku w grze (rodzina tylko w data/_archiwum) · M11 · M2 · Ostrzałka ×0.75, Tępe Ostrza ×1.3 (M2: verdict_speed_mult)"
     },
     {
       "id": "machine_cycle_mult_penance",
@@ -116,16 +107,8 @@
       "max": 1.5,
       "kind": "mult",
       "owner": "machine",
-      "note": "Od 25.12.2026 bez skutku w grze (rodzina tylko w data/_archiwum) · M11 · M2 · perki/00 §4.2"
-    },
-    {
-      "id": "machine_cycle_mult_trial",
-      "default": 1.0,
-      "min": 0.5,
-      "max": 1.5,
-      "kind": "mult",
-      "owner": "machine",
-      "note": "M11 · M2 · perki/00 §4.2 · M10: drzewko TRIAL TIME (−2…−5%) – MachineSystem.work_ticks tylko dla rodziny trial"
+      "dead": true,
+      "note": "MARTWY od 26.12.2026 (dawna gra z ofiarami usunięta; zostaje dla danych Projektanta, które go nazywają) · Od 25.12.2026 bez skutku w grze (rodzina tylko w data/_archiwum) · M11 · M2 · perki/00 §4.2"
     },
     {
       "id": "salvage_return_pct",
@@ -147,42 +130,6 @@
       "note": "M4: czyta MachineSystem.build_cost – mnożnik piasku budowy; 22.12.2026: Warsztat i Lombard usunięte, na razie nic go nie zmienia"
     },
     {
-      "id": "build_cost_mult_verdict",
-      "default": 1.0,
-      "min": 0.7,
-      "max": 1.3,
-      "kind": "mult",
-      "owner": "machine",
-      "note": "H2 · Rzeźnik 0.85 / Pokutnik 1.15 · ROBOCZE: mnoży wszystkie składniki kosztu budowy (też piasek tier I)"
-    },
-    {
-      "id": "build_cost_mult_penance",
-      "default": 1.0,
-      "min": 0.7,
-      "max": 1.3,
-      "kind": "mult",
-      "owner": "machine",
-      "note": "H2 · Pokutnik 0.85 / Rzeźnik 1.15 · ROBOCZE jw."
-    },
-    {
-      "id": "manual_action_time_mult",
-      "default": 1.0,
-      "min": 0.5,
-      "max": 2.0,
-      "kind": "mult",
-      "owner": "machine",
-      "note": "M11 · D22 · od P-073 A (D83) nieużywany przez postacie (minus Zegarmistrza = helper_upkeep_mult_executioner) – zostaje jako dźwignia · czyta MachineSystem: czas pracy cyklu × ten stat, gdy ofiare polozyl gracz (placed_by player; pomocnik, krysztal – bez zmian). Polozenie jest logicznie natychmiastowe (machines.place_walk_s tylko UI), wiec 'reczne wejscie' = reczne pociagniecie (H2) · ROBOCZE"
-    },
-    {
-      "id": "build_cost_mult_trial",
-      "default": 1.0,
-      "min": 0.7,
-      "max": 1.3,
-      "kind": "mult",
-      "owner": "machine",
-      "note": "perki/00 §4.2 · ROBOCZE jw."
-    },
-    {
       "id": "rings_start",
       "default": 4,
       "min": 2,
@@ -193,33 +140,14 @@
       "note": "O1 · M2 · Longer Queue +1 (D17) (M2: rings_bonus – nazwa z perki/00 §4.4) · M10: drzewko RINGS (+1, 0, +1, 0) – pierścień od razu (ChuteSystem.sync_rings po zakupie; kamień M10 pisze rings_add – ten sam stat)"
     },
     {
-      "id": "wave_size",
-      "default": 2,
-      "min": 1,
-      "max": 7,
-      "kind": "add",
-      "owner": "chute",
-      "balance": "chute.wave_size",
-      "note": "O1 · M2 · Tłum (M7) · Z25 (D226, Q-278): max 4 → 7 (baza 2 + węzły; Tłum i +1 co 25 lat do +3 dodawane poza statem w ChuteSystem.wave_size)"
-    },
-    {
-      "id": "wave_interval_s",
-      "default": 12,
-      "min": 5,
-      "max": 30,
-      "kind": "add",
-      "owner": "chute",
-      "balance": "chute.wave_interval_s",
-      "note": "O1 · M2 · 12 s (było 15) – zatwierdzone przez autora 2026-11-02 (D66, P-021, Q-056), robocze do M13"
-    },
-    {
       "id": "wave_interval_mult",
       "default": 1.0,
       "min": 0.5,
       "max": 1.5,
       "kind": "mult",
       "owner": "chute",
-      "note": "D17 · M2 · Open Door ×0.85, Tłum (M7) · M10: drzewko WAVES (−3…−6%) – od następnej fali"
+      "dead": true,
+      "note": "MARTWY od 26.12.2026 (dawna gra z ofiarami usunięta; zostaje dla danych Projektanta, które go nazywają) · D17 · M2 · Open Door ×0.85, Tłum (M7) · M10: drzewko WAVES (−3…−6%) – od następnej fali"
     },
     {
       "id": "valuation_mult",
@@ -239,7 +167,8 @@
       "kind": "mult",
       "owner": "victim",
       "balance": "victims.valuation_mult_masked",
-      "note": "perki/00 §4.4 · M2 · Richer Damned 1.2 (look mask/sack) (M2: loot_mult_masked)"
+      "dead": true,
+      "note": "MARTWY od 26.12.2026 (dawna gra z ofiarami usunięta; zostaje dla danych Projektanta, które go nazywają) · perki/00 §4.4 · M2 · Richer Damned 1.2 (look mask/sack) (M2: loot_mult_masked)"
     },
     {
       "id": "blood_mult",
@@ -249,15 +178,6 @@
       "kind": "mult",
       "owner": "resolve",
       "note": "perki/00 §4.5 · M2 · drzewko BLOOD (M10) · M10: tor BLOOD +2…+6%, COIL +10%, IRON JAWS +20%"
-    },
-    {
-      "id": "blood_mult_verdict",
-      "default": 1.0,
-      "min": 0.5,
-      "max": 1.5,
-      "kind": "mult",
-      "owner": "resolve",
-      "note": "perki/00 §4.5 · M2 · Kajdany Wyschnięte Żyły 0.75 (M9)"
     },
     {
       "id": "souls_mult",
@@ -275,7 +195,8 @@
       "max": 1.5,
       "kind": "mult",
       "owner": "resolve",
-      "note": "perki/00 §4.5 · M2 · Żałobny Welon 1.1 (M8) (M2: penance_souls_mult)"
+      "dead": true,
+      "note": "MARTWY od 26.12.2026 (dawna gra z ofiarami usunięta; zostaje dla danych Projektanta, które go nazywają) · perki/00 §4.5 · M2 · Żałobny Welon 1.1 (M8) (M2: penance_souls_mult)"
     },
     {
       "id": "trial_loot_mult",
@@ -284,8 +205,8 @@
       "max": 3,
       "kind": "add",
       "owner": "resolve",
-      "balance": "resolve.trial_mult",
-      "note": "K1 · D60 · M2 · ×1.15 (było ×2) – zatwierdzone przez autora 2026-11-02 (D66, P-022, Q-056), robocze do M13 · zakres 0.5–3.0 (M9: min 1.0 → 0.5, żeby Krzywa Kość ×0.8 dała 0.92 – Q-166 p. 8 · ROBOCZE; sweep Q-050 a)"
+      "dead": true,
+      "note": "MARTWY od 26.12.2026 (dawna gra z ofiarami usunięta; zostaje dla danych Projektanta, które go nazywają) · K1 · D60 · M2 · ×1.15 (było ×2) – zatwierdzone przez autora 2026-11-02 (D66, P-022, Q-056), robocze do M13 · zakres 0.5–3.0 (M9: min 1.0 → 0.5, żeby Krzywa Kość ×0.8 dała 0.92 – Q-166 p. 8 · ROBOCZE; sweep Q-050 a)"
     },
     {
       "id": "trial_survive_add",
@@ -294,74 +215,8 @@
       "max": 30,
       "kind": "add",
       "owner": "resolve",
-      "note": "D16 · M2 · punkty procentowe: Kwarc +10 (M4), Łaski (M8) (M2: trial_points_add – nazwa ze SLOWNIK §12) · M4: Łaska z Lady +20 na 30 s (timed, źródło counter:grace) · M6: premia pomocnika ±helpers.trial_points liczona per Maszyna w ResolveSystem.trial_chance (nie przez ten stat)"
-    },
-    {
-      "id": "trial_survive_cap",
-      "default": 0.95,
-      "min": 0.95,
-      "max": 0.95,
-      "kind": "add",
-      "owner": "resolve",
-      "balance": "resolve.trial_survive_cap",
-      "note": "F9 · twardy limit – nigdy nie zmieniany efektem (min = max)"
-    },
-    {
-      "id": "survivor_chance_add",
       "dead": true,
-      "default": 0,
-      "min": 0,
-      "max": 30,
-      "kind": "add",
-      "owner": "resolve",
-      "note": "K1 · M2 · punkty procentowe · Mercy Ledger +10, Hazardzista +5 · M10: drzewko SURVIVOR % +2…+3 pkt, czyta ResolveSystem na żywo"
-    },
-    {
-      "id": "streak_window_s",
-      "default": 8,
-      "min": 2,
-      "max": 10,
-      "kind": "add",
-      "owner": "streak",
-      "balance": "streak.window_s",
-      "note": "K2 · D61 · M2 · 8 s (było 4) – zatwierdzone przez autora 2026-11-02 (D66, P-023, Q-056), robocze do M13 · zakres 2–10 pod sweep"
-    },
-    {
-      "id": "survivor_chance_mult",
-      "dead": true,
-      "default": 1.0,
-      "min": 1,
-      "max": 2,
-      "kind": "mult",
-      "owner": "resolve",
-      "note": "perki/00 §4.5 · M3 (Q-047) · czyta ResolveSystem od M3 (szansa Ocalonego = min((baza + survivor_chance_add) × mult, cap)) · Opal ×2 (M6) · ROBOCZE"
-    },
-    {
-      "id": "trial_survive_floor",
-      "default": 1.0,
-      "min": 0.3,
-      "max": 1.0,
-      "kind": "mult",
-      "owner": "resolve",
-      "note": "perki/00 §4.5 · Q-047 · M9: czyta ResolveSystem.trial_chance – GÓRNY limit szansy przeżycia Próby (min(p, wartość), także przy trial_fixed_chance; po trial_survive_cap) · Ostatnie Kajdany Głusi Grzesznicy 0.40 · nazwa myląca („floor”) – KOLEJKA (Kustosz: rename na trial_survive_max?) · ROBOCZE"
-    },
-    {
-      "id": "trial_fixed_chance",
-      "default": -1,
-      "min": -1,
-      "max": 1,
-      "kind": "add",
-      "owner": "resolve",
-      "note": "perki/00 §4.5 · Q-047 · −1 = brak; M8: czyta ResolveSystem.trial_chance (≥ 0 → szansa dokładnie ta liczba: pomocnik, kryształy, Łaski nie działają) – Dwie Strony Monety set 0.5 ×3, Ostatnia Próba set 0 ×1 (op set z charges on trial)"
-    },
-    {
-      "id": "double_cycle_chance_pct",
-      "default": 0,
-      "min": 0,
-      "max": 0.15,
-      "kind": "add",
-      "owner": "machine",
-      "note": "perki/00 §4.2 · Q-047 · M10: drzewko DOUBLE (+1…+3 pkt = 0.01…0.03, suma toru 0.12) – czyta ResolveSystem (po łupie ofiary: Rng strumień upgrade, łup ×2 → cycle_doubled); efekty upgrade_stat_mod / cycle_double · ROBOCZE"
+      "note": "MARTWY od 26.12.2026 (dawna gra z ofiarami usunięta; zostaje dla danych Projektanta, które go nazywają) · D16 · M2 · punkty procentowe: Kwarc +10 (M4), Łaski (M8) (M2: trial_points_add – nazwa ze SLOWNIK §12) · M4: Łaska z Lady +20 na 30 s (timed, źródło counter:grace) · M6: premia pomocnika ±helpers.trial_points liczona per Maszyna w ResolveSystem.trial_chance (nie przez ten stat)"
     },
     {
       "id": "build_cost_sand_add_s",
@@ -371,34 +226,6 @@
       "kind": "add",
       "owner": "machine",
       "note": "perki/00 §4.2 · Q-047 · M10: drzewko BUILD (−2…−5 s) – czyta MachineSystem.build_cost: piasek = max(0, cost_sand_s × mnożniki + ten stat) · ROBOCZE"
-    },
-    {
-      "id": "wave_size_every_nth",
-      "default": 0,
-      "min": 0,
-      "max": 10,
-      "kind": "add",
-      "owner": "chute",
-      "note": "perki/02 §2.3 · Q-047 · M10: DRAGNET (KEYSTONE HOOK, op set 5) – co n-ta fala (ChuteSystem.waves % n == 0) ma rozmiar × chute.dragnet_wave_mult (2 = podwójna); 0 = wyłączone · ROBOCZE"
-    },
-    {
-      "id": "recruit_cost_mult",
-      "dead": true,
-      "default": 1.0,
-      "min": 0,
-      "max": 1.5,
-      "kind": "mult",
-      "owner": "helper",
-      "note": "perki/00 §4.6 · P4 · M6: czyta HelperSystem.recruit_cost_s() (helpers.recruit_cost_s × mult, min 0 – D89 FREE) · Quick Recruit ×0.8 (0:12), Candour ×0.8 (M8, sumują się addytywnie – perki/00 §5.3) · nie obniża najmu na Ladzie"
-    },
-    {
-      "id": "helper_speed_mult",
-      "default": 1.0,
-      "min": 0.5,
-      "max": 1.5,
-      "kind": "mult",
-      "owner": "helper",
-      "note": "MARTWY dla zawartości (D224, Q50: helpers.fetch_s 0 – pomocnik stoi przy Maszynie) · dźwignia techniczna: działa tylko przy fetch_s > 0 z --override (czas przyprowadzenia = fetch_s / mult) · perki/węzły/Kajdany używają helper_machine_speed_mult"
     },
     {
       "id": "helper_machine_speed_mult",
@@ -447,16 +274,6 @@
       "note": "perki/02 §2.2–2.3 · M10: CRUCIBLE (KEYSTONE FLOOR, add +1 = „+1 stopień”) – SurvivorSystem.alembic_weights: (wartość − 1) × survivors.crystal_find_shift_pts pkt wagi z souls_x3 po równo na survivors.crystal_find_targets (Kwarc/Granat); tylko tabele z souls_x3 – od 24.12.2026 żadna, więc stat bez skutku (do decyzji autora). Nazwa _mult z kamienia M10, działa jak stopnie (kind add) · ROBOCZE"
     },
     {
-      "id": "choir_slots_add",
-      "default": 0,
-      "min": 0,
-      "max": 3,
-      "kind": "add",
-      "owner": "survivor",
-      "dead": true,
-      "note": "MARTWY od 21.12.2026 (Chór usunięty; zostaje dla danych Projektanta, które go nazywają) · mechaniki/06 §2.3 · M6: miejsca Chóru = choir_slots_start + kupione + choir_slots_add (Ciepły Chór / WARM CHOIR +1, max 2 – M8; nie podnosi ceny kolejnych) · max miejsc z kupna survivors.choir_slots_max · Z15 (decyzja autora 14.11.2026 (feedback)): max 2 → 3 · ROBOCZE"
-    },
-    {
       "id": "quiet_sand_pct",
       "default": 0,
       "min": 0,
@@ -473,15 +290,6 @@
       "kind": "mult",
       "owner": "counter",
       "note": "D111 · M8 · mnoży walutę cen: Lada, budowa Maszyn (Krew/Dusze), schematy (Krew/Dusze); piasek-opłata, Złom i kryształy bez zmian · ROBOCZE zakres"
-    },
-    {
-      "id": "card_loot_mult",
-      "default": 1.0,
-      "min": 1.0,
-      "max": 5.0,
-      "kind": "mult",
-      "owner": "resolve",
-      "note": "M8 · łup z kart na ładunki (next_n_loot_mult / next_n_verdict_kills_blood_mult): mnożnik Krwi/Dusz z filtrem where {currency, family} (czytany z kontekstem łupu); Pełna Garść ×1.25, Rzeźnicki Hak ×1.5 (Wyrok, Krew), Dwie Strony Monety ×2 (Próba), Ostatnia Próba ×3 (Próba, Krew) · ROBOCZE"
     },
     {
       "id": "crystal_slots_add",
@@ -518,15 +326,6 @@
       "kind": "mult",
       "owner": "helper",
       "note": "M9 · P-059 A (D83) · mnożnik utrzymania Spowiednika (piasek: helpers.confessor_upkeep_sand_s × mult) – Kajdany Ślepy Spowiednik ×2 (przeróbka – Projektant) · ROBOCZE"
-    },
-    {
-      "id": "verdict_disabled",
-      "default": 0,
-      "min": 0,
-      "max": 1,
-      "kind": "flag",
-      "owner": "resolve",
-      "note": "M9 · Ostatnie Kajdany Zamknięta Rzeźnia (flag_set): Wyroki dają 0 Krwi; Próba-śmierć bez zmian (mechaniki/11 §3) · ROBOCZE"
     },
     {
       "id": "helpers_disabled",
@@ -574,15 +373,6 @@
       "note": "Z4 (decyzja autora 14.11.2026 (feedback)): mnożnik udziału Skruszonych w puli zwykłych · ROBOCZE"
     },
     {
-      "id": "wave_extra_chance_pct",
-      "default": 0,
-      "min": 0,
-      "max": 0.5,
-      "kind": "add",
-      "owner": "chute",
-      "note": "Z5 (decyzja autora 14.11.2026 (feedback)): szansa 0–1 na +1 skazańca w fali (Rng strumień chute; bez rzutu przy 0) · ROBOCZE"
-    },
-    {
       "id": "free_build_first",
       "default": 0,
       "min": 0,
@@ -590,33 +380,6 @@
       "kind": "add",
       "owner": "machine",
       "note": "Z7 (decyzja autora 14.11.2026 (feedback)): pierwsze N budów w życiu bez piasku (waluty i Złom płatne; Maszyna startowa się nie liczy; nie schemat – S5) · ROBOCZE"
-    },
-    {
-      "id": "cycle_double_every_n",
-      "default": 0,
-      "min": 0,
-      "max": 20,
-      "kind": "add",
-      "owner": "resolve",
-      "note": "Z8 (decyzja autora 14.11.2026 (feedback)): co n-ty cykl każdej Maszyny podwójny bez rzutu (0 = wył.; zawartość używa op set) · ROBOCZE"
-    },
-    {
-      "id": "double_cycle_sand_s",
-      "default": 0,
-      "min": 0,
-      "max": 3,
-      "kind": "add",
-      "owner": "resolve",
-      "note": "Z8 (decyzja autora 14.11.2026 (feedback)): +s piasku za każdy podwójny łup (cycle_doubled) – Hourglass.add_kill_sand, limit zabójstw · ROBOCZE"
-    },
-    {
-      "id": "trial_death_souls_pct",
-      "default": 0,
-      "min": 0,
-      "max": 0.5,
-      "kind": "add",
-      "owner": "resolve",
-      "note": "Z9 (decyzja autora 14.11.2026 (feedback)): śmierć w Próbie daje ten ułamek wyceny Dusz ofiary (premia łupu – szansa 50/50 bez zmian, F9) · ROBOCZE"
     },
     {
       "id": "blood_to_sand_s",
@@ -628,23 +391,14 @@
       "note": "Z10 (decyzja autora 14.11.2026 (feedback)): s piasku za każde hourglass.blood_to_sand_block (100) zdobytej Krwi – Hourglass.add_kill_sand (limit zabójstw 0:15/min); w propozycji blood_to_sand_s_per_100 · ROBOCZE"
     },
     {
-      "id": "hire_free_first",
-      "dead": true,
-      "default": 0,
-      "min": 0,
-      "max": 1,
-      "kind": "add",
-      "owner": "helper",
-      "note": "Pierwsze N rekrutacji Ocalonego w życiu za 0 piasku (najem na Ladzie usunięty 21.12.2026) · ROBOCZE"
-    },
-    {
       "id": "helper_bonus_mult",
       "default": 1.0,
       "min": 1.0,
       "max": 1.7,
       "kind": "mult",
       "owner": "resolve",
-      "note": "Z12 (decyzja autora 14.11.2026 (feedback)): mnoży dodatnie premie pomocnika (Kat: premia Krwi, Spowiednik: pkt Próby); kara Kata w Próbie bez zmian; capy szans bez zmian (F9) · ROBOCZE"
+      "dead": true,
+      "note": "MARTWY od 26.12.2026 (dawna gra z ofiarami usunięta; zostaje dla danych Projektanta, które go nazywają) · Z12 (decyzja autora 14.11.2026 (feedback)): mnoży dodatnie premie pomocnika (Kat: premia Krwi, Spowiednik: pkt Próby); kara Kata w Próbie bez zmian; capy szans bez zmian (F9) · ROBOCZE"
     },
     {
       "id": "salvage_scrap",
@@ -663,26 +417,6 @@
       "kind": "add",
       "owner": "machine",
       "note": "Z13 (decyzja autora 14.11.2026 (feedback)): zwrot zapłaconej Krwi i Dusz z budowy przy rozbiórce przez gracza (floor(zapłacone × pct)) · ROBOCZE"
-    },
-    {
-      "id": "choir_join_sand_s",
-      "default": 0,
-      "min": 0,
-      "max": 60,
-      "kind": "add",
-      "owner": "survivor",
-      "dead": true,
-      "note": "MARTWY od 21.12.2026 (Chór usunięty; zostaje dla danych Projektanta, które go nazywają) · D256 T5 Hymn Chóru (decyzja autora 15.11.2026 (D255+)) · +s piasku za każdego Ocalonego wchodzącego do Chóru (choir_joined, także Szczególny), najwyżej choir_join_sand_uses razy w życiu; Hourglass.add_sand źródłem choir_hymn – poza limitem zabójstw (wlew skończony, D228). Dane: extra węzła SURVIVOR k=3 (stat_mod / upgrade_stat_mod) · ROBOCZE"
-    },
-    {
-      "id": "choir_join_sand_uses",
-      "default": 0,
-      "min": 0,
-      "max": 20,
-      "kind": "add",
-      "owner": "survivor",
-      "dead": true,
-      "note": "MARTWY od 21.12.2026 (Chór usunięty; zostaje dla danych Projektanta, które go nazywają) · D256 T5 (decyzja autora 15.11.2026 (D255+)) · limit wlewów Hymnu Chóru na życie (propozycja: 10) · ROBOCZE"
     },
     {
       "id": "reels_hot_streak",

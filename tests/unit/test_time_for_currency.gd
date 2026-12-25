@@ -2,6 +2,7 @@ extends GutTest
 # D256 (decyzja autora 15.11.2026): czas za waluty – Fiolka Godziny.
 # Wszystkie wlewy skonczone (D228) i poza limitem zabojstw kill_bonus_cap_s_per_min.
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
 var rec: RefCounted = null
@@ -9,6 +10,7 @@ var rec: RefCounted = null
 
 func before_each() -> void:
 	DB.balance.override("counter.shelf_size", 99)  # cala pula na polce
+	Calm.apply()
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true

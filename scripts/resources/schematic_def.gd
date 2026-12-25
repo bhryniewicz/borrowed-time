@@ -6,7 +6,7 @@
 class_name SchematicDef
 extends Resource
 
-const FAMILIES: Array[StringName] = MachineDef.FAMILIES + MachineDef.LEGACY_FAMILIES
+const FAMILIES: Array[StringName] = MachineDef.FAMILIES
 ## Rodzaje celu (D5b): none (tier I), family_victims (tier II: ofiary w rodzinie), family_victims_plus_loot
 ## (tier III: ofiary + Ocalony z Maszyny rodziny), not_in_mvp (legendarne – zawsze zamkniete).
 const GOAL_KINDS: Array[StringName] = [&"none", &"family_victims", &"family_victims_plus_loot", &"not_in_mvp"]
@@ -42,6 +42,8 @@ func goal_kind() -> StringName:
 
 func _validate() -> PackedStringArray:
 	var out := PackedStringArray()
+	if resource_path.begins_with(MachineDef.ARCHIVE_DIR):
+		return out
 	if id == &"":
 		out.append("brak id")
 	if not FAMILIES.has(family):

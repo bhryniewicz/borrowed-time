@@ -231,7 +231,7 @@ static func grade_of(id: String) -> int:
 ## Kwota nagrody symbolu; czas w petli pietra × phase.reels_sand_mult.
 static func _prize(d: Dictionary) -> Variant:
 	var amount: Variant = d.get("amount", 0)
-	if str(d.get("res", "")) == RES_SAND and PhaseSystem.on():
+	if str(d.get("res", "")) == RES_SAND:
 		return float(amount) * float(DB.balance.get_value("phase.reels_sand_mult", 1.0))
 	return amount
 

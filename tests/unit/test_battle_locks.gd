@@ -84,10 +84,3 @@ func test_locks_come_from_data() -> void:
 	_rich()
 	assert_true(_enabled(&"build_machine"))
 	assert_true(_locked(_of(&"counter_reset")[0]), "takze pojedyncze id")
-
-
-func test_flag_off_locks_nothing() -> void:
-	GameAPI.start_life({"seed": 1})
-	_rich()
-	assert_false(GameAPI.available_actions().any(_locked))
-	assert_true(_enabled(&"build_machine"))

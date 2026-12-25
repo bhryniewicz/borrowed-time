@@ -16,15 +16,15 @@ func _ready() -> void:
 	bg.color = Pal.VOID
 	bg.size = Vector2(1920, 1080 + LOW)
 	add_child(bg)
-	_slot(&"great_wheel", &"ready", 0, Vector2(12, 14))
-	_slot(&"sand_cage", &"ready", 0, Vector2(222, 14)).selected = true
-	_slot(&"iron_maiden", &"ready", 0, Vector2(432, 14)).hot = true
-	var b := _slot(&"coil_of_fate", &"blocked", 0, Vector2(12, 194))
+	_slot(&"sacred_light", &"ready", 0, Vector2(12, 14))
+	_slot(&"fear_condenser", &"ready", 0, Vector2(222, 14)).selected = true
+	_slot(&"salt_pump", &"ready", 0, Vector2(432, 14)).hot = true
+	var b := _slot(&"seal_generator", &"blocked", 0, Vector2(12, 194))
 	b.lack = &"icon_soul"
 	b.count = 1
-	_slot(&"key_chest", &"locked", 0, Vector2(222, 194))
+	_slot(&"horn_crusher", &"locked", 0, Vector2(222, 194))
 	var small := Vector2(432, 194)
-	_slot(&"key_chest", &"used", 1, small)
+	_slot(&"horn_crusher", &"used", 1, small)
 	_slot(&"", &"empty", 1, small + Vector2(104, 0))
 	_slot(&"", &"sealed", 1, small + Vector2(0, 108))
 	_slot(&"", &"empty", 1, small + Vector2(104, 108)).hint = 2

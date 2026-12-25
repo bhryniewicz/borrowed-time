@@ -1,4 +1,4 @@
-extends "res://tests/fixtures/legacy_test.gd"
+extends GutTest
 # TextFmt (Q-095, M5): liczby w opisach z danych – formaty, zrodla (sciezka, @pole, iloczyn), --override, walidacja.
 
 
@@ -21,10 +21,10 @@ func test_formats() -> void:
 
 func test_sources_and_override() -> void:
 	assert_eq(TextFmt.value("counter.discount_pct"), DB.balance.get_value("counter.discount_pct"))
-	assert_almost_eq(float(TextFmt.value("streak.window_s*counter.discount_pct")),
-		float(DB.balance.get_value("streak.window_s")) * float(DB.balance.get_value("counter.discount_pct")), 0.0001)
-	var def := DB.machine(&"blood_jar")
-	assert_eq(int(TextFmt.value("@series_size", def)), 2)
+	assert_almost_eq(float(TextFmt.value("counter.discount_sand_s*counter.discount_pct")),
+		float(DB.balance.get_value("counter.discount_sand_s")) * float(DB.balance.get_value("counter.discount_pct")), 0.0001)
+	var def := DB.machine(&"relic_mill")
+	assert_eq(int(TextFmt.value("@crystal_slots", def)), 2)
 	assert_eq(int(TextFmt.value("@effect.count", DB.counter_item(&"quartz"))), 1)
 	DB.balance.override("counter.discount_pct", 0.3)
 	var t := TextFmt.text(DB.counter_item(&"discount"))
@@ -33,28 +33,10 @@ func test_sources_and_override() -> void:
 
 
 func test_machine_desc_resolves() -> void:
-	var t := TextFmt.text(DB.machine(&"blood_jar"), "rule_key")
-	assert_false(t.contains("{"), t)
-	var backfire := TextFmt.fmt(DB.balance.get_value("resolve.jar_backfire_s", 0.0), "mmss")
-	assert_true(t.contains("15%") and t.contains(backfire), t)
-
-
-## Opis Proby podaje mnoznik, ktory liczy ResolveSystem: loot_mult Maszyny × resolve.trial_mult (22.12.2026, Sloj Krwi).
-func test_trial_desc_mult_matches_logic() -> void:
-	for res: Resource in DB.all(&"machines"):
-		var def := res as MachineDef
-		var mult := def.loot_mult
-		if def.family == &"trial":
-			mult *= float(DB.balance.get_value("resolve.trial_mult"))
+	for def: Resource in DB.all(&"machines"):
 		var t := TextFmt.text(def)
-		var want := TextFmt.fmt(mult, "mult")
-		var re := RegEx.create_from_string("×[0-9.]+[0-9]|×[0-9]")
-		var found := re.search_all(t)
-		assert_gt(found.size(), 0, "%s: %s" % [def.id, t])
-		for m in found:
-			assert_eq(m.get_string(), want, "%s: %s" % [def.id, t])
-	DB.balance.override("resolve.trial_mult", 2.0)
-	assert_true(TextFmt.text(DB.machine(&"blood_jar")).contains("×3"), "opis idzie za --override")
+		assert_false(t.contains("{"), t)
+		assert_ne(t, "", str(def.get(&"id")))
 
 
 func test_plural_key() -> void:
@@ -134,8 +116,8 @@ func test_perk_and_crystal_desc_args_q111() -> void:
 		assert_has(names, "perks/%s" % pd.get(&"id"))
 	assert_true(names.any(func(n: String) -> bool: return n.begins_with("crystals/quartz/")))
 	var c := DB.crystal(&"quartz") as CrystalDef
-	c.desc_args = {"x": ["@effects.verdict.0.value", "mult"]}
-	var h := c.desc_holder(&"verdict")
-	assert_eq(TextFmt.args(h["desc_args"], h)["x"], TextFmt.fmt(c.value(&"verdict", &"cycle_mult"), "mult"),
+	c.desc_args = {"x": ["@effects.mech.0.value", "mult"]}
+	var h := c.desc_holder(&"mech")
+	assert_eq(TextFmt.args(h["desc_args"], h)["x"], TextFmt.fmt(c.value(&"mech", &"trap_rate_mult"), "mult"),
 		"sciezka @effects.<rodzina>.<i>.value -> liczba z balance.json")
 	c.desc_args = {}

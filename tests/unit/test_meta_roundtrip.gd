@@ -1,4 +1,4 @@
-extends "res://tests/fixtures/legacy_test.gd"
+extends GutTest
 
 const TMP := preload("res://tests/tmp_paths.gd")
 
@@ -15,7 +15,7 @@ func test_to_dict_load_from_dict_identity() -> void:
 	Meta.lives_played = 3
 	Meta.shares_seen = 30
 	Meta.characters_unlocked = [&"condemned", &"gambler"]
-	Meta.machines_known = [&"sand_cage"]
+	Meta.machines_known = [&"salt_pump"]
 	Meta.circle_unlocked = 2
 	Meta.totals["kills"] = 10
 	Meta.best_life_s = 245.5

@@ -2,6 +2,7 @@ extends GutTest
 # Godzina na kredyt (decyzja autora 22.12.2026, CreditSystem): jedna oferta na zycie z timerem, trzy warunki spelniane
 # od razu, blokady z powodem, pauza piasku na ekranie, zapis zycia, bot, determinizm.
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const Flow := preload("res://tests/fixtures/flow.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
@@ -9,6 +10,8 @@ var rec: RefCounted = null
 
 
 func before_each() -> void:
+	Calm.apply()
+	DB.balance.override("years.shackles_offered", true)
 	EventBus.disable_log()
 	GameAPI.end_life(&"test")
 	Flow.reset_between()

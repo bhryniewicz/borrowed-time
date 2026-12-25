@@ -12,6 +12,9 @@
 # wyśrodkowane w pionie i poziomie po realnym obrysie glifów (DIGIT_CAP – wysokość cyfr Silkscreen = 5/8 rozmiaru).
 # 24.12.2026 (autor): w tabliczce jest zawsze tylko czas – linia kosztu pociągnięcia (zegarek + 0:05) usunięta;
 # koszt podaje dymek wajchy (ReelLever).
+# 25.12.2026 (autor): w przerwie między falami (pętla piętra) tabliczka odlicza przerwę – cyfry `gold` i znak pauzy;
+# po przerwie wraca zegar piętra, który cały czas leciał w tle. Mało czasu (`ui.low_time_seconds`): cyfry `alarm`,
+# co sekundę drgnięcie i tyknięcie; „Ogranicz ruch” – bez drgania.
 class_name HourglassNiche
 extends Control
 
@@ -54,6 +57,15 @@ const DROP_S := 0.9
 const DROP_STEPS := 12
 const DROP_BLINK_S := 0.9
 const BLINK_S := 0.15
+const BREAK_BAR := Vector2(6, 21)  # znak pauzy przed cyframi: dwie belki
+const BREAK_ICON_W := 18.0
+const BREAK_ICON_GAP := 10.0
+const TICK_SOUND := "alarm_enter"  # jedno tyknięcie starego zegara (szyna Clock)
+const TICK_S := 0.1
+const TICK_UP := 2.0  # px drgnięcia cyfr
+var _on_break := false
+var _low_s := -1  # ostatnia odtyknięta sekunda (-1 – czasu jest dość)
+var _tick_t := -1.0
 var _drop_t := -1.0
 var _drop_ticks := 0  # o tyle czasu zegar spadł
 
@@ -119,7 +131,8 @@ func _timer_pos() -> Vector2:
 
 func _ready() -> void:
 	for s: Signal in [EventBus.sand_changed, EventBus.sand_rate_changed, EventBus.alarm_started,
-			EventBus.alarm_ended, EventBus.pause_changed, EventBus.life_started, EventBus.settings_changed]:
+			EventBus.alarm_ended, EventBus.pause_changed, EventBus.life_started, EventBus.settings_changed,
+			EventBus.phase_changed, EventBus.run_loaded]:
 		s.connect(func(_p: Dictionary) -> void: refresh())
 	EventBus.boss_clock_set.connect(func(p: Dictionary) -> void: drop_from(float(p.get("surplus_s", 0.0))))
 	for s: Signal in [EventBus.life_started, EventBus.life_ended, EventBus.run_loaded]:
@@ -177,12 +190,16 @@ func clear_held() -> void:
 
 
 func _process(delta: float) -> void:
-	if _bump_t < 0.0 and _drop_t < 0.0:
+	if _bump_t < 0.0 and _drop_t < 0.0 and _tick_t < 0.0:
+		if break_shown() or _on_break:
+			refresh()
 		return
 	if _bump_t >= 0.0:
 		_bump_t += delta
 		if _bump_t >= BUMP_S:
 			_bump_t = -1.0
+	if _tick_t >= 0.0:
+		_tick_t = -1.0 if _tick_t >= TICK_S else _tick_t + delta  # co najmniej jedna klatka
 	if _drop_t >= 0.0:
 		_drop_t += delta
 		if _drop_t >= DROP_S + DROP_BLINK_S:
@@ -190,33 +207,54 @@ func _process(delta: float) -> void:
 	refresh()
 
 
-## Alarm liczony z piasku POKAZANEGO (bez wstrzymanej wygranej), z tą samą histerezą co Hourglass – inaczej gasłby
-## w chwili pociągnięcia i zdradzał wygrany piasek.
-func _alarm_shown() -> bool:
-	if _held_ticks <= 0 or Hourglass.alarm:
-		return Hourglass.alarm
-	var limit := EffectSystem.base_value(&"alarm_threshold_s") if Run.effects == null \
-		else Run.effects.stat(&"alarm_threshold_s")
-	if _state == &"alarm":
-		limit += float(DB.balance.get_value("hourglass.alarm_hysteresis_s", 0.0))
-		return DB.balance.ticks_to_s(Run.sand_ticks - _held_ticks) <= limit
-	return DB.balance.ticks_to_s(Run.sand_ticks - _held_ticks) < limit
+## Mało czasu piętra (`ui.low_time_seconds`), liczone z czasu POKAZANEGO (bez wstrzymanej wygranej). W przerwie nie ma
+## alarmu – tabliczka liczy wtedy co innego.
+func low_time() -> bool:
+	if break_shown():
+		return false
+	return DB.balance.ticks_to_s(_shown_ticks()) <= float(DB.balance.get_value("ui.low_time_seconds", 0.0))
+
+
+func _shown_ticks() -> int:
+	return maxi(0, Run.sand_ticks - _held_ticks)
+
+
+## Zostało mało czasu: każda kolejna sekunda to krótkie drgnięcie cyfr i tyknięcie zegara; w pauzie cisza.
+func _tick_low() -> void:
+	var s := ceili(DB.balance.ticks_to_s(_shown_ticks())) if Run.is_alive and low_time() else -1
+	var step := s > 0 and (_low_s < 0 or s < _low_s) and not Hourglass.is_paused()
+	if step or s < 0 or s > _low_s:
+		_low_s = s
+	if not step or not is_visible_in_tree():
+		return
+	AudioHub.play(TICK_SOUND)
+	if not Settings.reduce_motion:
+		_tick_t = 0.0
+
+
+## Tabliczka odlicza przerwę między falami.
+func break_shown() -> bool:
+	return Run.is_alive and PhaseSystem.on() and Run.phase.phase == PhaseSystem.BREAK
 
 
 func refresh() -> void:
-	var st := &"alarm" if _alarm_shown() else (&"paused" if Hourglass.is_paused() else &"normal")
+	_tick_low()
+	var st := &"alarm" if low_time() else (&"paused" if Hourglass.is_paused() else &"normal")
 	if st != _state:
 		_state = st
 		_show_glass(st == &"alarm")
 	_anim.paused = st == &"paused"
 	_glass.material = _mono_mat() if st == &"paused" else null  # pauza: klepsydra w szarości
-	_timer.text = Hourglass.format_mmss(maxi(0, Run.sand_ticks - _held_ticks) + _drop_left())
+	_on_break = break_shown()
+	_timer.text = Hourglass.format_seconds(ceili(Run.phase.break_left_s())) if _on_break \
+		else Hourglass.format_mmss(_shown_ticks() + _drop_left())
 	var bump := _bump_t >= 0.0
-	_timer.add_theme_color_override(&"font_color", Pal.ALARM if st == &"alarm" or _drop_lit() \
-		else (Pal.BONE if bump else Pal.BONE_SHADE))
-	_timer.position = _timer_pos() + Vector2(0, -2 if bump and _bump_t < 0.16 else 0)
+	var ink := Pal.ALARM if st == &"alarm" or _drop_lit() else (Pal.BONE if bump else Pal.BONE_SHADE)
+	_timer.add_theme_color_override(&"font_color", Pal.VOLT if _on_break else ink)
+	var up := TICK_UP if bump and _bump_t < 0.16 or _tick_t >= 0.0 else 0.0
+	_timer.position = _timer_pos() - Vector2(0, up)
 	_timer.modulate = Color.WHITE.darkened(PAUSED_DIM) if st == &"paused" else Color.WHITE
-	_timer.tooltip_text = tr("HUD_SAND")
+	_timer.tooltip_text = tr("HUD_BREAK" if _on_break else "HUD_SAND")
 	_timer.self_modulate.a = 0.0 if typewriter else 1.0
 	_type.visible = typewriter
 	_type.queue_redraw()
@@ -231,8 +269,17 @@ func _draw_type() -> void:
 	var base := timer_rect.position.y + roundf((timer_rect.size.y + TYPE_SIZE * TYPE_CAP) * 0.5)
 	base -= _timer_pos().y  # układ Labela; podskok przy zysku czasu niesie sam Label
 	var col := _timer.get_theme_color(&"font_color")
+	var left := timer_rect.position.x - _timer.position.x + roundf((timer_rect.size.x - w) * 0.5)
+	if _on_break:
+		left += roundf((BREAK_ICON_W + BREAK_ICON_GAP) * 0.5)
+		var at := Vector2(left - BREAK_ICON_GAP - BREAK_ICON_W,
+			roundf(base - (TYPE_SIZE * TYPE_CAP + BREAK_BAR.y) * 0.5))
+		for x: float in [0.0, BREAK_ICON_W - BREAK_BAR.x]:
+			var bar := Rect2(at + Vector2(x, 0), BREAK_BAR)
+			_type.draw_rect(bar.grow(2.0), Pal.INK)
+			_type.draw_rect(bar, col)
 	for layer in 3:  # cień, obrys, cyfra
-		var x := timer_rect.position.x - _timer.position.x + roundf((timer_rect.size.x - w) * 0.5)
+		var x := left
 		for ch in txt:
 			var colon := ch == ":"
 			var cell := TYPE_COLON if colon else TYPE_CELL

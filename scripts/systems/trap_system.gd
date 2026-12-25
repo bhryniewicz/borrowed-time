@@ -36,11 +36,9 @@ func dispose() -> void:
 
 
 func tick(_ticks: int = 1) -> void:
-	if not PhaseSystem.on():
-		return
 	var fighting := Run.phase.is_fighting()
 	for m: MachineSystem.MachineInst in Run.machines.instances.duplicate():
-		if not MachineSystem.is_trap(m) or MachineHealth.is_broken(m):
+		if MachineHealth.is_broken(m):
 			continue
 		if m.doomed:
 			Run.machines.dismantle(m.id, MachineSystem.CAUSE_CURSE)
@@ -70,7 +68,7 @@ static func def_of(m: MachineSystem.MachineInst) -> MachineDef:
 ## Pulapki, ktore teraz dzialaja: sprawne i niezaciete.
 static func active() -> Array[MachineSystem.MachineInst]:
 	return Run.machines.instances.filter(func(m: MachineSystem.MachineInst) -> bool:
-		return MachineSystem.is_trap(m) and not MachineHealth.is_broken(m) and not Run.machines.is_stalled(m))
+		return not MachineHealth.is_broken(m) and not Run.machines.is_stalled(m))
 
 
 static func active_with(effect: StringName) -> Array[MachineSystem.MachineInst]:
@@ -165,7 +163,7 @@ static func taken_mult(v: VictimSystem.VictimInst) -> float:
 	return out
 
 
-## Pola pulapki w snapshot run.machines[i] ({} dla dawnej Maszyny).
+## Pola pulapki w snapshot run.machines[i] ({} = brak definicji).
 func json(m: MachineSystem.MachineInst) -> Dictionary:
 	var def := def_of(m)
 	if def == null or not def.is_trap():
@@ -198,8 +196,6 @@ static func def_json(def: MachineDef) -> Dictionary:
 
 ## Stwor staje na pierscieniu: zycie wg rangi i pietra (boss ma juz swoje) i czas dojscia do pulapki.
 static func arm(v: VictimSystem.VictimInst) -> void:
-	if not PhaseSystem.on():
-		return
 	if v.hp_max <= 0:
 		set_hp(v, (DB.victim(v.weight_id) as VictimDef).hp * depth_mult())
 	v.walk_left = DB.balance.s_to_ticks(_num("creature.walk_s"))
@@ -253,8 +249,10 @@ func _die(v: VictimSystem.VictimInst, who: Dictionary, cause: StringName) -> voi
 	if cause != CAUSE_SPELL:
 		for t in active_with(&"stacking_buff"):
 			stack_bonus = maxf(stack_bonus, minf(stack_bonus + power(t), _num("traps.stack_cap")))
+	var bounty := Run.battle.bounty.pay()
 	EventBus.emit(&"enemy_killed", who.merged({"victim": v.id, "ring": ring, "weight": String(v.weight_id),
-		"look": String(v.look), "boss": String(v.boss), "cause": String(cause), "stacks_pct": stack_bonus}))
+		"look": String(v.look), "boss": String(v.boss), "cause": String(cause), "stacks_pct": stack_bonus,
+		"bounty": bounty}))
 	if v.boss != &"":
 		Run.phase.on_boss_killed(v, int(who["machine"]))
 

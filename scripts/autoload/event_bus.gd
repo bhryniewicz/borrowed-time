@@ -45,19 +45,12 @@ signal effect_added(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal effect_removed(payload: Dictionary)
 
-# M2 – Posadzka, Maszyny, Zsyp, lup, Passa, Waga, ekrany decyzji (API.md §3)
-@warning_ignore("unused_signal")
-signal machine_built(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal machine_dismantled(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal machine_state_changed(payload: Dictionary)
+# Namiastki dawnej gry (Maszyny na ofiary, Passa, Niepokoj): NIKT ich nie wysyla od 26.12.2026. Zostaja, bo laczy sie
+# z nimi UI (scripts/ui), data/audio.json, ui.fx_triggers i perk turned_glass – do usuniecia po ich odpieciu.
 @warning_ignore("unused_signal")
 signal machine_cycle_started(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal machine_cycle_finished(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal victim_arrived(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal victim_placed(payload: Dictionary)
 @warning_ignore("unused_signal")
@@ -65,19 +58,34 @@ signal victim_died(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal victim_spared(payload: Dictionary)
 @warning_ignore("unused_signal")
+signal trial_resolved(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal streak_changed(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal machine_backfired(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal helper_fetching(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal unrest_stage(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal cycle_doubled(payload: Dictionary)
+
+# M2 – Posadzka, Maszyny, Zsyp, Waga, ekrany decyzji (API.md §3)
+@warning_ignore("unused_signal")
+signal machine_built(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal machine_dismantled(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal machine_state_changed(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal victim_arrived(payload: Dictionary)
+@warning_ignore("unused_signal")
 signal victims_revalued(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal wave_fell(payload: Dictionary)
 @warning_ignore("unused_signal")
-## D204 (Z07): nadwyzka fali przepadla (brak wolnego pierscienia) – licznik −N nad Zsypem.
-signal wave_lost(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal trial_resolved(payload: Dictionary)
-@warning_ignore("unused_signal")
 signal survivor_appeared(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal streak_changed(payload: Dictionary)
-# Petla pietra (PhaseSystem, phase.enabled – domyslnie wylaczona).
+# Petla pietra (PhaseSystem).
 ## {phase, mode (prep|battle), depth, wave, waves, left_s}; phase:
 ## prep_start|wave|break|horde_ready|horde|reward|offer.
 @warning_ignore("unused_signal")
@@ -116,7 +124,8 @@ signal trap_hit(payload: Dictionary)
 ## przed trap_hit tego uderzenia.
 @warning_ignore("unused_signal")
 signal trap_effect(payload: Dictionary)
-## {victim, machine, def, ring (przed smiercia), weight, look, boss, cause (trap|execute|spell), stacks_pct}.
+## {victim, machine, def, ring (przed smiercia), weight, look, boss, cause (trap|execute|spell), stacks_pct,
+## bounty (monety z premii Deszczu monet, 0 = nie dziala)}.
 @warning_ignore("unused_signal")
 signal enemy_killed(payload: Dictionary)
 ## Otwarta rodzina pulapek: {family, source, machines [id definicji]}.
@@ -174,20 +183,17 @@ signal battle_reels_spun(payload: Dictionary)
 signal battle_stake_changed(payload: Dictionary)
 ## {id, count (sila: progi albo linie + przeladowanie), overload (bool),
 ## source (meter|line), applied (false = brak celu),
-## duration_s (0 = natychmiastowe), spins (krecenia Deszczu monet, inaczej 0), depth, wave}.
+## duration_s (0 = natychmiastowe), spins (krecenia Deszczu monet w trybie convert, inaczej 0),
+## mult (mnoznik premii za stwory w trybie bounty, inaczej 0), depth, wave}.
 @warning_ignore("unused_signal")
 signal spell_cast(payload: Dictionary)
-## P-100 A: Koryto (TroughSystem, trough.enabled – domyslnie wylaczone).
+## Premia za zabite stwory (KillBounty; Deszcz monet w trybie bounty). Start albo ponowne rzucenie: {mult, per_kill
+## (monety za stwora), currency, extended, source}. Trwa do konca fali.
 @warning_ignore("unused_signal")
-signal trough_filled(payload: Dictionary)
+signal kill_bounty_started(payload: Dictionary)
+## Koniec fali (koniec zycia go nie wysyla): {kills, paid (suma), currency, source}.
 @warning_ignore("unused_signal")
-signal trough_drained(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal trough_offered(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal trough_picked(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal trough_deepened(payload: Dictionary)
+signal kill_bounty_ended(payload: Dictionary)
 ## Automat 3×3 (ReelSystem.spin, akcja pull_lever; po pobraniu kosztu, przed wyplata): {grid: [9 id], lines: [indeksy
 ## reels.lines placacych], spin_n, wins: [{line, sym, cells, res blood|souls|sand|survivor, amount,
 ## grade 1–3 (poziom okrzyku nad maszyna: reels.symbols[].grade), wild_cells: [pola z wildem w tej wygranej; sym =
@@ -341,8 +347,6 @@ signal schematic_bought(payload: Dictionary)
 signal schematics_seen(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal crystal_spent(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal machine_backfired(payload: Dictionary)
 
 # M6 – Ocaleni, Alembik, pomocnicy (API.md §3)
 @warning_ignore("unused_signal")
@@ -383,10 +387,6 @@ signal helper_unassigned(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal helper_state_changed(payload: Dictionary)
 @warning_ignore("unused_signal")
-signal helper_fetching(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal helper_fetch_failed(payload: Dictionary)
-@warning_ignore("unused_signal")
 signal helper_upkeep(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal helper_dismissed(payload: Dictionary)
@@ -413,8 +413,6 @@ signal victim_summoned(payload: Dictionary)
 signal rings_shuffled(payload: Dictionary)
 
 # M9 – Lata, Niepokoj, Kajdany, Scena Demona, koniec gry, Ostatnia Szansa (API.md §3)
-@warning_ignore("unused_signal")
-signal unrest_stage(payload: Dictionary)
 ## Wizyta kontrolera (ControllerVisit; symbol na automacie, po reels_spun i wyplacie; przy bonusie albo Ocalonym z tego
 ## samego spinu – dopiero po nich): {cells (pola siatki 0–8), spin_n, offer (false = pula pusta, wyboru nie bedzie),
 ## delay_s}. Piasek leci (animacja kosztuje czas); pauza dopiero z otwarciem wyboru: shackle_offer {source "controller",
@@ -430,16 +428,10 @@ signal shackle_picked(payload: Dictionary)
 signal shackle_skipped(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal circle_changed(payload: Dictionary)
-# M10 – DOUBLE (lup ofiary ×2, ResolveSystem)
-@warning_ignore("unused_signal")
-signal cycle_doubled(payload: Dictionary)
 ## Feedback 14.11.2026: +1 miejsce posadzki ze Sklepu (FloorSystem.add_slot)
 ## {slots_total, source, bought, max, life_time_s}.
 @warning_ignore("unused_signal")
 signal floor_slot_added(payload: Dictionary)
-## Feedback 14.11.2026 (Z9): Dusze za smierc w Probie {machine, def, victim, souls, pct, value_souls}.
-@warning_ignore("unused_signal")
-signal trial_death_souls(payload: Dictionary)
 
 # M11 – postacie (API.md §3.z)
 @warning_ignore("unused_signal")

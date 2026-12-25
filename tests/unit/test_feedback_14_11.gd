@@ -1,7 +1,8 @@
-extends "res://tests/fixtures/legacy_test.gd"
+extends GutTest
 # Feedback autora 14.11.2026 (decyzja autora 14.11.2026 (feedback)): B – pomocnicy bez limitu miejsc (no_free_machine);
-# C – Lada +1 SLOT; D – 6 etapow Niepokoju; F – staty Z3–Z13, Z14 (Upust Krwi), Z15.
+# C – Lada +1 SLOT; F – staty Z3–Z13, Z14 (Upust Krwi), Z15.
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
@@ -9,6 +10,8 @@ var rec: RefCounted = null
 
 
 func before_each() -> void:
+	Calm.apply()
+	DB.balance.override("helpers.enabled", true)
 	DB.balance.override("counter.shelf_size", 99)  # cala pula na polce
 	LegacyBalance.apply()
 	EventBus.disable_log()
@@ -78,23 +81,7 @@ func test_floor_slot_price_growth_and_limit() -> void:
 	assert_eq(_counter_action("floor_slot")["why_disabled"], CounterSystem.WHY_FLOOR_FULL)
 
 
-# --- D: 6 etapow Niepokoju -------------------------------------------------------------------------------------
-
-func test_six_stages_one_shackle_each() -> void:
-	var ys := Run.years_sys
-	assert_eq(ys.stage_counts().map(func(c: Variant) -> int: return int(c)), [1, 1, 1, 1, 1, 1])
-	rec = Recorder.new(["unrest_stage"])
-	for wave in ys.stage_waves():
-		Run.chute.waves = wave
-		ys.on_wave()
-		assert_eq(ys.overlay(), YearsSystem.OVERLAY_PICK)
-		GameAPI.decide({"id": "pick_shackle", "params": {"shackle": ys.offer["cards"][0]}})
-	assert_eq(ys.unrest_stage, 6)
-	var labels: Array = rec.call(&"of", "unrest_stage").map(func(p: Dictionary) -> String: return str(p["label"]))
-	assert_eq(labels, ["watchful", "uneasy", "tense", "angry", "wrathful", "furious"])
-	assert_eq(ys.shackles.size(), 6)
-	assert_eq(str(ys.to_json()["label_key"]), "UI_UNREST_FURIOUS")
-
+# --- D: faza demona --------------------------------------------------------------------------------------------
 
 func test_demon_phase_by_six_stages() -> void:
 	var expect := [1, 1, 1, 2, 2, 3, 3]
@@ -109,7 +96,7 @@ func test_wave_lead_hardened() -> void:
 	Run.effects.add_mod(&"wave_lead_hardened", &"add", 1, &"node:test")
 	for i in Run.chute.rings.size():
 		Run.chute.rings[i] = null
-	Run.chute.spawn_wave()
+	Run.chute.spawn_batch(2, true)
 	var first: VictimSystem.VictimInst = Run.chute.rings[0]
 	assert_eq(first.weight_id, &"hardened")
 
@@ -125,51 +112,14 @@ func test_weight_mult_shifts_share() -> void:
 	assert_almost_eq(sum, 1.0, 0.0001)
 
 
-func test_wave_extra_chance_rolls_chute_stream() -> void:
-	Run.effects.add_mod(&"wave_extra_chance_pct", &"add", 0.5, &"node:test")
-	rec = Recorder.new(["wave_fell"])
-	var extras := 0
-	for i in 200:
-		for k in Run.chute.rings.size():
-			Run.chute.rings[k] = null
-		Run.chute.spawn_wave()
-	for p: Dictionary in rec.call(&"of", "wave_fell"):
-		extras += int(p["extra"])
-	assert_between(extras, 70, 130, "~50%")
-
-
 func test_free_build_first() -> void:
 	Run.effects.add_mod(&"free_build_first", &"add", 1, &"perk:test")
-	var def := DB.machine(&"sand_cage") as MachineDef
+	var def := DB.machine(&"salt_pump") as MachineDef
 	assert_eq(float(Run.machines.build_cost(def)["sand_s"]), 0.0)
 	var sand := Run.sand_ticks
-	Run.machines.build(&"sand_cage")
+	Run.machines.build(&"salt_pump")
 	assert_eq(Run.sand_ticks, sand, "pierwsza budowa bez piasku")
 	assert_gt(float(Run.machines.build_cost(def)["sand_s"]), 0.0, "druga – normalnie")
-
-
-func test_cycle_double_every_n_and_sand() -> void:
-	Run.effects.add_mod(&"cycle_double_every_n", &"set", 2, &"node:test")
-	Run.effects.add_mod(&"double_cycle_sand_s", &"add", 2, &"node:test")
-	var m: MachineSystem.MachineInst = Run.machines.instances[0]
-	m.cycles = 0
-	assert_false(Run.resolve.every_n_double(m))
-	m.cycles = 1
-	assert_true(Run.resolve.every_n_double(m), "cykl nr 2")
-
-
-func test_trial_death_souls() -> void:
-	Run.effects.add_mod(&"trial_death_souls_pct", &"add", 0.25, &"node:test")
-	Run.effects.add_mod(&"trial_fixed_chance", &"set", 0.0, &"card:test")
-	rec = Recorder.new(["trial_death_souls"])
-	var m: MachineSystem.MachineInst = Run.machines.instances[0]
-	var v := Run.victims.make_victim(&"medium", &"plain")
-	m.victims = [v]
-	var souls := Run.souls
-	var out: Array = Run.resolve.resolve(m)
-	assert_eq(str(out[0]["outcome"]), "died")
-	assert_eq(rec.call(&"count", "trial_death_souls"), 1)
-	assert_eq(Run.souls - souls, ResolveSystem.round_currency(v.souls * 0.25))
 
 
 func test_blood_to_sand() -> void:
@@ -180,34 +130,16 @@ func test_blood_to_sand() -> void:
 	assert_eq(Run.blood_sand_acc, 50)
 
 
-func test_helper_bonus_mult_positive_only() -> void:
-	var m: MachineSystem.MachineInst = Run.machines.instances[0]
-	var h := Run.helpers.add(&"confessor", HelperSystem.ORIGIN_HIRE)
-	Run.helpers.assign(h, m.id, false)
-	var pts := Run.resolve.helper_pts(m)
-	Run.effects.add_mod(&"helper_bonus_mult", &"mult", 1.5, &"perk:test")
-	assert_almost_eq(Run.resolve.helper_pts(m), pts * 1.5, 0.001)
-	Run.helpers.dismiss(h)
-	var k := Run.helpers.add(&"executioner", HelperSystem.ORIGIN_HIRE)
-	Run.helpers.assign(k, m.id, false)
-	assert_almost_eq(Run.resolve.helper_pts(m), -float(_b("helpers.trial_points")), 0.001, "kara Kata bez zmian")
-
-
 func test_salvage_scrap_and_currency() -> void:
 	Run.effects.add_mod(&"salvage_scrap", &"add", 2, &"perk:test")
 	Run.effects.add_mod(&"salvage_currency_pct", &"add", 1.0, &"perk:test")
-	var m := Run.machines.build(&"sand_cage", true)
+	var m := Run.machines.build(&"salt_pump", true)
 	m.paid = {"blood": 40, "souls": 0}
 	var scrap := Run.scrap
 	var blood := Run.blood
 	Run.machines.dismantle(m.id)
 	assert_eq(Run.scrap - scrap, 2)
 	assert_eq(Run.blood - blood, 40)
-
-
-func test_choir_slots_add_max_3() -> void:
-	Run.effects.add_mod(&"choir_slots_add", &"add", 5, &"perk:test")
-	assert_eq(Run.effects.stat(&"choir_slots_add"), 3.0)
 
 
 # --- Z14: pozycje Lady ------------------------------------------------------------------------------------------

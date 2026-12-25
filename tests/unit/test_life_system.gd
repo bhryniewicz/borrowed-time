@@ -1,6 +1,7 @@
-extends "res://tests/fixtures/legacy_test.gd"
+extends GutTest
 ## M3 §12: LifeSystem – wzor Blizn, Borrowed Minute, premie, Blizny znalezione, machines_known, stan miedzy zyciami.
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
 
 const PerkTree := preload("res://tests/fixtures/perk_tree.gd")
@@ -11,8 +12,8 @@ var rec: Recorder
 
 
 func before_each() -> void:
-	DB.balance.override("levels.waves.1.1", 0)  # poziom bez konca: bez Kajdan od fal i bez wygranej
-	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
+	Calm.apply()
+	LegacyBalance.apply()  # bez wzrostu cen Maszyn
 	EventBus.disable_log()
 	GameAPI.end_life(&"test")
 	GameAPI.max_ticks = 0
@@ -34,7 +35,7 @@ func after_each() -> void:
 func _idle_life(life_seed: int = 1, start_sand: float = -1.0, perks: Array = []) -> Dictionary:
 	var opts := {"seed": life_seed, "perks": perks}
 	if start_sand > 0.0:
-		opts["overrides"] = {"hourglass.start_sand": start_sand}
+		opts["overrides"] = {"phase.floor_time_s.min": start_sand, "phase.floor_time_s.max": start_sand}
 	GameAPI.start_life(opts)
 	while Run.is_alive:
 		GameAPI.advance(DB.balance.s_to_ticks(10.0))
@@ -74,7 +75,8 @@ func test_settle_floors_partial_minutes() -> void:
 
 
 func test_borrowed_minute_once() -> void:
-	GameAPI.start_life({"seed": 1, "perks": ["borrowed_minute"], "overrides": {"hourglass.start_sand": 60}})
+	GameAPI.start_life({"seed": 1, "perks": ["borrowed_minute"],
+		"overrides": {"phase.floor_time_s.min": 60, "phase.floor_time_s.max": 60}})
 	GameAPI.advance(DB.balance.s_to_ticks(60.0))
 	assert_true(Run.is_alive, "Borrowed Minute ratuje przy 0:00")
 	assert_almost_eq(Hourglass.sand_s(), 60.0, 0.06)
@@ -104,35 +106,17 @@ func test_no_rescue_without_perk() -> void:
 
 func test_first_bonuses() -> void:
 	GameAPI.start_life({"seed": 3})
-	Run.life.victims_processed = 4
 	Run.survivors.survivors_total = 1
 	Run.machines.built_count = 3
 	GameAPI.end_life(&"test")
 	var s := GameAPI.last_summary
 	var ids: Array = s["first_bonuses"].map(func(b: Dictionary) -> String: return b["id"])
-	assert_eq(ids, ["no_wrong_currency", "three_machines"], "Ocalony nie daje premii")
-	assert_eq(s["scars_bonus"], 4)
-	assert_eq(s["scar_rows"].size(), 3, "minuty + 2 premie")
+	assert_eq(ids, ["three_machines"], "Ocalony nie daje premii")
+	assert_eq(s["scars_bonus"], 2)
+	assert_eq(s["scar_rows"].size(), 2, "minuty + 1 premia")
 	GameAPI.start_life({"seed": 4})
-	Run.life.victims_processed = 4
-	Run.life.wrong_currency = 1
 	GameAPI.end_life(&"test")
-	assert_eq(GameAPI.last_summary["first_bonuses"], [], "zla waluta i za malo Maszyn – bez premii")
-
-
-func test_wrong_currency_counted_from_events() -> void:
-	GameAPI.start_life({"seed": 3})
-	EventBus.emit(&"victim_died", {"machine": 0, "reason": "wrong_currency"})
-	EventBus.emit(&"victim_spared", {"machine": 0, "reason": ""})
-	EventBus.emit(&"trial_resolved", {"survived": true})
-	EventBus.emit(&"trial_resolved", {"survived": false})
-	assert_eq(Run.life.victims_processed, 2)
-	assert_eq(Run.life.wrong_currency, 1)
-	assert_eq(Run.life.trials_won, 1)
-	assert_eq(Run.life.trials_total, 2)
-	GameAPI.end_life(&"test")
-	assert_eq(GameAPI.last_summary["trials_won"], 1)
-	assert_eq(Meta.totals["trials_won"], 1)
+	assert_eq(GameAPI.last_summary["first_bonuses"], [], "za malo Maszyn – bez premii")
 
 
 func test_scar_found_sources() -> void:
@@ -166,13 +150,13 @@ func test_scar_sources_alembic_m6() -> void:
 
 func test_machines_known_union() -> void:
 	GameAPI.start_life({"seed": 1})
-	assert_true(Meta.machines_known.has(&"key_chest"), "Maszyna startowa tez trafia do wiedzy")
+	assert_true(Meta.machines_known.has(&"horn_crusher"), "Maszyna startowa tez trafia do wiedzy")
 	Run.scrap = 50
-	Run.schematics.grant(&"sand_cage", &"debug")
-	GameAPI.decide({"id": "build_machine", "params": {"machine": "sand_cage"}})
+	Run.schematics.grant(&"salt_pump", &"debug")
+	GameAPI.decide({"id": "build_machine", "params": {"machine": "salt_pump"}})
 	GameAPI.end_life(&"test")
-	assert_true(Meta.machines_known.has(&"sand_cage"))
-	assert_eq(Meta.machines_known.count(&"sand_cage"), 1)
+	assert_true(Meta.machines_known.has(&"salt_pump"))
+	assert_eq(Meta.machines_known.count(&"salt_pump"), 1)
 
 
 func test_state_between_lives_actions() -> void:

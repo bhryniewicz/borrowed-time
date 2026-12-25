@@ -1,4 +1,4 @@
-extends "res://tests/fixtures/legacy_test.gd"
+extends GutTest
 # M12 §12 (D29): zapis zycia w toku – round-trip stanu (hash pol wszystkich systemow), kontynuacja = ciagly przebieg
 # (ten sam dziennik zdarzen dla seedu z save/load w srodku), czyszczenie po smierci, brak zapisu w pauzie decyzji,
 # migracja (wersja/nieaktualny zapis), menu glowne → CONTINUE, LIFE n po wczytaniu (Q-036).
@@ -54,6 +54,7 @@ func _play(bot: BotBase, seconds: float) -> void:
 		GameAPI.advance(DB.balance.s_to_ticks(1.0))
 		if Run.is_alive:
 			bot.years_step()
+			bot.phase_step()
 		if Run.is_alive:
 			bot.step()
 
@@ -151,6 +152,7 @@ func test_fx_do_not_change_logic() -> void:
 	var p1 := dir + "/fx_off.jsonl"
 	var p2 := dir + "/fx_on.jsonl"
 	Settings.screen_shake = false
+	DB.balance.override("ui.fx_triggers", {"enemy_killed": {"shake_px": 1, "hit_stop": true}})
 	_fresh()
 	EventBus.enable_log(p1)
 	GameAPI.start_life({"seed": 9})

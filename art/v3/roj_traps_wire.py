@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Pułapki z roju three.js (assets/sprites/v3/roj/) → gra: obrysy celu, SpriteFrames idle/work, rysunki schematów
+"""Pułapki z roju three.js (assets/sprites/v3/roj/trap_v3_<id>*.png: bez złota, prąd niebieski) → gra: obrysy celu, SpriteFrames idle/work, rysunki schematów
 tuszem i wpisy w data/assets.json. Po każdej zmianie taśm roju: ten skrypt, potem `godot --headless --import`.
-Bez taśm `anim_trap_<id>_{idle,work}.png` praca składa się z dwóch sprite'ów statycznych.
+Pułapka bez kompletu plików v3 albo z pikselem `gold` / `gold-dark` (tylko dla monet) jest pomijana i wypisywana.
 
 python3 art/v3/roj_traps_wire.py
 
@@ -32,8 +32,6 @@ TRAPS = {
     "seal_generator": ("seal", 5, 5), "cleansing_furnace": ("seal", 5, 3),
     "curse_splitter": ("seal", 5, 5), "sin_archive": ("seal", 5, 5),
 }
-# niebieski prąd: taśma pracy `_work_volt.png` (art/v3/three/roj_25_12/_volt/recolor.py)
-VOLT = {"fear_condenser", "sacred_light", "sigil_projector", "penance_clock"}
 # skąd wychodzi efekt (px klatki 240; TrapFx) – dysza, soczewka, iskra; bez wpisu: środek bryły
 MUZZLE = {"fear_condenser": (120, 120), "sacred_light": (156, 58), "salt_pump": (54, 188), "exorcism_bell": (120, 214)}
 TURNS = {"sacred_light"}  # rysunek patrzy w prawo; cel z lewej – MachineView odbija bryłę
@@ -53,20 +51,18 @@ FX = {
     "shield": ("fx_sigil_shield", (160, 160), 8, 7, (80, 80), 1, 0),
     "immune": ("fx_sigil_shield_immune", (160, 160), 8, 7, (80, 80), 1, 0),
 }
-REST_WORK = [5, 3]                      # praca bez taśmy: spoczynek, uderzenie (czas w klatkach WORK_FPS)
 # papier karty Maszyny – rodziny pułapek nie mają jeszcze własnych druków
 SHEETS = {"mech": "trial", "tesla": "trial", "ecto": "penance", "seal": "verdict"}
 
 
-def bone():
-    raw = (ROOT / "assets/palette/palette.json").read_text()
-    d = json.loads(raw)
+def token(name):
+    d = json.loads((ROOT / "assets/palette/palette.json").read_text())
 
     def find(o):
         if isinstance(o, dict):
-            if isinstance(o.get("bone"), str):
-                return o["bone"]
-            if o.get("name") == "bone":
+            if isinstance(o.get(name), str):
+                return o[name]
+            if o.get("name") == name:
                 return o.get("value") or o.get("hex")
             o = list(o.values())
         if isinstance(o, list):
@@ -79,6 +75,18 @@ def bone():
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 
+def bad(files):
+    """Powód odrzucenia plików v3 albo None."""
+    for f in files:
+        if not (ROOT / f).exists():
+            return f"brak {f}"
+        a = np.array(Image.open(ROOT / f).convert("RGBA"))
+        n = sum(int(((a[..., :3] == token(t)).all(-1) & (a[..., 3] > 0)).sum()) for t in ("gold", "gold-dark"))
+        if n:
+            return f"{n} px złota w {f}"
+    return None
+
+
 def outline(im):
     a = np.pad(np.array(im.convert("RGBA"))[..., 3] > 0, OUTLINE)
     big = a.copy()
@@ -87,7 +95,7 @@ def outline(im):
             if abs(dx) + abs(dy) <= OUTLINE:
                 big |= np.roll(a, (dy, dx), (0, 1))
     out = np.zeros((*big.shape, 4), np.uint8)
-    out[..., :3] = bone()
+    out[..., :3] = token("bone")
     out[..., 3] = big * 255
     return Image.fromarray(out, "RGBA")
 
@@ -138,23 +146,17 @@ def main():
         (ROOT / d).mkdir(parents=True, exist_ok=True)
     new = []
     for tid, (fam, idle_fps, hit) in TRAPS.items():
-        strips = {k: f"{ROJ}/anim_trap_{tid}_{k}.png" for k in ("idle", "work")}
-        if tid in VOLT:
-            strips["work"] = strips["work"].replace("_work.png", "_work_volt.png")
-        full = all((ROOT / f).exists() for f in strips.values())
-        still = f"{ROJ}/trap_{tid}.png"
-        if full:
-            count = {k: Image.open(ROOT / f).width // PX for k, f in strips.items()}
-            first = Image.open(ROOT / strips["idle"]).convert("RGBA").crop((0, 0, PX, PX))
-            if first.tobytes() != Image.open(ROOT / still).convert("RGBA").tobytes():  # Zegar Pokuty: inna tarcza
-                still = f"{OUT}/trap_{tid}.png"
-                first.save(ROOT / still, optimize=True)
-            anims = {"idle": ([(strips["idle"], i, 1) for i in range(count["idle"])], idle_fps, None),
-                     "work": ([(strips["work"], i, 1) for i in range(count["work"])], WORK_FPS, hit)}
-        else:
-            strips = {"idle": still, "work": f"{ROJ}/trap_{tid}_work.png"}
-            anims = {"idle": ([(still, None, 1)], idle_fps, None),
-                     "work": ([(still, None, REST_WORK[0]), (strips["work"], None, REST_WORK[1])], WORK_FPS, 1)}
+        strips = {k: f"{ROJ}/trap_v3_{tid}_{k}.png" for k in ("idle", "work")}
+        still = f"{ROJ}/trap_v3_{tid}.png"
+        why = bad([still, *strips.values()])
+        if why:
+            print("POMINIĘTA", tid, "–", why)
+            continue
+        count = {k: Image.open(ROOT / f).width // PX for k, f in strips.items()}
+        first = Image.open(ROOT / strips["idle"]).convert("RGBA").crop((0, 0, PX, PX))
+        assert first.tobytes() == Image.open(ROOT / still).convert("RGBA").tobytes(), tid
+        anims = {"idle": ([(strips["idle"], i, 1) for i in range(count["idle"])], idle_fps, None),
+                 "work": ([(strips["work"], i, 1) for i in range(count["work"])], WORK_FPS, hit)}
         sf = f"{ANIM}/trap_{tid}.tres"
         tres(ROOT / sf, anims)
         outline(Image.open(ROOT / still)).save(ROOT / f"{OUT}/trap_{tid}_outline.png", optimize=True)
@@ -168,13 +170,13 @@ def main():
         new += [
             {"id": f"machine_{tid}", "file": still, "size": [PX, PX], **base, **body, "spriteframes": sf,
              "animations": ["idle", "work"], "fps": WORK_FPS, "hit_frame": anims["work"][2], "status": "ok",
-             "source": f"{src}trap_{tid}", "note": note + ("" if full else "; praca z dwóch sprite'ów – taśmy w drodze"),
+             "source": f"{src}trap_v3_{tid}", "note": note,
              **({"muzzle": list(MUZZLE[tid])} if tid in MUZZLE else {}),
              **({"turns": True} if tid in TURNS else {})},
             {"id": f"machine_{tid}_outline", "file": f"{OUT}/trap_{tid}_outline.png", "size": [PX + 2 * OUTLINE] * 2,
              **base, **body, "status": "ok", "source": "art/v3/roj_traps_wire.py", "note": "obrys celu"},
             {"id": f"machine_hd_{tid}", "file": still, "size": [PX, PX], **base, "display_scale": 1.0, "status": "ok",
-             "source": f"{src}trap_{tid}", "note": note + "; duży kadr"},
+             "source": f"{src}trap_v3_{tid}", "note": note + "; duży kadr"},
             {"id": f"icon_machine_{tid}", "file": f"{ROJ}/icons_traps_{tid}.png", "size": [48, 48], **base,
              "display_scale": 1.0, "status": "ok", "source": f"{src}icons_traps", "note": note + "; miniatura"},
             {"id": f"schem_card_{tid}", "file": f"{ROJ}/cards_schematics_all_{tid}.png", "size": [200, 260], **base,
@@ -190,9 +192,8 @@ def main():
             if h is not None:
                 e["hit_frame"] = h
             new.append({**e, "gore": "full", "spriteframes": sf, "animations": [k], "filter": FILTER,
-                        "display_scale": round(UNIT, 6), "status": "ok" if full else "placeholder",
-                        "source": f"{src}anim_trap_{tid}" if full else f"{src}trap_{tid}",
-                        "note": f"taśma {k}" if full else f"{k} z dwóch sprite'ów statycznych, do podmiany na taśmę"})
+                        "display_scale": round(UNIT, 6), "status": "ok", "source": f"{src}trap_v3_{tid}",
+                        "note": f"taśma {k}"})
     for fid, (f, size, frames, fps, anchor, scale, still_at) in FX.items():
         im = Image.open(ROOT / f"{ROJ}/{f}.png")
         assert im.size == (size[0] * frames, size[1]), f

@@ -1,5 +1,5 @@
 {
-  "_howto": "Katalog typów efektów (D44: typy zatwierdza Mechanik). Nowy typ: wpis wg _schema ze status 'planned' i milestone; potem kod w EffectSystem + test GUT Mechanika -> status 'implemented'. Dane zawartości (perki, karty, Kajdany, węzły) mogą użyć typu 'planned' tylko ze statusem waiting_for_effect. Projektant zamawia typ przez docs/KOLEJKA.md. Kind 'crystal' (M4): efekt kryształu w Maszynie danej rodziny – wpisy w CrystalDef.effects {effect, value}, czyta MachineSystem/ResolveSystem (nie EffectSystem.apply_effect). Kind 'machine_rule' (M5): reguła szczególna Maszyny – MachineDef.special_rule (id bez prefiksu), liczby w balance.json → resolve.*, kod ResolveSystem; nie do użycia w perkach/kartach. Kind 'choir_special' (M7): efekt Szczególnego na miejscu Szczególnego w Chórze (data/choir_specials.json – lista efektów typów z katalogu; kod SurvivorSystem); nie do użycia w perkach/kartach.",
+  "_howto": "Katalog typów efektów (D44: typy zatwierdza Mechanik). Nowy typ: wpis wg _schema ze status 'planned' i milestone; potem kod w EffectSystem + test GUT Mechanika -> status 'implemented'. Dane zawartości (perki, karty, Kajdany, węzły) mogą użyć typu 'planned' tylko ze statusem waiting_for_effect. Projektant zamawia typ przez docs/KOLEJKA.md. Kind 'crystal' (M4): efekt kryształu w Maszynie danej rodziny – wpisy w CrystalDef.effects {effect, value}, czyta TrapSystem (nie EffectSystem.apply_effect). Kind 'choir_special' (M7): efekt Szczególnego na miejscu Szczególnego w Chórze (data/choir_specials.json – lista efektów typów z katalogu; kod SurvivorSystem); nie do użycia w perkach/kartach.",
   "_schema": {
     "id": "string",
     "kind": "stat_mod|instant|event_hook|flag|crystal|machine_rule|choir_special",
@@ -87,82 +87,6 @@
       "owner": "machine",
       "milestone": "M8",
       "note": "M8 · skrót timed_stat_mod {stat: machine_cycle_mult, op: mult}; value = mnożnik CZASU pracy (0.8 = Naoliwione Tryby +20% szybciej) · test_cards_effects.gd"
-    },
-    {
-      "id": "verdict_speed_timed",
-      "kind": "stat_mod",
-      "params": [
-        "value",
-        "duration_s",
-        "family?",
-        "chip?"
-      ],
-      "status": "implemented",
-      "owner": "machine",
-      "milestone": "M8",
-      "note": "M8 · skrót timed_stat_mod {stat: machine_cycle_mult_<family>, op: mult} (family domyślnie verdict); Ostrzałka ×0.75 przez 0:30 · test_cards_effects.gd"
-    },
-    {
-      "id": "next_n_loot_mult",
-      "kind": "event_hook",
-      "params": [
-        "n",
-        "value",
-        "currency?",
-        "family?",
-        "chip?"
-      ],
-      "status": "implemented",
-      "owner": "resolve",
-      "milestone": "M8",
-      "note": "M8 · Pełna Garść: następne n łupów ×value (stat card_loot_mult z where {currency?, family?}, charges n on loot – zużycie raz na ofiarę z łupem > 0 w pasującej walucie/rodzinie, ResolveSystem) · D107: filtr rodziny/waluty do wariantów · test_cards_effects.gd"
-    },
-    {
-      "id": "next_n_verdict_kills_blood_mult",
-      "kind": "event_hook",
-      "params": [
-        "n",
-        "value",
-        "chip?"
-      ],
-      "status": "implemented",
-      "owner": "resolve",
-      "milestone": "M8",
-      "note": "M8 · Rzeźnicki Hak: skrót next_n_loot_mult {currency: blood, family: verdict} · test_cards_effects.gd"
-    },
-    {
-      "id": "next_trial_points",
-      "kind": "event_hook",
-      "params": [
-        "value",
-        "n?",
-        "chip?"
-      ],
-      "status": "implemented",
-      "owner": "resolve",
-      "milestone": "M8",
-      "note": "M8 · Łut Szczęścia +20 pkt na następną Próbę, Zatwardziałość −20 na 3 Próby: stat_mod trial_survive_add z charges n (domyślnie 1) on trial – liczy się w trial_chance (ta sama liczba w UI, F9), zużycie po rzucie (role stałe Cewki nie zużywają) · test_cards_effects.gd"
-    },
-    {
-      "id": "streak_freeze_timed",
-      "kind": "instant",
-      "params": [
-        "duration_s",
-        "chip?"
-      ],
-      "status": "implemented",
-      "owner": "streak",
-      "milestone": "M8",
-      "note": "M8 · Gorąca Passa: StreakSystem.freeze_until_tick (Passa nie wygasa przez duration_s czasu życia) + żeton · test_cards_effects.gd"
-    },
-    {
-      "id": "streak_reset",
-      "kind": "instant",
-      "params": [],
-      "status": "implemented",
-      "owner": "streak",
-      "milestone": "M8",
-      "note": "M8 · Krzepnięcie: StreakSystem.reset() → streak_changed {reason: reset} · test_cards_effects.gd"
     },
     {
       "id": "machine_stall_timed",
@@ -416,182 +340,6 @@
       "note": "M9 · co every_s czasu życia (stoi w pauzie) wykonuje effect ze źródłem nadrzędnym (effect_triggered {event: periodic}); do końca życia / remove_source. Kajdany: Złodziej Lat = periodic {every_s 120, effect add_years −2} (kamień: years_drain – alias), Zardzewiałe Tryby = periodic {every_s 180, effect machine_stall_timed 30 s random_active stream shackles} (kamień: random_machine_stall – alias) · test_shackles.gd"
     },
     {
-      "id": "cycle_mult",
-      "kind": "crystal",
-      "params": [
-        "value"
-      ],
-      "status": "implemented",
-      "owner": "machine",
-      "milestone": "M4",
-      "note": "Kwarc w Wyroku: czas pracy × value (0.6 → 6 s = 3,6 s); Ametyst w każdej rodzinie (1.5) · test_crystals.gd"
-    },
-    {
-      "id": "sand_per_victim_s",
-      "kind": "crystal",
-      "params": [
-        "value"
-      ],
-      "status": "implemented",
-      "owner": "resolve",
-      "milestone": "M4",
-      "note": "Kwarc w Pokucie: +value s piasku za każdą ocaloną ofiarę (Hourglass.add_sand, źródło crystal:quartz; poza limitem zabójstw) · test_crystals.gd"
-    },
-    {
-      "id": "trial_points",
-      "kind": "crystal",
-      "params": [
-        "value"
-      ],
-      "status": "implemented",
-      "owner": "resolve",
-      "milestone": "M4",
-      "note": "Kwarc w Próbie: +value pkt szansy przeżycia (w trial_chance – ta sama liczba w UI, F9) · test_crystals.gd"
-    },
-    {
-      "id": "loot_bonus_pct",
-      "kind": "crystal",
-      "params": [
-        "value"
-      ],
-      "status": "implemented",
-      "owner": "resolve",
-      "milestone": "M4",
-      "note": "Granat w Wyroku/Pokucie: +value do sumy premii łupu (mechaniki/02 §2.3) – +50% Krwi / Dusz; Ametyst w każdej rodzinie (+100%) · test_crystals.gd"
-    },
-    {
-      "id": "cross_currency_pct",
-      "kind": "crystal",
-      "params": [
-        "value"
-      ],
-      "status": "implemented",
-      "owner": "resolve",
-      "milestone": "M4",
-      "note": "Granat w Próbie: śmierć daje też Dusze, przeżycie też Krew = value × wycena drugiej waluty (do 5); ofiara jednej waluty → 0 · test_crystals.gd"
-    },
-    {
-      "id": "loot_x3_chance",
-      "kind": "crystal",
-      "params": [
-        "value"
-      ],
-      "status": "implemented",
-      "owner": "resolve",
-      "milestone": "M4",
-      "note": "Onyks w Wyroku: z szansą value łup × crystals.onyx_verdict_x3_mult (strumień crystals) · test_crystals.gd"
-    },
-    {
-      "id": "loot_x3_mult",
-      "kind": "crystal",
-      "params": [
-        "value"
-      ],
-      "status": "implemented",
-      "owner": "resolve",
-      "milestone": "M4",
-      "note": "Onyks w Wyroku: mnożnik łupu przy trafieniu (3) · test_crystals.gd"
-    },
-    {
-      "id": "backfire_chance",
-      "kind": "crystal",
-      "params": [
-        "value"
-      ],
-      "status": "implemented",
-      "owner": "resolve",
-      "milestone": "M4",
-      "note": "Onyks w Wyroku: z szansą value odbicie −backfire_s piasku (sand_removed {source: crystal:onyx}; bez progu) · test_crystals.gd"
-    },
-    {
-      "id": "backfire_s",
-      "kind": "crystal",
-      "params": [
-        "value"
-      ],
-      "status": "implemented",
-      "owner": "resolve",
-      "milestone": "M4",
-      "note": "Onyks w Wyroku: sekundy odbicia (10) · test_crystals.gd"
-    },
-    {
-      "id": "repeat_cycle_chance",
-      "kind": "crystal",
-      "params": [
-        "value"
-      ],
-      "status": "implemented",
-      "owner": "machine",
-      "milestone": "M4",
-      "note": "Onyks w Pokucie: z szansą value ofiara zostaje na drugi cykl (raz; drugi łup bez nowej ofiary; placed_by crystal) · test_crystals.gd"
-    },
-    {
-      "id": "survive_rolls",
-      "kind": "crystal",
-      "params": [
-        "value"
-      ],
-      "status": "implemented",
-      "owner": "resolve",
-      "milestone": "M4",
-      "note": "Onyks w Próbie: value rzutów, liczy się lepszy (przeżycie): p = 1 − (1 − p)^value, ucięte do trial_survive_cap; jeden rzut z p efektywnym (F9) · test_crystals.gd"
-    },
-    {
-      "id": "souls_per_kill",
-      "kind": "crystal",
-      "params": [
-        "value"
-      ],
-      "status": "implemented",
-      "owner": "resolve",
-      "milestone": "M4",
-      "note": "Opal w Wyroku: każde zabójstwo daje też value Dusz (source crystal:opal) · test_crystals.gd"
-    },
-    {
-      "id": "special_rule:wheel_streak",
-      "kind": "machine_rule",
-      "params": [
-        "machine"
-      ],
-      "status": "implemented",
-      "owner": "resolve",
-      "milestone": "M5",
-      "note": "Wielki Kołowrót: w grupie Serii każde kolejne zabójstwo + resolve.wheel_series_step do sumy premii łupu (2. +20%, 3. +40%). victim_died.series_bonus_pct · test_special_rules.gd, test_series.gd · ROBOCZE"
-    },
-    {
-      "id": "special_rule:cage_slow",
-      "kind": "machine_rule",
-      "params": [
-        "machine"
-      ],
-      "status": "implemented",
-      "owner": "resolve",
-      "milestone": "M5",
-      "note": "Klatka Wstydu: po cyklu stat_mod sand_rate_mult mult resolve.cage_slow_mult przez resolve.cage_slow_s (źródło machine:cage_of_shame – to samo źródło odświeża; żeton slow_sand, CHIP_SLOW_SAND) · test_special_rules.gd, test_series.gd · ROBOCZE"
-    },
-    {
-      "id": "special_rule:coil_fixed",
-      "kind": "machine_rule",
-      "params": [
-        "machine"
-      ],
-      "status": "implemented",
-      "owner": "resolve",
-      "milestone": "M5",
-      "note": "Cewka Losu: role wg kolejności wejścia – 3 ofiary: ginie / żyje / rzut; 2: ginie / rzut (ROBOCZE); 1: rzut. trial_resolved.role, preview.role i p_survive wg roli (F9) · test_special_rules.gd, test_series.gd · ROBOCZE"
-    },
-    {
-      "id": "special_rule:jar_backfire",
-      "kind": "machine_rule",
-      "params": [
-        "machine"
-      ],
-      "status": "implemented",
-      "owner": "resolve",
-      "milestone": "M5",
-      "note": "Słój Krwi: jeden rzut randf(trials): < p przeżycie, < p + b odbicie (b = min(resolve.jar_backfire_pct/100, 1 − p)), reszta śmierć. Odbicie = śmierć z Krwią + −resolve.jar_backfire_s piasku z progiem curse_floor_s (jak Onyks, D83) → machine_backfired · test_special_rules.gd, test_series.gd · ROBOCZE"
-    },
-    {
       "id": "dismantle_weakest",
       "kind": "instant",
       "params": [
@@ -601,17 +349,6 @@
       "owner": "machine",
       "milestone": "M8",
       "note": "Rozbiórka (D8e): najsłabsza Maszyna tier ≥ min_tier (2) – najniższy tier, potem najtańsza (Krew+Dusze), remis → najstarsza; zero zwrotu, kryształ przepada, schemat zostaje, pomocnik bez Maszyny; w cyklu (active/occupied) – rozbiórka po końcu cyklu (łup wpada, ROBOCZE) → machine_dismantled {cause: curse}; brak → false · test_cards_effects.gd"
-    },
-    {
-      "id": "cycle_double",
-      "kind": "stat_mod",
-      "params": [
-        "value"
-      ],
-      "status": "implemented",
-      "owner": "resolve",
-      "milestone": "M10",
-      "note": "M10 · DOUBLE: +value do statu double_cycle_chance_pct (0–0.15, ułamek). ResolveSystem po łupie każdej ofiary (łup > 0): Rng.roll(upgrade, szansa) → łup ofiary ×2 (dopłata Run.earn źródłem double) → cycle_doubled {machine, def, victim, family, blood, souls, chance}; UI „×2!”. Test: tests/stats/test_cycle_double.gd (10 000 rzutów)"
     },
     {
       "id": "add_floor_slot",
@@ -742,7 +479,16 @@
       "status": "implemented",
       "owner": "reels",
       "milestone": "25.12.2026",
-      "note": "Deszcz monet (ReelCoinRain): przez spins zwykłych kręceń automatu najwyżej cells losowych pól zamienia się w symbol, przed liczeniem linii. Nie rusza Pieczęci, kontrolera i symboli z keep. Test: test_coin_rain.gd"
+      "note": "Nieużywany w trybie reels.rain_mode bounty. Deszcz monet (ReelCoinRain): przez spins zwykłych kręceń automatu najwyżej cells losowych pól zamienia się w symbol, przed liczeniem linii. Nie rusza Pieczęci, kontrolera i symboli z keep. Test: test_coin_rain.gd"
+    },
+    {
+      "id": "kill_bounty",
+      "kind": "instant",
+      "params": ["currency", "base", "value", "per_count"],
+      "status": "implemented",
+      "owner": "battle",
+      "milestone": "25.12.2026",
+      "note": "Deszcz monet w trybie bounty (KillBounty): do końca fali każdy zabity stwór płaci base × mnożnik (value + per_count za każdy kolejny poziom siły rzucenia). Ponowne rzucenie zostawia wyższy mnożnik. Test: test_kill_bounty.gd"
     }
   ]
 }

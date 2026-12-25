@@ -28,8 +28,8 @@ func _altar() -> Control:
 	return _panel.find_child("BattleAltar", true, false) as Control
 
 
-func test_nothing_without_the_flag() -> void:
-	GameAPI.start_life({"seed": 3, "overrides": {"phase.enabled": false}})
+func test_nothing_before_the_fight() -> void:
+	GameAPI.start_life({"seed": 3})
 	await wait_seconds(POLL)
 	assert_false(_skin.shown())
 	assert_null(_altar(), "węzły powstają dopiero przy pierwszej walce")

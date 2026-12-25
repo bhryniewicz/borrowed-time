@@ -46,7 +46,7 @@ static func defs() -> Array[PerkDef]:
 		{"type": "event_hook", "event": "victim_died", "effect": {"type": "add_souls", "value": 5}},
 		{"type": "event_hook", "event": "victim_spared", "effect": {"type": "add_blood", "value": 5}},
 		stat("wave_interval_mult", "mult", 0.8), stat("sand_rate_mult", "mult", 1.1)]))
-	out.append(make(&"flock_fx", [stat("survivor_chance_mult", "mult", 1.5), stat("rings_start", "add", -1)]))
+	out.append(make(&"flock_fx", [stat("rings_start", "add", -1)]))
 	out.append(make(&"one_stays", [{"type": "flag_set", "flag": "helper_carryover", "value": true}],
 		&"waiting_for_effect"))
 	return out

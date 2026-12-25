@@ -1,6 +1,6 @@
 # MachineHealthView – życie Maszyny w pętli piętra (25.12.2026; dziecko MachineView, dane `hp`, `hp_max`, `broken`
-# ze snapshotu): pasek pod bryłą (tylko gdy ubyło życia albo trwa walka), drgnięcie i iskry po `machine_hit`,
-# zepsuta – szara, przekrzywiona, dymi i ma znak klucza; w fazach naprawy nad uszkodzoną Maszyną kamienny przycisk:
+# ze snapshotu): pasek NAD bryłą i tylko, gdy ubyło życia (autor 25.12.2026), drgnięcie i iskry po `machine_hit`,
+# zepsuta – szara, przekrzywiona, dymi i ma znak klucza; w fazach naprawy nad paskiem kamienny przycisk:
 # klucz i cena w Złomie (akcja `repair_machine`, przekazuje ją FloorView). „Ogranicz ruch”: bez drgań, iskier i dymu
 # w ruchu. Nic nie liczy.
 class_name MachineHealthView
@@ -8,7 +8,8 @@ extends Control
 
 const U := 3.0
 const SHADER := preload("res://shaders/machine_state.gdshader")
-const BAR := Rect2(-3, 101, 102, 15)  # pod bryłą, w układzie MachineView
+const BAR := Vector2(102, 15)
+const BAR_UP := 4.0  # od góry bryły (rząd wyżej stoi 64 px nad nią: pasek i przycisk naprawy się mieszczą)
 const LOW := 0.35  # od tylu życia pasek jest czerwony
 const LAG_MAX := 0.15  # najdłuższa smuga (część paska)
 const LAG_SPEED := 0.4  # część paska na sekundę
@@ -27,7 +28,7 @@ const PUFFS := 6
 const PUFF_RISE := 66.0
 const BADGE := Vector2(36, 36)
 const BUTTON_H := 36.0
-const GAP := 8.0
+const GAP := 3.0  # przycisk naprawy nad paskiem
 const ICON := 24.0
 const WRENCH := &"icon_repair"
 const SCRAP := &"icon_scrap_s"
@@ -44,7 +45,7 @@ var _hit_t := INF
 var _hits := 0
 var _fix_t := INF
 var _t := 0.0
-var _fighting := false
+var _bar := Rect2(Vector2.ZERO, BAR)  # w układzie MachineView
 var _id := -1
 var _button := Control.new()
 var _action: Dictionary = {}
@@ -76,7 +77,7 @@ func _ready() -> void:
 			_fix_t = 0.0)
 
 
-## `art` – bryła Maszyny (szarość, drgnięcie), `top` – góra bryły w układzie MachineView.
+## `art` – bryła Maszyny (szarość, drgnięcie), `top` – góra bryły (spoczynek) w układzie MachineView.
 func sync(m: Dictionary, art: TextureRect, top: float) -> void:
 	_art = art
 	_id = int(m.get("id", -1))
@@ -88,13 +89,18 @@ func sync(m: Dictionary, art: TextureRect, top: float) -> void:
 		_lag = minf(maxf(_lag, float(hp) / hp_max), float(now) / hp_max + LAG_MAX)
 	hp = now
 	broken = bool(m.get("broken", false))
-	_fighting = PhaseSystem.on() and Run.phase.is_fighting()
 	visible = hp_max > 0
-	_button.position = Vector2(roundf((MachineView.SIZE.x - _button.size.x) * 0.5), top - GAP - BUTTON_H)
+	_bar.position = Vector2((MachineView.SIZE.x - BAR.x) * 0.5, top - BAR_UP - BAR.y).round()
+	_button.position = Vector2(roundf((MachineView.SIZE.x - _button.size.x) * 0.5), _bar.position.y - GAP - BUTTON_H)
 
 
 func bar_visible() -> bool:
-	return hp_max > 0 and (hp < hp_max or _fighting)
+	return hp_max > 0 and hp < hp_max
+
+
+## Miejsce paska w układzie MachineView.
+func bar_rect() -> Rect2:
+	return _bar
 
 
 func button() -> Control:
@@ -200,11 +206,11 @@ func _draw() -> void:
 
 
 func _draw_bar() -> void:
-	draw_rect(Rect2(BAR.position + Vector2(U, U), BAR.size), Color(Pal.INK, 0.6))
-	draw_rect(BAR, Pal.VOID)
-	draw_rect(BAR.grow_individual(-U, 0, -U, 0), Pal.BLOOD if broken else Pal.FLESH_DARK)
-	draw_rect(BAR.grow_individual(0, -U, 0, -U), Pal.BLOOD if broken else Pal.FLESH_DARK)
-	var box := BAR.grow(-U)
+	draw_rect(Rect2(_bar.position + Vector2(U, U), BAR), Color(Pal.INK, 0.6))
+	draw_rect(_bar, Pal.VOID)
+	draw_rect(_bar.grow_individual(-U, 0, -U, 0), Pal.BLOOD if broken else Pal.FLESH_DARK)
+	draw_rect(_bar.grow_individual(0, -U, 0, -U), Pal.BLOOD if broken else Pal.FLESH_DARK)
+	var box := _bar.grow(-U)
 	draw_rect(box, Pal.VOID_DEEP)
 	var k := float(hp) / hp_max
 	if _lag > k:
@@ -213,12 +219,14 @@ func _draw_bar() -> void:
 		return
 	var low := k <= LOW
 	var w := maxf(U, _w(k))
+	if hp < hp_max:  # choć jedna kratka ubytku, inaczej pasek wygląda na pełny
+		w = minf(w, box.size.x - U)
 	draw_rect(Rect2(box.position, Vector2(w, box.size.y)), Pal.BLOOD if low else Pal.BONE_SHADE)
 	draw_rect(Rect2(box.position, Vector2(w, U)), Pal.ALARM if low else Pal.BONE)
 
 
 func _w(k: float) -> float:
-	return snappedf((BAR.size.x - U * 2.0) * clampf(k, 0.0, 1.0), U)
+	return snappedf((BAR.x - U * 2.0) * clampf(k, 0.0, 1.0), U)
 
 
 ## Iskry spod uderzenia: krótkie kreski na boki i w górę, w kratce 3 px.

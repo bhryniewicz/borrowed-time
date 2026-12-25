@@ -38,14 +38,14 @@ func test_only_listed_sources_add_time() -> void:
 
 func test_kills_give_no_time() -> void:
 	Flow.start()
-	assert_eq(Hourglass.kill_bonus(), 0.0)
+	assert_eq(Hourglass.add_kill_sand(S, Hourglass.SOURCE_KILL), 0.0)
 	assert_eq(Hourglass.kill_sand_preview(S), 0.0, "podglad = wykonanie")
 	assert_eq(rec.call(&"count", "sand_added"), 0)
 
 
 func test_list_comes_from_data() -> void:
 	Flow.start({"phase.time_sources": ["kill"]})
-	assert_gt(Hourglass.kill_bonus(), 0.0)
+	assert_gt(Hourglass.add_kill_sand(S, Hourglass.SOURCE_KILL), 0.0)
 	assert_false(_adds(ReelSystem.SOURCE_WIN))
 
 
@@ -82,13 +82,3 @@ func test_reels_time_is_scaled() -> void:
 	grid.fill("hourglass")
 	var base: float = float(ReelSystem.symbol_def("hourglass")["amount"])
 	assert_almost_eq(float(ReelSystem.wins_for(grid)[0]["amount"]), base * 0.1, 0.001)
-	Flow.stop()
-	GameAPI.start_life({"seed": 1})
-	assert_eq(float(ReelSystem.wins_for(grid)[0]["amount"]), base, "flaga wylaczona")
-
-
-func test_flag_off_keeps_every_source() -> void:
-	GameAPI.start_life({"seed": 1})
-	for s in CUT:
-		assert_true(_adds(s), String(s))
-	assert_true(Run.counter.pool().has(&"hour_vial"))

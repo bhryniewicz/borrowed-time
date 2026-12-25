@@ -12,8 +12,8 @@
 # Stawka (battle_reels.stakes, tylko collect i platnosc waluta; akcja battle_set_stake {level}, darmowa): cost_mult ×
 # koszt, gain_mult × symbole wpadajace do komor (ulamki zostaja w komorze), overload = komora, ktora w tym kreceniu
 # przekroczy prog, rzuca o battle_reels.overload_count razy mocniej.
-# Deszcz monet (blood_rain, reel_convert): dziala na zwykly automat po walce – ReelCoinRain; n razy mocniej = n razy
-# wiecej krecen.
+# Deszcz monet (blood_rain) wg reels.rain_mode: bounty = premia za zabite stwory do konca fali (KillBounty; n razy
+# mocniej = wyzszy mnoznik), convert = zamiana pol zwyklego automatu po walce (ReelCoinRain; n razy wiecej krecen).
 # Ladunki (charges, both): komplet przy wejsciu w tryb battle, potem +1 co charge_every_s (stoi w pauzie).
 # W trybie battle pull_lever i moc klasy sa wylaczone (battle_mode). Zdarzenia: battle_reels_spun, spell_cast.
 class_name BattleReelSystem
@@ -60,6 +60,8 @@ var last_gained: Dictionary = {}
 ## Krecenia w tym zyciu.
 var spins: int = 0
 var in_battle: bool = false
+## Premia za zabite stwory (efekt kill_bounty; snapshot battle_reels.bounty).
+var bounty: KillBounty = KillBounty.new()
 
 
 func runs_in_pause() -> bool:
@@ -83,7 +85,7 @@ func tick(_ticks: int = 1) -> void:
 # --- odczyt ----------------------------------------------------------------------------------------------------
 
 static func enabled() -> bool:
-	return PhaseSystem.on() and bool(_cfg("enabled", false))
+	return Run.phase != null and bool(_cfg("enabled", false))
 
 
 ## Automat bitewny zastepuje teraz zwykly.
@@ -229,6 +231,7 @@ func to_json() -> Dictionary:
 		"meters": meters_json(), "grid": grid.duplicate(), "charges": charges, "charges_max": charges_max(),
 		"next_charge_s": DB.balance.ticks_to_s(charge_left_ticks), "symbols": symbol_ids(), "spins": spins,
 		"last": _last_json(), "active": running, "spell_pause_s": _pauses_json(),
+		"bounty": bounty.to_json(),
 	}
 
 
@@ -244,6 +247,7 @@ func sync() -> void:
 	charges = charges_max() if in_battle else 0
 	if not in_battle:
 		Run.effects.remove_all(SOURCE_PREFIX)
+		bounty.stop()
 		if str(_cfg("meters_persist", PERSIST_FLOOR)) == PERSIST_BATTLE:
 			meters = {}
 	EventBus.emit(&"reel_mode_changed", {"mode": String(reel_mode()),
@@ -320,9 +324,13 @@ func _collect() -> Array:
 func _cast(id: String, count: int, overload: bool = false) -> void:
 	var effect := EffectSystem.resolve_numbers(spell_effect(id))
 	var applied := false
-	var rains := StringName(str(effect["type"])) == ReelCoinRain.EFFECT
+	var type := StringName(str(effect["type"]))
+	var rains := type == ReelCoinRain.EFFECT
 	if rains:
 		effect["spins"] = int(effect["spins"]) * count
+		applied = Run.effects.apply_effect(effect, _source(id))
+	elif type == KillBounty.EFFECT:
+		effect["count"] = count
 		applied = Run.effects.apply_effect(effect, _source(id))
 	elif effect.has("duration_s"):
 		effect["duration_s"] = maxf(float(effect["duration_s"]) * count, spell_left_s(id))
@@ -334,6 +342,7 @@ func _cast(id: String, count: int, overload: bool = false) -> void:
 			applied = Run.effects.apply_effect(effect, _source(id)) or applied
 	EventBus.emit(&"spell_cast", {"id": id, "count": count, "overload": overload, "applied": applied,
 		"duration_s": spell_left_s(id), "spins": Run.reels.rain.spins_left if rains else 0,
+		"mult": bounty.mult if type == KillBounty.EFFECT else 0.0,
 		"source": FROM_METER if collects() else FROM_LINE, "depth": Run.phase.depth, "wave": Run.phase.wave_idx + 1})
 
 
@@ -442,6 +451,9 @@ static func validate() -> Array[String]:
 			if type == ReelCoinRain.EFFECT:
 				for msg in ReelCoinRain.validate(effect):
 					out.append("balance.json battle_reels.spells.%s: %s" % [id, msg])
-	if not [ReelCoinRain.MODE_CONVERT, ReelCoinRain.MODE_LEGACY].has(ReelCoinRain.mode()):
-		out.append("balance.json reels.rain_mode: dozwolone convert, legacy")
+			elif type == KillBounty.EFFECT:
+				for msg in KillBounty.validate(effect):
+					out.append("balance.json battle_reels.spells.%s: %s" % [id, msg])
+	if not ReelCoinRain.MODES.has(ReelCoinRain.mode()):
+		out.append("balance.json reels.rain_mode: dozwolone %s" % ", ".join(ReelCoinRain.MODES))
 	return out

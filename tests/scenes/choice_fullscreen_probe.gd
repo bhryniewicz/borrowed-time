@@ -42,7 +42,7 @@ func _setup() -> void:
 	GameAPI.start_life({"seed": 5, "overrides": {}})
 	Run.souls = 400
 	Run.blood = 900
-	for def: StringName in [&"iron_maiden", &"key_chest"]:
+	for def: StringName in [&"salt_pump", &"fear_condenser"]:
 		GameAPI.decide({"id": "build_machine", "params": {"machine": String(def)}})
 	for l: Node in get_tree().root.find_children("*", "Label", true, false):
 		if l.get_script() != null and str((l.get_script() as Script).resource_path).ends_with("debug_overlay.gd"):

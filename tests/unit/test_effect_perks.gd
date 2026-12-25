@@ -1,6 +1,7 @@
-extends "res://tests/fixtures/legacy_test.gd"
+extends GutTest
 ## M3 §12 (test_effect_system – rozszerzenie): perki na starcie zycia, minusy perkow, hooki, flagi, typy M3.
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
 
 const PerkTree := preload("res://tests/fixtures/perk_tree.gd")
@@ -11,7 +12,8 @@ var rec: Recorder
 
 
 func before_each() -> void:
-	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
+	Calm.apply()
+	LegacyBalance.apply()  # bez wzrostu cen Maszyn
 	EventBus.disable_log()
 	GameAPI.end_life(&"test")
 	GameAPI.max_ticks = 0
@@ -37,14 +39,13 @@ func _start(perks: Array, circle: int = 1) -> void:
 func test_apply_perks_on_start() -> void:
 	_start(["sand_reserve"])
 	assert_almost_eq(Run.effects.stat(&"start_sand"), 630.0, 0.0001)
-	assert_almost_eq(Hourglass.sand_s(), 630.0, 0.0001, "Sand Reserve daje 10:30 (D238)")
 	assert_eq(rec.of("life_started")[0]["perks"], ["sand_reserve"])
 	assert_eq(rec.of("effect_added")[0]["source"], "perk:sand_reserve")
 
 
 func test_sand_reserve_and_deep_reserve_stack() -> void:
 	_start(["sand_reserve", "deep_reserve"])
-	assert_almost_eq(Hourglass.sand_s(), 690.0, 0.0001, "600 + 30 + 60 = 11:30 (D238)")
+	assert_almost_eq(Run.effects.stat(&"start_sand"), 690.0, 0.0001, "600 + 30 + 60")
 
 
 func test_fifth_slot_and_longer_queue() -> void:
@@ -55,7 +56,7 @@ func test_fifth_slot_and_longer_queue() -> void:
 
 func test_perk_downside_applied() -> void:
 	_start(["hours_fx"])
-	assert_almost_eq(Hourglass.sand_s(), 540.0, 0.0001, "minus perka: −1:00 na start")
+	assert_almost_eq(Run.effects.stat(&"start_sand"), 540.0, 0.0001, "minus perka: −1:00")
 	assert_almost_eq(Run.effects.stat(&"machine_cycle_mult"), 0.85, 0.0001)
 	var sources: Array = rec.of("effect_added").map(func(p: Dictionary) -> String: return p["source"])
 	assert_true(sources.has("perk:hours_fx"))
@@ -64,7 +65,7 @@ func test_perk_downside_applied() -> void:
 ## Kazdy perk zycia dziala na kazdym Kregu.
 func test_perks_all_active_in_circle_5() -> void:
 	_start(["hours_fx", "flesh_fx"], 5)
-	assert_almost_eq(Hourglass.sand_s(), 540.0, 0.0001, "minus hours_fx")
+	assert_almost_eq(Run.effects.stat(&"start_sand"), 540.0, 0.0001, "minus hours_fx")
 	assert_almost_eq(Run.effects.stat(&"sand_rate_mult"), 1.1, 0.0001, "minus flesh_fx")
 
 
@@ -72,10 +73,10 @@ func test_event_hook_machine_built_adds_sand() -> void:
 	_start(["clockwork_heart"])
 	Run.scrap = 99
 	var s := Hourglass.sand_ticks
-	Run.schematics.grant(&"sand_cage", &"debug")
-	var def := DB.machine(&"sand_cage") as MachineDef
+	Run.schematics.grant(&"salt_pump", &"debug")
+	var def := DB.machine(&"salt_pump") as MachineDef
 	var cost := DB.balance.s_to_ticks(def.cost_sand_s)
-	assert_true(GameAPI.decide({"id": "build_machine", "params": {"machine": "sand_cage"}})["ok"])
+	assert_true(GameAPI.decide({"id": "build_machine", "params": {"machine": "salt_pump"}})["ok"])
 	assert_eq(Hourglass.sand_ticks, s - cost + DB.balance.s_to_ticks(10.0), "Clockwork Heart +0:10 przy budowie")
 	var added := rec.of("sand_added")
 	assert_eq(added[-1]["source"], "perk:clockwork_heart")
@@ -158,7 +159,7 @@ func test_unknown_effect_warns_not_crashes() -> void:
 
 func test_unknown_perk_id_skipped() -> void:
 	_start(["no_such_perk", "sand_reserve"])
-	assert_almost_eq(Hourglass.sand_s(), 630.0, 0.0001)
+	assert_almost_eq(Run.effects.stat(&"start_sand"), 630.0, 0.0001)
 	assert_eq(rec.of("life_started")[0]["perks"], ["sand_reserve"])
 
 
@@ -195,14 +196,13 @@ func test_fixture_tres_valid() -> void:
 
 func test_validate_perks_catches_errors() -> void:
 	var bad := PerkTree.make(&"bad", [PerkTree.stat("no_such_stat", "add", 1),
-		{"type": "flag_set", "flag": "start_sand"}, PerkTree.stat("trial_survive_cap", "add", 0.1),
+		{"type": "flag_set", "flag": "start_sand"},
 		{"type": "event_hook", "event": "no_event", "effect": {"type": "add_sand_instant", "value": 1}}])
 	DB.defs[&"perks"][&"bad"] = bad
 	var errs := DB._validate_perks()
 	var text := "\n".join(errs)
 	assert_string_contains(text, "nieznany stat 'no_such_stat'")
 	assert_string_contains(text, "flag_set: 'start_sand'")
-	assert_string_contains(text, "twardy limit")
 	assert_string_contains(text, "zdarzenie 'no_event'")
 	var waiting := PerkTree.make(&"bad2", [{"type": "delayed", "delay_s": 1, "effect": {}}])
 	DB.defs[&"perks"][&"bad2"] = waiting
@@ -275,13 +275,10 @@ func test_turned_glass_counts_to_kill_cap() -> void:
 		{"type": "stat_mod", "stat": "wave_interval_mult", "op": "mult", "value": 0.85}])
 	_start(["turned_glass_fx", "open_door_fx", "flesh_fx"])
 	var cap := Run.effects.stat(&"kill_bonus_cap_s_per_min")
-	var kill_s := Run.effects.stat(&"kill_bonus_s")
 	var killed := func(i: int) -> void:
-		var bonus := Hourglass.kill_bonus()
-		EventBus.emit(&"victim_died", {"machine": i % 3, "victim": i, "trial": true, "reason": "",
-			"kill_bonus_s": bonus})
+		EventBus.emit(&"victim_died", {"machine": i % 3, "victim": i, "trial": true, "reason": ""})
 	killed.call(0)
-	assert_almost_eq(_kill_sand_s(), kill_s + 5.0, 0.0001, "pierwsze zabojstwo: bazowy + Turned Glass")
+	assert_almost_eq(_kill_sand_s(), 5.0, 0.0001, "pierwsze zabojstwo: Turned Glass")
 	for i in range(1, 40):
 		killed.call(i)
 		GameAPI.advance(10)

@@ -1,10 +1,8 @@
-# Niepokoj Demona i Kajdany (M9). Od 22.12.2026 (decyzja autora) Lat, Sceny Demona, Ostatnich Kajdan, Pieczeci, Zerwania
-# i Ostatniej Szansy nie ma – zostaly Kajdany od numeru fali. Nazwa klasy, Run.years_sys i snapshot run.years_state
-# zostaja (kontrakt UI).
-# ChuteSystem po kazdej fali wola on_wave(): osiagniety prog LevelSystem.shackle_waves(Krag, poziom) = etap Niepokoju
-# (raz na zycie) -> stage_counts[etap] wyborow Kajdan (data/circles.json). Oferta 1 z shackle_choices w pauzie shackles;
-# GameAPI.available_actions = tylko pick_shackle.
-# Drugi wyzwalacz oferty: symbol kontrolera na automacie (ControllerVisit w polu visit; wpis pending z source, stage 0).
+# Oferta Rozporzadzen i dawnych Kajdan. Nazwa klasy, Run.years_sys i snapshot run.years_state zostaja (kontrakt UI).
+# Jedyny wyzwalacz oferty: symbol kontrolera na automacie (ControllerVisit w polu visit; wpis pending z source).
+# Wybor 1 z kart w pauzie shackles; GameAPI.available_actions = tylko pick_shackle. Etapy Niepokoju od numeru fali
+# usuniete 26.12.2026 (stage zawsze 0).
+# Kajdany (data/shackles) sa w puli tylko przy years.shackles_offered (dzis false: karami sa Rozporzadzenia).
 # Rozporzadzenia (25.12.2026, DecreeDef): kary na tym, co gracz ma – pozycje oferty kontrolera obok dawnych Kajdan; ich
 # konkrety trzyma offer.decrees, wykonuje DecreeOffer. Blokada perka (blocks) trwa do nastepnego pietra.
 # Tagi oferty: balance.json → years.style_* / general_tags. Kajdany z Godziny na kredyt: wear_random().
@@ -101,35 +99,7 @@ func stage_counts() -> Array:
 	return v if v is Array else []
 
 
-## Progi etapow w falach – LevelSystem.shackle_waves; [] przy poziomie bez konca.
-func stage_waves() -> Array[int]:
-	return LevelSystem.shackle_waves(Run.circle, Run.level)
-
-
-## ChuteSystem po kazdej fali: osiagniete progi -> unrest_stage + wybory Kajdan w kolejce.
-func on_wave() -> void:
-	if not Run.is_alive:
-		return
-	var counts := stage_counts()
-	var marks := stage_waves()
-	var wave := Run.chute.waves if Run.chute != null else 0
-	for i in mini(counts.size(), marks.size()):
-		if stages_done[i] or wave < marks[i]:
-			continue
-		stages_done[i] = true
-		unrest_stage = i + 1
-		var count := int(counts[i])
-		EventBus.emit(&"unrest_stage", {
-			"stage": unrest_stage, "label": String(_label_of(unrest_stage)), "label_key": label_key(unrest_stage),
-			"stages": counts.size(), "shackles": count, "wave": wave,
-			"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks),
-		})
-		for n in count:
-			pending.append({"stage": unrest_stage, "n": n + 1, "of": count})
-	_maybe_open()
-
-
-## Wybor rozporzadzenia od kontrolera (ControllerVisit): poza etapami Niepokoju (stage 0).
+## Wybor rozporzadzenia od kontrolera (ControllerVisit).
 func open_visit_offer(controllers: int = 1) -> void:
 	pending.append({"stage": 0, "n": 1, "of": 1, "source": ControllerVisit.SOURCE, "controllers": controllers})
 	_maybe_open()
@@ -194,8 +164,8 @@ func styles() -> Array[StringName]:
 ## Pula Kajdan do zalozenia: bez dawnych Ostatnich (is_final), noszonych i z martwym efektem.
 func wearable() -> Array[ShackleDef]:
 	var pool: Array[ShackleDef] = []
-	if PhaseSystem.on():
-		return pool  # petla pietra: Kajdany wylaczone
+	if not bool(DB.balance.get_value("years.shackles_offered", false)):
+		return pool
 	for d in all_shackles():
 		if not d.is_final and not shackles.has(d.id) and not EffectSystem.any_dead(d.effects):
 			pool.append(d)
@@ -207,7 +177,7 @@ func has_visit_offer() -> bool:
 	return not wearable().is_empty() or not DecreeOffer.roll(1, []).is_empty()
 
 
-## Zaklada od razu losowe Kajdany z puli (strumien shackles) poza etapami Niepokoju – warunek Godziny na kredyt ->
+## Zaklada od razu losowe Kajdany z puli (strumien shackles) – warunek Godziny na kredyt ->
 ## shackle_picked {stage: 0, source}. &"" = pula pusta.
 func wear_random(source: StringName) -> StringName:
 	var pool := wearable()
@@ -365,10 +335,9 @@ func settle(summary: Dictionary) -> void:
 func to_json() -> Dictionary:
 	var stages: Array = []
 	var counts := stage_counts()
-	var marks := stage_waves()
 	for i in counts.size():
 		stages.append({"stage": i + 1, "label": String(_label_of(i + 1)), "label_key": label_key(i + 1),
-			"wave": marks[i] if i < marks.size() else -1, "count": int(counts[i]), "done": stages_done[i]})
+			"count": int(counts[i]), "done": stages_done[i]})
 	var cards: Array = []
 	var st := styles() if not offer.is_empty() else ([] as Array[StringName])
 	for c: Variant in offer.get("cards", []):
@@ -376,12 +345,10 @@ func to_json() -> Dictionary:
 		if not cj.is_empty():
 			cj["style"] = st.has(StringName(str(cj["tag"])))
 			cards.append(cj)
-	var next := stages_done.find(false)
 	return {
 		"circle": Run.circle, "stage": unrest_stage, "label": String(_label_of(unrest_stage)),
 		"label_key": label_key(unrest_stage), "stage_count": counts.size(), "stage_counts": counts.duplicate(),
-		"stages_done": stages_done.duplicate(), "stages": stages, "stage_waves": marks,
-		"next_stage_wave": marks[next] if next >= 0 and next < marks.size() else -1,
+		"stages_done": stages_done.duplicate(), "stages": stages,
 		"shackles": shackles.map(_worn_json) + blocks.map(
 			func(b: Dictionary) -> Dictionary: return DecreeOffer.to_json(b["offer"])),
 		"overlay": String(overlay()), "screen": String(_screen),

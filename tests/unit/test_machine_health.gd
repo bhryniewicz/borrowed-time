@@ -50,7 +50,7 @@ func _until_event(name: String, max_s: float = 200.0) -> void:
 		GameAPI.advance(1)
 
 
-func test_hp_per_tier_and_off_outside_loop() -> void:
+func test_hp_per_tier() -> void:
 	Flow.start()
 	var base := int(DB.balance.get_value(HP))
 	assert_eq(_m(0).hp_max, roundi(base * (DB.machine(_m(0).def_id) as MachineDef).hp_mult))
@@ -58,10 +58,6 @@ func test_hp_per_tier_and_off_outside_loop() -> void:
 	assert_eq(t2.hp_max, base + int(DB.balance.get_value("phase.machine_hp.per_tier")))
 	var j: Dictionary = GameAPI.snapshot()["run"]["machines"][1]
 	assert_eq([j["hp"], j["hp_max"], j["broken"]], [t2.hp_max, t2.hp_max, false])
-	Flow.stop()
-	GameAPI.start_life({"seed": 1})
-	assert_false(Run.snapshot()["machines"][0].has("hp"))
-	assert_true(Flow.action(&"repair_machine").is_empty())
 
 
 func test_floor_one_is_harmless_lower_attack() -> void:

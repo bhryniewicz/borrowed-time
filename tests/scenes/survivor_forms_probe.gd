@@ -48,7 +48,7 @@ func _setup() -> void:
 	GameAPI.start_life({"seed": 5, "overrides": {}})
 	Run.souls = 400
 	Run.blood = 900
-	for def: StringName in [&"iron_maiden", &"key_chest"]:
+	for def: StringName in [&"salt_pump", &"fear_condenser"]:
 		GameAPI.decide({"id": "build_machine", "params": {"machine": String(def)}})
 	if _off:
 		Run.survivors.brew(Run.survivors.spawn(12))

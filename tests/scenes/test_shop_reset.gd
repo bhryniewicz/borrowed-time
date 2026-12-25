@@ -2,11 +2,17 @@
 # cena na kamieniu.
 extends GutTest
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const SCENE := preload("res://scenes/screens/shop/shop_screen.tscn")
+
+
+func before_each() -> void:
+	Calm.apply()  # towary na czas w puli: bez nich pula = polka i reset nie ma czego wymienic
 
 
 func after_each() -> void:
 	GameAPI.end_life(&"test")
+	DB.reset_overrides()
 	Meta.reset()
 
 

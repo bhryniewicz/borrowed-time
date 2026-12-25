@@ -250,7 +250,7 @@ func sync(m: Dictionary) -> void:
 	_sync_series(m, state)
 	_sync_curse(m)
 	var fell := state == String(MachineSystem.BROKEN) and not health.broken
-	health.sync(m, _sprite, BAR_Y - _lift)
+	health.sync(m, _sprite, BAR_Y - _lift + BAR.y + BAR_GAP)
 	if fell and _finishing >= 0:
 		_finishing = -1  # zepsuta staje od razu, bez dogrywania cyklu
 	if _strike_t >= 0.0 and not bool(m.get("working", false)):
@@ -613,7 +613,8 @@ func _process(delta: float) -> void:
 
 
 func _place_pop(rise: int) -> void:
-	var y := (LOOT_Y_BUBBLE if _pull.visible or _hint.visible else (LOOT_Y_BAR if _bar.visible else LOOT_Y)) - _lift
+	var barred := _bar.visible or health.bar_visible()
+	var y := (LOOT_Y_BUBBLE if _pull.visible or _hint.visible else (LOOT_Y_BAR if barred else LOOT_Y)) - _lift
 	_pop.position = Vector2(roundf((SIZE.x - _pop.size.x) * 0.5), y - rise - _pop.size.y * 0.5)
 
 

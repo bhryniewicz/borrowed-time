@@ -21,17 +21,6 @@ func _phases() -> Array:
 	return rec.call(&"of", "phase_changed").map(func(p: Dictionary) -> String: return str(p["phase"]))
 
 
-func test_flag_off_keeps_old_game() -> void:
-	GameAPI.start_life({"seed": 1})
-	assert_false(PhaseSystem.on())
-	assert_eq(Run.phase.to_json(), {"enabled": false})
-	assert_eq(Run.chute.waiting().size(), int(DB.balance.get_value("chute.start_count")))
-	assert_true(Flow.action(&"start_wave").is_empty())
-	GameAPI.advance(DB.balance.s_to_ticks(30.0))
-	assert_gt(Run.chute.waves, 0)
-	assert_eq(_phases(), [])
-
-
 func test_prep_ends_only_by_action() -> void:
 	Flow.start()
 	assert_eq(Run.phase.phase, PhaseSystem.PREP_START)
@@ -96,8 +85,6 @@ func test_surplus_waits_in_queue() -> void:
 	assert_eq(Run.chute.waiting().size(), rings)
 	assert_eq(Run.phase.to_spawn, 0)
 	assert_eq(Run.phase.queue, 9 - rings)
-	assert_eq(rec.call(&"count", "wave_lost"), 0)
-	assert_eq(Run.chute.lost_total, 0)
 	Run.chute.take((Run.chute.waiting()[0] as VictimSystem.VictimInst).id)
 	GameAPI.advance(1)
 	assert_eq(Run.phase.queue, 9 - rings - 1, "wolny pierscien bierze nastepnego")
@@ -152,7 +139,6 @@ func test_shackles_helpers_off() -> void:
 func test_data_valid() -> void:
 	DB.reload()
 	assert_eq(PhaseSystem.validate(), [] as Array[String])
-	assert_false(PhaseSystem.enabled(), "flaga domyslnie wylaczona")
 
 
 func test_last_machine_stays() -> void:
@@ -161,6 +147,3 @@ func test_last_machine_stays() -> void:
 	assert_eq(Flow.action(&"dismantle")["why_disabled"], MachineSystem.WHY_LAST_MACHINE)
 	Run.machines.build(Run.machines.instances[0].def_id, true)
 	assert_true(bool(Flow.action(&"dismantle")["enabled"]), "przy dwoch wolno")
-	Flow.stop()
-	GameAPI.start_life({"seed": 1})
-	assert_ne(Run.machines.can_dismantle(Run.machines.instances[0].id)["why"], MachineSystem.WHY_LAST_MACHINE)

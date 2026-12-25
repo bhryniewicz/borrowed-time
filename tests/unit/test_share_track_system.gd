@@ -1,4 +1,4 @@
-extends "res://tests/fixtures/legacy_test.gd"
+extends GutTest
 # Kurs udzialow (24.12.2026): progi z data/share_track.json, kilka rzeczy na progu, brama Maszyn i postaci, akcje
 # ekranu, snapshot w ksztalcie ShareTrackScreen.setup, walidacja danych.
 
@@ -8,9 +8,9 @@ const REMOVED: Array[StringName] = [&"open_scar_tree", &"close_scar_tree", &"buy
 	&"choose_perk_option"]
 ## Kurs testowy: 2 rzeczy na jednym progu i pusty poziom.
 const TRACK := {"levels": [
-	{"at": 5, "unlocks": [{"kind": "machine", "id": "iron_maiden"}, {"kind": "person", "id": "butcher"}]},
+	{"at": 5, "unlocks": [{"kind": "machine", "id": "exorcism_bell"}, {"kind": "person", "id": "butcher"}]},
 	{"at": 8, "unlocks": []},
-	{"at": 12, "unlocks": [{"kind": "machine", "id": "acid_vat"}]},
+	{"at": 12, "unlocks": [{"kind": "machine", "id": "ecto_still"}]},
 ]}
 
 
@@ -45,10 +45,10 @@ func _enabled(id: StringName) -> bool:
 func test_earn_crosses_thresholds() -> void:
 	var rec := EventRecorder.new(["scars_changed", "share_unlocks"])
 	assert_eq(ShareTrackSystem.earn(4, "test"), [])
-	assert_eq(_ids(ShareTrackSystem.earn(1, "test")), ["iron_maiden", "butcher"], "prog rowny kursowi, 2 rzeczy naraz")
+	assert_eq(_ids(ShareTrackSystem.earn(1, "test")), ["exorcism_bell", "butcher"], "prog rowny kursowi, 2 rzeczy naraz")
 	assert_eq(ShareTrackSystem.earn(3, "test"), [], "pusty poziom")
 	assert_eq(ShareTrackSystem.earn(0, "test"), [])
-	assert_eq(_ids(ShareTrackSystem.earn(90, "test")), ["acid_vat"])
+	assert_eq(_ids(ShareTrackSystem.earn(90, "test")), ["ecto_still"])
 	rec.stop()
 	assert_eq(Meta.scars, 98)
 	assert_eq(rec.of("scars_changed").size(), 4, "bez zdarzenia przy 0")
@@ -60,22 +60,22 @@ func test_earn_crosses_thresholds() -> void:
 
 
 func test_skipping_several_levels_at_once() -> void:
-	assert_eq(_ids(ShareTrackSystem.earn(50, "test")), ["iron_maiden", "butcher", "acid_vat"])
+	assert_eq(_ids(ShareTrackSystem.earn(50, "test")), ["exorcism_bell", "butcher", "ecto_still"])
 
 
 func test_is_unlocked() -> void:
-	assert_true(ShareTrackSystem.is_unlocked("machine", &"key_chest"), "poza kursem = od poczatku")
-	assert_false(ShareTrackSystem.is_unlocked("machine", &"iron_maiden"))
+	assert_true(ShareTrackSystem.is_unlocked("machine", &"horn_crusher"), "poza kursem = od poczatku")
+	assert_false(ShareTrackSystem.is_unlocked("machine", &"exorcism_bell"))
 	Meta.scars = 5
-	assert_true(ShareTrackSystem.is_unlocked("machine", &"iron_maiden"))
+	assert_true(ShareTrackSystem.is_unlocked("machine", &"exorcism_bell"))
 
 
 func test_machine_gate_in_reel_bonus() -> void:
 	GameAPI.start_life({"seed": 4})
-	assert_false(ReelSystem.schematic_candidates().has(&"iron_maiden"), "przed progiem nie wypada")
+	assert_false(ReelSystem.schematic_candidates().has(&"exorcism_bell"), "przed progiem nie wypada")
 	Meta.scars = 5
-	assert_true(ReelSystem.schematic_candidates().has(&"iron_maiden"))
-	assert_false(ReelSystem.schematic_candidates().has(&"acid_vat"))
+	assert_true(ReelSystem.schematic_candidates().has(&"exorcism_bell"))
+	assert_false(ReelSystem.schematic_candidates().has(&"ecto_still"))
 
 
 func test_settle_unlocks_and_finished_bonus() -> void:

@@ -16,7 +16,8 @@
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
-const MACHINE := "key_chest"  # na starcie odblokowana jest tylko ona
+const TRAPS: Array[StringName] = [&"horn_crusher", &"fear_condenser", &"salt_pump", &"sacred_light", &"exorcism_bell",
+	&"penance_clock"]
 const PLAN: Array[Dictionary] = [{"kind": "wave", "count": 4}, {"kind": "wave", "count": 4},
 	{"kind": "wave", "count": 3}, {"kind": "horde", "count": 4}, {"kind": "wave", "count": 4},
 	{"kind": "wave", "count": 4}, {"kind": "horde", "count": 5}]
@@ -77,8 +78,7 @@ func _setup() -> void:
 	GameAPI.start_life({"seed": 5, "overrides": over})
 	Run.earn(&"blood", 4000, &"probe")
 	Run.earn(&"souls", 4000, &"probe")
-	for i in int(_arg["machines"]):
-		GameAPI.decide({"id": "build_machine", "params": {"machine": MACHINE}})
+	_build_traps()
 	for l: Node in get_tree().root.find_children("*", "Label", true, false):
 		if l.get_script() != null and str((l.get_script() as Script).resource_path).ends_with("debug_overlay.gd"):
 			(l as Label).hide()
@@ -111,6 +111,16 @@ func _setup() -> void:
 			Run.battle._cast(id, 1)
 		if "--hover" in _flags:
 			_target = _hud.plaque.get_global_rect().get_center()
+
+
+## Tylko pułapki sondy (bez startowej), w kolejności TRAPS.
+func _build_traps() -> void:
+	Run.slots_total = 99
+	for m in Run.machines.instances.duplicate():
+		Run.machines.dismantle(m.id, &"debug")
+	for i in int(_arg["machines"]):
+		if Run.machines.build(TRAPS[i % TRAPS.size()], true) == null:
+			push_warning("phase_hud_probe: nie zbudowano %s" % TRAPS[i % TRAPS.size()])
 
 
 func _show_victims() -> void:

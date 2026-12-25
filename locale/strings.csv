@@ -1,5 +1,6 @@
 key,en,pl
 HUD_SAND,TIME,CZAS
+HUD_BREAK,BREAK: NEXT WAVE IN,PRZERWA: NASTĘPNA FALA ZA
 UI_BACK,BACK,WRÓĆ
 ACTION_NOOP,WAIT,CZEKAJ
 ACTION_DEBUG_END_LIFE,END JOB (DEBUG),ZAKOŃCZ ZLECENIE (DEBUG)
@@ -8,7 +9,7 @@ ACTION_DEBUG_REMOVE_SAND,-60 S (DEBUG),-60 S (DEBUG)
 ACTION_DEBUG_PAUSE,PAUSE (DEBUG),PAUZA (DEBUG)
 HUD_BLOOD,BLOOD,KREW
 HUD_SOULS,SOULS,DUSZE
-HUD_SCRAP,SCRAP,ZŁOM
+HUD_SCRAP,VALVES,ZAWORY
 MACHINE_KEY_CHEST_NAME,KEY CHEST,SKRZYNIA KLUCZY
 MACHINE_KEY_CHEST_DESC,"One key fits, they guess: {p}% they walk out for Souls {mult}, the rest bleed for Blood {mult}.","Pasuje jeden klucz, oni zgadują: {p}% wychodzi za Dusze {mult}, reszta wykrwawia się za Krew {mult}."
 MACHINE_SAND_CAGE_NAME,SAND CAGE,KLATKA Z PIASKIEM
@@ -26,7 +27,7 @@ ACTION_BUILD_MACHINE,BUILD,ZBUDUJ
 ACTION_DISMANTLE,DISMANTLE,ROZBIERZ
 ACTION_PLACE_VICTIM,PLACE,POŁÓŻ
 WHY_NO_SAND,NO TIME,BRAK CZASU
-WHY_NO_SCRAP,MISSING SCRAP,BRAK ZŁOMU
+WHY_NO_SCRAP,MISSING VALVES,BRAK ZAWORÓW
 WHY_NO_BLOOD,NO BLOOD,BRAK KRWI
 WHY_NO_SOULS,NO SOULS,BRAK DUSZ
 WHY_NO_SLOTS,NO SLOTS,BRAK GNIAZD
@@ -83,12 +84,12 @@ PERK_DEEP_RESERVE_NAME,DEEP RESERVE,GŁĘBOKI ZAPAS
 PERK_DEEP_RESERVE_DESC,Every job starts with +{s} more on the clock.,Każde zlecenie startuje z kolejnymi +{s} na zegarku.
 PERK_FIFTH_SLOT_NAME,FIFTH SLOT,PIĄTE GNIAZDO
 PERK_FIFTH_SLOT_DESC,+{n} SLOT at the start of every job.,+{n} SLOT na start każdego zlecenia.
-PERK_SCRAP_STASH_NAME,SCRAP STASH,SKRYTKA ZŁOMU
-PERK_SCRAP_STASH_DESC,Every job starts with {n} Scrap.,Każde zlecenie zaczyna się z {n} Złomu.
+PERK_SCRAP_STASH_NAME,VALVE STASH,SKRYTKA ZAWORÓW
+PERK_SCRAP_STASH_DESC,Every job starts with {n} Valves.,Każde zlecenie zaczyna się z {n} Zaworów.
 PERK_QUARTZ_SEED_NAME,QUARTZ SEED,ZIARNO KWARCU
 PERK_QUARTZ_SEED_DESC,Every job starts with {n} Quartz to fit into a Machine.,Każde zlecenie zaczyna się z Kwarcem ({n}) do wpięcia w Maszynę.
 PERK_CAREFUL_HANDS_NAME,SALVAGE RIGHT,PRAWO ZŁOMU
-PERK_CAREFUL_HANDS_DESC,"Dismantling a Machine returns {pct}% of the Blood and Souls it cost, and +{n} Scrap.",Rozbiórka Maszyny zwraca {pct}% zapłaconej Krwi i Dusz oraz +{n} Złomu.
+PERK_CAREFUL_HANDS_DESC,"Dismantling a Machine returns {pct}% of the Blood and Souls it cost, and +{n} Valves.",Rozbiórka Maszyny zwraca {pct}% zapłaconej Krwi i Dusz oraz +{n} Zaworów.
 PERK_CHALK_OUTLINE_NAME,CHALK RITE,RYSUNEK KREDĄ
 PERK_CHALK_OUTLINE_DESC,The first Machine you build each job costs no time.,Pierwsza Maszyna zbudowana w zleceniu nie kosztuje czasu.
 PERK_LONGER_QUEUE_NAME,LONGER QUEUE,DŁUŻSZY ZSYP
@@ -162,8 +163,8 @@ WHY_NO_MACHINE,NO MACHINE,BRAK MASZYNY
 UI_PRICE_FREE,FREE,ZA DARMO
 CHIP_FRENZY,FRENZY,SZAŁ
 CHIP_GRACE,GRACE,ŁASKA
-PART_SCRAP_NAME,SCRAP,ZŁOM
-PART_SCRAP_DESC,"Springs, chains, teeth. Every machine past the first tier wants some.","Sprężyny, łańcuchy, zęby. Każda Maszyna powyżej pierwszego tieru chce trochę."
+PART_SCRAP_NAME,VALVES,ZAWORY
+PART_SCRAP_DESC,"Steam valves. Every machine past the first tier wants some.","Zawory parowe. Każda Maszyna powyżej pierwszego tieru chce trochę."
 CRYSTAL_QUARTZ_NAME,QUARTZ,KWARC
 CRYSTAL_GARNET_NAME,GARNET,GRANAT
 CRYSTAL_ONYX_NAME,ONYX,ONYKS
@@ -842,10 +843,10 @@ UI_MPANEL_BACK,ALL MACHINES,WSZYSTKIE MASZYNY
 UI_MPANEL_DISMANTLE,DISMANTLE,ROZBIERZ
 UI_MPANEL_DISM_HEAD,DISMANTLING,ROZBIÓRKA
 UI_MPANEL_DISM_ASK,DISMANTLE FOR GOOD?,ROZEBRAĆ NA DOBRE?
-UI_MPANEL_DISM_REFUND_FMT,Scrap back: {n},Zwrot Złomu: {n}
+UI_MPANEL_DISM_REFUND_FMT,Valves back: {n},Zwrot Zaworów: {n}
 UI_MPANEL_DISM_YES,YES,TAK
 UI_MPANEL_DISM_NO,NO,NIE
-UI_MPANEL_MISSING_SCRAP_FMT,MISSING {n} SCRAP,BRAKUJE {n} ZŁOMU
+UI_MPANEL_MISSING_SCRAP_FMT,MISSING {n} VALVES,BRAKUJE {n} ZAWORÓW
 UI_SHARES_TITLE,SHARES,UDZIAŁY
 UI_SHARES_SHEET_FMT,SHARE PRICE · SHEET {n} OF {max},NOTOWANIA · ARKUSZ {n} Z {max}
 UI_SHARES_QUOTE_NO,QUOTE 7-K,NOTOWANIE 7-K
@@ -876,7 +877,7 @@ UI_SHARES_D_NEEDLE_CHAIR,Every confession hurts a little. Souls go up.,Każda sp
 UI_SHARES_D_BUTCHER,Knows where to cut. The company asks no questions.,"Wie, gdzie ciąć. Firma nie zadaje pytań."
 UI_SHARES_D_GARNET,"Set in a Machine, it squeezes more out of every cycle.",Osadzony w Maszynie wyciska więcej z każdego cyklu.
 UI_SHARES_D_IRON_MAIDEN,Closes from both sides. Complaints not accepted.,Zamyka się z obu stron. Reklamacji nie przyjmujemy.
-UI_SHARES_D_SCRAP_STASH,Approval for a little Scrap. Do not ask whose.,Zgoda na trochę Złomu. Nie pytaj czyjego.
+UI_SHARES_D_SCRAP_STASH,Approval for a few Valves. Do not ask whose.,Zgoda na kilka Zaworów. Nie pytaj czyich.
 UI_SHARES_D_SEAL,A wax seal joins the reels.,Na bębny wchodzi woskowa pieczęć.
 UI_SHARES_D_PENITENT,Applied on his own. Asked for the worst hours.,Zgłosił się sam. Poprosił o najgorsze godziny.
 UI_SHARES_D_ACID_VAT,Takes two at once and leaves no paperwork.,Bierze dwóch naraz i nie zostawia papierów.
@@ -954,7 +955,7 @@ UI_STAY_NEW_TIME,TIME DOWN THERE,CZAS NA DOLE
 UI_STAY_NEW_TIME_FMT,Time down there: {t},Czas na dole: {t}
 UI_STAY_BLOOD,BLOOD,KRWI
 UI_STAY_SOUL,SOULS,DUSZ
-UI_STAY_SCRAP,SCRAP,ZŁOMU
+UI_STAY_SCRAP,VALVES,ZAWORÓW
 UI_STAY_CRYSTAL,CRYSTAL,NA KRYSZTAŁ
 UI_STAY_INFO_FMT,Floor {floor} · Wave {n} of {of},Piętro {floor} · Fala {n} z {of}
 UI_STAY_FLOOR_FMT,FLOOR {n},PIĘTRO {n}
@@ -1027,7 +1028,7 @@ DECREE_TAKE_BLOOD_DESC,Payable to the company: {n} Blood.,Do kasy firmy: {n} Krw
 DECREE_TAKE_SOULS_NAME,SOUL LEVY,DANINA W DUSZACH
 DECREE_TAKE_SOULS_DESC,Souls to hand over: {n}.,Dusze do oddania: {n}.
 DECREE_TAKE_SCRAP_NAME,RETURN OF MATERIALS,ZWROT MATERIAŁÓW
-DECREE_TAKE_SCRAP_DESC,Scrap to hand over: {n}.,Złom do oddania: {n}.
+DECREE_TAKE_SCRAP_DESC,Valves to hand over: {n}.,Zawory do oddania: {n}.
 DECREE_END_FLOOR_NAME,FLOOR CLOSURE,ZAMKNIĘCIE PIĘTRA
 DECREE_END_FLOOR_DESC,"The floor closes at once. No pay, no reward.",Piętro zamknięte od zaraz. Bez zapłaty i bez nagrody.
 MACHINE_HORN_CRUSHER_NAME,HORN CRUSHER,KRUSZARKA ROGÓW
